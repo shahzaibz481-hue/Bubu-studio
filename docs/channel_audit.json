@@ -6,9 +6,9 @@
  "created": "2016-05-20T01:03:49Z",
  "stats": {
   "viewCount": "4",
-  "subscriberCount": "20",
+  "subscriberCount": "21",
   "hiddenSubscriberCount": false,
-  "videoCount": "2"
+  "videoCount": "3"
  },
  "status": {
   "privacyStatus": "public",
@@ -22,6 +22,22 @@
  "banner": true,
  "videos": [
   {
+   "id": "fk6RoqgfQak",
+   "title": "Surprise Birthday Party! (part 1) #shorts #kidscartoon",
+   "published": "2026-12-02T17:00:16Z",
+   "duration": "PT38S",
+   "privacy": "public",
+   "upload": "processed",
+   "reject": null,
+   "publishAt": null,
+   "kids": true,
+   "views": 2,
+   "likes": 0,
+   "comments": 0,
+   "tags": 16,
+   "desc_len": 338
+  },
+  {
    "id": "scPYRaP5CL4",
    "title": "Dudi & Dam Dam: Surprise Birthday Party! \ud83d\udc9a\ud83d\udc9c Funny Cartoon for Kids | Bubu Toons",
    "published": "2026-12-02T14:30:32Z",
@@ -31,8 +47,8 @@
    "reject": null,
    "publishAt": null,
    "kids": true,
-   "views": 0,
-   "likes": 0,
+   "views": 1,
+   "likes": 1,
    "comments": 0,
    "tags": 15,
    "desc_len": 686
@@ -47,27 +63,11 @@
    "reject": null,
    "publishAt": null,
    "kids": true,
-   "views": 1,
+   "views": 2,
    "likes": 0,
    "comments": 0,
    "tags": 13,
    "desc_len": 805
-  },
-  {
-   "id": "fk6RoqgfQak",
-   "title": "Surprise Birthday Party! (part 1) #shorts #kidscartoon",
-   "published": "2026-12-02T06:34:44Z",
-   "duration": "PT38S",
-   "privacy": "private",
-   "upload": "processed",
-   "reject": null,
-   "publishAt": "2026-12-02T17:00:00Z",
-   "kids": true,
-   "views": 2,
-   "likes": 0,
-   "comments": 0,
-   "tags": 16,
-   "desc_len": 338
   },
   {
    "id": "ROCo7M2MRnE",
@@ -86,5 +86,5 @@
    "desc_len": 1222
   }
  ],
- "checked": "2026-12-02T16:43:05Z"
+ "checked": "2026-12-02T19:00:33Z"
 }
