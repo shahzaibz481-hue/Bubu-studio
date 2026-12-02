@@ -8,7 +8,7 @@
   "viewCount": "4",
   "subscriberCount": "20",
   "hiddenSubscriberCount": false,
-  "videoCount": "1"
+  "videoCount": "2"
  },
  "status": {
   "privacyStatus": "public",
@@ -21,6 +21,22 @@
  "keywords": "\"kids cartoon\" \"nursery rhymes\" \"toddler learning\" \"baby songs\" \"colors for kids\" \"numbers for kids\" \"abc for kids\" \"funny cartoon\" \"learning videos for kids\" \"bubu toons\"",
  "banner": true,
  "videos": [
+  {
+   "id": "scPYRaP5CL4",
+   "title": "Dudi & Dam Dam: Surprise Birthday Party! \ud83d\udc9a\ud83d\udc9c Funny Cartoon for Kids | Bubu Toons",
+   "published": "2026-12-02T14:30:32Z",
+   "duration": "PT1M3S",
+   "privacy": "public",
+   "upload": "processed",
+   "reject": null,
+   "publishAt": null,
+   "kids": true,
+   "views": 0,
+   "likes": 0,
+   "comments": 0,
+   "tags": 15,
+   "desc_len": 686
+  },
   {
    "id": "CQIxmlLPRvI",
    "title": "Dudi & Dam Dam's First Snow Day! \u2744\ufe0f Funny Cartoon for Kids | Bubu Toons",
@@ -38,22 +54,6 @@
    "desc_len": 805
   },
   {
-   "id": "scPYRaP5CL4",
-   "title": "Dudi & Dam Dam: Surprise Birthday Party! \ud83d\udc9a\ud83d\udc9c Funny Cartoon for Kids | Bubu Toons",
-   "published": "2026-12-02T11:25:39Z",
-   "duration": "PT1M3S",
-   "privacy": "private",
-   "upload": "processed",
-   "reject": null,
-   "publishAt": "2026-12-02T14:30:00Z",
-   "kids": true,
-   "views": 0,
-   "likes": 0,
-   "comments": 0,
-   "tags": 15,
-   "desc_len": 686
-  },
-  {
    "id": "fk6RoqgfQak",
    "title": "Surprise Birthday Party! (part 1) #shorts #kidscartoon",
    "published": "2026-12-02T06:34:44Z",
@@ -63,7 +63,7 @@
    "reject": null,
    "publishAt": "2026-12-02T17:00:00Z",
    "kids": true,
-   "views": 1,
+   "views": 2,
    "likes": 0,
    "comments": 0,
    "tags": 16,
@@ -86,5 +86,5 @@
    "desc_len": 1222
   }
  ],
- "checked": "2026-12-02T14:24:03Z"
+ "checked": "2026-12-02T16:43:05Z"
 }
