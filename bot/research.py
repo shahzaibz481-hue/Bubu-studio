@@ -58,3 +58,16 @@ def load_history(path):
     if os.path.exists(path):
         return json.load(open(path))
     return []
+
+
+def pick_learning(history, seed=None, exclude=()):
+    """Rotate through learning categories, least recently used first."""
+    from .writer import LEARN
+    rng = random.Random(seed)
+    used = [h.get("main") for h in history] + [s for h in history for s in h.get("shorts", [])]
+    keys = [k for k in LEARN if k not in exclude]
+    def last_used(k):
+        idx = [i for i, u in enumerate(used) if u == k]
+        return idx[-1] if idx else -1
+    keys.sort(key=lambda k: (last_used(k), rng.random()))
+    return keys[0]

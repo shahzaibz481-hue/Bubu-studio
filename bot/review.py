@@ -7,8 +7,8 @@ def check_story(story, kind):
     problems = []
     scenes = story.get("scenes", [])
     total = sum(s.get("duration", 5) for s in scenes)
-    if kind == "main" and not (45 <= total <= 180):
-        problems.append(f"main video length {total:.0f}s outside 45-180s")
+    if kind == "main" and not (35 <= total <= 180):
+        problems.append(f"main video length {total:.0f}s outside 35-180s")
     if kind == "short" and not (12 <= total <= 58):
         problems.append(f"short length {total:.0f}s outside 12-58s")
     for i, sc in enumerate(scenes):

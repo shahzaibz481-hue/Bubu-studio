@@ -315,3 +315,229 @@ def tags(topic_key, brand, kind):
             break
         out.append(x); total += len(x) + 2
     return out[:30]
+
+
+# ================================================================== learning videos (all kinds of kids content)
+COLORS7 = [("red", "RED"), ("orange", "ORANGE"), ("yellow", "YELLOW"), ("green", "GREEN"), ("blue", "BLUE"),
+           ("purple", "PURPLE"), ("pink", "PINK"), ("brown", "BROWN")]
+NUM_WORDS = ["ONE", "TWO", "THREE", "FOUR", "FIVE", "SIX", "SEVEN", "EIGHT", "NINE", "TEN"]
+ABC = [("A", "apple", "red", "APPLE"), ("B", "ball", "blue", "BALL"), ("C", "car", "red", "CAR"), ("D", "duck", None, "DUCK"),
+       ("E", "elephant", None, "ELEPHANT"), ("F", "fish", None, "FISH"), ("G", "gift", "green", "GIFT"), ("H", "heart", "pink", "HEART"),
+       ("L", "lion", None, "LION"), ("P", "pig", None, "PIG"), ("S", "shape_star", "yellow", "STAR"), ("T", "train", None, "TRAIN")]
+
+LEARN = {
+    "colors": dict(bg="meadow", music="happy", en="Learn Colors", sub="with Balloons", emoji="🎈🌈",
+                   keywords=["learn colors", "colors for kids", "colours for kids", "learning colors", "colors for toddlers"],
+                   tr=dict(ur="رنگ سیکھیں", hi="रंग सीखें", ar="تعلم الألوان", es="Aprende los colores", pt="Aprenda as cores", id="Belajar Warna")),
+    "numbers": dict(bg="night", music="playful", en="Counting 1 to 10", sub="Learn Numbers", emoji="🔢⭐",
+                    keywords=["counting 1 to 10", "learn numbers", "numbers for kids", "123 for kids", "counting for toddlers"],
+                    tr=dict(ur="ایک سے دس تک گنتی", hi="1 से 10 तक गिनती", ar="العد من ١ إلى ١٠", es="Contar del 1 al 10", pt="Contar de 1 a 10", id="Berhitung 1 sampai 10")),
+    "shapes": dict(bg="room", music="playful", en="Learn Shapes", sub="Circle, Square, Triangle", emoji="🔺⭐",
+                   keywords=["learn shapes", "shapes for kids", "shapes for toddlers", "shapes song", "2d shapes"],
+                   tr=dict(ur="شکلیں سیکھیں", hi="आकार सीखें", ar="تعلم الأشكال", es="Aprende las formas", pt="Aprenda as formas", id="Belajar Bentuk")),
+    "animals": dict(bg="park", music="happy", en="Animal Sounds", sub="Farm and Zoo Animals", emoji="🐮🐶",
+                    keywords=["animal sounds", "animal sounds for kids", "farm animals", "animals for kids", "zoo animals"],
+                    tr=dict(ur="جانوروں کی آوازیں", hi="जानवरों की आवाज़ें", ar="أصوات الحيوانات", es="Sonidos de animales", pt="Sons dos animais", id="Suara Hewan")),
+    "vehicles": dict(bg="park", music="adventure", en="Learn Vehicles", sub="Car, Bus, Train, Plane", emoji="🚌🚂",
+                     keywords=["vehicles for kids", "vehicle names", "vehicle sounds", "cars for kids", "trains for kids"],
+                     tr=dict(ur="گاڑیوں کے نام", hi="वाहनों के नाम", ar="أسماء المركبات", es="Vehículos para niños", pt="Veículos para crianças", id="Nama Kendaraan")),
+    "fruits": dict(bg="room", music="happy", en="Learn Fruits and Veggies", sub="Healthy Food", emoji="🍎🍌",
+                   keywords=["fruits for kids", "learn fruits", "fruit names", "vegetables for kids", "healthy food for kids"],
+                   tr=dict(ur="پھل اور سبزیاں", hi="फल और सब्ज़ियाँ", ar="الفواكه والخضروات", es="Frutas y verduras", pt="Frutas e legumes", id="Buah dan Sayur")),
+    "abc": dict(bg="room", music="playful", en="ABC Phonics", sub="A is for Apple", emoji="🔤📚",
+                keywords=["abc phonics", "abc for kids", "learn alphabet", "phonics for kids", "a for apple"],
+                tr=dict(ur="اے بی سی فونکس", hi="एबीसी फोनिक्स", ar="الحروف الإنجليزية", es="ABC fonética", pt="ABC fonético", id="Fonik ABC")),
+    "habits": dict(bg="bathroom", music="playful", en="Good Habits", sub="Brush Teeth, Wash Hands", emoji="🪥🧼",
+                   keywords=["good habits for kids", "brush your teeth", "wash your hands", "healthy habits", "kids routine"],
+                   tr=dict(ur="اچھی عادتیں", hi="अच्छी आदतें", ar="عادات جيدة", es="Buenos hábitos", pt="Bons hábitos", id="Kebiasaan Baik")),
+}
+
+FLOATING = ("balloon", "star", "butterfly", "bubble", "music_note", "heart", "fish", "bird", "plane")
+
+
+def learn_items(cat, r):
+    if cat == "colors":
+        it = list(COLORS7); return [dict(kind=r.choice(["balloon", "ball"]), color=c, word=w, say=w.title() + "!") for c, w in it]
+    if cat == "numbers":
+        obj = r.choice([("star", "yellow"), ("apple", "red"), ("balloon", "blue"), ("duck", None)])
+        return [dict(kind=obj[0], color=obj[1], count=i + 1, word=f"{i + 1}", sub=NUM_WORDS[i], say=NUM_WORDS[i].title() + "!") for i in range(10)]
+    if cat == "shapes":
+        cols = ["red", "blue", "yellow", "green", "purple", "orange", "pink", "teal"]
+        import draw_more
+        return [dict(kind="shape_" + k, color=cols[i], word=k.upper(), say=k.title() + "!") for i, k in enumerate(draw_more.SHAPES)]
+    if cat == "animals":
+        a = ["cow", "dog", "cat", "duck", "pig", "lion", "elephant", "frog", "bird", "chick"]
+        r.shuffle(a)
+        import audio
+        return [dict(kind=k, color=None, word=k.upper(), say=f"{k.title()}!", sound=audio.CREATURE_SOUNDS.get(k)) for k in a[:8]]
+    if cat == "vehicles":
+        import audio
+        return [dict(kind=k, color=c, word=k.upper(), say=f"{k.title()}!", sound=audio.CREATURE_SOUNDS.get(k))
+                for k, c in [("car", "red"), ("bus", "yellow"), ("train", "red"), ("truck", "green"), ("plane", "white"), ("boat", "red")]]
+    if cat == "fruits":
+        return [dict(kind=k, color=c, word=w, say=w.title() + "!") for k, c, w in
+                [("apple", "red", "APPLE"), ("banana", None, "BANANA"), ("watermelon", None, "WATERMELON"), ("carrot", None, "CARROT"), ("apple", "green", "GREEN APPLE")]]
+    if cat == "abc":
+        start = r.choice([0, 4])
+        return [dict(kind=k, color=c, letter=L, word=f"{L} is for {w.title()}", say=f"{L}. {w.title()}!") for L, k, c, w in ABC[start:start + 8]]
+    if cat == "habits":
+        return [dict(kind="toothbrush", color="blue", word="BRUSH TEETH", say="Brush your teeth!", sound="brush", act="clap"),
+                dict(kind="soap", color="pink", word="WASH HANDS", say="Wash your hands!", sound="splash"),
+                dict(kind="apple", color="red", word="EAT HEALTHY", say="Eat healthy food!", sound="pop"),
+                dict(kind="toybox", color="orange", word="TIDY UP", say="Tidy up your toys!", sound="tada"),
+                dict(kind="bed", color="sky", word="GO TO SLEEP", say="Time to sleep!", sound="snore")]
+    return []
+
+
+class Teacher(Writer):
+    """Learning videos: one item at a time, big word on screen, a friendly narrator word, a sound."""
+
+    def item_scene(self, L, it, i, a, b, short=False):
+        dur = 4.6 if "count" not in it else 2.8 + 0.35 * it["count"]
+        props, effects, say, sfx, text = [], [], [], [], []
+        kind = it["kind"]
+        floating = kind in FLOATING
+        if "count" in it:
+            n = it["count"]
+            cols = min(n, 5)
+            for k in range(n):
+                row, cpos = divmod(k, 5)
+                x = 0.5 + (cpos - (cols - 1) / 2) * 0.12
+                y = 0.42 + row * 0.16
+                t0 = 0.4 + k * 0.3
+                p = {"type": kind, "color": it["color"], "x": x, "size": 0.09, "start": t0}
+                if kind in FLOATING:
+                    p["y"] = y; p["motion"] = "float"
+                else:
+                    p["y"] = None; p["x"] = 0.22 + k * (0.56 / max(n - 1, 1)) if n > 1 else 0.5
+                    p.pop("y")
+                props.append(p)
+                sfx.append([t0, "pop", 0.6])
+            text.append({"value": it["word"], "start": 0.3, "end": dur, "color": "orange", "y": 0.16, "size": 0.2})
+            text.append({"value": it["sub"], "start": 0.4 + n * 0.3, "end": dur, "color": "purple", "y": 0.28, "size": 0.09})
+            say.append([0.45 + n * 0.3, "narrator", it["say"]])
+        else:
+            size = 0.3 if not floating else 0.2
+            if short:
+                size = 0.2 if kind in ("bus", "train", "truck", "plane", "boat", "car", "rectangle") else 0.24
+            p = {"type": kind, "color": it["color"], "x": [[0, 0.5], [0.6, 0.5]], "size": size, "motion": "float" if floating else None}
+            if floating:
+                p["y"] = [[0, 1.1], [0.7, 0.45 if short else 0.5]]
+            elif short:
+                p["ground_offset"] = -0.55  # hover above the two friends in the tall frame
+            if "letter" in it:
+                blk = {"type": "block", "color": ["red", "blue", "green", "orange", "purple"][i % 5], "label": it["letter"], "x": 0.34, "size": 0.2}
+                if short:
+                    blk.update(size=0.18, ground_offset=-0.55)
+                props.append(blk)
+                p["x"] = 0.64; p["size"] = 0.22
+                if floating:
+                    p["y"] = 0.5
+            props.append(p)
+            effects.append([0.6, "sparkles", 0.5, 0.5])
+            text.append({"value": it["word"], "start": 0.7, "end": dur, "color": it["color"] or "orange", "y": 0.17, "size": 0.15})
+            say.append([0.8, "narrator", it["say"]])
+            if it.get("sound"):
+                sfx.append([1.9, it["sound"], 1.0])
+            say.append([3.2, "narrator", it["say"]])
+        react = self.r.choice(["clap", "hop", "dance", "surprised"])
+        xa, xb, cs = (0.3, 0.7, 0.75) if short else (0.13, 0.87, 0.7)
+        return {"duration": round(dur, 1), "background": L["bg"],
+                "characters": {a: {"x": xa, "size": cs, "actions": [[0, "idle"], [1.0, react]]},
+                               b: {"x": xb, "size": cs, "facing": -1, "actions": [[0, "idle"], [1.2, it.get("act", "clap")]]}},
+                "props": props, "effects": effects, "say": say + [[2.0, a, self.say("wow")]], "sfx": sfx, "text": text,
+                "transition": "iris" if i == 0 else "none"}
+
+    def intro(self, L, cat, a, b):
+        return {"duration": 4.0, "background": L["bg"], "camera": {"zoom": [1.2, 1.0], "focus": [0.5, 0.6]},
+                "characters": {a: {"x": 0.35, "actions": [[0, "wave"], [2.2, "jump"]]}, b: {"x": 0.65, "facing": -1, "actions": [[0, "wave"], [2.4, "jump"]]}},
+                "text": [{"value": L["en"].upper() + "!", "start": 0.5, "end": 4.0, "color": "#FF4D4D", "y": 0.2, "size": 0.12}],
+                "say": [[0.6, "narrator", f"Let's {L['en'].lower().replace('learn ', 'learn ')}!" if L["en"].lower().startswith("learn") else f"{L['en']}!"],
+                        [2.4, a, "yay!"], [2.7, b, "yay!"]],
+                "effects": [[2.2, "confetti", 0.5, 0.3]]}
+
+    def recap(self, L, items, a, b):
+        shown = items[:6]
+        props = []
+        for k, it in enumerate(shown):
+            x = 0.12 + k * (0.76 / max(len(shown) - 1, 1))
+            p = {"type": it["kind"], "color": it["color"], "x": x, "size": 0.14, "start": 0.3 + k * 0.35, "motion": "bounce", "ground_offset": -0.42}
+            if it["kind"] in FLOATING:
+                p["y"] = 0.4; p["motion"] = "float"
+            props.append(p)
+        return {"duration": 5.5, "background": L["bg"],
+                "characters": {a: {"x": 0.38, "actions": [[0, "dance"]]}, b: {"x": 0.62, "facing": -1, "actions": [[0, "dance"]]}},
+                "props": props, "effects": [[3.0, "stars", 0.5, 0.3]],
+                "say": [[0.4, "narrator", "Great job!"], [2.5, a, "yay!"], [3.2, b, "dam dam!"]]}
+
+    def learning_story(self, cat, title, short=False):
+        L = LEARN[cat]
+        a, b = ("dudi", "damdam") if self.r.random() < 0.5 else ("damdam", "dudi")
+        items = learn_items(cat, self.r)
+        if short:
+            if cat == "numbers":
+                start = self.r.choice([0, 3, 5]); items = items[start:start + 3]
+            else:
+                items = items[:4]
+        scenes = [] if short else [self.intro(L, cat, a, b)]
+        scenes += [self.item_scene(L, it, i, a, b, short) for i, it in enumerate(items)]
+        scenes.append(self.recap(L, items, a, b))
+        if not short:
+            T = dict(bg=L["bg"], ending="hearts", hero=("star", "yellow"), items=[])
+            scenes.append(self.beat_celebrate(T, a, b))
+        return {"title": title, "music": L["music"], "seed": self.seed, "scenes": scenes, "topic": cat, "format": "learning"}
+
+
+def info(key):
+    return LEARN.get(key) or TOPICS[key]
+
+
+THUMB_WORDS.update({"colors": "COLORS!", "numbers": "1 2 3!", "shapes": "SHAPES!", "animals": "MOO! WOOF!",
+                    "vehicles": "VROOM!", "fruits": "YUMMY!", "abc": "A B C!", "habits": "GOOD HABITS!"})
+
+_story_titles, _story_description, _story_tags = titles, description, tags
+
+BASE_TAGS = ["kids learning videos", "toddler learning video", "educational videos for kids", "preschool learning",
+             "baby learning", "kids cartoon", "cartoons for kids", "kids videos", "learning for toddlers"]
+
+
+def titles(topic_key, brand, kind):
+    if topic_key not in LEARN:
+        return _story_titles(topic_key, brand, kind)
+    L = LEARN[topic_key]
+    if kind == "main":
+        return f"{L['en']} for Kids {L['emoji']} | {L['sub']} | Toddler Learning Video | {brand}"[:100]
+    return f"{L['en']} for Kids {L['emoji']} #shorts #learning #toddlers"[:100]
+
+
+def description(topic_key, brand, kind):
+    if topic_key not in LEARN:
+        return _story_description(topic_key, brand, kind)
+    L = LEARN[topic_key]
+    tr = L["tr"]
+    flags = [("🇵🇰", "ur"), ("🇮🇳", "hi"), ("🇸🇦", "ar"), ("🇪🇸", "es"), ("🇧🇷", "pt"), ("🇮🇩", "id")]
+    langs = "\n".join(f"{f} {tr[k]}" for f, k in flags)
+    kw = ", ".join(L["keywords"][:4])
+    tagline = " ".join("#" + k.replace(" ", "") for k in L["keywords"][:3])
+    if kind == "main":
+        return (f"{L['emoji']} {L['en']} for kids! {L['sub']}. A fun, colorful toddler learning video with Dudi and Dam Dam: "
+                f"big clear words, cute sounds and happy music for babies, toddlers and preschool kids.\n\n"
+                f"In this video: {kw}.\n\n🌍 {L['en']}\n{langs}\n\n"
+                f"🔔 Subscribe to {brand} for new learning videos and cartoons every day!\n\n"
+                f"#kidslearning #toddlerlearning #educationalvideos {tagline} #{brand.replace(' ', '').lower()}")
+    return (f"{L['en']} for kids {L['emoji']} Quick toddler learning with Dudi and Dam Dam!\n\n{langs}\n\n"
+            f"#shorts #kidslearning #toddlers {tagline} #{brand.replace(' ', '').lower()}")
+
+
+def tags(topic_key, brand, kind):
+    if topic_key not in LEARN:
+        return _story_tags(topic_key, brand, kind)
+    t = LEARN[topic_key]["keywords"] + BASE_TAGS + ["Dudi Dam Dam", brand]
+    if kind != "main":
+        t = ["shorts"] + t
+    out, total = [], 0
+    for x in t:
+        if total + len(x) + 2 > 380:
+            break
+        out.append(x); total += len(x) + 2
+    return out[:30]

@@ -60,7 +60,7 @@ def update_dashboard(batch, today, meta, times, topics):
     d["batches"] = [b for b in d["batches"] if b["id"] != batch]
     d["batches"].insert(0, {"id": batch, "date": str(today), "status": "manual" if d["youtube_upload"] == "manual" else "waiting", "thumb": base + "thumb.jpg",
                             "sheet": base + "review.png",
-                            "topics": {k: writer.TOPICS[t]["en"] for k, t in topics.items()}, "items": items})
+                            "topics": {k: writer.info(t)["en"] for k, t in topics.items()}, "items": items})
     d["batches"] = d["batches"][:30]
     save(p, d)
 
@@ -97,15 +97,29 @@ def make_batch(seed_bump=0, dry=False):
     print("research:", json.dumps(report))
 
     # 2. Director + Lyricist
-    W = writer.Writer(seed)
+    learning_day = today.toordinal() % 2 == 0  # alternate: learning video one day, story the next
+    learn_main = research.pick_learning(history, seed)
+    learn_short = research.pick_learning(history, seed + 1, exclude=(learn_main,))
     if queue:  # a hand-written (or Claude-written) story waits in the queue: use it first
         main = json.load(open(queue[0]))
         main_topic = main.get("topic", main_topic)
         shutil.move(queue[0], queue[0] + ".used")
+    elif learning_day:
+        main_topic = learn_main
+        main = write_checked(lambda s: writer.Teacher(s).learning_story(main_topic, writer.titles(main_topic, brand, "main")), "main", seed)
     else:
         main = write_checked(lambda s: writer.Writer(s).main_story(main_topic, writer.titles(main_topic, brand, "main")), "main", seed)
-    shorts = [write_checked(lambda s, t=t: writer.Writer(s).short_story(t, writer.titles(t, brand, "short")), "short", seed + 13 * (i + 1))
-              for i, t in enumerate(short_topics)]
+    # shorts mix both kinds: one of the other format, then one more
+    if learning_day:
+        short_topics = [short_topics[0], learn_short]
+        makers = [lambda s, t: writer.Writer(s).short_story(t, writer.titles(t, brand, "short")),
+                  lambda s, t: writer.Teacher(s).learning_story(t, writer.titles(t, brand, "short"), short=True)]
+    else:
+        short_topics = [learn_short, short_topics[0]]
+        makers = [lambda s, t: writer.Teacher(s).learning_story(t, writer.titles(t, brand, "short"), short=True),
+                  lambda s, t: writer.Writer(s).short_story(t, writer.titles(t, brand, "short"))]
+    shorts = [write_checked(lambda s, t=t, m=m: m(s, t), "short", seed + 13 * (i + 1))
+              for i, (t, m) in enumerate(zip(short_topics, makers))]
     for st in [main] + shorts:
         st["brand"] = brand
 
@@ -127,9 +141,10 @@ def make_batch(seed_bump=0, dry=False):
         engine.render(st, os.path.join(out, f"short{i+2}.mp4"), "short")
         files[f"short{i+2}"] = f"short{i+2}.mp4"
     # thumbnail from the celebration scene of the main story (+3s intro)
-    t_thumb = 3.0 + sum(s["duration"] for s in main["scenes"][:-1]) + 2.0
+    k = len(main["scenes"]) - (2 if main.get("format") == "learning" else 1)  # learning: the recap with every item
+    t_thumb = 3.0 + sum(s["duration"] for s in main["scenes"][:k]) + (4.0 if main.get("format") == "learning" else 2.0)
     png = os.path.join(out, "thumb.png")
-    engine.still(main, t_thumb, png, "long", size=(1280, 720), title=writer.THUMB_WORDS.get(main_topic, writer.TOPICS[main_topic]["en"].upper() + "!"))
+    engine.still(main, t_thumb, png, "long", size=(1280, 720), title=writer.THUMB_WORDS.get(main_topic, writer.info(main_topic)["en"].upper() + "!"))
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", png, "-q:v", "3", os.path.join(out, "thumb.jpg")], check=True)
     engine.contact_sheet(main, os.path.join(out, "review.png"), "long")
 
@@ -147,7 +162,7 @@ def make_batch(seed_bump=0, dry=False):
         meta["items"][key] = {"file": files[key], "title": writer.titles(topics[key], brand, kind),
                               "description": writer.description(topics[key], brand, kind), "tags": writer.tags(topics[key], brand, kind)}
     if "short1" in meta["items"]:
-        meta["items"]["short1"]["title"] = (writer.TOPICS[main_topic]["en"] + "! (part 1) #shorts #kidscartoon")[:100]
+        meta["items"]["short1"]["title"] = (writer.info(main_topic)["en"] + "! (part 1) #shorts #kids #toddlers")[:100]
     save(os.path.join(out, "meta.json"), meta)
     print("batch ready:", out, "problems:", problems)
 
@@ -161,7 +176,7 @@ def make_batch(seed_bump=0, dry=False):
 
     # 6. ask the owner: GitHub Issue (default) or Telegram (if its secrets are set)
     times = cfg.get("times", {})
-    topics_line = f"main topic **{writer.TOPICS[main_topic]['en']}**, shorts: {', '.join(writer.TOPICS[t]['en'] for t in short_topics)}"
+    topics_line = f"main topic **{writer.info(main_topic)['en']}**, shorts: {', '.join(writer.info(t)['en'] for t in short_topics)}"
     if os.environ.get("TELEGRAM_BOT_TOKEN") and os.environ.get("TELEGRAM_CHAT_ID"):
         from . import telegram as tg
         lines = [f"<b>🎬 {brand}: aaj ki videos tayyar hain ({today})</b>", "", "🔎 " + topics_line.replace("**", ""), ""]

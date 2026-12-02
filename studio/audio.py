@@ -235,10 +235,123 @@ def sfx(kind):
             note = np.sign(np.sin(2 * np.pi * mtof(m) * t)) * 0.15 + np.sin(2 * np.pi * mtof(m) * t) * 0.3
             add_at(out, lowpass(note, 3000) * np.exp(-t * (2 if i == 3 else 10)), i * 0.11)
         return out
-    return np.zeros(1)
+    return creature(kind)
 
 
 SFX_KINDS = ["pop", "boing", "whoosh", "twinkle", "splash", "ding", "clap", "slide", "drop", "kiss", "snore", "tada"]
+
+
+# ---------------------------------------------------------------- animal & vehicle sounds
+def _voiced(f0a, f0b, dur, vowel_a, vowel_b, scale=1.0, breath=0.05, buzz=0.0, env=(0.02, 0.05, 0.85, 0.12)):
+    n = int(dur * SR); t = np.arange(n) / SR
+    f0 = np.linspace(f0a, f0b, n) * (1 + 0.02 * np.sin(2 * np.pi * 5.5 * t))
+    a = _vowel(f0, vowel_a, scale, breath)
+    if vowel_b != vowel_a:
+        b = _vowel(f0, vowel_b, scale, breath); m = np.linspace(0, 1, n); a = a * (1 - m) + b * m
+    if buzz:
+        a = a + buzz * np.sign(np.sin(2 * np.pi * np.cumsum(f0) / SR)) * 0.3
+    a = a * env_adsr(n, *env)
+    return a / (np.abs(a).max() + 1e-9)
+
+
+def creature(kind):
+    if kind == "moo":
+        return _voiced(140, 110, 1.1, "u", "o", 0.8, 0.08, 0.2) * 0.8
+    if kind == "meow":
+        a = _voiced(520, 760, 0.25, "i", "a", 1.2, 0.03); b = _voiced(760, 450, 0.35, "a", "u", 1.2, 0.03)
+        return np.concatenate([a, b]) * 0.8
+    if kind == "woof":
+        one = _voiced(380, 260, 0.16, "a", "u", 0.9, 0.3, 0.3, (0.005, 0.03, 0.8, 0.05))
+        return np.concatenate([one, np.zeros(int(0.12 * SR)), one]) * 0.9
+    if kind == "quack":
+        one = _voiced(420, 360, 0.18, "a", "a", 1.3, 0.1, 0.8, (0.005, 0.03, 0.8, 0.05))
+        return np.concatenate([one, np.zeros(int(0.1 * SR)), one]) * 0.7
+    if kind == "oink":
+        one = _voiced(300, 220, 0.2, "o", "i", 1.0, 0.4, 0.6, (0.005, 0.03, 0.8, 0.05))
+        return np.concatenate([one, np.zeros(int(0.08 * SR)), one]) * 0.8
+    if kind == "roar":
+        n = int(1.0 * SR); t = np.arange(n) / SR
+        g = _voiced(110, 80, 1.0, "a", "o", 0.7, 0.6, 0.5)
+        return (g * 0.7 + bandpass(np.random.randn(n), 150, 900) * 0.15 * np.sin(np.pi * t / t[-1])) * 0.9
+    if kind == "ribbit":
+        one = _voiced(180, 160, 0.12, "i", "i", 1.0, 0.2, 1.0, (0.005, 0.02, 0.9, 0.03))
+        return np.concatenate([one, np.zeros(int(0.06 * SR)), one]) * 0.7
+    if kind in ("tweet", "peep"):
+        out = []
+        for k in range(3 if kind == "tweet" else 2):
+            n = int(0.09 * SR); t = np.arange(n) / SR
+            f = np.linspace(3200, 4200, n) if kind == "tweet" else np.linspace(2400, 2800, n)
+            out += [np.sin(2 * np.pi * np.cumsum(f) / SR) * np.sin(np.pi * t / t[-1]), np.zeros(int(0.06 * SR))]
+        return np.concatenate(out) * 0.5
+    if kind == "trumpet":
+        n = int(0.9 * SR); t = np.arange(n) / SR
+        f = 300 + 250 * np.sin(np.pi * t / t[-1])
+        ph = 2 * np.pi * np.cumsum(f) / SR
+        x = sum(np.sin(h * ph) / h for h in range(1, 9)) * env_adsr(n, 0.05, 0.1, 0.8, 0.2)
+        return lowpass(x, 3000) / 1.8 * 0.7
+    if kind == "blub":
+        out = np.zeros(int(0.6 * SR))
+        for k in range(3):
+            n = int(0.08 * SR); t = np.arange(n) / SR
+            add_at(out, np.sin(2 * np.pi * np.cumsum(np.linspace(300, 900, n)) / SR) * np.exp(-t * 30) * 0.5, k * 0.15)
+        return out
+    if kind in ("honk", "beep"):
+        n = int(0.22 * SR); t = np.arange(n) / SR
+        tone = (np.sign(np.sin(2 * np.pi * 440 * t)) + np.sign(np.sin(2 * np.pi * 554 * t))) * 0.15 * env_adsr(n, 0.01, 0.02, 0.9, 0.03)
+        tone = lowpass(tone, 2500)
+        return np.concatenate([tone, np.zeros(int(0.1 * SR)), tone])
+    if kind == "choochoo":
+        n = int(0.7 * SR); t = np.arange(n) / SR
+        wh = (np.sin(2 * np.pi * 740 * t) + np.sin(2 * np.pi * 932 * t)) * 0.25 * env_adsr(n, 0.05, 0.05, 0.9, 0.2)
+        out = np.zeros(int(1.6 * SR)); add_at(out, wh, 0)
+        for k in range(4):
+            m = int(0.15 * SR); tt = np.arange(m) / SR
+            add_at(out, bandpass(np.random.randn(m), 300, 2500) * np.exp(-tt * 25) * 0.4, 0.75 + k * 0.2)
+        return out
+    if kind == "vroom":
+        n = int(1.0 * SR); t = np.arange(n) / SR
+        f = 70 + 60 * np.sin(np.pi * t / t[-1])
+        x = np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) * 0.3 + lowpass(np.random.randn(n), 400) * 0.2
+        return lowpass(x, 900) * np.sin(np.pi * t / t[-1]) * 0.8
+    if kind == "jet":
+        n = int(1.2 * SR); t = np.arange(n) / SR
+        return bandpass(np.random.randn(n), 600, 5000) * np.sin(np.pi * t / t[-1]) ** 2 * 0.3
+    if kind == "brush":
+        n = int(0.8 * SR); t = np.arange(n) / SR
+        return highpass(np.random.randn(n), 3000) * (0.5 + 0.5 * np.sin(2 * np.pi * 8 * t)) * 0.2
+    return np.zeros(1)
+
+
+CREATURE_SOUNDS = {"cow": "moo", "cat": "meow", "dog": "woof", "duck": "quack", "pig": "oink", "lion": "roar",
+                   "frog": "ribbit", "bird": "tweet", "chick": "peep", "elephant": "trumpet", "fish": "blub",
+                   "car": "vroom", "bus": "honk", "truck": "honk", "train": "choochoo", "plane": "jet", "boat": "splash"}
+
+
+# ---------------------------------------------------------------- narrator (espeak-ng, optional)
+_SPEAK_CACHE = {}
+
+
+def speak(text):
+    """A friendly narrator voice for single learning words. Returns None when espeak-ng is missing."""
+    import shutil, subprocess, tempfile
+    from scipy.io import wavfile
+    from scipy.signal import resample_poly
+    if text in _SPEAK_CACHE:
+        return _SPEAK_CACHE[text]
+    exe = shutil.which("espeak-ng") or shutil.which("espeak")
+    if not exe:
+        return None
+    f = tempfile.mktemp(suffix=".wav")
+    subprocess.run([exe, "-v", "en-us+f3", "-s", "125", "-p", "75", "-a", "180", "-w", f, text], check=True, capture_output=True)
+    sr, x = wavfile.read(f)
+    x = x.astype(np.float64)
+    if x.ndim > 1:
+        x = x.mean(axis=1)
+    x = resample_poly(x, SR, sr)
+    x = lowpass(x, 6000)
+    x = x / (np.abs(x).max() + 1e-9) * 0.9
+    _SPEAK_CACHE[text] = x
+    return x
 
 
 # ---------------------------------------------------------------- music
@@ -362,6 +475,11 @@ def build_soundtrack(duration, music_mood, music_seed, voice_events, sfx_events,
             add_at(voice, jingle(), t)
             add_at(voice_by["dudi"], np.abs(synth_babble("dudi dudi", "dudi", 1.1)), t + 0.35)
             add_at(voice_by["damdam"], np.abs(synth_babble("dam dam!", "damdam", 1.0)), t + 1.15)
+            continue
+        if who == "narrator":
+            s = speak(text)
+            if s is not None:
+                add_at(voice, s * 0.95, t)
             continue
         who = who if who in VOICES else "dudi"
         s = synth_babble(text, who)

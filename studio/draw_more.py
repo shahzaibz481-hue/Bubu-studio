@@ -1,0 +1,291 @@
+"""More things to learn about: animals, vehicles, shapes, letters and habits props.
+Every drawing is original vector art. (x, y) is the bottom-centre on the ground, s the size in px."""
+import math
+
+import cairo
+
+from draw import CHEEK, EYE_DARK, col, ellipse, fill_stroke, hexc, heart_path, rounded_rect, star_path
+
+TAU = 2 * math.pi
+
+
+def _eyes(ctx, x, y, s, gap=0.16, r=0.07):
+    for side in (-1, 1):
+        ex = x + side * s * gap
+        ellipse(ctx, ex, y, s * r, s * r * 1.15); fill_stroke(ctx, hexc("#FFFFFF"), EYE_DARK, s * 0.012)
+        ellipse(ctx, ex + s * 0.01, y + s * 0.01, s * r * 0.6, s * r * 0.7); ctx.set_source_rgba(*EYE_DARK); ctx.fill()
+        ellipse(ctx, ex - s * r * 0.15, y - s * r * 0.3, s * r * 0.22, s * r * 0.22); ctx.set_source_rgba(1, 1, 1, 1); ctx.fill()
+
+
+def _cheeks(ctx, x, y, s, gap=0.27):
+    for side in (-1, 1):
+        ellipse(ctx, x + side * s * gap, y, s * 0.06, s * 0.04); ctx.set_source_rgba(*CHEEK); ctx.fill()
+
+
+def _smile(ctx, x, y, s, w=0.1, open_=0.0):
+    ctx.set_source_rgba(*EYE_DARK); ctx.set_line_width(s * 0.02); ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    if open_ > 0.1:
+        ellipse(ctx, x, y + s * 0.02, s * w * 0.8, s * w * 0.6 * open_); ctx.fill()
+    else:
+        ctx.arc(x, y - s * w * 0.4, s * w, 0.2 * math.pi, 0.8 * math.pi); ctx.stroke()
+
+
+def _feet(ctx, x, y, s, c, gap=0.2):
+    for side in (-1, 1):
+        ellipse(ctx, x + side * s * gap, y - s * 0.05, s * 0.11, s * 0.06); fill_stroke(ctx, c, (0, 0, 0, 0.25), s * 0.015)
+
+
+# ------------------------------------------------------------------ animals
+def animal(ctx, kind, x, y, s, t):
+    bob = abs(math.sin(t * 4)) * s * 0.03
+    y = y - bob
+    lw = s * 0.02
+    o = (0, 0, 0, 0.3)
+    if kind == "cat":
+        c = hexc("#FFB35C")
+        _feet(ctx, x, y, s, c)
+        for side in (-1, 1):  # ears
+            ctx.move_to(x + side * s * 0.12, y - s * 0.8); ctx.line_to(x + side * s * 0.36, y - s * 1.02); ctx.line_to(x + side * s * 0.36, y - s * 0.68); ctx.close_path()
+            fill_stroke(ctx, c, o, lw)
+        ellipse(ctx, x, y - s * 0.45, s * 0.4, s * 0.4); fill_stroke(ctx, c, o, lw)
+        ctx.set_source_rgba(0.6, 0.35, 0.1, 0.6); ctx.set_line_width(s * 0.03)
+        for k in (-1, 0, 1):
+            ctx.move_to(x + k * s * 0.08, y - s * 0.84); ctx.line_to(x + k * s * 0.08, y - s * 0.74); ctx.stroke()
+        _eyes(ctx, x, y - s * 0.5, s); _cheeks(ctx, x, y - s * 0.38, s)
+        ellipse(ctx, x, y - s * 0.4, s * 0.04, s * 0.03); ctx.set_source_rgba(*hexc("#FF7EB6")); ctx.fill()
+        ctx.set_source_rgba(*EYE_DARK); ctx.set_line_width(s * 0.012)
+        for side in (-1, 1):
+            for k in (-1, 1):
+                ctx.move_to(x + side * s * 0.12, y - s * 0.38); ctx.line_to(x + side * s * 0.36, y - s * 0.38 + k * s * 0.05); ctx.stroke()
+        _smile(ctx, x, y - s * 0.32, s, 0.06)
+    elif kind == "dog":
+        c = hexc("#C68B59")
+        _feet(ctx, x, y, s, c)
+        ellipse(ctx, x, y - s * 0.45, s * 0.4, s * 0.4); fill_stroke(ctx, c, o, lw)
+        for side in (-1, 1):
+            ctx.save(); ctx.translate(x + side * s * 0.36, y - s * 0.6); ctx.rotate(side * (0.3 + 0.1 * math.sin(t * 6)))
+            ellipse(ctx, 0, s * 0.12, s * 0.12, s * 0.24); fill_stroke(ctx, hexc("#8A5A35"), o, lw); ctx.restore()
+        ellipse(ctx, x, y - s * 0.32, s * 0.2, s * 0.14); fill_stroke(ctx, hexc("#F1D3B5"))
+        _eyes(ctx, x, y - s * 0.55, s, 0.15)
+        ellipse(ctx, x, y - s * 0.38, s * 0.06, s * 0.045); ctx.set_source_rgba(*EYE_DARK); ctx.fill()
+        _smile(ctx, x, y - s * 0.27, s, 0.06)
+        ellipse(ctx, x + s * 0.03, y - s * 0.2, s * 0.04, s * 0.06); ctx.set_source_rgba(*hexc("#FF7EB6")); ctx.fill()
+    elif kind == "cow":
+        c = hexc("#FFFFFF")
+        _feet(ctx, x, y, s, hexc("#555555"))
+        for side in (-1, 1):
+            ctx.move_to(x + side * s * 0.2, y - s * 0.8); ctx.curve_to(x + side * s * 0.3, y - s * 1.0, x + side * s * 0.4, y - s * 0.95, x + side * s * 0.38, y - s * 0.88)
+            ctx.set_source_rgba(*hexc("#E8D9A8")); ctx.set_line_width(s * 0.06); ctx.set_line_cap(cairo.LINE_CAP_ROUND); ctx.stroke()
+            ellipse(ctx, x + side * s * 0.44, y - s * 0.62, s * 0.12, s * 0.06); fill_stroke(ctx, c, o, lw)
+        ellipse(ctx, x, y - s * 0.45, s * 0.38, s * 0.42); fill_stroke(ctx, c, o, lw)
+        ctx.save(); ellipse(ctx, x, y - s * 0.45, s * 0.38, s * 0.42); ctx.clip()
+        for (dx, dy, r) in ((-0.25, -0.7, 0.12), (0.22, -0.5, 0.1), (-0.3, -0.3, 0.08)):
+            ellipse(ctx, x + dx * s, y + dy * s, r * s, r * s * 0.8); ctx.set_source_rgba(0.15, 0.15, 0.15, 1); ctx.fill()
+        ctx.restore()
+        _eyes(ctx, x, y - s * 0.56, s, 0.14)
+        ellipse(ctx, x, y - s * 0.26, s * 0.24, s * 0.14); fill_stroke(ctx, hexc("#FFB3C6"), o, lw * 0.6)
+        for side in (-1, 1):
+            ellipse(ctx, x + side * s * 0.08, y - s * 0.27, s * 0.03, s * 0.04); ctx.set_source_rgba(0.5, 0.2, 0.3, 1); ctx.fill()
+    elif kind == "lion":
+        n = 14
+        for i in range(n):
+            a = i * TAU / n + t * 0.3
+            ellipse(ctx, x + math.cos(a) * s * 0.4, y - s * 0.5 + math.sin(a) * s * 0.4, s * 0.15, s * 0.15)
+            ctx.set_source_rgba(*hexc("#E07B24")); ctx.fill()
+        _feet(ctx, x, y, s, hexc("#F4C04E"))
+        ellipse(ctx, x, y - s * 0.5, s * 0.36, s * 0.36); fill_stroke(ctx, hexc("#F4C04E"), o, lw)
+        _eyes(ctx, x, y - s * 0.56, s, 0.13); _cheeks(ctx, x, y - s * 0.42, s, 0.22)
+        ctx.move_to(x - s * 0.06, y - s * 0.44); ctx.line_to(x + s * 0.06, y - s * 0.44); ctx.line_to(x, y - s * 0.38); ctx.close_path(); ctx.set_source_rgba(*hexc("#7A3E12")); ctx.fill()
+        _smile(ctx, x, y - s * 0.32, s, 0.07)
+    elif kind == "elephant":
+        c = hexc("#A9B8D0")
+        _feet(ctx, x, y, s, c, 0.22)
+        for side in (-1, 1):
+            ellipse(ctx, x + side * s * 0.4, y - s * 0.55, s * 0.24, s * 0.28); fill_stroke(ctx, c, o, lw)
+            ellipse(ctx, x + side * s * 0.4, y - s * 0.55, s * 0.15, s * 0.18); ctx.set_source_rgba(*hexc("#FFB3C6")); ctx.fill()
+        ellipse(ctx, x, y - s * 0.5, s * 0.34, s * 0.38); fill_stroke(ctx, c, o, lw)
+        sw = math.sin(t * 3) * s * 0.08
+        ctx.move_to(x, y - s * 0.4); ctx.curve_to(x, y - s * 0.15, x + sw, y - s * 0.05, x + s * 0.12 + sw, y - s * 0.12)
+        ctx.set_source_rgba(*c); ctx.set_line_width(s * 0.12); ctx.set_line_cap(cairo.LINE_CAP_ROUND); ctx.stroke()
+        _eyes(ctx, x, y - s * 0.6, s, 0.13); _cheeks(ctx, x, y - s * 0.45, s, 0.22)
+    elif kind == "frog":
+        c = hexc("#6CCB4E")
+        _feet(ctx, x, y, s, c, 0.25)
+        ellipse(ctx, x, y - s * 0.35, s * 0.42, s * 0.3); fill_stroke(ctx, c, o, lw)
+        for side in (-1, 1):
+            ellipse(ctx, x + side * s * 0.2, y - s * 0.62, s * 0.13, s * 0.13); fill_stroke(ctx, c, o, lw)
+        _eyes(ctx, x, y - s * 0.63, s, 0.2, 0.08)
+        ctx.set_source_rgba(*EYE_DARK); ctx.set_line_width(s * 0.02)
+        ctx.arc(x, y - s * 0.45, s * 0.22, 0.15 * math.pi, 0.85 * math.pi); ctx.stroke()
+        _cheeks(ctx, x, y - s * 0.38, s, 0.28)
+    elif kind == "pig":
+        c = hexc("#FFB3C6")
+        _feet(ctx, x, y, s, hexc("#F08CAA"))
+        for side in (-1, 1):
+            ctx.move_to(x + side * s * 0.12, y - s * 0.78); ctx.line_to(x + side * s * 0.34, y - s * 0.9); ctx.line_to(x + side * s * 0.32, y - s * 0.68); ctx.close_path()
+            fill_stroke(ctx, c, o, lw)
+        ellipse(ctx, x, y - s * 0.45, s * 0.4, s * 0.38); fill_stroke(ctx, c, o, lw)
+        _eyes(ctx, x, y - s * 0.56, s, 0.16)
+        ellipse(ctx, x, y - s * 0.38, s * 0.13, s * 0.09); fill_stroke(ctx, hexc("#FF8FB1"), o, lw * 0.6)
+        for side in (-1, 1):
+            ellipse(ctx, x + side * s * 0.045, y - s * 0.38, s * 0.025, s * 0.035); ctx.set_source_rgba(0.6, 0.2, 0.35, 1); ctx.fill()
+        _smile(ctx, x, y - s * 0.24, s, 0.06)
+    elif kind == "chick":
+        c = hexc("#FFE14D")
+        _feet(ctx, x, y, s * 0.8, hexc("#FF9F2E"))
+        ellipse(ctx, x, y - s * 0.32, s * 0.3, s * 0.3); fill_stroke(ctx, c, o, lw)
+        flap = math.sin(t * 12) * 0.4
+        for side in (-1, 1):
+            ctx.save(); ctx.translate(x + side * s * 0.28, y - s * 0.32); ctx.rotate(side * flap)
+            ellipse(ctx, side * s * 0.06, 0, s * 0.1, s * 0.06); fill_stroke(ctx, c, o, lw); ctx.restore()
+        _eyes(ctx, x, y - s * 0.38, s, 0.1, 0.05)
+        ctx.move_to(x - s * 0.05, y - s * 0.3); ctx.line_to(x + s * 0.05, y - s * 0.3); ctx.line_to(x, y - s * 0.24); ctx.close_path(); ctx.set_source_rgba(*hexc("#FF8A2B")); ctx.fill()
+    elif kind == "fish":
+        sw = math.sin(t * 6) * 0.2
+        ctx.save(); ctx.translate(x, y - s * 0.45)
+        ctx.move_to(s * 0.3, 0); ctx.line_to(s * 0.55, -s * 0.18 + sw * s * 0.1); ctx.line_to(s * 0.55, s * 0.18 + sw * s * 0.1); ctx.close_path()
+        fill_stroke(ctx, hexc("#FF7A33"), o, lw)
+        ellipse(ctx, 0, 0, s * 0.36, s * 0.24); fill_stroke(ctx, hexc("#FFA24D"), o, lw)
+        ctx.restore()
+        _eyes(ctx, x - s * 0.18, y - s * 0.5, s, 0.0, 0.07)
+        _smile(ctx, x - s * 0.28, y - s * 0.38, s, 0.05)
+    elif kind == "bird":
+        c = hexc("#5BB8FF")
+        ellipse(ctx, x, y - s * 0.4, s * 0.28, s * 0.26); fill_stroke(ctx, c, o, lw)
+        flap = math.sin(t * 14) * 0.5
+        ctx.save(); ctx.translate(x - s * 0.15, y - s * 0.4); ctx.rotate(-0.5 + flap)
+        ellipse(ctx, -s * 0.12, 0, s * 0.16, s * 0.08); fill_stroke(ctx, hexc("#3A8FD6"), o, lw); ctx.restore()
+        _eyes(ctx, x + s * 0.08, y - s * 0.46, s, 0.0, 0.06)
+        ctx.move_to(x + s * 0.26, y - s * 0.42); ctx.line_to(x + s * 0.4, y - s * 0.38); ctx.line_to(x + s * 0.26, y - s * 0.34); ctx.close_path(); ctx.set_source_rgba(*hexc("#FF9F2E")); ctx.fill()
+
+
+ANIMALS = ["cow", "dog", "cat", "duck", "pig", "chick", "lion", "elephant", "frog", "fish", "bird"]
+
+
+# ------------------------------------------------------------------ vehicles
+def vehicle(ctx, kind, x, y, s, t, color=None):
+    lw = s * 0.025
+    o = (0, 0, 0, 0.3)
+    bob = abs(math.sin(t * 10)) * s * 0.015
+
+    def wheel(cx, cy, r):
+        ctx.save(); ctx.translate(cx, cy); ctx.rotate(t * 8)
+        ctx.arc(0, 0, r, 0, TAU); fill_stroke(ctx, hexc("#333333"))
+        ctx.arc(0, 0, r * 0.45, 0, TAU); fill_stroke(ctx, hexc("#CCCCCC"))
+        ctx.rectangle(-r * 0.08, -r * 0.9, r * 0.16, r * 0.5); ctx.set_source_rgba(0.85, 0.85, 0.85, 1); ctx.fill()
+        ctx.restore()
+
+    if kind == "bus":
+        y2 = y - bob
+        rounded_rect(ctx, x - s * 0.75, y2 - s * 0.75, s * 1.5, s * 0.6, s * 0.1); fill_stroke(ctx, col(color or "yellow"), o, lw)
+        for i in range(4):
+            rounded_rect(ctx, x - s * 0.65 + i * s * 0.33, y2 - s * 0.68, s * 0.25, s * 0.22, s * 0.04); ctx.set_source_rgba(0.8, 0.95, 1, 1); ctx.fill()
+        ctx.rectangle(x - s * 0.75, y2 - s * 0.36, s * 1.5, s * 0.05); ctx.set_source_rgba(0.2, 0.2, 0.2, 0.6); ctx.fill()
+        _eyes(ctx, x + s * 0.55, y2 - s * 0.55, s * 0.6, 0.12, 0.08)
+        wheel(x - s * 0.45, y - s * 0.14, s * 0.14); wheel(x + s * 0.45, y - s * 0.14, s * 0.14)
+    elif kind == "train":
+        y2 = y - bob
+        rounded_rect(ctx, x - s * 0.7, y2 - s * 0.55, s * 0.9, s * 0.4, s * 0.06); fill_stroke(ctx, col(color or "red"), o, lw)
+        rounded_rect(ctx, x - s * 0.7, y2 - s * 0.85, s * 0.4, s * 0.32, s * 0.05); fill_stroke(ctx, col(color or "red"), o, lw)
+        rounded_rect(ctx, x - s * 0.63, y2 - s * 0.78, s * 0.26, s * 0.18, s * 0.03); ctx.set_source_rgba(0.8, 0.95, 1, 1); ctx.fill()
+        ctx.rectangle(x + s * 0.0, y2 - s * 0.8, s * 0.12, s * 0.25); fill_stroke(ctx, hexc("#333333"))
+        for k in range(3):  # smoke puffs
+            ph = (t * 0.8 + k / 3) % 1
+            ctx.arc(x + s * 0.06 - ph * s * 0.3, y2 - s * 0.85 - ph * s * 0.5, s * (0.06 + 0.08 * ph), 0, TAU)
+            ctx.set_source_rgba(0.9, 0.9, 0.95, 1 - ph); ctx.fill()
+        rounded_rect(ctx, x + s * 0.25, y2 - s * 0.5, s * 0.5, s * 0.35, s * 0.05); fill_stroke(ctx, col("blue"), o, lw)
+        _eyes(ctx, x + s * 0.1, y2 - s * 0.4, s * 0.5, 0.12, 0.08)
+        for wx in (-0.55, -0.2, 0.35, 0.65):
+            wheel(x + wx * s, y - s * 0.1, s * 0.1)
+    elif kind == "plane":
+        y2 = y - s * 0.4 + math.sin(t * 2) * s * 0.04
+        ctx.move_to(x - s * 0.1, y2); ctx.line_to(x - s * 0.35, y2 + s * 0.35); ctx.line_to(x + s * 0.05, y2 + s * 0.05); ctx.close_path(); fill_stroke(ctx, col("blue"), o, lw)
+        ellipse(ctx, x, y2, s * 0.7, s * 0.16); fill_stroke(ctx, col(color or "white"), o, lw)
+        ctx.move_to(x - s * 0.55, y2); ctx.line_to(x - s * 0.72, y2 - s * 0.3); ctx.line_to(x - s * 0.45, y2 - s * 0.05); ctx.close_path(); fill_stroke(ctx, col("red"), o, lw)
+        ctx.move_to(x - s * 0.1, y2); ctx.line_to(x - s * 0.35, y2 - s * 0.35); ctx.line_to(x + s * 0.05, y2 - s * 0.05); ctx.close_path(); fill_stroke(ctx, col("blue"), o, lw)
+        for i in range(4):
+            ctx.arc(x - s * 0.25 + i * s * 0.15, y2 - s * 0.03, s * 0.04, 0, TAU); ctx.set_source_rgba(0.6, 0.85, 1, 1); ctx.fill()
+        _eyes(ctx, x + s * 0.5, y2 - s * 0.02, s * 0.5, 0.0, 0.09)
+    elif kind == "truck":
+        y2 = y - bob
+        rounded_rect(ctx, x - s * 0.75, y2 - s * 0.7, s * 0.95, s * 0.55, s * 0.05); fill_stroke(ctx, col(color or "green"), o, lw)
+        rounded_rect(ctx, x + s * 0.22, y2 - s * 0.6, s * 0.5, s * 0.45, s * 0.1); fill_stroke(ctx, col("orange"), o, lw)
+        rounded_rect(ctx, x + s * 0.4, y2 - s * 0.55, s * 0.24, s * 0.18, s * 0.04); ctx.set_source_rgba(0.8, 0.95, 1, 1); ctx.fill()
+        wheel(x - s * 0.5, y - s * 0.14, s * 0.14); wheel(x + s * 0.5, y - s * 0.14, s * 0.14)
+    elif kind == "boat":
+        y2 = y - s * 0.15 + math.sin(t * 2.5) * s * 0.04
+        ctx.move_to(x - s * 0.6, y2 - s * 0.25); ctx.line_to(x + s * 0.6, y2 - s * 0.25); ctx.line_to(x + s * 0.4, y2); ctx.line_to(x - s * 0.4, y2); ctx.close_path()
+        fill_stroke(ctx, col(color or "red"), o, lw)
+        ctx.rectangle(x - s * 0.02, y2 - s * 0.95, s * 0.04, s * 0.7); ctx.set_source_rgba(0.45, 0.3, 0.2, 1); ctx.fill()
+        ctx.move_to(x + s * 0.03, y2 - s * 0.92); ctx.line_to(x + s * 0.45, y2 - s * 0.35); ctx.line_to(x + s * 0.03, y2 - s * 0.35); ctx.close_path(); fill_stroke(ctx, hexc("#FFFFFF"), o, lw)
+        for i in range(-3, 4):
+            ctx.arc(x + i * s * 0.2, y2 + s * 0.02, s * 0.1, math.pi, TAU); ctx.set_source_rgba(0.35, 0.65, 1, 0.9); ctx.fill()
+
+
+VEHICLES = ["car", "bus", "train", "plane", "truck", "boat"]
+
+
+# ------------------------------------------------------------------ shapes with faces
+def shape(ctx, kind, x, y, s, t, color=None):
+    cy = y - s * 0.5
+    r = s * 0.45
+    lw = s * 0.03
+    o = (0, 0, 0, 0.35)
+    c = col(color or "blue")
+    ctx.save(); ctx.translate(x, cy); ctx.rotate(math.sin(t * 2) * 0.08)
+    if kind == "circle":
+        ctx.arc(0, 0, r, 0, TAU)
+    elif kind == "square":
+        rounded_rect(ctx, -r, -r, 2 * r, 2 * r, r * 0.12)
+    elif kind == "triangle":
+        ctx.move_to(0, -r * 1.05); ctx.line_to(r * 1.05, r * 0.85); ctx.line_to(-r * 1.05, r * 0.85); ctx.close_path()
+    elif kind == "rectangle":
+        rounded_rect(ctx, -r * 1.3, -r * 0.7, 2.6 * r, 1.4 * r, r * 0.1)
+    elif kind == "star":
+        star_path(ctx, 0, 0, r * 1.1, 5, 0.48)
+    elif kind == "heart":
+        heart_path(ctx, 0, r * 0.15, r * 1.2)
+    elif kind == "oval":
+        ellipse(ctx, 0, 0, r * 1.25, r * 0.8)
+    elif kind == "diamond":
+        ctx.move_to(0, -r * 1.1); ctx.line_to(r * 0.8, 0); ctx.line_to(0, r * 1.1); ctx.line_to(-r * 0.8, 0); ctx.close_path()
+    fill_stroke(ctx, c, o, lw)
+    ctx.restore()
+    _eyes(ctx, x, cy - s * 0.02, s, 0.13, 0.07)
+    _smile(ctx, x, cy + s * 0.12, s, 0.07)
+
+
+SHAPES = ["circle", "square", "triangle", "rectangle", "star", "heart", "oval", "diamond"]
+
+
+# ------------------------------------------------------------------ habits props
+def habit_prop(ctx, kind, x, y, s, t, color=None):
+    lw = s * 0.03
+    if kind == "toothbrush":
+        ctx.save(); ctx.translate(x, y - s * 0.5); ctx.rotate(-0.6 + math.sin(t * 12) * 0.15)
+        rounded_rect(ctx, -s * 0.06, -s * 0.1, s * 0.12, s * 0.8, s * 0.05); fill_stroke(ctx, col(color or "blue"), (0, 0, 0, 0.3), lw)
+        rounded_rect(ctx, -s * 0.08, -s * 0.35, s * 0.16, s * 0.25, s * 0.03); fill_stroke(ctx, hexc("#FFFFFF"), (0, 0, 0, 0.3), lw)
+        ctx.restore()
+    elif kind == "soap":
+        rounded_rect(ctx, x - s * 0.35, y - s * 0.3, s * 0.7, s * 0.3, s * 0.12); fill_stroke(ctx, col(color or "pink"), (0, 0, 0, 0.3), lw)
+        for i in range(3):
+            ph = (t * 0.7 + i / 3) % 1
+            ctx.arc(x - s * 0.2 + i * s * 0.2, y - s * 0.35 - ph * s * 0.6, s * (0.05 + 0.05 * ph), 0, TAU)
+            ctx.set_source_rgba(0.8, 0.9, 1, 1 - ph); ctx.fill()
+    elif kind == "toybox":
+        rounded_rect(ctx, x - s * 0.6, y - s * 0.6, s * 1.2, s * 0.6, s * 0.08); fill_stroke(ctx, col(color or "orange"), (0, 0, 0, 0.3), lw)
+        ctx.rectangle(x - s * 0.6, y - s * 0.45, s * 1.2, s * 0.08); ctx.set_source_rgba(1, 1, 1, 0.6); ctx.fill()
+        star_path(ctx, x, y - s * 0.25, s * 0.12); ctx.set_source_rgba(*col("yellow")); ctx.fill()
+
+
+def draw(ctx, kind, x, y, s, t, color=None, extra=None):
+    """Fallback for draw.draw_prop: returns True if it drew something."""
+    if kind in ANIMALS and kind != "duck":
+        animal(ctx, kind, x, y, s, t); return True
+    if kind in VEHICLES and kind != "car":
+        vehicle(ctx, kind, x, y, s, t, color); return True
+    if kind.startswith("shape_"):
+        shape(ctx, kind[6:], x, y, s, t, color); return True
+    if kind in ("toothbrush", "soap", "toybox"):
+        habit_prop(ctx, kind, x, y, s, t, color); return True
+    return False

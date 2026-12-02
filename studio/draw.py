@@ -236,7 +236,7 @@ CHAR_DRAW = {"dudi": draw_dudi, "damdam": draw_damdam}
 
 
 # =================================================================== props
-def draw_prop(ctx, kind, x, y, s, t, color="red", extra=None):
+def _draw_prop_base(ctx, kind, x, y, s, t, color="red", extra=None):
     """(x,y) = bottom-centre for ground props, centre for floating props. s = size in px."""
     extra = extra or {}
     lw = s * 0.035
@@ -390,6 +390,14 @@ def draw_prop(ctx, kind, x, y, s, t, color="red", extra=None):
             bx = x - s * 0.8 + i * s * 0.2
             ctx.arc(bx, y - s * 0.6 + math.sin(t * 3 + i) * s * 0.02, s * 0.12, 0, TAU)
         ctx.set_source_rgba(0.9, 0.97, 1, 1); ctx.fill()
+
+
+def draw_prop(ctx, kind, x, y, s, t, color="red", extra=None):
+    import draw_more
+    ctx.new_path()  # never connect to a leftover text/path point
+    if draw_more.draw(ctx, kind, x, y, s, t, color, extra):
+        return
+    _draw_prop_base(ctx, kind, x, y, s, t, color, extra)
 
 
 def draw_sun(ctx, x, y, r, t, face=True):
