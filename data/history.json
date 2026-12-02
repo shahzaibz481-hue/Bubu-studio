@@ -1,1 +1,22 @@
-[{"date":"2026-12-02","batch":"manual","main":"snow","shorts":["snow","snow"],"status":"published"}]
+[
+ {
+  "date": "2026-12-02",
+  "batch": "manual",
+  "main": "snow",
+  "shorts": [
+   "snow",
+   "snow"
+  ],
+  "status": "published"
+ },
+ {
+  "date": "2026-12-02",
+  "batch": "20261202",
+  "main": "birthday",
+  "shorts": [
+   "abc",
+   "bedtime"
+  ],
+  "status": "waiting"
+ }
+]
