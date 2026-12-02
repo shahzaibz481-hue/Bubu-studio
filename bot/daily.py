@@ -65,6 +65,11 @@ def update_dashboard(batch, today, meta, times, topics):
     save(p, d)
 
 
+def release_exists(batch):
+    r = subprocess.run(["gh", "release", "view", f"batch-{batch}"], capture_output=True, text=True)
+    return r.returncode == 0
+
+
 def short1_range(story, max_len=40):
     total, n = 0.0, 0
     for sc in story["scenes"]:
@@ -80,6 +85,9 @@ def make_batch(seed_bump=0, dry=False):
     os.environ["STUDIO_BRAND"] = brand
     today = dt.datetime.now(PKT).date()
     batch = today.strftime("%Y%m%d") + (f"r{seed_bump}" if seed_bump else "")
+    if not dry and release_exists(batch):  # a second set on the same day gets its own id
+        batch += dt.datetime.now(PKT).strftime("t%H%M")
+        seed_bump = seed_bump or int(dt.datetime.now(PKT).strftime("%H%M"))
     seed = today.toordinal() * 10 + seed_bump
     history = load(HISTORY, [])
 
