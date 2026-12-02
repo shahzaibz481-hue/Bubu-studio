@@ -1,0 +1,53 @@
+{
+ "updated": "2026-12-02T16:17+00:00",
+ "videos": [
+  {
+   "id": "scPYRaP5CL4",
+   "topic": "birthday",
+   "kind": "main",
+   "views": 0,
+   "likes": 0,
+   "age_days": 0.1,
+   "views_per_day": 0.0,
+   "live": true
+  },
+  {
+   "id": "CQIxmlLPRvI",
+   "topic": "snow",
+   "kind": "main",
+   "views": 1,
+   "likes": 0,
+   "age_days": 0.1,
+   "views_per_day": 1.0,
+   "live": true
+  }
+ ],
+ "categories": {
+  "birthday": {
+   "videos": 1,
+   "judged": 0,
+   "views": 0,
+   "likes": 0,
+   "vpd_sum": 0.0,
+   "eng_sum": 0.0,
+   "name": "Surprise Birthday Party",
+   "format": "story",
+   "avg_views_per_day": null,
+   "engagement": null,
+   "score": null
+  },
+  "snow": {
+   "videos": 1,
+   "judged": 0,
+   "views": 1,
+   "likes": 0,
+   "vpd_sum": 0.0,
+   "eng_sum": 0.0,
+   "name": "First Snow Day",
+   "format": "story",
+   "avg_views_per_day": null,
+   "engagement": null,
+   "score": null
+  }
+ }
+}

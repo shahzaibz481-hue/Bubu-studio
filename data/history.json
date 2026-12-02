@@ -28,5 +28,15 @@
    "bath"
   ],
   "status": "cancelled"
+ },
+ {
+  "date": "2026-12-02",
+  "batch": "20261202t2117",
+  "main": "colors",
+  "shorts": [
+   "numbers",
+   "fruits"
+  ],
+  "status": "waiting"
  }
 ]
