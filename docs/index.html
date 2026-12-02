@@ -13,11 +13,17 @@
  --bg:#0E0B16;--bg2:#151022;--glass:rgba(255,255,255,.055);--glass2:rgba(255,255,255,.09);--stroke:rgba(255,255,255,.10);
  --ink:#F4F0FF;--soft:#A79DBF;--mute:#6F6688;
  --mint:#7FE0C0;--lav:#C9A7EB;--pink:#FF6FAE;--yel:#FFD43B;--sky:#7CC8FF;
- --r:26px;--ease:cubic-bezier(.2,.8,.2,1)}
+ --r:26px;--ease:cubic-bezier(.2,.8,.2,1);
+ --a1:#2fe0b0;--a2:#9b6dff;--a3:#ff5fa8}
+:root[data-accent=ocean]{--a1:#3fb8ff;--a2:#5a6bff;--a3:#3ee6d0;--mint:#7CC8FF;--lav:#9AA8FF;--pink:#3EE6D0}
+:root[data-accent=sunset]{--a1:#ff9a3c;--a2:#ff5f6d;--a3:#ffc93c;--mint:#FFB36B;--lav:#FF8A9A;--pink:#FFD45C}
+:root[data-accent=candy]{--a1:#ff7ac6;--a2:#b388ff;--a3:#7afcff;--mint:#FF9AD5;--lav:#C9A7FF;--pink:#7AFCFF}
+:root[data-accent=forest]{--a1:#5ee28a;--a2:#2fb7a0;--a3:#c7f464;--mint:#8BE8A8;--lav:#7FD6C4;--pink:#D4F27A}
 @media (prefers-color-scheme:light){:root:not([data-theme=dark]){
  --bg:#F6F3FF;--bg2:#FFFFFF;--glass:rgba(255,255,255,.65);--glass2:rgba(255,255,255,.85);--stroke:rgba(60,30,110,.10);
  --ink:#1D1530;--soft:#5E5479;--mute:#8F86A8}}
-:root[data-theme=light]{--bg:#F6F3FF;--bg2:#FFFFFF;--glass:rgba(255,255,255,.65);--glass2:rgba(255,255,255,.85);--stroke:rgba(60,30,110,.10);--ink:#1D1530;--soft:#5E5479;--mute:#8F86A8}
+:root[data-theme=dark]{--bg:#0E0B16;--bg2:#151022;--glass:rgba(255,255,255,.055);--glass2:rgba(255,255,255,.09);--stroke:rgba(255,255,255,.10);--ink:#F4F0FF;--soft:#A79DBF;--mute:#6F6688;color-scheme:dark}
+:root[data-theme=light]{color-scheme:light;--bg:#F6F3FF;--bg2:#FFFFFF;--glass:rgba(255,255,255,.65);--glass2:rgba(255,255,255,.85);--stroke:rgba(60,30,110,.10);--ink:#1D1530;--soft:#5E5479;--mute:#8F86A8}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -26,9 +32,9 @@ a{color:inherit}
 /* aurora background */
 .aurora{position:fixed;inset:-20vmax;z-index:-1;filter:blur(70px) saturate(130%);opacity:.55;pointer-events:none}
 .aurora i{position:absolute;width:48vmax;height:48vmax;border-radius:50%;mix-blend-mode:screen}
-.aurora i:nth-child(1){background:radial-gradient(circle,#2fe0b0 0,transparent 60%);left:5%;top:0}
-.aurora i:nth-child(2){background:radial-gradient(circle,#9b6dff 0,transparent 60%);right:0;top:10%}
-.aurora i:nth-child(3){background:radial-gradient(circle,#ff5fa8 0,transparent 60%);left:30%;bottom:0}
+.aurora i:nth-child(1){background:radial-gradient(circle,var(--a1) 0,transparent 60%);left:5%;top:0}
+.aurora i:nth-child(2){background:radial-gradient(circle,var(--a2) 0,transparent 60%);right:0;top:10%}
+.aurora i:nth-child(3){background:radial-gradient(circle,var(--a3) 0,transparent 60%);left:30%;bottom:0}
 @media (prefers-reduced-motion:no-preference){
  .aurora i:nth-child(1){animation:drift1 22s var(--ease) infinite alternate}.aurora i:nth-child(2){animation:drift2 26s var(--ease) infinite alternate}
  .aurora i:nth-child(3){animation:drift3 30s var(--ease) infinite alternate}
@@ -54,6 +60,21 @@ nav{position:sticky;top:0;z-index:20;padding:12px 0;backdrop-filter:blur(18px) s
 .btn:hover{transform:translateY(-1px);background:rgba(255,255,255,.14)}
 .btn.yt .d{width:16px;height:12px;border-radius:4px;background:#FF0033;display:inline-grid;place-items:center}
 .btn.yt .d:after{content:"";border-left:5px solid #fff;border-top:3px solid transparent;border-bottom:3px solid transparent;margin-left:1px}
+
+/* theme menu */
+.themebtn{width:38px;justify-content:center;padding:0;font-size:17px}
+.tmenu{position:absolute;right:max(4vw,14px);top:64px;z-index:40;width:min(300px,calc(100vw - 28px));padding:14px;border-radius:22px;
+ background:var(--bg2);border:1px solid var(--stroke);box-shadow:0 24px 60px -12px rgba(0,0,0,.45)}
+.tmenu[hidden]{display:none}
+.tmenu h4{margin:0 0 8px;font-size:12px;color:var(--mute);font-weight:800}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:14px}
+.seg button,.sw button{font:inherit;font-weight:700;font-size:13px;border:1px solid var(--stroke);background:var(--glass2);color:var(--ink);border-radius:12px;min-height:40px;cursor:pointer}
+.seg button[aria-pressed=true]{outline:2px solid var(--a1);outline-offset:1px}
+.sw{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.sw button{height:44px;border-radius:14px;padding:0;position:relative}
+.sw button[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:2px}
+.sw button span{position:absolute;left:0;right:0;bottom:-18px;font-size:10.5px;color:var(--soft);font-weight:700}
+.navwrap{position:relative}
 
 /* hero */
 .hero{padding-top:34px;padding-bottom:18px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:24px;align-items:end}
@@ -142,13 +163,26 @@ footer{color:var(--mute);font-size:12.5px;text-align:center;padding:26px max(4vw
  .navlinks .hide,.live span{display:none}.c-short.half{grid-column:span 6}.c-short .vt b{font-size:14px}}
 @media (max-width:420px){.dock{grid-template-columns:1fr 1fr}.dock .ok{grid-column:1/-1}}
 </style>
+<script>try{const t=localStorage.getItem("bt-theme"),a=localStorage.getItem("bt-accent");if(t&&t!=="auto")document.documentElement.dataset.theme=t;if(a&&a!=="bubu")document.documentElement.dataset.accent=a}catch(e){}</script>
 </head>
 <body>
 <div class="aurora"><i></i><i></i><i></i></div><div class="grain"></div>
 
-<nav><div class="wrap"><div class="navin">
+<nav><div class="wrap navwrap"><div class="navin">
  <div class="logo"><span class="mk"><b>B</b></span><span id="brandName">Bubu Toons</span><span class="live"><i></i><span>Studio live</span></span></div>
- <div class="navlinks" id="links"></div>
+ <div class="navlinks"><span id="links" style="display:contents"></span><button class="btn themebtn" id="themeBtn" aria-label="Theme badlein" aria-expanded="false">🎨</button></div>
+</div>
+<div class="tmenu" id="tmenu" hidden>
+ <h4>Mode</h4>
+ <div class="seg" id="modeSeg"><button data-m="auto">Auto</button><button data-m="light">☀️ Light</button><button data-m="dark">🌙 Dark</button></div>
+ <h4>Rang</h4>
+ <div class="sw" id="accSw" style="margin-bottom:18px">
+  <button data-a="bubu" style="background:linear-gradient(135deg,#2fe0b0,#9b6dff,#ff5fa8)"><span>Bubu</span></button>
+  <button data-a="ocean" style="background:linear-gradient(135deg,#3fb8ff,#5a6bff,#3ee6d0)"><span>Ocean</span></button>
+  <button data-a="sunset" style="background:linear-gradient(135deg,#ff9a3c,#ff5f6d,#ffc93c)"><span>Sunset</span></button>
+  <button data-a="candy" style="background:linear-gradient(135deg,#ff7ac6,#b388ff,#7afcff)"><span>Candy</span></button>
+  <button data-a="forest" style="background:linear-gradient(135deg,#5ee28a,#2fb7a0,#c7f464)"><span>Forest</span></button>
+ </div>
 </div></div></nav>
 
 <header class="wrap hero">
@@ -222,6 +256,19 @@ const safe=u=>/^https:\/\//.test(u||"")?u:"#";
 const nf=n=>Number(n||0).toLocaleString("en");
 const LABEL={approved:"Approved · schedule ho raha hai",manual:"Download kar ke upload karein",waiting:"Aap ki approval ka intezar",publishing:"Upload ho raha hai",published:"YouTube par schedule ho gaya",cancelled:"Cancel",redone:"Naya set ban raha hai"};
 const pill=(st)=>`<span class="status s-${esc(st)}"><i></i>${esc(LABEL[st]||st)}</span>`;
+/* theme switcher */
+const root=document.documentElement,menu=$("tmenu"),tb=$("themeBtn");
+const get=(k,d)=>{try{return localStorage.getItem(k)||d}catch(e){return d}},put=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const paint=()=>{const m=get("bt-theme","auto"),a=get("bt-accent","bubu");
+  if(m==="auto")delete root.dataset.theme;else root.dataset.theme=m;
+  if(a==="bubu")delete root.dataset.accent;else root.dataset.accent=a;
+  document.querySelectorAll("#modeSeg button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.m===m));
+  document.querySelectorAll("#accSw button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.a===a));};
+paint();
+tb.onclick=e=>{e.stopPropagation();menu.hidden=!menu.hidden;tb.setAttribute("aria-expanded",!menu.hidden)};
+menu.onclick=e=>{e.stopPropagation();const m=e.target.closest("[data-m]"),a=e.target.closest("[data-a]");if(m)put("bt-theme",m.dataset.m);if(a)put("bt-accent",a.dataset.a);paint()};
+document.addEventListener("click",()=>{menu.hidden=true;tb.setAttribute("aria-expanded",false)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")menu.hidden=true});
 const h12=t=>{const m=/^(\d{1,2}):(\d{2})/.exec(t||"");if(!m)return t||"";let h=+m[1];const ap=h>=12?"PM":"AM";h=h%12||12;return `${h}:${m[2]} ${ap}`};
 
 fetch("batches.json?"+Date.now()).then(r=>r.json()).then(d=>{
@@ -229,7 +276,7 @@ fetch("batches.json?"+Date.now()).then(r=>r.json()).then(d=>{
   const L=d.links||{};
   $("links").innerHTML=(L.youtube?`<a class="btn yt" href="${esc(safe(L.youtube))}"><span class="d"></span><span class="hide">Channel</span></a>`:"")+
    (L.facebook?`<a class="btn" href="${esc(safe(L.facebook))}">Facebook</a>`:"")+
-   (d.repo?`<a class="btn" href="https://github.com/${esc(d.repo)}/actions/workflows/daily.yml">＋ Naya set</a>`:"");
+   (d.repo?`<a class="btn" href="https://github.com/${esc(d.repo)}/actions/workflows/daily.yml">＋<span class="hide"> Naya set</span></a>`:"");
   const b=(d.batches||[]).find(x=>x.items&&x.items.length);
   if(!b){$("statusPill").outerHTML=pill("waiting");$("mainTitle").textContent="Pehla set dopahar 1:37 baje aayega";return}
   const manual=d.youtube_upload==="manual",st=b.status||"waiting";
