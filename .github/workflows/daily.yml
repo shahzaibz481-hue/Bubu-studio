@@ -1,0 +1,32 @@
+name: Daily videos
+on:
+  schedule:
+    - cron: "37 8 * * *"   # 13:37 Pakistan time, every day
+  workflow_dispatch: {}
+permissions:
+  contents: write
+  issues: write
+concurrency: { group: studio, cancel-in-progress: false }
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg libcairo2-dev pkg-config fonts-dejavu-core && mkdir -p ~/.fonts && cp fonts/*.ttf ~/.fonts/ && fc-cache -f
+      - run: pip install -q -r requirements.txt
+      - name: Research, write, render, review, ask for approval
+        env:
+          GH_TOKEN: ${{ github.token }}
+          YT_API_KEY: ${{ secrets.YT_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python -m bot.daily
+      - name: Save history
+        run: |
+          git config user.name "bubu-bot"; git config user.email "bot@users.noreply.github.com"
+          git add data stories docs || true
+          git commit -m "daily batch" || true
+          git push || true

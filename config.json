@@ -1,0 +1,17 @@
+{
+ "brand": "Bubu Toons",
+ "times": {
+  "main": "19:00",
+  "short1": "22:00",
+  "short2": "03:00",
+  "short3": "08:00"
+ },
+ "platforms": [
+  "youtube",
+  "facebook"
+ ],
+ "links": {
+  "youtube": "https://www.youtube.com/@bubutouns",
+  "facebook": ""
+ }
+}

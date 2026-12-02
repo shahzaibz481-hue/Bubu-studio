@@ -1,0 +1,398 @@
+"""Dudi Dam Dam audio engine: royalty-free music, baby-babble voices and sound effects.
+Everything is synthesized from scratch with numpy/scipy (no samples, no copyright)."""
+import re
+import numpy as np
+from scipy.signal import lfilter, butter, sosfilt
+
+SR = 44100
+
+
+# ---------------------------------------------------------------- helpers
+def env_adsr(n, a=0.01, d=0.05, s=0.7, r=0.08):
+    a_n, d_n, r_n = int(a * SR), int(d * SR), int(r * SR)
+    s_n = max(0, n - a_n - d_n - r_n)
+    e = np.concatenate([
+        np.linspace(0, 1, max(a_n, 1)),
+        np.linspace(1, s, max(d_n, 1)),
+        np.full(s_n, s),
+        np.linspace(s, 0, max(r_n, 1)),
+    ])
+    if len(e) < n:
+        e = np.pad(e, (0, n - len(e)))
+    return e[:n]
+
+
+def resonator(x, f, bw):
+    r = np.exp(-np.pi * bw / SR)
+    th = 2 * np.pi * f / SR
+    b = [1 - r]
+    a = [1, -2 * r * np.cos(th), r * r]
+    return lfilter(b, a, x)
+
+
+def bandpass(x, lo, hi, order=2):
+    sos = butter(order, [lo / (SR / 2), min(hi / (SR / 2), 0.99)], btype="band", output="sos")
+    return sosfilt(sos, x)
+
+
+def lowpass(x, f, order=2):
+    sos = butter(order, f / (SR / 2), btype="low", output="sos")
+    return sosfilt(sos, x)
+
+
+def highpass(x, f, order=2):
+    sos = butter(order, f / (SR / 2), btype="high", output="sos")
+    return sosfilt(sos, x)
+
+
+def mtof(m):
+    return 440.0 * 2 ** ((m - 69) / 12)
+
+
+def add_at(buf, sig, t):
+    i = int(t * SR)
+    if i >= len(buf) or i + len(sig) <= 0:
+        return
+    if i < 0:
+        sig = sig[-i:]
+        i = 0
+    j = min(len(buf), i + len(sig))
+    buf[i:j] += sig[: j - i]
+
+
+# ---------------------------------------------------------------- babble voice
+VOWELS = {  # child-ish formants (Hz)
+    "a": (1000, 1700, 3200), "e": (600, 2500, 3400), "i": (420, 2900, 3700),
+    "o": (620, 1100, 2900), "u": (420, 1000, 2600), "y": (420, 2900, 3700),
+}
+
+VOICES = {
+    "dudi": {"f0": 430, "formant": 1.18, "breath": 0.04, "vib": 6.5},
+    "damdam": {"f0": 300, "formant": 1.02, "breath": 0.06, "vib": 5.0},
+}
+
+
+def _source(f0_curve, breath):
+    phase = np.cumsum(2 * np.pi * f0_curve / SR)
+    # bright glottal-ish source: sum of decaying harmonics
+    src = np.zeros_like(phase)
+    for h in range(1, 14):
+        src += np.sin(h * phase) / (h ** 1.15)
+    src += breath * np.random.randn(len(phase))
+    return src
+
+
+def _vowel(f0_curve, vowel, scale, breath):
+    src = _source(f0_curve, breath)
+    f1, f2, f3 = [f * scale for f in VOWELS.get(vowel, VOWELS["a"])]
+    out = (resonator(src, f1, 90) * 1.0 + resonator(src, f2, 130) * 0.55 +
+           resonator(src, f3, 200) * 0.25)
+    return out
+
+
+def synth_syllable(cons, vowel, coda, f0a, f0b, dur, voice):
+    v = VOICES[voice]
+    n = int(dur * SR)
+    t = np.arange(n) / SR
+    f0 = np.linspace(f0a, f0b, n) * (1 + 0.025 * np.sin(2 * np.pi * v["vib"] * t))
+    body = _vowel(f0, vowel[0] if vowel else "a", v["formant"], v["breath"])
+    if len(vowel) > 1:  # diphthong / long vowel glide
+        body2 = _vowel(f0, vowel[-1], v["formant"], v["breath"])
+        mix = np.linspace(0, 1, n)
+        body = body * (1 - mix) + body2 * mix
+    body *= env_adsr(n, 0.012, 0.04, 0.85, 0.05)
+    parts = []
+    c = cons[-1] if cons else ""
+    if c in "dtk":
+        burst = highpass(np.random.randn(int(0.012 * SR)), 2500) * 0.35
+        parts += [np.zeros(int(0.018 * SR)), burst]
+    elif c in "bp":
+        burst = lowpass(np.random.randn(int(0.01 * SR)), 1200) * 0.4
+        parts += [np.zeros(int(0.02 * SR)), burst]
+    elif c in "mn":
+        m_n = int(0.06 * SR)
+        hum = resonator(_source(np.full(m_n, f0a), 0.0), 260, 60) * 0.8
+        parts += [hum * env_adsr(m_n, 0.01, 0.01, 1, 0.01)]
+    elif c == "l":
+        l_n = int(0.035 * SR)
+        parts += [_vowel(np.full(l_n, f0a), "u", v["formant"], 0) * 0.5 * env_adsr(l_n, 0.008, 0.01, 1, 0.005)]
+    elif c == "h":
+        h_n = int(0.05 * SR)
+        parts += [bandpass(np.random.randn(h_n), 800, 5000) * 0.25 * env_adsr(h_n, 0.01, 0.01, 1, 0.01)]
+    elif c in "yw":
+        g_n = int(0.04 * SR)
+        parts += [_vowel(np.full(g_n, f0a), "i" if c == "y" else "u", v["formant"], 0) * 0.6 * env_adsr(g_n, 0.008, 0.01, 1, 0.002)]
+    parts.append(body)
+    if coda and coda in "mn":
+        m_n = int(0.09 * SR)
+        hum = resonator(_source(np.full(m_n, f0b), 0.0), 260, 60) * 0.8
+        parts.append(hum * env_adsr(m_n, 0.005, 0.02, 0.9, 0.05))
+    sig = np.concatenate(parts)
+    return sig / (np.max(np.abs(sig)) + 1e-9)
+
+
+SYL_RE = re.compile(r"([bcdfghjklmnpqrstvwxz]*)([aeiouy]+)([mn](?![aeiouy]))?")
+
+
+def synth_babble(text, voice="dudi", speed=1.0):
+    """Turn baby-talk like 'dudi dudi dam dam!' or 'hihihi' or 'wooo' into audio."""
+    v = VOICES[voice]
+    text = text.lower().strip()
+    excited = text.endswith("!")
+    question = text.endswith("?")
+    words = re.findall(r"[a-z]+", text)
+    out = []
+    for wi, w in enumerate(words):
+        syls = SYL_RE.findall(w)
+        giggle = w.startswith(("hih", "heh", "hah", "hoh", "teh", "tih")) and len(syls) >= 3
+        for si, (cons, vow, coda) in enumerate(syls):
+            last_word = wi == len(words) - 1
+            last = last_word and si == len(syls) - 1
+            base = v["f0"] * (1.12 if excited else 1.0)
+            # sing-song melody: alternate up/down for cuteness
+            step = [1.0, 1.12, 0.95, 1.18][(wi * 2 + si) % 4]
+            f0a = base * step
+            f0b = f0a * (0.92 if si == len(syls) - 1 else 1.02)
+            dur = 0.15 if len(vow) == 1 else 0.11 + 0.09 * len(vow)
+            if giggle:
+                dur = 0.09
+                f0a = base * (1.2 + 0.06 * si)
+                f0b = f0a * 1.05
+            if last and question:
+                f0b = f0a * 1.45
+                dur *= 1.4
+            elif last and excited:
+                f0a, f0b = f0a * 1.1, f0a * 1.35
+                dur *= 1.35
+            elif last:
+                dur *= 1.3
+            dur /= speed
+            out.append(synth_syllable(cons, vow, coda, f0a, f0b, dur, voice) * (0.75 if giggle else 1.0))
+            out.append(np.zeros(int((0.015 if giggle else 0.03) * SR / speed)))
+        out.append(np.zeros(int(0.07 * SR / speed)))
+    sig = np.concatenate(out) if out else np.zeros(1)
+    return sig / (np.max(np.abs(sig)) + 1e-9) * 0.9
+
+
+# ---------------------------------------------------------------- sound effects
+def sfx(kind):
+    n_of = lambda s: int(s * SR)
+    if kind == "pop":
+        n = n_of(0.12); t = np.arange(n) / SR
+        f = np.linspace(900, 250, n)
+        s = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 35)
+        return s * 0.8
+    if kind == "boing":
+        n = n_of(0.55); t = np.arange(n) / SR
+        f = 180 + 120 * np.exp(-t * 4) * np.sin(2 * np.pi * 11 * t) + 140 * np.exp(-t * 3)
+        s = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 5)
+        return s * 0.7
+    if kind == "whoosh":
+        n = n_of(0.45); t = np.arange(n) / SR
+        noise = np.random.randn(n)
+        s = bandpass(noise, 400, 3000) * np.sin(np.pi * t / t[-1]) ** 2
+        return s / (np.abs(s).max() + 1e-9) * 0.5
+    if kind == "twinkle":
+        out = np.zeros(n_of(0.8))
+        for i, m in enumerate([88, 91, 95, 100]):
+            n = n_of(0.5); t = np.arange(n) / SR
+            note = (np.sin(2 * np.pi * mtof(m) * t) + 0.3 * np.sin(2 * np.pi * mtof(m) * 3 * t)) * np.exp(-t * 7)
+            add_at(out, note * 0.3, i * 0.07)
+        return out
+    if kind == "splash":
+        n = n_of(0.6); t = np.arange(n) / SR
+        s = bandpass(np.random.randn(n), 300, 6000) * np.exp(-t * 6)
+        drops = np.zeros(n)
+        for k in range(6):
+            dn = n_of(0.06); dt = np.arange(dn) / SR
+            add_at(drops, np.sin(2 * np.pi * (1500 + 600 * k) * dt) * np.exp(-dt * 60) * 0.3, 0.05 + 0.06 * k)
+        return (s / (np.abs(s).max() + 1e-9) * 0.45 + drops)
+    if kind == "ding":
+        n = n_of(1.0); t = np.arange(n) / SR
+        return (np.sin(2 * np.pi * 1320 * t) + 0.4 * np.sin(2 * np.pi * 2640 * t)) * np.exp(-t * 4) * 0.4
+    if kind == "clap":
+        n = n_of(0.15); t = np.arange(n) / SR
+        return bandpass(np.random.randn(n), 900, 4000) * np.exp(-t * 30) * 0.6
+    if kind == "slide":
+        n = n_of(0.5); t = np.arange(n) / SR
+        f = np.linspace(300, 1200, n)
+        return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.sin(np.pi * t / t[-1]) * 0.35
+    if kind == "drop":
+        n = n_of(0.5); t = np.arange(n) / SR
+        f = np.linspace(1200, 200, n)
+        return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.sin(np.pi * t / t[-1]) * 0.35
+    if kind == "kiss":
+        n = n_of(0.08); t = np.arange(n) / SR
+        return highpass(np.random.randn(n), 2000) * np.exp(-t * 60) * 0.5
+    if kind == "snore":
+        n = n_of(1.2); t = np.arange(n) / SR
+        s = lowpass(np.random.randn(n), 400) * (np.sin(np.pi * t / t[-1]) ** 2)
+        return s / (np.abs(s).max() + 1e-9) * 0.35
+    if kind == "tada":
+        out = np.zeros(n_of(1.2))
+        for i, m in enumerate([72, 76, 79, 84]):
+            n = n_of(0.9 if i == 3 else 0.15); t = np.arange(n) / SR
+            note = np.sign(np.sin(2 * np.pi * mtof(m) * t)) * 0.15 + np.sin(2 * np.pi * mtof(m) * t) * 0.3
+            add_at(out, lowpass(note, 3000) * np.exp(-t * (2 if i == 3 else 10)), i * 0.11)
+        return out
+    return np.zeros(1)
+
+
+SFX_KINDS = ["pop", "boing", "whoosh", "twinkle", "splash", "ding", "clap", "slide", "drop", "kiss", "snore", "tada"]
+
+
+# ---------------------------------------------------------------- music
+MOODS = {
+    "happy": {"bpm": 116, "lead": "marimba", "drums": True, "key": 60, "prog": [0, 7, 9, 5]},
+    "playful": {"bpm": 128, "lead": "pluck", "drums": True, "key": 62, "prog": [0, 5, 7, 0]},
+    "sleepy": {"bpm": 70, "lead": "musicbox", "drums": False, "key": 65, "prog": [0, 9, 5, 7]},
+    "adventure": {"bpm": 108, "lead": "marimba", "drums": True, "key": 57, "prog": [0, 5, 7, 5]},
+    "silly": {"bpm": 124, "lead": "pluck", "drums": True, "key": 60, "prog": [0, 0, 5, 7]},
+    "party": {"bpm": 124, "lead": "marimba", "drums": True, "key": 64, "prog": [0, 7, 9, 5]},
+}
+
+
+def _inst(kind, f, dur):
+    n = int(dur * SR); t = np.arange(n) / SR
+    if kind == "marimba":
+        s = np.sin(2 * np.pi * f * t) + 0.25 * np.sin(2 * np.pi * f * 4 * t) * np.exp(-t * 25)
+        return s * np.exp(-t * 6)
+    if kind == "musicbox":
+        s = np.sin(2 * np.pi * f * t) + 0.35 * np.sin(2 * np.pi * f * 2.01 * t) + 0.12 * np.sin(2 * np.pi * f * 3 * t)
+        return s * np.exp(-t * 3.2)
+    if kind == "pluck":
+        s = sum(np.sin(2 * np.pi * f * h * t) / h * np.exp(-t * (4 + 3 * h)) for h in range(1, 6))
+        return s
+    if kind == "pad":
+        s = 2 * np.abs(2 * ((f * t) % 1) - 1) - 1  # triangle
+        s = s * 0.6 + np.sin(2 * np.pi * f * 1.003 * t) * 0.4
+        return s * env_adsr(n, 0.15, 0.2, 0.7, 0.3)
+    if kind == "bass":
+        s = np.sin(2 * np.pi * f * t) + 0.2 * np.sin(2 * np.pi * 2 * f * t)
+        return s * env_adsr(n, 0.005, 0.1, 0.6, 0.08)
+    return np.zeros(n)
+
+
+def _kick():
+    n = int(0.25 * SR); t = np.arange(n) / SR
+    f = 50 + 90 * np.exp(-t * 30)
+    return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 14)
+
+
+def _shaker():
+    n = int(0.06 * SR); t = np.arange(n) / SR
+    return highpass(np.random.randn(n), 6000) * np.exp(-t * 90) * 0.1
+
+
+def make_music(duration, mood="happy", seed=1):
+    rng = np.random.RandomState(seed)
+    m = MOODS.get(mood, MOODS["happy"])
+    bpm, key = m["bpm"], m["key"]
+    beat = 60.0 / bpm
+    bar = beat * 4
+    total = int((duration + 2) * SR)
+    mus = np.zeros(total); drums = np.zeros(total)
+    major = [0, 2, 4, 7, 9, 12, 14, 16]  # pentatonic, two octaves-ish
+    # build a catchy 2-bar motif and its answer
+    def phrase():
+        opts = [[1, 0.5, 0.5, 1, 1], [0.5, 0.5, 1, 0.5, 0.5, 1], [1, 1, 0.5, 0.5, 1], [0.5, 0.5, 0.5, 0.5, 2]]
+        rhythm = opts[rng.randint(len(opts))]
+        notes = []
+        idx = rng.randint(2, 5)
+        for d in rhythm:
+            idx = int(np.clip(idx + rng.choice([-2, -1, 1, 1, 2, 0]), 0, len(major) - 1))
+            notes.append((major[idx], d))
+        return notes
+    A, B = phrase(), phrase()
+    form = [A, A, B, A]
+    t = 0.0; bar_i = 0
+    while t < duration + bar:
+        chord_root = m["prog"][bar_i % 4]
+        # pad chord
+        for iv in [0, 4, 7] if chord_root not in (9, 2, 4) else [0, 3, 7]:
+            add_at(mus, _inst("pad", mtof(key - 12 + chord_root + iv), bar) * 0.07, t)
+        # bass
+        for b in ([0, 2] if bpm < 90 else [0, 1.5, 2, 3]):
+            add_at(mus, _inst("bass", mtof(key - 24 + chord_root), beat * 0.9) * 0.28, t + b * beat)
+        # melody (one phrase per bar)
+        ph = form[bar_i % 4]
+        mt = t
+        for semis, d in ph:
+            nd = d * beat
+            if mt - t >= bar - 1e-6:
+                break
+            add_at(mus, _inst(m["lead"], mtof(key + 12 + semis), min(nd * 2, 1.2)) * 0.22, mt)
+            mt += nd
+        if m["drums"]:
+            for b in range(4):
+                if b in (0, 2):
+                    add_at(drums, _kick() * 0.45, t + b * beat)
+                if b in (1, 3):
+                    add_at(drums, sfx("clap") * 0.18, t + b * beat)
+                for h in (0, 0.5):
+                    add_at(drums, _shaker(), t + (b + h) * beat)
+        t += bar; bar_i += 1
+    mix = mus + drums
+    mix = mix[: int(duration * SR)]
+    fade = int(1.5 * SR)
+    if len(mix) > fade:
+        mix[-fade:] *= np.linspace(1, 0, fade)
+    return mix / (np.max(np.abs(mix)) + 1e-9) * 0.8
+
+
+def jingle():
+    """Channel sting: 'dudi dudi dam dam!' sung over a tada."""
+    out = np.zeros(int(2.6 * SR))
+    add_at(out, sfx("tada") * 0.6, 0.0)
+    add_at(out, synth_babble("dudi dudi", "dudi", 1.1) * 0.9, 0.35)
+    add_at(out, synth_babble("dam dam!", "damdam", 1.0) * 0.9, 1.15)
+    return out
+
+
+# ---------------------------------------------------------------- mixing
+def build_soundtrack(duration, music_mood, music_seed, voice_events, sfx_events, music_segments=None):
+    """voice_events: list of (t, who, text). sfx_events: list of (t, kind[, gain]).
+    Returns (stereo float32 array, {who: per-sample envelope})."""
+    n = int(duration * SR)
+    voice = np.zeros(n)
+    voice_by = {"dudi": np.zeros(n), "damdam": np.zeros(n)}
+    for ev in voice_events:
+        t, who, text = ev[0], ev[1], ev[2]
+        if text == "__jingle__":
+            add_at(voice, jingle(), t)
+            add_at(voice_by["dudi"], np.abs(synth_babble("dudi dudi", "dudi", 1.1)), t + 0.35)
+            add_at(voice_by["damdam"], np.abs(synth_babble("dam dam!", "damdam", 1.0)), t + 1.15)
+            continue
+        who = who if who in VOICES else "dudi"
+        s = synth_babble(text, who)
+        add_at(voice, s * 0.8, t)
+        add_at(voice_by[who], np.abs(s), t)
+    fx = np.zeros(n)
+    for ev in sfx_events:
+        g = ev[2] if len(ev) > 2 else 1.0
+        add_at(fx, sfx(ev[1]) * 0.6 * g, ev[0])
+    if music_segments:
+        mus = np.zeros(n)
+        for (t0, t1, mood, seed) in music_segments:
+            seg = make_music(t1 - t0, mood, seed)
+            add_at(mus, seg, t0)
+    else:
+        mus = make_music(duration, music_mood, music_seed)[:n]
+        mus = np.pad(mus, (0, n - len(mus)))
+    # duck music under voices
+    venv = lowpass(np.abs(voice), 8)
+    venv = venv / (venv.max() + 1e-9)
+    duck = 1 - 0.55 * np.clip(venv * 3, 0, 1)
+    mix = mus * 0.33 * duck + voice * 0.95 + fx
+    mix = np.tanh(mix * 1.2) / np.tanh(1.2)
+    # tiny stereo width: voices center, music slightly delayed on right
+    d = int(0.012 * SR)
+    right = mix.copy()
+    right[d:] = mus[:-d] * 0.33 * duck[d:] + voice[d:] * 0.95 + fx[d:]
+    right = np.tanh(right * 1.2) / np.tanh(1.2)
+    stereo = np.stack([mix, right], axis=1).astype(np.float32)
+    envs = {}
+    for k, v in voice_by.items():
+        e = lowpass(v, 18)
+        envs[k] = np.clip(e / 0.35, 0, 1)
+    return stereo, envs

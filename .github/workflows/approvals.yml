@@ -1,0 +1,38 @@
+name: Approvals and publishing
+on:
+  issue_comment:
+    types: [created]     # your "ok / redo / cancel" comment starts this instantly
+  issues:
+    types: [opened]      # the dashboard's Approve / Redo / Cancel buttons open an issue
+permissions:
+  contents: write
+  issues: write
+concurrency: { group: studio, cancel-in-progress: false }
+jobs:
+  publish:
+    if: >-
+      (github.event_name == 'issue_comment' && contains(github.event.issue.labels.*.name, 'approval') && contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association)) ||
+      (github.event_name == 'issues' && contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.issue.author_association) &&
+       (startsWith(github.event.issue.title, 'APPROVE') || startsWith(github.event.issue.title, 'REDO') || startsWith(github.event.issue.title, 'CANCEL')))
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg libcairo2-dev pkg-config fonts-dejavu-core && mkdir -p ~/.fonts && cp fonts/*.ttf ~/.fonts/ && fc-cache -f
+      - run: pip install -q -r requirements.txt
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          YT_API_KEY: ${{ secrets.YT_API_KEY }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+        run: python -m bot.approvals
+      - run: |
+          git config user.name "bubu-bot"; git config user.email "bot@users.noreply.github.com"
+          git add data stories docs || true
+          git commit -m "approval" || true
+          git push || true

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bubu Toons Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F3FFFA,#17131F);--card:light-dark(#FFFFFF,#231C2E);--ink:light-dark(#2A2140,#F4EEFF);--soft:light-dark(#6B5F85,#B9AED0);
+--mint:#7FE0C0;--mintd:#2E9C7E;--lav:#C9A7EB;--lavd:#7D58AE;--pink:#FF6FAE;--yel:#FFD43B;--line:light-dark(#E3DDF0,#3A3049)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Baloo 2",system-ui,sans-serif;overflow-x:clip}
+.top{background:linear-gradient(135deg,var(--mint),var(--lav));padding:18px max(4vw,16px) 22px;color:#2A2140}
+.top h1{margin:0;font-size:clamp(30px,6vw,44px);line-height:1.05;font-weight:800}.top p{margin:4px 0 0;font-weight:500}
+.wrap{max-width:1100px;margin:0 auto;padding:16px max(4vw,14px) 48px}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.links a{background:#fff;color:#2A2140;border-radius:999px;padding:6px 14px;font-weight:800;text-decoration:none}
+h2{font-size:28px;line-height:1.1;margin:26px 0 8px}
+.hero{background:var(--card);border-radius:24px;border:2px solid var(--line);overflow:hidden}
+.hero img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover}.hero .meta{padding:14px 18px}
+.status{display:inline-block;border-radius:999px;padding:3px 12px;font-weight:800;font-size:15px}
+.s-waiting{background:#FFF3C4;color:#7a5a00}.s-publishing{background:#DDEBFF;color:#1d4fa3}.s-published{background:#D4F7E8;color:#11694a}.s-cancelled,.s-redone{background:#FFE0E6;color:#a0244a}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px;margin-top:14px}
+.vc{background:var(--card);border:2px solid var(--line);border-radius:20px;overflow:hidden}
+.vc video{width:100%;background:#000;display:block;max-height:420px}.vc .in{padding:10px 14px 14px}
+.vc b{display:block;font-size:17px;line-height:1.25}.when{color:var(--soft);font-weight:700;white-space:nowrap}
+.tag{display:inline-block;font-size:13px;font-weight:800;border-radius:8px;padding:0 8px;margin-right:6px;background:var(--mint);color:#1b4d3e}.tag.s{background:var(--lav);color:#3b2163}
+.act{position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg) 30%);padding:18px 0 10px;display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px}
+.act a{display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;min-height:54px;border-radius:16px;color:#2A2140;text-decoration:none;text-align:center}
+.b-ok{background:var(--mint);box-shadow:0 4px 0 var(--mintd)}.b-redo{background:var(--yel);box-shadow:0 4px 0 #c9a200}.b-no{background:#FFC2D4;box-shadow:0 4px 0 #d9799a}
+.note{background:var(--card);border-left:6px solid var(--pink);border-radius:12px;padding:10px 14px;margin-top:12px}
+.hist{list-style:none;padding:0;margin:0}.hist li{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 0;border-bottom:2px dashed var(--line)}
+.small{font-size:14px;color:var(--soft)}
+@media(max-width:600px){.act{grid-template-columns:1fr 1fr}.b-ok{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<header class="top"><h1 id="brand">Bubu Toons Studio</h1><p>Roz ki videos dekhein aur ek tap mein approve karein.</p><div class="links" id="links"></div></header>
+<main class="wrap">
+  <h2 id="dayTitle">Aaj ka set</h2>
+  <section class="hero" id="hero"><div class="meta">Load ho raha hai…</div></section>
+  <div class="grid" id="vids"></div>
+  <div class="act" id="act"></div>
+  <div class="note small">✅ dabane par GitHub khulega. Wahan sirf <b>Submit new issue</b> dabayen. Do minute mein upload shuru ho jayega aur yahan links aa jayenge.</div>
+  <h2>Pichle sets</h2>
+  <ul class="hist" id="hist"><li class="small">Abhi koi purana set nahi.</li></ul>
+</main>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safe=u=>/^https:\/\//.test(u||"")?u:"#";
+const LABEL={waiting:"⏳ Approval ka intezar",publishing:"⬆️ Upload ho raha hai",published:"✅ Schedule ho gaya",cancelled:"❌ Cancel",redone:"🔁 Naya set ban raha hai"};
+fetch("batches.json?"+Date.now()).then(r=>r.json()).then(d=>{
+  $("brand").textContent=(d.brand||"Bubu Toons")+" Studio";
+  const L=d.links||{};
+  $("links").innerHTML=(L.youtube?`<a href="${esc(safe(L.youtube))}">▶ YouTube channel</a>`:"")+(L.facebook?`<a href="${esc(safe(L.facebook))}">f Facebook Page</a>`:"")+(d.repo?`<a href="https://github.com/${esc(d.repo)}/actions/workflows/daily.yml">🎬 Abhi naya set banao</a>`:"");
+  const b=(d.batches||[])[0];
+  if(!b){$("hero").innerHTML='<div class="meta">Pehla set aaj dopahar banega.</div>';return}
+  const st=b.status||"waiting";
+  $("dayTitle").textContent="Set: "+b.date;
+  $("hero").innerHTML=`<img src="${esc(safe(b.thumb))}" alt="Thumbnail"><div class="meta"><span class="status s-${esc(st)}">${esc(LABEL[st]||st)}</span>
+    <div style="margin-top:6px"><b>Topics:</b> ${esc(Object.values(b.topics||{}).filter((v,i,a)=>a.indexOf(v)===i).join(" · "))}</div>
+    <a class="small" href="${esc(safe(b.sheet))}">Saare scenes ek nazar mein</a></div>`;
+  $("vids").innerHTML=b.items.map(it=>{const l=(b.links||{})[it.key];return `<article class="vc"><video controls preload="metadata" playsinline src="${esc(safe(it.url))}"></video><div class="in">
+    <span class="tag ${it.kind==="main"?"":"s"}">${it.kind==="main"?"Main video":"Short"}</span><span class="when">${esc(it.time)} PKT</span><b>${esc(it.title)}</b>
+    ${l?`<a href="${esc(safe(l))}">▶ YouTube par dekhein</a>`:""}</div></article>`}).join("");
+  if(st==="waiting"&&d.repo){
+    const nu=(t,body)=>`https://github.com/${esc(d.repo)}/issues/new?title=${encodeURIComponent(t+" "+b.id)}&body=${encodeURIComponent(body)}`;
+    $("act").innerHTML=`<a class="b-ok" href="${nu("APPROVE","Haan, post kar do.")}">✅ Approve &amp; Post</a><a class="b-redo" href="${nu("REDO","Naya set banao.")}">🔁 Naya banao</a><a class="b-no" href="${nu("CANCEL","Aaj nahi.")}">❌ Cancel</a>`;
+  }
+  const past=d.batches.slice(1);
+  if(past.length)$("hist").innerHTML=past.map(p=>`<li><span><b>${esc(p.date)}</b> · ${esc((p.topics||{}).main||"")}</span><span class="small">${esc(LABEL[p.status]||p.status||"")}</span></li>`).join("");
+}).catch(()=>{$("hero").innerHTML='<div class="meta">Data load nahi hua. Page refresh karein.</div>'});
+}
+</script>
+</body>
+</html>

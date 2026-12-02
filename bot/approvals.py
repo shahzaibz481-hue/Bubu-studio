@@ -1,0 +1,180 @@
+"""Checks Telegram for the owner's answer, then publishes (or remakes / cancels) the batch.
+
+Runs every 15 minutes from GitHub Actions. Nothing is ever posted without the owner's ✅."""
+import datetime as dt
+import json
+import os
+import subprocess
+import tempfile
+
+from . import gh_approval, publish
+from .daily import CONFIG, HISTORY, PKT, STATE, load, make_batch, save
+
+
+def next_slot(hhmm, after):
+    h, m = map(int, hhmm.split(":"))
+    cand = after.replace(hour=h, minute=m, second=0, microsecond=0)
+    while cand < after + dt.timedelta(minutes=15):
+        cand += dt.timedelta(days=1)
+    return cand
+
+
+def schedule(times, keys):
+    t = dt.datetime.now(PKT)
+    out = {}
+    for k in ["main", "short1", "short2", "short3"]:
+        if k in keys:
+            t = next_slot(times.get(k, "19:00"), t)
+            out[k] = t
+    return out
+
+
+def publish_batch(batch):
+    cfg = load(CONFIG, {})
+    d = tempfile.mkdtemp()
+    subprocess.run(["gh", "release", "download", f"batch-{batch}", "--dir", d], check=True)
+    meta = json.load(open(os.path.join(d, "meta.json")))
+    when = schedule(cfg.get("times", {}), meta["items"].keys())
+    platforms = cfg.get("platforms", ["youtube", "facebook"])
+    report, links = [], {}
+    for key, item in meta["items"].items():
+        path = os.path.join(d, item["file"])
+        at = when[key]
+        line = f"• {key} → {at.strftime('%d %b %I:%M %p')} PKT"
+        if "youtube" in platforms and publish.enabled("youtube"):
+            try:
+                url = publish.youtube_upload(path, item["title"], item["description"], item["tags"], at,
+                                             os.path.join(d, "thumb.jpg") if key == "main" else None)
+                line += f"\n   YouTube: {url}"
+                links[key] = url
+            except Exception as e:
+                line += f"\n   YouTube ❌ {str(e)[:200]}"
+        if "facebook" in platforms and publish.enabled("facebook"):
+            try:
+                url = publish.facebook_upload(path, item["title"], item["description"], at)
+                line += f"\n   Facebook: {url}"
+            except Exception as e:
+                line += f"\n   Facebook ❌ {str(e)[:200]}"
+        report.append(line)
+    dashboard_status(batch, "published", links)
+    return "\n".join(report)
+
+
+def dashboard_status(batch, status, links=None):
+    p = os.path.join(os.path.dirname(STATE), "..", "docs", "batches.json")
+    if not os.path.exists(p):
+        return
+    d = json.load(open(p))
+    for b in d.get("batches", []):
+        if b["id"] == batch:
+            b["status"] = status
+            if links:
+                b["links"] = links
+    json.dump(d, open(p, "w"), indent=1, ensure_ascii=False)
+
+
+def set_status(batch, status):
+    dashboard_status(batch, status)
+    state = load(STATE, {"offset": 0, "batches": {}})
+    state["batches"].setdefault(batch, {})["status"] = status
+    save(STATE, state)
+    hist = load(HISTORY, [])
+    for h in hist:
+        if h.get("batch") == batch:
+            h["status"] = status
+    save(HISTORY, hist)
+
+
+def latest_waiting(state):
+    w = [b for b, v in state["batches"].items() if v.get("status") == "waiting"]
+    return sorted(w)[-1] if w else None
+
+
+def run_github():
+    ev = gh_approval.read_event()
+    if not ev:
+        print("no owner command in this event")
+        return
+    number, batch, cmd = ev
+    state = load(STATE, {"offset": 0, "batches": {}})
+    st = state["batches"].get(batch, {}).get("status", "waiting")
+    if st != "waiting":
+        gh_approval.comment(number, f"Yeh set pehle hi '{st}' hai.")
+        return
+    if cmd == "ok":
+        set_status(batch, "publishing")
+        gh_approval.comment(number, "⏳ Upload ho raha hai...")
+        report = publish_batch(batch)
+        state2 = load(STATE, {"offset": 0, "batches": {}})
+        state2["batches"].setdefault(batch, {})["status"] = "published"
+        save(STATE, state2)
+        gh_approval.comment(number, "✅ **Schedule ho gaya!**\n\n" + report)
+        gh_approval.close(number)
+        gh_approval.close_batch_issues(batch, number)
+    elif cmd == "redo":
+        set_status(batch, "redone")
+        gh_approval.comment(number, "🔁 Naya set ban raha hai, naya Issue 5-10 minute mein aayega.")
+        gh_approval.close(number)
+        make_batch(int(dt.datetime.now().timestamp()) % 997 + 1)
+    elif cmd == "no":
+        set_status(batch, "cancelled")
+        gh_approval.comment(number, "❌ Cancel. Kal nayi videos aayengi.")
+        gh_approval.close(number)
+        gh_approval.close_batch_issues(batch, number)
+
+
+def run():
+    if os.environ.get("GITHUB_EVENT_NAME") in ("issue_comment", "issues"):
+        return run_github()
+    from . import telegram as tg
+    state = load(STATE, {"offset": 0, "batches": {}})
+    updates = tg.get_updates(state.get("offset", 0))
+    actions = []
+    for u in updates:
+        state["offset"] = u["update_id"] + 1
+        if "callback_query" in u:
+            cb = u["callback_query"]
+            if str(cb["message"]["chat"]["id"]) != str(os.environ["TELEGRAM_CHAT_ID"]):
+                continue  # only the owner may approve
+            act, _, batch = cb.get("data", "").partition(":")
+            tg.answer_callback(cb["id"], {"ok": "Post ho raha hai...", "redo": "Naya bana raha hoon...", "no": "Cancel"}.get(act, ""))
+            actions.append((act, batch))
+        elif "message" in u:
+            m = u["message"]
+            if str(m["chat"]["id"]) != str(os.environ["TELEGRAM_CHAT_ID"]):
+                continue
+            txt = (m.get("text") or "").strip().lower()
+            b = latest_waiting(state)
+            if txt in ("ok", "post", "yes", "haan", "✅") and b:
+                actions.append(("ok", b))
+            elif txt in ("redo", "naya", "dobara") and b:
+                actions.append(("redo", b))
+            elif txt in ("no", "cancel", "nahi") and b:
+                actions.append(("no", b))
+            elif txt in ("/start", "start", "status"):
+                tg.send_text(f"👋 Bubu Toons bot chal raha hai. Chat ID: {m['chat']['id']}. Waiting: {b or 'kuch nahi'}")
+            elif txt in ("new", "aaj", "/new"):
+                actions.append(("new", b or ""))
+    save(STATE, state)
+    for act, batch in actions:
+        st = state["batches"].get(batch, {}).get("status")
+        if act == "ok" and st == "waiting":
+            set_status(batch, "publishing")
+            report = publish_batch(batch)
+            set_status(batch, "published")
+            tg.send_text("✅ <b>Schedule ho gaya!</b>\n\n" + report)
+        elif act == "redo" and st == "waiting":
+            set_status(batch, "redone")
+            tg.send_text("🔁 Naya set ban raha hai, 5-10 minute lagenge...")
+            bump = int(dt.datetime.now().timestamp()) % 997 + 1
+            make_batch(bump)
+        elif act == "no" and st == "waiting":
+            set_status(batch, "cancelled")
+            tg.send_text("❌ Aaj ki videos cancel. Kal phir nayi aayengi.")
+        elif act == "new":
+            tg.send_text("🎬 Nayi videos ban rahi hain, 5-10 minute lagenge...")
+            make_batch(int(dt.datetime.now().timestamp()) % 997 + 1)
+
+
+if __name__ == "__main__":
+    run()

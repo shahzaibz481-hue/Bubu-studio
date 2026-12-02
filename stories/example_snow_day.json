@@ -1,0 +1,916 @@
+{
+ "title": "Dudi & Dam Dam: First Snow Day!",
+ "music": "playful",
+ "seed": 23,
+ "scenes": [
+  {
+   "duration": 4.5,
+   "background": "snow",
+   "camera": {
+    "zoom": [
+     1.35,
+     1.05
+    ],
+    "focus": [
+     0.45,
+     0.62
+    ]
+   },
+   "characters": {
+    "dudi": {
+     "x": 0.45,
+     "actions": [
+      [
+       0,
+       "idle"
+      ],
+      [
+       1.6,
+       "surprised"
+      ],
+      [
+       2.8,
+       "hop"
+      ]
+     ],
+     "look": [
+      0,
+      -1
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "star",
+     "color": "white",
+     "x": [
+      [
+       0,
+       0.52
+      ],
+      [
+       1.5,
+       0.46
+      ]
+     ],
+     "y": [
+      [
+       0,
+       0.05
+      ],
+      [
+       1.5,
+       0.5
+      ]
+     ],
+     "size": 0.06,
+     "end": 1.6,
+     "motion": "spin"
+    }
+   ],
+   "effects": [
+    [
+     1.6,
+     "sparkles",
+     0.45,
+     0.55
+    ]
+   ],
+   "say": [
+    [
+     1.7,
+     "dudi",
+     "oooh!"
+    ],
+    [
+     3.0,
+     "dudi",
+     "dudi dudi!"
+    ]
+   ]
+  },
+  {
+   "duration": 5,
+   "background": "snow",
+   "characters": {
+    "dudi": {
+     "x": [
+      [
+       0,
+       0.45
+      ],
+      [
+       2.5,
+       0.3
+      ],
+      [
+       5,
+       0.6
+      ]
+     ],
+     "actions": [
+      [
+       0,
+       "hop"
+      ],
+      [
+       2.5,
+       "spin"
+      ],
+      [
+       3.3,
+       "hop"
+      ]
+     ]
+    }
+   },
+   "effects": [
+    [
+     0.8,
+     "sparkles",
+     0.4,
+     0.5
+    ],
+    [
+     2.6,
+     "sparkles",
+     0.3,
+     0.5
+    ],
+    [
+     4.0,
+     "sparkles",
+     0.55,
+     0.5
+    ]
+   ],
+   "say": [
+    [
+     0.6,
+     "dudi",
+     "bim!"
+    ],
+    [
+     1.6,
+     "dudi",
+     "bom!"
+    ],
+    [
+     3.4,
+     "dudi",
+     "wooo!"
+    ]
+   ]
+  },
+  {
+   "duration": 5,
+   "background": "snow",
+   "characters": {
+    "dudi": {
+     "x": 0.62,
+     "facing": -1,
+     "actions": [
+      [
+       0,
+       "idle"
+      ],
+      [
+       3.2,
+       "surprised"
+      ]
+     ]
+    },
+    "damdam": {
+     "x": [
+      [
+       0,
+       -0.2
+      ],
+      [
+       2.4,
+       0.33
+      ]
+     ],
+     "actions": [
+      [
+       0,
+       "walk"
+      ],
+      [
+       2.4,
+       "shiver"
+      ]
+     ],
+     "mood": [
+      [
+       0,
+       "sad"
+      ]
+     ]
+    }
+   },
+   "say": [
+    [
+     2.6,
+     "damdam",
+     "bububu"
+    ],
+    [
+     3.4,
+     "dudi",
+     "uh oh?"
+    ]
+   ],
+   "sfx": [
+    [
+     0.5,
+     "slide"
+    ]
+   ]
+  },
+  {
+   "duration": 5,
+   "background": "snow",
+   "characters": {
+    "dudi": {
+     "x": [
+      [
+       0,
+       0.62
+      ],
+      [
+       0.8,
+       1.2
+      ],
+      [
+       2.2,
+       1.2
+      ],
+      [
+       3.6,
+       0.55
+      ]
+     ],
+     "facing": [
+      [
+       0,
+       1
+      ],
+      [
+       2.2,
+       -1
+      ]
+     ],
+     "actions": [
+      [
+       0,
+       "hop"
+      ],
+      [
+       3.6,
+       "idle"
+      ]
+     ]
+    },
+    "damdam": {
+     "x": 0.33,
+     "actions": [
+      [
+       0,
+       "shiver"
+      ]
+     ],
+     "mood": [
+      [
+       0,
+       "sad"
+      ]
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "gift",
+     "color": "red",
+     "held_by": "dudi",
+     "hand": -1,
+     "size": 0.1,
+     "start": 2.2,
+     "pop_in": false
+    }
+   ],
+   "say": [
+    [
+     2.6,
+     "dudi",
+     "dudi dudi!"
+    ],
+    [
+     4.2,
+     "dudi",
+     "dam dam?"
+    ]
+   ],
+   "sfx": [
+    [
+     0.8,
+     "whoosh"
+    ],
+    [
+     2.2,
+     "whoosh"
+    ]
+   ]
+  },
+  {
+   "duration": 5,
+   "background": "snow",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.15
+    ],
+    "focus": [
+     0.45,
+     0.62
+    ]
+   },
+   "characters": {
+    "dudi": {
+     "x": 0.55,
+     "facing": -1,
+     "actions": [
+      [
+       0,
+       "idle"
+      ],
+      [
+       2.2,
+       "clap"
+      ]
+     ]
+    },
+    "damdam": {
+     "x": 0.33,
+     "actions": [
+      [
+       0,
+       "shiver"
+      ],
+      [
+       1.4,
+       "surprised"
+      ],
+      [
+       2.2,
+       "laugh"
+      ]
+     ],
+     "mood": [
+      [
+       0,
+       "sad"
+      ],
+      [
+       1.4,
+       "surprised"
+      ],
+      [
+       2.2,
+       "laugh"
+      ]
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "gift",
+     "color": "red",
+     "x": 0.44,
+     "size": 0.12,
+     "pop_at": 1.3,
+     "pop_in": false
+    },
+    {
+     "type": "heart",
+     "color": "pink",
+     "x": 0.44,
+     "y": [
+      [
+       1.3,
+       0.62
+      ],
+      [
+       5,
+       0.35
+      ]
+     ],
+     "size": 0.1,
+     "start": 1.3,
+     "motion": "float"
+    }
+   ],
+   "effects": [
+    [
+     1.3,
+     "hearts",
+     0.44,
+     0.6
+    ],
+    [
+     1.35,
+     "sparkles",
+     0.44,
+     0.6
+    ]
+   ],
+   "say": [
+    [
+     1.5,
+     "damdam",
+     "oooh!"
+    ],
+    [
+     2.4,
+     "damdam",
+     "hahaha!"
+    ],
+    [
+     3.4,
+     "dudi",
+     "yay!"
+    ]
+   ]
+  },
+  {
+   "duration": 6,
+   "background": "snow",
+   "characters": {
+    "dudi": {
+     "x": 0.68,
+     "facing": -1,
+     "actions": [
+      [
+       0,
+       "clap"
+      ]
+     ]
+    },
+    "damdam": {
+     "x": 0.32,
+     "actions": [
+      [
+       0,
+       "clap"
+      ]
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "ball",
+     "color": "white",
+     "x": 0.5,
+     "size": [
+      0.06,
+      0.12
+     ],
+     "end": 2.2
+    },
+    {
+     "type": "snowman",
+     "x": 0.5,
+     "size": 0.39,
+     "start": 2.2
+    }
+   ],
+   "effects": [
+    [
+     2.2,
+     "stars",
+     0.5,
+     0.55
+    ]
+   ],
+   "say": [
+    [
+     0.4,
+     "dudi",
+     "bam bam"
+    ],
+    [
+     1.2,
+     "damdam",
+     "bam bam"
+    ],
+    [
+     2.4,
+     "dudi",
+     "tada!"
+    ],
+    [
+     3.4,
+     "damdam",
+     "dam dam!"
+    ]
+   ],
+   "sfx": [
+    [
+     2.2,
+     "tada"
+    ]
+   ]
+  },
+  {
+   "duration": 6,
+   "background": "snow",
+   "characters": {
+    "dudi": {
+     "x": 0.72,
+     "facing": -1,
+     "actions": [
+      [
+       0,
+       "dance"
+      ]
+     ]
+    },
+    "damdam": {
+     "x": 0.28,
+     "actions": [
+      [
+       0,
+       "dance"
+      ]
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "snowman",
+     "x": 0.5,
+     "size": 0.39,
+     "pop_in": false
+    },
+    {
+     "type": "music_note",
+     "color": "purple",
+     "x": [
+      0.35,
+      0.3
+     ],
+     "y": [
+      0.45,
+      0.2
+     ],
+     "size": 0.08,
+     "start": 0.5
+    },
+    {
+     "type": "music_note",
+     "color": "pink",
+     "x": [
+      0.65,
+      0.7
+     ],
+     "y": [
+      0.45,
+      0.22
+     ],
+     "size": 0.08,
+     "start": 1.5
+    }
+   ],
+   "say": [
+    [
+     0.5,
+     "dudi",
+     "lalala!"
+    ],
+    [
+     1.8,
+     "damdam",
+     "lalala!"
+    ],
+    [
+     3.4,
+     "dudi",
+     "dudi dudi"
+    ],
+    [
+     4.6,
+     "damdam",
+     "dam dam!"
+    ]
+   ]
+  },
+  {
+   "duration": 5,
+   "background": "snow",
+   "characters": {
+    "dudi": {
+     "x": [
+      [
+       0,
+       0.72
+      ],
+      [
+       3.5,
+       0.38
+      ]
+     ],
+     "actions": [
+      [
+       0,
+       "roll"
+      ],
+      [
+       3.5,
+       "laugh"
+      ]
+     ],
+     "mood": [
+      [
+       0,
+       "laugh"
+      ]
+     ]
+    },
+    "damdam": {
+     "x": 0.22,
+     "actions": [
+      [
+       0,
+       "laugh"
+      ]
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "snowman",
+     "x": 0.55,
+     "size": 0.39,
+     "pop_in": false,
+     "behind": true
+    }
+   ],
+   "say": [
+    [
+     0.3,
+     "dudi",
+     "wooo!"
+    ],
+    [
+     1.5,
+     "damdam",
+     "hihihihi"
+    ],
+    [
+     3.6,
+     "dudi",
+     "hahaha!"
+    ]
+   ],
+   "sfx": [
+    [
+     0.2,
+     "slide"
+    ],
+    [
+     3.5,
+     "boing"
+    ]
+   ]
+  },
+  {
+   "duration": 6,
+   "background": "snow",
+   "characters": {
+    "dudi": {
+     "x": 0.7,
+     "facing": -1,
+     "actions": [
+      [
+       0,
+       "hop"
+      ]
+     ]
+    },
+    "damdam": {
+     "x": 0.3,
+     "actions": [
+      [
+       0,
+       "hop"
+      ]
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "ball",
+     "color": "blue",
+     "x": [
+      [
+       0,
+       0.36
+      ],
+      [
+       1.5,
+       0.64
+      ],
+      [
+       3,
+       0.36
+      ],
+      [
+       4.5,
+       0.64
+      ],
+      [
+       6,
+       0.36
+      ]
+     ],
+     "size": 0.07,
+     "motion": "bounce",
+     "pop_in": false
+    }
+   ],
+   "say": [
+    [
+     0.7,
+     "dudi",
+     "bim!"
+    ],
+    [
+     2.2,
+     "damdam",
+     "bam!"
+    ],
+    [
+     3.7,
+     "dudi",
+     "bim!"
+    ],
+    [
+     5.2,
+     "damdam",
+     "bam!"
+    ]
+   ],
+   "sfx": [
+    [
+     1.5,
+     "pop"
+    ],
+    [
+     3.0,
+     "pop"
+    ],
+    [
+     4.5,
+     "pop"
+    ]
+   ]
+  },
+  {
+   "duration": 5.5,
+   "background": "night",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.1
+    ],
+    "focus": [
+     0.5,
+     0.6
+    ]
+   },
+   "characters": {
+    "dudi": {
+     "x": 0.6,
+     "facing": -1,
+     "actions": [
+      [
+       0,
+       "idle"
+      ],
+      [
+       2.5,
+       "wave"
+      ]
+     ],
+     "look": [
+      0.5,
+      -1
+     ]
+    },
+    "damdam": {
+     "x": 0.38,
+     "actions": [
+      [
+       0,
+       "idle"
+      ],
+      [
+       2.5,
+       "wave"
+      ]
+     ],
+     "look": [
+      0.5,
+      -1
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "snowman",
+     "x": 0.82,
+     "size": 0.33,
+     "pop_in": false
+    }
+   ],
+   "effects": [
+    [
+     2.5,
+     "stars",
+     0.75,
+     0.2
+    ]
+   ],
+   "say": [
+    [
+     1.0,
+     "damdam",
+     "mmm"
+    ],
+    [
+     2.6,
+     "dudi",
+     "nini!"
+    ],
+    [
+     3.6,
+     "damdam",
+     "nini!"
+    ]
+   ]
+  },
+  {
+   "duration": 5,
+   "background": "night",
+   "characters": {
+    "dudi": {
+     "x": 0.58,
+     "facing": -1,
+     "actions": [
+      [
+       0,
+       "idle"
+      ],
+      [
+       2,
+       "sleep"
+      ]
+     ]
+    },
+    "damdam": {
+     "x": 0.4,
+     "actions": [
+      [
+       0,
+       "idle"
+      ],
+      [
+       1.6,
+       "sleep"
+      ]
+     ]
+    }
+   },
+   "effects": [
+    [
+     0.4,
+     "hearts",
+     0.5,
+     0.5
+    ]
+   ],
+   "say": [
+    [
+     0.3,
+     "dudi",
+     "aaah"
+    ],
+    [
+     0.9,
+     "damdam",
+     "aaah"
+    ]
+   ]
+  }
+ ]
+}

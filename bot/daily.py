@@ -1,0 +1,182 @@
+"""Daily run: Researcher -> Director/Lyricist -> Editor -> Reviewer -> approval request on Telegram.
+
+python -m bot.daily            (normal run)
+python -m bot.daily --dry      (no Telegram / no GitHub release: just make the files in out/)
+"""
+import argparse
+import datetime as dt
+import glob
+import json
+import os
+import shutil
+import subprocess
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "studio"))
+import engine  # noqa: E402
+
+from . import research, review, writer  # noqa: E402
+
+PKT = dt.timezone(dt.timedelta(hours=5))
+CONFIG = os.path.join(ROOT, "config.json")
+HISTORY = os.path.join(ROOT, "data", "history.json")
+STATE = os.path.join(ROOT, "data", "state.json")
+
+
+def load(path, default):
+    return json.load(open(path)) if os.path.exists(path) else default
+
+
+def save(path, obj):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    json.dump(obj, open(path, "w"), indent=1, ensure_ascii=False)
+
+
+def write_checked(make, kind, seed, tries=4):
+    for k in range(tries):
+        story = make(seed + k * 101)
+        problems = review.check_story(story, kind)
+        if not problems:
+            return story
+        print("story rejected:", problems)
+    return story
+
+
+def update_dashboard(batch, today, meta, times, topics):
+    """docs/batches.json feeds the GitHub Pages dashboard (docs/index.html)."""
+    repo = os.environ.get("GITHUB_REPOSITORY", "")
+    base = f"https://github.com/{repo}/releases/download/batch-{batch}/"
+    p = os.path.join(ROOT, "docs", "batches.json")
+    d = load(p, {"repo": repo, "batches": []})
+    d["repo"] = repo
+    cfg = load(CONFIG, {})
+    d["brand"] = cfg.get("brand", "Bubu Toons")
+    d["links"] = cfg.get("links", {})
+    items = [{"key": k, "title": v["title"], "url": base + v["file"], "time": times.get(k, ""),
+              "kind": "main" if k == "main" else "short"} for k, v in meta["items"].items()]
+    d["batches"] = [b for b in d["batches"] if b["id"] != batch]
+    d["batches"].insert(0, {"id": batch, "date": str(today), "status": "waiting", "thumb": base + "thumb.jpg",
+                            "sheet": base + "review.png",
+                            "topics": {k: writer.TOPICS[t]["en"] for k, t in topics.items()}, "items": items})
+    d["batches"] = d["batches"][:30]
+    save(p, d)
+
+
+def short1_range(story, max_len=40):
+    total, n = 0.0, 0
+    for sc in story["scenes"]:
+        if total + sc["duration"] > max_len:
+            break
+        total += sc["duration"]; n += 1
+    return (1, max(n, 3))
+
+
+def make_batch(seed_bump=0, dry=False):
+    cfg = load(CONFIG, {})
+    brand = cfg.get("brand", "Bubu Toons")
+    os.environ["STUDIO_BRAND"] = brand
+    today = dt.datetime.now(PKT).date()
+    batch = today.strftime("%Y%m%d") + (f"r{seed_bump}" if seed_bump else "")
+    seed = today.toordinal() * 10 + seed_bump
+    history = load(HISTORY, [])
+
+    # 1. Researcher
+    queue = sorted(glob.glob(os.path.join(ROOT, "stories", "queue", "*.json")))
+    main_topic, short_topics, report = research.pick_topics(history, os.environ.get("YT_API_KEY"), seed=seed, today=today)
+    print("research:", json.dumps(report))
+
+    # 2. Director + Lyricist
+    W = writer.Writer(seed)
+    if queue:  # a hand-written (or Claude-written) story waits in the queue: use it first
+        main = json.load(open(queue[0]))
+        main_topic = main.get("topic", main_topic)
+        shutil.move(queue[0], queue[0] + ".used")
+    else:
+        main = write_checked(lambda s: writer.Writer(s).main_story(main_topic, writer.titles(main_topic, brand, "main")), "main", seed)
+    shorts = [write_checked(lambda s, t=t: writer.Writer(s).short_story(t, writer.titles(t, brand, "short")), "short", seed + 13 * (i + 1))
+              for i, t in enumerate(short_topics)]
+    for st in [main] + shorts:
+        st["brand"] = brand
+
+    out = os.path.join(ROOT, "out", batch)
+    os.makedirs(out, exist_ok=True)
+    save(os.path.join(out, "main.json"), main)
+    for i, st in enumerate(shorts):
+        save(os.path.join(out, f"short{i+2}.json"), st)
+
+    # 3. Editor
+    files = {}
+    engine.render(main, os.path.join(out, "main.mp4"), "long")
+    files["main"] = "main.mp4"
+    engine.render(main, os.path.join(out, "short1.mp4"), "short", short1_range(main))
+    files["short1"] = "short1.mp4"
+    for i, st in enumerate(shorts):
+        engine.render(st, os.path.join(out, f"short{i+2}.mp4"), "short")
+        files[f"short{i+2}"] = f"short{i+2}.mp4"
+    # thumbnail from the celebration scene of the main story (+3s intro)
+    t_thumb = 3.0 + sum(s["duration"] for s in main["scenes"][:-1]) + 2.0
+    png = os.path.join(out, "thumb.png")
+    engine.still(main, t_thumb, png, "long", size=(1280, 720), title=writer.THUMB_WORDS.get(main_topic, writer.TOPICS[main_topic]["en"].upper() + "!"))
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", png, "-q:v", "3", os.path.join(out, "thumb.jpg")], check=True)
+    engine.contact_sheet(main, os.path.join(out, "review.png"), "long")
+
+    # 4. Reviewer (video checks)
+    problems = {}
+    for key, fn in files.items():
+        p, dur = review.check_video(os.path.join(out, fn), "main" if key == "main" else "short")
+        if p:
+            problems[key] = p
+    topics = {"main": main_topic, "short1": main_topic, "short2": short_topics[0], "short3": short_topics[1]}
+    meta = {"batch": batch, "brand": brand, "topics": topics, "research": report, "problems": problems, "items": {}}
+    for key in files:
+        kind = "main" if key == "main" else "short"
+        meta["items"][key] = {"file": files[key], "title": writer.titles(topics[key], brand, kind),
+                              "description": writer.description(topics[key], brand, kind), "tags": writer.tags(topics[key], brand, kind)}
+    if "short1" in meta["items"]:
+        meta["items"]["short1"]["title"] = (writer.TOPICS[main_topic]["en"] + "! (part 1) #shorts #kidscartoon")[:100]
+    save(os.path.join(out, "meta.json"), meta)
+    print("batch ready:", out, "problems:", problems)
+
+    if dry:
+        return out, meta
+
+    # 5. store the batch as a GitHub release so the publisher can fetch it later
+    assets = [os.path.join(out, f) for f in list(files.values()) + ["thumb.jpg", "meta.json", "review.png"]]
+    subprocess.run(["gh", "release", "create", f"batch-{batch}", *assets, "--title", f"Batch {batch}",
+                    "--notes", f"Topics: {topics}", "--prerelease"], check=True)
+
+    # 6. ask the owner: GitHub Issue (default) or Telegram (if its secrets are set)
+    times = cfg.get("times", {})
+    topics_line = f"main topic **{writer.TOPICS[main_topic]['en']}**, shorts: {', '.join(writer.TOPICS[t]['en'] for t in short_topics)}"
+    if os.environ.get("TELEGRAM_BOT_TOKEN") and os.environ.get("TELEGRAM_CHAT_ID"):
+        from . import telegram as tg
+        lines = [f"<b>🎬 {brand}: aaj ki videos tayyar hain ({today})</b>", "", "🔎 " + topics_line.replace("**", ""), ""]
+        for key in files:
+            lines.append(f"• <b>{key}</b> ({times.get(key, '')} PKT): {meta['items'][key]['title']}")
+        if problems:
+            lines += ["", f"⚠️ Reviewer notes: {problems}"]
+        lines += ["", "Videos dekh kar ✅ dabayen to YouTube + Facebook par schedule ho jayengi."]
+        tg.send_photo(os.path.join(out, "thumb.jpg"), "Thumbnail")
+        for key in files:
+            tg.send_video(os.path.join(out, files[key]), f"{key}: {meta['items'][key]['title']}")
+        tg.send_text("\n".join(lines), tg.approval_buttons(batch))
+    else:
+        from . import gh_approval
+        print("approval issue:", gh_approval.open_issue(batch, meta, times, topics_line))
+
+    update_dashboard(batch, today, meta, times, topics)
+    state = load(STATE, {"offset": 0, "batches": {}})
+    state["batches"][batch] = {"status": "waiting", "created": dt.datetime.now(PKT).isoformat()}
+    save(STATE, state)
+    history.append({"date": str(today), "batch": batch, "main": main_topic, "shorts": short_topics, "status": "waiting"})
+    save(HISTORY, history)
+    return out, meta
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--dry", action="store_true")
+    ap.add_argument("--bump", type=int, default=0)
+    a = ap.parse_args()
+    make_batch(a.bump, a.dry)
