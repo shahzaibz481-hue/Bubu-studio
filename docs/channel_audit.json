@@ -8,7 +8,7 @@
   "viewCount": "4",
   "subscriberCount": "20",
   "hiddenSubscriberCount": false,
-  "videoCount": "0"
+  "videoCount": "1"
  },
  "status": {
   "privacyStatus": "public",
@@ -21,6 +21,22 @@
  "keywords": "\"kids cartoon\" \"nursery rhymes\" \"toddler learning\" \"baby songs\" \"colors for kids\" \"numbers for kids\" \"abc for kids\" \"funny cartoon\" \"learning videos for kids\" \"bubu toons\"",
  "banner": true,
  "videos": [
+  {
+   "id": "CQIxmlLPRvI",
+   "title": "Dudi & Dam Dam's First Snow Day! \u2744\ufe0f Funny Cartoon for Kids | Bubu Toons",
+   "published": "2026-12-02T14:00:37Z",
+   "duration": "PT1M5S",
+   "privacy": "public",
+   "upload": "processed",
+   "reject": null,
+   "publishAt": null,
+   "kids": true,
+   "views": 1,
+   "likes": 0,
+   "comments": 0,
+   "tags": 13,
+   "desc_len": 805
+  },
   {
    "id": "scPYRaP5CL4",
    "title": "Dudi & Dam Dam: Surprise Birthday Party! \ud83d\udc9a\ud83d\udc9c Funny Cartoon for Kids | Bubu Toons",
@@ -54,22 +70,6 @@
    "desc_len": 338
   },
   {
-   "id": "CQIxmlLPRvI",
-   "title": "Dudi & Dam Dam's First Snow Day! \u2744\ufe0f Funny Cartoon for Kids | Bubu Toons",
-   "published": "2026-12-02T04:35:08Z",
-   "duration": "PT1M5S",
-   "privacy": "private",
-   "upload": "processed",
-   "reject": null,
-   "publishAt": "2026-12-02T14:00:00Z",
-   "kids": true,
-   "views": 1,
-   "likes": 0,
-   "comments": 0,
-   "tags": 13,
-   "desc_len": 805
-  },
-  {
    "id": "ROCo7M2MRnE",
    "title": "Excel Production Planning Sheet | Step by Step | MS Excel Tutorial In Urdu /Hindi",
    "published": "2026-10-10T11:23:30Z",
@@ -86,5 +86,5 @@
    "desc_len": 1222
   }
  ],
- "checked": "2026-12-02T13:08:18Z"
+ "checked": "2026-12-02T14:24:03Z"
 }
