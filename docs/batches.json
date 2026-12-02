@@ -93,6 +93,27 @@
     "short1": "https://www.youtube.com/watch?v=eF3Jf9F1w-k",
     "short2": "https://www.youtube.com/watch?v=5ILGOyhDFyA"
    }
+  },
+  {
+   "id": "20261202snow",
+   "date": "2026-12-02",
+   "status": "published",
+   "topic_keys": {
+    "main": "snow",
+    "short1": "snow",
+    "short2": "snow"
+   },
+   "topics": {
+    "main": "First Snow Day",
+    "short1": "First Snow Day",
+    "short2": "First Snow Day"
+   },
+   "items": [],
+   "links": {
+    "main": "https://www.youtube.com/watch?v=CQIxmlLPRvI",
+    "short1": "https://www.youtube.com/watch?v=jtYPwNY8JPI",
+    "short2": "https://www.youtube.com/watch?v=Mfhd3TG1W4g"
+   }
   }
  ],
  "youtube_upload": "vidiq"

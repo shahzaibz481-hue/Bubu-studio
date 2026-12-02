@@ -16,7 +16,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "studio"))
 import engine  # noqa: E402
 
-from . import research, review, writer  # noqa: E402
+from . import research, review, stats as perf, writer  # noqa: E402
 
 PKT = dt.timezone(dt.timedelta(hours=5))
 CONFIG = os.path.join(ROOT, "config.json")
@@ -58,7 +58,7 @@ def update_dashboard(batch, today, meta, times, topics):
               "kind": "main" if k == "main" else "short", "description": v["description"],
               "tags": ", ".join(v["tags"])} for k, v in meta["items"].items()]
     d["batches"] = [b for b in d["batches"] if b["id"] != batch]
-    d["batches"].insert(0, {"id": batch, "date": str(today), "status": "manual" if d["youtube_upload"] == "manual" else "waiting", "thumb": base + "thumb.jpg",
+    d["batches"].insert(0, {"id": batch, "date": str(today), "topic_keys": dict(topics), "status": "manual" if d["youtube_upload"] == "manual" else "waiting", "thumb": base + "thumb.jpg",
                             "sheet": base + "review.png",
                             "topics": {k: writer.info(t)["en"] for k, t in topics.items()}, "items": items})
     d["batches"] = d["batches"][:30]
@@ -97,9 +97,13 @@ def make_batch(seed_bump=0, dry=False):
     print("research:", json.dumps(report))
 
     # 2. Director + Lyricist
-    learning_day = today.toordinal() % 2 == 0  # alternate: learning video one day, story the next
-    learn_main = research.pick_learning(history, seed)
-    learn_short = research.pick_learning(history, seed + 1, exclude=(learn_main,))
+    stats = perf.update() if not dry else perf.load()  # views & likes of everything posted so far
+    learning_day = research.learning_day(today, stats)
+    learn_main = research.pick_learning(history, seed, stats=stats)
+    learn_short = research.pick_learning(history, seed + 1, exclude=(learn_main,), stats=stats)
+    story_main = research.pick_story(history, seed, stats=stats, today=today)
+    story_short = research.pick_story(history, seed + 1, exclude=(story_main,), stats=stats, today=today)
+    main_topic, short_topics = story_main, [story_short, story_short]
     if queue:  # a hand-written (or Claude-written) story waits in the queue: use it first
         main = json.load(open(queue[0]))
         main_topic = main.get("topic", main_topic)

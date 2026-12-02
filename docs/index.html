@@ -31,6 +31,8 @@ h2{font-size:28px;line-height:1.1;margin:26px 0 8px}
 .note{background:var(--card);border-left:6px solid var(--pink);border-radius:12px;padding:10px 14px;margin-top:12px}
 .hist{list-style:none;padding:0;margin:0}.hist li{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 0;border-bottom:2px dashed var(--line)}
 .small{font-size:14px;color:var(--soft)}
+.perf{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden}
+.perf th,.perf td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}.perf td.n{text-align:right;white-space:nowrap}
 .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .btns a,.btns button{font:inherit;font-weight:800;font-size:15px;border:0;border-radius:12px;padding:8px 12px;min-height:44px;cursor:pointer;text-decoration:none;color:#2A2140;background:var(--mint)}
 .btns button{background:var(--lav)}.btns button.done{background:#D4F7E8}
@@ -47,6 +49,8 @@ h2{font-size:28px;line-height:1.1;margin:26px 0 8px}
   <div class="grid" id="vids"></div>
   <div class="act" id="act"></div>
   <div class="note small">✅ dabane par GitHub khulega. Wahan sirf <b>Submit new issue</b> dabayen. Do minute mein upload shuru ho jayega aur yahan links aa jayenge.</div>
+  <h2>Kaunsi category chal rahi hai? 📊</h2>
+  <div id="perf" class="small">Abhi data jama ho raha hai. Har category pehle ek dafa post hogi (test), phir jo zyada chalegi wohi zyada banegi.</div>
   <h2>Pichle sets</h2>
   <ul class="hist" id="hist"><li class="small">Abhi koi purana set nahi.</li></ul>
 </main>
@@ -90,6 +94,13 @@ fetch("batches.json?"+Date.now()).then(r=>r.json()).then(d=>{
   const past=d.batches.slice(1);
   if(past.length)$("hist").innerHTML=past.map(p=>`<li><span><b>${esc(p.date)}</b> · ${esc((p.topics||{}).main||"")}</span><span class="small">${esc(LABEL[p.status]||p.status||"")}</span></li>`).join("");
 }).catch(()=>{$("hero").innerHTML='<div class="meta">Data load nahi hua. Page refresh karein.</div>'});
+fetch("stats.json?"+Date.now()).then(r=>r.ok?r.json():null).then(st=>{
+  if(!st||!st.categories||!Object.keys(st.categories).length)return;
+  const rows=Object.entries(st.categories).sort((a,b)=>(b[1].score??-1)-(a[1].score??-1));
+  $("perf").innerHTML=`<table class="perf stack"><thead><tr><th>Category</th><th>Videos</th><th>Views</th><th>Views/din</th><th>Likes</th></tr></thead><tbody>`+
+   rows.map(([k,c],i)=>`<tr><td>${i===0&&c.score!=null?"🏆 ":""}${esc(c.name||k)} <span class="small">(${c.format==="learning"?"learning":"kahani"})</span></td><td class="n">${c.videos}</td><td class="n">${c.views}</td><td class="n">${c.avg_views_per_day??"test ho raha hai"}</td><td class="n">${c.likes}</td></tr>`).join("")+
+   `</tbody></table><div class="small">Update: ${esc(st.updated||"")} · Video ko 2 din baad judge kiya jata hai.</div>`;
+}).catch(()=>{});
 }
 </script>
 </body>

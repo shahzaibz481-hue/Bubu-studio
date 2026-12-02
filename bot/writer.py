@@ -344,7 +344,7 @@ LEARN = {
     "fruits": dict(bg="room", music="happy", en="Learn Fruits and Veggies", sub="Healthy Food", emoji="🍎🍌",
                    keywords=["fruits for kids", "learn fruits", "fruit names", "vegetables for kids", "healthy food for kids"],
                    tr=dict(ur="پھل اور سبزیاں", hi="फल और सब्ज़ियाँ", ar="الفواكه والخضروات", es="Frutas y verduras", pt="Frutas e legumes", id="Buah dan Sayur")),
-    "abc": dict(bg="room", music="playful", en="ABC Phonics", sub="A is for Apple", emoji="🔤📚",
+    "phonics": dict(bg="room", music="playful", en="ABC Phonics", sub="A is for Apple", emoji="🔤📚",
                 keywords=["abc phonics", "abc for kids", "learn alphabet", "phonics for kids", "a for apple"],
                 tr=dict(ur="اے بی سی فونکس", hi="एबीसी फोनिक्स", ar="الحروف الإنجليزية", es="ABC fonética", pt="ABC fonético", id="Fonik ABC")),
     "habits": dict(bg="bathroom", music="playful", en="Good Habits", sub="Brush Teeth, Wash Hands", emoji="🪥🧼",
@@ -377,7 +377,7 @@ def learn_items(cat, r):
     if cat == "fruits":
         return [dict(kind=k, color=c, word=w, say=w.title() + "!") for k, c, w in
                 [("apple", "red", "APPLE"), ("banana", None, "BANANA"), ("watermelon", None, "WATERMELON"), ("carrot", None, "CARROT"), ("apple", "green", "GREEN APPLE")]]
-    if cat == "abc":
+    if cat == "phonics":
         start = r.choice([0, 4])
         return [dict(kind=k, color=c, letter=L, word=f"{L} is for {w.title()}", say=f"{L}. {w.title()}!") for L, k, c, w in ABC[start:start + 8]]
     if cat == "habits":
@@ -493,7 +493,7 @@ def info(key):
 
 
 THUMB_WORDS.update({"colors": "COLORS!", "numbers": "1 2 3!", "shapes": "SHAPES!", "animals": "MOO! WOOF!",
-                    "vehicles": "VROOM!", "fruits": "YUMMY!", "abc": "A B C!", "habits": "GOOD HABITS!"})
+                    "vehicles": "VROOM!", "fruits": "YUMMY!", "phonics": "A B C!", "habits": "GOOD HABITS!"})
 
 _story_titles, _story_description, _story_tags = titles, description, tags
 

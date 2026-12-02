@@ -60,14 +60,59 @@ def load_history(path):
     return []
 
 
-def pick_learning(history, seed=None, exclude=()):
-    """Rotate through learning categories, least recently used first."""
+def _performance_pick(keys, history, rng, stats):
+    """Test phase: a category never posted comes first. Then pick by score
+    (views per day x engagement): 70% the best ones, 30% a random other one, never yesterday's."""
+    used = [h.get("main") for h in history] + [x for h in history for x in h.get("shorts", [])]
+    untested = [k for k in keys if k not in used]
+    if untested:
+        return rng.choice(untested), "test"
+    cats = (stats or {}).get("categories", {})
+    scored = {k: cats[k]["score"] for k in keys if k in cats and cats[k].get("score") is not None}
+    recent = used[-3:]
+    pool = [k for k in keys if k not in recent] or keys
+    if not scored:  # nothing judged yet: keep rotating, least recently used first
+        def last_used(k):
+            idx = [i for i, u in enumerate(used) if u == k]
+            return idx[-1] if idx else -1
+        return sorted(pool, key=lambda k: (last_used(k), rng.random()))[0], "rotate"
+    ranked = sorted(pool, key=lambda k: scored.get(k, -1), reverse=True)
+    if rng.random() < 0.7:
+        return ranked[0] if len(ranked) < 2 else rng.choice(ranked[:2]), "winner"
+    return rng.choice(ranked), "explore"
+
+
+def pick_learning(history, seed=None, exclude=(), stats=None):
     from .writer import LEARN
     rng = random.Random(seed)
-    used = [h.get("main") for h in history] + [s for h in history for s in h.get("shorts", [])]
     keys = [k for k in LEARN if k not in exclude]
-    def last_used(k):
-        idx = [i for i, u in enumerate(used) if u == k]
-        return idx[-1] if idx else -1
-    keys.sort(key=lambda k: (last_used(k), rng.random()))
-    return keys[0]
+    return _performance_pick(keys, history, rng, stats)[0]
+
+
+def pick_story(history, seed=None, exclude=(), stats=None, today=None):
+    from .writer import TOPICS
+    rng = random.Random(seed)
+    keys = [k for k in TOPICS if k not in exclude]
+    k, why = _performance_pick(keys, history, rng, stats)
+    if why in ("test", "rotate"):  # among untested ones prefer the season
+        season = [x for x in SEASON.get((today or dt.date.today()).month, []) if x in keys]
+        used = [h.get("main") for h in history] + [x for h in history for x in h.get("shorts", [])]
+        fresh = [x for x in season if x not in used[-6:]]
+        if fresh and why == "test" and fresh[0] not in used:
+            return fresh[0]
+    return k
+
+
+def learning_day(today, stats=None):
+    """Alternate during testing; afterwards lean to whichever format performs better (2 days of 3)."""
+    from .writer import LEARN
+    cats = (stats or {}).get("categories", {})
+    learn = [c["score"] for k, c in cats.items() if k in LEARN and c.get("score") is not None]
+    story = [c["score"] for k, c in cats.items() if k not in LEARN and c.get("score") is not None]
+    if len(learn) >= 3 and len(story) >= 3:
+        lavg, savg = sum(learn) / len(learn), sum(story) / len(story)
+        if lavg > savg * 1.3:
+            return today.toordinal() % 3 != 0
+        if savg > lavg * 1.3:
+            return today.toordinal() % 3 == 0
+    return today.toordinal() % 2 == 0
