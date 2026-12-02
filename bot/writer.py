@@ -324,7 +324,7 @@ COLORS7 = [("red", "RED"), ("orange", "ORANGE"), ("yellow", "YELLOW"), ("green",
 NUM_WORDS = ["ONE", "TWO", "THREE", "FOUR", "FIVE", "SIX", "SEVEN", "EIGHT", "NINE", "TEN"]
 ABC = [("A", "apple", "red", "APPLE"), ("B", "ball", "blue", "BALL"), ("C", "car", "red", "CAR"), ("D", "duck", None, "DUCK"),
        ("E", "elephant", None, "ELEPHANT"), ("F", "fish", None, "FISH"), ("G", "gift", "green", "GIFT"), ("H", "heart", "pink", "HEART"),
-       ("L", "lion", None, "LION"), ("P", "pig", None, "PIG"), ("S", "shape_star", "yellow", "STAR"), ("T", "train", None, "TRAIN")]
+       ("L", "lion", None, "LION"), ("P", "plane", "white", "PLANE"), ("S", "shape_star", "yellow", "STAR"), ("T", "train", None, "TRAIN")]
 
 LEARN = {
     "colors": dict(bg="meadow", music="happy", en="Learn Colors", sub="with Balloons", emoji="🎈🌈",
@@ -367,7 +367,7 @@ def learn_items(cat, r):
         import draw_more
         return [dict(kind="shape_" + k, color=cols[i], word=k.upper(), say=k.title() + "!") for i, k in enumerate(draw_more.SHAPES)]
     if cat == "animals":
-        a = ["cow", "dog", "cat", "duck", "pig", "lion", "elephant", "frog", "bird", "chick"]
+        a = ["cow", "dog", "cat", "duck", "lion", "elephant", "frog", "bird", "chick", "fish"]  # no pig (Pakistani audience)
         r.shuffle(a)
         import audio
         return [dict(kind=k, color=None, word=k.upper(), say=f"{k.title()}!", sound=audio.CREATURE_SOUNDS.get(k)) for k in a[:8]]

@@ -54,6 +54,16 @@ DANCE = [("वाह! अब थोड़ा नाचें! हाथ ऊप�
          ("ताली बजाओ, एक, दो, तीन!", "تالی بجاؤ، ایک، دو، تین!")]
 
 
+# The Bubu chorus: our own lyrics (no rhyme or tune from anybody else), the same every episode so
+# kids learn it and sing along. {t} = today's topic. Said on the beat over the Bubu theme tune.
+CHORUS = [("आओ बच्चो, आओ आओ!", "آؤ بچو، آؤ آؤ!"),
+          ("{t}, {t}, सीखें हम!", "{t}، {t}، سیکھیں ہم!"),
+          ("दूदी, डम डम, ताली बजाओ!", "دودی، ڈم ڈم، تالی بجاؤ!"),
+          ("हाथ ऊपर, झूमो गाओ!", "ہاتھ اوپر، جھومو گاؤ!")]
+THEME_SEED = 2024  # fixed melody = the channel's recognisable tune
+YOUR_TURN = [("अब आप बोलो!", "اب آپ بولو!"), ("आपकी बारी!", "آپ کی باری!"), ("ज़ोर से बोलो!", "زور سے بولو!")]
+
+
 class Builder:
     def __init__(self, voice, seed, bg="meadow"):
         self.v = voice
@@ -93,6 +103,39 @@ class Builder:
         sc["effects"].append([t, "confetti", 0.5, 0.3])
         return self.fit(sc, t + 0.8)
 
+    def chorus(self, topic_hi, topic_ur):
+        """The sing-along chorus: one line per bar, music up, characters dancing, music notes flying."""
+        beat = 60.0 / 124 * 4  # one bar of the party tune
+        notes = [{"type": "music_note", "color": c, "x": [x, x + 0.05], "y": [0.6, 0.12], "size": 0.07, "start": st}
+                 for c, x, st in (("pink", 0.2, 0.2), ("blue", 0.8, 0.8), ("orange", 0.3, 1.6), ("purple", 0.7, 2.4),
+                                  ("green", 0.5, 3.2), ("pink", 0.25, 4.4), ("blue", 0.75, 5.4))]
+        sc = {"duration": 8, "background": "party", "camera": {"zoom": [1.05, 1.15], "focus": [0.5, 0.6]},
+              "characters": self.chars(0.35, 0.65, [[0, "dance"], [beat * 2, "clap"], [beat * 3, "jump"], [beat * 3.5, "dance"]],
+                                       [[0, "dance"], [beat * 2, "clap"], [beat * 3.1, "jump"], [beat * 3.6, "dance"]]),
+              "props": notes, "effects": [[0.1, "confetti", 0.5, 0.3]], "say": [], "sfx": [], "music_boost": True}
+        t0 = 0.3
+        for k, (hi, ur) in enumerate(CHORUS):
+            start = max(t0 + k * beat, sc["say"][-1][0] + sc["say"][-1][2]["dur"] + 0.15 if sc["say"] else 0)
+            self.line(sc, start, hi.format(t=topic_hi), ur.format(t=topic_ur))
+            if k == 2:
+                sc["sfx"] += [[start + 0.9, "clap"], [start + 1.2, "clap"]]
+        end = sc["say"][-1][0] + sc["say"][-1][2]["dur"]
+        sc["say"] += [[end + 0.2, self.a, "yay!"], [end + 0.5, self.b, "yaaay!"]]
+        sc["effects"].append([end, "stars", 0.5, 0.35])
+        return self.fit(sc, end + 0.9)
+
+    def your_turn(self, sc, t, word):
+        """Ask the child to say it, leave a real pause (Ms Rachel style), then praise."""
+        hi, ur = self.r.choice(YOUR_TURN)
+        t = self.line(sc, t + 0.3, hi, ur)
+        gap = 2.0
+        sc["sfx"] = sc.get("sfx", []) + [[t + 0.3, "twinkle", 0.4]]
+        acts = sc["characters"][self.a].setdefault("actions", [[0, "idle"]])
+        acts += [[t, "nod"], [t + gap, "clap"]]
+        sc["characters"][self.a]["actions"] = sorted(acts, key=lambda a: a[0])
+        ch = self.r.choice(CHEERS)
+        return self.line(sc, t + gap, f"{word}! {ch[0]}", f"{word}! {ch[1]}")
+
     def dance_break(self):
         hi, ur = self.r.choice(DANCE)
         notes = [{"type": "music_note", "color": c, "x": [x, x + 0.04], "y": [0.55, 0.15], "size": 0.07, "start": st}
@@ -119,6 +162,8 @@ class Builder:
             t = self.line(sc, t + 0.2, en + "!", en + "!")
         elif "count" not in it:
             t = self.line(sc, t + 0.4, f"बोलो मेरे साथ... {en}!", f"بولو میرے ساتھ... {en}!")
+            if i % 2 == 0:  # every other item: the child's turn, with a pause to answer
+                t = self.your_turn(sc, t, it.get("letter") or en)
         sc["say"].append([t + 0.2, self.a, self.r.choice(["yay!", "wooo!", "hihihi"])])
         sc["effects"] = sc.get("effects", []) + [[t, "sparkles", 0.5, 0.45]]
         sc["sfx"] = sc.get("sfx", []) + [[t + 0.05, "ding", 0.7]]
@@ -195,7 +240,7 @@ class Builder:
             sc["sfx"].append([0.6, target["sound"], 1.0]); t = 2.2
         t = self.line(sc, t, *q)
         think = t + 0.2
-        t = self.line(sc, think, "सोचो सोचो...", "سوچو سوچو...") + 1.2
+        t = self.line(sc, think, "सोचो सोचो... उंगली से बताओ!", "سوچو سوچو... انگلی سے بتاؤ!") + 2.2  # time to point
         sc["sfx"] += [[think + 0.6, "twinkle", 0.6]]
         reveal = t
         # reveal: wrong options vanish, the right one sparkles
@@ -302,13 +347,16 @@ def learning_episode(cat, voice, seed, min_s=240, max_s=360):
     teacher.r = B.r
     its = items_for(cat, B.r)
     nm = narrate.LEARN_NAME[cat]
-    scenes = [B.hello(*nm)]
+    scenes = [B.hello(*nm), B.chorus(*nm)]
     every = 5 if len(its) > 12 else 4
+    half = len(its) // 2
     for i, it in enumerate(its):
         scenes.append(B.teach(teacher, Lcat, cat, it, i))
         if cat == "colors":
             scenes.append(B.examples(it["color"], it["hi"], it["ur"]))
-        if (i + 1) % every == 0 and i + 1 < len(its):
+        if i + 1 == half:
+            scenes.append(B.chorus(*nm))  # chorus comes back in the middle
+        elif (i + 1) % every == 0 and i + 1 < len(its):
             scenes.append(B.dance_break())
     scenes.append(B.dance_break())
     scenes.append(B.game_intro())
@@ -326,9 +374,10 @@ def learning_episode(cat, voice, seed, min_s=240, max_s=360):
             scenes.append(B.dance_break())
     if total() + chant_len + tail < max_s:
         scenes += B.chant(its, cat)
+    scenes.append(B.chorus(*nm))  # and once more before bye-bye
     scenes += B.lesson_and_bye(teacher, Lcat, its, cat, narrate.LEARN_LESSON[cat])
     return {"title": "", "music": "party" if cat in ("phonics", "numbers", "colors") else Lcat["music"], "seed": seed,
-            "scenes": scenes, "topic": cat, "format": "learning", "episode": True, "narrated": True}
+            "music_seed": THEME_SEED, "scenes": scenes, "topic": cat, "format": "learning", "episode": True, "narrated": True}
 
 
 def story_episode(topic, voice, seed, min_s=240, max_s=360):
@@ -342,6 +391,7 @@ def story_episode(topic, voice, seed, min_s=240, max_s=360):
     B.a = a; B.b = "damdam" if a == "dudi" else "dudi"
     hi, ur, _ = narrate.names(topic)
     hello = B.hello(hi, ur)
+    nm_c = narrate.LEARN_NAME[STORY_CORNER.get(topic, "colors")]
     sc = story["scenes"]
     cut = max(len(sc) - 3, 1)  # before the last parade + dance + celebrate
     cat = STORY_CORNER.get(topic, "colors")
@@ -371,7 +421,8 @@ def story_episode(topic, voice, seed, min_s=240, max_s=360):
     while q < 3 or (total() < min_s and q < 10):
         scenes.append(B.quiz(cat, pool[q % len(pool)], pool, q))
         q += 1
-    scenes.append(B.dance_break())
+    scenes.append(B.chorus(*nm_c))
     scenes += sc[cut:]
     scenes += B.lesson_and_bye(teacher, Lcat, its, cat, narrate.MORAL.get(topic, ("", "")))[1:]  # bye only (moral is in celebrate)
-    return {"title": "", "music": T["music"], "seed": seed, "scenes": scenes, "topic": topic, "episode": True, "narrated": True}
+    return {"title": "", "music": T["music"], "seed": seed, "music_seed": THEME_SEED, "scenes": scenes, "topic": topic,
+            "episode": True, "narrated": True}

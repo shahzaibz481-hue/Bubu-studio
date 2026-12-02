@@ -300,7 +300,8 @@ class Renderer:
 
     def soundtrack(self, path):
         mood = self.story.get("music", "happy")
-        stereo, self.envs = audio.build_soundtrack(self.total + 0.05, mood, self.seed, self.voice, self.sfx)
+        # music_seed: a fixed seed gives the same Bubu theme tune in every episode (kids learn to recognise it)
+        stereo, self.envs = audio.build_soundtrack(self.total + 0.05, mood, self.story.get("music_seed", self.seed), self.voice, self.sfx)
         wavfile.write(path, audio.SR, (stereo * 32767).astype(np.int16))
 
     def bg(self, kind):
