@@ -9,7 +9,7 @@
   {
    "id": "20261202",
    "date": "2026-12-02",
-   "status": "published",
+   "status": "manual",
    "thumb": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261202/thumb.jpg",
    "sheet": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261202/review.png",
    "topics": {
@@ -24,36 +24,39 @@
      "title": "Dudi & Dam Dam: Surprise Birthday Party! 💚💜 Funny Cartoon for Kids | Bubu Toons",
      "url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261202/main.mp4",
      "time": "19:00",
-     "kind": "main"
+     "kind": "main",
+     "description": "🌈 Surprise Birthday Party! Join Dudi and Dam Dam for a happy, giggly adventure.\n\nA cartoon for babies, toddlers and kids with no words, so every child in every country can enjoy it. Only cute baby sounds: \"dudi dudi, dam dam!\"\n\n💚 Dudi: a little mint-green baby with a pink pom-pom antenna\n💜 Dam Dam: a tiny lavender baby hippo with a yellow bow\n\n🌍 Surprise Birthday Party!\n🇵🇰 سالگرہ کی سرپرائز پارٹی\n🇮🇳 जन्मदिन की सरप्राइज़ पार्टी\n🇸🇦 حفلة عيد ميلاد مفاجئة\n🇪🇸 ¡Fiesta sorpresa de cumpleaños!\n🇧🇷 Festa surpresa de aniversário!\n🇮🇩 Pesta Ulang Tahun Kejutan\n\n🔔 Subscribe to Bubu Toons for new cartoons every day!\n\n#kidscartoon #cartoonsforkids #babycartoon #birthday #party #cake #bubutoons",
+     "tags": "birthday, party, cake, happy birthday, gift, kids cartoon, cartoons for kids, cartoon for kids, kids videos, funny cartoons, baby cartoon, toddler cartoon, cartoon without words, Dudi Dam Dam, Bubu Toons"
     },
     {
      "key": "short1",
      "title": "Surprise Birthday Party! (part 1) #shorts #kidscartoon",
      "url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261202/short1.mp4",
      "time": "22:00",
-     "kind": "short"
+     "kind": "short",
+     "description": "Surprise Birthday Party! 💚💜 A no-words cartoon for babies and toddlers everywhere 🌍\n\n🇵🇰 سالگرہ کی سرپرائز پارٹی\n🇮🇳 जन्मदिन की सरप्राइज़ पार्टी\n🇸🇦 حفلة عيد ميلاد مفاجئة\n🇪🇸 ¡Fiesta sorpresa de cumpleaños!\n🇧🇷 Festa surpresa de aniversário!\n🇮🇩 Pesta Ulang Tahun Kejutan\n\n#shorts #kidscartoon #cartoonsforkids #birthday #party #cake #bubutoons",
+     "tags": "shorts, birthday, party, cake, happy birthday, gift, kids cartoon, cartoons for kids, cartoon for kids, kids videos, funny cartoons, baby cartoon, toddler cartoon, cartoon without words, Dudi Dam Dam, Bubu Toons"
     },
     {
      "key": "short2",
      "title": "ABC Blocks! Dudi & Dam Dam #shorts #kidscartoon",
      "url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261202/short2.mp4",
      "time": "03:00",
-     "kind": "short"
+     "kind": "short",
+     "description": "ABC Blocks! 💚💜 A no-words cartoon for babies and toddlers everywhere 🌍\n\n🇵🇰 اے بی سی بلاکس\n🇮🇳 एबीसी ब्लॉक्स\n🇸🇦 مكعبات الحروف\n🇪🇸 Bloques ABC\n🇧🇷 Blocos ABC\n🇮🇩 Balok ABC\n\n#shorts #kidscartoon #cartoonsforkids #abc #alphabet #letters #bubutoons",
+     "tags": "shorts, abc, alphabet, letters, learn, phonics, blocks, kids cartoon, cartoons for kids, cartoon for kids, kids videos, funny cartoons, baby cartoon, toddler cartoon, cartoon without words, Dudi Dam Dam, Bubu Toons"
     },
     {
      "key": "short3",
      "title": "Goodnight Stars! Dudi & Dam Dam #shorts #kidscartoon",
      "url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261202/short3.mp4",
      "time": "08:00",
-     "kind": "short"
+     "kind": "short",
+     "description": "Goodnight Stars! 💚💜 A no-words cartoon for babies and toddlers everywhere 🌍\n\n🇵🇰 شب بخیر ستارے\n🇮🇳 शुभ रात्रि तारे\n🇸🇦 تصبحون على خير يا نجوم\n🇪🇸 Buenas noches, estrellas\n🇧🇷 Boa noite, estrelas\n🇮🇩 Selamat Malam Bintang\n\n#shorts #kidscartoon #cartoonsforkids #bedtime #sleep #lullaby #bubutoons",
+     "tags": "shorts, bedtime, sleep, lullaby, night, goodnight, moon, kids cartoon, cartoons for kids, cartoon for kids, kids videos, funny cartoons, baby cartoon, toddler cartoon, cartoon without words, Dudi Dam Dam, Bubu Toons"
     }
-   ],
-   "links": {
-    "main": "https://youtu.be/aVTnMJxM2jo",
-    "short1": "https://youtu.be/fk6RoqgfQak",
-    "short2": "https://youtu.be/cQ0RpDUJ1D4",
-    "short3": "https://youtu.be/2EMnhpv2J2w"
-   }
+   ]
   }
- ]
+ ],
+ "youtube_upload": "manual"
 }

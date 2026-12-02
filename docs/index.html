@@ -31,6 +31,11 @@ h2{font-size:28px;line-height:1.1;margin:26px 0 8px}
 .note{background:var(--card);border-left:6px solid var(--pink);border-radius:12px;padding:10px 14px;margin-top:12px}
 .hist{list-style:none;padding:0;margin:0}.hist li{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 0;border-bottom:2px dashed var(--line)}
 .small{font-size:14px;color:var(--soft)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.btns a,.btns button{font:inherit;font-weight:800;font-size:15px;border:0;border-radius:12px;padding:8px 12px;min-height:44px;cursor:pointer;text-decoration:none;color:#2A2140;background:var(--mint)}
+.btns button{background:var(--lav)}.btns button.done{background:#D4F7E8}
+.guide{background:var(--card);border:2px dashed var(--lavd);border-radius:16px;padding:12px 16px;margin-top:14px}
+.guide ol{margin:6px 0 0;padding-left:20px}
 @media(max-width:600px){.act{grid-template-columns:1fr 1fr}.b-ok{grid-column:1/-1}}
 </style>
 </head>
@@ -50,13 +55,14 @@ h2{font-size:28px;line-height:1.1;margin:26px 0 8px}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const safe=u=>/^https:\/\//.test(u||"")?u:"#";
-const LABEL={waiting:"⏳ Approval ka intezar",publishing:"⬆️ Upload ho raha hai",published:"✅ Schedule ho gaya",cancelled:"❌ Cancel",redone:"🔁 Naya set ban raha hai"};
+const LABEL={manual:"📲 Download kar ke YouTube app se upload karein",waiting:"⏳ Approval ka intezar",publishing:"⬆️ Upload ho raha hai",published:"✅ Schedule ho gaya",cancelled:"❌ Cancel",redone:"🔁 Naya set ban raha hai"};
 fetch("batches.json?"+Date.now()).then(r=>r.json()).then(d=>{
   $("brand").textContent=(d.brand||"Bubu Toons")+" Studio";
   const L=d.links||{};
   $("links").innerHTML=(L.youtube?`<a href="${esc(safe(L.youtube))}">▶ YouTube channel</a>`:"")+(L.facebook?`<a href="${esc(safe(L.facebook))}">f Facebook Page</a>`:"")+(d.repo?`<a href="https://github.com/${esc(d.repo)}/actions/workflows/daily.yml">🎬 Abhi naya set banao</a>`:"");
   const b=(d.batches||[])[0];
   if(!b){$("hero").innerHTML='<div class="meta">Pehla set aaj dopahar banega.</div>';return}
+  const manual=d.youtube_upload==="manual";
   const st=b.status||"waiting";
   $("dayTitle").textContent="Set: "+b.date;
   $("hero").innerHTML=`<img src="${esc(safe(b.thumb))}" alt="Thumbnail"><div class="meta"><span class="status s-${esc(st)}">${esc(LABEL[st]||st)}</span>
@@ -64,8 +70,20 @@ fetch("batches.json?"+Date.now()).then(r=>r.json()).then(d=>{
     <a class="small" href="${esc(safe(b.sheet))}">Saare scenes ek nazar mein</a></div>`;
   $("vids").innerHTML=b.items.map(it=>{const l=(b.links||{})[it.key];return `<article class="vc"><video controls preload="metadata" playsinline src="${esc(safe(it.url))}"></video><div class="in">
     <span class="tag ${it.kind==="main"?"":"s"}">${it.kind==="main"?"Main video":"Short"}</span><span class="when">${esc(it.time)} PKT</span><b>${esc(it.title)}</b>
-    ${l?`<a href="${esc(safe(l))}">▶ YouTube par dekhein</a>`:""}</div></article>`}).join("");
-  if(st==="waiting"&&d.repo){
+    ${l?`<a href="${esc(safe(l))}">▶ YouTube par dekhein</a>`:""}
+    ${manual?`<div class="btns"><a href="${esc(safe(it.url))}" download>⬇ Download</a><button data-c="t" data-k="${esc(it.key)}">📋 Title</button><button data-c="d" data-k="${esc(it.key)}">📋 Description</button><button data-c="g" data-k="${esc(it.key)}">📋 Tags</button></div>`:""}</div></article>`}).join("");
+  if(manual){
+    $("vids").insertAdjacentHTML("beforebegin",`<div class="guide"><b>YouTube par upload ka tareeqa (har video 1 minute):</b><ol>
+      <li><b>⬇ Download</b> dabayen.</li><li>YouTube app mein <b>+</b> → <b>Upload a video</b> (Short ke liye <b>Short</b>) → video chunein.</li>
+      <li><b>📋 Title</b> dabayen aur title mein paste karein, phir <b>📋 Description</b> aur description mein paste karein.</li>
+      <li><b>Audience</b> → <b>"Yes, it's made for kids"</b> zaroor chunein.</li>
+      <li><b>Visibility</b> → <b>Schedule</b> → neeche likha hua waqt rakhein, phir <b>Upload</b>.</li></ol></div>`);
+    document.querySelectorAll(".btns button").forEach(bt=>bt.onclick=async()=>{
+      const it=b.items.find(x=>x.key===bt.dataset.k);const v=bt.dataset.c==="t"?it.title:bt.dataset.c==="d"?it.description:it.tags;
+      try{await navigator.clipboard.writeText(v||"");bt.textContent="✅ Copy ho gaya";bt.classList.add("done")}catch(e){prompt("Copy karein:",v)}
+    });
+  }
+  if(st==="waiting"&&d.repo&&!manual){
     const nu=(t,body)=>`https://github.com/${esc(d.repo)}/issues/new?title=${encodeURIComponent(t+" "+b.id)}&body=${encodeURIComponent(body)}`;
     $("act").innerHTML=`<a class="b-ok" href="${nu("APPROVE","Haan, post kar do.")}">✅ Approve &amp; Post</a><a class="b-redo" href="${nu("REDO","Naya set banao.")}">🔁 Naya banao</a><a class="b-no" href="${nu("CANCEL","Aaj nahi.")}">❌ Cancel</a>`;
   }

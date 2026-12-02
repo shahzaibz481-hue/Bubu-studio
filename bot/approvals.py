@@ -41,7 +41,7 @@ def publish_batch(batch):
         path = os.path.join(d, item["file"])
         at = when[key]
         line = f"• {key} → {at.strftime('%d %b %I:%M %p')} PKT"
-        if "youtube" in platforms and publish.enabled("youtube"):
+        if "youtube" in platforms and publish.enabled("youtube") and cfg.get("youtube_upload", "api") == "api":
             try:
                 url = publish.youtube_upload(path, item["title"], item["description"], item["tags"], at,
                                              os.path.join(d, "thumb.jpg") if key == "main" else None)

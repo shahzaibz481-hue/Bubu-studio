@@ -53,10 +53,12 @@ def update_dashboard(batch, today, meta, times, topics):
     cfg = load(CONFIG, {})
     d["brand"] = cfg.get("brand", "Bubu Toons")
     d["links"] = cfg.get("links", {})
+    d["youtube_upload"] = cfg.get("youtube_upload", "api")
     items = [{"key": k, "title": v["title"], "url": base + v["file"], "time": times.get(k, ""),
-              "kind": "main" if k == "main" else "short"} for k, v in meta["items"].items()]
+              "kind": "main" if k == "main" else "short", "description": v["description"],
+              "tags": ", ".join(v["tags"])} for k, v in meta["items"].items()]
     d["batches"] = [b for b in d["batches"] if b["id"] != batch]
-    d["batches"].insert(0, {"id": batch, "date": str(today), "status": "waiting", "thumb": base + "thumb.jpg",
+    d["batches"].insert(0, {"id": batch, "date": str(today), "status": "manual" if d["youtube_upload"] == "manual" else "waiting", "thumb": base + "thumb.jpg",
                             "sheet": base + "review.png",
                             "topics": {k: writer.TOPICS[t]["en"] for k, t in topics.items()}, "items": items})
     d["batches"] = d["batches"][:30]
@@ -161,9 +163,11 @@ def make_batch(seed_bump=0, dry=False):
         for key in files:
             tg.send_video(os.path.join(out, files[key]), f"{key}: {meta['items'][key]['title']}")
         tg.send_text("\n".join(lines), tg.approval_buttons(batch))
-    else:
+    elif cfg.get("youtube_upload", "api") == "api" or os.environ.get("FB_PAGE_TOKEN"):
         from . import gh_approval
         print("approval issue:", gh_approval.open_issue(batch, meta, times, topics_line))
+    else:
+        print("manual YouTube mode: videos are on the dashboard with Download/Copy buttons")
 
     update_dashboard(batch, today, meta, times, topics)
     state = load(STATE, {"offset": 0, "batches": {}})
