@@ -17,17 +17,17 @@
  "youtube_upload": "vidiq",
  "items_per_day": 3,
  "main_minutes": [
-  5,
-  15
+  4,
+  6
  ],
- "main_target_minutes": 8.5,
  "short_seconds": 30,
  "narration": {
   "enabled": true,
   "voice": "hi-IN-SwaraNeural",
   "script": "hi",
-  "rate": "-8%",
-  "pitch": "+6Hz",
+  "rate": "-2%",
+  "pitch": "+10Hz",
   "english": false
- }
+ },
+ "main_mode": "episode"
 }

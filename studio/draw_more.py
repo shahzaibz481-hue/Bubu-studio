@@ -278,6 +278,105 @@ def habit_prop(ctx, kind, x, y, s, t, color=None):
         star_path(ctx, x, y - s * 0.25, s * 0.12); ctx.set_source_rgba(*col("yellow")); ctx.fill()
 
 
+def abc_prop(ctx, kind, x, y, s, t, color=None):
+    """Extra props so A-Z has a picture for every letter. (x, y) = bottom centre, s = size px."""
+    lw = s * 0.03
+    edge = (0, 0, 0, 0.3)
+    if kind == "ice_cream":
+        ctx.move_to(x - s * 0.22, y - s * 0.55); ctx.line_to(x + s * 0.22, y - s * 0.55); ctx.line_to(x, y); ctx.close_path()
+        fill_stroke(ctx, hexc("#E0A458"), edge, lw)
+        ctx.set_source_rgba(0.6, 0.35, 0.1, 0.5); ctx.set_line_width(lw)
+        for k in (-1, 0, 1):
+            ctx.move_to(x + k * s * 0.12 - s * 0.08, y - s * 0.5); ctx.line_to(x + k * s * 0.12 + s * 0.08, y - s * 0.25); ctx.stroke()
+        for dx, dy, c in ((-0.12, 0.62, "pink"), (0.12, 0.62, "mint"), (0, 0.8, "yellow")):
+            ctx.arc(x + dx * s, y - dy * s, s * 0.17, 0, TAU); fill_stroke(ctx, col(c), edge, lw)
+        ctx.arc(x, y - s * 1.0, s * 0.06, 0, TAU); ctx.set_source_rgba(*col("red")); ctx.fill()
+    elif kind == "juice":
+        ctx.move_to(x - s * 0.22, y - s * 0.75); ctx.line_to(x + s * 0.22, y - s * 0.75); ctx.line_to(x + s * 0.17, y); ctx.line_to(x - s * 0.17, y); ctx.close_path()
+        fill_stroke(ctx, (0.85, 0.95, 1, 0.9), edge, lw)
+        ctx.move_to(x - s * 0.2, y - s * 0.55); ctx.line_to(x + s * 0.2, y - s * 0.55); ctx.line_to(x + s * 0.17, y - s * 0.02); ctx.line_to(x - s * 0.17, y - s * 0.02); ctx.close_path()
+        ctx.set_source_rgba(*col(color or "orange")); ctx.fill()
+        ctx.set_source_rgba(*col("pink")); ctx.set_line_width(s * 0.05); ctx.move_to(x + s * 0.05, y - s * 0.4); ctx.line_to(x + s * 0.2, y - s * 1.0); ctx.stroke()
+        _eyes(ctx, x, y - s * 0.32, s * 0.7); _smile(ctx, x, y - s * 0.2, s * 0.7)
+    elif kind == "kite":
+        cx, cy = x + math.sin(t * 2) * s * 0.05, y - s * 0.9
+        ctx.move_to(cx, cy - s * 0.4); ctx.line_to(cx + s * 0.3, cy); ctx.line_to(cx, cy + s * 0.45); ctx.line_to(cx - s * 0.3, cy); ctx.close_path()
+        fill_stroke(ctx, col(color or "red"), edge, lw)
+        ctx.set_source_rgba(1, 1, 1, 0.7); ctx.set_line_width(lw)
+        ctx.move_to(cx, cy - s * 0.4); ctx.line_to(cx, cy + s * 0.45); ctx.move_to(cx - s * 0.3, cy); ctx.line_to(cx + s * 0.3, cy); ctx.stroke()
+        ctx.set_source_rgba(0.3, 0.3, 0.3, 0.8); ctx.move_to(cx, cy + s * 0.45)
+        ctx.curve_to(cx - s * 0.2, cy + s * 0.6, cx + s * 0.2, cy + s * 0.75, cx, cy + s * 0.9); ctx.stroke()
+        for k, c in enumerate(("yellow", "blue", "green")):
+            ctx.arc(cx + (0.08 if k % 2 else -0.08) * s, cy + s * (0.58 + 0.12 * k), s * 0.05, 0, TAU); ctx.set_source_rgba(*col(c)); ctx.fill()
+    elif kind == "moon":
+        cx, cy = x, y - s * 0.55
+        ctx.push_group()
+        ctx.arc(cx, cy, s * 0.45, 0, TAU); ctx.set_source_rgba(*col("yellow")); ctx.fill_preserve()
+        ctx.set_source_rgba(0.85, 0.6, 0, 1); ctx.set_line_width(lw * 2); ctx.stroke()
+        ctx.set_operator(cairo.OPERATOR_CLEAR); ctx.arc(cx + s * 0.25, cy - s * 0.12, s * 0.38, 0, TAU); ctx.fill()
+        ctx.pop_group_to_source(); ctx.paint()
+        ctx.arc(cx - s * 0.25, cy - s * 0.02, s * 0.04, 0, TAU); ctx.set_source_rgba(*EYE_DARK); ctx.fill()
+        ctx.arc(cx - s * 0.3, cy + s * 0.15, s * 0.07, 0.3, 2.2); ctx.set_source_rgba(*EYE_DARK); ctx.set_line_width(lw); ctx.stroke()
+    elif kind == "nest":
+        for k, c in enumerate(("sky", "white", "sky")):
+            ellipse(ctx, x + (k - 1) * s * 0.18, y - s * 0.42, s * 0.12, s * 0.16); fill_stroke(ctx, col(c), edge, lw)
+        ellipse(ctx, x, y - s * 0.18, s * 0.5, s * 0.2); fill_stroke(ctx, hexc("#9C6B3E"), edge, lw)
+        ctx.set_source_rgba(0.45, 0.28, 0.12, 0.8); ctx.set_line_width(lw)
+        for k in range(7):
+            ctx.move_to(x - s * 0.45 + k * s * 0.15, y - s * 0.3); ctx.line_to(x - s * 0.35 + k * s * 0.12, y - s * 0.02); ctx.stroke()
+    elif kind == "orange_fruit":
+        ctx.arc(x, y - s * 0.42, s * 0.42, 0, TAU); fill_stroke(ctx, col("orange"), (0.6, 0.3, 0, 0.6), lw)
+        ellipse(ctx, x + s * 0.12, y - s * 0.88, s * 0.14, s * 0.06); ctx.set_source_rgba(*col("green")); ctx.fill()
+        ellipse(ctx, x - s * 0.15, y - s * 0.58, s * 0.08, s * 0.05); ctx.set_source_rgba(1, 1, 1, 0.5); ctx.fill()
+    elif kind == "crown":
+        ctx.move_to(x - s * 0.45, y); ctx.line_to(x - s * 0.45, y - s * 0.55); ctx.line_to(x - s * 0.22, y - s * 0.3)
+        ctx.line_to(x, y - s * 0.7); ctx.line_to(x + s * 0.22, y - s * 0.3); ctx.line_to(x + s * 0.45, y - s * 0.55); ctx.line_to(x + s * 0.45, y); ctx.close_path()
+        fill_stroke(ctx, col("yellow"), (0.8, 0.55, 0, 1), lw)
+        for k, c in enumerate(("red", "blue", "green")):
+            ctx.arc(x + (k - 1) * s * 0.25, y - s * 0.15, s * 0.07, 0, TAU); ctx.set_source_rgba(*col(c)); ctx.fill()
+        for dx, dy in ((-0.45, 0.55), (0, 0.7), (0.45, 0.55)):
+            ctx.arc(x + dx * s, y - dy * s, s * 0.06, 0, TAU); ctx.set_source_rgba(*col("pink")); ctx.fill()
+    elif kind == "van":
+        vehicle(ctx, "bus", x, y, s * 0.8, t, color or "teal")
+    elif kind == "xylophone":
+        cols = ["red", "orange", "yellow", "green", "blue", "purple"]
+        for k, c in enumerate(cols):
+            h = s * (0.75 - k * 0.08)
+            rounded_rect(ctx, x - s * 0.55 + k * s * 0.19, y - s * 0.15 - h / 2 - s * 0.2, s * 0.15, h, s * 0.03); fill_stroke(ctx, col(c), edge, lw)
+        ctx.set_source_rgba(0.45, 0.28, 0.12, 1); ctx.set_line_width(s * 0.04)
+        ctx.move_to(x - s * 0.55, y - s * 0.1); ctx.line_to(x + s * 0.6, y - s * 0.25); ctx.stroke()
+        bx = x + math.sin(t * 8) * s * 0.3
+        ctx.move_to(bx, y - s * 0.95); ctx.line_to(bx + s * 0.2, y - s * 0.65); ctx.stroke()
+        ctx.arc(bx, y - s * 0.95, s * 0.07, 0, TAU); ctx.set_source_rgba(*col("red")); ctx.fill()
+    elif kind == "yoyo":
+        bob = (math.sin(t * 4) * 0.5 + 0.5) * s * 0.5
+        ctx.set_source_rgba(0.3, 0.3, 0.3, 0.9); ctx.set_line_width(lw)
+        ctx.move_to(x, y - s * 1.1); ctx.line_to(x, y - s * 0.6 + bob - s * 0.25); ctx.stroke()
+        cy = y - s * 0.6 + bob
+        ctx.arc(x, cy, s * 0.25, 0, TAU); fill_stroke(ctx, col(color or "purple"), edge, lw)
+        ctx.arc(x, cy, s * 0.1, 0, TAU); ctx.set_source_rgba(1, 1, 1, 0.8); ctx.fill()
+    elif kind == "zebra":
+        ellipse(ctx, x, y - s * 0.45, s * 0.42, s * 0.24); fill_stroke(ctx, hexc("#FFFFFF"), (0, 0, 0, 0.6), lw)
+        for k in range(4):  # legs
+            rounded_rect(ctx, x - s * 0.3 + k * s * 0.18, y - s * 0.3, s * 0.08, s * 0.3, s * 0.03); fill_stroke(ctx, hexc("#FFFFFF"), (0, 0, 0, 0.6), lw)
+        ctx.save(); ellipse(ctx, x, y - s * 0.45, s * 0.42, s * 0.24); ctx.clip()
+        ctx.set_source_rgba(0.15, 0.15, 0.15, 1)
+        for k in range(6):
+            xx = x - s * 0.35 + k * s * 0.14
+            ctx.move_to(xx, y - s * 0.7); ctx.curve_to(xx + s * 0.05, y - s * 0.5, xx - s * 0.05, y - s * 0.4, xx + s * 0.02, y - s * 0.2)
+            ctx.set_line_width(s * 0.05); ctx.stroke()
+        ctx.restore()
+        hx, hy = x + s * 0.42, y - s * 0.72
+        ctx.move_to(x + s * 0.25, y - s * 0.55); ctx.line_to(hx, hy); ctx.set_line_width(s * 0.14); ctx.set_source_rgba(1, 1, 1, 1); ctx.stroke()
+        ellipse(ctx, hx + s * 0.06, hy, s * 0.16, s * 0.12); fill_stroke(ctx, hexc("#FFFFFF"), (0, 0, 0, 0.6), lw)
+        ellipse(ctx, hx + s * 0.17, hy + s * 0.04, s * 0.07, s * 0.06); ctx.set_source_rgba(0.3, 0.3, 0.3, 1); ctx.fill()
+        ctx.arc(hx + s * 0.04, hy - s * 0.04, s * 0.03, 0, TAU); ctx.set_source_rgba(*EYE_DARK); ctx.fill()
+        ctx.move_to(hx - s * 0.12, hy - s * 0.12); ctx.line_to(hx - s * 0.2, hy - s * 0.02); ctx.set_line_width(s * 0.05); ctx.set_source_rgba(0.15, 0.15, 0.15, 1); ctx.stroke()
+
+
+ABC_PROPS = ["ice_cream", "juice", "kite", "moon", "nest", "orange_fruit", "crown", "van", "xylophone", "yoyo", "zebra"]
+
+
 def draw(ctx, kind, x, y, s, t, color=None, extra=None):
     """Fallback for draw.draw_prop: returns True if it drew something."""
     if kind in ANIMALS and kind != "duck":
@@ -286,6 +385,8 @@ def draw(ctx, kind, x, y, s, t, color=None, extra=None):
         vehicle(ctx, kind, x, y, s, t, color); return True
     if kind.startswith("shape_"):
         shape(ctx, kind[6:], x, y, s, t, color); return True
+    if kind in ABC_PROPS:
+        abc_prop(ctx, kind, x, y, s, t, color); return True
     if kind in ("toothbrush", "soap", "toybox"):
         habit_prop(ctx, kind, x, y, s, t, color); return True
     return False

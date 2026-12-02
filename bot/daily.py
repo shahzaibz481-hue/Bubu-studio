@@ -16,7 +16,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "studio"))
 import engine  # noqa: E402
 
-from . import narrate, research, review, stats as perf, writer  # noqa: E402
+from . import episode, narrate, research, review, stats as perf, writer  # noqa: E402
 
 PKT = dt.timezone(dt.timedelta(hours=5))
 CONFIG = os.path.join(ROOT, "config.json")
@@ -166,6 +166,12 @@ def make_batch(seed_bump=0, dry=False):
         seed_bump = seed_bump or int(dt.datetime.now(PKT).strftime("%H%M"))
     seed = today.toordinal() * 10 + seed_bump
     history = load(HISTORY, [])
+    out = os.path.join(ROOT, "out", batch)
+    os.makedirs(out, exist_ok=True)
+    ncfg = cfg.get("narration", {})
+    voice = narrate.Voice(ncfg, os.path.join(out, "tts")) if ncfg.get("enabled") else None
+    episodes = bool(voice) and cfg.get("main_mode", "episode") == "episode"
+    lo_min, hi_min = cfg.get("main_minutes", [4, 6])
 
     # 1. Researcher
     queue = sorted(glob.glob(os.path.join(ROOT, "stories", "queue", "*.json")))
@@ -184,6 +190,17 @@ def make_batch(seed_bump=0, dry=False):
         main = json.load(open(queue[0]))
         main_topic = main.get("topic", main_topic)
         shutil.move(queue[0], queue[0] + ".used")
+    elif episodes:  # one full 4-6 min episode about one topic
+        force = os.environ.get("BUBU_TOPIC", "").strip()  # owner can ask for a topic (workflow input)
+        if force in writer.LEARN:
+            learning_day, learn_main = True, force
+        elif force in writer.TOPICS:
+            learning_day, main_topic = False, force
+        if learning_day:
+            main_topic = learn_main
+            main = episode.learning_episode(main_topic, voice, seed, lo_min * 60, hi_min * 60)
+        else:
+            main = episode.story_episode(main_topic, voice, seed, lo_min * 60, hi_min * 60)
     elif learning_day:
         main_topic = learn_main
         main = write_checked(lambda s: writer.Teacher(s).learning_story(main_topic, writer.titles(main_topic, brand, "main")), "main", seed)
@@ -203,10 +220,6 @@ def make_batch(seed_bump=0, dry=False):
     for st in [main] + shorts:
         st["brand"] = brand
 
-    out = os.path.join(ROOT, "out", batch)
-    os.makedirs(out, exist_ok=True)
-    ncfg = cfg.get("narration", {})
-    voice = narrate.Voice(ncfg, os.path.join(out, "tts")) if ncfg.get("enabled") else None
     if voice:  # Hindi/Urdu storyteller on every scene
         narrate.apply(main, main_topic, voice)
         for st, t in zip(shorts, short_topics):
@@ -217,11 +230,16 @@ def make_batch(seed_bump=0, dry=False):
 
     # 3. Editor
     files = {}
-    lo, hi = cfg.get("main_minutes", [5, 15])
-    target = float(cfg.get("main_target_minutes", lo + 0.5)) * 60
-    eps = build_compilation(main, main_topic, history, seed, stats, today, brand, target_s=target, voice=voice)
-    print("compilation:", len(eps), "episodes", [t for t, _ in eps])
-    chapters, subs = render_compilation(eps, out, os.path.join(out, "main.mp4"))
+    if episodes:
+        engine.render(main, os.path.join(out, "main.mp4"), "long", crf=24)
+        chapters, subs = [], narrate.timed_lines(main, "long")
+        print("episode:", main_topic, len(main["scenes"]), "scenes")
+    else:
+        lo, hi = cfg.get("main_minutes", [5, 15])
+        target = float(cfg.get("main_target_minutes", lo + 0.5)) * 60
+        eps = build_compilation(main, main_topic, history, seed, stats, today, brand, target_s=target, voice=voice)
+        print("compilation:", len(eps), "episodes", [t for t, _ in eps])
+        chapters, subs = render_compilation(eps, out, os.path.join(out, "main.mp4"))
     srts = {}
     if voice:
         srts["main"] = subs
@@ -239,10 +257,15 @@ def make_batch(seed_bump=0, dry=False):
     # thumbnail from the celebration scene of the main story (+3s intro)
     k = len(main["scenes"]) - (2 if main.get("format") == "learning" else 1)  # learning: the recap with every item
     t_thumb = 3.0 + sum(s["duration"] for s in main["scenes"][:k]) + (4.0 if main.get("format") == "learning" else 2.0)
+    if main.get("episode"):  # a bright teaching scene a little way in
+        items = [i for i, s in enumerate(main["scenes"]) if s.get("_beat") == "item"]
+        k = items[min(2, len(items) - 1)] if items else 1
+        t_thumb = 3.0 + sum(s["duration"] for s in main["scenes"][:k]) + 2.5
     png = os.path.join(out, "thumb.png")
     engine.still(main, t_thumb, png, "long", size=(1280, 720), title=writer.THUMB_WORDS.get(main_topic, writer.info(main_topic)["en"].upper() + "!"))
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", png, "-q:v", "3", os.path.join(out, "thumb.jpg")], check=True)
-    engine.contact_sheet(main, os.path.join(out, "review.png"), "long")
+    sheet = dict(main, scenes=main["scenes"][::max(1, len(main["scenes"]) // 12)][:12]) if main.get("episode") else main
+    engine.contact_sheet(sheet, os.path.join(out, "review.png"), "long")
 
     # 4. Reviewer (video checks)
     problems = {}

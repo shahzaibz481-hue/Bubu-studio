@@ -183,9 +183,9 @@ def learning_lines(sc, cat):
             return [(0.6, L(h[0], h[1], it["say"]))]
         if "letter" in it:
             w = it["word"].split(" is for ")[-1].upper()
-            t = WORDS.get(w, (w.title(), w.title()))
+            t = (it["hi"], it["ur"]) if "hi" in it else WORDS.get(w, (w.title(), w.title()))
             return [(0.6, L(f"{it['letter']} for {w.title()}! {t[0]}!", f"{it['letter']} for {w.title()}! {t[1]}!", ""))]
-        t = WORDS.get(it["word"], (it["word"].title(), it["word"].title()))
+        t = (it["hi"], it["ur"]) if "hi" in it else WORDS.get(it["word"], (it["word"].title(), it["word"].title()))
         return [(0.6, L(f"{t[0]}! {it['word'].title()}!", f"{t[1]}! {it['word'].title()}!", ""))]
     return []
 
@@ -243,6 +243,8 @@ def apply(story, topic, voice):
     narrator is dropped, old English narrator words are replaced, scenes grow to fit the voice."""
     learning = story.get("format") == "learning"
     for sc in story["scenes"]:
+        if sc.get("_narrated"):
+            continue
         lines = learning_lines(sc, topic) if learning else story_lines(sc, topic)
         if not lines:
             continue
@@ -257,6 +259,7 @@ def apply(story, topic, voice):
         end = max(b for _, b in busy) + 0.6
         if end > sc.get("duration", 5):
             sc["duration"] = round(end, 2)
+        sc["_narrated"] = True
     story["narrated"] = True
     return story
 

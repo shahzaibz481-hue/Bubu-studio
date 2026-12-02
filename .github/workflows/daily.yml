@@ -2,7 +2,12 @@ name: Daily videos
 on:
   schedule:
     - cron: "37 8 * * *"   # 13:37 Pakistan time, every day
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      topic:
+        description: "Optional topic, e.g. phonics, colors, numbers, shapes, animals, vehicles, fruits, habits, balloons, cars ..."
+        required: false
+        default: ""
 permissions:
   contents: write
   issues: write
@@ -26,6 +31,7 @@ jobs:
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          BUBU_TOPIC: ${{ github.event.inputs.topic }}
         run: python -m bot.daily
       - name: Save history
         run: |
