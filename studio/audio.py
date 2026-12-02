@@ -354,6 +354,24 @@ def speak(text):
     return x
 
 
+_WAV_CACHE = {}
+
+
+def load_voice(path):
+    """A pre-made narrator clip (Hindi/Urdu TTS, made by bot/narrate.py) as a mono float array at SR."""
+    from scipy.io import wavfile
+    from scipy.signal import resample_poly
+    if path not in _WAV_CACHE:
+        sr, x = wavfile.read(path)
+        x = x.astype(np.float64)
+        if x.ndim > 1:
+            x = x.mean(axis=1)
+        if sr != SR:
+            x = resample_poly(x, SR, sr)
+        _WAV_CACHE[path] = x / (np.abs(x).max() + 1e-9) * 0.95
+    return _WAV_CACHE[path]
+
+
 # ---------------------------------------------------------------- music
 MOODS = {
     "happy": {"bpm": 116, "lead": "marimba", "drums": True, "key": 60, "prog": [0, 7, 9, 5]},
@@ -477,7 +495,7 @@ def build_soundtrack(duration, music_mood, music_seed, voice_events, sfx_events,
             add_at(voice_by["damdam"], np.abs(synth_babble("dam dam!", "damdam", 1.0)), t + 1.15)
             continue
         if who == "narrator":
-            s = speak(text)
+            s = load_voice(text["wav"]) if isinstance(text, dict) else speak(text)
             if s is not None:
                 add_at(voice, s * 0.95, t)
             continue

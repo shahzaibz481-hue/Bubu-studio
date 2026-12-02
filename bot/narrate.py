@@ -1,0 +1,341 @@
+"""Hindi/Urdu narrator: adds a friendly storyteller voice to every scene, plus SRT subtitles in
+Hindi (Devanagari) and Urdu (Nastaliq) and Hindi/Urdu titles, descriptions and tags.
+
+Hindi and Urdu are spoken the same, so there is ONE voice track in simple everyday words, and the
+same lines are written in both scripts for subtitles and posting text.
+
+Voice: Microsoft Edge neural TTS (free, pip edge-tts). If it can't be reached, espeak-ng is used
+as a fallback and the batch is flagged so the owner knows before approving.
+"""
+import asyncio
+import hashlib
+import os
+import shutil
+import subprocess
+
+from . import writer
+
+# ------------------------------------------------------------------ names and words
+NAMES = {"dudi": ("दूदी", "دودی", "Dudi"), "damdam": ("डम डम", "ڈم ڈم", "Dam Dam")}
+
+HERO = {  # what the hook scene shows
+    "balloons": ("लाल गुब्बारा", "لال غبارہ"), "snow": ("बर्फ़ का तारा", "برف کا تارا"),
+    "fruits": ("लाल सेब", "لال سیب"), "bedtime": ("पीला तारा", "پیلا تارا"),
+    "bath": ("छोटी बतख", "چھوٹی بطخ"), "rain": ("पीला छाता", "پیلی چھتری"),
+    "beach": ("नारंगी गेंद", "نارنجی گیند"), "birthday": ("लाल तोहफ़ा", "لال تحفہ"),
+    "cars": ("लाल गाड़ी", "لال گاڑی"), "butterflies": ("बैंगनी तितली", "جامنی تتلی"),
+    "abc": ("A का ब्लॉक", "A کا بلاک"), "numbers": ("पीला तारा", "پیلا تارا"),
+    "music": ("संगीत के सुर", "موسیقی کے سُر"), "bubbles": ("बुलबुला", "بلبلہ"),
+    "sharing": ("लाल गेंद", "لال گیند"),
+}
+
+MORAL = {  # the lesson of each story, said in the last scene and put in the description
+    "balloons": ("दोस्तों के साथ हर खेल और भी मज़ेदार होता है!", "دوستوں کے ساتھ ہر کھیل اور بھی مزے دار ہوتا ہے!"),
+    "snow": ("जब दोस्त को ठंड लगे, तो उसकी मदद करो!", "جب دوست کو ٹھنڈ لگے، تو اس کی مدد کرو!"),
+    "fruits": ("फल खाओ, सेहतमंद रहो!", "پھل کھاؤ، صحت مند رہو!"),
+    "bedtime": ("जल्दी सोना अच्छी आदत है। शुभ रात्रि!", "جلدی سونا اچھی عادت ہے۔ شب بخیر!"),
+    "bath": ("रोज़ नहाओ, साफ़ रहो!", "روز نہاؤ، صاف رہو!"),
+    "rain": ("बारिश में छाता लेकर निकलो!", "بارش میں چھتری لے کر نکلو!"),
+    "beach": ("दोस्त की खोई चीज़ ढूँढने में मदद करो!", "دوست کی کھوئی چیز ڈھونڈنے میں مدد کرو!"),
+    "birthday": ("दोस्तों को ख़ुश करना सबसे अच्छा तोहफ़ा है!", "دوستوں کو خوش کرنا سب سے اچھا تحفہ ہے!"),
+    "cars": ("मिलकर काम करो, हर मुश्किल आसान!", "مل کر کام کرو، ہر مشکل آسان!"),
+    "butterflies": ("फूलों और तितलियों को प्यार से देखो, तोड़ो मत!", "پھولوں اور تتلیوں کو پیار سے دیکھو، توڑو مت!"),
+    "abc": ("गिर जाओ तो फिर से कोशिश करो!", "گر جاؤ تو پھر سے کوشش کرو!"),
+    "numbers": ("गिनती सीखना बहुत मज़ेदार है!", "گنتی سیکھنا بہت مزے دار ہے!"),
+    "music": ("शर्माओ मत, सबके साथ खेलो!", "شرماؤ مت، سب کے ساتھ کھیلو!"),
+    "bubbles": ("छोटी छोटी चीज़ों में भी ख़ुशी है!", "چھوٹی چھوٹی چیزوں میں بھی خوشی ہے!"),
+    "sharing": ("बाँटना अच्छी बात है!", "بانٹنا اچھی بات ہے!"),
+}
+
+COUNT = [("एक", "ایک"), ("दो", "دو"), ("तीन", "تین"), ("चार", "چار"), ("पाँच", "پانچ"),
+         ("छह", "چھ"), ("सात", "سات"), ("आठ", "آٹھ"), ("नौ", "نو"), ("दस", "دس")]
+
+WORDS = {  # learning items: English word on screen -> Hindi, Urdu
+    "RED": ("लाल", "لال"), "ORANGE": ("नारंगी", "نارنجی"), "YELLOW": ("पीला", "پیلا"), "GREEN": ("हरा", "ہرا"),
+    "BLUE": ("नीला", "نیلا"), "PURPLE": ("बैंगनी", "جامنی"), "PINK": ("गुलाबी", "گلابی"), "BROWN": ("भूरा", "بھورا"),
+    "CIRCLE": ("गोला", "دائرہ"), "SQUARE": ("चौकोर", "چوکور"), "TRIANGLE": ("तिकोन", "تکون"), "RECTANGLE": ("आयत", "مستطیل"),
+    "STAR": ("तारा", "تارا"), "HEART": ("दिल", "دل"), "OVAL": ("अंडाकार", "بیضوی"), "DIAMOND": ("हीरा", "ہیرا"),
+    "COW": ("गाय", "گائے"), "DOG": ("कुत्ता", "کتا"), "CAT": ("बिल्ली", "بلی"), "DUCK": ("बतख", "بطخ"),
+    "PIG": ("सूअर", "سور"), "LION": ("शेर", "شیر"), "ELEPHANT": ("हाथी", "ہاتھی"), "FROG": ("मेंढक", "مینڈک"),
+    "BIRD": ("चिड़िया", "چڑیا"), "CHICK": ("चूज़ा", "چوزہ"),
+    "CAR": ("गाड़ी", "گاڑی"), "BUS": ("बस", "بس"), "TRAIN": ("रेलगाड़ी", "ریل گاڑی"), "TRUCK": ("ट्रक", "ٹرک"),
+    "PLANE": ("हवाई जहाज़", "ہوائی جہاز"), "BOAT": ("नाव", "کشتی"),
+    "APPLE": ("सेब", "سیب"), "BANANA": ("केला", "کیلا"), "WATERMELON": ("तरबूज़", "تربوز"), "CARROT": ("गाजर", "گاجر"),
+    "GREEN APPLE": ("हरा सेब", "ہرا سیب"), "BALL": ("गेंद", "گیند"), "FISH": ("मछली", "مچھلی"), "GIFT": ("तोहफ़ा", "تحفہ"),
+}
+
+HABITS = {
+    "BRUSH TEETH": ("रोज़ सुबह और रात को दाँत साफ़ करो!", "روز صبح اور رات کو دانت صاف کرو!"),
+    "WASH HANDS": ("खाने से पहले हाथ धोओ!", "کھانے سے پہلے ہاتھ دھوؤ!"),
+    "EAT HEALTHY": ("अच्छा और सेहतमंद खाना खाओ!", "اچھا اور صحت مند کھانا کھاؤ!"),
+    "TIDY UP": ("खेलने के बाद खिलौने समेटो!", "کھیلنے کے بعد کھلونے سمیٹو!"),
+    "GO TO SLEEP": ("समय पर सो जाओ!", "وقت پر سو جاؤ!"),
+}
+
+LEARN_NAME = {
+    "colors": ("रंग", "رنگ"), "numbers": ("एक से दस तक गिनती", "ایک سے دس تک گنتی"), "shapes": ("आकार", "شکلیں"),
+    "animals": ("जानवरों के नाम", "جانوروں کے نام"), "vehicles": ("गाड़ियों के नाम", "گاڑیوں کے نام"),
+    "fruits": ("फल और सब्ज़ियाँ", "پھل اور سبزیاں"), "phonics": ("A B C", "A B C"), "habits": ("अच्छी आदतें", "اچھی عادتیں"),
+}
+
+LEARN_LESSON = {
+    "colors": ("हर चीज़ का अपना प्यारा रंग होता है!", "ہر چیز کا اپنا پیارا رنگ ہوتا ہے!"),
+    "numbers": ("रोज़ गिनती करो, होशियार बनो!", "روز گنتی کرو، ہوشیار بنو!"),
+    "shapes": ("अपने आसपास आकार ढूँढो!", "اپنے آس پاس شکلیں ڈھونڈو!"),
+    "animals": ("जानवरों से प्यार करो!", "جانوروں سے پیار کرو!"),
+    "vehicles": ("सड़क पर हमेशा बड़ों का हाथ पकड़ो!", "سڑک پر ہمیشہ بڑوں کا ہاتھ پکڑو!"),
+    "fruits": ("फल और सब्ज़ियाँ खाओ, ताक़तवर बनो!", "پھل اور سبزیاں کھاؤ، طاقتور بنو!"),
+    "phonics": ("रोज़ थोड़ा थोड़ा पढ़ो!", "روز تھوڑا تھوڑا پڑھو!"),
+    "habits": ("अच्छी आदतें, सेहतमंद बच्चे!", "اچھی عادتیں، صحت مند بچے!"),
+}
+
+
+def L(hi, ur, en=""):
+    return {"hi": hi, "ur": ur, "en": en}
+
+
+def _n(who):
+    return NAMES.get(who, NAMES["dudi"])
+
+
+def problem_line(p, a, b, topic):
+    A, B = _n(a), _n(b)
+    if p in ("pop", "surprise"):
+        if topic == "bubbles":
+            return L("ओह हो! बुलबुला फूट गया!", "اوہو! بلبلہ پھوٹ گیا!", "Oh no! The bubble popped!")
+        return L("ओह हो! गुब्बारा फट गया!", "اوہو! غبارہ پھٹ گیا!", "Oh no! The balloon popped!")
+    if p == "cold":
+        return L(f"ब्र्र! {A[0]} को बहुत ठंड लग रही है!", f"برر! {A[1]} کو بہت ٹھنڈ لگ رہی ہے!", f"Brrr! {A[2]} is so cold!")
+    if p == "wet":
+        return L(f"अरे! बारिश में {A[0]} भीग गए!", f"ارے! بارش میں {A[1]} بھیگ گئے!", f"Oh! {A[2]} got wet in the rain!")
+    if p == "awake":
+        return L(f"{B[0]} सो गए, पर {A[0]} को नींद नहीं आ रही।", f"{B[1]} سو گئے، پر {A[1]} کو نیند نہیں آ رہی۔", f"{B[2]} is asleep, but {A[2]} can't sleep.")
+    if p == "share":
+        return L("दोनों कह रहे हैं, मेरा! मेरा! झगड़ा अच्छी बात नहीं।", "دونوں کہہ رہے ہیں، میرا! میرا! جھگڑا اچھی بات نہیں۔", "Mine! Mine! Fighting is not nice.")
+    return L("अरे रे! कहाँ जा रहे हो?", "ارے رے! کہاں جا رہے ہو؟", "Oh oh! Where are you going?")
+
+
+def help_line(p, a, b):
+    A, B = _n(a), _n(b)
+    if p == "cold":
+        return L(f"{B[0]} गरम तोहफ़ा ले आए! दोस्त हमेशा मदद करते हैं।", f"{B[1]} گرم تحفہ لے آئے! دوست ہمیشہ مدد کرتے ہیں۔", f"{B[2]} brings a warm gift! Friends always help.")
+    if p == "wet":
+        return L(f"{B[0]} छाता ले आए! अब {A[0]} नहीं भीगेंगे।", f"{B[1]} چھتری لے آئے! اب {A[1]} نہیں بھیگیں گے۔", f"{B[2]} brings an umbrella!")
+    if p == "awake":
+        return L(f"{B[0]} चमकता तारा ले आए। अब मीठी नींद!", f"{B[1]} چمکتا تارا لے آئے۔ اب میٹھی نیند!", f"{B[2]} brings a shiny star. Sweet dreams!")
+    if p == "share":
+        return L("मिलकर खेलने में ज़्यादा मज़ा है!", "مل کر کھیلنے میں زیادہ مزہ ہے!", "Playing together is more fun!")
+    return L(f"{B[0]} मदद करने आ गए! दोस्त हो तो ऐसा!", f"{B[1]} مدد کرنے آ گئے! دوست ہو تو ایسا!", f"{B[2]} comes to help! What a good friend!")
+
+
+def story_lines(sc, topic):
+    """[(t, line)] for one story scene, by the beat that made it."""
+    beat, who = sc.get("_beat"), sc.get("_who") or ["dudi", "damdam"]
+    a = who[0]
+    b = who[1] if len(who) > 1 else ("damdam" if a == "dudi" else "dudi")
+    A, B = _n(a), _n(b)
+    T = writer.TOPICS.get(topic, {})
+    hero = HERO.get(topic, ("खिलौना", "کھلونا"))
+    if beat == "hook":
+        return [(0.2, L(f"देखो! ये क्या है? {hero[0]}!", f"دیکھو! یہ کیا ہے؟ {hero[1]}!", "Look! What is this?"))]
+    if beat == "friend":
+        return [(0.3, L(f"{B[0]} भी खेलने आ गए!", f"{B[1]} بھی کھیلنے آ گئے!", f"{B[2]} comes to play!"))]
+    if beat == "parade":  # count the things as they pop in
+        out, start = [], 1 if topic == "numbers" else 0
+        for i, p in enumerate(sorted(sc.get("props", []), key=lambda p: p.get("start", 0))):
+            k = min(i + start, 9)
+            out.append((p.get("start", 0.5 + i * 1.1) + 0.1, L(COUNT[k][0] + "!", COUNT[k][1] + "!", "")))
+        return out
+    if beat == "problem":
+        return [(1.3, problem_line(T.get("problem"), a, b, topic))]
+    if beat == "help":
+        return [(3.3, help_line(T.get("problem"), a, b))]
+    if beat == "silly":
+        return [(0.4, L("हा हा हा! कितना मज़ा आ रहा है!", "ہا ہا ہا! کتنا مزہ آ رہا ہے!", "Ha ha! So much fun!"))]
+    if beat == "game":
+        return [(0.3, L(f"{A[0]} और {B[0]} गेंद खेल रहे हैं!", f"{A[1]} اور {B[1]} گیند کھیل رہے ہیں!", "They play ball!"))]
+    if beat == "eat":
+        return [(0.3, L("म्म्म! फल खाने से हम ताक़तवर बनते हैं!", "ممم! پھل کھانے سے ہم طاقتور بنتے ہیں!", "Yum! Fruit makes us strong!"))]
+    if beat == "dance":
+        return [(0.3, L("चलो, सब मिलकर नाचो!", "چلو، سب مل کر ناچو!", "Let's all dance!"))]
+    if beat == "celebrate":
+        m = MORAL.get(topic, ("बहुत अच्छे!", "بہت اچھے!"))
+        return [(0.4, L("शाबाश! " + m[0], "شاباش! " + m[1], ""))]
+    return []
+
+
+def learning_lines(sc, cat):
+    kind = sc.get("_beat")
+    nm = LEARN_NAME.get(cat, ("", ""))
+    if kind == "intro":
+        return [(0.4, L(f"चलो बच्चो, आज सीखते हैं {nm[0]}!", f"چلو بچو، آج سیکھتے ہیں {nm[1]}!", ""))]
+    if kind == "recap":
+        les = LEARN_LESSON.get(cat, ("", ""))
+        return [(0.3, L("शाबाश! बहुत अच्छे! " + les[0], "شاباش! بہت اچھے! " + les[1], "Great job!"))]
+    if kind == "item":
+        it = sc["_item"]
+        if "count" in it:
+            n = it["count"]
+            c = COUNT[n - 1]
+            return [(0.45 + n * 0.3, L(f"{c[0]}! {it['sub'].title()}!", f"{c[1]}! {it['sub'].title()}!", ""))]
+        if cat == "habits":
+            h = HABITS.get(it["word"], (it["say"], it["say"]))
+            return [(0.6, L(h[0], h[1], it["say"]))]
+        if "letter" in it:
+            w = it["word"].split(" is for ")[-1].upper()
+            t = WORDS.get(w, (w.title(), w.title()))
+            return [(0.6, L(f"{it['letter']} for {w.title()}! {t[0]}!", f"{it['letter']} for {w.title()}! {t[1]}!", ""))]
+        t = WORDS.get(it["word"], (it["word"].title(), it["word"].title()))
+        return [(0.6, L(f"{t[0]}! {it['word'].title()}!", f"{t[1]}! {it['word'].title()}!", ""))]
+    return []
+
+
+# ------------------------------------------------------------------ voice
+class Voice:
+    def __init__(self, cfg, cache_dir):
+        self.voice = cfg.get("voice", "hi-IN-SwaraNeural")
+        self.script = cfg.get("script", "hi")
+        self.rate = cfg.get("rate", "-8%")
+        self.pitch = cfg.get("pitch", "+6Hz")
+        self.dir = cache_dir
+        os.makedirs(cache_dir, exist_ok=True)
+        self.fallbacks = 0
+
+    def _edge(self, text, mp3):
+        import edge_tts
+
+        async def go():
+            await edge_tts.Communicate(text, self.voice, rate=self.rate, pitch=self.pitch).save(mp3)
+        asyncio.run(go())
+        return os.path.exists(mp3) and os.path.getsize(mp3) > 1000
+
+    def make(self, line):
+        """-> (wav path, seconds)"""
+        text = line[self.script]
+        key = hashlib.md5(f"{self.voice}|{self.rate}|{self.pitch}|{text}".encode()).hexdigest()[:16]
+        wav = os.path.join(self.dir, key + ".wav")
+        if not os.path.exists(wav):
+            mp3 = wav[:-4] + ".mp3"
+            ok = False
+            for _ in range(3):
+                try:
+                    ok = self._edge(text, mp3)
+                except Exception as e:  # network / service hiccup
+                    print("tts retry:", e)
+                if ok:
+                    break
+            if ok:
+                subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", mp3, "-af",
+                                "silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse",
+                                "-ac", "1", "-ar", "44100", wav], check=True)
+            else:
+                self.fallbacks += 1
+                exe = shutil.which("espeak-ng") or shutil.which("espeak")
+                subprocess.run([exe, "-v", "hi" if self.script == "hi" else "ur", "-s", "130", "-w", wav, line["hi" if self.script == "hi" else "ur"]],
+                               check=True, capture_output=True)
+        r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", wav],
+                           capture_output=True, text=True)
+        return wav, float(r.stdout.strip() or 1.5)
+
+
+def apply(story, topic, voice):
+    """Add narrator lines to every scene of a story (in place). Babble that would talk over the
+    narrator is dropped, old English narrator words are replaced, scenes grow to fit the voice."""
+    learning = story.get("format") == "learning"
+    for sc in story["scenes"]:
+        lines = learning_lines(sc, topic) if learning else story_lines(sc, topic)
+        if not lines:
+            continue
+        says = [e for e in sc.get("say", []) if e[1] != "narrator"]
+        busy, events = [], []
+        for t, line in lines:
+            wav, d = voice.make(line)
+            events.append([round(t, 2), "narrator", dict(line, wav=wav, dur=round(d, 2))])
+            busy.append((t - 0.15, t + d + 0.15))
+        says = [e for e in says if not any(a <= e[0] <= b for a, b in busy)]
+        sc["say"] = says + events
+        end = max(b for _, b in busy) + 0.6
+        if end > sc.get("duration", 5):
+            sc["duration"] = round(end, 2)
+    story["narrated"] = True
+    return story
+
+
+# ------------------------------------------------------------------ subtitles
+def srt(timed_lines, script):
+    """timed_lines: [(start, end, line)] -> SRT text in one script."""
+    def ts(x):
+        ms = int(round(x * 1000))
+        return f"{ms // 3600000:02d}:{ms // 60000 % 60:02d}:{ms // 1000 % 60:02d},{ms % 1000:03d}"
+    out = []
+    for i, (a, b, line) in enumerate(timed_lines, 1):
+        out.append(f"{i}\n{ts(a)} --> {ts(b)}\n{line[script]}\n")
+    return "\n".join(out)
+
+
+def timed_lines(story, fmt, scene_range=None, offset=0.0):
+    import engine
+    scenes, _ = engine.compile_story(story, fmt, scene_range)
+    out = []
+    for sc in scenes:
+        for e in sc.get("say", []):
+            if e[1] == "narrator" and isinstance(e[2], dict):
+                a = offset + sc["_t0"] + e[0]
+                out.append((a, a + max(e[2].get("dur", 1.5), 1.0), e[2]))
+    return sorted(out, key=lambda x: x[0])
+
+
+# ------------------------------------------------------------------ posting text
+def names(topic):
+    info = writer.info(topic)
+    return info["tr"]["hi"], info["tr"]["ur"], info["en"]
+
+
+def lesson(topic):
+    return MORAL.get(topic) or LEARN_LESSON.get(topic) or ("", "")
+
+
+def title(topic, brand, kind, minutes=None):
+    hi, ur, en = names(topic)
+    if kind == "main":
+        more = f" + और भी | {minutes} Min" if minutes else ""
+        t = f"{hi} | {ur}{more} | Hindi Urdu Cartoon | {brand}"
+        if len(t) > 100:
+            t = f"{hi} | {ur}{more} | {brand}"
+        return t[:100]
+    return f"{hi} | {ur} #shorts #hindicartoon #urducartoon"[:100]
+
+
+def description(topic, brand, kind, chapters_text=""):
+    hi, ur, en = names(topic)
+    les = lesson(topic)
+    learning = topic in writer.LEARN
+    if learning:
+        l1, l2 = "दूदी और डम डम के साथ आओ मिलकर सीखें, आसान हिंदी में।", "دودی اور ڈم ڈم کے ساتھ آؤ مل کر سیکھیں، آسان اردو میں۔"
+    else:
+        l1, l2 = "दूदी और डम डम की प्यारी कहानी, आसान हिंदी में।", "دودی اور ڈم ڈم کی پیاری کہانی، آسان اردو میں۔"
+    head = (f"🌈 {hi}! {l1}\n🌈 {ur}! {l2}\n\n"
+            f"✨ सीख: {les[0]}\n✨ سبق: {les[1]}\n")
+    tagline = "#hindicartoon #urducartoon #kidscartoon #moralstories #" + brand.replace(" ", "").lower()
+    if kind != "main":
+        return f"{head}\n#shorts {tagline}"
+    body = head + "\n"
+    if chapters_text:
+        body += chapters_text + "\n\n"
+    body += (f"{en}: a cartoon for kids in Hindi & Urdu with Dudi and Dam Dam. Simple words, a good lesson in every story, "
+             "and learning videos for colors, numbers, ABC, animals and good habits.\n\n"
+             f"🔔 {brand} को सब्सक्राइब करें | سبسکرائب کریں — नई कहानियाँ रोज़ | نئی کہانیاں روز!\n\n{tagline}")
+    return body
+
+
+def tags(topic, brand, kind):
+    base = ["hindi cartoon", "urdu cartoon", "cartoon in hindi", "cartoon in urdu", "hindi kahaniya", "urdu kahani",
+            "moral stories for kids", "bachon ki kahani", "kids cartoon hindi"]
+    if kind != "main":
+        base = ["shorts"] + base
+    kw = list(writer.tags(topic, brand, kind))
+    out = []
+    for t in base + kw + ["Dudi Dam Dam", brand]:
+        if t not in out:
+            out.append(t)
+    return out

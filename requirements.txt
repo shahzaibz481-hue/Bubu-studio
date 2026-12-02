@@ -4,3 +4,4 @@ pycairo
 requests
 google-api-python-client
 google-auth
+edge-tts

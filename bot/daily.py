@@ -16,7 +16,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "studio"))
 import engine  # noqa: E402
 
-from . import research, review, stats as perf, writer  # noqa: E402
+from . import narrate, research, review, stats as perf, writer  # noqa: E402
 
 PKT = dt.timezone(dt.timedelta(hours=5))
 CONFIG = os.path.join(ROOT, "config.json")
@@ -70,7 +70,7 @@ def release_exists(batch):
     return r.returncode == 0
 
 
-def build_compilation(first, first_topic, history, seed, stats, today, brand, target_s):
+def build_compilation(first, first_topic, history, seed, stats, today, brand, target_s, voice=None):
     """Main video = many short episodes back to back (15-30 min). Alternates stories and learning,
     each topic used once before any repeats. Returns [(topic, story), ...]."""
     from .writer import LEARN, TOPICS
@@ -92,6 +92,8 @@ def build_compilation(first, first_topic, history, seed, stats, today, brand, ta
             t = research.pick_story(history, s, exclude=tuple(used), stats=stats, today=today)
             st = write_checked(lambda x, t=t: writer.Writer(x).main_story(t, writer.titles(t, brand, "main")), "main", s)
         st["brand"] = brand
+        if voice:
+            narrate.apply(st, t, voice)
         eps.append((t, st)); used.add(t)
         total += sum(sc["duration"] for sc in st["scenes"])
         learn_next = not learn_next
@@ -100,13 +102,18 @@ def build_compilation(first, first_topic, history, seed, stats, today, brand, ta
 
 def render_compilation(eps, out, path, max_mb=280):
     """Render every episode (intro only on the first, outro only on the last) and join them.
-    Returns chapter list [(start_seconds, name), ...]. Re-encodes smaller if over vidIQ's ~299 MB limit."""
-    parts, chapters, t = [], [], 0.0
+    Returns (chapters [(start_seconds, name)], subtitle lines). Re-encodes smaller if over vidIQ's ~299 MB limit."""
+    parts, chapters, subs, t = [], [], [], 0.0
     for i, (topic, st) in enumerate(eps):
         st = dict(st, intro=(i == 0), outro=(i == len(eps) - 1))
         fn = os.path.join(out, f"ep{i:02d}.mp4")
         dur = engine.render(st, fn, "long", crf=27)
-        chapters.append((t, writer.info(topic)["en"]))
+        if st.get("narrated"):
+            hi, ur, _ = narrate.names(topic)
+            chapters.append((t, f"{hi} | {ur}"))
+            subs += narrate.timed_lines(st, "long", offset=t)
+        else:
+            chapters.append((t, writer.info(topic)["en"]))
         t += dur
         parts.append(fn)
     lst = os.path.join(out, "concat.txt")
@@ -123,7 +130,7 @@ def render_compilation(eps, out, path, max_mb=280):
         os.replace(tmp, path)
     for p in parts + [lst]:
         os.remove(p)
-    return chapters
+    return chapters, subs
 
 
 def chapter_text(chapters):
@@ -198,16 +205,29 @@ def make_batch(seed_bump=0, dry=False):
 
     out = os.path.join(ROOT, "out", batch)
     os.makedirs(out, exist_ok=True)
+    ncfg = cfg.get("narration", {})
+    voice = narrate.Voice(ncfg, os.path.join(out, "tts")) if ncfg.get("enabled") else None
+    if voice:  # Hindi/Urdu storyteller on every scene
+        narrate.apply(main, main_topic, voice)
+        for st, t in zip(shorts, short_topics):
+            narrate.apply(st, t, voice)
     save(os.path.join(out, "main.json"), main)
     for i, st in enumerate(shorts):
         save(os.path.join(out, f"short{i+2}.json"), st)
 
     # 3. Editor
     files = {}
-    lo, hi = cfg.get("main_minutes", [15, 30])
-    eps = build_compilation(main, main_topic, history, seed, stats, today, brand, target_s=lo * 60 + 30)
+    lo, hi = cfg.get("main_minutes", [5, 15])
+    target = float(cfg.get("main_target_minutes", lo + 0.5)) * 60
+    eps = build_compilation(main, main_topic, history, seed, stats, today, brand, target_s=target, voice=voice)
     print("compilation:", len(eps), "episodes", [t for t, _ in eps])
-    chapters = render_compilation(eps, out, os.path.join(out, "main.mp4"))
+    chapters, subs = render_compilation(eps, out, os.path.join(out, "main.mp4"))
+    srts = {}
+    if voice:
+        srts["main"] = subs
+        srts["short1"] = narrate.timed_lines(main, "short", short1_range(main))
+        for i, st in enumerate(shorts):
+            srts[f"short{i+2}"] = narrate.timed_lines(st, "short")
     files["main"] = "main.mp4"
     engine.render(main, os.path.join(out, "short1.mp4"), "short", short1_range(main))
     files["short1"] = "short1.mp4"
@@ -226,6 +246,8 @@ def make_batch(seed_bump=0, dry=False):
 
     # 4. Reviewer (video checks)
     problems = {}
+    if voice and voice.fallbacks:
+        problems["narrator"] = f"{voice.fallbacks} lines used the backup robot voice (Edge TTS not reachable)"
     for key, fn in files.items():
         p, dur = review.check_video(os.path.join(out, fn), "main" if key == "main" else "short")
         if p:
@@ -237,12 +259,24 @@ def make_batch(seed_bump=0, dry=False):
         kind = "main" if key == "main" else "short"
         meta["items"][key] = {"file": files[key], "title": writer.titles(topics[key], brand, kind),
                               "description": writer.description(topics[key], brand, kind), "tags": writer.tags(topics[key], brand, kind)}
-    if len(chapters) >= 3:  # YouTube chapters + "N min" in the title for the long compilation
+    if voice:  # Hindi + Urdu posting text, subtitles in both scripts
+        mins = int(probe_minutes(os.path.join(out, "main.mp4")))
+        for key in files:
+            kind = "main" if key == "main" else "short"
+            it = meta["items"][key]
+            it["title"] = narrate.title(topics[key], brand, kind, mins if kind == "main" and len(chapters) > 1 else None)
+            it["description"] = narrate.description(topics[key], brand, kind, chapter_text(chapters) if kind == "main" and len(chapters) >= 3 else "")
+            it["tags"] = narrate.tags(topics[key], brand, kind)
+            for sc in ("hi", "ur"):
+                fn = f"{key}.{sc}.srt"
+                open(os.path.join(out, fn), "w").write(narrate.srt(srts.get(key, []), sc))
+                it.setdefault("subtitles", {})[sc] = fn
+    elif len(chapters) >= 3:  # YouTube chapters + "N min" in the title for the long compilation
         mi = meta["items"]["main"]
         mi["description"] = mi["description"].replace("\n\n", "\n\n" + chapter_text(chapters) + "\n\n", 1)
         mins = int(probe_minutes(os.path.join(out, "main.mp4")))
         mi["title"] = (mi["title"].split(" | ")[0] + f" + More | {mins} Min | {brand}")[:100]
-    if "short1" in meta["items"]:
+    if "short1" in meta["items"] and not voice:
         meta["items"]["short1"]["title"] = (writer.info(main_topic)["en"] + "! (part 1) #shorts #kids #toddlers")[:100]
     save(os.path.join(out, "meta.json"), meta)
     print("batch ready:", out, "problems:", problems)
@@ -252,6 +286,7 @@ def make_batch(seed_bump=0, dry=False):
 
     # 5. store the batch as a GitHub release so the publisher can fetch it later
     assets = [os.path.join(out, f) for f in list(files.values()) + ["thumb.jpg", "meta.json", "review.png"]]
+    assets += [os.path.join(out, f) for it in meta["items"].values() for f in it.get("subtitles", {}).values()]
     subprocess.run(["gh", "release", "create", f"batch-{batch}", *assets, "--title", f"Batch {batch}",
                     "--notes", f"Topics: {topics}", "--prerelease"], check=True)
 

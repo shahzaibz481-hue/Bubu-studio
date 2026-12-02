@@ -263,7 +263,7 @@ class Writer:
         self.r.shuffle(mid)
         scenes += [mid[0], self.beat_problem(T, a, b), self.beat_help(T, a, b)] + mid[1:]
         scenes += [self.beat_parade(T, b, a), self.beat_dance(T, a, b), self.beat_celebrate(T, a, b)]
-        return {"title": title, "music": T["music"], "seed": self.seed, "scenes": scenes}
+        return {"title": title, "music": T["music"], "seed": self.seed, "scenes": scenes, "topic": topic_key}
 
     def short_story(self, topic_key, title):
         T = TOPICS[topic_key]
@@ -274,7 +274,7 @@ class Writer:
                                  [self.beat_parade(T, a, b), self.beat_silly(T, b, a)]])
         scenes.append(self.beat_dance(T, a, b))  # ~30s Shorts
         scenes.append(self.beat_celebrate(T, a, b))
-        return {"title": title, "music": T["music"], "seed": self.seed + 7, "scenes": scenes}
+        return {"title": title, "music": T["music"], "seed": self.seed + 7, "scenes": scenes, "topic": topic_key}
 
 
 # ------------------------------------------------------------------ posting text
@@ -542,3 +542,25 @@ def tags(topic_key, brand, kind):
             break
         out.append(x); total += len(x) + 2
     return out[:30]
+
+
+# ------------------------------------------------------------------ scene tags for the narrator
+def _tag(cls, name, beat, who_from):
+    fn = getattr(cls, name)
+
+    def wrapped(self, *args, **kw):
+        sc = fn(self, *args, **kw)
+        sc["_beat"] = beat
+        sc["_who"] = [x for x in who_from(args) if isinstance(x, str)]
+        if beat == "item":
+            sc["_item"] = args[1]
+        return sc
+    wrapped.__name__ = name
+    setattr(cls, name, wrapped)
+
+
+for _n in [m for m in dir(Writer) if m.startswith("beat_")]:
+    _tag(Writer, _n, _n[5:], lambda a: a[1:3])
+_tag(Teacher, "item_scene", "item", lambda a: a[3:5])
+_tag(Teacher, "intro", "intro", lambda a: a[2:4])
+_tag(Teacher, "recap", "recap", lambda a: a[2:4])
