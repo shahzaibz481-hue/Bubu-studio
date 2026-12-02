@@ -272,6 +272,7 @@ class Writer:
         scenes += self.r.choice([[self.beat_problem(T, a, b), self.beat_help(T, a, b)],
                                  [self.beat_friend(T, a, b), self.beat_game(T, a, b)],
                                  [self.beat_parade(T, a, b), self.beat_silly(T, b, a)]])
+        scenes.append(self.beat_dance(T, a, b))  # ~30s Shorts
         scenes.append(self.beat_celebrate(T, a, b))
         return {"title": title, "music": T["music"], "seed": self.seed + 7, "scenes": scenes}
 
@@ -476,9 +477,9 @@ class Teacher(Writer):
         items = learn_items(cat, self.r)
         if short:
             if cat == "numbers":
-                start = self.r.choice([0, 3, 5]); items = items[start:start + 3]
+                start = self.r.choice([0, 2, 4]); items = items[start:start + 4]
             else:
-                items = items[:4]
+                items = items[:5]  # ~30s Shorts
         scenes = [] if short else [self.intro(L, cat, a, b)]
         scenes += [self.item_scene(L, it, i, a, b, short) for i, it in enumerate(items)]
         scenes.append(self.recap(L, items, a, b))

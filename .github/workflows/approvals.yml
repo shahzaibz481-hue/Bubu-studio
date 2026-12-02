@@ -15,7 +15,7 @@ jobs:
       (github.event_name == 'issues' && contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.issue.author_association) &&
        (startsWith(github.event.issue.title, 'APPROVE') || startsWith(github.event.issue.title, 'REDO') || startsWith(github.event.issue.title, 'CANCEL')))
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

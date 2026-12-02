@@ -70,7 +70,76 @@ def release_exists(batch):
     return r.returncode == 0
 
 
-def short1_range(story, max_len=40):
+def build_compilation(first, first_topic, history, seed, stats, today, brand, target_s):
+    """Main video = many short episodes back to back (15-30 min). Alternates stories and learning,
+    each topic used once before any repeats. Returns [(topic, story), ...]."""
+    from .writer import LEARN, TOPICS
+    eps = [(first_topic, first)]
+    used = {first_topic}
+    total = sum(sc["duration"] for sc in first["scenes"])
+    learn_next = first.get("format") != "learning"
+    k = 0
+    while total < target_s and k < 60:
+        k += 1
+        s = seed + 1000 + k * 37
+        pool = LEARN if learn_next else TOPICS
+        if all(t in used for t in pool):
+            used -= set(pool)  # every topic of this kind already in: allow repeats (new seed = new scenes)
+        if learn_next:
+            t = research.pick_learning(history, s, exclude=tuple(used), stats=stats)
+            st = write_checked(lambda x, t=t: writer.Teacher(x).learning_story(t, writer.titles(t, brand, "main")), "main", s)
+        else:
+            t = research.pick_story(history, s, exclude=tuple(used), stats=stats, today=today)
+            st = write_checked(lambda x, t=t: writer.Writer(x).main_story(t, writer.titles(t, brand, "main")), "main", s)
+        st["brand"] = brand
+        eps.append((t, st)); used.add(t)
+        total += sum(sc["duration"] for sc in st["scenes"])
+        learn_next = not learn_next
+    return eps
+
+
+def render_compilation(eps, out, path, max_mb=280):
+    """Render every episode (intro only on the first, outro only on the last) and join them.
+    Returns chapter list [(start_seconds, name), ...]. Re-encodes smaller if over vidIQ's ~299 MB limit."""
+    parts, chapters, t = [], [], 0.0
+    for i, (topic, st) in enumerate(eps):
+        st = dict(st, intro=(i == 0), outro=(i == len(eps) - 1))
+        fn = os.path.join(out, f"ep{i:02d}.mp4")
+        dur = engine.render(st, fn, "long", crf=27)
+        chapters.append((t, writer.info(topic)["en"]))
+        t += dur
+        parts.append(fn)
+    lst = os.path.join(out, "concat.txt")
+    open(lst, "w").write("".join(f"file '{os.path.abspath(p)}'\n" for p in parts))
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lst,
+                    "-c", "copy", "-movflags", "+faststart", path], check=True)
+    size_mb = os.path.getsize(path) / 1e6
+    if size_mb > max_mb:
+        kbps = int(max_mb * 8000 / t) - 160
+        tmp = path + ".small.mp4"
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", path, "-c:v", "libx264", "-preset", "veryfast",
+                        "-b:v", f"{kbps}k", "-maxrate", f"{kbps}k", "-bufsize", f"{2*kbps}k", "-pix_fmt", "yuv420p",
+                        "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", tmp], check=True)
+        os.replace(tmp, path)
+    for p in parts + [lst]:
+        os.remove(p)
+    return chapters
+
+
+def chapter_text(chapters):
+    def ts(x):
+        x = int(x)
+        return f"{x // 3600}:{x % 3600 // 60:02d}:{x % 60:02d}" if x >= 3600 else f"{x // 60}:{x % 60:02d}"
+    return "⏱️ Chapters\n" + "\n".join(f"{ts(a)} {n}" for a, n in chapters)
+
+
+def probe_minutes(path):
+    r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path],
+                       capture_output=True, text=True)
+    return float(r.stdout.strip() or 0) / 60
+
+
+def short1_range(story, max_len=30):
     total, n = 0.0, 0
     for sc in story["scenes"]:
         if total + sc["duration"] > max_len:
@@ -135,7 +204,10 @@ def make_batch(seed_bump=0, dry=False):
 
     # 3. Editor
     files = {}
-    engine.render(main, os.path.join(out, "main.mp4"), "long")
+    lo, hi = cfg.get("main_minutes", [15, 30])
+    eps = build_compilation(main, main_topic, history, seed, stats, today, brand, target_s=lo * 60 + 30)
+    print("compilation:", len(eps), "episodes", [t for t, _ in eps])
+    chapters = render_compilation(eps, out, os.path.join(out, "main.mp4"))
     files["main"] = "main.mp4"
     engine.render(main, os.path.join(out, "short1.mp4"), "short", short1_range(main))
     files["short1"] = "short1.mp4"
@@ -165,6 +237,11 @@ def make_batch(seed_bump=0, dry=False):
         kind = "main" if key == "main" else "short"
         meta["items"][key] = {"file": files[key], "title": writer.titles(topics[key], brand, kind),
                               "description": writer.description(topics[key], brand, kind), "tags": writer.tags(topics[key], brand, kind)}
+    if len(chapters) >= 3:  # YouTube chapters + "N min" in the title for the long compilation
+        mi = meta["items"]["main"]
+        mi["description"] = mi["description"].replace("\n\n", "\n\n" + chapter_text(chapters) + "\n\n", 1)
+        mins = int(probe_minutes(os.path.join(out, "main.mp4")))
+        mi["title"] = (mi["title"].split(" | ")[0] + f" + More | {mins} Min | {brand}")[:100]
     if "short1" in meta["items"]:
         meta["items"]["short1"]["title"] = (writer.info(main_topic)["en"] + "! (part 1) #shorts #kids #toddlers")[:100]
     save(os.path.join(out, "meta.json"), meta)
