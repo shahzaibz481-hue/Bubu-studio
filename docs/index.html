@@ -2,171 +2,217 @@
 <html lang="ur">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E0B16">
 <title>Bubu Toons Studio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Baloo+2:wght@700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE: a calm, cheerful studio desk for one creator — soft, toy-like, never noisy.
-   IDEA: a picture-book shelf: each day's videos are cards on a pastel shelf, the two friends peek from the header.
-   PICTURE: Dudi and Dam Dam drawn in the header; today's thumbnail as the hero card.
-   COLOUR and TYPE: cream paper, mint (Dudi) + lavender (Dam Dam), pom-pom pink accent, plum ink; Baloo 2 headings, Nunito text.
-   LAYOUT: one column on phones; main video wide, shorts as tall cards in a row; sticky approve bar. */
-:root{color-scheme:light dark;
---bg:light-dark(#FFF8EE,#16121E);--paper:light-dark(#FFFFFF,#211A2C);--ink:light-dark(#2A2140,#F3ECFF);--soft:light-dark(#6E6385,#B7ACCD);
---line:light-dark(#EFE6DA,#33294A);--mint:#7FE0C0;--mintd:#2E9C7E;--lav:#C9A7EB;--lavd:#7D58AE;--pink:#FF6FAE;--yel:#FFD43B;
---shadow:light-dark(0 10px 30px -12px rgba(80,50,120,.25),0 10px 30px -12px rgba(0,0,0,.6))}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* 2026 studio console: dark glass + aurora, bento grid, kid-brand pastels as light, not paint. */
+:root{
+ --bg:#0E0B16;--bg2:#151022;--glass:rgba(255,255,255,.055);--glass2:rgba(255,255,255,.09);--stroke:rgba(255,255,255,.10);
+ --ink:#F4F0FF;--soft:#A79DBF;--mute:#6F6688;
+ --mint:#7FE0C0;--lav:#C9A7EB;--pink:#FF6FAE;--yel:#FFD43B;--sky:#7CC8FF;
+ --r:26px;--ease:cubic-bezier(.2,.8,.2,1)}
+@media (prefers-color-scheme:light){:root:not([data-theme=dark]){
+ --bg:#F6F3FF;--bg2:#FFFFFF;--glass:rgba(255,255,255,.65);--glass2:rgba(255,255,255,.85);--stroke:rgba(60,30,110,.10);
+ --ink:#1D1530;--soft:#5E5479;--mute:#8F86A8}}
+:root[data-theme=light]{--bg:#F6F3FF;--bg2:#FFFFFF;--glass:rgba(255,255,255,.65);--glass2:rgba(255,255,255,.85);--stroke:rgba(60,30,110,.10);--ink:#1D1530;--soft:#5E5479;--mute:#8F86A8}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito",system-ui,sans-serif;overflow-x:clip;
- background-image:radial-gradient(circle at 10% 0%,light-dark(#E9FFF6,#1B2A26) 0,transparent 40%),radial-gradient(circle at 100% 10%,light-dark(#F3E9FF,#251B35) 0,transparent 45%)}
-h1,h2,h3{font-family:"Baloo 2",system-ui,sans-serif;line-height:1.05;margin:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit}
-.wrap{max-width:1080px;margin:0 auto;padding:0 max(4vw,16px)}
 
-/* header */
-.top{padding:28px 0 8px}
-.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;align-items:center}
-.brand{display:inline-flex;align-items:center;gap:8px;background:var(--paper);border:2px solid var(--line);border-radius:999px;padding:4px 14px 4px 6px;font-weight:800;font-size:14px;box-shadow:var(--shadow)}
-.brand i{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,var(--mint),var(--lav));display:inline-block}
-.top h1{font-size:clamp(34px,6.5vw,56px);margin:14px 0 6px;letter-spacing:-.5px}
-.top h1 span{background:linear-gradient(90deg,var(--mintd),var(--lavd));-webkit-background-clip:text;background-clip:text;color:transparent}
-.top p{margin:0;color:var(--soft);font-weight:600;max-width:46ch}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.chip{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 14px;border-radius:999px;background:var(--paper);border:2px solid var(--line);font-weight:800;font-size:14px;text-decoration:none;box-shadow:var(--shadow)}
-.chip.yt b{color:#FF0033}
-.friends{width:100%;max-width:360px;justify-self:end}
+/* aurora background */
+.aurora{position:fixed;inset:-20vmax;z-index:-1;filter:blur(70px) saturate(130%);opacity:.55;pointer-events:none}
+.aurora i{position:absolute;width:48vmax;height:48vmax;border-radius:50%;mix-blend-mode:screen}
+.aurora i:nth-child(1){background:radial-gradient(circle,#2fe0b0 0,transparent 60%);left:5%;top:0}
+.aurora i:nth-child(2){background:radial-gradient(circle,#9b6dff 0,transparent 60%);right:0;top:10%}
+.aurora i:nth-child(3){background:radial-gradient(circle,#ff5fa8 0,transparent 60%);left:30%;bottom:0}
+@media (prefers-reduced-motion:no-preference){
+ .aurora i:nth-child(1){animation:drift1 22s var(--ease) infinite alternate}.aurora i:nth-child(2){animation:drift2 26s var(--ease) infinite alternate}
+ .aurora i:nth-child(3){animation:drift3 30s var(--ease) infinite alternate}
+ @keyframes drift1{to{transform:translate(18vmax,10vmax) scale(1.15)}}@keyframes drift2{to{transform:translate(-16vmax,14vmax) scale(.9)}}
+ @keyframes drift3{to{transform:translate(10vmax,-16vmax) scale(1.1)}}}
+.grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 
-/* today */
-.sec{margin-top:30px}
-.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
-.sec-h h2{font-size:clamp(24px,4vw,32px)}
-.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 12px;font-weight:800;font-size:13px;white-space:nowrap}
-.s-waiting{background:#FFF1BF;color:#7A5A00}.s-approved,.s-publishing{background:#DCEBFF;color:#1D4FA3}
-.s-published{background:#D2F6E6;color:#0F6A49}.s-cancelled,.s-redone{background:#FFE1E8;color:#A0244A}.s-manual{background:#EFE3FF;color:#5A3496}
-.today{background:var(--paper);border:2px solid var(--line);border-radius:28px;padding:14px;box-shadow:var(--shadow)}
-.today-top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;align-items:center}
-.thumb{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:20px;display:block;background:var(--line)}
-.meta h3{font-size:clamp(22px,3.5vw,28px);margin:8px 0 6px}
-.topics{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.topics span{background:light-dark(#F5F0FF,#2B2240);border-radius:10px;padding:3px 10px;font-weight:700;font-size:14px}
-.meta a.small{display:inline-block;margin-top:10px}
-.vids{display:grid;grid-template-columns:minmax(0,2fr) repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
-.vc{background:light-dark(#FBF8F3,#1B1525);border:2px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
-.vc video{width:100%;display:block;background:#000;aspect-ratio:16/9;object-fit:contain}
-.vc.short video{aspect-ratio:9/16;max-height:420px}
-.vc .in{padding:10px 12px 12px}
-.vc b{display:block;font-size:15px;line-height:1.3;margin-top:6px}
-.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.tag{font-size:12px;font-weight:800;border-radius:8px;padding:1px 8px;background:var(--mint);color:#16493A}.tag.s{background:var(--lav);color:#3B2163}
-.when{color:var(--soft);font-weight:700;font-size:13px;white-space:nowrap}
-.yt{display:inline-block;margin-top:8px;font-weight:800;color:#FF0033;text-decoration:none}
-.btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.btns a,.btns button{font:inherit;font-weight:800;font-size:13px;border:0;border-radius:10px;padding:8px 10px;min-height:40px;cursor:pointer;text-decoration:none;color:#2A2140;background:var(--mint)}
-.btns button{background:var(--lav)}.btns button.done{background:#D2F6E6}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,14px)}
 
-/* approve bar */
-.act{position:sticky;bottom:10px;z-index:5;margin-top:14px;display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;padding:10px;border-radius:22px;
- background:light-dark(rgba(255,255,255,.8),rgba(33,26,44,.85));backdrop-filter:blur(10px);border:2px solid var(--line);box-shadow:var(--shadow)}
-.act a{display:flex;align-items:center;justify-content:center;gap:6px;min-height:54px;border-radius:16px;font-family:"Baloo 2";font-weight:800;font-size:19px;text-decoration:none;color:#2A2140;text-align:center}
-.b-ok{background:linear-gradient(135deg,#8BEBC9,var(--mint));box-shadow:0 4px 0 var(--mintd)}
-.b-redo{background:#FFE58A;box-shadow:0 4px 0 #D4A800}.b-no{background:#FFD0DE;box-shadow:0 4px 0 #E08AA8}
-.act a:active{transform:translateY(3px);box-shadow:none}
-.hint{font-size:13px;color:var(--soft);text-align:center;margin-top:8px}
+/* nav */
+nav{position:sticky;top:0;z-index:20;padding:12px 0;backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);
+ background:linear-gradient(var(--bg),transparent);}
+.navin{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--glass);border:1px solid var(--stroke);border-radius:999px;padding:8px 8px 8px 14px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.2px;white-space:nowrap}
+.logo .mk{width:30px;height:30px;border-radius:10px;background:conic-gradient(from 200deg,var(--mint),var(--lav),var(--pink),var(--mint));display:grid;place-items:center;box-shadow:0 0 24px -4px var(--lav)}
+.logo .mk b{font-family:"Baloo 2";font-size:17px;color:#1D1530}
+.live{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;color:var(--soft)}
+.live i{width:8px;height:8px;border-radius:50%;background:#3EE6A4;box-shadow:0 0 0 0 rgba(62,230,164,.6)}
+@media (prefers-reduced-motion:no-preference){.live i{animation:pulse 2s infinite}@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(62,230,164,0)}100%{box-shadow:0 0 0 0 rgba(62,230,164,0)}}}
+.navlinks{display:flex;gap:6px}
+.btn{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:8px 14px;border-radius:999px;font-weight:700;font-size:13.5px;text-decoration:none;
+ background:var(--glass2);border:1px solid var(--stroke);transition:transform .25s var(--ease),background .25s}
+.btn:hover{transform:translateY(-1px);background:rgba(255,255,255,.14)}
+.btn.yt .d{width:16px;height:12px;border-radius:4px;background:#FF0033;display:inline-grid;place-items:center}
+.btn.yt .d:after{content:"";border-left:5px solid #fff;border-top:3px solid transparent;border-bottom:3px solid transparent;margin-left:1px}
+
+/* hero */
+.hero{padding-top:34px;padding-bottom:18px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:24px;align-items:end}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--soft);background:var(--glass);border:1px solid var(--stroke);padding:6px 12px;border-radius:999px}
+h1{font-size:clamp(40px,7.2vw,84px);line-height:.95;letter-spacing:-2.5px;margin:16px 0 14px;font-weight:800}
+h1 em{font-style:normal;background:linear-gradient(100deg,var(--mint) 10%,var(--lav) 50%,var(--pink) 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--soft);font-size:17px;max-width:48ch;margin:0}
+.mascots{justify-self:end;width:100%;max-width:330px;filter:drop-shadow(0 30px 40px rgba(150,100,255,.35))}
+@media (prefers-reduced-motion:no-preference){.mascots .a{animation:bob 3s var(--ease) infinite}.mascots .b{animation:bob 3s .5s var(--ease) infinite}@keyframes bob{50%{transform:translateY(-8px)}}}
+
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+.card{position:relative;background:var(--glass);border:1px solid var(--stroke);border-radius:var(--r);padding:16px;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+ transition:transform .35s var(--ease),border-color .35s}
+.card:hover{border-color:rgba(255,255,255,.18)}
+.label{font-size:12px;font-weight:800;letter-spacing:.2px;color:var(--mute);text-transform:none;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.c-main{grid-column:span 8}.c-side{grid-column:span 4;display:flex;flex-direction:column;gap:14px}
+.c-short{grid-column:span 4}.c-short.half{grid-column:span 6}
+.c-short .vt{flex-direction:column-reverse;align-items:flex-start;gap:6px}
+.c-stats{grid-column:span 12}
+.c-hist{grid-column:span 12}
+
+.status{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:13px;border-radius:999px;padding:6px 12px;background:var(--glass2);border:1px solid var(--stroke)}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--yel)}
+.s-published i{background:#3EE6A4}.s-approved i,.s-publishing i{background:var(--sky)}.s-cancelled i,.s-redone i{background:var(--pink)}.s-manual i{background:var(--lav)}
+
+.player{border-radius:18px;overflow:hidden;background:#000;position:relative}
+.player video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#000}
+.c-short .player{display:flex;justify-content:center}.c-short .player video{aspect-ratio:9/16;width:auto;max-width:100%;height:min(440px,70vh)}
+.vt{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-top:12px}
+.vt b{font-size:15.5px;line-height:1.35;font-weight:700}
+.kind{flex:none;font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:999px;color:#14102A;background:var(--mint)}
+.kind.s{background:var(--lav)}
+.time{font-size:12.5px;color:var(--soft);font-weight:700;margin-top:6px;display:flex;align-items:center;gap:6px}
+.ytl{display:inline-flex;margin-top:10px;font-weight:800;font-size:13.5px;color:#FF5A7A;text-decoration:none}
+.tools{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tools a,.tools button{font:inherit;font-weight:700;font-size:12.5px;border-radius:10px;padding:7px 10px;border:1px solid var(--stroke);background:var(--glass2);color:var(--ink);cursor:pointer;text-decoration:none}
+
+/* topics + schedule */
+.topics{display:flex;flex-wrap:wrap;gap:6px}
+.topics span{font-weight:700;font-size:13px;padding:6px 11px;border-radius:12px;background:linear-gradient(135deg,rgba(127,224,192,.16),rgba(201,167,235,.16));border:1px solid var(--stroke)}
+.sched{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.sched li{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center;font-weight:700;font-size:13.5px}
+.sched .t{font-variant-numeric:tabular-nums;font-weight:800;padding:4px 9px;border-radius:10px;background:var(--glass2);border:1px solid var(--stroke);white-space:nowrap}
+.sched .n{color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.thumb{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:16px;display:block;background:var(--glass2)}
+
+/* approve dock */
+.dock{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:30;width:min(640px,calc(100% - 24px));
+ display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:8px;padding:8px;border-radius:24px;background:rgba(20,14,32,.72);border:1px solid rgba(255,255,255,.14);
+ backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);box-shadow:0 20px 60px -10px rgba(0,0,0,.6)}
+.dock a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;border-radius:18px;font-weight:800;font-size:15.5px;text-decoration:none;color:#fff;
+ background:rgba(255,255,255,.08);transition:transform .2s var(--ease),filter .2s}
+.dock a:hover{transform:translateY(-1px);filter:brightness(1.1)}.dock a:active{transform:scale(.98)}
+.dock .ok{color:#0D2A20;background:linear-gradient(135deg,#9CF2D2,#5FD6AE);box-shadow:0 0 30px -6px rgba(95,214,174,.8),inset 0 1px 0 rgba(255,255,255,.6)}
+.dock-hint{text-align:center;font-size:12.5px;color:var(--soft);margin:10px 0 0}
+.spacer{height:110px}
 
 /* stats */
-.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.tile{background:var(--paper);border:2px solid var(--line);border-radius:20px;padding:14px;box-shadow:var(--shadow)}
-.tile small{display:block;color:var(--soft);font-weight:700;font-size:13px}
-.tile b{font-family:"Baloo 2";font-size:clamp(24px,4vw,34px);line-height:1.1}
-.bars{background:var(--paper);border:2px solid var(--line);border-radius:22px;padding:8px 14px;margin-top:10px;box-shadow:var(--shadow)}
-.bar{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px dashed var(--line)}
-.bar:last-child{border-bottom:0}
-.bar .nm{font-weight:800;font-size:14px;line-height:1.2}.bar .nm small{display:block;font-weight:600;color:var(--soft);font-size:12px}
-.track{height:14px;border-radius:99px;background:light-dark(#F3EEE6,#2B2240);overflow:hidden}
-.fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--mint),var(--lav))}
-.fill.test{background:repeating-linear-gradient(45deg,var(--line) 0 6px,transparent 6px 12px)}
-.bar .v{font-weight:800;font-size:13px;white-space:nowrap;text-align:right}
-.empty{color:var(--soft);font-weight:600;padding:10px 0}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.kpi{border-radius:20px;padding:14px;background:var(--glass2);border:1px solid var(--stroke)}
+.kpi small{display:block;color:var(--soft);font-weight:700;font-size:12.5px}
+.kpi b{display:block;font-size:clamp(26px,4vw,38px);font-weight:800;letter-spacing:-1px;line-height:1.1;margin-top:4px}
+.kpi b.sm{font-size:clamp(18px,2.6vw,24px);letter-spacing:-.3px}
+.bars{display:grid;gap:4px}
+.bar{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 7.5em;gap:12px;align-items:center;padding:8px 0}
+.bar .nm{font-weight:800;font-size:14px;line-height:1.2}.bar .nm small{display:block;color:var(--mute);font-weight:700;font-size:11.5px;margin-top:2px}
+.track{height:12px;border-radius:99px;background:var(--glass2);overflow:hidden}
+.fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--mint),var(--lav),var(--pink));transform-origin:left}
+@media (prefers-reduced-motion:no-preference){.fill{animation:grow 1s var(--ease) both}@keyframes grow{from{transform:scaleX(0)}}}
+.fill.test{background:repeating-linear-gradient(45deg,var(--stroke) 0 6px,transparent 6px 12px);animation:none}
+.bar .v{text-align:right;font-weight:800;font-size:13px;font-variant-numeric:tabular-nums}.bar .v small{display:block;color:var(--mute);font-weight:700}
+.empty{color:var(--soft);font-weight:600}
 
 /* history */
-.hist{list-style:none;margin:0;padding:0;background:var(--paper);border:2px solid var(--line);border-radius:22px;box-shadow:var(--shadow)}
-.hist li{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px dashed var(--line)}
+.hist{list-style:none;margin:0;padding:0}
+.hist li{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 2px;border-bottom:1px solid var(--stroke)}
 .hist li:last-child{border-bottom:0}
-.hist b{font-family:"Baloo 2";font-size:17px}
-footer{color:var(--soft);font-size:13px;text-align:center;padding:30px 0 40px}
+footer{color:var(--mute);font-size:12.5px;text-align:center;padding:26px max(4vw,14px)}
 
-@media(max-width:760px){.hero{grid-template-columns:1fr}.friends{justify-self:center;max-width:300px;order:-1}
- .today-top{grid-template-columns:1fr}.vids{grid-template-columns:repeat(2,minmax(0,1fr))}.vc.main{grid-column:1/-1}
- .act{grid-template-columns:1fr 1fr}.b-ok{grid-column:1/-1}.tiles{grid-template-columns:1fr 1fr}.tiles .tile:last-child{grid-column:1/-1}}
-@media(prefers-reduced-motion:no-preference){.friends .bob{animation:bob 2.6s ease-in-out infinite}.friends .bob2{animation:bob 2.6s .4s ease-in-out infinite}
- @keyframes bob{50%{transform:translateY(-6px)}}}
+@media (max-width:860px){
+ .hero{grid-template-columns:1fr;padding-top:18px}.mascots{justify-self:start;max-width:240px;order:-1}
+ .c-main,.c-side{grid-column:span 12}.c-short{grid-column:span 6}
+ .kpis{grid-template-columns:1fr 1fr}.kpis .kpi:last-child{grid-column:1/-1}
+ .bar{grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 6.5em;gap:8px}
+ .navlinks .hide,.live span{display:none}.c-short.half{grid-column:span 6}.c-short .vt b{font-size:14px}}
+@media (max-width:420px){.dock{grid-template-columns:1fr 1fr}.dock .ok{grid-column:1/-1}}
 </style>
 </head>
 <body>
-<header class="top wrap">
- <div class="hero">
-  <div>
-   <span class="brand"><i></i><span id="brandName">Bubu Toons</span> Studio</span>
-   <h1>Aaj ki <span>videos</span> tayyar hain</h1>
-   <p>Videos dekhein, pasand aayen to ek tap mein approve karein. Baaqi kaam tool khud karta hai.</p>
-   <div class="chips" id="links"></div>
-  </div>
-  <svg class="friends" viewBox="0 0 360 220" role="img" aria-label="Dudi aur Dam Dam">
-   <ellipse cx="180" cy="205" rx="150" ry="12" fill="rgba(80,50,120,.12)"/>
-   <g class="bob"><g transform="translate(115 0)">
-    <path d="M0 62 C0 40 14 30 22 22" stroke="#2E9C7E" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="23" cy="20" r="12" fill="#FF6FAE" stroke="#D13C80" stroke-width="3"/>
-    <ellipse cx="-22" cy="196" rx="20" ry="10" fill="#FF8A2B"/><ellipse cx="24" cy="196" rx="20" ry="10" fill="#FF8A2B"/>
-    <ellipse cx="0" cy="130" rx="64" ry="66" fill="#7FE0C0" stroke="#2E9C7E" stroke-width="4"/><ellipse cx="0" cy="152" rx="38" ry="32" fill="#C8F5E6"/>
-    <ellipse cx="-22" cy="112" rx="16" ry="19" fill="#fff" stroke="#1E1A2E" stroke-width="2"/><ellipse cx="22" cy="112" rx="16" ry="19" fill="#fff" stroke="#1E1A2E" stroke-width="2"/>
-    <circle cx="-20" cy="115" r="10" fill="#1E1A2E"/><circle cx="24" cy="115" r="10" fill="#1E1A2E"/><circle cx="-23" cy="111" r="3.5" fill="#fff"/><circle cx="21" cy="111" r="3.5" fill="#fff"/>
-    <ellipse cx="-42" cy="136" rx="10" ry="6" fill="rgba(255,143,177,.6)"/><ellipse cx="42" cy="136" rx="10" ry="6" fill="rgba(255,143,177,.6)"/>
-    <path d="M-12 138 Q0 152 12 138" stroke="#1E1A2E" stroke-width="3.5" fill="none" stroke-linecap="round"/></g></g>
-   <g class="bob2"><g transform="translate(250 4)">
-    <ellipse cx="-34" cy="80" rx="13" ry="11" fill="#C9A7EB" stroke="#7D58AE" stroke-width="3"/><ellipse cx="34" cy="80" rx="13" ry="11" fill="#C9A7EB" stroke="#7D58AE" stroke-width="3"/>
-    <rect x="-44" y="178" width="30" height="22" rx="9" fill="#B48ADF"/><rect x="14" y="178" width="30" height="22" rx="9" fill="#B48ADF"/>
-    <ellipse cx="0" cy="130" rx="66" ry="62" fill="#C9A7EB" stroke="#7D58AE" stroke-width="4"/>
-    <ellipse cx="-20" cy="108" rx="13" ry="15" fill="#fff" stroke="#1E1A2E" stroke-width="2"/><ellipse cx="20" cy="108" rx="13" ry="15" fill="#fff" stroke="#1E1A2E" stroke-width="2"/>
-    <circle cx="-18" cy="111" r="8" fill="#1E1A2E"/><circle cx="22" cy="111" r="8" fill="#1E1A2E"/><circle cx="-20" cy="107" r="3" fill="#fff"/><circle cx="20" cy="107" r="3" fill="#fff"/>
-    <ellipse cx="0" cy="142" rx="42" ry="24" fill="#E6D3F8" stroke="#7D58AE" stroke-width="3"/><ellipse cx="-12" cy="138" rx="4" ry="6" fill="#7D58AE"/><ellipse cx="12" cy="138" rx="4" ry="6" fill="#7D58AE"/>
-    <ellipse cx="-50" cy="132" rx="10" ry="6" fill="rgba(255,143,177,.6)"/><ellipse cx="50" cy="132" rx="10" ry="6" fill="rgba(255,143,177,.6)"/>
-    <path d="M-8 158 Q0 166 8 158" stroke="#1E1A2E" stroke-width="3" fill="none" stroke-linecap="round"/>
-    <g transform="translate(18 66) rotate(15)"><path d="M0 0 L-20 -11 L-20 11Z M0 0 L20 -11 L20 11Z" fill="#FFD43B" stroke="#D9A400" stroke-width="2"/><circle r="6" fill="#FFE680" stroke="#D9A400" stroke-width="2"/></g></g></g>
-   <g fill="#FFD43B"><path d="M30 40l4 9 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z"/><path d="M330 30l3 6 6 1-5 4 1 6-5-3-5 3 1-6-5-4 6-1z" fill="#FF6FAE"/></g>
-  </svg>
+<div class="aurora"><i></i><i></i><i></i></div><div class="grain"></div>
+
+<nav><div class="wrap"><div class="navin">
+ <div class="logo"><span class="mk"><b>B</b></span><span id="brandName">Bubu Toons</span><span class="live"><i></i><span>Studio live</span></span></div>
+ <div class="navlinks" id="links"></div>
+</div></div></nav>
+
+<header class="wrap hero">
+ <div>
+  <span class="eyebrow" id="eyebrow">✨ Research · Kahani · Video — sab khud</span>
+  <h1>Aaj ki videos<br><em>tayyar hain.</em></h1>
+  <p class="lead" id="lead">Dekhein, pasand aayen to ek tap mein approve karein. Baaqi kaam studio khud karta hai.</p>
  </div>
+ <svg class="mascots" viewBox="0 0 340 230" role="img" aria-label="Dudi aur Dam Dam">
+  <defs><radialGradient id="gm" cx=".35" cy=".3"><stop offset="0" stop-color="#B9F6E2"/><stop offset="1" stop-color="#6FD8B5"/></radialGradient>
+  <radialGradient id="gl" cx=".35" cy=".3"><stop offset="0" stop-color="#E4D2FA"/><stop offset="1" stop-color="#B892E6"/></radialGradient></defs>
+  <g class="a"><g transform="translate(105 0)">
+   <path d="M0 66 C0 44 14 32 22 24" stroke="#2E9C7E" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="23" cy="21" r="12" fill="#FF6FAE"/>
+   <ellipse cx="-22" cy="206" rx="20" ry="10" fill="#FF8A2B"/><ellipse cx="24" cy="206" rx="20" ry="10" fill="#FF8A2B"/>
+   <ellipse cx="0" cy="136" rx="66" ry="68" fill="url(#gm)"/><ellipse cx="0" cy="160" rx="38" ry="30" fill="#D6FAEE" opacity=".8"/>
+   <ellipse cx="-22" cy="118" rx="16" ry="19" fill="#fff"/><ellipse cx="22" cy="118" rx="16" ry="19" fill="#fff"/>
+   <circle cx="-20" cy="121" r="10" fill="#1E1A2E"/><circle cx="24" cy="121" r="10" fill="#1E1A2E"/><circle cx="-23" cy="117" r="3.5" fill="#fff"/><circle cx="21" cy="117" r="3.5" fill="#fff"/>
+   <ellipse cx="-44" cy="142" rx="10" ry="6" fill="#FF8FB1" opacity=".7"/><ellipse cx="44" cy="142" rx="10" ry="6" fill="#FF8FB1" opacity=".7"/>
+   <path d="M-12 144 Q0 158 12 144" stroke="#1E1A2E" stroke-width="3.5" fill="none" stroke-linecap="round"/></g></g>
+  <g class="b"><g transform="translate(240 8)">
+   <ellipse cx="-34" cy="84" rx="13" ry="11" fill="#C9A7EB"/><ellipse cx="34" cy="84" rx="13" ry="11" fill="#C9A7EB"/>
+   <rect x="-44" y="184" width="30" height="22" rx="9" fill="#A57BD6"/><rect x="14" y="184" width="30" height="22" rx="9" fill="#A57BD6"/>
+   <ellipse cx="0" cy="134" rx="68" ry="64" fill="url(#gl)"/>
+   <ellipse cx="-20" cy="112" rx="13" ry="15" fill="#fff"/><ellipse cx="20" cy="112" rx="13" ry="15" fill="#fff"/>
+   <circle cx="-18" cy="115" r="8" fill="#1E1A2E"/><circle cx="22" cy="115" r="8" fill="#1E1A2E"/><circle cx="-20" cy="111" r="3" fill="#fff"/><circle cx="20" cy="111" r="3" fill="#fff"/>
+   <ellipse cx="0" cy="146" rx="42" ry="24" fill="#EFE2FB"/><ellipse cx="-12" cy="142" rx="4" ry="6" fill="#7D58AE"/><ellipse cx="12" cy="142" rx="4" ry="6" fill="#7D58AE"/>
+   <path d="M-8 162 Q0 170 8 162" stroke="#1E1A2E" stroke-width="3" fill="none" stroke-linecap="round"/>
+   <g transform="translate(18 70) rotate(15)"><path d="M0 0 L-20 -11 L-20 11Z M0 0 L20 -11 L20 11Z" fill="#FFD43B"/><circle r="6" fill="#FFE680"/></g></g></g>
+  <g fill="#FFD43B"><path d="M26 42l4 9 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z"/></g><circle cx="318" cy="36" r="6" fill="#7CC8FF"/><circle cx="300" cy="14" r="3" fill="#FF6FAE"/>
+ </svg>
 </header>
 
 <main class="wrap">
- <section class="sec">
-  <div class="sec-h"><h2 id="dayTitle">Aaj ka set</h2><span class="pill s-waiting" id="statusPill">Load ho raha hai…</span></div>
-  <div class="today">
-   <div class="today-top">
-    <img class="thumb" id="thumb" alt="Aaj ka thumbnail">
-    <div class="meta"><span class="small" style="color:var(--soft);font-weight:700">Topics</span><div class="topics" id="topics"></div>
-     <h3 id="setNote">Tool ne research kar ke yeh videos banayi hain</h3><a class="small" id="sheet" href="#">Saare scenes ek nazar mein →</a></div>
+ <div class="bento">
+  <section class="card c-main">
+   <div class="label"><span class="status s-waiting" id="statusPill"><i></i>Load ho raha hai…</span><span id="dayTitle"></span></div>
+   <div class="player"><video id="mainVideo" controls preload="metadata" playsinline></video></div>
+   <div class="vt"><b id="mainTitle">—</b><span class="kind">Main</span></div>
+   <div class="time" id="mainTime"></div><div id="mainExtra"></div>
+  </section>
+  <aside class="c-side">
+   <div class="card"><div class="label">Thumbnail</div><img class="thumb" id="thumb" alt="Thumbnail"></div>
+   <div class="card"><div class="label">Aaj ke topics</div><div class="topics" id="topics"></div></div>
+   <div class="card"><div class="label">Schedule (Pakistan time)</div><ul class="sched" id="sched"></ul></div>
+  </aside>
+  <div id="shorts" style="display:contents"></div>
+
+  <section class="card c-stats">
+   <div class="label">Performance · kaunsi category chal rahi hai <span id="perfUpd" style="margin-left:auto;font-weight:700"></span></div>
+   <div class="kpis">
+    <div class="kpi"><small>Videos post huin</small><b id="tVideos">0</b></div>
+    <div class="kpi"><small>Total views</small><b id="tViews">0</b></div>
+    <div class="kpi"><small>🏆 Sab se behtar</small><b class="sm" id="tBest">Test chal raha hai</b></div>
    </div>
-   <div class="vids" id="vids"></div>
-  </div>
-  <div id="actWrap"></div>
- </section>
+   <div class="bars" id="bars"><div class="empty">Pehle har category ek dafa post hogi. Har video 2 din baad judge hoti hai — phir jo zyada chalegi, wohi zyada banegi.</div></div>
+  </section>
 
- <section class="sec">
-  <div class="sec-h"><h2>Kaunsi category chal rahi hai? 📊</h2><span class="small" id="perfUpd" style="color:var(--soft)"></span></div>
-  <div class="tiles" id="tiles">
-   <div class="tile"><small>Videos post huin</small><b id="tVideos">0</b></div>
-   <div class="tile"><small>Total views</small><b id="tViews">0</b></div>
-   <div class="tile"><small>🏆 Sab se behtar</small><b id="tBest" style="font-size:20px">Test ho raha hai</b></div>
-  </div>
-  <div class="bars" id="bars"><div class="empty">Pehle har category ek dafa post hogi (test). Har video ko 2 din baad judge kiya jata hai, phir jo zyada chalegi wohi zyada banegi.</div></div>
- </section>
-
- <section class="sec">
-  <div class="sec-h"><h2>Pichle sets</h2></div>
-  <ul class="hist" id="hist"><li class="empty">Abhi koi purana set nahi.</li></ul>
- </section>
+  <section class="card c-hist"><div class="label">Pichle sets</div><ul class="hist" id="hist"><li class="empty">Abhi koi purana set nahi.</li></ul></section>
+ </div>
+ <div id="dockHint"></div>
+ <div class="spacer" id="spacer" hidden></div>
 </main>
-<footer>Bubu Toons Studio · videos apne cartoon engine se banti hain · aap ke approve ke baghair kuch post nahi hota</footer>
+<footer>Bubu Toons Studio · 2026 · apna cartoon engine · aap ke approve ke baghair kuch post nahi hota</footer>
+<div id="dockWrap"></div>
 
 <script>
 {
@@ -174,50 +220,58 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const safe=u=>/^https:\/\//.test(u||"")?u:"#";
 const nf=n=>Number(n||0).toLocaleString("en");
-const LABEL={approved:"👍 Approved — schedule ho raha hai",manual:"📲 Download kar ke upload karein",waiting:"⏳ Aap ki approval ka intezar",publishing:"⬆️ Upload ho raha hai",published:"✅ YouTube par schedule ho gaya",cancelled:"❌ Cancel",redone:"🔁 Naya set ban raha hai"};
+const LABEL={approved:"Approved · schedule ho raha hai",manual:"Download kar ke upload karein",waiting:"Aap ki approval ka intezar",publishing:"Upload ho raha hai",published:"YouTube par schedule ho gaya",cancelled:"Cancel",redone:"Naya set ban raha hai"};
+const pill=(st)=>`<span class="status s-${esc(st)}"><i></i>${esc(LABEL[st]||st)}</span>`;
+const h12=t=>{const m=/^(\d{1,2}):(\d{2})/.exec(t||"");if(!m)return t||"";let h=+m[1];const ap=h>=12?"PM":"AM";h=h%12||12;return `${h}:${m[2]} ${ap}`};
+
 fetch("batches.json?"+Date.now()).then(r=>r.json()).then(d=>{
   $("brandName").textContent=d.brand||"Bubu Toons";
   const L=d.links||{};
-  $("links").innerHTML=(L.youtube?`<a class="chip yt" href="${esc(safe(L.youtube))}"><b>▶</b> YouTube channel</a>`:"")+
-   (L.facebook?`<a class="chip" href="${esc(safe(L.facebook))}">Facebook Page</a>`:"")+
-   (d.repo?`<a class="chip" href="https://github.com/${esc(d.repo)}/actions/workflows/daily.yml">🎬 Abhi naya set banao</a>`:"");
+  $("links").innerHTML=(L.youtube?`<a class="btn yt" href="${esc(safe(L.youtube))}"><span class="d"></span><span class="hide">Channel</span></a>`:"")+
+   (L.facebook?`<a class="btn" href="${esc(safe(L.facebook))}">Facebook</a>`:"")+
+   (d.repo?`<a class="btn" href="https://github.com/${esc(d.repo)}/actions/workflows/daily.yml">＋ Naya set</a>`:"");
   const b=(d.batches||[]).find(x=>x.items&&x.items.length);
-  if(!b){$("statusPill").textContent="Pehla set dopahar 1:37 baje";$("vids").innerHTML="";return}
-  const manual=d.youtube_upload==="manual", st=b.status||"waiting";
-  $("dayTitle").textContent="Set · "+b.date;
-  $("statusPill").className="pill s-"+st;$("statusPill").textContent=LABEL[st]||st;
-  $("thumb").src=safe(b.thumb);$("sheet").href=safe(b.sheet);
+  if(!b){$("statusPill").outerHTML=pill("waiting");$("mainTitle").textContent="Pehla set dopahar 1:37 baje aayega";return}
+  const manual=d.youtube_upload==="manual",st=b.status||"waiting";
+  $("statusPill").outerHTML=pill(st);
+  $("dayTitle").textContent=b.date;
+  if(st==="published"){$("eyebrow").textContent="✅ Aaj ka kaam ho gaya";document.querySelector("h1").innerHTML="Sab set hai,<br><em>YouTube par schedule.</em>";$("lead").textContent="Agla set kal dopahar khud tayyar ho jayega."}
+  $("thumb").src=safe(b.thumb);
   $("topics").innerHTML=[...new Set(Object.values(b.topics||{}))].map(t=>`<span>${esc(t)}</span>`).join("");
-  $("setNote").textContent=st==="published"?"Yeh set YouTube par schedule ho chuka hai 🎉":st==="waiting"?"Dekh lein, phir neeche Approve dabayen":"Tool ne research kar ke yeh videos banayi hain";
-  $("vids").innerHTML=b.items.map(it=>{const l=(b.links||{})[it.key];const sh=it.kind!=="main";
-   return `<article class="vc ${sh?"short":"main"}"><video controls preload="metadata" playsinline src="${esc(safe(it.url))}"></video><div class="in">
-    <div class="row"><span class="tag ${sh?"s":""}">${sh?"Short":"Main video"}</span><span class="when">⏰ ${esc(it.time)} PKT</span></div>
-    <b>${esc(it.title)}</b>${l?`<a class="yt" href="${esc(safe(l))}">▶ YouTube par dekhein</a>`:""}
-    ${manual?`<div class="btns"><a href="${esc(safe(it.url))}" download>⬇ Download</a><button data-c="t" data-k="${esc(it.key)}">📋 Title</button><button data-c="d" data-k="${esc(it.key)}">📋 Description</button></div>`:""}</div></article>`}).join("");
-  if(manual)document.querySelectorAll(".btns button").forEach(bt=>bt.onclick=async()=>{const it=b.items.find(x=>x.key===bt.dataset.k);
-    try{await navigator.clipboard.writeText(bt.dataset.c==="t"?it.title:it.description||"");bt.textContent="✅ Copy";bt.classList.add("done")}catch(e){}});
+  $("sched").innerHTML=b.items.map(it=>`<li><span class="t">${esc(h12(it.time))}</span><span class="n">${it.kind==="main"?"🎬":"📱"} ${esc(it.title)}</span></li>`).join("");
+  const links=b.links||{};
+  const tools=it=>manual?`<div class="tools"><a href="${esc(safe(it.url))}" download>⬇ Download</a><button data-c="t" data-k="${esc(it.key)}">Copy title</button><button data-c="d" data-k="${esc(it.key)}">Copy description</button></div>`:"";
+  const main=b.items.find(i=>i.kind==="main")||b.items[0];
+  $("mainVideo").src=safe(main.url);$("mainTitle").textContent=main.title;$("mainTime").innerHTML=`⏰ ${esc(h12(main.time))} PKT`;
+  $("mainExtra").innerHTML=(links[main.key]?`<a class="ytl" href="${esc(safe(links[main.key]))}">▶ YouTube par dekhein</a>`:"")+tools(main);
+  const shorts=b.items.filter(i=>i!==main), half=shorts.length===2?" half":"";
+  $("shorts").innerHTML=shorts.map(it=>`<section class="card c-short${half}"><div class="player"><video controls preload="metadata" playsinline src="${esc(safe(it.url))}"></video></div>
+    <div class="vt"><b>${esc(it.title)}</b><span class="kind s">Short</span></div><div class="time">⏰ ${esc(h12(it.time))} PKT</div>
+    ${links[it.key]?`<a class="ytl" href="${esc(safe(links[it.key]))}">▶ YouTube par dekhein</a>`:""}${tools(it)}</section>`).join("");
+  if(manual)document.querySelectorAll(".tools button").forEach(bt=>bt.onclick=async()=>{const it=b.items.find(x=>x.key===bt.dataset.k);
+    try{await navigator.clipboard.writeText(bt.dataset.c==="t"?it.title:it.description||"");bt.textContent="✓ Copied"}catch(e){}});
   if(st==="waiting"&&d.repo&&!manual){
     const nu=(t,body)=>`https://github.com/${esc(d.repo)}/issues/new?title=${encodeURIComponent(t+" "+b.id)}&body=${encodeURIComponent(body)}`;
-    $("actWrap").innerHTML=`<div class="act"><a class="b-ok" href="${nu("APPROVE","Haan, post kar do.")}">✅ Approve &amp; Post</a><a class="b-redo" href="${nu("REDO","Naya set banao.")}">🔁 Naya</a><a class="b-no" href="${nu("CANCEL","Aaj nahi.")}">❌ Cancel</a></div>
-     <div class="hint">Button dabane par GitHub khulega, wahan sirf hara <b>Create</b> dabayen.</div>`;
+    $("dockWrap").innerHTML=`<div class="dock"><a class="ok" href="${nu("APPROVE","Haan, post kar do.")}">✓ Approve &amp; Post</a><a href="${nu("REDO","Naya set banao.")}">↻ Naya</a><a href="${nu("CANCEL","Aaj nahi.")}">✕ Cancel</a></div>`;
+    $("dockHint").innerHTML=`<p class="dock-hint">Approve dabane par GitHub khulega — wahan sirf hara <b>Create</b> dabayen.</p>`;
+    $("spacer").hidden=false;
   }
   const past=(d.batches||[]).filter(x=>x!==b);
-  if(past.length)$("hist").innerHTML=past.map(p=>`<li><span><b>${esc(p.date)}</b> · ${esc([...new Set(Object.values(p.topics||{}))].join(", "))}</span><span class="pill s-${esc(p.status||"")}">${esc(LABEL[p.status]||p.status||"")}</span></li>`).join("");
-}).catch(()=>{$("statusPill").textContent="Data load nahi hua, refresh karein"});
+  if(past.length)$("hist").innerHTML=past.map(p=>`<li><span><b>${esc(p.date)}</b> <span style="color:var(--soft)">· ${esc([...new Set(Object.values(p.topics||{}))].join(", "))}</span></span>${pill(p.status||"")}</li>`).join("");
+}).catch(()=>{$("mainTitle").textContent="Data load nahi hua — page refresh karein"});
 
 fetch("stats.json?"+Date.now()).then(r=>r.ok?r.json():null).then(st=>{
   if(!st||!st.categories)return;
   const rows=Object.entries(st.categories).sort((a,b)=>(b[1].score??-1)-(a[1].score??-1)||(b[1].views-a[1].views));
   if(!rows.length)return;
-  const vids=rows.reduce((s,[,c])=>s+c.videos,0), views=rows.reduce((s,[,c])=>s+c.views,0);
-  $("tVideos").textContent=nf(vids);$("tViews").textContent=nf(views);
-  const best=rows.find(([,c])=>c.score!=null);$("tBest").textContent=best?best[1].name:"Test ho raha hai";
+  $("tVideos").textContent=nf(rows.reduce((s,[,c])=>s+c.videos,0));$("tViews").textContent=nf(rows.reduce((s,[,c])=>s+c.views,0));
+  const best=rows.find(([,c])=>c.score!=null);$("tBest").textContent=best?best[1].name:"Test chal raha hai";
   const max=Math.max(1,...rows.map(([,c])=>c.avg_views_per_day||0));
-  $("bars").innerHTML=rows.map(([k,c],i)=>{const judged=c.avg_views_per_day!=null;const w=judged?Math.max(4,c.avg_views_per_day/max*100):100;
+  $("bars").innerHTML=rows.map(([k,c])=>{const j=c.avg_views_per_day!=null;const w=j?Math.max(4,c.avg_views_per_day/max*100):100;
    return `<div class="bar"><div class="nm">${best&&best[0]===k?"🏆 ":""}${esc(c.name||k)}<small>${c.format==="learning"?"Learning":"Kahani"} · ${c.videos} video</small></div>
-    <div class="track"><div class="fill ${judged?"":"test"}" style="width:${w}%"></div></div>
-    <div class="v">${judged?nf(c.avg_views_per_day)+" / din":"test"}<br><span style="color:var(--soft);font-weight:700">${nf(c.views)} views</span></div></div>`}).join("");
-  if(st.updated)$("perfUpd").textContent="Update: "+new Date(st.updated).toLocaleString("en-GB",{timeZone:"Asia/Karachi",day:"numeric",month:"short",hour:"numeric",minute:"2-digit"});
+    <div class="track"><div class="fill ${j?"":"test"}" style="width:${w}%"></div></div>
+    <div class="v">${j?nf(c.avg_views_per_day)+"/din":"test"}<small>${nf(c.views)} views</small></div></div>`}).join("");
+  if(st.updated)$("perfUpd").textContent="Update "+new Date(st.updated).toLocaleString("en-GB",{timeZone:"Asia/Karachi",day:"numeric",month:"short",hour:"numeric",minute:"2-digit"});
 }).catch(()=>{});
 }
 </script>
