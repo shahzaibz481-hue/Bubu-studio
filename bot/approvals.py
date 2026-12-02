@@ -102,7 +102,12 @@ def run_github():
     if st != "waiting":
         gh_approval.comment(number, f"Yeh set pehle hi '{st}' hai.")
         return
-    if cmd == "ok":
+    if cmd == "ok" and load(CONFIG, {}).get("youtube_upload") == "vidiq":
+        set_status(batch, "approved")
+        gh_approval.comment(number, "👍 **Approve ho gaya!** Ek se do ghante ke andar videos vidIQ ke zariye YouTube par schedule ho jayengi, aur links dashboard par aa jayenge.")
+        gh_approval.close(number)
+        gh_approval.close_batch_issues(batch, number)
+    elif cmd == "ok":
         set_status(batch, "publishing")
         gh_approval.comment(number, "⏳ Upload ho raha hai...")
         report, ok = publish_batch(batch)

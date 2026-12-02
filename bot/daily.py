@@ -114,6 +114,8 @@ def make_batch(seed_bump=0, dry=False):
     engine.render(main, os.path.join(out, "short1.mp4"), "short", short1_range(main))
     files["short1"] = "short1.mp4"
     for i, st in enumerate(shorts):
+        if len(files) >= int(cfg.get("items_per_day", 4)):
+            break
         engine.render(st, os.path.join(out, f"short{i+2}.mp4"), "short")
         files[f"short{i+2}"] = f"short{i+2}.mp4"
     # thumbnail from the celebration scene of the main story (+3s intro)
@@ -130,6 +132,7 @@ def make_batch(seed_bump=0, dry=False):
         if p:
             problems[key] = p
     topics = {"main": main_topic, "short1": main_topic, "short2": short_topics[0], "short3": short_topics[1]}
+    topics = {k: v for k, v in topics.items() if k in files}
     meta = {"batch": batch, "brand": brand, "topics": topics, "research": report, "problems": problems, "items": {}}
     for key in files:
         kind = "main" if key == "main" else "short"
@@ -163,7 +166,7 @@ def make_batch(seed_bump=0, dry=False):
         for key in files:
             tg.send_video(os.path.join(out, files[key]), f"{key}: {meta['items'][key]['title']}")
         tg.send_text("\n".join(lines), tg.approval_buttons(batch))
-    elif cfg.get("youtube_upload", "api") == "api" or os.environ.get("FB_PAGE_TOKEN"):
+    elif cfg.get("youtube_upload", "api") in ("api", "vidiq") or os.environ.get("FB_PAGE_TOKEN"):
         from . import gh_approval
         print("approval issue:", gh_approval.open_issue(batch, meta, times, topics_line))
     else:
