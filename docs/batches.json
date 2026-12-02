@@ -7,6 +7,47 @@
  },
  "batches": [
   {
+   "id": "20261202t1641",
+   "date": "2026-12-02",
+   "status": "waiting",
+   "thumb": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261202t1641/thumb.jpg",
+   "sheet": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261202t1641/review.png",
+   "topics": {
+    "main": "Vroom Vroom Cars",
+    "short1": "Vroom Vroom Cars",
+    "short2": "Dance Party"
+   },
+   "items": [
+    {
+     "key": "main",
+     "title": "Dudi & Dam Dam: Vroom Vroom Cars! 💚💜 Funny Cartoon for Kids | Bubu Toons",
+     "url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261202t1641/main.mp4",
+     "time": "19:00",
+     "kind": "main",
+     "description": "🌈 Vroom Vroom Cars! Join Dudi and Dam Dam for a happy, giggly adventure.\n\nA cartoon for babies, toddlers and kids with no words, so every child in every country can enjoy it. Only cute baby sounds: \"dudi dudi, dam dam!\"\n\n💚 Dudi: a little mint-green baby with a pink pom-pom antenna\n💜 Dam Dam: a tiny lavender baby hippo with a yellow bow\n\n🌍 Vroom Vroom Cars!\n🇵🇰 گاڑیاں چلیں\n🇮🇳 वूम वूम गाड़ियाँ\n🇸🇦 سيارات فروم فروم\n🇪🇸 ¡Coches brum brum!\n🇧🇷 Carrinhos vrum vrum!\n🇮🇩 Mobil Brum Brum\n\n🔔 Subscribe to Bubu Toons for new cartoons every day!\n\n#kidscartoon #cartoonsforkids #babycartoon #car #cars #vehicles #bubutoons",
+     "tags": "car, cars, vehicles, truck, race, vroom, kids cartoon, cartoons for kids, cartoon for kids, kids videos, funny cartoons, baby cartoon, toddler cartoon, cartoon without words, Dudi Dam Dam, Bubu Toons"
+    },
+    {
+     "key": "short1",
+     "title": "Vroom Vroom Cars! (part 1) #shorts #kidscartoon",
+     "url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261202t1641/short1.mp4",
+     "time": "22:00",
+     "kind": "short",
+     "description": "Vroom Vroom Cars! 💚💜 A no-words cartoon for babies and toddlers everywhere 🌍\n\n🇵🇰 گاڑیاں چلیں\n🇮🇳 वूम वूम गाड़ियाँ\n🇸🇦 سيارات فروم فروم\n🇪🇸 ¡Coches brum brum!\n🇧🇷 Carrinhos vrum vrum!\n🇮🇩 Mobil Brum Brum\n\n#shorts #kidscartoon #cartoonsforkids #car #cars #vehicles #bubutoons",
+     "tags": "shorts, car, cars, vehicles, truck, race, vroom, kids cartoon, cartoons for kids, cartoon for kids, kids videos, funny cartoons, baby cartoon, toddler cartoon, cartoon without words, Dudi Dam Dam, Bubu Toons"
+    },
+    {
+     "key": "short2",
+     "title": "Dance Party! Dudi & Dam Dam #shorts #kidscartoon",
+     "url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261202t1641/short2.mp4",
+     "time": "03:00",
+     "kind": "short",
+     "description": "Dance Party! 💚💜 A no-words cartoon for babies and toddlers everywhere 🌍\n\n🇵🇰 ڈانس پارٹی\n🇮🇳 डांस पार्टी\n🇸🇦 حفلة رقص\n🇪🇸 ¡Fiesta de baile!\n🇧🇷 Festa de dança!\n🇮🇩 Pesta Dansa\n\n#shorts #kidscartoon #cartoonsforkids #dance #music #song #bubutoons",
+     "tags": "shorts, dance, music, song, party, nursery rhymes, sing, kids cartoon, cartoons for kids, cartoon for kids, kids videos, funny cartoons, baby cartoon, toddler cartoon, cartoon without words, Dudi Dam Dam, Bubu Toons"
+    }
+   ]
+  },
+  {
    "id": "20261202",
    "date": "2026-12-02",
    "status": "published",
