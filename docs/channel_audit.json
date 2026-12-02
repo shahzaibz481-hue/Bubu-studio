@@ -8,7 +8,7 @@
   "viewCount": "4",
   "subscriberCount": "20",
   "hiddenSubscriberCount": false,
-  "videoCount": "1"
+  "videoCount": "0"
  },
  "status": {
   "privacyStatus": "public",
@@ -81,9 +81,10 @@
    "kids": false,
    "views": 4,
    "likes": 0,
-   "comments": 1,
+   "comments": 0,
    "tags": 7,
    "desc_len": 1222
   }
- ]
+ ],
+ "checked": "2026-12-02T13:08:18Z"
 }
