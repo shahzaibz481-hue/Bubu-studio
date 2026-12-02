@@ -37,5 +37,45 @@ def update():
     return out
 
 
+AUDIT = os.path.join(ROOT, "docs", "channel_audit.json")
+
+
+def audit():
+    """Full snapshot of the channel (settings + every upload) for a review."""
+    from .publish import _yt
+    yt = _yt()
+    ch = yt.channels().list(part="snippet,statistics,brandingSettings,status,contentDetails", mine=True).execute()["items"][0]
+    up = ch["contentDetails"]["relatedPlaylists"]["uploads"]
+    ids, tok = [], None
+    while True:
+        r = yt.playlistItems().list(part="contentDetails", playlistId=up, maxResults=50, pageToken=tok).execute()
+        ids += [i["contentDetails"]["videoId"] for i in r.get("items", [])]
+        tok = r.get("nextPageToken")
+        if not tok or len(ids) >= 200:
+            break
+    vids = []
+    for k in range(0, len(ids), 50):
+        r = yt.videos().list(part="snippet,statistics,status,contentDetails", id=",".join(ids[k:k + 50])).execute()
+        for v in r.get("items", []):
+            sn, st, ss = v["snippet"], v.get("statistics", {}), v["status"]
+            vids.append({"id": v["id"], "title": sn.get("title"), "published": sn.get("publishedAt"),
+                         "duration": v["contentDetails"].get("duration"), "privacy": ss.get("privacyStatus"),
+                         "upload": ss.get("uploadStatus"), "reject": ss.get("rejectionReason") or ss.get("failureReason"),
+                         "publishAt": ss.get("publishAt"), "kids": ss.get("madeForKids"),
+                         "views": int(st.get("viewCount", 0)), "likes": int(st.get("likeCount", 0)),
+                         "comments": int(st.get("commentCount", 0)), "tags": len(sn.get("tags", [])),
+                         "desc_len": len(sn.get("description", ""))})
+    b = ch.get("brandingSettings", {})
+    out = {"title": ch["snippet"].get("title"), "handle": ch["snippet"].get("customUrl"),
+           "description": ch["snippet"].get("description"), "country": ch["snippet"].get("country"),
+           "created": ch["snippet"].get("publishedAt"), "stats": ch.get("statistics"),
+           "status": ch.get("status"), "keywords": b.get("channel", {}).get("keywords"),
+           "banner": bool(b.get("image", {}).get("bannerExternalUrl")), "videos": vids}
+    json.dump(out, open(AUDIT, "w"), indent=1)
+    print("audit:", len(vids), "videos")
+
+
 if __name__ == "__main__":
     update()
+    if os.environ.get("AUDIT"):
+        audit()
