@@ -311,7 +311,7 @@ def tags(topic_key, brand, kind):
         t = ["shorts"] + t
     out, total = [], 0
     for x in t:
-        if total + len(x) > 450:
+        if total + len(x) + 2 > 380:
             break
         out.append(x); total += len(x) + 2
     return out[:30]

@@ -18,14 +18,19 @@ def _yt():
     return build("youtube", "v3", credentials=creds, cache_discovery=False)
 
 
+def clean(text):
+    """YouTube refuses < and > in titles, descriptions and tags."""
+    return str(text).replace("<", "").replace(">", "").strip()
+
+
 def youtube_upload(path, title, description, tags, publish_at, thumbnail=None):
     from googleapiclient.http import MediaFileUpload
     yt = _yt()
     body = {
-        "snippet": {"title": title[:100], "description": description[:4900], "tags": tags, "categoryId": "1",
-                    "defaultLanguage": "en", "defaultAudioLanguage": "zxx"},  # zxx = no linguistic content
-        "status": {"privacyStatus": "private", "publishAt": publish_at.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-                   "selfDeclaredMadeForKids": True, "containsSyntheticMedia": False, "embeddable": True},
+        "snippet": {"title": clean(title)[:100], "description": clean(description)[:4900],
+                    "tags": [clean(t) for t in tags if clean(t)][:25], "categoryId": "1"},
+        "status": {"privacyStatus": "private", "publishAt": publish_at.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z"),
+                   "selfDeclaredMadeForKids": True},
     }
     req = yt.videos().insert(part="snippet,status", body=body, media_body=MediaFileUpload(path, chunksize=8 * 1024 * 1024, resumable=True))
     resp = None

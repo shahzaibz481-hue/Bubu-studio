@@ -56,8 +56,9 @@ def publish_batch(batch):
             except Exception as e:
                 line += f"\n   Facebook ❌ {str(e)[:200]}"
         report.append(line)
-    dashboard_status(batch, "published", links)
-    return "\n".join(report)
+    ok = bool(links) and len(links) == len(meta["items"])
+    dashboard_status(batch, "published" if ok else "waiting", links)
+    return "\n".join(report), ok
 
 
 def dashboard_status(batch, status, links=None):
@@ -104,11 +105,12 @@ def run_github():
     if cmd == "ok":
         set_status(batch, "publishing")
         gh_approval.comment(number, "⏳ Upload ho raha hai...")
-        report = publish_batch(batch)
+        report, ok = publish_batch(batch)
         state2 = load(STATE, {"offset": 0, "batches": {}})
-        state2["batches"].setdefault(batch, {})["status"] = "published"
+        state2["batches"].setdefault(batch, {})["status"] = "published" if ok else "waiting"
         save(STATE, state2)
-        gh_approval.comment(number, "✅ **Schedule ho gaya!**\n\n" + report)
+        gh_approval.comment(number, ("✅ **Schedule ho gaya!**\n\n" if ok else
+                                     "⚠️ **Kuch videos upload nahi huin.** Dashboard par dobara ✅ Approve dabayen.\n\n") + report)
         gh_approval.close(number)
         gh_approval.close_batch_issues(batch, number)
     elif cmd == "redo":
@@ -160,9 +162,9 @@ def run():
         st = state["batches"].get(batch, {}).get("status")
         if act == "ok" and st == "waiting":
             set_status(batch, "publishing")
-            report = publish_batch(batch)
-            set_status(batch, "published")
-            tg.send_text("✅ <b>Schedule ho gaya!</b>\n\n" + report)
+            report, ok = publish_batch(batch)
+            set_status(batch, "published" if ok else "waiting")
+            tg.send_text(("✅ <b>Schedule ho gaya!</b>\n\n" if ok else "⚠️ Kuch videos upload nahi huin. Dobara OK likhein.\n\n") + report)
         elif act == "redo" and st == "waiting":
             set_status(batch, "redone")
             tg.send_text("🔁 Naya set ban raha hai, 5-10 minute lagenge...")
