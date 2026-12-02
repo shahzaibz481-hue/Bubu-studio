@@ -1,0 +1,89 @@
+{
+ "title": "BUBU TOONS",
+ "handle": "@bubutouns",
+ "description": "Welcome to Excel With Zaib!\nThis channel is all about practical Microsoft Excel tutorials, formulas, dashboards, data management, production planning and useful office skills.\nLearn Excel in simple Urdu/English with practical examples that you can use in your job, business and daily work.\nNew videos every week.",
+ "country": null,
+ "created": "2016-05-20T01:03:49Z",
+ "stats": {
+  "viewCount": "4",
+  "subscriberCount": "20",
+  "hiddenSubscriberCount": false,
+  "videoCount": "1"
+ },
+ "status": {
+  "privacyStatus": "public",
+  "isLinked": true,
+  "longUploadsStatus": "allowed",
+  "madeForKids": true,
+  "selfDeclaredMadeForKids": true,
+  "isChannelMonetizationEnabled": false
+ },
+ "keywords": null,
+ "banner": true,
+ "videos": [
+  {
+   "id": "scPYRaP5CL4",
+   "title": "Dudi & Dam Dam: Surprise Birthday Party! \ud83d\udc9a\ud83d\udc9c Funny Cartoon for Kids | Bubu Toons",
+   "published": "2026-12-02T11:25:39Z",
+   "duration": "PT1M3S",
+   "privacy": "private",
+   "upload": "processed",
+   "reject": null,
+   "publishAt": "2026-12-02T14:30:00Z",
+   "kids": true,
+   "views": 0,
+   "likes": 0,
+   "comments": 0,
+   "tags": 15,
+   "desc_len": 686
+  },
+  {
+   "id": "fk6RoqgfQak",
+   "title": "Surprise Birthday Party! (part 1) #shorts #kidscartoon",
+   "published": "2026-12-02T06:34:44Z",
+   "duration": "PT38S",
+   "privacy": "private",
+   "upload": "processed",
+   "reject": null,
+   "publishAt": "2026-12-02T17:00:00Z",
+   "kids": true,
+   "views": 1,
+   "likes": 0,
+   "comments": 0,
+   "tags": 16,
+   "desc_len": 338
+  },
+  {
+   "id": "CQIxmlLPRvI",
+   "title": "Dudi & Dam Dam's First Snow Day! \u2744\ufe0f Funny Cartoon for Kids | Bubu Toons",
+   "published": "2026-12-02T04:35:08Z",
+   "duration": "PT1M5S",
+   "privacy": "private",
+   "upload": "processed",
+   "reject": null,
+   "publishAt": "2026-12-02T14:00:00Z",
+   "kids": true,
+   "views": 1,
+   "likes": 0,
+   "comments": 0,
+   "tags": 13,
+   "desc_len": 805
+  },
+  {
+   "id": "ROCo7M2MRnE",
+   "title": "Excel Production Planning Sheet | Step by Step | MS Excel Tutorial In Urdu /Hindi",
+   "published": "2026-10-10T11:23:30Z",
+   "duration": "PT1M54S",
+   "privacy": "public",
+   "upload": "processed",
+   "reject": null,
+   "publishAt": null,
+   "kids": false,
+   "views": 4,
+   "likes": 0,
+   "comments": 1,
+   "tags": 7,
+   "desc_len": 1222
+  }
+ ]
+}
