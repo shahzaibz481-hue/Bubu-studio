@@ -1,8 +1,8 @@
 {
  "title": "BUBU TOONS",
  "handle": "@bubutouns",
- "description": "Welcome to Excel With Zaib!\nThis channel is all about practical Microsoft Excel tutorials, formulas, dashboards, data management, production planning and useful office skills.\nLearn Excel in simple Urdu/English with practical examples that you can use in your job, business and daily work.\nNew videos every week.",
- "country": null,
+ "description": "Welcome to BUBU TOONS! \ud83d\udc9a\ud83d\udc9c Funny cartoons, songs and learning videos for babies, toddlers and kids \u2014 colors, numbers, ABC, animals, shapes and good habits with Dudi & Dam Dam. New videos every day! Safe, happy and made for kids.",
+ "country": "PK",
  "created": "2016-05-20T01:03:49Z",
  "stats": {
   "viewCount": "4",
@@ -18,7 +18,7 @@
   "selfDeclaredMadeForKids": true,
   "isChannelMonetizationEnabled": false
  },
- "keywords": null,
+ "keywords": "\"kids cartoon\" \"nursery rhymes\" \"toddler learning\" \"baby songs\" \"colors for kids\" \"numbers for kids\" \"abc for kids\" \"funny cartoon\" \"learning videos for kids\" \"bubu toons\"",
  "banner": true,
  "videos": [
   {
@@ -74,7 +74,7 @@
    "title": "Excel Production Planning Sheet | Step by Step | MS Excel Tutorial In Urdu /Hindi",
    "published": "2026-10-10T11:23:30Z",
    "duration": "PT1M54S",
-   "privacy": "public",
+   "privacy": "private",
    "upload": "processed",
    "reject": null,
    "publishAt": null,

@@ -4,10 +4,15 @@
  "views": 4,
  "videos": 1,
  "hidden": false,
- "updated": "2026-12-02T12:56:55Z",
+ "updated": "2026-12-02T13:02:05Z",
  "history": [
   {
    "t": "2026-12-02T12:00Z",
+   "subs": 20,
+   "views": 4
+  },
+  {
+   "t": "2026-12-02T13:00Z",
    "subs": 20,
    "views": 4
   }
