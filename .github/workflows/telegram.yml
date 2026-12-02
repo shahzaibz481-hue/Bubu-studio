@@ -33,4 +33,4 @@ jobs:
           git config user.name "bubu-bot"; git config user.email "bot@users.noreply.github.com"
           git add data stories docs || true
           git commit -m "telegram approvals" || true
-          git push || true
+          for i in 1 2 3 4; do git pull --rebase -q && git push && break; sleep 7; done || true

@@ -7,6 +7,52 @@
  },
  "batches": [
   {
+   "id": "20261202t2222",
+   "date": "2026-12-02",
+   "topic_keys": {
+    "main": "phonics",
+    "short1": "phonics",
+    "short2": "rain"
+   },
+   "status": "waiting",
+   "thumb": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261202t2222/thumb.jpg",
+   "sheet": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261202t2222/review.png",
+   "topics": {
+    "main": "ABC Phonics",
+    "short1": "ABC Phonics",
+    "short2": "Rainy Day Fun"
+   },
+   "items": [
+    {
+     "key": "main",
+     "title": "एबीसी फोनिक्स | اے بی سی فونکس | Hindi Urdu Cartoon | Bubu Toons",
+     "url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261202t2222/main.mp4",
+     "time": "19:00",
+     "kind": "main",
+     "description": "🌈 एबीसी फोनिक्स! दूदी और डम डम के साथ आओ मिलकर सीखें, आसान हिंदी में।\n🌈 اے بی سی فونکس! دودی اور ڈم ڈم کے ساتھ آؤ مل کر سیکھیں، آسان اردو میں۔\n\n✨ सीख: रोज़ थोड़ा थोड़ा पढ़ो!\n✨ سبق: روز تھوڑا تھوڑا پڑھو!\n\nABC Phonics: a cartoon for kids in Hindi & Urdu with Dudi and Dam Dam. Simple words, a good lesson in every story, and learning videos for colors, numbers, ABC, animals and good habits.\n\n🔔 Bubu Toons को सब्सक्राइब करें | سبسکرائب کریں — नई कहानियाँ रोज़ | نئی کہانیاں روز!\n\n#hindicartoon #urducartoon #kidscartoon #moralstories #bubutoons",
+     "tags": "hindi cartoon, urdu cartoon, cartoon in hindi, cartoon in urdu, hindi kahaniya, urdu kahani, moral stories for kids, bachon ki kahani, kids cartoon hindi, abc phonics, abc for kids, learn alphabet, phonics for kids, a for apple, kids learning videos, toddler learning video, educational videos for kids, preschool learning, baby learning, kids cartoon, cartoons for kids, kids videos, learning for toddlers, Dudi Dam Dam, Bubu Toons"
+    },
+    {
+     "key": "short1",
+     "title": "एबीसी फोनिक्स | اے بی سی فونکس #shorts #hindicartoon #urducartoon",
+     "url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261202t2222/short1.mp4",
+     "time": "22:00",
+     "kind": "short",
+     "description": "🌈 एबीसी फोनिक्स! दूदी और डम डम के साथ आओ मिलकर सीखें, आसान हिंदी में।\n🌈 اے بی سی فونکس! دودی اور ڈم ڈم کے ساتھ آؤ مل کر سیکھیں، آسان اردو میں۔\n\n✨ सीख: रोज़ थोड़ा थोड़ा पढ़ो!\n✨ سبق: روز تھوڑا تھوڑا پڑھو!\n\n#shorts #hindicartoon #urducartoon #kidscartoon #moralstories #bubutoons",
+     "tags": "shorts, hindi cartoon, urdu cartoon, cartoon in hindi, cartoon in urdu, hindi kahaniya, urdu kahani, moral stories for kids, bachon ki kahani, kids cartoon hindi, abc phonics, abc for kids, learn alphabet, phonics for kids, a for apple, kids learning videos, toddler learning video, educational videos for kids, preschool learning, baby learning, kids cartoon, cartoons for kids, kids videos, learning for toddlers, Dudi Dam Dam, Bubu Toons"
+    },
+    {
+     "key": "short2",
+     "title": "बारिश का मज़ा | بارش کا مزہ #shorts #hindicartoon #urducartoon",
+     "url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261202t2222/short2.mp4",
+     "time": "03:00",
+     "kind": "short",
+     "description": "🌈 बारिश का मज़ा! दूदी और डम डम की प्यारी कहानी, आसान हिंदी में।\n🌈 بارش کا مزہ! دودی اور ڈم ڈم کی پیاری کہانی، آسان اردو میں۔\n\n✨ सीख: बारिश में छाता लेकर निकलो!\n✨ سبق: بارش میں چھتری لے کر نکلو!\n\n#shorts #hindicartoon #urducartoon #kidscartoon #moralstories #bubutoons",
+     "tags": "shorts, hindi cartoon, urdu cartoon, cartoon in hindi, cartoon in urdu, hindi kahaniya, urdu kahani, moral stories for kids, bachon ki kahani, kids cartoon hindi, rain, umbrella, puddle, weather, rainbow, kids cartoon, cartoons for kids, cartoon for kids, kids videos, funny cartoons, baby cartoon, toddler cartoon, cartoon without words, Dudi Dam Dam, Bubu Toons"
+    }
+   ]
+  },
+  {
    "id": "20261202t2117",
    "date": "2026-12-02",
    "topic_keys": {
