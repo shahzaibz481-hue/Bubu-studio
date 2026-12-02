@@ -70,7 +70,8 @@ def audit():
            "description": ch["snippet"].get("description"), "country": ch["snippet"].get("country"),
            "created": ch["snippet"].get("publishedAt"), "stats": ch.get("statistics"),
            "status": ch.get("status"), "keywords": b.get("channel", {}).get("keywords"),
-           "banner": bool(b.get("image", {}).get("bannerExternalUrl")), "videos": vids}
+           "banner": bool(b.get("image", {}).get("bannerExternalUrl")), "videos": vids,
+           "checked": dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")}
     json.dump(out, open(AUDIT, "w"), indent=1)
     print("audit:", len(vids), "videos")
 
