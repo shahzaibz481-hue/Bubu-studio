@@ -1,7 +1,7 @@
 name: Channel counter
 on:
   schedule:
-    - cron: "*/30 * * * *"   # subscribers & views for the dashboard, every 30 minutes
+    - cron: "7,37 * * * *"   # subscribers & views for the dashboard, every 30 minutes
   workflow_dispatch:
     inputs:
       audit: { description: "Full channel review snapshot", type: boolean, default: false }

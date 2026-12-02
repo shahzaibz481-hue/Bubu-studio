@@ -244,7 +244,7 @@ footer{color:var(--mute);font-size:12.5px;text-align:center;padding:26px max(4vw
    <div class="big"><div class="label"><span class="live"><i></i></span>Live subscribers · <span id="chTitle">BUBU TOONS</span></div>
     <div class="live-n" id="subsN">0</div><span class="delta zero" id="subsD">— aaj</span></div>
    <div class="mini"><small>Channel views</small><b id="chViews">0</b></div>
-   <div class="mini"><small>Videos</small><b id="chVideos">0</b></div>
+   <div class="mini"><small>Public videos</small><b id="chVideos">0</b></div>
    <div class="sparkbox"><svg class="spark" id="spark" preserveAspectRatio="none"></svg><div class="spark-cap" id="sparkCap">Pichle 7 din</div></div>
   </section>
   <section class="card c-health" id="healthCard" hidden>
@@ -371,11 +371,12 @@ loadChannel();setInterval(loadChannel,60000);
 const pkt=t=>new Date(t).toLocaleString("en-GB",{timeZone:"Asia/Karachi",day:"numeric",month:"short",hour:"numeric",minute:"2-digit",hour12:true});
 const loadHealth=()=>Promise.all([fetch("channel_audit.json?"+Date.now()).then(r=>r.ok?r.json():null),fetch("batches.json?"+Date.now()).then(r=>r.ok?r.json():null).catch(()=>null)]).then(([a,bd])=>{
   if(!a)return;$("healthCard").hidden=false;
-  const vids=a.videos||[],ids=new Set(vids.map(v=>v.id)),now=Date.now(),al=[];
+  const vids=a.videos||[],ids=new Set(vids.map(v=>v.id)),now=Date.now(),al=[],chk=Date.parse(a.checked||0)||now;
   const rows=vids.map(v=>{let cls="private",lab="Private";
     if(v.upload&&v.upload!=="processed"&&v.upload!=="uploaded"){cls="bad";lab="Masla: "+(v.reject||v.upload);al.push(["",`“${v.title}” upload mein masla: ${v.reject||v.upload}`])}
     else if(v.privacy==="public"){cls="public";lab="Public";if(v.kids===false)al.push(["",`“${v.title}” public hai lekin “made for kids” nahi`])}
     else if(v.publishAt&&Date.parse(v.publishAt)>now){cls="sched";lab="⏰ "+pkt(v.publishAt)}
+    else if(v.publishAt&&Date.parse(v.publishAt)>chk-9e5){cls="sched";lab="Public ho chuki — agle check mein update"}
     else if(v.privacy==="private"&&v.kids!==false){cls="bad";lab="Private reh gayi";al.push(["",`“${v.title}” private reh gayi — public nahi hui`])}
     else if(v.privacy==="unlisted"){lab="Unlisted"}
     return `<li><a href="https://www.youtube.com/watch?v=${esc(v.id)}">${esc(v.title)}</a><span class="vs ${cls}">${esc(lab)}</span>
@@ -386,6 +387,7 @@ const loadHealth=()=>Promise.all([fetch("channel_audit.json?"+Date.now()).then(r
   if(a.status&&a.status.madeForKids===false)al.push(["","Channel “made for kids” par set nahi"]);
   const sch=vids.filter(v=>v.publishAt&&Date.parse(v.publishAt)>now).length;
   if(sch)al.push(["info",`${sch} video(s) schedule par hain — waqt par khud public ho jayengi`]);
+  if(now-chk>2*36e5)al.push(["info",`Aakhri check ${Math.round((now-chk)/36e5)} ghante pehle hua — data thora purana hai`]);
   if(!al.some(x=>x[0]===""))al.unshift(["ok","✅ Sab theek hai — koi masla nahi"]);
   $("alerts").innerHTML=al.map(([c,t])=>`<div class="alert ${c}">${c===""?"⚠️":c==="ok"?"":"ℹ️"} <span>${esc(t)}</span></div>`).join("");
   $("vlist").innerHTML=rows||`<li><span>Abhi koi video nahi</span></li>`;
