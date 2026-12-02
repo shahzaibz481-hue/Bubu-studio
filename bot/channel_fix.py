@@ -16,8 +16,14 @@ def run():
     b = ch["brandingSettings"]
     c = b.setdefault("channel", {})
     c["description"], c["keywords"], c["country"] = DESC, KEYWORDS, "PK"
-    yt.channels().update(part="brandingSettings", body={"id": ch["id"], "brandingSettings": {"channel": c}}).execute()
-    print("channel: description, keywords, country updated")
+    import time
+    tries = [c, {k: c[k] for k in ("title", "description", "keywords", "country") if c.get(k)}]
+    for n, body in enumerate(tries * 2):
+        try:
+            yt.channels().update(part="brandingSettings", body={"id": ch["id"], "brandingSettings": {"channel": body}}).execute()
+            print("channel: description, keywords, country updated"); break
+        except Exception as e:
+            print("channel update try", n + 1, "failed:", str(e)[:160]); time.sleep(8)
     for vid in HIDE:
         items = yt.videos().list(part="status", id=vid).execute().get("items", [])
         if not items:
