@@ -186,7 +186,7 @@ footer{color:var(--mute);font-size:12.5px;text-align:center;padding:26px max(4vw
  .kpis{grid-template-columns:1fr 1fr}.kpis .kpi:last-child{grid-column:1/-1}
  .bar{grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 6.5em;gap:8px}
  .c-live{grid-template-columns:1fr 1fr}.c-live .big,.c-live .sparkbox{grid-column:1/-1}
- .navlinks .hide,.live span{display:none}.c-short.half{grid-column:span 6}.c-short .vt b{font-size:14px} #copyCh{display:none}}
+ .navlinks .hide,.live span{display:none}.c-short.half{grid-column:span 6}.c-short .vt b{font-size:14px} #copyCh{display:none}.chlink{width:100%}.chlink a{flex:1}}
 @media (max-width:420px){.dock{grid-template-columns:1fr 1fr}.dock .ok{grid-column:1/-1}}
 </style>
 <script>try{const t=localStorage.getItem("bt-theme"),a=localStorage.getItem("bt-accent");if(t&&t!=="auto")document.documentElement.dataset.theme=t;if(a&&a!=="bubu")document.documentElement.dataset.accent=a}catch(e){}</script>
@@ -246,7 +246,8 @@ footer{color:var(--mute);font-size:12.5px;text-align:center;padding:26px max(4vw
   <section class="card c-live" id="liveCard" hidden>
    <div class="big"><div class="label"><span class="live"><i></i></span>Live subscribers · <span id="chTitle">BUBU TOONS</span></div>
     <div class="live-n" id="subsN">0</div><span class="delta zero" id="subsD">— today</span>
-    <div class="chlink" id="chLink" hidden><a id="chLinkTxt" target="_blank" rel="noopener"></a><button type="button" id="chCopy">🔗 Copy link</button></div></div>
+    <div class="chlink" id="chLink" hidden><a id="chLinkTxt" target="_blank" rel="noopener"></a><button type="button" id="chCopy">🔗 Copy link</button></div>
+    <div class="chlink" id="fbLink" hidden><a id="fbLinkTxt" target="_blank" rel="noopener">Facebook Page</a><button type="button" id="fbCopy">🔗 Copy link</button></div></div>
    <div class="mini"><small>Channel views</small><b id="chViews">0</b></div>
    <div class="mini"><small>Public videos</small><b id="chVideos">0</b></div>
    <div class="sparkbox"><svg class="spark" id="spark" preserveAspectRatio="none"></svg><div class="spark-cap" id="sparkCap">Last 7 days</div></div>
@@ -315,13 +316,16 @@ fetch("batches.json?"+Date.now()).then(r=>r.json()).then(d=>{
   const L=d.links||{};
   $("links").innerHTML=(L.youtube?`<a class="btn yt" href="${esc(safe(L.youtube))}"><span class="d"></span><span class="hide">Channel</span></a>`:"")+
    (L.youtube?`<button type="button" class="btn" id="copyCh" title="Copy channel link">🔗<span class="hide"> Copy link</span></button>`:"")+
-   (L.facebook?`<a class="btn" href="${esc(safe(L.facebook))}">Facebook</a>`:"")+
+   (L.facebook?`<a class="btn" href="${esc(safe(L.facebook))}" target="_blank" rel="noopener"><span style="color:#1877F2;font-weight:900">f</span><span class="hide"> Facebook</span></a>`:"")+
    (d.repo?`<a class="btn" href="https://github.com/${esc(d.repo)}/actions/workflows/daily.yml">＋<span class="hide"> New set</span></a>`:"");
   if(L.youtube){const url=safe(L.youtube);
     const copy=async(bt,done)=>{const old=bt.innerHTML;try{await navigator.clipboard.writeText(url)}catch(e){const t=document.createElement("textarea");t.value=url;document.body.appendChild(t);t.select();try{document.execCommand("copy")}catch(_){}t.remove()}
       bt.innerHTML=done;setTimeout(()=>bt.innerHTML=old,1600)};
-    $("chLinkTxt").href=url;$("chLinkTxt").textContent=(/\/(@[\w.-]+)/.exec(url)||[])[1]||url.replace(/^https:\/\/(www\.)?/,"");$("chLink").hidden=false;
+    $("chLinkTxt").href=url;$("chLinkTxt").textContent="▶ "+((/\/(@[\w.-]+)/.exec(url)||[])[1]||url.replace(/^https:\/\/(www\.)?/,""));$("chLink").hidden=false;
     $("chCopy").onclick=()=>copy($("chCopy"),"✓ Copied");$("copyCh").onclick=()=>copy($("copyCh"),"✓<span class=\"hide\"> Copied</span>")}
+  if(L.facebook){const fu=safe(L.facebook);$("fbLinkTxt").href=fu;$("fbLink").hidden=false;
+    $("fbCopy").onclick=async()=>{const bt=$("fbCopy"),old=bt.innerHTML;try{await navigator.clipboard.writeText(fu)}catch(e){const t=document.createElement("textarea");t.value=fu;document.body.appendChild(t);t.select();try{document.execCommand("copy")}catch(_){}t.remove()}
+      bt.innerHTML="✓ Copied";setTimeout(()=>bt.innerHTML=old,1600)}}
   const b=(d.batches||[]).find(x=>x.items&&x.items.length);
   if(!b){$("statusPill").outerHTML=pill("waiting");$("mainTitle").textContent="The first set arrives at 1:37 PM";return}
   const manual=d.youtube_upload==="manual",st=b.status||"waiting";
