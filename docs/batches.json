@@ -14,7 +14,7 @@
     "short1": "phonics",
     "short2": "rain"
    },
-   "status": "approved",
+   "status": "published",
    "thumb": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261202t2222/thumb.jpg",
    "sheet": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261202t2222/review.png",
    "topics": {
@@ -50,7 +50,12 @@
      "description": "🌈 बारिश का मज़ा! दूदी और डम डम की प्यारी कहानी, आसान हिंदी में।\n🌈 بارش کا مزہ! دودی اور ڈم ڈم کی پیاری کہانی، آسان اردو میں۔\n\n✨ सीख: बारिश में छाता लेकर निकलो!\n✨ سبق: بارش میں چھتری لے کر نکلو!\n\n#shorts #hindicartoon #urducartoon #kidscartoon #moralstories #bubutoons",
      "tags": "shorts, hindi cartoon, urdu cartoon, cartoon in hindi, cartoon in urdu, hindi kahaniya, urdu kahani, moral stories for kids, bachon ki kahani, kids cartoon hindi, rain, umbrella, puddle, weather, rainbow, kids cartoon, cartoons for kids, cartoon for kids, kids videos, funny cartoons, baby cartoon, toddler cartoon, cartoon without words, Dudi Dam Dam, Bubu Toons"
     }
-   ]
+   ],
+   "links": {
+    "main": "https://www.youtube.com/watch?v=JBW3mhM6DlU",
+    "short1": "https://www.youtube.com/watch?v=sAn69zA_GuM",
+    "short2": "https://www.youtube.com/watch?v=Lg7Jl5jSfm4"
+   }
   },
   {
    "id": "20261202t2117",
