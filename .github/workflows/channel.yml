@@ -27,8 +27,9 @@ jobs:
         run: |
           if [ -n "$FIX" ]; then python -m bot.channel_fix; fi
           python -m bot.channel
+          python -m bot.playlists || true
       - run: |
           git config user.name "bubu-bot"; git config user.email "bot@users.noreply.github.com"
-          git add docs/channel.json docs/channel_audit.json 2>/dev/null || git add docs/channel.json
+          git add docs/channel.json docs/channel_audit.json data/playlists.json 2>/dev/null || git add docs/channel.json
           git diff --cached --quiet && exit 0
           git commit -m "channel counter" && (git push || (git pull --rebase && git push))
