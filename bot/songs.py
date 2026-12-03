@@ -217,3 +217,24 @@ CHORUS_ROMAN = ["Aao bachcho, aao aao!", "{topic}, {topic}, seekhen hum!", "{a},
 
 def song_for(topic):
     return LEARN_SONGS.get(topic) or STORY_SONGS.get(topic)
+
+
+# ---- full song videos with their own verses and chorus (our own words and tune)
+SPECIAL_SONGS = {
+    "bus": dict(
+        title=("बुबु बस", "ببو بس", "Bubu Bus Song"), bg="park", music="party",
+        prop=("bus", "yellow"),
+        verse1=[("बुबु बस आई, पीं पीं पीं,", "ببو بس آئی، پیں پیں پیں،", "Bubu bus aayi, peen peen peen,"),
+                ("सब बच्चे चढ़ गए, एक दो तीन!", "سب بچے چڑھ گئے، ایک دو تین!", "Sab bachche chadh gaye, ek do teen!"),
+                ("पहिये घूमें घूम घूम घूम,", "پہیے گھومیں گھوم گھوم گھوم،", "Pahiye ghoomen ghoom ghoom ghoom,"),
+                ("बस चली स्कूल, धूम धूम धूम!", "بس چلی اسکول، دھوم دھوم دھوم!", "Bus chali school, dhoom dhoom dhoom!")],
+        verse2=[("हॉर्न बोले पीं पीं, रस्ता दो भाई,", "ہارن بولے پیں پیں، رستہ دو بھائی،", "Horn bole peen peen, rasta do bhai,"),
+                ("दरवाज़ा खुला खट खट, सवारी आई!", "دروازہ کھلا کھٹ کھٹ، سواری آئی!", "Darwaaza khula khat khat, sawaari aayi!"),
+                ("बच्चे बोलें ये ये, हाथ हिलाओ,", "بچے بولیں یے یے، ہاتھ ہلاؤ،", "Bachche bolen yay yay, haath hilao,"),
+                ("बुबु बस में बैठ के, गाना गाओ!", "ببو بس میں بیٹھ کے، گانا گاؤ!", "Bubu bus mein baith ke, gaana gaao!")],
+        chorus=[("चलो चलो चलो, बुबु बस में चलो,", "چلو چلو چلو، ببو بس میں چلو،", "Chalo chalo chalo, Bubu bus mein chalo,"),
+                ("खिड़की से हाथ हिला के, सबको हेलो बोलो!", "کھڑکی سے ہاتھ ہلا کے، سب کو ہیلو بولو!", "Khidki se haath hila ke, sab ko hello bolo!"),
+                ("{a} {b} साथ हैं, ताली बजाओ,", "{ua} {ub} ساتھ ہیں، تالی بجاؤ،", "{a} {b} saath hain, taali bajao,"),
+                ("घूम घूम पहिये, आगे बढ़ते जाओ!", "گھوم گھوم پہیے، آگے بڑھتے جاؤ!", "Ghoom ghoom pahiye, aage badhte jao!")],
+    ),
+}

@@ -27,19 +27,28 @@ def _sung(wav, fit):
 
 def make_song(topic, voice, seed, friends=None, mood="party"):
     import music2
+    if topic in songs.SPECIAL_SONGS:
+        mood = songs.SPECIAL_SONGS[topic].get("music", mood)
     bpm = music2.STYLES[mood]["bpm"]
     bar = 60.0 / bpm * 4
     if friends:
         cast.use(friends)
     A, B = narrate.NAMES["dudi"], narrate.NAMES["damdam"]
     n = {"a": A[0], "b": B[0], "ua": A[1], "ub": B[1]}
-    verse = songs.STORY_SONGS.get(topic) or songs.LEARN_SONGS[topic]
-    nm = narrate.LEARN_NAME.get(topic) or narrate.names(topic)[:2]
-    from .episode import CHORUS
-    chorus = [(hi.format(t=nm[0], **n), ur.format(t=nm[1], **n)) for hi, ur in CHORUS]
-    verse = [(l[0].format(**n), l[1].format(**n)) for l in verse]
-    T = writer.TOPICS.get(topic) or {"bg": writer.LEARN[topic]["bg"], "items": [], "hero": ("star", "yellow")}
+    SP = songs.SPECIAL_SONGS.get(topic)
+    fmt = lambda lines: [(l[0].format(**n), l[1].format(**n)) for l in lines]  # noqa: E731
+    if SP:  # a full song with its own two verses and chorus
+        verse, verse2, chorus = fmt(SP["verse1"]), fmt(SP["verse2"]), fmt(SP["chorus"])
+        T = {"bg": SP["bg"], "items": [], "hero": SP["prop"]}
+    else:
+        verse = fmt(songs.STORY_SONGS.get(topic) or songs.LEARN_SONGS[topic])
+        verse2 = verse
+        nm = narrate.LEARN_NAME.get(topic) or narrate.names(topic)[:2]
+        from .episode import CHORUS
+        chorus = [(hi.format(t=nm[0], **n), ur.format(t=nm[1], **n)) for hi, ur in CHORUS]
+        T = writer.TOPICS.get(topic) or {"bg": writer.LEARN[topic]["bg"], "items": [], "hero": ("star", "yellow")}
     items = [T["hero"]] + list(T.get("items", []))
+    vehicle = items[0][0] in ("bus", "car", "train", "truck", "boat", "plane")
     floaty = ("balloon", "star", "butterfly", "bubble", "music_note", "kite", "cloud", "moon", "bird", "plane", "heart")
     acts = [["dance", "clap"], ["jump", "dance"], ["spin", "dance"], ["clap", "hop"], ["dance", "wave"], ["hop", "jump"]]
 
@@ -50,7 +59,15 @@ def make_song(topic, voice, seed, friends=None, mood="party"):
               "characters": {"dudi": {"x": 0.32, "actions": [[0, acts[k % 6][0]], [dur / 2, acts[k % 6][1]]]},
                              "damdam": {"x": 0.68, "facing": -1, "actions": [[0, acts[(k + 2) % 6][0]], [dur / 2, acts[(k + 2) % 6][1]]]}},
               "props": [], "effects": [[0.1, "confetti" if kind == "chorus" else "sparkles", 0.5, 0.3]]}
-        for j, (kd, c) in enumerate(items[:3]):
+        if vehicle:  # the star of the song drives across, once per line
+            kd, c = items[0]
+            per = bar * 2
+            for li in range(max(1, len(lines))):
+                sc["props"].append({"type": kd, "color": c, "x": [[li * per, -0.35], [li * per + per, 1.35]] if li % 2 == 0 else [[li * per, 1.35], [li * per + per, -0.35]],
+                                    "size": 0.34, "start": li * per, "end": li * per + per, "behind": True, "pop_in": False})
+                sc.setdefault("sfx", []).append([li * per + per * 0.45, "ding", 0.5])
+            sc["characters"]["dudi"]["x"], sc["characters"]["damdam"]["x"] = 0.22, 0.78
+        for j, (kd, c) in enumerate(items[:3] if not vehicle else []):
             p = {"type": kd, "color": c, "x": [0.15, 0.5, 0.85][j], "size": 0.1, "start": 0.2 + j * 0.3}
             if kd in floaty:
                 p.update(y=0.28 + 0.06 * (j % 2), motion="float")
@@ -76,8 +93,9 @@ def make_song(topic, voice, seed, friends=None, mood="party"):
                 "effects": [[dur / 2, "stars", 0.5, 0.3]], "props": [], "_narrated": True}
 
     bg = T["bg"]
-    scenes = [instrumental(bg, "intro"), scene(verse, bg, 0, "verse"), scene(chorus, "party", 1, "chorus"),
-              instrumental("party", "break"), scene(verse, bg, 2, "verse"), scene(chorus, "party", 3, "chorus"), instrumental(bg, "end")]
+    cbg = bg if vehicle else "party"  # a bus song stays on the road
+    scenes = [instrumental(bg, "intro"), scene(verse, bg, 0, "verse"), scene(chorus, cbg, 1, "chorus"),
+              instrumental(cbg, "break"), scene(verse2, bg, 2, "verse"), scene(chorus, cbg, 3, "chorus"), instrumental(bg, "end")]
     story = {"title": "", "music": mood, "seed": seed, "music_seed": 2024, "song": True, "scenes": scenes, "topic": topic,
              "narrated": True, "outro": True, "intro": True}
     return cast.apply(story, friends) if friends else story
