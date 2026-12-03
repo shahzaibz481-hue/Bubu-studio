@@ -182,7 +182,7 @@ class Builder:
             cb.update(x=[[0, 0.65], [2.0, 0.65], [2.6, 0.85]], actions=[[0, "idle"], [2.0, "roll"], [3.0, "laugh"]])
             sc["say"] += [[0.4, self.a, "aaah..."], [1.2, self.a, "aaaah..."], [2.0, self.a, "choo!"]]
             sc["sfx"] += [[2.0, "pop"], [2.05, "whoosh"]]; sc["effects"] += [[2.0, "confetti", 0.45, 0.45]]
-            t = self.line(sc, 2.7, f"आ... आ... आछू! {B[0]} तो उड़ गया! हाहाहा!", f"آ... آ... آچھو! {B[1]} تو اڑ گیا! ہاہاہا!")
+            t = self.line(sc, 2.7, f"आ... आ... आछू! {B[0]} तो उड़ गए! हाहाहा!", f"آ... آ... آچھو! {B[1]} تو اڑ گئے! ہاہاہا!")
         elif kind == "hiccup":
             ca["actions"] = [[0, "idle"], [0.5, "hop"], [1.0, "idle"], [1.4, "hop"], [1.9, "idle"], [2.3, "hop"], [3.2, "laugh"]]
             cb["actions"] = [[0, "idle"], [1.5, "laugh"]]
@@ -193,14 +193,14 @@ class Builder:
             ca.update(x=[[0, 0.35], [0.8, -0.25], [2.6, -0.25], [3.0, 0.4]], actions=[[0, "hop"], [3.0, "jump"], [3.6, "laugh"]])
             cb["actions"] = [[0, "idle"], [1.0, "surprised"], [3.0, "surprised"], [3.5, "laugh"]]
             cb["look"] = [-1, 0]
-            t = self.line(sc, 1.0, f"अरे! {A[0]} कहाँ गया? ढूँढो ढूँढो!", f"ارے! {A[1]} کہاں گیا؟ ڈھونڈو ڈھونڈو!")
+            t = self.line(sc, 1.0, f"अरे! {A[0]} कहाँ गए? ढूँढो ढूँढो!", f"ارے! {A[1]} کہاں گئے؟ ڈھونڈو ڈھونڈو!")
             sc["say"].append([3.0, self.a, "boo!"]); sc["sfx"] += [[3.0, "tada"]]; sc["effects"].append([3.0, "confetti", 0.4, 0.35])
             t = self.line(sc, max(t, 3.4), "झा! हाहाहा!", "جھا! ہاہاہا!")
         elif kind == "copycat":
             ca["actions"] = [[0, "jump"], [1.2, "idle"], [2.4, "clap"], [3.4, "laugh"]]
             cb["actions"] = [[0, "idle"], [1.2, "spin"], [2.2, "roll"], [3.2, "laugh"]]
-            t = self.line(sc, 0.2, f"{A[0]} कूदा, अब {B[0]} भी कूदो!", f"{A[1]} کودا، اب {B[1]} بھی کودو!")
-            t = self.line(sc, max(t + 0.2, 2.4), f"अरे! {B[0]} तो लुढ़क गया! हाहाहा!", f"ارے! {B[1]} تو لڑھک گیا! ہاہاہا!")
+            t = self.line(sc, 0.2, f"{A[0]} कूदे, अब {B[0]} भी कूदो!", f"{A[1]} کودے، اب {B[1]} بھی کودو!")
+            t = self.line(sc, max(t + 0.2, 2.4), f"अरे! {B[0]} तो लुढ़क गए! हाहाहा!", f"ارے! {B[1]} تو لڑھک گئے! ہاہاہا!")
             sc["sfx"] += [[1.2, "whoosh"], [2.2, "slide"]]
         else:  # bubble on the nose
             sc["props"] = [{"type": "bubble", "x": [[0, 0.8], [1.6, 0.37]], "y": [[0, 0.3], [1.6, 0.5]], "size": 0.08, "start": 0.2, "pop_at": 1.7}]

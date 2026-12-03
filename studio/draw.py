@@ -394,10 +394,14 @@ def _draw_prop_base(ctx, kind, x, y, s, t, color="red", extra=None):
 
 def draw_prop(ctx, kind, x, y, s, t, color="red", extra=None):
     import draw_more
+    import faces
     ctx.new_path()  # never connect to a leftover text/path point
-    if draw_more.draw(ctx, kind, x, y, s, t, color, extra):
-        return
-    _draw_prop_base(ctx, kind, x, y, s, t, color, extra)
+    if kind in faces.NEW:
+        faces.NEW[kind](ctx, x, y, s, t, color, extra); return
+    if not draw_more.draw(ctx, kind, x, y, s, t, color, extra):
+        _draw_prop_base(ctx, kind, x, y, s, t, color, extra)
+    ctx.new_path()
+    faces.on_prop(ctx, kind, x, y, s, t, extra)  # every object is a little cartoon friend
 
 
 def draw_sun(ctx, x, y, r, t, face=True):
@@ -546,6 +550,11 @@ class Background:
                 draw_prop(ctx, "cloud", x, cy, cs, t, "#D9DEE6" if k == "rain" else "white")
         if k in ("meadow", "park", "beach", "snow", "party_outdoor"):
             draw_sun(ctx, W * (0.85 if W > H else 0.8), H * 0.1, u * 0.07, t, face=True)
+        if k in ("meadow", "park"):  # two friendly trees that sway, blink and smile
+            import faces
+            th = u * (0.36 if W > H else 0.26)
+            for tx in ((0.035, 0.965) if W > H else (0.02, 0.98)):
+                faces.draw_tree(ctx, W * tx, g - u * 0.02, th, t)
         if k == "beach":
             for i in range(3):
                 ctx.move_to(0, g - u * 0.2 + i * u * 0.06)

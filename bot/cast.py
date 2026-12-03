@@ -9,7 +9,22 @@ import random
 
 from . import narrate
 
-FRIENDS = [
+KIDS = [  # the main characters: toddlers who look like the children watching (drawn by studio/draw_kid.py)
+    dict(key="ali", names=("अली", "علی", "Ali"), look=dict(kid=1, skin="#F2C9A0", hair="short", hair_color="#3B2A20", shirt="#4AA3FF", pants="#2E4C9E", shoes="#FF6F3C", pattern="star")),
+    dict(key="sara", names=("सारा", "سارہ", "Sara"), look=dict(kid=1, skin="#E8B48A", hair="pigtails", hair_color="#2B1B14", shirt="#FF6FAE", dress=True, shoes="#FFFFFF", acc="bow", acc_color="#FFD43B")),
+    dict(key="zain", names=("ज़ैन", "زین", "Zain"), look=dict(kid=1, skin="#C68A5C", hair="curly", hair_color="#1E140E", shirt="#3EC98A", pants="#F2B33D", shoes="#FFFFFF", pattern="stripe")),
+    dict(key="inaya", names=("इनाया", "عنایہ", "Inaya"), look=dict(kid=1, skin="#F7D7B8", hair="hijab", hijab="#9B7BFF", shirt="#FFB3D1", dress=True, shoes="#7A5BD1")),
+    dict(key="hamza", names=("हमज़ा", "حمزہ", "Hamza"), look=dict(kid=1, skin="#D9A273", hair="spiky", hair_color="#2A1A12", shirt="#FF4D4D", pants="#3A3A55", shoes="#FFD43B", acc="cap", acc_color="#FFD43B")),
+    dict(key="zoya", names=("ज़ोया", "زویا", "Zoya"), look=dict(kid=1, skin="#8D5A3B", hair="bun", hair_color="#140C08", shirt="#FFD43B", dress=True, shoes="#FF6FAE", acc="clip", acc_color="#FF6FAE")),
+    dict(key="ayaan", names=("अयान", "ایان", "Ayaan"), look=dict(kid=1, skin="#E0AC80", hair="short", hair_color="#2B1B14", shirt="#9B6DFF", pants="#3EC98A", shoes="#FFFFFF", acc="glasses", acc_color="#333344")),
+    dict(key="hania", names=("हानिया", "ہانیہ", "Hania"), look=dict(kid=1, skin="#F2C9A0", hair="bob", hair_color="#8A4B22", shirt="#7CC8FF", pants="#FF8FB8", shoes="#FFFFFF", freckles=True)),
+    dict(key="rayan", names=("रयान", "ریان", "Rayan"), look=dict(kid=1, skin="#A86E48", hair="buzz", hair_color="#1A100B", shirt="#FF9F1C", pants="#2E4C9E", shoes="#3EC98A", pattern="stripe")),
+    dict(key="anaya", names=("अनाया", "انایہ", "Anaya"), look=dict(kid=1, skin="#E8B48A", hair="ponytail", hair_color="#3B2A20", shirt="#3EE6D0", dress=True, shoes="#FF6FAE", acc="bow", acc_color="#FF4D4D")),
+    dict(key="arham", names=("अरहम", "ارحم", "Arham"), look=dict(kid=1, skin="#F7D7B8", hair="curly", hair_color="#5A3A22", shirt="#FFD43B", pants="#FF6F3C", shoes="#FFFFFF", acc="cap", acc_color="#4AA3FF")),
+    dict(key="mahi", names=("माही", "ماہی", "Mahi"), look=dict(kid=1, skin="#C68A5C", hair="long", hair_color="#1E140E", shirt="#C9A7EB", dress=True, shoes="#FFD43B", acc="clip", acc_color="#FFD43B", pattern="star")),
+]
+
+ANIMAL_FRIENDS = [
     dict(key="pinku", names=("पिंकू", "پنکو", "Pinku"), look=dict(body="#FFB3CF", outline="#C2577F", belly="#FFE3EE", ears="bunny",
          ear_in="#FF7AA8", tail="puff", feet="#FF8FB8", acc="bow", acc_color="#7CC8FF", shape="round")),
     dict(key="mano", names=("मानो", "مانو", "Mano"), look=dict(body="#FFB65C", outline="#C46A1C", belly="#FFE6C2", ears="cat",
@@ -34,7 +49,8 @@ FRIENDS = [
     dict(key="dudi", names=("दूदी", "دودی", "Dudi"), look=dict(classic="dudi")),       # the original two
     dict(key="damdam", names=("डम डम", "ڈم ڈم", "Dam Dam"), look=dict(classic="damdam")),
 ]
-BY_KEY = {f["key"]: f for f in FRIENDS}
+FRIENDS = KIDS  # the pair in every video comes from the kids
+BY_KEY = {f["key"]: f for f in KIDS + ANIMAL_FRIENDS}
 
 
 def pair_for(day_ordinal, slot=0):
