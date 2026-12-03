@@ -8,7 +8,7 @@ timeline fits the voice exactly.
 """
 import random
 
-from . import narrate, writer
+from . import narrate, songs, writer
 from .narrate import COUNT, L, NAMES
 
 ABC_FULL = [("A", "apple", "red", "APPLE", "सेब", "سیب"), ("B", "ball", "blue", "BALL", "गेंद", "گیند"),
@@ -104,19 +104,24 @@ class Builder:
         return self.fit(sc, t + 0.8)
 
     def chorus(self, topic_hi, topic_ur):
-        """The sing-along chorus: one line per bar, music up, characters dancing, music notes flying."""
+        """The sing-along chorus (same every episode)."""
+        return self.song([(hi.format(t=topic_hi), ur.format(t=topic_ur)) for hi, ur in CHORUS])
+
+    def song(self, lines, bg="party"):
+        """Sing-along lines: one line per bar, music up, characters dancing, music notes flying."""
         beat = 60.0 / 124 * 4  # one bar of the party tune
         notes = [{"type": "music_note", "color": c, "x": [x, x + 0.05], "y": [0.6, 0.12], "size": 0.07, "start": st}
                  for c, x, st in (("pink", 0.2, 0.2), ("blue", 0.8, 0.8), ("orange", 0.3, 1.6), ("purple", 0.7, 2.4),
                                   ("green", 0.5, 3.2), ("pink", 0.25, 4.4), ("blue", 0.75, 5.4))]
-        sc = {"duration": 8, "background": "party", "camera": {"zoom": [1.05, 1.15], "focus": [0.5, 0.6]},
+        sc = {"duration": 8, "background": bg, "camera": {"zoom": [1.05, 1.15], "focus": [0.5, 0.6]},
               "characters": self.chars(0.35, 0.65, [[0, "dance"], [beat * 2, "clap"], [beat * 3, "jump"], [beat * 3.5, "dance"]],
                                        [[0, "dance"], [beat * 2, "clap"], [beat * 3.1, "jump"], [beat * 3.6, "dance"]]),
               "props": notes, "effects": [[0.1, "confetti", 0.5, 0.3]], "say": [], "sfx": [], "music_boost": True}
         t0 = 0.3
-        for k, (hi, ur) in enumerate(CHORUS):
+        for k, ln in enumerate(lines):
+            hi, ur = ln[0], ln[1]
             start = max(t0 + k * beat, sc["say"][-1][0] + sc["say"][-1][2]["dur"] + 0.15 if sc["say"] else 0)
-            self.line(sc, start, hi.format(t=topic_hi), ur.format(t=topic_ur))
+            self.line(sc, start, hi, ur)
             if k == 2:
                 sc["sfx"] += [[start + 0.9, "clap"], [start + 1.2, "clap"]]
         end = sc["say"][-1][0] + sc["say"][-1][2]["dur"]
@@ -355,7 +360,7 @@ def learning_episode(cat, voice, seed, min_s=240, max_s=360):
         if cat == "colors":
             scenes.append(B.examples(it["color"], it["hi"], it["ur"]))
         if i + 1 == half:
-            scenes.append(B.chorus(*nm))  # chorus comes back in the middle
+            scenes.append(B.song(songs.LEARN_SONGS[cat]))  # the topic's own song in the middle
         elif (i + 1) % every == 0 and i + 1 < len(its):
             scenes.append(B.dance_break())
     scenes.append(B.dance_break())
@@ -421,7 +426,7 @@ def story_episode(topic, voice, seed, min_s=240, max_s=360):
     while q < 3 or (total() < min_s and q < 10):
         scenes.append(B.quiz(cat, pool[q % len(pool)], pool, q))
         q += 1
-    scenes.append(B.chorus(*nm_c))
+    scenes.append(B.song(songs.STORY_SONGS[topic], T["bg"]) if topic in songs.STORY_SONGS else B.chorus(*nm_c))
     scenes += sc[cut:]
     scenes += B.lesson_and_bye(teacher, Lcat, its, cat, narrate.MORAL.get(topic, ("", "")))[1:]  # bye only (moral is in celebrate)
     return {"title": "", "music": T["music"], "seed": seed, "music_seed": THEME_SEED, "scenes": scenes, "topic": topic,

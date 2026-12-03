@@ -185,6 +185,16 @@ def make_batch(seed_bump=0, dry=False):
     learn_short = research.pick_learning(history, seed + 1, exclude=(learn_main,), stats=stats)
     story_main = research.pick_story(history, seed, stats=stats, today=today)
     story_short = research.pick_story(history, seed + 1, exclude=(story_main,), stats=stats, today=today)
+    plan = load(os.path.join(ROOT, "data", "calendar.json"), {}).get("days", {}).get(str(today))
+    if plan and not seed_bump:  # the 5-month calendar decides the day (a "redo" set picks fresh topics)
+        learning_day = plan["kind"] == "learning"
+        if learning_day:
+            learn_main = plan["main"]
+        else:
+            story_main = plan["main"]
+        learn_short = plan.get("learn_short", learn_short)
+        story_short = plan.get("story_short", story_short)
+        print("calendar:", plan)
     main_topic, short_topics = story_main, [story_short, story_short]
     if queue:  # a hand-written (or Claude-written) story waits in the queue: use it first
         main = json.load(open(queue[0]))

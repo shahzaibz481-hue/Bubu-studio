@@ -317,6 +317,7 @@ fetch("batches.json?"+Date.now()).then(r=>r.json()).then(d=>{
   $("links").innerHTML=(L.youtube?`<a class="btn yt" href="${esc(safe(L.youtube))}"><span class="d"></span><span class="hide">Channel</span></a>`:"")+
    (L.youtube?`<button type="button" class="btn" id="copyCh" title="Copy channel link">🔗<span class="hide"> Copy link</span></button>`:"")+
    (L.facebook?`<a class="btn" href="${esc(safe(L.facebook))}" target="_blank" rel="noopener"><span style="color:#1877F2;font-weight:900">f</span><span class="hide"> Facebook</span></a>`:"")+
+   `<a class="btn" href="calendar.html">📅<span class="hide"> Calendar</span></a>`+
    (d.repo?`<a class="btn" href="https://github.com/${esc(d.repo)}/actions/workflows/daily.yml">＋<span class="hide"> New set</span></a>`:"");
   if(L.youtube){const url=safe(L.youtube);
     const copy=async(bt,done)=>{const old=bt.innerHTML;try{await navigator.clipboard.writeText(url)}catch(e){const t=document.createElement("textarea");t.value=url;document.body.appendChild(t);t.select();try{document.execCommand("copy")}catch(_){}t.remove()}
