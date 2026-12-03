@@ -1,0 +1,83 @@
+"""Song videos: one of our topic songs performed over the Bubu Toons band.
+
+Form (matches studio/music2.py): 2 bars intro, verse (4 lines x 2 bars), chorus (4 x 2), 2 bars break,
+verse again, chorus again, 2 bars ending. Every line starts on its bar's downbeat and is stretched to fit,
+and the voice is doubled (a second, slightly higher copy) so it sounds like kids singing together."""
+import os
+import subprocess
+import sys
+
+from . import cast, narrate, songs, writer
+from .narrate import L
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "studio"))
+
+
+def _sung(wav, fit):
+    """Doubled 'group' voice, stretched (not pitched) to at most `fit` seconds. -> (wav, seconds)"""
+    out = wav[:-4] + "_sung.wav"
+    dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", wav],
+                               capture_output=True, text=True).stdout.strip() or 1)
+    tempo = min(2.0, max(1.0, dur / fit))
+    flt = (f"[0]atempo={tempo:.3f},asplit[a][b];[b]asetrate=44100*1.035,aresample=44100,atempo=0.966,adelay=28|28,volume=0.55[c];"
+           "[a][c]amix=inputs=2:normalize=0,aecho=0.8:0.5:60:0.18")
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", wav, "-filter_complex", flt, "-ac", "1", "-ar", "44100", out], check=True)
+    return out, dur / tempo
+
+
+def make_song(topic, voice, seed, friends=None, mood="party"):
+    import music2
+    bpm = music2.STYLES[mood]["bpm"]
+    bar = 60.0 / bpm * 4
+    if friends:
+        cast.use(friends)
+    A, B = narrate.NAMES["dudi"], narrate.NAMES["damdam"]
+    n = {"a": A[0], "b": B[0], "ua": A[1], "ub": B[1]}
+    verse = songs.STORY_SONGS.get(topic) or songs.LEARN_SONGS[topic]
+    nm = narrate.LEARN_NAME.get(topic) or narrate.names(topic)[:2]
+    from .episode import CHORUS
+    chorus = [(hi.format(t=nm[0], **n), ur.format(t=nm[1], **n)) for hi, ur in CHORUS]
+    verse = [(l[0].format(**n), l[1].format(**n)) for l in verse]
+    T = writer.TOPICS.get(topic) or {"bg": writer.LEARN[topic]["bg"], "items": [], "hero": ("star", "yellow")}
+    items = [T["hero"]] + list(T.get("items", []))
+    floaty = ("balloon", "star", "butterfly", "bubble", "music_note", "kite", "cloud", "moon", "bird", "plane", "heart")
+    acts = [["dance", "clap"], ["jump", "dance"], ["spin", "dance"], ["clap", "hop"], ["dance", "wave"], ["hop", "jump"]]
+
+    def scene(lines, bg, k, kind):
+        dur = bar * 2 * max(1, len(lines))
+        sc = {"duration": round(dur, 3), "background": bg, "say": [], "sfx": [], "transition": "none",
+              "camera": {"zoom": [1.0, 1.12] if kind == "chorus" else [1.08, 1.0], "focus": [0.5, 0.6]},
+              "characters": {"dudi": {"x": 0.32, "actions": [[0, acts[k % 6][0]], [dur / 2, acts[k % 6][1]]]},
+                             "damdam": {"x": 0.68, "facing": -1, "actions": [[0, acts[(k + 2) % 6][0]], [dur / 2, acts[(k + 2) % 6][1]]]}},
+              "props": [], "effects": [[0.1, "confetti" if kind == "chorus" else "sparkles", 0.5, 0.3]]}
+        for j, (kd, c) in enumerate(items[:3]):
+            p = {"type": kd, "color": c, "x": [0.15, 0.5, 0.85][j], "size": 0.1, "start": 0.2 + j * 0.3}
+            if kd in floaty:
+                p.update(y=0.28 + 0.06 * (j % 2), motion="float")
+            sc["props"].append(p)
+        if kind == "chorus":
+            sc["props"] += [{"type": "music_note", "color": col, "x": [x, x + 0.04], "y": [0.6, 0.12], "size": 0.06, "start": st}
+                            for col, x, st in (("pink", 0.25, 0.5), ("blue", 0.75, 1.5), ("orange", 0.45, 2.5), ("purple", 0.6, 3.5))]
+        for li, (hi, ur) in enumerate(lines):
+            wav, d = voice.make(L(hi, ur, ""))
+            wav, d = _sung(wav, bar * 2 - 0.25)
+            t0 = li * bar * 2 + 0.05
+            sc["say"].append([round(t0, 3), "narrator", dict(L(hi, ur, ""), wav=wav, dur=round(d, 2))])
+            sc["say"].append([round(t0 + d + 0.15, 3), "dudi" if li % 2 else "damdam", "yay!" if li % 2 else "hey!"])
+        sc["_narrated"] = True
+        return sc
+
+    def instrumental(bg, kind):
+        dur = bar * 2
+        return {"duration": round(dur, 3), "background": bg, "transition": "none", "say": [[dur - 1.0, "dudi", "lalala!"]], "sfx": [],
+                "camera": {"zoom": [1.2, 1.0], "focus": [0.5, 0.6]},
+                "characters": {"dudi": {"x": 0.38, "actions": [[0, "wave"], [dur / 2, "jump"]]},
+                               "damdam": {"x": 0.62, "facing": -1, "actions": [[0, "wave"], [dur / 2, "jump"]]}},
+                "effects": [[dur / 2, "stars", 0.5, 0.3]], "props": [], "_narrated": True}
+
+    bg = T["bg"]
+    scenes = [instrumental(bg, "intro"), scene(verse, bg, 0, "verse"), scene(chorus, "party", 1, "chorus"),
+              instrumental("party", "break"), scene(verse, bg, 2, "verse"), scene(chorus, "party", 3, "chorus"), instrumental(bg, "end")]
+    story = {"title": "", "music": mood, "seed": seed, "music_seed": 2024, "song": True, "scenes": scenes, "topic": topic,
+             "narrated": True, "outro": True, "intro": True}
+    return cast.apply(story, friends) if friends else story

@@ -1,0 +1,21 @@
+name: Song test
+on:
+  push:
+    paths: ["tools/song_request.json"]
+permissions:
+  contents: write
+jobs:
+  song:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg libcairo2-dev pkg-config fonts-dejavu-core espeak-ng && mkdir -p ~/.fonts && cp fonts/*.ttf ~/.fonts/ && fc-cache -f
+      - run: pip install -q -r requirements.txt
+      - run: python tools/song_test.py
+      - env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          gh release delete song-test -y --cleanup-tag || true
+          gh release create song-test out/song/song_long.mp4 out/song/song_short.mp4 --title "Song test" --notes "Test song video" --prerelease

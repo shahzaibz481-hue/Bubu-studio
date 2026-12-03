@@ -491,7 +491,7 @@ def jingle():
 
 
 # ---------------------------------------------------------------- mixing
-def build_soundtrack(duration, music_mood, music_seed, voice_events, sfx_events, music_segments=None):
+def build_soundtrack(duration, music_mood, music_seed, voice_events, sfx_events, music_segments=None, duck_amount=0.55, music_gain=0.33, music_offset=0.0):
     """voice_events: list of (t, who, text). sfx_events: list of (t, kind[, gain]).
     Returns (stereo float32 array, {who: per-sample envelope})."""
     n = int(duration * SR)
@@ -524,17 +524,19 @@ def build_soundtrack(duration, music_mood, music_seed, voice_events, sfx_events,
             add_at(mus, seg, t0)
     else:
         mus = make_music(duration, music_mood, music_seed)[:n]
+        if music_offset > 0:  # start the song after an intro (sung lyrics stay on the beat)
+            mus = np.concatenate([np.zeros(int(music_offset * SR)), mus])[:n]
         mus = np.pad(mus, (0, n - len(mus)))
     # duck music under voices
     venv = lowpass(np.abs(voice), 8)
     venv = venv / (venv.max() + 1e-9)
-    duck = 1 - 0.55 * np.clip(venv * 3, 0, 1)
-    mix = mus * 0.33 * duck + voice * 0.95 + fx
+    duck = 1 - duck_amount * np.clip(venv * 3, 0, 1)
+    mix = mus * music_gain * duck + voice * 0.95 + fx
     mix = np.tanh(mix * 1.2) / np.tanh(1.2)
     # tiny stereo width: voices center, music slightly delayed on right
     d = int(0.012 * SR)
     right = mix.copy()
-    right[d:] = mus[:-d] * 0.33 * duck[d:] + voice[d:] * 0.95 + fx[d:]
+    right[d:] = mus[:-d] * music_gain * duck[d:] + voice[d:] * 0.95 + fx[d:]
     right = np.tanh(right * 1.2) / np.tanh(1.2)
     stereo = np.stack([mix, right], axis=1).astype(np.float32)
     envs = {}
