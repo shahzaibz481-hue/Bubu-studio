@@ -416,6 +416,16 @@ def _shaker():
 
 
 def make_music(duration, mood="happy", seed=1):
+    """The Bubu Toons band (studio/music2.py); the old simple synth stays below as a fallback."""
+    try:
+        import music2
+        return music2.make_music(duration, mood, seed)
+    except Exception as e:  # never lose a video over the music
+        print("music2 failed, simple music:", e)
+        return make_music_simple(duration, mood, seed)
+
+
+def make_music_simple(duration, mood="happy", seed=1):
     rng = np.random.RandomState(seed)
     m = MOODS.get(mood, MOODS["happy"])
     bpm, key = m["bpm"], m["key"]
@@ -472,11 +482,11 @@ def make_music(duration, mood="happy", seed=1):
 
 
 def jingle():
-    """Channel sting: 'dudi dudi dam dam!' sung over a tada."""
-    out = np.zeros(int(2.6 * SR))
-    add_at(out, sfx("tada") * 0.6, 0.0)
-    add_at(out, synth_babble("dudi dudi", "dudi", 1.1) * 0.9, 0.35)
-    add_at(out, synth_babble("dam dam!", "damdam", 1.0) * 0.9, 1.15)
+    """Channel sting: bells + slide whistle + boing, and the friends' happy babble."""
+    import music2
+    out = music2.sting()
+    add_at(out, synth_babble("yay yay!", "dudi", 1.1) * 0.8, 1.45)
+    add_at(out, synth_babble("yaaay!", "damdam", 1.0) * 0.8, 1.75)
     return out
 
 
@@ -491,8 +501,8 @@ def build_soundtrack(duration, music_mood, music_seed, voice_events, sfx_events,
         t, who, text = ev[0], ev[1], ev[2]
         if text == "__jingle__":
             add_at(voice, jingle(), t)
-            add_at(voice_by["dudi"], np.abs(synth_babble("dudi dudi", "dudi", 1.1)), t + 0.35)
-            add_at(voice_by["damdam"], np.abs(synth_babble("dam dam!", "damdam", 1.0)), t + 1.15)
+            add_at(voice_by["dudi"], np.abs(synth_babble("yay yay!", "dudi", 1.1)), t + 1.45)
+            add_at(voice_by["damdam"], np.abs(synth_babble("yaaay!", "damdam", 1.0)), t + 1.75)
             continue
         if who == "narrator":
             s = load_voice(text["wav"]) if isinstance(text, dict) else speak(text)
