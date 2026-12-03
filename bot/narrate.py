@@ -211,6 +211,9 @@ class Voice:
         self.script = cfg.get("script", "hi")
         self.rate = cfg.get("rate", "-8%")
         self.pitch = cfg.get("pitch", "+6Hz")
+        # child voice: Edge has no Hindi/Urdu kid voice, so the adult voice is made smaller (pitch + formants up,
+        # same speed) -- sounds like a little kid. 1.0 turns it off.
+        self.kid = float(cfg.get("kid_shift", 1.0))
         self.dir = cache_dir
         os.makedirs(cache_dir, exist_ok=True)
         self.fallbacks = 0
@@ -226,7 +229,7 @@ class Voice:
     def make(self, line):
         """-> (wav path, seconds)"""
         text = line[self.script]
-        key = hashlib.md5(f"{self.voice}|{self.rate}|{self.pitch}|{text}".encode()).hexdigest()[:16]
+        key = hashlib.md5(f"{self.voice}|{self.rate}|{self.pitch}|{self.kid}|{text}".encode()).hexdigest()[:16]
         wav = os.path.join(self.dir, key + ".wav")
         if not os.path.exists(wav):
             mp3 = wav[:-4] + ".mp3"
@@ -239,9 +242,10 @@ class Voice:
                 if ok:
                     break
             if ok:
-                subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", mp3, "-af",
-                                "silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse",
-                                "-ac", "1", "-ar", "44100", wav], check=True)
+                af = "silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse"
+                if self.kid > 1.0:
+                    af += f",aresample=24000,asetrate=24000*{self.kid},aresample=44100,atempo={1 / self.kid:.4f},equalizer=f=3000:t=q:w=1:g=3"
+                subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", mp3, "-af", af, "-ac", "1", "-ar", "44100", wav], check=True)
             else:
                 self.fallbacks += 1
                 exe = shutil.which("espeak-ng") or shutil.which("espeak")

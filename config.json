@@ -26,9 +26,10 @@
   "enabled": true,
   "voice": "hi-IN-SwaraNeural",
   "script": "hi",
-  "rate": "-2%",
-  "pitch": "+10Hz",
-  "english": false
+  "rate": "+0%",
+  "pitch": "+20Hz",
+  "english": false,
+  "kid_shift": 1.22
  },
  "main_mode": "episode",
  "weekly": true
