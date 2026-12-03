@@ -313,10 +313,11 @@ def description(topic, brand, kind, chapters_text=""):
     hi, ur, en = names(topic)
     les = lesson(topic)
     learning = topic in writer.LEARN
+    A, B = NAMES["dudi"], NAMES["damdam"]  # this video's pair of friends
     if learning:
-        l1, l2 = "दूदी और डम डम के साथ आओ मिलकर सीखें, आसान हिंदी में।", "دودی اور ڈم ڈم کے ساتھ آؤ مل کر سیکھیں، آسان اردو میں۔"
+        l1, l2 = f"{A[0]} और {B[0]} के साथ आओ मिलकर सीखें, आसान हिंदी में।", f"{A[1]} اور {B[1]} کے ساتھ آؤ مل کر سیکھیں، آسان اردو میں۔"
     else:
-        l1, l2 = "दूदी और डम डम की प्यारी कहानी, आसान हिंदी में।", "دودی اور ڈم ڈم کی پیاری کہانی، آسان اردو میں۔"
+        l1, l2 = f"{A[0]} और {B[0]} की प्यारी कहानी, आसान हिंदी में।", f"{A[1]} اور {B[1]} کی پیاری کہانی، آسان اردو میں۔"
     head = (f"🌈 {hi}! {l1}\n🌈 {ur}! {l2}\n\n"
             f"✨ सीख: {les[0]}\n✨ سبق: {les[1]}\n")
     tagline = "#hindicartoon #urducartoon #kidscartoon #moralstories #" + brand.replace(" ", "").lower()
@@ -325,7 +326,7 @@ def description(topic, brand, kind, chapters_text=""):
     body = head + "\n"
     if chapters_text:
         body += chapters_text + "\n\n"
-    body += (f"{en}: a cartoon for kids in Hindi & Urdu with Dudi and Dam Dam. Simple words, a good lesson in every story, "
+    body += (f"{en}: a cartoon for kids in Hindi & Urdu with {A[2]} and {B[2]}. Simple words, a good lesson in every story, "
              "and learning videos for colors, numbers, ABC, animals and good habits.\n\n"
              f"🔔 {brand} को सब्सक्राइब करें | سبسکرائب کریں — नई कहानियाँ रोज़ | نئی کہانیاں روز!\n\n{tagline}")
     return body
@@ -338,7 +339,7 @@ def tags(topic, brand, kind):
         base = ["shorts"] + base
     kw = list(writer.tags(topic, brand, kind))
     out = []
-    for t in base + kw + ["Dudi Dam Dam", brand]:
-        if t not in out:
+    for t in base + kw + [f"{NAMES['dudi'][2]} {NAMES['damdam'][2]}", brand]:
+        if t not in out and t != "Dudi Dam Dam":
             out.append(t)
     return out

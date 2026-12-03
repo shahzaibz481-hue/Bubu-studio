@@ -939,7 +939,7 @@
     "Laal laal seb, peela peela kela,",
     "Neela neela aasmaan, hara hara patta!",
     "Rang rangeele, aao gin lo saare,",
-    "Dudi Dam Dam ke saath, rang hain pyaare pyaare!"
+    "{a} {b} ke saath, rang hain pyaare pyaare!"
    ],
    "numbers": [
     "Ek, do, teen, chalo ginen saath,",
@@ -975,7 +975,7 @@
     "A se Apple, B se Ball,",
     "C se Car, chalo sab chal!",
     "A B C D, gaao saath saath,",
-    "Akshar / huroof seekhen, Dudi Dam Dam ke saath!"
+    "Akshar / huroof seekhen, {a} {b} ke saath!"
    ],
    "habits": [
     "Subah utho, daant karo chamak chamak,",
@@ -1081,7 +1081,7 @@
     "لال لال سیب، پیلا پیلا کیلا،",
     "نیلا نیلا آسمان، ہرا ہرا پتا!",
     "رنگ رنگیلے، آؤ گن لو سارے،",
-    "دودی ڈم ڈم کے ساتھ، رنگ ہیں پیارے پیارے!"
+    "{ua} {ub} کے ساتھ، رنگ ہیں پیارے پیارے!"
    ],
    "numbers": [
     "ایک، دو، تین، چلو گنیں ساتھ،",
@@ -1117,7 +1117,7 @@
     "A سے Apple، B سے Ball،",
     "C سے Car، چلو سب چل!",
     "A B C D، گاؤ ساتھ ساتھ،",
-    "حروف سیکھیں، دودی ڈم ڈم کے ساتھ!"
+    "حروف سیکھیں، {ua} {ub} کے ساتھ!"
    ],
    "habits": [
     "صبح اٹھو، دانت کرو چمک چمک،",
@@ -1221,7 +1221,7 @@
   "chorus": [
    "Aao bachcho, aao aao!",
    "{topic}, {topic}, seekhen hum!",
-   "Dudi, Dam Dam, taali bajao!",
+   "{a}, {b}, taali bajao!",
    "Haath upar, jhoomo gaao!"
   ]
  }

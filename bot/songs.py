@@ -10,7 +10,7 @@ LEARN_SONGS = {
         ("लाल लाल सेब, पीला पीला केला,", "لال لال سیب، پیلا پیلا کیلا،", "Laal laal seb, peela peela kela,"),
         ("नीला नीला आसमान, हरा हरा पत्ता!", "نیلا نیلا آسمان، ہرا ہرا پتا!", "Neela neela aasmaan, hara hara patta!"),
         ("रंग रंगीले, आओ गिन लो सारे,", "رنگ رنگیلے، آؤ گن لو سارے،", "Rang rangeele, aao gin lo saare,"),
-        ("दूदी डम डम के साथ, रंग हैं प्यारे प्यारे!", "دودی ڈم ڈم کے ساتھ، رنگ ہیں پیارے پیارے!", "Dudi Dam Dam ke saath, rang hain pyaare pyaare!"),
+        ("{a} {b} के साथ, रंग हैं प्यारे प्यारे!", "{ua} {ub} کے ساتھ، رنگ ہیں پیارے پیارے!", "{a} {b} ke saath, rang hain pyaare pyaare!"),
     ],
     "numbers": [
         ("एक, दो, तीन, चलो गिनें साथ,", "ایک، دو، تین، چلو گنیں ساتھ،", "Ek, do, teen, chalo ginen saath,"),
@@ -46,7 +46,7 @@ LEARN_SONGS = {
         ("A से Apple, B से Ball,", "A سے Apple، B سے Ball،", "A se Apple, B se Ball,"),
         ("C से Car, चलो सब चल!", "C سے Car، چلو سب چل!", "C se Car, chalo sab chal!"),
         ("A B C D, गाओ साथ साथ,", "A B C D، گاؤ ساتھ ساتھ،", "A B C D, gaao saath saath,"),
-        ("अक्षर सीखें, दूदी डम डम के साथ!", "حروف سیکھیں، دودی ڈم ڈم کے ساتھ!", "Akshar / huroof seekhen, Dudi Dam Dam ke saath!"),
+        ("अक्षर सीखें, {a} {b} के साथ!", "حروف سیکھیں، {ua} {ub} کے ساتھ!", "Akshar / huroof seekhen, {a} {b} ke saath!"),
     ],
     "habits": [
         ("सुबह उठो, दाँत करो चमक चमक,", "صبح اٹھو، دانت کرو چمک چمک،", "Subah utho, daant karo chamak chamak,"),
@@ -149,7 +149,7 @@ STORY_SONGS = {
     ],
 }
 
-CHORUS_ROMAN = ["Aao bachcho, aao aao!", "{topic}, {topic}, seekhen hum!", "Dudi, Dam Dam, taali bajao!", "Haath upar, jhoomo gaao!"]
+CHORUS_ROMAN = ["Aao bachcho, aao aao!", "{topic}, {topic}, seekhen hum!", "{a}, {b}, taali bajao!", "Haath upar, jhoomo gaao!"]
 
 
 def song_for(topic):

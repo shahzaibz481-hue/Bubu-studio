@@ -12,6 +12,7 @@ from scipy.io import wavfile
 
 import audio
 import draw
+import draw_cast
 
 FPS = 30
 BRAND = os.environ.get("STUDIO_BRAND", "Bubu Toons")
@@ -391,7 +392,13 @@ class Renderer:
                 ox = self._x(keyframes(chars[others[0]].get("x", 0.5), t, d, 0.5))
                 st["look"] = (0.8 if ox > x else -0.8, 0) if st["facing"] >= 0 else (-0.8 if ox > x else 0.8, 0)
             st["mouth"] = self.mouth_at(name, T)
-            draw.CHAR_DRAW[name](ctx, x, ground - yoff, s, st)
+            look = (self.story.get("cast") or {}).get(name)
+            if look and look.get("classic") in draw.CHAR_DRAW:
+                draw.CHAR_DRAW[look["classic"]](ctx, x, ground - yoff, s, st)
+            elif look:  # a different pair of friends in every video
+                draw_cast.draw_buddy(ctx, x, ground - yoff, s, st, look)
+            else:
+                draw.CHAR_DRAW[name](ctx, x, ground - yoff, s, st)
             if action == "sleep":
                 draw.draw_prop(ctx, "zzz", x + s * 0.3, ground - s * 1.0, s * 0.6, T)
         self._props(ctx, props, t, d, ground, T, behind=False)

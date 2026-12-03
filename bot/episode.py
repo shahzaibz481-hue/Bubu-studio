@@ -8,7 +8,7 @@ timeline fits the voice exactly.
 """
 import random
 
-from . import narrate, songs, writer
+from . import cast, narrate, songs, writer
 from .narrate import COUNT, L, NAMES
 
 ABC_FULL = [("A", "apple", "red", "APPLE", "सेब", "سیب"), ("B", "ball", "blue", "BALL", "गेंद", "گیند"),
@@ -58,7 +58,7 @@ DANCE = [("वाह! अब थोड़ा नाचें! हाथ ऊप�
 # kids learn it and sing along. {t} = today's topic. Said on the beat over the Bubu theme tune.
 CHORUS = [("आओ बच्चो, आओ आओ!", "آؤ بچو، آؤ آؤ!"),
           ("{t}, {t}, सीखें हम!", "{t}، {t}، سیکھیں ہم!"),
-          ("दूदी, डम डम, ताली बजाओ!", "دودی، ڈم ڈم، تالی بجاؤ!"),
+          ("{a}, {b}, ताली बजाओ!", "{ua}، {ub}، تالی بجاؤ!"),
           ("हाथ ऊपर, झूमो गाओ!", "ہاتھ اوپر، جھومو گاؤ!")]
 THEME_SEED = 2024  # fixed melody = the channel's recognisable tune
 YOUR_TURN = [("अब आप बोलो!", "اب آپ بولو!"), ("आपकी बारी!", "آپ کی باری!"), ("ज़ोर से बोलो!", "زور سے بولو!")]
@@ -70,6 +70,7 @@ class Builder:
         self.r = random.Random(seed)
         self.bg = bg
         self.a, self.b = ("dudi", "damdam") if self.r.random() < 0.5 else ("damdam", "dudi")
+        self._gag_i = self.r.randrange(len(self.GAGS))
 
     # every narrator line goes through here: returns the time the line ends
     def line(self, sc, t, hi, ur, en=""):
@@ -105,7 +106,12 @@ class Builder:
 
     def chorus(self, topic_hi, topic_ur):
         """The sing-along chorus (same every episode)."""
-        return self.song([(hi.format(t=topic_hi), ur.format(t=topic_ur)) for hi, ur in CHORUS])
+        n = self.names()
+        return self.song([(hi.format(t=topic_hi, **n), ur.format(t=topic_ur, **n)) for hi, ur in CHORUS])
+
+    def names(self):
+        A, B = NAMES[self.a], NAMES[self.b]
+        return {"a": A[0], "b": B[0], "ua": A[1], "ub": B[1]}
 
     def song(self, lines, bg="party"):
         """Sing-along lines: one line per bar, music up, characters dancing, music notes flying."""
@@ -119,7 +125,8 @@ class Builder:
               "props": notes, "effects": [[0.1, "confetti", 0.5, 0.3]], "say": [], "sfx": [], "music_boost": True}
         t0 = 0.3
         for k, ln in enumerate(lines):
-            hi, ur = ln[0], ln[1]
+            n = self.names()
+            hi, ur = ln[0].format(**n), ln[1].format(**n)
             start = max(t0 + k * beat, sc["say"][-1][0] + sc["say"][-1][2]["dur"] + 0.15 if sc["say"] else 0)
             self.line(sc, start, hi, ur)
             if k == 2:
@@ -140,6 +147,67 @@ class Builder:
         sc["characters"][self.a]["actions"] = sorted(acts, key=lambda a: a[0])
         ch = self.r.choice(CHEERS)
         return self.line(sc, t + gap, f"{word}! {ch[0]}", f"{word}! {ch[1]}")
+
+    # ------------------------------------------------------------ funny moments (slapstick kids love)
+    GAGS = ["banana", "bonk", "sneeze", "hiccup", "peekaboo", "copycat", "bubble"]
+
+    def gag(self, kind=None):
+        """A 4-6 s silly moment: something funny happens, the narrator laughs, both friends giggle."""
+        kind = kind or self.GAGS[self._gag_i % len(self.GAGS)]
+        self._gag_i += 1
+        A, B = NAMES[self.a], NAMES[self.b]
+        sc = {"duration": 5, "background": self.bg, "say": [], "sfx": [], "effects": [], "props": [], "transition": "none",
+              "characters": self.chars(0.35, 0.65)}
+        ca, cb = sc["characters"][self.a], sc["characters"][self.b]
+        if kind == "banana":
+            sc["props"] = [{"type": "banana", "x": 0.47, "size": 0.13, "start": 0, "end": 1.6}]
+            ca.update(x=[[0, 0.15], [1.2, 0.45], [2.0, 0.42]], actions=[[0, "walk"], [1.2, "roll"], [2.2, "surprised"], [3.0, "laugh"]])
+            cb["actions"] = [[0, "idle"], [1.4, "laugh"]]
+            sc["sfx"] += [[1.2, "slide"], [1.7, "boing"]]; sc["effects"].append([1.7, "stars", 0.45, 0.45])
+            sc["say"] += [[1.3, self.a, "wooo!"], [1.9, self.b, "hahaha!"]]
+            t = self.line(sc, 2.2, f"अरे अरे! केले पे फिसल गए {A[0]}! हाहाहा!", f"ارے ارے! کیلے پہ پھسل گئے {A[1]}! ہاہاہا!")
+            t = self.line(sc, t + 0.2, "ध्यान से चलो!", "دھیان سے چلو!")
+        elif kind == "bonk":
+            sc["props"] = [{"type": "ball", "color": "red", "x": [[0, 0.35], [1.0, 0.35], [2.4, 0.9]], "y": [[0, -0.1], [1.0, 0.42], [1.4, 0.25], [2.4, 0.8]],
+                            "size": 0.1, "start": 0}]
+            ca["actions"] = [[0, "idle"], [1.0, "surprised"], [1.5, "spin"], [2.6, "laugh"]]
+            cb["actions"] = [[0, "idle"], [1.3, "laugh"]]
+            sc["sfx"] += [[1.0, "boing"], [2.0, "drop"]]; sc["effects"].append([1.05, "stars", 0.35, 0.4])
+            sc["say"] += [[1.1, self.a, "oof!"], [1.6, self.b, "hihihi!"]]
+            t = self.line(sc, 2.0, f"टन्न! गेंद गिरी {A[0]} के सिर पे! हाहाहा!", f"ٹن! گیند گری {A[1]} کے سر پہ! ہاہاہا!")
+        elif kind == "sneeze":
+            ca["actions"] = [[0, "idle"], [0.4, "surprised"], [2.0, "jump"], [2.8, "laugh"]]
+            cb.update(x=[[0, 0.65], [2.0, 0.65], [2.6, 0.85]], actions=[[0, "idle"], [2.0, "roll"], [3.0, "laugh"]])
+            sc["say"] += [[0.4, self.a, "aaah..."], [1.2, self.a, "aaaah..."], [2.0, self.a, "choo!"]]
+            sc["sfx"] += [[2.0, "pop"], [2.05, "whoosh"]]; sc["effects"] += [[2.0, "confetti", 0.45, 0.45]]
+            t = self.line(sc, 2.7, f"आ... आ... आछू! {B[0]} तो उड़ गया! हाहाहा!", f"آ... آ... آچھو! {B[1]} تو اڑ گیا! ہاہاہا!")
+        elif kind == "hiccup":
+            ca["actions"] = [[0, "idle"], [0.5, "hop"], [1.0, "idle"], [1.4, "hop"], [1.9, "idle"], [2.3, "hop"], [3.2, "laugh"]]
+            cb["actions"] = [[0, "idle"], [1.5, "laugh"]]
+            for k, tt in enumerate((0.5, 1.4, 2.3)):
+                sc["say"].append([tt, self.a, "hic!"]); sc["sfx"].append([tt, "boing", 0.5])
+            t = self.line(sc, 2.9, f"हिच! हिच! {A[0]} को हिचकी आ गई! हाहाहा!", f"ہچ! ہچ! {A[1]} کو ہچکی آ گئی! ہاہاہا!")
+        elif kind == "peekaboo":
+            ca.update(x=[[0, 0.35], [0.8, -0.25], [2.6, -0.25], [3.0, 0.4]], actions=[[0, "hop"], [3.0, "jump"], [3.6, "laugh"]])
+            cb["actions"] = [[0, "idle"], [1.0, "surprised"], [3.0, "surprised"], [3.5, "laugh"]]
+            cb["look"] = [-1, 0]
+            t = self.line(sc, 1.0, f"अरे! {A[0]} कहाँ गया? ढूँढो ढूँढो!", f"ارے! {A[1]} کہاں گیا؟ ڈھونڈو ڈھونڈو!")
+            sc["say"].append([3.0, self.a, "boo!"]); sc["sfx"] += [[3.0, "tada"]]; sc["effects"].append([3.0, "confetti", 0.4, 0.35])
+            t = self.line(sc, max(t, 3.4), "झा! हाहाहा!", "جھا! ہاہاہا!")
+        elif kind == "copycat":
+            ca["actions"] = [[0, "jump"], [1.2, "idle"], [2.4, "clap"], [3.4, "laugh"]]
+            cb["actions"] = [[0, "idle"], [1.2, "spin"], [2.2, "roll"], [3.2, "laugh"]]
+            t = self.line(sc, 0.2, f"{A[0]} कूदा, अब {B[0]} भी कूदो!", f"{A[1]} کودا، اب {B[1]} بھی کودو!")
+            t = self.line(sc, max(t + 0.2, 2.4), f"अरे! {B[0]} तो लुढ़क गया! हाहाहा!", f"ارے! {B[1]} تو لڑھک گیا! ہاہاہا!")
+            sc["sfx"] += [[1.2, "whoosh"], [2.2, "slide"]]
+        else:  # bubble on the nose
+            sc["props"] = [{"type": "bubble", "x": [[0, 0.8], [1.6, 0.37]], "y": [[0, 0.3], [1.6, 0.5]], "size": 0.08, "start": 0.2, "pop_at": 1.7}]
+            ca["actions"] = [[0, "idle"], [1.7, "surprised"], [2.4, "laugh"]]
+            cb["actions"] = [[0, "clap"], [1.8, "laugh"]]
+            sc["say"] += [[1.8, self.a, "oooh!"]]
+            t = self.line(sc, 2.2, f"पॉप! बुलबुला {A[0]} की नाक पे फूटा! हाहाहा!", f"پاپ! بلبلہ {A[1]} کی ناک پہ پھوٹا! ہاہاہا!")
+        sc["say"] += [[t + 0.15, self.b, "hahaha!"], [t + 0.5, self.a, "hihihi!"]]
+        return self.fit(sc, t + 1.0)
 
     def dance_break(self):
         hi, ur = self.r.choice(DANCE)
@@ -345,7 +413,9 @@ def items_for(cat, r):
     return its
 
 
-def learning_episode(cat, voice, seed, min_s=240, max_s=360):
+def learning_episode(cat, voice, seed, min_s=240, max_s=360, friends=None):
+    if friends:
+        cast.use(friends)
     Lcat = writer.LEARN[cat]
     teacher = writer.Teacher(seed)
     B = Builder(voice, seed, Lcat["bg"])
@@ -359,10 +429,12 @@ def learning_episode(cat, voice, seed, min_s=240, max_s=360):
         scenes.append(B.teach(teacher, Lcat, cat, it, i))
         if cat == "colors":
             scenes.append(B.examples(it["color"], it["hi"], it["ur"]))
-        if i + 1 == half:
+        if i == 1:
+            scenes.append(B.gag())  # an early laugh keeps kids watching
+        elif i + 1 == half:
             scenes.append(B.song(songs.LEARN_SONGS[cat]))  # the topic's own song in the middle
         elif (i + 1) % every == 0 and i + 1 < len(its):
-            scenes.append(B.dance_break())
+            scenes.append(B.gag() if (i + 1) // every % 2 else B.dance_break())  # funny moment / dance, in turns
     scenes.append(B.dance_break())
     scenes.append(B.game_intro())
     total = lambda: sum(s["duration"] for s in scenes)
@@ -376,17 +448,20 @@ def learning_episode(cat, voice, seed, min_s=240, max_s=360):
         scenes.append(B.quiz(cat, order[q % len(order)], pool, q))
         q += 1
         if q % 4 == 0:
-            scenes.append(B.dance_break())
+            scenes.append(B.gag())
     if total() + chant_len + tail < max_s:
         scenes += B.chant(its, cat)
     scenes.append(B.chorus(*nm))  # and once more before bye-bye
     scenes += B.lesson_and_bye(teacher, Lcat, its, cat, narrate.LEARN_LESSON[cat])
-    return {"title": "", "music": "party" if cat in ("phonics", "numbers", "colors") else Lcat["music"], "seed": seed,
+    out = {"title": "", "music": "party" if cat in ("phonics", "numbers", "colors") else Lcat["music"], "seed": seed,
             "music_seed": THEME_SEED, "scenes": scenes, "topic": cat, "format": "learning", "episode": True, "narrated": True}
+    return cast.apply(out, friends) if friends else out
 
 
-def story_episode(topic, voice, seed, min_s=240, max_s=360):
+def story_episode(topic, voice, seed, min_s=240, max_s=360, friends=None):
     """Story acts + a learning corner tied to the topic + finale with the moral."""
+    if friends:
+        cast.use(friends)
     T = writer.TOPICS[topic]
     w = writer.Writer(seed)
     story = w.main_story(topic, "")
@@ -417,6 +492,8 @@ def story_episode(topic, voice, seed, min_s=240, max_s=360):
     corner = [B.fit(corner_intro, t + 0.4)]
     for i, it in enumerate(its):
         corner.append(B.teach(teacher, Lcat, cat, it, i + 1))
+        if i == 1:
+            corner.append(B.gag())
     corner.append(B.dance_break())
     corner.append(B.game_intro())
     scenes = [hello] + sc[:cut] + corner
@@ -426,8 +503,10 @@ def story_episode(topic, voice, seed, min_s=240, max_s=360):
     while q < 3 or (total() < min_s and q < 10):
         scenes.append(B.quiz(cat, pool[q % len(pool)], pool, q))
         q += 1
+    scenes.append(B.gag())
     scenes.append(B.song(songs.STORY_SONGS[topic], T["bg"]) if topic in songs.STORY_SONGS else B.chorus(*nm_c))
     scenes += sc[cut:]
     scenes += B.lesson_and_bye(teacher, Lcat, its, cat, narrate.MORAL.get(topic, ("", "")))[1:]  # bye only (moral is in celebrate)
-    return {"title": "", "music": T["music"], "seed": seed, "music_seed": THEME_SEED, "scenes": scenes, "topic": topic,
-            "episode": True, "narrated": True}
+    out = {"title": "", "music": T["music"], "seed": seed, "music_seed": THEME_SEED, "scenes": scenes, "topic": topic,
+           "episode": True, "narrated": True}
+    return cast.apply(out, friends) if friends else out

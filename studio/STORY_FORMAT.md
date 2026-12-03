@@ -54,7 +54,7 @@ A story is one JSON file. The same file renders as the 16:9 main video (`--forma
 - Tell one simple, visual story: a problem, then fun, then a happy ending (confetti or a rainbow). No scary, violent or gross content, and nothing dangerous for a child to copy.
 - Main video: 10 to 20 scenes, 60 to 150 s. Shorts: 4 to 7 scenes, 20 to 45 s, either cut from the main story with `--scenes` or written as their own story file.
 - Keep characters roughly between x 0.25 and 0.75 when both are on screen, so they also fit the vertical Shorts frame.
-- Only Dudi (mint-green baby with a pink pom-pom antenna and orange shoes) and Dam Dam (lavender baby hippo with a yellow bow) appear. Never imitate another show's characters or songs.
+- The two roles are called `dudi` and `damdam`. A story may carry `"cast": {"dudi": LOOK, "damdam": LOOK}` to draw them as any of the Bubu Toons friends (see bot/cast.py and studio/draw_cast.py); without it the original Dudi and Dam Dam are drawn. Never imitate another show's characters or songs.
 
 ## Commands
 ```bash

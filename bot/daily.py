@@ -16,7 +16,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "studio"))
 import engine  # noqa: E402
 
-from . import episode, narrate, research, review, stats as perf, writer  # noqa: E402
+from . import cast, episode, narrate, research, review, stats as perf, writer  # noqa: E402
 
 PKT = dt.timezone(dt.timedelta(hours=5))
 CONFIG = os.path.join(ROOT, "config.json")
@@ -196,6 +196,9 @@ def make_batch(seed_bump=0, dry=False):
         story_short = plan.get("story_short", story_short)
         print("calendar:", plan)
     main_topic, short_topics = story_main, [story_short, story_short]
+    day = today.toordinal() + seed_bump
+    main_pair = cast.pair_for(day, 0)  # a different pair of friends in every video
+    print("cast main:", [f["key"] for f in main_pair])
     if queue:  # a hand-written (or Claude-written) story waits in the queue: use it first
         main = json.load(open(queue[0]))
         main_topic = main.get("topic", main_topic)
@@ -208,9 +211,9 @@ def make_batch(seed_bump=0, dry=False):
             learning_day, main_topic = False, force
         if learning_day:
             main_topic = learn_main
-            main = episode.learning_episode(main_topic, voice, seed, lo_min * 60, hi_min * 60)
+            main = episode.learning_episode(main_topic, voice, seed, lo_min * 60, hi_min * 60, friends=main_pair)
         else:
-            main = episode.story_episode(main_topic, voice, seed, lo_min * 60, hi_min * 60)
+            main = episode.story_episode(main_topic, voice, seed, lo_min * 60, hi_min * 60, friends=main_pair)
     elif learning_day:
         main_topic = learn_main
         main = write_checked(lambda s: writer.Teacher(s).learning_story(main_topic, writer.titles(main_topic, brand, "main")), "main", seed)
@@ -229,10 +232,17 @@ def make_batch(seed_bump=0, dry=False):
               for i, (t, m) in enumerate(zip(short_topics, makers))]
     for st in [main] + shorts:
         st["brand"] = brand
+    cast.apply(main, main_pair)
+    short_pairs = [cast.pair_for(day, i + 1) for i in range(len(shorts))]
+    for st, pr in zip(shorts, short_pairs):
+        cast.apply(st, pr)
+    pair_of = {"main": main_pair, "short1": main_pair, **{f"short{i+2}": pr for i, pr in enumerate(short_pairs)}}
 
     if voice:  # Hindi/Urdu storyteller on every scene
+        cast.use(main_pair)
         narrate.apply(main, main_topic, voice)
-        for st, t in zip(shorts, short_topics):
+        for st, t, pr in zip(shorts, short_topics, short_pairs):
+            cast.use(pr)
             narrate.apply(st, t, voice)
     save(os.path.join(out, "main.json"), main)
     for i, st in enumerate(shorts):
@@ -297,6 +307,8 @@ def make_batch(seed_bump=0, dry=False):
         for key in files:
             kind = "main" if key == "main" else "short"
             it = meta["items"][key]
+            cast.use(pair_of[key])
+            it["cast"] = [f["names"][2] for f in pair_of[key]]
             it["title"] = narrate.title(topics[key], brand, kind, mins if kind == "main" and len(chapters) > 1 else None)
             it["description"] = narrate.description(topics[key], brand, kind, chapter_text(chapters) if kind == "main" and len(chapters) >= 3 else "")
             it["tags"] = narrate.tags(topics[key], brand, kind)
