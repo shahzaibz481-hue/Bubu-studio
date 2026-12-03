@@ -34,12 +34,18 @@ EXTRA = {
     "colors": ["color", "colour", "rang", "रंग", "رنگ"],
     "numbers": ["counting", "number", "ginti", "1 to 10", "गिनती", "گنتی"],
     "shapes": ["shape", "circle", "triangle", "आकार", "شکل"],
-    "animals": ["animal", "janwar", "जानवर", "جانور", "cow", "lion", "elephant", "haathi", "hathi", "हाथी", "monkey", "bandar",
-                "बंदर", "machli", "मछली", "مچھلی", "shark", "billi", "बिल्ली", "بلی", "kutta", "chidiya", "चिड़िया"],
+    "animals": ["animal", "janwar", "जानवर", "جانور", "cow", "lion", "shark", "billi", "बिल्ली", "بلی", "kutta", "chidiya", "चिड़िया"],
     "vehicles": ["vehicle", "gaadi", "gadi", "गाड़ी", "گاڑی", "car", "truck", "train", "plane"],
     "fruits": ["fruit", "phal", "फल", "پھل", "vegetable", "sabzi", "सब्ज़ी"],
     "habits": ["good habits", "good manners", "achhi aadat", "अच्छी आदत", "اچھی عادت", "hand wash"],
     "bus": ["wheels on the bus", "bus song", "school bus", "bus wala", "बस का गाना", "बस गाना", "بس کا گانا"],
+    # the kinds of rhymes that go viral -> our own song of that kind (bot/songs.py SPECIAL_SONGS)
+    "machli": ["machli", "machhli", "मछली", "مچھلی", "fish", "jal ki rani"],
+    "haathi": ["haathi", "hathi", "हाथी", "ہاتھی", "elephant"],
+    "sach": ["johny johny", "johnny johnny", "yes papa", "जॉनी", "sach bolo", "सच बोलो"],
+    "zebra": ["lakdi ki kathi", "kathi pe ghoda", "ghoda", "घोड़ा", "گھوڑا", "horse", "zebra", "sawari", "सवारी"],
+    "gajar": ["aloo kachaloo", "aalu kachalu", "आलू", "آلو", "potato", "gajar", "गाजर", "tamatar", "टमाटर"],
+    "battakh": ["five little", "paanch chhote", "पाँच छोटे", "monkeys jumping", "bandar", "बंदर", "monkey", "ducks", "battakh", "बत्तख", "بطخ"],
     "moon": ["chanda mama", "चंदा मामा", "چندا ماموں", "moon"],
     "bedtime": ["lori", "लोरी", "لوری", "bedtime", "sleep"],
     "train": ["rail gaadi", "chuk chuk", "छुक", "ریل"],
@@ -135,11 +141,17 @@ def market(yt=None, days=30, per_query=25):
 
 
 def _heat(rows):
-    """Topic heat from market rows: sum of log(views/day) so one mega-hit can't decide everything."""
+    """Topic heat from market rows: sum of log(views/day) so one mega-hit can't decide everything.
+    A hit for one of our special songs also warms the topic it belongs to (half), e.g. machli -> animals."""
+    from .songs import SPECIAL_SONGS
     heat = {}
     for r in rows:
         if r["topic"]:
-            heat[r["topic"]] = heat.get(r["topic"], 0.0) + math.log10(1 + r["views_per_day"])
+            w = math.log10(1 + r["views_per_day"])
+            heat[r["topic"]] = heat.get(r["topic"], 0.0) + w
+            like = SPECIAL_SONGS.get(r["topic"], {}).get("like")
+            if like:
+                heat[like] = heat.get(like, 0.0) + w / 2
     top = max(heat.values()) if heat else 1.0
     return {k: round(v / top, 3) for k, v in sorted(heat.items(), key=lambda kv: -kv[1])}
 

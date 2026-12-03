@@ -17,12 +17,15 @@ SEASON = {  # story topics that fit each month (Pakistan weather / events)
 WEEK = ["learn", "story", "learn", "story", "learn", "learn", "story"]
 STAR = ["phonics", "colors", "numbers"]  # the biggest kids' searches get the most slots
 # third upload (short2): a song video on 5 days of 7 (kids' songs are the most-watched format), a story/learning short
-# on the others. Every second Saturday it is our own Bubu Bus song. The daily research can still swap these.
+# on the others. Every second song day it is one of our special songs in the style of the most-watched rhymes
+# (bus, fish, elephant, "sach bolo", zebra ride, vegetables, five ducks), taking turns. Research can still swap these.
+SPECIALS = ["machli", "bus", "haathi", "gajar", "zebra", "battakh", "sach"]
 SHORT2 = ["song", "song", "short", "song", "song", "song", "short"]
 
 
 def build(start, days):
     out, li, used, recent = {}, 0, {}, []
+    song_n = 0
     learn_cycle = []
 
     def pick(pool):  # least-used topic of the month that wasn't on screen in the last 3 days
@@ -44,8 +47,9 @@ def build(start, days):
         li += 1
         day = {"main": main, "kind": "learning" if kind == "learn" else "story",
                "learn_short": learn_short, "story_short": story_short, "short2": SHORT2[d.weekday()]}
-        if day["short2"] == "song":  # the song is about the day's other-format topic
-            day["song"] = "bus" if d.weekday() == 5 and (d.toordinal() // 7) % 2 == 0 else (story_short if kind == "learn" else learn_short)
+        if day["short2"] == "song":  # a special song, or a song about the day's other-format topic
+            day["song"] = SPECIALS[song_n // 2 % len(SPECIALS)] if song_n % 2 == 0 else (story_short if kind == "learn" else learn_short)
+            song_n += 1
         out[str(d)] = day
     return out
 

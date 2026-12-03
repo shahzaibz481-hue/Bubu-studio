@@ -115,6 +115,7 @@ fetch("calendar.json?"+Date.now()).then(r=>r.json()).then(c=>{
   $("lead").textContent=`${days.length} days planned, ${new Date(first).toLocaleDateString("en-GB",{day:"numeric",month:"short"})} to ${new Date(last).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})}. Every day the studio makes 1 main video and 2 Shorts on its own, following this plan. You only tap Approve.`;
   const card=(t,ro,ur)=>`<div class="card"><h3>${esc(t)}</h3>${ro.map(l=>`<p>${esc(l)}</p>`).join("")}${ur?`<p class="ur">${ur.map(esc).join("<br>")}</p>`:""}</div>`;
   $("songs").innerHTML=card("🎵 Bubu chorus (every episode)",(S.chorus||[]).map(l=>l.replaceAll("{topic}","[topic]")),null)+
+    Object.keys(S.special||{}).map(k=>card("⭐ "+((S.special_names||{})[k]||k)+" (chorus)",S.special[k],null)).join("")+
     Object.keys(S.learn||{}).map(k=>card("📚 "+(N["L:"+k]||k),S.learn[k],S.learn_ur[k])).join("")+
     Object.keys(S.story||{}).map(k=>card("📖 "+(N[k]||k),S.story[k],S.story_ur[k])).join("");
 }).catch(()=>{$("days").innerHTML='<div class="card">Calendar did not load — please refresh.</div>'});

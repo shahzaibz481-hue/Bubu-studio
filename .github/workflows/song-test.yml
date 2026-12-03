@@ -7,7 +7,7 @@ permissions:
 jobs:
   song:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -17,5 +17,6 @@ jobs:
       - run: python tools/song_test.py
       - env: { GH_TOKEN: "${{ github.token }}" }
         run: |
-          gh release delete song-test -y --cleanup-tag || true
-          gh release create song-test out/song/song_long.mp4 out/song/song_short.mp4 --title "Song test" --notes "Test song video" --prerelease
+          TAG=$(python3 -c "import json;print(json.load(open('tools/song_request.json')).get('release','song-test'))")
+          gh release delete "$TAG" -y --cleanup-tag || true
+          gh release create "$TAG" out/song/*.mp4 --title "Songs: $TAG" --notes-file out/song/notes.md --prerelease

@@ -45,7 +45,7 @@ def make_song(topic, voice, seed, friends=None, mood="party", short=False):
     fmt = lambda lines: [(l[0].format(**n), l[1].format(**n)) for l in lines]  # noqa: E731
     if SP:  # a full song with its own two verses and chorus
         verse, verse2, chorus = fmt(SP["verse1"]), fmt(SP["verse2"]), fmt(SP["chorus"])
-        T = {"bg": SP["bg"], "items": [], "hero": SP["prop"]}
+        T = {"bg": SP["bg"], "items": list(SP.get("items", [])), "hero": SP["prop"]}
     else:
         verse = fmt(songs.STORY_SONGS.get(topic) or songs.LEARN_SONGS[topic])
         verse2 = verse
@@ -54,7 +54,7 @@ def make_song(topic, voice, seed, friends=None, mood="party", short=False):
         chorus = [(hi.format(t=nm[0], **n), ur.format(t=nm[1], **n)) for hi, ur in CHORUS]
         T = writer.TOPICS.get(topic) or {"bg": writer.LEARN[topic]["bg"], "items": [], "hero": ("star", "yellow")}
     items = [T["hero"]] + list(T.get("items", []))
-    vehicle = items[0][0] in ("bus", "car", "train", "truck", "boat", "plane")
+    vehicle = SP.get("drive", False) if SP else items[0][0] in ("bus", "car", "train", "truck", "boat", "plane")
     floaty = ("balloon", "star", "butterfly", "bubble", "music_note", "kite", "cloud", "moon", "bird", "plane", "heart")
     acts = [["dance", "clap"], ["jump", "dance"], ["spin", "dance"], ["clap", "hop"], ["dance", "wave"], ["hop", "jump"]]
 
@@ -69,13 +69,20 @@ def make_song(topic, voice, seed, friends=None, mood="party", short=False):
             kd, c = items[0]
             per = bar * 2
             for li in range(max(1, len(lines))):
-                sc["props"].append({"type": kd, "color": c, "x": [[li * per, -0.35], [li * per + per, 1.35]] if li % 2 == 0 else [[li * per, 1.35], [li * per + per, -0.35]],
-                                    "size": 0.34, "start": li * per, "end": li * per + per, "behind": True, "pop_in": False})
-                sc.setdefault("sfx", []).append([li * per + per * 0.45, "ding", 0.5])
+                pr = {"type": kd, "color": c, "x": [[li * per, -0.35], [li * per + per, 1.35]] if li % 2 == 0 else [[li * per, 1.35], [li * per + per, -0.35]],
+                      "size": (SP or {}).get("size", 0.34), "start": li * per, "end": li * per + per, "behind": True, "pop_in": False}
+                if (SP or {}).get("drive_y"):  # e.g. a fish swims in the water, not on the sand
+                    pr.update(y=SP["drive_y"], motion="float")
+                sc["props"].append(pr)
+                if kd in ("bus", "car", "train", "truck", "boat", "plane"):
+                    sc.setdefault("sfx", []).append([li * per + per * 0.45, "ding", 0.5])
             # leave the middle of the road to the vehicle (a vertical Short shows less width)
             sc["characters"]["dudi"]["x"], sc["characters"]["damdam"]["x"] = (0.33, 0.67) if short else (0.22, 0.78)
-        for j, (kd, c) in enumerate(items[:3] if not vehicle else []):
-            p = {"type": kd, "color": c, "x": [0.15, 0.5, 0.85][j], "size": 0.1, "start": 0.2 + j * 0.3}
+        statics = items[:3] if not vehicle else (items[1:3] if SP else [])
+        for j, (kd, c) in enumerate(statics):
+            # a vertical Short only shows the middle: keep the things between the two friends
+            p = {"type": kd, "color": c, "x": ([0.5, 0.41, 0.59] if short else [0.15, 0.5, 0.85])[j],
+                 "size": (0.09 if short else 0.12) if SP else 0.1, "start": 0.2 + j * 0.3}
             if kd in floaty:
                 p.update(y=0.28 + 0.06 * (j % 2), motion="float")
             sc["props"].append(p)
@@ -162,7 +169,7 @@ def description(topic, brand, kind="short"):
 
 
 def tags(topic, brand, kind="short"):
-    base = narrate.tags(topic if topic not in songs.SPECIAL_SONGS else "vehicles", brand, kind)
+    base = narrate.tags(songs.SPECIAL_SONGS[topic].get("like", "vehicles") if topic in songs.SPECIAL_SONGS else topic, brand, kind)
     hi, ur, en = names(topic)
     out = []
     nm = song_name(topic).lower()
