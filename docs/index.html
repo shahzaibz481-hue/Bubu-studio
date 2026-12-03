@@ -335,15 +335,16 @@ fetch("batches.json?"+Date.now()).then(r=>r.json()).then(d=>{
   $("thumb").src=safe(b.thumb);
   $("topics").innerHTML=[...new Set(Object.values(b.topics||{}))].map(t=>`<span>${esc(t)}</span>`).join("");
   $("sched").innerHTML=b.items.map(it=>`<li><span class="t">${esc(h12(it.time))}</span><span class="n">${it.kind==="main"?"🎬":"📱"} ${esc(it.title)}</span></li>`).join("");
-  const links=b.links||{};
+  const links=b.links||{},fbl=b.fb_links||{};
+  const fbA=k=>fbl[k]?`<a class="ytl" href="${esc(safe(fbl[k]))}" target="_blank" rel="noopener">▶ Watch on Facebook</a>`:"";
   const tools=it=>manual?`<div class="tools"><a href="${esc(safe(it.url))}" download>⬇ Download</a><button data-c="t" data-k="${esc(it.key)}">Copy title</button><button data-c="d" data-k="${esc(it.key)}">Copy description</button></div>`:"";
   const main=b.items.find(i=>i.kind==="main")||b.items[0];
   $("mainVideo").src=safe(main.url);$("mainTitle").textContent=main.title;$("mainTime").innerHTML=`⏰ ${esc(h12(main.time))} PKT`;
-  $("mainExtra").innerHTML=(links[main.key]?`<a class="ytl" href="${esc(safe(links[main.key]))}">▶ Watch on YouTube</a>`:"")+tools(main);
+  $("mainExtra").innerHTML=(links[main.key]?`<a class="ytl" href="${esc(safe(links[main.key]))}">▶ Watch on YouTube</a>`:"")+fbA(main.key)+tools(main);
   const shorts=b.items.filter(i=>i!==main), half=shorts.length===2?" half":"";
   $("shorts").innerHTML=shorts.map(it=>`<section class="card c-short${half}"><div class="player"><video controls preload="metadata" playsinline src="${esc(safe(it.url))}"></video></div>
     <div class="vt"><b>${esc(it.title)}</b><span class="kind s">Short</span></div><div class="time">⏰ ${esc(h12(it.time))} PKT</div>
-    ${links[it.key]?`<a class="ytl" href="${esc(safe(links[it.key]))}">▶ Watch on YouTube</a>`:""}${tools(it)}</section>`).join("");
+    ${links[it.key]?`<a class="ytl" href="${esc(safe(links[it.key]))}">▶ Watch on YouTube</a>`:""}${fbA(it.key)}${tools(it)}</section>`).join("");
   if(manual)document.querySelectorAll(".tools button").forEach(bt=>bt.onclick=async()=>{const it=b.items.find(x=>x.key===bt.dataset.k);
     try{await navigator.clipboard.writeText(bt.dataset.c==="t"?it.title:it.description||"");bt.textContent="✓ Copied"}catch(e){}});
   if(st==="waiting"&&d.repo&&!manual){

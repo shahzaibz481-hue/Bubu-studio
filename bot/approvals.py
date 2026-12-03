@@ -61,6 +61,32 @@ def publish_batch(batch):
     return "\n".join(report), ok
 
 
+def facebook_batch(batch):
+    """Facebook only (YouTube is done by vidIQ): schedule every item on the Page, keep the links in fb_links."""
+    cfg = load(CONFIG, {})
+    d = tempfile.mkdtemp()
+    subprocess.run(["gh", "release", "download", f"batch-{batch}", "--dir", d], check=True)
+    meta = json.load(open(os.path.join(d, "meta.json")))
+    when = schedule(cfg.get("times", {}), meta["items"].keys())
+    report, fb = ["**Facebook Page:**"], {}
+    for key, item in meta["items"].items():
+        line = f"• {key} → {when[key].strftime('%d %b %I:%M %p')} PKT"
+        try:
+            fb[key] = publish.facebook_upload(os.path.join(d, item["file"]), item["title"], item["description"], when[key])
+            line += f": {fb[key]}"
+        except Exception as e:
+            line += f" ❌ {str(e)[:200]}"
+        report.append(line)
+    p = os.path.join(os.path.dirname(STATE), "..", "docs", "batches.json")
+    if fb and os.path.exists(p):
+        dd = json.load(open(p))
+        for b in dd.get("batches", []):
+            if b["id"] == batch:
+                b["fb_links"] = fb
+        json.dump(dd, open(p, "w"), indent=1, ensure_ascii=False)
+    return "\n".join(report)
+
+
 def dashboard_status(batch, status, links=None):
     p = os.path.join(os.path.dirname(STATE), "..", "docs", "batches.json")
     if not os.path.exists(p):
@@ -104,7 +130,10 @@ def run_github():
         return
     if cmd == "ok" and load(CONFIG, {}).get("youtube_upload") == "vidiq":
         set_status(batch, "approved")
-        gh_approval.comment(number, "👍 **Approve ho gaya!** Ek se do ghante ke andar videos vidIQ ke zariye YouTube par schedule ho jayengi, aur links dashboard par aa jayenge.")
+        msg = "👍 **Approve ho gaya!** Ek se do ghante ke andar videos vidIQ ke zariye YouTube par schedule ho jayengi, aur links dashboard par aa jayenge."
+        if "facebook" in load(CONFIG, {}).get("platforms", []) and publish.enabled("facebook"):
+            msg += "\n\n" + facebook_batch(batch)  # YouTube goes via vidIQ, Facebook straight from here
+        gh_approval.comment(number, msg)
         gh_approval.close(number)
         gh_approval.close_batch_issues(batch, number)
     elif cmd == "ok":
