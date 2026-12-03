@@ -1,33 +1,89 @@
 {
- "updated": "2026-12-02T16:17+00:00",
+ "updated": "2026-12-03T11:07+00:00",
  "videos": [
+  {
+   "id": "JBW3mhM6DlU",
+   "topic": "phonics",
+   "kind": "main",
+   "views": 0,
+   "likes": 0,
+   "age_days": 0.0,
+   "views_per_day": 0.0,
+   "live": false
+  },
+  {
+   "id": "sAn69zA_GuM",
+   "topic": "phonics",
+   "kind": "short",
+   "views": 0,
+   "likes": 0,
+   "age_days": 0.0,
+   "views_per_day": 0.0,
+   "live": false
+  },
+  {
+   "id": "Lg7Jl5jSfm4",
+   "topic": "rain",
+   "kind": "short",
+   "views": 0,
+   "likes": 0,
+   "age_days": 0.0,
+   "views_per_day": 0.0,
+   "live": false
+  },
   {
    "id": "scPYRaP5CL4",
    "topic": "birthday",
    "kind": "main",
-   "views": 0,
-   "likes": 0,
-   "age_days": 0.1,
-   "views_per_day": 0.0,
+   "views": 2,
+   "likes": 2,
+   "age_days": 0.9,
+   "views_per_day": 2.0,
    "live": true
   },
   {
    "id": "CQIxmlLPRvI",
    "topic": "snow",
    "kind": "main",
-   "views": 1,
-   "likes": 0,
-   "age_days": 0.1,
-   "views_per_day": 1.0,
+   "views": 3,
+   "likes": 1,
+   "age_days": 0.9,
+   "views_per_day": 3.0,
    "live": true
   }
  ],
  "categories": {
-  "birthday": {
+  "phonics": {
+   "videos": 2,
+   "judged": 0,
+   "views": 0,
+   "likes": 0,
+   "vpd_sum": 0.0,
+   "eng_sum": 0.0,
+   "name": "ABC Phonics",
+   "format": "learning",
+   "avg_views_per_day": null,
+   "engagement": null,
+   "score": null
+  },
+  "rain": {
    "videos": 1,
    "judged": 0,
    "views": 0,
    "likes": 0,
+   "vpd_sum": 0.0,
+   "eng_sum": 0.0,
+   "name": "Rainy Day Fun",
+   "format": "story",
+   "avg_views_per_day": null,
+   "engagement": null,
+   "score": null
+  },
+  "birthday": {
+   "videos": 1,
+   "judged": 0,
+   "views": 2,
+   "likes": 2,
    "vpd_sum": 0.0,
    "eng_sum": 0.0,
    "name": "Surprise Birthday Party",
@@ -39,8 +95,8 @@
   "snow": {
    "videos": 1,
    "judged": 0,
-   "views": 1,
-   "likes": 0,
+   "views": 3,
+   "likes": 1,
    "vpd_sum": 0.0,
    "eng_sum": 0.0,
    "name": "First Snow Day",

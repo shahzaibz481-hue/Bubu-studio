@@ -7,6 +7,52 @@
  },
  "batches": [
   {
+   "id": "20261203",
+   "date": "2026-12-03",
+   "topic_keys": {
+    "main": "sharing",
+    "short1": "sharing",
+    "short2": "animals"
+   },
+   "status": "waiting",
+   "thumb": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261203/thumb.jpg",
+   "sheet": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261203/review.png",
+   "topics": {
+    "main": "Sharing is Caring",
+    "short1": "Sharing is Caring",
+    "short2": "Animal Sounds"
+   },
+   "items": [
+    {
+     "key": "main",
+     "title": "मिलकर खेलो | مل کر کھیلو | Hindi Urdu Cartoon | Bubu Toons",
+     "url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261203/main.mp4",
+     "time": "19:00",
+     "kind": "main",
+     "description": "🌈 मिलकर खेलो! डीनो और भोलू की प्यारी कहानी, आसान हिंदी में।\n🌈 مل کر کھیلو! ڈینو اور بھولو کی پیاری کہانی، آسان اردو میں۔\n\n✨ सीख: बाँटना अच्छी बात है!\n✨ سبق: بانٹنا اچھی بات ہے!\n\nSharing is Caring: a cartoon for kids in Hindi & Urdu with Dino and Bholu. Simple words, a good lesson in every story, and learning videos for colors, numbers, ABC, animals and good habits.\n\n🔔 Bubu Toons को सब्सक्राइब करें | سبسکرائب کریں — नई कहानियाँ रोज़ | نئی کہانیاں روز!\n\n#hindicartoon #urducartoon #kidscartoon #moralstories #bubutoons",
+     "tags": "hindi cartoon, urdu cartoon, cartoon in hindi, cartoon in urdu, hindi kahaniya, urdu kahani, moral stories for kids, bachon ki kahani, kids cartoon hindi, sharing, share, kindness, friends, good manners, friendship, kids cartoon, cartoons for kids, cartoon for kids, kids videos, funny cartoons, baby cartoon, toddler cartoon, cartoon without words, Bubu Toons, Dino Bholu"
+    },
+    {
+     "key": "short1",
+     "title": "मिलकर खेलो | مل کر کھیلو #shorts #hindicartoon #urducartoon",
+     "url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261203/short1.mp4",
+     "time": "22:00",
+     "kind": "short",
+     "description": "🌈 मिलकर खेलो! डीनो और भोलू की प्यारी कहानी, आसान हिंदी में।\n🌈 مل کر کھیلو! ڈینو اور بھولو کی پیاری کہانی، آسان اردو میں۔\n\n✨ सीख: बाँटना अच्छी बात है!\n✨ سبق: بانٹنا اچھی بات ہے!\n\n#shorts #hindicartoon #urducartoon #kidscartoon #moralstories #bubutoons",
+     "tags": "shorts, hindi cartoon, urdu cartoon, cartoon in hindi, cartoon in urdu, hindi kahaniya, urdu kahani, moral stories for kids, bachon ki kahani, kids cartoon hindi, sharing, share, kindness, friends, good manners, friendship, kids cartoon, cartoons for kids, cartoon for kids, kids videos, funny cartoons, baby cartoon, toddler cartoon, cartoon without words, Bubu Toons, Dino Bholu"
+    },
+    {
+     "key": "short2",
+     "title": "जानवरों की आवाज़ें | جانوروں کی آوازیں #shorts #hindicartoon #urducartoon",
+     "url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261203/short2.mp4",
+     "time": "03:00",
+     "kind": "short",
+     "description": "🌈 जानवरों की आवाज़ें! चीकू और गोलू के साथ आओ मिलकर सीखें, आसान हिंदी में।\n🌈 جانوروں کی آوازیں! چیکو اور گولو کے ساتھ آؤ مل کر سیکھیں، آسان اردو میں۔\n\n✨ सीख: जानवरों से प्यार करो!\n✨ سبق: جانوروں سے پیار کرو!\n\n#shorts #hindicartoon #urducartoon #kidscartoon #moralstories #bubutoons",
+     "tags": "shorts, hindi cartoon, urdu cartoon, cartoon in hindi, cartoon in urdu, hindi kahaniya, urdu kahani, moral stories for kids, bachon ki kahani, kids cartoon hindi, animal sounds, animal sounds for kids, farm animals, animals for kids, zoo animals, kids learning videos, toddler learning video, educational videos for kids, preschool learning, baby learning, kids cartoon, cartoons for kids, kids videos, learning for toddlers, Bubu Toons, Cheeku Golu"
+    }
+   ]
+  },
+  {
    "id": "20261202t2222",
    "date": "2026-12-02",
    "topic_keys": {
