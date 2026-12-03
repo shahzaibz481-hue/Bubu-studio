@@ -6,12 +6,12 @@ import sys
 
 LEARN = ["phonics", "colors", "numbers", "animals", "shapes", "fruits", "vehicles", "habits"]
 SEASON = {  # story topics that fit each month (Pakistan weather / events)
-    12: ["snow", "birthday", "bedtime", "sharing", "balloons", "music", "bath"],
-    1: ["snow", "bedtime", "bath", "sharing", "music", "balloons", "abc"],
-    2: ["snow", "sharing", "bubbles", "music", "bedtime", "abc", "balloons"],
-    3: ["butterflies", "rain", "balloons", "music", "fruits", "bubbles", "sharing"],
-    4: ["rain", "butterflies", "beach", "cars", "fruits", "bubbles", "birthday"],
-    5: ["beach", "bubbles", "cars", "fruits", "butterflies", "bath", "rain"],
+    12: ["snow", "birthday", "bedtime", "sharing", "balloons", "music", "bath", "moon", "tidy", "brushing", "zoo", "train"],
+    1: ["snow", "bedtime", "bath", "sharing", "music", "balloons", "abc", "moon", "tidy", "brushing", "farm", "train"],
+    2: ["kite", "snow", "sharing", "bubbles", "music", "bedtime", "abc", "zoo", "farm", "garden", "tidy", "train"],
+    3: ["butterflies", "rain", "balloons", "music", "fruits", "bubbles", "sharing", "garden", "kite", "zoo", "farm", "boat"],
+    4: ["rain", "butterflies", "beach", "cars", "fruits", "bubbles", "birthday", "garden", "icecream", "boat", "zoo", "train"],
+    5: ["beach", "bubbles", "cars", "fruits", "butterflies", "bath", "rain", "icecream", "boat", "garden", "kite", "farm"],
 }
 # weekly rhythm (Mon..Sun): learning days carry most views, stories bring variety
 WEEK = ["learn", "story", "learn", "story", "learn", "learn", "story"]

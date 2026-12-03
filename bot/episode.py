@@ -44,7 +44,9 @@ QUIZ_HABIT = {"BRUSH TEETH": ("दाँत किससे साफ़ कर�
 
 STORY_CORNER = {"balloons": "colors", "snow": "numbers", "fruits": "fruits", "bedtime": "numbers", "bath": "habits",
                 "rain": "colors", "beach": "shapes", "birthday": "numbers", "cars": "vehicles", "butterflies": "colors",
-                "abc": "phonics", "numbers": "numbers", "music": "animals", "bubbles": "numbers", "sharing": "fruits"}
+                "abc": "phonics", "numbers": "numbers", "music": "animals", "bubbles": "numbers", "sharing": "fruits",
+                "zoo": "animals", "kite": "colors", "icecream": "fruits", "train": "vehicles", "moon": "numbers", "farm": "animals",
+                "tidy": "habits", "brushing": "habits", "boat": "numbers", "garden": "colors"}
 
 FLOATING = writer.FLOATING + ("kite", "moon")
 CHEERS = [("शाबाश!", "شاباش!"), ("वाह वाह!", "واہ واہ!"), ("बहुत अच्छे!", "بہت اچھے!"), ("कमाल है!", "کمال ہے!"), ("सही जवाब!", "صحیح جواب!")]

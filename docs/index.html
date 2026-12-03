@@ -344,7 +344,7 @@ fetch("batches.json?"+Date.now()).then(r=>r.json()).then(d=>{
   $("mainExtra").innerHTML=(links[main.key]?`<a class="ytl" href="${esc(safe(links[main.key]))}">▶ Watch on YouTube</a>`:"")+fbA(main.key)+tools(main);
   const shorts=b.items.filter(i=>i!==main), half=shorts.length===2?" half":"";
   $("shorts").innerHTML=shorts.map(it=>`<section class="card c-short${half}"><div class="player"><video controls preload="metadata" playsinline src="${esc(safe(it.url))}"></video></div>
-    <div class="vt"><b>${esc(it.title)}</b><span class="kind s">Short</span></div><div class="time">⏰ ${esc(h12(it.time))} PKT</div>
+    <div class="vt"><b>${esc(it.title)}</b><span class="kind s">${it.kind==="weekly"?"Weekly":"Short"}</span></div><div class="time">⏰ ${esc(h12(it.time))} PKT</div>
     ${links[it.key]?`<a class="ytl" href="${esc(safe(links[it.key]))}">▶ Watch on YouTube</a>`:""}${fbA(it.key)}${tools(it)}</section>`).join("");
   if(manual)document.querySelectorAll(".tools button").forEach(bt=>bt.onclick=async()=>{const it=b.items.find(x=>x.key===bt.dataset.k);
     try{await navigator.clipboard.writeText(bt.dataset.c==="t"?it.title:it.description||"");bt.textContent="✓ Copied"}catch(e){}});

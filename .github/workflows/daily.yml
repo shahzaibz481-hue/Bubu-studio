@@ -1,7 +1,7 @@
 name: Daily videos
 on:
   schedule:
-    - cron: "37 8 * * *"   # 13:37 Pakistan time, every day
+    - cron: "37 4 * * *"   # 09:37 Pakistan time (GitHub can start it hours late, so early)
   workflow_dispatch:
     inputs:
       topic:

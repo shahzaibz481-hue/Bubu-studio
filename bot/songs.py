@@ -149,6 +149,69 @@ STORY_SONGS = {
     ],
 }
 
+STORY_SONGS.update({
+    "zoo": [
+        ("चिड़ियाघर चलो, देखो शेर दहाड़े,", "چڑیا گھر چلو، دیکھو شیر دھاڑے،", "Chidiyaghar chalo, dekho sher dahaade,"),
+        ("हाथी की सूँड लंबी, ज़ेबरा धारी वाले!", "ہاتھی کی سونڈ لمبی، زیبرا دھاری والے!", "Haathi ki soond lambi, zebra dhaari waale!"),
+        ("मेंढक कूदे टर्र टर्र, चिड़िया गाए गाना,", "مینڈک کودے ٹر ٹر، چڑیا گائے گانا،", "Mendak koode tarr tarr, chidiya gaaye gaana,"),
+        ("जानवरों से प्यार करो, कभी न सताना!", "جانوروں سے پیار کرو، کبھی نہ ستانا!", "Jaanwaron se pyaar karo, kabhi na sataana!"),
+    ],
+    "kite": [
+        ("पतंग उड़ी ऊपर ऊपर, हवा में लहराए,", "پتنگ اڑی اوپر اوپر، ہوا میں لہرائے،", "Patang udi upar upar, hawa mein lehraaye,"),
+        ("लाल नीली पीली पतंग, बादल को छू आए!", "لال نیلی پیلی پتنگ، بادل کو چھو آئے!", "Laal neeli peeli patang, baadal ko chhoo aaye!"),
+        ("धागा पकड़ो कस के, खींचो धीरे धीरे,", "دھاگا پکڑو کس کے، کھینچو دھیرے دھیرے،", "Dhaaga pakdo kas ke, kheencho dheere dheere,"),
+        ("खुली जगह में खेलो, सड़क से दूर रहो रे!", "کھلی جگہ میں کھیلو، سڑک سے دور رہو رے!", "Khuli jagah mein khelo, sadak se door raho re!"),
+    ],
+    "icecream": [
+        ("आइसक्रीम ठंडी ठंडी, मीठी मीठी प्यारी,", "آئس کریم ٹھنڈی ٹھنڈی، میٹھی میٹھی پیاری،", "Ice cream thandi thandi, meethi meethi pyaari,"),
+        ("एक चम्मच मेरा, एक चम्मच तुम्हारी!", "ایک چمچ میرا، ایک چمچ تمہاری!", "Ek chammach mera, ek chammach tumhaari!"),
+        ("मिल बाँट कर खाओ, ख़ुशी हो दुगनी,", "مل بانٹ کر کھاؤ، خوشی ہو دگنی،", "Mil baant kar khao, khushi ho dugni,"),
+        ("आइसक्रीम पार्टी, सबकी है अपनी!", "آئس کریم پارٹی، سب کی ہے اپنی!", "Ice cream party, sab ki hai apni!"),
+    ],
+    "train": [
+        ("छुक छुक छुक, रेलगाड़ी आई,", "چھک چھک چھک، ریل گاڑی آئی،", "Chhuk chhuk chhuk, railgaadi aayi,"),
+        ("सीटी बजाई पूँ पूँ, सब चढ़ो भाई!", "سیٹی بجائی پوں پوں، سب چڑھو بھائی!", "Seeti bajaayi poon poon, sab chadho bhai!"),
+        ("लाइन में आओ बच्चो, बारी बारी चलो,", "لائن میں آؤ بچو، باری باری چلو،", "Line mein aao bachcho, baari baari chalo,"),
+        ("खिड़की से देखो बाहर, हाथ अंदर रखो!", "کھڑکی سے دیکھو باہر، ہاتھ اندر رکھو!", "Khidki se dekho baahar, haath andar rakho!"),
+    ],
+    "moon": [
+        ("चंदा मामा गोल गोल, चमके आसमान में,", "چندا ماموں گول گول، چمکے آسمان میں،", "Chanda mama gol gol, chamke aasmaan mein,"),
+        ("तारे टिम टिम करते, सोने के समय में!", "تارے ٹم ٹم کرتے، سونے کے وقت میں!", "Taare tim tim karte, sone ke samay mein!"),
+        ("बादल ओढ़ के सोया, चंदा भी अब थक के,", "بادل اوڑھ کے سویا، چندا بھی اب تھک کے،", "Baadal odh ke soya, chanda bhi ab thak ke,"),
+        ("तुम भी सो जाओ बच्चो, सपने देखो हँस के!", "تم بھی سو جاؤ بچو، سپنے دیکھو ہنس کے!", "Tum bhi so jao bachcho, sapne dekho hans ke!"),
+    ],
+    "farm": [
+        ("खेत में चलो भाई, गाय बोले मूँ,", "کھیت میں چلو بھائی، گائے بولے موں،", "Khet mein chalo bhai, gaaye bole moo,"),
+        ("बतख बोले क्वैक क्वैक, चूज़ा बोले चूँ!", "بطخ بولے کویک کویک، چوزہ بولے چوں!", "Batakh bole quack quack, chooza bole choon!"),
+        ("कुत्ता भागे भौं भौं, बिल्ली करे म्याऊँ,", "کتا بھاگے بھوں بھوں، بلی کرے میاؤں،", "Kutta bhaage bhau bhau, billi kare meow,"),
+        ("जानवर सब दोस्त हैं, आओ मिल के गाऊँ!", "جانور سب دوست ہیں، آؤ مل کے گاؤں!", "Jaanwar sab dost hain, aao mil ke gaaoon!"),
+    ],
+    "tidy": [
+        ("खिलौने बिखरे इधर उधर, चलो उठाएँ सारे,", "کھلونے بکھرے ادھر ادھر، چلو اٹھائیں سارے،", "Khilaune bikhre idhar udhar, chalo uthaayen saare,"),
+        ("गेंद डिब्बे में, ब्लॉक डिब्बे में, प्यारे!", "گیند ڈبے میں، بلاک ڈبے میں، پیارے!", "Gend dibbe mein, block dibbe mein, pyaare!"),
+        ("एक दो तीन, कमरा हुआ साफ़,", "ایک دو تین، کمرہ ہوا صاف،", "Ek do teen, kamra hua saaf,"),
+        ("खेल के बाद समेटो, अम्मी कहें वाह!", "کھیل کے بعد سمیٹو، امی کہیں واہ!", "Khel ke baad sameto, ammi kahen waah!"),
+    ],
+    "brushing": [
+        ("ब्रश उठाओ, पेस्ट लगाओ, ऊपर नीचे घुमाओ,", "برش اٹھاؤ، پیسٹ لگاؤ، اوپر نیچے گھماؤ،", "Brush uthao, paste lagao, upar neeche ghumao,"),
+        ("आगे पीछे चमक चमक, दाँत चमकाओ!", "آگے پیچھے چمک چمک، دانت چمکاؤ!", "Aage peechhe chamak chamak, daant chamkao!"),
+        ("कुल्ला करो छप छप, मुस्कान हो प्यारी,", "کلی کرو چھپ چھپ، مسکان ہو پیاری،", "Kulla karo chhap chhap, muskaan ho pyaari,"),
+        ("सुबह और रात ब्रश, ये आदत हमारी!", "صبح اور رات برش، یہ عادت ہماری!", "Subah aur raat brush, ye aadat hamaari!"),
+    ],
+    "boat": [
+        ("छोटी सी नाव चली, पानी पे धीरे धीरे,", "چھوٹی سی کشتی چلی، پانی پہ دھیرے دھیرے،", "Chhoti si naav / kashti chali, paani pe dheere dheere,"),
+        ("मछली बोले हेलो, बतख तैरे तीरे!", "مچھلی بولے ہیلو، بطخ تیرے تیرے!", "Machhli bole hello, batakh taire teere!"),
+        ("चप्पू चलाओ चप चप, लहरें गाएँ गाना,", "چپو چلاؤ چپ چپ، لہریں گائیں گانا،", "Chappu chalao chap chap, lehren gaayen gaana,"),
+        ("पानी के पास बच्चो, बड़ों के साथ जाना!", "پانی کے پاس بچو، بڑوں کے ساتھ جانا!", "Paani ke paas bachcho, badon ke saath jaana!"),
+    ],
+    "garden": [
+        ("बगीचे में आओ, फूल खिले रंग रंग,", "باغ میں آؤ، پھول کھلے رنگ رنگ،", "Bageeche / baagh mein aao, phool khile rang rang,"),
+        ("चिड़िया गाए चीं चीं, तितली उड़े संग!", "چڑیا گائے چیں چیں، تتلی اڑے سنگ!", "Chidiya gaaye cheen cheen, titli ude sang!"),
+        ("पौधों को पानी दो, गाजर उगे लाल,", "پودوں کو پانی دو، گاجر اگے لال،", "Paudhon ko paani do, gaajar uge laal,"),
+        ("फूल मत तोड़ो बच्चो, रखो इनका ख़याल!", "پھول مت توڑو بچو، رکھو ان کا خیال!", "Phool mat todo bachcho, rakho inka khayaal!"),
+    ],
+})
+
 CHORUS_ROMAN = ["Aao bachcho, aao aao!", "{topic}, {topic}, seekhen hum!", "{a}, {b}, taali bajao!", "Haath upar, jhoomo gaao!"]
 
 

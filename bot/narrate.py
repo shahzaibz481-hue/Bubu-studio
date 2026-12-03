@@ -27,6 +27,10 @@ HERO = {  # what the hook scene shows
     "abc": ("A का ब्लॉक", "A کا بلاک"), "numbers": ("पीला तारा", "پیلا تارا"),
     "music": ("संगीत के सुर", "موسیقی کے سُر"), "bubbles": ("बुलबुला", "بلبلہ"),
     "sharing": ("लाल गेंद", "لال گیند"),
+    "zoo": ("शेर", "شیر"), "kite": ("लाल पतंग", "لال پتنگ"), "icecream": ("आइसक्रीम", "آئس کریم"),
+    "train": ("लाल रेलगाड़ी", "لال ریل گاڑی"), "moon": ("चंदा मामा", "چندا ماموں"), "farm": ("गाय", "گائے"),
+    "tidy": ("खिलौनों का डिब्बा", "کھلونوں کا ڈبہ"), "brushing": ("टूथब्रश", "ٹوتھ برش"), "boat": ("छोटी नाव", "چھوٹی کشتی"),
+    "garden": ("गुलाबी फूल", "گلابی پھول"),
 }
 
 MORAL = {  # the lesson of each story, said in the last scene and put in the description
@@ -45,6 +49,16 @@ MORAL = {  # the lesson of each story, said in the last scene and put in the des
     "music": ("शर्माओ मत, सबके साथ खेलो!", "شرماؤ مت، سب کے ساتھ کھیلو!"),
     "bubbles": ("छोटी छोटी चीज़ों में भी ख़ुशी है!", "چھوٹی چھوٹی چیزوں میں بھی خوشی ہے!"),
     "sharing": ("बाँटना अच्छी बात है!", "بانٹنا اچھی بات ہے!"),
+    "zoo": ("जानवरों से प्यार करो, उन्हें तंग मत करो!", "جانوروں سے پیار کرو، انہیں تنگ مت کرو!"),
+    "kite": ("खुली जगह में खेलो, सड़क से दूर रहो!", "کھلی جگہ میں کھیلو، سڑک سے دور رہو!"),
+    "icecream": ("मिल बाँट कर खाओ, सबको ख़ुशी मिलेगी!", "مل بانٹ کر کھاؤ، سب کو خوشی ملے گی!"),
+    "train": ("लाइन में रहो, बारी का इंतज़ार करो!", "لائن میں رہو، باری کا انتظار کرو!"),
+    "moon": ("रात को जल्दी सो जाओ, सुबह जल्दी उठो!", "رات کو جلدی سو جاؤ، صبح جلدی اٹھو!"),
+    "farm": ("जानवर हमारे दोस्त हैं, उनका ख़याल रखो!", "جانور ہمارے دوست ہیں، ان کا خیال رکھو!"),
+    "tidy": ("खेलने के बाद खिलौने वापस रखो!", "کھیلنے کے بعد کھلونے واپس رکھو!"),
+    "brushing": ("सुबह और रात दाँत साफ़ करो!", "صبح اور رات دانت صاف کرو!"),
+    "boat": ("पानी के पास हमेशा बड़ों के साथ रहो!", "پانی کے پاس ہمیشہ بڑوں کے ساتھ رہو!"),
+    "garden": ("पौधों को पानी दो, फूल मत तोड़ो!", "پودوں کو پانی دو، پھول مت توڑو!"),
 }
 
 COUNT = [("एक", "ایک"), ("दो", "دو"), ("तीन", "تین"), ("चार", "چار"), ("पाँच", "پانچ"),
@@ -298,15 +312,31 @@ def lesson(topic):
     return MORAL.get(topic) or LEARN_LESSON.get(topic) or ("", "")
 
 
+SEARCH = {  # what parents type into YouTube, in English / Roman Urdu, first in the title
+    "phonics": "ABC Song for Kids | A for Apple", "colors": "Learn Colors for Kids | Colors Song",
+    "numbers": "Counting 1 to 10 for Kids | Numbers Song", "shapes": "Learn Shapes for Kids | Shapes Song",
+    "animals": "Animal Sounds for Kids | Animals Song", "vehicles": "Vehicles for Kids | Car Bus Train Song",
+    "fruits": "Fruits and Vegetables for Kids", "habits": "Good Habits for Kids | Good Manners",
+    "bedtime": "Bedtime Song for Kids | Lullaby", "bath": "Bath Song for Kids", "abc": "ABC Blocks | Alphabet for Kids",
+    "brushing": "Brush Your Teeth Song for Kids", "tidy": "Clean Up Song for Kids", "train": "Choo Choo Train Song for Kids",
+    "moon": "Chanda Mama | Moon Song for Kids", "birthday": "Happy Birthday Party for Kids", "rain": "Rain Song for Kids",
+}
+
+
 def title(topic, brand, kind, minutes=None):
     hi, ur, en = names(topic)
+    lead = SEARCH.get(topic) or f"{en} | Kids Cartoon"
     if kind == "main":
-        more = f" + और भी | {minutes} Min" if minutes else ""
-        t = f"{hi} | {ur}{more} | Hindi Urdu Cartoon | {brand}"
-        if len(t) > 100:
-            t = f"{hi} | {ur}{more} | {brand}"
+        more = f" | {minutes} Min" if minutes else ""
+        for t in (f"{lead} | {hi} | {ur}{more} | Urdu Hindi Cartoon | {brand}", f"{lead} | {ur} | {hi}{more} | {brand}",
+                  f"{lead.split(' | ')[0]} | {ur} | {hi}{more} | {brand}"):
+            if len(t) <= 100:
+                return t
         return t[:100]
-    return f"{hi} | {ur} #shorts #hindicartoon #urducartoon"[:100]
+    for t in (f"{lead.split(' | ')[0]} | {ur} | {hi} #shorts #urducartoon", f"{lead.split(' | ')[0]} | {ur} #shorts #urducartoon"):
+        if len(t) <= 100:
+            return t
+    return t[:100]
 
 
 def description(topic, brand, kind, chapters_text=""):

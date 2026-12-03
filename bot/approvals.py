@@ -22,7 +22,7 @@ def next_slot(hhmm, after):
 def schedule(times, keys):
     t = dt.datetime.now(PKT)
     out = {}
-    for k in ["main", "short1", "short2", "short3"]:
+    for k in ["main", "short1", "short2", "short3", "weekly"]:
         if k in keys:
             t = next_slot(times.get(k, "19:00"), t)
             out[k] = t

@@ -35,139 +35,139 @@
    "main": "animals",
    "kind": "learning",
    "learn_short": "phonics",
-   "story_short": "snow"
+   "story_short": "moon"
   },
   "2026-12-10": {
-   "main": "birthday",
+   "main": "tidy",
    "kind": "story",
    "learn_short": "colors",
-   "story_short": "bedtime"
+   "story_short": "brushing"
   },
   "2026-12-11": {
    "main": "phonics",
    "kind": "learning",
    "learn_short": "numbers",
-   "story_short": "sharing"
+   "story_short": "zoo"
   },
   "2026-12-12": {
    "main": "colors",
    "kind": "learning",
    "learn_short": "animals",
-   "story_short": "balloons"
+   "story_short": "train"
   },
   "2026-12-13": {
-   "main": "music",
+   "main": "snow",
    "kind": "story",
    "learn_short": "shapes",
-   "story_short": "bath"
+   "story_short": "birthday"
   },
   "2026-12-14": {
    "main": "numbers",
    "kind": "learning",
    "learn_short": "fruits",
-   "story_short": "snow"
+   "story_short": "bedtime"
   },
   "2026-12-15": {
-   "main": "birthday",
+   "main": "sharing",
    "kind": "story",
    "learn_short": "vehicles",
-   "story_short": "bedtime"
+   "story_short": "balloons"
   },
   "2026-12-16": {
    "main": "shapes",
    "kind": "learning",
    "learn_short": "habits",
-   "story_short": "sharing"
+   "story_short": "music"
   },
   "2026-12-17": {
-   "main": "balloons",
+   "main": "bath",
    "kind": "story",
    "learn_short": "phonics",
-   "story_short": "music"
+   "story_short": "moon"
   },
   "2026-12-18": {
    "main": "fruits",
    "kind": "learning",
    "learn_short": "colors",
-   "story_short": "bath"
+   "story_short": "tidy"
   },
   "2026-12-19": {
    "main": "vehicles",
    "kind": "learning",
    "learn_short": "numbers",
-   "story_short": "snow"
+   "story_short": "brushing"
   },
   "2026-12-20": {
-   "main": "birthday",
+   "main": "zoo",
    "kind": "story",
    "learn_short": "animals",
-   "story_short": "bedtime"
+   "story_short": "train"
   },
   "2026-12-21": {
    "main": "habits",
    "kind": "learning",
    "learn_short": "shapes",
-   "story_short": "sharing"
+   "story_short": "snow"
   },
   "2026-12-22": {
-   "main": "balloons",
+   "main": "birthday",
    "kind": "story",
    "learn_short": "fruits",
-   "story_short": "music"
+   "story_short": "bedtime"
   },
   "2026-12-23": {
    "main": "phonics",
    "kind": "learning",
    "learn_short": "vehicles",
-   "story_short": "bath"
+   "story_short": "sharing"
   },
   "2026-12-24": {
-   "main": "snow",
+   "main": "balloons",
    "kind": "story",
    "learn_short": "habits",
-   "story_short": "birthday"
+   "story_short": "music"
   },
   "2026-12-25": {
    "main": "colors",
    "kind": "learning",
    "learn_short": "phonics",
-   "story_short": "bedtime"
+   "story_short": "bath"
   },
   "2026-12-26": {
    "main": "numbers",
    "kind": "learning",
    "learn_short": "colors",
-   "story_short": "sharing"
+   "story_short": "moon"
   },
   "2026-12-27": {
-   "main": "balloons",
+   "main": "tidy",
    "kind": "story",
    "learn_short": "numbers",
-   "story_short": "music"
+   "story_short": "brushing"
   },
   "2026-12-28": {
    "main": "animals",
    "kind": "learning",
    "learn_short": "shapes",
-   "story_short": "bath"
+   "story_short": "zoo"
   },
   "2026-12-29": {
-   "main": "snow",
+   "main": "train",
    "kind": "story",
    "learn_short": "shapes",
-   "story_short": "birthday"
+   "story_short": "snow"
   },
   "2026-12-30": {
    "main": "phonics",
    "kind": "learning",
    "learn_short": "fruits",
-   "story_short": "bedtime"
+   "story_short": "birthday"
   },
   "2026-12-31": {
-   "main": "sharing",
+   "main": "bedtime",
    "kind": "story",
    "learn_short": "vehicles",
-   "story_short": "balloons"
+   "story_short": "sharing"
   },
   "2027-01-01": {
    "main": "colors",
@@ -179,25 +179,25 @@
    "main": "numbers",
    "kind": "learning",
    "learn_short": "phonics",
-   "story_short": "bath"
+   "story_short": "farm"
   },
   "2027-01-03": {
-   "main": "music",
+   "main": "bath",
    "kind": "story",
    "learn_short": "colors",
-   "story_short": "snow"
+   "story_short": "music"
   },
   "2027-01-04": {
    "main": "shapes",
    "kind": "learning",
    "learn_short": "numbers",
-   "story_short": "bedtime"
+   "story_short": "balloons"
   },
   "2027-01-05": {
-   "main": "sharing",
+   "main": "moon",
    "kind": "story",
    "learn_short": "animals",
-   "story_short": "balloons"
+   "story_short": "tidy"
   },
   "2027-01-06": {
    "main": "fruits",
@@ -206,28 +206,28 @@
    "story_short": "abc"
   },
   "2027-01-07": {
-   "main": "bath",
+   "main": "farm",
    "kind": "story",
    "learn_short": "fruits",
-   "story_short": "music"
+   "story_short": "brushing"
   },
   "2027-01-08": {
    "main": "vehicles",
    "kind": "learning",
    "learn_short": "habits",
-   "story_short": "snow"
+   "story_short": "train"
   },
   "2027-01-09": {
    "main": "habits",
    "kind": "learning",
    "learn_short": "phonics",
-   "story_short": "bedtime"
+   "story_short": "snow"
   },
   "2027-01-10": {
-   "main": "sharing",
+   "main": "bedtime",
    "kind": "story",
    "learn_short": "phonics",
-   "story_short": "balloons"
+   "story_short": "bath"
   },
   "2027-01-11": {
    "main": "phonics",
@@ -236,28 +236,28 @@
    "story_short": "abc"
   },
   "2027-01-12": {
-   "main": "bath",
+   "main": "farm",
    "kind": "story",
    "learn_short": "numbers",
-   "story_short": "music"
+   "story_short": "sharing"
   },
   "2027-01-13": {
    "main": "colors",
    "kind": "learning",
    "learn_short": "animals",
-   "story_short": "snow"
+   "story_short": "music"
   },
   "2027-01-14": {
-   "main": "bedtime",
+   "main": "balloons",
    "kind": "story",
    "learn_short": "shapes",
-   "story_short": "sharing"
+   "story_short": "moon"
   },
   "2027-01-15": {
    "main": "numbers",
    "kind": "learning",
    "learn_short": "fruits",
-   "story_short": "balloons"
+   "story_short": "tidy"
   },
   "2027-01-16": {
    "main": "animals",
@@ -266,262 +266,262 @@
    "story_short": "abc"
   },
   "2027-01-17": {
-   "main": "bath",
+   "main": "farm",
    "kind": "story",
    "learn_short": "habits",
-   "story_short": "music"
+   "story_short": "brushing"
   },
   "2027-01-18": {
    "main": "phonics",
    "kind": "learning",
    "learn_short": "colors",
-   "story_short": "snow"
+   "story_short": "train"
   },
   "2027-01-19": {
-   "main": "bedtime",
+   "main": "snow",
    "kind": "story",
    "learn_short": "colors",
-   "story_short": "sharing"
+   "story_short": "bedtime"
   },
   "2027-01-20": {
    "main": "colors",
    "kind": "learning",
    "learn_short": "numbers",
-   "story_short": "balloons"
+   "story_short": "bath"
   },
   "2027-01-21": {
    "main": "abc",
    "kind": "story",
    "learn_short": "animals",
-   "story_short": "bath"
+   "story_short": "farm"
   },
   "2027-01-22": {
    "main": "numbers",
    "kind": "learning",
    "learn_short": "shapes",
-   "story_short": "music"
+   "story_short": "sharing"
   },
   "2027-01-23": {
    "main": "shapes",
    "kind": "learning",
    "learn_short": "fruits",
-   "story_short": "snow"
+   "story_short": "music"
   },
   "2027-01-24": {
-   "main": "bedtime",
+   "main": "balloons",
    "kind": "story",
    "learn_short": "vehicles",
-   "story_short": "sharing"
+   "story_short": "moon"
   },
   "2027-01-25": {
    "main": "fruits",
    "kind": "learning",
    "learn_short": "habits",
-   "story_short": "balloons"
+   "story_short": "tidy"
   },
   "2027-01-26": {
    "main": "abc",
    "kind": "story",
    "learn_short": "phonics",
-   "story_short": "bath"
+   "story_short": "brushing"
   },
   "2027-01-27": {
    "main": "vehicles",
    "kind": "learning",
    "learn_short": "colors",
-   "story_short": "music"
+   "story_short": "farm"
   },
   "2027-01-28": {
-   "main": "snow",
+   "main": "train",
    "kind": "story",
    "learn_short": "numbers",
-   "story_short": "bedtime"
+   "story_short": "snow"
   },
   "2027-01-29": {
    "main": "habits",
    "kind": "learning",
    "learn_short": "animals",
-   "story_short": "sharing"
+   "story_short": "bedtime"
   },
   "2027-01-30": {
    "main": "phonics",
    "kind": "learning",
    "learn_short": "shapes",
-   "story_short": "balloons"
+   "story_short": "bath"
   },
   "2027-01-31": {
-   "main": "abc",
+   "main": "sharing",
    "kind": "story",
    "learn_short": "fruits",
-   "story_short": "bath"
+   "story_short": "music"
   },
   "2027-02-01": {
    "main": "colors",
    "kind": "learning",
    "learn_short": "vehicles",
-   "story_short": "bubbles"
+   "story_short": "kite"
   },
   "2027-02-02": {
-   "main": "music",
+   "main": "bubbles",
    "kind": "story",
    "learn_short": "habits",
-   "story_short": "snow"
+   "story_short": "garden"
   },
   "2027-02-03": {
    "main": "numbers",
    "kind": "learning",
    "learn_short": "phonics",
-   "story_short": "sharing"
+   "story_short": "zoo"
   },
   "2027-02-04": {
-   "main": "bedtime",
+   "main": "abc",
    "kind": "story",
    "learn_short": "colors",
-   "story_short": "abc"
+   "story_short": "farm"
   },
   "2027-02-05": {
    "main": "animals",
    "kind": "learning",
    "learn_short": "numbers",
-   "story_short": "balloons"
+   "story_short": "tidy"
   },
   "2027-02-06": {
    "main": "phonics",
    "kind": "learning",
    "learn_short": "animals",
-   "story_short": "bubbles"
+   "story_short": "kite"
   },
   "2027-02-07": {
-   "main": "music",
+   "main": "bubbles",
    "kind": "story",
    "learn_short": "shapes",
-   "story_short": "snow"
+   "story_short": "garden"
   },
   "2027-02-08": {
    "main": "colors",
    "kind": "learning",
    "learn_short": "fruits",
-   "story_short": "sharing"
+   "story_short": "zoo"
   },
   "2027-02-09": {
-   "main": "bedtime",
+   "main": "train",
    "kind": "story",
    "learn_short": "vehicles",
-   "story_short": "abc"
+   "story_short": "snow"
   },
   "2027-02-10": {
    "main": "numbers",
    "kind": "learning",
    "learn_short": "habits",
-   "story_short": "balloons"
+   "story_short": "sharing"
   },
   "2027-02-11": {
-   "main": "bubbles",
+   "main": "kite",
    "kind": "story",
    "learn_short": "phonics",
-   "story_short": "music"
+   "story_short": "bubbles"
   },
   "2027-02-12": {
    "main": "shapes",
    "kind": "learning",
    "learn_short": "colors",
-   "story_short": "snow"
+   "story_short": "garden"
   },
   "2027-02-13": {
    "main": "fruits",
    "kind": "learning",
    "learn_short": "numbers",
-   "story_short": "sharing"
+   "story_short": "zoo"
   },
   "2027-02-14": {
-   "main": "bedtime",
+   "main": "music",
    "kind": "story",
    "learn_short": "animals",
-   "story_short": "abc"
+   "story_short": "bedtime"
   },
   "2027-02-15": {
    "main": "vehicles",
    "kind": "learning",
    "learn_short": "shapes",
-   "story_short": "balloons"
+   "story_short": "abc"
   },
   "2027-02-16": {
-   "main": "bubbles",
+   "main": "kite",
    "kind": "story",
    "learn_short": "fruits",
-   "story_short": "music"
+   "story_short": "bubbles"
   },
   "2027-02-17": {
    "main": "habits",
    "kind": "learning",
    "learn_short": "vehicles",
-   "story_short": "snow"
+   "story_short": "garden"
   },
   "2027-02-18": {
-   "main": "sharing",
+   "main": "zoo",
    "kind": "story",
    "learn_short": "habits",
-   "story_short": "bedtime"
+   "story_short": "farm"
   },
   "2027-02-19": {
    "main": "phonics",
    "kind": "learning",
    "learn_short": "colors",
-   "story_short": "abc"
+   "story_short": "tidy"
   },
   "2027-02-20": {
    "main": "colors",
    "kind": "learning",
    "learn_short": "numbers",
-   "story_short": "balloons"
+   "story_short": "train"
   },
   "2027-02-21": {
-   "main": "bubbles",
+   "main": "kite",
    "kind": "story",
    "learn_short": "numbers",
-   "story_short": "music"
+   "story_short": "bubbles"
   },
   "2027-02-22": {
    "main": "numbers",
    "kind": "learning",
    "learn_short": "animals",
-   "story_short": "snow"
+   "story_short": "garden"
   },
   "2027-02-23": {
-   "main": "sharing",
+   "main": "zoo",
    "kind": "story",
    "learn_short": "shapes",
-   "story_short": "bedtime"
+   "story_short": "snow"
   },
   "2027-02-24": {
    "main": "animals",
    "kind": "learning",
    "learn_short": "fruits",
-   "story_short": "abc"
+   "story_short": "sharing"
   },
   "2027-02-25": {
-   "main": "balloons",
+   "main": "music",
    "kind": "story",
    "learn_short": "vehicles",
-   "story_short": "bubbles"
+   "story_short": "kite"
   },
   "2027-02-26": {
    "main": "phonics",
    "kind": "learning",
    "learn_short": "habits",
-   "story_short": "music"
+   "story_short": "bubbles"
   },
   "2027-02-27": {
    "main": "colors",
    "kind": "learning",
    "learn_short": "phonics",
-   "story_short": "snow"
+   "story_short": "garden"
   },
   "2027-02-28": {
-   "main": "sharing",
+   "main": "bedtime",
    "kind": "story",
    "learn_short": "colors",
-   "story_short": "bedtime"
+   "story_short": "abc"
   },
   "2027-03-01": {
    "main": "numbers",
@@ -539,19 +539,19 @@
    "main": "shapes",
    "kind": "learning",
    "learn_short": "fruits",
-   "story_short": "bubbles"
+   "story_short": "boat"
   },
   "2027-03-04": {
    "main": "balloons",
    "kind": "story",
    "learn_short": "fruits",
-   "story_short": "music"
+   "story_short": "bubbles"
   },
   "2027-03-05": {
    "main": "fruits",
    "kind": "learning",
    "learn_short": "vehicles",
-   "story_short": "sharing"
+   "story_short": "garden"
   },
   "2027-03-06": {
    "main": "vehicles",
@@ -569,19 +569,19 @@
    "main": "habits",
    "kind": "learning",
    "learn_short": "colors",
-   "story_short": "bubbles"
+   "story_short": "boat"
   },
   "2027-03-09": {
-   "main": "balloons",
+   "main": "kite",
    "kind": "story",
    "learn_short": "numbers",
-   "story_short": "music"
+   "story_short": "balloons"
   },
   "2027-03-10": {
    "main": "phonics",
    "kind": "learning",
    "learn_short": "animals",
-   "story_short": "sharing"
+   "story_short": "bubbles"
   },
   "2027-03-11": {
    "main": "butterflies",
@@ -599,19 +599,19 @@
    "main": "numbers",
    "kind": "learning",
    "learn_short": "vehicles",
-   "story_short": "bubbles"
+   "story_short": "boat"
   },
   "2027-03-14": {
-   "main": "balloons",
+   "main": "garden",
    "kind": "story",
    "learn_short": "habits",
-   "story_short": "music"
+   "story_short": "kite"
   },
   "2027-03-15": {
    "main": "animals",
    "kind": "learning",
    "learn_short": "phonics",
-   "story_short": "sharing"
+   "story_short": "balloons"
   },
   "2027-03-16": {
    "main": "butterflies",
@@ -626,22 +626,22 @@
    "story_short": "fruits"
   },
   "2027-03-18": {
-   "main": "bubbles",
+   "main": "boat",
    "kind": "story",
    "learn_short": "animals",
-   "story_short": "balloons"
+   "story_short": "bubbles"
   },
   "2027-03-19": {
    "main": "colors",
    "kind": "learning",
    "learn_short": "shapes",
-   "story_short": "music"
+   "story_short": "garden"
   },
   "2027-03-20": {
    "main": "numbers",
    "kind": "learning",
    "learn_short": "fruits",
-   "story_short": "sharing"
+   "story_short": "kite"
   },
   "2027-03-21": {
    "main": "butterflies",
@@ -656,19 +656,19 @@
    "story_short": "fruits"
   },
   "2027-03-23": {
-   "main": "bubbles",
+   "main": "boat",
    "kind": "story",
    "learn_short": "phonics",
-   "story_short": "balloons"
+   "story_short": "zoo"
   },
   "2027-03-24": {
    "main": "fruits",
    "kind": "learning",
    "learn_short": "colors",
-   "story_short": "music"
+   "story_short": "farm"
   },
   "2027-03-25": {
-   "main": "sharing",
+   "main": "balloons",
    "kind": "story",
    "learn_short": "numbers",
    "story_short": "butterflies"
@@ -686,16 +686,16 @@
    "story_short": "fruits"
   },
   "2027-03-28": {
-   "main": "bubbles",
+   "main": "boat",
    "kind": "story",
    "learn_short": "fruits",
-   "story_short": "balloons"
+   "story_short": "music"
   },
   "2027-03-29": {
    "main": "phonics",
    "kind": "learning",
    "learn_short": "vehicles",
-   "story_short": "music"
+   "story_short": "bubbles"
   },
   "2027-03-30": {
    "main": "sharing",
@@ -719,7 +719,7 @@
    "main": "numbers",
    "kind": "learning",
    "learn_short": "animals",
-   "story_short": "fruits"
+   "story_short": "icecream"
   },
   "2027-04-03": {
    "main": "animals",
@@ -728,10 +728,10 @@
    "story_short": "birthday"
   },
   "2027-04-04": {
-   "main": "bubbles",
+   "main": "fruits",
    "kind": "story",
    "learn_short": "shapes",
-   "story_short": "butterflies"
+   "story_short": "boat"
   },
   "2027-04-05": {
    "main": "phonics",
@@ -749,25 +749,25 @@
    "main": "colors",
    "kind": "learning",
    "learn_short": "habits",
-   "story_short": "fruits"
+   "story_short": "icecream"
   },
   "2027-04-08": {
    "main": "birthday",
    "kind": "story",
    "learn_short": "phonics",
-   "story_short": "bubbles"
+   "story_short": "butterflies"
   },
   "2027-04-09": {
    "main": "numbers",
    "kind": "learning",
    "learn_short": "colors",
-   "story_short": "butterflies"
+   "story_short": "fruits"
   },
   "2027-04-10": {
    "main": "shapes",
    "kind": "learning",
    "learn_short": "numbers",
-   "story_short": "rain"
+   "story_short": "boat"
   },
   "2027-04-11": {
    "main": "beach",
@@ -779,13 +779,13 @@
    "main": "fruits",
    "kind": "learning",
    "learn_short": "shapes",
-   "story_short": "fruits"
+   "story_short": "icecream"
   },
   "2027-04-13": {
    "main": "birthday",
    "kind": "story",
    "learn_short": "fruits",
-   "story_short": "bubbles"
+   "story_short": "rain"
   },
   "2027-04-14": {
    "main": "vehicles",
@@ -794,7 +794,7 @@
    "story_short": "butterflies"
   },
   "2027-04-15": {
-   "main": "rain",
+   "main": "fruits",
    "kind": "story",
    "learn_short": "habits",
    "story_short": "beach"
@@ -809,19 +809,19 @@
    "main": "phonics",
    "kind": "learning",
    "learn_short": "colors",
-   "story_short": "fruits"
+   "story_short": "icecream"
   },
   "2027-04-18": {
    "main": "birthday",
    "kind": "story",
    "learn_short": "numbers",
-   "story_short": "bubbles"
+   "story_short": "boat"
   },
   "2027-04-19": {
    "main": "colors",
    "kind": "learning",
    "learn_short": "animals",
-   "story_short": "butterflies"
+   "story_short": "train"
   },
   "2027-04-20": {
    "main": "rain",
@@ -836,7 +836,7 @@
    "story_short": "cars"
   },
   "2027-04-22": {
-   "main": "fruits",
+   "main": "icecream",
    "kind": "story",
    "learn_short": "vehicles",
    "story_short": "birthday"
@@ -845,16 +845,16 @@
    "main": "animals",
    "kind": "learning",
    "learn_short": "habits",
-   "story_short": "bubbles"
+   "story_short": "butterflies"
   },
   "2027-04-24": {
    "main": "phonics",
    "kind": "learning",
    "learn_short": "colors",
-   "story_short": "butterflies"
+   "story_short": "fruits"
   },
   "2027-04-25": {
-   "main": "rain",
+   "main": "garden",
    "kind": "story",
    "learn_short": "colors",
    "story_short": "beach"
@@ -866,7 +866,7 @@
    "story_short": "cars"
   },
   "2027-04-27": {
-   "main": "fruits",
+   "main": "icecream",
    "kind": "story",
    "learn_short": "animals",
    "story_short": "birthday"
@@ -875,13 +875,13 @@
    "main": "numbers",
    "kind": "learning",
    "learn_short": "shapes",
-   "story_short": "bubbles"
+   "story_short": "boat"
   },
   "2027-04-29": {
-   "main": "butterflies",
+   "main": "zoo",
    "kind": "story",
    "learn_short": "fruits",
-   "story_short": "rain"
+   "story_short": "train"
   },
   "2027-04-30": {
    "main": "shapes",
@@ -896,7 +896,7 @@
    "story_short": "cars"
   },
   "2027-05-02": {
-   "main": "fruits",
+   "main": "icecream",
    "kind": "story",
    "learn_short": "phonics",
    "story_short": "bath"
@@ -905,7 +905,7 @@
    "main": "vehicles",
    "kind": "learning",
    "learn_short": "colors",
-   "story_short": "bubbles"
+   "story_short": "kite"
   }
  },
  "names": {
@@ -924,6 +924,16 @@
   "music": "Dance Party",
   "bubbles": "Bubble Pop",
   "sharing": "Sharing is Caring",
+  "zoo": "Zoo Trip",
+  "kite": "Kite Flying Day",
+  "icecream": "Ice Cream Party",
+  "train": "Choo Choo Train",
+  "moon": "Hello Moon",
+  "farm": "Farm Friends",
+  "tidy": "Tidy Up Time",
+  "brushing": "Brush Brush Teeth",
+  "boat": "Little Boat Ride",
+  "garden": "Garden Day",
   "L:colors": "Learn Colors",
   "L:numbers": "Counting 1 to 10",
   "L:shapes": "Learn Shapes",
@@ -1074,6 +1084,66 @@
     "Baant ke khelo bachcho, pakdo dost ka haath!",
     "Ek tera, ek mera, sab ko mile khushi,",
     "Baantna achhi baat hai, yaad rakho yahi!"
+   ],
+   "zoo": [
+    "Chidiyaghar chalo, dekho sher dahaade,",
+    "Haathi ki soond lambi, zebra dhaari waale!",
+    "Mendak koode tarr tarr, chidiya gaaye gaana,",
+    "Jaanwaron se pyaar karo, kabhi na sataana!"
+   ],
+   "kite": [
+    "Patang udi upar upar, hawa mein lehraaye,",
+    "Laal neeli peeli patang, baadal ko chhoo aaye!",
+    "Dhaaga pakdo kas ke, kheencho dheere dheere,",
+    "Khuli jagah mein khelo, sadak se door raho re!"
+   ],
+   "icecream": [
+    "Ice cream thandi thandi, meethi meethi pyaari,",
+    "Ek chammach mera, ek chammach tumhaari!",
+    "Mil baant kar khao, khushi ho dugni,",
+    "Ice cream party, sab ki hai apni!"
+   ],
+   "train": [
+    "Chhuk chhuk chhuk, railgaadi aayi,",
+    "Seeti bajaayi poon poon, sab chadho bhai!",
+    "Line mein aao bachcho, baari baari chalo,",
+    "Khidki se dekho baahar, haath andar rakho!"
+   ],
+   "moon": [
+    "Chanda mama gol gol, chamke aasmaan mein,",
+    "Taare tim tim karte, sone ke samay mein!",
+    "Baadal odh ke soya, chanda bhi ab thak ke,",
+    "Tum bhi so jao bachcho, sapne dekho hans ke!"
+   ],
+   "farm": [
+    "Khet mein chalo bhai, gaaye bole moo,",
+    "Batakh bole quack quack, chooza bole choon!",
+    "Kutta bhaage bhau bhau, billi kare meow,",
+    "Jaanwar sab dost hain, aao mil ke gaaoon!"
+   ],
+   "tidy": [
+    "Khilaune bikhre idhar udhar, chalo uthaayen saare,",
+    "Gend dibbe mein, block dibbe mein, pyaare!",
+    "Ek do teen, kamra hua saaf,",
+    "Khel ke baad sameto, ammi kahen waah!"
+   ],
+   "brushing": [
+    "Brush uthao, paste lagao, upar neeche ghumao,",
+    "Aage peechhe chamak chamak, daant chamkao!",
+    "Kulla karo chhap chhap, muskaan ho pyaari,",
+    "Subah aur raat brush, ye aadat hamaari!"
+   ],
+   "boat": [
+    "Chhoti si naav / kashti chali, paani pe dheere dheere,",
+    "Machhli bole hello, batakh taire teere!",
+    "Chappu chalao chap chap, lehren gaayen gaana,",
+    "Paani ke paas bachcho, badon ke saath jaana!"
+   ],
+   "garden": [
+    "Bageeche / baagh mein aao, phool khile rang rang,",
+    "Chidiya gaaye cheen cheen, titli ude sang!",
+    "Paudhon ko paani do, gaajar uge laal,",
+    "Phool mat todo bachcho, rakho inka khayaal!"
    ]
   },
   "learn_ur": {
@@ -1216,6 +1286,66 @@
     "بانٹ کے کھیلو بچو، پکڑو دوست کا ہاتھ!",
     "ایک تیرا، ایک میرا، سب کو ملے خوشی،",
     "بانٹنا اچھی بات ہے، یاد رکھو یہی!"
+   ],
+   "zoo": [
+    "چڑیا گھر چلو، دیکھو شیر دھاڑے،",
+    "ہاتھی کی سونڈ لمبی، زیبرا دھاری والے!",
+    "مینڈک کودے ٹر ٹر، چڑیا گائے گانا،",
+    "جانوروں سے پیار کرو، کبھی نہ ستانا!"
+   ],
+   "kite": [
+    "پتنگ اڑی اوپر اوپر، ہوا میں لہرائے،",
+    "لال نیلی پیلی پتنگ، بادل کو چھو آئے!",
+    "دھاگا پکڑو کس کے، کھینچو دھیرے دھیرے،",
+    "کھلی جگہ میں کھیلو، سڑک سے دور رہو رے!"
+   ],
+   "icecream": [
+    "آئس کریم ٹھنڈی ٹھنڈی، میٹھی میٹھی پیاری،",
+    "ایک چمچ میرا، ایک چمچ تمہاری!",
+    "مل بانٹ کر کھاؤ، خوشی ہو دگنی،",
+    "آئس کریم پارٹی، سب کی ہے اپنی!"
+   ],
+   "train": [
+    "چھک چھک چھک، ریل گاڑی آئی،",
+    "سیٹی بجائی پوں پوں، سب چڑھو بھائی!",
+    "لائن میں آؤ بچو، باری باری چلو،",
+    "کھڑکی سے دیکھو باہر، ہاتھ اندر رکھو!"
+   ],
+   "moon": [
+    "چندا ماموں گول گول، چمکے آسمان میں،",
+    "تارے ٹم ٹم کرتے، سونے کے وقت میں!",
+    "بادل اوڑھ کے سویا، چندا بھی اب تھک کے،",
+    "تم بھی سو جاؤ بچو، سپنے دیکھو ہنس کے!"
+   ],
+   "farm": [
+    "کھیت میں چلو بھائی، گائے بولے موں،",
+    "بطخ بولے کویک کویک، چوزہ بولے چوں!",
+    "کتا بھاگے بھوں بھوں، بلی کرے میاؤں،",
+    "جانور سب دوست ہیں، آؤ مل کے گاؤں!"
+   ],
+   "tidy": [
+    "کھلونے بکھرے ادھر ادھر، چلو اٹھائیں سارے،",
+    "گیند ڈبے میں، بلاک ڈبے میں، پیارے!",
+    "ایک دو تین، کمرہ ہوا صاف،",
+    "کھیل کے بعد سمیٹو، امی کہیں واہ!"
+   ],
+   "brushing": [
+    "برش اٹھاؤ، پیسٹ لگاؤ، اوپر نیچے گھماؤ،",
+    "آگے پیچھے چمک چمک، دانت چمکاؤ!",
+    "کلی کرو چھپ چھپ، مسکان ہو پیاری،",
+    "صبح اور رات برش، یہ عادت ہماری!"
+   ],
+   "boat": [
+    "چھوٹی سی کشتی چلی، پانی پہ دھیرے دھیرے،",
+    "مچھلی بولے ہیلو، بطخ تیرے تیرے!",
+    "چپو چلاؤ چپ چپ، لہریں گائیں گانا،",
+    "پانی کے پاس بچو، بڑوں کے ساتھ جانا!"
+   ],
+   "garden": [
+    "باغ میں آؤ، پھول کھلے رنگ رنگ،",
+    "چڑیا گائے چیں چیں، تتلی اڑے سنگ!",
+    "پودوں کو پانی دو، گاجر اگے لال،",
+    "پھول مت توڑو بچو، رکھو ان کا خیال!"
    ]
   },
   "chorus": [

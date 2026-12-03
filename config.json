@@ -4,7 +4,8 @@
   "main": "19:00",
   "short1": "22:00",
   "short2": "03:00",
-  "short3": "08:00"
+  "short3": "08:00",
+  "weekly": "12:00"
  },
  "platforms": [
   "youtube",
@@ -29,5 +30,6 @@
   "pitch": "+10Hz",
   "english": false
  },
- "main_mode": "episode"
+ "main_mode": "episode",
+ "weekly": true
 }

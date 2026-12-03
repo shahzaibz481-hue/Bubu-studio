@@ -16,7 +16,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "studio"))
 import engine  # noqa: E402
 
-from . import cast, episode, narrate, research, review, stats as perf, writer  # noqa: E402
+from . import cast, episode, narrate, research, review, stats as perf, thumbs, writer  # noqa: E402
 
 PKT = dt.timezone(dt.timedelta(hours=5))
 CONFIG = os.path.join(ROOT, "config.json")
@@ -55,7 +55,7 @@ def update_dashboard(batch, today, meta, times, topics):
     d["links"] = cfg.get("links", {})
     d["youtube_upload"] = cfg.get("youtube_upload", "api")
     items = [{"key": k, "title": v["title"], "url": base + v["file"], "time": times.get(k, ""),
-              "kind": "main" if k == "main" else "short", "description": v["description"],
+              "kind": k if k in ("main", "weekly") else "short", "description": v["description"],
               "tags": ", ".join(v["tags"])} for k, v in meta["items"].items()]
     d["batches"] = [b for b in d["batches"] if b["id"] != batch]
     d["batches"].insert(0, {"id": batch, "date": str(today), "topic_keys": dict(topics), "status": "manual" if d["youtube_upload"] == "manual" else "waiting", "thumb": base + "thumb.jpg",
@@ -131,6 +131,37 @@ def render_compilation(eps, out, path, max_mb=280):
     for p in parts + [lst]:
         os.remove(p)
     return chapters, subs
+
+
+def weekly_compilation(out, max_min=30):
+    """Sunday: the week's main episodes back to back (up to ~30 min) for long watch time. -> (file, chapters, seconds)"""
+    d = load(os.path.join(ROOT, "docs", "batches.json"), {})
+    done = [b for b in d.get("batches", []) if b.get("status") in ("published", "approved") and b.get("items")]
+    parts, chapters, t = [], [], 0.0
+    for b in done[:8]:
+        tmp = os.path.join(out, "wk", b["id"])
+        os.makedirs(tmp, exist_ok=True)
+        url = next((it["url"] for it in b["items"] if it.get("key") == "main"), None)
+        f = os.path.join(tmp, "main.mp4")
+        r = subprocess.run(["curl", "-sfL", "--retry", "3", "-o", f, url], capture_output=True, text=True) if url else None
+        if not r or r.returncode or not os.path.exists(f) or os.path.getsize(f) < 100000:
+            print("weekly: skip", b["id"]); continue
+        dur = probe_minutes(f) * 60
+        if parts and t + dur > max_min * 60:
+            break
+        chapters.append((t, (b.get("topics") or {}).get("main", "Bubu Toons")))
+        parts.append(f); t += dur
+    if len(parts) < 3:
+        print("weekly: only", len(parts), "episodes, skipped")
+        return None
+    lst = os.path.join(out, "wk", "list.txt")
+    open(lst, "w").write("".join(f"file '{p}'\n" for p in parts))
+    dst = os.path.join(out, "weekly.mp4")
+    r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", dst])
+    if r.returncode:  # different encodings: join by re-encoding
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lst, "-c:v", "libx264", "-preset", "veryfast",
+                        "-crf", "24", "-c:a", "aac", "-b:a", "128k", dst], check=True)
+    return "weekly.mp4", chapters, t
 
 
 def chapter_text(chapters):
@@ -269,8 +300,14 @@ def make_batch(seed_bump=0, dry=False):
     files["main"] = "main.mp4"
     engine.render(main, os.path.join(out, "short1.mp4"), "short", short1_range(main))
     files["short1"] = "short1.mp4"
+    wk = None
+    if today.weekday() == 6 and cfg.get("weekly", True) and (not dry or os.environ.get("BUBU_WEEKLY_TEST")):
+        try:
+            wk = weekly_compilation(out)
+        except Exception as e:  # the normal set still goes out
+            print("weekly failed:", e)
     for i, st in enumerate(shorts):
-        if len(files) >= int(cfg.get("items_per_day", 4)):
+        if len(files) >= int(cfg.get("items_per_day", 4)) - (1 if wk else 0):
             break
         engine.render(st, os.path.join(out, f"short{i+2}.mp4"), "short")
         files[f"short{i+2}"] = f"short{i+2}.mp4"
@@ -281,9 +318,14 @@ def make_batch(seed_bump=0, dry=False):
         items = [i for i, s in enumerate(main["scenes"]) if s.get("_beat") == "item"]
         k = items[min(2, len(items) - 1)] if items else 1
         t_thumb = 3.0 + sum(s["duration"] for s in main["scenes"][:k]) + 2.5
-    png = os.path.join(out, "thumb.png")
-    engine.still(main, t_thumb, png, "long", size=(1280, 720), title=writer.THUMB_WORDS.get(main_topic, writer.info(main_topic)["en"].upper() + "!"))
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", png, "-q:v", "3", os.path.join(out, "thumb.jpg")], check=True)
+    word = writer.THUMB_WORDS.get(main_topic, writer.info(main_topic)["en"].upper() + "!")
+    try:  # the two friends big + the topic's object + 1-2 words
+        thumbs.make(main, main_topic, os.path.join(out, "thumb.jpg"), word)
+    except Exception as e:  # never lose a batch over a thumbnail: fall back to a frame of the video
+        print("thumb fallback:", e)
+        png = os.path.join(out, "thumb.png")
+        engine.still(main, t_thumb, png, "long", size=(1280, 720), title=word)
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", png, "-q:v", "3", os.path.join(out, "thumb.jpg")], check=True)
     sheet = dict(main, scenes=main["scenes"][::max(1, len(main["scenes"]) // 12)][:12]) if main.get("episode") else main
     engine.contact_sheet(sheet, os.path.join(out, "review.png"), "long")
 
@@ -292,10 +334,12 @@ def make_batch(seed_bump=0, dry=False):
     if voice and voice.fallbacks:
         problems["narrator"] = f"{voice.fallbacks} lines used the backup robot voice (Edge TTS not reachable)"
     for key, fn in files.items():
-        p, dur = review.check_video(os.path.join(out, fn), "main" if key == "main" else "short")
+        p, dur = review.check_video(os.path.join(out, fn), "short" if key.startswith("short") else "main")
         if p:
             problems[key] = p
-    topics = {"main": main_topic, "short1": main_topic, "short2": short_topics[0], "short3": short_topics[1]}
+    if wk:  # Sunday: the week's episodes in one long video take the third upload
+        files["weekly"] = wk[0]
+    topics = {"main": main_topic, "short1": main_topic, "short2": short_topics[0], "short3": short_topics[1], "weekly": main_topic}
     topics = {k: v for k, v in topics.items() if k in files}
     meta = {"batch": batch, "brand": brand, "topics": topics, "research": report, "problems": problems, "items": {}}
     for key in files:
@@ -307,8 +351,8 @@ def make_batch(seed_bump=0, dry=False):
         for key in files:
             kind = "main" if key == "main" else "short"
             it = meta["items"][key]
-            cast.use(pair_of[key])
-            it["cast"] = [f["names"][2] for f in pair_of[key]]
+            cast.use(pair_of.get(key, main_pair))
+            it["cast"] = [f["names"][2] for f in pair_of.get(key, main_pair)]
             it["title"] = narrate.title(topics[key], brand, kind, mins if kind == "main" and len(chapters) > 1 else None)
             it["description"] = narrate.description(topics[key], brand, kind, chapter_text(chapters) if kind == "main" and len(chapters) >= 3 else "")
             it["tags"] = narrate.tags(topics[key], brand, kind)
@@ -323,6 +367,20 @@ def make_batch(seed_bump=0, dry=False):
         mi["title"] = (mi["title"].split(" | ")[0] + f" + More | {mins} Min | {brand}")[:100]
     if "short1" in meta["items"] and not voice:
         meta["items"]["short1"]["title"] = (writer.info(main_topic)["en"] + "! (part 1) #shorts #kids #toddlers")[:100]
+    if wk:
+        names = [n for _, n in wk[1]]
+        mins = int(wk[2] // 60)
+        w = meta["items"]["weekly"]
+        for n in (3, 2, 1, 0):  # as many episode names as fit in 100 characters
+            w["title"] = f"Bubu Toons Weekly | {mins} Min Kids Cartoon | " + (", ".join(names[:n]) + " + More | " if n else "") + "Urdu Hindi"
+            if len(w["title"]) <= 100:
+                break
+        w["description"] = (f"🌈 इस हफ़्ते की सारी वीडियो एक साथ! | اس ہفتے کی ساری ویڈیوز ایک ساتھ!\n\n{chapter_text(wk[1])}\n\n"
+                            f"{mins} minutes of songs, stories and learning for kids in Urdu and Hindi.\n\n"
+                            f"🔔 {brand} को सब्सक्राइब करें | سبسکرائب کریں!\n\n#urducartoon #hindicartoon #kidscartoon #{brand.replace(' ', '').lower()}")
+        w["tags"] = ["kids cartoon compilation", "urdu cartoon", "hindi cartoon", "nursery rhymes compilation", "kids songs",
+                     "abc song", "colors song", "bachon ki kahani", brand]
+        w.pop("subtitles", None)
     save(os.path.join(out, "meta.json"), meta)
     print("batch ready:", out, "problems:", problems)
 

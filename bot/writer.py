@@ -57,6 +57,44 @@ TOPICS = {
 
 THUMB_WORDS = {'balloons': 'POP POP!', 'snow': 'SNOW DAY!', 'fruits': 'YUMMY!', 'bedtime': 'NIGHT NIGHT!', 'bath': 'BUBBLE BATH!', 'rain': 'RAINY DAY!', 'beach': 'BEACH DAY!', 'birthday': 'PARTY!', 'cars': 'VROOM!', 'butterflies': 'BUTTERFLIES!', 'abc': 'A B C!', 'numbers': '1 2 3!', 'music': 'DANCE!', 'bubbles': 'BUBBLES!', 'sharing': 'SHARING!'}
 
+# ---- more stories (added Dec 2026): same beats, new places, heroes and lessons
+TOPICS.update({
+    "zoo": dict(bg="park", music="adventure", hero=("lion", None), items=[("elephant", None), ("zebra", None), ("frog", None), ("bird", None)],
+                problem="lost", ending="dance", keywords=["zoo", "animals", "lion", "elephant", "zebra", "animal sounds"],
+                en="Zoo Trip", tr=dict(ur="چڑیا گھر کی سیر", hi="चिड़ियाघर की सैर", ar="رحلة إلى حديقة الحيوان", es="Paseo al zoológico", pt="Passeio no zoológico", id="Jalan-jalan ke Kebun Binatang")),
+    "kite": dict(bg="park", music="adventure", hero=("kite", "red"), items=[("kite", "blue"), ("kite", "yellow"), ("cloud", None)],
+                 problem="stuck", ending="confetti", keywords=["kite", "flying kite", "wind", "outdoor", "basant"],
+                 en="Kite Flying Day", tr=dict(ur="پتنگ بازی", hi="पतंग उड़ाओ", ar="يوم الطائرة الورقية", es="Día de cometas", pt="Dia de pipa", id="Main Layang-layang")),
+    "icecream": dict(bg="park", music="happy", hero=("ice_cream", None), items=[("ice_cream", None), ("juice", "orange"), ("apple", "red")],
+                     problem="share", ending="hearts", keywords=["ice cream", "yummy", "summer", "sharing", "dessert"],
+                     en="Ice Cream Party", tr=dict(ur="آئس کریم پارٹی", hi="आइसक्रीम पार्टी", ar="حفلة الآيس كريم", es="Fiesta de helado", pt="Festa do sorvete", id="Pesta Es Krim")),
+    "train": dict(bg="meadow", music="adventure", hero=("train", "red"), items=[("bus", None), ("car", "blue"), ("plane", "white")],
+                  problem="stuck", ending="confetti", keywords=["train", "choo choo", "vehicles", "rail", "trains for kids"],
+                  en="Choo Choo Train", tr=dict(ur="چھک چھک ریل گاڑی", hi="छुक छुक रेलगाड़ी", ar="قطار تشو تشو", es="Tren chu chu", pt="Trem piuí", id="Kereta Tut Tut")),
+    "moon": dict(bg="night", music="sleepy", hero=("moon", None), items=[("star", "yellow"), ("star", "white"), ("cloud", None)],
+                 problem="awake", ending="sleep", keywords=["moon", "chanda mama", "night", "lullaby", "stars"],
+                 en="Hello Moon", tr=dict(ur="چندا ماموں", hi="चंदा मामा", ar="مرحبا يا قمر", es="Hola, luna", pt="Olá, lua", id="Halo Bulan")),
+    "farm": dict(bg="meadow", music="playful", hero=("cow", None), items=[("duck", None), ("chick", None), ("dog", None), ("cat", None)],
+                 problem="chase", ending="dance", keywords=["farm", "farm animals", "cow", "animal sounds", "village"],
+                 en="Farm Friends", tr=dict(ur="فارم کے دوست", hi="खेत के दोस्त", ar="أصدقاء المزرعة", es="Amigos de la granja", pt="Amigos da fazenda", id="Teman di Peternakan")),
+    "tidy": dict(bg="room", music="playful", hero=("toybox", None), items=[("ball", "red"), ("block", "blue"), ("yoyo", "purple")],
+                 problem="fall", ending="hearts", keywords=["tidy up", "clean up", "good habits", "toys", "clean up song"],
+                 en="Tidy Up Time", tr=dict(ur="صفائی کا وقت", hi="सफ़ाई का समय", ar="وقت الترتيب", es="Hora de ordenar", pt="Hora de arrumar", id="Waktunya Beres-beres")),
+    "brushing": dict(bg="bathroom", music="playful", hero=("toothbrush", None), items=[("soap", None), ("bubble", None), ("duck", None)],
+                     problem="splash", ending="bubbles", keywords=["brush teeth", "brushing", "good habits", "teeth", "toothbrush"],
+                     en="Brush Brush Teeth", tr=dict(ur="دانت صاف کرو", hi="दाँत साफ़ करो", ar="نظف أسنانك", es="Cepilla tus dientes", pt="Escove os dentes", id="Sikat Gigi")),
+    "boat": dict(bg="beach", music="happy", hero=("boat", None), items=[("fish", None), ("duck", None), ("star", "orange")],
+                 problem="lost", ending="rainbow", keywords=["boat", "sea", "fish", "row row", "water"],
+                 en="Little Boat Ride", tr=dict(ur="کشتی کی سیر", hi="नाव की सैर", ar="رحلة القارب الصغير", es="Paseo en barquito", pt="Passeio de barquinho", id="Naik Perahu Kecil")),
+    "garden": dict(bg="meadow", music="happy", hero=("flower", "pink"), items=[("flower", "yellow"), ("carrot", None), ("bird", None), ("nest", None)],
+                   problem="count", ending="hearts", keywords=["garden", "flowers", "plants", "nature", "spring"],
+                   en="Garden Day", tr=dict(ur="باغ کا دن", hi="बगीचे का दिन", ar="يوم الحديقة", es="Día de jardín", pt="Dia de jardim", id="Hari Berkebun")),
+})
+THUMB_WORDS.update({"zoo": "ZOO!", "kite": "KITES!", "icecream": "ICE CREAM!", "train": "CHOO CHOO!", "moon": "HELLO MOON!",
+                    "farm": "FARM!", "tidy": "TIDY UP!", "brushing": "BRUSH!", "boat": "BOAT RIDE!", "garden": "GARDEN!"})
+
+SKY = ("balloon", "star", "butterfly", "bubble", "music_note", "kite", "cloud", "moon", "bird", "plane")
+
 COLOR_WORDS = ["RED", "YELLOW", "BLUE", "GREEN", "PURPLE", "ORANGE", "PINK"]
 
 BABBLE = {
@@ -85,7 +123,7 @@ class Writer:
     # Each beat returns one scene dict. lead = character who drives the scene.
     def beat_hook(self, T, lead):
         kind, color = T["hero"]
-        y_end = 0.42 if kind in ("balloon", "star", "butterfly", "bubble", "music_note") else None
+        y_end = 0.42 if kind in SKY else None
         prop = {"type": kind, "color": color, "x": [[0, 1.15], [1.4, 0.68]], "size": 0.17, "end": 4.5}
         if y_end is not None:
             prop["y"] = [[0, 0.15], [1.4, y_end]]
@@ -102,7 +140,7 @@ class Writer:
     def beat_friend(self, T, lead, friend):
         kind, color = T["hero"]
         hero = {"type": kind, "color": color, "x": 0.68, "size": 0.17, "pop_in": False}
-        if kind in ("balloon", "star", "butterfly", "bubble", "music_note"):
+        if kind in SKY:
             hero["y"] = 0.42; hero["motion"] = "float"; hero["size"] = 0.13
         if kind == "block":
             hero["label"] = "A"
@@ -123,7 +161,7 @@ class Writer:
         for i, (kind, color) in enumerate(items):
             t0 = 0.5 + i * 1.1
             p = {"type": kind, "color": color, "x": xs[i], "size": 0.16, "start": t0}
-            if kind in ("balloon", "star", "butterfly", "bubble", "music_note", "heart"):
+            if kind in SKY + ("heart",):
                 p["y"] = 0.3 + 0.06 * (i % 2); p["motion"] = "float"; p["size"] = 0.12
             if kind == "block":
                 p["label"] = "BCDE"[i]
@@ -222,7 +260,7 @@ class Writer:
         if hk in ("gift", "cake", "car", "block", "duck", "ball", "apple", "umbrella"):
             props.append({"type": hk, "color": hc, "x": 0.15, "size": 0.17, "label": "A" if hk == "block" else ""})
         for j, (ik, ic) in enumerate(T["items"][:2]):
-            if ik in ("balloon", "star", "butterfly", "bubble", "music_note", "heart"):
+            if ik in SKY + ("heart",):
                 props.append({"type": ik, "color": ic, "x": 0.2 + 0.6 * j, "y": 0.3, "size": 0.12, "motion": "float"})
             elif ik not in ("snowman",):
                 props.append({"type": ik, "color": ic, "x": 0.85, "size": 0.17, "label": "B" if ik == "block" else ""})
