@@ -2,9 +2,9 @@
  "title": "BUBU TOONS",
  "subs": 23,
  "views": 5,
- "videos": 4,
+ "videos": 5,
  "hidden": false,
- "updated": "2026-12-03T16:46:11Z",
+ "updated": "2026-12-03T19:00:00Z",
  "history": [
   {
    "t": "2026-12-02T12:00Z",
@@ -73,6 +73,11 @@
   },
   {
    "t": "2026-12-03T16:00Z",
+   "subs": 23,
+   "views": 5
+  },
+  {
+   "t": "2026-12-03T19:00Z",
    "subs": 23,
    "views": 5
   }
