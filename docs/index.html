@@ -150,6 +150,9 @@ h1 em{font-style:normal;background:linear-gradient(100deg,var(--mint) 10%,var(--
 .live-n{font-size:clamp(44px,8vw,76px);font-weight:800;letter-spacing:-2.5px;line-height:.95;font-variant-numeric:tabular-nums}
 .delta{display:inline-flex;align-items:center;gap:4px;margin-top:8px;font-weight:800;font-size:13px;padding:4px 10px;border-radius:999px;background:rgba(62,230,164,.16);color:#3EE6A4}
 .delta.zero{background:var(--glass2);color:var(--soft)}
+.chlink{display:flex;align-items:center;gap:8px;margin-top:10px;max-width:100%;background:var(--glass2);border:1px solid var(--stroke);border-radius:999px;padding:4px 4px 4px 12px;font-size:13px;font-weight:700}
+.chlink a{color:var(--ink);text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.chlink button{flex:none;border:0;border-radius:999px;padding:6px 12px;font:inherit;font-size:12.5px;cursor:pointer;color:#fff;background:linear-gradient(135deg,var(--a1),var(--a2))}
 .mini small{display:block;color:var(--soft);font-weight:700;font-size:12.5px}.mini b{font-size:clamp(22px,3.4vw,30px);font-weight:800;letter-spacing:-.8px;font-variant-numeric:tabular-nums}
 .spark{width:100%;height:84px;display:block}
 .spark-cap{font-size:11.5px;color:var(--mute);font-weight:700;margin-top:2px}
@@ -183,7 +186,7 @@ footer{color:var(--mute);font-size:12.5px;text-align:center;padding:26px max(4vw
  .kpis{grid-template-columns:1fr 1fr}.kpis .kpi:last-child{grid-column:1/-1}
  .bar{grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 6.5em;gap:8px}
  .c-live{grid-template-columns:1fr 1fr}.c-live .big,.c-live .sparkbox{grid-column:1/-1}
- .navlinks .hide,.live span{display:none}.c-short.half{grid-column:span 6}.c-short .vt b{font-size:14px}}
+ .navlinks .hide,.live span{display:none}.c-short.half{grid-column:span 6}.c-short .vt b{font-size:14px} #copyCh{display:none}}
 @media (max-width:420px){.dock{grid-template-columns:1fr 1fr}.dock .ok{grid-column:1/-1}}
 </style>
 <script>try{const t=localStorage.getItem("bt-theme"),a=localStorage.getItem("bt-accent");if(t&&t!=="auto")document.documentElement.dataset.theme=t;if(a&&a!=="bubu")document.documentElement.dataset.accent=a}catch(e){}</script>
@@ -193,12 +196,12 @@ footer{color:var(--mute);font-size:12.5px;text-align:center;padding:26px max(4vw
 
 <nav><div class="wrap navwrap"><div class="navin">
  <div class="logo"><span class="mk"><b>B</b></span><span id="brandName">Bubu Toons</span><span class="live"><i></i><span>Studio live</span></span></div>
- <div class="navlinks"><span class="navsubs" id="navSubs" hidden>👥 <span id="navSubsN">0</span></span><span id="links" style="display:contents"></span><button class="btn themebtn" id="themeBtn" aria-label="Theme badlein" aria-expanded="false">🎨</button></div>
+ <div class="navlinks"><span class="navsubs" id="navSubs" hidden>👥 <span id="navSubsN">0</span></span><span id="links" style="display:contents"></span><button class="btn themebtn" id="themeBtn" aria-label="Change theme" aria-expanded="false">🎨</button></div>
 </div>
 <div class="tmenu" id="tmenu" hidden>
  <h4>Mode</h4>
  <div class="seg" id="modeSeg"><button data-m="auto">Auto</button><button data-m="light">☀️ Light</button><button data-m="dark">🌙 Dark</button></div>
- <h4>Rang</h4>
+ <h4>Color</h4>
  <div class="sw" id="accSw" style="margin-bottom:18px">
   <button data-a="bubu" style="background:linear-gradient(135deg,#2fe0b0,#9b6dff,#ff5fa8)"><span>Bubu</span></button>
   <button data-a="ocean" style="background:linear-gradient(135deg,#3fb8ff,#5a6bff,#3ee6d0)"><span>Ocean</span></button>
@@ -210,11 +213,11 @@ footer{color:var(--mute);font-size:12.5px;text-align:center;padding:26px max(4vw
 
 <header class="wrap hero">
  <div>
-  <span class="eyebrow" id="eyebrow">✨ Research · Kahani · Video — sab khud</span>
-  <h1>Aaj ki videos<br><em>tayyar hain.</em></h1>
-  <p class="lead" id="lead">Dekhein, pasand aayen to ek tap mein approve karein. Baaqi kaam studio khud karta hai.</p>
+  <span class="eyebrow" id="eyebrow">✨ Research · Story · Video — all automatic</span>
+  <h1>Today's videos<br><em>are ready.</em></h1>
+  <p class="lead" id="lead">Watch them, and if you like them, approve with one tap. The studio does the rest.</p>
  </div>
- <svg class="mascots" viewBox="0 0 340 230" role="img" aria-label="Dudi aur Dam Dam">
+ <svg class="mascots" viewBox="0 0 340 230" role="img" aria-label="Dudi and Dam Dam">
   <defs><radialGradient id="gm" cx=".35" cy=".3"><stop offset="0" stop-color="#B9F6E2"/><stop offset="1" stop-color="#6FD8B5"/></radialGradient>
   <radialGradient id="gl" cx=".35" cy=".3"><stop offset="0" stop-color="#E4D2FA"/><stop offset="1" stop-color="#B892E6"/></radialGradient></defs>
   <g class="a"><g transform="translate(105 0)">
@@ -242,45 +245,46 @@ footer{color:var(--mute);font-size:12.5px;text-align:center;padding:26px max(4vw
  <div class="bento">
   <section class="card c-live" id="liveCard" hidden>
    <div class="big"><div class="label"><span class="live"><i></i></span>Live subscribers · <span id="chTitle">BUBU TOONS</span></div>
-    <div class="live-n" id="subsN">0</div><span class="delta zero" id="subsD">— aaj</span></div>
+    <div class="live-n" id="subsN">0</div><span class="delta zero" id="subsD">— today</span>
+    <div class="chlink" id="chLink" hidden><a id="chLinkTxt" target="_blank" rel="noopener"></a><button type="button" id="chCopy">🔗 Copy link</button></div></div>
    <div class="mini"><small>Channel views</small><b id="chViews">0</b></div>
    <div class="mini"><small>Public videos</small><b id="chVideos">0</b></div>
-   <div class="sparkbox"><svg class="spark" id="spark" preserveAspectRatio="none"></svg><div class="spark-cap" id="sparkCap">Pichle 7 din</div></div>
+   <div class="sparkbox"><svg class="spark" id="spark" preserveAspectRatio="none"></svg><div class="spark-cap" id="sparkCap">Last 7 days</div></div>
   </section>
   <section class="card c-health" id="healthCard" hidden>
-   <div class="label">🩺 Channel health · har 30 min check <span id="hUpd" style="margin-left:auto;font-weight:700"></span></div>
+   <div class="label">🩺 Channel health · checked every 30 min <span id="hUpd" style="margin-left:auto;font-weight:700"></span></div>
    <div class="alerts" id="alerts"></div>
    <ul class="vlist" id="vlist"></ul>
   </section>
   <section class="card c-main">
-   <div class="label"><span class="status s-waiting" id="statusPill"><i></i>Load ho raha hai…</span><span id="dayTitle"></span></div>
+   <div class="label"><span class="status s-waiting" id="statusPill"><i></i>Loading…</span><span id="dayTitle"></span></div>
    <div class="player"><video id="mainVideo" controls preload="metadata" playsinline></video></div>
    <div class="vt"><b id="mainTitle">—</b><span class="kind">Main</span></div>
    <div class="time" id="mainTime"></div><div id="mainExtra"></div>
   </section>
   <aside class="c-side">
    <div class="card"><div class="label">Thumbnail</div><img class="thumb" id="thumb" alt="Thumbnail"></div>
-   <div class="card"><div class="label">Aaj ke topics</div><div class="topics" id="topics"></div></div>
+   <div class="card"><div class="label">Today's topics</div><div class="topics" id="topics"></div></div>
    <div class="card"><div class="label">Schedule (Pakistan time)</div><ul class="sched" id="sched"></ul></div>
   </aside>
   <div id="shorts" style="display:contents"></div>
 
   <section class="card c-stats">
-   <div class="label">Performance · kaunsi category chal rahi hai <span id="perfUpd" style="margin-left:auto;font-weight:700"></span></div>
+   <div class="label">Performance · which category is working <span id="perfUpd" style="margin-left:auto;font-weight:700"></span></div>
    <div class="kpis">
-    <div class="kpi"><small>Videos post huin</small><b id="tVideos">0</b></div>
+    <div class="kpi"><small>Videos posted</small><b id="tVideos">0</b></div>
     <div class="kpi"><small>Total views</small><b id="tViews">0</b></div>
-    <div class="kpi"><small>🏆 Sab se behtar</small><b class="sm" id="tBest">Test chal raha hai</b></div>
+    <div class="kpi"><small>🏆 Best</small><b class="sm" id="tBest">Testing</b></div>
    </div>
-   <div class="bars" id="bars"><div class="empty">Pehle har category ek dafa post hogi. Har video 2 din baad judge hoti hai — phir jo zyada chalegi, wohi zyada banegi.</div></div>
+   <div class="bars" id="bars"><div class="empty">First, every category gets posted once. Each video is judged after 2 days — whatever does best gets made more.</div></div>
   </section>
 
-  <section class="card c-hist"><div class="label">Pichle sets</div><ul class="hist" id="hist"><li class="empty">Abhi koi purana set nahi.</li></ul></section>
+  <section class="card c-hist"><div class="label">Past sets</div><ul class="hist" id="hist"><li class="empty">No past sets yet.</li></ul></section>
  </div>
  <div id="dockHint"></div>
  <div class="spacer" id="spacer" hidden></div>
 </main>
-<footer>Bubu Toons Studio · 2026 · apna cartoon engine · aap ke approve ke baghair kuch post nahi hota</footer>
+<footer>Bubu Toons Studio · 2026 · our own cartoon engine · nothing is posted without your approval</footer>
 <div id="dockWrap"></div>
 
 <script>
@@ -289,7 +293,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const safe=u=>/^https:\/\//.test(u||"")?u:"#";
 const nf=n=>Number(n||0).toLocaleString("en");
-const LABEL={approved:"Approved · schedule ho raha hai",manual:"Download kar ke upload karein",waiting:"Aap ki approval ka intezar",publishing:"Upload ho raha hai",published:"YouTube par schedule ho gaya",cancelled:"Cancel",redone:"Naya set ban raha hai"};
+const LABEL={approved:"Approved · scheduling",manual:"Download and upload",waiting:"Waiting for your approval",publishing:"Uploading",published:"Scheduled on YouTube",cancelled:"Cancelled",redone:"New set being made"};
 const pill=(st)=>`<span class="status s-${esc(st)}"><i></i>${esc(LABEL[st]||st)}</span>`;
 /* theme switcher */
 const root=document.documentElement,menu=$("tmenu"),tb=$("themeBtn");
@@ -310,14 +314,20 @@ fetch("batches.json?"+Date.now()).then(r=>r.json()).then(d=>{
   $("brandName").textContent=d.brand||"Bubu Toons";
   const L=d.links||{};
   $("links").innerHTML=(L.youtube?`<a class="btn yt" href="${esc(safe(L.youtube))}"><span class="d"></span><span class="hide">Channel</span></a>`:"")+
+   (L.youtube?`<button type="button" class="btn" id="copyCh" title="Copy channel link">🔗<span class="hide"> Copy link</span></button>`:"")+
    (L.facebook?`<a class="btn" href="${esc(safe(L.facebook))}">Facebook</a>`:"")+
-   (d.repo?`<a class="btn" href="https://github.com/${esc(d.repo)}/actions/workflows/daily.yml">＋<span class="hide"> Naya set</span></a>`:"");
+   (d.repo?`<a class="btn" href="https://github.com/${esc(d.repo)}/actions/workflows/daily.yml">＋<span class="hide"> New set</span></a>`:"");
+  if(L.youtube){const url=safe(L.youtube);
+    const copy=async(bt,done)=>{const old=bt.innerHTML;try{await navigator.clipboard.writeText(url)}catch(e){const t=document.createElement("textarea");t.value=url;document.body.appendChild(t);t.select();try{document.execCommand("copy")}catch(_){}t.remove()}
+      bt.innerHTML=done;setTimeout(()=>bt.innerHTML=old,1600)};
+    $("chLinkTxt").href=url;$("chLinkTxt").textContent=(/\/(@[\w.-]+)/.exec(url)||[])[1]||url.replace(/^https:\/\/(www\.)?/,"");$("chLink").hidden=false;
+    $("chCopy").onclick=()=>copy($("chCopy"),"✓ Copied");$("copyCh").onclick=()=>copy($("copyCh"),"✓<span class=\"hide\"> Copied</span>")}
   const b=(d.batches||[]).find(x=>x.items&&x.items.length);
-  if(!b){$("statusPill").outerHTML=pill("waiting");$("mainTitle").textContent="Pehla set dopahar 1:37 baje aayega";return}
+  if(!b){$("statusPill").outerHTML=pill("waiting");$("mainTitle").textContent="The first set arrives at 1:37 PM";return}
   const manual=d.youtube_upload==="manual",st=b.status||"waiting";
   $("statusPill").outerHTML=pill(st);
   $("dayTitle").textContent=b.date;
-  if(st==="published"){$("eyebrow").textContent="✅ Aaj ka kaam ho gaya";document.querySelector("h1").innerHTML="Sab set hai,<br><em>YouTube par schedule.</em>";$("lead").textContent="Agla set kal dopahar khud tayyar ho jayega."}
+  if(st==="published"){$("eyebrow").textContent="✅ Today's work is done";document.querySelector("h1").innerHTML="All set,<br><em>scheduled on YouTube.</em>";$("lead").textContent="The next set will be ready on its own tomorrow afternoon."}
   $("thumb").src=safe(b.thumb);
   $("topics").innerHTML=[...new Set(Object.values(b.topics||{}))].map(t=>`<span>${esc(t)}</span>`).join("");
   $("sched").innerHTML=b.items.map(it=>`<li><span class="t">${esc(h12(it.time))}</span><span class="n">${it.kind==="main"?"🎬":"📱"} ${esc(it.title)}</span></li>`).join("");
@@ -325,28 +335,28 @@ fetch("batches.json?"+Date.now()).then(r=>r.json()).then(d=>{
   const tools=it=>manual?`<div class="tools"><a href="${esc(safe(it.url))}" download>⬇ Download</a><button data-c="t" data-k="${esc(it.key)}">Copy title</button><button data-c="d" data-k="${esc(it.key)}">Copy description</button></div>`:"";
   const main=b.items.find(i=>i.kind==="main")||b.items[0];
   $("mainVideo").src=safe(main.url);$("mainTitle").textContent=main.title;$("mainTime").innerHTML=`⏰ ${esc(h12(main.time))} PKT`;
-  $("mainExtra").innerHTML=(links[main.key]?`<a class="ytl" href="${esc(safe(links[main.key]))}">▶ YouTube par dekhein</a>`:"")+tools(main);
+  $("mainExtra").innerHTML=(links[main.key]?`<a class="ytl" href="${esc(safe(links[main.key]))}">▶ Watch on YouTube</a>`:"")+tools(main);
   const shorts=b.items.filter(i=>i!==main), half=shorts.length===2?" half":"";
   $("shorts").innerHTML=shorts.map(it=>`<section class="card c-short${half}"><div class="player"><video controls preload="metadata" playsinline src="${esc(safe(it.url))}"></video></div>
     <div class="vt"><b>${esc(it.title)}</b><span class="kind s">Short</span></div><div class="time">⏰ ${esc(h12(it.time))} PKT</div>
-    ${links[it.key]?`<a class="ytl" href="${esc(safe(links[it.key]))}">▶ YouTube par dekhein</a>`:""}${tools(it)}</section>`).join("");
+    ${links[it.key]?`<a class="ytl" href="${esc(safe(links[it.key]))}">▶ Watch on YouTube</a>`:""}${tools(it)}</section>`).join("");
   if(manual)document.querySelectorAll(".tools button").forEach(bt=>bt.onclick=async()=>{const it=b.items.find(x=>x.key===bt.dataset.k);
     try{await navigator.clipboard.writeText(bt.dataset.c==="t"?it.title:it.description||"");bt.textContent="✓ Copied"}catch(e){}});
   if(st==="waiting"&&d.repo&&!manual){
     const nu=(t,body)=>`https://github.com/${esc(d.repo)}/issues/new?title=${encodeURIComponent(t+" "+b.id)}&body=${encodeURIComponent(body)}`;
-    $("dockWrap").innerHTML=`<div class="dock"><a class="ok" href="${nu("APPROVE","Haan, post kar do.")}">✓ Approve &amp; Post</a><a href="${nu("REDO","Naya set banao.")}">↻ Naya</a><a href="${nu("CANCEL","Aaj nahi.")}">✕ Cancel</a></div>`;
-    $("dockHint").innerHTML=`<p class="dock-hint">Approve dabane par GitHub khulega — wahan sirf hara <b>Create</b> dabayen.</p>`;
+    $("dockWrap").innerHTML=`<div class="dock"><a class="ok" href="${nu("APPROVE","Yes, post it.")}">✓ Approve &amp; Post</a><a href="${nu("REDO","Make a new set.")}">↻ New</a><a href="${nu("CANCEL","Not today.")}">✕ Cancel</a></div>`;
+    $("dockHint").innerHTML=`<p class="dock-hint">Approve opens GitHub — there, just tap the green <b>Create</b> button.</p>`;
     $("spacer").hidden=false;
   }
   const past=(d.batches||[]).filter(x=>x!==b);
   if(past.length)$("hist").innerHTML=past.map(p=>`<li><span><b>${esc(p.date)}</b> <span style="color:var(--soft)">· ${esc([...new Set(Object.values(p.topics||{}))].join(", "))}</span></span>${pill(p.status||"")}</li>`).join("");
-}).catch(()=>{$("mainTitle").textContent="Data load nahi hua — page refresh karein"});
+}).catch(()=>{$("mainTitle").textContent="Data did not load — please refresh the page"});
 
 /* live channel counter (refreshes every minute; the counter itself updates every 30 min) */
 let shown=0;
 const countTo=(el,to)=>{const from=shown,t0=performance.now(),d=900;const step=t=>{const k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,3);el.textContent=nf(Math.round(from+(to-from)*e));if(k<1)requestAnimationFrame(step)};
   if(matchMedia("(prefers-reduced-motion: reduce)").matches)el.textContent=nf(to);else requestAnimationFrame(step);shown=to};
-const drawSpark=h=>{const sv=$("spark");if(!h||h.length<2){sv.innerHTML="";$("sparkCap").textContent="Graph kuch ghanton mein ban jayega";return}
+const drawSpark=h=>{const sv=$("spark");if(!h||h.length<2){sv.innerHTML="";$("sparkCap").textContent="The graph will appear in a few hours";return}
   const W=sv.clientWidth||300,H=sv.clientHeight||84,v=h.map(p=>p.subs),mn=Math.min(...v),mx=Math.max(...v),r=Math.max(1,mx-mn);
   const pts=v.map((y,i)=>[i/(v.length-1)*W,H-6-(y-mn)/r*(H-14)]);const d="M"+pts.map(p=>p.map(n=>n.toFixed(1)).join(",")).join(" L");
   sv.setAttribute("viewBox",`0 0 ${W} ${H}`);
@@ -354,16 +364,16 @@ const drawSpark=h=>{const sv=$("spark");if(!h||h.length<2){sv.innerHTML="";$("sp
    <linearGradient id="sl" x1="0" x2="1"><stop offset="0" stop-color="var(--a1)"/><stop offset="1" stop-color="var(--a2)"/></linearGradient></defs>
    <path d="${d} L${W},${H} L0,${H}Z" fill="url(#sg)"/><path d="${d}" fill="none" stroke="url(#sl)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
    <circle cx="${pts.at(-1)[0]}" cy="${pts.at(-1)[1]}" r="4.5" fill="var(--a2)"/>`;
-  $("sparkCap").textContent=`Pichle ${Math.max(1,Math.round(h.length/24))} din · ${nf(mn)} → ${nf(mx)}`};
+  $("sparkCap").textContent=`Last ${Math.max(1,Math.round(h.length/24))} day(s) · ${nf(mn)} → ${nf(mx)}`};
 let lastHist=null;
 const loadChannel=()=>fetch("channel.json?"+Date.now()).then(r=>r.ok?r.json():null).then(c=>{
   if(!c)return;
   $("liveCard").hidden=false;$("navSubs").hidden=false;
   $("chTitle").textContent=c.title||"Channel";
-  countTo($("subsN"),c.hidden?0:c.subs);$("navSubsN").textContent=c.hidden?"chhupa":nf(c.subs);
+  countTo($("subsN"),c.hidden?0:c.subs);$("navSubsN").textContent=c.hidden?"hidden":nf(c.subs);
   $("chViews").textContent=nf(c.views);$("chVideos").textContent=nf(c.videos);
   const h=c.history||[];const dayAgo=h.find(p=>Date.parse(p.t)>=Date.parse(c.updated)-864e5)||h[0];
-  const dd=dayAgo?c.subs-dayAgo.subs:0;const el=$("subsD");el.className="delta"+(dd>0?"":" zero");el.textContent=(dd>0?"▲ +"+nf(dd):dd<0?"▼ "+nf(dd):"±0")+" pichle 24 ghante";
+  const dd=dayAgo?c.subs-dayAgo.subs:0;const el=$("subsD");el.className="delta"+(dd>0?"":" zero");el.textContent=(dd>0?"▲ +"+nf(dd):dd<0?"▼ "+nf(dd):"±0")+" in last 24 hours";
   lastHist=h;drawSpark(h);
 }).catch(()=>{});
 loadChannel();setInterval(loadChannel,60000);
@@ -373,24 +383,24 @@ const loadHealth=()=>Promise.all([fetch("channel_audit.json?"+Date.now()).then(r
   if(!a)return;$("healthCard").hidden=false;
   const vids=a.videos||[],ids=new Set(vids.map(v=>v.id)),now=Date.now(),al=[],chk=Date.parse(a.checked||0)||now;
   const rows=vids.map(v=>{let cls="private",lab="Private";
-    if(v.upload&&v.upload!=="processed"&&v.upload!=="uploaded"){cls="bad";lab="Masla: "+(v.reject||v.upload);al.push(["",`“${v.title}” upload mein masla: ${v.reject||v.upload}`])}
-    else if(v.privacy==="public"){cls="public";lab="Public";if(v.kids===false)al.push(["",`“${v.title}” public hai lekin “made for kids” nahi`])}
+    if(v.upload&&v.upload!=="processed"&&v.upload!=="uploaded"){cls="bad";lab="Problem: "+(v.reject||v.upload);al.push(["",`“${v.title}” upload problem: ${v.reject||v.upload}`])}
+    else if(v.privacy==="public"){cls="public";lab="Public";if(v.kids===false)al.push(["",`“${v.title}” is public but not “made for kids”`])}
     else if(v.publishAt&&Date.parse(v.publishAt)>now){cls="sched";lab="⏰ "+pkt(v.publishAt)}
-    else if(v.publishAt&&Date.parse(v.publishAt)>chk-9e5){cls="sched";lab="Public ho chuki — agle check mein update"}
-    else if(v.privacy==="private"&&v.kids!==false){cls="bad";lab="Private reh gayi";al.push(["",`“${v.title}” private reh gayi — public nahi hui`])}
+    else if(v.publishAt&&Date.parse(v.publishAt)>chk-9e5){cls="sched";lab="Should be public — updates next check"}
+    else if(v.privacy==="private"&&v.kids!==false){cls="bad";lab="Still private";al.push(["",`“${v.title}” is still private — it did not go public`])}
     else if(v.privacy==="unlisted"){lab="Unlisted"}
     return `<li><a href="https://www.youtube.com/watch?v=${esc(v.id)}">${esc(v.title)}</a><span class="vs ${cls}">${esc(lab)}</span>
      <div class="m"><span>👁 ${nf(v.views)}</span><span>❤ ${nf(v.likes)}</span><span>💬 ${nf(v.comments)}</span><span>${esc(v.published?pkt(v.published):"")}</span></div></li>`}).join("");
   const miss=[];(bd&&bd.batches||[]).forEach(b=>Object.entries(b.links||{}).forEach(([k,u])=>{const m=/v=([\w-]{11})/.exec(u||"");if(m&&!ids.has(m[1]))miss.push(m[1])}));
-  if(miss.length)al.push(["",`${miss.length} posted video(s) channel par nahi mili — shayad delete ho gayin`]);
-  if(!/kid|cartoon|toon/i.test(a.description||""))al.push(["","Channel description kids wali nahi hai"]);
-  if(a.status&&a.status.madeForKids===false)al.push(["","Channel “made for kids” par set nahi"]);
+  if(miss.length)al.push(["",`${miss.length} posted video(s) not found on the channel — maybe deleted`]);
+  if(!/kid|cartoon|toon/i.test(a.description||""))al.push(["","Channel description is not kids-focused"]);
+  if(a.status&&a.status.madeForKids===false)al.push(["","Channel is not set to “made for kids”"]);
   const sch=vids.filter(v=>v.publishAt&&Date.parse(v.publishAt)>now).length;
-  if(sch)al.push(["info",`${sch} video(s) schedule par hain — waqt par khud public ho jayengi`]);
-  if(now-chk>2*36e5)al.push(["info",`Aakhri check ${Math.round((now-chk)/36e5)} ghante pehle hua — data thora purana hai`]);
-  if(!al.some(x=>x[0]===""))al.unshift(["ok","✅ Sab theek hai — koi masla nahi"]);
+  if(sch)al.push(["info",`${sch} video(s) scheduled — they will go public on time`]);
+  if(now-chk>2*36e5)al.push(["info",`Last check was ${Math.round((now-chk)/36e5)} hours ago — data is a bit old`]);
+  if(!al.some(x=>x[0]===""))al.unshift(["ok","✅ All good — no problems"]);
   $("alerts").innerHTML=al.map(([c,t])=>`<div class="alert ${c}">${c===""?"⚠️":c==="ok"?"":"ℹ️"} <span>${esc(t)}</span></div>`).join("");
-  $("vlist").innerHTML=rows||`<li><span>Abhi koi video nahi</span></li>`;
+  $("vlist").innerHTML=rows||`<li><span>No videos yet</span></li>`;
   $("hUpd").textContent=a.checked?pkt(a.checked):"";
 }).catch(()=>{});
 loadHealth();setInterval(loadHealth,120000);
@@ -402,12 +412,12 @@ fetch("stats.json?"+Date.now()).then(r=>r.ok?r.json():null).then(st=>{
   const rows=Object.entries(st.categories).sort((a,b)=>(b[1].score??-1)-(a[1].score??-1)||(b[1].views-a[1].views));
   if(!rows.length)return;
   $("tVideos").textContent=nf(rows.reduce((s,[,c])=>s+c.videos,0));$("tViews").textContent=nf(rows.reduce((s,[,c])=>s+c.views,0));
-  const best=rows.find(([,c])=>c.score!=null);$("tBest").textContent=best?best[1].name:"Test chal raha hai";
+  const best=rows.find(([,c])=>c.score!=null);$("tBest").textContent=best?best[1].name:"Testing";
   const max=Math.max(1,...rows.map(([,c])=>c.avg_views_per_day||0));
   $("bars").innerHTML=rows.map(([k,c])=>{const j=c.avg_views_per_day!=null;const w=j?Math.max(4,c.avg_views_per_day/max*100):100;
-   return `<div class="bar"><div class="nm">${best&&best[0]===k?"🏆 ":""}${esc(c.name||k)}<small>${c.format==="learning"?"Learning":"Kahani"} · ${c.videos} video</small></div>
+   return `<div class="bar"><div class="nm">${best&&best[0]===k?"🏆 ":""}${esc(c.name||k)}<small>${c.format==="learning"?"Learning":"Story"} · ${c.videos} video</small></div>
     <div class="track"><div class="fill ${j?"":"test"}" style="width:${w}%"></div></div>
-    <div class="v">${j?nf(c.avg_views_per_day)+"/din":"test"}<small>${nf(c.views)} views</small></div></div>`}).join("");
+    <div class="v">${j?nf(c.avg_views_per_day)+"/day":"test"}<small>${nf(c.views)} views</small></div></div>`}).join("");
   if(st.updated)$("perfUpd").textContent="Update "+new Date(st.updated).toLocaleString("en-GB",{timeZone:"Asia/Karachi",day:"numeric",month:"short",hour:"numeric",minute:"2-digit"});
 }).catch(()=>{});
 }
