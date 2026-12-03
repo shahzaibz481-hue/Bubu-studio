@@ -5,7 +5,7 @@
  "country": "PK",
  "created": "2016-05-20T01:03:49Z",
  "stats": {
-  "viewCount": "4",
+  "viewCount": "5",
   "subscriberCount": "22",
   "hiddenSubscriberCount": false,
   "videoCount": "3"
@@ -21,6 +21,54 @@
  "keywords": "\"kids cartoon\" \"nursery rhymes\" \"toddler learning\" \"baby songs\" \"colors for kids\" \"numbers for kids\" \"abc for kids\" \"funny cartoon\" \"learning videos for kids\" \"bubu toons\"",
  "banner": true,
  "videos": [
+  {
+   "id": "JBW3mhM6DlU",
+   "title": "\u090f\u092c\u0940\u0938\u0940 \u092b\u094b\u0928\u093f\u0915\u094d\u0938 | \u0627\u06d2 \u0628\u06cc \u0633\u06cc \u0641\u0648\u0646\u06a9\u0633 | Hindi Urdu Cartoon | Bubu Toons",
+   "published": "2026-12-03T08:06:31Z",
+   "duration": "PT5M26S",
+   "privacy": "private",
+   "upload": "processed",
+   "reject": null,
+   "publishAt": "2026-12-03T14:00:00Z",
+   "kids": true,
+   "views": 0,
+   "likes": 0,
+   "comments": 0,
+   "tags": 15,
+   "desc_len": 542
+  },
+  {
+   "id": "Lg7Jl5jSfm4",
+   "title": "\u092c\u093e\u0930\u093f\u0936 \u0915\u093e \u092e\u091c\u093c\u093e | \u0628\u0627\u0631\u0634 \u06a9\u0627 \u0645\u0632\u06c1 #shorts #hindicartoon #urducartoon",
+   "published": "2026-12-03T08:06:31Z",
+   "duration": "PT31S",
+   "privacy": "private",
+   "upload": "processed",
+   "reject": null,
+   "publishAt": "2026-12-03T22:00:00Z",
+   "kids": true,
+   "views": 0,
+   "likes": 0,
+   "comments": 0,
+   "tags": 15,
+   "desc_len": 267
+  },
+  {
+   "id": "sAn69zA_GuM",
+   "title": "\u090f\u092c\u0940\u0938\u0940 \u092b\u094b\u0928\u093f\u0915\u094d\u0938 | \u0627\u06d2 \u0628\u06cc \u0633\u06cc \u0641\u0648\u0646\u06a9\u0633 #shorts #hindicartoon #urducartoon",
+   "published": "2026-12-03T08:06:31Z",
+   "duration": "PT27S",
+   "privacy": "private",
+   "upload": "processed",
+   "reject": null,
+   "publishAt": "2026-12-03T17:00:00Z",
+   "kids": true,
+   "views": 0,
+   "likes": 0,
+   "comments": 0,
+   "tags": 15,
+   "desc_len": 276
+  },
   {
    "id": "fk6RoqgfQak",
    "title": "Surprise Birthday Party! (part 1) #shorts #kidscartoon",
@@ -86,5 +134,5 @@
    "desc_len": 1222
   }
  ],
- "checked": "2026-12-03T06:22:38Z"
+ "checked": "2026-12-03T09:16:05Z"
 }
