@@ -27,7 +27,9 @@ def _name_to_key():
 
 
 def posted_videos():
-    """[(video_id, topic_key, kind, batch_date)] for every published video on the dashboard."""
+    """[(video_id, topic_key, kind, batch_date, format)] for every published video on the dashboard.
+    format is song / learning / story (older batches have no formats: guessed from the topic)."""
+    from .writer import LEARN
     if not os.path.exists(BATCHES):
         return []
     d = json.load(open(BATCHES))
@@ -36,11 +38,13 @@ def posted_videos():
     for b in d.get("batches", []):
         links = b.get("links") or {}
         keys = b.get("topic_keys") or {k: names.get(v) for k, v in (b.get("topics") or {}).items()}
+        forms = b.get("formats") or {}
         for item_key, url in links.items():
             vid = _video_id(url)
             topic = keys.get(item_key)
             if vid and topic:
-                rows.append((vid, topic, "main" if item_key == "main" else "short", b.get("date")))
+                fmt = forms.get(item_key) or ("learning" if topic in LEARN else "story")
+                rows.append((vid, topic, "main" if item_key == "main" else "short", b.get("date"), fmt))
     return rows
 
 
@@ -60,6 +64,17 @@ def fetch_stats(ids):
     return out
 
 
+def _blank():
+    return {"videos": 0, "judged": 0, "views": 0, "likes": 0, "vpd_sum": 0.0, "eng_sum": 0.0}
+
+
+def _score(c):
+    c["avg_views_per_day"] = round(c["vpd_sum"] / c["judged"], 1) if c["judged"] else None
+    c["engagement"] = round(c["eng_sum"] / c["judged"], 3) if c["judged"] else None
+    # score: views per day, boosted a little by engagement
+    c["score"] = round(c["avg_views_per_day"] * (1 + 5 * c["engagement"]), 2) if c["judged"] else None
+
+
 def update():
     rows = posted_videos()
     if not rows:
@@ -71,8 +86,8 @@ def update():
         print("stats: could not read YouTube stats:", e)
         return load()
     now = dt.datetime.now(dt.timezone.utc)
-    videos, cats = [], {}
-    for vid, topic, kind, date in rows:
+    videos, cats, forms = [], {}, {}
+    for vid, topic, kind, date, fmt in rows:
         v = s.get(vid)
         if not v:
             continue
@@ -84,29 +99,30 @@ def update():
         live = v["privacy"] == "public" and pub <= now
         vpd = v["views"] / max(age, 1.0) if live else 0.0
         eng = (v["likes"] + 3 * v["comments"]) / max(v["views"], 1)
-        videos.append({"id": vid, "topic": topic, "kind": kind, "views": v["views"], "likes": v["likes"],
+        videos.append({"id": vid, "topic": topic, "kind": kind, "format": fmt, "views": v["views"], "likes": v["likes"],
                        "age_days": round(age, 1), "views_per_day": round(vpd, 1), "live": live})
-        c = cats.setdefault(topic, {"videos": 0, "judged": 0, "views": 0, "likes": 0, "vpd_sum": 0.0, "eng_sum": 0.0})
-        c["videos"] += 1
-        c["views"] += v["views"]; c["likes"] += v["likes"]
-        if live and age >= MIN_AGE_DAYS:
-            c["judged"] += 1; c["vpd_sum"] += vpd; c["eng_sum"] += eng
+        for c in (cats.setdefault(topic, _blank()), forms.setdefault(fmt, _blank()), forms.setdefault(kind, _blank())):
+            c["videos"] += 1
+            c["views"] += v["views"]; c["likes"] += v["likes"]
+            if live and age >= MIN_AGE_DAYS:
+                c["judged"] += 1; c["vpd_sum"] += vpd; c["eng_sum"] += eng
     from .writer import LEARN, info
+    for k, c in list(cats.items()) + list(forms.items()):
+        _score(c)
     for k, c in cats.items():
-        c["name"] = info(k)["en"]
+        try:
+            c["name"] = info(k)["en"]
+        except KeyError:
+            c["name"] = k
         c["format"] = "learning" if k in LEARN else "story"
-        c["avg_views_per_day"] = round(c["vpd_sum"] / c["judged"], 1) if c["judged"] else None
-        c["engagement"] = round(c["eng_sum"] / c["judged"], 3) if c["judged"] else None
-        # score: views per day, boosted a little by engagement
-        c["score"] = round(c["avg_views_per_day"] * (1 + 5 * c["engagement"]), 2) if c["judged"] else None
-    out = {"updated": now.isoformat(timespec="minutes"), "videos": videos, "categories": cats}
+    out = {"updated": now.isoformat(timespec="minutes"), "videos": videos, "categories": cats, "formats": forms}
     json.dump(out, open(STATS, "w"), indent=1)
     print("stats:", {k: c["score"] for k, c in cats.items()})
     return out
 
 
 def load():
-    return json.load(open(STATS)) if os.path.exists(STATS) else {"categories": {}, "videos": []}
+    return json.load(open(STATS)) if os.path.exists(STATS) else {"categories": {}, "formats": {}, "videos": []}
 
 
 if __name__ == "__main__":

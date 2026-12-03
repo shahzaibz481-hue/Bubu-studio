@@ -38,6 +38,8 @@ def wanted():
         for item, url in (b.get("links") or {}).items():
             m = re.search(r"v=([\w-]{11})", url or "")
             t = _topic_key(keys.get(item) or names.get(item, ""))
+            if (b.get("formats") or {}).get(item) == "song":  # song videos keep their own song titles
+                continue
             if m and t:
                 out.append((m.group(1), t, item.startswith("short")))
     return out

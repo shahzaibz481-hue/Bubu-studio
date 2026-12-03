@@ -20,6 +20,7 @@ PLAYLISTS = {  # key: (title, description)
     "fruits": ("Fruits and Vegetables for Kids | Urdu Hindi | Bubu Toons", "Healthy food songs for toddlers. پھل اور سبزیاں | फल और सब्ज़ियाँ"),
     "habits": ("Good Habits for Kids | Achhi Aadatein | Urdu Hindi | Bubu Toons", "Brush, wash hands, tidy up, sleep on time. اچھی عادتیں | अच्छी आदतें"),
     "stories": ("Kids Stories Cartoon | Bachon ki Kahani | Urdu Hindi | Bubu Toons", "Short moral stories for kids with our cartoon friends. بچوں کی کہانیاں | बच्चों की कहानियाँ"),
+    "songs": ("Kids Songs Urdu Hindi | Bachon ke Gaane | Nursery Rhymes | Bubu Toons", "Our own songs for kids: sing, clap and dance along. بچوں کے گانے | बच्चों के गाने"),
     "shorts": ("Bubu Toons Shorts | Kids Cartoon Shorts Urdu Hindi", "Quick fun cartoon Shorts for kids."),
     "weekly": ("Bubu Toons Long Videos | 30 Min Kids Cartoon Compilation Urdu Hindi", "The whole week in one long video: songs, stories and learning."),
 }
@@ -53,6 +54,8 @@ def wanted():
                 continue
             vid = m.group(1)
             t = _topic_key(keys.get(item) or names.get(item, ""))
+            if (b.get("formats") or {}).get(item) == "song":
+                out.append(("songs", vid))
             if item == "weekly":
                 out.append(("weekly", vid)); continue
             if item.startswith("short"):

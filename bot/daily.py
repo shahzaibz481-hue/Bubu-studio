@@ -16,7 +16,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "studio"))
 import engine  # noqa: E402
 
-from . import cast, episode, narrate, research, review, stats as perf, thumbs, writer  # noqa: E402
+from . import cast, episode, narrate, research, review, song, songs, stats as perf, thumbs, viral, writer  # noqa: E402
 
 PKT = dt.timezone(dt.timedelta(hours=5))
 CONFIG = os.path.join(ROOT, "config.json")
@@ -33,6 +33,11 @@ def save(path, obj):
     json.dump(obj, open(path, "w"), indent=1, ensure_ascii=False)
 
 
+def topic_name(t):
+    """English name of a topic key (our special songs like "bus" are not in the writer's tables)."""
+    return song.names(t)[2] if t in songs.SPECIAL_SONGS else writer.info(t)["en"]
+
+
 def write_checked(make, kind, seed, tries=4):
     for k in range(tries):
         story = make(seed + k * 101)
@@ -43,7 +48,7 @@ def write_checked(make, kind, seed, tries=4):
     return story
 
 
-def update_dashboard(batch, today, meta, times, topics):
+def update_dashboard(batch, today, meta, times, topics, formats=None, why=None):
     """docs/batches.json feeds the GitHub Pages dashboard (docs/index.html)."""
     repo = os.environ.get("GITHUB_REPOSITORY", "")
     base = f"https://github.com/{repo}/releases/download/batch-{batch}/"
@@ -60,7 +65,8 @@ def update_dashboard(batch, today, meta, times, topics):
     d["batches"] = [b for b in d["batches"] if b["id"] != batch]
     d["batches"].insert(0, {"id": batch, "date": str(today), "topic_keys": dict(topics), "status": "manual" if d["youtube_upload"] == "manual" else "waiting", "thumb": base + "thumb.jpg",
                             "sheet": base + "review.png",
-                            "topics": {k: writer.info(t)["en"] for k, t in topics.items()}, "items": items})
+                            "topics": {k: topic_name(t) for k, t in topics.items()}, "items": items,
+                            "formats": dict(formats or {}), "why": dict(why or {})})
     d["batches"] = d["batches"][:30]
     save(p, d)
 
@@ -211,6 +217,7 @@ def make_batch(seed_bump=0, dry=False):
 
     # 2. Director + Lyricist
     stats = perf.update() if not dry else perf.load()  # views & likes of everything posted so far
+    rep = viral.run(stats) if not dry else viral.load()  # what is going viral: our channel + the market
     learning_day = research.learning_day(today, stats)
     learn_main = research.pick_learning(history, seed, stats=stats)
     learn_short = research.pick_learning(history, seed + 1, exclude=(learn_main,), stats=stats)
@@ -226,6 +233,21 @@ def make_batch(seed_bump=0, dry=False):
         learn_short = plan.get("learn_short", learn_short)
         story_short = plan.get("story_short", story_short)
         print("calendar:", plan)
+    # viral research, step 1: a topic that clearly wins on OUR channel takes the main slot
+    why = {}
+    own_topics = rep.get("own_topics") or {}
+    recent_mains = [h.get("main") for h in history[-4:]]
+    if len(own_topics) >= 3 and not seed_bump and not os.environ.get("BUBU_TOPIC"):
+        vals = sorted(own_topics.values())
+        best = max(own_topics, key=own_topics.get)
+        if own_topics[best] >= 2 * max(vals[len(vals) // 2], 0.5) and best not in recent_mains:
+            if best in writer.LEARN:
+                learning_day, learn_main = True, best
+            elif best in writer.TOPICS:
+                learning_day, story_main = False, best
+            if best in writer.LEARN or best in writer.TOPICS:
+                why["main"] = f"{topic_name(best)} gets the most views per day on our channel"
+                print("viral main:", best, own_topics[best])
     main_topic, short_topics = story_main, [story_short, story_short]
     day = today.toordinal() + seed_bump
     main_pair = cast.pair_for(day, 0)  # a different pair of friends in every video
@@ -259,8 +281,38 @@ def make_batch(seed_bump=0, dry=False):
         short_topics = [learn_short, short_topics[0]]
         makers = [lambda s, t: writer.Teacher(s).learning_story(t, writer.titles(t, brand, "short"), short=True),
                   lambda s, t: writer.Writer(s).short_story(t, writer.titles(t, brand, "short"))]
-    shorts = [write_checked(lambda s, t=t, m=m: m(s, t), "short", seed + 13 * (i + 1))
-              for i, (t, m) in enumerate(zip(short_topics, makers))]
+    # viral research, step 2: the third upload (short2) is a song or a short, about what is hot now
+    short2_fmt = (plan or {}).get("short2") or "short"
+    if short2_fmt == "short" and today.weekday() != 6 and viral.songs_hot(rep):
+        short2_fmt = "song"; why["format"] = "songs are getting the most views right now"
+    elif short2_fmt == "song" and viral.songs_cold(rep):
+        short2_fmt = "short"; why["format"] = "on our channel songs get fewer views than shorts"
+    if short2_fmt == "song" and not voice:
+        short2_fmt = "short"  # songs need the narrator voice
+    if short2_fmt == "song":
+        allowed = [k for k in list(writer.LEARN) + list(writer.TOPICS) + list(songs.SPECIAL_SONGS) if song.has_song(k)]
+        t2 = (plan or {}).get("song") or short_topics[0]
+    else:
+        allowed = list(writer.TOPICS if learning_day else writer.LEARN)  # must match makers[0]
+        t2 = short_topics[0]
+    recent = recent_mains + [x for h in history[-3:] for x in h.get("shorts", []) if x]
+    recent += [x for h in history[-7:] for x in h.get("shorts", []) if x in songs.SPECIAL_SONGS]  # a special song at most once a week
+    hot = viral.hot_topics(rep, allowed, exclude=recent + [main_topic])
+    if hot and t2 not in hot and t2 not in songs.SPECIAL_SONGS:
+        why["short2"] = f"{topic_name(hot[0])} is trending ({'song' if short2_fmt == 'song' else 'short'})"
+        t2 = hot[0]
+    short_topics = [t2] + short_topics[1:]
+    print("short2:", short2_fmt, t2, why)
+    shorts = []
+    for i, (t, m) in enumerate(zip(short_topics, makers)):
+        if i == 0 and short2_fmt == "song":
+            shorts.append(song.make_song(t, voice, seed + 13, friends=cast.pair_for(today.toordinal() + seed_bump, 1), short=True))
+        else:
+            shorts.append(write_checked(lambda s, t=t, m=m: m(s, t), "short", seed + 13 * (i + 1)))
+    formats = {"main": "learning" if main.get("format") == "learning" else "story"}
+    formats["short1"] = formats["main"]
+    formats["short2"] = "song" if short2_fmt == "song" else ("story" if learning_day else "learning")  # = makers[0]
+    formats["short3"] = "learning" if learning_day else "story"
     for st in [main] + shorts:
         st["brand"] = brand
     cast.apply(main, main_pair)
@@ -341,9 +393,17 @@ def make_batch(seed_bump=0, dry=False):
         files["weekly"] = wk[0]
     topics = {"main": main_topic, "short1": main_topic, "short2": short_topics[0], "short3": short_topics[1], "weekly": main_topic}
     topics = {k: v for k, v in topics.items() if k in files}
-    meta = {"batch": batch, "brand": brand, "topics": topics, "research": report, "problems": problems, "items": {}}
+    formats = {k: v for k, v in formats.items() if k in files}
+    if wk:
+        formats["weekly"] = "weekly"
+    meta = {"batch": batch, "brand": brand, "topics": topics, "formats": formats, "viral": why, "research": report,
+            "problems": problems, "items": {}}
     for key in files:
         kind = "main" if key == "main" else "short"
+        if formats.get(key) == "song":
+            meta["items"][key] = {"file": files[key], "title": song.title(topics[key], brand, kind),
+                                  "description": song.description(topics[key], brand, kind), "tags": song.tags(topics[key], brand, kind)}
+            continue
         meta["items"][key] = {"file": files[key], "title": writer.titles(topics[key], brand, kind),
                               "description": writer.description(topics[key], brand, kind), "tags": writer.tags(topics[key], brand, kind)}
     if voice:  # Hindi + Urdu posting text, subtitles in both scripts
@@ -353,9 +413,13 @@ def make_batch(seed_bump=0, dry=False):
             it = meta["items"][key]
             cast.use(pair_of.get(key, main_pair))
             it["cast"] = [f["names"][2] for f in pair_of.get(key, main_pair)]
-            it["title"] = narrate.title(topics[key], brand, kind, mins if kind == "main" and len(chapters) > 1 else None)
-            it["description"] = narrate.description(topics[key], brand, kind, chapter_text(chapters) if kind == "main" and len(chapters) >= 3 else "")
-            it["tags"] = narrate.tags(topics[key], brand, kind)
+            if formats.get(key) == "song":
+                it["title"], it["description"], it["tags"] = (song.title(topics[key], brand, kind), song.description(topics[key], brand, kind),
+                                                              song.tags(topics[key], brand, kind))
+            else:
+                it["title"] = narrate.title(topics[key], brand, kind, mins if kind == "main" and len(chapters) > 1 else None)
+                it["description"] = narrate.description(topics[key], brand, kind, chapter_text(chapters) if kind == "main" and len(chapters) >= 3 else "")
+                it["tags"] = narrate.tags(topics[key], brand, kind)
             for sc in ("hi", "ur"):
                 fn = f"{key}.{sc}.srt"
                 open(os.path.join(out, fn), "w").write(narrate.srt(srts.get(key, []), sc))
@@ -395,7 +459,10 @@ def make_batch(seed_bump=0, dry=False):
 
     # 6. ask the owner: GitHub Issue (default) or Telegram (if its secrets are set)
     times = cfg.get("times", {})
-    topics_line = f"main topic **{writer.info(main_topic)['en']}**, shorts: {', '.join(writer.info(t)['en'] for t in short_topics)}"
+    topics_line = (f"main topic **{topic_name(main_topic)}**, shorts: "
+                   + ", ".join(("🎵 " if i == 0 and formats.get("short2") == "song" else "") + topic_name(t) for i, t in enumerate(short_topics)))
+    if why:
+        topics_line += "\n\n🔥 Viral research: " + "; ".join(why.values())
     if os.environ.get("TELEGRAM_BOT_TOKEN") and os.environ.get("TELEGRAM_CHAT_ID"):
         from . import telegram as tg
         lines = [f"<b>🎬 {brand}: aaj ki videos tayyar hain ({today})</b>", "", "🔎 " + topics_line.replace("**", ""), ""]
@@ -414,11 +481,12 @@ def make_batch(seed_bump=0, dry=False):
     else:
         print("manual YouTube mode: videos are on the dashboard with Download/Copy buttons")
 
-    update_dashboard(batch, today, meta, times, topics)
+    update_dashboard(batch, today, meta, times, topics, formats, why)
     state = load(STATE, {"offset": 0, "batches": {}})
     state["batches"][batch] = {"status": "waiting", "created": dt.datetime.now(PKT).isoformat()}
     save(STATE, state)
-    history.append({"date": str(today), "batch": batch, "main": main_topic, "shorts": short_topics, "status": "waiting"})
+    history.append({"date": str(today), "batch": batch, "main": main_topic, "shorts": short_topics, "formats": formats,
+                    "viral": why, "status": "waiting"})
     save(HISTORY, history)
     return out, meta
 

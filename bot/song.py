@@ -25,7 +25,13 @@ def _sung(wav, fit):
     return out, dur / tempo
 
 
-def make_song(topic, voice, seed, friends=None, mood="party"):
+def has_song(topic):
+    return topic in songs.SPECIAL_SONGS or bool(songs.song_for(topic))
+
+
+def make_song(topic, voice, seed, friends=None, mood="party", short=False):
+    """Full song (~75s, for a main/long video) or, with short=True, a Shorts cut:
+    intro, verse, chorus, ending (~40s, under the 60s Shorts limit)."""
     import music2
     if topic in songs.SPECIAL_SONGS:
         mood = songs.SPECIAL_SONGS[topic].get("music", mood)
@@ -66,7 +72,8 @@ def make_song(topic, voice, seed, friends=None, mood="party"):
                 sc["props"].append({"type": kd, "color": c, "x": [[li * per, -0.35], [li * per + per, 1.35]] if li % 2 == 0 else [[li * per, 1.35], [li * per + per, -0.35]],
                                     "size": 0.34, "start": li * per, "end": li * per + per, "behind": True, "pop_in": False})
                 sc.setdefault("sfx", []).append([li * per + per * 0.45, "ding", 0.5])
-            sc["characters"]["dudi"]["x"], sc["characters"]["damdam"]["x"] = 0.22, 0.78
+            # leave the middle of the road to the vehicle (a vertical Short shows less width)
+            sc["characters"]["dudi"]["x"], sc["characters"]["damdam"]["x"] = (0.33, 0.67) if short else (0.22, 0.78)
         for j, (kd, c) in enumerate(items[:3] if not vehicle else []):
             p = {"type": kd, "color": c, "x": [0.15, 0.5, 0.85][j], "size": 0.1, "start": 0.2 + j * 0.3}
             if kd in floaty:
@@ -94,8 +101,72 @@ def make_song(topic, voice, seed, friends=None, mood="party"):
 
     bg = T["bg"]
     cbg = bg if vehicle else "party"  # a bus song stays on the road
-    scenes = [instrumental(bg, "intro"), scene(verse, bg, 0, "verse"), scene(chorus, cbg, 1, "chorus"),
-              instrumental(cbg, "break"), scene(verse2, bg, 2, "verse"), scene(chorus, cbg, 3, "chorus"), instrumental(bg, "end")]
+    if short:
+        scenes = [instrumental(bg, "intro"), scene(verse, bg, 0, "verse"), scene(chorus, cbg, 1, "chorus"), instrumental(bg, "end")]
+    else:
+        scenes = [instrumental(bg, "intro"), scene(verse, bg, 0, "verse"), scene(chorus, cbg, 1, "chorus"),
+                  instrumental(cbg, "break"), scene(verse2, bg, 2, "verse"), scene(chorus, cbg, 3, "chorus"), instrumental(bg, "end")]
     story = {"title": "", "music": mood, "seed": seed, "music_seed": 2024, "song": True, "scenes": scenes, "topic": topic,
              "narrated": True, "outro": True, "intro": True}
     return cast.apply(story, friends) if friends else story
+
+
+# ------------------------------------------------------------------ posting text for song videos
+SONG_TAGS = ["kids songs", "nursery rhymes", "hindi rhymes", "urdu poems for kids", "bachon ki nazmein",
+             "balgeet", "baby songs", "kids songs hindi", "urdu nursery rhymes", "toddler songs"]
+
+
+def names(topic):
+    """(hindi, urdu, english) name of a song's topic."""
+    if topic in songs.SPECIAL_SONGS:
+        return songs.SPECIAL_SONGS[topic]["title"]
+    hi, ur, en = narrate.names(topic)
+    if topic in narrate.LEARN_NAME:
+        hi, ur = narrate.LEARN_NAME[topic]
+    return hi, ur, en
+
+
+def song_name(topic):
+    """English song name parents search for, e.g. 'Colors Song', 'Rain Song', 'Bubu Bus Song'."""
+    hi, ur, en = names(topic)
+    lead = narrate.SEARCH.get(topic, "")
+    lead = next((p for p in lead.split(" | ") if "Song" in p), "") or (en if en.endswith("Song") else f"{en} Song")
+    return lead.replace(" for Kids", "")
+
+
+def title(topic, brand, kind="short"):
+    hi, ur, en = names(topic)
+    lead = song_name(topic) + " for Kids"
+    tail = " #shorts #kidssongs" if kind != "main" else f" | {brand}"
+    for t in (f"{lead} | {ur} کا گانا | {hi} का गाना{tail}", f"{lead} | {ur} کا گانا{tail}", f"{lead}{tail}"):
+        if len(t) <= 100:
+            return t
+    return t[:100]
+
+
+def lyrics_roman(topic):
+    if topic in songs.SPECIAL_SONGS:
+        return [l[2] for l in songs.SPECIAL_SONGS[topic]["chorus"]]
+    return [l[2] for l in (songs.song_for(topic) or [])]
+
+
+def description(topic, brand, kind="short"):
+    hi, ur, en = names(topic)
+    A, B = narrate.NAMES["dudi"], narrate.NAMES["damdam"]
+    words = "\n".join("🎵 " + l.format(a=A[2], b=B[2]) for l in lyrics_roman(topic))
+    tagline = "#kidssongs #nurseryrhymes #urducartoon #hindicartoon #" + brand.replace(" ", "").lower()
+    return (f"🎶 {hi} का गाना! {A[0]} और {B[0]} के साथ गाओ और नाचो!\n"
+            f"🎶 {ur} کا گانا! {A[1]} اور {B[1]} کے ساتھ گاؤ اور ناچو!\n\n{words}\n\n"
+            f"Our own {song_name(topic)} for kids in Hindi & Urdu: sing, clap and dance along. New songs every week!\n\n"
+            + ("#shorts " if kind != "main" else "") + tagline)
+
+
+def tags(topic, brand, kind="short"):
+    base = narrate.tags(topic if topic not in songs.SPECIAL_SONGS else "vehicles", brand, kind)
+    hi, ur, en = names(topic)
+    out = []
+    nm = song_name(topic).lower()
+    for t in (["shorts"] if kind != "main" else []) + [nm, f"{nm} for kids", f"{nm} hindi urdu"] + SONG_TAGS + base:
+        if t not in out:
+            out.append(t)
+    return out

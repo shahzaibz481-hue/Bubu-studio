@@ -16,6 +16,9 @@ SEASON = {  # story topics that fit each month (Pakistan weather / events)
 # weekly rhythm (Mon..Sun): learning days carry most views, stories bring variety
 WEEK = ["learn", "story", "learn", "story", "learn", "learn", "story"]
 STAR = ["phonics", "colors", "numbers"]  # the biggest kids' searches get the most slots
+# third upload (short2): a song video on 5 days of 7 (kids' songs are the most-watched format), a story/learning short
+# on the others. Every second Saturday it is our own Bubu Bus song. The daily research can still swap these.
+SHORT2 = ["song", "song", "short", "song", "song", "song", "short"]
 
 
 def build(start, days):
@@ -39,8 +42,11 @@ def build(start, days):
         story_short = pick(pool)
         learn_short = next(LEARN[(li + j) % len(LEARN)] for j in range(3, 11) if LEARN[(li + j) % len(LEARN)] != main)
         li += 1
-        out[str(d)] = {"main": main, "kind": "learning" if kind == "learn" else "story",
-                       "learn_short": learn_short, "story_short": story_short}
+        day = {"main": main, "kind": "learning" if kind == "learn" else "story",
+               "learn_short": learn_short, "story_short": story_short, "short2": SHORT2[d.weekday()]}
+        if day["short2"] == "song":  # the song is about the day's other-format topic
+            day["song"] = "bus" if d.weekday() == 5 and (d.toordinal() // 7) % 2 == 0 else (story_short if kind == "learn" else learn_short)
+        out[str(d)] = day
     return out
 
 
@@ -57,7 +63,9 @@ if __name__ == "__main__":
            "story": {k: [l[2] for l in v] for k, v in songs.STORY_SONGS.items()},
            "learn_ur": {k: [l[1] for l in v] for k, v in songs.LEARN_SONGS.items()},
            "story_ur": {k: [l[1] for l in v] for k, v in songs.STORY_SONGS.items()},
-           "chorus": songs.CHORUS_ROMAN}
+           "chorus": songs.CHORUS_ROMAN,
+           "special": {k: [l[2] for l in v["chorus"]] for k, v in songs.SPECIAL_SONGS.items()},
+           "special_names": {k: v["title"][2] for k, v in songs.SPECIAL_SONGS.items()}}
     json.dump({"start": str(start), "days": cal, "names": names, "songs": lyr}, open("docs/calendar.json", "w"),
               indent=1, ensure_ascii=False)
     print(len(cal), "days", list(cal.items())[:3])

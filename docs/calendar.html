@@ -42,6 +42,10 @@ h2{font-size:22px;letter-spacing:-.4px;margin:34px 0 12px}
 details{margin-top:6px}summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--soft)}
 .lyr{margin:6px 0 0;padding:10px 12px;border-radius:12px;background:var(--glass2);font-size:14px}
 .lyr p{margin:0}.ur{font-family:"Noto Nastaliq Urdu",serif;direction:rtl;text-align:right;line-height:2.1;font-size:14px;margin-top:6px!important;color:var(--soft)}
+.rs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.rs ol{margin:6px 0 0;padding-left:20px}.rs li{margin:2px 0}.rs .card p{margin:0;color:var(--soft);font-size:14px}
+.bar{height:8px;border-radius:999px;background:var(--glass2);overflow:hidden;margin-top:4px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--a1),var(--a2))}
+.tag.song{color:var(--a1);background:color-mix(in srgb,var(--a1) 16%,transparent)}
 .songs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
 .songs .card h3{margin:0 0 6px;font-size:15.5px}
 .songs .card p{margin:0}
@@ -64,8 +68,12 @@ footer{color:var(--soft);font-size:13px;text-align:center;margin-top:40px}
  <div class="card"><span class="num">4</span><b>Don't like a set?</b><p>Tap <b>↻ New</b> for a fresh set with other topics, or <b>✕ Cancel</b> to skip the day. The calendar carries on tomorrow.</p></div>
  <div class="card"><span class="num">5</span><b>Want a different topic?</b><p>Dashboard → <b>＋ New set</b> → "Run workflow" and type a topic (e.g. colors, animals, rain).</p></div>
  <div class="card"><span class="num">7</span><b>New friends in every video</b><p>12 cartoon kids (Ali, Sara, Zain, Inaya, Hamza, Zoya, Ayaan, Hania, Rayan, Anaya, Arham, Mahi), and the balls, fruit, clouds, cups and trees around them smile and blink too. Every video gets its own pair, and tomorrow's videos use different friends. Each main video also has funny moments: slips, bonks, sneezes, hiccups, peekaboo and more.</p></div>
+ <div class="card"><span class="num">8</span><b>🎵 Songs + 🔥 viral research</b><p>On 5 days a week the third upload is one of our own songs. Every morning the studio also checks what is getting views — on our channel first, then the most-watched Hindi/Urdu kids videos of the last 30 days — and swaps the day's Short (and the main video, once our own numbers show a clear winner) for what is hot.</p></div>
  <div class="card"><span class="num">6</span><b>Limits to remember</b><p>One set per day (free vidIQ allows 3 YouTube uploads a day). All music, songs and characters are our own — no copyright risk.</p></div>
 </div>
+
+<h2>🔥 What's going viral</h2>
+<div class="rs" id="research"><div class="card"><p>The first research report appears after tomorrow morning's run.</p></div></div>
 
 <h2>Daily plan</h2>
 <div class="tabs" id="tabs"></div>
@@ -98,7 +106,7 @@ fetch("calendar.json?"+Date.now()).then(r=>r.json()).then(c=>{
       const dd=new Date(d+"T12:00:00");const cls=d===todayPK?" today":d<todayPK?" past":"";
       return `<div class="day${cls}"><div class="dt">${dd.toLocaleDateString("en-GB",{day:"numeric",month:"short"})}<small>${dd.toLocaleDateString("en-GB",{weekday:"short"})}</small></div>
        <div><span class="mn">🎬 ${nm(v.main,v.kind)}</span><span class="tag ${v.kind}">${v.kind==="learning"?"Learning":"Story"}</span>${d===todayPK?'<span class="tag now">Today</span>':""}
-       <div class="sh">📱 Shorts: ${nm(v.learn_short,"learning")} · ${nm(v.story_short,"story")}</div>
+       <div class="sh">📱 Short 1: a cut of the main video · Short 2: ${v.short2==="song"?`<span class="tag song">🎵 Song</span> ${v.song in (S.special_names||{})?esc(S.special_names[v.song]):(v.kind==="learning"?nm(v.song,"story"):nm(v.song,"learning"))}`:(v.kind==="learning"?nm(v.story_short,"story"):nm(v.learn_short,"learning"))}</div>
        <details><summary>Song of the day</summary>${song(v.main,v.kind)}</details></div></div>`}).join("");
   };
   $("tabs").onclick=e=>{const b=e.target.closest("[data-m]");if(b){cur=b.dataset.m;render()}};
@@ -111,6 +119,21 @@ fetch("calendar.json?"+Date.now()).then(r=>r.json()).then(c=>{
     Object.keys(S.story||{}).map(k=>card("📖 "+(N[k]||k),S.story[k],S.story_ur[k])).join("");
 }).catch(()=>{$("days").innerHTML='<div class="card">Calendar did not load — please refresh.</div>'});
 }
+</script>
+<script>
+fetch("research.json?"+Date.now()).then(r=>r.ok?r.json():null).then(R=>{
+  if(!R)return;
+  const e=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const rk=Object.entries(R.ranking||{}).slice(0,8),top=rk.length?rk[0][1]:1;
+  const pct=x=>x==null?"–":Math.round(x*100)+"%";
+  const fmt=n=>n>=1e6?(n/1e6).toFixed(1)+"M":n>=1e3?Math.round(n/1e3)+"K":n;
+  document.getElementById("research").innerHTML=
+   `<div class="card"><b>Hot topics right now</b>${rk.length?`<ol>${rk.map(([k,v])=>`<li>${e((R.names||{})[k]||k)}<div class="bar"><i style="width:${Math.max(6,v/top*100)}%"></i></div></li>`).join("")}</ol>`:"<p>No data yet.</p>"}</div>`+
+   `<div class="card"><b>Formats</b><p>Songs: ${pct(R.song_share)} of the market's views · Shorts: ${pct(R.short_share)}</p>`+
+   `<p style="margin-top:6px">Our channel: ${Object.keys(R.own_formats||{}).length?Object.entries(R.own_formats).map(([k,v])=>e(k)+" "+v).join(" · "):"not enough views yet (videos are judged after 2 days)"}</p>`+
+   `<p style="margin-top:6px">Updated ${e((R.updated||"").replace("T"," "))} UTC · ${R.scanned||0} videos scanned</p></div>`+
+   `<div class="card"><b>Most-watched kids videos (30 days)</b><ol>${(R.top_videos||[]).slice(0,8).map(v=>`<li>${e(v.title)} <span style="color:var(--soft)">· ${fmt(v.views_per_day)}/day${v.song?" · 🎵":""}</span></li>`).join("")}</ol></div>`;
+}).catch(()=>{});
 </script>
 </body>
 </html>
