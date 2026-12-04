@@ -277,8 +277,8 @@ dialog.ed::backdrop{background:rgba(0,0,0,.55)}
    <div class="label"><span class="fbdot">f</span> Facebook Page · <span id="fbName">Page</span> <span id="fbUpd" style="margin-left:auto;font-weight:700"></span></div>
    <div class="fbhead">
     <div class="kpi"><small>Followers</small><b id="fbFollowers">0</b></div>
-    <div class="kpi"><small>Total video views</small><b id="fbViews">0</b></div>
-    <div class="kpi"><small>Videos / Reels</small><b id="fbCount">0</b></div>
+    <div class="kpi"><small>Our video views</small><b id="fbViews">0</b></div>
+    <div class="kpi"><small>Our videos / Reels</small><b id="fbCount">0</b></div>
    </div>
    <div class="alerts" id="fbAlerts"></div>
    <ul class="vlist" id="fbList"></ul>
@@ -516,8 +516,12 @@ const loadFb=()=>fetch("facebook.json?"+Date.now()).then(r=>r.ok?r.json():null).
   const al=[];if(f.error)al.push(["","Facebook did not answer: "+f.error+" — the Page token may need a refresh (SETUP_URDU.md, Step 4)."]);
   if((f.videos||[]).some(v=>v.views==null&&v.published!==false))al.push(["info","Some view counts are hidden: the Page token needs the “read_insights” permission to show them."]);
   $("fbAlerts").innerHTML=al.map(([c,t])=>`<div class="alert ${c}">${c===""?"⚠️":"ℹ️"} <span>${esc(t)}</span></div>`).join("");
-  $("fbList").innerHTML=(f.videos||[]).map(v=>{const sch=v.published===false&&v.scheduled;
-    return `<li><a href="${esc(safe(v.url))}" target="_blank" rel="noopener">${esc(v.title||v.id)}</a><span class="vs ${sch?"sched":"public"}">${sch?"⏰ "+esc(pkt(v.scheduled*1000)):"Live"}</span>
+  const ours=(f.videos||[]).filter(v=>v.batch),old=(f.videos||[]).length-ours.length;
+  if(old)al.push(["",`${old} old videos on this Page are not kids content (naats, cricket, politics). The Page's ${nf(f.followers)} followers came for those, so Facebook shows our cartoons to people who don't want them. Hide those old posts or use a fresh kids-only Page.`]);
+  $("fbAlerts").innerHTML=al.map(([c,t])=>`<div class="alert ${c}">${c===""?"⚠️":"ℹ️"} <span>${esc(t)}</span></div>`).join("");
+  $("fbCount").textContent=nf(ours.length);
+  $("fbList").innerHTML=ours.map(v=>{const sch=v.published===false&&v.scheduled,when=typeof v.scheduled==="number"?v.scheduled*1000:v.scheduled;
+    return `<li><a href="${esc(safe(v.url))}" target="_blank" rel="noopener">${esc(v.title||v.id)}</a><span class="vs ${sch?"sched":"public"}">${sch?"⏰ "+esc(pkt(when)):"Live"}</span>
      <div class="m"><span>👁 ${v.views==null?"—":nf(v.views)}</span><span>❤ ${nf(v.likes)}</span><span>💬 ${nf(v.comments)}</span><span>${esc(v.created?pkt(v.created):"")}</span></div></li>`}).join("")||`<li><span>No Facebook videos yet</span></li>`;
   fillStats()}).catch(()=>{});
 loadFb();setInterval(loadFb,120000);

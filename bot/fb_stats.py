@@ -84,7 +84,7 @@ def run():
         row["views"] = video_views(vid, token)
         out["videos"].append(row)
     out["videos"].sort(key=lambda r: r.get("created") or "", reverse=True)
-    out["total_views"] = sum(r.get("views") or 0 for r in out["videos"])
+    out["total_views"] = sum(r.get("views") or 0 for r in out["videos"] if r.get("batch"))
     hist = old.get("history", [])
     hour = out["updated"][:13] + ":00Z"
     if out.get("followers") is not None and (not hist or hist[-1]["t"] != hour):
