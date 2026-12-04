@@ -58,7 +58,12 @@ def facebook_upload(path, title, description, publish_at):
         data.update(published="false", scheduled_publish_time=str(ts))
     with open(path, "rb") as f:
         r = requests.post(f"{GRAPH}/{page}/videos", data=data, files={"source": f}, timeout=900)
-    r.raise_for_status()
+    if not r.ok:  # show Facebook's own reason (permission, token type ...)
+        try:
+            err = r.json().get("error", {})
+            raise RuntimeError(f"{r.status_code} {err.get('code')}/{err.get('error_subcode')}: {err.get('message')}")
+        except ValueError:
+            r.raise_for_status()
     return f"https://facebook.com/{r.json().get('id')}"
 
 
