@@ -1,60 +1,65 @@
 {
- "updated": "2026-12-04T16:33Z",
+ "updated": "2026-12-04T16:37Z",
  "generic": [
   "urdu cartoon",
   "urdu cartoon story",
   "urdu cartoon for kids",
-  "urdu cartoon movie",
   "urdu cartoon kahaniyan",
   "urdu cartoon poems",
   "urdu cartoon shorts",
-  "urdu cartoon movies full in hindi",
-  "urdu cartoon islamic",
   "urdu cartoon new",
-  "urdu cartoon episode 13",
-  "urdu cartoon part 14",
-  "urdu cartoon episode",
   "urdu cartoons for baby",
-  "urdu cartoon episode 12",
   "urdu cartoon kahani",
   "urdu cartoon short",
   "urdu cartoon song",
   "hindi cartoon",
-  "hindi cartoon story"
+  "hindi cartoon story",
+  "hindi cartoon video",
+  "hindi cartoon horror story",
+  "hindi cartoon wala",
+  "hindi cartoon bhejo",
+  "hindi cartoon song",
+  "hindi cartoon story new",
+  "hindi cartoons"
  ],
  "today": {
   "main": [
    "abc phonics song for kids",
    "alphabet phonics song for kids",
    "abc phonics song for toddlers",
-   "abc phonics song kidstv123",
-   "abc phonics song kidsone",
    "alphabet phonics song for toddlers",
-   "abc phonics song 2 kidstv123",
-   "abc phonics hindi"
+   "abc phonics hindi",
+   "abc phonics song hindi",
+   "abc phonics sound hindi",
+   "abc phonics ke sath"
   ],
   "short1": [
    "abc phonics song for kids",
    "alphabet phonics song for kids",
    "abc phonics song for toddlers",
-   "abc phonics song kidstv123",
-   "abc phonics song kidsone",
    "alphabet phonics song for toddlers",
-   "abc phonics song 2 kidstv123",
-   "abc phonics hindi"
+   "abc phonics hindi",
+   "abc phonics song hindi",
+   "abc phonics sound hindi",
+   "abc phonics ke sath"
   ],
   "short2": [
    "machli song",
-   "machli song sunny",
-   "machli song punjabi",
    "machli song video",
    "machli song dance",
-   "machli song bhojpuri",
    "machli song shorts",
    "machli song in hindi"
   ]
  },
  "log": [
+  {
+   "t": "2026-12-04T16:37Z",
+   "text": "Facebook comment failed: (#200) The permission(s) pages_read_user_content,pages_manage_engagement are not available. It could because either they are deprecated or n (the Page token may need pages_manage_engagement)"
+  },
+  {
+   "t": "2026-12-04T16:37Z",
+   "text": "Research: 587 search phrases found for 38 topics (top now: urdu cartoon, urdu cartoon story, urdu cartoon for kids)"
+  },
   {
    "t": "2026-12-04T16:33Z",
    "text": "Facebook comment failed: (#200) The permission(s) pages_read_user_content,pages_manage_engagement are not available. It could because either they are deprecated or n (the Page token may need pages_manage_engagement)"
