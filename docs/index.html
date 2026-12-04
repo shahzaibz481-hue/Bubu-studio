@@ -288,7 +288,7 @@ html[data-plat=yt] .p-fb,html[data-plat=fb] .p-yt{display:none!important}
 
 <main class="wrap">
  <div class="slicer" id="slicer" role="tablist" aria-label="Platform">
-  <button type="button" role="tab" data-p="all">Sab</button>
+  <button type="button" role="tab" data-p="all">All</button>
   <button type="button" role="tab" data-p="yt"><span class="ytd"></span> YouTube</button>
   <button type="button" role="tab" data-p="fb"><span class="fbdot">f</span> Facebook</button>
  </div>
@@ -318,11 +318,11 @@ html[data-plat=yt] .p-fb,html[data-plat=fb] .p-yt{display:none!important}
    <ul class="vlist" id="vlist"></ul>
   </section>
   <section class="card c-say" id="sayCard" hidden>
-   <div class="label">💬 Bolo aur badlo · type karein ya 🎤 dabakar bolein (koi AI nahi, bilkul free)</div>
-   <div class="sayrow"><textarea id="sayIn" rows="2" placeholder="Misal: main ka time 8 baje kar do"></textarea><button type="button" class="mic" id="sayMic" aria-label="Bol kar likhein">🎤</button></div>
+   <div class="label">💬 Say it, change it · type, or tap 🎤 and speak (no AI, completely free)</div>
+   <div class="sayrow"><textarea id="sayIn" rows="2" placeholder="Example: main time 8 pm"></textarea><button type="button" class="mic" id="sayMic" aria-label="Speak instead of typing">🎤</button></div>
    <div class="sayex" id="sayEx"></div>
    <ul class="plan" id="sayPlan"></ul>
-   <div class="sayact"><span class="saymsg" id="sayMsg"></span><button type="button" id="sayKey">🔑 Ek dafa connect</button><button type="button" class="go" id="sayGo" hidden>✓ Haan, yeh kar do</button></div>
+   <div class="sayact"><span class="saymsg" id="sayMsg"></span><button type="button" id="sayKey">🔑 Connect once</button><button type="button" class="go" id="sayGo" hidden>✓ Yes, do it</button></div>
   </section>
   <section class="card c-main">
    <div class="label"><span class="status s-waiting" id="statusPill"><i></i>Loading…</span><span id="dayTitle"></span></div>
@@ -355,7 +355,7 @@ html[data-plat=yt] .p-fb,html[data-plat=fb] .p-yt{display:none!important}
     <div><label for="sT2">Short 2 time</label><input type="time" id="sT2"></div>
     <div><label for="sTopic">Next set's topic</label><input id="sTopic" list="topicList" placeholder="auto (research picks)"><datalist id="topicList"></datalist></div>
     <div class="wide"><label for="sC1">Characters in every video</label><div style="display:flex;gap:8px"><select id="sC1"></select><select id="sC2"></select></div></div>
-    <div class="wide"><label for="sYt">YouTube upload</label><select id="sYt"><option value="vidiq">vidIQ via Claude (automatic, uses Claude)</option><option value="manual">Khud upload: Download + Copy (no AI, free)</option><option value="api">GitHub khud (only after Google audit)</option></select></div>
+    <div class="wide"><label for="sYt">YouTube upload</label><select id="sYt"><option value="vidiq">vidIQ via Claude (automatic, uses Claude)</option><option value="manual">Upload myself: Download + Copy (no AI, free)</option><option value="api">GitHub khud (only after Google audit)</option></select></div>
     <div class="wide" style="display:flex;justify-content:flex-end;align-items:end"><button type="button" class="go" id="sSave">Save settings</button></div>
    </div>
    <p class="dock-hint" style="text-align:left" id="sHint">Times are Pakistan time. Changes apply from the next set.</p>
@@ -521,8 +521,8 @@ const openIssue=async(repo,title,obj)=>{
   const tok=getTok();
   if(tok){const body=obj?"Dashboard change:\n\n```json\n"+JSON.stringify(obj,null,1)+"\n```":"From the dashboard.";
     const r=await fetch(`https://api.github.com/repos/${repo}/issues`,{method:"POST",headers:{Authorization:"Bearer "+tok,Accept:"application/vnd.github+json","Content-Type":"application/json"},body:JSON.stringify({title,body})});
-    if(r.ok){toast("✓ Bhej diya. 2-4 minute mein dashboard par nazar aa jayega.");return true}
-    toast("GitHub ne mana kar diya ("+r.status+"). Key dobara connect karein.");if(r.status===401)put("bt-gh","");}
+    if(r.ok){toast("✓ Sent. It will show on the dashboard in 2-4 minutes.");return true}
+    toast("GitHub ne mana kar diya ("+r.status+"). Please connect the key again.");if(r.status===401)put("bt-gh","");}
   if(!obj){window.open(`https://github.com/${repo}/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent("From the dashboard.")}`,"_blank","noopener");return false}
   let u=issueUrl(repo,title,obj);
   if(u.length>7800){const body="```json\n"+JSON.stringify(obj)+"\n```";try{await navigator.clipboard.writeText(body)}catch(e){}
@@ -567,7 +567,7 @@ const W={ // each concept → words that mean it (Roman, Hindi, Urdu)
  approve:["approve","approved","post kar do","post karo","अप्रूव","पोस्ट कर दो","اپروو","پوسٹ کر دو"],
  cancel:["cancel","mat post","कैंसल","کینسل"],
  redo:["naya set","new set","redo","dobara bana","नया सेट","दोबारा","نیا سیٹ","دوبارہ"],
- manual:["khud upload","manual","खुद अपलोड","خود اپلوڈ","bina ai","बिना एआई","بغیر اے آئی"],
+ manual:["khud upload","manual","myself","by hand","upload it myself","खुद अपलोड","خود اپلوڈ","bina ai","बिना एआई","بغیر اے آئی"],
  vidiq:["vidiq","vid iq","वीडियो आईक्यू","वीडियोआईक्यू","ویڈ آئی کیو"],
  add:["add","daalo","dalo","jodo","laga do","shamil","जोड़ो","डालो","ऐड","ایڈ","ڈالو","شامل"],
  remove:["hatao","hata do","remove","nikalo","हटाओ","हटा दो","निकालो","ہٹاؤ","ہٹا دو"],
@@ -616,38 +616,38 @@ function findCast(t){if(!OPT)return[];const L=t.toLowerCase(),out=[];
 const NAMEV={main:"Main video",short1:"Short 1",short2:"Short 2",short3:"Short 3",weekly:"Weekly"};
 function parseLine(raw,b){const full=raw.toLowerCase().trim();if(!full)return null;
   const ci=raw.search(/[:：]/),t=ci>=0?raw.slice(0,ci).toLowerCase():full; // what to do is before the colon, the new text after it
-  if(has(t,W.approve)&&!has(t,W.title))return{cmd:"APPROVE",say:"Aaj ka set approve: YouTube + Facebook par post"};
-  if(has(t,W.cancel)&&!has(t,W.title))return{cmd:"CANCEL",say:"Aaj ka set cancel"};
-  if(has(t,W.redo)&&!has(t,W.title)&&!has(t,W.topic))return{cmd:"REDO",say:"Naya set banao (purana hata kar)"};
-  if(has(t,W.manual))return{settings:{youtube_upload:"manual"},say:"YouTube: khud upload (Download + Copy), koi AI nahi"};
+  if(has(t,W.approve)&&!has(t,W.title))return{cmd:"APPROVE",say:"Approve today's set: post on YouTube + Facebook"};
+  if(has(t,W.cancel)&&!has(t,W.title))return{cmd:"CANCEL",say:"Cancel today's set"};
+  if(has(t,W.redo)&&!has(t,W.title)&&!has(t,W.topic))return{cmd:"REDO",say:"Make a new set (replaces today's)"};
+  if(has(t,W.manual))return{settings:{youtube_upload:"manual"},say:"YouTube: upload myself (Download + Copy), no AI"};
   if(has(t,W.vidiq)&&/upload|अपलोड|اپلوڈ|post|पोस्ट/.test(t))return{settings:{youtube_upload:"vidiq"},say:"YouTube: vidIQ via Claude"};
-  if(has(t,W.cast)||(ci<0&&findCast(t).length>=2)){if(has(full,W.every))return{settings:{fixed_cast:[]},say:"Characters: har video mein naye"};
-    const c=findCast(full);if(c.length>=2&&c[0]!==c[1])return{settings:{fixed_cast:c.slice(0,2)},say:"Characters har video mein: "+c.slice(0,2).map(k=>(OPT.cast.find(x=>x.key===k)||{}).name).join(" + ")};
-    return{bad:"Do characters ke naam batayen, misal: characters Sara aur Zoya"}}
-  if(has(t,W.topic)){if(/auto|khud|research/.test(full))return{settings:{next_topic:""},say:"Agla topic: research khud chunegi"};
-    const k=findTopic(ci>=0?full.slice(ci+1):full);return k?{settings:{next_topic:k},say:"Agle set ka topic: "+OPT.topics[k]}:{bad:"Yeh topic list mein nahi mila. Settings mein topic box se chunein."}}
+  if(has(t,W.cast)||(ci<0&&findCast(t).length>=2)){if(has(full,W.every))return{settings:{fixed_cast:[]},say:"Characters: different in every video"};
+    const c=findCast(full);if(c.length>=2&&c[0]!==c[1])return{settings:{fixed_cast:c.slice(0,2)},say:"Same characters in every video: "+c.slice(0,2).map(k=>(OPT.cast.find(x=>x.key===k)||{}).name).join(" + ")};
+    return{bad:"Name two characters, e.g. characters Sara and Zoya"}}
+  if(has(t,W.topic)){if(/auto|khud|research/.test(full))return{settings:{next_topic:""},say:"Next topic: research picks it"};
+    const k=findTopic(ci>=0?full.slice(ci+1):full);return k?{settings:{next_topic:k},say:"Next set's topic: "+OPT.topics[k]}:{bad:"That topic is not in the list. Pick one in the Settings topic box."}}
   const key=whichVideo(t,b);
-  if(key==="?short")return{bad:"Kaun sa short? \"short 1\" ya \"short 2\" likhein."};
-  if(!key)return{bad:"Yeh video aaj ke set mein nahi hai."};
+  if(key==="?short")return{bad:"Which short? Write \"short 1\" or \"short 2\"."};
+  if(!key)return{bad:"That video is not in today's set."};
   const it=(b.items||[]).find(i=>i.key===key);
-  if(has(t,W.title)){const v=valueAfter(raw,W.title);if(!v)return{bad:"Naya title kya ho? Misal: main ka title: ABC Song for Kids"};
-    if(v.length>100)return{bad:`Title ${v.length} characters hai, 100 se kam karein.`};return{key,change:{title:v},say:`${NAMEV[key]} ka title → “${v}”`}}
-  if(has(t,W.desc)){const v=valueAfter(raw,W.desc);if(!v)return{bad:"Description ke liye colon ke baad likhein, misal: main ki description: ..."};
+  if(has(t,W.title)){const v=valueAfter(raw,W.title);if(!v)return{bad:"What is the new title? e.g. main title: ABC Song for Kids"};
+    if(v.length>100)return{bad:`The title is ${v.length} characters, keep it under 100.`};return{key,change:{title:v},say:`New ${NAMEV[key]} title → “${v}”`}}
+  if(has(t,W.desc)){const v=valueAfter(raw,W.desc);if(!v)return{bad:"Write the description after a colon, e.g. main description: ..."};
     const add=has(t,W.add);
-    return add?{key,change:{description:(it.description||"")+"\n\n"+v},say:`${NAMEV[key]} ki description ke aakhir mein → “${v}”`}:{key,change:{description:v},say:`${NAMEV[key]} ki poori description → “${v.slice(0,80)}${v.length>80?"…":""}”`}}
-  if(has(t,W.tags)){const v=valueAfter(raw,W.tags).replace(/\s+(aur|और|اور|and)\s+/g,", ");if(!v)return{bad:"Kaun se tags? Misal: short 1 mein tags add: abc song, phonics"};
+    return add?{key,change:{description:(it.description||"")+"\n\n"+v},say:`Add to the end of the ${NAMEV[key]} description → “${v}”`}:{key,change:{description:v},say:`New ${NAMEV[key]} description → “${v.slice(0,80)}${v.length>80?"…":""}”`}}
+  if(has(t,W.tags)){const v=valueAfter(raw,W.tags).replace(/\s+(aur|और|اور|and)\s+/g,", ");if(!v)return{bad:"Which tags? e.g. short 1 add tags: abc song, phonics"};
     const cur=(it.tags||"").split(",").map(x=>x.trim()).filter(Boolean),nw=v.split(/[,،]/).map(x=>x.trim()).filter(Boolean);
     const head=t;
-    if(has(head,W.remove)){const low=nw.map(x=>x.toLowerCase());return{key,change:{tags:cur.filter(x=>!low.includes(x.toLowerCase())).join(", ")},say:`${NAMEV[key]} se tags hatao: ${nw.join(", ")}`}}
-    if(has(head,W.add))return{key,change:{tags:[...nw,...cur.filter(x=>!nw.map(y=>y.toLowerCase()).includes(x.toLowerCase()))].join(", ")},say:`${NAMEV[key]} mein sab se aage tags: ${nw.join(", ")}`};
-    return{key,change:{tags:nw.join(", ")},say:`${NAMEV[key]} ke saare tags → ${nw.join(", ")}`}}
-  if(has(full,W.time)||/\d\s*[:.]\s*\d\d/.test(DIG(full))){const tm=parseTime(DIG(full).replace(/(short|shorts|शॉर्ट|शार्ट|شارٹ)\s*(no\.?|number|नंबर|نمبر)?\s*\d/gi," "));if(!tm)return{bad:"Time samajh nahi aaya. Misal: short 2 ka time raat 9 baje"};
-    return{key,change:{time:tm,remember:true},say:`${NAMEV[key]} ka time → ${h12(tm)} (aaj ka set + aage ke sets)`}}
-  return{bad:"Samajh nahi aaya. Neeche diye gaye misal jaise likhein."}}
+    if(has(head,W.remove)){const low=nw.map(x=>x.toLowerCase());return{key,change:{tags:cur.filter(x=>!low.includes(x.toLowerCase())).join(", ")},say:`Remove tags from ${NAMEV[key]}: ${nw.join(", ")}`}}
+    if(has(head,W.add))return{key,change:{tags:[...nw,...cur.filter(x=>!nw.map(y=>y.toLowerCase()).includes(x.toLowerCase()))].join(", ")},say:`Add tags at the front of ${NAMEV[key]}: ${nw.join(", ")}`};
+    return{key,change:{tags:nw.join(", ")},say:`Replace all ${NAMEV[key]} tags → ${nw.join(", ")}`}}
+  if(has(full,W.time)||/\d\s*[:.]\s*\d\d/.test(DIG(full))){const tm=parseTime(DIG(full).replace(/(short|shorts|शॉर्ट|शार्ट|شارٹ)\s*(no\.?|number|नंबर|نمبر)?\s*\d/gi," "));if(!tm)return{bad:"Could not read the time. e.g. short 2 time 9 pm"};
+    return{key,change:{time:tm,remember:true},say:`${NAMEV[key]} time → ${h12(tm)} (today's set and all next sets)`}}
+  return{bad:"Did not understand. Try it like the examples below."}}
 function initSay(d){if(!d.repo)return;$("sayCard").hidden=false;const b=window.BT.b;
   fetch("options.json?"+Date.now()).then(r=>r.ok?r.json():null).then(o=>OPT=o).catch(()=>{});
-  const EX=["main ka time 8 baje kar do","short 2 ka time subah 10 baje","short 1 ka title: ABC Song for Kids #shorts","short 2 mein tags add: machli jal ki rani, fish song",
-   "agle set ka topic: rang","characters Sara aur Zoya","YouTube khud upload karunga","approve kar do"];
+  const EX=["main time 8 pm","short 2 time 10 am","short 1 title: ABC Song for Kids #shorts","short 2 add tags: machli jal ki rani, fish song",
+   "next topic: colors","characters Sara and Zoya","upload YouTube myself","approve"];
   $("sayEx").innerHTML=EX.map(e=>`<button type="button">${esc(e)}</button>`).join("");
   $("sayEx").querySelectorAll("button").forEach(x=>x.onclick=()=>{$("sayIn").value=x.textContent;show()});
   let plan=[];
@@ -658,7 +658,7 @@ function initSay(d){if(!d.repo)return;$("sayCard").hidden=false;const b=window.B
   $("sayGo").onclick=async()=>{const ok=plan.filter(p=>!p.bad);if(!ok.length)return;
     const edits={},sets={};
     const jobs=ok.filter(p=>p.cmd).length+new Set(ok.filter(p=>p.key).map(p=>p.key)).size+(ok.some(p=>p.settings)?1:0);
-    if(!getTok()&&jobs>1){toast("Bina connect ke ek waqt mein ek hi kaam jata hai: ek line likhein, ya 🔑 connect karein.");return}
+    if(!getTok()&&jobs>1){toast("Without connecting, only one change can be sent at a time: write one line, or tap 🔑 Connect once.");return}
     for(const p of ok){if(p.cmd){await openIssue(d.repo,p.cmd+" "+b.id,null);continue}
       if(p.key)edits[p.key]=Object.assign(edits[p.key]||{},p.change);
       if(p.settings){for(const[k,v]of Object.entries(p.settings)){if(k==="times")sets.times=Object.assign(sets.times||{},v);else sets[k]=v}}}
@@ -673,12 +673,12 @@ function initSay(d){if(!d.repo)return;$("sayCard").hidden=false;const b=window.B
       rec.onresult=e=>{let s="";for(const r of e.results)s+=r[0].transcript;$("sayIn").value=base+s;show()};
       rec.onend=()=>{rec=null;$("sayMic").classList.remove("on")};rec.onerror=e=>toast("Mic: "+e.error);
       $("sayMic").classList.add("on");rec.start()}}
-  const keyLabel=()=>$("sayKey").textContent=getTok()?"🔑 Connected (tap to remove)":"🔑 Ek dafa connect (phir GitHub kholna nahi parega)";keyLabel();
-  $("sayKey").onclick=async()=>{if(getTok()){if(confirm("Is phone se GitHub key hata dein?")){put("bt-gh","");keyLabel()}return}
-    alert("GitHub > Settings > Developer settings > Fine-grained tokens > Generate.\nRepository: sirf Bubu-studio. Permission: Issues = Read and write. Koi aur permission nahi.\nToken copy karke agle box mein paste karein. Yeh sirf isi phone/browser mein rehta hai.");
-    const t=(prompt("Token paste karein:")||"").trim();if(!t)return;
+  const keyLabel=()=>$("sayKey").textContent=getTok()?"🔑 Connected (tap to remove)":"🔑 Connect once (then no more GitHub pages)";keyLabel();
+  $("sayKey").onclick=async()=>{if(getTok()){if(confirm("Remove the GitHub key from this phone?")){put("bt-gh","");keyLabel()}return}
+    alert("GitHub > Settings > Developer settings > Fine-grained tokens > Generate.\nRepository: only Bubu-studio. Permission: Issues = Read and write. Nothing else.\nCopy the token and paste it in the next box. It stays only on this phone/browser.");
+    const t=(prompt("Paste the token:")||"").trim();if(!t)return;
     const r=await fetch(`https://api.github.com/repos/${d.repo}`,{headers:{Authorization:"Bearer "+t}});
-    if(r.ok){put("bt-gh",t);keyLabel();toast("✓ Connect ho gaya. Ab har cheez ek tap mein.")}else toast("Yeh token kaam nahi kar raha ("+r.status+")")}}
+    if(r.ok){put("bt-gh",t);keyLabel();toast("✓ Connected. Now everything is one tap.")}else toast("This token does not work ("+r.status+")")}}
 /* ---------- per-video numbers (YouTube + Facebook) and the Facebook card ---------- */
 let AUD=null,FB=null;
 function fillStats(){const {b}=window.BT||{};if(!b)return;
