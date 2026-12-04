@@ -35,7 +35,11 @@ GENERIC_SEEDS = ["urdu cartoon", "hindi cartoon", "bachon ki kahani", "kids song
 KIDSY = re.compile(r"kid|baby|bach|child|toddler|rhyme|poem|song|gaana|gana|geet|cartoon|kahani|nursery|learn|abc|color|count|"
                    r"बच्च|कार्टून|गाना|गीत|कविता|कहानी|کارٹون|بچ|گانا|نظم|کہانی", re.I)
 BAD = re.compile(r"cocomelon|peppa|chu ?chu|bheem|motu|patlu|doraemon|shinchan|pinkfong|baby shark|masha|tom and jerry|"
-                 r"oggy|gulli|infobells|jugnu|kiddiestv|wow kidz|19 ?19|kids tv|zappy|t-series|game|minecraft|roblox", re.I)
+                 r"oggy|gulli|infobells|jugnu|kiddiestv|wow kidz|19 ?19|kids tv|zappy|t-series|game|minecraft|roblox|"
+                 # other channels' names, films, other languages and non-kids searches: using them would be misleading
+                 r"kidstv|kidsone|kids one|super simple|bounce patrol|little angel|chuchu|hooplakidz|appu|bombay|sunny|"
+                 r"punjabi|bhojpuri|tamil|telugu|bangla|marathi|arabic|drama|serial|movie|film|episode|part \d|season|status|"
+                 r"dj\b|remix|write|islamic|naat|channel|randhawa|singer|lyrics|\b\d{2,}\b|[a-z]+\d+", re.I)
 
 
 def load(p, d):
@@ -82,8 +86,8 @@ def topic_seeds(key):
 def clean_phrases(rows, need_kid=False):
     out = []
     for p in rows:
-        p = re.sub(r"\s+", " ", p).strip(" -|")
-        if 3 <= len(p) <= 60 and (KIDSY.search(p) or not need_kid) and not BAD.search(p) and p not in out:
+        p = re.sub(r"\s+", " ", p.replace("ı", "i")).strip(" -|")
+        if 3 <= len(p) <= 45 and len(p.split()) <= 6 and (KIDSY.search(p) or (not need_kid and len(p.split()) <= 3)) and not BAD.search(p) and p not in out:
             out.append(p)
     return out
 
