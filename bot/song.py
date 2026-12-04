@@ -173,7 +173,12 @@ def tags(topic, brand, kind="short"):
     hi, ur, en = names(topic)
     out = []
     nm = song_name(topic).lower()
-    for t in (["shorts"] if kind != "main" else []) + [nm, f"{nm} for kids", f"{nm} hindi urdu"] + SONG_TAGS + base:
+    try:
+        from . import growth
+        found = growth.top_for(topic, 5)
+    except Exception:
+        found = []
+    for t in (["shorts"] if kind != "main" else []) + [nm] + found + [f"{nm} for kids", f"{nm} hindi urdu"] + SONG_TAGS + base:
         if t not in out:
             out.append(t)
     return out

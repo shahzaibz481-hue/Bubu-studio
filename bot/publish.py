@@ -110,6 +110,10 @@ def facebook_reel_upload(path, description, publish_at, title=""):
 
 def facebook_post(path, title, description, publish_at, kind="main"):
     """Main video as a Page video, Shorts as Reels (falls back to a Page video if Reels are refused)."""
+    if "Follow" not in description:  # Facebook finds Reels by hashtags; ask viewers to follow
+        description = (description.rstrip() + "\n\n👶 Follow Bubu Toons for a new cartoon every day!\n"
+                       "#kidscartoon #cartoonforkids #urducartoon #hindicartoon #kidssongs #nurseryrhymes #bubutoons"
+                       + (" #reels #kidsreels" if kind != "main" else ""))
     if kind != "main":
         try:
             return facebook_reel_upload(path, f"{title}\n\n{description}", publish_at, title)

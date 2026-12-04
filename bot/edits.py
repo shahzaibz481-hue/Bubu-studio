@@ -116,6 +116,9 @@ def settings(change):
         cfg["youtube_upload"] = change["youtube_upload"]
         done.append({"vidiq": "YouTube: vidIQ (Claude)", "manual": "YouTube: khud upload (koi AI nahi)",
                      "api": "YouTube: GitHub khud (audit ke baad)"}[cfg["youtube_upload"]])
+    if change.get("fb_hide_old"):
+        from . import growth
+        done.append(growth.fb_hide_old())
     if not done:
         return "Koi tabdeeli nahi thi."
     save(CONFIG, cfg)

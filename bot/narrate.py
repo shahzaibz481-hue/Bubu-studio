@@ -375,6 +375,11 @@ def tags(topic, brand, kind):
     out = []
     # topic words first: vidIQ sends only the first 15 tags to YouTube
     lead = ["shorts"] if kind != "main" else []
+    try:  # what parents really type on YouTube today (bot/growth.py research)
+        from . import growth
+        lead += growth.top_for(topic, 6)
+    except Exception:
+        pass
     for t in lead + kw + [b for b in base if b != "shorts"] + [f"{NAMES['dudi'][2]} {NAMES['damdam'][2]}", brand]:
         if t not in out and t != "Dudi Dam Dam":
             out.append(t)

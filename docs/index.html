@@ -233,6 +233,11 @@ dialog.ed::backdrop{background:rgba(0,0,0,.55)}
 .ytd{width:18px;height:13px;border-radius:4px;background:#FF0033;display:inline-block;position:relative}
 .ytd:after{content:"";position:absolute;left:7px;top:3.5px;border-left:5px solid #fff;border-top:3px solid transparent;border-bottom:3px solid transparent}
 html[data-plat=yt] .p-fb,html[data-plat=fb] .p-yt{display:none!important}
+.c-grow{grid-column:span 12}
+.growgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.gh{margin:0 0 8px;font-size:12.5px;color:var(--soft);font-weight:800}
+.gkey{font-size:12.5px;font-weight:800;color:var(--mute);margin:6px 0 4px}
+@media (max-width:860px){.growgrid{grid-template-columns:1fr}}
 </style>
 <script>try{const t=localStorage.getItem("bt-theme"),a=localStorage.getItem("bt-accent");if(t&&t!=="auto")document.documentElement.dataset.theme=t;if(a&&a!=="bubu")document.documentElement.dataset.accent=a}catch(e){}</script>
 </head>
@@ -311,6 +316,15 @@ html[data-plat=yt] .p-fb,html[data-plat=fb] .p-yt{display:none!important}
    </div>
    <div class="alerts" id="fbAlerts"></div>
    <ul class="vlist" id="fbList"></ul>
+  </section>
+  <section class="card c-grow" id="growCard" hidden>
+   <div class="label">🚀 Growth bot · researches every morning, no AI, no fake views <span id="gUpd" style="margin-left:auto;font-weight:700"></span></div>
+   <div class="growgrid">
+    <div><h4 class="gh">What parents are searching now</h4><div class="topics" id="gGen"></div></div>
+    <div><h4 class="gh">Search phrases used in today's tags</h4><div id="gToday"></div></div>
+   </div>
+   <h4 class="gh" style="margin-top:14px">What the bot did</h4>
+   <ul class="vlist" id="gLog"></ul>
   </section>
   <section class="card c-health p-yt" id="healthCard" hidden>
    <div class="label">🩺 Channel health · checked every 30 min <span id="hUpd" style="margin-left:auto;font-weight:700"></span></div>
@@ -571,6 +585,7 @@ const W={ // each concept → words that mean it (Roman, Hindi, Urdu)
  vidiq:["vidiq","vid iq","वीडियो आईक्यू","वीडियोआईक्यू","ویڈ آئی کیو"],
  add:["add","daalo","dalo","jodo","laga do","shamil","जोड़ो","डालो","ऐड","ایڈ","ڈالو","شامل"],
  remove:["hatao","hata do","remove","nikalo","हटाओ","हटा दो","निकालो","ہٹاؤ","ہٹا دو"],
+ hidefb:["hide old facebook","hide old posts","hide old facebook posts","purani posts","purani facebook","पुरानी पोस्ट","پرانی پوسٹ"],
  every:["har video","alag alag","different","हर वीडियो","अलग अलग","ہر ویڈیو","الگ الگ"]};
 const NUMW={ek:1,do:2,teen:3,char:4,chaar:4,panch:5,paanch:5,chhe:6,che:6,saat:7,aath:8,ath:8,nau:9,das:10,gyarah:11,barah:12,baarah:12,
  "एक":1,"दो":2,"तीन":3,"चार":4,"पांच":5,"पाँच":5,"छह":6,"छः":6,"सात":7,"आठ":8,"नौ":9,"दस":10,"ग्यारह":11,"बारह":12,
@@ -619,6 +634,7 @@ function parseLine(raw,b){const full=raw.toLowerCase().trim();if(!full)return nu
   if(has(t,W.approve)&&!has(t,W.title))return{cmd:"APPROVE",say:"Approve today's set: post on YouTube + Facebook"};
   if(has(t,W.cancel)&&!has(t,W.title))return{cmd:"CANCEL",say:"Cancel today's set"};
   if(has(t,W.redo)&&!has(t,W.title)&&!has(t,W.topic))return{cmd:"REDO",say:"Make a new set (replaces today's)"};
+  if(has(full,W.hidefb))return{settings:{fb_hide_old:true},say:"Facebook: hide every Page post from before 1 Dec 2026 (the old naat / cricket / politics posts). They are hidden, not deleted."};
   if(has(t,W.manual))return{settings:{youtube_upload:"manual"},say:"YouTube: upload myself (Download + Copy), no AI"};
   if(has(t,W.vidiq)&&/upload|अपलोड|اپلوڈ|post|पोस्ट/.test(t))return{settings:{youtube_upload:"vidiq"},say:"YouTube: vidIQ via Claude"};
   if(has(t,W.cast)||(ci<0&&findCast(t).length>=2)){if(has(full,W.every))return{settings:{fixed_cast:[]},say:"Characters: different in every video"};
@@ -647,7 +663,7 @@ function parseLine(raw,b){const full=raw.toLowerCase().trim();if(!full)return nu
 function initSay(d){if(!d.repo)return;$("sayCard").hidden=false;const b=window.BT.b;
   fetch("options.json?"+Date.now()).then(r=>r.ok?r.json():null).then(o=>OPT=o).catch(()=>{});
   const EX=["main time 8 pm","short 2 time 10 am","short 1 title: ABC Song for Kids #shorts","short 2 add tags: machli jal ki rani, fish song",
-   "next topic: colors","characters Sara and Zoya","upload YouTube myself","approve"];
+   "next topic: colors","characters Sara and Zoya","hide old facebook posts","upload YouTube myself","approve"];
   $("sayEx").innerHTML=EX.map(e=>`<button type="button">${esc(e)}</button>`).join("");
   $("sayEx").querySelectorAll("button").forEach(x=>x.onclick=()=>{$("sayIn").value=x.textContent;show()});
   let plan=[];
@@ -703,6 +719,14 @@ const loadFb=()=>fetch("facebook.json?"+Date.now()).then(r=>r.ok?r.json():null).
      <div class="m"><span>👁 ${v.views==null?"—":nf(v.views)}</span><span>❤ ${nf(v.likes)}</span><span>💬 ${nf(v.comments)}</span><span>${esc(v.created?pkt(v.created):"")}</span></div></li>`}).join("")||`<li><span>No Facebook videos yet</span></li>`;
   fillStats()}).catch(()=>{});
 loadFb();setInterval(loadFb,120000);
+/* growth bot card */
+const loadGrow=()=>fetch("growth.json?"+Date.now()).then(r=>r.ok?r.json():null).then(g=>{if(!g)return;$("growCard").hidden=false;
+  $("gUpd").textContent=g.updated?pkt(g.updated):"";
+  $("gGen").innerHTML=(g.generic||[]).map(x=>`<span>${esc(x)}</span>`).join("")||`<span class="empty">First research runs tomorrow morning</span>`;
+  $("gToday").innerHTML=Object.entries(g.today||{}).filter(([,v])=>v.length).map(([k,v])=>`<div class="gkey">${esc(NAMEV[k]||k)}</div><div class="topics">${v.map(x=>`<span>${esc(x)}</span>`).join("")}</div>`).join("")||`<span class="empty">Ready from the next set</span>`;
+  $("gLog").innerHTML=(g.log||[]).map(l=>`<li><span>${esc(l.text)}</span><div class="m"><span>${esc(pkt(l.t))}</span></div></li>`).join("")||`<li><span>Nothing yet</span></li>`}).catch(()=>{});
+loadGrow();
+
 new ResizeObserver(()=>lastHist&&drawSpark(lastHist)).observe($("spark"));
 
 fetch("stats.json?"+Date.now()).then(r=>r.ok?r.json():null).then(st=>{
