@@ -224,6 +224,15 @@ dialog.ed::backdrop{background:rgba(0,0,0,.55)}
 .sayact button{font:inherit;font-weight:800;border-radius:12px;padding:10px 16px;border:1px solid var(--stroke);background:var(--glass2);color:var(--ink);cursor:pointer}
 .sayact .go{color:#0D2A20;background:linear-gradient(135deg,#9CF2D2,#5FD6AE);border:0}
 .saymsg{font-size:13px;color:var(--soft);font-weight:700;margin-right:auto}
+/* platform slicer */
+.slicer{position:sticky;top:66px;z-index:15;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-width:460px;margin:0 auto 14px;padding:6px;border-radius:999px;
+ background:var(--glass2);border:1px solid var(--stroke);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.slicer button{font:inherit;font-weight:800;font-size:14px;min-height:42px;border:0;border-radius:999px;background:transparent;color:var(--soft);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.slicer button[aria-selected=true]{background:var(--bg2);color:var(--ink);box-shadow:0 4px 14px -4px rgba(0,0,0,.35)}
+.slicer button[data-p=yt][aria-selected=true]{color:#FF0033}.slicer button[data-p=fb][aria-selected=true]{color:#1877F2}
+.ytd{width:18px;height:13px;border-radius:4px;background:#FF0033;display:inline-block;position:relative}
+.ytd:after{content:"";position:absolute;left:7px;top:3.5px;border-left:5px solid #fff;border-top:3px solid transparent;border-bottom:3px solid transparent}
+html[data-plat=yt] .p-fb,html[data-plat=fb] .p-yt{display:none!important}
 </style>
 <script>try{const t=localStorage.getItem("bt-theme"),a=localStorage.getItem("bt-accent");if(t&&t!=="auto")document.documentElement.dataset.theme=t;if(a&&a!=="bubu")document.documentElement.dataset.accent=a}catch(e){}</script>
 </head>
@@ -232,7 +241,7 @@ dialog.ed::backdrop{background:rgba(0,0,0,.55)}
 
 <nav><div class="wrap navwrap"><div class="navin">
  <div class="logo"><span class="mk"><b>B</b></span><span id="brandName">Bubu Toons</span><span class="live"><i></i><span>Studio live</span></span></div>
- <div class="navlinks"><span class="navsubs" id="navSubs" hidden>👥 <span id="navSubsN">0</span></span><span id="links" style="display:contents"></span><button class="btn themebtn" id="themeBtn" aria-label="Change theme" aria-expanded="false">🎨</button></div>
+ <div class="navlinks"><span class="navsubs p-yt" id="navSubs" hidden>👥 <span id="navSubsN">0</span></span><span id="links" style="display:contents"></span><button class="btn themebtn" id="themeBtn" aria-label="Change theme" aria-expanded="false">🎨</button></div>
 </div>
 <div class="tmenu" id="tmenu" hidden>
  <h4>Mode</h4>
@@ -278,17 +287,22 @@ dialog.ed::backdrop{background:rgba(0,0,0,.55)}
 </header>
 
 <main class="wrap">
+ <div class="slicer" id="slicer" role="tablist" aria-label="Platform">
+  <button type="button" role="tab" data-p="all">Sab</button>
+  <button type="button" role="tab" data-p="yt"><span class="ytd"></span> YouTube</button>
+  <button type="button" role="tab" data-p="fb"><span class="fbdot">f</span> Facebook</button>
+ </div>
  <div class="bento">
-  <section class="card c-live" id="liveCard" hidden>
+  <section class="card c-live p-yt" id="liveCard" hidden>
    <div class="big"><div class="label"><span class="live"><i></i></span>Live subscribers · <span id="chTitle">BUBU TOONS</span></div>
     <div class="live-n" id="subsN">0</div><span class="delta zero" id="subsD">— today</span>
-    <div class="chlink" id="chLink" hidden><a id="chLinkTxt" target="_blank" rel="noopener"></a><button type="button" id="chCopy">🔗 Copy link</button></div>
-    <div class="chlink" id="fbLink" hidden><a id="fbLinkTxt" target="_blank" rel="noopener">Facebook Page</a><button type="button" id="fbCopy">🔗 Copy link</button></div></div>
+    <div class="chlink p-yt" id="chLink" hidden><a id="chLinkTxt" target="_blank" rel="noopener"></a><button type="button" id="chCopy">🔗 Copy link</button></div>
+    <div class="chlink p-fb" id="fbLink" hidden><a id="fbLinkTxt" target="_blank" rel="noopener">Facebook Page</a><button type="button" id="fbCopy">🔗 Copy link</button></div></div>
    <div class="mini"><small>Channel views</small><b id="chViews">0</b></div>
    <div class="mini"><small>Public videos</small><b id="chVideos">0</b></div>
    <div class="sparkbox"><svg class="spark" id="spark" preserveAspectRatio="none"></svg><div class="spark-cap" id="sparkCap">Last 7 days</div></div>
   </section>
-  <section class="card c-fb" id="fbCard" hidden>
+  <section class="card c-fb p-fb" id="fbCard" hidden>
    <div class="label"><span class="fbdot">f</span> Facebook Page · <span id="fbName">Page</span> <span id="fbUpd" style="margin-left:auto;font-weight:700"></span></div>
    <div class="fbhead">
     <div class="kpi"><small>Followers</small><b id="fbFollowers">0</b></div>
@@ -298,7 +312,7 @@ dialog.ed::backdrop{background:rgba(0,0,0,.55)}
    <div class="alerts" id="fbAlerts"></div>
    <ul class="vlist" id="fbList"></ul>
   </section>
-  <section class="card c-health" id="healthCard" hidden>
+  <section class="card c-health p-yt" id="healthCard" hidden>
    <div class="label">🩺 Channel health · checked every 30 min <span id="hUpd" style="margin-left:auto;font-weight:700"></span></div>
    <div class="alerts" id="alerts"></div>
    <ul class="vlist" id="vlist"></ul>
@@ -323,7 +337,7 @@ dialog.ed::backdrop{background:rgba(0,0,0,.55)}
   </aside>
   <div id="shorts" style="display:contents"></div>
 
-  <section class="card c-stats">
+  <section class="card c-stats p-yt">
    <div class="label">Performance · which category is working <span id="perfUpd" style="margin-left:auto;font-weight:700"></span></div>
    <div class="kpis">
     <div class="kpi"><small>Videos posted</small><b id="tVideos">0</b></div>
@@ -383,14 +397,19 @@ tb.onclick=e=>{e.stopPropagation();menu.hidden=!menu.hidden;tb.setAttribute("ari
 menu.onclick=e=>{e.stopPropagation();const m=e.target.closest("[data-m]"),a=e.target.closest("[data-a]");if(m)put("bt-theme",m.dataset.m);if(a)put("bt-accent",a.dataset.a);paint()};
 document.addEventListener("click",()=>{menu.hidden=true;tb.setAttribute("aria-expanded",false)});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")menu.hidden=true});
+/* platform slicer: Sab / YouTube / Facebook (remembered on this phone) */
+const setPlat=p=>{if(p==="all")delete root.dataset.plat;else root.dataset.plat=p;put("bt-plat",p);
+  document.querySelectorAll("#slicer [data-p]").forEach(x=>x.setAttribute("aria-selected",x.dataset.p===p))};
+setPlat(get("bt-plat","all"));
+$("slicer").onclick=e=>{const x=e.target.closest("[data-p]");if(x)setPlat(x.dataset.p)};
 const h12=t=>{const m=/^(\d{1,2}):(\d{2})/.exec(t||"");if(!m)return t||"";let h=+m[1];const ap=h>=12?"PM":"AM";h=h%12||12;return `${h}:${m[2]} ${ap}`};
 
 fetch("batches.json?"+Date.now()).then(r=>r.json()).then(d=>{
   $("brandName").textContent=d.brand||"Bubu Toons";
   const L=d.links||{};
-  $("links").innerHTML=(L.youtube?`<a class="btn yt" href="${esc(safe(L.youtube))}"><span class="d"></span><span class="hide">Channel</span></a>`:"")+
-   (L.youtube?`<button type="button" class="btn" id="copyCh" title="Copy channel link">🔗<span class="hide"> Copy link</span></button>`:"")+
-   (L.facebook?`<a class="btn" href="${esc(safe(L.facebook))}" target="_blank" rel="noopener"><span style="color:#1877F2;font-weight:900">f</span><span class="hide"> Facebook</span></a>`:"")+
+  $("links").innerHTML=(L.youtube?`<a class="btn yt p-yt" href="${esc(safe(L.youtube))}"><span class="d"></span><span class="hide">Channel</span></a>`:"")+
+   (L.youtube?`<button type="button" class="btn p-yt" id="copyCh" title="Copy channel link">🔗<span class="hide"> Copy link</span></button>`:"")+
+   (L.facebook?`<a class="btn p-fb" href="${esc(safe(L.facebook))}" target="_blank" rel="noopener"><span style="color:#1877F2;font-weight:900">f</span><span class="hide"> Facebook</span></a>`:"")+
    `<a class="btn" href="calendar.html">📅<span class="hide"> Calendar</span></a>`+
    (d.repo?`<a class="btn" href="https://github.com/${esc(d.repo)}/actions/workflows/daily.yml">＋<span class="hide"> New set</span></a>`:"");
   if(L.youtube){const url=safe(L.youtube);
@@ -411,18 +430,18 @@ fetch("batches.json?"+Date.now()).then(r=>r.json()).then(d=>{
   $("topics").innerHTML=[...new Set(Object.values(b.topics||{}))].map(t=>`<span>${esc(t)}</span>`).join("");
   $("sched").innerHTML=b.items.map(it=>`<li><span class="t">${esc(h12(it.time))}</span><span class="n">${it.kind==="main"?"🎬":"📱"} ${esc(it.title)}</span></li>`).join("");
   const links=b.links||{},fbl=b.fb_links||{};
-  const fbA=k=>fbl[k]?`<a class="ytl" href="${esc(safe(fbl[k]))}" target="_blank" rel="noopener">▶ Watch on Facebook</a>`:"";
+  const fbA=k=>fbl[k]?`<a class="ytl p-fb" href="${esc(safe(fbl[k]))}" target="_blank" rel="noopener">▶ Watch on Facebook</a>`:"";
   const tools=it=>manual?`<div class="tools"><a href="${esc(safe(it.url))}" download>⬇ Download</a><button data-c="t" data-k="${esc(it.key)}">Copy title</button><button data-c="d" data-k="${esc(it.key)}">Copy description</button><button data-c="g" data-k="${esc(it.key)}">Copy tags</button></div>`:"";
   const main=b.items.find(i=>i.kind==="main")||b.items[0];
   $("mainVideo").src=safe(main.url);$("mainTitle").textContent=main.title;$("mainTime").innerHTML=`⏰ ${esc(h12(main.time))} PKT`;
   window.BT={b,repo:d.repo};
   const editB=it=>d.repo?`<button type="button" class="editbtn" data-edit="${esc(it.key)}">✏️ Edit</button>`:"";
   const vst=it=>`<div class="vstat" data-vk="${esc(it.key)}"></div>`;
-  $("mainExtra").innerHTML=vst(main)+(links[main.key]?`<a class="ytl" href="${esc(safe(links[main.key]))}">▶ Watch on YouTube</a>`:"")+fbA(main.key)+tools(main)+editB(main);
+  $("mainExtra").innerHTML=vst(main)+(links[main.key]?`<a class="ytl p-yt" href="${esc(safe(links[main.key]))}">▶ Watch on YouTube</a>`:"")+fbA(main.key)+tools(main)+editB(main);
   const shorts=b.items.filter(i=>i!==main), half=shorts.length===2?" half":"";
   $("shorts").innerHTML=shorts.map(it=>`<section class="card c-short${half}"><div class="player"><video controls preload="metadata" playsinline src="${esc(safe(it.url))}"></video></div>
     <div class="vt"><b>${esc(it.title)}</b><span class="kind s">${it.kind==="weekly"?"Weekly":"Short"}</span></div><div class="time">⏰ ${esc(h12(it.time))} PKT</div>
-    ${links[it.key]?`<a class="ytl" href="${esc(safe(links[it.key]))}">▶ Watch on YouTube</a>`:""}${fbA(it.key)}${tools(it)}${vst(it)}${editB(it)}</section>`).join("");
+    ${links[it.key]?`<a class="ytl p-yt" href="${esc(safe(links[it.key]))}">▶ Watch on YouTube</a>`:""}${fbA(it.key)}${tools(it)}${vst(it)}${editB(it)}</section>`).join("");
   document.querySelectorAll("[data-edit]").forEach(bt=>bt.onclick=()=>openEdit(bt.dataset.edit));
   initSettings(d);initSay(d);fillStats();
   if(manual)document.querySelectorAll(".tools button").forEach(bt=>bt.onclick=async()=>{const it=b.items.find(x=>x.key===bt.dataset.k);
@@ -665,9 +684,9 @@ let AUD=null,FB=null;
 function fillStats(){const {b}=window.BT||{};if(!b)return;
   const yv={};(AUD&&AUD.videos||[]).forEach(v=>yv[v.id]=v);const fv={};(FB&&FB.videos||[]).forEach(v=>fv[v.id]=v);
   document.querySelectorAll("[data-vk]").forEach(el=>{const k=el.dataset.vk,out=[];
-    const m=/v=([\w-]{11})/.exec((b.links||{})[k]||"");if(m&&yv[m[1]])out.push(`▶ YouTube: ${nf(yv[m[1]].views)} views · ${nf(yv[m[1]].likes)} likes`);
-    const f=((b.fb_links||{})[k]||"").split("/").pop();if(f&&fv[f])out.push(`<span class="fbdot">f</span> ${fv[f].views==null?"—":nf(fv[f].views)} views · ${nf(fv[f].likes)} likes`);
-    el.innerHTML=out.map(x=>`<span>${x}</span>`).join("")})}
+    const m=/v=([\w-]{11})/.exec((b.links||{})[k]||"");if(m&&yv[m[1]])out.push(`<span class="p-yt">▶ YouTube: ${nf(yv[m[1]].views)} views · ${nf(yv[m[1]].likes)} likes</span>`);
+    const f=((b.fb_links||{})[k]||"").split("/").pop();if(f&&fv[f])out.push(`<span class="p-fb"><span class="fbdot">f</span> ${fv[f].views==null?"—":nf(fv[f].views)} views · ${nf(fv[f].likes)} likes</span>`);
+    el.innerHTML=out.join("")})}
 const loadFb=()=>fetch("facebook.json?"+Date.now()).then(r=>r.ok?r.json():null).then(f=>{if(!f)return;FB=f;$("fbCard").hidden=false;
   $("fbName").textContent=f.name||"Page";$("fbFollowers").textContent=f.followers==null?"—":nf(f.followers);
   $("fbViews").textContent=nf(f.total_views);$("fbCount").textContent=nf((f.videos||[]).length);
