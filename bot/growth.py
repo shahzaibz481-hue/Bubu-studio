@@ -32,7 +32,7 @@ G = "https://graph.facebook.com/v21.0"
 
 GENERIC_SEEDS = ["urdu cartoon", "hindi cartoon", "bachon ki kahani", "kids songs hindi", "hindi rhymes", "urdu poems for kids",
                  "nursery rhymes hindi", "baby songs hindi", "cartoon for kids urdu"]
-KIDSY = re.compile(r"kid|baby|bach|child|toddler|rhyme|poem|song|gaana|gana|geet|cartoon|kahani|nursery|learn|abc|color|count|"
+KIDSY = re.compile(r"kid|baby|bach|child|toddler|rhyme|poem|cartoon|kahani|nursery|learn|abc|alphabet|counting|balgeet|preschool|"
                    r"बच्च|कार्टून|गाना|गीत|कविता|कहानी|کارٹون|بچ|گانا|نظم|کہانی", re.I)
 BAD = re.compile(r"cocomelon|peppa|chu ?chu|bheem|motu|patlu|doraemon|shinchan|pinkfong|baby shark|masha|tom and jerry|"
                  r"oggy|gulli|infobells|jugnu|kiddiestv|wow kidz|19 ?19|kids tv|zappy|t-series|game|minecraft|roblox|"
@@ -87,7 +87,7 @@ def clean_phrases(rows, need_kid=False):
     out = []
     for p in rows:
         p = re.sub(r"\s+", " ", p.replace("ı", "i")).strip(" -|")
-        if 3 <= len(p) <= 45 and len(p.split()) <= 6 and (KIDSY.search(p) or (not need_kid and len(p.split()) <= 3)) and not BAD.search(p) and p not in out:
+        if 3 <= len(p) <= 45 and len(p.split()) <= 6 and (KIDSY.search(p) or (not need_kid and len(p.split()) <= 2)) and not BAD.search(p) and p not in out:
             out.append(p)
     return out
 
