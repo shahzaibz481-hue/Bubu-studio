@@ -13,7 +13,8 @@ jobs:
     if: >-
       (github.event_name == 'issue_comment' && contains(github.event.issue.labels.*.name, 'approval') && contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association)) ||
       (github.event_name == 'issues' && contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.issue.author_association) &&
-       (startsWith(github.event.issue.title, 'APPROVE') || startsWith(github.event.issue.title, 'REDO') || startsWith(github.event.issue.title, 'CANCEL')))
+       (startsWith(github.event.issue.title, 'APPROVE') || startsWith(github.event.issue.title, 'REDO') || startsWith(github.event.issue.title, 'CANCEL') ||
+        startsWith(github.event.issue.title, 'EDIT') || startsWith(github.event.issue.title, 'SETTINGS')))
     runs-on: ubuntu-latest
     timeout-minutes: 150
     steps:
@@ -33,6 +34,6 @@ jobs:
         run: python -m bot.approvals
       - run: |
           git config user.name "bubu-bot"; git config user.email "bot@users.noreply.github.com"
-          git add data stories docs || true
+          git add data stories docs config.json || true
           git commit -m "approval" || true
           for i in 1 2 3 4; do git pull --rebase -q && git push && break; sleep 7; done || true

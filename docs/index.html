@@ -109,7 +109,7 @@ h1 em{font-style:normal;background:linear-gradient(100deg,var(--mint) 10%,var(--
 .kind{flex:none;font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:999px;color:#14102A;background:var(--mint)}
 .kind.s{background:var(--lav)}
 .time{font-size:12.5px;color:var(--soft);font-weight:700;margin-top:6px;display:flex;align-items:center;gap:6px}
-.ytl{display:inline-flex;margin-top:10px;font-weight:800;font-size:13.5px;color:#FF5A7A;text-decoration:none}
+.ytl{display:inline-flex;margin-top:10px;margin-right:14px;font-weight:800;font-size:13.5px;color:#FF5A7A;text-decoration:none}
 .tools{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .tools a,.tools button{font:inherit;font-weight:700;font-size:12.5px;border-radius:10px;padding:7px 10px;border:1px solid var(--stroke);background:var(--glass2);color:var(--ink);cursor:pointer;text-decoration:none}
 
@@ -188,6 +188,27 @@ footer{color:var(--mute);font-size:12.5px;text-align:center;padding:26px max(4vw
  .c-live{grid-template-columns:1fr 1fr}.c-live .big,.c-live .sparkbox{grid-column:1/-1}
  .navlinks .hide,.live span{display:none}.c-short.half{grid-column:span 6}.c-short .vt b{font-size:14px} #copyCh{display:none}.chlink{width:100%}.chlink a{flex:1}}
 @media (max-width:420px){.dock{grid-template-columns:1fr 1fr}.dock .ok{grid-column:1/-1}}
+/* facebook + edit + settings */
+.c-fb{grid-column:span 12}
+.fbhead{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:12px}
+.fbdot{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:6px;background:#1877F2;color:#fff;font-weight:900;font-size:12px}
+.vstat{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px;font-size:12.5px;font-weight:700;color:var(--soft)}
+.editbtn{font:inherit;font-weight:800;font-size:12.5px;border-radius:10px;padding:7px 11px;border:1px solid var(--stroke);background:var(--glass2);color:var(--ink);cursor:pointer;margin-top:10px;margin-right:6px}
+dialog.ed{width:min(640px,calc(100vw - 24px));max-height:calc(100vh - 24px);border:1px solid var(--stroke);border-radius:22px;background:var(--bg2);color:var(--ink);padding:18px}
+dialog.ed::backdrop{background:rgba(0,0,0,.55)}
+.ed h3{margin:0 0 4px;font-size:18px}.ed p.h{margin:0 0 12px;color:var(--soft);font-size:13px}
+.ed label{display:block;font-size:12.5px;font-weight:800;color:var(--soft);margin:10px 0 4px}
+.ed input,.ed textarea,.ed select,.set input,.set select{width:100%;font:inherit;font-size:14px;color:var(--ink);background:var(--glass2);border:1px solid var(--stroke);border-radius:12px;padding:9px 11px}
+.ed textarea{min-height:130px;resize:vertical}
+.ed .row{display:flex;gap:8px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap}
+.ed .row button,.set button{font:inherit;font-weight:800;border-radius:12px;padding:10px 16px;border:1px solid var(--stroke);background:var(--glass2);color:var(--ink);cursor:pointer}
+.ed .row .go,.set .go{color:#0D2A20;background:linear-gradient(135deg,#9CF2D2,#5FD6AE);border:0}
+.cnt{font-weight:700;color:var(--mute);float:right}
+.c-set{grid-column:span 12}
+.set{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;align-items:end}
+.set label{display:block;font-size:12.5px;font-weight:800;color:var(--soft);margin-bottom:4px}
+.set .wide{grid-column:span 2}
+@media (max-width:860px){.fbhead{grid-template-columns:1fr 1fr}.set{grid-template-columns:1fr 1fr}.set .wide{grid-column:1/-1}}
 </style>
 <script>try{const t=localStorage.getItem("bt-theme"),a=localStorage.getItem("bt-accent");if(t&&t!=="auto")document.documentElement.dataset.theme=t;if(a&&a!=="bubu")document.documentElement.dataset.accent=a}catch(e){}</script>
 </head>
@@ -252,6 +273,16 @@ footer{color:var(--mute);font-size:12.5px;text-align:center;padding:26px max(4vw
    <div class="mini"><small>Public videos</small><b id="chVideos">0</b></div>
    <div class="sparkbox"><svg class="spark" id="spark" preserveAspectRatio="none"></svg><div class="spark-cap" id="sparkCap">Last 7 days</div></div>
   </section>
+  <section class="card c-fb" id="fbCard" hidden>
+   <div class="label"><span class="fbdot">f</span> Facebook Page · <span id="fbName">Page</span> <span id="fbUpd" style="margin-left:auto;font-weight:700"></span></div>
+   <div class="fbhead">
+    <div class="kpi"><small>Followers</small><b id="fbFollowers">0</b></div>
+    <div class="kpi"><small>Total video views</small><b id="fbViews">0</b></div>
+    <div class="kpi"><small>Videos / Reels</small><b id="fbCount">0</b></div>
+   </div>
+   <div class="alerts" id="fbAlerts"></div>
+   <ul class="vlist" id="fbList"></ul>
+  </section>
   <section class="card c-health" id="healthCard" hidden>
    <div class="label">🩺 Channel health · checked every 30 min <span id="hUpd" style="margin-left:auto;font-weight:700"></span></div>
    <div class="alerts" id="alerts"></div>
@@ -280,12 +311,32 @@ footer{color:var(--mute);font-size:12.5px;text-align:center;padding:26px max(4vw
    <div class="bars" id="bars"><div class="empty">First, every category gets posted once. Each video is judged after 2 days — whatever does best gets made more.</div></div>
   </section>
 
+  <section class="card c-set" id="setCard" hidden>
+   <div class="label">⚙️ Settings · change here, tap Save, then tap the green Create button on GitHub</div>
+   <div class="set">
+    <div><label for="sT1">Short 1 time</label><input type="time" id="sT1"></div>
+    <div><label for="sTm">Main video time</label><input type="time" id="sTm"></div>
+    <div><label for="sT2">Short 2 time</label><input type="time" id="sT2"></div>
+    <div><label for="sTopic">Next set's topic</label><input id="sTopic" list="topicList" placeholder="auto (research picks)"><datalist id="topicList"></datalist></div>
+    <div class="wide"><label for="sC1">Characters in every video</label><div style="display:flex;gap:8px"><select id="sC1"></select><select id="sC2"></select></div></div>
+    <div class="wide" style="display:flex;justify-content:flex-end"><button type="button" class="go" id="sSave">Save settings</button></div>
+   </div>
+   <p class="dock-hint" style="text-align:left" id="sHint">Times are Pakistan time. Changes apply from the next set.</p>
+  </section>
   <section class="card c-hist"><div class="label">Past sets</div><ul class="hist" id="hist"><li class="empty">No past sets yet.</li></ul></section>
  </div>
  <div id="dockHint"></div>
  <div class="spacer" id="spacer" hidden></div>
 </main>
 <footer>Bubu Toons Studio · 2026 · our own cartoon engine · nothing is posted without your approval</footer>
+<dialog class="ed" id="edDlg"><form method="dialog" id="edForm">
+ <h3 id="edH">Edit video</h3><p class="h" id="edP">Change anything, tap Save. GitHub opens: tap the green Create button. If the video is already on YouTube / Facebook, it changes there too.</p>
+ <label for="edTitle">Title <span class="cnt" id="edTc"></span></label><input id="edTitle" maxlength="100">
+ <label for="edDesc">Description</label><textarea id="edDesc"></textarea>
+ <label for="edTags">Tags (comma separated, the first 15 matter most)</label><textarea id="edTags" style="min-height:70px"></textarea>
+ <label for="edTime">Post time (Pakistan)</label><input type="time" id="edTime">
+ <div class="row"><button value="cancel" formnovalidate>Close</button><button type="button" class="go" id="edSave">Save</button></div>
+</form></dialog>
 <div id="dockWrap"></div>
 
 <script>
@@ -341,11 +392,16 @@ fetch("batches.json?"+Date.now()).then(r=>r.json()).then(d=>{
   const tools=it=>manual?`<div class="tools"><a href="${esc(safe(it.url))}" download>⬇ Download</a><button data-c="t" data-k="${esc(it.key)}">Copy title</button><button data-c="d" data-k="${esc(it.key)}">Copy description</button></div>`:"";
   const main=b.items.find(i=>i.kind==="main")||b.items[0];
   $("mainVideo").src=safe(main.url);$("mainTitle").textContent=main.title;$("mainTime").innerHTML=`⏰ ${esc(h12(main.time))} PKT`;
-  $("mainExtra").innerHTML=(links[main.key]?`<a class="ytl" href="${esc(safe(links[main.key]))}">▶ Watch on YouTube</a>`:"")+fbA(main.key)+tools(main);
+  window.BT={b,repo:d.repo};
+  const editB=it=>d.repo?`<button type="button" class="editbtn" data-edit="${esc(it.key)}">✏️ Edit</button>`:"";
+  const vst=it=>`<div class="vstat" data-vk="${esc(it.key)}"></div>`;
+  $("mainExtra").innerHTML=vst(main)+(links[main.key]?`<a class="ytl" href="${esc(safe(links[main.key]))}">▶ Watch on YouTube</a>`:"")+fbA(main.key)+tools(main)+editB(main);
   const shorts=b.items.filter(i=>i!==main), half=shorts.length===2?" half":"";
   $("shorts").innerHTML=shorts.map(it=>`<section class="card c-short${half}"><div class="player"><video controls preload="metadata" playsinline src="${esc(safe(it.url))}"></video></div>
     <div class="vt"><b>${esc(it.title)}</b><span class="kind s">${it.kind==="weekly"?"Weekly":"Short"}</span></div><div class="time">⏰ ${esc(h12(it.time))} PKT</div>
-    ${links[it.key]?`<a class="ytl" href="${esc(safe(links[it.key]))}">▶ Watch on YouTube</a>`:""}${fbA(it.key)}${tools(it)}</section>`).join("");
+    ${links[it.key]?`<a class="ytl" href="${esc(safe(links[it.key]))}">▶ Watch on YouTube</a>`:""}${fbA(it.key)}${tools(it)}${vst(it)}${editB(it)}</section>`).join("");
+  document.querySelectorAll("[data-edit]").forEach(bt=>bt.onclick=()=>openEdit(bt.dataset.edit));
+  initSettings(d);fillStats();
   if(manual)document.querySelectorAll(".tools button").forEach(bt=>bt.onclick=async()=>{const it=b.items.find(x=>x.key===bt.dataset.k);
     try{await navigator.clipboard.writeText(bt.dataset.c==="t"?it.title:it.description||"");bt.textContent="✓ Copied"}catch(e){}});
   if(st==="waiting"&&d.repo&&!manual){
@@ -408,9 +464,63 @@ const loadHealth=()=>Promise.all([fetch("channel_audit.json?"+Date.now()).then(r
   $("alerts").innerHTML=al.map(([c,t])=>`<div class="alert ${c}">${c===""?"⚠️":c==="ok"?"":"ℹ️"} <span>${esc(t)}</span></div>`).join("");
   $("vlist").innerHTML=rows||`<li><span>No videos yet</span></li>`;
   $("hUpd").textContent=a.checked?pkt(a.checked):"";
+  AUD=a;fillStats();
 }).catch(()=>{});
 loadHealth();setInterval(loadHealth,120000);
 
+
+/* ---------- edit a video / settings: both open a GitHub issue the owner just "Create"s ---------- */
+const issueUrl=(repo,title,obj)=>{const body="Dashboard change (do not edit the JSON):\n\n```json\n"+JSON.stringify(obj,null,1)+"\n```";
+  return `https://github.com/${repo}/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`};
+const openIssue=async(repo,title,obj)=>{let u=issueUrl(repo,title,obj);
+  if(u.length>7800){const body="```json\n"+JSON.stringify(obj)+"\n```";try{await navigator.clipboard.writeText(body)}catch(e){}
+    u=`https://github.com/${repo}/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent("PASTE HERE (long text was copied, long-press and Paste)")}`;
+    alert("The text is long, so it was copied. On GitHub, delete the line in the box and paste, then tap Create.")}
+  window.open(u,"_blank","noopener")};
+let edKey=null;
+function openEdit(k){const {b}=window.BT||{};if(!b)return;const it=b.items.find(x=>x.key===k);if(!it)return;edKey=k;
+  $("edH").textContent=`Edit ${k==="main"?"main video":k} · ${b.date}`;
+  $("edTitle").value=it.title||"";$("edDesc").value=it.description||"";$("edTags").value=it.tags||"";$("edTime").value=it.time||"";
+  $("edTc").textContent=($("edTitle").value.length)+"/100";$("edDlg").showModal()}
+$("edTitle").oninput=()=>$("edTc").textContent=$("edTitle").value.length+"/100";
+$("edSave").onclick=()=>{const {b,repo}=window.BT||{};const it=b&&b.items.find(x=>x.key===edKey);if(!it)return;
+  const ch={};const t=$("edTitle").value.trim(),de=$("edDesc").value,tg=$("edTags").value.trim(),tm=$("edTime").value;
+  if(!t){alert("Title cannot be empty");return}
+  if(t!==it.title)ch.title=t;if(de!==(it.description||""))ch.description=de;if(tg!==(it.tags||""))ch.tags=tg;if(tm&&tm!==it.time)ch.time=tm;
+  if(!Object.keys(ch).length){$("edDlg").close();return}
+  openIssue(repo,`EDIT ${b.id} ${edKey}`,ch);$("edDlg").close()};
+function initSettings(d){if(!d.repo)return;$("setCard").hidden=false;
+  const cfg=d.settings||{},T=cfg.times||{},items=(window.BT.b.items||[]),it=k=>(items.find(x=>x.key===k)||{}).time;
+  $("sT1").value=T.short1||it("short1")||"16:00";$("sTm").value=T.main||it("main")||"19:00";$("sT2").value=T.short2||it("short2")||"21:00";
+  $("sTopic").value=cfg.next_topic||"";
+  fetch("options.json?"+Date.now()).then(r=>r.ok?r.json():null).then(o=>{if(!o)return;
+    $("topicList").innerHTML=Object.entries(o.topics||{}).map(([k,n])=>`<option value="${esc(k)}">${esc(n)}</option>`).join("");
+    const opts=`<option value="">Different in every video</option>`+(o.cast||[]).map(c=>`<option value="${esc(c.key)}">${esc(c.name)}</option>`).join("");
+    $("sC1").innerHTML=opts;$("sC2").innerHTML=opts;const fc=cfg.fixed_cast||[];$("sC1").value=fc[0]||"";$("sC2").value=fc[1]||""}).catch(()=>{});
+  $("sSave").onclick=()=>{const c1=$("sC1").value,c2=$("sC2").value;
+    if((c1||c2)&&(!c1||!c2||c1===c2)){alert("Pick two different characters, or set both to “Different in every video”.");return}
+    openIssue(d.repo,"SETTINGS",{times:{short1:$("sT1").value,main:$("sTm").value,short2:$("sT2").value},
+      next_topic:$("sTopic").value.trim(),fixed_cast:c1&&c2?[c1,c2]:[]})}}
+/* ---------- per-video numbers (YouTube + Facebook) and the Facebook card ---------- */
+let AUD=null,FB=null;
+function fillStats(){const {b}=window.BT||{};if(!b)return;
+  const yv={};(AUD&&AUD.videos||[]).forEach(v=>yv[v.id]=v);const fv={};(FB&&FB.videos||[]).forEach(v=>fv[v.id]=v);
+  document.querySelectorAll("[data-vk]").forEach(el=>{const k=el.dataset.vk,out=[];
+    const m=/v=([\w-]{11})/.exec((b.links||{})[k]||"");if(m&&yv[m[1]])out.push(`▶ YouTube: ${nf(yv[m[1]].views)} views · ${nf(yv[m[1]].likes)} likes`);
+    const f=((b.fb_links||{})[k]||"").split("/").pop();if(f&&fv[f])out.push(`<span class="fbdot">f</span> ${fv[f].views==null?"—":nf(fv[f].views)} views · ${nf(fv[f].likes)} likes`);
+    el.innerHTML=out.map(x=>`<span>${x}</span>`).join("")})}
+const loadFb=()=>fetch("facebook.json?"+Date.now()).then(r=>r.ok?r.json():null).then(f=>{if(!f)return;FB=f;$("fbCard").hidden=false;
+  $("fbName").textContent=f.name||"Page";$("fbFollowers").textContent=f.followers==null?"—":nf(f.followers);
+  $("fbViews").textContent=nf(f.total_views);$("fbCount").textContent=nf((f.videos||[]).length);
+  $("fbUpd").textContent=f.updated?pkt(f.updated):"";
+  const al=[];if(f.error)al.push(["","Facebook did not answer: "+f.error+" — the Page token may need a refresh (SETUP_URDU.md, Step 4)."]);
+  if((f.videos||[]).some(v=>v.views==null&&v.published!==false))al.push(["info","Some view counts are hidden: the Page token needs the “read_insights” permission to show them."]);
+  $("fbAlerts").innerHTML=al.map(([c,t])=>`<div class="alert ${c}">${c===""?"⚠️":"ℹ️"} <span>${esc(t)}</span></div>`).join("");
+  $("fbList").innerHTML=(f.videos||[]).map(v=>{const sch=v.published===false&&v.scheduled;
+    return `<li><a href="${esc(safe(v.url))}" target="_blank" rel="noopener">${esc(v.title||v.id)}</a><span class="vs ${sch?"sched":"public"}">${sch?"⏰ "+esc(pkt(v.scheduled*1000)):"Live"}</span>
+     <div class="m"><span>👁 ${v.views==null?"—":nf(v.views)}</span><span>❤ ${nf(v.likes)}</span><span>💬 ${nf(v.comments)}</span><span>${esc(v.created?pkt(v.created):"")}</span></div></li>`}).join("")||`<li><span>No Facebook videos yet</span></li>`;
+  fillStats()}).catch(()=>{});
+loadFb();setInterval(loadFb,120000);
 new ResizeObserver(()=>lastHist&&drawSpark(lastHist)).observe($("spark"));
 
 fetch("stats.json?"+Date.now()).then(r=>r.ok?r.json():null).then(st=>{

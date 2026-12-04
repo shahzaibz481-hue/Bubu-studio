@@ -373,7 +373,9 @@ def tags(topic, brand, kind):
         base = ["shorts"] + base
     kw = list(writer.tags(topic, brand, kind))
     out = []
-    for t in base + kw + [f"{NAMES['dudi'][2]} {NAMES['damdam'][2]}", brand]:
+    # topic words first: vidIQ sends only the first 15 tags to YouTube
+    lead = ["shorts"] if kind != "main" else []
+    for t in lead + kw + [b for b in base if b != "shorts"] + [f"{NAMES['dudi'][2]} {NAMES['damdam'][2]}", brand]:
         if t not in out and t != "Dudi Dam Dam":
             out.append(t)
     return out

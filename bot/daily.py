@@ -59,6 +59,7 @@ def update_dashboard(batch, today, meta, times, topics, formats=None, why=None):
     d["brand"] = cfg.get("brand", "Bubu Toons")
     d["links"] = cfg.get("links", {})
     d["youtube_upload"] = cfg.get("youtube_upload", "api")
+    d["settings"] = {k: cfg.get(k) for k in ("times", "next_topic", "fixed_cast")}
     items = [{"key": k, "title": v["title"], "url": base + v["file"], "time": times.get(k, ""),
               "kind": k if k in ("main", "weekly") else "short", "description": v["description"],
               "tags": ", ".join(v["tags"])} for k, v in meta["items"].items()]
@@ -196,6 +197,11 @@ def make_batch(seed_bump=0, dry=False):
     cfg = load(CONFIG, {})
     brand = cfg.get("brand", "Bubu Toons")
     os.environ["STUDIO_BRAND"] = brand
+    if not os.environ.get("BUBU_TOPIC") and cfg.get("next_topic"):  # topic the owner picked on the dashboard
+        os.environ["BUBU_TOPIC"] = cfg["next_topic"]
+        if not dry:
+            cfg["next_topic"] = ""
+            save(CONFIG, cfg)
     today = dt.datetime.now(PKT).date()
     batch = today.strftime("%Y%m%d") + (f"r{seed_bump}" if seed_bump else "")
     if not dry and release_exists(batch):  # a second set on the same day gets its own id

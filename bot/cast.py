@@ -58,6 +58,13 @@ def pair_for(day_ordinal, slot=0):
     The 12 friends make two teams of 6 that take turns day by day, so tomorrow's videos have none of
     today's friends. Inside a team the pairs are reshuffled every day, and every 4 weeks the teams
     themselves are mixed again (on that one day a friend may come back two days running)."""
+    try:  # the owner can pick one fixed pair on the dashboard (recurring characters build a channel)
+        import json, os
+        fixed = json.load(open(os.path.join(os.path.dirname(__file__), "..", "config.json"))).get("fixed_cast") or []
+        if len(fixed) == 2 and all(k in BY_KEY for k in fixed):
+            return BY_KEY[fixed[0]], BY_KEY[fixed[1]]
+    except Exception:
+        pass
     order = list(range(len(FRIENDS)))
     random.Random(day_ordinal // 28 * 7919).shuffle(order)
     team = order[(day_ordinal % 2) * 6:(day_ordinal % 2) * 6 + 6]

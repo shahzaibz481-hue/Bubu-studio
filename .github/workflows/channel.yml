@@ -22,6 +22,8 @@ jobs:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
           AUDIT: "1"
           FIX: ${{ inputs.fix && '1' || '' }}
         run: |
@@ -30,8 +32,10 @@ jobs:
           python -m bot.playlists || true
           python -m bot.localize || true
           python -m bot.branding || true
+          python -m bot.fb_stats || true
       - run: |
           git config user.name "bubu-bot"; git config user.email "bot@users.noreply.github.com"
+          git add docs/facebook.json 2>/dev/null || true
           git add docs/channel.json docs/channel_audit.json data/playlists.json data/localized.json data/branding.json 2>/dev/null || git add docs/channel.json
           git diff --cached --quiet && exit 0
           git commit -m "channel counter" && (git push || (git pull --rebase && git push))

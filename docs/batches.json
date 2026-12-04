@@ -321,5 +321,19 @@
    }
   }
  ],
- "youtube_upload": "vidiq"
+ "youtube_upload": "vidiq",
+ "settings": {
+  "times": {
+   "main": "19:00",
+   "short1": "16:00",
+   "short2": "21:00",
+   "short3": "12:00",
+   "weekly": "12:00"
+  },
+  "next_topic": "",
+  "fixed_cast": [
+   "arham",
+   "anaya"
+  ]
+ }
 }

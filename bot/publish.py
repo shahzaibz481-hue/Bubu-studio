@@ -81,6 +81,82 @@ def facebook_upload(path, title, description, publish_at):
     return f"https://facebook.com/{r.json().get('id')}"
 
 
+def facebook_reel_upload(path, description, publish_at, title=""):
+    """Shorts go to Facebook as Reels: Reels are shown to people who don't follow the Page yet, page videos mostly aren't."""
+    page = os.environ["FB_PAGE_ID"]
+    token = _fb_page_token(page, os.environ["FB_PAGE_TOKEN"])
+    g = "https://graph.facebook.com/v21.0"
+    r = requests.post(f"{g}/{page}/video_reels", data={"upload_phase": "start", "access_token": token}, timeout=60)
+    r.raise_for_status()
+    vid = r.json()["video_id"]
+    size = os.path.getsize(path)
+    with open(path, "rb") as f:
+        u = requests.post(f"https://rupload.facebook.com/video-upload/v21.0/{vid}", data=f, timeout=900,
+                          headers={"Authorization": f"OAuth {token}", "offset": "0", "file_size": str(size)})
+    u.raise_for_status()
+    data = {"upload_phase": "finish", "video_id": vid, "access_token": token, "description": description[:2200]}
+    if title:
+        data["title"] = title[:250]
+    ts = int(publish_at.timestamp())
+    if ts - time.time() > 11 * 60:
+        data.update(video_state="SCHEDULED", scheduled_publish_time=str(ts))
+    else:
+        data["video_state"] = "PUBLISHED"
+    f = requests.post(f"{g}/{page}/video_reels", data=data, timeout=120)
+    if not f.ok or not f.json().get("success", True):
+        raise RuntimeError(f"reel finish {f.status_code}: {f.text[:200]}")
+    return f"https://facebook.com/{vid}"
+
+
+def facebook_post(path, title, description, publish_at, kind="main"):
+    """Main video as a Page video, Shorts as Reels (falls back to a Page video if Reels are refused)."""
+    if kind != "main":
+        try:
+            return facebook_reel_upload(path, f"{title}\n\n{description}", publish_at, title)
+        except Exception as e:
+            print("reel upload failed, posting as a page video:", e)
+    return facebook_upload(path, title, description, publish_at)
+
+
+def facebook_update(url, title=None, description=None):
+    """Change the title / description of a video already on the Page (scheduled or live)."""
+    vid = str(url).rstrip("/").split("/")[-1]
+    page = os.environ["FB_PAGE_ID"]
+    token = _fb_page_token(page, os.environ["FB_PAGE_TOKEN"])
+    data = {"access_token": token}
+    if title is not None:
+        data["name"] = title[:250]
+    if description is not None:
+        data["description"] = description[:5000]
+    r = requests.post(f"https://graph.facebook.com/v21.0/{vid}", data=data, timeout=60)
+    if not r.ok:
+        raise RuntimeError(f"{r.status_code}: {r.text[:200]}")
+
+
+def youtube_update(url, title=None, description=None, tags=None):
+    """Change title / description / tags of a video already on YouTube (snippet only, privacy is never touched)."""
+    import re
+    m = re.search(r"(?:v=|youtu\.be/|shorts/)([\w-]{11})", str(url))
+    if not m:
+        raise ValueError(f"no video id in {url}")
+    yt = _yt()
+    cur = yt.videos().list(part="snippet", id=m.group(1)).execute().get("items", [])
+    if not cur:
+        raise RuntimeError("video not found on the channel")
+    sn = cur[0]["snippet"]
+    body = {"id": m.group(1), "snippet": {"title": sn["title"], "description": sn.get("description", ""),
+                                         "tags": sn.get("tags", []), "categoryId": sn.get("categoryId", "1")}}
+    if title is not None:
+        body["snippet"]["title"] = clean(title)[:100]
+    if description is not None:
+        body["snippet"]["description"] = clean(description)[:4900]
+    if tags is not None:
+        body["snippet"]["tags"] = [clean(t) for t in tags if clean(t)][:30]
+    if sn.get("defaultLanguage"):
+        body["snippet"]["defaultLanguage"] = sn["defaultLanguage"]
+    yt.videos().update(part="snippet", body=body).execute()
+
+
 def enabled(platform):
     if platform == "youtube":
         return all(os.environ.get(k) for k in ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN"))

@@ -20,11 +20,18 @@ def next_slot(hhmm, after):
 
 
 def schedule(times, keys):
-    t = dt.datetime.now(PKT)
+    """Each video at its own clock time today (a time before 06:00 means tonight, i.e. tomorrow's date),
+    moved a day later while it is less than 15 minutes away: the same rule the vidIQ publisher uses."""
+    now = dt.datetime.now(PKT)
     out = {}
     for k in ["main", "short1", "short2", "short3", "weekly"]:
         if k in keys:
-            t = next_slot(times.get(k, "19:00"), t)
+            h, m = map(int, times.get(k, "19:00").split(":"))
+            t = now.replace(hour=h, minute=m, second=0, microsecond=0)
+            if h < 6:
+                t += dt.timedelta(days=1)
+            while t < now + dt.timedelta(minutes=15):
+                t += dt.timedelta(days=1)
             out[k] = t
     return out
 
@@ -51,7 +58,7 @@ def publish_batch(batch):
                 line += f"\n   YouTube ❌ {str(e)[:200]}"
         if "facebook" in platforms and publish.enabled("facebook"):
             try:
-                url = publish.facebook_upload(path, item["title"], item["description"], at)
+                url = publish.facebook_post(path, item["title"], item["description"], at, "main" if key == "main" else "short")
                 line += f"\n   Facebook: {url}"
             except Exception as e:
                 line += f"\n   Facebook ❌ {str(e)[:200]}"
@@ -67,12 +74,17 @@ def facebook_batch(batch):
     d = tempfile.mkdtemp()
     subprocess.run(["gh", "release", "download", f"batch-{batch}", "--dir", d], check=True)
     meta = json.load(open(os.path.join(d, "meta.json")))
-    when = schedule(cfg.get("times", {}), meta["items"].keys())
+    edited = dashboard_items(batch)  # titles / text / times the owner changed on the dashboard win
+    times = dict(cfg.get("times", {}))
+    times.update({k: v["time"] for k, v in edited.items() if v.get("time")})
+    when = schedule(times, meta["items"].keys())
     report, fb = ["**Facebook Page:**"], {}
     for key, item in meta["items"].items():
         line = f"• {key} → {when[key].strftime('%d %b %I:%M %p')} PKT"
+        title = edited.get(key, {}).get("title") or item["title"]
+        text = edited.get(key, {}).get("description") or item["description"]
         try:
-            fb[key] = publish.facebook_upload(os.path.join(d, item["file"]), item["title"], item["description"], when[key])
+            fb[key] = publish.facebook_post(os.path.join(d, item["file"]), title, text, when[key], "main" if key == "main" else "short")
             line += f": {fb[key]}"
         except Exception as e:
             line += f" ❌ {str(e)[:200]}"
@@ -85,6 +97,17 @@ def facebook_batch(batch):
                 b["fb_links"] = fb
         json.dump(dd, open(p, "w"), indent=1, ensure_ascii=False)
     return "\n".join(report)
+
+
+def dashboard_items(batch):
+    p = os.path.join(os.path.dirname(STATE), "..", "docs", "batches.json")
+    try:
+        for b in json.load(open(p)).get("batches", []):
+            if b["id"] == batch:
+                return {it["key"]: it for it in b.get("items", [])}
+    except Exception:
+        pass
+    return {}
 
 
 def dashboard_status(batch, status, links=None):
@@ -118,6 +141,9 @@ def latest_waiting(state):
 
 
 def run_github():
+    from . import edits
+    if edits.handle():  # EDIT <batch> <key> / SETTINGS issues from the dashboard
+        return
     ev = gh_approval.read_event()
     if not ev:
         print("no owner command in this event")
