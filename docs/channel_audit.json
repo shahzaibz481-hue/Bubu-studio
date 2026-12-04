@@ -8,7 +8,7 @@
   "viewCount": "10",
   "subscriberCount": "24",
   "hiddenSubscriberCount": false,
-  "videoCount": "6"
+  "videoCount": "7"
  },
  "status": {
   "privacyStatus": "public",
@@ -21,6 +21,22 @@
  "keywords": "\"kids cartoon\" \"nursery rhymes\" \"toddler learning\" \"baby songs\" \"colors for kids\" \"numbers for kids\" \"abc for kids\" \"funny cartoon\" \"learning videos for kids\" \"bubu toons\"",
  "banner": true,
  "videos": [
+  {
+   "id": "OQGleWSwDzQ",
+   "title": "ABC Song for Kids | A for Apple | \u090f\u092c\u0940\u0938\u0940 \u092b\u094b\u0928\u093f\u0915\u094d\u0938 | \u0627\u06d2 \u0628\u06cc \u0633\u06cc \u0641\u0648\u0646\u06a9\u0633 | Urdu Hindi Cartoon | Bubu Toons",
+   "published": "2026-12-04T14:00:02Z",
+   "duration": "PT7M26S",
+   "privacy": "public",
+   "upload": "processed",
+   "reject": null,
+   "publishAt": null,
+   "kids": true,
+   "views": 0,
+   "likes": 0,
+   "comments": 0,
+   "tags": 15,
+   "desc_len": 541
+  },
   {
    "id": "fG7p2lxNmig",
    "title": "Machli Fish Song for Kids | \u0645\u0686\u06be\u0644\u06cc \u06a9\u0627 \u06af\u0627\u0646\u0627 | \u092e\u091b\u0932\u0940 \u0915\u093e \u0917\u093e\u0928\u093e #shorts #kidssongs",
@@ -52,22 +68,6 @@
    "comments": 0,
    "tags": 15,
    "desc_len": 276
-  },
-  {
-   "id": "OQGleWSwDzQ",
-   "title": "ABC Song for Kids | A for Apple | \u090f\u092c\u0940\u0938\u0940 \u092b\u094b\u0928\u093f\u0915\u094d\u0938 | \u0627\u06d2 \u0628\u06cc \u0633\u06cc \u0641\u0648\u0646\u06a9\u0633 | Urdu Hindi Cartoon | Bubu Toons",
-   "published": "2026-12-04T08:48:13Z",
-   "duration": "PT7M26S",
-   "privacy": "private",
-   "upload": "processed",
-   "reject": null,
-   "publishAt": "2026-12-04T14:00:00Z",
-   "kids": true,
-   "views": 0,
-   "likes": 0,
-   "comments": 0,
-   "tags": 15,
-   "desc_len": 541
   },
   {
    "id": "Lg7Jl5jSfm4",
@@ -182,5 +182,5 @@
    "desc_len": 1222
   }
  ],
- "checked": "2026-12-04T12:42:10Z"
+ "checked": "2026-12-04T14:22:22Z"
 }
