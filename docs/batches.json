@@ -7,6 +7,58 @@
  },
  "batches": [
   {
+   "id": "20261204",
+   "date": "2026-12-04",
+   "topic_keys": {
+    "main": "phonics",
+    "short1": "phonics",
+    "short2": "machli"
+   },
+   "status": "waiting",
+   "thumb": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261204/thumb.jpg",
+   "sheet": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261204/review.png",
+   "topics": {
+    "main": "ABC Phonics",
+    "short1": "ABC Phonics",
+    "short2": "Machli Fish Song"
+   },
+   "items": [
+    {
+     "key": "main",
+     "title": "ABC Song for Kids | A for Apple | एबीसी फोनिक्स | اے بی سی فونکس | Urdu Hindi Cartoon | Bubu Toons",
+     "url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261204/main.mp4",
+     "time": "19:00",
+     "kind": "main",
+     "description": "🌈 एबीसी फोनिक्स! अरहम और अनाया के साथ आओ मिलकर सीखें, आसान हिंदी में।\n🌈 اے بی سی فونکس! ارحم اور انایہ کے ساتھ آؤ مل کر سیکھیں، آسان اردو میں۔\n\n✨ सीख: रोज़ थोड़ा थोड़ा पढ़ो!\n✨ سبق: روز تھوڑا تھوڑا پڑھو!\n\nABC Phonics: a cartoon for kids in Hindi & Urdu with Arham and Anaya. Simple words, a good lesson in every story, and learning videos for colors, numbers, ABC, animals and good habits.\n\n🔔 Bubu Toons को सब्सक्राइब करें | سبسکرائب کریں — नई कहानियाँ रोज़ | نئی کہانیاں روز!\n\n#hindicartoon #urducartoon #kidscartoon #moralstories #bubutoons",
+     "tags": "hindi cartoon, urdu cartoon, cartoon in hindi, cartoon in urdu, hindi kahaniya, urdu kahani, moral stories for kids, bachon ki kahani, kids cartoon hindi, abc phonics, abc for kids, learn alphabet, phonics for kids, a for apple, kids learning videos, toddler learning video, educational videos for kids, preschool learning, baby learning, kids cartoon, cartoons for kids, kids videos, learning for toddlers, Bubu Toons, Arham Anaya"
+    },
+    {
+     "key": "short1",
+     "title": "ABC Song for Kids | اے بی سی فونکس | एबीसी फोनिक्स #shorts #urducartoon",
+     "url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261204/short1.mp4",
+     "time": "22:00",
+     "kind": "short",
+     "description": "🌈 एबीसी फोनिक्स! अरहम और अनाया के साथ आओ मिलकर सीखें, आसान हिंदी में।\n🌈 اے بی سی فونکس! ارحم اور انایہ کے ساتھ آؤ مل کر سیکھیں، آسان اردو میں۔\n\n✨ सीख: रोज़ थोड़ा थोड़ा पढ़ो!\n✨ سبق: روز تھوڑا تھوڑا پڑھو!\n\n#shorts #hindicartoon #urducartoon #kidscartoon #moralstories #bubutoons",
+     "tags": "shorts, hindi cartoon, urdu cartoon, cartoon in hindi, cartoon in urdu, hindi kahaniya, urdu kahani, moral stories for kids, bachon ki kahani, kids cartoon hindi, abc phonics, abc for kids, learn alphabet, phonics for kids, a for apple, kids learning videos, toddler learning video, educational videos for kids, preschool learning, baby learning, kids cartoon, cartoons for kids, kids videos, learning for toddlers, Bubu Toons, Arham Anaya"
+    },
+    {
+     "key": "short2",
+     "title": "Machli Fish Song for Kids | مچھلی کا گانا | मछली का गाना #shorts #kidssongs",
+     "url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261204/short2.mp4",
+     "time": "03:00",
+     "kind": "short",
+     "description": "🎶 मछली का गाना! सारा और ज़ोया के साथ गाओ और नाचो!\n🎶 مچھلی کا گانا! سارہ اور زویا کے ساتھ گاؤ اور ناچو!\n\n🎵 Tairo tairo machhli, tairo door door,\n🎵 Paani mein naache, khushi se bharpoor!\n🎵 Sara Zoya bolen, ta ta thaiya,\n🎵 Chhoti machhli pyaari, naache ta thaiya!\n\nOur own Machli Fish Song for kids in Hindi & Urdu: sing, clap and dance along. New songs every week!\n\n#shorts #kidssongs #nurseryrhymes #urducartoon #hindicartoon #bubutoons",
+     "tags": "shorts, machli fish song, machli fish song for kids, machli fish song hindi urdu, kids songs, nursery rhymes, hindi rhymes, urdu poems for kids, bachon ki nazmein, balgeet, baby songs, kids songs hindi, urdu nursery rhymes, toddler songs, hindi cartoon, urdu cartoon, cartoon in hindi, cartoon in urdu, hindi kahaniya, urdu kahani, moral stories for kids, bachon ki kahani, kids cartoon hindi, animal sounds, animal sounds for kids, farm animals, animals for kids, zoo animals, kids learning videos, toddler learning video, educational videos for kids, preschool learning, baby learning, kids cartoon, cartoons for kids, kids videos, learning for toddlers, Bubu Toons, Sara Zoya"
+    }
+   ],
+   "formats": {
+    "main": "learning",
+    "short1": "learning",
+    "short2": "song"
+   },
+   "why": {}
+  },
+  {
    "id": "20261203",
    "date": "2026-12-03",
    "topic_keys": {
