@@ -49,9 +49,23 @@ def youtube_upload(path, title, description, tags, publish_at, thumbnail=None):
 GRAPH = "https://graph-video.facebook.com/v21.0"
 
 
+_PAGE_TOKEN = {}
+
+
+def _fb_page_token(page, token):
+    """FB_PAGE_TOKEN may hold a page token or the owner's user token: turn a user token into the page token."""
+    if page not in _PAGE_TOKEN:
+        try:
+            r = requests.get(f"https://graph.facebook.com/v21.0/{page}", params={"fields": "access_token", "access_token": token}, timeout=60)
+            _PAGE_TOKEN[page] = r.json().get("access_token") or token
+        except Exception:
+            _PAGE_TOKEN[page] = token
+    return _PAGE_TOKEN[page]
+
+
 def facebook_upload(path, title, description, publish_at):
     page = os.environ["FB_PAGE_ID"]
-    token = os.environ["FB_PAGE_TOKEN"]
+    token = _fb_page_token(page, os.environ["FB_PAGE_TOKEN"])
     data = {"access_token": token, "title": title[:250], "description": description[:5000]}
     ts = int(publish_at.timestamp())
     if ts - time.time() > 11 * 60:  # Facebook needs >10 min in the future to schedule
