@@ -14,7 +14,7 @@
     "short1": "phonics",
     "short2": "machli"
    },
-   "status": "approved",
+   "status": "published",
    "thumb": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261204/thumb.jpg",
    "sheet": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261204/review.png",
    "topics": {
@@ -56,7 +56,12 @@
     "short1": "learning",
     "short2": "song"
    },
-   "why": {}
+   "why": {},
+   "links": {
+    "main": "https://www.youtube.com/watch?v=OQGleWSwDzQ",
+    "short1": "https://www.youtube.com/watch?v=CguffaApvJc",
+    "short2": "https://www.youtube.com/watch?v=fG7p2lxNmig"
+   }
   },
   {
    "id": "20261203",
