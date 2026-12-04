@@ -236,6 +236,7 @@ html[data-plat=yt] .p-fb,html[data-plat=fb] .p-yt{display:none!important}
 .c-grow{grid-column:span 12}
 .growgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .gh{margin:0 0 8px;font-size:12.5px;color:var(--soft);font-weight:800}
+#gLog span{overflow-wrap:anywhere}
 .gkey{font-size:12.5px;font-weight:800;color:var(--mute);margin:6px 0 4px}
 @media (max-width:860px){.growgrid{grid-template-columns:1fr}}
 </style>
@@ -722,7 +723,7 @@ loadFb();setInterval(loadFb,120000);
 /* growth bot card */
 const loadGrow=()=>fetch("growth.json?"+Date.now()).then(r=>r.ok?r.json():null).then(g=>{if(!g)return;$("growCard").hidden=false;
   $("gUpd").textContent=g.updated?pkt(g.updated):"";
-  $("gGen").innerHTML=(g.generic||[]).map(x=>`<span>${esc(x)}</span>`).join("")||`<span class="empty">First research runs tomorrow morning</span>`;
+  $("gGen").innerHTML=(g.generic||[]).slice(0,12).map(x=>`<span>${esc(x)}</span>`).join("")||`<span class="empty">First research runs tomorrow morning</span>`;
   $("gToday").innerHTML=Object.entries(g.today||{}).filter(([,v])=>v.length).map(([k,v])=>`<div class="gkey">${esc(NAMEV[k]||k)}</div><div class="topics">${v.map(x=>`<span>${esc(x)}</span>`).join("")}</div>`).join("")||`<span class="empty">Ready from the next set</span>`;
   $("gLog").innerHTML=(g.log||[]).map(l=>`<li><span>${esc(l.text)}</span><div class="m"><span>${esc(pkt(l.t))}</span></div></li>`).join("")||`<li><span>Nothing yet</span></li>`}).catch(()=>{});
 loadGrow();

@@ -39,7 +39,7 @@ BAD = re.compile(r"cocomelon|peppa|chu ?chu|bheem|motu|patlu|doraemon|shinchan|p
                  # other channels' names, films, other languages and non-kids searches: using them would be misleading
                  r"kidstv|kidsone|kids one|super simple|bounce patrol|little angel|chuchu|hooplakidz|appu|bombay|sunny|"
                  r"punjabi|bhojpuri|tamil|telugu|bangla|marathi|arabic|drama|serial|movie|film|episode|part \d|season|status|"
-                 r"dj\b|remix|write|islamic|naat|channel|randhawa|singer|lyrics|\b\d{2,}\b|[a-z]+\d+", re.I)
+                 r"dj\b|remix|write|islamic|naat|channel|horror|bhoot|ghost|scary|bhejo|wala\b|randhawa|singer|lyrics|\b\d{2,}\b|[a-z]+\d+", re.I)
 
 
 def load(p, d):
@@ -54,7 +54,10 @@ def save(p, obj):
 
 
 def log(state, text):
-    state.setdefault("log", []).insert(0, {"t": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ"), "text": text})
+    if any(l["text"] == text for l in state.get("log", [])[:6]):  # same message again: don't repeat it
+        print("growth:", text)
+        return
+    state.setdefault("log", []).insert(0,{"t": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ"), "text": text})
     state["log"] = state["log"][:60]
     print("growth:", text)
 
@@ -226,7 +229,9 @@ def fb_promote(state):
             done[v["id"]] = j.get("id", "ok")
             log(state, f"Facebook: follow + YouTube comment added on “{(v.get('title') or '')[:50]}”")
         except Exception as e:
-            log(state, f"Facebook comment failed: {str(e)[:140]} (the Page token may need pages_manage_engagement)")
+            msg = str(e)
+            log(state, "Facebook comment not posted: the Page token needs the permissions pages_manage_engagement and "
+                       "pages_read_user_content" if "permission" in msg else f"Facebook comment failed: {msg[:140]}")
             break
 
 
