@@ -248,6 +248,22 @@ def make_batch(seed_bump=0, dry=False):
             if best in writer.LEARN or best in writer.TOPICS:
                 why["main"] = f"{topic_name(best)} gets the most views per day on our channel"
                 print("viral main:", best, own_topics[best])
+    # trend engine: a brand-new story about something that is trending right now (bot/trend_engine.py)
+    trend_short = None
+    if not seed_bump and not os.environ.get("BUBU_TOPIC") and not dry:
+        try:
+            from . import trend_engine
+            hot_new = [k for k in trend_engine.fresh(history) if k in writer.TOPICS and k != story_main]
+            spare = [k for k in trend_engine.unused(history) if k in writer.TOPICS and k != story_main]
+            if hot_new and not learning_day and "main" not in why:
+                story_main = hot_new[0]
+                why["main"] = f"new story: {topic_name(story_main)} is trending"
+            elif learning_day and (hot_new or spare):  # on learning days the story Short is the 3rd upload
+                story_short = trend_short = (hot_new or spare)[0]
+                why["short2"] = f"new story: {topic_name(story_short)}" + (" is trending" if hot_new else "")
+            print("trend engine:", {"hot_new": hot_new[:3], "spare": spare[:3], "main": story_main, "short": story_short})
+        except Exception as e:  # never stop the day for this
+            print("trend engine step skipped:", e)
     main_topic, short_topics = story_main, [story_short, story_short]
     day = today.toordinal() + seed_bump
     main_pair = cast.pair_for(day, 0)  # a different pair of friends in every video
@@ -298,7 +314,7 @@ def make_batch(seed_bump=0, dry=False):
     recent = recent_mains + [x for h in history[-3:] for x in h.get("shorts", []) if x]
     recent += [x for h in history[-7:] for x in h.get("shorts", []) if x in songs.SPECIAL_SONGS]  # a special song at most once a week
     hot = viral.hot_topics(rep, allowed, exclude=recent + [main_topic])
-    if hot and t2 not in hot and t2 not in songs.SPECIAL_SONGS:
+    if hot and t2 not in hot and t2 not in songs.SPECIAL_SONGS and t2 != trend_short:
         why["short2"] = f"{topic_name(hot[0])} is trending ({'song' if short2_fmt == 'song' else 'short'})"
         t2 = hot[0]
     short_topics = [t2] + short_topics[1:]

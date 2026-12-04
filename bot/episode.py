@@ -512,3 +512,12 @@ def story_episode(topic, voice, seed, min_s=240, max_s=360, friends=None):
     out = {"title": "", "music": T["music"], "seed": seed, "music_seed": THEME_SEED, "scenes": scenes, "topic": topic,
            "episode": True, "narrated": True}
     return cast.apply(out, friends) if friends else out
+
+
+def _merge_auto_topics():  # which learning corner each trend engine story gets
+    from . import autodata
+    for _k, _A in autodata.topics().items():
+        STORY_CORNER.setdefault(_k, _A.get("corner", "colors"))
+
+
+_merge_auto_topics()

@@ -602,3 +602,18 @@ for _n in [m for m in dir(Writer) if m.startswith("beat_")]:
 _tag(Teacher, "item_scene", "item", lambda a: a[3:5])
 _tag(Teacher, "intro", "intro", lambda a: a[2:4])
 _tag(Teacher, "recap", "recap", lambda a: a[2:4])
+
+
+# ------------------------------------------------------------------ topics the trend engine made (bot/trend_engine.py)
+def _merge_auto_topics():
+    import sys
+    from . import autodata
+    from .trend_engine import merge_one
+    for _k, _A in autodata.topics().items():
+        try:
+            merge_one(_k, _A, writer=sys.modules[__name__])
+        except Exception as e:  # one broken entry must never stop the studio
+            print("auto topic skipped:", _k, e)
+
+
+_merge_auto_topics()

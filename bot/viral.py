@@ -188,6 +188,12 @@ def run(stats=None, yt=None, save=True):
     except Exception as e:
         print("viral: market research skipped:", e)
         rows = []
+    try:  # new story topics from what is trending (bot/trend_engine.py), before the topics are ranked
+        from . import trend_engine
+        trend_engine.update(rows)
+        rows = [dict(r, topic=topic_of(r["title"])) for r in rows]  # titles may now match a new topic
+    except Exception as e:
+        print("viral: trend engine skipped:", e)
     own_topics, own_formats = own(stats)
     heat = _heat(rows)
     report = {
@@ -238,6 +244,22 @@ def songs_cold(report):
 def hot_topics(report, allowed, exclude=(), n=3):
     """The hottest topics among `allowed`, not in `exclude`."""
     return [k for k in report.get("ranking", {}) if k in allowed and k not in exclude][:n]
+
+
+
+
+def _merge_auto_topics():  # Hindi/Urdu words that point to a trend engine topic
+    import sys
+    from . import autodata
+    from .trend_engine import merge_one
+    for _k, _A in autodata.topics().items():
+        try:
+            merge_one(_k, _A, viral=sys.modules[__name__])
+        except Exception as e:
+            print("auto topic skipped:", _k, e)
+
+
+_merge_auto_topics()
 
 
 if __name__ == "__main__":

@@ -377,3 +377,17 @@ def tags(topic, brand, kind):
         if t not in out and t != "Dudi Dam Dam":
             out.append(t)
     return out
+
+
+def _merge_auto_topics():  # hero line, lesson and search title of the trend engine's topics
+    import sys
+    from . import autodata
+    from .trend_engine import merge_one
+    for _k, _A in autodata.topics().items():
+        try:
+            merge_one(_k, _A, narrate=sys.modules[__name__])
+        except Exception as e:
+            print("auto topic skipped:", _k, e)
+
+
+_merge_auto_topics()

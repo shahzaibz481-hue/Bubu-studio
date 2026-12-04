@@ -341,3 +341,17 @@ SPECIAL_SONGS.update({
                 ("सब बच्चे घर लौटे, एकदम ठीक ठाक!", "سب بچے گھر لوٹے، ایک دم ٹھیک ٹھاک!", "Sab bachche ghar laute, ekdam theek thaak!")],
     ),
 })
+
+
+def _merge_auto_topics():  # the 4-line song of each trend engine topic
+    import sys
+    from . import autodata
+    from .trend_engine import merge_one
+    for _k, _A in autodata.topics().items():
+        try:
+            merge_one(_k, _A, songs=sys.modules[__name__])
+        except Exception as e:
+            print("auto topic skipped:", _k, e)
+
+
+_merge_auto_topics()

@@ -92,7 +92,9 @@ def pick_learning(history, seed=None, exclude=(), stats=None):
 def pick_story(history, seed=None, exclude=(), stats=None, today=None):
     from .writer import TOPICS
     rng = random.Random(seed)
-    keys = [k for k in TOPICS if k not in exclude]
+    used = {h.get("main") for h in history} | {x for h in history for x in h.get("shorts", [])}
+    # trend engine topics (t_...) join the normal rotation once posted; new ones come in through daily.py's trend step
+    keys = [k for k in TOPICS if k not in exclude and (not k.startswith("t_") or k in used)]
     k, why = _performance_pick(keys, history, rng, stats)
     if why in ("test", "rotate"):  # among untested ones prefer the season
         season = [x for x in SEASON.get((today or dt.date.today()).month, []) if x in keys]
