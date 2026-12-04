@@ -154,7 +154,16 @@ def run_github():
     if st != "waiting":
         gh_approval.comment(number, f"Yeh set pehle hi '{st}' hai.")
         return
-    if cmd == "ok" and load(CONFIG, {}).get("youtube_upload") == "vidiq":
+    if cmd == "ok" and load(CONFIG, {}).get("youtube_upload") == "manual":
+        set_status(batch, "manual")  # no AI, no paid tool: YouTube by hand from the dashboard
+        msg = ("👍 **Approve ho gaya!** YouTube: dashboard par har video ke neeche ⬇ Download aur Copy buttons hain, "
+               "YouTube app mein upload karein (Made for Kids = Yes).")
+        if "facebook" in load(CONFIG, {}).get("platforms", []) and publish.enabled("facebook"):
+            msg += "\n\n" + facebook_batch(batch)
+        gh_approval.comment(number, msg)
+        gh_approval.close(number)
+        gh_approval.close_batch_issues(batch, number)
+    elif cmd == "ok" and load(CONFIG, {}).get("youtube_upload") == "vidiq":
         set_status(batch, "approved")
         msg = "👍 **Approve ho gaya!** Ek se do ghante ke andar videos vidIQ ke zariye YouTube par schedule ho jayengi, aur links dashboard par aa jayenge."
         if "facebook" in load(CONFIG, {}).get("platforms", []) and publish.enabled("facebook"):

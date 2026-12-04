@@ -60,6 +60,12 @@ def edit_item(batch_id, key, change):
             return "❌ Time is tarah likhein: 19:00"
         it["time"] = t
         done.append("time")
+        if change.get("remember"):  # "main ka time 8 baje": today's set and every next set
+            cfg = load(CONFIG, {})
+            cfg.setdefault("times", {})[key] = t
+            save(CONFIG, cfg)
+            d.setdefault("settings", {})["times"] = cfg["times"]
+            notes.append(f"Aage ke sets ke liye bhi {key} ka time {t} kar diya.")
     if not done:
         return "Koi tabdeeli nahi thi."
     save(BATCHES, d)
@@ -106,12 +112,17 @@ def settings(change):
         fc = [k for k in (change["fixed_cast"] or []) if k in cast.BY_KEY][:2]
         cfg["fixed_cast"] = fc if len(fc) == 2 else []
         done.append("characters: " + (" + ".join(cfg["fixed_cast"]) if cfg["fixed_cast"] else "har video naye"))
+    if change.get("youtube_upload") in ("vidiq", "manual", "api"):
+        cfg["youtube_upload"] = change["youtube_upload"]
+        done.append({"vidiq": "YouTube: vidIQ (Claude)", "manual": "YouTube: khud upload (koi AI nahi)",
+                     "api": "YouTube: GitHub khud (audit ke baad)"}[cfg["youtube_upload"]])
     if not done:
         return "Koi tabdeeli nahi thi."
     save(CONFIG, cfg)
     d = load(BATCHES, None)
     if d is not None:
         d["settings"] = {k: cfg.get(k) for k in ("times", "next_topic", "fixed_cast")}
+        d["youtube_upload"] = cfg.get("youtube_upload", "api")
         save(BATCHES, d)
     return "⚙️ Settings save: " + "; ".join(done) + "\n\nYeh agle set se lagu hongi."
 

@@ -2,51 +2,75 @@
  "cast": [
   {
    "key": "ali",
-   "name": "Ali"
+   "name": "Ali",
+   "hi": "अली",
+   "ur": "علی"
   },
   {
    "key": "sara",
-   "name": "Sara"
+   "name": "Sara",
+   "hi": "सारा",
+   "ur": "سارہ"
   },
   {
    "key": "zain",
-   "name": "Zain"
+   "name": "Zain",
+   "hi": "ज़ैन",
+   "ur": "زین"
   },
   {
    "key": "inaya",
-   "name": "Inaya"
+   "name": "Inaya",
+   "hi": "इनाया",
+   "ur": "عنایہ"
   },
   {
    "key": "hamza",
-   "name": "Hamza"
+   "name": "Hamza",
+   "hi": "हमज़ा",
+   "ur": "حمزہ"
   },
   {
    "key": "zoya",
-   "name": "Zoya"
+   "name": "Zoya",
+   "hi": "ज़ोया",
+   "ur": "زویا"
   },
   {
    "key": "ayaan",
-   "name": "Ayaan"
+   "name": "Ayaan",
+   "hi": "अयान",
+   "ur": "ایان"
   },
   {
    "key": "hania",
-   "name": "Hania"
+   "name": "Hania",
+   "hi": "हानिया",
+   "ur": "ہانیہ"
   },
   {
    "key": "rayan",
-   "name": "Rayan"
+   "name": "Rayan",
+   "hi": "रयान",
+   "ur": "ریان"
   },
   {
    "key": "anaya",
-   "name": "Anaya"
+   "name": "Anaya",
+   "hi": "अनाया",
+   "ur": "انایہ"
   },
   {
    "key": "arham",
-   "name": "Arham"
+   "name": "Arham",
+   "hi": "अरहम",
+   "ur": "ارحم"
   },
   {
    "key": "mahi",
-   "name": "Mahi"
+   "name": "Mahi",
+   "hi": "माही",
+   "ur": "ماہی"
   }
  ],
  "topics": {

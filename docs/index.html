@@ -209,6 +209,21 @@ dialog.ed::backdrop{background:rgba(0,0,0,.55)}
 .set label{display:block;font-size:12.5px;font-weight:800;color:var(--soft);margin-bottom:4px}
 .set .wide{grid-column:span 2}
 @media (max-width:860px){.fbhead{grid-template-columns:1fr 1fr}.set{grid-template-columns:1fr 1fr}.set .wide{grid-column:1/-1}}
+/* say-it box */
+.c-say{grid-column:span 12;background:linear-gradient(120deg,color-mix(in srgb,var(--a2) 14%,transparent),color-mix(in srgb,var(--a1) 12%,transparent)),var(--glass)}
+.sayrow{display:flex;gap:8px;align-items:stretch}
+.sayrow textarea{flex:1;font:inherit;font-size:16px;color:var(--ink);background:var(--glass2);border:1px solid var(--stroke);border-radius:16px;padding:12px 14px;min-height:56px;resize:vertical}
+.mic{flex:none;width:56px;border-radius:16px;border:1px solid var(--stroke);background:var(--glass2);font-size:24px;cursor:pointer;color:var(--ink)}
+.mic.on{background:#ff4d6d;color:#fff;border-color:transparent}
+.sayex{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.sayex button{font:inherit;font-size:12.5px;font-weight:700;border-radius:999px;padding:6px 11px;border:1px solid var(--stroke);background:var(--glass2);color:var(--soft);cursor:pointer;text-align:left}
+.plan{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}
+.plan li{padding:10px 12px;border-radius:14px;background:color-mix(in oklab,var(--ink) 5%,transparent);font-weight:700;font-size:14px}
+.plan li.bad{background:color-mix(in oklab,#ef4444 12%,transparent)}
+.sayact{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:12px;align-items:center}
+.sayact button{font:inherit;font-weight:800;border-radius:12px;padding:10px 16px;border:1px solid var(--stroke);background:var(--glass2);color:var(--ink);cursor:pointer}
+.sayact .go{color:#0D2A20;background:linear-gradient(135deg,#9CF2D2,#5FD6AE);border:0}
+.saymsg{font-size:13px;color:var(--soft);font-weight:700;margin-right:auto}
 </style>
 <script>try{const t=localStorage.getItem("bt-theme"),a=localStorage.getItem("bt-accent");if(t&&t!=="auto")document.documentElement.dataset.theme=t;if(a&&a!=="bubu")document.documentElement.dataset.accent=a}catch(e){}</script>
 </head>
@@ -288,6 +303,13 @@ dialog.ed::backdrop{background:rgba(0,0,0,.55)}
    <div class="alerts" id="alerts"></div>
    <ul class="vlist" id="vlist"></ul>
   </section>
+  <section class="card c-say" id="sayCard" hidden>
+   <div class="label">💬 Bolo aur badlo · type karein ya 🎤 dabakar bolein (koi AI nahi, bilkul free)</div>
+   <div class="sayrow"><textarea id="sayIn" rows="2" placeholder="Misal: main ka time 8 baje kar do"></textarea><button type="button" class="mic" id="sayMic" aria-label="Bol kar likhein">🎤</button></div>
+   <div class="sayex" id="sayEx"></div>
+   <ul class="plan" id="sayPlan"></ul>
+   <div class="sayact"><span class="saymsg" id="sayMsg"></span><button type="button" id="sayKey">🔑 Ek dafa connect</button><button type="button" class="go" id="sayGo" hidden>✓ Haan, yeh kar do</button></div>
+  </section>
   <section class="card c-main">
    <div class="label"><span class="status s-waiting" id="statusPill"><i></i>Loading…</span><span id="dayTitle"></span></div>
    <div class="player"><video id="mainVideo" controls preload="metadata" playsinline></video></div>
@@ -319,7 +341,8 @@ dialog.ed::backdrop{background:rgba(0,0,0,.55)}
     <div><label for="sT2">Short 2 time</label><input type="time" id="sT2"></div>
     <div><label for="sTopic">Next set's topic</label><input id="sTopic" list="topicList" placeholder="auto (research picks)"><datalist id="topicList"></datalist></div>
     <div class="wide"><label for="sC1">Characters in every video</label><div style="display:flex;gap:8px"><select id="sC1"></select><select id="sC2"></select></div></div>
-    <div class="wide" style="display:flex;justify-content:flex-end"><button type="button" class="go" id="sSave">Save settings</button></div>
+    <div class="wide"><label for="sYt">YouTube upload</label><select id="sYt"><option value="vidiq">vidIQ via Claude (automatic, uses Claude)</option><option value="manual">Khud upload: Download + Copy (no AI, free)</option><option value="api">GitHub khud (only after Google audit)</option></select></div>
+    <div class="wide" style="display:flex;justify-content:flex-end;align-items:end"><button type="button" class="go" id="sSave">Save settings</button></div>
    </div>
    <p class="dock-hint" style="text-align:left" id="sHint">Times are Pakistan time. Changes apply from the next set.</p>
   </section>
@@ -389,7 +412,7 @@ fetch("batches.json?"+Date.now()).then(r=>r.json()).then(d=>{
   $("sched").innerHTML=b.items.map(it=>`<li><span class="t">${esc(h12(it.time))}</span><span class="n">${it.kind==="main"?"🎬":"📱"} ${esc(it.title)}</span></li>`).join("");
   const links=b.links||{},fbl=b.fb_links||{};
   const fbA=k=>fbl[k]?`<a class="ytl" href="${esc(safe(fbl[k]))}" target="_blank" rel="noopener">▶ Watch on Facebook</a>`:"";
-  const tools=it=>manual?`<div class="tools"><a href="${esc(safe(it.url))}" download>⬇ Download</a><button data-c="t" data-k="${esc(it.key)}">Copy title</button><button data-c="d" data-k="${esc(it.key)}">Copy description</button></div>`:"";
+  const tools=it=>manual?`<div class="tools"><a href="${esc(safe(it.url))}" download>⬇ Download</a><button data-c="t" data-k="${esc(it.key)}">Copy title</button><button data-c="d" data-k="${esc(it.key)}">Copy description</button><button data-c="g" data-k="${esc(it.key)}">Copy tags</button></div>`:"";
   const main=b.items.find(i=>i.kind==="main")||b.items[0];
   $("mainVideo").src=safe(main.url);$("mainTitle").textContent=main.title;$("mainTime").innerHTML=`⏰ ${esc(h12(main.time))} PKT`;
   window.BT={b,repo:d.repo};
@@ -401,13 +424,15 @@ fetch("batches.json?"+Date.now()).then(r=>r.json()).then(d=>{
     <div class="vt"><b>${esc(it.title)}</b><span class="kind s">${it.kind==="weekly"?"Weekly":"Short"}</span></div><div class="time">⏰ ${esc(h12(it.time))} PKT</div>
     ${links[it.key]?`<a class="ytl" href="${esc(safe(links[it.key]))}">▶ Watch on YouTube</a>`:""}${fbA(it.key)}${tools(it)}${vst(it)}${editB(it)}</section>`).join("");
   document.querySelectorAll("[data-edit]").forEach(bt=>bt.onclick=()=>openEdit(bt.dataset.edit));
-  initSettings(d);fillStats();
+  initSettings(d);initSay(d);fillStats();
   if(manual)document.querySelectorAll(".tools button").forEach(bt=>bt.onclick=async()=>{const it=b.items.find(x=>x.key===bt.dataset.k);
-    try{await navigator.clipboard.writeText(bt.dataset.c==="t"?it.title:it.description||"");bt.textContent="✓ Copied"}catch(e){}});
-  if(st==="waiting"&&d.repo&&!manual){
+    try{await navigator.clipboard.writeText(bt.dataset.c==="t"?it.title:bt.dataset.c==="g"?it.tags||"":it.description||"");bt.textContent="✓ Copied"}catch(e){}});
+  if(st==="waiting"&&d.repo){
     const nu=(t,body)=>`https://github.com/${esc(d.repo)}/issues/new?title=${encodeURIComponent(t+" "+b.id)}&body=${encodeURIComponent(body)}`;
-    $("dockWrap").innerHTML=`<div class="dock"><a class="ok" href="${nu("APPROVE","Yes, post it.")}">✓ Approve &amp; Post</a><a href="${nu("REDO","Make a new set.")}">↻ New</a><a href="${nu("CANCEL","Not today.")}">✕ Cancel</a></div>`;
-    $("dockHint").innerHTML=`<p class="dock-hint">Approve opens GitHub — there, just tap the green <b>Create</b> button.</p>`;
+    $("dockWrap").innerHTML=`<div class="dock"><a class="ok" data-cmd="APPROVE" href="${nu("APPROVE","Yes, post it.")}">✓ Approve &amp; Post</a><a data-cmd="REDO" href="${nu("REDO","Make a new set.")}">↻ New</a><a data-cmd="CANCEL" href="${nu("CANCEL","Not today.")}">✕ Cancel</a></div>`;
+    document.querySelectorAll("[data-cmd]").forEach(a=>a.onclick=e=>{if(!getTok())return;e.preventDefault();
+      openIssue(d.repo,a.dataset.cmd+" "+b.id,null).then(()=>{a.textContent="✓ Sent"})});
+    $("dockHint").innerHTML=`<p class="dock-hint">${getTok()?"Connected: one tap is enough.":"Approve opens GitHub — there, just tap the green <b>Create</b> button."}</p>`;
     $("spacer").hidden=false;
   }
   const past=(d.batches||[]).filter(x=>x!==b);
@@ -472,7 +497,15 @@ loadHealth();setInterval(loadHealth,120000);
 /* ---------- edit a video / settings: both open a GitHub issue the owner just "Create"s ---------- */
 const issueUrl=(repo,title,obj)=>{const body="Dashboard change (do not edit the JSON):\n\n```json\n"+JSON.stringify(obj,null,1)+"\n```";
   return `https://github.com/${repo}/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`};
-const openIssue=async(repo,title,obj)=>{let u=issueUrl(repo,title,obj);
+const getTok=()=>get("bt-gh","");
+const openIssue=async(repo,title,obj)=>{
+  const tok=getTok();
+  if(tok){const body=obj?"Dashboard change:\n\n```json\n"+JSON.stringify(obj,null,1)+"\n```":"From the dashboard.";
+    const r=await fetch(`https://api.github.com/repos/${repo}/issues`,{method:"POST",headers:{Authorization:"Bearer "+tok,Accept:"application/vnd.github+json","Content-Type":"application/json"},body:JSON.stringify({title,body})});
+    if(r.ok){toast("✓ Bhej diya. 2-4 minute mein dashboard par nazar aa jayega.");return true}
+    toast("GitHub ne mana kar diya ("+r.status+"). Key dobara connect karein.");if(r.status===401)put("bt-gh","");}
+  if(!obj){window.open(`https://github.com/${repo}/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent("From the dashboard.")}`,"_blank","noopener");return false}
+  let u=issueUrl(repo,title,obj);
   if(u.length>7800){const body="```json\n"+JSON.stringify(obj)+"\n```";try{await navigator.clipboard.writeText(body)}catch(e){}
     u=`https://github.com/${repo}/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent("PASTE HERE (long text was copied, long-press and Paste)")}`;
     alert("The text is long, so it was copied. On GitHub, delete the line in the box and paste, then tap Create.")}
@@ -492,7 +525,7 @@ $("edSave").onclick=()=>{const {b,repo}=window.BT||{};const it=b&&b.items.find(x
 function initSettings(d){if(!d.repo)return;$("setCard").hidden=false;
   const cfg=d.settings||{},T=cfg.times||{},items=(window.BT.b.items||[]),it=k=>(items.find(x=>x.key===k)||{}).time;
   $("sT1").value=T.short1||it("short1")||"16:00";$("sTm").value=T.main||it("main")||"19:00";$("sT2").value=T.short2||it("short2")||"21:00";
-  $("sTopic").value=cfg.next_topic||"";
+  $("sTopic").value=cfg.next_topic||"";$("sYt").value=d.youtube_upload||"vidiq";
   fetch("options.json?"+Date.now()).then(r=>r.ok?r.json():null).then(o=>{if(!o)return;
     $("topicList").innerHTML=Object.entries(o.topics||{}).map(([k,n])=>`<option value="${esc(k)}">${esc(n)}</option>`).join("");
     const opts=`<option value="">Different in every video</option>`+(o.cast||[]).map(c=>`<option value="${esc(c.key)}">${esc(c.name)}</option>`).join("");
@@ -500,7 +533,133 @@ function initSettings(d){if(!d.repo)return;$("setCard").hidden=false;
   $("sSave").onclick=()=>{const c1=$("sC1").value,c2=$("sC2").value;
     if((c1||c2)&&(!c1||!c2||c1===c2)){alert("Pick two different characters, or set both to “Different in every video”.");return}
     openIssue(d.repo,"SETTINGS",{times:{short1:$("sT1").value,main:$("sTm").value,short2:$("sT2").value},
-      next_topic:$("sTopic").value.trim(),fixed_cast:c1&&c2?[c1,c2]:[]})}}
+      next_topic:$("sTopic").value.trim(),fixed_cast:c1&&c2?[c1,c2]:[],youtube_upload:$("sYt").value})}}
+/* ---------- "Bolo aur badlo": plain rules, no AI. Understands Roman Urdu, Hindi and Urdu script. ---------- */
+const toast=t=>{const m=$("sayMsg");if(m){m.textContent=t;clearTimeout(toast.t);toast.t=setTimeout(()=>m.textContent="",9000)}};
+const W={ // each concept → words that mean it (Roman, Hindi, Urdu)
+ main:["main","mein video","मेन","मैन","मेन वीडियो","बड़ी वीडियो","لمبی ویڈیو","مین","بڑی ویڈیو","lambi video","bari video","long video"],
+ short:["short","shorts","शॉर्ट","शार्ट","शॉर्ट्स","شارٹ","شارٹس"],
+ title:["title","titel","naam","name","टाइटल","टाइटिल","शीर्षक","नाम","ٹائٹل","عنوان","نام"],
+ desc:["description","descripton","detail","tafseel","डिस्क्रिप्शन","विवरण","ڈسکرپشن","ڈسکرپشن","تفصیل"],
+ tags:["tags","tag","टैग्स","टैग","ٹیگز","ٹیگ"],
+ time:["time","waqt","waqat","टाइम","समय","वक़्त","वक्त","ٹائم","وقت","baje","बजे","بجے"],
+ topic:["topic","mauzu","vishay","टॉपिक","टोपिक","विषय","ٹاپک","موضوع"],
+ cast:["character","characters","kirdar","किरदार","कैरेक्टर","कैरेक्टर्स","کردار","کریکٹر"],
+ approve:["approve","approved","post kar do","post karo","अप्रूव","पोस्ट कर दो","اپروو","پوسٹ کر دو"],
+ cancel:["cancel","mat post","कैंसल","کینسل"],
+ redo:["naya set","new set","redo","dobara bana","नया सेट","दोबारा","نیا سیٹ","دوبارہ"],
+ manual:["khud upload","manual","खुद अपलोड","خود اپلوڈ","bina ai","बिना एआई","بغیر اے آئی"],
+ vidiq:["vidiq","vid iq","वीडियो आईक्यू","वीडियोआईक्यू","ویڈ آئی کیو"],
+ add:["add","daalo","dalo","jodo","laga do","shamil","जोड़ो","डालो","ऐड","ایڈ","ڈالو","شامل"],
+ remove:["hatao","hata do","remove","nikalo","हटाओ","हटा दो","निकालो","ہٹاؤ","ہٹا دو"],
+ every:["har video","alag alag","different","हर वीडियो","अलग अलग","ہر ویڈیو","الگ الگ"]};
+const NUMW={ek:1,do:2,teen:3,char:4,chaar:4,panch:5,paanch:5,chhe:6,che:6,saat:7,aath:8,ath:8,nau:9,das:10,gyarah:11,barah:12,baarah:12,
+ "एक":1,"दो":2,"तीन":3,"चार":4,"पांच":5,"पाँच":5,"छह":6,"छः":6,"सात":7,"आठ":8,"नौ":9,"दस":10,"ग्यारह":11,"बारह":12,
+ "ایک":1,"دو":2,"تین":3,"چار":4,"پانچ":5,"چھ":6,"سات":7,"آٹھ":8,"نو":9,"دس":10,"گیارہ":11,"بارہ":12};
+const DIG=s=>s.replace(/[०-९]/g,c=>"०१२३४५६७८९".indexOf(c)).replace(/[۰-۹]/g,c=>"۰۱۲۳۴۵۶۷۸۹".indexOf(c)).replace(/[٠-٩]/g,c=>"٠١٢٣٤٥٦٧٨٩".indexOf(c));
+const TOPW={colors:["rang","रंग","رنگ","colour","कलर","کلر"],numbers:["ginti","गिनती","گنتی","counting","number"],animals:["janwar","जानवर","جانور","animal"],
+ fruits:["phal","फल","پھل","fruit","sabzi"],vehicles:["gaari","gari","गाड़ी","گاڑی","vehicle"],rain:["barish","बारिश","بارش"],moon:["chand","चाँद","चांद","چاند","chanda"],
+ bedtime:["sona","neend","नींद","نیند","bedtime"],bath:["nahana","नहाना","نہانا","bath"],birthday:["salgirah","सालगिरह","سالگرہ","birthday","janamdin","जन्मदिन"],
+ zoo:["chiriya ghar","चिड़ियाघर","چڑیا گھر","zoo"],train:["rail","train","ट्रेन","ٹرین","रेल"],kite:["patang","पतंग","پتنگ","kite"],garden:["bagh","बाग","باغ","garden"],
+ boat:["kashti","naav","नाव","کشتی","boat"],brushing:["daant","दांत","دانت","brush"],icecream:["ice cream","आइसक्रीम","آئس کریم","icecream"],
+ habits:["aadat","आदत","عادت","habit"],shapes:["shakal","aakar","आकार","شکل","shape"],phonics:["phonics","फोनिक्स","فونکس","a b c","abc song"],
+ butterflies:["titli","तितली","تتلی","butterfl"],snow:["barf","बर्फ","برف","snow"],beach:["samundar","समुंदर","سمندر","beach","sahil"],
+ music:["naach","नाच","ناچ","dance","gaana","गाना","گانا"],balloons:["gubbare","गुब्बारे","غبارے","balloon"],bubbles:["bulbule","बुलबुले","بلبلے","bubble"],
+ cars:["car","कार","کار"],farm:["khet","खेत","کھیت","farm"],sharing:["share","baantna","बांटना"],tidy:["safai","सफाई","صفائی","tidy"],abc:["abc blocks","blocks"]};
+let OPT=null;
+const has=(t,ws)=>ws.some(w=>t.includes(w));
+const firstIdx=(raw,ws)=>{let best=null;for(const w of ws){const i=raw.toLowerCase().indexOf(w);if(i>=0&&(best==null||i<best.i))best={i,len:w.length}}return best};
+const TAILS=/\s*(kar\s*do|kardo|kar\s*dein|kar\s*den|rakh\s*do|rakho|rakhein|kar\s*doon|karo|कर\s*दो|कर\s*दें|करो|रख\s*दो|रखो|کر\s*دو|کر\s*دیں|کرو|رکھ\s*دو|رکھو)[\s.!।]*$/i;
+function valueAfter(raw,ws){const c=raw.search(/[:：]/);let v;
+  if(c>=0)v=raw.slice(c+1);else{const f=firstIdx(raw,ws);if(!f)return"";v=raw.slice(f.i+f.len)}
+  v=v.replace(/^\s*(ye|yeh|yah|ko|ka|ki|ke|bana\s*do|ye\s*rakho|यह|ये|को|का|کو|کا|یہ)\s+/i,"").replace(TAILS,"").trim();
+  return v.replace(/^["“'«]|["”'»]$/g,"").trim()}
+function parseTime(t){t=DIG(t);let m=/(\d{1,2})\s*[:.]\s*(\d{2})/.exec(t),h=null,mi=0;
+  if(m){h=+m[1];mi=+m[2]}else{m=/(\d{1,2})/.exec(t);if(m)h=+m[1];else for(const[k,v]of Object.entries(NUMW))if(new RegExp("(^|\\s)"+k+"(\\s|$)").test(t)&&/baje|बजे|بجے|time|टाइम|ٹائم|waqt|वक्त|وقت/.test(t)){h=v;break}}
+  if(h==null||h>23)return null;
+  if(/saa?dh?e|साढ़े|ساڑھے/.test(t)&&!m?.[2])mi=30;
+  const am=/subah|sube|सुबह|صبح|am\b/.test(t),pm=/shaam|sham|raat|dopahar|dopehar|शाम|रात|दोपहर|شام|رات|دوپہر|pm\b/.test(t);
+  if(h>=1&&h<12&&!am)h+=12; // "8 baje" = 8 PM (posting time); a morning time must say "subah"
+  if(h===12&&am)h=0;
+  return String(h).padStart(2,"0")+":"+String(mi).padStart(2,"0")}
+function whichVideo(t,b){t=DIG(t);const keys=(b.items||[]).map(i=>i.key);
+  const sm=/(?:short|शॉर्ट|शार्ट|شارٹ)\s*(?:no\.?|number|नंबर|نمبر)?\s*(\d|ek|do|teen|एक|दो|तीन|ایک|دو|تین)/i.exec(t)||/(pehl[ae]|pahl[ae]|dusr[ae]|doosr[ae]|teesr[ae]|पहल[ाे]|दूसर[ाे]|तीसर[ाे]|پہل[ا]|دوسر[ا]|تیسر[ا])\s*(?:short|शॉर्ट|شارٹ)/i.exec(t);
+  if(sm){const w=sm[1];const n=/\d/.test(w)?+w:({ek:1,"एक":1,"ایک":1,do:2,"दो":2,"دو":2,teen:3,"तीन":3,"تین":3}[w]||(/pehl|pahl|पहल|پہل/.test(w)?1:/dus|doos|दूस|دوس/.test(w)?2:3));
+    return keys.includes("short"+n)?"short"+n:null}
+  if(has(t,W.short)){const s=keys.filter(k=>k.startsWith("short"));return s.length===1?s[0]:"?short"}
+  return keys.includes("main")?"main":keys[0]}
+function findTopic(t){if(!OPT)return null;const L=t.toLowerCase();
+  for(const[k,n]of Object.entries(OPT.topics||{}))if(L.includes(k)||L.includes(String(n).toLowerCase()))return k;
+  for(const[k,ws]of Object.entries(TOPW))if(OPT.topics[k]&&ws.some(w=>L.includes(w)))return k;return null}
+function findCast(t){if(!OPT)return[];const L=t.toLowerCase(),out=[];
+  (OPT.cast||[]).forEach(c=>{const i=Math.min(...[c.name.toLowerCase(),c.hi,c.ur].map(n=>{const j=L.indexOf(n);return j<0?1e9:j}));if(i<1e9)out.push([i,c.key])});
+  return out.sort((a,b)=>a[0]-b[0]).map(x=>x[1])}
+const NAMEV={main:"Main video",short1:"Short 1",short2:"Short 2",short3:"Short 3",weekly:"Weekly"};
+function parseLine(raw,b){const full=raw.toLowerCase().trim();if(!full)return null;
+  const ci=raw.search(/[:：]/),t=ci>=0?raw.slice(0,ci).toLowerCase():full; // what to do is before the colon, the new text after it
+  if(has(t,W.approve)&&!has(t,W.title))return{cmd:"APPROVE",say:"Aaj ka set approve: YouTube + Facebook par post"};
+  if(has(t,W.cancel)&&!has(t,W.title))return{cmd:"CANCEL",say:"Aaj ka set cancel"};
+  if(has(t,W.redo)&&!has(t,W.title)&&!has(t,W.topic))return{cmd:"REDO",say:"Naya set banao (purana hata kar)"};
+  if(has(t,W.manual))return{settings:{youtube_upload:"manual"},say:"YouTube: khud upload (Download + Copy), koi AI nahi"};
+  if(has(t,W.vidiq)&&/upload|अपलोड|اپلوڈ|post|पोस्ट/.test(t))return{settings:{youtube_upload:"vidiq"},say:"YouTube: vidIQ via Claude"};
+  if(has(t,W.cast)||(ci<0&&findCast(t).length>=2)){if(has(full,W.every))return{settings:{fixed_cast:[]},say:"Characters: har video mein naye"};
+    const c=findCast(full);if(c.length>=2&&c[0]!==c[1])return{settings:{fixed_cast:c.slice(0,2)},say:"Characters har video mein: "+c.slice(0,2).map(k=>(OPT.cast.find(x=>x.key===k)||{}).name).join(" + ")};
+    return{bad:"Do characters ke naam batayen, misal: characters Sara aur Zoya"}}
+  if(has(t,W.topic)){if(/auto|khud|research/.test(full))return{settings:{next_topic:""},say:"Agla topic: research khud chunegi"};
+    const k=findTopic(ci>=0?full.slice(ci+1):full);return k?{settings:{next_topic:k},say:"Agle set ka topic: "+OPT.topics[k]}:{bad:"Yeh topic list mein nahi mila. Settings mein topic box se chunein."}}
+  const key=whichVideo(t,b);
+  if(key==="?short")return{bad:"Kaun sa short? \"short 1\" ya \"short 2\" likhein."};
+  if(!key)return{bad:"Yeh video aaj ke set mein nahi hai."};
+  const it=(b.items||[]).find(i=>i.key===key);
+  if(has(t,W.title)){const v=valueAfter(raw,W.title);if(!v)return{bad:"Naya title kya ho? Misal: main ka title: ABC Song for Kids"};
+    if(v.length>100)return{bad:`Title ${v.length} characters hai, 100 se kam karein.`};return{key,change:{title:v},say:`${NAMEV[key]} ka title → “${v}”`}}
+  if(has(t,W.desc)){const v=valueAfter(raw,W.desc);if(!v)return{bad:"Description ke liye colon ke baad likhein, misal: main ki description: ..."};
+    const add=has(t,W.add);
+    return add?{key,change:{description:(it.description||"")+"\n\n"+v},say:`${NAMEV[key]} ki description ke aakhir mein → “${v}”`}:{key,change:{description:v},say:`${NAMEV[key]} ki poori description → “${v.slice(0,80)}${v.length>80?"…":""}”`}}
+  if(has(t,W.tags)){const v=valueAfter(raw,W.tags).replace(/\s+(aur|और|اور|and)\s+/g,", ");if(!v)return{bad:"Kaun se tags? Misal: short 1 mein tags add: abc song, phonics"};
+    const cur=(it.tags||"").split(",").map(x=>x.trim()).filter(Boolean),nw=v.split(/[,،]/).map(x=>x.trim()).filter(Boolean);
+    const head=t;
+    if(has(head,W.remove)){const low=nw.map(x=>x.toLowerCase());return{key,change:{tags:cur.filter(x=>!low.includes(x.toLowerCase())).join(", ")},say:`${NAMEV[key]} se tags hatao: ${nw.join(", ")}`}}
+    if(has(head,W.add))return{key,change:{tags:[...nw,...cur.filter(x=>!nw.map(y=>y.toLowerCase()).includes(x.toLowerCase()))].join(", ")},say:`${NAMEV[key]} mein sab se aage tags: ${nw.join(", ")}`};
+    return{key,change:{tags:nw.join(", ")},say:`${NAMEV[key]} ke saare tags → ${nw.join(", ")}`}}
+  if(has(full,W.time)||/\d\s*[:.]\s*\d\d/.test(DIG(full))){const tm=parseTime(DIG(full).replace(/(short|shorts|शॉर्ट|शार्ट|شارٹ)\s*(no\.?|number|नंबर|نمبر)?\s*\d/gi," "));if(!tm)return{bad:"Time samajh nahi aaya. Misal: short 2 ka time raat 9 baje"};
+    return{key,change:{time:tm,remember:true},say:`${NAMEV[key]} ka time → ${h12(tm)} (aaj ka set + aage ke sets)`}}
+  return{bad:"Samajh nahi aaya. Neeche diye gaye misal jaise likhein."}}
+function initSay(d){if(!d.repo)return;$("sayCard").hidden=false;const b=window.BT.b;
+  fetch("options.json?"+Date.now()).then(r=>r.ok?r.json():null).then(o=>OPT=o).catch(()=>{});
+  const EX=["main ka time 8 baje kar do","short 2 ka time subah 10 baje","short 1 ka title: ABC Song for Kids #shorts","short 2 mein tags add: machli jal ki rani, fish song",
+   "agle set ka topic: rang","characters Sara aur Zoya","YouTube khud upload karunga","approve kar do"];
+  $("sayEx").innerHTML=EX.map(e=>`<button type="button">${esc(e)}</button>`).join("");
+  $("sayEx").querySelectorAll("button").forEach(x=>x.onclick=()=>{$("sayIn").value=x.textContent;show()});
+  let plan=[];
+  const show=()=>{plan=$("sayIn").value.split(/\n|;/).map(l=>parseLine(l,b)).filter(Boolean);
+    $("sayPlan").innerHTML=plan.map(p=>p.bad?`<li class="bad">🤔 ${esc(p.bad)}</li>`:`<li>✓ ${esc(p.say)}</li>`).join("");
+    $("sayGo").hidden=!plan.some(p=>!p.bad)};
+  let tm;$("sayIn").oninput=()=>{clearTimeout(tm);tm=setTimeout(show,250)};
+  $("sayGo").onclick=async()=>{const ok=plan.filter(p=>!p.bad);if(!ok.length)return;
+    const edits={},sets={};
+    const jobs=ok.filter(p=>p.cmd).length+new Set(ok.filter(p=>p.key).map(p=>p.key)).size+(ok.some(p=>p.settings)?1:0);
+    if(!getTok()&&jobs>1){toast("Bina connect ke ek waqt mein ek hi kaam jata hai: ek line likhein, ya 🔑 connect karein.");return}
+    for(const p of ok){if(p.cmd){await openIssue(d.repo,p.cmd+" "+b.id,null);continue}
+      if(p.key)edits[p.key]=Object.assign(edits[p.key]||{},p.change);
+      if(p.settings){for(const[k,v]of Object.entries(p.settings)){if(k==="times")sets.times=Object.assign(sets.times||{},v);else sets[k]=v}}}
+    for(const[k,ch]of Object.entries(edits))await openIssue(d.repo,`EDIT ${b.id} ${k}`,ch);
+    if(Object.keys(sets).length)await openIssue(d.repo,"SETTINGS",sets);
+    $("sayIn").value="";$("sayPlan").innerHTML="";$("sayGo").hidden=true};
+  /* voice: the browser's own free speech-to-text (Chrome / Android). Nothing is paid. */
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){$("sayMic").hidden=true}else{let rec=null;
+    $("sayMic").onclick=()=>{if(rec){rec.stop();return}
+      rec=new SR();rec.lang=get("bt-lang","hi-IN");rec.interimResults=true;rec.continuous=false;const base=$("sayIn").value?$("sayIn").value+"\n":"";
+      rec.onresult=e=>{let s="";for(const r of e.results)s+=r[0].transcript;$("sayIn").value=base+s;show()};
+      rec.onend=()=>{rec=null;$("sayMic").classList.remove("on")};rec.onerror=e=>toast("Mic: "+e.error);
+      $("sayMic").classList.add("on");rec.start()}}
+  const keyLabel=()=>$("sayKey").textContent=getTok()?"🔑 Connected (tap to remove)":"🔑 Ek dafa connect (phir GitHub kholna nahi parega)";keyLabel();
+  $("sayKey").onclick=async()=>{if(getTok()){if(confirm("Is phone se GitHub key hata dein?")){put("bt-gh","");keyLabel()}return}
+    alert("GitHub > Settings > Developer settings > Fine-grained tokens > Generate.\nRepository: sirf Bubu-studio. Permission: Issues = Read and write. Koi aur permission nahi.\nToken copy karke agle box mein paste karein. Yeh sirf isi phone/browser mein rehta hai.");
+    const t=(prompt("Token paste karein:")||"").trim();if(!t)return;
+    const r=await fetch(`https://api.github.com/repos/${d.repo}`,{headers:{Authorization:"Bearer "+t}});
+    if(r.ok){put("bt-gh",t);keyLabel();toast("✓ Connect ho gaya. Ab har cheez ek tap mein.")}else toast("Yeh token kaam nahi kar raha ("+r.status+")")}}
 /* ---------- per-video numbers (YouTube + Facebook) and the Facebook card ---------- */
 let AUD=null,FB=null;
 function fillStats(){const {b}=window.BT||{};if(!b)return;

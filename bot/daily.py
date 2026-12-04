@@ -64,7 +64,7 @@ def update_dashboard(batch, today, meta, times, topics, formats=None, why=None):
               "kind": k if k in ("main", "weekly") else "short", "description": v["description"],
               "tags": ", ".join(v["tags"])} for k, v in meta["items"].items()]
     d["batches"] = [b for b in d["batches"] if b["id"] != batch]
-    d["batches"].insert(0, {"id": batch, "date": str(today), "topic_keys": dict(topics), "status": "manual" if d["youtube_upload"] == "manual" else "waiting", "thumb": base + "thumb.jpg",
+    d["batches"].insert(0, {"id": batch, "date": str(today), "topic_keys": dict(topics), "status": "waiting", "thumb": base + "thumb.jpg",
                             "sheet": base + "review.png",
                             "topics": {k: topic_name(t) for k, t in topics.items()}, "items": items,
                             "formats": dict(formats or {}), "why": dict(why or {})})
@@ -497,11 +497,9 @@ def make_batch(seed_bump=0, dry=False):
         for key in files:
             tg.send_video(os.path.join(out, files[key]), f"{key}: {meta['items'][key]['title']}")
         tg.send_text("\n".join(lines), tg.approval_buttons(batch))
-    elif cfg.get("youtube_upload", "api") in ("api", "vidiq") or os.environ.get("FB_PAGE_TOKEN"):
+    else:  # every mode asks for approval (manual mode: Approve posts Facebook, YouTube is uploaded by hand)
         from . import gh_approval
         print("approval issue:", gh_approval.open_issue(batch, meta, times, topics_line))
-    else:
-        print("manual YouTube mode: videos are on the dashboard with Download/Copy buttons")
 
     update_dashboard(batch, today, meta, times, topics, formats, why)
     state = load(STATE, {"offset": 0, "batches": {}})
