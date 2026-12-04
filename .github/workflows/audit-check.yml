@@ -1,0 +1,32 @@
+name: YouTube audit check
+# Twice a week: has Google passed the API audit? If yes, uploads switch from vidIQ (Claude) to GitHub by themselves.
+on:
+  schedule:
+    - cron: "17 6 * * 1,4"   # Monday and Thursday, 11:17 Pakistan time
+  workflow_dispatch: {}
+permissions:
+  contents: write
+  issues: write
+concurrency: { group: studio, cancel-in-progress: false }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+      - run: pip install -q google-api-python-client google-auth requests
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: python -m bot.audit_check
+      - run: |
+          git config user.name "bubu-bot"; git config user.email "bot@users.noreply.github.com"
+          git add config.json docs/batches.json
+          git diff --cached --quiet && exit 0
+          git commit -m "YouTube audit passed: upload with the API"
+          for i in 1 2 3 4; do git pull --rebase -q && git push && break; sleep 7; done
