@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T15:49:46Z",
+ "updated": "2026-12-04T17:05:18Z",
  "videos": [
   {
    "id": "2711601532624230",
@@ -22,8 +22,8 @@
    "title": "ABC Song for Kids | اے بی سی فونکس | एबीसी फोनिक्स #shorts #urducartoon",
    "url": "https://www.facebook.com/reel/2330973744109238/",
    "created": "2026-12-04T09:40:07+0000",
-   "published": false,
-   "scheduled": "2026-12-04T17:00:00+0000",
+   "published": true,
+   "scheduled": null,
    "length": 35.366,
    "likes": 0,
    "comments": 0,
@@ -618,18 +618,6 @@
    "likes": 1,
    "comments": 2,
    "views": null
-  },
-  {
-   "id": "2217580801731178",
-   "title": "Imran Khan ki Is video Ny to Internet pa Dhoom Macha Di🔥❤️",
-   "url": "https://www.facebook.com/1648280367339460/videos/2217580801731178",
-   "created": "2022-04-16T10:24:21+0000",
-   "published": true,
-   "scheduled": null,
-   "length": 190.475,
-   "likes": 3,
-   "comments": 1,
-   "views": null
   }
  ],
  "error": null,
@@ -641,6 +629,11 @@
  "history": [
   {
    "t": "2026-12-04T15:00Z",
+   "followers": 1021,
+   "views": 0
+  },
+  {
+   "t": "2026-12-04T17:00Z",
    "followers": 1021,
    "views": 0
   }
