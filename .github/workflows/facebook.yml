@@ -1,0 +1,53 @@
+name: Facebook post (approved batch)
+# Run by hand: posts an already approved / published batch to the Facebook Page.
+# Normal days need nothing: the dashboard Approve button posts to Facebook by itself once the 2 secrets are set.
+on:
+  workflow_dispatch:
+    inputs:
+      batch:
+        description: "Batch id (empty = the newest approved or published batch)"
+        required: false
+        default: ""
+permissions:
+  contents: write
+concurrency: { group: studio, cancel-in-progress: false }
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install -q -r requirements.txt
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          BATCH: ${{ github.event.inputs.batch }}
+        run: |
+          python - <<'EOF'
+          import json, os, sys
+          from bot import publish
+          from bot.approvals import facebook_batch
+          if not publish.enabled("facebook"):
+              sys.exit("FB_PAGE_ID / FB_PAGE_TOKEN secrets missing (SETUP_URDU.md, Step 4)")
+          d = json.load(open("docs/batches.json"))
+          ok = [b for b in d["batches"] if b.get("status") in ("approved", "published")]
+          want = os.environ.get("BATCH", "").strip()
+          b = next((x for x in ok if x["id"] == want), None) if want else (ok[0] if ok else None)
+          if not b:
+              sys.exit("no approved/published batch with that id: only owner-approved batches are posted")
+          if b.get("fb_links"):
+              sys.exit(f"{b['id']} is already on Facebook: {b['fb_links']}")
+          report = facebook_batch(b["id"])
+          print(report)
+          if "❌" in report:
+              sys.exit(1)
+          EOF
+      - if: always()
+        run: |
+          git config user.name "bubu-bot"; git config user.email "bot@users.noreply.github.com"
+          git add docs || true
+          git commit -m "facebook post" || true
+          for i in 1 2 3 4; do git pull --rebase -q && git push && break; sleep 7; done || true
