@@ -74,5 +74,23 @@
   },
   "viral": {},
   "status": "approved"
+ },
+ {
+  "date": "2026-12-05",
+  "batch": "20261205",
+  "main": "colors",
+  "shorts": [
+   "birthday",
+   "shapes"
+  ],
+  "formats": {
+   "main": "learning",
+   "short1": "learning",
+   "short2": "song"
+  },
+  "viral": {
+   "short2": "new story: Kitty and Friends is trending"
+  },
+  "status": "waiting"
  }
 ]

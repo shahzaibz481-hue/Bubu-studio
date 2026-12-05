@@ -1,0 +1,198 @@
+{
+ "topics": {
+  "t_cat": {
+   "bg": "park",
+   "music": "happy",
+   "hero": [
+    "cat",
+    null
+   ],
+   "items": [
+    [
+     "zebra",
+     null
+    ],
+    [
+     "elephant",
+     null
+    ],
+    [
+     "butterfly",
+     "pink"
+    ],
+    [
+     "lion",
+     null
+    ]
+   ],
+   "problem": "lost",
+   "ending": "confetti",
+   "keywords": [
+    "kitty",
+    "kitty cartoon",
+    "kitty for kids",
+    "billi cartoon",
+    "billi ki kahani"
+   ],
+   "en": "Kitty and Friends",
+   "tr": {
+    "hi": "बिल्ली और दोस्त",
+    "ur": "بلی اور دوست",
+    "ar": "Kitty and Friends",
+    "es": "Kitty and Friends",
+    "pt": "Kitty and Friends",
+    "id": "Kitty and Friends"
+   },
+   "hero_line": [
+    "प्यारी बिल्ली",
+    "پیاری بلی"
+   ],
+   "moral": [
+    "जानवरों से प्यार करो, उन्हें तंग मत करो!",
+    "جانوروں سے پیار کرو، انہیں تنگ مت کرو!"
+   ],
+   "corner": "numbers",
+   "search": "Kitty and Friends | Billi Cartoon for Kids",
+   "thumb": "KITTY!",
+   "song": [
+    [
+     "बिल्ली आई, बिल्ली आई, देखो कितनी प्यारी,",
+     "بلی آئی، بلی آئی، دیکھو کتنی پیاری،",
+     "Billi aayi, Billi aayi, dekho kitni pyaari,"
+    ],
+    [
+     "{a} {b} बोले, सबसे न्यारी न्यारी!",
+     "{ua} {ub} بولے، سب سے نیاری نیاری!",
+     "{a} {b} bole, sabse nyaari nyaari!"
+    ],
+    [
+     "प्यार से इसे सहलाओ, धीरे धीरे हाथ,",
+     "پیار سے اسے سہلاؤ، دھیرے دھیرے ہاتھ،",
+     "Pyaar se ise sehlaao, dheere dheere haath,"
+    ],
+    [
+     "जानवर हैं दोस्त हमारे, रहें हम सब साथ!",
+     "جانور ہیں دوست ہمارے، رہیں ہم سب ساتھ!",
+     "Jaanwar hain dost hamaare, rahen hum sab saath!"
+    ]
+   ],
+   "script_words": [
+    "बिल्ली",
+    "بلی"
+   ],
+   "word": "cat",
+   "group": "animal",
+   "seed": 739955,
+   "source": "trend",
+   "heat": 1.0,
+   "created": "2026-12-05",
+   "seen": "2026-12-05"
+  },
+  "t_bird": {
+   "bg": "meadow",
+   "music": "playful",
+   "hero": [
+    "bird",
+    null
+   ],
+   "items": [
+    [
+     "dog",
+     null
+    ],
+    [
+     "cat",
+     null
+    ],
+    [
+     "cow",
+     null
+    ]
+   ],
+   "problem": "chase",
+   "ending": "rainbow",
+   "keywords": [
+    "little bird",
+    "little bird cartoon",
+    "little bird for kids",
+    "chidiya cartoon",
+    "chidiya ki kahani"
+   ],
+   "en": "Little Bird and Friends",
+   "tr": {
+    "hi": "चिड़िया वाला दिन",
+    "ur": "چڑیا والا دن",
+    "ar": "Little Bird and Friends",
+    "es": "Little Bird and Friends",
+    "pt": "Little Bird and Friends",
+    "id": "Little Bird and Friends"
+   },
+   "hero_line": [
+    "प्यारी चिड़िया",
+    "پیاری چڑیا"
+   ],
+   "moral": [
+    "दोस्त खो जाए तो मिलकर ढूँढो!",
+    "دوست کھو جائے تو مل کر ڈھونڈو!"
+   ],
+   "corner": "numbers",
+   "search": "Little Bird and Friends | Chidiya Cartoon for Kids",
+   "thumb": "LITTLE BIRD!",
+   "song": [
+    [
+     "ताली ताली बजाओ, चिड़िया है आज ख़ास,",
+     "تالی تالی بجاؤ، چڑیا ہے آج خاص،",
+     "Taali taali bajao, Chidiya hai aaj khaas,"
+    ],
+    [
+     "{a} {b} के साथ, खेलें आस पास!",
+     "{ua} {ub} کے ساتھ، کھیلیں آس پاس!",
+     "{a} {b} ke saath, khelen aas paas!"
+    ],
+    [
+     "प्यार से इसे सहलाओ, धीरे धीरे हाथ,",
+     "پیار سے اسے سہلاؤ، دھیرے دھیرے ہاتھ،",
+     "Pyaar se ise sehlaao, dheere dheere haath,"
+    ],
+    [
+     "जानवर हैं दोस्त हमारे, रहें हम सब साथ!",
+     "جانور ہیں دوست ہمارے، رہیں ہم سب ساتھ!",
+     "Jaanwar hain dost hamaare, rahen hum sab saath!"
+    ]
+   ],
+   "script_words": [
+    "चिड़िया",
+    "چڑیا",
+    "तोता",
+    "طوطا"
+   ],
+   "word": "bird",
+   "group": "animal",
+   "seed": 739955,
+   "source": "trend",
+   "heat": 0.733,
+   "created": "2026-12-05",
+   "seen": "2026-12-05"
+  }
+ },
+ "log": [
+  {
+   "date": "2026-12-05",
+   "new": [
+    "t_cat",
+    "t_bird"
+   ],
+   "hot": {
+    "cat": 1.0,
+    "bird": 0.733,
+    "cow": 0.668,
+    "elephant": 0.629,
+    "bus": 0.42,
+    "ball": 0.266,
+    "butterfly": 0.253,
+    "fish": 0.24
+   }
+  }
+ ],
+ "updated": "2026-12-05"
+}

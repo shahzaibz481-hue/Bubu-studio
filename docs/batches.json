@@ -7,6 +7,60 @@
  },
  "batches": [
   {
+   "id": "20261205",
+   "date": "2026-12-05",
+   "topic_keys": {
+    "main": "colors",
+    "short1": "colors",
+    "short2": "birthday"
+   },
+   "status": "waiting",
+   "thumb": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261205/thumb.jpg",
+   "sheet": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261205/review.png",
+   "topics": {
+    "main": "Learn Colors",
+    "short1": "Learn Colors",
+    "short2": "Surprise Birthday Party"
+   },
+   "items": [
+    {
+     "key": "main",
+     "title": "Learn Colors for Kids | Colors Song | रंग सीखें | رنگ سیکھیں | Urdu Hindi Cartoon | Bubu Toons",
+     "url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261205/main.mp4",
+     "time": "19:00",
+     "kind": "main",
+     "description": "🌈 रंग सीखें! अरहम और अनाया के साथ आओ मिलकर सीखें, आसान हिंदी में।\n🌈 رنگ سیکھیں! ارحم اور انایہ کے ساتھ آؤ مل کر سیکھیں، آسان اردو میں۔\n\n✨ सीख: हर चीज़ का अपना प्यारा रंग होता है!\n✨ سبق: ہر چیز کا اپنا پیارا رنگ ہوتا ہے!\n\nLearn Colors: a cartoon for kids in Hindi & Urdu with Arham and Anaya. Simple words, a good lesson in every story, and learning videos for colors, numbers, ABC, animals and good habits.\n\n🔔 Bubu Toons को सब्सक्राइब करें | سبسکرائب کریں — नई कहानियाँ रोज़ | نئی کہانیاں روز!\n\n#hindicartoon #urducartoon #kidscartoon #moralstories #bubutoons",
+     "tags": "colors song for kids, colors song for kids dance, colors song for kids english, colors song for children, colors hindi, colors urdu, learn colors, colors for kids, colours for kids, learning colors, colors for toddlers, kids learning videos, toddler learning video, educational videos for kids, preschool learning, baby learning, kids cartoon, cartoons for kids, kids videos, learning for toddlers, Bubu Toons, hindi cartoon, urdu cartoon, cartoon in hindi, cartoon in urdu, hindi kahaniya, urdu kahani, moral stories for kids, bachon ki kahani, kids cartoon hindi, Arham Anaya"
+    },
+    {
+     "key": "short1",
+     "title": "Learn Colors for Kids | رنگ سیکھیں | रंग सीखें #shorts #urducartoon",
+     "url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261205/short1.mp4",
+     "time": "16:00",
+     "kind": "short",
+     "description": "🌈 रंग सीखें! अरहम और अनाया के साथ आओ मिलकर सीखें, आसान हिंदी में।\n🌈 رنگ سیکھیں! ارحم اور انایہ کے ساتھ آؤ مل کر سیکھیں، آسان اردو میں۔\n\n✨ सीख: हर चीज़ का अपना प्यारा रंग होता है!\n✨ سبق: ہر چیز کا اپنا پیارا رنگ ہوتا ہے!\n\n#shorts #hindicartoon #urducartoon #kidscartoon #moralstories #bubutoons",
+     "tags": "shorts, colors song for kids, colors song for kids dance, colors song for kids english, colors song for children, colors hindi, colors urdu, learn colors, colors for kids, colours for kids, learning colors, colors for toddlers, kids learning videos, toddler learning video, educational videos for kids, preschool learning, baby learning, kids cartoon, cartoons for kids, kids videos, learning for toddlers, Bubu Toons, hindi cartoon, urdu cartoon, cartoon in hindi, cartoon in urdu, hindi kahaniya, urdu kahani, moral stories for kids, bachon ki kahani, kids cartoon hindi, Arham Anaya"
+    },
+    {
+     "key": "short2",
+     "title": "Surprise Birthday Party Song for Kids | سالگرہ کی سرپرائز پارٹی کا گانا #shorts #kidssongs",
+     "url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261205/short2.mp4",
+     "time": "21:00",
+     "kind": "short",
+     "description": "🎶 जन्मदिन की सरप्राइज़ पार्टी का गाना! अरहम और अनाया के साथ गाओ और नाचो!\n🎶 سالگرہ کی سرپرائز پارٹی کا گانا! ارحم اور انایہ کے ساتھ گاؤ اور ناچو!\n\n🎵 Aaj hai khushi ka din, taali bajao zor,\n🎵 Cake pe mombatti, phoonko ek aur!\n🎵 Tohfa kholo, gubbaare udao,\n🎵 Saalgirah mubarak, sab ko bulao!\n\nOur own Surprise Birthday Party Song for kids in Hindi & Urdu: sing, clap and dance along. New songs every week!\n\n#shorts #kidssongs #nurseryrhymes #urducartoon #hindicartoon #bubutoons",
+     "tags": "shorts, surprise birthday party song, birthday song, birthday song for kids, janamdin song, surprise birthday party song for kids, surprise birthday party song hindi urdu, kids songs, nursery rhymes, hindi rhymes, urdu poems for kids, bachon ki nazmein, balgeet, baby songs, kids songs hindi, urdu nursery rhymes, toddler songs, birthday, party, cake, happy birthday, gift, kids cartoon, cartoons for kids, cartoon for kids, kids videos, funny cartoons, baby cartoon, toddler cartoon, cartoon without words, Bubu Toons, hindi cartoon, urdu cartoon, cartoon in hindi, cartoon in urdu, hindi kahaniya, urdu kahani, moral stories for kids, bachon ki kahani, kids cartoon hindi, Arham Anaya"
+    }
+   ],
+   "formats": {
+    "main": "learning",
+    "short1": "learning",
+    "short2": "song"
+   },
+   "why": {
+    "short2": "new story: Kitty and Friends is trending"
+   }
+  },
+  {
    "id": "20261204",
    "date": "2026-12-04",
    "topic_keys": {
