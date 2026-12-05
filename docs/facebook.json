@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T15:17:46Z",
+ "updated": "2026-12-05T16:25:21Z",
  "videos": [
   {
    "id": "1139537502326054",
@@ -8,8 +8,8 @@
    "title": "Surprise Birthday Party Song for Kids | سالگرہ کی سرپرائز پارٹی کا گانا #shorts #kidssongs",
    "url": "https://www.facebook.com/reel/1139537502326054/",
    "created": "2026-12-05T06:52:50+0000",
-   "published": false,
-   "scheduled": "2026-12-05T16:00:00+0000",
+   "published": true,
+   "scheduled": null,
    "length": 38.1,
    "likes": 0,
    "comments": 0,
@@ -39,7 +39,7 @@
    "published": true,
    "scheduled": null,
    "length": 264.566,
-   "likes": 0,
+   "likes": 1,
    "comments": 0,
    "views": null
   },
@@ -612,18 +612,6 @@
    "likes": 16,
    "comments": 4,
    "views": null
-  },
-  {
-   "id": "307870841519541",
-   "title": "highlight_test",
-   "url": "https://www.facebook.com/1648280367339460/videos/307870841519541",
-   "created": "2022-08-04T13:49:38+0000",
-   "published": false,
-   "scheduled": null,
-   "length": 26.053,
-   "likes": 0,
-   "comments": 0,
-   "views": null
   }
  ],
  "error": null,
@@ -740,6 +728,11 @@
   },
   {
    "t": "2026-12-05T15:00Z",
+   "followers": 1021,
+   "views": 0
+  },
+  {
+   "t": "2026-12-05T16:00Z",
    "followers": 1021,
    "views": 0
   }
