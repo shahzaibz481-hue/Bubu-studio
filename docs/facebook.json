@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T12:26:56Z",
+ "updated": "2026-12-06T13:40:44Z",
  "videos": [
   {
    "id": "1157078467202397",
@@ -567,7 +567,7 @@
    "published": true,
    "scheduled": null,
    "length": 18.414,
-   "likes": 457,
+   "likes": 456,
    "comments": 2,
    "views": null
   },
@@ -870,6 +870,11 @@
   },
   {
    "t": "2026-12-06T12:00Z",
+   "followers": 1021,
+   "views": 0
+  },
+  {
+   "t": "2026-12-06T13:00Z",
    "followers": 1021,
    "views": 0
   }
