@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T04:42Z",
+ "updated": "2026-12-06T04:47Z",
  "generic": [
   "urdu cartoon",
   "urdu cartoon story",
@@ -24,30 +24,36 @@
  ],
  "today": {
   "main": [
-   "abc phonics song for kids",
-   "alphabet phonics song for kids",
-   "abc phonics song for toddlers",
-   "alphabet phonics song for toddlers",
-   "abc phonics hindi",
-   "abc phonics song hindi",
-   "abc phonics sound hindi",
-   "abc phonics ke sath"
+   "colors song for kids",
+   "colors song for kids dance",
+   "colors song for kids english",
+   "colors hindi",
+   "colors urdu",
+   "colour urdu",
+   "colors cartoon urdu",
+   "color song"
   ],
   "short1": [
-   "abc phonics song for kids",
-   "alphabet phonics song for kids",
-   "abc phonics song for toddlers",
-   "alphabet phonics song for toddlers",
-   "abc phonics hindi",
-   "abc phonics song hindi",
-   "abc phonics sound hindi",
-   "abc phonics ke sath"
+   "colors song for kids",
+   "colors song for kids dance",
+   "colors song for kids english",
+   "colors hindi",
+   "colors urdu",
+   "colour urdu",
+   "colors cartoon urdu",
+   "color song"
   ],
   "short2": [
-   "machli song"
+   "birthday song",
+   "birthday song for kids",
+   "janamdin song"
   ]
  },
  "log": [
+  {
+   "t": "2026-12-06T04:47Z",
+   "text": "Research: 292 search phrases found for 40 topics (top now: urdu cartoon, urdu cartoon story, urdu cartoon for kids)"
+  },
   {
    "t": "2026-12-05T04:42Z",
    "text": "Research: 337 search phrases found for 38 topics (top now: urdu cartoon, urdu cartoon story, urdu cartoon for kids)"
