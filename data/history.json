@@ -92,5 +92,23 @@
    "short2": "new story: Kitty and Friends is trending"
   },
   "status": "approved"
+ },
+ {
+  "date": "2026-12-06",
+  "batch": "20261206",
+  "main": "t_cat",
+  "shorts": [
+   "fruits",
+   "sharing"
+  ],
+  "formats": {
+   "main": "story",
+   "short1": "story",
+   "weekly": "weekly"
+  },
+  "viral": {
+   "main": "new story: Kitty and Friends is trending"
+  },
+  "status": "waiting"
  }
 ]

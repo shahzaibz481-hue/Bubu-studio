@@ -7,6 +7,60 @@
  },
  "batches": [
   {
+   "id": "20261206",
+   "date": "2026-12-06",
+   "topic_keys": {
+    "main": "t_cat",
+    "short1": "t_cat",
+    "weekly": "t_cat"
+   },
+   "status": "waiting",
+   "thumb": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261206/thumb.jpg",
+   "sheet": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261206/review.png",
+   "topics": {
+    "main": "Kitty and Friends",
+    "short1": "Kitty and Friends",
+    "weekly": "Kitty and Friends"
+   },
+   "items": [
+    {
+     "key": "main",
+     "title": "Kitty and Friends | Billi Cartoon for Kids | بلی اور دوست | बिल्ली और दोस्त | Bubu Toons",
+     "url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261206/main.mp4",
+     "time": "19:00",
+     "kind": "main",
+     "description": "🌈 बिल्ली और दोस्त! अरहम और अनाया की प्यारी कहानी, आसान हिंदी में।\n🌈 بلی اور دوست! ارحم اور انایہ کی پیاری کہانی، آسان اردو میں۔\n\n✨ सीख: जानवरों से प्यार करो, उन्हें तंग मत करो!\n✨ سبق: جانوروں سے پیار کرو، انہیں تنگ مت کرو!\n\nKitty and Friends: a cartoon for kids in Hindi & Urdu with Arham and Anaya. Simple words, a good lesson in every story, and learning videos for colors, numbers, ABC, animals and good habits.\n\n🔔 Bubu Toons को सब्सक्राइब करें | سبسکرائب کریں — नई कहानियाँ रोज़ | نئی کہانیاں روز!\n\n#hindicartoon #urducartoon #kidscartoon #moralstories #bubutoons",
+     "tags": "hello kitty and friends hindi cartoon, kitty, kitty cartoon, kitty for kids, billi cartoon, billi ki kahani, kids cartoon, cartoons for kids, cartoon for kids, kids videos, funny cartoons, baby cartoon, toddler cartoon, cartoon without words, Bubu Toons, hindi cartoon, urdu cartoon, cartoon in hindi, cartoon in urdu, hindi kahaniya, urdu kahani, moral stories for kids, bachon ki kahani, kids cartoon hindi, Arham Anaya"
+    },
+    {
+     "key": "short1",
+     "title": "Kitty and Friends | بلی اور دوست | बिल्ली और दोस्त #shorts #urducartoon",
+     "url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261206/short1.mp4",
+     "time": "16:00",
+     "kind": "short",
+     "description": "🌈 बिल्ली और दोस्त! अरहम और अनाया की प्यारी कहानी, आसान हिंदी में।\n🌈 بلی اور دوست! ارحم اور انایہ کی پیاری کہانی، آسان اردو میں۔\n\n✨ सीख: जानवरों से प्यार करो, उन्हें तंग मत करो!\n✨ سبق: جانوروں سے پیار کرو، انہیں تنگ مت کرو!\n\n#shorts #hindicartoon #urducartoon #kidscartoon #moralstories #bubutoons",
+     "tags": "shorts, hello kitty and friends hindi cartoon, kitty, kitty cartoon, kitty for kids, billi cartoon, billi ki kahani, kids cartoon, cartoons for kids, cartoon for kids, kids videos, funny cartoons, baby cartoon, toddler cartoon, cartoon without words, Bubu Toons, hindi cartoon, urdu cartoon, cartoon in hindi, cartoon in urdu, hindi kahaniya, urdu kahani, moral stories for kids, bachon ki kahani, kids cartoon hindi, Arham Anaya"
+    },
+    {
+     "key": "weekly",
+     "title": "Bubu Toons Weekly | 18 Min Kids Cartoon | Learn Colors, ABC Phonics, ABC Phonics + More | Urdu Hindi",
+     "url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261206/weekly.mp4",
+     "time": "12:00",
+     "kind": "weekly",
+     "description": "🌈 इस हफ़्ते की सारी वीडियो एक साथ! | اس ہفتے کی ساری ویڈیوز ایک ساتھ!\n\n⏱️ Chapters\n0:00 Learn Colors\n4:24 ABC Phonics\n11:50 ABC Phonics\n17:15 Surprise Birthday Party\n\n18 minutes of songs, stories and learning for kids in Urdu and Hindi.\n\n🔔 Bubu Toons को सब्सक्राइब करें | سبسکرائب کریں!\n\n#urducartoon #hindicartoon #kidscartoon #bubutoons",
+     "tags": "kids cartoon compilation, urdu cartoon, hindi cartoon, nursery rhymes compilation, kids songs, abc song, colors song, bachon ki kahani, Bubu Toons"
+    }
+   ],
+   "formats": {
+    "main": "story",
+    "short1": "story",
+    "weekly": "weekly"
+   },
+   "why": {
+    "main": "new story: Kitty and Friends is trending"
+   }
+  },
+  {
    "id": "20261205",
    "date": "2026-12-05",
    "topic_keys": {

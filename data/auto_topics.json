@@ -86,7 +86,7 @@
    "source": "trend",
    "heat": 1.0,
    "created": "2026-12-05",
-   "seen": "2026-12-05"
+   "seen": "2026-12-06"
   },
   "t_bird": {
    "bg": "meadow",
@@ -170,9 +170,185 @@
    "group": "animal",
    "seed": 739955,
    "source": "trend",
-   "heat": 0.733,
+   "heat": 0.729,
    "created": "2026-12-05",
-   "seen": "2026-12-05"
+   "seen": "2026-12-06"
+  },
+  "t_elephant": {
+   "bg": "rain",
+   "music": "happy",
+   "hero": [
+    "elephant",
+    null
+   ],
+   "items": [
+    [
+     "chick",
+     null
+    ],
+    [
+     "lion",
+     null
+    ],
+    [
+     "dog",
+     null
+    ],
+    [
+     "cow",
+     null
+    ]
+   ],
+   "problem": "wet",
+   "ending": "rainbow",
+   "keywords": [
+    "elephant",
+    "elephant cartoon",
+    "elephant for kids",
+    "haathi cartoon",
+    "haathi ki kahani"
+   ],
+   "en": "Where is the Elephant?",
+   "tr": {
+    "hi": "प्यारा हाथी",
+    "ur": "پیارا ہاتھی",
+    "ar": "Where is the Elephant?",
+    "es": "Where is the Elephant?",
+    "pt": "Where is the Elephant?",
+    "id": "Where is the Elephant?"
+   },
+   "hero_line": [
+    "प्यारा हाथी",
+    "پیارا ہاتھی"
+   ],
+   "moral": [
+    "बारिश में छाता लेकर निकलो!",
+    "بارش میں چھتری لے کر نکلو!"
+   ],
+   "corner": "animals",
+   "search": "Where is the Elephant? | Haathi Cartoon for Kids",
+   "thumb": "ELEPHANT!",
+   "song": [
+    [
+     "ला ला ला, हाथी हाथी, आओ खेलें संग,",
+     "لا لا لا، ہاتھی ہاتھی، آؤ کھیلیں سنگ،",
+     "La la la, Haathi Haathi, aao khelen sang,"
+    ],
+    [
+     "झूमो नाचो गाओ, भर लो ख़ुशी के रंग!",
+     "جھومو ناچو گاؤ، بھر لو خوشی کے رنگ!",
+     "Jhoomo naacho gaao, bhar lo khushi ke rang!"
+    ],
+    [
+     "प्यार से इसे सहलाओ, धीरे धीरे हाथ,",
+     "پیار سے اسے سہلاؤ، دھیرے دھیرے ہاتھ،",
+     "Pyaar se ise sehlaao, dheere dheere haath,"
+    ],
+    [
+     "जानवर हैं दोस्त हमारे, रहें हम सब साथ!",
+     "جانور ہیں دوست ہمارے، رہیں ہم سب ساتھ!",
+     "Jaanwar hain dost hamaare, rahen hum sab saath!"
+    ]
+   ],
+   "script_words": [
+    "हाथी",
+    "ہاتھی"
+   ],
+   "word": "elephant",
+   "group": "animal",
+   "seed": 739956,
+   "source": "trend",
+   "heat": 0.745,
+   "created": "2026-12-06",
+   "seen": "2026-12-06"
+  },
+  "t_fish": {
+   "bg": "park",
+   "music": "adventure",
+   "hero": [
+    "fish",
+    null
+   ],
+   "items": [
+    [
+     "zebra",
+     null
+    ],
+    [
+     "frog",
+     null
+    ],
+    [
+     "duck",
+     null
+    ],
+    [
+     "cat",
+     null
+    ]
+   ],
+   "problem": "lost",
+   "ending": "hearts",
+   "keywords": [
+    "fish",
+    "fish cartoon",
+    "fish for kids",
+    "machli cartoon",
+    "machli ki kahani"
+   ],
+   "en": "Baby Fish Day",
+   "tr": {
+    "hi": "मछली और दोस्त",
+    "ur": "مچھلی اور دوست",
+    "ar": "Baby Fish Day",
+    "es": "Baby Fish Day",
+    "pt": "Baby Fish Day",
+    "id": "Baby Fish Day"
+   },
+   "hero_line": [
+    "प्यारी मछली",
+    "پیاری مچھلی"
+   ],
+   "moral": [
+    "जानवरों से प्यार करो, उन्हें तंग मत करो!",
+    "جانوروں سے پیار کرو، انہیں تنگ مت کرو!"
+   ],
+   "corner": "animals",
+   "search": "Baby Fish Day | Machli Cartoon for Kids",
+   "thumb": "FISH!",
+   "song": [
+    [
+     "मछली आई, मछली आई, देखो कितनी प्यारी,",
+     "مچھلی آئی، مچھلی آئی، دیکھو کتنی پیاری،",
+     "Machli aayi, Machli aayi, dekho kitni pyaari,"
+    ],
+    [
+     "{a} {b} बोले, सबसे न्यारी न्यारी!",
+     "{ua} {ub} بولے، سب سے نیاری نیاری!",
+     "{a} {b} bole, sabse nyaari nyaari!"
+    ],
+    [
+     "प्यार से इसे सहलाओ, धीरे धीरे हाथ,",
+     "پیار سے اسے سہلاؤ، دھیرے دھیرے ہاتھ،",
+     "Pyaar se ise sehlaao, dheere dheere haath,"
+    ],
+    [
+     "जानवर हैं दोस्त हमारे, रहें हम सब साथ!",
+     "جانور ہیں دوست ہمارے، رہیں ہم سب ساتھ!",
+     "Jaanwar hain dost hamaare, rahen hum sab saath!"
+    ]
+   ],
+   "script_words": [
+    "मछली",
+    "مچھلی"
+   ],
+   "word": "fish",
+   "group": "animal",
+   "seed": 739956,
+   "source": "trend",
+   "heat": 0.417,
+   "created": "2026-12-06",
+   "seen": "2026-12-06"
   }
  },
  "log": [
@@ -192,7 +368,24 @@
     "butterfly": 0.253,
     "fish": 0.24
    }
+  },
+  {
+   "date": "2026-12-06",
+   "new": [
+    "t_elephant",
+    "t_fish"
+   ],
+   "hot": {
+    "cat": 1.0,
+    "elephant": 0.745,
+    "bird": 0.729,
+    "cow": 0.669,
+    "fish": 0.417,
+    "bus": 0.266,
+    "truck": 0.257,
+    "butterfly": 0.255
+   }
   }
  ],
- "updated": "2026-12-05"
+ "updated": "2026-12-06"
 }
