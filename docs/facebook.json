@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T13:40:44Z",
+ "updated": "2026-12-06T14:52:09Z",
  "videos": [
   {
    "id": "1157078467202397",
@@ -36,8 +36,8 @@
    "title": "Kitty and Friends | Billi Cartoon for Kids | بلی اور دوست | बिल्ली और दोस्त | Bubu Toons",
    "url": "https://www.facebook.com/reel/976764991943202/",
    "created": "2026-12-06T05:43:11+0000",
-   "published": false,
-   "scheduled": "2026-12-06T14:00:00+0000",
+   "published": true,
+   "scheduled": null,
    "length": 276.7,
    "likes": 0,
    "comments": 0,
@@ -875,6 +875,11 @@
   },
   {
    "t": "2026-12-06T13:00Z",
+   "followers": 1021,
+   "views": 0
+  },
+  {
+   "t": "2026-12-06T14:00Z",
    "followers": 1021,
    "views": 0
   }
