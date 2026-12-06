@@ -14,7 +14,7 @@
     "short1": "t_cat",
     "weekly": "t_cat"
    },
-   "status": "waiting",
+   "status": "approved",
    "thumb": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261206/thumb.jpg",
    "sheet": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261206/review.png",
    "topics": {
@@ -58,6 +58,11 @@
    },
    "why": {
     "main": "new story: Kitty and Friends is trending"
+   },
+   "fb_links": {
+    "main": "https://facebook.com/976764991943202",
+    "short1": "https://facebook.com/1014376841167692",
+    "weekly": "https://facebook.com/1157078467202397"
    }
   },
   {
