@@ -356,8 +356,9 @@ class Renderer:
         cs = u * (0.33 if self.vertical else 0.3)
         names = list(chars.keys())
         self._held = {}
+        cast_keys = set((self.story.get("cast") or {}).keys())
         for name, ch in chars.items():
-            if name in draw.CHAR_DRAW:
+            if name in draw.CHAR_DRAW or name in cast_keys:
                 hx = self._x(keyframes(ch.get("x", 0.5), t, d, 0.5))
                 act, tl0 = active_item(ch.get("actions"), t, "idle")
                 pose = animate(act, tl0, T, cs, (sum(map(ord, name)) % 100) / 10)
@@ -365,7 +366,7 @@ class Renderer:
                 self._held[name] = (hx, ground - keyframes(ch.get("y"), t, d, 0.0) * u - pose["lift"], hs)
         self._props(ctx, props, t, d, ground, T, behind=True)
         for name, ch in order:
-            if name not in draw.CHAR_DRAW:
+            if name not in draw.CHAR_DRAW and name not in cast_keys:
                 continue
             if "enter" in ch and t < ch["enter"]:
                 continue
@@ -397,7 +398,9 @@ class Renderer:
                 st["look"] = (0.8 if ox > x else -0.8, 0) if st["facing"] >= 0 else (-0.8 if ox > x else 0.8, 0)
             st["mouth"] = self.mouth_at(name, T)
             look = (self.story.get("cast") or {}).get(name)
-            if look and look.get("kid"):  # human toddler friends
+            if look and look.get("grown"):  # the family's grown-ups (Dadi, Ammi, Abbu)
+                draw_kid.draw_grownup(ctx, x, ground - yoff, s, st, look)
+            elif look and look.get("kid"):  # human toddler friends
                 draw_kid.draw_kid(ctx, x, ground - yoff, s, st, look)
             elif look and look.get("classic") in draw.CHAR_DRAW:
                 draw.CHAR_DRAW[look["classic"]](ctx, x, ground - yoff, s, st)

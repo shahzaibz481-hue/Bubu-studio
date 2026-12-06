@@ -69,6 +69,8 @@ VOWELS = {  # child-ish formants (Hz)
 VOICES = {
     "dudi": {"f0": 430, "formant": 1.18, "breath": 0.04, "vib": 6.5},
     "damdam": {"f0": 300, "formant": 1.02, "breath": 0.06, "vib": 5.0},
+    "mano": {"f0": 560, "formant": 1.3, "breath": 0.05, "vib": 7.5},   # the family cat
+    "pet": {"f0": 380, "formant": 1.12, "breath": 0.06, "vib": 6.0},    # visiting animal friends
 }
 
 
@@ -497,6 +499,11 @@ def build_soundtrack(duration, music_mood, music_seed, voice_events, sfx_events,
     n = int(duration * SR)
     voice = np.zeros(n)
     voice_by = {"dudi": np.zeros(n), "damdam": np.zeros(n)}
+
+    def env_of(k):
+        if k not in voice_by:
+            voice_by[k] = np.zeros(n)
+        return voice_by[k]
     for ev in voice_events:
         t, who, text = ev[0], ev[1], ev[2]
         if text == "__jingle__":
@@ -509,10 +516,15 @@ def build_soundtrack(duration, music_mood, music_seed, voice_events, sfx_events,
             if s is not None:
                 add_at(voice, s * 0.95, t)
             continue
-        who = who if who in VOICES else "dudi"
-        s = synth_babble(text, who)
+        if isinstance(text, dict):  # a character's spoken line (its own TTS voice): lips move with it
+            s = load_voice(text["wav"]) if text.get("wav") else None
+            if s is not None:
+                add_at(voice, s * 0.95, t)
+                add_at(env_of(who), np.abs(s), t)
+            continue
+        s = synth_babble(text, who if who in VOICES else "dudi")
         add_at(voice, s * 0.8, t)
-        add_at(voice_by[who], np.abs(s), t)
+        add_at(env_of(who), np.abs(s), t)
     fx = np.zeros(n)
     for ev in sfx_events:
         g = ev[2] if len(ev) > 2 else 1.0

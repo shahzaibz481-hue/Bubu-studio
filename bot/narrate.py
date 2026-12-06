@@ -218,33 +218,35 @@ class Voice:
         os.makedirs(cache_dir, exist_ok=True)
         self.fallbacks = 0
 
-    def _edge(self, text, mp3):
+    def _edge(self, text, mp3, voice=None, rate=None, pitch=None):
         import edge_tts
 
         async def go():
-            await edge_tts.Communicate(text, self.voice, rate=self.rate, pitch=self.pitch).save(mp3)
+            await edge_tts.Communicate(text, voice or self.voice, rate=rate or self.rate, pitch=pitch or self.pitch).save(mp3)
         asyncio.run(go())
         return os.path.exists(mp3) and os.path.getsize(mp3) > 1000
 
-    def make(self, line):
-        """-> (wav path, seconds)"""
+    def make(self, line, prof=None):
+        """-> (wav path, seconds). prof: a character's own voice {voice, rate, pitch, kid} (bot/saga.py)."""
         text = line[self.script]
-        key = hashlib.md5(f"{self.voice}|{self.rate}|{self.pitch}|{self.kid}|{text}".encode()).hexdigest()[:16]
+        p = prof or {}
+        vo, ra, pi, kid = p.get("voice", self.voice), p.get("rate", self.rate), p.get("pitch", self.pitch), float(p.get("kid", self.kid))
+        key = hashlib.md5(f"{vo}|{ra}|{pi}|{kid}|{text}".encode()).hexdigest()[:16]
         wav = os.path.join(self.dir, key + ".wav")
         if not os.path.exists(wav):
             mp3 = wav[:-4] + ".mp3"
             ok = False
             for _ in range(3):
                 try:
-                    ok = self._edge(text, mp3)
+                    ok = self._edge(text, mp3, vo, ra, pi)
                 except Exception as e:  # network / service hiccup
                     print("tts retry:", e)
                 if ok:
                     break
             if ok:
                 af = "silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse"
-                if self.kid > 1.0:
-                    af += f",aresample=24000,asetrate=24000*{self.kid},aresample=44100,atempo={1 / self.kid:.4f},equalizer=f=3000:t=q:w=1:g=3"
+                if abs(kid - 1.0) > 1e-3:  # >1: a child's voice, <1: an older, deeper voice
+                    af += f",aresample=24000,asetrate=24000*{kid},aresample=44100,atempo={1 / kid:.4f}" + (",equalizer=f=3000:t=q:w=1:g=3" if kid > 1 else "")
                 subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", mp3, "-af", af, "-ac", "1", "-ar", "44100", wav], check=True)
             else:
                 self.fallbacks += 1
@@ -300,7 +302,7 @@ def timed_lines(story, fmt, scene_range=None, offset=0.0):
     out = []
     for sc in scenes:
         for e in sc.get("say", []):
-            if e[1] == "narrator" and isinstance(e[2], dict):
+            if isinstance(e[2], dict) and e[2].get("hi"):  # narrator and the characters' spoken lines
                 a = offset + sc["_t0"] + e[0]
                 out.append((a, a + max(e[2].get("dur", 1.5), 1.0), e[2]))
     return sorted(out, key=lambda x: x[0])

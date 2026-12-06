@@ -18,8 +18,8 @@
  "youtube_upload": "vidiq",
  "items_per_day": 3,
  "main_minutes": [
-  4,
-  6
+  3,
+  5
  ],
  "short_seconds": 30,
  "narration": {
@@ -33,9 +33,7 @@
  },
  "main_mode": "episode",
  "weekly": true,
- "fixed_cast": [
-  "arham",
-  "anaya"
- ],
- "next_topic": ""
+ "fixed_cast": [],
+ "next_topic": "",
+ "story_engine": "saga"
 }

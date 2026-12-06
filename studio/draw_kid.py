@@ -163,3 +163,122 @@ def draw_kid(ctx, x, ground, s, st, look):
             ctx.arc(side * hr * 0.36, ey, s * 0.085, 0, TAU); ctx.stroke()
         ctx.move_to(-hr * 0.12, ey); ctx.line_to(hr * 0.12, ey); ctx.stroke()
     ctx.restore()
+
+
+def draw_grownup(ctx, x, ground, s, st, look):
+    """Grown-ups of the family (Dadi, Ammi, Abbu): taller, smaller head, shalwar kameez, optional dupatta,
+    moustache, glasses, grey hair. Same pose keys as draw_kid, so every action works for them too."""
+    skin = hexc(look.get("skin", "#E8B48A"))
+    out = hexc(look.get("outline", "#5B3A29"))
+    hc = hexc(look.get("hair_color", "#2B1B14"))
+    kam, shal = hexc(look.get("shirt", "#5A8CFF")), hexc(look.get("pants", "#F4F1EA"))
+    shoes = hexc(look.get("shoes", "#6B4A2E"))
+    dup = look.get("dupatta")
+    lw = s * 0.02
+    wob = st.get("antenna", 0.0)
+    lift = st.get("lift", 0.0) * 0.7
+    k = float(look.get("height", 1.0))  # 1.0 = grown-up, a little less for Dadi
+    _shadow(ctx, x, ground, s * 1.0, lift)
+    ctx.save()
+    ctx.translate(x, ground - lift)
+    ctx.rotate(st.get("tilt", 0.0) * 0.6)
+    sx, sy = st.get("squash", (1.0, 1.0))
+    ctx.scale(sx * st.get("facing", 1), 1 + (sy - 1) * 0.5)
+
+    # legs (shalwar) + shoes
+    step = st.get("step", 0.0)
+    hip = -s * 0.52 * k
+    for side in (-1, 1):
+        kk = max(0, math.sin(step + (0 if side < 0 else math.pi)))
+        fx, fy = side * s * 0.1, -s * 0.05 - kk * s * 0.06
+        _limb(ctx, side * s * 0.09, hip, fx, fy - s * 0.04, s * 0.14, shal, out)
+        ellipse(ctx, fx + side * s * 0.03, fy, s * 0.1, s * 0.05); fill_stroke(ctx, shoes, out, lw * 0.8)
+
+    # kameez (long shirt to the knees)
+    top, bot = -s * 1.12 * k, -s * 0.36 * k
+    ctx.move_to(-s * 0.2, top); ctx.line_to(s * 0.2, top)
+    ctx.curve_to(s * 0.26, top + s * 0.2, s * 0.3, bot - s * 0.2, s * 0.3, bot)
+    ctx.line_to(-s * 0.3, bot)
+    ctx.curve_to(-s * 0.3, bot - s * 0.2, -s * 0.26, top + s * 0.2, -s * 0.2, top); ctx.close_path()
+    fill_stroke(ctx, kam, out, lw)
+    if look.get("pattern") == "buttons":
+        for j in range(3):
+            ctx.arc(0, top + s * (0.08 + j * 0.07), s * 0.012, 0, TAU); ctx.set_source_rgba(1, 1, 1, 0.9); ctx.fill()
+    elif look.get("pattern") == "border":
+        ctx.set_source_rgba(1, 1, 1, 0.55); ctx.rectangle(-s * 0.3, bot - s * 0.05, s * 0.6, s * 0.025); ctx.fill()
+
+    # dupatta across the shoulders (behind the arms)
+    if dup:
+        dc = hexc(dup)
+        ctx.move_to(-s * 0.22, top + s * 0.02); ctx.curve_to(-s * 0.1, top + s * 0.22, s * 0.1, top + s * 0.22, s * 0.22, top + s * 0.02)
+        ctx.line_to(s * 0.27, top + s * 0.1); ctx.curve_to(s * 0.1, top + s * 0.32, -s * 0.1, top + s * 0.32, -s * 0.27, top + s * 0.1)
+        ctx.close_path(); fill_stroke(ctx, dc, out, lw * 0.8)
+        ctx.move_to(-s * 0.24, top + s * 0.08); ctx.line_to(-s * 0.32, top + s * 0.55); ctx.line_to(-s * 0.2, top + s * 0.55); ctx.line_to(-s * 0.17, top + s * 0.12)
+        ctx.close_path(); fill_stroke(ctx, dc, out, lw * 0.8)
+
+    # arms
+    for side in (-1, 1):
+        ang = st.get("arm_r" if side > 0 else "arm_l", 0.35) - 1.2  # grown-ups' arms hang down when idle
+        ax, ay = side * s * 0.2, top + s * 0.07
+        ln = s * 0.34
+        ex, ey = ax + side * ln * math.cos(ang), ay - ln * math.sin(ang)
+        _limb(ctx, ax, ay, ex, ey, s * 0.085, skin, out)
+        _limb(ctx, ax, ay, ax + (ex - ax) * 0.55, ay + (ey - ay) * 0.55, s * 0.105, kam, out)
+        ctx.arc(ex, ey, s * 0.05, 0, TAU); fill_stroke(ctx, skin, out, lw * 0.7)
+    if look.get("stick"):  # Dadi's walking stick
+        ctx.set_source_rgba(*hexc("#8A5A2B")); ctx.set_line_width(s * 0.03); ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+        ctx.move_to(s * 0.4, -s * 0.02); ctx.line_to(s * 0.38, top + s * 0.4); ctx.stroke()
+        ctx.arc(s * 0.33, top + s * 0.4, s * 0.05, math.pi, TAU); ctx.stroke()
+
+    # neck + head
+    hx, hy, hr = 0.0, top - s * 0.24, s * 0.25
+    rounded_rect(ctx, -s * 0.06, top - s * 0.06, s * 0.12, s * 0.1, s * 0.03); fill_stroke(ctx, skin, out, lw * 0.6)
+    h = look.get("hair", "short")
+    if h == "long":
+        rounded_rect(ctx, hx - hr * 1.0, hy - hr * 0.3, hr * 2.0, hr * 1.75, hr * 0.7); fill_stroke(ctx, hc, out, lw)
+    if dup and look.get("head_cover"):
+        ellipse(ctx, hx, hy + hr * 0.05, hr * 1.22, hr * 1.25); fill_stroke(ctx, hexc(dup), out, lw)
+    for side in (-1, 1):
+        ellipse(ctx, side * hr * 0.98, hy + hr * 0.1, hr * 0.15, hr * 0.2); fill_stroke(ctx, skin, out, lw * 0.8)
+    ellipse(ctx, hx, hy, hr * 0.95, hr); fill_stroke(ctx, skin, out, lw)
+    # hair on top
+    ctx.save(); ellipse(ctx, hx, hy, hr * 0.97, hr * 1.02); ctx.clip(); ctx.new_path()
+    ctx.arc(hx, hy + hr * 0.05, hr * 1.1, math.pi, TAU)
+    if h in ("short", "bald_top"):
+        ctx.line_to(hx + hr * 1.1, hy - hr * 0.3); ctx.curve_to(hx + hr * 0.4, hy - hr * 0.55, hx - hr * 0.4, hy - hr * 0.45, hx - hr * 1.1, hy - hr * 0.25)
+    else:  # parted in the middle
+        ctx.line_to(hx + hr * 1.1, hy - hr * 0.05); ctx.curve_to(hx + hr * 0.35, hy - hr * 0.5, hx, hy - hr * 0.75, hx, hy - hr * 0.75)
+        ctx.curve_to(hx, hy - hr * 0.75, hx - hr * 0.35, hy - hr * 0.5, hx - hr * 1.1, hy - hr * 0.05)
+    ctx.close_path(); ctx.set_source_rgba(*hc); ctx.fill(); ctx.restore()
+    if h == "bun":
+        ctx.arc(hx - hr * 0.2, hy - hr * 1.0, hr * 0.3, 0, TAU); fill_stroke(ctx, hc, out, lw)
+    if dup and look.get("head_cover"):  # the dupatta's edge over the hair
+        ctx.new_path(); ctx.arc(hx, hy + hr * 0.05, hr * 1.12, math.pi * 1.05, math.pi * 1.95)
+        ctx.set_source_rgba(*hexc(dup)); ctx.set_line_width(hr * 0.28); ctx.stroke()
+    ellipse(ctx, hx, hy, hr * 0.95, hr); ctx.set_source_rgba(*out); ctx.set_line_width(lw); ctx.stroke()
+    # face
+    ey = hy + hr * 0.08
+    for side in (-1, 1):
+        _eye(ctx, side * hr * 0.36, ey, s * 0.05, s * 0.062, s, st)
+        ellipse(ctx, side * hr * 0.6, ey + hr * 0.4, s * 0.04, s * 0.025); ctx.set_source_rgba(*CHEEK); ctx.fill()
+        if st.get("mood") not in ("sleep", "laugh"):
+            ctx.set_source_rgba(*hc); ctx.set_line_width(s * 0.016); ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+            ctx.move_to(side * hr * 0.2, ey - hr * 0.3); ctx.line_to(side * hr * 0.52, ey - hr * 0.34 + (0.04 * hr if side > 0 else 0)); ctx.stroke()
+    ellipse(ctx, 0, ey + hr * 0.3, s * 0.022, s * 0.016); ctx.set_source_rgba(*hexc(look.get("outline", "#5B3A29"), 0.5)); ctx.fill()
+    if look.get("wrinkles"):
+        ctx.set_source_rgba(*hexc("#B9785A", 0.7)); ctx.set_line_width(s * 0.006)
+        for side in (-1, 1):
+            ctx.move_to(side * hr * 0.62, ey - hr * 0.05); ctx.line_to(side * hr * 0.74, ey - hr * 0.1); ctx.stroke()
+    _mouth(ctx, 0, ey + hr * 0.52, s * 0.1, s, st)
+    if look.get("moustache"):
+        ctx.save(); ctx.translate(0, ey + hr * 0.4)
+        for side in (-1, 1):
+            ctx.move_to(0, 0); ctx.curve_to(side * hr * 0.15, -hr * 0.1, side * hr * 0.35, -hr * 0.05, side * hr * 0.42, hr * 0.06)
+            ctx.curve_to(side * hr * 0.3, hr * 0.04, side * hr * 0.15, hr * 0.06, 0, hr * 0.04); ctx.close_path()
+        ctx.set_source_rgba(*hc); ctx.fill(); ctx.restore()
+    if look.get("glasses"):
+        ctx.set_source_rgba(*hexc(look.get("glasses_color", "#333344"))); ctx.set_line_width(s * 0.014)
+        for side in (-1, 1):
+            ctx.new_path(); ctx.arc(side * hr * 0.36, ey, s * 0.068, 0, TAU); ctx.stroke()
+        ctx.move_to(-hr * 0.15, ey); ctx.line_to(hr * 0.15, ey); ctx.stroke()
+    ctx.restore()

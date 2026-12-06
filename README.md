@@ -1,5 +1,14 @@
 # Bubu Toons Studio
 
+**Dec 2026: every video is now a family story** (`bot/saga.py`, `"story_engine": "saga"` in `config.json`).
+The cast is Bunty (6), Pari (8), Dadi, Ammi, Abbu, Mano the cat and an animal friend from the neighbourhood, and each of them speaks in their own voice.
+Each day has 1 main story (about 3 min) and 2 Shorts (one joke each). On Sundays the week's stories are joined into one long video.
+A story is built from parts: a cold open, a title, a problem that gets worse three times, family jokes for parents, a sad moment, a clever idea, a twist, a moral, a question for the comments and a teaser.
+There are 6 main genres (who stole it, surprise party, Abbu's challenge, the truth, a ghost in the house, a lost baby animal) and 7 kinds of Short.
+The parts can make `python -m bot.saga` = about 634 crore different main stories, not counting camera moves.
+The day's thing and genre come from the trends (`docs/research.json`) and from how each genre does on our channel.
+Set `"story_engine": ""` in `config.json` to go back to the old learning and song videos.
+
 A free, self-running studio for a no-words kids' cartoon channel starring **Dudi** (a mint-green baby) and **Dam Dam** (a lavender baby hippo).
 
 Every day it runs this pipeline on GitHub Actions:

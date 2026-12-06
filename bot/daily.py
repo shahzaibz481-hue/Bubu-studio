@@ -215,6 +215,8 @@ def make_batch(seed_bump=0, dry=False):
     voice = narrate.Voice(ncfg, os.path.join(out, "tts")) if ncfg.get("enabled") else None
     episodes = bool(voice) and cfg.get("main_mode", "episode") == "episode"
     lo_min, hi_min = cfg.get("main_minutes", [4, 6])
+    if cfg.get("story_engine") == "saga" and voice:  # Dec 2026: every video is a family story (bot/saga.py)
+        return make_saga_batch(cfg, brand, today, batch, seed, seed_bump, history, out, voice, dry)
 
     # 1. Researcher
     queue = sorted(glob.glob(os.path.join(ROOT, "stories", "queue", "*.json")))
@@ -509,6 +511,135 @@ def make_batch(seed_bump=0, dry=False):
                     "viral": why, "status": "waiting"})
     save(HISTORY, history)
     return out, meta
+
+
+def make_saga_batch(cfg, brand, today, batch, seed, seed_bump, history, out, voice, dry=False):
+    """Bunty & Pari family stories: 1 main story (3-5 min) + 2 Shorts (each a complete little story),
+    and on Sundays the week's stories in one long video. Topics come from the trends (bot/saga.py)."""
+    from . import saga
+    stats = perf.update() if not dry else perf.load()
+    rep = viral.run(stats) if not dry else viral.load()
+    force = os.environ.get("BUBU_TOPIC", "").strip()
+    plan = saga.plan_day(history, seed, research=rep, stats=stats, force=force or None)
+    print("saga plan:", plan)
+    g, t, guest, bg = plan["main"]
+    main = saga.make_main(voice, seed, g, t, guest, bg)
+    shorts = [saga.make_short(voice, seed + 13 * (i + 1), sg, st) for i, (sg, st) in enumerate(plan["shorts"])]
+    for st in [main] + shorts:
+        st["brand"] = brand
+        saga.register(st)
+        save(os.path.join(out, st["topic"] + ".json"), st)
+    why = {"main": plan["why"]}
+
+    # Editor
+    files = {}
+    engine.render(main, os.path.join(out, "main.mp4"), "long", crf=24)
+    files["main"] = "main.mp4"
+    srts = {"main": narrate.timed_lines(main, "long")}
+    wk = None
+    if today.weekday() == 6 and cfg.get("weekly", True) and (not dry or os.environ.get("BUBU_WEEKLY_TEST")):
+        try:
+            wk = weekly_compilation(out)
+        except Exception as e:  # the normal set still goes out
+            print("weekly failed:", e)
+    story_of = {"main": main}
+    for i, st in enumerate(shorts):
+        if len(files) >= int(cfg.get("items_per_day", 3)) - (1 if wk else 0):
+            break
+        key = f"short{i + 1}"
+        engine.render(st, os.path.join(out, key + ".mp4"), "short")
+        files[key] = key + ".mp4"
+        srts[key] = narrate.timed_lines(st, "short")
+        story_of[key] = st
+    try:
+        saga.thumb(main, os.path.join(out, "thumb.jpg"))
+    except Exception as e:  # never lose a batch over a thumbnail
+        print("thumb fallback:", e)
+        png = os.path.join(out, "thumb.png")
+        engine.still(main, 8.0, png, "long", size=(1280, 720), title=main["saga"]["title"]["thumb"])
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", png, "-q:v", "3", os.path.join(out, "thumb.jpg")], check=True)
+    engine.contact_sheet(dict(main, scenes=main["scenes"][::max(1, len(main["scenes"]) // 12)][:12]), os.path.join(out, "review.png"), "long")
+
+    # Reviewer
+    problems = {}
+    if voice.fallbacks:
+        problems["narrator"] = f"{voice.fallbacks} lines used the backup robot voice (Edge TTS not reachable)"
+    for key, fn in files.items():
+        p, dur = review.check_video(os.path.join(out, fn), "short" if key.startswith("short") else "main")
+        if p:
+            problems[key] = p
+    if wk:
+        files["weekly"] = wk[0]
+    topics = {k: st["topic"] for k, st in story_of.items() if k in files}
+    formats = {k: "story" for k in topics}
+    if wk:
+        topics["weekly"], formats["weekly"] = main["topic"], "weekly"
+    meta = {"batch": batch, "brand": brand, "topics": topics, "formats": formats, "viral": why, "research": {"saga": plan},
+            "problems": problems, "items": {}}
+    for key, st in story_of.items():
+        if key not in files:
+            continue
+        kind = "main" if key == "main" else "short"
+        it = {"file": files[key], "title": saga.title(st, brand, kind), "description": saga.description(st, brand, kind),
+              "tags": saga.tags(st, brand, kind), "cast": ["Bunty", "Pari", "Dadi", "Ammi", "Abbu", "Mano"]}
+        for sc in ("hi", "ur"):
+            fn = f"{key}.{sc}.srt"
+            open(os.path.join(out, fn), "w").write(narrate.srt(srts.get(key, []), sc))
+            it.setdefault("subtitles", {})[sc] = fn
+        meta["items"][key] = it
+    if wk:
+        names = [n for _, n in wk[1]]
+        mins = int(wk[2] // 60)
+        for n in (3, 2, 1, 0):
+            title = f"Bunty Pari Weekly | {mins} Min Family Cartoon | " + (", ".join(names[:n]) + " + More | " if n else "") + "Urdu Hindi"
+            if len(title) <= 100:
+                break
+        meta["items"]["weekly"] = {"file": wk[0], "title": title,
+                                   "description": (f"🌈 इस हफ़्ते की सारी कहानियाँ एक साथ! | اس ہفتے کی ساری کہانیاں ایک ساتھ!\n\n{chapter_text(wk[1])}\n\n"
+                                                   f"{mins} minutes of Bunty, Pari, Dadi, Ammi, Abbu and Mano: family cartoon stories in Urdu and Hindi.\n\n"
+                                                   f"🔔 {brand} को सब्सक्राइब करें | سبسکرائب کریں!\n\n#urducartoon #hindicartoon #familycartoon #{brand.replace(' ', '').lower()}"),
+                                   "tags": ["family cartoon compilation", "urdu cartoon", "hindi cartoon", "bachon ki kahani", "hindi kahaniya",
+                                            "urdu kahani", "moral stories for kids", "bunty pari cartoon", brand]}
+    save(os.path.join(out, "meta.json"), meta)
+    print("batch ready:", out, "problems:", problems)
+    if dry:
+        return out, meta
+
+    assets = [os.path.join(out, f) for f in list(files.values()) + ["thumb.jpg", "meta.json", "review.png"]]
+    assets += [os.path.join(out, f) for it in meta["items"].values() for f in it.get("subtitles", {}).values()]
+    subprocess.run(["gh", "release", "create", f"batch-{batch}", *assets, "--title", f"Batch {batch}",
+                    "--notes", f"Topics: {topics}", "--prerelease"], check=True)
+    times = cfg.get("times", {})
+    topics_line = (f"main story **{main['saga']['title']['roman']}** ({g}, {thing_name(t)}), shorts: "
+                   + ", ".join(st["saga"]["title"]["roman"] for st in shorts) + f"\n\n🔥 Trend: {plan['why']}")
+    if os.environ.get("TELEGRAM_BOT_TOKEN") and os.environ.get("TELEGRAM_CHAT_ID"):
+        from . import telegram as tg
+        lines = [f"<b>🎬 {brand}: aaj ki kahaniyan tayyar hain ({today})</b>", "", "🔎 " + topics_line.replace("**", ""), ""]
+        for key in files:
+            lines.append(f"• <b>{key}</b> ({times.get(key, '')} PKT): {meta['items'][key]['title']}")
+        if problems:
+            lines += ["", f"⚠️ Reviewer notes: {problems}"]
+        lines += ["", "Videos dekh kar ✅ dabayen to YouTube + Facebook par schedule ho jayengi."]
+        tg.send_photo(os.path.join(out, "thumb.jpg"), "Thumbnail")
+        for key in files:
+            tg.send_video(os.path.join(out, files[key]), f"{key}: {meta['items'][key]['title']}")
+        tg.send_text("\n".join(lines), tg.approval_buttons(batch))
+    else:
+        from . import gh_approval
+        print("approval issue:", gh_approval.open_issue(batch, meta, times, topics_line))
+    update_dashboard(batch, today, meta, times, topics, formats, why)
+    state = load(STATE, {"offset": 0, "batches": {}})
+    state["batches"][batch] = {"status": "waiting", "created": dt.datetime.now(PKT).isoformat()}
+    save(STATE, state)
+    history.append({"date": str(today), "batch": batch, "main": main["topic"], "shorts": [st["topic"] for st in shorts], "formats": formats,
+                    "viral": why, "status": "waiting", "saga": {"genre": g, "thing": t, "shorts": [sg for sg, _ in plan["shorts"]]}})
+    save(HISTORY, history)
+    return out, meta
+
+
+def thing_name(t):
+    from .saga import thing_info
+    return thing_info(t)["en"]
 
 
 if __name__ == "__main__":
