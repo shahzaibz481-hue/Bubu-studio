@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T06:01:55Z",
+ "updated": "2026-12-06T07:12:06Z",
  "videos": [
   {
    "id": "1157078467202397",
@@ -8,8 +8,8 @@
    "title": "Bubu Toons Weekly | 18 Min Kids Cartoon | Learn Colors, ABC Phonics, ABC Phonics + More | Urdu Hindi",
    "url": "https://www.facebook.com/reel/1157078467202397/",
    "created": "2026-12-06T05:43:24+0000",
-   "published": false,
-   "scheduled": "2026-12-06T07:00:00+0000",
+   "published": true,
+   "scheduled": null,
    "length": 1097.976,
    "likes": 0,
    "comments": 0,
@@ -840,6 +840,11 @@
   },
   {
    "t": "2026-12-06T06:00Z",
+   "followers": 1021,
+   "views": 0
+  },
+  {
+   "t": "2026-12-06T07:00Z",
    "followers": 1021,
    "views": 0
   }
