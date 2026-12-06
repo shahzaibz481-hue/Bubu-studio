@@ -59,7 +59,7 @@ def update_dashboard(batch, today, meta, times, topics, formats=None, why=None):
     d["brand"] = cfg.get("brand", "Bubu Toons")
     d["links"] = cfg.get("links", {})
     d["youtube_upload"] = cfg.get("youtube_upload", "api")
-    d["settings"] = {k: cfg.get(k) for k in ("times", "next_topic", "fixed_cast")}
+    d["settings"] = {k: cfg.get(k) for k in ("times", "next_topic", "fixed_cast", "story_engine")}
     items = [{"key": k, "title": v["title"], "url": base + v["file"], "time": times.get(k, ""),
               "kind": k if k in ("main", "weekly") else "short", "description": v["description"],
               "tags": ", ".join(v["tags"])} for k, v in meta["items"].items()]
@@ -628,6 +628,10 @@ def make_saga_batch(cfg, brand, today, batch, seed, seed_bump, history, out, voi
         from . import gh_approval
         print("approval issue:", gh_approval.open_issue(batch, meta, times, topics_line))
     update_dashboard(batch, today, meta, times, topics, formats, why)
+    try:
+        saga.write_dashboard(plan=plan, main=main)
+    except Exception as e:
+        print("saga dashboard skipped:", e)
     state = load(STATE, {"offset": 0, "batches": {}})
     state["batches"][batch] = {"status": "waiting", "created": dt.datetime.now(PKT).isoformat()}
     save(STATE, state)

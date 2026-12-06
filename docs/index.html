@@ -234,6 +234,39 @@ dialog.ed::backdrop{background:rgba(0,0,0,.55)}
 .ytd:after{content:"";position:absolute;left:7px;top:3.5px;border-left:5px solid #fff;border-top:3px solid transparent;border-bottom:3px solid transparent}
 html[data-plat=yt] .p-fb,html[data-plat=fb] .p-yt{display:none!important}
 .c-grow{grid-column:span 12}
+/* sidebar menu (like Facebook): every part of the studio is its own page */
+.shell{max-width:1440px;display:grid;grid-template-columns:232px minmax(0,1fr);gap:20px;align-items:start}
+.side{position:sticky;top:74px;display:flex;flex-direction:column;gap:3px;padding:10px;border-radius:22px;background:var(--glass);border:1px solid var(--stroke);
+ backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);max-height:calc(100vh - 90px);overflow:auto}
+.side h5{margin:10px 10px 4px;font-size:11px;font-weight:800;color:var(--mute);letter-spacing:.4px;text-transform:uppercase}
+.side button{display:flex;align-items:center;gap:11px;width:100%;min-height:44px;padding:8px 10px;border:0;border-radius:14px;background:transparent;color:var(--ink);
+ font:inherit;font-weight:700;font-size:14.5px;cursor:pointer;text-align:left;transition:background .2s}
+.side button:hover{background:var(--glass2)}
+.side button .ic{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:11px;font-size:17px;background:color-mix(in oklab,var(--ink) 7%,transparent)}
+.side button[aria-current=page]{background:color-mix(in oklab,var(--a1) 18%,transparent)}
+.side button[aria-current=page] .ic{background:linear-gradient(135deg,var(--a1),var(--a2))}
+.side .bdg{margin-left:auto;min-width:22px;height:22px;padding:0 7px;border-radius:999px;background:var(--a3);color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center}
+.secoff,[hidden]{display:none!important}
+.sech{grid-column:span 12;display:flex;align-items:center;gap:12px;margin:2px 0 2px}
+.sech h2{margin:0;font:800 26px/1.15 "Baloo 2",system-ui,sans-serif}.sech p{margin:0;color:var(--soft);font-size:14px}
+.c-story,.c-appr,.c-links{grid-column:span 12}
+.fam{width:100%;border-radius:18px;display:block;margin-bottom:12px;aspect-ratio:16/9;object-fit:cover;background:var(--glass2)}
+.castg{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.castg div,.gen div{padding:12px;border-radius:16px;background:color-mix(in oklab,var(--ink) 4%,transparent)}
+.castg b,.gen b{display:block;font-size:15px}.castg small,.gen small{color:var(--soft);font-size:13px}
+.gen{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin:10px 0}
+.bignum{font:800 40px/1 "Baloo 2",system-ui,sans-serif;background:linear-gradient(135deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.linkg{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.linkg a{display:flex;gap:12px;align-items:center;padding:14px;border-radius:16px;text-decoration:none;background:color-mix(in oklab,var(--ink) 4%,transparent);border:1px solid var(--stroke)}
+.linkg a:hover{border-color:var(--a1)}.linkg .ic{font-size:22px}.linkg b{display:block}.linkg small{color:var(--soft);font-size:12.5px;word-break:break-all}
+.appr li a{font-weight:800}
+@media (max-width:860px){
+ .shell{grid-template-columns:minmax(0,1fr);gap:10px}
+ .side{top:62px;z-index:16;flex-direction:row;overflow-x:auto;overflow-y:hidden;max-height:none;padding:6px;border-radius:18px;scrollbar-width:none}
+ .side::-webkit-scrollbar{display:none}.side h5{display:none}
+ .side button{flex:none;width:auto;min-height:40px;padding:5px 12px 5px 6px;font-size:13.5px;white-space:nowrap}
+ .side button .ic{width:28px;height:28px;font-size:15px}
+ .slicer{top:118px}}
 .growgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .gh{margin:0 0 8px;font-size:12.5px;color:var(--soft);font-weight:800}
 #gLog span{overflow-wrap:anywhere}
@@ -262,7 +295,7 @@ html[data-plat=yt] .p-fb,html[data-plat=fb] .p-yt{display:none!important}
  </div>
 </div></div></nav>
 
-<header class="wrap hero">
+<header class="wrap hero" id="hero">
  <div>
   <span class="eyebrow" id="eyebrow">✨ Research · Story · Video — all automatic</span>
   <h1>Today's videos<br><em>are ready.</em></h1>
@@ -292,14 +325,31 @@ html[data-plat=yt] .p-fb,html[data-plat=fb] .p-yt{display:none!important}
  </svg>
 </header>
 
-<main class="wrap">
+<main class="wrap shell">
+ <aside class="side" id="side" aria-label="Studio menu">
+  <h5>Roz ka kaam</h5>
+  <button type="button" data-go="home"><span class="ic">🏠</span>Aaj ki videos<span class="bdg" id="bdgHome" hidden>!</span></button>
+  <button type="button" data-go="approve"><span class="ic">✅</span>Approvals</button>
+  <button type="button" data-go="story"><span class="ic">📖</span>Kahani tool</button>
+  <h5>Channel</h5>
+  <button type="button" data-go="youtube"><span class="ic">▶️</span>YouTube</button>
+  <button type="button" data-go="facebook"><span class="ic">📘</span>Facebook</button>
+  <button type="button" data-go="stats"><span class="ic">📊</span>Performance</button>
+  <button type="button" data-go="growth"><span class="ic">🚀</span>Growth</button>
+  <h5>Aur</h5>
+  <button type="button" data-go="history"><span class="ic">🗂️</span>Purane sets</button>
+  <button type="button" data-go="say"><span class="ic">🗣️</span>Bolo / likho</button>
+  <button type="button" data-go="settings"><span class="ic">⚙️</span>Settings</button>
+  <button type="button" data-go="links"><span class="ic">🔗</span>Saare links</button>
+ </aside>
+ <div class="content">
  <div class="slicer" id="slicer" role="tablist" aria-label="Platform">
   <button type="button" role="tab" data-p="all">All</button>
   <button type="button" role="tab" data-p="yt"><span class="ytd"></span> YouTube</button>
   <button type="button" role="tab" data-p="fb"><span class="fbdot">f</span> Facebook</button>
  </div>
  <div class="bento">
-  <section class="card c-live p-yt" id="liveCard" hidden>
+  <section class="card c-live p-yt" id="liveCard" data-sec="youtube" hidden>
    <div class="big"><div class="label"><span class="live"><i></i></span>Live subscribers · <span id="chTitle">BUBU TOONS</span></div>
     <div class="live-n" id="subsN">0</div><span class="delta zero" id="subsD">— today</span>
     <div class="chlink p-yt" id="chLink" hidden><a id="chLinkTxt" target="_blank" rel="noopener"></a><button type="button" id="chCopy">🔗 Copy link</button></div>
@@ -308,7 +358,7 @@ html[data-plat=yt] .p-fb,html[data-plat=fb] .p-yt{display:none!important}
    <div class="mini"><small>Public videos</small><b id="chVideos">0</b></div>
    <div class="sparkbox"><svg class="spark" id="spark" preserveAspectRatio="none"></svg><div class="spark-cap" id="sparkCap">Last 7 days</div></div>
   </section>
-  <section class="card c-fb p-fb" id="fbCard" hidden>
+  <section class="card c-fb p-fb" id="fbCard" data-sec="facebook" hidden>
    <div class="label"><span class="fbdot">f</span> Facebook Page · <span id="fbName">Page</span> <span id="fbUpd" style="margin-left:auto;font-weight:700"></span></div>
    <div class="fbhead">
     <div class="kpi"><small>Followers</small><b id="fbFollowers">0</b></div>
@@ -318,7 +368,7 @@ html[data-plat=yt] .p-fb,html[data-plat=fb] .p-yt{display:none!important}
    <div class="alerts" id="fbAlerts"></div>
    <ul class="vlist" id="fbList"></ul>
   </section>
-  <section class="card c-grow" id="growCard" hidden>
+  <section class="card c-grow" id="growCard" data-sec="growth" hidden>
    <div class="label">🚀 Growth bot · researches every morning, no AI, no fake views <span id="gUpd" style="margin-left:auto;font-weight:700"></span></div>
    <div class="growgrid">
     <div><h4 class="gh">What parents are searching now</h4><div class="topics" id="gGen"></div></div>
@@ -327,32 +377,32 @@ html[data-plat=yt] .p-fb,html[data-plat=fb] .p-yt{display:none!important}
    <h4 class="gh" style="margin-top:14px">What the bot did</h4>
    <ul class="vlist" id="gLog"></ul>
   </section>
-  <section class="card c-health p-yt" id="healthCard" hidden>
+  <section class="card c-health p-yt" id="healthCard" data-sec="youtube" hidden>
    <div class="label">🩺 Channel health · checked every 30 min <span id="hUpd" style="margin-left:auto;font-weight:700"></span></div>
    <div class="alerts" id="alerts"></div>
    <ul class="vlist" id="vlist"></ul>
   </section>
-  <section class="card c-say" id="sayCard" hidden>
+  <section class="card c-say" id="sayCard" data-sec="say" hidden>
    <div class="label">💬 Say it, change it · type, or tap 🎤 and speak (no AI, completely free)</div>
    <div class="sayrow"><textarea id="sayIn" rows="2" placeholder="Example: main time 8 pm"></textarea><button type="button" class="mic" id="sayMic" aria-label="Speak instead of typing">🎤</button></div>
    <div class="sayex" id="sayEx"></div>
    <ul class="plan" id="sayPlan"></ul>
    <div class="sayact"><span class="saymsg" id="sayMsg"></span><button type="button" id="sayKey">🔑 Connect once</button><button type="button" class="go" id="sayGo" hidden>✓ Yes, do it</button></div>
   </section>
-  <section class="card c-main">
+  <section class="card c-main" data-sec="home">
    <div class="label"><span class="status s-waiting" id="statusPill"><i></i>Loading…</span><span id="dayTitle"></span></div>
    <div class="player"><video id="mainVideo" controls preload="metadata" playsinline></video></div>
    <div class="vt"><b id="mainTitle">—</b><span class="kind">Main</span></div>
    <div class="time" id="mainTime"></div><div id="mainExtra"></div>
   </section>
-  <aside class="c-side">
+  <aside class="c-side" data-sec="home">
    <div class="card"><div class="label">Thumbnail</div><img class="thumb" id="thumb" alt="Thumbnail"></div>
    <div class="card"><div class="label">Today's topics</div><div class="topics" id="topics"></div></div>
    <div class="card"><div class="label">Schedule (Pakistan time)</div><ul class="sched" id="sched"></ul></div>
   </aside>
-  <div id="shorts" style="display:contents"></div>
+  <div id="shorts" data-sec="home" style="display:contents"></div>
 
-  <section class="card c-stats p-yt">
+  <section class="card c-stats p-yt" data-sec="stats">
    <div class="label">Performance · which category is working <span id="perfUpd" style="margin-left:auto;font-weight:700"></span></div>
    <div class="kpis">
     <div class="kpi"><small>Videos posted</small><b id="tVideos">0</b></div>
@@ -362,7 +412,7 @@ html[data-plat=yt] .p-fb,html[data-plat=fb] .p-yt{display:none!important}
    <div class="bars" id="bars"><div class="empty">First, every category gets posted once. Each video is judged after 2 days — whatever does best gets made more.</div></div>
   </section>
 
-  <section class="card c-set" id="setCard" hidden>
+  <section class="card c-set" id="setCard" data-sec="settings" hidden>
    <div class="label">⚙️ Settings · change here, tap Save, then tap the green Create button on GitHub</div>
    <div class="set">
     <div><label for="sT1">Short 1 time</label><input type="time" id="sT1"></div>
@@ -375,10 +425,34 @@ html[data-plat=yt] .p-fb,html[data-plat=fb] .p-yt{display:none!important}
    </div>
    <p class="dock-hint" style="text-align:left" id="sHint">Times are Pakistan time. Changes apply from the next set.</p>
   </section>
-  <section class="card c-hist"><div class="label">Past sets</div><ul class="hist" id="hist"><li class="empty">No past sets yet.</li></ul></section>
+  <section class="card c-hist" data-sec="history"><div class="label">Past sets</div><ul class="hist" id="hist"><li class="empty">No past sets yet.</li></ul></section>
+
+  <section class="card c-story" data-sec="story" id="storyCard">
+   <div class="label">📖 Kahani tool · bot/saga.py · har roz trend ke hisaab se nayi kahani <a id="sagaCode" target="_blank" rel="noopener" style="margin-left:auto">Code dekhein ↗</a></div>
+   <img class="fam" id="famImg" src="brand/family.jpg" alt="Bunty, Pari, Dadi, Abbu, Ammi aur Mano">
+   <div style="display:flex;gap:18px;flex-wrap:wrap;align-items:end;margin-bottom:12px">
+    <div><div class="bignum" id="sagaN">634 crore</div><small style="color:var(--soft)">alag alag main kahaniyan ban sakti hain</small></div>
+    <div id="sagaToday" style="flex:1;min-width:240px"></div>
+   </div>
+   <h4 class="gh">Kirdar</h4><div class="castg" id="sagaCast"></div>
+   <h4 class="gh" style="margin-top:14px">Main kahaniyon ki qismein</h4><div class="gen" id="sagaGenres"></div>
+   <h4 class="gh">Shorts (har ek ek mazedaar joke)</h4><div class="gen" id="sagaShorts"></div>
+   <h4 class="gh">Haal ki kahaniyan</h4><ul class="hist" id="sagaRecent"><li class="empty">Pehli kahani kal subah banegi.</li></ul>
+  </section>
+
+  <section class="card c-appr" data-sec="approve">
+   <div class="label">✅ Approvals · GitHub issues (aap ka "APPROVE" ya "ok" hi post karwata hai) <a id="apprAll" target="_blank" rel="noopener" style="margin-left:auto">Sab issues ↗</a></div>
+   <ul class="vlist appr" id="apprList"><li class="empty">Load ho raha hai…</li></ul>
+  </section>
+
+  <section class="card c-links" data-sec="links">
+   <div class="label">🔗 Saare links · ek jagah</div>
+   <div class="linkg" id="linkGrid"></div>
+  </section>
  </div>
  <div id="dockHint"></div>
  <div class="spacer" id="spacer" hidden></div>
+ </div>
 </main>
 <footer>Bubu Toons Studio · 2026 · our own cartoon engine · nothing is posted without your approval</footer>
 <dialog class="ed" id="edDlg"><form method="dialog" id="edForm">
@@ -417,6 +491,26 @@ const setPlat=p=>{if(p==="all")delete root.dataset.plat;else root.dataset.plat=p
   document.querySelectorAll("#slicer [data-p]").forEach(x=>x.setAttribute("aria-selected",x.dataset.p===p))};
 setPlat(get("bt-plat","all"));
 $("slicer").onclick=e=>{const x=e.target.closest("[data-p]");if(x)setPlat(x.dataset.p)};
+/* sidebar: one section at a time (#home, #story ... in the address, so Back works) */
+const SECS=["home","approve","story","youtube","facebook","stats","growth","history","say","settings","links"];
+const TITLES={approve:["✅ Approvals","Har set ki approval issue, aur aap ke APPROVE"],story:["📖 Kahani tool","Bunty, Pari aur family: kahaniyan kaise banti hain"],
+ youtube:["▶️ YouTube","Live subscribers aur channel ki sehat"],facebook:["📘 Facebook","Page aur videos"],stats:["📊 Performance","Kaunsi qism ki video chal rahi hai"],
+ growth:["🚀 Growth","Log kya search kar rahe hain"],history:["🗂️ Purane sets","Pichle dinon ke sets"],say:["🗣️ Bolo / likho","Likh kar ya bol kar badlav karwayein"],
+ settings:["⚙️ Settings","Time, topic aur upload ka tareeqa"],links:["🔗 Saare links","Dashboard, GitHub, YouTube, Facebook: sab ek jagah"]};
+const showSec=(sec,push)=>{if(!SECS.includes(sec))sec="home";
+  document.querySelectorAll("[data-sec]").forEach(el=>el.classList.toggle("secoff",el.dataset.sec!==sec));
+  document.querySelectorAll("#side [data-go]").forEach(b=>{if(b.dataset.go===sec){b.setAttribute("aria-current","page");try{b.scrollIntoView({inline:"center",block:"nearest"})}catch(e){}}else b.removeAttribute("aria-current")});
+  $("hero").classList.toggle("secoff",sec!=="home");
+  $("slicer").classList.toggle("secoff",!["home","youtube","facebook","stats"].includes(sec));
+  let h=document.getElementById("secHead");
+  if(!h){h=document.createElement("div");h.id="secHead";h.className="sech";document.querySelector(".bento").prepend(h)}
+  h.hidden=sec==="home";if(TITLES[sec])h.innerHTML=`<div><h2>${TITLES[sec][0]}</h2><p>${TITLES[sec][1]}</p></div>`;
+  const dw=$("dockWrap");if(dw)dw.hidden=sec!=="home";
+  if(push&&location.hash!=="#"+sec)history.pushState(null,"","#"+sec);
+  window.scrollTo({top:0,behavior:"instant"});put("bt-sec",sec)};
+$("side").onclick=e=>{const b=e.target.closest("[data-go]");if(b)showSec(b.dataset.go,true)};
+window.addEventListener("popstate",()=>showSec(location.hash.slice(1)||"home"));
+showSec(location.hash.slice(1)||"home");
 const h12=t=>{const m=/^(\d{1,2}):(\d{2})/.exec(t||"");if(!m)return t||"";let h=+m[1];const ap=h>=12?"PM":"AM";h=h%12||12;return `${h}:${m[2]} ${ap}`};
 
 fetch("batches.json?"+Date.now()).then(r=>r.json()).then(d=>{
@@ -557,6 +651,7 @@ $("edSave").onclick=()=>{const {b,repo}=window.BT||{};const it=b&&b.items.find(x
   if(!Object.keys(ch).length){$("edDlg").close();return}
   openIssue(repo,`EDIT ${b.id} ${edKey}`,ch);$("edDlg").close()};
 function initSettings(d){if(!d.repo)return;$("setCard").hidden=false;
+  if((d.settings||{}).story_engine==="saga"||(d.settings||{}).story_engine===undefined){const c=$("sC1");if(c&&c.closest(".wide"))c.closest(".wide").hidden=true}
   const cfg=d.settings||{},T=cfg.times||{},items=(window.BT.b.items||[]),it=k=>(items.find(x=>x.key===k)||{}).time;
   $("sT1").value=T.short1||it("short1")||"16:00";$("sTm").value=T.main||it("main")||"19:00";$("sT2").value=T.short2||it("short2")||"21:00";
   $("sTopic").value=cfg.next_topic||"";$("sYt").value=d.youtube_upload||"vidiq";
@@ -742,6 +837,30 @@ fetch("stats.json?"+Date.now()).then(r=>r.ok?r.json():null).then(st=>{
     <div class="track"><div class="fill ${j?"":"test"}" style="width:${w}%"></div></div>
     <div class="v">${j?nf(c.avg_views_per_day)+"/day":"test"}<small>${nf(c.views)} views</small></div></div>`}).join("");
   if(st.updated)$("perfUpd").textContent="Update "+new Date(st.updated).toLocaleString("en-GB",{timeZone:"Asia/Karachi",day:"numeric",month:"short",hour:"numeric",minute:"2-digit"});
+}).catch(()=>{});
+/* Kahani tool (docs/saga.json is written by the daily run) */
+fetch("saga.json?"+Date.now()).then(r=>r.ok?r.json():null).then(g=>{if(!g)return;
+  $("sagaN").textContent=g.variety_crore?nf(g.variety_crore)+" crore":"—";
+  $("sagaCast").innerHTML=(g.cast||[]).map(c=>`<div><b>${esc(c.emoji)} ${esc(c.name)}</b><small>${esc(c.about)}</small></div>`).join("");
+  $("sagaGenres").innerHTML=(g.genres||[]).map(c=>`<div><b>${esc(c.emoji)} ${esc(c.name)}</b><small>${esc(c.about)}</small></div>`).join("");
+  $("sagaShorts").innerHTML=(g.shorts||[]).map(c=>`<div><b>${esc(c.emoji)} ${esc(c.name)}</b><small>${esc(c.about)}</small></div>`).join("");
+  if(g.today)$("sagaToday").innerHTML=`<div class="alert info"><b>Aaj:</b> ${esc(g.today.title)} <small style="color:var(--soft)">· ${esc(g.today.why||"")}</small></div>`;
+  if((g.recent||[]).length)$("sagaRecent").innerHTML=g.recent.map(x=>`<li><span><b>${esc(x.date)}</b> <span style="color:var(--soft)">· ${esc(x.titles.join(" · "))}</span></span>${pill(x.status||"")}</li>`).join("");
+}).catch(()=>{});
+fetch("batches.json?"+Date.now()).then(r=>r.ok?r.json():null).then(d=>{const repo=(d&&d.repo)||"shahzaibz481-hue/Bubu-studio",L=(d&&d.links)||{};
+  const gh="https://github.com/"+repo,site=location.origin+location.pathname.replace(/index\.html$/,"");
+  $("sagaCode").href=gh+"/blob/main/bot/saga.py";$("apprAll").href=gh+"/issues?q=is%3Aissue";
+  const links=[["🏠","Yeh dashboard",site],["📅","Calendar",site+"calendar.html"],["✅","Approval issues",gh+"/issues?q=is%3Aissue+label%3Aapproval"],
+   ["📖","Kahani tool (code)",gh+"/blob/main/bot/saga.py"],["⚙️","Roz ka run (GitHub Actions)",gh+"/actions"],["🎬","Bani hui videos (Releases)",gh+"/releases"],
+   ["💻","Poora code (GitHub)",gh],["▶️","YouTube channel",L.youtube],["🎛️","YouTube Studio","https://studio.youtube.com/channel/UCRm4t-WrvIHlI-j2H7KZDEA"],
+   ["📘","Facebook Page",L.facebook],["🔒","Privacy page",site+"privacy.html"]].filter(x=>x[2]);
+  $("linkGrid").innerHTML=links.map(([i,n,u])=>`<a href="${esc(safe(u))}" target="_blank" rel="noopener"><span class="ic">${i}</span><span><b>${esc(n)}</b><small>${esc(u.replace(/^https:\/\//,""))}</small></span></a>`).join("");
+  if(d&&d.batches&&d.batches[0]&&d.batches[0].status==="waiting")$("bdgHome").hidden=false;
+  fetch(`https://api.github.com/repos/${repo}/issues?state=all&per_page=40`).then(r=>r.ok?r.json():[]).then(is=>{
+   const rows=(is||[]).filter(i=>!i.pull_request&&/approv/i.test(i.title));
+   $("apprList").innerHTML=rows.length?rows.map(i=>{const mine=/^APPROVE /.test(i.title);
+    return `<li><span><a href="${esc(safe(i.html_url))}" target="_blank" rel="noopener">${esc(i.title)}</a><br><small style="color:var(--soft)">${mine?"👤 aap ne approve kiya":"🤖 studio ne poocha"} · ${new Date(i.created_at).toLocaleString("en-GB",{timeZone:"Asia/Karachi",day:"numeric",month:"short",hour:"numeric",minute:"2-digit"})}</small></span>
+     <span class="vs ${i.state==="open"?"sched":"public"}">${i.state==="open"?"Khuli":"Band"}</span></li>`}).join(""):'<li class="empty">Abhi koi approval issue nahi.</li>'}).catch(()=>{$("apprList").innerHTML='<li class="empty">GitHub se list nahi aa saki. "Sab issues" par tap karein.</li>'});
 }).catch(()=>{});
 }
 </script>

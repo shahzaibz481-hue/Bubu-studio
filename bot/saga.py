@@ -1367,3 +1367,42 @@ def variety():
 
 if __name__ == "__main__":
     print(f"different main stories: {variety():,} (plus {len(SHORT_GENRES)} kinds of Shorts)")
+
+
+# ------------------------------------------------------------------ dashboard page (docs/saga.json -> "Kahani tool" in docs/index.html)
+DASH_CAST = [("🧒", "Bunty", "6 saal ka shararti bhai, khud ko jasoos samajhta hai"), ("👧", "Pari", "8 saal ki samajhdar badi behan, har plan usi ka"),
+             ("👵", "Dadi", "chashma naak par, phir bhi dhoond rahi hain; har mushkil ka nuskha: adrak wali chai"),
+             ("👨", "Abbu", "\"bas paanch minute\", samose ke diwane, expert plan jo kabhi nahi chalta"),
+             ("👩", "Ammi", "\"ek... do...\" aur dhai se pehle sab line mein"), ("🐱", "Mano", "ghar ki billi, har gadbad mein shamil"),
+             ("🐵", "Mohalle ke dost", "Golu bandar, Tommy kutta, Moti haathi, Chuchu, Pinku, Bholu, Cheeku, Dino, Tappu")]
+DASH_GENRES = [("🕵️", "Chor kaun?", "cheez gayab, jasoos Bunty, mazedaar shak, suraagh, twist"),
+               ("🎂", "Surprise party", "Dadi ya Ammi ki salgirah ka secret plan, Abbu sab bata deta hai"),
+               ("🏆", "Abbu ka challenge", "Abbu bamuqabla bachay: jo haarega woh bartan dhoyega"),
+               ("🤥", "Sach ya jhoot", "Bunty se kuch toot gaya, jhoot barhta gaya, phir sach"),
+               ("👻", "Ghar mein bhoot", "aadhi raat ki awaaz, darpok Abbu, aur bhoot nikla... Dadi?"),
+               ("🐣", "Mama kahan?", "gumshuda janwar ke bachay ko us ki ma se milana")]
+DASH_SHORTS = [("👓", "Dadi ka chashma", "naak par hai!"), ("✋", "Ammi ki ginti", "ek... do... sab saaf"), ("😴", "Abbu ke paanch minute", "teen ghante"),
+               ("📦", "Upar wali cheez", "maang lo, aasaan hai"), ("🍰", "Kisne khaya?", "Abbu ki moonchhon par saboot"),
+               ("🪞", "Naqalchi Bunty", "Abbu ki naqal, kharrate bhi"), ("💪", "Dadi ka zamana", "Dadi champion")]
+
+
+def write_dashboard(path=None, plan=None, main=None):
+    path = path or os.path.join(ROOT, "docs", "saga.json")
+    d = _load(os.path.join(ROOT, "docs", "batches.json"), {})
+    recent = []
+    for b in d.get("batches", []):
+        if any(str(t).startswith("sg_") for t in (b.get("topic_keys") or {}).values()):
+            recent.append({"date": b.get("date"), "status": b.get("status"), "titles": [it.get("title", "").split(" | ")[0] for it in b.get("items", [])]})
+    out = {"variety": variety(), "variety_crore": variety() // 10 ** 7,
+           "cast": [dict(emoji=e, name=n, about=a) for e, n, a in DASH_CAST],
+           "genres": [dict(emoji=e, name=n, about=a) for e, n, a in DASH_GENRES],
+           "shorts": [dict(emoji=e, name=n, about=a) for e, n, a in DASH_SHORTS],
+           "recent": recent[:14], "updated": dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes")}
+    if main:
+        out["today"] = {"title": main["saga"]["title"]["roman"], "why": (plan or {}).get("why", "")}
+    else:
+        old = _load(path, {})
+        if old.get("today"):
+            out["today"] = old["today"]
+    json.dump(out, open(path, "w"), indent=1, ensure_ascii=False)
+    return out
