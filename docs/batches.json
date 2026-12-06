@@ -14,7 +14,7 @@
     "short1": "t_cat",
     "weekly": "t_cat"
    },
-   "status": "approved",
+   "status": "published",
    "thumb": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261206/thumb.jpg",
    "sheet": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261206/review.png",
    "topics": {
@@ -63,6 +63,11 @@
     "main": "https://facebook.com/976764991943202",
     "short1": "https://facebook.com/1014376841167692",
     "weekly": "https://facebook.com/1157078467202397"
+   },
+   "links": {
+    "main": "https://www.youtube.com/watch?v=qgBXFEvsNJQ",
+    "short1": "https://www.youtube.com/watch?v=d4FUlLSqSsY",
+    "weekly": "https://www.youtube.com/watch?v=e1_6WHdJSG4"
    }
   },
   {
