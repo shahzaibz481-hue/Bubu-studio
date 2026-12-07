@@ -67,14 +67,14 @@ for _g in GUESTS:
     _k = GUESTS[_g]["kind"]
     GUESTS[_g]["look"] = dict(animal=_k, scale=REAL_ANIMALS[_k]) if _k in REAL_ANIMALS else dict(castmod.BY_KEY[_g]["look"])
 
-VOICES = {  # Edge TTS voices. kid > 1 = younger (gentle pitch + formant lift), < 1 = older. Edge "pitch" stays small:
+VOICES = {  # Edge TTS voices. Dec 8: rates a bit above normal = a friend telling a story, not reading. kid > 1 = younger (gentle pitch + formant lift), < 1 = older. Edge "pitch" stays small:
     # raising it AND shifting it is what made the old kids' voices squeaky. Rates near 0 = normal human speed.
-    "narrator": dict(voice="hi-IN-SwaraNeural", rate="-6%", pitch="+0Hz", kid=1.0),
-    "dudi": dict(voice="hi-IN-SwaraNeural", rate="-3%", pitch="-6Hz", kid=1.10),   # Bunty, 6: a boy
-    "damdam": dict(voice="hi-IN-SwaraNeural", rate="-1%", pitch="+8Hz", kid=1.12),  # Pari, 8
-    "dadi": dict(voice="hi-IN-SwaraNeural", rate="-12%", pitch="-12Hz", kid=0.95),
-    "abbu": dict(voice="hi-IN-MadhurNeural", rate="-4%", pitch="-2Hz", kid=1.0),
-    "ammi": dict(voice="hi-IN-SwaraNeural", rate="-2%", pitch="-4Hz", kid=1.0),
+    "narrator": dict(voice="hi-IN-SwaraNeural", rate="+4%", pitch="+0Hz", kid=1.0),
+    "dudi": dict(voice="hi-IN-SwaraNeural", rate="+6%", pitch="-6Hz", kid=1.10),   # Bunty, 6: a boy
+    "damdam": dict(voice="hi-IN-SwaraNeural", rate="+7%", pitch="+8Hz", kid=1.12),  # Pari, 8
+    "dadi": dict(voice="hi-IN-SwaraNeural", rate="-3%", pitch="-12Hz", kid=0.95),
+    "abbu": dict(voice="hi-IN-MadhurNeural", rate="+4%", pitch="-2Hz", kid=1.0),
+    "ammi": dict(voice="hi-IN-SwaraNeural", rate="+5%", pitch="-4Hz", kid=1.0),
 }
 
 FORMS = {  # words that change with the thing's gender: hi m, hi f, ur m, ur f
@@ -158,7 +158,7 @@ class Stage:
         return p
 
     def scene(self, lines, who=None, bg=None, props=(), fx=(), sfx=(), cam=None, text=None, pos=None, acts=None,
-              trans="iris", start=0.45, gap=0.38, pad=0.7, boost=False, min_d=2.6):
+              trans="iris", start=0.3, gap=0.16, pad=0.45, boost=False, min_d=2.4):  # Dec 8: less dead air between lines
         """lines: (who, hindi, urdu[, action]) -- who 'N' = narrator; a pet's line is (who, 'meow!')."""
         if who is None:
             who = []
@@ -204,7 +204,7 @@ class Stage:
                     a = [[max(e[0], kf[w][-1][0]), e[1]] for e in a]
                 sc["characters"][w]["actions"] += a
         if kf and any(len(v) > 1 for v in kf.values()):
-            start = max(start, min(1.2, max(v[-1][0] for v in kf.values()) * 0.6))
+            start = max(start, min(0.8, max(v[-1][0] for v in kf.values()) * 0.45))
         t = start
         punch = None
         for ln in lines:
@@ -244,8 +244,8 @@ class Stage:
             pt, pw, pa = punch
             fx_ = kf[pw][-1][1] if pw in kf else _x(sc["characters"][pw]["x"])
             fx_ = round(0.5 + (fx_ - 0.5) * (0.5 if self.narrow else 1.0), 3)
-            sc["camera"] = {"zoom": [[0, 1.0], [pt, 1.0], [pt + 0.18, 1.32], [pt + 1.4, 1.3], [pt + 1.8, 1.0]], "focus": [0.5, 0.58],
-                            "focus_x": [[0, 0.5], [pt, 0.5], [pt + 0.18, fx_], [pt + 1.4, fx_], [pt + 1.8, 0.5]]}
+            sc["camera"] = {"zoom": [[0, 1.0], [pt, 1.0], [pt + 0.5, 1.16], [pt + 1.8, 1.16], [pt + 2.5, 1.0]], "focus": [0.5, 0.58],  # Dec 8: smooth, not a jolt
+                            "focus_x": [[0, 0.5], [pt, 0.5], [pt + 0.5, fx_], [pt + 1.8, fx_], [pt + 2.5, 0.5]]}
             sc["sfx"].append([pt, {"surprised": "boing", "laugh": "ding", "shake": "slide"}[pa], 0.8])
         else:
             z = self.r.choice(([1.0, 1.07], [1.08, 1.0], [1.02, 1.1]))
@@ -371,7 +371,7 @@ class Saga:
     def cold_open(self, lines, who, props=(), fx=(), bg=None, sfx=()):
         rw = self.pick(REWIND)
         sc = self.add(lines + [self.N(*rw)], who=who, bg=bg, props=props, fx=list(fx) + [[0.3, "stars", 0.5, 0.35]],
-                      sfx=list(sfx) + [[0.2, "whoosh"]], cam={"zoom": [1.25, 1.05], "focus": [0.5, 0.6], "shake": True}, trans="none",
+                      sfx=list(sfx) + [[0.2, "whoosh"]], cam={"zoom": [1.15, 1.04], "focus": [0.5, 0.6]}, trans="none",
                       acts={w: [[0, "surprised"]] for w in who})
         sc["sfx"].append([sc["duration"] - 0.6, "whoosh", 1.0])
         return sc
@@ -1374,7 +1374,7 @@ def thumb(story, out_jpg, three_d=False):
         sc["camera"] = {"zoom": [1.12, 1.12], "focus": [0.5, 0.62]}  # 3D: a little wider so nobody is cut off
         try:
             import render3d
-            render3d.still(st, 1.2, png, "long", size=(1280, 720), title=S["title"]["thumb"])
+            render3d.still(st, 1.2, png, "long", size=(1920, 1080), title=S["title"]["thumb"])  # Dec 8: Full HD 3D thumbnail
         except Exception as e:  # never lose a thumbnail
             print("3D thumbnail failed, 2D used:", repr(e))
             engine.still(st, 1.2, png, "long", size=(1280, 720), title=S["title"]["thumb"])

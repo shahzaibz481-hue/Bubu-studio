@@ -295,14 +295,14 @@ class Person:
         """st: the 2D engine's pose dict (lift, tilt, step, arm_l, arm_r, squash, mood, blink)."""
         H = self.H
         k = H / KID_H
-        lift = st.get("lift", 0.0) / max(1e-6, st.get("_s", 1.0)) * H * 0.55
+        lift = st.get("lift", 0.0) / max(1e-6, st.get("_s", 1.0)) * H * 0.2  # Dec 8: owner said they bounce too much; small hops only
         self.root.location = (X, Y, lift)
         # turn toward where they look/walk, but keep the face mostly to the camera
         turn = (1.1 if walking else 0.42) * facing
         if st.get("_spin"):
             turn = st["_spin"]
         self.root.rotation_euler = (0, 0, turn)
-        self.body.rotation_euler = (0, st.get("tilt", 0.0) * 0.5, 0)
+        self.body.rotation_euler = (0, st.get("tilt", 0.0) * 0.3, 0)
         sx, sy = st.get("squash", (1.0, 1.0))
         self.body.scale = (1 + (sx - 1) * 0.3, 1 + (sx - 1) * 0.3, 1 + (sy - 1) * 0.3)
         step = st.get("step", 0.0)
@@ -787,7 +787,7 @@ class Stage3D:
         sc = bpy.context.scene
         self.sc = sc
         W, H = self.r2d.W, self.r2d.H
-        k = float(os.environ.get("BUBU_3D_SCALE", "0.42"))
+        k = float(os.environ.get("BUBU_3D_SCALE", "0.52"))  # Dec 8: sharper picture (was 0.42; higher would not finish on free GitHub machines)
         sc.render.resolution_x, sc.render.resolution_y = int(W * k) // 2 * 2, int(H * k) // 2 * 2
         sc.render.engine = "CYCLES"
         sc.cycles.samples = SAMPLES
@@ -876,7 +876,7 @@ class Stage3D:
         cz = 1.95 + (0.62 - fy) * 3.0 * (1 - 1 / max(z, 1e-3))
         if self.vertical:
             cz += 0.25
-        shake = (math.sin(t * 50) * 0.04, math.cos(t * 43) * 0.04) if cam.get("shake") else (0, 0)
+        shake = (0, 0)  # Dec 8: no camera shake in 3D (owner: the video must be steady)
         self.cam.location = (cx + shake[0], -dist, cz + shake[1] + 0.35)
         self.cam.rotation_euler = (math.radians(86), 0, 0)
 
@@ -1113,7 +1113,7 @@ def chunk_main(plan_path, k, N, frames_root):
     print(f"chunk {k} done in {time.time() - t0:.0f}s", flush=True)
 
 
-def still(story, T, path, fmt="long", size=None, scene_range=None, title=None, samples=48):
+def still(story, T, path, fmt="long", size=None, scene_range=None, title=None, samples=96):
     """One 3D picture (thumbnails), at full size and more samples, with the 2D title on top."""
     tmp = tempfile.mkdtemp(prefix="b3s_")
     st = Stage3D(story, fmt, scene_range, size, tmp)

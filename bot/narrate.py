@@ -9,6 +9,7 @@ as a fallback and the batch is flagged so the owner knows before approving.
 """
 import asyncio
 import hashlib
+import re
 import os
 import shutil
 import subprocess
@@ -224,7 +225,7 @@ def voice_filter(kid):
       which at 1.2-1.3x made a squeaky 'chipmunk' voice that cracked on the first words;
     - evens out loudness so every character is as loud as the others."""
     af = ("silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.06,"
-          "areverse,silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.12,areverse")
+          "areverse,silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.06,areverse")
     if abs(kid - 1.0) > 1e-3:
         if _has_rubberband():
             af += f",aresample=44100,rubberband=pitch={kid:.3f}:formant=shifted:pitchq=quality:transients=smooth"
@@ -259,6 +260,9 @@ class Voice:
     def make(self, line, prof=None):
         """-> (wav path, seconds). prof: a character's own voice {voice, rate, pitch, kid} (bot/saga.py)."""
         text = line[self.script]
+        # Dec 8: "..." made Edge stop for a long breath in the middle of a line (owner: it talks haltingly)
+        text = re.sub(r"\s*(\.\.\.|…)+\s*", ", ", text).strip(" ,") or text
+        text = re.sub(r",\s*([!?।؟])", r"\1", text)
         p = prof or {}
         vo, ra, pi, kid = p.get("voice", self.voice), p.get("rate", self.rate), p.get("pitch", self.pitch), float(p.get("kid", self.kid))
         key = hashlib.md5(f"v2|{vo}|{ra}|{pi}|{kid}|{text}".encode()).hexdigest()[:16]
