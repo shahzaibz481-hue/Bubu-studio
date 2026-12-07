@@ -8,7 +8,7 @@
   "viewCount": "137",
   "subscriberCount": "27",
   "hiddenSubscriberCount": false,
-  "videoCount": "16"
+  "videoCount": "17"
  },
  "status": {
   "privacyStatus": "public",
@@ -21,6 +21,22 @@
  "keywords": "\"kids cartoon\" \"nursery rhymes\" \"toddler learning\" \"baby songs\" \"colors for kids\" \"numbers for kids\" \"abc for kids\" \"funny cartoon\" \"learning videos for kids\" \"bubu toons\"",
  "banner": true,
  "videos": [
+  {
+   "id": "CYxWne5EQzo",
+   "title": "Baby Sher Ki Mama Kahan? | Lion Cartoon | \u0646\u0646\u06be\u06d2 \u0634\u06cc\u0631 \u06a9\u06cc \u0645\u0627\u0645\u0627 | \u0928\u0928\u094d\u0939\u0947 \u0936\u0947\u0930 \u0915\u0940 \u092e\u092e\u094d\u092e\u093e | Bunty Pari Cartoon",
+   "published": "2026-12-07T14:00:23Z",
+   "duration": "PT3M36S",
+   "privacy": "public",
+   "upload": "processed",
+   "reject": null,
+   "publishAt": null,
+   "kids": true,
+   "views": 0,
+   "likes": 0,
+   "comments": 0,
+   "tags": 15,
+   "desc_len": 718
+  },
   {
    "id": "W_pslgXGyus",
    "title": "Ammi Ki Ginti: Ek... Do... | \u0627\u0645\u06cc \u06a9\u06cc \u06af\u0646\u062a\u06cc | \u0905\u092e\u094d\u092e\u0940 \u0915\u0940 \u0917\u093f\u0928\u0924\u0940 #shorts #cartoon",
@@ -52,22 +68,6 @@
    "comments": 0,
    "tags": 15,
    "desc_len": 399
-  },
-  {
-   "id": "CYxWne5EQzo",
-   "title": "Baby Sher Ki Mama Kahan? | Lion Cartoon | \u0646\u0646\u06be\u06d2 \u0634\u06cc\u0631 \u06a9\u06cc \u0645\u0627\u0645\u0627 | \u0928\u0928\u094d\u0939\u0947 \u0936\u0947\u0930 \u0915\u0940 \u092e\u092e\u094d\u092e\u093e | Bunty Pari Cartoon",
-   "published": "2026-12-07T08:44:48Z",
-   "duration": "PT3M36S",
-   "privacy": "private",
-   "upload": "processed",
-   "reject": null,
-   "publishAt": "2026-12-07T14:00:00Z",
-   "kids": true,
-   "views": 0,
-   "likes": 0,
-   "comments": 0,
-   "tags": 15,
-   "desc_len": 718
   },
   {
    "id": "q6cQ8EmluwA",
@@ -342,5 +342,5 @@
    "desc_len": 1222
   }
  ],
- "checked": "2026-12-07T13:20:34Z"
+ "checked": "2026-12-07T14:47:05Z"
 }
