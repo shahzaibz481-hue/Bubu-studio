@@ -27,7 +27,7 @@ from engine import ACTION_MOOD, active_item, animate, keyframes
 
 FPS3D = int(os.environ.get("BUBU_3D_FPS", "24"))
 SAMPLES = int(os.environ.get("BUBU_3D_SAMPLES", "5"))
-HALF = 4.8  # story x 0..1 -> world X -4.8..4.8 (at the characters' depth)
+HALF = 3.7  # story x 0..1 -> world X -3.7..3.7 (at the characters' depth); the camera sees about -4.2..4.2
 KID_H, ADULT_H = 2.15, 2.9
 
 
@@ -129,8 +129,10 @@ def torus(name, R, r, loc=(0, 0, 0), parent=None, material=None, rot=(0, 0, 0)):
 
 
 def limb(name, length, r, parent, material, r_end=None):
-    """A rounded limb hanging down (-Z) from its parent pivot."""
-    o = ball(name, 1.0, (0, 0, -length / 2), (r, r, length / 2 + r * 0.5), parent, material, seg=16)
+    """A rounded limb hanging down (-Z) from its parent pivot: a tube with round ends (like a real arm or leg)."""
+    o = cyl(name, r, length, (0, 0, -length / 2), parent, material, verts=16)
+    ball(name + "_j1", r, (0, 0, 0), (1, 1, 1), parent, material, seg=14)
+    ball(name + "_j2", r, (0, 0, -length), (1, 1, 1), parent, material, seg=14)
     return o
 
 
@@ -322,9 +324,9 @@ class Person:
         self.head.rotation_euler = (0.05 * math.sin(T * 1.7) - (0.12 if mood == "sad" else 0), 0, st.get("tilt", 0.0) * 0.6 + 0.08 * math.sin(T * 0.9))
         blink = st.get("blink", 0.0)
         for ep in self.eyes:
-            closed = mood in ("sleep", "laugh") or blink > 0.5
+            closed = mood == "sleep" or blink > 0.5
             big = 1.15 if mood == "surprised" else 1.0
-            ep.scale = (big, 1, 0.12 if closed else big)
+            ep.scale = (big, 1, 0.12 if closed else (0.7 if mood == "laugh" else big))
         R = self.head_r
         op = mouth
         if mood == "surprised":
@@ -866,12 +868,12 @@ class Stage3D:
             width = 4.2
             fy = max(fy, 0.66)
         else:
-            width = 7.6
+            width = 8.4
         width /= max(z, 0.3)
         dist = 12.0
         self.cam.data.lens = 36 * dist / width
         cx = self.X(fx) * (1 - 1 / max(z, 1e-3))
-        cz = 2.15 + (0.62 - fy) * 3.0 * (1 - 1 / max(z, 1e-3))
+        cz = 1.95 + (0.62 - fy) * 3.0 * (1 - 1 / max(z, 1e-3))
         if self.vertical:
             cz += 0.25
         shake = (math.sin(t * 50) * 0.04, math.cos(t * 43) * 0.04) if cam.get("shake") else (0, 0)
@@ -887,10 +889,10 @@ class Stage3D:
         set_hidden(objs, False)
         night = kind == "night"
         self.bgnode.inputs[0].default_value = hexc("#22265E") if night else (hexc("#CFE8FF") if kind in OUTDOOR else hexc("#FFF4E0"))
-        self.bgnode.inputs[1].default_value = 0.35 if night else 0.9
-        self.sun.data.energy = 0.6 if night else (4.0 if kind in OUTDOOR else 3.0)
+        self.bgnode.inputs[1].default_value = 0.6 if night else 0.9
+        self.sun.data.energy = 1.6 if night else (4.0 if kind in OUTDOOR else 3.0)
         self.sun.data.color = (0.7, 0.78, 1.0) if night else (1.0, 0.97, 0.9)
-        self.fill.data.energy = 300 if night else 600
+        self.fill.data.energy = 650 if night else 600
         self.cur_bg = kind
 
     def frame(self, T, path):
@@ -1060,6 +1062,17 @@ def assemble(story, out_path, fmt, frames_dir, scene_range=None, crf=21):
     if p.wait():
         raise RuntimeError("ffmpeg failed while joining the 3D frames")
     return r.total
+
+
+def sheet(frames_dir, n, out_png, count=12, cols=4):
+    """The review picture: 12 frames of the 3D video in a grid."""
+    picks = [int((k + 0.5) * n / count) for k in range(count)]
+    ins = []
+    for i in picks:
+        ins += ["-i", os.path.join(frames_dir, f"f_{i:05d}.jpg")]
+    fc = "".join(f"[{k}]scale=480:-2[s{k}];" for k in range(count)) + "".join(f"[s{k}]" for k in range(count)) + \
+        f"xstack=inputs={count}:layout=" + "|".join(f"{(k % cols) * 480}_{(k // cols) * 270}" for k in range(count)) + "[v]"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *ins, "-filter_complex", fc, "-map", "[v]", "-frames:v", "1", out_png], check=True)
 
 
 def missing_frames(frames_dir, n):

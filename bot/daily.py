@@ -602,7 +602,12 @@ def make_saga_batch(cfg, brand, today, batch, seed, seed_bump, history, out, voi
         png = os.path.join(out, "thumb.png")
         engine.still(main, 8.0, png, "long", size=(1280, 720), title=main["saga"]["title"]["thumb"])
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", png, "-q:v", "3", os.path.join(out, "thumb.jpg")], check=True)
-    engine.contact_sheet(dict(main, scenes=main["scenes"][::max(1, len(main["scenes"]) // 12)][:12]), os.path.join(out, "review.png"), "long")
+    try:  # the review picture shows the real 3D frames when there are some
+        import render3d
+        fd = os.path.join(FRAMES, "main")
+        render3d.sheet(fd, render3d.n_frames(main, "long"), os.path.join(out, "review.png"))
+    except Exception:
+        engine.contact_sheet(dict(main, scenes=main["scenes"][::max(1, len(main["scenes"]) // 12)][:12]), os.path.join(out, "review.png"), "long")
 
     # Reviewer
     problems = {}

@@ -1365,11 +1365,13 @@ def thumb(story, out_jpg, three_d=False):
           "props": [p], "effects": [], "transition": "none"}
     if S["genre"] in ("surprise", "sach", "chashma", "zamana"):
         who = "dadi" if S["genre"] != "sach" else "ammi"
-        sc["characters"][who] = {"x": 0.62, "size": 1.0, "facing": -1, "actions": [[0, "idle"]], "mood": [[0, "happy"]], "depth": -1}
-        sc["characters"]["damdam"]["x"] = 0.84
+        sc["characters"][who] = {"x": 0.5, "size": 1.0, "facing": -1, "actions": [[0, "wave"]], "mood": [[0, "happy"]], "depth": -1}
+        sc["characters"]["dudi"]["x"], sc["characters"]["damdam"]["x"] = 0.2, 0.8
+        p["x"] = 0.64
     png = out_jpg[:-4] + ".png"
     st = {"title": "", "music": "happy", "seed": story.get("seed", 1), "scenes": [sc], "cast": story.get("cast"), "intro": False, "outro": False}
     if three_d:
+        sc["camera"] = {"zoom": [1.12, 1.12], "focus": [0.5, 0.62]}  # 3D: a little wider so nobody is cut off
         try:
             import render3d
             render3d.still(st, 1.2, png, "long", size=(1280, 720), title=S["title"]["thumb"])
