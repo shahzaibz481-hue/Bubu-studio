@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T10:48:29Z",
+ "updated": "2026-12-07T12:00:11Z",
  "videos": [
   {
    "id": "30021005974204440",
@@ -22,8 +22,8 @@
    "title": "Ammi Ki Ginti: Ek... Do... | امی کی گنتی | अम्मी की गिनती #shorts #cartoon",
    "url": "https://www.facebook.com/reel/1704763807988943/",
    "created": "2026-12-07T07:24:20+0000",
-   "published": false,
-   "scheduled": "2026-12-07T11:00:00+0000",
+   "published": true,
+   "scheduled": null,
    "length": 34.366,
    "likes": 0,
    "comments": 0,
@@ -1002,6 +1002,11 @@
   },
   {
    "t": "2026-12-07T10:00Z",
+   "followers": 1022,
+   "views": 0
+  },
+  {
+   "t": "2026-12-07T12:00Z",
    "followers": 1022,
    "views": 0
   }

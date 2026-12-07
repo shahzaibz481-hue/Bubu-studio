@@ -8,7 +8,7 @@
   "viewCount": "137",
   "subscriberCount": "27",
   "hiddenSubscriberCount": false,
-  "videoCount": "15"
+  "videoCount": "16"
  },
  "status": {
   "privacyStatus": "public",
@@ -21,6 +21,22 @@
  "keywords": "\"kids cartoon\" \"nursery rhymes\" \"toddler learning\" \"baby songs\" \"colors for kids\" \"numbers for kids\" \"abc for kids\" \"funny cartoon\" \"learning videos for kids\" \"bubu toons\"",
  "banner": true,
  "videos": [
+  {
+   "id": "W_pslgXGyus",
+   "title": "Ammi Ki Ginti: Ek... Do... | \u0627\u0645\u06cc \u06a9\u06cc \u06af\u0646\u062a\u06cc | \u0905\u092e\u094d\u092e\u0940 \u0915\u0940 \u0917\u093f\u0928\u0924\u0940 #shorts #cartoon",
+   "published": "2026-12-07T11:00:37Z",
+   "duration": "PT35S",
+   "privacy": "public",
+   "upload": "processed",
+   "reject": null,
+   "publishAt": null,
+   "kids": true,
+   "views": 0,
+   "likes": 0,
+   "comments": 0,
+   "tags": 15,
+   "desc_len": 335
+  },
   {
    "id": "7Eh19E2jNLk",
    "title": "Bunty Aur Upar Wala Cake | \u0628\u0646\u0679\u06cc \u0627\u0648\u0631 \u0627\u0648\u067e\u0631 \u0648\u0627\u0644\u0627 \u06a9\u06cc\u06a9 | \u092c\u0902\u091f\u0940 \u0914\u0930 \u090a\u092a\u0930 \u0935\u093e\u0932\u093e \u0915\u0947\u0915 #shorts #cartoon",
@@ -52,22 +68,6 @@
    "comments": 0,
    "tags": 15,
    "desc_len": 718
-  },
-  {
-   "id": "W_pslgXGyus",
-   "title": "Ammi Ki Ginti: Ek... Do... | \u0627\u0645\u06cc \u06a9\u06cc \u06af\u0646\u062a\u06cc | \u0905\u092e\u094d\u092e\u0940 \u0915\u0940 \u0917\u093f\u0928\u0924\u0940 #shorts #cartoon",
-   "published": "2026-12-07T08:44:48Z",
-   "duration": "PT35S",
-   "privacy": "private",
-   "upload": "processed",
-   "reject": null,
-   "publishAt": "2026-12-07T11:00:00Z",
-   "kids": true,
-   "views": 0,
-   "likes": 0,
-   "comments": 0,
-   "tags": 15,
-   "desc_len": 335
   },
   {
    "id": "q6cQ8EmluwA",
@@ -342,5 +342,5 @@
    "desc_len": 1222
   }
  ],
- "checked": "2026-12-07T10:48:28Z"
+ "checked": "2026-12-07T12:00:10Z"
 }
