@@ -781,6 +781,7 @@ class Stage3D:
         self.vertical = self.r2d.vertical
         self.tmp = tmp
         bpy.ops.wm.read_factory_settings(use_empty=True)
+        _MATS.clear()  # materials of an earlier scene are gone after the reset
         sc = bpy.context.scene
         self.sc = sc
         W, H = self.r2d.W, self.r2d.H
@@ -803,7 +804,8 @@ class Stage3D:
         sc.render.use_persistent_data = True
         sc.view_settings.view_transform = "Standard"
         sc.view_settings.look = "None"
-        sc.render.image_settings.file_format = "PNG"
+        sc.render.image_settings.file_format = "JPEG"  # 5x smaller than PNG: the frames travel between GitHub jobs
+        sc.render.image_settings.quality = 93
         world = bpy.data.worlds.new("w"); sc.world = world; world.use_nodes = True
         world.light_settings.ao_factor = 1.0
         world.light_settings.distance = 3.0
@@ -1006,29 +1008,43 @@ def _overlay_frame(r2d, ctx, T):
     r2d.frame(ctx, T, overlay=True)
 
 
-def render(story, out_path, fmt="long", scene_range=None, size=None, crf=21, budget_s=None):
-    """Same arguments as engine.render. Returns the video's length in seconds."""
+def n_frames(story, fmt, scene_range=None):
+    _, total = engine.compile_story(story, fmt, scene_range)
+    return int(round(total * FPS3D))
+
+
+def render_frames(story, fmt, frames_dir, first=0, last=None, scene_range=None, budget_s=None):
+    """Renders 3D frames first..last-1 of a video as PNGs f_00000.png ... into frames_dir."""
+    os.makedirs(frames_dir, exist_ok=True)
     tmp = tempfile.mkdtemp(prefix="b3d_")
-    st = Stage3D(story, fmt, scene_range, size, tmp)
+    st = Stage3D(story, fmt, scene_range, None, tmp)
     r = st.r2d
+    r.soundtrack(os.path.join(tmp, "a.wav"))  # also gives the voices' loudness for lip-sync
+    n = int(round(r.total * FPS3D))
+    last = n if last is None else min(last, n)
+    t0 = time.time()
+    for k, i in enumerate(range(first, last)):
+        st.frame(i / FPS3D, os.path.join(frames_dir, f"f_{i:05d}.jpg"))
+        if k == 24 and budget_s:
+            per = (time.time() - t0) / 25
+            if per * (last - first) > budget_s:  # running late: fewer samples, smaller picture (still 3D)
+                st.sc.cycles.samples = max(3, SAMPLES // 2)
+                st.sc.render.resolution_percentage = 75
+                print(f"3d: {per:.2f}s/frame is too slow for {last - first} frames, using fewer samples", flush=True)
+        if k % 100 == 0:
+            print(f"3d frame {i} ({k}/{last - first}) {time.time() - t0:.0f}s", flush=True)
+    return n
+
+
+def assemble(story, out_path, fmt, frames_dir, scene_range=None, crf=21):
+    """Joins the 3D frames with the soundtrack and the full-size 2D overlay (words, sparkles, logo, transitions)."""
+    r = engine.Renderer(story, fmt, scene_range, None)
+    tmp = tempfile.mkdtemp(prefix="b3a_")
     wav = os.path.join(tmp, "a.wav")
     r.soundtrack(wav)
     n = int(round(r.total * FPS3D))
-    t0 = time.time()
-    budget = budget_s or float(os.environ.get("BUBU_3D_BUDGET", "0") or 0)
-    for i in range(n):
-        st.frame(i / FPS3D, os.path.join(tmp, f"f_{i:05d}.png"))
-        if i == 24 and budget:
-            per = (time.time() - t0) / 25
-            if per * n > budget:  # running late: fewer samples, smaller picture (still 3D)
-                st.sc.cycles.samples = max(3, SAMPLES // 2)
-                st.sc.render.resolution_percentage = 75
-                print(f"3d: {per:.2f}s/frame is too slow for {n} frames, using fewer samples")
-        if i % 200 == 0:
-            print(f"3d frame {i}/{n} {time.time() - t0:.0f}s", flush=True)
     W, H = r.W, r.H
-    # the 2D overlay (words, sparkles, logo, transitions) is drawn at full size over the scaled-up 3D picture
-    cmd = ["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS3D), "-i", os.path.join(tmp, "f_%05d.png"),
+    cmd = ["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS3D), "-i", os.path.join(frames_dir, "f_%05d.jpg"),
            "-f", "rawvideo", "-pix_fmt", "bgra", "-s", f"{W}x{H}", "-r", str(FPS3D), "-i", "-", "-i", wav,
            "-filter_complex", f"[0]scale={W}:{H}:flags=lanczos,eq=saturation=1.12:contrast=1.03[b];[b][1]overlay=format=auto[v]",
            "-map", "[v]", "-map", "2:a", "-c:v", "libx264", "-preset", "veryfast", "-crf", str(crf), "-pix_fmt", "yuv420p",
@@ -1041,9 +1057,47 @@ def render(story, out_path, fmt="long", scene_range=None, size=None, crf=21, bud
         surf.flush()
         p.stdin.write(bytes(surf.get_data()))
     p.stdin.close()
-    p.wait()
-    print(f"3d render done: {n} frames in {time.time() - t0:.0f}s -> {out_path}")
+    if p.wait():
+        raise RuntimeError("ffmpeg failed while joining the 3D frames")
     return r.total
+
+
+def missing_frames(frames_dir, n):
+    return [i for i in range(n) if not os.path.exists(os.path.join(frames_dir, f"f_{i:05d}.jpg"))]
+
+
+def render(story, out_path, fmt="long", scene_range=None, size=None, crf=21, budget_s=None):
+    """Same arguments as engine.render (all on this machine). Returns the video's length in seconds."""
+    frames = tempfile.mkdtemp(prefix="b3f_")
+    t0 = time.time()
+    render_frames(story, fmt, frames, scene_range=scene_range, budget_s=budget_s)
+    d = assemble(story, out_path, fmt, frames, scene_range, crf)
+    print(f"3d render done in {time.time() - t0:.0f}s -> {out_path}")
+    return d
+
+
+VIDEOS = (("main", "long"), ("short1", "short"), ("short2", "short"))
+
+
+def chunk_main(plan_path, k, N, frames_root):
+    """GitHub matrix job k of N: renders its share of all the day's frames (main + Shorts)."""
+    import json
+    P = json.load(open(plan_path))
+    jobs = []
+    for (key, fmt), sp in zip(VIDEOS, P["stories"]):
+        story = json.load(open(sp))
+        n = n_frames(story, fmt)
+        jobs += [(key, fmt, sp, i) for i in range(n)]
+    L = len(jobs)
+    a, b = L * k // N, L * (k + 1) // N
+    mine = jobs[a:b]
+    print(f"chunk {k}/{N}: frames {a}..{b} of {L}", flush=True)
+    t0 = time.time()
+    for key in dict.fromkeys(j[0] for j in mine):
+        idx = [j[3] for j in mine if j[0] == key]
+        fmt, sp = next((j[1], j[2]) for j in mine if j[0] == key)
+        render_frames(json.load(open(sp)), fmt, os.path.join(frames_root, key), idx[0], idx[-1] + 1)
+    print(f"chunk {k} done in {time.time() - t0:.0f}s", flush=True)
 
 
 def still(story, T, path, fmt="long", size=None, scene_range=None, title=None, samples=48):
@@ -1054,6 +1108,7 @@ def still(story, T, path, fmt="long", size=None, scene_range=None, title=None, s
     st.sc.render.resolution_x, st.sc.render.resolution_y = st.r2d.W, st.r2d.H
     st.sc.cycles.samples = samples
     raw = os.path.join(tmp, "s.png")
+    st.sc.render.image_settings.file_format = "PNG"
     st.frame(T, raw)
     base = cairo.ImageSurface.create_from_png(raw)
     W, H = st.r2d.W, st.r2d.H
@@ -1064,3 +1119,9 @@ def still(story, T, path, fmt="long", size=None, scene_range=None, title=None, s
     if title:
         engine.bubble_text(ctx, title, W * 0.5, H * 0.16, st.r2d.u * 0.16, "#FF4D4D", 1.0, max_w=W * 0.9)
     surf.write_to_png(path)
+
+
+if __name__ == "__main__":
+    import sys
+    if len(sys.argv) >= 5 and sys.argv[1] == "chunk":  # python studio/render3d.py chunk out/plan.json K N
+        chunk_main(sys.argv[2], int(sys.argv[3]), int(sys.argv[4]), sys.argv[5] if len(sys.argv) > 5 else "frames")

@@ -1,4 +1,8 @@
 name: Daily videos
+# Dec 2026: the videos are 3D (Blender, free). One machine is too slow for that, so the day is made in 3 steps:
+#   plan   - research, stories, voices (one machine)
+#   render - 14 machines at the same time, each renders its share of the 3D frames (free for public repos)
+#   finish - joins frames + sound + words, thumbnail, review, release, approval issue (one machine)
 on:
   schedule:
     - cron: "37 4 * * *"   # 09:37 Pakistan time (GitHub can start it hours late, so early)
@@ -8,21 +12,89 @@ on:
         description: "Optional topic, e.g. phonics, colors, numbers, shapes, animals, vehicles, fruits, habits, balloons, cars ..."
         required: false
         default: ""
+      dry:
+        description: "Test only: make the videos but do not open an approval issue or save anything"
+        type: boolean
+        default: false
 permissions:
   contents: write
   issues: write
 concurrency: { group: studio, cancel-in-progress: false }
+env:
+  CHUNKS: 14
 jobs:
-  make:
+  plan:
     runs-on: ubuntu-latest
-    timeout-minutes: 330  # 3D rendering (Blender) takes 2-3 hours on GitHub's free machine
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.13" }
       - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg libcairo2-dev pkg-config fonts-dejavu-core espeak-ng && mkdir -p ~/.fonts && cp fonts/*.ttf ~/.fonts/ && fc-cache -f
-      - run: pip install -q -r requirements.txt && pip install -q bpy==5.3.0  # bpy = Blender, free 3D (renders the videos in 3D)
-      - name: Research, write, render, review, ask for approval
+      - run: pip install -q -r requirements.txt
+      - name: Research, write, voices
+        env:
+          GH_TOKEN: ${{ github.token }}
+          YT_API_KEY: ${{ secrets.YT_API_KEY }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          BUBU_TOPIC: ${{ github.event.inputs.topic }}
+          BUBU_PHASE: plan
+        run: python -m bot.daily ${{ inputs.dry && '--dry' || '' }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: plan
+          path: |
+            out/
+            data/
+            docs/
+            stories/
+            config.json
+          retention-days: 2
+
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        chunk: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg libcairo2-dev pkg-config fonts-dejavu-core && mkdir -p ~/.fonts && cp fonts/*.ttf ~/.fonts/ && fc-cache -f
+      - run: pip install -q -r requirements.txt && pip install -q bpy==5.3.0
+      - uses: actions/download-artifact@v4
+        with: { name: plan, path: . }
+      - name: Render my share of the 3D frames
+        run: python studio/render3d.py chunk out/plan.json ${{ matrix.chunk }} $CHUNKS frames
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frames-${{ matrix.chunk }}
+          path: frames
+          retention-days: 2
+          compression-level: 0
+
+  finish:
+    needs: [plan, render]
+    if: ${{ always() && needs.plan.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg libcairo2-dev pkg-config fonts-dejavu-core espeak-ng && mkdir -p ~/.fonts && cp fonts/*.ttf ~/.fonts/ && fc-cache -f
+      - run: pip install -q -r requirements.txt && pip install -q bpy==5.3.0
+      - uses: actions/download-artifact@v4
+        with: { name: plan, path: . }
+      - uses: actions/download-artifact@v4
+        with: { pattern: "frames-*", path: frames, merge-multiple: true }
+        continue-on-error: true
+      - name: Join, review, ask for approval
         env:
           GH_TOKEN: ${{ github.token }}
           YT_API_KEY: ${{ secrets.YT_API_KEY }}
@@ -31,11 +103,22 @@ jobs:
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          BUBU_TOPIC: ${{ github.event.inputs.topic }}
-        run: python -m bot.daily
+          BUBU_PHASE: finish
+        run: python -m bot.daily ${{ inputs.dry && '--dry' || '' }}
+      - name: Test videos (dry run only)
+        if: ${{ inputs.dry }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-videos
+          path: |
+            out/*/*.mp4
+            out/*/thumb.jpg
+            out/*/review.png
       - name: Save history
+        if: ${{ !inputs.dry }}
         run: |
           git config user.name "bubu-bot"; git config user.email "bot@users.noreply.github.com"
+          rm -f out/plan.json
           git add data stories docs config.json || true
           git commit -m "daily batch" || true
           for i in 1 2 3 4; do git pull --rebase -q && git push && break; sleep 7; done || true

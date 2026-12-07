@@ -140,12 +140,27 @@ def render_compilation(eps, out, path, max_mb=280):
     return chapters, subs
 
 
-def render_video(cfg, story, path, fmt, scene_range=None, crf=21, budget_s=None):
+PHASE = os.environ.get("BUBU_PHASE", "")  # "" = all in one job; "plan" / "finish" = 3D rendered by parallel jobs
+PLAN = os.path.join(ROOT, "out", "plan.json")
+FRAMES = os.path.join(ROOT, "frames")
+
+
+def render_video(cfg, story, path, fmt, scene_range=None, crf=21, budget_s=None, key=None):
     """3D (Blender, studio/render3d.py) when config.json says "renderer": "3d"; the 2D engine if 3D fails,
-    so a day's batch is never lost."""
+    so a day's batch is never lost. In the "finish" job the 3D frames were already made by the parallel jobs."""
     if cfg.get("renderer") == "3d":
         try:
             import render3d
+            if PHASE == "finish" and key:
+                fd = os.path.join(FRAMES, key)
+                n = render3d.n_frames(story, fmt, scene_range)
+                miss = render3d.missing_frames(fd, n)
+                print(f"3d {key}: {n - len(miss)}/{n} frames from the parallel jobs")
+                if len(miss) > n * 0.1:
+                    raise RuntimeError(f"{len(miss)} of {n} frames missing")
+                for i in miss:  # a few lost frames: make them here
+                    render3d.render_frames(story, fmt, fd, i, i + 1, scene_range)
+                return render3d.assemble(story, path, fmt, fd, scene_range, crf)
             return render3d.render(story, path, fmt, scene_range, crf=crf, budget_s=budget_s)
         except Exception as e:
             import traceback
@@ -218,7 +233,10 @@ def make_batch(seed_bump=0, dry=False):
             save(CONFIG, cfg)
     today = dt.datetime.now(PKT).date()
     batch = today.strftime("%Y%m%d") + (f"r{seed_bump}" if seed_bump else "")
-    if not dry and release_exists(batch):  # a second set on the same day gets its own id
+    P = load(PLAN, None) if PHASE == "finish" else None
+    if P:  # 3D in parallel: the plan job chose the batch; this job finishes it
+        batch, seed_bump, today = P["batch"], P["seed_bump"], dt.date.fromisoformat(P["today"])
+    elif not dry and release_exists(batch):  # a second set on the same day gets its own id
         batch += dt.datetime.now(PKT).strftime("t%H%M")
         seed_bump = seed_bump or int(dt.datetime.now(PKT).strftime("%H%M"))
     seed = today.toordinal() * 10 + seed_bump
@@ -531,23 +549,35 @@ def make_saga_batch(cfg, brand, today, batch, seed, seed_bump, history, out, voi
     """Bunty & Pari family stories: 1 main story (3-5 min) + 2 Shorts (each a complete little story),
     and on Sundays the week's stories in one long video. Topics come from the trends (bot/saga.py)."""
     from . import saga
-    stats = perf.update() if not dry else perf.load()
-    rep = viral.run(stats) if not dry else viral.load()
-    force = os.environ.get("BUBU_TOPIC", "").strip()
-    plan = saga.plan_day(history, seed, research=rep, stats=stats, force=force or None)
-    print("saga plan:", plan)
-    g, t, guest, bg = plan["main"]
-    main = saga.make_main(voice, seed, g, t, guest, bg)
-    shorts = [saga.make_short(voice, seed + 13 * (i + 1), sg, st) for i, (sg, st) in enumerate(plan["shorts"])]
-    for st in [main] + shorts:
-        st["brand"] = brand
-        saga.register(st)
-        save(os.path.join(out, st["topic"] + ".json"), st)
+    if PHASE == "finish":  # the stories, voices and research were made by the plan job
+        P = load(PLAN, {})
+        plan = P["plan"]
+        main, *shorts = [load(f, None) for f in P["stories"]]
+        voice.fallbacks = P.get("fallbacks", 0)
+        g, t, guest, bg = plan["main"]
+    else:
+        stats = perf.update() if not dry else perf.load()
+        rep = viral.run(stats) if not dry else viral.load()
+        force = os.environ.get("BUBU_TOPIC", "").strip()
+        plan = saga.plan_day(history, seed, research=rep, stats=stats, force=force or None)
+        print("saga plan:", plan)
+        g, t, guest, bg = plan["main"]
+        main = saga.make_main(voice, seed, g, t, guest, bg)
+        shorts = [saga.make_short(voice, seed + 13 * (i + 1), sg, st) for i, (sg, st) in enumerate(plan["shorts"])]
+        for st in [main] + shorts:
+            st["brand"] = brand
+            saga.register(st)
+            save(os.path.join(out, st["topic"] + ".json"), st)
+        if PHASE == "plan":  # stop here: parallel jobs render the 3D frames, then the finish job goes on
+            save(PLAN, {"batch": batch, "seed_bump": seed_bump, "today": str(today), "plan": plan, "fallbacks": voice.fallbacks,
+                        "stories": [os.path.join(out, st["topic"] + ".json") for st in [main] + shorts]})
+            print("plan ready:", PLAN)
+            return out, None
     why = {"main": plan["why"]}
 
     # Editor
     files = {}
-    render_video(cfg, main, os.path.join(out, "main.mp4"), "long", crf=24, budget_s=float(cfg.get("budget_main_s", 9000)))
+    render_video(cfg, main, os.path.join(out, "main.mp4"), "long", crf=24, budget_s=float(cfg.get("budget_main_s", 9000)), key="main")
     files["main"] = "main.mp4"
     srts = {"main": narrate.timed_lines(main, "long")}
     wk = None
@@ -561,7 +591,7 @@ def make_saga_batch(cfg, brand, today, batch, seed, seed_bump, history, out, voi
         if len(files) >= int(cfg.get("items_per_day", 3)) - (1 if wk else 0):
             break
         key = f"short{i + 1}"
-        render_video(cfg, st, os.path.join(out, key + ".mp4"), "short", budget_s=float(cfg.get("budget_short_s", 1500)))
+        render_video(cfg, st, os.path.join(out, key + ".mp4"), "short", budget_s=float(cfg.get("budget_short_s", 1500)), key=key)
         files[key] = key + ".mp4"
         srts[key] = narrate.timed_lines(st, "short")
         story_of[key] = st
