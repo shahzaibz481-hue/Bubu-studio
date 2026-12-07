@@ -169,7 +169,7 @@ class Stage:
         who = list(who)[:5]
         if pos is None:
             n = len(who)
-            lo, span = (0.2, 0.6) if self.narrow else (0.18, 0.64)
+            lo, span = (0.3, 0.4) if self.narrow else (0.18, 0.64)
             pos = [0.5] if n == 1 else [lo + k * (span / (n - 1)) for k in range(n)]
         bg = bg or self._place()
         new_place = bg != self.last_bg
@@ -206,6 +206,7 @@ class Stage:
         if kf and any(len(v) > 1 for v in kf.values()):
             start = max(start, min(1.2, max(v[-1][0] for v in kf.values()) * 0.6))
         t = start
+        punch = None
         for ln in lines:
             w = ln[0]
             act = ln[3] if len(ln) > 3 else None
@@ -222,6 +223,8 @@ class Stage:
                     tgt = min(0.85, max(0.15, cur + (0.06 if cur < 0.5 else -0.06) * self.r.choice((1, 1, -1))))
                     kf[w] += [[round(t, 2), cur], [round(t + 0.6, 2), round(tgt, 3)]]
                     sc["characters"][w]["actions"] += [[round(t, 2), "walk"], [round(t + 0.6, 2), "idle"]]
+            if act in ("surprised", "laugh", "shake") and w in sc["characters"] and punch is None:
+                punch = (round(t, 2), w, act)  # the funniest moment of the scene gets a comic zoom + sound
             if act and w in sc["characters"]:
                 if act == "hop" and w not in BABBLERS:
                     act = "wave"
@@ -237,6 +240,13 @@ class Stage:
         self.last_x = {w: (kf[w][-1][1] if w in kf else _x(ch["x"])) for w, ch in sc["characters"].items()}
         if cam is not None:
             sc["camera"] = cam
+        elif punch is not None:
+            pt, pw, pa = punch
+            fx_ = kf[pw][-1][1] if pw in kf else _x(sc["characters"][pw]["x"])
+            fx_ = round(0.5 + (fx_ - 0.5) * (0.5 if self.narrow else 1.0), 3)
+            sc["camera"] = {"zoom": [[0, 1.0], [pt, 1.0], [pt + 0.18, 1.32], [pt + 1.4, 1.3], [pt + 1.8, 1.0]], "focus": [0.5, 0.58],
+                            "focus_x": [[0, 0.5], [pt, 0.5], [pt + 0.18, fx_], [pt + 1.4, fx_], [pt + 1.8, 0.5]]}
+            sc["sfx"].append([pt, {"surprised": "boing", "laugh": "ding", "shake": "slide"}[pa], 0.8])
         else:
             z = self.r.choice(([1.0, 1.07], [1.08, 1.0], [1.02, 1.1]))
             sc["camera"] = {"zoom": z, "focus": [0.5, 0.62]}
@@ -1343,13 +1353,15 @@ def thumb(story, out_jpg):
     import engine
     S = story["saga"]
     V = thing_info(S["thing"])
-    p = {"type": V["kind"], "color": (V.get("colors") or [None])[0], "x": 0.5, "size": 0.24, "pop_in": False}
+    p = {"type": V["kind"], "color": (V.get("colors") or [None])[0], "x": 0.5, "size": 0.17, "pop_in": False, "motion": "none"}
     if V["kind"] in FLOAT:
         p["y"], p["size"] = 0.45, 0.18
-    face = {"chor": "surprised", "bhoot": "surprised", "sach": "sad"}.get(S["genre"], "laugh")
-    sc = {"duration": 3, "background": PLACES.get(S["genre"], ["room"])[0], "camera": {"zoom": [1.1, 1.1], "focus": [0.5, 0.75]},
-          "characters": {"dudi": {"x": 0.2, "size": 1.0, "actions": [[0, "wave"]], "mood": [[0, face]]},
-                         "damdam": {"x": 0.8, "size": 1.0, "facing": -1, "actions": [[0, "clap"]], "mood": [[0, "happy"]]}},
+    face = {"chor": "surprised", "bhoot": "surprised", "sach": "sad", "madad": "surprised"}.get(S["genre"], "laugh")
+    # close-up: big faces with big feelings, a bright burst behind them (what makes kids click)
+    sc = {"duration": 3, "background": PLACES.get(S["genre"], ["room"])[0], "camera": {"zoom": [1.3, 1.3], "focus": [0.5, 0.66]},
+          "burst": True,
+          "characters": {"dudi": {"x": 0.25, "size": 1.12, "actions": [[0, "surprised"]], "mood": [[0, face]], "look": [0.8, 0]},
+                         "damdam": {"x": 0.75, "size": 1.12, "facing": -1, "actions": [[0, "jump" if face != "sad" else "idle"]], "mood": [[0, "laugh" if face != "sad" else "sad"]]}},
           "props": [p], "effects": [], "transition": "none"}
     if S["genre"] in ("surprise", "sach", "chashma", "zamana"):
         who = "dadi" if S["genre"] != "sach" else "ammi"
@@ -1358,7 +1370,8 @@ def thumb(story, out_jpg):
     png = out_jpg[:-4] + ".png"
     st = {"title": "", "music": "happy", "seed": story.get("seed", 1), "scenes": [sc], "cast": story.get("cast"), "intro": False, "outro": False}
     engine.still(st, 1.2, png, "long", size=(1280, 720), title=S["title"]["thumb"])
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", png, "-q:v", "3", out_jpg], check=True)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", png, "-vf", "eq=saturation=1.3:contrast=1.08:brightness=0.02,unsharp=5:5:0.6",
+                    "-q:v", "3", out_jpg], check=True)
     return out_jpg
 
 

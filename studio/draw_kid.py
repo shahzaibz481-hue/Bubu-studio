@@ -11,6 +11,14 @@ def _limb(ctx, x0, y0, x1, y1, w, color, outline):
     ctx.set_line_cap(cairo.LINE_CAP_ROUND)
     ctx.set_source_rgba(*outline); ctx.set_line_width(w * 1.35); ctx.move_to(x0, y0); ctx.line_to(x1, y1); ctx.stroke()
     ctx.set_source_rgba(*color); ctx.set_line_width(w); ctx.move_to(x0, y0); ctx.line_to(x1, y1); ctx.stroke()
+    # round 3D look: a soft light stripe on the upper-left side of the limb, a shadow on the other side
+    L = math.hypot(x1 - x0, y1 - y0) or 1.0
+    nx, ny = -(y1 - y0) / L, (x1 - x0) / L
+    if nx + ny > 0:
+        nx, ny = -nx, -ny
+    for k, a, ww in ((0.22, (1, 1, 1, 0.28), 0.3), (-0.3, (0, 0, 0.05, 0.18), 0.28)):
+        ctx.set_source_rgba(*a); ctx.set_line_width(w * ww)
+        ctx.move_to(x0 + nx * w * k, y0 + ny * w * k); ctx.line_to(x1 + nx * w * k, y1 + ny * w * k); ctx.stroke()
 
 
 def _hair_back(ctx, look, hx, hy, hr, s, wob, hc, out, lw):
@@ -168,7 +176,7 @@ def draw_kid(ctx, x, ground, s, st, look):
     ey = hy + hr * 0.1
     sf = hr / (s * 0.31)  # face features scaled to the smaller head
     for side in (-1, 1):
-        _eye(ctx, side * hr * 0.33, ey, s * 0.052 * sf * 1.25, s * 0.062 * sf * 1.25, s * 0.8, st)
+        _eye(ctx, side * hr * 0.34, ey, s * 0.052 * sf * 1.6, s * 0.062 * sf * 1.6, s * 0.8, st)
         ellipse(ctx, side * hr * 0.55, ey + hr * 0.36, s * 0.03, s * 0.018); ctx.set_source_rgba(*CHEEK[:3], CHEEK[3] * 0.6 if len(CHEEK) > 3 else 0.35); ctx.fill()
         if st.get("mood") not in ("sleep", "laugh"):
             ctx.set_source_rgba(*hc); ctx.set_line_width(s * 0.013); ctx.set_line_cap(cairo.LINE_CAP_ROUND)
@@ -299,7 +307,7 @@ def draw_grownup(ctx, x, ground, s, st, look):
     # face
     ey = hy + hr * 0.08
     for side in (-1, 1):
-        _eye(ctx, side * hr * 0.34, ey, s * 0.04, s * 0.046, s * 0.85, st)
+        _eye(ctx, side * hr * 0.34, ey, s * 0.048, s * 0.056, s * 0.85, st)
         ellipse(ctx, side * hr * 0.6, ey + hr * 0.4, s * 0.04, s * 0.025); ctx.set_source_rgba(*CHEEK); ctx.fill()
         if st.get("mood") not in ("sleep", "laugh"):
             ctx.set_source_rgba(*hc); ctx.set_line_width(s * 0.016); ctx.set_line_cap(cairo.LINE_CAP_ROUND)

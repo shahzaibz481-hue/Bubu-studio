@@ -340,9 +340,11 @@ class Renderer:
         cam = sc.get("camera", {})
         z = keyframes(cam.get("zoom"), t, d, 1.0)
         fx, fy = cam.get("focus", [0.5, 0.65])
+        if cam.get("focus_x"):  # the camera can pan to a character for a moment (comic punch-in)
+            fx = keyframes(cam["focus_x"], t, d, fx)
         if self.vertical:
-            z *= 1.12
-            fy = max(fy, 0.72)
+            z *= 1.25  # Shorts: closer, so the people fill the tall frame
+            fy = max(fy, 0.66)
         ctx.save()
         if abs(z - 1) > 1e-3:
             cx, cy = self._x(fx), fy * H
@@ -350,6 +352,16 @@ class Renderer:
         if cam.get("shake"):
             ctx.translate(math.sin(T * 50) * u * 0.006, math.cos(T * 43) * u * 0.006)
         bg.draw(ctx, T)
+        if sc.get("burst"):  # thumbnails: bright sun-ray burst behind the heroes, to grab the eye
+            bx, by = W * 0.5, H * 0.55
+            ctx.save(); ctx.translate(bx, by)
+            for i in range(24):
+                ctx.move_to(0, 0); ctx.arc(0, 0, math.hypot(W, H), i * math.tau / 24, (i + 0.5) * math.tau / 24); ctx.close_path()
+                ctx.set_source_rgba(1, 1, 0.85, 0.28); ctx.fill()
+            ctx.restore()
+            g = cairo.RadialGradient(bx, by, 0, bx, by, H * 0.6)
+            g.add_color_stop_rgba(0, 1, 1, 0.9, 0.75); g.add_color_stop_rgba(1, 1, 1, 0.9, 0)
+            ctx.rectangle(0, 0, W, H); ctx.set_source(g); ctx.fill()
         props = sc.get("props", [])
         # characters (sorted by y so nearer ones are drawn last)
         chars = sc.get("characters", {})

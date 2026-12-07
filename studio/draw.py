@@ -28,12 +28,35 @@ def ellipse(ctx, x, y, rx, ry):
     ctx.save(); ctx.translate(x, y); ctx.scale(max(rx, 0.01), max(ry, 0.01)); ctx.arc(0, 0, 1, 0, TAU); ctx.restore()
 
 
+SHADE3D = True  # Dec 2026: soft 3D-style volume on every filled shape (light from the top left)
+
+
+def shade_path(ctx, strength=1.0):
+    """Paints the current path (kept) with a soft light-and-shadow gradient so a flat shape looks round."""
+    x0, y0, x1, y1 = ctx.fill_extents()
+    w, h = x1 - x0, y1 - y0
+    if w <= 0 or h <= 0:
+        return
+    g = cairo.RadialGradient(x0 + w * 0.36, y0 + h * 0.28, 0, x0 + w * 0.45, y0 + h * 0.4, max(w, h) * 0.85)
+    g.add_color_stop_rgba(0.0, 1, 1, 1, 0.34 * strength)
+    g.add_color_stop_rgba(0.32, 1, 1, 1, 0.0)
+    g.add_color_stop_rgba(0.68, 0, 0, 0, 0.0)
+    g.add_color_stop_rgba(1.0, 0.05, 0.0, 0.1, 0.3 * strength)
+    ctx.set_source(g); ctx.fill_preserve()
+
+
 def fill_stroke(ctx, fill, stroke=None, lw=0):
     ctx.set_source_rgba(*fill)
+    ctx.fill_preserve()
+    if SHADE3D and (len(fill) < 4 or fill[3] > 0.85):
+        shade_path(ctx)
     if stroke and lw > 0:
-        ctx.fill_preserve(); ctx.set_source_rgba(*stroke); ctx.set_line_width(lw); ctx.stroke()
+        # a softer outline: thinner and part-transparent, as in 3D cartoons
+        sc = stroke if len(stroke) > 3 else tuple(stroke) + (1.0,)
+        ctx.set_source_rgba(sc[0], sc[1], sc[2], sc[3] * (0.75 if SHADE3D else 1.0))
+        ctx.set_line_width(lw * (0.75 if SHADE3D else 1.0)); ctx.stroke()
     else:
-        ctx.fill()
+        ctx.new_path()
 
 
 def rounded_rect(ctx, x, y, w, h, r):
@@ -94,7 +117,11 @@ def _eye(ctx, x, y, rx, ry, s, st):
     pr = rx * (0.5 if mood == "surprised" else 0.62)
     px, py = x + lx * rx * 0.3, y + ly * ry * 0.25 + ry * 0.08
     ctx.save(); ellipse(ctx, x, y, rx * big, ry2); ctx.clip()
-    ellipse(ctx, px, py, pr, pr * 1.08); ctx.set_source_rgba(*EYE_DARK); ctx.fill()
+    # glossy 3D eye: brown iris with depth, dark pupil, two catch-lights
+    g = cairo.RadialGradient(px, py - pr * 0.2, pr * 0.1, px, py, pr * 1.05)
+    g.add_color_stop_rgba(0, *hexc("#B07A45")); g.add_color_stop_rgba(0.7, *hexc("#6B3E1E")); g.add_color_stop_rgba(1, *hexc("#2B160A"))
+    ellipse(ctx, px, py, pr, pr * 1.08); ctx.set_source(g); ctx.fill()
+    ellipse(ctx, px, py + pr * 0.05, pr * 0.52, pr * 0.56); ctx.set_source_rgba(*EYE_DARK); ctx.fill()
     ellipse(ctx, px - pr * 0.35, py - pr * 0.4, pr * 0.32, pr * 0.32); ctx.set_source_rgba(1, 1, 1, 1); ctx.fill()
     ellipse(ctx, px + pr * 0.3, py + pr * 0.35, pr * 0.15, pr * 0.15); ctx.set_source_rgba(1, 1, 1, 0.9); ctx.fill()
     ctx.restore()
