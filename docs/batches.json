@@ -7,6 +7,60 @@
  },
  "batches": [
   {
+   "id": "20261207",
+   "date": "2026-12-07",
+   "topic_keys": {
+    "main": "sg_madad_lion",
+    "short1": "sg_ekdo",
+    "short2": "sg_shelf_cake"
+   },
+   "status": "waiting",
+   "thumb": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261207/thumb.jpg",
+   "sheet": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261207/review.png",
+   "topics": {
+    "main": "Baby Sher Ki Mama Kahan?",
+    "short1": "Ammi Ki Ginti: Ek... Do...",
+    "short2": "Bunty Aur Upar Wala Cake"
+   },
+   "items": [
+    {
+     "key": "main",
+     "title": "Baby Sher Ki Mama Kahan? | Lion Cartoon | ننھے شیر کی ماما | नन्हे शेर की मम्मा | Bunty Pari Cartoon",
+     "url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261207/main.mp4",
+     "time": "19:00",
+     "kind": "main",
+     "description": "😂 नन्हे शेर की मम्मा | ننھے شیر کی ماما\nबंटी, परी, दादी, अम्मी, अब्बू और मानो बिल्ली की मज़ेदार कहानी, आसान हिंदी में।\nبنٹی، پری، دادی، امی، ابو اور مانو بلی کی مزے دار کہانی، آسان اردو میں۔\n\n✨ सीख: हर बच्चे को अपनी मम्मा चाहिए... जानवरों की भी मदद करो!\n✨ سبق: ہر بچے کو اپنی ماما چاہیے... جانوروں کی بھی مدد کرو!\n\nBaby Sher Ki Mama Kahan?: a family cartoon story in Hindi & Urdu with Bunty, Pari, Dadi, Ammi, Abbu and Mano the cat. Funny for kids, funnier for parents. Watch it together!\n\n💬 कहानी कैसी लगी? कमेंट में बताओ! | کہانی کیسی لگی؟ کمنٹ میں بتاؤ!\n🔔 Bubu Toons को सब्सक्राइब करें | سبسکرائب کریں — नई कहानी रोज़ | نئی کہانی روز!\n\n#hindicartoon #urducartoon #kidscartoon #moralstories #familycartoon #bubutoons",
+     "tags": "sher cartoon, lion cartoon, animal cartoon, baby animal cartoon, lost baby story, hindi cartoon, urdu cartoon, hindi kahaniya, urdu kahani, bachon ki kahani, moral stories for kids, family cartoon, bunty pari cartoon, cartoon story, funny cartoon, kids cartoon hindi, dadi ki kahani, Bubu Toons"
+    },
+    {
+     "key": "short1",
+     "title": "Ammi Ki Ginti: Ek... Do... | امی کی گنتی | अम्मी की गिनती #shorts #cartoon",
+     "url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261207/short1.mp4",
+     "time": "16:00",
+     "kind": "short",
+     "description": "😂 अम्मी की गिनती | امی کی گنتی\nबंटी, परी, दादी, अम्मी, अब्बू और मानो बिल्ली की मज़ेदार कहानी, आसान हिंदी में।\nبنٹی، پری، دادی، امی، ابو اور مانو بلی کی مزے دار کہانی، آسان اردو میں۔\n\n✨ सीख: अम्मी का कहना फ़ौरन मानो!\n✨ سبق: امی کا کہنا فوراً مانو!\n\n#shorts #hindicartoon #urducartoon #kidscartoon #moralstories #familycartoon #bubutoons",
+     "tags": "shorts, ammi cartoon, funny mom cartoon, hindi cartoon, urdu cartoon, hindi kahaniya, urdu kahani, bachon ki kahani, moral stories for kids, family cartoon, bunty pari cartoon, cartoon story, funny cartoon, kids cartoon hindi, dadi ki kahani, Bubu Toons"
+    },
+    {
+     "key": "short2",
+     "title": "Bunty Aur Upar Wala Cake | بنٹی اور اوپر والا کیک | बंटी और ऊपर वाला केक #shorts #cartoon",
+     "url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261207/short2.mp4",
+     "time": "21:00",
+     "kind": "short",
+     "description": "😂 बंटी और ऊपर वाला केक | بنٹی اور اوپر والا کیک\nबंटी, परी, दादी, अम्मी, अब्बू और मानो बिल्ली की मज़ेदार कहानी, आसान हिंदी में।\nبنٹی، پری، دادی، امی، ابو اور مانو بلی کی مزے دار کہانی، آسان اردو میں۔\n\n✨ सीख: कभी कभी सबसे आसान रास्ता... प्यार से माँगना है!\n✨ سبق: کبھی کبھی سب سے آسان راستہ... پیار سے مانگنا ہے!\n\n#shorts #hindicartoon #urducartoon #kidscartoon #moralstories #familycartoon #bubutoons",
+     "tags": "shorts, cake cartoon, funny kids cartoon, hindi cartoon, urdu cartoon, hindi kahaniya, urdu kahani, bachon ki kahani, moral stories for kids, family cartoon, bunty pari cartoon, cartoon story, funny cartoon, kids cartoon hindi, dadi ki kahani, Bubu Toons"
+    }
+   ],
+   "formats": {
+    "main": "story",
+    "short1": "story",
+    "short2": "story"
+   },
+   "why": {
+    "main": "Lion is trending"
+   }
+  },
+  {
    "id": "20261206",
    "date": "2026-12-06",
    "topic_keys": {
@@ -459,9 +513,7 @@
    "weekly": "12:00"
   },
   "next_topic": "",
-  "fixed_cast": [
-   "arham",
-   "anaya"
-  ]
+  "fixed_cast": [],
+  "story_engine": "saga"
  }
 }

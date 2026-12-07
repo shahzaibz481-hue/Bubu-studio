@@ -84,9 +84,9 @@
    "group": "animal",
    "seed": 739955,
    "source": "trend",
-   "heat": 1.0,
+   "heat": 0.732,
    "created": "2026-12-05",
-   "seen": "2026-12-06"
+   "seen": "2026-12-07"
   },
   "t_bird": {
    "bg": "meadow",
@@ -170,9 +170,9 @@
    "group": "animal",
    "seed": 739955,
    "source": "trend",
-   "heat": 0.729,
+   "heat": 0.719,
    "created": "2026-12-05",
-   "seen": "2026-12-06"
+   "seen": "2026-12-07"
   },
   "t_elephant": {
    "bg": "rain",
@@ -258,9 +258,9 @@
    "group": "animal",
    "seed": 739956,
    "source": "trend",
-   "heat": 0.745,
+   "heat": 1.0,
    "created": "2026-12-06",
-   "seen": "2026-12-06"
+   "seen": "2026-12-07"
   },
   "t_fish": {
    "bg": "park",
@@ -346,9 +346,89 @@
    "group": "animal",
    "seed": 739956,
    "source": "trend",
-   "heat": 0.417,
+   "heat": 0.363,
    "created": "2026-12-06",
-   "seen": "2026-12-06"
+   "seen": "2026-12-07"
+  },
+  "t_bus": {
+   "bg": "snow",
+   "music": "adventure",
+   "hero": [
+    "bus",
+    null
+   ],
+   "items": [
+    [
+     "car",
+     "yellow"
+    ],
+    [
+     "train",
+     null
+    ],
+    [
+     "plane",
+     "white"
+    ]
+   ],
+   "problem": "stuck",
+   "ending": "rainbow",
+   "keywords": [
+    "bus",
+    "bus cartoon",
+    "bus for kids",
+    "bus ki kahani"
+   ],
+   "en": "Little Bus Ride",
+   "tr": {
+    "hi": "बस वाला दिन",
+    "ur": "بس والا دن",
+    "ar": "Little Bus Ride",
+    "es": "Little Bus Ride",
+    "pt": "Little Bus Ride",
+    "id": "Little Bus Ride"
+   },
+   "hero_line": [
+    "प्यारी बस",
+    "پیاری بس"
+   ],
+   "moral": [
+    "अपनी बारी का इंतज़ार करो!",
+    "اپنی باری کا انتظار کرو!"
+   ],
+   "corner": "vehicles",
+   "search": "Little Bus Ride | Bus Cartoon for Kids",
+   "thumb": "BUS!",
+   "song": [
+    [
+     "बस आई, बस आई, देखो कितनी प्यारी,",
+     "بس آئی، بس آئی، دیکھو کتنی پیاری،",
+     "Bus aayi, Bus aayi, dekho kitni pyaari,"
+    ],
+    [
+     "{a} {b} बोले, सबसे न्यारी न्यारी!",
+     "{ua} {ub} بولے، سب سے نیاری نیاری!",
+     "{a} {b} bole, sabse nyaari nyaari!"
+    ],
+    [
+     "पीं पीं पों पों, आगे बढ़ते जाओ,",
+     "پیں پیں پوں پوں، آگے بڑھتے جاؤ،",
+     "Peen peen pon pon, aage badhte jaao,"
+    ],
+    [
+     "सड़क पे बड़ों का, हाथ पकड़ के आओ!",
+     "سڑک پہ بڑوں کا، ہاتھ پکڑ کے آؤ!",
+     "Sadak pe badon ka, haath pakad ke aao!"
+    ]
+   ],
+   "script_words": [],
+   "word": "bus",
+   "group": "vehicle",
+   "seed": 739957,
+   "source": "trend",
+   "heat": 0.265,
+   "created": "2026-12-07",
+   "seen": "2026-12-07"
   }
  },
  "log": [
@@ -385,7 +465,23 @@
     "truck": 0.257,
     "butterfly": 0.255
    }
+  },
+  {
+   "date": "2026-12-07",
+   "new": [
+    "t_bus"
+   ],
+   "hot": {
+    "elephant": 1.0,
+    "cat": 0.732,
+    "bird": 0.719,
+    "cow": 0.667,
+    "fish": 0.363,
+    "bus": 0.265,
+    "butterfly": 0.253,
+    "car": 0.252
+   }
   }
  ],
- "updated": "2026-12-06"
+ "updated": "2026-12-07"
 }

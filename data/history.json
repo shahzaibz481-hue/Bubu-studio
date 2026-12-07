@@ -110,5 +110,31 @@
    "main": "new story: Kitty and Friends is trending"
   },
   "status": "approved"
+ },
+ {
+  "date": "2026-12-07",
+  "batch": "20261207",
+  "main": "sg_madad_lion",
+  "shorts": [
+   "sg_ekdo",
+   "sg_shelf_cake"
+  ],
+  "formats": {
+   "main": "story",
+   "short1": "story",
+   "short2": "story"
+  },
+  "viral": {
+   "main": "Lion is trending"
+  },
+  "status": "waiting",
+  "saga": {
+   "genre": "madad",
+   "thing": "lion",
+   "shorts": [
+    "ekdo",
+    "shelf"
+   ]
+  }
  }
 ]

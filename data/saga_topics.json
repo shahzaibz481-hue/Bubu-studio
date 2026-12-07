@@ -1,0 +1,88 @@
+{
+ "sg_madad_lion": {
+  "bg": "park",
+  "music": "happy",
+  "hero": [
+   "lion",
+   null
+  ],
+  "items": [],
+  "problem": "lost",
+  "ending": "hearts",
+  "keywords": [
+   "sher cartoon",
+   "animal cartoon",
+   "baby animal cartoon"
+  ],
+  "en": "Baby Sher Ki Mama Kahan?",
+  "tr": {
+   "hi": "नन्हे शेर की मम्मा",
+   "ur": "ننھے شیر کی ماما"
+  },
+  "moral": [
+   "हर बच्चे को अपनी मम्मा चाहिए... जानवरों की भी मदद करो!",
+   "ہر بچے کو اپنی ماما چاہیے... جانوروں کی بھی مدد کرو!"
+  ],
+  "search": "Baby Sher Ki Mama Kahan?",
+  "thumb": "MAMA KAHAN?",
+  "genre": "madad",
+  "thing": "lion"
+ },
+ "sg_ekdo": {
+  "bg": "room",
+  "music": "playful",
+  "hero": [
+   "ball",
+   "red"
+  ],
+  "items": [],
+  "problem": "lost",
+  "ending": "hearts",
+  "keywords": [
+   "gend cartoon",
+   "ammi cartoon",
+   "funny mom cartoon"
+  ],
+  "en": "Ammi Ki Ginti: Ek... Do...",
+  "tr": {
+   "hi": "अम्मी की गिनती",
+   "ur": "امی کی گنتی"
+  },
+  "moral": [
+   "अम्मी का कहना फ़ौरन मानो!",
+   "امی کا کہنا فوراً مانو!"
+  ],
+  "search": "Ammi Ki Ginti: Ek... Do...",
+  "thumb": "EK... DO...",
+  "genre": "ekdo",
+  "thing": "ball"
+ },
+ "sg_shelf_cake": {
+  "bg": "room",
+  "music": "playful",
+  "hero": [
+   "cake",
+   null
+  ],
+  "items": [],
+  "problem": "lost",
+  "ending": "hearts",
+  "keywords": [
+   "cake cartoon",
+   "funny kids cartoon"
+  ],
+  "en": "Bunty Aur Upar Wala Cake",
+  "tr": {
+   "hi": "बंटी और ऊपर वाला केक",
+   "ur": "بنٹی اور اوپر والا کیک"
+  },
+  "moral": [
+   "कभी कभी सबसे आसान रास्ता... प्यार से माँगना है!",
+   "کبھی کبھی سب سے آسان راستہ... پیار سے مانگنا ہے!"
+  ],
+  "search": "Bunty Aur Upar Wala Cake",
+  "thumb": "CAKE!",
+  "genre": "shelf",
+  "thing": "cake"
+ }
+}

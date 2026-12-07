@@ -107,6 +107,20 @@
    "about": "Dadi champion"
   }
  ],
- "recent": [],
- "updated": "2026-12-06T17:30+00:00"
+ "recent": [
+  {
+   "date": "2026-12-07",
+   "status": "waiting",
+   "titles": [
+    "Baby Sher Ki Mama Kahan?",
+    "Ammi Ki Ginti: Ek... Do...",
+    "Bunty Aur Upar Wala Cake"
+   ]
+  }
+ ],
+ "updated": "2026-12-07T05:52+00:00",
+ "today": {
+  "title": "Baby Sher Ki Mama Kahan?",
+  "why": "Lion is trending"
+ }
 }
