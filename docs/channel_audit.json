@@ -6,9 +6,9 @@
  "created": "2016-05-20T01:03:49Z",
  "stats": {
   "viewCount": "137",
-  "subscriberCount": "27",
+  "subscriberCount": "29",
   "hiddenSubscriberCount": false,
-  "videoCount": "17"
+  "videoCount": "18"
  },
  "status": {
   "privacyStatus": "public",
@@ -21,6 +21,22 @@
  "keywords": "\"kids cartoon\" \"nursery rhymes\" \"toddler learning\" \"baby songs\" \"colors for kids\" \"numbers for kids\" \"abc for kids\" \"funny cartoon\" \"learning videos for kids\" \"bubu toons\"",
  "banner": true,
  "videos": [
+  {
+   "id": "7Eh19E2jNLk",
+   "title": "Bunty Aur Upar Wala Cake | \u0628\u0646\u0679\u06cc \u0627\u0648\u0631 \u0627\u0648\u067e\u0631 \u0648\u0627\u0644\u0627 \u06a9\u06cc\u06a9 | \u092c\u0902\u091f\u0940 \u0914\u0930 \u090a\u092a\u0930 \u0935\u093e\u0932\u093e \u0915\u0947\u0915 #shorts #cartoon",
+   "published": "2026-12-07T16:00:02Z",
+   "duration": "PT34S",
+   "privacy": "public",
+   "upload": "processed",
+   "reject": null,
+   "publishAt": null,
+   "kids": true,
+   "views": 0,
+   "likes": 0,
+   "comments": 0,
+   "tags": 15,
+   "desc_len": 399
+  },
   {
    "id": "CYxWne5EQzo",
    "title": "Baby Sher Ki Mama Kahan? | Lion Cartoon | \u0646\u0646\u06be\u06d2 \u0634\u06cc\u0631 \u06a9\u06cc \u0645\u0627\u0645\u0627 | \u0928\u0928\u094d\u0939\u0947 \u0936\u0947\u0930 \u0915\u0940 \u092e\u092e\u094d\u092e\u093e | Bunty Pari Cartoon",
@@ -47,43 +63,11 @@
    "reject": null,
    "publishAt": null,
    "kids": true,
-   "views": 0,
-   "likes": 0,
+   "views": 3,
+   "likes": 1,
    "comments": 0,
    "tags": 15,
    "desc_len": 335
-  },
-  {
-   "id": "7Eh19E2jNLk",
-   "title": "Bunty Aur Upar Wala Cake | \u0628\u0646\u0679\u06cc \u0627\u0648\u0631 \u0627\u0648\u067e\u0631 \u0648\u0627\u0644\u0627 \u06a9\u06cc\u06a9 | \u092c\u0902\u091f\u0940 \u0914\u0930 \u090a\u092a\u0930 \u0935\u093e\u0932\u093e \u0915\u0947\u0915 #shorts #cartoon",
-   "published": "2026-12-07T08:44:48Z",
-   "duration": "PT34S",
-   "privacy": "private",
-   "upload": "processed",
-   "reject": null,
-   "publishAt": "2026-12-07T16:00:00Z",
-   "kids": true,
-   "views": 0,
-   "likes": 0,
-   "comments": 0,
-   "tags": 15,
-   "desc_len": 399
-  },
-  {
-   "id": "q6cQ8EmluwA",
-   "title": "audit check (deleted automatically)",
-   "published": "2026-12-07T07:51:00Z",
-   "duration": "PT3S",
-   "privacy": "unlisted",
-   "upload": "processed",
-   "reject": null,
-   "publishAt": null,
-   "kids": true,
-   "views": 0,
-   "likes": 0,
-   "comments": 0,
-   "tags": 0,
-   "desc_len": 0
   },
   {
    "id": "e1_6WHdJSG4",
@@ -111,8 +95,8 @@
    "reject": null,
    "publishAt": null,
    "kids": true,
-   "views": 570,
-   "likes": 1,
+   "views": 571,
+   "likes": 2,
    "comments": 0,
    "tags": 15,
    "desc_len": 567
@@ -342,5 +326,5 @@
    "desc_len": 1222
   }
  ],
- "checked": "2026-12-07T14:47:05Z"
+ "checked": "2026-12-07T16:11:37Z"
 }
