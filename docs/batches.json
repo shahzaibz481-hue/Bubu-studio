@@ -14,7 +14,7 @@
     "short1": "sg_ekdo",
     "short2": "sg_shelf_cake"
    },
-   "status": "approved",
+   "status": "published",
    "thumb": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261207/thumb.jpg",
    "sheet": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261207/review.png",
    "topics": {
@@ -63,6 +63,11 @@
     "main": "https://facebook.com/2272825156628137",
     "short1": "https://facebook.com/1704763807988943",
     "short2": "https://facebook.com/30021005974204440"
+   },
+   "links": {
+    "main": "https://www.youtube.com/watch?v=CYxWne5EQzo",
+    "short1": "https://www.youtube.com/watch?v=W_pslgXGyus",
+    "short2": "https://www.youtube.com/watch?v=7Eh19E2jNLk"
    }
   },
   {
