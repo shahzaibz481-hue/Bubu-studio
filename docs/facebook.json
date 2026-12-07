@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T09:32:22Z",
+ "updated": "2026-12-07T10:48:29Z",
  "videos": [
   {
    "id": "30021005974204440",
@@ -701,8 +701,8 @@
  "error": null,
  "name": "Bubu Toons",
  "link": "https://www.facebook.com/1277090715692566",
- "followers": 1021,
- "likes": 1021,
+ "followers": 1022,
+ "likes": 1022,
  "total_views": 0,
  "history": [
   {
@@ -998,6 +998,11 @@
   {
    "t": "2026-12-07T09:00Z",
    "followers": 1021,
+   "views": 0
+  },
+  {
+   "t": "2026-12-07T10:00Z",
+   "followers": 1022,
    "views": 0
   }
  ]
