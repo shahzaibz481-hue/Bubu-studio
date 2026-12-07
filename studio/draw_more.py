@@ -379,6 +379,12 @@ ABC_PROPS = ["ice_cream", "juice", "kite", "moon", "nest", "orange_fruit", "crow
 
 def draw(ctx, kind, x, y, s, t, color=None, extra=None):
     """Fallback for draw.draw_prop: returns True if it drew something."""
+    import animals
+    if animals.ALIASES.get(kind, kind) in animals.SPECIES:  # real-looking, four legs
+        ex = extra or {}
+        animals.draw_animal(ctx, kind, x, y, s * 1.5, t, facing=ex.get("facing", 1), walking=ex.get("walking", False),
+                            baby=bool(ex.get("baby")))
+        return True
     if kind in ANIMALS and kind != "duck":
         animal(ctx, kind, x, y, s, t); return True
     if kind in VEHICLES and kind != "car":

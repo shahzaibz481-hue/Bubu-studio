@@ -370,7 +370,11 @@ def load_voice(path):
             x = x.mean(axis=1)
         if sr != SR:
             x = resample_poly(x, SR, sr)
-        _WAV_CACHE[path] = x / (np.abs(x).max() + 1e-9) * 0.95
+        # even loudness (RMS of the voiced part), not peak: one loud 'ha!' no longer makes a whole line quiet
+        v = np.abs(x); rms = np.sqrt(np.mean(x[v > v.max() * 0.05] ** 2)) + 1e-9
+        x = x / rms * 0.16
+        pk = np.abs(x).max()
+        _WAV_CACHE[path] = x / pk * 0.95 if pk > 0.95 else x
     return _WAV_CACHE[path]
 
 

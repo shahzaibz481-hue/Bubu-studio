@@ -41,7 +41,7 @@ def face(ctx, x, y, s, t, seed=0.0, mood="happy"):
 
 def on_prop(ctx, kind, x, y, s, t, extra):
     a = ANCHOR.get(kind)
-    if not a or (extra or {}).get("face") is False:
+    if not a or not (extra or {}).get("face"):  # Dec 2026: objects look like real objects (no faces) unless asked
         return
     if kind == "balloon":
         x += math.sin(t * 2 + x * 0.01) * s * 0.05  # follow the balloon's sway
@@ -62,7 +62,7 @@ def draw_tree(ctx, x, y, s, t, color=None, extra=None):
     for dx, dy in ((-0.18, -0.75), (0.17, -0.82), (0.05, -0.47)):
         ctx.arc(dx * s, dy * s, s * 0.025, 0, TAU); ctx.set_source_rgba(1, 0.35, 0.35, 1); ctx.fill()  # little fruits
     ctx.restore()
-    if (extra or {}).get("face") is not False:
+    if (extra or {}).get("face"):
         face(ctx, x + sway * s * 0.4, y - s * 0.6, s * 0.27, t, seed=(x * 0.01) % 3)
 
 
@@ -81,7 +81,7 @@ def draw_cup(ctx, x, y, s, t, color=None, extra=None):
         bx = x + (k - 1) * s * 0.14
         ctx.move_to(bx, y - s * 0.8 - ph * s * 0.4)
         ctx.curve_to(bx + s * 0.06, y - s * 0.9 - ph * s * 0.4, bx - s * 0.06, y - s * 1.0 - ph * s * 0.4, bx, y - s * 1.1 - ph * s * 0.4); ctx.stroke()
-    if (extra or {}).get("face") is not False:
+    if (extra or {}).get("face"):
         face(ctx, x, y - s * 0.38, s * 0.32, t, seed=1.3)
 
 

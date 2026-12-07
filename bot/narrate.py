@@ -205,6 +205,36 @@ def learning_lines(sc, cat):
 
 
 # ------------------------------------------------------------------ voice
+_RUBBER = None
+
+
+def _has_rubberband():
+    global _RUBBER
+    if _RUBBER is None:
+        r = subprocess.run(["ffmpeg", "-hide_banner", "-filters"], capture_output=True, text=True)
+        _RUBBER = " rubberband " in r.stdout
+    return _RUBBER
+
+
+def voice_filter(kid):
+    """ffmpeg chain for one TTS line.
+    - trims the silence Edge adds, but keeps 60 ms before the first sound so the first syllable is never cut,
+      then fades in over 12 ms (no click) and adds 80 ms of lead-in silence;
+    - kid != 1: a gentle pitch + formant shift (rubberband, good quality) instead of the old sample-rate trick,
+      which at 1.2-1.3x made a squeaky 'chipmunk' voice that cracked on the first words;
+    - evens out loudness so every character is as loud as the others."""
+    af = ("silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.06,"
+          "areverse,silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.12,areverse")
+    if abs(kid - 1.0) > 1e-3:
+        if _has_rubberband():
+            af += f",aresample=44100,rubberband=pitch={kid:.3f}:formant=shifted:pitchq=quality:transients=smooth"
+        else:
+            af += f",aresample=24000,asetrate=24000*{kid},aresample=44100,atempo={1 / kid:.4f}"
+    af += (",aresample=44100,highpass=f=75,afade=t=in:d=0.012,adelay=80,"
+           "loudnorm=I=-17:TP=-2:LRA=9,aresample=44100")
+    return af
+
+
 class Voice:
     def __init__(self, cfg, cache_dir):
         self.voice = cfg.get("voice", "hi-IN-SwaraNeural")
@@ -231,7 +261,7 @@ class Voice:
         text = line[self.script]
         p = prof or {}
         vo, ra, pi, kid = p.get("voice", self.voice), p.get("rate", self.rate), p.get("pitch", self.pitch), float(p.get("kid", self.kid))
-        key = hashlib.md5(f"{vo}|{ra}|{pi}|{kid}|{text}".encode()).hexdigest()[:16]
+        key = hashlib.md5(f"v2|{vo}|{ra}|{pi}|{kid}|{text}".encode()).hexdigest()[:16]
         wav = os.path.join(self.dir, key + ".wav")
         if not os.path.exists(wav):
             mp3 = wav[:-4] + ".mp3"
@@ -244,9 +274,7 @@ class Voice:
                 if ok:
                     break
             if ok:
-                af = "silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse"
-                if abs(kid - 1.0) > 1e-3:  # >1: a child's voice, <1: an older, deeper voice
-                    af += f",aresample=24000,asetrate=24000*{kid},aresample=44100,atempo={1 / kid:.4f}" + (",equalizer=f=3000:t=q:w=1:g=3" if kid > 1 else "")
+                af = voice_filter(kid)
                 subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", mp3, "-af", af, "-ac", "1", "-ar", "44100", wav], check=True)
             else:
                 self.fallbacks += 1

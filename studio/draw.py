@@ -532,6 +532,8 @@ class Background:
                     sag = math.sin(i / n * math.pi) * u * 0.06
                     ctx.move_to(x0, u * 0.05 + sag); ctx.line_to(x0 + W / n, u * 0.05 + sag); ctx.line_to(x0 + W / n / 2, u * 0.12 + sag); ctx.close_path()
                     ctx.set_source_rgba(*col(cols[i % len(cols)])); ctx.fill()
+        elif k in places.PLACES:  # kitchen, living, street, garden, jungle, school (studio/places.py)
+            places.draw_place(ctx, k, W, H, g, u, self.rng)
         else:  # fallback plain
             _grad(ctx, W, H, "#BDE6FF", "#FFFFFF")
             ctx.rectangle(0, g - u * 0.03, W, H); ctx.set_source_rgba(*hexc("#7ED67A")); ctx.fill()
@@ -544,12 +546,12 @@ class Background:
         W, H, u, g = self.W, self.H, self.u, self.ground
         ctx.set_source_surface(self.surf, 0, 0); ctx.paint()
         k = self.kind
-        if k in ("meadow", "park", "beach", "snow", "party_outdoor", "rain"):
+        if k in ("meadow", "park", "beach", "snow", "party_outdoor", "rain") + places.OUTDOOR:
             for (cx, cy, cs, sp) in self.clouds:
                 x = (cx + t * sp * W) % (W + cs * 2) - cs
                 draw_prop(ctx, "cloud", x, cy, cs, t, "#D9DEE6" if k == "rain" else "white")
-        if k in ("meadow", "park", "beach", "snow", "party_outdoor"):
-            draw_sun(ctx, W * (0.85 if W > H else 0.8), H * 0.1, u * 0.07, t, face=True)
+        if k in ("meadow", "park", "beach", "snow", "party_outdoor") + places.OUTDOOR:
+            draw_sun(ctx, W * (0.85 if W > H else 0.8), H * 0.1, u * 0.07, t, face=False)
         if k in ("meadow", "park"):  # two friendly trees that sway, blink and smile
             import faces
             th = u * (0.36 if W > H else 0.26)
@@ -580,3 +582,6 @@ class Background:
             for (fx, fy, sz, ph) in self.flakes:
                 y = (fy + t * H * 0.08 * sz) % H; x = fx + math.sin(t + ph) * u * 0.02
                 ctx.arc(x, y, u * 0.006 * sz, 0, TAU); ctx.set_source_rgba(1, 1, 1, 0.9); ctx.fill()
+
+
+import places  # noqa: E402  (more places; imported last because it uses the helpers above)

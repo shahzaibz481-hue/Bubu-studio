@@ -10,6 +10,7 @@ import cairo
 import numpy as np
 from scipy.io import wavfile
 
+import animals
 import audio
 import draw
 import draw_cast
@@ -306,7 +307,7 @@ class Renderer:
         song = self.story.get("song")  # sung videos: music stays up under the voice and starts on the first beat
         off = (self.scenes[0]["duration"] if self.scenes and self.scenes[0].get("_brand") == "intro" else 0.0) if song else 0.0
         stereo, self.envs = audio.build_soundtrack(self.total + 0.05, mood, self.story.get("music_seed", self.seed), self.voice, self.sfx,
-                                                   duck_amount=0.25 if song else 0.55, music_gain=0.42 if song else 0.33, music_offset=off)
+                                                   duck_amount=0.25 if song else 0.72, music_gain=0.42 if song else 0.26, music_offset=off)
         wavfile.write(path, audio.SR, (stereo * 32767).astype(np.int16))
 
     def bg(self, kind):
@@ -398,7 +399,10 @@ class Renderer:
                 st["look"] = (0.8 if ox > x else -0.8, 0) if st["facing"] >= 0 else (-0.8 if ox > x else 0.8, 0)
             st["mouth"] = self.mouth_at(name, T)
             look = (self.story.get("cast") or {}).get(name)
-            if look and look.get("grown"):  # the family's grown-ups (Dadi, Ammi, Abbu)
+            st["_T"] = T
+            if look and look.get("animal"):  # real-looking animals (Mano the cat, the neighbour's dog...)
+                animals.draw_character(ctx, x, ground - yoff, s, st, look)
+            elif look and look.get("grown"):  # the family's grown-ups (Dadi, Ammi, Abbu)
                 draw_kid.draw_grownup(ctx, x, ground - yoff, s, st, look)
             elif look and look.get("kid"):  # human toddler friends
                 draw_kid.draw_kid(ctx, x, ground - yoff, s, st, look)
@@ -480,7 +484,10 @@ class Renderer:
                 ctx.translate(x, y); ctx.scale(appear, appear); ctx.translate(-x, -y)
             if m == "spin":
                 ctx.translate(x, y - size * 0.5); ctx.rotate(tl * 4); ctx.translate(-x, -(y - size * 0.5))
-            extra = {"label": pr.get("label", "")}
+            extra = {"label": pr.get("label", ""), "baby": pr.get("baby", False)}
+            x2 = self._x(keyframes(pr.get("x", 0.5), min(d, t + 0.1), d, 0.5))
+            extra["walking"] = abs(x2 - x) > self.u * 0.002
+            extra["facing"] = pr.get("facing") or ((1 if x2 > x else -1) if extra["walking"] else (1 if x < self.W / 2 else -1))
             if pr.get("type") == "rainbow":
                 extra["reveal"] = min(1.0, tl / pr.get("reveal_time", 1.5))
             draw.draw_prop(ctx, pr.get("type", "ball"), x, y, size, T, pr.get("color"), extra)

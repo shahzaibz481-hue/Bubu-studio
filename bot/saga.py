@@ -45,7 +45,7 @@ LOOKS = {
                  head_cover=True, glasses=True, wrinkles=True, stick=True, height=0.9, pattern="border"),
     "abbu": dict(grown=1, skin="#D9A273", hair="short", hair_color="#1E140E", shirt="#4AA3FF", pants="#F4F1EA", moustache=True, pattern="buttons"),
     "ammi": dict(grown=1, skin="#F2C9A0", hair="long", hair_color="#2B1B14", shirt="#3EC98A", pants="#FFF4C2", dupatta="#FF6FAE", pattern="border", height=0.96),
-    "mano": dict(castmod.BY_KEY["mano"]["look"]),
+    "mano": dict(animal="cat", scale=0.62),  # a real-looking orange tabby (studio/animals.py)
 }
 KIDS = ("dudi", "damdam")
 GROWN = ("dadi", "abbu", "ammi")
@@ -61,17 +61,20 @@ GUESTS = {  # the neighbourhood animal friend of the day (role "pet")
     "dino": dict(kind="dino", food=("हरे पत्ते", "ہرے پتے", None), sound="rawr rawr!"),
     "tappu": dict(kind="frog", food=("मीठी टॉफ़ी", "میٹھی ٹافی", None), sound="tarr tarr!"),
 }
+REAL_ANIMALS = {"dog": 0.66, "elephant": 0.9, "bear": 0.75, "panda": 0.72}  # drawn on four legs like the real animal
 for _g in GUESTS:
     GUESTS[_g]["names"] = castmod.BY_KEY[_g]["names"]
-    GUESTS[_g]["look"] = dict(castmod.BY_KEY[_g]["look"])
+    _k = GUESTS[_g]["kind"]
+    GUESTS[_g]["look"] = dict(animal=_k, scale=REAL_ANIMALS[_k]) if _k in REAL_ANIMALS else dict(castmod.BY_KEY[_g]["look"])
 
-VOICES = {  # Edge TTS voices: kid > 1 = a child's voice, < 1 = an older, deeper voice
-    "narrator": dict(voice="hi-IN-SwaraNeural", rate="-4%", pitch="+0Hz", kid=1.0),
-    "dudi": dict(voice="hi-IN-MadhurNeural", rate="+6%", pitch="+12Hz", kid=1.3),
-    "damdam": dict(voice="hi-IN-SwaraNeural", rate="+4%", pitch="+14Hz", kid=1.2),
-    "dadi": dict(voice="hi-IN-SwaraNeural", rate="-12%", pitch="-10Hz", kid=0.93),
-    "abbu": dict(voice="hi-IN-MadhurNeural", rate="-3%", pitch="-2Hz", kid=1.0),
-    "ammi": dict(voice="hi-IN-SwaraNeural", rate="+2%", pitch="-4Hz", kid=1.0),
+VOICES = {  # Edge TTS voices. kid > 1 = younger (gentle pitch + formant lift), < 1 = older. Edge "pitch" stays small:
+    # raising it AND shifting it is what made the old kids' voices squeaky. Rates near 0 = normal human speed.
+    "narrator": dict(voice="hi-IN-SwaraNeural", rate="-6%", pitch="+0Hz", kid=1.0),
+    "dudi": dict(voice="hi-IN-SwaraNeural", rate="-3%", pitch="-6Hz", kid=1.10),   # Bunty, 6: a boy
+    "damdam": dict(voice="hi-IN-SwaraNeural", rate="-1%", pitch="+8Hz", kid=1.12),  # Pari, 8
+    "dadi": dict(voice="hi-IN-SwaraNeural", rate="-12%", pitch="-12Hz", kid=0.95),
+    "abbu": dict(voice="hi-IN-MadhurNeural", rate="-4%", pitch="-2Hz", kid=1.0),
+    "ammi": dict(voice="hi-IN-SwaraNeural", rate="-2%", pitch="-4Hz", kid=1.0),
 }
 
 FORMS = {  # words that change with the thing's gender: hi m, hi f, ur m, ur f
@@ -126,9 +129,18 @@ def _x(v):
 
 # ------------------------------------------------------------------ the stager: lines -> scene dicts
 class Stage:
-    def __init__(self, voice, rnd, slots, bg, guest=None):
+    def __init__(self, voice, rnd, slots, bg, guest=None, route=None):
         self.v, self.r, self.s, self.bg, self.guest = voice, rnd, slots, bg, guest
         self.narrow = False  # Shorts are vertical: keep everybody near the middle
+        self.route = route or [bg]
+        self.n_default = 0  # scenes that used the story's own place (to know when to move on)
+        self.last_bg, self.last_x = None, {}
+
+    def _place(self):
+        every = 2 if self.narrow else 3
+        k = (self.n_default // every) % len(self.route)
+        self.n_default += 1
+        return self.route[k]
 
     def P(self, kind, x, y=None, size=0.14, color=None, start=0.0, end=None, motion=None, **kw):
         p = {"type": kind, "x": x, "size": size, "start": start}
@@ -146,7 +158,7 @@ class Stage:
         return p
 
     def scene(self, lines, who=None, bg=None, props=(), fx=(), sfx=(), cam=None, text=None, pos=None, acts=None,
-              trans="iris", start=0.35, gap=0.22, pad=0.6, boost=False, min_d=2.6):
+              trans="iris", start=0.45, gap=0.38, pad=0.7, boost=False, min_d=2.6):
         """lines: (who, hindi, urdu[, action]) -- who 'N' = narrator; a pet's line is (who, 'meow!')."""
         if who is None:
             who = []
@@ -157,19 +169,42 @@ class Stage:
         who = list(who)[:5]
         if pos is None:
             n = len(who)
-            lo, span = (0.3, 0.4) if self.narrow else (0.22, 0.56)
+            lo, span = (0.2, 0.6) if self.narrow else (0.18, 0.64)
             pos = [0.5] if n == 1 else [lo + k * (span / (n - 1)) for k in range(n)]
-        sc = {"duration": 3.0, "background": bg or self.bg, "say": [], "sfx": [list(e) for e in sfx], "effects": [list(e) for e in fx],
-              "props": [dict(p) for p in props], "transition": trans, "characters": {}}
-        for w, x in zip(who, pos):
+        bg = bg or self._place()
+        new_place = bg != self.last_bg
+        sc = {"duration": 3.0, "background": bg, "say": [], "sfx": [list(e) for e in sfx], "effects": [list(e) for e in fx],
+              "props": [dict(p) for p in props], "transition": trans if (new_place or trans == "none") else "none", "characters": {}}
+        kf = {}  # characters standing still (a plain x): we move them around ourselves
+        for i, (w, x) in enumerate(zip(who, pos)):
             ch = {"x": x, "facing": 1 if _x(x) < 0.5 else -1, "actions": [[0, "idle"]],
                   "depth": 2 if w in KIDS else (1 if w in BABBLERS else 0)}
             if w in BABBLERS:
                 ch["size"] = 0.8
             sc["characters"][w] = ch
+            if isinstance(x, (int, float)):
+                if new_place or w not in self.last_x:  # walk in from the nearer side of the screen
+                    x0 = -0.18 if x < 0.5 else 1.18
+                    t1 = round(1.1 + 0.25 * i + abs(x - x0) * 0.5, 2)
+                    kf[w] = [[0, x0], [t1, x]]
+                    ch["actions"] = [[0, "walk"], [t1, "idle"]]
+                    ch["facing"] = [[0, 1 if x0 < x else -1], [t1, ch["facing"]]]
+                elif abs(self.last_x[w] - x) > 0.04:  # same place: walk from where they stood to the new spot
+                    x0 = self.last_x[w]
+                    t1 = round(0.4 + abs(x - x0) * 2.2, 2)
+                    kf[w] = [[0, x0], [t1, x]]
+                    ch["actions"] = [[0, "walk"], [t1, "idle"]]
+                    ch["facing"] = [[0, 1 if x0 < x else -1], [t1, ch["facing"]]]
+                else:
+                    kf[w] = [[0, x]]
         for w, a in (acts or {}).items():
             if w in sc["characters"]:
-                sc["characters"][w]["actions"] += [list(e) for e in a]
+                a = [[e[0], ("wave" if e[1] == "hop" and w not in BABBLERS else e[1])] + list(e[2:]) for e in a]  # people don't hop in place
+                if w in kf and len(kf[w]) > 1:  # keep the walk-in, start their acting after it
+                    a = [[max(e[0], kf[w][-1][0]), e[1]] for e in a]
+                sc["characters"][w]["actions"] += a
+        if kf and any(len(v) > 1 for v in kf.values()):
+            start = max(start, min(1.2, max(v[-1][0] for v in kf.values()) * 0.6))
         t = start
         for ln in lines:
             w = ln[0]
@@ -181,13 +216,25 @@ class Stage:
                 line = L(self.s.fmt(ln[1], 0), self.s.fmt(ln[2], 1))
                 wav, d = self.v.make(line, VOICES.get("narrator" if w == "N" else w))
                 sc["say"].append([round(t, 2), "narrator" if w == "N" else w, dict(line, wav=wav, dur=round(d, 2))])
+            if not act and w in kf and w not in BABBLERS and self.r.random() < 0.6:
+                cur = kf[w][-1][1]
+                if t > kf[w][-1][0] + 0.2:
+                    tgt = min(0.85, max(0.15, cur + (0.06 if cur < 0.5 else -0.06) * self.r.choice((1, 1, -1))))
+                    kf[w] += [[round(t, 2), cur], [round(t + 0.6, 2), round(tgt, 3)]]
+                    sc["characters"][w]["actions"] += [[round(t, 2), "walk"], [round(t + 0.6, 2), "idle"]]
             if act and w in sc["characters"]:
+                if act == "hop" and w not in BABBLERS:
+                    act = "wave"
                 sc["characters"][w]["actions"].append([round(t, 2), act])
                 if act not in ("laugh", "sad", "sleep", "dance", "shiver", "eat"):
                     sc["characters"][w]["actions"].append([round(t + min(d, 1.4), 2), "idle"])
             t += d + gap
-        for ch in sc["characters"].values():
+        for w, ch in sc["characters"].items():
             ch["actions"] = sorted(ch["actions"], key=lambda a: a[0])
+            if w in kf and len(kf[w]) > 1:
+                ch["x"] = kf[w]
+        self.last_bg = bg
+        self.last_x = {w: (kf[w][-1][1] if w in kf else _x(ch["x"])) for w, ch in sc["characters"].items()}
         if cam is not None:
             sc["camera"] = cam
         else:
@@ -280,8 +327,11 @@ class Saga:
         self.color = (self.V.get("colors") or [None])[0]
         self.guest = guest or self.r.choice(sorted(GUESTS))
         self.s = Slots(thing, self.guest)
-        self.bg = bg or "room"
-        self.st = Stage(voice, self.r, self.s, self.bg, self.guest)
+        self.bg = bg or "living"
+        route = list(ROUTES.get(genre, [self.bg]))
+        if self.bg in route:
+            route.remove(self.bg)
+        self.st = Stage(voice, self.r, self.s, self.bg, self.guest, route=[self.bg] + route)
         self.scenes = []
         self.used = []  # which joke pools were used (for the callback)
         self.moral = ("", "")
@@ -907,8 +957,8 @@ class Saga:
         Tr = self.V["roman"]
         self.title = dict(roman=f"Baby {Tr} Ki Mama Kahan?", hi=self.s.fmt("{nanhe} {T} की मम्मा", 0), ur=self.s.fmt("{nanhe} {T} کی ماما", 1), thumb="MAMA KAHAN?")
         fly = k in FLOAT
-        baby = lambda x, y=None, **kw: self.tp(x, y if y is not None else (0.5 if fly else None), 0.08, **kw)
-        mama = lambda x, **kw: self.tp(x, 0.4 if fly else None, 0.15, **kw)
+        baby = lambda x, y=None, **kw: self.tp(x, y if y is not None else (0.5 if fly else None), 0.09, baby=True, **kw)
+        mama = lambda x, **kw: self.tp(x, 0.4 if fly else None, 0.17, **kw)
         self.cold_open([("damdam", "देखो! वो रही! वो रही उसकी मम्मा!", "دیکھو! وہ رہی! وہ رہی اس کی ماما!", "jump"),
                         self.N("एक नन्हा सा {T}... और उसकी मम्मा... क्या वो मिल पाएँगे?", "ایک ننھا سا {T}... اور اس کی ماما... کیا وہ مل پائیں گے؟")],
                        who=["damdam", "dudi"], bg=self.bg, props=[baby(0.5)])
@@ -1129,9 +1179,16 @@ THINGS = {
     "whoate": ["cake", "ice_cream", "juice", "apple", "banana", "watermelon", "orange_fruit", "ball", "yoyo", "car"],
     "zamana": ["kite", "yoyo", "ball", "balloon"],
 }
-PLACES = {"chor": ["room"], "surprise": ["room", "party"], "shart": ["park", "meadow", "beach"], "sach": ["room"], "bhoot": ["night"],
-          "madad": ["park", "meadow"], "chashma": ["room"], "ekdo": ["room"], "paanch": ["meadow"], "shelf": ["room"], "whoate": ["room"],
-          "copy": ["room"], "zamana": ["park"]}
+PLACES = {"chor": ["living"], "surprise": ["living", "party"], "shart": ["park", "meadow", "beach"], "sach": ["living"], "bhoot": ["night"],
+          "madad": ["park", "jungle"], "chashma": ["living"], "ekdo": ["bedroom"], "paanch": ["meadow"], "shelf": ["kitchen"], "whoate": ["kitchen"],
+          "copy": ["living"], "zamana": ["park"]}
+# Dec 2026: a story moves around: after a few scenes the family goes to the next place on its genre's route
+# (the owner asked for characters that go from place to place instead of standing in one field).
+ROUTES = {"chor": ["living", "kitchen", "garden", "street"], "surprise": ["living", "kitchen", "street", "garden"],
+          "shart": ["park", "garden", "street", "meadow"], "sach": ["living", "kitchen", "school", "garden"],
+          "bhoot": ["night", "bedroom", "living"], "madad": ["park", "jungle", "street", "garden"],
+          "chashma": ["living", "garden"], "ekdo": ["bedroom", "living"], "paanch": ["meadow", "garden"], "shelf": ["kitchen", "living"],
+          "whoate": ["kitchen", "living"], "copy": ["living", "school"], "zamana": ["park", "garden"]}
 WATER = ("duck", "frog", "fish", "boat")
 
 
@@ -1290,9 +1347,9 @@ def thumb(story, out_jpg):
     if V["kind"] in FLOAT:
         p["y"], p["size"] = 0.45, 0.18
     face = {"chor": "surprised", "bhoot": "surprised", "sach": "sad"}.get(S["genre"], "laugh")
-    sc = {"duration": 3, "background": PLACES.get(S["genre"], ["room"])[0], "camera": {"zoom": [1.15, 1.15], "focus": [0.5, 0.62]},
-          "characters": {"dudi": {"x": 0.2, "size": 1.4, "actions": [[0, "wave"]], "mood": [[0, face]]},
-                         "damdam": {"x": 0.8, "size": 1.4, "facing": -1, "actions": [[0, "clap"]], "mood": [[0, "happy"]]}},
+    sc = {"duration": 3, "background": PLACES.get(S["genre"], ["room"])[0], "camera": {"zoom": [1.1, 1.1], "focus": [0.5, 0.75]},
+          "characters": {"dudi": {"x": 0.2, "size": 1.0, "actions": [[0, "wave"]], "mood": [[0, face]]},
+                         "damdam": {"x": 0.8, "size": 1.0, "facing": -1, "actions": [[0, "clap"]], "mood": [[0, "happy"]]}},
           "props": [p], "effects": [], "transition": "none"}
     if S["genre"] in ("surprise", "sach", "chashma", "zamana"):
         who = "dadi" if S["genre"] != "sach" else "ammi"
