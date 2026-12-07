@@ -325,7 +325,8 @@ class Renderer:
         v = float(e[i])
         return min(1.0, v * 1.3) if v > 0.05 else 0.0
 
-    def frame(self, ctx, T):
+    def frame(self, ctx, T, overlay=False):
+        """overlay=True: only words, sparkles, logo and transitions (drawn over the 3D picture by studio/render3d.py)."""
         W, H, u = self.W, self.H, self.u
         sc = self.scenes[-1]
         for s in self.scenes:
@@ -351,8 +352,9 @@ class Renderer:
             ctx.translate(cx, cy); ctx.scale(z, z); ctx.translate(-cx, -cy)
         if cam.get("shake"):
             ctx.translate(math.sin(T * 50) * u * 0.006, math.cos(T * 43) * u * 0.006)
-        bg.draw(ctx, T)
-        if sc.get("burst"):  # thumbnails: bright sun-ray burst behind the heroes, to grab the eye
+        if not overlay:
+            bg.draw(ctx, T)
+        if sc.get("burst") and not overlay:  # thumbnails: bright sun-ray burst behind the heroes, to grab the eye
             bx, by = W * 0.5, H * 0.55
             ctx.save(); ctx.translate(bx, by)
             for i in range(24):
@@ -377,8 +379,9 @@ class Renderer:
                 pose = animate(act, tl0, T, cs, (sum(map(ord, name)) % 100) / 10)
                 hs = cs * keyframes(ch.get("size"), t, d, 1.0)
                 self._held[name] = (hx, ground - keyframes(ch.get("y"), t, d, 0.0) * u - pose["lift"], hs)
-        self._props(ctx, props, t, d, ground, T, behind=True)
-        for name, ch in order:
+        if not overlay:
+            self._props(ctx, props, t, d, ground, T, behind=True)
+        for name, ch in (order if not overlay else []):
             if name not in draw.CHAR_DRAW and name not in cast_keys:
                 continue
             if "enter" in ch and t < ch["enter"]:
@@ -426,7 +429,8 @@ class Renderer:
                 draw.CHAR_DRAW[name](ctx, x, ground - yoff, s, st)
             if action == "sleep":
                 draw.draw_prop(ctx, "zzz", x + s * 0.3, ground - s * 1.0, s * 0.6, T)
-        self._props(ctx, props, t, d, ground, T, behind=False)
+        if not overlay:
+            self._props(ctx, props, t, d, ground, T, behind=False)
         self.particles.draw(ctx, T, u)
         ctx.restore()
         # text overlay (big bubbly word, optional)

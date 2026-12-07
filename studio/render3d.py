@@ -1,0 +1,1066 @@
+"""3D renderer for Bubu Toons (Blender Cycles through the free `bpy` Python module, no paid service).
+
+render(story, out_path, fmt, scene_range, size, crf) has the same signature as engine.render, so the whole
+pipeline (stories, voices, music, review) stays the same; only the picture becomes 3D:
+  - the family (Bunty, Pari, Ammi, Abbu, Dadi) as soft 3D toy-like people with glossy eyes, hair, clothes,
+    jointed arms and legs (walk, wave, jump, clap, dance...) and lip-sync from their voice;
+  - real-shaped 3D animals on four legs (Mano the cat, the lion, cow, dog, elephant...);
+  - 3D sets for every place (living room, kitchen, bedroom, street, park, garden, jungle, beach, school...);
+  - a camera that follows the 2D story camera (zooms, punch-ins, shakes);
+  - text, sparkles, confetti, transitions and the logo are the 2D engine's own overlay, drawn on top.
+The 3D picture is rendered at half size (Cycles, few samples + denoiser) and scaled up; the overlay is drawn
+at full size so words stay sharp."""
+import math
+import os
+import random
+import subprocess
+import tempfile
+import time
+
+import cairo
+import numpy as np
+
+import bpy
+import draw
+import engine
+from engine import ACTION_MOOD, active_item, animate, keyframes
+
+FPS3D = int(os.environ.get("BUBU_3D_FPS", "24"))
+SAMPLES = int(os.environ.get("BUBU_3D_SAMPLES", "5"))
+HALF = 4.8  # story x 0..1 -> world X -4.8..4.8 (at the characters' depth)
+KID_H, ADULT_H = 2.15, 2.9
+
+
+def hexc(h, a=1.0):
+    h = h.lstrip("#")
+    r, g, b = (int(h[i:i + 2], 16) / 255 for i in (0, 2, 4))
+    # sRGB -> linear (Blender colours are linear)
+    lin = lambda c: c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
+    return (lin(r), lin(g), lin(b), a)
+
+
+# ------------------------------------------------------------------ scene helpers
+_MATS = {}
+
+
+def mat(color, rough=0.5, emit=0.0, metal=0.0, coat=0.0, alpha=1.0):
+    key = (color, rough, emit, metal, coat, alpha)
+    if key in _MATS:
+        return _MATS[key]
+    m = bpy.data.materials.new(f"m{len(_MATS)}")
+    m.use_nodes = True
+    b = m.node_tree.nodes["Principled BSDF"]
+    c = hexc(color) if isinstance(color, str) else color
+    b.inputs["Base Color"].default_value = c
+    b.inputs["Roughness"].default_value = rough
+    b.inputs["Metallic"].default_value = metal
+    if coat:
+        b.inputs["Coat Weight"].default_value = coat
+    if emit:
+        b.inputs["Emission Color"].default_value = c
+        b.inputs["Emission Strength"].default_value = emit
+    if alpha < 1:
+        b.inputs["Alpha"].default_value = alpha
+    m.diffuse_color = c
+    _MATS[key] = m
+    return m
+
+
+def _new(obj, name, parent=None, material=None):
+    obj.name = name
+    if parent is not None:
+        obj.parent = parent
+    if material is not None:
+        obj.data.materials.append(material)
+    return obj
+
+
+def empty(name, loc=(0, 0, 0), parent=None):
+    o = bpy.data.objects.new(name, None)
+    bpy.context.scene.collection.objects.link(o)
+    o.location = loc
+    if parent is not None:
+        o.parent = parent
+    return o
+
+
+def ball(name, r, loc=(0, 0, 0), scale=(1, 1, 1), parent=None, material=None, seg=24):
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=r, location=loc, segments=seg, ring_count=max(8, seg // 2))
+    o = bpy.context.object
+    o.scale = scale
+    bpy.ops.object.shade_smooth()
+    return _new(o, name, parent, material)
+
+
+def box(name, size, loc=(0, 0, 0), parent=None, material=None, bevel=0.04, rot=(0, 0, 0)):
+    bpy.ops.mesh.primitive_cube_add(size=1, location=loc, rotation=rot)
+    o = bpy.context.object
+    o.scale = size
+    if bevel:
+        bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
+        md = o.modifiers.new("b", "BEVEL"); md.width = bevel; md.segments = 3
+        bpy.ops.object.shade_smooth()
+    return _new(o, name, parent, material)
+
+
+def cyl(name, r, depth, loc=(0, 0, 0), parent=None, material=None, rot=(0, 0, 0), r2=None, verts=32):
+    if r2 is None:
+        bpy.ops.mesh.primitive_cylinder_add(radius=r, depth=depth, location=loc, rotation=rot, vertices=verts)
+    else:
+        bpy.ops.mesh.primitive_cone_add(radius1=r, radius2=r2, depth=depth, location=loc, rotation=rot, vertices=verts)
+    o = bpy.context.object
+    bpy.ops.object.shade_smooth()
+    try:
+        o.data.shade_auto_smooth = True
+    except Exception:
+        pass
+    return _new(o, name, parent, material)
+
+
+def cone(name, r, depth, loc=(0, 0, 0), parent=None, material=None, rot=(0, 0, 0)):
+    return cyl(name, r, depth, loc, parent, material, rot, r2=0.0, verts=16)
+
+
+def torus(name, R, r, loc=(0, 0, 0), parent=None, material=None, rot=(0, 0, 0)):
+    bpy.ops.mesh.primitive_torus_add(major_radius=R, minor_radius=r, location=loc, rotation=rot, major_segments=24, minor_segments=8)
+    o = bpy.context.object
+    bpy.ops.object.shade_smooth()
+    return _new(o, name, parent, material)
+
+
+def limb(name, length, r, parent, material, r_end=None):
+    """A rounded limb hanging down (-Z) from its parent pivot."""
+    o = ball(name, 1.0, (0, 0, -length / 2), (r, r, length / 2 + r * 0.5), parent, material, seg=16)
+    return o
+
+
+def set_hidden(objs, hidden):
+    for o in objs:
+        o.hide_render = hidden
+
+
+def smile_arc(name, R_, r, loc, parent, material):
+    """A smiling mouth: the lower half of a thin ring, facing the camera."""
+    import bmesh
+    bpy.ops.mesh.primitive_torus_add(major_radius=R_, minor_radius=r, location=(0, 0, 0), rotation=(math.pi / 2, 0, 0),
+                                     major_segments=32, minor_segments=8)
+    o = bpy.context.object
+    bpy.ops.object.transform_apply(location=False, rotation=True, scale=False)
+    bm = bmesh.new(); bm.from_mesh(o.data)
+    bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.co.z > -R_ * 0.25], context="VERTS")
+    bm.to_mesh(o.data); bm.free()
+    bpy.ops.object.shade_smooth()
+    o.location = (loc[0], loc[1], loc[2] + R_ * 0.55)
+    return _new(o, name, parent, material)
+
+
+# ------------------------------------------------------------------ people
+class Person:
+    """A jointed 3D person built from soft shapes. look: the story's cast look (draw_kid keys)."""
+
+    def __init__(self, key, look):
+        self.key, self.look = key, look
+        grown = bool(look.get("grown"))
+        H = (ADULT_H * float(look.get("height", 1.0))) if grown else KID_H
+        self.H = H
+        skin = mat(look.get("skin", "#F2C9A0"), 0.55)
+        shirt = mat(look.get("shirt", "#FF6F91"), 0.7)
+        pants = mat(look.get("pants", "#4A6FE3"), 0.75)
+        shoes = mat(look.get("shoes", "#6B4A2E" if look.get("grown") else "#FFFFFF"), 0.4)
+        hair = mat(look.get("hair_color", "#3B2A20"), 0.45, coat=0.3)
+        dark = mat("#1A0F0A", 0.3)
+        self.root = empty(f"{key}_root")
+        self.body = empty(f"{key}_body", (0, 0, 0), self.root)
+        self.objs = []
+        r = self.body
+        if grown:
+            hip, sh, head_r = H * 0.47, H * 0.78, H * 0.105
+        else:
+            hip, sh, head_r = H * 0.42, H * 0.66, H * 0.165  # kids: a bigger, cute head (about 3 heads tall)
+        self.hip, self.sh, self.head_r = hip, sh, head_r
+        legw = H * (0.042 if grown else 0.06)
+        dress = look.get("dress")
+        # legs
+        self.legs = []
+        for side in (-1, 1):
+            hp = empty(f"{key}_hip{side}", (side * H * 0.055, 0, hip), r)
+            thigh_l = hip * 0.5
+            leg_mat = (shirt if dress else pants) if not grown else pants
+            limb(f"{key}_thigh{side}", thigh_l, legw * (1.25 if grown else 1.0), hp, leg_mat if not dress else skin)
+            kn = empty(f"{key}_knee{side}", (0, 0, -thigh_l), hp)
+            limb(f"{key}_shin{side}", hip * 0.46, legw * (1.15 if grown else 0.9), kn, leg_mat if not dress else skin)
+            ball(f"{key}_shoe{side}", 1, (0, -legw * 0.6, -hip * 0.47), (legw * 1.15, legw * 2.0, legw * 0.8), kn, shoes, seg=16)
+            self.legs.append((hp, kn))
+        # body
+        if grown:
+            cyl(f"{key}_kameez", H * 0.155, sh - H * 0.27, (0, 0, (sh + H * 0.27) / 2), r, shirt, r2=H * 0.12)
+            ball(f"{key}_chest", 1, (0, 0, sh - H * 0.05), (H * 0.13, H * 0.09, H * 0.08), r, shirt)
+            if look.get("dupatta"):
+                torus(f"{key}_dupatta", H * 0.12, H * 0.03, (0, 0, sh - H * 0.03), r, mat(look["dupatta"], 0.8), rot=(0.25, 0, 0))
+        elif dress:
+            cyl(f"{key}_dress", H * 0.17, sh - H * 0.26, (0, 0, (sh + H * 0.26) / 2), r, shirt, r2=H * 0.1)
+            ball(f"{key}_chest", 1, (0, 0, sh - H * 0.04), (H * 0.11, H * 0.08, H * 0.07), r, shirt)
+        else:
+            ball(f"{key}_torso", 1, (0, 0, (hip + sh) / 2 + H * 0.01), (H * 0.12, H * 0.09, (sh - hip) / 2 + H * 0.04), r, shirt)
+            ball(f"{key}_waist", 1, (0, 0, hip + H * 0.02), (H * 0.115, H * 0.085, H * 0.05), r, pants)
+            if look.get("pattern") == "star":
+                ball(f"{key}_badge", 1, (0, -H * 0.09, (hip + sh) / 2 + H * 0.03), (H * 0.035, H * 0.01, H * 0.035), r, mat("#FFFFFF", 0.4))
+        # arms
+        self.arms = []
+        arm_l = H * (0.36 if grown else 0.3)
+        for side in (-1, 1):
+            spv = empty(f"{key}_shoulder{side}", (side * H * (0.13 if grown else 0.12), 0, sh - H * 0.02), r)
+            limb(f"{key}_upper{side}", arm_l * 0.5, H * 0.032, spv, shirt)
+            el = empty(f"{key}_elbow{side}", (0, 0, -arm_l * 0.5), spv)
+            limb(f"{key}_fore{side}", arm_l * 0.45, H * 0.028, el, skin)
+            ball(f"{key}_hand{side}", H * 0.037, (0, 0, -arm_l * 0.48), (1, 1, 1), el, skin, seg=16)
+            self.arms.append((spv, el))
+        # head
+        self.neck = empty(f"{key}_neck", (0, 0, sh), r)
+        ball(f"{key}_neckb", 1, (0, 0, H * 0.02), (H * 0.03, H * 0.03, H * 0.04), self.neck, skin, seg=12)
+        hd = empty(f"{key}_head", (0, 0, head_r * 0.95 + H * 0.02), self.neck)
+        self.head = hd
+        R = head_r
+        ball(f"{key}_skull", R, (0, 0, 0), (1, 0.95, 1.02), hd, skin, seg=32)
+        for side in (-1, 1):
+            ball(f"{key}_ear{side}", R * 0.22, (side * R * 0.96, 0.02, -R * 0.05), (0.5, 0.8, 1.0), hd, skin, seg=12)
+        # eyes (glossy, a little big: what kids love)
+        self.eyes = []
+        er = R * (0.3 if not grown else 0.21)
+        iris = mat("#6B3E1E", 0.15, coat=1.0)
+        white = mat("#FFFFFF", 0.2, coat=0.5)
+        for side in (-1, 1):
+            ep = empty(f"{key}_eye{side}", (side * R * 0.36, -R * 0.82, R * 0.08), hd)
+            ball(f"{key}_white{side}", er, (0, 0, 0), (1, 0.6, 1.1), ep, white, seg=20)
+            ball(f"{key}_iris{side}", er * 0.62, (0, -er * 0.38, -er * 0.05), (1, 0.45, 1.05), ep, iris, seg=16)
+            ball(f"{key}_pupil{side}", er * 0.33, (0, -er * 0.55, -er * 0.05), (1, 0.4, 1.05), ep, dark, seg=12)
+            ball(f"{key}_shine{side}", er * 0.13, (-er * 0.22, -er * 0.66, er * 0.25), (1, 0.5, 1), ep, mat("#FFFFFF", 0.1, emit=3.0), seg=8)
+            brow = ball(f"{key}_brow{side}", 1, (side * R * 0.36, -R * 0.86, R * 0.36), (er * 1.0, er * 0.2, er * 0.18), hd, hair, seg=12)
+            brow.rotation_euler = (0, side * 0.12, 0)
+            self.eyes.append(ep)
+        ball(f"{key}_nose", R * 0.1, (0, -R * 0.98, -R * 0.12), (1, 0.8, 0.9), hd, skin, seg=12)
+        for side in (-1, 1):
+            ball(f"{key}_cheek{side}", R * 0.16, (side * R * 0.55, -R * 0.75, -R * 0.25), (1, 0.4, 0.7), hd, mat("#FF8FA8", 0.6), seg=12)
+        self.mouth = ball(f"{key}_mouth", 1, (0, -R * 0.9, -R * 0.4), (R * 0.2, R * 0.08, R * 0.05), hd, mat("#8A1F2B", 0.4), seg=16)
+        self.smile = smile_arc(f"{key}_smile", R * 0.2, R * 0.035, (0, -R * 0.93, -R * 0.3), hd, mat("#8A1F2B", 0.4))
+        if look.get("moustache"):
+            ball(f"{key}_moustache", 1, (0, -R * 0.94, -R * 0.26), (R * 0.28, R * 0.08, R * 0.07), hd, hair, seg=12)
+        if look.get("glasses"):
+            gm = mat(look.get("glasses_color", "#333344"), 0.3, metal=0.6)
+            for side in (-1, 1):
+                torus(f"{key}_glass{side}", er * 1.25, er * 0.14, (side * R * 0.36, -R * 0.98, R * 0.08), hd, gm, rot=(math.pi / 2, 0, 0))
+        # hair
+        h = look.get("hair", "short")
+        cap_r = R * 1.07
+        if h == "hijab" or look.get("head_cover"):
+            ball(f"{key}_cover", R * 1.14, (0, R * 0.42, R * 0.12), (1.04, 1, 1.06), hd, mat(look.get("dupatta", look.get("hijab", "#FFFFFF")), 0.85))
+        else:
+            ball(f"{key}_hair", R * 1.05, (0, R * 0.2, R * 0.22), (1.0, 1.0, 0.92), hd, hair)  # a cap of hair: forehead and face stay open
+            if h == "spiky":
+                for k in range(7):
+                    a = -0.9 + k * 0.3
+                    cone(f"{key}_spike{k}", R * 0.16, R * 0.45, (math.sin(a) * R * 0.75, R * 0.0, R * 0.9 + math.cos(a) * R * 0.1), hd, hair,
+                         rot=(0.15, a * 0.8, 0))
+            elif h == "ponytail":
+                ball(f"{key}_tail", R * 0.32, (0, R * 1.05, R * 0.1), (0.9, 1.0, 1.6), hd, hair)
+                ball(f"{key}_tie", R * 0.12, (0, R * 0.92, R * 0.45), (1, 1, 1), hd, mat(look.get("acc_color", "#FFD43B"), 0.4))
+            elif h == "pigtails":
+                for side in (-1, 1):
+                    ball(f"{key}_pig{side}", R * 0.28, (side * R * 1.05, R * 0.25, -R * 0.1), (0.9, 0.9, 1.5), hd, hair)
+            elif h == "long":
+                ball(f"{key}_long", R * 1.02, (0, R * 0.35, -R * 0.55), (1.05, 0.7, 1.35), hd, hair)
+            elif h == "bun":
+                ball(f"{key}_bun", R * 0.36, (0, R * 0.55, R * 0.85), (1, 1, 1), hd, hair)
+            elif h == "curly":
+                for k in range(9):
+                    a = k / 9 * math.tau
+                    ball(f"{key}_curl{k}", R * 0.24, (math.cos(a) * R * 0.75, R * 0.15 + math.sin(a) * R * 0.3, R * 0.75), (1, 1, 1), hd, hair, seg=12)
+        if look.get("hair") == "bun" and look.get("head_cover"):
+            ball(f"{key}_bun2", R * 0.3, (0, R * 0.9, R * 0.75), (1, 1, 1), hd, mat(look.get("dupatta", "#FFFFFF"), 0.85))
+        acc = look.get("acc")
+        if acc in ("bow", "clip"):
+            ball(f"{key}_clip", R * 0.12, (-R * 0.55, -R * 0.4, R * 0.75), (1.4, 0.6, 1), hd, mat(look.get("acc_color", "#FFD43B"), 0.3))
+        elif acc == "cap":
+            ball(f"{key}_capb", R * 1.1, (0, R * 0.05, R * 0.2), (1, 1, 0.75), hd, mat(look.get("acc_color", "#FFD43B"), 0.6))
+            ball(f"{key}_peak", R * 0.6, (0, -R * 0.85, R * 0.45), (1, 0.8, 0.15), hd, mat(look.get("acc_color", "#FFD43B"), 0.6))
+        if look.get("stick"):
+            cyl(f"{key}_stick", H * 0.012, H * 0.5, (H * 0.2, -H * 0.05, H * 0.25), r, mat("#8A5A2B", 0.6))
+        self.objs = [o for o in bpy.data.objects if o.name.startswith(key + "_")]
+
+    _talk = False
+
+    def pose(self, X, Y, st, T, facing, walking, mouth):
+        """st: the 2D engine's pose dict (lift, tilt, step, arm_l, arm_r, squash, mood, blink)."""
+        H = self.H
+        k = H / KID_H
+        lift = st.get("lift", 0.0) / max(1e-6, st.get("_s", 1.0)) * H * 0.55
+        self.root.location = (X, Y, lift)
+        # turn toward where they look/walk, but keep the face mostly to the camera
+        turn = (1.1 if walking else 0.42) * facing
+        if st.get("_spin"):
+            turn = st["_spin"]
+        self.root.rotation_euler = (0, 0, turn)
+        self.body.rotation_euler = (0, st.get("tilt", 0.0) * 0.5, 0)
+        sx, sy = st.get("squash", (1.0, 1.0))
+        self.body.scale = (1 + (sx - 1) * 0.3, 1 + (sx - 1) * 0.3, 1 + (sy - 1) * 0.3)
+        step = st.get("step", 0.0)
+        for i, (hp, kn) in enumerate(self.legs):
+            ph = step + (0 if i == 0 else math.pi)
+            if walking or abs(step) > 1e-6:
+                hp.rotation_euler = (math.sin(ph) * 0.55, 0, 0)
+                kn.rotation_euler = (-max(0.0, math.cos(ph)) * 0.8, 0, 0)
+            else:
+                hp.rotation_euler = (0, 0, 0); kn.rotation_euler = (0, 0, 0)
+        for i, (spv, el) in enumerate(self.arms):
+            side = -1 if i == 0 else 1
+            ang = st.get("arm_l" if side < 0 else "arm_r", 0.35)
+            raise_ = max(0.0, ang - 0.35)  # 0 relaxed .. ~1.5 up
+            swing = math.sin(step + (math.pi if side < 0 else 0)) * 0.5 if (walking or abs(step) > 1e-6) else 0.0
+            spv.rotation_euler = (swing, -side * (0.14 + raise_ * 1.6), 0)
+            el.rotation_euler = (-0.25 - (0.6 if raise_ > 0.3 else 0.0), 0, 0)
+        mood = st.get("mood", "happy")
+        self.head.rotation_euler = (0.05 * math.sin(T * 1.7) - (0.12 if mood == "sad" else 0), 0, st.get("tilt", 0.0) * 0.6 + 0.08 * math.sin(T * 0.9))
+        blink = st.get("blink", 0.0)
+        for ep in self.eyes:
+            closed = mood in ("sleep", "laugh") or blink > 0.5
+            big = 1.15 if mood == "surprised" else 1.0
+            ep.scale = (big, 1, 0.12 if closed else big)
+        R = self.head_r
+        op = mouth
+        if mood == "surprised":
+            op = max(op, 0.7)
+        if mood == "laugh":
+            op = max(op, 0.45)
+        w = {"surprised": 0.13, "laugh": 0.3}.get(mood, 0.2)
+        talking = op > 0.08 or mood in ("surprised", "laugh")
+        self._talk = talking
+        self.mouth.hide_render = not talking
+        self.smile.hide_render = talking
+        self.smile.scale = (1, 1, -1 if mood == "sad" else 1)
+        self.mouth.scale = (R * w * (1 - op * 0.2), R * 0.08, R * (0.035 + 0.17 * op))
+
+
+# ------------------------------------------------------------------ animals
+ANIMAL_LOOK = {
+    "cat": dict(fur="#E9A04B", belly="#F7D9AE", L=0.55, Hh=0.42, legs=0.07, head=0.2, snout=0.08, ears="point", tail="long"),
+    "dog": dict(fur="#B97A45", belly="#EED3B1", L=0.65, Hh=0.55, legs=0.085, head=0.22, snout=0.16, ears="floppy", tail="up"),
+    "lion": dict(fur="#D8A24F", belly="#EFD29C", L=0.85, Hh=0.7, legs=0.11, head=0.27, snout=0.13, ears="round", tail="tuft", mane="#9A4E16"),
+    "cow": dict(fur="#FAFAF6", belly="#FAFAF6", L=0.95, Hh=0.75, legs=0.1, head=0.24, snout=0.18, ears="side", tail="tuft", spots="#2B2B2B", horns="#E9DDBF", muzzle="#F2B8B8"),
+    "elephant": dict(fur="#9AA3AE", belly="#AEB6C0", L=1.05, Hh=0.85, legs=0.19, head=0.36, snout=0.0, ears="elephant", tail="thin", trunk=True),
+    "pig": dict(fur="#F4B3BF", belly="#F9CCD4", L=0.65, Hh=0.4, legs=0.085, head=0.22, snout=0.08, ears="point", tail="curl", disc="#EC8FA1"),
+    "bear": dict(fur="#7A5034", belly="#A77A55", L=0.85, Hh=0.62, legs=0.15, head=0.27, snout=0.12, ears="round", tail="stub", muzzle="#C9A17A"),
+    "panda": dict(fur="#F6F6F2", belly="#F6F6F2", L=0.8, Hh=0.6, legs=0.15, head=0.28, snout=0.1, ears="round", tail="stub", dark="#262626"),
+    "goat": dict(fur="#EDE6DA", belly="#F7F2EA", L=0.6, Hh=0.55, legs=0.07, head=0.2, snout=0.14, ears="side", tail="stub", horns="#B8A98F"),
+}
+ALIASES = {"kitten": "cat", "puppy": "dog", "cub": "lion", "calf": "cow"}
+
+
+class Animal:
+    """A 3D animal on four legs (the head looks to +X when facing right, then turned toward the camera)."""
+
+    def __init__(self, key, kind, baby=False, scale=1.0):
+        kind = ALIASES.get(kind, kind)
+        A = ANIMAL_LOOK[kind]
+        self.key, self.kind, self.baby = key, kind, baby
+        s = scale * (0.62 if baby else 1.0)
+        self.s = s
+        fur, belly = mat(A["fur"], 0.75), mat(A["belly"], 0.8)
+        darkm = mat(A.get("dark", "#262626"), 0.7)
+        self.root = empty(f"{key}_root")
+        self.body = empty(f"{key}_body", (0, 0, 0), self.root)
+        L, Hh, lw = A["L"] * s, A["Hh"] * s, A["legs"] * s
+        legl = Hh * 0.62 * (0.85 if baby else 1.0)
+        bz = legl + Hh * 0.2
+        ball(f"{key}_torso", 1, (0, 0, bz), (L * 0.55, Hh * 0.3, Hh * 0.3), self.body, fur)
+        ball(f"{key}_belly", 1, (0, 0, bz - Hh * 0.1), (L * 0.45, Hh * 0.26, Hh * 0.2), self.body, belly)
+        if A.get("spots"):
+            for i, (dx, dz, rr) in enumerate(((-0.25, 0.12, 0.16), (0.15, 0.18, 0.12), (0.32, -0.05, 0.1), (-0.05, -0.08, 0.1))):
+                ball(f"{key}_spot{i}", 1, (dx * L, -Hh * 0.27, bz + dz * Hh), (rr * L, 0.04 * s, rr * Hh * 1.2), self.body, mat(A["spots"], 0.7))
+        if kind == "panda":
+            ball(f"{key}_band", 1, (L * 0.22, 0, bz + Hh * 0.05), (L * 0.18, Hh * 0.32, Hh * 0.33), self.body, darkm)
+        self.legs = []
+        legm = darkm if kind == "panda" else fur
+        for i, (dx, dy) in enumerate(((L * 0.38, -Hh * 0.14), (L * 0.38, Hh * 0.14), (-L * 0.38, -Hh * 0.14), (-L * 0.38, Hh * 0.14))):
+            hp = empty(f"{key}_leg{i}", (dx, dy, legl), self.body)
+            limb(f"{key}_legm{i}", legl, lw, hp, legm)
+            ball(f"{key}_paw{i}", lw * 1.15, (lw * 0.25, 0, -legl), (1.3, 1, 0.6), hp, legm, seg=12)
+            self.legs.append(hp)
+        # tail
+        tail = A["tail"]
+        pts = []
+        for j in range(6):
+            u = j / 5
+            if tail == "long":
+                pts.append((-L * 0.55 - u * L * 0.35, 0, bz + u * Hh * 0.6))
+            elif tail == "up":
+                pts.append((-L * 0.55 - u * L * 0.2, 0, bz + u * Hh * 0.35))
+            elif tail in ("tuft", "thin"):
+                pts.append((-L * 0.55 - u * L * 0.15, 0, bz - u * Hh * 0.45))
+            elif tail == "curl":
+                pts.append((-L * 0.55 - math.sin(u * 3) * L * 0.08, 0, bz + math.cos(u * 3) * Hh * 0.08))
+            else:
+                pts.append((-L * 0.55 - u * L * 0.05, 0, bz))
+        self.tail = empty(f"{key}_tailp", (-L * 0.5, 0, bz), self.body)
+        for j, p in enumerate(pts):
+            ball(f"{key}_tail{j}", lw * (0.55 if tail != "stub" else 1.3), (p[0] + L * 0.5, p[1], p[2] - bz), (1, 1, 1), self.tail, fur, seg=10)
+        if tail == "tuft":
+            ball(f"{key}_tuft", lw * 0.9, (pts[-1][0] + L * 0.5, 0, pts[-1][2] - bz), (1, 1, 1.4), self.tail, mat(A.get("mane", "#3A2E28"), 0.9))
+        # head
+        R = A["head"] * s * (1.25 if baby else 1.0)
+        hz = bz + Hh * 0.35 + R * 0.4
+        if kind == "elephant":
+            hz = bz + Hh * 0.15
+        self.head = empty(f"{key}_head", (L * 0.55, 0, hz), self.body)
+        if A.get("mane") and not baby:
+            mm = mat(A["mane"], 0.95)
+            ball(f"{key}_manebk", R * 1.45, (-R * 0.6, 0, 0), (0.45, 1, 1), self.head, mm)  # a thick ring of hair around the face
+            for j in range(16):
+                a = j / 16 * math.tau
+                cone(f"{key}_mane{j}", R * 0.42, R * 0.8, (-R * 0.45, math.cos(a) * R * 1.3, math.sin(a) * R * 1.3), self.head, mm,
+                     rot=(a - math.pi / 2, 0, 0))
+        ball(f"{key}_skull", R, (0, 0, 0), (1.05, 1, 1), self.head, fur)
+        if kind == "panda":
+            for sd in (-1, 1):
+                ball(f"{key}_patch{sd}", R * 0.28, (R * 0.62, sd * R * 0.36, R * 0.12), (0.5, 0.8, 1.1), self.head, darkm, seg=12)
+        sn = A["snout"] * s * (1.0 if not baby else 0.8)
+        if kind == "pig":
+            cyl(f"{key}_disc", R * 0.32, R * 0.25, (R * 1.0, 0, -R * 0.1), self.head, mat(A["disc"], 0.6), rot=(0, math.pi / 2, 0))
+        elif sn > 0:
+            ball(f"{key}_snout", 1, (R * 0.75 + sn * 0.5, 0, -R * 0.25), (R * 0.4 + sn * 0.5, R * 0.42, R * 0.32), self.head, mat(A.get("muzzle", A["belly"]), 0.7))
+            ball(f"{key}_nose", R * 0.13, (R * 0.75 + sn * 1.05 + R * 0.25, 0, -R * 0.1), (0.8, 1.2, 0.8), self.head, mat("#E58A8A" if kind == "cat" else "#1A1410", 0.3), seg=12)
+        if A.get("trunk"):
+            self.trunk = empty(f"{key}_trunkp", (R * 0.8, 0, -R * 0.2), self.head)
+            for j in range(8):
+                u = j / 7
+                ball(f"{key}_trunk{j}", R * (0.26 - 0.12 * u), (math.sin(u * 1.2) * R * 0.5, 0, -u * R * 1.6), (1, 1, 1), self.trunk, fur, seg=12)
+            if not baby:
+                for sd in (-1, 1):
+                    cone(f"{key}_tusk{sd}", R * 0.07, R * 0.5, (R * 0.85, sd * R * 0.3, -R * 0.55), self.head, mat("#FFF8E6", 0.3), rot=(0, 2.3, 0))
+        else:
+            self.trunk = None
+        # eyes
+        er = R * (0.2 if baby else 0.16)
+        self.eyes = []
+        for sd in (-1, 1):
+            ep = empty(f"{key}_eye{sd}", (R * 0.62, sd * R * 0.45, R * 0.22), self.head)
+            ball(f"{key}_ew{sd}", er, (0, 0, 0), (0.7, 1, 1.1), ep, mat("#FFFFFF", 0.2, coat=0.5), seg=14)
+            ball(f"{key}_ei{sd}", er * 0.7, (er * 0.35, 0, 0), (0.5, 1, 1.05), ep, mat("#3B2412" if kind not in ("cat",) else "#7CB342", 0.15, coat=1.0), seg=12)
+            ball(f"{key}_ep{sd}", er * 0.4, (er * 0.55, 0, 0), (0.4, 1 if kind != "cat" else 0.45, 1.05), ep, mat("#0A0604", 0.2), seg=10)
+            ball(f"{key}_es{sd}", er * 0.15, (er * 0.68, sd * er * 0.2, er * 0.3), (1, 1, 1), ep, mat("#FFFFFF", 0.1, emit=3.0), seg=8)
+            self.eyes.append(ep)
+        ears = A["ears"]
+        for sd in (-1, 1):
+            if ears == "point":
+                cone(f"{key}_ear{sd}", R * 0.3, R * 0.55, (-R * 0.1, sd * R * 0.55, R * 0.85), self.head, fur, rot=(-sd * 0.35, 0, 0))
+            elif ears == "round":
+                ball(f"{key}_ear{sd}", R * 0.3, (-R * 0.15, sd * R * 0.7, R * 0.75), (0.6, 1, 1), self.head, darkm if kind == "panda" else fur, seg=12)
+            elif ears == "floppy":
+                ball(f"{key}_ear{sd}", R * 0.28, (-R * 0.15, sd * R * 0.92, R * 0.05), (0.5, 0.45, 1.4), self.head, mat("#8A5A35", 0.8), seg=12)
+            elif ears == "side":
+                ball(f"{key}_ear{sd}", R * 0.22, (-R * 0.2, sd * R * 1.05, R * 0.35), (0.5, 1.6, 0.6), self.head, fur, seg=12)
+            elif ears == "elephant":
+                ball(f"{key}_ear{sd}", R * 0.85, (-R * 0.35, sd * R * 0.95, R * 0.1), (0.25, 0.9, 1.15), self.head, fur)
+        if A.get("horns") and not baby:
+            for sd in (-1, 1):
+                cone(f"{key}_horn{sd}", R * 0.1, R * 0.45, (-R * 0.05, sd * R * 0.45, R * 1.0), self.head, mat(A["horns"], 0.4), rot=(-sd * 0.5, 0, 0))
+        self.objs = [o for o in bpy.data.objects if o.name.startswith(key + "_")]
+        self.height = hz + R
+
+    def pose(self, X, Y, T, facing, walking, mood="happy", blink=0.0, lift=0.0, toward_cam=0.55):
+        self.root.location = (X, Y, lift)
+        # side view, turned a little toward the camera so we see the face
+        self.root.rotation_euler = (0, 0, (0 if facing >= 0 else math.pi) - facing * toward_cam)
+        ph = T * 9.0
+        for i, hp in enumerate(self.legs):
+            a = math.sin(ph + (0, math.pi, math.pi, 0)[i]) * 0.5 if walking else 0.0
+            hp.rotation_euler = (0, a, 0)
+        self.tail.rotation_euler = (math.sin(T * (6 if self.kind == "dog" else 2.2)) * 0.35, 0, 0)
+        self.head.rotation_euler = (0.08 * math.sin(T * 1.3), 0.05 * math.sin(T * 2.0) + (0.2 if mood == "sad" else 0), 0)
+        if self.trunk is not None:
+            self.trunk.rotation_euler = (0, 0.25 * math.sin(T * 1.8), 0)
+        self.body.scale = (1, 1, 1 + 0.015 * math.sin(T * 2.2))
+        for ep in self.eyes:
+            ep.scale = (1, 1, 0.12 if (blink > 0.5 or mood == "sleep") else 1)
+
+
+# ------------------------------------------------------------------ sets (places)
+OUTDOOR = ("meadow", "park", "night", "beach", "rain", "snow", "street", "garden", "jungle", "party_outdoor")
+
+
+class Sets:
+    def __init__(self, seed):
+        self.rng = random.Random(seed)
+        self.made = {}
+
+    def get(self, kind):
+        if kind not in self.made:
+            before = set(bpy.data.objects.keys())
+            getattr(self, "_" + kind, self._meadow)(kind)
+            self.made[kind] = [bpy.data.objects[n] for n in set(bpy.data.objects.keys()) - before]
+        return self.made[kind]
+
+    # building blocks
+    def tree(self, n, x, y, h=3.2, dark=False):
+        cyl(f"{n}_trunk", 0.16 * h / 3, h * 0.55, (x, y, h * 0.275), None, mat("#6B4A2E", 0.9), r2=0.1 * h / 3)
+        greens = ("#2F6B34", "#3E8440", "#4E9A4A", "#63AE57") if not dark else ("#1F4F2A", "#2A6234", "#357440")
+        for k in range(6):
+            c = greens[k % len(greens)]
+            ball(f"{n}_leaf{k}", h * self.rng.uniform(0.2, 0.28), (x + self.rng.uniform(-0.45, 0.45) * h / 3, y + self.rng.uniform(-0.3, 0.3),
+                 h * (0.62 + self.rng.uniform(0, 0.25))), (1, 1, 0.9), None, mat(c, 0.85), seg=16)
+
+    def bush(self, n, x, y, w=0.8, flower=None):
+        for k in range(4):
+            ball(f"{n}_b{k}", w * self.rng.uniform(0.3, 0.42), (x + (k - 1.5) * w * 0.3, y, w * 0.25), (1, 1, 0.8), None, mat(("#3E8440", "#4E9A4A", "#5FAF5A")[k % 3], 0.85), seg=14)
+        if flower:
+            for k in range(6):
+                ball(f"{n}_f{k}", 0.06, (x + self.rng.uniform(-w * 0.5, w * 0.5), y - w * 0.3, w * self.rng.uniform(0.2, 0.5)), (1, 1, 1), None, mat(flower, 0.5), seg=8)
+
+    def cloud(self, n, x, y, z, s=1.0):
+        for k in range(4):
+            ball(f"{n}_c{k}", s * self.rng.uniform(0.6, 0.9), (x + (k - 1.5) * s * 0.8, y, z + self.rng.uniform(-0.2, 0.2) * s), (1, 0.6, 0.75), None,
+                 mat("#FFFFFF", 0.9, emit=0.35), seg=14)
+
+    def ground(self, n, color, size=80):
+        bpy.ops.mesh.primitive_plane_add(size=size, location=(0, size / 2 - 12, 0))
+        _new(bpy.context.object, n, None, mat(color, 0.9))
+
+    def sky(self, n, top="#7EC8FF", sun=True, clouds=True):
+        bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 40, 10), rotation=(math.pi / 2, 0, 0))
+        o = _new(bpy.context.object, n + "_sky", None, mat(top, 1.0, emit=1.0))
+        o.scale = (160, 60, 1)
+        if sun:
+            ball(n + "_sun", 2.2, (16, 38, 17), (1, 1, 1), None, mat("#FFE066", 0.5, emit=6.0))
+        if clouds:
+            for i in range(5):
+                self.cloud(f"{n}_cl{i}", -24 + i * 12 + self.rng.uniform(-3, 3), 34, 11 + self.rng.uniform(-2, 4), 2.0)
+
+    def hills(self, n, c1="#8BDB82", c2="#6CCB64"):
+        for i in range(6):
+            ball(f"{n}_hill{i}", 1, (-30 + i * 12, 28, -2), (11, 4, 4.2 + self.rng.uniform(0, 1.5)), None, mat(c1 if i % 2 else c2, 0.9), seg=24)
+
+    def flowers(self, n, count=40, area=(-9, 9, -2.5, 3)):
+        cols = ("#FF6FAE", "#FFD43B", "#FFFFFF", "#B98CFF", "#FF8A3D")
+        for i in range(count):
+            x, y = self.rng.uniform(area[0], area[1]), self.rng.uniform(area[2], area[3])
+            if abs(x) < 5.5 and -1.5 < y < 1.2:
+                continue
+            ball(f"{n}_fl{i}", 0.07, (x, y, 0.06), (1, 1, 0.5), None, mat(cols[i % len(cols)], 0.5), seg=8)
+
+    def room(self, n, wall, floor, window=True, sky="#8FD3FF"):
+        self.ground(n + "_floor", floor, 40)
+        bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 3.2, 4), rotation=(math.pi / 2, 0, 0))
+        o = _new(bpy.context.object, n + "_wall", None, mat(wall, 0.9)); o.scale = (30, 8, 1)
+        bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 3.18, 0.25), rotation=(math.pi / 2, 0, 0))
+        o = _new(bpy.context.object, n + "_skirt", None, mat("#FFFFFF", 0.6)); o.scale = (30, 0.5, 1)
+        for side in (-1, 1):  # side walls
+            bpy.ops.mesh.primitive_plane_add(size=1, location=(side * 9.5, -3, 4), rotation=(math.pi / 2, 0, math.pi / 2))
+            o = _new(bpy.context.object, f"{n}_side{side}", None, mat(wall, 0.9)); o.scale = (14, 8, 1)
+        if window:
+            box(n + "_winframe", (2.4, 0.12, 1.9), (2.6, 3.15, 3.4), None, mat("#FFFFFF", 0.4), bevel=0.03)
+            box(n + "_winglass", (2.1, 0.1, 1.6), (2.6, 3.1, 3.4), None, mat(sky, 0.2, emit=1.2), bevel=0)
+            box(n + "_winbar", (0.08, 0.14, 1.7), (2.6, 3.07, 3.4), None, mat("#FFFFFF", 0.4), bevel=0)
+            box(n + "_winbar2", (2.2, 0.14, 0.08), (2.6, 3.07, 3.4), None, mat("#FFFFFF", 0.4), bevel=0)
+
+    def plant(self, n, x, y):
+        cyl(n + "_pot", 0.28, 0.5, (x, y, 0.25), None, mat("#C0643A", 0.7), r2=0.2)
+        for k in range(7):
+            a = k / 7 * math.tau
+            ball(f"{n}_leaf{k}", 0.12, (x + math.cos(a) * 0.22, y + math.sin(a) * 0.22, 0.75 + (k % 2) * 0.15), (1, 1, 2.6), None, mat("#3E8440" if k % 2 else "#55A04E", 0.7), seg=10)
+
+    # places
+    def _meadow(self, n):
+        self.ground(n + "_g", "#5DBB56"); self.sky(n); self.hills(n)
+        for i, (x, y) in enumerate(((-6.2, 3.5), (6.5, 4.0), (-10, 9), (11, 10), (-2.5, 14), (3.5, 16))):
+            self.tree(f"{n}_t{i}", x, y, 3.6 + (0.8 if y > 8 else 0))
+        self.flowers(n)
+
+    def _park(self, n):
+        self._meadow(n)
+        for side in (-1, 1):
+            box(f"{n}_bench{side}", (1.6, 0.5, 0.12), (side * 6.5, 3.5, 0.55), None, mat("#B97A45", 0.7))
+            box(f"{n}_bback{side}", (1.6, 0.1, 0.5), (side * 6.5, 3.75, 0.9), None, mat("#B97A45", 0.7))
+        box(n + "_path", (3.0, 30, 0.01), (0, 10, 0.005), None, mat("#D8C3A0", 0.9), bevel=0)
+
+    def _garden(self, n):
+        self.ground(n + "_g", "#79B95A"); self.sky(n, clouds=True)
+        bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 4.0, 2.2), rotation=(math.pi / 2, 0, 0))
+        o = _new(bpy.context.object, n + "_house", None, mat("#EBD9BD", 0.9)); o.scale = (30, 4.4, 1)
+        box(n + "_door", (1.3, 0.1, 2.5), (0.0, 3.95, 1.25), None, mat("#7A4E2D", 0.6))
+        box(n + "_roofline", (30, 0.4, 0.25), (0, 3.9, 4.4), None, mat("#B5674A", 0.7))
+        self.tree(n + "_t1", -8, 3.2, 4.0); self.tree(n + "_t2", 8.5, 3.0, 3.6)
+        self.bush(n + "_b1", -4.5, 3.3, 1.2, "#F25C8A"); self.bush(n + "_b2", 4.8, 3.3, 1.1, "#FFD23F")
+        self.plant(n + "_p1", -2.2, 3.4); self.plant(n + "_p2", 2.4, 3.4)
+
+    def _jungle(self, n):
+        self.ground(n + "_g", "#5E9E48"); self.sky(n, top="#9ED6F5")
+        for i in range(14):
+            self.tree(f"{n}_t{i}", -20 + i * 3.1 + self.rng.uniform(-0.8, 0.8), 5 + self.rng.uniform(0, 7), self.rng.uniform(3.8, 5.5), dark=i % 2 == 0)
+        for i, x in enumerate((-8.5, 8.5)):
+            self.tree(f"{n}_n{i}", x, 1.0, 4.5)
+        cyl(n + "_pond", 2.2, 0.02, (5.5, 3.5, 0.01), None, mat("#5DA9D6", 0.05, coat=1.0))
+        self.bush(n + "_b1", -6, -1.5, 1.3); self.bush(n + "_b2", 6.5, -1.8, 1.2)
+        box(n + "_path", (2.6, 30, 0.01), (0, 10, 0.005), None, mat("#B5946A", 0.9), bevel=0)
+
+    def _street(self, n):
+        self.ground(n + "_road", "#8E8A84"); self.sky(n)
+        box(n + "_footpath", (40, 2.0, 0.15), (0, 3.2, 0.075), None, mat("#B9B4AA", 0.9), bevel=0.02)
+        cols = ("#F2D7A6", "#E7B7A0", "#CFE3C1", "#F5E6C8", "#D9C3E8", "#F3C98B")
+        x = -20.0
+        i = 0
+        while x < 20:
+            w, h = self.rng.uniform(3.0, 4.2), self.rng.uniform(3.8, 5.5)
+            box(f"{n}_house{i}", (w, 3.0, h), (x + w / 2, 5.8, h / 2), None, mat(cols[i % len(cols)], 0.9), bevel=0.05)
+            if i % 2 == 0:
+                box(f"{n}_shop{i}", (w * 0.8, 0.1, h * 0.4), (x + w / 2, 4.28, h * 0.2), None, mat("#5A3E2B", 0.8), bevel=0)
+                box(f"{n}_awn{i}", (w * 0.9, 1.0, 0.1), (x + w / 2, 3.9, h * 0.45), None, mat("#E4572E", 0.6), rot=(0.35, 0, 0))
+                for j in range(4):
+                    ball(f"{n}_fruit{i}_{j}", 0.18, (x + w * (0.25 + j * 0.17), 3.9, 0.45), (1, 1, 1), None, mat(("#F4A300", "#D7263D", "#6BAA3A", "#F4D35E")[j], 0.5), seg=12)
+            else:
+                box(f"{n}_door{i}", (w * 0.25, 0.1, h * 0.45), (x + w * 0.3, 4.28, h * 0.225), None, mat("#7A4E2D", 0.6))
+                box(f"{n}_win{i}", (w * 0.3, 0.1, h * 0.25), (x + w * 0.7, 4.28, h * 0.6), None, mat("#8FC6E8", 0.2, emit=0.4))
+            x += w + 0.05
+            i += 1
+        cyl(n + "_pole", 0.08, 7, (4.5, 3.6, 3.5), None, mat("#555555", 0.5, metal=0.5))
+        for j in range(8):
+            box(f"{n}_dash{j}", (1.2, 0.15, 0.01), (-14 + j * 4, -0.5, 0.005), None, mat("#F2F2F2", 0.5), bevel=0)
+
+    def _beach(self, n):
+        self.ground(n + "_sand", "#F7DC9C"); self.sky(n, top="#5EC8FF")
+        bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 18, 0.02))
+        o = _new(bpy.context.object, n + "_sea", None, mat("#2E9CDB", 0.05, coat=1.0)); o.scale = (200, 24, 1)
+        cyl(n + "_umb", 0.05, 2.6, (-6, 2.5, 1.3), None, mat("#FFFFFF", 0.5))
+        cone(n + "_umbtop", 1.4, 0.6, (-6, 2.5, 2.7), None, mat("#FF5A5F", 0.6))
+
+    def _night(self, n):
+        self.ground(n + "_g", "#234A5E"); self.hills(n, "#2E3B7A", "#27406B")
+        bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 40, 10), rotation=(math.pi / 2, 0, 0))
+        o = _new(bpy.context.object, n + "_sky", None, mat("#1B1F5E", 1.0, emit=1.0)); o.scale = (160, 60, 1)
+        ball(n + "_moon", 2.0, (14, 38, 16), (1, 1, 1), None, mat("#FFF4C2", 0.5, emit=4.0))
+        for i in range(60):
+            ball(f"{n}_star{i}", 0.12, (self.rng.uniform(-40, 40), 39, self.rng.uniform(6, 26)), (1, 1, 1), None, mat("#FFFDE0", 0.5, emit=8.0), seg=6)
+        self.tree(n + "_t1", -8.5, 2.5, 3.4, dark=True); self.tree(n + "_t2", 8.8, 3, 3.4, dark=True)
+
+    def _rain(self, n):
+        self.ground(n + "_g", "#5E9E58"); self.sky(n, top="#8C9AAD", sun=False); self.hills(n, "#6FA86A", "#5E9E58")
+        for i in range(3):
+            cyl(f"{n}_puddle{i}", 1.0, 0.02, (-5 + i * 5, -1.2, 0.01), None, mat("#9BB8E8", 0.05, coat=1.0))
+        self.tree(n + "_t1", -8.5, 2.5, 3.4)
+
+    def _snow(self, n):
+        self.ground(n + "_g", "#F4F9FF"); self.sky(n, top="#9FCBFF"); self.hills(n, "#FFFFFF", "#EEF4FF")
+        for i in range(8):
+            x = -16 + i * 4.5
+            for lv in range(3):
+                cone(f"{n}_pine{i}_{lv}", 1.2 - lv * 0.3, 1.4, (x, 6 + (i % 2) * 2, 1.2 + lv * 0.8), None, mat("#2F8F5B", 0.8))
+
+    def _living(self, n):
+        self.room(n, "#F3E2C7", "#C79A6A")
+        cyl(n + "_rug", 3.6, 0.02, (0, 0.2, 0.01), None, mat("#B5473A", 0.95))
+        sofa = mat("#5C7FA3", 0.85)
+        box(n + "_sofa_base", (4.2, 1.2, 0.6), (-0.3, 2.4, 0.4), None, sofa, bevel=0.15)
+        box(n + "_sofa_back", (4.2, 0.4, 1.0), (-0.3, 2.9, 1.0), None, sofa, bevel=0.15)
+        for side in (-1, 1):
+            box(f"{n}_sofa_arm{side}", (0.4, 1.2, 0.8), (-0.3 + side * 2.2, 2.4, 0.6), None, sofa, bevel=0.15)
+        for k in range(3):
+            box(f"{n}_cush{k}", (1.25, 1.0, 0.25), (-1.65 + k * 1.35, 2.3, 0.8), None, mat("#6A8DB2", 0.85), bevel=0.1)
+        box(n + "_tvstand", (2.0, 0.6, 0.7), (7.0, 2.6, 0.35), None, mat("#8A5A2B", 0.6))
+        box(n + "_tv", (1.9, 0.12, 1.1), (7.0, 2.7, 1.35), None, mat("#151515", 0.2), bevel=0.02)
+        box(n + "_screen", (1.75, 0.02, 0.95), (7.0, 2.63, 1.35), None, mat("#2E4A6B", 0.1, emit=0.6), bevel=0)
+        box(n + "_frame", (1.6, 0.08, 1.1), (-4.5, 3.12, 3.6), None, mat("#8A5A2B", 0.6))
+        box(n + "_pic", (1.4, 0.02, 0.9), (-4.5, 3.07, 3.6), None, mat("#9ED0F0", 0.6, emit=0.2), bevel=0)
+        self.plant(n + "_plant", -7.5, 2.6)
+
+    def _room(self, n):
+        self._living(n)
+
+    def _kitchen(self, n):
+        self.room(n, "#FFF3DC", "#CDB79A", window=True)
+        wood = mat("#B97A45", 0.6)
+        box(n + "_counter", (16, 1.2, 1.3), (-1.5, 2.55, 0.65), None, wood, bevel=0.05)
+        box(n + "_top", (16.2, 1.35, 0.1), (-1.5, 2.5, 1.33), None, mat("#9E9E9E", 0.3), bevel=0.02)
+        for k in range(6):
+            box(f"{n}_cab{k}", (1.6, 0.05, 1.0), (-8.5 + k * 2.0, 1.92, 0.65), None, mat("#C98B52", 0.6), bevel=0.02)
+            ball(f"{n}_knob{k}", 0.05, (-7.9 + k * 2.0, 1.88, 0.9), (1, 1, 1), None, mat("#6B4A2E", 0.4), seg=8)
+        for k in range(4):
+            box(f"{n}_upper{k}", (1.8, 0.6, 1.2), (-8 + k * 2.1, 2.9, 4.3), None, mat("#C98B52", 0.6), bevel=0.05)
+        box(n + "_stove", (1.6, 0.9, 0.12), (-3.5, 2.5, 1.43), None, mat("#2A2A2A", 0.3))
+        cyl(n + "_pot", 0.35, 0.45, (-3.9, 2.5, 1.72), None, mat("#B0B4B8", 0.25, metal=0.8))
+        cyl(n + "_cooker", 0.3, 0.55, (-3.1, 2.5, 1.77), None, mat("#D0D3D6", 0.25, metal=0.8))
+        box(n + "_fridge", (1.4, 1.1, 3.2), (7.8, 2.4, 1.6), None, mat("#F0F3F5", 0.3), bevel=0.1)
+        cyl(n + "_jar", 0.2, 0.5, (0.8, 2.5, 1.63), None, mat("#E0C080", 0.3, coat=0.8))
+        box(n + "_table", (2.6, 1.4, 0.12), (-0.5, -1.6, 1.2), None, wood) if False else None
+
+    def _bedroom(self, n):
+        self.room(n, "#DCEBFF", "#C9A27A", sky="#8FD3FF")
+        box(n + "_bed", (3.4, 2.0, 0.6), (-5.5, 2.0, 0.45), None, mat("#8A5A2B", 0.6), bevel=0.1)
+        box(n + "_mattress", (3.3, 1.9, 0.35), (-5.5, 2.0, 0.9), None, mat("#FFFFFF", 0.8), bevel=0.12)
+        box(n + "_blanket", (2.4, 1.95, 0.2), (-5.0, 2.0, 1.05), None, mat("#FF8FB8", 0.8), bevel=0.1)
+        box(n + "_pillow", (0.9, 1.3, 0.3), (-6.6, 2.0, 1.15), None, mat("#FFF4C2", 0.8), bevel=0.12)
+        cyl(n + "_lampbase", 0.12, 0.9, (6.5, 2.6, 0.45), None, mat("#8A5A2B", 0.6))
+        cone(n + "_shade", 0.45, 0.5, (6.5, 2.6, 1.1), None, mat("#FFE8A8", 0.6, emit=1.5))
+        bpy.ops.object.light_add(type="POINT", location=(6.5, 2.2, 1.2))
+        _new(bpy.context.object, n + "_lamp", None).data.energy = 60
+        ball(n + "_moonwin", 0.25, (3.1, 3.05, 3.8), (1, 0.2, 1), None, mat("#FFF4C2", 0.5, emit=3))
+
+    def _party(self, n):
+        self.room(n, "#FFD6E8", "#E8A0C0", window=False)
+        cols = ("#FF4D4D", "#FFD43B", "#4AA3FF", "#3EC98A", "#B98CFF", "#FF9F1C")
+        for i in range(24):
+            x = -11 + i * 0.95
+            z = 4.8 - math.sin(i / 23 * math.pi) * 0.6
+            cone(f"{n}_flag{i}", 0.3, 0.55, (x, 3.1, z), None, mat(cols[i % len(cols)], 0.7), rot=(math.pi, 0, 0))
+        for i in range(8):
+            x = -8 + i * 2.3
+            ball(f"{n}_bal{i}", 0.4, (x, 2.9, 2.8 + (i % 3) * 0.5), (1, 1, 1.2), None, mat(cols[i % len(cols)], 0.15, coat=1.0))
+        box(n + "_table", (3.0, 1.2, 0.1), (5.5, 2.4, 1.1), None, mat("#FFFFFF", 0.6))
+        cyl(n + "_cake", 0.5, 0.5, (5.5, 2.4, 1.4), None, mat("#FF8FB8", 0.6))
+
+    def _bathroom(self, n):
+        self.room(n, "#D8F3FF", "#A8D8EA", window=False)
+        box(n + "_tub", (3.2, 1.4, 0.9), (-5.5, 2.3, 0.45), None, mat("#FFFFFF", 0.2), bevel=0.25)
+
+    def _school(self, n):
+        self.room(n, "#E7F0D9", "#D6B48A")
+        box(n + "_board", (6.0, 0.1, 2.6), (-1.5, 3.12, 3.2), None, mat("#8A5A2B", 0.6))
+        box(n + "_chalk", (5.7, 0.05, 2.3), (-1.5, 3.06, 3.2), None, mat("#2F4F3A", 0.8), bevel=0)
+        for i in range(4):
+            box(f"{n}_desk{i}", (1.8, 0.9, 0.1), (-6 + i * 4, 2.2, 1.0), None, mat("#B97A45", 0.6))
+            for sd in (-1, 1):
+                box(f"{n}_dleg{i}{sd}", (0.1, 0.1, 1.0), (-6 + i * 4 + sd * 0.8, 2.2, 0.5), None, mat("#6B4A2E", 0.6), bevel=0)
+
+
+# ------------------------------------------------------------------ props as image cards
+class PropCards:
+    """Every other prop (cake, ball, balloon, kite, car, toys...) is drawn by the 2D engine onto a transparent
+    picture and shown on a card standing in the 3D world (always facing the camera)."""
+
+    def __init__(self, tmp):
+        self.tmp, self.cards = tmp, {}
+
+    def get(self, kind, color, baby=False):
+        key = (kind, color)
+        if key in self.cards:
+            return self.cards[key]
+        S = 512
+        surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, S, S)
+        ctx = cairo.Context(surf)
+        draw.draw_prop(ctx, kind, S / 2, S * 0.98, S * 0.5, 0.5, color or "red", {"baby": baby, "facing": 1})
+        path = os.path.join(self.tmp, f"card_{len(self.cards)}.png")
+        surf.write_to_png(path)
+        img = bpy.data.images.load(path)
+        m = bpy.data.materials.new(f"card{len(self.cards)}")
+        m.use_nodes = True
+        nt = m.node_tree
+        b = nt.nodes["Principled BSDF"]
+        tx = nt.nodes.new("ShaderNodeTexImage"); tx.image = img
+        nt.links.new(tx.outputs["Color"], b.inputs["Base Color"])
+        nt.links.new(tx.outputs["Alpha"], b.inputs["Alpha"])
+        b.inputs["Roughness"].default_value = 0.7
+        try:
+            m.blend_method = "HASHED"
+        except Exception:
+            pass
+        bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 0, 0), rotation=(math.pi / 2, 0, 0))
+        o = bpy.context.object
+        o.name = f"card_{kind}_{len(self.cards)}"
+        o.data.materials.append(m)
+        # the card's bottom-centre is the prop's ground point
+        for v in o.data.vertices:
+            v.co.z += 0.5 if False else 0
+            v.co.y += 0.5
+        o.hide_render = True
+        self.cards[key] = o
+        return o
+
+
+# ------------------------------------------------------------------ the renderer
+class Stage3D:
+    def __init__(self, story, fmt, scene_range, size, tmp):
+        self.r2d = engine.Renderer(story, fmt, scene_range, size)
+        self.story = story
+        self.vertical = self.r2d.vertical
+        self.tmp = tmp
+        bpy.ops.wm.read_factory_settings(use_empty=True)
+        sc = bpy.context.scene
+        self.sc = sc
+        W, H = self.r2d.W, self.r2d.H
+        k = float(os.environ.get("BUBU_3D_SCALE", "0.42"))
+        sc.render.resolution_x, sc.render.resolution_y = int(W * k) // 2 * 2, int(H * k) // 2 * 2
+        sc.render.engine = "CYCLES"
+        sc.cycles.samples = SAMPLES
+        sc.cycles.use_adaptive_sampling = True
+        sc.cycles.use_denoising = True
+        sc.cycles.max_bounces = 2
+        sc.cycles.diffuse_bounces = 1
+        sc.cycles.glossy_bounces = 1
+        sc.cycles.transmission_bounces = 0
+        sc.cycles.volume_bounces = 0
+        sc.cycles.transparent_max_bounces = 2
+        sc.cycles.use_fast_gi = True  # ambient-occlusion style bounce light: about 2x faster, looks the same here
+        sc.cycles.fast_gi_method = "REPLACE"
+        sc.cycles.ao_bounces_render = 1
+        sc.cycles.caustics_reflective = sc.cycles.caustics_refractive = False
+        sc.render.use_persistent_data = True
+        sc.view_settings.view_transform = "Standard"
+        sc.view_settings.look = "None"
+        sc.render.image_settings.file_format = "PNG"
+        world = bpy.data.worlds.new("w"); sc.world = world; world.use_nodes = True
+        world.light_settings.ao_factor = 1.0
+        world.light_settings.distance = 3.0
+        self.bgnode = world.node_tree.nodes["Background"]
+        self.bgnode.inputs[1].default_value = 0.9
+        bpy.ops.object.light_add(type="SUN", rotation=(math.radians(50), math.radians(10), math.radians(-35)))
+        self.sun = bpy.context.object; self.sun.data.energy = 4.0; self.sun.data.angle = math.radians(8)
+        bpy.ops.object.light_add(type="AREA", location=(0, -9, 6), rotation=(math.radians(60), 0, 0))
+        self.fill = bpy.context.object; self.fill.data.energy = 600; self.fill.data.size = 10
+        bpy.ops.object.camera_add(location=(0, -12, 2.4))
+        self.cam = bpy.context.object
+        sc.camera = self.cam
+        self.cam.data.sensor_fit = "HORIZONTAL"
+        self.cam.data.sensor_width = 36
+        self.sets = Sets(int(story.get("seed", 7)))
+        self.cards = PropCards(tmp)
+        self.actors = {}
+        cast = story.get("cast") or {}
+        names = set()
+        for s in self.r2d.scenes:
+            names |= set((s.get("characters") or {}).keys())
+        for nm in sorted(names):
+            look = cast.get(nm)
+            if look is None:
+                look = {"dudi": dict(kid=1, skin="#E8B48A", hair="spiky", shirt="#FF4D4D", pants="#2E4C9E", shoes="#FFD43B"),
+                        "damdam": dict(kid=1, skin="#F2C9A0", hair="ponytail", shirt="#B98CFF", dress=True, shoes="#FF6FAE")}.get(nm)
+            if look is None:
+                continue
+            if look.get("animal") and look["animal"] in ANIMAL_LOOK:
+                self.actors[nm] = Animal(nm, look["animal"], scale=float(look.get("scale", 0.62)) * 1.6)
+            elif look.get("animal"):
+                continue
+            elif look.get("kid") or look.get("grown"):
+                self.actors[nm] = Person(nm, look)
+        for a in self.actors.values():
+            set_hidden(a.objs, True)
+        self.animals = {}  # prop animals (the lion, the cow...)
+        self.cur_bg = None
+        self.vis = set()
+
+    # mapping 2D -> 3D
+    def X(self, x):
+        if self.vertical:  # Shorts: the tall frame is narrow, so the story's x is squeezed like the 2D engine does
+            v = 0.5 + (x - 0.5) * 1.4
+            if 0.0 <= x <= 1.0:
+                v = min(0.97, max(0.03, v))
+            return (v - 0.5) * 3.9
+        return (x - 0.5) * 2 * HALF
+
+    def camera(self, scn, t):
+        cam = scn.get("camera", {})
+        d = scn["duration"]
+        z = keyframes(cam.get("zoom"), t, d, 1.0)
+        fx, fy = cam.get("focus", [0.5, 0.65])
+        if cam.get("focus_x"):
+            fx = keyframes(cam["focus_x"], t, d, fx)
+        if self.vertical:
+            width = 4.2
+            fy = max(fy, 0.66)
+        else:
+            width = 7.6
+        width /= max(z, 0.3)
+        dist = 12.0
+        self.cam.data.lens = 36 * dist / width
+        cx = self.X(fx) * (1 - 1 / max(z, 1e-3))
+        cz = 2.15 + (0.62 - fy) * 3.0 * (1 - 1 / max(z, 1e-3))
+        if self.vertical:
+            cz += 0.25
+        shake = (math.sin(t * 50) * 0.04, math.cos(t * 43) * 0.04) if cam.get("shake") else (0, 0)
+        self.cam.location = (cx + shake[0], -dist, cz + shake[1] + 0.35)
+        self.cam.rotation_euler = (math.radians(86), 0, 0)
+
+    def show_bg(self, kind):
+        if kind == self.cur_bg:
+            return
+        for k, objs in self.sets.made.items():
+            set_hidden(objs, True)
+        objs = self.sets.get(kind)
+        set_hidden(objs, False)
+        night = kind == "night"
+        self.bgnode.inputs[0].default_value = hexc("#22265E") if night else (hexc("#CFE8FF") if kind in OUTDOOR else hexc("#FFF4E0"))
+        self.bgnode.inputs[1].default_value = 0.35 if night else 0.9
+        self.sun.data.energy = 0.6 if night else (4.0 if kind in OUTDOOR else 3.0)
+        self.sun.data.color = (0.7, 0.78, 1.0) if night else (1.0, 0.97, 0.9)
+        self.fill.data.energy = 300 if night else 600
+        self.cur_bg = kind
+
+    def frame(self, T, path):
+        r = self.r2d
+        scn = r.scenes[-1]
+        for s in r.scenes:
+            if s["_t0"] <= T < s["_t0"] + s["duration"]:
+                scn = s
+                break
+        t = T - scn["_t0"]
+        d = scn["duration"]
+        self.show_bg(scn.get("background", "meadow"))
+        self.camera(scn, t)
+        chars = scn.get("characters", {})
+        visible = set()
+        names = list(chars.keys())
+        for name, ch in chars.items():
+            a = self.actors.get(name)
+            if a is None:
+                continue
+            if ("enter" in ch and t < ch["enter"]) or ("exit" in ch and t > ch["exit"]):
+                continue
+            visible.add(name)
+            x = keyframes(ch.get("x", 0.5), t, d, 0.5)
+            x2 = keyframes(ch.get("x", 0.5), min(d, t + 0.08), d, 0.5)
+            walking = abs(x2 - x) > 0.002
+            action, tl = active_item(ch.get("actions"), t, "idle")
+            ph = (sum(map(ord, name)) % 100) / 10
+            st = animate(action, tl, T, 1.0, ph)
+            st["_s"] = 1.0
+            mood, _ = active_item(ch.get("mood"), t, ACTION_MOOD.get(action, "happy"))
+            if action in ACTION_MOOD and not ch.get("mood"):
+                mood = ACTION_MOOD[action]
+            st["mood"] = mood
+            facing = ch.get("facing", 1)
+            if isinstance(facing, list):
+                facing, _ = active_item(facing, t, 1)
+            if walking:
+                facing = 1 if x2 > x else -1
+            bp = (T + ph * 0.37) % 3.4
+            st["blink"] = 1.0 if bp < 0.12 else 0.0
+            if action == "spin":
+                st["_spin"] = tl * 9
+            depth = ch.get("depth", 0)
+            Y = -0.35 * depth
+            yoff = keyframes(ch.get("y"), t, d, 0.0) * 5.4
+            if isinstance(a, Person):
+                a.pose(self.X(x), Y, st, T, facing, walking, r.mouth_at(name, T))
+                if yoff:
+                    a.root.location.z += yoff
+            else:
+                a.pose(self.X(x), Y - 0.3, T, facing, walking, mood, st["blink"], st.get("lift", 0) * 1.2)
+        for name, a in self.actors.items():
+            show = name in visible
+            if show != (name in self.vis):
+                set_hidden(a.objs, not show)
+            if isinstance(a, Person) and show:  # open mouth or smile, as decided in pose()
+                a.mouth.hide_render = not a._talk
+                a.smile.hide_render = a._talk
+        self.vis = visible
+        # props
+        for o in list(self.cards.cards.values()):
+            o.hide_render = True
+        for an in self.animals.values():
+            set_hidden(an.objs, True)
+        for i, pr in enumerate(scn.get("props", [])):
+            if t < pr.get("start", 0) or t > pr.get("end", d):
+                continue
+            if pr.get("pop_at") is not None and t >= pr["pop_at"]:
+                continue
+            kind = pr.get("type", "ball")
+            size = keyframes(pr.get("size"), t, d, 0.15)
+            x = keyframes(pr.get("x", 0.5), t, d, 0.5)
+            x2 = keyframes(pr.get("x", 0.5), min(d, t + 0.08), d, 0.5)
+            yv = pr.get("y")
+            z = 0.0 if yv is None else (1 - keyframes(yv, t, d, 0.5)) * 5.4 - 0.7
+            tl = t - pr.get("start", 0)
+            m = pr.get("motion")
+            if m == "bounce":
+                z += abs(math.sin(tl * 4)) * 0.6
+            elif m == "float":
+                z += math.sin(tl * 2) * 0.1
+            X, Y = self.X(x), -0.9
+            hb = pr.get("held_by")
+            if hb and hb in self.actors and hb in visible:
+                a = self.actors[hb]
+                X = a.root.location.x + pr.get("hand", 1) * 0.45
+                Y = a.root.location.y - 0.3
+                z = (a.H * 0.45 if isinstance(a, Person) else 0.5) + (1.4 if kind == "balloon" else 0)
+            k2 = ALIASES.get(kind, kind)
+            if k2 in ANIMAL_LOOK:
+                key = f"prop{k2}{'b' if pr.get('baby') else 'm'}"
+                if key not in self.animals:
+                    self.animals[key] = Animal(key, k2, baby=bool(pr.get("baby")), scale=size / 0.15 * 1.5 * (1 / 0.62 if pr.get("baby") else 1) * 0.62 / 0.62)
+                an = self.animals[key]
+                set_hidden(an.objs, False)
+                walking = abs(x2 - x) > 0.002
+                facing = (1 if x2 > x else -1) if walking else (1 if x < 0.5 else -1)
+                an.pose(X, 0.2, T, facing, walking, "happy", 1.0 if (T % 3.7) < 0.12 else 0.0)
+                continue
+            card = self.cards.get(kind, pr.get("color"), bool(pr.get("baby")))
+            card.hide_render = False
+            sz = size * 5.4 * 2.0
+            card.scale = (sz, sz, sz)
+            card.location = (X, Y, z - (sz * 0.02))
+            appear = max(0.02, min(1.0, tl / 0.2)) if pr.get("pop_in", True) else 1.0
+            card.scale = (sz * appear,) * 3
+            card.rotation_euler = (math.pi / 2 - math.radians(4), (tl * 4) if m == "spin" else 0, 0)
+        self.sc.render.filepath = path
+        bpy.ops.render.render(write_still=True)
+
+
+def _overlay_frame(r2d, ctx, T):
+    ctx.save(); ctx.set_operator(cairo.OPERATOR_CLEAR); ctx.paint(); ctx.restore()
+    r2d.frame(ctx, T, overlay=True)
+
+
+def render(story, out_path, fmt="long", scene_range=None, size=None, crf=21, budget_s=None):
+    """Same arguments as engine.render. Returns the video's length in seconds."""
+    tmp = tempfile.mkdtemp(prefix="b3d_")
+    st = Stage3D(story, fmt, scene_range, size, tmp)
+    r = st.r2d
+    wav = os.path.join(tmp, "a.wav")
+    r.soundtrack(wav)
+    n = int(round(r.total * FPS3D))
+    t0 = time.time()
+    budget = budget_s or float(os.environ.get("BUBU_3D_BUDGET", "0") or 0)
+    for i in range(n):
+        st.frame(i / FPS3D, os.path.join(tmp, f"f_{i:05d}.png"))
+        if i == 24 and budget:
+            per = (time.time() - t0) / 25
+            if per * n > budget:  # running late: fewer samples, smaller picture (still 3D)
+                st.sc.cycles.samples = max(3, SAMPLES // 2)
+                st.sc.render.resolution_percentage = 75
+                print(f"3d: {per:.2f}s/frame is too slow for {n} frames, using fewer samples")
+        if i % 200 == 0:
+            print(f"3d frame {i}/{n} {time.time() - t0:.0f}s", flush=True)
+    W, H = r.W, r.H
+    # the 2D overlay (words, sparkles, logo, transitions) is drawn at full size over the scaled-up 3D picture
+    cmd = ["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS3D), "-i", os.path.join(tmp, "f_%05d.png"),
+           "-f", "rawvideo", "-pix_fmt", "bgra", "-s", f"{W}x{H}", "-r", str(FPS3D), "-i", "-", "-i", wav,
+           "-filter_complex", f"[0]scale={W}:{H}:flags=lanczos,eq=saturation=1.12:contrast=1.03[b];[b][1]overlay=format=auto[v]",
+           "-map", "[v]", "-map", "2:a", "-c:v", "libx264", "-preset", "veryfast", "-crf", str(crf), "-pix_fmt", "yuv420p",
+           "-c:a", "aac", "-b:a", "192k", "-af", "loudnorm=I=-15:TP=-1.5:LRA=11", "-shortest", "-movflags", "+faststart", out_path]
+    p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
+    surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
+    ctx = cairo.Context(surf)
+    for i in range(n):
+        _overlay_frame(r, ctx, i / FPS3D)
+        surf.flush()
+        p.stdin.write(bytes(surf.get_data()))
+    p.stdin.close()
+    p.wait()
+    print(f"3d render done: {n} frames in {time.time() - t0:.0f}s -> {out_path}")
+    return r.total
+
+
+def still(story, T, path, fmt="long", size=None, scene_range=None, title=None, samples=48):
+    """One 3D picture (thumbnails), at full size and more samples, with the 2D title on top."""
+    tmp = tempfile.mkdtemp(prefix="b3s_")
+    st = Stage3D(story, fmt, scene_range, size, tmp)
+    st.r2d.envs = {}
+    st.sc.render.resolution_x, st.sc.render.resolution_y = st.r2d.W, st.r2d.H
+    st.sc.cycles.samples = samples
+    raw = os.path.join(tmp, "s.png")
+    st.frame(T, raw)
+    base = cairo.ImageSurface.create_from_png(raw)
+    W, H = st.r2d.W, st.r2d.H
+    surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
+    ctx = cairo.Context(surf)
+    ctx.set_source_surface(base, 0, 0); ctx.paint()
+    st.r2d.frame(ctx, T, overlay=True)
+    if title:
+        engine.bubble_text(ctx, title, W * 0.5, H * 0.16, st.r2d.u * 0.16, "#FF4D4D", 1.0, max_w=W * 0.9)
+    surf.write_to_png(path)

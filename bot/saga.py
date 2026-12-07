@@ -1347,7 +1347,7 @@ def tags(story, brand, kind):
     return res
 
 
-def thumb(story, out_jpg):
+def thumb(story, out_jpg, three_d=False):
     """Bunty and Pari big, the thing of the day in the middle, 1-2 big words."""
     import subprocess
     import engine
@@ -1361,7 +1361,7 @@ def thumb(story, out_jpg):
     sc = {"duration": 3, "background": PLACES.get(S["genre"], ["room"])[0], "camera": {"zoom": [1.3, 1.3], "focus": [0.5, 0.66]},
           "burst": True,
           "characters": {"dudi": {"x": 0.25, "size": 1.12, "actions": [[0, "surprised"]], "mood": [[0, face]], "look": [0.8, 0]},
-                         "damdam": {"x": 0.75, "size": 1.12, "facing": -1, "actions": [[0, "jump" if face != "sad" else "idle"]], "mood": [[0, "laugh" if face != "sad" else "sad"]]}},
+                         "damdam": {"x": 0.75, "size": 1.12, "facing": -1, "actions": [[0, "jump" if face != "sad" else "idle"]], "mood": [[0, "happy" if face != "sad" else "sad"]]}},
           "props": [p], "effects": [], "transition": "none"}
     if S["genre"] in ("surprise", "sach", "chashma", "zamana"):
         who = "dadi" if S["genre"] != "sach" else "ammi"
@@ -1369,7 +1369,15 @@ def thumb(story, out_jpg):
         sc["characters"]["damdam"]["x"] = 0.84
     png = out_jpg[:-4] + ".png"
     st = {"title": "", "music": "happy", "seed": story.get("seed", 1), "scenes": [sc], "cast": story.get("cast"), "intro": False, "outro": False}
-    engine.still(st, 1.2, png, "long", size=(1280, 720), title=S["title"]["thumb"])
+    if three_d:
+        try:
+            import render3d
+            render3d.still(st, 1.2, png, "long", size=(1280, 720), title=S["title"]["thumb"])
+        except Exception as e:  # never lose a thumbnail
+            print("3D thumbnail failed, 2D used:", repr(e))
+            engine.still(st, 1.2, png, "long", size=(1280, 720), title=S["title"]["thumb"])
+    else:
+        engine.still(st, 1.2, png, "long", size=(1280, 720), title=S["title"]["thumb"])
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", png, "-vf", "eq=saturation=1.3:contrast=1.08:brightness=0.02,unsharp=5:5:0.6",
                     "-q:v", "3", out_jpg], check=True)
     return out_jpg

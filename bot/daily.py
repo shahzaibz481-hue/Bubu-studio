@@ -140,6 +140,20 @@ def render_compilation(eps, out, path, max_mb=280):
     return chapters, subs
 
 
+def render_video(cfg, story, path, fmt, scene_range=None, crf=21, budget_s=None):
+    """3D (Blender, studio/render3d.py) when config.json says "renderer": "3d"; the 2D engine if 3D fails,
+    so a day's batch is never lost."""
+    if cfg.get("renderer") == "3d":
+        try:
+            import render3d
+            return render3d.render(story, path, fmt, scene_range, crf=crf, budget_s=budget_s)
+        except Exception as e:
+            import traceback
+            traceback.print_exc()
+            print("3D render failed, falling back to 2D:", repr(e))
+    return engine.render(story, path, fmt, scene_range, crf=crf)
+
+
 def weekly_compilation(out, max_min=30):
     """Sunday: the week's main episodes back to back (up to ~30 min) for long watch time. -> (file, chapters, seconds)"""
     d = load(os.path.join(ROOT, "docs", "batches.json"), {})
@@ -533,7 +547,7 @@ def make_saga_batch(cfg, brand, today, batch, seed, seed_bump, history, out, voi
 
     # Editor
     files = {}
-    engine.render(main, os.path.join(out, "main.mp4"), "long", crf=24)
+    render_video(cfg, main, os.path.join(out, "main.mp4"), "long", crf=24, budget_s=float(cfg.get("budget_main_s", 9000)))
     files["main"] = "main.mp4"
     srts = {"main": narrate.timed_lines(main, "long")}
     wk = None
@@ -547,12 +561,12 @@ def make_saga_batch(cfg, brand, today, batch, seed, seed_bump, history, out, voi
         if len(files) >= int(cfg.get("items_per_day", 3)) - (1 if wk else 0):
             break
         key = f"short{i + 1}"
-        engine.render(st, os.path.join(out, key + ".mp4"), "short")
+        render_video(cfg, st, os.path.join(out, key + ".mp4"), "short", budget_s=float(cfg.get("budget_short_s", 1500)))
         files[key] = key + ".mp4"
         srts[key] = narrate.timed_lines(st, "short")
         story_of[key] = st
     try:
-        saga.thumb(main, os.path.join(out, "thumb.jpg"))
+        saga.thumb(main, os.path.join(out, "thumb.jpg"), three_d=cfg.get("renderer") == "3d")
     except Exception as e:  # never lose a batch over a thumbnail
         print("thumb fallback:", e)
         png = os.path.join(out, "thumb.png")
