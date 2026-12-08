@@ -118,7 +118,8 @@ def animate(action, tl, t, s, ph):
     elif action == "surprised":
         if tl < 0.4:
             st["lift"] = math.sin(tl / 0.4 * math.pi) * s * 0.2
-        st["arm_l"] = st["arm_r"] = 1.25
+        # Dec 8: a quick "oh!" with the hands up, then they relax (holding them out looked like a stiff T-pose)
+        st["arm_l"] = st["arm_r"] = 0.95 if tl < 1.0 else max(0.45, 0.95 - (tl - 1.0))
         st["antenna"] = math.sin(tl * 25) * 0.4 * max(0, 1 - tl)
     elif action == "sad":
         st["squash"] = (1.04, 0.95); st["arm_l"] = st["arm_r"] = -0.3; st["antenna"] = 0.9
