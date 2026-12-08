@@ -1,5 +1,13 @@
 # Bubu Toons Studio
 
+**Dec 2026, studio-v2 (free, no paid service):** the 3D picture was upgraded: a cinema camera at a child's eye level (3/4 view,
+depth of field, a slow push-in toward whoever talks, everybody always in frame), three-point lighting and AgX film colours,
+soft skin and cloth materials, colourful rooms, natural walking/breathing, characters that keep the same places in every scene,
+and listeners who turn to the speaker. Grown-ups have their own Urdu voices (Asad, Uzma, Gul). Frames are rendered at 30 fps,
+3D at 66% of 1080p then upscaled to a 1080p file (not native 4K), on 20 free GitHub machines that share the frames evenly.
+Every video passes a quality gate before approval (`bot/review.py`): size, frame rate, full decode, black or frozen picture,
+silence, loudness and clipping.
+
 **Dec 2026: every video is now a family story** (`bot/saga.py`, `"story_engine": "saga"` in `config.json`).
 The cast is Bunty (6), Pari (8), Dadi, Ammi, Abbu, Mano the cat and an animal friend from the neighbourhood, and each of them speaks in their own voice.
 Each day has 1 main story (about 3 min) and 2 Shorts (one joke each). On Sundays the week's stories are joined into one long video.
