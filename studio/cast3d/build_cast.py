@@ -97,6 +97,13 @@ class Char:
 
 def build(key, d):
     """d: the character sheet (proportions + colours)."""
+    # render3d resets Blender between videos (main, then the Shorts, on one machine): cached materials are gone then
+    for m_ in list(_M.values()):
+        try:
+            m_.name
+        except ReferenceError:
+            _M.clear()
+            break
     H = d["H"]; c = Char(); c.key = key; c.d = d
     hr = d["head_r"]; hz = H - hr * 1.02           # head centre
     nz = hz - hr * 0.95                             # neck
