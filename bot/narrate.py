@@ -259,7 +259,7 @@ class Voice:
 
     def make(self, line, prof=None):
         """-> (wav path, seconds). prof: a character's own voice {voice, rate, pitch, kid} (bot/saga.py)."""
-        text = line[self.script]
+        text = line[(prof or {}).get("script", self.script)] or line[self.script]  # studio-v2: Urdu voices read the Urdu line
         # Dec 8: "..." made Edge stop for a long breath in the middle of a line (owner: it talks haltingly)
         text = re.sub(r"\s*(\.\.\.|…)+\s*", ", ", text).strip(" ,") or text
         text = re.sub(r",\s*([!?।؟])", r"\1", text)
