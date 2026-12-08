@@ -541,7 +541,7 @@ class Sets:
         bpy.ops.mesh.primitive_plane_add(size=size, location=(0, size / 2 - 12, 0))
         _new(bpy.context.object, n, None, mat(color, 0.9))
 
-    def sky(self, n, top="#7EC8FF", sun=True, clouds=True):
+    def sky(self, n, top="#45AEFF", sun=True, clouds=True):
         bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 40, 10), rotation=(math.pi / 2, 0, 0))
         o = _new(bpy.context.object, n + "_sky", None, mat(top, 1.0, emit=1.0))
         o.scale = (160, 60, 1)
@@ -555,13 +555,13 @@ class Sets:
         for i in range(6):
             ball(f"{n}_hill{i}", 1, (-30 + i * 12, 28, -2), (11, 4, 4.2 + self.rng.uniform(0, 1.5)), None, mat(c1 if i % 2 else c2, 0.9), seg=24)
 
-    def flowers(self, n, count=40, area=(-9, 9, -2.5, 3)):
+    def flowers(self, n, count=110, area=(-9, 9, -2.5, 3)):  # owner: colourful
         cols = ("#FF6FAE", "#FFD43B", "#FFFFFF", "#B98CFF", "#FF8A3D")
         for i in range(count):
             x, y = self.rng.uniform(area[0], area[1]), self.rng.uniform(area[2], area[3])
-            if abs(x) < 5.5 and -1.5 < y < 1.2:
+            if (abs(x) < 5.5 and -1.5 < y < 1.2) or abs(x) < 1.8:  # not where the kids stand, not on the path
                 continue
-            ball(f"{n}_fl{i}", 0.07, (x, y, 0.06), (1, 1, 0.5), None, mat(cols[i % len(cols)], 0.5), seg=8)
+            ball(f"{n}_fl{i}", 0.1, (x, y, 0.08), (1, 1, 0.55), None, mat(cols[i % len(cols)], 0.45), seg=10)
 
     @staticmethod
     def wallpaper(base, stripe, key):
@@ -616,7 +616,7 @@ class Sets:
 
     # places
     def _meadow(self, n):
-        self.ground(n + "_g", "#5DBB56"); self.sky(n); self.hills(n)
+        self.ground(n + "_g", "#4FCB4C"); self.sky(n); self.hills(n, "#7FE07A", "#5AD45E")
         for i, (x, y) in enumerate(((-6.2, 3.5), (6.5, 4.0), (-10, 9), (11, 10), (-2.5, 14), (3.5, 16))):
             self.tree(f"{n}_t{i}", x, y, 3.6 + (0.8 if y > 8 else 0))
         self.flowers(n)
@@ -626,10 +626,10 @@ class Sets:
         for side in (-1, 1):
             box(f"{n}_bench{side}", (1.6, 0.5, 0.12), (side * 6.5, 3.5, 0.55), None, mat("#B97A45", 0.7))
             box(f"{n}_bback{side}", (1.6, 0.1, 0.5), (side * 6.5, 3.75, 0.9), None, mat("#B97A45", 0.7))
-        box(n + "_path", (3.0, 30, 0.01), (0, 10, 0.005), None, mat("#D8C3A0", 0.9), bevel=0)
+        box(n + "_path", (3.0, 30, 0.01), (0, 10, 0.005), None, mat("#F2C98A", 0.9), bevel=0)
 
     def _garden(self, n):
-        self.ground(n + "_g", "#79B95A"); self.sky(n, clouds=True)
+        self.ground(n + "_g", "#5CCB4E"); self.sky(n, clouds=True); self.flowers(n, 70, (-9, 9, 1.5, 3.2))
         bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 4.0, 2.2), rotation=(math.pi / 2, 0, 0))
         o = _new(bpy.context.object, n + "_house", None, mat("#EBD9BD", 0.9)); o.scale = (30, 4.4, 1)
         box(n + "_door", (1.3, 0.1, 2.5), (0.0, 3.95, 1.25), None, mat("#7A4E2D", 0.6))
@@ -861,7 +861,7 @@ class Stage3D:
                 break
             except TypeError:
                 pass
-        sc.view_settings.exposure = 0.0
+        sc.view_settings.exposure = float(os.environ.get("BUBU_3D_EXPOSURE", "0.15"))  # owner: brighter, more colourful
         sc.render.image_settings.file_format = "JPEG"  # 5x smaller than PNG: the frames travel between GitHub jobs
         sc.render.image_settings.quality = 93
         world = bpy.data.worlds.new("w"); sc.world = world; world.use_nodes = True
@@ -1194,7 +1194,7 @@ def assemble(story, out_path, fmt, frames_dir, scene_range=None, crf=21):
     W, H = r.W, r.H
     cmd = ["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS3D), "-i", os.path.join(frames_dir, "f_%05d.jpg"),
            "-f", "rawvideo", "-pix_fmt", "bgra", "-s", f"{W}x{H}", "-r", str(FPS3D), "-i", "-", "-i", wav,
-           "-filter_complex", f"[0]scale={W}:{H}:flags=lanczos,eq=saturation=1.12:contrast=1.03[b];[b][1]overlay=format=auto[v]",
+           "-filter_complex", f"[0]scale={W}:{H}:flags=lanczos,eq=saturation=1.3:contrast=1.04[b];[b][1]overlay=format=auto[v]",
            "-map", "[v]", "-map", "2:a", "-c:v", "libx264", "-preset", "veryfast", "-crf", str(crf), "-pix_fmt", "yuv420p",
            "-c:a", "aac", "-b:a", "192k", "-af", "loudnorm=I=-15:TP=-1.5:LRA=11", "-shortest", "-movflags", "+faststart", out_path]
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
