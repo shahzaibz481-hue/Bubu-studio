@@ -1118,6 +1118,11 @@ class Stage3D:
                 facing = (1 if x2 > x else -1) if walking else (1 if x < 0.5 else -1)
                 an.pose(X, 0.2, T, facing, walking, "happy", 1.0 if (T % 3.7) < 0.12 else 0.0)
                 continue
+            if not (hb and hb in self.actors and hb in visible):  # studio-v2: a prop never stands inside a character
+                for nm in visible:
+                    ax = self.actors[nm].root.location.x
+                    if abs(X - ax) < 0.55:
+                        X = ax + (0.55 if X >= ax else -0.55)
             card = self.cards.get(kind, pr.get("color"), bool(pr.get("baby")))
             card.hide_render = False
             sz = size * 5.4 * 2.0
