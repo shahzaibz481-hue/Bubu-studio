@@ -836,7 +836,10 @@ class Stage3D:
                         "damdam": dict(kid=1, skin="#F2C9A0", hair="ponytail", shirt="#B98CFF", dress=True, shoes="#FF6FAE")}.get(nm)
             if look is None:
                 continue
-            if look.get("animal") and look["animal"] in ANIMAL_LOOK:
+            if look.get("cast3d"):  # Munna & Mama: the permanent Bubu Toons characters (studio/cast3d)
+                from cast3d.actor import CastActor
+                self.actors[nm] = CastActor(look["cast3d"])
+            elif look.get("animal") and look["animal"] in ANIMAL_LOOK:
                 self.actors[nm] = Animal(nm, look["animal"], scale=float(look.get("scale", 0.62)) * 1.6)
             elif look.get("animal"):
                 continue
@@ -895,6 +898,18 @@ class Stage3D:
         self.fill.data.energy = 650 if night else 600
         self.cur_bg = kind
 
+    def scene_trees(self, scn):
+        """A story can ask for a real 3D tree in a scene ("trees": [x, ...]): a ball stuck in it, a clue on a branch."""
+        want = {round(float(x), 3) for x in scn.get("trees", [])}
+        if not hasattr(self, "_trees"):
+            self._trees = {}
+        for x in want - set(self._trees):
+            before = set(bpy.data.objects.keys())
+            self.sets.tree(f"st_tree{len(self._trees)}", self.X(x), 0.8, 4.0)
+            self._trees[x] = [bpy.data.objects[n] for n in set(bpy.data.objects.keys()) - before]
+        for x, objs in self._trees.items():
+            set_hidden(objs, x not in want)
+
     def frame(self, T, path):
         r = self.r2d
         scn = r.scenes[-1]
@@ -905,6 +920,7 @@ class Stage3D:
         t = T - scn["_t0"]
         d = scn["duration"]
         self.show_bg(scn.get("background", "meadow"))
+        self.scene_trees(scn)
         self.camera(scn, t)
         chars = scn.get("characters", {})
         visible = set()
@@ -939,7 +955,7 @@ class Stage3D:
             depth = ch.get("depth", 0)
             Y = -0.35 * depth
             yoff = keyframes(ch.get("y"), t, d, 0.0) * 5.4
-            if isinstance(a, Person):
+            if isinstance(a, Person) or hasattr(a, "rig"):
                 a.pose(self.X(x), Y, st, T, facing, walking, r.mouth_at(name, T))
                 if yoff:
                     a.root.location.z += yoff
@@ -949,7 +965,7 @@ class Stage3D:
             show = name in visible
             if show != (name in self.vis):
                 set_hidden(a.objs, not show)
-            if isinstance(a, Person) and show:  # open mouth or smile, as decided in pose()
+            if isinstance(a, Person) and show and not hasattr(a, "rig"):  # open mouth or smile, as decided in pose()
                 a.mouth.hide_render = not a._talk
                 a.smile.hide_render = a._talk
         self.vis = visible
@@ -981,7 +997,7 @@ class Stage3D:
                 a = self.actors[hb]
                 X = a.root.location.x + pr.get("hand", 1) * 0.45
                 Y = a.root.location.y - 0.3
-                z = (a.H * 0.45 if isinstance(a, Person) else 0.5) + (1.4 if kind == "balloon" else 0)
+                z = (a.H * 0.45 if (isinstance(a, Person) or hasattr(a, "rig")) else 0.5) + (1.4 if kind == "balloon" else 0)
             k2 = ALIASES.get(kind, kind)
             if k2 in ANIMAL_LOOK:
                 key = f"prop{k2}{'b' if pr.get('baby') else 'm'}"

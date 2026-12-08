@@ -1,7 +1,7 @@
 """Bubu Toons cast builder (prototype): Munna (girl, ~5) and Mama (her maternal uncle).
 Each body is ONE smooth fused mesh (parts -> voxel remesh -> smooth), rigged with an armature
 (automatic weights); eyes, brows, mouth and hair ride on the head bone."""
-import bpy, bmesh, math, sys, os
+import bpy, bmesh, math, sys, os  # noqa
 from mathutils import Vector
 
 def hexc(h):
@@ -197,9 +197,7 @@ def face(c, d):
         h1 = sphere(f"{key}_sh{s}", (s*ex - er*0.25, yb - er*0.26, ez + er*0.3), (er*0.2, er*0.04, er*0.2), 16); h1.data.materials.append(shine)
         h2 = sphere(f"{key}_sh2{s}", (s*ex + er*0.25, yb - er*0.26, ez - er*0.35), (er*0.09, er*0.03, er*0.09), 12); h2.data.materials.append(shine)
         for o in (e, i, p, h1, h2): bpy.ops.object.shade_smooth() if False else None
-        lid = sphere(f"{key}_lid{s}", (s*ex, yb + er*0.3, ez + er*1.25), (er*1.12, er*0.62, er*0.9), 32)
-        lid.data.materials.append(mat(key+"_skin", d["skin"]))
-        c.eyes.append(dict(white=e, iris=i, pupil=p, shine=(h1, h2), lid=lid, top=ez + er*1.25, open_z=ez + er*1.25))
+        c.eyes.append(dict(white=e, iris=i, pupil=p, shine=(h1, h2)))
         if d.get("lashes"):
             for k in range(3):
                 l = sphere(f"{key}_lash{s}{k}", (s*(ex + er*(0.55 + k*0.18)), yb + er*0.1, ez + er*(0.95 - k*0.25)),
@@ -211,7 +209,7 @@ def face(c, d):
         c.eyes[-1]["brow"] = br
         bl = sphere(f"{key}_blush{s}", (s*hr*0.55, -hr*0.72, hz - hr*0.36), (hr*0.17, hr*0.04, hr*0.1), 24)
         bl.rotation_euler = (0, 0, -s*0.55); bl.data.materials.append(mat("blush", "#FF8DA6", 0.6))
-        c.face += [e, i, p, h1, h2, lid, br, bl]
+        c.face += [e, i, p, h1, h2, br, bl]
     # mouth: a soft "D" smile (lower half of a flattened disc) with a tongue; shape keys open / wide
     mz = hz - hr*0.5; my = -hr*0.83
     bpy.ops.mesh.primitive_cylinder_add(vertices=48, radius=hr*0.2, depth=hr*0.05, location=(0, my, mz), rotation=(math.pi/2, 0, 0))
@@ -376,7 +374,7 @@ def mama_regions(c, H, hz, hr, sh, hip, sw, hw):
     return rule
 MAMA = dict(H=1.15, head_r=0.225, hip=0.4, shoulder_w=0.3, hip_w=0.17, depth=0.09, neck_r=0.042,
             arm=(0.16, 0.14), arm_r=0.042, leg=0.35, leg_r=0.055, shoe=(0.055, 0.09, 0.07), shoe_h=0.05,
-            voxel=0.006, skin="#F3CDB2", eye=0.28, eye_x=0.39, iris="#4A2A14", lashes=False,
+            voxel=0.006, skin="#EDC09E", eye=0.28, eye_x=0.39, iris="#4A2A14", lashes=False,
             hair="messy", hair_col="#2E1C12", hood="#1F4FC8",
             cloth=[("hoodie", "#1F4FC8", 0.8, 0.6), ("tshirt", "#FAFAFA", 0.8, 0.3), ("jeans", "denim:#2F4B7C", 0.85, 0.2),
                    ("white", "#FFFFFF", 0.5, 0.2), ("sneaker", "#2457D6", 0.45, 0.0)], regions=mama_regions)

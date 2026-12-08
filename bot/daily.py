@@ -145,6 +145,9 @@ PLAN = os.path.join(ROOT, "out", "plan.json")
 FRAMES = os.path.join(ROOT, "frames")
 
 
+FELL_BACK = []  # videos the 3D renderer could not make (reported to the owner, never hidden)
+
+
 def render_video(cfg, story, path, fmt, scene_range=None, crf=21, budget_s=None, key=None):
     """3D (Blender, studio/render3d.py) when config.json says "renderer": "3d"; the 2D engine if 3D fails,
     so a day's batch is never lost. In the "finish" job the 3D frames were already made by the parallel jobs."""
@@ -166,6 +169,7 @@ def render_video(cfg, story, path, fmt, scene_range=None, crf=21, budget_s=None,
             import traceback
             traceback.print_exc()
             print("3D render failed, falling back to 2D:", repr(e))
+            FELL_BACK.append(f"{key or os.path.basename(path)}: 3D failed ({e!r:.120}), made in 2D")
     return engine.render(story, path, fmt, scene_range, crf=crf)
 
 
@@ -247,6 +251,8 @@ def make_batch(seed_bump=0, dry=False):
     voice = narrate.Voice(ncfg, os.path.join(out, "tts")) if ncfg.get("enabled") else None
     episodes = bool(voice) and cfg.get("main_mode", "episode") == "episode"
     lo_min, hi_min = cfg.get("main_minutes", [4, 6])
+    if cfg.get("story_engine") == "munna" and voice:  # Dec 9 2026: Munna & Mama, the only two characters (bot/munna.py)
+        return make_munna_batch(cfg, brand, today, batch, seed, seed_bump, history, out, voice, dry)
     if cfg.get("story_engine") == "saga" and voice:  # Dec 2026: every video is a family story (bot/saga.py)
         return make_saga_batch(cfg, brand, today, batch, seed, seed_bump, history, out, voice, dry)
 
@@ -611,6 +617,8 @@ def make_saga_batch(cfg, brand, today, batch, seed, seed_bump, history, out, voi
 
     # Reviewer
     problems = {}
+    if FELL_BACK:
+        problems["renderer"] = FELL_BACK
     if voice.fallbacks:
         problems["narrator"] = f"{voice.fallbacks} lines used the backup robot voice (Edge TTS not reachable)"
     for key, fn in files.items():
@@ -686,6 +694,151 @@ def make_saga_batch(cfg, brand, today, batch, seed, seed_bump, history, out, voi
     save(STATE, state)
     history.append({"date": str(today), "batch": batch, "main": main["topic"], "shorts": [st["topic"] for st in shorts], "formats": formats,
                     "viral": why, "status": "waiting", "saga": {"genre": g, "thing": t, "shorts": [sg for sg, _ in plan["shorts"]]}})
+    save(HISTORY, history)
+    return out, meta
+
+
+def make_munna_batch(cfg, brand, today, batch, seed, seed_bump, history, out, voice, dry=False):
+    """Munna & Mama: 1 main story (2-3 min) + 2 Shorts (15-25 s, each a complete little story). Only these two
+    characters, always the same 3D models (studio/cast3d). Nothing posts without the owner's Approve."""
+    from . import munna as saga  # same shape as the saga batch below, Munna & Mama content
+    if PHASE == "finish":  # the stories, voices and research were made by the plan job
+        P = load(PLAN, {})
+        plan = P["plan"]
+        main, *shorts = [load(f, None) for f in P["stories"]]
+        voice.fallbacks = P.get("fallbacks", 0)
+    else:
+        plan = saga.plan_day(seed, today=today)
+        force = os.environ.get("BUBU_TOPIC", "").strip()
+        if force in saga.MAINS:
+            plan["main"] = force
+        print("munna plan:", plan)
+        main = saga.make(voice, seed, plan["main"], "main")
+        shorts = [saga.make(voice, seed + 13 * (i + 1), k, "short") for i, k in enumerate(plan["shorts"])]
+        for st in [main] + shorts:
+            st["brand"] = brand
+            if not dry:
+                saga.register(st, today)
+            save(os.path.join(out, st["topic"] + ".json"), st)
+        if PHASE == "plan":  # stop here: parallel jobs render the 3D frames, then the finish job goes on
+            save(PLAN, {"batch": batch, "seed_bump": seed_bump, "today": str(today), "plan": plan, "fallbacks": voice.fallbacks,
+                        "stories": [os.path.join(out, st["topic"] + ".json") for st in [main] + shorts]})
+            print("plan ready:", PLAN)
+            return out, None
+    why = {"main": "Munna & Mama: " + main["munna"]["category"]}
+
+    # Editor
+    files = {}
+    render_video(cfg, main, os.path.join(out, "main.mp4"), "long", crf=24, budget_s=float(cfg.get("budget_main_s", 9000)), key="main")
+    files["main"] = "main.mp4"
+    srts = {"main": narrate.timed_lines(main, "long")}
+    wk = None
+    if today.weekday() == 6 and cfg.get("weekly", True) and (not dry or os.environ.get("BUBU_WEEKLY_TEST")):
+        try:
+            wk = weekly_compilation(out)
+        except Exception as e:  # the normal set still goes out
+            print("weekly failed:", e)
+    story_of = {"main": main}
+    for i, st in enumerate(shorts):
+        if len(files) >= int(cfg.get("items_per_day", 3)) - (1 if wk else 0):
+            break
+        key = f"short{i + 1}"
+        render_video(cfg, st, os.path.join(out, key + ".mp4"), "short", budget_s=float(cfg.get("budget_short_s", 1500)), key=key)
+        files[key] = key + ".mp4"
+        srts[key] = narrate.timed_lines(st, "short")
+        story_of[key] = st
+    try:
+        import render3d
+        png = os.path.join(out, "thumb.png")
+        render3d.still(main, 6.0, png, "long", size=(1280, 720), title=main["munna"]["title"]["thumb"])
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", png, "-q:v", "3", os.path.join(out, "thumb.jpg")], check=True)
+    except Exception as e:  # never lose a batch over a thumbnail
+        print("thumb fallback:", e)
+        png = os.path.join(out, "thumb.png")
+        engine.still(main, 8.0, png, "long", size=(1280, 720), title=main["munna"]["title"]["thumb"])
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", png, "-q:v", "3", os.path.join(out, "thumb.jpg")], check=True)
+    try:  # the review picture shows the real 3D frames when there are some
+        import render3d
+        fd = os.path.join(FRAMES, "main")
+        render3d.sheet(fd, render3d.n_frames(main, "long"), os.path.join(out, "review.png"))
+    except Exception:
+        engine.contact_sheet(dict(main, scenes=main["scenes"][::max(1, len(main["scenes"]) // 12)][:12]), os.path.join(out, "review.png"), "long")
+
+    # Reviewer
+    problems = {}
+    if FELL_BACK:
+        problems["renderer"] = FELL_BACK
+    if voice.fallbacks:
+        problems["narrator"] = f"{voice.fallbacks} lines used the backup robot voice (Edge TTS not reachable)"
+    for key, fn in files.items():
+        p, dur = review.check_video(os.path.join(out, fn), "short" if key.startswith("short") else "main")
+        if p:
+            problems[key] = p
+    if wk:
+        files["weekly"] = wk[0]
+    topics = {k: st["topic"] for k, st in story_of.items() if k in files}
+    formats = {k: "story" for k in topics}
+    if wk:
+        topics["weekly"], formats["weekly"] = main["topic"], "weekly"
+    meta = {"batch": batch, "brand": brand, "topics": topics, "formats": formats, "viral": why, "research": {"munna": plan},
+            "problems": problems, "items": {}}
+    for key, st in story_of.items():
+        if key not in files:
+            continue
+        kind = "main" if key == "main" else "short"
+        it = {"file": files[key], "title": saga.title(st, brand, kind), "description": saga.description(st, brand, kind),
+              "tags": saga.tags(st, brand, kind), "cast": ["Munna", "Mama"]}
+        for sc in ("hi", "ur"):
+            fn = f"{key}.{sc}.srt"
+            open(os.path.join(out, fn), "w").write(narrate.srt(srts.get(key, []), sc))
+            it.setdefault("subtitles", {})[sc] = fn
+        meta["items"][key] = it
+    if wk:
+        names = [n for _, n in wk[1]]
+        mins = int(wk[2] // 60)
+        for n in (3, 2, 1, 0):
+            title = f"Munna Aur Mama Weekly | {mins} Min 3D Cartoon | " + (", ".join(names[:n]) + " + More | " if n else "") + "Urdu Hindi"
+            if len(title) <= 100:
+                break
+        meta["items"]["weekly"] = {"file": wk[0], "title": title,
+                                   "description": (f"🌈 इस हफ़्ते की सारी कहानियाँ एक साथ! | اس ہفتے کی ساری کہانیاں ایک ساتھ!\n\n{chapter_text(wk[1])}\n\n"
+                                                   f"{mins} minutes of Munna and her best friend Mama: 3D cartoon stories in Urdu and Hindi.\n\n"
+                                                   f"🔔 {brand} को सब्सक्राइब करें | سبسکرائب کریں!\n\n#urducartoon #hindicartoon #familycartoon #{brand.replace(' ', '').lower()}"),
+                                   "tags": ["family cartoon compilation", "urdu cartoon", "hindi cartoon", "bachon ki kahani", "hindi kahaniya",
+                                            "urdu kahani", "moral stories for kids", "munna aur mama", brand]}
+    save(os.path.join(out, "meta.json"), meta)
+    print("batch ready:", out, "problems:", problems)
+    if dry:
+        return out, meta
+
+    assets = [os.path.join(out, f) for f in list(files.values()) + ["thumb.jpg", "meta.json", "review.png"]]
+    assets += [os.path.join(out, f) for it in meta["items"].values() for f in it.get("subtitles", {}).values()]
+    subprocess.run(["gh", "release", "create", f"batch-{batch}", *assets, "--title", f"Batch {batch}",
+                    "--notes", f"Topics: {topics}", "--prerelease"], check=True)
+    times = cfg.get("times", {})
+    topics_line = (f"Munna & Mama: main story **{main['munna']['title']['roman']}** ({main['munna']['category']}), shorts: "
+                   + ", ".join(st["munna"]["title"]["roman"] for st in shorts))
+    if os.environ.get("TELEGRAM_BOT_TOKEN") and os.environ.get("TELEGRAM_CHAT_ID"):
+        from . import telegram as tg
+        lines = [f"<b>🎬 {brand}: aaj ki kahaniyan tayyar hain ({today})</b>", "", "🔎 " + topics_line.replace("**", ""), ""]
+        for key in files:
+            lines.append(f"• <b>{key}</b> ({times.get(key, '')} PKT): {meta['items'][key]['title']}")
+        if problems:
+            lines += ["", f"⚠️ Reviewer notes: {problems}"]
+        lines += ["", "Videos dekh kar ✅ dabayen to YouTube + Facebook par schedule ho jayengi."]
+        tg.send_photo(os.path.join(out, "thumb.jpg"), "Thumbnail")
+        for key in files:
+            tg.send_video(os.path.join(out, files[key]), f"{key}: {meta['items'][key]['title']}")
+        tg.send_text("\n".join(lines), tg.approval_buttons(batch))
+    else:
+        from . import gh_approval
+        print("approval issue:", gh_approval.open_issue(batch, meta, times, topics_line))
+    update_dashboard(batch, today, meta, times, topics, formats, why)
+    state = load(STATE, {"offset": 0, "batches": {}})
+    state["batches"][batch] = {"status": "waiting", "created": dt.datetime.now(PKT).isoformat()}
+    save(STATE, state)
+    history.append({"date": str(today), "batch": batch, "main": main["topic"], "shorts": [st["topic"] for st in shorts], "formats": formats,
+                    "viral": why, "status": "waiting", "munna": plan})
     save(HISTORY, history)
     return out, meta
 
