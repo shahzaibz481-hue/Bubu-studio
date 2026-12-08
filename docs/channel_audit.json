@@ -47,7 +47,7 @@
    "reject": null,
    "publishAt": null,
    "kids": true,
-   "views": 503,
+   "views": 502,
    "likes": 3,
    "comments": 0,
    "tags": 15,
@@ -95,7 +95,7 @@
    "reject": null,
    "publishAt": null,
    "kids": true,
-   "views": 575,
+   "views": 652,
    "likes": 3,
    "comments": 0,
    "tags": 15,
@@ -326,5 +326,5 @@
    "desc_len": 1222
   }
  ],
- "checked": "2026-12-08T06:31:40Z"
+ "checked": "2026-12-08T07:59:00Z"
 }
