@@ -1106,7 +1106,7 @@ def n_frames(story, fmt, scene_range=None):
     return int(round(total * FPS3D))
 
 
-def render_frames(story, fmt, frames_dir, first=0, last=None, scene_range=None, budget_s=None):
+def render_frames(story, fmt, frames_dir, first=0, last=None, scene_range=None, budget_s=None, frames=None):
     """Renders 3D frames first..last-1 of a video as PNGs f_00000.png ... into frames_dir."""
     os.makedirs(frames_dir, exist_ok=True)
     tmp = tempfile.mkdtemp(prefix="b3d_")
@@ -1115,8 +1115,10 @@ def render_frames(story, fmt, frames_dir, first=0, last=None, scene_range=None, 
     r.soundtrack(os.path.join(tmp, "a.wav"))  # also gives the voices' loudness for lip-sync
     n = int(round(r.total * FPS3D))
     last = n if last is None else min(last, n)
+    todo = [i for i in frames if i < n] if frames is not None else list(range(first, last))
+    first, last = 0, len(todo)
     t0 = time.time()
-    for k, i in enumerate(range(first, last)):
+    for k, i in enumerate(todo):
         st.frame(i / FPS3D, os.path.join(frames_dir, f"f_{i:05d}.jpg"))
         if k == 24 and budget_s:
             per = (time.time() - t0) / 25
@@ -1193,14 +1195,13 @@ def chunk_main(plan_path, k, N, frames_root):
         n = n_frames(story, fmt)
         jobs += [(key, fmt, sp, i) for i in range(n)]
     L = len(jobs)
-    a, b = L * k // N, L * (k + 1) // N
-    mine = jobs[a:b]
-    print(f"chunk {k}/{N}: frames {a}..{b} of {L}", flush=True)
+    mine = jobs[k::N]  # studio-v2: every N-th frame, so every machine gets the same mix of easy and heavy scenes
+    print(f"chunk {k}/{N}: {len(mine)} of {L} frames (every {N}th)", flush=True)
     t0 = time.time()
     for key in dict.fromkeys(j[0] for j in mine):
         idx = [j[3] for j in mine if j[0] == key]
         fmt, sp = next((j[1], j[2]) for j in mine if j[0] == key)
-        render_frames(json.load(open(sp)), fmt, os.path.join(frames_root, key), idx[0], idx[-1] + 1)
+        render_frames(json.load(open(sp)), fmt, os.path.join(frames_root, key), frames=idx)
     print(f"chunk {k} done in {time.time() - t0:.0f}s", flush=True)
 
 

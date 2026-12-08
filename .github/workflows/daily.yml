@@ -56,7 +56,7 @@ jobs:
   render:
     needs: plan
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 200  # studio-v2: bigger, smoother frames take longer (GitHub allows up to 360)
     strategy:
       fail-fast: false
       matrix:
