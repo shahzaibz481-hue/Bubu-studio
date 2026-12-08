@@ -847,7 +847,7 @@ class Stage3D:
         sc.cycles.glossy_bounces = 1
         sc.cycles.transmission_bounces = 0
         sc.cycles.volume_bounces = 0
-        sc.cycles.transparent_max_bounces = 2
+        sc.cycles.transparent_max_bounces = 8  # stacked prop cards (a block tower) need more than 2
         sc.cycles.use_fast_gi = True  # ambient-occlusion style bounce light: about 2x faster, looks the same here
         sc.cycles.fast_gi_method = "REPLACE"
         sc.cycles.ao_bounces_render = 1
