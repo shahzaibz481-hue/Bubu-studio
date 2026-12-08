@@ -50,6 +50,7 @@ LOOKS = {
 KIDS = ("dudi", "damdam")
 GROWN = ("dadi", "abbu", "ammi")
 BABBLERS = ("mano", "pet")
+STAGE_ORDER = ["dadi", "abbu", "damdam", "dudi", "ammi", "mano", "pet"]  # fixed left-to-right places on screen
 GUESTS = {  # the neighbourhood animal friend of the day (role "pet")
     "golu": dict(kind="monkey", food=("केला", "کیلا", "banana"), sound="hihihi!"),
     "tommy": dict(kind="dog", food=("हड्डी वाला बिस्किट", "ہڈی والا بسکٹ", None), sound="woof woof!"),
@@ -67,14 +68,14 @@ for _g in GUESTS:
     _k = GUESTS[_g]["kind"]
     GUESTS[_g]["look"] = dict(animal=_k, scale=REAL_ANIMALS[_k]) if _k in REAL_ANIMALS else dict(castmod.BY_KEY[_g]["look"])
 
-VOICES = {  # Edge TTS voices. Dec 8: rates a bit above normal = a friend telling a story, not reading. kid > 1 = younger (gentle pitch + formant lift), < 1 = older. Edge "pitch" stays small:
-    # raising it AND shifting it is what made the old kids' voices squeaky. Rates near 0 = normal human speed.
-    "narrator": dict(voice="hi-IN-SwaraNeural", rate="+4%", pitch="+0Hz", kid=1.0),
-    "dudi": dict(voice="hi-IN-SwaraNeural", rate="+6%", pitch="-6Hz", kid=1.10),   # Bunty, 6: a boy
-    "damdam": dict(voice="hi-IN-SwaraNeural", rate="+7%", pitch="+8Hz", kid=1.12),  # Pari, 8
-    "dadi": dict(voice="hi-IN-SwaraNeural", rate="-3%", pitch="-12Hz", kid=0.95),
-    "abbu": dict(voice="hi-IN-MadhurNeural", rate="+4%", pitch="-2Hz", kid=1.0),
-    "ammi": dict(voice="hi-IN-SwaraNeural", rate="+5%", pitch="-4Hz", kid=1.0),
+VOICES = {  # studio-v2: every grown-up has a real voice of their own (Urdu voices read the Urdu line), and the kids'
+    # voices are only lifted a little: the big pitch shifts were what made everybody sound like a robot.
+    "narrator": dict(voice="hi-IN-SwaraNeural", rate="+5%", pitch="+0Hz", kid=1.0),
+    "dudi": dict(voice="hi-IN-SwaraNeural", rate="+8%", pitch="+0Hz", kid=1.07),   # Bunty, 6 (cartoon boys are voiced by women)
+    "damdam": dict(voice="ur-IN-GulNeural", script="ur", rate="+7%", pitch="+0Hz", kid=1.09),  # Pari, 8
+    "dadi": dict(voice="ur-IN-GulNeural", script="ur", rate="-8%", pitch="-10Hz", kid=0.94),
+    "abbu": dict(voice="ur-PK-AsadNeural", script="ur", rate="+3%", pitch="+0Hz", kid=1.0),
+    "ammi": dict(voice="ur-PK-UzmaNeural", script="ur", rate="+5%", pitch="+0Hz", kid=1.0),
 }
 
 FORMS = {  # words that change with the thing's gender: hi m, hi f, ur m, ur f
@@ -158,7 +159,7 @@ class Stage:
         return p
 
     def scene(self, lines, who=None, bg=None, props=(), fx=(), sfx=(), cam=None, text=None, pos=None, acts=None,
-              trans="iris", start=0.3, gap=0.16, pad=0.45, boost=False, min_d=2.4):  # Dec 8: less dead air between lines
+              trans="iris", start=0.3, gap=0.09, pad=0.45, boost=False, min_d=2.4):  # Dec 8: less dead air between lines
         """lines: (who, hindi, urdu[, action]) -- who 'N' = narrator; a pet's line is (who, 'meow!')."""
         if who is None:
             who = []
@@ -167,7 +168,8 @@ class Stage:
                     who.append(ln[0])
             who = who or ["dudi", "damdam"]
         who = list(who)[:5]
-        if pos is None:
+        if pos is None:  # studio-v2: everybody keeps the same left-to-right order in every scene (no swapping sides)
+            who = sorted(who, key=lambda w: STAGE_ORDER.index(w) if w in STAGE_ORDER else len(STAGE_ORDER))
             n = len(who)
             lo, span = (0.3, 0.4) if self.narrow else (0.18, 0.64)
             pos = [0.5] if n == 1 else [lo + k * (span / (n - 1)) for k in range(n)]
@@ -183,13 +185,13 @@ class Stage:
                 ch["size"] = 0.8
             sc["characters"][w] = ch
             if isinstance(x, (int, float)):
-                if new_place or w not in self.last_x:  # walk in from the nearer side of the screen
+                if w not in self.last_x and not new_place and self.last_bg is not None:  # joins a scene already going: walks in
                     x0 = -0.18 if x < 0.5 else 1.18
                     t1 = round(1.1 + 0.25 * i + abs(x - x0) * 0.5, 2)
                     kf[w] = [[0, x0], [t1, x]]
                     ch["actions"] = [[0, "walk"], [t1, "idle"]]
                     ch["facing"] = [[0, 1 if x0 < x else -1], [t1, ch["facing"]]]
-                elif abs(self.last_x[w] - x) > 0.04:  # same place: walk from where they stood to the new spot
+                elif w in self.last_x and not new_place and abs(self.last_x[w] - x) > 0.04:  # same place: walk from where they stood to the new spot
                     x0 = self.last_x[w]
                     t1 = round(0.4 + abs(x - x0) * 2.2, 2)
                     kf[w] = [[0, x0], [t1, x]]
@@ -217,7 +219,7 @@ class Stage:
                 line = L(self.s.fmt(ln[1], 0), self.s.fmt(ln[2], 1))
                 wav, d = self.v.make(line, VOICES.get("narrator" if w == "N" else w))
                 sc["say"].append([round(t, 2), "narrator" if w == "N" else w, dict(line, wav=wav, dur=round(d, 2))])
-            if not act and w in kf and w not in BABBLERS and self.r.random() < 0.6:
+            if False:  # studio-v2: no random little walks while talking (owner: they keep moving back and forth)
                 cur = kf[w][-1][1]
                 if t > kf[w][-1][0] + 0.2:
                     tgt = min(0.85, max(0.15, cur + (0.06 if cur < 0.5 else -0.06) * self.r.choice((1, 1, -1))))

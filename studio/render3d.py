@@ -25,7 +25,7 @@ import draw
 import engine
 from engine import ACTION_MOOD, active_item, animate, keyframes
 
-FPS3D = int(os.environ.get("BUBU_3D_FPS", "24"))
+FPS3D = int(os.environ.get("BUBU_3D_FPS", "30"))  # studio-v2: 30 fps, smoother motion (was 24)
 SAMPLES = int(os.environ.get("BUBU_3D_SAMPLES", "5"))
 HALF = 3.7  # story x 0..1 -> world X -3.7..3.7 (at the characters' depth); the camera sees about -4.2..4.2
 KID_H, ADULT_H = 2.15, 2.9
@@ -43,8 +43,8 @@ def hexc(h, a=1.0):
 _MATS = {}
 
 
-def mat(color, rough=0.5, emit=0.0, metal=0.0, coat=0.0, alpha=1.0):
-    key = (color, rough, emit, metal, coat, alpha)
+def mat(color, rough=0.5, emit=0.0, metal=0.0, coat=0.0, alpha=1.0, sss=0.0, sheen=0.0):
+    key = (color, rough, emit, metal, coat, alpha, sss, sheen)
     if key in _MATS:
         return _MATS[key]
     m = bpy.data.materials.new(f"m{len(_MATS)}")
@@ -61,6 +61,12 @@ def mat(color, rough=0.5, emit=0.0, metal=0.0, coat=0.0, alpha=1.0):
         b.inputs["Emission Strength"].default_value = emit
     if alpha < 1:
         b.inputs["Alpha"].default_value = alpha
+    if sss:  # studio-v2: soft skin, light glows a little through it (the Pixar look)
+        b.inputs["Subsurface Weight"].default_value = sss
+        b.inputs["Subsurface Radius"].default_value = (0.9, 0.35, 0.2)
+        b.inputs["Subsurface Scale"].default_value = 0.05
+    if sheen:  # cloth: a soft velvet edge
+        b.inputs["Sheen Weight"].default_value = sheen
     m.diffuse_color = c
     _MATS[key] = m
     return m
@@ -165,9 +171,9 @@ class Person:
         grown = bool(look.get("grown"))
         H = (ADULT_H * float(look.get("height", 1.0))) if grown else KID_H
         self.H = H
-        skin = mat(look.get("skin", "#F2C9A0"), 0.55)
-        shirt = mat(look.get("shirt", "#FF6F91"), 0.7)
-        pants = mat(look.get("pants", "#4A6FE3"), 0.75)
+        skin = mat(look.get("skin", "#F2C9A0"), 0.5, sss=0.18)
+        shirt = mat(look.get("shirt", "#FF6F91"), 0.75, sheen=0.5)
+        pants = mat(look.get("pants", "#4A6FE3"), 0.8, sheen=0.4)
         shoes = mat(look.get("shoes", "#6B4A2E" if look.get("grown") else "#FFFFFF"), 0.4)
         hair = mat(look.get("hair_color", "#3B2A20"), 0.45, coat=0.3)
         dark = mat("#1A0F0A", 0.3)
@@ -180,7 +186,7 @@ class Person:
         else:
             hip, sh, head_r = H * 0.42, H * 0.66, H * 0.165  # kids: a bigger, cute head (about 3 heads tall)
         self.hip, self.sh, self.head_r = hip, sh, head_r
-        legw = H * (0.042 if grown else 0.06)
+        legw = H * (0.048 if grown else 0.07)  # studio-v2: softer, chubbier legs
         dress = look.get("dress")
         # legs
         self.legs = []
@@ -212,10 +218,11 @@ class Person:
         arm_l = H * (0.36 if grown else 0.3)
         for side in (-1, 1):
             spv = empty(f"{key}_shoulder{side}", (side * H * (0.13 if grown else 0.12), 0, sh - H * 0.02), r)
-            limb(f"{key}_upper{side}", arm_l * 0.5, H * 0.032, spv, shirt)
+            aw = H * (0.04 if grown else 0.048)  # studio-v2: no more stick arms
+            limb(f"{key}_upper{side}", arm_l * 0.5, aw, spv, shirt)
             el = empty(f"{key}_elbow{side}", (0, 0, -arm_l * 0.5), spv)
-            limb(f"{key}_fore{side}", arm_l * 0.45, H * 0.028, el, skin)
-            ball(f"{key}_hand{side}", H * 0.037, (0, 0, -arm_l * 0.48), (1, 1, 1), el, skin, seg=16)
+            limb(f"{key}_fore{side}", arm_l * 0.45, aw * 0.85, el, skin)
+            ball(f"{key}_hand{side}", aw * 1.25, (0, 0, -arm_l * 0.48), (0.85, 0.7, 1.1), el, skin, seg=16)
             self.arms.append((spv, el))
         # head
         self.neck = empty(f"{key}_neck", (0, 0, sh), r)
@@ -302,10 +309,18 @@ class Person:
         if st.get("_spin"):
             turn = st["_spin"]
         self.root.rotation_euler = (0, 0, turn)
-        self.body.rotation_euler = (0, st.get("tilt", 0.0) * 0.3, 0)
         sx, sy = st.get("squash", (1.0, 1.0))
-        self.body.scale = (1 + (sx - 1) * 0.3, 1 + (sx - 1) * 0.3, 1 + (sy - 1) * 0.3)
         step = st.get("step", 0.0)
+        moving = walking or abs(step) > 1e-6
+        ph0 = (sum(map(ord, self.key)) % 17) * 0.37
+        breathe = 0.0 if moving else 0.012 * math.sin(T * 2.3 + ph0)  # studio-v2: they breathe when standing
+        self.body.scale = (1 + (sx - 1) * 0.3, 1 + (sx - 1) * 0.3, 1 + (sy - 1) * 0.3 + breathe)
+        if moving:  # studio-v2: a real walk: the body rises on each step, leans forward and sways with the hips
+            self.body.location = (0, 0, abs(math.cos(step)) * H * 0.022)
+            self.body.rotation_euler = (-0.07, st.get("tilt", 0.0) * 0.3 + math.sin(step) * 0.045, 0)
+        else:  # standing: a slow, small shift of weight from foot to foot
+            self.body.location = (0, 0, 0)
+            self.body.rotation_euler = (0, st.get("tilt", 0.0) * 0.3 + 0.018 * math.sin(T * 0.8 + ph0), 0)
         for i, (hp, kn) in enumerate(self.legs):
             ph = step + (0 if i == 0 else math.pi)
             if walking or abs(step) > 1e-6:
@@ -317,7 +332,7 @@ class Person:
             side = -1 if i == 0 else 1
             ang = st.get("arm_l" if side < 0 else "arm_r", 0.35)
             raise_ = max(0.0, ang - 0.35)  # 0 relaxed .. ~1.5 up
-            swing = math.sin(step + (math.pi if side < 0 else 0)) * 0.5 if (walking or abs(step) > 1e-6) else 0.0
+            swing = math.sin(step + (math.pi if side < 0 else 0)) * 0.5 if moving else 0.04 * math.sin(T * 1.1 + ph0 + side)
             spv.rotation_euler = (swing, -side * (0.14 + raise_ * 1.6), 0)
             el.rotation_euler = (-0.25 - (0.6 if raise_ > 0.3 else 0.0), 0, 0)
         mood = st.get("mood", "happy")
@@ -548,10 +563,38 @@ class Sets:
                 continue
             ball(f"{n}_fl{i}", 0.07, (x, y, 0.06), (1, 1, 0.5), None, mat(cols[i % len(cols)], 0.5), seg=8)
 
+    @staticmethod
+    def wallpaper(base, stripe, key):
+        """studio-v2: soft vertical wallpaper stripes instead of a flat painted wall."""
+        name = f"wp_{key}_{base}_{stripe}"
+        if name in bpy.data.materials:
+            return bpy.data.materials[name]
+        m = bpy.data.materials.new(name); m.use_nodes = True
+        nt = m.node_tree; b = nt.nodes["Principled BSDF"]
+        b.inputs["Roughness"].default_value = 0.85
+        tc = nt.nodes.new("ShaderNodeTexCoord"); wv = nt.nodes.new("ShaderNodeTexWave")
+        wv.wave_type = "BANDS"; wv.bands_direction = "X"; wv.inputs["Scale"].default_value = 3.0
+        wv.inputs["Distortion"].default_value = 0.0
+        ramp = nt.nodes.new("ShaderNodeValToRGB")
+        ramp.color_ramp.elements[0].color = hexc(base); ramp.color_ramp.elements[1].color = hexc(stripe)
+        ramp.color_ramp.elements[0].position = 0.55; ramp.color_ramp.elements[1].position = 0.6
+        nt.links.new(tc.outputs["Object"], wv.inputs["Vector"]); nt.links.new(wv.outputs["Fac"], ramp.inputs["Fac"])
+        nt.links.new(ramp.outputs["Color"], b.inputs["Base Color"])
+        m.diffuse_color = hexc(base)
+        return m
+
     def room(self, n, wall, floor, window=True, sky="#8FD3FF"):
         self.ground(n + "_floor", floor, 40)
+        WALLS = {"#F3E2C7": ("#FFD8A8", "#FFCB8E", "#E8875A"), "#FFF3DC": ("#CDEFD9", "#BDE8CD", "#4FA67A")}  # living, kitchen
+        base, stripe, dado = WALLS.get(wall, (wall, wall, "#C98B52"))
         bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 3.2, 4), rotation=(math.pi / 2, 0, 0))
-        o = _new(bpy.context.object, n + "_wall", None, mat(wall, 0.9)); o.scale = (30, 8, 1)
+        o = _new(bpy.context.object, n + "_wall", None, self.wallpaper(base, stripe, n)); o.scale = (30, 8, 1)
+        # a coloured lower wall with a wooden rail, a ceiling lamp glow and a shelf of colourful books: a lived-in home
+        box(n + "_dado", (30, 0.04, 1.3), (0, 3.17, 0.65), None, mat(dado, 0.8), bevel=0)
+        box(n + "_rail", (30, 0.1, 0.08), (0, 3.13, 1.32), None, mat("#FFFFFF", 0.5), bevel=0.02)
+        box(n + "_shelf", (2.2, 0.35, 0.08), (-1.2, 3.0, 3.0), None, mat("#8A5A2B", 0.6), bevel=0.02)
+        for k, c in enumerate(("#E63946", "#F4A261", "#2A9D8F", "#457B9D", "#FFB703", "#9B5DE5")):
+            box(f"{n}_book{k}", (0.16, 0.26, 0.42 + (k % 3) * 0.06), (-2.0 + k * 0.22, 3.0, 3.25 + (k % 3) * 0.03), None, mat(c, 0.6), bevel=0.01)
         bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 3.18, 0.25), rotation=(math.pi / 2, 0, 0))
         o = _new(bpy.context.object, n + "_skirt", None, mat("#FFFFFF", 0.6)); o.scale = (30, 0.5, 1)
         for side in (-1, 1):  # side walls
@@ -562,6 +605,8 @@ class Sets:
             box(n + "_winglass", (2.1, 0.1, 1.6), (2.6, 3.1, 3.4), None, mat(sky, 0.2, emit=1.2), bevel=0)
             box(n + "_winbar", (0.08, 0.14, 1.7), (2.6, 3.07, 3.4), None, mat("#FFFFFF", 0.4), bevel=0)
             box(n + "_winbar2", (2.2, 0.14, 0.08), (2.6, 3.07, 3.4), None, mat("#FFFFFF", 0.4), bevel=0)
+            for side in (-1, 1):  # curtains
+                box(f"{n}_curtain{side}", (0.55, 0.1, 2.5), (2.6 + side * 1.45, 3.02, 3.2), None, mat("#F25C8A", 0.9, sheen=0.6), bevel=0.08)
 
     def plant(self, n, x, y):
         cyl(n + "_pot", 0.28, 0.5, (x, y, 0.25), None, mat("#C0643A", 0.7), r2=0.2)
@@ -787,12 +832,16 @@ class Stage3D:
         sc = bpy.context.scene
         self.sc = sc
         W, H = self.r2d.W, self.r2d.H
-        k = float(os.environ.get("BUBU_3D_SCALE", "0.52"))  # Dec 8: sharper picture (was 0.42; higher would not finish on free GitHub machines)
+        k = float(os.environ.get("BUBU_3D_SCALE", "0.66"))  # studio-v2: 3D rendered at 66% (1268x712 for the main video, was 52%), then upscaled to 1080p  # Dec 8: sharper picture (was 0.42; higher would not finish on free GitHub machines)
         sc.render.resolution_x, sc.render.resolution_y = int(W * k) // 2 * 2, int(H * k) // 2 * 2
         sc.render.engine = "CYCLES"
         sc.cycles.samples = SAMPLES
         sc.cycles.use_adaptive_sampling = True
         sc.cycles.use_denoising = True
+        try:
+            sc.cycles.denoising_quality = "BALANCED"  # studio-v2: same look, a bit faster on the free machines
+        except (AttributeError, TypeError):
+            pass
         sc.cycles.max_bounces = 2
         sc.cycles.diffuse_bounces = 1
         sc.cycles.glossy_bounces = 1
@@ -804,8 +853,15 @@ class Stage3D:
         sc.cycles.ao_bounces_render = 1
         sc.cycles.caustics_reflective = sc.cycles.caustics_refractive = False
         sc.render.use_persistent_data = True
-        sc.view_settings.view_transform = "Standard"
-        sc.view_settings.look = "None"
+        # studio-v2: film-like colours (AgX) instead of the flat, washed-out "Standard"
+        sc.view_settings.view_transform = "AgX"
+        for lk in ("AgX - Punchy", "Punchy", "AgX - Medium High Contrast", "None"):  # punchy: kids' colours stay bright
+            try:
+                sc.view_settings.look = lk
+                break
+            except TypeError:
+                pass
+        sc.view_settings.exposure = 0.0
         sc.render.image_settings.file_format = "JPEG"  # 5x smaller than PNG: the frames travel between GitHub jobs
         sc.render.image_settings.quality = 93
         world = bpy.data.worlds.new("w"); sc.world = world; world.use_nodes = True
@@ -817,11 +873,22 @@ class Stage3D:
         self.sun = bpy.context.object; self.sun.data.energy = 4.0; self.sun.data.angle = math.radians(8)
         bpy.ops.object.light_add(type="AREA", location=(0, -9, 6), rotation=(math.radians(60), 0, 0))
         self.fill = bpy.context.object; self.fill.data.energy = 600; self.fill.data.size = 10
+        # studio-v2: a warm key light from the front-left and a cool rim light from behind (three-point lighting)
+        bpy.ops.object.light_add(type="AREA", location=(-5.5, -6.5, 5.5))
+        self.key = bpy.context.object; self.key.data.energy = 900; self.key.data.size = 4; self.key.data.color = (1.0, 0.9, 0.78)
+        self._aim(self.key, (0, -0.6, 1.4))
+        bpy.ops.object.light_add(type="AREA", location=(3.5, 3.0, 4.5))
+        self.rim = bpy.context.object; self.rim.data.energy = 700; self.rim.data.size = 3; self.rim.data.color = (0.78, 0.88, 1.0)
+        self._aim(self.rim, (0, -0.6, 1.6))
         bpy.ops.object.camera_add(location=(0, -12, 2.4))
         self.cam = bpy.context.object
         sc.camera = self.cam
         self.cam.data.sensor_fit = "HORIZONTAL"
         self.cam.data.sensor_width = 36
+        self.cam.data.dof.use_dof = True  # studio-v2: soft background, sharp characters (cinema lens)
+        self.cam.data.dof.aperture_fstop = float(os.environ.get("BUBU_3D_FSTOP", "3.2"))
+        self.yaw = math.radians(10)
+        self._smooth = None
         self.sets = Sets(int(story.get("seed", 7)))
         self.cards = PropCards(tmp)
         self.actors = {}
@@ -860,28 +927,74 @@ class Stage3D:
             return (v - 0.5) * 3.9
         return (x - 0.5) * 2 * HALF
 
+    @staticmethod
+    def _aim(obj, target):
+        from mathutils import Vector
+        d = Vector(target) - obj.location
+        obj.rotation_euler = d.to_track_quat("-Z", "Y").to_euler()
+
+    @staticmethod
+    def speaker_at(scn, t):
+        """studio-v2: who is talking at time t of the scene (None between lines)."""
+        for e in scn.get("say", []):
+            t0, who, x = e[0], e[1], e[2]
+            dur = x.get("dur", 1.5) if isinstance(x, dict) else 0.35 + 0.28 * len(str(x).split())
+            if t0 - 0.1 <= t <= t0 + dur + 0.1:
+                return who
+        return None
+
+    def speaker_weight(self, scn, t):
+        """0..1, eased: how much the camera leans toward the current speaker (smooth, never a jump)."""
+        best = (None, 0.0)
+        for e in scn.get("say", []):
+            t0, who, x = e[0], e[1], e[2]
+            if who not in self.actors or who in ("narrator", "N"):
+                continue
+            dur = x.get("dur", 1.5) if isinstance(x, dict) else 0.35 + 0.28 * len(str(x).split())
+            a = min(1.0, max(0.0, (t - t0 + 0.2) / 0.9), max(0.0, (t0 + dur + 0.7 - t) / 0.9))
+            a = a * a * (3 - 2 * a)
+            if a > best[1]:
+                best = (who, a)
+        return best
+
     def camera(self, scn, t):
+        """studio-v2 cinema camera: a little from the side (3/4 view, not flat from the front), at a child's eye level,
+        a slow lean and push-in toward whoever is talking, and a shallow-focus lens."""
         cam = scn.get("camera", {})
         d = scn["duration"]
         z = keyframes(cam.get("zoom"), t, d, 1.0)
         fx, fy = cam.get("focus", [0.5, 0.65])
         if cam.get("focus_x"):
             fx = keyframes(cam["focus_x"], t, d, fx)
+        tx = self.X(fx) * (1 - 1 / max(z, 1e-3))
+        who, w = self.speaker_weight(scn, t)
+        if who is not None and w > 0:
+            ch = (scn.get("characters") or {}).get(who) or {}
+            sx = self.X(keyframes(ch.get("x", 0.5), t, d, 0.5))
+            tx = tx + (sx - tx) * 0.45 * w
+            z = z * (1 + 0.14 * w)
+        xs = [self.X(keyframes(c.get("x", 0.5), t, d, 0.5)) for c in (scn.get("characters") or {}).values()]
+        spread = (max(xs) - min(xs)) if xs else 0.0
         if self.vertical:
-            width = 4.2
-            fy = max(fy, 0.66)
+            width = max(3.3, spread + 2.0)  # everybody in the scene stays in the picture
         else:
-            width = 8.4
+            width = max(7.2, spread + 3.0)
         width /= max(z, 0.3)
-        dist = 12.0
+        if xs:  # keep everybody inside the frame, however the camera leans
+            half = width / 2 - 0.55
+            if max(xs) - min(xs) > 2 * half:
+                width = max(xs) - min(xs) + 1.1; half = width / 2 - 0.55
+            tx = min(max(tx, max(xs) - half), min(xs) + half)
+        dist = 11.0
+        # the side of the 3/4 view stays the same for a whole place (the 180-degree rule: no jumping across the line)
+        bg = scn.get("background", "meadow")
+        yaw = self.yaw * (1 if (sum(map(ord, bg)) % 2) else -1)
+        tz = 1.45 if self.vertical else 1.6
+        target = (tx, -0.6, tz)
+        self.cam.location = (tx + dist * math.sin(yaw), -0.6 - dist * math.cos(yaw), tz + 0.55)
+        self._aim(self.cam, target)
         self.cam.data.lens = 36 * dist / width
-        cx = self.X(fx) * (1 - 1 / max(z, 1e-3))
-        cz = 1.95 + (0.62 - fy) * 3.0 * (1 - 1 / max(z, 1e-3))
-        if self.vertical:
-            cz += 0.25
-        shake = (0, 0)  # Dec 8: no camera shake in 3D (owner: the video must be steady)
-        self.cam.location = (cx + shake[0], -dist, cz + shake[1] + 0.35)
-        self.cam.rotation_euler = (math.radians(86), 0, 0)
+        self.cam.data.dof.focus_distance = dist
 
     def show_bg(self, kind):
         if kind == self.cur_bg:
@@ -895,7 +1008,8 @@ class Stage3D:
         self.bgnode.inputs[1].default_value = 0.6 if night else 0.9
         self.sun.data.energy = 1.6 if night else (4.0 if kind in OUTDOOR else 3.0)
         self.sun.data.color = (0.7, 0.78, 1.0) if night else (1.0, 0.97, 0.9)
-        self.fill.data.energy = 650 if night else 600
+        self.fill.data.energy = 650 if night else (450 if kind in OUTDOOR else 320)  # studio-v2: less flat front light
+        self.bgnode.inputs[1].default_value *= 0.7
         self.cur_bg = kind
 
     def scene_trees(self, scn):
@@ -961,6 +1075,20 @@ class Stage3D:
                     a.root.location.z += yoff
             else:
                 a.pose(self.X(x), Y - 0.3, T, facing, walking, mood, st["blink"], st.get("lift", 0) * 1.2)
+        spk = self.speaker_at(scn, t)
+        if spk in visible and spk in self.actors:
+            sxp = self.actors[spk].root.location.x
+            for name in visible:
+                a = self.actors[name]
+                if name == spk or not (isinstance(a, Person) or hasattr(a, "rig")):
+                    continue
+                dx = sxp - a.root.location.x
+                look = max(-0.32, min(0.32, dx * 0.25))
+                if hasattr(a, "look"):  # Munna & Mama turn the head on its own axis (studio/cast3d/actor.py)
+                    a.look(look)
+                else:
+                    a.head.rotation_euler.z += look
+                a.root.rotation_euler.z += look * 0.35
         for name, a in self.actors.items():
             show = name in visible
             if show != (name in self.vis):
@@ -1031,7 +1159,7 @@ def n_frames(story, fmt, scene_range=None):
     return int(round(total * FPS3D))
 
 
-def render_frames(story, fmt, frames_dir, first=0, last=None, scene_range=None, budget_s=None):
+def render_frames(story, fmt, frames_dir, first=0, last=None, scene_range=None, budget_s=None, frames=None):
     """Renders 3D frames first..last-1 of a video as PNGs f_00000.png ... into frames_dir."""
     os.makedirs(frames_dir, exist_ok=True)
     tmp = tempfile.mkdtemp(prefix="b3d_")
@@ -1040,8 +1168,10 @@ def render_frames(story, fmt, frames_dir, first=0, last=None, scene_range=None, 
     r.soundtrack(os.path.join(tmp, "a.wav"))  # also gives the voices' loudness for lip-sync
     n = int(round(r.total * FPS3D))
     last = n if last is None else min(last, n)
+    todo = [i for i in frames if i < n] if frames is not None else list(range(first, last))
+    first, last = 0, len(todo)
     t0 = time.time()
-    for k, i in enumerate(range(first, last)):
+    for k, i in enumerate(todo):
         st.frame(i / FPS3D, os.path.join(frames_dir, f"f_{i:05d}.jpg"))
         if k == 24 and budget_s:
             per = (time.time() - t0) / 25
@@ -1118,14 +1248,13 @@ def chunk_main(plan_path, k, N, frames_root):
         n = n_frames(story, fmt)
         jobs += [(key, fmt, sp, i) for i in range(n)]
     L = len(jobs)
-    a, b = L * k // N, L * (k + 1) // N
-    mine = jobs[a:b]
-    print(f"chunk {k}/{N}: frames {a}..{b} of {L}", flush=True)
+    mine = jobs[k::N]  # studio-v2: every N-th frame, so every machine gets the same mix of easy and heavy scenes
+    print(f"chunk {k}/{N}: {len(mine)} of {L} frames (every {N}th)", flush=True)
     t0 = time.time()
     for key in dict.fromkeys(j[0] for j in mine):
         idx = [j[3] for j in mine if j[0] == key]
         fmt, sp = next((j[1], j[2]) for j in mine if j[0] == key)
-        render_frames(json.load(open(sp)), fmt, os.path.join(frames_root, key), idx[0], idx[-1] + 1)
+        render_frames(json.load(open(sp)), fmt, os.path.join(frames_root, key), frames=idx)
     print(f"chunk {k} done in {time.time() - t0:.0f}s", flush=True)
 
 

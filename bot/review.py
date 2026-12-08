@@ -1,5 +1,6 @@
 """Reviewer (the Director's quality check): checks a story before rendering and the MP4 after."""
 import json
+import re
 import subprocess
 
 
@@ -29,12 +30,23 @@ def check_story(story, kind):
 
 
 def probe(path):
-    out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration:stream=codec_type,width,height",
+    out = subprocess.run(["ffprobe", "-v", "error", "-show_entries",
+                          "format=duration:stream=codec_type,width,height,avg_frame_rate,sample_rate,channels",
                           "-of", "json", path], capture_output=True, text=True).stdout
     return json.loads(out)
 
 
+def _fps(v):
+    try:
+        a, b = v.get("avg_frame_rate", "0/1").split("/")
+        return float(a) / float(b or 1)
+    except (ValueError, ZeroDivisionError):
+        return 0.0
+
+
 def check_video(path, kind):
+    """studio-v2 quality gate, run on every MP4 before it goes to the owner for approval:
+    streams, shape, size, frame rate, a full decode (playback), black stretches, frozen picture, sound level and clipping."""
     problems = []
     info = probe(path)
     dur = float(info["format"]["duration"])
@@ -49,11 +61,34 @@ def check_video(path, kind):
             problems.append("short is not vertical")
         if kind == "main" and not w > h:
             problems.append("main video is not horizontal")
+        if min(w, h) < 1080:
+            problems.append(f"picture is only {w}x{h} (below 1080p)")
+        fps = _fps(v[0])
+        if fps < 23.5:
+            problems.append(f"frame rate {fps:.1f} fps is too low")
     if kind == "short" and dur > 59.5:
         problems.append("short longer than 60s")
-    # black-frame scan (long black stretches mean a broken render)
-    r = subprocess.run(["ffmpeg", "-v", "info", "-i", path, "-vf", "blackdetect=d=1.5:pix_th=0.05", "-an", "-f", "null", "-"],
-                       capture_output=True, text=True)
-    if "black_start" in r.stderr:
+    # one pass over the whole file: decoding errors (= it would not play), black stretches, a frozen picture, sound level
+    r = subprocess.run(["ffmpeg", "-v", "error", "-nostats", "-i", path,
+                        "-vf", "blackdetect=d=1.5:pix_th=0.05,freezedetect=n=0.002:d=4", "-af", "volumedetect,silencedetect=n=-45dB:d=4",
+                        "-f", "null", "-"], capture_output=True, text=True)
+    r2 = subprocess.run(["ffmpeg", "-v", "info", "-nostats", "-i", path,
+                         "-vf", "blackdetect=d=1.5:pix_th=0.05,freezedetect=n=0.002:d=4", "-af", "volumedetect,silencedetect=n=-45dB:d=4",
+                         "-f", "null", "-"], capture_output=True, text=True)
+    err = [ln for ln in r.stderr.splitlines() if ln.strip()]
+    if r.returncode or len(err) > 3:
+        problems.append(f"the file has decoding errors ({len(err)}): it may not play everywhere")
+    log = r2.stderr
+    if "black_start" in log:
         problems.append("long black section found")
+    if "freeze_start" in log:
+        problems.append("picture freezes for 4+ seconds somewhere (stuck animation)")
+    if "silence_start" in log:
+        problems.append("4+ seconds of silence somewhere")
+    mean = re.search(r"mean_volume: (-?[\d.]+) dB", log)
+    peak = re.search(r"max_volume: (-?[\d.]+) dB", log)
+    if mean and float(mean.group(1)) < -30:
+        problems.append(f"sound is too quiet (mean {mean.group(1)} dB)")
+    if peak and float(peak.group(1)) > -0.1:
+        problems.append("sound clips (peak at 0 dB)")
     return problems, dur

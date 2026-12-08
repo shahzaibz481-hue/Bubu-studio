@@ -48,6 +48,10 @@ class CastActor:
         self.eye_scale = [tuple(o.scale) for o in self.eye_parts]
         self.mouth_scale = tuple(self.mouth.scale)
 
+    def look(self, v):
+        """Turn the head toward someone (v in radians, + = to the character's left on screen)."""
+        self.pb["head"].rotation_euler.y += v
+
     def _probe(self, bone, axis, want):
         pb = self.pb[bone]
         best = None
@@ -77,7 +81,7 @@ class CastActor:
         moving = walking or abs(step) > 1e-6
         tilt = st.get("tilt", 0.0)
         # spine: a little sway and breathing
-        self.pb["spine"].rotation_euler = (0, tilt * 0.5, 0.04 * math.sin(step) if moving else 0.015 * math.sin(T * 0.8 + ph0))
+        self.pb["spine"].rotation_euler = (0, 0.04 * math.sin(step) if moving else 0.015 * math.sin(T * 0.8 + ph0), tilt * 0.5)
         self.pb["chest"].scale = (1, 1, 1 + (0 if moving else 0.012 * math.sin(T * 2.3 + ph0)))
         # legs: a real walk cycle (thigh swing, knee bend on the passing leg)
         for i, side in enumerate(("L", "R")):
@@ -97,7 +101,8 @@ class CastActor:
         # head: alive, tilts with the body, nods down when sad
         mood = st.get("mood", "happy")
         nod = (12 if mood == "sad" else 0) + 3 * math.sin(T * 1.7 + ph0)
-        self.pb["head"].rotation_euler = (math.radians(nod) * self.sign["head"], tilt * 0.6, 0.08 * math.sin(T * 0.9 + ph0))
+        # bone axes: X = nod, Y = the bone's own axis (turning the head), Z = leaning it to a side
+        self.pb["head"].rotation_euler = (math.radians(nod) * self.sign["head"], 0.08 * math.sin(T * 0.9 + ph0), tilt * 0.6)
         # eyes: blink, sleep, surprise, laugh squint
         closed = mood == "sleep" or st.get("blink", 0.0) > 0.5
         sz = 0.1 if closed else (0.55 if mood == "laugh" else (1.12 if mood == "surprised" else 1.0))
