@@ -14,7 +14,7 @@
     "short1": "sg_whoate_cake",
     "short2": "sg_zamana_balloon"
    },
-   "status": "waiting",
+   "status": "approved",
    "thumb": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261208/thumb.jpg",
    "sheet": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261208/review.png",
    "topics": {
@@ -58,6 +58,11 @@
    },
    "why": {
     "main": "Balloon is trending"
+   },
+   "fb_links": {
+    "main": "https://facebook.com/1171176942066509",
+    "short1": "https://facebook.com/1831719698049561",
+    "short2": "https://facebook.com/1139669195602290"
    }
   },
   {
