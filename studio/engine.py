@@ -200,7 +200,12 @@ def bubble_text(ctx, text, x, y, size, color, t_in, font="Archivo Black", max_w=
 
 
 # ------------------------------------------------------------------ story compile
-def brand_scenes(kind):
+def brand_scenes(kind, a="dudi", b="damdam"):
+    if a != "dudi":  # Munna & Mama stories: the intro and outro show them, never the old cast
+        sc = brand_scenes(kind)
+        sc["characters"] = {{"dudi": a, "damdam": b}[k]: v for k, v in sc["characters"].items()}
+        sc["say"] = [[t, {"dudi": a, "damdam": b}.get(w, w), x] for t, w, x in sc["say"]]
+        return sc
     if kind == "intro":
         return {"duration": 3.0, "background": "party", "_brand": "intro",
                 "characters": {"dudi": {"x": [[0, -0.2], [0.6, 0.36]], "actions": [[0, "hop"], [0.6, "jump"], [1.8, "dance"]]},
@@ -217,10 +222,11 @@ def compile_story(story, fmt, scene_range=None):
     if scene_range:
         a, b = scene_range
         scenes = scenes[a - 1:b]
+    ab = ("munna", "mama") if "munna" in (story.get("cast") or {}) else ("dudi", "damdam")
     if fmt == "long" and story.get("intro", True) and not scene_range:
-        scenes = [brand_scenes("intro")] + scenes
+        scenes = [brand_scenes("intro", *ab)] + scenes
     if fmt == "long" and story.get("outro", True) and not scene_range:
-        outro = brand_scenes("outro")
+        outro = brand_scenes("outro", *ab)
         last_bg = scenes[-1].get("background", "meadow") if scenes else "meadow"
         outro["background"] = last_bg if last_bg not in ("rain",) else "meadow"
         scenes = scenes + [outro]

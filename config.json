@@ -35,7 +35,7 @@
  "weekly": true,
  "fixed_cast": [],
  "next_topic": "",
- "story_engine": "saga",
+ "story_engine": "munna",
  "renderer": "3d",
  "budget_main_s": 9000,
  "budget_short_s": 1500

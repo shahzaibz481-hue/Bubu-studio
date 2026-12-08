@@ -1,0 +1,34 @@
+# Bubu Toons character bible: Munna & Mama
+
+The official look is `docs/cast/reference_official.png` (supplied by the owner, 9 Dec 2026).
+These are the only two main characters. Never change their face, hair, skin tone, height or signature outfit.
+
+| | Munna | Mama |
+| --- | --- | --- |
+| Who | Girl, about 6-7 | Boy, about 9, Munna's best friend (she shares everything with him) |
+| Height | Same as Mama (1.15 units in Blender) | Same as Munna |
+| Skin | Very fair (`#FDE8DE`) | Fair Asian, a little less fair than Munna (`#F3CDB2`), never dark |
+| Eyes | Large, brown, lashes | Large, brown |
+| Hair | Long dark brown, soft fringe, pink headband with a big bow on the left | Dark brown, thick and tousled with a fringe |
+| Outfit | Pink floral dress with white lace hem and cuffs, pink leggings, pink shoes | Blue hoodie (white striped cuffs and hem, open zip), white T-shirt, jeans, blue-white sneakers |
+
+## How consistency is kept
+
+* **3D videos (Blender):** `studio/cast3d/build_cast.py` builds both characters in code from the numbers above
+  (one smooth body mesh, a skeleton, face parts on the head bone). The same code builds the same characters every time.
+* **AI Shorts (planned, free Kaggle GPU):** every clip starts from a picture of the characters made from the official reference,
+  so the faces stay close. No AI video model can guarantee a 100% identical face; each Short is checked before approval.
+
+## Status (9 Dec 2026)
+
+Draft 1 of the 3D models: `docs/cast/munna_mama_draft1.png`, `docs/cast/turnaround_draft1.jpg`.
+Known gaps: face lines near the eyelids, pale colours, the dress shape. Not yet used by the daily videos.
+
+## Stories, calendar and thumbnails (9 Dec 2026)
+
+* `bot/munna.py`: hand-written Munna & Mama stories, the daily plan, titles, descriptions, tags.
+* `bot/munna_gen.py`: story patterns (lost thing, sharing, counting, sorry, magic, stuck in a tree, surprise gift,
+  hungry animal; long: lost animal, treasure hunt, three wishes, the race) x things x animals x places.
+* `data/munna_calendar.json`: 7 months of days (made by `tools/make_munna_calendar.py`), one long story + 2 Shorts a day.
+  Run the tool again any time to extend it.
+* Thumbnail: always the official picture `docs/cast/reference_official.png` with the story's title on it (owner's choice).
