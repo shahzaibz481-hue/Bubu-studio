@@ -2,6 +2,7 @@
 Each body is ONE smooth fused mesh (parts -> voxel remesh -> smooth), rigged with an armature
 (automatic weights); eyes, brows, mouth and hair ride on the head bone."""
 import bpy, bmesh, math, sys, os  # noqa
+from mathutils import Vector  # noqa: F811
 from mathutils import Vector
 
 def hexc(h):
@@ -181,49 +182,86 @@ def build(key, d):
     rig(c, d)
     return c
 
+def _surface(body, x, z, fallback_y):
+    """Where a ray from the front hits the face at (x, z): (point, outward normal)."""
+    ok, loc, nrm, _ = body.ray_cast(Vector((x, -5.0, z)), Vector((0, 1, 0)))
+    if not ok:
+        return Vector((x, fallback_y, z)), Vector((0, -1, 0))
+    return Vector(loc), Vector(nrm).normalized()
+
+
+def _place(name, at, rot, local, scale, mat_, seg=24):
+    """A small ellipsoid in a part's own frame (rot: quaternion, local: offset in that frame)."""
+    o = sphere(name, (0, 0, 0), scale, seg)
+    o.location = at + rot @ Vector(local)
+    o.rotation_mode = "QUATERNION"; o.rotation_quaternion = rot
+    o.data.materials.append(mat_)
+    return o
+
+
+def _arc(name, at, rot, R, r, z_min, mat_):
+    """The upper arc of a thin ring lying on the face (eyeliner, brows)."""
+    bpy.ops.mesh.primitive_torus_add(major_radius=R, minor_radius=r, major_segments=48, minor_segments=8, rotation=(math.pi / 2, 0, 0))
+    o = bpy.context.object; o.name = name
+    bpy.ops.object.transform_apply(rotation=True)
+    bm = bmesh.new(); bm.from_mesh(o.data)
+    bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.co.z < z_min], context="VERTS"); bm.to_mesh(o.data); bm.free()
+    bpy.ops.object.shade_smooth()
+    o.location = at; o.rotation_mode = "QUATERNION"; o.rotation_quaternion = rot
+    o.data.materials.append(mat_)
+    return o
+
+
 def face(c, d):
+    """Eyes, brows, cheeks and mouth placed ON the face surface (ray cast), each turned to follow the head's curve."""
     key, hz, hr = c.key, c.hz, c.hr
     c.face = []
     er = hr * d["eye"]; ex = hr * d["eye_x"]; ez = hz - hr*0.08
-    white = mat("eye_white", "#FFFFFF", 0.15, coat=0.6); iris = mat(key+"_iris", d["iris"], 0.12, coat=1.0)
-    dark = mat("eye_pupil", "#120A06", 0.1, coat=1.0); shine = mat("eye_shine", "#FFFFFF", 0.1, emit=4.0)
+    white = mat("eye_white", "#FFFFFF", 0.2, coat=0.6); iris = mat(key+"_iris", d["iris"], 0.25, coat=0.25)
+    dark = mat("eye_pupil", "#120A06", 0.35, coat=0.15); shine = mat("eye_shine", "#FFFFFF", 0.1, emit=4.0)
+    liner = mat(key + "_liner", "#2A160E", 0.4); browm = mat(key+"_brows", d["hair_col"], 0.5)
     c.eyes = []
-    for s in (-1, 1):
-        # eyeball sits in the face, a little forward; a big iris for a cute look
-        yb = -math.sqrt(max(0.0, hr**2*0.94**2 - ex**2 - (ez-hz)**2*0.9)) * 0.94
-        e = sphere(f"{key}_eyeW{s}", (s*ex, yb + er*0.35, ez), (er, er*0.55, er*1.12), 32); e.data.materials.append(white)
-        i = sphere(f"{key}_iris{s}", (s*ex, yb - er*0.12, ez - er*0.06), (er*0.72, er*0.12, er*0.82), 32); i.data.materials.append(iris)
-        p = sphere(f"{key}_pupil{s}", (s*ex, yb - er*0.2, ez - er*0.06), (er*0.38, er*0.06, er*0.44), 24); p.data.materials.append(dark)
-        h1 = sphere(f"{key}_sh{s}", (s*ex - er*0.25, yb - er*0.26, ez + er*0.3), (er*0.2, er*0.04, er*0.2), 16); h1.data.materials.append(shine)
-        h2 = sphere(f"{key}_sh2{s}", (s*ex + er*0.25, yb - er*0.26, ez - er*0.35), (er*0.09, er*0.03, er*0.09), 12); h2.data.materials.append(shine)
-        for o in (e, i, p, h1, h2): bpy.ops.object.shade_smooth() if False else None
-        c.eyes.append(dict(white=e, iris=i, pupil=p, shine=(h1, h2)))
-        if d.get("lashes"):
-            for k in range(3):
-                l = sphere(f"{key}_lash{s}{k}", (s*(ex + er*(0.55 + k*0.18)), yb + er*0.1, ez + er*(0.95 - k*0.25)),
-                           (er*0.18, er*0.05, er*0.06), 12)
-                l.rotation_euler = (0, s*(0.5 + k*0.35), 0); l.data.materials.append(mat("lash", "#1A0F0A", 0.4))
-                c.face.append(l)
-        br = sphere(f"{key}_brow{s}", (s*ex, yb + er*0.2, ez + er*1.75), (er*0.75, er*0.12, er*0.16), 16)
-        br.rotation_euler = (0, -s*0.12, 0); br.data.materials.append(mat(key+"_hairm", d["hair_col"], 0.5))
-        c.eyes[-1]["brow"] = br
-        bl = sphere(f"{key}_blush{s}", (s*hr*0.55, -hr*0.72, hz - hr*0.36), (hr*0.17, hr*0.04, hr*0.1), 24)
-        bl.rotation_euler = (0, 0, -s*0.55); bl.data.materials.append(mat("blush", "#FF8DA6", 0.6))
-        c.face += [e, i, p, h1, h2, br, bl]
-    # mouth: a soft "D" smile (lower half of a flattened disc) with a tongue; shape keys open / wide
-    mz = hz - hr*0.5; my = -hr*0.83
-    bpy.ops.mesh.primitive_cylinder_add(vertices=48, radius=hr*0.2, depth=hr*0.05, location=(0, my, mz), rotation=(math.pi/2, 0, 0))
+    for s_ in (-1, 1):
+        at, n = _surface(c.body, s_*ex, ez, -hr*0.85)
+        rot = n.to_track_quat("-Y", "Z")
+        C = at - n * (er * 0.3)                                     # the eyeball sits a little inside the face
+        e = _place(f"{key}_eyeW{s_}", C, rot, (0, 0, 0), (er, er*0.62, er*1.12), white, 32)
+        i = _place(f"{key}_iris{s_}", C, rot, (0, -er*0.56, -er*0.05), (er*0.74, er*0.1, er*0.84), iris, 32)
+        p = _place(f"{key}_pupil{s_}", C, rot, (0, -er*0.62, -er*0.05), (er*0.4, er*0.06, er*0.46), dark, 24)
+        h1 = _place(f"{key}_sh{s_}", C, rot, (-er*0.26, -er*0.69, er*0.3), (er*0.2, er*0.04, er*0.2), shine, 16)
+        h2 = _place(f"{key}_sh2{s_}", C, rot, (er*0.26, -er*0.69, -er*0.35), (er*0.09, er*0.03, er*0.09), shine, 12)
+        ln = _arc(f"{key}_liner{s_}", C + rot @ Vector((0, -er*0.5, -er*0.05)), rot, er*1.0, er*(0.075 if d.get("lashes") else 0.05),
+                  er*(0.25 if d.get("lashes") else 0.45), liner)
+        parts = [e, i, p, h1, h2, ln]
+        if d.get("lashes"):  # two little flicks at the outer corner
+            for k in range(2):
+                l = _place(f"{key}_lash{s_}{k}", C, rot, (s_*er*(0.9 + 0.12*k), -er*0.5, er*(0.55 - 0.3*k)), (er*0.22, er*0.05, er*0.06), liner, 12)
+                l.rotation_quaternion = rot @ Vector((0, 1, 0)).to_track_quat("Y", "Z") if False else l.rotation_quaternion
+                parts.append(l)
+        bat, bn = _surface(c.body, s_*ex, ez + er*1.3, -hr*0.8)
+        brot = bn.to_track_quat("-Y", "Z")
+        br = _arc(f"{key}_brow{s_}", bat + bn * (er*0.02) - brot @ Vector((0, 0, er*0.75)), brot, er*0.85, er*0.07, er*0.62, browm)
+        c.eyes.append(dict(white=e, iris=i, pupil=p, shine=(h1, h2), liner=ln, brow=br))
+        cat_, cn = _surface(c.body, s_*hr*0.58, hz - hr*0.36, -hr*0.7)
+        bl = _place(f"{key}_blush{s_}", cat_ + cn * (hr*0.005), cn.to_track_quat("-Y", "Z"), (0, 0, 0), (hr*0.17, hr*0.02, hr*0.1),
+                    mat("blush", "#FF9DB2", 0.6), 24)
+        c.face += parts + [br, bl]
+    # mouth: a soft "D" smile (lower half of a flat disc) lying on the face
+    mz = hz - hr*0.5
+    mat_at, mn = _surface(c.body, 0, mz + hr*0.06, -hr*0.83)
+    bpy.ops.mesh.primitive_cylinder_add(vertices=48, radius=hr*0.2, depth=hr*0.04, rotation=(math.pi/2, 0, 0))
     m = bpy.context.object; m.name = key + "_mouth"
     bm = bmesh.new(); bm.from_mesh(m.data)
-    bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.co.y > 0.0], context="VERTS")  # local: cylinder axis = y after rot? keep lower half
+    bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.co.y > 0.0], context="VERTS")
     bm.to_mesh(m.data); bm.free()
-    m.data.materials.append(mat("mouth", "#7A1B2A", 0.35))
     bpy.ops.object.shade_smooth()
+    m.location = mat_at + mn * (hr*0.005); m.rotation_euler = (math.pi/2 + math.asin(max(-0.6, min(0.6, mn.z))) * -1, 0, 0)
+    m.data.materials.append(mat("mouth", "#8A2234", 0.35))
     c.mouth = m; c.face.append(m)
 
 def hair(c, d):
     key, hz, hr = c.key, c.hz, c.hr
-    hm = mat(key+"_hairm", d["hair_col"], 0.4, coat=0.25)
+    hm = mat(key+"_hairm", d["hair_col"], 0.55, coat=0.1)
     # a closed cap set back and up: the face pokes out in front of it, so forehead and face stay open
     parts = [sphere(key+"_hcap", (0, hr*0.2, hz + hr*0.13), (hr*1.07, hr*1.0, hr*1.0))]
     style = d["hair"]
@@ -235,23 +273,23 @@ def hair(c, d):
             parts.append(sphere(f"{key}_pigb{s}", (s*hr*1.28, hr*0.3, hz - hr*0.25), (hr*0.24, hr*0.22, hr*0.34), 24))
     elif style == "long":  # long, slightly wavy hair falling down the back, strands framing the face
         parts.append(sphere(key+"_back", (0, hr*0.45, hz - hr*0.75), (hr*1.08, hr*0.55, hr*1.35), 40))
-        for k, x in enumerate((-0.5, -0.15, 0.2, 0.52)):  # soft side-swept fringe
-            parts.append(sphere(f"{key}_fr{k}", (x*hr, -hr*0.7, hz + hr*0.62 - abs(x - 0.1)*hr*0.3), (hr*0.34, hr*0.2, hr*0.2), 24))
+        for k, x in enumerate((-0.42, 0.0, 0.42)):  # a soft fringe, swept a little to the side
+            parts.append(sphere(f"{key}_fr{k}", (x*hr, -hr*0.66, hz + hr*0.6 - abs(x - 0.15)*hr*0.28), (hr*0.46, hr*0.24, hr*0.22), 32))
         for s_ in (-1, 1):  # two soft wavy locks on each side, one smooth tube each
             for k, (dx, dy, n, r) in enumerate(((0.95, 0.05, 9, 0.27), (0.85, 0.35, 10, 0.3))):
                 pts = [(s_*(hr*(dx + 0.05*j) + hr*0.07*math.sin(j*1.1 + k)), hr*(dy + 0.03*j), hz + hr*0.2 - j*hr*0.24) for j in range(n)]
                 parts.append(tube(f"{key}_lock{s_}{k}", pts, [hr*r*(1.0 - 0.25*j/n) for j in range(n)]))
     elif style == "messy":  # thick, tousled boy's hair with a fringe
         parts.append(sphere(key+"_top", (0, hr*0.05, hz + hr*0.55), (hr*1.02, hr*0.95, hr*0.6), 36))
-        for k, (x, y, z, a) in enumerate(((-0.55, -0.72, 0.55, 0.3), (-0.1, -0.8, 0.6, -0.1), (0.35, -0.75, 0.58, -0.35),
-                                          (0.7, -0.5, 0.5, -0.6), (-0.8, -0.4, 0.4, 0.6), (0.0, -0.3, 1.0, 0.0), (0.5, 0.1, 0.95, -0.3), (-0.5, 0.1, 0.95, 0.3))):
-            t = sphere(f"{key}_tuft{k}", (x*hr, y*hr, hz + z*hr), (hr*0.3, hr*0.24, hr*0.2), 20); t.rotation_euler = (0.3, a, 0); parts.append(t)
+        for k, (x, y, z, a) in enumerate(((-0.45, -0.72, 0.58, 0.35), (0.12, -0.78, 0.6, -0.15), (0.62, -0.55, 0.55, -0.55),
+                                          (0.0, -0.2, 1.0, 0.0), (-0.55, 0.05, 0.92, 0.4))):
+            t = sphere(f"{key}_tuft{k}", (x*hr, y*hr, hz + z*hr), (hr*0.42, hr*0.3, hr*0.24), 24); t.rotation_euler = (0.3, a, 0); parts.append(t)
         for s_ in (-1, 1):
             parts.append(sphere(f"{key}_side{s_}", (s_*hr*0.92, hr*0.1, hz + hr*0.15), (hr*0.18, hr*0.5, hr*0.45), 20))
     elif style == "quiff":
         parts.append(sphere(key+"_quiff", (hr*0.12, -hr*0.5, hz + hr*0.7), (hr*0.66, hr*0.42, hr*0.3), 32))
         parts.append(sphere(key+"_quiff2", (-hr*0.25, -hr*0.62, hz + hr*0.55), (hr*0.38, hr*0.28, hr*0.22), 24))
-    h = fuse(key + "_hair", parts, hr*0.03, 6); h.data.materials.append(hm)
+    h = fuse(key + "_hair", parts, hr*0.025, 18); h.data.materials.append(hm)
     c.hair = h
     if d.get("headband"):  # Munna's pink headband with a big bow on the left
         bw = mat(key+"_bow", d["headband"], 0.45, sheen=0.6)
@@ -353,7 +391,7 @@ def munna_regions(c, H, hz, hr, sh, hip, sw, hw):
     return rule
 MUNNA = dict(H=1.15, head_r=0.235, hip=0.38, shoulder_w=0.27, hip_w=0.18, depth=0.095, neck_r=0.04,
              arm=(0.15, 0.13), arm_r=0.04, leg=0.33, leg_r=0.05, shoe=(0.05, 0.08, 0.075), shoe_h=0.05,
-             flare=(0.5, 0.25, 0.27, "floral:#F25C9B,#FFFFFF,11"), voxel=0.006, skin="#FDE8DE", eye=0.3, eye_x=0.4, iris="#4A2A14",
+             flare=(0.5, 0.25, 0.27, "floral:#F25C9B,#FFFFFF,11"), voxel=0.006, skin="#FBDCCB", eye=0.3, eye_x=0.4, iris="#4A2A14",
              lashes=True, hair="long", hair_col="#3A2216", headband="#FF6FAE",
              cloth=[("dress", "floral:#F25C9B,#FFFFFF,11", 0.7, 0.5), ("leggings", "#F77FB0", 0.7, 0.4), ("shoes", "#FF8FC0", 0.3, 0.0),
                     ("lace", "#FFF8F4", 0.6, 0.6)], regions=munna_regions)
