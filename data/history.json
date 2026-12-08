@@ -136,5 +136,31 @@
     "shelf"
    ]
   }
+ },
+ {
+  "date": "2026-12-08",
+  "batch": "20261208",
+  "main": "sg_surprise_balloon",
+  "shorts": [
+   "sg_whoate_cake",
+   "sg_zamana_balloon"
+  ],
+  "formats": {
+   "main": "story",
+   "short1": "story",
+   "short2": "story"
+  },
+  "viral": {
+   "main": "Balloon is trending"
+  },
+  "status": "waiting",
+  "saga": {
+   "genre": "surprise",
+   "thing": "balloon",
+   "shorts": [
+    "whoate",
+    "zamana"
+   ]
+  }
  }
 ]

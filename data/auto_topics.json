@@ -84,9 +84,9 @@
    "group": "animal",
    "seed": 739955,
    "source": "trend",
-   "heat": 0.732,
+   "heat": 0.66,
    "created": "2026-12-05",
-   "seen": "2026-12-07"
+   "seen": "2026-12-08"
   },
   "t_bird": {
    "bg": "meadow",
@@ -170,9 +170,9 @@
    "group": "animal",
    "seed": 739955,
    "source": "trend",
-   "heat": 0.719,
+   "heat": 0.528,
    "created": "2026-12-05",
-   "seen": "2026-12-07"
+   "seen": "2026-12-08"
   },
   "t_elephant": {
    "bg": "rain",
@@ -260,7 +260,7 @@
    "source": "trend",
    "heat": 1.0,
    "created": "2026-12-06",
-   "seen": "2026-12-07"
+   "seen": "2026-12-08"
   },
   "t_fish": {
    "bg": "park",
@@ -346,9 +346,9 @@
    "group": "animal",
    "seed": 739956,
    "source": "trend",
-   "heat": 0.363,
+   "heat": 0.375,
    "created": "2026-12-06",
-   "seen": "2026-12-07"
+   "seen": "2026-12-08"
   },
   "t_bus": {
    "bg": "snow",
@@ -429,6 +429,93 @@
    "heat": 0.265,
    "created": "2026-12-07",
    "seen": "2026-12-07"
+  },
+  "t_truck": {
+   "bg": "meadow",
+   "music": "happy",
+   "hero": [
+    "truck",
+    null
+   ],
+   "items": [
+    [
+     "train",
+     null
+    ],
+    [
+     "van",
+     null
+    ],
+    [
+     "bus",
+     null
+    ],
+    [
+     "car",
+     "red"
+    ]
+   ],
+   "problem": "stuck",
+   "ending": "confetti",
+   "keywords": [
+    "truck",
+    "truck cartoon",
+    "truck for kids",
+    "truck ki kahani"
+   ],
+   "en": "Go Go Truck",
+   "tr": {
+    "hi": "ट्रक और दोस्त",
+    "ur": "ٹرک اور دوست",
+    "ar": "Go Go Truck",
+    "es": "Go Go Truck",
+    "pt": "Go Go Truck",
+    "id": "Go Go Truck"
+   },
+   "hero_line": [
+    "प्यारा ट्रक",
+    "پیارا ٹرک"
+   ],
+   "moral": [
+    "सड़क पर हमेशा बड़ों का हाथ पकड़ो!",
+    "سڑک پر ہمیشہ بڑوں کا ہاتھ پکڑو!"
+   ],
+   "corner": "vehicles",
+   "search": "Go Go Truck | Truck Cartoon for Kids",
+   "thumb": "TRUCK!",
+   "song": [
+    [
+     "ताली ताली बजाओ, ट्रक है आज ख़ास,",
+     "تالی تالی بجاؤ، ٹرک ہے آج خاص،",
+     "Taali taali bajao, Truck hai aaj khaas,"
+    ],
+    [
+     "{a} {b} के साथ, खेलें आस पास!",
+     "{ua} {ub} کے ساتھ، کھیلیں آس پاس!",
+     "{a} {b} ke saath, khelen aas paas!"
+    ],
+    [
+     "पीं पीं पों पों, आगे बढ़ते जाओ,",
+     "پیں پیں پوں پوں، آگے بڑھتے جاؤ،",
+     "Peen peen pon pon, aage badhte jaao,"
+    ],
+    [
+     "सड़क पे बड़ों का, हाथ पकड़ के आओ!",
+     "سڑک پہ بڑوں کا، ہاتھ پکڑ کے آؤ!",
+     "Sadak pe badon ka, haath pakad ke aao!"
+    ]
+   ],
+   "script_words": [
+    "ट्रक",
+    "ٹرک"
+   ],
+   "word": "truck",
+   "group": "vehicle",
+   "seed": 739958,
+   "source": "trend",
+   "heat": 0.231,
+   "created": "2026-12-08",
+   "seen": "2026-12-08"
   }
  },
  "log": [
@@ -481,7 +568,23 @@
     "butterfly": 0.253,
     "car": 0.252
    }
+  },
+  {
+   "date": "2026-12-08",
+   "new": [
+    "t_truck"
+   ],
+   "hot": {
+    "elephant": 1.0,
+    "cat": 0.66,
+    "bird": 0.528,
+    "cow": 0.487,
+    "fish": 0.375,
+    "car": 0.334,
+    "ball": 0.238,
+    "truck": 0.231
+   }
   }
  ],
- "updated": "2026-12-07"
+ "updated": "2026-12-08"
 }

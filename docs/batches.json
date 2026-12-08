@@ -7,6 +7,60 @@
  },
  "batches": [
   {
+   "id": "20261208",
+   "date": "2026-12-08",
+   "topic_keys": {
+    "main": "sg_surprise_balloon",
+    "short1": "sg_whoate_cake",
+    "short2": "sg_zamana_balloon"
+   },
+   "status": "waiting",
+   "thumb": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261208/thumb.jpg",
+   "sheet": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261208/review.png",
+   "topics": {
+    "main": "Surprise for Dadi!",
+    "short1": "Cake Kisne Khaya?",
+    "short2": "Dadi Ka Zamana | Gubbara"
+   },
+   "items": [
+    {
+     "key": "main",
+     "title": "Surprise for Dadi! | Balloon Cartoon | دادی کا سرپرائز | दादी का सरप्राइज़ | Bunty Pari Cartoon",
+     "url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261208/main.mp4",
+     "time": "19:00",
+     "kind": "main",
+     "description": "😂 दादी का सरप्राइज़ | دادی کا سرپرائز\nबंटी, परी, दादी, अम्मी, अब्बू और मानो बिल्ली की मज़ेदार कहानी, आसान हिंदी में।\nبنٹی، پری، دادی، امی، ابو اور مانو بلی کی مزے دار کہانی، آسان اردو میں۔\n\n✨ सीख: सबसे अच्छा तोहफ़ा वो है, जो प्यार से अपने हाथों से बनाया जाए!\n✨ سبق: سب سے اچھا تحفہ وہ ہے، جو پیار سے اپنے ہاتھوں سے بنایا جائے!\n\nSurprise for Dadi!: a family cartoon story in Hindi & Urdu with Bunty, Pari, Dadi, Ammi, Abbu and Mano the cat. Funny for kids, funnier for parents. Watch it together!\n\n💬 कहानी कैसी लगी? कमेंट में बताओ! | کہانی کیسی لگی؟ کمنٹ میں بتاؤ!\n🔔 Bubu Toons को सब्सक्राइब करें | سبسکرائب کریں — नई कहानी रोज़ | نئی کہانی روز!\n\n#hindicartoon #urducartoon #kidscartoon #moralstories #familycartoon #bubutoons",
+     "tags": "gubbara cartoon, balloon cartoon, birthday surprise cartoon, dadi ki kahani, family cartoon, hindi cartoon, urdu cartoon, hindi kahaniya, urdu kahani, bachon ki kahani, moral stories for kids, bunty pari cartoon, cartoon story, funny cartoon, kids cartoon hindi, Bubu Toons"
+    },
+    {
+     "key": "short1",
+     "title": "Cake Kisne Khaya? | کیک کس نے کھایا؟ | केक किसने खाया? #shorts #cartoon",
+     "url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261208/short1.mp4",
+     "time": "16:00",
+     "kind": "short",
+     "description": "😂 केक किसने खाया? | کیک کس نے کھایا؟\nबंटी, परी, दादी, अम्मी, अब्बू और मानो बिल्ली की मज़ेदार कहानी, आसान हिंदी में।\nبنٹی، پری، دادی، امی، ابو اور مانو بلی کی مزے دار کہانی، آسان اردو میں۔\n\n✨ सीख: बिना पूछे किसी का खाना मत खाओ... अब्बू भी नहीं!\n✨ سبق: بغیر پوچھے کسی کا کھانا مت کھاؤ... ابو بھی نہیں!\n\n#shorts #hindicartoon #urducartoon #kidscartoon #moralstories #familycartoon #bubutoons",
+     "tags": "shorts, cake cartoon, who ate it, funny family cartoon, hindi cartoon, urdu cartoon, hindi kahaniya, urdu kahani, bachon ki kahani, moral stories for kids, family cartoon, bunty pari cartoon, cartoon story, funny cartoon, kids cartoon hindi, dadi ki kahani, Bubu Toons"
+    },
+    {
+     "key": "short2",
+     "title": "Dadi Ka Zamana | Gubbara | دادی کا زمانہ | दादी का ज़माना #shorts #cartoon",
+     "url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261208/short2.mp4",
+     "time": "21:00",
+     "kind": "short",
+     "description": "😂 दादी का ज़माना | دادی کا زمانہ\nबंटी, परी, दादी, अम्मी, अब्बू और मानो बिल्ली की मज़ेदार कहानी, आसान हिंदी में।\nبنٹی، پری، دادی، امی، ابو اور مانو بلی کی مزے دار کہانی، آسان اردو میں۔\n\n✨ सीख: बड़ों के पास बहुत सारे हुनर होते हैं... उनसे सीखो!\n✨ سبق: بڑوں کے پاس بہت سارے ہنر ہوتے ہیں... ان سے سیکھو!\n\n#shorts #hindicartoon #urducartoon #kidscartoon #moralstories #familycartoon #bubutoons",
+     "tags": "shorts, gubbara cartoon, balloon cartoon, dadi cartoon, funny dadi, hindi cartoon, urdu cartoon, hindi kahaniya, urdu kahani, bachon ki kahani, moral stories for kids, family cartoon, bunty pari cartoon, cartoon story, funny cartoon, kids cartoon hindi, dadi ki kahani, Bubu Toons"
+    }
+   ],
+   "formats": {
+    "main": "story",
+    "short1": "story",
+    "short2": "story"
+   },
+   "why": {
+    "main": "Balloon is trending"
+   }
+  },
+  {
    "id": "20261207",
    "date": "2026-12-07",
    "topic_keys": {

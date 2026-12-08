@@ -84,5 +84,92 @@
   "thumb": "CAKE!",
   "genre": "shelf",
   "thing": "cake"
+ },
+ "sg_surprise_balloon": {
+  "bg": "living",
+  "music": "party",
+  "hero": [
+   "balloon",
+   "red"
+  ],
+  "items": [],
+  "problem": "lost",
+  "ending": "hearts",
+  "keywords": [
+   "gubbara cartoon",
+   "birthday surprise cartoon",
+   "dadi ki kahani"
+  ],
+  "en": "Surprise for Dadi!",
+  "tr": {
+   "hi": "दादी का सरप्राइज़",
+   "ur": "دادی کا سرپرائز"
+  },
+  "moral": [
+   "सबसे अच्छा तोहफ़ा वो है, जो प्यार से अपने हाथों से बनाया जाए!",
+   "سب سے اچھا تحفہ وہ ہے، جو پیار سے اپنے ہاتھوں سے بنایا جائے!"
+  ],
+  "search": "Surprise for Dadi!",
+  "thumb": "SURPRISE!",
+  "genre": "surprise",
+  "thing": "balloon"
+ },
+ "sg_whoate_cake": {
+  "bg": "kitchen",
+  "music": "playful",
+  "hero": [
+   "cake",
+   null
+  ],
+  "items": [],
+  "problem": "lost",
+  "ending": "hearts",
+  "keywords": [
+   "cake cartoon",
+   "who ate it",
+   "funny family cartoon"
+  ],
+  "en": "Cake Kisne Khaya?",
+  "tr": {
+   "hi": "केक किसने खाया?",
+   "ur": "کیک کس نے کھایا؟"
+  },
+  "moral": [
+   "बिना पूछे किसी का खाना मत खाओ... अब्बू भी नहीं!",
+   "بغیر پوچھے کسی کا کھانا مت کھاؤ... ابو بھی نہیں!"
+  ],
+  "search": "Cake Kisne Khaya?",
+  "thumb": "KAUN?",
+  "genre": "whoate",
+  "thing": "cake"
+ },
+ "sg_zamana_balloon": {
+  "bg": "park",
+  "music": "playful",
+  "hero": [
+   "balloon",
+   "red"
+  ],
+  "items": [],
+  "problem": "lost",
+  "ending": "hearts",
+  "keywords": [
+   "gubbara cartoon",
+   "dadi cartoon",
+   "funny dadi"
+  ],
+  "en": "Dadi Ka Zamana | Gubbara",
+  "tr": {
+   "hi": "दादी का ज़माना",
+   "ur": "دادی کا زمانہ"
+  },
+  "moral": [
+   "बड़ों के पास बहुत सारे हुनर होते हैं... उनसे सीखो!",
+   "بڑوں کے پاس بہت سارے ہنر ہوتے ہیں... ان سے سیکھو!"
+  ],
+  "search": "Dadi Ka Zamana | Gubbara",
+  "thumb": "DADI POWER!",
+  "genre": "zamana",
+  "thing": "balloon"
  }
 }
