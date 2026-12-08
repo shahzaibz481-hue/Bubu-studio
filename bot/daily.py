@@ -453,7 +453,11 @@ def make_batch(seed_bump=0, dry=False):
     if wk:
         formats["weekly"] = "weekly"
     meta = {"batch": batch, "brand": brand, "topics": topics, "formats": formats, "viral": why, "research": report,
-            "problems": problems, "items": {}}
+            "problems": problems, "items": {},
+            # studio-v2: say honestly how the picture was made (3D render size vs. the size of the file)
+            "render": {"engine": "Blender Cycles (3D)" if cfg.get("renderer") == "3d" else "2D",
+                       "scale": float(os.environ.get("BUBU_3D_SCALE", "0.75")), "fps": int(os.environ.get("BUBU_3D_FPS", "30")),
+                       "note": "3D frames rendered at 75% of 1080p (1440x810 / 810x1440) and upscaled to 1080p; not native 4K"}}
     for key in files:
         kind = "main" if key == "main" else "short"
         if formats.get(key) == "song":
@@ -624,7 +628,11 @@ def make_saga_batch(cfg, brand, today, batch, seed, seed_bump, history, out, voi
     if wk:
         topics["weekly"], formats["weekly"] = main["topic"], "weekly"
     meta = {"batch": batch, "brand": brand, "topics": topics, "formats": formats, "viral": why, "research": {"saga": plan},
-            "problems": problems, "items": {}}
+            "problems": problems, "items": {},
+            # studio-v2: say honestly how the picture was made (3D render size vs. the size of the file)
+            "render": {"engine": "Blender Cycles (3D)" if cfg.get("renderer") == "3d" else "2D",
+                       "scale": float(os.environ.get("BUBU_3D_SCALE", "0.75")), "fps": int(os.environ.get("BUBU_3D_FPS", "30")),
+                       "note": "3D frames rendered at 75% of 1080p (1440x810 / 810x1440) and upscaled to 1080p; not native 4K"}}
     for key, st in story_of.items():
         if key not in files:
             continue

@@ -25,7 +25,7 @@ import draw
 import engine
 from engine import ACTION_MOOD, active_item, animate, keyframes
 
-FPS3D = int(os.environ.get("BUBU_3D_FPS", "24"))
+FPS3D = int(os.environ.get("BUBU_3D_FPS", "30"))  # studio-v2: 30 fps, smoother motion (was 24)
 SAMPLES = int(os.environ.get("BUBU_3D_SAMPLES", "5"))
 HALF = 3.7  # story x 0..1 -> world X -3.7..3.7 (at the characters' depth); the camera sees about -4.2..4.2
 KID_H, ADULT_H = 2.15, 2.9
@@ -309,10 +309,18 @@ class Person:
         if st.get("_spin"):
             turn = st["_spin"]
         self.root.rotation_euler = (0, 0, turn)
-        self.body.rotation_euler = (0, st.get("tilt", 0.0) * 0.3, 0)
         sx, sy = st.get("squash", (1.0, 1.0))
-        self.body.scale = (1 + (sx - 1) * 0.3, 1 + (sx - 1) * 0.3, 1 + (sy - 1) * 0.3)
         step = st.get("step", 0.0)
+        moving = walking or abs(step) > 1e-6
+        ph0 = (sum(map(ord, self.key)) % 17) * 0.37
+        breathe = 0.0 if moving else 0.012 * math.sin(T * 2.3 + ph0)  # studio-v2: they breathe when standing
+        self.body.scale = (1 + (sx - 1) * 0.3, 1 + (sx - 1) * 0.3, 1 + (sy - 1) * 0.3 + breathe)
+        if moving:  # studio-v2: a real walk: the body rises on each step, leans forward and sways with the hips
+            self.body.location = (0, 0, abs(math.cos(step)) * H * 0.022)
+            self.body.rotation_euler = (-0.07, st.get("tilt", 0.0) * 0.3 + math.sin(step) * 0.045, 0)
+        else:  # standing: a slow, small shift of weight from foot to foot
+            self.body.location = (0, 0, 0)
+            self.body.rotation_euler = (0, st.get("tilt", 0.0) * 0.3 + 0.018 * math.sin(T * 0.8 + ph0), 0)
         for i, (hp, kn) in enumerate(self.legs):
             ph = step + (0 if i == 0 else math.pi)
             if walking or abs(step) > 1e-6:
@@ -324,7 +332,7 @@ class Person:
             side = -1 if i == 0 else 1
             ang = st.get("arm_l" if side < 0 else "arm_r", 0.35)
             raise_ = max(0.0, ang - 0.35)  # 0 relaxed .. ~1.5 up
-            swing = math.sin(step + (math.pi if side < 0 else 0)) * 0.5 if (walking or abs(step) > 1e-6) else 0.0
+            swing = math.sin(step + (math.pi if side < 0 else 0)) * 0.5 if moving else 0.04 * math.sin(T * 1.1 + ph0 + side)
             spv.rotation_euler = (swing, -side * (0.14 + raise_ * 1.6), 0)
             el.rotation_euler = (-0.25 - (0.6 if raise_ > 0.3 else 0.0), 0, 0)
         mood = st.get("mood", "happy")
@@ -794,7 +802,7 @@ class Stage3D:
         sc = bpy.context.scene
         self.sc = sc
         W, H = self.r2d.W, self.r2d.H
-        k = float(os.environ.get("BUBU_3D_SCALE", "0.52"))  # Dec 8: sharper picture (was 0.42; higher would not finish on free GitHub machines)
+        k = float(os.environ.get("BUBU_3D_SCALE", "0.75"))  # studio-v2: 3D rendered at 75% (1440x810 for the main video), was 52%  # Dec 8: sharper picture (was 0.42; higher would not finish on free GitHub machines)
         sc.render.resolution_x, sc.render.resolution_y = int(W * k) // 2 * 2, int(H * k) // 2 * 2
         sc.render.engine = "CYCLES"
         sc.cycles.samples = SAMPLES
