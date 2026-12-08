@@ -832,12 +832,16 @@ class Stage3D:
         sc = bpy.context.scene
         self.sc = sc
         W, H = self.r2d.W, self.r2d.H
-        k = float(os.environ.get("BUBU_3D_SCALE", "0.75"))  # studio-v2: 3D rendered at 75% (1440x810 for the main video), was 52%  # Dec 8: sharper picture (was 0.42; higher would not finish on free GitHub machines)
+        k = float(os.environ.get("BUBU_3D_SCALE", "0.66"))  # studio-v2: 3D rendered at 66% (1268x712 for the main video, was 52%), then upscaled to 1080p  # Dec 8: sharper picture (was 0.42; higher would not finish on free GitHub machines)
         sc.render.resolution_x, sc.render.resolution_y = int(W * k) // 2 * 2, int(H * k) // 2 * 2
         sc.render.engine = "CYCLES"
         sc.cycles.samples = SAMPLES
         sc.cycles.use_adaptive_sampling = True
         sc.cycles.use_denoising = True
+        try:
+            sc.cycles.denoising_quality = "BALANCED"  # studio-v2: same look, a bit faster on the free machines
+        except (AttributeError, TypeError):
+            pass
         sc.cycles.max_bounces = 2
         sc.cycles.diffuse_bounces = 1
         sc.cycles.glossy_bounces = 1
