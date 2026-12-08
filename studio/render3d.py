@@ -563,10 +563,38 @@ class Sets:
                 continue
             ball(f"{n}_fl{i}", 0.07, (x, y, 0.06), (1, 1, 0.5), None, mat(cols[i % len(cols)], 0.5), seg=8)
 
+    @staticmethod
+    def wallpaper(base, stripe, key):
+        """studio-v2: soft vertical wallpaper stripes instead of a flat painted wall."""
+        name = f"wp_{key}_{base}_{stripe}"
+        if name in bpy.data.materials:
+            return bpy.data.materials[name]
+        m = bpy.data.materials.new(name); m.use_nodes = True
+        nt = m.node_tree; b = nt.nodes["Principled BSDF"]
+        b.inputs["Roughness"].default_value = 0.85
+        tc = nt.nodes.new("ShaderNodeTexCoord"); wv = nt.nodes.new("ShaderNodeTexWave")
+        wv.wave_type = "BANDS"; wv.bands_direction = "X"; wv.inputs["Scale"].default_value = 3.0
+        wv.inputs["Distortion"].default_value = 0.0
+        ramp = nt.nodes.new("ShaderNodeValToRGB")
+        ramp.color_ramp.elements[0].color = hexc(base); ramp.color_ramp.elements[1].color = hexc(stripe)
+        ramp.color_ramp.elements[0].position = 0.55; ramp.color_ramp.elements[1].position = 0.6
+        nt.links.new(tc.outputs["Object"], wv.inputs["Vector"]); nt.links.new(wv.outputs["Fac"], ramp.inputs["Fac"])
+        nt.links.new(ramp.outputs["Color"], b.inputs["Base Color"])
+        m.diffuse_color = hexc(base)
+        return m
+
     def room(self, n, wall, floor, window=True, sky="#8FD3FF"):
         self.ground(n + "_floor", floor, 40)
+        WALLS = {"#F3E2C7": ("#FFD8A8", "#FFCB8E", "#E8875A"), "#FFF3DC": ("#CDEFD9", "#BDE8CD", "#4FA67A")}  # living, kitchen
+        base, stripe, dado = WALLS.get(wall, (wall, wall, "#C98B52"))
         bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 3.2, 4), rotation=(math.pi / 2, 0, 0))
-        o = _new(bpy.context.object, n + "_wall", None, mat(wall, 0.9)); o.scale = (30, 8, 1)
+        o = _new(bpy.context.object, n + "_wall", None, self.wallpaper(base, stripe, n)); o.scale = (30, 8, 1)
+        # a coloured lower wall with a wooden rail, a ceiling lamp glow and a shelf of colourful books: a lived-in home
+        box(n + "_dado", (30, 0.04, 1.3), (0, 3.17, 0.65), None, mat(dado, 0.8), bevel=0)
+        box(n + "_rail", (30, 0.1, 0.08), (0, 3.13, 1.32), None, mat("#FFFFFF", 0.5), bevel=0.02)
+        box(n + "_shelf", (2.2, 0.35, 0.08), (-1.2, 3.0, 3.0), None, mat("#8A5A2B", 0.6), bevel=0.02)
+        for k, c in enumerate(("#E63946", "#F4A261", "#2A9D8F", "#457B9D", "#FFB703", "#9B5DE5")):
+            box(f"{n}_book{k}", (0.16, 0.26, 0.42 + (k % 3) * 0.06), (-2.0 + k * 0.22, 3.0, 3.25 + (k % 3) * 0.03), None, mat(c, 0.6), bevel=0.01)
         bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 3.18, 0.25), rotation=(math.pi / 2, 0, 0))
         o = _new(bpy.context.object, n + "_skirt", None, mat("#FFFFFF", 0.6)); o.scale = (30, 0.5, 1)
         for side in (-1, 1):  # side walls
@@ -577,6 +605,8 @@ class Sets:
             box(n + "_winglass", (2.1, 0.1, 1.6), (2.6, 3.1, 3.4), None, mat(sky, 0.2, emit=1.2), bevel=0)
             box(n + "_winbar", (0.08, 0.14, 1.7), (2.6, 3.07, 3.4), None, mat("#FFFFFF", 0.4), bevel=0)
             box(n + "_winbar2", (2.2, 0.14, 0.08), (2.6, 3.07, 3.4), None, mat("#FFFFFF", 0.4), bevel=0)
+            for side in (-1, 1):  # curtains
+                box(f"{n}_curtain{side}", (0.55, 0.1, 2.5), (2.6 + side * 1.45, 3.02, 3.2), None, mat("#F25C8A", 0.9, sheen=0.6), bevel=0.08)
 
     def plant(self, n, x, y):
         cyl(n + "_pot", 0.28, 0.5, (x, y, 0.25), None, mat("#C0643A", 0.7), r2=0.2)
