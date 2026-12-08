@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T04:55Z",
+ "updated": "2026-12-08T04:48Z",
  "generic": [
   "urdu cartoon",
   "urdu cartoon story",
@@ -16,24 +16,38 @@
   "hindi cartoon story",
   "hindi cartoon video",
   "hindi cartoon song",
-  "hindi cartoon story new",
+  "hindi cartoon for kids",
   "hindi cartoons",
   "हिंदी कार्टून",
   "hindi cartoon story koo koo tv",
   "हिंदी कार्टून नेटवर्क"
  ],
  "today": {
-  "main": [
-   "hello kitty and friends hindi cartoon"
-  ],
-  "short1": [
-   "hello kitty and friends hindi cartoon"
-  ],
-  "weekly": [
-   "hello kitty and friends hindi cartoon"
-  ]
+  "main": [],
+  "short1": [],
+  "short2": []
  },
  "log": [
+  {
+   "t": "2026-12-08T04:48Z",
+   "text": "Facebook comment not posted: the Page token needs the permissions pages_manage_engagement and pages_read_user_content"
+  },
+  {
+   "t": "2026-12-08T04:48Z",
+   "text": "YouTube: new search tags on a weak video (3 views): machli song, hindi rhyme, hindi rhymes"
+  },
+  {
+   "t": "2026-12-08T04:48Z",
+   "text": "YouTube: new search tags on a weak video (3 views): abc phonics song for kids, alphabet phonics song for kids, abc phonics song for toddlers, alphabet phonics song for toddlers"
+  },
+  {
+   "t": "2026-12-08T04:48Z",
+   "text": "YouTube: new search tags on a weak video (2 views): abc phonics song for kids, alphabet phonics song for kids, abc phonics song for toddlers, alphabet phonics song for toddlers"
+  },
+  {
+   "t": "2026-12-08T04:48Z",
+   "text": "Research: 299 search phrases found for 43 topics (top now: urdu cartoon, urdu cartoon story, urdu cartoon for kids)"
+  },
   {
    "t": "2026-12-07T04:55Z",
    "text": "YouTube: new search tags on a weak video (1 views): abc phonics song for kids, alphabet phonics song for kids, abc phonics song for toddlers, alphabet phonics song for toddlers"
