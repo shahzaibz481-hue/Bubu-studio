@@ -8,7 +8,7 @@
   "viewCount": "2384",
   "subscriberCount": "29",
   "hiddenSubscriberCount": false,
-  "videoCount": "18"
+  "videoCount": "19"
  },
  "status": {
   "privacyStatus": "public",
@@ -21,6 +21,22 @@
  "keywords": "\"kids cartoon\" \"nursery rhymes\" \"toddler learning\" \"baby songs\" \"colors for kids\" \"numbers for kids\" \"abc for kids\" \"funny cartoon\" \"learning videos for kids\" \"bubu toons\"",
  "banner": true,
  "videos": [
+  {
+   "id": "wK4HPEUysWs",
+   "title": "Cake Kisne Khaya? | \u06a9\u06cc\u06a9 \u06a9\u0633 \u0646\u06d2 \u06a9\u06be\u0627\u06cc\u0627\u061f | \u0915\u0947\u0915 \u0915\u093f\u0938\u0928\u0947 \u0916\u093e\u092f\u093e? #shorts #cartoon",
+   "published": "2026-12-08T11:00:24Z",
+   "duration": "PT31S",
+   "privacy": "public",
+   "upload": "processed",
+   "reject": null,
+   "publishAt": null,
+   "kids": true,
+   "views": 0,
+   "likes": 0,
+   "comments": 0,
+   "tags": 15,
+   "desc_len": 388
+  },
   {
    "id": "Uhw7Y3slnYY",
    "title": "Surprise for Dadi! | Balloon Cartoon | \u062f\u0627\u062f\u06cc \u06a9\u0627 \u0633\u0631\u067e\u0631\u0627\u0626\u0632 | \u0926\u093e\u0926\u0940 \u0915\u093e \u0938\u0930\u092a\u094d\u0930\u093e\u0907\u091c\u093c | Bunty Pari Cartoon",
@@ -36,22 +52,6 @@
    "comments": 0,
    "tags": 15,
    "desc_len": 725
-  },
-  {
-   "id": "wK4HPEUysWs",
-   "title": "Cake Kisne Khaya? | \u06a9\u06cc\u06a9 \u06a9\u0633 \u0646\u06d2 \u06a9\u06be\u0627\u06cc\u0627\u061f | \u0915\u0947\u0915 \u0915\u093f\u0938\u0928\u0947 \u0916\u093e\u092f\u093e? #shorts #cartoon",
-   "published": "2026-12-08T08:44:20Z",
-   "duration": "PT31S",
-   "privacy": "private",
-   "upload": "processed",
-   "reject": null,
-   "publishAt": "2026-12-08T11:00:00Z",
-   "kids": true,
-   "views": 0,
-   "likes": 0,
-   "comments": 0,
-   "tags": 15,
-   "desc_len": 388
   },
   {
    "id": "xWYn5tyFnHs",
@@ -127,7 +127,7 @@
    "reject": null,
    "publishAt": null,
    "kids": true,
-   "views": 1688,
+   "views": 1689,
    "likes": 0,
    "comments": 0,
    "tags": 9,
@@ -143,7 +143,7 @@
    "reject": null,
    "publishAt": null,
    "kids": true,
-   "views": 689,
+   "views": 698,
    "likes": 3,
    "comments": 0,
    "tags": 15,
@@ -374,5 +374,5 @@
    "desc_len": 1222
   }
  ],
- "checked": "2026-12-08T10:35:28Z"
+ "checked": "2026-12-08T11:36:17Z"
 }
