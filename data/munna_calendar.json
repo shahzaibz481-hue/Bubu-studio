@@ -1,0 +1,1476 @@
+{
+ "made": "2026-12-09",
+ "start": "2026-12-09",
+ "days": {
+  "2026-12-09": {
+   "main": "gen:race:kite",
+   "shorts": [
+    "gen:magic:balloon",
+    "gen:gift:carrot"
+   ]
+  },
+  "2026-12-10": {
+   "main": "gen:treasure:gift",
+   "shorts": [
+    "gen:gift:juice",
+    "gen:lost:yoyo"
+   ]
+  },
+  "2026-12-11": {
+   "main": "gen:wishes:balloon",
+   "shorts": [
+    "gen:lost:plane",
+    "gen:animal:watermelon:dog"
+   ]
+  },
+  "2026-12-12": {
+   "main": "puppy",
+   "shorts": [
+    "gen:gift:bus",
+    "gen:animal:carrot:goat"
+   ]
+  },
+  "2026-12-13": {
+   "main": "gen:race:gift",
+   "shorts": [
+    "gen:magic:yoyo",
+    "gen:share:boat"
+   ]
+  },
+  "2026-12-14": {
+   "main": "gen:lost_animal:ball:bear",
+   "shorts": [
+    "gen:lost:ball",
+    "gen:animal:carrot:cow"
+   ]
+  },
+  "2026-12-15": {
+   "main": "gen:race:bus",
+   "shorts": [
+    "gen:broken:crown",
+    "gen:animal:banana:cow"
+   ]
+  },
+  "2026-12-16": {
+   "main": "gen:lost_animal:kite:panda",
+   "shorts": [
+    "gen:count:watermelon",
+    "gen:lost:block"
+   ]
+  },
+  "2026-12-17": {
+   "main": "gen:race:plane",
+   "shorts": [
+    "gen:lost:balloon",
+    "gen:magic:boat"
+   ]
+  },
+  "2026-12-18": {
+   "main": "gen:treasure:car",
+   "shorts": [
+    "gen:count:apple",
+    "gen:animal:apple:elephant"
+   ]
+  },
+  "2026-12-19": {
+   "main": "gen:race:yoyo",
+   "shorts": [
+    "gen:lost:truck",
+    "gen:animal:watermelon:panda"
+   ]
+  },
+  "2026-12-20": {
+   "main": "gen:lost_animal:balloon:panda",
+   "shorts": [
+    "rainbow",
+    "gen:magic:xylophone"
+   ]
+  },
+  "2026-12-21": {
+   "main": "gen:wishes:bubble",
+   "shorts": [
+    "gen:magic:crown",
+    "gen:animal:carrot:cat"
+   ]
+  },
+  "2026-12-22": {
+   "main": "gen:lost_animal:ball:cow",
+   "shorts": [
+    "gen:magic:ball",
+    "gen:lost:bus"
+   ]
+  },
+  "2026-12-23": {
+   "main": "gen:race:balloon",
+   "shorts": [
+    "gen:animal:watermelon:cow",
+    "gen:magic:bubble"
+   ]
+  },
+  "2026-12-24": {
+   "main": "gen:wishes:kite",
+   "shorts": [
+    "gen:magic:gift",
+    "gen:count:banana"
+   ]
+  },
+  "2026-12-25": {
+   "main": "gen:lost_animal:kite:pig",
+   "shorts": [
+    "gen:magic:car",
+    "gen:broken:truck"
+   ]
+  },
+  "2026-12-26": {
+   "main": "gen:treasure:yoyo",
+   "shorts": [
+    "ball",
+    "gen:gift:orange_fruit"
+   ]
+  },
+  "2026-12-27": {
+   "main": "gen:lost_animal:balloon:bear",
+   "shorts": [
+    "gen:animal:watermelon:elephant",
+    "gen:stuck:kite"
+   ]
+  },
+  "2026-12-28": {
+   "main": "gen:race:flower",
+   "shorts": [
+    "gen:share:crown",
+    "gen:stuck:crown"
+   ]
+  },
+  "2026-12-29": {
+   "main": "gen:treasure:xylophone",
+   "shorts": [
+    "gen:stuck:balloon",
+    "gen:gift:car"
+   ]
+  },
+  "2026-12-30": {
+   "main": "gen:race:xylophone",
+   "shorts": [
+    "gen:count:carrot",
+    "gen:broken:car"
+   ]
+  },
+  "2026-12-31": {
+   "main": "gen:lost_animal:ball:cat",
+   "shorts": [
+    "gen:lost:car",
+    "gen:animal:cake:pig"
+   ]
+  },
+  "2027-01-01": {
+   "main": "treasure",
+   "shorts": [
+    "gen:animal:cake:goat",
+    "gen:share:block"
+   ]
+  },
+  "2027-01-02": {
+   "main": "gen:race:car",
+   "shorts": [
+    "gen:gift:xylophone",
+    "gen:magic:plane"
+   ]
+  },
+  "2027-01-03": {
+   "main": "gen:lost_animal:balloon:goat",
+   "shorts": [
+    "gen:gift:kite",
+    "gen:lost:gift"
+   ]
+  },
+  "2027-01-04": {
+   "main": "gen:wishes:crown",
+   "shorts": [
+    "gen:share:yoyo",
+    "gen:count:car"
+   ]
+  },
+  "2027-01-05": {
+   "main": "gen:lost_animal:ball:panda",
+   "shorts": [
+    "gen:animal:apple:pig",
+    "gen:gift:ball"
+   ]
+  },
+  "2027-01-06": {
+   "main": "gen:race:train",
+   "shorts": [
+    "gen:gift:ice_cream",
+    "gen:count:cake"
+   ]
+  },
+  "2027-01-07": {
+   "main": "gen:lost_animal:balloon:cow",
+   "shorts": [
+    "umbrella",
+    "gen:animal:cake:cat"
+   ]
+  },
+  "2027-01-08": {
+   "main": "gen:treasure:boat",
+   "shorts": [
+    "gen:magic:kite",
+    "gen:share:bus"
+   ]
+  },
+  "2027-01-09": {
+   "main": "gen:lost_animal:balloon:cat",
+   "shorts": [
+    "gen:animal:apple:goat",
+    "gen:share:car"
+   ]
+  },
+  "2027-01-10": {
+   "main": "gen:treasure:kite",
+   "shorts": [
+    "gen:animal:carrot:dog",
+    "gen:lost:kite"
+   ]
+  },
+  "2027-01-11": {
+   "main": "gen:lost_animal:balloon:dog",
+   "shorts": [
+    "gen:animal:banana:dog",
+    "gen:gift:train"
+   ]
+  },
+  "2027-01-12": {
+   "main": "gen:race:ball",
+   "shorts": [
+    "apple",
+    "gen:gift:balloon"
+   ]
+  },
+  "2027-01-13": {
+   "main": "gen:lost_animal:kite:bear",
+   "shorts": [
+    "gen:share:ball",
+    "gen:animal:apple:panda"
+   ]
+  },
+  "2027-01-14": {
+   "main": "gen:treasure:plane",
+   "shorts": [
+    "gen:gift:apple",
+    "gen:animal:apple:dog"
+   ]
+  },
+  "2027-01-15": {
+   "main": "gen:race:cake",
+   "shorts": [
+    "gen:animal:watermelon:bear",
+    "gen:count:orange_fruit"
+   ]
+  },
+  "2027-01-16": {
+   "main": "gen:wishes:star",
+   "shorts": [
+    "gen:count:star",
+    "gen:animal:watermelon:goat"
+   ]
+  },
+  "2027-01-17": {
+   "main": "gen:treasure:crown",
+   "shorts": [
+    "gen:animal:carrot:panda",
+    "gen:count:juice"
+   ]
+  },
+  "2027-01-18": {
+   "main": "gen:lost_animal:kite:elephant",
+   "shorts": [
+    "gen:animal:banana:cat",
+    "gen:share:truck"
+   ]
+  },
+  "2027-01-19": {
+   "main": "gen:race:truck",
+   "shorts": [
+    "gen:gift:banana",
+    "balloons"
+   ]
+  },
+  "2027-01-20": {
+   "main": "gen:treasure:balloon",
+   "shorts": [
+    "gen:animal:banana:goat",
+    "gen:broken:plane"
+   ]
+  },
+  "2027-01-21": {
+   "main": "gen:lost_animal:kite:dog",
+   "shorts": [
+    "gen:lost:star",
+    "gen:animal:carrot:bear"
+   ]
+  },
+  "2027-01-22": {
+   "main": "gen:race:boat",
+   "shorts": [
+    "sorry",
+    "gen:animal:cake:dog"
+   ]
+  },
+  "2027-01-23": {
+   "main": "gen:lost_animal:balloon:elephant",
+   "shorts": [
+    "gen:animal:apple:cat",
+    "gen:gift:watermelon"
+   ]
+  },
+  "2027-01-24": {
+   "main": "gen:race:block",
+   "shorts": [
+    "gen:magic:bus",
+    "gen:share:train"
+   ]
+  },
+  "2027-01-25": {
+   "main": "gen:lost_animal:ball:pig",
+   "shorts": [
+    "gen:share:plane",
+    "gen:lost:train"
+   ]
+  },
+  "2027-01-26": {
+   "main": "gen:treasure:block",
+   "shorts": [
+    "gen:lost:crown",
+    "gen:broken:train"
+   ]
+  },
+  "2027-01-27": {
+   "main": "gen:lost_animal:kite:cat",
+   "shorts": [
+    "gen:magic:flower",
+    "gen:animal:banana:elephant"
+   ]
+  },
+  "2027-01-28": {
+   "main": "gen:treasure:ball",
+   "shorts": [
+    "gen:magic:truck",
+    "gen:stuck:yoyo"
+   ]
+  },
+  "2027-01-29": {
+   "main": "gen:race:crown",
+   "shorts": [
+    "gen:gift:crown",
+    "gen:magic:star"
+   ]
+  },
+  "2027-01-30": {
+   "main": "gen:lost_animal:ball:elephant",
+   "shorts": [
+    "gen:animal:carrot:elephant",
+    "gen:lost:xylophone"
+   ]
+  },
+  "2027-01-31": {
+   "main": "gen:treasure:gift",
+   "shorts": [
+    "gen:magic:block",
+    "gen:share:balloon"
+   ]
+  },
+  "2027-02-01": {
+   "main": "gen:wishes:flower",
+   "shorts": [
+    "gen:magic:butterfly",
+    "gen:broken:bus"
+   ]
+  },
+  "2027-02-02": {
+   "main": "gen:treasure:train",
+   "shorts": [
+    "gen:count:flower",
+    "gen:animal:cake:cow"
+   ]
+  },
+  "2027-02-03": {
+   "main": "gen:race:gift",
+   "shorts": [
+    "gen:animal:apple:bear",
+    "gen:gift:block"
+   ]
+  },
+  "2027-02-04": {
+   "main": "gen:wishes:balloon",
+   "shorts": [
+    "gen:stuck:ball",
+    "gen:count:ball"
+   ]
+  },
+  "2027-02-05": {
+   "main": "gen:treasure:bus",
+   "shorts": [
+    "gen:count:balloon",
+    "gen:share:gift"
+   ]
+  },
+  "2027-02-06": {
+   "main": "gen:race:plane",
+   "shorts": [
+    "gen:lost:boat",
+    "gen:animal:watermelon:cat"
+   ]
+  },
+  "2027-02-07": {
+   "main": "gen:treasure:truck",
+   "shorts": [
+    "gen:gift:plane",
+    "gen:stuck:plane"
+   ]
+  },
+  "2027-02-08": {
+   "main": "gen:lost_animal:balloon:panda",
+   "shorts": [
+    "gen:count:ice_cream",
+    "gen:gift:boat"
+   ]
+  },
+  "2027-02-09": {
+   "main": "puppy",
+   "shorts": [
+    "gen:animal:cake:bear",
+    "gen:share:kite"
+   ]
+  },
+  "2027-02-10": {
+   "main": "gen:race:yoyo",
+   "shorts": [
+    "gen:gift:gift",
+    "gen:animal:watermelon:pig"
+   ]
+  },
+  "2027-02-11": {
+   "main": "gen:lost_animal:ball:cow",
+   "shorts": [
+    "stars",
+    "gen:animal:banana:panda"
+   ]
+  },
+  "2027-02-12": {
+   "main": "gen:wishes:kite",
+   "shorts": [
+    "gen:animal:banana:bear",
+    "gen:magic:train"
+   ]
+  },
+  "2027-02-13": {
+   "main": "gen:lost_animal:kite:goat",
+   "shorts": [
+    "gen:animal:banana:pig",
+    "gen:broken:xylophone"
+   ]
+  },
+  "2027-02-14": {
+   "main": "gen:race:bus",
+   "shorts": [
+    "butterfly",
+    "gen:share:xylophone"
+   ]
+  },
+  "2027-02-15": {
+   "main": "gen:lost_animal:ball:goat",
+   "shorts": [
+    "gen:gift:yoyo",
+    "gen:animal:carrot:pig"
+   ]
+  },
+  "2027-02-16": {
+   "main": "gen:race:kite",
+   "shorts": [
+    "gen:animal:cake:panda",
+    "gen:gift:truck"
+   ]
+  },
+  "2027-02-17": {
+   "main": "gen:lost_animal:ball:dog",
+   "shorts": [
+    "gen:animal:cake:elephant",
+    "gen:gift:cake"
+   ]
+  },
+  "2027-02-18": {
+   "main": "gen:treasure:car",
+   "shorts": [
+    "gen:animal:apple:cow",
+    "gen:broken:boat"
+   ]
+  },
+  "2027-02-19": {
+   "main": "gen:lost_animal:kite:pig",
+   "shorts": [
+    "gen:magic:balloon",
+    "gen:gift:carrot"
+   ]
+  },
+  "2027-02-20": {
+   "main": "gen:race:balloon",
+   "shorts": [
+    "gen:gift:juice",
+    "gen:lost:yoyo"
+   ]
+  },
+  "2027-02-21": {
+   "main": "gen:wishes:bubble",
+   "shorts": [
+    "gen:lost:plane",
+    "gen:animal:watermelon:dog"
+   ]
+  },
+  "2027-02-22": {
+   "main": "gen:lost_animal:balloon:pig",
+   "shorts": [
+    "gen:animal:carrot:goat",
+    "gen:gift:bus"
+   ]
+  },
+  "2027-02-23": {
+   "main": "gen:race:train",
+   "shorts": [
+    "gen:share:boat",
+    "gen:magic:yoyo"
+   ]
+  },
+  "2027-02-24": {
+   "main": "gen:lost_animal:kite:panda",
+   "shorts": [
+    "gen:animal:carrot:cow",
+    "gen:lost:ball"
+   ]
+  },
+  "2027-02-25": {
+   "main": "gen:race:car",
+   "shorts": [
+    "gen:animal:banana:cow",
+    "gen:broken:crown"
+   ]
+  },
+  "2027-02-26": {
+   "main": "gen:lost_animal:balloon:cow",
+   "shorts": [
+    "gen:lost:block",
+    "gen:count:watermelon"
+   ]
+  },
+  "2027-02-27": {
+   "main": "treasure",
+   "shorts": [
+    "gen:magic:boat",
+    "gen:lost:balloon"
+   ]
+  },
+  "2027-02-28": {
+   "main": "gen:lost_animal:balloon:dog",
+   "shorts": [
+    "gen:count:apple",
+    "gen:animal:apple:elephant"
+   ]
+  },
+  "2027-03-01": {
+   "main": "gen:treasure:plane",
+   "shorts": [
+    "gen:animal:watermelon:panda",
+    "gen:lost:truck"
+   ]
+  },
+  "2027-03-02": {
+   "main": "gen:lost_animal:ball:bear",
+   "shorts": [
+    "rainbow",
+    "gen:magic:xylophone"
+   ]
+  },
+  "2027-03-03": {
+   "main": "gen:treasure:yoyo",
+   "shorts": [
+    "gen:animal:carrot:cat",
+    "gen:magic:crown"
+   ]
+  },
+  "2027-03-04": {
+   "main": "gen:race:xylophone",
+   "shorts": [
+    "gen:magic:ball",
+    "gen:lost:bus"
+   ]
+  },
+  "2027-03-05": {
+   "main": "gen:lost_animal:kite:bear",
+   "shorts": [
+    "gen:magic:bubble",
+    "gen:animal:watermelon:cow"
+   ]
+  },
+  "2027-03-06": {
+   "main": "gen:treasure:crown",
+   "shorts": [
+    "gen:magic:gift",
+    "gen:count:banana"
+   ]
+  },
+  "2027-03-07": {
+   "main": "gen:lost_animal:balloon:bear",
+   "shorts": [
+    "gen:magic:car",
+    "gen:broken:truck"
+   ]
+  },
+  "2027-03-08": {
+   "main": "gen:race:flower",
+   "shorts": [
+    "gen:gift:orange_fruit",
+    "ball"
+   ]
+  },
+  "2027-03-09": {
+   "main": "gen:treasure:xylophone",
+   "shorts": [
+    "gen:stuck:kite",
+    "gen:animal:watermelon:elephant"
+   ]
+  },
+  "2027-03-10": {
+   "main": "gen:race:truck",
+   "shorts": [
+    "gen:stuck:crown",
+    "gen:share:crown"
+   ]
+  },
+  "2027-03-11": {
+   "main": "gen:lost_animal:kite:dog",
+   "shorts": [
+    "gen:stuck:balloon",
+    "gen:gift:car"
+   ]
+  },
+  "2027-03-12": {
+   "main": "gen:race:cake",
+   "shorts": [
+    "gen:count:carrot",
+    "gen:broken:car"
+   ]
+  },
+  "2027-03-13": {
+   "main": "gen:wishes:star",
+   "shorts": [
+    "gen:animal:cake:pig",
+    "gen:lost:car"
+   ]
+  },
+  "2027-03-14": {
+   "main": "gen:lost_animal:kite:cow",
+   "shorts": [
+    "gen:share:block",
+    "gen:animal:cake:goat"
+   ]
+  },
+  "2027-03-15": {
+   "main": "gen:race:ball",
+   "shorts": [
+    "gen:gift:xylophone",
+    "gen:magic:plane"
+   ]
+  },
+  "2027-03-16": {
+   "main": "gen:lost_animal:kite:elephant",
+   "shorts": [
+    "gen:lost:gift",
+    "gen:gift:kite"
+   ]
+  },
+  "2027-03-17": {
+   "main": "gen:treasure:balloon",
+   "shorts": [
+    "gen:share:yoyo",
+    "gen:count:car"
+   ]
+  },
+  "2027-03-18": {
+   "main": "gen:lost_animal:balloon:cat",
+   "shorts": [
+    "gen:gift:ball",
+    "gen:animal:apple:pig"
+   ]
+  },
+  "2027-03-19": {
+   "main": "gen:treasure:boat",
+   "shorts": [
+    "gen:gift:ice_cream",
+    "gen:count:cake"
+   ]
+  },
+  "2027-03-20": {
+   "main": "gen:lost_animal:ball:panda",
+   "shorts": [
+    "umbrella",
+    "gen:animal:cake:cat"
+   ]
+  },
+  "2027-03-21": {
+   "main": "gen:race:gift",
+   "shorts": [
+    "gen:share:bus",
+    "gen:magic:kite"
+   ]
+  },
+  "2027-03-22": {
+   "main": "gen:treasure:gift",
+   "shorts": [
+    "gen:animal:apple:goat",
+    "gen:share:car"
+   ]
+  },
+  "2027-03-23": {
+   "main": "gen:lost_animal:balloon:goat",
+   "shorts": [
+    "gen:lost:kite",
+    "gen:animal:carrot:dog"
+   ]
+  },
+  "2027-03-24": {
+   "main": "gen:race:boat",
+   "shorts": [
+    "gen:animal:banana:dog",
+    "gen:gift:train"
+   ]
+  },
+  "2027-03-25": {
+   "main": "gen:treasure:block",
+   "shorts": [
+    "gen:gift:balloon",
+    "apple"
+   ]
+  },
+  "2027-03-26": {
+   "main": "gen:wishes:crown",
+   "shorts": [
+    "gen:animal:apple:panda",
+    "gen:share:ball"
+   ]
+  },
+  "2027-03-27": {
+   "main": "gen:race:block",
+   "shorts": [
+    "gen:animal:apple:dog",
+    "gen:gift:apple"
+   ]
+  },
+  "2027-03-28": {
+   "main": "gen:treasure:train",
+   "shorts": [
+    "gen:animal:watermelon:bear",
+    "gen:count:orange_fruit"
+   ]
+  },
+  "2027-03-29": {
+   "main": "gen:lost_animal:ball:elephant",
+   "shorts": [
+    "gen:animal:watermelon:goat",
+    "gen:count:star"
+   ]
+  },
+  "2027-03-30": {
+   "main": "gen:treasure:ball",
+   "shorts": [
+    "gen:count:juice",
+    "gen:animal:carrot:panda"
+   ]
+  },
+  "2027-03-31": {
+   "main": "gen:lost_animal:balloon:panda",
+   "shorts": [
+    "gen:share:truck",
+    "gen:animal:banana:cat"
+   ]
+  },
+  "2027-04-01": {
+   "main": "gen:race:crown",
+   "shorts": [
+    "gen:gift:banana",
+    "balloons"
+   ]
+  },
+  "2027-04-02": {
+   "main": "gen:treasure:bus",
+   "shorts": [
+    "gen:broken:plane",
+    "gen:animal:banana:goat"
+   ]
+  },
+  "2027-04-03": {
+   "main": "gen:lost_animal:kite:goat",
+   "shorts": [
+    "gen:animal:carrot:bear",
+    "gen:lost:star"
+   ]
+  },
+  "2027-04-04": {
+   "main": "gen:race:plane",
+   "shorts": [
+    "gen:animal:cake:dog",
+    "sorry"
+   ]
+  },
+  "2027-04-05": {
+   "main": "gen:treasure:truck",
+   "shorts": [
+    "gen:animal:apple:cat",
+    "gen:gift:watermelon"
+   ]
+  },
+  "2027-04-06": {
+   "main": "gen:race:bus",
+   "shorts": [
+    "gen:magic:bus",
+    "gen:share:train"
+   ]
+  },
+  "2027-04-07": {
+   "main": "puppy",
+   "shorts": [
+    "gen:lost:train",
+    "gen:share:plane"
+   ]
+  },
+  "2027-04-08": {
+   "main": "gen:treasure:kite",
+   "shorts": [
+    "gen:broken:train",
+    "gen:lost:crown"
+   ]
+  },
+  "2027-04-09": {
+   "main": "gen:lost_animal:balloon:elephant",
+   "shorts": [
+    "gen:animal:banana:elephant",
+    "gen:magic:flower"
+   ]
+  },
+  "2027-04-10": {
+   "main": "gen:race:train",
+   "shorts": [
+    "gen:stuck:yoyo",
+    "gen:magic:truck"
+   ]
+  },
+  "2027-04-11": {
+   "main": "gen:lost_animal:ball:pig",
+   "shorts": [
+    "gen:gift:crown",
+    "gen:magic:star"
+   ]
+  },
+  "2027-04-12": {
+   "main": "gen:wishes:kite",
+   "shorts": [
+    "gen:animal:carrot:elephant",
+    "gen:lost:xylophone"
+   ]
+  },
+  "2027-04-13": {
+   "main": "gen:treasure:car",
+   "shorts": [
+    "gen:share:balloon",
+    "gen:magic:block"
+   ]
+  },
+  "2027-04-14": {
+   "main": "gen:lost_animal:kite:pig",
+   "shorts": [
+    "gen:magic:butterfly",
+    "gen:broken:bus"
+   ]
+  },
+  "2027-04-15": {
+   "main": "gen:wishes:balloon",
+   "shorts": [
+    "gen:count:flower",
+    "gen:animal:cake:cow"
+   ]
+  },
+  "2027-04-16": {
+   "main": "gen:race:yoyo",
+   "shorts": [
+    "gen:gift:block",
+    "gen:animal:apple:bear"
+   ]
+  },
+  "2027-04-17": {
+   "main": "gen:lost_animal:balloon:dog",
+   "shorts": [
+    "gen:stuck:ball",
+    "gen:count:ball"
+   ]
+  },
+  "2027-04-18": {
+   "main": "gen:treasure:plane",
+   "shorts": [
+    "gen:count:balloon",
+    "gen:share:gift"
+   ]
+  },
+  "2027-04-19": {
+   "main": "gen:lost_animal:ball:dog",
+   "shorts": [
+    "gen:lost:boat",
+    "gen:animal:watermelon:cat"
+   ]
+  },
+  "2027-04-20": {
+   "main": "gen:race:car",
+   "shorts": [
+    "gen:stuck:plane",
+    "gen:gift:plane"
+   ]
+  },
+  "2027-04-21": {
+   "main": "gen:wishes:flower",
+   "shorts": [
+    "gen:count:ice_cream",
+    "gen:gift:boat"
+   ]
+  },
+  "2027-04-22": {
+   "main": "gen:lost_animal:balloon:cow",
+   "shorts": [
+    "gen:share:kite",
+    "gen:animal:cake:bear"
+   ]
+  },
+  "2027-04-23": {
+   "main": "gen:treasure:yoyo",
+   "shorts": [
+    "gen:gift:gift",
+    "gen:animal:watermelon:pig"
+   ]
+  },
+  "2027-04-24": {
+   "main": "gen:lost_animal:kite:bear",
+   "shorts": [
+    "gen:animal:banana:panda",
+    "stars"
+   ]
+  },
+  "2027-04-25": {
+   "main": "gen:race:xylophone",
+   "shorts": [
+    "gen:magic:train",
+    "gen:animal:banana:bear"
+   ]
+  },
+  "2027-04-26": {
+   "main": "gen:lost_animal:kite:cat",
+   "shorts": [
+    "gen:broken:xylophone",
+    "gen:animal:banana:pig"
+   ]
+  },
+  "2027-04-27": {
+   "main": "gen:treasure:xylophone",
+   "shorts": [
+    "butterfly",
+    "gen:share:xylophone"
+   ]
+  },
+  "2027-04-28": {
+   "main": "gen:race:flower",
+   "shorts": [
+    "gen:animal:carrot:pig",
+    "gen:gift:yoyo"
+   ]
+  },
+  "2027-04-29": {
+   "main": "gen:lost_animal:balloon:pig",
+   "shorts": [
+    "gen:animal:cake:panda",
+    "gen:gift:truck"
+   ]
+  },
+  "2027-04-30": {
+   "main": "gen:race:cake",
+   "shorts": [
+    "gen:animal:cake:elephant",
+    "gen:gift:cake"
+   ]
+  },
+  "2027-05-01": {
+   "main": "treasure",
+   "shorts": [
+    "gen:animal:apple:cow",
+    "gen:broken:boat"
+   ]
+  },
+  "2027-05-02": {
+   "main": "gen:race:truck",
+   "shorts": [
+    "gen:magic:balloon",
+    "gen:gift:carrot"
+   ]
+  },
+  "2027-05-03": {
+   "main": "gen:lost_animal:balloon:bear",
+   "shorts": [
+    "gen:lost:yoyo",
+    "gen:gift:juice"
+   ]
+  },
+  "2027-05-04": {
+   "main": "gen:treasure:boat",
+   "shorts": [
+    "gen:lost:plane",
+    "gen:animal:watermelon:dog"
+   ]
+  },
+  "2027-05-05": {
+   "main": "gen:lost_animal:ball:cow",
+   "shorts": [
+    "gen:animal:carrot:goat",
+    "gen:gift:bus"
+   ]
+  },
+  "2027-05-06": {
+   "main": "gen:treasure:balloon",
+   "shorts": [
+    "gen:magic:yoyo",
+    "gen:share:boat"
+   ]
+  },
+  "2027-05-07": {
+   "main": "gen:lost_animal:kite:elephant",
+   "shorts": [
+    "gen:lost:ball",
+    "gen:animal:carrot:cow"
+   ]
+  },
+  "2027-05-08": {
+   "main": "gen:race:ball",
+   "shorts": [
+    "gen:broken:crown",
+    "gen:animal:banana:cow"
+   ]
+  },
+  "2027-05-09": {
+   "main": "gen:lost_animal:ball:cat",
+   "shorts": [
+    "gen:count:watermelon",
+    "gen:lost:block"
+   ]
+  },
+  "2027-05-10": {
+   "main": "gen:treasure:gift",
+   "shorts": [
+    "gen:lost:balloon",
+    "gen:magic:boat"
+   ]
+  },
+  "2027-05-11": {
+   "main": "gen:wishes:star",
+   "shorts": [
+    "gen:animal:apple:elephant",
+    "gen:count:apple"
+   ]
+  },
+  "2027-05-12": {
+   "main": "gen:race:gift",
+   "shorts": [
+    "gen:lost:truck",
+    "gen:animal:watermelon:panda"
+   ]
+  },
+  "2027-05-13": {
+   "main": "gen:lost_animal:balloon:goat",
+   "shorts": [
+    "rainbow",
+    "gen:magic:xylophone"
+   ]
+  },
+  "2027-05-14": {
+   "main": "gen:race:boat",
+   "shorts": [
+    "gen:animal:carrot:cat",
+    "gen:magic:crown"
+   ]
+  },
+  "2027-05-15": {
+   "main": "gen:treasure:crown",
+   "shorts": [
+    "gen:lost:bus",
+    "gen:magic:ball"
+   ]
+  },
+  "2027-05-16": {
+   "main": "gen:wishes:crown",
+   "shorts": [
+    "gen:magic:bubble",
+    "gen:animal:watermelon:cow"
+   ]
+  },
+  "2027-05-17": {
+   "main": "gen:lost_animal:ball:bear",
+   "shorts": [
+    "gen:count:banana",
+    "gen:magic:gift"
+   ]
+  },
+  "2027-05-18": {
+   "main": "gen:race:balloon",
+   "shorts": [
+    "gen:broken:truck",
+    "gen:magic:car"
+   ]
+  },
+  "2027-05-19": {
+   "main": "gen:lost_animal:balloon:panda",
+   "shorts": [
+    "ball",
+    "gen:gift:orange_fruit"
+   ]
+  },
+  "2027-05-20": {
+   "main": "gen:race:crown",
+   "shorts": [
+    "gen:stuck:kite",
+    "gen:animal:watermelon:elephant"
+   ]
+  },
+  "2027-05-21": {
+   "main": "gen:lost_animal:ball:goat",
+   "shorts": [
+    "gen:share:crown",
+    "gen:stuck:crown"
+   ]
+  },
+  "2027-05-22": {
+   "main": "gen:wishes:bubble",
+   "shorts": [
+    "gen:stuck:balloon",
+    "gen:gift:car"
+   ]
+  },
+  "2027-05-23": {
+   "main": "gen:race:kite",
+   "shorts": [
+    "gen:count:carrot",
+    "gen:broken:car"
+   ]
+  },
+  "2027-05-24": {
+   "main": "gen:lost_animal:kite:dog",
+   "shorts": [
+    "gen:lost:car",
+    "gen:animal:cake:pig"
+   ]
+  },
+  "2027-05-25": {
+   "main": "puppy",
+   "shorts": [
+    "gen:share:block",
+    "gen:animal:cake:goat"
+   ]
+  },
+  "2027-05-26": {
+   "main": "gen:lost_animal:kite:goat",
+   "shorts": [
+    "gen:gift:xylophone",
+    "gen:magic:plane"
+   ]
+  },
+  "2027-05-27": {
+   "main": "gen:race:block",
+   "shorts": [
+    "gen:lost:gift",
+    "gen:gift:kite"
+   ]
+  },
+  "2027-05-28": {
+   "main": "gen:lost_animal:kite:panda",
+   "shorts": [
+    "gen:count:car",
+    "gen:share:yoyo"
+   ]
+  },
+  "2027-05-29": {
+   "main": "gen:treasure:bus",
+   "shorts": [
+    "gen:animal:apple:pig",
+    "gen:gift:ball"
+   ]
+  },
+  "2027-05-30": {
+   "main": "gen:race:bus",
+   "shorts": [
+    "gen:count:cake",
+    "gen:gift:ice_cream"
+   ]
+  },
+  "2027-05-31": {
+   "main": "gen:lost_animal:ball:pig",
+   "shorts": [
+    "gen:animal:cake:cat",
+    "umbrella"
+   ]
+  },
+  "2027-06-01": {
+   "main": "gen:race:plane",
+   "shorts": [
+    "gen:magic:kite",
+    "gen:share:bus"
+   ]
+  },
+  "2027-06-02": {
+   "main": "gen:treasure:train",
+   "shorts": [
+    "gen:share:car",
+    "gen:animal:apple:goat"
+   ]
+  },
+  "2027-06-03": {
+   "main": "gen:lost_animal:ball:dog",
+   "shorts": [
+    "gen:animal:carrot:dog",
+    "gen:lost:kite"
+   ]
+  },
+  "2027-06-04": {
+   "main": "gen:wishes:balloon",
+   "shorts": [
+    "gen:animal:banana:dog",
+    "gen:gift:train"
+   ]
+  },
+  "2027-06-05": {
+   "main": "gen:lost_animal:ball:elephant",
+   "shorts": [
+    "apple",
+    "gen:gift:balloon"
+   ]
+  },
+  "2027-06-06": {
+   "main": "gen:treasure:ball",
+   "shorts": [
+    "gen:share:ball",
+    "gen:animal:apple:panda"
+   ]
+  },
+  "2027-06-07": {
+   "main": "gen:race:car",
+   "shorts": [
+    "gen:gift:apple",
+    "gen:animal:apple:dog"
+   ]
+  },
+  "2027-06-08": {
+   "main": "gen:treasure:car",
+   "shorts": [
+    "gen:animal:watermelon:bear",
+    "gen:count:orange_fruit"
+   ]
+  },
+  "2027-06-09": {
+   "main": "gen:race:train",
+   "shorts": [
+    "gen:animal:watermelon:goat",
+    "gen:count:star"
+   ]
+  },
+  "2027-06-10": {
+   "main": "gen:treasure:block",
+   "shorts": [
+    "gen:count:juice",
+    "gen:animal:carrot:panda"
+   ]
+  },
+  "2027-06-11": {
+   "main": "gen:lost_animal:balloon:elephant",
+   "shorts": [
+    "gen:share:truck",
+    "gen:animal:banana:cat"
+   ]
+  },
+  "2027-06-12": {
+   "main": "gen:treasure:yoyo",
+   "shorts": [
+    "gen:gift:banana",
+    "balloons"
+   ]
+  },
+  "2027-06-13": {
+   "main": "gen:lost_animal:kite:cow",
+   "shorts": [
+    "gen:broken:plane",
+    "gen:animal:banana:goat"
+   ]
+  },
+  "2027-06-14": {
+   "main": "gen:race:xylophone",
+   "shorts": [
+    "gen:lost:star",
+    "gen:animal:carrot:bear"
+   ]
+  },
+  "2027-06-15": {
+   "main": "gen:lost_animal:ball:panda",
+   "shorts": [
+    "gen:animal:cake:dog",
+    "sorry"
+   ]
+  },
+  "2027-06-16": {
+   "main": "gen:race:truck",
+   "shorts": [
+    "gen:gift:watermelon",
+    "gen:animal:apple:cat"
+   ]
+  },
+  "2027-06-17": {
+   "main": "gen:lost_animal:balloon:cow",
+   "shorts": [
+    "gen:magic:bus",
+    "gen:share:train"
+   ]
+  },
+  "2027-06-18": {
+   "main": "gen:treasure:boat",
+   "shorts": [
+    "gen:share:plane",
+    "gen:lost:train"
+   ]
+  },
+  "2027-06-19": {
+   "main": "gen:race:cake",
+   "shorts": [
+    "gen:lost:crown",
+    "gen:broken:train"
+   ]
+  },
+  "2027-06-20": {
+   "main": "gen:lost_animal:balloon:pig",
+   "shorts": [
+    "gen:magic:flower",
+    "gen:animal:banana:elephant"
+   ]
+  },
+  "2027-06-21": {
+   "main": "gen:treasure:truck",
+   "shorts": [
+    "gen:stuck:yoyo",
+    "gen:magic:truck"
+   ]
+  },
+  "2027-06-22": {
+   "main": "gen:lost_animal:balloon:bear",
+   "shorts": [
+    "gen:magic:star",
+    "gen:gift:crown"
+   ]
+  },
+  "2027-06-23": {
+   "main": "gen:treasure:plane",
+   "shorts": [
+    "gen:animal:carrot:elephant",
+    "gen:lost:xylophone"
+   ]
+  },
+  "2027-06-24": {
+   "main": "gen:lost_animal:kite:elephant",
+   "shorts": [
+    "gen:magic:block",
+    "gen:share:balloon"
+   ]
+  },
+  "2027-06-25": {
+   "main": "gen:wishes:star",
+   "shorts": [
+    "gen:broken:bus",
+    "gen:magic:butterfly"
+   ]
+  },
+  "2027-06-26": {
+   "main": "gen:lost_animal:kite:cat",
+   "shorts": [
+    "gen:count:flower",
+    "gen:animal:cake:cow"
+   ]
+  },
+  "2027-06-27": {
+   "main": "gen:race:gift",
+   "shorts": [
+    "gen:gift:block",
+    "gen:animal:apple:bear"
+   ]
+  },
+  "2027-06-28": {
+   "main": "gen:lost_animal:kite:pig",
+   "shorts": [
+    "gen:count:ball",
+    "gen:stuck:ball"
+   ]
+  },
+  "2027-06-29": {
+   "main": "treasure",
+   "shorts": [
+    "gen:count:balloon",
+    "gen:share:gift"
+   ]
+  },
+  "2027-06-30": {
+   "main": "gen:lost_animal:balloon:goat",
+   "shorts": [
+    "gen:animal:watermelon:cat",
+    "gen:lost:boat"
+   ]
+  },
+  "2027-07-01": {
+   "main": "gen:treasure:crown",
+   "shorts": [
+    "gen:gift:plane",
+    "gen:stuck:plane"
+   ]
+  },
+  "2027-07-02": {
+   "main": "gen:lost_animal:balloon:dog",
+   "shorts": [
+    "gen:gift:boat",
+    "gen:count:ice_cream"
+   ]
+  },
+  "2027-07-03": {
+   "main": "gen:wishes:flower",
+   "shorts": [
+    "gen:animal:cake:bear",
+    "gen:share:kite"
+   ]
+  },
+  "2027-07-04": {
+   "main": "gen:race:ball",
+   "shorts": [
+    "gen:animal:watermelon:pig",
+    "gen:gift:gift"
+   ]
+  },
+  "2027-07-05": {
+   "main": "gen:treasure:gift",
+   "shorts": [
+    "stars",
+    "gen:animal:banana:panda"
+   ]
+  },
+  "2027-07-06": {
+   "main": "gen:lost_animal:ball:bear",
+   "shorts": [
+    "gen:magic:train",
+    "gen:animal:banana:bear"
+   ]
+  }
+ }
+}

@@ -23,3 +23,12 @@ These are the only two main characters. Never change their face, hair, skin tone
 
 Draft 1 of the 3D models: `docs/cast/munna_mama_draft1.png`, `docs/cast/turnaround_draft1.jpg`.
 Known gaps: face lines near the eyelids, pale colours, the dress shape. Not yet used by the daily videos.
+
+## Stories, calendar and thumbnails (9 Dec 2026)
+
+* `bot/munna.py`: hand-written Munna & Mama stories, the daily plan, titles, descriptions, tags.
+* `bot/munna_gen.py`: story patterns (lost thing, sharing, counting, sorry, magic, stuck in a tree, surprise gift,
+  hungry animal; long: lost animal, treasure hunt, three wishes, the race) x things x animals x places.
+* `data/munna_calendar.json`: 7 months of days (made by `tools/make_munna_calendar.py`), one long story + 2 Shorts a day.
+  Run the tool again any time to extend it.
+* Thumbnail: always the official picture `docs/cast/reference_official.png` with the story's title on it (owner's choice).

@@ -756,10 +756,7 @@ def make_munna_batch(cfg, brand, today, batch, seed, seed_bump, history, out, vo
         srts[key] = narrate.timed_lines(st, "short")
         story_of[key] = st
     try:
-        import render3d
-        png = os.path.join(out, "thumb.png")
-        render3d.still(main, 6.0, png, "long", size=(1280, 720), title=main["munna"]["title"]["thumb"])
-        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", png, "-q:v", "3", os.path.join(out, "thumb.jpg")], check=True)
+        saga.thumb(main, os.path.join(out, "thumb.jpg"))  # the official Munna & Mama picture + this story's title
     except Exception as e:  # never lose a batch over a thumbnail
         print("thumb fallback:", e)
         png = os.path.join(out, "thumb.png")
