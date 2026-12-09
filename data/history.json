@@ -240,5 +240,31 @@
    ],
    "from": "random"
   }
+ },
+ {
+  "date": "2026-12-09",
+  "batch": "20261209t1307",
+  "main": "munna-wishes-balloon-897",
+  "shorts": [
+   "munna-animal-banana-pig-910",
+   "munna-gift-plane-923"
+  ],
+  "formats": {
+   "main": "story",
+   "short1": "story",
+   "short2": "story"
+  },
+  "viral": {
+   "main": "Munna & Mama: magic-adventure"
+  },
+  "status": "waiting",
+  "munna": {
+   "main": "gen:wishes:balloon",
+   "shorts": [
+    "gen:animal:banana:pig",
+    "gen:gift:plane"
+   ],
+   "from": "calendar"
+  }
  }
 ]
