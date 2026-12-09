@@ -35,7 +35,7 @@ NAMES = {"munna": ("मुन्ना", "منا", "Munna"), "mama": ("माम
 saga.VOICES.update({
     "narrator": dict(voice="hi-IN-MadhurNeural", rate="+2%", pitch="+0Hz", kid=1.0),  # owner changed his pick to C
     "munna": dict(voice="ur-PK-UzmaNeural", rate="+5%", pitch="+12Hz", kid=1.07, script="ur"),
-    "mama": dict(voice="ur-PK-AsadNeural", rate="+6%", pitch="+10Hz", kid=1.18, script="ur"),
+    "mama": dict(voice="ur-PK-AsadNeural", rate="+6%", pitch="+2Hz", kid=1.1, script="ur"),  # owner: a bit more manly
 })
 KIDS = ("munna", "mama")
 
