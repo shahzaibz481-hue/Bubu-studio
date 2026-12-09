@@ -1,0 +1,21 @@
+name: Voice samples
+# Makes short voice samples for Munna, Mama and the narrator so the owner can choose (tools/voice_samples.py).
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  voices:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg espeak-ng
+      - run: pip install -q -r requirements.txt
+      - run: python tools/voice_samples.py
+      - env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          gh release delete voice-samples -y --cleanup-tag || true
+          gh release create voice-samples out/voices/*.mp3 --title "Munna & Mama voice samples" --notes-file out/voices/notes.md --prerelease

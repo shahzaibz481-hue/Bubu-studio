@@ -1,0 +1,44 @@
+name: Reference to 3D test
+# Experiment (owner, 9 Dec 2026): can the free open-source TripoSR model turn the official Munna & Mama picture
+# (docs/cast/reference_official.png) into 3D models? Runs on a free CPU machine; results go to a test release.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  ref3d:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg build-essential
+      - name: Install TripoSR (CPU)
+        run: |
+          pip install -q torch torchvision --index-url https://download.pytorch.org/whl/cpu
+          git clone --depth 1 https://github.com/VAST-AI-Research/TripoSR ../TripoSR
+          pip install -q omegaconf==2.3.0 Pillow==10.1.0 einops==0.7.0 transformers==4.35.0 trimesh==4.0.5 rembg huggingface-hub imageio[ffmpeg] xatlas==0.0.9 onnxruntime
+          pip install -q git+https://github.com/tatsy/torchmcubes.git
+      - name: Cut Munna and Mama out of the reference picture
+        run: |
+          mkdir -p out/ref3d
+          ffmpeg -y -loglevel error -i docs/cast/reference_official.png -vf "crop=560:1024:230:0" out/ref3d/munna.png
+          ffmpeg -y -loglevel error -i docs/cast/reference_official.png -vf "crop=470:1024:700:0" out/ref3d/mama.png
+      - name: TripoSR on CPU
+        run: |
+          cd ../TripoSR
+          for n in munna mama; do
+            /usr/bin/time -v python run.py $GITHUB_WORKSPACE/out/ref3d/$n.png --device cpu --mc-resolution 256 --output-dir $GITHUB_WORKSPACE/out/ref3d/$n --model-save-format obj 2>&1 | tail -25
+          done
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - name: Render turntable views
+        run: |
+          pip install -q bpy==5.3.0
+          python tools/ref3d_render.py out/ref3d
+      - env: { GH_TOKEN: "${{ github.token }}" }
+        if: always()
+        run: |
+          gh release delete ref3d-test -y --cleanup-tag || true
+          gh release create ref3d-test out/ref3d/*.png out/ref3d/*/0/mesh.obj --title "Reference to 3D test (TripoSR)" --notes "Experiment only." --prerelease || true
