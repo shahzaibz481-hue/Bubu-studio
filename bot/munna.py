@@ -281,6 +281,8 @@ class Story:
                            sfx=[[0.02, "whoosh"]], fx=[[0.15, "stars", 0.5, 0.35]],
                            acts={"munna": [[0, "surprised"]], "mama": [[0, "surprised"]]})
         self.st.last_bg, self.st.last_x = keep
+        ln = sc["say"][0][2] if sc.get("say") and isinstance(sc["say"][0][2], dict) else {}
+        self.hook_line = (ln.get("hi", ""), ln.get("ur", ""))  # the filled-in teaser, for the description
         first["transition"] = "none"  # a hard cut from the teaser into the story
         self.scenes.insert(0, sc)
 
@@ -306,7 +308,8 @@ class Story:
         self.moral = tuple(rename(x) for x in self.moral)
         return {"title": self.title["roman"], "music": "playful", "seed": self.seed, "music_seed": 2024 + self.seed % 7,
                 "scenes": self.scenes, "cast": CAST, "topic": f"munna-{self.category}-{self.seed % 10000}",
-                "munna": dict(category=self.category, title=self.title, moral=list(self.moral), kind=self.kind, thing=self.thing)}
+                "munna": dict(category=self.category, title=self.title, moral=list(self.moral), kind=self.kind, thing=self.thing,
+                              hook=list(getattr(self, "hook_line", ("", ""))))}
 
 
 # ====================================================================== little moments for the middle of long stories
@@ -743,12 +746,22 @@ def title(story, brand, kind):
     return rename(_title(story, brand, kind))
 
 
+TITLE_EMOJI = {"manners": "😢", "sharing": "🤝", "counting": "🔢", "magic": "✨", "problem-solving": "😱", "friendship": "💖",
+               "animals": "🐶", "colours": "🌈", "lost-and-found": "😱", "patience": "🌱", "good-habits": "🧹",
+               "animal-adventure": "🐶", "treasure-hunt": "🗺️", "magic-adventure": "✨", "friendship-race": "🏁"}
+
+
 def _title(story, brand, kind):
-    t = story["munna"]["title"]
+    """9 Dec 2026 (views): short, emotional titles a parent can read at a glance, with the words parents search
+    (Urdu / Hindi cartoon, kahani) instead of the same name three times in three scripts."""
+    m = story["munna"]
+    t = m["title"]
+    e = TITLE_EMOJI.get(m.get("category", ""), "😂")
     if kind == "main":
-        return saga._fit([f"{t['roman']} | Munna Aur Mama | {t['ur']} | {t['hi']} | {brand}",
-                          f"{t['roman']} | Munna Aur Mama | {t['ur']} | {t['hi']}", f"{t['roman']} | Munna Aur Mama"])
-    return saga._fit([f"{t['roman']} | Munna Aur Mama | {t['ur']} #shorts #cartoon", f"{t['roman']} | Munna Aur Mama #shorts"])
+        return saga._fit([f"{t['roman']} {e} | Urdu Hindi Cartoon Kahani for Kids | Munna Aur Mama",
+                          f"{t['roman']} {e} | Urdu Hindi Cartoon | Munna Aur Mama", f"{t['roman']} {e} | Munna Aur Mama"])
+    return saga._fit([f"{t['roman']} {e} | Urdu Hindi Cartoon | Munna Aur Mama #shorts",
+                      f"{t['roman']} {e} | Munna Aur Mama #shorts", f"{t['roman']} #shorts"])
 
 
 def description(story, brand, kind):
@@ -756,18 +769,23 @@ def description(story, brand, kind):
 
 
 def _description(story, brand, kind):
+    """The first two lines show in search and under the video: the hook question and the searched words first; the
+    first three hashtags show above the title, so they are the searched ones (not our own name)."""
     m = story["munna"]
     t, moral = m["title"], m.get("moral") or ["", ""]
-    tag = "#munnaaurmama #hindicartoon #urducartoon #kidscartoon #3dcartoon #moralstories #" + brand.replace(" ", "").lower()
-    head = (f"💖 {t['hi']} | {t['ur']}\n"
-            "मुन्ना और उसका बेस्ट फ्रेंड मामा: हर दिन एक नई कहानी, आसान हिंदी में।\n"
-            "منا اور اس کا بیسٹ فرینڈ ماما: ہر دن ایک نئی کہانی، آسان اردو میں۔\n\n")
+    hk = m.get("hook") if (m.get("hook") or [""])[0] else None
+    if not hk:  # main stories have no teaser line: their cold open asks the question
+        hk = ("आज की कहानी में देखो क्या हुआ!", "آج کی کہانی میں دیکھو کیا ہوا!") if kind == "main" else HOOK_ANY
+    first = "#shorts #urducartoon #hindicartoon" if kind != "main" else "#urducartoon #hindicartoon #bachonkikahani"
+    tag = first + " #kidsstories #moralstories #3dcartoon #munnaaurmama #" + brand.replace(" ", "").lower()
+    head = (f"{hk[0]}\n{hk[1]}\n\n"
+            f"💖 {t['roman']}: an Urdu / Hindi cartoon kahani for kids (bachon ki kahani) with Munna and Mama.\n"
+            f"💖 {t['hi']} | {t['ur']}\n\n")
     if moral[0]:
         head += f"✨ सीख: {moral[0]}\n✨ سبق: {moral[1]}\n"
     if kind != "main":
-        return f"{head}\n#shorts {tag}"
-    return (head + f"\n{t['roman']}: a 3D cartoon story for kids with Munna and her best friend Mama, in Hindi and Urdu.\n\n"
-            "💬 कहानी कैसी लगी? कमेंट में बताओ! | کہانی کیسی لگی؟ کمنٹ میں بتاؤ!\n"
+        return f"{head}\n🔔 {brand} | سبسکرائب کریں!\n\n{tag}"
+    return (head + "\n💬 कहानी कैसी लगी? कमेंट में बताओ! | کہانی کیسی لگی؟ کمنٹ میں بتاؤ!\n"
             f"🔔 {brand} को सब्सक्राइब करें | سبسکرائب کریں!\n\n{tag}")
 
 
