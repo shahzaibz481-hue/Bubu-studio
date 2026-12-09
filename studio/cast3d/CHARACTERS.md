@@ -41,3 +41,14 @@ Known gaps: face lines near the eyelids, pale colours, the dress shape. Not yet 
 * Outdoor places like the official picture: blue gradient sky, textured grass, wooden picket fences, flower beds,
   real flowers, a cottage with a terracotta roof in the garden; warmer sunlight.
 * Free AI tools checked are listed in `data/ai_tools_checked.json` (nothing is added without the owner's OK).
+
+## Picture actors (9 Dec 2026, owner: "need best videos")
+
+* The daily videos now use `studio/cast3d/card_actor.py`: the owner's own pictures (`docs/cast/munna_pose.jpg`,
+  `mama_pose.jpg`), cut out by `tools/make_cards.py` into `assets/card_<key>.png`, stand in the 3D sets and always
+  face the camera. They look exactly like the owner's art.
+* Alive: blinking eyelids, a talking mouth made from the picture itself (closed smile with the open mouth painted out by
+  inpainting, the picture's own open mouth stretched wider on loud syllables), breathing, bouncy walk, jumps with
+  squash and stretch, dance sway, a card flip for "spin", leaning toward the speaker, soft contact shadow.
+* Limits: seen from the front only; arms and legs do not bend. `BUBU_CARD=0` goes back to the scanned 3D models.
+* Names on screen and in the voices: Churail (the girl) and Kharoos (the boy), from `config.json` `cast_names`.
