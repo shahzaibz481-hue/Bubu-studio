@@ -1203,8 +1203,8 @@ class Stage3D:
         sc_list = self.r2d.scenes  # decided from the story alone, so all 20 render machines cut the same way
         idx = next((k for k, x in enumerate(sc_list) if x is scn), 0)
         new_place = idx == 0 or sc_list[idx - 1].get("background") != scn.get("background")
-        if new_place:
-            shots.append((0.0, "wide", None))
+        if new_place:  # Shorts (tall frame): open on the two of them, close enough to see their faces (the hook)
+            shots.append((0.0, "two" if self.vertical else "wide", None))
         last_speaker, flip = None, r.random() < 0.5
         for e in sorted(scn.get("say", []), key=lambda e: e[0]):
             t0, who = float(e[0]), e[1]

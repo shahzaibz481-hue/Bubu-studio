@@ -153,6 +153,7 @@ class Story:
         if self.kind == "short":  # Shorts flow straight from line to line and scene to scene: less air at the edges
             k.setdefault("start", 0.2)
             k.setdefault("pad", 0.3)
+            k.setdefault("min_d", 1.8)
         sc = self.st.scene(lines, **k)
         self._funny(sc)
         if trees:
@@ -179,9 +180,9 @@ class Story:
                 sc["sfx"].append([round(at, 2), "giggle", 0.75 if at == after else 0.5]); have.add("giggle")
             elif a == "surprised" and "shock" not in have:
                 sc["sfx"].append([round(max(0.0, t - 0.1), 2), "shock", 0.7]); have.add("shock")
-        if sc["sfx"] and any(e[1] == "giggle" for e in sc["sfx"]):
-            end = max(e[0] for e in sc["sfx"] if e[1] == "giggle") + 1.1
-            sc["duration"] = max(sc["duration"], round(end, 2))
+        if sc["sfx"] and any(e[1] == "giggle" for e in sc["sfx"]):  # let the giggle finish (at most 0.7 s longer)
+            end = max(e[0] for e in sc["sfx"] if e[1] == "giggle") + 0.9
+            sc["duration"] = max(sc["duration"], min(round(end, 2), sc["duration"] + (0.4 if self.kind == "short" else 0.7)))
 
     def P(self, *a, **k):
         return self.st.P(*a, **k)
@@ -223,7 +224,7 @@ class Story:
         keep = (self.st.last_bg, dict(self.st.last_x))
         self.st.last_bg, self.st.last_x = None, {}  # nobody walks in: they are already standing there
         sc = self.st.scene([N(rename(hi), rename(ur))], who=list(first["characters"]) or ["munna", "mama"], bg=first["background"],
-                           props=[dict(p) for p in first.get("props", [])], trans="none", start=0.12, pad=0.2, min_d=1.6,
+                           props=[dict(p) for p in first.get("props", [])], trans="none", start=0.05, pad=0.12, min_d=1.2,
                            cam={"zoom": [1.3, 1.05], "focus": [0.5, 0.55]},
                            text=[{"value": rename(self.title["thumb"]), "start": 0.05, "end": 30, "color": "#FF4D8B", "y": 0.18, "size": 0.13}],
                            sfx=[[0.02, "whoosh"]], fx=[[0.15, "stars", 0.5, 0.35]],
@@ -604,20 +605,46 @@ def random_plan(seed, n_shorts=2, today=None):
     return {"main": r.choice(mains), "shorts": out, "from": "random"}
 
 
-def make(voice, seed, key, kind):
-    """key: a hand-written story ('treasure', 'ball' ...) or a pattern 'gen:<pattern>:<thing>[:<animal>]' (bot/munna_gen.py)."""
-    if key.startswith("gen:"):
-        from . import munna_gen as G
-        _, pat, thing, *rest = key.split(":")
-        s = Story(voice, seed, kind, thing, rest[0] if rest else "dog")
-        s.key = key
-        (G.MAIN_PATTERNS if kind == "main" else G.SHORT_PATTERNS)[pat][0](s)
-    else:
-        s = Story(voice, seed, kind)
-        s.key = key
-        (MAINS if kind == "main" else SHORTS)[key](s)
-    s.hook()
+SHORT_MAX = 21.0  # seconds
+SHORT_SPEED = 12  # Shorts: every voice speaks this many percent faster (owner: Shorts of 15-20 seconds)
+
+
+def _faster(rate, extra):
+    try:
+        return f"{int(str(rate).strip().rstrip('%')) + extra:+d}%"
+    except ValueError:
+        return rate
+
+
+def make(voice, seed, key, kind, _extra=None):
+    """key: a hand-written story ('treasure', 'ball' ...) or a pattern 'gen:<pattern>:<thing>[:<animal>]' (bot/munna_gen.py).
+    Shorts aim at 15-20 s: told a little faster, and told faster still once more if the first telling runs long."""
+    saved = {}
+    extra = SHORT_SPEED if _extra is None else _extra
+    if kind == "short":  # a brisker telling for Shorts (the voice cache keys on the rate, so nothing mixes up)
+        for k in ("munna", "mama", "narrator"):
+            if k in saga.VOICES:
+                saved[k] = saga.VOICES[k]
+                saga.VOICES[k] = dict(saved[k], rate=_faster(saved[k].get("rate", "+0%"), extra))
+    try:
+        if key.startswith("gen:"):
+            from . import munna_gen as G
+            _, pat, thing, *rest = key.split(":")
+            s = Story(voice, seed, kind, thing, rest[0] if rest else "dog")
+            s.key = key
+            (G.MAIN_PATTERNS if kind == "main" else G.SHORT_PATTERNS)[pat][0](s)
+        else:
+            s = Story(voice, seed, kind)
+            s.key = key
+            (MAINS if kind == "main" else SHORTS)[key](s)
+        s.hook()
+    finally:
+        saga.VOICES.update(saved)
     st = s.done()
+    total = sum(float(x.get("duration", 0)) for x in st["scenes"])
+    if kind == "short" and total > SHORT_MAX and _extra is None:
+        print(f"short {key}: {total:.1f} s, telling it faster")
+        return make(voice, seed, key, kind, _extra=SHORT_SPEED + 10)
     st["munna"]["key"] = key
     st["topic"] = "munna-" + key.replace(":", "-").replace("gen-", "") + f"-{seed % 1000}"
     return st
