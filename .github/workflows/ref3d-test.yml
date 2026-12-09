@@ -18,7 +18,7 @@ jobs:
         run: |
           pip install -q torch torchvision --index-url https://download.pytorch.org/whl/cpu
           git clone --depth 1 https://github.com/VAST-AI-Research/TripoSR ../TripoSR
-          pip install -q omegaconf==2.3.0 Pillow==10.1.0 einops==0.7.0 transformers==4.35.0 trimesh==4.0.5 rembg huggingface-hub imageio[ffmpeg] xatlas==0.0.9 onnxruntime
+          pip install -q omegaconf==2.3.0 Pillow==10.1.0 einops==0.7.0 transformers==4.35.0 trimesh==4.0.5 rembg huggingface-hub imageio[ffmpeg] xatlas==0.0.9 onnxruntime moderngl==5.10.0
           pip install -q setuptools wheel scikit-build-core cmake ninja pybind11 && pip install -q --no-build-isolation git+https://github.com/tatsy/torchmcubes.git
       - name: Cut Munna and Mama out of the reference picture
         run: |
@@ -27,6 +27,7 @@ jobs:
           ffmpeg -y -loglevel error -i docs/cast/reference_official.png -vf "crop=470:1024:700:0" out/ref3d/mama.png
       - name: TripoSR on CPU
         run: |
+          set -o pipefail
           cd ../TripoSR
           for n in munna mama; do
             /usr/bin/time -v python run.py $GITHUB_WORKSPACE/out/ref3d/$n.png --device cpu --mc-resolution 256 --output-dir $GITHUB_WORKSPACE/out/ref3d/$n --model-save-format obj 2>&1 | tail -25
