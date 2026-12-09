@@ -237,14 +237,31 @@ def sfx(kind):
             note = np.sign(np.sin(2 * np.pi * mtof(m) * t)) * 0.15 + np.sin(2 * np.pi * mtof(m) * t) * 0.3
             add_at(out, lowpass(note, 3000) * np.exp(-t * (2 if i == 3 else 10)), i * 0.11)
         return out
-    if kind == "giggle":  # 9 Dec 2026 (owner: funny content): two children giggling "hi-hi-hi-ha"
-        out = np.zeros(n_of(1.05))
-        for voice_i, (base, off, vow) in enumerate(((470, 0.0, "i"), (390, 0.07, "a"))):
-            for k in range(5):
-                f = base * (1.0 - 0.06 * k)
-                b = _voiced(f * 1.08, f * 0.92, 0.1, vow, "a" if k == 4 else vow, 1.25, 0.22, 0.0, (0.004, 0.02, 0.7, 0.04))
-                add_at(out, b * (0.42 if voice_i == 0 else 0.3) * (1.0 - 0.1 * k), off + k * 0.16)
-        return lowpass(out, 6000)
+    if kind == "giggle":  # 9 Dec 2026 (owner: funny content, v2 "a real kid's giggle"): two children laughing
+        # A laugh is breathy "h" puffs, each followed by a short vowel whose pitch jumps up and falls; the puffs come
+        # a little unevenly, get lower and softer, and end on a squeal and a small breath in.
+        rng = np.random.default_rng(7)
+        out = np.zeros(n_of(1.5))
+
+        def puff(f, d, vow, amp):
+            h = n_of(0.035)
+            th = np.arange(h) / SR
+            noise = bandpass(rng.standard_normal(h), 1200, 6500) * np.sin(np.pi * th / th[-1]) * 0.35
+            v = _voiced(f * 1.12, f * 0.86, d, vow, vow, 1.35, 0.32, 0.0, (0.006, 0.02, 0.75, 0.035))
+            return np.concatenate([noise, v * (0.6 + 0.4 * np.sin(np.pi * np.arange(len(v)) / len(v)))]) * amp
+
+        for base, start, vows, amp in ((560, 0.0, "eia", 0.5), (470, 0.09, "aae", 0.34)):  # two kids, a bit apart
+            t = start
+            for k in range(6):
+                f = base * (1.0 - 0.045 * k) * (1 + rng.uniform(-0.04, 0.04))
+                d = rng.uniform(0.07, 0.1)
+                add_at(out, puff(f, d, vows[k % len(vows)], amp * (1.0 - 0.09 * k)), t)
+                t += rng.uniform(0.12, 0.16)
+            add_at(out, _voiced(base * 1.5, base * 1.25, 0.16, "i", "i", 1.4, 0.3) * amp * 0.45, t + 0.02)  # the squeal
+        n = n_of(0.22); tb = np.arange(n) / SR  # a small breath in at the end
+        add_at(out, bandpass(rng.standard_normal(n), 800, 4000) * np.sin(np.pi * tb / tb[-1]) * 0.06, 1.2)
+        out = lowpass(out, 7000)
+        return out / (np.abs(out).max() + 1e-9) * 0.55
     if kind == "shock":  # 9 Dec 2026 (owner): the comic "dun dun DUNNN" when something goes wrong
         out = np.zeros(n_of(1.6))
         for i, (m, d) in enumerate(((50, 0.18), (50, 0.18), (49, 1.1))):
