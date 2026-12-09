@@ -1,135 +1,121 @@
 {
- "variety": 6344282880,
- "variety_crore": 634,
+ "engine": "munna",
+ "variety_mains": 62,
+ "variety_shorts": 156,
  "cast": [
   {
-   "emoji": "🧒",
-   "name": "Bunty",
-   "about": "6 saal ka shararti bhai, khud ko jasoos samajhta hai"
-  },
-  {
    "emoji": "👧",
-   "name": "Pari",
-   "about": "8 saal ki samajhdar badi behan, har plan usi ka"
+   "name": "Munna",
+   "about": "6-7 saal ki pyari si larki: lambe baal, gulabi bow aur gulabi phoolon wali frock"
   },
   {
-   "emoji": "👵",
-   "name": "Dadi",
-   "about": "chashma naak par, phir bhi dhoond rahi hain; har mushkil ka nuskha: adrak wali chai"
-  },
-  {
-   "emoji": "👨",
-   "name": "Abbu",
-   "about": "\"bas paanch minute\", samose ke diwane, expert plan jo kabhi nahi chalta"
-  },
-  {
-   "emoji": "👩",
-   "name": "Ammi",
-   "about": "\"ek... do...\" aur dhai se pehle sab line mein"
-  },
-  {
-   "emoji": "🐱",
-   "name": "Mano",
-   "about": "ghar ki billi, har gadbad mein shamil"
-  },
-  {
-   "emoji": "🐵",
-   "name": "Mohalle ke dost",
-   "about": "Golu bandar, Tommy kutta, Moti haathi, Chuchu, Pinku, Bholu, Cheeku, Dino, Tappu"
+   "emoji": "👦",
+   "name": "Mama",
+   "about": "9 saal ka larka, Munna ka best friend: neeli hoodie aur jeans, har mushkil mein saath"
   }
  ],
  "genres": [
   {
-   "emoji": "🕵️",
-   "name": "Chor kaun?",
-   "about": "cheez gayab, jasoos Bunty, mazedaar shak, suraagh, twist"
+   "emoji": "🐶",
+   "name": "Bhoola hua janwar",
+   "about": "khoye hue janwar ke bachay ko ghar pohnchana"
   },
   {
-   "emoji": "🎂",
-   "name": "Surprise party",
-   "about": "Dadi ya Ammi ki salgirah ka secret plan, Abbu sab bata deta hai"
+   "emoji": "🗺️",
+   "name": "Khazane ki talaash",
+   "about": "naqsha, suraagh aur aakhir mein khazana"
   },
   {
-   "emoji": "🏆",
-   "name": "Abbu ka challenge",
-   "about": "Abbu bamuqabla bachay: jo haarega woh bartan dhoyega"
+   "emoji": "✨",
+   "name": "Teen khwahishein",
+   "about": "jadui cheez, teen khwahishein, aur asli khushi"
   },
   {
-   "emoji": "🤥",
-   "name": "Sach ya jhoot",
-   "about": "Bunty se kuch toot gaya, jhoot barhta gaya, phir sach"
-  },
-  {
-   "emoji": "👻",
-   "name": "Ghar mein bhoot",
-   "about": "aadhi raat ki awaaz, darpok Abbu, aur bhoot nikla... Dadi?"
-  },
-  {
-   "emoji": "🐣",
-   "name": "Mama kahan?",
-   "about": "gumshuda janwar ke bachay ko us ki ma se milana"
+   "emoji": "🏁",
+   "name": "Bari daud",
+   "about": "dono dost race lagate hain: jeet se zyada dosti"
   }
  ],
  "shorts": [
   {
-   "emoji": "👓",
-   "name": "Dadi ka chashma",
-   "about": "naak par hai!"
+   "emoji": "🔎",
+   "name": "Kahan gaya?",
+   "about": "cheez gum, dhoondo aur rakhne ki jagah seekho"
   },
   {
-   "emoji": "✋",
-   "name": "Ammi ki ginti",
-   "about": "ek... do... sab saaf"
+   "emoji": "🤝",
+   "name": "Pehle main!",
+   "about": "baari baari khelna"
   },
   {
-   "emoji": "😴",
-   "name": "Abbu ke paanch minute",
-   "about": "teen ghante"
+   "emoji": "🔢",
+   "name": "Chalo ginein",
+   "about": "1 se 5 tak ginti"
   },
   {
-   "emoji": "📦",
-   "name": "Upar wali cheez",
-   "about": "maang lo, aasaan hai"
+   "emoji": "🙏",
+   "name": "Sorry",
+   "about": "ghalti ho to sorry bolo"
   },
   {
-   "emoji": "🍰",
-   "name": "Kisne khaya?",
-   "about": "Abbu ki moonchhon par saboot"
+   "emoji": "🪄",
+   "name": "Jadui",
+   "about": "chhota sa jadu"
   },
   {
-   "emoji": "🪞",
-   "name": "Naqalchi Bunty",
-   "about": "Abbu ki naqal, kharrate bhi"
+   "emoji": "🌳",
+   "name": "Upar atka",
+   "about": "mil kar hal nikalo"
   },
   {
-   "emoji": "💪",
-   "name": "Dadi ka zamana",
-   "about": "Dadi champion"
+   "emoji": "🎁",
+   "name": "Surprise",
+   "about": "dost ke liye tohfa"
+  },
+  {
+   "emoji": "🐷",
+   "name": "Bhooka janwar",
+   "about": "janwaron se pyar"
+  },
+  {
+   "emoji": "🌱",
+   "name": "Chhota sa beej",
+   "about": "sabr ka phal"
+  },
+  {
+   "emoji": "🧹",
+   "name": "Safai ki race",
+   "about": "achhi aadat"
   }
  ],
  "recent": [
   {
-   "date": "2026-12-08",
-   "status": "waiting",
+   "date": "2026-12-09",
+   "status": "approved",
    "titles": [
-    "Surprise for Dadi!",
-    "Cake Kisne Khaya?",
-    "Dadi Ka Zamana"
+    "Jadui Gubbara Ki Teen Khwahishein",
+    "Bhooka Nanha Suar",
+    "Mama Ke Liye Surprise"
    ]
   },
   {
-   "date": "2026-12-07",
+   "date": "2026-12-09",
    "status": "published",
    "titles": [
-    "Baby Sher Ki Mama Kahan?",
-    "Ammi Ki Ginti: Ek... Do...",
-    "Bunty Aur Upar Wala Cake"
+    "Bari Daud: Gubbara Tak",
+    "Sorry Bolna Seekho",
+    "Bus Kahan Gayi?"
+   ]
+  },
+  {
+   "date": "2026-12-09",
+   "status": "waiting",
+   "titles": [
+    "Bari Daud: Patang Tak",
+    "Jadui Gubbara",
+    "Mama Ke Liye Surprise"
    ]
   }
  ],
- "updated": "2026-12-08T06:28+00:00",
- "today": {
-  "title": "Surprise for Dadi!",
-  "why": "Balloon is trending"
- }
+ "updated": "2026-12-09T12:29+00:00"
 }

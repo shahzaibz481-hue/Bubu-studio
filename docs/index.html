@@ -428,15 +428,15 @@ html[data-plat=yt] .p-fb,html[data-plat=fb] .p-yt{display:none!important}
   <section class="card c-hist" data-sec="history"><div class="label">Past sets</div><ul class="hist" id="hist"><li class="empty">No past sets yet.</li></ul></section>
 
   <section class="card c-story" data-sec="story" id="storyCard">
-   <div class="label">📖 Kahani tool · bot/saga.py · har roz trend ke hisaab se nayi kahani <a id="sagaCode" target="_blank" rel="noopener" style="margin-left:auto">Code dekhein ↗</a></div>
-   <img class="fam" id="famImg" src="brand/family.jpg" alt="Bunty, Pari, Dadi, Abbu, Ammi aur Mano">
+   <div class="label">📖 Kahani tool · bot/munna.py · Munna aur Mama ki roz nayi kahani <a id="sagaCode" target="_blank" rel="noopener" style="margin-left:auto">Code dekhein ↗</a></div>
+   <img class="fam" id="famImg" src="cast/reference_official.png" alt="Munna aur Mama">
    <div style="display:flex;gap:18px;flex-wrap:wrap;align-items:end;margin-bottom:12px">
-    <div><div class="bignum" id="sagaN">634 crore</div><small style="color:var(--soft)">alag alag main kahaniyan ban sakti hain</small></div>
+    <div><div class="bignum" id="sagaN">—</div><small style="color:var(--soft)">alag alag kahaniyan ban sakti hain</small></div>
     <div id="sagaToday" style="flex:1;min-width:240px"></div>
    </div>
    <h4 class="gh">Kirdar</h4><div class="castg" id="sagaCast"></div>
    <h4 class="gh" style="margin-top:14px">Main kahaniyon ki qismein</h4><div class="gen" id="sagaGenres"></div>
-   <h4 class="gh">Shorts (har ek ek mazedaar joke)</h4><div class="gen" id="sagaShorts"></div>
+   <h4 class="gh">Shorts (har ek chhoti si poori kahani)</h4><div class="gen" id="sagaShorts"></div>
    <h4 class="gh">Haal ki kahaniyan</h4><ul class="hist" id="sagaRecent"><li class="empty">Pehli kahani kal subah banegi.</li></ul>
   </section>
 
@@ -493,7 +493,7 @@ setPlat(get("bt-plat","all"));
 $("slicer").onclick=e=>{const x=e.target.closest("[data-p]");if(x)setPlat(x.dataset.p)};
 /* sidebar: one section at a time (#home, #story ... in the address, so Back works) */
 const SECS=["home","approve","story","youtube","facebook","stats","growth","history","say","settings","links"];
-const TITLES={approve:["✅ Approvals","Har set ki approval issue, aur aap ke APPROVE"],story:["📖 Kahani tool","Bunty, Pari aur family: kahaniyan kaise banti hain"],
+const TITLES={approve:["✅ Approvals","Har set ki approval issue, aur aap ke APPROVE"],story:["📖 Kahani tool","Munna aur Mama: kahaniyan kaise banti hain"],
  youtube:["▶️ YouTube","Live subscribers aur channel ki sehat"],facebook:["📘 Facebook","Page aur videos"],stats:["📊 Performance","Kaunsi qism ki video chal rahi hai"],
  growth:["🚀 Growth","Log kya search kar rahe hain"],history:["🗂️ Purane sets","Pichle dinon ke sets"],say:["🗣️ Bolo / likho","Likh kar ya bol kar badlav karwayein"],
  settings:["⚙️ Settings","Time, topic aur upload ka tareeqa"],links:["🔗 Saare links","Dashboard, GitHub, YouTube, Facebook: sab ek jagah"]};
@@ -651,7 +651,7 @@ $("edSave").onclick=()=>{const {b,repo}=window.BT||{};const it=b&&b.items.find(x
   if(!Object.keys(ch).length){$("edDlg").close();return}
   openIssue(repo,`EDIT ${b.id} ${edKey}`,ch);$("edDlg").close()};
 function initSettings(d){if(!d.repo)return;$("setCard").hidden=false;
-  if((d.settings||{}).story_engine==="saga"||(d.settings||{}).story_engine===undefined){const c=$("sC1");if(c&&c.closest(".wide"))c.closest(".wide").hidden=true}
+  {const c=$("sC1");if(c&&c.closest(".wide"))c.closest(".wide").hidden=true}
   const cfg=d.settings||{},T=cfg.times||{},items=(window.BT.b.items||[]),it=k=>(items.find(x=>x.key===k)||{}).time;
   $("sT1").value=T.short1||it("short1")||"16:00";$("sTm").value=T.main||it("main")||"19:00";$("sT2").value=T.short2||it("short2")||"21:00";
   $("sTopic").value=cfg.next_topic||"";$("sYt").value=d.youtube_upload||"vidiq";
@@ -838,9 +838,9 @@ fetch("stats.json?"+Date.now()).then(r=>r.ok?r.json():null).then(st=>{
     <div class="v">${j?nf(c.avg_views_per_day)+"/day":"test"}<small>${nf(c.views)} views</small></div></div>`}).join("");
   if(st.updated)$("perfUpd").textContent="Update "+new Date(st.updated).toLocaleString("en-GB",{timeZone:"Asia/Karachi",day:"numeric",month:"short",hour:"numeric",minute:"2-digit"});
 }).catch(()=>{});
-/* Kahani tool (docs/saga.json is written by the daily run) */
+/* Kahani tool: Munna & Mama (docs/saga.json is written by the daily run, bot/munna.py) */
 fetch("saga.json?"+Date.now()).then(r=>r.ok?r.json():null).then(g=>{if(!g)return;
-  $("sagaN").textContent=g.variety_crore?nf(g.variety_crore)+" crore":"—";
+  $("sagaN").textContent=g.variety_mains?nf(g.variety_mains)+" main + "+nf(g.variety_shorts)+" shorts":"—";
   $("sagaCast").innerHTML=(g.cast||[]).map(c=>`<div><b>${esc(c.emoji)} ${esc(c.name)}</b><small>${esc(c.about)}</small></div>`).join("");
   $("sagaGenres").innerHTML=(g.genres||[]).map(c=>`<div><b>${esc(c.emoji)} ${esc(c.name)}</b><small>${esc(c.about)}</small></div>`).join("");
   $("sagaShorts").innerHTML=(g.shorts||[]).map(c=>`<div><b>${esc(c.emoji)} ${esc(c.name)}</b><small>${esc(c.about)}</small></div>`).join("");
@@ -849,9 +849,9 @@ fetch("saga.json?"+Date.now()).then(r=>r.ok?r.json():null).then(g=>{if(!g)return
 }).catch(()=>{});
 fetch("batches.json?"+Date.now()).then(r=>r.ok?r.json():null).then(d=>{const repo=(d&&d.repo)||"shahzaibz481-hue/Bubu-studio",L=(d&&d.links)||{};
   const gh="https://github.com/"+repo,site=location.origin+location.pathname.replace(/index\.html$/,"");
-  $("sagaCode").href=gh+"/blob/main/bot/saga.py";$("apprAll").href=gh+"/issues?q=is%3Aissue";
+  $("sagaCode").href=gh+"/blob/main/bot/munna.py";$("apprAll").href=gh+"/issues?q=is%3Aissue";
   const links=[["🏠","Yeh dashboard",site],["📅","Calendar",site+"calendar.html"],["✅","Approval issues",gh+"/issues?q=is%3Aissue+label%3Aapproval"],
-   ["📖","Kahani tool (code)",gh+"/blob/main/bot/saga.py"],["⚙️","Roz ka run (GitHub Actions)",gh+"/actions"],["🎬","Bani hui videos (Releases)",gh+"/releases"],
+   ["📖","Kahani tool (code)",gh+"/blob/main/bot/munna.py"],["⚙️","Roz ka run (GitHub Actions)",gh+"/actions"],["🎬","Bani hui videos (Releases)",gh+"/releases"],
    ["💻","Poora code (GitHub)",gh],["▶️","YouTube channel",L.youtube],["🎛️","YouTube Studio","https://studio.youtube.com/channel/UCRm4t-WrvIHlI-j2H7KZDEA"],
    ["📘","Facebook Page",L.facebook],["🔒","Privacy page",site+"privacy.html"]].filter(x=>x[2]);
   $("linkGrid").innerHTML=links.map(([i,n,u])=>`<a href="${esc(safe(u))}" target="_blank" rel="noopener"><span class="ic">${i}</span><span><b>${esc(n)}</b><small>${esc(u.replace(/^https:\/\//,""))}</small></span></a>`).join("");

@@ -562,3 +562,53 @@ def thumb(story, out_jpg, size=(1280, 720)):
     surf.write_to_png(png)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", png, "-q:v", "2", out_jpg], check=True)
     return out_jpg
+
+
+# ------------------------------------------------------------------ dashboard ("Kahani tool" card, docs/saga.json)
+DASH_CAST = [("👧", "Munna", "6-7 saal ki pyari si larki: lambe baal, gulabi bow aur gulabi phoolon wali frock"),
+             ("👦", "Mama", "9 saal ka larka, Munna ka best friend: neeli hoodie aur jeans, har mushkil mein saath")]
+DASH_MAINS = {"lost_animal": ("🐶", "Bhoola hua janwar", "khoye hue janwar ke bachay ko ghar pohnchana"),
+              "treasure": ("🗺️", "Khazane ki talaash", "naqsha, suraagh aur aakhir mein khazana"),
+              "wishes": ("✨", "Teen khwahishein", "jadui cheez, teen khwahishein, aur asli khushi"),
+              "race": ("🏁", "Bari daud", "dono dost race lagate hain: jeet se zyada dosti")}
+DASH_SHORTS = {"lost": ("🔎", "Kahan gaya?", "cheez gum, dhoondo aur rakhne ki jagah seekho"), "share": ("🤝", "Pehle main!", "baari baari khelna"),
+               "count": ("🔢", "Chalo ginein", "1 se 5 tak ginti"), "broken": ("🙏", "Sorry", "ghalti ho to sorry bolo"),
+               "magic": ("🪄", "Jadui", "chhota sa jadu"), "stuck": ("🌳", "Upar atka", "mil kar hal nikalo"),
+               "gift": ("🎁", "Surprise", "dost ke liye tohfa"), "animal": ("🐷", "Bhooka janwar", "janwaron se pyar"),
+               "plant": ("🌱", "Chhota sa beej", "sabr ka phal"), "tidy": ("🧹", "Safai ki race", "achhi aadat")}
+
+
+def variety():
+    """How many different stories the patterns can make (pattern x thing [x animal]), plus the hand-written ones."""
+    from . import munna_gen as G
+    na = len(G.ANIMALS)
+    mains = sum(len(t) * (na if p == "lost_animal" else 1) for p, (_, t) in G.MAIN_PATTERNS.items()) + len(MAINS)
+    shorts = sum(len(t) * (na if p == "animal" else 1) for p, (_, t) in G.SHORT_PATTERNS.items()) + len(SHORTS)
+    return mains, shorts
+
+
+def write_dashboard(path=None, plan=None, main=None):
+    from . import munna_gen as G
+    path = path or os.path.join(ROOT, "docs", "saga.json")
+    d = _load(os.path.join(ROOT, "docs", "batches.json"), {})
+    recent_rows = []
+    for b in d.get("batches", []):
+        if b.get("status") in ("cancelled", "redone"):
+            continue
+        if any(str(t).startswith("munna-") for t in (b.get("topic_keys") or {}).values()):
+            recent_rows.append({"date": b.get("date"), "status": b.get("status"),
+                                "titles": [it.get("title", "").split(" | ")[0] for it in b.get("items", [])]})
+    nm, ns = variety()
+    out = {"engine": "munna", "variety_mains": nm, "variety_shorts": ns,
+           "cast": [dict(emoji=e, name=n, about=a) for e, n, a in DASH_CAST],
+           "genres": [dict(emoji=e, name=n, about=a) for k, (e, n, a) in DASH_MAINS.items() if k in G.MAIN_PATTERNS],
+           "shorts": [dict(emoji=e, name=n, about=a) for k, (e, n, a) in DASH_SHORTS.items() if k in G.SHORT_PATTERNS],
+           "recent": recent_rows[:14], "updated": dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes")}
+    if main:
+        out["today"] = {"title": main["munna"]["title"]["roman"], "why": "Munna & Mama: " + main["munna"].get("category", "")}
+    else:
+        old = _load(path, {})
+        if old.get("today") and old.get("engine") == "munna":
+            out["today"] = old["today"]
+    json.dump(out, open(path, "w"), indent=1, ensure_ascii=False)
+    return out
