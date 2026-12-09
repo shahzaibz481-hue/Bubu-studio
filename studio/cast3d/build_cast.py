@@ -224,7 +224,8 @@ def face(c, d):
     key, hz, hr = c.key, c.hz, c.hr
     c.face = []
     er = hr * d["eye"]; ex = hr * d["eye_x"]; ez = hz - hr*0.08
-    white = mat("eye_white", "#FFFFFF", 0.2, coat=0.6); iris = mat(key+"_iris", d["iris"], 0.25, coat=0.25)
+    white = mat("eye_white", "#FFFFFF", 0.35, coat=0.3, emit=0.35)  # stays white in shade (no grey "glasses")
+    iris = mat(key+"_iris", d["iris"], 0.25, coat=0.25)
     dark = mat("eye_pupil", "#120A06", 0.35, coat=0.15); shine = mat("eye_shine", "#FFFFFF", 0.1, emit=4.0)
     liner = mat(key + "_liner", "#2A160E", 0.4); browm = mat(key+"_brows", d["hair_col"], 0.5)
     c.eyes = []
