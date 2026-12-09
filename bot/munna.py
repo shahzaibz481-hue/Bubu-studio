@@ -29,11 +29,11 @@ CAST = {"munna": {"cast3d": "munna", "kid": 1, "skin": "#FBDCCB", "hair": "long"
 REFERENCE = os.path.join(ROOT, "docs", "cast", "reference_official.png")
 NAMES = {"munna": ("मुन्ना", "منا", "Munna"), "mama": ("मामा", "ماما", "Mama")}
 # Edge TTS voices (the tuning the owner already heard for the kids in Dec 2026): Munna a little girl, Mama a boy of 9.
-# 9 Dec 2026, owner's pick from the voice samples (tools/voice_samples.py): narrator = Pakistani Urdu Uzma (B).
+# 9 Dec 2026, owner's pick from the voice samples (tools/voice_samples.py): narrator = Hindi Madhur, male (C; first B, then C).
 # Munna and Mama: the owner wants natural children's voices; until a real child-voice path is ready, Pakistani Urdu
 # voices with a light child shift (samples Munna C, Mama C) -- reading the Urdu line, so the pronunciation is Urdu.
 saga.VOICES.update({
-    "narrator": dict(voice="ur-PK-UzmaNeural", rate="+2%", pitch="+0Hz", kid=1.0, script="ur"),
+    "narrator": dict(voice="hi-IN-MadhurNeural", rate="+2%", pitch="+0Hz", kid=1.0),  # owner changed his pick to C
     "munna": dict(voice="ur-PK-UzmaNeural", rate="+5%", pitch="+12Hz", kid=1.07, script="ur"),
     "mama": dict(voice="ur-PK-AsadNeural", rate="+6%", pitch="+10Hz", kid=1.18, script="ur"),
 })
