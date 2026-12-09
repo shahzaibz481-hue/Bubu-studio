@@ -7,6 +7,60 @@
  },
  "batches": [
   {
+   "id": "20261209t1307",
+   "date": "2026-12-09",
+   "topic_keys": {
+    "main": "munna-wishes-balloon-897",
+    "short1": "munna-animal-banana-pig-910",
+    "short2": "munna-gift-plane-923"
+   },
+   "status": "waiting",
+   "thumb": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261209t1307/thumb.jpg",
+   "sheet": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261209t1307/review.png",
+   "topics": {
+    "main": "Wishes Balloon",
+    "short1": "Animal Banana Pig",
+    "short2": "Gift Plane"
+   },
+   "items": [
+    {
+     "key": "main",
+     "title": "Jadui Gubbara Ki Teen Khwahishein | Munna Aur Mama",
+     "url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261209t1307/main.mp4",
+     "time": "19:00",
+     "kind": "main",
+     "description": "💖 जादुई गुब्बारा की तीन ख़्वाहिशें | جادوئی غبارہ کی تین خواہشیں\nमुन्ना और उसका बेस्ट फ्रेंड मामा: हर दिन एक नई कहानी, आसान हिंदी में।\nمنا اور اس کا بیسٹ فرینڈ ماما: ہر دن ایک نئی کہانی، آسان اردو میں۔\n\n✨ सीख: जो ख़ुशी सबके साथ बाँटो, वो सबसे बड़ी ख़ुशी!\n✨ سبق: جو خوشی سب کے ساتھ بانٹو، وہ سب سے بڑی خوشی!\n\nJadui Gubbara Ki Teen Khwahishein: a 3D cartoon story for kids with Munna and her best friend Mama, in Hindi and Urdu.\n\n💬 कहानी कैसी लगी? कमेंट में बताओ! | کہانی کیسی لگی؟ کمنٹ میں بتاؤ!\n🔔 Bubu Toons को सब्सक्राइब करें | سبسکرائب کریں!\n\n#munnaaurmama #hindicartoon #urducartoon #kidscartoon #3dcartoon #moralstories #bubutoons",
+     "tags": "munna aur mama, munna mama cartoon, 3d cartoon for kids, hindi cartoon, urdu cartoon, kids stories, moral stories for kids, bachon ki kahani, cartoon kahani, jadui gubbara ki teen khwahishein, magic adventure, Bubu Toons"
+    },
+    {
+     "key": "short1",
+     "title": "Bhooka Nanha Suar | Munna Aur Mama | بھوکا ننھا سور #shorts #cartoon",
+     "url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261209t1307/short1.mp4",
+     "time": "16:00",
+     "kind": "short",
+     "description": "💖 भूखा नन्हा सूअर | بھوکا ننھا سور\nमुन्ना और उसका बेस्ट फ्रेंड मामा: हर दिन एक नई कहानी, आसान हिंदी में।\nمنا اور اس کا بیسٹ فرینڈ ماما: ہر دن ایک نئی کہانی، آسان اردو میں۔\n\n✨ सीख: जानवरों से प्यार करो, उनका ख़्याल रखो!\n✨ سبق: جانوروں سے پیار کرو، ان کا خیال رکھو!\n\n#shorts #munnaaurmama #hindicartoon #urducartoon #kidscartoon #3dcartoon #moralstories #bubutoons",
+     "tags": "munna aur mama, munna mama cartoon, 3d cartoon for kids, hindi cartoon, urdu cartoon, kids stories, moral stories for kids, bachon ki kahani, cartoon kahani, bhooka nanha suar, animals, Bubu Toons, shorts, cartoon shorts"
+    },
+    {
+     "key": "short2",
+     "title": "Mama Ke Liye Surprise | Munna Aur Mama | ماما کے لیے سرپرائز #shorts #cartoon",
+     "url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261209t1307/short2.mp4",
+     "time": "21:00",
+     "kind": "short",
+     "description": "💖 मामा के लिए सरप्राइज़ | ماما کے لیے سرپرائز\nमुन्ना और उसका बेस्ट फ्रेंड मामा: हर दिन एक नई कहानी, आसान हिंदी में।\nمنا اور اس کا بیسٹ فرینڈ ماما: ہر دن ایک نئی کہانی، آسان اردو میں۔\n\n✨ सीख: छोटा सा तोहफ़ा भी बड़ी ख़ुशी देता है!\n✨ سبق: چھوٹا سا تحفہ بھی بڑی خوشی دیتا ہے!\n\n#shorts #munnaaurmama #hindicartoon #urducartoon #kidscartoon #3dcartoon #moralstories #bubutoons",
+     "tags": "munna aur mama, munna mama cartoon, 3d cartoon for kids, hindi cartoon, urdu cartoon, kids stories, moral stories for kids, bachon ki kahani, cartoon kahani, mama ke liye surprise, friendship, Bubu Toons, shorts, cartoon shorts"
+    }
+   ],
+   "formats": {
+    "main": "story",
+    "short1": "story",
+    "short2": "story"
+   },
+   "why": {
+    "main": "Munna & Mama: magic-adventure"
+   }
+  },
+  {
    "id": "20261209r770",
    "date": "2026-12-09",
    "topic_keys": {
@@ -14,7 +68,7 @@
     "short1": "munna-sorry-373",
     "short2": "munna-lost-bus-386"
    },
-   "status": "waiting",
+   "status": "approved",
    "thumb": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261209r770/thumb.jpg",
    "sheet": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261209r770/review.png",
    "topics": {
@@ -58,6 +112,11 @@
    },
    "why": {
     "main": "Munna & Mama: friendship-race"
+   },
+   "fb_links": {
+    "main": "https://facebook.com/2553171685177235",
+    "short1": "https://facebook.com/1205925158775312",
+    "short2": "https://facebook.com/1828081905111279"
    }
   },
   {

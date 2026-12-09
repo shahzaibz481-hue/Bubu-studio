@@ -52,5 +52,23 @@
   "story": "short:gen:lost:bus",
   "title": "Bus Kahan Gayi?",
   "seed": 7400386
+ },
+ {
+  "date": "2026-12-09",
+  "story": "main:gen:wishes:balloon",
+  "title": "Jadui Gubbara Ki Teen Khwahishein",
+  "seed": 7400897
+ },
+ {
+  "date": "2026-12-09",
+  "story": "short:gen:animal:banana:pig",
+  "title": "Bhooka Nanha Suar",
+  "seed": 7400910
+ },
+ {
+  "date": "2026-12-09",
+  "story": "short:gen:gift:plane",
+  "title": "Mama Ke Liye Surprise",
+  "seed": 7400923
  }
 ]
