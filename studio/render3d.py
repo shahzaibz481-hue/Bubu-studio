@@ -544,7 +544,7 @@ class Sets:
     def sky(self, n, top="#45AEFF", sun=True, clouds=True):
         bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 40, 10), rotation=(math.pi / 2, 0, 0))
         o = _new(bpy.context.object, n + "_sky", None, mat(top, 1.0, emit=1.0))
-        o.scale = (160, 60, 1)
+        o.scale = (240, 160, 1)  # tall enough that low camera angles never see past its top edge
         if sun:
             ball(n + "_sun", 2.2, (16, 38, 17), (1, 1, 1), None, mat("#FFE066", 0.5, emit=6.0))
         if clouds:
@@ -681,7 +681,7 @@ class Sets:
     def _night(self, n):
         self.ground(n + "_g", "#234A5E"); self.hills(n, "#2E3B7A", "#27406B")
         bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 40, 10), rotation=(math.pi / 2, 0, 0))
-        o = _new(bpy.context.object, n + "_sky", None, mat("#1B1F5E", 1.0, emit=1.0)); o.scale = (160, 60, 1)
+        o = _new(bpy.context.object, n + "_sky", None, mat("#1B1F5E", 1.0, emit=1.0)); o.scale = (240, 160, 1)  # tall enough that low camera angles never see past its top edge
         ball(n + "_moon", 2.0, (14, 38, 16), (1, 1, 1), None, mat("#FFF4C2", 0.5, emit=4.0))
         for i in range(60):
             ball(f"{n}_star{i}", 0.12, (self.rng.uniform(-40, 40), 39, self.rng.uniform(6, 26)), (1, 1, 1), None, mat("#FFFDE0", 0.5, emit=8.0), seg=6)
@@ -888,6 +888,8 @@ class Stage3D:
         self.cam.data.dof.use_dof = True  # studio-v2: soft background, sharp characters (cinema lens)
         self.cam.data.dof.aperture_fstop = float(os.environ.get("BUBU_3D_FSTOP", "3.2"))
         self.yaw = math.radians(10)
+        self.cinema = any((lk or {}).get("cast3d") for lk in (story.get("cast") or {}).values())  # Munna & Mama: real shots
+        self._plans, self._last_bg_planned = {}, None
         self._smooth = None
         self.sets = Sets(int(story.get("seed", 7)))
         self.cards = PropCards(tmp)
@@ -957,7 +959,139 @@ class Stage3D:
                 best = (who, a)
         return best
 
+    # ------------------------------------------------------------------ the cinematographer (Munna & Mama stories)
+    SHOT_LENS = {"wide": 28.0, "two": 35.0, "single": 50.0, "angle": 45.0, "low": 24.0, "insert": 55.0}
+
+    def _cast_at(self, scn, t):
+        """Where every character of the scene stands at time t (world X, Y), from the story's keyframes."""
+        d = scn["duration"]
+        out = {}
+        for name, ch in (scn.get("characters") or {}).items():
+            if name not in self.actors:
+                continue
+            if ("enter" in ch and t < ch["enter"]) or ("exit" in ch and t > ch["exit"]):
+                continue
+            out[name] = (self.X(keyframes(ch.get("x", 0.5), t, d, 0.5)), -0.35 * ch.get("depth", 0))
+        return out
+
+    def shot_plan(self, scn):
+        """A list of shots (start time, kind, subject) for a scene, the way an animation director cuts it:
+        an establishing wide shot in a new place, singles on whoever speaks (alternating straight and angled),
+        a two-shot for the narrator and for reactions, a low hero angle for jumps and surprises, an insert on the
+        story's object. Cuts never come closer than 1.5 s apart."""
+        key = id(scn)
+        if key in self._plans:
+            return self._plans[key]
+        r = random.Random(int(scn.get("_t0", 0) * 1000) + len(scn.get("say", [])))
+        d = scn["duration"]
+        acts = {n: ch.get("actions") or [] for n, ch in (scn.get("characters") or {}).items()}
+        n_chars = len([n for n in acts if n in self.actors])
+        shots = []
+        sc_list = self.r2d.scenes  # decided from the story alone, so all 20 render machines cut the same way
+        idx = next((k for k, x in enumerate(sc_list) if x is scn), 0)
+        new_place = idx == 0 or sc_list[idx - 1].get("background") != scn.get("background")
+        if new_place:
+            shots.append((0.0, "wide", None))
+        last_speaker, flip = None, r.random() < 0.5
+        for e in sorted(scn.get("say", []), key=lambda e: e[0]):
+            t0, who = float(e[0]), e[1]
+            st = max(0.0, t0 - 0.15)
+            if shots and st - shots[-1][0] < 1.5:
+                continue
+            busy = [a[1] for a in acts.get(who, []) if abs(a[0] - t0) < 0.6]
+            if who in self.actors:
+                if any(a in ("jump", "surprised", "dance", "spin") for a in busy):
+                    kind = "low"
+                elif n_chars < 2:
+                    kind = "single" if (len(shots) % 2) else "angle"
+                elif who == last_speaker:
+                    kind = "two"
+                else:
+                    flip = not flip
+                    kind = "angle" if flip else "single"
+                shots.append((st, kind, who))
+                last_speaker = who
+            else:  # the narrator: show the situation
+                props = scn.get("props") or []
+                if props and r.random() < 0.45:
+                    shots.append((st, "insert", 0))
+                else:
+                    shots.append((st, "two" if n_chars > 1 else "single", None))
+        if not shots or shots[0][0] > 0.01:
+            shots.insert(0, (0.0, "two" if n_chars > 1 else "single", None))
+        # a reaction two-shot near the end of long scenes
+        if d - shots[-1][0] > 4.5:
+            shots.append((d - 2.2, "two", None))
+        self._plans[key] = shots
+        return shots
+
+    def cine_camera(self, scn, t):
+        if not getattr(self, "_lights_hidden", False):
+            self.hide_lights_from_lens(); self._lights_hidden = True
+        shots = self.shot_plan(scn)
+        i = max(k for k, sh in enumerate(shots) if sh[0] <= t + 1e-6)
+        s0, kind, subj = shots[i]
+        s1 = shots[i + 1][0] if i + 1 < len(shots) else scn["duration"]
+        u = min(1.0, max(0.0, (t - s0) / max(0.5, s1 - s0)))
+        u = u * u * (3 - 2 * u)  # eased move inside the shot (a slow dolly, never a jerk)
+        pos = self._cast_at(scn, t)
+        if not pos:
+            kind = "wide"
+        xs = [p[0] for p in pos.values()] or [0.0]
+        mid = (min(xs) + max(xs)) / 2
+        spread = max(xs) - min(xs)
+        V = self.vertical
+        side = 1 if (sum(map(ord, scn.get("background", "meadow"))) % 2) else -1  # one side of the line per place
+        head = 1.72
+        if kind == "insert":
+            pr = (scn.get("props") or [{}])[0]
+            d = scn["duration"]
+            px = self.X(keyframes(pr.get("x", 0.5), t, d, 0.5))
+            yv = pr.get("y")
+            pz = 0.25 if yv is None else (1 - keyframes(yv, t, d, 0.5)) * 5.4 - 0.7
+            target = (px, -0.9, max(0.25, pz))
+            width, yaw, cz = (1.6 if V else 2.2) * (1 - 0.1 * u), side * math.radians(12), 0.15
+        elif kind in ("single", "angle", "low") and subj in pos:
+            sx, sy = pos[subj]
+            others = [p[0] for n, p in pos.items() if n != subj]
+            toward = (1 if (others and others[0] > sx) else -1) if others else side
+            if kind == "angle" and others and abs(others[0] - sx) < 1.7:  # the friend stands too close: they would block the view
+                kind = "single"
+            near = others and abs(others[0] - sx) < 1.7
+            if kind == "single":
+                yaw_ = (-toward if near else side) * math.radians(14)  # a close friend must stay behind, not in front of the lens
+                target, width, yaw, cz = (sx, sy, 1.6), (1.8 if V else 2.9) * (1 - 0.08 * u), yaw_, 0.15
+            elif kind == "angle":  # from the listener's side: the speaker in a 3/4 view, the friend just out of frame
+                target, width, yaw, cz = (sx, sy, 1.6), (2.0 if V else 3.1) * (1 - 0.06 * u), toward * math.radians(30), 0.12
+            else:  # low hero angle: up at the child, sky behind
+                target, width, yaw, cz = (sx, sy, 1.4), (2.6 if V else 3.8), (-toward if near else side) * math.radians(18), -0.75
+            target = (target[0] + (0.25 * toward if not V else 0.0), target[1], target[2])  # look room on the side they face
+        elif kind == "two":
+            target, width, yaw, cz = (mid, -0.2, 1.3), max(2.6 if V else 4.2, spread + (1.6 if V else 2.6)) * (1 - 0.05 * u), side * math.radians(16), 0.2
+        else:  # wide establishing shot, slightly high, slow drift
+            target = (mid, 0.0, 1.2)
+            width, yaw, cz = max(4.2 if V else 8.5, spread + (2.4 if V else 5.0)) * (1 - 0.06 * u), side * math.radians(10 + 6 * u), 1.4
+        lens = self.SHOT_LENS[kind]
+        dist = width * lens / 36.0
+        tx, ty, tz = target
+        self.cam.location = (tx + dist * math.sin(yaw), ty - dist * math.cos(yaw), tz + cz + (0.04 * math.sin(t * 0.7)))
+        self._aim(self.cam, (tx, ty, tz))
+        self.cam.data.lens = lens
+        self.cam.data.dof.focus_distance = math.dist(self.cam.location, (tx, ty, tz))
+        self.cam.data.dof.aperture_fstop = 2.2 if kind in ("single", "angle", "insert") else 3.5
+
+    def hide_lights_from_lens(self):
+        """Area lights are big panels: from a low or angled camera their dark back side showed up in the sky."""
+        for o in bpy.data.objects:
+            if o.type == "LIGHT":
+                try:
+                    o.visible_camera = False
+                except AttributeError:
+                    pass
+
     def camera(self, scn, t):
+        if self.cinema:
+            return self.cine_camera(scn, t)
         """studio-v2 cinema camera: a little from the side (3/4 view, not flat from the front), at a child's eye level,
         a slow lean and push-in toward whoever is talking, and a shallow-focus lens."""
         cam = scn.get("camera", {})
@@ -1004,7 +1138,7 @@ class Stage3D:
         objs = self.sets.get(kind)
         set_hidden(objs, False)
         night = kind == "night"
-        self.bgnode.inputs[0].default_value = hexc("#22265E") if night else (hexc("#CFE8FF") if kind in OUTDOOR else hexc("#FFF4E0"))
+        self.bgnode.inputs[0].default_value = hexc("#22265E") if night else (hexc("#7FC4FF") if kind in OUTDOOR else hexc("#FFF4E0"))  # sky-blue above the sky panel (low camera angles)
         self.bgnode.inputs[1].default_value = 0.6 if night else 0.9
         self.sun.data.energy = 1.6 if night else (4.0 if kind in OUTDOOR else 3.0)
         self.sun.data.color = (0.7, 0.78, 1.0) if night else (1.0, 0.97, 0.9)
