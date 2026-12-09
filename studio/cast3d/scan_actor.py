@@ -149,6 +149,12 @@ class ScanActor:
     def _eyes(self, body, H):
         """Crisp glossy eyes on the scan's face (the scanned eyes are soft): they blink, and stay sharp in close-ups."""
         from . import build_cast as BC
+        for m_ in list(BC._M.values()):  # Blender is reset between videos: forget materials that are gone
+            try:
+                m_.name
+            except ReferenceError:
+                BC._M.clear()
+                break
         E = EYES[self.key]
         er = E["r"] * H
         white = BC.mat("scan_eye_white", "#FFFFFF", 0.35, coat=0.3, emit=0.35)
