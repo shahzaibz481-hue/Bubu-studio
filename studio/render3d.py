@@ -906,8 +906,12 @@ class Stage3D:
             if look is None:
                 continue
             if look.get("cast3d"):  # Munna & Mama: the permanent Bubu Toons characters (studio/cast3d)
-                from cast3d.actor import CastActor
-                self.actors[nm] = CastActor(look["cast3d"])
+                from cast3d import scan_actor
+                if scan_actor.available(look["cast3d"]) and os.environ.get("BUBU_SCAN", "1") != "0":
+                    self.actors[nm] = scan_actor.ScanActor(look["cast3d"])  # made from the owner's own pictures
+                else:
+                    from cast3d.actor import CastActor
+                    self.actors[nm] = CastActor(look["cast3d"])
             elif look.get("animal") and look["animal"] in ANIMAL_LOOK:
                 self.actors[nm] = Animal(nm, look["animal"], scale=float(look.get("scale", 0.62)) * 1.6)
             elif look.get("animal"):
