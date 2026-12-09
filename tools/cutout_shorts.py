@@ -49,6 +49,9 @@ STORIES = {
                  fx=["hearts", "sparkles"], sfx=[(0.2, "tada")],
                  lines=[("munna", "शुक्रिया मामा! तुम मेरे बेस्ट फ्रेंड हो!", "شکریہ ماما! تم میرے بیسٹ فرینڈ ہو!", "Shukriya Mama! Tum mere best friend ho!", "dance"),
                         ("N", "सच्चा दोस्त हर मुश्किल में साथ देता है!", "سچا دوست ہر مشکل میں ساتھ دیتا ہے!", "Sacha dost har mushkil mein saath deta hai!", None)]),
+            dict(pos={"munna": 0.33, "mama": 0.69}, props=[("balloon", "red", "munna_hand")], fx=["sparkles"], sfx=[(0.1, "twinkle")],
+                 lines=[("N", "आपका बेस्ट फ्रेंड कौन है? कमेंट में बताओ!", "آپ کا بیسٹ فرینڈ کون ہے؟ کمنٹ میں بتاؤ!", "Aap ka best friend kaun hai? Comment mein batao!", None),
+                        ("mama", "बाय बाय दोस्तो! कल फिर मिलेंगे!", "بائے بائے دوستو! کل پھر ملیں گے!", "Bye bye dosto! Kal phir milenge!", "dance")]),
         ]),
     "ice_cream": dict(
         title="Aadhi Aadhi Ice Cream", plate="cut_garden", music="happy",
@@ -63,7 +66,9 @@ STORIES = {
                  lines=[("munna", "सच्ची? शुक्रिया मामा!", "سچی؟ شکریہ ماما!", "Sachi? Shukriya Mama!", "jump"),
                         ("mama", "दोस्त के साथ खाने का मज़ा ही अलग है!", "دوست کے ساتھ کھانے کا مزہ ہی الگ ہے!", "Dost ke saath khane ka maza hi alag hai!", "dance")]),
             dict(pos={"munna": 0.33, "mama": 0.69}, fx=["sparkles"], sfx=[(0.1, "twinkle")],
-                 lines=[("N", "बाँट के खाने से ख़ुशी दुगनी हो जाती है!", "بانٹ کے کھانے سے خوشی دگنی ہو جاتی ہے!", "Baant ke khane se khushi dugni ho jaati hai!", None),
+                 lines=[("mama", "मुन्ना, कल मेरी बारी, तुम खिलाओगी!", "منا، کل میری باری، تم کھلاؤ گی!", "Munna, kal meri baari, tum khilaogi!", "happy"),
+                        ("munna", "पक्का! प्रॉमिस!", "پکا! پرامس!", "Pakka! Promise!", "jump"),
+                        ("N", "बाँट के खाने से ख़ुशी दुगनी हो जाती है!", "بانٹ کے کھانے سے خوشی دگنی ہو جاتی ہے!", "Baant ke khane se khushi dugni ho jaati hai!", None),
                         ("munna", "बाय बाय दोस्तो! लाइक और सब्सक्राइब करना!", "بائے بائے دوستو! لائک اور سبسکرائب کرنا!", "Bye bye dosto! Like aur subscribe karna!", "dance")]),
         ]),
 }
