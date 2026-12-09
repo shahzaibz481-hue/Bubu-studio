@@ -77,6 +77,17 @@ def main():
     if not os.environ.get("HF_TOKEN"):
         sys.exit("HF_TOKEN missing: the Indic Parler-TTS page is gated (free Hugging Face account + accept its terms + read token "
                  "saved as the GitHub secret HF_TOKEN).")
+    os.environ["HF_TOKEN"] = os.environ["HF_TOKEN"].strip()  # a space or new line pasted with the token breaks it
+    from huggingface_hub import HfApi
+    try:  # say plainly what is wrong (never prints the token)
+        me = HfApi().whoami()
+        print("Hugging Face login OK:", me.get("name"), "| token type:", (me.get("auth") or {}).get("accessToken", {}).get("role"), flush=True)
+    except Exception as e:
+        sys.exit(f"HF_TOKEN not accepted by Hugging Face (wrong or incomplete token?): {str(e)[:200]}")
+    try:
+        HfApi().hf_hub_download(MODEL, "config.json")
+    except Exception as e:
+        sys.exit(f"Logged in, but no access to {MODEL} yet (accept its terms on the model page / approval pending?): {str(e)[:300]}")
     model = ParlerTTSForConditionalGeneration.from_pretrained(MODEL).to("cpu")
     tok = AutoTokenizer.from_pretrained(MODEL)
     dtok = AutoTokenizer.from_pretrained(model.config.text_encoder._name_or_path)
