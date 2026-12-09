@@ -79,6 +79,51 @@ def rename(text):
     return text
 
 
+# ------------------------------------------------------------------ the narrator tells the whole story (owner, 9 Dec 2026)
+# "Narrator ki awaz hi rakho, main characters ko sirf acting karwao, narrator hi explain karta rahe": with
+# config.json "narrator_only" (default on) every line of the children is told by the narrator ("Churail boli, ...")
+# while the child acts it on screen (the camera goes to them, their action plays; their mouth stays still).
+SAID = {  # how the narrator introduces a line, by the action it is said with: (girl hi, boy hi, girl ur, boy ur)
+    "surprised": ("चौंक कर बोली", "चौंक कर बोला", "چونک کر بولی", "چونک کر بولا"),
+    "laugh": ("हँस कर बोली", "हँस कर बोला", "ہنس کر بولی", "ہنس کر بولا"),
+    "sad": ("उदास हो कर बोली", "उदास हो कर बोला", "اداس ہو کر بولی", "اداس ہو کر بولا"),
+    "jump": ("ख़ुशी से उछल कर बोली", "ख़ुशी से उछल कर बोला", "خوشی سے اچھل کر بولی", "خوشی سے اچھل کر بولا"),
+    "dance": ("नाचते हुए बोली", "नाचते हुए बोला", "ناچتے ہوئے بولی", "ناچتے ہوئے بولا"),
+    "clap": ("ताली बजा कर बोली", "ताली बजा कर बोला", "تالی بجا کر بولی", "تالی بجا کر بولا"),
+    None: ("बोली", "बोला", "بولی", "بولا"),
+}
+
+
+def narrator_only():
+    try:
+        return bool(json.load(open(os.path.join(ROOT, "config.json"))).get("narrator_only", True))
+    except Exception:
+        return True
+
+
+def _narrate(lines, last=None):
+    """Children's lines -> the narrator's, with "<name> boli," when the speaker changes. Returns (lines, last speaker)."""
+    out = []
+    for ln in lines:
+        w = ln[0]
+        if w not in KIDS or len(ln) < 3:
+            out.append(ln)
+            if w == "N":
+                last = None
+            continue
+        act = ln[3] if len(ln) > 3 else None
+        if w != last:
+            v = SAID.get(act) or SAID[None]
+            g = 0 if w == "munna" else 1
+            name_hi, name_ur = _DEFAULT_NAMES[w]["hi"], _DEFAULT_NAMES[w]["ur"]
+            hi, ur = f"{name_hi} {v[g]}, {ln[1]}", f"{name_ur} {v[2 + g]}، {ln[2]}"
+        else:
+            hi, ur = ln[1], ln[2]
+        out.append(("N", hi, ur, act, w))
+        last = w
+    return out, last
+
+
 def _rename_line(ln):
     if len(ln) >= 3 and isinstance(ln[1], str) and isinstance(ln[2], str):
         return (ln[0], rename(ln[1]), rename(ln[2])) + tuple(ln[3:])
@@ -146,6 +191,8 @@ class Story:
         self.category = ""
 
     def add(self, lines, trees=None, **k):
+        if narrator_only():
+            lines, self._last_said = _narrate(lines, getattr(self, "_last_said", None))
         lines = [_rename_line(ln) for ln in lines]
         for t in k.get("text") or []:
             t["value"] = rename(t.get("value"))
@@ -171,6 +218,8 @@ class Story:
         have = {e[1] for e in sc["sfx"]}
         says = sc.get("say", [])
         for i, (t, w, line) in enumerate(says):
+            if isinstance(line, dict) and line.get("actor"):
+                w = line["actor"]
             a = acts.get((w, round(t, 2)))
             dur = line.get("dur", 1.0) if isinstance(line, dict) else 1.0
             if a == "laugh" and "giggle" not in have:

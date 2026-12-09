@@ -218,7 +218,12 @@ class Stage:
             else:
                 line = L(self.s.fmt(ln[1], 0), self.s.fmt(ln[2], 1))
                 wav, d = self.v.make(line, VOICES.get("narrator" if w == "N" else w))
-                sc["say"].append([round(t, 2), "narrator" if w == "N" else w, dict(line, wav=wav, dur=round(d, 2))])
+                info = dict(line, wav=wav, dur=round(d, 2))
+                if w == "N" and len(ln) > 4 and ln[4]:  # 9 Dec 2026 (owner): the narrator tells it, this character acts it
+                    info["actor"] = ln[4]
+                sc["say"].append([round(t, 2), "narrator" if w == "N" else w, info])
+                if w == "N" and len(ln) > 4 and ln[4]:
+                    w = ln[4]
             if False:  # studio-v2: no random little walks while talking (owner: they keep moving back and forth)
                 cur = kf[w][-1][1]
                 if t > kf[w][-1][0] + 0.2:

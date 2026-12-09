@@ -1153,6 +1153,8 @@ class Stage3D:
         """studio-v2: who is talking at time t of the scene (None between lines)."""
         for e in scn.get("say", []):
             t0, who, x = e[0], e[1], e[2]
+            if isinstance(x, dict) and x.get("actor"):  # the narrator tells it, this character acts it
+                who = x["actor"]
             dur = x.get("dur", 1.5) if isinstance(x, dict) else 0.35 + 0.28 * len(str(x).split())
             if t0 - 0.1 <= t <= t0 + dur + 0.1:
                 return who
@@ -1163,6 +1165,8 @@ class Stage3D:
         best = (None, 0.0)
         for e in scn.get("say", []):
             t0, who, x = e[0], e[1], e[2]
+            if isinstance(x, dict) and x.get("actor"):
+                who = x["actor"]
             if who not in self.actors or who in ("narrator", "N"):
                 continue
             dur = x.get("dur", 1.5) if isinstance(x, dict) else 0.35 + 0.28 * len(str(x).split())
@@ -1208,6 +1212,8 @@ class Stage3D:
         last_speaker, flip = None, r.random() < 0.5
         for e in sorted(scn.get("say", []), key=lambda e: e[0]):
             t0, who = float(e[0]), e[1]
+            if isinstance(e[2], dict) and e[2].get("actor"):  # narrated line: the camera goes to who acts it
+                who = e[2]["actor"]
             st = max(0.0, t0 - 0.15)
             if shots and st - shots[-1][0] < 1.5:
                 continue
