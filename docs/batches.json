@@ -7,6 +7,60 @@
  },
  "batches": [
   {
+   "id": "20261209",
+   "date": "2026-12-09",
+   "topic_keys": {
+    "main": "munna-race-kite-590",
+    "short1": "munna-magic-balloon-603",
+    "short2": "munna-gift-carrot-616"
+   },
+   "status": "waiting",
+   "thumb": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261209/thumb.jpg",
+   "sheet": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261209/review.png",
+   "topics": {
+    "main": "Race Kite",
+    "short1": "Magic Balloon",
+    "short2": "Gift Carrot"
+   },
+   "items": [
+    {
+     "key": "main",
+     "title": "Bari Daud: Patang Tak | Munna Aur Mama | بڑی دوڑ: پتنگ تک | बड़ी दौड़: पतंग तक | Bubu Toons",
+     "url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261209/main.mp4",
+     "time": "19:00",
+     "kind": "main",
+     "description": "💖 बड़ी दौड़: पतंग तक | بڑی دوڑ: پتنگ تک\nमुन्ना और उसका बेस्ट फ्रेंड मामा: हर दिन एक नई कहानी, आसान हिंदी में।\nمنا اور اس کا بیسٹ فرینڈ ماما: ہر دن ایک نئی کہانی، آسان اردو میں۔\n\n✨ सीख: जीत से ज़्यादा ज़रूरी है दोस्त का साथ!\n✨ سبق: جیت سے زیادہ ضروری ہے دوست کا ساتھ!\n\nBari Daud: Patang Tak: a 3D cartoon story for kids with Munna and her best friend Mama, in Hindi and Urdu.\n\n💬 कहानी कैसी लगी? कमेंट में बताओ! | کہانی کیسی لگی؟ کمنٹ میں بتاؤ!\n🔔 Bubu Toons को सब्सक्राइब करें | سبسکرائب کریں!\n\n#munnaaurmama #hindicartoon #urducartoon #kidscartoon #3dcartoon #moralstories #bubutoons",
+     "tags": "munna aur mama, munna mama cartoon, 3d cartoon for kids, hindi cartoon, urdu cartoon, kids stories, moral stories for kids, bachon ki kahani, cartoon kahani, bari daud: patang tak, friendship race, Bubu Toons"
+    },
+    {
+     "key": "short1",
+     "title": "Jadui Gubbara | Munna Aur Mama | جادوئی غبارہ #shorts #cartoon",
+     "url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261209/short1.mp4",
+     "time": "16:00",
+     "kind": "short",
+     "description": "💖 जादुई गुब्बारा | جادوئی غبارہ\nमुन्ना और उसका बेस्ट फ्रेंड मामा: हर दिन एक नई कहानी, आसान हिंदी में।\nمنا اور اس کا بیسٹ فرینڈ ماما: ہر دن ایک نئی کہانی، آسان اردو میں۔\n\n✨ सीख: मेरी विश: हम हमेशा दोस्त रहें!\n✨ سبق: میری خواہش: ہم ہمیشہ دوست رہیں!\n\n#shorts #munnaaurmama #hindicartoon #urducartoon #kidscartoon #3dcartoon #moralstories #bubutoons",
+     "tags": "munna aur mama, munna mama cartoon, 3d cartoon for kids, hindi cartoon, urdu cartoon, kids stories, moral stories for kids, bachon ki kahani, cartoon kahani, jadui gubbara, magic, Bubu Toons, shorts, cartoon shorts"
+    },
+    {
+     "key": "short2",
+     "title": "Mama Ke Liye Surprise | Munna Aur Mama | ماما کے لیے سرپرائز #shorts #cartoon",
+     "url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261209/short2.mp4",
+     "time": "21:00",
+     "kind": "short",
+     "description": "💖 मामा के लिए सरप्राइज़ | ماما کے لیے سرپرائز\nमुन्ना और उसका बेस्ट फ्रेंड मामा: हर दिन एक नई कहानी, आसान हिंदी में।\nمنا اور اس کا بیسٹ فرینڈ ماما: ہر دن ایک نئی کہانی، آسان اردو میں۔\n\n✨ सीख: छोटा सा तोहफ़ा भी बड़ी ख़ुशी देता है!\n✨ سبق: چھوٹا سا تحفہ بھی بڑی خوشی دیتا ہے!\n\n#shorts #munnaaurmama #hindicartoon #urducartoon #kidscartoon #3dcartoon #moralstories #bubutoons",
+     "tags": "munna aur mama, munna mama cartoon, 3d cartoon for kids, hindi cartoon, urdu cartoon, kids stories, moral stories for kids, bachon ki kahani, cartoon kahani, mama ke liye surprise, friendship, Bubu Toons, shorts, cartoon shorts"
+    }
+   ],
+   "formats": {
+    "main": "story",
+    "short1": "story",
+    "short2": "story"
+   },
+   "why": {
+    "main": "Munna & Mama: friendship-race"
+   }
+  },
+  {
    "id": "20261208",
    "date": "2026-12-08",
    "topic_keys": {
@@ -588,6 +642,6 @@
   },
   "next_topic": "",
   "fixed_cast": [],
-  "story_engine": "saga"
+  "story_engine": "munna"
  }
 }

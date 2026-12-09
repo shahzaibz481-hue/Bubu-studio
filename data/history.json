@@ -162,5 +162,31 @@
     "zamana"
    ]
   }
+ },
+ {
+  "date": "2026-12-09",
+  "batch": "20261209",
+  "main": "munna-race-kite-590",
+  "shorts": [
+   "munna-magic-balloon-603",
+   "munna-gift-carrot-616"
+  ],
+  "formats": {
+   "main": "story",
+   "short1": "story",
+   "short2": "story"
+  },
+  "viral": {
+   "main": "Munna & Mama: friendship-race"
+  },
+  "status": "waiting",
+  "munna": {
+   "main": "gen:race:kite",
+   "shorts": [
+    "gen:magic:balloon",
+    "gen:gift:carrot"
+   ],
+   "from": "calendar"
+  }
  }
 ]

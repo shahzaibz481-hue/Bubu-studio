@@ -35,7 +35,12 @@ def save(path, obj):
 
 def topic_name(t):
     """English name of a topic key (our special songs like "bus" are not in the writer's tables)."""
-    return song.names(t)[2] if t in songs.SPECIAL_SONGS else writer.info(t)["en"]
+    if t in songs.SPECIAL_SONGS:
+        return song.names(t)[2]
+    try:
+        return writer.info(t)["en"]
+    except KeyError:  # Munna & Mama story keys ("munna-race-kite-590") are not in the old writer's tables
+        return t.replace("munna-", "").rsplit("-", 1)[0].replace("-", " ").title()
 
 
 def write_checked(make, kind, seed, tries=4):
