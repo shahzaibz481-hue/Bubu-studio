@@ -51,8 +51,10 @@ def K(hi, ur, act=None):
     return ("mama", hi, ur, act) if act else ("mama", hi, ur)
 
 
-def N(hi, ur):
-    return ("N", hi, ur)
+def N(hi, ur, who=None, act=None):
+    """A narrator line. who/act: the child who acts it out on screen while the narrator tells it (the camera goes to
+    them and they play the action), e.g. N("चुड़ैल ख़ुशी से उछल पड़ी!", "...", who="munna", act="jump")."""
+    return ("N", hi, ur, act, who) if who else ("N", hi, ur)
 
 
 def tp(s, x, y=None, size=0.11, **k):
