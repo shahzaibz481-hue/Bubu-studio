@@ -41,33 +41,33 @@ def school_1(s):
 
 def school_2(s):
     s.add([N("दोनों स्कूल के अंदर गए। तभी, एक सफ़ेद साया नज़र आया!", "دونوں اسکول کے اندر گئے۔ تبھی، ایک سفید سایہ نظر آیا!", who="munna", act="surprised"),
-           M("अम्मी! ये क्या है?", "امی! یہ کیا ہے؟", "surprised")], bg="school", trans="none", props=[ghost(s, 0.85)])
+           M("अम्मी! ये क्या है?", "امی! یہ کیا ہے؟", "surprised")], bg="school", trans="none", props=[ghost(s, 0.74)])
     s.add([K("तुम रुको, मैं चेक करता हूँ!", "تم رکو، میں چیک کرتا ہوں!", "nod"),
            N("मामा आगे बढ़ा... और ख़ुद मुन्ना के पीछे छुप गया!", "ماما آگے بڑھا... اور خود منا کے پیچھے چھپ گیا!", who="mama", act="laugh")],
-          bg="school", props=[ghost(s, 0.85)], pos=[[[0, 0.45]], [[0, 0.6], [2.2, 0.62], [3.4, 0.3]]],
+          bg="school", props=[ghost(s, 0.74)], pos=[[[0, 0.45]], [[0, 0.6], [2.2, 0.62], [3.4, 0.3]]],
           acts={"mama": [[2.2, "walk"], [3.4, "shiver"]]}, sfx=[[3.4, "boing"]])
     s.add([N("और साया धीरे धीरे पास आ रहा था!", "اور سایہ دھیرے دھیرے پاس آ رہا تھا!", who="munna", act="shiver"), cliff(2)],
-          bg="school", props=[ghost(s, [[0, 0.9], [3, 0.72]])])
+          bg="school", props=[ghost(s, [[0, 0.78], [3, 0.62]])])
 
 
 def school_3(s):
     s.add([N("अचानक भूत बिल्कुल सामने आ गया!", "اچانک بھوت بالکل سامنے آ گیا!"),
            N("दोनों ज़ोर से चीख़े! आआआ!", "دونوں زور سے چیخے! آآآ!", who="mama", act="jump")],
-          bg="school", trans="none", props=[ghost(s, 0.68, size=0.15)], sfx=[[0.1, "shock", 0.8]],
+          bg="school", trans="none", props=[ghost(s, 0.5, size=0.15)], sfx=[[0.1, "shock", 0.8]],
           acts={"munna": [[1.5, "jump"]]})
     s.add([N("पर रुको! भूत के नीचे से ख़र्राटे आ रहे थे... ख़र्र... ख़र्र...", "پر رکو! بھوت کے نیچے سے خراٹے آ رہے تھے... خرر... خرر...", who="munna", act="surprised")],
-          bg="school", props=[ghost(s, 0.68, size=0.15)])
+          bg="school", props=[ghost(s, 0.5, size=0.15)])
     s.add([N("वो भूत नहीं, स्कूल का चौकीदार था! सफ़ेद चादर ओढ़ कर सो रहा था!", "وہ بھوت نہیں، اسکول کا چوکیدار تھا! سفید چادر اوڑھ کر سو رہا تھا!", who="munna", act="laugh"),
-           cliff(3)], bg="school", props=[ghost(s, 0.68, size=0.15, uncle=True, motion=None)], sfx=[[0.4, "tada"]], fx=[[0.4, "stars", 0.68, 0.45]])
+           cliff(3)], bg="school", props=[ghost(s, 0.5, size=0.15, uncle=True, motion=None)], sfx=[[0.4, "tada"]], fx=[[0.4, "stars", 0.5, 0.45]])
 
 
 def school_4(s):
     s.add([N("चौकीदार जागा और बोला, तुम दोनों यहाँ क्या कर रहे हो?", "چوکیدار جاگا اور بولا، تم دونوں یہاں کیا کر رہے ہو؟"),
            K("अंकल, हम भूत पकड़ने आए थे!", "انکل، ہم بھوت پکڑنے آئے تھے!", "nod"),
            M("और अब हम भागने आए हैं!", "اور اب ہم بھاگنے آئے ہیں!", "laugh")],
-          bg="school", trans="none", props=[ghost(s, 0.75, size=0.15, uncle=True, motion=None)])
+          bg="school", trans="none", props=[ghost(s, 0.6, size=0.15, uncle=True, motion=None)])
     s.add([N("दोनों भाग गए, और चौकीदार हँसने लगा!", "دونوں بھاگ گئے، اور چوکیدار ہنسنے لگا!")],
-          bg="school", props=[ghost(s, 0.75, size=0.15, uncle=True, motion="bounce")], pos=[[[0, 0.4], [2.2, -0.2]], [[0, 0.3], [2.0, -0.3]]],
+          bg="school", props=[ghost(s, 0.6, size=0.15, uncle=True, motion="bounce")], pos=[[[0, 0.4], [2.2, -0.2]], [[0, 0.3], [2.0, -0.3]]],
           acts={"munna": [[0, "walk"]], "mama": [[0, "walk"]]}, sfx=[[0.2, "whoosh"]])
     s.add([N(*s.moral, who="munna", act="nod")], bg="night", fx=[[0.3, "hearts", 0.5, 0.4]])
 
@@ -110,35 +110,35 @@ def cake_4(s):
 def park_1(s):
     s.add([N("मुन्ना और मामा पार्क में पिकनिक कर रहे थे।", "منا اور ماما پارک میں پکنک کر رہے تھے۔", who="munna", act="laugh"),
            K("मैं जंगल का राजा हूँ! मुझसे सब डरते हैं!", "میں جنگل کا راجا ہوں! مجھ سے سب ڈرتے ہیں!", "jump")],
-          bg="park", trans="none", props=[s.P("banana", 0.5, size=0.07)], trees=[0.85])
+          bg="park", trans="none", props=[s.P("banana", 0.5, size=0.07)], trees=[0.74])
     s.add([N("तभी झाड़ी हिली... सर्र सर्र!", "تبھی جھاڑی ہلی... سرر سرر!", who="mama", act="surprised"), cliff(1)],
-          bg="park", props=[s.P("banana", 0.5, size=0.07)], trees=[0.85], sfx=[[0.4, "whoosh"], [1.2, "shock", 0.6]])
+          bg="park", props=[s.P("banana", 0.5, size=0.07)], trees=[0.74], sfx=[[0.4, "whoosh"], [1.2, "shock", 0.6]])
 
 
 def park_2(s):
     s.add([N("झाड़ी के पीछे से एक काला सा साया हिला!", "جھاڑی کے پیچھے سے ایک کالا سا سایہ ہلا!", who="munna", act="surprised")],
-          bg="park", trans="none", trees=[0.85], sfx=[[0.5, "shock", 0.6]])
+          bg="park", trans="none", trees=[0.74], sfx=[[0.5, "shock", 0.6]])
     s.add([N("और जंगल का राजा... उछल के मुन्ना के पीछे छुप गया!", "اور جنگل کا راجا... اچھل کے منا کے پیچھے چھپ گیا!", who="mama", act="jump"),
            M("राजा जी! कहाँ गए?", "راجا جی! کہاں گئے؟", "laugh"), cliff(2)],
-          bg="park", trees=[0.85], pos=[[[0, 0.45]], [[0, 0.6], [1.0, 0.3]]], acts={"mama": [[0, "jump"], [1.2, "shiver"]]}, sfx=[[0.6, "boing"]])
+          bg="park", trees=[0.74], pos=[[[0, 0.45]], [[0, 0.6], [1.0, 0.3]]], acts={"mama": [[0, "jump"], [1.2, "shiver"]]}, sfx=[[0.6, "boing"]])
 
 
 def park_3(s):
-    pet = lambda **k: s.P("panda", 0.78, size=0.09, baby=True, **k)
+    pet = lambda **k: s.P("panda", 0.68, size=0.09, baby=True, **k)
     s.add([N("और झाड़ी से निकला... एक नन्हा सा पांडा!", "اور جھاڑی سے نکلا... ایک ننھا سا پانڈا!", who="munna", act="surprised"), ("panda", "hum hum!")],
-          bg="park", trans="none", trees=[0.85], props=[pet()], sfx=[[0.3, "tada"]], fx=[[0.4, "stars", 0.78, 0.6]])
+          bg="park", trans="none", trees=[0.74], props=[pet()], sfx=[[0.3, "tada"]], fx=[[0.4, "stars", 0.68, 0.6]])
     s.add([N("वो भूखा था, और उसकी नज़र केले पे थी!", "وہ بھوکا تھا، اور اس کی نظر کیلے پہ تھی!", who="munna", act="laugh"), cliff(3)],
-          bg="park", trees=[0.85], props=[pet(), s.P("banana", 0.55, size=0.07)])
+          bg="park", trees=[0.74], props=[pet(), s.P("banana", 0.55, size=0.07)])
 
 
 def park_4(s):
-    pet = lambda **k: s.P("panda", 0.75, size=0.09, baby=True, **k)
+    pet = lambda **k: s.P("panda", 0.66, size=0.09, baby=True, **k)
     s.add([K("म... मैं तो बस इसका टेस्ट ले रहा था!", "م... میں تو بس اس کا ٹیسٹ لے رہا تھا!", "shiver"),
-           M("हाँ हाँ, राजा जी!", "ہاں ہاں، راجا جی!", "laugh")], bg="park", trans="none", trees=[0.85], props=[pet()])
+           M("हाँ हाँ, राजा जी!", "ہاں ہاں، راجا جی!", "laugh")], bg="park", trans="none", trees=[0.74], props=[pet()])
     s.add([N("मुन्ना ने पांडा को केला दिया। पांडा ने मज़े से खाया!", "منا نے پانڈا کو کیلا دیا۔ پانڈا نے مزے سے کھایا!", who="munna", act="nod"),
            N("फिर सबने मिल के पिकनिक की!", "پھر سب نے مل کے پکنک کی!", who="mama", act="dance")],
-          bg="park", trees=[0.85], props=[pet(), s.P("banana", 0.65, size=0.06, end=2.5)], fx=[[0.8, "hearts", 0.7, 0.5]], boost=True)
-    s.add([N(*s.moral, who="munna", act="nod")], bg="park", trees=[0.85], props=[pet()], fx=[[0.3, "hearts", 0.5, 0.4]])
+          bg="park", trees=[0.74], props=[pet(), s.P("banana", 0.65, size=0.06, end=2.5)], fx=[[0.8, "hearts", 0.7, 0.5]], boost=True)
+    s.add([N(*s.moral, who="munna", act="nod")], bg="park", trees=[0.74], props=[pet()], fx=[[0.3, "hearts", 0.5, 0.4]])
 
 
 # ============================================================ 4. Jadui Pencil (trend: magic-drawing Shorts)
@@ -188,23 +188,23 @@ def hide_1(s):
 def hide_2(s):
     s.add([M("आठ, नौ, दस! आ रही हूँ!", "آٹھ، نو، دس! آ رہی ہوں!", "jump"),
            N("पर्दे के पीछे? नहीं! बिस्तर के नीचे? नहीं!", "پردے کے پیچھے؟ نہیں! بستر کے نیچے؟ نہیں!", who="munna", act="shake")],
-          who=["munna"], bg="bedroom", trans="none", props=[s.P("toybox", 0.75, size=0.13, color="orange")])
+          who=["munna"], bg="bedroom", trans="none", props=[s.P("toybox", 0.66, size=0.13, color="orange")])
     s.add([M("मामा कहाँ गया? मामा!", "ماما کہاں گیا؟ ماما!", "sad"), cliff(2)], who=["munna"], bg="bedroom",
-          props=[s.P("toybox", 0.75, size=0.13, color="orange")])
+          props=[s.P("toybox", 0.66, size=0.13, color="orange")])
 
 
 def hide_3(s):
     s.add([N("अब अम्मी और अब्बू भी ढूँढने लगे! पूरा घर छान मारा!", "اب امی اور ابو بھی ڈھونڈنے لگے! پورا گھر چھان مارا!", who="munna", act="surprised")],
           who=["munna"], bg="living", trans="none", sfx=[[0.6, "whoosh"]])
     s.add([N("तभी खिलौनों के डिब्बे से आवाज़ आई... ख़र्र... ख़र्र...", "تبھی کھلونوں کے ڈبے سے آواز آئی... خرر... خرر...", who="munna", act="surprised"), cliff(3)],
-          who=["munna"], bg="bedroom", props=[s.P("toybox", 0.7, size=0.13, color="orange", motion="bounce")], sfx=[[0.4, "shock", 0.7]])
+          who=["munna"], bg="bedroom", props=[s.P("toybox", 0.62, size=0.13, color="orange", motion="bounce")], sfx=[[0.4, "shock", 0.7]])
 
 
 def hide_4(s):
     s.add([N("डिब्बा खुला, और अंदर मामा मज़े से सो रहा था!", "ڈبہ کھلا، اور اندر ماما مزے سے سو رہا تھا!", who="mama", act="sleep"),
            K("क्या... मैं जीत गया?", "کیا... میں جیت گیا؟", "surprised"),
            M("हाँ, सोने के चैंपियन!", "ہاں، سونے کے چیمپئن!", "laugh")],
-          bg="bedroom", trans="none", props=[s.P("toybox", 0.78, size=0.13, color="orange")], fx=[[0.5, "stars", 0.5, 0.4]])
+          bg="bedroom", trans="none", props=[s.P("toybox", 0.66, size=0.13, color="orange")], fx=[[0.5, "stars", 0.5, 0.4]])
     s.add([N("सब हँस पड़े!", "سب ہنس پڑے!", who="mama", act="laugh"), N(*s.moral, who="munna", act="nod")], bg="bedroom",
           fx=[[0.3, "hearts", 0.5, 0.4]])
 
