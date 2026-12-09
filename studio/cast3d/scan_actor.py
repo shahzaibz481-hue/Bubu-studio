@@ -221,20 +221,20 @@ class ScanActor:
         for s_ in (-1, 1):
             at, n = BC._surface(body, s_ * E["x"] * H, E["z"] * H, -0.2 * H)
             rot = n.to_track_quat("-Y", "Z")
-            n = (n + Vector((0, -1, 0))).normalized()  # face the front: the scan surface can tilt
+            n = (n * 2.0 + Vector((0, -1, 0))).normalized()  # follow the face's curve (owner, Dec 9: eyes stood out from the side)
             rot = n.to_track_quat("-Y", "Z")
-            C = at + n * (er * 0.08)  # Dec 9: set into the face (they stood out like stuck-on buttons)
+            C = at - n * (er * 0.42)  # Dec 9: set into the face (they stood out like stuck-on buttons)
             # big dark-brown iris that fills the eye like the official picture (only a little white shows), two shines,
             # a thick dark lash line along the top
-            parts += [BC._place(f"{self.key}_seW{s_}", C, rot, (0, 0, 0), (er, er * 0.42, er * 1.1), white, 32),
-                      BC._place(f"{self.key}_seI{s_}", C, rot, (0, -er * 0.36, -er * 0.06), (er * 0.9, er * 0.1, er * 0.97), iris, 32),
-                      BC._place(f"{self.key}_seP{s_}", C, rot, (0, -er * 0.44, -er * 0.06), (er * 0.46, er * 0.05, er * 0.52), dark, 24),
-                      BC._place(f"{self.key}_seS{s_}", C, rot, (-er * 0.28, -er * 0.5, er * 0.32), (er * 0.22, er * 0.04, er * 0.22), shine, 16),
-                      BC._place(f"{self.key}_seT{s_}", C, rot, (er * 0.3, -er * 0.5, -er * 0.34), (er * 0.1, er * 0.03, er * 0.1), shine, 12),
-                      BC._arc(f"{self.key}_seL{s_}", C + rot @ Vector((0, -er * 0.22, -er * 0.02)), rot, er * 1.02, er * 0.11, er * 0.3, liner)]
+            parts += [BC._place(f"{self.key}_seW{s_}", C, rot, (0, 0, 0), (er, er * 0.5, er * 1.1), white, 32),
+                      BC._place(f"{self.key}_seI{s_}", C, rot, (0, -er * 0.45, -er * 0.06), (er * 0.9, er * 0.08, er * 0.97), iris, 32),
+                      BC._place(f"{self.key}_seP{s_}", C, rot, (0, -er * 0.51, -er * 0.06), (er * 0.46, er * 0.04, er * 0.52), dark, 24),
+                      BC._place(f"{self.key}_seS{s_}", C, rot, (-er * 0.28, -er * 0.55, er * 0.32), (er * 0.22, er * 0.04, er * 0.22), shine, 16),
+                      BC._place(f"{self.key}_seT{s_}", C, rot, (er * 0.3, -er * 0.55, -er * 0.34), (er * 0.1, er * 0.03, er * 0.1), shine, 12),
+                      BC._arc(f"{self.key}_seL{s_}", C + rot @ Vector((0, -er * 0.34, -er * 0.02)), rot, er * 1.02, er * 0.11, er * 0.3, liner)]
             if self.key == "munna":  # two little lashes at the outer corner
                 for j, (dz, ang) in enumerate(((0.62, 0.55), (0.35, 0.95))):
-                    o = BC._place(f"{self.key}_seLash{s_}{j}", C, rot, (s_ * er * 0.98, -er * 0.2, er * dz), (er * 0.26, er * 0.05, er * 0.07), liner, 12)
+                    o = BC._place(f"{self.key}_seLash{s_}{j}", C, rot, (s_ * er * 0.98, -er * 0.32, er * dz), (er * 0.26, er * 0.05, er * 0.07), liner, 12)
                     from mathutils import Quaternion
                     o.rotation_quaternion = rot @ Quaternion((0, 1, 0), s_ * ang)
                     parts.append(o)
