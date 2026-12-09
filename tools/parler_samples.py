@@ -83,6 +83,8 @@ def main():
         me = HfApi().whoami()
         print("Hugging Face login OK:", me.get("name"), "| token type:", (me.get("auth") or {}).get("accessToken", {}).get("role"), flush=True)
     except Exception as e:
+        t_ = os.environ["HF_TOKEN"]  # shape only, never the token itself
+        print(f"token shape: length {len(t_)}, starts with hf_: {t_.startswith('hf_')}, only letters/digits/_: {t_.replace('_', '').isalnum()}", flush=True)
         sys.exit(f"HF_TOKEN not accepted by Hugging Face (wrong or incomplete token?): {str(e)[:200]}")
     try:
         HfApi().hf_hub_download(MODEL, "config.json")
