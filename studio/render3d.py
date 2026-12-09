@@ -86,11 +86,12 @@ def tex_mat(c1, c2, scale=6.0, rough=0.9, detail=3.0, emit=0.0, kind="noise"):
     ramp = nt.nodes.new("ShaderNodeValToRGB")
     ramp.color_ramp.elements[0].color = hexc(c1)
     ramp.color_ramp.elements[1].color = hexc(c2)
-    if kind == "gradient":  # along the object's local Y (a sky plane stood up: bottom -> top)
+    if kind == "gradient":  # by world height (a sky panel: horizon -> high sky)
         sep = nt.nodes.new("ShaderNodeSeparateXYZ")
         mr = nt.nodes.new("ShaderNodeMapRange")
-        mr.inputs["From Min"].default_value, mr.inputs["From Max"].default_value = -0.065, 0.03  # horizon .. high sky as the camera sees it
-        nt.links.new(tc.outputs["Object"], sep.inputs["Vector"])
+        mr.inputs["From Min"].default_value, mr.inputs["From Max"].default_value = -1.0, 14.0
+        geo = nt.nodes.new("ShaderNodeNewGeometry")
+        nt.links.new(geo.outputs["Position"], sep.inputs["Vector"])
         nt.links.new(sep.outputs["Y"], mr.inputs["Value"])
         nt.links.new(mr.outputs["Result"], ramp.inputs["Fac"])
     else:
@@ -584,6 +585,7 @@ class Sets:
     def __init__(self, seed):
         self.rng = random.Random(seed)
         self.made = {}
+        self.sky_top = {"night": "#1B1F5E"}  # each place's sky colour (also what the lens sees past the sky panel)
 
     def get(self, kind):
         if kind not in self.made:
@@ -618,10 +620,11 @@ class Sets:
         _new(bpy.context.object, n, None, tex_mat(color, color2, 0.35, 0.9) if color2 else mat(color, 0.9))
 
     def sky(self, n, top="#45AEFF", sun=True, clouds=True, low=None):
-        bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 40, 10), rotation=(math.pi / 2, 0, 0))
-        m_ = tex_mat(low, top, rough=1.0, emit=1.0, kind="gradient") if low else mat(top, 1.0, emit=1.0)  # Dec 9: deep blue above, light at the horizon
+        bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 40, 120), rotation=(math.pi / 2, 0, 0))
+        m_ = tex_mat(low, top, rough=1.0, emit=1.0, kind="gradient") if low else mat(top, 1.0, emit=1.0)
+        self.sky_top[n] = top  # Dec 9: deep blue above, light at the horizon
         o = _new(bpy.context.object, n + "_sky", None, m_)
-        o.scale = (240, 160, 1)  # tall enough that low camera angles never see past its top edge
+        o.scale = (240, 400, 1)  # tall enough that low camera angles never see past its top edge
         if sun:
             ball(n + "_sun", 2.2, (16, 38, 17), (1, 1, 1), None, mat("#FFE066", 0.5, emit=6.0))
         if clouds:
@@ -754,7 +757,7 @@ class Sets:
 
     def room(self, n, wall, floor, window=True, sky="#8FD3FF"):
         self.ground(n + "_floor", floor, 40, color2=FLOOR2.get(floor))  # Dec 9: wood-grain variation
-        WALLS = {"#F3E2C7": ("#FFD8A8", "#FFCB8E", "#E8875A"), "#FFF3DC": ("#CDEFD9", "#BDE8CD", "#4FA67A"),  # living, kitchen
+        WALLS = {"#F3E2C7": ("#FFD8A8", "#FFCB8E", "#E8875A"), "#FFF3DC": ("#B5EFCB", "#9FE6BA", "#3FA06E"),  # living, kitchen
                  "#FFD6E8": ("#FFC0DA", "#FFA9CB", "#E0569A"), "#DCEBFF": ("#C9E2FF", "#B5D6FF", "#5C8FD6")}  # party, bedroom (Dec 9: more colour)
         base, stripe, dado = WALLS.get(wall, (wall, wall, "#C98B52"))
         bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 3.2, 4), rotation=(math.pi / 2, 0, 0))
@@ -834,14 +837,20 @@ class Sets:
         box(n + "_path", (2.6, 30, 0.01), (0, 10, 0.005), None, mat("#B5946A", 0.9), bevel=0)
 
     def _street(self, n):
-        self.ground(n + "_road", "#8E8A84"); self.sky(n)
-        box(n + "_footpath", (40, 2.0, 0.15), (0, 3.2, 0.075), None, mat("#B9B4AA", 0.9), bevel=0.02)
-        cols = ("#F2D7A6", "#E7B7A0", "#CFE3C1", "#F5E6C8", "#D9C3E8", "#F3C98B")
+        # Dec 9: a sunny, colourful lane (was grey): warm road, brick-red footpath, bright houses with roofs and flower pots
+        self.ground(n + "_road", "#B9A58C", color2="#C8B59A"); self.sky(n, self.SKY_TOP, low=self.SKY_LOW)
+        box(n + "_footpath", (40, 2.0, 0.15), (0, 3.2, 0.075), None, tex_mat("#D98B6A", "#E8A07E", 2.0, 0.9), bevel=0.02)
+        cols = ("#FFD27A", "#FF9E80", "#9EE29A", "#FFE9A8", "#C9A8F5", "#7FCBFF")
         x = -20.0
         i = 0
         while x < 20:
             w, h = self.rng.uniform(3.0, 4.2), self.rng.uniform(3.8, 5.5)
             box(f"{n}_house{i}", (w, 3.0, h), (x + w / 2, 5.8, h / 2), None, mat(cols[i % len(cols)], 0.9), bevel=0.05)
+            box(f"{n}_roof{i}", (w + 0.3, 3.3, 0.25), (x + w / 2, 5.8, h + 0.12), None, mat(("#D9653B", "#C94F4F", "#3E7CC9")[i % 3], 0.7), bevel=0.04)
+            cyl(f"{n}_pot{i}", 0.22, 0.35, (x + w * 0.85, 4.0, 0.32), None, mat("#C0643A", 0.7), r2=0.16)
+            for j in range(4):
+                inst(f"{n}_pf{i}_{j}", self.flower_mesh(self.FLOWER_COLS[(i + j) % len(self.FLOWER_COLS)]),
+                     (x + w * 0.85 + (j - 1.5) * 0.1, 3.95, 0.72 + (j % 2) * 0.06), 0.0, 1.3, rx=1.0)
             if i % 2 == 0:
                 box(f"{n}_shop{i}", (w * 0.8, 0.1, h * 0.4), (x + w / 2, 4.28, h * 0.2), None, mat("#5A3E2B", 0.8), bevel=0)
                 box(f"{n}_awn{i}", (w * 0.9, 1.0, 0.1), (x + w / 2, 3.9, h * 0.45), None, mat("#E4572E", 0.6), rot=(0.35, 0, 0))
@@ -852,7 +861,7 @@ class Sets:
                 box(f"{n}_win{i}", (w * 0.3, 0.1, h * 0.25), (x + w * 0.7, 4.28, h * 0.6), None, mat("#8FC6E8", 0.2, emit=0.4))
             x += w + 0.05
             i += 1
-        cyl(n + "_pole", 0.08, 7, (4.5, 3.6, 3.5), None, mat("#555555", 0.5, metal=0.5))
+        cyl(n + "_pole", 0.08, 7, (4.5, 3.6, 3.5), None, mat("#3E6FB0", 0.5, metal=0.3))
         for j in range(8):
             box(f"{n}_dash{j}", (1.2, 0.15, 0.01), (-14 + j * 4, -0.5, 0.005), None, mat("#F2F2F2", 0.5), bevel=0)
 
@@ -865,8 +874,8 @@ class Sets:
 
     def _night(self, n):
         self.ground(n + "_g", "#234A5E"); self.hills(n, "#2E3B7A", "#27406B")
-        bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 40, 10), rotation=(math.pi / 2, 0, 0))
-        o = _new(bpy.context.object, n + "_sky", None, mat("#1B1F5E", 1.0, emit=1.0)); o.scale = (240, 160, 1)  # tall enough that low camera angles never see past its top edge
+        bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 40, 120), rotation=(math.pi / 2, 0, 0))
+        o = _new(bpy.context.object, n + "_sky", None, mat("#1B1F5E", 1.0, emit=1.0)); o.scale = (240, 400, 1)  # tall enough that low camera angles never see past its top edge
         ball(n + "_moon", 2.0, (14, 38, 16), (1, 1, 1), None, mat("#FFF4C2", 0.5, emit=4.0))
         for i in range(60):
             ball(f"{n}_star{i}", 0.12, (self.rng.uniform(-40, 40), 39, self.rng.uniform(6, 26)), (1, 1, 1), None, mat("#FFFDE0", 0.5, emit=8.0), seg=6)
@@ -1064,7 +1073,7 @@ class Stage3D:
         wnt.links.new(self.bgnode.outputs[0], mix.inputs[1])
         wnt.links.new(self.bgcam.outputs[0], mix.inputs[2])
         wnt.links.new(mix.outputs[0], out.inputs["Surface"])
-        self.bgcam.inputs[1].default_value = 1.0
+        self.bgcam.inputs[1].default_value = 1.45  # the sky panel also reflects the sun: match its brightness
         self.bgnode.inputs[1].default_value = 0.9
         bpy.ops.object.light_add(type="SUN", rotation=(math.radians(50), math.radians(10), math.radians(-35)))
         self.sun = bpy.context.object; self.sun.data.energy = 4.0; self.sun.data.angle = math.radians(8)
@@ -1352,7 +1361,7 @@ class Stage3D:
         self.sun.data.color = (0.7, 0.78, 1.0) if night else (1.0, 0.92, 0.78)
         self.fill.data.energy = 650 if night else (450 if kind in OUTDOOR else 320)  # studio-v2: less flat front light
         self.bgnode.inputs[1].default_value *= 0.7
-        self.bgcam.inputs[0].default_value = hexc("#1B2160") if night else (hexc(Sets.SKY_TOP) if kind in OUTDOOR else self.bgnode.inputs[0].default_value[:])
+        self.bgcam.inputs[0].default_value = hexc("#1B1F5E") if night else (hexc(self.sets.sky_top.get(kind, Sets.SKY_TOP)) if kind in OUTDOOR else self.bgnode.inputs[0].default_value[:])
         self.cur_bg = kind
 
     def scene_trees(self, scn):
