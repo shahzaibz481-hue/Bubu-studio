@@ -1031,6 +1031,10 @@ class Stage3D:
 
     def cine_camera(self, scn, t):
         if not getattr(self, "_lights_hidden", False):
+            # a soft fill light that travels with the camera: faces are never left in shadow, whatever the angle
+            bpy.ops.object.light_add(type="AREA", location=(0, 0.35, 0))
+            fl = bpy.context.object; fl.data.energy = 140; fl.data.size = 2.5; fl.data.color = (1.0, 0.95, 0.9)
+            fl.parent = self.cam; fl.location = (0, 0.35, 0); fl.rotation_euler = (0, 0, 0)
             self.hide_lights_from_lens(); self._lights_hidden = True
         shots = self.shot_plan(scn)
         i = max(k for k, sh in enumerate(shots) if sh[0] <= t + 1e-6)
@@ -1075,6 +1079,8 @@ class Stage3D:
         else:  # wide establishing shot, slightly high, slow drift
             target = (mid, 0.0, 1.2)
             width, yaw, cz = max(4.2 if V else 8.5, spread + (2.4 if V else 5.0)) * (1 - 0.06 * u), side * math.radians(10 + 6 * u), 1.4
+        if kind in ("single", "angle", "low") and any(hasattr(x, "eye_parts") for x in self.actors.values()):
+            width *= 1.45  # characters made from pictures: medium shots, their faces are softer than a modelled face up close
         lens = self.SHOT_LENS[kind]
         dist = width * lens / 36.0
         tx, ty, tz = target
