@@ -20,6 +20,8 @@ WORLD_H = 2.15  # render3d's kid height in world units
 
 # proportions measured on the owner's pictures (fractions of the height; x = distance from the centre line)
 # eyes measured on the pictures: centre height, distance from the centre line, radius (fractions of the height)
+# Dec 9: an open mouth over the painted smile while the character talks (measured on the renders): centre height, width
+MOUTH = {"munna": dict(z=0.688, w=0.032), "mama": dict(z=0.718, w=0.03)}
 EYES = {"munna": dict(z=0.762, x=0.063, r=0.036, iris="#4A2A14"), "mama": dict(z=0.78, x=0.055, r=0.026, iris="#4A2A14")}
 RIGS = {
     "munna": dict(chin=0.66, shoulder=0.615, shoulder_x=0.12, elbow=(0.18, 0.47), hand=(0.26, 0.33), hip=0.44, hip_x=0.06,
@@ -172,18 +174,19 @@ class ScanActor:
                 nt.links.new(vc.outputs["Color"], bs.inputs["Emission Color"])
                 bs.inputs["Emission Strength"].default_value = float(os.environ.get("BUBU_SCAN_GLOW", "0.18"))
         self.eye_parts = self._eyes(body, H)
+        self.mouth_parts = self._mouth(body, H)
         mod = body.modifiers.new("rig", "ARMATURE"); mod.object = rig
         body.parent = rig
         bpy.context.view_layer.update()
         hb = rig.pose.bones["head"]
         inv = (rig.matrix_world @ hb.matrix @ __import__("mathutils").Matrix.Translation((0, hb.length, 0))).inverted()
-        for o in self.eye_parts:  # the eyes ride on the head bone
+        for o in self.eye_parts + self.mouth_parts:  # the eyes and mouth ride on the head bone
             o.parent = rig; o.parent_type = "BONE"; o.parent_bone = "head"; o.matrix_parent_inverse = inv
         k = WORLD_H / H
         rig.scale = (k, k, k)
         self.H = WORLD_H
         self.root = rig
-        self.objs = [body, rig] + self.eye_parts
+        self.objs = [body, rig] + self.eye_parts + self.mouth_parts
         self.mouth = self.smile = body  # render3d toggles these on people; the scan has a painted face
         self._talk = False
         self.pb = rig.pose.bones
@@ -236,6 +239,23 @@ class ScanActor:
                     o.rotation_quaternion = rot @ Quaternion((0, 1, 0), s_ * ang)
                     parts.append(o)
         self.eye_scale = [tuple(o.scale) for o in parts]
+        return parts
+
+    def _mouth(self, body, H):
+        from . import build_cast as BC
+        M_ = MOUTH[self.key]
+        w = M_["w"] * H
+        at, n = BC._surface(body, 0.0, M_["z"] * H, -0.2 * H)
+        n = (n + Vector((0, -1, 0))).normalized()
+        rot = n.to_track_quat("-Y", "Z")
+        C = at + n * (w * 0.05)
+        inside = BC.mat("scan_mouth", "#6E1F2B", 0.5)
+        tongue = BC.mat("scan_tongue", "#F07A8A", 0.5)
+        parts = [BC._place(f"{self.key}_mo", C, rot, (0, 0, 0), (w, w * 0.25, w * 0.62), inside, 24),
+                 BC._place(f"{self.key}_mt", C, rot, (0, -w * 0.12, -w * 0.22), (w * 0.6, w * 0.16, w * 0.22), tongue, 16)]
+        self.mouth_scale = [tuple(o.scale) for o in parts]
+        for o in parts:
+            o.hide_render = True
         return parts
 
     def _probe(self, bone, coord, want, rot_axis=0):
@@ -292,5 +312,11 @@ class ScanActor:
         self._talk = talk > 0.05
         closed = mood == "sleep" or st.get("blink", 0.0) > 0.5
         sz = 0.1 if closed else (0.6 if mood == "laugh" else (1.1 if mood == "surprised" else 1.0))
+        # lip sync: the mouth opens with the voice (same frame -> same picture, so parallel machines agree), hidden when silent
+        self._open = min(1.0, mouth * 1.5)
+        for j, (o, s0) in enumerate(zip(self.mouth_parts, self.mouth_scale)):
+            o.hide_render = self._open < (0.08 if j == 0 else 0.55) or mood == "sleep"  # the tongue only shows wide open
+            o.scale = (s0[0] * (0.75 + 0.25 * self._open), s0[1], s0[2] * max(0.05, self._open))
+        self.mouth_hidden = [o.hide_render for o in self.mouth_parts]  # render3d re-applies this after showing the actor
         for o, s0 in zip(self.eye_parts, self.eye_scale):
             o.scale = (s0[0], s0[1], s0[2] * sz)

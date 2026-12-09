@@ -1436,6 +1436,9 @@ class Stage3D:
             show = name in visible
             if show != (name in self.vis):
                 set_hidden(a.objs, not show)
+            if show and hasattr(a, "mouth_parts"):  # Munna & Mama: the talking mouth stays as pose() left it
+                for o, h in zip(a.mouth_parts, a.mouth_hidden):
+                    o.hide_render = h
             if isinstance(a, Person) and show and not hasattr(a, "rig"):  # open mouth or smile, as decided in pose()
                 a.mouth.hide_render = not a._talk
                 a.smile.hide_render = a._talk

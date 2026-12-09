@@ -32,3 +32,12 @@ Known gaps: face lines near the eyelids, pale colours, the dress shape. Not yet 
 * `data/munna_calendar.json`: 7 months of days (made by `tools/make_munna_calendar.py`), one long story + 2 Shorts a day.
   Run the tool again any time to extend it.
 * Thumbnail: always the official picture `docs/cast/reference_official.png` with the story's title on it (owner's choice).
+
+## Daily improvements (9 Dec 2026, branch munna-improve)
+
+* Scan characters (the daily videos): skin moved to the bible's fair tones on load, clothes a little more colourful,
+  bigger brown irises set into the face (no googly look), lash line, two shines; an open mouth with tongue follows
+  the voice (lip sync) over the painted smile.
+* Outdoor places like the official picture: blue gradient sky, textured grass, wooden picket fences, flower beds,
+  real flowers, a cottage with a terracotta roof in the garden; warmer sunlight.
+* Free AI tools checked are listed in `data/ai_tools_checked.json` (nothing is added without the owner's OK).
