@@ -1,0 +1,24 @@
+name: Picture Shorts
+# Munna & Mama Shorts made from the owner's own pictures (tools/cutout_shorts.py), with their real voices.
+# The result is a release to watch; nothing is posted from here.
+on:
+  workflow_dispatch:
+    inputs:
+      stories: { description: "Story names (empty = all)", default: "" }
+permissions:
+  contents: write
+jobs:
+  shorts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg libcairo2-dev pkg-config fonts-dejavu-core espeak-ng && mkdir -p ~/.fonts && cp fonts/*.ttf ~/.fonts/ && fc-cache -f
+      - run: pip install -q -r requirements.txt pillow
+      - run: python tools/cutout_shorts.py ${{ inputs.stories }}
+      - env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          TAG="picture-shorts-${{ github.run_id }}"
+          gh release create "$TAG" out/cutout/*.mp4 --title "Munna & Mama picture Shorts" --notes "Test release to watch. Not posted." --prerelease
