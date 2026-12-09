@@ -209,6 +209,39 @@ def hide_4(s):
           fx=[[0.3, "hearts", 0.5, 0.4]])
 
 
+# ============================================================ 6. Billi Ka Badla (the cat gets even, funny)
+def cat_1(s):
+    cat = s.P("cat", 0.66, size=0.08, baby=True)
+    s.add([N("एक नन्ही बिल्ली अपनी गेंद से खेल रही थी।", "ایک ننھی بلی اپنی گیند سے کھیل رہی تھی۔", who="munna", act="laugh"), ("cat", "meow!")],
+          bg="garden", trans="none", props=[cat, s.P("ball", 0.55, size=0.05, color="red", motion="bounce")])
+    s.add([N("मामा ने शरारत में गेंद छीन ली!", "ماما نے شرارت میں گیند چھین لی!", who="mama", act="laugh"),
+           M("मामा! उसे तंग मत करो!", "ماما! اسے تنگ مت کرو!", "shake"), cliff(1)],
+          bg="garden", props=[cat, s.P("ball", 0.4, size=0.05, color="red", held_by="mama")], sfx=[[0.6, "whoosh"]])
+
+
+def cat_2(s):
+    s.add([N("थोड़ी देर बाद, मामा की आइसक्रीम ग़ायब!", "تھوڑی دیر بعد، ماما کی آئس کریم غائب!", who="mama", act="surprised")],
+          bg="living", trans="none", props=[s.P("ice_cream", 0.6, size=0.08, end=1.2)], sfx=[[1.2, "shock", 0.7]])
+    s.add([K("और मेरे जूते भी कहाँ गए?", "اور میرے جوتے بھی کہاں گئے؟", "sad"),
+           M("लगता है किसी ने बदला लिया है!", "لگتا ہے کسی نے بدلہ لیا ہے!", "laugh"), cliff(2)], bg="living")
+
+
+def cat_3(s):
+    s.add([N("दोनों ने सोफ़े के पीछे देखा...", "دونوں نے صوفے کے پیچھے دیکھا...", who="munna", act="nod"),
+           N("बिल्ली मज़े से आइसक्रीम चाट रही थी!", "بلی مزے سے آئس کریم چاٹ رہی تھی!", who="munna", act="laugh"), ("cat", "meow!")],
+          bg="living", trans="none", props=[s.P("cat", 0.64, size=0.08, baby=True), s.P("ice_cream", 0.56, size=0.06)], sfx=[[1.6, "tada"]])
+    s.add([K("मेरी आइसक्रीम!", "میری آئس کریم!", "sad"), cliff(3)], bg="living", props=[s.P("cat", 0.64, size=0.08, baby=True)])
+
+
+def cat_4(s):
+    s.add([N("मामा ने बिल्ली को गेंद लौटाई, और बोला,", "ماما نے بلی کو گیند لوٹائی، اور بولا،", who="mama", act="nod"),
+           K("सॉरी छोटी!", "سوری چھوٹی!", "sad"), ("cat", "meow meow!")],
+          bg="living", trans="none", props=[s.P("cat", 0.64, size=0.08, baby=True), s.P("ball", 0.55, size=0.05, color="red", motion="bounce")])
+    s.add([N("और बिल्ली ने मामा के जूते लौटा दिए! अब दोनों पक्के दोस्त!", "اور بلی نے ماما کے جوتے لوٹا دیے! اب دونوں پکے دوست!", who="munna", act="clap")],
+          bg="living", props=[s.P("cat", 0.64, size=0.08, baby=True)], fx=[[0.6, "hearts", 0.6, 0.5]], boost=True)
+    s.add([N(*s.moral, who="munna", act="nod")], bg="living", fx=[[0.3, "hearts", 0.5, 0.4]])
+
+
 # ============================================================ the series
 # id: title (roman, hi, ur), thumb word, category, moral (hi, ur), the prop the tags/description talk about, parts
 SERIES = {
@@ -252,8 +285,16 @@ SERIES = {
                ("पार्ट 3! डिब्बे से आवाज़!", "پارٹ 3! ڈبے سے آواز!"),
                ("पार्ट 4! मिल गया मामा!", "پارٹ 4! مل گیا ماما!")],
         thing="toybox", parts=[hide_1, hide_2, hide_3, hide_4]),
+    "billi_badla": dict(
+        title=("Billi Ka Badla!", "बिल्ली का बदला!", "بلی کا بدلہ!"), thumb="BADLA!", category="funny-animals",
+        moral=("जानवरों को तंग मत करो, उनसे दोस्ती करो!", "جانوروں کو تنگ مت کرو، ان سے دوستی کرو!"),
+        hooks=[("रुको! मामा ने बिल्ली को तंग किया!", "رکو! ماما نے بلی کو تنگ کیا!"),
+               ("पार्ट 2! आइसक्रीम ग़ायब!", "پارٹ 2! آئس کریم غائب!"),
+               ("पार्ट 3! चोर मिल गया!", "پارٹ 3! چور مل گیا!"),
+               ("पार्ट 4! बिल्ली का बदला!", "پارٹ 4! بلی کا بدلہ!")],
+        thing="ice_cream", parts=[cat_1, cat_2, cat_3, cat_4]),
 }
-ORDER = ["school_bhoot", "cake_chor", "jadui_pencil", "park_bhalu", "chhupan"]
+ORDER = ["school_bhoot", "cake_chor", "jadui_pencil", "park_bhalu", "chhupan", "billi_badla"]
 
 
 def build(s, sid, n):
