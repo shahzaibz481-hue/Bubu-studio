@@ -7,6 +7,60 @@
  },
  "batches": [
   {
+   "id": "20261209r770",
+   "date": "2026-12-09",
+   "topic_keys": {
+    "main": "munna-race-balloon-360",
+    "short1": "munna-sorry-373",
+    "short2": "munna-lost-bus-386"
+   },
+   "status": "waiting",
+   "thumb": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261209r770/thumb.jpg",
+   "sheet": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261209r770/review.png",
+   "topics": {
+    "main": "Race Balloon",
+    "short1": "Sorry",
+    "short2": "Lost Bus"
+   },
+   "items": [
+    {
+     "key": "main",
+     "title": "Bari Daud: Gubbara Tak | Munna Aur Mama | بڑی دوڑ: غبارہ تک | बड़ी दौड़: गुब्बारा तक | Bubu Toons",
+     "url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261209r770/main.mp4",
+     "time": "19:00",
+     "kind": "main",
+     "description": "💖 बड़ी दौड़: गुब्बारा तक | بڑی دوڑ: غبارہ تک\nमुन्ना और उसका बेस्ट फ्रेंड मामा: हर दिन एक नई कहानी, आसान हिंदी में।\nمنا اور اس کا بیسٹ فرینڈ ماما: ہر دن ایک نئی کہانی، آسان اردو میں۔\n\n✨ सीख: जीत से ज़्यादा ज़रूरी है दोस्त का साथ!\n✨ سبق: جیت سے زیادہ ضروری ہے دوست کا ساتھ!\n\nBari Daud: Gubbara Tak: a 3D cartoon story for kids with Munna and her best friend Mama, in Hindi and Urdu.\n\n💬 कहानी कैसी लगी? कमेंट में बताओ! | کہانی کیسی لگی؟ کمنٹ میں بتاؤ!\n🔔 Bubu Toons को सब्सक्राइब करें | سبسکرائب کریں!\n\n#munnaaurmama #hindicartoon #urducartoon #kidscartoon #3dcartoon #moralstories #bubutoons",
+     "tags": "munna aur mama, munna mama cartoon, 3d cartoon for kids, hindi cartoon, urdu cartoon, kids stories, moral stories for kids, bachon ki kahani, cartoon kahani, bari daud: gubbara tak, friendship race, Bubu Toons"
+    },
+    {
+     "key": "short1",
+     "title": "Sorry Bolna Seekho | Munna Aur Mama | سوری بولنا سیکھو #shorts #cartoon",
+     "url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261209r770/short1.mp4",
+     "time": "16:00",
+     "kind": "short",
+     "description": "💖 सॉरी बोलना सीखो | سوری بولنا سیکھو\nमुन्ना और उसका बेस्ट फ्रेंड मामा: हर दिन एक नई कहानी, आसान हिंदी में।\nمنا اور اس کا بیسٹ فرینڈ ماما: ہر دن ایک نئی کہانی، آسان اردو میں۔\n\n✨ सीख: ग़लती हो जाए तो सॉरी बोलो, और मदद करो!\n✨ سبق: غلطی ہو جائے تو سوری بولو، اور مدد کرو!\n\n#shorts #munnaaurmama #hindicartoon #urducartoon #kidscartoon #3dcartoon #moralstories #bubutoons",
+     "tags": "munna aur mama, munna mama cartoon, 3d cartoon for kids, hindi cartoon, urdu cartoon, kids stories, moral stories for kids, bachon ki kahani, cartoon kahani, sorry bolna seekho, manners, Bubu Toons, shorts, cartoon shorts"
+    },
+    {
+     "key": "short2",
+     "title": "Bus Kahan Gayi? | Munna Aur Mama | بس کہاں؟ #shorts #cartoon",
+     "url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261209r770/short2.mp4",
+     "time": "21:00",
+     "kind": "short",
+     "description": "💖 बस कहाँ गया? | بس کہاں؟\nमुन्ना और उसका बेस्ट फ्रेंड मामा: हर दिन एक नई कहानी, आसान हिंदी में।\nمنا اور اس کا بیسٹ فرینڈ ماما: ہر دن ایک نئی کہانی، آسان اردو میں۔\n\n✨ सीख: हर चीज़ अपनी जगह पे रखो, तो कुछ नहीं खोता!\n✨ سبق: ہر چیز اپنی جگہ پہ رکھو، تو کچھ نہیں کھوتا!\n\n#shorts #munnaaurmama #hindicartoon #urducartoon #kidscartoon #3dcartoon #moralstories #bubutoons",
+     "tags": "munna aur mama, munna mama cartoon, 3d cartoon for kids, hindi cartoon, urdu cartoon, kids stories, moral stories for kids, bachon ki kahani, cartoon kahani, bus kahan gayi?, lost and found, Bubu Toons, shorts, cartoon shorts"
+    }
+   ],
+   "formats": {
+    "main": "story",
+    "short1": "story",
+    "short2": "story"
+   },
+   "why": {
+    "main": "Munna & Mama: friendship-race"
+   }
+  },
+  {
    "id": "20261209t1110",
    "date": "2026-12-09",
    "topic_keys": {
@@ -14,7 +68,7 @@
     "short1": "munna-magic-kite-713",
     "short2": "munna-stuck-kite-726"
    },
-   "status": "waiting",
+   "status": "redone",
    "thumb": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261209t1110/thumb.jpg",
    "sheet": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261209t1110/review.png",
    "topics": {

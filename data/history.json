@@ -205,12 +205,38 @@
   "viral": {
    "main": "Munna & Mama: friendship-race"
   },
-  "status": "waiting",
+  "status": "redone",
   "munna": {
    "main": "gen:race:bus",
    "shorts": [
     "gen:magic:kite",
     "gen:stuck:kite"
+   ],
+   "from": "random"
+  }
+ },
+ {
+  "date": "2026-12-09",
+  "batch": "20261209r770",
+  "main": "munna-race-balloon-360",
+  "shorts": [
+   "munna-sorry-373",
+   "munna-lost-bus-386"
+  ],
+  "formats": {
+   "main": "story",
+   "short1": "story",
+   "short2": "story"
+  },
+  "viral": {
+   "main": "Munna & Mama: friendship-race"
+  },
+  "status": "waiting",
+  "munna": {
+   "main": "gen:race:balloon",
+   "shorts": [
+    "sorry",
+    "gen:lost:bus"
    ],
    "from": "random"
   }

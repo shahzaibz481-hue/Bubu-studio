@@ -34,5 +34,23 @@
   "story": "short:gen:stuck:kite",
   "title": "Ped Pe Atka Patang",
   "seed": 7400726
+ },
+ {
+  "date": "2026-12-09",
+  "story": "main:gen:race:balloon",
+  "title": "Bari Daud: Gubbara Tak",
+  "seed": 7400360
+ },
+ {
+  "date": "2026-12-09",
+  "story": "short:sorry",
+  "title": "Sorry Bolna Seekho",
+  "seed": 7400373
+ },
+ {
+  "date": "2026-12-09",
+  "story": "short:gen:lost:bus",
+  "title": "Bus Kahan Gayi?",
+  "seed": 7400386
  }
 ]
