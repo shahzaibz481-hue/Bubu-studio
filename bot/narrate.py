@@ -231,8 +231,10 @@ def voice_filter(kid):
             af += f",aresample=44100,rubberband=pitch={kid:.3f}:formant=shifted:pitchq=quality:transients=smooth"
         else:
             af += f",aresample=24000,asetrate=24000*{kid},aresample=44100,atempo={1 / kid:.4f}"
-    af += (",aresample=44100,highpass=f=75,afade=t=in:d=0.012,adelay=80,"
-           "loudnorm=I=-17:TP=-2:LRA=9,aresample=44100")
+    # 9 Dec 2026 (owner: smoother storytelling): a gentle compressor evens out loud and soft syllables inside a line
+    # before loudness is matched, so a line no longer jumps between shouty words and swallowed ones.
+    af += (",aresample=44100,highpass=f=75,acompressor=threshold=-21dB:ratio=2.5:attack=6:release=90:makeup=1,"
+           "afade=t=in:d=0.012,adelay=80,loudnorm=I=-17:TP=-2:LRA=9,aresample=44100")
     return af
 
 

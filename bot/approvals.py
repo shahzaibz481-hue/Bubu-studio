@@ -184,14 +184,28 @@ def run_github():
         gh_approval.close_batch_issues(batch, number)
     elif cmd == "redo":
         set_status(batch, "redone")
-        gh_approval.comment(number, "🔁 Naya set ban raha hai, naya Issue 5-10 minute mein aayega.")
+        gh_approval.comment(number, "🔁 Naya set 3D mein ban raha hai, naya Issue takreeban 1.5 ghante mein aayega.")
         gh_approval.close(number)
-        make_batch(int(dt.datetime.now().timestamp()) % 997 + 1)
+        new_3d_batch(int(dt.datetime.now().timestamp()) % 997 + 1)
     elif cmd == "no":
         set_status(batch, "cancelled")
         gh_approval.comment(number, "❌ Cancel. Kal nayi videos aayengi.")
         gh_approval.close(number)
         gh_approval.close_batch_issues(batch, number)
+
+
+def new_3d_batch(bump):
+    """A new set (Redo / New) is made by the daily 3D workflow (plan -> 20 render machines -> finish), never inline:
+    this job has no Blender, so a set made here fell back to 2D (9 Dec 2026). Returns True if the run was started."""
+    import subprocess
+    repo = os.environ.get("GITHUB_REPOSITORY", "shahzaibz481-hue/Bubu-studio")
+    r = subprocess.run(["gh", "api", "-X", "POST", f"repos/{repo}/actions/workflows/daily.yml/dispatches",
+                        "-f", "ref=main", "-f", f"inputs[bump]={bump}"], capture_output=True, text=True)
+    if r.returncode:
+        print("3D run could not be started, making the set here (2D):", r.stderr.strip())
+        make_batch(bump)
+        return False
+    return True
 
 
 def run():
@@ -236,15 +250,14 @@ def run():
             tg.send_text(("✅ <b>Schedule ho gaya!</b>\n\n" if ok else "⚠️ Kuch videos upload nahi huin. Dobara OK likhein.\n\n") + report)
         elif act == "redo" and st == "waiting":
             set_status(batch, "redone")
-            tg.send_text("🔁 Naya set ban raha hai, 5-10 minute lagenge...")
-            bump = int(dt.datetime.now().timestamp()) % 997 + 1
-            make_batch(bump)
+            tg.send_text("🔁 Naya set 3D mein ban raha hai, takreeban 1.5 ghante lagenge...")
+            new_3d_batch(int(dt.datetime.now().timestamp()) % 997 + 1)
         elif act == "no" and st == "waiting":
             set_status(batch, "cancelled")
             tg.send_text("❌ Aaj ki videos cancel. Kal phir nayi aayengi.")
         elif act == "new":
-            tg.send_text("🎬 Nayi videos ban rahi hain, 5-10 minute lagenge...")
-            make_batch(int(dt.datetime.now().timestamp()) % 997 + 1)
+            tg.send_text("🎬 Nayi videos 3D mein ban rahi hain, takreeban 1.5 ghante lagenge...")
+            new_3d_batch(int(dt.datetime.now().timestamp()) % 997 + 1)
 
 
 if __name__ == "__main__":

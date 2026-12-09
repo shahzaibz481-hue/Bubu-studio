@@ -6,6 +6,7 @@ on:
   workflow_dispatch: {}
 permissions:
   contents: write
+  actions: write    # Redo / New starts the 3D daily workflow
 concurrency: { group: studio, cancel-in-progress: false }
 jobs:
   check:

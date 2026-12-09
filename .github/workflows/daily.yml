@@ -16,6 +16,10 @@ on:
         description: "Test only: make the videos but do not open an approval issue or save anything"
         type: boolean
         default: false
+      bump:
+        description: "Internal: a new set on the same day (Redo) gets its own number"
+        required: false
+        default: "0"
 permissions:
   contents: write
   issues: write
@@ -41,7 +45,7 @@ jobs:
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           BUBU_TOPIC: ${{ github.event.inputs.topic }}
           BUBU_PHASE: plan
-        run: python -m bot.daily ${{ inputs.dry && '--dry' || '' }}
+        run: python -m bot.daily --bump ${{ inputs.bump || 0 }} ${{ inputs.dry && '--dry' || '' }}
       - uses: actions/upload-artifact@v4
         with:
           name: plan
@@ -104,7 +108,7 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           BUBU_PHASE: finish
-        run: python -m bot.daily ${{ inputs.dry && '--dry' || '' }}
+        run: python -m bot.daily --bump ${{ inputs.bump || 0 }} ${{ inputs.dry && '--dry' || '' }}
       - name: Test videos (dry run only, as a test release to watch)
         if: ${{ inputs.dry }}
         env: { GH_TOKEN: "${{ github.token }}" }

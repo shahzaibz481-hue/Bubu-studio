@@ -59,6 +59,31 @@ BYE = [("बाय बाय दोस्तो! मुन्ना और म�
        ("कहानी अच्छी लगी? लाइक करो और चैनल को सब्सक्राइब करो!", "کہانی اچھی لگی؟ لائک کرو اور چینل کو سبسکرائب کرو!")]
 
 
+# Shorts: the teaser said in the first two seconds ({T} = the story's thing; {ka}/{gaya}... follow its gender)
+HOOKS = {
+    "lost": ("अरे! मुन्ना {ka} {T} ग़ायब हो {gaya}! कहाँ {gaya}?", "ارے! منا {ka} {T} غائب ہو {gaya}! کہاں {gaya}؟"),
+    "share": ("एक {T}, और दो दोस्त! अब क्या होगा?", "ایک {T}، اور دو دوست! اب کیا ہوگا؟"),
+    "count": ("क्या मुन्ना पाँच तक गिन पाएगी? चलो देखें!", "کیا منا پانچ تک گن پائے گی؟ چلو دیکھیں!"),
+    "broken": ("धड़ाम! मुन्ना {ka} {T} टूट {gaya}! अब क्या?", "دھڑام! منا {ka} {T} ٹوٹ {gaya}! اب کیا؟"),
+    "magic": ("ये {T} तो चमक {raha} है! जादू?", "یہ {T} تو چمک {raha} ہے! جادو؟"),
+    "stuck": ("ओह नो! {T} ऊपर अटक {gaya}! अब क्या करें?", "اوہ نو! {T} اوپر اٹک {gaya}! اب کیا کریں؟"),
+    "gift": ("श्श्श! मामा के लिए एक सीक्रेट सरप्राइज़!", "شش! ماما کے لیے ایک سیکرٹ سرپرائز!"),
+    "animal": ("ये नन्हा सा दोस्त इतना भूखा क्यों है?", "یہ ننھا سا دوست اتنا بھوکا کیوں ہے؟"),
+    "plant": ("एक छोटा सा बीज! इसमें से क्या निकलेगा?", "ایک چھوٹا سا بیج! اس میں سے کیا نکلے گا؟"),
+    "tidy": ("इतना गंदा कमरा! सफ़ाई की रेस कौन जीतेगा?", "اتنا گندا کمرہ! صفائی کی ریس کون جیتے گا؟"),
+    "sorry": ("धड़ाम! मुन्ना का टावर किसने गिराया?", "دھڑام! منا کا ٹاور کس نے گرایا؟"),
+    "ball": ("ओह नो! गेंद पेड़ पे अटक गई! अब कैसे उतरेगी?", "اوہ نو! گیند پیڑ پہ اٹک گئی! اب کیسے اترے گی؟"),
+    "apple": ("एक सेब, और दो भूखे दोस्त! अब?", "ایک سیب، اور دو بھوکے دوست! اب؟"),
+    "rainbow": ("मुन्ना की जादू की छड़ी! क्या बारिश रुक जाएगी?", "منا کی جادو کی چھڑی! کیا بارش رک جائے گی؟"),
+    "butterfly": ("एक प्यारी सी तितली! क्या वो मुन्ना की दोस्त बनेगी?", "ایک پیاری سی تتلی! کیا وہ منا کی دوست بنے گی؟"),
+    "stars": ("रात को आसमान में कितने तारे हैं? गिनें?", "رات کو آسمان میں کتنے تارے ہیں؟ گنیں؟"),
+    "balloons": ("इतने सारे गुब्बारे! कौन सा रंग किसका?", "اتنے سارے غبارے! کون سا رنگ کس کا؟"),
+    "umbrella": ("बारिश आ गई! और छाता सिर्फ़ एक! अब?", "بارش آ گئی! اور چھتری صرف ایک! اب؟"),
+}
+HOOKS_BY_CAT = {"manners": HOOKS["sorry"], "sharing": HOOKS["share"], "counting": HOOKS["count"], "magic": HOOKS["magic"]}
+HOOK_ANY = ("रुको! देखो आज मुन्ना और मामा के साथ क्या हुआ!", "رکو! دیکھو آج منا اور ماما کے ساتھ کیا ہوا!")
+
+
 class Story:
     def __init__(self, voice, seed, kind, thing="ball", animal="dog"):
         self.r = random.Random(seed)
@@ -77,6 +102,9 @@ class Story:
 
     def add(self, lines, trees=None, **k):
         k.setdefault("who", ["munna", "mama"])
+        if self.kind == "short":  # Shorts flow straight from line to line and scene to scene: less air at the edges
+            k.setdefault("start", 0.2)
+            k.setdefault("pad", 0.3)
         sc = self.st.scene(lines, **k)
         if trees:
             sc["trees"] = trees
@@ -109,6 +137,28 @@ class Story:
         sc = self.add(lines + [N(*rw)], bg=bg, props=list(props), trans="none", cam={"zoom": [1.15, 1.03], "focus": [0.5, 0.6]},
                       fx=[[0.3, "stars", 0.5, 0.35]], sfx=[[0.2, "whoosh"]], acts={"munna": [[0, "surprised"]], "mama": [[0, "surprised"]]})
         sc["sfx"].append([sc["duration"] - 0.6, "whoosh", 1.0])
+
+    def hook(self):
+        """Shorts (9 Dec 2026, owner: children must be hooked the moment they tap): the first ~2 seconds are a teaser
+        question over a quick push-in, the story's big word on screen and a whoosh, before the story starts.
+        Built after the story, then put in front of it, in the place where the story begins."""
+        if self.kind != "short" or not self.scenes:
+            return
+        key = getattr(self, "key", "")
+        pat = key.split(":")[1] if key.startswith("gen:") else key
+        hi, ur = HOOKS.get(pat) or HOOKS_BY_CAT.get(self.category) or HOOK_ANY
+        first = self.scenes[0]
+        keep = (self.st.last_bg, dict(self.st.last_x))
+        self.st.last_bg, self.st.last_x = None, {}  # nobody walks in: they are already standing there
+        sc = self.st.scene([N(hi, ur)], who=list(first["characters"]) or ["munna", "mama"], bg=first["background"],
+                           props=[dict(p) for p in first.get("props", [])], trans="none", start=0.12, pad=0.2, min_d=1.6,
+                           cam={"zoom": [1.3, 1.05], "focus": [0.5, 0.55]},
+                           text=[{"value": self.title["thumb"], "start": 0.05, "end": 30, "color": "#FF4D8B", "y": 0.18, "size": 0.13}],
+                           sfx=[[0.02, "whoosh"]], fx=[[0.15, "stars", 0.5, 0.35]],
+                           acts={"munna": [[0, "surprised"]], "mama": [[0, "surprised"]]})
+        self.st.last_bg, self.st.last_x = keep
+        first["transition"] = "none"  # a hard cut from the teaser into the story
+        self.scenes.insert(0, sc)
 
     def title_card(self):
         t = self.title
@@ -486,10 +536,13 @@ def make(voice, seed, key, kind):
         from . import munna_gen as G
         _, pat, thing, *rest = key.split(":")
         s = Story(voice, seed, kind, thing, rest[0] if rest else "dog")
+        s.key = key
         (G.MAIN_PATTERNS if kind == "main" else G.SHORT_PATTERNS)[pat][0](s)
     else:
         s = Story(voice, seed, kind)
+        s.key = key
         (MAINS if kind == "main" else SHORTS)[key](s)
+    s.hook()
     st = s.done()
     st["munna"]["key"] = key
     st["topic"] = "munna-" + key.replace(":", "-").replace("gen-", "") + f"-{seed % 1000}"
