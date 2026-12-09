@@ -22,6 +22,7 @@ permissions:
 concurrency: { group: studio, cancel-in-progress: false }
 env:
   CHUNKS: 20
+  BUBU_3D_SCALE: "1.0"  # Dec 9: native 1080p 3D frames (was 66% upscaled); local benchmark 2.4x slower per frame, still under 2.5 h
 jobs:
   plan:
     runs-on: ubuntu-latest
