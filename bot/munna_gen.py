@@ -192,10 +192,52 @@ def sp_animal(s):
     s.add([M(*s.moral, "nod"), K("बाय बाय छोटू!", "بائے بائے چھوٹو!", "wave")], bg=bg, props=[s.P(an, [[0, 0.5], [3, 1.2]], size=0.09, baby=True)])
 
 
+def sp_plant(s):
+    """Dec 9: planting a seed, watering it every day, waiting: patience."""
+    s.category = "patience"
+    V = info(s.thing)
+    s.title = dict(roman=f"Chhota Sa Beej: {V['roman']}", hi=f"छोटा सा बीज: {V['hi']}", ur=f"چھوٹا سا بیج: {V['ur']}", thumb="SABR!")
+    bg = "garden"
+    s.add([M("मामा, ये देखो! {T} का बीज!", "ماما، یہ دیکھو! {T} کا بیج!", "surprised"), K("चलो, इसे मिट्टी में लगाते हैं!", "چلو، اسے مٹی میں لگاتے ہیں!", "nod")],
+          bg=bg, trans="none", cam={"zoom": [1.12, 1.0], "focus": [0.5, 0.6]})
+    s.add([N("दोनों ने मिट्टी खोदी, बीज डाला, और पानी दिया।", "دونوں نے مٹی کھودی، بیج ڈالا، اور پانی دیا۔"),
+           M("अब कितनी देर लगेगी?", "اب کتنی دیر لگے گی؟", "sad"), K("सब्र करो मुन्ना! रोज़ पानी देना होगा।", "صبر کرو منا! روز پانی دینا ہوگا۔", "nod")],
+          bg=bg, fx=[[1.2, "sparkles", 0.5, 0.7]], sfx=[[1.2, "twinkle"]])
+    days = [("पहला दिन", "پہلا دن"), ("दूसरा दिन", "دوسرا دن"), ("तीसरा दिन", "تیسرا دن")]
+    s.add([(("munna" if i % 2 == 0 else "mama"), hi + ", पानी!", ur + "، پانی!", "nod") for i, (hi, ur) in enumerate(days)], bg=bg,
+          props=[s.P("flower", 0.5, size=0.05 + i * 0.025, color="green", start=0.4 + i * 1.3, end=1.7 + i * 1.3) for i in range(3)],
+          sfx=[[0.4 + i * 1.3, "ding"] for i in range(3)])
+    s.add([M("मामा! देखो! {T} उग {gaya}!", "ماما! دیکھو! {T} اگ {gaya}!", "jump"), K("वाह! हमारा सब्र काम आया!", "واہ! ہمارا صبر کام آیا!", "dance")],
+          bg=bg, props=[tp(s, 0.5, size=0.11, motion="bounce")], sfx=[[0.3, "tada"]], fx=[[0.4, "stars", 0.5, 0.5]], boost=True)
+    s.moral = ("सब्र का फल मीठा होता है!", "صبر کا پھل میٹھا ہوتا ہے!")
+    s.add([K(*s.moral, "clap"), M("कल और बीज लगाएँगे!", "کل اور بیج لگائیں گے!", "laugh")], bg=bg, props=[tp(s, 0.5, size=0.11)], fx=[[0.3, "hearts", 0.5, 0.4]])
+
+
+def sp_tidy(s):
+    """Dec 9: toys everywhere; a tidy-up race turns cleaning into a game."""
+    s.category = "good-habits"
+    s.title = dict(roman="Safai Ki Race!", hi="सफ़ाई की रेस!", ur="صفائی کی ریس!", thumb="SAFAI RACE!")
+    bg = s.r.choice(["living", "bedroom"])
+    mess = [tp(s, 0.25, size=0.08), s.P("block", 0.4, size=0.07, color="blue"), s.P("ball", 0.62, size=0.07, color="red"), s.P("yoyo", 0.78, size=0.06, color="purple")]
+    box_ = lambda: s.P("toybox", 0.5, size=0.13, color="orange")
+    s.add([M("उफ़! कितने सारे खिलौने बिखरे हैं!", "اف! کتنے سارے کھلونے بکھرے ہیں!", "surprised"), K("चलो, खेल खेल में साफ़ करते हैं!", "چلو، کھیل کھیل میں صاف کرتے ہیں!", "nod")],
+          bg=bg, props=mess, trans="none", cam={"zoom": [1.12, 1.0], "focus": [0.5, 0.6]})
+    s.add([K("जो ज़्यादा खिलौने डिब्बे में रखेगा, वो जीतेगा!", "جو زیادہ کھلونے ڈبے میں رکھے گا، وہ جیتے گا!", "jump"), M("तैयार! एक, दो, तीन!", "تیار! ایک، دو، تین!", "jump")],
+          bg=bg, props=mess + [box_()], sfx=[[2.2, "whoosh"]])
+    s.add([N("{T} डिब्बे में! ब्लॉक डिब्बे में! गेंद डिब्बे में!", "{T} ڈبے میں! بلاک ڈبے میں! گیند ڈبے میں!"), M("और यो-यो भी!", "اور یو یو بھی!", "laugh")],
+          bg=bg, props=[box_()] + [dict(p, end=0.6 + i * 0.7) for i, p in enumerate(mess)], sfx=[[0.6 + i * 0.7, "ding"] for i in range(4)],
+          acts={"munna": [[0, "walk"]], "mama": [[0, "walk"]]})
+    s.add([M("देखो! कमरा कितना साफ़ हो गया!", "دیکھو! کمرہ کتنا صاف ہو گیا!", "dance"), K("हम दोनों जीत गए!", "ہم دونوں جیت گئے!", "clap")],
+          bg=bg, props=[box_()], fx=[[0.3, "sparkles", 0.5, 0.5]], sfx=[[0.2, "tada"]], boost=True)
+    s.moral = ("अपनी चीज़ें ख़ुद समेटो, कमरा रहे साफ़ सुथरा!", "اپنی چیزیں خود سمیٹو، کمرہ رہے صاف ستھرا!")
+    s.add([K(*s.moral, "nod")], bg=bg, props=[box_()], fx=[[0.3, "hearts", 0.5, 0.4]])
+
+
 SHORT_PATTERNS = {"lost": (sp_lost, TOYS + ["star"]), "share": (sp_share, TOYS), "count": (sp_count, FOOD + ["star", "flower", "balloon", "ball", "car"]),
                   "broken": (sp_broken, ["car", "train", "boat", "plane", "xylophone", "crown", "truck", "bus"]), "magic": (sp_magic, TOYS + SKY),
                   "stuck": (sp_stuck, ["ball", "kite", "balloon", "yoyo", "crown", "plane"]), "gift": (sp_gift, TOYS + FOOD),
-                  "animal": (sp_animal, ["apple", "banana", "carrot", "watermelon", "cake"])}
+                  "animal": (sp_animal, ["apple", "banana", "carrot", "watermelon", "cake"]),
+                  "plant": (sp_plant, ["flower", "carrot", "apple", "watermelon"]), "tidy": (sp_tidy, ["car", "train", "kite", "crown", "boat", "plane"])}
 
 
 # ====================================================================== main stories (2-3 min)

@@ -760,8 +760,8 @@ class Sets:
         WALLS = {"#F3E2C7": ("#FFD8A8", "#FFCB8E", "#E8875A"), "#FFF3DC": ("#B5EFCB", "#9FE6BA", "#3FA06E"),  # living, kitchen
                  "#FFD6E8": ("#FFC0DA", "#FFA9CB", "#E0569A"), "#DCEBFF": ("#C9E2FF", "#B5D6FF", "#5C8FD6")}  # party, bedroom (Dec 9: more colour)
         base, stripe, dado = WALLS.get(wall, (wall, wall, "#C98B52"))
-        bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 3.2, 4), rotation=(math.pi / 2, 0, 0))
-        o = _new(bpy.context.object, n + "_wall", None, self.wallpaper(base, stripe, n)); o.scale = (30, 8, 1)
+        bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 3.2, 8), rotation=(math.pi / 2, 0, 0))
+        o = _new(bpy.context.object, n + "_wall", None, self.wallpaper(base, stripe, n)); o.scale = (30, 16, 1)  # Dec 9: taller, low angles never see over it
         # a coloured lower wall with a wooden rail, a ceiling lamp glow and a shelf of colourful books: a lived-in home
         box(n + "_dado", (30, 0.04, 1.3), (0, 3.17, 0.65), None, mat(dado, 0.8), bevel=0)
         box(n + "_rail", (30, 0.1, 0.08), (0, 3.13, 1.32), None, mat("#FFFFFF", 0.5), bevel=0.02)
@@ -771,8 +771,8 @@ class Sets:
         bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 3.18, 0.25), rotation=(math.pi / 2, 0, 0))
         o = _new(bpy.context.object, n + "_skirt", None, mat("#FFFFFF", 0.6)); o.scale = (30, 0.5, 1)
         for side in (-1, 1):  # side walls
-            bpy.ops.mesh.primitive_plane_add(size=1, location=(side * 9.5, -3, 4), rotation=(math.pi / 2, 0, math.pi / 2))
-            o = _new(bpy.context.object, f"{n}_side{side}", None, mat(wall, 0.9)); o.scale = (14, 8, 1)
+            bpy.ops.mesh.primitive_plane_add(size=1, location=(side * 9.5, -3, 8), rotation=(math.pi / 2, 0, math.pi / 2))
+            o = _new(bpy.context.object, f"{n}_side{side}", None, mat(wall, 0.9)); o.scale = (14, 16, 1)
         if window:
             box(n + "_winframe", (2.4, 0.12, 1.9), (2.6, 3.15, 3.4), None, mat("#FFFFFF", 0.4), bevel=0.03)
             box(n + "_winglass", (2.1, 0.1, 1.6), (2.6, 3.1, 3.4), None, mat(sky, 0.2, emit=1.2), bevel=0)
