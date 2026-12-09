@@ -796,7 +796,7 @@ def title(story, brand, kind):
 TITLE_EMOJI = {"manners": "😢", "sharing": "🤝", "counting": "🔢", "magic": "✨", "problem-solving": "😱", "friendship": "💖",
                "animals": "🐶", "colours": "🌈", "lost-and-found": "😱", "patience": "🌱", "good-habits": "🧹",
                "animal-adventure": "🐶", "treasure-hunt": "🗺️", "magic-adventure": "✨", "friendship-race": "🏁",
-               "funny-ghost": "👻", "funny-mystery": "🕵️", "funny-animals": "🐼"}
+               "funny-ghost": "👻", "funny-mystery": "🕵️", "funny-animals": "🐼", "funny-magic": "✨", "funny-game": "🙈"}
 
 
 def _title(story, brand, kind):

@@ -141,6 +141,74 @@ def park_4(s):
     s.add([N(*s.moral, who="munna", act="nod")], bg="park", trees=[0.85], props=[pet()], fx=[[0.3, "hearts", 0.5, 0.4]])
 
 
+# ============================================================ 4. Jadui Pencil (trend: magic-drawing Shorts)
+def pencil_1(s):
+    s.add([N("मामा को सोफ़े के नीचे एक चमकती हुई पेंसिल मिली!", "ماما کو صوفے کے نیچے ایک چمکتی ہوئی پینسل ملی!", who="mama", act="surprised")],
+          bg="living", trans="none", fx=[[0.5, "sparkles", 0.5, 0.5]], sfx=[[0.5, "twinkle"]])
+    s.add([N("उसने हवा में आइसक्रीम बनाई... और आइसक्रीम सच में आ गई!", "اس نے ہوا میں آئس کریم بنائی... اور آئس کریم سچ میں آ گئی!", who="mama", act="jump"),
+           M("वाह! जादुई पेंसिल!", "واہ! جادوئی پینسل!", "jump"), cliff(1)],
+          bg="living", props=[s.P("ice_cream", 0.5, y=0.45, size=0.1, start=2.2, motion="float")], sfx=[[2.2, "tada"]], fx=[[2.2, "stars", 0.5, 0.45]])
+
+
+def pencil_2(s):
+    s.add([K("अब मैं बनाऊँगा... पहाड़ जितना बड़ा केक!", "اب میں بناؤں گا... پہاڑ جتنا بڑا کیک!", "laugh")], bg="living", trans="none")
+    s.add([N("केक बड़ा होता गया... बड़ा... और बड़ा!", "کیک بڑا ہوتا گیا... بڑا... اور بڑا!", who="munna", act="surprised"),
+           M("इतना बड़ा? ये तो गिरने वाला है!", "اتنا بڑا؟ یہ تو گرنے والا ہے!", "shake"), cliff(2)],
+          bg="living", props=[s.P("cake", 0.5, size=0.06 + 0.06 * i, color="pink", start=0.3 + i * 0.9, end=1.2 + i * 0.9 if i < 3 else None) for i in range(4)],
+          sfx=[[0.3 + i * 0.9, "boing"] for i in range(4)])
+
+
+def pencil_3(s):
+    s.add([N("धप्प! केक गिरा, और दोनों क्रीम में लथपथ!", "دھپ! کیک گرا، اور دونوں کریم میں لت پت!", who="mama", act="surprised"),
+           M("हाहा! तुम तो क्रीम का भूत लग रहे हो!", "ہاہا! تم تو کریم کے بھوت لگ رہے ہو!", "laugh")],
+          bg="living", trans="none", sfx=[[0.1, "drop"]], fx=[[0.2, "stars", 0.5, 0.5]])
+    s.add([N("मामा ने धोने के लिए बादल बनाया... और घर में बारिश होने लगी!", "ماما نے دھونے کے لیے بادل بنایا... اور گھر میں بارش ہونے لگی!", who="mama", act="shiver"), cliff(3)],
+          bg="rain", props=[s.P("cloud", 0.5, y=0.25, size=0.14, motion="float")], sfx=[[1.6, "shock", 0.6]])
+
+
+def pencil_4(s):
+    s.add([N("मुन्ना ने पेंसिल ली, और बनाया... एक हँसता हुआ सूरज!", "منا نے پینسل لی، اور بنایا... ایک ہنستا ہوا سورج!", who="munna", act="nod"),
+           N("बारिश रुकी, और निकला इंद्रधनुष!", "بارش رکی، اور نکلی قوس قزح!", who="munna", act="jump")],
+          bg="garden", trans="none", props=[s.P("sun_face", 0.25, y=0.22, size=0.1), s.P("rainbow", 0.6, y=0.3, size=0.18, start=2.4)],
+          sfx=[[2.4, "tada"]], fx=[[2.4, "sparkles", 0.6, 0.3]])
+    s.add([K("अगली बार... छोटा सा केक बनाऊँगा!", "اگلی بار... چھوٹا سا کیک بناؤں گا!", "laugh"),
+           N("दोनों हँस पड़े!", "دونوں ہنس پڑے!", who="munna", act="laugh")], bg="garden", props=[s.P("cake", 0.5, size=0.06, color="pink")])
+    s.add([N(*s.moral, who="munna", act="nod")], bg="garden", fx=[[0.3, "hearts", 0.5, 0.4]])
+
+
+# ============================================================ 5. Chhupan Chhupai (hide and seek)
+def hide_1(s):
+    s.add([N("आज छुपन छुपाई! मुन्ना ने गिनती शुरू की: एक, दो, तीन...", "آج چھپن چھپائی! منا نے گنتی شروع کی: ایک، دو، تین...", who="munna", act="nod")],
+          bg="living", trans="none")
+    s.add([K("मैं ऐसी जगह छुपूँगा, कोई ढूँढ ही नहीं पाएगा!", "میں ایسی جگہ چھپوں گا، کوئی ڈھونڈ ہی نہیں پائے گا!", "laugh"),
+           N("और मामा भाग गया!", "اور ماما بھاگ گیا!"), cliff(1)],
+          bg="living", pos=[[[0, 0.4]], [[0, 0.6], [2.0, 0.62], [3.6, 1.25]]], acts={"mama": [[2.0, "walk"]]}, sfx=[[2.2, "whoosh"]])
+
+
+def hide_2(s):
+    s.add([M("आठ, नौ, दस! आ रही हूँ!", "آٹھ، نو، دس! آ رہی ہوں!", "jump"),
+           N("पर्दे के पीछे? नहीं! बिस्तर के नीचे? नहीं!", "پردے کے پیچھے؟ نہیں! بستر کے نیچے؟ نہیں!", who="munna", act="shake")],
+          who=["munna"], bg="bedroom", trans="none", props=[s.P("toybox", 0.75, size=0.13, color="orange")])
+    s.add([M("मामा कहाँ गया? मामा!", "ماما کہاں گیا؟ ماما!", "sad"), cliff(2)], who=["munna"], bg="bedroom",
+          props=[s.P("toybox", 0.75, size=0.13, color="orange")])
+
+
+def hide_3(s):
+    s.add([N("अब अम्मी और अब्बू भी ढूँढने लगे! पूरा घर छान मारा!", "اب امی اور ابو بھی ڈھونڈنے لگے! پورا گھر چھان مارا!", who="munna", act="surprised")],
+          who=["munna"], bg="living", trans="none", sfx=[[0.6, "whoosh"]])
+    s.add([N("तभी खिलौनों के डिब्बे से आवाज़ आई... ख़र्र... ख़र्र...", "تبھی کھلونوں کے ڈبے سے آواز آئی... خرر... خرر...", who="munna", act="surprised"), cliff(3)],
+          who=["munna"], bg="bedroom", props=[s.P("toybox", 0.7, size=0.13, color="orange", motion="bounce")], sfx=[[0.4, "shock", 0.7]])
+
+
+def hide_4(s):
+    s.add([N("डिब्बा खुला, और अंदर मामा मज़े से सो रहा था!", "ڈبہ کھلا، اور اندر ماما مزے سے سو رہا تھا!", who="mama", act="sleep"),
+           K("क्या... मैं जीत गया?", "کیا... میں جیت گیا؟", "surprised"),
+           M("हाँ, सोने के चैंपियन!", "ہاں، سونے کے چیمپئن!", "laugh")],
+          bg="bedroom", trans="none", props=[s.P("toybox", 0.78, size=0.13, color="orange")], fx=[[0.5, "stars", 0.5, 0.4]])
+    s.add([N("सब हँस पड़े!", "سب ہنس پڑے!", who="mama", act="laugh"), N(*s.moral, who="munna", act="nod")], bg="bedroom",
+          fx=[[0.3, "hearts", 0.5, 0.4]])
+
+
 # ============================================================ the series
 # id: title (roman, hi, ur), thumb word, category, moral (hi, ur), the prop the tags/description talk about, parts
 SERIES = {
@@ -168,8 +236,24 @@ SERIES = {
                ("पार्ट 3! साया सामने आ गया!", "پارٹ 3! سایہ سامنے آ گیا!"),
                ("पार्ट 4! जंगल का डरपोक राजा!", "پارٹ 4! جنگل کا ڈرپوک راجا!")],
         thing="banana", parts=[park_1, park_2, park_3, park_4]),
+    "jadui_pencil": dict(
+        title=("Jadui Pencil!", "जादुई पेंसिल!", "جادوئی پینسل!"), thumb="JADU!", category="funny-magic",
+        moral=("जादू हो या न हो, हर काम सोच समझ के करो!", "جادو ہو یا نہ ہو، ہر کام سوچ سمجھ کے کرو!"),
+        hooks=[("रुको! ये पेंसिल जादुई है!", "رکو! یہ پینسل جادوئی ہے!"),
+               ("पार्ट 2! सबसे बड़ा केक!", "پارٹ 2! سب سے بڑا کیک!"),
+               ("पार्ट 3! धप्प! केक गिर गया!", "پارٹ 3! دھپ! کیک گر گیا!"),
+               ("पार्ट 4! घर में बारिश!", "پارٹ 4! گھر میں بارش!")],
+        thing="cake", parts=[pencil_1, pencil_2, pencil_3, pencil_4]),
+    "chhupan": dict(
+        title=("Mama Kahan Chhupa?", "मामा कहाँ छुपा?", "ماما کہاں چھپا؟"), thumb="KAHAN HAI?", category="funny-game",
+        moral=("खेल में ऐसी जगह मत छुपो जहाँ से निकल न सको, और बड़ों को बताओ!", "کھیل میں ایسی جگہ مت چھپو جہاں سے نکل نہ سکو، اور بڑوں کو بتاؤ!"),
+        hooks=[("रुको! आज का खेल, छुपन छुपाई!", "رکو! آج کا کھیل، چھپن چھپائی!"),
+               ("पार्ट 2! मामा कहाँ गया?", "پارٹ 2! ماما کہاں گیا؟"),
+               ("पार्ट 3! डिब्बे से आवाज़!", "پارٹ 3! ڈبے سے آواز!"),
+               ("पार्ट 4! मिल गया मामा!", "پارٹ 4! مل گیا ماما!")],
+        thing="toybox", parts=[hide_1, hide_2, hide_3, hide_4]),
 }
-ORDER = ["school_bhoot", "cake_chor", "park_bhalu"]
+ORDER = ["school_bhoot", "cake_chor", "jadui_pencil", "park_bhalu", "chhupan"]
 
 
 def build(s, sid, n):

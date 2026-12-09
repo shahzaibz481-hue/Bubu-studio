@@ -103,6 +103,42 @@ def render_video(cfg, story, path, fmt, scene_range=None, crf=21, budget_s=None,
     return engine.render(story, path, fmt, scene_range, crf=crf)
 
 
+MAX_UPLOAD_MB = 280  # vidIQ takes videos up to 299 MB
+
+
+def to_4k(cfg, path):
+    """Owner (10 Dec 2026): 4K. The free machines cannot render 3D at 4K, so the finished 1080p video is upscaled to
+    2160p (lanczos), lightly sharpened, with a soft cinematic vignette. YouTube streams 4K uploads at a much higher
+    bitrate (VP9/AV1), so the picture looks sharper on every screen. Kept only if it worked and stays under the
+    upload limit; otherwise the 1080p file stays."""
+    if not cfg.get("output_4k", True) or not os.path.exists(path):
+        return path
+    tmp = path[:-4] + ".4k.mp4"
+    try:
+        w, h = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0", path],
+                              capture_output=True, text=True, check=True).stdout.strip().split(",")[:2]
+        w, h = int(w), int(h)
+        if max(w, h) >= 3840:
+            return path
+        W, H = (3840, 2160) if w >= h else (2160, 3840)
+        vf = f"scale={W}:{H}:flags=lanczos,unsharp=5:5:0.6:5:5:0.0,vignette=angle=PI/10:mode=forward"
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", path, "-vf", vf, "-c:v", "libx264", "-preset", "veryfast", "-crf", "22",
+                        "-maxrate", "11M", "-bufsize", "22M", "-pix_fmt", "yuv420p", "-c:a", "copy", "-movflags", "+faststart", tmp],
+                       check=True, timeout=2400)
+        mb = os.path.getsize(tmp) / 1e6
+        if mb > MAX_UPLOAD_MB:
+            print(f"4k {os.path.basename(path)}: {mb:.0f} MB is over the upload limit, keeping 1080p")
+            os.remove(tmp)
+            return path
+        os.replace(tmp, path)
+        print(f"4k {os.path.basename(path)}: {W}x{H}, {mb:.0f} MB")
+    except Exception as e:  # never lose a video over the upscale
+        print("4k skipped:", repr(e)[:200])
+        if os.path.exists(tmp):
+            os.remove(tmp)
+    return path
+
+
 def weekly_compilation(out, max_min=30):
     """Sunday: the week's main episodes back to back (up to ~30 min) for long watch time. -> (file, chapters, seconds)"""
     d = load(os.path.join(ROOT, "docs", "batches.json"), {})
@@ -127,10 +163,12 @@ def weekly_compilation(out, max_min=30):
     lst = os.path.join(out, "wk", "list.txt")
     open(lst, "w").write("".join(f"file '{p}'\n" for p in parts))
     dst = os.path.join(out, "weekly.mp4")
-    r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", dst])
-    if r.returncode:  # different encodings: join by re-encoding
-        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lst, "-c:v", "libx264", "-preset", "veryfast",
-                        "-crf", "24", "-c:a", "aac", "-b:a", "128k", dst], check=True)
+    sizes = {subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0", p],
+                            capture_output=True, text=True).stdout.strip() for p in parts}
+    r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", dst]) if len(sizes) == 1 else None
+    if r is None or r.returncode:  # different encodings or sizes (1080p and 4K weeks): join by re-encoding at 1080p (upload limit)
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lst, "-vf", "scale=1920:1080:flags=lanczos,setsar=1",
+                        "-c:v", "libx264", "-preset", "veryfast", "-crf", "24", "-c:a", "aac", "-b:a", "128k", dst], check=True)
     return "weekly.mp4", chapters, t
 
 
@@ -210,6 +248,7 @@ def make_munna_batch(cfg, brand, today, batch, seed, seed_bump, history, out, vo
     # Editor
     files = {}
     render_video(cfg, main, os.path.join(out, "main.mp4"), "long", crf=24, budget_s=float(cfg.get("budget_main_s", 9000)), key="main")
+    to_4k(cfg, os.path.join(out, "main.mp4"))
     files["main"] = "main.mp4"
     srts = {"main": narrate.timed_lines(main, "long")}
     wk = None
@@ -224,6 +263,7 @@ def make_munna_batch(cfg, brand, today, batch, seed, seed_bump, history, out, vo
             break
         key = f"short{i + 1}"
         render_video(cfg, st, os.path.join(out, key + ".mp4"), "short", budget_s=float(cfg.get("budget_short_s", 1500)), key=key)
+        to_4k(cfg, os.path.join(out, key + ".mp4"))
         files[key] = key + ".mp4"
         srts[key] = narrate.timed_lines(st, "short")
         story_of[key] = st
