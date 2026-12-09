@@ -23,6 +23,8 @@ jobs:
           pip install -q "protobuf<5"
           python -c "import torch, torchaudio, parler_tts; print('torch', torch.__version__, 'torchaudio', torchaudio.__version__)"
       - run: python tools/parler_samples.py
+        env:  # the model page asks for a free Hugging Face account that accepted its terms (owner's read token as a secret)
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
       - env: { GH_TOKEN: "${{ github.token }}" }
         run: |
           gh release delete parler-samples -y --cleanup-tag || true

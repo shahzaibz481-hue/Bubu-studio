@@ -74,6 +74,9 @@ def main():
     from parler_tts import ParlerTTSForConditionalGeneration
     from transformers import AutoTokenizer
     t0 = time.time()
+    if not os.environ.get("HF_TOKEN"):
+        sys.exit("HF_TOKEN missing: the Indic Parler-TTS page is gated (free Hugging Face account + accept its terms + read token "
+                 "saved as the GitHub secret HF_TOKEN).")
     model = ParlerTTSForConditionalGeneration.from_pretrained(MODEL).to("cpu")
     tok = AutoTokenizer.from_pretrained(MODEL)
     dtok = AutoTokenizer.from_pretrained(model.config.text_encoder._name_or_path)

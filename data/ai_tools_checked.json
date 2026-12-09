@@ -6,8 +6,8 @@
    "checked": "2026-12-09",
    "what": "Open-source text-to-speech for Indian languages; the voice is described in words (gender, pitch, pace, young speaker). Hindi has named speakers; Urdu is in the official list but no Urdu speaker voices are documented.",
    "cost": "free, Apache 2.0, 0.9B model, runs on CPU (slow) - could run on the free GitHub machines",
-   "owner_needs": "nothing (no account) - only to listen to samples and pick",
-   "verdict": "PROPOSED to owner 2026-12-09: make voice samples for Munna and Mama on GitHub for him to compare with today's Edge voices. Child-voice quality not confirmed by the model page.",
+   "owner_needs": "free Hugging Face account, accept the model's terms on its page, make a Read token, save it in GitHub as secret HF_TOKEN",
+   "verdict": "Owner said 'add kro' (9 Dec). Workflow parler-samples.yml added and tested on GitHub: install works (CPU torch), but the model download is gated (401): needs a free Hugging Face account that accepts the model's terms + a read token saved as GitHub secret HF_TOKEN. Waiting for the owner.",
    "source": "https://huggingface.co/ai4bharat/indic-parler-tts"
   },
   {
