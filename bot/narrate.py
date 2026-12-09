@@ -10,6 +10,7 @@ as a fallback and the batch is flagged so the owner knows before approving.
 import asyncio
 import hashlib
 import re
+import time
 import os
 import shutil
 import subprocess
@@ -272,13 +273,21 @@ class Voice:
         if not os.path.exists(wav):
             mp3 = wav[:-4] + ".mp3"
             ok = False
-            for _ in range(3):
+            # 9 Dec 2026: the service sometimes drops a line ("closed the connection before sending any audio");
+            # wait a little longer each time, then try the same words without odd punctuation, then a sister voice,
+            # before the robot backup voice is ever used
+            simple = re.sub(r"[^\w\s,.!?।؟،'-]", "", text).strip() or text
+            alt = {"hi-IN-MadhurNeural": "hi-IN-SwaraNeural", "hi-IN-SwaraNeural": "hi-IN-MadhurNeural",
+                   "ur-PK-UzmaNeural": "ur-IN-GulNeural", "ur-PK-AsadNeural": "ur-IN-SalmanNeural"}.get(vo, vo)
+            tries = [(text, vo)] * 4 + [(simple, vo), (simple, vo), (simple, alt), (simple, alt)]
+            for i, (tx, vv) in enumerate(tries):
                 try:
-                    ok = self._edge(text, mp3, vo, ra, pi)
+                    ok = self._edge(tx, mp3, vv, ra, pi)
                 except Exception as e:  # network / service hiccup
-                    print("tts retry:", e)
+                    print("tts retry:", str(e)[:120])
                 if ok:
                     break
+                time.sleep(min(8.0, 1.0 + 1.5 * i))
             if ok:
                 af = voice_filter(kid)
                 subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", mp3, "-af", af, "-ac", "1", "-ar", "44100", wav], check=True)
