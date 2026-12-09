@@ -1,0 +1,23 @@
+{
+ "about": "Free AI tools checked for Bubu Toons (closer to the official picture, more natural voices). Nothing here is added or signed up for without the owner's OK. Updated by the daily improvement run.",
+ "tools": [
+  {
+   "name": "Indic Parler-TTS (AI4Bharat)",
+   "checked": "2026-12-09",
+   "what": "Open-source text-to-speech for Indian languages; the voice is described in words (gender, pitch, pace, young speaker). Hindi has named speakers; Urdu is in the official list but no Urdu speaker voices are documented.",
+   "cost": "free, Apache 2.0, 0.9B model, runs on CPU (slow) - could run on the free GitHub machines",
+   "owner_needs": "nothing (no account) - only to listen to samples and pick",
+   "verdict": "PROPOSED to owner 2026-12-09: make voice samples for Munna and Mama on GitHub for him to compare with today's Edge voices. Child-voice quality not confirmed by the model page.",
+   "source": "https://huggingface.co/ai4bharat/indic-parler-tts"
+  },
+  {
+   "name": "Seed-VC (zero-shot voice conversion)",
+   "checked": "2026-12-09",
+   "what": "Turns a voice into another voice from a 1-30 s reference clip, no training.",
+   "cost": "free/open source; licence not stated on the README page read today (needs checking before any use); GPU recommended",
+   "owner_needs": "a reference child-voice clip recorded with consent (e.g. a family child) - privacy and consent questions",
+   "verdict": "not proposed yet: licence unclear, needs a real child's voice; revisit only if the owner wants to record one",
+   "source": "https://raw.githubusercontent.com/Plachtaa/seed-vc/main/README.md"
+  }
+ ]
+}

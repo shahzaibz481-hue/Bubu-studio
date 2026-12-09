@@ -29,6 +29,48 @@ RIGS = {
 }
 
 
+# skin colour of the official picture (CHARACTERS.md), as hue (0..1), saturation and value in sRGB
+SKIN = {"munna": (0.035, 0.30, 1.0), "mama": (0.06, 0.38, 0.96)}
+
+
+def _tone(body, key):
+    """Colours closer to the official picture (Dec 9): the scan's skin is too orange and a little dark, its clothes a
+    little dull. Skin-coloured points move to the bible's skin tone (keeping their light and shade), the rest get a bit
+    more colour. Done in memory on load; the .blend stays as TripoSR made it."""
+    import numpy as np
+    if not body.data.color_attributes:
+        return
+    ca = body.data.color_attributes[0]
+    n = len(ca.data)
+    c = np.empty(n * 4, dtype=np.float32)
+    ca.data.foreach_get("color", c)
+    c = c.reshape(n, 4)
+    lin = np.clip(c[:, :3], 0, 1)
+    s_ = np.where(lin <= 0.0031308, lin * 12.92, 1.055 * lin ** (1 / 2.4) - 0.055)
+    mx, mn = s_.max(1), s_.min(1)
+    v = mx
+    d = np.maximum(mx - mn, 1e-6)
+    s = np.where(mx > 0, (mx - mn) / np.maximum(mx, 1e-6), 0)
+    r, g, b = s_[:, 0], s_[:, 1], s_[:, 2]
+    h = np.where(mx == r, ((g - b) / d) % 6, np.where(mx == g, (b - r) / d + 2, (r - g) / d + 4)) / 6.0
+    th, ts, tv = SKIN[key]
+    skin = (h < 0.1) & (s > 0.12) & (s < 0.62) & (v > 0.5)
+    # soft edge so shadows on the skin blend in
+    w = np.clip((v - 0.5) / 0.15, 0, 1) * skin
+    h2 = h + (th - h) * w
+    s2 = np.where(skin, s + (s * ts / 0.36 - s) * w, np.minimum(1.0, s * 1.15))
+    v2 = np.where(skin, np.minimum(1.0, v + (v * tv / 0.86 - v) * w), np.where(v > 0.3, np.minimum(1.0, v * 1.04), v))
+    # hsv -> rgb
+    i = np.floor(h2 * 6).astype(int) % 6
+    f = h2 * 6 - np.floor(h2 * 6)
+    p, q, t = v2 * (1 - s2), v2 * (1 - f * s2), v2 * (1 - (1 - f) * s2)
+    out = np.select([i[:, None] == k for k in range(6)],
+                    [np.stack(x, 1) for x in ((v2, t, p), (q, v2, p), (p, v2, t), (p, q, v2), (t, p, v2), (v2, p, q))])
+    out = np.where(out <= 0.04045, out / 12.92, ((out + 0.055) / 1.055) ** 2.4)
+    c[:, :3] = out
+    ca.data.foreach_set("color", c.ravel())
+
+
 def available(key):
     return os.path.exists(os.path.join(ASSETS, key + ".blend"))
 
@@ -119,6 +161,16 @@ class ScanActor:
             for n, x in w.items():
                 if x > 0.01:
                     groups[n].add([v.index], x, "REPLACE")
+        if not body.data.get("bubu_toned"):
+            _tone(body, key)
+            body.data["bubu_toned"] = 1
+        for m_ in body.data.materials:  # a soft glow of the model's own colours: bright cartoon skin and clothes in the shade
+            nt = getattr(m_, "node_tree", None)
+            bs = nt.nodes.get("Principled BSDF") if nt else None
+            vc = next((n_ for n_ in nt.nodes if n_.bl_idname == "ShaderNodeVertexColor"), None) if nt else None
+            if bs and vc and not bs.inputs["Emission Color"].is_linked:
+                nt.links.new(vc.outputs["Color"], bs.inputs["Emission Color"])
+                bs.inputs["Emission Strength"].default_value = float(os.environ.get("BUBU_SCAN_GLOW", "0.18"))
         self.eye_parts = self._eyes(body, H)
         mod = body.modifiers.new("rig", "ARMATURE"); mod.object = rig
         body.parent = rig
@@ -168,12 +220,21 @@ class ScanActor:
             rot = n.to_track_quat("-Y", "Z")
             n = (n + Vector((0, -1, 0))).normalized()  # face the front: the scan surface can tilt
             rot = n.to_track_quat("-Y", "Z")
-            C = at + n * (er * 0.3)
-            parts += [BC._place(f"{self.key}_seW{s_}", C, rot, (0, 0, 0), (er, er * 0.6, er * 1.1), white, 32),
-                      BC._place(f"{self.key}_seI{s_}", C, rot, (0, -er * 0.62, -er * 0.04), (er * 0.76, er * 0.1, er * 0.86), iris, 32),
-                      BC._place(f"{self.key}_seP{s_}", C, rot, (0, -er * 0.69, -er * 0.04), (er * 0.4, er * 0.06, er * 0.46), dark, 24),
-                      BC._place(f"{self.key}_seS{s_}", C, rot, (-er * 0.26, -er * 0.75, er * 0.3), (er * 0.2, er * 0.04, er * 0.2), shine, 16),
-                      BC._arc(f"{self.key}_seL{s_}", C + rot @ Vector((0, -er * 0.5, -er * 0.05)), rot, er * 1.0, er * 0.06, er * 0.35, liner)]
+            C = at + n * (er * 0.08)  # Dec 9: set into the face (they stood out like stuck-on buttons)
+            # big dark-brown iris that fills the eye like the official picture (only a little white shows), two shines,
+            # a thick dark lash line along the top
+            parts += [BC._place(f"{self.key}_seW{s_}", C, rot, (0, 0, 0), (er, er * 0.42, er * 1.1), white, 32),
+                      BC._place(f"{self.key}_seI{s_}", C, rot, (0, -er * 0.36, -er * 0.06), (er * 0.9, er * 0.1, er * 0.97), iris, 32),
+                      BC._place(f"{self.key}_seP{s_}", C, rot, (0, -er * 0.44, -er * 0.06), (er * 0.46, er * 0.05, er * 0.52), dark, 24),
+                      BC._place(f"{self.key}_seS{s_}", C, rot, (-er * 0.28, -er * 0.5, er * 0.32), (er * 0.22, er * 0.04, er * 0.22), shine, 16),
+                      BC._place(f"{self.key}_seT{s_}", C, rot, (er * 0.3, -er * 0.5, -er * 0.34), (er * 0.1, er * 0.03, er * 0.1), shine, 12),
+                      BC._arc(f"{self.key}_seL{s_}", C + rot @ Vector((0, -er * 0.22, -er * 0.02)), rot, er * 1.02, er * 0.11, er * 0.3, liner)]
+            if self.key == "munna":  # two little lashes at the outer corner
+                for j, (dz, ang) in enumerate(((0.62, 0.55), (0.35, 0.95))):
+                    o = BC._place(f"{self.key}_seLash{s_}{j}", C, rot, (s_ * er * 0.98, -er * 0.2, er * dz), (er * 0.26, er * 0.05, er * 0.07), liner, 12)
+                    from mathutils import Quaternion
+                    o.rotation_quaternion = rot @ Quaternion((0, 1, 0), s_ * ang)
+                    parts.append(o)
         self.eye_scale = [tuple(o.scale) for o in parts]
         return parts
 

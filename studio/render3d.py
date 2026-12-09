@@ -72,6 +72,79 @@ def mat(color, rough=0.5, emit=0.0, metal=0.0, coat=0.0, alpha=1.0, sss=0.0, she
     return m
 
 
+def tex_mat(c1, c2, scale=6.0, rough=0.9, detail=3.0, emit=0.0, kind="noise"):
+    """Dec 9: a surface with soft colour variation (grass, path, sky gradient) instead of one flat colour."""
+    key = ("tex", c1, c2, scale, rough, detail, emit, kind)
+    if key in _MATS:
+        return _MATS[key]
+    m = bpy.data.materials.new(f"t{len(_MATS)}")
+    m.use_nodes = True
+    nt = m.node_tree
+    b = nt.nodes["Principled BSDF"]
+    b.inputs["Roughness"].default_value = rough
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    ramp = nt.nodes.new("ShaderNodeValToRGB")
+    ramp.color_ramp.elements[0].color = hexc(c1)
+    ramp.color_ramp.elements[1].color = hexc(c2)
+    if kind == "gradient":  # along the object's local Y (a sky plane stood up: bottom -> top)
+        sep = nt.nodes.new("ShaderNodeSeparateXYZ")
+        mr = nt.nodes.new("ShaderNodeMapRange")
+        mr.inputs["From Min"].default_value, mr.inputs["From Max"].default_value = -0.065, 0.03  # horizon .. high sky as the camera sees it
+        nt.links.new(tc.outputs["Object"], sep.inputs["Vector"])
+        nt.links.new(sep.outputs["Y"], mr.inputs["Value"])
+        nt.links.new(mr.outputs["Result"], ramp.inputs["Fac"])
+    else:
+        nz = nt.nodes.new("ShaderNodeTexNoise")
+        nz.inputs["Scale"].default_value = scale
+        nz.inputs["Detail"].default_value = detail
+        nt.links.new(tc.outputs["Object"], nz.inputs["Vector"])
+        nt.links.new(nz.outputs["Fac"], ramp.inputs["Fac"])
+        ramp.color_ramp.elements[0].position = 0.35
+        ramp.color_ramp.elements[1].position = 0.65
+    nt.links.new(ramp.outputs["Color"], b.inputs["Base Color"])
+    if emit:
+        nt.links.new(ramp.outputs["Color"], b.inputs["Emission Color"])
+        b.inputs["Emission Strength"].default_value = emit
+    m.diffuse_color = hexc(c1)
+    _MATS[key] = m
+    return m
+
+
+def parts_mesh(name, parts, mats):
+    """One mesh made of several smooth ellipsoids/boxes (a flower, a picket): built once, then shared by many objects
+    (instances render as fast as one). parts: (kind 'ball'|'box', (x,y,z), (sx,sy,sz), material index, rot_z)."""
+    import bmesh
+    from mathutils import Matrix
+    bm = bmesh.new()
+    from mathutils import Euler
+    for kind, loc, sc, mi, rz in parts:
+        R = Euler(rz if isinstance(rz, (tuple, list)) else (0.0, 0.0, rz)).to_matrix().to_4x4()
+        M = Matrix.Translation(loc) @ R @ Matrix.Diagonal((sc[0], sc[1], sc[2], 1.0))
+        before = set(bm.faces)
+        if kind == "ball":
+            bmesh.ops.create_uvsphere(bm, u_segments=12, v_segments=8, radius=1.0, matrix=M)
+        else:
+            bmesh.ops.create_cube(bm, size=2.0, matrix=M)
+        for f in set(bm.faces) - before:
+            f.material_index = mi
+            f.smooth = kind == "ball"
+    me = bpy.data.meshes.new(name)
+    bm.to_mesh(me)
+    bm.free()
+    for m_ in mats:
+        me.materials.append(m_)
+    return me
+
+
+def inst(name, me, loc, rz=0.0, s=1.0, rx=0.0):
+    o = bpy.data.objects.new(name, me)
+    bpy.context.scene.collection.objects.link(o)
+    o.location = loc
+    o.rotation_euler = (rx, 0, rz)
+    o.scale = (s, s, s)
+    return o
+
+
 def _new(obj, name, parent=None, material=None):
     obj.name = name
     if parent is not None:
@@ -504,6 +577,9 @@ class Animal:
 OUTDOOR = ("meadow", "park", "night", "beach", "rain", "snow", "street", "garden", "jungle", "party_outdoor")
 
 
+FLOOR2 = {"#C79A6A": "#D9AE78", "#CDB79A": "#DCC6A8", "#C9A27A": "#D8B38A", "#D9A066": "#E8B87E", "#D6B48A": "#E2C29A"}
+
+
 class Sets:
     def __init__(self, seed):
         self.rng = random.Random(seed)
@@ -519,8 +595,8 @@ class Sets:
     # building blocks
     def tree(self, n, x, y, h=3.2, dark=False):
         cyl(f"{n}_trunk", 0.16 * h / 3, h * 0.55, (x, y, h * 0.275), None, mat("#6B4A2E", 0.9), r2=0.1 * h / 3)
-        greens = ("#2F6B34", "#3E8440", "#4E9A4A", "#63AE57") if not dark else ("#1F4F2A", "#2A6234", "#357440")
-        for k in range(6):
+        greens = ("#3C9A3E", "#4FB443", "#66C447", "#86D14E") if not dark else ("#1F4F2A", "#2A6234", "#357440")  # Dec 9: sunny greens
+        for k in range(7):
             c = greens[k % len(greens)]
             ball(f"{n}_leaf{k}", h * self.rng.uniform(0.2, 0.28), (x + self.rng.uniform(-0.45, 0.45) * h / 3, y + self.rng.uniform(-0.3, 0.3),
                  h * (0.62 + self.rng.uniform(0, 0.25))), (1, 1, 0.9), None, mat(c, 0.85), seg=16)
@@ -537,13 +613,14 @@ class Sets:
             ball(f"{n}_c{k}", s * self.rng.uniform(0.6, 0.9), (x + (k - 1.5) * s * 0.8, y, z + self.rng.uniform(-0.2, 0.2) * s), (1, 0.6, 0.75), None,
                  mat("#FFFFFF", 0.9, emit=0.35), seg=14)
 
-    def ground(self, n, color, size=80):
+    def ground(self, n, color, size=80, color2=None):
         bpy.ops.mesh.primitive_plane_add(size=size, location=(0, size / 2 - 12, 0))
-        _new(bpy.context.object, n, None, mat(color, 0.9))
+        _new(bpy.context.object, n, None, tex_mat(color, color2, 0.35, 0.9) if color2 else mat(color, 0.9))
 
-    def sky(self, n, top="#45AEFF", sun=True, clouds=True):
+    def sky(self, n, top="#45AEFF", sun=True, clouds=True, low=None):
         bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 40, 10), rotation=(math.pi / 2, 0, 0))
-        o = _new(bpy.context.object, n + "_sky", None, mat(top, 1.0, emit=1.0))
+        m_ = tex_mat(low, top, rough=1.0, emit=1.0, kind="gradient") if low else mat(top, 1.0, emit=1.0)  # Dec 9: deep blue above, light at the horizon
+        o = _new(bpy.context.object, n + "_sky", None, m_)
         o.scale = (240, 160, 1)  # tall enough that low camera angles never see past its top edge
         if sun:
             ball(n + "_sun", 2.2, (16, 38, 17), (1, 1, 1), None, mat("#FFE066", 0.5, emit=6.0))
@@ -551,17 +628,109 @@ class Sets:
             for i in range(5):
                 self.cloud(f"{n}_cl{i}", -24 + i * 12 + self.rng.uniform(-3, 3), 34, 11 + self.rng.uniform(-2, 4), 2.0)
 
-    def hills(self, n, c1="#8BDB82", c2="#6CCB64"):
+    def hills(self, n, c1="#7ED957", c2="#5CC74A"):
         for i in range(6):
             ball(f"{n}_hill{i}", 1, (-30 + i * 12, 28, -2), (11, 4, 4.2 + self.rng.uniform(0, 1.5)), None, mat(c1 if i % 2 else c2, 0.9), seg=24)
 
+    FLOWER_COLS = ("#FF4F9A", "#FFD21F", "#FFFFFF", "#A86BFF", "#FF7A2E", "#FF3B4E", "#5FA8FF")
+
+    def flower_mesh(self, col):
+        """A real little flower (5 petals around a yellow centre, on a stem with two leaves), shared by all flowers of
+        that colour. It faces the camera a little (it is tilted when placed)."""
+        if not hasattr(self, "_fm"):
+            self._fm = {}
+        if col not in self._fm:
+            centre = "#FFB400" if col != "#FFD21F" else "#E8590C"
+            parts = [("ball", (0, 0, 0), (0.045, 0.045, 0.03), 1, 0.0)]
+            for k in range(5):
+                a = k / 5 * math.tau
+                parts.append(("ball", (math.cos(a) * 0.065, math.sin(a) * 0.065, -0.005), (0.06, 0.036, 0.016), 0, a))
+            parts += [("box", (0, 0.06, -0.16), (0.008, 0.008, 0.16), 2, 0.0),
+                      ("ball", (0.05, 0.08, -0.22), (0.06, 0.02, 0.016), 2, (0.0, -0.5, 0.0)),
+                      ("ball", (-0.05, 0.08, -0.17), (0.06, 0.02, 0.016), 2, (0.0, 0.5, 0.0))]
+            self._fm[col] = parts_mesh("flower_" + col, parts, [mat(col, 0.55, sheen=0.3), mat(centre, 0.6), mat("#3E9B35", 0.7)])
+        return self._fm[col]
+
     def flowers(self, n, count=110, area=(-9, 9, -2.5, 3)):  # owner: colourful
-        cols = ("#FF6FAE", "#FFD43B", "#FFFFFF", "#B98CFF", "#FF8A3D")
-        for i in range(count):
+        """Dec 9: real flowers in little clumps (the reference picture is full of them), not coloured pebbles."""
+        cols = self.FLOWER_COLS
+        i = 0
+        for c in range(count // 5):
             x, y = self.rng.uniform(area[0], area[1]), self.rng.uniform(area[2], area[3])
             if (abs(x) < 5.5 and -1.5 < y < 1.2) or abs(x) < 1.8:  # not where the kids stand, not on the path
                 continue
-            ball(f"{n}_fl{i}", 0.1, (x, y, 0.08), (1, 1, 0.55), None, mat(cols[i % len(cols)], 0.45), seg=10)
+            col = cols[c % len(cols)]
+            for k in range(self.rng.randint(3, 6)):
+                inst(f"{n}_fl{i}", self.flower_mesh(col), (x + self.rng.uniform(-0.35, 0.35), y + self.rng.uniform(-0.25, 0.25), 0.3 + self.rng.uniform(-0.06, 0.08)),
+                     self.rng.uniform(-0.5, 0.5), self.rng.uniform(1.1, 1.6), rx=1.0)
+                i += 1
+
+    def flower_bed(self, n, x0, x1, y, depth=0.8, density=9.0):
+        """A bed of leafy mounds covered in flowers of many colours (along a fence or a house)."""
+        if not hasattr(self, "_mound"):
+            self._mound = parts_mesh("mound", [("ball", (dx, dy, 0.0), (0.42, 0.34, 0.3), 0, 0.0) for dx, dy in ((-0.3, 0), (0.3, 0.05), (0, -0.12), (0, 0.15))],
+                                     [tex_mat("#2F8F35", "#5BBF45", 3.0, 0.8)])
+        k = 0
+        x = x0
+        while x < x1:
+            inst(f"{n}_md{k}", self._mound, (x, y + self.rng.uniform(-0.1, 0.1), 0.12), self.rng.uniform(0, 3), self.rng.uniform(0.8, 1.15))
+            x += self.rng.uniform(0.6, 0.85)
+            k += 1
+        for j in range(int((x1 - x0) * density)):
+            col = self.rng.choice(self.FLOWER_COLS)
+            inst(f"{n}_bf{j}", self.flower_mesh(col), (self.rng.uniform(x0, x1), y + self.rng.uniform(-depth / 2, depth / 2) - 0.15, self.rng.uniform(0.42, 0.62)),
+                 self.rng.uniform(-0.6, 0.6), self.rng.uniform(1.2, 1.7), rx=self.rng.uniform(0.8, 1.2))
+
+    def fence(self, n, x0, x1, y, h=1.1, gap=None):
+        """A warm wooden picket fence like the one in the official picture (gap: (a, b) left open for a path)."""
+        if not hasattr(self, "_picket"):
+            wood = tex_mat("#C98A4B", "#E0A764", 9.0, 0.75)
+            self._picket = parts_mesh("picket", [("box", (0, 0, 0.5), (0.075, 0.035, 0.5), 0, 0.0),
+                                                 ("box", (0, 0, 1.0), (0.053, 0.035, 0.053), 0, (0.0, math.pi / 4, 0.0))], [wood])
+            self._rail = parts_mesh("rail", [("box", (0.5, 0, 0), (0.5, 0.03, 0.05), 0, 0.0)], [wood])
+        x, k = x0, 0
+        while x <= x1:
+            if not (gap and gap[0] < x < gap[1]):
+                inst(f"{n}_pk{k}", self._picket, (x, y, 0), 0.0, h)
+            x += 0.26
+            k += 1
+        segs = [(x0, x1)] if not gap else [(x0, gap[0]), (gap[1], x1)]
+        for j, (a, b) in enumerate(segs):
+            for zz in (0.35, 0.78):
+                o = inst(f"{n}_rl{j}_{zz}", self._rail, (a - 0.05, y + 0.05, zz * h))
+                o.scale = (b - a + 0.1, 1, 1)
+
+    def cottage(self, n, x, y, w=8.0, h=3.6):
+        """A small cottage (peach walls, terracotta tiled roof, wooden window and door, a hanging basket of flowers)."""
+        box(n + "_wall", (w, 3.0, h), (x, y + 1.5, h / 2), None, tex_mat("#F7C796", "#F2B882", 1.2, 0.9), bevel=0.05)
+        tiles = bpy.data.materials.new(n + "_tiles"); tiles.use_nodes = True
+        nt = tiles.node_tree; b = nt.nodes["Principled BSDF"]; b.inputs["Roughness"].default_value = 0.7
+        tc = nt.nodes.new("ShaderNodeTexCoord"); wv = nt.nodes.new("ShaderNodeTexWave")
+        wv.wave_type = "BANDS"; wv.bands_direction = "Y"; wv.inputs["Scale"].default_value = 7.0
+        ramp = nt.nodes.new("ShaderNodeValToRGB")
+        ramp.color_ramp.elements[0].color = hexc("#B8492A"); ramp.color_ramp.elements[1].color = hexc("#E9774A")
+        nt.links.new(tc.outputs["Object"], wv.inputs["Vector"]); nt.links.new(wv.outputs["Fac"], ramp.inputs["Fac"])
+        nt.links.new(ramp.outputs["Color"], b.inputs["Base Color"])
+        nt.links.new(ramp.outputs["Color"], b.inputs["Emission Color"]); b.inputs["Emission Strength"].default_value = 0.15  # no dark underside from low angles
+        box(n + "_roof", (w + 0.9, 2.4, 0.18), (x, y + 0.6, h + 0.6), None, tiles, bevel=0.03, rot=(0.55, 0, 0))
+        box(n + "_beam", (w + 0.9, 0.25, 0.22), (x, y - 0.75, h + 0.05), None, mat("#8A5530", 0.7), bevel=0.03)
+        wood = mat("#9A6234", 0.6)
+        for wx in (x - w * 0.28, x + w * 0.22):
+            box(n + f"_win{wx:.1f}", (1.5, 0.12, 1.4), (wx, y - 0.02, h * 0.55), None, wood, bevel=0.03)
+            box(n + f"_glass{wx:.1f}", (1.24, 0.1, 1.16), (wx, y - 0.06, h * 0.55), None, mat("#5FA8E8", 0.1, emit=0.25, coat=1.0), bevel=0)
+            box(n + f"_bar{wx:.1f}", (0.06, 0.13, 1.2), (wx, y - 0.08, h * 0.55), None, wood, bevel=0)
+            box(n + f"_sill{wx:.1f}", (1.7, 0.3, 0.1), (wx, y - 0.15, h * 0.55 - 0.75), None, wood, bevel=0.02)
+        box(n + "_door", (1.1, 0.1, 2.3), (x - 0.1, y - 0.02, 1.15), None, mat("#7A4626", 0.6), bevel=0.04)
+        ball(n + "_knob", 0.05, (x + 0.3, y - 0.1, 1.1), (1, 1, 1), None, mat("#FFD43B", 0.3, metal=0.6), seg=10)
+        # hanging basket
+        bx = x + w * 0.5 - 0.6
+        cyl(n + "_rope", 0.015, 0.7, (bx, y - 0.6, h - 0.1), None, mat("#6B4A2E", 0.8))
+        cyl(n + "_basket", 0.32, 0.3, (bx, y - 0.6, h - 0.6), None, mat("#F3E7D3", 0.7), r2=0.2)
+        for j in range(9):
+            a = j / 9 * math.tau
+            inst(f"{n}_hb{j}", self.flower_mesh(("#FF4F9A", "#A86BFF", "#FFFFFF")[j % 3]), (bx + math.cos(a) * 0.25, y - 0.65 + math.sin(a) * 0.15, h - 0.35),
+                 a, 1.4, rx=1.1)
+        box(n + "_step", (1.6, 0.5, 0.18), (x - 0.1, y - 0.3, 0.09), None, mat("#C9C2B8", 0.9), bevel=0.03)
 
     @staticmethod
     def wallpaper(base, stripe, key):
@@ -584,8 +753,9 @@ class Sets:
         return m
 
     def room(self, n, wall, floor, window=True, sky="#8FD3FF"):
-        self.ground(n + "_floor", floor, 40)
-        WALLS = {"#F3E2C7": ("#FFD8A8", "#FFCB8E", "#E8875A"), "#FFF3DC": ("#CDEFD9", "#BDE8CD", "#4FA67A")}  # living, kitchen
+        self.ground(n + "_floor", floor, 40, color2=FLOOR2.get(floor))  # Dec 9: wood-grain variation
+        WALLS = {"#F3E2C7": ("#FFD8A8", "#FFCB8E", "#E8875A"), "#FFF3DC": ("#CDEFD9", "#BDE8CD", "#4FA67A"),  # living, kitchen
+                 "#FFD6E8": ("#FFC0DA", "#FFA9CB", "#E0569A"), "#DCEBFF": ("#C9E2FF", "#B5D6FF", "#5C8FD6")}  # party, bedroom (Dec 9: more colour)
         base, stripe, dado = WALLS.get(wall, (wall, wall, "#C98B52"))
         bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 3.2, 4), rotation=(math.pi / 2, 0, 0))
         o = _new(bpy.context.object, n + "_wall", None, self.wallpaper(base, stripe, n)); o.scale = (30, 8, 1)
@@ -615,28 +785,43 @@ class Sets:
             ball(f"{n}_leaf{k}", 0.12, (x + math.cos(a) * 0.22, y + math.sin(a) * 0.22, 0.75 + (k % 2) * 0.15), (1, 1, 2.6), None, mat("#3E8440" if k % 2 else "#55A04E", 0.7), seg=10)
 
     # places
+    # Dec 9: sunny, colourful outdoor places like the owner's official picture (gradient sky, textured grass,
+    # wooden fences, flower beds, a cottage)
+    SKY_TOP, SKY_LOW = "#1F7BFF", "#8FD0FF"
+    GRASS, GRASS2 = "#3FB83A", "#6CD34A"
+
     def _meadow(self, n):
-        self.ground(n + "_g", "#4FCB4C"); self.sky(n); self.hills(n, "#7FE07A", "#5AD45E")
+        self.ground(n + "_g", self.GRASS, color2=self.GRASS2); self.sky(n, self.SKY_TOP, low=self.SKY_LOW); self.hills(n)
         for i, (x, y) in enumerate(((-6.2, 3.5), (6.5, 4.0), (-10, 9), (11, 10), (-2.5, 14), (3.5, 16))):
             self.tree(f"{n}_t{i}", x, y, 3.6 + (0.8 if y > 8 else 0))
-        self.flowers(n)
+        self.flowers(n, 160)
+        self.flower_bed(n + "_fb", -12, -4.5, 2.4); self.flower_bed(n + "_fb2", 4.5, 12, 2.6)
 
     def _park(self, n):
-        self._meadow(n)
+        self.ground(n + "_g", self.GRASS, color2=self.GRASS2); self.sky(n, self.SKY_TOP, low=self.SKY_LOW); self.hills(n)
+        for i, (x, y) in enumerate(((-6.2, 4.2), (6.5, 4.6), (-10, 9), (11, 10), (-2.5, 14), (3.5, 16))):
+            self.tree(f"{n}_t{i}", x, y, 3.6 + (0.8 if y > 8 else 0))
+        self.flowers(n, 120)
         for side in (-1, 1):
-            box(f"{n}_bench{side}", (1.6, 0.5, 0.12), (side * 6.5, 3.5, 0.55), None, mat("#B97A45", 0.7))
-            box(f"{n}_bback{side}", (1.6, 0.1, 0.5), (side * 6.5, 3.75, 0.9), None, mat("#B97A45", 0.7))
-        box(n + "_path", (3.0, 30, 0.01), (0, 10, 0.005), None, mat("#F2C98A", 0.9), bevel=0)
+            box(f"{n}_bench{side}", (1.6, 0.5, 0.12), (side * 6.5, 3.2, 0.55), None, mat("#C9803F", 0.7))
+            box(f"{n}_bback{side}", (1.6, 0.1, 0.5), (side * 6.5, 3.45, 0.9), None, mat("#C9803F", 0.7))
+            for lx in (-0.65, 0.65):
+                box(f"{n}_bleg{side}{lx}", (0.08, 0.4, 0.5), (side * 6.5 + lx, 3.2, 0.25), None, mat("#5A3E2B", 0.6), bevel=0.01)
+        box(n + "_path", (3.0, 30, 0.01), (0, 10, 0.005), None, tex_mat("#E0A35A", "#F0C27C", 1.5, 0.95), bevel=0)
+        self.fence(n + "_fn", -14, 14, 2.7, gap=(-1.7, 1.7))
+        self.flower_bed(n + "_fb", -12, -2.2, 2.3, density=7); self.flower_bed(n + "_fb2", 2.2, 12, 2.3, density=7)
 
     def _garden(self, n):
-        self.ground(n + "_g", "#5CCB4E"); self.sky(n, clouds=True); self.flowers(n, 70, (-9, 9, 1.5, 3.2))
-        bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 4.0, 2.2), rotation=(math.pi / 2, 0, 0))
-        o = _new(bpy.context.object, n + "_house", None, mat("#EBD9BD", 0.9)); o.scale = (30, 4.4, 1)
-        box(n + "_door", (1.3, 0.1, 2.5), (0.0, 3.95, 1.25), None, mat("#7A4E2D", 0.6))
-        box(n + "_roofline", (30, 0.4, 0.25), (0, 3.9, 4.4), None, mat("#B5674A", 0.7))
-        self.tree(n + "_t1", -8, 3.2, 4.0); self.tree(n + "_t2", 8.5, 3.0, 3.6)
-        self.bush(n + "_b1", -4.5, 3.3, 1.2, "#F25C8A"); self.bush(n + "_b2", 4.8, 3.3, 1.1, "#FFD23F")
-        self.plant(n + "_p1", -2.2, 3.4); self.plant(n + "_p2", 2.4, 3.4)
+        self.ground(n + "_g", self.GRASS, color2=self.GRASS2); self.sky(n, self.SKY_TOP, low=self.SKY_LOW, clouds=True); self.hills(n)
+        self.cottage(n + "_house", -6.0, 4.2)
+        box(n + "_path", (2.6, 30, 0.01), (1.5, 14, 0.005), None, tex_mat("#E0A35A", "#F0C27C", 1.5, 0.95), bevel=0)
+        self.fence(n + "_fn", -1.0, 14, 3.2, gap=(0.2, 2.8))
+        self.flower_bed(n + "_fb", -10.5, -1.5, 3.3, density=8)
+        self.flower_bed(n + "_fb2", 3.2, 13, 2.9, density=8)
+        self.tree(n + "_t1", 8.5, 4.5, 4.2); self.tree(n + "_t2", 4.5, 9, 4.0); self.tree(n + "_t3", 12, 10, 4.4)
+        self.tree(n + "_t4", -12, 8, 4.4); self.tree(n + "_t5", -3, 12, 4.0)
+        self.flowers(n, 90, (-9, 9, -2.5, 2.2))
+        self.plant(n + "_p1", -2.2, 2.6)
 
     def _jungle(self, n):
         self.ground(n + "_g", "#5E9E48"); self.sky(n, top="#9ED6F5")
@@ -750,7 +935,7 @@ class Sets:
         ball(n + "_moonwin", 0.25, (3.1, 3.05, 3.8), (1, 0.2, 1), None, mat("#FFF4C2", 0.5, emit=3))
 
     def _party(self, n):
-        self.room(n, "#FFD6E8", "#E8A0C0", window=False)
+        self.room(n, "#FFD6E8", "#D9A066", window=False)  # Dec 9: honey wood floor (was pale pink)
         cols = ("#FF4D4D", "#FFD43B", "#4AA3FF", "#3EC98A", "#B98CFF", "#FF9F1C")
         for i in range(24):
             x = -11 + i * 0.95
@@ -868,6 +1053,18 @@ class Stage3D:
         world.light_settings.ao_factor = 1.0
         world.light_settings.distance = 3.0
         self.bgnode = world.node_tree.nodes["Background"]
+        # Dec 9: what the lens sees past the sky panel (steep low angles in Shorts) is the sky's own blue, not the dim
+        # grey of the light-only world colour
+        wnt = world.node_tree
+        self.bgcam = wnt.nodes.new("ShaderNodeBackground")
+        lp = wnt.nodes.new("ShaderNodeLightPath")
+        mix = wnt.nodes.new("ShaderNodeMixShader")
+        out = wnt.nodes["World Output"]
+        wnt.links.new(lp.outputs["Is Camera Ray"], mix.inputs[0])
+        wnt.links.new(self.bgnode.outputs[0], mix.inputs[1])
+        wnt.links.new(self.bgcam.outputs[0], mix.inputs[2])
+        wnt.links.new(mix.outputs[0], out.inputs["Surface"])
+        self.bgcam.inputs[1].default_value = 1.0
         self.bgnode.inputs[1].default_value = 0.9
         bpy.ops.object.light_add(type="SUN", rotation=(math.radians(50), math.radians(10), math.radians(-35)))
         self.sun = bpy.context.object; self.sun.data.energy = 4.0; self.sun.data.angle = math.radians(8)
@@ -1148,12 +1345,14 @@ class Stage3D:
         objs = self.sets.get(kind)
         set_hidden(objs, False)
         night = kind == "night"
-        self.bgnode.inputs[0].default_value = hexc("#22265E") if night else (hexc("#7FC4FF") if kind in OUTDOOR else hexc("#FFF4E0"))  # sky-blue above the sky panel (low camera angles)
+        # Dec 9: warmer daylight like the owner's official picture (the blue sky light made skin look grey in the shade)
+        self.bgnode.inputs[0].default_value = hexc("#22265E") if night else (hexc("#A8D8FF") if kind in OUTDOOR else hexc("#FFF4E0"))  # sky-blue above the sky panel (low camera angles)
         self.bgnode.inputs[1].default_value = 0.6 if night else 0.9
-        self.sun.data.energy = 1.6 if night else (4.0 if kind in OUTDOOR else 3.0)
-        self.sun.data.color = (0.7, 0.78, 1.0) if night else (1.0, 0.97, 0.9)
+        self.sun.data.energy = 1.6 if night else (4.6 if kind in OUTDOOR else 3.0)
+        self.sun.data.color = (0.7, 0.78, 1.0) if night else (1.0, 0.92, 0.78)
         self.fill.data.energy = 650 if night else (450 if kind in OUTDOOR else 320)  # studio-v2: less flat front light
         self.bgnode.inputs[1].default_value *= 0.7
+        self.bgcam.inputs[0].default_value = hexc("#1B2160") if night else (hexc(Sets.SKY_TOP) if kind in OUTDOOR else self.bgnode.inputs[0].default_value[:])
         self.cur_bg = kind
 
     def scene_trees(self, scn):
