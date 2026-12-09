@@ -237,10 +237,29 @@ def sfx(kind):
             note = np.sign(np.sin(2 * np.pi * mtof(m) * t)) * 0.15 + np.sin(2 * np.pi * mtof(m) * t) * 0.3
             add_at(out, lowpass(note, 3000) * np.exp(-t * (2 if i == 3 else 10)), i * 0.11)
         return out
+    if kind == "giggle":  # 9 Dec 2026 (owner: funny content): two children giggling "hi-hi-hi-ha"
+        out = np.zeros(n_of(1.05))
+        for voice_i, (base, off, vow) in enumerate(((470, 0.0, "i"), (390, 0.07, "a"))):
+            for k in range(5):
+                f = base * (1.0 - 0.06 * k)
+                b = _voiced(f * 1.08, f * 0.92, 0.1, vow, "a" if k == 4 else vow, 1.25, 0.22, 0.0, (0.004, 0.02, 0.7, 0.04))
+                add_at(out, b * (0.42 if voice_i == 0 else 0.3) * (1.0 - 0.1 * k), off + k * 0.16)
+        return lowpass(out, 6000)
+    if kind == "shock":  # 9 Dec 2026 (owner): the comic "dun dun DUNNN" when something goes wrong
+        out = np.zeros(n_of(1.6))
+        for i, (m, d) in enumerate(((50, 0.18), (50, 0.18), (49, 1.1))):
+            n = n_of(d); t = np.arange(n) / SR
+            f = mtof(m)
+            tone = (np.sign(np.sin(2 * np.pi * f * t)) * 0.25 + np.sin(2 * np.pi * f * t) * 0.6 + np.sin(2 * np.pi * f * 1.5 * t) * 0.25)
+            tone *= np.exp(-t * (1.6 if i == 2 else 9)) * (1 + (0.25 * np.sin(2 * np.pi * 6 * t) if i == 2 else 0))
+            add_at(out, lowpass(tone, 1800) * 0.5, i * 0.24)
+        hit = n_of(0.5); th = np.arange(hit) / SR
+        add_at(out, bandpass(np.random.randn(hit), 3000, 9000) * np.exp(-th * 7) * 0.12, 0.48)  # a cymbal on the last hit
+        return out
     return creature(kind)
 
 
-SFX_KINDS = ["pop", "boing", "whoosh", "twinkle", "splash", "ding", "clap", "slide", "drop", "kiss", "snore", "tada"]
+SFX_KINDS = ["pop", "boing", "whoosh", "twinkle", "splash", "ding", "clap", "slide", "drop", "kiss", "snore", "tada", "giggle", "shock"]
 
 
 # ---------------------------------------------------------------- animal & vehicle sounds

@@ -248,7 +248,7 @@ class Stage:
             fx_ = round(0.5 + (fx_ - 0.5) * (0.5 if self.narrow else 1.0), 3)
             sc["camera"] = {"zoom": [[0, 1.0], [pt, 1.0], [pt + 0.5, 1.16], [pt + 1.8, 1.16], [pt + 2.5, 1.0]], "focus": [0.5, 0.58],  # Dec 8: smooth, not a jolt
                             "focus_x": [[0, 0.5], [pt, 0.5], [pt + 0.5, fx_], [pt + 1.8, fx_], [pt + 2.5, 0.5]]}
-            sc["sfx"].append([pt, {"surprised": "boing", "laugh": "ding", "shake": "slide"}[pa], 0.8])
+            sc["sfx"].append([pt, {"surprised": "shock", "laugh": "giggle", "shake": "slide"}[pa], 0.8])  # 9 Dec: comic shock / giggle
         else:
             z = self.r.choice(([1.0, 1.07], [1.08, 1.0], [1.02, 1.1]))
             sc["camera"] = {"zoom": z, "focus": [0.5, 0.62]}

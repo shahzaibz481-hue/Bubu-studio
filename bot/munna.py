@@ -154,10 +154,34 @@ class Story:
             k.setdefault("start", 0.2)
             k.setdefault("pad", 0.3)
         sc = self.st.scene(lines, **k)
+        self._funny(sc)
         if trees:
             sc["trees"] = trees
         self.scenes.append(sc)
         return sc
+
+    def _funny(self, sc):
+        """Owner (9 Dec 2026): laughter and a comic shock sound. After a line said laughing, children giggle; a line
+        said in surprise gets the "dun dun DUNNN" (unless the scene's comic zoom already put one there)."""
+        acts = {}
+        for w, ch in sc.get("characters", {}).items():
+            for e in ch.get("actions", []):
+                acts.setdefault((w, round(e[0], 2)), e[1])
+        have = {e[1] for e in sc["sfx"]}
+        says = sc.get("say", [])
+        for i, (t, w, line) in enumerate(says):
+            a = acts.get((w, round(t, 2)))
+            dur = line.get("dur", 1.0) if isinstance(line, dict) else 1.0
+            if a == "laugh" and "giggle" not in have:
+                after = t + dur + 0.05
+                nxt = says[i + 1][0] if i + 1 < len(says) else None
+                at = after if nxt is None or nxt - after > 1.0 else t + 0.15  # never over the next person's words
+                sc["sfx"].append([round(at, 2), "giggle", 0.75 if at == after else 0.5]); have.add("giggle")
+            elif a == "surprised" and "shock" not in have:
+                sc["sfx"].append([round(max(0.0, t - 0.1), 2), "shock", 0.7]); have.add("shock")
+        if sc["sfx"] and any(e[1] == "giggle" for e in sc["sfx"]):
+            end = max(e[0] for e in sc["sfx"] if e[1] == "giggle") + 1.1
+            sc["duration"] = max(sc["duration"], round(end, 2))
 
     def P(self, *a, **k):
         return self.st.P(*a, **k)
@@ -645,34 +669,98 @@ def tags(story, brand, kind):
 
 
 def _tags(story, brand, kind):
+    """Owner (9 Dec 2026): trending tags. The phrases parents are typing into YouTube right now come from YouTube's
+    own search suggestions (bot/growth.py -> data/keywords.json, refreshed by the growth workflow, free). Only the
+    first 15 tags are sent, so: the series, this story, then trending phrases, then the steady ones."""
     m = story["munna"]
-    base = ["munna aur mama", "munna mama cartoon", "3d cartoon for kids", "hindi cartoon", "urdu cartoon", "kids stories",
-            "moral stories for kids", "bachon ki kahani", "cartoon kahani", m["title"]["roman"].lower(), m["category"].replace("-", " "), brand]
-    return base + (["shorts", "cartoon shorts"] if kind != "main" else [])
+    kw = _load(os.path.join(ROOT, "data", "keywords.json"), {})
+    short = kind != "main"
+    good = ("cartoon", "kahani", "kahaniyan", "story", "कहानी", "कार्टून", "کہانی", "کارٹون")
+    bad = ("song", "rhyme", "poem", "pashto", "koo koo", "network", "bollywood", "written", "baby", "babies")
+    trend = [k for k in kw.get("generic", []) if any(g in k.lower() for g in good) and not any(b in k.lower() for b in bad) and len(k) <= 40]
+    if short:  # Shorts first take the phrases that say short
+        trend = sorted(trend, key=lambda k: 0 if "short" in k.lower() else 1)
+    groups = {}  # take turns between the families (urdu ..., hindi ..., bachon ki ...) so no one language fills all
+    for k in trend:
+        groups.setdefault(k.split()[0].lower(), []).append(k)
+    trend = [g[i] for i in range(max(map(len, groups.values()), default=0)) for g in groups.values() if i < len(g)]
+    topics = kw.get("topics", {})
+    thing = (m.get("thing") or "").lower()
+    keys = [thing, thing + "s", "t_" + thing, m.get("category", "").split("-")[0]]
+    topical = [k for key in keys for k in topics.get(key, []) if not any(b in k.lower() for b in bad + ("bubu",))]
+    out = (["munna aur mama", m["title"]["roman"].lower()] + trend[:7] + topical[:2]
+           + ["3d cartoon for kids", "moral stories for kids", m["category"].replace("-", " "), brand, "munna mama cartoon",
+              "hindi cartoon", "urdu cartoon", "bachon ki kahani"])
+    if short:
+        out += ["shorts", "cartoon shorts"]
+    seen, tags = set(), []
+    for t in out:
+        if t and t.lower() not in seen:
+            seen.add(t.lower()); tags.append(t)
+    return tags
 
 
-# ====================================================================== thumbnail: the official picture + the story's title
-def thumb(story, out_jpg, size=(1280, 720)):
-    """Every thumbnail is the owner's official Munna & Mama picture (docs/cast/reference_official.png); only the title
-    changes with the story (owner's choice, 9 Dec 2026)."""
+# ====================================================================== thumbnail: this video's own scene + the two + the title
+THUMB_CAST = {"munna": os.path.join(ROOT, "docs", "cast", "thumb_churail.png"), "mama": os.path.join(ROOT, "docs", "cast", "thumb_kharoos.png")}
+
+
+def _peak_time(story):
+    """Seconds into the long video of the story's big moment (the first celebration after the cold open: tada or
+    confetti), for the thumbnail's background; else the middle. The long video starts with a 3 s intro."""
+    t, starts = 3.0, []
+    for sc in story["scenes"]:
+        starts.append((t, float(sc.get("duration", 3.0)), sc))
+        t += float(sc.get("duration", 3.0))
+    for i, (t0, d, sc) in enumerate(starts):
+        if i >= 2 and (any(e[1] == "tada" for e in sc.get("sfx", [])) or any(e[1] in ("confetti", "stars") for e in sc.get("effects", []))):
+            return t0 + d * 0.55
+    return 3.0 + (t - 3.0) * 0.5
+
+
+def thumb(story, out_jpg, size=(1280, 720), video=None):
+    """Owner (9 Dec 2026): every main video gets its own thumbnail: a frame of that day's story as the background,
+    the owner's own pictures of the girl (left) and the boy (right) big and cut out, the story's big word on top and
+    its title at the bottom. Without the video, the official picture is the background."""
     import subprocess
     import sys
     import cairo
     sys.path.insert(0, os.path.join(ROOT, "studio"))
     import engine
     W, H = size
-    img = cairo.ImageSurface.create_from_png(REFERENCE)
-    iw, ih = img.get_width(), img.get_height()
-    k = max(W / iw, H / ih)
     surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
     ctx = cairo.Context(surf)
+    bg_png = out_jpg.rsplit(".", 1)[0] + "_bg.png"
+    got = False
+    if video and os.path.exists(video):
+        r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{_peak_time(story):.2f}", "-i", video, "-frames:v", "1",
+                            "-vf", f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},eq=saturation=1.3:brightness=0.02,gblur=sigma=9",
+                            bg_png], capture_output=True)
+        got = r.returncode == 0 and os.path.exists(bg_png)
+    img = cairo.ImageSurface.create_from_png(bg_png if got else REFERENCE)
+    iw, ih = img.get_width(), img.get_height()
+    k = max(W / iw, H / ih)
     ctx.save(); ctx.scale(k, k); ctx.set_source_surface(img, -(iw * k - W) / 2 / k, -(ih * k - H) * 0.15 / k); ctx.paint(); ctx.restore()
+    if got:
+        # a soft light behind each child so they pop off the scene
+        for cx in (W * 0.2, W * 0.8):
+            g = cairo.RadialGradient(cx, H * 0.55, 0, cx, H * 0.55, H * 0.6)
+            g.add_color_stop_rgba(0, 1, 1, 1, 0.55); g.add_color_stop_rgba(1, 1, 1, 1, 0)
+            ctx.rectangle(0, 0, W, H); ctx.set_source(g); ctx.fill()
+        # the two, cut out, from the head to below the waist, big on both sides
+        for key, cx, tilt in (("munna", W * 0.2, -0.05), ("mama", W * 0.8, 0.05)):
+            c = cairo.ImageSurface.create_from_png(THUMB_CAST[key])
+            cw, ch = c.get_width(), c.get_height()
+            sc_ = (H * 1.18) / ch  # the body runs off the bottom: faces big
+            ctx.save(); ctx.translate(cx, H * 0.08); ctx.rotate(tilt); ctx.scale(sc_, sc_)
+            ctx.set_source_surface(c, -cw / 2, 0); ctx.paint(); ctx.restore()
     # a soft dark band at the bottom so the words read on any phone
-    g = cairo.LinearGradient(0, H * 0.62, 0, H)
-    g.add_color_stop_rgba(0, 0, 0, 0, 0); g.add_color_stop_rgba(1, 0, 0, 0, 0.55)
-    ctx.rectangle(0, H * 0.62, W, H * 0.38); ctx.set_source(g); ctx.fill()
+    g = cairo.LinearGradient(0, H * 0.6, 0, H)
+    g.add_color_stop_rgba(0, 0, 0, 0, 0); g.add_color_stop_rgba(1, 0, 0, 0, 0.6)
+    ctx.rectangle(0, H * 0.6, W, H * 0.4); ctx.set_source(g); ctx.fill()
     t = story["munna"]["title"]
-    engine.bubble_text(ctx, t["roman"].upper(), W * 0.5, H * 0.86, H * 0.13, "#FFD23F", 1.0, max_w=W * 0.92)
+    if got and t.get("thumb"):
+        engine.bubble_text(ctx, t["thumb"], W * 0.5, H * 0.17, H * 0.15, "#FF3D7F", 1.0, max_w=W * 0.5)
+    engine.bubble_text(ctx, t["roman"].upper(), W * 0.5, H * 0.87, H * 0.12, "#FFD23F", 1.0, max_w=W * 0.94)
     png = out_jpg.rsplit(".", 1)[0] + ".png"
     surf.write_to_png(png)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", png, "-q:v", "2", out_jpg], check=True)

@@ -228,7 +228,7 @@ def make_munna_batch(cfg, brand, today, batch, seed, seed_bump, history, out, vo
         srts[key] = narrate.timed_lines(st, "short")
         story_of[key] = st
     try:
-        saga.thumb(main, os.path.join(out, "thumb.jpg"))  # the official Munna & Mama picture + this story's title
+        saga.thumb(main, os.path.join(out, "thumb.jpg"), video=os.path.join(out, "main.mp4"))  # this story's scene + the two + title
     except Exception as e:  # never lose a batch over a thumbnail
         print("thumb fallback:", e)
         png = os.path.join(out, "thumb.png")
