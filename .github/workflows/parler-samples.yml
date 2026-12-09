@@ -20,7 +20,6 @@ jobs:
           pip install -q -r requirements.txt
           # CPU builds of torch + torchaudio together (the PyPI torchaudio wanted CUDA libraries): free machines have no GPU
           pip install -q --force-reinstall --no-deps torch torchaudio --index-url https://download.pytorch.org/whl/cpu
-          pip install -q "protobuf<5"
           python -c "import torch, torchaudio, parler_tts; print('torch', torch.__version__, 'torchaudio', torchaudio.__version__)"
       - run: python tools/parler_samples.py
         env:  # the model page asks for a free Hugging Face account that accepted its terms (owner's read token as a secret)
