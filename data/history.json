@@ -188,5 +188,31 @@
    ],
    "from": "calendar"
   }
+ },
+ {
+  "date": "2026-12-09",
+  "batch": "20261209t1110",
+  "main": "munna-race-bus-700",
+  "shorts": [
+   "munna-magic-kite-713",
+   "munna-stuck-kite-726"
+  ],
+  "formats": {
+   "main": "story",
+   "short1": "story",
+   "short2": "story"
+  },
+  "viral": {
+   "main": "Munna & Mama: friendship-race"
+  },
+  "status": "waiting",
+  "munna": {
+   "main": "gen:race:bus",
+   "shorts": [
+    "gen:magic:kite",
+    "gen:stuck:kite"
+   ],
+   "from": "random"
+  }
  }
 ]

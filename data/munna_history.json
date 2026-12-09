@@ -16,5 +16,23 @@
   "story": "short:gen:gift:carrot",
   "title": "",
   "seed": 0
+ },
+ {
+  "date": "2026-12-09",
+  "story": "main:gen:race:bus",
+  "title": "Bari Daud: Bus Tak",
+  "seed": 7400700
+ },
+ {
+  "date": "2026-12-09",
+  "story": "short:gen:magic:kite",
+  "title": "Jadui Patang",
+  "seed": 7400713
+ },
+ {
+  "date": "2026-12-09",
+  "story": "short:gen:stuck:kite",
+  "title": "Ped Pe Atka Patang",
+  "seed": 7400726
  }
 ]
