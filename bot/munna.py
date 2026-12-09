@@ -270,7 +270,7 @@ class Story:
             return
         key = getattr(self, "key", "")
         pat = key.split(":")[1] if key.startswith("gen:") else key
-        hi, ur = HOOKS.get(pat) or HOOKS_BY_CAT.get(self.category) or HOOK_ANY
+        hi, ur = getattr(self, "hook_say", None) or HOOKS.get(pat) or HOOKS_BY_CAT.get(self.category) or HOOK_ANY
         first = self.scenes[0]
         keep = (self.st.last_bg, dict(self.st.last_x))
         self.st.last_bg, self.st.last_x = None, {}  # nobody walks in: they are already standing there
@@ -309,7 +309,7 @@ class Story:
         return {"title": self.title["roman"], "music": "playful", "seed": self.seed, "music_seed": 2024 + self.seed % 7,
                 "scenes": self.scenes, "cast": CAST, "topic": f"munna-{self.category}-{self.seed % 10000}",
                 "munna": dict(category=self.category, title=self.title, moral=list(self.moral), kind=self.kind, thing=self.thing,
-                              hook=list(getattr(self, "hook_line", ("", ""))))}
+                              hook=list(getattr(self, "hook_line", ("", ""))), series=getattr(self, "series", None))}
 
 
 # ====================================================================== little moments for the middle of long stories
@@ -646,7 +646,48 @@ def recent(days=REPEAT_DAYS, today=None):
 CALENDAR = os.path.join(ROOT, "data", "munna_calendar.json")
 
 
+def series_on():
+    try:
+        return bool(json.load(open(os.path.join(ROOT, "config.json"))).get("shorts_series", True))
+    except Exception:
+        return True
+
+
+def series_parts(n_shorts=2, today=None):
+    """Owner (9 Dec 2026): "har scene ka alag part". The day's Shorts are the next parts of the running series story
+    (Parts 1-2 one day, 3-4 the next), then the next story in bot/munna_series.ORDER. A second batch on the same day
+    (Redo) makes the same parts again."""
+    from . import munna_series as SR
+    today = str(today or dt.date.today())
+    rows = [r for r in _load(HISTORY, []) if str(r.get("story", "")).startswith("short:series:")]
+    same = [r["story"].split(":", 1)[1] for r in rows if r.get("date") == today]
+    if same:
+        return same[:n_shorts]
+    sid, n = None, 0
+    if rows:
+        _, _, sid, n = rows[-1]["story"].split(":")
+        n = int(n)
+    out = []
+    while len(out) < n_shorts:
+        if sid not in SR.SERIES or n >= len(SR.SERIES[sid]["parts"]):
+            order = SR.ORDER
+            sid = order[(order.index(sid) + 1) % len(order)] if sid in order else order[0]
+            n = 0
+        n += 1
+        out.append(f"series:{sid}:{n}")
+    return out
+
+
 def plan_day(seed, n_shorts=2, today=None):
+    today = today or dt.date.today()
+    if series_on():
+        p = _plan_day(seed, n_shorts, today)
+        p["shorts"] = series_parts(n_shorts, today)
+        return p
+    return _plan_day(seed, n_shorts, today)
+
+
+def _plan_day(seed, n_shorts=2, today=None):
     today = today or dt.date.today()
     cal = _load(CALENDAR, {}).get("days", {})
     day = cal.get(str(today))
@@ -710,7 +751,13 @@ def make(voice, seed, key, kind, _extra=None):
                 saved[k] = saga.VOICES[k]
                 saga.VOICES[k] = dict(saved[k], rate=_faster(saved[k].get("rate", "+0%"), extra))
     try:
-        if key.startswith("gen:"):
+        if key.startswith("series:"):  # a part of a series story (bot/munna_series.py): "series:<id>:<part>"
+            from . import munna_series as SR
+            _, sid, n = key.split(":")
+            s = Story(voice, seed, kind, SR.SERIES[sid].get("thing", "ball"))
+            s.key = key
+            SR.build(s, sid, int(n))
+        elif key.startswith("gen:"):
             from . import munna_gen as G
             _, pat, thing, *rest = key.split(":")
             s = Story(voice, seed, kind, thing, rest[0] if rest else "dog")
@@ -748,7 +795,8 @@ def title(story, brand, kind):
 
 TITLE_EMOJI = {"manners": "😢", "sharing": "🤝", "counting": "🔢", "magic": "✨", "problem-solving": "😱", "friendship": "💖",
                "animals": "🐶", "colours": "🌈", "lost-and-found": "😱", "patience": "🌱", "good-habits": "🧹",
-               "animal-adventure": "🐶", "treasure-hunt": "🗺️", "magic-adventure": "✨", "friendship-race": "🏁"}
+               "animal-adventure": "🐶", "treasure-hunt": "🗺️", "magic-adventure": "✨", "friendship-race": "🏁",
+               "funny-ghost": "👻", "funny-mystery": "🕵️", "funny-animals": "🐼"}
 
 
 def _title(story, brand, kind):

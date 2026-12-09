@@ -1,0 +1,184 @@
+"""Series Shorts (owner, 9 Dec 2026): a funny story told in parts, one scene = one Short ("Part 1", "Part 2" ...).
+
+"Aisi stories bnao, har scene ka alag part": every story has 4 parts; each part is its own Short (15-20 s) that opens
+with "Part N", tells one scene and ends on a cliffhanger ("Aage kya hua? Part N+1 dekho!"). The last part has the funny
+ending and the moral. The narrator tells everything (config.json "narrator_only"); the children act it on screen.
+The day's two Short slots take the next two parts of the running series (bot/munna.py plan_day), so a story runs over
+two days: Parts 1-2, then Parts 3-4.
+
+Written with the names Munna (the girl) and Mama (the boy); bot/munna.py renames them (Churail and Kharoos).
+"""
+
+M = lambda hi, ur, act=None: ("munna", hi, ur, act) if act else ("munna", hi, ur)
+K = lambda hi, ur, act=None: ("mama", hi, ur, act) if act else ("mama", hi, ur)
+
+
+def N(hi, ur, who=None, act=None):
+    return ("N", hi, ur, act, who) if who else ("N", hi, ur)
+
+
+def cliff(n):
+    """The last line of Parts 1-3."""
+    return N(f"आगे क्या हुआ? पार्ट {n + 1} देखो!", f"آگے کیا ہوا؟ پارٹ {n + 1} دیکھو!")
+
+
+def ghost(s, x=0.8, y=0.32, size=0.13, uncle=False, **k):
+    k.setdefault("motion", "float")
+    return s.P("ghost_uncle" if uncle else "ghost", x, y=y, size=size, color="white", **k)
+
+
+# ============================================================ 1. Raat Ko School Mein Bhoot (the owner's own story)
+def school_1(s):
+    """Owner's Scene 1 (Raat Ka School): passing an old school at night; "Bachaoooo!" from inside."""
+    s.add([N("रात को मुन्ना और मामा एक पुराने स्कूल के पास से गुज़र रहे थे।", "رات کو منا اور ماما ایک پرانے اسکول کے پاس سے گزر رہے تھے۔"),
+           M("मामा! क्या तुम्हें डर नहीं लगता?", "ماما! کیا تمہیں ڈر نہیں لگتا؟", "surprised"),
+           K("मैं किसी से नहीं डरता!", "میں کسی سے نہیں ڈرتا!", "laugh")],
+          bg="night", trans="none", pos=[[[0, 0.15], [2.2, 0.42]], [[0, 0.05], [2.2, 0.58]]],
+          acts={"munna": [[0, "walk"], [2.2, "idle"]], "mama": [[0, "walk"], [2.2, "idle"]]})
+    s.add([N("अचानक अंदर से आवाज़ आई... बचाओओओ!", "اچانک اندر سے آواز آئی... بچاؤووو!", who="mama", act="shiver"), cliff(1)],
+          bg="night", sfx=[[0.6, "shock", 0.8]], acts={"munna": [[0.6, "surprised"]]})
+
+
+def school_2(s):
+    s.add([N("दोनों स्कूल के अंदर गए। तभी, एक सफ़ेद साया नज़र आया!", "دونوں اسکول کے اندر گئے۔ تبھی، ایک سفید سایہ نظر آیا!", who="munna", act="surprised"),
+           M("अम्मी! ये क्या है?", "امی! یہ کیا ہے؟", "surprised")], bg="school", trans="none", props=[ghost(s, 0.85)])
+    s.add([K("तुम रुको, मैं चेक करता हूँ!", "تم رکو، میں چیک کرتا ہوں!", "nod"),
+           N("मामा आगे बढ़ा... और ख़ुद मुन्ना के पीछे छुप गया!", "ماما آگے بڑھا... اور خود منا کے پیچھے چھپ گیا!", who="mama", act="laugh")],
+          bg="school", props=[ghost(s, 0.85)], pos=[[[0, 0.45]], [[0, 0.6], [2.2, 0.62], [3.4, 0.3]]],
+          acts={"mama": [[2.2, "walk"], [3.4, "shiver"]]}, sfx=[[3.4, "boing"]])
+    s.add([N("और साया धीरे धीरे पास आ रहा था!", "اور سایہ دھیرے دھیرے پاس آ رہا تھا!", who="munna", act="shiver"), cliff(2)],
+          bg="school", props=[ghost(s, [[0, 0.9], [3, 0.72]])])
+
+
+def school_3(s):
+    s.add([N("अचानक भूत बिल्कुल सामने आ गया!", "اچانک بھوت بالکل سامنے آ گیا!"),
+           N("दोनों ज़ोर से चीख़े! आआआ!", "دونوں زور سے چیخے! آآآ!", who="mama", act="jump")],
+          bg="school", trans="none", props=[ghost(s, 0.68, size=0.15)], sfx=[[0.1, "shock", 0.8]],
+          acts={"munna": [[1.5, "jump"]]})
+    s.add([N("पर रुको! भूत के नीचे से ख़र्राटे आ रहे थे... ख़र्र... ख़र्र...", "پر رکو! بھوت کے نیچے سے خراٹے آ رہے تھے... خرر... خرر...", who="munna", act="surprised")],
+          bg="school", props=[ghost(s, 0.68, size=0.15)])
+    s.add([N("वो भूत नहीं, स्कूल का चौकीदार था! सफ़ेद चादर ओढ़ कर सो रहा था!", "وہ بھوت نہیں، اسکول کا چوکیدار تھا! سفید چادر اوڑھ کر سو رہا تھا!", who="munna", act="laugh"),
+           cliff(3)], bg="school", props=[ghost(s, 0.68, size=0.15, uncle=True, motion=None)], sfx=[[0.4, "tada"]], fx=[[0.4, "stars", 0.68, 0.45]])
+
+
+def school_4(s):
+    s.add([N("चौकीदार जागा और बोला, तुम दोनों यहाँ क्या कर रहे हो?", "چوکیدار جاگا اور بولا، تم دونوں یہاں کیا کر رہے ہو؟"),
+           K("अंकल, हम भूत पकड़ने आए थे!", "انکل، ہم بھوت پکڑنے آئے تھے!", "nod"),
+           M("और अब हम भागने आए हैं!", "اور اب ہم بھاگنے آئے ہیں!", "laugh")],
+          bg="school", trans="none", props=[ghost(s, 0.75, size=0.15, uncle=True, motion=None)])
+    s.add([N("दोनों भाग गए, और चौकीदार हँसने लगा!", "دونوں بھاگ گئے، اور چوکیدار ہنسنے لگا!")],
+          bg="school", props=[ghost(s, 0.75, size=0.15, uncle=True, motion="bounce")], pos=[[[0, 0.4], [2.2, -0.2]], [[0, 0.3], [2.0, -0.3]]],
+          acts={"munna": [[0, "walk"]], "mama": [[0, "walk"]]}, sfx=[[0.2, "whoosh"]])
+    s.add([N(*s.moral, who="munna", act="nod")], bg="night", fx=[[0.3, "hearts", 0.5, 0.4]])
+
+
+# ============================================================ 2. Cake Kisne Khaya?
+def cake_1(s):
+    s.add([N("अम्मी ने कल की पार्टी के लिए बड़ा सा केक बनाया।", "امی نے کل کی پارٹی کے لیے بڑا سا کیک بنایا۔", who="munna", act="jump")],
+          bg="kitchen", trans="none", props=[s.P("cake", 0.5, size=0.12, color="pink")], fx=[[0.4, "sparkles", 0.5, 0.5]])
+    s.add([N("पर सुबह... केक आधा ग़ायब था!", "پر صبح... کیک آدھا غائب تھا!", who="munna", act="surprised")],
+          bg="kitchen", props=[s.P("cake", 0.5, size=0.07, color="pink")], sfx=[[0.6, "shock", 0.7]])
+    s.add([K("घबराओ मत! जासूस मामा आ गया!", "گھبراؤ مت! جاسوس ماما آ گیا!", "jump"), cliff(1)], bg="kitchen")
+
+
+def cake_2(s):
+    s.add([N("जासूस मामा ने फ़र्श पे केक के टुकड़े देखे।", "جاسوس ماما نے فرش پہ کیک کے ٹکڑے دیکھے۔", who="mama", act="surprised"),
+           K("चोर तुम हो, मुन्ना!", "چور تم ہو، منا!", "nod")], bg="kitchen", trans="none")
+    s.add([M("मेरे हाथ देखो, बिल्कुल साफ़!", "میرے ہاتھ دیکھو، بالکل صاف!", "shake"),
+           N("तो फिर चोर कौन? टुकड़े तो बेडरूम तक जा रहे थे!", "تو پھر چور کون؟ ٹکڑے تو بیڈروم تک جا رہے تھے!", who="mama", act="surprised"), cliff(2)],
+          bg="living", sfx=[[0.2, "whoosh"]])
+
+
+def cake_3(s):
+    s.add([N("टुकड़े सीधे... मामा के बिस्तर तक गए!", "ٹکڑے سیدھے... ماما کے بستر تک گئے!", who="munna", act="surprised")],
+          bg="bedroom", trans="none", sfx=[[0.8, "shock", 0.7]])
+    s.add([N("और मामा के मुँह पे क्रीम लगी थी!", "اور ماما کے منہ پہ کریم لگی تھی!", who="mama", act="surprised"),
+           M("जासूस जी, आपके मुँह पे क्या है?", "جاسوس جی، آپ کے منہ پہ کیا ہے؟", "laugh"), cliff(3)], bg="bedroom")
+
+
+def cake_4(s):
+    s.add([K("मुझे याद आया! मैं रात को नींद में चलता हूँ!", "مجھے یاد آیا! میں رات کو نیند میں چلتا ہوں!", "sad"),
+           N("और नींद में ही आधा केक खा गया!", "اور نیند میں ہی آدھا کیک کھا گیا!", who="mama", act="shiver"),
+           M("सोता हुआ चोर!", "سوتا ہوا چور!", "laugh")], bg="bedroom", trans="none")
+    s.add([N("दोनों ने अम्मी को सच बताया, और सॉरी कहा। अम्मी हँस पड़ीं!", "دونوں نے امی کو سچ بتایا، اور سوری کہا۔ امی ہنس پڑیں!", who="mama", act="nod"),
+           N("और सबने मिल के नया केक बनाया!", "اور سب نے مل کے نیا کیک بنایا!", who="munna", act="dance")],
+          bg="kitchen", props=[s.P("cake", 0.5, size=0.12, color="pink", motion="bounce")], fx=[[0.6, "confetti", 0.5, 0.3]], sfx=[[0.5, "tada"]], boost=True)
+    s.add([N(*s.moral, who="munna", act="nod")], bg="kitchen", fx=[[0.3, "hearts", 0.5, 0.4]])
+
+
+# ============================================================ 3. Park Mein Bhaalu?!
+def park_1(s):
+    s.add([N("मुन्ना और मामा पार्क में पिकनिक कर रहे थे।", "منا اور ماما پارک میں پکنک کر رہے تھے۔", who="munna", act="laugh"),
+           K("मैं जंगल का राजा हूँ! मुझसे सब डरते हैं!", "میں جنگل کا راجا ہوں! مجھ سے سب ڈرتے ہیں!", "jump")],
+          bg="park", trans="none", props=[s.P("banana", 0.5, size=0.07)], trees=[0.85])
+    s.add([N("तभी झाड़ी हिली... सर्र सर्र!", "تبھی جھاڑی ہلی... سرر سرر!", who="mama", act="surprised"), cliff(1)],
+          bg="park", props=[s.P("banana", 0.5, size=0.07)], trees=[0.85], sfx=[[0.4, "whoosh"], [1.2, "shock", 0.6]])
+
+
+def park_2(s):
+    s.add([N("झाड़ी के पीछे से एक काला सा साया हिला!", "جھاڑی کے پیچھے سے ایک کالا سا سایہ ہلا!", who="munna", act="surprised")],
+          bg="park", trans="none", trees=[0.85], sfx=[[0.5, "shock", 0.6]])
+    s.add([N("और जंगल का राजा... उछल के मुन्ना के पीछे छुप गया!", "اور جنگل کا راجا... اچھل کے منا کے پیچھے چھپ گیا!", who="mama", act="jump"),
+           M("राजा जी! कहाँ गए?", "راجا جی! کہاں گئے؟", "laugh"), cliff(2)],
+          bg="park", trees=[0.85], pos=[[[0, 0.45]], [[0, 0.6], [1.0, 0.3]]], acts={"mama": [[0, "jump"], [1.2, "shiver"]]}, sfx=[[0.6, "boing"]])
+
+
+def park_3(s):
+    pet = lambda **k: s.P("panda", 0.78, size=0.09, baby=True, **k)
+    s.add([N("और झाड़ी से निकला... एक नन्हा सा पांडा!", "اور جھاڑی سے نکلا... ایک ننھا سا پانڈا!", who="munna", act="surprised"), ("panda", "hum hum!")],
+          bg="park", trans="none", trees=[0.85], props=[pet()], sfx=[[0.3, "tada"]], fx=[[0.4, "stars", 0.78, 0.6]])
+    s.add([N("वो भूखा था, और उसकी नज़र केले पे थी!", "وہ بھوکا تھا، اور اس کی نظر کیلے پہ تھی!", who="munna", act="laugh"), cliff(3)],
+          bg="park", trees=[0.85], props=[pet(), s.P("banana", 0.55, size=0.07)])
+
+
+def park_4(s):
+    pet = lambda **k: s.P("panda", 0.75, size=0.09, baby=True, **k)
+    s.add([K("म... मैं तो बस इसका टेस्ट ले रहा था!", "م... میں تو بس اس کا ٹیسٹ لے رہا تھا!", "shiver"),
+           M("हाँ हाँ, राजा जी!", "ہاں ہاں، راجا جی!", "laugh")], bg="park", trans="none", trees=[0.85], props=[pet()])
+    s.add([N("मुन्ना ने पांडा को केला दिया। पांडा ने मज़े से खाया!", "منا نے پانڈا کو کیلا دیا۔ پانڈا نے مزے سے کھایا!", who="munna", act="nod"),
+           N("फिर सबने मिल के पिकनिक की!", "پھر سب نے مل کے پکنک کی!", who="mama", act="dance")],
+          bg="park", trees=[0.85], props=[pet(), s.P("banana", 0.65, size=0.06, end=2.5)], fx=[[0.8, "hearts", 0.7, 0.5]], boost=True)
+    s.add([N(*s.moral, who="munna", act="nod")], bg="park", trees=[0.85], props=[pet()], fx=[[0.3, "hearts", 0.5, 0.4]])
+
+
+# ============================================================ the series
+# id: title (roman, hi, ur), thumb word, category, moral (hi, ur), the prop the tags/description talk about, parts
+SERIES = {
+    "school_bhoot": dict(
+        title=("Raat Ko School Mein Bhoot!", "रात को स्कूल में भूत!", "رات کو اسکول میں بھوت!"), thumb="BHOOT?!", category="funny-ghost",
+        moral=("बिना सोचे समझे किसी भी चीज़ से डरना नहीं चाहिए!", "بغیر سوچے سمجھے کسی بھی چیز سے ڈرنا نہیں چاہیے!"),
+        hooks=[("रुको! आज रात कुछ डरावना होने वाला है!", "رکو! آج رات کچھ ڈراؤنا ہونے والا ہے!"),
+               ("पार्ट 2! भूत पकड़ने चले मुन्ना और मामा!", "پارٹ 2! بھوت پکڑنے چلے منا اور ماما!"),
+               ("पार्ट 3! सफ़ेद साया पास आ गया!", "پارٹ 3! سفید سایہ پاس آ گیا!"),
+               ("पार्ट 4! भूत जाग गया!", "پارٹ 4! بھوت جاگ گیا!")],
+        thing="star", parts=[school_1, school_2, school_3, school_4]),
+    "cake_chor": dict(
+        title=("Cake Kisne Khaya?", "केक किसने खाया?", "کیک کس نے کھایا؟"), thumb="CHOR KAUN?", category="funny-mystery",
+        moral=("ग़लती हो जाए, तो सच बोलो और सॉरी कहो!", "غلطی ہو جائے، تو سچ بولو اور سوری کہو!"),
+        hooks=[("रुको! अम्मी का केक ग़ायब हो गया!", "رکو! امی کا کیک غائب ہو گیا!"),
+               ("पार्ट 2! जासूस मामा की तलाश!", "پارٹ 2! جاسوس ماما کی تلاش!"),
+               ("पार्ट 3! टुकड़े कहाँ ले गए?", "پارٹ 3! ٹکڑے کہاں لے گئے؟"),
+               ("पार्ट 4! असली चोर पकड़ा गया!", "پارٹ 4! اصلی چور پکڑا گیا!")],
+        thing="cake", parts=[cake_1, cake_2, cake_3, cake_4]),
+    "park_bhalu": dict(
+        title=("Park Mein Kaun Chhupa Hai?", "पार्क में कौन छुपा है?", "پارک میں کون چھپا ہے؟"), thumb="KAUN HAI?!", category="funny-animals",
+        moral=("जानवरों से डरो नहीं, प्यार करो, और अपना खाना बाँटो!", "جانوروں سے ڈرو نہیں، پیار کرو، اور اپنا کھانا بانٹو!"),
+        hooks=[("रुको! पार्क में कोई छुपा है!", "رکو! پارک میں کوئی چھپا ہے!"),
+               ("पार्ट 2! झाड़ी में कौन है?", "پارٹ 2! جھاڑی میں کون ہے؟"),
+               ("पार्ट 3! साया सामने आ गया!", "پارٹ 3! سایہ سامنے آ گیا!"),
+               ("पार्ट 4! जंगल का डरपोक राजा!", "پارٹ 4! جنگل کا ڈرپوک راجا!")],
+        thing="banana", parts=[park_1, park_2, park_3, park_4]),
+}
+ORDER = ["school_bhoot", "cake_chor", "park_bhalu"]
+
+
+def build(s, sid, n):
+    """Fill Story s with Part n (1-based) of series sid."""
+    d = SERIES[sid]
+    ro, hi, ur = d["title"]
+    s.category = d["category"]
+    s.moral = d["moral"]
+    s.series = dict(id=sid, part=n, parts=len(d["parts"]), title=dict(roman=ro, hi=hi, ur=ur))
+    s.title = dict(roman=f"{ro} Part {n}", hi=f"{hi} पार्ट {n}", ur=f"{ur} پارٹ {n}", thumb=f"PART {n}: {d['thumb']}")
+    s.hook_say = d["hooks"][n - 1]
+    d["parts"][n - 1](s)

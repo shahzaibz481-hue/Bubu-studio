@@ -377,8 +377,58 @@ def abc_prop(ctx, kind, x, y, s, t, color=None):
 ABC_PROPS = ["ice_cream", "juice", "kite", "moon", "nest", "orange_fruit", "crown", "van", "xylophone", "yoyo", "zebra"]
 
 
+def _sheet(ctx, x, y, s, top, wob):
+    """A white bed-sheet shape from `top` (y of the head's top) down to y, with a wavy hem."""
+    w = s * 0.42
+    ctx.move_to(x - w, y)
+    ctx.curve_to(x - w * 1.05, top + s * 0.5, x - w * 0.95, top, x, top)
+    ctx.curve_to(x + w * 0.95, top, x + w * 1.05, top + s * 0.5, x + w, y)
+    for i in range(4):  # the hem: four soft waves
+        x0 = x + w - (i + 0.5) * (w / 2)
+        ctx.curve_to(x0 + w * 0.2, y - s * 0.12 + wob, x0 - w * 0.05, y - s * 0.12 + wob, x0 - w * 0.25, y)
+    ctx.close_path()
+    fill_stroke(ctx, hexc("#FFFFFF"), (0.55, 0.6, 0.75, 1), s * 0.025)
+
+
+def spooky(ctx, kind, x, y, s, t):
+    """Owner (9 Dec 2026, the haunted-school story): a friendly cartoon ghost (big eyes, wide toothy grin), and the
+    same sheet pulled down to show the sleepy school chowkidar (moustache, cap) who was under it."""
+    wob = math.sin(t * 3) * s * 0.02
+    if kind == "ghost":
+        _sheet(ctx, x, y, s, y - s * 1.2, wob)
+        for side in (-1, 1):  # big expressive eyes
+            ex, ey = x + side * s * 0.14, y - s * 0.82
+            ellipse(ctx, ex, ey, s * 0.1, s * 0.13); fill_stroke(ctx, hexc("#FFFFFF"), EYE_DARK, s * 0.02)
+            ellipse(ctx, ex + side * s * 0.02, ey + s * 0.02, s * 0.06, s * 0.08); ctx.set_source_rgba(*EYE_DARK); ctx.fill()
+            ellipse(ctx, ex - s * 0.01, ey - s * 0.03, s * 0.022, s * 0.022); ctx.set_source_rgba(1, 1, 1, 1); ctx.fill()
+        ctx.move_to(x - s * 0.2, y - s * 0.6)  # wide grin
+        ctx.curve_to(x - s * 0.12, y - s * 0.42, x + s * 0.12, y - s * 0.42, x + s * 0.2, y - s * 0.6); ctx.close_path()
+        fill_stroke(ctx, hexc("#3A2030"), EYE_DARK, s * 0.015)
+        ctx.rectangle(x - s * 0.12, y - s * 0.6, s * 0.24, s * 0.05); ctx.set_source_rgba(1, 1, 1, 1); ctx.fill()  # teeth
+        _cheeks(ctx, x, y - s * 0.66, s, gap=0.26)
+        for side in (-1, 1):  # little arms
+            ellipse(ctx, x + side * s * 0.45, y - s * 0.55, s * 0.09, s * 0.06); fill_stroke(ctx, hexc("#FFFFFF"), (0.55, 0.6, 0.75, 1), s * 0.02)
+    else:  # ghost_uncle: the chowkidar's head out of the sheet
+        _sheet(ctx, x, y, s, y - s * 0.75, wob)
+        hx, hy = x, y - s * 0.95
+        ellipse(ctx, hx, hy, s * 0.22, s * 0.24); fill_stroke(ctx, hexc("#E8B48A"), (0, 0, 0, 0.3), s * 0.02)
+        rounded_rect(ctx, hx - s * 0.24, hy - s * 0.3, s * 0.48, s * 0.12, s * 0.04); fill_stroke(ctx, hexc("#3B4A7A"), (0, 0, 0, 0.3), s * 0.02)  # cap
+        ctx.rectangle(hx - s * 0.28, hy - s * 0.2, s * 0.56, s * 0.04); ctx.set_source_rgba(*hexc("#2A3560")); ctx.fill()  # peak
+        ctx.set_source_rgba(*EYE_DARK); ctx.set_line_width(s * 0.025); ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+        for side in (-1, 1):  # sleepy, half-shut eyes
+            ctx.arc(hx + side * s * 0.09, hy - s * 0.03, s * 0.045, 0.1 * math.pi, 0.9 * math.pi); ctx.stroke()
+        for side in (-1, 1):  # big moustache
+            ctx.move_to(hx, hy + s * 0.08)
+            ctx.curve_to(hx + side * s * 0.08, hy + s * 0.02, hx + side * s * 0.2, hy + s * 0.06, hx + side * s * 0.2, hy + s * 0.14)
+            ctx.curve_to(hx + side * s * 0.14, hy + s * 0.11, hx + side * s * 0.06, hy + s * 0.13, hx, hy + s * 0.11); ctx.close_path()
+            ctx.set_source_rgba(*hexc("#3A2A20")); ctx.fill()
+        ellipse(ctx, hx, hy + s * 0.16, s * 0.05, s * 0.03); ctx.set_source_rgba(*hexc("#7A3030")); ctx.fill()  # mouth
+
+
 def draw(ctx, kind, x, y, s, t, color=None, extra=None):
     """Fallback for draw.draw_prop: returns True if it drew something."""
+    if kind in ("ghost", "ghost_uncle"):
+        spooky(ctx, kind, x, y, s, t); return True
     import animals
     if animals.ALIASES.get(kind, kind) in animals.SPECIES:  # real-looking, four legs
         ex = extra or {}
