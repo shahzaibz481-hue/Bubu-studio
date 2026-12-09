@@ -5,7 +5,7 @@ name: Daily videos
 #   finish - joins frames + sound + words, thumbnail, review, release, approval issue (one machine)
 on:
   schedule:
-    - cron: "37 4 * * *"   # 09:37 Pakistan time (GitHub can start it hours late, so early)
+    - cron: "53 0 * * *"   # 05:53 Pakistan time (owner: videos ready for approval by 9 am; GitHub can start it late)
   workflow_dispatch:
     inputs:
       topic:

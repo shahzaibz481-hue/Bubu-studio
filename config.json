@@ -38,5 +38,17 @@
  "story_engine": "munna",
  "renderer": "3d",
  "budget_main_s": 9000,
- "budget_short_s": 1500
+ "budget_short_s": 1500,
+ "cast_names": {
+  "munna": {
+   "hi": "चुड़ैल",
+   "ur": "چڑیل",
+   "roman": "Churail"
+  },
+  "mama": {
+   "hi": "खड़ूस",
+   "ur": "کھڑوس",
+   "roman": "Kharoos"
+  }
+ }
 }

@@ -264,7 +264,7 @@ def make_munna_batch(cfg, brand, today, batch, seed, seed_bump, history, out, vo
             continue
         kind = "main" if key == "main" else "short"
         it = {"file": files[key], "title": saga.title(st, brand, kind), "description": saga.description(st, brand, kind),
-              "tags": saga.tags(st, brand, kind), "cast": ["Munna", "Mama"]}
+              "tags": saga.tags(st, brand, kind), "cast": [saga.rename("Munna"), saga.rename("Mama")]}
         for sc in ("hi", "ur"):
             fn = f"{key}.{sc}.srt"
             open(os.path.join(out, fn), "w").write(narrate.srt(srts.get(key, []), sc))
@@ -277,12 +277,15 @@ def make_munna_batch(cfg, brand, today, batch, seed, seed_bump, history, out, vo
             title = f"Munna Aur Mama Weekly | {mins} Min 3D Cartoon | " + (", ".join(names[:n]) + " + More | " if n else "") + "Urdu Hindi"
             if len(title) <= 100:
                 break
+        title = saga.rename(title)
         meta["items"]["weekly"] = {"file": wk[0], "title": title,
                                    "description": (f"🌈 इस हफ़्ते की सारी कहानियाँ एक साथ! | اس ہفتے کی ساری کہانیاں ایک ساتھ!\n\n{chapter_text(wk[1])}\n\n"
                                                    f"{mins} minutes of Munna and her best friend Mama: 3D cartoon stories in Urdu and Hindi.\n\n"
                                                    f"🔔 {brand} को सब्सक्राइब करें | سبسکرائب کریں!\n\n#urducartoon #hindicartoon #familycartoon #{brand.replace(' ', '').lower()}"),
                                    "tags": ["family cartoon compilation", "urdu cartoon", "hindi cartoon", "bachon ki kahani", "hindi kahaniya",
                                             "urdu kahani", "moral stories for kids", "munna aur mama", brand]}
+        it = meta["items"]["weekly"]
+        it["description"], it["tags"] = saga.rename(it["description"]), [saga.rename(t) for t in it["tags"]]
     save(os.path.join(out, "meta.json"), meta)
     print("batch ready:", out, "problems:", problems)
     if dry:

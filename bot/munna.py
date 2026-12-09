@@ -39,6 +39,51 @@ saga.VOICES.update({
 })
 KIDS = ("munna", "mama")
 
+# ------------------------------------------------------------------ the names the two are called by (owner, 9 Dec 2026)
+# The stories are written with "Munna" and "Mama"; from 10 Dec 2026 the owner calls them Churail (the girl) and
+# Kharoos (the boy). config.json "cast_names" says what each is called; every line, title, description and tag is
+# switched before the voices are made. Their looks, voices and the official picture stay the same.
+import re as _re
+
+_DEFAULT_NAMES = {"munna": {"hi": "मुन्ना", "ur": "منا", "roman": "Munna"}, "mama": {"hi": "मामा", "ur": "ماما", "roman": "Mama"}}
+
+
+def cast_names():
+    try:
+        cfg = json.load(open(os.path.join(ROOT, "config.json"))).get("cast_names") or {}
+    except Exception:
+        cfg = {}
+    return {k: dict(v, **(cfg.get(k) or {})) for k, v in _DEFAULT_NAMES.items()}
+
+
+_HI, _UR = "\u0900-\u0963\u0966-\u097F", "\u0621-\u064A\u0670-\u06D3"
+
+
+def rename(text):
+    """Munna/Mama -> the names in config.json, in Hindi, Urdu and Roman (whole words only: Urdu 'تمنا' stays)."""
+    if not text or not isinstance(text, str):
+        return text
+    names = cast_names()
+    a, b = names["munna"], names["mama"]
+    pair = (a["roman"] + "aur" + b["roman"]).lower().replace(" ", "")
+    text = text.replace("munnaaurmama", pair).replace("MunnaAurMama", pair)
+    for k, n in names.items():
+        o = _DEFAULT_NAMES[k]
+        if n == o:
+            continue
+        text = _re.sub(f"(?<![{_HI}]){o['hi']}(?![{_HI}])", n["hi"], text)
+        text = _re.sub(f"(?<![{_UR}]){o['ur']}(?![{_UR}])", n["ur"], text)
+        text = _re.sub(f"\\b{o['roman']}\\b", n["roman"], text)
+        text = _re.sub(f"\\b{o['roman'].lower()}\\b", n["roman"].lower(), text)
+        text = _re.sub(f"\\b{o['roman'].upper()}\\b", n["roman"].upper(), text)
+    return text
+
+
+def _rename_line(ln):
+    if len(ln) >= 3 and isinstance(ln[1], str) and isinstance(ln[2], str):
+        return (ln[0], rename(ln[1]), rename(ln[2])) + tuple(ln[3:])
+    return ln
+
 
 def N(hi, ur):
     return ("N", hi, ur)
@@ -101,6 +146,9 @@ class Story:
         self.category = ""
 
     def add(self, lines, trees=None, **k):
+        lines = [_rename_line(ln) for ln in lines]
+        for t in k.get("text") or []:
+            t["value"] = rename(t.get("value"))
         k.setdefault("who", ["munna", "mama"])
         if self.kind == "short":  # Shorts flow straight from line to line and scene to scene: less air at the edges
             k.setdefault("start", 0.2)
@@ -150,10 +198,10 @@ class Story:
         first = self.scenes[0]
         keep = (self.st.last_bg, dict(self.st.last_x))
         self.st.last_bg, self.st.last_x = None, {}  # nobody walks in: they are already standing there
-        sc = self.st.scene([N(hi, ur)], who=list(first["characters"]) or ["munna", "mama"], bg=first["background"],
+        sc = self.st.scene([N(rename(hi), rename(ur))], who=list(first["characters"]) or ["munna", "mama"], bg=first["background"],
                            props=[dict(p) for p in first.get("props", [])], trans="none", start=0.12, pad=0.2, min_d=1.6,
                            cam={"zoom": [1.3, 1.05], "focus": [0.5, 0.55]},
-                           text=[{"value": self.title["thumb"], "start": 0.05, "end": 30, "color": "#FF4D8B", "y": 0.18, "size": 0.13}],
+                           text=[{"value": rename(self.title["thumb"]), "start": 0.05, "end": 30, "color": "#FF4D8B", "y": 0.18, "size": 0.13}],
                            sfx=[[0.02, "whoosh"]], fx=[[0.15, "stars", 0.5, 0.35]],
                            acts={"munna": [[0, "surprised"]], "mama": [[0, "surprised"]]})
         self.st.last_bg, self.st.last_x = keep
@@ -178,6 +226,8 @@ class Story:
                  sfx=[[0.1, "twinkle"]])
 
     def done(self):
+        self.title = {k: rename(v) for k, v in self.title.items()}
+        self.moral = tuple(rename(x) for x in self.moral)
         return {"title": self.title["roman"], "music": "playful", "seed": self.seed, "music_seed": 2024 + self.seed % 7,
                 "scenes": self.scenes, "cast": CAST, "topic": f"munna-{self.category}-{self.seed % 10000}",
                 "munna": dict(category=self.category, title=self.title, moral=list(self.moral), kind=self.kind, thing=self.thing)}
@@ -559,6 +609,10 @@ def register(story, today=None):
 
 # ====================================================================== posting text
 def title(story, brand, kind):
+    return rename(_title(story, brand, kind))
+
+
+def _title(story, brand, kind):
     t = story["munna"]["title"]
     if kind == "main":
         return saga._fit([f"{t['roman']} | Munna Aur Mama | {t['ur']} | {t['hi']} | {brand}",
@@ -567,6 +621,10 @@ def title(story, brand, kind):
 
 
 def description(story, brand, kind):
+    return rename(_description(story, brand, kind))
+
+
+def _description(story, brand, kind):
     m = story["munna"]
     t, moral = m["title"], m.get("moral") or ["", ""]
     tag = "#munnaaurmama #hindicartoon #urducartoon #kidscartoon #3dcartoon #moralstories #" + brand.replace(" ", "").lower()
@@ -583,6 +641,10 @@ def description(story, brand, kind):
 
 
 def tags(story, brand, kind):
+    return [rename(t) for t in _tags(story, brand, kind)]
+
+
+def _tags(story, brand, kind):
     m = story["munna"]
     base = ["munna aur mama", "munna mama cartoon", "3d cartoon for kids", "hindi cartoon", "urdu cartoon", "kids stories",
             "moral stories for kids", "bachon ki kahani", "cartoon kahani", m["title"]["roman"].lower(), m["category"].replace("-", " "), brand]
@@ -653,12 +715,12 @@ def write_dashboard(path=None, plan=None, main=None):
                                 "titles": [it.get("title", "").split(" | ")[0] for it in b.get("items", [])]})
     nm, ns = variety()
     out = {"engine": "munna", "variety_mains": nm, "variety_shorts": ns,
-           "cast": [dict(emoji=e, name=n, about=a) for e, n, a in DASH_CAST],
+           "cast": [dict(emoji=e, name=rename(n), about=rename(a)) for e, n, a in DASH_CAST],
            "genres": [dict(emoji=e, name=n, about=a) for k, (e, n, a) in DASH_MAINS.items() if k in G.MAIN_PATTERNS],
            "shorts": [dict(emoji=e, name=n, about=a) for k, (e, n, a) in DASH_SHORTS.items() if k in G.SHORT_PATTERNS],
            "recent": recent_rows[:14], "updated": dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes")}
     if main:
-        out["today"] = {"title": main["munna"]["title"]["roman"], "why": "Munna & Mama: " + main["munna"].get("category", "")}
+        out["today"] = {"title": main["munna"]["title"]["roman"], "why": rename("Munna & Mama: ") + main["munna"].get("category", "")}
     else:
         old = _load(path, {})
         if old.get("today") and old.get("engine") == "munna":
