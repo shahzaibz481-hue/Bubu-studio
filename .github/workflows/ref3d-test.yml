@@ -42,4 +42,5 @@ jobs:
         if: always()
         run: |
           gh release delete ref3d-test -y --cleanup-tag || true
-          gh release create ref3d-test out/ref3d/*.png out/ref3d/*/0/mesh.obj --title "Reference to 3D test (TripoSR)" --notes "Experiment only." --prerelease || true
+          for n in munna mama; do cp out/ref3d/$n/0/mesh.obj out/ref3d/${n}_mesh.obj || true; done
+          gh release create ref3d-test out/ref3d/*_views.png out/ref3d/*_mesh.obj --title "Reference to 3D test (TripoSR)" --notes "Experiment only." --prerelease || true
