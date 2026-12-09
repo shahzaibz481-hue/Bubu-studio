@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T12:39:32Z",
+ "updated": "2026-12-09T14:58:06Z",
  "videos": [
   {
    "id": "2486492555090713",
@@ -36,8 +36,8 @@
    "title": "Jadui Gubbara Ki Teen Khwahishein | Munna Aur Mama",
    "url": "https://www.facebook.com/reel/1194882996548835/",
    "created": "2026-12-09T09:41:55+0000",
-   "published": false,
-   "scheduled": "2026-12-09T14:00:00+0000",
+   "published": true,
+   "scheduled": null,
    "length": 111.166,
    "likes": 0,
    "comments": 0,
@@ -78,8 +78,8 @@
    "title": "Bari Daud: Gubbara Tak | Munna Aur Mama | بڑی دوڑ: غبارہ تک | बड़ी दौड़: गुब्बारा तक | Bubu Toons",
    "url": "https://www.facebook.com/reel/2553171685177235/",
    "created": "2026-12-09T08:48:44+0000",
-   "published": false,
-   "scheduled": "2026-12-09T14:00:00+0000",
+   "published": true,
+   "scheduled": null,
    "length": 109.733,
    "likes": 0,
    "comments": 0,
@@ -702,30 +702,6 @@
    "likes": 245,
    "comments": 1,
    "views": null
-  },
-  {
-   "id": "1343377669573605",
-   "title": "Ay kAsh 😭😭😢❤️..\n\n#madina #nabi #makkah #Khanakaba #madeena #Kabba #Rozah #rasool #muslimwo",
-   "url": "https://www.facebook.com/reel/1343377669573605/",
-   "created": "2023-04-10T23:33:17+0000",
-   "published": true,
-   "scheduled": null,
-   "length": 13.397,
-   "likes": 184,
-   "comments": 2,
-   "views": null
-  },
-  {
-   "id": "903361947610875",
-   "title": "Kabaah ❤️😢😭...\n\n#madina #nabi #Khanakaba #madeena #makkah #Kabba #Rozah #rasool #muslimwor",
-   "url": "https://www.facebook.com/reel/903361947610875/",
-   "created": "2023-04-10T23:30:01+0000",
-   "published": true,
-   "scheduled": null,
-   "length": 15.16,
-   "likes": 209,
-   "comments": 1,
-   "views": null
   }
  ],
  "error": null,
@@ -1212,6 +1188,11 @@
   },
   {
    "t": "2026-12-09T12:00Z",
+   "followers": 1022,
+   "views": 0
+  },
+  {
+   "t": "2026-12-09T14:00Z",
    "followers": 1022,
    "views": 0
   }
