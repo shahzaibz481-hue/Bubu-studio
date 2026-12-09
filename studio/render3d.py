@@ -1177,10 +1177,45 @@ class Stage3D:
         return best
 
     # ------------------------------------------------------------------ the cinematographer (Munna & Mama stories)
+    # 9 Dec 2026 (owner: "camera like a real film camera"): every value below is a pure function of (story, scene, time):
+    # the 20 render machines each draw every 20th frame, so nothing may be carried from one frame to the next.
     SHOT_LENS = {"wide": 28.0, "two": 35.0, "single": 50.0, "angle": 45.0, "low": 24.0, "insert": 55.0}
+    # how much each action shakes the "handheld" camera (0 calm .. 1 wild)
+    ACTION_ENERGY = {"jump": 1.0, "spin": 1.0, "run": 1.0, "dance": 0.85, "hop": 0.8, "roll": 0.8, "surprised": 0.6,
+                     "shake": 0.55, "laugh": 0.5, "walk": 0.45, "shiver": 0.4, "clap": 0.35, "wave": 0.25, "nod": 0.15}
+    EMOTIONAL = ("sad", "surprised", "shake", "shiver", "scared", "cry")
+    LIFT = {"jump": 0.55, "spin": 0.3, "hop": 0.3, "dance": 0.15}  # how far above the head a jump reaches (headroom)
+    MAX_SIDE = math.radians(34)  # picture-card actors turn to the lens: past ~35-40 degrees off the front they look like paper
 
-    def _cast_at(self, scn, t):
-        """Where every character of the scene stands at time t (world X, Y), from the story's keyframes."""
+    @staticmethod
+    def _ease(u):
+        """smootherstep: a move starts and stops with zero speed and zero acceleration (no jerk)."""
+        u = min(1.0, max(0.0, u))
+        return u * u * u * (u * (6 * u - 15) + 10)
+
+    @staticmethod
+    def _line(e):
+        """(start, who acts it, duration, text) of one say entry."""
+        t0, who, x = float(e[0]), e[1], e[2]
+        if isinstance(x, dict):
+            who = x.get("actor") or who
+            return t0, who, float(x.get("dur", 1.5)), " ".join(str(x.get(k) or "") for k in ("hi", "ur", "en", "text"))
+        return t0, who, 0.35 + 0.28 * len(str(x).split()), str(x)
+
+    @staticmethod
+    def _seed(scn):
+        return int(round(float(scn.get("_t0", 0)) * 1000)) * 7 + sum(map(ord, str(scn.get("background", ""))))
+
+    def _dims(self, name):
+        """(height of the top of the head, width) of a character in world units."""
+        a = self.actors.get(name)
+        top = getattr(a, "ch", None) or getattr(a, "H", 2.15) * 1.05
+        return float(top), float(getattr(a, "cw", None) or 0.9)
+
+    def _cast_at(self, scn, t, stage=False):
+        """Where every character of the scene stands at time t (world X, Y), from the story's keyframes.
+        stage=True: a child still walking in from outside the picture counts as standing at the edge (the camera
+        frames the place they walk into instead of chasing them off-stage)."""
         d = scn["duration"]
         out = {}
         for name, ch in (scn.get("characters") or {}).items():
@@ -1188,14 +1223,18 @@ class Stage3D:
                 continue
             if ("enter" in ch and t < ch["enter"]) or ("exit" in ch and t > ch["exit"]):
                 continue
-            out[name] = (self.X(keyframes(ch.get("x", 0.5), t, d, 0.5)), -0.35 * ch.get("depth", 0))
+            x = keyframes(ch.get("x", 0.5), t, d, 0.5)
+            if stage:
+                x = min(0.97, max(0.03, x))
+            out[name] = (self.X(x), -0.35 * ch.get("depth", 0))
         return out
 
     def shot_plan(self, scn):
         """A list of shots (start time, kind, subject) for a scene, the way an animation director cuts it:
         an establishing wide shot in a new place, singles on whoever speaks (alternating straight and angled),
-        a two-shot for the narrator and for reactions, a low hero angle for jumps and surprises, an insert on the
-        story's object. Cuts never come closer than 1.5 s apart."""
+        a two-shot for the narrator and for reactions, a low hero angle for jumps, a close single for a sad or
+        surprised line (the camera then pushes in), an insert on the story's object. Cuts never come closer than
+        1.5 s apart, never in the last second of a scene, and never to the same framing (no jump cuts)."""
         key = id(scn)
         if key in self._plans:
             return self._plans[key]
@@ -1204,11 +1243,18 @@ class Stage3D:
         acts = {n: ch.get("actions") or [] for n, ch in (scn.get("characters") or {}).items()}
         n_chars = len([n for n in acts if n in self.actors])
         shots = []
+
+        def add(st, kind, subj):
+            if shots and shots[-1][1] == kind and (kind in ("two", "wide") or shots[-1][2] == subj):
+                return False  # the same framing again would be a jump cut: the shot simply goes on
+            shots.append((st, kind, subj))
+            return True
+
         sc_list = self.r2d.scenes  # decided from the story alone, so all 20 render machines cut the same way
         idx = next((k for k, x in enumerate(sc_list) if x is scn), 0)
         new_place = idx == 0 or sc_list[idx - 1].get("background") != scn.get("background")
         if new_place:  # Shorts (tall frame): open on the two of them, close enough to see their faces (the hook)
-            shots.append((0.0, "two" if self.vertical else "wide", None))
+            add(0.0, "two" if self.vertical else "wide", None)
         last_speaker, flip = None, r.random() < 0.5
         for e in sorted(scn.get("say", []), key=lambda e: e[0]):
             t0, who = float(e[0]), e[1]
@@ -1217,10 +1263,14 @@ class Stage3D:
             st = max(0.0, t0 - 0.15)
             if shots and st - shots[-1][0] < 1.5:
                 continue
+            if st > 0.01 and d - st < 1.0:  # a cut in the last second would flash by
+                continue
             busy = [a[1] for a in acts.get(who, []) if abs(a[0] - t0) < 0.6]
             if who in self.actors:
-                if any(a in ("jump", "surprised", "dance", "spin") for a in busy):
+                if any(a in ("jump", "dance", "spin") for a in busy):
                     kind = "low"
+                elif any(a in self.EMOTIONAL for a in busy):
+                    kind = "single"  # sad / surprised: close on the face, the camera pushes in slowly
                 elif n_chars < 2:
                     kind = "single" if (len(shots) % 2) else "angle"
                 elif who == last_speaker:
@@ -1228,21 +1278,309 @@ class Stage3D:
                 else:
                     flip = not flip
                     kind = "angle" if flip else "single"
-                shots.append((st, kind, who))
+                add(st, kind, who)
                 last_speaker = who
             else:  # the narrator: show the situation
                 props = scn.get("props") or []
                 if props and r.random() < 0.45:
-                    shots.append((st, "insert", 0))
+                    add(st, "insert", 0)
                 else:
-                    shots.append((st, "two" if n_chars > 1 else "single", None))
+                    add(st, "two" if n_chars > 1 else "single", None)
+        if shots and 0.01 < shots[0][0] < 0.7:  # the first line comes right away: no flash of another shot before it
+            shots[0] = (0.0,) + tuple(shots[0][1:])
         if not shots or shots[0][0] > 0.01:
             shots.insert(0, (0.0, "two" if n_chars > 1 else "single", None))
         # a reaction two-shot near the end of long scenes
         if d - shots[-1][0] > 4.5:
-            shots.append((d - 2.2, "two", None))
+            add(d - 2.2, "two", None)
         self._plans[key] = shots
         return shots
+
+    def _shot_at(self, scn, t):
+        shots = self.shot_plan(scn)
+        i = max([k for k, sh in enumerate(shots) if sh[0] <= t + 1e-6] or [0])
+        return i, shots
+
+    def _shot_info(self, scn, i):
+        """Everything about shot i that does not change while it runs: the framing kind, which side the camera
+        stands, the motivated move (push-in, arc, pull-out, pan), how high the children may jump, the f-stop.
+        Worked out from the story alone (cached only to save time; every machine gets the same answer)."""
+        ck = (id(scn), i)
+        cache = self.__dict__.setdefault("_shot_infos", {})
+        if ck in cache:
+            return cache[ck]
+        shots = self.shot_plan(scn)
+        d = scn["duration"]
+        s0, kind, subj = shots[i]
+        s1 = shots[i + 1][0] if i + 1 < len(shots) else d
+        L = max(0.05, s1 - s0)
+        r = random.Random(self._seed(scn) * 31 + i)
+        side = 1 if (sum(map(ord, scn.get("background", "meadow"))) % 2) else -1  # one side of the line per place
+        P = [self._cast_at(scn, s0 + L * f, stage=True) for f in (0.0, 0.5, 0.999)]
+        present = set().union(*[set(p) for p in P])
+        toward, near = side, False
+        if kind in ("single", "angle", "low") and subj in present:
+            pm = next(p for p in (P[1], P[0], P[2]) if subj in p)
+            others = [p[0] for n, p in pm.items() if n != subj]
+            if others:
+                toward = 1 if others[0] > pm[subj][0] else -1
+            near = any(abs(p[subj][0] - q[0]) < 1.7 for p in P if subj in p for n, q in p.items() if n != subj)
+            if kind == "angle" and near:  # the friend stands too close: they would block the view
+                kind = "single"
+        elif kind in ("single", "angle", "low"):
+            kind = "two" if len(present) > 1 else ("single" if present else "wide")
+            subj = None if kind != "single" else next(iter(present))
+        if not present and kind != "insert":
+            kind = "wide"
+        wth = None
+        if kind == "insert":  # the child standing by the story's object for the whole shot (frames them together)
+            pr = (scn.get("props") or [{}])[0]
+            gone = min(float(pr.get("end", 1e9)), float(pr.get("pop_at") if pr.get("pop_at") is not None else 1e9))
+            px0 = self.X(keyframes(pr.get("x", 0.5), s0, d, 0.5))
+            for nme in sorted(present, key=lambda n_: min(abs(p[n_][0] - px0) for p in P if n_ in p)):
+                top, cw = self._dims(nme)
+                ok = True
+                for f, p in zip((0.0, 0.5, 0.999), P):
+                    tt = s0 + L * f
+                    px = self.X(keyframes(pr.get("x", 0.5), tt, d, 0.5))
+                    yv = pr.get("y")
+                    pz = 0.0 if yv is None else (1 - keyframes(yv, tt, d, 0.5)) * 5.4 - 0.7
+                    ok = ok and nme in p and (pr.get("held_by") == nme or (abs(p[nme][0] - px) < 1.6 + cw * 0.5 and pz < top + 0.6))
+                if ok:
+                    wth = nme
+                    break
+            if gone < s0 + 0.5 * L or float(pr.get("start", 0)) > s0 + 0.5 * L:  # the object is not there for most of it
+                kind, wth = ("two" if len(present) > 1 else ("single" if present else "wide")), None
+                subj = next(iter(sorted(present)), None) if kind == "single" else None
+        # the beat that motivates the move: the line that opens the shot (or the one playing when it starts)
+        lines = [self._line(e) for e in sorted(scn.get("say", []), key=lambda e: e[0])]
+        beat = next((ln for ln in lines if s0 - 0.35 <= ln[0] <= s0 + 0.6), None)
+        beat = beat or next((ln for ln in lines if ln[0] <= s0 + 0.6 <= ln[0] + ln[2]), None)
+        emo = False
+        if beat:
+            emo = ("?" in beat[3] or "؟" in beat[3]) and beat[1] not in self.actors  # the narrator asks: suspense
+            ch = (scn.get("characters") or {}).get(beat[1]) or {}
+            for tt in (beat[0] + 0.2, beat[0] + beat[2] * 0.6):
+                act, _ = active_item(ch.get("actions"), tt, "idle")
+                mood, _ = active_item(ch.get("mood"), tt, ACTION_MOOD.get(act, "happy"))
+                emo = emo or act in self.EMOTIONAL or mood in self.EMOTIONAL
+            emo = emo or ("?" in beat[3] and kind in ("single", "angle"))
+        push = {"wide": 0.07, "two": 0.04, "single": 0.05, "angle": 0.05, "low": 0.03, "insert": 0.12}[kind]
+        if emo:
+            push = 0.17 if kind in ("single", "angle", "insert") else 0.13
+        last = i == len(shots) - 1
+        pull = min(1.7, L * 0.45) if (last and L >= 2.2 and not emo) else 0.0  # a gentle pull-out ends the scene
+        arc = 0.0
+        if kind == "two":
+            arc = r.choice((-1, 1)) * math.radians(3.0)  # a slight orbit around the pair (6 degrees over the shot)
+        elif kind == "wide":
+            arc = side * math.radians(3.0)
+        elif kind in ("single", "angle"):
+            arc = r.choice((-1, 1)) * math.radians(1.2)
+        follow = [subj] if kind in ("single", "angle", "low") else sorted(present)
+        moving = any(n in P[0] and n in P[2] and abs(P[0][n][0] - P[2][n][0]) > 0.35 for n in follow)
+        lift = {}
+        for n, ch in (scn.get("characters") or {}).items():
+            acts = sorted(ch.get("actions") or [], key=lambda a: a[0])
+            mx = 0.0
+            for k, (a, nm) in enumerate(acts):
+                b = acts[k + 1][0] if k + 1 < len(acts) else d + 1
+                if a < s1 and b > s0:
+                    mx = max(mx, self.LIFT.get(nm, 0.0))
+            mx = max(mx, 0.12 if any(a[1] == "surprised" for a in acts) else 0.0)
+            lift[n] = mx + max(0.0, keyframes(ch.get("y"), s0 + L / 2, d, 0.0) * 5.4)
+        fstop = {"single": 2.2, "angle": 2.2, "insert": 2.2, "low": 3.2, "two": 3.2, "wide": 4.5}[kind]
+        info = dict(s0=s0, s1=s1, L=L, kind=kind, subj=subj, side=side, toward=toward, near=near, push=push, emo=emo,
+                    pull=pull, arc=arc, moving=moving, partner=wth, lift=lift, fstop=fstop, lens=self.SHOT_LENS[kind],
+                    ph=[r.uniform(0, math.tau) for _ in range(24)])
+        cache[ck] = info
+        return info
+
+    def _frame_raw(self, scn, t, info):
+        """The operator's framing at time t, before any smoothing: (target x, y, z, frame width, yaw, camera height)."""
+        V = self.vertical
+        kind, subj, side, toward = info["kind"], info["subj"], info["side"], info["toward"]
+        pos = self._cast_at(scn, t, stage=True)
+        xs = [p[0] for p in pos.values()] or [0.0]
+        mid, spread = (min(xs) + max(xs)) / 2, max(xs) - min(xs)
+        cards = any(hasattr(x, "eye_parts") for x in self.actors.values())
+        if kind == "insert":  # the story's object (where frame() puts its card: bottom-centre on its ground point)
+            pr = (scn.get("props") or [{}])[0]
+            d = scn["duration"]
+            px = self.X(keyframes(pr.get("x", 0.5), t, d, 0.5))
+            yv = pr.get("y")
+            pz = 0.0 if yv is None else (1 - keyframes(yv, t, d, 0.5)) * 5.4 - 0.7
+            sz = keyframes(pr.get("size"), t, d, 0.15) * 5.4 * 2.0
+            hb = pr.get("held_by")
+            if hb in pos:
+                px, pz = pos[hb][0] + pr.get("hand", 1) * 0.45, self._dims(hb)[0] / 1.05 * 0.45 + (1.4 if pr.get("type") == "balloon" else 0)
+            pz += 0.3 if pr.get("motion") == "bounce" else 0.0
+            lo_z, hi_z = pz, pz + 0.75 * sz
+            w = max(1.6 if V else 2.2, sz * 1.6)
+            tx = px
+            wi = info.get("partner")
+            if wi in pos:  # a child right by the object all through the shot: their face comes into the shot too
+                top, cw = self._dims(wi)
+                lo_z, hi_z = min(lo_z, top * 0.45), max(hi_z, top + 0.15)
+                tx = (px + pos[wi][0]) / 2
+                w = max(w, abs(px - pos[wi][0]) + cw + 0.8)
+            elif pz > 1.2:  # an object up high: frame it clear of the heads below (never a cut-off head)
+                lo_z = max(lo_z, max([self._dims(n_)[0] for n_ in pos] or [0.0]) + 0.35)
+            aspect = self.sc.render.resolution_y / max(1, self.sc.render.resolution_x)
+            w = max(w, (hi_z - lo_z) * 1.3 / aspect)
+            return tx, -0.9, max(0.25, (lo_z + hi_z) / 2), w, side * math.radians(12), 0.15
+        if kind in ("single", "angle", "low") and subj in pos:
+            sx, sy = pos[subj]
+            near = info["near"]
+            if kind == "single":  # a close friend must stay behind, not in front of the lens
+                tx, ty, tz, w, yaw, cz = sx, sy, 1.6, (1.45 if V else 2.9), (-toward if near else side) * math.radians(14), 0.15
+            elif kind == "angle":  # from the listener's side: the speaker in a 3/4 view, the friend just out of frame
+                tx, ty, tz, w, yaw, cz = sx, sy, 1.6, (1.6 if V else 3.1), toward * math.radians(26), 0.12
+            else:  # low hero angle: up at the child, sky behind
+                tx, ty, tz, w, yaw, cz = sx, sy, 1.4, (2.3 if V else 3.8), (-toward if near else side) * math.radians(16), -0.7
+            if cards:
+                w *= 1.3 if V else 1.45  # characters made from pictures: medium shots (Shorts a little tighter)
+            return tx + (0.0 if V else 0.25 * toward), ty, tz, w, yaw, cz  # look room on the side they face
+        if kind in ("two", "single", "angle", "low"):  # (a single whose child is not on stage yet: hold the pair)
+            return mid, -0.2, 1.3, max(2.6 if V else 4.2, spread + (1.6 if V else 2.6)), side * math.radians(14), 0.2
+        return mid, 0.0, 1.2, max(4.2 if V else 8.5, spread + (2.4 if V else 5.0)), side * math.radians(10), 1.4
+
+    def _frame_smooth(self, scn, t, info, half=0.55, n=4):
+        """The framing averaged over a short window (a raised-cosine filter) kept inside the shot: whatever the
+        children do, the camera follows with weight and never jumps; cuts stay clean at shot boundaries."""
+        s0, s1 = info["s0"], info["s1"] - 1e-3
+        acc, wsum = [0.0] * 6, 0.0
+        for k in range(-n, n + 1):
+            w = math.cos(math.pi * k / (2 * n + 2)) ** 2
+            f = self._frame_raw(scn, min(s1, max(s0, t + half * k / n)), info)
+            for j in range(6):
+                acc[j] += w * f[j]
+            wsum += w
+        return [a / wsum for a in acc]
+
+    def _ndc(self, C, T, p, lens):
+        """Where world point p lands in the picture (-1..1 across, -1..1 up) for a camera at C aimed at T."""
+        f = [T[k] - C[k] for k in range(3)]
+        fl = math.sqrt(sum(v * v for v in f)) or 1.0
+        f = [v / fl for v in f]
+        rt = [f[1], -f[0], 0.0]
+        rl = math.hypot(rt[0], rt[1]) or 1.0
+        rt = [v / rl for v in rt]
+        up = [rt[1] * f[2] - rt[2] * f[1], rt[2] * f[0] - rt[0] * f[2], rt[0] * f[1] - rt[1] * f[0]]
+        dv = [p[k] - C[k] for k in range(3)]
+        z = max(0.05, sum(dv[k] * f[k] for k in range(3)))
+        k = lens / 18.0
+        aspect = self.sc.render.resolution_y / max(1, self.sc.render.resolution_x)
+        return sum(dv[j] * rt[j] for j in range(3)) / z * k, sum(dv[j] * up[j] for j in range(3)) / z * k / aspect
+
+    def _rig(self, scn, t, info, pan=True):
+        """Camera position and aim point at time t (no handheld float yet)."""
+        tx, ty, tz, width, yaw, cz = self._frame_smooth(scn, t, info, half=0.9 if info["kind"] in ("two", "wide") else 0.6)
+        s0, s1, L, kind = info["s0"], info["s1"], info["L"], info["kind"]
+        V = self.vertical
+        # the motivated move: an eased push-in (dolly) over the shot, a slight arc, a pull-out to end the scene
+        end = s1 - info["pull"]
+        u = self._ease((t - s0) / max(0.6, end - s0))
+        width *= 1 - info["push"] * u
+        if info["pull"]:
+            width *= 1 + 0.12 * self._ease((t - end) / info["pull"])
+        yaw += info["arc"] * (2 * self._ease((t - s0) / max(0.6, L)) - 1)
+        if kind == "low":
+            cz += 0.2 * u  # a slow crane up
+        lens = info["lens"]
+        aspect = self.sc.render.resolution_y / max(1, self.sc.render.resolution_x)
+        pos = self._cast_at(scn, t, stage=True)
+        keep = [info["subj"]] if kind in ("single", "angle", "low") else ([] if kind == "insert" else list(pos))
+        keep = [n for n in keep if n in pos]
+        lo = {"single": 0.6, "angle": 0.6, "low": 0.5}.get(kind)
+        hi = 0.76 if V else 0.78
+
+        def place():
+            dist = width * lens / 36.0
+            return (tx + dist * math.sin(yaw), ty - dist * math.cos(yaw), tz + cz)
+
+        # keep the framing safe: both children inside a two-shot, the head under the top of the frame (headroom);
+        # in a close shot the face sits in the upper third, like a real operator would frame it
+        for _ in range(3):
+            C = place()
+            if not keep:
+                break
+            if kind in ("two", "wide"):
+                mx = 0.0
+                for nme in keep:
+                    top, cw = self._dims(nme)
+                    x, y = pos[nme]
+                    for dx in (-0.42 * cw, 0.42 * cw):
+                        mx = max(mx, abs(self._ndc(C, (tx, ty, tz), (x + dx, y, top * 0.6), lens)[0]))
+                if mx > 0.86:
+                    width *= mx / 0.86
+                    C = place()
+            hy = -9.0
+            for nme in keep:
+                top, cw = self._dims(nme)
+                x, y = pos[nme]
+                hy = max(hy, self._ndc(C, (tx, ty, tz), (x, y, top + info["lift"].get(nme, 0.0)), lens)[1])
+            halfH = width / 2 * aspect
+            if hy > hi:
+                tz += (hy - hi) * halfH
+            elif lo is not None and hy < lo:
+                tz -= min(lo - hy, 0.5) * halfH
+        tz = max(0.45, tz)
+        C = place()
+        if pan and info["moving"]:
+            # a child walks: the camera stays planted and pans with them (moving only half as far itself)
+            Cm, _ = self._rig(scn, (s0 + s1) / 2, info, pan=False)
+            C = (0.45 * C[0] + 0.55 * Cm[0], C[1], C[2])
+        # never too far to the side of anyone in the picture: a card seen from past ~35 degrees looks like paper.
+        # The child the shot is about comes first; a child well outside the frame does not count (eased, no jump).
+        lo_x, hi_x = -1e9, 1e9
+        for nme in sorted(pos, key=lambda n: n not in keep):
+            x, y = pos[nme]
+            D = max(0.5, y - C[1])
+            vis = min(1.0, max(0.0, (1.35 - abs(self._ndc(C, (tx, ty, tz), (x, y, 1.2), lens)[0])) / 0.35))
+            lim = self.MAX_SIDE + (1 - self._ease(vis)) * math.radians(50)
+            a, b = max(lo_x, x - D * math.tan(lim)), min(hi_x, x + D * math.tan(lim))
+            lo_x, hi_x = (a, b) if a <= b else ((a + b) / 2,) * 2  # no room for both: meet halfway (no jump)
+        cx = min(hi_x, max(lo_x, C[0]))
+        C = (cx, C[1], max(0.3, C[2]))
+        return C, (tx, ty, tz)
+
+    def _energy(self, scn, t):
+        """0 (calm) .. 1 (jumping, dancing): how lively the moment is, eased in and out (no sudden change)."""
+        e = 0.0
+        d = scn["duration"]
+        for name, ch in (scn.get("characters") or {}).items():
+            if name not in self.actors:
+                continue
+            acts = sorted(ch.get("actions") or [], key=lambda a: a[0])
+            for k, (a, nm) in enumerate(acts):
+                lvl = self.ACTION_ENERGY.get(nm, 0.0)
+                b = acts[k + 1][0] if k + 1 < len(acts) else d + 1
+                if lvl and b > a:
+                    e = max(e, lvl * min(self._ease((t - a + 0.35) / 0.7), self._ease((b + 0.35 - t) / 0.7)))
+        return e
+
+    def _float(self, info, t, j, e):
+        """Low-frequency handheld/steadicam noise in -1..1 on channel j: a sum of slow sines with the shot's own
+        phases (same on every machine); a quicker component joins in only on lively beats."""
+        ph = info["ph"]
+        f0 = 0.11 + 0.035 * j
+        v = 0.52 * math.sin(math.tau * f0 * t + ph[j]) + 0.3 * math.sin(math.tau * f0 * 2.37 * t + ph[j + 6]) \
+            + 0.18 * math.sin(math.tau * f0 * 4.71 * t + ph[j + 12])
+        return v * (1 - 0.35 * e) + 0.35 * e * math.sin(math.tau * (1.1 + 0.13 * j) * t + ph[j + 18])
+
+    def _focus_on(self, scn, t, info, pos):
+        """Whom the lens should be sharp on at time t: the child the shot is about, or in a two-shot the child
+        acting the current (or last) line."""
+        if info["kind"] in ("single", "angle", "low") and info["subj"] in pos:
+            return info["subj"]
+        who = None
+        for ln in sorted((self._line(e) for e in scn.get("say", [])), key=lambda x: x[0]):
+            if ln[0] - 0.15 <= t and ln[1] in pos:
+                who = ln[1]
+        if who is None and pos:
+            who = info["subj"] if info["subj"] in pos else min(pos, key=lambda n: abs(pos[n][0]))
+        return who
 
     def cine_camera(self, scn, t):
         if not getattr(self, "_lights_hidden", False):
@@ -1251,59 +1589,41 @@ class Stage3D:
             fl = bpy.context.object; fl.data.energy = 140; fl.data.size = 2.5; fl.data.color = (1.0, 0.95, 0.9)
             fl.parent = self.cam; fl.location = (0, 0.35, 0); fl.rotation_euler = (0, 0, 0)
             self.hide_lights_from_lens(); self._lights_hidden = True
-        shots = self.shot_plan(scn)
-        i = max(k for k, sh in enumerate(shots) if sh[0] <= t + 1e-6)
-        s0, kind, subj = shots[i]
-        s1 = shots[i + 1][0] if i + 1 < len(shots) else scn["duration"]
-        u = min(1.0, max(0.0, (t - s0) / max(0.5, s1 - s0)))
-        u = u * u * (3 - 2 * u)  # eased move inside the shot (a slow dolly, never a jerk)
-        pos = self._cast_at(scn, t)
-        if not pos:
-            kind = "wide"
-        xs = [p[0] for p in pos.values()] or [0.0]
-        mid = (min(xs) + max(xs)) / 2
-        spread = max(xs) - min(xs)
-        V = self.vertical
-        side = 1 if (sum(map(ord, scn.get("background", "meadow"))) % 2) else -1  # one side of the line per place
-        head = 1.72
-        if kind == "insert":
-            pr = (scn.get("props") or [{}])[0]
-            d = scn["duration"]
-            px = self.X(keyframes(pr.get("x", 0.5), t, d, 0.5))
-            yv = pr.get("y")
-            pz = 0.25 if yv is None else (1 - keyframes(yv, t, d, 0.5)) * 5.4 - 0.7
-            target = (px, -0.9, max(0.25, pz))
-            width, yaw, cz = (1.6 if V else 2.2) * (1 - 0.1 * u), side * math.radians(12), 0.15
-        elif kind in ("single", "angle", "low") and subj in pos:
-            sx, sy = pos[subj]
-            others = [p[0] for n, p in pos.items() if n != subj]
-            toward = (1 if (others and others[0] > sx) else -1) if others else side
-            if kind == "angle" and others and abs(others[0] - sx) < 1.7:  # the friend stands too close: they would block the view
-                kind = "single"
-            near = others and abs(others[0] - sx) < 1.7
-            if kind == "single":
-                yaw_ = (-toward if near else side) * math.radians(14)  # a close friend must stay behind, not in front of the lens
-                target, width, yaw, cz = (sx, sy, 1.6), (1.8 if V else 2.9) * (1 - 0.08 * u), yaw_, 0.15
-            elif kind == "angle":  # from the listener's side: the speaker in a 3/4 view, the friend just out of frame
-                target, width, yaw, cz = (sx, sy, 1.6), (2.0 if V else 3.1) * (1 - 0.06 * u), toward * math.radians(30), 0.12
-            else:  # low hero angle: up at the child, sky behind
-                target, width, yaw, cz = (sx, sy, 1.4), (2.6 if V else 3.8), (-toward if near else side) * math.radians(18), -0.75
-            target = (target[0] + (0.25 * toward if not V else 0.0), target[1], target[2])  # look room on the side they face
-        elif kind == "two":
-            target, width, yaw, cz = (mid, -0.2, 1.3), max(2.6 if V else 4.2, spread + (1.6 if V else 2.6)) * (1 - 0.05 * u), side * math.radians(16), 0.2
-        else:  # wide establishing shot, slightly high, slow drift
-            target = (mid, 0.0, 1.2)
-            width, yaw, cz = max(4.2 if V else 8.5, spread + (2.4 if V else 5.0)) * (1 - 0.06 * u), side * math.radians(10 + 6 * u), 1.4
-        if kind in ("single", "angle", "low") and any(hasattr(x, "eye_parts") for x in self.actors.values()):
-            width *= 1.45  # characters made from pictures: medium shots, their faces are softer than a modelled face up close
-        lens = self.SHOT_LENS[kind]
-        dist = width * lens / 36.0
-        tx, ty, tz = target
-        self.cam.location = (tx + dist * math.sin(yaw), ty - dist * math.cos(yaw), tz + cz + (0.04 * math.sin(t * 0.7)))
-        self._aim(self.cam, (tx, ty, tz))
+        i, shots = self._shot_at(scn, t)
+        info = self._shot_info(scn, i)
+        C, T = self._rig(scn, t, info)
+        # handheld / steadicam float: a few millimetres and a fraction of a degree, livelier on action beats
+        e = self._energy(scn, t)
+        ap = 0.004 + 0.018 * e
+        ar = math.radians(0.05 + 0.3 * e)
+        C = (C[0] + ap * self._float(info, t, 0, e), C[1] + 0.6 * ap * self._float(info, t, 1, e),
+             C[2] + 0.8 * ap * self._float(info, t, 2, e))
+        self.cam.location = C
+        self._aim(self.cam, T)
+        rx, ry, rz = self.cam.rotation_euler
+        self.cam.rotation_euler = (rx + ar * self._float(info, t, 3, e), ry + 0.5 * ar * self._float(info, t, 4, e),
+                                   rz + ar * self._float(info, t, 5, e))
+        lens = info["lens"]
         self.cam.data.lens = lens
-        self.cam.data.dof.focus_distance = math.dist(self.cam.location, (tx, ty, tz))
-        self.cam.data.dof.aperture_fstop = 2.2 if kind in ("single", "angle", "insert") else 3.5
+        # focus: on the active child, with a smooth focus pull (about half a second) when the subject changes
+        if info["kind"] == "insert" or not self._cast_at(scn, t):
+            fd = math.dist(C, T)
+        else:
+            num = den = 0.0
+            for k in range(-3, 4):
+                ts = min(info["s1"] - 1e-3, max(info["s0"], t + 0.3 * k / 3))
+                w = math.cos(math.pi * k / 8) ** 2
+                ps = self._cast_at(scn, ts)
+                who = self._focus_on(scn, ts, info, ps)
+                if who is None or who not in ps:
+                    continue
+                top, _ = self._dims(who)
+                x, y = ps[who]
+                num += w * math.dist(C, (x, y - 0.05, top * 0.76))
+                den += w
+            fd = num / den if den else math.dist(C, T)
+        self.cam.data.dof.focus_distance = max(0.5, fd)
+        self.cam.data.dof.aperture_fstop = info["fstop"]
 
     def hide_lights_from_lens(self):
         """Area lights are big panels: from a low or angled camera their dark back side showed up in the sky."""
