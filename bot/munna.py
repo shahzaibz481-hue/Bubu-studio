@@ -582,8 +582,19 @@ def plan_day(seed, n_shorts=2, today=None):
     if day:
         used = recent(today=today)
         if "main:" + day["main"] not in used:
-            return {"main": day["main"], "shorts": day["shorts"][:n_shorts], "from": "calendar"}
+            shorts = list(day["shorts"][:n_shorts])
+            if any(_long_short(k) for k in shorts):  # owner: Shorts of 15-20 s; these patterns run 25+ s
+                alt = [k for k in random_plan(seed, n_shorts + 2, today)["shorts"] if k not in shorts]
+                shorts = [alt.pop(0) if _long_short(k) and alt else k for k in shorts]
+            return {"main": day["main"], "shorts": shorts, "from": "calendar"}
     return random_plan(seed, n_shorts, today)
+
+
+LONG_SHORTS = {"tidy", "plant"}  # story patterns that come out at 25+ s even told faster (test run 9 Dec 2026)
+
+
+def _long_short(key):
+    return (key.split(":")[1] if key.startswith("gen:") else key) in LONG_SHORTS
 
 
 def random_plan(seed, n_shorts=2, today=None):
@@ -591,7 +602,8 @@ def random_plan(seed, n_shorts=2, today=None):
     r = random.Random(seed)
     used = recent(today=today)
     gm = [f"gen:{p}:{t}" + (f":{r.choice(sorted(G.ANIMALS))}" if p == "lost_animal" else "") for p, (_, things) in G.MAIN_PATTERNS.items() for t in things]
-    gs = [f"gen:{p}:{t}" + (f":{r.choice(sorted(G.ANIMALS))}" if p == "animal" else "") for p, (_, things) in G.SHORT_PATTERNS.items() for t in things]
+    gs = [f"gen:{p}:{t}" + (f":{r.choice(sorted(G.ANIMALS))}" if p == "animal" else "") for p, (_, things) in G.SHORT_PATTERNS.items()
+          for t in things if p not in LONG_SHORTS]
     mains = [k for k in list(MAINS) + gm if "main:" + k not in used] or list(MAINS)
     shorts = [k for k in list(SHORTS) + gs if "short:" + k not in used] or list(SHORTS)
     r.shuffle(shorts)
