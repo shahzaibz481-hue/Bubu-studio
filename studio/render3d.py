@@ -897,8 +897,8 @@ class Sets:
 
     def room(self, n, wall, floor, window=True, sky="#8FD3FF"):
         self.ground(n + "_floor", floor, 40, color2=FLOOR2.get(floor))  # Dec 9: wood-grain variation
-        WALLS = {"#F3E2C7": ("#FFD8A8", "#FFCB8E", "#E8875A"), "#FFF3DC": ("#B5EFCB", "#9FE6BA", "#3FA06E"),  # living, kitchen
-                 "#FFD6E8": ("#FFC0DA", "#FFA9CB", "#E0569A"), "#DCEBFF": ("#C9E2FF", "#B5D6FF", "#5C8FD6")}  # party, bedroom (Dec 9: more colour)
+        WALLS = {"#F3E2C7": ("#FFD39C", "#FFC37E", "#E8875A"), "#FFF3DC": ("#A6EDC4", "#8CE3B1", "#3FA06E"),  # living, kitchen
+                 "#FFD6E8": ("#FFC0DA", "#FFA9CB", "#E0569A"), "#DCEBFF": ("#B3D9FF", "#9CCBFF", "#5C8FD6")}  # party, bedroom (Dec 10: richer still)
         base, stripe, dado = WALLS.get(wall, (wall, wall, "#C98B52"))
         bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 3.2, 8), rotation=(math.pi / 2, 0, 0))
         o = _new(bpy.context.object, n + "_wall", None, self.wallpaper(base, stripe, n)); o.scale = (30, 16, 1)  # Dec 9: taller, low angles never see over it
@@ -913,6 +913,12 @@ class Sets:
         for side in (-1, 1):  # side walls
             bpy.ops.mesh.primitive_plane_add(size=1, location=(side * 9.5, -3, 8), rotation=(math.pi / 2, 0, math.pi / 2))
             o = _new(bpy.context.object, f"{n}_side{side}", None, mat(wall, 0.9)); o.scale = (14, 16, 1)
+        self.rug(n + "_rug", 0.0, 0.6)
+        # two little framed pictures on the wall (a sun, a flower): colour at the kids' head height
+        for k, (fx, c1, c2) in enumerate(((-4.6, "#FFD23F", "#7FD3FF"), (5.6, "#FF5FA2", "#9EE29A"))):
+            box(f"{n}_frame{k}", (1.0, 0.08, 0.8), (fx, 3.12, 2.6), None, mat("#FFFFFF", 0.4), bevel=0.02)
+            box(f"{n}_pic{k}", (0.82, 0.06, 0.62), (fx, 3.08, 2.6), None, mat(c2, 0.6, emit=0.15), bevel=0)
+            ball(f"{n}_picdot{k}", 0.17, (fx, 3.04, 2.62), (1, 0.25, 1), None, mat(c1, 0.5, emit=0.25), seg=16)
         if window:
             box(n + "_winframe", (2.4, 0.12, 1.9), (2.6, 3.15, 3.4), None, mat("#FFFFFF", 0.4), bevel=0.03)
             box(n + "_winglass", (2.1, 0.1, 1.6), (2.6, 3.1, 3.4), None, mat(sky, 0.2, emit=1.2), bevel=0)
@@ -920,6 +926,26 @@ class Sets:
             box(n + "_winbar2", (2.2, 0.14, 0.08), (2.6, 3.07, 3.4), None, mat("#FFFFFF", 0.4), bevel=0)
             for side in (-1, 1):  # curtains
                 box(f"{n}_curtain{side}", (0.55, 0.1, 2.5), (2.6 + side * 1.45, 3.02, 3.2), None, mat("#F25C8A", 0.9, sheen=0.6), bevel=0.08)
+
+    def rug(self, n, x, y, r=2.3):
+        """Dec 10: a round, striped, colourful rug (the floor filled half of every room shot with one plain colour)."""
+        key = ("rug",)
+        if key not in _MATS:
+            m = bpy.data.materials.new("rug"); m.use_nodes = True
+            nt = m.node_tree; b = nt.nodes["Principled BSDF"]; b.inputs["Roughness"].default_value = 0.95
+            tc = nt.nodes.new("ShaderNodeTexCoord"); wv = nt.nodes.new("ShaderNodeTexWave")
+            wv.wave_type = "RINGS"; wv.wave_profile = "SAW"; wv.inputs["Scale"].default_value = 0.5; wv.inputs["Distortion"].default_value = 0.0
+            ramp = nt.nodes.new("ShaderNodeValToRGB"); ramp.color_ramp.interpolation = "CONSTANT"
+            cols = ("#FF6FAE", "#FFD23F", "#7FD3FF", "#9EE29A", "#B48CFF")
+            ramp.color_ramp.elements[0].color = hexc(cols[0]); ramp.color_ramp.elements[1].position = 0.8; ramp.color_ramp.elements[1].color = hexc(cols[4])
+            for j, c in enumerate(cols[1:4]):
+                e = ramp.color_ramp.elements.new(0.2 * (j + 1)); e.color = hexc(c)
+            nt.links.new(tc.outputs["Object"], wv.inputs["Vector"]); nt.links.new(wv.outputs["Fac"], ramp.inputs["Fac"])
+            nt.links.new(ramp.outputs["Color"], b.inputs["Base Color"])
+            m.diffuse_color = hexc(cols[0]); _MATS[key] = m
+        cyl(n, r, 0.02, (x, y, 0.01), None, _MATS[key], verts=48)
+        o = bpy.context.object
+        o.scale = (1.0, 0.62, 1.0)
 
     def plant(self, n, x, y):
         cyl(n + "_pot", 0.28, 0.5, (x, y, 0.25), None, mat("#C0643A", 0.7), r2=0.2)
