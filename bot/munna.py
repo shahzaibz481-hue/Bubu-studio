@@ -284,7 +284,10 @@ class Story:
             k.setdefault("start", 0.2)
             k.setdefault("pad", 0.3)
             k.setdefault("min_d", 1.8)
+        shot = k.pop("shot", None)
         sc = self.st.scene(lines, **k)
+        if shot:
+            sc["shot"] = shot  # one framing for the whole scene (studio/render3d.py shot_plan)
         act_out(sc, self.kind)
         self._funny(sc)
         if trees:

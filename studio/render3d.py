@@ -1388,6 +1388,9 @@ class Stage3D:
         key = id(scn)
         if key in self._plans:
             return self._plans[key]
+        if scn.get("shot") in self.SHOT_LENS:  # the story asks for one framing (the ghost between the two must be seen)
+            self._plans[key] = [(0.0, scn["shot"], None)]
+            return self._plans[key]
         r = random.Random(int(scn.get("_t0", 0) * 1000) + len(scn.get("say", [])))
         d = scn["duration"]
         acts = {n: ch.get("actions") or [] for n, ch in (scn.get("characters") or {}).items()}
