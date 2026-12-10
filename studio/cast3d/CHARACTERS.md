@@ -52,3 +52,14 @@ Known gaps: face lines near the eyelids, pale colours, the dress shape. Not yet 
   squash and stretch, dance sway, a card flip for "spin", leaning toward the speaker, soft contact shadow.
 * Limits: seen from the front only; arms and legs do not bend. `BUBU_CARD=0` goes back to the scanned 3D models.
 * Names on screen and in the voices: Churail (the girl) and Kharoos (the boy), from `config.json` `cast_names`.
+
+## Daily improvements (10 Dec 2026, branch munna-improve)
+
+* Cards cleaned (`python tools/make_cards.py`): no white outline around the hair and body (backdrop specks between
+  strands removed, edge colours taken from just inside), the shoes traced by hand below the ankles (`FEET` in the tool).
+* Blinking: eyelids made from the picture (`card_<key>_lid0/1.png`, `card_lids.json`): the cheek's own shading is
+  fitted across the eye, soft rim, smiling lash curve. The old flat ovals showed as discs.
+* Sets: leafy tree crowns (many soft leaf clumps), a patterned lawn, a glowing horizon-to-top blue sky (no blotches),
+  stones along paths; rooms got a striped rug and framed pictures.
+* Sound: every video mastered to -14 LUFS (YouTube level; was about -19) with a true-peak limiter; tiny fades on every
+  sound in the mix so nothing clicks.
