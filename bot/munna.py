@@ -176,6 +176,87 @@ HOOKS_BY_CAT = {"manners": HOOKS["sorry"], "sharing": HOOKS["share"], "counting"
 HOOK_ANY = ("रुको! देखो आज मुन्ना और मामा के साथ क्या हुआ!", "رکو! دیکھو آج منا اور ماما کے ساتھ کیا ہوا!")
 
 
+# ------------------------------------------------------------------ the children act what the narrator says (owner, 11 Dec 2026)
+# "jo narrator bol rha models waisy act b krin": every narrator line is read for what happens in it (runs, hides,
+# screams, laughs, dances, jumps, sleeps, cries, eats, walks...) and the child it is about acts it on screen; when
+# the line is about both ("dono"), both act. Lines that already name an action keep it. Moving words make the child
+# really move across the set, so the picture is never still for long.
+ACT_WORDS = [  # (words in the Hindi line, action, moves across the set)
+    (("भाग",), "walk", 0.16),
+    (("चीख", "डर", "आआ", "चौंक", "अचानक"), "surprised", 0),
+    (("छुप", "काँप", "थर थर"), "shiver", 0),
+    (("हँस", "हंस", "हाहा", "मज़े"), "laugh", 0),
+    (("नाच",), "dance", 0),
+    (("ताली",), "clap", 0),
+    (("उछल", "कूद"), "jump", 0),
+    (("सो रहा", "सो रही", "सो गया", "सो गई", "नींद", "ख़र्राटे"), "sleep", 0),
+    (("उदास", "रो ", "रोने", "आँसू"), "sad", 0),
+    (("खाया", "खा रहा", "खा रही", "खा गया", "खाने लगा", "चाट"), "eat", 0),
+    (("घूम",), "spin", 0),
+    (("बाय", "हाथ हिला"), "wave", 0),
+    (("गए", "गई", "आया", "आई", "चले", "चला", "चली", "पहुँच", "बढ़ा", "बढ़ी", "निकला", "निकली", "दौड़"), "walk", 0.1),
+    (("ढूँढ", "देखा", "देखो", "सोच", "सुना"), "nod", 0),
+]
+LONG_ACTS = ("laugh", "sad", "sleep", "dance", "shiver", "eat")
+
+
+def _act_of(text):
+    for words, act, move in ACT_WORDS:
+        if any(w in text for w in words):
+            return act, move
+    return None, 0
+
+
+def act_out(sc, kind="main"):
+    chars = sc.get("characters") or {}
+    kids = [w for w in KIDS if w in chars]
+    if not kids:
+        return
+    for t, who, line in sc.get("say", []):
+        if who != "narrator" or not isinstance(line, dict):
+            continue
+        text = line.get("hi", "")
+        if any(v in text for v in ("बोला,", "बोली,", "बोले,")):
+            continue  # a child's own words told by the narrator: the line already carries their action
+        act, move = _act_of(text)
+        if not act:
+            continue
+        dur = float(line.get("dur", 1.5))
+        actor = line.get("actor")
+        both = "दोनों" in text or "सब" in text
+        targets = kids if both or actor not in kids else [actor]
+        for w in targets:
+            ch = chars[w]
+            if isinstance(ch.get("x"), list):
+                continue  # the scene already moves this child: keep what the story set up
+            if act == "walk" and not move:
+                continue
+            have = [e for e in ch["actions"] if abs(e[0] - t) < 0.05 and e[1] != "idle"]
+            if have and not both:
+                act_w = have[0][1]  # the line's own action stays; it may still move
+            elif move:
+                act_w = act  # the walk itself is added below with the move
+            else:
+                act_w = act
+                ch["actions"].append([round(t + (0.15 if w != targets[0] else 0.0), 2), act_w])
+                if act_w not in LONG_ACTS:
+                    ch["actions"].append([round(t + min(dur, 1.4), 2), "idle"])
+            if move:  # really move across the set while the line is said
+                x0 = float(ch["x"])
+                lo, hi = (0.28, 0.72) if kind == "short" else (0.15, 0.85)
+                dx = move if x0 < 0.5 else -move
+                if "भाग" in text and kind != "short":
+                    dx = -move * 2 if x0 < 0.5 else move * 2  # running away: off toward the near edge
+                x1 = max(lo, min(hi, x0 + dx))
+                t1 = round(t + min(dur, 2.2), 2)
+                ch["x"] = [[0, x0], [round(t, 2), x0], [t1, round(x1, 3)]]
+                ch["actions"] = [e for e in ch["actions"] if not (t < e[0] < t1 and e[1] == "idle")]  # no sliding
+                ch["actions"].append([round(t, 2), "walk"])
+                ch["actions"].append([t1, act_w if act_w in LONG_ACTS else "idle"])
+        for w in kids:
+            chars[w]["actions"] = sorted(chars[w]["actions"], key=lambda e: e[0])
+
+
 class Story:
     def __init__(self, voice, seed, kind, thing="ball", animal="dog"):
         self.r = random.Random(seed)
@@ -204,6 +285,7 @@ class Story:
             k.setdefault("pad", 0.3)
             k.setdefault("min_d", 1.8)
         sc = self.st.scene(lines, **k)
+        act_out(sc, self.kind)
         self._funny(sc)
         if trees:
             sc["trees"] = trees
@@ -816,6 +898,43 @@ def description(story, brand, kind):
     return rename(_description(story, brand, kind))
 
 
+CAT_TAGS = {  # Dec 11: a hashtag for what the story is, as parents search it
+    "funny-ghost": ["#bhootwalicartoon", "#funnycartoon"], "funny-mystery": ["#funnycartoon", "#jasoos"],
+    "funny-animals": ["#animalcartoon", "#funnycartoon"], "funny-magic": ["#jadui", "#magiccartoon"],
+    "funny-game": ["#funnycartoon", "#chhupanchhupai"], "animal-adventure": ["#animalcartoon"], "magic-adventure": ["#jadui"],
+    "treasure-hunt": ["#adventurecartoon"], "friendship-race": ["#dosti"], "friendship": ["#dosti"], "animals": ["#animalcartoon"],
+}
+
+
+def hashtags(story, brand, kind):
+    """Owner (11 Dec 2026): trending hashtags. The first three show above the title, so they are the phrases parents
+    are searching right now (YouTube's own search suggestions, data/keywords.json, refreshed daily by the growth
+    workflow), then what the story is, then the series and our name. At most 12 (YouTube ignores a wall of tags)."""
+    m = story["munna"]
+    kw = _load(os.path.join(ROOT, "data", "keywords.json"), {})
+    bad = ("song", "rhyme", "poem", "pashto", "koo koo", "network", "bollywood", "written", "baby", "babies", "new")
+    good = ("cartoon", "kahani", "kahaniyan", "story")
+    trend = []
+    for k in kw.get("generic", []):
+        k2 = k.lower()
+        if k2.isascii() and any(g in k2 for g in good) and not any(b in k2 for b in bad) and len(k2.split()) <= 4:
+            if kind != "main" or "short" not in k2:
+                trend.append("#" + k2.replace(" ", ""))
+    fam = {}  # take turns between the families (urdu ..., hindi ..., bachon ...) so one language does not take all
+    for t in trend:
+        fam.setdefault(t[1:5], []).append(t)
+    trend = [f[i] for i in range(max(map(len, fam.values()), default=0)) for f in fam.values() if i < len(f)]
+    lead = ["#shorts"] if kind != "main" else []
+    base = ["#urducartoon", "#hindicartoon", "#bachonkikahani"]
+    tags = lead + (trend[:3] or base) + CAT_TAGS.get(m.get("category", ""), []) + ["#munnaaurmama", "#" + brand.replace(" ", "").lower()] + \
+        base + trend[3:6] + ["#kidsstories", "#moralstories", "#3dcartoon"]
+    out, seen = [], set()
+    for t in tags:
+        if t not in seen:
+            seen.add(t); out.append(t)
+    return out[:12]
+
+
 def _description(story, brand, kind):
     """The first two lines show in search and under the video: the hook question and the searched words first; the
     first three hashtags show above the title, so they are the searched ones (not our own name)."""
@@ -824,8 +943,7 @@ def _description(story, brand, kind):
     hk = m.get("hook") if (m.get("hook") or [""])[0] else None
     if not hk:  # main stories have no teaser line: their cold open asks the question
         hk = ("आज की कहानी में देखो क्या हुआ!", "آج کی کہانی میں دیکھو کیا ہوا!") if kind == "main" else HOOK_ANY
-    first = "#shorts #urducartoon #hindicartoon" if kind != "main" else "#urducartoon #hindicartoon #bachonkikahani"
-    tag = first + " #kidsstories #moralstories #3dcartoon #munnaaurmama #" + brand.replace(" ", "").lower()
+    tag = " ".join(hashtags(story, brand, kind))
     head = (f"{hk[0]}\n{hk[1]}\n\n"
             f"💖 {t['roman']}: an Urdu / Hindi cartoon kahani for kids (bachon ki kahani) with Munna and Mama.\n"
             f"💖 {t['hi']} | {t['ur']}\n\n")
@@ -868,6 +986,9 @@ def _tags(story, brand, kind):
         out += ["shorts", "cartoon shorts"]
     seen, tags = set(), []
     for t in out:
+        w = (t or "").split()
+        if len(w) >= 4 and len(w) % 2 == 0 and w[:len(w) // 2] == w[len(w) // 2:]:
+            t = " ".join(w[:len(w) // 2])  # "बच्चों की कहानी बच्चों की कहानी" -> once
         if t and t.lower() not in seen:
             seen.add(t.lower()); tags.append(t)
     return tags

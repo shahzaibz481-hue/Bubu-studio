@@ -431,14 +431,100 @@ class Person:
         self.mouth.scale = (R * w * (1 - op * 0.2), R * 0.08, R * (0.035 + 0.17 * op))
 
 
+def fur_mat(c1, c2=None, stripes=None, scale=55.0):
+    """Owner (11 Dec 2026): pets more realistic. Soft fur: colour varying in fine patches, a velvet sheen at the edges
+    (light catching the hair), tiny bumps so it does not look like plastic; optional tabby stripes."""
+    key = ("fur", c1, c2, stripes, scale)
+    if key in _MATS:
+        return _MATS[key]
+    m = bpy.data.materials.new(f"f{len(_MATS)}")
+    m.use_nodes = True
+    nt = m.node_tree
+    b = nt.nodes["Principled BSDF"]
+    b.inputs["Roughness"].default_value = 0.78
+    b.inputs["Sheen Weight"].default_value = 0.85
+    b.inputs["Sheen Roughness"].default_value = 0.35
+    b.inputs["Subsurface Weight"].default_value = 0.08
+    b.inputs["Subsurface Radius"].default_value = (0.8, 0.4, 0.25)
+    b.inputs["Subsurface Scale"].default_value = 0.03
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    nz = nt.nodes.new("ShaderNodeTexNoise")
+    nz.inputs["Scale"].default_value = 7.0
+    nz.inputs["Detail"].default_value = 4.0
+    nt.links.new(tc.outputs["Object"], nz.inputs["Vector"])
+    ramp = nt.nodes.new("ShaderNodeValToRGB")
+    ramp.color_ramp.elements[0].color = hexc(c2 or c1)
+    ramp.color_ramp.elements[1].color = hexc(c1)
+    ramp.color_ramp.elements[0].position, ramp.color_ramp.elements[1].position = 0.3, 0.7
+    nt.links.new(nz.outputs["Fac"], ramp.inputs["Fac"])
+    col = ramp.outputs["Color"]
+    if stripes:  # tabby: soft darker bands across the back
+        wv = nt.nodes.new("ShaderNodeTexWave")
+        wv.inputs["Scale"].default_value = 2.2
+        wv.inputs["Distortion"].default_value = 3.0
+        nt.links.new(tc.outputs["Object"], wv.inputs["Vector"])
+        sr = nt.nodes.new("ShaderNodeValToRGB")
+        sr.color_ramp.elements[0].position, sr.color_ramp.elements[1].position = 0.55, 0.8
+        nt.links.new(wv.outputs["Fac"], sr.inputs["Fac"])
+        mix = nt.nodes.new("ShaderNodeMix")
+        mix.data_type = "RGBA"
+        nt.links.new(sr.outputs["Color"], mix.inputs["Factor"])
+        nt.links.new(col, mix.inputs["A"])
+        mix.inputs["B"].default_value = hexc(stripes)
+        col = mix.outputs["Result"]
+    nt.links.new(col, b.inputs["Base Color"])
+    hair = nt.nodes.new("ShaderNodeTexNoise")  # fine hair bumps
+    hair.inputs["Scale"].default_value = scale
+    hair.inputs["Detail"].default_value = 2.0
+    nt.links.new(tc.outputs["Object"], hair.inputs["Vector"])
+    bump = nt.nodes.new("ShaderNodeBump")
+    bump.inputs["Strength"].default_value = 0.25
+    bump.inputs["Distance"].default_value = 0.01
+    nt.links.new(hair.outputs["Fac"], bump.inputs["Height"])
+    nt.links.new(bump.outputs["Normal"], b.inputs["Normal"])
+    m.diffuse_color = hexc(c1)
+    _MATS[key] = m
+    return m
+
+
+def _shade(h, k):
+    """A darker (k < 1) or lighter (k > 1) version of a hex colour."""
+    h = h.lstrip("#")
+    c = [int(h[i:i + 2], 16) for i in (0, 2, 4)]
+    c = [max(0, min(255, int(v * k if k < 1 else v + (255 - v) * (k - 1)))) for v in c]
+    return "#%02X%02X%02X" % tuple(c)
+
+
+def tube(name, pts, radii, parent, material, res=3):
+    """A smooth tapered tube along points (a tail, a trunk): a bezier curve with a round bevel."""
+    cu = bpy.data.curves.new(name, "CURVE")
+    cu.dimensions = "3D"
+    cu.bevel_depth = 1.0
+    cu.bevel_resolution = res
+    cu.use_fill_caps = True
+    sp = cu.splines.new("BEZIER")
+    sp.bezier_points.add(len(pts) - 1)
+    for bp, p, r in zip(sp.bezier_points, pts, radii):
+        bp.co = p
+        bp.handle_left_type = bp.handle_right_type = "AUTO"
+        bp.radius = r
+    o = bpy.data.objects.new(name, cu)
+    bpy.context.scene.collection.objects.link(o)
+    o.parent = parent
+    cu.materials.append(material)
+    return o
+
+
 # ------------------------------------------------------------------ animals
-ANIMAL_LOOK = {
-    "cat": dict(fur="#E9A04B", belly="#F7D9AE", L=0.55, Hh=0.42, legs=0.07, head=0.2, snout=0.08, ears="point", tail="long"),
-    "dog": dict(fur="#B97A45", belly="#EED3B1", L=0.65, Hh=0.55, legs=0.085, head=0.22, snout=0.16, ears="floppy", tail="up"),
+ANIMAL_LOOK = {  # fur, belly, body length / height, leg thickness, head size, snout length, ears, tail (+ extras)
+    "cat": dict(fur="#E39A4A", belly="#F7DDB6", L=0.55, Hh=0.42, legs=0.07, head=0.2, snout=0.06, ears="point", tail="long", stripes="#B8682A",
+                whiskers=True, eye="#8BC34A", slit=True, inner="#F4A6A6"),
+    "dog": dict(fur="#B97A45", belly="#F0D8B8", L=0.65, Hh=0.55, legs=0.085, head=0.22, snout=0.15, ears="floppy", tail="up", earc="#7A4A28",
+                tongue=True),
     "lion": dict(fur="#D8A24F", belly="#EFD29C", L=0.85, Hh=0.7, legs=0.11, head=0.27, snout=0.13, ears="round", tail="tuft", mane="#9A4E16"),
     "cow": dict(fur="#FAFAF6", belly="#FAFAF6", L=0.95, Hh=0.75, legs=0.1, head=0.24, snout=0.18, ears="side", tail="tuft", spots="#2B2B2B", horns="#E9DDBF", muzzle="#F2B8B8"),
     "elephant": dict(fur="#9AA3AE", belly="#AEB6C0", L=1.05, Hh=0.85, legs=0.19, head=0.36, snout=0.0, ears="elephant", tail="thin", trunk=True),
-    "pig": dict(fur="#F4B3BF", belly="#F9CCD4", L=0.65, Hh=0.4, legs=0.085, head=0.22, snout=0.08, ears="point", tail="curl", disc="#EC8FA1"),
+    "pig": dict(fur="#F4B3BF", belly="#F9CCD4", L=0.65, Hh=0.4, legs=0.085, head=0.22, snout=0.08, ears="point", tail="curl", disc="#EC8FA1", inner="#E88FA0"),
     "bear": dict(fur="#7A5034", belly="#A77A55", L=0.85, Hh=0.62, legs=0.15, head=0.27, snout=0.12, ears="round", tail="stub", muzzle="#C9A17A"),
     "panda": dict(fur="#F6F6F2", belly="#F6F6F2", L=0.8, Hh=0.6, legs=0.15, head=0.28, snout=0.1, ears="round", tail="stub", dark="#262626"),
     "goat": dict(fur="#EDE6DA", belly="#F7F2EA", L=0.6, Hh=0.55, legs=0.07, head=0.2, snout=0.14, ears="side", tail="stub", horns="#B8A98F"),
@@ -447,7 +533,11 @@ ALIASES = {"kitten": "cat", "puppy": "dog", "cub": "lion", "calf": "cow"}
 
 
 class Animal:
-    """A 3D animal on four legs (the head looks to +X when facing right, then turned toward the camera)."""
+    """A 3D animal on four legs (the head looks to +X when facing right, then turned toward the camera).
+    Dec 11 (owner: pets more realistic): soft fur with sheen and hair bumps (tabby stripes on the cat), one smooth
+    body with chest and haunches, tapered legs, a smooth tapered tail, a neck, eyes set toward the front with a wet
+    shine (slit pupils for the cat), inner ears, whiskers, a mouth that opens with the animal's sound, and livelier
+    life: breathing, a curious head tilt, ear twitches, a wagging tail, a bouncy trot and a happy hop when it speaks."""
 
     def __init__(self, key, kind, baby=False, scale=1.0):
         kind = ALIASES.get(kind, kind)
@@ -455,121 +545,181 @@ class Animal:
         self.key, self.kind, self.baby = key, kind, baby
         s = scale * (0.62 if baby else 1.0)
         self.s = s
-        fur, belly = mat(A["fur"], 0.75), mat(A["belly"], 0.8)
-        darkm = mat(A.get("dark", "#262626"), 0.7)
+        fur = fur_mat(A["fur"], _shade(A["fur"], 0.85), A.get("stripes"))
+        belly = fur_mat(A["belly"], _shade(A["belly"], 0.93))
+        dark = A.get("dark", "#262626")
+        darkm = fur_mat(dark, _shade(dark, 1.15)) if kind == "panda" else mat(dark, 0.7)
         self.root = empty(f"{key}_root")
         self.body = empty(f"{key}_body", (0, 0, 0), self.root)
         L, Hh, lw = A["L"] * s, A["Hh"] * s, A["legs"] * s
         legl = Hh * 0.62 * (0.85 if baby else 1.0)
         bz = legl + Hh * 0.2
-        ball(f"{key}_torso", 1, (0, 0, bz), (L * 0.55, Hh * 0.3, Hh * 0.3), self.body, fur)
-        ball(f"{key}_belly", 1, (0, 0, bz - Hh * 0.1), (L * 0.45, Hh * 0.26, Hh * 0.2), self.body, belly)
+        self.bz = bz
+        # one smooth body: torso + chest + haunch, overlapping so it reads as one shape
+        ball(f"{key}_torso", 1, (0, 0, bz), (L * 0.55, Hh * 0.29, Hh * 0.29), self.body, fur, seg=32)
+        ball(f"{key}_chest", 1, (L * 0.32, 0, bz + Hh * 0.03), (L * 0.28, Hh * 0.31, Hh * 0.33), self.body, fur, seg=24)
+        ball(f"{key}_haunch", 1, (-L * 0.33, 0, bz + Hh * 0.02), (L * 0.26, Hh * 0.31, Hh * 0.31), self.body, fur, seg=24)
+        ball(f"{key}_belly", 1, (0.05 * L, 0, bz - Hh * 0.09), (L * 0.42, Hh * 0.24, Hh * 0.2), self.body, belly, seg=24)
         if A.get("spots"):
             for i, (dx, dz, rr) in enumerate(((-0.25, 0.12, 0.16), (0.15, 0.18, 0.12), (0.32, -0.05, 0.1), (-0.05, -0.08, 0.1))):
-                ball(f"{key}_spot{i}", 1, (dx * L, -Hh * 0.27, bz + dz * Hh), (rr * L, 0.04 * s, rr * Hh * 1.2), self.body, mat(A["spots"], 0.7))
+                for sd in (-1, 1):
+                    ball(f"{key}_spot{i}{sd}", 1, (dx * L, sd * Hh * 0.27, bz + dz * Hh), (rr * L, 0.04 * s, rr * Hh * 1.2), self.body, mat(A["spots"], 0.7))
         if kind == "panda":
-            ball(f"{key}_band", 1, (L * 0.22, 0, bz + Hh * 0.05), (L * 0.18, Hh * 0.32, Hh * 0.33), self.body, darkm)
+            ball(f"{key}_band", 1, (L * 0.24, 0, bz + Hh * 0.05), (L * 0.18, Hh * 0.33, Hh * 0.35), self.body, darkm)
         self.legs = []
         legm = darkm if kind == "panda" else fur
-        for i, (dx, dy) in enumerate(((L * 0.38, -Hh * 0.14), (L * 0.38, Hh * 0.14), (-L * 0.38, -Hh * 0.14), (-L * 0.38, Hh * 0.14))):
+        for i, (dx, dy) in enumerate(((L * 0.36, -Hh * 0.15), (L * 0.36, Hh * 0.15), (-L * 0.36, -Hh * 0.15), (-L * 0.36, Hh * 0.15))):
             hp = empty(f"{key}_leg{i}", (dx, dy, legl), self.body)
-            limb(f"{key}_legm{i}", legl, lw, hp, legm)
-            ball(f"{key}_paw{i}", lw * 1.15, (lw * 0.25, 0, -legl), (1.3, 1, 0.6), hp, legm, seg=12)
+            ball(f"{key}_thigh{i}", lw * 1.25, (0, 0, -legl * 0.1), (1.05, 1, 1.25), hp, legm, seg=14)  # thicker at the top
+            cyl(f"{key}_legm{i}", lw, legl, (0, 0, -legl / 2), hp, legm, verts=16, r2=lw * 0.8)
+            ball(f"{key}_paw{i}", lw * 1.1, (lw * 0.3, 0, -legl + lw * 0.25), (1.35, 1.05, 0.6), hp, legm, seg=14)
             self.legs.append(hp)
-        # tail
+        # tail: one smooth tapered tube
         tail = A["tail"]
-        pts = []
-        for j in range(6):
-            u = j / 5
-            if tail == "long":
-                pts.append((-L * 0.55 - u * L * 0.35, 0, bz + u * Hh * 0.6))
-            elif tail == "up":
-                pts.append((-L * 0.55 - u * L * 0.2, 0, bz + u * Hh * 0.35))
-            elif tail in ("tuft", "thin"):
-                pts.append((-L * 0.55 - u * L * 0.15, 0, bz - u * Hh * 0.45))
-            elif tail == "curl":
-                pts.append((-L * 0.55 - math.sin(u * 3) * L * 0.08, 0, bz + math.cos(u * 3) * Hh * 0.08))
-            else:
-                pts.append((-L * 0.55 - u * L * 0.05, 0, bz))
-        self.tail = empty(f"{key}_tailp", (-L * 0.5, 0, bz), self.body)
-        for j, p in enumerate(pts):
-            ball(f"{key}_tail{j}", lw * (0.55 if tail != "stub" else 1.3), (p[0] + L * 0.5, p[1], p[2] - bz), (1, 1, 1), self.tail, fur, seg=10)
+        self.tail = empty(f"{key}_tailp", (-L * 0.55, 0, bz + Hh * 0.08), self.body)
+        tr = lw * 0.6
+        if tail == "long":
+            pts, rad = [(0, 0, 0), (-L * 0.15, 0, Hh * 0.15), (-L * 0.22, 0, Hh * 0.45), (-L * 0.15, 0, Hh * 0.7)], [1.0, 0.9, 0.8, 0.6]
+        elif tail == "up":
+            pts, rad = [(0, 0, 0), (-L * 0.1, 0, Hh * 0.18), (-L * 0.12, 0, Hh * 0.38)], [1.1, 0.9, 0.5]
+        elif tail in ("tuft", "thin"):
+            pts, rad = [(0, 0, 0), (-L * 0.1, 0, -Hh * 0.2), (-L * 0.12, 0, -Hh * 0.45)], [0.7, 0.55, 0.45]
+        elif tail == "curl":
+            pts, rad = [(0, 0, 0), (-L * 0.08, 0, Hh * 0.05), (-L * 0.08, 0, Hh * 0.13), (-L * 0.03, 0, Hh * 0.11)], [0.6, 0.55, 0.5, 0.4]
+        else:
+            pts, rad = [(0, 0, 0), (-L * 0.05, 0, Hh * 0.03)], [1.6, 1.3]
+        tube(f"{key}_tail", pts, [r * tr for r in rad], self.tail, darkm if kind == "panda" else fur)
         if tail == "tuft":
-            ball(f"{key}_tuft", lw * 0.9, (pts[-1][0] + L * 0.5, 0, pts[-1][2] - bz), (1, 1, 1.4), self.tail, mat(A.get("mane", "#3A2E28"), 0.9))
-        # head
+            ball(f"{key}_tuft", lw * 0.9, pts[-1], (1, 1, 1.4), self.tail, mat(A.get("mane", "#3A2E28"), 0.9))
+        # head on a neck
         R = A["head"] * s * (1.25 if baby else 1.0)
         hz = bz + Hh * 0.35 + R * 0.4
         if kind == "elephant":
             hz = bz + Hh * 0.15
+        ball(f"{key}_neck", 1, (L * 0.47, 0, (bz + hz) / 2), (R * 0.6, R * 0.62, (hz - bz) * 0.6 + R * 0.3), self.body, fur, seg=20)
         self.head = empty(f"{key}_head", (L * 0.55, 0, hz), self.body)
         if A.get("mane") and not baby:
-            mm = mat(A["mane"], 0.95)
-            ball(f"{key}_manebk", R * 1.45, (-R * 0.6, 0, 0), (0.45, 1, 1), self.head, mm)  # a thick ring of hair around the face
+            mm = fur_mat(A["mane"], _shade(A["mane"], 0.8))
+            ball(f"{key}_manebk", R * 1.45, (-R * 0.6, 0, 0), (0.45, 1, 1), self.head, mm)
             for j in range(16):
                 a = j / 16 * math.tau
-                cone(f"{key}_mane{j}", R * 0.42, R * 0.8, (-R * 0.45, math.cos(a) * R * 1.3, math.sin(a) * R * 1.3), self.head, mm,
-                     rot=(a - math.pi / 2, 0, 0))
-        ball(f"{key}_skull", R, (0, 0, 0), (1.05, 1, 1), self.head, fur)
+                cone(f"{key}_mane{j}", R * 0.42, R * 0.8, (-R * 0.45, math.cos(a) * R * 1.3, math.sin(a) * R * 1.3), self.head, mm, rot=(a - math.pi / 2, 0, 0))
+        ball(f"{key}_skull", R, (0, 0, 0), (1.0, 1, 0.95), self.head, fur, seg=32)
+        if kind in ("cat", "lion", "panda", "bear"):  # fluffy cheeks
+            for sd in (-1, 1):
+                ball(f"{key}_cheek{sd}", R * 0.42, (R * 0.45, sd * R * 0.52, -R * 0.32), (0.9, 0.9, 0.75), self.head,
+                     belly if kind != "panda" else fur, seg=16)
         if kind == "panda":
             for sd in (-1, 1):
-                ball(f"{key}_patch{sd}", R * 0.28, (R * 0.62, sd * R * 0.36, R * 0.12), (0.5, 0.8, 1.1), self.head, darkm, seg=12)
+                ball(f"{key}_patch{sd}", R * 0.3, (R * 0.72, sd * R * 0.3, R * 0.1), (0.45, 0.8, 1.1), self.head, darkm, seg=14)
         sn = A["snout"] * s * (1.0 if not baby else 0.8)
+        mz = mat(A.get("muzzle", A["belly"]), 0.7)
+        nose_x = R * 0.95
         if kind == "pig":
-            cyl(f"{key}_disc", R * 0.32, R * 0.25, (R * 1.0, 0, -R * 0.1), self.head, mat(A["disc"], 0.6), rot=(0, math.pi / 2, 0))
+            cyl(f"{key}_disc", R * 0.32, R * 0.25, (R * 1.0, 0, -R * 0.12), self.head, mat(A["disc"], 0.6), rot=(0, math.pi / 2, 0))
+            for sd in (-1, 1):
+                ball(f"{key}_nost{sd}", R * 0.06, (R * 1.13, sd * R * 0.1, -R * 0.12), (0.4, 1, 1.3), self.head, mat("#8E4A57", 0.5), seg=8)
+            nose_x = R * 1.1
         elif sn > 0:
-            ball(f"{key}_snout", 1, (R * 0.75 + sn * 0.5, 0, -R * 0.25), (R * 0.4 + sn * 0.5, R * 0.42, R * 0.32), self.head, mat(A.get("muzzle", A["belly"]), 0.7))
-            ball(f"{key}_nose", R * 0.13, (R * 0.75 + sn * 1.05 + R * 0.25, 0, -R * 0.1), (0.8, 1.2, 0.8), self.head, mat("#E58A8A" if kind == "cat" else "#1A1410", 0.3), seg=12)
+            ball(f"{key}_snout", 1, (R * 0.72 + sn * 0.5, 0, -R * 0.28), (R * 0.36 + sn * 0.5, R * 0.4, R * 0.3), self.head, mz, seg=20)
+            nose_x = R * 0.72 + sn * 1.0 + R * 0.3
+            ball(f"{key}_nose", R * 0.13, (nose_x, 0, -R * 0.12), (0.8, 1.25, 0.8), self.head,
+                 mat("#E58A8A" if kind == "cat" else "#1A1410", 0.25, coat=0.8), seg=14)
+        # mouth: hidden until the animal makes its sound
+        self.mouth = ball(f"{key}_mouth", R * 0.16, (nose_x - R * 0.12, 0, -R * 0.48), (0.6, 1.0, 0.25), self.head, mat("#5A1E24", 0.4), seg=12)
+        self.mouth.hide_render = True
+        self.mouth_hidden = True
+        self.tongue = None
+        if A.get("tongue"):
+            self.tongue = ball(f"{key}_tongue", R * 0.1, (nose_x - R * 0.1, 0, -R * 0.6), (0.8, 0.9, 1.3), self.head, mat("#E8707F", 0.35, coat=0.5), seg=10)
         if A.get("trunk"):
             self.trunk = empty(f"{key}_trunkp", (R * 0.8, 0, -R * 0.2), self.head)
-            for j in range(8):
-                u = j / 7
-                ball(f"{key}_trunk{j}", R * (0.26 - 0.12 * u), (math.sin(u * 1.2) * R * 0.5, 0, -u * R * 1.6), (1, 1, 1), self.trunk, fur, seg=12)
+            tube(f"{key}_trunk", [(0, 0, 0), (R * 0.35, 0, -R * 0.5), (R * 0.4, 0, -R * 1.1), (R * 0.6, 0, -R * 1.5)],
+                 [R * 0.27, R * 0.22, R * 0.16, R * 0.13], self.trunk, fur)
             if not baby:
                 for sd in (-1, 1):
                     cone(f"{key}_tusk{sd}", R * 0.07, R * 0.5, (R * 0.85, sd * R * 0.3, -R * 0.55), self.head, mat("#FFF8E6", 0.3), rot=(0, 2.3, 0))
         else:
             self.trunk = None
-        # eyes
-        er = R * (0.2 if baby else 0.16)
+        # eyes toward the front (both read from a three-quarter view), glossy, with a catch light
+        er = R * (0.21 if baby else 0.17)
         self.eyes = []
+        iris = A.get("eye", "#4A2A14")
         for sd in (-1, 1):
-            ep = empty(f"{key}_eye{sd}", (R * 0.62, sd * R * 0.45, R * 0.22), self.head)
-            ball(f"{key}_ew{sd}", er, (0, 0, 0), (0.7, 1, 1.1), ep, mat("#FFFFFF", 0.2, coat=0.5), seg=14)
-            ball(f"{key}_ei{sd}", er * 0.7, (er * 0.35, 0, 0), (0.5, 1, 1.05), ep, mat("#3B2412" if kind not in ("cat",) else "#7CB342", 0.15, coat=1.0), seg=12)
-            ball(f"{key}_ep{sd}", er * 0.4, (er * 0.55, 0, 0), (0.4, 1 if kind != "cat" else 0.45, 1.05), ep, mat("#0A0604", 0.2), seg=10)
-            ball(f"{key}_es{sd}", er * 0.15, (er * 0.68, sd * er * 0.2, er * 0.3), (1, 1, 1), ep, mat("#FFFFFF", 0.1, emit=3.0), seg=8)
+            ep = empty(f"{key}_eye{sd}", (R * 0.8, sd * R * 0.4, R * 0.16), self.head)
+            ep.rotation_euler = (0, 0, sd * 0.35)
+            ball(f"{key}_ew{sd}", er, (0, 0, 0), (0.75, 1, 1.1), ep, mat("#FFFFFF", 0.2, coat=0.5), seg=16)
+            ball(f"{key}_ei{sd}", er * 0.78, (er * 0.5, 0, 0), (0.45, 1, 1.05), ep, mat(iris, 0.15, coat=1.0), seg=14)
+            ball(f"{key}_ep{sd}", er * 0.45, (er * 0.72, 0, 0), (0.4, 0.4 if A.get("slit") else 1, 1.1), ep, mat("#0A0604", 0.1, coat=1.0), seg=12)
+            ball(f"{key}_es{sd}", er * 0.16, (er * 0.86, sd * er * 0.2, er * 0.32), (1, 1, 1), ep, mat("#FFFFFF", 0.1, emit=4.0), seg=8)
             self.eyes.append(ep)
+        # ears (on their own pivots so they can twitch)
         ears = A["ears"]
+        self.ears = []
+        inner = mat(A.get("inner", "#E9B8A8"), 0.6, sss=0.3)
         for sd in (-1, 1):
+            ep = empty(f"{key}_earp{sd}", (-R * 0.1, sd * R * 0.5, R * 0.7), self.head)
+            self.ears.append(ep)
             if ears == "point":
-                cone(f"{key}_ear{sd}", R * 0.3, R * 0.55, (-R * 0.1, sd * R * 0.55, R * 0.85), self.head, fur, rot=(-sd * 0.35, 0, 0))
+                cone(f"{key}_ear{sd}", R * 0.3, R * 0.55, (0, sd * R * 0.05, R * 0.15), ep, fur, rot=(-sd * 0.35, 0, 0))
+                cone(f"{key}_eari{sd}", R * 0.19, R * 0.4, (R * 0.07, sd * R * 0.05, R * 0.1), ep, inner, rot=(-sd * 0.35, 0, 0))
             elif ears == "round":
-                ball(f"{key}_ear{sd}", R * 0.3, (-R * 0.15, sd * R * 0.7, R * 0.75), (0.6, 1, 1), self.head, darkm if kind == "panda" else fur, seg=12)
+                ball(f"{key}_ear{sd}", R * 0.3, (-R * 0.05, sd * R * 0.2, R * 0.05), (0.55, 1, 1), ep, darkm if kind == "panda" else fur, seg=14)
+                if kind != "panda":
+                    ball(f"{key}_eari{sd}", R * 0.18, (R * 0.06, sd * R * 0.2, R * 0.05), (0.3, 1, 1), ep, inner, seg=12)
             elif ears == "floppy":
-                ball(f"{key}_ear{sd}", R * 0.28, (-R * 0.15, sd * R * 0.92, R * 0.05), (0.5, 0.45, 1.4), self.head, mat("#8A5A35", 0.8), seg=12)
+                ball(f"{key}_ear{sd}", R * 0.3, (-R * 0.05, sd * R * 0.42, -R * 0.55), (0.45, 0.4, 1.45), ep, fur_mat(A.get("earc", "#8A5A35")), seg=14)
             elif ears == "side":
-                ball(f"{key}_ear{sd}", R * 0.22, (-R * 0.2, sd * R * 1.05, R * 0.35), (0.5, 1.6, 0.6), self.head, fur, seg=12)
+                ball(f"{key}_ear{sd}", R * 0.22, (-R * 0.1, sd * R * 0.55, -R * 0.35), (0.5, 1.6, 0.6), ep, fur, seg=12)
             elif ears == "elephant":
-                ball(f"{key}_ear{sd}", R * 0.85, (-R * 0.35, sd * R * 0.95, R * 0.1), (0.25, 0.9, 1.15), self.head, fur)
+                ball(f"{key}_ear{sd}", R * 0.85, (-R * 0.25, sd * R * 0.45, -R * 0.6), (0.25, 0.9, 1.15), ep, fur)
+        if A.get("whiskers"):
+            wm = mat("#FFFFFF", 0.3)
+            for sd in (-1, 1):
+                for j, ang in enumerate((-0.18, 0.0, 0.18)):
+                    cyl(f"{key}_wh{sd}{j}", R * 0.012, R * 0.75, (nose_x - R * 0.05, sd * R * 0.42, -R * 0.2 + ang * R * 0.6), self.head, wm,
+                        rot=(math.pi / 2 + ang, 0, sd * 0.25), verts=6)
         if A.get("horns") and not baby:
             for sd in (-1, 1):
                 cone(f"{key}_horn{sd}", R * 0.1, R * 0.45, (-R * 0.05, sd * R * 0.45, R * 1.0), self.head, mat(A["horns"], 0.4), rot=(-sd * 0.5, 0, 0))
         self.objs = [o for o in bpy.data.objects if o.name.startswith(key + "_")]
         self.height = hz + R
+        self._ph = (sum(map(ord, key)) % 23) * 0.41
 
-    def pose(self, X, Y, T, facing, walking, mood="happy", blink=0.0, lift=0.0, toward_cam=0.55):
-        self.root.location = (X, Y, lift)
+    def pose(self, X, Y, T, facing, walking, mood="happy", blink=0.0, lift=0.0, toward_cam=0.55, voice=0.0):
+        ph0 = self._ph
+        hop = 0.0
+        if voice > 0.05:  # it makes its sound: a happy little hop, head up, mouth open
+            hop = abs(math.sin(T * 7)) * self.s * 0.08
+        trot = abs(math.sin(T * 9.0)) * self.s * 0.035 if walking else 0.0
+        self.root.location = (X, Y, lift + hop + trot)
         # side view, turned a little toward the camera so we see the face
         self.root.rotation_euler = (0, 0, (0 if facing >= 0 else math.pi) - facing * toward_cam)
         ph = T * 9.0
         for i, hp in enumerate(self.legs):
-            a = math.sin(ph + (0, math.pi, math.pi, 0)[i]) * 0.5 if walking else 0.0
+            a = math.sin(ph + (0, math.pi, math.pi, 0)[i]) * 0.55 if walking else 0.0
             hp.rotation_euler = (0, a, 0)
-        self.tail.rotation_euler = (math.sin(T * (6 if self.kind == "dog" else 2.2)) * 0.35, 0, 0)
-        self.head.rotation_euler = (0.08 * math.sin(T * 1.3), 0.05 * math.sin(T * 2.0) + (0.2 if mood == "sad" else 0), 0)
+        wag = 6.5 if self.kind == "dog" else (3.0 if voice > 0.05 else 1.6)
+        self.tail.rotation_euler = (math.sin(T * wag + ph0) * (0.45 if self.kind == "dog" else 0.3), 0.08 * math.sin(T * 1.1), 0)
+        # head: breathing nod, a curious tilt every few seconds, looks up when it speaks
+        cur = math.sin(T * 0.45 + ph0)
+        tilt = 0.28 * max(0.0, cur) ** 3
+        bob = 0.06 * math.sin(ph) if walking else 0.05 * math.sin(T * 1.3 + ph0)
+        up = -0.25 * min(1.0, voice * 2) if voice > 0.05 else 0.0
+        self.head.rotation_euler = (tilt, bob + up + (0.25 if mood == "sad" else 0), 0.12 * math.sin(T * 0.7 + ph0))
         if self.trunk is not None:
             self.trunk.rotation_euler = (0, 0.25 * math.sin(T * 1.8), 0)
-        self.body.scale = (1, 1, 1 + 0.015 * math.sin(T * 2.2))
+        for k, ep in enumerate(self.ears):  # ear twitches
+            tw = math.sin(T * 0.9 + ph0 + k * 1.7)
+            ep.rotation_euler = (0.35 * max(0.0, tw - 0.85) / 0.15 * (1 if k else -1), 0, 0)
+        self.body.scale = (1, 1, 1 + 0.02 * math.sin(T * 2.4 + ph0))
+        opened = voice > 0.05 or mood == "laugh"
+        self.mouth.hide_render = not opened
+        self.mouth_hidden = not opened
+        if opened:
+            self.mouth.scale = (0.6, 1.0, 0.25 + 0.9 * min(1.0, max(voice, 0.4)))
+        if self.tongue is not None:
+            self.tongue.hide_render = not (opened or walking)
         for ep in self.eyes:
             ep.scale = (1, 1, 0.12 if (blink > 0.5 or mood == "sleep") else 1)
 
@@ -1819,7 +1969,11 @@ class Stage3D:
                 set_hidden(an.objs, False)
                 walking = abs(x2 - x) > 0.002
                 facing = (1 if x2 > x else -1) if walking else (1 if x < 0.5 else -1)
-                an.pose(X, 0.2, T, facing, walking, "happy", 1.0 if (T % 3.7) < 0.12 else 0.0)
+                try:  # its own sound ("meow!") opens its mouth and gives a happy hop
+                    voice = max(r.mouth_at(k2, T), r.mouth_at(kind, T))
+                except Exception:
+                    voice = 0.0
+                an.pose(X, 0.2, T, facing, walking, "happy", 1.0 if (T % 3.7) < 0.12 else 0.0, voice=voice)
                 continue
             card = self.cards.get(kind, pr.get("color"), bool(pr.get("baby")))
             card.hide_render = False
@@ -1878,7 +2032,7 @@ def assemble(story, out_path, fmt, frames_dir, scene_range=None, crf=21):
     W, H = r.W, r.H
     cmd = ["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS3D), "-i", os.path.join(frames_dir, "f_%05d.jpg"),
            "-f", "rawvideo", "-pix_fmt", "bgra", "-s", f"{W}x{H}", "-r", str(FPS3D), "-i", "-", "-i", wav,
-           "-filter_complex", f"[0]scale={W}:{H}:flags=lanczos,eq=saturation=1.3:contrast=1.04[b];[b][1]overlay=format=auto[v]",
+           "-filter_complex", f"[0]scale={W}:{H}:flags=lanczos,eq=saturation=1.32:contrast=1.06,vibrance=intensity=0.2[b];[b][1]overlay=format=auto[v]",
            "-map", "[v]", "-map", "2:a", "-c:v", "libx264", "-preset", "veryfast", "-crf", str(crf), "-pix_fmt", "yuv420p",
            "-c:a", "aac", "-b:a", "192k", "-af", "loudnorm=I=-15:TP=-1.5:LRA=11,aresample=48000,alimiter=limit=0.8:level=disabled", "-shortest", "-movflags", "+faststart", out_path]
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
