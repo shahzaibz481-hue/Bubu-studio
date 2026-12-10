@@ -111,7 +111,7 @@ def tex_mat(c1, c2, scale=6.0, rough=0.9, detail=3.0, emit=0.0, kind="noise"):
     return m
 
 
-def parts_mesh(name, parts, mats):
+def parts_mesh(name, parts, mats, seg=(12, 8)):
     """One mesh made of several smooth ellipsoids/boxes (a flower, a picket): built once, then shared by many objects
     (instances render as fast as one). parts: (kind 'ball'|'box', (x,y,z), (sx,sy,sz), material index, rot_z)."""
     import bmesh
@@ -123,7 +123,7 @@ def parts_mesh(name, parts, mats):
         M = Matrix.Translation(loc) @ R @ Matrix.Diagonal((sc[0], sc[1], sc[2], 1.0))
         before = set(bm.faces)
         if kind == "ball":
-            bmesh.ops.create_uvsphere(bm, u_segments=12, v_segments=8, radius=1.0, matrix=M)
+            bmesh.ops.create_uvsphere(bm, u_segments=seg[0], v_segments=seg[1], radius=1.0, matrix=M)
         else:
             bmesh.ops.create_cube(bm, size=2.0, matrix=M)
         for f in set(bm.faces) - before:
@@ -595,13 +595,77 @@ class Sets:
         return self.made[kind]
 
     # building blocks
+    @staticmethod
+    def leaf_mat(dark=False):
+        """Dec 10: leafy canopies like the official picture (was flat green balls): clumps of leaves (Voronoi cells,
+        bumped), light and dark greens mixed, the sunny top lighter than the shaded underside."""
+        key = ("leaves", dark)
+        if key in _MATS:
+            return _MATS[key]
+        m = bpy.data.materials.new("leaves_dark" if dark else "leaves")
+        m.use_nodes = True
+        nt = m.node_tree
+        b = nt.nodes["Principled BSDF"]
+        b.inputs["Roughness"].default_value = 0.75
+        tc = nt.nodes.new("ShaderNodeTexCoord")
+        vo = nt.nodes.new("ShaderNodeTexVoronoi"); vo.inputs["Scale"].default_value = 5.5
+        vo.feature = "SMOOTH_F1"  # rounded clumps (plain F1 made flat facets: a low-poly look)
+        nz = nt.nodes.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 2.2; nz.inputs["Detail"].default_value = 2.0
+        nt.links.new(tc.outputs["Object"], vo.inputs["Vector"]); nt.links.new(tc.outputs["Object"], nz.inputs["Vector"])
+        ramp = nt.nodes.new("ShaderNodeValToRGB")
+        cols = ("#1E5A2A", "#2F7A36", "#3E9140") if dark else ("#2F8F34", "#4DB848", "#8ED957")
+        ramp.color_ramp.elements[0].color = hexc(cols[0]); ramp.color_ramp.elements[0].position = 0.15
+        ramp.color_ramp.elements[1].color = hexc(cols[2]); ramp.color_ramp.elements[1].position = 0.95
+        e = ramp.color_ramp.elements.new(0.55); e.color = hexc(cols[1])
+        # cell colour (each clump its own shade) + soft large variation + sunlit top
+        geo = nt.nodes.new("ShaderNodeNewGeometry")
+        sep = nt.nodes.new("ShaderNodeSeparateXYZ")
+        nt.links.new(geo.outputs["Normal"], sep.inputs["Vector"])
+        mix1 = nt.nodes.new("ShaderNodeMath"); mix1.operation = "MULTIPLY_ADD"
+        mix1.inputs[1].default_value = 0.45
+        nt.links.new(vo.outputs["Color"], mix1.inputs[0])  # Color -> float (average) works as a per-cell value
+        nt.links.new(nz.outputs["Fac"], mix1.inputs[2])
+        top = nt.nodes.new("ShaderNodeMath"); top.operation = "MULTIPLY_ADD"; top.inputs[1].default_value = 0.22
+        nt.links.new(sep.outputs["Z"], top.inputs[0]); nt.links.new(mix1.outputs[0], top.inputs[2])
+        shift = nt.nodes.new("ShaderNodeMath"); shift.operation = "ADD"; shift.inputs[1].default_value = -0.12
+        nt.links.new(top.outputs[0], shift.inputs[0])
+        nt.links.new(shift.outputs[0], ramp.inputs["Fac"])
+        nt.links.new(ramp.outputs["Color"], b.inputs["Base Color"])
+        # clumps: the cells' edges dip in, so the crown reads as many leaf bunches
+        bump = nt.nodes.new("ShaderNodeBump"); bump.inputs["Strength"].default_value = 0.4; bump.inputs["Distance"].default_value = 0.15
+        nt.links.new(vo.outputs["Distance"], bump.inputs["Height"])
+        nt.links.new(bump.outputs["Normal"], b.inputs["Normal"])
+        b.inputs["Emission Color"].default_value = hexc(cols[1]); b.inputs["Emission Strength"].default_value = 0.06  # no black shade
+        m.diffuse_color = hexc(cols[1])
+        _MATS[key] = m
+        return m
+
+    def crown_mesh(self, variant, dark=False):
+        """A rounded, bumpy tree crown made of many leaf clumps (shared by all trees: instances are cheap)."""
+        if not hasattr(self, "_crowns"):
+            self._crowns = {}
+        k = (variant, dark)
+        if k not in self._crowns:
+            r = random.Random(97 + variant)
+            parts = [("ball", (0, 0, 0), (0.62, 0.55, 0.5), 0, 0.0)]
+            for j in range(24):
+                a = j / 24 * math.tau * 2.0 + r.uniform(-0.25, 0.25)  # two rings of clumps
+                el = r.uniform(-0.15, 0.95)  # around and over the top
+                rr = 0.55 + r.uniform(-0.06, 0.06)
+                p = (math.cos(a) * math.cos(el) * rr, math.sin(a) * math.cos(el) * rr * 0.8, math.sin(el) * rr * 0.75)
+                s = r.uniform(0.2, 0.31)
+                parts.append(("ball", p, (s, s * 0.9, s * 0.85), 0, a))
+            self._crowns[k] = parts_mesh(f"crown{variant}{'d' if dark else ''}", parts, [self.leaf_mat(dark)], seg=(20, 12))
+        return self._crowns[k]
+
     def tree(self, n, x, y, h=3.2, dark=False):
-        cyl(f"{n}_trunk", 0.16 * h / 3, h * 0.55, (x, y, h * 0.275), None, mat("#6B4A2E", 0.9), r2=0.1 * h / 3)
-        greens = ("#3C9A3E", "#4FB443", "#66C447", "#86D14E") if not dark else ("#1F4F2A", "#2A6234", "#357440")  # Dec 9: sunny greens
-        for k in range(7):
-            c = greens[k % len(greens)]
-            ball(f"{n}_leaf{k}", h * self.rng.uniform(0.2, 0.28), (x + self.rng.uniform(-0.45, 0.45) * h / 3, y + self.rng.uniform(-0.3, 0.3),
-                 h * (0.62 + self.rng.uniform(0, 0.25))), (1, 1, 0.9), None, mat(c, 0.85), seg=16)
+        bark = tex_mat("#5E3E25", "#7E5634", 14.0, 0.9)
+        cyl(f"{n}_trunk", 0.16 * h / 3, h * 0.6, (x, y, h * 0.3), None, bark, r2=0.09 * h / 3, verts=16)
+        for j, (ang, lean) in enumerate(((0.6, 0.55), (-0.7, 0.5))):  # two branches reaching into the crown
+            cyl(f"{n}_br{j}", 0.055 * h / 3, h * 0.28, (x + math.sin(ang) * 0.12 * h / 3, y, h * 0.56), None, bark,
+                rot=(0, ang, 0), r2=0.03 * h / 3, verts=10)
+        crown = inst(f"{n}_crown", self.crown_mesh(self.rng.randrange(3), dark), (x, y, h * 0.74), self.rng.uniform(0, math.tau), h * 0.52)
+        crown.scale = (h * 0.52 * self.rng.uniform(0.95, 1.12), h * 0.52, h * 0.52 * self.rng.uniform(0.92, 1.05))
 
     def bush(self, n, x, y, w=0.8, flower=None):
         for k in range(4):
@@ -617,11 +681,48 @@ class Sets:
 
     def ground(self, n, color, size=80, color2=None):
         bpy.ops.mesh.primitive_plane_add(size=size, location=(0, size / 2 - 12, 0))
-        _new(bpy.context.object, n, None, tex_mat(color, color2, 0.35, 0.9) if color2 else mat(color, 0.9))
+        m_ = self.grass_mat(color, color2) if color == self.GRASS else (tex_mat(color, color2, 0.35, 0.9) if color2 else mat(color, 0.9))
+        _new(bpy.context.object, n, None, m_)
+
+    @staticmethod
+    def grass_mat(c1, c2):
+        """Dec 10: a lawn, not a green sheet: big soft patches of two greens plus a fine grassy grain (colour and bump)."""
+        key = ("grass", c1, c2)
+        if key in _MATS:
+            return _MATS[key]
+        m = bpy.data.materials.new("grass")
+        m.use_nodes = True
+        nt = m.node_tree
+        b = nt.nodes["Principled BSDF"]
+        b.inputs["Roughness"].default_value = 0.85
+        tc = nt.nodes.new("ShaderNodeTexCoord")
+        big = nt.nodes.new("ShaderNodeTexNoise"); big.inputs["Scale"].default_value = 0.35; big.inputs["Detail"].default_value = 3.0
+        fine = nt.nodes.new("ShaderNodeTexNoise"); fine.inputs["Scale"].default_value = 38.0; fine.inputs["Detail"].default_value = 1.0
+        for nz in (big, fine):
+            nt.links.new(tc.outputs["Object"], nz.inputs["Vector"])
+        mix = nt.nodes.new("ShaderNodeMath"); mix.operation = "MULTIPLY_ADD"; mix.inputs[1].default_value = 0.35
+        nt.links.new(fine.outputs["Fac"], mix.inputs[0]); nt.links.new(big.outputs["Fac"], mix.inputs[2])
+        off = nt.nodes.new("ShaderNodeMath"); off.operation = "ADD"; off.inputs[1].default_value = -0.17
+        nt.links.new(mix.outputs[0], off.inputs[0])
+        mid = nt.nodes.new("ShaderNodeTexNoise"); mid.inputs["Scale"].default_value = 2.6; mid.inputs["Detail"].default_value = 4.0
+        nt.links.new(tc.outputs["Object"], mid.inputs["Vector"])
+        mix2 = nt.nodes.new("ShaderNodeMix"); mix2.data_type = "FLOAT"; mix2.inputs["Factor"].default_value = 0.4
+        nt.links.new(off.outputs[0], mix2.inputs["A"]); nt.links.new(mid.outputs["Fac"], mix2.inputs["B"])
+        ramp = nt.nodes.new("ShaderNodeValToRGB")  # deeper shade, the lawn's green, sunny light green
+        ramp.color_ramp.elements[0].color = hexc("#2A9A33"); ramp.color_ramp.elements[0].position = 0.3
+        ramp.color_ramp.elements[1].color = hexc(c2); ramp.color_ramp.elements[1].position = 0.7
+        e = ramp.color_ramp.elements.new(0.5); e.color = hexc(c1)
+        nt.links.new(mix2.outputs["Result"], ramp.inputs["Fac"])
+        nt.links.new(ramp.outputs["Color"], b.inputs["Base Color"])
+        bump = nt.nodes.new("ShaderNodeBump"); bump.inputs["Strength"].default_value = 0.3; bump.inputs["Distance"].default_value = 0.02
+        nt.links.new(fine.outputs["Fac"], bump.inputs["Height"]); nt.links.new(bump.outputs["Normal"], b.inputs["Normal"])
+        m.diffuse_color = hexc(c1)
+        _MATS[key] = m
+        return m
 
     def sky(self, n, top="#45AEFF", sun=True, clouds=True, low=None):
         bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 40, 120), rotation=(math.pi / 2, 0, 0))
-        m_ = tex_mat(low, top, rough=1.0, emit=1.0, kind="gradient") if low else mat(top, 1.0, emit=1.0)
+        m_ = self.sky_mat(low or top, top)
         self.sky_top[n] = top  # Dec 9: deep blue above, light at the horizon
         o = _new(bpy.context.object, n + "_sky", None, m_)
         o.scale = (240, 400, 1)  # tall enough that low camera angles never see past its top edge
@@ -630,6 +731,44 @@ class Sets:
         if clouds:
             for i in range(5):
                 self.cloud(f"{n}_cl{i}", -24 + i * 12 + self.rng.uniform(-3, 3), 34, 11 + self.rng.uniform(-2, 4), 2.0)
+
+    @staticmethod
+    def sky_mat(low, top, strength=1.2):
+        """Dec 10: the sky panel only glows (horizon light -> deep blue above). It used to be lit by the sun as well,
+        and with the few samples the daily render can afford the denoiser left dark blue blotches in the sky."""
+        key = ("sky", low, top, strength)
+        if key in _MATS:
+            return _MATS[key]
+        m = bpy.data.materials.new("sky")
+        m.use_nodes = True
+        nt = m.node_tree
+        for n_ in list(nt.nodes):
+            nt.nodes.remove(n_)
+        geo = nt.nodes.new("ShaderNodeNewGeometry")
+        sep = nt.nodes.new("ShaderNodeSeparateXYZ")
+        mr = nt.nodes.new("ShaderNodeMapRange")
+        mr.inputs["From Min"].default_value, mr.inputs["From Max"].default_value = 0.0, 30.0  # world height on the panel
+        ramp = nt.nodes.new("ShaderNodeValToRGB")
+        ramp.color_ramp.elements[0].color = hexc(low); ramp.color_ramp.elements[1].color = hexc(top)
+        ramp.color_ramp.elements[1].position = 0.8
+        em = nt.nodes.new("ShaderNodeEmission"); em.inputs["Strength"].default_value = strength
+        out = nt.nodes.new("ShaderNodeOutputMaterial")
+        nt.links.new(geo.outputs["Position"], sep.inputs["Vector"])
+        nt.links.new(sep.outputs["Z"], mr.inputs["Value"])  # (the old lit panel read Y, its depth: one flat colour)
+        nt.links.new(mr.outputs["Result"], ramp.inputs["Fac"])
+        nt.links.new(ramp.outputs["Color"], em.inputs["Color"])
+        nt.links.new(em.outputs[0], out.inputs["Surface"])
+        m.diffuse_color = hexc(top)
+        _MATS[key] = m
+        return m
+
+    def stones(self, n, x, y0, y1, count=14):
+        """Little rounded stones along the edge of a path (the official picture has them)."""
+        if not hasattr(self, "_stone"):
+            self._stone = parts_mesh("stone", [("ball", (0, 0, 0), (1.0, 0.8, 0.45), 0, 0.0)], [tex_mat("#B9AE9E", "#D8CFC2", 4.0, 0.85)], seg=(14, 9))
+        for k in range(count):
+            y = y0 + (y1 - y0) * (k + self.rng.uniform(0.0, 0.6)) / count
+            inst(f"{n}_st{k}", self._stone, (x + self.rng.uniform(-0.15, 0.15), y, 0.02), self.rng.uniform(0, math.tau), self.rng.uniform(0.12, 0.24))
 
     def hills(self, n, c1="#7ED957", c2="#5CC74A"):
         for i in range(6):
@@ -790,7 +929,7 @@ class Sets:
     # places
     # Dec 9: sunny, colourful outdoor places like the owner's official picture (gradient sky, textured grass,
     # wooden fences, flower beds, a cottage)
-    SKY_TOP, SKY_LOW = "#1F7BFF", "#8FD0FF"
+    SKY_TOP, SKY_LOW = "#1A72F0", "#6FC3FF"  # Dec 10: a clear blue sky (the glowing panel looked pale with the old pair)
     GRASS, GRASS2 = "#3FB83A", "#6CD34A"
 
     def _meadow(self, n):
@@ -812,6 +951,7 @@ class Sets:
                 box(f"{n}_bleg{side}{lx}", (0.08, 0.4, 0.5), (side * 6.5 + lx, 3.2, 0.25), None, mat("#5A3E2B", 0.6), bevel=0.01)
         box(n + "_path", (3.0, 30, 0.01), (0, 10, 0.005), None, tex_mat("#E0A35A", "#F0C27C", 1.5, 0.95), bevel=0)
         self.fence(n + "_fn", -14, 14, 2.7, gap=(-1.7, 1.7))
+        self.stones(n + "_sl", -1.55, 2.9, 14, 10); self.stones(n + "_sr", 1.55, 2.9, 14, 10)
         self.flower_bed(n + "_fb", -12, -2.2, 2.3, density=7); self.flower_bed(n + "_fb2", 2.2, 12, 2.3, density=7)
 
     def _garden(self, n):
@@ -819,6 +959,7 @@ class Sets:
         self.cottage(n + "_house", -6.0, 4.2)
         box(n + "_path", (2.6, 30, 0.01), (1.5, 14, 0.005), None, tex_mat("#E0A35A", "#F0C27C", 1.5, 0.95), bevel=0)
         self.fence(n + "_fn", -1.0, 14, 3.2, gap=(0.2, 2.8))
+        self.stones(n + "_sl", 0.15, 3.4, 14, 10); self.stones(n + "_sr", 2.85, 3.4, 14, 10)
         self.flower_bed(n + "_fb", -10.5, -1.5, 3.3, density=8)
         self.flower_bed(n + "_fb2", 3.2, 13, 2.9, density=8)
         self.tree(n + "_t1", 8.5, 4.5, 4.2); self.tree(n + "_t2", 4.5, 9, 4.0); self.tree(n + "_t3", 12, 10, 4.4)
