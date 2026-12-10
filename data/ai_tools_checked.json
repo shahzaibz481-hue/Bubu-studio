@@ -18,6 +18,24 @@
    "owner_needs": "a reference child-voice clip recorded with consent (e.g. a family child) - privacy and consent questions",
    "verdict": "not proposed yet: licence unclear, needs a real child's voice; revisit only if the owner wants to record one",
    "source": "https://raw.githubusercontent.com/Plachtaa/seed-vc/main/README.md"
+  },
+  {
+   "name": "svara-TTS (Kenpath)",
+   "checked": "2026-12-10",
+   "what": "Open multilingual Indian TTS, 19 languages incl. Hindi, emotion tags, ~50 adult speakers.",
+   "cost": "free download; model licence not stated in the announcement; 3B parameters (too heavy for the free GitHub CPUs)",
+   "owner_needs": "-",
+   "verdict": "not proposed: no Urdu, no child voice, licence unclear, too big for free CPU",
+   "source": "https://huggingface.co/blog/kenpath/svara-tts-open-multilingual-speech-for-india"
+  },
+  {
+   "name": "pocket-tts-hindi (saryps-labs, from Kyutai Pocket TTS)",
+   "checked": "2026-12-10",
+   "what": "Small (110M) Hindi TTS that clones a voice from a short recording; faster than real time on CPU.",
+   "cost": "free; weights CC BY 4.0 (credit needed), code MIT; not gated",
+   "owner_needs": "a consented reference voice recording",
+   "verdict": "not proposed yet: early research release (quality scores low, sometimes does not stop), Hindi only, needs a recorded voice; revisit when it matures",
+   "source": "https://huggingface.co/saryps-labs/pocket-tts-hindi"
   }
  ]
 }
