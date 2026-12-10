@@ -38,8 +38,9 @@ jobs:
         timeout-minutes: 20
         run: |
           for i in 1 2 3; do
-            sudo timeout 300 apt-get update -q && sudo timeout 480 apt-get install -y -q --no-install-recommends ffmpeg libcairo2-dev pkg-config fonts-dejavu-core fluidsynth fluid-soundfont-gm espeak-ng && break
+            sudo timeout 300 apt-get update -q -o Acquire::Retries=4 && sudo timeout 480 apt-get install -y -q --no-install-recommends ffmpeg libcairo2-dev pkg-config fonts-dejavu-core fluidsynth fluid-soundfont-gm espeak-ng && break
             echo "apt try $i failed"; sleep 15
+            sudo sed -i "s#azure.archive.ubuntu.com#archive.ubuntu.com#g" /etc/apt/sources.list /etc/apt/sources.list.d/*.sources 2>/dev/null || true  # a stuck Azure mirror: use the main one
           done
           mkdir -p ~/.fonts && cp fonts/*.ttf ~/.fonts/ && fc-cache -f
       - run: pip install -q -r requirements.txt
@@ -80,8 +81,9 @@ jobs:
         timeout-minutes: 20
         run: |
           for i in 1 2 3; do
-            sudo timeout 300 apt-get update -q && sudo timeout 480 apt-get install -y -q --no-install-recommends ffmpeg libcairo2-dev pkg-config fonts-dejavu-core && break
+            sudo timeout 300 apt-get update -q -o Acquire::Retries=4 && sudo timeout 480 apt-get install -y -q --no-install-recommends ffmpeg libcairo2-dev pkg-config fonts-dejavu-core && break
             echo "apt try $i failed"; sleep 15
+            sudo sed -i "s#azure.archive.ubuntu.com#archive.ubuntu.com#g" /etc/apt/sources.list /etc/apt/sources.list.d/*.sources 2>/dev/null || true  # a stuck Azure mirror: use the main one
           done
           mkdir -p ~/.fonts && cp fonts/*.ttf ~/.fonts/ && fc-cache -f
       - run: pip install -q -r requirements.txt && pip install -q bpy==5.3.0
@@ -109,8 +111,9 @@ jobs:
         timeout-minutes: 20
         run: |
           for i in 1 2 3; do
-            sudo timeout 300 apt-get update -q && sudo timeout 480 apt-get install -y -q --no-install-recommends ffmpeg libcairo2-dev pkg-config fonts-dejavu-core fluidsynth fluid-soundfont-gm espeak-ng && break
+            sudo timeout 300 apt-get update -q -o Acquire::Retries=4 && sudo timeout 480 apt-get install -y -q --no-install-recommends ffmpeg libcairo2-dev pkg-config fonts-dejavu-core fluidsynth fluid-soundfont-gm espeak-ng && break
             echo "apt try $i failed"; sleep 15
+            sudo sed -i "s#azure.archive.ubuntu.com#archive.ubuntu.com#g" /etc/apt/sources.list /etc/apt/sources.list.d/*.sources 2>/dev/null || true  # a stuck Azure mirror: use the main one
           done
           mkdir -p ~/.fonts && cp fonts/*.ttf ~/.fonts/ && fc-cache -f
       - run: pip install -q -r requirements.txt && pip install -q bpy==5.3.0
