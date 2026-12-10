@@ -266,5 +266,31 @@
    ],
    "from": "calendar"
   }
+ },
+ {
+  "date": "2026-12-10",
+  "batch": "20261210",
+  "main": "munna-lost_animal-ball-cat-600",
+  "shorts": [
+   "munna-series-school_bhoot-1-613",
+   "munna-series-school_bhoot-2-626"
+  ],
+  "formats": {
+   "main": "story",
+   "short1": "story",
+   "short2": "story"
+  },
+  "viral": {
+   "main": "Munna & Mama: animal-adventure"
+  },
+  "status": "waiting",
+  "munna": {
+   "main": "gen:lost_animal:ball:cat",
+   "shorts": [
+    "series:school_bhoot:1",
+    "series:school_bhoot:2"
+   ],
+   "from": "calendar"
+  }
  }
 ]

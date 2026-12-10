@@ -70,5 +70,23 @@
   "story": "short:gen:gift:plane",
   "title": "Mama Ke Liye Surprise",
   "seed": 7400923
+ },
+ {
+  "date": "2026-12-10",
+  "story": "main:gen:lost_animal:ball:cat",
+  "title": "Bhoola Hua Billi Ka Bachcha",
+  "seed": 7399600
+ },
+ {
+  "date": "2026-12-10",
+  "story": "short:series:school_bhoot:1",
+  "title": "Raat Ko School Mein Bhoot! Part 1",
+  "seed": 7399613
+ },
+ {
+  "date": "2026-12-10",
+  "story": "short:series:school_bhoot:2",
+  "title": "Raat Ko School Mein Bhoot! Part 2",
+  "seed": 7399626
  }
 ]

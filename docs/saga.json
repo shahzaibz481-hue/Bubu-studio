@@ -90,6 +90,15 @@
  ],
  "recent": [
   {
+   "date": "2026-12-10",
+   "status": "waiting",
+   "titles": [
+    "Bhoola Hua Billi Ka Bachcha 🐶",
+    "Raat Ko School Mein Bhoot! Part 1 👻",
+    "Raat Ko School Mein Bhoot! Part 2 👻"
+   ]
+  },
+  {
    "date": "2026-12-09",
    "status": "approved",
    "titles": [
@@ -117,5 +126,9 @@
    ]
   }
  ],
- "updated": "2026-12-09T12:44+00:00"
+ "updated": "2026-12-10T03:42+00:00",
+ "today": {
+  "title": "Bhoola Hua Billi Ka Bachcha",
+  "why": "Churail & Kharoos: animal-adventure"
+ }
 }
