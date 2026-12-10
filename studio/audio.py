@@ -57,7 +57,18 @@ def add_at(buf, sig, t):
         sig = sig[-i:]
         i = 0
     j = min(len(buf), i + len(sig))
-    buf[i:j] += sig[: j - i]
+    seg = sig[: j - i]
+    # Dec 10: a 3 ms fade in and 6 ms fade out on every sound placed in the mix, so a sound effect or a voice that
+    # starts or ends away from zero never clicks
+    a, b = min(len(seg) // 2, int(0.003 * SR)), min(len(seg) // 2, int(0.006 * SR))
+    if a > 1 or b > 1:
+        seg = np.array(seg, dtype=float, copy=True)
+        sh = (-1,) + (1,) * (seg.ndim - 1)
+        if a > 1:
+            seg[:a] *= np.linspace(0.0, 1.0, a).reshape(sh)
+        if b > 1:
+            seg[-b:] *= np.linspace(1.0, 0.0, b).reshape(sh)
+    buf[i:j] += seg
 
 
 # ---------------------------------------------------------------- babble voice
@@ -596,3 +607,44 @@ def build_soundtrack(duration, music_mood, music_seed, voice_events, sfx_events,
         e = lowpass(v, 18)
         envs[k] = np.clip(e / 0.35, 0, 1)
     return stereo, envs
+
+
+# ------------------------------------------------------------------ mastering (Dec 10)
+MASTER_AF = "aresample=48000"  # the mix is already at its loudness (master_loudness); the encoder only resamples
+
+
+def _measure_lufs(path):
+    import json
+    import subprocess
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", path, "-af", "loudnorm=print_format=json", "-f", "null", "-"],
+                       capture_output=True, text=True)
+    j = json.loads(r.stderr[r.stderr.rindex("{"):r.stderr.rindex("}") + 1])
+    return float(j["input_i"]), float(j["input_tp"])
+
+
+def master_loudness(path, target=-14.0, ceiling=-2.5):
+    """Dec 10: every video at the same, YouTube-level loudness. The single-pass loudnorm at the encoder left the
+    finished videos at about -19 LUFS (quieter than other kids' channels, YouTube never turns a quiet video up).
+    Here the mix is measured, turned up or down by exactly the difference, peaks are caught by a soft limiter, and it
+    is measured and corrected once more. The limiter works at 4x the sample rate, so the peaks between samples
+    (which the AAC encoder turns into clipping) are caught too. Rewrites the WAV in place; on any trouble the mix stays as it was."""
+    import os
+    import subprocess
+    try:
+        lim = 10 ** (ceiling / 20.0)
+        for k in range(2):
+            lufs, _tp = _measure_lufs(path)
+            if lufs < -60:  # silence
+                return None
+            gain = target - lufs
+            if k and abs(gain) < 0.3:
+                break
+            tmp = path + ".m.wav"
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", path, "-af",
+                            f"volume={gain:.2f}dB,lowpass=f=16000:p=2,aresample=192000,alimiter=limit={lim:.3f}:attack=4:release=60:level=disabled,aresample=48000",
+                            "-c:a", "pcm_s16le", tmp], check=True)
+            os.replace(tmp, path)
+        return _measure_lufs(path)[0]
+    except Exception as e:  # never lose a video over the loudness
+        print("master_loudness skipped:", repr(e)[:160])
+        return None
