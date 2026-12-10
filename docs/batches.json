@@ -73,7 +73,7 @@
     "short1": "munna-animal-banana-pig-910",
     "short2": "munna-gift-plane-923"
    },
-   "status": "approved",
+   "status": "published",
    "thumb": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261209t1307/thumb.jpg",
    "sheet": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261209t1307/review.png",
    "topics": {
@@ -122,6 +122,11 @@
     "main": "https://facebook.com/1194882996548835",
     "short1": "https://facebook.com/1174113091754398",
     "short2": "https://facebook.com/2486492555090713"
+   },
+   "links": {
+    "main": "https://www.youtube.com/watch?v=QOXx9E4SOkU",
+    "short1": "https://www.youtube.com/watch?v=P_tqeWD48-A",
+    "short2": "https://www.youtube.com/watch?v=YF1xGkpt6AA"
    }
   },
   {
