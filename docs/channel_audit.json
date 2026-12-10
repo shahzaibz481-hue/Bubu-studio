@@ -5,10 +5,10 @@
  "country": "PK",
  "created": "2016-05-20T01:03:49Z",
  "stats": {
-  "viewCount": "4753",
+  "viewCount": "5926",
   "subscriberCount": "33",
   "hiddenSubscriberCount": false,
-  "videoCount": "26"
+  "videoCount": "27"
  },
  "status": {
   "privacyStatus": "public",
@@ -22,6 +22,22 @@
  "banner": true,
  "videos": [
   {
+   "id": "Nr-v7RyDU1E",
+   "title": "Raat Ko School Mein Bhoot! Part 2 \ud83d\udc7b | Urdu Hindi Cartoon | Churail Aur Kharoos #shorts",
+   "published": "2026-12-10T16:00:16Z",
+   "duration": "PT23S",
+   "privacy": "public",
+   "upload": "processed",
+   "reject": null,
+   "publishAt": null,
+   "kids": true,
+   "views": 0,
+   "likes": 0,
+   "comments": 0,
+   "tags": 0,
+   "desc_len": 512
+  },
+  {
    "id": "o-hNnHXCpvI",
    "title": "Bhoola Hua Billi Ka Bachcha \ud83d\udc31 | Urdu Hindi Cartoon Kahani for Kids | Churail Aur Kharoos",
    "published": "2026-12-10T14:00:10Z",
@@ -31,7 +47,7 @@
    "reject": null,
    "publishAt": null,
    "kids": true,
-   "views": 0,
+   "views": 1,
    "likes": 0,
    "comments": 0,
    "tags": 0,
@@ -52,22 +68,6 @@
    "comments": 0,
    "tags": 0,
    "desc_len": 507
-  },
-  {
-   "id": "Nr-v7RyDU1E",
-   "title": "Raat Ko School Mein Bhoot! Part 2 \ud83d\udc7b | Urdu Hindi Cartoon | Churail Aur Kharoos #shorts",
-   "published": "2026-12-10T11:53:07Z",
-   "duration": "PT23S",
-   "privacy": "private",
-   "upload": "processed",
-   "reject": null,
-   "publishAt": "2026-12-10T16:00:00Z",
-   "kids": true,
-   "views": 0,
-   "likes": 0,
-   "comments": 0,
-   "tags": 0,
-   "desc_len": 512
   },
   {
    "id": "9_cFVGkA2iE",
@@ -95,7 +95,7 @@
    "reject": null,
    "publishAt": null,
    "kids": true,
-   "views": 579,
+   "views": 582,
    "likes": 1,
    "comments": 0,
    "tags": 12,
@@ -175,7 +175,7 @@
    "reject": null,
    "publishAt": null,
    "kids": true,
-   "views": 8,
+   "views": 9,
    "likes": 0,
    "comments": 0,
    "tags": 15,
@@ -191,7 +191,7 @@
    "reject": null,
    "publishAt": null,
    "kids": true,
-   "views": 1228,
+   "views": 1306,
    "likes": 3,
    "comments": 0,
    "tags": 15,
@@ -223,7 +223,7 @@
    "reject": null,
    "publishAt": null,
    "kids": true,
-   "views": 2161,
+   "views": 2164,
    "likes": 0,
    "comments": 0,
    "tags": 9,
@@ -319,7 +319,7 @@
    "reject": null,
    "publishAt": null,
    "kids": true,
-   "views": 8,
+   "views": 9,
    "likes": 0,
    "comments": 0,
    "tags": 17,
@@ -470,5 +470,5 @@
    "desc_len": 1222
   }
  ],
- "checked": "2026-12-10T14:36:35Z"
+ "checked": "2026-12-10T16:16:40Z"
 }
