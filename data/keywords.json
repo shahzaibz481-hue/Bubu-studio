@@ -1,36 +1,37 @@
 {
- "updated": "2026-12-09T05:09Z",
+ "updated": "2026-12-10T05:26Z",
  "generic": [
   "urdu cartoon",
   "urdu cartoon story",
   "urdu cartoon for kids",
-  "urdu cartoon kahani",
   "urdu cartoon kahaniyan",
   "urdu cartoon poems",
   "urdu cartoon shorts",
+  "urdu cartoon new",
   "urdu cartoons for baby",
+  "urdu cartoon kahani",
   "urdu cartoon short",
   "urdu cartoon song",
   "hindi cartoon",
   "hindi cartoon story",
   "hindi cartoon video",
-  "hindi cartoon kahani",
   "hindi cartoon song",
+  "hindi cartoon story new",
   "hindi cartoons",
   "हिंदी कार्टून",
   "hindi cartoon story koo koo tv",
   "हिंदी कार्टून नेटवर्क",
   "हिंदी कार्टून वीडियो",
   "bachon ki kahaniyan",
-  "bachon ki kahani",
   "bachon ki kahaniyan in urdu written",
   "bachon ki kahani urdu",
+  "bachon ki kahaniyan urdu",
   "bachon ki kahaniyan in urdu new",
   "bachon ki kahani pakistani",
   "bachon ki kahaniyan in pashto",
   "bachon ki kahaniyan in urdu pakistan",
+  "bachon ki kahani",
   "बच्चों की कहानी बच्चों की कहानी",
-  "bachon ki kahaniyan urdu",
   "बच्चों की कहानी इन हिंदी",
   "बच्चों की कहानियां इन हिंदी",
   "बच्चों की कहानियां हिंदी",
@@ -39,8 +40,7 @@
   "kids songs hindi bollywood",
   "hindi rhymes",
   "hindi rhymes for kids",
-  "hindi rhymes for babies",
-  "hindi rhymes cartoon"
+  "hindi rhymes for babies"
  ],
  "topics": {
   "rain": [
@@ -57,13 +57,11 @@
    "kid songs",
    "kids entertainment",
    "toddler",
-   "children",
-   "lalafun nursery rhymes",
-   "new kids songs",
    "kids songs",
    "cartoon",
-   "songs for children",
-   "kids"
+   "children",
+   "kids",
+   "songs for children"
   ],
   "music": [
    "dance party hindi",
@@ -105,7 +103,6 @@
    "janwar song",
    "hindi rhymes",
    "hindi baby songs",
-   "baby songs",
    "baby rhymes",
    "hindi rhymes for children",
    "hindi rhymes for kids",
@@ -115,12 +112,8 @@
    "hindi rhymes playlist",
    "hindi kids rhymes",
    "bachon ke songs hindi",
-   "nursery rhymes",
-   "kids hindi rhymes",
-   "nimboo kids",
-   "कार्टून",
-   "preschool",
-   "बच्चों के लिए"
+   "baby songs",
+   "kids hindi rhymes"
   ],
   "colors": [
    "colors song for kids",
@@ -174,16 +167,16 @@
    "phonics urdu",
    "abc song",
    "abc song for kids",
-   "abc song shorts",
    "abc song phonics",
+   "abc song shorts",
+   "abc song cartoon",
    "abc song ke sath",
    "abc songs for children",
-   "abc song in urdu",
-   "abc song poem",
-   "abc song short video",
+   "abc song with sounds",
    "a for apple song nursery rhymes",
    "a for apple song poem",
-   "kids"
+   "alphabet song",
+   "nursery rhymes"
   ],
   "zoo": [
    "zoo song for kids",
@@ -297,7 +290,9 @@
    "good night rhymes hindi",
    "lori song",
    "lori songs for baby in urdu",
-   "bedtime song"
+   "bedtime song",
+   "bedtime songs for kids",
+   "bedtime songs for toddlers"
   ],
   "bath": [
    "nahana song",
@@ -310,6 +305,7 @@
    "pop the balloon"
   ],
   "numbers": [
+   "counting in words urdu",
    "counting song",
    "counting songs for kids",
    "counting songs for preschool",
@@ -335,9 +331,10 @@
    "shapes information",
    "shapes karachi",
    "shape song",
-   "shape song for kids",
    "shape songs for preschool",
+   "shape songs for kids",
    "shape song babytv",
+   "shape song poem",
    "circle song",
    "circle song for kids",
    "circle song for preschool"
@@ -346,8 +343,8 @@
    "vehicles song for kids",
    "vehicles song for toddlers",
    "vehicles hindi",
-   "vehicles names",
    "vehicals. name",
+   "vehicles names",
    "vehicles means",
    "vehicles world",
    "vehicle song",
@@ -368,7 +365,6 @@
    "bubble pop pop"
   ],
   "sharing": [
-   "sharing is caring poem",
    "sharing song",
    "sharing song for kids",
    "sharing songs for toddlers",
@@ -391,15 +387,14 @@
   "garden": [
    "garden information",
    "garden day",
-   "garden hindi",
+   "garden gyan",
    "garden madrasa"
   ],
   "t_fish": [],
   "t_bus": [],
   "t_truck": [
    "go truck",
-   "gogo truck",
-   "go trunk"
+   "gogo truck"
   ],
   "bus": [
    "bubu bus"
