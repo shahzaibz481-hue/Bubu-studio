@@ -50,8 +50,18 @@ def _sprites(key, tmp):
     W, H = img.size
     out = {}
     K = 4
+    # Dec 10: eyelids made from the picture by tools/make_cards.py (skin shading carried across the eye, soft rim);
+    # the drawn ovals below are the fallback (they showed as flat discs in close-ups)
+    try:
+        import json
+        made = json.load(open(os.path.join(ASSETS, "card_lids.json"))).get(key)
+    except (OSError, ValueError):
+        made = None
+    if made and all(os.path.exists(os.path.join(ASSETS, f"card_{key}_lid{i}.png")) for i in range(len(made))):
+        for i, (fx, fy, fw, fh) in enumerate(made):
+            out[f"lid{i}"] = (os.path.join(ASSETS, f"card_{key}_lid{i}.png"), fx, fy, fw, fh)
     # eyelid: a skin-coloured oval with the lash line along its lower curve
-    for i, (ex, ey) in enumerate(f["eyes"]):
+    for i, (ex, ey) in enumerate(f["eyes"] if not out else ()):
         skin = _skin(img, ex, ey + f["eye_h"] * 1.1, 0.01)
         w, h = int(f["eye_w"] * W * 1.2 * K), int(f["eye_h"] * H * 1.45 * K)
         s = Image.new("RGBA", (w, h), (0, 0, 0, 0))
