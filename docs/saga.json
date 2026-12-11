@@ -90,8 +90,17 @@
  ],
  "recent": [
   {
-   "date": "2026-12-10",
+   "date": "2026-12-11",
    "status": "waiting",
+   "titles": [
+    "Bari Daud: Xylophone Tak 🏁",
+    "Raat Ko School Mein Bhoot! Part 3 👻",
+    "Raat Ko School Mein Bhoot! Part 4 👻"
+   ]
+  },
+  {
+   "date": "2026-12-10",
+   "status": "manual",
    "titles": [
     "Bhoola Hua Billi Ka Bachcha 🐶",
     "Raat Ko School Mein Bhoot! Part 1 👻",
@@ -100,7 +109,7 @@
   },
   {
    "date": "2026-12-09",
-   "status": "approved",
+   "status": "published",
    "titles": [
     "Jadui Gubbara Ki Teen Khwahishein",
     "Bhooka Nanha Suar",
@@ -126,9 +135,9 @@
    ]
   }
  ],
- "updated": "2026-12-10T03:42+00:00",
+ "updated": "2026-12-11T03:33+00:00",
  "today": {
-  "title": "Bhoola Hua Billi Ka Bachcha",
-  "why": "Churail & Kharoos: animal-adventure"
+  "title": "Bari Daud: Xylophone Tak",
+  "why": "Churail & Kharoos: friendship-race"
  }
 }

@@ -292,5 +292,31 @@
    ],
    "from": "calendar"
   }
+ },
+ {
+  "date": "2026-12-11",
+  "batch": "20261211",
+  "main": "munna-race-xylophone-610",
+  "shorts": [
+   "munna-series-school_bhoot-3-623",
+   "munna-series-school_bhoot-4-636"
+  ],
+  "formats": {
+   "main": "story",
+   "short1": "story",
+   "short2": "story"
+  },
+  "viral": {
+   "main": "Munna & Mama: friendship-race"
+  },
+  "status": "waiting",
+  "munna": {
+   "main": "gen:race:xylophone",
+   "shorts": [
+    "series:school_bhoot:3",
+    "series:school_bhoot:4"
+   ],
+   "from": "calendar"
+  }
  }
 ]
