@@ -124,5 +124,23 @@
   "story": "short:series:cake_chor:2",
   "title": "Cake Kisne Khaya? Part 2",
   "seed": 7399646
+ },
+ {
+  "date": "2026-12-12",
+  "story": "main:gen:treasure:truck",
+  "title": "Truck Ka Khazana",
+  "seed": 7401546
+ },
+ {
+  "date": "2026-12-12",
+  "story": "short:series:cake_chor:1",
+  "title": "Cake Kisne Khaya? Part 1",
+  "seed": 7401559
+ },
+ {
+  "date": "2026-12-12",
+  "story": "short:series:cake_chor:2",
+  "title": "Cake Kisne Khaya? Part 2",
+  "seed": 7401572
  }
 ]

@@ -93,6 +93,15 @@
    "date": "2026-12-12",
    "status": "waiting",
    "titles": [
+    "Truck Ka Khazana 🗺️",
+    "Cake Kisne Khaya? Part 1 🕵️",
+    "Cake Kisne Khaya? Part 2 🕵️"
+   ]
+  },
+  {
+   "date": "2026-12-12",
+   "status": "approved",
+   "titles": [
     "Bhoola Hua Pilla 🐶",
     "Cake Kisne Khaya? Part 1 🕵️",
     "Cake Kisne Khaya? Part 2 🕵️"
@@ -144,9 +153,9 @@
    ]
   }
  ],
- "updated": "2026-12-12T03:35+00:00",
+ "updated": "2026-12-12T14:36+00:00",
  "today": {
-  "title": "Bhoola Hua Pilla",
-  "why": "Churail & Kharoos: animal-adventure"
+  "title": "Truck Ka Khazana",
+  "why": "Churail & Kharoos: treasure-hunt"
  }
 }

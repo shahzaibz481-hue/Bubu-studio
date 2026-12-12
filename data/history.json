@@ -344,5 +344,31 @@
    ],
    "from": "calendar"
   }
+ },
+ {
+  "date": "2026-12-12",
+  "batch": "20261212t1926",
+  "main": "munna-treasure-truck-546",
+  "shorts": [
+   "munna-series-cake_chor-1-559",
+   "munna-series-cake_chor-2-572"
+  ],
+  "formats": {
+   "main": "story",
+   "short1": "story",
+   "short2": "story"
+  },
+  "viral": {
+   "main": "Munna & Mama: treasure-hunt"
+  },
+  "status": "waiting",
+  "munna": {
+   "main": "gen:treasure:truck",
+   "shorts": [
+    "series:cake_chor:1",
+    "series:cake_chor:2"
+   ],
+   "from": "random"
+  }
  }
 ]
