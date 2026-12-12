@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T09:56:25Z",
+ "updated": "2026-12-12T11:06:29Z",
  "videos": [
   {
    "id": "2325716941618920",
@@ -22,8 +22,8 @@
    "title": "Cake Kisne Khaya? Part 1 🕵️ | Urdu Hindi Cartoon | Churail Aur Kharoos #shorts",
    "url": "https://www.facebook.com/reel/4717709678555781/",
    "created": "2026-12-12T08:17:33+0000",
-   "published": false,
-   "scheduled": "2026-12-12T11:00:00+0000",
+   "published": true,
+   "scheduled": null,
    "length": 17.1,
    "likes": 0,
    "comments": 0,
@@ -718,18 +718,6 @@
    "likes": 171,
    "comments": 1,
    "views": null
-  },
-  {
-   "id": "597789935397271",
-   "title": "Every Muslim's Dream 🤲♥️✨.\n\n#madina #lifestyle #live #Real #nabi #Khanakaba #madeena #makk",
-   "url": "https://www.facebook.com/reel/597789935397271/",
-   "created": "2023-04-12T23:31:30+0000",
-   "published": true,
-   "scheduled": null,
-   "length": 32.034,
-   "likes": 136,
-   "comments": 1,
-   "views": null
   }
  ],
  "error": null,
@@ -1416,6 +1404,11 @@
   },
   {
    "t": "2026-12-12T09:00Z",
+   "followers": 1022,
+   "views": 0
+  },
+  {
+   "t": "2026-12-12T11:00Z",
    "followers": 1022,
    "views": 0
   }
