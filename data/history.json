@@ -318,5 +318,31 @@
    ],
    "from": "calendar"
   }
+ },
+ {
+  "date": "2026-12-12",
+  "batch": "20261212",
+  "main": "munna-puppy-620",
+  "shorts": [
+   "munna-series-cake_chor-1-633",
+   "munna-series-cake_chor-2-646"
+  ],
+  "formats": {
+   "main": "story",
+   "short1": "story",
+   "short2": "story"
+  },
+  "viral": {
+   "main": "Munna & Mama: animal-adventure"
+  },
+  "status": "waiting",
+  "munna": {
+   "main": "puppy",
+   "shorts": [
+    "series:cake_chor:1",
+    "series:cake_chor:2"
+   ],
+   "from": "calendar"
+  }
  }
 ]

@@ -90,8 +90,17 @@
  ],
  "recent": [
   {
-   "date": "2026-12-11",
+   "date": "2026-12-12",
    "status": "waiting",
+   "titles": [
+    "Bhoola Hua Pilla 🐶",
+    "Cake Kisne Khaya? Part 1 🕵️",
+    "Cake Kisne Khaya? Part 2 🕵️"
+   ]
+  },
+  {
+   "date": "2026-12-11",
+   "status": "approved",
    "titles": [
     "Bari Daud: Xylophone Tak 🏁",
     "Raat Ko School Mein Bhoot! Part 3 👻",
@@ -135,9 +144,9 @@
    ]
   }
  ],
- "updated": "2026-12-11T03:33+00:00",
+ "updated": "2026-12-12T03:35+00:00",
  "today": {
-  "title": "Bari Daud: Xylophone Tak",
-  "why": "Churail & Kharoos: friendship-race"
+  "title": "Bhoola Hua Pilla",
+  "why": "Churail & Kharoos: animal-adventure"
  }
 }
