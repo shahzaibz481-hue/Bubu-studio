@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T13:57:03Z",
+ "updated": "2026-12-12T15:05:47Z",
  "videos": [
   {
    "id": "2325716941618920",
@@ -36,8 +36,8 @@
    "title": "Bhoola Hua Pilla 🐶 | Urdu Hindi Cartoon Kahani for Kids | Churail Aur Kharoos",
    "url": "https://www.facebook.com/reel/1228039783079909/",
    "created": "2026-12-12T08:17:25+0000",
-   "published": false,
-   "scheduled": "2026-12-12T14:00:00+0000",
+   "published": true,
+   "scheduled": null,
    "length": 138.466,
    "likes": 0,
    "comments": 0,
@@ -705,18 +705,6 @@
    "length": 14.42,
    "likes": 1471,
    "comments": 15,
-   "views": null
-  },
-  {
-   "id": "740866721159925",
-   "title": "23 Ramdan ♥️🤲😭.\n\n#madina #lifestyle #live #Real #nabi #Khanakaba #madeena #makkah #love #M",
-   "url": "https://www.facebook.com/reel/740866721159925/",
-   "created": "2023-04-13T23:25:16+0000",
-   "published": true,
-   "scheduled": null,
-   "length": 26.8,
-   "likes": 171,
-   "comments": 1,
    "views": null
   }
  ],
@@ -1419,6 +1407,11 @@
   },
   {
    "t": "2026-12-12T13:00Z",
+   "followers": 1022,
+   "views": 0
+  },
+  {
+   "t": "2026-12-12T15:00Z",
    "followers": 1022,
    "views": 0
   }
