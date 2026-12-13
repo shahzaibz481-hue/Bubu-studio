@@ -1049,6 +1049,36 @@ def _description(story, brand, kind):
             f"🔔 {brand} को सब्सक्राइब करें | سبسکرائب کریں!\n\n{tag}")
 
 
+IG_CAT_TAG = {"animal-adventure": "#animalcartoon", "animals": "#animalcartoon", "funny-animals": "#animalcartoon",
+              "magic-adventure": "#jadui", "magic": "#jadui", "funny-magic": "#jadui", "friendship-race": "#dosti",
+              "friendship": "#dosti", "helping": "#dosti", "sharing": "#dosti", "treasure-hunt": "#adventurecartoon",
+              "counting": "#learningforkids", "healthy-food": "#healthyhabits", "good-habits": "#goodhabits",
+              "manners": "#goodmanners", "patience": "#moralstories", "funny-ghost": "#funnycartoon",
+              "funny-mystery": "#funnycartoon", "funny-game": "#funnycartoon", "problem-solving": "#moralstories",
+              "lost-and-found": "#moralstories"}
+
+
+def platform_captions(story, brand, kind):
+    """Dec 13 (owner: one master video, each platform its own text): ready captions for TikTok and Instagram from
+    the same story. TikTok: hook, title, lesson, about 14 hashtags (search words + #fyp). Instagram: hook, title,
+    lesson, a call to follow, exactly 5 hashtags (Instagram's limit per Reel since Dec 2025)."""
+    m = story["munna"]
+    t, moral = m["title"], m.get("moral") or ["", ""]
+    hk = m.get("hook") if (m.get("hook") or [""])[0] else ("آج کی کہانی میں دیکھو کیا ہوا!", "")
+    hook = hk[1] if len(hk) > 1 and hk[1] else hk[0]
+    lesson = f"✨ سبق: {moral[1]}" if moral and moral[1] else ""
+    base = f"{hook}\n{t['roman']} 💖 {t['ur']}\n\n{lesson}".strip()
+    yt = [h for h in hashtags(story, brand, kind) if h.lower() not in ("#shorts",)]
+    tk = []
+    for h in yt[:9] + ["#fyp", "#foryou", "#cartoon", "#kidsstories", "#BubuToons"]:
+        if h.lower() not in (x.lower() for x in tk):
+            tk.append(h)
+    ig = ["#urducartoon", "#hindicartoon", "#kidscartoon", "#bachonkikahani", IG_CAT_TAG.get(m.get("category"), "#moralstories")]
+    tiktok = f"{base}\n\n{' '.join(tk[:14])}"
+    insta = f"{base}\nFollow karein naye kartoon ke liye! 💖\n\n{' '.join(ig)}"
+    return {"tiktok": rename(tiktok)[:2200], "instagram": rename(insta)[:2200]}
+
+
 def tags(story, brand, kind):
     return [rename(t) for t in _tags(story, brand, kind)]
 

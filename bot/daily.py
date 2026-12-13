@@ -370,6 +370,9 @@ def make_munna_batch(cfg, brand, today, batch, seed, seed_bump, history, out, vo
         kind = "main" if key == "main" else "short"
         it = {"file": files[key], "title": saga.title(st, brand, kind), "description": saga.description(st, brand, kind),
               "tags": saga.tags(st, brand, kind), "cast": [saga.rename("Munna"), saga.rename("Mama")]}
+        if hasattr(saga, "platform_captions"):  # Dec 13: TikTok and Instagram get their own text (same story)
+            caps = saga.platform_captions(st, brand, kind)
+            it["tiktok_caption"], it["instagram_caption"] = caps["tiktok"], caps["instagram"]
         if key.startswith("tiktok"):
             it["platforms"] = ["tiktok"]
         for sc in ("hi", "ur"):
