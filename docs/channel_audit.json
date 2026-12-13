@@ -6,9 +6,9 @@
  "created": "2016-05-20T01:03:49Z",
  "stats": {
   "viewCount": "6787",
-  "subscriberCount": "34",
+  "subscriberCount": "33",
   "hiddenSubscriberCount": false,
-  "videoCount": "30"
+  "videoCount": "32"
  },
  "status": {
   "privacyStatus": "public",
@@ -21,6 +21,38 @@
  "keywords": "\"kids cartoon\" \"nursery rhymes\" \"toddler learning\" \"baby songs\" \"colors for kids\" \"numbers for kids\" \"abc for kids\" \"funny cartoon\" \"learning videos for kids\" \"bubu toons\"",
  "banner": true,
  "videos": [
+  {
+   "id": "V8yQ1vbkeYU",
+   "title": "Jadui Patang Ki Teen Khwahishein \u2728 | Urdu Hindi Cartoon Kahani for Kids | Churail Aur Kharoos",
+   "published": "2026-12-13T14:00:30Z",
+   "duration": "PT2M7S",
+   "privacy": "public",
+   "upload": "processed",
+   "reject": null,
+   "publishAt": null,
+   "kids": true,
+   "views": 0,
+   "likes": 0,
+   "comments": 0,
+   "tags": 15,
+   "desc_len": 649
+  },
+  {
+   "id": "TqIQq4yXl3E",
+   "title": "Bari Daud: Xylophone Tak \ud83c\udfc1 | Urdu Hindi Cartoon Kahani for Kids | Churail Aur Kharoos",
+   "published": "2026-12-13T14:00:08Z",
+   "duration": "PT2M18S",
+   "privacy": "public",
+   "upload": "processed",
+   "reject": null,
+   "publishAt": null,
+   "kids": true,
+   "views": 0,
+   "likes": 0,
+   "comments": 0,
+   "tags": 15,
+   "desc_len": 616
+  },
   {
    "id": "GItXIjCJ3OI",
    "title": "Cake Kisne Khaya? Part 3 \ud83d\udd75\ufe0f | Urdu Hindi Cartoon | Churail Aur Kharoos #shorts",
@@ -70,22 +102,6 @@
    "desc_len": 524
   },
   {
-   "id": "V8yQ1vbkeYU",
-   "title": "Jadui Patang Ki Teen Khwahishein \u2728 | Urdu Hindi Cartoon Kahani for Kids | Churail Aur Kharoos",
-   "published": "2026-12-13T09:36:59Z",
-   "duration": "PT2M7S",
-   "privacy": "private",
-   "upload": "processed",
-   "reject": null,
-   "publishAt": "2026-12-13T14:00:00Z",
-   "kids": true,
-   "views": 0,
-   "likes": 0,
-   "comments": 0,
-   "tags": 15,
-   "desc_len": 649
-  },
-  {
    "id": "WtUWHcPupaw",
    "title": "Raat Ko School Mein Bhoot! Part 4 \ud83d\udc7b | Urdu Hindi Cartoon | Churail Aur Kharoos #shorts",
    "published": "2026-12-13T03:45:12Z",
@@ -100,22 +116,6 @@
    "comments": 0,
    "tags": 15,
    "desc_len": 562
-  },
-  {
-   "id": "TqIQq4yXl3E",
-   "title": "Bari Daud: Xylophone Tak \ud83c\udfc1 | Urdu Hindi Cartoon Kahani for Kids | Churail Aur Kharoos",
-   "published": "2026-12-13T03:45:11Z",
-   "duration": "PT2M18S",
-   "privacy": "private",
-   "upload": "processed",
-   "reject": null,
-   "publishAt": "2026-12-13T14:00:00Z",
-   "kids": true,
-   "views": 0,
-   "likes": 0,
-   "comments": 0,
-   "tags": 15,
-   "desc_len": 616
   },
   {
    "id": "PxmmqSK__Io",
@@ -287,7 +287,7 @@
    "reject": null,
    "publishAt": null,
    "kids": true,
-   "views": 13,
+   "views": 15,
    "likes": 0,
    "comments": 0,
    "tags": 15,
@@ -319,7 +319,7 @@
    "reject": null,
    "publishAt": null,
    "kids": true,
-   "views": 17,
+   "views": 19,
    "likes": 1,
    "comments": 0,
    "tags": 15,
@@ -479,7 +479,7 @@
    "reject": null,
    "publishAt": null,
    "kids": true,
-   "views": 97,
+   "views": 98,
    "likes": 1,
    "comments": 0,
    "tags": 15,
@@ -582,5 +582,5 @@
    "desc_len": 1222
   }
  ],
- "checked": "2026-12-13T13:22:07Z"
+ "checked": "2026-12-13T14:47:11Z"
 }
