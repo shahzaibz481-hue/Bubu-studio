@@ -1,0 +1,61 @@
+name: Instagram Reels (approved videos)
+# Every hour: posts the owner-approved videos whose time has come to Instagram (bot/instagram.py).
+# Run by hand with a batch id to post that batch's queued videos now, or with "check" to test the connection.
+on:
+  schedule:
+    - cron: "7 * * * *"
+  workflow_dispatch:
+    inputs:
+      batch:
+        description: "Empty = what is due now; a batch id = post its queue now; check = only test the connection"
+        required: false
+        default: ""
+permissions:
+  contents: write
+concurrency: { group: instagram, cancel-in-progress: false }  # never the 'studio' group: it would cancel a waiting daily run
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: Anything due?
+        id: due
+        env:
+          BATCH: ${{ github.event.inputs.batch }}
+        run: |
+          python - <<'PY'
+          import json, os, datetime as dt
+          b = os.environ.get("BATCH", "").strip()
+          now = dt.datetime.now(dt.timezone.utc)
+          n = 0
+          for x in json.load(open("docs/batches.json")).get("batches", []):
+              if x.get("status") not in ("approved", "published", "manual"):
+                  continue
+              for k, t in (x.get("ig_queue") or {}).items():
+                  if k in (x.get("ig_links") or {}) or (x.get("ig_tries") or {}).get(k, 0) >= 3:
+                      continue
+                  if (b and x["id"] == b) or (not b and dt.datetime.fromisoformat(t) <= now):
+                      n += 1
+          go = "yes" if (n or b == "check") else "no"
+          print("due:", n)
+          open(os.environ["GITHUB_OUTPUT"], "a").write(f"go={go}\n")
+          PY
+      - if: steps.due.outputs.go == 'yes'
+        run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg && pip install -q requests
+      - if: steps.due.outputs.go == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          BATCH: ${{ github.event.inputs.batch }}
+        run: python -m bot.instagram $BATCH
+      - if: always() && steps.due.outputs.go == 'yes'
+        run: |
+          git config user.name "bubu-bot"; git config user.email "bot@users.noreply.github.com"
+          git add docs/batches.json || true
+          git commit -m "instagram post" || true
+          for i in 1 2 3 4; do git pull --rebase -q && git push && break; sleep 7; done || true
