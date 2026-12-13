@@ -167,6 +167,7 @@ h1 br{display:none}h1 em{font-style:normal;color:var(--soft);font-weight:400;mar
 .vs{font-size:12px;font-weight:500;padding:3px 8px;border-radius:4px;white-space:nowrap;align-self:start;background:var(--s2)}
 .vs.public{background:rgba(43,166,64,.18);color:#4ade80}.vs.sched{background:rgba(62,166,255,.16);color:#60b4ff}.vs.bad{background:rgba(255,78,69,.18);color:#ff7a72}
 :root[data-theme=light] .vs.public{color:#137a2a}:root[data-theme=light] .vs.sched{color:#065fd4}:root[data-theme=light] .vs.bad{color:#c00}
+.c-mon{grid-column:span 12}.gbar{margin:8px 0}.gbar .t{display:flex;justify-content:space-between;font-size:13px}.gbar .b{height:10px;border-radius:5px;background:var(--s2);overflow:hidden}.gbar .b i{display:block;height:100%;background:linear-gradient(90deg,#ff4d8b,#ffb703)}
 .c-live{grid-column:span 12;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1.4fr);gap:16px;align-items:center}
 .live-n{font:700 clamp(40px,5vw,56px)/1 Roboto,system-ui;letter-spacing:-1.5px;font-variant-numeric:tabular-nums}
 .delta{display:inline-flex;align-items:center;gap:4px;margin-top:8px;font-weight:500;font-size:12px;padding:4px 8px;border-radius:4px;background:rgba(43,166,64,.16);color:#4ade80}
@@ -405,6 +406,11 @@ html.mini .side .bdg{position:absolute;margin:0;transform:translate(10px,-16px)}
    <div class="mini"><small>Channel views</small><b id="chViews">0</b></div>
    <div class="mini"><small>Public videos</small><b id="chVideos">0</b></div>
    <div class="sparkbox"><svg class="spark" id="spark" preserveAspectRatio="none"></svg><div class="spark-cap" id="sparkCap">Last 7 days</div></div>
+  </section>
+  <section class="card c-mon p-yt" id="monCard" data-sec="youtube" hidden>
+   <div class="label">💰 YouTube monetization progress <span id="monUpd" style="margin-left:auto;color:var(--soft);font-weight:400"></span></div>
+   <div id="monBars"></div>
+   <ul id="monFind" style="margin:10px 0 0;padding-left:18px;line-height:1.5"></ul>
   </section>
   <section class="card c-fb p-fb" id="fbCard" data-sec="facebook" hidden>
    <div class="label"><span class="fbdot">f</span> Facebook Page · <span id="fbName">Page</span> <span id="fbUpd" style="margin-left:auto;font-weight:700"></span></div>
@@ -665,6 +671,16 @@ const loadChannel=()=>fetch("channel.json?"+Date.now()).then(r=>r.ok?r.json():nu
   lastHist=h;drawSpark(h);
 }).catch(()=>{});
 loadChannel();setInterval(loadChannel,60000);
+/* monetization progress (Dec 13): live subscribers + the last analytics snapshot (docs/monetization.json) */
+const loadMon=()=>Promise.all([fetch("monetization.json?"+Date.now()).then(r=>r.ok?r.json():null).catch(()=>null),fetch("channel.json?"+Date.now()).then(r=>r.ok?r.json():null).catch(()=>null)]).then(([g,c])=>{
+  if(!g||!g.ypp)return;const y=g.ypp;$("monCard").hidden=false;$("monUpd").textContent="analytics as of "+g.updated;
+  const bar=(lab,v,need)=>{const p=Math.min(100,need?v/need*100:0);return `<div class="gbar"><div class="t"><span>${esc(lab)}</span><span>${nf(Math.round(v))} / ${nf(need)} · ${p<1?p.toFixed(2):Math.round(p)}%</span></div><div class="b"><i style="width:${Math.max(p,0.5)}%"></i></div></div>`};
+  $("monBars").innerHTML=bar("Subscribers (live)",c&&!c.hidden?c.subs:0,y.subs_needed)+bar("Public watch hours, last 365 days",y.watch_hours,y.watch_hours_needed)+
+    `<div style="text-align:center;font-size:12px;color:var(--soft)">— or —</div>`+bar("Shorts views, last 90 days",y.shorts_views_90d,y.shorts_views_needed)+
+    (y.note?`<div style="font-size:12px;color:var(--soft)">${esc(y.note)}</div>`:"");
+  $("monFind").innerHTML=(g.findings||[]).map(f=>`<li>${esc(f)}</li>`).join("");
+}).catch(()=>{});
+loadMon();
 /* channel health: every upload + automatic alerts */
 const pkt=t=>new Date(t).toLocaleString("en-GB",{timeZone:"Asia/Karachi",day:"numeric",month:"short",hour:"numeric",minute:"2-digit",hour12:true});
 const loadHealth=()=>Promise.all([fetch("channel_audit.json?"+Date.now()).then(r=>r.ok?r.json():null),fetch("batches.json?"+Date.now()).then(r=>r.ok?r.json():null).catch(()=>null)]).then(([a,bd])=>{
