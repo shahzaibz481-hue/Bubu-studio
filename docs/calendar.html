@@ -1,6 +1,22 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>/* dashboard login: only the owner's email + password open it (PBKDF2 hash, nothing readable stored) */
+window.BT_AUTH={salt:"d9c1680541217e174ab5381588ffbc3a",hash:"872823bdba34049ce52c8bc68e5b03addddf2e965a0c62a900ff15721429b9e0",it:300000};
+try{if(localStorage.getItem("bt-auth")===BT_AUTH.hash)document.documentElement.classList.add("authok")}catch(e){}</script>
+<style>html:not(.authok) body>*:not(#gate){display:none!important}html.authok #gate{display:none!important}
+#gate{position:fixed;inset:0;z-index:999;display:grid;place-items:center;padding:20px;background:#0f0f0f;color:#f1f1f1;font:400 14px/1.45 Roboto,system-ui,-apple-system,"Segoe UI",sans-serif}
+#gate form{width:min(400px,100%);background:#181818;border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:32px 28px}
+#gate .gl{display:flex;align-items:center;gap:8px;font:700 20px/1 Roboto,system-ui;margin-bottom:24px}
+#gate .gl b{width:34px;height:24px;border-radius:7px;background:#ff4e86;color:#fff;display:grid;place-items:center;font:900 15px/1 Roboto,system-ui}
+#gate h2{margin:0 0 4px;font:500 22px Roboto,system-ui}#gate p{margin:0 0 20px;color:#aaa}
+#gate label{display:block;font-size:12px;color:#aaa;margin:14px 0 6px}
+#gate input{width:100%;box-sizing:border-box;font:400 16px Roboto,system-ui;color:#f1f1f1;background:#0f0f0f;border:1px solid #3a3a3a;border-radius:8px;padding:12px 14px}
+#gate input:focus{outline:0;border-color:#3ea6ff}
+#gate button{width:100%;margin-top:22px;height:44px;border:0;border-radius:22px;background:#f1f1f1;color:#0f0f0f;font:500 15px Roboto,system-ui;cursor:pointer}
+#gate .err{color:#ff7a72;min-height:20px;margin-top:12px;font-size:13px}
+#gate .show{display:flex;align-items:center;gap:8px;margin-top:10px;color:#aaa;font-size:13px}#gate .show input{width:auto}</style>
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Bubu Toons Calendar</title>
@@ -54,6 +70,26 @@ footer{color:var(--soft);font-size:13px;text-align:center;margin-top:40px}
 <script>try{const t=localStorage.getItem("bt-theme");if(t&&t!=="auto")document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
+<div id="gate"><form id="gateF" autocomplete="on">
+ <div class="gl"><b>B</b>Bubu Toons <span style="font-weight:400;color:#aaa;font-size:13px">Studio</span></div>
+ <h2>Sign in</h2><p>Dashboard kholne ke liye login karein</p>
+ <label for="gE">Email</label><input id="gE" type="email" autocomplete="username" required>
+ <label for="gP">Password</label><input id="gP" type="password" autocomplete="current-password" required>
+ <label class="show"><input type="checkbox" id="gS"> Password dikhayen</label>
+ <button type="submit" id="gB">Login</button><div class="err" id="gErr"></div>
+</form></div>
+<script>(()=>{const f=document.getElementById("gateF");if(!f)return;
+ document.getElementById("gS").onchange=e=>document.getElementById("gP").type=e.target.checked?"text":"password";
+ const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");
+ f.onsubmit=async e=>{e.preventDefault();const bt=document.getElementById("gB"),er=document.getElementById("gErr");bt.textContent="…";er.textContent="";
+  try{const em=document.getElementById("gE").value.trim().toLowerCase(),pw=document.getElementById("gP").value;
+   const k=await crypto.subtle.importKey("raw",new TextEncoder().encode(em+":"+pw),"PBKDF2",false,["deriveBits"]);
+   const salt=new Uint8Array(BT_AUTH.salt.match(/../g).map(h=>parseInt(h,16)));
+   const h=hex(await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt,iterations:BT_AUTH.it},k,256));
+   if(h===BT_AUTH.hash){try{localStorage.setItem("bt-auth",h)}catch(_){}document.documentElement.classList.add("authok")}
+   else er.textContent="Email ya password galat hai."}catch(x){er.textContent="Login nahi ho saka: "+x.message}
+  bt.textContent="Login"}})();</script>
+
 <div class="wrap">
 <nav><b>Bubu Toons · Calendar</b><a class="btn" href="./">← Dashboard</a></nav>
 
