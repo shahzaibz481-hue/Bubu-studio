@@ -142,5 +142,29 @@
   "story": "short:series:cake_chor:4",
   "title": "Cake Kisne Khaya? Part 4",
   "seed": 7399656
+ },
+ {
+  "date": "2026-12-13",
+  "story": "short:gen:gift:juice",
+  "title": "Bobo Ke Liye Surprise",
+  "seed": 7399731
+ },
+ {
+  "date": "2026-12-13",
+  "story": "short:gen:animal:cake:cat",
+  "title": "Bhooka Billi Ka Bachcha",
+  "seed": 7399832
+ },
+ {
+  "date": "2026-12-13",
+  "story": "short:gen:broken:crown",
+  "title": "Sorry Mishi! Taaj Toot Gaya",
+  "seed": 7399933
+ },
+ {
+  "date": "2026-12-13",
+  "story": "short:gen:lost:yoyo",
+  "title": "Yo-Yo Kahan Gaya?",
+  "seed": 7400034
  }
 ]
