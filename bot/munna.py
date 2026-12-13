@@ -332,10 +332,12 @@ class Story:
     def interlude(self, bg=None):
         """A short fun moment in the middle of a long story (a different one each time): dance, joke, counting,
         washing hands, a deep breath, a little song."""
-        used = getattr(self, "_used_beats", set())
+        used = getattr(self, "_used_beats", set()) | _BUILD.get("used", set())  # Dec 13: none twice in one long video
         opts = [k for k in BEATS if k not in used] or list(BEATS)
         k = self.r.choice(opts)
         self._used_beats = used | {k}
+        if "used" in _BUILD:
+            _BUILD["used"].add(k)
         lines, kw = BEATS[k](self)
         kw = dict(kw)
         if bg:
@@ -375,6 +377,12 @@ class Story:
 
     def title_card(self):
         t = self.title
+        if _BUILD.get("bonus"):  # Dec 13: the second story of a long video
+            self.add([N(f"और अब, एक और मज़ेदार कहानी: {t['hi']}!", f"اور اب، ایک اور مزے دار کہانی: {t['ur']}!")], bg="party",
+                     text=[{"value": t["thumb"], "start": 0.2, "end": 30, "color": "#FF4D8B", "y": 0.2, "size": 0.12}],
+                     acts={"munna": [[0, "jump"], [1.0, "dance"]], "mama": [[0.2, "jump"], [1.2, "dance"]]},
+                     fx=[[0.3, "confetti", 0.5, 0.3]], sfx=[[0.1, "tada"]], boost=True, min_d=3.0)
+            return
         self.add([N(f"आज की कहानी: {t['hi']}!", f"آج کی کہانی: {t['ur']}!")], bg="party",
                  text=[{"value": t["thumb"], "start": 0.2, "end": 30, "color": "#FF4D8B", "y": 0.2, "size": 0.12}],
                  acts={"munna": [[0, "jump"], [1.0, "dance"]], "mama": [[0.2, "jump"], [1.2, "dance"]]},
@@ -848,7 +856,57 @@ def _faster(rate, extra):
         return rate
 
 
+_BUILD = {}  # Dec 13: set while the second story of a long video is built (its own title card)
+MAIN_BONUS = True  # Dec 13 (owner: YouTube watch time): a main video is its story + a second, different story (4-5 min)
+
+
+def bonus_key(seed, main_key, today=None):
+    """A second main story for the same video: a story pattern different from the main one, not told recently."""
+    from . import munna_gen as G
+    r = random.Random(seed * 7 + 3)
+    pat = main_key.split(":")[1] if main_key.startswith("gen:") else main_key
+    used = recent(today=today)
+    keys = [f"gen:{p}:{t}" + (f":{r.choice(sorted(G.ANIMALS))}" if p == "lost_animal" else "")
+            for p, (_, things) in G.MAIN_PATTERNS.items() if p != pat and not (pat in ("puppy",) and p == "lost_animal")
+            and not (pat == "treasure" and p == "treasure") for t in things]
+    fresh = [k for k in keys if "main:" + k not in used] or keys
+    return r.choice(sorted(fresh)) if fresh else None
+
+
 def make(voice, seed, key, kind, _extra=None):
+    _BUILD.clear()
+    _BUILD["used"] = set()
+    try:
+        st = _make(voice, seed, key, kind, _extra)
+    finally:
+        used = _BUILD.pop("used", set())
+    if kind != "main" or not MAIN_BONUS or key.startswith(("series:", "own:")) or os.environ.get("BUBU_NO_BONUS"):
+        return st
+    bk = bonus_key(seed, key)
+    if not bk:
+        return st
+    try:
+        _BUILD.update(bonus=True, used=used)
+        b = _make(voice, seed + 7, bk, "main")
+    except Exception as e:  # the main story alone is still a good video
+        print("bonus story skipped:", bk, repr(e)[:160])
+        return st
+    finally:
+        _BUILD.clear()
+    # the first story's goodbye is replaced by the second story (it says goodbye at the very end)
+    first = st["scenes"]
+    if first and any(isinstance(e[2], dict) and any(e[2].get("hi", "") == rename(h) for h, _ in BYE) for e in first[-1].get("say", [])):
+        first = first[:-1]
+    sec = b["scenes"]
+    tc = next((i for i, sc in enumerate(sec) if any(isinstance(e[2], dict) and "एक और मज़ेदार कहानी" in e[2].get("hi", "") for e in sc.get("say", []))), None)
+    if tc:  # "and now, another story" comes first, then the second story's own exciting opening
+        sec = [sec[tc]] + sec[:tc] + sec[tc + 1:]
+    st["scenes"] = first + sec
+    st["munna"]["bonus"] = {"key": bk, "title": b["munna"]["title"], "moral": b["munna"]["moral"]}
+    return st
+
+
+def _make(voice, seed, key, kind, _extra=None):
     """key: a hand-written story ('treasure', 'ball' ...) or a pattern 'gen:<pattern>:<thing>[:<animal>]' (bot/munna_gen.py).
     Shorts aim at 15-20 s: told a little faster, and told faster still once more if the first telling runs long."""
     saved = {}
@@ -882,7 +940,7 @@ def make(voice, seed, key, kind, _extra=None):
     total = sum(float(x.get("duration", 0)) for x in st["scenes"])
     if kind == "short" and total > SHORT_MAX and _extra is None:
         print(f"short {key}: {total:.1f} s, telling it faster")
-        return make(voice, seed, key, kind, _extra=SHORT_SPEED + 10)
+        return _make(voice, seed, key, kind, _extra=SHORT_SPEED + 10)
     st["munna"]["key"] = key
     st["topic"] = "munna-" + key.replace(":", "-").replace("gen-", "") + f"-{seed % 1000}"
     return st
@@ -892,6 +950,8 @@ def register(story, today=None):
     rows = _load(HISTORY, [])
     m = story["munna"]
     rows.append({"date": str(today or dt.date.today()), "story": f"{m['kind']}:{m['key']}", "title": m["title"]["roman"], "seed": story["seed"]})
+    if m.get("bonus"):  # the second story of the long video counts as told too
+        rows.append({"date": str(today or dt.date.today()), "story": f"main:{m['bonus']['key']}", "title": m["bonus"]["title"]["roman"], "seed": story["seed"]})
     os.makedirs(os.path.dirname(HISTORY), exist_ok=True)
     json.dump(rows[-400:], open(HISTORY, "w"), ensure_ascii=False, indent=1)
 
@@ -976,6 +1036,9 @@ def _description(story, brand, kind):
             f"💖 {t['hi']} | {t['ur']}\n\n")
     if moral[0]:
         head += f"✨ सीख: {moral[0]}\n✨ سبق: {moral[1]}\n"
+    bt = (m.get("bonus") or {}).get("title")
+    if kind == "main" and bt:  # Dec 13: the second story of the video
+        head += f"\n🎁 Bonus kahani: {bt['roman']} | {bt['hi']} | {bt['ur']}\n"
     if kind != "main":
         return f"{head}\n🔔 {brand} | سبسکرائب کریں!\n\n{tag}"
     return (head + "\n💬 कहानी कैसी लगी? कमेंट में बताओ! | کہانی کیسی لگی؟ کمنٹ میں بتاؤ!\n"
