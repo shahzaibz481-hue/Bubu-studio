@@ -370,6 +370,10 @@ class Story:
                            sfx=[[0.02, "whoosh"]], fx=[[0.15, "stars", 0.5, 0.35]],
                            acts={"munna": [[0, "surprised"]], "mama": [[0, "surprised"]]})
         self.st.last_bg, self.st.last_x = keep
+        # Dec 13 (views stuck at ~200): the first second is a close shot, not two small kids in an empty room:
+        # the child next to the story's thing when there is one, else the girl's face, surprised
+        sc["shot"] = "insert" if sc.get("props") else "single"
+        sc["shot_subj"] = "munna" if "munna" in (sc.get("characters") or {}) else next(iter(sc.get("characters") or {"munna": 0}))
         ln = sc["say"][0][2] if sc.get("say") and isinstance(sc["say"][0][2], dict) else {}
         self.hook_line = (ln.get("hi", ""), ln.get("ur", ""))  # the filled-in teaser, for the description
         first["transition"] = "none"  # a hard cut from the teaser into the story

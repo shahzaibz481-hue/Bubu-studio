@@ -1652,7 +1652,7 @@ class Stage3D:
         if key in self._plans:
             return self._plans[key]
         if scn.get("shot") in self.SHOT_LENS:  # the story asks for one framing (the ghost between the two must be seen)
-            self._plans[key] = [(0.0, scn["shot"], None)]
+            self._plans[key] = [(0.0, scn["shot"], scn.get("shot_subj"))]  # Dec 13: and on whom (the Shorts' hook)
             return self._plans[key]
         r = random.Random(int(scn.get("_t0", 0) * 1000) + len(scn.get("say", [])))
         d = scn["duration"]
