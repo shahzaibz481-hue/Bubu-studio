@@ -603,8 +603,8 @@ fetch("batches.json?"+Date.now()).then(r=>r.json()).then(d=>{
   const vst=it=>`<div class="vstat" data-vk="${esc(it.key)}"></div>`;
   $("mainExtra").innerHTML=vst(main)+(links[main.key]?`<a class="ytl p-yt" href="${esc(safe(links[main.key]))}"><span class="ytd"></span> YouTube</a>`:"")+fbA(main.key)+tools(main)+editB(main);
   const shorts=b.items.filter(i=>i!==main), half=shorts.length===2?" half":"";
-  $("shorts").innerHTML=shorts.map(it=>`<section class="card c-short${half}"><div class="player"><video controls preload="metadata" playsinline src="${esc(safe(it.url))}"></video></div>
-    <div class="vt"><b>${esc(it.title)}</b><span class="kind s">${it.kind==="weekly"?"Weekly":"Short"}</span></div><div class="time">${esc(h12(it.time))} PKT</div>
+  $("shorts").innerHTML=shorts.map(it=>`<section class="card c-short${half}${it.kind==="tiktok"?" p-tt":""}"><div class="player"><video controls preload="metadata" playsinline src="${esc(safe(it.url))}"></video></div>
+    <div class="vt"><b>${esc(it.title)}</b><span class="kind s"${it.kind==="tiktok"?' style="background:#000;color:#fff"':""}>${it.kind==="weekly"?"Weekly":it.kind==="tiktok"?"TikTok only":"Short"}</span></div><div class="time">${esc(h12(it.time))} PKT</div>
     ${links[it.key]?`<a class="ytl p-yt" href="${esc(safe(links[it.key]))}"><span class="ytd"></span> YouTube</a>`:""}${fbA(it.key)}${tools(it)}${vst(it)}${editB(it)}</section>`).join("");
   document.querySelectorAll("[data-edit]").forEach(bt=>bt.onclick=()=>openEdit(bt.dataset.edit));
   initSettings(d);initSay(d);fillStats();

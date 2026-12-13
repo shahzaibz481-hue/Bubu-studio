@@ -2084,7 +2084,8 @@ def chunk_main(plan_path, k, N, frames_root):
     import json
     P = json.load(open(plan_path))
     jobs = []
-    for (key, fmt), sp in zip(VIDEOS, P["stories"]):
+    vids = [((k, f), sp) for k, f, sp in P["videos"]] if P.get("videos") else zip(VIDEOS, P["stories"])
+    for (key, fmt), sp in vids:
         story = json.load(open(sp))
         n = n_frames(story, fmt)
         jobs += [(key, fmt, sp, i) for i in range(n)]

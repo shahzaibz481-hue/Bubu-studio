@@ -1,0 +1,22 @@
+name: Make a TikTok set
+# The owner (or the dashboard) opens an issue titled "MAKE TIKTOK SET": the daily workflow then makes only the 4
+# TikTok Shorts, which come back for approval like every set. Nothing is posted here.
+on:
+  issues:
+    types: [opened]
+permissions:
+  actions: write
+  issues: write
+jobs:
+  start:
+    if: startsWith(github.event.issue.title, 'MAKE TIKTOK SET') && contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.issue.author_association)
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          N: ${{ github.event.issue.number }}
+        run: |
+          gh workflow run daily.yml -f only_tiktok=true
+          gh issue comment "$N" --body "🎬 4 TikTok Shorts ban rahe hain (takreeban 1-2 ghante). Tayyar hote hi approval ka naya issue aur dashboard par set aa jayega."
+          gh issue close "$N"

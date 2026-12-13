@@ -45,6 +45,8 @@ def publish_batch(batch):
     platforms = cfg.get("platforms", ["youtube", "facebook"])
     report, links = [], {}
     for key, item in meta["items"].items():
+        if key.startswith("tiktok"):  # TikTok-only Shorts (owner, 13 Dec 2026): never on YouTube / Facebook
+            continue
         path = os.path.join(d, item["file"])
         at = when[key]
         line = f"• {key} → {at.strftime('%d %b %I:%M %p')} PKT"
@@ -63,7 +65,7 @@ def publish_batch(batch):
             except Exception as e:
                 line += f"\n   Facebook ❌ {str(e)[:200]}"
         report.append(line)
-    ok = bool(links) and len(links) == len(meta["items"])
+    ok = bool(links) and len(links) == len([k for k in meta["items"] if not k.startswith("tiktok")])
     dashboard_status(batch, "published" if ok else "waiting", links)
     return "\n".join(report), ok
 
@@ -80,6 +82,8 @@ def facebook_batch(batch):
     when = schedule(times, meta["items"].keys())
     report, fb = ["**Facebook Page:**"], {}
     for key, item in meta["items"].items():
+        if key.startswith("tiktok"):  # TikTok-only Shorts never go to the Facebook Page
+            continue
         line = f"• {key} → {when[key].strftime('%d %b %I:%M %p')} PKT"
         title = edited.get(key, {}).get("title") or item["title"]
         text = edited.get(key, {}).get("description") or item["description"]

@@ -5,7 +5,11 @@
   "short1": "16:00",
   "short2": "21:00",
   "short3": "12:00",
-  "weekly": "12:00"
+  "weekly": "12:00",
+  "tiktok1": "00:30",
+  "tiktok2": "05:30",
+  "tiktok3": "09:30",
+  "tiktok4": "13:00"
  },
  "platforms": [
   "youtube",
@@ -53,5 +57,6 @@
    "roman": "Bobo"
   }
  },
- "narrator_only": true
+ "narrator_only": true,
+ "tiktok_extra_shorts": 4
 }
