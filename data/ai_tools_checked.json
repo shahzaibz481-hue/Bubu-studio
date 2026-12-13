@@ -36,6 +36,33 @@
    "owner_needs": "a consented reference voice recording",
    "verdict": "not proposed yet: early research release (quality scores low, sometimes does not stop), Hindi only, needs a recorded voice; revisit when it matures",
    "source": "https://huggingface.co/saryps-labs/pocket-tts-hindi"
+  },
+  {
+   "name": "Urdu Matcha-TTS (AhsanTalal/urdu-matcha-tts)",
+   "checked": "2026-12-13",
+   "what": "Small single-speaker Urdu TTS (Matcha-TTS + Vocos), ONNX, runs on CPU.",
+   "cost": "free, Apache-2.0",
+   "owner_needs": "-",
+   "verdict": "not proposed: one adult speaker of unknown gender, no child voice, no quality numbers; today's Edge Urdu voices are richer",
+   "source": "https://huggingface.co/AhsanTalal/urdu-matcha-tts"
+  },
+  {
+   "name": "Piper Urdu voice (community)",
+   "checked": "2026-12-13",
+   "what": "Request thread for an Urdu Piper voice, fine-tuned on one person's recordings.",
+   "cost": "free (MIT repo; model licence not stated)",
+   "owner_needs": "-",
+   "verdict": "not proposed: not released, the author reports distorted audio",
+   "source": "https://huggingface.co/rhasspy/piper-voices/discussions/82"
+  },
+  {
+   "name": "IndicF5 (AI4Bharat)",
+   "checked": "2026-12-13",
+   "what": "Voice-cloning TTS for 11 Indian languages from a reference clip.",
+   "cost": "free, MIT, gated download (Hugging Face account)",
+   "owner_needs": "Hugging Face account + a consented reference voice clip",
+   "verdict": "not proposed: no Urdu, needs a real voice to clone (consent), gated like Parler",
+   "source": "https://huggingface.co/ai4bharat/IndicF5"
   }
  ]
 }
