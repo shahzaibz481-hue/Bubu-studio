@@ -1033,13 +1033,13 @@ class Sets:
             self._fm[col] = parts_mesh("flower_" + col, parts, [mat(col, 0.55, sheen=0.3), mat(centre, 0.6), mat("#3E9B35", 0.7)])
         return self._fm[col]
 
-    def flowers(self, n, count=110, area=(-9, 9, -2.5, 3)):  # owner: colourful
+    def flowers(self, n, count=110, area=(-9, 9, -2.5, 3), path=True):  # owner: colourful
         """Dec 9: real flowers in little clumps (the reference picture is full of them), not coloured pebbles."""
         cols = self.FLOWER_COLS
         i = 0
         for c in range(count // 5):
             x, y = self.rng.uniform(area[0], area[1]), self.rng.uniform(area[2], area[3])
-            if (abs(x) < 5.5 and -1.5 < y < 1.2) or abs(x) < 1.8:  # not where the kids stand, not on the path
+            if (abs(x) < 5.5 and -1.5 < y < 1.2) or (path and abs(x) < 1.8):  # not where the kids stand, not on the path
                 continue
             col = cols[c % len(cols)]
             for k in range(self.rng.randint(3, 6)):
@@ -1204,6 +1204,12 @@ class Sets:
             self.tree(f"{n}_t{i}", x, y, 3.6 + (0.8 if y > 8 else 0))
         self.flowers(n, 160)
         self.flower_bed(n + "_fb", -12, -4.5, 2.4); self.flower_bed(n + "_fb2", 4.5, 12, 2.6)
+        # Dec 13: the middle of the meadow was an empty green sheet behind the kids (every vertical Short): a band of
+        # flower mounds and flower clumps behind them, a few bushes, like the flowery garden in the official picture
+        self.flower_bed(n + "_fb3", -4.4, 4.4, 4.6, depth=1.0, density=8)
+        self.flowers(n + "_mid", 90, (-5, 5, 2.2, 6.5), path=False)
+        for i, (x, y, w) in enumerate(((-3.2, 6.6, 1.1), (2.6, 7.0, 1.2), (5.5, 5.4, 0.9))):
+            self.bush(f"{n}_bu{i}", x, y, w, flower=self.FLOWER_COLS[i])
 
     def _park(self, n):
         self.ground(n + "_g", self.GRASS, color2=self.GRASS2); self.sky(n, self.SKY_TOP, low=self.SKY_LOW); self.hills(n)
