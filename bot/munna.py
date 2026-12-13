@@ -40,8 +40,8 @@ saga.VOICES.update({
 KIDS = ("munna", "mama")
 
 # ------------------------------------------------------------------ the names the two are called by (owner, 9 Dec 2026)
-# The stories are written with "Munna" and "Mama"; from 10 Dec 2026 the owner calls them Churail (the girl) and
-# Kharoos (the boy). config.json "cast_names" says what each is called; every line, title, description and tag is
+# The stories are written with "Munna" and "Mama"; from 10 Dec 2026 the owner called them Churail and Kharoos; from 13 Dec 2026
+# Mishi (the girl) and Bobo (the boy). config.json "cast_names" says what each is called; every line, title, description and tag is
 # switched before the voices are made. Their looks, voices and the official picture stay the same.
 import re as _re
 
@@ -81,7 +81,7 @@ def rename(text):
 
 # ------------------------------------------------------------------ the narrator tells the whole story (owner, 9 Dec 2026)
 # "Narrator ki awaz hi rakho, main characters ko sirf acting karwao, narrator hi explain karta rahe": with
-# config.json "narrator_only" (default on) every line of the children is told by the narrator ("Churail boli, ...")
+# config.json "narrator_only" (default on) every line of the children is told by the narrator ("Mishi boli, ...")
 # while the child acts it on screen (the camera goes to them, their action plays; their mouth stays still).
 SAID = {  # how the narrator introduces a line, by the action it is said with: (girl hi, boy hi, girl ur, boy ur)
     "surprised": ("चौंक कर बोली", "चौंक कर बोला", "چونک کر بولی", "چونک کر بولا"),

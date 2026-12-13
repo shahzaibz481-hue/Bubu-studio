@@ -478,8 +478,8 @@ html.mini .side .bdg{position:absolute;margin:0;transform:translate(10px,-16px)}
   <section class="card c-hist" data-sec="history"><div class="label">Past sets</div><ul class="hist" id="hist"><li class="empty">No past sets yet.</li></ul></section>
 
   <section class="card c-story" data-sec="story" id="storyCard">
-   <div class="label">📖 Story tool · bot/munna.py · a new Churail and Kharoos story every day <a id="sagaCode" target="_blank" rel="noopener" style="margin-left:auto">View code ↗</a></div>
-   <img class="fam" id="famImg" src="cast/reference_official.png" alt="Churail and Kharoos">
+   <div class="label">📖 Story tool · bot/munna.py · a new Mishi and Bobo story every day <a id="sagaCode" target="_blank" rel="noopener" style="margin-left:auto">View code ↗</a></div>
+   <img class="fam" id="famImg" src="cast/reference_official.png" alt="Mishi and Bobo">
    <div style="display:flex;gap:18px;flex-wrap:wrap;align-items:end;margin-bottom:12px">
     <div><div class="bignum" id="sagaN">—</div><small style="color:var(--soft)">different stories possible</small></div>
     <div id="sagaToday" style="flex:1;min-width:240px"></div>
@@ -544,7 +544,7 @@ setPlat(get("bt-plat","all"));
 $("slicer").onclick=e=>{const x=e.target.closest("[data-p]");if(x)setPlat(x.dataset.p)};
 /* sidebar: one section at a time (#home, #story ... in the address, so Back works) */
 const SECS=["home","approve","story","youtube","tiktok","facebook","stats","growth","history","say","settings","links"];
-const TITLES={approve:["Approvals","Every set's approval issue, and your APPROVE"],story:["Story tool","Churail and Kharoos: how the stories are made"],
+const TITLES={approve:["Approvals","Every set's approval issue, and your APPROVE"],story:["Story tool","Mishi and Bobo: how the stories are made"],
  youtube:["YouTube","Live subscribers and channel health"],facebook:["Facebook","Page and videos"],tiktok:["TikTok","@bubutoonss: daily videos, at the YouTube times"],stats:["Performance","Which kind of video is working"],
  growth:["Growth","What people are searching for"],history:["Past sets","Sets from earlier days"],say:["Say it","Type or speak a change"],
  settings:["Settings","Times, topic and upload method"],links:["All links","Dashboard, GitHub, YouTube, TikTok, Facebook in one place"]};

@@ -43,14 +43,14 @@
  "budget_short_s": 1500,
  "cast_names": {
   "munna": {
-   "hi": "चुड़ैल",
-   "ur": "چڑیل",
-   "roman": "Churail"
+   "hi": "मिशी",
+   "ur": "مشی",
+   "roman": "Mishi"
   },
   "mama": {
-   "hi": "खड़ूस",
-   "ur": "کھڑوس",
-   "roman": "Kharoos"
+   "hi": "बोबो",
+   "ur": "بوبو",
+   "roman": "Bobo"
   }
  },
  "narrator_only": true
