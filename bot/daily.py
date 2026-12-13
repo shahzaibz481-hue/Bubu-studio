@@ -167,22 +167,31 @@ def weekly_compilation(out, max_min=40, oldest_first=False):
         if not r or r.returncode or not os.path.exists(f) or os.path.getsize(f) < 100000:
             print("weekly: skip", b["id"]); continue
         dur = probe_minutes(f) * 60
+        if dur < 30:  # a cut-off download: leave it out rather than break the whole compilation
+            print("weekly: skip", b["id"], f"(only {dur:.0f} s)"); continue
         if parts and t + dur > max_min * 60:
             break
-        chapters.append((t, (b.get("topics") or {}).get("main", "Bubu Toons")))
-        parts.append(f); t += dur
+        # Dec 13: every episode is first made the same (1080p, 30 fps, 48 kHz stereo AAC) on its own, then the parts are
+        # joined without re-encoding. Joining the mixed 4K/1080p episodes in one ffmpeg concat failed on Sunday 13 Dec
+        # (the audio decoder got invalid data at a file boundary) and the whole weekly video was lost; now a bad
+        # episode is only skipped.
+        norm = os.path.join(tmp, "norm.mp4")
+        r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", f, "-map", "0:v:0", "-map", "0:a:0",
+                            "-vf", "scale=1920:1080:flags=lanczos,setsar=1,fps=30", "-c:v", "libx264", "-preset", "veryfast", "-crf", "24",
+                            "-pix_fmt", "yuv420p", "-af", "aresample=48000:async=1", "-ac", "2", "-c:a", "aac", "-b:a", "128k",
+                            "-movflags", "+faststart", norm], capture_output=True, text=True)
+        if r.returncode or not os.path.exists(norm) or probe_minutes(norm) * 60 < dur - 2:
+            print("weekly: skip", b["id"], "(could not prepare it)", (r.stderr or "")[-200:]); continue
+        ttl = next((it.get("title", "") for it in b["items"] if it.get("key") == "main"), "").split(" | ")[0].strip()
+        chapters.append((t, ttl or (b.get("topics") or {}).get("main", "Bubu Toons")))  # the episode's own title, not "Wishes Kite"
+        parts.append(norm); t += probe_minutes(norm) * 60
     if len(parts) < 3:
         print("weekly: only", len(parts), "episodes, skipped")
         return None
     lst = os.path.join(out, "wk", "list.txt")
     open(lst, "w").write("".join(f"file '{p}'\n" for p in parts))
     dst = os.path.join(out, "weekly.mp4")
-    sizes = {subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0", p],
-                            capture_output=True, text=True).stdout.strip() for p in parts}
-    r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", dst]) if len(sizes) == 1 else None
-    if r is None or r.returncode:  # different encodings or sizes (1080p and 4K weeks): join by re-encoding at 1080p (upload limit)
-        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lst, "-vf", "scale=1920:1080:flags=lanczos,setsar=1",
-                        "-c:v", "libx264", "-preset", "veryfast", "-crf", "24", "-c:a", "aac", "-b:a", "128k", dst], check=True)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", "-movflags", "+faststart", dst], check=True)
     return "weekly.mp4", chapters, t
 
 
