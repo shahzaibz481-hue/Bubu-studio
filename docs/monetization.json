@@ -1,0 +1,12 @@
+{
+ "updated": "2026-12-13",
+ "source": "vidIQ channel audit + YouTube Analytics (traffic sources, retention of 'Bari Daud: Gubbara Tak'), read on 13 Dec 2026; YouTube had reported up to 10 Dec",
+ "ypp": {"subs_needed": 1000, "watch_hours": 65.6, "watch_hours_needed": 4000, "shorts_views_90d": 196, "shorts_views_needed": 10000000,
+         "note": "From 1 Feb 2027 new applicants need 8,000 watch hours or 20M Shorts views (vidIQ audit)."},
+ "findings": [
+  "96% of long-video views came from YouTube's 'suggested videos' — YouTube did show our videos to people.",
+  "But half of them left within 14 seconds (before the story began: logo, cold open, title card). Fix made on 13 Dec (the story starts in 5-10 s); live once its test run passes.",
+  "Shorts: very few views from the Shorts feed; old Shorts started on a black frame and a wide empty shot. Fix made on 13 Dec (bright close-up first frame); live once its test run passes.",
+  "Signed-in viewers are mostly parents aged 25-44 (59% are 25-34): titles and thumbnails should speak to parents too."
+ ]
+}
