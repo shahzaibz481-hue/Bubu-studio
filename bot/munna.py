@@ -40,8 +40,8 @@ saga.VOICES.update({
 KIDS = ("munna", "mama")
 
 # ------------------------------------------------------------------ the names the two are called by (owner, 9 Dec 2026)
-# The stories are written with "Munna" and "Mama"; from 10 Dec 2026 the owner calls them Churail (the girl) and
-# Kharoos (the boy). config.json "cast_names" says what each is called; every line, title, description and tag is
+# The stories are written with "Munna" and "Mama"; from 10 Dec 2026 the owner called them Churail and Kharoos; from 13 Dec 2026
+# Mishi (the girl) and Bobo (the boy). config.json "cast_names" says what each is called; every line, title, description and tag is
 # switched before the voices are made. Their looks, voices and the official picture stay the same.
 import re as _re
 
@@ -81,7 +81,7 @@ def rename(text):
 
 # ------------------------------------------------------------------ the narrator tells the whole story (owner, 9 Dec 2026)
 # "Narrator ki awaz hi rakho, main characters ko sirf acting karwao, narrator hi explain karta rahe": with
-# config.json "narrator_only" (default on) every line of the children is told by the narrator ("Churail boli, ...")
+# config.json "narrator_only" (default on) every line of the children is told by the narrator ("Mishi boli, ...")
 # while the child acts it on screen (the camera goes to them, their action plays; their mouth stays still).
 SAID = {  # how the narrator introduces a line, by the action it is said with: (girl hi, boy hi, girl ur, boy ur)
     "surprised": ("चौंक कर बोली", "चौंक कर बोला", "چونک کر بولی", "چونک کر بولا"),
@@ -767,11 +767,32 @@ def series_parts(n_shorts=2, today=None):
 
 def plan_day(seed, n_shorts=2, today=None):
     today = today or dt.date.today()
+    p = _plan_day(seed, n_shorts, today)
     if series_on():
-        p = _plan_day(seed, n_shorts, today)
         p["shorts"] = series_parts(n_shorts, today)
-        return p
-    return _plan_day(seed, n_shorts, today)
+    return research_main(p, seed, today)
+
+
+def research_main(p, seed, today):
+    """Owner (13 Dec 2026): the day's main story follows the research (bot/munna_research.py: our own views a day per
+    story kind + what is getting views this week in Hindi / Urdu kids cartoons). A weighted draw among the main
+    stories not told recently, so the days still differ."""
+    try:
+        from . import munna_research as RS
+        from . import munna_gen as G
+        res = RS.refresh()
+        r = random.Random(seed)
+        used = recent(today=today)
+        gm = [f"gen:{pt}:{t}" + (f":{r.choice(sorted(G.ANIMALS))}" if pt == "lost_animal" else "") for pt, (_, things) in G.MAIN_PATTERNS.items()
+              for t in things]
+        cands = [k for k in list(MAINS) + gm if "main:" + k not in used]
+        pick = RS.pick_main(cands, seed, res)
+        if pick:
+            p["research_main"] = {"was": p.get("main"), "weight": RS.weight(pick, res)}
+            p["main"] = pick
+    except Exception as e:  # research is a help, never a reason to lose the day
+        print("research skipped:", e)
+    return p
 
 
 def _plan_day(seed, n_shorts=2, today=None):
@@ -893,11 +914,11 @@ def _title(story, brand, kind):
     m = story["munna"]
     t = m["title"]
     e = TITLE_EMOJI.get(m.get("category", ""), "😂")
+    # 13 Dec 2026 (research): YouTube's kids-content principles count keyword stuffing as low quality, so the title
+    # says the story, the two names and "Cartoon" once; the searched words live in the description and tags.
     if kind == "main":
-        return saga._fit([f"{t['roman']} {e} | Urdu Hindi Cartoon Kahani for Kids | Munna Aur Mama",
-                          f"{t['roman']} {e} | Urdu Hindi Cartoon | Munna Aur Mama", f"{t['roman']} {e} | Munna Aur Mama"])
-    return saga._fit([f"{t['roman']} {e} | Urdu Hindi Cartoon | Munna Aur Mama #shorts",
-                      f"{t['roman']} {e} | Munna Aur Mama #shorts", f"{t['roman']} #shorts"])
+        return saga._fit([f"{t['roman']} {e} | Munna Aur Mama | Hindi Urdu Cartoon", f"{t['roman']} {e} | Munna Aur Mama"], 70)
+    return saga._fit([f"{t['roman']} {e} | Munna Aur Mama #shorts", f"{t['roman']} {e} #shorts"], 70)
 
 
 def description(story, brand, kind):
@@ -905,7 +926,7 @@ def description(story, brand, kind):
 
 
 CAT_TAGS = {  # Dec 11: a hashtag for what the story is, as parents search it
-    "funny-ghost": ["#bhootwalicartoon", "#funnycartoon"], "funny-mystery": ["#funnycartoon", "#jasoos"],
+    "funny-ghost": ["#funnycartoon"], "funny-mystery": ["#funnycartoon", "#jasoos"],
     "funny-animals": ["#animalcartoon", "#funnycartoon"], "funny-magic": ["#jadui", "#magiccartoon"],
     "funny-game": ["#funnycartoon", "#chhupanchhupai"], "animal-adventure": ["#animalcartoon"], "magic-adventure": ["#jadui"],
     "treasure-hunt": ["#adventurecartoon"], "friendship-race": ["#dosti"], "friendship": ["#dosti"], "animals": ["#animalcartoon"],
@@ -991,13 +1012,14 @@ def _tags(story, brand, kind):
     if short:
         out += ["shorts", "cartoon shorts"]
     seen, tags = set(), []
+    out = out[:30]
     for t in out:
         w = (t or "").split()
         if len(w) >= 4 and len(w) % 2 == 0 and w[:len(w) // 2] == w[len(w) // 2:]:
             t = " ".join(w[:len(w) // 2])  # "बच्चों की कहानी बच्चों की कहानी" -> once
         if t and t.lower() not in seen:
             seen.add(t.lower()); tags.append(t)
-    return tags
+    return tags[:12]  # 13 Dec 2026: a short, relevant list (a wall of tags reads as keyword stuffing)
 
 
 # ====================================================================== thumbnail: this video's own scene + the two + the title
@@ -1068,17 +1090,17 @@ def thumb(story, out_jpg, size=(1280, 720), video=None):
 
 
 # ------------------------------------------------------------------ dashboard ("Kahani tool" card, docs/saga.json)
-DASH_CAST = [("👧", "Munna", "6-7 saal ki pyari si larki: lambe baal, gulabi bow aur gulabi phoolon wali frock"),
-             ("👦", "Mama", "9 saal ka larka, Munna ka best friend: neeli hoodie aur jeans, har mushkil mein saath")]
-DASH_MAINS = {"lost_animal": ("🐶", "Bhoola hua janwar", "khoye hue janwar ke bachay ko ghar pohnchana"),
-              "treasure": ("🗺️", "Khazane ki talaash", "naqsha, suraagh aur aakhir mein khazana"),
-              "wishes": ("✨", "Teen khwahishein", "jadui cheez, teen khwahishein, aur asli khushi"),
-              "race": ("🏁", "Bari daud", "dono dost race lagate hain: jeet se zyada dosti")}
-DASH_SHORTS = {"lost": ("🔎", "Kahan gaya?", "cheez gum, dhoondo aur rakhne ki jagah seekho"), "share": ("🤝", "Pehle main!", "baari baari khelna"),
-               "count": ("🔢", "Chalo ginein", "1 se 5 tak ginti"), "broken": ("🙏", "Sorry", "ghalti ho to sorry bolo"),
-               "magic": ("🪄", "Jadui", "chhota sa jadu"), "stuck": ("🌳", "Upar atka", "mil kar hal nikalo"),
-               "gift": ("🎁", "Surprise", "dost ke liye tohfa"), "animal": ("🐷", "Bhooka janwar", "janwaron se pyar"),
-               "plant": ("🌱", "Chhota sa beej", "sabr ka phal"), "tidy": ("🧹", "Safai ki race", "achhi aadat")}
+DASH_CAST = [("👧", "Munna", "a sweet 6-7 year old girl: long hair, pink bow and a pink flowery dress"),
+             ("👦", "Mama", "a 9 year old boy, Munna's best friend: blue hoodie and jeans, always there to help")]
+DASH_MAINS = {"lost_animal": ("🐶", "Lost animal", "bringing a lost baby animal home"),
+              "treasure": ("🗺️", "Treasure hunt", "a map, clues and treasure at the end"),
+              "wishes": ("✨", "Three wishes", "a magic thing, three wishes and real happiness"),
+              "race": ("🏁", "The big race", "two friends race: friendship matters more than winning")}
+DASH_SHORTS = {"lost": ("🔎", "Where did it go?", "something is lost: find it and learn where it belongs"), "share": ("🤝", "Me first!", "taking turns"),
+               "count": ("🔢", "Let's count", "counting from 1 to 5"), "broken": ("🙏", "Sorry", "say sorry when you make a mistake"),
+               "magic": ("🪄", "Magic", "a little magic"), "stuck": ("🌳", "Stuck up high", "solve it together"),
+               "gift": ("🎁", "Surprise", "a gift for a friend"), "animal": ("🐷", "Hungry animal", "love for animals"),
+               "plant": ("🌱", "A tiny seed", "patience pays off"), "tidy": ("🧹", "Cleanup race", "a good habit")}
 
 
 def variety():

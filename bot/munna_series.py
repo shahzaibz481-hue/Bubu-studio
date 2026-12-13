@@ -6,7 +6,7 @@ ending and the moral. The narrator tells everything (config.json "narrator_only"
 The day's two Short slots take the next two parts of the running series (bot/munna.py plan_day), so a story runs over
 two days: Parts 1-2, then Parts 3-4.
 
-Written with the names Munna (the girl) and Mama (the boy); bot/munna.py renames them (Churail and Kharoos).
+Written with the names Munna (the girl) and Mama (the boy); bot/munna.py renames them (Mishi and Bobo).
 """
 
 M = lambda hi, ur, act=None: ("munna", hi, ur, act) if act else ("munna", hi, ur)

@@ -5,7 +5,11 @@
   "short1": "16:00",
   "short2": "21:00",
   "short3": "12:00",
-  "weekly": "12:00"
+  "weekly": "12:00",
+  "tiktok1": "00:30",
+  "tiktok2": "05:30",
+  "tiktok3": "09:30",
+  "tiktok4": "13:00"
  },
  "platforms": [
   "youtube",
@@ -14,7 +18,8 @@
  ],
  "links": {
   "youtube": "https://www.youtube.com/@bubutouns",
-  "facebook": "https://www.facebook.com/share/1bmZt65sau/"
+  "facebook": "https://www.facebook.com/share/1bmZt65sau/",
+  "tiktok": "https://www.tiktok.com/@bubutoonss"
  },
  "youtube_upload": "vidiq",
  "items_per_day": 3,
@@ -42,15 +47,18 @@
  "budget_short_s": 1500,
  "cast_names": {
   "munna": {
-   "hi": "चुड़ैल",
-   "ur": "چڑیل",
-   "roman": "Churail"
+   "hi": "मिशी",
+   "ur": "مشی",
+   "roman": "Mishi"
   },
   "mama": {
-   "hi": "खड़ूस",
-   "ur": "کھڑوس",
-   "roman": "Kharoos"
+   "hi": "बोबो",
+   "ur": "بوبو",
+   "roman": "Bobo"
   }
  },
- "narrator_only": true
+ "narrator_only": true,
+ "tiktok_extra_shorts": 4,
+ "shorts_series": false,
+ "compilation_max_min": 40
 }

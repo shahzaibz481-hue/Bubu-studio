@@ -370,5 +370,37 @@
    ],
    "from": "calendar"
   }
+ },
+ {
+  "date": "2026-12-13",
+  "batch": "20261213tt",
+  "main": null,
+  "shorts": [
+   "munna-gift-juice-731",
+   "munna-animal-cake-cat-832",
+   "munna-broken-crown-933",
+   "munna-lost-yoyo-34"
+  ],
+  "formats": {
+   "tiktok1": "story",
+   "tiktok2": "story",
+   "tiktok3": "story",
+   "tiktok4": "story"
+  },
+  "viral": {
+   "tiktok": "TikTok Shorts"
+  },
+  "status": "approved",
+  "munna": {
+   "main": null,
+   "shorts": [],
+   "from": "random",
+   "tiktok": [
+    "gen:gift:juice",
+    "gen:animal:cake:cat",
+    "gen:broken:crown",
+    "gen:lost:yoyo"
+   ]
+  }
  }
 ]
