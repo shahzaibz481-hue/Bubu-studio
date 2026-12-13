@@ -1,19 +1,25 @@
-"""Instagram Reels straight from GitHub Actions with Meta's free Instagram Graph API (owner, 13 Dec 2026:
-"Instagram also added in chain"). Nothing is posted without the owner's Approve:
+"""Instagram Reels straight from GitHub Actions with Meta's free Instagram API with Instagram Login (owner,
+13 Dec 2026: "Instagram also added in chain", connected with one link like TikTok). Nothing is posted without
+the owner's Approve:
 
-1. When the owner approves a batch, approvals.extras() puts its videos in the batch's Instagram queue
+1. Connect once: docs/instagram.html -> Instagram asks the owner "allow?" -> an issue "INSTAGRAM CONNECT" -> the
+   Instagram workflow keeps the account's token here, encrypted with the app secret (data/instagram_token.enc).
+   The token lasts 60 days and is renewed by every run.
+2. When the owner approves a batch, approvals.extras() puts its videos in the batch's Instagram queue
    (docs/batches.json "ig_queue": key -> the same clock time as YouTube / Facebook).
-2. .github/workflows/instagram.yml runs every hour and posts the queued videos whose time has come
-   (the API cannot schedule a post, so it is posted at that hour), keeping the links in "ig_links".
+3. .github/workflows/instagram.yml runs every hour and posts the queued videos whose time has come
+   (the API cannot schedule a post), keeping the links in "ig_links".
 
-Setup (free, once): the Instagram account is a Professional account (Creator or Business) and is linked to the
-Facebook Page in FB_PAGE_ID; the token in FB_PAGE_TOKEN (or a separate IG_TOKEN secret) was made with the
-permissions instagram_basic, instagram_content_publish and pages_read_engagement.
+Secrets: IG_APP_ID and IG_APP_SECRET (the Instagram app ID / secret of a free Meta developer app with
+"Instagram API with Instagram Login"). The Instagram account must be a Professional account (Creator/Business).
 
-Reels rules (Meta): MP4/H.264, AAC 48 kHz, at most 1920 pixels wide, 3 s to 15 min, at most 300 MB. Every
-video is re-encoded to fit (Shorts 1080x1920, the main video 1920x1080); the 30-40 min weekly video is too long.
+Reels rules (Meta): MP4/H.264, AAC 48 kHz, at most 1920 pixels wide, 3 s to 15 min, at most 300 MB. Every video is
+re-encoded to fit (Shorts 1080x1920, the main video 1920x1080) and put next to the batch on GitHub so Instagram
+can fetch it (Instagram Login only takes a public video_url). The 30-40 min weekly video is too long.
 """
+import base64
 import datetime as dt
+import hashlib
 import json
 import os
 import re
@@ -23,23 +29,19 @@ import time
 
 import requests
 
-V = "v21.0"
-G = f"https://graph.facebook.com/{V}"
+G = "https://graph.instagram.com/v21.0"
 MAX_S = 15 * 60
 KEYS = ("main", "short1", "short2", "short3")  # never the TikTok-only Shorts, never the weekly (too long)
+SCOPES = "instagram_business_basic,instagram_business_content_publish"
+TOKEN_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "instagram_token.enc")
 
 
 def enabled():
-    return bool(os.environ.get("FB_PAGE_ID") and (os.environ.get("IG_TOKEN") or os.environ.get("FB_PAGE_TOKEN")))
+    return bool(os.environ.get("IG_APP_ID") and os.environ.get("IG_APP_SECRET"))
 
 
-def _token():
-    from .publish import _fb_page_token
-    tok = os.environ.get("IG_TOKEN") or os.environ["FB_PAGE_TOKEN"]
-    try:
-        return _fb_page_token(os.environ["FB_PAGE_ID"], tok)
-    except Exception:
-        return tok
+def connected():
+    return enabled() and os.path.exists(TOKEN_FILE)
 
 
 def _check(r, what):
@@ -47,21 +49,62 @@ def _check(r, what):
         j = r.json()
     except ValueError:
         j = {}
-    if not r.ok or "error" in j:
-        e = j.get("error", {})
-        raise RuntimeError(f"Instagram {what}: {e.get('message') or r.text[:200]} (code {e.get('code')})")
+    if not r.ok or "error" in j or "error_type" in j:
+        e = j.get("error", {}) if isinstance(j.get("error"), dict) else {"message": j.get("error_message") or j.get("error")}
+        raise RuntimeError(f"Instagram {what}: {e.get('message') or r.text[:200]}")
     return j
 
 
+# ------------------------------------------------------------------ token, kept encrypted in the repo
+def _fernet():
+    from cryptography.fernet import Fernet
+    k = base64.urlsafe_b64encode(hashlib.sha256(("bubu-instagram:" + os.environ["IG_APP_SECRET"]).encode()).digest())
+    return Fernet(k)
+
+
+def _save(tok, user_id):
+    os.makedirs(os.path.dirname(TOKEN_FILE), exist_ok=True)
+    keep = {"access_token": tok, "user_id": str(user_id), "saved": int(time.time())}
+    open(TOKEN_FILE, "wb").write(_fernet().encrypt(json.dumps(keep).encode()))
+
+
+def _load():
+    return json.loads(_fernet().decrypt(open(TOKEN_FILE, "rb").read()))
+
+
+def connect(code, redirect_uri):
+    """One time: the code from docs/instagram.html -> a 60-day token, saved encrypted. -> (id, username)"""
+    code = code.strip().split("#")[0]  # Instagram adds "#_" to the code
+    j = _check(requests.post("https://api.instagram.com/oauth/access_token", data={
+        "client_id": os.environ["IG_APP_ID"], "client_secret": os.environ["IG_APP_SECRET"], "grant_type": "authorization_code",
+        "redirect_uri": redirect_uri, "code": code}, timeout=60), "connect")
+    short = j.get("access_token") or (j.get("data") or [{}])[0].get("access_token")
+    uid = j.get("user_id") or (j.get("data") or [{}])[0].get("user_id")
+    lj = _check(requests.get("https://graph.instagram.com/access_token", params={
+        "grant_type": "ig_exchange_token", "client_secret": os.environ["IG_APP_SECRET"], "access_token": short}, timeout=60), "long token")
+    _save(lj["access_token"], uid)
+    return account(lj["access_token"])
+
+
+def _token():
+    """The saved token, renewed (another 60 days) once it is a day old."""
+    t = _load()
+    if time.time() - t.get("saved", 0) > 86400:
+        try:
+            j = _check(requests.get("https://graph.instagram.com/refresh_access_token",
+                                    params={"grant_type": "ig_refresh_token", "access_token": t["access_token"]}, timeout=60), "refresh")
+            _save(j["access_token"], t.get("user_id", ""))
+            return j["access_token"]
+        except Exception as e:
+            print("instagram token refresh:", repr(e)[:160])
+    return t["access_token"]
+
+
 def account(token=None):
-    """The Instagram account linked to the Facebook Page."""
+    """(id, username) of the connected Instagram account."""
     token = token or _token()
-    j = _check(requests.get(f"{G}/{os.environ['FB_PAGE_ID']}", params={"fields": "instagram_business_account{id,username}",
-                                                                      "access_token": token}, timeout=60), "account")
-    ig = j.get("instagram_business_account")
-    if not ig:
-        raise RuntimeError("Instagram: no Professional Instagram account is linked to the Facebook Page yet")
-    return ig["id"], ig.get("username", "")
+    j = _check(requests.get(f"{G}/me", params={"fields": "user_id,username", "access_token": token}, timeout=60), "account")
+    return str(j.get("user_id") or j.get("id")), j.get("username", "")
 
 
 def _seconds(path):
@@ -96,23 +139,27 @@ def caption(title, description, limit=2200):
     return (text[: max(0, limit - len(tag) - 2)].rstrip() + "\n\n" + tag).strip()
 
 
-def post(path, text, token=None, ig=None, wait=900):
-    """One Reel: container (resumable upload of the local file), upload, wait until Instagram has processed it,
-    publish. -> the post's link."""
+def public_url(path, batch):
+    """Instagram fetches the video itself: the prepared file goes next to the batch on GitHub (release asset);
+    the link handed over is the file's direct download address."""
+    repo = os.environ.get("GITHUB_REPOSITORY", "shahzaibz481-hue/Bubu-studio")
+    subprocess.run(["gh", "release", "upload", f"batch-{batch}", path, "--clobber"], check=True, capture_output=True)
+    url = f"https://github.com/{repo}/releases/download/batch-{batch}/{os.path.basename(path)}"
+    r = requests.head(url, allow_redirects=False, timeout=60)
+    return r.headers.get("Location") or url
+
+
+def post(video_url, text, token=None, ig=None, wait=900):
+    """One Reel from a public video link: container, wait until Instagram has fetched and processed it, publish.
+    -> the post's link."""
     token = token or _token()
     ig = ig or account(token)[0]
-    if _seconds(path) > MAX_S:
-        raise RuntimeError("Instagram: longer than 15 minutes, not posted")
-    j = _check(requests.post(f"{G}/{ig}/media", data={"media_type": "REELS", "upload_type": "resumable", "caption": text,
-                                                     "share_to_feed": "true", "access_token": token}, timeout=60), "container")
+    j = _check(requests.post(f"{G}/{ig}/media", data={"media_type": "REELS", "video_url": video_url, "caption": text,
+                                                     "share_to_feed": "true", "access_token": token}, timeout=120), "container")
     cid = j["id"]
-    size = os.path.getsize(path)
-    with open(path, "rb") as f:
-        r = requests.post(f"https://rupload.facebook.com/ig-api-upload/{V}/{cid}", data=f, timeout=1800,
-                          headers={"Authorization": f"OAuth {token}", "offset": "0", "file_size": str(size)})
-    _check(r, "upload")
     t0 = time.time()
     while True:
+        time.sleep(20)
         s = _check(requests.get(f"{G}/{cid}", params={"fields": "status_code,status", "access_token": token}, timeout=60), "status")
         if s.get("status_code") == "FINISHED":
             break
@@ -120,7 +167,6 @@ def post(path, text, token=None, ig=None, wait=900):
             raise RuntimeError(f"Instagram processing failed: {s.get('status')}")
         if time.time() - t0 > wait:
             raise RuntimeError("Instagram: still processing after 15 minutes")
-        time.sleep(15)
     m = _check(requests.post(f"{G}/{ig}/media_publish", data={"creation_id": cid, "access_token": token}, timeout=120), "publish")
     try:
         p = _check(requests.get(f"{G}/{m['id']}", params={"fields": "permalink", "access_token": token}, timeout=60), "link")
@@ -187,7 +233,10 @@ def run(batch=None):
             title = edited.get(k, {}).get("title") or it["title"]
             text = edited.get(k, {}).get("description") or it["description"]
             try:
-                url = post(prepare(os.path.join(d, it["file"]), d), caption(title, text), token, ig)
+                f = prepare(os.path.join(d, it["file"]), d)
+                if _seconds(f) > MAX_S:
+                    raise RuntimeError("longer than 15 minutes, not posted")
+                url = post(public_url(f, bid), caption(title, text), token, ig)
                 report.append(f"• {bid} {k}: {url}")
             except Exception as e:
                 url = None

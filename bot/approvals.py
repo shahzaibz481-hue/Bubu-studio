@@ -140,7 +140,7 @@ def extras(batch):
         msg += "\n\n" + facebook_batch(batch)
     if "tiktok" in plats and tiktok.connected():
         msg += "\n\n" + tiktok_batch(batch)
-    if "instagram" in plats and instagram.enabled():
+    if "instagram" in plats and instagram.connected():
         msg += "\n\n" + instagram_batch(batch)
     return msg
 
@@ -149,7 +149,7 @@ def instagram_batch(batch):
     """Instagram (owner, 13 Dec 2026): the approved videos wait in the batch's queue and the hourly Instagram
     workflow posts each one at its clock time (the same times as YouTube / Facebook, or the owner's edited ones)."""
     try:
-        instagram.account()  # linked and allowed? (otherwise nothing is queued)
+        instagram.account()  # still allowed? (otherwise nothing is queued)
     except Exception as e:
         return f"**Instagram:** abhi connect nahi ({str(e)[:160]})"
     try:
