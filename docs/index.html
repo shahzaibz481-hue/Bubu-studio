@@ -914,7 +914,7 @@ fetch("batches.json?"+Date.now()).then(r=>r.ok?r.json():null).then(d=>{const rep
   if(L.tiktok){$("ttProfile").href=safe(L.tiktok);$("ttProfile").textContent="@"+((/@([\w.]+)/.exec(L.tiktok)||[])[1]||"tiktok")}
   const NM={main:"Main video",short1:"Short 1",short2:"Short 2",short3:"Short 3",weekly:"Weekly"};
   const tts=[];((d&&d.batches)||[]).forEach(bb=>Object.entries(bb.tt_links||{}).forEach(([k,u])=>{const it=(bb.items||[]).find(x=>x.key===k)||{};tts.push({u,t:it.title||NM[k]||k,d:bb.date,k})}));
-  if(tts.length)$("ttList").innerHTML=tts.slice(0,30).map(x=>`<a href="${esc(safe(x.u))}" target="_blank" rel="noopener"><b>${esc(x.t)}</b><small>${esc(NM[x.k]||x.k)} · ${esc(x.d)}</small></a>`).join("");
+  if(tts.length)$("ttList").innerHTML=tts.slice(0,40).map(x=>`<a href="${esc(safe(x.u))}" target="_blank" rel="noopener"><b>${esc(x.t)}</b><small>${esc(NM[x.k]||x.k)} · ${esc(x.d)} · ${/^https:/.test(x.u)?"Live":"Scheduled"}</small></a>`).join("");
   fetch(`https://api.github.com/repos/${repo}/issues?state=all&per_page=40`).then(r=>r.ok?r.json():[]).then(is=>{
    const rows=(is||[]).filter(i=>!i.pull_request&&/approv/i.test(i.title));
    $("apprList").innerHTML=rows.length?rows.map(i=>{const mine=/^APPROVE /.test(i.title);
