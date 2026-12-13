@@ -829,7 +829,7 @@ def _plan_day(seed, n_shorts=2, today=None):
     return random_plan(seed, n_shorts, today)
 
 
-LONG_SHORTS = {"tidy", "plant"}  # story patterns that come out at 25+ s even told faster (test run 9 Dec 2026)
+LONG_SHORTS = set()  # Dec 13: Shorts may run up to 35 s now (owner: micro comedy 20-35 s, learning Shorts 20-40 s); was {"tidy", "plant"}
 
 
 def _long_short(key):
@@ -856,8 +856,8 @@ def random_plan(seed, n_shorts=2, today=None):
     return {"main": r.choice(mains), "shorts": out, "from": "random"}
 
 
-SHORT_MAX = 21.0  # seconds
-SHORT_SPEED = 12  # Shorts: every voice speaks this many percent faster (owner: Shorts of 15-20 seconds)
+SHORT_MAX = 35.0  # seconds (Dec 13, owner: 20-35 s micro comedy, 20-40 s learning Shorts; was 21)
+SHORT_SPEED = 4  # Shorts: every voice a little brisker (Dec 13: was 12%; at 35 s max the voices can sound natural again)
 
 
 def _faster(rate, extra):

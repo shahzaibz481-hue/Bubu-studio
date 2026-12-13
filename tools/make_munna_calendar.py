@@ -45,7 +45,7 @@ LEARN = {"count", "healthy", "plant", "tidy"}  # Shorts that teach (numbers, hea
 LEARN_DAYS = (0, 2, 4)  # Monday, Wednesday, Friday; the other 4 days are plain stories
 
 
-def build(start, days, seed=2026):
+def build(start, days, seed=2026, favour=()):
     r = random.Random(seed)
     mains, shorts = pools(r)
     last_main, last_short = {}, {}
@@ -55,6 +55,9 @@ def build(start, days, seed=2026):
         ok = [k for k in mains if pattern(k) != prev_pat and i - last_main.get(k, -999) >= 45]
         ok = ok or [k for k in mains if pattern(k) != prev_pat] or mains
         hand = [k for k in ok if not k.startswith("gen:")]
+        fav = [k for k in ok if pattern(k) in favour]  # Dec 13: the weekly report's best story kinds (our own views)
+        if fav and i % 2 == 0:
+            ok = fav
         main = hand[0] if hand and i % 20 == 3 else r.choice(sorted(ok, key=lambda k: last_main.get(k, -999))[:12])
         last_main[main] = i; prev_pat = pattern(main)
         day_shorts, pats = [], set()
@@ -71,7 +74,26 @@ def build(start, days, seed=2026):
     return out
 
 
-if __name__ == "__main__":
+def weekly(today=None):
+    """Every Monday (workflow weekly-report.yml): keep the days already planned up to today, plan the rest again with the
+    weekly report's favoured story kinds (only when the report had enough data)."""
+    today = today or dt.date.today()
+    path = os.path.join(ROOT, "data", "munna_calendar.json")
+    old = json.load(open(path))
+    rep = json.load(open(os.path.join(ROOT, "docs", "weekly_report.json"))) if os.path.exists(os.path.join(ROOT, "docs", "weekly_report.json")) else {}
+    favour = tuple((rep.get("next_week") or {}).get("favour") or ())
+    end = max(dt.date.fromisoformat(k) for k in old["days"])
+    start = today + dt.timedelta(days=1)
+    cal = build(start, (end - start).days + 1, seed=int(today.strftime("%Y%m%d")), favour=favour)
+    days = {k: v for k, v in old["days"].items() if k < str(start)}
+    days.update(cal)
+    json.dump({"made": str(today), "start": old["start"], "days": days, "favour": list(favour)}, open(path, "w"), indent=1, ensure_ascii=False)
+    print(f"calendar re-planned from {start}, favouring {favour or 'nothing (not enough data yet)'}")
+
+
+if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "weekly":
+    weekly()
+elif __name__ == "__main__":
     start = dt.date.fromisoformat(sys.argv[1]) if len(sys.argv) > 1 else dt.date.today()
     days = int(sys.argv[2]) if len(sys.argv) > 2 else 210
     cal = build(start, days)
