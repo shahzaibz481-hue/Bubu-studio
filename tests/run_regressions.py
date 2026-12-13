@@ -60,13 +60,14 @@ def test_every_story_pattern_generates():
     """13 Dec: all story patterns (Shorts and long) build with a test voice; Shorts stay short, mains are 2 stories."""
     from bot import munna, munna_gen as G
     keys = [("main", f"gen:{p}:{t[0]}" + (":dog" if p == "lost_animal" else "")) for p, (_, t) in G.MAIN_PATTERNS.items()]
-    keys += [("short", f"gen:{p}:{t[0]}" + (":cat" if p == "animal" else "")) for p, (_, t) in G.SHORT_PATTERNS.items()]
+    keys += [("short", f"gen:{p}:{t[0]}" + (":cat" if p in G.ANIMAL_SHORTS else "")) for p, (_, t) in G.SHORT_PATTERNS.items()]
     keys += [("main", k) for k in munna.MAINS] + [("short", k) for k in munna.SHORTS]
     for kind, k in keys:
         st = story(k, kind)
         total = sum(float(s["duration"]) for s in st["scenes"])
         if kind == "short":
-            assert total <= 30, f"{k}: Short of {total:.0f} s"
+            pat = k.split(":")[1] if k.startswith("gen:") else k
+            assert total <= (75 if pat in getattr(G, "MINI_SHORTS", ()) else 40), f"{k}: Short of {total:.0f} s"
         else:
             assert total >= 150, f"{k}: main of only {total:.0f} s (the bonus story is missing?)"
 

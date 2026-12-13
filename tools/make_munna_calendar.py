@@ -33,7 +33,7 @@ def pools(r):
     shorts = list(munna.SHORTS)
     for p, (_, things) in G.SHORT_PATTERNS.items():
         for t in things:
-            if p == "animal":
+            if p in G.ANIMAL_SHORTS:
                 shorts += [f"gen:{p}:{t}:{a}" for a in G.ANIMALS]
             else:
                 shorts.append(f"gen:{p}:{t}")
@@ -41,8 +41,11 @@ def pools(r):
     return mains, shorts
 
 
-LEARN = {"count", "healthy", "plant", "tidy"}  # Shorts that teach (numbers, healthy food, patience, habits)
-LEARN_DAYS = (0, 2, 4)  # Monday, Wednesday, Friday; the other 4 days are plain stories
+LEARN = {"count", "healthy", "plant", "tidy", "guess"}  # Shorts that teach (numbers, food, patience, habits, a guessing game)
+LEARN_DAYS = (0, 2, 4)  # Monday, Wednesday, Friday
+# Dec 14, the owner's weekly mix: 3 learning, 2 funny, 1 mystery, 1 friendship / animal (the day's first Short)
+WEEK_MIX = {0: LEARN, 1: {"twist", "fair", "hiccup"}, 2: LEARN, 3: {"box", "magic", "lost"}, 4: LEARN,
+            5: {"twist", "fair", "hiccup"}, 6: {"kite", "thanks", "choice", "animal", "share"}}
 
 
 def build(start, days, seed=2026, favour=()):
@@ -62,8 +65,8 @@ def build(start, days, seed=2026, favour=()):
         last_main[main] = i; prev_pat = pattern(main)
         day_shorts, pats = [], set()
         cands = sorted(shorts, key=lambda k: (last_short.get(k, -999), r.random()))
-        if d.weekday() in LEARN_DAYS:  # owner (13 Dec): learning videos 3 days a week: the first Short teaches something
-            cands = sorted(cands, key=lambda k: 0 if pattern(k) in LEARN else 1)
+        lead = WEEK_MIX.get(d.weekday(), set())  # owner (14 Dec): the week's mix decides the day's first Short
+        cands = sorted(cands, key=lambda k: 0 if pattern(k) in lead else 1)
         for k in cands:
             if i - last_short.get(k, -999) < 21 or pattern(k) in pats:
                 continue

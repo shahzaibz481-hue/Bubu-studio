@@ -175,6 +175,11 @@ HOOKS = {
     "healthy": ("मामा इतना थका हुआ क्यों है? क्या खाने से ताक़त आएगी?", "ماما اتنا تھکا ہوا کیوں ہے؟ کیا کھانے سے طاقت آئے گی؟"),
     "fair": ("एक {T}, दो टुकड़े... बड़ा वाला किसका?", "ایک {T}، دو ٹکڑے... بڑا والا کس کا؟"),
     "choice": ("कोई नहीं देख रहा... मुन्ना क्या करेगी?", "کوئی نہیں دیکھ رہا... منا کیا کرے گی؟"),
+    "twist": ("मुन्ना ने मामा को दिया एक ग़ायब {T}! अब क्या होगा?", "منا نے ماما کو دیا ایک غائب {T}! اب کیا ہوگا؟"),
+    "hiccup": ("हिच! हिच! ये हिचकी रुकेगी कैसे?", "ہچ! ہچ! یہ ہچکی رکے گی کیسے؟"),
+    "box": ("ये डिब्बा अपने आप उछल रहा है! अंदर क्या है?", "یہ ڈبہ اپنے آپ اچھل رہا ہے! اندر کیا ہے؟"),
+    "kite": ("दो पतंगें, एक आसमान... कौन जीतेगा?", "دو پتنگیں، ایک آسمان... کون جیتے گا؟"),
+    "guess": ("आवाज़ सुनो! क्या आप पहचान पाओगे?", "آواز سنو! کیا آپ پہچان پاؤ گے؟"),
 }
 HOOKS_BY_CAT = {"manners": HOOKS["sorry"], "sharing": HOOKS["share"], "counting": HOOKS["count"], "magic": HOOKS["magic"]}
 HOOK_ANY = ("रुको! देखो आज मुन्ना और मामा के साथ क्या हुआ!", "رکو! دیکھو آج منا اور ماما کے ساتھ کیا ہوا!")
@@ -379,9 +384,9 @@ class Story:
                            sfx=[[0.02, "whoosh"]], fx=[[0.15, "stars", 0.5, 0.35]],
                            acts={"munna": [[0, "surprised"]], "mama": [[0, "surprised"]]})
         self.st.last_bg, self.st.last_x = keep
-        # Dec 13 (views stuck at ~200): the first second is a close shot, not two small kids in an empty room:
-        # the child next to the story's thing when there is one, else the girl's face, surprised
-        sc["shot"] = "insert" if sc.get("props") else "single"
+        # Dec 13 (views stuck at ~200): the first second is a close shot of the girl, surprised, not two small kids in
+        # an empty room
+        sc["shot"] = "single"  # (an insert on a thing high in the sky left the girl cut off at the bottom: 14 Dec)
         sc["shot_subj"] = "munna" if "munna" in (sc.get("characters") or {}) else next(iter(sc.get("characters") or {"munna": 0}))
         ln = sc["say"][0][2] if sc.get("say") and isinstance(sc["say"][0][2], dict) else {}
         self.hook_line = (ln.get("hi", ""), ln.get("ur", ""))  # the filled-in teaser, for the description
@@ -841,7 +846,7 @@ def random_plan(seed, n_shorts=2, today=None):
     r = random.Random(seed)
     used = recent(today=today)
     gm = [f"gen:{p}:{t}" + (f":{r.choice(sorted(G.ANIMALS))}" if p == "lost_animal" else "") for p, (_, things) in G.MAIN_PATTERNS.items() for t in things]
-    gs = [f"gen:{p}:{t}" + (f":{r.choice(sorted(G.ANIMALS))}" if p == "animal" else "") for p, (_, things) in G.SHORT_PATTERNS.items()
+    gs = [f"gen:{p}:{t}" + (f":{r.choice(sorted(G.ANIMALS))}" if p in G.ANIMAL_SHORTS else "") for p, (_, things) in G.SHORT_PATTERNS.items()
           for t in things if p not in LONG_SHORTS]
     mains = [k for k in list(MAINS) + gm if "main:" + k not in used] or list(MAINS)
     shorts = [k for k in list(SHORTS) + gs if "short:" + k not in used] or list(SHORTS)
@@ -950,7 +955,10 @@ def _make(voice, seed, key, kind, _extra=None):
         saga.VOICES.update(saved)
     st = s.done()
     total = sum(float(x.get("duration", 0)) for x in st["scenes"])
-    if kind == "short" and total > SHORT_MAX and _extra is None:
+    pat = key.split(":")[1] if key.startswith("gen:") else key
+    from . import munna_gen as _G
+    limit = 70.0 if pat in getattr(_G, "MINI_SHORTS", ()) else SHORT_MAX  # Dec 14: mini stories / games 40-70 s
+    if kind == "short" and total > limit and _extra is None:
         print(f"short {key}: {total:.1f} s, telling it faster")
         return _make(voice, seed, key, kind, _extra=SHORT_SPEED + 10)
     st["munna"]["key"] = key
@@ -977,7 +985,7 @@ TITLE_EMOJI = {"manners": "😢", "sharing": "🤝", "counting": "🔢", "magic"
                "animals": "🐶", "colours": "🌈", "lost-and-found": "😱", "patience": "🌱", "good-habits": "🧹",
                "animal-adventure": "🐶", "treasure-hunt": "🗺️", "magic-adventure": "✨", "friendship-race": "🏁",
                "funny-ghost": "👻", "funny-mystery": "🕵️", "funny-animals": "🐼", "funny-magic": "✨", "funny-game": "🙈",
-               "helping": "🤗", "healthy-food": "🥕", "funny-fair": "😂", "honesty": "🤔"}
+               "helping": "🤗", "healthy-food": "🥕", "funny-fair": "😂", "honesty": "🤔", "funny-twist": "😂", "mystery": "🕵️", "learning-game": "🎮"}
 
 
 def _title(story, brand, kind):
@@ -1063,7 +1071,8 @@ IG_CAT_TAG = {"animal-adventure": "#animalcartoon", "animals": "#animalcartoon",
               "counting": "#learningforkids", "healthy-food": "#healthyhabits", "good-habits": "#goodhabits",
               "manners": "#goodmanners", "patience": "#moralstories", "funny-ghost": "#funnycartoon",
               "funny-mystery": "#funnycartoon", "funny-game": "#funnycartoon", "problem-solving": "#moralstories",
-              "lost-and-found": "#moralstories", "funny-fair": "#funnycartoon", "honesty": "#moralstories"}
+              "lost-and-found": "#moralstories", "funny-fair": "#funnycartoon", "honesty": "#moralstories",
+              "funny-twist": "#funnycartoon", "mystery": "#mysterystory", "learning-game": "#learningforkids"}
 
 
 def platform_captions(story, brand, kind):
