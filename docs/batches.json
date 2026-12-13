@@ -127,7 +127,7 @@
     "short1": "munna-series-school_bhoot-3-623",
     "short2": "munna-series-school_bhoot-4-636"
    },
-   "status": "approved",
+   "status": "published",
    "thumb": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261211/thumb.jpg",
    "sheet": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261211/review.png",
    "topics": {
@@ -178,7 +178,8 @@
    },
    "links": {
     "short1": "https://www.youtube.com/watch?v=6p9ztBOz7T8",
-    "short2": "https://www.youtube.com/watch?v=WtUWHcPupaw"
+    "short2": "https://www.youtube.com/watch?v=WtUWHcPupaw",
+    "main": "https://www.youtube.com/watch?v=TqIQq4yXl3E"
    },
    "vidiq_pending": {
     "main": "f0595470-dc34-4340-a41c-5786c0d7a811"
