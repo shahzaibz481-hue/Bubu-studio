@@ -488,6 +488,11 @@ def fur_mat(c1, c2=None, stripes=None, scale=55.0):
     return m
 
 
+def _sock(socks, ident):
+    """A Mix node socket by identifier (its float, vector and colour sockets share the names A, B, Result)."""
+    return next(x for x in socks if x.identifier == ident)
+
+
 def _shade(h, k):
     """A darker (k < 1) or lighter (k > 1) version of a hex colour."""
     h = h.lstrip("#")
@@ -830,10 +835,94 @@ class Sets:
             ball(f"{n}_c{k}", s * self.rng.uniform(0.6, 0.9), (x + (k - 1.5) * s * 0.8, y, z + self.rng.uniform(-0.2, 0.2) * s), (1, 0.6, 0.75), None,
                  mat("#FFFFFF", 0.9, emit=0.35), seg=14)
 
-    def ground(self, n, color, size=80, color2=None):
+    def ground(self, n, color, size=80, color2=None, planks=False):
         bpy.ops.mesh.primitive_plane_add(size=size, location=(0, size / 2 - 12, 0))
-        m_ = self.grass_mat(color, color2) if color == self.GRASS else (tex_mat(color, color2, 0.35, 0.9) if color2 else mat(color, 0.9))
+        if planks:  # Dec 13: a real wooden floor (planks with seams and grain), not one beige sheet
+            m_ = self.plank_mat(color, color2 or color)
+        else:
+            m_ = self.grass_mat(color, color2) if color == self.GRASS else (tex_mat(color, color2, 0.35, 0.9) if color2 else mat(color, 0.9))
         _new(bpy.context.object, n, None, m_)
+
+    @staticmethod
+    def plank_mat(c1, c2):
+        """Dec 13: warm wooden floor boards running away from the camera: two wood shades per board, thin dark seams,
+        a soft long grain and a slight sheen (rooms looked like one flat beige plane in the 10 Dec test video)."""
+        key = ("planks", c1, c2)
+        if key in _MATS:
+            return _MATS[key]
+        m = bpy.data.materials.new("planks"); m.use_nodes = True
+        nt = m.node_tree; b = nt.nodes["Principled BSDF"]
+        b.inputs["Roughness"].default_value = 0.45
+        tc = nt.nodes.new("ShaderNodeTexCoord")
+        mp = nt.nodes.new("ShaderNodeMapping"); mp.inputs["Rotation"].default_value = (0, 0, math.pi / 2)
+        nt.links.new(tc.outputs["Object"], mp.inputs["Vector"])
+        br = nt.nodes.new("ShaderNodeTexBrick")
+        br.offset = 0.5; br.squash = 1.0
+        br.inputs["Scale"].default_value = 1.0
+        br.inputs["Brick Width"].default_value = 3.2
+        br.inputs["Row Height"].default_value = 0.42
+        br.inputs["Mortar Size"].default_value = 0.012
+        br.inputs["Mortar Smooth"].default_value = 0.3
+        br.inputs["Bias"].default_value = 0.0
+        br.inputs["Color1"].default_value = hexc(c1); br.inputs["Color2"].default_value = hexc(c2)
+        br.inputs["Mortar"].default_value = hexc(_shade(c1, 0.62))
+        nt.links.new(mp.outputs["Vector"], br.inputs["Vector"])
+        # long grain along each board
+        gm = nt.nodes.new("ShaderNodeMapping"); gm.inputs["Scale"].default_value = (0.25, 6.0, 1.0)
+        nt.links.new(mp.outputs["Vector"], gm.inputs["Vector"])
+        gr = nt.nodes.new("ShaderNodeTexNoise"); gr.inputs["Scale"].default_value = 2.5; gr.inputs["Detail"].default_value = 3.0
+        nt.links.new(gm.outputs["Vector"], gr.inputs["Vector"])
+        dark = nt.nodes.new("ShaderNodeMix"); dark.data_type = "RGBA"; dark.blend_type = "MULTIPLY"
+        nt.links.new(br.outputs["Color"], _sock(dark.inputs, "A_Color"))
+        gramp = nt.nodes.new("ShaderNodeValToRGB")
+        gramp.color_ramp.elements[0].color = (0.86, 0.82, 0.78, 1); gramp.color_ramp.elements[1].color = (1, 1, 1, 1)
+        nt.links.new(gr.outputs["Fac"], gramp.inputs["Fac"]); nt.links.new(gramp.outputs["Color"], _sock(dark.inputs, "B_Color"))
+        dark.inputs["Factor"].default_value = 1.0
+        nt.links.new(_sock(dark.outputs, "Result_Color"), b.inputs["Base Color"])
+        bump = nt.nodes.new("ShaderNodeBump"); bump.inputs["Strength"].default_value = 0.25; bump.inputs["Distance"].default_value = 0.01
+        nt.links.new(br.outputs["Fac"], bump.inputs["Height"]); nt.links.new(bump.outputs["Normal"], b.inputs["Normal"])
+        m.diffuse_color = hexc(c1)
+        _MATS[key] = m
+        return m
+
+    @staticmethod
+    def path_mat(c1="#E9A964", c2="#F7CF8F"):
+        """Dec 13: a sunny earth path like the official picture: light sandy patches, darker damp spots, tiny pebbles
+        and a little grain you can feel (it was one smooth orange strip)."""
+        key = ("path", c1, c2)
+        if key in _MATS:
+            return _MATS[key]
+        m = bpy.data.materials.new("path"); m.use_nodes = True
+        nt = m.node_tree; b = nt.nodes["Principled BSDF"]
+        b.inputs["Roughness"].default_value = 0.95
+        tc = nt.nodes.new("ShaderNodeNewGeometry")  # world position: the path box is a stretched cube
+        big = nt.nodes.new("ShaderNodeTexNoise"); big.inputs["Scale"].default_value = 0.9; big.inputs["Detail"].default_value = 4.0
+        nt.links.new(tc.outputs["Position"], big.inputs["Vector"])
+        ramp = nt.nodes.new("ShaderNodeValToRGB")
+        ramp.color_ramp.elements[0].color = hexc(_shade(c1, 0.93)); ramp.color_ramp.elements[0].position = 0.3
+        ramp.color_ramp.elements[1].color = hexc(c2); ramp.color_ramp.elements[1].position = 0.68
+        e = ramp.color_ramp.elements.new(0.5); e.color = hexc(c1)
+        nt.links.new(big.outputs["Fac"], ramp.inputs["Fac"])
+        peb = nt.nodes.new("ShaderNodeTexVoronoi"); peb.inputs["Scale"].default_value = 4.0
+        nt.links.new(tc.outputs["Position"], peb.inputs["Vector"])
+        pr = nt.nodes.new("ShaderNodeValToRGB")  # small rounded pebbles: light cores, the rest untouched
+        pr.color_ramp.interpolation = "EASE"
+        pr.color_ramp.elements[0].color = (1, 1, 1, 1); pr.color_ramp.elements[0].position = 0.0
+        pr.color_ramp.elements[1].color = (0, 0, 0, 1); pr.color_ramp.elements[1].position = 0.16
+        nt.links.new(peb.outputs["Distance"], pr.inputs["Fac"])
+        mix = nt.nodes.new("ShaderNodeMix"); mix.data_type = "RGBA"
+        nt.links.new(pr.outputs["Color"], mix.inputs["Factor"])
+        nt.links.new(ramp.outputs["Color"], _sock(mix.inputs, "A_Color")); _sock(mix.inputs, "B_Color").default_value = hexc("#FBEBD2")
+        nt.links.new(_sock(mix.outputs, "Result_Color"), b.inputs["Base Color"])
+        fine = nt.nodes.new("ShaderNodeTexNoise"); fine.inputs["Scale"].default_value = 60.0; fine.inputs["Detail"].default_value = 1.0
+        nt.links.new(tc.outputs["Position"], fine.inputs["Vector"])
+        hsum = nt.nodes.new("ShaderNodeMath"); hsum.operation = "ADD"
+        nt.links.new(fine.outputs["Fac"], hsum.inputs[0]); nt.links.new(pr.outputs["Color"], hsum.inputs[1])
+        bump = nt.nodes.new("ShaderNodeBump"); bump.inputs["Strength"].default_value = 0.35; bump.inputs["Distance"].default_value = 0.02
+        nt.links.new(hsum.outputs[0], bump.inputs["Height"]); nt.links.new(bump.outputs["Normal"], b.inputs["Normal"])
+        m.diffuse_color = hexc(c1)
+        _MATS[key] = m
+        return m
 
     @staticmethod
     def grass_mat(c1, c2):
@@ -1046,7 +1135,7 @@ class Sets:
         return m
 
     def room(self, n, wall, floor, window=True, sky="#8FD3FF"):
-        self.ground(n + "_floor", floor, 40, color2=FLOOR2.get(floor))  # Dec 9: wood-grain variation
+        self.ground(n + "_floor", floor, 40, color2=FLOOR2.get(floor), planks=floor in FLOOR2)  # Dec 13: wooden planks
         WALLS = {"#F3E2C7": ("#FFD39C", "#FFC37E", "#E8875A"), "#FFF3DC": ("#A6EDC4", "#8CE3B1", "#3FA06E"),  # living, kitchen
                  "#FFD6E8": ("#FFC0DA", "#FFA9CB", "#E0569A"), "#DCEBFF": ("#B3D9FF", "#9CCBFF", "#5C8FD6")}  # party, bedroom (Dec 10: richer still)
         base, stripe, dado = WALLS.get(wall, (wall, wall, "#C98B52"))
@@ -1126,7 +1215,7 @@ class Sets:
             box(f"{n}_bback{side}", (1.6, 0.1, 0.5), (side * 6.5, 3.45, 0.9), None, mat("#C9803F", 0.7))
             for lx in (-0.65, 0.65):
                 box(f"{n}_bleg{side}{lx}", (0.08, 0.4, 0.5), (side * 6.5 + lx, 3.2, 0.25), None, mat("#5A3E2B", 0.6), bevel=0.01)
-        box(n + "_path", (3.0, 30, 0.01), (0, 10, 0.005), None, tex_mat("#E0A35A", "#F0C27C", 1.5, 0.95), bevel=0)
+        box(n + "_path", (3.0, 30, 0.01), (0, 10, 0.005), None, self.path_mat(), bevel=0)
         self.fence(n + "_fn", -14, 14, 2.7, gap=(-1.7, 1.7))
         self.stones(n + "_sl", -1.55, 2.9, 14, 10); self.stones(n + "_sr", 1.55, 2.9, 14, 10)
         self.flower_bed(n + "_fb", -12, -2.2, 2.3, density=7); self.flower_bed(n + "_fb2", 2.2, 12, 2.3, density=7)
@@ -1134,7 +1223,7 @@ class Sets:
     def _garden(self, n):
         self.ground(n + "_g", self.GRASS, color2=self.GRASS2); self.sky(n, self.SKY_TOP, low=self.SKY_LOW, clouds=True); self.hills(n)
         self.cottage(n + "_house", -6.0, 4.2)
-        box(n + "_path", (2.6, 30, 0.01), (1.5, 14, 0.005), None, tex_mat("#E0A35A", "#F0C27C", 1.5, 0.95), bevel=0)
+        box(n + "_path", (2.6, 30, 0.01), (1.5, 14, 0.005), None, self.path_mat(), bevel=0)
         self.fence(n + "_fn", -1.0, 14, 3.2, gap=(0.2, 2.8))
         self.stones(n + "_sl", 0.15, 3.4, 14, 10); self.stones(n + "_sr", 2.85, 3.4, 14, 10)
         self.flower_bed(n + "_fb", -10.5, -1.5, 3.3, density=8)
@@ -1214,7 +1303,7 @@ class Sets:
 
     def _living(self, n):
         self.room(n, "#F3E2C7", "#C79A6A")
-        cyl(n + "_rug", 3.6, 0.02, (0, 0.2, 0.01), None, mat("#B5473A", 0.95))
+        # Dec 13: the old plain red rug lay in the same plane as room()'s striped rug: the overlap rendered black
         sofa = mat("#5C7FA3", 0.85)
         box(n + "_sofa_base", (4.2, 1.2, 0.6), (-0.3, 2.4, 0.4), None, sofa, bevel=0.15)
         box(n + "_sofa_back", (4.2, 0.4, 1.0), (-0.3, 2.9, 1.0), None, sofa, bevel=0.15)
