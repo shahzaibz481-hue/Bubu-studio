@@ -229,6 +229,7 @@ dialog.ed::backdrop{background:rgba(0,0,0,.6)}
 .sayrow textarea{flex:1;font:400 16px Roboto,system-ui;color:var(--ink);background:var(--bg);border:1px solid var(--s3);border-radius:20px;padding:12px 16px;min-height:52px;resize:vertical}
 .mic{flex:none;width:52px;border-radius:50%;border:0;background:var(--s2);font-size:22px;cursor:pointer;color:var(--ink)}
 .mic.on{background:#ff4e45;color:#fff}
+#myMic{height:52px;align-self:flex-start}
 .sayex{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .sayex button{font:500 13px Roboto;border-radius:8px;height:32px;padding:0 12px;border:0;background:var(--s2);color:var(--ink);cursor:pointer;text-align:left}
 .sayex button:hover{background:var(--s3)}
@@ -268,7 +269,7 @@ html.mini .side .bdg{position:absolute;margin:0;transform:translate(10px,-16px)}
 .secoff,[hidden]{display:none!important}
 .sech{grid-column:span 12;display:flex;align-items:center;gap:12px;margin:4px 0 0}
 .sech h2{margin:0;font:700 24px/1.2 Roboto,system-ui}.sech p{margin:4px 0 0;color:var(--soft);font-size:14px}
-.c-story,.c-appr,.c-links{grid-column:span 12}
+.c-story,.c-appr,.c-links,.c-mine{grid-column:span 12}
 .fam{width:100%;max-width:960px;border-radius:12px;display:block;margin-bottom:16px;aspect-ratio:16/9;object-fit:cover;background:var(--s2)}
 .castg{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
 .castg div,.gen div{padding:12px;border-radius:8px;background:var(--s2)}
@@ -366,6 +367,7 @@ html.mini .side .bdg{position:absolute;margin:0;transform:translate(10px,-16px)}
   <h5>Daily</h5>
   <button type="button" data-go="home"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg></span><span>Today's videos</span><span class="bdg" id="bdgHome" hidden>!</span></button>
   <button type="button" data-go="approve"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg></span><span>Approvals</span></button>
+  <button type="button" data-go="mystory"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 000-1.41l-2.34-2.34a1 1 0 00-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg></span><span>My story</span></button>
   <button type="button" data-go="story"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z"/></svg></span><span>Story tool</span></button>
   <h5>Channels</h5>
   <button type="button" data-go="youtube"><span class="ic"><span class="ytd"></span></span><span>YouTube</span></button>
@@ -477,6 +479,22 @@ html.mini .side .bdg{position:absolute;margin:0;transform:translate(10px,-16px)}
   </section>
   <section class="card c-hist" data-sec="history"><div class="label">Past sets</div><ul class="hist" id="hist"><li class="empty">No past sets yet.</li></ul></section>
 
+  <section class="card c-mine" data-sec="mystory">
+   <div class="label">✍️ Write your own story · it becomes a Mishi &amp; Bobo video (no AI), then comes back for your approval</div>
+   <div class="set" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+    <div class="wide"><label for="myTitle">Title (shown on YouTube / TikTok)</label><input id="myTitle" maxlength="60" placeholder="e.g. Choti Billi Ka Ghar"></div>
+    <div><label for="myKind">Type</label><select id="myKind"><option value="short">Short (vertical, 15-60 s)</option><option value="long">Long video (16:9)</option></select></div>
+    <div><label for="myMin">Length (minutes, long video)</label><input type="number" id="myMin" min="1" max="15" step="1" value="3"></div>
+   </div>
+   <label for="myStory" style="display:block;font-size:12px;font-weight:500;color:var(--soft);margin:14px 0 4px">Story · write in Hindi or Urdu letters (tip: phone voice typing in Hindi / Urdu). Use the names Mishi and Bobo.</label>
+   <div class="sayrow"><textarea id="myStory" rows="8" placeholder="मिशी और बोबो पार्क में खेल रहे थे। तभी उन्हें एक छोटी सी बिल्ली दिखी..."></textarea><button type="button" class="mic" id="myMic" aria-label="Speak the story">🎤</button></div>
+   <div class="set" style="grid-template-columns:repeat(4,minmax(0,1fr));margin-top:12px">
+    <div class="wide"><label for="myMoral">Lesson at the end (optional)</label><input id="myMoral" placeholder="मदद करना अच्छी बात है"></div>
+    <div class="wide"><label>Estimate</label><div id="myEst" style="padding:10px 0;color:var(--soft)">—</div></div>
+   </div>
+   <div class="sayact"><span class="saymsg" id="myMsg"></span><button type="button" class="go" id="myGo">Make my video</button></div>
+   <p class="dock-hint" style="text-align:left">Every sentence is read by the narrator; places (ghar, park, raat, school...), animals and toys in a sentence appear on screen. About 130 words ≈ 1 minute. The title, description and tags are made from your title.</p>
+  </section>
   <section class="card c-story" data-sec="story" id="storyCard">
    <div class="label">📖 Story tool · bot/munna.py · a new Mishi and Bobo story every day <a id="sagaCode" target="_blank" rel="noopener" style="margin-left:auto">View code ↗</a></div>
    <img class="fam" id="famImg" src="cast/reference_official.png" alt="Mishi and Bobo">
@@ -543,8 +561,8 @@ const setPlat=p=>{if(p==="all")delete root.dataset.plat;else root.dataset.plat=p
 setPlat(get("bt-plat","all"));
 $("slicer").onclick=e=>{const x=e.target.closest("[data-p]");if(x)setPlat(x.dataset.p)};
 /* sidebar: one section at a time (#home, #story ... in the address, so Back works) */
-const SECS=["home","approve","story","youtube","tiktok","facebook","stats","growth","history","say","settings","links"];
-const TITLES={approve:["Approvals","Every set's approval issue, and your APPROVE"],story:["Story tool","Mishi and Bobo: how the stories are made"],
+const SECS=["home","approve","mystory","story","youtube","tiktok","facebook","stats","growth","history","say","settings","links"];
+const TITLES={mystory:["My story","Your own story becomes a video, no AI"],approve:["Approvals","Every set's approval issue, and your APPROVE"],story:["Story tool","Mishi and Bobo: how the stories are made"],
  youtube:["YouTube","Live subscribers and channel health"],facebook:["Facebook","Page and videos"],tiktok:["TikTok","@bubutoonss: daily videos, at the YouTube times"],stats:["Performance","Which kind of video is working"],
  growth:["Growth","What people are searching for"],history:["Past sets","Sets from earlier days"],say:["Say it","Type or speak a change"],
  settings:["Settings","Times, topic and upload method"],links:["All links","Dashboard, GitHub, YouTube, TikTok, Facebook in one place"]};
@@ -718,6 +736,27 @@ function initSettings(d){if(!d.repo)return;$("setCard").hidden=false;
     if((c1||c2)&&(!c1||!c2||c1===c2)){alert("Pick two different characters, or set both to “Different in every video”.");return}
     openIssue(d.repo,"SETTINGS",{times:{short1:$("sT1").value,main:$("sTm").value,short2:$("sT2").value},
       next_topic:$("sTopic").value.trim(),fixed_cast:c1&&c2?[c1,c2]:[],youtube_upload:$("sYt").value})}}
+
+/* ---------- My story: the owner's own story -> a video (GitHub makes it, no AI) ---------- */
+(()=>{const ta=$("myStory");if(!ta)return;
+ const est=()=>{const t=ta.value.trim(),w=t?t.split(/\s+/).length:0,sec=Math.round(w/2.2)+4,kind=$("myKind").value;
+  const sc=/[\u0900-\u097F\u0600-\u06FF]/.test(t);
+  $("myEst").innerHTML=!t?"—":!sc?'<span style="color:#ff7a72">Please write in Hindi or Urdu letters</span>':
+   `${w} words ≈ ${sec<90?sec+" seconds":(sec/60).toFixed(1)+" minutes"}`+(kind==="short"&&sec>60?' <span style="color:#ff7a72">(long for a Short: keep it under ~120 words)</span>':"")+
+   (kind==="long"&&sec<+$("myMin").value*60*0.6?' · short story: fun moments will be added between scenes':"")};
+ ta.oninput=est;$("myKind").onchange=est;$("myMin").oninput=est;
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR)$("myMic").hidden=true;else{let rec=null;$("myMic").onclick=()=>{if(rec){rec.stop();return}
+  rec=new SR();rec.lang=get("bt-lang","hi-IN");rec.interimResults=true;rec.continuous=true;const base=ta.value?ta.value+" ":"";
+  rec.onresult=e=>{let x="";for(const r of e.results)x+=r[0].transcript+(r.isFinal?"। ":"");ta.value=base+x;est()};
+  rec.onend=()=>{rec=null;$("myMic").classList.remove("on")};$("myMic").classList.add("on");rec.start()}}
+ $("myGo").onclick=async()=>{const repo=(window.BT||{}).repo;const title=$("myTitle").value.trim(),story=ta.value.trim();
+  if(!repo){$("myMsg").textContent="Dashboard not loaded yet";return}
+  if(!title||!story){$("myMsg").textContent="Write a title and a story first.";return}
+  if(!/[\u0900-\u097F\u0600-\u06FF]/.test(story)){$("myMsg").textContent="Please write the story in Hindi or Urdu letters.";return}
+  const obj={title,kind:$("myKind").value,minutes:+$("myMin").value||3,story,moral:$("myMoral").value.trim()};
+  await openIssue(repo,"MY STORY: "+title,obj);
+  $("myMsg").textContent="Sent. The video will be ready in about 1-2 hours, then it comes for your approval."}})();
 /* ---------- "Bolo aur badlo": plain rules, no AI. Understands Roman Urdu, Hindi and Urdu script. ---------- */
 const toast=t=>{const m=$("sayMsg");if(m){m.textContent=t;clearTimeout(toast.t);toast.t=setTimeout(()=>m.textContent="",9000)}};
 const W={ // each concept → words that mean it (Roman, Hindi, Urdu)

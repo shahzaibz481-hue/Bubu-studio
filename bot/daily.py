@@ -6,6 +6,7 @@ python -m bot.daily --dry      (no Telegram / no GitHub release: just make the f
 import argparse
 import datetime as dt
 import json
+import re
 import os
 import subprocess
 import sys
@@ -63,6 +64,15 @@ def update_dashboard(batch, today, meta, times, topics, formats=None, why=None):
                             "formats": dict(formats or {}), "why": dict(why or {})})
     d["batches"] = d["batches"][:30]
     save(p, d)
+
+
+def own_story_spec(issue):
+    """The dashboard's "MY STORY" issue: its JSON block {title, story, kind: short|long, minutes, moral}."""
+    body = subprocess.run(["gh", "issue", "view", str(issue), "--json", "body,author", "-q", ".body"], capture_output=True, text=True, check=True).stdout
+    m = re.search(r"```json\s*(\{.*?\})\s*```", body, re.S) or re.search(r"(\{.*\})", body, re.S)
+    if not m:
+        raise SystemExit("MY STORY issue has no story in it")
+    return json.loads(m.group(1))
 
 
 def release_exists(batch):
@@ -199,7 +209,7 @@ def make_batch(seed_bump=0, dry=False):
             cfg["next_topic"] = ""
             save(CONFIG, cfg)
     today = dt.datetime.now(PKT).date()
-    batch = today.strftime("%Y%m%d") + (f"r{seed_bump}" if seed_bump else "") + ("tt" if os.environ.get("BUBU_ONLY_TIKTOK") == "1" else "")
+    batch = today.strftime("%Y%m%d") + (f"r{seed_bump}" if seed_bump else "") + ("tt" if os.environ.get("BUBU_ONLY_TIKTOK") == "1" else "") + ("own" if os.environ.get("BUBU_OWN_STORY") else "")
     P = load(PLAN, None) if PHASE == "finish" else None
     if P:  # 3D in parallel: the plan job chose the batch; this job finishes it
         batch, seed_bump, today = P["batch"], P["seed_bump"], dt.date.fromisoformat(P["today"])
@@ -237,21 +247,30 @@ def make_munna_batch(cfg, brand, today, batch, seed, seed_bump, history, out, vo
             videos = [(k, f, load(sp, None)) for (k, f), sp in zip((("main", "long"), ("short1", "short"), ("short2", "short")), P["stories"])]
         voice.fallbacks = P.get("fallbacks", 0)
     else:
-        plan = saga.plan_day(seed, today=today)
-        force = os.environ.get("BUBU_TOPIC", "").strip()
-        if force in saga.MAINS:
-            plan["main"] = force
-        if only_tt:
-            plan["main"], plan["shorts"] = None, []
-        taken = set(plan["shorts"])
-        extra = [k for k in saga.random_plan(seed + 7, n_tt + 6, today)["shorts"] if k not in taken][:n_tt] if n_tt else []
-        plan["tiktok"] = extra
-        print("munna plan:", plan)
-        videos = []
-        if plan["main"]:
-            videos.append(("main", "long", saga.make(voice, seed, plan["main"], "main")))
-        videos += [(f"short{i + 1}", "short", saga.make(voice, seed + 13 * (i + 1), k, "short")) for i, k in enumerate(plan["shorts"])]
-        videos += [(f"tiktok{i + 1}", "short", saga.make(voice, seed + 101 * (i + 1), k, "short")) for i, k in enumerate(extra)]
+        own = os.environ.get("BUBU_OWN_STORY", "").strip()
+        if own:  # the owner's own story from the dashboard (issue "MY STORY"): one video, nothing else
+            from . import own_story
+            spec = own_story_spec(own)
+            kind = "short" if spec.get("kind") == "short" else "main"
+            st = own_story.make(voice, seed, kind, spec.get("title") or "Meri Kahani", spec.get("story", ""), spec.get("minutes"), spec.get("moral", ""))
+            plan = {"main": None, "shorts": [], "tiktok": [], "own": own, "kind": kind}
+            videos = [("main" if kind == "main" else "short1", "long" if kind == "main" else "short", st)]
+        else:
+            plan = saga.plan_day(seed, today=today)
+            force = os.environ.get("BUBU_TOPIC", "").strip()
+            if force in saga.MAINS:
+                plan["main"] = force
+            if only_tt:
+                plan["main"], plan["shorts"] = None, []
+            taken = set(plan["shorts"])
+            extra = [k for k in saga.random_plan(seed + 7, n_tt + 6, today)["shorts"] if k not in taken][:n_tt] if n_tt else []
+            plan["tiktok"] = extra
+            print("munna plan:", plan)
+            videos = []
+            if plan["main"]:
+                videos.append(("main", "long", saga.make(voice, seed, plan["main"], "main")))
+            videos += [(f"short{i + 1}", "short", saga.make(voice, seed + 13 * (i + 1), k, "short")) for i, k in enumerate(plan["shorts"])]
+            videos += [(f"tiktok{i + 1}", "short", saga.make(voice, seed + 101 * (i + 1), k, "short")) for i, k in enumerate(extra)]
         for key, _, st in videos:
             st["brand"] = brand
             if not dry:
@@ -266,6 +285,8 @@ def make_munna_batch(cfg, brand, today, batch, seed, seed_bump, history, out, vo
     main = next((st for k, _, st in videos if k == "main"), None)
     shorts = [st for k, _, st in videos if k != "main"]
     why = {"main": "Munna & Mama: " + main["munna"]["category"]} if main else {"tiktok": "TikTok Shorts"}
+    if plan.get("own"):
+        why = {"own": "Owner's own story (dashboard)"}
 
     # Editor
     files = {}
@@ -278,7 +299,7 @@ def make_munna_batch(cfg, brand, today, batch, seed, seed_bump, history, out, vo
         srts["main"] = narrate.timed_lines(main, "long")
         story_of["main"] = main
     wk = None
-    if main and today.weekday() in (2, 6) and cfg.get("weekly", True) and (not dry or os.environ.get("BUBU_WEEKLY_TEST")):
+    if main and not plan.get("own") and today.weekday() in (2, 6) and cfg.get("weekly", True) and (not dry or os.environ.get("BUBU_WEEKLY_TEST")):
         try:
             wk = weekly_compilation(out, max_min=int(cfg.get("compilation_max_min", 40)), oldest_first=today.weekday() == 2)
         except Exception as e:  # the normal set still goes out
