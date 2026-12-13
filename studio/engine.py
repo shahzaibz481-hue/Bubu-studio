@@ -315,7 +315,8 @@ class Renderer:
         off = (self.scenes[0]["duration"] if self.scenes and self.scenes[0].get("_brand") == "intro" else 0.0) if song else 0.0
         stereo, self.envs = audio.build_soundtrack(self.total + 0.05, mood, self.story.get("music_seed", self.seed), self.voice, self.sfx,
                                                    duck_amount=0.25 if song else 0.72, music_gain=0.42 if song else 0.26, music_offset=off)
-        wavfile.write(path, audio.SR, (stereo * 32767).astype(np.int16))
+        # Dec 13: clipped before the 16-bit cast: a sample over 1.0 used to wrap round to -1.0 (a loud click)
+        wavfile.write(path, audio.SR, (np.clip(stereo, -1.0, 1.0) * 32767).astype(np.int16))
 
     def bg(self, kind):
         if kind not in self.bgs:

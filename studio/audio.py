@@ -1,5 +1,6 @@
 """Dudi Dam Dam audio engine: royalty-free music, baby-babble voices and sound effects.
 Everything is synthesized from scratch with numpy/scipy (no samples, no copyright)."""
+import math
 import re
 import numpy as np
 from scipy.signal import lfilter, butter, sosfilt
@@ -590,23 +591,93 @@ def build_soundtrack(duration, music_mood, music_seed, voice_events, sfx_events,
         if music_offset > 0:  # start the song after an intro (sung lyrics stay on the beat)
             mus = np.concatenate([np.zeros(int(music_offset * SR)), mus])[:n]
         mus = np.pad(mus, (0, n - len(mus)))
-    # duck music under voices
-    venv = lowpass(np.abs(voice), 8)
-    venv = venv / (venv.max() + 1e-9)
-    duck = 1 - duck_amount * np.clip(venv * 3, 0, 1)
-    mix = mus * music_gain * duck + voice * 0.95 + fx
-    mix = np.tanh(mix * 1.2) / np.tanh(1.2)
-    # tiny stereo width: voices center, music slightly delayed on right
-    d = int(0.012 * SR)
-    right = mix.copy()
-    right[d:] = mus[:-d] * music_gain * duck[d:] + voice[d:] * 0.95 + fx[d:]
-    right = np.tanh(right * 1.2) / np.tanh(1.2)
+    # Dec 13 (owner: smooth, realistic sound): the music dips smoothly under the voices and comes back slowly
+    # (it used to follow every syllable and pump), the voices get a little room around them (dry TTS sounded
+    # pasted on), and the stereo width no longer comes from a 12 ms delay on one side (on a phone speaker, which
+    # plays both sides as one, that delay made the music sound hollow and phasey).
+    duck = 1 - duck_amount * duck_envelope(voice)
+    voice = voice + 0.07 * room(voice)
+    mono = mus * music_gain * duck + voice * 0.95 + fx
+    side = 0.18 * music_gain * duck * _decorrelate(mus)  # width that cancels out exactly in mono
+    mix, right = soft_clip(mono + side), soft_clip(mono - side)
     stereo = np.stack([mix, right], axis=1).astype(np.float32)
     envs = {}
     for k, v in voice_by.items():
         e = lowpass(v, 18)
         envs[k] = np.clip(e / 0.35, 0, 1)
     return stereo, envs
+
+
+# ------------------------------------------------------------------ smooth mixing (Dec 13)
+def duck_envelope(voice, attack=0.06, release=0.45, look=0.08, hop=0.01):
+    """0..1: how much a voice is speaking. RMS over 10 ms steps, risen in `attack` seconds and fallen in `release`
+    seconds (one-pole), shifted `look` seconds earlier so the music has already made room when a line starts.
+    Short gaps between words keep the music down instead of letting it jump up and down (pumping)."""
+    n = len(voice)
+    h = max(1, int(hop * SR))
+    m = (n + h - 1) // h
+    x = np.pad(np.asarray(voice, dtype=np.float64), (0, m * h - n))
+    rms = np.sqrt(np.mean(x.reshape(m, h) ** 2, axis=1))
+    gate = np.clip(rms / 0.02, 0, 1)  # about -34 dBFS and up counts as speaking
+    ka, kr = math.exp(-hop / attack), math.exp(-hop / release)
+    out = np.empty(m)
+    e = 0.0
+    for i in range(m):
+        g = gate[i]
+        k = ka if g > e else kr
+        e = g + k * (e - g)
+        out[i] = e
+    sh = int(look / hop)
+    if sh:
+        out = np.concatenate([out[sh:], np.full(sh, out[-1] if m else 0.0)])
+    t = (np.arange(n) + 0.5) / h - 0.5
+    return np.clip(np.interp(t, np.arange(m), out), 0, 1)
+
+
+_ROOM = None
+
+
+def room(x):
+    """A small, soft room (early reflections and a 0.3 s tail, dark): the wet signal only."""
+    global _ROOM
+    from scipy.signal import fftconvolve
+    if _ROOM is None:
+        rng = np.random.default_rng(13)
+        L = int(0.32 * SR)
+        t = np.arange(L) / SR
+        ir = rng.standard_normal(L) * np.exp(-t / 0.075)
+        ir[: int(0.006 * SR)] = 0.0  # pre-delay: the dry voice stays in front
+        for d, g in ((0.011, 0.5), (0.017, 0.38), (0.023, 0.3), (0.031, 0.22)):  # a few early reflections
+            ir[int(d * SR)] += g * 6
+        ir = lowpass(ir, 4200)
+        _ROOM = ir / (np.sqrt(np.sum(ir ** 2)) + 1e-9)
+    if not np.any(x):
+        return np.zeros_like(x)
+    return fftconvolve(x, _ROOM)[: len(x)]
+
+
+def _decorrelate(x):
+    """A side signal for stereo width: the music through a few all-pass filters minus itself (no comb filtering in
+    mono, because the side cancels there), kept above 200 Hz so the bass stays centred."""
+    y = np.asarray(x, dtype=np.float64)
+    for d, g in ((113, 0.6), (337, -0.55), (557, 0.5)):
+        b = np.zeros(d + 1); b[0] = -g; b[d] = 1.0
+        a = np.zeros(d + 1); a[0] = 1.0; a[d] = -g
+        y = lfilter(b, a, y)
+    return highpass(y, 200)
+
+
+def soft_clip(x, knee=0.85):
+    """Untouched below the knee, smoothly rounded above it (the old tanh coloured every loud syllable)."""
+    x = np.asarray(x)
+    a = np.abs(x)
+    over = a > knee
+    if not np.any(over):
+        return x
+    y = x.copy()
+    r = 1.0 - knee
+    y[over] = np.sign(x[over]) * (knee + r * np.tanh((a[over] - knee) / r))
+    return y
 
 
 # ------------------------------------------------------------------ mastering (Dec 10)
