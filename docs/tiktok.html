@@ -1,0 +1,62 @@
+<!DOCTYPE html><html lang="ur"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bubu Studio – TikTok connect</title>
+<style>
+body{font:17px/1.6 system-ui,sans-serif;max-width:640px;margin:30px auto;padding:0 16px;color:#2a2140;background:#fff8ec}
+h1{font-size:24px}.box{background:#fff;border-radius:14px;padding:16px 18px;margin:14px 0;box-shadow:0 2px 10px #0001}
+input{width:100%;font-size:16px;padding:10px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}
+button,a.btn{display:inline-block;font-size:18px;padding:12px 20px;border:0;border-radius:10px;background:#111;color:#fff;text-decoration:none;cursor:pointer;margin-top:10px}
+code{background:#f1ecff;padding:2px 6px;border-radius:6px;word-break:break-all}.ok{color:#0a7a33}.err{color:#b00020}
+</style></head><body>
+<h1>🎵 TikTok connect (sirf ek baar)</h1>
+
+<div class="box" id="start">
+  <p><b>1.</b> TikTok developer app mein <b>Redirect URI</b> yeh daalein:</p>
+  <p><code id="redir"></code></p>
+  <p><b>2.</b> Apni app ka <b>Client key</b> yahan paste karein (yeh password nahi hai):</p>
+  <input id="key" placeholder="Client key, jaise aw4v5rqx0rp...">
+  <button id="go">TikTok se connect karein</button>
+  <p id="msg"></p>
+</div>
+
+<div class="box" id="done" hidden>
+  <p class="ok"><b>✅ TikTok ne ijazat de di!</b></p>
+  <p>Aakhri qadam: neeche button dabayen. GitHub par ek Issue khulega, wahan sirf <b>Submit new issue</b> dabayen.
+  Ek minute mein account save ho jayega aur Issue mein "✅ TikTok connect ho gaya" likha aayega.</p>
+  <a class="btn" id="issue" target="_blank" rel="noopener">GitHub par save karein</a>
+  <p><small>Yeh code sirf kuch minute chalta hai, jaldi dabayen.</small></p>
+</div>
+
+<script>
+const REPO = "shahzaibz481-hue/Bubu-studio";
+const redirect = location.origin + location.pathname;
+document.getElementById("redir").textContent = redirect;
+const store = {get(k){try{return localStorage.getItem(k)}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const keyBox = document.getElementById("key");
+keyBox.value = store.get("tt_client_key") || "";
+document.getElementById("go").onclick = () => {
+  const key = keyBox.value.trim();
+  if (!key) { document.getElementById("msg").innerHTML = '<span class="err">Pehle Client key daalein.</span>'; return; }
+  store.set("tt_client_key", key);
+  const state = Math.random().toString(36).slice(2);
+  store.set("tt_state", state);
+  const u = new URL("https://www.tiktok.com/v2/auth/authorize/");
+  u.searchParams.set("client_key", key);
+  u.searchParams.set("scope", "user.info.basic,video.publish,video.upload");
+  u.searchParams.set("response_type", "code");
+  u.searchParams.set("redirect_uri", redirect);
+  u.searchParams.set("state", state);
+  location.href = u.toString();
+};
+const q = new URLSearchParams(location.search);
+if (q.get("error")) {
+  document.getElementById("msg").innerHTML = '<span class="err">TikTok: ' + (q.get("error_description") || q.get("error")) + '</span>';
+}
+if (q.get("code")) {
+  document.getElementById("start").hidden = true;
+  document.getElementById("done").hidden = false;
+  const body = "code: " + q.get("code") + "\nredirect: " + redirect + "\n\n(Yeh Issue TikTok account ko Bubu Studio se jodta hai.)";
+  document.getElementById("issue").href = "https://github.com/" + REPO + "/issues/new?title=" +
+    encodeURIComponent("TIKTOK CONNECT") + "&body=" + encodeURIComponent(body);
+}
+</script>
+</body></html>

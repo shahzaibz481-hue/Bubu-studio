@@ -7,7 +7,7 @@ import os
 import subprocess
 import tempfile
 
-from . import gh_approval, publish
+from . import gh_approval, publish, tiktok
 from .daily import CONFIG, HISTORY, PKT, STATE, load, make_batch, save
 
 
@@ -99,6 +99,46 @@ def facebook_batch(batch):
     return "\n".join(report)
 
 
+
+def tiktok_batch(batch):
+    """TikTok (private / Only me) straight from GitHub with TikTok's free API; links kept in tt_links."""
+    d = tempfile.mkdtemp()
+    subprocess.run(["gh", "release", "download", f"batch-{batch}", "--dir", d], check=True)
+    meta = json.load(open(os.path.join(d, "meta.json")))
+    edited = dashboard_items(batch)
+    p = os.path.join(os.path.dirname(STATE), "..", "docs", "batches.json")
+    done = {}
+    if os.path.exists(p):
+        done = next((b.get("tt_links", {}) for b in json.load(open(p)).get("batches", []) if b["id"] == batch), {})
+    items = [{"key": k, "file": it["file"], "tags": it.get("tags", []),
+              "title": edited.get(k, {}).get("title") or it["title"],
+              "description": edited.get(k, {}).get("description") or it["description"]}
+             for k, it in meta["items"].items() if k not in done]
+    if not items:
+        return f"**TikTok:** {batch} pehle hi TikTok par hai."
+    try:
+        links, report = tiktok.post_batch(items, d)
+    except Exception as e:
+        return f"**TikTok** ❌ {str(e)[:300]}"
+    if links and os.path.exists(p):
+        dd = json.load(open(p))
+        for b in dd.get("batches", []):
+            if b["id"] == batch:
+                b["tt_links"] = {**b.get("tt_links", {}), **links}
+        json.dump(dd, open(p, "w"), indent=1, ensure_ascii=False)
+    return "\n".join(report)
+
+
+def extras(batch):
+    """Facebook + TikTok, whichever is set up: posted from GitHub itself."""
+    msg, plats = "", load(CONFIG, {}).get("platforms", [])
+    if "facebook" in plats and publish.enabled("facebook"):
+        msg += "\n\n" + facebook_batch(batch)
+    if "tiktok" in plats and tiktok.connected():
+        msg += "\n\n" + tiktok_batch(batch)
+    return msg
+
+
 def dashboard_items(batch):
     p = os.path.join(os.path.dirname(STATE), "..", "docs", "batches.json")
     try:
@@ -158,16 +198,14 @@ def run_github():
         set_status(batch, "manual")  # no AI, no paid tool: YouTube by hand from the dashboard
         msg = ("👍 **Approve ho gaya!** YouTube: dashboard par har video ke neeche ⬇ Download aur Copy buttons hain, "
                "YouTube app mein upload karein (Made for Kids = Yes).")
-        if "facebook" in load(CONFIG, {}).get("platforms", []) and publish.enabled("facebook"):
-            msg += "\n\n" + facebook_batch(batch)
+        msg += extras(batch)
         gh_approval.comment(number, msg)
         gh_approval.close(number)
         gh_approval.close_batch_issues(batch, number)
     elif cmd == "ok" and load(CONFIG, {}).get("youtube_upload") == "vidiq":
         set_status(batch, "approved")
         msg = "👍 **Approve ho gaya!** Ek se do ghante ke andar videos vidIQ ke zariye YouTube par schedule ho jayengi, aur links dashboard par aa jayenge."
-        if "facebook" in load(CONFIG, {}).get("platforms", []) and publish.enabled("facebook"):
-            msg += "\n\n" + facebook_batch(batch)  # YouTube goes via vidIQ, Facebook straight from here
+        msg += extras(batch)  # YouTube goes via vidIQ, Facebook + TikTok straight from here
         gh_approval.comment(number, msg)
         gh_approval.close(number)
         gh_approval.close_batch_issues(batch, number)
@@ -175,6 +213,8 @@ def run_github():
         set_status(batch, "publishing")
         gh_approval.comment(number, "⏳ Upload ho raha hai...")
         report, ok = publish_batch(batch)
+        if "tiktok" in load(CONFIG, {}).get("platforms", []) and tiktok.connected():
+            report += "\n\n" + tiktok_batch(batch)
         state2 = load(STATE, {"offset": 0, "batches": {}})
         state2["batches"].setdefault(batch, {})["status"] = "published" if ok else "waiting"
         save(STATE, state2)
