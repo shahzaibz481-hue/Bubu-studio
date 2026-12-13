@@ -34,7 +34,7 @@ permissions:
 concurrency: { group: studio, cancel-in-progress: false }
 env:
   CHUNKS: 20
-  BUBU_3D_SCALE: "0.85"  # Dec 13: main videos are now two stories (about 1.8x the frames); 85% frames (0.76x the time per frame, upscaled) keep the day under 2.5 h (was 1.0)
+  BUBU_3D_SCALE: "0.75"  # Dec 14: the 13-14 Dec test had 10,834 frames (2-story mains, longer Shorts): slowest render jobs 143 min at 0.85; 0.75 = ~0.78x the time
 jobs:
   plan:
     runs-on: ubuntu-latest
