@@ -90,6 +90,18 @@ def test_shorts_open_on_a_close_shot():
     assert st["scenes"][0].get("shot") in ("single", "insert"), st["scenes"][0].get("shot")
 
 
+
+def test_long_video_story_starts_within_8_seconds():
+    """13 Dec (YouTube retention: half the viewers gone by 14 s, before the story began): no logo intro, no
+    'today's story' scene, no break in the first 40 s."""
+    import engine
+    for key in ("gen:race:ball", "puppy"):
+        scenes, _ = engine.compile_story(story(key, "main"), "long")
+        assert not scenes[0].get("_brand"), "the logo intro is back"
+        hi = [e[2].get("hi", "") for e in scenes[1].get("say", []) if isinstance(e[2], dict)]
+        assert scenes[1]["_t0"] <= 8.0, f"{key}: the story starts at {scenes[1]['_t0']:.1f} s"
+        assert not any("आज की कहानी" in h for h in hi), "the 'today's story' scene is back"
+
 # ------------------------------------------------------------------ picture
 def test_no_black_first_frame():
     """13 Dec: videos used to fade in from black; the overlay at T=0 must not darken the picture."""

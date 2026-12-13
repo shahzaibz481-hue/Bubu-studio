@@ -287,6 +287,9 @@ class Story:
             k.setdefault("pad", 0.3)
             k.setdefault("min_d", 1.8)
         shot = k.pop("shot", None)
+        if getattr(self, "_title_on_next", False):
+            self._title_on_next = False
+            k["text"] = list(k.get("text") or []) + [{"value": rename(self.title["thumb"]), "start": 0.2, "end": 3.2, "color": "#FF4D8B", "y": 0.2, "size": 0.12}]
         sc = self.st.scene(lines, **k)
         if shot:
             sc["shot"] = shot  # one framing for the whole scene (studio/render3d.py shot_plan)
@@ -332,6 +335,8 @@ class Story:
     def interlude(self, bg=None):
         """A short fun moment in the middle of a long story (a different one each time): dance, joke, counting,
         washing hands, a deep breath, a little song."""
+        if self.kind == "main" and sum(float(x.get("duration", 0)) for x in self.scenes) < 40:
+            return None  # Dec 13: no break in the first 40 s: the story has to get going first (viewers left early)
         used = getattr(self, "_used_beats", set()) | _BUILD.get("used", set())  # Dec 13: none twice in one long video
         opts = [k for k in BEATS if k not in used] or list(BEATS)
         k = self.r.choice(opts)
@@ -346,7 +351,9 @@ class Story:
 
     def cold(self, lines, bg="park", props=()):
         """Cold open: the most exciting moment first, then 'let's go back'."""
-        rw = self.r.choice(saga.REWIND)
+        # Dec 13 (YouTube retention: half the viewers gone by 14 s, before the story began): a 2-word bridge instead of
+        # "let's go back to the start..."
+        rw = self.r.choice(SHORT_REWIND)
         sc = self.add(lines + [N(*rw)], bg=bg, props=list(props), trans="none", cam={"zoom": [1.15, 1.03], "focus": [0.5, 0.6]},
                       fx=[[0.3, "stars", 0.5, 0.35]], sfx=[[0.2, "whoosh"]], acts={"munna": [[0, "surprised"]], "mama": [[0, "surprised"]]})
         sc["sfx"].append([sc["duration"] - 0.6, "whoosh", 1.0])
@@ -387,6 +394,9 @@ class Story:
                      acts={"munna": [[0, "jump"], [1.0, "dance"]], "mama": [[0.2, "jump"], [1.2, "dance"]]},
                      fx=[[0.3, "confetti", 0.5, 0.3]], sfx=[[0.1, "tada"]], boost=True, min_d=3.0)
             return
+        if self.kind == "main":  # Dec 13: no 3 s "today's story" scene before the story: its name is drawn on the first scene
+            self._title_on_next = True
+            return
         self.add([N(f"आज की कहानी: {t['hi']}!", f"آج کی کہانی: {t['ur']}!")], bg="party",
                  text=[{"value": t["thumb"], "start": 0.2, "end": 30, "color": "#FF4D8B", "y": 0.2, "size": 0.12}],
                  acts={"munna": [[0, "jump"], [1.0, "dance"]], "mama": [[0.2, "jump"], [1.2, "dance"]]},
@@ -407,6 +417,7 @@ class Story:
         self.moral = tuple(rename(x) for x in self.moral)
         return {"title": self.title["roman"], "music": "playful", "seed": self.seed, "music_seed": 2024 + self.seed % 7,
                 "scenes": self.scenes, "cast": CAST, "topic": f"munna-{self.category}-{self.seed % 10000}",
+                "intro": False,  # Dec 13: no 3 s logo jingle before the story (viewers left in the first seconds)
                 "munna": dict(category=self.category, title=self.title, moral=list(self.moral), kind=self.kind, thing=self.thing,
                               hook=list(getattr(self, "hook_line", ("", ""))), series=getattr(self, "series", None))}
 
@@ -620,13 +631,10 @@ def m_treasure(s):
     gift = s.P("gift", 0.5, size=0.14, color="red", motion="bounce")
     s.add([N("मुन्ना और मामा को मिला, एक बड़ा सा तोहफ़ा!", "منا اور ماما کو ملا، ایک بڑا سا تحفہ!", who="munna", act="surprised"),
            N("पर ये आया कहाँ से?", "پر یہ آیا کہاں سے؟", who="mama", act="surprised"),
-           N("रुको रुको! ये सब हुआ कैसे? चलो, थोड़ा पीछे चलते हैं!", "رکو رکو! یہ سب ہوا کیسے؟ چلو، تھوڑا پیچھے چلتے ہیں!")],
+           N(*SHORT_REWIND[0])],
           bg="park", props=[gift], trans="none", cam={"zoom": [1.15, 1.03], "focus": [0.5, 0.6]},
           fx=[[0.3, "stars", 0.5, 0.35]], sfx=[[0.2, "whoosh"]])
-    s.add([N("आज की कहानी: ख़ज़ाने की तलाश!", "آج کی کہانی: خزانے کی تلاش!")], bg="party",
-          text=[{"value": s.title["thumb"], "start": 0.2, "end": 30, "color": "#FF4D8B", "y": 0.2, "size": 0.12}],
-          acts={"munna": [[0, "jump"], [1.0, "dance"]], "mama": [[0.2, "jump"], [1.2, "dance"]]},
-          fx=[[0.3, "confetti", 0.5, 0.3]], sfx=[[0.1, "tada"]], boost=True, min_d=3.0)
+    s.title_card()  # Dec 13: the name goes on the first story scene (no 3 s card)
     clue = lambda n, x: s.P("block", x, size=0.09, color="yellow", label=str(n), motion="bounce")
     s.add([N("सुबह सुबह, मुन्ना को सोफ़े के नीचे एक पीला डिब्बा मिला।", "صبح صبح، منا کو صوفے کے نیچے ایک پیلا ڈبہ ملا۔", who="munna", act="surprised"),
            N("उस पे लिखा था, नंबर एक! अंदर थी एक चिट्ठी।", "اس پہ لکھا تھا، نمبر ایک! اندر تھی ایک چٹھی۔"),
@@ -679,12 +687,9 @@ def m_puppy(s):
     pup = lambda x, **k: s.P("dog", x, size=0.09, baby=True, **k)
     s.add([N("मुन्ना और मामा ने सुना, कोई रो रहा था!", "منا اور ماما نے سنا، کوئی رو رہا تھا!", who="munna", act="surprised"),
            N("आवाज़ झाड़ी के पीछे से आ रही थी!", "آواز جھاڑی کے پیچھے سے آ رہی تھی!", who="mama", act="surprised"),
-           N("रुको रुको! ये सब हुआ कैसे? चलो, थोड़ा पीछे चलते हैं!", "رکو رکو! یہ سب ہوا کیسے؟ چلو، تھوڑا پیچھے چلتے ہیں!")],
+           N(*SHORT_REWIND[0])],
           bg="park", trans="none", cam={"zoom": [1.15, 1.03], "focus": [0.5, 0.6]}, fx=[[0.3, "stars", 0.5, 0.35]], sfx=[[0.2, "whoosh"]])
-    s.add([N("आज की कहानी: भूला हुआ पिल्ला!", "آج کی کہانی: بھولا ہوا پلا!")], bg="party",
-          text=[{"value": s.title["thumb"], "start": 0.2, "end": 30, "color": "#FF4D8B", "y": 0.2, "size": 0.12}],
-          acts={"munna": [[0, "jump"], [1.0, "dance"]], "mama": [[0.2, "jump"], [1.2, "dance"]]}, fx=[[0.3, "confetti", 0.5, 0.3]],
-          sfx=[[0.1, "tada"]], boost=True, min_d=3.0)
+    s.title_card()  # Dec 13: the name goes on the first story scene (no 3 s card)
     s.add([N("एक धूप वाले दिन, मुन्ना और मामा पार्क में खेल रहे थे।", "ایک دھوپ والے دن، منا اور ماما پارک میں کھیل رہے تھے۔"),
            N("मामा ने गेंद फेंकी...", "ماما نے گیند پھینکی...", who="mama", act="jump"),
            N("और मुन्ना ने झट से पकड़ ली!", "اور منا نے جھٹ سے پکڑ لی!", who="munna", act="jump")], bg="park",
@@ -860,6 +865,7 @@ def _faster(rate, extra):
         return rate
 
 
+SHORT_REWIND = [("पर ये हुआ कैसे?", "پر یہ ہوا کیسے؟"), ("देखो, कैसे हुआ!", "دیکھو، کیسے ہوا!")]
 _BUILD = {}  # Dec 13: set while the second story of a long video is built (its own title card)
 MAIN_BONUS = True  # Dec 13 (owner: YouTube watch time): a main video is its story + a second, different story (4-5 min)
 
@@ -1126,14 +1132,15 @@ THUMB_CAST = {"munna": os.path.join(ROOT, "docs", "cast", "thumb_churail.png"), 
 def _peak_time(story):
     """Seconds into the long video of the story's big moment (the first celebration after the cold open: tada or
     confetti), for the thumbnail's background; else the middle. The long video starts with a 3 s intro."""
-    t, starts = 3.0, []
+    t0 = 3.0 if story.get("intro", True) else 0.0  # Dec 13: mains have no logo intro any more
+    t, starts = t0, []
     for sc in story["scenes"]:
         starts.append((t, float(sc.get("duration", 3.0)), sc))
         t += float(sc.get("duration", 3.0))
     for i, (t0, d, sc) in enumerate(starts):
         if i >= 2 and (any(e[1] == "tada" for e in sc.get("sfx", [])) or any(e[1] in ("confetti", "stars") for e in sc.get("effects", []))):
             return t0 + d * 0.55
-    return 3.0 + (t - 3.0) * 0.5
+    return t0 + (t - t0) * 0.5
 
 
 def story_thing(story):
@@ -1178,7 +1185,7 @@ def thumb(story, out_jpg, size=(1280, 720), video=None):
     try:  # a clean 3D picture of the place (needs bpy: the GitHub finish job has it)
         import render3d
         raw = base + "_bd.png"
-        render3d.backdrop(story, max(0.0, _peak_time(story) - 3.0), raw, size=(W, H))
+        render3d.backdrop(story, max(0.0, _peak_time(story) - (3.0 if story.get("intro", True) else 0.0)), raw, size=(W, H))
         r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", raw, "-vf",
                             "eq=saturation=1.45:contrast=1.08:brightness=0.03,colorbalance=rm=0.04:bm=-0.03,gblur=sigma=2.5", bg_png], capture_output=True)
         got = r.returncode == 0 and os.path.exists(bg_png)
