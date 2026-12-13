@@ -66,6 +66,33 @@ Setup sirf **ek dafa** karna hai. Har step phone par ho jata hai, aur kahin atak
    - `id` likha hoga. Yeh **FB_PAGE_ID** hai.
    - `access_token` likha hoga. Yeh **FB_PAGE_TOKEN** hai, aur yeh expire nahi hota.
 
+## Step 4b: TikTok (free, bina vidIQ ke)
+Videos TikTok par **private (Only me)** jati hain, caption aur SEO hashtags ke saath. Public aap khud TikTok app mein karte hain.
+Yeh TikTok ki apni free API hai: koi credit nahi lagta. TikTok ki apni hadd: ek account par din mein takreeban 15 posts (hamari 3 se kaafi zyada).
+
+1. **developers.tiktok.com** kholein aur apne TikTok account se **Log in** karein.
+2. **Manage apps → Connect an app** dabayen. Naam `Bubu Studio` rakhein aur ek icon (thumbnail) laga dein.
+3. App ki details mein yeh likhein:
+   - **Platform:** Web
+   - **Website / Web URL:** `https://shahzaibz481-hue.github.io/Bubu-studio/`
+   - **Terms of Service URL:** `https://shahzaibz481-hue.github.io/Bubu-studio/terms.html`
+   - **Privacy Policy URL:** `https://shahzaibz481-hue.github.io/Bubu-studio/privacy.html`
+   - Agar TikTok website "verify" karne ke liye koi file de, to woh file Claude ko de dein; woh `docs` mein daal dega.
+4. **Add products** mein yeh 2 add karein:
+   - **Login Kit**: Redirect URI `https://shahzaibz481-hue.github.io/Bubu-studio/tiktok.html`
+   - **Content Posting API**: **Direct Post** on karein.
+5. **Scopes** mein yeh 3 hon: `user.info.basic`, `video.upload`, `video.publish`.
+6. Review ka intezar nahi karna. Upar **Sandbox** chunein, ek sandbox banayen, aur **Target users** mein apna TikTok account add karein.
+   Sandbox mein videos sirf private jati hain, aur hamein yahi chahiye.
+7. Wahan se **Client key** aur **Client secret** copy karein. Step 5 mein inhe GitHub secrets `TIKTOK_CLIENT_KEY` aur `TIKTOK_CLIENT_SECRET` ke naam se daalein.
+8. Phone par `https://shahzaibz481-hue.github.io/Bubu-studio/tiktok.html` kholein:
+   - Client key paste karein, phir **TikTok se connect karein** dabayen aur **Allow** karein.
+   - Phir **GitHub par save karein** dabayen, aur GitHub mein **Submit new issue** dabayen.
+   - Ek minute mein Issue mein "✅ TikTok connect ho gaya" aa jayega.
+
+Bas. Ab dashboard par **Approve** dabate hi videos TikTok par bhi chali jayengi, aur unke link dashboard data mein `tt_links` mein save hote hain.
+Koi purana batch TikTok par daalna ho to: **Actions → TikTok (connect + post) → Run workflow** dabayen aur batch id likhein.
+
 ## Step 5: Secrets daalna (passwords GitHub mein)
 GitHub repo mein jayen: **Settings → Secrets and variables → Actions → New repository secret**. Yeh 6 secrets ek ek kar ke daalein:
 
@@ -77,6 +104,8 @@ GitHub repo mein jayen: **Settings → Secrets and variables → Actions → New
 | YT_REFRESH_TOKEN | Step 3 |
 | FB_PAGE_ID | Step 4 |
 | FB_PAGE_TOKEN | Step 4 |
+| TIKTOK_CLIENT_KEY | Step 4b |
+| TIKTOK_CLIENT_SECRET | Step 4b |
 
 Facebook abhi nahi karna to us ke 2 secrets chhor dein. Tab sirf YouTube par post hoga.
 

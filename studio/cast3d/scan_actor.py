@@ -280,7 +280,7 @@ class ScanActor:
 
     def pose(self, X, Y, st, T, facing, walking, mouth):
         H = self.H
-        lift = st.get("lift", 0.0) / max(1e-6, st.get("_s", 1.0)) * H * 0.2
+        lift = st.get("lift", 0.0) / max(1e-6, st.get("_s", 1.0)) * H * 0.3  # Dec 11 (owner: act what the narrator says): a bit more visible
         self.rig.location = (X, Y, lift)
         turn = (1.1 if walking else 0.35) * facing
         if st.get("_spin"):
@@ -289,7 +289,7 @@ class ScanActor:
         ph0 = (sum(map(ord, self.key)) % 17) * 0.37
         step = st.get("step", 0.0)
         moving = walking or abs(step) > 1e-6
-        tilt = st.get("tilt", 0.0)
+        tilt = st.get("tilt", 0.0) * 1.6  # Dec 11: shivers, laughs and dances read clearly on the picture actors
         talk = min(1.0, mouth * 2.5)  # no moving mouth on a scan: the voice shows in the head and shoulders
         self.pb["spine"].rotation_euler = (0.03 * talk * math.sin(T * 9), 0.05 * math.sin(step) if moving else 0.02 * math.sin(T * 0.8 + ph0), tilt * 0.5)
         self.pb["chest"].scale = (1, 1, 1 + (0 if moving else 0.01 * math.sin(T * 2.3 + ph0)))

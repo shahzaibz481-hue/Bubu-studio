@@ -1,0 +1,83 @@
+name: TikTok (connect + post)
+# 1) Connect once: docs/tiktok.html opens an issue "TIKTOK CONNECT"; this saves the account (encrypted).
+# 2) After that the dashboard Approve button posts to TikTok by itself (private / Only me).
+# 3) Run by hand to post an approved / published batch that is not on TikTok yet.
+on:
+  issues:
+    types: [opened]
+  workflow_dispatch:
+    inputs:
+      batch:
+        description: "Batch id (empty = the newest approved or published batch not yet on TikTok)"
+        required: false
+        default: ""
+permissions:
+  contents: write
+  issues: write
+concurrency: { group: studio, cancel-in-progress: false }
+jobs:
+  tiktok:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (startsWith(github.event.issue.title, 'TIKTOK') && contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.issue.author_association))
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg libcairo2-dev pkg-config fonts-dejavu-core espeak-ng
+      - run: pip install -q -r requirements.txt
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          BATCH: ${{ github.event.inputs.batch }}
+          ISSUE: ${{ github.event.issue.number }}
+        run: |
+          python - <<'PY'
+          import json, os, re, subprocess, sys
+          from bot import tiktok
+          def say(text):
+              print(text)
+              if os.environ.get("ISSUE"):
+                  subprocess.run(["gh", "issue", "comment", os.environ["ISSUE"], "--body", text])
+                  subprocess.run(["gh", "issue", "close", os.environ["ISSUE"]])
+          if not tiktok.enabled():
+              say("❌ TIKTOK_CLIENT_KEY / TIKTOK_CLIENT_SECRET secrets nahi mile (SETUP_URDU.md, Step 4b).")
+              sys.exit(1)
+          if os.environ.get("ISSUE"):
+              ev = json.load(open(os.environ["GITHUB_EVENT_PATH"]))
+              body = ev["issue"].get("body") or ""
+              code = re.search(r"code:\s*(\S+)", body)
+              redirect = re.search(r"redirect:\s*(\S+)", body)
+              if not code or not redirect:
+                  say("❌ Issue mein code nahi mila. docs/tiktok.html se dobara Connect dabayen.")
+                  sys.exit(1)
+              subprocess.run(["gh", "issue", "edit", os.environ["ISSUE"], "--title", "TIKTOK connected", "--body", "(code use ho gaya)"])
+              try:
+                  info = tiktok.connect(code.group(1), redirect.group(1))
+              except Exception as e:
+                  say(f"❌ TikTok connect nahi hua: {str(e)[:300]}\n\nCode sirf kuch minute chalta hai: docs/tiktok.html se dobara Connect dabayen.")
+                  sys.exit(1)
+              say(f"✅ TikTok connect ho gaya: @{info.get('creator_username', '?')}\n\nAb har Approve par videos TikTok par bhi jayengi (private / Only me).")
+              sys.exit(0)
+          # manual post of one batch
+          d = json.load(open("docs/batches.json"))
+          ok = [b for b in d["batches"] if b.get("status") in ("approved", "published") and not b.get("tt_links")]
+          want = os.environ.get("BATCH", "").strip()
+          b = next((x for x in d["batches"] if x["id"] == want and x.get("status") in ("approved", "published")), None) if want else (ok[0] if ok else None)
+          if not b:
+              sys.exit("koi approved/published batch nahi mila: sirf owner-approved batches post hote hain")
+          from bot.approvals import tiktok_batch
+          report = tiktok_batch(b["id"])
+          print(report)
+          if "❌" in report:
+              sys.exit(1)
+          PY
+      - if: always()
+        run: |
+          git config user.name "bubu-bot"; git config user.email "bot@users.noreply.github.com"
+          git add data/tiktok_token.enc docs/batches.json || true
+          git commit -m "tiktok" || true
+          for i in 1 2 3 4; do git pull --rebase -q && git push && break; sleep 7; done || true

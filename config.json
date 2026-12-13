@@ -9,7 +9,8 @@
  },
  "platforms": [
   "youtube",
-  "facebook"
+  "facebook",
+  "tiktok"
  ],
  "links": {
   "youtube": "https://www.youtube.com/@bubutouns",

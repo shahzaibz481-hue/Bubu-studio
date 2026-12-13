@@ -88,5 +88,59 @@
   "story": "short:series:school_bhoot:2",
   "title": "Raat Ko School Mein Bhoot! Part 2",
   "seed": 7399626
+ },
+ {
+  "date": "2026-12-11",
+  "story": "main:gen:race:xylophone",
+  "title": "Bari Daud: Xylophone Tak",
+  "seed": 7399610
+ },
+ {
+  "date": "2026-12-11",
+  "story": "short:series:school_bhoot:3",
+  "title": "Raat Ko School Mein Bhoot! Part 3",
+  "seed": 7399623
+ },
+ {
+  "date": "2026-12-11",
+  "story": "short:series:school_bhoot:4",
+  "title": "Raat Ko School Mein Bhoot! Part 4",
+  "seed": 7399636
+ },
+ {
+  "date": "2026-12-12",
+  "story": "main:puppy",
+  "title": "Bhoola Hua Pilla",
+  "seed": 7399620
+ },
+ {
+  "date": "2026-12-12",
+  "story": "short:series:cake_chor:1",
+  "title": "Cake Kisne Khaya? Part 1",
+  "seed": 7399633
+ },
+ {
+  "date": "2026-12-12",
+  "story": "short:series:cake_chor:2",
+  "title": "Cake Kisne Khaya? Part 2",
+  "seed": 7399646
+ },
+ {
+  "date": "2026-12-13",
+  "story": "main:gen:wishes:kite",
+  "title": "Jadui Patang Ki Teen Khwahishein",
+  "seed": 7399630
+ },
+ {
+  "date": "2026-12-13",
+  "story": "short:series:cake_chor:3",
+  "title": "Cake Kisne Khaya? Part 3",
+  "seed": 7399643
+ },
+ {
+  "date": "2026-12-13",
+  "story": "short:series:cake_chor:4",
+  "title": "Cake Kisne Khaya? Part 4",
+  "seed": 7399656
  }
 ]

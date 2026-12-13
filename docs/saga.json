@@ -90,8 +90,35 @@
  ],
  "recent": [
   {
-   "date": "2026-12-10",
+   "date": "2026-12-13",
    "status": "waiting",
+   "titles": [
+    "Jadui Patang Ki Teen Khwahishein ✨",
+    "Cake Kisne Khaya? Part 3 🕵️",
+    "Cake Kisne Khaya? Part 4 🕵️"
+   ]
+  },
+  {
+   "date": "2026-12-12",
+   "status": "approved",
+   "titles": [
+    "Bhoola Hua Pilla 🐶",
+    "Cake Kisne Khaya? Part 1 🕵️",
+    "Cake Kisne Khaya? Part 2 🕵️"
+   ]
+  },
+  {
+   "date": "2026-12-11",
+   "status": "approved",
+   "titles": [
+    "Bari Daud: Xylophone Tak 🏁",
+    "Raat Ko School Mein Bhoot! Part 3 👻",
+    "Raat Ko School Mein Bhoot! Part 4 👻"
+   ]
+  },
+  {
+   "date": "2026-12-10",
+   "status": "manual",
    "titles": [
     "Bhoola Hua Billi Ka Bachcha 🐶",
     "Raat Ko School Mein Bhoot! Part 1 👻",
@@ -100,7 +127,7 @@
   },
   {
    "date": "2026-12-09",
-   "status": "approved",
+   "status": "published",
    "titles": [
     "Jadui Gubbara Ki Teen Khwahishein",
     "Bhooka Nanha Suar",
@@ -126,9 +153,9 @@
    ]
   }
  ],
- "updated": "2026-12-10T03:42+00:00",
+ "updated": "2026-12-13T03:31+00:00",
  "today": {
-  "title": "Bhoola Hua Billi Ka Bachcha",
-  "why": "Churail & Kharoos: animal-adventure"
+  "title": "Jadui Patang Ki Teen Khwahishein",
+  "why": "Churail & Kharoos: magic-adventure"
  }
 }

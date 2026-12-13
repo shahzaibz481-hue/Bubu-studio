@@ -22,9 +22,9 @@ def cliff(n):
     return N(f"आगे क्या हुआ? पार्ट {n + 1} देखो!", f"آگے کیا ہوا؟ پارٹ {n + 1} دیکھو!")
 
 
-def ghost(s, x=0.8, y=0.32, size=0.13, uncle=False, **k):
+def ghost(s, x=0.8, y=None, size=0.19, uncle=False, **k):
     k.setdefault("motion", "float")
-    return s.P("ghost_uncle" if uncle else "ghost", x, y=y, size=size, color="white", **k)
+    return s.P("ghost_uncle" if uncle else "ghost", x, y=y, size=size, color="white", **k)  # on the floor, kid-sized
 
 
 # ============================================================ 1. Raat Ko School Mein Bhoot (the owner's own story)
@@ -41,33 +41,33 @@ def school_1(s):
 
 def school_2(s):
     s.add([N("दोनों स्कूल के अंदर गए। तभी, एक सफ़ेद साया नज़र आया!", "دونوں اسکول کے اندر گئے۔ تبھی، ایک سفید سایہ نظر آیا!", who="munna", act="surprised"),
-           M("अम्मी! ये क्या है?", "امی! یہ کیا ہے؟", "surprised")], bg="school", trans="none", props=[ghost(s, 0.74)])
+           M("अम्मी! ये क्या है?", "امی! یہ کیا ہے؟", "surprised")], bg="school", shot="two", trans="none", props=[ghost(s, 0.66)])
     s.add([K("तुम रुको, मैं चेक करता हूँ!", "تم رکو، میں چیک کرتا ہوں!", "nod"),
            N("मामा आगे बढ़ा... और ख़ुद मुन्ना के पीछे छुप गया!", "ماما آگے بڑھا... اور خود منا کے پیچھے چھپ گیا!", who="mama", act="laugh")],
-          bg="school", props=[ghost(s, 0.74)], pos=[[[0, 0.45]], [[0, 0.6], [2.2, 0.62], [3.4, 0.3]]],
+          bg="school", shot="two", props=[ghost(s, 0.66)], pos=[[[0, 0.45]], [[0, 0.6], [2.2, 0.62], [3.4, 0.3]]],
           acts={"mama": [[2.2, "walk"], [3.4, "shiver"]]}, sfx=[[3.4, "boing"]])
     s.add([N("और साया पास आने लगा!", "اور سایہ پاس آنے لگا!", who="munna", act="shiver"), cliff(2)],
-          bg="school", props=[ghost(s, [[0, 0.78], [3, 0.62]])])
+          bg="school", shot="two", props=[ghost(s, [[0, 0.7], [3, 0.58]])])
 
 
 def school_3(s):
     s.add([N("अचानक भूत बिल्कुल सामने आ गया!", "اچانک بھوت بالکل سامنے آ گیا!"),
            N("दोनों ज़ोर से चीख़े! आआआ!", "دونوں زور سے چیخے! آآآ!", who="mama", act="jump")],
-          bg="school", trans="none", props=[ghost(s, 0.5, size=0.15)], sfx=[[0.1, "shock", 0.8]],
+          bg="school", shot="two", trans="none", props=[ghost(s, 0.5, size=0.2)], sfx=[[0.1, "shock", 0.8]],
           acts={"munna": [[1.5, "jump"]]})
     s.add([N("पर रुको! भूत के नीचे से ख़र्राटे आ रहे थे... ख़र्र... ख़र्र...", "پر رکو! بھوت کے نیچے سے خراٹے آ رہے تھے... خرر... خرر...", who="munna", act="surprised")],
-          bg="school", props=[ghost(s, 0.5, size=0.15)])
+          bg="school", shot="two", props=[ghost(s, 0.5, size=0.2)])
     s.add([N("वो भूत नहीं, स्कूल का चौकीदार था! सफ़ेद चादर ओढ़ कर सो रहा था!", "وہ بھوت نہیں، اسکول کا چوکیدار تھا! سفید چادر اوڑھ کر سو رہا تھا!", who="munna", act="laugh"),
-           cliff(3)], bg="school", props=[ghost(s, 0.5, size=0.15, uncle=True, motion=None)], sfx=[[0.4, "tada"]], fx=[[0.4, "stars", 0.5, 0.45]])
+           cliff(3)], bg="school", shot="two", props=[ghost(s, 0.5, size=0.2, uncle=True, motion=None)], sfx=[[0.4, "tada"]], fx=[[0.4, "stars", 0.5, 0.45]])
 
 
 def school_4(s):
     s.add([N("चौकीदार जागा और बोला, तुम दोनों यहाँ क्या कर रहे हो?", "چوکیدار جاگا اور بولا، تم دونوں یہاں کیا کر رہے ہو؟"),
            K("अंकल, हम भूत पकड़ने आए थे!", "انکل، ہم بھوت پکڑنے آئے تھے!", "nod"),
            M("और अब हम भागने आए हैं!", "اور اب ہم بھاگنے آئے ہیں!", "laugh")],
-          bg="school", trans="none", props=[ghost(s, 0.6, size=0.15, uncle=True, motion=None)])
+          bg="school", shot="two", trans="none", props=[ghost(s, 0.6, size=0.2, uncle=True, motion=None)])
     s.add([N("दोनों भाग गए, और चौकीदार हँसने लगा!", "دونوں بھاگ گئے، اور چوکیدار ہنسنے لگا!")],
-          bg="school", props=[ghost(s, 0.6, size=0.15, uncle=True, motion="bounce")], pos=[[[0, 0.4], [2.2, -0.2]], [[0, 0.3], [2.0, -0.3]]],
+          bg="school", shot="two", props=[ghost(s, 0.6, size=0.2, uncle=True, motion="bounce")], pos=[[[0, 0.4], [2.2, -0.2]], [[0, 0.3], [2.0, -0.3]]],
           acts={"munna": [[0, "walk"]], "mama": [[0, "walk"]]}, sfx=[[0.2, "whoosh"]])
     s.add([N(*s.moral, who="munna", act="nod")], bg="night", fx=[[0.3, "hearts", 0.5, 0.4]])
 

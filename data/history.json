@@ -292,5 +292,83 @@
    ],
    "from": "calendar"
   }
+ },
+ {
+  "date": "2026-12-11",
+  "batch": "20261211",
+  "main": "munna-race-xylophone-610",
+  "shorts": [
+   "munna-series-school_bhoot-3-623",
+   "munna-series-school_bhoot-4-636"
+  ],
+  "formats": {
+   "main": "story",
+   "short1": "story",
+   "short2": "story"
+  },
+  "viral": {
+   "main": "Munna & Mama: friendship-race"
+  },
+  "status": "approved",
+  "munna": {
+   "main": "gen:race:xylophone",
+   "shorts": [
+    "series:school_bhoot:3",
+    "series:school_bhoot:4"
+   ],
+   "from": "calendar"
+  }
+ },
+ {
+  "date": "2026-12-12",
+  "batch": "20261212",
+  "main": "munna-puppy-620",
+  "shorts": [
+   "munna-series-cake_chor-1-633",
+   "munna-series-cake_chor-2-646"
+  ],
+  "formats": {
+   "main": "story",
+   "short1": "story",
+   "short2": "story"
+  },
+  "viral": {
+   "main": "Munna & Mama: animal-adventure"
+  },
+  "status": "approved",
+  "munna": {
+   "main": "puppy",
+   "shorts": [
+    "series:cake_chor:1",
+    "series:cake_chor:2"
+   ],
+   "from": "calendar"
+  }
+ },
+ {
+  "date": "2026-12-13",
+  "batch": "20261213",
+  "main": "munna-wishes-kite-630",
+  "shorts": [
+   "munna-series-cake_chor-3-643",
+   "munna-series-cake_chor-4-656"
+  ],
+  "formats": {
+   "main": "story",
+   "short1": "story",
+   "short2": "story"
+  },
+  "viral": {
+   "main": "Munna & Mama: magic-adventure"
+  },
+  "status": "approved",
+  "munna": {
+   "main": "gen:wishes:kite",
+   "shorts": [
+    "series:cake_chor:3",
+    "series:cake_chor:4"
+   ],
+   "from": "calendar"
+  }
  }
 ]
