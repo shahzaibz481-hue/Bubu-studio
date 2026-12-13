@@ -1,7 +1,10 @@
-name: Instagram Reels (approved videos)
-# Every hour: posts the owner-approved videos whose time has come to Instagram (bot/instagram.py).
-# Run by hand with a batch id to post that batch's queued videos now, or with "check" to test the connection.
+name: Instagram (connect + Reels)
+# 1) Connect once: docs/instagram.html opens an issue "INSTAGRAM CONNECT"; this saves the account (encrypted).
+# 2) Every hour: posts the owner-approved videos whose time has come (bot/instagram.py).
+# 3) By hand: a batch id posts that batch's queued videos now; "check" only tests the connection.
 on:
+  issues:
+    types: [opened]
   schedule:
     - cron: "7 * * * *"
   workflow_dispatch:
@@ -12,19 +15,24 @@ on:
         default: ""
 permissions:
   contents: write
+  issues: write
 concurrency: { group: instagram, cancel-in-progress: false }  # never the 'studio' group: it would cancel a waiting daily run
 jobs:
-  post:
+  instagram:
+    if: >-
+      github.event_name != 'issues' ||
+      (startsWith(github.event.issue.title, 'INSTAGRAM') && contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.issue.author_association))
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.11" }
-      - name: Anything due?
+      - name: Anything to do?
         id: due
         env:
           BATCH: ${{ github.event.inputs.batch }}
+          EVENT: ${{ github.event_name }}
         run: |
           python - <<'PY'
           import json, os, datetime as dt
@@ -39,23 +47,59 @@ jobs:
                       continue
                   if (b and x["id"] == b) or (not b and dt.datetime.fromisoformat(t) <= now):
                       n += 1
-          go = "yes" if (n or b == "check") else "no"
+          go = "yes" if (n or b == "check" or os.environ["EVENT"] == "issues") else "no"
           print("due:", n)
           open(os.environ["GITHUB_OUTPUT"], "a").write(f"go={go}\n")
           PY
       - if: steps.due.outputs.go == 'yes'
-        run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg && pip install -q requests
+        run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg && pip install -q requests cryptography
       - if: steps.due.outputs.go == 'yes'
         env:
           GH_TOKEN: ${{ github.token }}
-          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
-          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
-          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_APP_ID: ${{ secrets.IG_APP_ID }}
+          IG_APP_SECRET: ${{ secrets.IG_APP_SECRET }}
           BATCH: ${{ github.event.inputs.batch }}
-        run: python -m bot.instagram $BATCH
+          ISSUE: ${{ github.event.issue.number }}
+        run: |
+          python - <<'PY'
+          import json, os, re, subprocess, sys
+          from bot import instagram
+          def say(text):
+              print(text)
+              if os.environ.get("ISSUE"):
+                  subprocess.run(["gh", "issue", "comment", os.environ["ISSUE"], "--body", text])
+                  subprocess.run(["gh", "issue", "close", os.environ["ISSUE"]])
+          if not instagram.enabled():
+              say("❌ IG_APP_ID / IG_APP_SECRET secrets nahi mile (docs/instagram.html, qadam 1).")
+              sys.exit(1)
+          if os.environ.get("ISSUE"):
+              body = json.load(open(os.environ["GITHUB_EVENT_PATH"]))["issue"].get("body") or ""
+              code, redirect = re.search(r"code:\s*(\S+)", body), re.search(r"redirect:\s*(\S+)", body)
+              if not code or not redirect:
+                  say("❌ Issue mein code nahi mila. docs/instagram.html se dobara Connect dabayen.")
+                  sys.exit(1)
+              subprocess.run(["gh", "issue", "edit", os.environ["ISSUE"], "--title", "INSTAGRAM connected", "--body", "(code use ho gaya)"])
+              try:
+                  uid, user = instagram.connect(code.group(1), redirect.group(1))
+              except Exception as e:
+                  say(f"❌ Instagram connect nahi hua: {str(e)[:300]}\n\nCode sirf ek dafa aur kuch minute chalta hai: docs/instagram.html se dobara Connect dabayen.")
+                  sys.exit(1)
+              say(f"✅ Instagram connect ho gaya: @{user}\n\nAb har Approve ke baad videos apne waqt par Instagram Reels par bhi jayengi.")
+              sys.exit(0)
+          if not instagram.connected():
+              sys.exit("Instagram abhi connect nahi: docs/instagram.html")
+          b = os.environ.get("BATCH", "").strip()
+          if b == "check":
+              print("Instagram account:", instagram.account())
+              sys.exit(0)
+          report = instagram.run(b or None)
+          print("\n".join(report))
+          if any("❌" in r for r in report):
+              sys.exit(1)
+          PY
       - if: always() && steps.due.outputs.go == 'yes'
         run: |
           git config user.name "bubu-bot"; git config user.email "bot@users.noreply.github.com"
-          git add docs/batches.json || true
-          git commit -m "instagram post" || true
+          git add docs/batches.json data/instagram_token.enc || true
+          git commit -m "instagram" || true
           for i in 1 2 3 4; do git pull --rebase -q && git push && break; sleep 7; done || true
