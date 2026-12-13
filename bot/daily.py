@@ -139,12 +139,16 @@ def to_4k(cfg, path):
     return path
 
 
-def weekly_compilation(out, max_min=30):
-    """Sunday: the week's main episodes back to back (up to ~30 min) for long watch time. -> (file, chapters, seconds)"""
+def weekly_compilation(out, max_min=40, oldest_first=False):
+    """Wednesday and Sunday (owner, 13 Dec 2026: watch hours for monetization): our main episodes back to back,
+    30-40 min. Sunday starts with the newest, Wednesday with the oldest, so the two differ. -> (file, chapters, seconds)"""
     d = load(os.path.join(ROOT, "docs", "batches.json"), {})
-    done = [b for b in d.get("batches", []) if b.get("status") in ("published", "approved") and b.get("items")]
+    done = [b for b in d.get("batches", []) if b.get("status") in ("published", "approved", "manual") and b.get("items")
+            and any(it.get("key") == "main" for it in b["items"]) and str((b.get("topic_keys") or {}).get("main", "")).startswith("munna-")]
+    if oldest_first:
+        done = done[::-1]
     parts, chapters, t = [], [], 0.0
-    for b in done[:8]:
+    for b in done[:24]:
         tmp = os.path.join(out, "wk", b["id"])
         os.makedirs(tmp, exist_ok=True)
         url = next((it["url"] for it in b["items"] if it.get("key") == "main"), None)
@@ -274,9 +278,9 @@ def make_munna_batch(cfg, brand, today, batch, seed, seed_bump, history, out, vo
         srts["main"] = narrate.timed_lines(main, "long")
         story_of["main"] = main
     wk = None
-    if main and today.weekday() == 6 and cfg.get("weekly", True) and (not dry or os.environ.get("BUBU_WEEKLY_TEST")):
+    if main and today.weekday() in (2, 6) and cfg.get("weekly", True) and (not dry or os.environ.get("BUBU_WEEKLY_TEST")):
         try:
-            wk = weekly_compilation(out)
+            wk = weekly_compilation(out, max_min=int(cfg.get("compilation_max_min", 40)), oldest_first=today.weekday() == 2)
         except Exception as e:  # the normal set still goes out
             print("weekly failed:", e)
     for key, fmt, st in videos:

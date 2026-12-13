@@ -765,11 +765,32 @@ def series_parts(n_shorts=2, today=None):
 
 def plan_day(seed, n_shorts=2, today=None):
     today = today or dt.date.today()
+    p = _plan_day(seed, n_shorts, today)
     if series_on():
-        p = _plan_day(seed, n_shorts, today)
         p["shorts"] = series_parts(n_shorts, today)
-        return p
-    return _plan_day(seed, n_shorts, today)
+    return research_main(p, seed, today)
+
+
+def research_main(p, seed, today):
+    """Owner (13 Dec 2026): the day's main story follows the research (bot/munna_research.py: our own views a day per
+    story kind + what is getting views this week in Hindi / Urdu kids cartoons). A weighted draw among the main
+    stories not told recently, so the days still differ."""
+    try:
+        from . import munna_research as RS
+        from . import munna_gen as G
+        res = RS.refresh()
+        r = random.Random(seed)
+        used = recent(today=today)
+        gm = [f"gen:{pt}:{t}" + (f":{r.choice(sorted(G.ANIMALS))}" if pt == "lost_animal" else "") for pt, (_, things) in G.MAIN_PATTERNS.items()
+              for t in things]
+        cands = [k for k in list(MAINS) + gm if "main:" + k not in used]
+        pick = RS.pick_main(cands, seed, res)
+        if pick:
+            p["research_main"] = {"was": p.get("main"), "weight": RS.weight(pick, res)}
+            p["main"] = pick
+    except Exception as e:  # research is a help, never a reason to lose the day
+        print("research skipped:", e)
+    return p
 
 
 def _plan_day(seed, n_shorts=2, today=None):
@@ -890,11 +911,11 @@ def _title(story, brand, kind):
     m = story["munna"]
     t = m["title"]
     e = TITLE_EMOJI.get(m.get("category", ""), "😂")
+    # 13 Dec 2026 (research): YouTube's kids-content principles count keyword stuffing as low quality, so the title
+    # says the story, the two names and "Cartoon" once; the searched words live in the description and tags.
     if kind == "main":
-        return saga._fit([f"{t['roman']} {e} | Urdu Hindi Cartoon Kahani for Kids | Munna Aur Mama",
-                          f"{t['roman']} {e} | Urdu Hindi Cartoon | Munna Aur Mama", f"{t['roman']} {e} | Munna Aur Mama"])
-    return saga._fit([f"{t['roman']} {e} | Urdu Hindi Cartoon | Munna Aur Mama #shorts",
-                      f"{t['roman']} {e} | Munna Aur Mama #shorts", f"{t['roman']} #shorts"])
+        return saga._fit([f"{t['roman']} {e} | Munna Aur Mama | Hindi Urdu Cartoon", f"{t['roman']} {e} | Munna Aur Mama"], 70)
+    return saga._fit([f"{t['roman']} {e} | Munna Aur Mama #shorts", f"{t['roman']} {e} #shorts"], 70)
 
 
 def description(story, brand, kind):
@@ -902,7 +923,7 @@ def description(story, brand, kind):
 
 
 CAT_TAGS = {  # Dec 11: a hashtag for what the story is, as parents search it
-    "funny-ghost": ["#bhootwalicartoon", "#funnycartoon"], "funny-mystery": ["#funnycartoon", "#jasoos"],
+    "funny-ghost": ["#funnycartoon"], "funny-mystery": ["#funnycartoon", "#jasoos"],
     "funny-animals": ["#animalcartoon", "#funnycartoon"], "funny-magic": ["#jadui", "#magiccartoon"],
     "funny-game": ["#funnycartoon", "#chhupanchhupai"], "animal-adventure": ["#animalcartoon"], "magic-adventure": ["#jadui"],
     "treasure-hunt": ["#adventurecartoon"], "friendship-race": ["#dosti"], "friendship": ["#dosti"], "animals": ["#animalcartoon"],
@@ -988,13 +1009,14 @@ def _tags(story, brand, kind):
     if short:
         out += ["shorts", "cartoon shorts"]
     seen, tags = set(), []
+    out = out[:30]
     for t in out:
         w = (t or "").split()
         if len(w) >= 4 and len(w) % 2 == 0 and w[:len(w) // 2] == w[len(w) // 2:]:
             t = " ".join(w[:len(w) // 2])  # "बच्चों की कहानी बच्चों की कहानी" -> once
         if t and t.lower() not in seen:
             seen.add(t.lower()); tags.append(t)
-    return tags
+    return tags[:12]  # 13 Dec 2026: a short, relevant list (a wall of tags reads as keyword stuffing)
 
 
 # ====================================================================== thumbnail: this video's own scene + the two + the title

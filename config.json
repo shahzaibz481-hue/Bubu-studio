@@ -58,5 +58,7 @@
   }
  },
  "narrator_only": true,
- "tiktok_extra_shorts": 4
+ "tiktok_extra_shorts": 4,
+ "shorts_series": false,
+ "compilation_max_min": 40
 }
