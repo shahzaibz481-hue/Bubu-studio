@@ -1039,21 +1039,55 @@ def _peak_time(story):
     return 3.0 + (t - 3.0) * 0.5
 
 
+def story_thing(story):
+    """The story's star object: the prop seen most in its scenes (a lost puppy, the kite, the star), with its colour."""
+    import collections
+    c = collections.Counter()
+    for sc in story.get("scenes", []):
+        for p in sc.get("props", []) or []:
+            if p.get("type") and p.get("type") not in ("soap", "heart", "toybox"):
+                c[(p["type"], p.get("color"), bool(p.get("baby")))] += 1
+    if c:
+        return c.most_common(1)[0][0]
+    return ((story.get("munna") or {}).get("thing") or "ball", None, False)
+
+
+THUMB_WORD_COLS = {"animal-adventure": "#FF8A00", "treasure-hunt": "#FFD000", "magic-adventure": "#B25BFF", "friendship-race": "#FF3D3D",
+                   "magic": "#B25BFF", "animals": "#FF8A00", "helping": "#00B37A", "healthy-food": "#00B37A"}
+
+
 def thumb(story, out_jpg, size=(1280, 720), video=None):
-    """Owner (9 Dec 2026): every main video gets its own thumbnail: a frame of that day's story as the background,
-    the owner's own pictures of the girl (left) and the boy (right) big and cut out, the story's big word on top and
-    its title at the bottom. Without the video, the official picture is the background."""
+    """Every main video gets its own thumbnail (owner, 9 Dec; redesigned 13 Dec when YouTube views fell: every
+    thumbnail looked the same, with ghostly blurred copies of the children behind them).
+    - background: the place of the story's big moment, rendered clean in 3D without the children (falls back to a
+      soft frame of the video, then to the official picture);
+    - the story's own thing drawn big and glowing (the puppy, the kite, the star...);
+    - the owner's own pictures of the girl and the boy, in one of three layouts chosen by the story, so two days in a
+      row never look alike;
+    - the story's big word on top (its colour follows the kind of story) and the title at the bottom."""
+    import random
     import subprocess
     import sys
     import cairo
     sys.path.insert(0, os.path.join(ROOT, "studio"))
+    import draw
     import engine
     W, H = size
     surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
     ctx = cairo.Context(surf)
-    bg_png = out_jpg.rsplit(".", 1)[0] + "_bg.png"
+    base = out_jpg.rsplit(".", 1)[0]
+    bg_png = base + "_bg.png"
     got = False
-    if video and os.path.exists(video):
+    try:  # a clean 3D picture of the place (needs bpy: the GitHub finish job has it)
+        import render3d
+        raw = base + "_bd.png"
+        render3d.backdrop(story, max(0.0, _peak_time(story) - 3.0), raw, size=(W, H))
+        r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", raw, "-vf",
+                            "eq=saturation=1.45:contrast=1.08:brightness=0.03,colorbalance=rm=0.04:bm=-0.03,gblur=sigma=2.5", bg_png], capture_output=True)
+        got = r.returncode == 0 and os.path.exists(bg_png)
+    except Exception as e:  # no bpy here, or the render failed: the video frame
+        print("thumb backdrop skipped:", repr(e)[:160])
+    if not got and video and os.path.exists(video):
         r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{_peak_time(story):.2f}", "-i", video, "-frames:v", "1",
                             "-vf", f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},eq=saturation=1.3:brightness=0.02,gblur=sigma=9",
                             bg_png], capture_output=True)
@@ -1063,17 +1097,47 @@ def thumb(story, out_jpg, size=(1280, 720), video=None):
     k = max(W / iw, H / ih)
     ctx.save(); ctx.scale(k, k); ctx.set_source_surface(img, -(iw * k - W) / 2 / k, -(ih * k - H) * 0.15 / k); ctx.paint(); ctx.restore()
     if got:
-        # a soft light behind each child so they pop off the scene
-        for cx in (W * 0.2, W * 0.8):
-            g = cairo.RadialGradient(cx, H * 0.55, 0, cx, H * 0.55, H * 0.6)
-            g.add_color_stop_rgba(0, 1, 1, 1, 0.55); g.add_color_stop_rgba(1, 1, 1, 1, 0)
-            ctx.rectangle(0, 0, W, H); ctx.set_source(g); ctx.fill()
-        # the two, cut out, from the head to below the waist, big on both sides
-        for key, cx, tilt in (("munna", W * 0.2, -0.05), ("mama", W * 0.8, 0.05)):
+        r_ = random.Random(str(story.get("topic", "")) + str(story.get("seed", "")))
+        layout = r_.randrange(3)
+        # (child, centre x, height in H, tilt) and where the thing goes
+        if layout == 0:
+            kids, tx, ts = (("munna", 0.19, 1.18, -0.05), ("mama", 0.81, 1.18, 0.05)), 0.5, 0.42
+        elif layout == 1:
+            kids, tx, ts = (("mama", 0.93, 0.95, 0.08), ("munna", 0.24, 1.38, -0.04)), 0.64, 0.5
+        else:
+            kids, tx, ts = (("munna", 0.1, 0.95, -0.06), ("mama", 0.76, 1.38, 0.04)), 0.38, 0.5
+        # a warm burst of light behind the thing
+        g = cairo.RadialGradient(W * tx, H * 0.5, 0, W * tx, H * 0.5, H * 0.55)
+        g.add_color_stop_rgba(0, 1, 0.97, 0.75, 0.85); g.add_color_stop_rgba(0.5, 1, 0.9, 0.55, 0.35); g.add_color_stop_rgba(1, 1, 0.9, 0.5, 0)
+        ctx.rectangle(0, 0, W, H); ctx.set_source(g); ctx.fill()
+        ctx.save()
+        for a in range(16):  # soft rays
+            ctx.move_to(W * tx, H * 0.5)
+            ctx.arc(W * tx, H * 0.5, H * 0.75, a / 16 * 6.2832, (a + 0.45) / 16 * 6.2832)
+            ctx.close_path()
+        ctx.set_source_rgba(1, 1, 0.85, 0.14); ctx.fill(); ctx.restore()
+        kind, color, baby = story_thing(story)
+        try:  # drawn on its own sheet, then fitted into a box (every kind of thing is drawn at its own scale)
+            import numpy as np
+            S = 1024
+            ps = cairo.ImageSurface(cairo.FORMAT_ARGB32, S, S)
+            draw.draw_prop(cairo.Context(ps), kind, S / 2, S * 0.75, S * 0.35, 0.5, color or "red", {"baby": baby, "facing": 1})
+            ps.flush()
+            a = np.ndarray((S, S, 4), np.uint8, buffer=ps.get_data(), strides=(ps.get_stride(), 4, 1))[:, :, 3]
+            ys, xs = np.nonzero(a > 10)
+            if len(xs):
+                x0, x1, y0, y1 = xs.min(), xs.max() + 1, ys.min(), ys.max() + 1
+                box = H * ts * 1.15
+                f = min(box / (x1 - x0), box / (y1 - y0))
+                ctx.save(); ctx.translate(W * tx - (x0 + x1) / 2 * f, H * 0.52 - (y0 + y1) / 2 * f); ctx.scale(f, f)
+                ctx.set_source_surface(ps, 0, 0); ctx.paint(); ctx.restore()
+        except Exception as e:
+            print("thumb thing skipped:", kind, repr(e)[:120])
+        for key, cx, hk, tilt in kids:  # the owner's own pictures of the two, cut out, faces big
             c = cairo.ImageSurface.create_from_png(THUMB_CAST[key])
             cw, ch = c.get_width(), c.get_height()
-            sc_ = (H * 1.18) / ch  # the body runs off the bottom: faces big
-            ctx.save(); ctx.translate(cx, H * 0.08); ctx.rotate(tilt); ctx.scale(sc_, sc_)
+            sc_ = (H * hk) / ch
+            ctx.save(); ctx.translate(W * cx, H * (0.08 if hk > 1 else 0.3)); ctx.rotate(tilt); ctx.scale(sc_, sc_)
             ctx.set_source_surface(c, -cw / 2, 0); ctx.paint(); ctx.restore()
     # a soft dark band at the bottom so the words read on any phone
     g = cairo.LinearGradient(0, H * 0.6, 0, H)
@@ -1081,9 +1145,10 @@ def thumb(story, out_jpg, size=(1280, 720), video=None):
     ctx.rectangle(0, H * 0.6, W, H * 0.4); ctx.set_source(g); ctx.fill()
     t = story["munna"]["title"]
     if got and t.get("thumb"):
-        engine.bubble_text(ctx, t["thumb"], W * 0.5, H * 0.17, H * 0.15, "#FF3D7F", 1.0, max_w=W * 0.5)
+        col = THUMB_WORD_COLS.get(story["munna"].get("category"), "#FF3D7F")
+        engine.bubble_text(ctx, t["thumb"], W * 0.5, H * 0.15, H * 0.15, col, 1.0, max_w=W * 0.56)
     engine.bubble_text(ctx, t["roman"].upper(), W * 0.5, H * 0.87, H * 0.12, "#FFD23F", 1.0, max_w=W * 0.94)
-    png = out_jpg.rsplit(".", 1)[0] + ".png"
+    png = base + ".png"
     surf.write_to_png(png)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", png, "-q:v", "2", out_jpg], check=True)
     return out_jpg

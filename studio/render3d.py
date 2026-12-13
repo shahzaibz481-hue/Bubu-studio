@@ -2385,6 +2385,26 @@ def still(story, T, path, fmt="long", size=None, scene_range=None, title=None, s
     surf.write_to_png(path)
 
 
+def backdrop(story, T, path, size=(1280, 720), samples=24):
+    """Dec 13 (thumbnails): the place of the story's big moment as a clean, wide 3D picture, without the children or
+    props (the thumbnail puts the owner's own pictures of them and the story's thing on top; a blurred video frame
+    left ghost copies of the children behind). T: seconds into the story (without the long video's intro)."""
+    import copy
+    st_ = copy.deepcopy(story)
+    for sc in st_["scenes"]:
+        sc["characters"] = {}
+        sc["say"] = [e for e in sc.get("say", []) if e[1] == "narrator"]
+        sc["props"] = []  # the thumbnail draws the story's thing itself, big and sharp
+    tmp = tempfile.mkdtemp(prefix="b3b_")
+    st = Stage3D(st_, "long", None, size, tmp)
+    st.r2d.envs = {}
+    st.sc.render.resolution_x, st.sc.render.resolution_y = size
+    st.sc.cycles.samples = samples
+    st.sc.render.image_settings.file_format = "PNG"
+    st.frame(T, path)
+    return path
+
+
 if __name__ == "__main__":
     import sys
     if len(sys.argv) >= 5 and sys.argv[1] == "chunk":  # python studio/render3d.py chunk out/plan.json K N
