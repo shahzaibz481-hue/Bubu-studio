@@ -344,5 +344,31 @@
    ],
    "from": "calendar"
   }
+ },
+ {
+  "date": "2026-12-13",
+  "batch": "20261213",
+  "main": "munna-wishes-kite-630",
+  "shorts": [
+   "munna-series-cake_chor-3-643",
+   "munna-series-cake_chor-4-656"
+  ],
+  "formats": {
+   "main": "story",
+   "short1": "story",
+   "short2": "story"
+  },
+  "viral": {
+   "main": "Munna & Mama: magic-adventure"
+  },
+  "status": "waiting",
+  "munna": {
+   "main": "gen:wishes:kite",
+   "shorts": [
+    "series:cake_chor:3",
+    "series:cake_chor:4"
+   ],
+   "from": "calendar"
+  }
  }
 ]
