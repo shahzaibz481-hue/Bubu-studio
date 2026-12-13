@@ -72,11 +72,11 @@ footer{color:var(--soft);font-size:13px;text-align:center;margin-top:40px}
 <body>
 <div id="gate"><form id="gateF" autocomplete="on">
  <div class="gl"><b>B</b>Bubu Toons <span style="font-weight:400;color:#aaa;font-size:13px">Studio</span></div>
- <h2>Sign in</h2><p>Dashboard kholne ke liye login karein</p>
+ <h2>Sign in</h2><p>Sign in to open your dashboard</p>
  <label for="gE">Email</label><input id="gE" type="email" autocomplete="username" required>
  <label for="gP">Password</label><input id="gP" type="password" autocomplete="current-password" required>
- <label class="show"><input type="checkbox" id="gS"> Password dikhayen</label>
- <label class="show"><input type="checkbox" id="gR"> Is phone / laptop par yaad rakhein</label>
+ <label class="show"><input type="checkbox" id="gS"> Show password</label>
+ <label class="show"><input type="checkbox" id="gR"> Remember me on this device</label>
  <button type="submit" id="gB">Login</button><div class="err" id="gErr"></div>
 </form></div>
 <script>(()=>{const f=document.getElementById("gateF");if(!f)return;
@@ -88,7 +88,7 @@ footer{color:var(--soft);font-size:13px;text-align:center;margin-top:40px}
    const salt=new Uint8Array(BT_AUTH.salt.match(/../g).map(h=>parseInt(h,16)));
    const h=hex(await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt,iterations:BT_AUTH.it},k,256));
    if(h===BT_AUTH.hash){try{if(document.getElementById("gR").checked)localStorage.setItem("bt-auth",h);else{localStorage.removeItem("bt-auth");sessionStorage.setItem("bt-auth",h)}}catch(_){}document.documentElement.classList.add("authok")}
-   else er.textContent="Email ya password galat hai."}catch(x){er.textContent="Login nahi ho saka: "+x.message}
+   else er.textContent="Wrong email or password."}catch(x){er.textContent="Could not sign in: "+x.message}
   bt.textContent="Login"}})();</script>
 
 <div class="wrap">
@@ -132,7 +132,7 @@ fetch("calendar.json?"+Date.now()).then(r=>r.json()).then(c=>{
   const N=c.names||{},S=c.songs||{};
   const nm=(k,kind)=>esc(kind==="learning"?(N["L:"+k]||k):(N[k]||k));
   const song=(k,kind)=>{const ro=(kind==="learning"?S.learn:S.story)[k]||[],ur=(kind==="learning"?S.learn_ur:S.story_ur)[k]||[];
-    return ro.length?`<div class="lyr">${ro.map(l=>`<p>${esc(l)}</p>`).join("")}<p class="ur">${ur.map(esc).join("<br>")}</p></div>`:""};
+    return ro.length?`<div class="lyr">${ro.map(l=>`<p>${esc(l)}</p>`).join("")}</div>`:""};
   const days=Object.entries(c.days);
   const months=[...new Set(days.map(([d])=>d.slice(0,7)))];
   const mlabel=m=>new Date(m+"-15").toLocaleDateString("en-GB",{month:"long",year:"numeric"});
@@ -150,7 +150,7 @@ fetch("calendar.json?"+Date.now()).then(r=>r.json()).then(c=>{
   render();
   const first=days[0][0],last=days.at(-1)[0];
   $("lead").textContent=`${days.length} days planned, ${new Date(first).toLocaleDateString("en-GB",{day:"numeric",month:"short"})} to ${new Date(last).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})}. Every day the studio makes 1 main video and 2 Shorts on its own, following this plan. You only tap Approve.`;
-  const card=(t,ro,ur)=>`<div class="card"><h3>${esc(t)}</h3>${ro.map(l=>`<p>${esc(l)}</p>`).join("")}${ur?`<p class="ur">${ur.map(esc).join("<br>")}</p>`:""}</div>`;
+  const card=(t,ro,ur)=>`<div class="card"><h3>${esc(t)}</h3>${ro.map(l=>`<p>${esc(l)}</p>`).join("")}</div>`;
   $("songs").innerHTML=card("🎵 Bubu chorus (every episode)",(S.chorus||[]).map(l=>l.replaceAll("{topic}","[topic]")),null)+
     Object.keys(S.special||{}).map(k=>card("⭐ "+((S.special_names||{})[k]||k)+" (chorus)",S.special[k],null)).join("")+
     Object.keys(S.learn||{}).map(k=>card("📚 "+(N["L:"+k]||k),S.learn[k],S.learn_ur[k])).join("")+

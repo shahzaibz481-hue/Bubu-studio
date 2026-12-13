@@ -1065,17 +1065,17 @@ def thumb(story, out_jpg, size=(1280, 720), video=None):
 
 
 # ------------------------------------------------------------------ dashboard ("Kahani tool" card, docs/saga.json)
-DASH_CAST = [("👧", "Munna", "6-7 saal ki pyari si larki: lambe baal, gulabi bow aur gulabi phoolon wali frock"),
-             ("👦", "Mama", "9 saal ka larka, Munna ka best friend: neeli hoodie aur jeans, har mushkil mein saath")]
-DASH_MAINS = {"lost_animal": ("🐶", "Bhoola hua janwar", "khoye hue janwar ke bachay ko ghar pohnchana"),
-              "treasure": ("🗺️", "Khazane ki talaash", "naqsha, suraagh aur aakhir mein khazana"),
-              "wishes": ("✨", "Teen khwahishein", "jadui cheez, teen khwahishein, aur asli khushi"),
-              "race": ("🏁", "Bari daud", "dono dost race lagate hain: jeet se zyada dosti")}
-DASH_SHORTS = {"lost": ("🔎", "Kahan gaya?", "cheez gum, dhoondo aur rakhne ki jagah seekho"), "share": ("🤝", "Pehle main!", "baari baari khelna"),
-               "count": ("🔢", "Chalo ginein", "1 se 5 tak ginti"), "broken": ("🙏", "Sorry", "ghalti ho to sorry bolo"),
-               "magic": ("🪄", "Jadui", "chhota sa jadu"), "stuck": ("🌳", "Upar atka", "mil kar hal nikalo"),
-               "gift": ("🎁", "Surprise", "dost ke liye tohfa"), "animal": ("🐷", "Bhooka janwar", "janwaron se pyar"),
-               "plant": ("🌱", "Chhota sa beej", "sabr ka phal"), "tidy": ("🧹", "Safai ki race", "achhi aadat")}
+DASH_CAST = [("👧", "Munna", "a sweet 6-7 year old girl: long hair, pink bow and a pink flowery dress"),
+             ("👦", "Mama", "a 9 year old boy, Munna's best friend: blue hoodie and jeans, always there to help")]
+DASH_MAINS = {"lost_animal": ("🐶", "Lost animal", "bringing a lost baby animal home"),
+              "treasure": ("🗺️", "Treasure hunt", "a map, clues and treasure at the end"),
+              "wishes": ("✨", "Three wishes", "a magic thing, three wishes and real happiness"),
+              "race": ("🏁", "The big race", "two friends race: friendship matters more than winning")}
+DASH_SHORTS = {"lost": ("🔎", "Where did it go?", "something is lost: find it and learn where it belongs"), "share": ("🤝", "Me first!", "taking turns"),
+               "count": ("🔢", "Let's count", "counting from 1 to 5"), "broken": ("🙏", "Sorry", "say sorry when you make a mistake"),
+               "magic": ("🪄", "Magic", "a little magic"), "stuck": ("🌳", "Stuck up high", "solve it together"),
+               "gift": ("🎁", "Surprise", "a gift for a friend"), "animal": ("🐷", "Hungry animal", "love for animals"),
+               "plant": ("🌱", "A tiny seed", "patience pays off"), "tidy": ("🧹", "Cleanup race", "a good habit")}
 
 
 def variety():

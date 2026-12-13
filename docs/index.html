@@ -321,11 +321,11 @@ html.mini .side .bdg{position:absolute;margin:0;transform:translate(10px,-16px)}
 <body>
 <div id="gate"><form id="gateF" autocomplete="on">
  <div class="gl"><b>B</b>Bubu Toons <span style="font-weight:400;color:#aaa;font-size:13px">Studio</span></div>
- <h2>Sign in</h2><p>Dashboard kholne ke liye login karein</p>
+ <h2>Sign in</h2><p>Sign in to open your dashboard</p>
  <label for="gE">Email</label><input id="gE" type="email" autocomplete="username" required>
  <label for="gP">Password</label><input id="gP" type="password" autocomplete="current-password" required>
- <label class="show"><input type="checkbox" id="gS"> Password dikhayen</label>
- <label class="show"><input type="checkbox" id="gR"> Is phone / laptop par yaad rakhein</label>
+ <label class="show"><input type="checkbox" id="gS"> Show password</label>
+ <label class="show"><input type="checkbox" id="gR"> Remember me on this device</label>
  <button type="submit" id="gB">Login</button><div class="err" id="gErr"></div>
 </form></div>
 <script>(()=>{const f=document.getElementById("gateF");if(!f)return;
@@ -337,7 +337,7 @@ html.mini .side .bdg{position:absolute;margin:0;transform:translate(10px,-16px)}
    const salt=new Uint8Array(BT_AUTH.salt.match(/../g).map(h=>parseInt(h,16)));
    const h=hex(await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt,iterations:BT_AUTH.it},k,256));
    if(h===BT_AUTH.hash){try{if(document.getElementById("gR").checked)localStorage.setItem("bt-auth",h);else{localStorage.removeItem("bt-auth");sessionStorage.setItem("bt-auth",h)}}catch(_){}document.documentElement.classList.add("authok")}
-   else er.textContent="Email ya password galat hai."}catch(x){er.textContent="Login nahi ho saka: "+x.message}
+   else er.textContent="Wrong email or password."}catch(x){er.textContent="Could not sign in: "+x.message}
   bt.textContent="Login"}})();</script>
 
 <div class="aurora"><i></i><i></i><i></i></div><div class="grain"></div>
@@ -363,21 +363,21 @@ html.mini .side .bdg{position:absolute;margin:0;transform:translate(10px,-16px)}
 
 <main class="wrap shell">
  <aside class="side" id="side" aria-label="Studio menu">
-  <h5>Roz ka kaam</h5>
-  <button type="button" data-go="home"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg></span><span>Aaj ki videos</span><span class="bdg" id="bdgHome" hidden>!</span></button>
+  <h5>Daily</h5>
+  <button type="button" data-go="home"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg></span><span>Today's videos</span><span class="bdg" id="bdgHome" hidden>!</span></button>
   <button type="button" data-go="approve"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg></span><span>Approvals</span></button>
-  <button type="button" data-go="story"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z"/></svg></span><span>Kahani tool</span></button>
+  <button type="button" data-go="story"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z"/></svg></span><span>Story tool</span></button>
   <h5>Channels</h5>
   <button type="button" data-go="youtube"><span class="ic"><span class="ytd"></span></span><span>YouTube</span></button>
   <button type="button" data-go="tiktok"><span class="ic"><span class="ttd"></span></span><span>TikTok</span></button>
   <button type="button" data-go="facebook"><span class="ic"><span class="fbdot">f</span></span><span>Facebook</span></button>
   <button type="button" data-go="stats"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9.2h3V19H5zM10.6 5h2.8v14h-2.8zm5.6 8H19v6h-2.8z"/></svg></span><span>Performance</span></button>
   <button type="button" data-go="growth"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z"/></svg></span><span>Growth</span></button>
-  <h5>Aur</h5>
-  <button type="button" data-go="history"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3a9 9 0 00-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.954 8.954 0 0013 21a9 9 0 000-18zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/></svg></span><span>Purane sets</span></button>
-  <button type="button" data-go="say"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14c1.66 0 2.99-1.34 2.99-3L15 5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7z"/></svg></span><span>Bolo / likho</span></button>
+  <h5>More</h5>
+  <button type="button" data-go="history"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3a9 9 0 00-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.954 8.954 0 0013 21a9 9 0 000-18zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/></svg></span><span>Past sets</span></button>
+  <button type="button" data-go="say"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14c1.66 0 2.99-1.34 2.99-3L15 5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7z"/></svg></span><span>Say it</span></button>
   <button type="button" data-go="settings"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.4 13a7.6 7.6 0 000-2l2.1-1.6-2-3.5-2.5 1a7.3 7.3 0 00-1.7-1L15 3.3h-4L10.6 6a7.3 7.3 0 00-1.7 1l-2.5-1-2 3.5L6.6 11a7.6 7.6 0 000 2l-2.2 1.6 2 3.5 2.5-1c.5.4 1.1.7 1.7 1l.4 2.6h4l.4-2.6c.6-.3 1.2-.6 1.7-1l2.5 1 2-3.5zM12 15.5a3.5 3.5 0 110-7 3.5 3.5 0 010 7z"/></svg></span><span>Settings</span></button>
-  <button type="button" data-go="links"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7a5 5 0 000 10h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4a5 5 0 000-10z"/></svg></span><span>Saare links</span></button>
+  <button type="button" data-go="links"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7a5 5 0 000 10h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4a5 5 0 000-10z"/></svg></span><span>All links</span></button>
  </aside>
  <div class="content">
  <header class="hero" id="hero">
@@ -415,8 +415,8 @@ html.mini .side .bdg{position:absolute;margin:0;transform:translate(10px,-16px)}
    <ul class="vlist" id="fbList"></ul>
   </section>
   <section class="card c-tt p-tt" id="ttCard" data-sec="tiktok">
-   <div class="label"><span class="ttd"></span> TikTok · <a id="ttProfile" target="_blank" rel="noopener">@bubutoonss</a> <span style="margin-left:auto;color:var(--soft);font-weight:400">vidIQ ke zariye, YouTube wale time par, public</span></div>
-   <div class="ttgrid" id="ttList"><span class="empty">Pehli TikTok videos agle approved set ke saath aayengi.</span></div>
+   <div class="label"><span class="ttd"></span> TikTok · <a id="ttProfile" target="_blank" rel="noopener">@bubutoonss</a> <span style="margin-left:auto;color:var(--soft);font-weight:400">Posted via vidIQ, public, at the YouTube times</span></div>
+   <div class="ttgrid" id="ttList"><span class="empty">The first TikTok videos will appear with the next approved set.</span></div>
   </section>
   <section class="card c-grow" id="growCard" data-sec="growth" hidden>
    <div class="label">🚀 Growth bot · researches every morning, no AI, no fake views <span id="gUpd" style="margin-left:auto;font-weight:700"></span></div>
@@ -470,7 +470,7 @@ html.mini .side .bdg{position:absolute;margin:0;transform:translate(10px,-16px)}
     <div><label for="sT2">Short 2 time</label><input type="time" id="sT2"></div>
     <div><label for="sTopic">Next set's topic</label><input id="sTopic" list="topicList" placeholder="auto (research picks)"><datalist id="topicList"></datalist></div>
     <div class="wide"><label for="sC1">Characters in every video</label><div style="display:flex;gap:8px"><select id="sC1"></select><select id="sC2"></select></div></div>
-    <div class="wide"><label for="sYt">YouTube upload</label><select id="sYt"><option value="vidiq">vidIQ via Claude (automatic, uses Claude)</option><option value="manual">Upload myself: Download + Copy (no AI, free)</option><option value="api">GitHub khud (only after Google audit)</option></select></div>
+    <div class="wide"><label for="sYt">YouTube upload</label><select id="sYt"><option value="vidiq">vidIQ via Claude (automatic, uses Claude)</option><option value="manual">Upload myself: Download + Copy (no AI, free)</option><option value="api">GitHub directly (only after Google audit)</option></select></div>
     <div class="wide" style="display:flex;justify-content:flex-end;align-items:end"><button type="button" class="go" id="sSave">Save settings</button></div>
    </div>
    <p class="dock-hint" style="text-align:left" id="sHint">Times are Pakistan time. Changes apply from the next set.</p>
@@ -478,25 +478,25 @@ html.mini .side .bdg{position:absolute;margin:0;transform:translate(10px,-16px)}
   <section class="card c-hist" data-sec="history"><div class="label">Past sets</div><ul class="hist" id="hist"><li class="empty">No past sets yet.</li></ul></section>
 
   <section class="card c-story" data-sec="story" id="storyCard">
-   <div class="label">📖 Kahani tool · bot/munna.py · Churail aur Kharoos ki roz nayi kahani <a id="sagaCode" target="_blank" rel="noopener" style="margin-left:auto">Code dekhein ↗</a></div>
-   <img class="fam" id="famImg" src="cast/reference_official.png" alt="Churail aur Kharoos">
+   <div class="label">📖 Story tool · bot/munna.py · a new Churail and Kharoos story every day <a id="sagaCode" target="_blank" rel="noopener" style="margin-left:auto">View code ↗</a></div>
+   <img class="fam" id="famImg" src="cast/reference_official.png" alt="Churail and Kharoos">
    <div style="display:flex;gap:18px;flex-wrap:wrap;align-items:end;margin-bottom:12px">
-    <div><div class="bignum" id="sagaN">—</div><small style="color:var(--soft)">alag alag kahaniyan ban sakti hain</small></div>
+    <div><div class="bignum" id="sagaN">—</div><small style="color:var(--soft)">different stories possible</small></div>
     <div id="sagaToday" style="flex:1;min-width:240px"></div>
    </div>
-   <h4 class="gh">Kirdar</h4><div class="castg" id="sagaCast"></div>
-   <h4 class="gh" style="margin-top:14px">Main kahaniyon ki qismein</h4><div class="gen" id="sagaGenres"></div>
-   <h4 class="gh">Shorts (har ek chhoti si poori kahani)</h4><div class="gen" id="sagaShorts"></div>
-   <h4 class="gh">Haal ki kahaniyan</h4><ul class="hist" id="sagaRecent"><li class="empty">Pehli kahani kal subah banegi.</li></ul>
+   <h4 class="gh">Characters</h4><div class="castg" id="sagaCast"></div>
+   <h4 class="gh" style="margin-top:14px">Main story types</h4><div class="gen" id="sagaGenres"></div>
+   <h4 class="gh">Shorts (each one a short complete story)</h4><div class="gen" id="sagaShorts"></div>
+   <h4 class="gh">Recent stories</h4><ul class="hist" id="sagaRecent"><li class="empty">The first story will be made tomorrow morning.</li></ul>
   </section>
 
   <section class="card c-appr" data-sec="approve">
-   <div class="label">✅ Approvals · GitHub issues (aap ka "APPROVE" ya "ok" hi post karwata hai) <a id="apprAll" target="_blank" rel="noopener" style="margin-left:auto">Sab issues ↗</a></div>
-   <ul class="vlist appr" id="apprList"><li class="empty">Load ho raha hai…</li></ul>
+   <div class="label">✅ Approvals · GitHub issues (only your "APPROVE" or "ok" posts anything) <a id="apprAll" target="_blank" rel="noopener" style="margin-left:auto">All issues ↗</a></div>
+   <ul class="vlist appr" id="apprList"><li class="empty">Loading…</li></ul>
   </section>
 
   <section class="card c-links" data-sec="links">
-   <div class="label">🔗 Saare links · ek jagah</div>
+   <div class="label">🔗 All links · in one place</div>
    <div class="linkg" id="linkGrid"></div>
   </section>
  </div>
@@ -544,10 +544,10 @@ setPlat(get("bt-plat","all"));
 $("slicer").onclick=e=>{const x=e.target.closest("[data-p]");if(x)setPlat(x.dataset.p)};
 /* sidebar: one section at a time (#home, #story ... in the address, so Back works) */
 const SECS=["home","approve","story","youtube","tiktok","facebook","stats","growth","history","say","settings","links"];
-const TITLES={approve:["Approvals","Har set ki approval issue, aur aap ke APPROVE"],story:["Kahani tool","Churail aur Kharoos: kahaniyan kaise banti hain"],
- youtube:["YouTube","Live subscribers aur channel ki sehat"],facebook:["Facebook","Page aur videos"],tiktok:["TikTok","@bubutoonss: roz ki videos, YouTube wale time par"],stats:["Performance","Kaunsi qism ki video chal rahi hai"],
- growth:["Growth","Log kya search kar rahe hain"],history:["Purane sets","Pichle dinon ke sets"],say:["Bolo / likho","Likh kar ya bol kar badlav karwayein"],
- settings:["Settings","Time, topic aur upload ka tareeqa"],links:["Saare links","Dashboard, GitHub, YouTube, Facebook: sab ek jagah"]};
+const TITLES={approve:["Approvals","Every set's approval issue, and your APPROVE"],story:["Story tool","Churail and Kharoos: how the stories are made"],
+ youtube:["YouTube","Live subscribers and channel health"],facebook:["Facebook","Page and videos"],tiktok:["TikTok","@bubutoonss: daily videos, at the YouTube times"],stats:["Performance","Which kind of video is working"],
+ growth:["Growth","What people are searching for"],history:["Past sets","Sets from earlier days"],say:["Say it","Type or speak a change"],
+ settings:["Settings","Times, topic and upload method"],links:["All links","Dashboard, GitHub, YouTube, TikTok, Facebook in one place"]};
 const showSec=(sec,push)=>{if(!SECS.includes(sec))sec="home";
   document.querySelectorAll("[data-sec]").forEach(el=>el.classList.toggle("secoff",el.dataset.sec!==sec));
   document.querySelectorAll("#side [data-go]").forEach(b=>{if(b.dataset.go===sec){b.setAttribute("aria-current","page");try{b.scrollIntoView({inline:"center",block:"nearest"})}catch(e){}}else b.removeAttribute("aria-current")});
@@ -686,7 +686,7 @@ const openIssue=async(repo,title,obj)=>{
   if(tok){const body=obj?"Dashboard change:\n\n```json\n"+JSON.stringify(obj,null,1)+"\n```":"From the dashboard.";
     const r=await fetch(`https://api.github.com/repos/${repo}/issues`,{method:"POST",headers:{Authorization:"Bearer "+tok,Accept:"application/vnd.github+json","Content-Type":"application/json"},body:JSON.stringify({title,body})});
     if(r.ok){toast("✓ Sent. It will show on the dashboard in 2-4 minutes.");return true}
-    toast("GitHub ne mana kar diya ("+r.status+"). Please connect the key again.");if(r.status===401)put("bt-gh","");}
+    toast("GitHub refused ("+r.status+"). Please connect the key again.");if(r.status===401)put("bt-gh","");}
   if(!obj){window.open(`https://github.com/${repo}/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent("From the dashboard.")}`,"_blank","noopener");return false}
   let u=issueUrl(repo,title,obj);
   if(u.length>7800){const body="```json\n"+JSON.stringify(obj)+"\n```";try{await navigator.clipboard.writeText(body)}catch(e){}
@@ -813,7 +813,7 @@ function parseLine(raw,b){const full=raw.toLowerCase().trim();if(!full)return nu
   return{bad:"Did not understand. Try it like the examples below."}}
 function initSay(d){if(!d.repo)return;$("sayCard").hidden=false;const b=window.BT.b;
   fetch("options.json?"+Date.now()).then(r=>r.ok?r.json():null).then(o=>OPT=o).catch(()=>{});
-  const EX=["main time 8 pm","short 2 time 10 am","short 1 title: ABC Song for Kids #shorts","short 2 add tags: machli jal ki rani, fish song",
+  const EX=["main time 8 pm","short 2 time 10 am","short 1 title: ABC Song for Kids #shorts","short 2 add tags: fish song, kids songs",
    "next topic: colors","characters Sara and Zoya","hide old facebook posts","upload YouTube myself","approve"];
   $("sayEx").innerHTML=EX.map(e=>`<button type="button">${esc(e)}</button>`).join("");
   $("sayEx").querySelectorAll("button").forEach(x=>x.onclick=()=>{$("sayIn").value=x.textContent;show()});
@@ -899,15 +899,15 @@ fetch("saga.json?"+Date.now()).then(r=>r.ok?r.json():null).then(g=>{if(!g)return
   $("sagaCast").innerHTML=(g.cast||[]).map(c=>`<div><b>${esc(c.emoji)} ${esc(c.name)}</b><small>${esc(c.about)}</small></div>`).join("");
   $("sagaGenres").innerHTML=(g.genres||[]).map(c=>`<div><b>${esc(c.emoji)} ${esc(c.name)}</b><small>${esc(c.about)}</small></div>`).join("");
   $("sagaShorts").innerHTML=(g.shorts||[]).map(c=>`<div><b>${esc(c.emoji)} ${esc(c.name)}</b><small>${esc(c.about)}</small></div>`).join("");
-  if(g.today)$("sagaToday").innerHTML=`<div class="alert info"><b>Aaj:</b> ${esc(g.today.title)} <small style="color:var(--soft)">· ${esc(g.today.why||"")}</small></div>`;
+  if(g.today)$("sagaToday").innerHTML=`<div class="alert info"><b>Today:</b> ${esc(g.today.title)} <small style="color:var(--soft)">· ${esc(g.today.why||"")}</small></div>`;
   if((g.recent||[]).length)$("sagaRecent").innerHTML=g.recent.map(x=>`<li><span><b>${esc(x.date)}</b> <span style="color:var(--soft)">· ${esc(x.titles.join(" · "))}</span></span>${pill(x.status||"")}</li>`).join("");
 }).catch(()=>{});
 fetch("batches.json?"+Date.now()).then(r=>r.ok?r.json():null).then(d=>{const repo=(d&&d.repo)||"shahzaibz481-hue/Bubu-studio",L=(d&&d.links)||{};
   const gh="https://github.com/"+repo,site=location.origin+location.pathname.replace(/index\.html$/,"");
   $("sagaCode").href=gh+"/blob/main/bot/munna.py";$("apprAll").href=gh+"/issues?q=is%3Aissue";
-  const links=[["🏠","Yeh dashboard",site],["📅","Calendar",site+"calendar.html"],["✅","Approval issues",gh+"/issues?q=is%3Aissue+label%3Aapproval"],
-   ["📖","Kahani tool (code)",gh+"/blob/main/bot/munna.py"],["⚙️","Roz ka run (GitHub Actions)",gh+"/actions"],["🎬","Bani hui videos (Releases)",gh+"/releases"],
-   ["💻","Poora code (GitHub)",gh],["▶️","YouTube channel",L.youtube],["🎛️","YouTube Studio","https://studio.youtube.com/channel/UCRm4t-WrvIHlI-j2H7KZDEA"],
+  const links=[["🏠","This dashboard",site],["📅","Calendar",site+"calendar.html"],["✅","Approval issues",gh+"/issues?q=is%3Aissue+label%3Aapproval"],
+   ["📖","Story tool (code)",gh+"/blob/main/bot/munna.py"],["⚙️","Daily run (GitHub Actions)",gh+"/actions"],["🎬","Finished videos (Releases)",gh+"/releases"],
+   ["💻","All code (GitHub)",gh],["▶️","YouTube channel",L.youtube],["🎛️","YouTube Studio","https://studio.youtube.com/channel/UCRm4t-WrvIHlI-j2H7KZDEA"],
    ["🎵","TikTok",L.tiktok],["📘","Facebook Page",L.facebook],["🔒","Privacy page",site+"privacy.html"]].filter(x=>x[2]);
   $("linkGrid").innerHTML=links.map(([i,n,u])=>`<a href="${esc(safe(u))}" target="_blank" rel="noopener"><span class="ic">${i}</span><span><b>${esc(n)}</b><small>${esc(u.replace(/^https:\/\//,""))}</small></span></a>`).join("");
   if(d&&d.batches&&d.batches[0]&&d.batches[0].status==="waiting")$("bdgHome").hidden=false;
@@ -918,8 +918,8 @@ fetch("batches.json?"+Date.now()).then(r=>r.ok?r.json():null).then(d=>{const rep
   fetch(`https://api.github.com/repos/${repo}/issues?state=all&per_page=40`).then(r=>r.ok?r.json():[]).then(is=>{
    const rows=(is||[]).filter(i=>!i.pull_request&&/approv/i.test(i.title));
    $("apprList").innerHTML=rows.length?rows.map(i=>{const mine=/^APPROVE /.test(i.title);
-    return `<li><span><a href="${esc(safe(i.html_url))}" target="_blank" rel="noopener">${esc(i.title)}</a><br><small style="color:var(--soft)">${mine?"👤 aap ne approve kiya":"🤖 studio ne poocha"} · ${new Date(i.created_at).toLocaleString("en-GB",{timeZone:"Asia/Karachi",day:"numeric",month:"short",hour:"numeric",minute:"2-digit"})}</small></span>
-     <span class="vs ${i.state==="open"?"sched":"public"}">${i.state==="open"?"Khuli":"Band"}</span></li>`}).join(""):'<li class="empty">Abhi koi approval issue nahi.</li>'}).catch(()=>{$("apprList").innerHTML='<li class="empty">GitHub se list nahi aa saki. "Sab issues" par tap karein.</li>'});
+    return `<li><span><a href="${esc(safe(i.html_url))}" target="_blank" rel="noopener">${esc(i.title)}</a><br><small style="color:var(--soft)">${mine?"👤 you approved":"🤖 studio asked"} · ${new Date(i.created_at).toLocaleString("en-GB",{timeZone:"Asia/Karachi",day:"numeric",month:"short",hour:"numeric",minute:"2-digit"})}</small></span>
+     <span class="vs ${i.state==="open"?"sched":"public"}">${i.state==="open"?"Open":"Closed"}</span></li>`}).join(""):'<li class="empty">No approval issues yet.</li>'}).catch(()=>{$("apprList").innerHTML='<li class="empty">Could not load the list from GitHub. Tap "All issues".</li>'});
 }).catch(()=>{});
 }
 </script>
