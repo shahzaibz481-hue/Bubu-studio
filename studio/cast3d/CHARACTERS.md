@@ -63,3 +63,14 @@ Known gaps: face lines near the eyelids, pale colours, the dress shape. Not yet 
   stones along paths; rooms got a striped rug and framed pictures.
 * Sound: every video mastered to -14 LUFS (YouTube level; was about -19) with a true-peak limiter; tiny fades on every
   sound in the mix so nothing clicks.
+
+## Daily improvements (13 Dec 2026, branch munna-improve)
+
+* Rooms: the black oval on the living-room rug is gone (an old plain rug lay in the same plane as the striped one);
+  every room floor is wooden planks with seams and grain.
+* Paths: sunny earth with lighter and darker patches and small pebbles (the texture used to be smeared flat).
+* Meadow: a band of flower mounds, flowers and flowering bushes behind the kids (vertical Shorts showed an empty lawn).
+* Sound: music dips smoothly under the voices (no pumping between words), a small soft room on the voices,
+  stereo that stays full on a phone speaker, no wrap-around clicks from samples over full scale.
+* Stories: two new Short patterns, `thanks` (Shukriya) and `healthy` (Taqat Wala); calendar rebuilt from 14 Dec.
+* Render time: about +5% per frame (local benchmark, 8 frames of a main story).
