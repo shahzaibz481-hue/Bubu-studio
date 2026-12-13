@@ -3,7 +3,7 @@
 <head>
 <script>/* dashboard login: only the owner's email + password open it (PBKDF2 hash, nothing readable stored) */
 window.BT_AUTH={salt:"d9c1680541217e174ab5381588ffbc3a",hash:"872823bdba34049ce52c8bc68e5b03addddf2e965a0c62a900ff15721429b9e0",it:300000};
-try{if(localStorage.getItem("bt-auth")===BT_AUTH.hash)document.documentElement.classList.add("authok")}catch(e){}</script>
+try{if(localStorage.getItem("bt-auth")===BT_AUTH.hash||sessionStorage.getItem("bt-auth")===BT_AUTH.hash)document.documentElement.classList.add("authok")}catch(e){}</script>
 <style>html:not(.authok) body>*:not(#gate){display:none!important}html.authok #gate{display:none!important}
 #gate{position:fixed;inset:0;z-index:999;display:grid;place-items:center;padding:20px;background:#0f0f0f;color:#f1f1f1;font:400 14px/1.45 Roboto,system-ui,-apple-system,"Segoe UI",sans-serif}
 #gate form{width:min(400px,100%);background:#181818;border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:32px 28px}
@@ -76,6 +76,7 @@ footer{color:var(--soft);font-size:13px;text-align:center;margin-top:40px}
  <label for="gE">Email</label><input id="gE" type="email" autocomplete="username" required>
  <label for="gP">Password</label><input id="gP" type="password" autocomplete="current-password" required>
  <label class="show"><input type="checkbox" id="gS"> Password dikhayen</label>
+ <label class="show"><input type="checkbox" id="gR"> Is phone / laptop par yaad rakhein</label>
  <button type="submit" id="gB">Login</button><div class="err" id="gErr"></div>
 </form></div>
 <script>(()=>{const f=document.getElementById("gateF");if(!f)return;
@@ -86,7 +87,7 @@ footer{color:var(--soft);font-size:13px;text-align:center;margin-top:40px}
    const k=await crypto.subtle.importKey("raw",new TextEncoder().encode(em+":"+pw),"PBKDF2",false,["deriveBits"]);
    const salt=new Uint8Array(BT_AUTH.salt.match(/../g).map(h=>parseInt(h,16)));
    const h=hex(await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt,iterations:BT_AUTH.it},k,256));
-   if(h===BT_AUTH.hash){try{localStorage.setItem("bt-auth",h)}catch(_){}document.documentElement.classList.add("authok")}
+   if(h===BT_AUTH.hash){try{if(document.getElementById("gR").checked)localStorage.setItem("bt-auth",h);else{localStorage.removeItem("bt-auth");sessionStorage.setItem("bt-auth",h)}}catch(_){}document.documentElement.classList.add("authok")}
    else er.textContent="Email ya password galat hai."}catch(x){er.textContent="Login nahi ho saka: "+x.message}
   bt.textContent="Login"}})();</script>
 
