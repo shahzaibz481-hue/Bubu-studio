@@ -16,7 +16,7 @@
     "tiktok3": "munna-broken-crown-933",
     "tiktok4": "munna-lost-yoyo-34"
    },
-   "status": "approved",
+   "status": "published",
    "thumb": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261213tt/thumb.jpg",
    "sheet": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261213tt/review.png",
    "topics": {
@@ -71,6 +71,12 @@
    },
    "why": {
     "tiktok": "TikTok Shorts"
+   },
+   "tt_links": {
+    "tiktok1": "scheduled:b8877c55-af94-4bc0-a73c-8843ad37b00f",
+    "tiktok2": "scheduled:d447bc2c-8401-4fee-97e1-49f95095430d",
+    "tiktok3": "scheduled:0560c5f8-a8dc-4ab4-b2cd-7249e94f39c8",
+    "tiktok4": "scheduled:172cb9ed-4ec5-457a-924a-a1bfa554135f"
    }
   },
   {
@@ -81,7 +87,7 @@
     "short1": "munna-series-cake_chor-3-643",
     "short2": "munna-series-cake_chor-4-656"
    },
-   "status": "approved",
+   "status": "published",
    "thumb": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261213/thumb.jpg",
    "sheet": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261213/review.png",
    "topics": {
@@ -130,6 +136,16 @@
     "main": "https://facebook.com/1947558986597886",
     "short1": "https://facebook.com/1925842318829898",
     "short2": "https://facebook.com/959666957096751"
+   },
+   "links": {
+    "main": "https://www.youtube.com/watch?v=V8yQ1vbkeYU",
+    "short1": "https://www.youtube.com/watch?v=GItXIjCJ3OI",
+    "short2": "https://www.youtube.com/watch?v=KwcshKkoypk"
+   },
+   "tt_links": {
+    "main": "scheduled:d52aa8a8-ad5f-403b-97e9-b7dfef854e52",
+    "short1": "scheduled:d267a1ad-6eaa-448c-aaa5-87ae4b520dc3",
+    "short2": "scheduled:3e68770e-cc7a-4a39-b050-c18a884be067"
    }
   },
   {
