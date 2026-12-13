@@ -7,7 +7,7 @@ import os
 import subprocess
 import tempfile
 
-from . import gh_approval, publish, tiktok
+from . import gh_approval, instagram, publish, tiktok
 from .daily import CONFIG, HISTORY, PKT, STATE, load, make_batch, save
 
 
@@ -140,7 +140,29 @@ def extras(batch):
         msg += "\n\n" + facebook_batch(batch)
     if "tiktok" in plats and tiktok.connected():
         msg += "\n\n" + tiktok_batch(batch)
+    if "instagram" in plats and instagram.enabled():
+        msg += "\n\n" + instagram_batch(batch)
     return msg
+
+
+def instagram_batch(batch):
+    """Instagram (owner, 13 Dec 2026): the approved videos wait in the batch's queue and the hourly Instagram
+    workflow posts each one at its clock time (the same times as YouTube / Facebook, or the owner's edited ones)."""
+    try:
+        instagram.account()  # linked and allowed? (otherwise nothing is queued)
+    except Exception as e:
+        return f"**Instagram:** abhi connect nahi ({str(e)[:160]})"
+    try:
+        cfg = load(CONFIG, {})
+        edited = dashboard_items(batch)
+        times = dict(cfg.get("times", {}))
+        times.update({k: v["time"] for k, v in edited.items() if v.get("time")})
+        keys = [k for k in edited if k in instagram.KEYS] or ["main", "short1", "short2"]
+        when = schedule(times, keys)
+        q = instagram.queue(batch, when)
+        return "**Instagram:** " + ", ".join(f"{k} → {when[k].strftime('%d %b %I:%M %p')} PKT" for k in q)
+    except Exception as e:
+        return f"**Instagram** ❌ {str(e)[:200]}"
 
 
 def dashboard_items(batch):
