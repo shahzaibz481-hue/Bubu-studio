@@ -206,6 +206,32 @@ def test_living_room_has_one_rug():
     assert '"_rug"' not in living, "the living room makes its own rug again (room() already lays one)"
 
 
+
+def test_daily_stats_calculations():
+    """13 Dec: yesterday vs the day before, 7-day growth, best video, missing days never counted as zero,
+    unavailable platforms keep their reason, posting status per platform."""
+    from bot import daily_stats as D
+    def yt(views, subs, vids):
+        return {"available": True, "followers": subs, "views_total": views,
+                "videos": {k: {"title": k, "views": v, "short": k.startswith("s")} for k, v in vids.items()}}
+    days = {}
+    base = __import__("datetime").date(2026, 11, 20)
+    for i in range(22):
+        d = (base + __import__("datetime").timedelta(days=i)).isoformat()
+        days[d] = {"youtube": yt(1000 + 100 * i, 10 + i, {"s1": 10 * i, "long1": 90 * i}),
+                   "tiktok": {"available": False, "reason": "not connected"}}
+    hist = {"days": days}
+    s = D.platform_summary(hist, "youtube", "2026-12-12")
+    assert s["yesterday"]["date"] == "2026-12-11" and s["yesterday"]["views"] == 100 and s["yesterday"]["new_followers"] == 1, s["yesterday"]
+    assert s["yesterday"]["shorts_views"] == 10 and s["yesterday"]["long_views"] == 90, s["yesterday"]
+    assert s["best_video_yesterday"]["id"] == "long1", s.get("best_video_yesterday")
+    assert s["last_7_days"]["views"] == 700 and s["last_7_days"]["views_growth_pct"] == 0.0, s["last_7_days"]
+    del hist["days"]["2026-12-10"]  # a missing day: yesterday's gain is unknown, not zero
+    s = D.platform_summary(hist, "youtube", "2026-12-12")
+    assert s["yesterday"]["views"] is None, s["yesterday"]
+    t = D.platform_summary(hist, "tiktok", "2026-12-12")
+    assert not t["available"] and "not connected" in (t["reason"] or ""), t
+
 TESTS = [v for k, v in list(globals().items()) if k.startswith("test_")]
 
 if __name__ == "__main__":

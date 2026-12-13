@@ -168,6 +168,7 @@ h1 br{display:none}h1 em{font-style:normal;color:var(--soft);font-weight:400;mar
 .vs.public{background:rgba(43,166,64,.18);color:#4ade80}.vs.sched{background:rgba(62,166,255,.16);color:#60b4ff}.vs.bad{background:rgba(255,78,69,.18);color:#ff7a72}
 :root[data-theme=light] .vs.public{color:#137a2a}:root[data-theme=light] .vs.sched{color:#065fd4}:root[data-theme=light] .vs.bad{color:#c00}
 .c-mon{grid-column:span 12}.gbar{margin:8px 0}.gbar .t{display:flex;justify-content:space-between;font-size:13px}.gbar .b{height:10px;border-radius:5px;background:var(--s2);overflow:hidden}.gbar .b i{display:block;height:100%;background:linear-gradient(90deg,#ff4d8b,#ffb703)}
+.c-day{grid-column:span 12}.dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:8px}.dbox{background:var(--s2);border-radius:12px;padding:12px}.dbox h5{margin:0 0 6px;font-size:14px}.dbox .n{font-size:26px;font-weight:700}.dbox .s{font-size:12px;color:var(--soft)}.up{color:#0a7a33}.down{color:#b00020}.dfoot{margin-top:10px;font-size:13px;line-height:1.6}
 .c-live{grid-column:span 12;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1.4fr);gap:16px;align-items:center}
 .live-n{font:700 clamp(40px,5vw,56px)/1 Roboto,system-ui;letter-spacing:-1.5px;font-variant-numeric:tabular-nums}
 .delta{display:inline-flex;align-items:center;gap:4px;margin-top:8px;font-weight:500;font-size:12px;padding:4px 8px;border-radius:4px;background:rgba(43,166,64,.16);color:#4ade80}
@@ -447,6 +448,11 @@ html.mini .side .bdg{position:absolute;margin:0;transform:translate(10px,-16px)}
    <ul class="plan" id="sayPlan"></ul>
    <div class="sayact"><span class="saymsg" id="sayMsg"></span><button type="button" id="sayKey">🔑 Connect once</button><button type="button" class="go" id="sayGo" hidden>✓ Yes, do it</button></div>
   </section>
+  <section class="card c-day" id="dayCard" data-sec="home" hidden>
+   <div class="label">📊 Views, followers &amp; posting · yesterday <span id="dayUpd" style="margin-left:auto;color:var(--soft);font-weight:400"></span></div>
+   <div class="dgrid" id="dayGrid"></div>
+   <div class="dfoot" id="dayFoot"></div>
+  </section>
   <section class="card c-main" data-sec="home">
    <div class="label"><span class="status s-waiting" id="statusPill"><i></i>Loading…</span><span id="dayTitle"></span></div>
    <div class="player"><video id="mainVideo" controls preload="metadata" playsinline></video></div>
@@ -681,6 +687,31 @@ const loadMon=()=>Promise.all([fetch("monetization.json?"+Date.now()).then(r=>r.
   $("monFind").innerHTML=(g.findings||[]).map(f=>`<li>${esc(f)}</li>`).join("");
 }).catch(()=>{});
 loadMon();
+/* daily views, followers and posting status (Dec 13): docs/daily_stats.json, made by bot/daily_stats.py */
+const loadDay=()=>fetch("daily_stats.json?"+Date.now()).then(r=>r.ok?r.json():null).then(d=>{
+  if(!d||!d.platforms)return;$("dayCard").hidden=false;$("dayUpd").textContent="updated "+d.made;
+  const num=v=>v==null?"—":nf(v),chg=v=>v==null?"":`<span class="${v>=0?"up":"down"}">${v>=0?"▲":"▼"} ${Math.abs(v)}%</span>`;
+  const names={youtube:"▶ YouTube",tiktok:"♪ TikTok",instagram:"📸 Instagram"};
+  const post=d.posting||{};
+  const box=(p,x)=>{const y=x.yesterday||{},w=x.last_7_days||{},ps=post[p]||{};
+    const st=ps.state?`<div class="s">Posting today: <b>${esc(ps.state)}</b>${ps.of?` (${ps.done}${ps.scheduled?" + "+ps.scheduled+" scheduled":""} of ${ps.of})`:""}</div>`:"";
+    if(!x.available&&!x.yesterday)return `<div class="dbox"><h5>${names[p]}</h5><div class="s">${esc(x.reason||"not connected")}</div>${st}</div>`;
+    return `<div class="dbox"><h5>${names[p]}</h5><div class="n">${num(y.views)}</div><div class="s">views yesterday ${chg(x.views_change_pct)}</div>
+      ${p==="youtube"&&y.shorts_views!=null?`<div class="s">Shorts ${num(y.shorts_views)} · long ${num(y.long_views)}</div>`:""}
+      <div class="s">Followers <b>${num(x.followers)}</b> · new yesterday ${y.new_followers==null?"—":(y.new_followers>=0?"+":"")+nf(y.new_followers)}</div>
+      ${["likes","comments","shares"].filter(k=>y[k]!=null).map(k=>`<span class="s">${k} +${nf(y[k])} </span>`).join("")}
+      <div class="s">Last 7 days: ${w&&w.views!=null?nf(w.views)+" views "+chg(w.views_growth_pct):"not enough days yet"}</div>
+      ${x.available?"":`<div class="s">⚠ ${esc(x.reason||"")} (last data ${esc(x.updated||"")})</div>`}${st}</div>`};
+  $("dayGrid").innerHTML=["youtube","tiktok","instagram"].map(p=>box(p,d.platforms[p]||{})).join("");
+  const b=d.best_video_yesterday,f=[];
+  f.push(`<b>Total views yesterday:</b> ${num(d.total_views_yesterday)} <span class="s">(${esc((d.total_counts||[]).join(", ")||"no platform")})</span>`);
+  if(b)f.push(`<b>Best video yesterday:</b> ${esc(b.title||b.id)} · ${nf(b.views)} views (${esc(b.platform)})`);
+  const bad=["youtube","tiktok","instagram"].flatMap(p=>((post[p]||{}).failed||[]).map(k=>p+" "+k)),pend=["youtube","tiktok","instagram"].flatMap(p=>((post[p]||{}).pending||[]).map(k=>p+" "+k));
+  if(post.waiting_for_approve&&post.waiting_for_approve.length)f.push(`⏳ Waiting for your Approve: ${esc(post.waiting_for_approve.join(", "))}`);
+  if(bad.length)f.push(`❌ Failed: ${esc(bad.join(", "))}`);if(pend.length)f.push(`… Pending: ${esc(pend.join(", "))}`);
+  $("dayFoot").innerHTML=f.join("<br>");
+}).catch(()=>{});
+loadDay();setInterval(loadDay,300000);
 /* channel health: every upload + automatic alerts */
 const pkt=t=>new Date(t).toLocaleString("en-GB",{timeZone:"Asia/Karachi",day:"numeric",month:"short",hour:"numeric",minute:"2-digit",hour12:true});
 const loadHealth=()=>Promise.all([fetch("channel_audit.json?"+Date.now()).then(r=>r.ok?r.json():null),fetch("batches.json?"+Date.now()).then(r=>r.ok?r.json():null).catch(()=>null)]).then(([a,bd])=>{

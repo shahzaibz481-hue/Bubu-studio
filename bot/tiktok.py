@@ -180,3 +180,42 @@ def post_batch(items, files_dir):
         except Exception as e:
             report.append(f"• {it['key']} ❌ {str(e)[:200]}")
     return links, report
+
+
+# ------------------------------------------------------------------ free stats (Display API, Dec 13)
+STATS_SCOPES = ("user.info.stats", "video.list")
+
+
+def has_stats():
+    """Connected with the read scopes (docs/tiktok.html asks for them since 13 Dec 2026)."""
+    try:
+        sc = _load().get("scope") or ""
+        return connected() and all(x in sc for x in STATS_SCOPES)
+    except Exception:
+        return False
+
+
+def stats(max_videos=60):
+    """Account counters and every recent video's lifetime counters (TikTok's free Display API).
+    -> {"followers", "likes", "videos", "video_views", "items": [{id, title, views, likes, comments, shares, created}]}"""
+    token = access_token()
+    h = {"Authorization": f"Bearer {token}"}
+    u = requests.get(f"{API}/user/info/", headers=h, timeout=60,
+                     params={"fields": "follower_count,following_count,likes_count,video_count,display_name"}).json()
+    user = (u.get("data") or {}).get("user") or {}
+    items, cursor = [], None
+    while len(items) < max_videos:
+        body = {"max_count": 20}
+        if cursor:
+            body["cursor"] = cursor
+        r = requests.post(f"{API}/video/list/", headers=dict(h, **{"Content-Type": "application/json"}), json=body, timeout=60,
+                          params={"fields": "id,title,create_time,view_count,like_count,comment_count,share_count"}).json()
+        d = r.get("data") or {}
+        for v in d.get("videos", []):
+            items.append({"id": v.get("id"), "title": v.get("title", ""), "views": v.get("view_count", 0), "likes": v.get("like_count", 0),
+                          "comments": v.get("comment_count", 0), "shares": v.get("share_count", 0), "created": v.get("create_time")})
+        if not d.get("has_more"):
+            break
+        cursor = d.get("cursor")
+    return {"followers": user.get("follower_count"), "likes": user.get("likes_count"), "videos": user.get("video_count"),
+            "video_views": sum(int(v["views"] or 0) for v in items), "items": items}

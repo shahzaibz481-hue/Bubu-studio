@@ -41,7 +41,7 @@ document.getElementById("go").onclick = () => {
   store.set("tt_state", state);
   const u = new URL("https://www.tiktok.com/v2/auth/authorize/");
   u.searchParams.set("client_key", key);
-  u.searchParams.set("scope", "user.info.basic,video.publish,video.upload");
+  u.searchParams.set("scope", "user.info.basic,user.info.stats,video.list,video.publish,video.upload");  // Dec 13: + daily stats (free)
   u.searchParams.set("response_type", "code");
   u.searchParams.set("redirect_uri", redirect);
   u.searchParams.set("state", state);

@@ -138,8 +138,8 @@ def extras(batch):
     msg, plats = "", load(CONFIG, {}).get("platforms", [])
     if "facebook" in plats and publish.enabled("facebook"):
         msg += "\n\n" + facebook_batch(batch)
-    if "tiktok" in plats and tiktok.connected():
-        msg += "\n\n" + tiktok_batch(batch)
+    if "tiktok" in plats and tiktok.connected() and load(CONFIG, {}).get("tiktok_post_from_github", False):
+        msg += "\n\n" + tiktok_batch(batch)  # Dec 13: off by default: vidIQ posts TikTok; the GitHub token is for stats
     if "instagram" in plats and instagram.connected():
         msg += "\n\n" + instagram_batch(batch)
     return msg
@@ -239,7 +239,7 @@ def run_github():
         set_status(batch, "publishing")
         gh_approval.comment(number, "⏳ Upload ho raha hai...")
         report, ok = publish_batch(batch)
-        if "tiktok" in load(CONFIG, {}).get("platforms", []) and tiktok.connected():
+        if "tiktok" in load(CONFIG, {}).get("platforms", []) and tiktok.connected() and load(CONFIG, {}).get("tiktok_post_from_github", False):
             report += "\n\n" + tiktok_batch(batch)
         state2 = load(STATE, {"offset": 0, "batches": {}})
         state2["batches"].setdefault(batch, {})["status"] = "published" if ok else "waiting"

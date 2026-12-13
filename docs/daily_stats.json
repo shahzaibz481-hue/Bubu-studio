@@ -1,0 +1,92 @@
+{
+ "made": "2026-12-14 00:03 PKT",
+ "today": "2026-12-14",
+ "platforms": {
+  "youtube": {
+   "available": true,
+   "reason": null,
+   "updated": "2026-12-13T18:27:28Z",
+   "followers": 33,
+   "yesterday": {
+    "date": "2026-12-13",
+    "views": 177,
+    "new_followers": -1,
+    "followers": 33
+   },
+   "day_before": {
+    "date": "2026-12-12",
+    "views": 622,
+    "new_followers": 1
+   },
+   "views_change_pct": -71.5,
+   "last_7_days": {
+    "views": 6876,
+    "new_followers": 7,
+    "note": "no data from 2026-11-29 to compare with yet"
+   },
+   "last_30_days": null
+  },
+  "tiktok": {
+   "available": false,
+   "reason": "TikTok is posted through vidIQ; for free stats connect TikTok once from docs/tiktok.html (read permissions user.info.stats + video.list)",
+   "updated": null,
+   "followers": null,
+   "note": "no complete day saved yet"
+  },
+  "instagram": {
+   "available": false,
+   "reason": "Instagram is posted through vidIQ; for free stats connect it once from docs/instagram.html (with the insights permission)",
+   "updated": null,
+   "followers": null,
+   "note": "no complete day saved yet"
+  }
+ },
+ "total_views_yesterday": 177,
+ "total_counts": [
+  "youtube"
+ ],
+ "best_video_yesterday": null,
+ "posting": {
+  "date": "2026-12-13",
+  "batches": [
+   "20261213tt",
+   "20261213"
+  ],
+  "waiting_for_approve": [],
+  "youtube": {
+   "state": "posted",
+   "done": 3,
+   "scheduled": 0,
+   "of": 3,
+   "failed": [],
+   "pending": [],
+   "links": {
+    "20261213:main": "https://www.youtube.com/watch?v=V8yQ1vbkeYU",
+    "20261213:short1": "https://www.youtube.com/watch?v=GItXIjCJ3OI",
+    "20261213:short2": "https://www.youtube.com/watch?v=KwcshKkoypk"
+   }
+  },
+  "tiktok": {
+   "state": "scheduled",
+   "done": 0,
+   "scheduled": 7,
+   "of": 7,
+   "failed": [],
+   "pending": [],
+   "links": {}
+  },
+  "instagram": {
+   "state": "posted",
+   "done": 3,
+   "scheduled": 0,
+   "of": 3,
+   "failed": [],
+   "pending": [],
+   "links": {
+    "20261213:short1": "https://www.instagram.com/reel/Dg5YYskz4Q8/",
+    "20261213:short2": "https://www.instagram.com/reel/Dg5YbRxBXBs/",
+    "20261213:main": "https://www.instagram.com/reel/Dg5YfXQBpQ_/"
+   }
+  }
+ }
+}
