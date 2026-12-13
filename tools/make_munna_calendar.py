@@ -41,6 +41,10 @@ def pools(r):
     return mains, shorts
 
 
+LEARN = {"count", "healthy", "plant", "tidy"}  # Shorts that teach (numbers, healthy food, patience, habits)
+LEARN_DAYS = (0, 2, 4)  # Monday, Wednesday, Friday; the other 4 days are plain stories
+
+
 def build(start, days, seed=2026):
     r = random.Random(seed)
     mains, shorts = pools(r)
@@ -55,6 +59,8 @@ def build(start, days, seed=2026):
         last_main[main] = i; prev_pat = pattern(main)
         day_shorts, pats = [], set()
         cands = sorted(shorts, key=lambda k: (last_short.get(k, -999), r.random()))
+        if d.weekday() in LEARN_DAYS:  # owner (13 Dec): learning videos 3 days a week: the first Short teaches something
+            cands = sorted(cands, key=lambda k: 0 if pattern(k) in LEARN else 1)
         for k in cands:
             if i - last_short.get(k, -999) < 21 or pattern(k) in pats:
                 continue

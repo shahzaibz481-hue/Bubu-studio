@@ -173,6 +173,8 @@ HOOKS = {
     "umbrella": ("बारिश आ गई! और छाता सिर्फ़ एक! अब?", "بارش آ گئی! اور چھتری صرف ایک! اب؟"),
     "thanks": ("ये {T} तो बहुत भारी {tha}! मुन्ना अकेले उठा पाएगी?", "یہ {T} تو بہت بھاری {tha}! منا اکیلے اٹھا پائے گی؟"),
     "healthy": ("मामा इतना थका हुआ क्यों है? क्या खाने से ताक़त आएगी?", "ماما اتنا تھکا ہوا کیوں ہے؟ کیا کھانے سے طاقت آئے گی؟"),
+    "fair": ("एक {T}, दो टुकड़े... बड़ा वाला किसका?", "ایک {T}، دو ٹکڑے... بڑا والا کس کا؟"),
+    "choice": ("कोई नहीं देख रहा... मुन्ना क्या करेगी?", "کوئی نہیں دیکھ رہا... منا کیا کرے گی؟"),
 }
 HOOKS_BY_CAT = {"manners": HOOKS["sorry"], "sharing": HOOKS["share"], "counting": HOOKS["count"], "magic": HOOKS["magic"]}
 HOOK_ANY = ("रुको! देखो आज मुन्ना और मामा के साथ क्या हुआ!", "رکو! دیکھو آج منا اور ماما کے ساتھ کیا ہوا!")
@@ -975,7 +977,7 @@ TITLE_EMOJI = {"manners": "😢", "sharing": "🤝", "counting": "🔢", "magic"
                "animals": "🐶", "colours": "🌈", "lost-and-found": "😱", "patience": "🌱", "good-habits": "🧹",
                "animal-adventure": "🐶", "treasure-hunt": "🗺️", "magic-adventure": "✨", "friendship-race": "🏁",
                "funny-ghost": "👻", "funny-mystery": "🕵️", "funny-animals": "🐼", "funny-magic": "✨", "funny-game": "🙈",
-               "helping": "🤗", "healthy-food": "🥕"}
+               "helping": "🤗", "healthy-food": "🥕", "funny-fair": "😂", "honesty": "🤔"}
 
 
 def _title(story, brand, kind):
@@ -1061,7 +1063,7 @@ IG_CAT_TAG = {"animal-adventure": "#animalcartoon", "animals": "#animalcartoon",
               "counting": "#learningforkids", "healthy-food": "#healthyhabits", "good-habits": "#goodhabits",
               "manners": "#goodmanners", "patience": "#moralstories", "funny-ghost": "#funnycartoon",
               "funny-mystery": "#funnycartoon", "funny-game": "#funnycartoon", "problem-solving": "#moralstories",
-              "lost-and-found": "#moralstories"}
+              "lost-and-found": "#moralstories", "funny-fair": "#funnycartoon", "honesty": "#moralstories"}
 
 
 def platform_captions(story, brand, kind):

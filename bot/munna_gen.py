@@ -279,13 +279,52 @@ def sp_healthy(s):
     s.add([N(*s.moral, who="munna", act="clap")], bg=bg, props=[tp(s, 0.5, size=0.1, motion="bounce")], fx=[[0.3, "confetti", 0.5, 0.3]])
 
 
+# Dec 13 (trend research with vidIQ, Instagram/TikTok breakouts in Hindi/Urdu animation, last 30 days): the animated
+# Reels that broke out were two-kid comedy with a twist (sibling banter, 464K views at 131x the creator's median) and
+# a small dilemma that ends by asking viewers what they would do (2.2M views at 913x). Two original patterns in
+# that shape, for small children: a funny fairness trick, and an honest choice with a comment question.
+def sp_fair(s):
+    """Bobo cuts the treat and keeps the bigger piece; Mishi's rule: the one who cuts chooses last. Fairness."""
+    s.category = "funny-fair"
+    V = info(s.thing)
+    s.title = dict(roman=f"Bada Tukda Kiska? {V['roman']}", hi=f"बड़ा टुकड़ा किसका? {V['hi']}", ur=f"بڑا ٹکڑا کس کا؟ {V['ur']}", thumb="BADA TUKDA?")
+    bg = s.r.choice(IN)
+    s.add([N("मामा ने {T} काटा, और बड़ा टुकड़ा झट से अपना! हीहीही!", "ماما نے {T} کاٹا، اور بڑا ٹکڑا جھٹ سے اپنا! ہی ہی ہی!", who="mama", act="laugh")],
+          bg=bg, props=[tp(s, 0.5, size=0.12)], trans="none", sfx=[[0.6, "pop"]])
+    s.add([N("मुन्ना ने आँखें छोटी कीं... एक मिनट!", "منا نے آنکھیں چھوٹی کیں... ایک منٹ!", who="munna", act="shake")],
+          bg=bg, props=[tp(s, 0.62, size=0.12)])
+    s.add([N("नया नियम! जो काटेगा, वो बाद में चुनेगा!", "نیا اصول! جو کاٹے گا، وہ بعد میں چنے گا!", who="munna", act="nod"),
+           N("अब मामा ने बिल्कुल बराबर काटा! हाहाहा!", "اب ماما نے بالکل برابر کاٹا! ہاہاہا!", who="mama", act="surprised")],
+          bg=bg, props=[tp(s, 0.4, size=0.1), tp(s, 0.6, size=0.1)], sfx=[[0.4, "ding"]], fx=[[0.6, "stars", 0.5, 0.45]], boost=True)
+    s.moral = ("बराबर बाँटो, तो सब ख़ुश! आप क्या करते? कमेंट में बताओ!", "برابر بانٹو، تو سب خوش! آپ کیا کرتے؟ کمنٹ میں بتاؤ!")
+    s.add([N(*s.moral, who="munna", act="clap")], bg=bg, props=[tp(s, 0.4, size=0.1), tp(s, 0.6, size=0.1)])
+
+
+def sp_choice(s):
+    """Mishi finds Bobo's lost thing when nobody is looking: keep it or give it back? She gives it back."""
+    s.category = "honesty"
+    s.title = dict(roman="Aap Kya Karte?", hi="आप क्या करते?", ur="آپ کیا کرتے؟", thumb="AAP KYA KARTE?")
+    bg = s.r.choice(OUT)
+    s.add([N("मुन्ना को घास में एक {pyara} {T} {mila}... मामा {ka}!", "منا کو گھاس میں ایک {pyara} {T} {mila}... ماما {ka}!", who="munna", act="surprised")],
+          bg=bg, props=[tp(s, 0.45, size=0.11, motion="bounce")], trans="none")
+    s.add([N("रख लूँ? या वापस करूँ?", "رکھ لوں؟ یا واپس کروں؟", who="munna", act="shake")],
+          bg=bg, props=[tp(s, 0.45, size=0.11, held_by="munna")], sfx=[[0.5, "boing"]])
+    s.add([N("उधर मामा रो रहा था, {mera} {T} कहाँ {gaya}?", "ادھر ماما رو رہا تھا، {mera} {T} کہاں {gaya}؟", who="mama", act="sad"),
+           N("मुन्ना भागी, ये लो! मामा ख़ुशी से उछल पड़ा!", "منا بھاگی، یہ لو! ماما خوشی سے اچھل پڑا!", who="mama", act="jump")],
+          bg=bg, props=[tp(s, 0.55, size=0.11)], fx=[[1.6, "hearts", 0.5, 0.45]], sfx=[[1.5, "tada"]], boost=True)
+    s.moral = ("सच्चाई सबसे अच्छी! आप क्या करते? कमेंट में बताओ!", "سچائی سب سے اچھی! آپ کیا کرتے؟ کمنٹ میں بتاؤ!")
+    s.add([N(*s.moral, who="munna", act="nod")], bg=bg)
+
+
 SHORT_PATTERNS = {"lost": (sp_lost, TOYS + ["star"]), "share": (sp_share, TOYS), "count": (sp_count, FOOD + ["star", "flower", "balloon", "ball", "car"]),
                   "broken": (sp_broken, ["car", "train", "boat", "plane", "xylophone", "crown", "truck", "bus"]), "magic": (sp_magic, TOYS + SKY),
                   "stuck": (sp_stuck, ["ball", "kite", "balloon", "yoyo", "crown", "plane"]), "gift": (sp_gift, TOYS + FOOD),
                   "animal": (sp_animal, ["apple", "banana", "carrot", "watermelon", "cake"]),
                   "plant": (sp_plant, ["flower", "carrot", "apple", "watermelon"]), "tidy": (sp_tidy, ["car", "train", "kite", "crown", "boat", "plane"]),
                   "thanks": (sp_thanks, ["gift", "watermelon", "xylophone", "boat", "train", "truck", "cake"]),
-                  "healthy": (sp_healthy, ["apple", "banana", "carrot", "watermelon", "orange_fruit"])}
+                  "healthy": (sp_healthy, ["apple", "banana", "carrot", "watermelon", "orange_fruit"]),
+                  "fair": (sp_fair, ["cake", "watermelon", "orange_fruit", "banana"]),
+                  "choice": (sp_choice, ["ball", "kite", "yoyo", "car", "crown", "boat", "train"])}
 
 
 # ====================================================================== main stories (2-3 min)
