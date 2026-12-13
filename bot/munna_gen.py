@@ -14,6 +14,7 @@ saga.FORMS.update({
     "gira": ("गिरा", "गिरी", "گرا", "گری"), "mila": ("मिला", "मिली", "ملا", "ملی"), "raha": ("रहा", "रही", "رہا", "رہی"),
     "tha": ("था", "थी", "تھا", "تھی"), "tuta": ("टूटा", "टूटी", "ٹوٹا", "ٹوٹی"), "apna": ("अपना", "अपनी", "اپنا", "اپنی"),
     "chamka": ("चमका", "चमकी", "چمکا", "چمکی"), "jadui": ("जादुई", "जादुई", "جادوئی", "جادوئی"),
+    "diya": ("दिया", "दी", "دیا", "دی"),
 })
 
 # the things a story can be about (drawable props, sensible for the pattern)
@@ -244,11 +245,47 @@ def sp_tidy(s):
     s.add([N(*s.moral, who="mama", act="nod")], bg=bg, props=[box_()], fx=[[0.3, "hearts", 0.5, 0.4]])
 
 
+def sp_thanks(s):
+    """Dec 13: Munna cannot carry the thing alone, Mama helps, she says thank you (and he says it back)."""
+    s.category = "helping"
+    s.title = dict(roman="Shukriya Mama!", hi="शुक्रिया मामा!", ur="شکریہ ماما!", thumb="SHUKRIYA!")
+    bg = s.r.choice(OUT)
+    s.add([N("मुन्ना {T} ले जा रही थी, पर वो बहुत भारी {tha}!", "منا {T} لے جا رہی تھی، پر وہ بہت بھاری {tha}!", who="munna", act="walk")],
+          bg=bg, props=[tp(s, 0.4, size=0.12, held_by="munna")], trans="none", cam={"zoom": [1.12, 1.0], "focus": [0.5, 0.6]})
+    s.add([N("धप! {T} नीचे {gira}। मुन्ना थक के बैठ गई।", "دھپ! {T} نیچے {gira}۔ منا تھک کے بیٹھ گئی۔", who="munna", act="sad")],
+          bg=bg, props=[tp(s, 0.45, size=0.12)], sfx=[[0.3, "drop"]])
+    s.add([N("तभी मामा भागा आया, चलो मिल के उठाते हैं!", "تبھی ماما بھاگا آیا، چلو مل کے اٹھاتے ہیں!", who="mama", act="jump"),
+           M("शुक्रिया मामा!", "شکریہ ماما!", "clap")],
+          bg=bg, props=[tp(s, 0.5, size=0.12, motion="bounce")], fx=[[0.6, "hearts", 0.5, 0.4]], sfx=[[0.5, "twinkle"]], boost=True)
+    s.moral = ("कोई मदद करे, तो शुक्रिया ज़रूर बोलो!", "کوئی مدد کرے، تو شکریہ ضرور بولو!")
+    s.add([N(*s.moral, who="mama", act="nod")], bg=bg, props=[tp(s, 0.5, size=0.12)])
+
+
+def sp_healthy(s):
+    """Dec 13: Mama only wants sweets and is tired; Munna's fruit gives him energy to play again."""
+    s.category = "healthy-food"
+    V = info(s.thing)
+    fem = V["g_ur"] == "f"
+    s.title = dict(roman=f"Taqat {roman_g(s.thing, 'Wala', 'Wali')} {V['roman']}", hi=f"ताक़त {'वाली' if fem else 'वाला'} {V['hi']}",
+                   ur=f"طاقت {'والی' if fem else 'والا'} {V['ur']}", thumb="TAQAT!")
+    bg = s.r.choice(OUT)
+    s.add([N("मामा ने बहुत सारी टॉफ़ियाँ खाईं, और अब वो थक के लेट गया!", "ماما نے بہت ساری ٹافیاں کھائیں، اور اب وہ تھک کے لیٹ گیا!", who="mama", act="sad")],
+          bg=bg, trans="none", cam={"zoom": [1.12, 1.0], "focus": [0.5, 0.6]})
+    s.add([N("मुन्ना ने उसे {T} {diya}। खाओ, इसमें ताक़त है!", "منا نے اسے {T} {diya}۔ کھاؤ، اس میں طاقت ہے!", who="munna", act="nod")],
+          bg=bg, props=[tp(s, 0.45, size=0.1, held_by="munna")], sfx=[[0.4, "ding"]])
+    s.add([N("कुरकुर, कुरकुर! और मामा फिर से उछलने लगा!", "کرکر، کرکر! اور ماما پھر سے اچھلنے لگا!", who="mama", act="jump")],
+          bg=bg, fx=[[0.5, "stars", 0.5, 0.45]], sfx=[[0.6, "boing"]], boost=True)
+    s.moral = ("फल और सब्ज़ी खाओ, मज़बूत बन जाओ!", "پھل اور سبزی کھاؤ، مضبوط بن جاؤ!")
+    s.add([N(*s.moral, who="munna", act="clap")], bg=bg, props=[tp(s, 0.5, size=0.1, motion="bounce")], fx=[[0.3, "confetti", 0.5, 0.3]])
+
+
 SHORT_PATTERNS = {"lost": (sp_lost, TOYS + ["star"]), "share": (sp_share, TOYS), "count": (sp_count, FOOD + ["star", "flower", "balloon", "ball", "car"]),
                   "broken": (sp_broken, ["car", "train", "boat", "plane", "xylophone", "crown", "truck", "bus"]), "magic": (sp_magic, TOYS + SKY),
                   "stuck": (sp_stuck, ["ball", "kite", "balloon", "yoyo", "crown", "plane"]), "gift": (sp_gift, TOYS + FOOD),
                   "animal": (sp_animal, ["apple", "banana", "carrot", "watermelon", "cake"]),
-                  "plant": (sp_plant, ["flower", "carrot", "apple", "watermelon"]), "tidy": (sp_tidy, ["car", "train", "kite", "crown", "boat", "plane"])}
+                  "plant": (sp_plant, ["flower", "carrot", "apple", "watermelon"]), "tidy": (sp_tidy, ["car", "train", "kite", "crown", "boat", "plane"]),
+                  "thanks": (sp_thanks, ["gift", "watermelon", "xylophone", "boat", "train", "truck", "cake"]),
+                  "healthy": (sp_healthy, ["apple", "banana", "carrot", "watermelon", "orange_fruit"])}
 
 
 # ====================================================================== main stories (2-3 min)

@@ -171,6 +171,8 @@ HOOKS = {
     "stars": ("रात को आसमान में कितने तारे हैं? गिनें?", "رات کو آسمان میں کتنے تارے ہیں؟ گنیں؟"),
     "balloons": ("इतने सारे गुब्बारे! कौन सा रंग किसका?", "اتنے سارے غبارے! کون سا رنگ کس کا؟"),
     "umbrella": ("बारिश आ गई! और छाता सिर्फ़ एक! अब?", "بارش آ گئی! اور چھتری صرف ایک! اب؟"),
+    "thanks": ("ये {T} तो बहुत भारी {tha}! मुन्ना अकेले उठा पाएगी?", "یہ {T} تو بہت بھاری {tha}! منا اکیلے اٹھا پائے گی؟"),
+    "healthy": ("मामा इतना थका हुआ क्यों है? क्या खाने से ताक़त आएगी?", "ماما اتنا تھکا ہوا کیوں ہے؟ کیا کھانے سے طاقت آئے گی؟"),
 }
 HOOKS_BY_CAT = {"manners": HOOKS["sorry"], "sharing": HOOKS["share"], "counting": HOOKS["count"], "magic": HOOKS["magic"]}
 HOOK_ANY = ("रुको! देखो आज मुन्ना और मामा के साथ क्या हुआ!", "رکو! دیکھو آج منا اور ماما کے ساتھ کیا ہوا!")
@@ -881,7 +883,8 @@ def title(story, brand, kind):
 TITLE_EMOJI = {"manners": "😢", "sharing": "🤝", "counting": "🔢", "magic": "✨", "problem-solving": "😱", "friendship": "💖",
                "animals": "🐶", "colours": "🌈", "lost-and-found": "😱", "patience": "🌱", "good-habits": "🧹",
                "animal-adventure": "🐶", "treasure-hunt": "🗺️", "magic-adventure": "✨", "friendship-race": "🏁",
-               "funny-ghost": "👻", "funny-mystery": "🕵️", "funny-animals": "🐼", "funny-magic": "✨", "funny-game": "🙈"}
+               "funny-ghost": "👻", "funny-mystery": "🕵️", "funny-animals": "🐼", "funny-magic": "✨", "funny-game": "🙈",
+               "helping": "🤗", "healthy-food": "🥕"}
 
 
 def _title(story, brand, kind):
