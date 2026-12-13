@@ -126,15 +126,15 @@ def prepare(path, out_dir):
 
 
 def caption(title, description, limit=2200):
-    """Title, the story text, and at most 30 hashtags (Instagram's limit)."""
+    """Title, the story text, and at most 5 hashtags (Instagram's limit per Reel since Dec 2025)."""
     tags = re.findall(r"#\w+", description)
     body = re.sub(r"#\w+", "", description).strip()
     body = re.sub(r"\n{3,}", "\n\n", body)
     keep = []
-    for t in tags + ["#reels", "#kidsreels", "#cartoon"]:
+    for t in tags + ["#kidscartoon", "#cartoonforkids"]:
         if t.lower() not in (k.lower() for k in keep):
             keep.append(t)
-    tag = " ".join(keep[:30])
+    tag = " ".join(keep[:5])
     text = f"{title}\n\n{body}"
     return (text[: max(0, limit - len(tag) - 2)].rstrip() + "\n\n" + tag).strip()
 
