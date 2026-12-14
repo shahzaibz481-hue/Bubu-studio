@@ -1,9 +1,9 @@
 {
- "ran": "2026-12-14T20:11+05:00",
+ "ran": "2026-12-14T21:01+05:00",
  "machine": "2 CPUs",
  "passed": 65,
  "total": 65,
- "seconds": 50,
+ "seconds": 24,
  "scenarios": [
   {
    "scenario": "static",
@@ -118,7 +118,7 @@
   {
    "scenario": "modes",
    "what": "Operating modes, recovery, 3D->2D fallback",
-   "seconds": 45,
+   "seconds": 24,
    "conditions": {
     "BUBU_NETGUARD": "ai"
    },
@@ -249,7 +249,7 @@
   {
    "scenario": "day",
    "what": "A whole day: no AI, no internet, no Edge voice, no trend sources, 1 CPU / 2 GB",
-   "seconds": 2930,
+   "seconds": 2808,
    "conditions": {
     "BUBU_NETGUARD": "offline",
     "BUBU_OFFLINE": "1",
@@ -322,7 +322,7 @@
     {
      "check": "Short rendered in 3D (Blender, offline, limited preset)",
      "ok": true,
-     "detail": "2884s render; fallbacks: []"
+     "detail": "2772s render; fallbacks: []"
     },
     {
      "check": "picture size is recorded honestly",
@@ -407,7 +407,7 @@
     {
      "check": "_timing",
      "ok": true,
-     "detail": "whole offline day in 2930s"
+     "detail": "whole offline day in 2808s"
     }
    ]
   }

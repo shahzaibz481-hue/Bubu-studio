@@ -1,86 +1,95 @@
-# Bubu Studio: AI ke baghair (Phase 21, 14 Dec 2026)
+# Bubu Studio: final architecture aur test report (Phase 21, 14 Dec 2026)
 
-**Asal baat:** Bubu Studio roz ki videos banane ke liye Claude, ChatGPT, Gemini ya kisi bhi AI ka mohtaj nahi.
-Saara kaam aap ki apni repository mein, GitHub Actions par (free) chalta hai. Claude ya ChatGPT uninstall ho jayein,
-subscription khatam ho jaye, credits zero ho jayein: videos phir bhi roz banengi aur dashboard par Approve ke liye aayengi.
+Branch: `phase21-ai-free`. **Main mein merge nahi hua**: aap ki manzoori ke baad hi hoga.
 
-**Posting waise hi hai jaise pehle thi (aap ka faisla, 14 Dec):** YouTube, TikTok aur Instagram vidIQ ki *free limit*
-se (vidIQ ke credits kabhi kharch nahi hote), aur Facebook seedha Facebook API se. Is phase mein posting ko bilkul
-nahi chheda gaya.
-
-Aap ka roz ka kaam: **Dashboard kholein → video dekhein → Approve.**
+**Asal baat:** Bubu Studio posting ke siwa sab kuch khud karta hai, kisi AI ke baghair. vidIQ sirf ek **free
+posting connection** hai (YouTube, TikTok, Instagram). Facebook apne Facebook API se. Aap ka kaam: **Dashboard →
+video dekhein → Approve.**
 
 ---
 
-## Kya kya AI ke baghair chalta hai
+## 1. Studio: sab kuch khud, AI ke baghair
 
 | Kaam | Kaun karta hai | AI? |
 |---|---|---|
-| Roz ka plan, topic | `bot/munna.py` plan_day (calendar + research + history) | Nahi |
-| Research | `bot/munna_research.py` (YouTube ka free Data API + hamare apne views). Internet na ho to purana saved data, **"CACHED from <date>"** likh kar | Nahi |
-| Kahani + script | `bot/munna_gen.py` + `bot/munna.py`: 23 story shapes × cheezein × janwar, har slot Hindi + Urdu mein | Nahi |
-| Kahani dobara na aaye | 14 din tak wahi kahani nahi; ek batch mein ek shape sirf ek dafa; 2 din tak wahi shape aaram karti hai; 30 din tak wahi title nahi; agar kisi kahani ki 70% lines haal hi ki kisi kahani jaisi hon to approval card par note | Nahi |
-| Awaaz | Edge voice → Piper (offline) → eSpeak NG (offline) → awaaz nahi to video "subtitle-led" (alfaaz tasveer mein) aur card par saaf note | Nahi |
-| 3D video | Blender (bpy) + 20 free machines; fail ho to 2D engine, card par note | Nahi |
-| Subtitles | Hindi + Urdu SRT, har video ke saath | Nahi |
-| Captions + hashtags | YouTube, TikTok, Instagram (sirf 5 hashtags), **Facebook (naya)**, sab kahani se | Nahi |
-| Quality check | `bot/review.py`: video (size, sound, black frames...) + text (khaali `{T}` slot, jhoota "4K" ya "trending" dawa) | Nahi |
-| Approval | Dashboard ka Approve button → GitHub issue → `bot/approvals.py` | Nahi |
-| Posting | vidIQ free limit (YouTube/TikTok/Instagram) + Facebook API | Waise hi (aap ka faisla) |
+| Trend research | `bot/growth.py`: YouTube ki free search suggestions (roz, bina key ke, GitHub par live check hua) + `bot/munna_research.py`: hamari apni videos ke views, aur hafte ki top Hindi/Urdu kids videos (free YouTube Data API: **YT_API_KEY secret abhi nahi laga**, neeche dekhein). Internet na ho to saved data, "CACHED from <date>" likh kar | Nahi |
+| Kahani, script, scenes | `bot/munna_gen.py` + `bot/munna.py`: 23 story shapes × cheezein × janwar, Hindi + Urdu | Nahi |
+| Kahani dobara na aaye | ek batch mein ek shape ek dafa; shape 2 din aaram; title 30 din tak dobara nahi; 70% lines dohrane wali kahani card par flag | Nahi |
+| Awaaz | Edge → Piper (offline) → eSpeak NG (offline) → koi nahi to "subtitle-led" video + card par note | Nahi |
+| 3D video | Blender, 20 free GitHub machines; kamzor machine par chhota preset; 3D fail ho to 2D + note | Nahi |
+| SEO, captions, hashtags | studio khud: YouTube title/description/tags, TikTok caption (#shorts samait), Instagram caption (sirf 5 hashtags), Facebook caption. "Trending" ya "4K" jaisa jhoota dawa text check rok deta hai | Nahi |
+| Approval | dashboard: har video ke neeche **chaaron platforms** ka apna text, waqt aur haal | Nahi |
+| Recovery | ruka hua daily run `data/run_state.json` mein; "Resume a stopped day" usay saved plan + frames se poora karta hai | Nahi |
+| History, performance | `data/munna_history.json`, `docs/batches.json`, `tools/weekly_report.py` (apna data + free YouTube) | Nahi |
 
-`python -m bot.independence --scan` har dafa check karta hai ke `bot/` aur `studio/` mein koi AI library ya AI website
-nahi. Test bhi yahi check karta hai.
+## 2. vidIQ: sirf free posting
 
-## Modes (dashboard par "AI-free studio" card)
+- **Plan: Free** (150 credits/cycle, abhi 60 baaqi). **14 Dec ki saari posting: 0 credits.**
+- **Pakda gaya:** 13 Dec ko 90 credits vidIQ research/analytics par lage (channel audit, analytics, breakout search,
+  transcript). Ab yeh band hai: us research ki file `data/archive/` mein sirf record ke liye hai, koi code usay nahi
+  parhta, aur weekly report ab sirf apni free research parhti hai.
+- Dono publishers (Claude ka scheduled task aur ChatGPT backup) ke liye nayi hidayat: sirf 0-credit posting tools
+  ki list; research / SEO / analytics / ideas / titles / thumbnails / generation mana; captions aur hashtags khud na
+  likhein, web search na karein: studio ke banaye hue `tiktok_caption` / `instagram_caption` jaise hain waise post karein;
+  credit ya paid plan chahiye ho to post na karein, bata dein. Facebook unka kaam nahi.
+  - ChatGPT wali (`docs/chatgpt_publisher_prompt.md`) branch par badal di.
+  - Claude wali (`docs/claude_publisher_prompt.md`) **taiyar hai lekin abhi lagai nahi**: aap ki manzoori ke baad scheduled task mein lagegi.
+- **Free tier par sach mein kya chalta hai (aaj ki asli, approved posts se check kiya; koi test post nahi):**
+  - YouTube: ✅ 3 videos upload, schedule ho kar apne waqt public. Had: 3 uploads/din.
+  - TikTok: ✅ public posts apne waqt par gayin (links `docs/publishing_check.json` mein).
+  - Instagram: ✅ 3 Reels published (vidIQ se Instagram schedule nahi hota, is liye 3-7 PM wale run mein foran).
+- Sach: vidIQ ka GitHub ke liye koi posting API nahi; is ka free posting tool ek assistant session (Claude ya ChatGPT)
+  hi chala sakta hai. Studio ko AI nahi chahiye; sirf yeh ek posting qadam, aap ke faisle se.
 
-- **NO_AI**: normal din. Koi AI nahi.
-- **FULL**: NO_AI + internet + bari machine.
-- **OFFLINE**: internet nahi. Kahani, offline awaaz, render, subtitles, check sab chalte hain; research purane saved
-  data se (CACHED likha hota hai).
-- **LIMITED**: kamzor machine. 3D chhoti scale par banta hai (75% → 55% → 40%), aur video ka size sach sach likha jata
-  hai. Upscale ki hui video ko kabhi "4K render" nahi kaha jata: meta.json mein `resolution` = "2160p, upscaled from 1080p".
-- **RECOVERY**: pichla daily run beech mein ruk gaya (`data/run_state.json`). **Actions → "Resume a stopped day" →
-  run_id** se wahi din uske saved plan aur 3D frames se poora ho jata hai, shuru se dobara nahi.
+## 3. Facebook: apna API
 
-## Aap ka ek dafa ka kaam (behtar offline awaaz ke liye)
+- **Asli secrets ke saath read-only check (GitHub par, kuch post nahi hua):** token sahi, Page token, kabhi expire
+  nahi hota, `pages_manage_posts` permission maujood, Page "Bubu Toons" ki pichli GitHub wali videos nazar aati hain.
+- **Pakdi gayi kharabi:** 14 Dec ki main video (190 MB, 4K) Facebook par nahi gayi: "413 Request Entity Too Large"
+  (11 Dec ki main bhi nahi gayi thi). **Theek kiya:** 90 MB se bari video ab tukdon mein jaati hai (Facebook ka resumable
+  upload); chhoti videos bilkul purane tareeqe se.
+- **Retry:** jo video Facebook ne mana ki (jaise 413) woh `fb_errors` mein rehti hai aur din mein 2 dafa khud dobara
+  jaati hai (zyada se zyada 3 dafa, sirf approved batches). Jo shayad pahunch chuki ho (time-out) woh khud dobara
+  **nahi** jaati, taake double post na ho. Jo Page par hai woh kabhi dobara nahi jaati.
+- 14 Dec ki main video: merge ke baad Actions → "Facebook post (approved batch)" → batch `20261214` chalayein: sirf
+  main jayegi (dono Shorts pehle se hain).
 
-GitHub → **Actions → "Offline voice (one-time setup)" → Run workflow**. Yeh free Piper Hindi awaaz aap ki apni
-release `offline-voices` mein rakh deta hai. Uske baad internet ki Edge awaaz na mile to robot (eSpeak) ki jagah
-behtar offline awaaz lagegi. Yeh na bhi karein to eSpeak NG pehle se har machine par hai.
+## 4. Approval
 
-## Test (AI hata kar asli simulation)
+- Har video ke card par "📤 platforms": YouTube (title + description), TikTok (caption + waqt), Instagram (caption),
+  Facebook (caption + waqt), aur har ek ka haal: approve ka intezar / scheduled / posted ✅ / fail, retry ke liye rakhi ⚠️.
+- Approve se pehle kuch post nahi hota; doosra Approve dobara queue nahi karta; jo post ho chuka woh dobara nahi.
 
-`python tests/test_independence.py`: har scenario repository ki alag copy mein chalta hai, AI keys hata kar, AI
-websites block kar ke, aur "day" mein poora internet band, Edge awaaz band, trend sources band, aur machine 1 CPU / 2 GB.
-Natija: `docs/independence_test.json` (dashboard card par bhi). Har code push par GitHub par bhi chalta hai
-(`.github/workflows/tests.yml`).
+## 5. Aap ke karne ke kaam (sirf ek dafa)
 
-Natije neeche "Test results" mein hain.
+1. **Research ke liye free YouTube key** (5 minute, free, koi AI nahi): Google Cloud (jahan YouTube ka project hai) → APIs & Services
+   → Credentials → Create credentials → API key; "YouTube Data API v3" par restrict karein. GitHub → Settings → Secrets
+   → Actions → New secret: naam `YT_API_KEY`. Is ke baghair market research khaali rehti hai (aaj tak `market_n: 0` tha);
+   search suggestions aur apne views phir bhi chalte hain.
+2. **Behtar offline awaaz:** Actions → "Offline voice (one-time setup)" → Run (Piper Hindi awaaz).
+3. Report dekh kar merge ki manzoori, aur Claude publisher ki nayi hidayat lagane ki manzoori.
 
-## Test results (asli run, 14 Dec 2026, 2-CPU cloud machine)
+## 6. Test report (asli runs, 14 Dec 2026)
 
-**48/48 checks pass.** Poora report: `docs/independence_test.json`.
+**Is machine par (asli 3D ke saath): 65/65 checks pass.** **GitHub par (eSpeak awaaz ke saath, bina 3D): 64/64 pass**
+(ek check sirf wahan hota hai jahan Blender ho), plus purane 13/13 regression tests. Tafseel: `docs/independence_test.json`,
+`docs/publishing_check.json` (vidIQ), `docs/platform_check.json` (Facebook + research).
 
-| Scenario | Halaat | Natija |
-|---|---|---|
-| static | code, packages, workflows | `bot/` + `studio/` mein koi AI library / AI website nahi; requirements.txt mein koi AI package nahi; daily/approval workflows mein koi AI key nahi |
-| text | AI websites band | 14 Dec ka `پانچ {T}!` bug theek: ab "पाँच जूस! / پانچ جوس!". Text check khaali slot, jhoota "4K" aur "trending" pakadta hai |
-| variety | AI websites band | 2 YouTube Shorts + 4 TikTok Shorts = 6 alag kism ki kahaniyan; "Bobo Ke Liye Surprise" do dafa nahi (ab "...: Gubbara" / "...: Kashti"); 80% lines dohrane wali kahani card par flag |
-| voice | internet band, Edge band | khaali awaaz pakdi jati hai; Edge 3 line fail ho to us run mein band (intezar nahi); koi engine na ho to line silent + "subtitle-led" note |
-| modes | | ruka hua run = RECOVERY; 1 CPU / 1 GB = "minimum" preset; 3D fail = 2D video + card par note; posting routes waise hi (vidIQ free + Facebook API) |
-| **day** | **AI keys hata di, AI websites + poora internet band, Edge band, trend sources band, machine 1 CPU / 2 GB** | research: saved data, "CACHED from 2026-12-14" likha; plan; asli main kahani (218 s, 60 lines) + Short; **Short Blender 3D mein bani (offline, 40% preset, 48 min)**; size sach likha "1080p (3D drawn at 40%...)"; subtitles Hindi + Urdu; quality check chala; 4 platforms ke captions/hashtags (Instagram 5 hashtags, Facebook naya); dashboard par approval card; **Approve qabool** (batch "approved", vidIQ publisher ke liye mehfooz); doosra Approve batch ko dobara queue nahi karta; **kisi AI website se ek bhi connection ki koshish nahi hui** |
+| Aap ki maangi hui jaanch | Natija |
+|---|---|
+| AI ke baghair content | ✅ AI keys hata kar, AI websites block kar ke: main kahani (218 s, 60 lines) + Short, script, scenes. Kisi AI website se ek bhi connection ki koshish nahi |
+| AI ke baghair trend research | ✅ YouTube suggestions GitHub par live chalin (bina key); internet band ho to saved data "CACHED from" likh kar. ⚠️ Hafte ki market research ke liye `YT_API_KEY` chahiye (abhi nahi laga) |
+| Offline 3D + awaaz ka backup | ✅ Short Blender 3D mein bani, internet band, 1 CPU / 2 GB, 40% preset (46 minute). GitHub par eSpeak ne 65 lines offline boleen. Koi engine na ho to video subtitle-led + note |
+| Har platform ke captions/hashtags | ✅ YouTube, TikTok (#shorts samait), Instagram (5 hashtags), Facebook: sab text check pass; "trending"/"4K" jaise dawe nahi |
+| Approval + double se bachao | ✅ Approve qabool, batch "approved"; doosra Approve dobara queue nahi karta; Approve se pehle kuch post nahi |
+| vidIQ free posting: YouTube, TikTok, Instagram | ✅ aaj ki asli approved posts se (0 credits, Free plan, teeno accounts canPublish). Koi test post nahi ki |
+| Facebook API | ✅ asli token ka read-only check pass. Badi video ka 413 masla theek (mock Facebook par 190 MB 6 tukdon mein); retry sirf mana ki hui videos ki, double nahi |
+| Ruke hue run ki recovery | ✅ ruka run RECOVERY dikhata hai; "Resume a stopped day" saved plan + frames se; 3D fail = 2D + note |
 
-### Imaandari se: kya baaqi hai / kya dhyan rakhna hai
+### Imaandari se: kya check nahi ho saka
 
-- Is test machine par koi offline awaaz (eSpeak / Piper) install nahi thi, is liye "day" ki video **subtitle-led** bani
-  (awaaz ki jagah alfaaz tasveer mein) aur quality check ne "sound too quiet" likh kar flag kiya, jaisa hona chahiye.
-  GitHub par eSpeak NG har din install hota hai, aur "Offline voice" workflow ek dafa chalane se Piper ki behtar awaaz
-  milti hai. Piper awaaz yahan test nahi ho saki (is machine se uski website band thi); GitHub par workflow khud test karta hai.
-- Is machine ke ffmpeg mein Hindi matra thodi ghalat jagah lagi ("कसिका"). GitHub ka Ubuntu ffmpeg (HarfBuzz ke saath)
-  aam tor par sahi dikhata hai, lekin subtitle-led video aaye to ek nazar dekh lein.
-- 3D Short 1 CPU par ~48 minute leti hai; poora 4-5 minute ka main video ek kamzor machine par ghanton lega. Roz ka
-  kaam GitHub ki 20 free machines par hi hota hai; kamzor machine sirf mushkil waqt ka backup hai.
-- Approval GitHub ke zariye hota hai (dashboard ka button GitHub issue kholta hai), is liye Approve ke liye GitHub
-  chalna chahiye. Platforms ka internet band ho to batch "approved" rehta hai aur publisher baad mein post karta hai.
-- Posting (vidIQ free limit) aap ke faisle se waise hi hai. vidIQ ka publisher abhi Claude/ChatGPT scheduled task se
-  chalta hai; woh na chale to approved videos mehfooz rehti hain, aur dashboard ke Download button se khud bhi upload ho sakti hain.
+- Facebook ka naya tukdon wala upload asli Facebook par abhi nahi chala (test post nahi karni thi). Merge ke baad 14 Dec
+  ki main video ka retry hi iska pehla asli imtihan hoga; agar woh fail ho to card par ⚠️ aur `fb_errors` mein wajah aayegi.
+- Piper offline awaaz: is machine se uski website band thi; GitHub par "Offline voice" workflow chalane par test hogi.
+- TikTok: vidIQ "delivered" batata hai; video public hai ya nahi, woh TikTok app mein hi pakka dikhta hai.
+- Subtitle-led video mein Hindi matra is machine ke ffmpeg mein thodi ghalat lagi; GitHub ka ffmpeg aam tor par sahi hota hai.
