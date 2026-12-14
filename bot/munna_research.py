@@ -121,15 +121,29 @@ def refresh(save_dash=True):
     today = str(dt.date.today())
     if old.get("date") == today and old.get("market_n"):
         return old
-    vids = market()
+    try:
+        vids = market()
+    except Exception as e:  # Phase 21: no internet / no key / API down: the research goes on from the saved data
+        print("research: market not reachable, using the saved research:", str(e)[:160])
+        vids = []
+    try:
+        own = own_scores()
+    except Exception as e:
+        print("research: own scores from the saved file:", str(e)[:160])
+        own = old.get("own", {})
+    # Phase 21: when nothing new could be fetched the old market data is kept, and labelled with its real date
+    mdate = today if vids else (old.get("market_date") or old.get("date"))
     res = {"date": today, "updated": dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes"),
-           "own": own_scores(), "market": market_scores(vids) if vids else old.get("market", {}),
-           "market_n": len(vids) or old.get("market_n", 0), "top": (vids[:12] if vids else old.get("top", []))}
+           "own": own, "market": market_scores(vids) if vids else old.get("market", {}),
+           "market_n": len(vids) or old.get("market_n", 0), "top": (vids[:12] if vids else old.get("top", [])),
+           "market_date": mdate, "market_stale": not vids,
+           "source": "live (YouTube Data API)" if vids else (f"CACHED from {mdate}" if mdate else "none: evergreen story weights only")}
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     json.dump(res, open(OUT, "w"), indent=1, ensure_ascii=False)
     if save_dash:
         d = _load(DASH, {})
-        d.update({"munna": {"updated": res["updated"], "own": res["own"], "market": res["market"], "top": res["top"][:8]}})
+        d.update({"munna": {"updated": res["updated"], "own": res["own"], "market": res["market"], "top": res["top"][:8],
+                            "market_date": res["market_date"], "stale": res["market_stale"], "source": res["source"]}})
         json.dump(d, open(DASH, "w"), indent=1, ensure_ascii=False)
     print(f"research: {res['market_n']} market videos, own patterns {res['own'].get('pattern')}")
     return res

@@ -29,6 +29,37 @@ def check_story(story, kind):
     return problems
 
 
+SLOT = re.compile(r"\{[A-Za-z_]{1,8}\}")
+
+
+def text_problems(item):
+    """Phase 21: the posting text of one video (title, description, the platform captions) is checked before the owner
+    sees it: an unfilled story slot ("پانچ {T}!" reached TikTok on 14 Dec 2026), empty or too long fields, more than
+    5 hashtags on Instagram, a "4K" or "trending" claim the video does not back up."""
+    out = []
+    fields = {k: item.get(k) for k in ("title", "description", "tiktok_caption", "instagram_caption", "facebook_caption") if item.get(k) is not None}
+    for k, v in fields.items():
+        if SLOT.search(str(v)):
+            out.append(f"{k}: unfilled slot {SLOT.search(str(v)).group(0)}")
+        if not str(v).strip():
+            out.append(f"{k}: empty")
+    if len(str(item.get("title", ""))) > 100:
+        out.append("title: longer than 100 characters (YouTube cuts it)")
+    for k in ("tiktok_caption", "instagram_caption", "facebook_caption", "description"):
+        if len(str(item.get(k) or "")) > (5000 if k == "description" else 2200):
+            out.append(f"{k}: too long")
+    if item.get("instagram_caption") and len(re.findall(r"#\w+", item["instagram_caption"])) > 5:
+        out.append("instagram_caption: more than 5 hashtags")
+    allt = " ".join(str(v) for v in fields.values()).lower()
+    if re.search(r"\b4k\b|\b2160p\b|\buhd\b", allt) and "rendered at 2160" not in str(item.get("resolution", "")):
+        out.append("text claims 4K but the video was not rendered at 4K")
+    if re.search(r"\btrending\b|\bviral now\b", allt):
+        out.append("text claims something is trending (not verifiable): remove it")
+    if not item.get("tags"):
+        out.append("no tags")
+    return out
+
+
 def probe(path):
     out = subprocess.run(["ffprobe", "-v", "error", "-show_entries",
                           "format=duration:stream=codec_type,width,height,avg_frame_rate,sample_rate,channels",

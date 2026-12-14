@@ -1,5 +1,7 @@
 # Bubu Toons Studio
 
+**Phase 21 (14 Dec 2026): the studio runs with no AI at all** (no Claude, ChatGPT or AI API in any daily stage: research, story, voice, 3D render, captions, checks, approval). See `INDEPENDENCE_URDU.md`, `bot/independence.py` (modes + status for the dashboard) and `tests/test_independence.py` (the AI-removal simulation). Posting is unchanged by the owner's choice: vidIQ's free limit for YouTube / TikTok / Instagram, the Graph API for Facebook.
+
 **Dec 2026: every video is now a family story** (`bot/saga.py`, `"story_engine": "saga"` in `config.json`).
 The cast is Bunty (6), Pari (8), Dadi, Ammi, Abbu, Mano the cat and an animal friend from the neighbourhood, and each of them speaks in their own voice.
 Each day has 1 main story (about 3 min) and 2 Shorts (one joke each). On Sundays the week's stories are joined into one long video.

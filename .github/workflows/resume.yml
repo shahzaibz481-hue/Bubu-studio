@@ -1,0 +1,63 @@
+name: Resume a stopped day
+# Phase 21 recovery: when "Daily videos" stopped after its plan (a render machine or the finish job failed), this
+# finishes THAT day from its saved plan and 3D frames (kept 2 days) instead of starting again. Frames that are
+# missing are rendered here (up to 35%); beyond that the video is made in 2D and the approval card says so.
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "The stopped run's id (dashboard / data/run_state.json, or the number in the run's address)"
+        required: true
+permissions:
+  contents: write
+  issues: write
+  actions: read
+concurrency: { group: studio, cancel-in-progress: false }
+jobs:
+  finish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350  # Dec 14: room to re-make a lost render machine's frames (GitHub allows 360)
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - name: Install tools (retried; a stuck mirror cannot hang the day)
+        timeout-minutes: 20
+        run: |
+          for i in 1 2 3; do
+            sudo timeout 300 apt-get update -q -o Acquire::Retries=4 && sudo timeout 480 apt-get install -y -q --no-install-recommends ffmpeg libcairo2-dev pkg-config fonts-dejavu-core fonts-noto-core fluidsynth fluid-soundfont-gm espeak-ng && break
+            echo "apt try $i failed"; sleep 15
+            sudo sed -i "s#azure.archive.ubuntu.com#archive.ubuntu.com#g" /etc/apt/sources.list /etc/apt/sources.list.d/*.sources 2>/dev/null || true  # a stuck Azure mirror: use the main one
+          done
+          mkdir -p ~/.fonts && cp fonts/*.ttf ~/.fonts/ && fc-cache -f
+      - run: pip install -q -r requirements.txt && pip install -q bpy==5.3.0
+      - uses: actions/download-artifact@v4
+        with: { name: plan, path: /tmp/plan, run-id: "${{ inputs.run_id }}", github-token: "${{ github.token }}" }
+      - name: Only the stopped day's plan + voices (today's dashboard, history and links stay as they are)
+        run: mkdir -p out && cp -r /tmp/plan/out/. out/ && ls out
+      - uses: actions/download-artifact@v4
+        with: { pattern: "frames-*", path: frames, merge-multiple: true, run-id: "${{ inputs.run_id }}", github-token: "${{ github.token }}" }
+        continue-on-error: true
+      - name: Join, review, ask for approval
+        env:
+          GH_TOKEN: ${{ github.token }}
+          YT_API_KEY: ${{ secrets.YT_API_KEY }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          BUBU_PHASE: finish
+          BUBU_MAX_MISSING: "0.35"
+          BUBU_MISSING_BUDGET_S: "12000"
+          BUBU_ONLY_TIKTOK: ""
+          BUBU_OWN_STORY: ""
+        run: python -m bot.daily --bump 0
+      - name: Save history
+        run: |
+          git config user.name "bubu-bot"; git config user.email "bot@users.noreply.github.com"
+          rm -f out/plan.json
+          git add data stories docs config.json || true
+          git commit -m "daily batch" || true
+          for i in 1 2 3 4; do git pull --rebase -q && git push && break; sleep 7; done || true
+

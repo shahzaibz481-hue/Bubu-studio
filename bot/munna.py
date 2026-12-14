@@ -20,6 +20,8 @@ from .narrate import L
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HISTORY = os.path.join(ROOT, "data", "munna_history.json")
 REPEAT_DAYS = 14
+PATTERN_COOLDOWN_DAYS = 2  # Phase 21: a story shape rests 2 days when others are free
+TITLE_DAYS = 30  # Phase 21: a title is not reused within 30 days
 
 # cast3d: the 3D models (studio/cast3d). The other keys draw them in the 2D engine if 3D ever fails, in the same colours.
 CAST = {"munna": {"cast3d": "munna", "kid": 1, "skin": "#FBDCCB", "hair": "long", "hair_color": "#3A2216", "shirt": "#F25C9B",
@@ -419,9 +421,47 @@ class Story:
         self.add([N(hi, ur)], acts={"munna": [[0, "wave"]], "mama": [[0.2, "wave"]]}, fx=[[0.2, "sparkles", 0.5, 0.4]],
                  sfx=[[0.1, "twinkle"]])
 
+    def _unique_title(self):
+        """Phase 21: two different videos never carry the same title (14 Dec: "Bobo Ke Liye Surprise" twice in one
+        batch). A title already used in the last 30 days or earlier today gets the story's thing added."""
+        taken = recent_titles()
+        if not self.title.get("roman") or self.title["roman"].lower() not in taken:
+            _TODAY_TITLES.add(self.title.get("roman", "").lower())
+            return
+        try:
+            V = saga.thing_info(self.thing)
+            add = (V.get("roman") or self.thing.title(), V.get("hi") or "", V.get("ur") or "")
+        except Exception:
+            add = (self.thing.replace("_", " ").title(), "", "")
+        if add[0].lower() in self.title["roman"].lower():  # the thing is already in the title: a new-episode word
+            for ro, hi, ur in (("Phir Se!", "फिर से!", "پھر سے!"), ("Naya Kissa", "नया क़िस्सा", "نیا قصہ"),
+                               ("Dobara!", "दोबारा!", "دوبارہ!"), ("Ek Aur Din", "एक और दिन", "ایک اور دن")):
+                if f"{self.title['roman']} {ro}".lower() not in taken:
+                    self.title.update(roman=f"{self.title['roman']} {ro}", hi=f"{self.title['hi']} {hi}", ur=f"{self.title['ur']} {ur}")
+                    break
+            _TODAY_TITLES.add(self.title["roman"].lower())
+            return
+        self.title["roman"] = f"{self.title['roman']}: {add[0]}"
+        if add[1]:
+            self.title["hi"] = f"{self.title['hi']}: {add[1]}"
+        if add[2]:
+            self.title["ur"] = f"{self.title['ur']}: {add[2]}"
+        _TODAY_TITLES.add(self.title["roman"].lower())
+
+    def _slot(self, text, sc):
+        """Dec 14: a moral / title written with slots ("पाँच {T}!") is filled like the spoken lines are; it used to
+        reach the posting text raw ("پانچ {T}!" in the 14 Dec TikTok caption)."""
+        try:
+            return self.slots.fmt(text, sc) if "{" in (text or "") else text
+        except (KeyError, ValueError, IndexError):
+            return text
+
     def done(self):
-        self.title = {k: rename(v) for k, v in self.title.items()}
-        self.moral = tuple(rename(x) for x in self.moral)
+        self.title = {k: rename(self._slot(v, 1 if k == "ur" else 0)) for k, v in self.title.items()}
+        self._unique_title()
+        self.moral = tuple(rename(self._slot(x, i)) for i, x in enumerate(self.moral))
+        if getattr(self, "hook_line", None):
+            self.hook_line = tuple(self._slot(x, i) for i, x in enumerate(self.hook_line))
         return {"title": self.title["roman"], "music": "playful", "seed": self.seed, "music_seed": 2024 + self.seed % 7,
                 "scenes": self.scenes, "cast": CAST, "topic": f"munna-{self.category}-{self.seed % 10000}",
                 "intro": False,  # Dec 13: no 3 s logo jingle before the story (viewers left in the first seconds)
@@ -841,7 +881,17 @@ def _long_short(key):
     return (key.split(":")[1] if key.startswith("gen:") else key) in LONG_SHORTS
 
 
-def random_plan(seed, n_shorts=2, today=None):
+def _pattern(key):
+    return key.split(":")[1] if key.startswith("gen:") else key
+
+
+def recent_patterns(days=PATTERN_COOLDOWN_DAYS, today=None):
+    """Phase 21: story SHAPES told in the last days (not just exact stories): gift:balloon and gift:boat are the same
+    story with another thing, so the same shape is not told again so soon when another one is free."""
+    return {_pattern(s.split(":", 1)[1]) for s in recent(days, today) if ":" in s}
+
+
+def random_plan(seed, n_shorts=2, today=None, avoid_patterns=()):
     from . import munna_gen as G
     r = random.Random(seed)
     used = recent(today=today)
@@ -851,9 +901,11 @@ def random_plan(seed, n_shorts=2, today=None):
     mains = [k for k in list(MAINS) + gm if "main:" + k not in used] or list(MAINS)
     shorts = [k for k in list(SHORTS) + gs if "short:" + k not in used] or list(SHORTS)
     r.shuffle(shorts)
-    out, pats = [], set()
-    for k in shorts:  # two different kinds of story on the same day
-        p = k.split(":")[1] if k.startswith("gen:") else k
+    cool = recent_patterns(today=today)
+    shorts.sort(key=lambda k: _pattern(k) in cool)  # stable: shapes not told lately first, still shuffled within
+    out, pats = [], set(avoid_patterns)
+    for k in shorts:  # every Short of the day a different kind of story (also against avoid_patterns)
+        p = _pattern(k)
         if p not in pats:
             out.append(k); pats.add(p)
         if len(out) == n_shorts:
@@ -966,10 +1018,55 @@ def _make(voice, seed, key, kind, _extra=None):
     return st
 
 
+_TODAY_TITLES = set()  # titles given in this run (two Shorts of one batch are compared before history is saved)
+
+
+def recent_titles(days=TITLE_DAYS, today=None):
+    today = today or dt.date.today()
+    cut = str(today - dt.timedelta(days=days))
+    return {str(r.get("title", "")).lower() for r in _load(HISTORY, []) if r.get("date", "") >= cut and r.get("title")} | _TODAY_TITLES
+
+
+def line_prints(story):
+    """Short fingerprints of every spoken line (Hindi), to see how much of a story repeats an earlier one."""
+    import hashlib
+    out = []
+    for sc in story.get("scenes", []):
+        for e in sc.get("say", []):
+            if isinstance(e[2], dict) and e[2].get("hi"):
+                t = _re.sub(r"\W+", " ", e[2]["hi"]).strip().lower()
+                out.append(hashlib.sha1(t.encode()).hexdigest()[:8])
+    return sorted(set(out))
+
+
+def repeat_report(story, days=REPEAT_DAYS, today=None, limit=0.7):
+    """-> None, or "x% of the lines were already said in <title> (<date>)" when a recent story shares more than
+    limit of this story's lines (a reviewer note for the owner; the shape cooldown keeps this rare)."""
+    mine = set(line_prints(story))
+    if len(mine) < 4:
+        return None
+    today = today or dt.date.today()
+    cut = str(today - dt.timedelta(days=days))
+    worst = (0.0, None)
+    m = story.get("munna", {})
+    me = (f"{m.get('kind')}:{m.get('key')}", story.get("seed"))
+    for r in _load(HISTORY, []):
+        if (r.get("story"), r.get("seed")) == me:
+            continue  # this very story (registered by the plan job)
+        if r.get("date", "") >= cut and r.get("lines"):
+            share = len(mine & set(r["lines"])) / len(mine)
+            if share > worst[0]:
+                worst = (share, r)
+    if worst[0] > limit:
+        return f"{worst[0]:.0%} of the spoken lines were already in '{worst[1].get('title')}' ({worst[1].get('date')})"
+    return None
+
+
 def register(story, today=None):
     rows = _load(HISTORY, [])
     m = story["munna"]
-    rows.append({"date": str(today or dt.date.today()), "story": f"{m['kind']}:{m['key']}", "title": m["title"]["roman"], "seed": story["seed"]})
+    rows.append({"date": str(today or dt.date.today()), "story": f"{m['kind']}:{m['key']}", "title": m["title"]["roman"], "seed": story["seed"],
+                 "lines": line_prints(story)})
     if m.get("bonus"):  # the second story of the long video counts as told too
         rows.append({"date": str(today or dt.date.today()), "story": f"main:{m['bonus']['key']}", "title": m["bonus"]["title"]["roman"], "seed": story["seed"]})
     os.makedirs(os.path.dirname(HISTORY), exist_ok=True)
@@ -1093,7 +1190,14 @@ def platform_captions(story, brand, kind):
     ig = ["#urducartoon", "#hindicartoon", "#kidscartoon", "#bachonkikahani", IG_CAT_TAG.get(m.get("category"), "#moralstories")]
     tiktok = f"{base}\n\n{' '.join(tk[:14])}"
     insta = f"{base}\nFollow karein naye kartoon ke liye! 💖\n\n{' '.join(ig)}"
-    return {"tiktok": rename(tiktok)[:2200], "instagram": rename(insta)[:2200]}
+    # Phase 21: Facebook gets its own text too (Hindi + Urdu lesson, a follow line, a few relevant hashtags; the old
+    # fallback added #kidssongs #nurseryrhymes to story videos, which do not match them)
+    lesson_hi = f"✨ सीख: {moral[0]}" if moral and moral[0] else ""
+    fbtags = ["#BubuToons", "#urducartoon", "#hindicartoon", "#kidscartoon", "#bachonkikahani", IG_CAT_TAG.get(m.get("category"), "#moralstories")]
+    if kind != "main":
+        fbtags.append("#reels")
+    fb = f"{hook}\n{t['roman']} 💖 {t['hi']} | {t['ur']}\n\n{lesson_hi}\n{lesson}\n\n👶 Follow Bubu Toons: har din ek nayi kahani!\n\n{' '.join(dict.fromkeys(fbtags))}"
+    return {"tiktok": rename(tiktok)[:2200], "instagram": rename(insta)[:2200], "facebook": rename(_re.sub(r"\n{3,}", "\n\n", fb))[:2200]}
 
 
 def tags(story, brand, kind):

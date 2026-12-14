@@ -427,6 +427,13 @@ html.mini .side .bdg{position:absolute;margin:0;transform:translate(10px,-16px)}
    <div class="label"><span class="ttd"></span> TikTok · <a id="ttProfile" target="_blank" rel="noopener">@bubutoonss</a> <span style="margin-left:auto;color:var(--soft);font-weight:400">Posted via vidIQ, public, at the YouTube times</span></div>
    <div class="ttgrid" id="ttList"><span class="empty">The first TikTok videos will appear with the next approved set.</span></div>
   </section>
+  <section class="card c-grow" id="sysCard" data-sec="growth" hidden>
+   <div class="label">🛡️ AI-free studio · runs without Claude, ChatGPT or any AI <span id="sysMode" style="margin-left:auto;font-weight:700"></span></div>
+   <div class="growgrid">
+    <div><h4 class="gh">Right now</h4><div id="sysNow"></div></div>
+    <div><h4 class="gh">AI-removal test</h4><div id="sysTest"></div></div>
+   </div>
+  </section>
   <section class="card c-grow" id="growCard" data-sec="growth" hidden>
    <div class="label">🚀 Growth bot · researches every morning, no AI, no fake views <span id="gUpd" style="margin-left:auto;font-weight:700"></span></div>
    <div class="growgrid">
@@ -963,6 +970,17 @@ const loadGrow=()=>fetch("growth.json?"+Date.now()).then(r=>r.ok?r.json():null).
   $("gToday").innerHTML=Object.entries(g.today||{}).filter(([,v])=>v.length).map(([k,v])=>`<div class="gkey">${esc(NAMEV[k]||k)}</div><div class="topics">${v.map(x=>`<span>${esc(x)}</span>`).join("")}</div>`).join("")||`<span class="empty">Ready from the next set</span>`;
   $("gLog").innerHTML=(g.log||[]).map(l=>`<li><span>${esc(l.text)}</span><div class="m"><span>${esc(pkt(l.t))}</span></div></li>`).join("")||`<li><span>Nothing yet</span></li>`}).catch(()=>{});
 loadGrow();
+const loadSys=()=>Promise.all([fetch("system.json?"+Date.now()).then(r=>r.ok?r.json():null).catch(()=>null),fetch("independence_test.json?"+Date.now()).then(r=>r.ok?r.json():null).catch(()=>null)]).then(([s,t])=>{if(!s&&!t)return;$("sysCard").hidden=false;
+  const MODE={FULL:"✅ Full",NO_AI:"✅ No-AI",OFFLINE:"📴 Offline",LIMITED:"🐢 Limited machine",RECOVERY:"🔁 Recovery"};
+  if(s){$("sysMode").textContent=(s.modes||[]).map(m=>MODE[m]||m).join(" · ");
+   const v=s.voice||{},r=(s.render||{}).preset||{},re=s.research||{},pb=s.publishing||{},lr=s.last_run||{};
+   $("sysNow").innerHTML=[["AI needed","No"],["Voice",v.will_use||"?"],["Render",r.label||"?"],["Research",re.stale?`saved data from ${re.market_data_date||"?"} (cached)`:`fresh (${re.market_data_date||"?"})`],
+    ["Posting",Object.entries(pb).filter(([,x])=>x&&x.route).map(([k,x])=>`${k}: ${x.route}`).join(", ")],
+    ...(lr.stage&&lr.stage!=="finished"?[["Last run",`${lr.stage} ${lr.note||""}`]]:[]),["Checked",s.checked?pkt(s.checked):""]]
+    .map(([a,b])=>`<div class="gkey">${esc(a)}</div><div style="margin-bottom:6px">${esc(b)}</div>`).join("")}
+  if(t){$("sysTest").innerHTML=`<div class="gkey">${t.passed}/${t.total} checks passed · ${esc(pkt(t.ran))}</div>`+(t.scenarios||[]).map(x=>{const bad=x.checks.filter(c=>!c.ok);return `<div style="margin:4px 0">${bad.length?"❌":"✅"} ${esc(x.what)}</div>`}).join("")}
+  }).catch(()=>{});
+loadSys();
 
 new ResizeObserver(()=>lastHist&&drawSpark(lastHist)).observe($("spark"));
 

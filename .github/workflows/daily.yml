@@ -47,12 +47,21 @@ jobs:
         timeout-minutes: 20
         run: |
           for i in 1 2 3; do
-            sudo timeout 300 apt-get update -q -o Acquire::Retries=4 && sudo timeout 480 apt-get install -y -q --no-install-recommends ffmpeg libcairo2-dev pkg-config fonts-dejavu-core fluidsynth fluid-soundfont-gm espeak-ng && break
+            sudo timeout 300 apt-get update -q -o Acquire::Retries=4 && sudo timeout 480 apt-get install -y -q --no-install-recommends ffmpeg libcairo2-dev pkg-config fonts-dejavu-core fonts-noto-core fluidsynth fluid-soundfont-gm espeak-ng && break
             echo "apt try $i failed"; sleep 15
             sudo sed -i "s#azure.archive.ubuntu.com#archive.ubuntu.com#g" /etc/apt/sources.list /etc/apt/sources.list.d/*.sources 2>/dev/null || true  # a stuck Azure mirror: use the main one
           done
           mkdir -p ~/.fonts && cp fonts/*.ttf ~/.fonts/ && fc-cache -f
       - run: pip install -q -r requirements.txt
+      - name: Offline voice from our own release (Phase 21; skipped if not set up yet)
+        continue-on-error: true
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          mkdir -p data/voices
+          gh release download offline-voices --dir data/voices --pattern '*.onnx' --pattern '*.onnx.json' --clobber && pip install -q piper-tts || echo "no offline Piper voice yet (Actions > Offline voice > Run once)"
+      - name: System status (mode, voices, routes)
+        continue-on-error: true
+        run: python -m bot.independence
       - name: Research, write, voices
         env:
           GH_TOKEN: ${{ github.token }}
@@ -122,7 +131,7 @@ jobs:
         timeout-minutes: 20
         run: |
           for i in 1 2 3; do
-            sudo timeout 300 apt-get update -q -o Acquire::Retries=4 && sudo timeout 480 apt-get install -y -q --no-install-recommends ffmpeg libcairo2-dev pkg-config fonts-dejavu-core fluidsynth fluid-soundfont-gm espeak-ng && break
+            sudo timeout 300 apt-get update -q -o Acquire::Retries=4 && sudo timeout 480 apt-get install -y -q --no-install-recommends ffmpeg libcairo2-dev pkg-config fonts-dejavu-core fonts-noto-core fluidsynth fluid-soundfont-gm espeak-ng && break
             echo "apt try $i failed"; sleep 15
             sudo sed -i "s#azure.archive.ubuntu.com#archive.ubuntu.com#g" /etc/apt/sources.list /etc/apt/sources.list.d/*.sources 2>/dev/null || true  # a stuck Azure mirror: use the main one
           done
@@ -158,3 +167,26 @@ jobs:
           git add data stories docs config.json || true
           git commit -m "daily batch" || true
           for i in 1 2 3 4; do git pull --rebase -q && git push && break; sleep 7; done || true
+
+  stopped:
+    # Phase 21 recovery: a run that stops part-way is recorded (dashboard shows RECOVERY) with the run id that
+    # Actions > "Resume a stopped day" needs to finish it from its saved plan + frames instead of starting over.
+    needs: [plan, render, finish]
+    if: ${{ failure() && !inputs.dry }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import json, os, datetime as dt
+          stage = "plan" if "${{ needs.plan.result }}" != "success" else ("finish" if "${{ needs.finish.result }}" != "success" else "render")
+          json.dump({"stage": f"stopped at {stage}", "run_id": os.environ["GITHUB_RUN_ID"],
+                     "note": "Actions > Resume a stopped day > run_id" if stage != "plan" else "plan failed: run Daily videos again",
+                     "time": dt.datetime.now(dt.timezone(dt.timedelta(hours=5))).isoformat(timespec="minutes")},
+                    open("data/run_state.json", "w"), indent=1)
+          PY
+          git config user.name "bubu-bot"; git config user.email "bot@users.noreply.github.com"
+          git add data/run_state.json && git commit -m "daily run stopped" || true
+          for i in 1 2 3 4; do git pull --rebase -q && git push && break; sleep 7; done || true
+

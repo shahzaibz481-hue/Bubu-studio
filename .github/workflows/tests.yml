@@ -19,9 +19,11 @@ jobs:
       - name: Tools
         run: |
           for i in 1 2 3; do
-            sudo timeout 300 apt-get update -q -o Acquire::Retries=4 && sudo timeout 480 apt-get install -y -q --no-install-recommends ffmpeg libcairo2-dev pkg-config fonts-dejavu-core && break
+            sudo timeout 300 apt-get update -q -o Acquire::Retries=4 && sudo timeout 480 apt-get install -y -q --no-install-recommends ffmpeg libcairo2-dev pkg-config fonts-dejavu-core fonts-noto-core espeak-ng && break
             sleep 15
           done
           mkdir -p ~/.fonts && cp fonts/*.ttf ~/.fonts/ && fc-cache -f
       - run: pip install -q -r requirements.txt
       - run: python tests/run_regressions.py
+      - name: AI-removal simulation (Phase 21)
+        run: python tests/test_independence.py

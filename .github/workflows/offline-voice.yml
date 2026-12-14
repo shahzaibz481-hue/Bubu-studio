@@ -1,0 +1,63 @@
+name: Offline voice (one-time setup)
+# Phase 21: an offline narrator that needs no internet service and no AI account at run time.
+# Run once by hand (and it re-checks itself on the 1st of each month): downloads the free Piper Hindi voice
+# (MIT licence code, voice data under its own open licence listed in its MODEL_CARD) and keeps a copy in THIS
+# repository's own release "offline-voices", so the daily run never depends on the original website again.
+on:
+  workflow_dispatch:
+    inputs:
+      voice:
+        description: "Piper voice name (hi_IN-...)"
+        required: false
+        default: "hi_IN-priyamvada-medium"
+  schedule:
+    - cron: "11 3 1 * *"
+permissions:
+  contents: write
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - name: Already kept?
+        id: have
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          if gh release view offline-voices >/dev/null 2>&1 && gh release view offline-voices --json assets -q '.assets[].name' | grep -q '\.onnx$'; then
+            echo "have=yes" >> "$GITHUB_OUTPUT"; echo "offline voice already in the release"
+          else echo "have=no" >> "$GITHUB_OUTPUT"; fi
+      - if: steps.have.outputs.have == 'no' || github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VOICE: ${{ inputs.voice || 'hi_IN-priyamvada-medium' }}
+        run: |
+          set -e
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+          pip install -q piper-tts
+          mkdir -p v && cd v
+          lang=hi; region=hi_IN; rest="${VOICE#hi_IN-}"; name="${rest%-*}"; q="${rest##*-}"
+          base="https://huggingface.co/rhasspy/piper-voices/resolve/main/${lang}/${region}/${name}/${q}"
+          ok=0
+          for cand in "$VOICE" hi_IN-priyamvada-medium hi_IN-pratham-medium hi_IN-rohan-medium; do
+            rest="${cand#hi_IN-}"; name="${rest%-*}"; q="${rest##*-}"
+            base="https://huggingface.co/rhasspy/piper-voices/resolve/main/hi/hi_IN/${name}/${q}"
+            if curl -sfL "$base/${cand}.onnx" -o "${cand}.onnx" && curl -sfL "$base/${cand}.onnx.json" -o "${cand}.onnx.json"; then
+              curl -sfL "$base/MODEL_CARD" -o "${cand}.MODEL_CARD.txt" || true
+              echo "got $cand"; ok=1; VOICE="$cand"; break
+            fi
+            rm -f "${cand}.onnx" "${cand}.onnx.json"
+          done
+          [ "$ok" = 1 ] || { echo "no Piper Hindi voice could be downloaded"; exit 1; }
+          python - <<PY
+          import wave
+          from piper import PiperVoice
+          v = PiperVoice.load("${VOICE}.onnx")
+          with wave.open("test.wav", "wb") as w:
+              (v.synthesize_wav if hasattr(v, "synthesize_wav") else v.synthesize)("नमस्ते बच्चो, आज की कहानी शुरू करते हैं!", w)
+          PY
+          ffmpeg -v error -i test.wav -af volumedetect -f null - 2>&1 | grep mean_volume
+          gh release view offline-voices >/dev/null 2>&1 || gh release create offline-voices --title "Offline voices (Piper)" --notes "Offline narrator voice for Bubu Studio (no internet, no AI service at run time). Used by bot/narrate.py when the Edge voice cannot be reached." --prerelease
+          gh release upload offline-voices "${VOICE}.onnx" "${VOICE}.onnx.json" ${VOICE}.MODEL_CARD.txt test.wav --clobber

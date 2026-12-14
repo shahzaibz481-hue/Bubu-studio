@@ -1,0 +1,319 @@
+{
+ "ran": "2026-12-14T19:43+05:00",
+ "machine": "2 CPUs",
+ "passed": 48,
+ "total": 48,
+ "seconds": 34,
+ "scenarios": [
+  {
+   "scenario": "static",
+   "what": "AI is not in the code, the packages or the workflows",
+   "seconds": 0,
+   "conditions": {},
+   "checks": [
+    {
+     "check": "no AI SDK import / AI host in bot/ and studio/ (all daily code)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "requirements.txt has no AI package",
+     "ok": true,
+     "detail": "[]"
+    },
+    {
+     "check": "daily / approval workflows use no AI key",
+     "ok": true,
+     "detail": "[]"
+    },
+    {
+     "check": "no AI key needed in this environment",
+     "ok": true,
+     "detail": "[]"
+    }
+   ]
+  },
+  {
+   "scenario": "text",
+   "what": "Text checks + the 14 Dec '{T}' caption bug",
+   "seconds": 1,
+   "conditions": {
+    "BUBU_NETGUARD": "ai"
+   },
+   "checks": [
+    {
+     "check": "count story moral has its thing filled in (14 Dec '{T}' bug)",
+     "ok": true,
+     "detail": "पाँच जूस! शाबाश बच्चो! پانچ جوس! شاباش بچو!"
+    },
+    {
+     "check": "captions of that story have no raw slot",
+     "ok": true,
+     "detail": "['کیا مشی پانچ تک گن پائے گی؟ چلو دیکھیں!\\nChalo Ginein Juice P', 'کیا مشی پانچ تک گن پائے گی؟ چلو دیکھیں!\\nChalo Ginein Juice P', 'کیا مشی پانچ تک گن پائے گی؟ چلو دیکھیں!\\nChalo Ginein Juice P']"
+    },
+    {
+     "check": "text check catches raw slots, false 4K and 'trending' claims",
+     "ok": true,
+     "detail": "['description: unfilled slot {T}', 'text claims 4K but the video was not rendered at 4K', 'text claims something is trending (not verifiable): remove it']"
+    }
+   ]
+  },
+  {
+   "scenario": "variety",
+   "what": "No story told twice in a batch",
+   "seconds": 1,
+   "conditions": {
+    "BUBU_NETGUARD": "ai"
+   },
+   "checks": [
+    {
+     "check": "YouTube Shorts + 4 TikTok Shorts are 6 different kinds of story",
+     "ok": true,
+     "detail": "['choice', 'umbrella', 'share', 'hiccup', 'thanks', 'butterfly']"
+    },
+    {
+     "check": "two stories of one shape in a run never share a title",
+     "ok": true,
+     "detail": "'Bobo Ke Liye Surprise: Gubbara' / 'Bobo Ke Liye Surprise: Kashti'"
+    },
+    {
+     "check": "a story repeating most lines of a recent one is flagged",
+     "ok": true,
+     "detail": "80% of the spoken lines were already in 'Old' (2026-12-14)"
+    }
+   ]
+  },
+  {
+   "scenario": "voice",
+   "what": "Voice ladder: Edge off, offline engines, empty-audio guard",
+   "seconds": 1,
+   "conditions": {
+    "BUBU_NETGUARD": "offline",
+    "BUBU_OFFLINE": "1",
+    "BUBU_NO_EDGE": "1"
+   },
+   "checks": [
+    {
+     "check": "audio check: a real line is audible",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "audio check: an empty line is caught",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "no engine at all: silent line + subtitle-led flag",
+     "ok": true,
+     "detail": "Edge voice not reachable for some lines: 1 lines subtitles. 1 lines have NO voice: the video is subtitle-led (words burned into the picture)"
+    },
+    {
+     "check": "Edge failing 3 lines in a row is switched off for the run (circuit breaker)",
+     "ok": true,
+     "detail": "{'subtitles': 4}"
+    }
+   ]
+  },
+  {
+   "scenario": "modes",
+   "what": "Operating modes, recovery, 3D->2D fallback",
+   "seconds": 31,
+   "conditions": {
+    "BUBU_NETGUARD": "ai"
+   },
+   "checks": [
+    {
+     "check": "a run that stopped part-way shows RECOVERY",
+     "ok": true,
+     "detail": "['RECOVERY', 'LIMITED', 'NO_AI']"
+    },
+    {
+     "check": "a healthy online run is NO_AI (+FULL on a full-size machine)",
+     "ok": true,
+     "detail": "['LIMITED', 'NO_AI']"
+    },
+    {
+     "check": "very small machine -> 'minimum' preset",
+     "ok": true,
+     "detail": "{'name': 'minimum', 'scale': 0.4, 'label': '3D at 40% of 1080p (minimum: very limited machine), finished at 1080p'}"
+    },
+    {
+     "check": "publishing routes reported unchanged (vidIQ free limit + Facebook API)",
+     "ok": true,
+     "detail": "{'youtube': {'route': 'vidIQ (free limit)'}, 'tiktok': {'route': 'vidIQ (free limit)'}, 'instagram': {'route': 'vidIQ (free limit)'}, 'facebook': {'route': 'Facebook Graph API from GitHub'}, 'note': \"Posting is the owner's chosen setup and is not part of the AI-free core. Approved videos stay in docs/batches.json (status approved) until a publisher posts them, so nothing approved is ever lost.\"}"
+    },
+    {
+     "check": "3D failure falls back to 2D and is reported (not hidden)",
+     "ok": true,
+     "detail": "[\"short1: 3D failed (RuntimeError('render machine lost')), made in 2D\"]"
+    }
+   ]
+  },
+  {
+   "scenario": "day",
+   "what": "A whole day: no AI, no internet, no Edge voice, no trend sources, 1 CPU / 2 GB",
+   "seconds": 2930,
+   "conditions": {
+    "BUBU_NETGUARD": "offline",
+    "BUBU_OFFLINE": "1",
+    "BUBU_NO_EDGE": "1",
+    "YT_API_KEY": "blocked-by-test",
+    "BUBU_LIMIT_CPUS": "1",
+    "BUBU_LIMIT_RAM_GB": "2"
+   },
+   "checks": [
+    {
+     "check": "AI keys removed from the environment",
+     "ok": true,
+     "detail": "[]"
+    },
+    {
+     "check": "internet is down for this run",
+     "ok": true,
+     "detail": "BUBU_OFFLINE + netguard offline"
+    },
+    {
+     "check": "limited machine gets a smaller render preset",
+     "ok": true,
+     "detail": "minimum scale 0.4: 3D at 40% of 1080p (minimum: very limited machine), finished at 1080p"
+    },
+    {
+     "check": "research runs with trend sources unreachable",
+     "ok": true,
+     "detail": "CACHED from 2026-12-14"
+    },
+    {
+     "check": "cached research is labelled with its real date (not passed off as fresh)",
+     "ok": true,
+     "detail": "source=CACHED from 2026-12-14 market_date=2026-12-14 (saved file was 2026-12-14)"
+    },
+    {
+     "check": "today's plan picked without AI",
+     "ok": true,
+     "detail": "{'main': 'gen:race:ball', 'shorts': ['gen:fair:orange_fruit', 'gen:hiccup:apple:pig'], 'from': 'calendar', 'research_main': {'was': 'gen:treasure:gift', 'weight': 1.4}}"
+    },
+    {
+     "check": "Edge voice skipped at once when offline (no time-outs)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "an original Short story + script was written",
+     "ok": true,
+     "detail": "gen:fair:orange_fruit: 'Bada Tukda Kiska? Malta', 5 scenes, 6 spoken lines, 0s"
+    },
+    {
+     "check": "an original main story (story + bonus story) was written",
+     "ok": true,
+     "detail": "gen:race:ball: 'Bari Daud: Gend Tak', 218s, 60 lines, 4s"
+    },
+    {
+     "check": "narration made with no voice service (offline ladder)",
+     "ok": true,
+     "detail": "engines used: {'subtitles': 67}; available offline here: ['subtitles']"
+    },
+    {
+     "check": "the voice fallback is reported for the approval card (never silent)",
+     "ok": true,
+     "detail": "Edge voice not reachable for some lines: 67 lines subtitles. 67 lines have NO voice: the video is subtitle-led (words burned into the picture)"
+    },
+    {
+     "check": "every voiced line is audible (or the video is flagged subtitle-led)",
+     "ok": true,
+     "detail": "0 empty lines"
+    },
+    {
+     "check": "Short rendered in 3D (Blender, offline, limited preset)",
+     "ok": true,
+     "detail": "2884s render; fallbacks: []"
+    },
+    {
+     "check": "picture size is recorded honestly",
+     "ok": true,
+     "detail": "1080p (3D drawn at 40% of that size, then scaled up)"
+    },
+    {
+     "check": "subtitles (Hindi + Urdu) generated",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "subtitle-led video: words burned into the picture",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "quality gate ran on the finished video",
+     "ok": true,
+     "detail": "24.9s; notes: ['4+ seconds of silence somewhere', 'sound is too quiet (mean -91.0 dB)', \"loudness -70.0 LUFS is far from YouTube's -14\"]"
+    },
+    {
+     "check": "main: YouTube title/description/tags + TikTok/Instagram/Facebook captions pass the text check",
+     "ok": true,
+     "detail": "[]"
+    },
+    {
+     "check": "short1: YouTube title/description/tags + TikTok/Instagram/Facebook captions pass the text check",
+     "ok": true,
+     "detail": "[]"
+    },
+    {
+     "check": "Instagram caption has at most 5 hashtags",
+     "ok": true,
+     "detail": "5"
+    },
+    {
+     "check": "hashtag source labelled honestly (no live 'trending' claim)",
+     "ok": true,
+     "detail": "researched search phrases from 2026-12-14 (YouTube suggestions) + evergreen story tags; not a live 'trending' claim"
+    },
+    {
+     "check": "approval card is on the dashboard (docs/batches.json)",
+     "ok": true,
+     "detail": "['Bari Daud: Gend Tak 🏁 | Mishi Aur Bobo | Hindi Urdu Cartoon', 'Bada Tukda Kiska? Malta 😂 | Mishi Aur Bobo #shorts']"
+    },
+    {
+     "check": "Approve accepted with no AI: batch is 'approved' (queued for the publisher)",
+     "ok": true,
+     "detail": "dashboard=approved state=approved"
+    },
+    {
+     "check": "owner got the confirmation comment",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "a second Approve does not queue the batch twice",
+     "ok": true,
+     "detail": "second tap answered 'pehle hi approved'"
+    },
+    {
+     "check": "approved batch stays safely queued while offline (nothing lost, nothing posted)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "status: OFFLINE + LIMITED + NO_AI, AI not required",
+     "ok": true,
+     "detail": "['OFFLINE', 'LIMITED', 'NO_AI']"
+    },
+    {
+     "check": "no connection to any AI service was attempted",
+     "ok": true,
+     "detail": "[]"
+    },
+    {
+     "check": "internet attempts were refused and the day still finished",
+     "ok": true,
+     "detail": "refused hosts: ['www.googleapis.com']"
+    },
+    {
+     "check": "_timing",
+     "ok": true,
+     "detail": "whole offline day in 2930s"
+    }
+   ]
+  }
+ ]
+}

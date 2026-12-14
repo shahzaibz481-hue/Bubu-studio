@@ -4,8 +4,14 @@ Hindi (Devanagari) and Urdu (Nastaliq) and Hindi/Urdu titles, descriptions and t
 Hindi and Urdu are spoken the same, so there is ONE voice track in simple everyday words, and the
 same lines are written in both scripts for subtitles and posting text.
 
-Voice: Microsoft Edge neural TTS (free, pip edge-tts). If it can't be reached, espeak-ng is used
-as a fallback and the batch is flagged so the owner knows before approving.
+Voice (Phase 21, 14 Dec 2026: no AI service and no internet needed): engines are tried in this order
+  1. Microsoft Edge neural TTS (free web service, pip edge-tts; not an AI chatbot)
+  2. Piper offline neural voice (local .onnx model in data/voices/, MIT licence, CPU only)
+  3. eSpeak NG offline voice (robotic; installed by every workflow)
+  4. none: the line is silent and the video becomes subtitle-led (the words are burned into the picture)
+Every line is checked to be audible; a line that came out empty goes to the next engine. Whatever was used is
+counted (Voice.used) and the batch is flagged so the owner knows before approving. When Edge fails 3 lines in a row
+(or the machine is offline) it is not tried again in that run, so an offline day does not wait on time-outs.
 """
 import asyncio
 import hashlib
@@ -250,7 +256,18 @@ class Voice:
         self.kid = float(cfg.get("kid_shift", 1.0))
         self.dir = cache_dir
         os.makedirs(cache_dir, exist_ok=True)
-        self.fallbacks = 0
+        self.fallbacks = 0  # lines not in the Edge voice (piper / espeak / silent)
+        self.silent = 0  # lines with no voice at all (subtitle-led)
+        self.used = {}  # engine -> lines
+        self._edge_fail_run = 0
+        self.edge_down = os.environ.get("BUBU_NO_EDGE") == "1" or os.environ.get("BUBU_OFFLINE") == "1"
+        self._piper = None
+        if not self.edge_down:
+            try:
+                from .independence import online
+                self.edge_down = not online((("speech.platform.bing.com", 443), ("github.com", 443)))
+            except Exception:
+                pass
 
     def _edge(self, text, mp3, voice=None, rate=None, pitch=None):
         import edge_tts
@@ -270,9 +287,13 @@ class Voice:
         vo, ra, pi, kid = p.get("voice", self.voice), p.get("rate", self.rate), p.get("pitch", self.pitch), float(p.get("kid", self.kid))
         key = hashlib.md5(f"v2|{vo}|{ra}|{pi}|{kid}|{text}".encode()).hexdigest()[:16]
         wav = os.path.join(self.dir, key + ".wav")
+        if os.path.exists(wav) and not _audible(wav):
+            os.remove(wav)  # a cached empty line from an earlier run is never reused
         if not os.path.exists(wav):
             mp3 = wav[:-4] + ".mp3"
             ok = False
+            if self.edge_down:
+                return self._offline(line, text, wav, kid)
             # 9 Dec 2026: the service sometimes drops a line ("closed the connection before sending any audio");
             # wait a little longer each time, then try the same words without odd punctuation, then a sister voice,
             # before the robot backup voice is ever used
@@ -291,14 +312,109 @@ class Voice:
             if ok:
                 af = voice_filter(kid)
                 subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", mp3, "-af", af, "-ac", "1", "-ar", "44100", wav], check=True)
-            else:
-                self.fallbacks += 1
-                exe = shutil.which("espeak-ng") or shutil.which("espeak")
-                subprocess.run([exe, "-v", "hi" if self.script == "hi" else "ur", "-s", "130", "-w", wav, line["hi" if self.script == "hi" else "ur"]],
-                               check=True, capture_output=True)
-        r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", wav],
-                           capture_output=True, text=True)
-        return wav, float(r.stdout.strip() or 1.5)
+                if _audible(wav):
+                    self._edge_fail_run = 0
+                    self.used["edge"] = self.used.get("edge", 0) + 1
+                    return wav, _seconds(wav)
+                os.remove(wav)
+            self._edge_fail_run += 1
+            if self._edge_fail_run >= 3:
+                print("tts: Edge voice failed 3 lines in a row: offline voices for the rest of this run")
+                self.edge_down = True
+            return self._offline(line, text, wav, kid)
+        return wav, _seconds(wav)
+
+    # ---------------------------------------------------------------- offline engines (no internet, no AI service)
+    def _offline(self, line, text, wav, kid):
+        """Piper -> eSpeak NG -> silence (subtitle-led). -> (wav, seconds)."""
+        raw = wav[:-4] + ".raw.wav"
+        for name, fn in (("piper", self._piper_say), ("espeak", self._espeak_say)):
+            try:
+                if fn(line, text, raw) and _audible(raw):
+                    af = voice_filter(kid) if name == "piper" else "aresample=44100,loudnorm=I=-17:TP=-2:LRA=9,aresample=44100"
+                    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", raw, "-af", af, "-ac", "1", "-ar", "44100", wav], check=True)
+                    os.remove(raw)
+                    if _audible(wav):
+                        self.fallbacks += 1
+                        self.used[name] = self.used.get(name, 0) + 1
+                        return wav, _seconds(wav)
+            except Exception as e:
+                print(f"tts {name} failed:", str(e)[:160])
+        # 4. no engine at all: a silent line as long as reading it takes; the video gets burned-in subtitles
+        d = max(1.2, min(7.0, 0.075 * len(text) + 0.6))
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=mono", "-t", f"{d:.2f}", wav], check=True)
+        self.fallbacks += 1
+        self.silent += 1
+        self.used["subtitles"] = self.used.get("subtitles", 0) + 1
+        return wav, d
+
+    def _piper_say(self, line, text, out):
+        from .independence import piper_model
+        model = piper_model()
+        if not model:
+            return False
+        if self._piper is None:
+            try:
+                from piper import PiperVoice
+                self._piper = PiperVoice.load(model)
+            except Exception as e:
+                print("piper not usable:", str(e)[:160])
+                self._piper = False
+        if self._piper:
+            import wave
+            with wave.open(out, "wb") as w:
+                if hasattr(self._piper, "synthesize_wav"):  # piper-tts >= 1.3
+                    self._piper.synthesize_wav(text, w)
+                else:
+                    self._piper.synthesize(text, w)
+            return os.path.exists(out)
+        exe = shutil.which("piper")
+        if not exe:
+            return False
+        subprocess.run([exe, "--model", model, "--output_file", out], input=text, text=True, check=True, capture_output=True, timeout=120)
+        return os.path.exists(out)
+
+    def _espeak_say(self, line, text, out):
+        exe = shutil.which("espeak-ng") or shutil.which("espeak")
+        if not exe:
+            return False
+        sc = "hi" if self.script == "hi" else "ur"
+        subprocess.run([exe, "-v", sc, "-s", "130", "-w", out, line.get(sc) or text], check=True, capture_output=True, timeout=120)
+        return os.path.exists(out)
+
+    def report(self):
+        """One line for the reviewer: which voices made this batch."""
+        if not self.fallbacks:
+            return ""
+        parts = [f"{n} lines {k}" for k, n in sorted(self.used.items()) if k != "edge"]
+        s = "Edge voice not reachable for some lines: " + ", ".join(parts)
+        if self.silent:
+            s += f". {self.silent} lines have NO voice: the video is subtitle-led (words burned into the picture)"
+        return s
+
+
+def _seconds(wav):
+    r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", wav],
+                       capture_output=True, text=True)
+    try:
+        return float(r.stdout.strip())
+    except ValueError:
+        return 1.5
+
+
+def _audible(wav, floor_db=-50.0):
+    """Never silently a broken or empty line: the file must decode, last 0.25 s+ and not be (near) silence."""
+    try:
+        if not os.path.exists(wav) or os.path.getsize(wav) < 2000:
+            return False
+        r = subprocess.run(["ffmpeg", "-v", "info", "-nostats", "-i", wav, "-af", "volumedetect", "-f", "null", "-"],
+                           capture_output=True, text=True, timeout=60)
+        m = re.search(r"mean_volume:\s*(-?[\d.]+|-inf) dB", r.stderr)
+        if not m or m.group(1) == "-inf" or float(m.group(1)) < floor_db:
+            return False
+        return _seconds(wav) >= 0.25
+    except Exception:
+        return False
 
 
 def apply(story, topic, voice):

@@ -99,7 +99,7 @@ def render_video(cfg, story, path, fmt, scene_range=None, crf=21, budget_s=None,
                 n = render3d.n_frames(story, fmt, scene_range)
                 miss = render3d.missing_frames(fd, n)
                 print(f"3d {key}: {n - len(miss)}/{n} frames from the parallel jobs")
-                if len(miss) > n * 0.1:
+                if len(miss) > n * float(os.environ.get("BUBU_MAX_MISSING", "0.1")):  # resume.yml allows more
                     raise RuntimeError(f"{len(miss)} of {n} frames missing")
                 if miss:  # lost frames (e.g. a render machine dropped out): made here in ONE pass. Dec 14: one
                     # render_frames() call per frame rebuilt the whole 3D stage every frame and timed the job out
@@ -116,6 +116,57 @@ def render_video(cfg, story, path, fmt, scene_range=None, crf=21, budget_s=None,
 
 
 MAX_UPLOAD_MB = 280  # vidIQ takes videos up to 299 MB
+RESOLUTION = {}  # key -> honest picture size ("2160p, upscaled from 1080p ..."), written into meta.json
+RENDER_PRESET = {}  # bot/independence.py: the render preset this machine could carry
+
+
+def _size_note(path):
+    try:
+        w, h = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0", path],
+                              capture_output=True, text=True, check=True).stdout.strip().split(",")[:2]
+        s = f"{min(int(w), int(h))}p"
+    except Exception:
+        return "unknown"
+    k = os.environ.get("BUBU_3D_SCALE")
+    if load(CONFIG, {}).get("renderer") == "3d" and k and float(k) < 1:
+        s += f" (3D drawn at {float(k):.0%} of that size, then scaled up)"
+    return s
+
+
+def burn_subtitles(path, srt):
+    """Phase 21: a subtitle-led video (no voice engine worked): the narrator's words are drawn into the picture."""
+    if not (os.path.exists(path) and os.path.exists(srt)):
+        return False
+    tmp = path[:-4] + ".sub.mp4"
+    style = "FontName=Noto Sans Devanagari,FontSize=16,PrimaryColour=&H00FFFFFF,OutlineColour=&H00000000,BorderStyle=1,Outline=2,MarginV=40"
+    esc = srt.replace("\\", "/").replace(":", "\\:").replace("'", "\\'")
+    r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", path, "-vf", f"subtitles='{esc}':force_style='{style}'",
+                        "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p", "-c:a", "copy",
+                        "-movflags", "+faststart", tmp], capture_output=True, text=True)
+    if r.returncode or not os.path.exists(tmp):
+        print("subtitle burn-in failed:", r.stderr[-300:])
+        return False
+    os.replace(tmp, path)
+    return True
+
+
+def run_state(batch, stage, dry=False, note=""):
+    """Phase 21 recovery: where the day's run got to (data/run_state.json; RECOVERY on the dashboard when a run
+    stopped part-way; .github/workflows/resume.yml finishes a stopped run from its saved plan and frames)."""
+    if dry:
+        return
+    save(os.path.join(ROOT, "data", "run_state.json"), {"batch": batch, "stage": stage, "note": note,
+                                                        "run_id": os.environ.get("GITHUB_RUN_ID"),
+                                                        "time": dt.datetime.now(PKT).isoformat(timespec="minutes")})
+
+
+def hashtag_basis():
+    """Where the hashtags come from, honestly: researched phrases with their date, or stored evergreen ones."""
+    kw = load(os.path.join(ROOT, "data", "keywords.json"), {})
+    when = kw.get("updated") or kw.get("date")
+    if when:
+        return f"researched search phrases from {str(when)[:10]} (YouTube suggestions) + evergreen story tags; not a live 'trending' claim"
+    return "evergreen stored keywords (no fresh research available); not a live 'trending' claim"
 
 
 def to_4k(cfg, path):
@@ -123,6 +174,8 @@ def to_4k(cfg, path):
     2160p (lanczos), lightly sharpened, with a soft cinematic vignette. YouTube streams 4K uploads at a much higher
     bitrate (VP9/AV1), so the picture looks sharper on every screen. Kept only if it worked and stays under the
     upload limit; otherwise the 1080p file stays."""
+    if os.path.exists(path):  # Phase 21: the honest size is recorded whatever happens below
+        RESOLUTION[os.path.basename(path)[:-4]] = _size_note(path)
     if not cfg.get("output_4k", True) or not os.path.exists(path):
         return path
     tmp = path[:-4] + ".4k.mp4"
@@ -143,6 +196,7 @@ def to_4k(cfg, path):
             os.remove(tmp)
             return path
         os.replace(tmp, path)
+        RESOLUTION[os.path.basename(path)[:-4]] = f"{min(W, H)}p, upscaled from {min(w, h)}p (not rendered at {min(W, H)}p)"
         print(f"4k {os.path.basename(path)}: {W}x{H}, {mb:.0f} MB")
     except Exception as e:  # never lose a video over the upscale
         print("4k skipped:", repr(e)[:200])
@@ -212,6 +266,12 @@ def probe_minutes(path):
 
 def make_batch(seed_bump=0, dry=False):
     cfg = load(CONFIG, {})
+    try:  # Phase 21: a small machine gets a smaller render preset instead of failing (never claimed as bigger)
+        from . import independence
+        RENDER_PRESET.update(independence.apply_render_preset())
+        print("render preset:", RENDER_PRESET)
+    except Exception as e:
+        print("render preset check skipped:", e)
     brand = cfg.get("brand", "Bubu Toons")
     os.environ["STUDIO_BRAND"] = brand
     if not os.environ.get("BUBU_TOPIC") and cfg.get("next_topic"):  # topic the owner picked on the dashboard
@@ -257,6 +317,7 @@ def make_munna_batch(cfg, brand, today, batch, seed, seed_bump, history, out, vo
         else:  # a plan from before 13 Dec 2026
             videos = [(k, f, load(sp, None)) for (k, f), sp in zip((("main", "long"), ("short1", "short"), ("short2", "short")), P["stories"])]
         voice.fallbacks = P.get("fallbacks", 0)
+        voice.silent, voice.used = P.get("silent", 0), P.get("voice_used", {})
     else:
         own = os.environ.get("BUBU_OWN_STORY", "").strip()
         if own:  # the owner's own story from the dashboard (issue "MY STORY"): one video, nothing else
@@ -274,7 +335,10 @@ def make_munna_batch(cfg, brand, today, batch, seed, seed_bump, history, out, vo
             if only_tt:
                 plan["main"], plan["shorts"] = None, []
             taken = set(plan["shorts"])
-            extra = [k for k in saga.random_plan(seed + 7, n_tt + 6, today)["shorts"] if k not in taken][:n_tt] if n_tt else []
+            # Phase 21: the TikTok-only Shorts are other kinds of story than the day's YouTube Shorts (14 Dec had
+            # gift:balloon on YouTube and gift:boat on TikTok: one story told twice)
+            pats = {saga._pattern(k) for k in plan["shorts"]} if hasattr(saga, "_pattern") else set()
+            extra = [k for k in saga.random_plan(seed + 7, n_tt + 6, today, avoid_patterns=pats)["shorts"] if k not in taken][:n_tt] if n_tt else []
             plan["tiktok"] = extra
             print("munna plan:", plan)
             videos = []
@@ -288,8 +352,10 @@ def make_munna_batch(cfg, brand, today, batch, seed, seed_bump, history, out, vo
                 saga.register(st, today)
             save(os.path.join(out, key + "_" + st["topic"] + ".json"), st)
         if PHASE == "plan":  # stop here: parallel jobs render the 3D frames, then the finish job goes on
+            run_state(batch, "planned", dry)
             vs = [[k, f, os.path.join(out, k + "_" + st["topic"] + ".json")] for k, f, st in videos]
             save(PLAN, {"batch": batch, "seed_bump": seed_bump, "today": str(today), "plan": plan, "fallbacks": voice.fallbacks,
+                        "silent": voice.silent, "voice_used": voice.used,
                         "videos": vs, "stories": [v[2] for v in vs]})
             print("plan ready:", PLAN)
             return out, None
@@ -353,7 +419,14 @@ def make_munna_batch(cfg, brand, today, batch, seed, seed_bump, history, out, vo
     if FELL_BACK:
         problems["renderer"] = FELL_BACK
     if voice.fallbacks:
-        problems["narrator"] = f"{voice.fallbacks} lines used the backup robot voice (Edge TTS not reachable)"
+        problems["narrator"] = voice.report() if hasattr(voice, "report") else f"{voice.fallbacks} lines used a backup voice"
+    for key, st in story_of.items():  # Phase 21: a story that repeats most of a recent one's lines is flagged
+        try:
+            rep = saga.repeat_report(st, today=today) if hasattr(saga, "repeat_report") else None
+            if rep:
+                problems[key + "_repeat"] = rep
+        except Exception as e:
+            print("repeat check skipped:", e)
     for key, fn in files.items():
         p, dur = review.check_video(os.path.join(out, fn), "main" if key == "main" else "short")
         if p:
@@ -375,6 +448,8 @@ def make_munna_batch(cfg, brand, today, batch, seed, seed_bump, history, out, vo
         if hasattr(saga, "platform_captions"):  # Dec 13: TikTok and Instagram get their own text (same story)
             caps = saga.platform_captions(st, brand, kind)
             it["tiktok_caption"], it["instagram_caption"] = caps["tiktok"], caps["instagram"]
+            if caps.get("facebook"):
+                it["facebook_caption"] = caps["facebook"]
         if key.startswith("tiktok"):
             it["platforms"] = ["tiktok"]
         for sc in ("hi", "ur"):
@@ -382,6 +457,18 @@ def make_munna_batch(cfg, brand, today, batch, seed, seed_bump, history, out, vo
             open(os.path.join(out, fn), "w").write(narrate.srt(srts.get(key, []), sc))
             it.setdefault("subtitles", {})[sc] = fn
         meta["items"][key] = it
+    if getattr(voice, "silent", 0):  # Phase 21: no voice engine worked for some lines: the words go into the picture
+        sc = cfg.get("narration", {}).get("script", "hi")
+        for key, fn in files.items():
+            if key in meta["items"] and burn_subtitles(os.path.join(out, fn), os.path.join(out, f"{key}.{sc}.srt")):
+                meta["items"][key]["subtitle_led"] = True
+    for key, it in meta["items"].items():
+        bad = review.text_problems(it)  # e.g. a raw "{T}" slot in a caption (14 Dec 2026)
+        if bad:
+            problems[key + "_text"] = bad
+        it["resolution"] = RESOLUTION.get(key) or "unknown"
+        it["hashtag_basis"] = hashtag_basis()
+    meta["system"] = {"ai_used": False, "voice": dict(getattr(voice, "used", {})), "render_preset": RENDER_PRESET}
     save(os.path.join(out, "meta.json"), meta)
     print("batch ready:", out, "problems:", problems)
     if dry:
@@ -417,6 +504,7 @@ def make_munna_batch(cfg, brand, today, batch, seed, seed_bump, history, out, vo
     state = load(STATE, {"offset": 0, "batches": {}})
     state["batches"][batch] = {"status": "waiting", "created": dt.datetime.now(PKT).isoformat()}
     save(STATE, state)
+    run_state(batch, "finished", dry)
     history.append({"date": str(today), "batch": batch, "main": main["topic"] if main else None, "shorts": [st["topic"] for st in shorts], "formats": formats,
                     "viral": why, "status": "waiting", "munna": plan})
     save(HISTORY, history)
