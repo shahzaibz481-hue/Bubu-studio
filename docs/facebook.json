@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T19:27:53Z",
+ "updated": "2026-12-14T20:54:48Z",
  "videos": [
   {
    "id": "2205662976692819",
@@ -22,8 +22,8 @@
    "title": "Jadui Phool ✨ | Mishi Aur Bobo #shorts",
    "url": "https://www.facebook.com/reel/1158783436920980/",
    "created": "2026-12-14T06:42:36+0000",
-   "published": false,
-   "scheduled": "2026-12-14T20:30:00+0000",
+   "published": true,
+   "scheduled": null,
    "length": 21.433,
    "likes": 0,
    "comments": 0,
@@ -629,7 +629,7 @@
    "published": true,
    "scheduled": null,
    "length": 23.9,
-   "likes": 250,
+   "likes": 249,
    "comments": 2,
    "views": null
   },
@@ -703,18 +703,6 @@
    "length": 34.6,
    "likes": 182,
    "comments": 2,
-   "views": null
-  },
-  {
-   "id": "764981321683576",
-   "title": "Skoon ❤️♥️😭\n\n#naat2023 #madina #lifestyle #live #Real #nabi #Khanakaba #madeena #makkah #l",
-   "url": "https://www.facebook.com/reel/764981321683576/",
-   "created": "2023-04-15T18:48:32+0000",
-   "published": true,
-   "scheduled": null,
-   "length": 10.24,
-   "likes": 827,
-   "comments": 1,
    "views": null
   }
  ],
@@ -1582,6 +1570,11 @@
   },
   {
    "t": "2026-12-14T19:00Z",
+   "followers": 1022,
+   "views": 0
+  },
+  {
+   "t": "2026-12-14T20:00Z",
    "followers": 1022,
    "views": 0
   }
