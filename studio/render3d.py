@@ -760,6 +760,7 @@ class Sets:
         self.rng = random.Random(seed)
         self.made = {}
         self.sky_top = {"night": "#1B1F5E"}  # each place's sky colour (also what the lens sees past the sky panel)
+        self.tall = 1.0
 
     def get(self, kind):
         if kind not in self.made:
@@ -928,7 +929,7 @@ class Sets:
         for row, y in enumerate(rows):
             x = x0 + row * step * 0.5
             while x < x1:
-                h = self.rng.uniform(3.0, 4.6) + row * 0.8
+                h = (self.rng.uniform(3.0, 4.6) + row * 0.8) * self.tall
                 tone = tones[(k * 3 + row) % len(tones)]
                 xx, yy = x + self.rng.uniform(-0.8, 0.8), y + self.rng.uniform(-1.5, 1.5)
                 inst(f"{n}_ft{k}", self._far_trunk, (xx, yy, 0), 0.0, 1.0).scale = (h / 3, h / 3, h * 0.6)
@@ -1742,6 +1743,7 @@ class Stage3D:
         self._plans, self._last_bg_planned = {}, None
         self._smooth = None
         self.sets = Sets(int(story.get("seed", 7)))
+        self.sets.tall = 1.45 if self.vertical else 1.0  # Dec 14: Shorts see more sky: taller distant trees fill it
         self.cards = PropCards(tmp)
         self.actors = {}
         cast = story.get("cast") or {}
