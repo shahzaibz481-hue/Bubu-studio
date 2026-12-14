@@ -279,7 +279,7 @@ def sp_healthy(s):
     s.add([N(*s.moral, who="munna", act="clap")], bg=bg, props=[tp(s, 0.5, size=0.1, motion="bounce")], fx=[[0.3, "confetti", 0.5, 0.3]])
 
 
-# Dec 13 (trend research with vidIQ, Instagram/TikTok breakouts in Hindi/Urdu animation, last 30 days): the animated
+# Dec 13 (one-time look at Instagram/TikTok breakouts in Hindi/Urdu animation; since 14 Dec vidIQ is never used for research): the animated
 # Reels that broke out were two-kid comedy with a twist (sibling banter, 464K views at 131x the creator's median) and
 # a small dilemma that ends by asking viewers what they would do (2.2M views at 913x). Two original patterns in
 # that shape, for small children: a funny fairness trick, and an honest choice with a comment question.

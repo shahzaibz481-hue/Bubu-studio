@@ -54,9 +54,14 @@ def update_dashboard(batch, today, meta, times, topics, formats=None, why=None):
     d["links"] = cfg.get("links", {})
     d["youtube_upload"] = cfg.get("youtube_upload", "api")
     d["settings"] = {k: cfg.get(k) for k in ("times", "next_topic", "fixed_cast", "story_engine")}
+    tt_times = {**times, **cfg.get("tiktok_times", {})}
     items = [{"key": k, "title": v["title"], "url": base + v["file"], "time": times.get(k, ""),
               "kind": k if k in ("main", "weekly") else ("tiktok" if k.startswith("tiktok") else "short"), "description": v["description"],
-              "tags": ", ".join(v["tags"])} for k, v in meta["items"].items()]
+              "tags": ", ".join(v["tags"]),
+              # Phase 21: every platform's own text and time on the approval card; the publishers post exactly these
+              "platforms": platforms_of(k, v, cfg), "tt_time": tt_times.get(k, times.get(k, "")),
+              **{f: v[f] for f in ("tiktok_caption", "instagram_caption", "facebook_caption", "resolution", "subtitle_led") if v.get(f)}}
+             for k, v in meta["items"].items()]
     d["batches"] = [b for b in d["batches"] if b["id"] != batch]
     d["batches"].insert(0, {"id": batch, "date": str(today), "topic_keys": dict(topics), "status": "waiting", "thumb": base + "thumb.jpg",
                             "sheet": base + "review.png",
@@ -64,6 +69,19 @@ def update_dashboard(batch, today, meta, times, topics, formats=None, why=None):
                             "formats": dict(formats or {}), "why": dict(why or {})})
     d["batches"] = d["batches"][:30]
     save(p, d)
+
+
+def platforms_of(key, item, cfg):
+    """Where a video goes after Approve: TikTok-only Shorts to TikTok; the others to YouTube + TikTok + Facebook, and
+    main / short1-3 to Instagram (the weekly video is too long for a Reel)."""
+    if item.get("platforms"):
+        return list(item["platforms"])
+    out = ["youtube", "tiktok"]
+    if key in ("main", "short1", "short2", "short3"):
+        out.append("instagram")
+    if "facebook" in cfg.get("platforms", []):
+        out.append("facebook")
+    return out
 
 
 def own_story_spec(issue):

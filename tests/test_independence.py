@@ -30,6 +30,8 @@ SCENARIOS = [
     ("variety", "No story told twice in a batch", {"BUBU_NETGUARD": "ai"}),
     ("voice", "Voice ladder: Edge off, offline engines, empty-audio guard", {"BUBU_NETGUARD": "offline", "BUBU_OFFLINE": "1", "BUBU_NO_EDGE": "1"}),
     ("modes", "Operating modes, recovery, 3D->2D fallback", {"BUBU_NETGUARD": "ai"}),
+    ("publishing", "Publishing routes: vidIQ free-only rules, Facebook API (mock), approval-only, duplicates, retry",
+     {"BUBU_NETGUARD": "offline", "BUBU_OFFLINE": "1"}),
     ("day", "A whole day: no AI, no internet, no Edge voice, no trend sources, 1 CPU / 2 GB",
      {"BUBU_NETGUARD": "offline", "BUBU_OFFLINE": "1", "BUBU_NO_EDGE": "1", "YT_API_KEY": "blocked-by-test",
       "BUBU_LIMIT_CPUS": "1", "BUBU_LIMIT_RAM_GB": "2"}),
@@ -39,7 +41,13 @@ GH_STUB = """#!/bin/sh
 echo "$@" >> "$GH_STUB_LOG"
 case "$1 $2" in
   "issue list") echo "[]";;
-  "release download"|"release view"|"api "*) exit 1;;
+  "release download")
+    # a test release (GH_STUB_RELEASE_DIR) stands in for the batch's GitHub release; no release = offline
+    [ -n "$GH_STUB_RELEASE_DIR" ] || exit 1
+    dir=""; prev=""
+    for a in "$@"; do [ "$prev" = "--dir" ] && dir="$a"; prev="$a"; done
+    cp "$GH_STUB_RELEASE_DIR"/* "$dir"/ ;;
+  "release view"|"api "*) exit 1;;
 esac
 exit 0
 """

@@ -6,9 +6,11 @@ seven videos"; "keep historical performance data so the system learns").
 Free data only, nothing invented:
   * our own YouTube videos (docs/channel_audit.json, refreshed every 30 min by the channel workflow): views a day
     for every story kind, for long videos vs Shorts, and for each posting hour (PKT);
-  * Instagram / TikTok links we posted (docs/batches.json), counted (their views need paid vidIQ calls);
-  * the market: the daily research file of bot/munna_research.py when present (most-viewed Hindi/Urdu kids
-    cartoons of the week, free YouTube Data API), and the vidIQ research notes in data/trend_research_*.json.
+  * Instagram / TikTok links we posted (docs/batches.json), counted;
+  * the market: the daily research file of bot/munna_research.py (most-viewed Hindi/Urdu kids cartoons of the week,
+    free YouTube Data API) and the search phrases of bot/growth.py (data/keywords.json, YouTube's free suggestions).
+Phase 21 (owner, 14 Dec 2026): vidIQ is a free PUBLISHING connection only. Nothing here reads vidIQ research;
+the 13 Dec vidIQ notes are archived for history only and are not used.
 A story kind needs at least 3 videos that are 2+ days old before the report calls it better or worse than another
 (no decisions from one upload). The report's "next_week" picks are read by tools/make_munna_calendar.py.
 """
@@ -67,10 +69,11 @@ def build(now=None):
     by_pattern, by_kind, by_hour = group("pattern"), group("kind"), group("hour_pkt")
     sure = [k for k, v in by_pattern.items() if v["enough_data"]]
     research = _load("data/munna_research.json", {})
-    notes = []
-    for f in sorted(glob.glob(os.path.join(ROOT, "data", "trend_research_*.json")))[-2:]:
-        d = json.load(open(f))
-        notes.append({"date": d.get("date"), "patterns_seen": d.get("patterns_seen", []), "breakouts": d.get("breakouts", [])[:6]})
+    kw = _load("data/keywords.json", {})
+    notes = [{"source": "bot/munna_research.py (YouTube Data API, free)", "date": research.get("market_date") or research.get("date"),
+              "cached": bool(research.get("market_stale")), "videos": research.get("market_n", 0)},
+             {"source": "bot/growth.py (YouTube search suggestions, free)", "date": str(kw.get("updated", ""))[:10],
+              "phrases": (kw.get("generic") or [])[:10]}]
     batches = _load("docs/batches.json", {}).get("batches", [])
     week_ago = (now - dt.timedelta(days=7)).date().isoformat()
     posted = {"youtube": 0, "tiktok": 0, "instagram": 0}
@@ -93,8 +96,8 @@ def build(now=None):
             "why": ("enough of our own videos to compare story kinds" if len(sure) >= 2 else
                     f"not enough data yet: a story kind needs {MIN_N}+ videos that are 2+ days old; the calendar stays as planned"),
         },
-        "limits": ["TikTok/Instagram views and retention need paid vidIQ calls: not collected automatically.",
-                   "YouTube retention and traffic sources need YouTube Analytics (read once by hand on 13 Dec, see data/trend_research_2026-12-13.json)."],
+        "limits": ["TikTok/Instagram views: only through their own free APIs once connected (docs/tiktok.html, docs/instagram.html); vidIQ analytics are never used (they cost credits).",
+                   "YouTube retention and traffic sources need the YouTube Analytics API (owner's own Google login); not collected yet."],
     }
     return rep
 

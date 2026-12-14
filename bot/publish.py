@@ -63,6 +63,49 @@ def _fb_page_token(page, token):
     return _PAGE_TOKEN[page]
 
 
+FB_SINGLE_MAX = 90 * 1024 * 1024  # bigger files go up in pieces (14 Dec 2026: a 190 MB main video got "413 Request Entity Too Large")
+FB_CHUNK = 32 * 1024 * 1024
+
+
+def _fb_error(r):
+    try:
+        err = r.json().get("error", {})
+        return RuntimeError(f"{r.status_code} {err.get('code')}/{err.get('error_subcode')}: {err.get('message')}")
+    except ValueError:
+        return RuntimeError(f"{r.status_code}: {r.text[:200]}")
+
+
+def facebook_upload_resumable(path, data, page, token):
+    """Facebook's resumable upload for a Page video (upload_phase start / transfer / finish), for files too big for
+    one request. Same page, token, title, description and schedule as the one-request upload."""
+    size = os.path.getsize(path)
+    r = requests.post(f"{GRAPH}/{page}/videos", data={"access_token": token, "upload_phase": "start", "file_size": str(size)}, timeout=120)
+    if not r.ok:
+        raise _fb_error(r)
+    j = r.json()
+    session, vid = j["upload_session_id"], j.get("video_id")
+    start, end = int(j["start_offset"]), int(j["end_offset"])
+    with open(path, "rb") as f:
+        while start < end:
+            f.seek(start)
+            chunk = f.read(end - start)
+            for attempt in range(3):  # the same piece again is safe: Facebook keys it by its offset
+                t = requests.post(f"{GRAPH}/{page}/videos", timeout=900, data={
+                    "access_token": token, "upload_phase": "transfer", "upload_session_id": session, "start_offset": str(start)},
+                    files={"video_file_chunk": ("chunk", chunk, "application/octet-stream")})
+                if t.ok:
+                    break
+                time.sleep(5 * (attempt + 1))
+            else:
+                raise _fb_error(t)
+            start, end = int(t.json()["start_offset"]), int(t.json()["end_offset"])
+    fin = dict(data, upload_phase="finish", upload_session_id=session)
+    r = requests.post(f"{GRAPH}/{page}/videos", data=fin, timeout=300)
+    if not r.ok or not r.json().get("success", True):
+        raise _fb_error(r)
+    return f"https://facebook.com/{vid}"
+
+
 def facebook_upload(path, title, description, publish_at):
     page = os.environ["FB_PAGE_ID"]
     token = _fb_page_token(page, os.environ["FB_PAGE_TOKEN"])
@@ -70,6 +113,8 @@ def facebook_upload(path, title, description, publish_at):
     ts = int(publish_at.timestamp())
     if ts - time.time() > 11 * 60:  # Facebook needs >10 min in the future to schedule
         data.update(published="false", scheduled_publish_time=str(ts))
+    if os.path.getsize(path) > FB_SINGLE_MAX:  # Phase 21 fix; smaller files keep the one-request upload below
+        return facebook_upload_resumable(path, data, page, token)
     with open(path, "rb") as f:
         r = requests.post(f"{GRAPH}/{page}/videos", data=data, files={"source": f}, timeout=900)
     if not r.ok:  # show Facebook's own reason (permission, token type ...)

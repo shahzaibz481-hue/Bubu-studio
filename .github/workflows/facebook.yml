@@ -1,7 +1,12 @@
 name: Facebook post (approved batch)
 # Run by hand: posts an already approved / published batch to the Facebook Page.
 # Normal days need nothing: the dashboard Approve button posts to Facebook by itself once the 2 secrets are set.
+# Phase 21: twice a day it also retries the videos of APPROVED batches (last 3 days) that Facebook refused
+# (fb_errors with retry=true, at most 3 tries). Videos already on the Page are never sent again; a failure that may
+# have reached Facebook (time-out) is never retried by itself.
 on:
+  schedule:
+    - cron: "23 7,19 * * *"
   workflow_dispatch:
     inputs:
       batch:
@@ -33,17 +38,27 @@ jobs:
           from bot.approvals import facebook_batch
           if not publish.enabled("facebook"):
               sys.exit("FB_PAGE_ID / FB_PAGE_TOKEN secrets missing (SETUP_URDU.md, Step 4)")
+          import datetime as dt
           d = json.load(open("docs/batches.json"))
-          ok = [b for b in d["batches"] if b.get("status") in ("approved", "published")]
+          ok = [b for b in d["batches"] if b.get("status") in ("approved", "published")]  # only owner-approved
           want = os.environ.get("BATCH", "").strip()
-          b = next((x for x in ok if x["id"] == want), None) if want else (ok[0] if ok else None)
-          if not b:
-              sys.exit("no approved/published batch with that id: only owner-approved batches are posted")
-          if b.get("fb_links"):
-              sys.exit(f"{b['id']} is already on Facebook: {b['fb_links']}")
-          report = facebook_batch(b["id"])
-          print(report)
-          if "❌" in report:
+          if want:
+              todo = [x for x in ok if x["id"] == want]
+              if not todo:
+                  sys.exit("no approved/published batch with that id: only owner-approved batches are posted")
+          else:  # the scheduled retry: refused videos of the last 3 days, safe ones only, at most 3 tries
+              cut = str(dt.date.today() - dt.timedelta(days=3))
+              todo = [x for x in ok if x.get("date", "") >= cut and any(
+                  v.get("retry") and v.get("tries", 0) < 3 for v in (x.get("fb_errors") or {}).values() if isinstance(v, dict))]
+          if not todo:
+              print("nothing to retry on Facebook"); sys.exit(0)
+          bad = False
+          for b in todo:
+              print(b["id"], "missing on Facebook:", [k for k in (b.get("fb_errors") or {})] or "(by hand)")
+              report = facebook_batch(b["id"], retry_only=not want)  # only keys not in fb_links yet
+              print(report)
+              bad = bad or "❌" in report
+          if bad:
               sys.exit(1)
           EOF
       - if: always()

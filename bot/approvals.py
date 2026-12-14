@@ -70,7 +70,7 @@ def publish_batch(batch):
     return "\n".join(report), ok
 
 
-def facebook_batch(batch):
+def facebook_batch(batch, retry_only=False):
     """Facebook only (YouTube is done by vidIQ): schedule every item on the Page, keep the links in fb_links."""
     cfg = load(CONFIG, {})
     d = tempfile.mkdtemp()
@@ -80,10 +80,19 @@ def facebook_batch(batch):
     times = dict(cfg.get("times", {}))
     times.update({k: v["time"] for k, v in edited.items() if v.get("time")})
     when = schedule(times, meta["items"].keys())
-    report, fb = ["**Facebook Page:**"], {}
+    report, fb, errs = ["**Facebook Page:**"], {}, {}
+    p = os.path.join(os.path.dirname(STATE), "..", "docs", "batches.json")
+    bb = next((b for b in (json.load(open(p)).get("batches", []) if os.path.exists(p) else []) if b["id"] == batch), {})
+    done, prev_err = bb.get("fb_links", {}), bb.get("fb_errors", {})
     for key, item in meta["items"].items():
         if key.startswith("tiktok"):  # TikTok-only Shorts never go to the Facebook Page
             continue
+        if key in done:  # Phase 21: already on the Page: never posted twice (a retry only sends what is missing)
+            report.append(f"• {key}: pehle hi Facebook par hai")
+            continue
+        pe = prev_err.get(key) if isinstance(prev_err.get(key), dict) else None
+        if retry_only and (not pe or not pe.get("retry") or pe.get("tries", 0) >= 3):
+            continue  # the scheduled retry only sends refused videos it is sure Facebook did not keep
         line = f"• {key} → {when[key].strftime('%d %b %I:%M %p')} PKT"
         title = edited.get(key, {}).get("title") or item["title"]
         text = edited.get(key, {}).get("description") or item["description"]
@@ -92,15 +101,33 @@ def facebook_batch(batch):
             line += f": {fb[key]}"
         except Exception as e:
             line += f" ❌ {str(e)[:200]}"
+            errs[key] = str(e)[:200]
         report.append(line)
-    p = os.path.join(os.path.dirname(STATE), "..", "docs", "batches.json")
-    if fb and os.path.exists(p):
+    if (fb or errs) and os.path.exists(p):  # Phase 21: links are added (never replaced); failures kept for the retry
         dd = json.load(open(p))
         for b in dd.get("batches", []):
             if b["id"] == batch:
-                b["fb_links"] = fb
+                b["fb_links"] = {**b.get("fb_links", {}), **fb}
+                fe = b.setdefault("fb_errors", {})
+                for k in fb:
+                    fe.pop(k, None)
+                for k, e in errs.items():
+                    fe[k] = {"error": e, "tries": fe.get(k, {}).get("tries", 0) + 1,
+                             "retry": fb_retry_safe(e)}
+                if not fe:
+                    b.pop("fb_errors", None)
         json.dump(dd, open(p, "w"), indent=1, ensure_ascii=False)
     return "\n".join(report)
+
+
+def fb_retry_safe(err):
+    """A failure the Page certainly did not keep (Facebook said no before the video was taken: 4xx, no connection)
+    may be retried by itself. A time-out or server error might have gone through: never retried automatically
+    (the owner checks the Page), so a video is never posted twice."""
+    e = str(err).lower()
+    if any(w in e for w in ("timed out", "timeout", "500", "502", "503", "504", "reset", "aborted")):
+        return False
+    return True
 
 
 

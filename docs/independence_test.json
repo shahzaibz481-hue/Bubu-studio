@@ -1,9 +1,9 @@
 {
- "ran": "2026-12-14T19:43+05:00",
+ "ran": "2026-12-14T20:11+05:00",
  "machine": "2 CPUs",
- "passed": 48,
- "total": 48,
- "seconds": 34,
+ "passed": 65,
+ "total": 65,
+ "seconds": 50,
  "scenarios": [
   {
    "scenario": "static",
@@ -118,7 +118,7 @@
   {
    "scenario": "modes",
    "what": "Operating modes, recovery, 3D->2D fallback",
-   "seconds": 31,
+   "seconds": 45,
    "conditions": {
     "BUBU_NETGUARD": "ai"
    },
@@ -147,6 +147,102 @@
      "check": "3D failure falls back to 2D and is reported (not hidden)",
      "ok": true,
      "detail": "[\"short1: 3D failed (RuntimeError('render machine lost')), made in 2D\"]"
+    },
+    {
+     "check": "a stopped daily run is recorded (job 'stopped' writes data/run_state.json with its run id)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "'Resume a stopped day' finishes it from the saved plan + frames, keeping today's dashboard data",
+     "ok": true,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "scenario": "publishing",
+   "what": "Publishing routes: vidIQ free-only rules, Facebook API (mock), approval-only, duplicates, retry",
+   "seconds": 1,
+   "conditions": {
+    "BUBU_NETGUARD": "offline",
+    "BUBU_OFFLINE": "1"
+   },
+   "checks": [
+    {
+     "check": "no studio code calls vidIQ or reads vidIQ research",
+     "ok": true,
+     "detail": "[]"
+    },
+    {
+     "check": "docs/chatgpt_publisher_prompt.md: vidIQ only for free publishing, captions from the studio, Facebook not via vidIQ",
+     "ok": true,
+     "detail": "allow-list + studio captions"
+    },
+    {
+     "check": "docs/claude_publisher_prompt.md: vidIQ only for free publishing, captions from the studio, Facebook not via vidIQ",
+     "ok": true,
+     "detail": "allow-list + studio captions"
+    },
+    {
+     "check": "Facebook small video: the existing one-request upload, scheduled (unchanged route)",
+     "ok": true,
+     "detail": "https://facebook.com/FB1"
+    },
+    {
+     "check": "Facebook 190 MB main video: resumable upload in pieces (the 413 fix)",
+     "ok": true,
+     "detail": "https://facebook.com/V9: 6 pieces, 190057344 bytes"
+    },
+    {
+     "check": "a video already on the Page is not posted again",
+     "ok": true,
+     "detail": "**Facebook Page:** | • main → 15 Dec 10:00 AM PKT ❌ 413 413/None: Request Entity Too Large | • short1 → 15 Dec 01:30 AM PKT ❌ Read timed out | • short2: pehle hi Facebook par hai"
+    },
+    {
+     "check": "TikTok-only video never goes to Facebook",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "a refused video (413) is kept for retry",
+     "ok": true,
+     "detail": "{'error': '413 413/None: Request Entity Too Large', 'tries': 1, 'retry': True}"
+    },
+    {
+     "check": "a time-out (may have reached Facebook) is kept but never retried by itself",
+     "ok": true,
+     "detail": "{'error': 'Read timed out', 'tries': 1, 'retry': False}"
+    },
+    {
+     "check": "scheduled Facebook retry sends only the refused video of the APPROVED batch",
+     "ok": true,
+     "detail": "sent: ['main title']"
+    },
+    {
+     "check": "after the retry: main on the Page, the time-out still waits for the owner (never sent twice)",
+     "ok": true,
+     "detail": "fb_links=['main', 'short2'] fb_errors=['short1']"
+    },
+    {
+     "check": "running the retry again posts nothing (no duplicates)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "approval card: main/Shorts show YouTube + TikTok + Instagram + Facebook with their own text and times",
+     "ok": true,
+     "detail": "{'platforms': ['youtube', 'tiktok', 'instagram', 'facebook'], 'tt_time': '18:30'}"
+    },
+    {
+     "check": "approval card: a TikTok-only Short shows only TikTok",
+     "ok": true,
+     "detail": "['tiktok']"
+    },
+    {
+     "check": "nothing is posted before Approve (a waiting batch is never retried or posted)",
+     "ok": true,
+     "detail": ""
     }
    ]
   },

@@ -15,7 +15,12 @@ try{if(localStorage.getItem("bt-auth")===BT_AUTH.hash||sessionStorage.getItem("b
 #gate input:focus{outline:0;border-color:#3ea6ff}
 #gate button{width:100%;margin-top:22px;height:44px;border:0;border-radius:22px;background:#f1f1f1;color:#0f0f0f;font:500 15px Roboto,system-ui;cursor:pointer}
 #gate .err{color:#ff7a72;min-height:20px;margin-top:12px;font-size:13px}
-#gate .show{display:flex;align-items:center;gap:8px;margin-top:10px;color:#aaa;font-size:13px}#gate .show input{width:auto}</style>
+#gate .show{display:flex;align-items:center;gap:8px;margin-top:10px;color:#aaa;font-size:13px}#gate .show input{width:auto}.plats{margin:10px 0;border:1px solid var(--line,#ddd);border-radius:12px;padding:8px 12px;font-size:14px}
+.plats summary{cursor:pointer;font-weight:700}
+.plat{border-top:1px solid var(--line,#eee);padding:8px 0}.plat:first-of-type{border-top:0}
+.plat .ph{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.plat .ph span{color:var(--soft,#666);font-size:12px}
+.plat .ps{font-size:12px;margin:2px 0 4px}.plat pre{white-space:pre-wrap;unicode-bidi:plaintext;text-align:start;font:inherit;font-size:13px;margin:0;max-height:180px;overflow:auto}
+</style>
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -637,12 +642,24 @@ fetch("batches.json?"+Date.now()).then(r=>r.json()).then(d=>{
   $("mainVideo").src=safe(main.url);$("mainVideo").poster=safe(b.thumb);$("mainTitle").textContent=main.title;$("mainTime").innerHTML=`Bubu Toons · ${esc(h12(main.time))} PKT · ${esc(b.date)}`;
   window.BT={b,repo:d.repo};
   const editB=it=>d.repo?`<button type="button" class="editbtn" data-edit="${esc(it.key)}">✏️ Edit</button>`:"";
+  /* Phase 21: all four platforms of a video on its card: the text each one gets, its time, and what happened */
+  const igl=b.ig_links||{},fbe=b.fb_errors||{},ige=b.ig_errors||{};
+  const PL=[["youtube","▶ YouTube","vidIQ (free)"],["tiktok","♪ TikTok","vidIQ (free)"],["instagram","◎ Instagram","vidIQ (free)"],["facebook","f Facebook","Facebook API"]];
+  const pst=(p,k)=>{const L={youtube:links,tiktok:ttl,instagram:igl,facebook:fbl}[p][k],E={facebook:fbe,instagram:ige}[p]||{};
+    if(L&&/^https:/.test(L))return `<a href="${esc(safe(L))}" target="_blank" rel="noopener">✅ posted</a>`;
+    if(L)return "✅ scheduled";if(E[k])return `⚠️ failed, kept for retry: ${esc(String(E[k].error||E[k]).slice(0,80))}`;
+    return st==="waiting"?"⏳ waits for your Approve":"⏳ queued"};
+  const ptext=(p,it)=>p==="youtube"?`<b>${esc(it.title)}</b>\n${esc(it.description||"")}`:esc(it[p+"_caption"]||(p==="facebook"?it.description:"")||"(made by the publisher from the title)");
+  const ptime=(p,it)=>p==="instagram"?"right after approval (3-7 PM run)":p==="tiktok"?h12(it.tt_time||it.time)+" PKT":h12(it.time)+" PKT";
+  const plats=it=>{const ps=it.platforms||(it.kind==="tiktok"?["tiktok"]:["youtube","tiktok","instagram","facebook"]);
+    return `<details class="plats"><summary>📤 ${ps.length} platform${ps.length>1?"s":""}: ${ps.map(p=>(PL.find(x=>x[0]===p)||[p,p])[1]).join(" · ")}</summary>`+
+     ps.map(p=>{const m=PL.find(x=>x[0]===p)||[p,p,""];return `<div class="plat"><div class="ph"><b>${m[1]}</b><span>${esc(ptime(p,it))} · ${m[2]}</span></div><div class="ps">${pst(p,it.key)}</div><pre>${ptext(p,it)}</pre></div>`}).join("")+`</details>`};
   const vst=it=>`<div class="vstat" data-vk="${esc(it.key)}"></div>`;
-  $("mainExtra").innerHTML=vst(main)+(links[main.key]?`<a class="ytl p-yt" href="${esc(safe(links[main.key]))}"><span class="ytd"></span> YouTube</a>`:"")+fbA(main.key)+tools(main)+editB(main);
+  $("mainExtra").innerHTML=plats(main)+vst(main)+(links[main.key]?`<a class="ytl p-yt" href="${esc(safe(links[main.key]))}"><span class="ytd"></span> YouTube</a>`:"")+fbA(main.key)+tools(main)+editB(main);
   const shorts=b.items.filter(i=>i!==main), half=shorts.length===2?" half":"";
   $("shorts").innerHTML=shorts.map(it=>`<section class="card c-short${half}${it.kind==="tiktok"?" p-tt":""}"><div class="player"><video controls preload="metadata" playsinline src="${esc(safe(it.url))}"></video></div>
     <div class="vt"><b>${esc(it.title)}</b><span class="kind s"${it.kind==="tiktok"?' style="background:#000;color:#fff"':""}>${it.kind==="weekly"?"Weekly":it.kind==="tiktok"?"TikTok only":"Short"}</span></div><div class="time">${esc(h12(it.time))} PKT</div>
-    ${links[it.key]?`<a class="ytl p-yt" href="${esc(safe(links[it.key]))}"><span class="ytd"></span> YouTube</a>`:""}${fbA(it.key)}${tools(it)}${vst(it)}${editB(it)}</section>`).join("");
+    ${links[it.key]?`<a class="ytl p-yt" href="${esc(safe(links[it.key]))}"><span class="ytd"></span> YouTube</a>`:""}${fbA(it.key)}${plats(it)}${tools(it)}${vst(it)}${editB(it)}</section>`).join("");
   document.querySelectorAll("[data-edit]").forEach(bt=>bt.onclick=()=>openEdit(bt.dataset.edit));
   initSettings(d);initSay(d);fillStats();
   if(manual)document.querySelectorAll(".tools button").forEach(bt=>bt.onclick=async()=>{const it=b.items.find(x=>x.key===bt.dataset.k);

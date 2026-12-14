@@ -1188,7 +1188,8 @@ def platform_captions(story, brand, kind):
         if h.lower() not in (x.lower() for x in tk):
             tk.append(h)
     ig = ["#urducartoon", "#hindicartoon", "#kidscartoon", "#bachonkikahani", IG_CAT_TAG.get(m.get("category"), "#moralstories")]
-    tiktok = f"{base}\n\n{' '.join(tk[:14])}"
+    tk = tk[:14] + (["#shorts"] if kind != "main" and "#shorts" not in (x.lower() for x in tk) else [])  # Phase 21: the studio writes the whole caption
+    tiktok = f"{base}\n\n{' '.join(tk)}"
     insta = f"{base}\nFollow karein naye kartoon ke liye! 💖\n\n{' '.join(ig)}"
     # Phase 21: Facebook gets its own text too (Hindi + Urdu lesson, a follow line, a few relevant hashtags; the old
     # fallback added #kidssongs #nurseryrhymes to story videos, which do not match them)
