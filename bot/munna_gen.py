@@ -279,13 +279,160 @@ def sp_healthy(s):
     s.add([N(*s.moral, who="munna", act="clap")], bg=bg, props=[tp(s, 0.5, size=0.1, motion="bounce")], fx=[[0.3, "confetti", 0.5, 0.3]])
 
 
+# Dec 13 (trend research with vidIQ, Instagram/TikTok breakouts in Hindi/Urdu animation, last 30 days): the animated
+# Reels that broke out were two-kid comedy with a twist (sibling banter, 464K views at 131x the creator's median) and
+# a small dilemma that ends by asking viewers what they would do (2.2M views at 913x). Two original patterns in
+# that shape, for small children: a funny fairness trick, and an honest choice with a comment question.
+def sp_fair(s):
+    """Bobo cuts the treat and keeps the bigger piece; Mishi's rule: the one who cuts chooses last. Fairness."""
+    s.category = "funny-fair"
+    V = info(s.thing)
+    s.title = dict(roman=f"Bada Tukda Kiska? {V['roman']}", hi=f"बड़ा टुकड़ा किसका? {V['hi']}", ur=f"بڑا ٹکڑا کس کا؟ {V['ur']}", thumb="BADA TUKDA?")
+    bg = s.r.choice(IN)
+    s.add([N("मामा ने {T} काटा, और बड़ा टुकड़ा झट से अपना! हीहीही!", "ماما نے {T} کاٹا، اور بڑا ٹکڑا جھٹ سے اپنا! ہی ہی ہی!", who="mama", act="laugh")],
+          bg=bg, props=[tp(s, 0.5, size=0.12)], trans="none", sfx=[[0.6, "pop"]])
+    s.add([N("मुन्ना ने आँखें छोटी कीं... एक मिनट!", "منا نے آنکھیں چھوٹی کیں... ایک منٹ!", who="munna", act="shake")],
+          bg=bg, props=[tp(s, 0.62, size=0.12)])
+    s.add([N("नया नियम! जो काटेगा, वो बाद में चुनेगा!", "نیا اصول! جو کاٹے گا، وہ بعد میں چنے گا!", who="munna", act="nod"),
+           N("अब मामा ने बिल्कुल बराबर काटा! हाहाहा!", "اب ماما نے بالکل برابر کاٹا! ہاہاہا!", who="mama", act="surprised")],
+          bg=bg, props=[tp(s, 0.4, size=0.1), tp(s, 0.6, size=0.1)], sfx=[[0.4, "ding"]], fx=[[0.6, "stars", 0.5, 0.45]], boost=True)
+    s.moral = ("बराबर बाँटो, तो सब ख़ुश! आप क्या करते? कमेंट में बताओ!", "برابر بانٹو، تو سب خوش! آپ کیا کرتے؟ کمنٹ میں بتاؤ!")
+    s.add([N(*s.moral, who="munna", act="clap")], bg=bg, props=[tp(s, 0.4, size=0.1), tp(s, 0.6, size=0.1)])
+
+
+def sp_choice(s):
+    """Mishi finds Bobo's lost thing when nobody is looking: keep it or give it back? She gives it back."""
+    s.category = "honesty"
+    s.title = dict(roman="Aap Kya Karte?", hi="आप क्या करते?", ur="آپ کیا کرتے؟", thumb="AAP KYA KARTE?")
+    bg = s.r.choice(OUT)
+    s.add([N("मुन्ना को घास में एक {pyara} {T} {mila}... मामा {ka}!", "منا کو گھاس میں ایک {pyara} {T} {mila}... ماما {ka}!", who="munna", act="surprised")],
+          bg=bg, props=[tp(s, 0.45, size=0.11, motion="bounce")], trans="none")
+    s.add([N("रख लूँ? या वापस करूँ?", "رکھ لوں؟ یا واپس کروں؟", who="munna", act="shake")],
+          bg=bg, props=[tp(s, 0.45, size=0.11, held_by="munna")], sfx=[[0.5, "boing"]])
+    s.add([N("उधर मामा रो रहा था, {mera} {T} कहाँ {gaya}?", "ادھر ماما رو رہا تھا، {mera} {T} کہاں {gaya}؟", who="mama", act="sad"),
+           N("मुन्ना भागी, ये लो! मामा ख़ुशी से उछल पड़ा!", "منا بھاگی، یہ لو! ماما خوشی سے اچھل پڑا!", who="mama", act="jump")],
+          bg=bg, props=[tp(s, 0.55, size=0.11)], fx=[[1.6, "hearts", 0.5, 0.45]], sfx=[[1.5, "tada"]], boost=True)
+    s.moral = ("सच्चाई सबसे अच्छी! आप क्या करते? कमेंट में बताओ!", "سچائی سب سے اچھی! آپ کیا کرتے؟ کمنٹ میں بتاؤ!")
+    s.add([N(*s.moral, who="munna", act="nod")], bg=bg)
+
+
+# Dec 14 (owner: "aisi videos bna k upload kro", from his research of Hindi Shorts breaking out this week: funny twist
+# stories, a funny animal, a harmless mystery, a childhood kite story, learning games). Our own original stories.
+def sp_twist(s):
+    """Funny twist (micro comedy): Mishi gives Bobo an 'invisible' treat, he chews the air... then the real one."""
+    s.category = "funny-twist"
+    V = info(s.thing)
+    s.title = dict(roman=f"Ghayab {V['roman']}!", hi=f"ग़ायब {V['hi']}!", ur=f"غائب {V['ur']}!", thumb="GHAYAB?!")
+    bg = s.r.choice(IN + OUT)
+    s.add([N("मुन्ना बोली, ये लो, एक जादुई {T}! पर ये दिखता नहीं!", "منا بولی، یہ لو، ایک جادوئی {T}! پر یہ دکھتا نہیں!", who="munna", act="laugh")],
+          bg=bg, trans="none")
+    s.add([N("मामा ने हवा पकड़ी, और चप चप खाने लगा! वाह, बहुत मज़ेदार!", "ماما نے ہوا پکڑی، اور چپ چپ کھانے لگا! واہ، بہت مزیدار!", who="mama", act="laugh"),
+           N("मुन्ना हँसते हँसते गिर पड़ी! हाहाहा!", "منا ہنستے ہنستے گر پڑی! ہاہاہا!", who="munna", act="laugh")], bg=bg, sfx=[[0.6, "pop"]])
+    s.add([N("फिर उसने पीछे से असली {T} निकाला। ये रहा असली वाला!", "پھر اس نے پیچھے سے اصلی {T} نکالا۔ یہ رہا اصلی والا!", who="munna", act="jump"),
+           N("मामा बोला, अरे! तो मैं अब तक क्या खा रहा था?", "ماما بولا، ارے! تو میں اب تک کیا کھا رہا تھا؟", who="mama", act="surprised")],
+          bg=bg, props=[tp(s, 0.5, size=0.11, motion="bounce")], sfx=[[0.4, "twinkle"]], fx=[[0.4, "stars", 0.5, 0.45]], boost=True)
+    s.moral = ("मज़ाक भी करो, और बाँट के खाओ भी! कल मुन्ना क्या शरारत करेगी?", "مذاق بھی کرو، اور بانٹ کے کھاؤ بھی! کل منا کیا شرارت کرے گی؟")
+    s.add([N(*s.moral, who="mama", act="clap")], bg=bg, props=[tp(s, 0.5, size=0.11)])
+
+
+def sp_hiccup(s):
+    """Funny animal: a baby animal has the hiccups; every trick fails; Bobo's sneeze scares them away."""
+    s.category = "funny-animals"
+    an = s.animal
+    a_hi, a_ur, a_ro = ANIMAL_NAMES[an][:3]
+    s.title = dict(roman=f"Hichki Wala {a_ro}!", hi=f"हिचकी वाला {a_hi}!", ur=f"ہچکی والا {a_ur}!", thumb="HICHKI!")
+    bg = s.r.choice(OUT)
+    pet = s.P(an, 0.55, size=0.09, baby=True, motion="bounce")
+    s.add([N(f"हिच! हिच! ये {a_hi} तो हिचकी पे हिचकी ले रहा था!", f"ہچ! ہچ! یہ {a_ur} تو ہچکی پہ ہچکی لے رہا تھا!", who="munna", act="surprised"), (an, ANIMALS[an][0])],
+          bg=bg, props=[pet], trans="none", sfx=[[0.2, "boing"], [0.9, "boing"]])
+    s.add([N("मुन्ना ने पानी दिया... हिच! मामा ने गाना गाया... हिच!", "منا نے پانی دیا... ہچ! ماما نے گانا گایا... ہچ!", who="mama", act="dance")],
+          bg=bg, props=[pet], sfx=[[1.2, "boing"], [2.6, "boing"]])
+    s.add([N("तभी मामा को ज़ोर की छींक आई... आ... आ... छीं!", "تبھی ماما کو زور کی چھینک آئی... آ... آ... چھیں!", who="mama", act="surprised"),
+           N("और हिचकी डर के भाग गई! हाहाहा!", "اور ہچکی ڈر کے بھاگ گئی! ہاہاہا!", who="munna", act="laugh")],
+          bg=bg, props=[s.P(an, 0.55, size=0.09, baby=True)], sfx=[[1.4, "whoosh"]], fx=[[1.6, "stars", 0.5, 0.45]], boost=True)
+    s.moral = ("दोस्त की मदद करो, चाहे वो छोटा सा क्यों न हो! आपको हिचकी आए तो क्या करते हो?",
+               "دوست کی مدد کرو، چاہے وہ چھوٹا سا کیوں نہ ہو! آپ کو ہچکی آئے تو کیا کرتے ہو؟")
+    s.add([N(*s.moral, who="munna", act="nod")], bg=bg, props=[s.P(an, 0.55, size=0.09, baby=True)])
+
+
+def sp_box(s):
+    """Harmless mystery (mini story, 40-70 s): a box that hops by itself; three clues; a baby animal inside."""
+    s.category = "mystery"
+    an = s.animal
+    a_hi, a_ur, a_ro = ANIMAL_NAMES[an][:3]
+    s.title = dict(roman="Uchalta Hua Dabba!", hi="उछलता हुआ डिब्बा!", ur="اچھلتا ہوا ڈبہ!", thumb="ANDAR KYA HAI?")
+    bg = s.r.choice(IN)
+    box = lambda m="bounce": s.P("toybox", 0.5, size=0.13, color="orange", motion=m)
+    s.add([N("ठक! ठक! कमरे में एक डिब्बा अपने आप उछल रहा था!", "ٹھک! ٹھک! کمرے میں ایک ڈبہ اپنے آپ اچھل رہا تھا!", who="munna", act="surprised")],
+          bg=bg, props=[box()], trans="none", sfx=[[0.3, "boing"], [1.0, "boing"]])
+    s.add([N("मामा बोला, ज़रूर अंदर कोई भूत है!", "ماما بولا، ضرور اندر کوئی بھوت ہے!", who="mama", act="shake"),
+           N("मुन्ना हँसी, भूत? डिब्बे में? चलो, सुराग़ ढूँढते हैं!", "منا ہنسی، بھوت؟ ڈبے میں؟ چلو، سراغ ڈھونڈتے ہیں!", who="munna", act="laugh")],
+          bg=bg, props=[box(None)])
+    s.add([N("पहला सुराग़: डिब्बे के पास छोटे छोटे पैरों के निशान!", "پہلا سراغ: ڈبے کے پاس چھوٹے چھوٹے پیروں کے نشان!", who="munna", act="nod"),
+           N("दूसरा सुराग़: अंदर से आवाज़ आई...", "دوسرا سراغ: اندر سے آواز آئی...", who="mama", act="surprised"), (an, ANIMALS[an][0])],
+          bg=bg, props=[box()], sfx=[[0.4, "pop"]])
+    s.add([N("तीसरा सुराग़: खाने की प्लेट ख़ाली! किसने खाया?", "تیسرا سراغ: کھانے کی پلیٹ خالی! کس نے کھایا؟", who="mama", act="laugh")], bg=bg, props=[box(None)])
+    s.add([N("दोनों ने मिल के ढक्कन खोला... एक, दो, तीन!", "دونوں نے مل کے ڈھکن کھولا... ایک، دو، تین!", who="munna", act="jump"),
+           N(f"अंदर था, एक प्यारा सा {a_hi}! खाना खा के वो उछल रहा था!", f"اندر تھا، ایک پیارا سا {a_ur}! کھانا کھا کے وہ اچھل رہا تھا!", who="mama", act="laugh")],
+          bg=bg, props=[s.P(an, 0.5, size=0.09, baby=True, motion="bounce")], sfx=[[0.2, "tada"]], fx=[[0.4, "confetti", 0.5, 0.35]], boost=True)
+    s.moral = ("डरने से पहले, सुराग़ देखो! अगली बार डिब्बे में क्या होगा? कमेंट में बताओ!", "ڈرنے سے پہلے، سراغ دیکھو! اگلی بار ڈبے میں کیا ہوگا؟ کمنٹ میں بتاؤ!")
+    s.add([N(*s.moral, who="munna", act="clap")], bg=bg, props=[s.P(an, 0.5, size=0.09, baby=True)])
+
+
+def sp_kite(s):
+    """Childhood + friendship (mini story): two kites tangle in the sky; instead of fighting they fly one big kite together."""
+    s.category = "friendship"
+    s.title = dict(roman="Patang Ki Ladai!", hi="पतंग की लड़ाई!", ur="پتنگ کی لڑائی!", thumb="PATANG!")
+    bg = s.r.choice(["park", "meadow"])
+    k1 = lambda y=0.3: s.P("kite", 0.35, y=y, size=0.08, color="red", motion="float")
+    k2 = lambda y=0.3: s.P("kite", 0.65, y=y, size=0.08, color="blue", motion="float")
+    s.add([N("आज बड़ी पतंग रेस! मुन्ना की लाल, मामा की नीली!", "آج بڑی پتنگ ریس! منا کی لال، ماما کی نیلی!", who="munna", act="jump")],
+          bg=bg, props=[k1(), k2()], trans="none", sfx=[[0.3, "whoosh"]])
+    s.add([N("ऊपर, और ऊपर! पर हवा ने दोनों पतंगें उलझा दीं!", "اوپر، اور اوپر! پر ہوا نے دونوں پتنگیں الجھا دیں!", who="mama", act="surprised")],
+          bg=bg, props=[s.P("kite", [[0, 0.35], [2.5, 0.48]], y=0.25, size=0.08, color="red"), s.P("kite", [[0, 0.65], [2.5, 0.52]], y=0.25, size=0.08, color="blue")],
+          sfx=[[2.4, "pop"]])
+    s.add([K("मेरी पतंग छोड़ो!", "میری پتنگ چھوڑو!", "shake"), M("नहीं, तुम छोड़ो!", "نہیں، تم چھوڑو!", "shake")], bg=bg,
+          props=[s.P("kite", 0.48, y=0.25, size=0.08, color="red"), s.P("kite", 0.52, y=0.25, size=0.08, color="blue")])
+    s.add([N("तभी मुन्ना को आइडिया आया। चलो, दोनों मिल के उड़ाते हैं!", "تبھی منا کو آئیڈیا آیا۔ چلو، دونوں مل کے اڑاتے ہیں!", who="munna", act="nod"),
+           N("और दोनों पतंगें मिल के सबसे ऊँची उड़ीं! वाह!", "اور دونوں پتنگیں مل کے سب سے اونچی اڑیں! واہ!", who="mama", act="jump")],
+          bg=bg, props=[s.P("kite", 0.48, y=[[0, 0.25], [3, 0.12]], size=0.09, color="red"), s.P("kite", 0.53, y=[[0, 0.26], [3, 0.13]], size=0.09, color="blue")],
+          sfx=[[1.6, "tada"]], fx=[[1.8, "stars", 0.5, 0.25]], boost=True)
+    s.moral = ("लड़ाई से नहीं, दोस्ती से ऊँचा उड़ते हैं! आपकी पतंग किस रंग की है?", "لڑائی سے نہیں، دوستی سے اونچا اڑتے ہیں! آپ کی پتنگ کس رنگ کی ہے؟")
+    s.add([N(*s.moral, who="munna", act="clap")], bg=bg, props=[k1(0.15), k2(0.15)])
+
+
+def sp_guess(s):
+    """Learning game: whose sound is it? Three animal sounds, the viewer guesses before the reveal."""
+    s.category = "learning-game"
+    s.title = dict(roman="Kaun Bola? Pehchano!", hi="कौन बोला? पहचानो!", ur="کون بولا؟ پہچانو!", thumb="KAUN BOLA?")
+    bg = s.r.choice(OUT)
+    pool = [a for a in ("dog", "cat", "cow", "goat", "elephant", "pig") if a in ANIMALS]
+    picks = s.r.sample(pool, 3)
+    s.add([N("खेल शुरू! आवाज़ सुनो, और बताओ कौन बोला!", "کھیل شروع! آواز سنو، اور بتاؤ کون بولا!", who="munna", act="jump")], bg=bg, trans="none",
+          sfx=[[0.2, "ding"]])
+    for i, an in enumerate(picks):
+        a_hi, a_ur = ANIMAL_NAMES[an][:2]
+        s.add([(an, ANIMALS[an][0]), N("एक, दो, तीन... बताओ!", "ایک، دو، تین... بتاؤ!", who=("mama" if i % 2 else "munna"), act="nod"),
+               N(f"हाँ! ये था {a_hi}! शाबाश!", f"ہاں! یہ تھا {a_ur}! شاباش!", who=("munna" if i % 2 else "mama"), act="clap")],
+              bg=bg, props=[s.P(an, 0.5, size=0.09, baby=True, start=2.2, motion="bounce")], sfx=[[2.2, "tada"]], fx=[[2.3, "stars", 0.5, 0.45]])
+    s.moral = ("आपने कितने पहचाने? कमेंट में अपना स्कोर लिखो!", "آپ نے کتنے پہچانے؟ کمنٹ میں اپنا سکور لکھو!")
+    s.add([N(*s.moral, who="mama", act="clap")], bg=bg, fx=[[0.3, "confetti", 0.5, 0.3]], boost=True)
+
+
 SHORT_PATTERNS = {"lost": (sp_lost, TOYS + ["star"]), "share": (sp_share, TOYS), "count": (sp_count, FOOD + ["star", "flower", "balloon", "ball", "car"]),
                   "broken": (sp_broken, ["car", "train", "boat", "plane", "xylophone", "crown", "truck", "bus"]), "magic": (sp_magic, TOYS + SKY),
                   "stuck": (sp_stuck, ["ball", "kite", "balloon", "yoyo", "crown", "plane"]), "gift": (sp_gift, TOYS + FOOD),
                   "animal": (sp_animal, ["apple", "banana", "carrot", "watermelon", "cake"]),
                   "plant": (sp_plant, ["flower", "carrot", "apple", "watermelon"]), "tidy": (sp_tidy, ["car", "train", "kite", "crown", "boat", "plane"]),
                   "thanks": (sp_thanks, ["gift", "watermelon", "xylophone", "boat", "train", "truck", "cake"]),
-                  "healthy": (sp_healthy, ["apple", "banana", "carrot", "watermelon", "orange_fruit"])}
+                  "healthy": (sp_healthy, ["apple", "banana", "carrot", "watermelon", "orange_fruit"]),
+                  "fair": (sp_fair, ["cake", "watermelon", "orange_fruit", "banana"]),
+                  "choice": (sp_choice, ["ball", "kite", "yoyo", "car", "crown", "boat", "train"]),
+                  "twist": (sp_twist, ["cake", "ice_cream", "apple", "banana", "watermelon"]),
+                  "hiccup": (sp_hiccup, ["apple"]), "box": (sp_box, ["gift"]), "kite": (sp_kite, ["kite"]),
+                  "guess": (sp_guess, ["ball", "star", "flower"])}
+ANIMAL_SHORTS = {"animal", "hiccup", "box"}  # Shorts whose key carries an animal: gen:<pattern>:<thing>:<animal>
+MINI_SHORTS = {"box", "kite", "guess"}  # Dec 14: 40-70 s mini stories / games (the others are 20-35 s micro stories)
 
 
 # ====================================================================== main stories (2-3 min)

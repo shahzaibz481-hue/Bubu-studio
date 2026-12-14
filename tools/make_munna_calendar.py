@@ -33,7 +33,7 @@ def pools(r):
     shorts = list(munna.SHORTS)
     for p, (_, things) in G.SHORT_PATTERNS.items():
         for t in things:
-            if p == "animal":
+            if p in G.ANIMAL_SHORTS:
                 shorts += [f"gen:{p}:{t}:{a}" for a in G.ANIMALS]
             else:
                 shorts.append(f"gen:{p}:{t}")
@@ -41,7 +41,14 @@ def pools(r):
     return mains, shorts
 
 
-def build(start, days, seed=2026):
+LEARN = {"count", "healthy", "plant", "tidy", "guess"}  # Shorts that teach (numbers, food, patience, habits, a guessing game)
+LEARN_DAYS = (0, 2, 4)  # Monday, Wednesday, Friday
+# Dec 14, the owner's weekly mix: 3 learning, 2 funny, 1 mystery, 1 friendship / animal (the day's first Short)
+WEEK_MIX = {0: LEARN, 1: {"twist", "fair", "hiccup"}, 2: LEARN, 3: {"box", "magic", "lost"}, 4: LEARN,
+            5: {"twist", "fair", "hiccup"}, 6: {"kite", "thanks", "choice", "animal", "share"}}
+
+
+def build(start, days, seed=2026, favour=()):
     r = random.Random(seed)
     mains, shorts = pools(r)
     last_main, last_short = {}, {}
@@ -51,10 +58,15 @@ def build(start, days, seed=2026):
         ok = [k for k in mains if pattern(k) != prev_pat and i - last_main.get(k, -999) >= 45]
         ok = ok or [k for k in mains if pattern(k) != prev_pat] or mains
         hand = [k for k in ok if not k.startswith("gen:")]
+        fav = [k for k in ok if pattern(k) in favour]  # Dec 13: the weekly report's best story kinds (our own views)
+        if fav and i % 2 == 0:
+            ok = fav
         main = hand[0] if hand and i % 20 == 3 else r.choice(sorted(ok, key=lambda k: last_main.get(k, -999))[:12])
         last_main[main] = i; prev_pat = pattern(main)
         day_shorts, pats = [], set()
         cands = sorted(shorts, key=lambda k: (last_short.get(k, -999), r.random()))
+        lead = WEEK_MIX.get(d.weekday(), set())  # owner (14 Dec): the week's mix decides the day's first Short
+        cands = sorted(cands, key=lambda k: 0 if pattern(k) in lead else 1)
         for k in cands:
             if i - last_short.get(k, -999) < 21 or pattern(k) in pats:
                 continue
@@ -65,7 +77,26 @@ def build(start, days, seed=2026):
     return out
 
 
-if __name__ == "__main__":
+def weekly(today=None):
+    """Every Monday (workflow weekly-report.yml): keep the days already planned up to today, plan the rest again with the
+    weekly report's favoured story kinds (only when the report had enough data)."""
+    today = today or dt.date.today()
+    path = os.path.join(ROOT, "data", "munna_calendar.json")
+    old = json.load(open(path))
+    rep = json.load(open(os.path.join(ROOT, "docs", "weekly_report.json"))) if os.path.exists(os.path.join(ROOT, "docs", "weekly_report.json")) else {}
+    favour = tuple((rep.get("next_week") or {}).get("favour") or ())
+    end = max(dt.date.fromisoformat(k) for k in old["days"])
+    start = today + dt.timedelta(days=1)
+    cal = build(start, (end - start).days + 1, seed=int(today.strftime("%Y%m%d")), favour=favour)
+    days = {k: v for k, v in old["days"].items() if k < str(start)}
+    days.update(cal)
+    json.dump({"made": str(today), "start": old["start"], "days": days, "favour": list(favour)}, open(path, "w"), indent=1, ensure_ascii=False)
+    print(f"calendar re-planned from {start}, favouring {favour or 'nothing (not enough data yet)'}")
+
+
+if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "weekly":
+    weekly()
+elif __name__ == "__main__":
     start = dt.date.fromisoformat(sys.argv[1]) if len(sys.argv) > 1 else dt.date.today()
     days = int(sys.argv[2]) if len(sys.argv) > 2 else 210
     cal = build(start, days)

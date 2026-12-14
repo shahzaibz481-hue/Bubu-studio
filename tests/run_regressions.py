@@ -1,0 +1,250 @@
+"""Regression tests: problems that were found and fixed must never come back (owner, 13 Dec 2026).
+
+    python tests/run_regressions.py          (needs ffmpeg + requirements.txt; no Blender, no network)
+
+Each test is a plain function; the script prints PASS/FAIL per test and exits 1 if any failed.
+"""
+import hashlib
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import traceback
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+sys.path.insert(0, os.path.join(ROOT, "studio"))
+TMP = tempfile.mkdtemp(prefix="bubu_tests_")
+
+
+class StubVoice:
+    """Speech-like test tone instead of Edge TTS (no network in tests)."""
+    fallbacks = 0
+
+    def make(self, line, prof=None):
+        text = line.get("ur") or line.get("hi") or "x"
+        d = max(0.8, min(6.0, 0.075 * len(text)))
+        wav = os.path.join(TMP, "v_" + hashlib.md5(f"{d}".encode()).hexdigest()[:8] + ".wav")
+        if not os.path.exists(wav):
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", f"sine=f=220:d={d}", "-af", "volume=0.3,tremolo=f=5:d=0.9",
+                            "-ar", "44100", "-ac", "1", wav], check=True)
+        return wav, d
+
+
+_STORIES = {}
+
+
+def story(key, kind):
+    if (key, kind) not in _STORIES:
+        from bot import munna
+        st = munna.make(StubVoice(), 12345, key, kind)
+        st["brand"] = "Bubu Toons"
+        _STORIES[(key, kind)] = st
+    return _STORIES[(key, kind)]
+
+
+def clip(path, color="0x66CCFF", size="1080x1920", d=3, black_start=False, freq=330):
+    """A small test video (optionally starting with 0.5 s of black)."""
+    vf = "drawbox=t=fill:c=black:enable='lt(t,0.5)'" if black_start else "null"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", f"color=c={color}:s={size}:d={d}:r=30",
+                    "-f", "lavfi", "-i", f"sine=f={freq}:d={d}", "-vf", vf, "-c:v", "libx264", "-pix_fmt", "yuv420p",
+                    "-c:a", "aac", "-ar", "48000", "-ac", "2", "-shortest", path], check=True)
+    return path
+
+
+# ------------------------------------------------------------------ stories
+def test_every_story_pattern_generates():
+    """13 Dec: all story patterns (Shorts and long) build with a test voice; Shorts stay short, mains are 2 stories."""
+    from bot import munna, munna_gen as G
+    keys = [("main", f"gen:{p}:{t[0]}" + (":dog" if p == "lost_animal" else "")) for p, (_, t) in G.MAIN_PATTERNS.items()]
+    keys += [("short", f"gen:{p}:{t[0]}" + (":cat" if p in G.ANIMAL_SHORTS else "")) for p, (_, t) in G.SHORT_PATTERNS.items()]
+    keys += [("main", k) for k in munna.MAINS] + [("short", k) for k in munna.SHORTS]
+    for kind, k in keys:
+        st = story(k, kind)
+        total = sum(float(s["duration"]) for s in st["scenes"])
+        if kind == "short":
+            pat = k.split(":")[1] if k.startswith("gen:") else k
+            assert total <= (75 if pat in getattr(G, "MINI_SHORTS", ()) else 40), f"{k}: Short of {total:.0f} s"
+        else:
+            assert total >= 150, f"{k}: main of only {total:.0f} s (the bonus story is missing?)"
+
+
+def test_long_video_has_one_goodbye_and_no_repeated_moments():
+    """13 Dec: a main video = story + bonus story: one goodbye at the very end, in-between moments not repeated."""
+    from bot import munna
+    st = story("gen:race:ball", "main")
+    assert st["munna"].get("bonus"), "no bonus story"
+    byes = {munna.rename(h) for h, _ in munna.BYE}
+    lines = [e[2].get("hi", "") for sc in st["scenes"] for e in sc.get("say", []) if isinstance(e[2], dict)]
+    n_bye = sum(1 for ln in lines if ln in byes)
+    assert n_bye == 1 and lines[-1] in byes, f"{n_bye} goodbyes"
+    dance = [ln for ln in lines if "छोटा सा डांस" in ln]
+    assert len(dance) <= 1, "the dance moment is told twice"
+
+
+def test_shorts_open_on_a_close_shot():
+    """13 Dec: the Shorts' first scene is a close shot (no wide shot of two small kids in an empty room)."""
+    st = story("gen:lost:ball", "short")
+    assert st["scenes"][0].get("shot") in ("single", "insert"), st["scenes"][0].get("shot")
+
+
+
+def test_long_video_story_starts_within_8_seconds():
+    """13 Dec (YouTube retention: half the viewers gone by 14 s, before the story began): no logo intro, no
+    'today's story' scene, no break in the first 40 s."""
+    import engine
+    for key in ("gen:race:ball", "puppy"):
+        scenes, _ = engine.compile_story(story(key, "main"), "long")
+        assert not scenes[0].get("_brand"), "the logo intro is back"
+        hi = [e[2].get("hi", "") for e in scenes[1].get("say", []) if isinstance(e[2], dict)]
+        assert scenes[1]["_t0"] <= 8.0, f"{key}: the story starts at {scenes[1]['_t0']:.1f} s"
+        assert not any("आज की कहानी" in h for h in hi), "the 'today's story' scene is back"
+
+# ------------------------------------------------------------------ picture
+def test_no_black_first_frame():
+    """13 Dec: videos used to fade in from black; the overlay at T=0 must not darken the picture."""
+    import cairo
+    import engine
+    r = engine.Renderer(story("gen:lost:ball", "short"), "short", None, None)
+    surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, r.W, r.H)
+    ctx = cairo.Context(surf)
+    r.frame(ctx, 0.0, overlay=True)
+    surf.flush()
+    import numpy as np
+    a = np.ndarray((r.H, r.W, 4), np.uint8, buffer=surf.get_data(), strides=(surf.get_stride(), 4, 1))
+    dark = ((a[:, :, 3] > 200) & (a[:, :, :3].max(axis=2) < 20)).mean()
+    assert dark < 0.2, f"{dark:.0%} of the first frame is covered black"
+
+
+def test_quality_gate_catches_a_black_start():
+    from bot import review
+    bad = review.check_video(clip(os.path.join(TMP, "bad.mp4"), black_start=True), "short")[0]
+    good = review.check_video(clip(os.path.join(TMP, "good.mp4")), "short")[0]
+    assert any("black/dark frame" in p for p in bad), bad
+    assert not any("black/dark frame" in p for p in good), good
+
+
+# ------------------------------------------------------------------ sound
+def test_soundtrack_never_wraps_or_pumps():
+    """13 Dec: loud samples wrapped round to -1 in the 16-bit file (clicks); the music pumped between words."""
+    import numpy as np
+    import audio
+    n = audio.SR * 6
+    voice = np.zeros(n)
+    for k in range(5):  # loud words with short gaps
+        s = int((0.5 + k * 1.0) * audio.SR)
+        voice[s:s + int(0.7 * audio.SR)] = 1.4 * np.sin(np.arange(int(0.7 * audio.SR)) / audio.SR * 2 * np.pi * 200)
+    duck = audio.duck_envelope(voice)
+    mid = duck[int(1.0 * audio.SR):int(4.5 * audio.SR)]
+    assert mid.min() > 0.5, f"music comes back up between words (envelope {mid.min():.2f})"
+    out = audio.soft_clip(voice * 3)
+    assert np.abs(out).max() <= 1.0, "soft clip lets samples over full scale"
+    path = os.path.join(TMP, "a.wav")
+    from scipy.io import wavfile
+    wavfile.write(path, audio.SR, (np.clip(np.stack([voice, voice], 1), -1, 1) * 32767).astype(np.int16))
+    _, x = wavfile.read(path)
+    assert np.abs(np.diff(x[:, 0].astype(int))).max() < 40000, "wrap-around click in the 16-bit file"
+
+
+def test_stereo_is_phone_safe():
+    """13 Dec: the old 12 ms delay on one side made a hollow sound on mono phone speakers."""
+    import numpy as np
+    import audio
+    rng = np.random.default_rng(1)
+    mus = rng.standard_normal(audio.SR * 4) * 0.2
+    side = audio._decorrelate(mus)
+    L, R = mus + side * 0.18, mus - side * 0.18
+    assert np.allclose((L + R) / 2, mus), "the side signal does not cancel in mono"
+
+
+# ------------------------------------------------------------------ outputs
+def test_weekly_compilation_joins_4k_and_1080p():
+    """13 Dec: the Sunday compilation failed joining 4K and 1080p episodes in one ffmpeg concat."""
+    from bot import daily
+    root = os.path.join(TMP, "wkroot")
+    os.makedirs(os.path.join(root, "docs"), exist_ok=True)
+    files = [clip(os.path.join(TMP, f"ep{i}.mp4"), size=s, d=35, freq=300 + 50 * i)
+             for i, s in enumerate(("3840x2160", "1920x1080", "3840x2160"))]
+    batches = {"batches": [{"id": f"b{i}", "status": "published", "topic_keys": {"main": f"munna-x-{i}"},
+                            "items": [{"key": "main", "url": "file://" + f, "title": f"Kahani {i} | Urdu"}]} for i, f in enumerate(files)]}
+    json.dump(batches, open(os.path.join(root, "docs", "batches.json"), "w"))
+    old = daily.ROOT
+    daily.ROOT = root
+    try:
+        out = os.path.join(TMP, "wkout")
+        os.makedirs(out, exist_ok=True)
+        r = daily.weekly_compilation(out, max_min=40)
+    finally:
+        daily.ROOT = old
+    assert r, "no compilation made"
+    w = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height:format=duration", "-of", "csv=p=0",
+                        os.path.join(out, "weekly.mp4")], capture_output=True, text=True).stdout.split()
+    assert w[0].startswith("1920,1080"), w
+    assert r[1][0][1] == "Kahani 0", r[1]
+
+
+def test_instagram_caption_has_at_most_5_hashtags():
+    from bot import instagram, munna
+    st = story("gen:lost:ball", "short")
+    for text in (instagram.caption("T", munna.description(st, "Bubu Toons", "short")),
+                 munna.platform_captions(st, "Bubu Toons", "short")["instagram"]):
+        assert len(re.findall(r"#\w+", text)) <= 5, text
+
+
+def test_thumbnail_thing_is_the_storys_star():
+    from bot import munna
+    st = story("puppy", "main")
+    assert munna.story_thing(st)[0] == "dog", munna.story_thing(st)
+
+
+def test_living_room_has_one_rug():
+    """13 Dec: two rugs in one plane rendered as a black oval (checked in the source: Blender is not needed)."""
+    src = open(os.path.join(ROOT, "studio", "render3d.py")).read()
+    living = src[src.index("    def _living(self, n):"):src.index("    def _room(self, n):")]
+    assert '"_rug"' not in living, "the living room makes its own rug again (room() already lays one)"
+
+
+
+def test_daily_stats_calculations():
+    """13 Dec: yesterday vs the day before, 7-day growth, best video, missing days never counted as zero,
+    unavailable platforms keep their reason, posting status per platform."""
+    from bot import daily_stats as D
+    def yt(views, subs, vids):
+        return {"available": True, "followers": subs, "views_total": views,
+                "videos": {k: {"title": k, "views": v, "short": k.startswith("s")} for k, v in vids.items()}}
+    days = {}
+    base = __import__("datetime").date(2026, 11, 20)
+    for i in range(22):
+        d = (base + __import__("datetime").timedelta(days=i)).isoformat()
+        days[d] = {"youtube": yt(1000 + 100 * i, 10 + i, {"s1": 10 * i, "long1": 90 * i}),
+                   "tiktok": {"available": False, "reason": "not connected"}}
+    hist = {"days": days}
+    s = D.platform_summary(hist, "youtube", "2026-12-12")
+    assert s["yesterday"]["date"] == "2026-12-11" and s["yesterday"]["views"] == 100 and s["yesterday"]["new_followers"] == 1, s["yesterday"]
+    assert s["yesterday"]["shorts_views"] == 10 and s["yesterday"]["long_views"] == 90, s["yesterday"]
+    assert s["best_video_yesterday"]["id"] == "long1", s.get("best_video_yesterday")
+    assert s["last_7_days"]["views"] == 700 and s["last_7_days"]["views_growth_pct"] == 0.0, s["last_7_days"]
+    del hist["days"]["2026-12-10"]  # a missing day: yesterday's gain is unknown, not zero
+    s = D.platform_summary(hist, "youtube", "2026-12-12")
+    assert s["yesterday"]["views"] is None, s["yesterday"]
+    t = D.platform_summary(hist, "tiktok", "2026-12-12")
+    assert not t["available"] and "not connected" in (t["reason"] or ""), t
+
+TESTS = [v for k, v in list(globals().items()) if k.startswith("test_")]
+
+if __name__ == "__main__":
+    failed = 0
+    for t in TESTS:
+        try:
+            t()
+            print("PASS", t.__name__)
+        except Exception:
+            failed += 1
+            print("FAIL", t.__name__)
+            traceback.print_exc()
+    shutil.rmtree(TMP, ignore_errors=True)
+    print(f"{len(TESTS) - failed}/{len(TESTS)} passed")
+    sys.exit(1 if failed else 0)

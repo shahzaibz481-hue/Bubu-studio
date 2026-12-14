@@ -101,8 +101,10 @@ def render_video(cfg, story, path, fmt, scene_range=None, crf=21, budget_s=None,
                 print(f"3d {key}: {n - len(miss)}/{n} frames from the parallel jobs")
                 if len(miss) > n * 0.1:
                     raise RuntimeError(f"{len(miss)} of {n} frames missing")
-                for i in miss:  # a few lost frames: make them here
-                    render3d.render_frames(story, fmt, fd, i, i + 1, scene_range)
+                if miss:  # lost frames (e.g. a render machine dropped out): made here in ONE pass. Dec 14: one
+                    # render_frames() call per frame rebuilt the whole 3D stage every frame and timed the job out
+                    render3d.render_frames(story, fmt, fd, scene_range=scene_range, frames=miss,
+                                           budget_s=float(os.environ.get("BUBU_MISSING_BUDGET_S", "3600")))
                 return render3d.assemble(story, path, fmt, fd, scene_range, crf)
             return render3d.render(story, path, fmt, scene_range, crf=crf, budget_s=budget_s)
         except Exception as e:
@@ -370,6 +372,9 @@ def make_munna_batch(cfg, brand, today, batch, seed, seed_bump, history, out, vo
         kind = "main" if key == "main" else "short"
         it = {"file": files[key], "title": saga.title(st, brand, kind), "description": saga.description(st, brand, kind),
               "tags": saga.tags(st, brand, kind), "cast": [saga.rename("Munna"), saga.rename("Mama")]}
+        if hasattr(saga, "platform_captions"):  # Dec 13: TikTok and Instagram get their own text (same story)
+            caps = saga.platform_captions(st, brand, kind)
+            it["tiktok_caption"], it["instagram_caption"] = caps["tiktok"], caps["instagram"]
         if key.startswith("tiktok"):
             it["platforms"] = ["tiktok"]
         for sc in ("hi", "ur"):

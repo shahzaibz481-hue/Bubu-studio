@@ -34,7 +34,7 @@ permissions:
 concurrency: { group: studio, cancel-in-progress: false }
 env:
   CHUNKS: 20
-  BUBU_3D_SCALE: "1.0"  # Dec 9: native 1080p 3D frames (was 66% upscaled); local benchmark 2.4x slower per frame, still under 2.5 h
+  BUBU_3D_SCALE: "0.75"  # Dec 14: the 13-14 Dec test had 10,834 frames (2-story mains, longer Shorts): slowest render jobs 143 min at 0.85; 0.75 = ~0.78x the time
 jobs:
   plan:
     runs-on: ubuntu-latest
@@ -113,7 +113,7 @@ jobs:
     needs: [plan, render]
     if: ${{ always() && needs.plan.result == 'success' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 150
+    timeout-minutes: 240  # Dec 14: room to re-make a lost render machine's frames (GitHub allows 360)
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

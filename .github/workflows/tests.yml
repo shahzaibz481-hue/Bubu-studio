@@ -1,0 +1,27 @@
+name: Regression tests
+# Problems that were fixed must never come back (tests/run_regressions.py). Runs on code pushes; no Blender, no posting.
+on:
+  push:
+    branches: [main, munna-improve]
+    paths: ["bot/**", "studio/**", "tests/**", ".github/workflows/tests.yml"]
+  workflow_dispatch:
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - name: Tools
+        run: |
+          for i in 1 2 3; do
+            sudo timeout 300 apt-get update -q -o Acquire::Retries=4 && sudo timeout 480 apt-get install -y -q --no-install-recommends ffmpeg libcairo2-dev pkg-config fonts-dejavu-core && break
+            sleep 15
+          done
+          mkdir -p ~/.fonts && cp fonts/*.ttf ~/.fonts/ && fc-cache -f
+      - run: pip install -q -r requirements.txt
+      - run: python tests/run_regressions.py

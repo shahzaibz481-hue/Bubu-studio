@@ -464,10 +464,10 @@ class Renderer:
             maxr = math.hypot(W, H) / 2
             ctx.rectangle(0, 0, W, H); ctx.arc_negative(W / 2, H * 0.55, max(r * maxr, 1), math.tau, 0)
             ctx.set_source_rgba(0.12, 0.1, 0.2, 1); ctx.set_fill_rule(cairo.FILL_RULE_EVEN_ODD); ctx.fill(); ctx.set_fill_rule(cairo.FILL_RULE_WINDING)
-        # fade in/out at video edges
-        if T < 0.3:
-            ctx.rectangle(0, 0, W, H); ctx.set_source_rgba(0, 0, 0, 1 - T / 0.3); ctx.fill()
-        if self.total - T < 0.5:
+        # fade out at the end of long videos. Dec 13: no fade in from black any more: the first frame is what
+        # people see while scrolling (TikTok, Shorts, Reels) and a black one made them scroll on; Shorts also end
+        # without a fade so they loop cleanly.
+        if not self.vertical and self.total - T < 0.5:
             ctx.rectangle(0, 0, W, H); ctx.set_source_rgba(0, 0, 0, 1 - (self.total - T) / 0.5); ctx.fill()
 
     def _props(self, ctx, props, t, d, ground, T, behind):

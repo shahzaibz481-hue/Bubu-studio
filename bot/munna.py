@@ -173,6 +173,13 @@ HOOKS = {
     "umbrella": ("बारिश आ गई! और छाता सिर्फ़ एक! अब?", "بارش آ گئی! اور چھتری صرف ایک! اب؟"),
     "thanks": ("ये {T} तो बहुत भारी {tha}! मुन्ना अकेले उठा पाएगी?", "یہ {T} تو بہت بھاری {tha}! منا اکیلے اٹھا پائے گی؟"),
     "healthy": ("मामा इतना थका हुआ क्यों है? क्या खाने से ताक़त आएगी?", "ماما اتنا تھکا ہوا کیوں ہے؟ کیا کھانے سے طاقت آئے گی؟"),
+    "fair": ("एक {T}, दो टुकड़े... बड़ा वाला किसका?", "ایک {T}، دو ٹکڑے... بڑا والا کس کا؟"),
+    "choice": ("कोई नहीं देख रहा... मुन्ना क्या करेगी?", "کوئی نہیں دیکھ رہا... منا کیا کرے گی؟"),
+    "twist": ("मुन्ना ने मामा को दिया एक ग़ायब {T}! अब क्या होगा?", "منا نے ماما کو دیا ایک غائب {T}! اب کیا ہوگا؟"),
+    "hiccup": ("हिच! हिच! ये हिचकी रुकेगी कैसे?", "ہچ! ہچ! یہ ہچکی رکے گی کیسے؟"),
+    "box": ("ये डिब्बा अपने आप उछल रहा है! अंदर क्या है?", "یہ ڈبہ اپنے آپ اچھل رہا ہے! اندر کیا ہے؟"),
+    "kite": ("दो पतंगें, एक आसमान... कौन जीतेगा?", "دو پتنگیں، ایک آسمان... کون جیتے گا؟"),
+    "guess": ("आवाज़ सुनो! क्या आप पहचान पाओगे?", "آواز سنو! کیا آپ پہچان پاؤ گے؟"),
 }
 HOOKS_BY_CAT = {"manners": HOOKS["sorry"], "sharing": HOOKS["share"], "counting": HOOKS["count"], "magic": HOOKS["magic"]}
 HOOK_ANY = ("रुको! देखो आज मुन्ना और मामा के साथ क्या हुआ!", "رکو! دیکھو آج منا اور ماما کے ساتھ کیا ہوا!")
@@ -287,6 +294,9 @@ class Story:
             k.setdefault("pad", 0.3)
             k.setdefault("min_d", 1.8)
         shot = k.pop("shot", None)
+        if getattr(self, "_title_on_next", False):
+            self._title_on_next = False
+            k["text"] = list(k.get("text") or []) + [{"value": rename(self.title["thumb"]), "start": 0.2, "end": 3.2, "color": "#FF4D8B", "y": 0.2, "size": 0.12}]
         sc = self.st.scene(lines, **k)
         if shot:
             sc["shot"] = shot  # one framing for the whole scene (studio/render3d.py shot_plan)
@@ -332,10 +342,14 @@ class Story:
     def interlude(self, bg=None):
         """A short fun moment in the middle of a long story (a different one each time): dance, joke, counting,
         washing hands, a deep breath, a little song."""
-        used = getattr(self, "_used_beats", set())
+        if self.kind == "main" and sum(float(x.get("duration", 0)) for x in self.scenes) < 40:
+            return None  # Dec 13: no break in the first 40 s: the story has to get going first (viewers left early)
+        used = getattr(self, "_used_beats", set()) | _BUILD.get("used", set())  # Dec 13: none twice in one long video
         opts = [k for k in BEATS if k not in used] or list(BEATS)
         k = self.r.choice(opts)
         self._used_beats = used | {k}
+        if "used" in _BUILD:
+            _BUILD["used"].add(k)
         lines, kw = BEATS[k](self)
         kw = dict(kw)
         if bg:
@@ -344,7 +358,9 @@ class Story:
 
     def cold(self, lines, bg="park", props=()):
         """Cold open: the most exciting moment first, then 'let's go back'."""
-        rw = self.r.choice(saga.REWIND)
+        # Dec 13 (YouTube retention: half the viewers gone by 14 s, before the story began): a 2-word bridge instead of
+        # "let's go back to the start..."
+        rw = self.r.choice(SHORT_REWIND)
         sc = self.add(lines + [N(*rw)], bg=bg, props=list(props), trans="none", cam={"zoom": [1.15, 1.03], "focus": [0.5, 0.6]},
                       fx=[[0.3, "stars", 0.5, 0.35]], sfx=[[0.2, "whoosh"]], acts={"munna": [[0, "surprised"]], "mama": [[0, "surprised"]]})
         sc["sfx"].append([sc["duration"] - 0.6, "whoosh", 1.0])
@@ -368,6 +384,10 @@ class Story:
                            sfx=[[0.02, "whoosh"]], fx=[[0.15, "stars", 0.5, 0.35]],
                            acts={"munna": [[0, "surprised"]], "mama": [[0, "surprised"]]})
         self.st.last_bg, self.st.last_x = keep
+        # Dec 13 (views stuck at ~200): the first second is a close shot of the girl, surprised, not two small kids in
+        # an empty room
+        sc["shot"] = "single"  # (an insert on a thing high in the sky left the girl cut off at the bottom: 14 Dec)
+        sc["shot_subj"] = "munna" if "munna" in (sc.get("characters") or {}) else next(iter(sc.get("characters") or {"munna": 0}))
         ln = sc["say"][0][2] if sc.get("say") and isinstance(sc["say"][0][2], dict) else {}
         self.hook_line = (ln.get("hi", ""), ln.get("ur", ""))  # the filled-in teaser, for the description
         first["transition"] = "none"  # a hard cut from the teaser into the story
@@ -375,6 +395,15 @@ class Story:
 
     def title_card(self):
         t = self.title
+        if _BUILD.get("bonus"):  # Dec 13: the second story of a long video
+            self.add([N(f"और अब, एक और मज़ेदार कहानी: {t['hi']}!", f"اور اب، ایک اور مزے دار کہانی: {t['ur']}!")], bg="party",
+                     text=[{"value": t["thumb"], "start": 0.2, "end": 30, "color": "#FF4D8B", "y": 0.2, "size": 0.12}],
+                     acts={"munna": [[0, "jump"], [1.0, "dance"]], "mama": [[0.2, "jump"], [1.2, "dance"]]},
+                     fx=[[0.3, "confetti", 0.5, 0.3]], sfx=[[0.1, "tada"]], boost=True, min_d=3.0)
+            return
+        if self.kind == "main":  # Dec 13: no 3 s "today's story" scene before the story: its name is drawn on the first scene
+            self._title_on_next = True
+            return
         self.add([N(f"आज की कहानी: {t['hi']}!", f"آج کی کہانی: {t['ur']}!")], bg="party",
                  text=[{"value": t["thumb"], "start": 0.2, "end": 30, "color": "#FF4D8B", "y": 0.2, "size": 0.12}],
                  acts={"munna": [[0, "jump"], [1.0, "dance"]], "mama": [[0.2, "jump"], [1.2, "dance"]]},
@@ -395,6 +424,7 @@ class Story:
         self.moral = tuple(rename(x) for x in self.moral)
         return {"title": self.title["roman"], "music": "playful", "seed": self.seed, "music_seed": 2024 + self.seed % 7,
                 "scenes": self.scenes, "cast": CAST, "topic": f"munna-{self.category}-{self.seed % 10000}",
+                "intro": False,  # Dec 13: no 3 s logo jingle before the story (viewers left in the first seconds)
                 "munna": dict(category=self.category, title=self.title, moral=list(self.moral), kind=self.kind, thing=self.thing,
                               hook=list(getattr(self, "hook_line", ("", ""))), series=getattr(self, "series", None))}
 
@@ -608,13 +638,10 @@ def m_treasure(s):
     gift = s.P("gift", 0.5, size=0.14, color="red", motion="bounce")
     s.add([N("मुन्ना और मामा को मिला, एक बड़ा सा तोहफ़ा!", "منا اور ماما کو ملا، ایک بڑا سا تحفہ!", who="munna", act="surprised"),
            N("पर ये आया कहाँ से?", "پر یہ آیا کہاں سے؟", who="mama", act="surprised"),
-           N("रुको रुको! ये सब हुआ कैसे? चलो, थोड़ा पीछे चलते हैं!", "رکو رکو! یہ سب ہوا کیسے؟ چلو، تھوڑا پیچھے چلتے ہیں!")],
+           N(*SHORT_REWIND[0])],
           bg="park", props=[gift], trans="none", cam={"zoom": [1.15, 1.03], "focus": [0.5, 0.6]},
           fx=[[0.3, "stars", 0.5, 0.35]], sfx=[[0.2, "whoosh"]])
-    s.add([N("आज की कहानी: ख़ज़ाने की तलाश!", "آج کی کہانی: خزانے کی تلاش!")], bg="party",
-          text=[{"value": s.title["thumb"], "start": 0.2, "end": 30, "color": "#FF4D8B", "y": 0.2, "size": 0.12}],
-          acts={"munna": [[0, "jump"], [1.0, "dance"]], "mama": [[0.2, "jump"], [1.2, "dance"]]},
-          fx=[[0.3, "confetti", 0.5, 0.3]], sfx=[[0.1, "tada"]], boost=True, min_d=3.0)
+    s.title_card()  # Dec 13: the name goes on the first story scene (no 3 s card)
     clue = lambda n, x: s.P("block", x, size=0.09, color="yellow", label=str(n), motion="bounce")
     s.add([N("सुबह सुबह, मुन्ना को सोफ़े के नीचे एक पीला डिब्बा मिला।", "صبح صبح، منا کو صوفے کے نیچے ایک پیلا ڈبہ ملا۔", who="munna", act="surprised"),
            N("उस पे लिखा था, नंबर एक! अंदर थी एक चिट्ठी।", "اس پہ لکھا تھا، نمبر ایک! اندر تھی ایک چٹھی۔"),
@@ -667,12 +694,9 @@ def m_puppy(s):
     pup = lambda x, **k: s.P("dog", x, size=0.09, baby=True, **k)
     s.add([N("मुन्ना और मामा ने सुना, कोई रो रहा था!", "منا اور ماما نے سنا، کوئی رو رہا تھا!", who="munna", act="surprised"),
            N("आवाज़ झाड़ी के पीछे से आ रही थी!", "آواز جھاڑی کے پیچھے سے آ رہی تھی!", who="mama", act="surprised"),
-           N("रुको रुको! ये सब हुआ कैसे? चलो, थोड़ा पीछे चलते हैं!", "رکو رکو! یہ سب ہوا کیسے؟ چلو، تھوڑا پیچھے چلتے ہیں!")],
+           N(*SHORT_REWIND[0])],
           bg="park", trans="none", cam={"zoom": [1.15, 1.03], "focus": [0.5, 0.6]}, fx=[[0.3, "stars", 0.5, 0.35]], sfx=[[0.2, "whoosh"]])
-    s.add([N("आज की कहानी: भूला हुआ पिल्ला!", "آج کی کہانی: بھولا ہوا پلا!")], bg="party",
-          text=[{"value": s.title["thumb"], "start": 0.2, "end": 30, "color": "#FF4D8B", "y": 0.2, "size": 0.12}],
-          acts={"munna": [[0, "jump"], [1.0, "dance"]], "mama": [[0.2, "jump"], [1.2, "dance"]]}, fx=[[0.3, "confetti", 0.5, 0.3]],
-          sfx=[[0.1, "tada"]], boost=True, min_d=3.0)
+    s.title_card()  # Dec 13: the name goes on the first story scene (no 3 s card)
     s.add([N("एक धूप वाले दिन, मुन्ना और मामा पार्क में खेल रहे थे।", "ایک دھوپ والے دن، منا اور ماما پارک میں کھیل رہے تھے۔"),
            N("मामा ने गेंद फेंकी...", "ماما نے گیند پھینکی...", who="mama", act="jump"),
            N("और मुन्ना ने झट से पकड़ ली!", "اور منا نے جھٹ سے پکڑ لی!", who="munna", act="jump")], bg="park",
@@ -810,7 +834,7 @@ def _plan_day(seed, n_shorts=2, today=None):
     return random_plan(seed, n_shorts, today)
 
 
-LONG_SHORTS = {"tidy", "plant"}  # story patterns that come out at 25+ s even told faster (test run 9 Dec 2026)
+LONG_SHORTS = set()  # Dec 13: Shorts may run up to 35 s now (owner: micro comedy 20-35 s, learning Shorts 20-40 s); was {"tidy", "plant"}
 
 
 def _long_short(key):
@@ -822,7 +846,7 @@ def random_plan(seed, n_shorts=2, today=None):
     r = random.Random(seed)
     used = recent(today=today)
     gm = [f"gen:{p}:{t}" + (f":{r.choice(sorted(G.ANIMALS))}" if p == "lost_animal" else "") for p, (_, things) in G.MAIN_PATTERNS.items() for t in things]
-    gs = [f"gen:{p}:{t}" + (f":{r.choice(sorted(G.ANIMALS))}" if p == "animal" else "") for p, (_, things) in G.SHORT_PATTERNS.items()
+    gs = [f"gen:{p}:{t}" + (f":{r.choice(sorted(G.ANIMALS))}" if p in G.ANIMAL_SHORTS else "") for p, (_, things) in G.SHORT_PATTERNS.items()
           for t in things if p not in LONG_SHORTS]
     mains = [k for k in list(MAINS) + gm if "main:" + k not in used] or list(MAINS)
     shorts = [k for k in list(SHORTS) + gs if "short:" + k not in used] or list(SHORTS)
@@ -837,8 +861,8 @@ def random_plan(seed, n_shorts=2, today=None):
     return {"main": r.choice(mains), "shorts": out, "from": "random"}
 
 
-SHORT_MAX = 21.0  # seconds
-SHORT_SPEED = 12  # Shorts: every voice speaks this many percent faster (owner: Shorts of 15-20 seconds)
+SHORT_MAX = 35.0  # seconds (Dec 13, owner: 20-35 s micro comedy, 20-40 s learning Shorts; was 21)
+SHORT_SPEED = 4  # Shorts: every voice a little brisker (Dec 13: was 12%; at 35 s max the voices can sound natural again)
 
 
 def _faster(rate, extra):
@@ -848,7 +872,58 @@ def _faster(rate, extra):
         return rate
 
 
+SHORT_REWIND = [("पर ये हुआ कैसे?", "پر یہ ہوا کیسے؟"), ("देखो, कैसे हुआ!", "دیکھو، کیسے ہوا!")]
+_BUILD = {}  # Dec 13: set while the second story of a long video is built (its own title card)
+MAIN_BONUS = True  # Dec 13 (owner: YouTube watch time): a main video is its story + a second, different story (4-5 min)
+
+
+def bonus_key(seed, main_key, today=None):
+    """A second main story for the same video: a story pattern different from the main one, not told recently."""
+    from . import munna_gen as G
+    r = random.Random(seed * 7 + 3)
+    pat = main_key.split(":")[1] if main_key.startswith("gen:") else main_key
+    used = recent(today=today)
+    keys = [f"gen:{p}:{t}" + (f":{r.choice(sorted(G.ANIMALS))}" if p == "lost_animal" else "")
+            for p, (_, things) in G.MAIN_PATTERNS.items() if p != pat and not (pat in ("puppy",) and p == "lost_animal")
+            and not (pat == "treasure" and p == "treasure") for t in things]
+    fresh = [k for k in keys if "main:" + k not in used] or keys
+    return r.choice(sorted(fresh)) if fresh else None
+
+
 def make(voice, seed, key, kind, _extra=None):
+    _BUILD.clear()
+    _BUILD["used"] = set()
+    try:
+        st = _make(voice, seed, key, kind, _extra)
+    finally:
+        used = _BUILD.pop("used", set())
+    if kind != "main" or not MAIN_BONUS or key.startswith(("series:", "own:")) or os.environ.get("BUBU_NO_BONUS"):
+        return st
+    bk = bonus_key(seed, key)
+    if not bk:
+        return st
+    try:
+        _BUILD.update(bonus=True, used=used)
+        b = _make(voice, seed + 7, bk, "main")
+    except Exception as e:  # the main story alone is still a good video
+        print("bonus story skipped:", bk, repr(e)[:160])
+        return st
+    finally:
+        _BUILD.clear()
+    # the first story's goodbye is replaced by the second story (it says goodbye at the very end)
+    first = st["scenes"]
+    if first and any(isinstance(e[2], dict) and any(e[2].get("hi", "") == rename(h) for h, _ in BYE) for e in first[-1].get("say", [])):
+        first = first[:-1]
+    sec = b["scenes"]
+    tc = next((i for i, sc in enumerate(sec) if any(isinstance(e[2], dict) and "एक और मज़ेदार कहानी" in e[2].get("hi", "") for e in sc.get("say", []))), None)
+    if tc:  # "and now, another story" comes first, then the second story's own exciting opening
+        sec = [sec[tc]] + sec[:tc] + sec[tc + 1:]
+    st["scenes"] = first + sec
+    st["munna"]["bonus"] = {"key": bk, "title": b["munna"]["title"], "moral": b["munna"]["moral"]}
+    return st
+
+
+def _make(voice, seed, key, kind, _extra=None):
     """key: a hand-written story ('treasure', 'ball' ...) or a pattern 'gen:<pattern>:<thing>[:<animal>]' (bot/munna_gen.py).
     Shorts aim at 15-20 s: told a little faster, and told faster still once more if the first telling runs long."""
     saved = {}
@@ -880,9 +955,12 @@ def make(voice, seed, key, kind, _extra=None):
         saga.VOICES.update(saved)
     st = s.done()
     total = sum(float(x.get("duration", 0)) for x in st["scenes"])
-    if kind == "short" and total > SHORT_MAX and _extra is None:
+    pat = key.split(":")[1] if key.startswith("gen:") else key
+    from . import munna_gen as _G
+    limit = 70.0 if pat in getattr(_G, "MINI_SHORTS", ()) else SHORT_MAX  # Dec 14: mini stories / games 40-70 s
+    if kind == "short" and total > limit and _extra is None:
         print(f"short {key}: {total:.1f} s, telling it faster")
-        return make(voice, seed, key, kind, _extra=SHORT_SPEED + 10)
+        return _make(voice, seed, key, kind, _extra=SHORT_SPEED + 10)
     st["munna"]["key"] = key
     st["topic"] = "munna-" + key.replace(":", "-").replace("gen-", "") + f"-{seed % 1000}"
     return st
@@ -892,6 +970,8 @@ def register(story, today=None):
     rows = _load(HISTORY, [])
     m = story["munna"]
     rows.append({"date": str(today or dt.date.today()), "story": f"{m['kind']}:{m['key']}", "title": m["title"]["roman"], "seed": story["seed"]})
+    if m.get("bonus"):  # the second story of the long video counts as told too
+        rows.append({"date": str(today or dt.date.today()), "story": f"main:{m['bonus']['key']}", "title": m["bonus"]["title"]["roman"], "seed": story["seed"]})
     os.makedirs(os.path.dirname(HISTORY), exist_ok=True)
     json.dump(rows[-400:], open(HISTORY, "w"), ensure_ascii=False, indent=1)
 
@@ -905,7 +985,7 @@ TITLE_EMOJI = {"manners": "😢", "sharing": "🤝", "counting": "🔢", "magic"
                "animals": "🐶", "colours": "🌈", "lost-and-found": "😱", "patience": "🌱", "good-habits": "🧹",
                "animal-adventure": "🐶", "treasure-hunt": "🗺️", "magic-adventure": "✨", "friendship-race": "🏁",
                "funny-ghost": "👻", "funny-mystery": "🕵️", "funny-animals": "🐼", "funny-magic": "✨", "funny-game": "🙈",
-               "helping": "🤗", "healthy-food": "🥕"}
+               "helping": "🤗", "healthy-food": "🥕", "funny-fair": "😂", "honesty": "🤔", "funny-twist": "😂", "mystery": "🕵️", "learning-game": "🎮"}
 
 
 def _title(story, brand, kind):
@@ -976,10 +1056,44 @@ def _description(story, brand, kind):
             f"💖 {t['hi']} | {t['ur']}\n\n")
     if moral[0]:
         head += f"✨ सीख: {moral[0]}\n✨ سبق: {moral[1]}\n"
+    bt = (m.get("bonus") or {}).get("title")
+    if kind == "main" and bt:  # Dec 13: the second story of the video
+        head += f"\n🎁 Bonus kahani: {bt['roman']} | {bt['hi']} | {bt['ur']}\n"
     if kind != "main":
         return f"{head}\n🔔 {brand} | سبسکرائب کریں!\n\n{tag}"
     return (head + "\n💬 कहानी कैसी लगी? कमेंट में बताओ! | کہانی کیسی لگی؟ کمنٹ میں بتاؤ!\n"
             f"🔔 {brand} को सब्सक्राइब करें | سبسکرائب کریں!\n\n{tag}")
+
+
+IG_CAT_TAG = {"animal-adventure": "#animalcartoon", "animals": "#animalcartoon", "funny-animals": "#animalcartoon",
+              "magic-adventure": "#jadui", "magic": "#jadui", "funny-magic": "#jadui", "friendship-race": "#dosti",
+              "friendship": "#dosti", "helping": "#dosti", "sharing": "#dosti", "treasure-hunt": "#adventurecartoon",
+              "counting": "#learningforkids", "healthy-food": "#healthyhabits", "good-habits": "#goodhabits",
+              "manners": "#goodmanners", "patience": "#moralstories", "funny-ghost": "#funnycartoon",
+              "funny-mystery": "#funnycartoon", "funny-game": "#funnycartoon", "problem-solving": "#moralstories",
+              "lost-and-found": "#moralstories", "funny-fair": "#funnycartoon", "honesty": "#moralstories",
+              "funny-twist": "#funnycartoon", "mystery": "#mysterystory", "learning-game": "#learningforkids"}
+
+
+def platform_captions(story, brand, kind):
+    """Dec 13 (owner: one master video, each platform its own text): ready captions for TikTok and Instagram from
+    the same story. TikTok: hook, title, lesson, about 14 hashtags (search words + #fyp). Instagram: hook, title,
+    lesson, a call to follow, exactly 5 hashtags (Instagram's limit per Reel since Dec 2025)."""
+    m = story["munna"]
+    t, moral = m["title"], m.get("moral") or ["", ""]
+    hk = m.get("hook") if (m.get("hook") or [""])[0] else ("آج کی کہانی میں دیکھو کیا ہوا!", "")
+    hook = hk[1] if len(hk) > 1 and hk[1] else hk[0]
+    lesson = f"✨ سبق: {moral[1]}" if moral and moral[1] else ""
+    base = f"{hook}\n{t['roman']} 💖 {t['ur']}\n\n{lesson}".strip()
+    yt = [h for h in hashtags(story, brand, kind) if h.lower() not in ("#shorts",)]
+    tk = []
+    for h in yt[:9] + ["#fyp", "#foryou", "#cartoon", "#kidsstories", "#BubuToons"]:
+        if h.lower() not in (x.lower() for x in tk):
+            tk.append(h)
+    ig = ["#urducartoon", "#hindicartoon", "#kidscartoon", "#bachonkikahani", IG_CAT_TAG.get(m.get("category"), "#moralstories")]
+    tiktok = f"{base}\n\n{' '.join(tk[:14])}"
+    insta = f"{base}\nFollow karein naye kartoon ke liye! 💖\n\n{' '.join(ig)}"
+    return {"tiktok": rename(tiktok)[:2200], "instagram": rename(insta)[:2200]}
 
 
 def tags(story, brand, kind):
@@ -1029,31 +1143,66 @@ THUMB_CAST = {"munna": os.path.join(ROOT, "docs", "cast", "thumb_churail.png"), 
 def _peak_time(story):
     """Seconds into the long video of the story's big moment (the first celebration after the cold open: tada or
     confetti), for the thumbnail's background; else the middle. The long video starts with a 3 s intro."""
-    t, starts = 3.0, []
+    t0 = 3.0 if story.get("intro", True) else 0.0  # Dec 13: mains have no logo intro any more
+    t, starts = t0, []
     for sc in story["scenes"]:
         starts.append((t, float(sc.get("duration", 3.0)), sc))
         t += float(sc.get("duration", 3.0))
     for i, (t0, d, sc) in enumerate(starts):
         if i >= 2 and (any(e[1] == "tada" for e in sc.get("sfx", [])) or any(e[1] in ("confetti", "stars") for e in sc.get("effects", []))):
             return t0 + d * 0.55
-    return 3.0 + (t - 3.0) * 0.5
+    return t0 + (t - t0) * 0.5
+
+
+def story_thing(story):
+    """The story's star object: the prop seen most in its scenes (a lost puppy, the kite, the star), with its colour."""
+    import collections
+    c = collections.Counter()
+    for sc in story.get("scenes", []):
+        for p in sc.get("props", []) or []:
+            if p.get("type") and p.get("type") not in ("soap", "heart", "toybox"):
+                c[(p["type"], p.get("color"), bool(p.get("baby")))] += 1
+    if c:
+        return c.most_common(1)[0][0]
+    return ((story.get("munna") or {}).get("thing") or "ball", None, False)
+
+
+THUMB_WORD_COLS = {"animal-adventure": "#FF8A00", "treasure-hunt": "#FFD000", "magic-adventure": "#B25BFF", "friendship-race": "#FF3D3D",
+                   "magic": "#B25BFF", "animals": "#FF8A00", "helping": "#00B37A", "healthy-food": "#00B37A"}
 
 
 def thumb(story, out_jpg, size=(1280, 720), video=None):
-    """Owner (9 Dec 2026): every main video gets its own thumbnail: a frame of that day's story as the background,
-    the owner's own pictures of the girl (left) and the boy (right) big and cut out, the story's big word on top and
-    its title at the bottom. Without the video, the official picture is the background."""
+    """Every main video gets its own thumbnail (owner, 9 Dec; redesigned 13 Dec when YouTube views fell: every
+    thumbnail looked the same, with ghostly blurred copies of the children behind them).
+    - background: the place of the story's big moment, rendered clean in 3D without the children (falls back to a
+      soft frame of the video, then to the official picture);
+    - the story's own thing drawn big and glowing (the puppy, the kite, the star...);
+    - the owner's own pictures of the girl and the boy, in one of three layouts chosen by the story, so two days in a
+      row never look alike;
+    - the story's big word on top (its colour follows the kind of story) and the title at the bottom."""
+    import random
     import subprocess
     import sys
     import cairo
     sys.path.insert(0, os.path.join(ROOT, "studio"))
+    import draw
     import engine
     W, H = size
     surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
     ctx = cairo.Context(surf)
-    bg_png = out_jpg.rsplit(".", 1)[0] + "_bg.png"
+    base = out_jpg.rsplit(".", 1)[0]
+    bg_png = base + "_bg.png"
     got = False
-    if video and os.path.exists(video):
+    try:  # a clean 3D picture of the place (needs bpy: the GitHub finish job has it)
+        import render3d
+        raw = base + "_bd.png"
+        render3d.backdrop(story, max(0.0, _peak_time(story) - (3.0 if story.get("intro", True) else 0.0)), raw, size=(W, H))
+        r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", raw, "-vf",
+                            "eq=saturation=1.45:contrast=1.08:brightness=0.03,colorbalance=rm=0.04:bm=-0.03,gblur=sigma=2.5", bg_png], capture_output=True)
+        got = r.returncode == 0 and os.path.exists(bg_png)
+    except Exception as e:  # no bpy here, or the render failed: the video frame
+        print("thumb backdrop skipped:", repr(e)[:160])
+    if not got and video and os.path.exists(video):
         r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{_peak_time(story):.2f}", "-i", video, "-frames:v", "1",
                             "-vf", f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},eq=saturation=1.3:brightness=0.02,gblur=sigma=9",
                             bg_png], capture_output=True)
@@ -1063,17 +1212,47 @@ def thumb(story, out_jpg, size=(1280, 720), video=None):
     k = max(W / iw, H / ih)
     ctx.save(); ctx.scale(k, k); ctx.set_source_surface(img, -(iw * k - W) / 2 / k, -(ih * k - H) * 0.15 / k); ctx.paint(); ctx.restore()
     if got:
-        # a soft light behind each child so they pop off the scene
-        for cx in (W * 0.2, W * 0.8):
-            g = cairo.RadialGradient(cx, H * 0.55, 0, cx, H * 0.55, H * 0.6)
-            g.add_color_stop_rgba(0, 1, 1, 1, 0.55); g.add_color_stop_rgba(1, 1, 1, 1, 0)
-            ctx.rectangle(0, 0, W, H); ctx.set_source(g); ctx.fill()
-        # the two, cut out, from the head to below the waist, big on both sides
-        for key, cx, tilt in (("munna", W * 0.2, -0.05), ("mama", W * 0.8, 0.05)):
+        r_ = random.Random(str(story.get("topic", "")) + str(story.get("seed", "")))
+        layout = r_.randrange(3)
+        # (child, centre x, height in H, tilt) and where the thing goes
+        if layout == 0:
+            kids, tx, ts = (("munna", 0.19, 1.18, -0.05), ("mama", 0.81, 1.18, 0.05)), 0.5, 0.42
+        elif layout == 1:
+            kids, tx, ts = (("mama", 0.93, 0.95, 0.08), ("munna", 0.24, 1.38, -0.04)), 0.64, 0.5
+        else:
+            kids, tx, ts = (("munna", 0.1, 0.95, -0.06), ("mama", 0.76, 1.38, 0.04)), 0.38, 0.5
+        # a warm burst of light behind the thing
+        g = cairo.RadialGradient(W * tx, H * 0.5, 0, W * tx, H * 0.5, H * 0.55)
+        g.add_color_stop_rgba(0, 1, 0.97, 0.75, 0.85); g.add_color_stop_rgba(0.5, 1, 0.9, 0.55, 0.35); g.add_color_stop_rgba(1, 1, 0.9, 0.5, 0)
+        ctx.rectangle(0, 0, W, H); ctx.set_source(g); ctx.fill()
+        ctx.save()
+        for a in range(16):  # soft rays
+            ctx.move_to(W * tx, H * 0.5)
+            ctx.arc(W * tx, H * 0.5, H * 0.75, a / 16 * 6.2832, (a + 0.45) / 16 * 6.2832)
+            ctx.close_path()
+        ctx.set_source_rgba(1, 1, 0.85, 0.14); ctx.fill(); ctx.restore()
+        kind, color, baby = story_thing(story)
+        try:  # drawn on its own sheet, then fitted into a box (every kind of thing is drawn at its own scale)
+            import numpy as np
+            S = 1024
+            ps = cairo.ImageSurface(cairo.FORMAT_ARGB32, S, S)
+            draw.draw_prop(cairo.Context(ps), kind, S / 2, S * 0.75, S * 0.35, 0.5, color or "red", {"baby": baby, "facing": 1})
+            ps.flush()
+            a = np.ndarray((S, S, 4), np.uint8, buffer=ps.get_data(), strides=(ps.get_stride(), 4, 1))[:, :, 3]
+            ys, xs = np.nonzero(a > 10)
+            if len(xs):
+                x0, x1, y0, y1 = xs.min(), xs.max() + 1, ys.min(), ys.max() + 1
+                box = H * ts * 1.15
+                f = min(box / (x1 - x0), box / (y1 - y0))
+                ctx.save(); ctx.translate(W * tx - (x0 + x1) / 2 * f, H * 0.52 - (y0 + y1) / 2 * f); ctx.scale(f, f)
+                ctx.set_source_surface(ps, 0, 0); ctx.paint(); ctx.restore()
+        except Exception as e:
+            print("thumb thing skipped:", kind, repr(e)[:120])
+        for key, cx, hk, tilt in kids:  # the owner's own pictures of the two, cut out, faces big
             c = cairo.ImageSurface.create_from_png(THUMB_CAST[key])
             cw, ch = c.get_width(), c.get_height()
-            sc_ = (H * 1.18) / ch  # the body runs off the bottom: faces big
-            ctx.save(); ctx.translate(cx, H * 0.08); ctx.rotate(tilt); ctx.scale(sc_, sc_)
+            sc_ = (H * hk) / ch
+            ctx.save(); ctx.translate(W * cx, H * (0.08 if hk > 1 else 0.3)); ctx.rotate(tilt); ctx.scale(sc_, sc_)
             ctx.set_source_surface(c, -cw / 2, 0); ctx.paint(); ctx.restore()
     # a soft dark band at the bottom so the words read on any phone
     g = cairo.LinearGradient(0, H * 0.6, 0, H)
@@ -1081,9 +1260,10 @@ def thumb(story, out_jpg, size=(1280, 720), video=None):
     ctx.rectangle(0, H * 0.6, W, H * 0.4); ctx.set_source(g); ctx.fill()
     t = story["munna"]["title"]
     if got and t.get("thumb"):
-        engine.bubble_text(ctx, t["thumb"], W * 0.5, H * 0.17, H * 0.15, "#FF3D7F", 1.0, max_w=W * 0.5)
+        col = THUMB_WORD_COLS.get(story["munna"].get("category"), "#FF3D7F")
+        engine.bubble_text(ctx, t["thumb"], W * 0.5, H * 0.15, H * 0.15, col, 1.0, max_w=W * 0.56)
     engine.bubble_text(ctx, t["roman"].upper(), W * 0.5, H * 0.87, H * 0.12, "#FFD23F", 1.0, max_w=W * 0.94)
-    png = out_jpg.rsplit(".", 1)[0] + ".png"
+    png = base + ".png"
     surf.write_to_png(png)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", png, "-q:v", "2", out_jpg], check=True)
     return out_jpg

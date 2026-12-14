@@ -1,0 +1,33 @@
+name: Daily stats (views, followers, posting status)
+# Free counters only (bot/daily_stats.py): YouTube Data API, TikTok Display API and Instagram API once connected.
+# The last run of a Pakistan day (23:50) is that day's total; the others keep "today so far" fresh.
+on:
+  schedule:
+    - cron: "50 18 * * *"   # 23:50 PKT
+    - cron: "20 3,9,13 * * *"   # 08:20, 14:20, 18:20 PKT
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: daily-stats
+  cancel-in-progress: false
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: pip install -q requests cryptography
+      - env:
+          TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          IG_APP_ID: ${{ secrets.IG_APP_ID }}
+          IG_APP_SECRET: ${{ secrets.IG_APP_SECRET }}
+        run: python -m bot.daily_stats
+      - run: |
+          git config user.name "bubu-bot"; git config user.email "bot@users.noreply.github.com"
+          git add docs/daily_stats.json data/stats data/tiktok_token.enc data/instagram_token.enc 2>/dev/null || true
+          git commit -m "daily stats" || true
+          for i in 1 2 3 4; do git pull --rebase -q && git push && break; sleep 7; done || true

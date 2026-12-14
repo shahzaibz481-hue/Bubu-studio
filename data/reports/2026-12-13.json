@@ -1,0 +1,134 @@
+{
+ "made": "2026-12-13 23:45 PKT",
+ "videos_measured": 23,
+ "own_performance": {
+  "by_story_kind": {
+   "race": {
+    "videos": 1,
+    "views_per_day": 246.78,
+    "enough_data": false
+   },
+   "lost": {
+    "videos": 1,
+    "views_per_day": 52.73,
+    "enough_data": false
+   },
+   "sorry": {
+    "videos": 1,
+    "views_per_day": 3.05,
+    "enough_data": false
+   }
+  },
+  "long_vs_short": {
+   "long": {
+    "videos": 10,
+    "views_per_day": 110.91,
+    "enough_data": true
+   },
+   "short": {
+    "videos": 13,
+    "views_per_day": 6.4,
+    "enough_data": true
+   }
+  },
+  "by_posting_hour_pkt": {
+   "12": {
+    "videos": 1,
+    "views_per_day": 333.6,
+    "enough_data": false
+   },
+   "19": {
+    "videos": 9,
+    "views_per_day": 86.17,
+    "enough_data": true
+   },
+   "21": {
+    "videos": 4,
+    "views_per_day": 14.23,
+    "enough_data": true
+   },
+   "3": {
+    "videos": 2,
+    "views_per_day": 5.64,
+    "enough_data": false
+   },
+   "17": {
+    "videos": 1,
+    "views_per_day": 3.05,
+    "enough_data": false
+   },
+   "16": {
+    "videos": 4,
+    "views_per_day": 2.21,
+    "enough_data": true
+   },
+   "22": {
+    "videos": 2,
+    "views_per_day": 1.52,
+    "enough_data": false
+   }
+  }
+ },
+ "posted_last_7_days": {
+  "youtube": 21,
+  "tiktok": 7,
+  "instagram": 3
+ },
+ "market": {
+  "top_titles": [],
+  "scores": {}
+ },
+ "research_notes": [
+  {
+   "date": "2026-12-13",
+   "patterns_seen": [
+    "Speech or a situation in the first second (no logo, no title card).",
+    "Two kids with a small conflict and a twist or punchline; a moral at the end.",
+    "A question to the viewer ('aap kya karte?') that invites comments.",
+    "Relatable for parents as well as children (the people actually watching).",
+    "Many are 50-90 s on Reels/TikTok; ours are 15-20 s Shorts by the owner's choice."
+   ],
+   "breakouts": [
+    {
+     "url": "https://www.instagram.com/reel/DfuNapVB9tc",
+     "what": "two animated kids, sibling comedy about a loan, punchline twist",
+     "views": "464.2K (131x creator median)"
+    },
+    {
+     "url": "https://www.instagram.com/reel/Df2ux4bo7HO",
+     "what": "3D animated dilemma (open the door?), ends asking viewers to comment their choice",
+     "views": "2.2M (913x)"
+    },
+    {
+     "url": "https://www.instagram.com/reel/DgCz1etNFbM",
+     "what": "two animated Muslim kids + comic third character, Urdu dialogue from the first second, moral ending, looped",
+     "views": "2.5M (151x)"
+    },
+    {
+     "url": "https://www.instagram.com/reel/DgZhciwuO0y",
+     "what": "2D animated parenting vignette (Hindi narration), relatable for parents 25-45",
+     "views": "2.6M (155x)"
+    },
+    {
+     "url": "https://www.instagram.com/reel/DgKrENzK-bp",
+     "what": "3D animated two kids trying to hide, surprise ending, many cuts",
+     "views": "2.4M (54x)"
+    },
+    {
+     "url": "https://www.tiktok.com/@aalumiian/video/7711430203884522766",
+     "what": "AI-animated moral story (cheap milk), market scene, dynamic captions",
+     "views": "288.5K (93x)"
+    }
+   ]
+  }
+ ],
+ "next_week": {
+  "favour": [],
+  "avoid": [],
+  "why": "not enough data yet: a story kind needs 3+ videos that are 2+ days old; the calendar stays as planned"
+ },
+ "limits": [
+  "TikTok/Instagram views and retention need paid vidIQ calls: not collected automatically.",
+  "YouTube retention and traffic sources need YouTube Analytics (read once by hand on 13 Dec, see data/trend_research_2026-12-13.json)."
+ ]
+}

@@ -32,7 +32,7 @@ import requests
 G = "https://graph.instagram.com/v21.0"
 MAX_S = 15 * 60
 KEYS = ("main", "short1", "short2", "short3")  # never the TikTok-only Shorts, never the weekly (too long)
-SCOPES = "instagram_business_basic,instagram_business_content_publish"
+SCOPES = "instagram_business_basic,instagram_business_content_publish,instagram_business_manage_insights"
 TOKEN_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "instagram_token.enc")
 
 
@@ -259,3 +259,27 @@ if __name__ == "__main__":
         print("Instagram account:", account())
     else:
         print("\n".join(run(sys.argv[1] if len(sys.argv) > 1 else None)))
+
+
+# ------------------------------------------------------------------ free stats (Instagram API with Instagram Login, Dec 13)
+def stats(max_media=40):
+    """Followers and every recent Reel's counters (likes, comments from the media; views, reach, shares from insights,
+    which need the instagram_business_manage_insights permission). Missing numbers stay None, never 0."""
+    token = _token()
+    me = _check(requests.get(f"{G}/me", params={"fields": "user_id,username,followers_count,media_count", "access_token": token}, timeout=60), "account")
+    media = _check(requests.get(f"{G}/me/media", params={"fields": "id,caption,media_product_type,timestamp,permalink,like_count,comments_count",
+                                                          "limit": max_media, "access_token": token}, timeout=60), "media").get("data", [])
+    items = []
+    for m in media:
+        it = {"id": m["id"], "title": (m.get("caption") or "").split("\n")[0][:80], "url": m.get("permalink"), "created": m.get("timestamp"),
+              "likes": m.get("like_count"), "comments": m.get("comments_count"), "views": None, "reach": None, "shares": None}
+        try:
+            ins = requests.get(f"{G}/{m['id']}/insights", params={"metric": "views,reach,shares", "access_token": token}, timeout=60).json()
+            for row in ins.get("data", []):
+                val = (row.get("values") or [{}])[0].get("value", row.get("total_value", {}).get("value"))
+                it[row.get("name")] = val
+        except Exception:
+            pass
+        items.append(it)
+    return {"followers": me.get("followers_count"), "posts": me.get("media_count"), "username": me.get("username"),
+            "video_views": sum(int(i["views"] or 0) for i in items) if any(i["views"] is not None for i in items) else None, "items": items}

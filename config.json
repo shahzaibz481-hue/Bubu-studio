@@ -1,15 +1,15 @@
 {
  "brand": "Bubu Toons",
  "times": {
-  "main": "19:00",
-  "short1": "16:00",
-  "short2": "21:00",
+  "main": "10:00",
+  "short1": "01:30",
+  "short2": "03:00",
   "short3": "12:00",
   "weekly": "12:00",
-  "tiktok1": "00:30",
-  "tiktok2": "05:30",
-  "tiktok3": "09:30",
-  "tiktok4": "13:00"
+  "tiktok1": "18:00",
+  "tiktok2": "19:00",
+  "tiktok3": "20:00",
+  "tiktok4": "21:00"
  },
  "platforms": [
   "youtube",
@@ -38,7 +38,7 @@
   "kid_shift": 1.22
  },
  "main_mode": "episode",
- "weekly": true,
+ "weekly": false,
  "fixed_cast": [],
  "next_topic": "",
  "story_engine": "munna",
@@ -60,5 +60,16 @@
  "narrator_only": true,
  "tiktok_extra_shorts": 4,
  "shorts_series": false,
- "compilation_max_min": 40
+ "compilation_max_min": 40,
+ "tiktok_times": {
+  "main": "18:30",
+  "short1": "19:30",
+  "short2": "20:30",
+  "tiktok1": "18:00",
+  "tiktok2": "19:00",
+  "tiktok3": "20:00",
+  "tiktok4": "21:00"
+ },
+ "posting_times_note": "13 Dec 2026, owner's starting test windows (PKT): YouTube long 8-11 AM, YouTube Shorts 1-4 AM, TikTok 6-9 PM, Instagram 3-7 PM (posted at the 15:05 publisher run). To be re-checked with real results after a few weeks, never from one upload.",
+ "weekly_note": "14 Dec 2026: the 30-40 min compilations are off (owner's research: viewers watched the 18-min one for 53 s on average). Short complete stories first; compilations of proven episodes later."
 }

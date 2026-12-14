@@ -68,6 +68,16 @@ def check_video(path, kind):
             problems.append(f"frame rate {fps:.1f} fps is too low")
     if kind == "short" and dur > 59.5:
         problems.append("short longer than 60s")
+    if kind == "main" and dur < 60:
+        problems.append(f"main video is only {dur:.0f} s (should be 4-5 min)")
+    if kind == "short" and dur < 8:
+        problems.append(f"short is only {dur:.0f} s")
+    # Dec 13: the opening frame is what people judge while scrolling: it must not be black or nearly black
+    fr = subprocess.run(["ffmpeg", "-v", "info", "-nostats", "-i", path, "-vf", "select=eq(n\\,0)+eq(n\\,5),scale=64:-2,signalstats,metadata=print:key=lavfi.signalstats.YAVG",
+                         "-frames:v", "2", "-f", "null", "-"], capture_output=True, text=True)
+    ys = [float(x) for x in re.findall(r"YAVG=([\d.]+)", fr.stderr + fr.stdout)]
+    if ys and min(ys) < 30:
+        problems.append(f"the video starts on a black/dark frame (brightness {min(ys):.0f}/255)")
     # one pass over the whole file: decoding errors (= it would not play), black stretches, a frozen picture, sound level
     r = subprocess.run(["ffmpeg", "-v", "error", "-nostats", "-i", path,
                         "-vf", "blackdetect=d=1.5:pix_th=0.05,freezedetect=n=0.002:d=4", "-af", "volumedetect,silencedetect=n=-45dB:d=4",
@@ -91,4 +101,8 @@ def check_video(path, kind):
         problems.append(f"sound is too quiet (mean {mean.group(1)} dB)")
     if peak and float(peak.group(1)) > -0.1:
         problems.append("sound clips (peak at 0 dB)")
+    lu = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", path, "-vn", "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True)
+    m = re.findall(r"I:\s+(-?[\d.]+) LUFS", lu.stderr)
+    if m and not (-18.0 <= float(m[-1]) <= -11.0):
+        problems.append(f"loudness {float(m[-1]):.1f} LUFS is far from YouTube's -14")
     return problems, dur

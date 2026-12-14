@@ -1,0 +1,27 @@
+{
+ "date": "2026-12-13",
+ "how": "vidIQ (owner asked to use available vidIQ tools; 35 of the account's 150 monthly credits used): channel audit, YouTube traffic sources, retention of fk1x5wEbCzI, Instagram+TikTok outlier search (animated kids stories, South Asia, last 30 days). Only numbers vidIQ returned; nothing invented.",
+ "our_channel": {
+  "long_form_traffic": "96% of long-form engaged views from Suggested videos (RELATED_VIDEO), 1-13 Dec",
+  "retention_fk1x5wEbCzI": "1:50 video: 85% at 5 s, 62% at 11 s, 50% at ~14 s, 35% at 22 s; relative retention 0.13-0.15 (worse than ~85% of similar videos)",
+  "shorts": "197 Shorts views in 30 days; only 35 engaged views from the Shorts feed; best Short 'Bus Kahan Gayi?' 217 views, average view 4 s (22%)",
+  "audience": "signed-in viewers: 25-34 59%, 35-44 24%, 18-24 12%; 60% male (parents)",
+  "ypp": "33 subs / 1,000; 65.6 public watch hours / 4,000; 196 Shorts views (90 days) / 10M"
+ },
+ "breakouts": [
+  {"url": "https://www.instagram.com/reel/DfuNapVB9tc", "what": "two animated kids, sibling comedy about a loan, punchline twist", "views": "464.2K (131x creator median)"},
+  {"url": "https://www.instagram.com/reel/Df2ux4bo7HO", "what": "3D animated dilemma (open the door?), ends asking viewers to comment their choice", "views": "2.2M (913x)"},
+  {"url": "https://www.instagram.com/reel/DgCz1etNFbM", "what": "two animated Muslim kids + comic third character, Urdu dialogue from the first second, moral ending, looped", "views": "2.5M (151x)"},
+  {"url": "https://www.instagram.com/reel/DgZhciwuO0y", "what": "2D animated parenting vignette (Hindi narration), relatable for parents 25-45", "views": "2.6M (155x)"},
+  {"url": "https://www.instagram.com/reel/DgKrENzK-bp", "what": "3D animated two kids trying to hide, surprise ending, many cuts", "views": "2.4M (54x)"},
+  {"url": "https://www.tiktok.com/@aalumiian/video/7711430203884522766", "what": "AI-animated moral story (cheap milk), market scene, dynamic captions", "views": "288.5K (93x)"}
+ ],
+ "patterns_seen": [
+  "Speech or a situation in the first second (no logo, no title card).",
+  "Two kids with a small conflict and a twist or punchline; a moral at the end.",
+  "A question to the viewer ('aap kya karte?') that invites comments.",
+  "Relatable for parents as well as children (the people actually watching).",
+  "Many are 50-90 s on Reels/TikTok; ours are 15-20 s Shorts by the owner's choice."
+ ],
+ "used_for": ["bot/munna_gen.py sp_fair, sp_choice (original stories in that shape)", "long videos start the story in 5-10 s", "Shorts open on a close shot"]
+}
