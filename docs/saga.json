@@ -1,7 +1,7 @@
 {
  "engine": "munna",
  "variety_mains": 62,
- "variety_shorts": 156,
+ "variety_shorts": 190,
  "cast": [
   {
    "emoji": "👧",
@@ -90,8 +90,21 @@
  ],
  "recent": [
   {
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "status": "waiting",
+   "titles": [
+    "Yo-Yo Ka Khazana 🗺️",
+    "Jadui Phool ✨",
+    "Bobo Ke Liye Surprise 💖",
+    "Jadui Hawai Jahaz ✨",
+    "Bobo Ke Liye Surprise 💖",
+    "Ghayab Cake! 😂",
+    "Chalo Ginein Juice 🔢"
+   ]
+  },
+  {
+   "date": "2026-12-13",
+   "status": "published",
    "titles": [
     "Bobo Ke Liye Surprise 💖",
     "Bhooka Billi Ka Bachcha 🐶",
@@ -101,7 +114,7 @@
   },
   {
    "date": "2026-12-13",
-   "status": "approved",
+   "status": "published",
    "titles": [
     "Jadui Patang Ki Teen Khwahishein ✨",
     "Cake Kisne Khaya? Part 3 🕵️",
@@ -154,9 +167,9 @@
    ]
   }
  ],
- "updated": "2026-12-13T08:28+00:00",
+ "updated": "2026-12-14T06:14+00:00",
  "today": {
-  "title": "Jadui Patang Ki Teen Khwahishein",
-  "why": "Churail & Kharoos: magic-adventure"
+  "title": "Yo-Yo Ka Khazana",
+  "why": "Mishi & Bobo: treasure-hunt"
  }
 }

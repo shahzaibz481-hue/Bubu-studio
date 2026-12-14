@@ -8,6 +8,108 @@
  },
  "batches": [
   {
+   "id": "20261214",
+   "date": "2026-12-14",
+   "topic_keys": {
+    "main": "munna-treasure-yoyo-640",
+    "short1": "munna-magic-flower-653",
+    "short2": "munna-gift-balloon-666",
+    "tiktok1": "munna-magic-plane-741",
+    "tiktok2": "munna-gift-boat-842",
+    "tiktok3": "munna-twist-cake-943",
+    "tiktok4": "munna-count-juice-44"
+   },
+   "status": "waiting",
+   "thumb": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261214/thumb.jpg",
+   "sheet": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261214/review.png",
+   "topics": {
+    "main": "Treasure Yoyo",
+    "short1": "Magic Flower",
+    "short2": "Gift Balloon",
+    "tiktok1": "Magic Plane",
+    "tiktok2": "Gift Boat",
+    "tiktok3": "Twist Cake",
+    "tiktok4": "Count Juice"
+   },
+   "items": [
+    {
+     "key": "main",
+     "title": "Yo-Yo Ka Khazana 🗺️ | Mishi Aur Bobo | Hindi Urdu Cartoon",
+     "url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261214/main.mp4",
+     "time": "10:00",
+     "kind": "main",
+     "description": "आज की कहानी में देखो क्या हुआ!\nآج کی کہانی میں دیکھو کیا ہوا!\n\n💖 Yo-Yo Ka Khazana: an Urdu / Hindi cartoon kahani for kids (bachon ki kahani) with Mishi and Bobo.\n💖 यो-यो का ख़ज़ाना | یویو کا خزانہ\n\n✨ सीख: सच्चा दोस्त सबसे बड़ा ख़ज़ाना होता है!\n✨ سبق: سچا دوست سب سے بڑا خزانہ ہوتا ہے!\n\n🎁 Bonus kahani: Bari Daud: Hawai Jahaz Tak | बड़ी दौड़: हवाई जहाज़ तक | بڑی دوڑ: ہوائی جہاز تک\n\n💬 कहानी कैसी लगी? कमेंट में बताओ! | کہانی کیسی لگی؟ کمنٹ میں بتاؤ!\n🔔 Bubu Toons को सब्सक्राइब करें | سبسکرائب کریں!\n\n#urducartoon #hindicartoon #bachonkikahaniyan #adventurecartoon #mishiaurbobo #bubutoons #bachonkikahani #urducartoonstory #hindicartoonstory #bachonkikahaniurdu #kidsstories #moralstories",
+     "tags": "mishi aur bobo, yo-yo ka khazana, urdu cartoon, hindi cartoon, हिंदी कार्टून, bachon ki kahaniyan, बच्चों की कहानी, urdu cartoon story, hindi cartoon story, 3d cartoon for kids, moral stories for kids, treasure hunt"
+    },
+    {
+     "key": "short1",
+     "title": "Jadui Phool ✨ | Mishi Aur Bobo #shorts",
+     "url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261214/short1.mp4",
+     "time": "01:30",
+     "kind": "short",
+     "description": "ये फूल तो चमक रहा है! जादू?\nیہ پھول تو چمک رہا ہے! جادو؟\n\n💖 Jadui Phool: an Urdu / Hindi cartoon kahani for kids (bachon ki kahani) with Mishi and Bobo.\n💖 जादुई फूल | جادوئی پھول\n\n✨ सीख: सबसे अच्छा जादू है दोस्ती!\n✨ سبق: سب سے اچھا جادو ہے دوستی!\n\n🔔 Bubu Toons | سبسکرائب کریں!\n\n#shorts #urducartoon #hindicartoon #bachonkikahaniyan #mishiaurbobo #bubutoons #bachonkikahani #urducartoonstory #hindicartoonstory #bachonkikahaniurdu #kidsstories #moralstories",
+     "tags": "mishi aur bobo, jadui phool, urdu cartoon shorts, hindi cartoon, हिंदी कार्टून, bachon ki kahaniyan, बच्चों की कहानी, urdu cartoon short, hindi cartoon story, 3d cartoon for kids, moral stories for kids, magic"
+    },
+    {
+     "key": "short2",
+     "title": "Bobo Ke Liye Surprise 💖 | Mishi Aur Bobo #shorts",
+     "url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261214/short2.mp4",
+     "time": "03:00",
+     "kind": "short",
+     "description": "श्श्श! बोबो के लिए एक सीक्रेट सरप्राइज़!\nشش! بوبو کے لیے ایک سیکرٹ سرپرائز!\n\n💖 Bobo Ke Liye Surprise: an Urdu / Hindi cartoon kahani for kids (bachon ki kahani) with Mishi and Bobo.\n💖 बोबो के लिए सरप्राइज़ | بوبو کے لیے سرپرائز\n\n✨ सीख: छोटा सा तोहफ़ा भी बड़ी ख़ुशी देता है!\n✨ سبق: چھوٹا سا تحفہ بھی بڑی خوشی دیتا ہے!\n\n🔔 Bubu Toons | سبسکرائب کریں!\n\n#shorts #urducartoon #hindicartoon #bachonkikahaniyan #dosti #mishiaurbobo #bubutoons #bachonkikahani #urducartoonstory #hindicartoonstory #bachonkikahaniurdu #kidsstories",
+     "tags": "mishi aur bobo, bobo ke liye surprise, urdu cartoon shorts, hindi cartoon, हिंदी कार्टून, bachon ki kahaniyan, बच्चों की कहानी, urdu cartoon short, hindi cartoon story, pop pop balloon, pop the balloon, 3d cartoon for kids"
+    },
+    {
+     "key": "tiktok1",
+     "title": "Jadui Hawai Jahaz ✨ | Mishi Aur Bobo #shorts",
+     "url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261214/tiktok1.mp4",
+     "time": "18:00",
+     "kind": "tiktok",
+     "description": "ये हवाई जहाज़ तो चमक रहा है! जादू?\nیہ ہوائی جہاز تو چمک رہا ہے! جادو؟\n\n💖 Jadui Hawai Jahaz: an Urdu / Hindi cartoon kahani for kids (bachon ki kahani) with Mishi and Bobo.\n💖 जादुई हवाई जहाज़ | جادوئی ہوائی جہاز\n\n✨ सीख: सबसे अच्छा जादू है दोस्ती!\n✨ سبق: سب سے اچھا جادو ہے دوستی!\n\n🔔 Bubu Toons | سبسکرائب کریں!\n\n#shorts #urducartoon #hindicartoon #bachonkikahaniyan #mishiaurbobo #bubutoons #bachonkikahani #urducartoonstory #hindicartoonstory #bachonkikahaniurdu #kidsstories #moralstories",
+     "tags": "mishi aur bobo, jadui hawai jahaz, urdu cartoon shorts, hindi cartoon, हिंदी कार्टून, bachon ki kahaniyan, बच्चों की कहानी, urdu cartoon short, hindi cartoon story, 3d cartoon for kids, moral stories for kids, magic"
+    },
+    {
+     "key": "tiktok2",
+     "title": "Bobo Ke Liye Surprise 💖 | Mishi Aur Bobo #shorts",
+     "url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261214/tiktok2.mp4",
+     "time": "19:00",
+     "kind": "tiktok",
+     "description": "श्श्श! बोबो के लिए एक सीक्रेट सरप्राइज़!\nشش! بوبو کے لیے ایک سیکرٹ سرپرائز!\n\n💖 Bobo Ke Liye Surprise: an Urdu / Hindi cartoon kahani for kids (bachon ki kahani) with Mishi and Bobo.\n💖 बोबो के लिए सरप्राइज़ | بوبو کے لیے سرپرائز\n\n✨ सीख: छोटा सा तोहफ़ा भी बड़ी ख़ुशी देता है!\n✨ سبق: چھوٹا سا تحفہ بھی بڑی خوشی دیتا ہے!\n\n🔔 Bubu Toons | سبسکرائب کریں!\n\n#shorts #urducartoon #hindicartoon #bachonkikahaniyan #dosti #mishiaurbobo #bubutoons #bachonkikahani #urducartoonstory #hindicartoonstory #bachonkikahaniurdu #kidsstories",
+     "tags": "mishi aur bobo, bobo ke liye surprise, urdu cartoon shorts, hindi cartoon, हिंदी कार्टून, bachon ki kahaniyan, बच्चों की कहानी, urdu cartoon short, hindi cartoon story, little boat, 3d cartoon for kids, moral stories for kids"
+    },
+    {
+     "key": "tiktok3",
+     "title": "Ghayab Cake! 😂 | Mishi Aur Bobo #shorts",
+     "url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261214/tiktok3.mp4",
+     "time": "20:00",
+     "kind": "tiktok",
+     "description": "मिशी ने बोबो को दिया एक ग़ायब केक! अब क्या होगा?\nمشی نے بوبو کو دیا ایک غائب کیک! اب کیا ہوگا؟\n\n💖 Ghayab Cake!: an Urdu / Hindi cartoon kahani for kids (bachon ki kahani) with Mishi and Bobo.\n💖 ग़ायब केक! | غائب کیک!\n\n✨ सीख: मज़ाक भी करो, और बाँट के खाओ भी! कल मिशी क्या शरारत करेगी?\n✨ سبق: مذاق بھی کرو، اور بانٹ کے کھاؤ بھی! کل مشی کیا شرارت کرے گی؟\n\n🔔 Bubu Toons | سبسکرائب کریں!\n\n#shorts #urducartoon #hindicartoon #bachonkikahaniyan #mishiaurbobo #bubutoons #bachonkikahani #urducartoonstory #hindicartoonstory #bachonkikahaniurdu #kidsstories #moralstories",
+     "tags": "mishi aur bobo, ghayab cake!, urdu cartoon shorts, hindi cartoon, हिंदी कार्टून, bachon ki kahaniyan, बच्चों की कहानी, urdu cartoon short, hindi cartoon story, 3d cartoon for kids, moral stories for kids, funny twist"
+    },
+    {
+     "key": "tiktok4",
+     "title": "Chalo Ginein Juice 🔢 | Mishi Aur Bobo #shorts",
+     "url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261214/tiktok4.mp4",
+     "time": "21:00",
+     "kind": "tiktok",
+     "description": "क्या मिशी पाँच तक गिन पाएगी? चलो देखें!\nکیا مشی پانچ تک گن پائے گی؟ چلو دیکھیں!\n\n💖 Chalo Ginein Juice: an Urdu / Hindi cartoon kahani for kids (bachon ki kahani) with Mishi and Bobo.\n💖 चलो गिनें: जूस | چلو گنیں: جوس\n\n✨ सीख: पाँच {T}! शाबाश बच्चो!\n✨ سبق: پانچ {T}! شاباش بچو!\n\n🔔 Bubu Toons | سبسکرائب کریں!\n\n#shorts #urducartoon #hindicartoon #bachonkikahaniyan #mishiaurbobo #bubutoons #bachonkikahani #urducartoonstory #hindicartoonstory #bachonkikahaniurdu #kidsstories #moralstories",
+     "tags": "mishi aur bobo, chalo ginein juice, urdu cartoon shorts, hindi cartoon, हिंदी कार्टून, bachon ki kahaniyan, बच्चों की कहानी, urdu cartoon short, hindi cartoon story, 3d cartoon for kids, moral stories for kids, counting"
+    }
+   ],
+   "formats": {
+    "main": "story",
+    "short1": "story",
+    "short2": "story",
+    "tiktok1": "story",
+    "tiktok2": "story",
+    "tiktok3": "story",
+    "tiktok4": "story"
+   },
+   "why": {
+    "main": "Munna & Mama: treasure-hunt"
+   }
+  },
+  {
    "id": "20261213tt",
    "date": "2026-12-13",
    "topic_keys": {
@@ -1148,15 +1250,15 @@
  "youtube_upload": "vidiq",
  "settings": {
   "times": {
-   "main": "19:00",
-   "short1": "16:00",
-   "short2": "21:00",
+   "main": "10:00",
+   "short1": "01:30",
+   "short2": "03:00",
    "short3": "12:00",
    "weekly": "12:00",
-   "tiktok1": "00:30",
-   "tiktok2": "05:30",
-   "tiktok3": "09:30",
-   "tiktok4": "13:00"
+   "tiktok1": "18:00",
+   "tiktok2": "19:00",
+   "tiktok3": "20:00",
+   "tiktok4": "21:00"
   },
   "next_topic": "",
   "fixed_cast": [],
