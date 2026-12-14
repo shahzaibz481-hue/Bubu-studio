@@ -496,7 +496,7 @@ class Toon:
         lash = mat("lash", "#1A0F0A", rough=0.5)
         brow_m = mat(k + "_brow", d["hair"], rough=0.6)
         self.eyes, self.lids, self.brows = {}, {}, {}
-        ex, ez, er = 0.165 * s, -0.03 * s, 0.112 * s
+        ex, ez, er = 0.168 * s, -0.03 * s, 0.124 * s  # bigger, glossier eyes (reference sheet)
         for side, sx in (("L", 1), ("R", -1)):
             ctr = hc + Vector((ex * sx, -0.335 * s, ez))
             piv = bpy.data.objects.new(f"{k}_eye.{side}", None)
@@ -505,12 +505,13 @@ class Toon:
             self._attach(piv, "head")
             piv.rotation_mode = "XYZ"
             sc = ball(f"{k}_sclera.{side}", er, ctr, (1.0, 0.6, 1.18), white, c)
+            rim = ball(f"{k}_irisrim.{side}", er * 0.72, ctr + Vector((0, -er * 0.45, -er * 0.02)), (1, 0.3, 1.12), pupil, c)
             ir = ball(f"{k}_iris.{side}", er * 0.66, ctr + Vector((0, -er * 0.47, -er * 0.02)), (1, 0.3, 1.12), iris, c)
             pu = ball(f"{k}_pupil.{side}", er * 0.36, ctr + Vector((0, -er * 0.6, -er * 0.02)), (1, 0.25, 1.12), pupil, c)
-            s1 = ball(f"{k}_shine1.{side}", er * 0.17, ctr + Vector((er * 0.25 * sx, -er * 0.66, er * 0.32)), (1, 0.3, 1), shine, c, seg=16, rings=8)
-            s2 = ball(f"{k}_shine2.{side}", er * 0.08, ctr + Vector((-er * 0.2 * sx, -er * 0.66, -er * 0.25)), (1, 0.3, 1), shine, c, seg=12, rings=6)
+            s1 = ball(f"{k}_shine1.{side}", er * 0.21, ctr + Vector((er * 0.25 * sx, -er * 0.66, er * 0.32)), (1, 0.3, 1), shine, c, seg=16, rings=8)
+            s2 = ball(f"{k}_shine2.{side}", er * 0.10, ctr + Vector((-er * 0.2 * sx, -er * 0.66, -er * 0.25)), (1, 0.3, 1), shine, c, seg=12, rings=6)
             self._attach(sc, "head")
-            for o in (ir, pu, s1, s2):  # these turn with the gaze
+            for o in (rim, ir, pu, s1, s2):  # these turn with the gaze
                 self._child(o, piv)
             self.eyes[side] = piv
             # upper lid: a skin shell over the eye that rotates down (blink, squint, sleepy, angry)
@@ -538,6 +539,13 @@ class Toon:
             # lash line on the lid edge (Mishi: thicker lashes with a flick)
             ln = ring(f"{k}_lash.{side}", er * 1.06, er * (0.075 if d["girl"] else 0.045), ctr, lash, c, scale=(1.04, 0.66, 1.0))
             self._child(ln, lp)
+            if d["girl"]:  # three lash flicks at the outer corner
+                for j, ang in enumerate((10, 28, 46)):
+                    a = math.radians(ang)
+                    base = ctr + Vector((er * 1.0 * sx * math.cos(a), -er * 0.3, er * 1.15 * math.sin(a)))
+                    tip = base + Vector((er * 0.32 * sx * math.cos(a + 0.5), -er * 0.05, er * 0.32 * math.sin(a + 0.5)))
+                    fl = capsule(f"{k}_flick{j}.{side}", base, tip, er * 0.06, er * 0.02, lash, c, seg=8)
+                    self._child(fl, lp)
             self.lids[side] = lp
             # brow: a soft arc that rises, knits and tilts
             bp = bpy.data.objects.new(f"{k}_browpivot.{side}", None)
