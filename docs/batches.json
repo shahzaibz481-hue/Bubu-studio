@@ -75,9 +75,10 @@
    "tt_links": {
     "tiktok1": "scheduled:b8877c55-af94-4bc0-a73c-8843ad37b00f",
     "tiktok2": "scheduled:d447bc2c-8401-4fee-97e1-49f95095430d",
-    "tiktok3": "scheduled:0560c5f8-a8dc-4ab4-b2cd-7249e94f39c8",
-    "tiktok4": "scheduled:172cb9ed-4ec5-457a-924a-a1bfa554135f"
-   }
+    "tiktok3": "held:0560c5f8-a8dc-4ab4-b2cd-7249e94f39c8",
+    "tiktok4": "held:172cb9ed-4ec5-457a-924a-a1bfa554135f"
+   },
+   "held_note": "14 Dec: owner asked to hold old videos not yet posted; tiktok3/tiktok4 were un-scheduled in vidIQ (drafts kept, not posted). Do not post them unless the owner asks."
   },
   {
    "id": "20261213",
