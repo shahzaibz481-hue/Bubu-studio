@@ -1,0 +1,82 @@
+name: Movie sample (Phase 22 engine)
+# Renders the sample mini-movie with the new engine (studio/movie): real character voices (free Edge neural voices),
+# lip-sync, rigged 3D acting, cinematic shots, sound design, quality gate. 20 free machines render the frames.
+# Result: a PRERELEASE "movie-sample-<run>" in this repository (a test file to watch, never posted anywhere).
+on:
+  push:
+    branches: [phase21-ai-free]
+    paths: ["studio/movie/**", ".github/workflows/movie-sample.yml"]
+  workflow_dispatch:
+    inputs:
+      story: { description: "story id (studio/movie/story.py)", default: "laddoo" }
+      res: { description: "picture height: 1080 (Full HD vertical 1080x1920) or 2160 (native 4K, ~4x render time)", default: "1080" }
+permissions:
+  contents: write
+concurrency: { group: movie-sample, cancel-in-progress: true }
+env:
+  CHUNKS: 20
+  STORY: ${{ inputs.story || 'laddoo' }}
+  BUBU_MOVIE_RES: ${{ inputs.res || '1080' }}
+  BUBU_MOVIE_SAMPLES: "20"
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends ffmpeg espeak-ng libcairo2-dev pkg-config
+      - run: pip install -q -r requirements.txt
+      - name: Voices + lip-sync + timeline
+        run: cd studio && python -m movie.film plan "$STORY" ../out/movie
+      - uses: actions/upload-artifact@v4
+        with: { name: movie-plan, path: out/movie, retention-days: 3 }
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      matrix:
+        chunk: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends ffmpeg libcairo2-dev pkg-config fonts-dejavu-core
+      - run: pip install -q -r requirements.txt && pip install -q bpy==5.3.0
+      - uses: actions/download-artifact@v4
+        with: { name: movie-plan, path: out/movie }
+      - run: cd studio && python -m movie.film chunk ../out/movie ${{ matrix.chunk }} $CHUNKS
+      - uses: actions/upload-artifact@v4
+        with: { name: "movie-frames-${{ matrix.chunk }}", path: out/movie/frames, retention-days: 3, compression-level: 0 }
+  finish:
+    needs: [plan, render]
+    if: ${{ always() && needs.plan.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends ffmpeg libcairo2-dev pkg-config fluidsynth fluid-soundfont-gm
+      - run: pip install -q -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with: { name: movie-plan, path: out/movie }
+      - uses: actions/download-artifact@v4
+        with: { pattern: "movie-frames-*", path: out/movie/frames, merge-multiple: true }
+      - name: Film + quality gate
+        run: |
+          cd studio && python -m movie.film finish ../out/movie ../out/movie/sample.mp4 | tee ../out/movie/qc.txt
+      - name: Contact sheet + lip-sync strip (for review)
+        run: |
+          cd out/movie
+          ffmpeg -v error -y -i sample.mp4 -vf "fps=1/2,scale=270:-2,tile=8x2" -frames:v 1 sheet.jpg
+          ffmpeg -v error -y -ss 2.2 -i sample.mp4 -vf "fps=10,scale=200:-2,crop=200:200:0:60,tile=10x2" -frames:v 1 lipsync_strip.jpg || true
+      - name: Test release (not posted anywhere)
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          cd out/movie
+          gh release create "movie-sample-${{ github.run_id }}" sample.mp4 sample.hi.srt sample.ur.srt qc.json qc.txt plan.json sheet.jpg lipsync_strip.jpg \
+            --target "${{ github.sha }}" --title "Movie engine sample ${{ github.run_id }} ($STORY)" --notes "Phase 22 test render: NOT posted anywhere. Quality gate: $(grep QUALITY qc.txt)" --prerelease
