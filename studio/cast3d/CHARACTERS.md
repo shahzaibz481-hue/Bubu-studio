@@ -74,3 +74,18 @@ Known gaps: face lines near the eyelids, pale colours, the dress shape. Not yet 
   stereo that stays full on a phone speaker, no wrap-around clicks from samples over full scale.
 * Stories: two new Short patterns, `thanks` (Shukriya) and `healthy` (Taqat Wala); calendar rebuilt from 14 Dec.
 * Render time: about +5% per frame (local benchmark, 8 frames of a main story).
+
+## Daily improvements (14 Dec 2026, branch munna-improve)
+
+* Outdoor depth like the official picture: two loose rows of distant trees behind the meadow, park and garden
+  (mixed greens, sunny lime and pink blossom trees), so the background is a leafy garden instead of bare hills.
+  Tree crowns are built from more, smaller leaf clumps; some near trees are blossom (pink flowers) or lime green.
+* A wooden name board ("Bubu Toons", pink and blue letters, hearts, a vine of flowers) in the garden and the park,
+  like the board in the official picture. The sun is yellow again (it burnt out to a pale disc).
+* Rooms: windows show a garden (sky over green treetops) instead of a flat pale light; flower pots on the window
+  sill and the bookshelf; the bedroom is lilac (the pale blue looked grey in the warm light); kitchen and bedroom
+  floors are honey wood; the kitchen worktop is cream stone (was grey).
+* Music: the bells-only intro of the song plays once; it used to come back every 18 bars (about every 35 s) and,
+  with the voices ducking the music, sounded like the music dropping out. Every other chorus has a second tune.
+* Render time: small glows (leaves, roof tiles, clouds, pictures, the board) are no longer sampled as lights and
+  the distant trees are unlit, so the richer sets cost about +5% per frame (local benchmark, 5 places).
