@@ -102,7 +102,7 @@ def plan(story, work, cfg=None):
                 while tt < a["t1"]:
                     sfx.append([round(tt, 3), "step", 0.5])
                     tt += step
-    P = {"story": story["id"], "title": story["title"], "set": story.get("set", "garden"), "fmt": story.get("fmt", "short"),
+    P = {"story": story["id"], "title": story["title"], "set": story.get("set", "garden"), "light": story.get("light"), "fmt": story.get("fmt", "short"),
          "fps": FPS, "duration": total, "n_frames": int(math.ceil(total * FPS)), "cast": cast, "perf": perf, "speech": speech,
          "sfx": sorted(sfx), "subs": subs, "shots": shots, "beats": beats, "props": story.get("props", []), "prop_events": prop_ev,
          "voice_engines": engines, "music": story.get("music", "silly"), "seed": story.get("seed", 7)}
@@ -120,6 +120,7 @@ class Scene:
         self.bpy, self.P = bpy, P
         bpy.ops.wm.read_factory_settings(use_empty=True)
         render3d._MATS.clear()
+        toon._M.clear()  # materials of an earlier scene are gone after the reset
         sc = bpy.context.scene
         self.sc = sc
         vertical = P["fmt"] == "short"
@@ -163,6 +164,10 @@ class Scene:
         sun = bpy.data.objects.new("sun", sun_d)
         sc.collection.objects.link(sun)
         sun.rotation_euler = (math.radians(52), math.radians(8), math.radians(-38))
+        if P.get("light") == "evening":  # spooky stories: a low orange sun and a blue dusk sky
+            sun_d.energy, sun_d.color = 2.0, (1.0, 0.62, 0.38)
+            sun.rotation_euler = (math.radians(76), 0, math.radians(-60))
+            bg.inputs[0].default_value, bg.inputs[1].default_value = (0.35, 0.4, 0.75, 1), 0.45
         kd = bpy.data.lights.new("facekey", "AREA")
         kd.energy = 140
         kd.size = 2.5
@@ -228,9 +233,77 @@ class Scene:
                 self._bone_attach(chest, tn, "chest")
                 made += chest
                 return {"root": None, "objs": made, "def": p}
-        elif k == "laddoo":
-            lm = self._laddoo_mat()
-            made = [toon.ball("laddoo", 0.075, (0, 0, 0), (1, 1, 1), lm, c, seg=24, rings=14)]
+        elif k == "laddoo":  # the food held in the hand: laddoo / samosa / jalebi / gulab jamun / mango
+            look = p.get("look", "laddoo")
+            if look == "samosa":
+                me = bpy.data.meshes.new("samosa")
+                import bmesh
+                bm = bmesh.new()
+                bmesh.ops.create_cone(bm, cap_ends=True, segments=3, radius1=0.09, radius2=0.0, depth=0.12)
+                bmesh.ops.bevel(bm, geom=bm.edges[:], offset=0.015, segments=3)
+                bm.to_mesh(me)
+                bm.free()
+                o = bpy.data.objects.new("samosa", me)
+                c.objects.link(o)
+                me.materials.append(toon.mat("samosa", "#D99A3E", rough=0.6))
+                for f_ in me.polygons:
+                    f_.use_smooth = True
+                made = [o]
+            elif look == "jalebi":
+                made = [toon.ring("jalebi", 0.06, 0.018, (0, 0, 0), toon.mat("jalebi", "#F7931E", rough=0.25, coat=0.6), c, rot=(1.57, 0, 0))]
+            elif look == "gulabjamun":
+                made = [toon.ball("gulabjamun", 0.065, (0, 0, 0), (1, 1, 1), toon.mat("gulabjamun", "#6B2E12", rough=0.25, coat=0.7), c)]
+            elif look == "mango":
+                made = [toon.ball("mango", 0.08, (0, 0, 0), (0.85, 0.85, 1.15), toon.mat("mango", "#FFB020", rough=0.4, coat=0.3), c)]
+            else:
+                made = [toon.ball("laddoo", 0.075, (0, 0, 0), (1, 1, 1), self._laddoo_mat(), c, seg=24, rings=14)]
+        elif k == "rope":  # looks like a snake from far away
+            rm = toon.mat("rope", "#5E6B2E", rough=0.85)  # olive-brown: from far away it could be a snake
+            zz = max(z, 0.09)
+            pts = [(at[0] + 0.11 * i - 0.55, at[1] + 0.1 * math.sin(i * 0.9), zz) for i in range(11)]
+            for i in range(10):
+                made.append(toon.capsule(f"rope{i}", pts[i], pts[i + 1], 0.036, 0.036, rm, c, seg=12))
+        elif k == "sheet":  # a washing line with a white sheet that waves in the wind
+            pole = toon.mat("pole", "#6E5338", rough=0.8)
+            made += [toon.capsule("pole1", (at[0] - 1.3, at[1], 0), (at[0] - 1.3, at[1], 2.6), 0.04, 0.04, pole, c),
+                     toon.capsule("pole2", (at[0] + 1.3, at[1], 0), (at[0] + 1.3, at[1], 2.6), 0.04, 0.04, pole, c),
+                     toon.capsule("line", (at[0] - 1.3, at[1], 2.5), (at[0] + 1.3, at[1], 2.5), 0.01, 0.01, toon.mat("line", "#DDDDDD"), c)]
+            import bmesh
+            me = bpy.data.meshes.new("sheet")
+            bm = bmesh.new()
+            bmesh.ops.create_grid(bm, x_segments=24, y_segments=18, size=0.5)
+            bm.to_mesh(me)
+            bm.free()
+            sh = bpy.data.objects.new("sheet", me)
+            c.objects.link(sh)
+            sh.rotation_euler = (math.pi / 2, 0, 0)
+            sh.scale = (1.9, 2.3, 1)
+            sh.location = (at[0], at[1], 2.5 - 1.15)
+            me.materials.append(toon.mat("sheet", "#F4F6FA", rough=0.8, sheen=0.5))
+            sol = sh.modifiers.new("t", "SOLIDIFY")
+            sol.thickness = 0.01
+            self._wave = (sh, [v.co.copy() for v in me.vertices])
+            made.append(sh)
+        elif k == "ghostsheet":  # the same sheet over Bobo's head: a funny ghost with his shoes showing
+            tn = self.toons[p["on"]]
+            import bmesh
+            me = bpy.data.meshes.new("ghost")
+            bm = bmesh.new()
+            bmesh.ops.create_cone(bm, cap_ends=False, segments=40, radius1=0.66, radius2=0.55, depth=1.6)
+            bm.to_mesh(me)
+            bm.free()
+            g = bpy.data.objects.new("ghost", me)
+            c.objects.link(g)
+            g.location = tn.arm.location + Vector((0, 0, 1.0))
+            me.materials.append(toon.mat("sheet", "#F4F6FA"))
+            for f_ in me.polygons:
+                f_.use_smooth = True
+            cap = toon.ball("ghostcap", 0.6, tn.arm.location + Vector((0, 0, 1.82)), (1, 1, 0.95), toon.mat("sheet", "#F4F6FA"), c)
+            eyes = [toon.ball(f"ghosteye{i}", 0.065, tn.arm.location + Vector((0.16 * sx, -0.57, 1.86)), (1, 0.4, 1.3), toon.mat("ghosteye", "#111111"), c)
+                    for i, sx in enumerate((1, -1))]
+            made = [g, cap] + eyes
+            self._bone_attach(made, tn, "head")
+            return {"root": None, "objs": made, "def": p}
         for o in made:
             o.parent = root
             o.matrix_parent_inverse = root.matrix_world.inverted() if k != "laddoo" else o.matrix_parent_inverse
@@ -307,6 +380,14 @@ class Scene:
                 pb = arm.pose.bones[bone]
                 m = arm.matrix_world @ pb.matrix @ Matrix.Translation((0, pb.length * 0.9, -0.05))
                 pr["root"].matrix_world = Matrix.Translation(m.translation)
+        if getattr(self, "_wave", None):
+            sh, base = self._wave
+            from .acting import noise
+            gust = 1.0 + 1.5 * max(0.0, noise(t, 9, 0.8))
+            for v, b0 in zip(sh.data.vertices, base):
+                down = (0.5 - b0.y)  # 0 at the line, 1 at the hem (grid y runs -0.5..0.5)
+                v.co.z = b0.z + 0.06 * gust * down * math.sin(t * 3.1 + b0.x * 7.0) + 0.03 * down * math.sin(t * 5.3 + b0.y * 9.0)
+            sh.data.update()
         self.camera(t)
 
     def _puff(self, a, t):
@@ -316,7 +397,7 @@ class Scene:
         k = 1 + 0.32 * f.get("puff", 0.0)
         for o in a.c.parts:
             if "_cheek" in o.name:
-                o.scale = (1.0 * k, 0.75 * k, 0.8 * k)
+                o.scale = (1.0 * k, 0.75 * k, 0.8 * k)  # (rest 1, 0.75, 0.8: toon.py)
 
     def speaking(self, t):
         for s in self.P["speech"]:
@@ -334,6 +415,16 @@ class Scene:
         from mathutils import Vector
         f = self.toons[c].arm.rotation_euler.z
         return Vector((math.sin(f), -math.cos(f), 0.0))
+
+    def head_forward(self, c):
+        from mathutils import Vector
+        tn = self.toons[c]
+        m = tn.arm.matrix_world @ tn.arm.pose.bones["head"].matrix
+        fwd = Vector((m[0][2], m[1][2], 0.0))  # the head bone's Z axis is the face's forward (-Y at rest)
+        if fwd.length < 1e-4:
+            return self.facing(c)
+        fwd.normalize()
+        return fwd
 
     def shot_at(self, t):
         for s in self.P["shots"]:
@@ -373,7 +464,7 @@ class Scene:
             if kind == "react" and s.get("who") is None:
                 who = cast[1]
             h = self.head(who)
-            fd = self.facing(who)
+            fd = self.head_forward(who)  # where the FACE points (the head turns to look at things), not the body
             dirv = (fd * 1.0 + n * 0.32)  # a gentle 3/4: mostly the face, turned a little to the audience side
             dirv.z = 0
             dirv.normalize()
@@ -402,7 +493,13 @@ class Scene:
             pos = tgt + n * d + Vector((0, 0, 0.1))
         elif kind == "insert":
             pr = self.props.get(arg)
-            p = pr["root"].matrix_world.translation if pr and pr["root"] else mid
+            if pr and pr["objs"]:  # the middle of what the prop really is (a sheet hangs high, a rope lies low)
+                vis = [o for o in pr["objs"] if not o.hide_render] or pr["objs"]
+                p = sum((o.matrix_world.translation for o in vis), Vector()) / len(vis)
+                if pr["def"]["kind"] == "sheet":
+                    p = next(o for o in pr["objs"] if o.name.startswith("sheet")).matrix_world.translation
+            else:
+                p = mid
             lens = 50
             d = dist_for(0.75, lens)
             dirv = Vector((0.15, -0.8, 0.58)).normalized()
@@ -542,7 +639,17 @@ if __name__ == "__main__":
     cmd = sys.argv[1]
     if cmd == "plan":
         from movie.story import STORIES
-        p = plan(STORIES[sys.argv[2]], sys.argv[3])
+        if sys.argv[2] == "today":  # the research picks today's story
+            from movie import story_gen
+            st, why = story_gen.pick()
+            print("story:", st["id"], "|", why)
+            st["why"] = why
+        elif sys.argv[2] in STORIES:
+            st = STORIES[sys.argv[2]]
+        else:
+            from movie import story_gen
+            st = story_gen.SHAPES[sys.argv[2]]()
+        p = plan(st, sys.argv[3])
         print(json.dumps({k: p[k] for k in ("duration", "n_frames", "voice_engines")}, ensure_ascii=False))
     elif cmd == "chunk":
         chunk(sys.argv[2], int(sys.argv[3]), int(sys.argv[4]))

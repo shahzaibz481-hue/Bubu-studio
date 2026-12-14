@@ -477,13 +477,14 @@ class Toon:
         self._attach(head, "head")
         # cheeks (soft and round like the reference) and a little chin
         for sx in (1, -1):
-            ch = ball(f"{k}_cheek{sx}", 0.17 * s, hc + Vector((0.16 * sx * s, -0.27 * s, -0.17 * s)), (1, 0.75, 0.8), skin, c)
+            ch = ball(f"{k}_cheek{sx}", 0.15 * s, hc + Vector((0.15 * sx * s, -0.235 * s, -0.17 * s)), (1, 0.75, 0.8), skin, c)
             self._attach(ch, "head")
             bl = ball(f"{k}_blush{sx}", 0.06 * s, hc + Vector((0.21 * sx * s, -0.38 * s, -0.1 * s)), (1.1, 0.3, 0.7),
                       mat(k + "_blush", d["blush"], rough=0.6, emit=0.05), c)
             self._attach(bl, "head")
-            ear = ball(f"{k}_ear{sx}", 0.075 * s, hc + Vector((0.42 * sx * s, 0.0, -0.03 * s)), (0.5, 0.75, 1), skin, c)
-            self._attach(ear, "head")
+            if not d["girl"]:  # Mishi's long hair covers her ears (they poked through it as white bumps)
+                ear = ball(f"{k}_ear{sx}", 0.075 * s, hc + Vector((0.42 * sx * s, 0.0, -0.03 * s)), (0.5, 0.75, 1), skin, c)
+                self._attach(ear, "head")
         nose = ball(k + "_nose", 0.035 * s, hc + Vector((0, -0.425 * s, -0.08 * s)), (1.1, 0.8, 0.8), skin, c)
         self._attach(nose, "head")
         # eyes: white, brown iris, pupil, two catch lights, on a pivot that looks around

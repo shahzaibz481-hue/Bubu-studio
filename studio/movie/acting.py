@@ -459,9 +459,9 @@ class Actor:
         asym = f.get("asym", 0.0)
         for s, sg in (("L", 1), ("R", -1)):
             bx, by, bz = self._brow_rest[s]
-            lift = f["raise_"] * 0.045 * c.s + (asym * 0.03 * c.s if s == "L" else -asym * 0.02 * c.s)
+            lift = f["raise_"] * 0.075 * c.s + (asym * 0.03 * c.s if s == "L" else -asym * 0.02 * c.s)
             c.brows[s].location = (bx, by, bz + lift)
-            c.brows[s].rotation_euler = (0, D(18 * f["inner"] * (1 if s == "L" else -1)), 0)
+            c.brows[s].rotation_euler = (0, D(24 * f["inner"] * (1 if s == "L" else -1)), 0)
         lid = f["lid"]
         lid = max(lid, self.blink(t))
         for s in ("L", "R"):
