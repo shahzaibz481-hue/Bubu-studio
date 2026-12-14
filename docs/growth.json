@@ -1,21 +1,21 @@
 {
- "updated": "2026-12-13T05:50Z",
+ "updated": "2026-12-14T05:31Z",
  "generic": [
   "urdu cartoon",
-  "urdu cartoon story",
   "urdu cartoon for kids",
+  "urdu cartoon story",
+  "urdu cartoon kahani",
   "urdu cartoon kahaniyan",
   "urdu cartoon poems",
   "urdu cartoon shorts",
   "urdu cartoons for baby",
-  "urdu cartoon kahani",
   "urdu cartoon hindi",
   "urdu cartoon short",
   "hindi cartoon",
   "hindi cartoon story",
   "hindi cartoon video",
-  "hindi cartoon kahani",
   "hindi cartoon song",
+  "hindi cartoon story new",
   "hindi cartoons",
   "हिंदी कार्टून",
   "hindi cartoon story koo koo tv",
@@ -23,11 +23,16 @@
   "हिंदी कार्टून वीडियो"
  ],
  "today": {
-  "main": [],
-  "short1": [],
-  "short2": []
+  "tiktok1": [],
+  "tiktok2": [],
+  "tiktok3": [],
+  "tiktok4": []
  },
  "log": [
+  {
+   "t": "2026-12-14T05:31Z",
+   "text": "Research: 276 search phrases found for 44 topics (top now: urdu cartoon, urdu cartoon for kids, urdu cartoon story)"
+  },
   {
    "t": "2026-12-13T05:50Z",
    "text": "Research: 277 search phrases found for 44 topics (top now: urdu cartoon, urdu cartoon story, urdu cartoon for kids)"
@@ -123,10 +128,6 @@
   {
    "t": "2026-12-04T16:33Z",
    "text": "Facebook comment failed: (#200) The permission(s) pages_read_user_content,pages_manage_engagement are not available. It could because either they are deprecated or n (the Page token may need pages_manage_engagement)"
-  },
-  {
-   "t": "2026-12-04T16:33Z",
-   "text": "Research: 701 search phrases found for 38 topics (top now: urdu cartoon, urdu cartoon story, urdu cartoon for kids)"
   }
  ]
 }
