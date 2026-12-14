@@ -113,7 +113,7 @@ jobs:
     needs: [plan, render]
     if: ${{ always() && needs.plan.result == 'success' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 150
+    timeout-minutes: 240  # Dec 14: room to re-make a lost render machine's frames (GitHub allows 360)
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
