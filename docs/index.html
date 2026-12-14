@@ -651,15 +651,27 @@ fetch("batches.json?"+Date.now()).then(r=>r.json()).then(d=>{
     return st==="waiting"?"⏳ waits for your Approve":"⏳ queued"};
   const ptext=(p,it)=>p==="youtube"?`<b>${esc(it.title)}</b>\n${esc(it.description||"")}`:esc(it[p+"_caption"]||(p==="facebook"?it.description:"")||"(made by the publisher from the title)");
   const ptime=(p,it)=>p==="instagram"?"right after approval (3-7 PM run)":p==="tiktok"?h12(it.tt_time||it.time)+" PKT":h12(it.time)+" PKT";
+  /* Phase 22: the quality gate's measured results on the card (only for videos that have them) */
+  const qcbox=it=>{const q=it.qc;if(!q)return "";const ok=v=>v?"✅":"⚠️";const n=q.numbers||{},v=n.video||{};
+    const lips=(n.lipsync||[]).map(x=>x.r_audio),lr=lips.length?Math.min(...lips).toFixed(2):"?";
+    const row=(a,b)=>`<div class="ph"><b>${esc(a)}</b><span>${b}</span></div>`;
+    return `<details class="plats"${q.status!=="PASS"?" open":""}><summary>${q.status==="PASS"?"✅":q.status==="FAILED"?"❌":"⚠️"} Quality: ${esc(q.status)}</summary>`+
+     row("Duration",esc((v.seconds||0).toFixed(1)+" s"))+row("Resolution",esc(v.label||((v.width||"?")+"x"+(v.height||"?"))))+
+     row("Voices",esc(Object.entries(q.voices||{}).map(([k,e])=>k+": "+e).join(", ")||"?"))+
+     row("Lip-sync",`${ok(lips.length&&Math.min(...lips)>=0.45)} weakest line r=${esc(lr)}`)+
+     row("Acting",esc(["mishi","bobo"].filter(c=>n[c]).map(c=>`${c} ${n[c].joint_motion_deg_per_s}°/s, ${n[c].emotions.length} expressions`).join(" · ")))+
+     row("Audio",esc(`${n.loudness_lufs??"?"} LUFS, dialogue +${n.dialogue_over_background_db??"?"} dB`))+
+     row("Research",esc(it.research||"—"))+
+     (q.checks||[]).filter(c=>!c.ok).map(c=>`<div class="ps">${c.critical?"❌":"⚠️"} ${esc(c.check)}: ${esc(String(c.detail).slice(0,120))}</div>`).join("")+`</details>`};
   const plats=it=>{const ps=it.platforms||(it.kind==="tiktok"?["tiktok"]:["youtube","tiktok","instagram","facebook"]);
     return `<details class="plats"><summary>📤 ${ps.length} platform${ps.length>1?"s":""}: ${ps.map(p=>(PL.find(x=>x[0]===p)||[p,p])[1]).join(" · ")}</summary>`+
      ps.map(p=>{const m=PL.find(x=>x[0]===p)||[p,p,""];return `<div class="plat"><div class="ph"><b>${m[1]}</b><span>${esc(ptime(p,it))} · ${m[2]}</span></div><div class="ps">${pst(p,it.key)}</div><pre>${ptext(p,it)}</pre></div>`}).join("")+`</details>`};
   const vst=it=>`<div class="vstat" data-vk="${esc(it.key)}"></div>`;
-  $("mainExtra").innerHTML=plats(main)+vst(main)+(links[main.key]?`<a class="ytl p-yt" href="${esc(safe(links[main.key]))}"><span class="ytd"></span> YouTube</a>`:"")+fbA(main.key)+tools(main)+editB(main);
+  $("mainExtra").innerHTML=qcbox(main)+plats(main)+vst(main)+(links[main.key]?`<a class="ytl p-yt" href="${esc(safe(links[main.key]))}"><span class="ytd"></span> YouTube</a>`:"")+fbA(main.key)+tools(main)+editB(main);
   const shorts=b.items.filter(i=>i!==main), half=shorts.length===2?" half":"";
   $("shorts").innerHTML=shorts.map(it=>`<section class="card c-short${half}${it.kind==="tiktok"?" p-tt":""}"><div class="player"><video controls preload="metadata" playsinline src="${esc(safe(it.url))}"></video></div>
     <div class="vt"><b>${esc(it.title)}</b><span class="kind s"${it.kind==="tiktok"?' style="background:#000;color:#fff"':""}>${it.kind==="weekly"?"Weekly":it.kind==="tiktok"?"TikTok only":"Short"}</span></div><div class="time">${esc(h12(it.time))} PKT</div>
-    ${links[it.key]?`<a class="ytl p-yt" href="${esc(safe(links[it.key]))}"><span class="ytd"></span> YouTube</a>`:""}${fbA(it.key)}${plats(it)}${tools(it)}${vst(it)}${editB(it)}</section>`).join("");
+    ${links[it.key]?`<a class="ytl p-yt" href="${esc(safe(links[it.key]))}"><span class="ytd"></span> YouTube</a>`:""}${fbA(it.key)}${qcbox(it)}${plats(it)}${tools(it)}${vst(it)}${editB(it)}</section>`).join("");
   document.querySelectorAll("[data-edit]").forEach(bt=>bt.onclick=()=>openEdit(bt.dataset.edit));
   initSettings(d);initSay(d);fillStats();
   if(manual)document.querySelectorAll(".tools button").forEach(bt=>bt.onclick=async()=>{const it=b.items.find(x=>x.key===bt.dataset.k);

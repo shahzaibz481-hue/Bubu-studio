@@ -579,8 +579,9 @@ def soundtrack(P, work):
     from scipy.io import wavfile
     dur = P["duration"]
     voice_events = [(s["t0"], s["who"], {"wav": s["wav"]}) for s in P["speech"]]
-    sfx_events = [tuple(x) for x in P["sfx"] if x[1] in audio.SFX_KINDS]
-    stereo, _ = audio.build_soundtrack(dur, P.get("music", "silly"), P.get("seed", 7), voice_events, sfx_events, music_gain=0.2, duck_amount=0.7)
+    sfx_events = [(x[0], x[1], 0.6 * (x[2] if len(x) > 2 else 1.0)) for x in P["sfx"] if x[1] in audio.SFX_KINDS]
+    # dialogue first: music low (and lower still under the voices), effects a little under the voices
+    stereo, _ = audio.build_soundtrack(dur, P.get("music", "silly"), P.get("seed", 7), voice_events, sfx_events, music_gain=0.11, duck_amount=0.6)
     n = len(stereo)
     sr = audio.SR
     rng = np.random.default_rng(5)

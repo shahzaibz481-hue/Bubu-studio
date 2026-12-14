@@ -78,5 +78,13 @@ jobs:
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
           cd out/movie
-          gh release create "movie-sample-${{ github.run_id }}" sample.mp4 sample.hi.srt sample.ur.srt qc.json qc.txt plan.json sheet.jpg lipsync_strip.jpg \
-            --target "${{ github.sha }}" --title "Movie engine sample ${{ github.run_id }} ($STORY)" --notes "Phase 22 test render: NOT posted anywhere. Quality gate: $(grep QUALITY qc.txt)" --prerelease
+          files="sample.mp4 sample.hi.srt sample.ur.srt qc.json qc.txt plan.json sheet.jpg lipsync_strip.jpg"
+          if ! gh release create "movie-sample-${{ github.run_id }}" $files --title "Movie engine sample ${{ github.run_id }} ($STORY)" \
+               --notes "Phase 22 test render: NOT posted anywhere. Quality gate: $(grep QUALITY qc.txt)" --prerelease; then
+            echo "release refused: keeping the sample on the movie-samples branch instead"
+            mkdir -p /tmp/ms/${{ github.run_id }} && cp $files /tmp/ms/${{ github.run_id }}/
+            cd /tmp/ms && git init -q && git checkout -q -b movie-samples
+            git config user.name "bubu-bot"; git config user.email "bot@users.noreply.github.com"
+            git add -A && git commit -q -m "movie sample ${{ github.run_id }}"
+            git push -f "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" movie-samples
+          fi

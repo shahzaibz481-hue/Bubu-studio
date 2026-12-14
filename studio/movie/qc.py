@@ -62,17 +62,25 @@ def check(work, mp4):
         r = lipsync.correlation(s["track"], s["wav"])
         f0, f1 = int(s["t0"] * fps), int(s["t1"] * fps)
         spk = [rows[f]["mouth"][s["who"]] for f in range(f0, f1) if f in rows]
-        others = [rows[f]["mouth"][c] for f in range(f0, f1) if f in rows for c in cast if c != s["who"]]
+        # a listener may hold a shocked open mouth (a reaction); what must not happen is a mouth that MOVES like talking
+        others = []
+        for c in cast:
+            if c == s["who"]:
+                continue
+            vals = [rows[f]["mouth"][c] for f in range(f0, f1) if f in rows]
+            if len(vals) > 3:
+                others.append(sum(abs(vals[i] - vals[i - 1]) for i in range(1, len(vals))) / (len(vals) / fps))
         moving = (max(spk) - min(spk)) if spk else 0.0
+        spk_motion = sum(abs(spk[i] - spk[i - 1]) for i in range(1, len(spk))) / (len(spk) / fps) if len(spk) > 3 else 0.0
         lip.append({"line": s["hi"], "who": s["who"], "r_audio": round(r, 2), "speaker_mouth_range": round(moving, 2),
-                    "listener_mouth_max": round(max(others), 2) if others else 0.0})
+                    "speaker_mouth_motion_per_s": round(spk_motion, 2), "listener_mouth_motion_per_s": round(max(others), 2) if others else 0.0})
     res["numbers"]["lipsync"] = lip
     weak = [x for x in lip if x["r_audio"] < 0.45 or x["speaker_mouth_range"] < 0.3]
     add("lip-sync follows every line (mouth vs voice r >= 0.45, mouth really moves)", not weak and lip,
         f"{len(lip) - len(weak)}/{len(lip)} lines; weakest r={min((x['r_audio'] for x in lip), default=0)}")
-    talk_listeners = [x for x in lip if x["listener_mouth_max"] > 0.55]
-    add("only the speaker talks (listeners' mouths stay still)", not talk_listeners,
-        f"{len(talk_listeners)} lines where the listener's mouth opened > 0.55")
+    talk_listeners = [x for x in lip if x["listener_mouth_motion_per_s"] > 0.35 * max(0.5, x["speaker_mouth_motion_per_s"])]
+    add("only the speaker talks (a listener's mouth does not move like talking)", not talk_listeners,
+        f"{len(talk_listeners)} lines where a listener's mouth moved more than a third as much as the speaker's")
     # acting
     for c in cast:
         ang = [rows[f]["joints"][c] for f in sorted(rows)]
@@ -102,6 +110,7 @@ def check(work, mp4):
     bad_v = {k: v for k, v in P["voice_engines"].items() if not k.startswith("edge:")}
     add("every line in its character's neural voice", not bad_v, f"{P['voice_engines']}")
     voices = {s["who"]: s["engine"] for s in P["speech"]}
+    res["voices"] = voices
     add("two different voices (Mishi and Bobo)", len(set(voices.values())) >= 2, voices)
     # story / hook
     first_line = min((s["t0"] for s in P["speech"]), default=99)
