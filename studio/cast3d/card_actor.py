@@ -233,12 +233,17 @@ class CardActor:
         if talk > 0.05:
             sz *= 1 + 0.016 * talk * math.sin(T * 9.5)
             roll += 0.02 * talk * math.sin(T * 4.6 + ph0)
-        if mood == "sad":
-            sz *= 0.975; roll += 0.04
-        elif mood == "surprised":
-            sx *= 1.03; sz *= 1.05
-        elif mood == "laugh":
-            bob += 0.025 * abs(math.sin(T * 14)); roll += 0.03 * math.sin(T * 7)
+        # the mood's own look; Dec 14: faded from the previous mood (render3d.blend_pose) instead of popping
+        w = st.get("mood_w", 1.0)
+        for md, k in ((mood, w), (st.get("mood_prev"), 1.0 - w)):
+            if k <= 0.0:
+                continue
+            if md == "sad":
+                sz *= 1 - 0.025 * k; roll += 0.04 * k
+            elif md == "surprised":
+                sx *= 1 + 0.03 * k; sz *= 1 + 0.05 * k
+            elif md == "laugh":
+                bob += 0.025 * k * abs(math.sin(T * 14)); roll += 0.03 * k * math.sin(T * 7)
         flip = 1.0
         if st.get("_spin"):  # a happy flip of the card instead of a 3D spin
             flip = math.cos(st["_spin"])

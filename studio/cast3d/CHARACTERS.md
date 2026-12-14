@@ -89,3 +89,6 @@ Known gaps: face lines near the eyelids, pale colours, the dress shape. Not yet 
   with the voices ducking the music, sounded like the music dropping out. Every other chorus has a second tune.
 * Render time: small glows (leaves, roof tiles, clouds, pictures, the board) are no longer sampled as lights and
   the distant trees are unlit, so the richer sets cost about +5% per frame (local benchmark, 5 places).
+* Animation: Munna & Mama ease into a new action or mood over about 0.3 s (the sad slump, the end of a nod and
+  the surprise stretch used to pop on one frame); the jump's stretch in the air is eased (it snapped at take-off
+  and landing). Checked frame by frame on a whole Short: the only remaining jumps are camera cuts and fast landings.

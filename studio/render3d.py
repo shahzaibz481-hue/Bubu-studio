@@ -2387,6 +2387,8 @@ class Stage3D:
             if action in ACTION_MOOD and not ch.get("mood"):
                 mood = ACTION_MOOD[action]
             st["mood"] = mood
+            if hasattr(a, "rig"):  # Dec 14: Munna & Mama ease from one action / mood into the next (no popping)
+                blend_pose(st, ch, t, T, ph)
             facing = ch.get("facing", 1)
             if isinstance(facing, list):
                 facing, _ = active_item(facing, t, 1)
@@ -2484,6 +2486,43 @@ class Stage3D:
             card.rotation_euler = (math.pi / 2 - math.radians(4), (tl * 4) if m == "spin" else 0, 0)
         self.sc.render.filepath = path
         bpy.ops.render.render(write_still=True)
+
+
+BLEND = 0.28  # seconds an action or mood change takes to ease in
+
+
+def _mood_of(ch, t):
+    action, _ = active_item(ch.get("actions"), t, "idle")
+    mood, _ = active_item(ch.get("mood"), t, ACTION_MOOD.get(action, "happy"))
+    if action in ACTION_MOOD and not ch.get("mood"):
+        mood = ACTION_MOOD[action]
+    return mood
+
+
+def blend_pose(st, ch, t, T, ph):
+    """Dec 14: the pose eases out of the previous action over BLEND seconds instead of switching on one frame (a
+    sad slump, a nod ending, a jump starting used to pop), and the mood's own look (slump, surprise stretch, laugh
+    bounce) fades between the old and the new mood: st["mood_prev"], st["mood_w"] (0 old .. 1 new). Worked out
+    from the story and the time alone, so all the render machines agree."""
+    starts = sorted({float(a[0]) for a in (ch.get("actions") or []) if float(a[0]) <= t} |
+                    {float(m[0]) for m in (ch.get("mood") or []) if float(m[0]) <= t})
+    if not starts or starts[-1] <= 0.0:
+        return
+    tc = starts[-1]
+    u = (t - tc) / BLEND
+    if u >= 1.0:
+        return
+    w = u * u * (3 - 2 * u)
+    prev_action, prev_tl = active_item(ch.get("actions"), tc - 1e-4, "idle")
+    action, _ = active_item(ch.get("actions"), t, "idle")
+    if prev_action != action:  # the old action carried on for a moment, blended into the new one
+        old = animate(prev_action, prev_tl + (t - tc), T, 1.0, ph)
+        for k in ("lift", "tilt", "arm_l", "arm_r", "antenna"):
+            if k in st and k in old:
+                st[k] = old[k] + (st[k] - old[k]) * w
+        if "squash" in st and "squash" in old:
+            st["squash"] = tuple(o + (n - o) * w for o, n in zip(old["squash"], st["squash"]))
+    st["mood_prev"], st["mood_w"] = _mood_of(ch, tc - 1e-4), w
 
 
 def _overlay_frame(r2d, ctx, T):

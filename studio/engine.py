@@ -85,7 +85,8 @@ def animate(action, tl, t, s, ph):
         elif tl < 0.95:
             p = (tl - 0.15) / 0.8
             st["lift"] = math.sin(p * math.pi) * s * 0.75
-            st["squash"] = (0.92, 1.1)
+            k = 1 + 0.1 * math.sin(p * math.pi) ** 0.6  # Dec 14: stretched in the air, eased (it snapped at take-off and landing)
+            st["squash"] = (2 - k, k)
             st["arm_l"] = st["arm_r"] = 1.3
             st["antenna"] = -0.6 * math.cos(p * math.pi)
         elif tl < 1.15:
