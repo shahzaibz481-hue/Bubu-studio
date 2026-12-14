@@ -4,7 +4,7 @@ name: Platform check (read-only)
 on:
   push:
     branches: [phase21-ai-free]
-    paths: ["tools/platform_check.py", ".github/workflows/platform-check.yml", "bot/publish.py"]
+    paths: ["tools/platform_check.py", ".github/workflows/platform-check.yml", "bot/publish.py", "bot/trends_pk_in.py"]
   workflow_dispatch: {}
 permissions:
   contents: read
@@ -22,5 +22,9 @@ jobs:
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
           YT_API_KEY: ${{ secrets.YT_API_KEY }}
         run: python tools/platform_check.py
+      - name: Pakistan + India trend research (free public sources, read-only)
+        env:
+          YT_API_KEY: ${{ secrets.YT_API_KEY }}
+        run: python -m bot.trends_pk_in
       - uses: actions/upload-artifact@v4
-        with: { name: platform-check, path: docs/platform_check.json, retention-days: 14 }
+        with: { name: platform-check, path: "docs/platform_check.json\ndocs/trends.json\ndata/trends_pk_in.json", retention-days: 14 }
