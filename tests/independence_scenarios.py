@@ -303,16 +303,20 @@ def sc_modes():
     check("publishing routes reported unchanged (vidIQ free limit + Facebook API)", "vidIQ" in s["publishing"]["tiktok"]["route"], s["publishing"])
     # 3D failure -> 2D, never a lost day, and the card says so
     from bot import daily
-    import render3d
     st = __import__("bot.munna", fromlist=["x"]).make(StubVoice(), 99, "gen:magic:star", "short")
-    orig = render3d.render
-    render3d.render = lambda *a, **k: (_ for _ in ()).throw(RuntimeError("render machine lost"))
+    out = os.path.join(ROOT, "out", "recover.mp4")
+    daily.FELL_BACK.clear()
+    try:  # Blender here: make it fail on purpose; no Blender (CI): the import itself fails, the same recovery path
+        import render3d
+        orig = render3d.render
+        render3d.render = lambda *a, **k: (_ for _ in ()).throw(RuntimeError("render machine lost"))
+    except ImportError:
+        render3d = orig = None
     try:
-        daily.FELL_BACK.clear()
-        out = os.path.join(ROOT, "out", "recover.mp4")
         daily.render_video({"renderer": "3d"}, st, out, "short", key="short1")
     finally:
-        render3d.render = orig
+        if render3d:
+            render3d.render = orig
     check("3D failure falls back to 2D and is reported (not hidden)", os.path.exists(out) and daily.FELL_BACK, daily.FELL_BACK)
     import yaml
     wf = os.path.join(ROOT, ".github", "workflows")

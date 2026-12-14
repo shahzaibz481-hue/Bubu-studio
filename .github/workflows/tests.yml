@@ -25,7 +25,7 @@ jobs:
           mkdir -p ~/.fonts && cp fonts/*.ttf ~/.fonts/ && fc-cache -f
       - run: pip install -q -r requirements.txt
       - run: python tests/run_regressions.py
-      - run: pip install -q piper-tts || true
+      - run: pip install -q pyyaml && (pip install -q piper-tts || true)
       - name: AI-removal simulation (Phase 21)
         env: { BUBU_TEST_3D: "2d" }
         run: python tests/test_independence.py

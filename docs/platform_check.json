@@ -1,0 +1,85 @@
+{
+ "checked": "2026-12-14T20:13+05:00",
+ "posted_anything": false,
+ "facebook": {
+  "page": {
+   "id": "***",
+   "name": "Bubu Toons",
+   "error": null
+  },
+  "token": {
+   "valid": true,
+   "type": "PAGE",
+   "expires": "never",
+   "scopes": [
+    "pages_show_list",
+    "pages_read_engagement",
+    "pages_manage_posts",
+    "public_profile"
+   ],
+   "missing": []
+  },
+  "recent_videos": [
+   {
+    "id": "959666957096751",
+    "title": "Cake Kisne Khaya? Part 4 🕵️ | Urdu Hindi Cartoon | Churail A",
+    "created": "2026-12-13T04:51:09+0000",
+    "published": true
+   },
+   {
+    "id": "1925842318829898",
+    "title": "Cake Kisne Khaya? Part 3 🕵️ | Urdu Hindi Cartoon | Churail A",
+    "created": "2026-12-13T04:50:58+0000",
+    "published": true
+   },
+   {
+    "id": "1947558986597886",
+    "title": "Jadui Patang Ki Teen Khwahishein ✨ | Urdu Hindi Cartoon Kaha",
+    "created": "2026-12-13T04:50:50+0000",
+    "published": true
+   },
+   {
+    "id": "2325716941618920",
+    "title": "Cake Kisne Khaya? Part 2 🕵️ | Urdu Hindi Cartoon | Churail A",
+    "created": "2026-12-12T08:17:42+0000",
+    "published": true
+   },
+   {
+    "id": "4717709678555781",
+    "title": "Cake Kisne Khaya? Part 1 🕵️ | Urdu Hindi Cartoon | Churail A",
+    "created": "2026-12-12T08:17:33+0000",
+    "published": true
+   },
+   {
+    "id": "1228039783079909",
+    "title": "Bhoola Hua Pilla 🐶 | Urdu Hindi Cartoon Kahani for Kids | Ch",
+    "created": "2026-12-12T08:17:25+0000",
+    "published": true
+   }
+  ],
+  "ok": true,
+  "note": null
+ },
+ "research": {
+  "youtube_market": {
+   "videos": 0,
+   "top": [],
+   "ok": false,
+   "why": "YT_API_KEY not set"
+  },
+  "youtube_suggestions": {
+   "ok": true,
+   "sample": [
+    "urdu cartoon",
+    "urdu cartoon for kids",
+    "urdu cartoon story",
+    "urdu cartoons for toddlers",
+    "urdu cartoon kahani",
+    "urdu cartoon for baby",
+    "urdu cartoon movie",
+    "urdu cartoon islamic"
+   ]
+  },
+  "ok": false
+ }
+}
