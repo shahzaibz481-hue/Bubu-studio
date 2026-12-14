@@ -19,7 +19,7 @@
     "tiktok3": "munna-twist-cake-943",
     "tiktok4": "munna-count-juice-44"
    },
-   "status": "approved",
+   "status": "published",
    "thumb": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261214/thumb.jpg",
    "sheet": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261214/review.png",
    "topics": {
@@ -111,6 +111,25 @@
    "fb_links": {
     "short1": "https://facebook.com/1158783436920980",
     "short2": "https://facebook.com/2205662976692819"
+   },
+   "links": {
+    "main": "https://www.youtube.com/watch?v=ssDv2K_bpmA",
+    "short1": "https://www.youtube.com/watch?v=6knNUUeqCR8",
+    "short2": "https://www.youtube.com/watch?v=nwHxNxAwSlY"
+   },
+   "tt_links": {
+    "main": "scheduled:d0fba0f9-3e51-4128-b4ad-d62a5cfc5c65",
+    "short1": "scheduled:5769afbf-27e2-4191-acd7-0cfedc417635",
+    "short2": "scheduled:4e61ad89-9fd2-4545-9fcc-bb3f072ea154",
+    "tiktok1": "scheduled:13cec663-cc50-4efc-bec4-fa78fdd72483",
+    "tiktok2": "scheduled:db475765-4ffe-48ff-a5f2-fc2f98210d2f",
+    "tiktok3": "scheduled:4a41e850-4825-475e-a81c-34e47a3fa558",
+    "tiktok4": "scheduled:fda98899-8a42-4b70-9747-eabf3d8e47b1"
+   },
+   "ig_links": {
+    "main": "https://www.instagram.com/reel/Dg7NQXrBZNq/",
+    "short1": "https://www.instagram.com/reel/Dg7M-pDh_FG/",
+    "short2": "https://www.instagram.com/reel/Dg7M8MvJ9oP/"
    }
   },
   {
