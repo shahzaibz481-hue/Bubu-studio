@@ -46,7 +46,8 @@ RELEVANT = {"cartoon": 1.0, "kahani": 1.0, "story": 0.9, "funny": 0.9, "comedy":
             "dosti": 0.9, "friend": 0.8, "family": 0.8, "ammi": 0.8, "dadi": 0.8, "mango": 0.6, "laddoo": 0.8, "eid": 0.7,
             "diwali": 0.7, "cricket": 0.5, "rain": 0.6, "barish": 0.6, "winter": 0.6, "sardi": 0.6, "wedding": 0.6, "shaadi": 0.6}
 NOT_FOR_US = ("death", "died", "murder", "election", "vote", "war", "attack", "blast", "accident", "rape", "arrest", "killed",
-              "share price", "stock", "match live", "score", "result", "lottery", "betting", "18+", "hot ", "sexy")
+              "share price", "stock", "match live", "score", "result", "lottery", "betting", "18+", "hot ", "sexy",
+              "love story", "love", "romance", "romantic", "girlfriend", "boyfriend", "kiss", "pyar", "ishq", "shaadi night")
 
 
 def _get(url, timeout=25):
@@ -85,7 +86,7 @@ def yt_suggest(q, gl, hl):
 
 
 def wikipedia_top(lang):
-    day = (dt.datetime.utcnow() - dt.timedelta(days=1)).strftime("%Y/%m/%d")
+    day = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=1)).strftime("%Y/%m/%d")
     url = f"https://wikimedia.org/api/rest_v1/metrics/pageviews/top/{lang}.wikipedia/all-access/{day}"
     arts = _get(url).json()["items"][0]["articles"]
     skip = ("मुख्य_पृष्ठ", "विशेष:", "صفحۂ_اول", "خاص:", "Special:", "Main_Page")

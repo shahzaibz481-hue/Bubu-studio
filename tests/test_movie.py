@@ -84,6 +84,7 @@ def test_trend_research_scores_only_evidence():
     from bot import trends_pk_in as T
     assert T.relevance("funny cartoon video") > 0.5
     assert T.relevance("election result live") == 0.0  # news we never make stories from
+    assert T.relevance("teacher student love story") == 0.0  # romance is never a kids' story (seen live, 14 Dec)
     assert T._volume("20K+") == 20000 and T._volume("1M+") == 1000000 and T._volume("") == 0
 
 
