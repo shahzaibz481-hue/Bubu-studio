@@ -85,12 +85,12 @@ def animate(action, tl, t, s, ph):
         elif tl < 0.95:
             p = (tl - 0.15) / 0.8
             st["lift"] = math.sin(p * math.pi) * s * 0.75
-            k = 1 + 0.1 * math.sin(p * math.pi) ** 0.6  # Dec 14: stretched in the air, eased (it snapped at take-off and landing)
+            k = 1 + 0.1 * math.sin(p * math.pi)  # Dec 14: stretched in the air, eased (it snapped at take-off and landing)
             st["squash"] = (2 - k, k)
-            st["arm_l"] = st["arm_r"] = 1.3
+            st["arm_l"] = st["arm_r"] = 0.35 + 0.95 * math.sin(p * math.pi) ** 1.3  # Dec 15: thrown up and down again, eased
             st["antenna"] = -0.6 * math.cos(p * math.pi)
-        elif tl < 1.15:
-            k = 1 - 0.18 * math.sin((tl - 0.95) / 0.2 * math.pi); st["squash"] = (2 - k, k)
+        elif tl < 1.25:
+            k = 1 - 0.15 * math.sin((tl - 0.95) / 0.3 * math.pi); st["squash"] = (2 - k, k)
     elif action == "dance":
         st["tilt"] = math.sin(tl * 6.5) * 0.2
         st["lift"] = abs(math.sin(tl * 6.5)) * s * 0.1
@@ -105,7 +105,7 @@ def animate(action, tl, t, s, ph):
         st["arm_r"] = 1.4 + 0.45 * math.sin(tl * 12)
         st["tilt"] = math.sin(tl * 3) * 0.05
     elif action == "clap":
-        c = abs(math.sin(tl * 9))
+        c = math.sin(tl * 7) ** 2  # Dec 15: round at both ends (it bounced off zero with a jerk)
         st["arm_l"] = st["arm_r"] = 0.6 + 0.9 * c
         st["lift"] = c * s * 0.03
     elif action == "sleep":

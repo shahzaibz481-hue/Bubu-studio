@@ -2577,6 +2577,9 @@ class Stage3D:
             if action in ACTION_MOOD and not ch.get("mood"):
                 mood = ACTION_MOOD[action]
             st["mood"] = mood
+            st["_act"], st["_tl"] = action, tl
+            who_, w_ = self.speaker_weight(scn, t)
+            st["_tell"] = w_ if who_ == name else 0.0  # eased 0..1: this line is about / by this child (the hands talk along)
             if hasattr(a, "rig"):  # Dec 14: Munna & Mama ease from one action / mood into the next (no popping)
                 blend_pose(st, ch, t, T, ph)
             facing = ch.get("facing", 1)
@@ -2597,7 +2600,7 @@ class Stage3D:
                     a.root.location.z += yoff
             else:
                 a.pose(self.X(x), Y - 0.3, T, facing, walking, mood, st["blink"], st.get("lift", 0) * 1.2)
-        spk = self.speaker_at(scn, t)
+        spk, spk_w = self.speaker_weight(scn, t)  # Dec 15: eased: the heads used to snap round when a line began or ended
         if spk in visible and spk in self.actors:
             sxp = self.actors[spk].root.location.x
             for name in visible:
@@ -2605,7 +2608,7 @@ class Stage3D:
                 if name == spk or not (isinstance(a, Person) or hasattr(a, "rig")):
                     continue
                 dx = sxp - a.root.location.x
-                look = max(-0.32, min(0.32, dx * 0.25))
+                look = max(-0.32, min(0.32, dx * 0.25)) * spk_w
                 if hasattr(a, "look"):  # Munna & Mama turn the head on its own axis (studio/cast3d/actor.py)
                     a.look(look)
                 else:
@@ -2782,8 +2785,8 @@ def render_frames(story, fmt, frames_dir, first=0, last=None, scene_range=None, 
     return n
 
 
-# Dec 15: the Neutral view already keeps the painted colours: only a light lift (it was saturation 1.32 to repair AgX)
-GRADE = "eq=saturation=1.1:contrast=1.02,vibrance=intensity=0.1"
+# Dec 15: the Neutral view already keeps the painted colours: only a touch of lift (it was saturation 1.32 to repair AgX)
+GRADE = "eq=saturation=1.05,vibrance=intensity=0.05"
 
 
 def assemble(story, out_path, fmt, frames_dir, scene_range=None, crf=21):

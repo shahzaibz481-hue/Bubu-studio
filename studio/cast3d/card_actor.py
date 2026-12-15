@@ -9,7 +9,10 @@ They come alive with:
   * talking (the mouth closes and opens with the voice: a closed smile, the picture's open smile, a wide open mouth),
   * breathing, a bob while talking, bouncing walks, jumps with squash and stretch, dance sways, a happy little
     flip for "spin", leaning toward whoever is talking, drooping when sad, a pop when surprised.
-Limits: they are seen from the front (the camera never goes behind them) and arms and legs do not bend.
+  * Dec 15: forearms that swing at the elbow (tools/make_arms.py cuts them out of the picture), a head that tilts and
+    nods on its own (the picture is a fine net whose upper part turns about the neck; long hair follows softly), a
+    dress that swings a little.
+Limits: they are seen from the front (the camera never goes behind them); upper arms and legs do not bend.
 The interface matches ScanActor (root/rig, objs, pose, look, mouth_parts/mouth_hidden), so render3d uses it the same way.
 """
 import math
@@ -27,6 +30,45 @@ FACE = {
     "mama": dict(eyes=((0.355, 0.228), (0.63, 0.228)), eye_w=0.15, eye_h=0.044, mouth=(0.495, 0.294), mouth_w=0.19, mouth_h=0.022,
                  height=1.0),
 }
+
+
+# Dec 15: the neck (the head turns about it) and how far the forearms may swing from the picture's own pose:
+# (down, up) in degrees and degrees per unit of the pose's arm_l / arm_r (0.35 = at rest)
+NECK = {"munna": (0.5, 0.362), "mama": (0.5, 0.338)}
+SWING = {"munna": (-7.0, 36.0, 34.0), "mama": (-4.0, 72.0, 62.0)}
+NET = (30, 44)
+
+
+def _ss(a, b, x):
+    u = min(1.0, max(0.0, (x - a) / (b - a)))
+    return u * u * (3 - 2 * u)
+
+
+def _head_weight(key, fx, fy):
+    """How much of the head's movement a point of the picture follows: 1 the head, 0 from the collar down; the girl's
+    long hair beside the shoulders fades out slowly, so it swings after the head."""
+    n = NECK[key][1]
+    w = 1.0 - _ss(n - 0.012, n + 0.03, fy)
+    if key == "munna":
+        side = _ss(0.17, 0.27, abs(fx - 0.5))
+        w = w * (1 - side) + side * (1.0 - _ss(n - 0.06, 0.57, fy))
+    return w
+
+
+def _net(name, w, h, nx, nz):
+    """The picture plane as a fine net (upright, standing on z = 0), so that it can bend."""
+    me = bpy.data.meshes.new(name)
+    vs = [((i / nx - 0.5) * w, 0.0, j / nz * h) for j in range(nz + 1) for i in range(nx + 1)]
+    fs = [(j * (nx + 1) + i, j * (nx + 1) + i + 1, (j + 1) * (nx + 1) + i + 1, (j + 1) * (nx + 1) + i) for j in range(nz) for i in range(nx)]
+    me.from_pydata(vs, [], fs)
+    uv = me.uv_layers.new(name="UVMap")
+    for lp in me.loops:
+        x, _, z = vs[lp.vertex_index]
+        uv.data[lp.index].uv = (x / w + 0.5, z / h)
+    me.update()
+    o = bpy.data.objects.new(name, me)
+    bpy.context.scene.collection.objects.link(o)
+    return o
 
 
 def available(key):
@@ -158,9 +200,24 @@ class CardActor:
             c.track_axis = "TRACK_NEGATIVE_Y"
             c.lock_axis = "LOCK_Z"
         self.body = _empty(f"card_{key}_body", self.pivot)  # squash, lean and flip happen here, around the feet
-        self.card = _quad(f"card_{key}", cw, ch)
+        arms = self._arm_files(key)
+        self.card = _net(f"card_{key}", cw, ch, *NET)
         self.card.parent = self.body
-        self.card.data.materials.append(_image_mat(f"card_{key}_m", os.path.join(ASSETS, f"card_{key}.png")))
+        self.card.data.materials.append(_image_mat(f"card_{key}_m", os.path.join(ASSETS, f"card_{key}{'_body' if arms else ''}.png")))
+        nx, nz = NET
+        self._rest = [tuple(v.co) for v in self.card.data.vertices]
+        self._hw = [_head_weight(key, x / cw + 0.5, 1 - z / ch) for x, _, z in self._rest]
+        # the skirt swings: nothing at the waist, most at the hem, the legs below stay put
+        self._skirt = [(_ss(0.55, 0.8, 1 - z / ch) * (1 - _ss(0.825, 0.86, 1 - z / ch))) if key == "munna" else 0.0 for x, _, z in self._rest]
+        self.arms = []
+        for i, a in enumerate(arms):  # behind the card: the sleeve covers the joint
+            (x0, y0, x1, y1), (ex, ey) = a["box"], a["elbow"]
+            o = _quad(f"card_{key}_arm{i}", (x1 - x0) * cw, (y1 - y0) * ch, cx=((x0 + x1) / 2 - ex) * cw, bottom=(ey - y1) * ch)
+            o.parent = self.body
+            o.location = ((ex - 0.5) * cw, 0.004, (1 - ey) * ch)
+            o.data.materials.append(_image_mat(f"card_{key}_arm{i}_m", os.path.join(ASSETS, f"card_{key}_arm{i}.png")))
+            o.visible_shadow = False
+            self.arms.append(o)
         self.card.visible_shadow = True  # Dec 15: the sun throws their real outline on the grass behind them
         self.parts = {}
         for nm, (p, fx, fy, fw, fh) in sprites.items():
@@ -170,6 +227,8 @@ class CardActor:
             o.data.materials.append(_image_mat(f"card_{key}_{nm}_m", p))
             o.visible_shadow = False
             self.parts[nm] = o
+        self._place = {nm: tuple(o.location) for nm, o in self.parts.items()}
+        self._head = (0.0, 0.0, 0.0, 0.0)
         # a soft round shadow on the ground under the feet
         self.shadow = _quad(f"card_{key}_shadow", cw * 1.15, cw * 0.62, cx=0.0, bottom=-cw * 0.33)
         self.shadow.rotation_euler = (math.radians(90), 0, 0)
@@ -182,7 +241,7 @@ class CardActor:
         self.mouth_hidden = [True] * 4
         for o in self.mouth_parts:
             o.hide_render = True
-        self.objs = [self.card, self.shadow] + self.mouth_parts
+        self.objs = [self.card, self.shadow] + self.arms + self.mouth_parts
         self._talk = False
         self._lean = 0.0
 
@@ -214,9 +273,44 @@ class CardActor:
         nt.links.new(mix.outputs[0], out.inputs["Surface"])
         return m
 
+    @staticmethod
+    def _arm_files(key):
+        """The cut-out forearms (tools/make_arms.py), or [] when they are missing: then the whole picture is one card."""
+        import json
+        try:
+            a = json.load(open(os.path.join(ASSETS, "card_arms.json"))).get(key) or []
+        except (OSError, ValueError):
+            return []
+        need = [f"card_{key}_body.png"] + [f"card_{key}_arm{i}.png" for i in range(len(a))]
+        return a if all(os.path.exists(os.path.join(ASSETS, f)) for f in need) else []
+
+    def _bend(self, ang, dx, dz, skirt):
+        """Turn the head by ang about the neck and shift it by (dx, dz); swing the skirt. The eyelids and mouths go along."""
+        self._head = (ang, dx, dz, skirt)
+        px, pz = (NECK[self.key][0] - 0.5) * self.cw, (1 - NECK[self.key][1]) * self.ch
+        co = []
+        for (x, y, z), w, sk in zip(self._rest, self._hw, self._skirt):
+            if w > 0.0:
+                c, s_ = math.cos(ang * w), math.sin(ang * w)
+                rx, rz = x - px, z - pz
+                x, z = px + rx * c + rz * s_ + dx * w, pz - rx * s_ + rz * c + dz * w
+            co += (x + skirt * sk, y, z)
+        self.card.data.vertices.foreach_set("co", co)
+        self.card.data.update()
+        c, s_ = math.cos(ang), math.sin(ang)
+        for nm, o in self.parts.items():
+            x, y, z = self._place[nm]
+            rx, rz = x - px, z + (self._wide_drop if nm == "wide" else 0.0) - pz
+            o.location = (px + rx * c + rz * s_ + dx, y, pz - rx * s_ + rz * c + dz)
+            o.rotation_euler = (0, ang, 0)
+
+    _wide_drop = 0.0
+
     def look(self, v):
         """Lean a little toward whoever is talking (render3d calls this after pose)."""
-        self.body.rotation_euler.y += -v * 0.18
+        self.body.rotation_euler.y += -v * 0.1
+        a, dx, dz, sk = self._head
+        self._bend(a + v * 0.16, dx + v * 0.03 * self.cw, dz, sk)  # Dec 15: the head turns to them first
 
     def pose(self, X, Y, st, T, facing, walking, mouth):
         ph0 = (sum(map(ord, self.key)) % 17) * 0.37
@@ -269,5 +363,39 @@ class CardActor:
             k = 1.0 + 0.4 * (o - 0.6) / 0.4
             w0 = self.parts["wide"]
             w0.scale = (1.0 + 0.06 * (k - 1), 1.0, k)
-            w0.location.z = self._wide_z - self._wide_h * (k - 1) * 0.35
+            self._wide_drop = -self._wide_h * (k - 1) * 0.35
+        else:
+            self._wide_drop = 0.0
+        # Dec 15: the head and the hands live too (all of it a pure function of the story and the time)
+        act = st.get("_act", "idle")
+        tl = st.get("_tl", 0.0)
+        fade = min(1.0, tl / 0.3)
+        ang = 0.028 * math.sin(T * 1.1 + ph0) + 0.012 * math.sin(T * 2.3 + ph0 * 2)
+        dx = 0.0
+        dz = 0.004 * self.ch * math.sin(T * 2.3 + ph0 - 0.5)
+        if talk > 0.0:
+            dz += 0.004 * self.ch * talk * math.sin(T * 9.5)
+        if walking:
+            ang += 0.03 * math.sin(T * 8.5 + ph0 - 0.6)
+        if act == "nod":
+            dz -= 0.014 * self.ch * fade * abs(math.sin(tl * 5))
+        elif act == "shake":
+            dx += 0.014 * self.cw * fade * math.sin(tl * 11); ang += 0.05 * fade * math.sin(tl * 11)
+        elif act == "dance":
+            ang += 0.07 * fade * math.sin(tl * 6.5 - 0.5)
+        for md, k in ((mood, w), (st.get("mood_prev"), 1.0 - w)):
+            if md == "sad":
+                ang += 0.085 * k; dz -= 0.008 * self.ch * k
+            elif md == "laugh":
+                ang += 0.035 * k * math.sin(T * 7 + 0.6)
+        ang = max(-0.12, min(0.12, ang))
+        skirt = 0.010 * self.cw * math.sin(T * 1.7 + ph0) + (0.03 * self.cw * math.sin(T * 8.5 + ph0 - 0.9) if walking else 0.0) - 0.12 * self.cw * roll
+        self._bend(ang, dx, dz, skirt)
+        lo, hi, per = SWING[self.key]
+        for i, o_ in enumerate(self.arms):  # 0 = left in the picture
+            a = (st.get("arm_l" if i == 0 else "arm_r", 0.35) - 0.35) * per * (0.5 if act == "clap" else 1.0)
+            # small natural movements: a breath, and hands that talk along while they act
+            a += (0.5 + 0.5 * math.sin(T * 1.3 + ph0 + i * 2.1)) * 0.09 * hi + 0.3 * hi * st.get("_tell", 0.0) * (0.5 + 0.5 * math.sin(T * 2.9 + ph0 + i * 1.4))
+            a = hi * math.tanh(a / hi) if a > 0 else max(lo, a)
+            o_.rotation_euler = (0, math.radians(a) * (1 if i == 0 else -1), 0)
         self.mouth_hidden = [o_.hide_render for o_ in self.mouth_parts]
