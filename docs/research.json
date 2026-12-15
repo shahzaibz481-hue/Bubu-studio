@@ -250,5 +250,19 @@
    "short": true,
    "topic": null
   }
- ]
+ ],
+ "munna": {
+  "updated": "2026-12-15T02:27+00:00",
+  "own": {
+   "pattern": {
+    "race": 189.17625074280997
+   },
+   "animal": {},
+   "thing": {
+    "balloon": 189.17625074280997
+   }
+  },
+  "market": {},
+  "top": []
+ }
 }

@@ -166,5 +166,101 @@
   "story": "short:gen:lost:yoyo",
   "title": "Yo-Yo Kahan Gaya?",
   "seed": 7400034
+ },
+ {
+  "date": "2026-12-14",
+  "story": "main:gen:treasure:yoyo",
+  "title": "Yo-Yo Ka Khazana",
+  "seed": 7399640
+ },
+ {
+  "date": "2026-12-14",
+  "story": "main:gen:race:plane",
+  "title": "Bari Daud: Hawai Jahaz Tak",
+  "seed": 7399640
+ },
+ {
+  "date": "2026-12-14",
+  "story": "short:gen:magic:flower",
+  "title": "Jadui Phool",
+  "seed": 7399653
+ },
+ {
+  "date": "2026-12-14",
+  "story": "short:gen:gift:balloon",
+  "title": "Bobo Ke Liye Surprise",
+  "seed": 7399666
+ },
+ {
+  "date": "2026-12-14",
+  "story": "short:gen:magic:plane",
+  "title": "Jadui Hawai Jahaz",
+  "seed": 7399741
+ },
+ {
+  "date": "2026-12-14",
+  "story": "short:gen:gift:boat",
+  "title": "Bobo Ke Liye Surprise",
+  "seed": 7399842
+ },
+ {
+  "date": "2026-12-14",
+  "story": "short:gen:twist:cake",
+  "title": "Ghayab Cake!",
+  "seed": 7399943
+ },
+ {
+  "date": "2026-12-14",
+  "story": "short:gen:count:juice",
+  "title": "Chalo Ginein Juice",
+  "seed": 7400044
+ },
+ {
+  "date": "2026-12-15",
+  "story": "main:gen:wishes:flower",
+  "title": "Jadui Phool Ki Teen Khwahishein",
+  "seed": 7399650
+ },
+ {
+  "date": "2026-12-15",
+  "story": "main:gen:treasure:ball",
+  "title": "Gend Ka Khazana",
+  "seed": 7399650
+ },
+ {
+  "date": "2026-12-15",
+  "story": "short:gen:fair:orange_fruit",
+  "title": "Bada Tukda Kiska? Malta",
+  "seed": 7399663
+ },
+ {
+  "date": "2026-12-15",
+  "story": "short:gen:hiccup:apple:pig",
+  "title": "Hichki Wala Nanha Suar!",
+  "seed": 7399676
+ },
+ {
+  "date": "2026-12-15",
+  "story": "short:gen:healthy:apple",
+  "title": "Taqat Wala Seb",
+  "seed": 7399751
+ },
+ {
+  "date": "2026-12-15",
+  "story": "short:gen:plant:apple",
+  "title": "Chhota Sa Beej: Seb",
+  "seed": 7399852
+ },
+ {
+  "date": "2026-12-15",
+  "story": "short:gen:broken:train",
+  "title": "Sorry Mishi! Rail Gaari Toot Gayi",
+  "seed": 7399953
+ },
+ {
+  "date": "2026-12-15",
+  "story": "short:gen:gift:orange_fruit",
+  "title": "Bobo Ke Liye Surprise",
+  "seed": 7400054
  }
 ]

@@ -402,5 +402,93 @@
     "gen:lost:yoyo"
    ]
   }
+ },
+ {
+  "date": "2026-12-14",
+  "batch": "20261214",
+  "main": "munna-treasure-yoyo-640",
+  "shorts": [
+   "munna-magic-flower-653",
+   "munna-gift-balloon-666",
+   "munna-magic-plane-741",
+   "munna-gift-boat-842",
+   "munna-twist-cake-943",
+   "munna-count-juice-44"
+  ],
+  "formats": {
+   "main": "story",
+   "short1": "story",
+   "short2": "story",
+   "tiktok1": "story",
+   "tiktok2": "story",
+   "tiktok3": "story",
+   "tiktok4": "story"
+  },
+  "viral": {
+   "main": "Munna & Mama: treasure-hunt"
+  },
+  "status": "approved",
+  "munna": {
+   "main": "gen:treasure:yoyo",
+   "shorts": [
+    "gen:magic:flower",
+    "gen:gift:balloon"
+   ],
+   "from": "random",
+   "research_main": {
+    "was": "gen:wishes:star",
+    "weight": 1.4
+   },
+   "tiktok": [
+    "gen:magic:plane",
+    "gen:gift:boat",
+    "gen:twist:cake",
+    "gen:count:juice"
+   ]
+  }
+ },
+ {
+  "date": "2026-12-15",
+  "batch": "20261215",
+  "main": "munna-wishes-flower-650",
+  "shorts": [
+   "munna-fair-orange_fruit-663",
+   "munna-hiccup-apple-pig-676",
+   "munna-healthy-apple-751",
+   "munna-plant-apple-852",
+   "munna-broken-train-953",
+   "munna-gift-orange_fruit-54"
+  ],
+  "formats": {
+   "main": "story",
+   "short1": "story",
+   "short2": "story",
+   "tiktok1": "story",
+   "tiktok2": "story",
+   "tiktok3": "story",
+   "tiktok4": "story"
+  },
+  "viral": {
+   "main": "Munna & Mama: magic-adventure"
+  },
+  "status": "redone",
+  "munna": {
+   "main": "gen:wishes:flower",
+   "shorts": [
+    "gen:fair:orange_fruit",
+    "gen:hiccup:apple:pig"
+   ],
+   "from": "calendar",
+   "research_main": {
+    "was": "gen:treasure:gift",
+    "weight": 1.4
+   },
+   "tiktok": [
+    "gen:healthy:apple",
+    "gen:plant:apple",
+    "gen:broken:train",
+    "gen:gift:orange_fruit"
+   ]
+  }
  }
 ]
