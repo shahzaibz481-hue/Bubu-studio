@@ -332,6 +332,8 @@ class PuppetActor(C.CardActor):
         for o in self.mouth_parts:
             o.hide_render = True
         self.objs = [self.card, self.shadow] + self.sleeves + self.arms + [g[0] for g in self.legs] + self.mouth_parts
+        for o in self.sleeves + self.arms + [g[0] for g in self.legs]:  # the body's shadow is enough (render time)
+            o.visible_shadow = o.visible_diffuse = o.visible_glossy = False
         self._talk = False
         self._head = (0.0,) * 7
 
