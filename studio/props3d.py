@@ -150,6 +150,7 @@ def gift(g, M, c):
 
 
 def apple(g, M, c):
+    c = "#86C232" if c.upper() == "#4CD964" else c  # a green apple, not a mint one
     cen = Vector((0, 0.235, 0))
     for f in g.ball(tuple(cen), (0.225, 0.21, 0.225), M(c, 0.25, coat=0.5), rot=(math.pi / 2, 0, 0), seg=32):
         for v in f.verts:
@@ -407,7 +408,11 @@ def build(kind, colour, mat):
     c = colour if str(colour or "").startswith("#") else COLORS.get(colour or "red", "#FF4D4D")
     g = _Mesh()
 
-    def M(col, rough=0.5, **k):
+    def M(col, rough=0.5, **k):  # the things stand right under the key light: a little darker, or their colours burn out
+        if not k.get("emit"):
+            v = [int(col.lstrip("#")[i:i + 2], 16) for i in (0, 2, 4)]
+            f_ = 0.92 if min(v) > 200 else 0.8
+            col = "#%02X%02X%02X" % tuple(int(x * f_) for x in v)
         return mat(col, rough, **k)
     f(g, M, c)
     return g.done(f"prop3d_{kind}")

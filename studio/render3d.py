@@ -2357,13 +2357,19 @@ class Stage3D:
             dist = width * lens / 36.0
             return (tx + dist * math.sin(yaw), ty - dist * math.cos(yaw), tz + cz)
 
+        if kind == "insert":  # Dec 15: a child half outside the picture of the story's thing (cut down the middle): widen to
+            # take them in; one who stands well outside stays outside. Decided once per shot, so nothing jumps.
+            mid = self._cast_at(scn, (s0 + s1) / 2, stage=True)
+            C0 = place()
+            keep = [n for n in pos if n in mid and abs(self._ndc(C0, (tx, ty, tz), (mid[n][0], mid[n][1], 1.2), lens)[0]) < 1.12]
+
         # keep the framing safe: both children inside a two-shot, the head under the top of the frame (headroom);
         # in a close shot the face sits in the upper third, like a real operator would frame it
         for _ in range(3):
             C = place()
             if not keep:
                 break
-            if kind in ("two", "wide"):
+            if kind in ("two", "wide", "insert"):
                 mx = 0.0
                 for nme in keep:
                     top, cw = self._dims(nme)
@@ -2371,7 +2377,7 @@ class Stage3D:
                     for dx in (-0.42 * cw, 0.42 * cw):
                         mx = max(mx, abs(self._ndc(C, (tx, ty, tz), (x + dx, y, top * 0.6), lens)[0]))
                 if mx > 0.86:
-                    width *= mx / 0.86
+                    width *= min(mx / 0.86, 1.5)
                     C = place()
             hy = -9.0
             for nme in keep:
@@ -2446,6 +2452,7 @@ class Stage3D:
             bpy.ops.object.light_add(type="AREA", location=(0, 0.35, 0))
             fl = bpy.context.object; fl.data.energy = 140; fl.data.size = 2.5; fl.data.color = (1.0, 0.95, 0.9)
             fl.parent = self.cam; fl.location = (0, 0.35, 0); fl.rotation_euler = (0, 0, 0)
+            self._camfill = fl
             self.hide_lights_from_lens(); self._lights_hidden = True
         i, shots = self._shot_at(scn, t)
         info = self._shot_info(scn, i)
@@ -2458,6 +2465,8 @@ class Stage3D:
              C[2] + 0.8 * ap * self._float(info, t, 2, e))
         self.cam.location = C
         self._aim(self.cam, T)
+        # Dec 15: that light is softer the closer the camera comes (a held apple or ball in a close shot burnt out)
+        self._camfill.data.energy = 140 * min(1.0, max(0.12, (math.dist(C, T) / 7.5) ** 2))
         rx, ry, rz = self.cam.rotation_euler
         self.cam.rotation_euler = (rx + ar * self._float(info, t, 3, e), ry + 0.5 * ar * self._float(info, t, 4, e),
                                    rz + ar * self._float(info, t, 5, e))
