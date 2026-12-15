@@ -28,7 +28,7 @@ def build(voice):
             wav, d = voice.make(ln, profile(who, emo))
             say.append([round(t, 2), who, dict(ln, wav=wav, dur=round(d, 2))])
             t += d + .18
-        sc = dict(duration=round(max(t + pad, k.pop("min_d", 1.6)), 2), background=bg, say=say, props=k.pop("props", []), shot=shot, transition="none",
+        sc = dict(duration=round(max(t + pad if lines else 0, k.pop("min_d", 1.6)), 2), background=bg, say=say, props=k.pop("props", []), shot=shot, transition="none",
                   characters={n: c for n, c in (("munna", munna), ("mama", mama)) if c})
         if subj:
             sc["shot_subj"] = subj
@@ -43,15 +43,16 @@ def build(voice):
     scene("garden", [("munna", "shock", "अरे! मेरा गुब्बारा उड़ गया!", "ارے! میرا غبارہ اڑ گیا!")],
           {"x": .5, "actions": [[0, "surprised"]]}, None, shot="single", subj="munna",
           props=[dict(bal, x=[[0, .66], [2.2, .80]], y=[[0, .50], [2.2, -.2]])], sfx=[[.1, "whoosh"]])
-    scene("garden", [("mama", "kind", "उदास मत हो मिशी... मैं हूँ ना!", "اداس مت ہو مشی... میں ہوں نا!")],
-          {"x": L, "actions": [[0, "sad"]], "mood": [[0, "sad"]]}, {"x": [[0, .90], [1.1, .60]], "actions": [[0, "walk"], [1.1, "idle"]]}, start=.8)
+    scene("garden", [], {"x": L, "actions": [[0, "sad"]], "mood": [[0, "sad"]]}, {"x": [[0, .92], [1.25, .615]], "actions": [[0, "walk"], [1.25, "idle"]]}, min_d=1.5)
+    scene("garden", [("mama", "kind", "उदास मत हो मिशी... मैं हूँ ना!", "اداس مت ہو مشی... میں ہوں نا!")], None, {"x": .5, "actions": [[0, "idle"]]}, shot="single", subj="mama", start=.25)
     scene("park", [("mama", "excited", "पकड़ लिया! ये लो!", "پکڑ لیا! یہ لو!")],
           {"x": L, "actions": [[0, "surprised"], [1.3, "clap"]]}, {"x": R_, "actions": [[0, "jump"], [1.5, "idle"]]}, start=1.0,
           props=[dict(bal, x=.74, y=[[0, .02], [.55, .20]], end=.6), dict(bal, held_by="mama", hand=1, x=.7, start=.6)], sfx=[[.2, "boing"], [.9, "twinkle"]])
     scene("park", [("munna", "happy", "शुक्रिया बोबो! तुम मेरे सबसे अच्छे दोस्त हो!", "شکریہ بوبو! تم میرے سب سے اچھے دوست ہو!")],
           {"x": .5, "actions": [[0, "idle"]]}, None, shot="single", subj="munna", props=[dict(bal, held_by="munna", hand=1, x=.8)])
-    scene("park", [("mama", "happy", "और आपका सबसे अच्छा दोस्त कौन है?", "اور آپ کا سب سے اچھا دوست کون ہے؟"), ("munna", "excited", "बाय बाय!", "بائے بائے!")],
-          {"x": L, "actions": [[0, "idle"], [2.0, "wave"]]}, {"x": R_, "actions": [[0, "idle"], [2.2, "wave"]]}, props=[dict(bal, held_by="munna", hand=-1, x=.3)], effects=[[1.9, "hearts", .5, .35]], pad=.9)
+    scene("park", [("mama", "happy", "और आपका सबसे अच्छा दोस्त कौन है?", "اور آپ کا سب سے اچھا دوست کون ہے؟")], None, {"x": .5, "actions": [[0, "idle"]]}, shot="single", subj="mama", start=.2)
+    scene("park", [("munna", "excited", "बाय बाय!", "بائے بائے!")], {"x": L, "actions": [[0, "wave"]]}, {"x": R_, "actions": [[0, "idle"], [.2, "wave"]]},
+          props=[dict(bal, held_by="munna", hand=-1, x=.3)], effects=[[.4, "hearts", .5, .35]], pad=1.1)
     cast = {n: dict(cast3d=n, kid=1) for n in ("munna", "mama")}
     return dict(brand="Bubu Toons", seed=515, music="playful", music_seed=5, intro=False, outro=False, cast=cast, scenes=S, topic="talk-sample")
 

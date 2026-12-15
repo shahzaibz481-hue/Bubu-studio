@@ -2036,6 +2036,21 @@ class Stage3D:
                 best = (who, a)
         return best
 
+    def warm_up(self, frames):
+        """Poses the children through all the frames this machine will draw, without drawing: every face they need is made
+        before the first picture (made in between, the renderer now and then loses another material)."""
+        if not any(hasattr(a, "face_mat") for a in self.actors.values()):
+            return
+        self.dry = True
+        try:
+            for i in frames:
+                self.frame(i / FPS3D, "")
+        finally:
+            self.dry = False
+        for a in self.actors.values():
+            if hasattr(a, "faces"):
+                a.keep_faces()
+
     def lips(self, scn, t, name):
         """The mouth of a child who is speaking right now (its own voice, not the narrator's): studio/cast3d/lipsync.py."""
         for e in scn.get("say", []):
@@ -2332,7 +2347,7 @@ class Stage3D:
                 w *= 1.3 if V else 1.45  # characters made from pictures: medium shots (Shorts a little tighter)
             return tx + (0.0 if V else 0.25 * toward), ty, tz, w, yaw, cz  # look room on the side they face
         if kind in ("two", "single", "angle", "low"):  # (a single whose child is not on stage yet: hold the pair)
-            return mid, -0.2, 1.3, max(2.6 if V else 4.2, spread + (1.6 if V else 2.6)), side * math.radians(14), 0.2
+            return mid, -0.2, 1.3, max(2.1 if V else 4.2, spread + (1.0 if V else 2.6)), side * math.radians(14), 0.2
         return mid, 0.0, 1.2, max(4.2 if V else 8.5, spread + (2.4 if V else 5.0)), side * math.radians(10), 1.4
 
     def _frame_smooth(self, scn, t, info, half=0.55, n=4):
@@ -2408,8 +2423,9 @@ class Stage3D:
                     x, y = pos[nme]
                     for dx in (-0.42 * cw, 0.42 * cw):
                         mx = max(mx, abs(self._ndc(C, (tx, ty, tz), (x + dx, y, top * 0.6), lens)[0]))
-                if mx > 0.86:
-                    width *= min(mx / 0.86, 1.5)
+                edge = 0.95 if V else 0.86  # Shorts: closer, the tall frame is mostly sky and ground otherwise
+                if mx > edge:
+                    width *= min(mx / edge, 1.5)
                     C = place()
             hy = -9.0
             for nme in keep:
@@ -2697,6 +2713,8 @@ class Stage3D:
                 a.mouth.hide_render = not a._talk
                 a.smile.hide_render = a._talk
         self.vis = visible
+        if getattr(self, "dry", False):
+            return
         # props
         for o in list(self.cards.cards.values()):
             o.hide_render = True
@@ -2757,7 +2775,9 @@ class Stage3D:
         # machines lost a material when the park came back (black lawn, black sky) and kept it black to the end of the
         # video: a black flash 1-2 times a second. The engine no longer lives across places, and every picture is checked.
         r_ = self.sc.render
-        r_.use_persistent_data = self.cur_bg == getattr(self, "_bg_done", None)
+        n_mats = len(bpy.data.materials)  # a material made since the last picture (a new face): a fresh engine as well
+        r_.use_persistent_data = self.cur_bg == getattr(self, "_bg_done", None) and n_mats == getattr(self, "_mats_done", n_mats)
+        self._mats_done = n_mats
         self._bg_done = self.cur_bg
         r_.filepath = path
         bpy.ops.render.render(write_still=True)
@@ -2786,7 +2806,14 @@ def black_hole(path, share=0.004):
     if not h or not w:
         return False
     blocks = a[:h, :w].reshape(G, h // G, G, w // G).max(axis=(1, 3))
-    return float((blocks <= 4).mean()) > share
+    if float((blocks <= 4).mean()) > share:
+        return True
+    # Dec 15: a small thing can go black too (one trouser leg, two frames of 676): one solid patch of pure black
+    from scipy import ndimage
+    k = max(1, round(min(a.shape) / 200))
+    m = ndimage.binary_erosion(a <= 3, iterations=k)
+    lab, n = ndimage.label(m)
+    return n > 0 and float(ndimage.sum(m, lab, range(1, n + 1)).max()) > 0.0008 * a.size
 
 
 BLEND = 0.28  # seconds an action or mood change takes to ease in
@@ -2847,6 +2874,7 @@ def render_frames(story, fmt, frames_dir, first=0, last=None, scene_range=None, 
     last = n if last is None else min(last, n)
     todo = [i for i in frames if i < n] if frames is not None else list(range(first, last))
     first, last = 0, len(todo)
+    st.warm_up(todo)
     t0 = time.time()
     for k, i in enumerate(todo):
         st.frame(i / FPS3D, os.path.join(frames_dir, f"f_{i:05d}.jpg"))

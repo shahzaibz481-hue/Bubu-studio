@@ -339,6 +339,21 @@ class SolidActor(C.CardActor):
             self.faces[k] = self._material(f"solid_{self.key}_face_{n}", (self._picture(solid.bleed(self.face.make(*k), self._gap), "face_" + n), self._side, self._back))
         return self.faces[k]
 
+    def keep_faces(self):
+        """A tiny triangle inside the head for every face, so the renderer holds all of them from the first picture on."""
+        me = C.bpy.data.meshes.new(f"solid_{self.key}_faces")
+        n = len(self.faces)
+        e = 1e-4 * self.ch
+        me.from_pydata([p for _ in range(n) for p in ((0, 0, 0), (e, 0, 0), (0, 0, e))], [], [(3 * i, 3 * i + 1, 3 * i + 2) for i in range(n)])
+        for m in self.faces.values():
+            me.materials.append(m)
+        me.polygons.foreach_set("material_index", list(range(n)))
+        o = C.bpy.data.objects.new(me.name, me)
+        C.bpy.context.scene.collection.objects.link(o)
+        o.parent = self.root
+        o.location = (0, 0, .75 * self.ch)
+        self.objs.append(o)
+
     @staticmethod
     def _material(name, imgs):
         m = C.bpy.data.materials.new(name)
@@ -506,7 +521,7 @@ class SolidActor(C.CardActor):
         v = faces3d.viseme(s["vis"])
         if v is not None:  # this child is speaking: the lips say the words, the brows keep the feeling
             mth = v
-            brw = brw or ("up" if math.sin(s["T"] * 2.1 + self.seed) > .55 else "")
+            brw = brw or ("up" if v != "ee" and math.sin(s["T"] * 2.1 + self.seed) > .55 else "")
         # the eyes: to whoever is spoken to, otherwise now and then aside; they move before the head does
         e = lk * 1.6 + .9 * hold(s["T"] + .12, self.seed + 21, 2.3, .12) * (0.35 if v is not None else .8)
         g = int(max(-2, min(2, round(e))))
