@@ -1971,7 +1971,11 @@ class Stage3D:
                 if card_actor.available(look["cast3d"]) and os.environ.get("BUBU_CARD", "1") != "0":
                     # 9 Dec 2026 (owner: "need best videos"): the owner's own pictures as actors in the 3D sets
                     from cast3d import puppet  # Dec 15: the same pictures with joints (shoulders, elbows, hips, knees)
-                    self.actors[nm] = (puppet.PuppetActor if puppet.available(look["cast3d"]) else card_actor.CardActor)(look["cast3d"], tmp)
+                    from cast3d import solid_actor  # 15 Dec, the owner's model sheet (front, side, back): solid 3D figures with bones
+                    if solid_actor.available(look["cast3d"]):
+                        self.actors[nm] = solid_actor.SolidActor(look["cast3d"], tmp)
+                    else:
+                        self.actors[nm] = (puppet.PuppetActor if puppet.available(look["cast3d"]) else card_actor.CardActor)(look["cast3d"], tmp)
                 elif scan_actor.available(look["cast3d"]) and os.environ.get("BUBU_SCAN", "1") != "0":
                     self.actors[nm] = scan_actor.ScanActor(look["cast3d"])  # made from the owner's own pictures
                 else:
