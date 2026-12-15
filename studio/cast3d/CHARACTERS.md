@@ -74,3 +74,38 @@ Known gaps: face lines near the eyelids, pale colours, the dress shape. Not yet 
   stereo that stays full on a phone speaker, no wrap-around clicks from samples over full scale.
 * Stories: two new Short patterns, `thanks` (Shukriya) and `healthy` (Taqat Wala); calendar rebuilt from 14 Dec.
 * Render time: about +5% per frame (local benchmark, 8 frames of a main story).
+
+## Daily improvements (14 Dec 2026, branch munna-improve)
+
+* Outdoor depth like the official picture: two loose rows of distant trees behind the meadow, park and garden
+  (mixed greens, sunny lime and pink blossom trees), so the background is a leafy garden instead of bare hills.
+  Tree crowns are built from more, smaller leaf clumps; some near trees are blossom (pink flowers) or lime green.
+* A wooden name board ("Bubu Toons", pink and blue letters, hearts, a vine of flowers) in the garden and the park,
+  like the board in the official picture. The sun is yellow again (it burnt out to a pale disc).
+* Rooms: windows show a garden (sky over green treetops) instead of a flat pale light; flower pots on the window
+  sill and the bookshelf; the bedroom is lilac (the pale blue looked grey in the warm light); kitchen and bedroom
+  floors are honey wood; the kitchen worktop is cream stone (was grey).
+* Music: the bells-only intro of the song plays once; it used to come back every 18 bars (about every 35 s) and,
+  with the voices ducking the music, sounded like the music dropping out. Every other chorus has a second tune.
+* Render time: small glows (leaves, roof tiles, clouds, pictures, the board) are no longer sampled as lights and
+  the distant trees are unlit, so the richer sets cost about +5% per frame (local benchmark, 5 places).
+* Animation: Munna & Mama ease into a new action or mood over about 0.3 s (the sad slump, the end of a nod and
+  the surprise stretch used to pop on one frame); the jump's stretch in the air is eased (it snapped at take-off
+  and landing). Checked frame by frame on a whole Short: the only remaining jumps are camera cuts and fast landings.
+
+## Daily improvements (15 Dec 2026, branch munna-improve)
+
+* Colour: Blender's "Khronos PBR Neutral" view instead of AgX. The children now have exactly the colours of the owner's
+  pictures (fair skin, white T-shirt, pure pink and blue); whites are white. The ffmpeg grade is only a touch (`GRADE`).
+* Black flashes fixed: in the 14 Dec test two of the 20 machines lost the lawn's or the sky's material (every 20th frame
+  black there). Every place now starts with a fresh render engine, each picture is checked (`black_hole`) and made again,
+  and the finish job checks once more.
+* Movement: forearms swing at the elbow (`python tools/make_arms.py` cuts them out; run it after `make_cards.py`), the head
+  tilts, nods and turns to the speaker on its own, the girl's hair and skirt follow. Upper arms and legs still do not bend.
+* Sets: trees of real leaves and five-petalled blossoms, blades of grass, wavy garden paths, tiled roof, puffy clouds,
+  a round ringed rug, a real birthday cake on a table with a cloth.
+* Sound: every place has its own quiet bed (birds and a breeze, crickets, rain, waves: all synthesized); softer clap, fanfare
+  and hearts (the old hearts sound began with a hard click).
+* Render time: about -12% per long-video frame (local benchmark, 8 frames), places are built 5x faster.
+* Things: real 3D models (`studio/props3d.py`, 24 of them: ball, balloon, gift, fruit, cake, car, train ...) instead of flat drawings, also on
+  the thumbnails; what still is a drawn card (butterfly, bubble) is no longer cut in half.

@@ -63,6 +63,69 @@
    "owner_needs": "Hugging Face account + a consented reference voice clip",
    "verdict": "not proposed: no Urdu, needs a real voice to clone (consent), gated like Parler",
    "source": "https://huggingface.co/ai4bharat/IndicF5"
+  },
+  {
+   "name": "Maya 2 Native (Maya Research)",
+   "checked": "2026-12-14",
+   "what": "Open TTS for 12 Indian languages incl. Hindi, 20 named voices, voice cloning.",
+   "cost": "free, Apache-2.0 weights; 2.5-3B parameters, needs an NVIDIA GPU with 12 GB+ (no CPU path documented)",
+   "owner_needs": "-",
+   "verdict": "not proposed: no Urdu, no child voice, too big for the free GitHub CPUs",
+   "source": "https://huggingface.co/DhanushKorada/maya2-native (copy of maya-research/maya2-native)"
+  },
+  {
+   "name": "Indus Pocket TTS (Indus Labs)",
+   "checked": "2026-12-14",
+   "what": "Small (110M) Hindi/Hinglish TTS on CPU, one adult female voice (Inaya), no cloning.",
+   "cost": "free, weights CC-BY-4.0, code MIT",
+   "owner_needs": "-",
+   "verdict": "not proposed: no Urdu, adult voice only; the Edge voices already cover this",
+   "source": "https://huggingface.co/Indus-Labs/indus-pocket-tts"
+  },
+  {
+   "name": "Shruti Urdu (Udgam Labs)",
+   "checked": "2026-12-14",
+   "what": "Offline Urdu/English speech-to-TEXT (not a voice maker), 30 MB, Apache-2.0.",
+   "cost": "free",
+   "owner_needs": "-",
+   "verdict": "not proposed: it writes text from speech; could only check subtitles, Edge text is already known",
+   "source": "https://huggingface.co/udgamlabs/shruti-urdu"
+  },
+  {
+   "name": "Libra-TTS 0.3B (Ekam)",
+   "checked": "2026-12-15",
+   "what": "Open text-to-speech, 16 languages incl. Hindi AND Urdu, 8 fixed voices (nina, sofia, aliya, maya, omar, jon, bob, sam), style words (warm, cheerful, excited, sad, whispering, dramatic) and slow/fast pace.",
+   "cost": "free, Apache 2.0, no account; runs on any CPU with ONNX Runtime (author: 2.4x real time on a Mac CPU, under 2 GB RAM)",
+   "owner_needs": "nothing: only his OK; then voice samples are made on the free GitHub machines for him to choose",
+   "verdict": "PROPOSED to the owner 15 Dec 2026 (waiting for 'add karo'). Not heard yet: no Hindi/Urdu quality numbers on the model card (it says Urdu error rate is hard to establish), voices' ages not described, so samples first and Edge stays the default.",
+   "source": "https://huggingface.co/Ekam/Libra-TTS"
+  },
+  {
+   "name": "Gemini API text-to-speech (3.8 Flash TTS, free tier)",
+   "checked": "2026-12-15",
+   "what": "Google's newest TTS with style directions; Hindi listed, Urdu not listed on the model page.",
+   "cost": "free tier: input and output free of charge (content is used to improve Google's products)",
+   "owner_needs": "a Google AI Studio API key saved as a GitHub secret",
+   "verdict": "not proposed: the API terms (archived version of 17 Oct 2025) forbid use in a client directed towards, or likely to be accessed by, under-18s; a kids' channel is too close to that. Re-check the current terms first if it ever comes up.",
+   "source": "https://ai.google.dev/gemini-api/docs/pricing"
+  },
+  {
+   "name": "Free image-to-video apps (Dreamina, Pika, PixVerse, Kling, Hailuo, Krea, Luma, Runway)",
+   "checked": "2026-12-15",
+   "what": "Turn the official picture into short moving clips on the phone.",
+   "cost": "small free credits (PixVerse about 60 a day, Pika 80 a month, Krea 100 units a day; others one-time or promotional)",
+   "owner_needs": "app + account, every clip made by hand",
+   "verdict": "not proposed: no automation on the free plans, commercial use not guaranteed or paid-only, watermarks on several (figures come from a comparison written by Dreamina itself, not from each tool's page)",
+   "source": "https://dreamina.capcut.com/ai-video/free-ai-video-generators-recurring-credits-vs-trials-2026"
+  },
+  {
+   "name": "Meta Animated Drawings",
+   "checked": "2026-12-15",
+   "what": "Open-source tool that rigs a drawn figure and moves it with ready-made motions.",
+   "cost": "free, open source",
+   "owner_needs": "-",
+   "verdict": "not needed: its stretchy whole-body warp changes faces; our own cut-out arms and head movement (card_actor.py) keep the official look",
+   "source": "https://developers.facebook.com/blog/post/2023/04/13/meta-os-animated-drawings/"
   }
  ]
 }

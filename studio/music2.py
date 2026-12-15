@@ -138,6 +138,7 @@ def synth_make_music(duration, mood="happy", seed=1):
     lead = LEAD[st["lead"]]
     verse_a, verse_b = _melody(rng, prog), _melody(rng, prog[2:] + prog[:2])
     chorus = _melody(rng, prog)
+    chorus2 = _melody(rng, prog)  # Dec 14: a second chorus tune for every other pass (drawn last: the theme stays the same)
     form = ["intro"] * 2 + ["verse"] * 8 + ["chorus"] * 8  # 18-bar song, repeated
     sw = st["swing"] * beat
 
@@ -146,8 +147,9 @@ def synth_make_music(duration, mood="happy", seed=1):
 
     t, i = 0.0, 0
     while t < duration + bar:
-        sec = form[i % len(form)]
-        bi = i % len(form)
+        bi = i if i < len(form) else 2 + (i - 2) % (len(form) - 2)  # Dec 14: the intro plays once (see compose_midi)
+        sec = form[bi]
+        cyc = 0 if i < len(form) else 1 + (i - len(form)) // (len(form) - 2)
         root = prog[i % len(prog)]
         chord = [root, root + 4, root + 7] if root not in (9, 2, 4) else [root, root + 3, root + 7]
         # bass: oom-pah (1 and 3) + walk on 4 in the chorus
@@ -165,7 +167,7 @@ def synth_make_music(duration, mood="happy", seed=1):
                 for k, iv in enumerate(chord):
                     add_at(harm, uke(mtof(key + iv), beat * 0.9) * (0.16 if st["drums"] else 0.1), t + at(b, 0) + k * 0.012)
         # melody: intro = bells, verse = lead, chorus = lead + bells an octave up
-        phrase = chorus if sec == "chorus" else (verse_a if (bi // 2) % 2 == 0 else verse_b)
+        phrase = (chorus2 if cyc % 2 else chorus) if sec == "chorus" else (verse_a if (bi // 2) % 2 == 0 else verse_b)
         half = (bi % 2) * 4
         for b0, semi, d in phrase:
             if half <= b0 < half + 4:
@@ -335,6 +337,7 @@ def compose_midi(path, duration, mood="happy", seed=1):
 
     verse_a, verse_b = _melody(rng, prog), _melody(rng, prog[2:] + prog[:2])
     chorus = _melody(rng, prog)
+    chorus2 = _melody(rng, prog)  # Dec 14: a second chorus tune for every other pass (drawn last: the theme stays the same)
     form = ["intro"] * 2 + ["verse"] * 8 + ["chorus"] * 8
     sw = st["swing"]
 
@@ -351,7 +354,10 @@ def compose_midi(path, duration, mood="happy", seed=1):
     n_bars = int(np.ceil((duration + 1.0) / (beat_s * 4))) + 1
     for i in range(n_bars):
         t = i * 4.0  # bar start in beats
-        bi = i % len(form)
+        # Dec 14: the 2-bar bells-only intro plays once. It used to come back every 18 bars (about every 35 s): with
+        # the voices ducking the music, those bars sounded like the music dropping out (near silence in the videos).
+        bi = i if i < len(form) else 2 + (i - 2) % (len(form) - 2)
+        cyc = 0 if i < len(form) else 1 + (i - len(form)) // (len(form) - 2)
         sec = form[bi]
         root = prog[i % len(prog)]
         minor = root in (9, 2, 4)
@@ -386,7 +392,7 @@ def compose_midi(path, duration, mood="happy", seed=1):
                         dur = 0.45 if gm["play"] == "strum" else 0.3
                         m.note(CH_CHORD, t + at(b) + k * gap + jit(), dur, p, v((74 if down else 62) - k * 2))
         # melody: intro = bells, verse = lead, chorus = lead + double + bells
-        phrase = chorus if sec == "chorus" else (verse_a if (bi // 2) % 2 == 0 else verse_b)
+        phrase = (chorus2 if cyc % 2 else chorus) if sec == "chorus" else (verse_a if (bi // 2) % 2 == 0 else verse_b)
         half = (bi % 2) * 4
         for b0, semi, d in phrase:
             if not (half <= b0 < half + 4):
