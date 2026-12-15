@@ -2036,6 +2036,23 @@ class Stage3D:
                 best = (who, a)
         return best
 
+    def lips(self, scn, t, name):
+        """The mouth of a child who is speaking right now (its own voice, not the narrator's): studio/cast3d/lipsync.py."""
+        for e in scn.get("say", []):
+            x = e[2]
+            if e[1] != name or not isinstance(x, dict) or not x.get("wav") or not e[0] <= t <= e[0] + float(x.get("dur", 0)):
+                continue
+            from cast3d import lipsync
+            cache = self.__dict__.setdefault("_lips", {})
+            if x["wav"] not in cache:
+                try:
+                    cache[x["wav"]] = lipsync.track(x.get("hi") or "", x["wav"])
+                except Exception as err:  # no lips is no reason to lose the video
+                    print("lip-sync skipped:", repr(err)[:120])
+                    cache[x["wav"]] = None
+            return lipsync.at(cache[x["wav"]], t - e[0])
+        return None
+
     def tell_of(self, scn, t, name):
         """0..1, eased: how much the line being told at time t is this child's. Worked out per child, so two lines that
         follow each other cross-fade (speaker_weight switches from one to the other on a single frame)."""
@@ -2262,7 +2279,7 @@ class Stage3D:
                     mx = max(mx, self.LIFT.get(nm, 0.0))
             mx = max(mx, 0.12 if any(a[1] == "surprised" for a in acts) else 0.0)
             lift[n] = mx + max(0.0, keyframes(ch.get("y"), s0 + L / 2, d, 0.0) * 5.4)
-        fstop = {"single": 2.2, "angle": 2.2, "insert": 2.2, "low": 3.2, "two": 3.2, "wide": 4.5}[kind]
+        fstop = {"single": 1.1, "angle": 1.1, "insert": 1.4, "low": 1.8, "two": 1.5, "wide": 3.0}[kind]  # Dec 15: a soft background, like a film
         info = dict(s0=s0, s1=s1, L=L, kind=kind, subj=subj, side=side, toward=toward, near=near, push=push, emo=emo,
                     pull=pull, arc=arc, moving=moving, partner=wth, lift=lift, fstop=fstop, lens=self.SHOT_LENS[kind],
                     ph=[r.uniform(0, math.tau) for _ in range(24)])
@@ -2629,6 +2646,9 @@ class Stage3D:
                 v_ = (self.X(keyframes(ch.get("x", 0.5), min(d, max(0.0, s + 0.02)), d, 0.5)) - self.X(keyframes(ch.get("x", 0.5), min(d, max(0.0, s - 0.02)), d, 0.5))) / 0.04
                 return max(-1.0, min(1.0, v_ / 0.45))
             st["_go"] = sum(moving(t + k * 0.05) * (1 - abs(k) / 6.0) for k in range(-5, 6)) / 6.0  # starts and stops take a third of a second
+            st["_vis"] = self.lips(scn, t, name)
+            st["_hold"] = next(((pr.get("hand", 1), pr.get("type") == "balloon") for pr in scn.get("props", []) if pr.get("held_by") == name
+                                and pr.get("start", 0) - .2 <= t <= pr.get("end", d)), None)
             st["_tell"] = self.tell_of(scn, t, name)  # eased 0..1: this line is about / by this child (the hands talk along)
             if hasattr(a, "rig"):  # Dec 14: Munna & Mama ease from one action / mood into the next (no popping)
                 blend_pose(st, ch, t, T, ph)
@@ -2706,6 +2726,10 @@ class Stage3D:
                 X = a.root.location.x + pr.get("hand", 1) * 0.45
                 Y = a.root.location.y - 0.3
                 z = (a.H * 0.45 if (isinstance(a, Person) or hasattr(a, "rig")) else 0.5) + (1.4 if kind == "balloon" else 0)
+                if hasattr(a, "hand_world"):  # Dec 15: really in the hand (the balloon by the end of its string)
+                    X, Y, z = a.hand_world(pr.get("hand", 1))
+                    Y -= .05
+                    z += size * 5.4 * 2.0 * (.40 if kind == "balloon" else -.10)
             k2 = ALIASES.get(kind, kind)
             if k2 in ANIMAL_LOOK:
                 key = f"prop{k2}{'b' if pr.get('baby') else 'm'}"

@@ -125,3 +125,6 @@ Known gaps: face lines near the eyelids, pale colours, the dress shape. Not yet 
 * They turn toward where they walk, steps follow the ground, hands reach, clap, go to the cheeks; the head looks at the speaker.
 * `BUBU_SOLID=0`: the jointed pictures (`puppet.py`); `BUBU_PUPPET=0`: the flat cards.
 * Needs: tools/make_cards.py, make_arms.py, make_rig.py, sheet_views.py, apose.py (only when the pictures change).
+* Talking (same night): `lipsync.py` (from the Devanagari words and the loudness of the voice) picks one of the eight mouths of the
+  model sheet (`faces3d.Face`); eyes look aside, brows move. A held thing is really in the hand (`hand_world`). Softer light on the
+  children, shallower focus. `tools/talk_sample.py`: a story in which the two speak themselves.
