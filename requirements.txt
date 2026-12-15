@@ -7,3 +7,4 @@ google-auth
 edge-tts
 pillow
 cryptography
+opencv-python-headless
