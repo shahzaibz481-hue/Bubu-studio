@@ -234,6 +234,20 @@ def test_sounds_have_no_clicks():
     assert len(bed) == audio.SR * 8 and 1e-4 < np.abs(bed).max() < 0.08
 
 
+def test_every_3d_prop_builds():
+    """15 Dec: each 3D prop model builds, stands about on the ground and has the size of the card it replaces."""
+    import bpy
+    import props3d
+    import render3d
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    render3d._MATS.clear()
+    for k in props3d.MODELS:
+        o = props3d.build(k, "red", render3d.mat)
+        ys, xs = [v.co.y for v in o.data.vertices], [v.co.x for v in o.data.vertices]
+        assert 0.25 < max(ys) < 0.72 and min(ys) > (-0.05 if k != "balloon" else -0.5) and max(xs) - min(xs) < 0.85, k
+    assert props3d.build("no_such_thing", "red", render3d.mat) is None
+
+
 def test_daily_stats_calculations():
     """13 Dec: yesterday vs the day before, 7-day growth, best video, missing days never counted as zero,
     unavailable platforms keep their reason, posting status per platform."""

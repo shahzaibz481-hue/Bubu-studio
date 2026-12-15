@@ -1198,7 +1198,7 @@ def thumb(story, out_jpg, size=(1280, 720), video=None):
         raw = base + "_bd.png"
         render3d.backdrop(story, max(0.0, _peak_time(story) - (3.0 if story.get("intro", True) else 0.0)), raw, size=(W, H))
         r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", raw, "-vf",
-                            "eq=saturation=1.45:contrast=1.08:brightness=0.03,colorbalance=rm=0.04:bm=-0.03,gblur=sigma=2.5", bg_png], capture_output=True)
+                            "eq=saturation=1.15,gblur=sigma=2.2", bg_png], capture_output=True)
         got = r.returncode == 0 and os.path.exists(bg_png)
     except Exception as e:  # no bpy here, or the render failed: the video frame
         print("thumb backdrop skipped:", repr(e)[:160])
@@ -1234,9 +1234,17 @@ def thumb(story, out_jpg, size=(1280, 720), video=None):
         kind, color, baby = story_thing(story)
         try:  # drawn on its own sheet, then fitted into a box (every kind of thing is drawn at its own scale)
             import numpy as np
-            S = 1024
-            ps = cairo.ImageSurface(cairo.FORMAT_ARGB32, S, S)
-            draw.draw_prop(cairo.Context(ps), kind, S / 2, S * 0.75, S * 0.35, 0.5, color or "red", {"baby": baby, "facing": 1})
+            ps = None
+            try:  # Dec 15: the 3D model of the thing (the flat drawing looked pasted on)
+                import render3d
+                pic = render3d.thing_picture(kind, color, base + "_thing.png", baby=baby)
+                ps = cairo.ImageSurface.create_from_png(pic) if pic else None
+            except Exception as e:
+                print("thumb 3D thing skipped:", kind, repr(e)[:120])
+            S = ps.get_width() if ps else 1024
+            if ps is None:
+                ps = cairo.ImageSurface(cairo.FORMAT_ARGB32, S, S)
+                draw.draw_prop(cairo.Context(ps), kind, S / 2, S * 0.75, S * 0.35, 0.5, color or "red", {"baby": baby, "facing": 1})
             ps.flush()
             a = np.ndarray((S, S, 4), np.uint8, buffer=ps.get_data(), strides=(ps.get_stride(), 4, 1))[:, :, 3]
             ys, xs = np.nonzero(a > 10)

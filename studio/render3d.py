@@ -1814,10 +1814,29 @@ class PropCards:
         key = (kind, color)
         if key in self.cards:
             return self.cards[key]
+        if not baby:  # Dec 15: a real 3D model where there is one (studio/props3d.py)
+            try:
+                import props3d
+                o = props3d.build(kind, color, mat)
+            except Exception as e:  # never lose a video over a prop: the drawn card below
+                print("3d prop skipped:", kind, repr(e)[:120])
+                o = None
+            if o is not None:
+                o.hide_render = True
+                self.cards[key] = o
+                return o
         S = 512
-        surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, S, S)
-        ctx = cairo.Context(surf)
-        draw.draw_prop(ctx, kind, S / 2, S * 0.98, S * 0.5, 0.5, color or "red", {"baby": baby, "facing": 1})
+
+        def drawn(y, h):
+            sf = cairo.ImageSurface(cairo.FORMAT_ARGB32, S, h)
+            draw.draw_prop(cairo.Context(sf), kind, S / 2, y, S * 0.5, 0.5, color or "red", {"baby": baby, "facing": 1})
+            return sf
+        # Dec 15: things drawn around their middle (a butterfly, a bubble, a heart) were cut in half by the card's edge:
+        # find the lowest drawn row and lift the drawing until it stands on the card
+        probe = drawn(S * 0.98, S * 2); probe.flush()
+        rows = np.where(np.ndarray((S * 2, probe.get_stride()), np.uint8, probe.get_data()).max(axis=1) > 20)[0]
+        low = int(rows.max()) if len(rows) else S
+        surf = drawn(S * 0.98 - max(0, low - int(S * 0.985)), S)
         path = os.path.join(self.tmp, f"card_{len(self.cards)}.png")
         surf.write_to_png(path)
         img = bpy.data.images.load(path)
@@ -2910,6 +2929,52 @@ def backdrop(story, T, path, size=(1280, 720), samples=24):
     st.sc.cycles.samples = samples
     st.sc.render.image_settings.file_format = "PNG"
     st.frame(T, path)
+    return path
+
+
+def thing_picture(kind, color, path, size=800, baby=False, samples=48):
+    """Dec 15 (thumbnails): the story's thing (a 3D prop or animal) alone on a transparent picture, or None when there is
+    no 3D model of it. Uses a small scene of its own."""
+    import props3d
+    from mathutils import Vector
+    k2 = ALIASES.get(kind, kind)
+    if kind not in props3d.MODELS and k2 not in ANIMAL_LOOK:
+        return None
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    _MATS.clear()
+    sc = bpy.context.scene
+    sc.render.engine = "CYCLES"; sc.cycles.samples = samples; sc.cycles.use_denoising = True
+    sc.render.film_transparent = True
+    sc.render.resolution_x = sc.render.resolution_y = size
+    sc.render.image_settings.file_format = "PNG"; sc.render.image_settings.color_mode = "RGBA"
+    try:
+        sc.view_settings.view_transform = "Khronos PBR Neutral"
+    except TypeError:
+        pass
+    w = bpy.data.worlds.new("w"); sc.world = w; w.use_nodes = True
+    w.node_tree.nodes["Background"].inputs[0].default_value = (0.85, 0.93, 1.0, 1); w.node_tree.nodes["Background"].inputs[1].default_value = 0.8
+    for loc, e, sz, col in (((-3, -5, 5), 520, 3, (1.0, 0.94, 0.85)), ((4, -3, 2), 160, 4, (0.9, 0.95, 1.0)), ((2, 4, 4), 320, 2, (1, 1, 1))):
+        bpy.ops.object.light_add(type="AREA", location=loc)
+        o = bpy.context.object; o.data.energy = e; o.data.size = sz; o.data.color = col
+        Stage3D._aim(o, (0, 0, 0.5))
+    bpy.ops.object.camera_add(location=(0, -10, 0))
+    cam = bpy.context.object; sc.camera = cam; cam.data.type = "ORTHO"
+    if k2 in ANIMAL_LOOK:
+        an = Animal("thing", k2, baby=baby, scale=1.0)
+        an.pose(0, 0, 0.4, 1, False, "happy", 0.0, voice=0.5)
+        objs = an.objs
+    else:
+        o = props3d.build(kind, color, mat)
+        o.scale = (2, 2, 2); o.rotation_euler = (math.pi / 2 + math.radians(6), 0, 0)
+        objs = [o]
+    bpy.context.view_layer.update()
+    pts = [ob.matrix_world @ Vector(c) for ob in objs if ob.type == "MESH" and not ob.hide_render for c in ob.bound_box]
+    x0, x1 = min(p.x for p in pts), max(p.x for p in pts); z0, z1 = min(p.z for p in pts), max(p.z for p in pts)
+    cam.data.ortho_scale = max(x1 - x0, z1 - z0) * 1.12
+    c = Vector(((x0 + x1) / 2, 0, (z0 + z1) / 2))
+    cam.location = c + Vector((0, -10, 1.6)); Stage3D._aim(cam, c)
+    sc.render.filepath = path
+    bpy.ops.render.render(write_still=True)
     return path
 
 
