@@ -214,5 +214,53 @@
   "story": "short:gen:count:juice",
   "title": "Chalo Ginein Juice",
   "seed": 7400044
+ },
+ {
+  "date": "2026-12-15",
+  "story": "main:gen:wishes:flower",
+  "title": "Jadui Phool Ki Teen Khwahishein",
+  "seed": 7399650
+ },
+ {
+  "date": "2026-12-15",
+  "story": "main:gen:treasure:ball",
+  "title": "Gend Ka Khazana",
+  "seed": 7399650
+ },
+ {
+  "date": "2026-12-15",
+  "story": "short:gen:fair:orange_fruit",
+  "title": "Bada Tukda Kiska? Malta",
+  "seed": 7399663
+ },
+ {
+  "date": "2026-12-15",
+  "story": "short:gen:hiccup:apple:pig",
+  "title": "Hichki Wala Nanha Suar!",
+  "seed": 7399676
+ },
+ {
+  "date": "2026-12-15",
+  "story": "short:gen:healthy:apple",
+  "title": "Taqat Wala Seb",
+  "seed": 7399751
+ },
+ {
+  "date": "2026-12-15",
+  "story": "short:gen:plant:apple",
+  "title": "Chhota Sa Beej: Seb",
+  "seed": 7399852
+ },
+ {
+  "date": "2026-12-15",
+  "story": "short:gen:broken:train",
+  "title": "Sorry Mishi! Rail Gaari Toot Gayi",
+  "seed": 7399953
+ },
+ {
+  "date": "2026-12-15",
+  "story": "short:gen:gift:orange_fruit",
+  "title": "Bobo Ke Liye Surprise",
+  "seed": 7400054
  }
 ]

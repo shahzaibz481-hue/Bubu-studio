@@ -90,8 +90,21 @@
  ],
  "recent": [
   {
-   "date": "2026-12-14",
+   "date": "2026-12-15",
    "status": "waiting",
+   "titles": [
+    "Jadui Phool Ki Teen Khwahishein ✨",
+    "Bada Tukda Kiska? Malta 😂",
+    "Hichki Wala Nanha Suar! 🐼",
+    "Taqat Wala Seb 🥕",
+    "Chhota Sa Beej: Seb 🌱",
+    "Sorry Mishi! Rail Gaari Toot Gayi 😢",
+    "Bobo Ke Liye Surprise 💖"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "status": "published",
    "titles": [
     "Yo-Yo Ka Khazana 🗺️",
     "Jadui Phool ✨",
@@ -167,9 +180,9 @@
    ]
   }
  ],
- "updated": "2026-12-14T06:14+00:00",
+ "updated": "2026-12-15T04:52+00:00",
  "today": {
-  "title": "Yo-Yo Ka Khazana",
-  "why": "Mishi & Bobo: treasure-hunt"
+  "title": "Jadui Phool Ki Teen Khwahishein",
+  "why": "Mishi & Bobo: magic-adventure"
  }
 }
