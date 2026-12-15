@@ -490,5 +490,49 @@
     "gen:gift:orange_fruit"
    ]
   }
+ },
+ {
+  "date": "2026-12-15",
+  "batch": "20261215r952",
+  "main": "munna-treasure-truck-602",
+  "shorts": [
+   "munna-fair-orange_fruit-615",
+   "munna-hiccup-apple-pig-628",
+   "munna-lost-balloon-703",
+   "munna-magic-gift-804",
+   "munna-thanks-gift-905",
+   "munna-animal-carrot-elephant-6"
+  ],
+  "formats": {
+   "main": "story",
+   "short1": "story",
+   "short2": "story",
+   "tiktok1": "story",
+   "tiktok2": "story",
+   "tiktok3": "story",
+   "tiktok4": "story"
+  },
+  "viral": {
+   "main": "Munna & Mama: treasure-hunt"
+  },
+  "status": "waiting",
+  "munna": {
+   "main": "gen:treasure:truck",
+   "shorts": [
+    "gen:fair:orange_fruit",
+    "gen:hiccup:apple:pig"
+   ],
+   "from": "calendar",
+   "research_main": {
+    "was": "gen:treasure:gift",
+    "weight": 1.4
+   },
+   "tiktok": [
+    "gen:lost:balloon",
+    "gen:magic:gift",
+    "gen:thanks:gift",
+    "gen:animal:carrot:elephant"
+   ]
+  }
  }
 ]

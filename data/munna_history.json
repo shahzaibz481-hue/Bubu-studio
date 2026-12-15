@@ -262,5 +262,53 @@
   "story": "short:gen:gift:orange_fruit",
   "title": "Bobo Ke Liye Surprise",
   "seed": 7400054
+ },
+ {
+  "date": "2026-12-15",
+  "story": "main:gen:treasure:truck",
+  "title": "Truck Ka Khazana",
+  "seed": 7400602
+ },
+ {
+  "date": "2026-12-15",
+  "story": "main:gen:race:truck",
+  "title": "Bari Daud: Truck Tak",
+  "seed": 7400602
+ },
+ {
+  "date": "2026-12-15",
+  "story": "short:gen:fair:orange_fruit",
+  "title": "Bada Tukda Kiska? Malta",
+  "seed": 7400615
+ },
+ {
+  "date": "2026-12-15",
+  "story": "short:gen:hiccup:apple:pig",
+  "title": "Hichki Wala Nanha Suar!",
+  "seed": 7400628
+ },
+ {
+  "date": "2026-12-15",
+  "story": "short:gen:lost:balloon",
+  "title": "Gubbara Kahan Gaya?",
+  "seed": 7400703
+ },
+ {
+  "date": "2026-12-15",
+  "story": "short:gen:magic:gift",
+  "title": "Jadui Tohfa",
+  "seed": 7400804
+ },
+ {
+  "date": "2026-12-15",
+  "story": "short:gen:thanks:gift",
+  "title": "Shukriya Bobo!",
+  "seed": 7400905
+ },
+ {
+  "date": "2026-12-15",
+  "story": "short:gen:animal:carrot:elephant",
+  "title": "Bhooka Nanha Haathi",
+  "seed": 7401006
  }
 ]
