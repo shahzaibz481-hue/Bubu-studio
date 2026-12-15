@@ -107,5 +107,5 @@ Known gaps: face lines near the eyelids, pale colours, the dress shape. Not yet 
 * Sound: every place has its own quiet bed (birds and a breeze, crickets, rain, waves: all synthesized); softer clap, fanfare
   and hearts (the old hearts sound began with a hard click).
 * Render time: about -12% per long-video frame (local benchmark, 8 frames), places are built 5x faster.
-* Things: real 3D models (`studio/props3d.py`: ball, balloon, gift, fruit, cake, car, train ...) instead of flat drawings, also on
+* Things: real 3D models (`studio/props3d.py`, 24 of them: ball, balloon, gift, fruit, cake, car, train ...) instead of flat drawings, also on
   the thumbnails; what still is a drawn card (butterfly, bubble) is no longer cut in half.

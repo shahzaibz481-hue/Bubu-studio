@@ -395,9 +395,46 @@ def plane(g, M, c):
     g.ball((0.355, 0.21, 0), 0.028, M("#FFD93B", 0.3), seg=14)
 
 
+def toybox(g, M, c):
+    w = M(c, 0.5)
+    g.box((0, 0.165, 0), (0.52, 0.31, 0.36), w, bevel=0.02)
+    g.box((0, 0.345, 0), (0.56, 0.07, 0.4), M("#FFD93B" if c.upper() != "#FFD93B" else "#FF7EB6", 0.45), bevel=0.02)
+    for x in (-0.2, 0.2):
+        g.box((x, 0.19, 0), (0.05, 0.37, 0.41), M("#FFFFFF", 0.5), bevel=0.006)
+    g.box((0, 0.3, 0.205), (0.07, 0.09, 0.02), M("#FFC928", 0.25, metal=0.3), bevel=0.008)
+    # a star on the front
+    pts = [((0.075 if k % 2 == 0 else 0.034) * math.sin(k / 10 * math.tau), 0.15 + (0.075 if k % 2 == 0 else 0.034) * math.cos(k / 10 * math.tau)) for k in range(10)]
+    g.prism(pts[::-1], 0.178, 0.19, M("#FFFFFF", 0.5))
+
+
+def xylophone(g, M, c):
+    tilt = (-0.55, 0, 0)
+    R = Euler(tilt).to_matrix()
+
+    def at(x, y, z):
+        v = R @ Vector((x, y, z))
+        return (v.x, v.y + 0.2, v.z)
+    for s in (-1, 1):
+        g.box(at(0, s * 0.11, -0.03), (0.6, 0.035, 0.035), M("#A86B3C", 0.6), rot=(tilt[0], 0, -s * 0.11), bevel=0.01)
+    for k, col in enumerate(("#FF4D4D", "#FF9F2E", "#FFD93B", "#4CD964", "#3FA9F5", "#A66CFF")):
+        g.box(at(-0.24 + k * 0.096, 0, 0), (0.078, 0.38 - k * 0.04, 0.03), M(col, 0.5), rot=tilt, bevel=0.012)
+    g.tube([at(0.02, 0.02, 0.06), at(0.2, 0.2, 0.2)], [0.009, 0.009], M("#A86B3C", 0.6))
+    g.ball(at(0.02, 0.02, 0.06), 0.034, M("#FF4F9A", 0.3, coat=0.6), seg=16)
+
+
+def yoyo(g, M, c):
+    for z in (-0.045, 0.045):
+        g.ball((0, 0.145, z), (0.14, 0.14, 0.036), M(c, 0.2, coat=0.8), seg=32)
+    g.cyl((0, 0.145, 0), 0.05, 0.07, M("#FFFFFF", 0.4), axis="z")
+    g.ball((0, 0.145, 0.074), (0.055, 0.055, 0.014), M("#FFFFFF", 0.3), seg=20)
+    g.tube([(0.0, 0.16, 0), (0.01, 0.3, 0), (0.0, 0.42, 0), (0.0, 0.54, 0)], [0.006] * 4, M("#FFFFFF", 0.6), seg=6)
+    for k in range(12):  # the loop for the finger
+        a = k / 12 * math.tau
+        g.ball((0.022 * math.sin(a), 0.565 + 0.022 * math.cos(a), 0), 0.006, M("#FFFFFF", 0.6), seg=8)
+
+
 MODELS = {f.__name__: f for f in (ball, balloon, gift, apple, orange_fruit, banana, carrot, watermelon, cake, ice_cream,
-                                  star, flower, block, crown, kite, car, bus, truck, train, boat, plane)}
-CENTRED = ("star", "bubble", "butterfly", "heart", "sun_face", "moon", "cloud", "rainbow", "bird")  # drawn around their middle
+                                  star, flower, block, crown, kite, toybox, xylophone, yoyo, car, bus, truck, train, boat, plane)}
 
 
 def build(kind, colour, mat):
