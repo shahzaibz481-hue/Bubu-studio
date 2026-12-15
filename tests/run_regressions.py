@@ -208,6 +208,32 @@ def test_living_room_has_one_rug():
 
 
 
+def test_black_hole_is_found():
+    """15 Dec: a machine that loses the lawn's material leaves a black area; the check must see it, dark hair must pass."""
+    import numpy as np
+    from PIL import Image
+    import render3d
+    rng = np.random.default_rng(1)
+    a = rng.integers(60, 255, (810, 1440, 3), dtype=np.uint8)
+    good, bad = os.path.join(TMP, "g.jpg"), os.path.join(TMP, "b.jpg")
+    a[100:300, 500:800] = rng.integers(0, 60, (200, 300, 3), dtype=np.uint8)  # hair: dark, never flat black
+    Image.fromarray(a).save(good, quality=93)
+    a[600:700, 0:500] = 0
+    Image.fromarray(a).save(bad, quality=93)
+    assert not render3d.black_hole(good) and render3d.black_hole(bad)
+
+
+def test_sounds_have_no_clicks():
+    """15 Dec: no effect starts with a jump (the hearts sound did), the place's sound bed stays quiet and never silent."""
+    import numpy as np
+    import audio
+    for k in ("kiss", "clap", "tada"):
+        x = np.asarray(audio.sfx(k))
+        assert abs(x[0]) < 0.02 and np.isfinite(x).all(), k
+    bed = audio.ambience_track(audio.SR * 8, [(0, 4, "park"), (4, 8, "living")])
+    assert len(bed) == audio.SR * 8 and 1e-4 < np.abs(bed).max() < 0.08
+
+
 def test_daily_stats_calculations():
     """13 Dec: yesterday vs the day before, 7-day growth, best video, missing days never counted as zero,
     unavailable platforms keep their reason, posting status per platform."""

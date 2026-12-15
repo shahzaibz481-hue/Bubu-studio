@@ -106,7 +106,7 @@ def animate(action, tl, t, s, ph):
         st["tilt"] = math.sin(tl * 3) * 0.05
     elif action == "clap":
         c = math.sin(tl * 7) ** 2  # Dec 15: round at both ends (it bounced off zero with a jerk)
-        st["arm_l"] = st["arm_r"] = 0.6 + 0.9 * c
+        st["arm_l"] = st["arm_r"] = 0.5 + 0.45 * c
         st["lift"] = c * s * 0.03
     elif action == "sleep":
         b = 1 + 0.04 * math.sin(t * 1.6)
@@ -315,7 +315,8 @@ class Renderer:
         song = self.story.get("song")  # sung videos: music stays up under the voice and starts on the first beat
         off = (self.scenes[0]["duration"] if self.scenes and self.scenes[0].get("_brand") == "intro" else 0.0) if song else 0.0
         stereo, self.envs = audio.build_soundtrack(self.total + 0.05, mood, self.story.get("music_seed", self.seed), self.voice, self.sfx,
-                                                   duck_amount=0.25 if song else 0.72, music_gain=0.42 if song else 0.26, music_offset=off)
+                                                   duck_amount=0.25 if song else 0.72, music_gain=0.42 if song else 0.26, music_offset=off,
+                                                   places=[] if song else [(sc["_t0"], sc["_t0"] + sc["duration"], sc.get("background", "meadow")) for sc in self.scenes])
         # Dec 13: clipped before the 16-bit cast: a sample over 1.0 used to wrap round to -1.0 (a loud click)
         wavfile.write(path, audio.SR, (np.clip(stereo, -1.0, 1.0) * 32767).astype(np.int16))
 

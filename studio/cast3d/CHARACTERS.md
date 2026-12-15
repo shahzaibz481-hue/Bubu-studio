@@ -92,3 +92,18 @@ Known gaps: face lines near the eyelids, pale colours, the dress shape. Not yet 
 * Animation: Munna & Mama ease into a new action or mood over about 0.3 s (the sad slump, the end of a nod and
   the surprise stretch used to pop on one frame); the jump's stretch in the air is eased (it snapped at take-off
   and landing). Checked frame by frame on a whole Short: the only remaining jumps are camera cuts and fast landings.
+
+## Daily improvements (15 Dec 2026, branch munna-improve)
+
+* Colour: Blender's "Khronos PBR Neutral" view instead of AgX. The children now have exactly the colours of the owner's
+  pictures (fair skin, white T-shirt, pure pink and blue); whites are white. The ffmpeg grade is only a touch (`GRADE`).
+* Black flashes fixed: in the 14 Dec test two of the 20 machines lost the lawn's or the sky's material (every 20th frame
+  black there). Every place now starts with a fresh render engine, each picture is checked (`black_hole`) and made again,
+  and the finish job checks once more.
+* Movement: forearms swing at the elbow (`python tools/make_arms.py` cuts them out; run it after `make_cards.py`), the head
+  tilts, nods and turns to the speaker on its own, the girl's hair and skirt follow. Upper arms and legs still do not bend.
+* Sets: trees of real leaves and five-petalled blossoms, blades of grass, wavy garden paths, tiled roof, puffy clouds,
+  a round ringed rug, a real birthday cake on a table with a cloth.
+* Sound: every place has its own quiet bed (birds and a breeze, crickets, rain, waves: all synthesized); softer clap, fanfare
+  and hearts (the old hearts sound began with a hard click).
+* Render time: about -12% per long-video frame (local benchmark, 8 frames), places are built 5x faster.

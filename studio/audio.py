@@ -224,9 +224,16 @@ def sfx(kind):
     if kind == "ding":
         n = n_of(1.0); t = np.arange(n) / SR
         return (np.sin(2 * np.pi * 1320 * t) + 0.4 * np.sin(2 * np.pi * 2640 * t)) * np.exp(-t * 4) * 0.4
-    if kind == "clap":
-        n = n_of(0.15); t = np.arange(n) / SR
-        return bandpass(np.random.randn(n), 900, 4000) * np.exp(-t * 30) * 0.6
+    if kind == "clap":  # Dec 15: small hands: two palms a hair apart, the hollow "pock" between them, a bit of room
+        n = n_of(0.22); t = np.arange(n) / SR
+        out = np.zeros(n)
+        for d, g in ((0.0, 1.0), (0.011, 0.7), (0.019, 0.4)):
+            m = n - n_of(d); tt = t[:m]
+            hit = bandpass(np.random.randn(m), 1100, 5200) * np.exp(-tt * 75) + 0.35 * np.sin(2 * np.pi * 980 * tt) * np.exp(-tt * 90)
+            add_at(out, hit * g, d)
+        out = out + 0.35 * room(out)
+        out[:24] *= np.linspace(0, 1, 24)
+        return out / (np.abs(out).max() + 1e-9) * 0.45
     if kind == "slide":
         n = n_of(0.5); t = np.arange(n) / SR
         f = np.linspace(300, 1200, n)
@@ -235,20 +242,33 @@ def sfx(kind):
         n = n_of(0.5); t = np.arange(n) / SR
         f = np.linspace(1200, 200, n)
         return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.sin(np.pi * t / t[-1]) * 0.35
-    if kind == "kiss":
-        n = n_of(0.08); t = np.arange(n) / SR
-        return highpass(np.random.randn(n), 2000) * np.exp(-t * 60) * 0.5
+    if kind == "kiss":  # the hearts. Dec 15: two soft, warm little notes (it was a burst of hiss that began with a hard click)
+        out = np.zeros(n_of(0.55))
+        for d, m, g in ((0.0, 79, 0.8), (0.09, 86, 1.0)):
+            n = n_of(0.42); t = np.arange(n) / SR
+            f = mtof(m) * (1 - 0.06 * np.exp(-t * 45))  # a tiny scoop up into the note
+            ph = 2 * np.pi * np.cumsum(f) / SR
+            add_at(out, (np.sin(ph) + 0.25 * np.sin(2 * ph) * np.exp(-t * 12)) * np.clip(t / 0.008, 0, 1) * np.exp(-t * 10) * np.clip((0.42 - t) / 0.03, 0, 1) * g, d)
+        return out * 0.3
     if kind == "snore":
         n = n_of(1.2); t = np.arange(n) / SR
         s = lowpass(np.random.randn(n), 400) * (np.sin(np.pi * t / t[-1]) ** 2)
         return s / (np.abs(s).max() + 1e-9) * 0.35
-    if kind == "tada":
-        out = np.zeros(n_of(1.2))
-        for i, m in enumerate([72, 76, 79, 84]):
-            n = n_of(0.9 if i == 3 else 0.15); t = np.arange(n) / SR
-            note = np.sign(np.sin(2 * np.pi * mtof(m) * t)) * 0.15 + np.sin(2 * np.pi * mtof(m) * t) * 0.3
-            add_at(out, lowpass(note, 3000) * np.exp(-t * (2 if i == 3 else 10)), i * 0.11)
-        return out
+    if kind == "tada":  # Dec 15: a warm little fanfare (soft brass and bells; it was a buzzing square wave)
+        out = np.zeros(n_of(1.7))
+        for i, (chord, d) in enumerate((((72,), 0.13), ((76,), 0.13), ((79,), 0.13), ((72, 76, 79, 84), 1.2))):
+            n = n_of(d); t = np.arange(n) / SR
+            env = np.clip(t / 0.018, 0, 1) * np.exp(-t * (2.2 if i == 3 else 5)) * np.clip((d - t) / 0.03, 0, 1)
+            for m in chord:
+                f = mtof(m) * (1 + 0.004 * np.sin(2 * np.pi * 5.5 * t) * np.clip(t * 3, 0, 1))
+                ph = 2 * np.pi * np.cumsum(f) / SR
+                bright = np.clip(t / 0.05, 0.3, 1) * np.exp(-t * 1.5)  # brass opens up, then mellows
+                tone = sum(np.sin(h * ph) / h ** 1.25 * (1 if h < 3 else bright) for h in range(1, 8))
+                bell = np.sin(2 * ph) * np.exp(-t * 6) * 0.35
+                add_at(out, (tone * 0.5 + bell) * env / len(chord) ** 0.6, i * 0.115)
+        out = lowpass(out, 5200)
+        out = out + 0.25 * room(out)
+        return out / (np.abs(out).max() + 1e-9) * 0.5
     if kind == "giggle":  # 9 Dec 2026 (owner: funny content, v2 "a real kid's giggle"): two children laughing
         # A laugh is breathy "h" puffs, each followed by a short vowel whose pitch jumps up and falls; the puffs come
         # a little unevenly, get lower and softer, and end on a squeal and a small breath in.
@@ -545,7 +565,7 @@ def jingle():
 
 
 # ---------------------------------------------------------------- mixing
-def build_soundtrack(duration, music_mood, music_seed, voice_events, sfx_events, music_segments=None, duck_amount=0.55, music_gain=0.33, music_offset=0.0):
+def build_soundtrack(duration, music_mood, music_seed, voice_events, sfx_events, music_segments=None, duck_amount=0.55, music_gain=0.33, music_offset=0.0, places=()):
     """voice_events: list of (t, who, text). sfx_events: list of (t, kind[, gain]).
     Returns (stereo float32 array, {who: per-sample envelope})."""
     n = int(duration * SR)
@@ -595,9 +615,10 @@ def build_soundtrack(duration, music_mood, music_seed, voice_events, sfx_events,
     # (it used to follow every syllable and pump), the voices get a little room around them (dry TTS sounded
     # pasted on), and the stereo width no longer comes from a 12 ms delay on one side (on a phone speaker, which
     # plays both sides as one, that delay made the music sound hollow and phasey).
-    duck = 1 - duck_amount * duck_envelope(voice)
+    talk_env = duck_envelope(voice)
+    duck = 1 - duck_amount * talk_env
     voice = voice + 0.07 * room(voice)
-    mono = mus * music_gain * duck + voice * 0.95 + fx
+    mono = mus * music_gain * duck + voice * 0.95 + fx + ambience_track(n, places) * (1 - 0.45 * talk_env)
     side = 0.18 * music_gain * duck * _decorrelate(mus)  # width that cancels out exactly in mono
     mix, right = soft_clip(mono + side), soft_clip(mono - side)
     stereo = np.stack([mix, right], axis=1).astype(np.float32)
@@ -606,6 +627,78 @@ def build_soundtrack(duration, music_mood, music_seed, voice_events, sfx_events,
         e = lowpass(v, 18)
         envs[k] = np.clip(e / 0.35, 0, 1)
     return stereo, envs
+
+
+# ------------------------------------------------------------------ the places' own sound (Dec 15)
+OUT_PLACES = ("meadow", "park", "garden", "jungle", "street", "snow", "party_outdoor")
+
+
+def _bird(rng):
+    """One little bird phrase: 2-6 quick whistled notes that glide up or down (all synthesized, no recordings)."""
+    base = rng.uniform(2600, 4600)
+    glide = rng.uniform(-0.28, 0.35)
+    k = int(rng.integers(2, 7))
+    d, gap = rng.uniform(0.05, 0.13), rng.uniform(0.03, 0.09)
+    out = np.zeros(int((k * (d + gap) + 0.1) * SR))
+    for i in range(k):
+        m = int(d * SR)
+        u = np.arange(m) / m
+        f = base * (1 + glide * u + 0.05 * np.sin(2 * np.pi * u * rng.uniform(1, 3))) * (1 + 0.04 * (i % 2))
+        note = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.sin(np.pi * u) ** 1.5
+        add_at(out, note * rng.uniform(0.6, 1.0), i * (d + gap))
+    return out
+
+
+def ambience(kind, dur, seed=1):
+    """A quiet bed of the place's own sound: a breeze and birds outdoors, crickets at night, rain, waves; indoors
+    almost nothing. Without it the voices stood in an empty, dead silence between the notes of the music."""
+    n = int(dur * SR)
+    rng = np.random.default_rng(seed)
+    t = np.arange(n) / SR
+    air = lowpass(rng.standard_normal(n), 420)
+    air /= np.sqrt(np.mean(air ** 2)) + 1e-9
+    swell = 0.65 + 0.35 * np.sin(2 * np.pi * t / 7.3 + seed) * np.sin(2 * np.pi * t / 4.1 + 1.3 * seed)
+    if kind in OUT_PLACES:
+        out = air * swell * 0.0045
+        if kind != "snow":
+            far = np.zeros(n)
+            x = rng.uniform(0.3, 1.5)
+            while x < dur - 0.8:
+                add_at(far, _bird(rng) * rng.uniform(0.35, 1.0), x)
+                x += rng.uniform(1.4, 4.2)
+            out = out + lowpass(0.45 * far + 0.75 * room(far), 6500) * (0.010 if kind == "street" else 0.016)
+        return out
+    if kind == "night":
+        chirp = np.sin(2 * np.pi * 4300 * t) * np.clip(np.sin(2 * np.pi * 26 * t), 0, 1) ** 2 * np.clip(np.sin(2 * np.pi * 0.9 * t) * 3 - 1, 0, 1)
+        return air * swell * 0.003 + chirp * 0.006
+    if kind == "rain":
+        r = bandpass(rng.standard_normal(n), 700, 7000)
+        return r / (np.sqrt(np.mean(r ** 2)) + 1e-9) * 0.012
+    if kind == "beach":
+        w = lowpass(rng.standard_normal(n), 1400)
+        return w / (np.sqrt(np.mean(w ** 2)) + 1e-9) * 0.014 * (0.35 + 0.65 * np.sin(np.pi * t / 5.5) ** 4)
+    return air * 0.0014
+
+
+def ambience_track(n, places, fade=0.5):
+    """The beds of all scenes one after the other; scenes in the same kind of place run on, changes are cross-faded."""
+    out = np.zeros(n)
+    runs = []
+    for t0, t1, kind in places:
+        fam = "out" if kind in OUT_PLACES else ("in" if kind not in ("night", "rain", "beach") else kind)
+        if runs and runs[-1][3] == fam:
+            runs[-1][1] = t1
+        else:
+            runs.append([t0, t1, kind, fam])
+    for i, (t0, t1, kind, _) in enumerate(runs):
+        a = max(0.0, t0 - fade / 2)
+        bed = ambience(kind, t1 + fade / 2 - a, seed=11 + i)
+        m = min(len(bed) // 2, int(fade * SR))
+        if m > 1:
+            r = np.sin(np.linspace(0, np.pi / 2, m)) ** 2
+            bed[:m] *= r; bed[-m:] *= r[::-1]
+        add_at(out, bed, a)
+    return out[:n]
 
 
 # ------------------------------------------------------------------ smooth mixing (Dec 13)

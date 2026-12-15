@@ -393,7 +393,7 @@ class CardActor:
         self._bend(ang, dx, dz, skirt)
         lo, hi, per = SWING[self.key]
         for i, o_ in enumerate(self.arms):  # 0 = left in the picture
-            a = (st.get("arm_l" if i == 0 else "arm_r", 0.35) - 0.35) * per * (0.5 if act == "clap" else 1.0)
+            a = (st.get("arm_l" if i == 0 else "arm_r", 0.35) - 0.35) * per
             # small natural movements: a breath, and hands that talk along while they act
             a += (0.5 + 0.5 * math.sin(T * 1.3 + ph0 + i * 2.1)) * 0.09 * hi + 0.3 * hi * st.get("_tell", 0.0) * (0.5 + 0.5 * math.sin(T * 2.9 + ph0 + i * 1.4))
             a = hi * math.tanh(a / hi) if a > 0 else max(lo, a)
