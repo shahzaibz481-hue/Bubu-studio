@@ -23,7 +23,7 @@ jobs:
             sudo sed -i "s#azure.archive.ubuntu.com#archive.ubuntu.com#g" /etc/apt/sources.list /etc/apt/sources.list.d/*.sources 2>/dev/null || true  # a stuck Azure mirror: use the main one
           done
           mkdir -p ~/.fonts && cp fonts/*.ttf ~/.fonts/ && fc-cache -f
-      - run: pip install -q -r requirements.txt && python tools/sample20.py plan out/sample
+      - run: pip install -q -r requirements.txt && python tools/talk_sample.py plan out/sample
       - uses: actions/upload-artifact@v4
         with: { name: plan, path: out/, retention-days: 2 }
   render:
@@ -74,6 +74,6 @@ jobs:
         with: { name: plan, path: out }
       - uses: actions/download-artifact@v4
         with: { pattern: "frames-*", path: frames, merge-multiple: true }
-      - run: python tools/sample20.py join out/sample frames out/sample.mp4
+      - run: python tools/talk_sample.py join out/sample frames out/sample.mp4
       - env: { GH_TOKEN: "${{ github.token }}" }
         run: gh release create "sample-20s-${{ github.run_id }}" out/sample.mp4 --title "Sample 20 s" --notes "Sample only, not posted" --prerelease --target "${{ github.sha }}"
