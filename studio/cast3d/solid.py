@@ -1,0 +1,415 @@
+"""The two children as real solid 3D figures, made in our own code from the owner's model sheet (15 Dec 2026, owner: "har taraf
+se photo hai, coding aisi karo ke animation real lage", no paid tools, no outside AI).
+
+The outlines of the front, side and back pictures give every slice of the body its width and depth; the pictures
+themselves are laid on the surface (front on the front, side on the sides, back on the back), so they look like the owner's
+art from every side. build(key) -> list of parts: dict(name, v, f, uv (front/side/back per vertex), w (the three weights), bone...)."""
+import os
+
+import numpy as np
+from PIL import Image
+from scipy import ndimage as nd
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SHEET = os.path.join(os.path.dirname(os.path.dirname(HERE)), "docs", "cast", "sheet")
+ASSETS = os.path.join(HERE, "assets")
+# heights (fraction from the top) of the same body points in the card picture and in the sheet's side / back pictures
+LAND = {"mama": dict(card=(0, .225, .341, .672, .927, 1), side=(0, .221, .343, .650, .946, 1), back=(0, .221, .340, .650, .954, 1)),
+        "munna": dict(card=(0, .037, .236, .363, .552, .838, .909, 1), side=(0, .069, .236, .346, .517, .769, .900, 1),
+                      back=(0, .054, .236, .346, .517, .769, .896, 1))}
+AXIS = {"mama": 250, "munna": 284}  # the body's axis in the side picture (pixels of 1400 a figure)
+FACING = {"mama": -1, "munna": 1}   # the side picture looks left / right
+# the head without ears and loose hair: (height, half width), fractions of the figure's height
+HEAD = {"mama": ((0.0, 0.0), (.012, .06), (.03, .098), (.064, .128), (.114, .150), (.165, .146), (.215, .124), (.245, .115), (.276, .107), (.306, .086), (.328, .052), (.345, 0.0)),
+        "munna": ((.035, 0.0), (.044, .066), (.055, .094), (.081, .124), (.122, .147), (.174, .154), (.226, .144), (.257, .126), (.298, .117), (.329, .096), (.352, .058), (.367, 0.0))}
+EAR = {"mama": dict(y=.252, x=.124, r=(.020, .024, .036), d=.058), "munna": dict(y=.266, x=.130, r=(.018, .022, .033), d=.040)}
+
+
+def load(p):
+    return np.asarray(Image.open(p).convert("RGBA")).astype(np.float32) / 255
+
+
+def bleed(a, drop=None, rim=2):
+    """Colours carried outward over the transparent part, so the surface never picks up the backdrop at an outline."""
+    m = nd.binary_erosion(a[..., 3] > 0.9, iterations=rim)
+    if drop is not None:  # things that do not belong to the surface (the hands that hang in front of the skirt)
+        m &= ~drop
+    _, (iy, ix) = nd.distance_transform_edt(~m, return_indices=True)
+    rgb = a[iy, ix, :3]
+    out = np.where(m[..., None], a[..., :3], nd.gaussian_filter(rgb, (3, 3, 0)))
+    return out
+
+
+def zmap(key, view, fy):
+    L = LAND[key]
+    return np.interp(fy, L["card"], L[view])
+
+
+class Views:
+    def __init__(self, key):
+        self.key = key
+        self.card = load(os.path.join(ASSETS, f"card_{key}_torso.png"))
+        self.ch, self.cw = self.card.shape[0], self.card.shape[1]
+        self.side, self.back = load(os.path.join(SHEET, f"{key}_side.png")), load(os.path.join(SHEET, f"{key}_back.png"))
+        self.aspect = self.cw / self.ch
+
+    def depth(self, fy, lo=None, hi=None):
+        """(front, back) reach of the side picture at card height fy, in figure heights; forward = negative y."""
+        m = self.side[..., 3] > 0.5
+        out = []
+        for q in np.atleast_1d(fy):
+            r = int(np.clip(zmap(self.key, "side", q) * 1399, 0, 1399))
+            xs = np.nonzero(m[r])[0]
+            if not len(xs):
+                out.append((0.0, 0.0)); continue
+            d = (xs - AXIS[self.key]) * FACING[self.key] / 1400.0
+            out.append((-d.max(), -d.min()))
+        return np.array(out)
+
+    def width(self, img, fy):
+        m = img[..., 3] > 0.5
+        out = []
+        for q in np.atleast_1d(fy):
+            xs = np.nonzero(m[int(np.clip(q * (m.shape[0] - 1), 0, m.shape[0] - 1))])[0]
+            out.append(((xs.min() / self.cw - .5) * self.aspect, (xs.max() / self.cw - .5) * self.aspect) if len(xs) else (0, 0))
+        return np.array(out)
+
+    def uv(self, v):
+        """Picture coordinates of points v (x, y, z) in the three views (u, v from the bottom left)."""
+        fy = 1 - v[:, 2]
+        F = np.stack([v[:, 0] / self.aspect + .5, 1 - fy], 1)
+        sw, bw = self.side.shape[1], self.back.shape[1]
+        S = np.stack([(AXIS[self.key] - v[:, 1] * FACING[self.key] * 1400) / sw, 1 - zmap(self.key, "side", fy)], 1)
+        bx = np.nonzero((self.back[..., 3] > .5)[1100:1200].any(0))[0]
+        B = np.stack([((bx.min() + bx.max()) / 2 - v[:, 0] * 1400) / bw, 1 - zmap(self.key, "back", fy)], 1)
+        return F, S, B
+
+
+def loft(zs, xc, a, yc, b, n=72, p=2.25):
+    """Rings (superellipses) stacked from top to bottom, closed at both ends."""
+    th = np.linspace(0, 2 * np.pi, n, endpoint=False)
+    c, s = np.cos(th), np.sin(th)
+    X = np.sign(c) * np.abs(c) ** (2 / p)
+    Y = np.sign(s) * np.abs(s) ** (2 / p)
+    v = np.concatenate([np.stack([xc[i] + a[i] * X, yc[i] + b[i] * Y, np.full(n, zs[i])], 1) for i in range(len(zs))])
+    f = []
+    for i in range(len(zs) - 1):
+        for j in range(n):
+            k = (j + 1) % n
+            f.append((i * n + j, i * n + k, (i + 1) * n + k, (i + 1) * n + j))
+    t, u = len(v), len(v) + 1
+    v = np.concatenate([v, [[xc[0], yc[0], zs[0]], [xc[-1], yc[-1], zs[-1]]]])
+    m = (len(zs) - 1) * n
+    f += [(t, (j + 1) % n, j, j) for j in range(n)] + [(u, m + j, m + (j + 1) % n, m + (j + 1) % n) for j in range(n)]
+    return v, [tuple(dict.fromkeys(q))[::-1] for q in f]  # wound so that the faces look outward
+
+
+def puff(mask, aspect_w, step=3, flat=1.0, cap=None):
+    """A flat outline blown up to a round body (arms, hands, the bow): thickest along its middle line."""
+    m = nd.binary_fill_holes(mask)
+    m = np.pad(m, 4)
+    dt = nd.distance_transform_edt(m)
+    R = nd.maximum_filter(dt, size=int(2 * dt.max()) | 1)
+    R = nd.gaussian_filter(np.where(m, R, 0), 6) / np.maximum(1e-3, nd.gaussian_filter(m.astype(float), 6))
+    # the local limb radius: the largest distance found within reach of this point
+    loc = dt.copy()
+    for _ in range(int(dt.max()) + 2):
+        loc = np.where(m, np.maximum(loc, nd.maximum_filter(loc, 3) * (nd.maximum_filter(loc, 3) >= dt)), 0)
+        if _ > 14:
+            break
+    R = np.maximum(dt, nd.gaussian_filter(loc, 3))
+    if cap:
+        R = np.minimum(R, cap)
+    d = np.minimum(dt, R)
+    h = flat * np.sqrt(np.maximum(0, d * (2 * R - d)))
+    h = nd.gaussian_filter(h, 1.2) * (dt > 0)
+    H, W = m.shape
+    ys, xs = np.arange(0, H, step), np.arange(0, W, step)
+    ok = m[np.ix_(ys, xs)]
+    idx = -np.ones(ok.shape, int); idx[ok] = np.arange(ok.sum())
+    gy, gx = np.meshgrid(ys, xs, indexing="ij")
+    px, py, hh = gx[ok].astype(float), gy[ok].astype(float), h[np.ix_(ys, xs)][ok]
+    nb = nd.binary_erosion(ok, structure=np.ones((3, 3)))  # rim points have no thickness
+    hh = np.where(nb[ok], hh, 0)
+    f = []
+    q = ok[:-1, :-1] & ok[1:, :-1] & ok[:-1, 1:] & ok[1:, 1:]
+    A, B_, C_, D = idx[:-1, :-1][q], idx[:-1, 1:][q], idx[1:, 1:][q], idx[1:, :-1][q]
+    n = len(px)
+    f += list(zip(A, D, C_, B_)) + list(zip(A + n, B_ + n, C_ + n, D + n))
+    P = np.concatenate([np.stack([px - 4, -hh, py - 4], 1), np.stack([px - 4, hh, py - 4], 1)])
+    # one skin: the rim points of both halves are the same points; then smoothed (the outline comes in steps)
+    rim = np.nonzero(~nb[ok])[0]
+    to = np.arange(2 * n); to[rim + n] = rim
+    f = [tuple(dict.fromkeys(int(to[t]) for t in k)) for k in f]
+    f = [k for k in f if len(k) > 2]
+    e = np.concatenate([np.array([(k[i], k[(i + 1) % len(k)]) for k in f for i in range(len(k))])])
+    e = np.concatenate([e, e[:, ::-1]])
+    deg = np.maximum(1, np.bincount(e[:, 0], minlength=2 * n))[:, None]
+    for it in range(6):
+        Q = np.stack([np.bincount(e[:, 0], P[e[:, 1], c], minlength=2 * n) for c in range(3)], 1) / deg
+        k_ = .6 if it % 2 == 0 else -.5  # smooths without shrinking
+        P = np.where(np.bincount(e[:, 0], minlength=2 * n)[:, None] > 0, P + k_ * (Q - P), P)
+    return P, f
+
+
+def _step(a, b, x):
+    u = np.clip((x - a) / (b - a), 0, 1)
+    return u * u * (3 - 2 * u)
+
+
+def cloth(key, a):
+    """The card picture with everything dropped that is not the dress / the hoodie and shirt."""
+    hsv = np.asarray(Image.fromarray((a[..., :3] * 255).astype("uint8")).convert("HSV")).astype(int)
+    h, s_, v_ = hsv[..., 0], hsv[..., 1], hsv[..., 2]
+    if key == "munna":
+        bad = (v_ < 135) | ((h < 30) & (s_ > 45))
+    else:
+        bad = ((h < 30) | (h > 240)) & (s_ > 50) | ((v_ < 70) & (s_ < 120)) | ((h > 130) & (h < 175) & (s_ < 150) & (v_ < 150))
+    return nd.binary_dilation(nd.binary_opening(bad, iterations=2), iterations=4)
+
+
+def normals(v, f):
+    n = np.zeros_like(v)
+    for k in f:
+        a, b, c = v[k[0]], v[k[1]], v[k[2]]
+        w = np.cross(b - a, c - a)
+        if len(k) == 4:
+            w = w + np.cross(c - a, v[k[3]] - a)
+        for i in k:
+            n[i] += w
+    return n / np.maximum(1e-9, np.linalg.norm(n, axis=1))[:, None]
+
+
+def sm(x, s):
+    return nd.gaussian_filter1d(np.asarray(x, float), s, mode="nearest")
+
+
+def build(key):
+    V = Views(key)
+    parts = []
+
+    def add(name, v, f, views="FSB", tex=None, uv=None):
+        n = normals(v, f)
+        F, S, B = V.uv(v)
+        if name in ("skirt", "trunk") or name.startswith("leg"):  # cloth: less stretching where the surface turns away
+            c = (v[:, 0].max() + v[:, 0].min()) / 2
+            for k_, y_ in enumerate(np.unique(np.round(v[:, 2], 5))):
+                r = np.abs(v[:, 2] - y_) < 2e-5
+                a_ = max(1e-4, np.abs(v[r, 0] - c).max())
+                q = np.clip((v[r, 0] - c) / a_, -1, 1)
+                q2 = (.55 * q + .45 * np.arcsin(q) / (np.pi / 2)) * .95
+                F[r, 0] = (c + a_ * q2) / V.aspect + .5
+                B[r, 0] = B[r, 0] + (q - q2) * a_ * 1400 / V.back.shape[1]
+        if name == "hips":
+            B[:, 0] = .5 + (B[:, 0] - .5) * .7  # (the hands hang beside the pockets in the back picture)
+        w = np.stack([np.maximum(0, -n[:, 1]), np.abs(n[:, 0]) * 0.9, np.maximum(0, n[:, 1])], 1) ** 2.6
+        w[:, 0] += .35 * np.abs(n[:, 2]) ** 2  # tops and soles: the front picture
+        for i, k in enumerate("FSB"):
+            if k not in views:
+                w[:, i] = 0
+        if name == "head":  # by the direction round the head: the face is the front picture's alone (the side picture's eye
+            # must not show beside it), the side picture starts in front of the ear
+            th = np.degrees(np.abs(np.arctan2(v[:, 0], -(v[:, 1] - V.ymid))))
+            q_ = 1 - v[:, 2]
+            more = (26 * (1 - _step(.235, .275, q_))) if key == "munna" else 22 * (1 - _step(.17, .21, q_))  # the fringe reaches further round
+            f_ = 1 - _step(46 + more, 62 + more, th); b_ = _step(112, 140, th)
+            top = _step(.06, .02, 1 - v[:, 2] - HEAD[key][0][0])
+            w = np.stack([f_, (1 - f_) * (1 - b_), b_], 1) * (1 - .0 * top)[:, None]
+        w = (w + 1e-6 * np.array([k in views for k in "FSB"])) 
+        w /= w.sum(1)[:, None]
+        parts.append(dict(name=name, v=v, f=f, uv=(uv if uv is not None else F, S, B), w=w, tex=tex))
+    # ---- head
+    H = np.array(HEAD[key])
+    fy = np.linspace(H[0, 0], H[-1, 0], 64)
+    # rings closer together at the round ends
+    t = np.linspace(0, np.pi, 64); fy = H[0, 0] + (H[-1, 0] - H[0, 0]) * (1 - np.cos(t)) / 2
+    a = np.interp(fy, H[:, 0], H[:, 1]); a = np.maximum(sm(a, 1.5), 0.0); a[0] = a[-1] = 0.002
+    d = V.depth(np.clip(fy, H[0, 0] + .006, H[-1, 0] - .010))
+    fr, bk = sm(d[:, 0], 4), sm(d[:, 1], 4)
+    if key == "munna":  # behind her the long hair runs on: the skull itself is round
+        bk = np.minimum(bk, np.interp(fy, (.035, .08, .16, .25, .32, .367), (.07, .125, .145, .13, .10, .05)))
+    rnd = np.clip(a / max(a.max(), 1e-6) * 1.9, 0, 1) ** .9
+    mid = (fr + bk) / 2
+    b = (bk - fr) / 2 * rnd
+    v, f = loft(1 - fy, np.zeros(64), a, mid, np.maximum(b, .002))
+    # a small nose
+    ny, nr = (.262, .012) if key == "mama" else (.278, .011)
+    g = np.exp(-((v[:, 0] / nr) ** 2 + ((1 - v[:, 2] - ny) / nr) ** 2)) * (v[:, 1] < mid.mean())
+    v[:, 1] -= .012 * g
+    V.ymid = float(np.median(mid))
+    add("head", v, f)
+    parts[-1]["ymid"] = V.ymid
+    e = EAR[key]
+    for sd in (-1, 1):
+        u = np.linspace(0, np.pi, 14)
+        zz = e["r"][2] * np.cos(u)
+        v, f = loft(1 - e["y"] + zz, np.full(14, sd * e["x"]), np.maximum(e["r"][0] * np.sin(u), 1e-3), np.full(14, e["d"]), np.maximum(e["r"][1] * np.sin(u), 1e-3), n=20, p=2)
+        add(f"ear{sd}", v, f, "FS")
+    if key == "mama":  # the loose tufts of his hair: the outlines of the front and the side picture as thin leaves in the head
+        for nm, im, ax in (("tuftF", V.card, 0), ("tuftS", V.side, 1)):
+            hs = np.asarray(Image.fromarray((im[..., :3] * 255).astype("uint8")).convert("HSV")).astype(int)
+            yy = np.arange(im.shape[0])[:, None] / im.shape[0]
+            m = (im[..., 3] > .6) & (hs[..., 2] < 135) & (yy < .30) & ((hs[..., 0] < 40) | (hs[..., 0] > 225))
+            m = nd.binary_closing(m, iterations=3)
+            hx = (np.arange(im.shape[1])[None, :] / V.cw - .5) * V.aspect if ax == 0 else (np.arange(im.shape[1])[None, :] - AXIS[key]) * FACING[key] / 1400
+            if ax == 0:  # only what stands out beyond the round head, nothing that pokes through the fringe
+                m &= (np.abs(hx) > .78 * np.interp(yy, H[:, 0], H[:, 1])) | (yy < .04)
+            else:
+                m &= (hx < .0) & ((hx < -.07) | (yy < .05))
+            lab, n = nd.label(m)
+            m = nd.sum(m, lab, range(n + 1))[lab] * m > 300
+            pv, f = puff(m, None, step=4 if ax else 3, flat=.30, cap=14 * im.shape[0] / 1000)
+            if ax == 0:
+                v = np.stack([(pv[:, 0] / V.cw - .5) * V.aspect, pv[:, 1] / V.ch + V.ymid * .6, 1 - pv[:, 2] / V.ch], 1)
+                add(nm, v, f, "F")
+            else:
+                v = np.stack([pv[:, 1] / 1400, (AXIS[key] - pv[:, 0]) * FACING[key] / 1400, 1 - np.interp(pv[:, 2] / 1400, LAND[key]["side"], LAND[key]["card"])], 1)
+                if FACING[key] < 0:
+                    pass
+                add(nm, v, [q[::-1] for q in f], "S")
+    # ---- trunk
+    fy = np.linspace(*((.335, .668) if key == "mama" else (.350, .560)), 40)
+    wd = V.width(V.card, fy) if key == "mama" else None
+    if key == "mama":
+        a0 = np.interp(fy, (.335, .365, .40, .50, .60, .655, .676), (.060, .088, .112, .108, .112, .118, .112))
+        d = V.depth(np.clip(fy, .372, .66)); fr, bk = sm(d[:, 0], 3), sm(d[:, 1], 3)
+    else:
+        a0 = np.interp(fy, (.350, .378, .41, .47, .56), (.038, .070, .098, .094, .096))
+        fr = np.interp(fy, (.350, .40, .47, .56), (-.035, -.055, -.065, -.070)); bk = np.interp(fy, (.35, .40, .56), (.045, .06, .065))
+    del wd
+    v, f = loft(1 - fy, np.zeros(40), a0, (fr + bk) / 2, (bk - fr) / 2, p=2.6)
+    if key == "mama":  # the white shirt ends a little above the hoodie's hem
+        k_ = (1 - _step(.045, .062, np.abs(v[:, 0]))) * (v[:, 1] < 0)
+        v[:, 2] = np.maximum(v[:, 2], (1 - .668) + .030 * k_)
+    add("trunk", v, f, "FB", tex="cloth")
+    if key == "mama":  # the seat of the jeans between the two legs
+        v, f = loft(1 - np.linspace(.60, .712, 14), np.zeros(14), np.interp(np.linspace(0, 1, 14), (0, .7, 1), (.104, .106, .05)), np.full(14, .012), np.interp(np.linspace(0, 1, 14), (0, .7, 1), (.070, .072, .04)), p=2.4)
+        add("hips", v, f, "B", tex="hips")
+    v, f = loft(1 - np.linspace(.32, .40, 6), np.zeros(6), np.full(6, .042), np.full(6, .0), np.full(6, .040), n=32, p=2)
+    add("neck", v, f, "F")
+    if key == "munna":
+        fy = np.linspace(.545, .838, 36)
+        wd = V.width(V.card, fy); d = V.depth(np.clip(fy, .56, .833))
+        a0 = sm((wd[:, 1] - wd[:, 0]) / 2, 2); a0 = np.minimum(a0, np.interp(fy, (.545, .60, .70, .838), (.097, .135, .19, .232)))
+        v, f = loft(1 - fy, np.zeros(36), a0, sm(d.mean(1), 4) * 0 + np.interp(fy, (.545, .838), (0, -.012)), sm((d[:, 1] - d[:, 0]) / 2, 4) * np.interp(fy, (.545, .62), (.75, 1)), p=2.1)
+        add("skirt", v, [q for q in f if len(v) - 1 not in q], "FB", tex="cloth")  # open at the bottom
+        # long hair: from behind the ears down the back
+        fy = np.linspace(.10, .585, 56)
+        bw = np.array([np.ptp(np.nonzero(V.back[int(zmap(key, "back", q) * 1399), :, 3] > .5)[0]) / 2800 for q in fy])
+        hw = np.minimum(sm(bw, .8), np.interp(fy, (.10, .16, .25, .33, .42, .50, .55, .575, .585), (.10, .150, .182, .206, .226, .232, .21, .15, .06)))
+        back = sm(-((np.array([np.nonzero(V.side[int(zmap(key, "side", q) * 1399), :, 3] > .5)[0].min() for q in fy]) - AXIS[key]) / 1400.0), 3)
+        front = np.interp(fy, (.10, .25, .36, .45, .585), (.045, .035, .045, .062, .075))
+        v, f = loft(1 - fy, np.zeros(56), hw, (front + back) / 2, np.maximum(.01, (back - front) / 2), p=2.3)
+        add("hair", v, f)
+    # ---- legs and shoes
+    for i, sd in ((0, -1), (1, 1)):
+        import json
+        bx = json.load(open(os.path.join(ASSETS, "card_rig.json")))[key]["legs"][i]["box"]
+        L = np.zeros((V.ch, V.cw, 4), np.float32)
+        im = load(os.path.join(ASSETS, f"card_{key}_leg{i}.png"))
+        oy, ox = round(bx[1] * V.ch), round(bx[0] * V.cw)
+        L[oy:oy + im.shape[0], ox:ox + im.shape[1]] = im[:V.ch - oy, :V.cw - ox]
+        top, cuff = (.63, .925) if key == "mama" else (.76, .912)
+        fy = np.linspace(top, cuff, 34)
+        wd = V.width(L, np.clip(fy, .70 if key == "mama" else .845, cuff - .004))
+        xc, a0 = sm(wd.mean(1), 3), sm((wd[:, 1] - wd[:, 0]) / 2, 2)
+        d = V.depth(np.clip(fy, .74 if key == "mama" else .85, cuff - .01)); yc, b0 = sm(d.mean(1), 4), sm((d[:, 1] - d[:, 0]) / 2, 3)
+        b0 = np.minimum(b0, a0 * 1.25)
+        v, f = loft(1 - fy, xc, a0, yc, b0, n=40, p=2.2)
+        add(f"leg{i}", v, f, "FB", tex=f"leg{i}")
+        fy = np.concatenate([np.linspace(cuff - .012, .955, 12), np.linspace(.96, .992, 12)])
+        wd = V.width(L, np.clip(fy, cuff + .004, .985)); d = V.depth(np.clip(fy, cuff + .004, .985))
+        xc, a0 = sm(wd.mean(1), 2), sm((wd[:, 1] - wd[:, 0]) / 2, 1.5)
+        fr, bk = sm(d[:, 0], 1.5), sm(d[:, 1], 1.5)
+        v, f = loft(1 - fy, xc, a0, (fr + bk) / 2, (bk - fr) / 2, n=48, p=2.3)
+        add(f"shoe{i}", v, f, "FSB", tex=f"leg{i}")
+    # ---- arms (from the A-pose picture) and the bow
+    A = load(os.path.join(SHEET, f"{key}_apose.png")); K = 2
+    P = int(0.2 * V.ch * K); off = (P, P // 4)
+    body = np.zeros(A.shape[:2], bool)
+    cm = nd.zoom(V.card[..., 3] > .5, 2, order=0)
+    body[off[1]:off[1] + cm.shape[0], off[0]:off[0] + cm.shape[1]] = cm[:A.shape[0] - off[1], :A.shape[1] - off[0]]
+    for i, sd in ((0, -1), (1, 1)):
+        j = __import__("json").load(open(os.path.join(ASSETS, "card_rig.json")))[key]["sleeves"][i]["pivot"]
+        sx, sy = off[0] + j[0] * V.cw * K, off[1] + j[1] * V.ch * K
+        m = arm_mask(key, i, A, V, off, K)
+        pv, f = puff(m, None, step=5)
+        x = ((pv[:, 0] - off[0]) / (V.cw * K) - .5) * V.aspect
+        z = 1 - (pv[:, 2] - off[1]) / (V.ch * K)
+        v = np.stack([x, pv[:, 1] / (V.ch * K), z], 1)
+        uv = np.stack([pv[:, 0] / A.shape[1], 1 - pv[:, 2] / A.shape[0]], 1)
+        add(f"arm{i}", v, f, "F", tex="apose", uv=uv)
+        parts[-1]["shoulder"] = ((sx - off[0]) / (V.cw * K) * V.aspect - .5 * V.aspect, 1 - (sy - off[1]) / (V.ch * K))
+    if key == "munna":
+        c = V.card; hsv = np.asarray(Image.fromarray((c[..., :3] * 255).astype("uint8")).convert("HSV")).astype(int)
+        yy, xx = np.mgrid[0:V.ch, 0:V.cw]
+        m = (c[..., 3] > .5) & (hsv[..., 0] > 215) & (hsv[..., 1] > 50) & (hsv[..., 2] > 130) & (xx < .40 * V.cw) & (yy < .215 * V.ch)
+        m = nd.binary_closing(nd.binary_opening(m, iterations=1), iterations=3)
+        lab, n = nd.label(m); m = lab == 1 + int(np.argmax(nd.sum(m, lab, range(1, n + 1))))
+        pv, f = puff(m, None, step=3, flat=.7)
+        v = np.stack([(pv[:, 0] / V.cw - .5) * V.aspect, pv[:, 1] / V.ch - .045, 1 - pv[:, 2] / V.ch], 1)
+        add("bow", v, f, "F")
+    return V, parts
+
+
+def arm_mask(key, i, A, V, off, K):
+    """The arm's outline in the A-pose picture: sleeve and forearm laid down the same way tools/apose.py does."""
+    import json
+    import sys
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(HERE)), "tools"))
+    import apose
+    up, fo = apose.UP[key]
+    rig, arms = json.load(open(os.path.join(ASSETS, "card_rig.json")))[key], json.load(open(os.path.join(ASSETS, "card_arms.json")))[key]
+    full = (A.shape[1], A.shape[0])
+    W, H = V.cw * K, V.ch * K
+
+    def put(n, b):
+        im = Image.open(os.path.join(ASSETS, f"card_{key}_{n}.png")).convert("RGBA")
+        l = Image.new("RGBA", full); l.paste(im.resize((im.width * K, im.height * K), Image.LANCZOS), (off[0] + round(b[0] * W), off[1] + round(b[1] * H)))
+        return l
+    s, a = rig["sleeves"][i], arms[i]
+    sg = -1 if i == 0 else 1
+    f = put(f"arm{i}", a["box"]).rotate(sg * fo, center=(off[0] + a["elbow"][0] * W, off[1] + a["elbow"][1] * H))
+    f.alpha_composite(put(f"sleeve{i}", s["box"]))
+    f = f.rotate(sg * up, center=(off[0] + s["pivot"][0] * W, off[1] + s["pivot"][1] * H))
+    m = np.asarray(f)[..., 3] > 128
+    m = nd.binary_opening(nd.binary_closing(np.pad(m, 12), iterations=6)[12:-12, 12:-12], iterations=3)
+    lab, n = nd.label(m)
+    return lab == 1 + int(np.argmax(nd.sum(m, lab, range(1, n + 1))))
+
+
+def hands(a, y0):
+    """Skin-coloured pixels below row y0 (fraction): the hanging hands and forearms in the sheet's side and back pictures."""
+    hsv = np.asarray(Image.fromarray((a[..., :3] * 255).astype("uint8")).convert("HSV")).astype(int)
+    yy = np.arange(a.shape[0])[:, None] / a.shape[0]
+    m = ((hsv[..., 0] < 24) | (hsv[..., 0] > 246)) & (hsv[..., 1] > 45) & (hsv[..., 1] < 170) & (hsv[..., 2] > 130) & (yy > y0) & (yy < .88)
+    return nd.binary_dilation(nd.binary_opening(m, iterations=3), iterations=12)
+
+
+def no_eye(key, a):
+    """The side picture without its own eye, brow and mouth (the front picture has them already): plain cheek there."""
+    a = a.copy()
+    h, w = a.shape[:2]
+    yy, xx = np.mgrid[0:h, 0:w]
+    d = (xx - AXIS[key]) * FACING[key] / 1400
+    y = yy / h
+    cheek = a[(d > 0) & (d < .05) & (y > .27) & (y < .30) & (a[..., 3] > .9)][:, :3]
+    skin = np.median(cheek[(cheek[:, 0] > .75)], axis=0)
+    e0 = .040 if key == "munna" else .026  # (the hair at the temple stays)
+    k = _step(e0, e0 + .012, d) * _step(.188, .205, y) * (1 - _step(.335, .345, y))
+    a[..., :3] = a[..., :3] * (1 - k[..., None]) + skin * k[..., None]
+    return a
+
+
+def gaps(a):
+    """Light grey spots between the strands at the top of the hair: the old backdrop shining through."""
+    hsv = np.asarray(Image.fromarray((a[..., :3] * 255).astype("uint8")).convert("HSV")).astype(int)
+    yy = np.arange(a.shape[0])[:, None] / a.shape[0]
+    return nd.binary_dilation((yy < .17) & (hsv[..., 1] < 75) & (hsv[..., 2] > 95), iterations=3)
+
+
+def not_jeans(a):
+    """Hand and backdrop colours at the rim of the cut-out trouser legs (above the cuff)."""
+    hsv = np.asarray(Image.fromarray((a[..., :3] * 255).astype("uint8")).convert("HSV")).astype(int)
+    yy = np.arange(a.shape[0])[:, None] / a.shape[0]
+    return nd.binary_dilation((yy < .90) & ((hsv[..., 0] < 110) | (hsv[..., 1] < 60)) & (a[..., 3] > .1), iterations=4)

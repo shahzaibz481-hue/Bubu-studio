@@ -116,3 +116,12 @@ Known gaps: face lines near the eyelids, pale colours, the dress shape. Not yet 
   arms (shoulder, elbow) and legs (hip, knee, ankle). Walks follow the ground covered (no sliding feet), faces turn and look
   up and down, jumps crouch and land softly, hands really clap, wave and talk along. `BUBU_PUPPET=0` goes back to the cards.
 * Limits: still seen from the front; a child walking sideways turns the face, not the whole body.
+
+## Solid 3D children (15 Dec 2026, night; from the owner's model sheet, `docs/cast/sheet/`)
+
+* `solid.py` builds real 3D figures in our own code: the outlines of the front, side and back pictures give the shape, the
+  pictures are laid on the surface. `solid_actor.py` gives them bones (elbows and knees worked out from where hands and feet
+  go), `faces3d.py` the expressions (smile, sad, surprised, cross, laughing, blinking). No AI model, no paid tool.
+* They turn toward where they walk, steps follow the ground, hands reach, clap, go to the cheeks; the head looks at the speaker.
+* `BUBU_SOLID=0`: the jointed pictures (`puppet.py`); `BUBU_PUPPET=0`: the flat cards.
+* Needs: tools/make_cards.py, make_arms.py, make_rig.py, sheet_views.py, apose.py (only when the pictures change).
