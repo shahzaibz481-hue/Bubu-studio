@@ -161,7 +161,7 @@ class CardActor:
         self.card = _quad(f"card_{key}", cw, ch)
         self.card.parent = self.body
         self.card.data.materials.append(_image_mat(f"card_{key}_m", os.path.join(ASSETS, f"card_{key}.png")))
-        self.card.visible_shadow = False
+        self.card.visible_shadow = True  # Dec 15: the sun throws their real outline on the grass behind them
         self.parts = {}
         for nm, (p, fx, fy, fw, fh) in sprites.items():
             o = _quad(f"card_{key}_{nm}", fw * cw, fh * ch, bottom=-fh * ch / 2)  # centred on itself: scales in place
@@ -171,7 +171,7 @@ class CardActor:
             o.visible_shadow = False
             self.parts[nm] = o
         # a soft round shadow on the ground under the feet
-        self.shadow = _quad(f"card_{key}_shadow", cw * 0.85, cw * 0.32, cx=0.0, bottom=-cw * 0.16)
+        self.shadow = _quad(f"card_{key}_shadow", cw * 1.15, cw * 0.62, cx=0.0, bottom=-cw * 0.33)
         self.shadow.rotation_euler = (math.radians(90), 0, 0)
         self.shadow.location = (0, 0, 0.01)
         self.shadow.parent = self.root
@@ -198,7 +198,9 @@ class CardActor:
         dist = nt.nodes.new("ShaderNodeVectorMath"); dist.operation = "DISTANCE"; dist.inputs[1].default_value = (0.5, 0.5, 0.0)
         amt = nt.nodes.new("ShaderNodeMapRange")
         amt.inputs["From Min"].default_value = 0.0; amt.inputs["From Max"].default_value = 0.5
-        amt.inputs["To Min"].default_value = 0.5; amt.inputs["To Max"].default_value = 0.0
+        amt.interpolation_type = "SMOOTHSTEP"
+        amt.inputs["To Min"].default_value = 0.85;  # Dec 15: darker right under the shoes (they seemed to float)
+        amt.inputs["To Max"].default_value = 0.0
         amt.clamp = True
         trans = nt.nodes.new("ShaderNodeBsdfTransparent")
         dark = nt.nodes.new("ShaderNodeBsdfDiffuse"); dark.inputs["Color"].default_value = (0.02, 0.02, 0.02, 1)

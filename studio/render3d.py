@@ -180,36 +180,46 @@ def empty(name, loc=(0, 0, 0), parent=None):
     return o
 
 
+def _made(name, fill, loc=(0, 0, 0), rot=(0, 0, 0), smooth=True):
+    """Dec 15: a new object from a bmesh recipe. The same shapes as Blender's "add ..." operators, which redraw the whole
+    scene on every call (0.1 s each: a place took 5-10 s to build, on every machine, for every video)."""
+    import bmesh
+    bm = bmesh.new()
+    fill(bmesh.ops, bm)
+    for f in bm.faces:
+        f.smooth = smooth
+    me = bpy.data.meshes.new(name)
+    bm.to_mesh(me)
+    bm.free()
+    o = bpy.data.objects.new(name, me)
+    bpy.context.scene.collection.objects.link(o)
+    o.location, o.rotation_euler = loc, rot
+    bpy.context.view_layer.objects.active = o  # (some callers go on with bpy.context.object)
+    return o
+
+
 def ball(name, r, loc=(0, 0, 0), scale=(1, 1, 1), parent=None, material=None, seg=24):
-    bpy.ops.mesh.primitive_uv_sphere_add(radius=r, location=loc, segments=seg, ring_count=max(8, seg // 2))
-    o = bpy.context.object
+    o = _made(name, lambda op, bm: op.create_uvsphere(bm, u_segments=seg, v_segments=max(8, seg // 2), radius=r), loc)
     o.scale = scale
-    bpy.ops.object.shade_smooth()
     return _new(o, name, parent, material)
 
 
 def box(name, size, loc=(0, 0, 0), parent=None, material=None, bevel=0.04, rot=(0, 0, 0)):
-    bpy.ops.mesh.primitive_cube_add(size=1, location=loc, rotation=rot)
-    o = bpy.context.object
-    o.scale = size
+    def fill(op, bm):
+        op.create_cube(bm, size=1.0)
+        if bevel:  # the size goes into the mesh, so the rounded edges are even on all sides
+            for v in bm.verts:
+                v.co.x *= size[0]; v.co.y *= size[1]; v.co.z *= size[2]
+    o = _made(name, fill, loc, rot, smooth=bool(bevel))
     if bevel:
-        bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
         md = o.modifiers.new("b", "BEVEL"); md.width = bevel; md.segments = 3
-        bpy.ops.object.shade_smooth()
+    else:
+        o.scale = size
     return _new(o, name, parent, material)
 
 
 def cyl(name, r, depth, loc=(0, 0, 0), parent=None, material=None, rot=(0, 0, 0), r2=None, verts=32):
-    if r2 is None:
-        bpy.ops.mesh.primitive_cylinder_add(radius=r, depth=depth, location=loc, rotation=rot, vertices=verts)
-    else:
-        bpy.ops.mesh.primitive_cone_add(radius1=r, radius2=r2, depth=depth, location=loc, rotation=rot, vertices=verts)
-    o = bpy.context.object
-    bpy.ops.object.shade_smooth()
-    try:
-        o.data.shade_auto_smooth = True
-    except Exception:
-        pass
+    o = _made(name, lambda op, bm: op.create_cone(bm, cap_ends=True, segments=verts, radius1=r, radius2=r if r2 is None else r2, depth=depth), loc, rot)
     return _new(o, name, parent, material)
 
 
@@ -885,6 +895,102 @@ class Sets:
         _MATS[key] = m
         return m
 
+    @staticmethod
+    def leaf_card_mat(tone, far=False):
+        """Dec 15: single leaves: every leaf its own shade of the tree's greens (Random Per Island), sunny top, deeper
+        underside. far: only glows (distant, soft in the lens blur), so it needs no light or shadow rays."""
+        key = ("leafcards", tone, far)
+        if key in _MATS:
+            return _MATS[key]
+        cols = Sets.LEAF_TONES[True if tone == "dark" else tone]
+        m = bpy.data.materials.new(f"leafcards_{tone}{'_far' if far else ''}"); m.use_nodes = True
+        nt = m.node_tree; b = nt.nodes["Principled BSDF"]
+        geo = nt.nodes.new("ShaderNodeNewGeometry"); sep = nt.nodes.new("ShaderNodeSeparateXYZ")
+        tc = nt.nodes.new("ShaderNodeTexCoord"); nt.links.new(tc.outputs["Object"], sep.inputs["Vector"])
+        a = nt.nodes.new("ShaderNodeMath"); a.operation = "MULTIPLY_ADD"; a.inputs[1].default_value = 0.42; a.inputs[2].default_value = 0.3
+        nt.links.new(sep.outputs["Z"], a.inputs[0])  # crown space: about -0.6 (underside) .. 0.7 (top)
+        c = nt.nodes.new("ShaderNodeMath"); c.operation = "MULTIPLY_ADD"; c.inputs[1].default_value = 0.55
+        nt.links.new(geo.outputs["Random Per Island"], c.inputs[0]); nt.links.new(a.outputs[0], c.inputs[2])
+        ramp = nt.nodes.new("ShaderNodeValToRGB")
+        ramp.color_ramp.elements[0].color = hexc(cols[0]); ramp.color_ramp.elements[0].position = 0.1
+        ramp.color_ramp.elements[1].color = hexc(cols[2]); ramp.color_ramp.elements[1].position = 0.95
+        e = ramp.color_ramp.elements.new(0.5); e.color = hexc(cols[1])
+        nt.links.new(c.outputs[0], ramp.inputs["Fac"])
+        if far:
+            em = nt.nodes.new("ShaderNodeEmission"); em.inputs["Strength"].default_value = FAR_GLOW * 0.8
+            nt.links.new(ramp.outputs["Color"], em.inputs["Color"])
+            nt.links.new(em.outputs[0], nt.nodes["Material Output"].inputs["Surface"]); nt.nodes.remove(b)
+        else:
+            b.inputs["Roughness"].default_value = 0.6
+            nt.links.new(ramp.outputs["Color"], b.inputs["Base Color"])
+            nt.links.new(ramp.outputs["Color"], b.inputs["Emission Color"]); b.inputs["Emission Strength"].default_value = 0.22
+        no_light(m)
+        m.diffuse_color = hexc(cols[1])
+        _MATS[key] = m
+        return m
+
+    def leaf_crown(self, variant, tone, far=False):
+        """Dec 15: a crown of real leaves like the tree in the official picture (the crowns were smooth green balls):
+        the old clumps, darker and a little smaller, stay as the inside; leaves are strewn over their outer surface.
+        Every leaf's shading normal points out of the crown, so the light falls softly over the whole tree."""
+        if not hasattr(self, "_leafcrowns"):
+            self._leafcrowns = {}
+        k = (variant, tone, far)
+        if k in self._leafcrowns:
+            return self._leafcrowns[k]
+        from mathutils import Vector
+        base = self.crown_mesh(variant, tone="dark" if tone == "dark" else tone, far=far)
+        r = random.Random(1311 + variant)
+        verts, faces, mi, nrm = [], [], [], []
+        for v in base.vertices:
+            verts.append(tuple(v.co * 0.955)); nrm.append(tuple(v.normal))
+        for f in base.polygons:
+            faces.append(tuple(f.vertices)); mi.append(0)
+        polys = [f for f in base.polygons if f.center.length > 0.42 and f.normal.dot(f.center.normalized()) > 0.25]
+        for j in range(620 if far else 2100):
+            f = r.choice(polys)
+            blossom = tone == "blossom" and r.random() < 0.3
+            out = (f.center.normalized() + f.normal * 0.6).normalized()
+            p = f.center + Vector((r.uniform(-1, 1), r.uniform(-1, 1), r.uniform(-1, 1))) * 0.045 + f.normal * r.uniform(0.0, 0.035)
+            up = (out + Vector((r.uniform(-1, 1), r.uniform(-1, 1), r.uniform(-1, 1))) * 0.5).normalized()  # the leaf's face
+            tip = Vector((r.uniform(-1, 1), r.uniform(-1, 1), r.uniform(-1.3, 0.4)))  # leaves hang a little
+            tip = (tip - up * tip.dot(up))
+            if tip.length < 0.05:
+                continue
+            tip.normalize(); sd = tip.cross(up)  # wound so that the face looks out of the crown (the other way round it is black)
+            L = (r.uniform(0.055, 0.085) if far else r.uniform(0.05, 0.08)) * (0.85 if blossom else 1.0)
+            w = L * 0.5
+            i0 = len(verts)
+            if blossom:  # a little five-petalled flower
+                n_ = tuple((out + up * 0.45).normalized()); col = 2 if r.random() < 0.4 else 3
+                pp = p + out * 0.03
+                for q in range(5):
+                    a0 = q / 5 * math.tau
+                    d0, d1, d2 = (tip * math.cos(a0 + d) + sd * math.sin(a0 + d) for d in (-0.42, 0.0, 0.42))
+                    i0 = len(verts)
+                    verts += [tuple(pp), tuple(pp + d0 * L * 0.75), tuple(pp + d1 * L + up * L * 0.2), tuple(pp + d2 * L * 0.75)]
+                    nrm += [n_] * 4
+                    faces.append((i0, i0 + 3, i0 + 2, i0 + 1)); mi.append(col)
+                continue
+            pts = (p - tip * L, p - tip * L * 0.1 + sd * w + up * L * 0.18, p + tip * L, p - tip * L * 0.1 - sd * w + up * L * 0.18)
+            verts += [tuple(q) for q in pts]
+            n_ = (out + up * 0.45).normalized()
+            nrm += [tuple(n_)] * 4
+            faces += [(i0, i0 + 1, i0 + 2), (i0, i0 + 2, i0 + 3)]
+            mi += [1] * 2
+        me = bpy.data.meshes.new(f"leafcrown{variant}{tone}{'f' if far else ''}")
+        me.from_pydata(verts, [], faces)
+        glow = 0.8 if far else 0.1
+        for m_ in (self.leaf_mat(tone="dark" if tone == "dark" else ("green" if tone == "blossom" else tone), far=far), self.leaf_card_mat("green" if tone == "blossom" else tone, far),
+                   mat("#FFD3E6", 0.6, emit=glow), mat("#FF7DB4", 0.6, emit=glow)):
+            me.materials.append(no_light(m_))
+        me.polygons.foreach_set("material_index", mi)
+        me.polygons.foreach_set("use_smooth", [True] * len(faces))
+        me.update()
+        me.normals_split_custom_set_from_vertices(nrm)
+        self._leafcrowns[k] = me
+        return me
+
     def crown_mesh(self, variant, dark=False, tone=None, far=False):
         """A rounded, bumpy tree crown made of many leaf clumps (shared by all trees: instances are cheap).
         Dec 14: three layers of smaller clumps (was one ring of big balls: the trees looked like green clay blobs
@@ -915,7 +1021,7 @@ class Sets:
         for j, (ang, lean) in enumerate(((0.6, 0.55), (-0.7, 0.5))):  # two branches reaching into the crown
             cyl(f"{n}_br{j}", 0.055 * h / 3, h * 0.28, (x + math.sin(ang) * 0.12 * h / 3, y, h * 0.56), None, bark,
                 rot=(0, ang, 0), r2=0.03 * h / 3, verts=10)
-        crown = inst(f"{n}_crown", self.crown_mesh(self.rng.randrange(3), dark, tone), (x, y, h * 0.74), self.rng.uniform(0, math.tau), h * 0.52)
+        crown = inst(f"{n}_crown", self.leaf_crown(self.rng.randrange(3), tone or ("dark" if dark else "green")), (x, y, h * 0.74), self.rng.uniform(0, math.tau), h * 0.52)
         crown.scale = (h * 0.52 * self.rng.uniform(0.95, 1.12), h * 0.52, h * 0.52 * self.rng.uniform(0.92, 1.05))
 
     def treeline(self, n, rows=(20.0, 25.5), x0=-30.0, x1=30.0, step=5.2):
@@ -933,7 +1039,7 @@ class Sets:
                 tone = tones[(k * 3 + row) % len(tones)]
                 xx, yy = x + self.rng.uniform(-0.8, 0.8), y + self.rng.uniform(-1.5, 1.5)
                 inst(f"{n}_ft{k}", self._far_trunk, (xx, yy, 0), 0.0, 1.0).scale = (h / 3, h / 3, h * 0.6)
-                c = inst(f"{n}_fc{k}", self.crown_mesh(k % 2, tone=tone, far=True), (xx, yy, h * 0.78), self.rng.uniform(0, math.tau), 1.0)
+                c = inst(f"{n}_fc{k}", self.leaf_crown(k % 2, tone, far=True), (xx, yy, h * 0.78), self.rng.uniform(0, math.tau), 1.0)
                 c.scale = (h * 0.6 * self.rng.uniform(0.95, 1.25), h * 0.55, h * 0.5 * self.rng.uniform(0.9, 1.1))
                 x += step * self.rng.uniform(0.8, 1.25)
                 k += 1
@@ -946,9 +1052,10 @@ class Sets:
                 ball(f"{n}_f{k}", 0.06, (x + self.rng.uniform(-w * 0.5, w * 0.5), y - w * 0.3, w * self.rng.uniform(0.2, 0.5)), (1, 1, 1), None, mat(flower, 0.5), seg=8)
 
     def cloud(self, n, x, y, z, s=1.0):
-        for k in range(4):
-            ball(f"{n}_c{k}", s * self.rng.uniform(0.6, 0.9), (x + (k - 1.5) * s * 0.8, y, z + self.rng.uniform(-0.2, 0.2) * s), (1, 0.6, 0.75), None,
-                 mat("#FFFFFF", 0.9, emit=0.35), seg=14)
+        # Dec 15: big puffs in the middle, small ones at the sides, all on one flat base (it was a string of equal beads)
+        for k, (dx, dz, r_) in enumerate(((-1.5, 0.0, 0.5), (-0.8, 0.22, 0.75), (0.05, 0.45, 1.0), (0.9, 0.2, 0.78), (1.6, 0.0, 0.5), (0.4, 0.0, 0.8), (-0.5, 0.0, 0.7))):
+            ball(f"{n}_c{k}", s * r_ * self.rng.uniform(0.9, 1.1), (x + dx * s, y + (k % 2) * 0.3, z + dz * s), (1.05, 0.6, 0.8), None,
+                 mat("#FFFFFF", 0.9, emit=0.35), seg=18)
 
     def ground(self, n, color, size=80, color2=None, planks=False):
         bpy.ops.mesh.primitive_plane_add(size=size, location=(0, size / 2 - 12, 0))
@@ -1064,7 +1171,7 @@ class Sets:
         mix2 = nt.nodes.new("ShaderNodeMix"); mix2.data_type = "FLOAT"; mix2.inputs["Factor"].default_value = 0.4
         nt.links.new(off.outputs[0], mix2.inputs["A"]); nt.links.new(mid.outputs["Fac"], mix2.inputs["B"])
         ramp = nt.nodes.new("ShaderNodeValToRGB")  # deeper shade, the lawn's green, sunny light green
-        ramp.color_ramp.elements[0].color = hexc("#2A9A33"); ramp.color_ramp.elements[0].position = 0.3
+        ramp.color_ramp.elements[0].color = hexc("#2F8727"); ramp.color_ramp.elements[0].position = 0.3
         ramp.color_ramp.elements[1].color = hexc(c2); ramp.color_ramp.elements[1].position = 0.7
         e = ramp.color_ramp.elements.new(0.5); e.color = hexc(c1)
         nt.links.new(mix2.outputs["Result"], ramp.inputs["Fac"])
@@ -1117,6 +1224,66 @@ class Sets:
         _MATS[key] = m
         return m
 
+    def path(self, n, x, w, y0=-14.0, y1=26.0):
+        """Dec 15: a garden path with soft, wavy edges that runs on past the camera (it was a plank-like box that
+        stopped in a straight line in front of the children)."""
+        N = 320
+        vs, fs = [], []
+        ph = self.rng.uniform(0, 6)
+        for j in range(N + 1):
+            y = y0 + (y1 - y0) * j / N
+            for sd in (-1, 1):
+                wob = 0.11 * math.sin(y * 1.7 + ph + sd * 2.1) + 0.06 * math.sin(y * 4.3 + ph * 2 + sd)
+                vs.append((x + sd * (w / 2 + wob), y, 0.008))
+        for j in range(N):
+            a = 2 * j
+            fs.append((a, a + 1, a + 3, a + 2))
+        me = bpy.data.meshes.new(n); me.from_pydata(vs, [], fs); me.update()
+        o = bpy.data.objects.new(n, me); bpy.context.scene.collection.objects.link(o)
+        me.materials.append(self.path_mat())
+        return o
+
+    def grass_tufts(self, n, count, area, avoid=(), seed=0):
+        """Dec 15: real blades of grass standing on the lawn (tufts, thicker along the paths' edges), like the official
+        picture. One small mesh shared by every tuft. avoid: (x0, x1) strips left bare (paths)."""
+        if not hasattr(self, "_tuft"):
+            r = random.Random(41)
+            vs, fs, nr = [], [], []
+            for _ in range(34):
+                a, d = r.uniform(0, math.tau), min(0.26, abs(r.gauss(0, 0.15)))
+                bx, by = math.cos(a) * d * 1.5, math.sin(a) * d
+                h = r.uniform(0.11, 0.2) * (1.15 - d)
+                la = r.uniform(0, math.tau); lean = r.uniform(0.02, 0.09)
+                wa = r.uniform(-0.7, 0.7); w = r.uniform(0.011, 0.019)
+                dx, dy = math.cos(wa) * w, math.sin(wa) * w
+                mx, my = bx + math.cos(la) * lean * 0.35, by + math.sin(la) * lean * 0.35
+                i0 = len(vs)
+                vs += [(bx - dx, by - dy, 0), (bx + dx, by + dy, 0), (mx + dx * 0.7, my + dy * 0.7, h * 0.6), (mx - dx * 0.7, my - dy * 0.7, h * 0.6),
+                       (bx + math.cos(la) * lean, by + math.sin(la) * lean, h)]
+                fs += [(i0, i0 + 1, i0 + 2, i0 + 3), (i0 + 3, i0 + 2, i0 + 4)]
+                nr += [(0.0, -0.35, 0.94)] * 5  # lit like the lawn they stand on
+            me = bpy.data.meshes.new("tuft"); me.from_pydata(vs, [], fs)
+            me.polygons.foreach_set("use_smooth", [True] * len(fs)); me.update()
+            me.normals_split_custom_set_from_vertices(nr)
+            m = bpy.data.materials.new("tuft"); m.use_nodes = True
+            nt = m.node_tree; b = nt.nodes["Principled BSDF"]; b.inputs["Roughness"].default_value = 0.8
+            geo = nt.nodes.new("ShaderNodeNewGeometry"); ramp = nt.nodes.new("ShaderNodeValToRGB")
+            ramp.color_ramp.elements[0].color = hexc("#338426"); ramp.color_ramp.elements[1].color = hexc("#86BE40")
+            nt.links.new(geo.outputs["Random Per Island"], ramp.inputs["Fac"]); nt.links.new(ramp.outputs["Color"], b.inputs["Base Color"])
+            nt.links.new(ramp.outputs["Color"], b.inputs["Emission Color"]); b.inputs["Emission Strength"].default_value = 0.12
+            no_light(m); me.materials.append(m)
+            self._tuft = me
+        r = random.Random(900 + seed)  # its own dice: the flowers and trees stay where they were
+        for k in range(count):
+            for _ in range(8):
+                x, y = r.uniform(area[0], area[1]), r.uniform(area[2], area[3])
+                if avoid and r.random() < 0.4:  # along the edge of a path
+                    a = r.choice(avoid); x = r.choice((a[0] - r.uniform(0.18, 0.4), a[1] + r.uniform(0.18, 0.4)))
+                if not any(a[0] < x < a[1] for a in avoid):
+                    o = inst(f"{n}_{k}", self._tuft, (x, y, 0), r.uniform(-0.4, 0.4), r.uniform(0.7, 1.25))
+                    o.visible_shadow = o.visible_diffuse = o.visible_glossy = False  # thin blades: only seen, never in the light's way (render time)
+                    break
+
     def stones(self, n, x, y0, y1, count=14):
         """Little rounded stones along the edge of a path (the official picture has them)."""
         if not hasattr(self, "_stone"):
@@ -1125,7 +1292,7 @@ class Sets:
             y = y0 + (y1 - y0) * (k + self.rng.uniform(0.0, 0.6)) / count
             inst(f"{n}_st{k}", self._stone, (x + self.rng.uniform(-0.15, 0.15), y, 0.02), self.rng.uniform(0, math.tau), self.rng.uniform(0.12, 0.24))
 
-    def hills(self, n, c1="#7ED957", c2="#5CC74A"):
+    def hills(self, n, c1="#8CCB4A", c2="#6DB83E"):
         for i in range(6):
             ball(f"{n}_hill{i}", 1, (-30 + i * 12, 28, -2), (11, 4, 4.2 + self.rng.uniform(0, 1.5)), None, mat(c1 if i % 2 else c2, 0.9), seg=24)
 
@@ -1157,6 +1324,10 @@ class Sets:
             if (abs(x) < 5.5 and -1.5 < y < 1.2) or (path and abs(x) < 1.8):  # not where the kids stand, not on the path
                 continue
             col = cols[c % len(cols)]
+            if not hasattr(self, "_clump"):  # Dec 15: a little cushion of leaves: the flowers used to hover over the grass
+                self._clump = parts_mesh("clump", [("ball", (dx, dy, 0.0), (0.2, 0.16, 0.15), 0, 0.0) for dx, dy in ((-0.2, 0), (0.2, 0.04), (0, -0.08), (0, 0.1))],
+                                         [tex_mat("#2F8F35", "#5BBF45", 5.0, 0.8)], seg=(10, 7))
+            inst(f"{n}_cl{c}", self._clump, (x, y + 0.08, 0.05), (c * 1.7) % 3.0, 1.15)
             for k in range(self.rng.randint(3, 6)):
                 inst(f"{n}_fl{i}", self.flower_mesh(col), (x + self.rng.uniform(-0.35, 0.35), y + self.rng.uniform(-0.25, 0.25), 0.3 + self.rng.uniform(-0.06, 0.08)),
                      self.rng.uniform(-0.5, 0.5), self.rng.uniform(1.1, 1.6), rx=1.0)
@@ -1202,11 +1373,13 @@ class Sets:
         box(n + "_wall", (w, 3.0, h), (x, y + 1.5, h / 2), None, tex_mat("#F7C796", "#F2B882", 1.2, 0.9), bevel=0.05)
         tiles = bpy.data.materials.new(n + "_tiles"); tiles.use_nodes = True
         nt = tiles.node_tree; b = nt.nodes["Principled BSDF"]; b.inputs["Roughness"].default_value = 0.7
-        tc = nt.nodes.new("ShaderNodeTexCoord"); wv = nt.nodes.new("ShaderNodeTexWave")
-        wv.wave_type = "BANDS"; wv.bands_direction = "Y"; wv.inputs["Scale"].default_value = 7.0
+        tc = nt.nodes.new("ShaderNodeTexCoord"); wv = nt.nodes.new("ShaderNodeTexBrick")  # Dec 15: rows of single tiles
+        wv.offset = 0.5; wv.inputs["Scale"].default_value = 1.0; wv.inputs["Brick Width"].default_value = 0.42; wv.inputs["Row Height"].default_value = 0.27
+        wv.inputs["Mortar Size"].default_value = 0.022; wv.inputs["Mortar Smooth"].default_value = 0.6; wv.inputs["Bias"].default_value = 0.0
+        wv.inputs["Color1"].default_value = (0.35,) * 3 + (1,); wv.inputs["Color2"].default_value = (1, 1, 1, 1); wv.inputs["Mortar"].default_value = (0, 0, 0, 1)
         ramp = nt.nodes.new("ShaderNodeValToRGB")
-        ramp.color_ramp.elements[0].color = hexc("#B8492A"); ramp.color_ramp.elements[1].color = hexc("#E9774A")
-        nt.links.new(tc.outputs["Object"], wv.inputs["Vector"]); nt.links.new(wv.outputs["Fac"], ramp.inputs["Fac"])
+        ramp.color_ramp.elements[0].color = hexc("#8E3420"); ramp.color_ramp.elements[1].color = hexc("#E0683E")
+        nt.links.new(tc.outputs["Object"], wv.inputs["Vector"]); nt.links.new(wv.outputs["Color"], ramp.inputs["Fac"])
         nt.links.new(ramp.outputs["Color"], b.inputs["Base Color"])
         nt.links.new(ramp.outputs["Color"], b.inputs["Emission Color"]); b.inputs["Emission Strength"].default_value = 0.15  # no dark underside from low angles
         no_light(tiles)
@@ -1398,7 +1571,7 @@ class Sets:
             m = bpy.data.materials.new("rug"); m.use_nodes = True
             nt = m.node_tree; b = nt.nodes["Principled BSDF"]; b.inputs["Roughness"].default_value = 0.95
             tc = nt.nodes.new("ShaderNodeTexCoord"); wv = nt.nodes.new("ShaderNodeTexWave")
-            wv.wave_type = "RINGS"; wv.wave_profile = "SAW"; wv.inputs["Scale"].default_value = 0.5; wv.inputs["Distortion"].default_value = 0.0
+            wv.wave_type = "RINGS"; wv.rings_direction = "Z"; wv.wave_profile = "SAW"; wv.inputs["Scale"].default_value = 0.5; wv.inputs["Distortion"].default_value = 0.0
             ramp = nt.nodes.new("ShaderNodeValToRGB"); ramp.color_ramp.interpolation = "CONSTANT"
             cols = ("#FF6FAE", "#FFD23F", "#7FD3FF", "#9EE29A", "#B48CFF")
             ramp.color_ramp.elements[0].color = hexc(cols[0]); ramp.color_ramp.elements[1].position = 0.8; ramp.color_ramp.elements[1].color = hexc(cols[4])
@@ -1421,7 +1594,7 @@ class Sets:
     # Dec 9: sunny, colourful outdoor places like the owner's official picture (gradient sky, textured grass,
     # wooden fences, flower beds, a cottage)
     SKY_TOP, SKY_LOW = "#1A72F0", "#6FC3FF"  # Dec 10: a clear blue sky (the glowing panel looked pale with the old pair)
-    GRASS, GRASS2 = "#3FB83A", "#6CD34A"
+    GRASS, GRASS2 = "#4C9F2C", "#88C243"  # Dec 15: sunny yellow-green like the official picture (was a minty green)
     TREE_TONES = ("green", "blossom", "lime", "green", "dark", "blossom")  # Dec 14: not every tree the same green
 
     def _meadow(self, n):
@@ -1429,7 +1602,7 @@ class Sets:
         for i, (x, y) in enumerate(((-6.2, 3.5), (6.5, 4.0), (-10, 9), (11, 10), (-2.5, 14), (3.5, 16))):
             self.tree(f"{n}_t{i}", x, y, 3.6 + (0.8 if y > 8 else 0), tone=self.TREE_TONES[i])
         self.treeline(n + "_tl")
-        self.flowers(n, 160)
+        self.flowers(n, 160); self.grass_tufts(n + "_gt", 260, (-9, 9, -3.2, 6.5), seed=3)
         self.flower_bed(n + "_fb", -12, -4.5, 2.4); self.flower_bed(n + "_fb2", 4.5, 12, 2.6)
         # Dec 13: the middle of the meadow was an empty green sheet behind the kids (every vertical Short): a band of
         # flower mounds and flower clumps behind them, a few bushes, like the flowery garden in the official picture
@@ -1449,7 +1622,7 @@ class Sets:
             box(f"{n}_bback{side}", (1.6, 0.1, 0.5), (side * 6.5, 3.45, 0.9), None, mat("#C9803F", 0.7))
             for lx in (-0.65, 0.65):
                 box(f"{n}_bleg{side}{lx}", (0.08, 0.4, 0.5), (side * 6.5 + lx, 3.2, 0.25), None, mat("#5A3E2B", 0.6), bevel=0.01)
-        box(n + "_path", (3.0, 30, 0.01), (0, 10, 0.005), None, self.path_mat(), bevel=0)
+        self.path(n + "_path", 0, 3.0); self.grass_tufts(n + "_gt", 260, (-9, 9, -3.2, 6), avoid=((-1.62, 1.62),), seed=1)
         self.fence(n + "_fn", -14, 14, 2.7, gap=(-1.7, 1.7))
         self.stones(n + "_sl", -1.55, 2.9, 14, 10); self.stones(n + "_sr", 1.55, 2.9, 14, 10)
         self.flower_bed(n + "_fb", -12, -2.2, 2.3, density=7); self.flower_bed(n + "_fb2", 2.2, 12, 2.3, density=7)
@@ -1458,7 +1631,7 @@ class Sets:
     def _garden(self, n):
         self.ground(n + "_g", self.GRASS, color2=self.GRASS2); self.sky(n, self.SKY_TOP, low=self.SKY_LOW, clouds=True); self.hills(n)
         self.cottage(n + "_house", -6.0, 4.2)
-        box(n + "_path", (2.6, 30, 0.01), (1.5, 14, 0.005), None, self.path_mat(), bevel=0)
+        self.path(n + "_path", 1.5, 2.6); self.grass_tufts(n + "_gt", 260, (-9, 9, -3.2, 6), avoid=((0.08, 2.92),), seed=2)
         self.fence(n + "_fn", -1.0, 14, 3.2, gap=(0.2, 2.8))
         self.stones(n + "_sl", 0.15, 3.4, 14, 10); self.stones(n + "_sr", 2.85, 3.4, 14, 10)
         self.flower_bed(n + "_fb", -10.5, -1.5, 3.3, density=8)
@@ -1598,8 +1771,22 @@ class Sets:
         for i in range(8):
             x = -8 + i * 2.3
             ball(f"{n}_bal{i}", 0.4, (x, 2.9, 2.8 + (i % 3) * 0.5), (1, 1, 1.2), None, mat(cols[i % len(cols)], 0.15, coat=1.0))
-        box(n + "_table", (3.0, 1.2, 0.1), (5.5, 2.4, 1.1), None, mat("#FFFFFF", 0.6))
-        cyl(n + "_cake", 0.5, 0.5, (5.5, 2.4, 1.4), None, mat("#FF8FB8", 0.6))
+        # Dec 15: a table with a cloth and a real birthday cake (it was a pink lump on a floating white board)
+        box(n + "_table", (3.0, 1.2, 0.1), (5.0, 2.4, 1.1), None, mat("#FFFFFF", 0.6))
+        box(n + "_cloth", (3.06, 1.26, 0.5), (5.0, 2.4, 0.88), None, mat("#7FD3FF", 0.85), bevel=0.04)
+        for lx in (-1.35, 1.35):
+            box(f"{n}_tleg{lx}", (0.12, 0.9, 0.8), (5.0 + lx, 2.4, 0.4), None, mat("#B97A45", 0.6), bevel=0.02)
+        cyl(n + "_plate", 0.68, 0.05, (5.0, 2.4, 1.18), None, mat("#FFFFFF", 0.2, coat=0.6))
+        for k, (r_, z_, c) in enumerate(((0.55, 1.38, "#FF7DB4"), (0.38, 1.72, "#FFE08A"))):
+            cyl(f"{n}_cake{k}", r_, 0.36, (5.0, 2.4, z_), None, mat(c, 0.6))
+            for j in range(12 - 3 * k):  # dabs of cream round the rim
+                a = j / (12 - 3 * k) * math.tau
+                ball(f"{n}_cr{k}_{j}", 0.085, (5.0 + math.cos(a) * r_ * 0.95, 2.4 + math.sin(a) * r_ * 0.95, z_ + 0.18), (1, 1, 0.8), None, mat("#FFFFFF", 0.5), seg=10)
+        for j in range(5):
+            a = j / 5 * math.tau + 0.3
+            cx, cy = 5.0 + math.cos(a) * 0.22, 2.4 + math.sin(a) * 0.2
+            cyl(f"{n}_cd{j}", 0.025, 0.26, (cx, cy, 2.03), None, mat(cols[j], 0.5), verts=10)
+            ball(f"{n}_fl{j}", 0.04, (cx, cy, 2.21), (1, 1, 1.7), None, mat("#FFC83D", 0.5, emit=3.0), seg=8)
 
     def _bathroom(self, n):
         self.room(n, "#D8F3FF", "#A8D8EA", window=False)
@@ -1687,20 +1874,23 @@ class Stage3D:
         sc.cycles.transmission_bounces = 0
         sc.cycles.volume_bounces = 0
         sc.cycles.transparent_max_bounces = 8  # stacked prop cards (a block tower) need more than 2
+        sc.cycles.use_light_tree = False  # Dec 15: four lamps need no light tree (measured: 12% less time, same picture)
         sc.cycles.use_fast_gi = True  # ambient-occlusion style bounce light: about 2x faster, looks the same here
         sc.cycles.fast_gi_method = "REPLACE"
         sc.cycles.ao_bounces_render = 1
         sc.cycles.caustics_reflective = sc.cycles.caustics_refractive = False
         sc.render.use_persistent_data = True
-        # studio-v2: film-like colours (AgX) instead of the flat, washed-out "Standard"
-        sc.view_settings.view_transform = "AgX"
-        for lk in ("AgX - Punchy", "Punchy", "AgX - Medium High Contrast", "None"):  # punchy: kids' colours stay bright
+        # Dec 15: "Khronos PBR Neutral" keeps every colour as it was painted (only the very brightest lights are rolled
+        # off): the children look exactly like the owner's pictures, white is white. AgX (studio-v2) greyed the whites
+        # and turned their fair skin orange once the saturation was pulled back up.
+        for vt, look, ex in (("Khronos PBR Neutral", "None", 0.0), ("AgX", "AgX - Punchy", 0.15)):
             try:
-                sc.view_settings.look = lk
-                break
+                sc.view_settings.view_transform = vt
+                sc.view_settings.look = look
             except TypeError:
-                pass
-        sc.view_settings.exposure = float(os.environ.get("BUBU_3D_EXPOSURE", "0.15"))  # owner: brighter, more colourful
+                continue
+            sc.view_settings.exposure = float(os.environ.get("BUBU_3D_EXPOSURE", ex))
+            break
         sc.render.image_settings.file_format = "JPEG"  # 5x smaller than PNG: the frames travel between GitHub jobs
         sc.render.image_settings.quality = 93
         world = bpy.data.worlds.new("w"); sc.world = world; world.use_nodes = True
@@ -2335,7 +2525,7 @@ class Stage3D:
         # Dec 9: warmer daylight like the owner's official picture (the blue sky light made skin look grey in the shade)
         self.bgnode.inputs[0].default_value = hexc("#22265E") if night else (hexc("#A8D8FF") if kind in OUTDOOR else hexc("#FFF4E0"))  # sky-blue above the sky panel (low camera angles)
         self.bgnode.inputs[1].default_value = 0.6 if night else 0.9
-        self.sun.data.energy = 1.6 if night else (4.6 if kind in OUTDOOR else 3.0)
+        self.sun.data.energy = 1.6 if night else (3.4 if kind in OUTDOOR else 3.0)
         self.sun.data.color = (0.7, 0.78, 1.0) if night else (1.0, 0.92, 0.78)
         self.fill.data.energy = 650 if night else (450 if kind in OUTDOOR else 320)  # studio-v2: less flat front light
         self.bgnode.inputs[1].default_value *= 0.7
@@ -2484,8 +2674,40 @@ class Stage3D:
             appear = max(0.02, min(1.0, tl / 0.2)) if pr.get("pop_in", True) else 1.0
             card.scale = (sz * appear,) * 3
             card.rotation_euler = (math.pi / 2 - math.radians(4), (tl * 4) if m == "spin" else 0, 0)
-        self.sc.render.filepath = path
+        # Dec 15: the first picture of a new place ends with a fresh render engine. In the 14 Dec test two of the 20
+        # machines lost a material when the park came back (black lawn, black sky) and kept it black to the end of the
+        # video: a black flash 1-2 times a second. The engine no longer lives across places, and every picture is checked.
+        r_ = self.sc.render
+        r_.use_persistent_data = self.cur_bg == getattr(self, "_bg_done", None)
+        self._bg_done = self.cur_bg
+        r_.filepath = path
         bpy.ops.render.render(write_still=True)
+        for again in range(2 if getattr(self, "_holes", 0) < 5 else 0):
+            if not path.endswith(".jpg") or not black_hole(path):
+                break
+            print(f"3d: black hole in {os.path.basename(path)}, rendering it again with a fresh engine", flush=True)
+            r_.use_persistent_data = False  # the first of these renders frees the damaged engine, the second has a new one
+            bpy.ops.render.render(write_still=True)
+        else:  # still black after both: it is really meant to be that dark; after five of those stop asking (time)
+            if path.endswith(".jpg") and black_hole(path):
+                self._holes = getattr(self, "_holes", 0) + 1
+
+
+def black_hole(path, share=0.004):
+    """True when part of a 3D picture is completely black (a material the renderer lost). Dark hair or a night sky never
+    makes whole blocks of exact black; the scan is a few milliseconds."""
+    from PIL import Image
+    try:
+        with Image.open(path) as im:
+            a = np.asarray(im.convert("RGB")).max(axis=2)
+    except OSError:
+        return True  # a broken file is made again too
+    G = 54  # the 14 Dec damaged frames scored 0.7-19% black blocks, 280 sound ones at most 0.07%
+    h, w = a.shape[0] // G * G, a.shape[1] // G * G
+    if not h or not w:
+        return False
+    blocks = a[:h, :w].reshape(G, h // G, G, w // G).max(axis=(1, 3))
+    return float((blocks <= 4).mean()) > share
 
 
 BLEND = 0.28  # seconds an action or mood change takes to ease in
@@ -2560,6 +2782,10 @@ def render_frames(story, fmt, frames_dir, first=0, last=None, scene_range=None, 
     return n
 
 
+# Dec 15: the Neutral view already keeps the painted colours: only a light lift (it was saturation 1.32 to repair AgX)
+GRADE = "eq=saturation=1.1:contrast=1.02,vibrance=intensity=0.1"
+
+
 def assemble(story, out_path, fmt, frames_dir, scene_range=None, crf=21):
     """Joins the 3D frames with the soundtrack and the full-size 2D overlay (words, sparkles, logo, transitions)."""
     r = engine.Renderer(story, fmt, scene_range, None)
@@ -2571,7 +2797,7 @@ def assemble(story, out_path, fmt, frames_dir, scene_range=None, crf=21):
     W, H = r.W, r.H
     cmd = ["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS3D), "-i", os.path.join(frames_dir, "f_%05d.jpg"),
            "-f", "rawvideo", "-pix_fmt", "bgra", "-s", f"{W}x{H}", "-r", str(FPS3D), "-i", "-", "-i", wav,
-           "-filter_complex", f"[0]scale={W}:{H}:flags=lanczos,eq=saturation=1.32:contrast=1.06,vibrance=intensity=0.2[b];[b][1]overlay=format=auto[v]",
+           "-filter_complex", f"[0]scale={W}:{H}:flags=lanczos,{GRADE}[b];[b][1]overlay=format=auto[v]",
            "-map", "[v]", "-map", "2:a", "-c:v", "libx264", "-preset", "veryfast", "-crf", str(crf), "-pix_fmt", "yuv420p",
            "-c:a", "aac", "-b:a", "192k", "-af", audio.MASTER_AF if mastered else "loudnorm=I=-15:TP=-1.5:LRA=11,aresample=48000,alimiter=limit=0.8:level=disabled", "-shortest", "-movflags", "+faststart", out_path]
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
@@ -2599,7 +2825,14 @@ def sheet(frames_dir, n, out_png, count=12, cols=4):
 
 
 def missing_frames(frames_dir, n):
-    return [i for i in range(n) if not os.path.exists(os.path.join(frames_dir, f"f_{i:05d}.jpg"))]
+    """Frames that are not there, or (Dec 15) that have a black hole: the finish job makes both again."""
+    ps = [os.path.join(frames_dir, f"f_{i:05d}.jpg") for i in range(n)]
+    gone = [i for i, p in enumerate(ps) if not os.path.exists(p)]
+    holes = [i for i, p in enumerate(ps) if os.path.exists(p) and black_hole(p)]
+    if len(gone) + len(holes) > n * 0.08:  # too many to make again here (or a story that is meant to be dark)
+        print(f"3d: {len(holes)} frames with black areas left as they are", flush=True)
+        holes = []
+    return sorted(gone + holes)
 
 
 def render(story, out_path, fmt="long", scene_range=None, size=None, crf=21, budget_s=None):
