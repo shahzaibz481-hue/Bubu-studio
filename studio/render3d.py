@@ -2809,11 +2809,13 @@ def black_hole(path, share=0.004):
     if float((blocks <= 4).mean()) > share:
         return True
     # Dec 15: a small thing can go black too (one trouser leg, two frames of 676): one solid patch of pure black
+    # (0-1 of 255: a lost leg has 0.2% and more of the picture at that level, Bobo's dark hair parting at most 0.04%;
+    # at 0-3 the hair counted as well and his close shots were rendered three times for nothing)
     from scipy import ndimage
     k = max(1, round(min(a.shape) / 200))
-    m = ndimage.binary_erosion(a <= 3, iterations=k)
+    m = ndimage.binary_erosion(a <= 1, iterations=k)
     lab, n = ndimage.label(m)
-    return n > 0 and float(ndimage.sum(m, lab, range(1, n + 1)).max()) > 0.0008 * a.size
+    return n > 0 and float(ndimage.sum(m, lab, range(1, n + 1)).max()) > 0.001 * a.size
 
 
 BLEND = 0.28  # seconds an action or mood change takes to ease in
@@ -2902,9 +2904,10 @@ def assemble(story, out_path, fmt, frames_dir, scene_range=None, crf=21):
     mastered = audio.master_loudness(wav) is not None  # Dec 10: two-pass loudness (YouTube level)
     n = int(round(r.total * FPS3D))
     W, H = r.W, r.H
+    # Dec 15: cairo's colours are already multiplied by their alpha; without undoing that a fading heart turned grey-black
     cmd = ["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS3D), "-i", os.path.join(frames_dir, "f_%05d.jpg"),
            "-f", "rawvideo", "-pix_fmt", "bgra", "-s", f"{W}x{H}", "-r", str(FPS3D), "-i", "-", "-i", wav,
-           "-filter_complex", f"[0]scale={W}:{H}:flags=lanczos,{GRADE}[b];[b][1]overlay=format=auto[v]",
+           "-filter_complex", f"[0]scale={W}:{H}:flags=lanczos,{GRADE}[b];[1]format=gbrap,unpremultiply=inplace=1[o];[b][o]overlay=format=auto[v]",
            "-map", "[v]", "-map", "2:a", "-c:v", "libx264", "-preset", "veryfast", "-crf", str(crf), "-pix_fmt", "yuv420p",
            "-c:a", "aac", "-b:a", "192k", "-af", audio.MASTER_AF if mastered else "loudnorm=I=-15:TP=-1.5:LRA=11,aresample=48000,alimiter=limit=0.8:level=disabled", "-shortest", "-movflags", "+faststart", out_path]
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
