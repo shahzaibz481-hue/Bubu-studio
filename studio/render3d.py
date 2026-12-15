@@ -1970,7 +1970,8 @@ class Stage3D:
                 from cast3d import card_actor, scan_actor
                 if card_actor.available(look["cast3d"]) and os.environ.get("BUBU_CARD", "1") != "0":
                     # 9 Dec 2026 (owner: "need best videos"): the owner's own pictures as actors in the 3D sets
-                    self.actors[nm] = card_actor.CardActor(look["cast3d"], tmp)
+                    from cast3d import puppet  # Dec 15: the same pictures with joints (shoulders, elbows, hips, knees)
+                    self.actors[nm] = (puppet.PuppetActor if puppet.available(look["cast3d"]) else card_actor.CardActor)(look["cast3d"], tmp)
                 elif scan_actor.available(look["cast3d"]) and os.environ.get("BUBU_SCAN", "1") != "0":
                     self.actors[nm] = scan_actor.ScanActor(look["cast3d"])  # made from the owner's own pictures
                 else:
@@ -2030,6 +2031,16 @@ class Stage3D:
             if a > best[1]:
                 best = (who, a)
         return best
+
+    def tell_of(self, scn, t, name):
+        """0..1, eased: how much the line being told at time t is this child's. Worked out per child, so two lines that
+        follow each other cross-fade (speaker_weight switches from one to the other on a single frame)."""
+        best = 0.0
+        for e in scn.get("say", []):
+            t0, who, dur, _ = self._line(e)
+            if who == name:
+                best = max(best, min(1.0, max(0.0, (t - t0 + 0.2) / 0.7), max(0.0, (t0 + dur + 0.5 - t) / 0.7)))
+        return best * best * (3 - 2 * best)
 
     # ------------------------------------------------------------------ the cinematographer (Munna & Mama stories)
     # 9 Dec 2026 (owner: "camera like a real film camera"): every value below is a pure function of (story, scene, time):
@@ -2606,8 +2617,15 @@ class Stage3D:
                 mood = ACTION_MOOD[action]
             st["mood"] = mood
             st["_act"], st["_tl"] = action, tl
-            who_, w_ = self.speaker_weight(scn, t)
-            st["_tell"] = w_ if who_ == name else 0.0  # eased 0..1: this line is about / by this child (the hands talk along)
+            st["_acts"], st["_t"] = ch.get("actions"), t
+            xa, xb = keyframes(ch.get("x", 0.5), max(0.0, t - 0.04), d, 0.5), keyframes(ch.get("x", 0.5), min(d, t + 0.04), d, 0.5)
+            st["_vx"] = (self.X(xb) - self.X(xa)) / max(1e-3, min(d, t + 0.04) - max(0.0, t - 0.04))
+
+            def moving(s):  # signed 0..1 at scene time s
+                v_ = (self.X(keyframes(ch.get("x", 0.5), min(d, max(0.0, s + 0.02)), d, 0.5)) - self.X(keyframes(ch.get("x", 0.5), min(d, max(0.0, s - 0.02)), d, 0.5))) / 0.04
+                return max(-1.0, min(1.0, v_ / 0.45))
+            st["_go"] = sum(moving(t + k * 0.05) * (1 - abs(k) / 6.0) for k in range(-5, 6)) / 6.0  # starts and stops take a third of a second
+            st["_tell"] = self.tell_of(scn, t, name)  # eased 0..1: this line is about / by this child (the hands talk along)
             if hasattr(a, "rig"):  # Dec 14: Munna & Mama ease from one action / mood into the next (no popping)
                 blend_pose(st, ch, t, T, ph)
             facing = ch.get("facing", 1)
@@ -2628,15 +2646,17 @@ class Stage3D:
                     a.root.location.z += yoff
             else:
                 a.pose(self.X(x), Y - 0.3, T, facing, walking, mood, st["blink"], st.get("lift", 0) * 1.2)
-        spk, spk_w = self.speaker_weight(scn, t)  # Dec 15: eased: the heads used to snap round when a line began or ended
-        if spk in visible and spk in self.actors:
-            sxp = self.actors[spk].root.location.x
+        tells = {n: self.tell_of(scn, t, n) for n in visible if n in self.actors}
+        if any(tells.values()):  # Dec 15: eased: the heads used to snap round when a line began or ended
             for name in visible:
-                a = self.actors[name]
-                if name == spk or not (isinstance(a, Person) or hasattr(a, "rig")):
+                a = self.actors.get(name)
+                if a is None or not (isinstance(a, Person) or hasattr(a, "rig")):
                     continue
-                dx = sxp - a.root.location.x
-                look = max(-0.32, min(0.32, dx * 0.25)) * spk_w
+                look = 0.0
+                for spk, w_ in tells.items():
+                    if spk != name and w_ > 0.0:
+                        look += max(-0.32, min(0.32, (self.actors[spk].root.location.x - a.root.location.x) * 0.25)) * w_ * (1 - tells.get(name, 0.0))
+                look = max(-0.32, min(0.32, look))
                 if hasattr(a, "look"):  # Munna & Mama turn the head on its own axis (studio/cast3d/actor.py)
                     a.look(look)
                 else:
