@@ -84,3 +84,107 @@ def faces(key):
     for n in ("smile", "closed", "sad", "laugh", "wide", "cross", "oh"):
         out[n + "_b"] = blink(out[n])
     return out
+
+
+# ---------------------------------------------------------------------------------------- talking (15 Dec 2026, night)
+# the mouth row of the model sheet: panel x0, x1 and the mouth's centre (pixels of the sheet)
+TALK = {"rest": (8, 128, 66, 777), "small": (134, 256, 195, 779), "aa": (263, 397, 329, 783), "oh": (404, 527, 465, 779), "ee": (535, 656, 593, 773),
+        "pout": (663, 779, 723, 775), "mid": (783, 899, 840, 775), "laugh": (1176, 1305, 1243, 782)}
+
+
+class Face:
+    """One character's face with any mouth of the sheet, any brows, eyes that look aside, lids. make(mouth, brows, gaze, shut)."""
+
+    def __init__(self, key):
+        self.key = key
+        self.base = S.load(os.path.join(S.ASSETS, f"card_{key}_torso.png"))
+        self.H, self.W = self.base.shape[:2]
+        self.sheet = cv2.cvtColor(cv2.imread(os.path.join(S.SHEET, "model_sheet.png")), cv2.COLOR_BGR2RGB)
+        self.lids = json.load(open(os.path.join(S.ASSETS, "card_lids.json")))[key]
+        f = FACE[key]
+        self.mx, self.my = f["mouth"][0] * self.W, f["mouth"][1] * self.H
+        self.hw = f["mouth_w"] * self.W / 2
+        # the face without a mouth: the closed smile with its line painted out
+        im = self.base.copy()
+        s = _read(os.path.join(S.ASSETS, f"card_{key}_closed.png"))
+        _paste(im, s, self.mx, self.my, s.shape[1], s.shape[0])
+        rgb = (np.clip(im[..., :3], 0, 1) * 255).astype(np.uint8)
+        m = np.zeros(rgb.shape[:2], np.uint8)
+        cv2.ellipse(m, (int(self.mx), int(self.my + self.hw * .10)), (int(self.hw * 1.25), int(self.hw * .50)), 0, 0, 360, 255, -1)
+        rgb = cv2.inpaint(rgb, m, 5, cv2.INPAINT_TELEA)
+        soft = cv2.GaussianBlur(rgb, (0, 0), self.hw * .22)
+        a = cv2.GaussianBlur(m, (0, 0), self.hw * .10).astype(np.float32)[..., None] / 255
+        self.blank = im
+        self.blank[..., :3] = (rgb * (1 - a) + soft * a) / 255
+
+    def mouth(self, name):
+        x0, x1, cx, cy = TALK[name]
+        c = self.sheet[739:819, x0 + 1:x1 - 1]
+        z = self.hw / 27.0
+        c = cv2.resize(c, None, fx=z, fy=z, interpolation=cv2.INTER_CUBIC)
+        px, py = (cx - x0 - 1) * z, (cy - 739) * z
+        rx = int(min(px, c.shape[1] - px, self.hw * 1.65)) - 2
+        tp, bt = int(min(py, self.hw * .66)) - 1, int(min(c.shape[0] - py, self.hw * 1.15)) - 2  # stays clear of the nose
+        c = c[int(py) - tp:int(py) + bt, int(px) - rx:int(px) + rx]
+        ry = (tp + bt) // 2
+        h, w = c.shape[:2]
+        m = np.zeros((h, w), np.uint8)
+        cv2.ellipse(m, (w // 2, h // 2), (int(rx * .80), int(ry * .80)), 0, 0, 360, 255, -1)
+        a = cv2.GaussianBlur(m, (0, 0), self.hw * .13).astype(np.float32)[..., None] / 255
+        out = self.blank.copy()
+        x, y = int(round(self.mx - w / 2)), int(round(self.my + self.hw * .06 + (bt - tp) / 2 - h / 2))
+        R = out[y:y + h, x:x + w, :3]
+        src = c.astype(np.float32) / 255
+        # the sheet's skin takes the tone of this face, point by point (only smooth, large differences); lips, teeth and the
+        # dark of the mouth keep their colour
+        hsv = cv2.cvtColor(c, cv2.COLOR_RGB2HSV)
+        skin = ((hsv[..., 2] > 200) & (hsv[..., 1] > 35) & (hsv[..., 1] < 125)).astype(np.float32)
+        skin = cv2.erode(skin, np.ones((5, 5)))[..., None]
+        sg = self.hw * .45
+        ws = cv2.GaussianBlur(skin, (0, 0), sg)[..., None] + 1e-3
+        g = cv2.GaussianBlur((R - src) * skin, (0, 0), sg) / ws
+        src = np.clip(src + g * np.clip(src.mean(2, keepdims=True) * 1.6 - .35, 0, 1), 0, 1)
+        out[y:y + h, x:x + w, :3] = R * (1 - a) + src * a
+        return out
+
+    def gaze(self, im, g, up=0.0):
+        """Moves the iris sideways inside the eye (g -1..1, the picture's left / right)."""
+        f = FACE[self.key]
+        yy, xx = np.mgrid[0:self.H, 0:self.W].astype(np.float32)
+        dx, dy = np.zeros_like(xx), np.zeros_like(yy)
+        for ex, ey in f["eyes"]:
+            rx, ry = f["eye_w"] * self.W * .50, f["eye_h"] * self.H * .62
+            r = ((xx - ex * self.W) / rx) ** 2 + ((yy - ey * self.H) / ry) ** 2
+            k = np.clip(1 - r, 0, 1) ** .6
+            dx += k * g * rx * .34
+            dy += k * up * ry * .2
+        return cv2.remap(im, xx - dx, yy + dy, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+
+    BROWS = {"": (0, 0), "sad": (.011, .003), "up": (.002, .010), "cross": (-.016, -.005), "happy": (.001, .005)}
+
+    def make(self, mouth="smile", brows="", gaze=0, shut=False):
+        im = self.base.copy() if mouth == "smile" else self.mouth(mouth)
+        if gaze and not shut:
+            im = self.gaze(im, gaze / 2)
+        t, u = self.BROWS[brows]
+        if t or u:
+            im = _brows(im, self.key, t, u)
+        if shut:
+            for i, (x, y, w, h) in enumerate(self.lids):
+                _paste(im, _read(os.path.join(S.ASSETS, f"card_{self.key}_lid{i}.png")), x * self.W, y * self.H, w * self.W, h * self.H)
+        return im
+
+
+def viseme(v):
+    """lipsync.py's mouth values -> a mouth of the sheet."""
+    if v is None:
+        return None
+    if v["closed"] or max(v["open"], v["round"], v["wide"]) < .12:
+        return "rest"
+    if v["round"] > .35:
+        return "oh"
+    if v["open"] > .58:
+        return "aa"
+    if v["wide"] > .48:
+        return "ee" if v["open"] < .34 else "small"
+    return "small" if v["open"] > .2 else "rest"

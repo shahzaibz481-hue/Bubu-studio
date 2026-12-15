@@ -12,7 +12,7 @@ from . import card_actor as C
 from . import faces3d, puppet, solid
 from .puppet import TAU, _rnd, ease, hold, pulse
 
-LIGHT = 0.2  # how much of the scene's own light and shade falls on the pictures
+LIGHT = float(os.environ.get("BUBU_LIGHT", "0.42"))  # how much of the scene's own light and shade falls on the pictures
 
 
 def rot(axis, a):
@@ -237,7 +237,8 @@ class SolidActor(C.CardActor):
             front[f"leg{i}"] = picture(solid.bleed(L, solid.not_jeans(L) if key == "mama" else None), f"leg{i}")
         front["hips"] = front[None]
         self.mats = {k: self._material(f"solid_{key}_{k}", (im, side, back2 if k == "cloth" else jeans if k in ("leg0", "leg1", "hips") else back)) for k, im in front.items()}
-        self.faces = {n: self._material(f"solid_{key}_face_{n}", (picture(solid.bleed(a, gap), "face_" + n), side, back)) for n, a in faces3d.faces(key).items()}
+        self._side, self._back, self._gap, self._picture = side, back, gap, picture
+        self.face, self.faces = faces3d.Face(key), {}
         # joints
         import sys
         sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(solid.HERE)), "tools"))
@@ -327,6 +328,17 @@ class SolidActor(C.CardActor):
         self._talk = False
         self._state = None
 
+    FACES = {"smile": ("smile", ""), "closed": ("rest", "happy"), "sad": ("pout", "sad"), "oh": ("aa", "up"), "cross": ("pout", "cross"), "laugh": ("laugh", "happy"),
+             "wide": ("laugh", "up")}
+
+    def face_mat(self, mouth, brows, gaze, shut):
+        """The face for this moment; made once, when it is first needed."""
+        k = (mouth, brows, 0 if shut else gaze, shut)
+        if k not in self.faces:
+            n = "_".join(str(x) for x in k).replace("-", "m")
+            self.faces[k] = self._material(f"solid_{self.key}_face_{n}", (self._picture(solid.bleed(self.face.make(*k), self._gap), "face_" + n), self._side, self._back))
+        return self.faces[k]
+
     @staticmethod
     def _material(name, imgs):
         m = C.bpy.data.materials.new(name)
@@ -398,9 +410,20 @@ class SolidActor(C.CardActor):
         bob = .012 * go * math.cos(2 * TAU * ph)
         sw = math.sin(TAU * ph)
         st_ = dict(p=p, late=late, go=go, turn=turn, feet=feet, bob=bob, sw=sw, ph=ph, run=run, X=X, Y=Y, T=T, look=0.0, mood=st.get("mood", "happy"),
-                   mw=st.get("mood_w", 1.0), mouth=mouth)
+                   mw=st.get("mood_w", 1.0), mouth=mouth, vis=st.get("_vis"))
+        for q in (p, late):  # something in the hand: that arm holds it
+            hd = st.get("_hold")
+            if hd:
+                q["hR" if hd[0] > 0 else "hL"] = (.245, .10, .60 + .006 * math.sin(T * 2.2)) if hd[1] else (.14, .20, .56 + .006 * math.sin(T * 2.2))
         self._state = st_
         self._solve()
+
+    def hand_world(self, side):
+        """Where the hand on the picture's right (side > 0) or left is, in the world."""
+        x, y, z = self.hands[1 if side > 0 else 0] * self.ch
+        a = self.root.rotation_euler.z
+        L = self.root.location
+        return L.x + x * math.cos(a) - y * math.sin(a), L.y + x * math.sin(a) + y * math.cos(a), L.z + z
 
     def look(self, v):
         """Turns toward whoever is talking: the eyes of the story (render3d calls this after pose)."""
@@ -463,6 +486,7 @@ class SolidActor(C.CardActor):
             B[f"th{i}"] = (swing(J[f"knee{i}"] - J[f"hip{i}"], k - hp), J[f"hip{i}"], hp)
             B[f"sh_{i}"] = (swing(J[f"ank{i}"] - J[f"knee{i}"], f - k), J[f"knee{i}"], k)
             B[f"foot{i}"] = (rot((1, 0, 0), -roll), J[f"ank{i}"], f)
+        self.hands = [B[f"fo{i}"][0] @ (J[f"ha{i}"] - J[f"el{i}"]) + B[f"fo{i}"][2] for i in (0, 1)]
         for o, v, W, n in self.parts3:
             q = np.zeros_like(v)
             for b, w in W.items():
@@ -477,13 +501,19 @@ class SolidActor(C.CardActor):
             f = "sad"
         elif mood == "surprised" and s["mw"] > .5 and f == "smile":
             f = "oh"
-        if s["mouth"] > .1 and f in ("smile", "wide"):
-            f = "wide" if s["mouth"] > .45 else "smile"
-        if not f.endswith("_b") and (mood == "sleep" or puppet.PuppetActor._blink(self, s["T"]) > .5):
-            f += "_b"
-        for o, v, W, n in self.parts3:
+        shut = f.endswith("_b") or mood == "sleep" or puppet.PuppetActor._blink(self, s["T"]) > .5
+        mth, brw = self.FACES[f.replace("_b", "")]
+        v = faces3d.viseme(s["vis"])
+        if v is not None:  # this child is speaking: the lips say the words, the brows keep the feeling
+            mth = v
+            brw = brw or ("up" if math.sin(s["T"] * 2.1 + self.seed) > .55 else "")
+        # the eyes: to whoever is spoken to, otherwise now and then aside; they move before the head does
+        e = lk * 1.6 + .9 * hold(s["T"] + .12, self.seed + 21, 2.3, .12) * (0.35 if v is not None else .8)
+        g = int(max(-2, min(2, round(e))))
+        m = self.face_mat(mth, brw, g, bool(shut))
+        for o, _, _, n in self.parts3:
             if n == "head":
-                o.data.materials[0] = self.faces[f]
+                o.data.materials[0] = m
         k = 1 / (1 + up * 2.2)
         self.shadow.scale = (k, k, k)
         self.shadow.location = (hips[0] * self.ch, 0, .012)
