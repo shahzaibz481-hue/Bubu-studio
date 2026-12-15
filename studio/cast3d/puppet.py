@@ -507,6 +507,11 @@ class PuppetActor(C.CardActor):
             k = 1.0 + 0.4 * (o - 0.6) / 0.4
             self.parts["wide"].scale = (1.0 + 0.06 * (k - 1), 1.0, k)
             self._wide_drop = -self._wide_h * (k - 1) * 0.35
+        # a sad child does not smile: the closed smile turned upside down
+        sad = mood == "sad" and mw > 0.5 or (mood != "sad" and st.get("mood_prev") == "sad" and mw < 0.5)
+        self.parts["closed"].scale = (0.92, 1.0, -0.95) if sad else (1.0, 1.0, 1.0)
+        if sad:
+            show_closed, show_wide = True, False
         self._bend7(ang, 0.0, 0.0, skirt, max(-1.0, min(1.0, late["yaw"])), max(-1.0, min(1.0, late["pitch"])), lag)
         self.shadow.scale = (1.0 / (1 + lift * 0.9),) * 3
         self.shadow.location = (hx * 0.6, 0, 0.01)
