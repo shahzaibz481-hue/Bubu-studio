@@ -109,3 +109,10 @@ Known gaps: face lines near the eyelids, pale colours, the dress shape. Not yet 
 * Render time: about -12% per long-video frame (local benchmark, 8 frames), places are built 5x faster.
 * Things: real 3D models (`studio/props3d.py`, 24 of them: ball, balloon, gift, fruit, cake, car, train ...) instead of flat drawings, also on
   the thumbnails; what still is a drawn card (butterfly, bubble) is no longer cut in half.
+
+## Jointed puppets (15 Dec 2026, evening; owner: "animations are not realistic yet, colours and models are fine")
+
+* `studio/cast3d/puppet.py` + `tools/make_rig.py` (after `make_cards.py` and `make_arms.py`): the owner's pictures cut into body,
+  arms (shoulder, elbow) and legs (hip, knee, ankle). Walks follow the ground covered (no sliding feet), faces turn and look
+  up and down, jumps crouch and land softly, hands really clap, wave and talk along. `BUBU_PUPPET=0` goes back to the cards.
+* Limits: still seen from the front; a child walking sideways turns the face, not the whole body.

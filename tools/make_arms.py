@@ -53,6 +53,8 @@ def main():
             rim = nd.binary_dilation(m, iterations=4) & (part[..., 3] > 0) & ~cloth & (below > 0)
             arm = m | rim
             out = part.copy(); out[~arm, 3] = 0
+            if key == "munna":  # the red shade of her cuff on the skin: dropped, a swung arm would carry it along
+                out[(h > 232) & (sa > 75) & (below < 40), 3] = 0
             # the arm goes on a little inside the sleeve (round end at the elbow), so swinging it never opens a gap
             solid = nd.binary_erosion(m, iterations=3)
             _, (iy, ix) = nd.distance_transform_edt(~solid, return_indices=True)
