@@ -16,18 +16,32 @@ def build(voice):
     s.title = dict(roman="Dosti Ka Bagh", hi="दोस्ती का बाग़", ur="دوستی کا باغ", thumb="NAYA LOOK!")
     s.moral = ("सच्ची दोस्ती सबसे प्यारा तोहफ़ा है!", "سچی دوستی سب سے پیارا تحفہ ہے!")
     N = munna.N
-    s.add([N("देखो! मुन्ना और मामा का रंग बिरंगा बाग़!", "دیکھو! منا اور ماما کا رنگ برنگا باغ!", who="munna", act="wave")], bg="garden", trans="none",
-          shot="two", acts={"mama": [[0.3, "wave"]], "munna": [[0.2, "wave"]]}, fx=[[0.2, "sparkles", 0.5, 0.3]], sfx=[[0.1, "twinkle"]],
-          text=[{"value": s.title["thumb"], "start": 0.1, "end": 2.6, "color": "#FF4D8B", "y": 0.16, "size": 0.12}])
-    s.add([N("मामा गेंद के साथ ख़ुशी से उछल पड़ा!", "ماما گیند کے ساتھ خوشی سے اچھل پڑا!", who="mama", act="jump"), ("dog", "woof woof!")], bg="park", shot="two",
-          props=[s.P("ball", 0.5, size=0.1, color="red", motion="bounce"), s.P("dog", 0.4, size=0.09, baby=True)], sfx=[[0.4, "boing"]])
-    s.add([N("फिर आया केक, ग़ुब्बारा, और एक तोहफ़ा! वाह!", "پھر آیا کیک، غبارہ، اور ایک تحفہ! واہ!", who="munna", act="dance")], bg="party", shot="wide",
-          props=[s.P("cake", 0.42, size=0.11), s.P("gift", 0.58, size=0.1, color="blue"), s.P("balloon", 0.5, y=0.6, size=0.09, color="yellow", motion="float")],
-          acts={"mama": [[0.5, "clap"]], "munna": [[0.3, "dance"]]}, fx=[[0.3, "confetti", 0.5, 0.3]], sfx=[[0.1, "tada"]])
-    s.add([N("मुन्ना हँस कर बोली, मामा, तुम मेरे सबसे अच्छे दोस्त हो!", "منا ہنس کر بولی، ماما، تم میرے سب سے اچھے دوست ہو!", who="munna", act="laugh")], bg="meadow", shot="single")
-    s.scenes[-1]["shot_subj"] = "munna"
-    s.add([N(*s.moral, who="mama", act="wave")], bg="meadow", trans="none", shot="two", acts={"munna": [[0.4, "clap"]], "mama": [[0.3, "wave"]]},
-          fx=[[0.3, "hearts", 0.5, 0.4]], sfx=[[0.3, "kiss"]], pad=1.3)
+    def walk(sc, **x):
+        for n, kf in x.items():
+            sc["characters"][n]["x"] = kf
+
+    def act(sc, **a):  # exactly these actions, nothing guessed from the words
+        for n, l in a.items():
+            sc["characters"][n]["actions"] = l
+    sc = s.add([N("मुन्ना और मामा बाग़ में आए, और सबको सलाम किया!", "منا اور ماما باغ میں آئے، اور سب کو سلام کیا!", who="munna", act="wave")], bg="garden", trans="none", shot="two", pad=0.8)
+    walk(sc, munna=[[0, 0.1], [1.9, 0.36]], mama=[[0, 0.92], [1.9, 0.64]])
+    act(sc, munna=[[0, "walk"], [1.9, "wave"]], mama=[[0, "walk"], [2.0, "wave"]])
+    sc = s.add([N("मामा ने लगाई एक ऊँची छलाँग! मुन्ना ने तालियाँ बजाईं!", "ماما نے لگائی ایک اونچی چھلانگ! منا نے تالیاں بجائیں!", who="mama", act="jump")], bg="park", shot="two", pad=0.7,
+               props=[s.P("ball", 0.5, size=0.09, color="red", motion="bounce")], sfx=[[0.5, "boing"]])
+    walk(sc, munna=0.34, mama=0.66)
+    act(sc, mama=[[0, "idle"], [0.5, "jump"], [1.95, "jump"], [3.3, "laugh"]], munna=[[0, "idle"], [0.4, "surprised"], [1.5, "clap"]])
+    sc = s.add([N("फिर दोनों ने मिल के किया मज़ेदार डांस!", "پھر دونوں نے مل کے کیا مزے دار ڈانس!", who="munna", act="dance")], bg="party", shot="two", pad=1.0,
+               props=[s.P("cake", 0.5, size=0.1)], fx=[[0.2, "confetti", 0.5, 0.3]], sfx=[[0.1, "tada"]])
+    walk(sc, munna=0.34, mama=0.66)
+    act(sc, munna=[[0, "dance"]], mama=[[0.25, "dance"]])
+    sc = s.add([N("अरे! मुन्ना का ग़ुब्बारा उड़ गया... वो उदास हो गई।", "ارے! منا کا غبارہ اڑ گیا... وہ اداس ہو گئی۔", who="munna", act="sad")], bg="meadow", shot="two", pad=0.5,
+               props=[s.P("balloon", [[0, 0.46], [3.0, 0.6]], y=[[0, 0.55], [3.0, -0.2]], size=0.08, color="yellow")])
+    walk(sc, munna=0.34, mama=0.72)
+    act(sc, munna=[[0, "surprised"], [1.5, "sad"]], mama=[[0, "idle"], [0.5, "surprised"], [2.2, "idle"]])
+    sc = s.add([N("मामा पास आया और बोला, मैं हूँ ना! और मुन्ना हँस पड़ी!", "ماما پاس آیا اور بولا، میں ہوں نا! اور منا ہنس پڑی!", who="mama", act="walk")], bg="meadow", trans="none", shot="two", pad=1.2,
+               fx=[[2.6, "hearts", 0.5, 0.4]], sfx=[[2.6, "kiss"]])
+    walk(sc, munna=0.36, mama=[[0, 0.72], [1.4, 0.6]])
+    act(sc, mama=[[0, "walk"], [1.5, "idle"], [3.2, "clap"]], munna=[[0, "sad"], [2.4, "laugh"], [4.0, "wave"]])
     st = s.done()
     st["intro"] = st["outro"] = False
     st["brand"] = "Bubu Toons"
