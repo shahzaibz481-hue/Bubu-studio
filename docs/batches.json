@@ -19,7 +19,7 @@
     "tiktok3": "munna-thanks-gift-905",
     "tiktok4": "munna-animal-carrot-elephant-6"
    },
-   "status": "approved",
+   "status": "published",
    "thumb": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261215r952/thumb.jpg",
    "sheet": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261215r952/review.png",
    "topics": {
@@ -111,6 +111,24 @@
    "fb_links": {
     "short1": "https://facebook.com/1841820770270349",
     "short2": "https://facebook.com/1896257405019847"
+   },
+   "links": {
+    "main": "https://www.youtube.com/watch?v=khYgMvMGruU",
+    "short1": "https://www.youtube.com/watch?v=kDY7UYoiX1s",
+    "short2": "https://www.youtube.com/watch?v=ejTXb6xKCoU"
+   },
+   "tt_links": {
+    "main": "scheduled:553b73cd-808e-4d63-8eca-d44dd1950ace",
+    "short1": "scheduled:0d8b3e62-345e-4530-8458-6ed17dddb6e4",
+    "short2": "scheduled:50ce335c-c816-4adb-b540-dc58a3436864",
+    "tiktok1": "scheduled:f60f3b59-de61-43b5-85b5-edd5e69f4d32",
+    "tiktok2": "scheduled:54edf7b8-eb49-4f05-b111-abd61f8c2fad",
+    "tiktok3": "scheduled:b0b6b5b4-2f12-41a1-ab09-bb8490b21015",
+    "tiktok4": "scheduled:9a308f97-2087-43f8-bcbb-2b4d58570c61"
+   },
+   "ig_links": {
+    "short1": "https://www.instagram.com/reel/Dg9xv31ASEZ/",
+    "short2": "https://www.instagram.com/reel/Dg9xzXuFw63/"
    }
   },
   {
@@ -326,13 +344,13 @@
     "short2": "https://www.youtube.com/watch?v=nwHxNxAwSlY"
    },
    "tt_links": {
-    "main": "scheduled:d0fba0f9-3e51-4128-b4ad-d62a5cfc5c65",
-    "short1": "scheduled:5769afbf-27e2-4191-acd7-0cfedc417635",
-    "short2": "scheduled:4e61ad89-9fd2-4545-9fcc-bb3f072ea154",
-    "tiktok1": "scheduled:13cec663-cc50-4efc-bec4-fa78fdd72483",
-    "tiktok2": "scheduled:db475765-4ffe-48ff-a5f2-fc2f98210d2f",
-    "tiktok3": "scheduled:4a41e850-4825-475e-a81c-34e47a3fa558",
-    "tiktok4": "scheduled:fda98899-8a42-4b70-9747-eabf3d8e47b1"
+    "main": "https://www.tiktok.com/@bubutoonss/video/7719151846455004437",
+    "short1": "https://www.tiktok.com/@bubutoonss/video/7719167087876328712",
+    "short2": "https://www.tiktok.com/@bubutoonss/video/7719182643631361300",
+    "tiktok1": "https://www.tiktok.com/@bubutoonss/video/7719144467625774344",
+    "tiktok2": "https://www.tiktok.com/@bubutoonss/video/7719160128485788935",
+    "tiktok3": "https://www.tiktok.com/@bubutoonss/video/7719176018757553426",
+    "tiktok4": "https://www.tiktok.com/@bubutoonss/video/7719190996235390215"
    },
    "ig_links": {
     "main": "https://www.instagram.com/reel/Dg7NQXrBZNq/",
@@ -406,8 +424,8 @@
     "tiktok": "TikTok Shorts"
    },
    "tt_links": {
-    "tiktok1": "scheduled:b8877c55-af94-4bc0-a73c-8843ad37b00f",
-    "tiktok2": "scheduled:d447bc2c-8401-4fee-97e1-49f95095430d",
+    "tiktok1": "https://www.tiktok.com/@bubutoonss/video/7718873418547907841",
+    "tiktok2": "https://www.tiktok.com/@bubutoonss/video/7718950707818138901",
     "tiktok3": "held:0560c5f8-a8dc-4ab4-b2cd-7249e94f39c8",
     "tiktok4": "held:172cb9ed-4ec5-457a-924a-a1bfa554135f"
    },
@@ -477,9 +495,9 @@
     "short2": "https://www.youtube.com/watch?v=KwcshKkoypk"
    },
    "tt_links": {
-    "main": "scheduled:d52aa8a8-ad5f-403b-97e9-b7dfef854e52",
-    "short1": "scheduled:d267a1ad-6eaa-448c-aaa5-87ae4b520dc3",
-    "short2": "scheduled:3e68770e-cc7a-4a39-b050-c18a884be067"
+    "main": "https://www.tiktok.com/@bubutoonss/video/7718788994527563016",
+    "short1": "https://www.tiktok.com/@bubutoonss/video/7718742639868136724",
+    "short2": "https://www.tiktok.com/@bubutoonss/video/7718820303412972820"
    },
    "ig_links": {
     "short1": "https://www.instagram.com/reel/Dg5YYskz4Q8/",
