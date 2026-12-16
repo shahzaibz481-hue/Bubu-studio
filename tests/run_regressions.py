@@ -261,6 +261,44 @@ def test_every_3d_prop_builds():
     assert props3d.build("no_such_thing", "red", render3d.mat) is None
 
 
+def test_children_have_real_hair_and_animals_one_skin():
+    """16 Dec: both solid children build with their locks of hair (the girl with her band), and an animal's body is one closed
+    skin instead of a string of balls."""
+    if not _blender():
+        return
+    import bpy
+    import numpy as np
+    import render3d
+    from cast3d import solid
+    for key in ("munna", "mama"):
+        _, parts = solid.build(key)
+        got = {p["name"]: p for p in parts}
+        assert "locks" in got and len(got["locks"]["v"]) > 3000 and ("band" in got) == (key == "munna"), key
+        assert all(np.isfinite(p["v"]).all() and np.isfinite(p["w"]).all() for p in parts), key
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    render3d._MATS.clear()
+    a = render3d.Animal("t", "dog")
+    assert a.height > 0.4 and len(bpy.data.objects["t_torso"].data.vertices) > 300
+
+
+def test_footsteps_follow_the_walk():
+    """16 Dec: a child who walks across makes soft steps in the sound, one who stands makes none; they start without a click."""
+    import numpy as np
+    import audio
+    for k in ("step_grass_0", "step_earth_1", "step_floor_3"):
+        x = np.asarray(audio.sfx(k))
+        assert abs(x[0]) < 0.02 and 0.1 < np.abs(x).max() < 1.0 and np.isfinite(x).all(), k
+    if not _blender():
+        return
+    import engine
+    import render3d
+    sc = {"duration": 3, "background": "park", "say": [], "props": [], "characters": {
+        "munna": {"x": [[0, .2], [2, .8]]}, "mama": {"x": .9}}}
+    r = engine.Renderer({"intro": False, "outro": False, "cast": {n: {"cast3d": n, "kid": 1} for n in ("munna", "mama")}, "scenes": [sc]}, "long", None, None)
+    steps = render3d.footsteps(r)
+    assert 4 <= len(steps) <= 14 and all(0 <= s[0] <= 2.1 for s in steps), steps
+
+
 def test_daily_stats_calculations():
     """13 Dec: yesterday vs the day before, 7-day growth, best video, missing days never counted as zero,
     unavailable platforms keep their reason, posting status per platform."""
