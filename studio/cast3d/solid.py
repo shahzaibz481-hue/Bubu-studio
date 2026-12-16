@@ -219,8 +219,9 @@ def build(key):
             top = _step(.06, .02, 1 - v[:, 2] - HEAD[key][0][0])
             w = np.stack([f_, (1 - f_) * (1 - b_), b_], 1) * (1 - .0 * top)[:, None]
             # under the chin: the jaw's own skin (the pictures have dark hair and shadow there)
-            k = _step(.30, .75, -n[:, 2]) * _step(.28, .31, q_)
-            F = F * (1 - k)[:, None] + np.stack([.5 + (F[:, 0] - .5) * .25, np.full(len(v), 1 - JAW[key])], 1) * k[:, None]
+            F[:, 0] = .5 + (F[:, 0] - .5) * (1 - .30 * _step(.285, .335, q_))
+            F[:, 1] = np.maximum(F[:, 1], 1 - JAW[key])
+            k = _step(.35, .8, -n[:, 2]) * _step(.28, .31, q_)
             w = w * (1 - k)[:, None] + np.array([1.0, 0, 0]) * k[:, None]
             # under the locks of hair: plain dark hair (the side and back pictures have a second bow and band there)
             hid = (th > 84) & (q_ < .225) if key == "munna" else (th > 95) & (q_ < .20)
@@ -345,7 +346,7 @@ def build(key):
         j = __import__("json").load(open(os.path.join(ASSETS, "card_rig.json")))[key]["sleeves"][i]["pivot"]
         sx, sy = off[0] + j[0] * V.cw * K, off[1] + j[1] * V.ch * K
         m = arm_mask(key, i, A, V, off, K)
-        pv, f = puff(m, None, step=5, smooth=14)
+        pv, f = puff(m, None, step=4, smooth=30)
         x = ((pv[:, 0] - off[0]) / (V.cw * K) - .5) * V.aspect
         z = 1 - (pv[:, 2] - off[1]) / (V.ch * K)
         v = np.stack([x, pv[:, 1] / (V.ch * K), z], 1)
@@ -358,7 +359,7 @@ def build(key):
         m = (c[..., 3] > .5) & (hsv[..., 0] > 215) & (hsv[..., 1] > 50) & (hsv[..., 2] > 130) & (xx < .40 * V.cw) & (yy < .215 * V.ch)
         m = nd.binary_closing(nd.binary_opening(m, iterations=1), iterations=3)
         lab, n = nd.label(m); m = lab == 1 + int(np.argmax(nd.sum(m, lab, range(1, n + 1))))
-        pv, f = puff(m, None, step=3, flat=.7)
+        pv, f = puff(m, None, step=3, flat=.7, smooth=24)
         v = np.stack([(pv[:, 0] / V.cw - .5) * V.aspect, pv[:, 1] / V.ch - .088, 1 - pv[:, 2] / V.ch], 1)
         add("bow", v, f, "F")
     return V, parts

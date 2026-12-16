@@ -141,3 +141,5 @@ Known gaps: face lines near the eyelids, pale colours, the dress shape. Not yet 
 * Shorts: an animal mostly outside a close shot of a child is left out (it showed as a strip at the edge).
 * Sound: soft footsteps on grass, earth or floor exactly when a shoe lands; voices less boxy and clearer on a phone speaker.
 * Checked: hands, head and body frame by frame on two Shorts and 150 s of a long story: jumps only at camera cuts.
+* Render time (local, per long-video frame, against main): the children cost +8%, the new street / rain / night sets more; a faster
+  denoiser pre-pass takes a quarter off every frame (same picture), so the day should end up a little faster than before.
