@@ -9,7 +9,7 @@ import os
 import numpy as np
 
 from . import card_actor as C
-from . import faces3d, puppet, solid
+from . import faces3d, hair, puppet, solid
 from .puppet import TAU, _rnd, ease, hold, pulse
 
 LIGHT = float(os.environ.get("BUBU_LIGHT", "0.42"))  # how much of the scene's own light and shade falls on the pictures
@@ -47,7 +47,7 @@ def chain(p0, goal, l1, l2, pole):
 
 
 # where the hands go, relative to the body: (out to the side, forward, height); R = the girl's / boy's hand on the picture's right
-REST_POSE = dict(hL=(.235, .03, .435), hR=(.235, .03, .435), eL=0.0, eR=0.0, turn=0.0, lean=0.0, side=0.0, twist=0.0, hipx=0.0, down=0.0, up=0.0,
+REST_POSE = dict(hL=(.195, .035, .408), hR=(.195, .035, .408), eL=0.0, eR=0.0, turn=0.0, lean=0.0, side=0.0, twist=0.0, hipx=0.0, down=0.0, up=0.0,
                  nod=0.0, yaw=0.0, tip=0.0, footL=(0.0, 0.0, 0.0), footR=(0.0, 0.0, 0.0), face="smile")
 TALK = (dict(hL=(.27, .16, .55)), dict(hR=(.28, .15, .56)), dict(hL=(.25, .18, .52), hR=(.25, .18, .52)), dict(hR=(.03, .15, .52)), dict(hL=(.20, .20, .62)),
         dict(hR=(.31, .10, .63), hL=(.22, .10, .46)))
@@ -73,8 +73,8 @@ def action(act, tl, T, seed, tell):
     p["nod"] = 3 * hold(T, seed + 5, 3.7, .5)
     p["tip"] = 3 * hold(T, seed + 7, 2.7, .6)
     br = .004 * math.sin(T * 2 + seed)
-    p["hL"] = (.235 + br, .03 + .02 * hold(T, seed + 11, 3.1), .435 + br)
-    p["hR"] = (.235 + br, .03 + .02 * hold(T, seed + 13, 2.7), .435 + br)
+    p["hL"] = (.195 + br, .035 + .02 * hold(T, seed + 11, 3.1), .408 + br)
+    p["hR"] = (.195 + br, .035 + .02 * hold(T, seed + 13, 2.7), .408 + br)
     if tell > 0:
         u = T / 1.7 + _rnd(seed, 3.3)
         k = math.floor(u)
@@ -234,8 +234,11 @@ class SolidActor(C.CardActor):
             im = solid.load(os.path.join(C.ASSETS, f"card_{key}_leg{i}.png"))
             oy, ox = round(bx[1] * V.ch), round(bx[0] * V.cw)
             L[oy:oy + im.shape[0], ox:ox + im.shape[1]] = im[:V.ch - oy, :V.cw - ox]
-            front[f"leg{i}"] = picture(solid.bleed(L, solid.not_jeans(L) if key == "mama" else None), f"leg{i}")
+            front[f"leg{i}"] = picture(solid.bleed(L, solid.not_jeans(L) if key == "mama" else solid.lace_rim(L)), f"leg{i}")
         front["hips"] = front[None]
+        front["locks"] = picture(hair.strands(key), "locks")
+        if key == "munna":
+            front["band"] = picture(hair.ribbon(), "band")
         self.mats = {k: self._material(f"solid_{key}_{k}", (im, side, back2 if k == "cloth" else jeans if k in ("leg0", "leg1", "hips") else back)) for k, im in front.items()}
         self._side, self._back, self._gap, self._picture = side, back, gap, picture
         self.face, self.faces = faces3d.Face(key), {}
@@ -270,9 +273,9 @@ class SolidActor(C.CardActor):
         for p in parts:
             v, n = p["v"], p["name"]
             W = {}
-            if n in ("head", "bow", "tuftF", "tuftS") or n.startswith("ear"):
+            if n in ("head", "bow", "band") or n.startswith("ear") or (n == "locks" and key == "mama"):
                 W["head"] = np.ones(len(v))
-            elif n == "hair":  # the top goes with the head, the ends hang down the back
+            elif n in ("hair", "locks"):  # the top goes with the head, the ends hang down the back
                 k = st(.30, .50, 1 - v[:, 2])
                 W["head"], W["hair"] = 1 - k, k
             elif n == "neck":

@@ -22,6 +22,7 @@ FACING = {"mama": -1, "munna": 1}   # the side picture looks left / right
 # the head without ears and loose hair: (height, half width), fractions of the figure's height
 HEAD = {"mama": ((0.0, 0.0), (.012, .06), (.03, .098), (.064, .128), (.114, .150), (.165, .146), (.215, .124), (.245, .115), (.276, .107), (.306, .086), (.328, .052), (.345, 0.0)),
         "munna": ((.035, 0.0), (.044, .066), (.055, .094), (.081, .124), (.122, .147), (.174, .154), (.226, .144), (.257, .126), (.298, .117), (.329, .096), (.352, .058), (.367, 0.0))}
+HAIRPX = {"mama": (.42, 1 - .075), "munna": (.36, 1 - .115)}  # a plain hair-coloured spot of the front picture (u, v)
 EAR = {"mama": dict(y=.252, x=.124, r=(.020, .024, .036), d=.058), "munna": dict(y=.266, x=.130, r=(.018, .022, .033), d=.040)}
 
 
@@ -104,7 +105,7 @@ def loft(zs, xc, a, yc, b, n=72, p=2.25):
     return v, [tuple(dict.fromkeys(q))[::-1] for q in f]  # wound so that the faces look outward
 
 
-def puff(mask, aspect_w, step=3, flat=1.0, cap=None):
+def puff(mask, aspect_w, step=3, flat=1.0, cap=None, smooth=6):
     """A flat outline blown up to a round body (arms, hands, the bow): thickest along its middle line."""
     m = nd.binary_fill_holes(mask)
     m = np.pad(m, 4)
@@ -145,7 +146,7 @@ def puff(mask, aspect_w, step=3, flat=1.0, cap=None):
     e = np.concatenate([np.array([(k[i], k[(i + 1) % len(k)]) for k in f for i in range(len(k))])])
     e = np.concatenate([e, e[:, ::-1]])
     deg = np.maximum(1, np.bincount(e[:, 0], minlength=2 * n))[:, None]
-    for it in range(6):
+    for it in range(smooth):
         Q = np.stack([np.bincount(e[:, 0], P[e[:, 1], c], minlength=2 * n) for c in range(3)], 1) / deg
         k_ = .6 if it % 2 == 0 else -.5  # smooths without shrinking
         P = np.where(np.bincount(e[:, 0], minlength=2 * n)[:, None] > 0, P + k_ * (Q - P), P)
@@ -201,6 +202,7 @@ def build(key):
                 F[r, 0] = (c + a_ * q2) / V.aspect + .5
                 B[r, 0] = B[r, 0] + (q - q2) * a_ * 1400 / V.back.shape[1]
         if name == "hips":
+            B[:, 1] = np.minimum(B[:, 1], 1 - zmap(key, "back", .705))  # (jeans all the way up, not the hoodie's blue)
             B[:, 0] = .5 + (B[:, 0] - .5) * .7  # (the hands hang beside the pockets in the back picture)
         w = np.stack([np.maximum(0, -n[:, 1]), np.abs(n[:, 0]) * 0.9, np.maximum(0, n[:, 1])], 1) ** 2.6
         w[:, 0] += .35 * np.abs(n[:, 2]) ** 2  # tops and soles: the front picture
@@ -215,6 +217,10 @@ def build(key):
             f_ = 1 - _step(46 + more, 62 + more, th); b_ = _step(112, 140, th)
             top = _step(.06, .02, 1 - v[:, 2] - HEAD[key][0][0])
             w = np.stack([f_, (1 - f_) * (1 - b_), b_], 1) * (1 - .0 * top)[:, None]
+            # under the locks of hair: plain dark hair (the side and back pictures have a second bow and band there)
+            hid = (th > 84) & (q_ < .225) if key == "munna" else (th > 95) & (q_ < .20)
+            w[hid] = (1, 0, 0)
+            F[hid] = HAIRPX[key]
         w = (w + 1e-6 * np.array([k in views for k in "FSB"])) 
         w /= w.sum(1)[:, None]
         parts.append(dict(name=name, v=v, f=f, uv=(uv if uv is not None else F, S, B), w=w, tex=tex))
@@ -232,6 +238,7 @@ def build(key):
     mid = (fr + bk) / 2
     b = (bk - fr) / 2 * rnd
     v, f = loft(1 - fy, np.zeros(64), a, mid, np.maximum(b, .002))
+    hq = fy
     # a small nose
     ny, nr = (.262, .012) if key == "mama" else (.278, .011)
     g = np.exp(-((v[:, 0] / nr) ** 2 + ((1 - v[:, 2] - ny) / nr) ** 2)) * (v[:, 1] < mid.mean())
@@ -245,28 +252,22 @@ def build(key):
         zz = e["r"][2] * np.cos(u)
         v, f = loft(1 - e["y"] + zz, np.full(14, sd * e["x"]), np.maximum(e["r"][0] * np.sin(u), 1e-3), np.full(14, e["d"]), np.maximum(e["r"][1] * np.sin(u), 1e-3), n=20, p=2)
         add(f"ear{sd}", v, f, "FS")
-    if key == "mama":  # the loose tufts of his hair: the outlines of the front and the side picture as thin leaves in the head
-        for nm, im, ax in (("tuftF", V.card, 0), ("tuftS", V.side, 1)):
-            hs = np.asarray(Image.fromarray((im[..., :3] * 255).astype("uint8")).convert("HSV")).astype(int)
-            yy = np.arange(im.shape[0])[:, None] / im.shape[0]
-            m = (im[..., 3] > .6) & (hs[..., 2] < 135) & (yy < .30) & ((hs[..., 0] < 40) | (hs[..., 0] > 225))
-            m = nd.binary_closing(m, iterations=3)
-            hx = (np.arange(im.shape[1])[None, :] / V.cw - .5) * V.aspect if ax == 0 else (np.arange(im.shape[1])[None, :] - AXIS[key]) * FACING[key] / 1400
-            if ax == 0:  # only what stands out beyond the round head, nothing that pokes through the fringe
-                m &= (np.abs(hx) > .78 * np.interp(yy, H[:, 0], H[:, 1])) | (yy < .04)
-            else:
-                m &= (hx < .0) & ((hx < -.07) | (yy < .05))
-            lab, n = nd.label(m)
-            m = nd.sum(m, lab, range(n + 1))[lab] * m > 300
-            pv, f = puff(m, None, step=4 if ax else 3, flat=.30, cap=14 * im.shape[0] / 1000)
-            if ax == 0:
-                v = np.stack([(pv[:, 0] / V.cw - .5) * V.aspect, pv[:, 1] / V.ch + V.ymid * .6, 1 - pv[:, 2] / V.ch], 1)
-                add(nm, v, f, "F")
-            else:
-                v = np.stack([pv[:, 1] / 1400, (AXIS[key] - pv[:, 0]) * FACING[key] / 1400, 1 - np.interp(pv[:, 2] / 1400, LAND[key]["side"], LAND[key]["card"])], 1)
-                if FACING[key] < 0:
-                    pass
-                add(nm, v, [q[::-1] for q in f], "S")
+    # real locks of hair over the round head (hair.py)
+    ring = (np.maximum(b, .002), mid, a)
+
+    def surf(th, q):
+        th, q = np.broadcast_arrays(np.radians(np.asarray(th, float)), np.asarray(q, float))
+        sn, cs, e = np.sin(th), np.cos(th), 2 / 2.25
+        b_, m_, a_ = (np.interp(q, hq, k) for k in ring)
+        return np.stack([a_ * np.sign(sn) * np.abs(sn) ** e, m_ - b_ * np.sign(cs) * np.abs(cs) ** e, 1 - q], -1)
+    from . import hair
+    band = None
+    if key == "munna":
+        band = hair.headband(surf, band_line(V))
+        v, f, uv = hair.band_mesh(band)
+        add("band", v, f, "F", tex="band", uv=uv)
+    v, f, uv = hair.locks(key, surf, band)
+    add("locks", v, f, "F", tex="locks", uv=uv)
     # ---- trunk
     fy = np.linspace(*((.335, .668) if key == "mama" else (.350, .560)), 40)
     wd = V.width(V.card, fy) if key == "mama" else None
@@ -281,7 +282,7 @@ def build(key):
     if key == "mama":  # the white shirt ends a little above the hoodie's hem
         k_ = (1 - _step(.045, .062, np.abs(v[:, 0]))) * (v[:, 1] < 0)
         v[:, 2] = np.maximum(v[:, 2], (1 - .668) + .030 * k_)
-    add("trunk", v, f, "FB", tex="cloth")
+    add("trunk", v, f, "FB" if key == "mama" else "F", tex="cloth")  # (her back is under the hair: the front's cloth)
     if key == "mama":  # the seat of the jeans between the two legs
         v, f = loft(1 - np.linspace(.60, .712, 14), np.zeros(14), np.interp(np.linspace(0, 1, 14), (0, .7, 1), (.104, .106, .05)), np.full(14, .012), np.interp(np.linspace(0, 1, 14), (0, .7, 1), (.070, .072, .04)), p=2.4)
         add("hips", v, f, "B", tex="hips")
@@ -292,7 +293,7 @@ def build(key):
         wd = V.width(V.card, fy); d = V.depth(np.clip(fy, .56, .833))
         a0 = sm((wd[:, 1] - wd[:, 0]) / 2, 2); a0 = np.minimum(a0, np.interp(fy, (.545, .60, .70, .838), (.097, .135, .19, .232)))
         v, f = loft(1 - fy, np.zeros(36), a0, sm(d.mean(1), 4) * 0 + np.interp(fy, (.545, .838), (0, -.012)), sm((d[:, 1] - d[:, 0]) / 2, 4) * np.interp(fy, (.545, .62), (.75, 1)), p=2.1)
-        add("skirt", v, [q for q in f if len(v) - 1 not in q], "FB", tex="cloth")  # open at the bottom
+        add("skirt", v, [q for q in f if len(v) - 1 not in q], "F", tex="cloth")  # open at the bottom
         # long hair: from behind the ears down the back
         fy = np.linspace(.10, .585, 56)
         bw = np.array([np.ptp(np.nonzero(V.back[int(zmap(key, "back", q) * 1399), :, 3] > .5)[0]) / 2800 for q in fy])
@@ -300,7 +301,9 @@ def build(key):
         back = sm(-((np.array([np.nonzero(V.side[int(zmap(key, "side", q) * 1399), :, 3] > .5)[0].min() for q in fy]) - AXIS[key]) / 1400.0), 3)
         front = np.interp(fy, (.10, .25, .36, .45, .585), (.045, .035, .045, .062, .075))
         v, f = loft(1 - fy, np.zeros(56), hw, (front + back) / 2, np.maximum(.01, (back - front) / 2), p=2.3)
-        add("hair", v, f)
+        v[:, 0] *= .93; v[:, 1] = .05 + (v[:, 1] - .05) * .88  # the dark inside of the hair: the locks lie round it
+        v[:, 0] *= 1 - .25 * _step(.40, .50, 1 - v[:, 2]); v[:, 2] = np.maximum(v[:, 2], 1 - .50)
+        add("hair", v, f, "F", tex="locks", uv=np.stack([.31 + .02 * np.sin(v[:, 0] * 90), np.full(len(v), .12)], 1))
     # ---- legs and shoes
     for i, sd in ((0, -1), (1, 1)):
         import json
@@ -333,7 +336,7 @@ def build(key):
         j = __import__("json").load(open(os.path.join(ASSETS, "card_rig.json")))[key]["sleeves"][i]["pivot"]
         sx, sy = off[0] + j[0] * V.cw * K, off[1] + j[1] * V.ch * K
         m = arm_mask(key, i, A, V, off, K)
-        pv, f = puff(m, None, step=5)
+        pv, f = puff(m, None, step=5, smooth=14)
         x = ((pv[:, 0] - off[0]) / (V.cw * K) - .5) * V.aspect
         z = 1 - (pv[:, 2] - off[1]) / (V.ch * K)
         v = np.stack([x, pv[:, 1] / (V.ch * K), z], 1)
@@ -347,9 +350,22 @@ def build(key):
         m = nd.binary_closing(nd.binary_opening(m, iterations=1), iterations=3)
         lab, n = nd.label(m); m = lab == 1 + int(np.argmax(nd.sum(m, lab, range(1, n + 1))))
         pv, f = puff(m, None, step=3, flat=.7)
-        v = np.stack([(pv[:, 0] / V.cw - .5) * V.aspect, pv[:, 1] / V.ch - .045, 1 - pv[:, 2] / V.ch], 1)
+        v = np.stack([(pv[:, 0] / V.cw - .5) * V.aspect, pv[:, 1] / V.ch - .088, 1 - pv[:, 2] / V.ch], 1)
         add("bow", v, f, "F")
     return V, parts
+
+
+def band_line(V):
+    """The painted headband in the girl's front picture, right half (the bow hides the other): [(x, height)]."""
+    c = V.card
+    hsv = np.asarray(Image.fromarray((c[..., :3] * 255).astype("uint8")).convert("HSV")).astype(int)
+    m = (c[..., 3] > .5) & (hsv[..., 0] > 215) & (hsv[..., 1] > 50) & (hsv[..., 2] > 130)
+    out = []
+    for k in np.arange(.0, .135, .006):
+        ys = np.nonzero(m[:int(.21 * V.ch), int((k / V.aspect + .5) * V.cw)])[0]
+        if len(ys):
+            out.append((k, float(np.median(ys)) / V.ch))
+    return out
 
 
 def arm_mask(key, i, A, V, off, K):
@@ -406,6 +422,13 @@ def gaps(a):
     hsv = np.asarray(Image.fromarray((a[..., :3] * 255).astype("uint8")).convert("HSV")).astype(int)
     yy = np.arange(a.shape[0])[:, None] / a.shape[0]
     return nd.binary_dilation((yy < .17) & (hsv[..., 1] < 75) & (hsv[..., 2] > 95), iterations=3)
+
+
+def lace_rim(a):
+    """The white lace left at the top of the girl's cut-out legs: pale pixels above the cuffs."""
+    hsv = np.asarray(Image.fromarray((a[..., :3] * 255).astype("uint8")).convert("HSV")).astype(int)
+    yy = np.arange(a.shape[0])[:, None] / a.shape[0]
+    return nd.binary_dilation((yy < .88) & (hsv[..., 1] < 85) & (a[..., 3] > .1), iterations=4)
 
 
 def not_jeans(a):
