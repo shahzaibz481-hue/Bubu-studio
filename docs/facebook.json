@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T21:40:01Z",
+ "updated": "2026-12-16T22:37:17Z",
  "videos": [
   {
    "id": "1819570035818383",
@@ -8,8 +8,8 @@
    "title": "Safai Ki Race! 🧹 | Mishi Aur Bobo #shorts",
    "url": "https://www.facebook.com/reel/1819570035818383/",
    "created": "2026-12-16T05:51:43+0000",
-   "published": false,
-   "scheduled": "2026-12-16T22:00:00+0000",
+   "published": true,
+   "scheduled": null,
    "length": 30.433,
    "likes": 0,
    "comments": 0,
@@ -699,18 +699,6 @@
    "length": 41.667,
    "likes": 294,
    "comments": 3,
-   "views": null
-  },
-  {
-   "id": "252212360585172",
-   "title": "Ay rehmat e Alim ❤️🤲😭\n\n #madina #fyp #live #Khanakaba #makkah #lifestyle #Real #FIFA #naat",
-   "url": "https://www.facebook.com/reel/252212360585172/",
-   "created": "2023-04-18T22:37:57+0000",
-   "published": true,
-   "scheduled": null,
-   "length": 31.367,
-   "likes": 15,
-   "comments": 1,
    "views": null
   }
  ],
@@ -1768,6 +1756,11 @@
   },
   {
    "t": "2026-12-16T21:00Z",
+   "followers": 1022,
+   "views": 0
+  },
+  {
+   "t": "2026-12-16T22:00Z",
    "followers": 1022,
    "views": 0
   }
