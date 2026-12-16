@@ -310,5 +310,53 @@
   "story": "short:gen:animal:carrot:elephant",
   "title": "Bhooka Nanha Haathi",
   "seed": 7401006
+ },
+ {
+  "date": "2026-12-16",
+  "story": "main:gen:lost_animal:ball:goat",
+  "title": "Bhoola Hua Memna",
+  "seed": 7399660
+ },
+ {
+  "date": "2026-12-16",
+  "story": "main:gen:race:block",
+  "title": "Bari Daud: Block Tak",
+  "seed": 7399660
+ },
+ {
+  "date": "2026-12-16",
+  "story": "short:gen:gift:block",
+  "title": "Bobo Ke Liye Surprise",
+  "seed": 7399673
+ },
+ {
+  "date": "2026-12-16",
+  "story": "short:gen:tidy:train",
+  "title": "Safai Ki Race!",
+  "seed": 7399686
+ },
+ {
+  "date": "2026-12-16",
+  "story": "short:gen:broken:xylophone",
+  "title": "Sorry Mishi! Xylophone Toot Gaya",
+  "seed": 7399761
+ },
+ {
+  "date": "2026-12-16",
+  "story": "short:gen:magic:yoyo",
+  "title": "Jadui Yo-Yo",
+  "seed": 7399862
+ },
+ {
+  "date": "2026-12-16",
+  "story": "short:gen:lost:block",
+  "title": "Block Kahan Gaya?",
+  "seed": 7399963
+ },
+ {
+  "date": "2026-12-16",
+  "story": "short:gen:thanks:boat",
+  "title": "Shukriya Bobo!",
+  "seed": 7400064
  }
 ]

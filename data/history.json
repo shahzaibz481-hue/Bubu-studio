@@ -534,5 +534,49 @@
     "gen:animal:carrot:elephant"
    ]
   }
+ },
+ {
+  "date": "2026-12-16",
+  "batch": "20261216",
+  "main": "munna-lost_animal-ball-goat-660",
+  "shorts": [
+   "munna-gift-block-673",
+   "munna-tidy-train-686",
+   "munna-broken-xylophone-761",
+   "munna-magic-yoyo-862",
+   "munna-lost-block-963",
+   "munna-thanks-boat-64"
+  ],
+  "formats": {
+   "main": "story",
+   "short1": "story",
+   "short2": "story",
+   "tiktok1": "story",
+   "tiktok2": "story",
+   "tiktok3": "story",
+   "tiktok4": "story"
+  },
+  "viral": {
+   "main": "Munna & Mama: animal-adventure"
+  },
+  "status": "waiting",
+  "munna": {
+   "main": "gen:lost_animal:ball:goat",
+   "shorts": [
+    "gen:gift:block",
+    "gen:tidy:train"
+   ],
+   "from": "random",
+   "research_main": {
+    "was": "gen:lost_animal:balloon:bear",
+    "weight": 1.82
+   },
+   "tiktok": [
+    "gen:broken:xylophone",
+    "gen:magic:yoyo",
+    "gen:lost:block",
+    "gen:thanks:boat"
+   ]
+  }
  }
 ]
