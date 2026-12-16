@@ -1971,7 +1971,11 @@ class Stage3D:
                 if card_actor.available(look["cast3d"]) and os.environ.get("BUBU_CARD", "1") != "0":
                     # 9 Dec 2026 (owner: "need best videos"): the owner's own pictures as actors in the 3D sets
                     from cast3d import puppet  # Dec 15: the same pictures with joints (shoulders, elbows, hips, knees)
-                    self.actors[nm] = (puppet.PuppetActor if puppet.available(look["cast3d"]) else card_actor.CardActor)(look["cast3d"], tmp)
+                    from cast3d import solid_actor  # 15 Dec, the owner's model sheet (front, side, back): solid 3D figures with bones
+                    if solid_actor.available(look["cast3d"]):
+                        self.actors[nm] = solid_actor.SolidActor(look["cast3d"], tmp)
+                    else:
+                        self.actors[nm] = (puppet.PuppetActor if puppet.available(look["cast3d"]) else card_actor.CardActor)(look["cast3d"], tmp)
                 elif scan_actor.available(look["cast3d"]) and os.environ.get("BUBU_SCAN", "1") != "0":
                     self.actors[nm] = scan_actor.ScanActor(look["cast3d"])  # made from the owner's own pictures
                 else:
@@ -2031,6 +2035,38 @@ class Stage3D:
             if a > best[1]:
                 best = (who, a)
         return best
+
+    def warm_up(self, frames):
+        """Poses the children through all the frames this machine will draw, without drawing: every face they need is made
+        before the first picture (made in between, the renderer now and then loses another material)."""
+        if not any(hasattr(a, "face_mat") for a in self.actors.values()):
+            return
+        self.dry = True
+        try:
+            for i in frames:
+                self.frame(i / FPS3D, "")
+        finally:
+            self.dry = False
+        for a in self.actors.values():
+            if hasattr(a, "faces"):
+                a.keep_faces()
+
+    def lips(self, scn, t, name):
+        """The mouth of a child who is speaking right now (its own voice, not the narrator's): studio/cast3d/lipsync.py."""
+        for e in scn.get("say", []):
+            x = e[2]
+            if e[1] != name or not isinstance(x, dict) or not x.get("wav") or not e[0] <= t <= e[0] + float(x.get("dur", 0)):
+                continue
+            from cast3d import lipsync
+            cache = self.__dict__.setdefault("_lips", {})
+            if x["wav"] not in cache:
+                try:
+                    cache[x["wav"]] = lipsync.track(x.get("hi") or "", x["wav"])
+                except Exception as err:  # no lips is no reason to lose the video
+                    print("lip-sync skipped:", repr(err)[:120])
+                    cache[x["wav"]] = None
+            return lipsync.at(cache[x["wav"]], t - e[0])
+        return None
 
     def tell_of(self, scn, t, name):
         """0..1, eased: how much the line being told at time t is this child's. Worked out per child, so two lines that
@@ -2258,7 +2294,7 @@ class Stage3D:
                     mx = max(mx, self.LIFT.get(nm, 0.0))
             mx = max(mx, 0.12 if any(a[1] == "surprised" for a in acts) else 0.0)
             lift[n] = mx + max(0.0, keyframes(ch.get("y"), s0 + L / 2, d, 0.0) * 5.4)
-        fstop = {"single": 2.2, "angle": 2.2, "insert": 2.2, "low": 3.2, "two": 3.2, "wide": 4.5}[kind]
+        fstop = {"single": 1.1, "angle": 1.1, "insert": 1.4, "low": 1.8, "two": 1.5, "wide": 3.0}[kind]  # Dec 15: a soft background, like a film
         info = dict(s0=s0, s1=s1, L=L, kind=kind, subj=subj, side=side, toward=toward, near=near, push=push, emo=emo,
                     pull=pull, arc=arc, moving=moving, partner=wth, lift=lift, fstop=fstop, lens=self.SHOT_LENS[kind],
                     ph=[r.uniform(0, math.tau) for _ in range(24)])
@@ -2311,7 +2347,7 @@ class Stage3D:
                 w *= 1.3 if V else 1.45  # characters made from pictures: medium shots (Shorts a little tighter)
             return tx + (0.0 if V else 0.25 * toward), ty, tz, w, yaw, cz  # look room on the side they face
         if kind in ("two", "single", "angle", "low"):  # (a single whose child is not on stage yet: hold the pair)
-            return mid, -0.2, 1.3, max(2.6 if V else 4.2, spread + (1.6 if V else 2.6)), side * math.radians(14), 0.2
+            return mid, -0.2, 1.3, max(2.1 if V else 4.2, spread + (1.0 if V else 2.6)), side * math.radians(14), 0.2
         return mid, 0.0, 1.2, max(4.2 if V else 8.5, spread + (2.4 if V else 5.0)), side * math.radians(10), 1.4
 
     def _frame_smooth(self, scn, t, info, half=0.55, n=4):
@@ -2387,8 +2423,9 @@ class Stage3D:
                     x, y = pos[nme]
                     for dx in (-0.42 * cw, 0.42 * cw):
                         mx = max(mx, abs(self._ndc(C, (tx, ty, tz), (x + dx, y, top * 0.6), lens)[0]))
-                if mx > 0.86:
-                    width *= min(mx / 0.86, 1.5)
+                edge = 0.95 if V else 0.86  # Shorts: closer, the tall frame is mostly sky and ground otherwise
+                if mx > edge:
+                    width *= min(mx / edge, 1.5)
                     C = place()
             hy = -9.0
             for nme in keep:
@@ -2625,6 +2662,9 @@ class Stage3D:
                 v_ = (self.X(keyframes(ch.get("x", 0.5), min(d, max(0.0, s + 0.02)), d, 0.5)) - self.X(keyframes(ch.get("x", 0.5), min(d, max(0.0, s - 0.02)), d, 0.5))) / 0.04
                 return max(-1.0, min(1.0, v_ / 0.45))
             st["_go"] = sum(moving(t + k * 0.05) * (1 - abs(k) / 6.0) for k in range(-5, 6)) / 6.0  # starts and stops take a third of a second
+            st["_vis"] = self.lips(scn, t, name)
+            st["_hold"] = next(((pr.get("hand", 1), pr.get("type") == "balloon") for pr in scn.get("props", []) if pr.get("held_by") == name
+                                and pr.get("start", 0) - .2 <= t <= pr.get("end", d)), None)
             st["_tell"] = self.tell_of(scn, t, name)  # eased 0..1: this line is about / by this child (the hands talk along)
             if hasattr(a, "rig"):  # Dec 14: Munna & Mama ease from one action / mood into the next (no popping)
                 blend_pose(st, ch, t, T, ph)
@@ -2673,6 +2713,8 @@ class Stage3D:
                 a.mouth.hide_render = not a._talk
                 a.smile.hide_render = a._talk
         self.vis = visible
+        if getattr(self, "dry", False):
+            return
         # props
         for o in list(self.cards.cards.values()):
             o.hide_render = True
@@ -2702,6 +2744,10 @@ class Stage3D:
                 X = a.root.location.x + pr.get("hand", 1) * 0.45
                 Y = a.root.location.y - 0.3
                 z = (a.H * 0.45 if (isinstance(a, Person) or hasattr(a, "rig")) else 0.5) + (1.4 if kind == "balloon" else 0)
+                if hasattr(a, "hand_world"):  # Dec 15: really in the hand (the balloon by the end of its string)
+                    X, Y, z = a.hand_world(pr.get("hand", 1))
+                    Y -= .05
+                    z += size * 5.4 * 2.0 * (.40 if kind == "balloon" else -.10)
             k2 = ALIASES.get(kind, kind)
             if k2 in ANIMAL_LOOK:
                 key = f"prop{k2}{'b' if pr.get('baby') else 'm'}"
@@ -2729,7 +2775,9 @@ class Stage3D:
         # machines lost a material when the park came back (black lawn, black sky) and kept it black to the end of the
         # video: a black flash 1-2 times a second. The engine no longer lives across places, and every picture is checked.
         r_ = self.sc.render
-        r_.use_persistent_data = self.cur_bg == getattr(self, "_bg_done", None)
+        n_mats = len(bpy.data.materials)  # a material made since the last picture (a new face): a fresh engine as well
+        r_.use_persistent_data = self.cur_bg == getattr(self, "_bg_done", None) and n_mats == getattr(self, "_mats_done", n_mats)
+        self._mats_done = n_mats
         self._bg_done = self.cur_bg
         r_.filepath = path
         bpy.ops.render.render(write_still=True)
@@ -2758,7 +2806,16 @@ def black_hole(path, share=0.004):
     if not h or not w:
         return False
     blocks = a[:h, :w].reshape(G, h // G, G, w // G).max(axis=(1, 3))
-    return float((blocks <= 4).mean()) > share
+    if float((blocks <= 4).mean()) > share:
+        return True
+    # Dec 15: a small thing can go black too (one trouser leg, two frames of 676): one solid patch of pure black
+    # (0-1 of 255: a lost leg has 0.2% and more of the picture at that level, Bobo's dark hair parting at most 0.04%;
+    # at 0-3 the hair counted as well and his close shots were rendered three times for nothing)
+    from scipy import ndimage
+    k = max(1, round(min(a.shape) / 200))
+    m = ndimage.binary_erosion(a <= 1, iterations=k)
+    lab, n = ndimage.label(m)
+    return n > 0 and float(ndimage.sum(m, lab, range(1, n + 1)).max()) > 0.001 * a.size
 
 
 BLEND = 0.28  # seconds an action or mood change takes to ease in
@@ -2819,6 +2876,7 @@ def render_frames(story, fmt, frames_dir, first=0, last=None, scene_range=None, 
     last = n if last is None else min(last, n)
     todo = [i for i in frames if i < n] if frames is not None else list(range(first, last))
     first, last = 0, len(todo)
+    st.warm_up(todo)
     t0 = time.time()
     for k, i in enumerate(todo):
         st.frame(i / FPS3D, os.path.join(frames_dir, f"f_{i:05d}.jpg"))
@@ -2846,9 +2904,10 @@ def assemble(story, out_path, fmt, frames_dir, scene_range=None, crf=21):
     mastered = audio.master_loudness(wav) is not None  # Dec 10: two-pass loudness (YouTube level)
     n = int(round(r.total * FPS3D))
     W, H = r.W, r.H
+    # Dec 15: cairo's colours are already multiplied by their alpha; without undoing that a fading heart turned grey-black
     cmd = ["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS3D), "-i", os.path.join(frames_dir, "f_%05d.jpg"),
            "-f", "rawvideo", "-pix_fmt", "bgra", "-s", f"{W}x{H}", "-r", str(FPS3D), "-i", "-", "-i", wav,
-           "-filter_complex", f"[0]scale={W}:{H}:flags=lanczos,{GRADE}[b];[b][1]overlay=format=auto[v]",
+           "-filter_complex", f"[0]scale={W}:{H}:flags=lanczos,{GRADE}[b];[1]format=gbrap,unpremultiply=inplace=1[o];[b][o]overlay=format=auto[v]",
            "-map", "[v]", "-map", "2:a", "-c:v", "libx264", "-preset", "veryfast", "-crf", str(crf), "-pix_fmt", "yuv420p",
            "-c:a", "aac", "-b:a", "192k", "-af", audio.MASTER_AF if mastered else "loudnorm=I=-15:TP=-1.5:LRA=11,aresample=48000,alimiter=limit=0.8:level=disabled", "-shortest", "-movflags", "+faststart", out_path]
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE)

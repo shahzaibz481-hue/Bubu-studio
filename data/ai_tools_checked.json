@@ -126,6 +126,15 @@
    "owner_needs": "-",
    "verdict": "not needed: its stretchy whole-body warp changes faces; our own cut-out arms and head movement (card_actor.py) keep the official look",
    "source": "https://developers.facebook.com/blog/post/2023/04/13/meta-os-animated-drawings/"
+  },
+  {
+   "name": "Google Flow (Veo 3.1 Lite, Omni Flash), free daily credits",
+   "checked": "2026-12-15",
+   "what": "Image/text to video with speech; the owner made three clips of Mishi and Bobo with Google and wants this look.",
+   "cost": "50 free credits a day, no roll-over; Veo 3.1 Lite 4/6/8 s at 720p = 10 credits; Omni Flash 3 credits a second at 720p. Free users may be refused at 14-17 UTC (19-22 PKT).",
+   "owner_needs": "his Google account (18+); he makes the clips by hand",
+   "verdict": "USED by hand: tools/flow_story.py writes the prompts and joins the clips. Not automated. Page does not say whether reference pictures work on the free plan.",
+   "source": "https://support.google.com/flow/answer/16526234?hl=en"
   }
  ]
 }
