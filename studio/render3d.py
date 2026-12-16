@@ -1522,9 +1522,10 @@ class Sets:
         m.diffuse_color = hexc(base)
         return m
 
-    def room(self, n, wall, floor, window=True, sky="#8FD3FF"):
+    def room(self, n, wall, floor, window=True, sky="#8FD3FF", shelf=True):
         self.ground(n + "_floor", floor, 40, color2=FLOOR2.get(floor), planks=floor in FLOOR2)  # Dec 13: wooden planks
         WALLS = {"#F3E2C7": ("#FFD39C", "#FFC37E", "#E8875A"), "#FFF3DC": ("#A6EDC4", "#8CE3B1", "#3FA06E"),  # living, kitchen
+                 "#E7F0D9": ("#FFE9A8", "#FFDF8A", "#4FB3A5"),  # school (16 Dec: sunny yellow and teal)
                  "#FFD6E8": ("#FFC0DA", "#FFA9CB", "#E0569A"), "#DCEBFF": ("#D6C2FF", "#C8ADFF", "#8E6AD8")}  # party, bedroom (Dec 10: richer still; Dec 14: bedroom lilac, the pale blue looked grey in the warm room light)
         base, stripe, dado = WALLS.get(wall, (wall, wall, "#C98B52"))
         bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 3.2, 8), rotation=(math.pi / 2, 0, 0))
@@ -1532,9 +1533,10 @@ class Sets:
         # a coloured lower wall with a wooden rail, a ceiling lamp glow and a shelf of colourful books: a lived-in home
         box(n + "_dado", (30, 0.04, 1.3), (0, 3.17, 0.65), None, mat(dado, 0.8), bevel=0)
         box(n + "_rail", (30, 0.1, 0.08), (0, 3.13, 1.32), None, mat("#FFFFFF", 0.5), bevel=0.02)
-        box(n + "_shelf", (2.2, 0.35, 0.08), (-1.2, 3.0, 3.0), None, mat("#8A5A2B", 0.6), bevel=0.02)
-        for k, c in enumerate(("#E63946", "#F4A261", "#2A9D8F", "#457B9D", "#FFB703", "#9B5DE5")):
-            box(f"{n}_book{k}", (0.16, 0.26, 0.42 + (k % 3) * 0.06), (-2.0 + k * 0.22, 3.0, 3.25 + (k % 3) * 0.03), None, mat(c, 0.6), bevel=0.01)
+        if shelf:
+            box(n + "_shelf", (2.2, 0.35, 0.08), (-1.2, 3.0, 3.0), None, mat("#8A5A2B", 0.6), bevel=0.02)
+            for k, c in enumerate(("#E63946", "#F4A261", "#2A9D8F", "#457B9D", "#FFB703", "#9B5DE5")):
+                box(f"{n}_book{k}", (0.16, 0.26, 0.42 + (k % 3) * 0.06), (-2.0 + k * 0.22, 3.0, 3.25 + (k % 3) * 0.03), None, mat(c, 0.6), bevel=0.01)
         bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 3.18, 0.25), rotation=(math.pi / 2, 0, 0))
         o = _new(bpy.context.object, n + "_skirt", None, mat("#FFFFFF", 0.6)); o.scale = (30, 0.5, 1)
         for side in (-1, 1):  # side walls
@@ -1550,7 +1552,7 @@ class Sets:
             box(n + "_winframe", (2.4, 0.12, 1.9), (2.6, 3.15, 3.4), None, mat("#FFFFFF", 0.4), bevel=0.03)
             box(n + "_winglass", (2.1, 0.1, 1.6), (2.6, 3.1, 3.4), None, self.window_view(sky), bevel=0)  # Dec 14: a garden outside
             box(n + "_winbar", (0.08, 0.14, 1.7), (2.6, 3.07, 3.4), None, mat("#FFFFFF", 0.4), bevel=0)
-            box(n + "_winbar2", (2.2, 0.14, 0.08), (2.6, 3.07, 3.4), None, mat("#FFFFFF", 0.4), bevel=0)
+            box(n + "_winbar2", (2.2, 0.14, 0.08), (2.6, 3.076, 3.4), None, mat("#FFFFFF", 0.4), bevel=0)
             for side in (-1, 1):  # curtains
                 box(f"{n}_curtain{side}", (0.55, 0.1, 2.5), (2.6 + side * 1.45, 3.02, 3.2), None, mat("#F25C8A", 0.9, sheen=0.6), bevel=0.08)
             # Dec 14: a window sill with three little pots of flowers (colour at the window, like a real home)
@@ -1700,33 +1702,81 @@ class Sets:
         box(n + "_path", (2.6, 30, 0.01), (0, 10, 0.005), None, mat("#B5946A", 0.9), bevel=0)
 
     def _street(self, n):
-        # Dec 9: a sunny, colourful lane (was grey): warm road, brick-red footpath, bright houses with roofs and flower pots
-        self.ground(n + "_road", "#B9A58C", color2="#C8B59A"); self.sky(n, self.SKY_TOP, low=self.SKY_LOW)
+        # Dec 9: a sunny, colourful lane (was grey). 16 Dec: real little houses (gable roofs, framed windows with flower boxes,
+        # arched doors, striped shop awnings, lamps, street trees, strings of flags) instead of plain coloured boxes
+        self.ground(n + "_road", "#D9B98E", color2="#E9CDA4"); self.sky(n, self.SKY_TOP, low=self.SKY_LOW)
         box(n + "_footpath", (40, 2.0, 0.15), (0, 3.2, 0.075), None, tex_mat("#D98B6A", "#E8A07E", 2.0, 0.9), bevel=0.02)
-        cols = ("#FFD27A", "#FF9E80", "#9EE29A", "#FFE9A8", "#C9A8F5", "#7FCBFF")
-        x = -20.0
-        i = 0
+        for j in range(34):  # kerb stones, two colours in turn
+            box(f"{n}_kerb{j}", (1.14, 0.2, 0.2), (-19.5 + j * 1.18, 2.12, 0.1), None, mat("#FFF3DA" if j % 2 else "#F2A65A", 0.8), bevel=0.04)
+        cols = ("#FFD27A", "#FF9E80", "#8EDDA0", "#FFC2D6", "#C9A8F5", "#7FCBFF")
+        white, wood = mat("#FFFDF5", 0.6), mat("#9A6234", 0.6)
+        glass = mat("#7CC4F5", 0.1, emit=0.25, coat=1.0)
+        front = 4.3
+        x, i = -20.0, 0
         while x < 20:
-            w, h = self.rng.uniform(3.0, 4.2), self.rng.uniform(3.8, 5.5)
-            box(f"{n}_house{i}", (w, 3.0, h), (x + w / 2, 5.8, h / 2), None, mat(cols[i % len(cols)], 0.9), bevel=0.05)
-            box(f"{n}_roof{i}", (w + 0.3, 3.3, 0.25), (x + w / 2, 5.8, h + 0.12), None, mat(("#D9653B", "#C94F4F", "#3E7CC9")[i % 3], 0.7), bevel=0.04)
-            cyl(f"{n}_pot{i}", 0.22, 0.35, (x + w * 0.85, 4.0, 0.32), None, mat("#C0643A", 0.7), r2=0.16)
-            for j in range(4):
-                inst(f"{n}_pf{i}_{j}", self.flower_mesh(self.FLOWER_COLS[(i + j) % len(self.FLOWER_COLS)]),
-                     (x + w * 0.85 + (j - 1.5) * 0.1, 3.95, 0.72 + (j % 2) * 0.06), 0.0, 1.3, rx=1.0)
-            if i % 2 == 0:
-                box(f"{n}_shop{i}", (w * 0.8, 0.1, h * 0.4), (x + w / 2, 4.28, h * 0.2), None, mat("#5A3E2B", 0.8), bevel=0)
-                box(f"{n}_awn{i}", (w * 0.9, 1.0, 0.1), (x + w / 2, 3.9, h * 0.45), None, mat("#E4572E", 0.6), rot=(0.35, 0, 0))
-                for j in range(4):
-                    ball(f"{n}_fruit{i}_{j}", 0.18, (x + w * (0.25 + j * 0.17), 3.9, 0.45), (1, 1, 1), None, mat(("#F4A300", "#D7263D", "#6BAA3A", "#F4D35E")[j], 0.5), seg=12)
-            else:
-                box(f"{n}_door{i}", (w * 0.25, 0.1, h * 0.45), (x + w * 0.3, 4.28, h * 0.225), None, mat("#7A4E2D", 0.6))
-                box(f"{n}_win{i}", (w * 0.3, 0.1, h * 0.25), (x + w * 0.7, 4.28, h * 0.6), None, mat("#8FC6E8", 0.2, emit=0.4))
+            w, h = self.rng.uniform(3.2, 4.2), self.rng.uniform(3.6, 4.8)
+            c, roof = x + w / 2, mat(("#D9653B", "#C94F6A", "#3E7CC9")[i % 3], 0.7)
+            box(f"{n}_house{i}", (w, 3.0, h), (c, 5.8, h / 2), None, tex_mat(cols[i % len(cols)], _shade(cols[i % len(cols)], 0.93), 1.2, 0.9), bevel=0.05)
+            rh = w * 0.34  # the gable: a three-sided prism seen from the front, with white edges
+            me = bpy.data.meshes.new(f"{n}_gable{i}")
+            me.from_pydata([(c - w / 2, front, h), (c + w / 2, front, h), (c, front, h + rh), (c - w / 2, 7.3, h), (c + w / 2, 7.3, h), (c, 7.3, h + rh)], [],
+                           [(0, 1, 2), (3, 5, 4), (0, 2, 5, 3), (1, 4, 5, 2)])
+            o = bpy.data.objects.new(f"{n}_gable{i}", me); bpy.context.scene.collection.objects.link(o)
+            me.materials.append(mat(cols[i % len(cols)], 0.9))
+            sl, an = math.hypot(w / 2, rh) + 0.35, math.atan2(rh, w / 2)
+            for sd in (-1, 1):
+                box(f"{n}_roof{i}{sd}", (sl, 3.7, 0.16), (c + sd * w * 0.265, 5.7, h + rh * 0.5 + 0.06), None, roof, bevel=0.04, rot=(0, sd * an, 0))
+            cyl(f"{n}_round{i}", 0.3, 0.1, (c, front - 0.02, h + rh * 0.36), None, white, rot=(math.pi / 2, 0, 0), verts=24)
+            cyl(f"{n}_roundg{i}", 0.22, 0.12, (c, front - 0.03, h + rh * 0.36), None, glass, rot=(math.pi / 2, 0, 0), verts=24)
+
+            def window(k, wx, wz, ww=0.95, wh=1.1):
+                box(f"{n}_wf{i}{k}", (ww, 0.12, wh), (wx, front, wz), None, white, bevel=0.03)
+                box(f"{n}_wg{i}{k}", (ww - 0.2, 0.12, wh - 0.2), (wx, front - 0.03, wz), None, glass, bevel=0)
+                box(f"{n}_wb{i}{k}", (0.05, 0.14, wh), (wx, front - 0.04, wz), None, white, bevel=0)
+                box(f"{n}_wc{i}{k}", (ww, 0.14, 0.05), (wx, front - 0.034, wz), None, white, bevel=0)
+                box(f"{n}_wp{i}{k}", (ww + 0.1, 0.26, 0.2), (wx, front - 0.14, wz - wh / 2 - 0.08), None, wood, bevel=0.03)
+                for j in range(5):
+                    inst(f"{n}_wl{i}{k}{j}", self.flower_mesh(self.FLOWER_COLS[(i + j) % len(self.FLOWER_COLS)]),
+                         (wx + (j - 2) * 0.2, front - 0.25, wz - wh / 2 + 0.12 + (j % 2) * 0.06), 0.0, 1.35, rx=1.1)
+            for k, f in enumerate((0.27, 0.73)):
+                window(k, x + w * f, h * 0.74)
+            if i % 2 == 0:  # a fruit shop with a striped awning
+                box(f"{n}_shop{i}", (w * 0.78, 0.1, 1.5), (c, front - 0.01, 0.95), None, mat("#8A5A3A", 0.8), bevel=0)
+                m_ = 8
+                for j in range(m_):
+                    box(f"{n}_awn{i}_{j}", (w * 0.88 / m_, 0.95, 0.07), (c + (j - (m_ - 1) / 2) * w * 0.88 / m_, front - 0.42, 1.86), None,
+                        white if j % 2 else mat(("#F0476B", "#FF8A3C", "#2FA6E0")[i // 2 % 3], 0.6), bevel=0.015, rot=(0.42, 0, 0))
+                box(f"{n}_stall{i}", (w * 0.74, 0.5, 0.5), (c, front - 0.3, 0.42), None, wood, bevel=0.03)
+                for j in range(12):
+                    ball(f"{n}_fruit{i}_{j}", 0.13, (c + ((j % 6) - 2.5) * w * 0.115, front - 0.42 + (j // 6) * 0.2, 0.75 + (j // 6) * 0.08), (1, 1, 1), None,
+                         mat(("#FF9F1C", "#E5263F", "#6BBF3A", "#FFD93D", "#A14FC9", "#FF6F91")[j % 6], 0.4, coat=0.4), seg=12)
+            else:  # a front door with an arch, a step and two flower pots
+                cyl(f"{n}_arch{i}", 0.558, 0.1, (c, front + 0.008, 1.75), None, white, rot=(math.pi / 2, 0, 0), verts=28)
+                box(f"{n}_frame{i}", (1.12, 0.1, 1.75), (c, front, 0.875), None, white, bevel=0)
+                dm = mat(("#D94F70", "#2F86C9", "#3F9E5A")[i // 2 % 3], 0.5)
+                cyl(f"{n}_archd{i}", 0.448, 0.12, (c, front - 0.012, 1.75), None, dm, rot=(math.pi / 2, 0, 0), verts=28)
+                box(f"{n}_door{i}", (0.9, 0.12, 1.75), (c, front - 0.02, 0.875), None, dm, bevel=0)
+                ball(f"{n}_knob{i}", 0.05, (c + 0.3, front - 0.11, 1.05), (1, 1, 1), None, mat("#FFD43B", 0.3, metal=0.6), seg=10)
+                for sd in (-1, 1):
+                    self.flower_pot(f"{n}_pot{i}{sd}", c + sd * 0.95, front - 0.4, 0.15, self.FLOWER_COLS[(i + sd) % len(self.FLOWER_COLS)], 1.35)
             x += w + 0.05
             i += 1
-        cyl(n + "_pole", 0.08, 7, (4.5, 3.6, 3.5), None, mat("#3E6FB0", 0.5, metal=0.3))
+        for j, tx in enumerate((-9.2, -3.1, 3.4, 9.6)):  # street trees and lamps in turn
+            self.tree(f"{n}_t{j}", tx, 2.95, 3.0, tone=("blossom", "lime", "blossom", "green")[j])
+        for j, tx in enumerate((-6.2, 0.4, 6.6)):
+            cyl(f"{n}_lamp{j}", 0.05, 2.6, (tx, 2.5, 1.3), None, mat("#2E6F73", 0.5, metal=0.3), r2=0.035)
+            ball(f"{n}_lampg{j}", 0.2, (tx, 2.5, 2.72), (1, 1, 1.1), None, mat("#FFF3C4", 0.3, emit=0.8), seg=14)
+        flag = [mat(c_, 0.7) for c_ in ("#FF4F7B", "#FFD43B", "#37B6FF", "#6BCB4A", "#B07CFF")]
+        for j in range(44):  # little flags on strings from lamp to lamp
+            fx = -6.2 + 12.8 * j / 43
+            sag = 0.5 * math.sin(math.pi * ((fx + 6.2) / 6.4 % 1.0))
+            me = bpy.data.meshes.new(f"{n}_flag{j}")
+            me.from_pydata([(-0.12, 0, 0), (0.12, 0, 0), (0, 0, -0.28)], [], [(0, 1, 2)])
+            me.materials.append(flag[j % 5])
+            o = bpy.data.objects.new(f"{n}_flag{j}", me); bpy.context.scene.collection.objects.link(o)
+            o.location = (fx, 2.48, 3.0 - sag)
         for j in range(8):
-            box(f"{n}_dash{j}", (1.2, 0.15, 0.01), (-14 + j * 4, -0.5, 0.005), None, mat("#F2F2F2", 0.5), bevel=0)
+            box(f"{n}_dash{j}", (1.2, 0.15, 0.01), (-14 + j * 4, -0.5, 0.005), None, mat("#FFFDF5", 0.5), bevel=0)
 
     def _beach(self, n):
         self.ground(n + "_sand", "#F7DC9C"); self.sky(n, top="#5EC8FF")
@@ -1736,19 +1786,62 @@ class Sets:
         cone(n + "_umbtop", 1.4, 0.6, (-6, 2.5, 2.7), None, mat("#FF5A5F", 0.6))
 
     def _night(self, n):
-        self.ground(n + "_g", "#234A5E"); self.hills(n, "#2E3B7A", "#27406B")
+        # 16 Dec: a magical moonlit garden (it was two empty dark planes): glowing sky, big moon, the cottage with warm lit
+        # windows, fence, flowers, a lamp by the path, fireflies
+        self.ground(n + "_g", "#1F6A55", color2="#2F8A68"); self.hills(n, "#3A4FA8", "#2E4290")
         bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 40, 120), rotation=(math.pi / 2, 0, 0))
-        o = _new(bpy.context.object, n + "_sky", None, mat("#1B1F5E", 1.0, emit=1.0)); o.scale = (240, 400, 1)  # tall enough that low camera angles never see past its top edge
-        ball(n + "_moon", 2.0, (14, 38, 16), (1, 1, 1), None, mat("#FFF4C2", 0.5, emit=4.0))
-        for i in range(60):
-            ball(f"{n}_star{i}", 0.12, (self.rng.uniform(-40, 40), 39, self.rng.uniform(6, 26)), (1, 1, 1), None, mat("#FFFDE0", 0.5, emit=8.0), seg=6)
-        self.tree(n + "_t1", -8.5, 2.5, 3.4, dark=True); self.tree(n + "_t2", 8.8, 3, 3.4, dark=True)
+        o = _new(bpy.context.object, n + "_sky", None, self.sky_mat("#7A6BE0", "#1B2478", 1.0)); o.scale = (240, 400, 1)  # tall enough that low camera angles never see past its top edge
+        ball(n + "_moon", 2.3, (9, 38, 13), (1, 1, 1), None, mat("#FFF1B8", 0.5, emit=1.6))
+        for i in range(90):
+            ball(f"{n}_star{i}", self.rng.uniform(0.06, 0.17), (self.rng.uniform(-34, 34), 39, self.rng.uniform(6, 34)), (1, 1, 1), None, mat("#FFFDE0", 0.5, emit=5.0), seg=6)
+        self.cottage(n + "_house", -6.0, 4.2)
+        for wx in (-6.0 - 8.0 * 0.28, -6.0 + 8.0 * 0.22):  # someone is home
+            for qx in (-0.31, 0.31):
+                box(f"{n}_lit{wx:.1f}{qx}", (0.54, 0.02, 1.1), (wx + qx, 4.2 - 0.125, 3.6 * 0.55), None, mat("#FFC85A", 0.5, emit=1.5), bevel=0)
+        self.path(n + "_path", 1.5, 2.6)
+        self.grass_tufts(n + "_gt", 150, (-9, 9, -3.2, 6), avoid=((0.08, 2.92),), seed=3)
+        self.fence(n + "_fn", -1.0, 14, 3.2, gap=(0.2, 2.8))
+        self.flower_bed(n + "_fb", -10.5, -1.5, 3.3, density=6); self.flower_bed(n + "_fb2", 3.2, 13, 2.9, density=6)
+        for j, (x, y, h) in enumerate(((8.5, 5.5, 4.2), (4.2, 9, 4.0), (-12, 8, 4.4), (12.5, 10, 4.4), (-2.5, 12, 4.0))):
+            self.tree(f"{n}_t{j}", x, y, h, dark=True)
+        cyl(n + "_post", 0.06, 2.5, (3.5, 2.5, 1.25), None, mat("#F2E3C6", 0.5), r2=0.045)
+        ball(n + "_globe", 0.24, (3.5, 2.5, 2.65), (1, 1, 1.1), None, mat("#FFD98A", 0.3, emit=3.0), seg=16)
+        bpy.ops.object.light_add(type="POINT", location=(3.5, 2.0, 2.6))
+        lamp = _new(bpy.context.object, n + "_lamp", None); lamp.data.energy = 110; lamp.data.color = (1.0, 0.78, 0.45); lamp.data.shadow_soft_size = 0.4
+        for i in range(26):  # fireflies
+            ball(f"{n}_fly{i}", 0.032, (self.rng.uniform(-8, 8), self.rng.uniform(-0.6, 4.5), self.rng.uniform(0.4, 3.2)), (1, 1, 1), None, mat("#E8FF7A", 0.5, emit=6.0), seg=6)
+
+    RAIN_H = 7.0
 
     def _rain(self, n):
-        self.ground(n + "_g", "#5E9E58"); self.sky(n, top="#8C9AAD", sun=False); self.hills(n, "#6FA86A", "#5E9E58")
-        for i in range(3):
-            cyl(f"{n}_puddle{i}", 1.0, 0.02, (-5 + i * 5, -1.2, 0.01), None, mat("#9BB8E8", 0.05, coat=1.0))
-        self.tree(n + "_t1", -8.5, 2.5, 3.4)
+        # 16 Dec: a fresh, colourful rainy garden (it was a grey sky over a bare plane): soft blue sky with a rainbow, trees,
+        # flowers, little puddles, and rain that really falls (Stage3D.frame moves it)
+        self.ground(n + "_g", "#3F9A35", color2="#79BE45"); self.sky(n, top="#4F8FD0", low="#B9DDF2", sun=False); self.hills(n, "#79C05A", "#5BAA4A")
+        for k, c in enumerate(("#FF6B6B", "#FFA94D", "#FFE066", "#69DB7C", "#4DABF7", "#9775FA")):
+            torus(f"{n}_bow{k}", 13.5 - k * 0.62, 0.32, (3.0, 38.5, 0.0), None, mat(c, 0.6, emit=0.75), rot=(math.pi / 2, 0, 0))
+        self.treeline(n + "_tl")
+        for i, (x, y) in enumerate(((-7.4, 3.8), (7.6, 4.4), (-3.2, 11), (4.4, 12), (12, 9), (-12, 9))):
+            self.tree(f"{n}_t{i}", x, y, 3.7, tone=self.TREE_TONES[(i + 1) % 6])
+        self.grass_tufts(n + "_gt", 220, (-9, 9, -3.0, 6), seed=4)
+        self.fence(n + "_fn", -14, 14, 3.1)
+        self.flower_bed(n + "_fb", -12, 12, 2.7, density=6)
+        self.flowers(n, 50)
+        water = mat("#8CC8F5", 0.06, coat=1.0)
+        for i, (x, y, r_) in enumerate(((-3.4, 0.9, 0.75), (3.3, 1.2, 0.85), (0.4, -1.5, 0.6), (-5.8, -0.9, 0.7), (6.0, -0.8, 0.7))):
+            ball(f"{n}_puddle{i}", r_, (x, y, 0.0), (1.25, 0.72, 0.022), None, water, seg=28)
+        r = random.Random(77)
+        vs, fs = [], []
+        for _ in range(700):
+            x, y, z = r.uniform(-9, 9), r.uniform(-1.3, 8), r.uniform(0, self.RAIN_H)
+            w, ln = 0.0075, r.uniform(0.16, 0.3)
+            for up in (0.0, self.RAIN_H):  # two storeys: while one falls out below, the next comes in above
+                i0 = len(vs)
+                vs += [(x - w, y, z + up), (x + w, y, z + up), (x + w + 0.02, y, z + up + ln), (x - w + 0.02, y, z + up + ln)]
+                fs.append((i0, i0 + 1, i0 + 2, i0 + 3))
+        me = bpy.data.meshes.new(n + "_drops"); me.from_pydata(vs, [], fs)
+        me.materials.append(mat("#EAF6FF", 0.3, emit=0.9, alpha=0.55))
+        self.drops = bpy.data.objects.new(n + "_drops", me); bpy.context.scene.collection.objects.link(self.drops)
+        self.drops.visible_shadow = self.drops.visible_diffuse = self.drops.visible_glossy = False
 
     def _snow(self, n):
         self.ground(n + "_g", "#F4F9FF"); self.sky(n, top="#9FCBFF"); self.hills(n, "#FFFFFF", "#EEF4FF")
@@ -1839,9 +1932,14 @@ class Sets:
         box(n + "_tub", (3.2, 1.4, 0.9), (-5.5, 2.3, 0.45), None, mat("#FFFFFF", 0.2), bevel=0.25)
 
     def _school(self, n):
-        self.room(n, "#E7F0D9", "#D6B48A")
-        box(n + "_board", (6.0, 0.1, 2.6), (-1.5, 3.12, 3.2), None, mat("#8A5A2B", 0.6))
-        box(n + "_chalk", (5.7, 0.05, 2.3), (-1.5, 3.06, 3.2), None, mat("#2F4F3A", 0.8), bevel=0)
+        self.room(n, "#E7F0D9", "#D6B48A", shelf=False)
+        box(n + "_board", (5.2, 0.1, 2.6), (-1.95, 3.12, 3.2), None, mat("#8A5A2B", 0.6))
+        box(n + "_chalk", (4.9, 0.05, 2.3), (-1.95, 3.06, 3.2), None, mat("#2E6B4A", 0.8), bevel=0)
+        for k, (ch, c) in enumerate((("A", "#FF8FB8"), ("B", "#FFE066"), ("C", "#8FD3FF"), ("1", "#FFB366"), ("2", "#A8F08F"), ("3", "#D9B8FF"))):
+            cu = bpy.data.curves.new(f"{n}_ch{k}", "FONT"); cu.body = ch; cu.size = 0.95; cu.align_x = "CENTER"; cu.offset = 0.012
+            cu.materials.append(mat(c, 0.9, emit=0.2))
+            o = bpy.data.objects.new(f"{n}_ch{k}", cu); bpy.context.scene.collection.objects.link(o)
+            o.location = (-3.75 + (k % 3) * 1.8 * 1.0, 3.025, 3.40 if k < 3 else 2.35); o.rotation_euler = (math.pi / 2, 0, 0)
         for i in range(4):
             box(f"{n}_desk{i}", (1.8, 0.9, 0.1), (-6 + i * 4, 2.2, 1.0), None, mat("#B97A45", 0.6))
             for sd in (-1, 1):
@@ -2698,6 +2796,8 @@ class Stage3D:
         self.show_bg(scn.get("background", "meadow"))
         self.scene_trees(scn)
         self.camera(scn, t)
+        if self.cur_bg == "rain" and getattr(self.sets, "drops", None) is not None:
+            self.sets.drops.location.z = -((T * 8.5) % Sets.RAIN_H)
         chars = scn.get("characters", {})
         visible = set()
         names = list(chars.keys())
