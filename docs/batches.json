@@ -19,7 +19,7 @@
     "tiktok3": "munna-lost-block-963",
     "tiktok4": "munna-thanks-boat-64"
    },
-   "status": "approved",
+   "status": "published",
    "thumb": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261216/thumb.jpg",
    "sheet": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261216/review.png",
    "topics": {
@@ -111,6 +111,24 @@
    "fb_links": {
     "short1": "https://facebook.com/4803741629951654",
     "short2": "https://facebook.com/1819570035818383"
+   },
+   "links": {
+    "main": "https://www.youtube.com/watch?v=5GF1ZmJgAjo",
+    "short1": "https://www.youtube.com/watch?v=qkLATrAZ2Bs",
+    "short2": "https://www.youtube.com/watch?v=AFxBXAMt_Jw"
+   },
+   "tt_links": {
+    "main": "scheduled:8f9f9a94-ef35-47d2-99fc-5a275d695a01",
+    "short1": "scheduled:925a7d8e-55db-48fe-ac7b-be82f1ef1829",
+    "short2": "scheduled:7dd94a72-bfbf-4800-b0c7-0465f2b5a3cb",
+    "tiktok1": "scheduled:aa5d5327-3532-466c-abc5-50d6b8d05db2",
+    "tiktok2": "scheduled:c147bb24-84e3-4c78-b30f-e9b27aff064d",
+    "tiktok3": "scheduled:31e71448-55b1-4d0b-88f2-8c6685abb438",
+    "tiktok4": "scheduled:51133387-114d-42a7-837b-3f20dacfffe1"
+   },
+   "ig_links": {
+    "short1": "https://www.instagram.com/reel/DhAWsdIuscr/",
+    "short2": "https://www.instagram.com/reel/DhAWsgvBFr_/"
    }
   },
   {
@@ -224,13 +242,13 @@
     "short2": "https://www.youtube.com/watch?v=ejTXb6xKCoU"
    },
    "tt_links": {
-    "main": "scheduled:553b73cd-808e-4d63-8eca-d44dd1950ace",
-    "short1": "scheduled:0d8b3e62-345e-4530-8458-6ed17dddb6e4",
-    "short2": "scheduled:50ce335c-c816-4adb-b540-dc58a3436864",
-    "tiktok1": "scheduled:f60f3b59-de61-43b5-85b5-edd5e69f4d32",
-    "tiktok2": "scheduled:54edf7b8-eb49-4f05-b111-abd61f8c2fad",
-    "tiktok3": "scheduled:b0b6b5b4-2f12-41a1-ab09-bb8490b21015",
-    "tiktok4": "scheduled:9a308f97-2087-43f8-bcbb-2b4d58570c61"
+    "main": "https://www.tiktok.com/@bubutoonss/video/7719522901300825365",
+    "short1": "https://www.tiktok.com/@bubutoonss/video/7719538281825848584",
+    "short2": "https://www.tiktok.com/@bubutoonss/video/7719553783319022856",
+    "tiktok1": "https://www.tiktok.com/@bubutoonss/video/7719515573763280136",
+    "tiktok2": "https://www.tiktok.com/@bubutoonss/video/7719531417885084934",
+    "tiktok3": "https://www.tiktok.com/@bubutoonss/video/7719547190020181269",
+    "tiktok4": "https://www.tiktok.com/@bubutoonss/video/7719562233792974088"
    },
    "ig_links": {
     "main": "https://www.instagram.com/reel/Dg9x8TATeLh/",
