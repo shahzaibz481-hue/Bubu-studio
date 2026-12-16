@@ -578,5 +578,25 @@
     "gen:thanks:boat"
    ]
   }
+ },
+ {
+  "date": "2026-12-16",
+  "batch": "20261216own",
+  "main": "munna-own-99660",
+  "shorts": [],
+  "formats": {
+   "main": "story"
+  },
+  "viral": {
+   "own": "Owner's own story (dashboard)"
+  },
+  "status": "waiting",
+  "munna": {
+   "main": null,
+   "shorts": [],
+   "tiktok": [],
+   "own": "54",
+   "kind": "main"
+  }
  }
 ]

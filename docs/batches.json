@@ -8,6 +8,36 @@
  },
  "batches": [
   {
+   "id": "20261216own",
+   "date": "2026-12-16",
+   "topic_keys": {
+    "main": "munna-own-99660"
+   },
+   "status": "waiting",
+   "thumb": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261216own/thumb.jpg",
+   "sheet": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261216own/review.png",
+   "topics": {
+    "main": "Own"
+   },
+   "items": [
+    {
+     "key": "main",
+     "title": "Mishi Aur Bobo Ka Burger Wala Bhoot 😂👻 💖 | Mishi Aur Bobo",
+     "url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261216own/main.mp4",
+     "time": "10:00",
+     "kind": "main",
+     "description": "आज की कहानी में देखो क्या हुआ!\nآج کی کہانی میں دیکھو کیا ہوا!\n\n💖 Mishi Aur Bobo Ka Burger Wala Bhoot 😂👻: an Urdu / Hindi cartoon kahani for kids (bachon ki kahani) with Mishi and Bobo.\n💖 Mishi Aur Bobo Ka Burger Wala Bhoot 😂👻 | Mishi Aur Bobo Ka Burger Wala Bhoot 😂👻\n\n\n💬 कहानी कैसी लगी? कमेंट में बताओ! | کہانی کیسی لگی؟ کمنٹ میں بتاؤ!\n🔔 Bubu Toons को सब्सक्राइब करें | سبسکرائب کریں!\n\n#urducartoon #hindicartoon #bachonkikahani #dosti #mishiaurbobo #bubutoons #urducartoonstory #hindicartoonstory #bachonkikahaniurdu #kidsstories #moralstories #3dcartoon",
+     "tags": "mishi aur bobo, mishi aur bobo ka burger wala bhoot 😂👻, urdu cartoon, hindi cartoon, हिंदी कार्टून, bachon ki kahani, बच्चों की कहानी, urdu cartoon story, hindi cartoon story, 3d cartoon for kids, moral stories for kids, friendship"
+    }
+   ],
+   "formats": {
+    "main": "story"
+   },
+   "why": {
+    "own": "Owner's own story (dashboard)"
+   }
+  },
+  {
    "id": "20261216",
    "date": "2026-12-16",
    "topic_keys": {
