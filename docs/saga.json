@@ -90,8 +90,21 @@
  ],
  "recent": [
   {
-   "date": "2026-12-15",
+   "date": "2026-12-16",
    "status": "waiting",
+   "titles": [
+    "Bhoola Hua Memna 🐶",
+    "Bobo Ke Liye Surprise 💖",
+    "Safai Ki Race! 🧹",
+    "Sorry Mishi! Xylophone Toot Gaya 😢",
+    "Jadui Yo-Yo ✨",
+    "Block Kahan Gaya? 😱",
+    "Shukriya Bobo! 🤗"
+   ]
+  },
+  {
+   "date": "2026-12-15",
+   "status": "published",
    "titles": [
     "Truck Ka Khazana 🗺️",
     "Bada Tukda Kiska? Malta 😂",
@@ -100,19 +113,6 @@
     "Jadui Tohfa ✨",
     "Shukriya Bobo! 🤗",
     "Bhooka Nanha Haathi 🐶"
-   ]
-  },
-  {
-   "date": "2026-12-15",
-   "status": "waiting",
-   "titles": [
-    "Jadui Phool Ki Teen Khwahishein ✨",
-    "Bada Tukda Kiska? Malta 😂",
-    "Hichki Wala Nanha Suar! 🐼",
-    "Taqat Wala Seb 🥕",
-    "Chhota Sa Beej: Seb 🌱",
-    "Sorry Mishi! Rail Gaari Toot Gayi 😢",
-    "Bobo Ke Liye Surprise 💖"
    ]
   },
   {
@@ -193,9 +193,9 @@
    ]
   }
  ],
- "updated": "2026-12-15T07:19+00:00",
+ "updated": "2026-12-16T04:16+00:00",
  "today": {
-  "title": "Truck Ka Khazana",
-  "why": "Mishi & Bobo: treasure-hunt"
+  "title": "Bhoola Hua Memna",
+  "why": "Mishi & Bobo: animal-adventure"
  }
 }
