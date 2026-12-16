@@ -22,6 +22,7 @@ FACING = {"mama": -1, "munna": 1}   # the side picture looks left / right
 # the head without ears and loose hair: (height, half width), fractions of the figure's height
 HEAD = {"mama": ((0.0, 0.0), (.012, .06), (.03, .098), (.064, .128), (.114, .150), (.165, .146), (.215, .124), (.245, .115), (.276, .107), (.306, .086), (.328, .052), (.345, 0.0)),
         "munna": ((.035, 0.0), (.044, .066), (.055, .094), (.081, .124), (.122, .147), (.174, .154), (.226, .144), (.257, .126), (.298, .117), (.329, .096), (.352, .058), (.367, 0.0))}
+JAW = {"mama": .331, "munna": .340}  # height of plain chin skin in the front pictures
 HAIRPX = {"mama": (.42, 1 - .075), "munna": (.36, 1 - .115)}  # a plain hair-coloured spot of the front picture (u, v)
 EAR = {"mama": dict(y=.252, x=.124, r=(.020, .024, .036), d=.058), "munna": dict(y=.266, x=.130, r=(.018, .022, .033), d=.040)}
 
@@ -217,6 +218,10 @@ def build(key):
             f_ = 1 - _step(46 + more, 62 + more, th); b_ = _step(112, 140, th)
             top = _step(.06, .02, 1 - v[:, 2] - HEAD[key][0][0])
             w = np.stack([f_, (1 - f_) * (1 - b_), b_], 1) * (1 - .0 * top)[:, None]
+            # under the chin: the jaw's own skin (the pictures have dark hair and shadow there)
+            k = _step(.30, .75, -n[:, 2]) * _step(.28, .31, q_)
+            F = F * (1 - k)[:, None] + np.stack([.5 + (F[:, 0] - .5) * .25, np.full(len(v), 1 - JAW[key])], 1) * k[:, None]
+            w = w * (1 - k)[:, None] + np.array([1.0, 0, 0]) * k[:, None]
             # under the locks of hair: plain dark hair (the side and back pictures have a second bow and band there)
             hid = (th > 84) & (q_ < .225) if key == "munna" else (th > 95) & (q_ < .20)
             w[hid] = (1, 0, 0)
@@ -282,10 +287,14 @@ def build(key):
     if key == "mama":  # the white shirt ends a little above the hoodie's hem
         k_ = (1 - _step(.045, .062, np.abs(v[:, 0]))) * (v[:, 1] < 0)
         v[:, 2] = np.maximum(v[:, 2], (1 - .668) + .030 * k_)
+        bb = float((bk - fr)[-6:].mean() / 2); bm = float((bk + fr)[-6:].mean() / 2)
+        f = [q for q in f if len(v) - 1 not in q]  # open below: the jeans show there, not a blue lid
     add("trunk", v, f, "FB" if key == "mama" else "F", tex="cloth")  # (her back is under the hair: the front's cloth)
     if key == "mama":  # the seat of the jeans between the two legs
-        v, f = loft(1 - np.linspace(.60, .712, 14), np.zeros(14), np.interp(np.linspace(0, 1, 14), (0, .7, 1), (.104, .106, .05)), np.full(14, .012), np.interp(np.linspace(0, 1, 14), (0, .7, 1), (.070, .072, .04)), p=2.4)
-        add("hips", v, f, "B", tex="hips")
+        v, f = loft(1 - np.linspace(.60, .712, 14), np.zeros(14), np.interp(np.linspace(0, 1, 14), (0, .7, 1), (.104, .106, .05)), np.full(14, bm), np.interp(np.linspace(0, 1, 14), (0, .7, 1), (bb - .013, bb - .010, .04)), p=2.4)
+        bx = __import__("json").load(open(os.path.join(ASSETS, "card_rig.json")))[key]["legs"][0]["box"]  # plain denim of the thigh
+        uv = np.stack([bx[0] + bx[2] * .5 + v[:, 0] * .25, 1 - (.74 + .04 * np.abs(v[:, 1]) / .07)], 1)
+        add("hips", v, f, "F", tex="leg0", uv=uv)
     v, f = loft(1 - np.linspace(.32, .40, 6), np.zeros(6), np.full(6, .042), np.full(6, .0), np.full(6, .040), n=32, p=2)
     add("neck", v, f, "F")
     if key == "munna":

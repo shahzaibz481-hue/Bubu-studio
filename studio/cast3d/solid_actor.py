@@ -12,6 +12,7 @@ from . import card_actor as C
 from . import faces3d, hair, puppet, solid
 from .puppet import TAU, _rnd, ease, hold, pulse
 
+STRIDE = .135  # half a step, in figure heights (render3d.footsteps uses it too)
 LIGHT = float(os.environ.get("BUBU_LIGHT", "0.42"))  # how much of the scene's own light and shade falls on the pictures
 
 
@@ -406,7 +407,7 @@ class SolidActor(C.CardActor):
         v, go = st.get("_vx", 0.0), st.get("_go", 0.0)
         dr = 1 if go >= 0 else -1
         go = ease(abs(go))
-        L = .135  # half a step, in figure heights
+        L = STRIDE
         ph = (X * dr / (4 * L * self.ch)) % 1.0
         run = ease((abs(v) / self.ch - .75) / .5)
         cam = C.bpy.context.scene.camera  # like actors, they play to the camera: mostly turned to it, never quite

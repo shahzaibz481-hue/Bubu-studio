@@ -457,10 +457,10 @@ class Person:
         self.mouth.scale = (R * w * (1 - op * 0.2), R * 0.08, R * (0.035 + 0.17 * op))
 
 
-def fur_mat(c1, c2=None, stripes=None, scale=55.0):
+def fur_mat(c1, c2=None, stripes=None, scale=55.0, pale=None):
     """Owner (11 Dec 2026): pets more realistic. Soft fur: colour varying in fine patches, a velvet sheen at the edges
     (light catching the hair), tiny bumps so it does not look like plastic; optional tabby stripes."""
-    key = ("fur", c1, c2, stripes, scale)
+    key = ("fur", c1, c2, stripes, scale, pale)
     if key in _MATS:
         return _MATS[key]
     m = bpy.data.materials.new(f"f{len(_MATS)}")
@@ -495,9 +495,17 @@ def fur_mat(c1, c2=None, stripes=None, scale=55.0):
         mix = nt.nodes.new("ShaderNodeMix")
         mix.data_type = "RGBA"
         nt.links.new(sr.outputs["Color"], mix.inputs["Factor"])
-        nt.links.new(col, mix.inputs["A"])
-        mix.inputs["B"].default_value = hexc(stripes)
-        col = mix.outputs["Result"]
+        nt.links.new(col, _sock(mix.inputs, "A_Color"))
+        _sock(mix.inputs, "B_Color").default_value = hexc(stripes)
+        col = _sock(mix.outputs, "Result_Color")
+    if pale:  # the light belly, chest and muzzle: painted softly into the same skin (fused)
+        at = nt.nodes.new("ShaderNodeVertexColor"); at.layer_name = "pale"
+        mix = nt.nodes.new("ShaderNodeMix")
+        mix.data_type = "RGBA"
+        nt.links.new(at.outputs[0], mix.inputs["Factor"])
+        nt.links.new(col, _sock(mix.inputs, "A_Color"))
+        _sock(mix.inputs, "B_Color").default_value = hexc(pale)
+        col = _sock(mix.outputs, "Result_Color")
     nt.links.new(col, b.inputs["Base Color"])
     hair = nt.nodes.new("ShaderNodeTexNoise")  # fine hair bumps
     hair.inputs["Scale"].default_value = scale
@@ -546,6 +554,38 @@ def tube(name, pts, radii, parent, material, res=3):
     return o
 
 
+def fused(name, blobs, voxel, parent, material, loc=(0, 0, 0), smooth=14, pale=None):
+    """16 Dec 2026: several round shapes melted into ONE smooth skin (the animals looked like strings of sausages).
+    blobs: (centre, radii) or (centre, radii, ry); pale(x, y, z, nz) -> 0..1: how much of the second (belly) colour a point gets."""
+    import bmesh
+    from mathutils import Matrix, Vector
+    bm = bmesh.new()
+    for b in blobs:
+        g = bmesh.ops.create_icosphere(bm, subdivisions=3, radius=1.0)
+        M = Matrix.Translation(Vector(b[0])) @ (Matrix.Rotation(b[2], 4, "Y") if len(b) > 2 else Matrix()) @ Matrix.Diagonal((*b[1], 1.0))
+        bmesh.ops.transform(bm, matrix=M, verts=g["verts"])
+    me = bpy.data.meshes.new(name)
+    bm.to_mesh(me); bm.free()
+    o = bpy.data.objects.new(name, me)
+    bpy.context.scene.collection.objects.link(o)
+    m = o.modifiers.new("r", "REMESH"); m.mode = "VOXEL"; m.voxel_size = voxel; m.use_smooth_shade = True
+    m = o.modifiers.new("s", "SMOOTH"); m.factor = 0.6; m.iterations = smooth
+    dg = bpy.context.evaluated_depsgraph_get()
+    new = bpy.data.meshes.new_from_object(o.evaluated_get(dg))
+    o.modifiers.clear()
+    o.data = new
+    bpy.data.meshes.remove(me)
+    new.polygons.foreach_set("use_smooth", [True] * len(new.polygons))
+    at = new.color_attributes.new("pale", "FLOAT_COLOR", "POINT")
+    for i, v in enumerate(new.vertices):
+        k = pale(*v.co, v.normal.z) if pale else 0.0
+        at.data[i].color = (k, k, k, 1.0)
+    new.materials.clear(); new.materials.append(material)
+    o.parent = parent
+    o.location = loc
+    return o
+
+
 # ------------------------------------------------------------------ animals
 ANIMAL_LOOK = {  # fur, belly, body length / height, leg thickness, head size, snout length, ears, tail (+ extras)
     "cat": dict(fur="#E39A4A", belly="#F7DDB6", L=0.55, Hh=0.42, legs=0.07, head=0.2, snout=0.06, ears="point", tail="long", stripes="#B8682A",
@@ -576,34 +616,44 @@ class Animal:
         self.key, self.kind, self.baby = key, kind, baby
         s = scale * (0.62 if baby else 1.0)
         self.s = s
+        # 16 Dec: one melted skin (body, neck; each leg; head with muzzle and cheeks), big head and eyes, short legs: the
+        # soft cartoon look of the official picture
         fur = fur_mat(A["fur"], _shade(A["fur"], 0.85), A.get("stripes"))
-        belly = fur_mat(A["belly"], _shade(A["belly"], 0.93))
+        skin = fur_mat(A["fur"], _shade(A["fur"], 0.88), A.get("stripes"), pale=A["belly"])
         dark = A.get("dark", "#262626")
         darkm = fur_mat(dark, _shade(dark, 1.15)) if kind == "panda" else mat(dark, 0.7)
         self.root = empty(f"{key}_root")
         self.body = empty(f"{key}_body", (0, 0, 0), self.root)
-        L, Hh, lw = A["L"] * s, A["Hh"] * s, A["legs"] * s
-        legl = Hh * 0.62 * (0.85 if baby else 1.0)
+        L, Hh, lw = A["L"] * s * 0.92, A["Hh"] * s, A["legs"] * s * 1.12
+        legl = Hh * 0.52 * (0.85 if baby else 1.0)
         bz = legl + Hh * 0.2
         self.bz = bz
-        # one smooth body: torso + chest + haunch, overlapping so it reads as one shape
-        ball(f"{key}_torso", 1, (0, 0, bz), (L * 0.55, Hh * 0.29, Hh * 0.29), self.body, fur, seg=32)
-        ball(f"{key}_chest", 1, (L * 0.32, 0, bz + Hh * 0.03), (L * 0.28, Hh * 0.31, Hh * 0.33), self.body, fur, seg=24)
-        ball(f"{key}_haunch", 1, (-L * 0.33, 0, bz + Hh * 0.02), (L * 0.26, Hh * 0.31, Hh * 0.31), self.body, fur, seg=24)
-        ball(f"{key}_belly", 1, (0.05 * L, 0, bz - Hh * 0.09), (L * 0.42, Hh * 0.24, Hh * 0.2), self.body, belly, seg=24)
+        big = {"elephant": 1.08, "cow": 1.28, "lion": 1.22}.get(kind, 1.36)
+        R = A["head"] * s * big * (1.18 if baby else 1.0)
+        hz = bz + Hh * (0.30 if kind != "elephant" else 0.15) + R * 0.5
+        hx = L * 0.56
+
+        def ease01(a_, b_, v):
+            u = min(1.0, max(0.0, (v - a_) / (b_ - a_)))
+            return u * u * (3 - 2 * u)
+        fused(f"{key}_torso", [((0, 0, bz), (L * 0.52, Hh * 0.29, Hh * 0.28)), ((L * 0.30, 0, bz + Hh * 0.03), (L * 0.28, Hh * 0.31, Hh * 0.33)),
+                               ((-L * 0.31, 0, bz + Hh * 0.02), (L * 0.27, Hh * 0.32, Hh * 0.31)), ((0.02 * L, 0, bz - Hh * 0.08), (L * 0.40, Hh * 0.25, Hh * 0.21)),
+                               ((hx * 0.82, 0, (bz + hz) / 2), (R * 0.56, R * 0.58, (hz - bz) * 0.62 + R * 0.2))], s * 0.030, self.body, skin,
+              pale=lambda x, y, z, nz: max(ease01(-0.25, -0.8, nz) * ease01(0.36 * Hh, 0.18 * Hh, abs(y)), 0.95 * ease01(L * 0.38, L * 0.56, x) * ease01(R * 0.55, R * 0.25, abs(y)) * ease01(bz + Hh * 0.45, bz + Hh * 0.15, z)))
         if A.get("spots"):
-            for i, (dx, dz, rr) in enumerate(((-0.25, 0.12, 0.16), (0.15, 0.18, 0.12), (0.32, -0.05, 0.1), (-0.05, -0.08, 0.1))):
+            for i, (dx, dz, rr) in enumerate(((-0.25, 0.12, 0.16), (0.10, 0.16, 0.12), (0.27, -0.05, 0.1), (-0.05, -0.08, 0.1))):
                 for sd in (-1, 1):
-                    ball(f"{key}_spot{i}{sd}", 1, (dx * L, sd * Hh * 0.27, bz + dz * Hh), (rr * L, 0.04 * s, rr * Hh * 1.2), self.body, mat(A["spots"], 0.7))
+                    ball(f"{key}_spot{i}{sd}", 1, (dx * L, sd * Hh * 0.25, bz + dz * Hh), (rr * L, 0.06 * s, rr * Hh * 1.2), self.body, mat(A["spots"], 0.7))
         if kind == "panda":
             ball(f"{key}_band", 1, (L * 0.24, 0, bz + Hh * 0.05), (L * 0.18, Hh * 0.33, Hh * 0.35), self.body, darkm)
         self.legs = []
-        legm = darkm if kind == "panda" else fur
-        for i, (dx, dy) in enumerate(((L * 0.36, -Hh * 0.15), (L * 0.36, Hh * 0.15), (-L * 0.36, -Hh * 0.15), (-L * 0.36, Hh * 0.15))):
+        legm = darkm if kind == "panda" else skin
+        for i, (dx, dy) in enumerate(((L * 0.34, -Hh * 0.16), (L * 0.34, Hh * 0.16), (-L * 0.34, -Hh * 0.16), (-L * 0.34, Hh * 0.16))):
             hp = empty(f"{key}_leg{i}", (dx, dy, legl), self.body)
-            ball(f"{key}_thigh{i}", lw * 1.25, (0, 0, -legl * 0.1), (1.05, 1, 1.25), hp, legm, seg=14)  # thicker at the top
-            cyl(f"{key}_legm{i}", lw, legl, (0, 0, -legl / 2), hp, legm, verts=16, r2=lw * 0.8)
-            ball(f"{key}_paw{i}", lw * 1.1, (lw * 0.3, 0, -legl + lw * 0.25), (1.35, 1.05, 0.6), hp, legm, seg=14)
+            back = i > 1
+            fused(f"{key}_legm{i}", [((0, 0, legl * 0.12), (lw * (1.55 if back else 1.25), lw * 1.05, lw * 1.7)), ((0, 0, -legl * 0.30), (lw * 1.02, lw * 0.98, legl * 0.42)),
+                                     ((0, 0, -legl * 0.62), (lw * 0.92, lw * 0.92, legl * 0.36)), ((lw * 0.42, 0, -legl + lw * 0.55), (lw * 1.35, lw * 1.08, lw * 0.72))],
+                  s * 0.021, hp, legm, smooth=6, pale=lambda x, y, z, nz: 0.9 * ease01(-legl + lw * 1.5, -legl + lw * 0.9, z) if kind in ("dog", "cat") else 0.0)
             self.legs.append(hp)
         # tail: one smooth tapered tube
         tail = A["tail"]
@@ -622,29 +672,26 @@ class Animal:
         tube(f"{key}_tail", pts, [r * tr for r in rad], self.tail, darkm if kind == "panda" else fur)
         if tail == "tuft":
             ball(f"{key}_tuft", lw * 0.9, pts[-1], (1, 1, 1.4), self.tail, mat(A.get("mane", "#3A2E28"), 0.9))
-        # head on a neck
-        R = A["head"] * s * (1.25 if baby else 1.0)
-        hz = bz + Hh * 0.35 + R * 0.4
-        if kind == "elephant":
-            hz = bz + Hh * 0.15
-        ball(f"{key}_neck", 1, (L * 0.47, 0, (bz + hz) / 2), (R * 0.6, R * 0.62, (hz - bz) * 0.6 + R * 0.3), self.body, fur, seg=20)
-        self.head = empty(f"{key}_head", (L * 0.55, 0, hz), self.body)
+        # head
+        self.head = empty(f"{key}_head", (hx, 0, hz), self.body)
         if A.get("mane") and not baby:
             mm = fur_mat(A["mane"], _shade(A["mane"], 0.8))
             ball(f"{key}_manebk", R * 1.45, (-R * 0.6, 0, 0), (0.45, 1, 1), self.head, mm)
             for j in range(16):
                 a = j / 16 * math.tau
                 cone(f"{key}_mane{j}", R * 0.42, R * 0.8, (-R * 0.45, math.cos(a) * R * 1.3, math.sin(a) * R * 1.3), self.head, mm, rot=(a - math.pi / 2, 0, 0))
-        ball(f"{key}_skull", R, (0, 0, 0), (1.0, 1, 0.95), self.head, fur, seg=32)
-        if kind in ("cat", "lion", "panda", "bear"):  # fluffy cheeks
-            for sd in (-1, 1):
-                ball(f"{key}_cheek{sd}", R * 0.42, (R * 0.45, sd * R * 0.52, -R * 0.32), (0.9, 0.9, 0.75), self.head,
-                     belly if kind != "panda" else fur, seg=16)
+        sn = A["snout"] * s * (1.0 if not baby else 0.8) * 0.85
+        mw = R * (0.40 if kind not in ("cow", "pig") else 0.48)
+        blobs = [((0, 0, 0), (R, R * 1.0, R * 0.93)), ((R * 0.30, 0, -R * 0.22), (R * 0.72, R * 0.86, R * 0.62))]  # skull, full cheeks
+        if kind != "elephant" and not (kind == "pig"):
+            blobs.append(((R * 0.66 + sn * 0.45, 0, -R * 0.30), (R * 0.38 + sn * 0.5, mw, R * 0.30)))
+        light = {"dog", "cat", "goat", "lion", "bear", "panda", "cow"}
+        hskin = fur_mat(A["fur"], _shade(A["fur"], 0.88), A.get("stripes"), pale=A.get("muzzle", A["belly"]))
+        fused(f"{key}_skull", blobs, R * 0.09, self.head, hskin, smooth=8, pale=(lambda x, y, z, nz: max(
+            ease01(R * 0.74, R * 1.0, x) * ease01(R * 0.02, -R * 0.16, z), 0.9 * ease01(R * 0.17, R * 0.05, abs(y)) * ease01(R * 0.5, R * 0.8, x) * (kind == "dog"))) if kind in light else None)
         if kind == "panda":
             for sd in (-1, 1):
-                ball(f"{key}_patch{sd}", R * 0.3, (R * 0.72, sd * R * 0.3, R * 0.1), (0.45, 0.8, 1.1), self.head, darkm, seg=14)
-        sn = A["snout"] * s * (1.0 if not baby else 0.8)
-        mz = mat(A.get("muzzle", A["belly"]), 0.7)
+                ball(f"{key}_patch{sd}", R * 0.40, (R * 0.74, sd * R * 0.41, R * 0.15), (0.50, 0.85, 1.08), self.head, darkm, seg=14)
         nose_x = R * 0.95
         if kind == "pig":
             cyl(f"{key}_disc", R * 0.32, R * 0.25, (R * 1.0, 0, -R * 0.12), self.head, mat(A["disc"], 0.6), rot=(0, math.pi / 2, 0))
@@ -652,9 +699,8 @@ class Animal:
                 ball(f"{key}_nost{sd}", R * 0.06, (R * 1.13, sd * R * 0.1, -R * 0.12), (0.4, 1, 1.3), self.head, mat("#8E4A57", 0.5), seg=8)
             nose_x = R * 1.1
         elif sn > 0:
-            ball(f"{key}_snout", 1, (R * 0.72 + sn * 0.5, 0, -R * 0.28), (R * 0.36 + sn * 0.5, R * 0.4, R * 0.3), self.head, mz, seg=20)
-            nose_x = R * 0.72 + sn * 1.0 + R * 0.3
-            ball(f"{key}_nose", R * 0.13, (nose_x, 0, -R * 0.12), (0.8, 1.25, 0.8), self.head,
+            nose_x = R * 1.00 + sn * 0.92
+            ball(f"{key}_nose", R * 0.15, (nose_x, 0, -R * 0.15), (0.75, 1.3, 0.85), self.head,
                  mat("#E58A8A" if kind == "cat" else "#1A1410", 0.25, coat=0.8), seg=14)
         # mouth: hidden until the animal makes its sound
         self.mouth = ball(f"{key}_mouth", R * 0.16, (nose_x - R * 0.12, 0, -R * 0.48), (0.6, 1.0, 0.25), self.head, mat("#5A1E24", 0.4), seg=12)
@@ -673,16 +719,16 @@ class Animal:
         else:
             self.trunk = None
         # eyes toward the front (both read from a three-quarter view), glossy, with a catch light
-        er = R * (0.21 if baby else 0.17)
+        er = R * (0.29 if baby else 0.265)
         self.eyes = []
         iris = A.get("eye", "#4A2A14")
         for sd in (-1, 1):
-            ep = empty(f"{key}_eye{sd}", (R * 0.8, sd * R * 0.4, R * 0.16), self.head)
-            ep.rotation_euler = (0, 0, sd * 0.35)
+            ep = empty(f"{key}_eye{sd}", (R * 0.745, sd * R * 0.40, R * 0.20), self.head)
+            ep.rotation_euler = (0, 0, sd * 0.30)
             ball(f"{key}_ew{sd}", er, (0, 0, 0), (0.75, 1, 1.1), ep, mat("#FFFFFF", 0.2, coat=0.5), seg=16)
-            ball(f"{key}_ei{sd}", er * 0.78, (er * 0.5, 0, 0), (0.45, 1, 1.05), ep, mat(iris, 0.15, coat=1.0), seg=14)
-            ball(f"{key}_ep{sd}", er * 0.45, (er * 0.72, 0, 0), (0.4, 0.4 if A.get("slit") else 1, 1.1), ep, mat("#0A0604", 0.1, coat=1.0), seg=12)
-            ball(f"{key}_es{sd}", er * 0.16, (er * 0.86, sd * er * 0.2, er * 0.32), (1, 1, 1), ep, mat("#FFFFFF", 0.1, emit=4.0), seg=8)
+            ball(f"{key}_ei{sd}", er * 0.80, (er * 0.46, 0, 0), (0.45, 1, 1.05), ep, mat(iris, 0.15, coat=1.0), seg=14)
+            ball(f"{key}_ep{sd}", er * 0.54, (er * 0.64, 0, 0), (0.45, 0.62 if A.get("slit") else 1, 1.1), ep, mat("#0A0604", 0.1, coat=1.0), seg=12)
+            ball(f"{key}_es{sd}", er * 0.20, (er * 0.84, er * 0.24, er * 0.36), (1, 1, 1), ep, mat("#FFFFFF", 0.1, emit=4.0), seg=8)
             self.eyes.append(ep)
         # ears (on their own pivots so they can twitch)
         ears = A["ears"]
@@ -1995,7 +2041,11 @@ class Stage3D:
 
     # mapping 2D -> 3D
     def X(self, x):
-        if self.vertical:  # Shorts: the tall frame is narrow, so the story's x is squeezed like the 2D engine does
+        return self.world_x(x, self.vertical)
+
+    @staticmethod
+    def world_x(x, vertical):
+        if vertical:  # Shorts: the tall frame is narrow, so the story's x is squeezed like the 2D engine does
             v = 0.5 + (x - 0.5) * 1.4
             if 0.0 <= x <= 1.0:
                 v = min(0.97, max(0.03, v))
@@ -2349,6 +2399,22 @@ class Stage3D:
         if kind in ("two", "single", "angle", "low"):  # (a single whose child is not on stage yet: hold the pair)
             return mid, -0.2, 1.3, max(2.1 if V else 4.2, spread + (1.0 if V else 2.6)), side * math.radians(14), 0.2
         return mid, 0.0, 1.2, max(4.2 if V else 8.5, spread + (2.4 if V else 5.0)), side * math.radians(10), 1.4
+
+    def sliver(self, scn, t, pr):
+        """16 Dec: an animal that stands still mostly outside a close shot of a child showed as a strip (one eye, a tail) at
+        the picture's edge: it is left out of that shot. Decided once per shot from the story, so all machines agree."""
+        if not self.cinema or isinstance(pr.get("x"), list):
+            return False
+        i, _ = self._shot_at(scn, t)
+        info = self._shot_info(scn, i)
+        if info["kind"] not in ("single", "angle"):
+            return False
+        ck = (id(scn), i, id(pr))
+        cache = self.__dict__.setdefault("_slivers", {})
+        if ck not in cache:
+            tx, _y, _z, w, *_ = self._frame_raw(scn, info["s0"] + info["L"] / 2, info)
+            cache[ck] = abs(self.X(pr.get("x", 0.5)) - tx) > w * 0.46
+        return cache[ck]
 
     def _frame_smooth(self, scn, t, info, half=0.55, n=4):
         """The framing averaged over a short window (a raised-cosine filter) kept inside the shot: whatever the
@@ -2750,6 +2816,8 @@ class Stage3D:
                     z += size * 5.4 * 2.0 * (.40 if kind == "balloon" else -.10)
             k2 = ALIASES.get(kind, kind)
             if k2 in ANIMAL_LOOK:
+                if self.sliver(scn, t, pr):
+                    continue
                 key = f"prop{k2}{'b' if pr.get('baby') else 'm'}"
                 if key not in self.animals:
                     self.animals[key] = Animal(key, k2, baby=bool(pr.get("baby")), scale=size / 0.15 * 1.5 * (1 / 0.62 if pr.get("baby") else 1) * 0.62 / 0.62)
@@ -2855,6 +2923,38 @@ def blend_pose(st, ch, t, T, ph):
     st["mood_prev"], st["mood_w"] = _mood_of(ch, tc - 1e-4), w
 
 
+STEP_PLACES = {"garden": "earth", "park": "earth", "beach": "earth", "street": "floor", "living": "floor", "room": "floor", "kitchen": "floor", "bedroom": "floor",
+               "party": "floor", "bathroom": "floor", "school": "floor", "rain": "earth"}
+
+
+def footsteps(r):
+    """16 Dec: a soft step in the sound each time a shoe of Munna or Mama touches the ground while they walk (the moment
+    comes from the same walk cycle as the picture: cast3d/solid_actor.py). Adds to the 2D engine's list of sounds."""
+    from cast3d import card_actor, solid_actor
+    cast = r.story.get("cast") or {}
+    out = []
+    for scn in r.scenes:
+        d = scn["duration"]
+        for name, ch in (scn.get("characters") or {}).items():
+            key = (cast.get(name) or {}).get("cast3d")
+            if not key or not isinstance(ch.get("x"), list) or not solid_actor.available(key):
+                continue
+            step = 2 * solid_actor.STRIDE * card_actor.WORLD_H * card_actor.FACE[key]["height"]
+            ts = np.arange(0, d, 1 / 120)
+            X = np.array([Stage3D.world_x(keyframes(ch["x"], t, d, 0.5), r.vertical) for t in ts])
+            v = np.abs(np.gradient(X, 1 / 120))
+            sg = np.sign(X[-1] - X[0]) or 1
+            n = np.floor(X * sg / step)
+            for i in np.nonzero(np.diff(n))[0]:
+                t = ts[i]
+                if v[i] < 0.30 or t < ch.get("enter", 0) or t > ch.get("exit", d):
+                    continue
+                kind = f"step_{STEP_PLACES.get(scn.get('background', 'meadow'), 'grass')}_{int(n[i + 1]) % 4}"
+                out.append((scn["_t0"] + t, kind, 0.34 + 0.10 * min(1.0, v[i] / 3)))
+    r.sfx += out
+    return out
+
+
 def _overlay_frame(r2d, ctx, T):
     ctx.save(); ctx.set_operator(cairo.OPERATOR_CLEAR); ctx.paint(); ctx.restore()
     r2d.frame(ctx, T, overlay=True)
@@ -2900,6 +3000,10 @@ def assemble(story, out_path, fmt, frames_dir, scene_range=None, crf=21):
     r = engine.Renderer(story, fmt, scene_range, None)
     tmp = tempfile.mkdtemp(prefix="b3a_")
     wav = os.path.join(tmp, "a.wav")
+    try:
+        footsteps(r)
+    except Exception as e:  # a missing footstep is no reason to lose the video
+        print("footsteps skipped:", repr(e)[:160])
     r.soundtrack(wav)
     mastered = audio.master_loudness(wav) is not None  # Dec 10: two-pass loudness (YouTube level)
     n = int(round(r.total * FPS3D))

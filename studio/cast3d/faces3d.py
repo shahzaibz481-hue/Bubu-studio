@@ -120,19 +120,20 @@ class Face:
     def mouth(self, name):
         x0, x1, cx, cy = TALK[name]
         c = self.sheet[739:819, x0 + 1:x1 - 1]
-        z = self.hw / 27.0
+        big = name in ("aa", "oh", "laugh")  # 16 Dec: open mouths a little smaller and lower, so the upper lip stays whole under the nose
+        z = self.hw / 27.0 * (.84 if big else 1.0)
         c = cv2.resize(c, None, fx=z, fy=z, interpolation=cv2.INTER_CUBIC)
         px, py = (cx - x0 - 1) * z, (cy - 739) * z
         rx = int(min(px, c.shape[1] - px, self.hw * 1.65)) - 2
-        tp, bt = int(min(py, self.hw * .66)) - 1, int(min(c.shape[0] - py, self.hw * 1.15)) - 2  # stays clear of the nose
+        tp, bt = int(min(py, self.hw * (.92 if big else .66))) - 1, int(min(c.shape[0] - py, self.hw * 1.15)) - 2  # stays clear of the nose
         c = c[int(py) - tp:int(py) + bt, int(px) - rx:int(px) + rx]
         ry = (tp + bt) // 2
         h, w = c.shape[:2]
         m = np.zeros((h, w), np.uint8)
-        cv2.ellipse(m, (w // 2, h // 2), (int(rx * .80), int(ry * .80)), 0, 0, 360, 255, -1)
-        a = cv2.GaussianBlur(m, (0, 0), self.hw * .13).astype(np.float32)[..., None] / 255
+        cv2.ellipse(m, (w // 2, h // 2), (int(rx * .80), int(ry * (.86 if big else .80))), 0, 0, 360, 255, -1)
+        a = cv2.GaussianBlur(m, (0, 0), self.hw * (.09 if big else .13)).astype(np.float32)[..., None] / 255
         out = self.blank.copy()
-        x, y = int(round(self.mx - w / 2)), int(round(self.my + self.hw * .06 + (bt - tp) / 2 - h / 2))
+        x, y = int(round(self.mx - w / 2)), int(round(self.my + self.hw * (.24 if big else .06) + (bt - tp) / 2 - h / 2))
         R = out[y:y + h, x:x + w, :3]
         src = c.astype(np.float32) / 255
         # the sheet's skin takes the tone of this face, point by point (only smooth, large differences); lips, teeth and the
@@ -143,6 +144,9 @@ class Face:
         sg = self.hw * .45
         ws = cv2.GaussianBlur(skin, (0, 0), sg)[..., None] + 1e-3
         g = cv2.GaussianBlur((R - src) * skin, (0, 0), sg) / ws
+        # the near-black inside of the open mouth: a warm dark red (from a distance the black read as a moustache)
+        dk = np.clip((.30 - src.max(2, keepdims=True)) / .18, 0, 1)
+        src = src * (1 - .75 * dk) + np.array([.36, .085, .09], np.float32) * .75 * dk
         src = np.clip(src + g * np.clip(src.mean(2, keepdims=True) * 1.6 - .35, 0, 1), 0, 1)
         out[y:y + h, x:x + w, :3] = R * (1 - a) + src * a
         return out
