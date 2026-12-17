@@ -49,7 +49,7 @@ def chain(p0, goal, l1, l2, pole):
 
 # where the hands go, relative to the body: (out to the side, forward, height); R = the girl's / boy's hand on the picture's right
 REST_POSE = dict(hL=(.195, .035, .408), hR=(.195, .035, .408), eL=0.0, eR=0.0, turn=0.0, lean=0.0, side=0.0, twist=0.0, hipx=0.0, down=0.0, up=0.0,
-                 nod=0.0, yaw=0.0, tip=0.0, footL=(0.0, 0.0, 0.0), footR=(0.0, 0.0, 0.0), face="smile")
+                 nod=0.0, yaw=0.0, tip=0.0, palm=0.0, footL=(0.0, 0.0, 0.0), footR=(0.0, 0.0, 0.0), face="smile")
 TALK = (dict(hL=(.27, .16, .55)), dict(hR=(.28, .15, .56)), dict(hL=(.25, .18, .52), hR=(.25, .18, .52)), dict(hR=(.03, .15, .52)), dict(hL=(.20, .20, .62)),
         dict(hR=(.31, .10, .63), hL=(.22, .10, .46)))
 
@@ -103,6 +103,7 @@ def action(act, tl, T, seed, tell):
         c = .5 - .5 * math.cos(tl * TAU * 2.5)
         for h in ("hL", "hR"):
             p[h] = tuple(a + (b - a) * on for a, b in zip(REST_POSE[h], (.022 + .10 * c, .19, .60 + .012 * c)))
+        p["palm"] = on  # the palms meet
         p["tip"], p["up"] = 5 * S(tl * TAU * .62), .008 * (1 - c) * on
         p["turn"] = 7 * S(tl * TAU * .31) * on
         p["nod"] = 3 * (1 - c)
@@ -152,7 +153,7 @@ def action(act, tl, T, seed, tell):
         p["nod"], p["face"], p["yaw"] = -4 * h_, "oh", 0
     elif act == "sad":
         h_ = ease(tl / .6)
-        p["lean"], p["nod"], p["tip"], p["down"] = 7 * h_, 17 * h_, (6 + 2 * S(tl * 1.7)) * h_, .012 * h_
+        p["lean"], p["nod"], p["tip"], p["down"] = 7 * h_, 12 * h_, (6 + 2 * S(tl * 1.7)) * h_, .012 * h_
         for h in ("hL", "hR"):
             p[h] = tuple(a + (c - a) * h_ for a, c in zip(REST_POSE[h], (.045, .135, .40)))
         p["turn"], p["yaw"], p["face"] = -8 * h_, 4 * S(tl * .8), "sad"
@@ -189,6 +190,7 @@ def action(act, tl, T, seed, tell):
         on = ease(tl / .5)
         for h in ("hL", "hR"):
             p[h] = tuple(a + (c - a) * on for a, c in zip(REST_POSE[h], (.09, .24, .60)))
+        p["palm"] = on
         p["lean"], p["tip"], p["face"] = 7 * on, 8 * on, "closed"
     elif act == "sit":
         on = ease(tl / .7)
@@ -197,6 +199,11 @@ def action(act, tl, T, seed, tell):
         p["footL"], p["footR"] = (.05 * on, .22 * on, 0.0), (.05 * on, .22 * on, 0.0)
         p["hL"] = p["hR"] = tuple(a + (c - a) * on for a, c in zip(REST_POSE["hL"], (.12, .20, .42)))
     return p
+
+
+def v_silent(vis):
+    """No words on the lips right now."""
+    return faces3d.viseme(vis) is None
 
 
 def available(key):
@@ -240,6 +247,8 @@ class SolidActor(C.CardActor):
         front["locks"] = picture(hair.strands(key), "locks")
         if key == "munna":
             front["band"] = picture(hair.ribbon(), "band")
+            pearl = np.ones((8, 32, 4), np.float32); pearl[:, 16:, :3] = (1.0, .78, .25)
+            front["pearl"] = picture(pearl, "pearl")
         self.mats = {k: self._material(f"solid_{key}_{k}", (im, side, back2 if k == "cloth" else jeans if k in ("leg0", "leg1", "hips") else back)) for k, im in front.items()}
         self._side, self._back, self._gap, self._picture = side, back, gap, picture
         self.face, self.faces = faces3d.Face(key), {}
@@ -274,7 +283,7 @@ class SolidActor(C.CardActor):
         for p in parts:
             v, n = p["v"], p["name"]
             W = {}
-            if n in ("head", "bow", "band") or n.startswith("ear") or (n == "locks" and key == "mama"):
+            if n in ("head", "bow", "band", "earrings") or n.startswith("ear") or (n == "locks" and key == "mama"):
                 W["head"] = np.ones(len(v))
             elif n in ("hair", "locks"):  # the top goes with the head, the ends hang down the back
                 k = st(.30, .50, 1 - v[:, 2])
@@ -306,7 +315,9 @@ class SolidActor(C.CardActor):
                 u = d / np.linalg.norm(d)
                 t = (v - J["el" + i]) @ u
                 k = st(-.022, .022, t)
-                W["up" + i], W["fo" + i] = 1 - k, k
+                L = np.linalg.norm(J["ha" + i] - J["el" + i])
+                a, b = st(.30 * L, .62 * L, t), st(.58 * L, .95 * L, t)  # the wrist turns over the length of the forearm
+                W["up" + i], W["fo" + i], W["wr" + i], W["hd" + i] = 1 - k, k * (1 - a), k * a * (1 - b), k * a * b
             me = bpy.data.meshes.new(f"solid_{key}_{n}")
             me.from_pydata((v * self.ch).tolist(), [], p["f"])
             me.polygons.foreach_set("use_smooth", [True] * len(me.polygons))
@@ -340,7 +351,7 @@ class SolidActor(C.CardActor):
         k = (mouth, brows, 0 if shut else gaze, shut)
         if k not in self.faces:
             n = "_".join(str(x) for x in k).replace("-", "m")
-            self.faces[k] = self._material(f"solid_{self.key}_face_{n}", (self._picture(solid.bleed(self.face.make(*k), self._gap), "face_" + n), self._side, self._back))
+            self.faces[k] = self._material(f"solid_{self.key}_face_{n}", (self._picture(solid.cheeks(self.key, solid.bleed(self.face.make(*k), self._gap)), "face_" + n), self._side, self._back))
         return self.faces[k]
 
     def keep_faces(self):
@@ -450,6 +461,22 @@ class SolidActor(C.CardActor):
             self._state["look"] = v
             self._solve()
 
+    @staticmethod
+    def _wrist(Rf, axis, palm, sd):
+        """17 Dec: how far the hand turns about the forearm so that its open side is seen (it was often edge-on: a fist without
+        fingers). palm 0: toward the viewer, 1: the two palms toward each other."""
+        u = axis / np.linalg.norm(axis)
+        n = Rf @ np.array([0, 1.0, 0])
+        g = np.array([palm * sd, 1 - .8 * palm, 0])
+        g = g - u * (g @ u)
+        n = n - u * (n @ u)
+        ln, lg = np.linalg.norm(n), np.linalg.norm(g)
+        if ln < 1e-3 or lg < 1e-3:
+            return 0.0
+        a = math.atan2(float(np.cross(n, g) @ u), float(n @ g))
+        fade = (1 - ease((abs(a) - 2.5) / .6)) * ease((lg - .12) / .35)  # no jump where the turn has no clear direction
+        return max(-1.9, min(1.9, a)) * fade
+
     def _solve(self):
         s = self._state
         p, late, go, J = s["p"], s["late"], s["go"], self.J
@@ -473,6 +500,11 @@ class SolidActor(C.CardActor):
         # the head keeps looking where the child looks while the body turns under it
         yaw = late["yaw"] * still * (1 - min(1, abs(lk))) + 26 * lk * still - math.degrees(s["turn"]) * .45 * go
         nod = late["nod"] + (6 * s["mw"] if s["mood"] == "sad" else 0)
+        cam = C.bpy.context.scene.camera
+        if cam is not None:  # 17 Dec: they look at the camera in low and high shots too (from below only the chin was seen)
+            h = cam.location.z - .80 * self.ch
+            el = math.degrees(math.atan2(h, max(.5, math.hypot(cam.location.x - s["X"], cam.location.y - s["Y"]))))
+            nod -= .62 * max(-30.0, min(18.0, el))
         Rhd = rot((0, 0, 1), math.radians(yaw)) @ rot((1, 0, 0), math.radians(nod)) @ rot((0, 1, 0), math.radians(late["tip"] + 1.5 * go * s["sw"]))
         nk = at("chest", self.neck)
         B["head"] = (Rhd, self.neck, nk)
@@ -493,7 +525,11 @@ class SolidActor(C.CardActor):
             l1, l2 = np.linalg.norm(J[f"el{i}"] - J[f"sh{i}"]), np.linalg.norm(J[f"ha{i}"] - J[f"el{i}"])
             e, f = chain(sh, g, l1, l2, np.array([.75 * sd, .55, -.75]))
             B[f"up{i}"] = (swing(J[f"el{i}"] - J[f"sh{i}"], e - sh), J[f"sh{i}"], sh)
-            B[f"fo{i}"] = (swing(J[f"ha{i}"] - J[f"el{i}"], f - e), J[f"el{i}"], e)
+            Rf = swing(J[f"ha{i}"] - J[f"el{i}"], f - e)
+            B[f"fo{i}"] = (Rf, J[f"el{i}"], e)
+            r = self._wrist(Rf, f - e, p["palm"], sd)
+            for b, k in (("wr", .5), ("hd", 1.0)):
+                B[f"{b}{i}"] = (rot(f - e, r * k) @ Rf, J[f"el{i}"], e)
         # legs
         for i in (0, 1):
             sd = -1 if i == 0 else 1
@@ -521,6 +557,8 @@ class SolidActor(C.CardActor):
         elif mood == "surprised" and s["mw"] > .5 and f == "smile":
             f = "oh"
         shut = f.endswith("_b") or mood == "sleep" or puppet.PuppetActor._blink(self, s["T"]) > .5
+        if f == "laugh" and v_silent(s["vis"]) and hold(s["T"], self.seed + 31, 1.7, .05) > -.1:
+            shut = True  # laughing eyes: squeezed shut now and then, as on the model sheet
         mth, brw = self.FACES[f.replace("_b", "")]
         v = faces3d.viseme(s["vis"])
         if v is not None:  # this child is speaking: the lips say the words, the brows keep the feeling
