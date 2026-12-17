@@ -7,6 +7,7 @@ art from every side. build(key) -> list of parts: dict(name, v, f, uv (front/sid
 import math
 import os
 
+import cv2
 import numpy as np
 from PIL import Image
 from scipy import ndimage as nd
@@ -187,7 +188,18 @@ def sm(x, s):
     return nd.gaussian_filter1d(np.asarray(x, float), s, mode="nearest")
 
 
+_BUILT = {}
+
+
 def build(key):
+    """The figure's parts; worked out once per run (a render machine makes the day's seven videos one after the other)."""
+    if key not in _BUILT:
+        _BUILT[key] = _build(key)
+    V, parts = _BUILT[key]
+    return V, [dict(p) for p in parts]
+
+
+def _build(key):
     V = Views(key)
     parts = []
 
@@ -408,8 +420,9 @@ def cheeks(key, img):
     """17 Dec: the outer cheeks of a face picture in one smooth skin, and above them plain hair: this part of the picture is
     stretched round to the ear (single rows of it showed as stripes there)."""
     h, w = img.shape[:2]
+    whole, img = img, img[:int(.42 * h)]  # only the head
     H = np.array(HEAD[key])
-    q = (np.arange(h) / h)[:, None]
+    q = (np.arange(len(img)) / h)[:, None]
     a = np.maximum(np.interp(q[:, 0], H[:, 0], H[:, 1]), .004)[:, None]
     r = np.abs(np.arange(w) / w - .5)[None, :] * (w / h) / a
     rgb = img[..., :3]
@@ -419,13 +432,15 @@ def cheeks(key, img):
     s = h * .022
     for pick, zone, sg in (((v > .80) & (lum > .52) & (r > .5) & (r < .86) & (q > y0 + .012) & (q < JAW[key] - .004), _step(y0 - .004, y0 + .010, q) * _step(.64, .78, r), s),
                            ((v < .45) & (r > .4) & (q < y0) & (q > .10), (1 - _step(y0 - .004, y0 + .010, q)) * _step(.76, .84, r) * _step(.13, .15, q), s * .6)):
-        m = pick.astype(np.float32)
-        ww = nd.gaussian_filter(m, sg) + nd.gaussian_filter(m, sg * 4) * 1e-2 + 1e-6
-        fill = np.stack([(nd.gaussian_filter(rgb[..., i] * m, sg) + nd.gaussian_filter(rgb[..., i] * m, sg * 4) * 1e-2) / ww for i in range(3)], -1)
+        m = pick.astype(np.float32)[..., None]
+        k = 4  # worked out small (the fill is smooth anyway)
+        lo = cv2.resize(np.concatenate([rgb * m, m], 2), (w // k, len(img) // k), interpolation=cv2.INTER_AREA)
+        lo = nd.gaussian_filter(lo, (sg / k, sg / k, 0)) + nd.gaussian_filter(lo, (sg * 4 / k, sg * 4 / k, 0)) * 1e-2
+        fill = cv2.resize(lo[..., :3] / (lo[..., 3:] + 1e-6), (w, len(img)), interpolation=cv2.INTER_CUBIC)
         z = (zone * (q < JAW[key] + .02))[..., None]
         z = np.broadcast_to(z, fill.shape[:2] + (1,))
         out = out * (1 - z) + fill * z
-    return out
+    return np.concatenate([out, whole[len(img):, :, :3]])
 
 
 def flower(key):

@@ -157,4 +157,5 @@ Known gaps: face lines near the eyelids, pale colours, the dress shape. Not yet 
 * Stories: `seaside` (long), `castle` and `slide` (Shorts); the calendar lets the kinds of Shorts take turns.
 * Sound: the instruments stand at their own places (real stereo, safe on one speaker); under a voice only the part of the
   music where words live steps back. The narrator's voice is unchanged.
-* Render time (local, per frame): not slower than before (about 6-7 s on 2 cores, was 7-9 s in the same test).
+* Render time (local, 20 frames, nothing else running): +2% (long) to +4% (Shorts) per frame; the children and their
+  faces are now worked out once per machine instead of once per video, which wins back about as much.

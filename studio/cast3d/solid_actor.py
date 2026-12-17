@@ -251,7 +251,7 @@ class SolidActor(C.CardActor):
             front["pearl"] = picture(pearl, "pearl")
         self.mats = {k: self._material(f"solid_{key}_{k}", (im, side, back2 if k == "cloth" else jeans if k in ("leg0", "leg1", "hips") else back)) for k, im in front.items()}
         self._side, self._back, self._gap, self._picture = side, back, gap, picture
-        self.face, self.faces = faces3d.Face(key), {}
+        self.face, self.faces = self._face_of(key), {}
         # joints
         import sys
         sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(solid.HERE)), "tools"))
@@ -351,8 +351,22 @@ class SolidActor(C.CardActor):
         k = (mouth, brows, 0 if shut else gaze, shut)
         if k not in self.faces:
             n = "_".join(str(x) for x in k).replace("-", "m")
-            self.faces[k] = self._material(f"solid_{self.key}_face_{n}", (self._picture(solid.cheeks(self.key, solid.bleed(self.face.make(*k), self._gap)), "face_" + n), self._side, self._back))
+            self.faces[k] = self._material(f"solid_{self.key}_face_{n}", (self._picture(self._face_picture(k), "face_" + n), self._side, self._back))
         return self.faces[k]
+
+    _FACE, _PICS = {}, {}  # kept for the next video of this run
+
+    @classmethod
+    def _face_of(cls, key):
+        if key not in cls._FACE:
+            cls._FACE[key] = faces3d.Face(key)
+        return cls._FACE[key]
+
+    def _face_picture(self, k):
+        if (self.key,) + k not in self._PICS:
+            a = solid.cheeks(self.key, solid.bleed(self.face.make(*k), self._gap))
+            self._PICS[(self.key,) + k] = (np.clip(a, 0, 1) * 255).astype(np.uint8)
+        return self._PICS[(self.key,) + k].astype(np.float32) / 255
 
     def keep_faces(self):
         """A tiny triangle inside the head for every face, so the renderer holds all of them from the first picture on."""
