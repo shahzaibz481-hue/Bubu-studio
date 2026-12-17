@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T20:07:32Z",
+ "updated": "2026-12-17T21:14:07Z",
  "videos": [
   {
    "id": "2087816055253624",
@@ -22,8 +22,8 @@
    "title": "Uchalta Hua Dabba! 🕵️ | Mishi Aur Bobo #shorts",
    "url": "https://www.facebook.com/reel/1228655006168379/",
    "created": "2026-12-17T04:29:07+0000",
-   "published": false,
-   "scheduled": "2026-12-17T20:30:00+0000",
+   "published": true,
+   "scheduled": null,
    "length": 48,
    "likes": 0,
    "comments": 0,
@@ -715,18 +715,6 @@
    "length": 23.9,
    "likes": 250,
    "comments": 2,
-   "views": null
-  },
-  {
-   "id": "198765309289254",
-   "title": "Madina ♥️❤️🥀\n\nBeauty Gaurd MHTOORI\n\n#naat2023 #madina #lifestyle #live #Real #fyp #muslimf",
-   "url": "https://www.facebook.com/reel/198765309289254/",
-   "created": "2023-04-19T19:41:02+0000",
-   "published": true,
-   "scheduled": null,
-   "length": 41.667,
-   "likes": 294,
-   "comments": 3,
    "views": null
   }
  ],
@@ -1899,6 +1887,11 @@
   },
   {
    "t": "2026-12-17T20:00Z",
+   "followers": 1022,
+   "views": 0
+  },
+  {
+   "t": "2026-12-17T21:00Z",
    "followers": 1022,
    "views": 0
   }
