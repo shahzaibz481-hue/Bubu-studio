@@ -364,5 +364,53 @@
   "story": "main:own:99660",
   "title": "Mishi Aur Bobo Ka Burger Wala Bhoot 😂👻",
   "seed": 7399660
+ },
+ {
+  "date": "2026-12-17",
+  "story": "main:gen:treasure:xylophone",
+  "title": "Xylophone Ka Khazana",
+  "seed": 7399670
+ },
+ {
+  "date": "2026-12-17",
+  "story": "main:gen:race:crown",
+  "title": "Bari Daud: Taaj Tak",
+  "seed": 7399670
+ },
+ {
+  "date": "2026-12-17",
+  "story": "short:gen:box:gift:pig",
+  "title": "Uchalta Hua Dabba!",
+  "seed": 7399683
+ },
+ {
+  "date": "2026-12-17",
+  "story": "short:gen:lost:boat",
+  "title": "Kashti Kahan Gayi?",
+  "seed": 7399696
+ },
+ {
+  "date": "2026-12-17",
+  "story": "short:gen:share:gift",
+  "title": "Pehle Main! Tohfa Ki Baari",
+  "seed": 7399771
+ },
+ {
+  "date": "2026-12-17",
+  "story": "short:gen:broken:plane",
+  "title": "Sorry Mishi! Hawai Jahaz Toot Gaya",
+  "seed": 7399872
+ },
+ {
+  "date": "2026-12-17",
+  "story": "short:gen:fair:cake",
+  "title": "Bada Tukda Kiska? Cake",
+  "seed": 7399973
+ },
+ {
+  "date": "2026-12-17",
+  "story": "short:gen:magic:truck",
+  "title": "Jadui Truck",
+  "seed": 7400074
  }
 ]

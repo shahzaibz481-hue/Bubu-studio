@@ -598,5 +598,49 @@
    "own": "54",
    "kind": "main"
   }
+ },
+ {
+  "date": "2026-12-17",
+  "batch": "20261217",
+  "main": "munna-treasure-xylophone-670",
+  "shorts": [
+   "munna-box-gift-pig-683",
+   "munna-lost-boat-696",
+   "munna-share-gift-771",
+   "munna-broken-plane-872",
+   "munna-fair-cake-973",
+   "munna-magic-truck-74"
+  ],
+  "formats": {
+   "main": "story",
+   "short1": "story",
+   "short2": "story",
+   "tiktok1": "story",
+   "tiktok2": "story",
+   "tiktok3": "story",
+   "tiktok4": "story"
+  },
+  "viral": {
+   "main": "Munna & Mama: treasure-hunt"
+  },
+  "status": "waiting",
+  "munna": {
+   "main": "gen:treasure:xylophone",
+   "shorts": [
+    "gen:box:gift:pig",
+    "gen:lost:boat"
+   ],
+   "from": "calendar",
+   "research_main": {
+    "was": "treasure",
+    "weight": 1.4
+   },
+   "tiktok": [
+    "gen:share:gift",
+    "gen:broken:plane",
+    "gen:fair:cake",
+    "gen:magic:truck"
+   ]
+  }
  }
 ]
