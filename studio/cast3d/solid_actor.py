@@ -102,7 +102,7 @@ def action(act, tl, T, seed, tell):
         on = ease(tl / .28)
         c = .5 - .5 * math.cos(tl * TAU * 2.5)
         for h in ("hL", "hR"):
-            p[h] = tuple(a + (b - a) * on for a, b in zip(REST_POSE[h], (.022 + .10 * c, .19, .60 + .012 * c)))
+            p[h] = tuple(a + (b - a) * on for a, b in zip(REST_POSE[h], (.030 + .10 * c, .18, .545 + .012 * c)))
         p["palm"] = on  # the palms meet
         p["tip"], p["up"] = 5 * S(tl * TAU * .62), .008 * (1 - c) * on
         p["turn"] = 7 * S(tl * TAU * .31) * on
@@ -149,7 +149,7 @@ def action(act, tl, T, seed, tell):
         pop = pulse(tl, .03, .13, .2, .42)
         p["up"], p["lean"], p["down"] = .035 * pop, -7 * h_ * rel, .02 * pulse(tl, .3, .45, .45, .8)
         for h in ("hL", "hR"):  # hands to the cheeks
-            p[h] = tuple(a + (c - a) * h_ * rel for a, c in zip(REST_POSE[h], (.125, .155, .675)))
+            p[h] = tuple(a + (c - a) * h_ * rel for a, c in zip(REST_POSE[h], (.150, .150, .610)))
         p["nod"], p["face"], p["yaw"] = -4 * h_, "oh", 0
     elif act == "sad":
         h_ = ease(tl / .6)
@@ -173,7 +173,7 @@ def action(act, tl, T, seed, tell):
         p["face"] = "closed"
     elif act == "shiver":
         p["down"], p["lean"], p["hipx"] = .03, 8, .004 * S(tl * 38)
-        p["hL"], p["hR"] = (.03, .15, .60), (.03, .15, .56)
+        p["hL"], p["hR"] = (.04, .15, .56), (.04, .15, .53)
         p["nod"], p["face"] = 6, "oh"
     elif act == "eat":
         c = .5 - .5 * math.cos(tl * TAU * .8)
@@ -527,9 +527,16 @@ class SolidActor(C.CardActor):
             B[f"up{i}"] = (swing(J[f"el{i}"] - J[f"sh{i}"], e - sh), J[f"sh{i}"], sh)
             Rf = swing(J[f"ha{i}"] - J[f"el{i}"], f - e)
             B[f"fo{i}"] = (Rf, J[f"el{i}"], e)
-            r = self._wrist(Rf, f - e, p["palm"], sd)
+            # 17 Dec: the hand bends up at the wrist when the forearm points at the viewer (it was seen end-on, as a fist)
+            u = (f - e) / np.linalg.norm(f - e)
+            fw = ease((-u[1] - .30) / .45) * .85 * (1 - go)
+            d = u * (1 - fw) + np.array([0.0, -.10, 2 * ease((u[2] + .55) / .40) - 1]) * fw  # up, or hanging down when the arm is low
+            d = d / np.linalg.norm(d)
             for b, k in (("wr", .5), ("hd", 1.0)):
-                B[f"{b}{i}"] = (rot(f - e, r * k) @ Rf, J[f"el{i}"], e)
+                d_ = u * (1 - k) + d * k
+                d_ = d_ / np.linalg.norm(d_)
+                Rh_ = swing(u, d_) @ Rf
+                B[f"{b}{i}"] = (rot(d_, self._wrist(Rh_, d_, p["palm"], sd) * k) @ Rh_, J[f"ha{i}"], f)
         # legs
         for i in (0, 1):
             sd = -1 if i == 0 else 1
