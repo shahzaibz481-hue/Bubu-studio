@@ -45,14 +45,19 @@ LEARN = {"count", "healthy", "plant", "tidy", "guess"}  # Shorts that teach (num
 LEARN_DAYS = (0, 2, 4)  # Monday, Wednesday, Friday
 # Dec 14, the owner's weekly mix: 3 learning, 2 funny, 1 mystery, 1 friendship / animal (the day's first Short)
 WEEK_MIX = {0: LEARN, 1: {"twist", "fair", "hiccup"}, 2: LEARN, 3: {"box", "magic", "lost"}, 4: LEARN,
-            5: {"twist", "fair", "hiccup"}, 6: {"kite", "thanks", "choice", "animal", "share"}}
+            5: {"twist", "fair", "hiccup"}, 6: {"castle", "slide", "kite", "thanks", "choice", "animal", "share"}}
 
 
-def build(start, days, seed=2026, favour=()):
+def build(start, days, seed=2026, favour=(), past=None):
     r = random.Random(seed)
     mains, shorts = pools(r)
-    last_main, last_short = {}, {}
+    last_main, last_short, last_pat = {}, {}, {}
     out, prev_pat = {}, None
+    for d, v in sorted((past or {}).items()):  # 17 Dec: what has already been on counts as used
+        i = (dt.date.fromisoformat(d) - start).days
+        last_main[v["main"]] = i; prev_pat = pattern(v["main"])
+        for k in v["shorts"]:
+            last_short[k] = last_pat[pattern(k)] = i
     for i in range(days):
         d = start + dt.timedelta(days=i)
         ok = [k for k in mains if pattern(k) != prev_pat and i - last_main.get(k, -999) >= 45]
@@ -66,11 +71,11 @@ def build(start, days, seed=2026, favour=()):
         day_shorts, pats = [], set()
         cands = sorted(shorts, key=lambda k: (last_short.get(k, -999), r.random()))
         lead = WEEK_MIX.get(d.weekday(), set())  # owner (14 Dec): the week's mix decides the day's first Short
-        cands = sorted(cands, key=lambda k: 0 if pattern(k) in lead else 1)
+        cands = sorted(cands, key=lambda k: (0 if pattern(k) in lead else 1, last_pat.get(pattern(k), -999)))  # 17 Dec: the kinds take turns (some never came)
         for k in cands:
             if i - last_short.get(k, -999) < 21 or pattern(k) in pats:
                 continue
-            day_shorts.append(k); pats.add(pattern(k)); last_short[k] = i
+            day_shorts.append(k); pats.add(pattern(k)); last_short[k] = last_pat[pattern(k)] = i
             if len(day_shorts) == 2:
                 break
         out[str(d)] = {"main": main, "shorts": day_shorts}
@@ -87,8 +92,8 @@ def weekly(today=None):
     favour = tuple((rep.get("next_week") or {}).get("favour") or ())
     end = max(dt.date.fromisoformat(k) for k in old["days"])
     start = today + dt.timedelta(days=1)
-    cal = build(start, (end - start).days + 1, seed=int(today.strftime("%Y%m%d")), favour=favour)
     days = {k: v for k, v in old["days"].items() if k < str(start)}
+    cal = build(start, (end - start).days + 1, seed=int(today.strftime("%Y%m%d")), favour=favour, past=days)
     days.update(cal)
     json.dump({"made": str(today), "start": old["start"], "days": days, "favour": list(favour)}, open(path, "w"), indent=1, ensure_ascii=False)
     print(f"calendar re-planned from {start}, favouring {favour or 'nothing (not enough data yet)'}")

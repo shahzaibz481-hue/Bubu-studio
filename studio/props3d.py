@@ -433,8 +433,42 @@ def yoyo(g, M, c):
         g.ball((0.022 * math.sin(a), 0.565 + 0.022 * math.cos(a), 0), 0.006, M("#FFFFFF", 0.6), seg=8)
 
 
+def sandcastle(g, M, c):
+    """17 Dec: a sand castle (the beach stories): a keep, four towers with battlements, a door, shells, a flag."""
+    sand, dark, deep = M("#F2C777", 0.95), M("#E2AE58", 0.95), M("#B9853C", 0.95)
+    g.ball((0, 0.0, 0), (0.42, 0.045, 0.34), sand)
+    g.box((0, 0.15, 0), (0.46, 0.24, 0.34), sand, bevel=0.03)
+    for x in (-0.23, 0.23):
+        for z in (-0.16, 0.16):
+            g.cyl((x, 0.18, z), 0.095, 0.34, sand, r2=0.08)
+            g.cyl((x, 0.36, z), 0.10, 0.04, dark)
+            g.cyl((x, 0.45, z), 0.088, 0.15, dark, r2=0.004)
+    g.cyl((0, 0.33, 0), 0.13, 0.26, sand, r2=0.11)
+    for k in range(7):
+        a = k / 7 * math.tau
+        g.box((math.cos(a) * 0.105, 0.48, math.sin(a) * 0.105), (0.04, 0.05, 0.04), dark, bevel=0.008)
+    for k in range(5):
+        g.box((-0.14 + k * 0.07, 0.29, 0.155), (0.04, 0.05, 0.04), dark, bevel=0.008)
+    g.box((0, 0.10, 0.172), (0.12, 0.15, 0.02), deep, bevel=0.008)
+    g.ball((0, 0.175, 0.172), (0.06, 0.05, 0.011), deep)
+    for x, col in ((-0.14, "#FF8FB0"), (0.14, "#8FD8FF")):
+        g.ball((x, 0.14, 0.172), (0.035, 0.035, 0.02), M(col, 0.4), seg=14)
+    g.cyl((0, 0.58, 0), 0.008, 0.26, M("#FFFFFF", 0.4), seg=10)
+    g.prism([(0.005, 0.60), (0.005, 0.71), (0.15, 0.655)], -0.006, 0.006, M(c, 0.6))
+
+
+def sandpile(g, M, c):
+    """What a wave leaves of the castle."""
+    sand, dark = M("#E9BB69", 0.95), M("#D9A552", 0.95)
+    g.cyl((0, 0.05, 0), 0.40, 0.10, sand, r2=0.26)
+    for x, y, z, r in ((-0.12, 0.10, 0.04, 0.17), (0.14, 0.09, 0.02, 0.15), (0.02, 0.12, -0.06, 0.15), (0.27, 0.04, 0.10, 0.08), (-0.28, 0.04, 0.10, 0.08)):
+        g.ball((x, y, z), (r, r * 0.5, r * 0.85), sand if r > 0.15 else dark)
+    g.cyl((0.16, 0.19, 0.08), 0.008, 0.18, M("#FFFFFF", 0.4), rot=(-math.pi / 2, 0.5, 0), seg=10)
+    g.prism([(0.17, 0.20), (0.21, 0.28), (0.32, 0.20)], 0.08, 0.092, M(c, 0.6))
+
+
 MODELS = {f.__name__: f for f in (ball, balloon, gift, apple, orange_fruit, banana, carrot, watermelon, cake, ice_cream,
-                                  star, flower, block, crown, kite, toybox, xylophone, yoyo, car, bus, truck, train, boat, plane)}
+                                  star, flower, block, crown, kite, toybox, xylophone, yoyo, car, bus, truck, train, boat, plane, sandcastle, sandpile)}
 
 
 def build(kind, colour, mat):

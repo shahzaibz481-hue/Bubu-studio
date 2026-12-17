@@ -1543,7 +1543,7 @@ class Sets:
             bpy.ops.mesh.primitive_plane_add(size=1, location=(side * 9.5, -3, 8), rotation=(math.pi / 2, 0, math.pi / 2))
             o = _new(bpy.context.object, f"{n}_side{side}", None, mat(base, 0.9)); o.scale = (14, 16, 1)
         self.rug(n + "_rug", 0.0, 0.6)
-        if not n.startswith("school"):
+        if not n.startswith(("school", "party")):
             self.garland(n)
         # two little framed pictures on the wall (a sun, a flower): colour at the kids' head height
         for k, (fx, c1, c2) in enumerate(((-4.6, "#FFD23F", "#7FD3FF"), (5.6, "#FF5FA2", "#9EE29A"))):
@@ -1677,6 +1677,41 @@ class Sets:
         self.stones(n + "_sl", -1.55, 2.9, 14, 10); self.stones(n + "_sr", 1.55, 2.9, 14, 10)
         self.flower_bed(n + "_fb", -12, -2.2, 2.3, density=7); self.flower_bed(n + "_fb2", 2.2, 12, 2.3, density=7)
         self.signboard(n + "_sign", -6.4, 2.45)
+        self.playground(n + "_pg")
+
+    def playground(self, n):
+        """17 Dec: a slide, a swing and a seesaw in gay colours behind the fence: the park is where most stories happen."""
+        red, yel, blu, grn, wht = (mat(c, 0.35, coat=0.4) for c in ("#FF4F5E", "#FFC92E", "#2F9BFF", "#45C463", "#FFFFFF"))
+        # slide (left of the path): ladder, platform with a little roof, a wavy chute toward the path
+        x, y = -4.3, 5.2
+        for sx in (-0.45, 0.45):
+            for sy in (-0.45, 0.45):
+                cyl(f"{n}_sp{sx}{sy}", 0.06, 3.0, (x + sx, y + sy, 1.5), None, yel, verts=12)
+        box(n + "_plat", (1.05, 1.05, 0.1), (x, y, 1.55), None, blu, bevel=0.03)
+        cone(n + "_roof", 0.95, 0.75, (x, y, 3.3), None, red)
+        for k in range(5):
+            cyl(f"{n}_rung{k}", 0.035, 0.9, (x - 0.5, y, 0.3 + k * 0.28), None, wht, rot=(math.pi / 2, 0, 0), verts=10)
+        pts = [(x + 0.45 + 2.15 * u, 1.58 - 1.42 * (u * u * (3 - 2 * u)) - 0.04 * math.sin(u * math.pi * 2)) for u in np.linspace(0, 1, 16)]
+        for k, (yy0, yy1, dz, m_) in enumerate(((-0.34, 0.34, 0.0, red), (-0.40, -0.32, 0.16, yel), (0.32, 0.40, 0.16, yel))):
+            vs, fs = [], []
+            for i, (px, pz) in enumerate(pts):
+                vs += [(px, y + yy0, pz + dz), (px, y + yy1, pz + dz), (px, y + yy1, pz - 0.07), (px, y + yy0, pz - 0.07)]
+                if i:
+                    b_ = 4 * (i - 1)
+                    fs += [(b_ + q, b_ + (q + 1) % 4, b_ + 4 + (q + 1) % 4, b_ + 4 + q) for q in range(4)]
+            fs += [(3, 2, 1, 0), tuple(4 * (len(pts) - 1) + q for q in range(4))]
+            me = bpy.data.meshes.new(f"{n}_ch{k}"); me.from_pydata(vs, [], fs); me.materials.append(m_)
+            bpy.context.scene.collection.objects.link(bpy.data.objects.new(me.name, me))
+        # swing (right of the path)
+        x = 4.4
+        for sx in (-1.25, 1.25):
+            for q in (-1, 1):
+                cyl(f"{n}_sw{sx}{q}", 0.065, 2.75, (x + sx, y + q * 0.42, 1.3), None, grn, rot=(q * 0.32, 0, 0), verts=12)
+        cyl(n + "_bar", 0.07, 2.9, (x, y, 2.6), None, yel, rot=(0, math.pi / 2, 0), verts=14)
+        for k, sx in enumerate((-0.6, 0.6)):
+            for q in (-0.2, 0.2):
+                cyl(f"{n}_rope{k}{q}", 0.018, 1.85, (x + sx + q, y, 1.67), None, wht, verts=8)
+            box(f"{n}_seat{k}", (0.52, 0.26, 0.07), (x + sx, y, 0.74), None, (red, blu)[k], bevel=0.03)
 
     def _garden(self, n):
         self.ground(n + "_g", self.GRASS, color2=self.GRASS2); self.sky(n, self.SKY_TOP, low=self.SKY_LOW, clouds=True); self.hills(n)
@@ -1780,12 +1815,75 @@ class Sets:
         for j in range(8):
             box(f"{n}_dash{j}", (1.2, 0.15, 0.01), (-14 + j * 4, -0.5, 0.005), None, mat("#FFFDF5", 0.5), bevel=0)
 
+    def palm(self, n, x, y, h=4.2, lean=0.5):
+        """17 Dec: a palm tree: a curved ringed trunk, long drooping leaves, coconuts."""
+        top = (x + lean, y, h)
+        tube(n + "_tr", [(x, y, -0.1), (x + lean * 0.15, y, h * 0.35), (x + lean * 0.5, y, h * 0.7), top], [0.2, 0.16, 0.13, 0.12], None, tex_mat("#A8713E", "#C9935A", 9.0, 0.9))
+        for k in range(9):
+            a = k / 9 * math.tau + 0.2
+            L, dz = 1.75, 0.35 + 0.15 * (k % 3)
+            dx, dy = math.cos(a), math.sin(a)
+            px, py = -dy, dx  # across the leaf
+            vs, fs = [], []
+            for i in range(9):
+                u = i / 8
+                r_, z_ = L * u, dz * math.sin(u * math.pi * 0.62) * 1.3 - 1.25 * u ** 2.2
+                w = 0.30 * math.sin(math.pi * min(1, u * 0.92 + 0.08)) ** 0.7 + 0.01
+                for q, dr in ((-1, -0.10), (0, 0.0), (1, -0.10)):
+                    vs.append((top[0] + dx * r_ + px * w * q, top[1] + dy * r_ + py * w * q, top[2] + z_ + dr * w * 4 * abs(q)))
+                if i:
+                    b_ = 3 * (i - 1)
+                    fs += [(b_, b_ + 1, b_ + 4, b_ + 3), (b_ + 1, b_ + 2, b_ + 5, b_ + 4)]
+            me = bpy.data.meshes.new(f"{n}_lf{k}"); me.from_pydata(vs, [], fs)
+            me.polygons.foreach_set("use_smooth", [True] * len(me.polygons))
+            me.materials.append(mat(("#3FA63A", "#5CC247", "#2F8F3A")[k % 3], 0.7))
+            bpy.context.scene.collection.objects.link(bpy.data.objects.new(me.name, me))
+        for k in range(3):
+            ball(f"{n}_co{k}", 0.15, (top[0] + 0.15 * math.cos(k * 2.1), top[1] - 0.12, top[2] - 0.16 - 0.04 * k), (1, 1, 1.1), None, mat("#7A4A26", 0.7), seg=12)
+
     def _beach(self, n):
-        self.ground(n + "_sand", "#F7DC9C"); self.sky(n, top="#5EC8FF")
-        bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 18, 0.02))
-        o = _new(bpy.context.object, n + "_sea", None, mat("#2E9CDB", 0.05, coat=1.0)); o.scale = (200, 24, 1)
-        cyl(n + "_umb", 0.05, 2.6, (-6, 2.5, 1.3), None, mat("#FFFFFF", 0.5))
-        cone(n + "_umbtop", 1.4, 0.6, (-6, 2.5, 2.7), None, mat("#FF5A5F", 0.6))
+        # 17 Dec: a real seaside (it was one yellow and one blue sheet): rippled sand, a turquoise sea with white foam,
+        # islands, palms, a striped umbrella, towel, shells, a sailing boat
+        self.ground(n + "_sand", "#F6D58C", color2="#FBE4AE"); self.sky(n, self.SKY_TOP, low="#8FDCFF")
+        for k, (y0, c) in enumerate(((5.4, "#7BE3DD"), (7.2, "#35C6D8"), (11.0, "#1C9FDB"))):
+            me = bpy.data.meshes.new(f"{n}_sea{k}")
+            xs = np.linspace(-60, 60, 161)
+            edge = [(x, y0 + 0.35 * math.sin(x * 0.9 + k) + 0.2 * math.sin(x * 2.1 + 2 * k), 0.02 + 0.015 * k) for x in xs]
+            far = [(x, 60.0, 0.02 + 0.015 * k) for x in xs]
+            N = len(xs)
+            me.from_pydata(edge + far, [], [(i, i + 1, N + i + 1, N + i) for i in range(N - 1)])
+            me.materials.append(mat(c, 0.12, coat=0.6))
+            bpy.context.scene.collection.objects.link(bpy.data.objects.new(me.name, me))
+            foam = bpy.data.meshes.new(f"{n}_foam{k}")
+            w = 0.26 - 0.07 * k
+            foam.from_pydata([(x, y - w * 1.2 - 0.1, z + 0.03) for x, y, z in edge] + [(x, y + w * (0.7 + 0.4 * math.sin(x * 3.3 + k)), z + 0.03) for x, y, z in edge], [],
+                             [(i, i + 1, N + i + 1, N + i) for i in range(N - 1)])
+            foam.materials.append(mat("#FFFFFF", 0.8, emit=0.35))
+            bpy.context.scene.collection.objects.link(bpy.data.objects.new(foam.name, foam))
+        for k, (x, y, r_) in enumerate(((-15, 36, 5.0), (17, 38, 6.5), (25, 37, 4.0))):  # green islands far away
+            ball(f"{n}_isl{k}", r_, (x, y, -0.3), (1.5, 0.5, 0.45), None, mat(("#6FBF5A", "#58AE52")[k % 2], 0.9), seg=28)
+        self.palm(n + "_p1", -5.6, 3.2, 4.4, 0.8); self.palm(n + "_p2", 6.2, 3.6, 4.0, -0.7); self.palm(n + "_p3", -9.0, 4.6, 5.0, 0.4)
+        # the umbrella in coloured wedges, a towel, a pail
+        cyl(n + "_umb", 0.05, 2.7, (4.1, 3.0, 1.35), None, mat("#FFFFFF", 0.5), verts=12)
+        cols = ("#FF5A6E", "#FFFFFF", "#FFD23F", "#FFFFFF", "#4AB8FF", "#FFFFFF", "#62D26F", "#FFFFFF")
+        for k in range(16):
+            a0, a1 = k / 16 * math.tau, (k + 1) / 16 * math.tau
+            me = bpy.data.meshes.new(f"{n}_um{k}")
+            R = 1.55
+            mid = [(4.1 + R * 0.62 * math.cos(a), 3.0 + R * 0.62 * math.sin(a), 2.95) for a in (a0, a1)]
+            rim = [(4.1 + R * math.cos(a), 3.0 + R * math.sin(a), 2.45) for a in (a0, a1)]
+            me.from_pydata([(4.1, 3.0, 3.2)] + mid + rim, [], [(0, 1, 2), (1, 3, 4, 2)])
+            me.materials.append(mat(cols[k // 2], 0.7))
+            bpy.context.scene.collection.objects.link(bpy.data.objects.new(me.name, me))
+        ball(n + "_umk", 0.08, (4.1, 3.0, 3.24), (1, 1, 1), None, mat("#FF5A6E", 0.5), seg=10)
+        for k in range(7):
+            box(f"{n}_tw{k}", (0.28, 1.1, 0.03), (3.2 + k * 0.28, 2.5, 0.025), None, mat(("#FF7DB4", "#FFF4C2")[k % 2], 0.9), bevel=0.01)
+        self.thing(n + "_bb", "ball", -3.2, 3.4, 0.0, 1.9, "#FF5A6E")
+        self.thing(n + "_bo", "boat", 2.6, 13.0, 0.02, 7.0, "#FF5A6E")
+        cyl(n + "_pail", 0.17, 0.34, (-2.2, 2.6, 0.17), None, mat("#4AB8FF", 0.4), r2=0.24, verts=20)
+        for k in range(12):  # shells and starfish on the sand
+            x, y = self.rng.uniform(-6, 6), self.rng.uniform(1.4, 4.6)
+            ball(f"{n}_sh{k}", 0.085, (x, y, 0.03), (1.2, 1, 0.5), None, mat(("#FF9DB8", "#FFFFFF", "#FFB36B", "#C9A6FF")[k % 4], 0.5), seg=10)
 
     def _night(self, n):
         # 16 Dec: a magical moonlit garden (it was two empty dark planes): glowing sky, big moon, the cottage with warm lit
@@ -1869,10 +1967,10 @@ class Sets:
         import props3d
         for k, (x, dz) in enumerate(((-6.4, 1.5), (-3.9, 1.0), (-1.6, 1.7), (0.9, 1.1), (3.4, 1.6), (6.0, 1.0))):
             zz = z + dz
-            cyl(f"{n}_thr{k}", 0.012, 4.0, (x, 2.75, zz + 2.0), None, mat("#FFFFFF", 0.6), verts=6)
+            cyl(f"{n}_thr{k}", 0.012, 11.0, (x, 2.75, zz + 5.5), None, mat("#FFFFFF", 0.6), verts=6)
             if k % 2:
                 o = props3d.build("star", self.GAY[(k + 1) % 6], mat)
-                o.location = (x, 2.75, zz - 0.3); o.scale = (1.5,) * 3
+                o.location = (x, 2.75, zz - 0.4); o.scale = (1.5,) * 3; o.rotation_euler = (math.pi / 2, 0, 0)
             else:
                 for j, (dx, r_) in enumerate(((-0.26, 0.2), (0.0, 0.28), (0.28, 0.2))):
                     ball(f"{n}_cl{k}_{j}", r_, (x + dx, 2.75, zz + (0.05 if j == 1 else 0)), (1, 0.6, 0.85), None, mat("#FFFFFF", 0.9), seg=14)
@@ -1881,7 +1979,7 @@ class Sets:
         """One of the stories' own 3D things as a part of the room."""
         import props3d
         o = props3d.build(kind, col, mat)
-        o.name = n; o.location = (x, y, z); o.scale = (size,) * 3; o.rotation_euler = (0, 0, rz)
+        o.name = n; o.location = (x, y, z); o.scale = (size,) * 3; o.rotation_euler = (math.pi / 2, 0, rz)  # (they are built lying: y up)
         return o
 
     def teddy(self, n, x, y, z=0.0, s=1.0, fur="#D9944F", pale="#F6D7A8", bow="#FF4F9A"):
@@ -2014,7 +2112,7 @@ class Sets:
         self.thing(n + "_bl", "ball", 1.75, 2.25, 0.0, 1.7, "#4AB8FF")
         for k, (x, z) in enumerate(((-3.6, 2.3), (-2.7, 3.1), (-5.6, 3.6), (0.9, 2.5), (4.75, 3.7), (6.9, 3.5))):  # stars on the wall
             o = self.thing(f"{n}_ws{k}", "star", x, 3.12, z, 1.3, ("#FFE36B", "#FFFFFF")[k % 2])
-            o.scale = (1.3, 0.25, 1.3)
+            o.scale = (1.3, 1.3, 0.3)
 
     def _party(self, n):
         self.room(n, "#FFD6E8", "#D9A066", window=False)  # Dec 9: honey wood floor (was pale pink)

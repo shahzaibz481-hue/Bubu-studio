@@ -299,6 +299,23 @@ def test_footsteps_follow_the_walk():
     assert 4 <= len(steps) <= 14 and all(0 <= s[0] <= 2.1 for s in steps), steps
 
 
+def test_story_things_have_3d_models():
+    """17 Dec: the seaside stories' own things (castle, sand pile) are real 3D models, and each castle scene shows the castle."""
+    src = open(os.path.join(ROOT, "studio", "props3d.py")).read()
+    assert "sandcastle, sandpile" in src
+    st = story("gen:castle:crown", "short")
+    seen = [p.get("type") for sc in st["scenes"] for p in sc.get("props", [])]
+    assert "sandcastle" in seen and "sandpile" in seen, seen
+
+
+def test_music_is_stereo_and_mono_safe():
+    """17 Dec: the width of the music cancels out on a one-speaker phone, and the bass goes on under the voices."""
+    import audio
+    st, _ = audio.build_soundtrack(6.0, "happy", 3, [], [], places=[(0, 6, "garden")])
+    mid, side = st.mean(axis=1), (st[:, 0] - st[:, 1]) / 2
+    assert 0.02 < side.std() / mid.std() < 0.6, side.std() / mid.std()
+
+
 def test_daily_stats_calculations():
     """13 Dec: yesterday vs the day before, 7-day growth, best video, missing days never counted as zero,
     unavailable platforms keep their reason, posting status per platform."""

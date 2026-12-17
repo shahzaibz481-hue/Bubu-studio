@@ -153,6 +153,8 @@ BYE = [("बाय बाय दोस्तो! मुन्ना और म�
 
 # Shorts: the teaser said in the first two seconds ({T} = the story's thing; {ka}/{gaya}... follow its gender)
 HOOKS = {
+    "castle": ("ओह नहीं! लहर आ रही है! महल बचेगा या नहीं?", "اوہ نہیں! لہر آ رہی ہے! محل بچے گا یا نہیں؟"),
+    "slide": ("एक झूला, दो दोस्त! पहले कौन चढ़ेगा?", "ایک جھولا، دو دوست! پہلے کون چڑھے گا؟"),
     "lost": ("अरे! मुन्ना {ka} {T} ग़ायब हो {gaya}! कहाँ {gaya}?", "ارے! منا {ka} {T} غائب ہو {gaya}! کہاں {gaya}؟"),
     "share": ("एक {T}, और दो दोस्त! अब क्या होगा?", "ایک {T}، اور دو دوست! اب کیا ہوگا؟"),
     "count": ("क्या मुन्ना पाँच तक गिन पाएगी? चलो देखें!", "کیا منا پانچ تک گن پائے گی؟ چلو دیکھیں!"),
@@ -1280,11 +1282,13 @@ def thumb(story, out_jpg, size=(1280, 720), video=None):
 # ------------------------------------------------------------------ dashboard ("Kahani tool" card, docs/saga.json)
 DASH_CAST = [("👧", "Munna", "a sweet 6-7 year old girl: long hair, pink bow and a pink flowery dress"),
              ("👦", "Mama", "a 9 year old boy, Munna's best friend: blue hoodie and jeans, always there to help")]
-DASH_MAINS = {"lost_animal": ("🐶", "Lost animal", "bringing a lost baby animal home"),
+DASH_MAINS = {"seaside": ("🏖️", "A day by the sea", "a wave takes a toy: staying safe near water"),
+              "lost_animal": ("🐶", "Lost animal", "bringing a lost baby animal home"),
               "treasure": ("🗺️", "Treasure hunt", "a map, clues and treasure at the end"),
               "wishes": ("✨", "Three wishes", "a magic thing, three wishes and real happiness"),
               "race": ("🏁", "The big race", "two friends race: friendship matters more than winning")}
-DASH_SHORTS = {"lost": ("🔎", "Where did it go?", "something is lost: find it and learn where it belongs"), "share": ("🤝", "Me first!", "taking turns"),
+DASH_SHORTS = {"castle": ("🏰", "Sand castle", "fallen down? build it again, together"), "slide": ("🛝", "Whose turn?", "one turn each on the slide"),
+               "lost": ("🔎", "Where did it go?", "something is lost: find it and learn where it belongs"), "share": ("🤝", "Me first!", "taking turns"),
                "count": ("🔢", "Let's count", "counting from 1 to 5"), "broken": ("🙏", "Sorry", "say sorry when you make a mistake"),
                "magic": ("🪄", "Magic", "a little magic"), "stuck": ("🌳", "Stuck up high", "solve it together"),
                "gift": ("🎁", "Surprise", "a gift for a friend"), "animal": ("🐷", "Hungry animal", "love for animals"),
