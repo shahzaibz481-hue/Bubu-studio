@@ -598,7 +598,7 @@ ANIMAL_LOOK = {  # fur, belly, body length / height, leg thickness, head size, s
     "pig": dict(fur="#F4B3BF", belly="#F9CCD4", L=0.65, Hh=0.4, legs=0.085, head=0.22, snout=0.08, ears="point", tail="curl", disc="#EC8FA1", inner="#E88FA0"),
     "bear": dict(fur="#7A5034", belly="#A77A55", L=0.85, Hh=0.62, legs=0.15, head=0.27, snout=0.12, ears="round", tail="stub", muzzle="#C9A17A"),
     "panda": dict(fur="#F6F6F2", belly="#F6F6F2", L=0.8, Hh=0.6, legs=0.15, head=0.28, snout=0.1, ears="round", tail="stub", dark="#262626"),
-    "goat": dict(fur="#EDE6DA", belly="#F7F2EA", L=0.6, Hh=0.55, legs=0.07, head=0.2, snout=0.14, ears="side", tail="stub", horns="#B8A98F"),
+    "goat": dict(fur="#D9A868", belly="#FFF1DA", L=0.6, Hh=0.55, legs=0.07, head=0.2, snout=0.14, ears="side", tail="stub", horns="#B8A98F"),
 }
 ALIASES = {"kitten": "cat", "puppy": "dog", "cub": "lion", "calf": "cow"}
 
