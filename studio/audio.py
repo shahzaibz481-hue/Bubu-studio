@@ -189,7 +189,28 @@ def synth_babble(text, voice="dudi", speed=1.0):
 
 
 # ---------------------------------------------------------------- sound effects
+def footstep(kind):
+    """16 Dec: one small shoe on grass, earth or a wooden floor (synthesized): a dull pat plus a little rustle or knock."""
+    surface, k = kind.split("_")[1], int(kind.split("_")[2])
+    rng = np.random.RandomState(70 + k)
+    n = int(0.16 * SR)
+    t = np.arange(n) / SR
+    noise = rng.randn(n)
+    if surface == "floor":
+        f = 165 + 14 * k
+        body = np.sin(math.tau * f * t) * np.exp(-t / 0.022) + 0.5 * np.sin(math.tau * f * 2.7 * t) * np.exp(-t / 0.010)
+        x = 0.55 * body + 0.5 * bandpass(noise, 500, 2600) * np.exp(-t / 0.012)
+    elif surface == "earth":
+        x = 0.5 * np.sin(math.tau * 110 * t) * np.exp(-t / 0.020) + 0.9 * bandpass(noise, 700, 4200) * np.exp(-t / 0.026)
+    else:
+        x = 0.35 * np.sin(math.tau * 95 * t) * np.exp(-t / 0.022) + 0.9 * bandpass(noise, 1200, 6500) * np.sin(np.pi * np.minimum(1, t / 0.11)) ** 1.5
+    fade = np.minimum(1, t / 0.004) * np.minimum(1, (t[-1] - t) / 0.03)
+    return x * fade * 0.5
+
+
 def sfx(kind):
+    if kind.startswith("step_"):
+        return footstep(kind)
     n_of = lambda s: int(s * SR)
     if kind == "pop":
         n = n_of(0.12); t = np.arange(n) / SR

@@ -457,10 +457,10 @@ class Person:
         self.mouth.scale = (R * w * (1 - op * 0.2), R * 0.08, R * (0.035 + 0.17 * op))
 
 
-def fur_mat(c1, c2=None, stripes=None, scale=55.0):
+def fur_mat(c1, c2=None, stripes=None, scale=55.0, pale=None):
     """Owner (11 Dec 2026): pets more realistic. Soft fur: colour varying in fine patches, a velvet sheen at the edges
     (light catching the hair), tiny bumps so it does not look like plastic; optional tabby stripes."""
-    key = ("fur", c1, c2, stripes, scale)
+    key = ("fur", c1, c2, stripes, scale, pale)
     if key in _MATS:
         return _MATS[key]
     m = bpy.data.materials.new(f"f{len(_MATS)}")
@@ -495,9 +495,17 @@ def fur_mat(c1, c2=None, stripes=None, scale=55.0):
         mix = nt.nodes.new("ShaderNodeMix")
         mix.data_type = "RGBA"
         nt.links.new(sr.outputs["Color"], mix.inputs["Factor"])
-        nt.links.new(col, mix.inputs["A"])
-        mix.inputs["B"].default_value = hexc(stripes)
-        col = mix.outputs["Result"]
+        nt.links.new(col, _sock(mix.inputs, "A_Color"))
+        _sock(mix.inputs, "B_Color").default_value = hexc(stripes)
+        col = _sock(mix.outputs, "Result_Color")
+    if pale:  # the light belly, chest and muzzle: painted softly into the same skin (fused)
+        at = nt.nodes.new("ShaderNodeVertexColor"); at.layer_name = "pale"
+        mix = nt.nodes.new("ShaderNodeMix")
+        mix.data_type = "RGBA"
+        nt.links.new(at.outputs[0], mix.inputs["Factor"])
+        nt.links.new(col, _sock(mix.inputs, "A_Color"))
+        _sock(mix.inputs, "B_Color").default_value = hexc(pale)
+        col = _sock(mix.outputs, "Result_Color")
     nt.links.new(col, b.inputs["Base Color"])
     hair = nt.nodes.new("ShaderNodeTexNoise")  # fine hair bumps
     hair.inputs["Scale"].default_value = scale
@@ -546,6 +554,38 @@ def tube(name, pts, radii, parent, material, res=3):
     return o
 
 
+def fused(name, blobs, voxel, parent, material, loc=(0, 0, 0), smooth=14, pale=None):
+    """16 Dec 2026: several round shapes melted into ONE smooth skin (the animals looked like strings of sausages).
+    blobs: (centre, radii) or (centre, radii, ry); pale(x, y, z, nz) -> 0..1: how much of the second (belly) colour a point gets."""
+    import bmesh
+    from mathutils import Matrix, Vector
+    bm = bmesh.new()
+    for b in blobs:
+        g = bmesh.ops.create_icosphere(bm, subdivisions=3, radius=1.0)
+        M = Matrix.Translation(Vector(b[0])) @ (Matrix.Rotation(b[2], 4, "Y") if len(b) > 2 else Matrix()) @ Matrix.Diagonal((*b[1], 1.0))
+        bmesh.ops.transform(bm, matrix=M, verts=g["verts"])
+    me = bpy.data.meshes.new(name)
+    bm.to_mesh(me); bm.free()
+    o = bpy.data.objects.new(name, me)
+    bpy.context.scene.collection.objects.link(o)
+    m = o.modifiers.new("r", "REMESH"); m.mode = "VOXEL"; m.voxel_size = voxel; m.use_smooth_shade = True
+    m = o.modifiers.new("s", "SMOOTH"); m.factor = 0.6; m.iterations = smooth
+    dg = bpy.context.evaluated_depsgraph_get()
+    new = bpy.data.meshes.new_from_object(o.evaluated_get(dg))
+    o.modifiers.clear()
+    o.data = new
+    bpy.data.meshes.remove(me)
+    new.polygons.foreach_set("use_smooth", [True] * len(new.polygons))
+    at = new.color_attributes.new("pale", "FLOAT_COLOR", "POINT")
+    for i, v in enumerate(new.vertices):
+        k = pale(*v.co, v.normal.z) if pale else 0.0
+        at.data[i].color = (k, k, k, 1.0)
+    new.materials.clear(); new.materials.append(material)
+    o.parent = parent
+    o.location = loc
+    return o
+
+
 # ------------------------------------------------------------------ animals
 ANIMAL_LOOK = {  # fur, belly, body length / height, leg thickness, head size, snout length, ears, tail (+ extras)
     "cat": dict(fur="#E39A4A", belly="#F7DDB6", L=0.55, Hh=0.42, legs=0.07, head=0.2, snout=0.06, ears="point", tail="long", stripes="#B8682A",
@@ -576,34 +616,44 @@ class Animal:
         self.key, self.kind, self.baby = key, kind, baby
         s = scale * (0.62 if baby else 1.0)
         self.s = s
+        # 16 Dec: one melted skin (body, neck; each leg; head with muzzle and cheeks), big head and eyes, short legs: the
+        # soft cartoon look of the official picture
         fur = fur_mat(A["fur"], _shade(A["fur"], 0.85), A.get("stripes"))
-        belly = fur_mat(A["belly"], _shade(A["belly"], 0.93))
+        skin = fur_mat(A["fur"], _shade(A["fur"], 0.88), A.get("stripes"), pale=A["belly"])
         dark = A.get("dark", "#262626")
         darkm = fur_mat(dark, _shade(dark, 1.15)) if kind == "panda" else mat(dark, 0.7)
         self.root = empty(f"{key}_root")
         self.body = empty(f"{key}_body", (0, 0, 0), self.root)
-        L, Hh, lw = A["L"] * s, A["Hh"] * s, A["legs"] * s
-        legl = Hh * 0.62 * (0.85 if baby else 1.0)
+        L, Hh, lw = A["L"] * s * 0.92, A["Hh"] * s, A["legs"] * s * 1.12
+        legl = Hh * 0.52 * (0.85 if baby else 1.0)
         bz = legl + Hh * 0.2
         self.bz = bz
-        # one smooth body: torso + chest + haunch, overlapping so it reads as one shape
-        ball(f"{key}_torso", 1, (0, 0, bz), (L * 0.55, Hh * 0.29, Hh * 0.29), self.body, fur, seg=32)
-        ball(f"{key}_chest", 1, (L * 0.32, 0, bz + Hh * 0.03), (L * 0.28, Hh * 0.31, Hh * 0.33), self.body, fur, seg=24)
-        ball(f"{key}_haunch", 1, (-L * 0.33, 0, bz + Hh * 0.02), (L * 0.26, Hh * 0.31, Hh * 0.31), self.body, fur, seg=24)
-        ball(f"{key}_belly", 1, (0.05 * L, 0, bz - Hh * 0.09), (L * 0.42, Hh * 0.24, Hh * 0.2), self.body, belly, seg=24)
+        big = {"elephant": 1.08, "cow": 1.28, "lion": 1.22}.get(kind, 1.36)
+        R = A["head"] * s * big * (1.18 if baby else 1.0)
+        hz = bz + Hh * (0.30 if kind != "elephant" else 0.15) + R * 0.5
+        hx = L * 0.56
+
+        def ease01(a_, b_, v):
+            u = min(1.0, max(0.0, (v - a_) / (b_ - a_)))
+            return u * u * (3 - 2 * u)
+        fused(f"{key}_torso", [((0, 0, bz), (L * 0.52, Hh * 0.29, Hh * 0.28)), ((L * 0.30, 0, bz + Hh * 0.03), (L * 0.28, Hh * 0.31, Hh * 0.33)),
+                               ((-L * 0.31, 0, bz + Hh * 0.02), (L * 0.27, Hh * 0.32, Hh * 0.31)), ((0.02 * L, 0, bz - Hh * 0.08), (L * 0.40, Hh * 0.25, Hh * 0.21)),
+                               ((hx * 0.82, 0, (bz + hz) / 2), (R * 0.56, R * 0.58, (hz - bz) * 0.62 + R * 0.2))], s * 0.030, self.body, skin,
+              pale=lambda x, y, z, nz: max(ease01(-0.25, -0.8, nz) * ease01(0.36 * Hh, 0.18 * Hh, abs(y)), 0.95 * ease01(L * 0.38, L * 0.56, x) * ease01(R * 0.55, R * 0.25, abs(y)) * ease01(bz + Hh * 0.45, bz + Hh * 0.15, z)))
         if A.get("spots"):
-            for i, (dx, dz, rr) in enumerate(((-0.25, 0.12, 0.16), (0.15, 0.18, 0.12), (0.32, -0.05, 0.1), (-0.05, -0.08, 0.1))):
+            for i, (dx, dz, rr) in enumerate(((-0.25, 0.12, 0.16), (0.10, 0.16, 0.12), (0.27, -0.05, 0.1), (-0.05, -0.08, 0.1))):
                 for sd in (-1, 1):
-                    ball(f"{key}_spot{i}{sd}", 1, (dx * L, sd * Hh * 0.27, bz + dz * Hh), (rr * L, 0.04 * s, rr * Hh * 1.2), self.body, mat(A["spots"], 0.7))
+                    ball(f"{key}_spot{i}{sd}", 1, (dx * L, sd * Hh * 0.25, bz + dz * Hh), (rr * L, 0.06 * s, rr * Hh * 1.2), self.body, mat(A["spots"], 0.7))
         if kind == "panda":
             ball(f"{key}_band", 1, (L * 0.24, 0, bz + Hh * 0.05), (L * 0.18, Hh * 0.33, Hh * 0.35), self.body, darkm)
         self.legs = []
-        legm = darkm if kind == "panda" else fur
-        for i, (dx, dy) in enumerate(((L * 0.36, -Hh * 0.15), (L * 0.36, Hh * 0.15), (-L * 0.36, -Hh * 0.15), (-L * 0.36, Hh * 0.15))):
+        legm = darkm if kind == "panda" else skin
+        for i, (dx, dy) in enumerate(((L * 0.34, -Hh * 0.16), (L * 0.34, Hh * 0.16), (-L * 0.34, -Hh * 0.16), (-L * 0.34, Hh * 0.16))):
             hp = empty(f"{key}_leg{i}", (dx, dy, legl), self.body)
-            ball(f"{key}_thigh{i}", lw * 1.25, (0, 0, -legl * 0.1), (1.05, 1, 1.25), hp, legm, seg=14)  # thicker at the top
-            cyl(f"{key}_legm{i}", lw, legl, (0, 0, -legl / 2), hp, legm, verts=16, r2=lw * 0.8)
-            ball(f"{key}_paw{i}", lw * 1.1, (lw * 0.3, 0, -legl + lw * 0.25), (1.35, 1.05, 0.6), hp, legm, seg=14)
+            back = i > 1
+            fused(f"{key}_legm{i}", [((0, 0, legl * 0.12), (lw * (1.55 if back else 1.25), lw * 1.05, lw * 1.7)), ((0, 0, -legl * 0.30), (lw * 1.02, lw * 0.98, legl * 0.42)),
+                                     ((0, 0, -legl * 0.62), (lw * 0.92, lw * 0.92, legl * 0.36)), ((lw * 0.42, 0, -legl + lw * 0.55), (lw * 1.35, lw * 1.08, lw * 0.72))],
+                  s * 0.021, hp, legm, smooth=6, pale=lambda x, y, z, nz: 0.9 * ease01(-legl + lw * 1.5, -legl + lw * 0.9, z) if kind in ("dog", "cat") else 0.0)
             self.legs.append(hp)
         # tail: one smooth tapered tube
         tail = A["tail"]
@@ -622,29 +672,26 @@ class Animal:
         tube(f"{key}_tail", pts, [r * tr for r in rad], self.tail, darkm if kind == "panda" else fur)
         if tail == "tuft":
             ball(f"{key}_tuft", lw * 0.9, pts[-1], (1, 1, 1.4), self.tail, mat(A.get("mane", "#3A2E28"), 0.9))
-        # head on a neck
-        R = A["head"] * s * (1.25 if baby else 1.0)
-        hz = bz + Hh * 0.35 + R * 0.4
-        if kind == "elephant":
-            hz = bz + Hh * 0.15
-        ball(f"{key}_neck", 1, (L * 0.47, 0, (bz + hz) / 2), (R * 0.6, R * 0.62, (hz - bz) * 0.6 + R * 0.3), self.body, fur, seg=20)
-        self.head = empty(f"{key}_head", (L * 0.55, 0, hz), self.body)
+        # head
+        self.head = empty(f"{key}_head", (hx, 0, hz), self.body)
         if A.get("mane") and not baby:
             mm = fur_mat(A["mane"], _shade(A["mane"], 0.8))
             ball(f"{key}_manebk", R * 1.45, (-R * 0.6, 0, 0), (0.45, 1, 1), self.head, mm)
             for j in range(16):
                 a = j / 16 * math.tau
                 cone(f"{key}_mane{j}", R * 0.42, R * 0.8, (-R * 0.45, math.cos(a) * R * 1.3, math.sin(a) * R * 1.3), self.head, mm, rot=(a - math.pi / 2, 0, 0))
-        ball(f"{key}_skull", R, (0, 0, 0), (1.0, 1, 0.95), self.head, fur, seg=32)
-        if kind in ("cat", "lion", "panda", "bear"):  # fluffy cheeks
-            for sd in (-1, 1):
-                ball(f"{key}_cheek{sd}", R * 0.42, (R * 0.45, sd * R * 0.52, -R * 0.32), (0.9, 0.9, 0.75), self.head,
-                     belly if kind != "panda" else fur, seg=16)
+        sn = A["snout"] * s * (1.0 if not baby else 0.8) * 0.85
+        mw = R * (0.40 if kind not in ("cow", "pig") else 0.48)
+        blobs = [((0, 0, 0), (R, R * 1.0, R * 0.93)), ((R * 0.30, 0, -R * 0.22), (R * 0.72, R * 0.86, R * 0.62))]  # skull, full cheeks
+        if kind != "elephant" and not (kind == "pig"):
+            blobs.append(((R * 0.66 + sn * 0.45, 0, -R * 0.30), (R * 0.38 + sn * 0.5, mw, R * 0.30)))
+        light = {"dog", "cat", "goat", "lion", "bear", "panda", "cow"}
+        hskin = fur_mat(A["fur"], _shade(A["fur"], 0.88), A.get("stripes"), pale=A.get("muzzle", A["belly"]))
+        fused(f"{key}_skull", blobs, R * 0.09, self.head, hskin, smooth=8, pale=(lambda x, y, z, nz: max(
+            ease01(R * 0.74, R * 1.0, x) * ease01(R * 0.02, -R * 0.16, z), 0.9 * ease01(R * 0.17, R * 0.05, abs(y)) * ease01(R * 0.5, R * 0.8, x) * (kind == "dog"))) if kind in light else None)
         if kind == "panda":
             for sd in (-1, 1):
-                ball(f"{key}_patch{sd}", R * 0.3, (R * 0.72, sd * R * 0.3, R * 0.1), (0.45, 0.8, 1.1), self.head, darkm, seg=14)
-        sn = A["snout"] * s * (1.0 if not baby else 0.8)
-        mz = mat(A.get("muzzle", A["belly"]), 0.7)
+                ball(f"{key}_patch{sd}", R * 0.40, (R * 0.74, sd * R * 0.41, R * 0.15), (0.50, 0.85, 1.08), self.head, darkm, seg=14)
         nose_x = R * 0.95
         if kind == "pig":
             cyl(f"{key}_disc", R * 0.32, R * 0.25, (R * 1.0, 0, -R * 0.12), self.head, mat(A["disc"], 0.6), rot=(0, math.pi / 2, 0))
@@ -652,9 +699,8 @@ class Animal:
                 ball(f"{key}_nost{sd}", R * 0.06, (R * 1.13, sd * R * 0.1, -R * 0.12), (0.4, 1, 1.3), self.head, mat("#8E4A57", 0.5), seg=8)
             nose_x = R * 1.1
         elif sn > 0:
-            ball(f"{key}_snout", 1, (R * 0.72 + sn * 0.5, 0, -R * 0.28), (R * 0.36 + sn * 0.5, R * 0.4, R * 0.3), self.head, mz, seg=20)
-            nose_x = R * 0.72 + sn * 1.0 + R * 0.3
-            ball(f"{key}_nose", R * 0.13, (nose_x, 0, -R * 0.12), (0.8, 1.25, 0.8), self.head,
+            nose_x = R * 1.00 + sn * 0.92
+            ball(f"{key}_nose", R * 0.15, (nose_x, 0, -R * 0.15), (0.75, 1.3, 0.85), self.head,
                  mat("#E58A8A" if kind == "cat" else "#1A1410", 0.25, coat=0.8), seg=14)
         # mouth: hidden until the animal makes its sound
         self.mouth = ball(f"{key}_mouth", R * 0.16, (nose_x - R * 0.12, 0, -R * 0.48), (0.6, 1.0, 0.25), self.head, mat("#5A1E24", 0.4), seg=12)
@@ -673,16 +719,16 @@ class Animal:
         else:
             self.trunk = None
         # eyes toward the front (both read from a three-quarter view), glossy, with a catch light
-        er = R * (0.21 if baby else 0.17)
+        er = R * (0.29 if baby else 0.265)
         self.eyes = []
         iris = A.get("eye", "#4A2A14")
         for sd in (-1, 1):
-            ep = empty(f"{key}_eye{sd}", (R * 0.8, sd * R * 0.4, R * 0.16), self.head)
-            ep.rotation_euler = (0, 0, sd * 0.35)
+            ep = empty(f"{key}_eye{sd}", (R * 0.745, sd * R * 0.40, R * 0.20), self.head)
+            ep.rotation_euler = (0, 0, sd * 0.30)
             ball(f"{key}_ew{sd}", er, (0, 0, 0), (0.75, 1, 1.1), ep, mat("#FFFFFF", 0.2, coat=0.5), seg=16)
-            ball(f"{key}_ei{sd}", er * 0.78, (er * 0.5, 0, 0), (0.45, 1, 1.05), ep, mat(iris, 0.15, coat=1.0), seg=14)
-            ball(f"{key}_ep{sd}", er * 0.45, (er * 0.72, 0, 0), (0.4, 0.4 if A.get("slit") else 1, 1.1), ep, mat("#0A0604", 0.1, coat=1.0), seg=12)
-            ball(f"{key}_es{sd}", er * 0.16, (er * 0.86, sd * er * 0.2, er * 0.32), (1, 1, 1), ep, mat("#FFFFFF", 0.1, emit=4.0), seg=8)
+            ball(f"{key}_ei{sd}", er * 0.80, (er * 0.46, 0, 0), (0.45, 1, 1.05), ep, mat(iris, 0.15, coat=1.0), seg=14)
+            ball(f"{key}_ep{sd}", er * 0.54, (er * 0.64, 0, 0), (0.45, 0.62 if A.get("slit") else 1, 1.1), ep, mat("#0A0604", 0.1, coat=1.0), seg=12)
+            ball(f"{key}_es{sd}", er * 0.20, (er * 0.84, er * 0.24, er * 0.36), (1, 1, 1), ep, mat("#FFFFFF", 0.1, emit=4.0), seg=8)
             self.eyes.append(ep)
         # ears (on their own pivots so they can twitch)
         ears = A["ears"]
@@ -1476,9 +1522,10 @@ class Sets:
         m.diffuse_color = hexc(base)
         return m
 
-    def room(self, n, wall, floor, window=True, sky="#8FD3FF"):
+    def room(self, n, wall, floor, window=True, sky="#8FD3FF", shelf=True):
         self.ground(n + "_floor", floor, 40, color2=FLOOR2.get(floor), planks=floor in FLOOR2)  # Dec 13: wooden planks
         WALLS = {"#F3E2C7": ("#FFD39C", "#FFC37E", "#E8875A"), "#FFF3DC": ("#A6EDC4", "#8CE3B1", "#3FA06E"),  # living, kitchen
+                 "#E7F0D9": ("#FFE9A8", "#FFDF8A", "#4FB3A5"),  # school (16 Dec: sunny yellow and teal)
                  "#FFD6E8": ("#FFC0DA", "#FFA9CB", "#E0569A"), "#DCEBFF": ("#D6C2FF", "#C8ADFF", "#8E6AD8")}  # party, bedroom (Dec 10: richer still; Dec 14: bedroom lilac, the pale blue looked grey in the warm room light)
         base, stripe, dado = WALLS.get(wall, (wall, wall, "#C98B52"))
         bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 3.2, 8), rotation=(math.pi / 2, 0, 0))
@@ -1486,9 +1533,10 @@ class Sets:
         # a coloured lower wall with a wooden rail, a ceiling lamp glow and a shelf of colourful books: a lived-in home
         box(n + "_dado", (30, 0.04, 1.3), (0, 3.17, 0.65), None, mat(dado, 0.8), bevel=0)
         box(n + "_rail", (30, 0.1, 0.08), (0, 3.13, 1.32), None, mat("#FFFFFF", 0.5), bevel=0.02)
-        box(n + "_shelf", (2.2, 0.35, 0.08), (-1.2, 3.0, 3.0), None, mat("#8A5A2B", 0.6), bevel=0.02)
-        for k, c in enumerate(("#E63946", "#F4A261", "#2A9D8F", "#457B9D", "#FFB703", "#9B5DE5")):
-            box(f"{n}_book{k}", (0.16, 0.26, 0.42 + (k % 3) * 0.06), (-2.0 + k * 0.22, 3.0, 3.25 + (k % 3) * 0.03), None, mat(c, 0.6), bevel=0.01)
+        if shelf:
+            box(n + "_shelf", (2.2, 0.35, 0.08), (-1.2, 3.0, 3.0), None, mat("#8A5A2B", 0.6), bevel=0.02)
+            for k, c in enumerate(("#E63946", "#F4A261", "#2A9D8F", "#457B9D", "#FFB703", "#9B5DE5")):
+                box(f"{n}_book{k}", (0.16, 0.26, 0.42 + (k % 3) * 0.06), (-2.0 + k * 0.22, 3.0, 3.25 + (k % 3) * 0.03), None, mat(c, 0.6), bevel=0.01)
         bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 3.18, 0.25), rotation=(math.pi / 2, 0, 0))
         o = _new(bpy.context.object, n + "_skirt", None, mat("#FFFFFF", 0.6)); o.scale = (30, 0.5, 1)
         for side in (-1, 1):  # side walls
@@ -1504,7 +1552,7 @@ class Sets:
             box(n + "_winframe", (2.4, 0.12, 1.9), (2.6, 3.15, 3.4), None, mat("#FFFFFF", 0.4), bevel=0.03)
             box(n + "_winglass", (2.1, 0.1, 1.6), (2.6, 3.1, 3.4), None, self.window_view(sky), bevel=0)  # Dec 14: a garden outside
             box(n + "_winbar", (0.08, 0.14, 1.7), (2.6, 3.07, 3.4), None, mat("#FFFFFF", 0.4), bevel=0)
-            box(n + "_winbar2", (2.2, 0.14, 0.08), (2.6, 3.07, 3.4), None, mat("#FFFFFF", 0.4), bevel=0)
+            box(n + "_winbar2", (2.2, 0.14, 0.08), (2.6, 3.076, 3.4), None, mat("#FFFFFF", 0.4), bevel=0)
             for side in (-1, 1):  # curtains
                 box(f"{n}_curtain{side}", (0.55, 0.1, 2.5), (2.6 + side * 1.45, 3.02, 3.2), None, mat("#F25C8A", 0.9, sheen=0.6), bevel=0.08)
             # Dec 14: a window sill with three little pots of flowers (colour at the window, like a real home)
@@ -1654,33 +1702,81 @@ class Sets:
         box(n + "_path", (2.6, 30, 0.01), (0, 10, 0.005), None, mat("#B5946A", 0.9), bevel=0)
 
     def _street(self, n):
-        # Dec 9: a sunny, colourful lane (was grey): warm road, brick-red footpath, bright houses with roofs and flower pots
-        self.ground(n + "_road", "#B9A58C", color2="#C8B59A"); self.sky(n, self.SKY_TOP, low=self.SKY_LOW)
+        # Dec 9: a sunny, colourful lane (was grey). 16 Dec: real little houses (gable roofs, framed windows with flower boxes,
+        # arched doors, striped shop awnings, lamps, street trees, strings of flags) instead of plain coloured boxes
+        self.ground(n + "_road", "#D9B98E", color2="#E9CDA4"); self.sky(n, self.SKY_TOP, low=self.SKY_LOW)
         box(n + "_footpath", (40, 2.0, 0.15), (0, 3.2, 0.075), None, tex_mat("#D98B6A", "#E8A07E", 2.0, 0.9), bevel=0.02)
-        cols = ("#FFD27A", "#FF9E80", "#9EE29A", "#FFE9A8", "#C9A8F5", "#7FCBFF")
-        x = -20.0
-        i = 0
+        for j in range(34):  # kerb stones, two colours in turn
+            box(f"{n}_kerb{j}", (1.14, 0.2, 0.2), (-19.5 + j * 1.18, 2.12, 0.1), None, mat("#FFF3DA" if j % 2 else "#F2A65A", 0.8), bevel=0.04)
+        cols = ("#FFD27A", "#FF9E80", "#8EDDA0", "#FFC2D6", "#C9A8F5", "#7FCBFF")
+        white, wood = mat("#FFFDF5", 0.6), mat("#9A6234", 0.6)
+        glass = mat("#7CC4F5", 0.1, emit=0.25, coat=1.0)
+        front = 4.3
+        x, i = -20.0, 0
         while x < 20:
-            w, h = self.rng.uniform(3.0, 4.2), self.rng.uniform(3.8, 5.5)
-            box(f"{n}_house{i}", (w, 3.0, h), (x + w / 2, 5.8, h / 2), None, mat(cols[i % len(cols)], 0.9), bevel=0.05)
-            box(f"{n}_roof{i}", (w + 0.3, 3.3, 0.25), (x + w / 2, 5.8, h + 0.12), None, mat(("#D9653B", "#C94F4F", "#3E7CC9")[i % 3], 0.7), bevel=0.04)
-            cyl(f"{n}_pot{i}", 0.22, 0.35, (x + w * 0.85, 4.0, 0.32), None, mat("#C0643A", 0.7), r2=0.16)
-            for j in range(4):
-                inst(f"{n}_pf{i}_{j}", self.flower_mesh(self.FLOWER_COLS[(i + j) % len(self.FLOWER_COLS)]),
-                     (x + w * 0.85 + (j - 1.5) * 0.1, 3.95, 0.72 + (j % 2) * 0.06), 0.0, 1.3, rx=1.0)
-            if i % 2 == 0:
-                box(f"{n}_shop{i}", (w * 0.8, 0.1, h * 0.4), (x + w / 2, 4.28, h * 0.2), None, mat("#5A3E2B", 0.8), bevel=0)
-                box(f"{n}_awn{i}", (w * 0.9, 1.0, 0.1), (x + w / 2, 3.9, h * 0.45), None, mat("#E4572E", 0.6), rot=(0.35, 0, 0))
-                for j in range(4):
-                    ball(f"{n}_fruit{i}_{j}", 0.18, (x + w * (0.25 + j * 0.17), 3.9, 0.45), (1, 1, 1), None, mat(("#F4A300", "#D7263D", "#6BAA3A", "#F4D35E")[j], 0.5), seg=12)
-            else:
-                box(f"{n}_door{i}", (w * 0.25, 0.1, h * 0.45), (x + w * 0.3, 4.28, h * 0.225), None, mat("#7A4E2D", 0.6))
-                box(f"{n}_win{i}", (w * 0.3, 0.1, h * 0.25), (x + w * 0.7, 4.28, h * 0.6), None, mat("#8FC6E8", 0.2, emit=0.4))
+            w, h = self.rng.uniform(3.2, 4.2), self.rng.uniform(3.6, 4.8)
+            c, roof = x + w / 2, mat(("#D9653B", "#C94F6A", "#3E7CC9")[i % 3], 0.7)
+            box(f"{n}_house{i}", (w, 3.0, h), (c, 5.8, h / 2), None, tex_mat(cols[i % len(cols)], _shade(cols[i % len(cols)], 0.93), 1.2, 0.9), bevel=0.05)
+            rh = w * 0.34  # the gable: a three-sided prism seen from the front, with white edges
+            me = bpy.data.meshes.new(f"{n}_gable{i}")
+            me.from_pydata([(c - w / 2, front, h), (c + w / 2, front, h), (c, front, h + rh), (c - w / 2, 7.3, h), (c + w / 2, 7.3, h), (c, 7.3, h + rh)], [],
+                           [(0, 1, 2), (3, 5, 4), (0, 2, 5, 3), (1, 4, 5, 2)])
+            o = bpy.data.objects.new(f"{n}_gable{i}", me); bpy.context.scene.collection.objects.link(o)
+            me.materials.append(mat(cols[i % len(cols)], 0.9))
+            sl, an = math.hypot(w / 2, rh) + 0.35, math.atan2(rh, w / 2)
+            for sd in (-1, 1):
+                box(f"{n}_roof{i}{sd}", (sl, 3.7, 0.16), (c + sd * w * 0.265, 5.7, h + rh * 0.5 + 0.06), None, roof, bevel=0.04, rot=(0, sd * an, 0))
+            cyl(f"{n}_round{i}", 0.3, 0.1, (c, front - 0.02, h + rh * 0.36), None, white, rot=(math.pi / 2, 0, 0), verts=24)
+            cyl(f"{n}_roundg{i}", 0.22, 0.12, (c, front - 0.03, h + rh * 0.36), None, glass, rot=(math.pi / 2, 0, 0), verts=24)
+
+            def window(k, wx, wz, ww=0.95, wh=1.1):
+                box(f"{n}_wf{i}{k}", (ww, 0.12, wh), (wx, front, wz), None, white, bevel=0.03)
+                box(f"{n}_wg{i}{k}", (ww - 0.2, 0.12, wh - 0.2), (wx, front - 0.03, wz), None, glass, bevel=0)
+                box(f"{n}_wb{i}{k}", (0.05, 0.14, wh), (wx, front - 0.04, wz), None, white, bevel=0)
+                box(f"{n}_wc{i}{k}", (ww, 0.14, 0.05), (wx, front - 0.034, wz), None, white, bevel=0)
+                box(f"{n}_wp{i}{k}", (ww + 0.1, 0.26, 0.2), (wx, front - 0.14, wz - wh / 2 - 0.08), None, wood, bevel=0.03)
+                for j in range(5):
+                    inst(f"{n}_wl{i}{k}{j}", self.flower_mesh(self.FLOWER_COLS[(i + j) % len(self.FLOWER_COLS)]),
+                         (wx + (j - 2) * 0.2, front - 0.25, wz - wh / 2 + 0.12 + (j % 2) * 0.06), 0.0, 1.35, rx=1.1)
+            for k, f in enumerate((0.27, 0.73)):
+                window(k, x + w * f, h * 0.74)
+            if i % 2 == 0:  # a fruit shop with a striped awning
+                box(f"{n}_shop{i}", (w * 0.78, 0.1, 1.5), (c, front - 0.01, 0.95), None, mat("#8A5A3A", 0.8), bevel=0)
+                m_ = 8
+                for j in range(m_):
+                    box(f"{n}_awn{i}_{j}", (w * 0.88 / m_, 0.95, 0.07), (c + (j - (m_ - 1) / 2) * w * 0.88 / m_, front - 0.42, 1.86), None,
+                        white if j % 2 else mat(("#F0476B", "#FF8A3C", "#2FA6E0")[i // 2 % 3], 0.6), bevel=0.015, rot=(0.42, 0, 0))
+                box(f"{n}_stall{i}", (w * 0.74, 0.5, 0.5), (c, front - 0.3, 0.42), None, wood, bevel=0.03)
+                for j in range(12):
+                    ball(f"{n}_fruit{i}_{j}", 0.13, (c + ((j % 6) - 2.5) * w * 0.115, front - 0.42 + (j // 6) * 0.2, 0.75 + (j // 6) * 0.08), (1, 1, 1), None,
+                         mat(("#FF9F1C", "#E5263F", "#6BBF3A", "#FFD93D", "#A14FC9", "#FF6F91")[j % 6], 0.4, coat=0.4), seg=12)
+            else:  # a front door with an arch, a step and two flower pots
+                cyl(f"{n}_arch{i}", 0.558, 0.1, (c, front + 0.008, 1.75), None, white, rot=(math.pi / 2, 0, 0), verts=28)
+                box(f"{n}_frame{i}", (1.12, 0.1, 1.75), (c, front, 0.875), None, white, bevel=0)
+                dm = mat(("#D94F70", "#2F86C9", "#3F9E5A")[i // 2 % 3], 0.5)
+                cyl(f"{n}_archd{i}", 0.448, 0.12, (c, front - 0.012, 1.75), None, dm, rot=(math.pi / 2, 0, 0), verts=28)
+                box(f"{n}_door{i}", (0.9, 0.12, 1.75), (c, front - 0.02, 0.875), None, dm, bevel=0)
+                ball(f"{n}_knob{i}", 0.05, (c + 0.3, front - 0.11, 1.05), (1, 1, 1), None, mat("#FFD43B", 0.3, metal=0.6), seg=10)
+                for sd in (-1, 1):
+                    self.flower_pot(f"{n}_pot{i}{sd}", c + sd * 0.95, front - 0.4, 0.15, self.FLOWER_COLS[(i + sd) % len(self.FLOWER_COLS)], 1.35)
             x += w + 0.05
             i += 1
-        cyl(n + "_pole", 0.08, 7, (4.5, 3.6, 3.5), None, mat("#3E6FB0", 0.5, metal=0.3))
+        for j, tx in enumerate((-9.2, -3.1, 3.4, 9.6)):  # street trees and lamps in turn
+            self.tree(f"{n}_t{j}", tx, 2.95, 3.0, tone=("blossom", "lime", "blossom", "green")[j])
+        for j, tx in enumerate((-6.2, 0.4, 6.6)):
+            cyl(f"{n}_lamp{j}", 0.05, 2.6, (tx, 2.5, 1.3), None, mat("#2E6F73", 0.5, metal=0.3), r2=0.035)
+            ball(f"{n}_lampg{j}", 0.2, (tx, 2.5, 2.72), (1, 1, 1.1), None, mat("#FFF3C4", 0.3, emit=0.8), seg=14)
+        flag = [mat(c_, 0.7) for c_ in ("#FF4F7B", "#FFD43B", "#37B6FF", "#6BCB4A", "#B07CFF")]
+        for j in range(44):  # little flags on strings from lamp to lamp
+            fx = -6.2 + 12.8 * j / 43
+            sag = 0.5 * math.sin(math.pi * ((fx + 6.2) / 6.4 % 1.0))
+            me = bpy.data.meshes.new(f"{n}_flag{j}")
+            me.from_pydata([(-0.12, 0, 0), (0.12, 0, 0), (0, 0, -0.28)], [], [(0, 1, 2)])
+            me.materials.append(flag[j % 5])
+            o = bpy.data.objects.new(f"{n}_flag{j}", me); bpy.context.scene.collection.objects.link(o)
+            o.location = (fx, 2.48, 3.0 - sag)
         for j in range(8):
-            box(f"{n}_dash{j}", (1.2, 0.15, 0.01), (-14 + j * 4, -0.5, 0.005), None, mat("#F2F2F2", 0.5), bevel=0)
+            box(f"{n}_dash{j}", (1.2, 0.15, 0.01), (-14 + j * 4, -0.5, 0.005), None, mat("#FFFDF5", 0.5), bevel=0)
 
     def _beach(self, n):
         self.ground(n + "_sand", "#F7DC9C"); self.sky(n, top="#5EC8FF")
@@ -1690,19 +1786,62 @@ class Sets:
         cone(n + "_umbtop", 1.4, 0.6, (-6, 2.5, 2.7), None, mat("#FF5A5F", 0.6))
 
     def _night(self, n):
-        self.ground(n + "_g", "#234A5E"); self.hills(n, "#2E3B7A", "#27406B")
+        # 16 Dec: a magical moonlit garden (it was two empty dark planes): glowing sky, big moon, the cottage with warm lit
+        # windows, fence, flowers, a lamp by the path, fireflies
+        self.ground(n + "_g", "#1F6A55", color2="#2F8A68"); self.hills(n, "#3A4FA8", "#2E4290")
         bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 40, 120), rotation=(math.pi / 2, 0, 0))
-        o = _new(bpy.context.object, n + "_sky", None, mat("#1B1F5E", 1.0, emit=1.0)); o.scale = (240, 400, 1)  # tall enough that low camera angles never see past its top edge
-        ball(n + "_moon", 2.0, (14, 38, 16), (1, 1, 1), None, mat("#FFF4C2", 0.5, emit=4.0))
-        for i in range(60):
-            ball(f"{n}_star{i}", 0.12, (self.rng.uniform(-40, 40), 39, self.rng.uniform(6, 26)), (1, 1, 1), None, mat("#FFFDE0", 0.5, emit=8.0), seg=6)
-        self.tree(n + "_t1", -8.5, 2.5, 3.4, dark=True); self.tree(n + "_t2", 8.8, 3, 3.4, dark=True)
+        o = _new(bpy.context.object, n + "_sky", None, self.sky_mat("#7A6BE0", "#1B2478", 1.0)); o.scale = (240, 400, 1)  # tall enough that low camera angles never see past its top edge
+        ball(n + "_moon", 2.3, (9, 38, 13), (1, 1, 1), None, mat("#FFF1B8", 0.5, emit=1.6))
+        for i in range(90):
+            ball(f"{n}_star{i}", self.rng.uniform(0.06, 0.17), (self.rng.uniform(-34, 34), 39, self.rng.uniform(6, 34)), (1, 1, 1), None, mat("#FFFDE0", 0.5, emit=5.0), seg=6)
+        self.cottage(n + "_house", -6.0, 4.2)
+        for wx in (-6.0 - 8.0 * 0.28, -6.0 + 8.0 * 0.22):  # someone is home
+            for qx in (-0.31, 0.31):
+                box(f"{n}_lit{wx:.1f}{qx}", (0.54, 0.02, 1.1), (wx + qx, 4.2 - 0.125, 3.6 * 0.55), None, mat("#FFC85A", 0.5, emit=1.5), bevel=0)
+        self.path(n + "_path", 1.5, 2.6)
+        self.grass_tufts(n + "_gt", 150, (-9, 9, -3.2, 6), avoid=((0.08, 2.92),), seed=3)
+        self.fence(n + "_fn", -1.0, 14, 3.2, gap=(0.2, 2.8))
+        self.flower_bed(n + "_fb", -10.5, -1.5, 3.3, density=6); self.flower_bed(n + "_fb2", 3.2, 13, 2.9, density=6)
+        for j, (x, y, h) in enumerate(((8.5, 5.5, 4.2), (4.2, 9, 4.0), (-12, 8, 4.4), (12.5, 10, 4.4), (-2.5, 12, 4.0))):
+            self.tree(f"{n}_t{j}", x, y, h, dark=True)
+        cyl(n + "_post", 0.06, 2.5, (3.5, 2.5, 1.25), None, mat("#F2E3C6", 0.5), r2=0.045)
+        ball(n + "_globe", 0.24, (3.5, 2.5, 2.65), (1, 1, 1.1), None, mat("#FFD98A", 0.3, emit=3.0), seg=16)
+        bpy.ops.object.light_add(type="POINT", location=(3.5, 2.0, 2.6))
+        lamp = _new(bpy.context.object, n + "_lamp", None); lamp.data.energy = 110; lamp.data.color = (1.0, 0.78, 0.45); lamp.data.shadow_soft_size = 0.4
+        for i in range(26):  # fireflies
+            ball(f"{n}_fly{i}", 0.032, (self.rng.uniform(-8, 8), self.rng.uniform(-0.6, 4.5), self.rng.uniform(0.4, 3.2)), (1, 1, 1), None, mat("#E8FF7A", 0.5, emit=6.0), seg=6)
+
+    RAIN_H = 7.0
 
     def _rain(self, n):
-        self.ground(n + "_g", "#5E9E58"); self.sky(n, top="#8C9AAD", sun=False); self.hills(n, "#6FA86A", "#5E9E58")
-        for i in range(3):
-            cyl(f"{n}_puddle{i}", 1.0, 0.02, (-5 + i * 5, -1.2, 0.01), None, mat("#9BB8E8", 0.05, coat=1.0))
-        self.tree(n + "_t1", -8.5, 2.5, 3.4)
+        # 16 Dec: a fresh, colourful rainy garden (it was a grey sky over a bare plane): soft blue sky with a rainbow, trees,
+        # flowers, little puddles, and rain that really falls (Stage3D.frame moves it)
+        self.ground(n + "_g", "#3F9A35", color2="#79BE45"); self.sky(n, top="#4F8FD0", low="#B9DDF2", sun=False); self.hills(n, "#79C05A", "#5BAA4A")
+        for k, c in enumerate(("#FF6B6B", "#FFA94D", "#FFE066", "#69DB7C", "#4DABF7", "#9775FA")):
+            torus(f"{n}_bow{k}", 13.5 - k * 0.62, 0.32, (3.0, 38.5, 0.0), None, mat(c, 0.6, emit=0.75), rot=(math.pi / 2, 0, 0))
+        self.treeline(n + "_tl")
+        for i, (x, y) in enumerate(((-7.4, 3.8), (7.6, 4.4), (-3.2, 11), (4.4, 12), (12, 9), (-12, 9))):
+            self.tree(f"{n}_t{i}", x, y, 3.7, tone=self.TREE_TONES[(i + 1) % 6])
+        self.grass_tufts(n + "_gt", 220, (-9, 9, -3.0, 6), seed=4)
+        self.fence(n + "_fn", -14, 14, 3.1)
+        self.flower_bed(n + "_fb", -12, 12, 2.7, density=6)
+        self.flowers(n, 50)
+        water = mat("#8CC8F5", 0.06, coat=1.0)
+        for i, (x, y, r_) in enumerate(((-3.4, 0.9, 0.75), (3.3, 1.2, 0.85), (0.4, -1.5, 0.6), (-5.8, -0.9, 0.7), (6.0, -0.8, 0.7))):
+            ball(f"{n}_puddle{i}", r_, (x, y, 0.0), (1.25, 0.72, 0.022), None, water, seg=28)
+        r = random.Random(77)
+        vs, fs = [], []
+        for _ in range(700):
+            x, y, z = r.uniform(-9, 9), r.uniform(-1.3, 8), r.uniform(0, self.RAIN_H)
+            w, ln = 0.0075, r.uniform(0.16, 0.3)
+            for up in (0.0, self.RAIN_H):  # two storeys: while one falls out below, the next comes in above
+                i0 = len(vs)
+                vs += [(x - w, y, z + up), (x + w, y, z + up), (x + w + 0.02, y, z + up + ln), (x - w + 0.02, y, z + up + ln)]
+                fs.append((i0, i0 + 1, i0 + 2, i0 + 3))
+        me = bpy.data.meshes.new(n + "_drops"); me.from_pydata(vs, [], fs)
+        me.materials.append(mat("#EAF6FF", 0.3, emit=0.9, alpha=0.55))
+        self.drops = bpy.data.objects.new(n + "_drops", me); bpy.context.scene.collection.objects.link(self.drops)
+        self.drops.visible_shadow = self.drops.visible_diffuse = self.drops.visible_glossy = False
 
     def _snow(self, n):
         self.ground(n + "_g", "#F4F9FF"); self.sky(n, top="#9FCBFF"); self.hills(n, "#FFFFFF", "#EEF4FF")
@@ -1793,9 +1932,14 @@ class Sets:
         box(n + "_tub", (3.2, 1.4, 0.9), (-5.5, 2.3, 0.45), None, mat("#FFFFFF", 0.2), bevel=0.25)
 
     def _school(self, n):
-        self.room(n, "#E7F0D9", "#D6B48A")
-        box(n + "_board", (6.0, 0.1, 2.6), (-1.5, 3.12, 3.2), None, mat("#8A5A2B", 0.6))
-        box(n + "_chalk", (5.7, 0.05, 2.3), (-1.5, 3.06, 3.2), None, mat("#2F4F3A", 0.8), bevel=0)
+        self.room(n, "#E7F0D9", "#D6B48A", shelf=False)
+        box(n + "_board", (5.2, 0.1, 2.6), (-1.95, 3.12, 3.2), None, mat("#8A5A2B", 0.6))
+        box(n + "_chalk", (4.9, 0.05, 2.3), (-1.95, 3.06, 3.2), None, mat("#2E6B4A", 0.8), bevel=0)
+        for k, (ch, c) in enumerate((("A", "#FF8FB8"), ("B", "#FFE066"), ("C", "#8FD3FF"), ("1", "#FFB366"), ("2", "#A8F08F"), ("3", "#D9B8FF"))):
+            cu = bpy.data.curves.new(f"{n}_ch{k}", "FONT"); cu.body = ch; cu.size = 0.95; cu.align_x = "CENTER"; cu.offset = 0.012
+            cu.materials.append(mat(c, 0.9, emit=0.2))
+            o = bpy.data.objects.new(f"{n}_ch{k}", cu); bpy.context.scene.collection.objects.link(o)
+            o.location = (-3.75 + (k % 3) * 1.8 * 1.0, 3.025, 3.40 if k < 3 else 2.35); o.rotation_euler = (math.pi / 2, 0, 0)
         for i in range(4):
             box(f"{n}_desk{i}", (1.8, 0.9, 0.1), (-6 + i * 4, 2.2, 1.0), None, mat("#B97A45", 0.6))
             for sd in (-1, 1):
@@ -1884,6 +2028,7 @@ class Stage3D:
         sc.cycles.use_adaptive_sampling = True
         sc.cycles.use_denoising = True
         try:
+            sc.cycles.denoising_prefilter = "FAST"  # 16 Dec: a quarter less time per frame, no visible difference (measured against 96 samples)
             sc.cycles.denoising_quality = "BALANCED"  # studio-v2: same look, a bit faster on the free machines
         except (AttributeError, TypeError):
             pass
@@ -1970,7 +2115,12 @@ class Stage3D:
                 from cast3d import card_actor, scan_actor
                 if card_actor.available(look["cast3d"]) and os.environ.get("BUBU_CARD", "1") != "0":
                     # 9 Dec 2026 (owner: "need best videos"): the owner's own pictures as actors in the 3D sets
-                    self.actors[nm] = card_actor.CardActor(look["cast3d"], tmp)
+                    from cast3d import puppet  # Dec 15: the same pictures with joints (shoulders, elbows, hips, knees)
+                    from cast3d import solid_actor  # 15 Dec, the owner's model sheet (front, side, back): solid 3D figures with bones
+                    if solid_actor.available(look["cast3d"]):
+                        self.actors[nm] = solid_actor.SolidActor(look["cast3d"], tmp)
+                    else:
+                        self.actors[nm] = (puppet.PuppetActor if puppet.available(look["cast3d"]) else card_actor.CardActor)(look["cast3d"], tmp)
                 elif scan_actor.available(look["cast3d"]) and os.environ.get("BUBU_SCAN", "1") != "0":
                     self.actors[nm] = scan_actor.ScanActor(look["cast3d"])  # made from the owner's own pictures
                 else:
@@ -1990,7 +2140,11 @@ class Stage3D:
 
     # mapping 2D -> 3D
     def X(self, x):
-        if self.vertical:  # Shorts: the tall frame is narrow, so the story's x is squeezed like the 2D engine does
+        return self.world_x(x, self.vertical)
+
+    @staticmethod
+    def world_x(x, vertical):
+        if vertical:  # Shorts: the tall frame is narrow, so the story's x is squeezed like the 2D engine does
             v = 0.5 + (x - 0.5) * 1.4
             if 0.0 <= x <= 1.0:
                 v = min(0.97, max(0.03, v))
@@ -2030,6 +2184,48 @@ class Stage3D:
             if a > best[1]:
                 best = (who, a)
         return best
+
+    def warm_up(self, frames):
+        """Poses the children through all the frames this machine will draw, without drawing: every face they need is made
+        before the first picture (made in between, the renderer now and then loses another material)."""
+        if not any(hasattr(a, "face_mat") for a in self.actors.values()):
+            return
+        self.dry = True
+        try:
+            for i in frames:
+                self.frame(i / FPS3D, "")
+        finally:
+            self.dry = False
+        for a in self.actors.values():
+            if hasattr(a, "faces"):
+                a.keep_faces()
+
+    def lips(self, scn, t, name):
+        """The mouth of a child who is speaking right now (its own voice, not the narrator's): studio/cast3d/lipsync.py."""
+        for e in scn.get("say", []):
+            x = e[2]
+            if e[1] != name or not isinstance(x, dict) or not x.get("wav") or not e[0] <= t <= e[0] + float(x.get("dur", 0)):
+                continue
+            from cast3d import lipsync
+            cache = self.__dict__.setdefault("_lips", {})
+            if x["wav"] not in cache:
+                try:
+                    cache[x["wav"]] = lipsync.track(x.get("hi") or "", x["wav"])
+                except Exception as err:  # no lips is no reason to lose the video
+                    print("lip-sync skipped:", repr(err)[:120])
+                    cache[x["wav"]] = None
+            return lipsync.at(cache[x["wav"]], t - e[0])
+        return None
+
+    def tell_of(self, scn, t, name):
+        """0..1, eased: how much the line being told at time t is this child's. Worked out per child, so two lines that
+        follow each other cross-fade (speaker_weight switches from one to the other on a single frame)."""
+        best = 0.0
+        for e in scn.get("say", []):
+            t0, who, dur, _ = self._line(e)
+            if who == name:
+                best = max(best, min(1.0, max(0.0, (t - t0 + 0.2) / 0.7), max(0.0, (t0 + dur + 0.5 - t) / 0.7)))
+        return best * best * (3 - 2 * best)
 
     # ------------------------------------------------------------------ the cinematographer (Munna & Mama stories)
     # 9 Dec 2026 (owner: "camera like a real film camera"): every value below is a pure function of (story, scene, time):
@@ -2247,7 +2443,7 @@ class Stage3D:
                     mx = max(mx, self.LIFT.get(nm, 0.0))
             mx = max(mx, 0.12 if any(a[1] == "surprised" for a in acts) else 0.0)
             lift[n] = mx + max(0.0, keyframes(ch.get("y"), s0 + L / 2, d, 0.0) * 5.4)
-        fstop = {"single": 2.2, "angle": 2.2, "insert": 2.2, "low": 3.2, "two": 3.2, "wide": 4.5}[kind]
+        fstop = {"single": 1.1, "angle": 1.1, "insert": 1.4, "low": 1.8, "two": 1.5, "wide": 3.0}[kind]  # Dec 15: a soft background, like a film
         info = dict(s0=s0, s1=s1, L=L, kind=kind, subj=subj, side=side, toward=toward, near=near, push=push, emo=emo,
                     pull=pull, arc=arc, moving=moving, partner=wth, lift=lift, fstop=fstop, lens=self.SHOT_LENS[kind],
                     ph=[r.uniform(0, math.tau) for _ in range(24)])
@@ -2300,8 +2496,24 @@ class Stage3D:
                 w *= 1.3 if V else 1.45  # characters made from pictures: medium shots (Shorts a little tighter)
             return tx + (0.0 if V else 0.25 * toward), ty, tz, w, yaw, cz  # look room on the side they face
         if kind in ("two", "single", "angle", "low"):  # (a single whose child is not on stage yet: hold the pair)
-            return mid, -0.2, 1.3, max(2.6 if V else 4.2, spread + (1.6 if V else 2.6)), side * math.radians(14), 0.2
+            return mid, -0.2, 1.3, max(2.1 if V else 4.2, spread + (1.0 if V else 2.6)), side * math.radians(14), 0.2
         return mid, 0.0, 1.2, max(4.2 if V else 8.5, spread + (2.4 if V else 5.0)), side * math.radians(10), 1.4
+
+    def sliver(self, scn, t, pr):
+        """16 Dec: an animal that stands still mostly outside a close shot of a child showed as a strip (one eye, a tail) at
+        the picture's edge: it is left out of that shot. Decided once per shot from the story, so all machines agree."""
+        if not self.cinema or isinstance(pr.get("x"), list):
+            return False
+        i, _ = self._shot_at(scn, t)
+        info = self._shot_info(scn, i)
+        if info["kind"] not in ("single", "angle"):
+            return False
+        ck = (id(scn), i, id(pr))
+        cache = self.__dict__.setdefault("_slivers", {})
+        if ck not in cache:
+            tx, _y, _z, w, *_ = self._frame_raw(scn, info["s0"] + info["L"] / 2, info)
+            cache[ck] = abs(self.X(pr.get("x", 0.5)) - tx) > w * 0.46
+        return cache[ck]
 
     def _frame_smooth(self, scn, t, info, half=0.55, n=4):
         """The framing averaged over a short window (a raised-cosine filter) kept inside the shot: whatever the
@@ -2376,8 +2588,9 @@ class Stage3D:
                     x, y = pos[nme]
                     for dx in (-0.42 * cw, 0.42 * cw):
                         mx = max(mx, abs(self._ndc(C, (tx, ty, tz), (x + dx, y, top * 0.6), lens)[0]))
-                if mx > 0.86:
-                    width *= min(mx / 0.86, 1.5)
+                edge = 0.95 if V else 0.86  # Shorts: closer, the tall frame is mostly sky and ground otherwise
+                if mx > edge:
+                    width *= min(mx / edge, 1.5)
                     C = place()
             hy = -9.0
             for nme in keep:
@@ -2584,6 +2797,8 @@ class Stage3D:
         self.show_bg(scn.get("background", "meadow"))
         self.scene_trees(scn)
         self.camera(scn, t)
+        if self.cur_bg == "rain" and getattr(self.sets, "drops", None) is not None:
+            self.sets.drops.location.z = -((T * 8.5) % Sets.RAIN_H)
         chars = scn.get("characters", {})
         visible = set()
         names = list(chars.keys())
@@ -2606,8 +2821,18 @@ class Stage3D:
                 mood = ACTION_MOOD[action]
             st["mood"] = mood
             st["_act"], st["_tl"] = action, tl
-            who_, w_ = self.speaker_weight(scn, t)
-            st["_tell"] = w_ if who_ == name else 0.0  # eased 0..1: this line is about / by this child (the hands talk along)
+            st["_acts"], st["_t"] = ch.get("actions"), t
+            xa, xb = keyframes(ch.get("x", 0.5), max(0.0, t - 0.04), d, 0.5), keyframes(ch.get("x", 0.5), min(d, t + 0.04), d, 0.5)
+            st["_vx"] = (self.X(xb) - self.X(xa)) / max(1e-3, min(d, t + 0.04) - max(0.0, t - 0.04))
+
+            def moving(s):  # signed 0..1 at scene time s
+                v_ = (self.X(keyframes(ch.get("x", 0.5), min(d, max(0.0, s + 0.02)), d, 0.5)) - self.X(keyframes(ch.get("x", 0.5), min(d, max(0.0, s - 0.02)), d, 0.5))) / 0.04
+                return max(-1.0, min(1.0, v_ / 0.45))
+            st["_go"] = sum(moving(t + k * 0.05) * (1 - abs(k) / 6.0) for k in range(-5, 6)) / 6.0  # starts and stops take a third of a second
+            st["_vis"] = self.lips(scn, t, name)
+            st["_hold"] = next(((pr.get("hand", 1), pr.get("type") == "balloon") for pr in scn.get("props", []) if pr.get("held_by") == name
+                                and pr.get("start", 0) - .2 <= t <= pr.get("end", d)), None)
+            st["_tell"] = self.tell_of(scn, t, name)  # eased 0..1: this line is about / by this child (the hands talk along)
             if hasattr(a, "rig"):  # Dec 14: Munna & Mama ease from one action / mood into the next (no popping)
                 blend_pose(st, ch, t, T, ph)
             facing = ch.get("facing", 1)
@@ -2628,15 +2853,17 @@ class Stage3D:
                     a.root.location.z += yoff
             else:
                 a.pose(self.X(x), Y - 0.3, T, facing, walking, mood, st["blink"], st.get("lift", 0) * 1.2)
-        spk, spk_w = self.speaker_weight(scn, t)  # Dec 15: eased: the heads used to snap round when a line began or ended
-        if spk in visible and spk in self.actors:
-            sxp = self.actors[spk].root.location.x
+        tells = {n: self.tell_of(scn, t, n) for n in visible if n in self.actors}
+        if any(tells.values()):  # Dec 15: eased: the heads used to snap round when a line began or ended
             for name in visible:
-                a = self.actors[name]
-                if name == spk or not (isinstance(a, Person) or hasattr(a, "rig")):
+                a = self.actors.get(name)
+                if a is None or not (isinstance(a, Person) or hasattr(a, "rig")):
                     continue
-                dx = sxp - a.root.location.x
-                look = max(-0.32, min(0.32, dx * 0.25)) * spk_w
+                look = 0.0
+                for spk, w_ in tells.items():
+                    if spk != name and w_ > 0.0:
+                        look += max(-0.32, min(0.32, (self.actors[spk].root.location.x - a.root.location.x) * 0.25)) * w_ * (1 - tells.get(name, 0.0))
+                look = max(-0.32, min(0.32, look))
                 if hasattr(a, "look"):  # Munna & Mama turn the head on its own axis (studio/cast3d/actor.py)
                     a.look(look)
                 else:
@@ -2653,6 +2880,8 @@ class Stage3D:
                 a.mouth.hide_render = not a._talk
                 a.smile.hide_render = a._talk
         self.vis = visible
+        if getattr(self, "dry", False):
+            return
         # props
         for o in list(self.cards.cards.values()):
             o.hide_render = True
@@ -2682,8 +2911,14 @@ class Stage3D:
                 X = a.root.location.x + pr.get("hand", 1) * 0.45
                 Y = a.root.location.y - 0.3
                 z = (a.H * 0.45 if (isinstance(a, Person) or hasattr(a, "rig")) else 0.5) + (1.4 if kind == "balloon" else 0)
+                if hasattr(a, "hand_world"):  # Dec 15: really in the hand (the balloon by the end of its string)
+                    X, Y, z = a.hand_world(pr.get("hand", 1))
+                    Y -= .05
+                    z += size * 5.4 * 2.0 * (.40 if kind == "balloon" else -.10)
             k2 = ALIASES.get(kind, kind)
             if k2 in ANIMAL_LOOK:
+                if self.sliver(scn, t, pr):
+                    continue
                 key = f"prop{k2}{'b' if pr.get('baby') else 'm'}"
                 if key not in self.animals:
                     self.animals[key] = Animal(key, k2, baby=bool(pr.get("baby")), scale=size / 0.15 * 1.5 * (1 / 0.62 if pr.get("baby") else 1) * 0.62 / 0.62)
@@ -2709,7 +2944,9 @@ class Stage3D:
         # machines lost a material when the park came back (black lawn, black sky) and kept it black to the end of the
         # video: a black flash 1-2 times a second. The engine no longer lives across places, and every picture is checked.
         r_ = self.sc.render
-        r_.use_persistent_data = self.cur_bg == getattr(self, "_bg_done", None)
+        n_mats = len(bpy.data.materials)  # a material made since the last picture (a new face): a fresh engine as well
+        r_.use_persistent_data = self.cur_bg == getattr(self, "_bg_done", None) and n_mats == getattr(self, "_mats_done", n_mats)
+        self._mats_done = n_mats
         self._bg_done = self.cur_bg
         r_.filepath = path
         bpy.ops.render.render(write_still=True)
@@ -2738,7 +2975,16 @@ def black_hole(path, share=0.004):
     if not h or not w:
         return False
     blocks = a[:h, :w].reshape(G, h // G, G, w // G).max(axis=(1, 3))
-    return float((blocks <= 4).mean()) > share
+    if float((blocks <= 4).mean()) > share:
+        return True
+    # Dec 15: a small thing can go black too (one trouser leg, two frames of 676): one solid patch of pure black
+    # (0-1 of 255: a lost leg has 0.2% and more of the picture at that level, Bobo's dark hair parting at most 0.04%;
+    # at 0-3 the hair counted as well and his close shots were rendered three times for nothing)
+    from scipy import ndimage
+    k = max(1, round(min(a.shape) / 200))
+    m = ndimage.binary_erosion(a <= 1, iterations=k)
+    lab, n = ndimage.label(m)
+    return n > 0 and float(ndimage.sum(m, lab, range(1, n + 1)).max()) > 0.001 * a.size
 
 
 BLEND = 0.28  # seconds an action or mood change takes to ease in
@@ -2778,6 +3024,38 @@ def blend_pose(st, ch, t, T, ph):
     st["mood_prev"], st["mood_w"] = _mood_of(ch, tc - 1e-4), w
 
 
+STEP_PLACES = {"garden": "earth", "park": "earth", "beach": "earth", "street": "floor", "living": "floor", "room": "floor", "kitchen": "floor", "bedroom": "floor",
+               "party": "floor", "bathroom": "floor", "school": "floor", "rain": "earth"}
+
+
+def footsteps(r):
+    """16 Dec: a soft step in the sound each time a shoe of Munna or Mama touches the ground while they walk (the moment
+    comes from the same walk cycle as the picture: cast3d/solid_actor.py). Adds to the 2D engine's list of sounds."""
+    from cast3d import card_actor, solid_actor
+    cast = r.story.get("cast") or {}
+    out = []
+    for scn in r.scenes:
+        d = scn["duration"]
+        for name, ch in (scn.get("characters") or {}).items():
+            key = (cast.get(name) or {}).get("cast3d")
+            if not key or not isinstance(ch.get("x"), list) or not solid_actor.available(key):
+                continue
+            step = 2 * solid_actor.STRIDE * card_actor.WORLD_H * card_actor.FACE[key]["height"]
+            ts = np.arange(0, d, 1 / 120)
+            X = np.array([Stage3D.world_x(keyframes(ch["x"], t, d, 0.5), r.vertical) for t in ts])
+            v = np.abs(np.gradient(X, 1 / 120))
+            sg = np.sign(X[-1] - X[0]) or 1
+            n = np.floor(X * sg / step)
+            for i in np.nonzero(np.diff(n))[0]:
+                t = ts[i]
+                if v[i] < 0.30 or t < ch.get("enter", 0) or t > ch.get("exit", d):
+                    continue
+                kind = f"step_{STEP_PLACES.get(scn.get('background', 'meadow'), 'grass')}_{int(n[i + 1]) % 4}"
+                out.append((scn["_t0"] + t, kind, 0.34 + 0.10 * min(1.0, v[i] / 3)))
+    r.sfx += out
+    return out
+
+
 def _overlay_frame(r2d, ctx, T):
     ctx.save(); ctx.set_operator(cairo.OPERATOR_CLEAR); ctx.paint(); ctx.restore()
     r2d.frame(ctx, T, overlay=True)
@@ -2799,6 +3077,7 @@ def render_frames(story, fmt, frames_dir, first=0, last=None, scene_range=None, 
     last = n if last is None else min(last, n)
     todo = [i for i in frames if i < n] if frames is not None else list(range(first, last))
     first, last = 0, len(todo)
+    st.warm_up(todo)
     t0 = time.time()
     for k, i in enumerate(todo):
         st.frame(i / FPS3D, os.path.join(frames_dir, f"f_{i:05d}.jpg"))
@@ -2822,13 +3101,18 @@ def assemble(story, out_path, fmt, frames_dir, scene_range=None, crf=21):
     r = engine.Renderer(story, fmt, scene_range, None)
     tmp = tempfile.mkdtemp(prefix="b3a_")
     wav = os.path.join(tmp, "a.wav")
+    try:
+        footsteps(r)
+    except Exception as e:  # a missing footstep is no reason to lose the video
+        print("footsteps skipped:", repr(e)[:160])
     r.soundtrack(wav)
     mastered = audio.master_loudness(wav) is not None  # Dec 10: two-pass loudness (YouTube level)
     n = int(round(r.total * FPS3D))
     W, H = r.W, r.H
+    # Dec 15: cairo's colours are already multiplied by their alpha; without undoing that a fading heart turned grey-black
     cmd = ["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS3D), "-i", os.path.join(frames_dir, "f_%05d.jpg"),
            "-f", "rawvideo", "-pix_fmt", "bgra", "-s", f"{W}x{H}", "-r", str(FPS3D), "-i", "-", "-i", wav,
-           "-filter_complex", f"[0]scale={W}:{H}:flags=lanczos,{GRADE}[b];[b][1]overlay=format=auto[v]",
+           "-filter_complex", f"[0]scale={W}:{H}:flags=lanczos,{GRADE}[b];[1]format=gbrap,unpremultiply=inplace=1[o];[b][o]overlay=format=auto[v]",
            "-map", "[v]", "-map", "2:a", "-c:v", "libx264", "-preset", "veryfast", "-crf", str(crf), "-pix_fmt", "yuv420p",
            "-c:a", "aac", "-b:a", "192k", "-af", audio.MASTER_AF if mastered else "loudnorm=I=-15:TP=-1.5:LRA=11,aresample=48000,alimiter=limit=0.8:level=disabled", "-shortest", "-movflags", "+faststart", out_path]
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE)

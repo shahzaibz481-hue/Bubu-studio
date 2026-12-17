@@ -109,3 +109,37 @@ Known gaps: face lines near the eyelids, pale colours, the dress shape. Not yet 
 * Render time: about -12% per long-video frame (local benchmark, 8 frames), places are built 5x faster.
 * Things: real 3D models (`studio/props3d.py`, 24 of them: ball, balloon, gift, fruit, cake, car, train ...) instead of flat drawings, also on
   the thumbnails; what still is a drawn card (butterfly, bubble) is no longer cut in half.
+
+## Jointed puppets (15 Dec 2026, evening; owner: "animations are not realistic yet, colours and models are fine")
+
+* `studio/cast3d/puppet.py` + `tools/make_rig.py` (after `make_cards.py` and `make_arms.py`): the owner's pictures cut into body,
+  arms (shoulder, elbow) and legs (hip, knee, ankle). Walks follow the ground covered (no sliding feet), faces turn and look
+  up and down, jumps crouch and land softly, hands really clap, wave and talk along. `BUBU_PUPPET=0` goes back to the cards.
+* Limits: still seen from the front; a child walking sideways turns the face, not the whole body.
+
+## Solid 3D children (15 Dec 2026, night; from the owner's model sheet, `docs/cast/sheet/`)
+
+* `solid.py` builds real 3D figures in our own code: the outlines of the front, side and back pictures give the shape, the
+  pictures are laid on the surface. `solid_actor.py` gives them bones (elbows and knees worked out from where hands and feet
+  go), `faces3d.py` the expressions (smile, sad, surprised, cross, laughing, blinking). No AI model, no paid tool.
+* They turn toward where they walk, steps follow the ground, hands reach, clap, go to the cheeks; the head looks at the speaker.
+* `BUBU_SOLID=0`: the jointed pictures (`puppet.py`); `BUBU_PUPPET=0`: the flat cards.
+* Needs: tools/make_cards.py, make_arms.py, make_rig.py, sheet_views.py, apose.py (only when the pictures change).
+* Talking (same night): `lipsync.py` (from the Devanagari words and the loudness of the voice) picks one of the eight mouths of the
+  model sheet (`faces3d.Face`); eyes look aside, brows move. A held thing is really in the hand (`hand_world`). Softer light on the
+  children, shallower focus. `tools/talk_sample.py`: a story in which the two speak themselves.
+
+## Daily improvements (16 Dec 2026, branch munna-improve; includes the solid children of branch cast3d-real)
+
+* Hair (`hair.py`): real tapered, curling locks over the round head. Mama: thick and tousled; Munna: long soft waves from under a
+  real 3D headband to past the shoulders (they follow the head and swing). No second bow or smeared hair at the side any more.
+* Faces: open mouths keep the whole upper lip (the dark inside read as a moustache); clean skin under the chin; arms hang
+  naturally; plain denim under the T-shirt.
+* Animals: one melted skin each (`render3d.fused`) with big heads and eyes, pale bellies, muzzles and paws; tabby stripes work again.
+* Places: the street has gabled houses, arched doors, flower boxes, awnings and flags; rain is a green garden with a rainbow and
+  falling drops; night is a moonlit garden with lit windows; the school has a board with A B C 1 2 3.
+* Shorts: an animal mostly outside a close shot of a child is left out (it showed as a strip at the edge).
+* Sound: soft footsteps on grass, earth or floor exactly when a shoe lands; voices less boxy and clearer on a phone speaker.
+* Checked: hands, head and body frame by frame on two Shorts and 150 s of a long story: jumps only at camera cuts.
+* Render time (local, per long-video frame, against main): the children cost +8%, the new street / rain / night sets more; a faster
+  denoiser pre-pass takes a quarter off every frame (same picture), so the day should end up a little faster than before.

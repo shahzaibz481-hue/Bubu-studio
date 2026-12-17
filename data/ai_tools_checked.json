@@ -126,6 +126,60 @@
    "owner_needs": "-",
    "verdict": "not needed: its stretchy whole-body warp changes faces; our own cut-out arms and head movement (card_actor.py) keep the official look",
    "source": "https://developers.facebook.com/blog/post/2023/04/13/meta-os-animated-drawings/"
+  },
+  {
+   "name": "Google Flow (Veo 3.1 Lite, Omni Flash), free daily credits",
+   "checked": "2026-12-15",
+   "what": "Image/text to video with speech; the owner made three clips of Mishi and Bobo with Google and wants this look.",
+   "cost": "50 free credits a day, no roll-over; Veo 3.1 Lite 4/6/8 s at 720p = 10 credits; Omni Flash 3 credits a second at 720p. Free users may be refused at 14-17 UTC (19-22 PKT).",
+   "owner_needs": "his Google account (18+); he makes the clips by hand",
+   "verdict": "USED by hand: tools/flow_story.py writes the prompts and joins the clips. Not automated. Page does not say whether reference pictures work on the free plan.",
+   "source": "https://support.google.com/flow/answer/16526234?hl=en"
+  },
+  {
+   "checked": "2026-12-16",
+   "name": "ZONOS3-Mini (Zyphra)",
+   "what": "Open text-to-speech, 43 languages incl. Hindi AND Urdu, 0.8-0.9B; the voice comes from a short reference clip or a stored voice fingerprint; C++/ggml program that runs on a normal CPU.",
+   "cost": "free, weights Apache 2.0, no gate mentioned; no account",
+   "owner_needs": "nothing: only his OK; then samples are made on the free GitHub machines (the reference voice would be a synthetic one, never a real child's)",
+   "verdict": "PROPOSED to the owner 16 Dec 2026 (waiting for 'add karo'), to be compared with Libra-TTS in one set of samples. Not heard yet: the page gives no Urdu/Hindi quality notes and no CPU speed. Edge stays the default.",
+   "source": "https://huggingface.co/Zyphra/ZONOS3-Mini"
+  },
+  {
+   "checked": "2026-12-16",
+   "name": "VoxCPM2 (OpenBMB)",
+   "what": "Open text-to-speech, 30 languages incl. Hindi (no Urdu), 2B; makes a new voice from a written description ('a young girl, cheerful'), no recording needed.",
+   "cost": "free, Apache 2.0; needs CUDA and about 8 GB of graphics memory, CPU not mentioned",
+   "owner_needs": "-",
+   "verdict": "not proposed alone: no Urdu, made for NVIDIA cards (the free GitHub machines have none); could once make a synthetic child reference voice for ZONOS3-Mini",
+   "source": "https://huggingface.co/openbmb/VoxCPM2"
+  },
+  {
+   "checked": "2026-12-16",
+   "name": "OmniVoice (k2-fsa) and its Urdu fine-tune omnivoice-urdu-3h",
+   "what": "600+ languages, voice design (age from child to elderly, pitch, gender).",
+   "cost": "code Apache 2.0, but the base weights are CC-BY-NC (non-commercial)",
+   "owner_needs": "-",
+   "verdict": "rejected: non-commercial weights; the channel is meant to earn. The Urdu fine-tune is labelled Apache 2.0 but is made from those weights",
+   "source": "https://huggingface.co/k2-fsa/OmniVoice"
+  },
+  {
+   "checked": "2026-12-16",
+   "name": "tiny-voca-urdu (oddadmix)",
+   "what": "Very small (4.5M) Urdu text-to-speech, one male and one female voice, runs on CPU.",
+   "cost": "free, Apache 2.0 (uses eSpeak NG, GPL-3.0)",
+   "owner_needs": "-",
+   "verdict": "not proposed: adult voices only, 12-15% word errors on its own test set; Edge is better",
+   "source": "https://huggingface.co/oddadmix/tiny-voca-urdu"
+  },
+  {
+   "checked": "2026-12-16",
+   "name": "Azure AI Speech free tier (F0)",
+   "what": "Microsoft's official service behind voices like Uzma and Asad.",
+   "cost": "0.5 million characters a month free (neural voices)",
+   "owner_needs": "a Microsoft Azure account (whether a card is needed was not shown on the part of the page read)",
+   "verdict": "not proposed now: same voices as today's Edge service; a good official fallback if Edge ever stops",
+   "source": "https://azure.microsoft.com/en-us/pricing/details/speech/"
   }
  ]
 }

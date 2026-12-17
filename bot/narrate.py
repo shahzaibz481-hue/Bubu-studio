@@ -235,6 +235,10 @@ def voice_filter(kid):
     # 9 Dec 2026 (owner: smoother storytelling): a gentle compressor evens out loud and soft syllables inside a line
     # before loudness is matched, so a line no longer jumps between shouty words and swallowed ones.
     af += (",aresample=44100,highpass=f=75,acompressor=threshold=-21dB:ratio=2.5:attack=6:release=90:makeup=1,"
+           # 16 Dec (owner: realistic, smooth voices): less boxy low middle, clearer words on a phone speaker, a little air
+           # above 8 kHz that the free voice service leaves out, sharp "s" sounds held back
+           "equalizer=f=290:t=q:w=0.9:g=-2.5,equalizer=f=3300:t=q:w=0.8:g=2.5,deesser=i=0.25:m=0.5:f=0.28,"
+           "aexciter=amount=1.2:drive=5:freq=7500:blend=0,"
            "afade=t=in:d=0.012,adelay=80,loudnorm=I=-17:TP=-2:LRA=9,aresample=44100")
     return af
 
@@ -268,7 +272,7 @@ class Voice:
         text = re.sub(r",\s*([!?।؟])", r"\1", text)
         p = prof or {}
         vo, ra, pi, kid = p.get("voice", self.voice), p.get("rate", self.rate), p.get("pitch", self.pitch), float(p.get("kid", self.kid))
-        key = hashlib.md5(f"v2|{vo}|{ra}|{pi}|{kid}|{text}".encode()).hexdigest()[:16]
+        key = hashlib.md5(f"v3|{vo}|{ra}|{pi}|{kid}|{text}".encode()).hexdigest()[:16]
         wav = os.path.join(self.dir, key + ".wav")
         if not os.path.exists(wav):
             mp3 = wav[:-4] + ".mp3"
