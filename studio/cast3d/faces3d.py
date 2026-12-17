@@ -207,8 +207,15 @@ class Face:
         rgb = (np.clip(out[..., :3], 0, 1) * 255).astype(np.uint8)
         x0, x1 = int(min(e[0] - e[2] * 2 for e in E)), int(max(e[0] + e[2] * 2 for e in E))
         y0, y1 = int(E[0][1] - E[0][3] * 2), int(E[0][1] + E[0][3] * 2.2)
-        fill = cv2.inpaint(rgb[y0:y1, x0:x1], hole[y0:y1, x0:x1], 7, cv2.INPAINT_TELEA)
-        fill = cv2.GaussianBlur(fill, (0, 0), E[0][2] * .30).astype(np.float32) / 255
+        src = rgb[y0:y1, x0:x1].astype(np.float32) / 255  # only clean skin flows in (lashes and brows left brown smears)
+        mx_, mn_ = src.max(2), src.min(2)
+        ok = ((mx_ > .80) & (mn_ / np.maximum(mx_, 1e-3) > .55) & (mn_ / np.maximum(mx_, 1e-3) < .90) & (hole[y0:y1, x0:x1] == 0)).astype(np.float32)
+        ok = cv2.erode(ok, np.ones((5, 5)))
+        fill, ww = 0, 1e-6
+        for sg, g in ((.35, 1.0), (.8, 3e-2), (2.0, 1e-3)):
+            ww = ww + g * cv2.GaussianBlur(ok, (0, 0), E[0][2] * sg)[..., None]
+            fill = fill + g * cv2.GaussianBlur(src * ok[..., None], (0, 0), E[0][2] * sg)
+        fill = cv2.GaussianBlur((fill / ww).astype(np.float32), (0, 0), E[0][2] * .15)
         a = cv2.GaussianBlur(hole, (0, 0), E[0][2] * .07).astype(np.float32)[y0:y1, x0:x1, None] / 255
         out[y0:y1, x0:x1, :3] = out[y0:y1, x0:x1, :3] * (1 - a) + fill * a
         z = 4
