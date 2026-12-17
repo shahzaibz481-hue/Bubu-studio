@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-16T04:26Z",
+ "updated": "2026-12-17T04:27Z",
  "generic": [
   "urdu cartoon",
   "urdu cartoon story",
   "urdu cartoon for kids",
-  "urdu cartoon kahani",
   "urdu cartoon kahaniyan",
   "urdu cartoon poems",
   "urdu cartoon shorts",
   "urdu cartoons for baby",
+  "urdu cartoon kahani",
   "urdu cartoon hindi",
   "urdu cartoon short",
   "hindi cartoon",
   "hindi cartoon story",
-  "hindi cartoon kahaniyan",
   "hindi cartoon video",
+  "hindi cartoon song",
   "hindi cartoon story new",
   "hindi cartoons",
   "हिंदी कार्टून",
@@ -32,6 +32,10 @@
   "tiktok4": []
  },
  "log": [
+  {
+   "t": "2026-12-17T04:27Z",
+   "text": "Research: 265 search phrases found for 44 topics (top now: urdu cartoon, urdu cartoon story, urdu cartoon for kids)"
+  },
   {
    "t": "2026-12-16T04:26Z",
    "text": "Facebook comment not posted: the Page token needs the permissions pages_manage_engagement and pages_read_user_content"
@@ -127,10 +131,6 @@
   {
    "t": "2026-12-04T16:42Z",
    "text": "Facebook comment not posted: the Page token needs the permissions pages_manage_engagement and pages_read_user_content"
-  },
-  {
-   "t": "2026-12-04T16:42Z",
-   "text": "Research: 333 search phrases found for 38 topics (top now: urdu cartoon, urdu cartoon for kids, urdu cartoon story)"
   }
  ]
 }
