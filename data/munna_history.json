@@ -412,5 +412,53 @@
   "story": "short:gen:magic:truck",
   "title": "Jadui Truck",
   "seed": 7400074
+ },
+ {
+  "date": "2026-12-18",
+  "story": "main:gen:treasure:car",
+  "title": "Gaari Ka Khazana",
+  "seed": 7399680
+ },
+ {
+  "date": "2026-12-18",
+  "story": "main:gen:race:cake",
+  "title": "Bari Daud: Cake Tak",
+  "seed": 7399680
+ },
+ {
+  "date": "2026-12-18",
+  "story": "short:gen:tidy:train",
+  "title": "Safai Ki Race!",
+  "seed": 7399693
+ },
+ {
+  "date": "2026-12-18",
+  "story": "short:gen:count:orange_fruit",
+  "title": "Chalo Ginein Malta",
+  "seed": 7399706
+ },
+ {
+  "date": "2026-12-18",
+  "story": "short:gen:gift:train",
+  "title": "Bobo Ke Liye Surprise",
+  "seed": 7399781
+ },
+ {
+  "date": "2026-12-18",
+  "story": "short:gen:count:ball",
+  "title": "Chalo Ginein Gend",
+  "seed": 7399882
+ },
+ {
+  "date": "2026-12-18",
+  "story": "short:gen:magic:xylophone",
+  "title": "Jadui Xylophone",
+  "seed": 7399983
+ },
+ {
+  "date": "2026-12-18",
+  "story": "short:gen:animal:cake:pig",
+  "title": "Bhooka Nanha Suar",
+  "seed": 7400084
  }
 ]

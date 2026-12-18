@@ -90,8 +90,21 @@
  ],
  "recent": [
   {
-   "date": "2026-12-17",
+   "date": "2026-12-18",
    "status": "waiting",
+   "titles": [
+    "Gaari Ka Khazana 🗺️",
+    "Safai Ki Race! 🧹",
+    "Chalo Ginein Malta 🔢",
+    "Bobo Ke Liye Surprise 💖",
+    "Chalo Ginein Gend 🔢",
+    "Jadui Xylophone ✨",
+    "Bhooka Nanha Suar 🐶"
+   ]
+  },
+  {
+   "date": "2026-12-17",
+   "status": "approved",
    "titles": [
     "Xylophone Ka Khazana 🗺️",
     "Uchalta Hua Dabba! 🕵️",
@@ -206,9 +219,9 @@
    ]
   }
  ],
- "updated": "2026-12-17T04:09+00:00",
+ "updated": "2026-12-18T03:37+00:00",
  "today": {
-  "title": "Xylophone Ka Khazana",
+  "title": "Gaari Ka Khazana",
   "why": "Mishi & Bobo: treasure-hunt"
  }
 }

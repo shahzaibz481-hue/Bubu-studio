@@ -642,5 +642,49 @@
     "gen:magic:truck"
    ]
   }
+ },
+ {
+  "date": "2026-12-18",
+  "batch": "20261218",
+  "main": "munna-treasure-car-680",
+  "shorts": [
+   "munna-tidy-train-693",
+   "munna-count-orange_fruit-706",
+   "munna-gift-train-781",
+   "munna-count-ball-882",
+   "munna-magic-xylophone-983",
+   "munna-animal-cake-pig-84"
+  ],
+  "formats": {
+   "main": "story",
+   "short1": "story",
+   "short2": "story",
+   "tiktok1": "story",
+   "tiktok2": "story",
+   "tiktok3": "story",
+   "tiktok4": "story"
+  },
+  "viral": {
+   "main": "Munna & Mama: treasure-hunt"
+  },
+  "status": "waiting",
+  "munna": {
+   "main": "gen:treasure:car",
+   "shorts": [
+    "gen:tidy:train",
+    "gen:count:orange_fruit"
+   ],
+   "from": "calendar",
+   "research_main": {
+    "was": "gen:race:gift",
+    "weight": 1.716
+   },
+   "tiktok": [
+    "gen:gift:train",
+    "gen:count:ball",
+    "gen:magic:xylophone",
+    "gen:animal:cake:pig"
+   ]
+  }
  }
 ]
