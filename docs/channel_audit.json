@@ -8,7 +8,7 @@
   "viewCount": "10278",
   "subscriberCount": "37",
   "hiddenSubscriberCount": false,
-  "videoCount": "47"
+  "videoCount": "48"
  },
  "status": {
   "privacyStatus": "public",
@@ -19,6 +19,22 @@
  "keywords": "\"kids cartoon\" \"nursery rhymes\" \"toddler learning\" \"baby songs\" \"colors for kids\" \"numbers for kids\" \"abc for kids\" \"funny cartoon\" \"learning videos for kids\" \"bubu toons\"",
  "banner": true,
  "videos": [
+  {
+   "id": "HUWRTxj2XrQ",
+   "title": "Chalo Ginein Malta \ud83d\udd22 | Mishi Aur Bobo #shorts",
+   "published": "2026-12-19T22:00:26Z",
+   "duration": "PT18S",
+   "privacy": "public",
+   "upload": "processed",
+   "reject": null,
+   "publishAt": null,
+   "kids": true,
+   "views": 0,
+   "likes": 0,
+   "comments": 0,
+   "tags": 12,
+   "desc_len": 481
+  },
   {
    "id": "BD2c8u4XgUE",
    "title": "Bada Tukda Kiska? \ud83c\udf4c | Mishi Aur Bobo Funny Urdu Hindi Cartoon #Shorts",
@@ -82,22 +98,6 @@
    "comments": 0,
    "tags": 12,
    "desc_len": 672
-  },
-  {
-   "id": "HUWRTxj2XrQ",
-   "title": "Chalo Ginein Malta \ud83d\udd22 | Mishi Aur Bobo #shorts",
-   "published": "2026-12-19T22:00:26Z",
-   "duration": "PT18S",
-   "privacy": "public",
-   "upload": "processed",
-   "reject": null,
-   "publishAt": null,
-   "kids": false,
-   "views": 0,
-   "likes": 0,
-   "comments": 0,
-   "tags": 12,
-   "desc_len": 481
   },
   {
    "id": "5GF1ZmJgAjo",
@@ -804,5 +804,5 @@
    "desc_len": 1222
   }
  ],
- "checked": "2026-12-19T22:00:27Z"
+ "checked": "2026-12-19T22:32:28Z"
 }
