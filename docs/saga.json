@@ -90,8 +90,21 @@
  ],
  "recent": [
   {
-   "date": "2026-12-18",
+   "date": "2026-12-19",
    "status": "waiting",
+   "titles": [
+    "Bari Daud: Tohfa Tak 🏁",
+    "Bada Tukda Kiska? Kela 😂",
+    "Ghayab Seb! 😂",
+    "Rang Birange Gubbare 🌈",
+    "Pehle Main! Bus Ki Baari 🤝",
+    "Truck Kahan Gaya? 😱",
+    "Chalo Ginein Tarbooz 🔢"
+   ]
+  },
+  {
+   "date": "2026-12-18",
+   "status": "approved",
    "titles": [
     "Gaari Ka Khazana 🗺️",
     "Safai Ki Race! 🧹",
@@ -219,9 +232,9 @@
    ]
   }
  ],
- "updated": "2026-12-18T03:37+00:00",
+ "updated": "2026-12-19T03:46+00:00",
  "today": {
-  "title": "Gaari Ka Khazana",
-  "why": "Mishi & Bobo: treasure-hunt"
+  "title": "Bari Daud: Tohfa Tak",
+  "why": "Mishi & Bobo: friendship-race"
  }
 }

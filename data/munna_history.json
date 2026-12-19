@@ -460,5 +460,53 @@
   "story": "short:gen:animal:cake:pig",
   "title": "Bhooka Nanha Suar",
   "seed": 7400084
+ },
+ {
+  "date": "2026-12-19",
+  "story": "main:gen:race:gift",
+  "title": "Bari Daud: Tohfa Tak",
+  "seed": 7399690
+ },
+ {
+  "date": "2026-12-19",
+  "story": "main:gen:treasure:balloon",
+  "title": "Gubbara Ka Khazana",
+  "seed": 7399690
+ },
+ {
+  "date": "2026-12-19",
+  "story": "short:gen:fair:banana",
+  "title": "Bada Tukda Kiska? Kela",
+  "seed": 7399703
+ },
+ {
+  "date": "2026-12-19",
+  "story": "short:gen:twist:apple",
+  "title": "Ghayab Seb!",
+  "seed": 7399716
+ },
+ {
+  "date": "2026-12-19",
+  "story": "short:balloons",
+  "title": "Rang Birange Gubbare",
+  "seed": 7399791
+ },
+ {
+  "date": "2026-12-19",
+  "story": "short:gen:share:bus",
+  "title": "Pehle Main! Bus Ki Baari",
+  "seed": 7399892
+ },
+ {
+  "date": "2026-12-19",
+  "story": "short:gen:lost:truck",
+  "title": "Truck Kahan Gaya?",
+  "seed": 7399993
+ },
+ {
+  "date": "2026-12-19",
+  "story": "short:gen:count:watermelon",
+  "title": "Chalo Ginein Tarbooz",
+  "seed": 7400094
  }
 ]

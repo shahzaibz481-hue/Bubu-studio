@@ -686,5 +686,49 @@
     "gen:animal:cake:pig"
    ]
   }
+ },
+ {
+  "date": "2026-12-19",
+  "batch": "20261219",
+  "main": "munna-race-gift-690",
+  "shorts": [
+   "munna-fair-banana-703",
+   "munna-twist-apple-716",
+   "munna-balloons-791",
+   "munna-share-bus-892",
+   "munna-lost-truck-993",
+   "munna-count-watermelon-94"
+  ],
+  "formats": {
+   "main": "story",
+   "short1": "story",
+   "short2": "story",
+   "tiktok1": "story",
+   "tiktok2": "story",
+   "tiktok3": "story",
+   "tiktok4": "story"
+  },
+  "viral": {
+   "main": "Munna & Mama: friendship-race"
+  },
+  "status": "waiting",
+  "munna": {
+   "main": "gen:race:gift",
+   "shorts": [
+    "gen:fair:banana",
+    "gen:twist:apple"
+   ],
+   "from": "calendar",
+   "research_main": {
+    "was": "gen:lost_animal:kite:panda",
+    "weight": 1.927
+   },
+   "tiktok": [
+    "balloons",
+    "gen:share:bus",
+    "gen:lost:truck",
+    "gen:count:watermelon"
+   ]
+  }
  }
 ]
