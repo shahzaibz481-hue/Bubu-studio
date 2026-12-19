@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T21:31:37Z",
+ "updated": "2026-12-19T22:00:28Z",
  "videos": [
   {
    "id": "1842392250334455",
@@ -8,8 +8,8 @@
    "title": "Ghayab Seb! 😂 | Mishi Aur Bobo #shorts",
    "url": "https://www.facebook.com/reel/1842392250334455/",
    "created": "2026-12-19T04:25:10+0000",
-   "published": false,
-   "scheduled": "2026-12-19T22:00:00+0000",
+   "published": true,
+   "scheduled": null,
    "length": 33.833,
    "likes": 0,
    "comments": 0,
@@ -711,18 +711,6 @@
    "length": 21.618,
    "likes": 68,
    "comments": 0,
-   "views": null
-  },
-  {
-   "id": "784300832918257",
-   "title": "Follow Request ❤️✨\n\nBeauty Gaurd MHTOORI #madina #naat2023 #lifestyle #live #Real #fyp #mu",
-   "url": "https://www.facebook.com/reel/784300832918257/",
-   "created": "2023-04-26T11:44:48+0000",
-   "published": true,
-   "scheduled": null,
-   "length": 32.762,
-   "likes": 30,
-   "comments": 1,
    "views": null
   }
  ],
@@ -2125,6 +2113,11 @@
   },
   {
    "t": "2026-12-19T21:00Z",
+   "followers": 1022,
+   "views": 0
+  },
+  {
+   "t": "2026-12-19T22:00Z",
    "followers": 1022,
    "views": 0
   }
