@@ -5,8 +5,8 @@
  "country": "PK",
  "created": "2016-05-20T01:03:49Z",
  "stats": {
-  "viewCount": "10116",
-  "subscriberCount": "36",
+  "viewCount": "10007",
+  "subscriberCount": "35",
   "hiddenSubscriberCount": false,
   "videoCount": "46"
  },
@@ -95,7 +95,7 @@
    "reject": null,
    "publishAt": null,
    "kids": true,
-   "views": 491,
+   "views": 482,
    "likes": 0,
    "comments": 0,
    "tags": 12,
@@ -287,7 +287,7 @@
    "reject": null,
    "publishAt": null,
    "kids": true,
-   "views": 1267,
+   "views": 1268,
    "likes": 1,
    "comments": 0,
    "tags": 15,
@@ -790,5 +790,5 @@
    "desc_len": 1222
   }
  ],
- "checked": "2026-12-19T07:47:43Z"
+ "checked": "2026-12-19T08:40:07Z"
 }
