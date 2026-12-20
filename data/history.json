@@ -730,5 +730,49 @@
     "gen:count:watermelon"
    ]
   }
+ },
+ {
+  "date": "2026-12-20",
+  "batch": "20261220",
+  "main": "munna-treasure-boat-700",
+  "shorts": [
+   "munna-stars-713",
+   "munna-gift-gift-726",
+   "munna-choice-ball-801",
+   "munna-gift-bus-902",
+   "munna-lost-plane-3",
+   "munna-animal-apple-elephant-104"
+  ],
+  "formats": {
+   "main": "story",
+   "short1": "story",
+   "short2": "story",
+   "tiktok1": "story",
+   "tiktok2": "story",
+   "tiktok3": "story",
+   "tiktok4": "story"
+  },
+  "viral": {
+   "main": "Munna & Mama: treasure-hunt"
+  },
+  "status": "waiting",
+  "munna": {
+   "main": "gen:treasure:boat",
+   "shorts": [
+    "stars",
+    "gen:gift:gift"
+   ],
+   "from": "random",
+   "research_main": {
+    "was": "gen:wishes:crown",
+    "weight": 1.332
+   },
+   "tiktok": [
+    "gen:choice:ball",
+    "gen:gift:bus",
+    "gen:lost:plane",
+    "gen:animal:apple:elephant"
+   ]
+  }
  }
 ]

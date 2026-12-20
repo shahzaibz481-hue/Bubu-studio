@@ -508,5 +508,53 @@
   "story": "short:gen:count:watermelon",
   "title": "Chalo Ginein Tarbooz",
   "seed": 7400094
+ },
+ {
+  "date": "2026-12-20",
+  "story": "main:gen:treasure:boat",
+  "title": "Kashti Ka Khazana",
+  "seed": 7399700
+ },
+ {
+  "date": "2026-12-20",
+  "story": "main:gen:wishes:star",
+  "title": "Jadui Taara Ki Teen Khwahishein",
+  "seed": 7399700
+ },
+ {
+  "date": "2026-12-20",
+  "story": "short:stars",
+  "title": "Chalo Taare Ginein",
+  "seed": 7399713
+ },
+ {
+  "date": "2026-12-20",
+  "story": "short:gen:gift:gift",
+  "title": "Bobo Ke Liye Surprise",
+  "seed": 7399726
+ },
+ {
+  "date": "2026-12-20",
+  "story": "short:gen:choice:ball",
+  "title": "Aap Kya Karte?",
+  "seed": 7399801
+ },
+ {
+  "date": "2026-12-20",
+  "story": "short:gen:gift:bus",
+  "title": "Bobo Ke Liye Surprise",
+  "seed": 7399902
+ },
+ {
+  "date": "2026-12-20",
+  "story": "short:gen:lost:plane",
+  "title": "Hawai Jahaz Kahan Gaya?",
+  "seed": 7400003
+ },
+ {
+  "date": "2026-12-20",
+  "story": "short:gen:animal:apple:elephant",
+  "title": "Bhooka Nanha Haathi",
+  "seed": 7400104
  }
 ]

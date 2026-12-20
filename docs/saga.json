@@ -90,8 +90,21 @@
  ],
  "recent": [
   {
-   "date": "2026-12-19",
+   "date": "2026-12-20",
    "status": "waiting",
+   "titles": [
+    "Kashti Ka Khazana 🗺️",
+    "Chalo Taare Ginein 🔢",
+    "Bobo Ke Liye Surprise 💖",
+    "Aap Kya Karte? 🤔",
+    "Bobo Ke Liye Surprise 💖",
+    "Hawai Jahaz Kahan Gaya? 😱",
+    "Bhooka Nanha Haathi 🐶"
+   ]
+  },
+  {
+   "date": "2026-12-19",
+   "status": "approved",
    "titles": [
     "Bari Daud: Tohfa Tak 🏁",
     "Bada Tukda Kiska? Kela 😂",
@@ -232,9 +245,9 @@
    ]
   }
  ],
- "updated": "2026-12-19T03:46+00:00",
+ "updated": "2026-12-20T03:22+00:00",
  "today": {
-  "title": "Bari Daud: Tohfa Tak",
-  "why": "Mishi & Bobo: friendship-race"
+  "title": "Kashti Ka Khazana",
+  "why": "Mishi & Bobo: treasure-hunt"
  }
 }
