@@ -174,3 +174,5 @@ Known gaps: face lines near the eyelids, pale colours, the dress shape. Not yet 
 * Sound: `narrate.soften_s` holds back the hiss of "s", "sh", "ch" (it was nearly as loud as the vowels, every two seconds).
 * Stories: Shorts `echo` (kind words come back) and `hide` (Bobo's funny way to hide); calendar from 21 Dec planned again.
 * Not done / next: voices by the owner's choice (Libra-TTS, ZONOS3-Mini), gestures from the voice (OpenANI-1), the side of the jeans when seen at 90 degrees.
+* Fixed on the way: a spinning thing sank into the ground half of the time (it turns like a top now); children side by side walk in two lanes
+  (`Stage3D.lane`; they went through each other in the race); no brown smudge (the smile's dimple) on sad and surprised cheeks.

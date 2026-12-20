@@ -2668,8 +2668,23 @@ class Stage3D:
             x = keyframes(ch.get("x", 0.5), t, d, 0.5)
             if stage:
                 x = min(0.97, max(0.03, x))
-            out[name] = (self.X(x), -0.35 * ch.get("depth", 0))
+            out[name] = (self.X(x), -0.35 * ch.get("depth", 0) + self.lane(scn, t, name))
         return out
+
+    def lane(self, scn, t, name):
+        """20 Dec: side by side the two children walk in two lanes, the girl a step in front (they went through each other when
+        they ran together). Eased with the distance between them; 0 as soon as there is room."""
+        ch = scn.get("characters") or {}
+        pair = [n for n in ch if hasattr(self.actors.get(n), "parts3")]
+        if len(pair) != 2 or name not in pair:
+            return 0.0
+        for n in pair:
+            if ("enter" in ch[n] and t < ch[n]["enter"]) or ("exit" in ch[n] and t > ch[n]["exit"]):
+                return 0.0
+        a, b = (self.X(keyframes(ch[n].get("x", 0.5), t, scn["duration"], 0.5)) for n in pair)
+        u = max(0.0, min(1.0, (1.45 - abs(a - b)) / 0.75))
+        u = u * u * (3 - 2 * u)
+        return (-0.28 if name == min(pair, key=lambda n: n != "munna") else 0.36) * u
 
     def shot_plan(self, scn):
         """A list of shots (start time, kind, subject) for a scene, the way an animation director cuts it:
@@ -3238,7 +3253,7 @@ class Stage3D:
             if action == "spin":
                 st["_spin"] = tl * 9
             depth = ch.get("depth", 0)
-            Y = -0.35 * depth
+            Y = -0.35 * depth + self.lane(scn, t, name)
             yoff = keyframes(ch.get("y"), t, d, 0.0) * 5.4
             if isinstance(a, Person) or hasattr(a, "rig"):
                 a.pose(self.X(x), Y, st, T, facing, walking, r.mouth_at(name, T))
@@ -3332,7 +3347,13 @@ class Stage3D:
             card.location = (X, Y, z - (sz * 0.02))
             appear = max(0.02, min(1.0, tl / 0.2)) if pr.get("pop_in", True) else 1.0
             card.scale = (sz * appear,) * 3
-            card.rotation_euler = (math.pi / 2 - math.radians(4), (tl * 4) if m == "spin" else 0, 0)
+            # 20 Dec: a spinning thing turns like a top, standing on the ground (it turned about its lowest point like the hand of a
+            # clock: half of the time it was under the lawn); a flat drawing only rocks
+            solid_ = card.data.name.startswith("prop3d_")
+            turn = (0, tl * 2.6) if solid_ else (.28 * math.sin(tl * 4), 0)
+            card.rotation_euler = (math.pi / 2 - math.radians(4), turn[0], turn[1]) if m == "spin" else (math.pi / 2 - math.radians(4), 0, 0)
+        if getattr(self, "frame_props_only", False):  # (tests: everything is placed, nothing drawn)
+            return
         # Dec 15: the first picture of a new place ends with a fresh render engine. In the 14 Dec test two of the 20
         # machines lost a material when the park came back (black lawn, black sky) and kept it black to the end of the
         # video: a black flash 1-2 times a second. The engine no longer lives across places, and every picture is checked.

@@ -294,6 +294,32 @@ def test_children_have_lace_and_clean_arms():
     assert "jeansfront" in {p["tex"] for p in solid.build("mama")[1]}
 
 
+def test_spinning_things_stay_above_the_ground():
+    """20 Dec: a spinning ball sank into the lawn half of the time."""
+    import importlib.util
+    if not importlib.util.find_spec("bpy"):
+        return
+    import bpy
+    import render3d
+    seen = 0
+    for pat in ("gen:share:ball", "gen:share:car"):
+        st = story(pat, "short")
+        G = render3d.Stage3D(st, "short", None, None, TMP)
+        for sc in G.r2d.scenes:
+            if not any(p.get("motion") == "spin" for p in sc.get("props", [])):
+                continue
+            for k in range(8):
+                G.frame_props_only = True
+                G.frame(sc["_t0"] + .3 + k * .31, "")
+                for o in G.cards.cards.values():
+                    if not o.hide_render:
+                        bpy.context.view_layer.update()
+                        low = min((o.matrix_world @ v.co).z for v in o.data.vertices)
+                        assert low > -.12, (pat, k, low)
+                        seen += 1
+    assert seen >= 8, seen
+
+
 def test_sounds_have_no_clicks():
     """15 Dec: no effect starts with a jump (the hearts sound did), the place's sound bed stays quiet and never silent."""
     import numpy as np
