@@ -520,6 +520,16 @@ def make_music(duration, mood="happy", seed=1):
         return make_music_simple(duration, mood, seed)
 
 
+def make_music_stereo(duration, mood="happy", seed=1):
+    """(middle, side or None) of the song (17 Dec: real places for the instruments instead of a made-up width)."""
+    try:
+        import music2
+        return music2.make_music_stereo(duration, mood, seed)
+    except Exception as e:
+        print("stereo music failed, mono music:", e)
+        return make_music(duration, mood, seed), None
+
+
 def make_music_simple(duration, mood="happy", seed=1):
     rng = np.random.RandomState(seed)
     m = MOODS.get(mood, MOODS["happy"])
@@ -622,25 +632,26 @@ def build_soundtrack(duration, music_mood, music_seed, voice_events, sfx_events,
     for ev in sfx_events:
         g = ev[2] if len(ev) > 2 else 1.0
         add_at(fx, sfx(ev[1]) * 0.6 * g, ev[0])
-    if music_segments:
-        mus = np.zeros(n)
-        for (t0, t1, mood, seed) in music_segments:
-            seg = make_music(t1 - t0, mood, seed)
-            add_at(mus, seg, t0)
-    else:
-        mus = make_music(duration, music_mood, music_seed)[:n]
-        if music_offset > 0:  # start the song after an intro (sung lyrics stay on the beat)
-            mus = np.concatenate([np.zeros(int(music_offset * SR)), mus])[:n]
-        mus = np.pad(mus, (0, n - len(mus)))
+    mus, wide = np.zeros(n), np.zeros(n)  # middle and side of the music
+    # music_offset: the song starts after an intro (sung lyrics stay on the beat)
+    for (t0, t1, mood, seed) in music_segments or [(max(0.0, music_offset), max(0.0, music_offset) + duration, music_mood, music_seed)]:
+        mid, sd = make_music_stereo(t1 - t0, mood, seed)
+        add_at(mus, mid, t0)
+        add_at(wide, 0.55 * _decorrelate(mid) if sd is None else 1.6 * highpass(sd, 160), t0)
     # Dec 13 (owner: smooth, realistic sound): the music dips smoothly under the voices and comes back slowly
     # (it used to follow every syllable and pump), the voices get a little room around them (dry TTS sounded
     # pasted on), and the stereo width no longer comes from a 12 ms delay on one side (on a phone speaker, which
     # plays both sides as one, that delay made the music sound hollow and phasey).
     talk_env = duck_envelope(voice)
-    duck = 1 - duck_amount * talk_env
+    # 17 Dec: under a voice only the part of the music where words live (above 250 Hz) steps back; the bass goes on softly,
+    # so the song no longer seems to be switched down and up
+    low = lowpass(mus, 250)
+    high = mus - low
+    words = bandpass(high, 1200, 4200)
+    bed = low * (1 - 0.6 * duck_amount * talk_env) + (high - 0.35 * words * talk_env) * (1 - duck_amount * talk_env)
     voice = voice + 0.07 * room(voice)
-    mono = mus * music_gain * duck + voice * 0.95 + fx + ambience_track(n, places) * (1 - 0.45 * talk_env)
-    side = 0.18 * music_gain * duck * _decorrelate(mus)  # width that cancels out exactly in mono
+    mono = bed * music_gain + voice * 0.95 + fx + ambience_track(n, places) * (1 - 0.45 * talk_env)
+    side = music_gain * (1 - 0.8 * duck_amount * talk_env) * wide  # width that cancels out exactly in mono
     mix, right = soft_clip(mono + side), soft_clip(mono - side)
     stereo = np.stack([mix, right], axis=1).astype(np.float32)
     envs = {}

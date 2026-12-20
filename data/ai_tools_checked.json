@@ -180,6 +180,60 @@
    "owner_needs": "a Microsoft Azure account (whether a card is needed was not shown on the part of the page read)",
    "verdict": "not proposed now: same voices as today's Edge service; a good official fallback if Edge ever stops",
    "source": "https://azure.microsoft.com/en-us/pricing/details/speech/"
+  },
+  {
+   "checked": "2026-12-17",
+   "name": "ACE-Step 1.5 (open music generator)",
+   "what": "Makes whole songs / instrumental music from a description; could give the videos a small library of real-sounding, original kids' tunes (today: our own notes played by FluidSynth).",
+   "cost": "free, MIT; its page says the music may be used commercially; trained on licensed, royalty-free and synthetic music (the authors' own statement). Made for graphics cards (under 4 GB); CPU is listed as supported but no speed is given",
+   "owner_needs": "nothing: only his OK; the tunes would be made once on the free GitHub machines (a test run shows whether they are fast enough), then kept in the repository",
+   "verdict": "PROPOSED to the owner 17 Dec 2026 (waiting for 'add karo'). Not heard or run yet: CPU speed unknown.",
+   "source": "https://huggingface.co/ACE-Step/acestep-v15-base/blob/main/README.md"
+  },
+  {
+   "checked": "2026-12-17",
+   "name": "ZONOS3-Mini: first independent test",
+   "what": "A test in 24 languages: about 4.8% of Urdu and 6.5% of Hindi wrong on ordinary text; weak on prices, digits and three-word lines.",
+   "cost": "free, weights Apache 2.0, code MIT",
+   "owner_needs": "-",
+   "verdict": "still PROPOSED (16 Dec). Good on normal sentences, but our lines are often very short, where it failed: samples must include short lines. The test's author says the recogniser is unreliable for Hindi/Urdu.",
+   "source": "https://www.stork.ai/blog/voxcpm2-vs-zonos3-mini-open-tts-benchmark.md"
+  },
+  {
+   "checked": "2026-12-17",
+   "name": "ahmedHanzala/urdu-tts",
+   "what": "Urdu/Hindi voice cloning, built on tortoise-tts.",
+   "cost": "free, MIT",
+   "owner_needs": "a consented voice recording",
+   "verdict": "not proposed: needs a real voice to clone, CPU not mentioned (tortoise is very slow), no independent quality check",
+   "source": "https://github.com/ahmedHanzala/urdu-tts"
+  },
+  {
+   "checked": "2026-12-17",
+   "name": "KANI-TTS-2",
+   "what": "Text-to-speech, 12 languages incl. Hindi (no Urdu).",
+   "cost": "free, Apache 2.0 according to a third-party page",
+   "owner_needs": "-",
+   "verdict": "not proposed: no Urdu, only a third-party page read",
+   "source": "https://glm-image.cc/blog/kani-tts-2-complete-guide-en/"
+  },
+  {
+   "checked": "2026-12-17",
+   "name": "ZeroTTS",
+   "what": "Fast CPU text-to-speech for Vietnamese.",
+   "cost": "free, MIT",
+   "owner_needs": "-",
+   "verdict": "not proposed: Vietnamese only",
+   "source": "https://huggingface.co/thuongvv/ZeroTTS"
+  },
+  {
+   "checked": "2026-12-17",
+   "name": "Open image-to-video models (Wan 2.1 1.3B, LTX-Video 0.9.5, Stable Video Diffusion 1.1)",
+   "what": "Moving clips from a picture.",
+   "cost": "Wan 2.1 Apache 2.0; the other two non-commercial according to the page read",
+   "owner_needs": "a graphics card with at least 8 GB",
+   "verdict": "not proposed: no free machine of ours has a graphics card",
+   "source": "https://imagetovideo.dev/free-and-local/"
   }
  ]
 }

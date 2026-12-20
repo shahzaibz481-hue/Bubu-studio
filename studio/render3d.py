@@ -598,7 +598,7 @@ ANIMAL_LOOK = {  # fur, belly, body length / height, leg thickness, head size, s
     "pig": dict(fur="#F4B3BF", belly="#F9CCD4", L=0.65, Hh=0.4, legs=0.085, head=0.22, snout=0.08, ears="point", tail="curl", disc="#EC8FA1", inner="#E88FA0"),
     "bear": dict(fur="#7A5034", belly="#A77A55", L=0.85, Hh=0.62, legs=0.15, head=0.27, snout=0.12, ears="round", tail="stub", muzzle="#C9A17A"),
     "panda": dict(fur="#F6F6F2", belly="#F6F6F2", L=0.8, Hh=0.6, legs=0.15, head=0.28, snout=0.1, ears="round", tail="stub", dark="#262626"),
-    "goat": dict(fur="#EDE6DA", belly="#F7F2EA", L=0.6, Hh=0.55, legs=0.07, head=0.2, snout=0.14, ears="side", tail="stub", horns="#B8A98F"),
+    "goat": dict(fur="#D9A868", belly="#FFF1DA", L=0.6, Hh=0.55, legs=0.07, head=0.2, snout=0.14, ears="side", tail="stub", horns="#B8A98F"),
 }
 ALIASES = {"kitten": "cat", "puppy": "dog", "cub": "lion", "calf": "cow"}
 
@@ -1541,8 +1541,10 @@ class Sets:
         o = _new(bpy.context.object, n + "_skirt", None, mat("#FFFFFF", 0.6)); o.scale = (30, 0.5, 1)
         for side in (-1, 1):  # side walls
             bpy.ops.mesh.primitive_plane_add(size=1, location=(side * 9.5, -3, 8), rotation=(math.pi / 2, 0, math.pi / 2))
-            o = _new(bpy.context.object, f"{n}_side{side}", None, mat(wall, 0.9)); o.scale = (14, 16, 1)
+            o = _new(bpy.context.object, f"{n}_side{side}", None, mat(base, 0.9)); o.scale = (14, 16, 1)
         self.rug(n + "_rug", 0.0, 0.6)
+        if not n.startswith(("school", "party")):
+            self.garland(n)
         # two little framed pictures on the wall (a sun, a flower): colour at the kids' head height
         for k, (fx, c1, c2) in enumerate(((-4.6, "#FFD23F", "#7FD3FF"), (5.6, "#FF5FA2", "#9EE29A"))):
             box(f"{n}_frame{k}", (1.0, 0.08, 0.8), (fx, 3.12, 2.6), None, mat("#FFFFFF", 0.4), bevel=0.02)
@@ -1675,6 +1677,41 @@ class Sets:
         self.stones(n + "_sl", -1.55, 2.9, 14, 10); self.stones(n + "_sr", 1.55, 2.9, 14, 10)
         self.flower_bed(n + "_fb", -12, -2.2, 2.3, density=7); self.flower_bed(n + "_fb2", 2.2, 12, 2.3, density=7)
         self.signboard(n + "_sign", -6.4, 2.45)
+        self.playground(n + "_pg")
+
+    def playground(self, n):
+        """17 Dec: a slide, a swing and a seesaw in gay colours behind the fence: the park is where most stories happen."""
+        red, yel, blu, grn, wht = (mat(c, 0.35, coat=0.4) for c in ("#FF4F5E", "#FFC92E", "#2F9BFF", "#45C463", "#FFFFFF"))
+        # slide (left of the path): ladder, platform with a little roof, a wavy chute toward the path
+        x, y = -4.3, 5.2
+        for sx in (-0.45, 0.45):
+            for sy in (-0.45, 0.45):
+                cyl(f"{n}_sp{sx}{sy}", 0.06, 3.0, (x + sx, y + sy, 1.5), None, yel, verts=12)
+        box(n + "_plat", (1.05, 1.05, 0.1), (x, y, 1.55), None, blu, bevel=0.03)
+        cone(n + "_roof", 0.95, 0.75, (x, y, 3.3), None, red)
+        for k in range(5):
+            cyl(f"{n}_rung{k}", 0.035, 0.9, (x - 0.5, y, 0.3 + k * 0.28), None, wht, rot=(math.pi / 2, 0, 0), verts=10)
+        pts = [(x + 0.45 + 2.15 * u, 1.58 - 1.42 * (u * u * (3 - 2 * u)) - 0.04 * math.sin(u * math.pi * 2)) for u in np.linspace(0, 1, 16)]
+        for k, (yy0, yy1, dz, m_) in enumerate(((-0.34, 0.34, 0.0, red), (-0.40, -0.32, 0.16, yel), (0.32, 0.40, 0.16, yel))):
+            vs, fs = [], []
+            for i, (px, pz) in enumerate(pts):
+                vs += [(px, y + yy0, pz + dz), (px, y + yy1, pz + dz), (px, y + yy1, pz - 0.07), (px, y + yy0, pz - 0.07)]
+                if i:
+                    b_ = 4 * (i - 1)
+                    fs += [(b_ + q, b_ + (q + 1) % 4, b_ + 4 + (q + 1) % 4, b_ + 4 + q) for q in range(4)]
+            fs += [(3, 2, 1, 0), tuple(4 * (len(pts) - 1) + q for q in range(4))]
+            me = bpy.data.meshes.new(f"{n}_ch{k}"); me.from_pydata(vs, [], fs); me.materials.append(m_)
+            bpy.context.scene.collection.objects.link(bpy.data.objects.new(me.name, me))
+        # swing (right of the path)
+        x = 4.4
+        for sx in (-1.25, 1.25):
+            for q in (-1, 1):
+                cyl(f"{n}_sw{sx}{q}", 0.065, 2.75, (x + sx, y + q * 0.42, 1.3), None, grn, rot=(q * 0.32, 0, 0), verts=12)
+        cyl(n + "_bar", 0.07, 2.9, (x, y, 2.6), None, yel, rot=(0, math.pi / 2, 0), verts=14)
+        for k, sx in enumerate((-0.6, 0.6)):
+            for q in (-0.2, 0.2):
+                cyl(f"{n}_rope{k}{q}", 0.018, 1.85, (x + sx + q, y, 1.67), None, wht, verts=8)
+            box(f"{n}_seat{k}", (0.52, 0.26, 0.07), (x + sx, y, 0.74), None, (red, blu)[k], bevel=0.03)
 
     def _garden(self, n):
         self.ground(n + "_g", self.GRASS, color2=self.GRASS2); self.sky(n, self.SKY_TOP, low=self.SKY_LOW, clouds=True); self.hills(n)
@@ -1778,12 +1815,75 @@ class Sets:
         for j in range(8):
             box(f"{n}_dash{j}", (1.2, 0.15, 0.01), (-14 + j * 4, -0.5, 0.005), None, mat("#FFFDF5", 0.5), bevel=0)
 
+    def palm(self, n, x, y, h=4.2, lean=0.5):
+        """17 Dec: a palm tree: a curved ringed trunk, long drooping leaves, coconuts."""
+        top = (x + lean, y, h)
+        tube(n + "_tr", [(x, y, -0.1), (x + lean * 0.15, y, h * 0.35), (x + lean * 0.5, y, h * 0.7), top], [0.2, 0.16, 0.13, 0.12], None, tex_mat("#A8713E", "#C9935A", 9.0, 0.9))
+        for k in range(9):
+            a = k / 9 * math.tau + 0.2
+            L, dz = 1.75, 0.35 + 0.15 * (k % 3)
+            dx, dy = math.cos(a), math.sin(a)
+            px, py = -dy, dx  # across the leaf
+            vs, fs = [], []
+            for i in range(9):
+                u = i / 8
+                r_, z_ = L * u, dz * math.sin(u * math.pi * 0.62) * 1.3 - 1.25 * u ** 2.2
+                w = 0.30 * math.sin(math.pi * min(1, u * 0.92 + 0.08)) ** 0.7 + 0.01
+                for q, dr in ((-1, -0.10), (0, 0.0), (1, -0.10)):
+                    vs.append((top[0] + dx * r_ + px * w * q, top[1] + dy * r_ + py * w * q, top[2] + z_ + dr * w * 4 * abs(q)))
+                if i:
+                    b_ = 3 * (i - 1)
+                    fs += [(b_, b_ + 1, b_ + 4, b_ + 3), (b_ + 1, b_ + 2, b_ + 5, b_ + 4)]
+            me = bpy.data.meshes.new(f"{n}_lf{k}"); me.from_pydata(vs, [], fs)
+            me.polygons.foreach_set("use_smooth", [True] * len(me.polygons))
+            me.materials.append(mat(("#3FA63A", "#5CC247", "#2F8F3A")[k % 3], 0.7))
+            bpy.context.scene.collection.objects.link(bpy.data.objects.new(me.name, me))
+        for k in range(3):
+            ball(f"{n}_co{k}", 0.15, (top[0] + 0.15 * math.cos(k * 2.1), top[1] - 0.12, top[2] - 0.16 - 0.04 * k), (1, 1, 1.1), None, mat("#7A4A26", 0.7), seg=12)
+
     def _beach(self, n):
-        self.ground(n + "_sand", "#F7DC9C"); self.sky(n, top="#5EC8FF")
-        bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 18, 0.02))
-        o = _new(bpy.context.object, n + "_sea", None, mat("#2E9CDB", 0.05, coat=1.0)); o.scale = (200, 24, 1)
-        cyl(n + "_umb", 0.05, 2.6, (-6, 2.5, 1.3), None, mat("#FFFFFF", 0.5))
-        cone(n + "_umbtop", 1.4, 0.6, (-6, 2.5, 2.7), None, mat("#FF5A5F", 0.6))
+        # 17 Dec: a real seaside (it was one yellow and one blue sheet): rippled sand, a turquoise sea with white foam,
+        # islands, palms, a striped umbrella, towel, shells, a sailing boat
+        self.ground(n + "_sand", "#F6D58C", color2="#FBE4AE"); self.sky(n, self.SKY_TOP, low="#8FDCFF")
+        for k, (y0, c) in enumerate(((5.4, "#7BE3DD"), (7.2, "#35C6D8"), (11.0, "#1C9FDB"))):
+            me = bpy.data.meshes.new(f"{n}_sea{k}")
+            xs = np.linspace(-60, 60, 161)
+            edge = [(x, y0 + 0.35 * math.sin(x * 0.9 + k) + 0.2 * math.sin(x * 2.1 + 2 * k), 0.02 + 0.015 * k) for x in xs]
+            far = [(x, 60.0, 0.02 + 0.015 * k) for x in xs]
+            N = len(xs)
+            me.from_pydata(edge + far, [], [(i, i + 1, N + i + 1, N + i) for i in range(N - 1)])
+            me.materials.append(mat(c, 0.12, coat=0.6))
+            bpy.context.scene.collection.objects.link(bpy.data.objects.new(me.name, me))
+            foam = bpy.data.meshes.new(f"{n}_foam{k}")
+            w = 0.26 - 0.07 * k
+            foam.from_pydata([(x, y - w * 1.2 - 0.1, z + 0.03) for x, y, z in edge] + [(x, y + w * (0.7 + 0.4 * math.sin(x * 3.3 + k)), z + 0.03) for x, y, z in edge], [],
+                             [(i, i + 1, N + i + 1, N + i) for i in range(N - 1)])
+            foam.materials.append(mat("#FFFFFF", 0.8, emit=0.35))
+            bpy.context.scene.collection.objects.link(bpy.data.objects.new(foam.name, foam))
+        for k, (x, y, r_) in enumerate(((-15, 36, 5.0), (17, 38, 6.5), (25, 37, 4.0))):  # green islands far away
+            ball(f"{n}_isl{k}", r_, (x, y, -0.3), (1.5, 0.5, 0.45), None, mat(("#6FBF5A", "#58AE52")[k % 2], 0.9), seg=28)
+        self.palm(n + "_p1", -5.6, 3.2, 4.4, 0.8); self.palm(n + "_p2", 6.2, 3.6, 4.0, -0.7); self.palm(n + "_p3", -9.0, 4.6, 5.0, 0.4)
+        # the umbrella in coloured wedges, a towel, a pail
+        cyl(n + "_umb", 0.05, 2.7, (4.1, 3.0, 1.35), None, mat("#FFFFFF", 0.5), verts=12)
+        cols = ("#FF5A6E", "#FFFFFF", "#FFD23F", "#FFFFFF", "#4AB8FF", "#FFFFFF", "#62D26F", "#FFFFFF")
+        for k in range(16):
+            a0, a1 = k / 16 * math.tau, (k + 1) / 16 * math.tau
+            me = bpy.data.meshes.new(f"{n}_um{k}")
+            R = 1.55
+            mid = [(4.1 + R * 0.62 * math.cos(a), 3.0 + R * 0.62 * math.sin(a), 2.95) for a in (a0, a1)]
+            rim = [(4.1 + R * math.cos(a), 3.0 + R * math.sin(a), 2.45) for a in (a0, a1)]
+            me.from_pydata([(4.1, 3.0, 3.2)] + mid + rim, [], [(0, 1, 2), (1, 3, 4, 2)])
+            me.materials.append(mat(cols[k // 2], 0.7))
+            bpy.context.scene.collection.objects.link(bpy.data.objects.new(me.name, me))
+        ball(n + "_umk", 0.08, (4.1, 3.0, 3.24), (1, 1, 1), None, mat("#FF5A6E", 0.5), seg=10)
+        for k in range(7):
+            box(f"{n}_tw{k}", (0.28, 1.1, 0.03), (3.2 + k * 0.28, 2.5, 0.025), None, mat(("#FF7DB4", "#FFF4C2")[k % 2], 0.9), bevel=0.01)
+        self.thing(n + "_bb", "ball", -3.2, 3.4, 0.0, 1.9, "#FF5A6E")
+        self.thing(n + "_bo", "boat", 2.6, 13.0, 0.02, 7.0, "#FF5A6E")
+        cyl(n + "_pail", 0.17, 0.34, (-2.2, 2.6, 0.17), None, mat("#4AB8FF", 0.4), r2=0.24, verts=20)
+        for k in range(12):  # shells and starfish on the sand
+            x, y = self.rng.uniform(-6, 6), self.rng.uniform(1.4, 4.6)
+            ball(f"{n}_sh{k}", 0.085, (x, y, 0.03), (1.2, 1, 0.5), None, mat(("#FF9DB8", "#FFFFFF", "#FFB36B", "#C9A6FF")[k % 4], 0.5), seg=10)
 
     def _night(self, n):
         # 16 Dec: a magical moonlit garden (it was two empty dark planes): glowing sky, big moon, the cottage with warm lit
@@ -1850,55 +1950,169 @@ class Sets:
             for lv in range(3):
                 cone(f"{n}_pine{i}_{lv}", 1.2 - lv * 0.3, 1.4, (x, 6 + (i % 2) * 2, 1.2 + lv * 0.8), None, mat("#2F8F5B", 0.8))
 
+    # 17 Dec: the rooms as full and colourful as the garden of the official picture
+    GAY = ("#FF5FA2", "#FFD23F", "#4AB8FF", "#62D26F", "#B48CFF", "#FF9447")
+
+    def garland(self, n, z=5.3):
+        """Bunting along the wall, stars and clouds on threads above it: the tall Shorts frame showed half a bare wall."""
+        pts = [(x, 3.02, z - 0.55 * math.sin((x + 9.5) / 4.75 * math.pi) ** 2) for x in np.linspace(-9.5, 9.5, 33)]
+        tube(n + "_gline", pts, [0.02] * len(pts), None, mat("#FFFFFF", 0.6), res=1)
+        me = bpy.data.meshes.new("flagtri")
+        me.from_pydata([(-0.24, 0, 0), (0.24, 0, 0), (0, 0, -0.5)], [], [(0, 1, 2)])
+        for i, c in enumerate(self.GAY):
+            me2 = me.copy(); me2.materials.append(mat(c, 0.8))
+            for k in range(i, 31, len(self.GAY)):
+                x0, _, z0 = pts[k + 1]
+                inst(f"{n}_gf{k}", me2, (x0, 2.99, z0), 0.0, 1.0)
+        import props3d
+        for k, (x, dz) in enumerate(((-6.4, 1.5), (-3.9, 1.0), (-1.6, 1.7), (0.9, 1.1), (3.4, 1.6), (6.0, 1.0))):
+            zz = z + dz
+            cyl(f"{n}_thr{k}", 0.012, 11.0, (x, 2.75, zz + 5.5), None, mat("#FFFFFF", 0.6), verts=6)
+            if k % 2:
+                o = props3d.build("star", self.GAY[(k + 1) % 6], mat)
+                o.location = (x, 2.75, zz - 0.4); o.scale = (1.5,) * 3; o.rotation_euler = (math.pi / 2, 0, 0)
+            else:
+                for j, (dx, r_) in enumerate(((-0.26, 0.2), (0.0, 0.28), (0.28, 0.2))):
+                    ball(f"{n}_cl{k}_{j}", r_, (x + dx, 2.75, zz + (0.05 if j == 1 else 0)), (1, 0.6, 0.85), None, mat("#FFFFFF", 0.9), seg=14)
+
+    def thing(self, n, kind, x, y, z=0.0, size=1.0, col="#FF5FA2", rz=0.0):
+        """One of the stories' own 3D things as a part of the room."""
+        import props3d
+        o = props3d.build(kind, col, mat)
+        o.name = n; o.location = (x, y, z); o.scale = (size,) * 3; o.rotation_euler = (math.pi / 2, 0, rz)  # (they are built lying: y up)
+        return o
+
+    def teddy(self, n, x, y, z=0.0, s=1.0, fur="#D9944F", pale="#F6D7A8", bow="#FF4F9A"):
+        """A sitting teddy bear."""
+        e = empty(n, (x, y, z)); e.scale = (s,) * 3
+        f, p = mat(fur, 0.95, sheen=0.4), mat(pale, 0.95)
+        for k, (c, r) in enumerate((((0, 0, .30), (.27, .24, .30)), ((0, -.02, .74), (.25, .23, .23)), ((-.19, 0, .93), (.09, .06, .09)), ((.19, 0, .93), (.09, .06, .09)),
+                                    ((-.28, -.10, .40), (.09, .11, .17)), ((.28, -.10, .40), (.09, .11, .17)), ((-.18, -.26, .10), (.12, .17, .12)), ((.18, -.26, .10), (.12, .17, .12)))):
+            ball(f"{n}_b{k}", 1.0, c, r, e, f, seg=16)
+        ball(n + "_tum", 1.0, (0, -.12, .30), (.18, .15, .20), e, p, seg=14)
+        ball(n + "_muz", 1.0, (0, -.20, .69), (.11, .08, .085), e, p, seg=12)
+        ball(n + "_nose", .032, (0, -.285, .715), (1.3, .7, .9), e, mat("#3A2418", .3), seg=10)
+        for q in (-1, 1):
+            ball(f"{n}_eye{q}", .03, (q * .095, -.222, .79), (1, .6, 1), e, mat("#2B1A12", .15, coat=1.0), seg=10)
+            ball(f"{n}_paw{q}", 1.0, (q * .18, -.425, .10), (.07, .02, .07), e, p, seg=10)
+            ball(f"{n}_bow{q}", 1.0, (q * .09, -.215, .535), (.09, .04, .06), e, mat(bow, .7), seg=10)
+
     def _living(self, n):
         self.room(n, "#F3E2C7", "#C79A6A")
-        # Dec 13: the old plain red rug lay in the same plane as room()'s striped rug: the overlap rendered black
-        sofa = mat("#5C7FA3", 0.85)
+        # Dec 13: no second rug here: it lay in the same plane as room()'s striped rug and the overlap rendered black
+        sofa, soft = mat("#19A7A0", 0.85, sheen=0.4), mat("#2CC0B4", 0.85, sheen=0.4)  # 17 Dec: turquoise (was a grey blue)
         box(n + "_sofa_base", (4.2, 1.2, 0.6), (-0.3, 2.4, 0.4), None, sofa, bevel=0.15)
         box(n + "_sofa_back", (4.2, 0.4, 1.0), (-0.3, 2.9, 1.0), None, sofa, bevel=0.15)
         for side in (-1, 1):
-            box(f"{n}_sofa_arm{side}", (0.4, 1.2, 0.8), (-0.3 + side * 2.2, 2.4, 0.6), None, sofa, bevel=0.15)
+            box(f"{n}_sofa_arm{side}", (0.45, 1.2, 0.8), (-0.3 + side * 2.2, 2.4, 0.6), None, soft, bevel=0.2)
+            for q in (-1, 1):
+                cyl(f"{n}_sofaleg{side}{q}", 0.07, 0.2, (-0.3 + side * 2.0, 2.4 + q * 0.45, 0.06), None, mat("#B97A45", 0.5), verts=12)
         for k in range(3):
-            box(f"{n}_cush{k}", (1.25, 1.0, 0.25), (-1.65 + k * 1.35, 2.3, 0.8), None, mat("#6A8DB2", 0.85), bevel=0.1)
-        box(n + "_tvstand", (2.0, 0.6, 0.7), (7.0, 2.6, 0.35), None, mat("#8A5A2B", 0.6))
-        box(n + "_tv", (1.9, 0.12, 1.1), (7.0, 2.7, 1.35), None, mat("#151515", 0.2), bevel=0.02)
-        box(n + "_screen", (1.75, 0.02, 0.95), (7.0, 2.63, 1.35), None, mat("#2E4A6B", 0.1, emit=0.6), bevel=0)
-        box(n + "_frame", (1.6, 0.08, 1.1), (-4.5, 3.12, 3.6), None, mat("#8A5A2B", 0.6))
-        box(n + "_pic", (1.4, 0.02, 0.9), (-4.5, 3.07, 3.6), None, mat("#9ED0F0", 0.6, emit=0.2), bevel=0)
-        self.plant(n + "_plant", -7.5, 2.6)
+            box(f"{n}_cush{k}", (1.25, 1.0, 0.25), (-1.65 + k * 1.35, 2.3, 0.8), None, soft, bevel=0.1)
+        for k, (x, c, r) in enumerate(((-1.95, "#FF5FA2", 0.25), (-1.25, "#FFD23F", -0.2), (1.35, "#FF9447", -0.25))):
+            box(f"{n}_pillow{k}", (0.62, 0.22, 0.62), (x, 2.42, 1.18), None, mat(c, 0.9, sheen=0.4), bevel=0.1, rot=(-0.25, r, 0))
+        self.teddy(n + "_teddy", 0.35, 2.25, 0.90, 0.85)
+        # a low cupboard with toys where a black television stood
+        box(n + "_low", (2.6, 0.7, 0.85), (5.6, 2.6, 0.45), None, mat("#FFFFFF", 0.5), bevel=0.05)
+        for k in range(3):
+            box(f"{n}_lowd{k}", (0.76, 0.06, 0.62), (4.75 + k * 0.85, 2.24, 0.45), None, mat(self.GAY[k], 0.6), bevel=0.03)
+            ball(f"{n}_lowk{k}", 0.045, (4.75 + k * 0.85, 2.19, 0.45), (1, 1, 1), None, mat("#FFFFFF", 0.3), seg=8)
+        self.thing(n + "_t1", "train", 5.0, 2.55, 0.88, 1.5, "#FF4D4D")
+        self.flower_pot(n + "_fp2", 6.3, 2.6, 0.88, "#FFD21F", 1.1)
+        # a floor lamp, the picture, plants
+        cyl(n + "_lst", 0.045, 2.3, (-3.4, 2.75, 1.15), None, mat("#FFFFFF", 0.4), verts=12)
+        cyl(n + "_lft", 0.32, 0.07, (-3.4, 2.75, 0.04), None, mat("#FFFFFF", 0.4), verts=24)
+        cyl(n + "_lsh", 0.48, 0.55, (-3.4, 2.75, 2.45), None, mat("#FFD76B", 0.7, emit=0.55), r2=0.3, verts=32)
+        box(n + "_frame", (1.6, 0.08, 1.1), (-4.9, 3.12, 3.9), None, mat("#FFFFFF", 0.5), bevel=0.02)
+        box(n + "_pic", (1.4, 0.02, 0.9), (-4.9, 3.07, 3.9), None, self.window_view(), bevel=0)
+        self.plant(n + "_plant", -5.2, 2.6)
         self.flower_pot(n + "_fp", -0.4, 2.95, 3.04, "#FF4F9A", 0.8)  # Dec 14: flowers on the bookshelf
 
     def _room(self, n):
         self._living(n)
 
+    @staticmethod
+    def tile_mat(c1, c2, grout="#FFFFFF", scale=3.1, size=(16.0, 0.98)):
+        """Glazed wall tiles in two colours."""
+        key = ("tiles", c1, c2, scale)
+        if key in _MATS:
+            return _MATS[key]
+        m = bpy.data.materials.new("tiles"); m.use_nodes = True
+        nt = m.node_tree; b = nt.nodes["Principled BSDF"]; b.inputs["Roughness"].default_value = 0.35
+        tc = nt.nodes.new("ShaderNodeTexCoord"); mp = nt.nodes.new("ShaderNodeMapping"); mp.inputs["Rotation"].default_value = (math.pi / 2, 0, 0); mp.inputs["Scale"].default_value = (size[0], 1.0, size[1])  # (the box is a scaled cube)
+        br = nt.nodes.new("ShaderNodeTexBrick"); br.offset = 0.0
+        br.inputs["Color1"].default_value = hexc(c1); br.inputs["Color2"].default_value = hexc(c2); br.inputs["Mortar"].default_value = hexc(grout)
+        for k_, v_ in (("Scale", scale), ("Mortar Size", 0.018), ("Brick Width", 1.0), ("Row Height", 1.0), ("Bias", 0.0)):
+            br.inputs[k_].default_value = v_
+        nt.links.new(tc.outputs["Object"], mp.inputs["Vector"]); nt.links.new(mp.outputs["Vector"], br.inputs["Vector"])
+        nt.links.new(br.outputs["Color"], b.inputs["Base Color"])
+        m.diffuse_color = hexc(c1); _MATS[key] = m
+        return m
+
     def _kitchen(self, n):
         self.room(n, "#FFF3DC", "#C98E55", window=True)  # Dec 14: honey wood (the pale floor looked grey)
-        wood = mat("#B97A45", 0.6)
-        box(n + "_counter", (16, 1.2, 1.3), (-1.5, 2.55, 0.65), None, wood, bevel=0.05)
+        # 17 Dec: a painted, cheerful kitchen (it was brown on brown with a black stove)
+        door, body = mat("#FF8FB0", 0.5), mat("#FFF6EA", 0.6)
+        box(n + "_counter", (16, 1.2, 1.3), (-1.5, 2.55, 0.65), None, body, bevel=0.05)
         box(n + "_top", (16.2, 1.35, 0.1), (-1.5, 2.5, 1.33), None, tex_mat("#F3EADF", "#E2D5C4", 3.0, 0.3), bevel=0.02)  # Dec 14: cream stone (was grey)
-        for k in range(6):
-            box(f"{n}_cab{k}", (1.6, 0.05, 1.0), (-8.5 + k * 2.0, 1.92, 0.65), None, mat("#C98B52", 0.6), bevel=0.02)
-            ball(f"{n}_knob{k}", 0.05, (-7.9 + k * 2.0, 1.88, 0.9), (1, 1, 1), None, mat("#6B4A2E", 0.4), seg=8)
-        for k in range(4):
-            box(f"{n}_upper{k}", (1.8, 0.6, 1.2), (-8 + k * 2.1, 2.9, 4.3), None, mat("#C98B52", 0.6), bevel=0.05)
-        box(n + "_stove", (1.6, 0.9, 0.12), (-3.5, 2.5, 1.43), None, mat("#2A2A2A", 0.3))
-        cyl(n + "_pot", 0.35, 0.45, (-3.9, 2.5, 1.72), None, mat("#B0B4B8", 0.25, metal=0.8))
-        cyl(n + "_cooker", 0.3, 0.55, (-3.1, 2.5, 1.77), None, mat("#D0D3D6", 0.25, metal=0.8))
-        box(n + "_fridge", (1.4, 1.1, 3.2), (7.8, 2.4, 1.6), None, mat("#F0F3F5", 0.3), bevel=0.1)
-        cyl(n + "_jar", 0.2, 0.5, (0.8, 2.5, 1.63), None, mat("#E0C080", 0.3, coat=0.8))
-        box(n + "_table", (2.6, 1.4, 0.12), (-0.5, -1.6, 1.2), None, wood) if False else None
+        box(n + "_tiles", (16, 0.05, 0.98), (-1.5, 3.10, 1.87), None, self.tile_mat("#8FE0F5", "#FFF1A8"), bevel=0)
+        for k in range(8):
+            box(f"{n}_cab{k}", (1.6, 0.05, 1.0), (-8.5 + k * 2.0, 1.92, 0.65), None, door if k % 2 else mat("#6FD6C4", 0.5), bevel=0.04)
+            ball(f"{n}_knob{k}", 0.06, (-7.9 + k * 2.0, 1.87, 0.9), (1, 1, 1), None, mat("#FFFFFF", 0.3), seg=10)
+        for k in range(3):
+            box(f"{n}_upper{k}", (1.8, 0.6, 1.2), (-8 + k * 2.05, 2.9, 4.0), None, door if k % 2 else mat("#6FD6C4", 0.5), bevel=0.06)
+            ball(f"{n}_uknob{k}", 0.06, (-7.35 + k * 2.05, 2.57, 3.65), (1, 1, 1), None, mat("#FFFFFF", 0.3), seg=10)
+        box(n + "_stove", (1.6, 0.9, 0.1), (-3.5, 2.5, 1.42), None, mat("#FFFFFF", 0.25), bevel=0.03)
+        for k, (x, c, r_, h_) in enumerate(((-3.9, "#FF5A4E", 0.35, 0.42), (-3.1, "#FFC531", 0.28, 0.34))):  # enamel pots with lids
+            cyl(f"{n}_ring{k}", r_ * 0.9, 0.03, (x, 2.5, 1.48), None, mat("#5B5560", 0.5), verts=24)
+            cyl(f"{n}_pot{k}", r_, h_, (x, 2.5, 1.49 + h_ / 2), None, mat(c, 0.2, coat=0.8), verts=32)
+            ball(f"{n}_lid{k}", r_, (x, 2.5, 1.49 + h_), (1, 1, 0.3), None, mat(c, 0.2, coat=0.8), seg=20)
+            ball(f"{n}_lidk{k}", 0.06, (x, 2.5, 1.52 + h_ + r_ * 0.3), (1, 1, 1), None, mat("#FFFFFF", 0.3), seg=10)
+            for q in (-1, 1):
+                ball(f"{n}_pe{k}{q}", 0.07, (x + q * (r_ + 0.04), 2.5, 1.42 + h_), (1, 0.8, 0.5), None, mat(c, 0.2), seg=10)
+        # the fridge with magnets
+        box(n + "_fridge", (1.5, 1.1, 3.4), (7.0, 2.4, 1.7), None, mat("#FF7A6B", 0.3, coat=0.5), bevel=0.22)
+        box(n + "_fline", (1.46, 0.02, 0.05), (7.0, 1.845, 2.2), None, mat("#D9564A", 0.5), bevel=0)
+        for z_, h_ in ((2.65, 0.6), (1.6, 0.8)):
+            box(f"{n}_fh{z_}", (0.07, 0.08, h_), (6.45, 1.82, z_), None, mat("#FFFFFF", 0.2, metal=0.2), bevel=0.03)
+        for k, (x, z_) in enumerate(((6.9, 2.75), (7.3, 2.95), (7.2, 2.5), (7.0, 1.75), (7.35, 1.5))):
+            ball(f"{n}_mag{k}", 0.09, (x, 1.84, z_), (1, 0.3, 1), None, mat(self.GAY[k], 0.5), seg=10)
+        # fruit, jars and flowers on the worktop
+        cyl(n + "_bowl", 0.26, 0.24, (0.4, 2.35, 1.50), None, mat("#4AB8FF", 0.3, coat=0.6), r2=0.46, verts=28)
+        for k, (kind, dx, dy, c) in enumerate((("apple", -0.18, 0.0, "#E8332E"), ("orange_fruit", 0.16, 0.08, "#FF9B21"), ("apple", 0.04, -0.16, "#7CC93B"), ("banana", 0.0, 0.1, "#FFD83A"))):
+            self.thing(f"{n}_fr{k}", kind, 0.4 + dx, 2.35 + dy, 1.52 + (0.16 if k == 3 else 0), 0.95, c)
+        for k, c in enumerate(("#FFB03A", "#FF6F9C", "#8BD450")):
+            cyl(f"{n}_jar{k}", 0.17, 0.4, (-1.6 + k * 0.42, 2.6, 1.58), None, mat(c, 0.25, coat=0.8), verts=20)
+            cyl(f"{n}_jarl{k}", 0.18, 0.08, (-1.6 + k * 0.42, 2.6, 1.82), None, mat("#FFFFFF", 0.5), verts=20)
+        self.flower_pot(n + "_kf", 4.6, 2.5, 1.38, "#FF4F9A", 1.1)
 
     def _bedroom(self, n):
         self.room(n, "#DCEBFF", "#C98E55", sky="#8FD3FF")
-        box(n + "_bed", (3.4, 2.0, 0.6), (-5.5, 2.0, 0.45), None, mat("#8A5A2B", 0.6), bevel=0.1)
-        box(n + "_mattress", (3.3, 1.9, 0.35), (-5.5, 2.0, 0.9), None, mat("#FFFFFF", 0.8), bevel=0.12)
-        box(n + "_blanket", (2.4, 1.95, 0.2), (-5.0, 2.0, 1.05), None, mat("#FF8FB8", 0.8), bevel=0.1)
-        box(n + "_pillow", (0.9, 1.3, 0.3), (-6.6, 2.0, 1.15), None, mat("#FFF4C2", 0.8), bevel=0.12)
-        cyl(n + "_lampbase", 0.12, 0.9, (6.5, 2.6, 0.45), None, mat("#8A5A2B", 0.6))
-        cone(n + "_shade", 0.45, 0.5, (6.5, 2.6, 1.1), None, mat("#FFE8A8", 0.6, emit=1.5))
-        bpy.ops.object.light_add(type="POINT", location=(6.5, 2.2, 1.2))
+        box(n + "_bed", (3.4, 2.0, 0.6), (-4.6, 2.0, 0.45), None, mat("#FFFFFF", 0.5), bevel=0.1)
+        box(n + "_head", (0.2, 2.1, 1.7), (-6.35, 2.0, 0.95), None, mat("#FFFFFF", 0.5), bevel=0.18)
+        box(n + "_mattress", (3.3, 1.9, 0.35), (-4.6, 2.0, 0.9), None, mat("#FFF3F8", 0.8), bevel=0.12)
+        box(n + "_blanket", (2.4, 2.02, 0.34), (-4.12, 2.0, 0.98), None, mat("#FF7DB4", 0.85, sheen=0.4), bevel=0.14)
+        for k in range(11):  # daisies on the blanket
+            inst(f"{n}_bd{k}", self.flower_mesh("#FFFFFF" if k % 2 else "#FFE36B"), (-5.1 + (k % 4) * 0.62 + (k // 4) * 0.2, 1.25 + (k // 4) * 0.55, 1.155), k * 0.7, 1.5)
+        for k in range(4):
+            inst(f"{n}_bf{k}", self.flower_mesh("#FFFFFF" if k % 2 else "#FFE36B"), (-5.0 + k * 0.6, 0.985, 0.95), 0.0, 1.4, rx=1.5)
+        box(n + "_pillow", (0.9, 1.3, 0.3), (-5.75, 2.0, 1.18), None, mat("#FFF0A6", 0.8), bevel=0.14, rot=(0, -0.25, 0))
+        self.teddy(n + "_teddy", -2.35, 2.45, 0.0, 1.15)
+        # a chest of drawers with a night lamp, a toy box
+        box(n + "_chest", (1.9, 0.8, 1.35), (5.6, 2.6, 0.68), None, mat("#FFFFFF", 0.5), bevel=0.06)
+        for k in range(3):
+            box(f"{n}_drw{k}", (1.7, 0.06, 0.36), (5.6, 2.19, 0.28 + k * 0.42), None, mat(self.GAY[(k + 2) % 6], 0.6), bevel=0.03)
+            for q in (-1, 1):
+                ball(f"{n}_dk{k}{q}", 0.05, (5.6 + q * 0.45, 2.13, 0.28 + k * 0.42), (1, 1, 1), None, mat("#FFFFFF", 0.3), seg=8)
+        cyl(n + "_lampbase", 0.13, 0.34, (6.1, 2.6, 1.52), None, mat("#4AB8FF", 0.4), r2=0.09, verts=16)
+        cyl(n + "_shade", 0.36, 0.4, (6.1, 2.6, 1.86), None, mat("#FFE08A", 0.6, emit=1.1), r2=0.22, verts=24)
+        bpy.ops.object.light_add(type="POINT", location=(6.1, 2.1, 1.9))
         _new(bpy.context.object, n + "_lamp", None).data.energy = 60
-        ball(n + "_moonwin", 0.25, (3.1, 3.05, 3.8), (1, 0.2, 1), None, mat("#FFF4C2", 0.5, emit=3))
+        self.thing(n + "_tb", "toybox", 0.2, 2.4, 0.0, 2.6, "#FF9447")
+        self.thing(n + "_bl", "ball", 1.75, 2.25, 0.0, 1.7, "#4AB8FF")
+        for k, (x, z) in enumerate(((-3.6, 2.3), (-2.7, 3.1), (-5.6, 3.6), (0.9, 2.5), (4.75, 3.7), (6.9, 3.5))):  # stars on the wall
+            o = self.thing(f"{n}_ws{k}", "star", x, 3.12, z, 1.3, ("#FFE36B", "#FFFFFF")[k % 2])
+            o.scale = (1.3, 1.3, 0.3)
 
     def _party(self, n):
         self.room(n, "#FFD6E8", "#D9A066", window=False)  # Dec 9: honey wood floor (was pale pink)

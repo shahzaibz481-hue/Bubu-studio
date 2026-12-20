@@ -8,7 +8,7 @@ import numpy as np
 
 COLS = 8  # different strands side by side in the picture
 # root, middle, light, tip: the browns of the owner's pictures
-TONE = {"mama": ("#140C0A", "#2B1B17", "#664438", "#3A251F"), "munna": ("#1C100D", "#372119", "#7A503C", "#4A2D21")}
+TONE = {"mama": ("#140C0A", "#2B1B17", "#6E4A3C", "#3A251F"), "munna": ("#24140F", "#3D251B", "#8A5B43", "#54341F")}
 
 
 def _rgb(h):
@@ -87,7 +87,9 @@ def _boy(r, surf, add):
 
     def edge(th):  # how low the hair comes all round
         return float(np.interp(abs(th), (0, 30, 55, 80, 100, 125, 180), (.128, .150, .185, .200, .215, .285, .305)))
-    rows = ((.58, 1.0, .000, .010, 22), (.38, .92, .007, .017, 22), (.18, .74, .015, .022, 20), (.02, .56, .023, .026, 18), (.0, .30, .030, .020, 11))
+    def dome(P):  # 17 Dec: a round, full top (the skull under it is nearly flat there)
+        return P + np.array([0, 0, 1.0]) * (.034 * np.clip(1 - ((P[:, 0] / .150) ** 2 + ((P[:, 1] - .01) / .150) ** 2), 0, 1) ** .8)[:, None]
+    rows = ((.58, 1.0, .000, .014, 20), (.38, .92, .007, .026, 19), (.18, .76, .015, .034, 17), (.02, .60, .022, .040, 15), (.0, .34, .028, .034, 10))
     for a0, a1, lift, flick, cnt in rows:
         for k in range(cnt):
             th = -180 + 360 * (k + .5 * r.rand() + .25) / cnt
@@ -98,22 +100,29 @@ def _boy(r, surf, add):
             P = surf(th + sweep * s ** 1.3, q)
             o = P - c; o /= np.linalg.norm(o, axis=1)[:, None]
             h = lift + .012 * np.sin(np.pi * np.minimum(1, s * 1.1)) + flick * (.5 + r.rand()) * s ** 3
-            bend = (r.rand() - .5) * .016 * np.sin(np.pi * s * 1.5)
-            P = P + o * h[:, None] + np.cross(o, np.array([0, 0, 1.0])) * bend[:, None]
-            add(P, c, .021 + .008 * r.rand(), .011, s)
+            bend = (r.rand() - .5) * .020 * np.sin(np.pi * s * 1.5) + side * .016 * r.rand() * np.sin(2 * np.pi * s) * s  # clumps that curl, not straight blades
+            P = dome(P) + o * h[:, None] + np.cross(o, np.array([0, 0, 1.0])) * bend[:, None]
+            add(P, c, .024 + .012 * r.rand(), .0125, s)
     for k in range(7):  # over the parting
         th = part - 14 + 30 * (k + .5) / 7
-        q = np.maximum(.004, np.linspace(.004, .105, n))
+        q = np.maximum(.004, np.linspace(.004, (.104, .118, .134, .142, .136, .120, .106)[k], n))
         P = surf(th + (k - 3) * 7 * s ** 1.2, q)
         o = P - c; o /= np.linalg.norm(o, axis=1)[:, None]
-        add(P + o * (.012 + .016 * np.sin(np.pi * np.minimum(1, s * .9)))[:, None], c, .022, .011, s)
-    for k in range(15):  # loose ends that stand off the outline
-        th = -150 + 300 * (k + r.rand()) / 15
-        q = np.maximum(.004, np.linspace(.01, edge(th) * (.35 + .55 * r.rand()), n))
+        add(dome(P) + o * (.012 + .018 * np.sin(np.pi * np.minimum(1, s * .9)))[:, None], c, .024, .012, s)
+    for sd in (-1, 1):  # sideburns: soft strands that end in front of the ears
+        for k in range(4):
+            t = np.linspace(0, 1, n)
+            P = surf(sd * (72 + 8 * k + 4 * np.sin(np.pi * t)), .13 + ((.205, .226, .240, .232)[k] - .13) * t)
+            o = P - c; o /= np.linalg.norm(o, axis=1)[:, None]
+            add(P + o * (.004 + .005 * np.sin(np.pi * t))[:, None], c, .0105, .0055, t)
+    for k in range(22):  # loose ends that stand off the outline and curl over
+        th = -170 + 340 * (k + r.rand()) / 22
+        q = np.maximum(.004, np.linspace(.01, edge(th) * (.30 + .42 * r.rand()), n))
         P = surf(th + (25 * r.rand() - 12) * s, q)
         o = P - c; o /= np.linalg.norm(o, axis=1)[:, None]
-        P = P + o * (.026 + (.020 + .018 * r.rand()) * s ** 2.2)[:, None]
-        add(P, c, .0085, .006, s)
+        out = .024 + (.030 + .026 * r.rand()) * np.sin(np.pi * .62 * s) ** 2
+        P = dome(P) + o * out[:, None] + np.cross(o, np.array([0, 0, 1.0])) * ((r.rand() - .5) * .045 * s ** 2)[:, None]
+        add(P, c, .0115, .0075, s)
 
 
 def headband(surf, line):
@@ -149,7 +158,7 @@ def _girl(r, surf, add, band):
         u = u / np.linalg.norm(u, axis=1)[:, None]
         _, i = tree.query(u, k=8)
         return c + u * rad[i].mean(1)[:, None]
-    n = 26
+    n = 52
     s = np.linspace(0, 1, n)
     m = len(band)
     for layer, cnt in ((0, 19), (1, 21), (2, 17)):
@@ -163,23 +172,33 @@ def _girl(r, surf, add, band):
             ex = np.array([.165 * np.sign(sn) * abs(sn) ** .85, .03 + .14 * max(cs, 0) ** .8, 1 - q_ex])
             w = np.clip(s / .42, 0, 1)[:, None]
             H = head((root - c) * (1 - w) + (ex - c) * w)
-            q1 = (.560, .555, .52)[layer] - .035 * r.rand() - .03 * abs(sn)
+            q1 = (.565, .56, .53)[layer] - .022 * r.rand() - .03 * abs(sn)
             q = np.where(s < .42, 0, q_ex + (q1 - q_ex) * (s - .42) / .58)
             rx = np.interp(q, (.22, .28, .33, .42, .50, .58), (.168, .188, .204, .222, .224, .200))
             ry = np.interp(q, (.22, .28, .33, .42, .50, .58), (.140, .147, .145, .142, .140, .125))
             F = np.stack([rx * np.sign(sn) * abs(sn) ** .85, .030 + ry * max(cs, 0) ** .8, 1 - q], 1)
             P = np.where((s < .42)[:, None], H, F)
-            for _ in range(5):  # rounds the place where the hair leaves the head
+            for _ in range(16):  # rounds the place where the hair leaves the head
                 P[1:-1] = .25 * P[:-2] + .5 * P[1:-1] + .25 * P[2:]
             o = P - np.stack([P[:, 0] * 0, P[:, 0] * 0 + .02, np.maximum(P[:, 2] * 0 + 1 - .20, 0) * (s < .42) + P[:, 2] * (s >= .42)], 1)
             o /= np.linalg.norm(o, axis=1)[:, None] + 1e-9
             lift = (.002, .011, .019)[layer] + (-.004, .009, .006)[layer] * np.clip((s - .3) / .3, 0, 1)
             lift = lift + .028 * abs(sn) ** 2 * np.sin(np.pi * np.clip(s / .75, 0, 1))  # fuller beside the cheeks
-            ph, am = r.rand() * 2 * np.pi, (.008 + .006 * r.rand()) * np.clip((s - .40) / .3, 0, 1)
+            # 17 Dec: neighbours wave together (big soft waves as in the owner's picture, not a tangle), more toward the ends
+            ph, am = 2.4 * math.sin(b * 7.5) + 1.1 * layer + .9 * r.rand(), (.011 + .004 * r.rand()) * np.clip((s - .36) / .3, 0, 1) * (1 + .35 * s)
             wv = 2 * np.pi * (1 - P[:, 2]) / .118 + ph
             side = np.array([-cs, sn, 0.0])
             P = P + o * (lift * np.clip(s / .06, 0, 1) + am * np.sin(wv))[:, None] + side * (am * 1.3 * np.cos(wv))[:, None]
-            add(P, P - o, .0215 + .007 * r.rand(), .0115, np.interp(s, (0, .12, .88, 1), (.10, .35, .62, 1)))
+            top = 1 - np.clip(s / .46, 0, 1) ** 2 * (3 - 2 * np.clip(s / .46, 0, 1))  # over the crown: wide and flat, one smooth head of hair
+            add(P, P - o, (.0235 + .006 * r.rand()) * (1 + .30 * top), .0125 * (1 - .28 * top), np.interp(s, (0, .06, .72, 1), (.14, .35, .50, 1)))
+    for sd in (-1, 1):  # in front of the ears: short soft strands over the temple, in front of the band
+        for k in range(6):
+            t = np.linspace(0, 1, 16)
+            th = sd * (56 + 4.6 * k + (9 - 1.0 * k) * t + 5 * np.sin(np.pi * t))
+            q0, q1 = .120 + .010 * k, (.222, .246, .238, .266, .252, .276)[k]
+            P = surf(th, q0 + (q1 - q0) * t)
+            o = P - c; o /= np.linalg.norm(o, axis=1)[:, None]
+            add(P + o * (-.001 + .005 * np.sin(np.pi * t))[:, None], c, .0088, .0040, t)
 
 
 def ribbon(w=512, h=256):

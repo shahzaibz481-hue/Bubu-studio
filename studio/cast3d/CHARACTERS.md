@@ -143,3 +143,19 @@ Known gaps: face lines near the eyelids, pale colours, the dress shape. Not yet 
 * Checked: hands, head and body frame by frame on two Shorts and 150 s of a long story: jumps only at camera cuts.
 * Render time (local, per long-video frame, against main): the children cost +8%, the new street / rain / night sets more; a faster
   denoiser pre-pass takes a quarter off every frame (same picture), so the day should end up a little faster than before.
+
+## Daily improvements (17 Dec 2026, branch munna-improve)
+
+* Faces: the cheek runs on to the ear in the face's own skin (`solid.cheeks`; a pale box showed from the side), a small closed
+  frown when sad, laughing closed eyes as on the model sheet, whole eyelids, no smudge beside the mouth, less "lipstick".
+  In low and high shots the children look toward the camera (only the chin was seen from below).
+* Hair: Munna: big soft waves that run together, smooth over the crown, strands at the temples; Mama: curling clumps and a
+  round, full top. Munna's flower earrings. Round shoulders (spikes before), a bell skirt in the side view (it bulged).
+* Hands: the wrist bends and turns, so open hands with fingers are seen instead of fists (`SolidActor._wrist`).
+* Places: living room (turquoise sofa, teddy, toy train), kitchen (painted doors, tiles, enamel pots, fruit), bedroom (daisy
+  blanket, toy box, stars), bunting on the walls; the beach is a real seaside; the park has a slide and swings.
+* Stories: `seaside` (long), `castle` and `slide` (Shorts); the calendar lets the kinds of Shorts take turns.
+* Sound: the instruments stand at their own places (real stereo, safe on one speaker); under a voice only the part of the
+  music where words live steps back. The narrator's voice is unchanged.
+* Render time (local, 20 frames, nothing else running): +2% (long) to +4% (Shorts) per frame; the children and their
+  faces are now worked out once per machine instead of once per video, which wins back about as much.

@@ -325,10 +325,10 @@ def compose_midi(path, duration, mood="happy", seed=1):
     sleepy = not drums
     m.setup(CH_LEAD, gm["lead"], vol=104, pan=64, reverb=45)
     oct_dbl, prog_dbl = gm["dbl"]
-    m.setup(CH_DBL, prog_dbl, vol=62, pan=80, reverb=50)
-    m.setup(CH_CHORD, gm["chords"], vol=88, pan=44, reverb=40, chorus=20)
+    m.setup(CH_DBL, prog_dbl, vol=62, pan=90, reverb=50)
+    m.setup(CH_CHORD, gm["chords"], vol=88, pan=34, reverb=40, chorus=20)
     m.setup(CH_BASS, gm["bass"], vol=100, pan=64, reverb=15)
-    m.setup(CH_BELL, gm["bells"], vol=70, pan=88, reverb=60)
+    m.setup(CH_BELL, gm["bells"], vol=70, pan=98, reverb=60)
     if gm["pad"] is not None:
         m.setup(CH_PAD, gm["pad"], vol=50 if sleepy else 40, pan=64, reverb=70)
     m.setup(CH_FX, 78, vol=70, pan=72, reverb=40)  # whistle -> slide whistle with pitch bend
@@ -446,7 +446,8 @@ def compose_midi(path, duration, mood="happy", seed=1):
     return end * beat_s
 
 
-def _render(midi_path, wav_path, gain=0.5):
+def _render(midi_path, wav_path, gain=0.5, stereo=False):
+    """stereo=True -> (middle, side): the instruments where the band sits (L = middle + side, R = middle - side)."""
     sf2 = find_sf2()
     cmd = ["fluidsynth", "-ni", "-q", "-g", str(gain), "-r", str(SR), "-R", "1", "-C", "0",
            "-o", "synth.cpu-cores=1", "-T", "wav", "-O", "float", "-F", wav_path, sf2, midi_path]
@@ -459,12 +460,13 @@ def _render(midi_path, wav_path, gain=0.5):
     if x.dtype.kind in "iu":
         x = x.astype(np.float64) / float(np.iinfo(x.dtype).max + 1)
     x = np.asarray(x, dtype=np.float64)
+    side = (x[:, 0] - x[:, 1]) / 2 if x.ndim == 2 else np.zeros(len(x))
     if x.ndim == 2:
         x = x.mean(axis=1)
     if sr != SR:
         from scipy.signal import resample_poly
-        x = resample_poly(x, SR, sr)
-    return x
+        x, side = resample_poly(x, SR, sr), resample_poly(side, SR, sr)
+    return (x, side) if stereo else x
 
 
 def _level(x, target_rms, peak=0.85):
@@ -480,22 +482,36 @@ def _level(x, target_rms, peak=0.85):
     return y
 
 
-def fluid_make_music(duration, mood="happy", seed=1):
+def fluid_make_music(duration, mood="happy", seed=1, stereo=False):
     n = int(duration * SR)
     with tempfile.TemporaryDirectory(prefix="bubu_music_") as d:
         mid, wav = os.path.join(d, "song.mid"), os.path.join(d, "song.wav")
         compose_midi(mid, duration, mood, seed)
-        x = _render(mid, wav)
-    x = x[:n]
-    if len(x) < n:
-        x = np.pad(x, (0, n - len(x)))
+        x, side = _render(mid, wav, stereo=True)
+    x, side = (np.pad(k[:n], (0, max(0, n - len(k)))) for k in (x, side))
+    raw = x
     x = _level(x, GM.get(mood, GM["happy"])["rms"])
+    body = slice(0, max(1, n - int(1.5 * SR)))
+    side = side * np.sqrt(np.mean(x[body] ** 2) / (np.mean(raw[body] ** 2) + 1e-12))  # as much louder as the middle became
     fi = min(int(0.01 * SR), len(x))
     x[:fi] *= np.linspace(0, 1, fi)
     fade = int(1.5 * SR)
     if len(x) > fade:
         x[-fade:] *= np.linspace(1, 0, fade)
-    return x
+        side[-fade:] *= np.linspace(1, 0, fade)
+    side[:fi] *= np.linspace(0, 1, fi)
+    return (x, side) if stereo else x
+
+
+def make_music_stereo(duration, mood="happy", seed=1):
+    """17 Dec: (middle, side) of the song, each instrument at its own place between the speakers; side is None when only
+    the synth band is there."""
+    if fluid_ok():
+        try:
+            return fluid_make_music(duration, mood, seed, stereo=True)
+        except Exception as e:
+            print("music2: fluidsynth render failed, synth band instead:", e)
+    return make_music(duration, mood, seed), None
 
 
 def make_music(duration, mood="happy", seed=1):

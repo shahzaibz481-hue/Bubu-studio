@@ -4,8 +4,10 @@ se photo hai, coding aisi karo ke animation real lage", no paid tools, no outsid
 The outlines of the front, side and back pictures give every slice of the body its width and depth; the pictures
 themselves are laid on the surface (front on the front, side on the sides, back on the back), so they look like the owner's
 art from every side. build(key) -> list of parts: dict(name, v, f, uv (front/side/back per vertex), w (the three weights), bone...)."""
+import math
 import os
 
+import cv2
 import numpy as np
 from PIL import Image
 from scipy import ndimage as nd
@@ -186,7 +188,18 @@ def sm(x, s):
     return nd.gaussian_filter1d(np.asarray(x, float), s, mode="nearest")
 
 
+_BUILT = {}
+
+
 def build(key):
+    """The figure's parts; worked out once per run (a render machine makes the day's seven videos one after the other)."""
+    if key not in _BUILT:
+        _BUILT[key] = _build(key)
+    V, parts = _BUILT[key]
+    return V, [dict(p) for p in parts]
+
+
+def _build(key):
     V = Views(key)
     parts = []
 
@@ -216,12 +229,22 @@ def build(key):
             q_ = 1 - v[:, 2]
             more = (26 * (1 - _step(.235, .275, q_))) if key == "munna" else 22 * (1 - _step(.17, .21, q_))  # the fringe reaches further round
             f_ = 1 - _step(46 + more, 62 + more, th); b_ = _step(112, 140, th)
+            # 17 Dec: the cheek goes on to the ear in the face's own skin (the side picture's cheek showed as a pale box)
+            low = _step(.205, .235, q_) if key == "mama" else _step(.228, .250, q_)
+            f_ = f_ * (1 - low) + (1 - _step(96, 112, th)) * low
+            half = np.interp(q_, fy, np.maximum(a, .004))
+            r_ = np.abs(v[:, 0]) / half
+            r2 = np.where(r_ < .70, r_, .70 + .13 * (1 - (1 - np.clip((r_ - .70) / .30, 0, 1)) ** 2.3))
+            F[:, 0] = .5 + (F[:, 0] - .5) * (1 + (r2 / np.maximum(r_, 1e-3) - 1) * low)
             top = _step(.06, .02, 1 - v[:, 2] - HEAD[key][0][0])
             w = np.stack([f_, (1 - f_) * (1 - b_), b_], 1) * (1 - .0 * top)[:, None]
             # under the chin: the jaw's own skin (the pictures have dark hair and shadow there)
             F[:, 0] = .5 + (F[:, 0] - .5) * (1 - .30 * _step(.285, .335, q_))
             F[:, 1] = np.maximum(F[:, 1], 1 - JAW[key])
             k = _step(.35, .8, -n[:, 2]) * _step(.28, .31, q_)
+            nape = _step(80, 100, th) * k  # (under the back of the head: cheek skin, not the front picture's mouth)
+            F[:, 0] = F[:, 0] * (1 - nape) + (.5 + np.clip(v[:, 0] * 2, -.03, .03) / V.aspect) * nape
+            F[:, 1] = F[:, 1] * (1 - nape) + (1 - JAW[key] + .006) * nape
             w = w * (1 - k)[:, None] + np.array([1.0, 0, 0]) * k[:, None]
             # under the locks of hair: plain dark hair (the side and back pictures have a second bow and band there)
             hid = (th > 84) & (q_ < .225) if key == "munna" else (th > 95) & (q_ < .20)
@@ -272,6 +295,8 @@ def build(key):
         band = hair.headband(surf, band_line(V))
         v, f, uv = hair.band_mesh(band)
         add("band", v, f, "F", tex="band", uv=uv)
+        v, f, uv = flower(key)
+        add("earrings", v, f, "F", tex="pearl", uv=uv)
     v, f, uv = hair.locks(key, surf, band)
     add("locks", v, f, "F", tex="locks", uv=uv)
     # ---- trunk
@@ -302,7 +327,7 @@ def build(key):
         fy = np.linspace(.545, .838, 36)
         wd = V.width(V.card, fy); d = V.depth(np.clip(fy, .56, .833))
         a0 = sm((wd[:, 1] - wd[:, 0]) / 2, 2); a0 = np.minimum(a0, np.interp(fy, (.545, .60, .70, .838), (.097, .135, .19, .232)))
-        v, f = loft(1 - fy, np.zeros(36), a0, sm(d.mean(1), 4) * 0 + np.interp(fy, (.545, .838), (0, -.012)), sm((d[:, 1] - d[:, 0]) / 2, 4) * np.interp(fy, (.545, .62), (.75, 1)), p=2.1)
+        v, f = loft(1 - fy, np.zeros(36), a0, np.interp(fy, (.545, .60, .838), (-.0025, .004, .012)), np.interp(fy, (.545, .575, .62, .70, .78, .838), (.066, .080, .104, .140, .166, .180)), p=2.1)  # 17 Dec: a bell in the side view too (it bulged in front)
         add("skirt", v, [q for q in f if len(v) - 1 not in q], "F", tex="cloth")  # open at the bottom
         # long hair: from behind the ears down the back
         fy = np.linspace(.10, .585, 56)
@@ -351,8 +376,10 @@ def build(key):
         z = 1 - (pv[:, 2] - off[1]) / (V.ch * K)
         v = np.stack([x, pv[:, 1] / (V.ch * K), z], 1)
         uv = np.stack([pv[:, 0] / A.shape[1], 1 - pv[:, 2] / A.shape[0]], 1)
+        shp = ((sx - off[0]) / (V.cw * K) * V.aspect - .5 * V.aspect, 1 - (sy - off[1]) / (V.ch * K))
+        v = round_shoulder(v, np.array([shp[0], 0, shp[1]]))
         add(f"arm{i}", v, f, "F", tex="apose", uv=uv)
-        parts[-1]["shoulder"] = ((sx - off[0]) / (V.cw * K) * V.aspect - .5 * V.aspect, 1 - (sy - off[1]) / (V.ch * K))
+        parts[-1]["shoulder"] = shp
     if key == "munna":
         c = V.card; hsv = np.asarray(Image.fromarray((c[..., :3] * 255).astype("uint8")).convert("HSV")).astype(int)
         yy, xx = np.mgrid[0:V.ch, 0:V.cw]
@@ -363,6 +390,78 @@ def build(key):
         v = np.stack([(pv[:, 0] / V.cw - .5) * V.aspect, pv[:, 1] / V.ch - .088, 1 - pv[:, 2] / V.ch], 1)
         add("bow", v, f, "F")
     return V, parts
+
+
+def round_shoulder(v, s, r=.034, t0=-.030, t1=.085):
+    """17 Dec: the cut end of the sleeve becomes a round shoulder: a ball of radius r round the joint that runs over into the
+    sleeve's own shape (the thin cut end stood up as a spike when the arms came in)."""
+    far = v[np.argsort(-np.linalg.norm(v - s, axis=1))[:40]].mean(0)
+    d = (far - s) / np.linalg.norm(far - s)
+    e = np.array([-d[2], 0, d[0]])  # across the arm, in the picture
+    t, q, y = (v - s) @ d, (v - s) @ e, v[:, 1]
+    lo = t.min()
+    near = t < t1
+    t = np.where(near, t1 + (t - t1) * (t1 - t0) / (t1 - lo), t)  # the end sits a little inside the chest
+    bins = np.linspace(t0, t1, 15)
+    mid = (bins[1:] + bins[:-1]) / 2
+    c, hq, hy = [], [], []
+    for i in range(14):
+        k = (t >= bins[i]) & (t <= bins[i + 1])
+        c.append((q[k].max() + q[k].min()) / 2); hq.append(np.ptp(q[k]) / 2); hy.append(np.ptp(y[k]) / 2)
+    c, hq, hy = (np.interp(t, mid, sm(x, .8)) for x in (c, hq, hy))
+    ball = r * np.sqrt(np.clip(1 - np.clip((t0 + r - t) / r, 0, 1) ** 2, 1e-4, 1))
+    w = _step(.035, t1, t)
+    q = np.where(near, q * w + np.clip((q - c) / np.maximum(hq, 1e-3), -1, 1) * ball * (1 - w), q)
+    y = np.where(near, y * w + np.clip(y / np.maximum(hy, 1e-3), -1, 1) * ball * .95 * (1 - w), y)
+    return s + t[:, None] * d + q[:, None] * e + np.stack([0 * y, y, 0 * y], 1)
+
+
+def cheeks(key, img):
+    """17 Dec: the outer cheeks of a face picture in one smooth skin, and above them plain hair: this part of the picture is
+    stretched round to the ear (single rows of it showed as stripes there)."""
+    h, w = img.shape[:2]
+    whole, img = img, img[:int(.42 * h)]  # only the head
+    H = np.array(HEAD[key])
+    q = (np.arange(len(img)) / h)[:, None]
+    a = np.maximum(np.interp(q[:, 0], H[:, 0], H[:, 1]), .004)[:, None]
+    r = np.abs(np.arange(w) / w - .5)[None, :] * (w / h) / a
+    rgb = img[..., :3]
+    v, lum = rgb.max(2), rgb.min(2) / np.maximum(rgb.max(2), 1e-3)
+    out = rgb.copy()
+    y0 = .212 if key == "mama" else .236
+    s = h * .022
+    for pick, zone, sg in (((v > .80) & (lum > .52) & (r > .5) & (r < .86) & (q > y0 + .012) & (q < JAW[key] - .004), _step(y0 - .004, y0 + .010, q) * _step(.64, .78, r), s),
+                           ((v < .45) & (r > .4) & (q < y0) & (q > .10), (1 - _step(y0 - .004, y0 + .010, q)) * _step(.76, .84, r) * _step(.13, .15, q), s * .6)):
+        m = pick.astype(np.float32)[..., None]
+        k = 4  # worked out small (the fill is smooth anyway)
+        lo = cv2.resize(np.concatenate([rgb * m, m], 2), (w // k, len(img) // k), interpolation=cv2.INTER_AREA)
+        lo = nd.gaussian_filter(lo, (sg / k, sg / k, 0)) + nd.gaussian_filter(lo, (sg * 4 / k, sg * 4 / k, 0)) * 1e-2
+        fill = cv2.resize(lo[..., :3] / (lo[..., 3:] + 1e-6), (w, len(img)), interpolation=cv2.INTER_CUBIC)
+        z = (zone * (q < JAW[key] + .02))[..., None]
+        z = np.broadcast_to(z, fill.shape[:2] + (1,))
+        out = out * (1 - z) + fill * z
+    return np.concatenate([out, whole[len(img):, :, :3]])
+
+
+def flower(key):
+    """The girl's little flower earrings (a gold bead, five white petals round a gold middle) -> vertices, faces, uv."""
+    e = EAR[key]
+    V_, F_, U_, k = [], [], [], 0
+
+    def bead(c, r, col):
+        nonlocal k
+        u = np.linspace(0, np.pi, 7)
+        v, f = loft(c[2] + r[2] * np.cos(u), np.full(7, c[0]), np.maximum(r[0] * np.sin(u), 1e-4), np.full(7, c[1]), np.maximum(r[1] * np.sin(u), 1e-4), n=10, p=2)
+        V_.append(v); F_.extend(tuple(i + k for i in q) for q in f); U_.append(np.tile([[col, .5]], (len(v), 1))); k += len(v)
+    for sd in (-1, 1):
+        c = np.array([sd * (e["x"] + .010), e["d"] - .024, 1 - e["y"] - e["r"][2] - .004])
+        bead(c + (0, 0, .009), (.0035,) * 3, .75)
+        m = c - (0, 0, .011)
+        for j in range(5):
+            a = math.tau * j / 5 + math.pi / 2
+            bead(m + np.array([.0078 * math.cos(a), 0, .0078 * math.sin(a)]), (.0058, .0035, .0058), .25)
+        bead(m - (0, .003, 0), (.0045, .003, .0045), .75)
+    return np.concatenate(V_), F_, np.concatenate(U_)
 
 
 def band_line(V):

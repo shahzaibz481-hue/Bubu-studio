@@ -14,7 +14,7 @@ saga.FORMS.update({
     "gira": ("गिरा", "गिरी", "گرا", "گری"), "mila": ("मिला", "मिली", "ملا", "ملی"), "raha": ("रहा", "रही", "رہا", "رہی"),
     "tha": ("था", "थी", "تھا", "تھی"), "tuta": ("टूटा", "टूटी", "ٹوٹا", "ٹوٹی"), "apna": ("अपना", "अपनी", "اپنا", "اپنی"),
     "chamka": ("चमका", "चमकी", "چمکا", "چمکی"), "jadui": ("जादुई", "जादुई", "جادوئی", "جادوئی"),
-    "diya": ("दिया", "दी", "دیا", "دی"),
+    "milega": ("मिलेगा", "मिलेगी", "ملے گا", "ملے گی"), "diya": ("दिया", "दी", "دیا", "دی"),
 })
 
 # the things a story can be about (drawable props, sensible for the pattern)
@@ -419,6 +419,36 @@ def sp_guess(s):
     s.add([N(*s.moral, who="mama", act="clap")], bg=bg, fx=[[0.3, "confetti", 0.5, 0.3]], boost=True)
 
 
+# 17 Dec 2026: the new places of the 3D studio (a seaside, a playground in the park) get their own stories
+def sp_castle(s):
+    """Seaside: a wave washes the sand castle away; crying does not bring it back, building together does."""
+    s.category = "never-give-up"
+    s.title = dict(roman="Ret Ka Mahal!", hi="रेत का महल!", ur="ریت کا محل!", thumb="RET KA MAHAL!")
+    castle = lambda c="pink", **k: s.P("sandcastle", 0.5, size=0.15, color=c, **k)
+    s.add([N("मुन्ना ने समंदर किनारे रेत का महल बनाया! कितना प्यारा!", "منا نے سمندر کنارے ریت کا محل بنایا! کتنا پیارا!", who="munna", act="clap")],
+          bg="beach", shot="insert", props=[castle()], trans="none", sfx=[[0.4, "twinkle"]])
+    s.add([N("अरे! एक बड़ी लहर आई, और महल बह गया!", "ارے! ایک بڑی لہر آئی، اور محل بہہ گیا!", who="munna", act="sad")],
+          bg="beach", shot="insert", props=[s.P("sandpile", 0.5, size=0.15, color="pink")], sfx=[[0.3, "whoosh"], [1.2, "splash"]])
+    s.add([N("मामा बोला, रोना नहीं! इस बार थोड़ा दूर बनाते हैं!", "ماما بولا، رونا نہیں! اس بار تھوڑا دور بناتے ہیں!", who="mama", act="nod"),
+           N("दोनों ने मिल के बनाया... और भी बड़ा महल!", "دونوں نے مل کے بنایا... اور بھی بڑا محل!", who="munna", act="jump")],
+          bg="beach", shot="two", props=[s.P("sandcastle", 0.5, size=0.19, color="yellow", start=2.6)], fx=[[2.7, "stars", 0.5, 0.5]], sfx=[[2.6, "tada"]], boost=True)
+    s.moral = ("गिर जाए तो फिर से बनाओ! आप रेत में क्या बनाते हो?", "گر جائے تو پھر سے بناؤ! آپ ریت میں کیا بناتے ہو؟")
+    s.add([N(*s.moral, who="mama", act="clap")], bg="beach", props=[s.P("sandcastle", 0.5, size=0.19, color="yellow")])
+
+
+def sp_slide(s):
+    """Playground: both want to be first on the slide and nobody slides; one turn each, and everybody plays."""
+    s.category = "taking-turns"
+    s.title = dict(roman="Pehle Kaun? Jhoola Time!", hi="पहले कौन? झूला टाइम!", ur="پہلے کون؟ جھولا ٹائم!", thumb="PEHLE KAUN?")
+    s.add([N("पार्क में नया झूला! मुन्ना बोली, पहले मैं!", "پارک میں نیا جھولا! منا بولی، پہلے میں!", who="munna", act="jump")], bg="park", trans="none", sfx=[[0.3, "boing"]])
+    s.add([N("मामा बोला, नहीं! पहले मैं! और दोनों वहीं खड़े रह गए।", "ماما بولا، نہیں! پہلے میں! اور دونوں وہیں کھڑے رہ گئے۔", who="mama", act="shake")], bg="park")
+    s.add([N("तभी मुन्ना को आइडिया आया! एक बार तुम, एक बार मैं!", "تبھی منا کو آئیڈیا آیا! ایک بار تم، ایک بار میں!", who="munna", act="nod"),
+           N("फिर तो ख़ूब मज़ा आया! वीईई!", "پھر تو خوب مزہ آیا! ویییی!", who="mama", act="dance")], bg="park", sfx=[[1.0, "ding"], [3.6, "whoosh"]],
+          fx=[[3.4, "confetti", 0.5, 0.3]], boost=True)
+    s.moral = ("बारी बारी खेलो, तो सब जीतते हैं! आपको कौन सा झूला पसंद है?", "باری باری کھیلو، تو سب جیتتے ہیں! آپ کو کون سا جھولا پسند ہے؟")
+    s.add([N(*s.moral, who="munna", act="clap")], bg="park")
+
+
 SHORT_PATTERNS = {"lost": (sp_lost, TOYS + ["star"]), "share": (sp_share, TOYS), "count": (sp_count, FOOD + ["star", "flower", "balloon", "ball", "car"]),
                   "broken": (sp_broken, ["car", "train", "boat", "plane", "xylophone", "crown", "truck", "bus"]), "magic": (sp_magic, TOYS + SKY),
                   "stuck": (sp_stuck, ["ball", "kite", "balloon", "yoyo", "crown", "plane"]), "gift": (sp_gift, TOYS + FOOD),
@@ -430,7 +460,8 @@ SHORT_PATTERNS = {"lost": (sp_lost, TOYS + ["star"]), "share": (sp_share, TOYS),
                   "choice": (sp_choice, ["ball", "kite", "yoyo", "car", "crown", "boat", "train"]),
                   "twist": (sp_twist, ["cake", "ice_cream", "apple", "banana", "watermelon"]),
                   "hiccup": (sp_hiccup, ["apple"]), "box": (sp_box, ["gift"]), "kite": (sp_kite, ["kite"]),
-                  "guess": (sp_guess, ["ball", "star", "flower"])}
+                  "guess": (sp_guess, ["ball", "star", "flower"]),
+                  "castle": (sp_castle, ["crown"]), "slide": (sp_slide, ["ball"])}
 ANIMAL_SHORTS = {"animal", "hiccup", "box"}  # Shorts whose key carries an animal: gen:<pattern>:<thing>:<animal>
 MINI_SHORTS = {"box", "kite", "guess"}  # Dec 14: 40-70 s mini stories / games (the others are 20-35 s micro stories)
 
@@ -609,5 +640,44 @@ def mp_race(s):
     s.ending("mama", "आप अपने दोस्त की मदद कब करते हो? कमेंट में बताओ!", "آپ اپنے دوست کی مدد کب کرتے ہو؟ کمنٹ میں بتاؤ!")
 
 
-MAIN_PATTERNS = {"lost_animal": (mp_lost_animal, ["ball", "balloon", "kite"]), "treasure": (mp_treasure, TOYS),
+def mp_seaside(s):
+    """A day by the sea: the thing floats away on a wave; nobody runs after it into the water; the next waves bring it back."""
+    V = info(s.thing)
+    s.category = "seaside-adventure"
+    s.title = dict(roman=f"Samandar Aur {V['roman']}", hi=f"समंदर और {V['hi']}", ur=f"سمندر اور {V['ur']}", thumb="SAMANDAR!")
+    here = lambda x=0.5, **k: tp(s, x, size=0.11, **k)
+    castle = lambda x=0.5, **k: s.P("sandcastle", x, size=0.16, color="pink", **k)
+    s.cold([N("समंदर की लहर ले गई, मुन्ना {ka} {T}!", "سمندر کی لہر لے گئی، منا {ka} {T}!", who="munna", act="surprised"),
+            N("क्या वो वापस {milega}?", "کیا وہ واپس {milega}؟", who="mama", act="surprised")], bg="beach", props=[here(0.5, y=0.6, motion="float")])
+    s.title_card()
+    s.add([N("एक सुहानी सुबह, मुन्ना और मामा समंदर किनारे पहुँचे।", "ایک سہانی صبح، منا اور ماما سمندر کنارے پہنچے۔", who="munna", act="jump"),
+           N("नीला पानी, गरम रेत, और ठंडी ठंडी हवा!", "نیلا پانی، گرم ریت، اور ٹھنڈی ٹھنڈی ہوا!", who="mama", act="dance")], bg="beach", props=[here(0.5, motion="bounce")])
+    s.add([N("मामा बोला, याद है ना? पानी के पास अकेले नहीं जाते!", "ماما بولا، یاد ہے نا؟ پانی کے پاس اکیلے نہیں جاتے!", who="mama", act="nod"),
+           N("मुन्ना बोली, हाँ! हमेशा बड़ों के साथ!", "منا بولی، ہاں! ہمیشہ بڑوں کے ساتھ!", who="munna", act="nod"),
+           N("अम्मी अब्बू पास ही छतरी के नीचे बैठे थे।", "امی ابو پاس ہی چھتری کے نیچے بیٹھے تھے۔")], bg="beach")
+    s.add([N("चलो, रेत का महल बनाते हैं! एक बाल्टी, दो बाल्टी, तीन बाल्टी!", "چلو، ریت کا محل بناتے ہیں! ایک بالٹی، دو بالٹی، تین بالٹی!", who="munna", act="clap"),
+           N("और बन गया, सबसे प्यारा महल!", "اور بن گیا، سب سے پیارا محل!", who="mama", act="jump")],
+          bg="beach", shot="two", props=[castle(start=3.2)], sfx=[[3.2, "tada"]], fx=[[3.3, "stars", 0.5, 0.5]])
+    s.interlude("beach")
+    s.add([N("तभी एक बड़ी लहर आई... शशश!", "تبھی ایک بڑی لہر آئی... ششش!", who="mama", act="surprised"),
+           N("और {T} पानी में बह {gaya}!", "اور {T} پانی میں بہہ {gaya}!", who="munna", act="sad")],
+          bg="beach", props=[here([[0, 0.5], [2, 0.55], [5, 0.9]]), castle(0.3)], sfx=[[0.8, "whoosh"], [1.6, "splash"]])
+    s.add([N("मुन्ना दौड़ने लगी, पर मामा ने उसका हाथ पकड़ लिया।", "منا دوڑنے لگی، پر ماما نے اس کا ہاتھ پکڑ لیا۔", who="mama", act="shake"),
+           K("रुको! चीज़ फिर मिल जाएगी, पर तुम सबसे क़ीमती हो!", "رکو! چیز پھر مل جائے گی، پر تم سب سے قیمتی ہو!", "nod")], bg="beach", boost=True)
+    s.add([N("मुन्ना रुक गई। आँखों में आँसू थे, पर बात सही थी।", "منا رک گئی۔ آنکھوں میں آنسو تھے، پر بات صحیح تھی۔", who="munna", act="sad"),
+           N("मामा ने उसे गले लगाया।", "ماما نے اسے گلے لگایا۔", who="mama", act="hug")], bg="beach", fx=[[2.4, "hearts", 0.5, 0.4]])
+    s.interlude("beach")
+    s.add([N("फिर दोनों बैठ के लहरें गिनने लगे। आप भी गिनो!", "پھر دونوں بیٹھ کے لہریں گننے لگے۔ آپ بھی گنو!", who="mama", act="sit"),
+           N("एक लहर, दो लहर, तीन लहर, चार लहर...", "ایک لہر، دو لہر، تین لہر، چار لہر...", who="munna", act="sit")], bg="beach")
+    s.add([N("और पाँचवीं लहर के साथ... वो देखो!", "اور پانچویں لہر کے ساتھ... وہ دیکھو!", who="munna", act="surprised"),
+           N("{T} वापस आ {gaya}! बिल्कुल उनके पास!", "{T} واپس آ {gaya}! بالکل ان کے پاس!", who="mama", act="jump")],
+          bg="beach", props=[here([[0, 0.9], [3.5, 0.5]])], sfx=[[0.6, "splash"], [3.2, "tada"]], fx=[[3.4, "confetti", 0.5, 0.3]], boost=True)
+    s.add([N("मुन्ना बोली, अच्छा हुआ मैं पानी में नहीं भागी! शुक्रिया मामा!", "منا بولی، اچھا ہوا میں پانی میں نہیں بھاگی! شکریہ ماما!", who="munna", act="laugh"),
+           N("मामा बोला, दोस्त इसी लिए तो होते हैं!", "ماما بولا، دوست اسی لیے تو ہوتے ہیں!", who="mama", act="laugh")], bg="beach", props=[here(0.5), castle(0.72)])
+    s.interlude("beach")
+    s.moral = ("पानी के पास हमेशा बड़ों के साथ जाओ! आप सबसे क़ीमती हो!", "پانی کے پاس ہمیشہ بڑوں کے ساتھ جاؤ! آپ سب سے قیمتی ہو!")
+    s.ending("munna", "आपको समंदर में क्या सबसे अच्छा लगता है? कमेंट में बताओ!", "آپ کو سمندر میں کیا سب سے اچھا لگتا ہے؟ کمنٹ میں بتاؤ!")
+
+
+MAIN_PATTERNS = {"seaside": (mp_seaside, ["ball", "boat", "crown", "kite", "balloon", "plane"]), "lost_animal": (mp_lost_animal, ["ball", "balloon", "kite"]), "treasure": (mp_treasure, TOYS),
                  "wishes": (mp_wishes, ["star", "flower", "crown", "balloon", "bubble", "kite"]), "race": (mp_race, TOYS + ["cake", "flower"])}
