@@ -111,6 +111,18 @@
    "fb_links": {
     "short1": "https://facebook.com/1641306713985410",
     "short2": "https://facebook.com/1008767975221948"
+   },
+   "tt_links": {
+    "main": "scheduled:2521363a-2ccb-4d84-ae13-b807c68ad231",
+    "short1": "scheduled:457c4937-ff48-49f0-b29a-6b0726816261",
+    "short2": "scheduled:9dd62508-7407-4fb1-a354-2b1e60b7b7ef",
+    "tiktok1": "scheduled:0ae0e579-7f63-4c9b-951d-e018347610d3",
+    "tiktok2": "scheduled:427ea486-6cf8-4bdd-8a5a-abc438eaa464",
+    "tiktok3": "scheduled:10ac3d9d-7b47-496d-9b86-9a7b3f46975c",
+    "tiktok4": "scheduled:7976cccc-f7e5-4f34-8368-0d73cb65637a"
+   },
+   "ig_links": {
+    "short1": "https://www.instagram.com/reel/DhKqmHVhT0e/"
    }
   },
   {
@@ -217,6 +229,23 @@
    "fb_links": {
     "short1": "https://facebook.com/1789144295519224",
     "short2": "https://facebook.com/1842392250334455"
+   },
+   "links": {
+    "main": "https://www.youtube.com/watch?v=8G3O0MQA0Rs",
+    "short1": "https://www.youtube.com/watch?v=BD2c8u4XgUE"
+   },
+   "tt_links": {
+    "main": "scheduled:802bbb7f-5acd-4f8d-af2b-75f04789e2ff",
+    "short1": "scheduled:0e385dd3-5b64-4b85-b660-c6a8161817ec",
+    "short2": "scheduled:aa8506bf-9222-454f-a570-350d997bc2c0",
+    "tiktok1": "scheduled:dd83cfca-85bb-4718-a23c-ea5e00cc5cdc",
+    "tiktok2": "scheduled:6abaf17e-fa74-4f58-8e21-48f9fc9a4704",
+    "tiktok3": "scheduled:674c0a37-799c-4901-8760-01ecd3f49a5d",
+    "tiktok4": "scheduled:bb2a424b-5b4e-4491-a213-550dc3e3e62b"
+   },
+   "ig_links": {
+    "short1": "https://www.instagram.com/reel/DhKqh_yiYx9/",
+    "short2": "https://www.instagram.com/reel/DhKqiASTLgy/"
    }
   },
   {
@@ -231,7 +260,7 @@
     "tiktok3": "munna-magic-xylophone-983",
     "tiktok4": "munna-animal-cake-pig-84"
    },
-   "status": "approved",
+   "status": "published",
    "thumb": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261218/thumb.jpg",
    "sheet": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261218/review.png",
    "topics": {
@@ -323,6 +352,24 @@
    "fb_links": {
     "short1": "https://facebook.com/3090404907966424",
     "short2": "https://facebook.com/1213988021284051"
+   },
+   "links": {
+    "main": "https://www.youtube.com/watch?v=Wh0Omdua8_E",
+    "short1": "https://www.youtube.com/watch?v=kQf-XIzfzOY",
+    "short2": "https://www.youtube.com/watch?v=HUWRTxj2XrQ"
+   },
+   "tt_links": {
+    "main": "scheduled:7ecd63c6-2000-443a-8c5a-2eeb4c2f2bd5",
+    "short1": "scheduled:35ca0f36-0ee8-4e70-99d1-830fb79e5f7c",
+    "short2": "https://www.tiktok.com/@bubutoonss/video/7721138513151888661",
+    "tiktok1": "scheduled:9f97dcda-b122-4f0a-a7ab-b542219cbc93",
+    "tiktok2": "https://www.tiktok.com/@bubutoonss/video/7720645058457881877",
+    "tiktok3": "https://www.tiktok.com/@bubutoonss/video/7720660513096617237",
+    "tiktok4": "https://www.tiktok.com/@bubutoonss/video/7720675778555366677"
+   },
+   "ig_links": {
+    "short1": "https://www.instagram.com/reel/DhIBLKnhh9h/",
+    "short2": "https://www.instagram.com/reel/DhFBi3DRa76/"
    }
   },
   {
@@ -337,7 +384,7 @@
     "tiktok3": "munna-fair-cake-973",
     "tiktok4": "munna-magic-truck-74"
    },
-   "status": "approved",
+   "status": "published",
    "thumb": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261217/thumb.jpg",
    "sheet": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261217/review.png",
    "topics": {
@@ -429,6 +476,24 @@
    "fb_links": {
     "short1": "https://facebook.com/1228655006168379",
     "short2": "https://facebook.com/2087816055253624"
+   },
+   "links": {
+    "main": "https://www.youtube.com/watch?v=YbGVvKorZ6s",
+    "short1": "https://www.youtube.com/watch?v=Kw0iAv2wdSE",
+    "short2": "https://www.youtube.com/watch?v=Pd4mrKBzh78"
+   },
+   "tt_links": {
+    "main": "scheduled:2ae25508-a0be-49db-bd8b-7c0bbefd5fe3",
+    "short1": "https://www.tiktok.com/@bubutoonss/video/7720744177016884500",
+    "short2": "https://www.tiktok.com/@bubutoonss/video/7720768181417020679",
+    "tiktok1": "https://www.tiktok.com/@bubutoonss/video/7720629888230771988",
+    "tiktok2": "https://www.tiktok.com/@bubutoonss/video/7720645266105257234",
+    "tiktok3": "https://www.tiktok.com/@bubutoonss/video/7720660465046670598",
+    "tiktok4": "https://www.tiktok.com/@bubutoonss/video/7720675770317802773"
+   },
+   "ig_links": {
+    "short1": "https://www.instagram.com/reel/DhFBZkvhnlN/",
+    "short2": "https://www.instagram.com/reel/DhFBiZfNvaE/"
    }
   },
   {
@@ -572,17 +637,20 @@
     "short2": "https://www.youtube.com/watch?v=AFxBXAMt_Jw"
    },
    "tt_links": {
-    "main": "scheduled:8f9f9a94-ef35-47d2-99fc-5a275d695a01",
-    "short1": "scheduled:925a7d8e-55db-48fe-ac7b-be82f1ef1829",
-    "short2": "scheduled:7dd94a72-bfbf-4800-b0c7-0465f2b5a3cb",
-    "tiktok1": "scheduled:aa5d5327-3532-466c-abc5-50d6b8d05db2",
-    "tiktok2": "scheduled:c147bb24-84e3-4c78-b30f-e9b27aff064d",
-    "tiktok3": "scheduled:31e71448-55b1-4d0b-88f2-8c6685abb438",
-    "tiktok4": "scheduled:51133387-114d-42a7-837b-3f20dacfffe1"
+    "main": "https://www.tiktok.com/@bubutoonss/video/7719893977947753746",
+    "short1": "https://www.tiktok.com/@bubutoonss/video/7719909389108268289",
+    "short2": "https://www.tiktok.com/@bubutoonss/video/7719924992288492807",
+    "tiktok1": "https://www.tiktok.com/@bubutoonss/video/7719886821626301716",
+    "tiktok2": "https://www.tiktok.com/@bubutoonss/video/7719902372402613525",
+    "tiktok3": "https://www.tiktok.com/@bubutoonss/video/7719918959620984072",
+    "tiktok4": "https://www.tiktok.com/@bubutoonss/video/7719933596634549524"
    },
    "ig_links": {
     "short1": "https://www.instagram.com/reel/DhAWsdIuscr/",
     "short2": "https://www.instagram.com/reel/DhAWsgvBFr_/"
+   },
+   "ig_errors": {
+    "main": "file 169 MB, over the 100 MB Instagram limit in vidIQ"
    }
   },
   {
