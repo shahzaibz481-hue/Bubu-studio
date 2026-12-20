@@ -585,6 +585,8 @@ class SolidActor(C.CardActor):
         if f == "laugh" and v_silent(s["vis"]) and hold(s["T"], self.seed + 31, 1.7, .05) > -.1:
             shut = True  # laughing eyes: squeezed shut now and then, as on the model sheet
         mth, brw = self.FACES[f.replace("_b", "")]
+        if f.endswith("_b") or mood == "sleep":
+            brw = ""  # 20 Dec: asleep: resting lids, not laughing eyes
         v = faces3d.viseme(s["vis"])
         if v is not None:  # this child is speaking: the lips say the words, the brows keep the feeling
             mth = v

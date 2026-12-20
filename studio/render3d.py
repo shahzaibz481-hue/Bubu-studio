@@ -2016,7 +2016,8 @@ class Sets:
             foam.from_pydata([(x, y - w * 1.2 - 0.1, z + 0.03) for x, y, z in edge] + [(x, y + w * (0.7 + 0.4 * math.sin(x * 3.3 + k)), z + 0.03) for x, y, z in edge], [],
                              [(i, i + 1, N + i + 1, N + i) for i in range(N - 1)])
             foam.materials.append(mat("#FFFFFF", 0.8, emit=0.35))
-            bpy.context.scene.collection.objects.link(bpy.data.objects.new(foam.name, foam))
+            o_ = bpy.data.objects.new(foam.name, foam); bpy.context.scene.collection.objects.link(o_)
+            o_.visible_shadow = False  # (20 Dec: its shadow drew a black line along every wave)
         for k, (x, y, r_) in enumerate(((-15, 36, 5.0), (17, 38, 6.5), (25, 37, 4.0))):  # green islands far away
             ball(f"{n}_isl{k}", r_, (x, y, -0.3), (1.5, 0.5, 0.45), None, mat(("#6FBF5A", "#58AE52")[k % 2], 0.9), seg=28)
         self.palm(n + "_p1", -5.6, 3.2, 4.4, 0.8); self.palm(n + "_p2", 6.2, 3.6, 4.0, -0.7); self.palm(n + "_p3", -9.0, 4.6, 5.0, 0.4)
@@ -2036,7 +2037,7 @@ class Sets:
         for k in range(7):
             box(f"{n}_tw{k}", (0.28, 1.1, 0.03), (3.2 + k * 0.28, 2.5, 0.025), None, mat(("#FF7DB4", "#FFF4C2")[k % 2], 0.9), bevel=0.01)
         self.thing(n + "_bb", "ball", -3.2, 3.4, 0.0, 1.9, "#FF5A6E")
-        self.thing(n + "_bo", "boat", 2.6, 13.0, 0.02, 7.0, "#FF5A6E")
+        self.thing(n + "_bo", "boat", 2.6, 13.0, -0.95, 7.0, "#FF5A6E")  # (20 Dec: in the water; it hovered over it)
         cyl(n + "_pail", 0.17, 0.34, (-2.2, 2.6, 0.17), None, mat("#4AB8FF", 0.4), r2=0.24, verts=20)
         self.life(n, 0, gulls=3, balloons=1)
         for k in range(12):  # shells and starfish on the sand
