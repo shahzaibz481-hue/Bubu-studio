@@ -238,9 +238,39 @@ def voice_filter(kid):
            # 16 Dec (owner: realistic, smooth voices): less boxy low middle, clearer words on a phone speaker, a little air
            # above 8 kHz that the free voice service leaves out, sharp "s" sounds held back
            "equalizer=f=290:t=q:w=0.9:g=-2.5,equalizer=f=3300:t=q:w=0.8:g=2.5,deesser=i=0.25:m=0.5:f=0.28,"
-           "aexciter=amount=1.2:drive=5:freq=7500:blend=0,"
+           "aexciter=amount=0.6:drive=3:freq=7500:blend=0,"  # (20 Dec: was 1.2: it made every "s" and "ch" 3-5 dB sharper)
            "afade=t=in:d=0.012,adelay=80,loudnorm=I=-17:TP=-2:LRA=9,aresample=44100")
     return af
+
+
+def soften_s(wav, ceiling_db=-15.0):
+    """20 Dec 2026 (owner: realistic, smooth voices): the hiss of "s", "sh" and "ch" came out nearly as loud as the vowels, about
+    every two seconds. Only those moments are turned down, and only above 4.2 kHz: there the sound may reach `ceiling_db` under
+    the line's own loud syllables (a natural recording has -12 to -15). Everything else stays exactly as it was."""
+    import wave
+
+    import numpy as np
+    from scipy.ndimage import gaussian_filter1d, minimum_filter1d
+    from scipy.signal import butter, sosfiltfilt
+    with wave.open(wav, "rb") as f:
+        pr = f.getparams()
+        if pr.sampwidth != 2 or pr.nchannels != 1 or pr.nframes < 4000:
+            return
+        x = np.frombuffer(f.readframes(pr.nframes), dtype="<i2").astype(np.float64) / 32768
+    sr = pr.framerate
+    hi = sosfiltfilt(butter(2, 4200, "hp", fs=sr, output="sos"), x)
+
+    def level(y, ms=8):
+        return np.sqrt(np.maximum(0, gaussian_filter1d(y ** 2, sr * ms / 2000)) + 1e-12)
+    voice = np.percentile(level(x - hi, 20)[::64], 90)  # the loud syllables without the hiss
+    e = level(hi)
+    top = voice * 10 ** (ceiling_db / 20)
+    g = np.where(e > top, (top / e) ** .9, 1.0)
+    g = gaussian_filter1d(minimum_filter1d(g, int(sr * .006) | 1), sr * .003)  # opens and closes in a few milliseconds: no clicks
+    y = x - hi * (1 - g)
+    with wave.open(wav, "wb") as f:
+        f.setparams(pr)
+        f.writeframes((np.clip(y, -1, 1) * 32767).astype("<i2").tobytes())
 
 
 class Voice:
@@ -272,7 +302,7 @@ class Voice:
         text = re.sub(r",\s*([!?।؟])", r"\1", text)
         p = prof or {}
         vo, ra, pi, kid = p.get("voice", self.voice), p.get("rate", self.rate), p.get("pitch", self.pitch), float(p.get("kid", self.kid))
-        key = hashlib.md5(f"v3|{vo}|{ra}|{pi}|{kid}|{text}".encode()).hexdigest()[:16]
+        key = hashlib.md5(f"v4|{vo}|{ra}|{pi}|{kid}|{text}".encode()).hexdigest()[:16]
         wav = os.path.join(self.dir, key + ".wav")
         if not os.path.exists(wav):
             mp3 = wav[:-4] + ".mp3"
@@ -295,6 +325,10 @@ class Voice:
             if ok:
                 af = voice_filter(kid)
                 subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", mp3, "-af", af, "-ac", "1", "-ar", "44100", wav], check=True)
+                try:
+                    soften_s(wav)
+                except Exception as e:  # never lose a line over the polish
+                    print("soften_s skipped:", repr(e)[:120])
             else:
                 self.fallbacks += 1
                 exe = shutil.which("espeak-ng") or shutil.which("espeak")

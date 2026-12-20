@@ -120,7 +120,8 @@ MAX_UPLOAD_MB = 280  # vidIQ takes videos up to 299 MB
 
 def to_4k(cfg, path):
     """Owner (10 Dec 2026): 4K. The free machines cannot render 3D at 4K, so the finished 1080p video is upscaled to
-    2160p (lanczos), lightly sharpened, with a soft cinematic vignette. YouTube streams 4K uploads at a much higher
+    2160p (lanczos), lightly sharpened (20 Dec: without the vignette: it made every picture greyer toward the edges, 6% darker
+    in all, and only in the videos that fitted the upload limit). YouTube streams 4K uploads at a much higher
     bitrate (VP9/AV1), so the picture looks sharper on every screen. Kept only if it worked and stays under the
     upload limit; otherwise the 1080p file stays."""
     if not cfg.get("output_4k", True) or not os.path.exists(path):
@@ -133,9 +134,16 @@ def to_4k(cfg, path):
         if max(w, h) >= 3840:
             return path
         W, H = (3840, 2160) if w >= h else (2160, 3840)
-        vf = f"scale={W}:{H}:flags=lanczos,unsharp=5:5:0.6:5:5:0.0,vignette=angle=PI/10:mode=forward"
+        vf = f"scale={W}:{H}:flags=lanczos,unsharp=5:5:0.6:5:5:0.0"
+        dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path],
+                                   capture_output=True, text=True, check=True).stdout.strip())
+        # 20 Dec: a long story got 11 Mbit/s, came out over the upload limit and stayed at 1080p; now its rate is worked out so that it fits
+        rate = min(11000, int(MAX_UPLOAD_MB * 8000 * 0.93 / max(1.0, dur)) - 200)
+        if rate < 5000:
+            print(f"4k {os.path.basename(path)}: too long for a good 4K picture under the upload limit, keeping 1080p")
+            return path
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", path, "-vf", vf, "-c:v", "libx264", "-preset", "veryfast", "-crf", "22",
-                        "-maxrate", "11M", "-bufsize", "22M", "-pix_fmt", "yuv420p", "-c:a", "copy", "-movflags", "+faststart", tmp],
+                        "-maxrate", f"{rate}k", "-bufsize", f"{2 * rate}k", "-pix_fmt", "yuv420p", "-c:a", "copy", "-movflags", "+faststart", tmp],
                        check=True, timeout=2400)
         mb = os.path.getsize(tmp) / 1e6
         if mb > MAX_UPLOAD_MB:

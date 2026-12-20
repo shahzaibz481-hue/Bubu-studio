@@ -234,6 +234,44 @@ def test_black_hole_is_found():
     assert not render3d.black_hole(good) and render3d.black_hole(bad)
 
 
+def test_voice_hiss_is_held_back():
+    """20 Dec: "s" and "ch" came out nearly as loud as the vowels; they are turned down, the rest of the line is not touched."""
+    import wave
+    import numpy as np
+    from bot import narrate
+    sr, t = 44100, np.arange(44100 * 2) / 44100
+    x = .25 * np.sin(2 * np.pi * 220 * t) * (np.abs((t * 2) % 1 - .5) > .12)
+    r = np.random.RandomState(1).randn(len(t))
+    hiss = np.diff(r, prepend=0) * .16 * ((t > 1.0) & (t < 1.1))
+    p = os.path.join(TMP, "hiss.wav")
+    with wave.open(p, "wb") as f:
+        f.setnchannels(1); f.setsampwidth(2); f.setframerate(sr); f.writeframes((np.clip(x + hiss, -1, 1) * 32767).astype("<i2").tobytes())
+    narrate.soften_s(p)
+    with wave.open(p, "rb") as f:
+        y = np.frombuffer(f.readframes(f.getnframes()), dtype="<i2") / 32767
+    k = (t > 1.02) & (t < 1.08)
+    rms = lambda a: float(np.sqrt((a ** 2).mean()))
+    assert rms(np.diff(y[k])) < .45 * rms(np.diff((x + hiss)[k])), "the hiss is as loud as before"
+    q = t < .9
+    assert np.abs(y[q] - x[q]).max() < .01, "the clean part of the line changed"
+
+
+def test_4k_is_as_bright_as_the_render_and_fits_the_upload():
+    """20 Dec: the 4K copy had a dark vignette; long stories missed 4K because the file came out over the limit."""
+    from bot import daily
+    p = clip(os.path.join(TMP, "for4k.mp4"), size="1920x1080", d=2)
+
+    def corner(q):
+        raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", "1", "-i", q, "-frames:v", "1", "-vf", "scale=320:180,format=gray", "-f", "rawvideo", "-"], capture_output=True, check=True).stdout
+        return raw[5 * 320 + 5], raw[90 * 320 + 160]
+    a = corner(p)
+    daily.to_4k({}, p)
+    w = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width", "-of", "csv=p=0", p], capture_output=True, text=True).stdout.strip().strip(",")
+    assert w == "3840", w
+    b = corner(p)
+    assert abs(a[0] - b[0]) <= 3 and abs(a[1] - b[1]) <= 3, (a, b)
+
+
 def test_sounds_have_no_clicks():
     """15 Dec: no effect starts with a jump (the hearts sound did), the place's sound bed stays quiet and never silent."""
     import numpy as np
