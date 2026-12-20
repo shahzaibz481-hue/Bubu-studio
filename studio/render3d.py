@@ -1103,6 +1103,106 @@ class Sets:
             ball(f"{n}_c{k}", s * r_ * self.rng.uniform(0.9, 1.1), (x + dx * s, y + (k % 2) * 0.3, z + dz * s), (1.05, 0.6, 0.8), None,
                  mat("#FFFFFF", 0.9, emit=0.35), seg=18)
 
+    # 20 Dec: life in the open air: butterflies that really fly, seagulls, hot-air balloons that float, drifting clouds
+    def wings(self, n, kind="butterfly", col="#FF7DB4", spot="#FFE36B", s=1.0):
+        """A flying thing: an empty with a body and two wings that turn about it."""
+        e = empty(n)
+        key = ("wing", kind, col)
+        if not hasattr(self, "_wings"):
+            self._wings = {}
+        if key not in self._wings:
+            me = bpy.data.meshes.new("wing")
+            if kind == "butterfly":  # two round lobes, a lighter spot on each; flat, to the side (x) and along the body (y)
+                vs, fs, mi = [], [], []
+                for k, (cx, cy, rx, ry, z, m_) in enumerate(((.62, .34, .60, .46, 0, 0), (.48, -.36, .46, .38, 0, 0), (.74, .40, .30, .22, .012, 1), (.56, -.40, .20, .16, .012, 1))):
+                    i0 = len(vs)
+                    vs += [(cx + rx * math.cos(a), cy + ry * math.sin(a), z) for a in (j / 20 * math.tau for j in range(20))]
+                    fs.append(tuple(range(i0, i0 + 20))); mi.append(m_)
+                    if m_:
+                        vs += [(x, y, -z) for x, y, z in vs[i0:i0 + 20]]
+                        fs.append(tuple(range(i0 + 20, i0 + 40))); mi.append(m_)
+                me.from_pydata(vs, [], fs)
+                for c, g in ((col, .35), (spot, .45)):
+                    me.materials.append(mat(c, 0.7, emit=g))
+                me.polygons.foreach_set("material_index", mi)
+            else:  # a gull's long bent wing
+                me.from_pydata([(0, .16, 0), (0, -.16, 0), (.75, .20, .16), (.75, -.10, .16), (1.6, -.10, .02), (1.35, .10, .06)], [], [(0, 1, 3, 2), (2, 3, 4, 5)])
+                me.materials.append(mat("#FFFFFF", 0.8, emit=.25))
+            self._wings[key] = me
+        out = []
+        for sd in (-1, 1):
+            o = inst(f"{n}_w{sd}", self._wings[key], (0, 0, 0))
+            o.parent = e; o.scale = (sd, 1, 1)
+            out.append(o)
+        body = mat("#4A2F27", 0.6) if kind == "butterfly" else mat("#FFFFFF", 0.7, emit=.2)
+        ball(n + "_bd", .10, (0, 0, 0), (.8, 4.2 if kind == "butterfly" else 5.0, .9), e, body, seg=10)
+        if kind == "butterfly":
+            ball(n + "_hd", .13, (0, .48, .02), (1, 1, 1), e, body, seg=10)
+        e.scale = (s,) * 3
+        return e, out
+
+    def life(self, n, butterflies=3, gulls=0, balloons=2, y=(1.5, 2.6), z=1.5):
+        r = random.Random(sum(map(ord, n)))  # (its own dice: the rest of the place stays as it was)
+        L = self.__dict__.setdefault("alive", {}).setdefault(n, [])
+        cols = (("#FF7DB4", "#FFF0A6"), ("#FFB02E", "#FF5F6D"), ("#5CC8FF", "#FFFFFF"), ("#B48CFF", "#FFD9F0"))
+        for k in range(butterflies + gulls):
+            gull = k >= butterflies
+            c = cols[k % 4]
+            e, w = self.wings(f"{n}_fly{k}", "gull" if gull else "butterfly", c[0], c[1], .34 if gull else .155)
+            x0 = (k + .5) / max(1, butterflies) * 8.4 - 4.2 if not gull else r.uniform(-6, 6)
+            L.append(dict(kind="gull" if gull else "fly", o=e, w=w, x=x0, y=r.uniform(14, 20) if gull else r.uniform(*y), z=r.uniform(6, 8.5) if gull else z + r.uniform(-.25, .55),
+                          ph=[r.uniform(0, math.tau) for _ in range(5)]))
+        for k in range(balloons):  # striped hot-air balloons far away
+            x, zz, sc = ((-11.5, 11.8, 1.0), (9.0, 15.0, .72))[k % 2]
+            e = empty(f"{n}_hab{k}")
+            two = ((("#FF5A6E", "#FFD23F")), (("#8E6BFF", "#7FE3D4")))[k % 2]
+            N, M = 24, 14
+            vs, fs, mi = [], [], []
+            for i in range(M + 1):
+                a = i / M * math.pi * .86
+                rr, h = 1.55 * math.sin(a) * (1 - .10 * max(0, a - 1.6)), 1.75 * math.cos(a)
+                vs += [(rr * math.cos(j / N * math.tau), rr * math.sin(j / N * math.tau), h) for j in range(N)]
+                if i:
+                    for j in range(N):
+                        fs.append(((i - 1) * N + j, i * N + j, i * N + (j + 1) % N, (i - 1) * N + (j + 1) % N)); mi.append((j // 3) % 2)
+            me = bpy.data.meshes.new(f"{n}_hab{k}_m"); me.from_pydata(vs, [], fs)
+            for c in two:
+                me.materials.append(mat(c, 0.75, emit=.22))
+            me.polygons.foreach_set("material_index", mi); me.polygons.foreach_set("use_smooth", [True] * len(fs))
+            o = bpy.data.objects.new(me.name, me); bpy.context.scene.collection.objects.link(o); o.parent = e
+            box(f"{n}_hab{k}_b", (.62, .62, .46), (0, 0, -2.55), e, mat("#B9773F", 0.8), bevel=0.05)
+            for q in range(4):
+                cyl(f"{n}_hab{k}_r{q}", .022, .85, ((q % 2 - .5) * .56, (q // 2 - .5) * .56, -1.95), e, mat("#8A5A2B", 0.8), verts=6)
+            e.scale = (sc,) * 3
+            L.append(dict(kind="hab", o=e, x=x, y=30.0, z=zz, ph=[r.uniform(0, math.tau) for _ in range(5)]))
+
+    def move(self, n, T):
+        """Where everything alive is at time T (a pure function of the time: all render machines agree)."""
+        S = math.sin
+        for a in self.__dict__.get("alive", {}).get(n, ()):
+            p, o = a["ph"], a["o"]
+            if a["kind"] == "hab":
+                o.location = (a["x"] + 1.6 * S(T * .045 + p[0]), a["y"], a["z"] + .45 * S(T * .21 + p[1]))
+                o.rotation_euler = (0, .03 * S(T * .33 + p[2]), T * .05 + p[3])
+                continue
+            g = a["kind"] == "gull"
+
+            def at(t):
+                if g:
+                    return a["x"] + 9 * S(t * .13 + p[0]), a["y"] + 2.5 * S(t * .19 + p[1]), a["z"] + .7 * S(t * .31 + p[2])
+                return (a["x"] + 1.25 * S(t * .47 + p[0]) + .30 * S(t * 1.31 + p[1]), a["y"] + .45 * S(t * .61 + p[2]),
+                        a["z"] + .30 * S(t * .83 + p[3]) + .09 * S(t * 3.7 + p[4]))
+            x, y, z = at(T)
+            x2, y2, _ = at(T + .1)
+            o.location = (x, y, z)
+            o.rotation_euler = ((.12 if g else .75), 0, math.atan2(-(x2 - x), y2 - y))  # nose up a little: its wings are seen from the front
+            beat = S(T * math.tau * (1.1 if g else 4.1) + p[4])
+            f = (.10 + .42 * beat * max(.15, S(T * .5 + p[3]))) if g else (.45 + .85 * beat)
+            for w, sd in zip(a["w"], (-1, 1)):
+                w.rotation_euler = (0, -f * sd, 0)
+        for k, (o, x) in enumerate(self.__dict__.get("drift", {}).get(n, ())):
+            o.location.x = x + 2.2 * S(T * .035 + (k // 7) * 1.3)  # (seven puffs to a cloud)
+
     def ground(self, n, color, size=80, color2=None, planks=False):
         bpy.ops.mesh.primitive_plane_add(size=size, location=(0, size / 2 - 12, 0))
         if planks:  # Dec 13: a real wooden floor (planks with seams and grain), not one beige sheet
@@ -1237,8 +1337,15 @@ class Sets:
         if sun:
             ball(n + "_sun", 2.2, (16, 38, 17), (1, 1, 1), None, mat("#FFD23F", 0.5, emit=2.2))  # Dec 14: a yellow sun (emit 6 burnt to a pale disc)
         if clouds:
-            for i in range(5):
-                self.cloud(f"{n}_cl{i}", -24 + i * 12 + self.rng.uniform(-3, 3), 34, 11 + self.rng.uniform(-2, 4), 2.0)
+            r = random.Random(41)
+            for i in range(9):
+                if i < 5:
+                    self.cloud(f"{n}_cl{i}", -24 + i * 12 + self.rng.uniform(-3, 3), 34, 11 + self.rng.uniform(-2, 4), 2.0)
+                else:  # 20 Dec: high clouds too: in a low Short half the picture was one empty sheet of dark blue
+                    keep, self.rng = self.rng, r
+                    self.cloud(f"{n}_cl{i}", -17 + (i - 5) * 11.5 + r.uniform(-2, 2), 35, 22 + (i % 2) * 8 + r.uniform(-1, 1), 2.3)
+                    self.rng = keep
+                self.__dict__.setdefault("drift", {}).setdefault(n, []).extend((o_, o_.location.x) for o_ in (bpy.data.objects[f"{n}_cl{i}_c{k}"] for k in range(7)))
 
     @staticmethod
     def sky_mat(low, top, strength=1.2):
@@ -1643,7 +1750,7 @@ class Sets:
     # places
     # Dec 9: sunny, colourful outdoor places like the owner's official picture (gradient sky, textured grass,
     # wooden fences, flower beds, a cottage)
-    SKY_TOP, SKY_LOW = "#1A72F0", "#6FC3FF"  # Dec 10: a clear blue sky (the glowing panel looked pale with the old pair)
+    SKY_TOP, SKY_LOW = "#2387F7", "#86CFFF"  # Dec 10: a clear blue sky (the glowing panel looked pale with the old pair)
     GRASS, GRASS2 = "#4C9F2C", "#88C243"  # Dec 15: sunny yellow-green like the official picture (was a minty green)
     TREE_TONES = ("green", "blossom", "lime", "green", "dark", "blossom")  # Dec 14: not every tree the same green
 
@@ -1660,6 +1767,7 @@ class Sets:
         self.flowers(n + "_mid", 90, (-5, 5, 2.2, 6.5), path=False)
         for i, (x, y, w) in enumerate(((-3.2, 6.6, 1.1), (2.6, 7.0, 1.2), (5.5, 5.4, 0.9))):
             self.bush(f"{n}_bu{i}", x, y, w, flower=self.FLOWER_COLS[i])
+        self.life(n, 4, balloons=2)
 
     def _park(self, n):
         self.ground(n + "_g", self.GRASS, color2=self.GRASS2); self.sky(n, self.SKY_TOP, low=self.SKY_LOW); self.hills(n)
@@ -1678,6 +1786,7 @@ class Sets:
         self.flower_bed(n + "_fb", -12, -2.2, 2.3, density=7); self.flower_bed(n + "_fb2", 2.2, 12, 2.3, density=7)
         self.signboard(n + "_sign", -6.4, 2.45)
         self.playground(n + "_pg")
+        self.life(n, 3, balloons=2)
 
     def playground(self, n):
         """17 Dec: a slide, a swing and a seesaw in gay colours behind the fence: the park is where most stories happen."""
@@ -1727,6 +1836,7 @@ class Sets:
         self.flowers(n, 90, (-9, 9, -2.5, 2.2))
         self.plant(n + "_p1", -2.2, 2.6)
         self.signboard(n + "_sign", 6.2, 2.9)  # Dec 14: the name board of the official picture
+        self.life(n, 4, balloons=1, y=(1.4, 2.3))
 
     def _jungle(self, n):
         self.ground(n + "_g", "#5E9E48"); self.sky(n, top="#9ED6F5")
@@ -1881,6 +1991,7 @@ class Sets:
         self.thing(n + "_bb", "ball", -3.2, 3.4, 0.0, 1.9, "#FF5A6E")
         self.thing(n + "_bo", "boat", 2.6, 13.0, 0.02, 7.0, "#FF5A6E")
         cyl(n + "_pail", 0.17, 0.34, (-2.2, 2.6, 0.17), None, mat("#4AB8FF", 0.4), r2=0.24, verts=20)
+        self.life(n, 0, gulls=3, balloons=1)
         for k in range(12):  # shells and starfish on the sand
             x, y = self.rng.uniform(-6, 6), self.rng.uniform(1.4, 4.6)
             ball(f"{n}_sh{k}", 0.085, (x, y, 0.03), (1.2, 1, 0.5), None, mat(("#FF9DB8", "#FFFFFF", "#FFB36B", "#C9A6FF")[k % 4], 0.5), seg=10)
@@ -2985,6 +3096,7 @@ class Stage3D:
         self.fill.data.energy = 650 if night else (450 if kind in OUTDOOR else 320)  # studio-v2: less flat front light
         self.bgnode.inputs[1].default_value *= 0.7
         self.bgcam.inputs[0].default_value = hexc("#1B1F5E") if night else (hexc(self.sets.sky_top.get(kind, Sets.SKY_TOP)) if kind in OUTDOOR else self.bgnode.inputs[0].default_value[:])
+        self.bgcam.inputs[1].default_value = 1.2 if kind in OUTDOOR else 1.45  # 20 Dec: as bright as the sky panel (a pale corner showed past its edge)
         self.cur_bg = kind
 
     def scene_trees(self, scn):
@@ -3009,6 +3121,7 @@ class Stage3D:
         t = T - scn["_t0"]
         d = scn["duration"]
         self.show_bg(scn.get("background", "meadow"))
+        self.sets.move(self.cur_bg, T)
         self.scene_trees(scn)
         self.camera(scn, t)
         if self.cur_bg == "rain" and getattr(self.sets, "drops", None) is not None:
