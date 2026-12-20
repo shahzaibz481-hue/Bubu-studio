@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T19:40:10Z",
+ "updated": "2026-12-20T20:55:25Z",
  "videos": [
   {
    "id": "1008767975221948",
@@ -22,8 +22,8 @@
    "title": "Chalo Taare Ginein 🔢 | Mishi Aur Bobo #shorts",
    "url": "https://www.facebook.com/reel/1641306713985410/",
    "created": "2026-12-20T04:06:35+0000",
-   "published": false,
-   "scheduled": "2026-12-20T20:30:00+0000",
+   "published": true,
+   "scheduled": null,
    "length": 18.366,
    "likes": 0,
    "comments": 0,
@@ -706,18 +706,6 @@
    "views": null
   },
   {
-   "id": "753081382922846",
-   "title": "Follow for more...\n\n#southmovie2023 #netflixseries #GooglePlay #HitMovie #latesttrends #tr",
-   "url": "https://www.facebook.com/1648280367339460/videos/753081382922846",
-   "created": "2024-01-14T15:55:02+0000",
-   "published": true,
-   "scheduled": null,
-   "length": 494.331,
-   "likes": 0,
-   "comments": 0,
-   "views": null
-  },
-  {
    "id": "1905114686521610",
    "title": "Skoon ❤️\n\n#naat2023 #madina #lifestyle #live #Real #fyp #muslimfashion #islamic #quranpak ",
    "url": "https://www.facebook.com/reel/1905114686521610/",
@@ -727,18 +715,6 @@
    "length": 33.994,
    "likes": 10,
    "comments": 1,
-   "views": null
-  },
-  {
-   "id": "1281681032434439",
-   "title": "😢\n\n#madina #lifestyle #live #Real #fyp #muslimfashion #islamic #quranpak #naat2023 #Khanak",
-   "url": "https://www.facebook.com/reel/1281681032434439/",
-   "created": "2023-04-26T19:28:18+0000",
-   "published": true,
-   "scheduled": null,
-   "length": 21.618,
-   "likes": 68,
-   "comments": 0,
    "views": null
   }
  ],
@@ -2246,6 +2222,11 @@
   },
   {
    "t": "2026-12-20T19:00Z",
+   "followers": 1022,
+   "views": 0
+  },
+  {
+   "t": "2026-12-20T20:00Z",
    "followers": 1022,
    "views": 0
   }

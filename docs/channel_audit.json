@@ -8,7 +8,7 @@
   "viewCount": "10421",
   "subscriberCount": "37",
   "hiddenSubscriberCount": false,
-  "videoCount": "48"
+  "videoCount": "49"
  },
  "status": {
   "privacyStatus": "public",
@@ -19,6 +19,22 @@
  "keywords": "\"kids cartoon\" \"nursery rhymes\" \"toddler learning\" \"baby songs\" \"colors for kids\" \"numbers for kids\" \"abc for kids\" \"funny cartoon\" \"learning videos for kids\" \"bubu toons\"",
  "banner": true,
  "videos": [
+  {
+   "id": "kQf-XIzfzOY",
+   "title": "Safai Ki Race! \ud83e\uddf9 | Mishi Aur Bobo #shorts",
+   "published": "2026-12-20T20:30:31Z",
+   "duration": "PT31S",
+   "privacy": "public",
+   "upload": "processed",
+   "reject": null,
+   "publishAt": null,
+   "kids": true,
+   "views": 0,
+   "likes": 0,
+   "comments": 0,
+   "tags": 12,
+   "desc_len": 518
+  },
   {
    "id": "8G3O0MQA0Rs",
    "title": "Bari Daud: Tohfa Tak \ud83c\udfc1 | Mishi Aur Bobo | Hindi Urdu Cartoon",
@@ -50,22 +66,6 @@
    "comments": 0,
    "tags": 12,
    "desc_len": 659
-  },
-  {
-   "id": "kQf-XIzfzOY",
-   "title": "Safai Ki Race! \ud83e\uddf9 | Mishi Aur Bobo #shorts",
-   "published": "2026-12-20T10:14:39Z",
-   "duration": "PT31S",
-   "privacy": "private",
-   "upload": "processed",
-   "reject": null,
-   "publishAt": "2026-12-20T20:30:00Z",
-   "kids": false,
-   "views": 0,
-   "likes": 0,
-   "comments": 0,
-   "tags": 12,
-   "desc_len": 518
   },
   {
    "id": "HUWRTxj2XrQ",
@@ -461,7 +461,7 @@
    "reject": null,
    "publishAt": null,
    "kids": true,
-   "views": 376,
+   "views": 380,
    "likes": 3,
    "comments": 0,
    "tags": 14,
@@ -852,5 +852,5 @@
    "desc_len": 1222
   }
  ],
- "checked": "2026-12-20T19:40:08Z"
+ "checked": "2026-12-20T20:55:24Z"
 }
