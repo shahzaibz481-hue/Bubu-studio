@@ -272,6 +272,28 @@ def test_4k_is_as_bright_as_the_render_and_fits_the_upload():
     assert abs(a[0] - b[0]) <= 3 and abs(a[1] - b[1]) <= 3, (a, b)
 
 
+def test_children_have_lace_and_clean_arms():
+    """20 Dec: lace frills on cuffs and hem, an even hem, nothing but skin on the forearms, denim (not a plain patch) under the shirt."""
+    import numpy as np
+    from cast3d import solid
+    V, parts = solid.build("munna")
+    P = {p["name"]: p for p in parts}
+    assert {"arm_lace0", "arm_lace1", "skirt_lace"} <= set(P), sorted(P)
+    z = P["skirt"]["v"][:, 2]
+    low = P["skirt"]["v"][z < z.min() + .004]
+    assert np.ptp(low[:, 0]) > .40, "the hem comes in to a point"
+    for key in ("munna", "mama"):
+        V, parts = solid.build(key)
+        A = solid.arm_picture(key, V)
+        for i in (0, 1):
+            _, e, d, n = solid.arm_frame(key, i, V, solid.apose_off(V), 2)
+            for t in (60, 110, 160):
+                r, g, b = A[int(e[1] + d[1] * t), int(e[0] + d[0] * t), :3]
+                assert r > .65 and r > g > b, (key, i, t, r, g, b)
+        assert all(np.isfinite(p["v"]).all() for p in parts)
+    assert "jeansfront" in {p["tex"] for p in solid.build("mama")[1]}
+
+
 def test_sounds_have_no_clicks():
     """15 Dec: no effect starts with a jump (the hearts sound did), the place's sound bed stays quiet and never silent."""
     import numpy as np

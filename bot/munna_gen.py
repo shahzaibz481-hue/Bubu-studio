@@ -449,6 +449,36 @@ def sp_slide(s):
     s.add([N(*s.moral, who="munna", act="clap")], bg="park")
 
 
+def sp_echo(s):
+    """20 Dec: the hills answer: shout something cross and something cross comes back, say something kind and it is kind too."""
+    s.category = "kind-words"
+    s.title = dict(roman="Pahad Bolta Hai!", hi="पहाड़ बोलता है!", ur="پہاڑ بولتا ہے!", thumb="KAUN BOLA?!")
+    s.add([N("मामा ने ज़ोर से पुकारा... कौन है वहाँ? और पहाड़ से आवाज़ आई... कौन है वहाँ!", "ماما نے زور سے پکارا... کون ہے وہاں؟ اور پہاڑ سے آواز آئی... کون ہے وہاں!", who="mama", act="surprised")],
+          bg="meadow", trans="none", sfx=[[0.3, "whoosh"]])
+    s.add([N("मामा चिढ़ गया। मेरी नक़ल मत करो! पहाड़ भी बोला... मत करो, मत करो!", "ماما چڑ گیا۔ میری نقل مت کرو! پہاڑ بھی بولا... مت کرو، مت کرو!", who="mama", act="shake")],
+          bg="meadow", sfx=[[1.6, "boing"]])
+    s.add([N("मुन्ना हँसी, अरे, ये तो तुम्हारी अपनी आवाज़ है! कुछ प्यारा बोल के देखो!", "منا ہنسی، ارے، یہ تو تمہاری اپنی آواز ہے! کچھ پیارا بول کے دیکھو!", who="munna", act="laugh"),
+           N("मामा बोला, तुम मेरे दोस्त हो! और पहाड़ भी बोला... दोस्त हो, दोस्त हो!", "ماما بولا، تم میرے دوست ہو! اور پہاڑ بھی بولا... دوست ہو، دوست ہو!", who="mama", act="jump")],
+          bg="meadow", sfx=[[4.4, "twinkle"]], fx=[[4.6, "hearts", 0.5, 0.35]], boost=True)
+    s.moral = ("जैसा बोलोगे, वैसा सुनोगे! आप पहाड़ से क्या कहोगे?", "جیسا بولو گے، ویسا سنو گے! آپ پہاڑ سے کیا کہو گے؟")
+    s.add([N(*s.moral, who="munna", act="clap")], bg="meadow", fx=[[0.4, "stars", 0.5, 0.3]])
+
+
+def sp_hide(s):
+    """20 Dec: hide and seek: Bobo shuts his eyes and is sure that nobody can see him; then they count properly and play."""
+    s.category = "funny-game"
+    s.title = dict(roman="Chhupan Chhupai!", hi="छुपन छुपाई!", ur="چھپن چھپائی!", thumb="KAHAN CHHUPA?")
+    bg = s.r.choice(["garden", "park", "living", "bedroom"])
+    s.add([N("छुपन छुपाई! मुन्ना ने गिना... एक, दो, तीन, चार, पाँच!", "چھپن چھپائی! منا نے گنا... ایک، دو، تین، چار، پانچ!", who="munna", act="nod")], bg=bg, trans="none", sfx=[[0.3, "ding"]])
+    s.add([N("और मामा कहाँ छुपा? बीच में खड़ा, बस आँखें बंद!", "اور ماما کہاں چھپا؟ بیچ میں کھڑا، بس آنکھیں بند!", who="mama", act="sleep"),
+           N("मैं कुछ नहीं देख रहा, तो तुम भी मुझे नहीं देख सकती!", "میں کچھ نہیں دیکھ رہا، تو تم بھی مجھے نہیں دیکھ سکتی!", who="mama", act="nod")], bg=bg, sfx=[[0.8, "boing"]])
+    s.add([N("मुन्ना हँसते हँसते लोट पोट! मामा, तुम तो सामने खड़े हो!", "منا ہنستے ہنستے لوٹ پوٹ! ماما، تم تو سامنے کھڑے ہو!", who="munna", act="laugh"),
+           N("मामा बोला, अरे! अब समझा! इस बार सच में छुपूँगा!", "ماما بولا، ارے! اب سمجھا! اس بار سچ میں چھپوں گا!", who="mama", act="jump")], bg=bg, sfx=[[0.3, "giggle"], [4.0, "tada"]],
+          fx=[[4.2, "confetti", 0.5, 0.3]], boost=True)
+    s.moral = ("ग़लती पे हँसो, फिर से खेलो! आपकी छुपने की पसंदीदा जगह कौन सी है?", "غلطی پہ ہنسو، پھر سے کھیلو! آپ کی چھپنے کی پسندیدہ جگہ کون سی ہے؟")
+    s.add([N(*s.moral, who="munna", act="clap")], bg=bg)
+
+
 SHORT_PATTERNS = {"lost": (sp_lost, TOYS + ["star"]), "share": (sp_share, TOYS), "count": (sp_count, FOOD + ["star", "flower", "balloon", "ball", "car"]),
                   "broken": (sp_broken, ["car", "train", "boat", "plane", "xylophone", "crown", "truck", "bus"]), "magic": (sp_magic, TOYS + SKY),
                   "stuck": (sp_stuck, ["ball", "kite", "balloon", "yoyo", "crown", "plane"]), "gift": (sp_gift, TOYS + FOOD),
@@ -461,7 +491,8 @@ SHORT_PATTERNS = {"lost": (sp_lost, TOYS + ["star"]), "share": (sp_share, TOYS),
                   "twist": (sp_twist, ["cake", "ice_cream", "apple", "banana", "watermelon"]),
                   "hiccup": (sp_hiccup, ["apple"]), "box": (sp_box, ["gift"]), "kite": (sp_kite, ["kite"]),
                   "guess": (sp_guess, ["ball", "star", "flower"]),
-                  "castle": (sp_castle, ["crown"]), "slide": (sp_slide, ["ball"])}
+                  "castle": (sp_castle, ["crown"]), "slide": (sp_slide, ["ball"]),
+                  "echo": (sp_echo, ["star"]), "hide": (sp_hide, ["ball"])}
 ANIMAL_SHORTS = {"animal", "hiccup", "box"}  # Shorts whose key carries an animal: gen:<pattern>:<thing>:<animal>
 MINI_SHORTS = {"box", "kite", "guess"}  # Dec 14: 40-70 s mini stories / games (the others are 20-35 s micro stories)
 
