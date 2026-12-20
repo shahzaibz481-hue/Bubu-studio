@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T21:48:31Z",
+ "updated": "2026-12-20T22:46:11Z",
  "videos": [
   {
    "id": "1008767975221948",
@@ -8,8 +8,8 @@
    "title": "Bobo Ke Liye Surprise 💖 | Mishi Aur Bobo #shorts",
    "url": "https://www.facebook.com/reel/1008767975221948/",
    "created": "2026-12-20T04:06:45+0000",
-   "published": false,
-   "scheduled": "2026-12-20T22:00:00+0000",
+   "published": true,
+   "scheduled": null,
    "length": 23.233,
    "likes": 0,
    "comments": 0,
@@ -703,18 +703,6 @@
    "length": 26.135,
    "likes": 1,
    "comments": 2,
-   "views": null
-  },
-  {
-   "id": "1905114686521610",
-   "title": "Skoon ❤️\n\n#naat2023 #madina #lifestyle #live #Real #fyp #muslimfashion #islamic #quranpak ",
-   "url": "https://www.facebook.com/reel/1905114686521610/",
-   "created": "2023-05-01T01:10:45+0000",
-   "published": true,
-   "scheduled": null,
-   "length": 33.994,
-   "likes": 10,
-   "comments": 1,
    "views": null
   }
  ],
@@ -2232,6 +2220,11 @@
   },
   {
    "t": "2026-12-20T21:00Z",
+   "followers": 1022,
+   "views": 0
+  },
+  {
+   "t": "2026-12-20T22:00Z",
    "followers": 1022,
    "views": 0
   }
