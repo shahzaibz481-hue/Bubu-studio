@@ -8,7 +8,8 @@ import numpy as np
 
 COLS = 8  # different strands side by side in the picture
 # root, middle, light, tip: the browns of the owner's pictures
-TONE = {"mama": ("#140C0A", "#2B1B17", "#6E4A3C", "#3A251F"), "munna": ("#24140F", "#3D251B", "#8A5B43", "#54341F")}
+# 20 Dec: cooler (under the warm light they came out red-brown; the official picture's hair is a deep, neutral dark brown)
+TONE = {"mama": ("#14100F", "#2A2120", "#6A5650", "#382C2A"), "munna": ("#221814", "#3B2A25", "#856556", "#4E3A30")}
 
 
 def _rgb(h):

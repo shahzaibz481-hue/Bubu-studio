@@ -1150,7 +1150,8 @@ class Sets:
             c = cols[k % 4]
             e, w = self.wings(f"{n}_fly{k}", "gull" if gull else "butterfly", c[0], c[1], .34 if gull else .155)
             x0 = (k + .5) / max(1, butterflies) * 8.4 - 4.2 if not gull else r.uniform(-6, 6)
-            L.append(dict(kind="gull" if gull else "fly", o=e, w=w, x=x0, y=r.uniform(14, 20) if gull else r.uniform(*y), z=r.uniform(6, 8.5) if gull else z + r.uniform(-.25, .55),
+            L.append(dict(kind="gull" if gull else "fly", o=e, w=w, x=x0, y=r.uniform(14, 20) if gull else r.uniform(*y), z=r.uniform(6, 8.5) if gull else z + (1.2, -.8)[k % 2] + r.uniform(-.1, .2),  # (by the flowers or above the heads: not in front of a face)
+                         
                           ph=[r.uniform(0, math.tau) for _ in range(5)]))
         for k in range(balloons):  # striped hot-air balloons far away
             x, zz, sc = ((-11.5, 11.8, 1.0), (9.0, 15.0, .72))[k % 2]
