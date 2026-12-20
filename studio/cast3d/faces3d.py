@@ -253,7 +253,7 @@ class Face:
         if t or u:
             im = _brows(im, self.key, t, u)
         if shut:
-            im = self.lid(im, brows in ("happy", "up"))
+            im = self.lid(im, brows == "happy" or mouth == "laugh")  # 20 Dec: a blink in surprise is a plain blink, not laughing eyes
         return im
 
 

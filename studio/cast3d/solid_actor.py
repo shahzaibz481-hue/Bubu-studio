@@ -233,7 +233,7 @@ class SolidActor(C.CardActor):
         jeans = picture(solid.bleed(V.back, solid.hands(V.back, .4) | solid.not_jeans(V.back)), "jeans") if key == "mama" else back
         gap = solid.gaps(V.card) if key == "mama" else None
         front = {None: picture(solid.bleed(V.card, gap), "front"), "cloth": picture(solid.bleed(V.card, solid.cloth(key, V.card), rim=5 if key == "munna" else 2), "cloth"),
-                 "apose": picture(solid.bleed(solid.load(os.path.join(solid.SHEET, f"{key}_apose.png")), rim=6), "apose")}
+                 "apose": picture(solid.bleed(solid.arm_picture(key, V), rim=6), "apose")}
         import json
         rig = json.load(open(os.path.join(C.ASSETS, "card_rig.json")))[key]
         arms = json.load(open(os.path.join(C.ASSETS, "card_arms.json")))[key]
@@ -244,6 +244,10 @@ class SolidActor(C.CardActor):
             L[oy:oy + im.shape[0], ox:ox + im.shape[1]] = im[:V.ch - oy, :V.cw - ox]
             front[f"leg{i}"] = picture(solid.bleed(L, solid.not_jeans(L) if key == "mama" else solid.lace_rim(L)), f"leg{i}")
         front["hips"] = front[None]
+        if key == "mama":
+            front["jeansfront"] = picture(solid.jeans_front(V), "jeansfront")
+        else:
+            front["lace"] = picture(solid.lace(), "lace")
         front["locks"] = picture(hair.strands(key), "locks")
         if key == "munna":
             front["band"] = picture(hair.ribbon(), "band")
@@ -296,7 +300,7 @@ class SolidActor(C.CardActor):
                 W["chest"], W["hips"] = 1 - k, k
             elif n == "hips":
                 W["hips"] = np.ones(len(v))
-            elif n == "skirt":
+            elif n.startswith("skirt"):
                 k = st(.60, .86, 1 - v[:, 2]) * .55
                 q = np.clip(v[:, 0] / .12, -1, 1) * .5 + .5
                 W["skirt"], W["th0"], W["th1"] = 1 - k, k * (1 - q), k * q

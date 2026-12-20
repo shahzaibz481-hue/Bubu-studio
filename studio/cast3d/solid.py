@@ -230,7 +230,7 @@ def _build(key):
             more = (26 * (1 - _step(.235, .275, q_))) if key == "munna" else 22 * (1 - _step(.17, .21, q_))  # the fringe reaches further round
             f_ = 1 - _step(46 + more, 62 + more, th); b_ = _step(112, 140, th)
             # 17 Dec: the cheek goes on to the ear in the face's own skin (the side picture's cheek showed as a pale box)
-            low = _step(.205, .235, q_) if key == "mama" else _step(.228, .250, q_)
+            low = _step(.176, .196, q_) if key == "mama" else _step(.208, .230, q_)
             f_ = f_ * (1 - low) + (1 - _step(96, 112, th)) * low
             half = np.interp(q_, fy, np.maximum(a, .004))
             r_ = np.abs(v[:, 0]) / half
@@ -317,18 +317,22 @@ def _build(key):
         f = [q for q in f if len(v) - 1 not in q]  # open below: the jeans show there, not a blue lid
     add("trunk", v, f, "FB" if key == "mama" else "F", tex="cloth")  # (her back is under the hair: the front's cloth)
     if key == "mama":  # the seat of the jeans between the two legs
-        v, f = loft(1 - np.linspace(.60, .712, 14), np.zeros(14), np.interp(np.linspace(0, 1, 14), (0, .7, 1), (.104, .106, .05)), np.full(14, bm), np.interp(np.linspace(0, 1, 14), (0, .7, 1), (bb - .013, bb - .010, .04)), p=2.4)
-        bx = __import__("json").load(open(os.path.join(ASSETS, "card_rig.json")))[key]["legs"][0]["box"]  # plain denim of the thigh
-        uv = np.stack([bx[0] + bx[2] * .5 + v[:, 0] * .25, 1 - (.74 + .04 * np.abs(v[:, 1]) / .07)], 1)
-        add("hips", v, f, "F", tex="leg0", uv=uv)
-    v, f = loft(1 - np.linspace(.32, .40, 6), np.zeros(6), np.full(6, .042), np.full(6, .0), np.full(6, .040), n=32, p=2)
+        # 20 Dec: with the picture's own front of the jeans (seams, fly), level with the legs; it was a plain patch that stood
+        # out in front of them like a pair of shorts
+        t = np.linspace(0, 1, 18)
+        v, f = loft(1 - (.60 + .100 * t), np.zeros(18), np.interp(t, (0, .62, .86, 1), (.102, .104, .080, .030)), np.full(18, bm), np.interp(t, (0, .55, .86, 1), (bb - .013, bb - .011, bb - .016, bb - .030)), p=2.5)
+        add("hips", v, f, "F", tex="jeansfront", uv=apose_uv(V, v))
+    v, f = loft(1 - np.linspace(.32, .40, 6), np.zeros(6), np.array((.034, .038, .042, .042, .042, .042)), np.full(6, .0), np.full(6, .040), n=32, p=2)
     add("neck", v, f, "F")
     if key == "munna":
-        fy = np.linspace(.545, .838, 36)
+        fy = np.linspace(.545, .812, 36)
         wd = V.width(V.card, fy); d = V.depth(np.clip(fy, .56, .833))
         a0 = sm((wd[:, 1] - wd[:, 0]) / 2, 2); a0 = np.minimum(a0, np.interp(fy, (.545, .60, .70, .838), (.097, .135, .19, .232)))
+        a0 = np.maximum.accumulate(a0); a0 = np.where(fy > .79, a0[fy <= .79][-1] + (fy - .79) * .10, a0)  # 20 Dec: an even round hem (the picture's hem is an arc: the sides came in to a point)
         v, f = loft(1 - fy, np.zeros(36), a0, np.interp(fy, (.545, .60, .838), (-.0025, .004, .012)), np.interp(fy, (.545, .575, .62, .70, .78, .838), (.066, .080, .104, .140, .166, .180)), p=2.1)  # 17 Dec: a bell in the side view too (it bulged in front)
         add("skirt", v, [q for q in f if len(v) - 1 not in q], "F", tex="cloth")  # open at the bottom
+        v, f, uv = hem(a0[-1], float(np.interp(.812, (.60, .838), (.004, .012))), float(np.interp(.812, (.78, .838), (.166, .180))))
+        add("skirt_lace", v, f, "F", tex="lace", uv=uv)
         # long hair: from behind the ears down the back
         fy = np.linspace(.10, .585, 56)
         bw = np.array([np.ptp(np.nonzero(V.back[int(zmap(key, "back", q) * 1399), :, 3] > .5)[0]) / 2800 for q in fy])
@@ -353,6 +357,9 @@ def _build(key):
         xc, a0 = sm(wd.mean(1), 3), sm((wd[:, 1] - wd[:, 0]) / 2, 2)
         d = V.depth(np.clip(fy, .74 if key == "mama" else .85, cuff - .01)); yc, b0 = sm(d.mean(1), 4), sm((d[:, 1] - d[:, 0]) / 2, 3)
         b0 = np.minimum(b0, a0 * 1.25)
+        if key == "mama":  # 20 Dec: inside the hoodie's hem the thighs are slimmer (denim came through the white stripes)
+            k_ = 1 - .22 * (1 - _step(.655, .690, fy))
+            xc, a0, b0 = xc * (1 - .06 * (1 - _step(.655, .690, fy))), a0 * k_, b0 * k_
         v, f = loft(1 - fy, xc, a0, yc, b0, n=40, p=2.2)
         add(f"leg{i}", v, f, "FB", tex=f"leg{i}")
         fy = np.concatenate([np.linspace(cuff - .012, .955, 12), np.linspace(.96, .992, 12)])
@@ -362,7 +369,7 @@ def _build(key):
         v, f = loft(1 - fy, xc, a0, (fr + bk) / 2, (bk - fr) / 2, n=48, p=2.3)
         add(f"shoe{i}", v, f, "FSB", tex=f"leg{i}")
     # ---- arms (from the A-pose picture) and the bow
-    A = load(os.path.join(SHEET, f"{key}_apose.png")); K = 2
+    A = arm_picture(key, V); K = 2
     P = int(0.2 * V.ch * K); off = (P, P // 4)
     body = np.zeros(A.shape[:2], bool)
     cm = nd.zoom(V.card[..., 3] > .5, 2, order=0)
@@ -371,6 +378,7 @@ def _build(key):
         j = __import__("json").load(open(os.path.join(ASSETS, "card_rig.json")))[key]["sleeves"][i]["pivot"]
         sx, sy = off[0] + j[0] * V.cw * K, off[1] + j[1] * V.ch * K
         m = arm_mask(key, i, A, V, off, K)
+        m = slim_cuff(m, arm_frame(key, i, V, off, K), key)
         pv, f = puff(m, None, step=4, smooth=30)
         x = ((pv[:, 0] - off[0]) / (V.cw * K) - .5) * V.aspect
         z = 1 - (pv[:, 2] - off[1]) / (V.ch * K)
@@ -380,15 +388,21 @@ def _build(key):
         v = round_shoulder(v, np.array([shp[0], 0, shp[1]]))
         add(f"arm{i}", v, f, "F", tex="apose", uv=uv)
         parts[-1]["shoulder"] = shp
+        if key == "munna":
+            v, f, uv = frill(arm_frame(key, i, V, off, K), m, V, off, K)
+            add(f"arm_lace{i}", v, f, "F", tex="lace", uv=uv)
     if key == "munna":
         c = V.card; hsv = np.asarray(Image.fromarray((c[..., :3] * 255).astype("uint8")).convert("HSV")).astype(int)
         yy, xx = np.mgrid[0:V.ch, 0:V.cw]
         m = (c[..., 3] > .5) & (hsv[..., 0] > 215) & (hsv[..., 1] > 50) & (hsv[..., 2] > 130) & (xx < .40 * V.cw) & (yy < .215 * V.ch)
         m = nd.binary_closing(nd.binary_opening(m, iterations=1), iterations=3)
         lab, n = nd.label(m); m = lab == 1 + int(np.argmax(nd.sum(m, lab, range(1, n + 1))))
-        pv, f = puff(m, None, step=3, flat=.7, smooth=24)
-        v = np.stack([(pv[:, 0] / V.cw - .5) * V.aspect, pv[:, 1] / V.ch - .088, 1 - pv[:, 2] / V.ch], 1)
-        add("bow", v, f, "F")
+        pv, f = puff(m, None, step=3, flat=1.0, smooth=24)
+        uv = np.stack([pv[:, 0] / V.cw, 1 - pv[:, 2] / V.ch], 1)
+        v = np.stack([(pv[:, 0] / V.cw - .5) * V.aspect, pv[:, 1] / V.ch - .094, 1 - pv[:, 2] / V.ch], 1)
+        c_ = np.array([np.median(v[:, 0]), -.094, np.median(v[:, 2])])
+        v = c_ + (v - c_) * 1.28 + np.array([-.006, 0, .006])  # 20 Dec: the big bow of the official picture
+        add("bow", v, f, "F", uv=uv)
     return V, parts
 
 
@@ -428,7 +442,7 @@ def cheeks(key, img):
     rgb = img[..., :3]
     v, lum = rgb.max(2), rgb.min(2) / np.maximum(rgb.max(2), 1e-3)
     out = rgb.copy()
-    y0 = .212 if key == "mama" else .236
+    y0 = .186 if key == "mama" else .220  # 20 Dec: higher: the real locks of hair.py end lower than this line (it showed as a straight edge)
     s = h * .022
     for pick, zone, sg in (((v > .80) & (lum > .52) & (r > .5) & (r < .86) & (q > y0 + .012) & (q < JAW[key] - .004), _step(y0 - .004, y0 + .010, q) * _step(.64, .78, r), s),
                            ((v < .45) & (r > .4) & (q < y0) & (q > .10), (1 - _step(y0 - .004, y0 + .010, q)) * _step(.76, .84, r) * _step(.13, .15, q), s * .6)):
@@ -475,6 +489,158 @@ def band_line(V):
         if len(ys):
             out.append((k, float(np.median(ys)) / V.ch))
     return out
+
+
+def apose_off(V, K=2):
+    P = int(0.2 * V.ch * K)
+    return P, P // 4
+
+
+def apose_uv(V, v, K=2):
+    """Where points of the standing figure are in the A-pose picture."""
+    off = apose_off(V, K)
+    A = Image.open(os.path.join(SHEET, f"{V.key}_apose.png")).size
+    x, y = off[0] + (v[:, 0] / V.aspect + .5) * V.cw * K, off[1] + (1 - v[:, 2]) * V.ch * K
+    return np.stack([x / A[0], 1 - y / A[1]], 1)
+
+
+def arm_frame(key, i, V, off, K):
+    """(shoulder, elbow, direction of the forearm, across it) in pixels of the A-pose picture."""
+    import json
+    import sys
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(HERE)), "tools"))
+    import apose
+    up, fo = apose.UP[key]
+    s, a = json.load(open(os.path.join(ASSETS, "card_rig.json")))[key]["sleeves"][i]["pivot"], json.load(open(os.path.join(ASSETS, "card_arms.json")))[key][i]["elbow"]
+    W, H = V.cw * K, V.ch * K
+    g = math.radians(up) * (1 if i == 0 else -1)
+    sh = np.array([off[0] + s[0] * W, off[1] + s[1] * H])
+    e = np.array([(a[0] - s[0]) * W, (a[1] - s[1]) * H])
+    e = sh + np.array([math.cos(g) * e[0] - math.sin(g) * e[1], math.sin(g) * e[0] + math.cos(g) * e[1]])
+    far = {"munna": ((300, 1310), (1584, 1307)), "mama": ((40, 1279), (1513, 1278))}[key][i]
+    d = (np.array(far, float) - e) / np.linalg.norm(np.array(far, float) - e)
+    return sh, e, d, np.array([-d[1], d[0]])
+
+
+SKIN_FROM = {"munna": -14, "mama": 8}  # along the forearm from the elbow (pixels of the A-pose picture): here the sleeve ends
+
+
+def arm_picture(key, V, K=2):
+    """20 Dec: the A-pose picture with clean arms: plain sleeve up to the cuff, then only skin (scraps of lace, backdrop and
+    dark rims were smeared round the forearms and fingertips)."""
+    A = load(os.path.join(SHEET, f"{key}_apose.png"))
+    hsv = np.asarray(Image.fromarray((A[..., :3] * 255).astype("uint8")).convert("HSV")).astype(int)
+    h, s_, v_ = hsv[..., 0], hsv[..., 1], hsv[..., 2]
+    solid_ = nd.binary_erosion(A[..., 3] > .9, iterations=5)
+    skin = solid_ & (h < 30) & (s_ > 48) & (s_ < 150) & (v_ > (178 if key == "munna" else 160))
+    skin = nd.binary_erosion(skin, iterations=2)
+    pink = nd.binary_erosion(solid_ & (h > 215) & (s_ > 70) & (v_ > 190), iterations=2)
+    yy, xx = np.mgrid[0:A.shape[0], 0:A.shape[1]].astype(float)
+    out, off = A.copy(), apose_off(V, K)
+    for i in (0, 1):
+        _, e, d, n = arm_frame(key, i, V, off, K)
+        t, u = (xx - e[0]) * d[0] + (yy - e[1]) * d[1], (xx - e[0]) * n[0] + (yy - e[1]) * n[1]
+        box = (np.abs(u) < 190) & (t < 360)
+        fore = box & (t >= SKIN_FROM[key])
+        jobs = [(fore, skin & box & (t > 34), 2.2)]
+        if key == "munna":
+            jobs.append((box & (t < SKIN_FROM[key]) & (t > -75), pink & box & (t < -24), 1.0))
+        for zone, good, sg in jobs:
+            _, (iy, ix) = nd.distance_transform_edt(~good, return_indices=True)
+            fill = A[iy, ix, :3]
+            soft = nd.gaussian_filter(fill, (sg * 3, sg * 3, 0))
+            bad = nd.gaussian_filter((~good).astype(np.float32), 1.6)[..., None]
+            z = zone & (A[..., 3] >= 0)
+            out[..., :3] = np.where(z[..., None], A[..., :3] * (1 - bad) + soft * bad, out[..., :3])
+            out[..., 3] = np.where(z, 1.0, out[..., 3])
+    return out
+
+
+def slim_cuff(m, fr, key):
+    """The arm's outline without the flare and the scraps of the painted cuff: the sleeve narrows evenly to the forearm."""
+    _, e, d, n = fr
+    yy, xx = np.nonzero(m)
+    t, u = (xx - e[0]) * d[0] + (yy - e[1]) * d[1], (xx - e[0]) * n[0] + (yy - e[1]) * n[1]
+
+    def span(a, b):
+        k = (t > a) & (t < b)
+        return np.percentile(u[k], 2), np.percentile(u[k], 98)
+    (l0, h0), (l1, h1) = span(-75, -50), span(78, 104)
+    c0, w0, c1, w1 = (l0 + h0) / 2, (h0 - l0) / 2 * .94, (l1 + h1) / 2, (h1 - l1) / 2
+    at = (-60, -15, 30, 90)
+    c, w = np.interp(t, at, (c0, c0 * .8 + c1 * .2, c0 * .4 + c1 * .6, c1)), np.interp(t, at, (w0, w0 * .96, (w0 + w1) / 2, w1))
+    bad = (t > -60) & (t < 90) & (np.abs(u - c) > w)
+    if key == "mama":
+        bad &= t > 0
+    out = m.copy(); out[yy[bad], xx[bad]] = False
+    return out
+
+
+def frill(fr, m, V, off, K, n=72, rings=9):
+    """The girl's white lace cuff as a real gathered frill round the end of the sleeve -> vertices, faces, uv (both sides)."""
+    _, e, d, across = fr
+    yy, xx = np.nonzero(m)
+    t, u = (xx - e[0]) * d[0] + (yy - e[1]) * d[1], (xx - e[0]) * across[0] + (yy - e[1]) * across[1]
+    k = (t > -40) & (t < -10)
+    c, r = (np.percentile(u[k], 2) + np.percentile(u[k], 98)) / 2, np.ptp(np.percentile(u[k], (2, 98))) / 2
+    px = 1 / (V.ch * K)
+    a = np.linspace(0, 2 * np.pi, n, endpoint=False)
+    v, uv = [], []
+    for j in range(rings):
+        q = j / (rings - 1)
+        wave = np.sin(a * 9) * (.015 + .060 * q ** 1.3)
+        rad = r * (1.03 + .03 * np.sin(np.pi * min(1, q * 3)) + .24 * q ** 1.5 + wave)
+        tt = -46 + 52 * q + 5.0 * q ** 3 * np.abs(np.sin(a * 13.5))  # the scalloped rim
+        p = e + d * tt[:, None] + across * (c + rad * np.cos(a))[:, None]
+        v.append(np.stack([((p[:, 0] - off[0]) / (V.cw * K) - .5) * V.aspect, rad * np.sin(a) * px, 1 - (p[:, 1] - off[1]) * px], 1))
+        uv.append(np.stack([a / (2 * np.pi) * 3, np.full(n, .02 + .96 * q)], 1))
+    v, uv = np.concatenate(v), np.concatenate(uv)
+    uv[:, 0] = np.abs((uv[:, 0] + .5) % 1 - .5) * 2  # to and fro: no seam
+    f = [(j * n + i, j * n + (i + 1) % n, (j + 1) * n + (i + 1) % n, (j + 1) * n + i) for j in range(rings - 1) for i in range(n)]
+    return v, f, uv
+
+
+def hem(a, yc, b, n=160, rings=7):
+    """20 Dec: the lace hem of the dress as a real gathered frill (it was only painted on)."""
+    t = np.linspace(0, 2 * np.pi, n, endpoint=False)
+    c, s = np.sign(np.cos(t)) * np.abs(np.cos(t)) ** (2 / 2.1), np.sign(np.sin(t)) * np.abs(np.sin(t)) ** (2 / 2.1)
+    v, uv = [], []
+    for j in range(rings):
+        q = j / (rings - 1)
+        k = 1.012 + .030 * q + np.sin(t * 20) * .020 * q
+        v.append(np.stack([a * k * c, yc + b * k * s, 1 - (.803 + .031 * q + .004 * q ** 3 * np.abs(np.sin(t * 30)))], 1))
+        uv.append(np.stack([np.abs((t / (2 * np.pi) * 5 + .5) % 1 - .5) * 2, np.full(n, .02 + .96 * q)], 1))
+    f = [(j * n + i, j * n + (i + 1) % n, (j + 1) * n + (i + 1) % n, (j + 1) * n + i) for j in range(rings - 1) for i in range(n)]
+    return np.concatenate(v), f, np.concatenate(uv)
+
+
+def lace(w=512, h=160):
+    """White lace: a ribbon with a pink thread, two rows of little holes and petals (drawn here)."""
+    z = 2
+    im = np.ones((h * z, w * z, 3), np.float32) * np.array([1.0, .965, .975], np.float32)
+    pink = (.965, .60, .77)
+    for k in range(33):
+        x = int((k + .5) * w * z / 32)
+        cv2.circle(im, (x, int(.30 * h * z)), 5 * z // 2, pink, -1, cv2.LINE_AA)
+        if k % 2 == 0:
+            cv2.ellipse(im, (x, int(.84 * h * z)), (7 * z, 12 * z), 0, 180, 360, pink, 2 * z, cv2.LINE_AA)
+            for a in (-40, 0, 40):
+                cv2.ellipse(im, (x + int(a * .22 * z), int(.58 * h * z)), (2 * z, 7 * z), a * .7, 0, 360, pink, -1, cv2.LINE_AA)
+    cv2.line(im, (0, int(.14 * h * z)), (w * z, int(.14 * h * z)), (.93, .42, .66), 4 * z, cv2.LINE_AA)
+    im = cv2.resize(im, (w, h), interpolation=cv2.INTER_AREA)
+    return np.concatenate([im, np.ones((h, w, 1), np.float32)], 2)[::-1]  # (v = 0 at the sleeve)
+
+
+def jeans_front(V):
+    """The front of the boy's jeans between the hoodie's hem and the legs, from the A-pose picture: only denim."""
+    A = load(os.path.join(SHEET, f"{V.key}_apose.png"))
+    hsv = np.asarray(Image.fromarray((A[..., :3] * 255).astype("uint8")).convert("HSV")).astype(int)
+    off = apose_off(V)
+    y = (np.arange(A.shape[0])[:, None] - off[1]) / (V.ch * 2)
+    x = ((np.arange(A.shape[1])[None, :] - off[0]) / (V.cw * 2) - .5) * V.aspect
+    ok = (A[..., 3] > .9) & (hsv[..., 1] < 165) & (hsv[..., 2] < 165) & (hsv[..., 2] > 45) & (hsv[..., 0] > 120) & (hsv[..., 0] < 170) & (y > .655) & (np.abs(x) < .085)
+    ok &= (np.abs(x) < .030) | (y > .690)  # (beside the zip: shadow and the hem's threads)
+    return bleed(A, ~nd.binary_opening(ok, iterations=1), rim=1)
 
 
 def arm_mask(key, i, A, V, off, K):
@@ -530,7 +696,9 @@ def gaps(a):
     """Light grey spots between the strands at the top of the hair: the old backdrop shining through."""
     hsv = np.asarray(Image.fromarray((a[..., :3] * 255).astype("uint8")).convert("HSV")).astype(int)
     yy = np.arange(a.shape[0])[:, None] / a.shape[0]
-    return nd.binary_dilation((yy < .17) & (hsv[..., 1] < 75) & (hsv[..., 2] > 95), iterations=3)
+    u = np.abs(np.arange(a.shape[1])[None, :] / a.shape[1] - .5)
+    lim = np.where(u < .26, .125, .17)  # (20 Dec: not on the forehead: it rubbed out a piece of one eyebrow)
+    return nd.binary_dilation((yy < lim) & (hsv[..., 1] < 75) & (hsv[..., 2] > 95), iterations=3)
 
 
 def lace_rim(a):
