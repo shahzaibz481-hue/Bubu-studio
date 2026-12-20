@@ -229,8 +229,9 @@ class SolidActor(C.CardActor):
             return bpy.data.images.load(p)
         side = picture(solid.bleed(solid.no_eye(key, V.side), solid.hands(V.side, .4) | (solid.gaps(V.side) if key == "mama" else False)), "side")
         back = picture(solid.bleed(V.back, solid.hands(V.back, .4) | (solid.gaps(V.back) if key == "mama" else False)), "back")
-        back2 = picture(solid.bleed(V.back, solid.hands(V.back, .4) | solid.cloth(key, V.back)), "back2")
+        back2 = picture(solid.bleed(solid.same_blue(V.back, V.card) if key == "mama" else V.back, solid.hands(V.back, .4) | solid.cloth(key, V.back)), "back2")
         jeans = picture(solid.bleed(V.back, solid.hands(V.back, .4) | solid.not_jeans(V.back)), "jeans") if key == "mama" else back
+        jside = picture(solid.bleed(V.side, solid.hands(V.side, .4) | solid.not_jeans(V.side)), "jside") if key == "mama" else side
         gap = solid.gaps(V.card) if key == "mama" else None
         front = {None: picture(solid.bleed(V.card, gap), "front"), "cloth": picture(solid.bleed(V.card, solid.cloth(key, V.card), rim=5 if key == "munna" else 2), "cloth"),
                  "apose": picture(solid.bleed(solid.arm_picture(key, V), rim=6), "apose")}
@@ -253,7 +254,7 @@ class SolidActor(C.CardActor):
             front["band"] = picture(hair.ribbon(), "band")
             pearl = np.ones((8, 32, 4), np.float32); pearl[:, 16:, :3] = (1.0, .78, .25)
             front["pearl"] = picture(pearl, "pearl")
-        self.mats = {k: self._material(f"solid_{key}_{k}", (im, side, back2 if k == "cloth" else jeans if k in ("leg0", "leg1", "hips") else back)) for k, im in front.items()}
+        self.mats = {k: self._material(f"solid_{key}_{k}", (im, jside if k in ("leg0", "leg1") else side, back2 if k == "cloth" else jeans if k in ("leg0", "leg1", "hips") else back)) for k, im in front.items()}
         self._side, self._back, self._gap, self._picture = side, back, gap, picture
         self.face, self.faces = self._face_of(key), {}
         # joints

@@ -361,7 +361,7 @@ def _build(key):
             k_ = 1 - .22 * (1 - _step(.655, .690, fy))
             xc, a0, b0 = xc * (1 - .06 * (1 - _step(.655, .690, fy))), a0 * k_, b0 * k_
         v, f = loft(1 - fy, xc, a0, yc, b0, n=40, p=2.2)
-        add(f"leg{i}", v, f, "FB", tex=f"leg{i}")
+        add(f"leg{i}", v, f, "FSB" if key == "mama" else "FB", tex=f"leg{i}")  # (20 Dec: his trousers' own side picture: the front's rim was smeared round there)
         fy = np.concatenate([np.linspace(cuff - .012, .955, 12), np.linspace(.96, .992, 12)])
         wd = V.width(L, np.clip(fy, cuff + .004, .985)); d = V.depth(np.clip(fy, cuff + .004, .985))
         xc, a0 = sm(wd.mean(1), 2), sm((wd[:, 1] - wd[:, 0]) / 2, 1.5)
@@ -690,6 +690,21 @@ def no_eye(key, a):
     k = _step(e0, e0 + .012, d) * _step(.188, .205, y) * (1 - _step(.335, .345, y))
     a[..., :3] = a[..., :3] * (1 - k[..., None]) + skin * k[..., None]
     return a
+
+
+def same_blue(a, ref):
+    """20 Dec: the hoodie's blue in the sheet's back picture (more violet) brought to the blue of the front picture."""
+    def blue(x, sat, hue):
+        hsv = np.asarray(Image.fromarray((x[..., :3] * 255).astype("uint8")).convert("HSV")).astype(int)
+        y = np.arange(x.shape[0])[:, None] / x.shape[0]
+        return (x[..., 3] > .9) & (hsv[..., 0] > 138) & (hsv[..., 0] < hue) & (hsv[..., 1] > sat) & (hsv[..., 2] > 50) & (y > .30) & (y < .665)
+    c, c0 = np.median(ref[blue(ref, 165, 180)][:, :3], axis=0), np.median(a[blue(a, 165, 180)][:, :3], axis=0)
+    lum = a[..., :3] @ np.array([.25, .55, .20]) / float(c0 @ np.array([.25, .55, .20]))
+    tint = np.clip(c[None, None] * lum[..., None] + .35 * np.maximum(0, lum - 1.1)[..., None], 0, 1)  # the front's blue in the folds' light and shade
+    w = np.clip(nd.gaussian_filter(blue(a, 110, 205).astype(np.float32), 1.5), 0, 1)[..., None]
+    out = a.copy()
+    out[..., :3] = a[..., :3] * (1 - w) + tint * w
+    return out
 
 
 def gaps(a):
