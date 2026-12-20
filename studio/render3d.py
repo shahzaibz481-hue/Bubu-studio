@@ -1544,8 +1544,53 @@ class Sets:
             box(n + f"_glass{wx:.1f}", (1.24, 0.1, 1.16), (wx, y - 0.06, h * 0.55), None, mat("#5FA8E8", 0.1, emit=0.25, coat=1.0), bevel=0)
             box(n + f"_bar{wx:.1f}", (0.06, 0.13, 1.2), (wx, y - 0.08, h * 0.55), None, wood, bevel=0)
             box(n + f"_sill{wx:.1f}", (1.7, 0.3, 0.1), (wx, y - 0.15, h * 0.55 - 0.75), None, wood, bevel=0.02)
-        box(n + "_door", (1.1, 0.1, 2.3), (x - 0.1, y - 0.02, 1.15), None, mat("#7A4626", 0.6), bevel=0.04)
-        ball(n + "_knob", 0.05, (x + 0.3, y - 0.1, 1.1), (1, 1, 1), None, mat("#FFD43B", 0.3, metal=0.6), seg=10)
+            # 20 Dec: shutters and a box of flowers at every window (it was a bare wall, and it stands in nearly every video)
+            for sd in (-1, 1):
+                box(n + f"_shut{wx:.1f}{sd}", (0.40, 0.08, 1.42), (wx + sd * 0.98, y - 0.05, h * 0.55), None, mat("#2FBFB0", 0.6), bevel=0.03)
+                for k in range(5):
+                    box(n + f"_slat{wx:.1f}{sd}{k}", (0.28, 0.04, 0.08), (wx + sd * 0.98, y - 0.10, h * 0.55 - 0.48 + k * 0.24), None, mat("#7FE5D8", 0.6), bevel=0.01)
+            box(n + f"_fbox{wx:.1f}", (1.5, 0.34, 0.28), (wx, y - 0.26, h * 0.55 - 0.94), None, mat("#FFFFFF", 0.6), bevel=0.04)
+            for k in range(9):
+                inst(n + f"_fbf{wx:.1f}{k}", self.flower_mesh(self.FLOWER_COLS[k % len(self.FLOWER_COLS)]), (wx - 0.62 + k * 0.155, y - 0.34 - 0.08 * (k % 2), h * 0.55 - 0.62 + 0.09 * (k % 2)), 0.3 * ((k % 3) - 1), 1.45, rx=1.1)
+        # an arched pink door in a white frame with a little heart, roses climbing round it
+        dx, white, pink = x - 0.1, mat("#FFFDF5", 0.6), mat("#FF6B9E", 0.5, coat=0.3)
+        cyl(n + "_arch", 0.74, 0.1, (dx, y + 0.02, 1.72), None, white, rot=(math.pi / 2, 0, 0), verts=36)
+        box(n + "_dframe", (1.48, 0.1, 1.72), (dx, y + 0.014, 0.86), None, white, bevel=0)
+        cyl(n + "_archd", 0.60, 0.12, (dx, y, 1.72), None, pink, rot=(math.pi / 2, 0, 0), verts=36)
+        box(n + "_door", (1.2, 0.12, 1.72), (dx, y - 0.006, 0.86), None, pink, bevel=0)
+        for k in (-1, 0, 1):
+            box(f"{n}_dline{k}", (0.025, 0.02, 1.9), (dx + k * 0.3, y - 0.07, 0.95), None, mat("#E04E84", 0.6), bevel=0)
+        for q in (-1, 1):
+            ball(f"{n}_heart{q}", 0.13, (dx + q * 0.085, y - 0.08, 1.72), (1, 0.3, 1), None, white, seg=14)
+        cone(n + "_heartc", 0.185, 0.27, (dx, y - 0.085, 1.545), None, white, rot=(math.pi, 0, 0))
+        ball(n + "_knob", 0.06, (dx + 0.45, y - 0.12, 1.0), (1, 1, 1), None, mat("#FFD43B", 0.3, metal=0.6), seg=10)
+        leaf = tex_mat("#2F8F35", "#5BBF45", 5.0, 0.8)
+        r = random.Random(9)
+        vine = [(-0.86, z_) for z_ in (0.5, 0.8, 1.1, 1.4, 1.7)] + [(-0.86 * math.cos(a), 1.74 + 0.88 * math.sin(a)) for a in (j / 11 * math.pi for j in range(12))] + [(0.86, z_) for z_ in (1.4, 1.1, 0.8, 0.5)]
+        for k, (vx, vz) in enumerate(vine):
+            ball(f"{n}_vl{k}", r.uniform(0.13, 0.19), (dx + vx + r.uniform(-.04, .04), y - 0.08, vz), (1, 0.6, 0.9), None, leaf, seg=10)
+            inst(f"{n}_vf{k}", self.flower_mesh(("#FF4F9A", "#FFFFFF", "#FF8FC0")[k % 3]), (dx + vx + r.uniform(-.08, .08), y - 0.22, vz + r.uniform(-.05, .05)), r.uniform(-.5, .5), 1.35, rx=1.3)
+        # a dormer with a round window over the door, a chimney
+        gx, gy, gz = dx, y - 0.35, h + 0.18
+        wall = tex_mat("#FFD9A8", "#FBCB92", 1.2, 0.9)
+        me = bpy.data.meshes.new(n + "_dormer")
+        a_, rh = 0.95, 0.85
+        me.from_pydata([(gx - a_, gy, gz), (gx + a_, gy, gz), (gx + a_, gy, gz + .62), (gx, gy, gz + .62 + rh), (gx - a_, gy, gz + .62),
+                        (gx - a_, gy + 2.2, gz), (gx + a_, gy + 2.2, gz), (gx + a_, gy + 2.2, gz + .62), (gx, gy + 2.2, gz + .62 + rh), (gx - a_, gy + 2.2, gz + .62)], [],
+                       [(0, 1, 2, 3, 4), (1, 6, 7, 2), (0, 4, 9, 5)])
+        me.materials.append(wall)
+        bpy.context.scene.collection.objects.link(bpy.data.objects.new(me.name, me))
+        sl, an = math.hypot(a_, rh) + 0.28, math.atan2(rh, a_)
+        for sd in (-1, 1):
+            cx, cz = sd * (a_ / 2 + .07), gz + .62 + rh / 2 + .02
+            box(f"{n}_droof{sd}", (sl, 2.6, 0.12), (gx + cx, gy + 1.0, cz), None, tiles, bevel=0.03, rot=(0, sd * an, 0))
+            box(f"{n}_dedge{sd}", (sl, 0.10, 0.17), (gx + cx, gy - .30, cz), None, white, bevel=0.03, rot=(0, sd * an, 0))
+        cyl(n + "_dwf", 0.34, 0.1, (gx, gy - 0.02, gz + .66), None, white, rot=(math.pi / 2, 0, 0), verts=28)
+        cyl(n + "_dwg", 0.26, 0.12, (gx, gy - 0.03, gz + .66), None, mat("#5FA8E8", 0.1, emit=0.25, coat=1.0), rot=(math.pi / 2, 0, 0), verts=28)
+        box(n + "_dwb", (0.04, 0.14, 0.54), (gx, gy - 0.04, gz + .66), None, white, bevel=0)
+        box(n + "_dwc", (0.54, 0.14, 0.04), (gx, gy - 0.036, gz + .66), None, white, bevel=0)
+        box(n + "_chim", (0.62, 0.62, 1.5), (x + w * 0.30, y + 1.1, h + 1.25), None, tex_mat("#E58A63", "#D9734C", 3.0, 0.9), bevel=0.03)
+        box(n + "_chimt", (0.78, 0.78, 0.16), (x + w * 0.30, y + 1.1, h + 2.0), None, white, bevel=0.03)
         # hanging basket
         bx = x + w * 0.5 - 0.6
         cyl(n + "_rope", 0.015, 0.7, (bx, y - 0.6, h - 0.1), None, mat("#6B4A2E", 0.8))
@@ -1654,6 +1699,8 @@ class Sets:
             self.garland(n)
         # two little framed pictures on the wall (a sun, a flower): colour at the kids' head height
         for k, (fx, c1, c2) in enumerate(((-4.6, "#FFD23F", "#7FD3FF"), (5.6, "#FF5FA2", "#9EE29A"))):
+            if k == 0 and n.startswith("school"):  # (the blackboard hangs there)
+                continue
             box(f"{n}_frame{k}", (1.0, 0.08, 0.8), (fx, 3.12, 2.6), None, mat("#FFFFFF", 0.4), bevel=0.02)
             box(f"{n}_pic{k}", (0.82, 0.06, 0.62), (fx, 3.08, 2.6), None, mat(c2, 0.6, emit=0.15), bevel=0)
             ball(f"{n}_picdot{k}", 0.17, (fx, 3.04, 2.62), (1, 0.25, 1), None, mat(c1, 0.5, emit=0.25), seg=16)
@@ -2265,10 +2312,29 @@ class Sets:
             cu.materials.append(mat(c, 0.9, emit=0.2))
             o = bpy.data.objects.new(f"{n}_ch{k}", cu); bpy.context.scene.collection.objects.link(o)
             o.location = (-3.75 + (k % 3) * 1.8 * 1.0, 3.025, 3.40 if k < 3 else 2.35); o.rotation_euler = (math.pi / 2, 0, 0)
+        # 20 Dec: painted desks with books and pencils, stools, a toy shelf, a globe, flags (four bare brown tables stood there)
+        wht = mat("#FFFFFF", 0.5)
         for i in range(4):
-            box(f"{n}_desk{i}", (1.8, 0.9, 0.1), (-6 + i * 4, 2.2, 1.0), None, mat("#B97A45", 0.6))
+            x, c, c2 = -6 + i * 4, self.GAY[i], self.GAY[(i + 2) % 6]
+            box(f"{n}_desk{i}", (1.8, 0.9, 0.12), (x, 2.2, 1.0), None, mat(c, 0.5), bevel=0.05)
+            box(f"{n}_dfront{i}", (1.6, 0.06, 0.4), (x, 1.82, 0.76), None, mat("#FFF3DC", 0.6), bevel=0.03)
             for sd in (-1, 1):
-                box(f"{n}_dleg{i}{sd}", (0.1, 0.1, 1.0), (-6 + i * 4 + sd * 0.8, 2.2, 0.5), None, mat("#6B4A2E", 0.6), bevel=0)
+                box(f"{n}_dleg{i}{sd}", (0.1, 0.1, 1.0), (x + sd * 0.78, 2.2, 0.5), None, wht, bevel=0.02)
+            cyl(f"{n}_stool{i}", 0.3, 0.12, (x, 1.35, 0.56), None, mat(c2, 0.5), verts=24)
+            cyl(f"{n}_stooll{i}", 0.07, 0.5, (x, 1.35, 0.25), None, wht, r2=0.16, verts=12)
+            for k in range(2):  # two books and a pot of pencils
+                box(f"{n}_bk{i}{k}", (0.5, 0.36, 0.08), (x - 0.45 + 0.03 * k, 2.15, 1.10 + 0.085 * k), None, mat(self.GAY[(i + k + 3) % 6], 0.6), bevel=0.01, rot=(0, 0, 0.2 * k))
+            cyl(f"{n}_pp{i}", 0.1, 0.2, (x + 0.5, 2.2, 1.16), None, mat(c2, 0.4), verts=16)
+            for k in range(3):
+                cyl(f"{n}_pc{i}{k}", 0.02, 0.3, (x + 0.45 + 0.05 * k, 2.2, 1.34), None, mat(self.GAY[(i + k) % 6], 0.5), verts=8, rot=(0, 0.25 * (k - 1), 0))
+        self.garland(n, z=5.7)
+        box(n + "_tshelf", (1.9, 0.45, 0.1), (-6.4, 2.95, 2.5), None, wht, bevel=0.03)
+        self.thing(n + "_t1", "train", -6.9, 2.9, 2.56, 1.3, "#FF4D4D")
+        self.flower_pot(n + "_tp", -5.9, 2.9, 2.55, "#FFD21F", 0.9)
+        cyl(n + "_gs", 0.05, 0.4, (6.0 - 0.05, 2.35, 1.22), None, mat("#FFC92E", 0.4), verts=12)
+        ball(n + "_globe", 0.3, (5.95, 2.35, 1.62), (1, 1, 1), None, mat("#3FA9F5", 0.35, coat=0.5), seg=22)
+        for k, (ax, az, r_) in enumerate(((-0.12, 0.10, 0.13), (0.10, -0.05, 0.15), (0.02, 0.2, 0.08))):
+            ball(f"{n}_land{k}", r_, (5.95 + ax, 2.35 - 0.2, 1.62 + az), (1, 0.75, 0.8), None, mat("#62D26F", 0.6), seg=12)
 
 
 # ------------------------------------------------------------------ props as image cards
