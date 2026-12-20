@@ -1,14 +1,14 @@
 {
- "updated": "2026-12-19T04:23Z",
+ "updated": "2026-12-20T04:24Z",
  "generic": [
   "urdu cartoon",
   "urdu cartoon story",
-  "urdu cartoon kahani",
-  "urdu cartoons for kids",
+  "urdu cartoon for kids",
   "urdu cartoon kahaniyan",
   "urdu cartoon poems",
   "urdu cartoon shorts",
   "urdu cartoons for baby",
+  "urdu cartoon kahani",
   "urdu cartoon hindi",
   "urdu cartoon short",
   "hindi cartoon",
@@ -32,6 +32,10 @@
   "tiktok4": []
  },
  "log": [
+  {
+   "t": "2026-12-20T04:24Z",
+   "text": "Research: 278 search phrases found for 44 topics (top now: urdu cartoon, urdu cartoon story, urdu cartoon for kids)"
+  },
   {
    "t": "2026-12-19T04:23Z",
    "text": "Research: 271 search phrases found for 44 topics (top now: urdu cartoon, urdu cartoon story, urdu cartoon kahani)"
@@ -127,10 +131,6 @@
   {
    "t": "2026-12-07T04:55Z",
    "text": "Research: 281 search phrases found for 42 topics (top now: urdu cartoon, urdu cartoon story, urdu cartoon for kids)"
-  },
-  {
-   "t": "2026-12-06T04:47Z",
-   "text": "Research: 292 search phrases found for 40 topics (top now: urdu cartoon, urdu cartoon story, urdu cartoon for kids)"
   }
  ]
 }
