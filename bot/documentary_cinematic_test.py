@@ -7,6 +7,8 @@ OUT = os.environ.get("RENDER_OUT", "docs/rendered/great-pyramid-cinematic-test.m
 THUMB = os.environ.get("THUMB_OUT", "docs/rendered/great-pyramid-thumb.png")
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 os.makedirs(os.path.dirname(THUMB), exist_ok=True)
+FRAME_DIR = os.environ.get("FRAME_DIR", "docs/rendered/frames")
+os.makedirs(FRAME_DIR, exist_ok=True)
 
 bpy.ops.object.select_all(action="SELECT")
 bpy.ops.object.delete(use_global=False)
@@ -21,12 +23,7 @@ scene.render.resolution_percentage = 100
 scene.render.fps = 24
 scene.frame_start = 1
 scene.frame_end = 720
-scene.render.image_settings.file_format = "FFMPEG"
-scene.render.ffmpeg.format = "MPEG4"
-scene.render.ffmpeg.codec = "H264"
-scene.render.ffmpeg.constant_rate_factor = "MEDIUM"
-scene.render.ffmpeg.ffmpeg_preset = "GOOD"
-scene.render.filepath = os.path.abspath(OUT)
+scene.render.image_settings.file_format = "PNG"
 scene.world.color = (0.018, 0.024, 0.04)
 scene.view_settings.view_transform = "Standard"
 scene.view_settings.look = "Medium High Contrast"
@@ -128,8 +125,8 @@ scene.frame_set(1)
 scene.render.image_settings.file_format="PNG"
 scene.render.filepath=os.path.abspath(THUMB)
 bpy.ops.render.render(write_still=True)
-scene.render.image_settings.file_format="FFMPEG"
-scene.render.filepath=os.path.abspath(OUT)
+scene.render.image_settings.file_format="PNG"
+scene.render.filepath=os.path.abspath(FRAME_DIR)+os.sep+"frame_"
 scene.frame_set(1)
 bpy.ops.render.render(animation=True)
-print(f"RENDER_OK:{OUT}")
+print(f"RENDER_FRAMES_OK:{FRAME_DIR}")
