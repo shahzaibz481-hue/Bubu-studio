@@ -44,10 +44,8 @@ jobs:
         run: |
           mkdir -p docs/rendered
           blender -b -t 2 --python bot/documentary_cinematic_test.py 2>&1 | tee blender-render.log
-          test -s /tmp/bubu-documentary-frames/frame_0001.png
-          test -s /tmp/bubu-documentary-frames/frame_0720.png
+          test -s docs/rendered/great-pyramid-cinematic-test.mp4
           test -s docs/rendered/great-pyramid-thumb.png
-          ffmpeg -y -framerate 24 -i /tmp/bubu-documentary-frames/frame_%04d.png -c:v libx264 -preset medium -crf 20 -pix_fmt yuv420p docs/rendered/great-pyramid-cinematic-test.mp4
       - name: Mux narration and verify complete playback
         run: |
           ffmpeg -y -i docs/rendered/great-pyramid-cinematic-test.mp4 -i docs/rendered/narration-ur.mp3 -map 0:v:0 -map 1:a:0 -c:v copy -af apad -t 30 -c:a aac -b:a 192k docs/rendered/great-pyramid-documentary-test.mp4
@@ -94,10 +92,19 @@ jobs:
           data.setdefault("items",[])
           data["items"]=[x for x in data["items"] if x.get("id")!=item["id"]]+[item]
           q.write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-          Path("docs/rendered/great-pyramid-ur.srt").write_text(
-            "1\n00:00:00,000 --> 00:00:29,900\n"
-            "مصر کے عظیم اہرام کو دیکھ کر ایک سوال ذہن میں آتا ہے: ہزاروں سال پہلے اتنے بڑے پتھر یہاں تک کیسے پہنچے؟\n",
-            encoding="utf-8")
+          import re
+          script=Path("docs/pilot-great-pyramid-voice-ur.txt").read_text(encoding="utf-8").strip()
+          sentences=[s.strip() for s in re.split(r"(?<=[؟۔.!])\\s*",script) if s.strip()]
+          if not sentences: sentences=[script]
+          weights=[max(1,len(s.split())) for s in sentences]
+          total=sum(weights); cursor=0.0; entries=[]
+          for i,(sentence,weight) in enumerate(zip(sentences,weights),1):
+            start=cursor; cursor += 29.8*weight/total
+            def stamp(t):
+              ms=round(t*1000); h,ms=divmod(ms,3600000); m,ms=divmod(ms,60000); sec,ms=divmod(ms,1000)
+              return f"{h:02}:{m:02}:{sec:02},{ms:03}"
+            entries.append(f"{i}\\n{stamp(start)} --> {stamp(cursor)}\\n{sentence}\\n")
+          Path("docs/rendered/great-pyramid-ur.srt").write_text("\\n".join(entries),encoding="utf-8")
           PY
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
