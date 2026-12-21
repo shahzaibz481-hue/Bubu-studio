@@ -72,7 +72,8 @@ async function refresh(){
  $('queue-state').textContent='Queue connected · '+items.length+' item(s) · '+new Date().toLocaleTimeString();
  if(!items.length){$('queue-items').innerHTML='<div class="queue-card"><b>No finished videos waiting.</b><p>Queue is live and empty. Only real rendered videos will appear here. No demo or placeholder video is shown.</p></div>';return}
  for(const item of items){
- const video=item.video_url||item.preview_url||'';
+ const rawBase='https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-review-build-2026-12-21/';
+ const video=item.video_url||item.preview_url||(item.video?rawBase+item.video.split('/').map(encodeURIComponent).join('/'):'');
  const card=document.createElement('article');card.className='queue-card';
  card.innerHTML='<div class="day">'+esc(item.category||'DOCUMENTARY')+' · '+esc(item.status||'pending')+'</div><h3>'+esc(item.title||item.id)+'</h3><p>'+esc(item.description||'')+'</p>'+(video?'<video controls preload="metadata" src="'+esc(video)+'"></video>':'<p>Preview video URL is missing.</p>')+'<div class="meta">ID: <b>'+esc(item.id)+'</b> · '+esc(item.format||'')+' · '+esc(item.resolution||'')+'</div><div class="actions"><button class="approve" data-id="'+esc(item.id)+'">Approve</button><button class="reject" data-id="'+esc(item.id)+'">Reject</button></div><p class="meta">Copies item ID and opens GitHub Actions. Confirm the matching decision there. Publishing is separate.</p>';
  $('queue-items').appendChild(card);
