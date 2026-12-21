@@ -1,0 +1,55 @@
+name: Documentary production render
+
+on:
+  workflow_dispatch:
+    inputs:
+      script_path:
+        description: Repository path to documentary JSON
+        required: true
+        default: docs/documentaries/great-pyramid-urdu.json
+  push:
+    branches: [main]
+    paths:
+      - "docs/documentaries/*.json"
+      - "bot/documentary_blender.py"
+      - "bot/documentary_render.py"
+      - "bot/documentary_voice.py"
+      - ".github/workflows/documentary-production.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: documentary-production
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Install free render tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender ffmpeg fonts-noto-core
+          python -m pip install --upgrade pip
+          python -m pip install edge-tts numpy scipy
+      - name: Render narrated 3D documentary
+        env:
+          SCRIPT_PATH: ${{ github.event.inputs.script_path || 'docs/documentaries/great-pyramid-urdu.json' }}
+        run: |
+          python -m bot.documentary_render --script "$SCRIPT_PATH" --outdir docs/test-renders
+      - name: Validate finished MP4 and queue
+        run: |
+          python -m bot.documentary_pipeline validate
+          git status --short
+      - name: Save finished review candidate
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/documentary-queue.json docs/test-renders
+          git commit -m "Add rendered documentary candidate for owner review" || echo "No new render output"
+          git push origin HEAD:main
