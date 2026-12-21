@@ -1,0 +1,62 @@
+name: Documentary demo render
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/render_documentary_demo.py"
+      - ".github/workflows/documentary-demo-render.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: documentary-demo-render
+  cancel-in-progress: false
+
+jobs:
+  render-private-demo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Install free local render tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg espeak fonts-noto-core fonts-noto-extra
+          python -m pip install --upgrade pip
+          python -m pip install pillow numpy
+
+      - name: Render the documentary demo
+        run: python scripts/render_documentary_demo.py
+
+      - name: Add private review entry
+        run: |
+          cat > docs/test-runs.json <<'JSON'
+          {
+            "version": 1,
+            "purpose": "Private documentary test renders only. No publishing actions.",
+            "videos": [
+              {
+                "id": "great-pyramid-documentary-test",
+                "title": "The Great Pyramid: 30-Metre Mystery",
+                "format": "16-second 1080p pipeline demo",
+                "status": "For review",
+                "url": "test-renders/great-pyramid-documentary-test.mp4",
+                "note": "Prototype check of research facts, hook, scene sequence, animated map, muon-void visual, Urdu captions, offline synthetic narration and soundtrack. This is a short motion-graphics pipeline test, not the final cinematic 3D documentary render. Narration is a temporary offline synthetic voice. No publishing action is connected."
+              }
+            ]
+          }
+          JSON
+
+      - name: Commit render to the private test area
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/test-runs.json docs/test-renders/great-pyramid-documentary-test.mp4
+          git commit -m "Add private Great Pyramid documentary test render"
+          git push origin HEAD:main
