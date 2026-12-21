@@ -4,16 +4,14 @@ on:
   workflow_dispatch:
     inputs:
       item_id:
-        description: Queue item ID
+        description: Exact video ID shown in the private review queue
         required: true
         type: string
       decision:
-        description: Review decision
+        description: Owner decision
         required: true
         type: choice
-        options:
-          - approved
-          - rejected
+        options: [approve, reject]
 
 permissions:
   contents: write
@@ -21,14 +19,32 @@ permissions:
 jobs:
   review:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-      - name: Apply owner review decision
-        run: python3 bot/documentary_pipeline.py "${{ inputs.decision == 'approved' && 'approve' || 'reject' }}" "${{ inputs.item_id }}"
-      - name: Commit review decision
+        with:
+          ref: documentary-review-build-2026-12-21
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate and apply owner decision
+        env:
+          ITEM_ID: ${{ inputs.item_id }}
+          DECISION: ${{ inputs.decision }}
         run: |
+          set -euo pipefail
+          case "$DECISION" in
+            approve) python3 bot/documentary_pipeline.py approve "$ITEM_ID" ;;
+            reject) python3 bot/documentary_pipeline.py reject "$ITEM_ID" ;;
+            *) echo "Invalid decision" >&2; exit 2 ;;
+          esac
+      - name: Commit queue decision
+        run: |
+          set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add docs/documentary-queue.json
-          git diff --cached --quiet || git commit -m "Record documentary review decision"
-          git push
+          if ! git diff --cached --quiet; then
+            git commit -m "Record documentary owner decision"
+            git push origin HEAD:documentary-review-build-2026-12-21
+          fi
