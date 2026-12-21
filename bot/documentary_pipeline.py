@@ -17,7 +17,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 QUEUE = ROOT / "docs" / "documentary-queue.json"
-REQUIRED = ("video", "script", "sources", "captions", "thumbnail")
+REQUIRED = ("id", "title", "video", "script", "sources", "captions", "thumbnail")
 
 
 def load_queue() -> dict:
