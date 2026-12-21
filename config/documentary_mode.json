@@ -52,8 +52,8 @@
     "target_resolution": "1920x1080",
     "minimum_resolution": "1920x1080",
     "scene_change_guideline_seconds": [
-      20,
-      35
+      3,
+      8
     ],
     "languages": [
       "Urdu",
@@ -65,7 +65,20 @@
     "no_paid_services": true,
     "no_paid_ai": true,
     "no_paid_apis": true,
-    "no_stock_footage_purchases": true
+    "no_stock_footage_purchases": true,
+    "dashboard": {
+      "required": true,
+      "login_required": true,
+      "user_flow": [
+        "login",
+        "view_ready_video_queue",
+        "preview_video",
+        "approve_or_reject",
+        "view_publish_status"
+      ],
+      "hide_technical_reports_from_owner": true,
+      "approval_required_before_public_publish": true
+    }
   },
   "tiktok": {
     "target_posts_per_day": 8,
@@ -86,5 +99,68 @@
     "old_cartoon_videos": "preserve_existing_accurate_audience_setting",
     "channel_setting": "review_each_video"
   },
-  "status": "configuration_only_pipeline_not_yet_activated"
+  "status": "requirements_configured_scaffold_only_pipeline_not_yet_activated",
+  "characters": {
+    "policy": "select_or_design_characters_per_story_and_target_audience",
+    "required_style": "mature_cinematic_high_quality_3d",
+    "consistency": "maintain_character_identity_within_each_episode_and_series",
+    "avoid": [
+      "childish_toon_style",
+      "static_slideshow_disguised_as_animation"
+    ]
+  },
+  "audience_retention": {
+    "primary_goal": "maximize_viewer_retention_completion_rewatch_and_shares",
+    "no_guaranteed_views": true,
+    "mandatory_story_checks": [
+      "immediate_opening_hook",
+      "clear_curiosity_gap",
+      "continuous_story_progression",
+      "meaningful_visual_change_and_motion",
+      "pattern_interrupts_without_random_cuts",
+      "natural_voice_and_precise_lip_sync_when_characters_speak",
+      "clear_audio_mix_and_sound_design",
+      "payoff_that_rewards_viewing",
+      "strong_ending_that_encourages_rewatch_or_discussion"
+    ],
+    "reject_if": [
+      "slow_or_confusing_opening",
+      "static_slideshow",
+      "repetitive_visuals",
+      "unsupported_claims",
+      "weak_or_unresolved_story_payoff"
+    ]
+  },
+  "publishing": {
+    "youtube": {
+      "daily_long_videos": 1,
+      "daily_shorts": 2,
+      "platform_specific_seo": true
+    },
+    "facebook": {
+      "use_connected_github_api": true,
+      "publish_within_api_permissions_and_limits": true,
+      "platform_specific_seo": true
+    },
+    "tiktok": {
+      "use_vidiq_free_publishing_only": true,
+      "maximize_available_account_limit": true,
+      "preferred_target_posts_per_day": 8,
+      "preferred_spacing_hours": 3,
+      "platform_specific_seo": true
+    },
+    "instagram": {
+      "use_vidiq_free_publishing_only": true,
+      "maximize_available_account_limit": true,
+      "platform_specific_seo": true
+    },
+    "vidIQ": {
+      "paid_credits_allowed": false,
+      "paid_research_or_generation_allowed": false,
+      "upload_and_publish_only_within_free_allowance": true
+    },
+    "schedule_by_platform_audience_activity": true,
+    "prevent_duplicates": true,
+    "require_approval_before_publish": true
+  }
 }
