@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T19:45:17Z",
+ "updated": "2026-12-21T20:41:50Z",
  "videos": [
   {
    "id": "4107423389552015",
@@ -22,8 +22,8 @@
    "title": "Safai Ki Race! 🧹 | Mishi Aur Bobo #shorts",
    "url": "https://www.facebook.com/reel/2340142103452199/",
    "created": "2026-12-21T05:15:06+0000",
-   "published": false,
-   "scheduled": "2026-12-21T20:30:00+0000",
+   "published": true,
+   "scheduled": null,
    "length": 30.166,
    "likes": 0,
    "comments": 0,
@@ -719,18 +719,6 @@
    "length": 26.034,
    "likes": 1,
    "comments": 0,
-   "views": null
-  },
-  {
-   "id": "926707265735958",
-   "title": "#ImranKhanPTI \n#PakistanZindabad \n#elections",
-   "url": "https://www.facebook.com/reel/926707265735958/",
-   "created": "2024-01-14T16:34:45+0000",
-   "published": true,
-   "scheduled": null,
-   "length": 26.135,
-   "likes": 1,
-   "comments": 2,
    "views": null
   }
  ],
@@ -2348,6 +2336,11 @@
   },
   {
    "t": "2026-12-21T19:00Z",
+   "followers": 1022,
+   "views": 0
+  },
+  {
+   "t": "2026-12-21T20:00Z",
    "followers": 1022,
    "views": 0
   }

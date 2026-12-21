@@ -8,7 +8,7 @@
   "viewCount": "10463",
   "subscriberCount": "37",
   "hiddenSubscriberCount": false,
-  "videoCount": "50"
+  "videoCount": "51"
  },
  "status": {
   "privacyStatus": "public",
@@ -22,13 +22,13 @@
   {
    "id": "KSNHECTcuQc",
    "title": "Chalo Taare Ginein \ud83d\udd22 | Mishi Aur Bobo #shorts",
-   "published": "2026-12-21T10:07:49Z",
+   "published": "2026-12-21T20:30:24Z",
    "duration": "PT19S",
-   "privacy": "private",
+   "privacy": "public",
    "upload": "processed",
    "reject": null,
-   "publishAt": "2026-12-21T20:30:00Z",
-   "kids": false,
+   "publishAt": null,
+   "kids": true,
    "views": 0,
    "likes": 0,
    "comments": 0,
@@ -541,7 +541,7 @@
    "reject": null,
    "publishAt": null,
    "kids": true,
-   "views": 104,
+   "views": 105,
    "likes": 1,
    "comments": 0,
    "tags": 14,
@@ -900,5 +900,5 @@
    "desc_len": 1222
   }
  ],
- "checked": "2026-12-21T19:45:16Z"
+ "checked": "2026-12-21T20:41:49Z"
 }
