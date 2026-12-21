@@ -67,7 +67,10 @@ def render(script_path: Path, output: Path, cache_dir: Path) -> dict:
                 current = src.getparams()
                 if params is None:
                     params = current
-                    out.setparams(params)
+                    out.setparams(wave._wave_params(
+                        current.nchannels, current.sampwidth, current.framerate,
+                        0, current.comptype, current.compname
+                    ))
                 elif (current.nchannels, current.sampwidth, current.framerate) != (params.nchannels, params.sampwidth, params.framerate):
                     raise ValueError("Narration lines have incompatible audio formats")
                 frames = src.readframes(src.getnframes())
