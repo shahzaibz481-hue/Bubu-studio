@@ -42,8 +42,9 @@ jobs:
           THUMB_OUT: docs/rendered/great-pyramid-thumb.png
           FRAME_DIR: /tmp/bubu-documentary-frames
         run: |
-          mkdir -p docs/rendered
+          mkdir -p docs/rendered "$FRAME_DIR"
           blender -b -t 2 --python bot/documentary_cinematic_test.py 2>&1 | tee blender-render.log
+          ffmpeg -y -framerate 24 -i "$FRAME_DIR/frame-%04d.png" -c:v libx264 -preset veryfast -crf 20 -pix_fmt yuv420p -movflags +faststart docs/rendered/great-pyramid-cinematic-test.mp4
           test -s docs/rendered/great-pyramid-cinematic-test.mp4
           test -s docs/rendered/great-pyramid-thumb.png
       - name: Mux narration and verify complete playback
