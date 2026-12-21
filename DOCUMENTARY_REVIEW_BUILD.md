@@ -1,22 +1,32 @@
-# Documentary Studio review build
+# Documentary Studio review dashboard
 
-This branch is an isolated review build. The existing production dashboard on `main` is unchanged.
+The review dashboard is published at `docs/documentary.html`. The existing cartoon dashboard remains available and unchanged at `docs/index.html`.
 
 ## Queue contract
 
-`docs/documentary-queue.json` contains only finished review candidates. Each item must include:
+`docs/documentary-queue.json` contains finished review candidates only. Each item must include:
 
-- `id`, `title`, `video` (repository-relative MP4 path)
+- `id`, `title`, `video` (repository-relative MP4 path; dashboard also accepts `video_url` or `preview_url`)
 - `script`, `captions`, `thumbnail` (repository-relative paths)
 - `sources` (non-empty list of source URLs)
 - `status` (`rendered`, `needs_review`, `approved`, `rejected`, or `published`)
 
-## Quality gate
+The queue is currently empty. No sample render is represented as a finished documentary.
 
-Run `python3 bot/documentary_pipeline.py validate`. The gate checks file existence, MP4 streams, audio, minimum 1920x1080 resolution, duration, source ledger and queue state.
+## Quality gate and review
 
-An item can be approved with `python3 bot/documentary_pipeline.py approve ITEM_ID` only after the technical gate passes. Rejection is recorded with `python3 bot/documentary_pipeline.py reject ITEM_ID`.
+Run `python3 bot/documentary_pipeline.py validate`. The gate checks file existence, MP4 streams, audio, minimum 1920x1080 resolution, minimum 30-second duration, source ledger and queue state.
+
+The owner can open the **Documentary review action** workflow in GitHub Actions, enter the queue item ID, and select Approve or Reject. Approval is blocked unless technical validation passes. The workflow records the decision in the queue. It does not publish.
+
+## Editorial and narration standard
+
+Documentaries should use a fast-but-clear, mature and expressive Urdu/Hindi narration style: curiosity-led hooks, suspense and emotion, deliberate pauses on key words, and scene changes that follow the narration. Avoid robotic or childish delivery. The exact reference clip itself is not stored in this repository, so exact voice matching is not claimed.
+
+## Important production boundary
+
+This dashboard and approval gate do **not** yet provide an automatic cinematic 3D documentary renderer, natural Urdu/Hindi voice generation, or a complete daily end-to-end production pipeline. The existing 16-second motion-graphics test is not an approved sample and must not be shown as the finished quality target.
 
 ## Publishing boundary
 
-This workflow does not publish. The owner must approve the exact finished video and its destination-specific post draft. vidIQ publishing is a separate authorized connector action; no vidIQ credentials or paid generation APIs are stored in GitHub. A successful GitHub Actions run is not proof that a documentary has been generated.
+Nothing is published automatically. The owner must approve the exact finished video and its destination-specific post draft. Platform publishing is a separate authorized connector action. No paid AI, subscriptions, credits, or paid stock services are part of this build.
