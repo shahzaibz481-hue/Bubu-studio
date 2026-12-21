@@ -24,7 +24,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Apply owner review decision
-        run: python3 bot/documentary_pipeline.py "${{ inputs.decision == 'approved' && 'approve' || 'reject' }}" "${{ inputs.item_id }}"
+        env:
+          ITEM_ID: ${{ inputs.item_id }}
+          DECISION: ${{ inputs.decision }}
+        run: |
+          if [ "$DECISION" = "approved" ]; then ACTION=approve; else ACTION=reject; fi
+          python3 bot/documentary_pipeline.py "$ACTION" "$ITEM_ID"
       - name: Commit review decision
         run: |
           git config user.name "github-actions[bot]"
