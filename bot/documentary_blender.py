@@ -149,8 +149,7 @@ def build_shot(shot, index, total_frames, out_dir, fps, width, height):
     start=1; end=total_frames
     for frame,loc,target in [(start,(0,-14,7),(0,0,1.5)),(end,(4,-9,4.3),(0,0,1.2))]:
         cam.location=loc; look_at(cam,target); cam.keyframe_insert(data_path="location",frame=frame); cam.keyframe_insert(data_path="rotation_euler",frame=frame)
-    for fc in cam.animation_data.action.fcurves:
-        for kp in fc.keyframe_points: kp.interpolation="BEZIER"
+    # Blender's default keyframe interpolation is smooth Bezier.
     scene.frame_start=1; scene.frame_end=total_frames
     for frame in range(1,total_frames+1):
         scene.frame_set(frame)
