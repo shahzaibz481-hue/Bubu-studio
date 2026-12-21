@@ -1,6 +1,26 @@
 {
   "version": 1,
   "policy": "Only fully rendered, source-documented videos can be approved. Approval is a separate owner action; this workflow never publishes.",
-  "items": [],
+  "items": [
+    {
+      "id": "pyramid-3d-urdu-pilot-20261221",
+      "title": "مصر کا عظیم اہرام: پتھروں کے پیچھے چھپی کہانی",
+      "category": "History & Civilizations",
+      "description": "CPU-rendered 3D cinematic pilot with Urdu narration. Preview is a technical pilot, not a fact-checked final documentary.",
+      "video": "docs/rendered/great-pyramid-documentary-test.mp4",
+      "script": "docs/pilot-great-pyramid-voice-ur.txt",
+      "sources": [
+        "https://www.nature.com/articles/nature24647",
+        "https://www.scanpyramids.org/"
+      ],
+      "captions": "docs/rendered/great-pyramid-ur.srt",
+      "thumbnail": "docs/rendered/great-pyramid-thumb.png",
+      "format": "16:9",
+      "resolution": "1920x1080",
+      "status": "needs_review",
+      "technical_check": "docs/rendered/technical-check.json",
+      "voice": "Google gTTS Urdu (free endpoint); not a verified human voice clone"
+    }
+  ],
   "last_policy_review": "2026-12-21"
 }
