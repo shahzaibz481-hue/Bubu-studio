@@ -16,7 +16,8 @@ for datablocks in (bpy.data.materials, bpy.data.cameras, bpy.data.lights):
     pass
 scene = bpy.context.scene
 scene.render.engine = "BLENDER_EEVEE_NEXT"
-if hasattr(scene, "eevee"):\n    scene.eevee.taa_render_samples = 16
+if hasattr(scene, "eevee"):
+    scene.eevee.taa_render_samples = 16
 scene.render.resolution_x = 1920
 scene.render.resolution_y = 1080
 scene.render.resolution_percentage = 100
