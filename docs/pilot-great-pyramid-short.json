@@ -1,0 +1,71 @@
+{
+  "id": "pilot-great-pyramid-void-short",
+  "category": "history_civilizations",
+  "language": "ur-hi",
+  "title": "Pyramid Ke Andar 30 Meter Ka Raaz!",
+  "hook": "4,500 saal purani imarat ke andar 30 meter se lambi void mili. Magar uska maqsad kya tha?",
+  "sources": [
+    {
+      "title": "ScanPyramids Big Void paper",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29160306/",
+      "supports": "Muon radiography detected a void at least 30m long; its purpose is unknown."
+    },
+    {
+      "title": "Egypt Exploration Society: Who built the Egyptian pyramids?",
+      "url": "https://www.ees.ac.uk/resource/who-built-the-egyptian-pyramids.html",
+      "supports": "Giza pyramids date to the Fourth Dynasty, around 4,500 years ago; Merer papyrus and workforce context."
+    },
+    {
+      "title": "Harvard Digital Giza FAQ",
+      "url": "https://giza.fas.harvard.edu/faq/",
+      "supports": "Giza pyramids were royal burial places; Great Pyramid belongs to Khufu."
+    },
+    {
+      "title": "Smithsonian Ancient Egypt",
+      "url": "https://www.si.edu/spotlight/ancient-egypt/pyramid?iframe=true&page=1",
+      "supports": "Great Pyramid dimensions, funerary complex and construction context."
+    }
+  ],
+  "scenes": [
+    {
+      "start": 0,
+      "end": 8,
+      "narration_ur": "سوچیں... 4,500 سال پرانی ایک عمارت کے اندر سائنس دانوں کو 30 میٹر سے بھی لمبی خالی جگہ ملی۔ لیکن آج تک کسی کو نہیں پتا کہ یہ کس کام آتی تھی!",
+      "narration_hi": "सोचिए... 4,500 साल पुरानी एक इमारत के अंदर वैज्ञानिकों को 30 मीटर से भी लंबी खाली जगह मिली। लेकिन आज तक किसी को नहीं पता कि इसका इस्तेमाल किसलिए होता था!",
+      "visual": "Cinematic aerial reveal of Giza; rapid camera push toward a schematic pyramid cutaway with one highlighted void.",
+      "on_screen_text": "30+ METRE VOID?"
+    },
+    {
+      "start": 8,
+      "end": 18,
+      "narration_ur": "یہ ہے جیزہ کا عظیم اہرام، جو فرعون خوفو کے لیے تقریباً 4,500 سال پہلے تعمیر کروایا گیا تھا۔",
+      "narration_hi": "यह है गीज़ा का ग्रेट पिरामिड, जिसे फ़राओ खुफू के लिए लगभग 4,500 साल पहले बनवाया गया था।",
+      "visual": "Animated map of Egypt to Giza; Khufu name card and approximate Old Kingdom timeline.",
+      "on_screen_text": "KHUFU · c. 26th century BCE"
+    },
+    {
+      "start": 18,
+      "end": 34,
+      "narration_ur": "2017 میں میون نامی کاسمک رے ٹیکنالوجی سے محققین نے اہرام کے اندر ایک بڑی خالی جگہ دریافت کی۔ اس کی لمبائی کم از کم 30 میٹر بتائی گئی۔",
+      "narration_hi": "2017 में म्युओन नाम की कॉस्मिक-रे तकनीक से शोधकर्ताओं ने पिरामिड के अंदर एक बड़ा खाली स्थान खोजा। इसकी लंबाई कम-से-कम 30 मीटर बताई गई।",
+      "visual": "Scientific animation of cosmic-ray muons passing through stone and detector measurements; schematic cutaway, not a literal floor plan.",
+      "on_screen_text": "DETECTED BY MUON IMAGING"
+    },
+    {
+      "start": 34,
+      "end": 49,
+      "narration_ur": "مگر سائنس دانوں کو ابھی تک معلوم نہیں کہ اس خالی جگہ کا اصل مقصد کیا تھا۔ اسے خزانہ یا خلائی مخلوق کا ثبوت کہنا موجودہ شواہد سے آگے بڑھنا ہوگا۔",
+      "narration_hi": "लेकिन वैज्ञानिकों को अभी तक नहीं पता कि इस खाली जगह का असली उद्देश्य क्या था। इसे ख़ज़ाना या एलियन का सबूत कहना उपलब्ध प्रमाण से आगे जाना होगा।",
+      "visual": "Speculation labels fade out; evidence marker remains beside 'Purpose unknown'.",
+      "on_screen_text": "PURPOSE: UNKNOWN"
+    },
+    {
+      "start": 49,
+      "end": 62,
+      "narration_ur": "اصل حیرت یہ ہے کہ انسانی انجینئرنگ نے اتنا کچھ کر دکھایا، اور ہم آج بھی اسے سمجھ رہے ہیں۔ آپ کے خیال میں یہ خالی جگہ کس لیے تھی؟",
+      "narration_hi": "असली हैरानी यह है कि इंसानी इंजीनियरिंग ने इतना कुछ कर दिखाया, और हम आज भी इसे समझ रहे हैं। आपके हिसाब से यह खाली जगह किसलिए थी?",
+      "visual": "Camera pulls back to the full pyramid at sunset; final question card and source credits.",
+      "on_screen_text": "WHAT DO YOU THINK IT WAS FOR?"
+    }
+  ]
+}
