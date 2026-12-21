@@ -13,8 +13,8 @@ bpy.ops.object.delete(use_global=False)
 for datablocks in (bpy.data.materials, bpy.data.cameras, bpy.data.lights):
     pass
 scene = bpy.context.scene
-scene.render.engine = "BLENDER_EEVEE"
-scene.eevee.taa_render_samples = 16
+scene.render.engine = "BLENDER_EEVEE_NEXT"
+if hasattr(scene, "eevee"):\n    scene.eevee.taa_render_samples = 16
 scene.render.resolution_x = 1920
 scene.render.resolution_y = 1080
 scene.render.resolution_percentage = 100
@@ -42,7 +42,7 @@ def mat(name, color, metallic=0.0, rough=0.8, emission=0.0):
     bs.inputs["Metallic"].default_value = metallic
     bs.inputs["Roughness"].default_value = rough
     if emission:
-        bs.inputs["Emission"].default_value = (*color, 1)
+        emission_input = bs.inputs.get("Emission Color") or bs.inputs.get("Emission")\n        if emission_input:\n            emission_input.default_value = (*color, 1)
         bs.inputs["Emission Strength"].default_value = emission
     return m
 
