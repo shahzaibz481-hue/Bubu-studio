@@ -52,12 +52,30 @@ def probe_video(path: Path) -> dict:
     }
 
 
+def asset_path(value: str) -> Path:
+    candidate = (ROOT / value).resolve()
+    if not candidate.is_relative_to(ROOT.resolve()):
+        raise ValueError("Asset path escapes repository root")
+    return candidate
+
+
 def validate_item(item: dict) -> list[str]:
     errors = []
     for key in REQUIRED:
         if not item.get(key):
             errors.append(f"Missing {key}")
-    video_path = ROOT / str(item.get("video", ""))
+    for key in ("script", "captions", "thumbnail"):
+        if item.get(key):
+            try:
+                if not asset_path(str(item[key])).is_file():
+                    errors.append(f"{key} file does not exist")
+            except ValueError as exc:
+                errors.append(f"Invalid {key} path: {exc}")
+    try:
+        video_path = asset_path(str(item.get("video", "")))
+    except ValueError as exc:
+        errors.append(f"Invalid video path: {exc}")
+        return errors
     if not video_path.is_file():
         errors.append("Video file does not exist")
         return errors
@@ -74,6 +92,8 @@ def validate_item(item: dict) -> list[str]:
         errors.append(f"Video probe failed: {exc}")
     if not isinstance(item.get("sources"), list) or not item.get("sources"):
         errors.append("At least one research source is required")
+    elif any(not isinstance(source, str) or not source.startswith("https://") for source in item["sources"]):
+        errors.append("Every research source must be an HTTPS URL")
     if item.get("status") not in ("rendered", "needs_review", "approved", "rejected", "published"):
         errors.append("Invalid workflow status")
     return errors
