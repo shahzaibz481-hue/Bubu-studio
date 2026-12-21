@@ -1,78 +1,143 @@
 {
- "made": "2026-12-13 23:45 PKT",
- "videos_measured": 23,
+ "made": "2026-12-21 07:52 PKT",
+ "videos_measured": 41,
  "own_performance": {
   "by_story_kind": {
-   "race": {
+   "lost_animal": {
     "videos": 1,
-    "views_per_day": 246.78,
+    "views_per_day": 183.57,
     "enough_data": false
    },
+   "race": {
+    "videos": 2,
+    "views_per_day": 130.31,
+    "enough_data": false
+   },
+   "treasure": {
+    "videos": 3,
+    "views_per_day": 60.47,
+    "enough_data": true
+   },
    "lost": {
-    "videos": 1,
-    "views_per_day": 52.73,
+    "videos": 2,
+    "views_per_day": 16.59,
     "enough_data": false
    },
    "sorry": {
     "videos": 1,
-    "views_per_day": 3.05,
+    "views_per_day": 8.79,
+    "enough_data": false
+   },
+   "gift": {
+    "videos": 2,
+    "views_per_day": 0.52,
+    "enough_data": false
+   },
+   "tidy": {
+    "videos": 1,
+    "views_per_day": 0.48,
+    "enough_data": false
+   },
+   "box": {
+    "videos": 1,
+    "views_per_day": 0.44,
+    "enough_data": false
+   },
+   "hiccup": {
+    "videos": 1,
+    "views_per_day": 0.19,
+    "enough_data": false
+   },
+   "series": {
+    "videos": 4,
+    "views_per_day": 0.13,
+    "enough_data": true
+   },
+   "fair": {
+    "videos": 1,
+    "views_per_day": 0.0,
+    "enough_data": false
+   },
+   "magic": {
+    "videos": 1,
+    "views_per_day": 0.0,
+    "enough_data": false
+   },
+   "wishes": {
+    "videos": 1,
+    "views_per_day": 0.0,
     "enough_data": false
    }
   },
   "long_vs_short": {
    "long": {
-    "videos": 10,
-    "views_per_day": 110.91,
+    "videos": 16,
+    "views_per_day": 64.26,
     "enough_data": true
    },
    "short": {
-    "videos": 13,
-    "views_per_day": 6.4,
+    "videos": 25,
+    "views_per_day": 2.53,
     "enough_data": true
    }
   },
   "by_posting_hour_pkt": {
+   "10": {
+    "videos": 2,
+    "views_per_day": 182.21,
+    "enough_data": false
+   },
    "12": {
     "videos": 1,
-    "views_per_day": 333.6,
+    "views_per_day": 157.58,
     "enough_data": false
    },
    "19": {
-    "videos": 9,
-    "views_per_day": 86.17,
+    "videos": 11,
+    "views_per_day": 45.96,
     "enough_data": true
-   },
-   "21": {
-    "videos": 4,
-    "views_per_day": 14.23,
-    "enough_data": true
-   },
-   "3": {
-    "videos": 2,
-    "views_per_day": 5.64,
-    "enough_data": false
    },
    "17": {
     "videos": 1,
-    "views_per_day": 3.05,
+    "views_per_day": 8.79,
     "enough_data": false
    },
-   "16": {
-    "videos": 4,
-    "views_per_day": 2.21,
+   "21": {
+    "videos": 6,
+    "views_per_day": 5.99,
+    "enough_data": true
+   },
+   "3": {
+    "videos": 6,
+    "views_per_day": 1.63,
     "enough_data": true
    },
    "22": {
-    "videos": 2,
-    "views_per_day": 1.52,
+    "videos": 3,
+    "views_per_day": 1.04,
+    "enough_data": true
+   },
+   "16": {
+    "videos": 6,
+    "views_per_day": 0.86,
+    "enough_data": true
+   },
+   "13": {
+    "videos": 1,
+    "views_per_day": 0.36,
     "enough_data": false
+   },
+   "1": {
+    "videos": 4,
+    "views_per_day": 0.17,
+    "enough_data": true
    }
   }
  },
  "posted_last_7_days": {
-  "youtube": 21,
-  "tiktok": 7,
-  "instagram": 3
+  "youtube": 17,
+  "tiktok": 49,
+  "instagram": 16
  },
  "market": {
   "top_titles": [],
@@ -123,9 +188,12 @@
   }
  ],
  "next_week": {
-  "favour": [],
+  "favour": [
+   "treasure",
+   "series"
+  ],
   "avoid": [],
-  "why": "not enough data yet: a story kind needs 3+ videos that are 2+ days old; the calendar stays as planned"
+  "why": "enough of our own videos to compare story kinds"
  },
  "limits": [
   "TikTok/Instagram views and retention need paid vidIQ calls: not collected automatically.",

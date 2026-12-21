@@ -1,0 +1,202 @@
+{
+ "made": "2026-12-21 07:52 PKT",
+ "videos_measured": 41,
+ "own_performance": {
+  "by_story_kind": {
+   "lost_animal": {
+    "videos": 1,
+    "views_per_day": 183.57,
+    "enough_data": false
+   },
+   "race": {
+    "videos": 2,
+    "views_per_day": 130.31,
+    "enough_data": false
+   },
+   "treasure": {
+    "videos": 3,
+    "views_per_day": 60.47,
+    "enough_data": true
+   },
+   "lost": {
+    "videos": 2,
+    "views_per_day": 16.59,
+    "enough_data": false
+   },
+   "sorry": {
+    "videos": 1,
+    "views_per_day": 8.79,
+    "enough_data": false
+   },
+   "gift": {
+    "videos": 2,
+    "views_per_day": 0.52,
+    "enough_data": false
+   },
+   "tidy": {
+    "videos": 1,
+    "views_per_day": 0.48,
+    "enough_data": false
+   },
+   "box": {
+    "videos": 1,
+    "views_per_day": 0.44,
+    "enough_data": false
+   },
+   "hiccup": {
+    "videos": 1,
+    "views_per_day": 0.19,
+    "enough_data": false
+   },
+   "series": {
+    "videos": 4,
+    "views_per_day": 0.13,
+    "enough_data": true
+   },
+   "fair": {
+    "videos": 1,
+    "views_per_day": 0.0,
+    "enough_data": false
+   },
+   "magic": {
+    "videos": 1,
+    "views_per_day": 0.0,
+    "enough_data": false
+   },
+   "wishes": {
+    "videos": 1,
+    "views_per_day": 0.0,
+    "enough_data": false
+   }
+  },
+  "long_vs_short": {
+   "long": {
+    "videos": 16,
+    "views_per_day": 64.26,
+    "enough_data": true
+   },
+   "short": {
+    "videos": 25,
+    "views_per_day": 2.53,
+    "enough_data": true
+   }
+  },
+  "by_posting_hour_pkt": {
+   "10": {
+    "videos": 2,
+    "views_per_day": 182.21,
+    "enough_data": false
+   },
+   "12": {
+    "videos": 1,
+    "views_per_day": 157.58,
+    "enough_data": false
+   },
+   "19": {
+    "videos": 11,
+    "views_per_day": 45.96,
+    "enough_data": true
+   },
+   "17": {
+    "videos": 1,
+    "views_per_day": 8.79,
+    "enough_data": false
+   },
+   "21": {
+    "videos": 6,
+    "views_per_day": 5.99,
+    "enough_data": true
+   },
+   "3": {
+    "videos": 6,
+    "views_per_day": 1.63,
+    "enough_data": true
+   },
+   "22": {
+    "videos": 3,
+    "views_per_day": 1.04,
+    "enough_data": true
+   },
+   "16": {
+    "videos": 6,
+    "views_per_day": 0.86,
+    "enough_data": true
+   },
+   "13": {
+    "videos": 1,
+    "views_per_day": 0.36,
+    "enough_data": false
+   },
+   "1": {
+    "videos": 4,
+    "views_per_day": 0.17,
+    "enough_data": true
+   }
+  }
+ },
+ "posted_last_7_days": {
+  "youtube": 17,
+  "tiktok": 49,
+  "instagram": 16
+ },
+ "market": {
+  "top_titles": [],
+  "scores": {}
+ },
+ "research_notes": [
+  {
+   "date": "2026-12-13",
+   "patterns_seen": [
+    "Speech or a situation in the first second (no logo, no title card).",
+    "Two kids with a small conflict and a twist or punchline; a moral at the end.",
+    "A question to the viewer ('aap kya karte?') that invites comments.",
+    "Relatable for parents as well as children (the people actually watching).",
+    "Many are 50-90 s on Reels/TikTok; ours are 15-20 s Shorts by the owner's choice."
+   ],
+   "breakouts": [
+    {
+     "url": "https://www.instagram.com/reel/DfuNapVB9tc",
+     "what": "two animated kids, sibling comedy about a loan, punchline twist",
+     "views": "464.2K (131x creator median)"
+    },
+    {
+     "url": "https://www.instagram.com/reel/Df2ux4bo7HO",
+     "what": "3D animated dilemma (open the door?), ends asking viewers to comment their choice",
+     "views": "2.2M (913x)"
+    },
+    {
+     "url": "https://www.instagram.com/reel/DgCz1etNFbM",
+     "what": "two animated Muslim kids + comic third character, Urdu dialogue from the first second, moral ending, looped",
+     "views": "2.5M (151x)"
+    },
+    {
+     "url": "https://www.instagram.com/reel/DgZhciwuO0y",
+     "what": "2D animated parenting vignette (Hindi narration), relatable for parents 25-45",
+     "views": "2.6M (155x)"
+    },
+    {
+     "url": "https://www.instagram.com/reel/DgKrENzK-bp",
+     "what": "3D animated two kids trying to hide, surprise ending, many cuts",
+     "views": "2.4M (54x)"
+    },
+    {
+     "url": "https://www.tiktok.com/@aalumiian/video/7711430203884522766",
+     "what": "AI-animated moral story (cheap milk), market scene, dynamic captions",
+     "views": "288.5K (93x)"
+    }
+   ]
+  }
+ ],
+ "next_week": {
+  "favour": [
+   "treasure",
+   "series"
+  ],
+  "avoid": [],
+  "why": "enough of our own videos to compare story kinds"
+ },
+ "limits": [
+  "TikTok/Instagram views and retention need paid vidIQ calls: not collected automatically.",
+  "YouTube retention and traffic sources need YouTube Analytics (read once by hand on 13 Dec, see data/trend_research_2026-12-13.json)."
+ ]
+}
