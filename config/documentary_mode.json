@@ -1,0 +1,90 @@
+{
+  "brand": "Bubu Toons",
+  "mode": "documentary",
+  "languages": [
+    "ur",
+    "hi"
+  ],
+  "platforms": [
+    "youtube",
+    "tiktok",
+    "instagram",
+    "facebook"
+  ],
+  "timezone": "Asia/Karachi",
+  "category_calendar": {
+    "monday": "history_civilizations",
+    "tuesday": "mystery_unsolved",
+    "wednesday": "science_universe",
+    "thursday": "real_stories_events",
+    "friday": "business_billionaires",
+    "saturday": "hidden_world_geography",
+    "sunday": "best_performing_category"
+  },
+  "categories": {
+    "history_civilizations": "History & Civilizations",
+    "mystery_unsolved": "Mystery & Unsolved",
+    "science_universe": "Science & Universe",
+    "real_stories_events": "Real Stories & Events",
+    "business_billionaires": "Business & Billionaires",
+    "hidden_world_geography": "Hidden World & Geography"
+  },
+  "sunday_selection": {
+    "lookback_days": 28,
+    "weights": {
+      "average_views": 0.35,
+      "average_watch_time": 0.3,
+      "completion_rate": 0.2,
+      "engagement_rate": 0.15
+    },
+    "minimum_videos_per_category": 2,
+    "fallback": "rotate_least_recently_used"
+  },
+  "production": {
+    "long_video_minutes": [
+      8,
+      12
+    ],
+    "shorts_seconds": [
+      30,
+      60
+    ],
+    "target_resolution": "1920x1080",
+    "minimum_resolution": "1920x1080",
+    "scene_change_guideline_seconds": [
+      20,
+      35
+    ],
+    "languages": [
+      "Urdu",
+      "Hindi"
+    ],
+    "approval_required": true,
+    "publish_only_after_approval": true,
+    "block_publish_on_critical_quality_failure": true,
+    "no_paid_services": true,
+    "no_paid_ai": true,
+    "no_paid_apis": true,
+    "no_stock_footage_purchases": true
+  },
+  "tiktok": {
+    "target_posts_per_day": 8,
+    "spacing_hours": 3,
+    "schedule_local_times": [
+      "00:00",
+      "03:00",
+      "06:00",
+      "09:00",
+      "12:00",
+      "15:00",
+      "18:00",
+      "21:00"
+    ]
+  },
+  "audience": {
+    "new_documentaries": "not_made_for_kids_when_accurately_general_audience",
+    "old_cartoon_videos": "preserve_existing_accurate_audience_setting",
+    "channel_setting": "review_each_video"
+  },
+  "status": "configuration_only_pipeline_not_yet_activated"
+}
