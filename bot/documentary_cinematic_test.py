@@ -7,7 +7,7 @@ OUT = os.environ.get("RENDER_OUT", "docs/rendered/great-pyramid-cinematic-test.m
 THUMB = os.environ.get("THUMB_OUT", "docs/rendered/great-pyramid-thumb.png")
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 os.makedirs(os.path.dirname(THUMB), exist_ok=True)
-FRAME_DIR = os.environ.get("FRAME_DIR", "docs/rendered/frames")
+FRAME_DIR = os.environ.get("FRAME_DIR", "/tmp/bubu-documentary-frames")
 os.makedirs(FRAME_DIR, exist_ok=True)
 
 bpy.ops.object.select_all(action="SELECT")
