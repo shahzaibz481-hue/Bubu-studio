@@ -49,7 +49,7 @@ def main():
     slug="-".join(x for x in slug.split("-") if x)[:48] or "documentary"
     final=outdir/(slug+".mp4")
     srt=ROOT/a.outdir/(slug+".srt"); shutil.copy2(audio.with_suffix(".srt"),srt)
-    run(["ffmpeg","-y","-i",silent,"-i",audio,"-vf",f"scale=1920:1080:flags=lanczos,subtitles={srt.as_posix()}:force_style='FontName=Noto Sans,FontSize=22,Outline=2,Shadow=1,MarginV=52'","-c:v","libx264","-preset","fast","-crf","21","-c:a","aac","-b:a","192k","-shortest","-movflags","+faststart",final])
+    run(["ffmpeg","-y","-i",silent,"-i",audio,"-vf",f"scale=1920:1080:flags=lanczos,subtitles={srt.as_posix()}:force_style='FontName=Noto Naskh Arabic,FontSize=24,Outline=2,Shadow=1,MarginV=52'","-c:v","libx264","-preset","fast","-crf","21","-c:a","aac","-b:a","192k","-shortest","-movflags","+faststart",final])
     thumb=outdir/(slug+".jpg")
     run(["ffmpeg","-y","-ss","00:00:04","-i",final,"-frames:v","1","-q:v","2",thumb])
     # Strictly verify final playable file before adding to the review queue.
