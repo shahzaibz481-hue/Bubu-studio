@@ -1,0 +1,66 @@
+{
+  "title": "Khufu Ka Pyramid: Sehra Ka Chhupa Hua Raaz",
+  "description": "A short Urdu documentary about the Great Pyramid of Giza, its scale, inner passage and the ScanPyramids discovery.",
+  "language": "ur",
+  "voice": "ur-PK-AsadNeural",
+  "rate": "+3%",
+  "pitch": "+0Hz",
+  "lines": [
+    {
+      "text": "Misr ke sehra mein khara yeh azeem pyramid, hazaaron saal se insani tareekh ka ek hairat angez raaz sambhale hue hai.",
+      "pause_after": 0.55
+    },
+    {
+      "text": "Yeh Khufu ka Great Pyramid hai. Isay taqreeban chhabbis so saal qabl, purane Misr ke daur mein tameer kiya gaya.",
+      "pause_after": 0.45
+    },
+    {
+      "text": "Apni asal halat mein is ki bulandi taqreeban ek so chhiyaalis meter thi. Sadiyon tak yeh duniya ki sab se unchi insani tameer raha.",
+      "pause_after": 0.5
+    },
+    {
+      "text": "Is ke andar tang raaston ke baad Grand Gallery milti hai, jo apni banawat aur patharon ki engineering ki wajah se hairan karti hai.",
+      "pause_after": 0.5
+    },
+    {
+      "text": "Do hazaar satrah mein ScanPyramids project ne muon particles ki madad se ek bara khaali hissa detect kiya, jise Big Void kaha gaya.",
+      "pause_after": 0.55
+    },
+    {
+      "text": "Lekin is khaali jagah ka asal maqsad abhi tak yaqini taur par maloom nahi. Shayad isi liye yeh pyramid aaj bhi sawal uthata hai.",
+      "pause_after": 0.7
+    }
+  ],
+  "sources": [
+    "https://www.britannica.com/topic/Great-Pyramid-of-Giza",
+    "https://www.scanpyramids.org/",
+    "https://whc.unesco.org/en/list/86/"
+  ],
+  "shots": [
+    {
+      "visual": "pyramid",
+      "label": "THE GREAT PYRAMID",
+      "seconds": 9
+    },
+    {
+      "visual": "excavation",
+      "label": "ANCIENT ENGINEERING",
+      "seconds": 9
+    },
+    {
+      "visual": "chamber",
+      "label": "INSIDE THE MONUMENT",
+      "seconds": 9
+    },
+    {
+      "visual": "map",
+      "label": "THE HIDDEN SPACE",
+      "seconds": 9
+    },
+    {
+      "visual": "artifact",
+      "label": "A QUESTION STILL OPEN",
+      "seconds": 9
+    }
+  ]
+}
