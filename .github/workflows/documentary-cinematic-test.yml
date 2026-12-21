@@ -40,13 +40,14 @@ jobs:
         env:
           RENDER_OUT: docs/rendered/great-pyramid-cinematic-test.mp4
           THUMB_OUT: docs/rendered/great-pyramid-thumb.png
+          FRAME_DIR: /tmp/bubu-documentary-frames
         run: |
           mkdir -p docs/rendered
           blender -b -t 2 --python bot/documentary_cinematic_test.py 2>&1 | tee blender-render.log
-          test -s docs/rendered/frames/frame_0001.png
-          test -s docs/rendered/frames/frame_0720.png
+          test -s /tmp/bubu-documentary-frames/frame_0001.png
+          test -s /tmp/bubu-documentary-frames/frame_0720.png
           test -s docs/rendered/great-pyramid-thumb.png
-          ffmpeg -y -framerate 24 -i docs/rendered/frames/frame_%04d.png -c:v libx264 -preset medium -crf 20 -pix_fmt yuv420p docs/rendered/great-pyramid-cinematic-test.mp4
+          ffmpeg -y -framerate 24 -i /tmp/bubu-documentary-frames/frame_%04d.png -c:v libx264 -preset medium -crf 20 -pix_fmt yuv420p docs/rendered/great-pyramid-cinematic-test.mp4
       - name: Mux narration and verify complete playback
         run: |
           ffmpeg -y -i docs/rendered/great-pyramid-cinematic-test.mp4 -i docs/rendered/narration-ur.mp3 -map 0:v:0 -map 1:a:0 -c:v copy -af apad -t 30 -c:a aac -b:a 192k docs/rendered/great-pyramid-documentary-test.mp4
@@ -100,7 +101,7 @@ jobs:
           PY
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/rendered docs/documentary-queue.json
+          git add docs/rendered/great-pyramid-documentary-test.mp4 docs/rendered/great-pyramid-thumb.png docs/rendered/technical-check.json docs/rendered/narration-ur.mp3 docs/rendered/great-pyramid-ur.srt docs/documentary-queue.json
           git commit -m "Add verified cinematic 3D Urdu pilot" || echo "No changes to commit"
           git push origin HEAD:documentary-review-build-2026-12-21
       - name: Upload diagnostics
