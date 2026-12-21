@@ -58,8 +58,20 @@ jobs:
           assert 420 <= d <= 720, f"Narration duration outside 7-12 minute acceptance window: {d:.1f}s"
           print(f"DOCUMENTARY_DURATION_TARGET:{d:.1f}s")
           PY
-          ffmpeg -y -stream_loop -1 -i "$BASE" -i "$AUDIO" \
-            -map 0:v:0 -map 1:a:0 -shortest \
+          MUSIC=docs/rendered/original-cinematic-ambient.wav
+          SFX=docs/rendered/chapter-whooshes.wav
+          FADE_START=$(python3 -c "print(max(0, float('$AUDIO_SECONDS')-7))")
+          # Original royalty-free ambient score synthesized for this documentary.
+          ffmpeg -y -f lavfi -i "aevalsrc=0.075*sin(2*PI*55*t)*(0.78+0.22*sin(2*PI*t/9))+0.055*sin(2*PI*82.41*t)*(0.78+0.22*sin(2*PI*t/11))+0.035*sin(2*PI*110*t)+0.022*sin(2*PI*164.81*t):s=48000:d=$AUDIO_SECONDS" \
+            -af "lowpass=f=1400,afade=t=in:st=0:d=5,afade=t=out:st=$FADE_START:d=6,volume=0.9" \
+            -c:a pcm_s16le "$MUSIC"
+          # Soft chapter-transition whooshes, timed to the chapter cards.
+          ffmpeg -y -f lavfi -i "anoisesrc=color=pink:amplitude=0.5:sample_rate=48000:duration=$AUDIO_SECONDS" \
+            -af "highpass=f=450,lowpass=f=5000,volume='if(lt(mod(t,55),1.5),0.16*(1-mod(t,55)/1.5),0)'" \
+            -c:a pcm_s16le "$SFX"
+          ffmpeg -y -stream_loop -1 -i "$BASE" -i "$AUDIO" -i "$MUSIC" -i "$SFX" \
+            -filter_complex "[1:a]volume=1.0[voice];[2:a]volume=0.28[music];[3:a]volume=0.85[sfx];[voice][music][sfx]amix=inputs=3:duration=first:dropout_transition=2,alimiter=limit=0.95[aout]" \
+            -map 0:v:0 -map "[aout]" -shortest \
             -vf "scale=2048:1152:force_original_aspect_ratio=increase,crop=1920:1080:x='mod(t*8,128)':y='mod(t*4,72)',drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf:text='01  KHUFU AND THE FOURTH DYNASTY':fontcolor=white:fontsize=42:box=1:boxcolor=black@0.55:boxborderw=18:x=70:y=h-130:enable='between(t,0,6)',drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf:text='02  THE SCALE OF THE PYRAMID':fontcolor=white:fontsize=42:box=1:boxcolor=black@0.55:boxborderw=18:x=70:y=h-130:enable='between(t,55,61)',drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf:text='03  STONE AND TRANSPORT':fontcolor=white:fontsize=42:box=1:boxcolor=black@0.55:boxborderw=18:x=70:y=h-130:enable='between(t,110,116)',drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf:text='04  THE PYRAMID BUILDERS':fontcolor=white:fontsize=42:box=1:boxcolor=black@0.55:boxborderw=18:x=70:y=h-130:enable='between(t,165,171)',drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf:text='05  HOW WAS IT BUILT?':fontcolor=white:fontsize=42:box=1:boxcolor=black@0.55:boxborderw=18:x=70:y=h-130:enable='between(t,220,226)',drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf:text='06  INSIDE THE PYRAMID':fontcolor=white:fontsize=42:box=1:boxcolor=black@0.55:boxborderw=18:x=70:y=h-130:enable='between(t,275,281)',drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf:text='07  THE BIG VOID DISCOVERY':fontcolor=white:fontsize=42:box=1:boxcolor=black@0.55:boxborderw=18:x=70:y=h-130:enable='between(t,330,336)',drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf:text='08  THE NORTH FACE CORRIDOR':fontcolor=white:fontsize=42:box=1:boxcolor=black@0.55:boxborderw=18:x=70:y=h-130:enable='between(t,385,391)',drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf:text='09  WHAT THE EVIDENCE TELLS US':fontcolor=white:fontsize=42:box=1:boxcolor=black@0.55:boxborderw=18:x=70:y=h-130:enable='between(t,440,446)'" \
             -c:v libx264 -preset veryfast -crf 21 -pix_fmt yuv420p -movflags +faststart \
             -c:a aac -b:a 192k "$OUT"
@@ -101,7 +113,7 @@ jobs:
             "id":"pyramid-full-urdu-documentary-20261222",
             "title":"مصر کا عظیم اہرام: تعمیر، مزدور اور پوشیدہ راہداریوں کی کہانی",
             "category":"History & Civilizations",
-            "description":"Full-length 8-12 minute Urdu documentary test with chapter cards, 1080p export and Urdu subtitles. The available 30-second 3D pilot footage is reused as a moving visual bed, so visual variety still requires a separate production pass. Human fact-check and watch-through required before publication.",
+            "description":"Full-length Urdu documentary test with a cold-open storytelling hook, original synthesized ambient score, chapter-transition whooshes, 1080p export and Urdu subtitles. The available 30-second 3D pilot footage is reused as a moving visual bed, so scene-by-scene visual variety still requires a separate production pass. Human fact-check and watch-through required before publication.",
             "video":"docs/rendered/great-pyramid-full-documentary.mp4",
             "script":"docs/pilot-great-pyramid-voice-ur.txt",
             "sources":["https://egymonuments.gov.eg/en/monuments/the-great-pyramid","https://www.nature.com/articles/nature24647","https://www.nature.com/articles/s41467-023-36351-0","https://aeraweb.org/projects/lost-city/"],
@@ -112,7 +124,7 @@ jobs:
             "duration_seconds":round(duration,2),
             "status":"needs_review",
             "technical_check":"docs/rendered/full-documentary-technical-check.json",
-            "voice":"Google gTTS Urdu (free endpoint); not a verified human voice clone"
+            "voice":"Google gTTS Urdu (free endpoint); not a verified human voice clone","audio_mix":"Narration foreground, original synthesized ambient score underneath, chapter transition whooshes"
           }
           data.setdefault("items",[])
           data["items"]=[x for x in data["items"] if x.get("id") not in ("pyramid-full-urdu-documentary-20261222","pyramid-3d-urdu-pilot-20261221")]+[item]
