@@ -83,7 +83,7 @@ async function refresh(){
  $('queue-items').querySelectorAll('button[data-id]').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.id)}catch(e){alert('Copy the item ID shown above before continuing.')}window.open(actionURL,'_blank','noopener')});
  }catch(e){$('queue-state').textContent='Queue load failed: '+e.message}
 }
-$('queue-refresh').addEventListener('click',refresh);await refresh();
+$('queue-refresh').addEventListener('click',refresh);await refresh();setInterval(refresh,60000);
 })();
 </script>
 </main></body></html>
