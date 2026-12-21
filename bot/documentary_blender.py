@@ -135,8 +135,11 @@ def build_shot(shot, index, total_frames, out_dir, fps, width, height):
     if title:
         t=text_obj(title,(-3.7,-3.5,0.35),0.42,ACCENT); t.rotation_euler[0]=math.radians(72)
     bpy.ops.object.camera_add(location=(0,-12,6.0)); cam=bpy.context.object; bpy.context.scene.camera=cam
-    scene=bpy.context.scene; scene.render.engine="BLENDER_EEVEE_NEXT"
-    scene.eevee.taa_render_samples=16
+    scene=bpy.context.scene
+    engines=bpy.types.RenderSettings.bl_rna.properties["engine"].enum_items.keys()
+    scene.render.engine="BLENDER_EEVEE_NEXT" if "BLENDER_EEVEE_NEXT" in engines else "BLENDER_EEVEE"
+    try: scene.eevee.taa_render_samples=16
+    except Exception: pass
     scene.render.resolution_x=width; scene.render.resolution_y=height; scene.render.resolution_percentage=100
     scene.render.image_settings.file_format="PNG"
     scene.view_settings.view_transform="AgX"
