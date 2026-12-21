@@ -94,7 +94,7 @@ jobs:
           q.write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
           import re
           script=Path("docs/pilot-great-pyramid-voice-ur.txt").read_text(encoding="utf-8").strip()
-          sentences=[s.strip() for s in re.split(r"(?<=[؟۔.!])\\s*",script) if s.strip()]
+          sentences=[s.strip() for s in re.split(r"(?<=[؟۔.!])\s*",script) if s.strip()]
           if not sentences: sentences=[script]
           weights=[max(1,len(s.split())) for s in sentences]
           total=sum(weights); cursor=0.0; entries=[]
@@ -103,8 +103,8 @@ jobs:
             def stamp(t):
               ms=round(t*1000); h,ms=divmod(ms,3600000); m,ms=divmod(ms,60000); sec,ms=divmod(ms,1000)
               return f"{h:02}:{m:02}:{sec:02},{ms:03}"
-            entries.append(f"{i}\\n{stamp(start)} --> {stamp(cursor)}\\n{sentence}\\n")
-          Path("docs/rendered/great-pyramid-ur.srt").write_text("\\n".join(entries),encoding="utf-8")
+            entries.append(f"{i}\n{stamp(start)} --> {stamp(cursor)}\n{sentence}\n")
+          Path("docs/rendered/great-pyramid-ur.srt").write_text("\n".join(entries),encoding="utf-8")
           PY
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
