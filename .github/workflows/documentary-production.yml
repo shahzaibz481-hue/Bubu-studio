@@ -34,14 +34,15 @@ jobs:
       - name: Install free render tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y blender ffmpeg fonts-noto-core
+          sudo apt-get install -y blender ffmpeg fonts-noto-core libegl1 libgl1-mesa-dri xvfb
           python -m pip install --upgrade pip
           python -m pip install edge-tts numpy scipy
       - name: Render narrated 3D documentary
         env:
+          LIBGL_ALWAYS_SOFTWARE: "1"
           SCRIPT_PATH: ${{ github.event.inputs.script_path || 'docs/documentaries/great-pyramid-urdu.json' }}
         run: |
-          python -m bot.documentary_render --script "$SCRIPT_PATH" --outdir docs/test-renders
+          xvfb-run -a python -m bot.documentary_render --script "$SCRIPT_PATH" --outdir docs/test-renders
       - name: Validate finished MP4 and queue
         run: |
           python -m bot.documentary_pipeline validate
