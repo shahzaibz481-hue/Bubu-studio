@@ -4,8 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       item_id:
-        description: Queue item ID
+        description: Queue item ID, or leave latest to select the newest finished video
         required: true
+        default: latest
         type: string
       decision:
         description: Review decision
@@ -29,7 +30,7 @@ jobs:
           DECISION: ${{ inputs.decision }}
         run: |
           if [ "$DECISION" = "approved" ]; then ACTION=approve; else ACTION=reject; fi
-          python3 bot/documentary_pipeline.py "$ACTION" "$ITEM_ID"
+          python3 -m bot.documentary_review "$ACTION" "$ITEM_ID"
       - name: Commit review decision
         run: |
           git config user.name "github-actions[bot]"
