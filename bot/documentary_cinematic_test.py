@@ -125,13 +125,20 @@ for i in range(28):
     mote.location.x=x-1.5; mote.keyframe_insert(data_path="location",frame=1)
     mote.location.x=x+2.0; mote.location.z=z+0.8; mote.keyframe_insert(data_path="location",frame=720)
 
-# Render a thumbnail from the opening composition, then the complete animated sequence.
+# Render a thumbnail, then encode the animation directly to H.264.
+# Direct video output avoids writing 720 full-resolution PNG frames to disk.
 scene.frame_set(1)
 scene.render.image_settings.file_format="PNG"
 scene.render.filepath=os.path.abspath(THUMB)
 bpy.ops.render.render(write_still=True)
-scene.render.image_settings.file_format="PNG"
-scene.render.filepath=os.path.abspath(FRAME_DIR)+os.sep+"frame_"
+scene.render.image_settings.file_format="FFMPEG"
+scene.render.ffmpeg.format="MPEG4"
+scene.render.ffmpeg.codec="H264"
+scene.render.ffmpeg.constant_rate_factor="HIGH"
+scene.render.ffmpeg.ffmpeg_preset="GOOD"
+scene.render.filepath=os.path.abspath(OUT)
 scene.frame_set(1)
 bpy.ops.render.render(animation=True)
-print(f"RENDER_FRAMES_OK:{FRAME_DIR}")
+if not os.path.isfile(OUT) or os.path.getsize(OUT) == 0:
+    raise RuntimeError("Direct H.264 render did not create the output video")
+print(f"RENDER_VIDEO_OK:{OUT}:{os.path.getsize(OUT)}")
