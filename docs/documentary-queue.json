@@ -1,5 +1,6 @@
 {
   "version": 1,
   "policy": "Only fully rendered, source-documented videos can be approved. Approval is a separate owner action; this workflow never publishes.",
-  "items": []
+  "items": [],
+  "last_policy_review": "2026-12-21"
 }
