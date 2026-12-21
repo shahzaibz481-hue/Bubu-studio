@@ -13,7 +13,7 @@ def validate_episode(episode: dict) -> list[str]:
     previous_end = -1
     for i, scene in enumerate(episode["scenes"], 1):
         for key in REQUIRED_SCENE:
-            if not scene.get(key):
+            if key not in scene or scene.get(key) is None or scene.get(key) == "":
                 errors.append(f"scene {i}: missing {key}")
         try:
             start, end = float(scene["start"]), float(scene["end"])
