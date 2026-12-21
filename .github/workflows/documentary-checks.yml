@@ -17,4 +17,4 @@ jobs:
         with:
           python-version: "3.11"
       - name: Run isolated documentary helper tests
-        run: python -m unittest documentary_tests -v
+        run: python -m unittest documentary_tests documentary_story_tests -v
