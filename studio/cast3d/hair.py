@@ -9,7 +9,8 @@ import numpy as np
 COLS = 8  # different strands side by side in the picture
 # root, middle, light, tip: the browns of the owner's pictures
 # 20 Dec: cooler (under the warm light they came out red-brown; the official picture's hair is a deep, neutral dark brown)
-TONE = {"mama": ("#14100F", "#2A2120", "#6A5650", "#382C2A"), "munna": ("#221814", "#3B2A25", "#856556", "#4E3A30")}
+# 21 Dec: Mama's a touch warmer and lighter (he read as a black helmet in the close shots; the picture's is dark brown with a sheen)
+TONE = {"mama": ("#160F0D", "#2C1F1A", "#715244", "#3A2A24"), "munna": ("#221814", "#3B2A25", "#856556", "#4E3A30")}
 
 
 def _rgb(h):
@@ -90,7 +91,8 @@ def _boy(r, surf, add):
         return float(np.interp(abs(th), (0, 30, 52, 64, 82, 100, 125, 180), (.128, .150, .190, .210, .222, .222, .285, .305)))
     def dome(P):  # 17 Dec: a round, full top (the skull under it is nearly flat there)
         return P + np.array([0, 0, 1.0]) * (.034 * np.clip(1 - ((P[:, 0] / .150) ** 2 + ((P[:, 1] - .01) / .150) ** 2), 0, 1) ** .8)[:, None]
-    rows = ((.58, 1.0, .000, .014, 20), (.38, .92, .007, .026, 19), (.18, .76, .015, .034, 17), (.02, .60, .022, .040, 15), (.0, .34, .028, .034, 10))
+    # 21 Dec: closer to the head and tidier (the official picture: tousled on top, neat over the ears; it was a big messy nest)
+    rows = ((.58, 1.0, .000, .010, 20), (.38, .92, .004, .016, 19), (.18, .76, .009, .020, 17), (.02, .60, .013, .022, 15), (.0, .34, .016, .018, 10))
     for a0, a1, lift, flick, cnt in rows:
         for k in range(cnt):
             th = -180 + 360 * (k + .5 * r.rand() + .25) / cnt
@@ -116,13 +118,13 @@ def _boy(r, surf, add):
             P = surf(sd * (72 + 8 * k + 4 * np.sin(np.pi * t)), .13 + ((.205, .226, .240, .232)[k] - .13) * t)
             o = P - c; o /= np.linalg.norm(o, axis=1)[:, None]
             add(P + o * (.004 + .005 * np.sin(np.pi * t))[:, None], c, .0105, .0055, t)
-    for k in range(22):  # loose ends that stand off the outline and curl over
+    for k in range(22):  # loose ends that curl over the top (21 Dec: only on the crown and lower: they stood off all round)
         th = -170 + 340 * (k + r.rand()) / 22
-        q = np.maximum(.004, np.linspace(.01, edge(th) * (.30 + .42 * r.rand()), n))
+        q = np.maximum(.004, np.linspace(.01, edge(th) * (.22 + .26 * r.rand()), n))
         P = surf(th + (25 * r.rand() - 12) * s, q)
         o = P - c; o /= np.linalg.norm(o, axis=1)[:, None]
-        out = .024 + (.030 + .026 * r.rand()) * np.sin(np.pi * .62 * s) ** 2
-        P = dome(P) + o * out[:, None] + np.cross(o, np.array([0, 0, 1.0])) * ((r.rand() - .5) * .045 * s ** 2)[:, None]
+        out = .020 + (.018 + .016 * r.rand()) * np.sin(np.pi * .62 * s) ** 2
+        P = dome(P) + o * out[:, None] + np.cross(o, np.array([0, 0, 1.0])) * ((r.rand() - .5) * .035 * s ** 2)[:, None]
         add(P, c, .0115, .0075, s)
 
 
@@ -193,10 +195,11 @@ def _girl(r, surf, add, band):
             lift = (.002, .011, .019)[layer] + (-.004, .009, .006)[layer] * np.clip((s - .3) / .3, 0, 1)
             lift = lift + .028 * abs(sn) ** 2 * np.sin(np.pi * np.clip(s / .75, 0, 1))  # fuller beside the cheeks
             # 17 Dec: neighbours wave together (big soft waves as in the owner's picture, not a tangle), more toward the ends
-            ph, am = 2.4 * math.sin(b * 7.5) + 1.1 * layer + .9 * r.rand(), (.011 + .004 * r.rand()) * np.clip((s - .36) / .3, 0, 1) * (1 + .35 * s)
-            wv = 2 * np.pi * (1 - P[:, 2]) / .118 + ph
+            # 21 Dec: longer, rounder waves (the short ones read as tight ripples / ringlets next to the official picture's soft waves)
+            ph, am = 2.4 * math.sin(b * 7.5) + 1.1 * layer + .9 * r.rand(), (.012 + .004 * r.rand()) * np.clip((s - .36) / .3, 0, 1) * (1 + .35 * s)
+            wv = 2 * np.pi * (1 - P[:, 2]) / .165 + ph
             side = np.array([-cs, sn, 0.0])
-            P = P + o * (lift * np.clip(s / .06, 0, 1) + am * np.sin(wv))[:, None] + side * (am * 1.3 * np.cos(wv))[:, None]
+            P = P + o * (lift * np.clip(s / .06, 0, 1) + am * np.sin(wv))[:, None] + side * (am * 1.0 * np.cos(wv))[:, None]
             top = 1 - np.clip(s / .46, 0, 1) ** 2 * (3 - 2 * np.clip(s / .46, 0, 1))  # over the crown: wide and flat, one smooth head of hair
             P = behind(P)
             add(P, P - o, (.0235 + .006 * r.rand()) * (1 + .30 * top), .0125 * (1 - .28 * top), np.interp(s, (0, .06, .72, 1), (.14, .35, .50, 1)))

@@ -279,6 +279,60 @@
    "owner_needs": "-",
    "verdict": "not proposed: one adult voice, its own page warns of a robotic tone",
    "source": "https://huggingface.co/zafar205/tiny-urdu-tts-4.5-million-parameters"
+  },
+  {
+   "name": "Rumik OSS 1 (rumik-ai, 3B, 22 Indic languages)",
+   "verdict": "rejected: CC-BY-NC-4.0 (non-commercial; the channel is meant to earn), needs an NVIDIA GPU, Urdu not confirmed",
+   "source": "https://huggingface.co/rumik-ai/rumik-oss-1",
+   "checked": "2026-12-21",
+   "what": "Rumik OSS 1 (rumik-ai, 3B, 22 Indic languages)",
+   "cost": "free download",
+   "owner_needs": "nothing (not proposed)"
+  },
+  {
+   "name": "Orpheus Urdu TTS (mahwizzzz/orpheus-urdu-tts, 3.3B, MIT)",
+   "verdict": "not proposed: 6.6 GB model made for a graphics card (our free GitHub machines have none), no voice ages, no quality ratings",
+   "source": "https://aiindigo.com/blog/orpheus-urdu-tts-review-a-deep-dive-into-open-source-urdu-speech-synthesis",
+   "checked": "2026-12-21",
+   "what": "Orpheus Urdu TTS (mahwizzzz/orpheus-urdu-tts, 3.3B, MIT)",
+   "cost": "free download",
+   "owner_needs": "nothing (not proposed)"
+  },
+  {
+   "name": "Voxtral 4B TTS (Mistral)",
+   "verdict": "rejected: CC BY-NC 4.0 weights, no Urdu, needs a 16 GB GPU",
+   "source": "https://huggingface.co/mistralai/Voxtral-4B-TTS-2603",
+   "checked": "2026-12-21",
+   "what": "Voxtral 4B TTS (Mistral)",
+   "cost": "free download",
+   "owner_needs": "nothing (not proposed)"
+  },
+  {
+   "name": "XTTS-v2 Urdu fine-tune (suhaibrashid17)",
+   "verdict": "rejected: XTTS-v2 is under the Coqui non-commercial licence and clones a real voice",
+   "source": "https://huggingface.co/suhaibrashid17/XTTS-v2-Urdu-FT",
+   "checked": "2026-12-21",
+   "what": "XTTS-v2 Urdu fine-tune (suhaibrashid17)",
+   "cost": "free download",
+   "owner_needs": "nothing (not proposed)"
+  },
+  {
+   "name": "NVIDIA Audio2Face-3D (open source)",
+   "verdict": "not proposed: drives realistic human face rigs on NVIDIA GPUs; our children have their own drawn mouth shapes (lipsync.py) and the machines have no GPU",
+   "source": "https://developer.nvidia.com/blog/nvidia-open-sources-audio2face-animation-model",
+   "checked": "2026-12-21",
+   "what": "NVIDIA Audio2Face-3D (open source)",
+   "cost": "free download",
+   "owner_needs": "nothing (not proposed)"
+  },
+  {
+   "name": "Speechma (Android app)",
+   "verdict": "not proposed: uses the same Microsoft neural voices our Edge voices already use",
+   "source": "https://play.google.com/store/apps/details?id=com.speechma.app",
+   "checked": "2026-12-21",
+   "what": "Speechma (Android app)",
+   "cost": "free download",
+   "owner_needs": "nothing (not proposed)"
   }
  ]
 }

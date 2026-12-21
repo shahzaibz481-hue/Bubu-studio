@@ -41,7 +41,7 @@ def pools(r):
     return mains, shorts
 
 
-LEARN = {"count", "healthy", "plant", "tidy", "guess"}  # Shorts that teach (numbers, food, patience, habits, a guessing game)
+LEARN = {"count", "healthy", "plant", "tidy", "guess", "brush", "shapes"}  # Shorts that teach (numbers, food, patience, habits, games; 21 Dec: brushing, shapes)
 LEARN_DAYS = (0, 2, 4)  # Monday, Wednesday, Friday
 # Dec 14, the owner's weekly mix: 3 learning, 2 funny, 1 mystery, 1 friendship / animal (the day's first Short)
 WEEK_MIX = {0: LEARN, 1: {"twist", "fair", "hiccup", "hide"}, 2: LEARN, 3: {"box", "magic", "lost"}, 4: LEARN,

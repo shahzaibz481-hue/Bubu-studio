@@ -1679,6 +1679,7 @@ class Sets:
         self.ground(n + "_floor", floor, 40, color2=FLOOR2.get(floor), planks=floor in FLOOR2)  # Dec 13: wooden planks
         WALLS = {"#F3E2C7": ("#FFD39C", "#FFC37E", "#E8875A"), "#FFF3DC": ("#A6EDC4", "#8CE3B1", "#3FA06E"),  # living, kitchen
                  "#E7F0D9": ("#FFE9A8", "#FFDF8A", "#4FB3A5"),  # school (16 Dec: sunny yellow and teal)
+                 "#D8F3FF": ("#A9ECF2", "#92E2EC", "#2FA7C4"),  # bathroom (21 Dec: aqua; it was a pale grey-blue)
                  "#FFD6E8": ("#FFC0DA", "#FFA9CB", "#E0569A"), "#DCEBFF": ("#D6C2FF", "#C8ADFF", "#8E6AD8")}  # party, bedroom (Dec 10: richer still; Dec 14: bedroom lilac, the pale blue looked grey in the warm room light)
         base, stripe, dado = WALLS.get(wall, (wall, wall, "#C98B52"))
         bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 3.2, 8), rotation=(math.pi / 2, 0, 0))
@@ -2002,15 +2003,16 @@ class Sets:
     def _beach(self, n):
         # 17 Dec: a real seaside (it was one yellow and one blue sheet): rippled sand, a turquoise sea with white foam,
         # islands, palms, a striped umbrella, towel, shells, a sailing boat
-        self.ground(n + "_sand", "#F6D58C", color2="#FBE4AE"); self.sky(n, self.SKY_TOP, low="#8FDCFF")
-        for k, (y0, c) in enumerate(((5.4, "#7BE3DD"), (7.2, "#35C6D8"), (11.0, "#1C9FDB"))):
+        # 21 Dec: warmer sand, a deeper turquoise sea and a bluer horizon (the beach close-ups were the palest frames of the day)
+        self.ground(n + "_sand", "#F7CC76", color2="#FADC9C"); self.sky(n, self.SKY_TOP, low="#74CCFF")
+        for k, (y0, c) in enumerate(((5.4, "#4FDCD6"), (7.2, "#14BDD6"), (11.0, "#0B8CDA"))):
             me = bpy.data.meshes.new(f"{n}_sea{k}")
             xs = np.linspace(-60, 60, 161)
             edge = [(x, y0 + 0.35 * math.sin(x * 0.9 + k) + 0.2 * math.sin(x * 2.1 + 2 * k), 0.02 + 0.015 * k) for x in xs]
             far = [(x, 60.0, 0.02 + 0.015 * k) for x in xs]
             N = len(xs)
             me.from_pydata(edge + far, [], [(i, i + 1, N + i + 1, N + i) for i in range(N - 1)])
-            me.materials.append(mat(c, 0.12, coat=0.6))
+            me.materials.append(mat(c, 0.30, coat=0.25))  # 21 Dec: less of a mirror (it showed the pale sky low down instead of its own blue)
             bpy.context.scene.collection.objects.link(bpy.data.objects.new(me.name, me))
             foam = bpy.data.meshes.new(f"{n}_foam{k}")
             w = 0.26 - 0.07 * k
@@ -2020,7 +2022,7 @@ class Sets:
             o_ = bpy.data.objects.new(foam.name, foam); bpy.context.scene.collection.objects.link(o_)
             o_.visible_shadow = False  # (20 Dec: its shadow drew a black line along every wave)
         for k, (x, y, r_) in enumerate(((-15, 36, 5.0), (17, 38, 6.5), (25, 37, 4.0))):  # green islands far away
-            ball(f"{n}_isl{k}", r_, (x, y, -0.3), (1.5, 0.5, 0.45), None, mat(("#6FBF5A", "#58AE52")[k % 2], 0.9), seg=28)
+            ball(f"{n}_isl{k}", r_, (x, y, -0.3), (1.5, 0.5, 0.45), None, mat(("#5FC74A", "#47B347")[k % 2], 0.9), seg=28)
         self.palm(n + "_p1", -5.6, 3.2, 4.4, 0.8); self.palm(n + "_p2", 6.2, 3.6, 4.0, -0.7); self.palm(n + "_p3", -9.0, 4.6, 5.0, 0.4)
         # the umbrella in coloured wedges, a towel, a pail
         cyl(n + "_umb", 0.05, 2.7, (4.1, 3.0, 1.35), None, mat("#FFFFFF", 0.5), verts=12)
@@ -2302,8 +2304,36 @@ class Sets:
             ball(f"{n}_fl{j}", 0.04, (cx, cy, 2.21), (1, 1, 1.7), None, mat("#FFC83D", 0.5, emit=3.0), seg=8)
 
     def _bathroom(self, n):
-        self.room(n, "#D8F3FF", "#A8D8EA", window=False)
-        box(n + "_tub", (3.2, 1.4, 0.9), (-5.5, 2.3, 0.45), None, mat("#FFFFFF", 0.2), bevel=0.25)
+        # 21 Dec: a cheerful bathroom for the tooth-brushing Short (it was a pale blue room with one white box): aqua tiled walls,
+        # a sink with a round mirror, two toothbrushes in a cup, a tub with bubbles and rubber ducks, striped towels
+        self.room(n, "#D8F3FF", "#7FD0E8", window=False, shelf=False)
+        white, chrome = mat("#FFFFFF", 0.2, coat=0.4), mat("#E8EEF5", 0.15, metal=0.8)
+        for i in range(-14, 15):  # a row of coloured tiles along the wall
+            box(f"{n}_tile{i}", (0.46, 0.03, 0.46), (i * 0.5, 3.14, 1.62), None, mat(("#FF8FB8", "#FFE066", "#7FD8F0", "#A8F08F")[i % 4], 0.3, coat=0.3), bevel=0.02)
+        box(n + "_tub", (3.2, 1.4, 0.9), (-4.4, 2.3, 0.45), None, white, bevel=0.25)
+        rng = self.rng
+        for k in range(14):  # foam over the tub
+            ball(f"{n}_foam{k}", rng.uniform(0.18, 0.32), (-4.4 + rng.uniform(-1.3, 1.3), 2.3 + rng.uniform(-0.45, 0.45), 0.92 + rng.uniform(0, 0.12)), (1, 1, 0.8), None, mat("#FFFFFF", 0.6), seg=12)
+        for k, x in enumerate((-5.3, -3.8)):  # rubber ducks
+            ball(f"{n}_duck{k}", 0.2, (x, 1.75, 1.08), (1.1, 1, 0.85), None, mat("#FFD21F", 0.35, coat=0.5), seg=16)
+            ball(f"{n}_duckh{k}", 0.12, (x + 0.12, 1.72, 1.3), (1, 1, 1), None, mat("#FFD21F", 0.35, coat=0.5), seg=14)
+            ball(f"{n}_duckb{k}", 0.06, (x + 0.24, 1.70, 1.28), (1.4, 0.8, 0.5), None, mat("#FF8A2B", 0.4), seg=10)
+        # the sink on a pedestal, the tap, a round mirror with a pink frame, the cup with two brushes
+        cyl(n + "_ped", 0.22, 0.9, (3.6, 2.75, 0.45), None, white, r2=0.16, verts=24)
+        ball(n + "_basin", 0.62, (3.6, 2.65, 1.0), (1, 0.75, 0.32), None, white, seg=28)
+        cyl(n + "_tap", 0.05, 0.3, (3.6, 2.95, 1.25), None, chrome, verts=12)
+        box(n + "_spout", (0.08, 0.28, 0.06), (3.6, 2.84, 1.38), None, chrome, bevel=0.02)
+        cyl(n + "_mirf", 0.78, 0.06, (3.6, 3.12, 2.65), None, mat("#FF6FA8", 0.4), rot=(math.pi / 2, 0, 0), verts=40)
+        cyl(n + "_mir", 0.68, 0.05, (3.6, 3.08, 2.65), None, mat("#CFEFFF", 0.05, metal=0.6), rot=(math.pi / 2, 0, 0), verts=40)
+        cyl(n + "_cup", 0.11, 0.24, (3.05, 2.62, 1.38), None, mat("#7FD8F0", 0.3, coat=0.4), verts=16)
+        for k, (c, a) in enumerate((("#FF5FA2", 0.18), ("#3D8BFF", -0.18))):
+            cyl(f"{n}_brush{k}", 0.025, 0.42, (3.05 + a * 0.3, 2.62, 1.58), None, mat(c, 0.4), rot=(0, a, 0), verts=8)
+            box(f"{n}_bristle{k}", (0.05, 0.05, 0.1), (3.05 + a * 0.3 + 0.2 * math.sin(a), 2.6, 1.8), None, mat("#FFFFFF", 0.7), bevel=0.01)
+        for k, (x, c1, c2) in enumerate(((-1.9, "#FF8FB8", "#FFFFFF"), (-1.1, "#FFE066", "#FFFFFF"))):  # towels on a rail
+            for j in range(4):
+                box(f"{n}_tw{k}{j}", (0.6, 0.06, 0.2), (x, 3.08, 2.8 - j * 0.2), None, mat((c1, c2)[j % 2], 0.9, sheen=0.5), bevel=0.02)
+        box(n + "_twrail", (2.0, 0.08, 0.06), (-1.5, 3.06, 2.92), None, chrome, bevel=0.02)
+        self.flower_pot(n + "_fp", 4.6, 2.8, 0.0, "#B07CFF", 0.8)
 
     def _school(self, n):
         self.room(n, "#E7F0D9", "#D6B48A", shelf=False)

@@ -479,6 +479,41 @@ def sp_hide(s):
     s.add([N(*s.moral, who="munna", act="clap")], bg=bg)
 
 
+def sp_brush(s):
+    """21 Dec: bedtime: Bobo wants to skip brushing; the 'sugar bugs' story, two minutes of brushing to a song, a sparkling smile."""
+    s.category = "good-habits"
+    s.title = dict(roman="Daant Chamkao!", hi="दाँत चमकाओ!", ur="دانت چمکاؤ!", thumb="DAANT CHAMKAO!")
+    s.add([N("रात हो गई! मुन्ना बोली, चलो मामा, दाँत साफ़ करें!", "رات ہو گئی! منا بولی، چلو ماما، دانت صاف کریں!", who="munna", act="wave")],
+          bg="bathroom", trans="none", sfx=[[0.3, "ding"]])
+    s.add([N("मामा बोला, आज नहीं! मुझे नींद आ रही है!", "ماما بولا، آج نہیں! مجھے نیند آ رہی ہے!", who="mama", act="shake"),
+           N("मुन्ना बोली, ब्रश नहीं किया तो दाँतों में छोटे छोटे कीड़े आ जाएँगे!", "منا بولی، برش نہیں کیا تو دانتوں میں چھوٹے چھوٹے کیڑے آ جائیں گے!", who="munna", act="surprised")],
+          bg="bathroom", sfx=[[2.6, "boing"]])
+    s.add([N("मामा ने झट से ब्रश उठाया! ऊपर नीचे, गोल गोल, आगे पीछे!", "ماما نے جھٹ سے برش اٹھایا! اوپر نیچے، گول گول، آگے پیچھے!", who="mama", act="nod"),
+           N("और देखो! दोनों के दाँत चमक उठे!", "اور دیکھو! دونوں کے دانت چمک اٹھے!", who="munna", act="laugh")],
+          bg="bathroom", shot="two", sfx=[[0.4, "whoosh"], [3.4, "twinkle"]], fx=[[3.5, "stars", 0.5, 0.4]], boost=True)
+    s.moral = ("सुबह और रात, दोनों बार ब्रश! आपका ब्रश किस रंग का है?", "صبح اور رات، دونوں بار برش! آپ کا برش کس رنگ کا ہے؟")
+    s.add([N(*s.moral, who="mama", act="clap")], bg="bathroom", fx=[[0.3, "confetti", 0.5, 0.3]])
+
+
+SHAPES = (("ball", "red", ("गोल", "گول"), "O"), ("block", "blue", ("चौकोर", "چوکور"), "[ ]"), ("star", "yellow", ("तारे जैसा", "تارے جیسا"), "*"))
+
+
+def sp_shapes(s):
+    """21 Dec: learning game: round, square, star: the viewer names the shape before the children do."""
+    s.category = "learning-game"
+    s.title = dict(roman="Shape Pehchano!", hi="शेप पहचानो!", ur="شیپ پہچانو!", thumb="KAUN SI SHAPE?")
+    bg = s.r.choice(OUT + IN)
+    s.add([N("शेप का खेल! देखो और बताओ, ये कैसा है?", "شیپ کا کھیل! دیکھو اور بتاؤ، یہ کیسا ہے؟", who="munna", act="jump")], bg=bg, trans="none", sfx=[[0.2, "ding"]])
+    for i, (kind, col, (hi, ur), _) in enumerate(SHAPES):
+        a, b = ("munna", "mama") if i % 2 == 0 else ("mama", "munna")
+        s.add([N("एक, दो, तीन... बताओ!", "ایک، دو، تین... بتاؤ!", who=a, act="nod"),
+               N(f"{hi}! शाबाश!", f"{ur}! شاباش!", who=b, act="clap")],
+              bg=bg, props=[s.P(kind, 0.5, y=0.5, size=0.1, color=col, start=0.2, motion="bounce")], sfx=[[2.0, "tada"]], fx=[[2.1, "stars", 0.5, 0.45]])
+    s.moral = ("आपके कमरे में गोल चीज़ कौन सी है? कमेंट में बताओ!", "آپ کے کمرے میں گول چیز کون سی ہے؟ کمنٹ میں بتاؤ!")
+    s.add([N(*s.moral, who="mama", act="clap")], bg=bg, props=[s.P(k, x, y=0.55, size=0.08, color=c) for (k, c, _, _), x in zip(SHAPES, (0.3, 0.5, 0.7))],
+          fx=[[0.3, "confetti", 0.5, 0.3]], boost=True)
+
+
 SHORT_PATTERNS = {"lost": (sp_lost, TOYS + ["star"]), "share": (sp_share, TOYS), "count": (sp_count, FOOD + ["star", "flower", "balloon", "ball", "car"]),
                   "broken": (sp_broken, ["car", "train", "boat", "plane", "xylophone", "crown", "truck", "bus"]), "magic": (sp_magic, TOYS + SKY),
                   "stuck": (sp_stuck, ["ball", "kite", "balloon", "yoyo", "crown", "plane"]), "gift": (sp_gift, TOYS + FOOD),
@@ -492,7 +527,8 @@ SHORT_PATTERNS = {"lost": (sp_lost, TOYS + ["star"]), "share": (sp_share, TOYS),
                   "hiccup": (sp_hiccup, ["apple"]), "box": (sp_box, ["gift"]), "kite": (sp_kite, ["kite"]),
                   "guess": (sp_guess, ["ball", "star", "flower"]),
                   "castle": (sp_castle, ["crown"]), "slide": (sp_slide, ["ball"]),
-                  "echo": (sp_echo, ["star"]), "hide": (sp_hide, ["ball"])}
+                  "echo": (sp_echo, ["star"]), "hide": (sp_hide, ["ball"]),
+                  "brush": (sp_brush, ["star"]), "shapes": (sp_shapes, ["ball"])}
 ANIMAL_SHORTS = {"animal", "hiccup", "box"}  # Shorts whose key carries an animal: gen:<pattern>:<thing>:<animal>
 MINI_SHORTS = {"box", "kite", "guess"}  # Dec 14: 40-70 s mini stories / games (the others are 20-35 s micro stories)
 
