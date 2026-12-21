@@ -165,7 +165,8 @@ def main():
     Path(a.frames).mkdir(parents=True,exist_ok=True)
     for n,shot in enumerate(shots):
         count=max(24,int(float(shot.get("seconds",6))*a.fps))
-        build_shot(shot,n,count,a.frames,a.fps,a.width,a.height)
+        shot_dir=Path(a.frames)/("shot_%03d"%(n+1)); shot_dir.mkdir(parents=True,exist_ok=True)
+        build_shot(shot,n,count,shot_dir,a.fps,a.width,a.height)
     print("Rendered %d 3D documentary shots"%len(shots))
 
 if __name__=="__main__": main()
