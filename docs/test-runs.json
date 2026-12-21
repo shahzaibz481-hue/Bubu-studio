@@ -1,14 +1,5 @@
 {
   "version": 1,
-  "purpose": "Private documentary test renders only. No publishing actions.",
-  "videos": [
-    {
-      "id": "great-pyramid-documentary-test",
-      "title": "The Great Pyramid: 30-Metre Mystery",
-      "format": "16-second 1080p pipeline demo",
-      "status": "For review",
-      "url": "test-renders/great-pyramid-documentary-test.mp4",
-      "note": "Prototype check of research facts, hook, scene sequence, animated map, muon-void visual, Urdu captions, offline synthetic narration and soundtrack. This is a short motion-graphics pipeline test, not the final cinematic 3D documentary render. Narration is a temporary offline synthetic voice. No publishing action is connected."
-    }
-  ]
+  "purpose": "Private documentary review queue. Only completed, playable, quality-checked documentary renders may be listed here. No publishing actions.",
+  "videos": []
 }
