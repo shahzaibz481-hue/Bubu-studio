@@ -774,5 +774,49 @@
     "gen:animal:apple:elephant"
    ]
   }
+ },
+ {
+  "date": "2026-12-21",
+  "batch": "20261221",
+  "main": "munna-race-flower-710",
+  "shorts": [
+   "munna-tidy-kite-723",
+   "munna-plant-carrot-736",
+   "munna-guess-flower-811",
+   "munna-gift-kite-912",
+   "munna-healthy-carrot-13",
+   "munna-kite-kite-114"
+  ],
+  "formats": {
+   "main": "story",
+   "short1": "story",
+   "short2": "story",
+   "tiktok1": "story",
+   "tiktok2": "story",
+   "tiktok3": "story",
+   "tiktok4": "story"
+  },
+  "viral": {
+   "main": "Munna & Mama: friendship-race"
+  },
+  "status": "waiting",
+  "munna": {
+   "main": "gen:race:flower",
+   "shorts": [
+    "gen:tidy:kite",
+    "gen:plant:carrot"
+   ],
+   "from": "calendar",
+   "research_main": {
+    "was": "gen:seaside:boat",
+    "weight": 1.711
+   },
+   "tiktok": [
+    "gen:guess:flower",
+    "gen:gift:kite",
+    "gen:healthy:carrot",
+    "gen:kite:kite"
+   ]
+  }
  }
 ]

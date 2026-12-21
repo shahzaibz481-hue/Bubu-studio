@@ -556,5 +556,53 @@
   "story": "short:gen:animal:apple:elephant",
   "title": "Bhooka Nanha Haathi",
   "seed": 7400104
+ },
+ {
+  "date": "2026-12-21",
+  "story": "main:gen:race:flower",
+  "title": "Bari Daud: Phool Tak",
+  "seed": 7399710
+ },
+ {
+  "date": "2026-12-21",
+  "story": "main:gen:treasure:gift",
+  "title": "Tohfa Ka Khazana",
+  "seed": 7399710
+ },
+ {
+  "date": "2026-12-21",
+  "story": "short:gen:tidy:kite",
+  "title": "Safai Ki Race!",
+  "seed": 7399723
+ },
+ {
+  "date": "2026-12-21",
+  "story": "short:gen:plant:carrot",
+  "title": "Chhota Sa Beej: Gajar",
+  "seed": 7399736
+ },
+ {
+  "date": "2026-12-21",
+  "story": "short:gen:guess:flower",
+  "title": "Kaun Bola? Pehchano!",
+  "seed": 7399811
+ },
+ {
+  "date": "2026-12-21",
+  "story": "short:gen:gift:kite",
+  "title": "Bobo Ke Liye Surprise",
+  "seed": 7399912
+ },
+ {
+  "date": "2026-12-21",
+  "story": "short:gen:healthy:carrot",
+  "title": "Taqat Wali Gajar",
+  "seed": 7400013
+ },
+ {
+  "date": "2026-12-21",
+  "story": "short:gen:kite:kite",
+  "title": "Patang Ki Ladai!",
+  "seed": 7400114
  }
 ]
