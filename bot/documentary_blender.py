@@ -138,7 +138,7 @@ def build_shot(shot, index, total_frames, out_dir, fps, width, height):
     scene=bpy.context.scene
     engines=bpy.types.RenderSettings.bl_rna.properties["engine"].enum_items.keys()
     scene.render.engine="BLENDER_EEVEE_NEXT" if "BLENDER_EEVEE_NEXT" in engines else "BLENDER_EEVEE"
-    try: scene.eevee.taa_render_samples=16
+    try: scene.eevee.taa_render_samples=4
     except Exception: pass
     scene.render.resolution_x=width; scene.render.resolution_y=height; scene.render.resolution_percentage=100
     scene.render.image_settings.file_format="PNG"
