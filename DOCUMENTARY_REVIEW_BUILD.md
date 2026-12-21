@@ -30,3 +30,23 @@ This dashboard and approval gate do **not** yet provide an automatic cinematic 3
 ## Publishing boundary
 
 Nothing is published automatically. The owner must approve the exact finished video and its destination-specific post draft. Platform publishing is a separate authorized connector action. No paid AI, subscriptions, credits, or paid stock services are part of this build.
+
+## Free Urdu/Hindi narration utility
+
+`bot/documentary_voice.py` reuses the repository's Edge neural TTS wrapper with adult voices (Urdu: `ur-PK-AsadNeural`; Hindi: `hi-IN-MadhurNeural`), adjustable speaking rate, and line-level pauses. It writes a WAV narration track and synchronized SRT subtitles. No paid API key or credit is used.
+
+Example input:
+
+```json
+{
+  "language": "ur",
+  "voice": "ur-PK-AsadNeural",
+  "rate": "+4%",
+  "lines": [
+    {"text": "Zara sochiye, chaar hazaar saal purana ek raaz aaj bhi zinda hai.", "pause_after": 0.5},
+    {"text": "Lekin jo baat saamne aayi, us ne tareekh ke kai sawaal badal diye.", "pause_after": 0.7}
+  ]
+}
+```
+
+Run with `python -m bot.documentary_voice script.json --output documentary-voice.wav`. If Edge TTS is unavailable, the existing wrapper falls back to eSpeak; the returned summary reports fallback line count so a robotic backup is not mistaken for the target narration.
