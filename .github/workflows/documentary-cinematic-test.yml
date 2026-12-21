@@ -46,7 +46,7 @@ jobs:
           test -s docs/rendered/great-pyramid-thumb.png
       - name: Mux narration and verify complete playback
         run: |
-          ffmpeg -y -i docs/rendered/great-pyramid-cinematic-test.mp4 -i docs/rendered/narration-ur.mp3 -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 192k -shortest docs/rendered/great-pyramid-documentary-test.mp4
+          ffmpeg -y -i docs/rendered/great-pyramid-cinematic-test.mp4 -i docs/rendered/narration-ur.mp3 -map 0:v:0 -map 1:a:0 -c:v copy -af apad -t 30 -c:a aac -b:a 192k docs/rendered/great-pyramid-documentary-test.mp4
           ffprobe -v error -show_entries stream=codec_type,width,height -show_entries format=duration -of json docs/rendered/great-pyramid-documentary-test.mp4 | tee docs/rendered/technical-check.json
           python3 - <<'PY'
           import json, subprocess
