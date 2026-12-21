@@ -111,6 +111,8 @@ class Face:
         rgb = (np.clip(im[..., :3], 0, 1) * 255).astype(np.uint8)
         m = np.zeros(rgb.shape[:2], np.uint8)
         cv2.ellipse(m, (int(self.mx), int(self.my + self.hw * .10)), (int(self.hw * 1.46), int(self.hw * .62)), 0, 0, 360, 255, -1)  # 17 Dec: wide enough for the dimples (they stayed as a smudge beside other mouths)
+        for sd in (-1, 1):  # 20 Dec: the dimples at the corners of the painted smile (a brown smudge on the cheek of a sad face)
+            cv2.circle(m, (int(self.mx + sd * self.hw * 1.56), int(self.my - self.hw * .28)), int(self.hw * .42), 255, -1)
         rgb = cv2.inpaint(rgb, m, 5, cv2.INPAINT_TELEA)
         soft = cv2.GaussianBlur(rgb, (0, 0), self.hw * .22)
         a = cv2.GaussianBlur(m, (0, 0), self.hw * .10).astype(np.float32)[..., None] / 255
@@ -253,7 +255,7 @@ class Face:
         if t or u:
             im = _brows(im, self.key, t, u)
         if shut:
-            im = self.lid(im, brows in ("happy", "up"))
+            im = self.lid(im, brows == "happy" or mouth == "laugh")  # 20 Dec: a blink in surprise is a plain blink, not laughing eyes
         return im
 
 

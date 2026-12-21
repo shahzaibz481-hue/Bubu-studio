@@ -159,3 +159,21 @@ Known gaps: face lines near the eyelids, pale colours, the dress shape. Not yet 
   music where words live steps back. The narrator's voice is unchanged.
 * Render time (local, 20 frames, nothing else running): +2% (long) to +4% (Shorts) per frame; the children and their
   faces are now worked out once per machine instead of once per video, which wins back about as much.
+
+## Daily improvements (20 Dec 2026, branch munna-improve; the 17 Dec work is merged into main)
+
+* Munna: white lace cuffs and a lace hem as real frills (`solid.frill`, `solid.hem`), an even round bell skirt, the big bow of the official
+  picture, the whole headband down to the ear (the hair stays behind it), long hair in one fall instead of two bunches.
+* Mama: the real front of his jeans (`solid.jeans_front`; a plain patch stood out like shorts), the hoodie's hem clean all round.
+* Both: clean forearms and fingertips (`solid.arm_picture`), clean temples (a grey smudge / a straight hair edge), whole eyebrows;
+  a blink in surprise is a plain blink (it showed laughing eyes).
+* Places: butterflies that fly, seagulls, hot-air balloons, drifting clouds (`Sets.life`, `Sets.move`: pure functions of the time), high clouds and
+  a brighter blue in low Shorts; the cottage with an arched pink door, climbing roses, shutters, window boxes, dormer and chimney; a colourful classroom.
+* Colour: the 4K copy no longer gets a vignette (6% darker, and only in videos that fitted the upload limit); long stories get a bit rate
+  that fits the limit, so they are 4K too.
+* Sound: `narrate.soften_s` holds back the hiss of "s", "sh", "ch" (it was nearly as loud as the vowels, every two seconds).
+* Stories: Shorts `echo` (kind words come back) and `hide` (Bobo's funny way to hide); calendar from 21 Dec planned again.
+* Not done / next: voices by the owner's choice (Libra-TTS, ZONOS3-Mini), gestures from the voice (OpenANI-1).
+* Mama from the side: his trousers' own side picture (cargo pocket), the back of the hoodie in the same blue as the front.
+* Fixed on the way: a spinning thing sank into the ground half of the time (it turns like a top now); children side by side walk in two lanes
+  (`Stage3D.lane`; they went through each other in the race); no brown smudge (the smile's dimple) on sad and surprised cheeks.

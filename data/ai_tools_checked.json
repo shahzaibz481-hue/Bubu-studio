@@ -234,6 +234,51 @@
    "owner_needs": "a graphics card with at least 8 GB",
    "verdict": "not proposed: no free machine of ours has a graphics card",
    "source": "https://imagetovideo.dev/free-and-local/"
+  },
+  {
+   "checked": "2026-12-20",
+   "name": "OpenANI-1 (howdeploy / OpenANImates)",
+   "what": "Listens to a voice and makes matching body movement (61 joints, 30 pictures a second) and 52 face movements for a 3D figure: more natural gestures while Mishi and Bobo talk.",
+   "cost": "free, Apache 2.0 (commercial use allowed with credit), no gate or account mentioned; small, runs on a CPU (the authors' own figure: about 189 pictures a second)",
+   "owner_needs": "nothing: only his OK; then a test clip is made on the free machines and compared with today's own animation",
+   "verdict": "PROPOSED to the owner 20 Dec 2026 (waiting for 'add karo'). Not run yet: quality figures are the authors' own, made for realistic avatars, so our figures' skeleton has to be mapped onto it; nothing says how it does with Urdu/Hindi voices.",
+   "source": "https://huggingface.co/howdeploy/OpenANI-1"
+  },
+  {
+   "checked": "2026-12-20",
+   "name": "Hugging Face ZeroGPU",
+   "what": "Free time on a big graphics card for programs hosted on Hugging Face (could run open picture-to-video models or voice models).",
+   "cost": "free account: 5 minutes a day; hosting own programs: up to 2 for free accounts older than 30 days with a verified e-mail",
+   "owner_needs": "a free Hugging Face account (the same one Indic Parler-TTS needs)",
+   "verdict": "not proposed today: far too little for daily videos (minutes of card time for a few seconds of video), the page does not say whether automatic use is allowed; possible for one-off tests if he makes the account anyway",
+   "source": "https://huggingface.co/docs/hub/spaces-zerogpu"
+  },
+  {
+   "checked": "2026-12-20",
+   "name": "Open video models of 2026 (Kandinsky 6.0 Video Lite, LTX-2.5, Wan 2.2, MiniMax H3)",
+   "what": "Moving clips from a picture.",
+   "cost": "Kandinsky 6.0 MIT, Wan 2.2 Apache 2.0; at least 16-32 GB of graphics memory according to a vendor's comparison",
+   "owner_needs": "a strong graphics card",
+   "verdict": "not proposed: none is said to run without a graphics card; our free machines have none. Kandinsky Lite (MIT, 16 GB) is the one to watch",
+   "source": "https://videodubber.ai/blogs/best-opensource-ai-video-generator-2026/"
+  },
+  {
+   "checked": "2026-12-20",
+   "name": "Free cartoon video sites (Renderforest, Dreamina, Powtoon, Animaker, Vidnoz, Wideo)",
+   "what": "Cartoon clips from templates or prompts.",
+   "cost": "free plans with watermarks on most; commercial use not allowed, not stated, or only with the watermark (third-party comparison, vendor pages checked 22 Nov 2026)",
+   "owner_needs": "account, every clip by hand",
+   "verdict": "not proposed: watermark / no clear commercial use, and the characters would not stay the same",
+   "source": "https://dupple.com/learn/best-free-ai-cartoon-video-generators"
+  },
+  {
+   "checked": "2026-12-20",
+   "name": "tiny-urdu-tts-4.5M (zafar205)",
+   "what": "Very small Urdu text-to-speech, one male voice, runs on CPU.",
+   "cost": "free, Apache 2.0",
+   "owner_needs": "-",
+   "verdict": "not proposed: one adult voice, its own page warns of a robotic tone",
+   "source": "https://huggingface.co/zafar205/tiny-urdu-tts-4.5-million-parameters"
   }
  ]
 }
