@@ -10,6 +10,9 @@ on:
 permissions:
   contents: write
   actions: read
+concurrency:
+  group: documentary-full-length-pilot
+  cancel-in-progress: true
 jobs:
   build-full-documentary:
     runs-on: ubuntu-latest
