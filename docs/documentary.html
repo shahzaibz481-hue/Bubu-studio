@@ -75,10 +75,12 @@ async function refresh(){
  const rawBase='https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-review-build-2026-12-21/';
  const video=item.video_url||item.preview_url||(item.video?rawBase+item.video.split('/').map(encodeURIComponent).join('/'):'');
  const card=document.createElement('article');card.className='queue-card';
- card.innerHTML='<div class="day">'+esc(item.category||'DOCUMENTARY')+' · '+esc(item.status||'pending')+'</div><h3>'+esc(item.title||item.id)+'</h3><p>'+esc(item.description||'')+'</p>'+(video?'<video controls preload="metadata" src="'+esc(video)+'"></video>':'<p>Preview video URL is missing.</p>')+'<div class="meta">ID: <b>'+esc(item.id)+'</b> · '+esc(item.format||'')+' · '+esc(item.resolution||'')+'</div><div class="actions"><button class="approve" data-id="'+esc(item.id)+'">Approve</button><button class="reject" data-id="'+esc(item.id)+'">Reject</button></div><p class="meta">Copies item ID and opens GitHub Actions. Confirm the matching decision there. Publishing is separate.</p>';
+ const canDecide=['rendered','needs_review'].includes(item.status);
+ card.innerHTML='<div class="day">'+esc(item.category||'DOCUMENTARY')+' · '+esc(item.status||'pending')+'</div><h3>'+esc(item.title||item.id)+'</h3><p>'+esc(item.description||'')+'</p>'+(video?'<video controls preload="metadata" src="'+esc(video)+'"></video>':'<p>Preview video URL is missing.</p>')+'<div class="meta">ID: <b>'+esc(item.id)+'</b> · '+esc(item.format||'')+' · '+esc(item.resolution||'')+'</div>'+(canDecide?'<div class="actions"><button class="approve" data-id="'+esc(item.id)+'">Approve in GitHub</button><button class="reject" data-id="'+esc(item.id)+'">Reject in GitHub</button></div><p class="meta">This opens the secure GitHub review workflow. Choose the same decision and enter this item ID. No video is published by this action.</p>':'<p class="meta">Decision locked for this status. Only rendered or needs_review items can be approved or rejected.</p>');
+ const player=card.querySelector('video');if(player)player.addEventListener('error',()=>{const note=document.createElement('p');note.className='meta';note.textContent='Preview could not load. Check that the MP4 exists in the review branch and is publicly readable.';player.insertAdjacentElement('afterend',note);},{once:true});
  $('queue-items').appendChild(card);
  }
- $('queue-items').querySelectorAll('button[data-id]').forEach(b=>b.onclick=()=>{if(navigator.clipboard?.writeText)navigator.clipboard.writeText(b.dataset.id);window.open(actionURL,'_blank','noopener')});
+ $('queue-items').querySelectorAll('button[data-id]').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.id)}catch(e){alert('Copy the item ID shown above before continuing.')}window.open(actionURL,'_blank','noopener')});
  }catch(e){$('queue-state').textContent='Queue load failed: '+e.message}
 }
 $('queue-refresh').addEventListener('click',refresh);await refresh();
