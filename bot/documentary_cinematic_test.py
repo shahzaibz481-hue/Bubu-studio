@@ -15,7 +15,10 @@ bpy.ops.object.delete(use_global=False)
 for datablocks in (bpy.data.materials, bpy.data.cameras, bpy.data.lights):
     pass
 scene = bpy.context.scene
-scene.render.engine = "BLENDER_EEVEE_NEXT"
+available_engines = {item.identifier for item in bpy.types.RenderSettings.bl_rna.properties["engine"].enum_items}
+scene.render.engine = next((engine for engine in ("BLENDER_EEVEE_NEXT", "BLENDER_EEVEE", "BLENDER_WORKBENCH") if engine in available_engines), None)
+if scene.render.engine is None:
+    raise RuntimeError(f"No supported Blender render engine found: {sorted(available_engines)}")
 if hasattr(scene, "eevee"):
     scene.eevee.taa_render_samples = 16
 scene.render.resolution_x = 1920
@@ -100,8 +103,7 @@ def aim(frame, loc):
     cam.keyframe_insert(data_path="location",frame=frame)
     cam.keyframe_insert(data_path="rotation_euler",frame=frame)
 aim(1,(42,-72,27)); aim(240,(28,-62,22)); aim(480,(10,-72,25)); aim(720,(-18,-68,30))
-for fc in cam.animation_data.action.fcurves:
-    for kp in fc.keyframe_points: kp.interpolation="BEZIER"
+# Blender's default Bezier interpolation keeps the camera move smooth.
 
 # Warm key light, cool rim light, and animated golden sun.
 bpy.ops.object.light_add(type="AREA", location=(-30,-35,45))
