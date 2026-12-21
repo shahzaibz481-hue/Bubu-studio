@@ -155,7 +155,6 @@ def build_shot(shot, index, total_frames, out_dir, fps, width, height):
         bpy.ops.render.render(write_still=True)
 
 def main():
-    ap=argparse.ArgumentParser(); ap.add_argument("--",dest="unused",nargs="*")
     argv=__import__("sys").argv
     if "--" in argv: argv=argv[argv.index("--")+1:]
     else: argv=[]
