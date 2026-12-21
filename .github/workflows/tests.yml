@@ -24,4 +24,5 @@ jobs:
           done
           mkdir -p ~/.fonts && cp fonts/*.ttf ~/.fonts/ && fc-cache -f
       - run: pip install -q -r requirements.txt
+      - run: python -m py_compile bot/documentary_seo.py bot/documentary_pipeline.py bot/documentary_voice.py bot/documentary_blender.py bot/documentary_render.py
       - run: python tests/run_regressions.py
