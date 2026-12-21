@@ -21,7 +21,7 @@ jobs:
       - name: Install Blender, FFmpeg and Urdu font
         run: |
           sudo apt-get update
-          sudo apt-get install -y blender ffmpeg fonts-noto-core fonts-noto-extra
+          sudo apt-get install -y blender ffmpeg fonts-noto-core fonts-noto-extra libegl1 libgl1 libgles2 libxrender1 libxi6 libxfixes3
           blender --version
           ffmpeg -version | head -n 1
       - name: Install free Urdu TTS engine
