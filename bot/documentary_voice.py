@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Create documentary Urdu/Hindi narration and timed subtitles using free Edge neural TTS.
 
+Quality-gate compile target: Python 3.11.
+
 Input JSON:
 {"language":"ur","voice":"ur-PK-AsadNeural","rate":"+4%","lines":[{"text":"...","pause_after":0.45}]}
 
