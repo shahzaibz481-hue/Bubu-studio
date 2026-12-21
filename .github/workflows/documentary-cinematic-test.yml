@@ -1,0 +1,111 @@
+name: Documentary cinematic 3D pilot
+on:
+  push:
+    branches: [documentary-review-build-2026-12-21]
+    paths:
+      - "bot/documentary_cinematic_test.py"
+      - "docs/pilot-great-pyramid-voice-ur.txt"
+      - ".github/workflows/documentary-cinematic-test.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  render-and-verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: documentary-review-build-2026-12-21
+      - name: Install Blender, FFmpeg and Urdu font
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender ffmpeg fonts-noto-core fonts-noto-extra
+          blender --version
+          ffmpeg -version | head -n 1
+      - name: Install free Urdu TTS engine
+        run: python3 -m pip install --user --break-system-packages gTTS
+      - name: Generate Urdu narration
+        run: |
+          python3 - <<'PY'
+          from gtts import gTTS
+          from pathlib import Path
+          text = Path("docs/pilot-great-pyramid-voice-ur.txt").read_text(encoding="utf-8").strip()
+          gTTS(text=text, lang="ur", slow=False).save("docs/rendered/narration-ur.mp3")
+          print("URDU_TTS_FILE_CREATED")
+          PY
+      - name: Render real animated 3D scene at native 1080p
+        env:
+          RENDER_OUT: docs/rendered/great-pyramid-cinematic-test.mp4
+          THUMB_OUT: docs/rendered/great-pyramid-thumb.png
+        run: |
+          mkdir -p docs/rendered
+          blender -b -t 2 --python bot/documentary_cinematic_test.py 2>&1 | tee blender-render.log
+          test -s docs/rendered/great-pyramid-cinematic-test.mp4
+          test -s docs/rendered/great-pyramid-thumb.png
+      - name: Mux narration and verify complete playback
+        run: |
+          ffmpeg -y -i docs/rendered/great-pyramid-cinematic-test.mp4 -i docs/rendered/narration-ur.mp3 -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 192k -shortest docs/rendered/great-pyramid-documentary-test.mp4
+          ffprobe -v error -show_entries stream=codec_type,width,height -show_entries format=duration -of json docs/rendered/great-pyramid-documentary-test.mp4 | tee docs/rendered/technical-check.json
+          python3 - <<'PY'
+          import json, subprocess
+          p="docs/rendered/great-pyramid-documentary-test.mp4"
+          d=json.loads(subprocess.check_output(["ffprobe","-v","error","-show_streams","-show_format","-of","json",p]))
+          v=next(s for s in d["streams"] if s["codec_type"]=="video")
+          a=next(s for s in d["streams"] if s["codec_type"]=="audio")
+          duration=float(d["format"]["duration"])
+          assert v["width"]>=1920 and v["height"]>=1080, (v.get("width"),v.get("height"))
+          assert duration>=30, duration
+          assert a.get("codec_name") in ("aac","mp3"), a.get("codec_name")
+          subprocess.run(["ffmpeg","-v","error","-i",p,"-f","null","-"],check=True)
+          print("PLAYBACK_DECODE_PASS", v["width"], v["height"], round(duration,2), "seconds", a["codec_name"])
+          PY
+      - name: Record rendered pilot in review queue
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          q=Path("docs/documentary-queue.json")
+          data=json.loads(q.read_text(encoding="utf-8")) if q.exists() else {"version":1,"items":[]}
+          item={
+            "id":"pyramid-3d-urdu-pilot-20261221",
+            "title":"مصر کا عظیم اہرام: پتھروں کے پیچھے چھپی کہانی",
+            "category":"History & Civilizations",
+            "description":"CPU-rendered 3D cinematic pilot with Urdu narration. Preview is a technical pilot, not a fact-checked final documentary.",
+            "video":"docs/rendered/great-pyramid-documentary-test.mp4",
+            "script":"docs/pilot-great-pyramid-voice-ur.txt",
+            "sources":[
+              "https://www.nature.com/articles/nature24647",
+              "https://www.scanpyramids.org/"
+            ],
+            "captions":"docs/rendered/great-pyramid-ur.srt",
+            "thumbnail":"docs/rendered/great-pyramid-thumb.png",
+            "format":"16:9",
+            "resolution":"1920x1080",
+            "status":"needs_review",
+            "technical_check":"docs/rendered/technical-check.json",
+            "voice":"Google gTTS Urdu (free endpoint); not a verified human voice clone"
+          }
+          data.setdefault("items",[])
+          data["items"]=[x for x in data["items"] if x.get("id")!=item["id"]]+[item]
+          q.write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          Path("docs/rendered/great-pyramid-ur.srt").write_text(
+            "1\n00:00:00,000 --> 00:00:29,900\n"
+            "مصر کے عظیم اہرام کو دیکھ کر ایک سوال ذہن میں آتا ہے: ہزاروں سال پہلے اتنے بڑے پتھر یہاں تک کیسے پہنچے؟\n",
+            encoding="utf-8")
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/rendered docs/documentary-queue.json
+          git commit -m "Add verified cinematic 3D Urdu pilot" || echo "No changes to commit"
+          git push origin HEAD:documentary-review-build-2026-12-21
+      - name: Upload diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: documentary-cinematic-pilot-diagnostics
+          path: |
+            blender-render.log
+            docs/rendered/technical-check.json
+          if-no-files-found: ignore
