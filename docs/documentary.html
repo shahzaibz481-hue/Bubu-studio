@@ -48,4 +48,39 @@ a{color:#f2c978}footer{border-top:1px solid var(--line);padding-top:18px;margin-
 </div></section>
 <section class="section"><h2>First pilot draft</h2><div class="card"><div class="day">History & Civilizations · Mystery</div><h3>Egypt's Great Pyramid: the 30-metre void</h3><p>A 60-second research-backed vertical pilot draft about the ScanPyramids discovery. It clearly separates the detected void from speculation about its purpose.</p><p><a href="pilot-great-pyramid-short.md">Read pilot script and fact ledger →</a></p></div></section>
 <footer>Zero-budget policy: no paid AI, subscriptions, credits, paid stock or paid services. Platform publishing depends on verified free access and free-tier limits. <br><a href="index.html">Return to existing studio dashboard →</a></footer>
+
+<section class="section" id="video-review"><div class="top"><h2>Finished video review queue</h2><button id="queue-refresh" class="btn">Refresh</button></div><p id="queue-state">Loading queue…</p><div id="queue-items"></div></section>
+<style>
+#video-review .queue-card{background:#191b21;border:1px solid #30333d;border-radius:14px;padding:16px;margin:12px 0}
+#video-review video{width:100%;max-height:520px;background:#050505;border-radius:10px}
+#video-review .meta{color:#a8adba;font-size:13px;margin:8px 0}
+#video-review .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+#video-review button{cursor:pointer;border:0;border-radius:8px;padding:10px 13px;font-weight:700}
+#video-review .approve{background:#e9b75b;color:#17130c}#video-review .reject{background:#30343d;color:#fff}
+</style>
+<script>
+(async()=>{
+const queueURL='https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-review-build-2026-12-21/docs/documentary-queue.json';
+const actionURL='https://github.com/shahzaibz481-hue/Bubu-studio/actions/workflows/documentary-review-action.yml';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function refresh(){
+ $('queue-state').textContent='Checking GitHub queue…';$('queue-items').innerHTML='';
+ try{
+ const r=await fetch(queueURL+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);
+ const q=await r.json(),items=Array.isArray(q.items)?q.items:[];
+ $('queue-state').textContent='Queue connected · '+items.length+' item(s) · '+new Date().toLocaleTimeString();
+ if(!items.length){$('queue-items').innerHTML='<div class="queue-card"><b>No finished videos waiting.</b><p>Queue is live and empty. Only real rendered videos will appear here. No demo or placeholder video is shown.</p></div>';return}
+ for(const item of items){
+ const video=item.video_url||item.preview_url||'';
+ const card=document.createElement('article');card.className='queue-card';
+ card.innerHTML='<div class="day">'+esc(item.category||'DOCUMENTARY')+' · '+esc(item.status||'pending')+'</div><h3>'+esc(item.title||item.id)+'</h3><p>'+esc(item.description||'')+'</p>'+(video?'<video controls preload="metadata" src="'+esc(video)+'"></video>':'<p>Preview video URL is missing.</p>')+'<div class="meta">ID: <b>'+esc(item.id)+'</b> · '+esc(item.format||'')+' · '+esc(item.resolution||'')+'</div><div class="actions"><button class="approve" data-id="'+esc(item.id)+'">Approve</button><button class="reject" data-id="'+esc(item.id)+'">Reject</button></div><p class="meta">Copies item ID and opens GitHub Actions. Confirm the matching decision there. Publishing is separate.</p>';
+ $('queue-items').appendChild(card);
+ }
+ $('queue-items').querySelectorAll('button[data-id]').forEach(b=>b.onclick=()=>{if(navigator.clipboard?.writeText)navigator.clipboard.writeText(b.dataset.id);window.open(actionURL,'_blank','noopener')});
+ }catch(e){$('queue-state').textContent='Queue load failed: '+e.message}
+}
+$('queue-refresh').addEventListener('click',refresh);await refresh();
+})();
+</script>
 </main></body></html>

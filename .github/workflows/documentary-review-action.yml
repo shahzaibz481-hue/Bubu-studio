@@ -1,0 +1,34 @@
+name: Documentary review action
+
+on:
+  workflow_dispatch:
+    inputs:
+      item_id:
+        description: Queue item ID
+        required: true
+        type: string
+      decision:
+        description: Review decision
+        required: true
+        type: choice
+        options:
+          - approved
+          - rejected
+
+permissions:
+  contents: write
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply owner review decision
+        run: python3 bot/documentary_pipeline.py "${{ inputs.decision == 'approved' && 'approve' || 'reject' }}" "${{ inputs.item_id }}"
+      - name: Commit review decision
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/documentary-queue.json
+          git diff --cached --quiet || git commit -m "Record documentary review decision"
+          git push
