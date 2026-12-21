@@ -35,7 +35,7 @@ def main():
     clips=[]
     for folder in sorted(frames.glob("shot_*")):
         clip=work/(folder.name+".mp4")
-        run(["ffmpeg","-y","-framerate","24","-i",folder/"%06d.png","-c:v","libx264","-preset","veryfast","-crf","22","-pix_fmt","yuv420p",clip])
+        run(["ffmpeg","-y","-framerate","24","-start_number","1","-i",folder/"%06d.png","-c:v","libx264","-preset","veryfast","-crf","22","-pix_fmt","yuv420p",clip])
         clips.append(clip)
     if not clips: raise SystemExit("Blender did not produce any shot frames")
     concat=work/"concat.txt"
