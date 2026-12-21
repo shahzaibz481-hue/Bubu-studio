@@ -177,3 +177,17 @@ Known gaps: face lines near the eyelids, pale colours, the dress shape. Not yet 
 * Mama from the side: his trousers' own side picture (cargo pocket), the back of the hoodie in the same blue as the front.
 * Fixed on the way: a spinning thing sank into the ground half of the time (it turns like a top now); children side by side walk in two lanes
   (`Stage3D.lane`; they went through each other in the race); no brown smudge (the smile's dimple) on sad and surprised cheeks.
+
+## Daily improvements (21 Dec 2026, branch munna-improve; the 20 Dec work is merged into main)
+
+* Mama's hair closer to the official picture: tousled on top but close to the head and neat over the ears (the loose ends stood off all
+  round like a nest), a warmer dark brown with a sheen (it read as a black helmet in close shots).
+* Munna's hair: longer, rounder waves (the short ones looked like tight ringlets beside the picture's soft waves).
+* Seaside: warmer sand, a deeper turquoise sea that is less of a mirror, a bluer horizon, greener islands (the beach close-ups were the
+  palest frames of the day).
+* Bathroom: aqua tiled walls with a row of coloured tiles, a sink with a round pink mirror, two toothbrushes in a cup, a tub with foam
+  and rubber ducks, striped towels, a flower pot (it was a pale room with one white box).
+* Stories: Shorts `brush` (bedtime tooth-brushing, in the new bathroom) and `shapes` (round, square, star: a guessing game); both are
+  learning Shorts (Mon/Wed/Fri). Calendar from 22 Dec planned again; they first come on 23 Dec.
+* Sound of yesterday's test video measured: -14 LUFS, true peak -2.3 dB, no clicks found; nothing changed there today.
+* Render time (local, 8 frames each, measured twice because of noise): long video and Shorts the same as before.
