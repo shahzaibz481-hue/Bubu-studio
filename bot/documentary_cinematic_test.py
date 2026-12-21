@@ -131,14 +131,11 @@ scene.frame_set(1)
 scene.render.image_settings.file_format="PNG"
 scene.render.filepath=os.path.abspath(THUMB)
 bpy.ops.render.render(write_still=True)
-scene.render.image_settings.file_format="FFMPEG"
-scene.render.ffmpeg.format="MPEG4"
-scene.render.ffmpeg.codec="H264"
-scene.render.ffmpeg.constant_rate_factor="HIGH"
-scene.render.ffmpeg.ffmpeg_preset="GOOD"
-scene.render.filepath=os.path.abspath(OUT)
+scene.render.image_settings.file_format="PNG"
+scene.render.filepath=os.path.join(os.path.abspath(FRAME_DIR), "frame-")
 scene.frame_set(1)
 bpy.ops.render.render(animation=True)
-if not os.path.isfile(OUT) or os.path.getsize(OUT) == 0:
-    raise RuntimeError("Direct H.264 render did not create the output video")
-print(f"RENDER_VIDEO_OK:{OUT}:{os.path.getsize(OUT)}")
+frames=[name for name in os.listdir(FRAME_DIR) if name.endswith(".png")]
+if len(frames) < 720:
+    raise RuntimeError(f"Expected 720 rendered PNG frames, found {len(frames)}")
+print(f"RENDER_FRAMES_OK:{len(frames)}")
