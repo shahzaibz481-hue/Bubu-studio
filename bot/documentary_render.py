@@ -30,14 +30,23 @@ def main():
     voice=render_voice(spec_path,audio,work/"voice-cache")
     if voice["fallback_lines"]:
         raise SystemExit("Neural voice unavailable: %s lines used fallback. Refusing to label this as finished."%voice["fallback_lines"])
+    # Keep the full narration audible: extend every shot proportionally when needed.
+    visual_seconds=sum(float(s.get("seconds",0)) for s in spec["shots"])
+    required_seconds=float(voice["duration_seconds"])+1.5
+    if visual_seconds < required_seconds:
+        factor=required_seconds/max(visual_seconds,0.001)
+        for shot in spec["shots"]:
+            shot["seconds"]=round(float(shot.get("seconds",6))*factor,2)
+    render_spec=work/"render-script.json"
+    render_spec.write_text(json.dumps(spec,ensure_ascii=False,indent=2),encoding="utf-8")
     frames=work/"frames"; frames.mkdir()
-    run([a.blender,"--background","--python",ROOT/"bot/documentary_blender.py","--","--input",spec_path,"--frames",frames,"--fps","24","--width","1280","--height","720"])
+    run([a.blender,"--background","--python",ROOT/"bot/documentary_blender.py","--","--input",render_spec,"--frames",frames,"--fps","12","--width","1280","--height","720"])
     if not list(frames.glob("shot_*/*.png")):
         raise SystemExit("Blender exited without producing frame images; refusing to create an empty video.")
     clips=[]
     for folder in sorted(frames.glob("shot_*")):
         clip=work/(folder.name+".mp4")
-        run(["ffmpeg","-y","-framerate","24","-start_number","1","-i",folder/"%06d.png","-c:v","libx264","-preset","veryfast","-crf","22","-pix_fmt","yuv420p",clip])
+        run(["ffmpeg","-y","-framerate","12","-start_number","1","-i",folder/"%06d.png","-c:v","libx264","-preset","veryfast","-crf","22","-pix_fmt","yuv420p",clip])
         clips.append(clip)
     if not clips: raise SystemExit("Blender did not produce any shot frames")
     concat=work/"concat.txt"
@@ -49,7 +58,7 @@ def main():
     slug="-".join(x for x in slug.split("-") if x)[:48] or "documentary"
     final=outdir/(slug+".mp4")
     srt=ROOT/a.outdir/(slug+".srt"); shutil.copy2(audio.with_suffix(".srt"),srt)
-    run(["ffmpeg","-y","-i",silent,"-i",audio,"-vf",f"scale=1920:1080:flags=lanczos,subtitles={srt.as_posix()}:force_style='FontName=Noto Naskh Arabic,FontSize=24,Outline=2,Shadow=1,MarginV=52'","-c:v","libx264","-preset","fast","-crf","21","-c:a","aac","-b:a","192k","-shortest","-movflags","+faststart",final])
+    run(["ffmpeg","-y","-i",silent,"-i",audio,"-vf",f"scale=1920:1080:flags=lanczos,minterpolate=fps=24:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1,subtitles={srt.as_posix()}:force_style='FontName=Noto Naskh Arabic,FontSize=24,Outline=2,Shadow=1,MarginV=52'","-c:v","libx264","-preset","fast","-crf","21","-c:a","aac","-b:a","192k","-shortest","-movflags","+faststart",final])
     thumb=outdir/(slug+".jpg")
     run(["ffmpeg","-y","-ss","00:00:04","-i",final,"-frames:v","1","-q:v","2",thumb])
     # Strictly verify final playable file before adding to the review queue.
