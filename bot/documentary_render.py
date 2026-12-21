@@ -32,6 +32,8 @@ def main():
         raise SystemExit("Neural voice unavailable: %s lines used fallback. Refusing to label this as finished."%voice["fallback_lines"])
     frames=work/"frames"; frames.mkdir()
     run([a.blender,"--background","--python",ROOT/"bot/documentary_blender.py","--","--input",spec_path,"--frames",frames,"--fps","24","--width","1280","--height","720"])
+    if not list(frames.glob("shot_*/*.png")):
+        raise SystemExit("Blender exited without producing frame images; refusing to create an empty video.")
     clips=[]
     for folder in sorted(frames.glob("shot_*")):
         clip=work/(folder.name+".mp4")
