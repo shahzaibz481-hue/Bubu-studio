@@ -43,8 +43,10 @@ jobs:
         run: |
           mkdir -p docs/rendered
           blender -b -t 2 --python bot/documentary_cinematic_test.py 2>&1 | tee blender-render.log
-          test -s docs/rendered/great-pyramid-cinematic-test.mp4
+          test -s docs/rendered/frames/frame_0001.png
+          test -s docs/rendered/frames/frame_0720.png
           test -s docs/rendered/great-pyramid-thumb.png
+          ffmpeg -y -framerate 24 -i docs/rendered/frames/frame_%04d.png -c:v libx264 -preset medium -crf 20 -pix_fmt yuv420p docs/rendered/great-pyramid-cinematic-test.mp4
       - name: Mux narration and verify complete playback
         run: |
           ffmpeg -y -i docs/rendered/great-pyramid-cinematic-test.mp4 -i docs/rendered/narration-ur.mp3 -map 0:v:0 -map 1:a:0 -c:v copy -af apad -t 30 -c:a aac -b:a 192k docs/rendered/great-pyramid-documentary-test.mp4
