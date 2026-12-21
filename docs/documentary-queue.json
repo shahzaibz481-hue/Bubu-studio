@@ -1,0 +1,5 @@
+{
+  "version": 1,
+  "policy": "Only fully rendered and technically validated videos can be approved. Nothing is published automatically by this repository workflow.",
+  "items": []
+}
