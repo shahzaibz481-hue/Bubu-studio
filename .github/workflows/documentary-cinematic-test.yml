@@ -28,6 +28,7 @@ jobs:
         run: python3 -m pip install --user --break-system-packages gTTS
       - name: Generate Urdu narration
         run: |
+          mkdir -p docs/rendered
           python3 - <<'PY'
           from gtts import gTTS
           from pathlib import Path
