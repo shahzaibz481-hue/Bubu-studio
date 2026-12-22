@@ -25,6 +25,13 @@ a{color:#f2c978}footer{border-top:1px solid var(--line);padding-top:18px;margin-
 <div class="day">NEW DOCUMENTARY · READY FOR YOUR REVIEW</div>
 <h2 id="top-video-title" style="margin:8px 0 12px">Documentary preview</h2>
 <video id="top-video" controls playsinline preload="metadata" src="https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-review-build-2026-12-21/docs/rendered/great-pyramid-new-documentary.mp4" style="display:block;width:100%;max-height:620px;background:#000;border-radius:12px"></video>
+<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px">
+<label for="subtitle-language" style="color:#f2d39b;font-weight:700">Subtitle language</label>
+<select id="subtitle-language" aria-label="Subtitle language" style="background:#252832;color:#fff;border:1px solid #665338;border-radius:8px;padding:9px 12px">
+<option value="ur" selected>اردو (Urdu)</option><option value="en">English</option><option value="hi">हिन्दी (Hindi)</option>
+</select><span id="subtitle-status" class="meta">Subtitles: Urdu</span>
+</div>
+<track id="documentary-subtitle-track" kind="subtitles" srclang="ur" label="Urdu" default src="https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-review-build-2026-12-21/docs/rendered/great-pyramid-ur.vtt">
 <p id="top-video-meta" class="meta">Review only. Nothing will publish unless you approve it.</p>
 </div></section>
 <h1>Real stories. Powerful visuals. Urdu + Hindi.</h1>
@@ -70,10 +77,20 @@ a{color:#f2c978}footer{border-top:1px solid var(--line);padding-top:18px;margin-
 <script>
 (async()=>{
 const queueURL='https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/main/docs/documentary-queue.json';
+const $=id=>document.getElementById(id);
 $('top-video-title').textContent='مصر کا عظیم اہرام: ثبوت، تعمیر اور پوشیدہ راستے';
 $('top-video-meta').textContent='1920x1080 · 8 min 16 sec · Review only, not published.';
+const subtitleFiles={ur:'great-pyramid-ur.vtt',en:'great-pyramid-en.vtt',hi:'great-pyramid-hi.vtt'};
+const subtitleLabels={ur:'Urdu',en:'English',hi:'Hindi'};
+$('subtitle-language').addEventListener('change',e=>{
+ const lang=e.target.value,track=$('documentary-subtitle-track');
+ track.src='https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-review-build-2026-12-21/docs/rendered/'+subtitleFiles[lang];
+ track.srclang=lang;track.label=subtitleLabels[lang];track.default=true;
+ const video=$('top-video');video.querySelectorAll('track').forEach(t=>{t.track.mode='disabled'});
+ track.track.mode='showing';
+ $('subtitle-status').textContent='Subtitles: '+subtitleLabels[lang];
+});
 const actionURL='https://github.com/shahzaibz481-hue/Bubu-studio/actions/workflows/documentary-review-action.yml';
-const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 async function refresh(){
  $('queue-state').textContent='Checking GitHub queue…';$('queue-items').innerHTML='';
