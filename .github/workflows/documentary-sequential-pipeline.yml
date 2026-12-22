@@ -18,7 +18,7 @@ permissions:
   actions: read
 
 concurrency:
-  group: documentary-sequential-pipeline-v3
+  group: documentary-sequential-pipeline-v4
   cancel-in-progress: false
 
 jobs:
