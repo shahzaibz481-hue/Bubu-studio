@@ -16,6 +16,29 @@
       "status": "needs_review",
       "published": false,
       "human_review_required": true
+    },
+    {
+      "id": "pyramid-full-urdu-documentary-20261222",
+      "title": "مصر کا عظیم اہرام: تعمیر، مزدور اور پوشیدہ راہداریوں کی کہانی",
+      "category": "History & Civilizations",
+      "description": "Full-length Urdu documentary test with a cold-open storytelling hook, original synthesized ambient score, chapter-transition whooshes, 1080p export and Urdu subtitles. The available 30-second 3D pilot footage is reused as a moving visual bed, so scene-by-scene visual variety still requires a separate production pass. Human fact-check and watch-through required before publication.",
+      "video": "docs/rendered/great-pyramid-full-documentary.mp4",
+      "script": "docs/pilot-great-pyramid-voice-ur.txt",
+      "sources": [
+        "https://egymonuments.gov.eg/en/monuments/the-great-pyramid",
+        "https://www.nature.com/articles/nature24647",
+        "https://www.nature.com/articles/s41467-023-36351-0",
+        "https://aeraweb.org/projects/lost-city/"
+      ],
+      "captions": "docs/rendered/great-pyramid-full-ur.srt",
+      "thumbnail": "docs/rendered/great-pyramid-thumb.png",
+      "format": "16:9",
+      "resolution": "1920x1080",
+      "duration_seconds": 595.44,
+      "status": "needs_review",
+      "technical_check": "docs/rendered/full-documentary-technical-check.json",
+      "voice": "Google gTTS Urdu (free endpoint); not a verified human voice clone",
+      "audio_mix": "Narration foreground, original synthesized ambient score underneath, chapter transition whooshes"
     }
   ],
   "last_policy_review": "2026-12-21",
