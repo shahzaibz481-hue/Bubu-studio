@@ -134,6 +134,11 @@ def main() -> None:
         HI_VTT, cues, GoogleTranslator(source="ur", target="hi"), "Hindi"
     )
 
+    # Backward-compatible filenames used by the currently published dashboard page.
+    (ROOT / "great-pyramid-ur.vtt").write_text(UR_VTT.read_text(encoding="utf-8"), encoding="utf-8")
+    (ROOT / "great-pyramid-en.vtt").write_text(EN_VTT.read_text(encoding="utf-8"), encoding="utf-8")
+    (ROOT / "great-pyramid-hi.vtt").write_text(HI_VTT.read_text(encoding="utf-8"), encoding="utf-8")
+
     check = {}
     if CHECK_JSON.is_file():
         try:
