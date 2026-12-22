@@ -214,7 +214,18 @@ jobs:
           data.setdefault("archived",[])
           check=json.loads(Path("docs/rendered/new-documentary-technical-check.json").read_text(encoding="utf-8"))
           item_id="great-pyramid-true-3d-review-20261222"
-          data["items"]=[x for x in data["items"] if x.get("id")!=item_id]
+          active=[]
+          for old in data["items"]:
+            if old.get("id")==item_id:
+              continue
+            if old.get("status") in {"needs_review","rendered","pending","ready"}:
+              old["status"]="superseded_not_approved"
+              old["published"]=False
+              old["superseded_by"]=item_id
+              data["archived"].append(old)
+            else:
+              active.append(old)
+          data["items"]=active
           data["items"].append({
             "id":item_id,
             "title":"مصر کا عظیم اہرام: ثبوت، تعمیر اور پوشیدہ راستے",
