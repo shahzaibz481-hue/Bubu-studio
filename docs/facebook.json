@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T21:38:32Z",
+ "updated": "2026-12-22T22:40:51Z",
  "videos": [
   {
    "id": "2269592520573110",
@@ -8,8 +8,8 @@
    "title": "Bobo Ke Liye Surprise 💖 | Mishi Aur Bobo #shorts",
    "url": "https://www.facebook.com/reel/2269592520573110/",
    "created": "2026-12-22T03:58:11+0000",
-   "published": false,
-   "scheduled": "2026-12-22T22:00:00+0000",
+   "published": true,
+   "scheduled": null,
    "length": 23.2,
    "likes": 0,
    "comments": 0,
@@ -700,18 +700,6 @@
    "likes": 1,
    "comments": 0,
    "views": null
-  },
-  {
-   "id": "2051133711971090",
-   "title": "Bless your Timline ❤️ \n\n #naatshareef #madinasharif",
-   "url": "https://www.facebook.com/reel/2051133711971090/",
-   "created": "2024-08-24T08:27:46+0000",
-   "published": true,
-   "scheduled": null,
-   "length": 61.556,
-   "likes": 4,
-   "comments": 1,
-   "views": null
   }
  ],
  "error": null,
@@ -721,11 +709,6 @@
  "likes": 1022,
  "total_views": 0,
  "history": [
-  {
-   "t": "2026-12-05T02:00Z",
-   "followers": 1021,
-   "views": 0
-  },
   {
    "t": "2026-12-05T03:00Z",
    "followers": 1021,
@@ -2398,6 +2381,11 @@
   },
   {
    "t": "2026-12-22T21:00Z",
+   "followers": 1022,
+   "views": 0
+  },
+  {
+   "t": "2026-12-22T22:00Z",
    "followers": 1022,
    "views": 0
   }
