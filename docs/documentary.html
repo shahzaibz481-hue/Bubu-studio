@@ -47,6 +47,38 @@ a{color:#f2c978}footer{border-top:1px solid var(--line);padding-top:18px;margin-
 <div class="step"><b>06 · Publish</b><span>Only after approval and platform capability checks.</span></div>
 </div></section>
 <section class="section"><h2>First pilot draft</h2><div class="card"><div class="day">History & Civilizations · Mystery</div><h3>Egypt's Great Pyramid: the 30-metre void</h3><p>A 60-second research-backed vertical pilot draft about the ScanPyramids discovery. It clearly separates the detected void from speculation about its purpose.</p><p><a href="pilot-great-pyramid-short.md">Read pilot script and fact ledger →</a></p></div></section>
+
+<section class="section" id="master-instructions">
+<h2>Master Instructions Tool</h2>
+<p>Ye mandatory production rules hain. Har documentary build se pehle pipeline in rules ko validate karegi. Rules ka source GitHub par version-controlled JSON file hai.</p>
+<div class="card">
+  <div class="top"><strong id="master-instructions-status">Loading mandatory rules…</strong><span class="tag">REQUIRED · ZERO BUDGET</span></div>
+  <div id="master-instructions-groups" class="grid"></div>
+  <p class="meta">Policy: 1080p minimum · Real 3D motion · Urdu / English / Hindi subtitles · narration mix target 2x · no paid tools · human approval before publishing.</p>
+  <p><a href="documentary-master-instructions.json" target="_blank" rel="noopener">Open full master instructions JSON →</a></p>
+</div>
+</section>
+<script>
+(async()=>{
+ const status=document.getElementById('master-instructions-status');
+ const root=document.getElementById('master-instructions-groups');
+ try{
+  const r=await fetch('documentary-master-instructions.json?t='+Date.now(),{cache:'no-store'});
+  if(!r.ok)throw Error('HTTP '+r.status);
+  const spec=await r.json();
+  root.innerHTML='';
+  for(const group of (spec.requirements||[])){
+   const card=document.createElement('div');card.className='card';
+   const heading=document.createElement('h3');heading.textContent=group.group;card.appendChild(heading);
+   const ul=document.createElement('ul');
+   for(const item of group.items||[]){const li=document.createElement('li');li.textContent=item;ul.appendChild(li)}
+   card.appendChild(ul);root.appendChild(card);
+  }
+  status.textContent='Master instructions loaded · '+(spec.version||'versioned')+' · mandatory for each build';
+ }catch(e){status.textContent='Master instructions could not load: '+e.message}
+})();
+</script>
+
 <footer>Zero-budget policy: no paid AI, subscriptions, credits, paid stock or paid services. Platform publishing depends on verified free access and free-tier limits. <br><a href="index.html">Return to existing studio dashboard →</a></footer>
 
 <section class="section" id="featured-preview">
