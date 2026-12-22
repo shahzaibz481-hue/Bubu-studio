@@ -5,10 +5,10 @@
  "country": "PK",
  "created": "2016-05-20T01:03:49Z",
  "stats": {
-  "viewCount": "10463",
+  "viewCount": "10495",
   "subscriberCount": "37",
   "hiddenSubscriberCount": false,
-  "videoCount": "52"
+  "videoCount": "54"
  },
  "status": {
   "privacyStatus": "public",
@@ -19,6 +19,38 @@
  "keywords": "\"kids cartoon\" \"nursery rhymes\" \"toddler learning\" \"baby songs\" \"colors for kids\" \"numbers for kids\" \"abc for kids\" \"funny cartoon\" \"learning videos for kids\" \"bubu toons\"",
  "banner": true,
  "videos": [
+  {
+   "id": "8G3O0MQA0Rs",
+   "title": "Bari Daud: Tohfa Tak \ud83c\udfc1 | Mishi Aur Bobo | Hindi Urdu Cartoon",
+   "published": "2026-12-22T05:00:13Z",
+   "duration": "PT3M45S",
+   "privacy": "public",
+   "upload": "processed",
+   "reject": null,
+   "publishAt": null,
+   "kids": true,
+   "views": 0,
+   "likes": 0,
+   "comments": 0,
+   "tags": 12,
+   "desc_len": 661
+  },
+  {
+   "id": "mNaScDK7nLw",
+   "title": "Kashti Ka Khazana \ud83d\uddfa\ufe0f | Mishi Aur Bobo | Hindi Urdu Cartoon",
+   "published": "2026-12-22T05:00:12Z",
+   "duration": "PT3M50S",
+   "privacy": "public",
+   "upload": "processed",
+   "reject": null,
+   "publishAt": null,
+   "kids": true,
+   "views": 0,
+   "likes": 0,
+   "comments": 0,
+   "tags": 12,
+   "desc_len": 691
+  },
   {
    "id": "ZfFOB9r04yc",
    "title": "Ghayab Seb! \ud83d\ude02 | Mishi Aur Bobo #shorts",
@@ -52,22 +84,6 @@
    "desc_len": 477
   },
   {
-   "id": "mNaScDK7nLw",
-   "title": "Kashti Ka Khazana \ud83d\uddfa\ufe0f | Mishi Aur Bobo | Hindi Urdu Cartoon",
-   "published": "2026-12-21T10:07:48Z",
-   "duration": "PT3M50S",
-   "privacy": "private",
-   "upload": "processed",
-   "reject": null,
-   "publishAt": "2026-12-22T05:00:00Z",
-   "kids": false,
-   "views": 0,
-   "likes": 0,
-   "comments": 0,
-   "tags": 12,
-   "desc_len": 691
-  },
-  {
    "id": "Wh0Omdua8_E",
    "title": "Gaari Ka Khazana \ud83d\uddfa\ufe0f | Mishi Aur Bobo | Hindi Urdu Cartoon",
    "published": "2026-12-21T05:00:18Z",
@@ -98,22 +114,6 @@
    "comments": 0,
    "tags": 12,
    "desc_len": 518
-  },
-  {
-   "id": "8G3O0MQA0Rs",
-   "title": "Bari Daud: Tohfa Tak \ud83c\udfc1 | Mishi Aur Bobo | Hindi Urdu Cartoon",
-   "published": "2026-12-20T10:14:39Z",
-   "duration": "PT3M45S",
-   "privacy": "private",
-   "upload": "processed",
-   "reject": null,
-   "publishAt": "2026-12-22T05:00:00Z",
-   "kids": false,
-   "views": 0,
-   "likes": 0,
-   "comments": 0,
-   "tags": 12,
-   "desc_len": 661
   },
   {
    "id": "HUWRTxj2XrQ",
@@ -205,7 +205,7 @@
    "reject": null,
    "publishAt": null,
    "kids": true,
-   "views": 724,
+   "views": 726,
    "likes": 0,
    "comments": 0,
    "tags": 12,
@@ -900,5 +900,5 @@
    "desc_len": 1222
   }
  ],
- "checked": "2026-12-22T04:52:22Z"
+ "checked": "2026-12-22T05:50:17Z"
 }
