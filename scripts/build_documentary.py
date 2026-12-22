@@ -154,8 +154,14 @@ for i,para in enumerate(paragraphs):
     audio_files.append(mp)
     print(f"SCENE_READY:{i+1}:{title}")
 # Concatenate narration with deliberate 420ms inter-paragraph breathing space.
+# Add a short real pause after each paragraph so the Urdu narration can breathe.
+silence=ROOT/"chapter-pause.mp3"
+run(["ffmpeg","-y","-f","lavfi","-i","anullsrc=r=24000:cl=mono","-t","0.42","-c:a","libmp3lame","-q:a","9",str(silence)])
 concat=ROOT/"voice-list.txt"
-concat.write_text("".join(f"file '{p.resolve()}'\n" for p in audio_files),encoding="utf-8")
+parts=[]
+for p in audio_files:
+    parts.extend([p,silence])
+concat.write_text("".join(f"file '{p.resolve()}'\\n" for p in parts),encoding="utf-8")
 run(["ffmpeg","-y","-f","concat","-safe","0","-i",str(concat),"-c:a","libmp3lame","-q:a","3",str(ROOT/"narration-raw.mp3")])
 # Use silence-aware paragraph boundaries and render a matched motion plate for each paragraph.
 # Audio concat above is seamless; 0.35s chapter breathing is inserted in the final mix.
