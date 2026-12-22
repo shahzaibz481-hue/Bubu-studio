@@ -28,13 +28,14 @@ jobs:
         run: |
           set -euo pipefail
           for attempt in 1 2 3; do
-            if sudo apt-get update && sudo apt-get install -y ffmpeg fonts-noto-core fonts-noto-extra fonts-dejavu-core; then
+            if sudo apt-get update && sudo apt-get install -y ffmpeg blender fonts-noto-core fonts-noto-extra fonts-dejavu-core; then
               break
             fi
             if [ "$attempt" -eq 3 ]; then echo "DEPENDENCY_INSTALL_FAILED" >&2; exit 1; fi
             sleep 15
           done
           ffmpeg -version | head -n 1
+          blender --version | head -n 1
       - name: Install Python dependencies with recovery retry
         shell: bash
         run: |
@@ -68,6 +69,28 @@ jobs:
           done
           echo "RENDER_FAILED_AFTER_RECOVERY" >&2
           exit 1
+      - name: Render true 3D animated documentary scenes in Blender
+        shell: bash
+        run: |
+          set -euo pipefail
+          blender --background --python scripts/render_documentary_3d.py -- docs/rendered 2>&1 | tee docs/rendered/blender-3d-render.log
+          python3 - <<'PY'
+          from pathlib import Path
+          import subprocess, json
+          root=Path('docs/rendered')
+          clips=sorted(root.glob('3d-chapter-*.mp4'))
+          voices=sorted(root.glob('voice-*.mp3'))
+          assert len(clips)==len(voices) and len(clips)>=9, (len(clips),len(voices))
+          listing=root/'3d-video-list.txt'
+          listing.write_text(''.join("file '{}'\\n".format(p.resolve()) for p in clips),encoding='utf-8')
+          visual=root/'true-3d-visuals.mp4'
+          subprocess.run(['ffmpeg','-y','-f','concat','-safe','0','-i',str(listing),'-c','copy',str(visual)],check=True)
+          audio=root/'narration-raw.mp3'
+          duration=float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',str(visual)],text=True).strip())
+          out=root/'great-pyramid-new-documentary.mp4'
+          subprocess.run(['ffmpeg','-y','-i',str(visual),'-i',str(audio),'-f','lavfi','-i',f'aevalsrc=0.045*sin(2*PI*55*t)+0.028*sin(2*PI*82.41*t)+0.018*sin(2*PI*110*t):s=48000:d={duration}','-filter_complex','[1:a]volume=2.0[voice];[2:a]lowpass=f=1200,volume=0.10,afade=t=in:st=0:d=4[music];[voice][music]amix=inputs=2:duration=first:dropout_transition=2,alimiter=limit=0.95[a]','-map','0:v:0','-map','[a]','-shortest','-c:v','copy','-c:a','aac','-b:a','192k','-movflags','+faststart',str(out)],check=True)
+          print('TRUE_3D_VIDEO_COMPOSED',out)
+          PY
       - name: Validate video, audio, subtitles and technical report
         shell: bash
         run: |
@@ -93,7 +116,8 @@ jobs:
           assert "-->" in srt and len(srt.strip()) > 100
           report=json.load(open("docs/rendered/new-documentary-technical-check.json",encoding="utf-8"))
           report["pipeline_status"]="technical_pass_pending_human_review"
-          report["visual_pipeline"]="original_motion_graphic_plates_not_true_3d_footage"
+          report["visual_pipeline"]="procedural_blender_animated_3d_scenes_with_camera_and_object_motion"
+          assert report.get("scene_count",0)>=9
           json.dump(report,open("docs/rendered/new-documentary-technical-check.json","w",encoding="utf-8"),ensure_ascii=False,indent=2)
           print("VALIDATION_PASS",round(duration,2),"seconds",v["width"],"x",v["height"])
           PY
@@ -105,11 +129,18 @@ jobs:
           q=Path("docs/documentary-queue.json")
           data=json.loads(q.read_text(encoding="utf-8")) if q.exists() else {"version":1,"items":[]}
           check=json.loads(Path("docs/rendered/new-documentary-technical-check.json").read_text(encoding="utf-8"))
+          old=data.get("items",[])
+          archived=data.setdefault("archived",[])
+          for x in old:
+            if x.get("id") != "great-pyramid-true-3d-review-20261222":
+              x["status"]="superseded_not_approved"
+              x["published"]=False
+              archived.append(x)
           item={
-            "id":"great-pyramid-sequential-review-20261222",
+            "id":"great-pyramid-true-3d-review-20261222",
             "title":"مصر کا عظیم اہرام: ثبوت، تعمیر اور پوشیدہ راستے",
             "category":"History & Civilizations",
-            "description":"Automated sequential build with technical validation. Visuals are motion-graphic plates, not true 3D footage. Watch-through and owner approval required.",
+            "description":"Procedural Blender-rendered 3D animated scenes with camera and object movement, 1080p, Urdu neural narration at 2x mix level, low background music and timed Urdu subtitles. Technical validation only; owner watch-through and approval required.",
             "video":"docs/rendered/great-pyramid-new-documentary.mp4",
             "captions":"docs/rendered/great-pyramid-new-ur.srt",
             "script":"docs/pilot-great-pyramid-voice-ur.txt",
@@ -120,7 +151,7 @@ jobs:
             "published":False,
             "human_review_required":True
           }
-          data["items"]=[x for x in data.get("items",[]) if x.get("id")!="great-pyramid-sequential-review-20261222"]
+          data["items"]=[x for x in data.get("items",[]) if x.get("id")!="great-pyramid-true-3d-review-20261222"]
           data["items"].append(item)
           q.write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
           PY
@@ -128,7 +159,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/rendered/great-pyramid-new-documentary.mp4 docs/rendered/great-pyramid-new-ur.srt docs/rendered/new-documentary-technical-check.json docs/documentary-queue.json
+          git add docs/rendered/great-pyramid-new-documentary.mp4 docs/rendered/great-pyramid-new-ur.srt docs/rendered/new-documentary-technical-check.json docs/documentary-queue.json docs/rendered/blender-3d-render.log
           git commit -m "Build and validate documentary review output" || echo "No changes to commit"
           git push origin HEAD:documentary-review-build-2026-12-21
       - name: Upload logs and technical diagnostics
