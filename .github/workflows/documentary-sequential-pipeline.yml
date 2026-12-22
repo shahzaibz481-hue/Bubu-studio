@@ -1,0 +1,142 @@
+name: Documentary Sequential Recovery Pipeline
+on:
+  workflow_dispatch:
+  push:
+    branches: [documentary-review-build-2026-12-21]
+    paths:
+      - "docs/pilot-great-pyramid-voice-ur.txt"
+      - "scripts/build_documentary.py"
+      - ".github/workflows/documentary-sequential-pipeline.yml"
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: documentary-sequential-pipeline
+  cancel-in-progress: false
+jobs:
+  documentary:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - name: Checkout documentary branch only
+        uses: actions/checkout@v4
+        with:
+          ref: documentary-review-build-2026-12-21
+          fetch-depth: 0
+      - name: Install system render dependencies with retry
+        shell: bash
+        run: |
+          set -euo pipefail
+          for attempt in 1 2 3; do
+            if sudo apt-get update && sudo apt-get install -y ffmpeg fonts-noto-core fonts-noto-extra fonts-dejavu-core; then
+              break
+            fi
+            if [ "$attempt" -eq 3 ]; then echo "DEPENDENCY_INSTALL_FAILED" >&2; exit 1; fi
+            sleep 15
+          done
+          ffmpeg -version | head -n 1
+      - name: Install Python dependencies with recovery retry
+        shell: bash
+        run: |
+          set -euo pipefail
+          for attempt in 1 2 3; do
+            if python3 -m pip install --user --break-system-packages --upgrade edge-tts pillow numpy; then
+              break
+            fi
+            if [ "$attempt" -eq 3 ]; then echo "PYTHON_DEPENDENCY_INSTALL_FAILED" >&2; exit 1; fi
+            python3 -m pip cache purge || true
+            sleep 15
+          done
+      - name: Render documentary, retry once after clean recovery
+        shell: bash
+        env:
+          URDU_VOICE: ur-PK-AsadNeural
+        run: |
+          set -uo pipefail
+          mkdir -p docs/rendered
+          for attempt in 1 2; do
+            echo "DOCUMENTARY_RENDER_ATTEMPT=$attempt"
+            if python3 scripts/build_documentary.py 2>&1 | tee "docs/rendered/render-attempt-$attempt.log"; then
+              exit 0
+            fi
+            if [ "$attempt" -eq 1 ]; then
+              echo "Render failed. Applying safe recovery: reinstall dependencies and clear only temporary scene/motion files."
+              python3 -m pip install --user --break-system-packages --upgrade --force-reinstall edge-tts pillow numpy
+              rm -f docs/rendered/scene-*.png docs/rendered/motion-*.mp4 docs/rendered/video-list.txt docs/rendered/voice-list.txt
+              sleep 10
+            fi
+          done
+          echo "RENDER_FAILED_AFTER_RECOVERY" >&2
+          exit 1
+      - name: Validate video, audio, subtitles and technical report
+        shell: bash
+        run: |
+          set -euo pipefail
+          VIDEO=docs/rendered/great-pyramid-new-documentary.mp4
+          SRT=docs/rendered/great-pyramid-new-ur.srt
+          CHECK=docs/rendered/new-documentary-technical-check.json
+          test -s "$VIDEO"
+          test -s "$SRT"
+          test -s "$CHECK"
+          python3 - <<'PY'
+          import json, subprocess
+          p="docs/rendered/great-pyramid-new-documentary.mp4"
+          d=json.loads(subprocess.check_output(["ffprobe","-v","error","-show_streams","-show_format","-of","json",p]))
+          v=next(s for s in d["streams"] if s["codec_type"]=="video")
+          a=next(s for s in d["streams"] if s["codec_type"]=="audio")
+          duration=float(d["format"]["duration"])
+          assert (v["width"],v["height"]) == (1920,1080), (v.get("width"),v.get("height"))
+          assert a.get("codec_name") == "aac", a.get("codec_name")
+          assert duration >= 60, duration
+          subprocess.run(["ffmpeg","-v","error","-i",p,"-f","null","-"],check=True)
+          srt=open("docs/rendered/great-pyramid-new-ur.srt",encoding="utf-8").read()
+          assert "-->" in srt and len(srt.strip()) > 100
+          report=json.load(open("docs/rendered/new-documentary-technical-check.json",encoding="utf-8"))
+          report["pipeline_status"]="technical_pass_pending_human_review"
+          report["visual_pipeline"]="original_motion_graphic_plates_not_true_3d_footage"
+          json.dump(report,open("docs/rendered/new-documentary-technical-check.json","w",encoding="utf-8"),ensure_ascii=False,indent=2)
+          print("VALIDATION_PASS",round(duration,2),"seconds",v["width"],"x",v["height"])
+          PY
+      - name: Add unapproved private review item to documentary queue
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          q=Path("docs/documentary-queue.json")
+          data=json.loads(q.read_text(encoding="utf-8")) if q.exists() else {"version":1,"items":[]}
+          check=json.loads(Path("docs/rendered/new-documentary-technical-check.json").read_text(encoding="utf-8"))
+          item={
+            "id":"great-pyramid-sequential-review-20261222",
+            "title":"مصر کا عظیم اہرام: ثبوت، تعمیر اور پوشیدہ راستے",
+            "category":"History & Civilizations",
+            "description":"Automated sequential build with technical validation. Visuals are motion-graphic plates, not true 3D footage. Watch-through and owner approval required.",
+            "video":"docs/rendered/great-pyramid-new-documentary.mp4",
+            "captions":"docs/rendered/great-pyramid-new-ur.srt",
+            "script":"docs/pilot-great-pyramid-voice-ur.txt",
+            "technical_check":"docs/rendered/new-documentary-technical-check.json",
+            "resolution":"1920x1080",
+            "duration_seconds":check["duration_seconds"],
+            "status":"needs_review",
+            "published":False,
+            "human_review_required":True
+          }
+          data["items"]=[x for x in data.get("items",[]) if x.get("id")!="great-pyramid-sequential-review-20261222"]
+          data["items"].append(item)
+          q.write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          PY
+      - name: Commit validated review build to documentary branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/rendered/great-pyramid-new-documentary.mp4 docs/rendered/great-pyramid-new-ur.srt docs/rendered/new-documentary-technical-check.json docs/documentary-queue.json
+          git commit -m "Build and validate documentary review output" || echo "No changes to commit"
+          git push origin HEAD:documentary-review-build-2026-12-21
+      - name: Upload logs and technical diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: documentary-pipeline-diagnostics
+          path: |
+            docs/rendered/render-attempt-*.log
+            docs/rendered/new-documentary-technical-check.json
+          if-no-files-found: ignore
