@@ -514,6 +514,41 @@ def sp_shapes(s):
           fx=[[0.3, "confetti", 0.5, 0.3]], boost=True)
 
 
+def sp_brave(s):
+    """22 Dec: Munna is scared of the big slide; Mama holds her hand and they count to three; she slides, and folds her arms
+    proudly (the official picture's pose): I did it! Courage, one small try."""
+    s.category = "courage"
+    s.title = dict(roman="Bahadur Munna!", hi="बहादुर मुन्ना!", ur="بہادر منا!", thumb="DAR GAYI?!")
+    s.add([N("पार्क की सबसे बड़ी स्लाइड! मुन्ना ऊपर तो चढ़ गई... पर नीचे देख के काँपने लगी!", "پارک کی سب سے بڑی سلائیڈ! منا اوپر تو چڑھ گئی... پر نیچے دیکھ کے کانپنے لگی!", who="munna", act="shiver")],
+          bg="park", trans="none", cam={"zoom": [1.12, 1.0], "focus": [0.5, 0.6]}, sfx=[[0.4, "boing"]])
+    s.add([N("मामा बोला, डरो मत! मैं नीचे खड़ा हूँ। चलो, एक, दो...", "ماما بولا، ڈرو مت! میں نیچے کھڑا ہوں۔ چلو، ایک، دو...", who="mama", act="wave"),
+           N("तीन! वीईईई!", "تین! ویییی!", who="munna", act="jump")],
+          bg="park", sfx=[[3.0, "whoosh"]], fx=[[3.2, "stars", 0.5, 0.4]])
+    s.add([N("मुन्ना ने हाथ बाँधे और मुस्कुराई, देखा? मैंने कर दिखाया!", "منا نے ہاتھ باندھے اور مسکرائی، دیکھا؟ میں نے کر دکھایا!", who="munna", act="proud"),
+           N("मामा ने ताली बजाई, शाबाश बहादुर मुन्ना!", "ماما نے تالی بجائی، شاباش بہادر منا!", who="mama", act="clap")],
+          bg="park", shot="two", sfx=[[0.3, "tada"]], fx=[[0.4, "confetti", 0.5, 0.3]], boost=True)
+    s.moral = ("डर लगे, तो भी एक छोटी सी कोशिश करो! आपने पहली बार क्या किया था?", "ڈر لگے، تو بھی ایک چھوٹی سی کوشش کرو! آپ نے پہلی بار کیا کیا تھا؟")
+    s.add([N(*s.moral, who="munna", act="proud")], bg="park", fx=[[0.3, "hearts", 0.5, 0.4]])
+
+
+def sp_please(s):
+    """22 Dec: Mama wants Munna's toy and just says 'give it!'; she folds her arms: first the magic word! Please and thank you."""
+    s.category = "manners"
+    V = info(s.thing)
+    s.title = dict(roman="Jadoo Ka Lafz!", hi="जादू का शब्द!", ur="جادو کا لفظ!", thumb="JADOO KA LAFZ?")
+    bg = s.r.choice(OUT + IN)
+    s.add([N("मुन्ना {T} से खेल रही थी। मामा बोला, मुझे दो! अभी दो!", "منا {T} سے کھیل رہی تھی۔ ماما بولا، مجھے دو! ابھی دو!", who="mama", act="jump")],
+          bg=bg, props=[tp(s, 0.4, size=0.11, held_by="munna")], trans="none", sfx=[[0.3, "boing"]])
+    s.add([N("मुन्ना ने हाथ बाँध लिए। पहले जादू का शब्द बोलो!", "منا نے ہاتھ باندھ لیے۔ پہلے جادو کا لفظ بولو!", who="munna", act="proud"),
+           N("मामा सोच में पड़ गया... अबरा का डबरा?", "ماما سوچ میں پڑ گیا... ابرا کا ڈبرا؟", who="mama", act="nod")],
+          bg=bg, props=[tp(s, 0.4, size=0.11)], sfx=[[3.6, "giggle"]])
+    s.add([N("मुन्ना हँसी, नहीं! प्लीज़! मामा मुस्कुराया, प्लीज़ मुन्ना!", "منا ہنسی، نہیں! پلیز! ماما مسکرایا، پلیز منا!", who="munna", act="laugh"),
+           N("और मुन्ना ने ख़ुशी से दे दिया। मामा बोला, शुक्रिया!", "اور منا نے خوشی سے دے دیا۔ ماما بولا، شکریہ!", who="mama", act="clap")],
+          bg=bg, props=[tp(s, 0.6, size=0.11, start=2.8, motion="bounce")], sfx=[[2.8, "twinkle"]], fx=[[3.0, "sparkles", 0.5, 0.4]], boost=True)
+    s.moral = ("जादू के दो शब्द: प्लीज़ और शुक्रिया! आप आज किसे बोलोगे?", "جادو کے دو لفظ: پلیز اور شکریہ! آپ آج کسے بولو گے؟")
+    s.add([N(*s.moral, who="mama", act="proud")], bg=bg, props=[tp(s, 0.5, size=0.11)], fx=[[0.3, "hearts", 0.5, 0.4]])
+
+
 SHORT_PATTERNS = {"lost": (sp_lost, TOYS + ["star"]), "share": (sp_share, TOYS), "count": (sp_count, FOOD + ["star", "flower", "balloon", "ball", "car"]),
                   "broken": (sp_broken, ["car", "train", "boat", "plane", "xylophone", "crown", "truck", "bus"]), "magic": (sp_magic, TOYS + SKY),
                   "stuck": (sp_stuck, ["ball", "kite", "balloon", "yoyo", "crown", "plane"]), "gift": (sp_gift, TOYS + FOOD),
@@ -528,7 +563,8 @@ SHORT_PATTERNS = {"lost": (sp_lost, TOYS + ["star"]), "share": (sp_share, TOYS),
                   "guess": (sp_guess, ["ball", "star", "flower"]),
                   "castle": (sp_castle, ["crown"]), "slide": (sp_slide, ["ball"]),
                   "echo": (sp_echo, ["star"]), "hide": (sp_hide, ["ball"]),
-                  "brush": (sp_brush, ["star"]), "shapes": (sp_shapes, ["ball"])}
+                  "brush": (sp_brush, ["star"]), "shapes": (sp_shapes, ["ball"]),
+                  "brave": (sp_brave, ["ball"]), "please": (sp_please, ["ball", "car", "crown", "train", "yoyo", "kite"])}
 ANIMAL_SHORTS = {"animal", "hiccup", "box"}  # Shorts whose key carries an animal: gen:<pattern>:<thing>:<animal>
 MINI_SHORTS = {"box", "kite", "guess"}  # Dec 14: 40-70 s mini stories / games (the others are 20-35 s micro stories)
 

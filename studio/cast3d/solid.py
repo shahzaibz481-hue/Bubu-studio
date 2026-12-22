@@ -33,6 +33,33 @@ def load(p):
     return np.asarray(Image.open(p).convert("RGBA")).astype(np.float32) / 255
 
 
+RICH = {"munna": ((300, 348), 1.22, .97), "mama": ((200, 236), 1.14, .96)}  # hue range (degrees), saturation x, value x
+
+
+def richer(a, key):
+    """22 Dec: the dress's pink and the hoodie's blue as deep as in the official picture (the render came out paler: pink
+    246/140/178 against the picture's 252/121/175, blue 15/102/210 against 8/80/200). Only strongly coloured pixels of that
+    hue are touched: skin, lips, cheeks, white lace and hair stay as painted."""
+    (h0, h1), ks, kv = RICH[key]
+    rgb = np.clip(a[..., :3], 0, 1)
+    mx, mn = rgb.max(-1), rgb.min(-1)
+    c = mx - mn
+    r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]
+    safe = np.where(c > 1e-6, c, 1)
+    h = np.where(mx == r, ((g - b) / safe) % 6, np.where(mx == g, (b - r) / safe + 2, (r - g) / safe + 4)) * 60
+    s = np.where(mx > 1e-6, c / np.maximum(mx, 1e-6), 0)
+    edge = 14.0
+    k = np.clip((h - h0 + edge) / edge, 0, 1) * np.clip((h1 + edge - h) / edge, 0, 1) * np.clip((s - .18) / .15, 0, 1)
+    s2 = np.clip(s * (1 + (ks - 1) * k), 0, 1)
+    v2 = mx * (1 + (kv - 1) * k)
+    # back to rgb keeping the hue: every channel keeps its place between min and max
+    t = np.where(c[..., None] > 1e-6, (rgb - mn[..., None]) / safe[..., None], 0)
+    mn2 = v2 * (1 - s2)
+    out = a.copy()
+    out[..., :3] = mn2[..., None] + t * (v2 - mn2)[..., None]
+    return out
+
+
 def bleed(a, drop=None, rim=2):
     """Colours carried outward over the transparent part, so the surface never picks up the backdrop at an outline."""
     m = nd.binary_erosion(a[..., 3] > 0.9, iterations=rim)

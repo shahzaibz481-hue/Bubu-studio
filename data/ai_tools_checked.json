@@ -333,6 +333,42 @@
    "what": "Speechma (Android app)",
    "cost": "free download",
    "owner_needs": "nothing (not proposed)"
+  },
+  {
+   "name": "Audar TTS V1 Flash / Turbo (audarai)",
+   "verdict": "not proposed: Arabic and English only (no Urdu, no Hindi), adult voices only; its cloning needs a real voice",
+   "source": "https://huggingface.co/audarai/Audar-TTS-V1-Flash",
+   "checked": "2026-12-22",
+   "what": "Audar TTS V1 Flash / Turbo (audarai)",
+   "cost": "free open weights (AudarAI Open License, commercial use allowed)",
+   "owner_needs": "nothing (not proposed)"
+  },
+  {
+   "name": "ML Motion Inbetweener (Maya/Blender add-on, Dec 2026)",
+   "verdict": "not proposed: model weights CC BY-NC 4.0 (non-commercial; the channel is meant to earn), needs a standard humanoid rig (Rigify/Mixamo) and a graphics card on Windows; our children have their own code skeleton",
+   "source": "https://www.cgchannel.com/2026/12/ml-motion-inbetweener-is-a-free-ai-inbetweener-for-maya-and-blender/",
+   "checked": "2026-12-22",
+   "what": "ML Motion Inbetweener (Maya/Blender add-on, Dec 2026)",
+   "cost": "free",
+   "owner_needs": "nothing (not proposed)"
+  },
+  {
+   "name": "NVIDIA Kimodo (text to motion) and kimodo.cpp",
+   "verdict": "not proposed: made for NVIDIA cards (3-17 GB of card memory; our free GitHub machines have none), its own adult skeletons (SOMA, SMPL-X); one model under the R&D-only licence",
+   "source": "https://raw.githubusercontent.com/nv-tlabs/kimodo/58e781898b3d7e328a676a75d3e338c45dce3ad9/README.md",
+   "checked": "2026-12-22",
+   "what": "NVIDIA Kimodo (text to motion) and kimodo.cpp",
+   "cost": "free code (Apache-2.0), weights under NVIDIA licences",
+   "owner_needs": "nothing (not proposed)"
+  },
+  {
+   "name": "NVIDIA Magpie TTS Multilingual 357M",
+   "verdict": "not proposed: Hindi but no Urdu, adult voices only (four of five are NVIDIA's own), made for NVIDIA cards",
+   "source": "https://huggingface.co/nvidia/magpie_tts_multilingual_357m",
+   "checked": "2026-12-22",
+   "what": "NVIDIA Magpie TTS Multilingual 357M",
+   "cost": "free (NVIDIA Open Model License, commercial allowed)",
+   "owner_needs": "nothing (not proposed)"
   }
  ]
 }
