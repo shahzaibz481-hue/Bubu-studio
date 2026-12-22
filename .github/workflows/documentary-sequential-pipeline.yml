@@ -197,8 +197,7 @@ jobs:
           report["duration_seconds"]=round(duration,3)
           report["pipeline_status"]="technical_pass_pending_human_visual_factual_and_rights_review"
           report["published"]=False
-          report_path.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"
-",encoding="utf-8")
+          report_path.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
           print("FINAL_TECHNICAL_VALIDATION_PASS",round(duration,2),"seconds")
           PY
 
@@ -239,8 +238,7 @@ jobs:
             "factual_review_status":"pending_owner_review",
             "rights_review_status":"pending_owner_review"
           })
-          q.write_text(json.dumps(data,ensure_ascii=False,indent=2)+"
-",encoding="utf-8")
+          q.write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
           print("QUEUE_ITEM_READY_UNAPPROVED",item_id)
           PY
 
