@@ -1,0 +1,111 @@
+{
+  "version": "1.0.0",
+  "title": "Documentary Master Instructions",
+  "purpose": "Mandatory production rules applied before every documentary build.",
+  "policy": {
+    "zero_budget": true,
+    "paid_ai_allowed": false,
+    "subscriptions_allowed": false,
+    "paid_api_credits_allowed": false,
+    "paid_stock_or_services_allowed": false,
+    "human_approval_required": true,
+    "auto_publish": false,
+    "preserve_cartoon_automation": true,
+    "apply_only_to": "documentary-review-build-2026-12-21"
+  },
+  "visual": {
+    "style": "realistic_cinematic_3d",
+    "minimum_resolution": "1920x1080",
+    "target_resolution": "4K_when_free_and_feasible",
+    "require_true_3d_motion": true,
+    "disallow_still_image_zoom_as_3d": true,
+    "require_camera_and_subject_motion": true,
+    "require_sharp_clear_frames": true,
+    "require_rich_natural_colour": true,
+    "require_dynamic_angles_and_scene_changes": true,
+    "use_maps_timelines_graphs_and_numeric_infographics_when_relevant": true
+  },
+  "story": {
+    "strong_opening_hook": true,
+    "clear_story_arc": true,
+    "evidence_led_factual_storytelling": true,
+    "natural_narration_flow": true,
+    "emotional_pacing_and_satisfying_ending": true
+  },
+  "audio": {
+    "voice_volume_multiplier": 2,
+    "background_music_gain": 0.1,
+    "require_voice_music_balance": true,
+    "scene_matched_sound_effects_when_free_assets_available": true
+  },
+  "subtitles": {
+    "available_languages": [
+      "ur",
+      "en",
+      "hi"
+    ],
+    "default_language": "ur",
+    "language_selector_required": true
+  },
+  "quality_gates": {
+    "full_video_decode_check": true,
+    "audio_stream_check": true,
+    "subtitle_file_check_for_all_languages": true,
+    "resolution_check": true,
+    "visual_frame_review_required": true,
+    "factual_source_review_required": true,
+    "rights_review_required": true,
+    "failed_checks_block_review_queue": true
+  },
+  "publishing": {
+    "only_after_explicit_human_approval": true,
+    "never_publish_unapproved_video": true,
+    "platform_specific_metadata_when_publishing": true,
+    "respect_free_tier_limits": true
+  },
+  "requirements": [
+    {
+      "group": "Visual quality",
+      "items": [
+        "Realistic cinematic 3D scenes, not static-image zooms",
+        "Minimum 1080p, with 4K only when freely feasible",
+        "Sharp, clear frames with natural colour and clean lighting",
+        "Visible camera movement, subject movement, dynamic angles and scene changes",
+        "Use relevant maps, timelines, graphs and numerical facts"
+      ]
+    },
+    {
+      "group": "Story and narration",
+      "items": [
+        "Strong opening hook and clear story progression",
+        "Evidence-led facts with speculation clearly labelled",
+        "Natural Urdu/Hindi storytelling with emotion, pauses and smooth flow",
+        "A meaningful reveal and satisfying ending"
+      ]
+    },
+    {
+      "group": "Sound",
+      "items": [
+        "Narration mix target is 2x; verify it remains clear and undistorted",
+        "Background music stays balanced below narration",
+        "Add scene-matched sound effects when free resources are available"
+      ]
+    },
+    {
+      "group": "Subtitles",
+      "items": [
+        "Provide Urdu, English and Hindi subtitle tracks",
+        "Dashboard must let the viewer switch subtitle language"
+      ]
+    },
+    {
+      "group": "Approval and budget",
+      "items": [
+        "Run technical, visual, factual and rights checks before review",
+        "Show the complete video in the dashboard preview player",
+        "Never publish without explicit approval of that exact video",
+        "Use only free tools and free-tier capabilities; no paid AI, subscriptions or credits"
+      ]
+    }
+  ]
+}
