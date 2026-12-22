@@ -171,6 +171,11 @@ run(["ffmpeg","-y","-f","concat","-safe","0","-i",str(concat),"-c:a","libmp3lame
 # Use silence-aware paragraph boundaries and render a matched motion plate for each paragraph.
 # Audio concat above is seamless; 0.35s chapter breathing is inserted in the final mix.
 audio=ROOT/"narration-raw.mp3"; total=duration(audio)
+# The sequential workflow uses this script only to create narration assets.
+# Skip the rejected still-plate render; Blender owns the final true-3D visuals.
+if os.environ.get("DOCUMENTARY_AUDIO_ONLY") == "1":
+    print("NARRATION_ASSETS_READY_FOR_TRUE_3D_RENDER", flush=True)
+    raise SystemExit(0)
 lengths=[duration(p) for p in audio_files]
 segments=[]
 for i,(img,secs) in enumerate(zip(scene_files,lengths)):
