@@ -8,6 +8,7 @@ on:
       - "scripts/build_documentary.py"
       - "scripts/render_documentary_3d.py"
       - "scripts/translate_subtitles.py"
+      - "docs/documentary-master-instructions.json"
       - ".github/workflows/documentary-sequential-pipeline.yml"
 permissions:
   contents: write
@@ -25,6 +26,27 @@ jobs:
         with:
           ref: documentary-review-build-2026-12-21
           fetch-depth: 0
+      - name: Validate mandatory documentary master instructions
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path("docs/documentary-master-instructions.json")
+          assert p.is_file(), "MASTER_INSTRUCTIONS_MISSING"
+          s=json.loads(p.read_text(encoding="utf-8"))
+          assert s.get("policy",{}).get("zero_budget") is True
+          assert s.get("policy",{}).get("paid_ai_allowed") is False
+          assert s.get("policy",{}).get("human_approval_required") is True
+          assert s.get("policy",{}).get("auto_publish") is False
+          assert s.get("visual",{}).get("minimum_resolution") == "1920x1080"
+          assert s.get("visual",{}).get("require_true_3d_motion") is True
+          assert s.get("subtitles",{}).get("available_languages") == ["ur","en","hi"]
+          assert s.get("publishing",{}).get("never_publish_unapproved_video") is True
+          assert len(s.get("requirements",[])) >= 4
+          print("MASTER_INSTRUCTIONS_VALIDATED",s.get("version"))
+          PY
       - name: Install system render dependencies with retry
         shell: bash
         run: |
