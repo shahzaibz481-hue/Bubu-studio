@@ -14,7 +14,7 @@ permissions:
   contents: write
   actions: read
 concurrency:
-  group: documentary-sequential-pipeline
+  group: documentary-sequential-pipeline-v2
   cancel-in-progress: false
 jobs:
   documentary:
@@ -77,6 +77,7 @@ jobs:
         shell: bash
         env:
           URDU_VOICE: ur-PK-AsadNeural
+          DOCUMENTARY_AUDIO_ONLY: '1'
         run: |
           set -uo pipefail
           mkdir -p docs/rendered
