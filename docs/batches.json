@@ -111,6 +111,22 @@
    "fb_links": {
     "short1": "https://facebook.com/1873414637189576",
     "short2": "https://facebook.com/2269592520573110"
+   },
+   "tt_links": {
+    "main": "scheduled:50a46f4f-937c-4060-9b27-10784684254c",
+    "short1": "scheduled:ddf1c5d6-175c-48cd-ad74-d83d8f1f357c",
+    "short2": "scheduled:6cc12331-3d89-44ec-b427-9a3c4de3515c",
+    "tiktok1": "scheduled:80056990-a714-4ca1-9c95-61a72aacbfd7",
+    "tiktok2": "scheduled:c4da690a-1c37-40d0-9932-d8b294ed57f9",
+    "tiktok3": "scheduled:b62726ad-b4a2-4351-917b-336cd8ba818d",
+    "tiktok4": "scheduled:c36c26bf-4441-4356-bf52-a38431dff727"
+   },
+   "ig_links": {
+    "short1": "https://www.instagram.com/reel/DhPzkGVvlDT/",
+    "short2": "https://www.instagram.com/reel/DhPzp3TtJlW/"
+   },
+   "ig_errors": {
+    "main": "file 245 MB, over the 100 MB Instagram limit in vidIQ"
    }
   },
   {
@@ -230,6 +246,13 @@
    "ig_links": {
     "short1": "https://www.instagram.com/reel/DhNOqLAwRqV/",
     "short2": "https://www.instagram.com/reel/DhNOwOsh7cc/"
+   },
+   "links": {
+    "main": "https://www.youtube.com/watch?v=qoAJIvLEKlw",
+    "short1": "https://www.youtube.com/watch?v=V78IpHlgMT4"
+   },
+   "ig_errors": {
+    "main": "file 149 MB, over the 100 MB Instagram limit in vidIQ"
    }
   },
   {
@@ -244,7 +267,7 @@
     "tiktok3": "munna-lost-plane-3",
     "tiktok4": "munna-animal-apple-elephant-104"
    },
-   "status": "approved",
+   "status": "published",
    "thumb": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261220/thumb.jpg",
    "sheet": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261220/review.png",
    "topics": {
@@ -340,11 +363,11 @@
    "tt_links": {
     "main": "scheduled:2521363a-2ccb-4d84-ae13-b807c68ad231",
     "short1": "scheduled:457c4937-ff48-49f0-b29a-6b0726816261",
-    "short2": "scheduled:9dd62508-7407-4fb1-a354-2b1e60b7b7ef",
+    "short2": "https://www.tiktok.com/@bubutoonss/video/7721780169140112660",
     "tiktok1": "scheduled:0ae0e579-7f63-4c9b-951d-e018347610d3",
-    "tiktok2": "scheduled:427ea486-6cf8-4bdd-8a5a-abc438eaa464",
-    "tiktok3": "scheduled:10ac3d9d-7b47-496d-9b86-9a7b3f46975c",
-    "tiktok4": "scheduled:7976cccc-f7e5-4f34-8368-0d73cb65637a"
+    "tiktok2": "https://www.tiktok.com/@bubutoonss/video/7721757307511524629",
+    "tiktok3": "https://www.tiktok.com/@bubutoonss/video/7721772988592409876",
+    "tiktok4": "https://www.tiktok.com/@bubutoonss/video/7721788192046763284"
    },
    "ig_links": {
     "short1": "https://www.instagram.com/reel/DhKqmHVhT0e/",
@@ -355,7 +378,8 @@
    },
    "links": {
     "main": "https://www.youtube.com/watch?v=mNaScDK7nLw",
-    "short1": "https://www.youtube.com/watch?v=KSNHECTcuQc"
+    "short1": "https://www.youtube.com/watch?v=KSNHECTcuQc",
+    "short2": "https://www.youtube.com/watch?v=NNKjZuEhbDE"
    }
   },
   {
