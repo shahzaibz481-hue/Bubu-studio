@@ -212,7 +212,11 @@ jobs:
             "duration_seconds":check["duration_seconds"],
             "status":"needs_review",
             "published":False,
-            "human_review_required":True
+            "human_review_required":True,
+            "master_instructions":"docs/documentary-master-instructions.json",
+            "master_instructions_version":"1.0.0",
+            "visual_review_status":"pending_owner_watchthrough",
+            "factual_review_status":"pending_owner_review"
           }
           data["items"]=[x for x in data.get("items",[]) if x.get("id")!="great-pyramid-true-3d-review-20261222"]
           data["items"].append(item)
