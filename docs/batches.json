@@ -19,7 +19,7 @@
     "tiktok3": "munna-healthy-orange_fruit-23",
     "tiktok4": "munna-lost-star-124"
    },
-   "status": "waiting",
+   "status": "approved",
    "thumb": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261222/thumb.jpg",
    "sheet": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261222/review.png",
    "topics": {
@@ -107,6 +107,10 @@
    },
    "why": {
     "main": "Munna & Mama: treasure-hunt"
+   },
+   "fb_links": {
+    "short1": "https://facebook.com/1873414637189576",
+    "short2": "https://facebook.com/2269592520573110"
    }
   },
   {
