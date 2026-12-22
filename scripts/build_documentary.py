@@ -34,7 +34,7 @@ titles=[
 ("BEYOND THE MYTH","WHAT THE EVIDENCE CAN AND CANNOT SAY","evidence"),
 ("HUMAN INGENUITY","THE STORY IS STILL UNFOLDING","final")
 ]
-palette=[(12,24,44),(22,30,58),(18,45,65),(14,53,67),(49,37,54),(35,38,67),(22,39,59),(44,31,57),(15,55,64),(32,43,56),(20,42,53)]
+palette=[(18,45,92),(38,34,105),(8,91,112),(9,104,92),(112,49,74),(52,61,132),(18,78,112),(92,45,112),(7,104,112),(48,76,105),(24,91,88)]
 def wrap(draw,txt,f,maxw):
     words=txt.split(); lines=[]; line=""
     for word in words:
@@ -48,10 +48,15 @@ def wrap(draw,txt,f,maxw):
 def make_scene(i,title,subtitle,kind):
     base=Image.new("RGB",(W,H)); pix=base.load()
     c=palette[i%len(palette)]
+    warm=(255,176,92); cool=(82,194,226)
     for y in range(H):
         t=y/H
-        col=tuple(int(c[k]*(1-t*.52)+([230,145,74][k] if k==0 else [117,76,115][k-1])*(t*.52)) for k in range(3))
-        for x in range(W): pix[x,y]=col
+        for x in range(W):
+            # Brighter two-tone cinematic gradient with a soft upper-left key light.
+            glow=max(0.0,1.0-math.sqrt(((x-330)/1150)**2+((y-130)/850)**2))
+            mix=min(1.0,t*.34+glow*.24)
+            target=tuple(int(warm[k]*(1-mix)+cool[k]*mix) for k in range(3))
+            pix[x,y]=tuple(min(255,int(c[k]*(1-t*.30)+target[k]*(t*.30)+glow*28)) for k in range(3))
     d=ImageDraw.Draw(base,"RGBA")
     # Subtle cinematic grid, particles and vignette.
     for x in range(0,W,96): d.line((x,0,x,H),fill=(255,255,255,13),width=1)
@@ -136,11 +141,11 @@ def make_scene(i,title,subtitle,kind):
         d.text((95,570+j*42),line,font=font(27),fill=(235,222,199,255))
     d.rounded_rectangle((90,880,850,940),radius=18,fill=(0,0,0,70))
     d.text((120,895),"RESEARCH-LED  •  VISUAL EXPLAINER  •  URDU",font=font(19,True),fill=white)
-    # vignette
-    overlay=Image.new("L",(W,H),0); od=ImageDraw.Draw(overlay)
-    od.rectangle((0,0,W,H),fill=80)
-    overlay=overlay.filter(ImageFilter.GaussianBlur(100))
-    base=Image.composite(base,Image.new("RGB",(W,H),(0,0,0)),overlay.point(lambda p:int(p*.35)))
+    # Keep the frame luminous: no heavy dark vignette over the colours.
+    light=Image.new("RGBA",(W,H),(0,0,0,0)); ld=ImageDraw.Draw(light)
+    ld.ellipse((1120,70,1800,760),fill=(255,190,105,28))
+    light=light.filter(ImageFilter.GaussianBlur(110))
+    base=Image.alpha_composite(base.convert("RGBA"),light).convert("RGB")
     out=ROOT/f"scene-{i+1:02d}.png"; base.save(out,optimize=True); return out
 
 # Neural Urdu voice, one paragraph per scene. Small pauses make phrasing breathe.
@@ -172,9 +177,9 @@ for i,(img,secs) in enumerate(zip(scene_files,lengths)):
     out=ROOT/f"motion-{i+1:02d}.mp4"
     frames=max(48,int((secs+.35)*24))
     # Gentle push-in / lateral drift. Each chapter has its own bespoke infographic plate.
-    zoom="min(zoom+0.00045,1.10)"
+    zoom="min(zoom+0.00075,1.14)"
     run(["ffmpeg","-y","-loop","1","-i",str(img),"-t",str(secs+.35),"-vf",
-         f"zoompan=z='{zoom}':x='iw/2-(iw/zoom/2)+sin(on/45)*18':y='ih/2-(ih/zoom/2)':d=1:s=1920x1080:fps=24,format=yuv420p",
+         f"zoompan=z='{zoom}':x='iw/2-(iw/zoom/2)+sin(on/38)*28':y='ih/2-(ih/zoom/2)+cos(on/55)*12':d=1:s=1920x1080:fps=24,eq=contrast=1.10:saturation=1.38:brightness=0.025:gamma=1.06,unsharp=5:5:0.65:3:3:0.0,format=yuv420p",
          "-an","-c:v","libx264","-preset","ultrafast","-crf","22",str(out)])
     segments.append(out)
 vlist=ROOT/"video-list.txt"; vlist.write_text("".join(f"file '{p.resolve()}'\n" for p in segments),encoding="utf-8")
