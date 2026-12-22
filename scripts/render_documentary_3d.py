@@ -56,8 +56,17 @@ def light_camera(target=(0,0,8),distance=80,angle=0,elev=28):
     return cam
 def setup(frame_end):
     bpy.ops.object.select_all(action="SELECT"); bpy.ops.object.delete(use_global=False)
-    sc=bpy.context.scene; sc.render.engine="BLENDER_EEVEE_NEXT"
-    sc.eevee.taa_render_samples=16
+    sc=bpy.context.scene
+    # Blender packages on Ubuntu runners differ: Blender 4.x exposes EEVEE_NEXT,
+    # while some distro builds expose the legacy BLENDER_EEVEE identifier.
+    engines={item.identifier for item in sc.render.bl_rna.properties["engine"].enum_items}
+    sc.render.engine=("BLENDER_EEVEE_NEXT" if "BLENDER_EEVEE_NEXT" in engines
+                      else "BLENDER_EEVEE" if "BLENDER_EEVEE" in engines
+                      else "CYCLES")
+    if sc.render.engine=="BLENDER_EEVEE_NEXT":
+        sc.eevee.taa_render_samples=16
+    elif sc.render.engine=="BLENDER_EEVEE":
+        sc.eevee.taa_render_samples=16
     sc.render.resolution_x=W; sc.render.resolution_y=H; sc.render.resolution_percentage=100
     sc.render.fps=FPS; sc.frame_start=1; sc.frame_end=frame_end
     sc.world.color=(.22,.22,.22)
@@ -81,8 +90,13 @@ def animate_camera(cam,start,end,loc_a,loc_b,target_a,target_b):
     cam.keyframe_insert(data_path="location",frame=start); cam.keyframe_insert(data_path="rotation_euler",frame=start)
     cam.location=loc_b; cam.rotation_euler=(Vector(target_b)-cam.location).to_track_quat("-Z","Y").to_euler()
     cam.keyframe_insert(data_path="location",frame=end); cam.keyframe_insert(data_path="rotation_euler",frame=end)
-    for fc in cam.animation_data.action.fcurves:
-        for k in fc.keyframe_points: k.interpolation="BEZIER"
+    # Blender 5.x may use layered/slotted Actions without the legacy fcurves API.
+    # Linear interpolation is a safe fallback; the animated camera still moves.
+    try:
+        for fc in cam.animation_data.action.fcurves:
+            for k in fc.keyframe_points: k.interpolation="BEZIER"
+    except (AttributeError, TypeError):
+        pass
 def shot(index,frames,out):
     sc=setup(frames); floor()
     if index in (0,2,5,9,10):
