@@ -39,6 +39,21 @@
       "technical_check": "docs/rendered/full-documentary-technical-check.json",
       "voice": "Google gTTS Urdu (free endpoint); not a verified human voice clone",
       "audio_mix": "Narration foreground, original synthesized ambient score underneath, chapter transition whooshes"
+    },
+    {
+      "id": "great-pyramid-sequential-review-20261222",
+      "title": "مصر کا عظیم اہرام: ثبوت، تعمیر اور پوشیدہ راستے",
+      "category": "History & Civilizations",
+      "description": "Automated sequential build with technical validation. Visuals are motion-graphic plates, not true 3D footage. Watch-through and owner approval required.",
+      "video": "docs/rendered/great-pyramid-new-documentary.mp4",
+      "captions": "docs/rendered/great-pyramid-new-ur.srt",
+      "script": "docs/pilot-great-pyramid-voice-ur.txt",
+      "technical_check": "docs/rendered/new-documentary-technical-check.json",
+      "resolution": "1920x1080",
+      "duration_seconds": 496.375,
+      "status": "needs_review",
+      "published": false,
+      "human_review_required": true
     }
   ],
   "last_policy_review": "2026-12-21",

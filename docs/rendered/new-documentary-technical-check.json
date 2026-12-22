@@ -7,5 +7,7 @@
   "voice": "ur-PK-AsadNeural",
   "visuals": "11+ distinct chapter-specific original motion-graphic scenes including schematic map, dimensions, timeline, logistics chart, ramp theory, cutaway, muon void and corridor",
   "subtitle_timing": "per-paragraph measured TTS durations",
-  "status": "technical_pass_not_human_reviewed"
+  "status": "technical_pass_not_human_reviewed",
+  "pipeline_status": "technical_pass_pending_human_review",
+  "visual_pipeline": "original_motion_graphic_plates_not_true_3d_footage"
 }
