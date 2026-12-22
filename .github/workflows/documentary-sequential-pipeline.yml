@@ -173,7 +173,7 @@ jobs:
           from pathlib import Path
           root=Path("docs/rendered")
           video=root/"great-pyramid-new-documentary.mp4"
-          required=[video,root/"great-pyramid-new-ur.srt",root/"great-pyramid-new-en.vtt",root/"great-pyramid-new-hi.vtt"]
+          required=[video,root/"great-pyramid-new-ur.srt",root/"great-pyramid-new-ur.vtt",root/"great-pyramid-new-en.vtt",root/"great-pyramid-new-hi.vtt"]
           for p in required:
             assert p.is_file() and p.stat().st_size>0, f"MISSING_OR_EMPTY:{p}"
           meta=json.loads(subprocess.check_output(["ffprobe","-v","error","-show_streams","-show_format","-of","json",str(video)]))
@@ -213,7 +213,7 @@ jobs:
           data.setdefault("items",[])
           data.setdefault("archived",[])
           check=json.loads(Path("docs/rendered/new-documentary-technical-check.json").read_text(encoding="utf-8"))
-          item_id="great-pyramid-sequential-review-20261222"
+          item_id="great-pyramid-true-3d-review-20261222"
           data["items"]=[x for x in data["items"] if x.get("id")!=item_id]
           data["items"].append({
             "id":item_id,
@@ -222,8 +222,15 @@ jobs:
             "description":"Fresh sequential Blender documentary build. Technical validation is separate from cinematic quality, factual verification, rights review and owner watch-through.",
             "video":"docs/rendered/great-pyramid-new-documentary.mp4",
             "captions":"docs/rendered/great-pyramid-new-ur.srt",
+            "thumbnail":"docs/rendered/scene-01.png",
+            "sources":[
+              "https://egymonuments.gov.eg/en/monuments/the-great-pyramid",
+              "https://www.nature.com/articles/nature24647",
+              "https://www.nature.com/articles/s41467-023-36351-0",
+              "https://aeraweb.org/projects/lost-city/"
+            ],
             "subtitle_tracks":{
-              "ur":"docs/rendered/great-pyramid-new-ur.srt",
+              "ur":"docs/rendered/great-pyramid-new-ur.vtt",
               "en":"docs/rendered/great-pyramid-new-en.vtt",
               "hi":"docs/rendered/great-pyramid-new-hi.vtt"
             },
@@ -248,7 +255,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/rendered/great-pyramid-new-documentary.mp4 docs/rendered/great-pyramid-new-ur.srt docs/rendered/great-pyramid-new-en.vtt docs/rendered/great-pyramid-new-hi.vtt docs/rendered/new-documentary-technical-check.json docs/documentary-queue.json docs/rendered/blender-render-attempt-*.log
+          git add docs/rendered/great-pyramid-new-documentary.mp4 docs/rendered/great-pyramid-new-ur.srt docs/rendered/great-pyramid-new-ur.vtt docs/rendered/great-pyramid-new-en.vtt docs/rendered/great-pyramid-new-hi.vtt docs/rendered/new-documentary-technical-check.json docs/documentary-queue.json docs/rendered/blender-render-attempt-*.log
           git commit -m "Build documentary and queue private owner review" || echo "No file changes to commit"
           git push origin HEAD:documentary-review-build-2026-12-21
 
@@ -260,6 +267,7 @@ jobs:
           path: |
             docs/rendered/great-pyramid-new-documentary.mp4
             docs/rendered/great-pyramid-new-ur.srt
+            docs/rendered/great-pyramid-new-ur.vtt
             docs/rendered/great-pyramid-new-en.vtt
             docs/rendered/great-pyramid-new-hi.vtt
             docs/rendered/new-documentary-technical-check.json
