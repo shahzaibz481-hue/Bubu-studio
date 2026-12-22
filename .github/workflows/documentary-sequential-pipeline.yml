@@ -52,7 +52,7 @@ jobs:
         run: |
           set -euo pipefail
           for attempt in 1 2 3; do
-            if sudo apt-get update && sudo apt-get install -y ffmpeg blender libegl1 libgl1 libgles2 libxkbcommon0 fonts-noto-core fonts-noto-extra fonts-dejavu-core; then
+            if sudo apt-get update && sudo apt-get install -y ffmpeg blender libegl1 libgl1 libgles2 libxkbcommon0 libegl1-mesa libgl1-mesa-dri libgles2-mesa fonts-noto-core fonts-noto-extra fonts-dejavu-core; then
               break
             fi
             if [ "$attempt" -eq 3 ]; then echo "DEPENDENCY_INSTALL_FAILED" >&2; exit 1; fi
@@ -60,6 +60,7 @@ jobs:
           done
           ffmpeg -version | head -n 1
           blender --version | head -n 1
+          ldconfig -p | grep -E 'libEGL.so.1|libGL.so.1' || true
       - name: Install Python dependencies with recovery retry
         shell: bash
         run: |
@@ -95,12 +96,17 @@ jobs:
           exit 1
       - name: Render true 3D animated documentary scenes in Blender
         shell: bash
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+          MESA_LOADER_DRIVER_OVERRIDE: llvmpipe
+          EGL_PLATFORM: surfaceless
+          QT_QPA_PLATFORM: offscreen
         run: |
           set -euo pipefail
           render_ok=0
           for attempt in 1 2; do
             echo "BLENDER_RENDER_ATTEMPT=$attempt"
-            if blender --background --python scripts/render_documentary_3d.py -- docs/rendered 2>&1 | tee "docs/rendered/blender-3d-render-attempt-$attempt.log"; then
+            if blender --background --threads 2 --python scripts/render_documentary_3d.py -- docs/rendered 2>&1 | tee "docs/rendered/blender-3d-render-attempt-$attempt.log"; then
               render_ok=1
               break
             fi
