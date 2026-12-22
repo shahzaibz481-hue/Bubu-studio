@@ -63,17 +63,17 @@ def setup(frame_end):
     sc.render.engine=("BLENDER_EEVEE_NEXT" if "BLENDER_EEVEE_NEXT" in engines
                       else "BLENDER_EEVEE" if "BLENDER_EEVEE" in engines
                       else "CYCLES")
-    if sc.render.engine=="BLENDER_EEVEE_NEXT":
-        sc.eevee.taa_render_samples=16
-    elif sc.render.engine=="BLENDER_EEVEE":
-        sc.eevee.taa_render_samples=16
+    # Renderer properties vary between Blender distro builds.
+    eevee=getattr(sc,"eevee",None)
+    if eevee is not None and hasattr(eevee,"taa_render_samples"):
+        eevee.taa_render_samples=16
     sc.render.resolution_x=W; sc.render.resolution_y=H; sc.render.resolution_percentage=100
     sc.render.fps=FPS; sc.frame_start=1; sc.frame_end=frame_end
     sc.world.color=(.22,.22,.22)
     sc.view_settings.view_transform="AgX"
-    sc.render.image_settings.file_format="FFMPEG"; sc.render.ffmpeg.format="MPEG4"
-    sc.render.ffmpeg.codec="H264"; sc.render.ffmpeg.constant_rate_factor="MEDIUM"
-    sc.render.ffmpeg.ffmpeg_preset="GOOD"
+    # Render PNG frames; encode with system ffmpeg for Blender-version stability.
+    sc.render.image_settings.file_format="PNG"
+    sc.render.image_settings.color_mode="RGB"
     # Bright warm key + cool fill, deliberately avoiding muddy low-key lighting.
     bpy.ops.object.light_add(type="AREA",location=(25,-35,48)); key=bpy.context.object
     key.data.energy=5200; key.data.shape="DISK"; key.data.size=28
@@ -186,8 +186,19 @@ def shot(index,frames,out):
     for ob in [o for o in sc.objects if o.name in ("Detected large void","Low desert sun")]:
         ob.location.z-=1.5; ob.keyframe_insert(data_path="location",frame=1)
         ob.location.z+=3; ob.keyframe_insert(data_path="location",frame=frames)
-    sc.frame_set(1); sc.render.filepath=str(out)
+    sc.frame_set(1)
+    frame_dir=root/(out.stem+"-frames")
+    frame_dir.mkdir(parents=True,exist_ok=True)
+    sc.render.filepath=str(frame_dir/"frame_")
     bpy.ops.render.render(animation=True)
+    pattern=str(frame_dir/"frame_%04d.png")
+    subprocess.run(["ffmpeg","-y","-framerate",str(FPS),"-i",pattern,
+                    "-c:v","libx264","-preset","veryfast","-crf","18",
+                    "-pix_fmt","yuv420p","-r","24","-movflags","+faststart",str(out)],check=True)
+    if not out.exists() or out.stat().st_size<100_000:
+        raise RuntimeError("Encoded chapter is missing or unexpectedly small: "+str(out))
+    import shutil
+    shutil.rmtree(frame_dir,ignore_errors=True)
 
 for i,v in enumerate(voice_files):
     frames=max(36,int((dur(v)+.35)*FPS))
