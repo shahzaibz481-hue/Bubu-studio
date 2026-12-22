@@ -10,7 +10,9 @@ COLS = 8  # different strands side by side in the picture
 # root, middle, light, tip: the browns of the owner's pictures
 # 20 Dec: cooler (under the warm light they came out red-brown; the official picture's hair is a deep, neutral dark brown)
 # 21 Dec: Mama's a touch warmer and lighter (he read as a black helmet in the close shots; the picture's is dark brown with a sheen)
-TONE = {"mama": ("#160F0D", "#2C1F1A", "#715244", "#3A2A24"), "munna": ("#221814", "#3B2A25", "#856556", "#4E3A30")}
+# 22 Dec: Munna's with more shine and depth (the official picture's hair runs from 40/10/1 in the shade to 90/47/24 in the light;
+# ours was a flat 53-67 red): darker roots, a warmer, brighter band of light
+TONE = {"mama": ("#160F0D", "#2C1F1A", "#715244", "#3A2A24"), "munna": ("#170E0A", "#3B2A25", "#9A6444", "#4E3A30")}
 
 
 def _rgb(h):

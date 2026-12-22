@@ -198,7 +198,8 @@ Known gaps: face lines near the eyelids, pale colours, the dress shape. Not yet 
   pixels; skin, lips, white lace and hair stay as painted). Measured: pink 246/140/178 -> about the picture's 252/121/175.
 * No grey band under Munna's chin when she looks up: surfaces that face the ground keep their own warm colour (`UNDER` in
   `solid_actor.py`; the scene's light there was only the green-grey bounce).
-* Munna's long hair now reaches her hips as in the official picture (it ended at the waist); checked from the front, side and back.
+* Munna's long hair now reaches her hips as in the official picture (it ended at the waist), with darker roots and a warmer band
+  of shine (the picture's hair is glossy; ours was flat); checked from the front, side and back.
 * New pose `proud`: arms folded over the chest, chin up, a big smile (the official picture's pose). The moral at the end of every
   long story is said with it (held for the whole line); the friend claps.
 * Stories: Shorts `brave` (Bahadur Munna: the big slide, one, two, three, "I did it!") and `please` (Jadoo Ka Lafz: please and
