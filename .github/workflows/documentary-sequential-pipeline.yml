@@ -83,8 +83,7 @@ jobs:
               break
             fi
             if [ "$attempt" -eq 1 ]; then
-              echo "Blender render failed; removing only partial 3D chapter outputs and retrying once."
-              rm -f docs/rendered/3d-chapter-*.mp4 docs/rendered/3d-video-list.txt docs/rendered/true-3d-visuals.mp4
+              echo "Blender render failed; preserving verified chapter MP4 checkpoints. Renderer will resume and rebuild only invalid chapters."
               sleep 15
             fi
           done
@@ -195,7 +194,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/rendered/great-pyramid-new-documentary.mp4 docs/rendered/great-pyramid-new-ur.srt docs/rendered/great-pyramid-new-en.vtt docs/rendered/great-pyramid-new-hi.vtt docs/rendered/new-documentary-technical-check.json docs/documentary-queue.json docs/rendered/blender-3d-render.log
+          git add docs/rendered/great-pyramid-new-documentary.mp4 docs/rendered/great-pyramid-new-ur.srt docs/rendered/great-pyramid-new-en.vtt docs/rendered/great-pyramid-new-hi.vtt docs/rendered/new-documentary-technical-check.json docs/documentary-queue.json docs/rendered/blender-3d-render-attempt-*.log
           git commit -m "Build and validate documentary review output" || echo "No changes to commit"
           git push origin HEAD:documentary-review-build-2026-12-21
       - name: Upload logs and technical diagnostics
@@ -205,5 +204,6 @@ jobs:
           name: documentary-pipeline-diagnostics
           path: |
             docs/rendered/render-attempt-*.log
+            docs/rendered/blender-3d-render-attempt-*.log
             docs/rendered/new-documentary-technical-check.json
           if-no-files-found: ignore
