@@ -1,12 +1,6 @@
 name: Documentary scene-matched Urdu production
 on:
   workflow_dispatch:
-  push:
-    branches: [documentary-review-build-2026-12-21]
-    paths:
-      - "docs/pilot-great-pyramid-voice-ur.txt"
-      - "scripts/build_documentary.py"
-      - ".github/workflows/documentary-scene-production.yml"
 permissions:
   contents: write
   actions: read
