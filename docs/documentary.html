@@ -20,6 +20,13 @@ a{color:#f2c978}footer{border-top:1px solid var(--line);padding-top:18px;margin-
 </head>
 <body><main>
 <div class="top"><div class="brand">BUBU TOONS · STUDIO</div><span class="tag">DOCUMENTARY MODE · PRIVATE PREVIEW</span></div>
+<section id="top-documentary-player" class="section" style="margin-top:22px;display:none">
+<div class="card" style="padding:14px;border-color:#80633b">
+<div class="day">NEW DOCUMENTARY · READY FOR YOUR REVIEW</div>
+<h2 id="top-video-title" style="margin:8px 0 12px">Documentary preview</h2>
+<video id="top-video" controls playsinline preload="metadata" style="display:block;width:100%;max-height:620px;background:#000;border-radius:12px"></video>
+<p id="top-video-meta" class="meta">Review only. Nothing will publish unless you approve it.</p>
+</div></section>
 <h1>Real stories. Powerful visuals. Urdu + Hindi.</h1>
 <p class="lead">A new editorial direction for Bubu Toons: researched documentaries with animated maps, timelines, charts, evidence-led storytelling and platform-specific edits.</p>
 <section class="section" id="latest-preview" style="margin-top:24px"><h2>Documentary production status</h2><div class="card" style="border-color:#8b4b4b"><div class="day" style="color:#ff9b9b">PREVIOUS TEST REJECTED · NOT FOR PUBLISHING</div><h3>Great Pyramid Urdu test</h3><p class="meta">Archived after owner feedback: weak presentation, limited visuals, no useful graphs/numerics and unnatural narration flow.</p><p>This test is closed. A new production pass is being built with scene-matched visuals, animated maps/timelines/data graphics, improved Urdu neural narration and sound pacing. New renders will appear here only after technical checks. Nothing publishes without owner approval.</p></div></section>
@@ -71,6 +78,11 @@ async function refresh(){
  try{
  const r=await fetch(queueURL+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);
  const q=await r.json(),items=Array.isArray(q.items)?q.items:[];
+ const topItem=items.find(x=>x.status==='needs_review'||x.status==='pending'||x.status==='ready')||items[0];
+ if(topItem){
+ const topVideo=topItem.video_url||topItem.preview_url||(topItem.video?'https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-review-build-2026-12-21/'+encodeURI(topItem.video):'');
+ if(topVideo){$('top-documentary-player').style.display='block';$('top-video-title').textContent=topItem.title||'Documentary preview';$('top-video').src=topVideo;$('top-video-meta').textContent=(topItem.resolution||'1080p')+' · '+(topItem.duration_seconds?Math.floor(topItem.duration_seconds/60)+' min '+Math.round(topItem.duration_seconds%60)+' sec':'Full documentary')+' · Review only, not published.';}
+ }
  $('queue-state').textContent='Queue connected · '+items.length+' item(s) · '+new Date().toLocaleTimeString();
  if(!items.length){$('queue-items').innerHTML='<div class="queue-card"><b>No finished videos waiting.</b><p>Queue is live and empty. Only real rendered videos will appear here. No demo or placeholder video is shown.</p></div>';return}
  for(const item of items){
