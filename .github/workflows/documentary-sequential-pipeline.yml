@@ -52,7 +52,7 @@ jobs:
         run: |
           set -euo pipefail
           for attempt in 1 2 3; do
-            if sudo apt-get update && sudo apt-get install -y ffmpeg blender fonts-noto-core fonts-noto-extra fonts-dejavu-core; then
+            if sudo apt-get update && sudo apt-get install -y ffmpeg blender libegl1 libgl1 libgles2 libxkbcommon0 fonts-noto-core fonts-noto-extra fonts-dejavu-core; then
               break
             fi
             if [ "$attempt" -eq 3 ]; then echo "DEPENDENCY_INSTALL_FAILED" >&2; exit 1; fi
