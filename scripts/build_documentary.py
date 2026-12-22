@@ -188,7 +188,7 @@ run(["ffmpeg","-y","-f","concat","-safe","0","-i",str(vlist),"-c","copy",str(ROO
 vid=ROOT/"visual-cut.mp4"; out=ROOT/"great-pyramid-new-documentary.mp4"
 dur=duration(vid)
 run(["ffmpeg","-y","-i",str(vid),"-i",str(audio),"-f","lavfi","-i",f"aevalsrc=0.045*sin(2*PI*55*t)+0.028*sin(2*PI*82.41*t)+0.018*sin(2*PI*110*t):s=48000:d={dur}",
-     "-filter_complex","[1:a]volume=1.0[voice];[2:a]lowpass=f=1200,volume=0.18,afade=t=in:st=0:d=4[music];[voice][music]amix=inputs=2:duration=first:dropout_transition=2,alimiter=limit=0.95[a]",
+     "-filter_complex","[1:a]volume=2.0[voice];[2:a]lowpass=f=1200,volume=0.10,afade=t=in:st=0:d=4[music];[voice][music]amix=inputs=2:duration=first:dropout_transition=2,alimiter=limit=0.95[a]",
      "-map","0:v:0","-map","[a]","-shortest","-c:v","copy","-c:a","aac","-b:a","192k","-movflags","+faststart",str(out)])
 # SRT timings are based on actual paragraph audio durations, not estimated word counts.
 def stamp(sec):
