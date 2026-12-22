@@ -174,7 +174,7 @@ for i,(img,secs) in enumerate(zip(scene_files,lengths)):
     # Gentle push-in / lateral drift. Each chapter has its own bespoke infographic plate.
     zoom="min(zoom+0.00045,1.10)"
     run(["ffmpeg","-y","-loop","1","-i",str(img),"-t",str(secs+.35),"-vf",
-         f"zoompan=z='{zoom}':x='iw/2-(iw/zoom/2)+sin(on/45)*18':y='ih/2-(ih/zoom/2)':d={frames}:s=1920x1080:fps=24,format=yuv420p",
+         f"zoompan=z='{zoom}':x='iw/2-(iw/zoom/2)+sin(on/45)*18':y='ih/2-(ih/zoom/2)':d=1:s=1920x1080:fps=24,format=yuv420p",
          "-an","-c:v","libx264","-preset","ultrafast","-crf","22",str(out)])
     segments.append(out)
 vlist=ROOT/"video-list.txt"; vlist.write_text("".join(f"file '{p.resolve()}'\n" for p in segments),encoding="utf-8")
