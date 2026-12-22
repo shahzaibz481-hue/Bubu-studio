@@ -1,7 +1,9 @@
 {
   "version": 1,
-  "policy": "Only fully rendered, source-documented videos can be approved. Approval is a separate owner action; this workflow never publishes.",
-  "items": [
+  "policy": "Only a newly rendered, source-documented documentary can enter review. Rejected videos remain archived and cannot be published. Owner approval is mandatory.",
+  "items": [],
+  "last_policy_review": "2026-12-21",
+  "archived": [
     {
       "id": "pyramid-full-urdu-documentary-20261222",
       "title": "مصر کا عظیم اہرام: تعمیر، مزدور اور پوشیدہ راہداریوں کی کہانی",
@@ -20,11 +22,12 @@
       "format": "16:9",
       "resolution": "1920x1080",
       "duration_seconds": 595.42,
-      "status": "needs_review",
+      "status": "rejected",
       "technical_check": "docs/rendered/full-documentary-technical-check.json",
       "voice": "Google gTTS Urdu (free endpoint); not a verified human voice clone",
-      "audio_mix": "Narration foreground, original synthesized ambient score underneath, chapter transition whooshes"
+      "audio_mix": "Narration foreground, original synthesized ambient score underneath, chapter transition whooshes",
+      "published": false,
+      "rejection_reason": "Owner rejected for weak presentation, insufficient visuals/data graphics and unnatural narration flow."
     }
-  ],
-  "last_policy_review": "2026-12-21"
+  ]
 }
