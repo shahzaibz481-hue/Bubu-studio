@@ -1,0 +1,183 @@
+#!/usr/bin/env python3
+"""Procedural cinematic 3D reconstruction shots for the Great Pyramid documentary.
+Runs inside Blender. Outputs animated 3D chapter clips; no still-image zoom plates.
+"""
+import bpy, math, os, sys, subprocess
+from mathutils import Vector
+from pathlib import Path
+
+args=sys.argv[sys.argv.index("--")+1:] if "--" in sys.argv else []
+root=Path(args[0] if args else "docs/rendered").resolve()
+root.mkdir(parents=True,exist_ok=True)
+W,H,FPS=1920,1080,12
+voice_files=sorted(root.glob("voice-*.mp3"))
+if not voice_files: raise RuntimeError("Narration segments missing; run build_documentary.py first")
+
+def dur(p):
+    return float(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",str(p)],text=True).strip())
+
+def mat(name,color,metal=0.0,rough=.7):
+    m=bpy.data.materials.new(name); m.diffuse_color=(*color,1); m.use_nodes=True
+    bs=m.node_tree.nodes.get("Principled BSDF"); bs.inputs["Base Color"].default_value=(*color,1)
+    bs.inputs["Metallic"].default_value=metal; bs.inputs["Roughness"].default_value=rough
+    return m
+
+sand=mat("Warm limestone",(.62,.40,.21)); pale=mat("Sunlit limestone",(.82,.66,.43))
+shadow=mat("Deep stone",(.16,.12,.09)); gold=mat("Warm gold",(.95,.55,.16),.35,.3)
+blue=mat("Muon cyan",(.08,.55,.72),.25,.28); dark=mat("Interior stone",(.10,.075,.055))
+water=mat("Nile water",(.025,.22,.31),.2,.25); white=mat("Ivory",(.88,.85,.75))
+def cube(name,loc,scale,material,bevel=0):
+    bpy.ops.mesh.primitive_cube_add(size=1,location=loc); o=bpy.context.object; o.name=name; o.dimensions=scale
+    bpy.ops.object.transform_apply(location=False,rotation=False,scale=True); o.data.materials.append(material)
+    if bevel:
+        mod=o.modifiers.new("Worn stone edges","BEVEL"); mod.width=bevel; mod.segments=2
+        o.modifiers.new("Weighted corner normals","WEIGHTED_NORMAL")
+    return o
+def uv(name,loc,scale,material):
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=24,ring_count=12,radius=1,location=loc); o=bpy.context.object
+    o.name=name; o.scale=scale; o.data.materials.append(material); bpy.ops.object.shade_smooth(); return o
+def cylinder(name,loc,radius,depth,material,vertices=24):
+    bpy.ops.mesh.primitive_cylinder_add(vertices=vertices,radius=radius,depth=depth,location=loc); o=bpy.context.object
+    o.name=name; o.data.materials.append(material); return o
+def text3d(body,loc,size,material,rot=(0,0,0)):
+    bpy.ops.object.text_add(location=loc,rotation=rot); o=bpy.context.object; o.data.body=body; o.data.size=size
+    o.data.extrude=.008; o.data.materials.append(material); return o
+def pyramid(cx,cy,base=38,levels=24):
+    # Individual beveled masonry courses make the silhouette and surface read as 3D stone.
+    for row in range(levels):
+        width=base*(1-row/levels); z=row*.62+.31; count=max(4,int(width/1.7))
+        for j in range(count):
+            x=cx-width/2+(j+.5)*width/count
+            cube("Individual limestone block",(x,cy,z),(width/count*.96,1.35,.58),pale if (row+j)%5 else sand,.045)
+def light_camera(target=(0,0,8),distance=80,angle=0,elev=28):
+    bpy.ops.object.camera_add(location=(distance*math.cos(angle),distance*math.sin(angle),elev))
+    cam=bpy.context.object; direction=Vector(target)-cam.location; cam.rotation_euler=direction.to_track_quat("-Z","Y").to_euler()
+    bpy.context.scene.camera=cam; cam.data.lens=48
+    return cam
+def setup(frame_end):
+    bpy.ops.object.select_all(action="SELECT"); bpy.ops.object.delete(use_global=False)
+    sc=bpy.context.scene; sc.render.engine="BLENDER_EEVEE_NEXT"
+    sc.eevee.taa_render_samples=16
+    sc.render.resolution_x=W; sc.render.resolution_y=H; sc.render.resolution_percentage=100
+    sc.render.fps=FPS; sc.frame_start=1; sc.frame_end=frame_end
+    sc.world.color=(.22,.22,.22)
+    sc.view_settings.view_transform="AgX"
+    sc.render.image_settings.file_format="FFMPEG"; sc.render.ffmpeg.format="MPEG4"
+    sc.render.ffmpeg.codec="H264"; sc.render.ffmpeg.constant_rate_factor="MEDIUM"
+    sc.render.ffmpeg.ffmpeg_preset="GOOD"
+    # Bright warm key + cool fill, deliberately avoiding muddy low-key lighting.
+    bpy.ops.object.light_add(type="AREA",location=(25,-35,48)); key=bpy.context.object
+    key.data.energy=5200; key.data.shape="DISK"; key.data.size=28
+    bpy.ops.object.light_add(type="AREA",location=(-30,15,25)); fill=bpy.context.object
+    fill.data.energy=2400; fill.data.color=(.45,.72,1); fill.data.size=24
+    bpy.ops.object.light_add(type="SUN",location=(0,0,50)); sun=bpy.context.object
+    sun.rotation_euler=(math.radians(24),math.radians(-18),math.radians(-28)); sun.data.energy=2.2
+    sc.render.image_settings.color_mode="RGB"
+    return sc
+def floor(material=sand,size=240):
+    cube("Desert ground",(0,0,-.7),(size,size,1.2),material)
+def animate_camera(cam,start,end,loc_a,loc_b,target_a,target_b):
+    cam.location=loc_a; cam.rotation_euler=(Vector(target_a)-cam.location).to_track_quat("-Z","Y").to_euler()
+    cam.keyframe_insert(data_path="location",frame=start); cam.keyframe_insert(data_path="rotation_euler",frame=start)
+    cam.location=loc_b; cam.rotation_euler=(Vector(target_b)-cam.location).to_track_quat("-Z","Y").to_euler()
+    cam.keyframe_insert(data_path="location",frame=end); cam.keyframe_insert(data_path="rotation_euler",frame=end)
+    for fc in cam.animation_data.action.fcurves:
+        for k in fc.keyframe_points: k.interpolation="BEZIER"
+def shot(index,frames,out):
+    sc=setup(frames); floor()
+    if index in (0,2,5,9,10):
+        pyramid(0,0,44 if index==0 else 38,26)
+        # distant plateau silhouettes and sunlit atmosphere anchors
+        for x,y,s in [(-58,34,.48),(62,28,.35)]:
+            pyramid(x,y,24*s,18)
+        uv("Low desert sun",(38,35,37),(5,5,5),gold)
+        if index==2:
+            cylinder("Height marker",(27,-2,14),.16,28,blue)
+            for z in range(0,29,4): cube("Measurement tick",(27,-2,z),(.8,.35,.12),white)
+            text3d("146.6 m",(29,-2,24),2.2,white)
+        if index==5:
+            # A clearly visible external ramp hypothesis
+            ramp=cube("Ascending construction ramp",(-4,-5,5),(8,42,2),gold,.2); ramp.rotation_euler[1]=math.radians(-22)
+        if index==9: text3d("EVIDENCE  /  HYPOTHESIS",( -16,-28,2),2.0,white)
+    elif index==1:
+        floor(water); # river and 3D chronology markers
+        cube("Nile bank",(0,0,0),(150,90,1),sand)
+        for j,(yr,label) in enumerate([(0,"KHUFU"),(1,"2017 VOID"),(2,"2023 CORRIDOR")]):
+            x=-28+j*28; cylinder("Timeline marker",(x,-5,2),2.3,1.2,gold)
+            text3d(label,(x-7,-8,4),2.1,white)
+            cube("Timeline rail",(x,-5,1),(25,.35,.3),blue)
+        pyramid(-30,20,18,14)
+    elif index==3:
+        # 3D Nile transport diorama with cargo boats and stone blocks
+        cube("Nile river",(0,0,-.1),(110,34,.5),water)
+        for j in range(5):
+            x=-38+j*18
+            hull=cube("Cargo barge",(x,0,1),(12,3,1.2),shadow,.3)
+            for k in range(4): cube("Stone cargo",(x-3+k*2,0,2),(1.7,2,1.8),pale,.1)
+            mast=cylinder("Mast",(x,0,5),.18,7,white); mast.rotation_euler[1]=.08
+        text3d("RIVER  /  QUARRY  /  SUPPLY",( -34,-22,2),2.3,white)
+    elif index==4:
+        floor()
+        # Human-scale worksite: articulated stylised worker figures and stone sledges.
+        for j in range(7):
+            x=-24+j*8
+            uv("Worker head",(x,-4,5.5),(.75,.75,.85),gold)
+            cube("Worker torso",(x,-4,3.7),(1.5,1.1,2.5),blue,.2)
+            for side in (-1,1):
+                limb=cube("Worker leg",(x+side*.5,-4,1.5),(.38,.45,2),shadow,.12)
+                arm=cube("Worker arm",(x+side*1.1,-4,3.9),(.35,.4,2),sand,.12); arm.rotation_euler[1]=side*.25
+        cube("Stone sledge",(0,3,1),(26,5,1),shadow,.3)
+        for j in range(4): cube("Sledge stone",(-8+j*5,3,2.5),(4.5,4,3),pale,.2)
+    elif index==6:
+        # Cutaway pyramid with open stone shell and interior chambers.
+        pyramid(0,0,42,22)
+        cube("Grand gallery",(0,-3,9),(4,24,5),dark)
+        cube("King chamber",(0,-15,5),(12,8,5),shadow)
+        for j in range(7):
+            cube("Ascending passage",(0,8-j*2,5+j*.7),(2,4,1),blue,.1)
+        text3d("CHAMBER",(7,-16,7),1.5,white)
+    elif index==7:
+        pyramid(0,0,40,23)
+        # Muon path lines and a translucent 3D void volume.
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=32,ring_count=16,radius=1,location=(0,1,18))
+        void=bpy.context.object; void.name="Detected large void"; void.scale=(8,3,2); void.data.materials.append(blue)
+        for j in range(9):
+            curve=bpy.data.curves.new("Muon scan path","CURVE"); curve.dimensions="3D"; curve.bevel_depth=.045; curve.bevel_resolution=2
+            spline=curve.splines.new("POLY"); spline.points.add(1)
+            spline.points[0].co=(-24+j*6,-18,30,1); spline.points[1].co=(24-j*3,18,5,1)
+            ob=bpy.data.objects.new("Muon scan ray",curve); sc.collection.objects.link(ob); ob.data.materials.append(blue)
+        text3d("MUON SCAN  /  DETECTED SPACE",(-20,-25,2),2.0,white)
+    elif index==8:
+        # Narrow north-face passage with repeating stone voussoirs and travelling light.
+        for j in range(14):
+            z=j*2.2
+            cube("Corridor left wall",(-3,0,z),(1,16,2.1),pale,.08)
+            cube("Corridor right wall",(3,0,z),(1,16,2.1),sand,.08)
+            cube("Corridor ceiling",(0,0,z+1.5),(6,16,.7),shadow,.05)
+        uv("Corridor light",(0,5,24),(2,2,2),gold)
+        text3d("NORTH FACE PASSAGE",( -5,-10,1),1.2,white)
+    else:
+        pyramid(0,0,40,24)
+    # Camera choreography varies per chapter, with real parallax and moving 3D objects.
+    target=(0,0,8)
+    if index==8:
+        a=(0,-24,14); b=(0,10,12); target=(0,0,12)
+    elif index==6:
+        a=(30,-44,25); b=(8,-28,12); target=(0,0,9)
+    else:
+        a=(65,-75,42); b=(42,-58,28); target=(0,0,9)
+    cam=light_camera(target,distance=100,angle=0,elev=32)
+    animate_camera(cam,1,frames,a,b,target,(0,0,9))
+    # Animate a few visible elements so shots are not static image pans.
+    for ob in [o for o in sc.objects if o.name in ("Detected large void","Low desert sun")]:
+        ob.location.z-=1.5; ob.keyframe_insert(data_path="location",frame=1)
+        ob.location.z+=3; ob.keyframe_insert(data_path="location",frame=frames)
+    sc.frame_set(1); sc.render.filepath=str(out)
+    bpy.ops.render.render(animation=True)
+
+for i,v in enumerate(voice_files):
+    frames=max(36,int((dur(v)+.35)*FPS))
+    out=root/f"3d-chapter-{i+1:02d}.mp4"
+    print("RENDER_3D_CHAPTER",i+1,"frames",frames,flush=True)
+    shot(i,frames,out)
+print("TRUE_3D_CHAPTERS_COMPLETE",len(voice_files),flush=True)
