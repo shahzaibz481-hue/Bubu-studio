@@ -49,6 +49,19 @@ a{color:#f2c978}footer{border-top:1px solid var(--line);padding-top:18px;margin-
 <section class="section"><h2>First pilot draft</h2><div class="card"><div class="day">History & Civilizations · Mystery</div><h3>Egypt's Great Pyramid: the 30-metre void</h3><p>A 60-second research-backed vertical pilot draft about the ScanPyramids discovery. It clearly separates the detected void from speculation about its purpose.</p><p><a href="pilot-great-pyramid-short.md">Read pilot script and fact ledger →</a></p></div></section>
 <footer>Zero-budget policy: no paid AI, subscriptions, credits, paid stock or paid services. Platform publishing depends on verified free access and free-tier limits. <br><a href="index.html">Return to existing studio dashboard →</a></footer>
 
+<section class="section" id="featured-preview">
+<h2>Latest documentary · preview player</h2>
+<div class="card">
+<video id="featured-player" controls playsinline preload="metadata" style="width:100%;max-height:620px;background:#050505;border-radius:12px"></video>
+<div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:12px">
+<label for="subtitle-language">Subtitle language</label>
+<select id="subtitle-language" style="padding:10px;border-radius:8px;background:#252832;color:#fff;border:1px solid #454958">
+<option value="ur">Urdu</option><option value="en">English</option><option value="hi">Hindi</option>
+</select>
+<span id="featured-status" class="meta">Waiting for a fully validated 3D review build.</span>
+</div>
+<p>Preview only. Approval is required before publishing.</p>
+</div></section>
 <section class="section" id="video-review"><div class="top"><h2>Finished video review queue</h2><button id="queue-refresh" class="btn">Refresh</button></div><p id="queue-state">Loading queue…</p><div id="queue-items"></div></section>
 <style>
 #video-review .queue-card{background:#191b21;border:1px solid #30333d;border-radius:14px;padding:16px;margin:12px 0}
@@ -69,6 +82,25 @@ async function refresh(){
  try{
  const r=await fetch(queueURL+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);
  const q=await r.json(),items=Array.isArray(q.items)?q.items:[];
+ const featured=items.find(x=>x.id==="great-pyramid-true-3d-review-20261222" && x.status==="needs_review");
+ const player=$("featured-player"),lang=$("subtitle-language"),status=$("featured-status");
+ if(featured && player){
+   const base='https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-review-build-2026-12-21/';
+   player.src=base+featured.video.split('/').map(encodeURIComponent).join('/');
+   player.querySelectorAll('track').forEach(t=>t.remove());
+   const tracks=featured.subtitle_tracks||{};
+   for(const code of ["ur","en","hi"]){
+     if(tracks[code]){
+       const t=document.createElement('track');t.kind='subtitles';t.srclang=code;t.label={ur:'Urdu',en:'English',hi:'Hindi'}[code];
+       t.src=base+tracks[code].split('/').map(encodeURIComponent).join('/');
+       if(code==="ur")t.default=true;
+       player.appendChild(t);
+     }
+   }
+   lang.onchange=()=>{for(const t of player.textTracks)t.mode=t.language===lang.value?'showing':'disabled';};
+   status.textContent=featured.title+' · '+(featured.resolution||'1080p')+' · '+Math.round(featured.duration_seconds||0)+' sec';
+ } else if(status){status.textContent='No validated true-3D video is ready yet.';}
+
  $('queue-state').textContent='Queue connected · '+items.length+' item(s) · '+new Date().toLocaleTimeString();
  if(!items.length){$('queue-items').innerHTML='<div class="queue-card"><b>No finished videos waiting.</b><p>Queue is live and empty. Only real rendered videos will appear here. No demo or placeholder video is shown.</p></div>';return}
  for(const item of items){
