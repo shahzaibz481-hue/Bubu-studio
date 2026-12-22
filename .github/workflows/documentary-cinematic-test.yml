@@ -4,6 +4,7 @@ on:
     branches: [documentary-review-build-2026-12-21]
     paths:
       - "docs/pilot-great-pyramid-voice-ur.txt"
+      - "scripts/build_documentary.py"
       - ".github/workflows/documentary-cinematic-test.yml"
       - "docs/great-pyramid-source-notes.md"
   workflow_dispatch:
