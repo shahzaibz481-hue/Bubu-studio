@@ -16,6 +16,7 @@ from deep_translator import GoogleTranslator
 ROOT = Path("docs/rendered")
 VIDEO = ROOT / "great-pyramid-new-documentary.mp4"
 UR_SRT = ROOT / "great-pyramid-new-ur.srt"
+UR_VTT = ROOT / "great-pyramid-new-ur.vtt"
 EN_VTT = ROOT / "great-pyramid-new-en.vtt"
 HI_VTT = ROOT / "great-pyramid-new-hi.vtt"
 CHECK_JSON = ROOT / "new-documentary-technical-check.json"
@@ -88,6 +89,18 @@ def translate_cue(translator, text: str, language: str) -> str:
     raise RuntimeError(f"{language} translation failed after 3 attempts: {last_error}")
 
 
+def write_urdu_vtt(path: Path, cues) -> int:
+    lines = ["WEBVTT", ""]
+    for start, end, _, _, ur_text in cues:
+        lines.extend([f"{start} --> {end}", ur_text, ""])
+    path.write_text("\\n".join(lines).rstrip() + "\\n", encoding="utf-8")
+    written = path.read_text(encoding="utf-8")
+    count = len(re.findall(r"^\\d{2}:\\d{2}:\\d{2}\\.\\d{3} --> ", written, re.M))
+    if not written.startswith("WEBVTT\\n") or count != len(cues):
+        raise RuntimeError("Generated Urdu WebVTT failed validation")
+    return count
+
+
 def write_vtt(path: Path, cues, translator, language: str) -> int:
     lines = ["WEBVTT", ""]
     for start, end, _, _, ur_text in cues:
@@ -113,6 +126,7 @@ def main() -> None:
             f"Subtitle timing exceeds final video duration: {latest_end:.3f}s > {duration:.3f}s"
         )
 
+    ur_count = write_urdu_vtt(UR_VTT, cues)
     en_count = write_vtt(
         EN_VTT, cues, GoogleTranslator(source="ur", target="en"), "English"
     )
@@ -131,7 +145,7 @@ def main() -> None:
         "subtitle_cue_count": len(cues),
         "subtitle_translation": "complete",
         "subtitle_tracks": {
-            "ur": str(UR_SRT),
+            "ur": str(UR_VTT),
             "en": str(EN_VTT),
             "hi": str(HI_VTT),
         },
@@ -143,7 +157,7 @@ def main() -> None:
     )
     print(
         "SUBTITLE_TRACKS_READY",
-        f"ur={len(cues)} en={en_count} hi={hi_count}",
+        f"ur={ur_count} en={en_count} hi={hi_count}",
         f"video_duration={duration:.3f}s",
         flush=True,
     )
