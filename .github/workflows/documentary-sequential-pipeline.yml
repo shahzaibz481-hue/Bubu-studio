@@ -6,6 +6,8 @@ on:
     paths:
       - "docs/pilot-great-pyramid-voice-ur.txt"
       - "scripts/build_documentary.py"
+      - "scripts/render_documentary_3d.py"
+      - "scripts/translate_subtitles.py"
       - ".github/workflows/documentary-sequential-pipeline.yml"
 permissions:
   contents: write
@@ -73,7 +75,20 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          blender --background --python scripts/render_documentary_3d.py -- docs/rendered 2>&1 | tee docs/rendered/blender-3d-render.log
+          render_ok=0
+          for attempt in 1 2; do
+            echo "BLENDER_RENDER_ATTEMPT=$attempt"
+            if blender --background --python scripts/render_documentary_3d.py -- docs/rendered 2>&1 | tee "docs/rendered/blender-3d-render-attempt-$attempt.log"; then
+              render_ok=1
+              break
+            fi
+            if [ "$attempt" -eq 1 ]; then
+              echo "Blender render failed; removing only partial 3D chapter outputs and retrying once."
+              rm -f docs/rendered/3d-chapter-*.mp4 docs/rendered/3d-video-list.txt docs/rendered/true-3d-visuals.mp4
+              sleep 15
+            fi
+          done
+          test "$render_ok" -eq 1 || { echo "BLENDER_RENDER_FAILED_AFTER_RETRY" >&2; exit 1; }
           python3 - <<'PY'
           from pathlib import Path
           import subprocess, json
@@ -95,8 +110,20 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python3 -m pip install --user --break-system-packages --upgrade deep-translator
-          python3 scripts/translate_subtitles.py
+          set -euo pipefail
+          translated=0
+          for attempt in 1 2 3; do
+            echo "SUBTITLE_TRANSLATION_ATTEMPT=$attempt"
+            if python3 -m pip install --user --break-system-packages --upgrade deep-translator && python3 scripts/translate_subtitles.py; then
+              translated=1
+              break
+            fi
+            if [ "$attempt" -lt 3 ]; then
+              echo "Translation endpoint or package failed; retrying after short wait."
+              sleep 20
+            fi
+          done
+          test "$translated" -eq 1 || { echo "SUBTITLE_TRANSLATION_FAILED_AFTER_RETRIES" >&2; exit 1; }
       - name: Validate video, audio, subtitles and technical report
         shell: bash
         run: |
