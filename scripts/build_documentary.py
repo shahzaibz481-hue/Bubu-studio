@@ -161,7 +161,7 @@ concat=ROOT/"voice-list.txt"
 parts=[]
 for p in audio_files:
     parts.extend([p,silence])
-concat.write_text("".join(f"file '{p.resolve()}'\\n" for p in parts),encoding="utf-8")
+concat.write_text("".join(f"file '{p.resolve()}'\n" for p in parts),encoding="utf-8")
 run(["ffmpeg","-y","-f","concat","-safe","0","-i",str(concat),"-c:a","libmp3lame","-q:a","3",str(ROOT/"narration-raw.mp3")])
 # Use silence-aware paragraph boundaries and render a matched motion plate for each paragraph.
 # Audio concat above is seamless; 0.35s chapter breathing is inserted in the final mix.
