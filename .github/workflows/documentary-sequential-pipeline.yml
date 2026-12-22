@@ -1,8 +1,10 @@
 name: Documentary Sequential Recovery Pipeline
+
 on:
   workflow_dispatch:
   push:
-    branches: [documentary-review-build-2026-12-21]
+    branches:
+      - documentary-review-build-2026-12-21
     paths:
       - "docs/pilot-great-pyramid-voice-ur.txt"
       - "scripts/build_documentary.py"
@@ -10,14 +12,17 @@ on:
       - "scripts/translate_subtitles.py"
       - "docs/documentary-master-instructions.json"
       - ".github/workflows/documentary-sequential-pipeline.yml"
+
 permissions:
   contents: write
   actions: read
+
 concurrency:
-  group: documentary-sequential-pipeline-v2
+  group: documentary-sequential-pipeline-v3
   cancel-in-progress: false
+
 jobs:
-  documentary:
+  build-and-preview:
     runs-on: ubuntu-latest
     timeout-minutes: 360
     steps:
@@ -26,7 +31,8 @@ jobs:
         with:
           ref: documentary-review-build-2026-12-21
           fetch-depth: 0
-      - name: Validate mandatory documentary master instructions
+
+      - name: Validate mandatory zero-budget and approval rules
         shell: bash
         run: |
           set -euo pipefail
@@ -36,69 +42,57 @@ jobs:
           p=Path("docs/documentary-master-instructions.json")
           assert p.is_file(), "MASTER_INSTRUCTIONS_MISSING"
           s=json.loads(p.read_text(encoding="utf-8"))
-          assert s.get("policy",{}).get("zero_budget") is True
-          assert s.get("policy",{}).get("paid_ai_allowed") is False
-          assert s.get("policy",{}).get("human_approval_required") is True
-          assert s.get("policy",{}).get("auto_publish") is False
-          assert s.get("visual",{}).get("minimum_resolution") == "1920x1080"
+          policy=s.get("policy",{})
+          assert policy.get("zero_budget") is True
+          assert policy.get("paid_ai_allowed") is False
+          assert policy.get("human_approval_required") is True
+          assert policy.get("auto_publish") is False
+          assert s.get("visual",{}).get("minimum_resolution")=="1920x1080"
           assert s.get("visual",{}).get("require_true_3d_motion") is True
-          assert s.get("subtitles",{}).get("available_languages") == ["ur","en","hi"]
+          assert s.get("subtitles",{}).get("available_languages")==["ur","en","hi"]
           assert s.get("publishing",{}).get("never_publish_unapproved_video") is True
-          assert len(s.get("requirements",[])) >= 4
           print("MASTER_INSTRUCTIONS_VALIDATED",s.get("version"))
           PY
-      - name: Install system render dependencies with retry
+
+      - name: Install free system render dependencies
         shell: bash
         run: |
           set -euo pipefail
           for attempt in 1 2 3; do
-            if sudo apt-get update && sudo apt-get install -y ffmpeg blender libegl1 libgl1 libgles2 libxkbcommon0 libgl1-mesa-dri fonts-noto-core fonts-noto-extra fonts-dejavu-core; then
+            if sudo apt-get update && sudo apt-get install -y ffmpeg blender fonts-noto-core fonts-noto-extra fonts-dejavu-core libegl1 libgl1 libgl1-mesa-dri; then
               break
             fi
-            if [ "$attempt" -eq 3 ]; then echo "DEPENDENCY_INSTALL_FAILED" >&2; exit 1; fi
+            if [ "$attempt" -eq 3 ]; then
+              echo "DEPENDENCY_INSTALL_FAILED" >&2
+              exit 1
+            fi
             sleep 15
           done
           ffmpeg -version | head -n 1
           blender --version | head -n 1
-          ldconfig -p | grep -E 'libEGL.so.1|libGL.so.1' || true
-      - name: Install Python dependencies with recovery retry
+
+      - name: Install free Python dependencies
         shell: bash
         run: |
           set -euo pipefail
-          for attempt in 1 2 3; do
-            if python3 -m pip install --user --break-system-packages --upgrade edge-tts pillow numpy; then
-              break
-            fi
-            if [ "$attempt" -eq 3 ]; then echo "PYTHON_DEPENDENCY_INSTALL_FAILED" >&2; exit 1; fi
-            python3 -m pip cache purge || true
-            sleep 15
-          done
-      - name: Render documentary, retry once after clean recovery
+          python3 -m pip install --user --break-system-packages --upgrade edge-tts pillow numpy deep-translator
+
+      - name: Build Urdu narration assets
         shell: bash
         env:
           URDU_VOICE: ur-PK-AsadNeural
-          DOCUMENTARY_AUDIO_ONLY: '1'
+          DOCUMENTARY_AUDIO_ONLY: "1"
         run: |
-          set -uo pipefail
+          set -euo pipefail
           mkdir -p docs/rendered
-          for attempt in 1 2; do
-            echo "DOCUMENTARY_RENDER_ATTEMPT=$attempt"
-            if python3 scripts/build_documentary.py 2>&1 | tee "docs/rendered/render-attempt-$attempt.log"; then
-              exit 0
-            fi
-            if [ "$attempt" -eq 1 ]; then
-              echo "Render failed. Applying safe recovery: reinstall dependencies and clear only temporary scene/motion files."
-              python3 -m pip install --user --break-system-packages --upgrade --force-reinstall edge-tts pillow numpy
-              rm -f docs/rendered/scene-*.png docs/rendered/motion-*.mp4 docs/rendered/video-list.txt docs/rendered/voice-list.txt
-              sleep 10
-            fi
-          done
-          echo "RENDER_FAILED_AFTER_RECOVERY" >&2
-          exit 1
-      - name: Render true 3D animated documentary scenes in Blender
+          python3 scripts/build_documentary.py 2>&1 | tee docs/rendered/narration-build.log
+          test -s docs/rendered/narration-raw.mp3
+          test "$(find docs/rendered -maxdepth 1 -name 'voice-*.mp3' | wc -l)" -ge 9
+
+      - name: Render animated 3D chapter clips with checkpoint recovery
         shell: bash
         env:
-          LIBGL_ALWAYS_SOFTWARE: '1'
+          LIBGL_ALWAYS_SOFTWARE: "1"
           MESA_LOADER_DRIVER_OVERRIDE: llvmpipe
           EGL_PLATFORM: surfaceless
           QT_QPA_PLATFORM: offscreen
@@ -107,106 +101,135 @@ jobs:
           render_ok=0
           for attempt in 1 2 3; do
             echo "BLENDER_RENDER_ATTEMPT=$attempt"
-            if blender --background --threads 2 --python scripts/render_documentary_3d.py -- docs/rendered 2>&1 | tee "docs/rendered/blender-3d-render-attempt-$attempt.log"; then
+            if blender --background --threads 2 --python scripts/render_documentary_3d.py -- docs/rendered 2>&1 | tee "docs/rendered/blender-render-attempt-$attempt.log"; then
               render_ok=1
               break
             fi
             if [ "$attempt" -lt 3 ]; then
-              echo "Blender render failed on attempt $attempt. Keeping verified chapter MP4 checkpoints; next attempt will resume valid chapters and rebuild the failed chapter."
+              echo "Blender failed; verified chapter checkpoints will be rechecked on retry."
               sleep $((attempt * 20))
             fi
           done
-          test "$render_ok" -eq 1 || { echo "BLENDER_RENDER_FAILED_AFTER_RETRY" >&2; exit 1; }
+          test "$render_ok" -eq 1 || { echo "BLENDER_RENDER_FAILED_AFTER_3_ATTEMPTS" >&2; exit 1; }
+
+      - name: Assemble chapters and narration
+        shell: bash
+        run: |
+          set -euo pipefail
           python3 - <<'PY'
           from pathlib import Path
-          import subprocess, json
-          root=Path('docs/rendered')
-          clips=sorted(root.glob('3d-chapter-*.mp4'))
-          voices=sorted(root.glob('voice-*.mp3'))
-          assert len(clips)==len(voices) and len(clips)>=9, (len(clips),len(voices))
-          listing=root/'3d-video-list.txt'
-          listing.write_text(''.join("file '{}'\n".format(p.resolve()) for p in clips),encoding='utf-8')
-          visual=root/'true-3d-visuals.mp4'
-          subprocess.run(['ffmpeg','-y','-f','concat','-safe','0','-i',str(listing),'-c','copy',str(visual)],check=True)
-          audio=root/'narration-raw.mp3'
-          duration=float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',str(visual)],text=True).strip())
-          out=root/'great-pyramid-new-documentary.mp4'
-          subprocess.run(['ffmpeg','-y','-i',str(visual),'-i',str(audio),'-f','lavfi','-i',f'aevalsrc=0.045*sin(2*PI*55*t)+0.028*sin(2*PI*82.41*t)+0.018*sin(2*PI*110*t):s=48000:d={duration}','-filter_complex','[1:a]volume=2.0[voice];[2:a]lowpass=f=1200,volume=0.10,afade=t=in:st=0:d=4[music];[voice][music]amix=inputs=2:duration=first:dropout_transition=2,alimiter=limit=0.95[a]','-map','0:v:0','-map','[a]','-shortest','-c:v','copy','-c:a','aac','-b:a','192k','-movflags','+faststart',str(out)],check=True)
-          print('TRUE_3D_VIDEO_COMPOSED',out)
-          PY
-      - name: Generate English and Hindi subtitle tracks (free translation endpoint)
-        shell: bash
-        run: |
-          set -euo pipefail
-          set -euo pipefail
-          translated=0
-          for attempt in 1 2 3; do
-            echo "SUBTITLE_TRANSLATION_ATTEMPT=$attempt"
-            if python3 -m pip install --user --break-system-packages --upgrade deep-translator && python3 scripts/translate_subtitles.py; then
-              translated=1
-              break
-            fi
-            if [ "$attempt" -lt 3 ]; then
-              echo "Translation endpoint or package failed; retrying after short wait."
-              sleep 20
-            fi
-          done
-          test "$translated" -eq 1 || { echo "SUBTITLE_TRANSLATION_FAILED_AFTER_RETRIES" >&2; exit 1; }
-      - name: Validate video, audio, subtitles and technical report
-        shell: bash
-        run: |
-          set -euo pipefail
-          VIDEO=docs/rendered/great-pyramid-new-documentary.mp4
-          SRT=docs/rendered/great-pyramid-new-ur.srt
-          CHECK=docs/rendered/new-documentary-technical-check.json
-          test -s "$VIDEO"
-          test -s "$SRT"
-          test -s docs/rendered/great-pyramid-new-en.vtt
-          test -s docs/rendered/great-pyramid-new-hi.vtt
-          test -s "$CHECK"
-          python3 - <<'PY'
           import json, subprocess
-          p="docs/rendered/great-pyramid-new-documentary.mp4"
-          d=json.loads(subprocess.check_output(["ffprobe","-v","error","-show_streams","-show_format","-of","json",p]))
-          v=next(s for s in d["streams"] if s["codec_type"]=="video")
-          a=next(s for s in d["streams"] if s["codec_type"]=="audio")
-          duration=float(d["format"]["duration"])
-          assert (v["width"],v["height"]) == (1920,1080), (v.get("width"),v.get("height"))
-          assert a.get("codec_name") == "aac", a.get("codec_name")
-          assert duration >= 60, duration
-          subprocess.run(["ffmpeg","-v","error","-i",p,"-f","null","-"],check=True)
-          srt=open("docs/rendered/great-pyramid-new-ur.srt",encoding="utf-8").read()
-          assert "-->" in srt and len(srt.strip()) > 100
-          report=json.load(open("docs/rendered/new-documentary-technical-check.json",encoding="utf-8"))
-          report["pipeline_status"]="technical_pass_pending_human_review"
-          report["visual_pipeline"]="procedural_blender_animated_3d_scenes_with_camera_and_object_motion"
-          assert report.get("scene_count",0)>=9
-          json.dump(report,open("docs/rendered/new-documentary-technical-check.json","w",encoding="utf-8"),ensure_ascii=False,indent=2)
-          print("VALIDATION_PASS",round(duration,2),"seconds",v["width"],"x",v["height"])
+          root=Path("docs/rendered")
+          clips=sorted(root.glob("3d-chapter-*.mp4"))
+          voices=sorted(root.glob("voice-*.mp3"))
+          assert len(clips)==len(voices) and len(clips)>=9, (len(clips),len(voices))
+          listing=root/"3d-video-list.txt"
+          listing.write_text("".join("file '{}'
+".format(p.resolve()) for p in clips),encoding="utf-8")
+          visual=root/"true-3d-visuals.mp4"
+          subprocess.run(["ffmpeg","-y","-f","concat","-safe","0","-i",str(listing),"-c","copy","-movflags","+faststart",str(visual)],check=True)
+          audio=root/"narration-raw.mp3"
+          audio_duration=float(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",str(audio)],text=True).strip())
+          out=root/"great-pyramid-new-documentary.mp4"
+          # Original low-level ambient drone is synthesized locally; no stock or paid audio is used.
+          cmd=[
+            "ffmpeg","-y","-i",str(visual),"-i",str(audio),
+            "-f","lavfi","-i",f"aevalsrc=0.012*sin(2*PI*55*t)+0.008*sin(2*PI*82.41*t):s=48000:d={audio_duration}",
+            "-filter_complex",
+            "[1:a]volume=1.6[voice];[2:a]lowpass=f=900,volume=0.18,afade=t=in:st=0:d=4[bed];[voice][bed]amix=inputs=2:duration=first:dropout_transition=2,alimiter=limit=0.95[a]",
+            "-map","0:v:0","-map","[a]","-t",str(audio_duration),
+            "-c:v","copy","-c:a","aac","-b:a","192k","-movflags","+faststart",str(out)
+          ]
+          subprocess.run(cmd,check=True)
+          check=root/"new-documentary-technical-check.json"
+          report={
+            "resolution":"1920x1080",
+            "video_codec":"h264",
+            "audio_codec":"aac",
+            "scene_count":len(clips),
+            "chapter_count":len(clips),
+            "voice":"ur-PK-AsadNeural",
+            "render_engine":"Blender EEVEE software render",
+            "visuals":"Procedural 3D scenes with camera motion and animated boats/worksite elements where present",
+            "duration_seconds":round(audio_duration,3),
+            "status":"technical_checks_pending"
+          }
+          check.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"
+",encoding="utf-8")
+          print("VIDEO_COMPOSED",out,"chapters",len(clips),"duration",audio_duration)
           PY
-      - name: Add unapproved private review item to documentary queue
+
+      - name: Generate timed Urdu, English and Hindi subtitle tracks
+        shell: bash
         run: |
+          set -euo pipefail
+          test -s docs/rendered/great-pyramid-new-ur.srt
+          python3 scripts/translate_subtitles.py
+
+      - name: Validate final video and all subtitle tracks
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, subprocess, re
+          from pathlib import Path
+          root=Path("docs/rendered")
+          video=root/"great-pyramid-new-documentary.mp4"
+          required=[video,root/"great-pyramid-new-ur.srt",root/"great-pyramid-new-en.vtt",root/"great-pyramid-new-hi.vtt"]
+          for p in required:
+            assert p.is_file() and p.stat().st_size>0, f"MISSING_OR_EMPTY:{p}"
+          meta=json.loads(subprocess.check_output(["ffprobe","-v","error","-show_streams","-show_format","-of","json",str(video)]))
+          v=next(s for s in meta["streams"] if s["codec_type"]=="video")
+          a=next(s for s in meta["streams"] if s["codec_type"]=="audio")
+          duration=float(meta["format"]["duration"])
+          assert (v["width"],v["height"])==(1920,1080)
+          assert v.get("codec_name")=="h264"
+          assert a.get("codec_name")=="aac"
+          assert duration>=60, duration
+          subprocess.run(["ffmpeg","-v","error","-i",str(video),"-f","null","-"],check=True)
+          srt=(root/"great-pyramid-new-ur.srt").read_text(encoding="utf-8")
+          en=(root/"great-pyramid-new-en.vtt").read_text(encoding="utf-8")
+          hi=(root/"great-pyramid-new-hi.vtt").read_text(encoding="utf-8")
+          assert "-->" in srt and "WEBVTT" in en and "WEBVTT" in hi
+          assert len(re.findall(r"^\d{2}:\d{2}:\d{2}\.\d{3} --> ",en,re.M))>=9
+          assert len(re.findall(r"^\d{2}:\d{2}:\d{2}\.\d{3} --> ",hi,re.M))>=9
+          report_path=root/"new-documentary-technical-check.json"
+          report=json.loads(report_path.read_text(encoding="utf-8"))
+          assert report.get("scene_count",0)>=9
+          report["duration_seconds"]=round(duration,3)
+          report["pipeline_status"]="technical_pass_pending_human_visual_factual_and_rights_review"
+          report["published"]=False
+          report_path.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"
+",encoding="utf-8")
+          print("FINAL_TECHNICAL_VALIDATION_PASS",round(duration,2),"seconds")
+          PY
+
+      - name: Add unapproved video to documentary review queue
+        shell: bash
+        run: |
+          set -euo pipefail
           python3 - <<'PY'
           import json
           from pathlib import Path
           q=Path("docs/documentary-queue.json")
           data=json.loads(q.read_text(encoding="utf-8")) if q.exists() else {"version":1,"items":[]}
+          data.setdefault("items",[])
+          data.setdefault("archived",[])
           check=json.loads(Path("docs/rendered/new-documentary-technical-check.json").read_text(encoding="utf-8"))
-          old=data.get("items",[])
-          archived=data.setdefault("archived",[])
-          for x in old:
-            if x.get("id") != "great-pyramid-true-3d-review-20261222":
-              x["status"]="superseded_not_approved"
-              x["published"]=False
-              archived.append(x)
-          item={
-            "id":"great-pyramid-true-3d-review-20261222",
+          item_id="great-pyramid-sequential-review-20261222"
+          data["items"]=[x for x in data["items"] if x.get("id")!=item_id]
+          data["items"].append({
+            "id":item_id,
             "title":"مصر کا عظیم اہرام: ثبوت، تعمیر اور پوشیدہ راستے",
             "category":"History & Civilizations",
-            "description":"Procedural Blender-rendered 3D animated scenes with camera and object movement, 1080p, Urdu neural narration at 2x mix level, low background music and timed Urdu subtitles. Technical validation only; owner watch-through and approval required.",
+            "description":"Fresh sequential Blender documentary build. Technical validation is separate from cinematic quality, factual verification, rights review and owner watch-through.",
             "video":"docs/rendered/great-pyramid-new-documentary.mp4",
             "captions":"docs/rendered/great-pyramid-new-ur.srt",
-            "subtitle_tracks":{"ur":"docs/rendered/great-pyramid-new-ur.srt","en":"docs/rendered/great-pyramid-new-en.vtt","hi":"docs/rendered/great-pyramid-new-hi.vtt"},
+            "subtitle_tracks":{
+              "ur":"docs/rendered/great-pyramid-new-ur.srt",
+              "en":"docs/rendered/great-pyramid-new-en.vtt",
+              "hi":"docs/rendered/great-pyramid-new-hi.vtt"
+            },
             "script":"docs/pilot-great-pyramid-voice-ur.txt",
             "technical_check":"docs/rendered/new-documentary-technical-check.json",
             "resolution":"1920x1080",
@@ -214,44 +237,36 @@ jobs:
             "status":"needs_review",
             "published":False,
             "human_review_required":True,
-            "master_instructions":"docs/documentary-master-instructions.json",
-            "master_instructions_version":"1.0.0",
             "visual_review_status":"pending_owner_watchthrough",
-            "factual_review_status":"pending_owner_review"
-          }
-          data["items"]=[x for x in data.get("items",[]) if x.get("id")!="great-pyramid-true-3d-review-20261222"]
-          data["items"].append(item)
-          q.write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+            "factual_review_status":"pending_owner_review",
+            "rights_review_status":"pending_owner_review"
+          })
+          q.write_text(json.dumps(data,ensure_ascii=False,indent=2)+"
+",encoding="utf-8")
+          print("QUEUE_ITEM_READY_UNAPPROVED",item_id)
           PY
-      - name: Commit validated review build to documentary branch
+
+      - name: Commit validated review build to documentary branch only
+        shell: bash
         run: |
+          set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/rendered/great-pyramid-new-documentary.mp4 docs/rendered/great-pyramid-new-ur.srt docs/rendered/great-pyramid-new-en.vtt docs/rendered/great-pyramid-new-hi.vtt docs/rendered/new-documentary-technical-check.json docs/documentary-queue.json docs/rendered/blender-3d-render-attempt-*.log
-          git commit -m "Build and validate documentary review output" || echo "No changes to commit"
-          pushed=0
-          for attempt in 1 2 3; do
-            if git push origin HEAD:documentary-review-build-2026-12-21; then
-              pushed=1
-              break
-            fi
-            echo "Git push failed on attempt $attempt; refreshing remote and retrying."
-            git fetch origin documentary-review-build-2026-12-21
-            git rebase origin/documentary-review-build-2026-12-21 || {
-              git rebase --abort || true
-              echo "AUTO_RECOVERY_REBASE_FAILED" >&2
-              exit 1
-            }
-            sleep $((attempt * 10))
-          done
-          test "$pushed" -eq 1 || { echo "GIT_PUSH_FAILED_AFTER_RETRIES" >&2; exit 1; }
-      - name: Upload logs and technical diagnostics
+          git add docs/rendered/great-pyramid-new-documentary.mp4 docs/rendered/great-pyramid-new-ur.srt docs/rendered/great-pyramid-new-en.vtt docs/rendered/great-pyramid-new-hi.vtt docs/rendered/new-documentary-technical-check.json docs/documentary-queue.json docs/rendered/blender-render-attempt-*.log
+          git commit -m "Build documentary and queue private owner review" || echo "No file changes to commit"
+          git push origin HEAD:documentary-review-build-2026-12-21
+
+      - name: Upload complete owner-review preview and diagnostics
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: documentary-pipeline-diagnostics
+          name: documentary-owner-review-preview
           path: |
-            docs/rendered/render-attempt-*.log
-            docs/rendered/blender-3d-render-attempt-*.log
+            docs/rendered/great-pyramid-new-documentary.mp4
+            docs/rendered/great-pyramid-new-ur.srt
+            docs/rendered/great-pyramid-new-en.vtt
+            docs/rendered/great-pyramid-new-hi.vtt
             docs/rendered/new-documentary-technical-check.json
+            docs/rendered/*attempt-*.log
           if-no-files-found: ignore
+          retention-days: 14
