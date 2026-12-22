@@ -2,14 +2,14 @@
 """Procedural cinematic 3D reconstruction shots for the Great Pyramid documentary.
 Runs inside Blender. Outputs animated 3D chapter clips; no still-image zoom plates.
 """
-import bpy, math, os, sys, subprocess
+import bpy, math, os, sys, subprocess, json
 from mathutils import Vector
 from pathlib import Path
 
 args=sys.argv[sys.argv.index("--")+1:] if "--" in sys.argv else []
 root=Path(args[0] if args else "docs/rendered").resolve()
 root.mkdir(parents=True,exist_ok=True)
-W,H,FPS=1920,1080,12
+W,H,FPS=1920,1080,12  # render at 12 fps, then encode at 24 fps to keep free CPU rendering feasible
 voice_files=sorted(root.glob("voice-*.mp3"))
 if not voice_files: raise RuntimeError("Narration segments missing; run build_documentary.py first")
 
@@ -145,9 +145,15 @@ def shot(index,frames,out):
         cube("Nile river",(0,0,-.1),(110,34,.5),water)
         for j in range(5):
             x=-38+j*18
-            hull=cube("Cargo barge",(x,0,1),(12,3,1.2),shadow,.3)
-            for k in range(4): cube("Stone cargo",(x-3+k*2,0,2),(1.7,2,1.8),pale,.1)
-            mast=cylinder("Mast",(x,0,5),.18,7,white); mast.rotation_euler[1]=.08
+            rig=bpy.data.objects.new("Animated cargo barge rig",None); sc.collection.objects.link(rig)
+            rig.location=(x,0,0)
+            hull=cube("Cargo barge",(0,0,1),(12,3,1.2),shadow,.3); hull.parent=rig
+            for k in range(4):
+                cargo=cube("Stone cargo",(-3+k*2,0,2),(1.7,2,1.8),pale,.1); cargo.parent=rig
+            mast=cylinder("Mast",(0,0,5),.18,7,white); mast.rotation_euler[1]=.08; mast.parent=rig
+            rig.keyframe_insert(data_path="location",frame=1)
+            rig.location.x+=9
+            rig.keyframe_insert(data_path="location",frame=frames)
         text3d("RIVER  /  QUARRY  /  SUPPLY",( -34,-22,2),2.3,white)
     elif index==4:
         floor()
@@ -157,9 +163,24 @@ def shot(index,frames,out):
             uv("Worker head",(x,-4,5.5),(.75,.75,.85),gold)
             cube("Worker torso",(x,-4,3.7),(1.5,1.1,2.5),blue,.2)
             for side in (-1,1):
-                limb=cube("Worker leg",(x+side*.5,-4,1.5),(.38,.45,2),shadow,.12)
-                arm=cube("Worker arm",(x+side*1.1,-4,3.9),(.35,.4,2),sand,.12); arm.rotation_euler[1]=side*.25
-        cube("Stone sledge",(0,3,1),(26,5,1),shadow,.3)
+                leg=cube("Worker leg",(x+side*.5,-4,1.5),(.38,.45,2),shadow,.12)
+                arm=cube("Worker arm",(x+side*1.1,-4,3.9),(.35,.4,2),sand,.12)
+                arm.rotation_euler[1]=side*.25
+                # Small repeated limb motion makes the worksite more than a camera pan.
+                arm.keyframe_insert(data_path="rotation_euler",frame=1)
+                arm.rotation_euler[1]+=side*.32
+                arm.keyframe_insert(data_path="rotation_euler",frame=max(2,frames//2))
+                arm.rotation_euler[1]-=side*.32
+                arm.keyframe_insert(data_path="rotation_euler",frame=frames)
+                leg.keyframe_insert(data_path="rotation_euler",frame=1)
+                leg.rotation_euler[1]=side*.16
+                leg.keyframe_insert(data_path="rotation_euler",frame=max(2,frames//2))
+                leg.rotation_euler[1]=0
+                leg.keyframe_insert(data_path="rotation_euler",frame=frames)
+        sledge=cube("Stone sledge",(0,3,1),(26,5,1),shadow,.3)
+        sledge.keyframe_insert(data_path="location",frame=1)
+        sledge.location.x+=3
+        sledge.keyframe_insert(data_path="location",frame=frames)
         for j in range(4): cube("Sledge stone",(-8+j*5,3,2.5),(4.5,4,3),pale,.2)
     elif index==6:
         # Cutaway pyramid with open stone shell and interior chambers.
@@ -197,6 +218,10 @@ def shot(index,frames,out):
         a=(0,-24,14); b=(0,10,12); target=(0,0,12)
     elif index==6:
         a=(30,-44,25); b=(8,-28,12); target=(0,0,9)
+    elif index in (1,3):
+        a=(72,-34,28); b=(22,-62,19); target=(0,0,5)
+    elif index in (4,7):
+        a=(38,-58,24); b=(12,-35,17); target=(0,0,8)
     else:
         a=(65,-75,42); b=(42,-58,28); target=(0,0,9)
     cam=light_camera(target,distance=100,angle=0,elev=32)
@@ -224,11 +249,26 @@ for i,v in enumerate(voice_files):
     out=root/f"3d-chapter-{i+1:02d}.mp4"
     # Resume from the last verified chapter after a runner interruption.
     if out.exists() and out.stat().st_size>100_000:
-        probe=subprocess.run(["ffmpeg","-v","error","-i",str(out),"-f","null","-"],
-                             stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
-        if probe.returncode==0:
-            print("REUSE_VALID_CHAPTER",i+1,str(out),flush=True)
-            continue
+        try:
+            meta=json.loads(subprocess.check_output(
+                ["ffprobe","-v","error","-show_streams","-show_format","-of","json",str(out)],text=True))
+            video=next(s for s in meta["streams"] if s.get("codec_type")=="video")
+            actual=float(meta["format"]["duration"])
+            expected=dur(v)
+            fps_num,fps_den=map(int,video.get("avg_frame_rate","0/1").split("/"))
+            fps=fps_num/max(1,fps_den)
+            valid=(video.get("codec_name")=="h264" and video.get("width")==W and
+                   video.get("height")==H and abs(fps-24)<0.1 and
+                   abs(actual-expected)<1.0 and out.stat().st_size>100_000)
+            if valid:
+                probe=subprocess.run(["ffmpeg","-v","error","-i",str(out),"-f","null","-"],
+                                     stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+                valid=(probe.returncode==0)
+            if valid:
+                print("REUSE_VALID_CHAPTER",i+1,str(out),flush=True)
+                continue
+        except Exception as exc:
+            print("CHECKPOINT_REJECTED",i+1,str(exc),flush=True)
         out.unlink(missing_ok=True)
     print("RENDER_3D_CHAPTER",i+1,"frames",frames,flush=True)
     shot(i,frames,out)
