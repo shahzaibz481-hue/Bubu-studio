@@ -43,12 +43,31 @@ def text3d(body,loc,size,material,rot=(0,0,0)):
     bpy.ops.object.text_add(location=loc,rotation=rot); o=bpy.context.object; o.data.body=body; o.data.size=size
     o.data.extrude=.008; o.data.materials.append(material); return o
 def pyramid(cx,cy,base=38,levels=24):
-    # Individual beveled masonry courses make the silhouette and surface read as 3D stone.
+    # Build all masonry blocks into ONE mesh object. Geometry remains real 3D,
+    # but hundreds of Blender objects are replaced by a single draw object.
+    verts=[]; faces=[]; material_ids=[]
     for row in range(levels):
         width=base*(1-row/levels); z=row*.62+.31; count=max(4,int(width/1.7))
         for j in range(count):
             x=cx-width/2+(j+.5)*width/count
-            cube("Individual limestone block",(x,cy,z),(width/count*.96,1.35,.58),pale if (row+j)%5 else sand,.045)
+            sx=width/count*.96; sy=1.35; sz=.58
+            x0,x1=x-sx/2,x+sx/2; y0,y1=cy-sy/2,cy+sy/2; z0,z1=z-sz/2,z+sz/2
+            base_idx=len(verts)
+            verts.extend([(x0,y0,z0),(x1,y0,z0),(x1,y1,z0),(x0,y1,z0),
+                          (x0,y0,z1),(x1,y0,z1),(x1,y1,z1),(x0,y1,z1)])
+            faces.extend([(base_idx+a for a in face) for face in
+                          ((0,3,2,1),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7))])
+            material_ids.extend([1 if (row+j)%5==0 else 0]*6)
+    mesh=bpy.data.meshes.new("Merged limestone masonry mesh")
+    mesh.from_pydata(verts,[],faces); mesh.materials.append(pale); mesh.materials.append(sand)
+    mesh.update()
+    obj=bpy.data.objects.new("Pyramid | merged individual limestone blocks",mesh)
+    bpy.context.collection.objects.link(obj); obj.location=(0,0,0)
+    for poly,idx in zip(mesh.polygons,material_ids): poly.material_index=idx
+    bevel=obj.modifiers.new("Subtle worn block edges","BEVEL"); bevel.width=.035; bevel.segments=1
+    obj.modifiers.new("Weighted stone normals","WEIGHTED_NORMAL")
+    return obj
+
 def light_camera(target=(0,0,8),distance=80,angle=0,elev=28):
     bpy.ops.object.camera_add(location=(distance*math.cos(angle),distance*math.sin(angle),elev))
     cam=bpy.context.object; direction=Vector(target)-cam.location; cam.rotation_euler=direction.to_track_quat("-Z","Y").to_euler()
