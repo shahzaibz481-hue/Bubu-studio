@@ -1,7 +1,23 @@
 {
   "version": 1,
   "policy": "Only a newly rendered, source-documented documentary can enter review. Rejected videos remain archived and cannot be published. Owner approval is mandatory.",
-  "items": [],
+  "items": [
+    {
+      "id": "great-pyramid-scene-matched-urdu-v2",
+      "title": "مصر کا عظیم اہرام: ثبوت، تعمیر اور پوشیدہ راستے",
+      "category": "History & Civilizations",
+      "description": "New scene-matched edition with distinct original motion-graphic scenes, a schematic Nile/Giza map, timeline, dimensions, logistics chart, ramp theory diagram, pyramid cutaway, muon-void graphic and 2023 corridor graphic. Urdu neural narration is segmented by paragraph for more natural pacing; music is mixed underneath. Technical checks only; owner must watch and approve.",
+      "video": "docs/rendered/great-pyramid-new-documentary.mp4",
+      "captions": "docs/rendered/great-pyramid-new-ur.srt",
+      "script": "docs/pilot-great-pyramid-voice-ur.txt",
+      "technical_check": "docs/rendered/new-documentary-technical-check.json",
+      "resolution": "1920x1080",
+      "duration_seconds": 496.375,
+      "status": "needs_review",
+      "published": false,
+      "human_review_required": true
+    }
+  ],
   "last_policy_review": "2026-12-21",
   "archived": [
     {
