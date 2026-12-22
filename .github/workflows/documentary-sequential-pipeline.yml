@@ -91,6 +91,12 @@ jobs:
           subprocess.run(['ffmpeg','-y','-i',str(visual),'-i',str(audio),'-f','lavfi','-i',f'aevalsrc=0.045*sin(2*PI*55*t)+0.028*sin(2*PI*82.41*t)+0.018*sin(2*PI*110*t):s=48000:d={duration}','-filter_complex','[1:a]volume=2.0[voice];[2:a]lowpass=f=1200,volume=0.10,afade=t=in:st=0:d=4[music];[voice][music]amix=inputs=2:duration=first:dropout_transition=2,alimiter=limit=0.95[a]','-map','0:v:0','-map','[a]','-shortest','-c:v','copy','-c:a','aac','-b:a','192k','-movflags','+faststart',str(out)],check=True)
           print('TRUE_3D_VIDEO_COMPOSED',out)
           PY
+      - name: Generate English and Hindi subtitle tracks (free translation endpoint)
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m pip install --user --break-system-packages --upgrade deep-translator
+          python3 scripts/translate_subtitles.py
       - name: Validate video, audio, subtitles and technical report
         shell: bash
         run: |
@@ -100,6 +106,8 @@ jobs:
           CHECK=docs/rendered/new-documentary-technical-check.json
           test -s "$VIDEO"
           test -s "$SRT"
+          test -s docs/rendered/great-pyramid-new-en.vtt
+          test -s docs/rendered/great-pyramid-new-hi.vtt
           test -s "$CHECK"
           python3 - <<'PY'
           import json, subprocess
@@ -143,6 +151,7 @@ jobs:
             "description":"Procedural Blender-rendered 3D animated scenes with camera and object movement, 1080p, Urdu neural narration at 2x mix level, low background music and timed Urdu subtitles. Technical validation only; owner watch-through and approval required.",
             "video":"docs/rendered/great-pyramid-new-documentary.mp4",
             "captions":"docs/rendered/great-pyramid-new-ur.srt",
+            "subtitle_tracks":{"ur":"docs/rendered/great-pyramid-new-ur.srt","en":"docs/rendered/great-pyramid-new-en.vtt","hi":"docs/rendered/great-pyramid-new-hi.vtt"},
             "script":"docs/pilot-great-pyramid-voice-ur.txt",
             "technical_check":"docs/rendered/new-documentary-technical-check.json",
             "resolution":"1920x1080",
@@ -159,7 +168,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/rendered/great-pyramid-new-documentary.mp4 docs/rendered/great-pyramid-new-ur.srt docs/rendered/new-documentary-technical-check.json docs/documentary-queue.json docs/rendered/blender-3d-render.log
+          git add docs/rendered/great-pyramid-new-documentary.mp4 docs/rendered/great-pyramid-new-ur.srt docs/rendered/great-pyramid-new-en.vtt docs/rendered/great-pyramid-new-hi.vtt docs/rendered/new-documentary-technical-check.json docs/documentary-queue.json docs/rendered/blender-3d-render.log
           git commit -m "Build and validate documentary review output" || echo "No changes to commit"
           git push origin HEAD:documentary-review-build-2026-12-21
       - name: Upload logs and technical diagnostics
