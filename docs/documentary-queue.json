@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "policy": "Only newly rendered, source-documented documentaries enter review. Rejected videos remain archived and cannot be published. Owner approval is mandatory.",
+  "items": [
+    {
+      "id": "great-pyramid-scene-matched-urdu-v2",
+      "title": "مصر کا عظیم اہرام: ثبوت، تعمیر اور پوشیدہ راستے",
+      "category": "History & Civilizations",
+      "description": "Full 1080p Urdu documentary for owner review. Scene-matched original motion-graphic visuals, timeline, maps, data graphics and segmented Urdu narration. Technical checks passed; human watch-through and approval required.",
+      "video": "docs/rendered/great-pyramid-new-documentary.mp4",
+      "video_url": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-review-build-2026-12-21/docs/rendered/great-pyramid-new-documentary.mp4",
+      "captions": "docs/rendered/great-pyramid-new-ur.srt",
+      "resolution": "1920x1080",
+      "duration_seconds": 496.375,
+      "status": "needs_review",
+      "published": false,
+      "human_review_required": true
+    }
+  ]
+}

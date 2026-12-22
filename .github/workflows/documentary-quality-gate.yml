@@ -1,0 +1,27 @@
+name: Documentary quality gate
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "docs/documentary-queue.json"
+      - "bot/documentary_pipeline.py"
+      - "bot/documentary_voice.py"
+      - "bot/documentary_blender.py"
+      - "bot/documentary_render.py"
+      - "docs/test-renders/**"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile documentary tools
+        run: python3 -m py_compile bot/documentary_pipeline.py bot/documentary_voice.py bot/documentary_blender.py bot/documentary_render.py
+      - name: Validate documentary queue
+        run: |
+          python3 bot/documentary_pipeline.py validate

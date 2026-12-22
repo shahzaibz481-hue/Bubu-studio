@@ -1,0 +1,66 @@
+{
+  "title": "Khufu Ka Pyramid: Sehra Ka Chhupa Hua Raaz",
+  "description": "A short Urdu documentary about the Great Pyramid of Giza, its scale, inner passage and the ScanPyramids discovery. Production build: procedural Blender 3D shots, neural Urdu voice, subtitles, final MP4.",
+  "language": "ur",
+  "voice": "ur-PK-AsadNeural",
+  "rate": "+3%",
+  "pitch": "+0Hz",
+  "lines": [
+    {
+      "text": "مصر کے صحرا میں کھڑا یہ عظیم اہرام، ہزاروں سال سے انسانی تاریخ کا ایک حیرت انگیز راز اپنے اندر چھپائے ہوئے ہے۔",
+      "pause_after": 0.55
+    },
+    {
+      "text": "یہ خوفو کا عظیم اہرام ہے۔ اسے قدیم مصر کے دور میں تقریباً چار ہزار پانچ سو سال پہلے تعمیر کیا گیا تھا۔",
+      "pause_after": 0.45
+    },
+    {
+      "text": "اپنی اصل حالت میں اس کی بلندی تقریباً ایک سو چھیالیس میٹر تھی۔ صدیوں تک یہ دنیا کی سب سے اونچی انسانی تعمیر رہا۔",
+      "pause_after": 0.5
+    },
+    {
+      "text": "اس کے اندر تنگ راستوں کے بعد گرینڈ گیلری موجود ہے، جو اپنی بناوٹ اور پتھروں کی انجینئرنگ سے آج بھی حیران کرتی ہے۔",
+      "pause_after": 0.5
+    },
+    {
+      "text": "دو ہزار سترہ میں اسکین پیرامڈز منصوبے نے میون ذرات کی مدد سے ایک بڑا خالی حصہ دریافت کیا، جسے بگ وائیڈ کہا گیا۔",
+      "pause_after": 0.55
+    },
+    {
+      "text": "لیکن اس خالی جگہ کا اصل مقصد آج تک یقینی طور پر معلوم نہیں۔ شاید اسی لیے یہ اہرام آج بھی نئے سوال اٹھاتا ہے۔",
+      "pause_after": 0.7
+    }
+  ],
+  "sources": [
+    "https://www.britannica.com/topic/Great-Pyramid-of-Giza",
+    "https://www.scanpyramids.org/",
+    "https://whc.unesco.org/en/list/86/"
+  ],
+  "shots": [
+    {
+      "visual": "pyramid",
+      "label": "THE GREAT PYRAMID",
+      "seconds": 9
+    },
+    {
+      "visual": "excavation",
+      "label": "ANCIENT ENGINEERING",
+      "seconds": 9
+    },
+    {
+      "visual": "chamber",
+      "label": "INSIDE THE MONUMENT",
+      "seconds": 9
+    },
+    {
+      "visual": "map",
+      "label": "THE HIDDEN SPACE",
+      "seconds": 9
+    },
+    {
+      "visual": "artifact",
+      "label": "A QUESTION STILL OPEN",
+      "seconds": 9
+    }
+  ]
+}

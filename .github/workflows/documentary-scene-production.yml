@@ -1,0 +1,71 @@
+name: Documentary scene-matched Urdu production
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/documentary-scene-production.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: documentary-scene-production
+  cancel-in-progress: true
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: documentary-review-build-2026-12-21
+          fetch-depth: 0
+      - name: Install render tools and fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-noto-core fonts-noto-extra fonts-dejavu-core
+          python3 -m pip install --user --break-system-packages edge-tts pillow numpy
+      - name: Render scenes, Urdu neural voice and documentary edit
+        env:
+          URDU_VOICE: ur-PK-AsadNeural
+        run: python3 scripts/build_documentary.py
+      - name: Add private review item to queue
+        run: |
+          python3 - <<'PY'
+          import json, pathlib
+          q=pathlib.Path("docs/documentary-queue.json")
+          data=json.loads(q.read_text()) if q.exists() else {"version":1,"items":[]}
+          check=json.loads(pathlib.Path("docs/rendered/new-documentary-technical-check.json").read_text())
+          item={
+            "id":"great-pyramid-scene-matched-urdu-v2",
+            "title":"مصر کا عظیم اہرام: ثبوت، تعمیر اور پوشیدہ راستے",
+            "category":"History & Civilizations",
+            "description":"New scene-matched edition with distinct original motion-graphic scenes, a schematic Nile/Giza map, timeline, dimensions, logistics chart, ramp theory diagram, pyramid cutaway, muon-void graphic and 2023 corridor graphic. Urdu neural narration is segmented by paragraph for more natural pacing; music is mixed underneath. Technical checks only; owner must watch and approve.",
+            "video":"docs/rendered/great-pyramid-new-documentary.mp4",
+            "captions":"docs/rendered/great-pyramid-new-ur.srt",
+            "script":"docs/pilot-great-pyramid-voice-ur.txt",
+            "technical_check":"docs/rendered/new-documentary-technical-check.json",
+            "resolution":"1920x1080",
+            "duration_seconds":check["duration_seconds"],
+            "status":"needs_review",
+            "published":False,
+            "human_review_required":True
+          }
+          data["items"]=[x for x in data.get("items",[]) if x.get("id")!="great-pyramid-scene-matched-urdu-v2"]
+          data["items"].append(item)
+          q.write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n")
+          PY
+      - name: Commit review render to documentary branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/rendered/great-pyramid-new-documentary.mp4 docs/rendered/great-pyramid-new-ur.srt docs/rendered/new-documentary-technical-check.json docs/documentary-queue.json
+          git commit -m "Render scene-matched Urdu documentary v2" || echo "No changes to commit"
+          git push origin HEAD:documentary-review-build-2026-12-21
+      - name: Upload review diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: scene-matched-documentary-diagnostics
+          path: docs/rendered/new-documentary-technical-check.json
+          if-no-files-found: ignore

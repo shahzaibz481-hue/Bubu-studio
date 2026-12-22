@@ -1,7 +1,7 @@
 {
  "engine": "munna",
  "variety_mains": 68,
- "variety_shorts": 192,
+ "variety_shorts": 194,
  "cast": [
   {
    "emoji": "👧",
@@ -51,6 +51,16 @@
    "emoji": "🛝",
    "name": "Whose turn?",
    "about": "one turn each on the slide"
+  },
+  {
+   "emoji": "⛰️",
+   "name": "The talking hill",
+   "about": "kind words come back to you"
+  },
+  {
+   "emoji": "🙈",
+   "name": "Hide and seek",
+   "about": "Bobo's funny way to hide"
   },
   {
    "emoji": "🔎",
@@ -105,8 +115,21 @@
  ],
  "recent": [
   {
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "status": "waiting",
+   "titles": [
+    "Hawai Jahaz Ka Khazana 🗺️",
+    "Chalo Ginein Taara 🔢",
+    "Bobo Ke Liye Surprise 💖",
+    "Ghayab Tarbooz! 😂",
+    "Jadui Bulbula ✨",
+    "Taqat Wala Malta 🥕",
+    "Taara Kahan Gaya? 😱"
+   ]
+  },
+  {
+   "date": "2026-12-21",
+   "status": "approved",
    "titles": [
     "Bari Daud: Phool Tak 🏁",
     "Safai Ki Race! 🧹",
@@ -132,7 +155,7 @@
   },
   {
    "date": "2026-12-19",
-   "status": "approved",
+   "status": "published",
    "titles": [
     "Bari Daud: Tohfa Tak 🏁",
     "Bada Tukda Kiska? Kela 😂",
@@ -253,20 +276,11 @@
     "Bhooka Nanha Suar",
     "Mama Ke Liye Surprise"
    ]
-  },
-  {
-   "date": "2026-12-09",
-   "status": "published",
-   "titles": [
-    "Bari Daud: Gubbara Tak",
-    "Sorry Bolna Seekho",
-    "Bus Kahan Gayi?"
-   ]
   }
  ],
- "updated": "2026-12-21T04:15+00:00",
+ "updated": "2026-12-22T03:51+00:00",
  "today": {
-  "title": "Bari Daud: Phool Tak",
-  "why": "Mishi & Bobo: friendship-race"
+  "title": "Hawai Jahaz Ka Khazana",
+  "why": "Mishi & Bobo: treasure-hunt"
  }
 }

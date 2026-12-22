@@ -604,5 +604,53 @@
   "story": "short:gen:kite:kite",
   "title": "Patang Ki Ladai!",
   "seed": 7400114
+ },
+ {
+  "date": "2026-12-22",
+  "story": "main:gen:treasure:plane",
+  "title": "Hawai Jahaz Ka Khazana",
+  "seed": 7399720
+ },
+ {
+  "date": "2026-12-22",
+  "story": "main:gen:wishes:crown",
+  "title": "Jadui Taaj Ki Teen Khwahishein",
+  "seed": 7399720
+ },
+ {
+  "date": "2026-12-22",
+  "story": "short:gen:count:star",
+  "title": "Chalo Ginein Taara",
+  "seed": 7399733
+ },
+ {
+  "date": "2026-12-22",
+  "story": "short:gen:gift:watermelon",
+  "title": "Bobo Ke Liye Surprise",
+  "seed": 7399746
+ },
+ {
+  "date": "2026-12-22",
+  "story": "short:gen:twist:watermelon",
+  "title": "Ghayab Tarbooz!",
+  "seed": 7399821
+ },
+ {
+  "date": "2026-12-22",
+  "story": "short:gen:magic:bubble",
+  "title": "Jadui Bulbula",
+  "seed": 7399922
+ },
+ {
+  "date": "2026-12-22",
+  "story": "short:gen:healthy:orange_fruit",
+  "title": "Taqat Wala Malta",
+  "seed": 7400023
+ },
+ {
+  "date": "2026-12-22",
+  "story": "short:gen:lost:star",
+  "title": "Taara Kahan Gaya?",
+  "seed": 7400124
  }
 ]
