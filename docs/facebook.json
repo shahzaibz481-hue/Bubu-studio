@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T19:51:17Z",
+ "updated": "2026-12-22T20:44:42Z",
  "videos": [
   {
    "id": "2269592520573110",
@@ -22,8 +22,8 @@
    "title": "Chalo Ginein Taara 🔢 | Mishi Aur Bobo #shorts",
    "url": "https://www.facebook.com/reel/1873414637189576/",
    "created": "2026-12-22T03:58:03+0000",
-   "published": false,
-   "scheduled": "2026-12-22T20:30:00+0000",
+   "published": true,
+   "scheduled": null,
    "length": 17.633,
    "likes": 0,
    "comments": 0,
@@ -712,18 +712,6 @@
    "likes": 4,
    "comments": 1,
    "views": null
-  },
-  {
-   "id": "451496534192013",
-   "title": "آؤچلیں پھر سے ❤️\n\nICC - International Cricket Council Pakistan Cricket Team Pakistan Tehre",
-   "url": "https://www.facebook.com/reel/451496534192013/",
-   "created": "2024-06-05T17:35:54+0000",
-   "published": true,
-   "scheduled": null,
-   "length": 75.666,
-   "likes": 1,
-   "comments": 2,
-   "views": null
   }
  ],
  "error": null,
@@ -733,11 +721,6 @@
  "likes": 1022,
  "total_views": 0,
  "history": [
-  {
-   "t": "2026-12-04T23:00Z",
-   "followers": 1021,
-   "views": 0
-  },
   {
    "t": "2026-12-05T00:00Z",
    "followers": 1021,
@@ -2410,6 +2393,11 @@
   },
   {
    "t": "2026-12-22T19:00Z",
+   "followers": 1022,
+   "views": 0
+  },
+  {
+   "t": "2026-12-22T20:00Z",
    "followers": 1022,
    "views": 0
   }
