@@ -55,7 +55,7 @@ def pyramid(cx,cy,base=38,levels=24):
             base_idx=len(verts)
             verts.extend([(x0,y0,z0),(x1,y0,z0),(x1,y1,z0),(x0,y1,z0),
                           (x0,y0,z1),(x1,y0,z1),(x1,y1,z1),(x0,y1,z1)])
-            faces.extend([(base_idx+a for a in face) for face in
+            faces.extend([tuple(base_idx+a for a in face) for face in
                           ((0,3,2,1),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7))])
             material_ids.extend([1 if (row+j)%5==0 else 0]*6)
     mesh=bpy.data.meshes.new("Merged limestone masonry mesh")
