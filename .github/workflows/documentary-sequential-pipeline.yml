@@ -15,7 +15,7 @@ permissions:
   actions: read
 concurrency:
   group: documentary-sequential-pipeline-v2
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   documentary:
     runs-on: ubuntu-latest
@@ -105,15 +105,15 @@ jobs:
         run: |
           set -euo pipefail
           render_ok=0
-          for attempt in 1 2; do
+          for attempt in 1 2 3; do
             echo "BLENDER_RENDER_ATTEMPT=$attempt"
             if blender --background --threads 2 --python scripts/render_documentary_3d.py -- docs/rendered 2>&1 | tee "docs/rendered/blender-3d-render-attempt-$attempt.log"; then
               render_ok=1
               break
             fi
-            if [ "$attempt" -eq 1 ]; then
-              echo "Blender render failed; preserving verified chapter MP4 checkpoints. Renderer will resume and rebuild only invalid chapters."
-              sleep 15
+            if [ "$attempt" -lt 3 ]; then
+              echo "Blender render failed on attempt $attempt. Keeping verified chapter MP4 checkpoints; next attempt will resume valid chapters and rebuild the failed chapter."
+              sleep $((attempt * 20))
             fi
           done
           test "$render_ok" -eq 1 || { echo "BLENDER_RENDER_FAILED_AFTER_RETRY" >&2; exit 1; }
@@ -229,7 +229,22 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add docs/rendered/great-pyramid-new-documentary.mp4 docs/rendered/great-pyramid-new-ur.srt docs/rendered/great-pyramid-new-en.vtt docs/rendered/great-pyramid-new-hi.vtt docs/rendered/new-documentary-technical-check.json docs/documentary-queue.json docs/rendered/blender-3d-render-attempt-*.log
           git commit -m "Build and validate documentary review output" || echo "No changes to commit"
-          git push origin HEAD:documentary-review-build-2026-12-21
+          pushed=0
+          for attempt in 1 2 3; do
+            if git push origin HEAD:documentary-review-build-2026-12-21; then
+              pushed=1
+              break
+            fi
+            echo "Git push failed on attempt $attempt; refreshing remote and retrying."
+            git fetch origin documentary-review-build-2026-12-21
+            git rebase origin/documentary-review-build-2026-12-21 || {
+              git rebase --abort || true
+              echo "AUTO_RECOVERY_REBASE_FAILED" >&2
+              exit 1
+            }
+            sleep $((attempt * 10))
+          done
+          test "$pushed" -eq 1 || { echo "GIT_PUSH_FAILED_AFTER_RETRIES" >&2; exit 1; }
       - name: Upload logs and technical diagnostics
         if: always()
         uses: actions/upload-artifact@v4
