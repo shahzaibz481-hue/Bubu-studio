@@ -1,29 +1,153 @@
 #!/usr/bin/env python3
-"""Create timed English and Hindi subtitle tracks from the Urdu master SRT."""
-import re, time, sys
+"""Translate the existing, narration-timed Urdu SRT into English and Hindi WebVTT.
+
+The Urdu SRT is created by build_documentary.py from measured TTS paragraph
+durations. This script never invents cue timing or silently labels Urdu fallback
+text as a successful translation.
+"""
+import json
+import re
+import subprocess
+import time
 from pathlib import Path
+
 from deep_translator import GoogleTranslator
 
-src=Path("docs/rendered/great-pyramid-new-ur.srt")
-text=src.read_text(encoding="utf-8").strip()
-blocks=re.split(r"\n\s*\n",text)
-for target,filename in [("en","great-pyramid-new-en.vtt"),("hi","great-pyramid-new-hi.vtt")]:
-    translator=GoogleTranslator(source="ur",target=target)
-    out=["WEBVTT",""]
-    for block in blocks:
-        lines=block.splitlines()
-        if len(lines)<3 or "-->" not in lines[1]: continue
-        cue=lines[1].replace(",",".")
-        original=" ".join(lines[2:])
-        translated=None
-        for attempt in range(4):
-            try:
-                translated=translator.translate(original)
-                if translated: break
-            except Exception as e:
-                if attempt==3: raise RuntimeError(f"Subtitle translation failed ({target}): {e}")
-                time.sleep(3*(attempt+1))
-        out.extend([cue,translated,""])
-        time.sleep(.35)
-    Path("docs/rendered",filename).write_text("\n".join(out),encoding="utf-8")
-    print("SUBTITLE_TRANSLATION_READY",target,filename)
+ROOT = Path("docs/rendered")
+VIDEO = ROOT / "great-pyramid-new-documentary.mp4"
+UR_SRT = ROOT / "great-pyramid-new-ur.srt"
+EN_VTT = ROOT / "great-pyramid-new-en.vtt"
+HI_VTT = ROOT / "great-pyramid-new-hi.vtt"
+CHECK_JSON = ROOT / "new-documentary-technical-check.json"
+
+TIME_RE = re.compile(
+    r"^(\d{2}:\d{2}:\d{2}[,.]\d{3})\s+-->\s+"
+    r"(\d{2}:\d{2}:\d{2}[,.]\d{3})$"
+)
+
+
+def probe_duration(path: Path) -> float:
+    if not path.is_file() or path.stat().st_size == 0:
+        raise RuntimeError(f"Required video is missing or empty: {path}")
+    raw = subprocess.check_output(
+        ["ffprobe", "-v", "error", "-show_entries", "format=duration",
+         "-of", "csv=p=0", str(path)],
+        text=True,
+    ).strip()
+    duration = float(raw)
+    if duration <= 0:
+        raise RuntimeError("Final video duration is invalid")
+    return duration
+
+
+def to_seconds(value: str) -> float:
+    h, m, tail = value.replace(",", ".").split(":")
+    return int(h) * 3600 + int(m) * 60 + float(tail)
+
+
+def parse_srt(path: Path):
+    if not path.is_file():
+        raise RuntimeError(f"Urdu subtitle source missing: {path}")
+    raw = path.read_text(encoding="utf-8-sig").strip()
+    if not raw:
+        raise RuntimeError("Urdu SRT is empty")
+    cues = []
+    for block in re.split(r"\n\s*\n", raw):
+        lines = [line.strip() for line in block.splitlines() if line.strip()]
+        time_index = next((i for i, line in enumerate(lines) if "-->" in line), None)
+        if time_index is None or time_index + 1 >= len(lines):
+            continue
+        match = TIME_RE.match(lines[time_index])
+        if not match:
+            raise RuntimeError(f"Invalid SRT timing line: {lines[time_index]}")
+        start, end = match.groups()
+        text = " ".join(lines[time_index + 1:]).strip()
+        if not text:
+            raise RuntimeError("Urdu SRT contains an empty subtitle cue")
+        start_s, end_s = to_seconds(start), to_seconds(end)
+        if start_s < 0 or end_s <= start_s:
+            raise RuntimeError(f"Invalid subtitle interval: {start} --> {end}")
+        cues.append((start.replace(",", "."), end.replace(",", "."), start_s, end_s, text))
+    if not cues:
+        raise RuntimeError("No valid Urdu subtitle cues were found")
+    return cues
+
+
+def translate_cue(translator, text: str, language: str) -> str:
+    last_error = None
+    for attempt in range(1, 4):
+        try:
+            result = translator.translate(text)
+            if result and result.strip() and result.strip() != text.strip():
+                return result.strip()
+            last_error = "Translation endpoint returned empty or unchanged text"
+        except Exception as exc:
+            last_error = str(exc)
+        if attempt < 3:
+            time.sleep(attempt * 2)
+    raise RuntimeError(f"{language} translation failed after 3 attempts: {last_error}")
+
+
+def write_vtt(path: Path, cues, translator, language: str) -> int:
+    lines = ["WEBVTT", ""]
+    for start, end, _, _, ur_text in cues:
+        translated = translate_cue(translator, ur_text, language)
+        lines.extend([f"{start} --> {end}", translated, ""])
+        time.sleep(0.25)
+    path.write_text("\n".join(lines).rstrip() + "\n", encoding="utf-8")
+    # Re-open and verify a complete WebVTT header and one cue per source cue.
+    written = path.read_text(encoding="utf-8")
+    count = len(re.findall(r"^\d{2}:\d{2}:\d{2}\.\d{3} --> ", written, re.M))
+    if not written.startswith("WEBVTT\n") or count != len(cues):
+        raise RuntimeError(f"Generated {language} WebVTT failed validation")
+    return count
+
+
+def main() -> None:
+    ROOT.mkdir(parents=True, exist_ok=True)
+    duration = probe_duration(VIDEO)
+    cues = parse_srt(UR_SRT)
+    latest_end = max(cue[3] for cue in cues)
+    if latest_end > duration + 0.75:
+        raise RuntimeError(
+            f"Subtitle timing exceeds final video duration: {latest_end:.3f}s > {duration:.3f}s"
+        )
+
+    en_count = write_vtt(
+        EN_VTT, cues, GoogleTranslator(source="ur", target="en"), "English"
+    )
+    hi_count = write_vtt(
+        HI_VTT, cues, GoogleTranslator(source="ur", target="hi"), "Hindi"
+    )
+
+    check = {}
+    if CHECK_JSON.is_file():
+        try:
+            check = json.loads(CHECK_JSON.read_text(encoding="utf-8"))
+        except (json.JSONDecodeError, OSError):
+            check = {}
+    check.update({
+        "duration_seconds": round(duration, 3),
+        "subtitle_cue_count": len(cues),
+        "subtitle_translation": "complete",
+        "subtitle_tracks": {
+            "ur": str(UR_SRT),
+            "en": str(EN_VTT),
+            "hi": str(HI_VTT),
+        },
+        "subtitle_timing_source": "measured Urdu narration paragraph timings",
+    })
+    CHECK_JSON.write_text(
+        json.dumps(check, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    print(
+        "SUBTITLE_TRACKS_READY",
+        f"ur={len(cues)} en={en_count} hi={hi_count}",
+        f"video_duration={duration:.3f}s",
+        flush=True,
+    )
+
+
+if __name__ == "__main__":
+    main()
