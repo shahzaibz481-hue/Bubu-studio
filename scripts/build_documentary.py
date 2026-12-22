@@ -171,6 +171,17 @@ run(["ffmpeg","-y","-f","concat","-safe","0","-i",str(concat),"-c:a","libmp3lame
 # Use silence-aware paragraph boundaries and render a matched motion plate for each paragraph.
 # Audio concat above is seamless; 0.35s chapter breathing is inserted in the final mix.
 audio=ROOT/"narration-raw.mp3"; total=duration(audio)
+# Write the Urdu subtitle track before the audio-only early exit as well.
+# Timings use measured TTS paragraph durations, with the same pauses as narration.
+def stamp(sec):
+    ms=round(sec*1000); h,ms=divmod(ms,3600000); m,ms=divmod(ms,60000); s,ms=divmod(ms,1000)
+    return f"{h:02}:{m:02}:{s:02},{ms:03}"
+subs=[]; cursor=0.0
+for i,(p,secs) in enumerate(zip(paragraphs,lengths),1):
+    subs.append(f"{i}\n{stamp(cursor)} --> {stamp(cursor+secs)}\n{p}\n")
+    cursor+=secs+.35
+(ROOT/"great-pyramid-new-ur.srt").write_text("\n".join(subs),encoding="utf-8")
+
 # The sequential workflow uses this script only to create narration assets.
 # Skip the rejected still-plate render; Blender owns the final true-3D visuals.
 if os.environ.get("DOCUMENTARY_AUDIO_ONLY") == "1":
