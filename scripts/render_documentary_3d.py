@@ -203,6 +203,14 @@ def shot(index,frames,out):
 for i,v in enumerate(voice_files):
     frames=max(36,int((dur(v)+.35)*FPS))
     out=root/f"3d-chapter-{i+1:02d}.mp4"
+    # Resume from the last verified chapter after a runner interruption.
+    if out.exists() and out.stat().st_size>100_000:
+        probe=subprocess.run(["ffmpeg","-v","error","-i",str(out),"-f","null","-"],
+                             stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+        if probe.returncode==0:
+            print("REUSE_VALID_CHAPTER",i+1,str(out),flush=True)
+            continue
+        out.unlink(missing_ok=True)
     print("RENDER_3D_CHAPTER",i+1,"frames",frames,flush=True)
     shot(i,frames,out)
 print("TRUE_3D_CHAPTERS_COMPLETE",len(voice_files),flush=True)
