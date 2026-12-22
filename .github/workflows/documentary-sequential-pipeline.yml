@@ -124,8 +124,7 @@ jobs:
           voices=sorted(root.glob("voice-*.mp3"))
           assert len(clips)==len(voices) and len(clips)>=9, (len(clips),len(voices))
           listing=root/"3d-video-list.txt"
-          listing.write_text("".join("file '{}'
-".format(p.resolve()) for p in clips),encoding="utf-8")
+          listing.write_text("".join("file '{}'\n".format(p.resolve()) for p in clips),encoding="utf-8")
           visual=root/"true-3d-visuals.mp4"
           subprocess.run(["ffmpeg","-y","-f","concat","-safe","0","-i",str(listing),"-c","copy","-movflags","+faststart",str(visual)],check=True)
           audio=root/"narration-raw.mp3"
@@ -154,8 +153,7 @@ jobs:
             "duration_seconds":round(audio_duration,3),
             "status":"technical_checks_pending"
           }
-          check.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"
-",encoding="utf-8")
+          check.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
           print("VIDEO_COMPOSED",out,"chapters",len(clips),"duration",audio_duration)
           PY
 
