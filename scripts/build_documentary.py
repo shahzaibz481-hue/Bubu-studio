@@ -171,6 +171,7 @@ run(["ffmpeg","-y","-f","concat","-safe","0","-i",str(concat),"-c:a","libmp3lame
 # Use silence-aware paragraph boundaries and render a matched motion plate for each paragraph.
 # Audio concat above is seamless; 0.35s chapter breathing is inserted in the final mix.
 audio=ROOT/"narration-raw.mp3"; total=duration(audio)
+lengths=[duration(p) for p in audio_files]
 # Write the Urdu subtitle track before the audio-only early exit as well.
 # Timings use measured TTS paragraph durations, with the same pauses as narration.
 def stamp(sec):
@@ -187,7 +188,6 @@ for i,(p,secs) in enumerate(zip(paragraphs,lengths),1):
 if os.environ.get("DOCUMENTARY_AUDIO_ONLY") == "1":
     print("NARRATION_ASSETS_READY_FOR_TRUE_3D_RENDER", flush=True)
     raise SystemExit(0)
-lengths=[duration(p) for p in audio_files]
 segments=[]
 for i,(img,secs) in enumerate(zip(scene_files,lengths)):
     out=ROOT/f"motion-{i+1:02d}.mp4"
