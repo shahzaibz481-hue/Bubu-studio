@@ -125,7 +125,7 @@
    "reject": null,
    "publishAt": null,
    "kids": true,
-   "views": 0,
+   "views": 1,
    "likes": 0,
    "comments": 0,
    "tags": 12,
@@ -141,7 +141,7 @@
    "reject": null,
    "publishAt": null,
    "kids": true,
-   "views": 47,
+   "views": 61,
    "likes": 0,
    "comments": 0,
    "tags": 12,
@@ -349,7 +349,7 @@
    "reject": null,
    "publishAt": null,
    "kids": true,
-   "views": 1071,
+   "views": 1072,
    "likes": 1,
    "comments": 0,
    "tags": 12,
@@ -557,7 +557,7 @@
    "reject": null,
    "publishAt": null,
    "kids": true,
-   "views": 377,
+   "views": 378,
    "likes": 3,
    "comments": 0,
    "tags": 14,
@@ -605,7 +605,7 @@
    "reject": null,
    "publishAt": null,
    "kids": true,
-   "views": 6,
+   "views": 7,
    "likes": 0,
    "comments": 0,
    "tags": 15,
@@ -948,5 +948,5 @@
    "desc_len": 1222
   }
  ],
- "checked": "2026-12-22T16:50:38Z"
+ "checked": "2026-12-22T17:44:49Z"
 }
