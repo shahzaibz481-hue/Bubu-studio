@@ -818,5 +818,49 @@
     "gen:kite:kite"
    ]
   }
+ },
+ {
+  "date": "2026-12-22",
+  "batch": "20261222",
+  "main": "munna-treasure-plane-720",
+  "shorts": [
+   "munna-count-star-733",
+   "munna-gift-watermelon-746",
+   "munna-twist-watermelon-821",
+   "munna-magic-bubble-922",
+   "munna-healthy-orange_fruit-23",
+   "munna-lost-star-124"
+  ],
+  "formats": {
+   "main": "story",
+   "short1": "story",
+   "short2": "story",
+   "tiktok1": "story",
+   "tiktok2": "story",
+   "tiktok3": "story",
+   "tiktok4": "story"
+  },
+  "viral": {
+   "main": "Munna & Mama: treasure-hunt"
+  },
+  "status": "waiting",
+  "munna": {
+   "main": "gen:treasure:plane",
+   "shorts": [
+    "gen:count:star",
+    "gen:gift:watermelon"
+   ],
+   "from": "random",
+   "research_main": {
+    "was": "gen:seaside:balloon",
+    "weight": 1.123
+   },
+   "tiktok": [
+    "gen:twist:watermelon",
+    "gen:magic:bubble",
+    "gen:healthy:orange_fruit",
+    "gen:lost:star"
+   ]
+  }
  }
 ]
