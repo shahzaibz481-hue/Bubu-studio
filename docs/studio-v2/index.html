@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bubu Studio 2.0 — Dual-Studio Dashboard</title>
+<style>
+:root{--bg:#070c18;--sf:#0f172a;--sf2:#16223d;--bd:#243558;--tx:#eef2ff;--mu:#94a3b8;--ac:#38bdf8;--ok:#34d399;--wa:#fbbf24;--ba:#f87171}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:radial-gradient(circle at top right,#162547,var(--bg) 55%);color:var(--tx);min-height:100vh}
+a{color:var(--ac);text-decoration:none}.hi{display:none!important}.ct{max-width:1120px;margin:0 auto;padding:14px}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;background:var(--sf);border:1px solid var(--bd);border-radius:14px;margin-bottom:14px;flex-wrap:wrap}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:14px;padding:16px}.sub{background:var(--sf2);border:1px solid var(--bd);border-radius:12px;padding:14px}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.btn{border:1px solid var(--bd);background:var(--sf2);color:var(--tx);padding:8px 13px;border-radius:10px;font-weight:600;cursor:pointer;font-size:.84rem}
+.btn.pr{background:linear-gradient(135deg,#0284c7,#4f46e5);border:0}.btn.ok{color:var(--ok);border-color:var(--ok)}.btn.wa{color:var(--wa);border-color:var(--wa)}.btn.ba{color:var(--ba);border-color:var(--ba)}
+.in{width:100%;padding:10px;border-radius:10px;border:1px solid var(--bd);background:#0a1122;color:var(--tx);margin:6px 0}
+.bdg{display:inline-block;padding:3px 9px;border-radius:99px;font-size:.72rem;font-weight:600;border:1px solid var(--bd);background:var(--sf2);color:var(--mu)}
+.bdg.ok{color:var(--ok);border-color:var(--ok)}.bdg.wa{color:var(--wa);border-color:var(--wa)}.bdg.ac{color:var(--ac);border-color:var(--ac)}
+.tabs{display:flex;gap:7px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px}.tab{white-space:nowrap;padding:7px 12px;border-radius:99px;border:1px solid var(--bd);background:var(--sf);color:var(--mu);cursor:pointer;font-weight:600;font-size:.82rem}
+.tab.on{background:var(--sf2);color:var(--tx);border-color:var(--ac)}.lw{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px}.lc{width:100%;max-width:400px}
+table{width:100%;border-collapse:collapse;font-size:.84rem}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--bd)}th{color:var(--mu)}
+.mu{color:var(--mu);font-size:.85rem;line-height:1.5}pre{background:#080d1a;border:1px solid var(--bd);border-radius:10px;padding:10px;overflow-x:auto;font-size:.76rem}
+</style>
+</head>
+<body>
+<section id="lv" class="lw"><div class="card lc">
+<h2 style="margin:0 0 6px">Bubu Studio 2.0</h2>
+<p class="mu">Dual-Studio Login. No API keys or secrets stored in browser JS.</p>
+<input id="pw" class="in" type="password" placeholder="Studio passphrase">
+<button id="lb" class="btn pr" style="width:100%">Sign In</button>
+<p id="le" class="mu" style="color:var(--ba)"></p>
+<p class="mu" style="font-size:.76rem">Preview passphrase: <code>bubu-preview</code> (SHA-256 verified)</p>
+</div></section>
+<main id="av" class="ct hi">
+<header><strong>Bubu Studio 2.0 <span class="bdg ok">Zero Budget</span> <span class="bdg ac">Approval-First</span></strong>
+<div style="display:flex;gap:8px"><button id="sw" class="btn">Switch Studio</button><button id="lo" class="btn">Sign Out</button></div></header>
+<section id="sv" class="g2">
+<div class="card"><span class="bdg ok">Preserved • Untouched</span><h3>Cartoon Studio</h3>
+<p class="mu">Opens your existing live Cartoon Studio on branch <code>main</code>. All characters, workflows, and schedules remain untouched.</p>
+<a class="btn pr" href="https://shahzaibz481-hue.github.io/Bubu-studio/" target="_blank" rel="noopener">Open Cartoon Studio ↗</a></div>
+<div class="card"><span class="bdg ac">New v2 • Isolated</span><h3>Documentary Studio 2.0</h3>
+<p class="mu">7 weekly categories, weighted topic scoring, free hybrid render workers, atomic checkpoints, QC gate, Urdu/EN/HI subtitles, and approval-locked publishing.</p>
+<button id="od" class="btn pr">Open Documentary Studio 2.0</button></div>
+</section>
+<section id="dv" class="hi">
+<div class="tabs" id="tb">
+<button class="tab on" data-t="ov">Overview</button><button class="tab" data-t="rq">Review Queue</button>
+<button class="tab" data-t="cat">Categories</button><button class="tab" data-t="sc">Topic Scorer</button>
+<button class="tab" data-t="rw">Render Workers</button><button class="tab" data-t="cl">Cleanup &amp; Security</button>
+</div>
+<div class="pn" data-p="ov"><div class="g3">
+<div class="card"><div class="mu">Branch</div><strong>documentary-studio-v2</strong></div>
+<div class="card"><div class="mu">Publishing Gate</div><strong>100% Approval-Locked</strong></div>
+<div class="card"><div class="mu">Old Run #47</div><strong>Cancelled (Backup Kept)</strong></div>
+</div><div class="card" style="margin-top:12px"><h3>Target Quotas</h3><table><tr><th>Platform</th><th>Quota</th><th>Format</th></tr>
+<tr><td>YouTube Long</td><td>3 / week</td><td>16:9 • 1920x1080 • 24 FPS</td></tr>
+<tr><td>YouTube Shorts</td><td>14 / week</td><td>9:16 • 1080x1920</td></tr>
+<tr><td>TikTok</td><td>8 / day (56 / week)</td><td>~3h spacing • 9:16</td></tr>
+<tr><td>Instagram &amp; Facebook</td><td>Existing preserved</td><td>Platform-adapted</td></tr></table></div></div>
+<div class="pn hi" data-p="rq"><div class="card"><h3>Approval-First Review Queue</h3>
+<input id="qs" class="in" placeholder="Search topic or category...">
+<div id="ql" style="display:grid;gap:10px;margin-top:10px"></div>
+<pre id="dp" class="hi"></pre></div></div>
+<div class="pn hi" data-p="cat"><div class="card"><h3>Weekly Master Categories</h3><table>
+<tr><th>Day</th><th>Category</th></tr>
+<tr><td>Monday</td><td>History &amp; Civilizations</td></tr><tr><td>Tuesday</td><td>Mystery &amp; Unsolved</td></tr>
+<tr><td>Wednesday</td><td>Science &amp; Universe</td></tr><tr><td>Thursday</td><td>Real Stories &amp; Events</td></tr>
+<tr><td>Friday</td><td>Business &amp; Billionaires</td></tr><tr><td>Saturday</td><td>Hidden World &amp; Geography</td></tr>
+<tr><td>Sunday</td><td>Weekly Champion (28-day: Views 35%, Watch 30%, Completion 20%, Engagement 15%)</td></tr></table></div></div>
+<div class="pn hi" data-p="sc"><div class="card"><h3>Topic Score Calculator</h3>
+<div class="g3"><input id="s1" class="in" type="number" value="85" title="Audience 25%"><input id="s2" class="in" type="number" value="80" title="Viral 20%"><input id="s3" class="in" type="number" value="88" title="Story 20%"><input id="s4" class="in" type="number" value="90" title="Sources 15%"><input id="s5" class="in" type="number" value="82" title="Visual 10%"><input id="s6" class="in" type="number" value="75" title="Gap 10%"></div>
+<button id="cb" class="btn pr">Calculate</button> <span id="so" class="bdg ac">—</span></div></div>
+<div class="pn hi" data-p="rw"><div class="card"><h3>Zero-Budget Hybrid Render Workers</h3><table>
+<tr><th>Worker</th><th>Use</th><th>Verified Limits</th></tr>
+<tr><td>GitHub Actions CPU</td><td>2D charts, FFmpeg, subtitles, QC</td><td>CPU-only, 6h job limit</td></tr>
+<tr><td>SheepIt Farm</td><td>Blender 3D scenes</td><td>Free points, ~2GB cap, no fixed deadline</td></tr>
+<tr><td>Google Colab Free T4</td><td>Manual GPU bursts</td><td>12h max, no guaranteed GPU, no scheduled notebooks</td></tr></table></div></div>
+<div class="pn hi" data-p="cl"><div class="card"><h3>Status &amp; Cleanup Gate</h3>
+<p class="mu">Cartoon Studio (<code>main</code>) is protected. Old documentary Run #47 is cancelled. 10 old workflows &amp; 3 old branches are held pending explicit owner approval (<code>OLD_DOCUMENTARY_CLEANUP_REPORT.md</code>).</p>
+<p class="mu">vidIQ &amp; Facebook API credentials remain strictly in GitHub Secrets.</p></div></div>
+</section></main>
+<script>
+const H="4c5ac5842276feea46acc52f35d06e2155419f32a002a7c0824eba96446538bd",K="bubu_v2_dec";
+const Q=[{id:"doc2-preview-001",t:"Mohenjo-daro Urban Drainage Engineering",c:"History & Civilizations",s:"ready_for_review",src:"https://whc.unesco.org/en/list/138/",vtt:"WEBVTT\n\n00:00:00.000 --> 00:00:05.000\n4,500 years ago, this city engineered covered drainage."}];
+async function sha(x){return Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(x)))).map(b=>b.toString(16).padStart(2,"0")).join("")}
+const gd=()=>{try{return JSON.parse(localStorage.getItem(K)||"{}")}catch{return{}}};
+const sd=(i,a)=>{const m=gd();m[i]={a,at:new Date().toISOString()};localStorage.setItem(K,JSON.stringify(m))};
+const lv=document.getElementById("lv"),av=document.getElementById("av"),sv=document.getElementById("sv"),dv=document.getElementById("dv");
+if(sessionStorage.getItem("bubu_auth")==="1"){lv.classList.add("hi");av.classList.remove("hi")}
+document.getElementById("lb").onclick=async()=>{const h=await sha(document.getElementById("pw").value);if(h===H){sessionStorage.setItem("bubu_auth","1");lv.classList.add("hi");av.classList.remove("hi")}else document.getElementById("le").textContent="Invalid passphrase"};
+document.getElementById("lo").onclick=()=>{sessionStorage.removeItem("bubu_auth");av.classList.add("hi");lv.classList.remove("hi")};
+document.getElementById("od").onclick=()=>{sv.classList.add("hi");dv.classList.remove("hi");rq()};
+document.getElementById("sw").onclick=()=>{dv.classList.add("hi");sv.classList.remove("hi")};
+document.querySelectorAll("#tb .tab").forEach(b=>b.onclick=()=>{document.querySelectorAll("#tb .tab").forEach(x=>x.classList.remove("on"));document.querySelectorAll(".pn").forEach(x=>x.classList.add("hi"));b.classList.add("on");document.querySelector(`[data-p="${b.dataset.t}"]`).classList.remove("hi")});
+function rq(){const q=(document.getElementById("qs").value||"").toLowerCase(),l=document.getElementById("ql");l.innerHTML="";const d=gd();Q.filter(i=>(i.t+i.c).toLowerCase().includes(q)).forEach(i=>{const st=d[i.id]?d[i.id].a:i.s,e=document.createElement("div");e.className="sub";e.innerHTML=`<strong>${i.t}</strong> <span class="bdg ac">${st}</span><p class="mu">${i.c} • <a href="${i.src}" target="_blank">UNESCO Source ↗</a></p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ok" data-a="approved">Approve</button><button class="btn wa" data-a="revision_requested">Revision</button><button class="btn ba" data-a="rejected">Reject</button><button class="btn" data-dl="1">Download VTT</button></div>`;e.querySelectorAll("[data-a]").forEach(x=>x.onclick=()=>{sd(i.id,x.dataset.a);const p=document.getElementById("dp");p.classList.remove("hi");p.textContent=JSON.stringify({workflow:"doc-v2-approval-publish.yml",id:i.id,status:x.dataset.a,locked:x.dataset.a==="approved"},null,2);rq()});e.querySelector("[data-dl]").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([i.vtt],{type:"text/plain"}));a.download=i.id+".vtt";a.click()};l.appendChild(e)})}
+document.getElementById("qs").oninput=rq;
+document.getElementById("cb").onclick=()=>{const n=id=>+document.getElementById(id).value||0,v=n("s1")*.25+n("s2")*.2+n("s3")*.2+n("s4")*.15+n("s5")*.1+n("s6")*.1;document.getElementById("so").textContent="Score: "+v.toFixed(1)+"/100"};
+</script>
+</body></html>
