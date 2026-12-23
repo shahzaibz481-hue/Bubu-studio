@@ -45,7 +45,9 @@ def valid_mp4(path, expected):
     except Exception:
         return False
 
-for chapter,voice in enumerate(voices,1):
+chapter_order=[6]+[n for n in range(1,len(voices)+1) if n!=6]
+for chapter in chapter_order:
+    voice=voices[chapter-1]
     expected=duration(voice)
     total=max(36,int((expected+.35)*FPS))
     output=root/f"3d-chapter-{chapter:02d}.mp4"
@@ -55,7 +57,7 @@ for chapter,voice in enumerate(voices,1):
         continue
     output.unlink(missing_ok=True)
     frames.mkdir(parents=True,exist_ok=True)
-    print(f"RESUME_CHAPTER {chapter} TOTAL_FRAMES {total}",flush=True)
+    print(f"RESUME_CHAPTER {chapter} FROM_ZERO_BASED_FRAME 0 (first PNG frame_0001.png) TOTAL_FRAMES {total}",flush=True)
     for start in range(1,total+1,CHUNK):
         end=min(total,start+CHUNK-1)
         needed=[n for n in range(start,end+1) if not valid_png(frames/f"frame_{n:04d}.png")]
