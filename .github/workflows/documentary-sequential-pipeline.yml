@@ -90,28 +90,47 @@ jobs:
           test -s docs/rendered/narration-raw.mp3
           test "$(find docs/rendered -maxdepth 1 -name 'voice-*.mp3' | wc -l)" -ge 9
 
-      - name: Find latest previous documentary checkpoint artifact
-        id: previous-checkpoint
-        uses: actions/github-script@v7
-        with:
-          script: |
-            const runs = await github.rest.actions.listWorkflowRuns({owner: context.repo.owner, repo: context.repo.repo, workflow_id: "documentary-sequential-pipeline.yml", branch: "documentary-review-build-2026-12-21", per_page: 20});
-            const candidates = runs.data.workflow_runs.filter(r => r.id !== context.runId && r.status === "completed" && r.head_branch === "documentary-review-build-2026-12-21").sort((a,b) => b.run_number-a.run_number);
-            for (const run of candidates) {
-              const artifacts = await github.rest.actions.listWorkflowRunArtifacts({owner: context.repo.owner, repo: context.repo.repo, run_id: run.id});
-              const artifact = artifacts.data.artifacts.find(a => a.name === "documentary-owner-review-preview" && !a.expired);
-              if (artifact) { core.setOutput("run_id", String(run.id)); core.setOutput("artifact_name", artifact.name); core.info(`Checkpoint source run ${run.run_number}, artifact ${artifact.id}`); return; }
-            }
-            core.info("No previous checkpoint artifact found; starting with a clean workspace.");
-
-      - name: Restore previous chapter frames and completed chapter MP4s
-        if: steps.previous-checkpoint.outputs.run_id != ''
+      - name: Restore Run 40 original checkpoint and render logs
         uses: actions/download-artifact@v4
         with:
-          name: ${{ steps.previous-checkpoint.outputs.artifact_name }}
-          run-id: ${{ steps.previous-checkpoint.outputs.run_id }}
+          name: documentary-owner-review-preview
+          run-id: 51271871817
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: docs/rendered
+
+      - name: Merge Run 45 completed clips and partial frame checkpoints
+        uses: actions/download-artifact@v4
+        with:
+          name: documentary-owner-review-preview
+          run-id: 51328321950
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: docs/rendered
+
+      - name: Verify merged Run 40 and Run 45 recovery inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          import re, json
+          root=Path("docs/rendered")
+          report={"source_runs":[40,45],"chapter_mp4s":[],"frame_checkpoints":{},"notes":[]}
+          for n in range(1,13):
+            mp4=root/f"3d-chapter-{n:02d}.mp4"
+            if mp4.is_file() and mp4.stat().st_size>100000:
+              report["chapter_mp4s"].append(n)
+            folder=root/f"3d-chapter-{n:02d}-frames"
+            frames=sorted(int(m.group(1)) for p in folder.glob("frame_*.png") if (m:=re.fullmatch(r"frame_(\d+)\.png",p.name)))
+            if frames:
+              report["frame_checkpoints"][str(n)]={"count":len(frames),"min":min(frames),"max":max(frames),"contiguous":frames==list(range(min(frames),max(frames)+1))}
+          report["notes"]=[
+            "Run 40 logs are retained for audit; only files physically present in either artifact are reusable.",
+            "Renderer validates MP4s and PNGs before reuse. Chapter 2 resumes from its first missing frame.",
+            "Chapters 3-5 will only be rerendered if their MP4/checkpoint files are absent from the merged artifacts."
+          ]
+          (root/"recovery-source-manifest.json").write_text(json.dumps(report,indent=2)+"\n")
+          print(json.dumps(report,indent=2))
+          PY
 
       - name: Compile-check resumable rendering scripts
         run: python3 -m py_compile scripts/render_documentary_3d.py scripts/render_documentary_batches.py

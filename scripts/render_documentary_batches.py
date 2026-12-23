@@ -47,6 +47,18 @@ def valid_mp4(path, expected):
 
 chapter_order=[6]+[n for n in range(1,len(voices)+1) if n!=6]
 for chapter in chapter_order:
+    if chapter == 7:
+        incomplete=[]
+        for prior in range(1,7):
+            prior_voice=voices[prior-1]
+            prior_expected=duration(prior_voice)
+            prior_total=max(36,int((prior_expected+.35)*FPS))
+            prior_mp4=root/f"3d-chapter-{prior:02d}.mp4"
+            if not valid_mp4(prior_mp4,prior_expected):
+                incomplete.append(prior)
+        if incomplete:
+            raise RuntimeError(f"CHAPTER_7_BLOCKED_UNTIL_CHAPTERS_1_TO_6_VALID:{incomplete}")
+        print("RECOVERY_BARRIER_PASSED_CHAPTERS_1_TO_6_VERIFIED",flush=True)
     voice=voices[chapter-1]
     expected=duration(voice)
     total=max(36,int((expected+.35)*FPS))
