@@ -906,5 +906,49 @@
     "umbrella"
    ]
   }
+ },
+ {
+  "date": "2026-12-23",
+  "batch": "20261223r202",
+  "main": "munna-lost_animal-ball-bear-932",
+  "shorts": [
+   "munna-brush-star-945",
+   "munna-shapes-ball-958",
+   "munna-rainbow-33",
+   "munna-lost-train-134",
+   "munna-share-boat-235",
+   "munna-thanks-watermelon-336"
+  ],
+  "formats": {
+   "main": "story",
+   "short1": "story",
+   "short2": "story",
+   "tiktok1": "story",
+   "tiktok2": "story",
+   "tiktok3": "story",
+   "tiktok4": "story"
+  },
+  "viral": {
+   "main": "Munna & Mama: animal-adventure"
+  },
+  "status": "waiting",
+  "munna": {
+   "main": "gen:lost_animal:ball:bear",
+   "shorts": [
+    "gen:brush:star",
+    "gen:shapes:ball"
+   ],
+   "from": "calendar",
+   "research_main": {
+    "was": "gen:lost_animal:ball:dog",
+    "weight": 2.643
+   },
+   "tiktok": [
+    "rainbow",
+    "gen:lost:train",
+    "gen:share:boat",
+    "gen:thanks:watermelon"
+   ]
+  }
  }
 ]

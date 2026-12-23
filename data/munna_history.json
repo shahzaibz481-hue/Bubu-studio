@@ -700,5 +700,53 @@
   "story": "short:umbrella",
   "title": "Ek Chhatri Do Dost",
   "seed": 7400134
+ },
+ {
+  "date": "2026-12-23",
+  "story": "main:gen:lost_animal:ball:bear",
+  "title": "Bhoola Hua Bhaalu Ka Bachcha",
+  "seed": 7399932
+ },
+ {
+  "date": "2026-12-23",
+  "story": "main:gen:treasure:block",
+  "title": "Block Ka Khazana",
+  "seed": 7399932
+ },
+ {
+  "date": "2026-12-23",
+  "story": "short:gen:brush:star",
+  "title": "Daant Chamkao!",
+  "seed": 7399945
+ },
+ {
+  "date": "2026-12-23",
+  "story": "short:gen:shapes:ball",
+  "title": "Shape Pehchano!",
+  "seed": 7399958
+ },
+ {
+  "date": "2026-12-23",
+  "story": "short:rainbow",
+  "title": "Mishi Ki Jadu Chhari",
+  "seed": 7400033
+ },
+ {
+  "date": "2026-12-23",
+  "story": "short:gen:lost:train",
+  "title": "Rail Gaari Kahan Gayi?",
+  "seed": 7400134
+ },
+ {
+  "date": "2026-12-23",
+  "story": "short:gen:share:boat",
+  "title": "Pehle Main! Kashti Ki Baari",
+  "seed": 7400235
+ },
+ {
+  "date": "2026-12-23",
+  "story": "short:gen:thanks:watermelon",
+  "title": "Shukriya Bobo!",
+  "seed": 7400336
  }
 ]
