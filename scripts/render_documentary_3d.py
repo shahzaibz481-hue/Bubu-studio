@@ -116,7 +116,7 @@ def animate_camera(cam,start,end,loc_a,loc_b,target_a,target_b):
             for k in fc.keyframe_points: k.interpolation="BEZIER"
     except (AttributeError, TypeError):
         pass
-def shot(index,frames,out):
+def shot(index,frames,out,start_frame=1,end_frame=None,encode=True):
     sc=setup(frames); floor()
     if index in (0,2,5,9,10):
         pyramid(0,0,44 if index==0 else 38,26)
@@ -233,13 +233,24 @@ def shot(index,frames,out):
     sc.frame_set(1)
     frame_dir=root/(out.stem+"-frames")
     frame_dir.mkdir(parents=True,exist_ok=True)
-    for f in range(1, frames + 1):
+    end_frame = min(frames, end_frame if end_frame is not None else frames)
+    for f in range(max(1, start_frame), end_frame + 1):
         frame_path = frame_dir / f"frame_{f:04d}.png"
         if frame_path.exists() and frame_path.stat().st_size > 256:
-            continue
+            with frame_path.open("rb") as check:
+                if check.read(8) == b"\\x89PNG\\r\\n\\x1a\\n":
+                    continue
+            frame_path.unlink(missing_ok=True)
         sc.frame_set(f)
-        sc.render.filepath = str(frame_path)
+        temp_path = frame_dir / f"frame_{f:04d}.tmp.png"
+        sc.render.filepath = str(temp_path)
         bpy.ops.render.render(write_still=True)
+        if not temp_path.exists() or temp_path.stat().st_size <= 256:
+            raise RuntimeError(f"FRAME_WRITE_FAILED:{f}")
+        os.replace(temp_path, frame_path)
+    if not encode:
+        print("FRAME_BATCH_COMPLETE", index + 1, start_frame, end_frame, flush=True)
+        return
     pattern=str(frame_dir/"frame_%04d.png")
     subprocess.run(["ffmpeg","-y","-framerate",str(FPS),"-i",pattern,
                     "-vf",f"scale={W}:{H}:flags=lanczos",
@@ -250,32 +261,45 @@ def shot(index,frames,out):
     import shutil
     shutil.rmtree(frame_dir,ignore_errors=True)
 
-for i,v in enumerate(voice_files):
-    frames=max(36,int((dur(v)+.35)*FPS))
-    out=root/f"3d-chapter-{i+1:02d}.mp4"
-    # Resume from the last verified chapter after a runner interruption.
-    if out.exists() and out.stat().st_size>100_000:
-        try:
-            meta=json.loads(subprocess.check_output(
-                ["ffprobe","-v","error","-show_streams","-show_format","-of","json",str(out)],text=True))
-            video=next(s for s in meta["streams"] if s.get("codec_type")=="video")
-            actual=float(meta["format"]["duration"])
-            expected=dur(v)
-            fps_num,fps_den=map(int,video.get("avg_frame_rate","0/1").split("/"))
-            fps=fps_num/max(1,fps_den)
-            valid=(video.get("codec_name")=="h264" and video.get("width")==W and
-                   video.get("height")==H and abs(fps-24)<0.1 and
-                   abs(actual-expected)<1.0 and out.stat().st_size>100_000)
-            if valid:
-                probe=subprocess.run(["ffmpeg","-v","error","-i",str(out),"-f","null","-"],
-                                     stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
-                valid=(probe.returncode==0)
-            if valid:
-                print("REUSE_VALID_CHAPTER",i+1,str(out),flush=True)
-                continue
-        except Exception as exc:
-            print("CHECKPOINT_REJECTED",i+1,str(exc),flush=True)
-        out.unlink(missing_ok=True)
-    print("RENDER_3D_CHAPTER",i+1,"frames",frames,flush=True)
-    shot(i,frames,out)
-print("TRUE_3D_CHAPTERS_COMPLETE",len(voice_files),flush=True)
+if "--chapter" in args:
+    def arg_value(flag):
+        try: return args[args.index(flag)+1]
+        except (ValueError,IndexError): raise RuntimeError("Missing argument: "+flag)
+    chapter=int(arg_value("--chapter"))
+    start_frame=int(arg_value("--start-frame"))
+    end_frame=int(arg_value("--end-frame"))
+    if chapter < 1 or chapter > len(voice_files):
+        raise RuntimeError("CHAPTER_INDEX_OUT_OF_RANGE")
+    voice=voice_files[chapter-1]
+    frame_count=max(36,int((dur(voice)+.35)*FPS))
+    shot(chapter-1,frame_count,root/f"3d-chapter-{chapter:02d}.mp4",
+         start_frame=start_frame,end_frame=end_frame,encode=False)
+else:
+    for i,v in enumerate(voice_files):
+        frames=max(36,int((dur(v)+.35)*FPS))
+        out=root/f"3d-chapter-{i+1:02d}.mp4"
+        if out.exists() and out.stat().st_size>100_000:
+            try:
+                meta=json.loads(subprocess.check_output(
+                    ["ffprobe","-v","error","-show_streams","-show_format","-of","json",str(out)],text=True))
+                video=next(s for s in meta["streams"] if s.get("codec_type")=="video")
+                actual=float(meta["format"]["duration"])
+                expected=dur(v)
+                fps_num,fps_den=map(int,video.get("avg_frame_rate","0/1").split("/"))
+                fps=fps_num/max(1,fps_den)
+                valid=(video.get("codec_name")=="h264" and video.get("width")==W and
+                       video.get("height")==H and abs(fps-24)<0.1 and
+                       abs(actual-expected)<1.0 and out.stat().st_size>100_000)
+                if valid:
+                    probe=subprocess.run(["ffmpeg","-v","error","-i",str(out),"-f","null","-"],
+                                         stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+                    valid=(probe.returncode==0)
+                if valid:
+                    print("REUSE_VALID_CHAPTER",i+1,str(out),flush=True)
+                    continue
+            except Exception as exc:
+                print("CHECKPOINT_REJECTED",i+1,str(exc),flush=True)
+            out.unlink(missing_ok=True)
+        print("RENDER_3D_CHAPTER",i+1,"frames",frames,flush=True)
+        shot(i,frames,out)
+    print("TRUE_3D_CHAPTERS_COMPLETE",len(voice_files),flush=True)
