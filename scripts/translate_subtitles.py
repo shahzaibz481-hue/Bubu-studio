@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Pipeline verification trigger: includes fixes 9db9c30, babf6a7, 435dc4c
 """Translate the existing, narration-timed Urdu SRT into English and Hindi WebVTT.
 
 The Urdu SRT is created by build_documentary.py from measured TTS paragraph
