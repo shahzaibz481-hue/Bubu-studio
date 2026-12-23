@@ -19,7 +19,7 @@ permissions:
 
 concurrency:
   group: documentary-sequential-pipeline-v3
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build-and-preview:
