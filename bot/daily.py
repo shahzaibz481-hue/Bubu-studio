@@ -159,6 +159,42 @@ def to_4k(cfg, path):
     return path
 
 
+def fit_size(cfg, path):
+    """Owner, 23 Dec 2026: "zada MBs ma video bna rha". The 4K upscale added no real detail (the picture is drawn at
+    1080p) but made a 3-5 min episode 150-260 MB: slow to upload and over Instagram's 100 MB limit in vidIQ, so no main
+    episode reached Instagram. Now every video stays 1080p and, if it is still bigger than max_video_mb (95), it is
+    encoded again at the bitrate that fits. A video is never lost over this: on any error the file stays as it was."""
+    max_mb = float(cfg.get("max_video_mb", 95))
+    if not os.path.exists(path) or os.path.getsize(path) / 1e6 <= max_mb:
+        return path
+    tmp = path[:-4] + ".fit.mp4"
+    try:
+        dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path],
+                                   capture_output=True, text=True, check=True).stdout.strip())
+        rate = int(max_mb * 8000 * 0.92 / max(1.0, dur)) - 192  # kbit/s for the picture, the sound keeps 192k
+        if rate < 1200:
+            print(f"fit {os.path.basename(path)}: too long to fit {max_mb:.0f} MB well, kept as it is")
+            return path
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", path, "-c:v", "libx264", "-preset", "veryfast",
+                        "-b:v", f"{rate}k", "-maxrate", f"{int(rate * 1.4)}k", "-bufsize", f"{2 * rate}k", "-pix_fmt", "yuv420p",
+                        "-c:a", "copy", "-movflags", "+faststart", tmp], check=True, timeout=2400)
+        if os.path.getsize(tmp) < os.path.getsize(path):
+            os.replace(tmp, path)
+        print(f"fit {os.path.basename(path)}: {os.path.getsize(path) / 1e6:.0f} MB")
+    except Exception as e:
+        print("fit skipped:", repr(e)[:200])
+    if os.path.exists(tmp):
+        os.remove(tmp)
+    return path
+
+
+def finish_video(cfg, path):
+    """4K only when the owner turns output_4k on again; otherwise 1080p under max_video_mb."""
+    if cfg.get("output_4k", False):
+        return to_4k(cfg, path)
+    return fit_size(cfg, path)
+
+
 def weekly_compilation(out, max_min=40, oldest_first=False):
     """Wednesday and Sunday (owner, 13 Dec 2026: watch hours for monetization): our main episodes back to back,
     30-40 min. Sunday starts with the newest, Wednesday with the oldest, so the two differ. -> (file, chapters, seconds)"""
@@ -313,7 +349,7 @@ def make_munna_batch(cfg, brand, today, batch, seed, seed_bump, history, out, vo
     story_of = {}
     if main:
         render_video(cfg, main, os.path.join(out, "main.mp4"), "long", crf=24, budget_s=float(cfg.get("budget_main_s", 9000)), key="main")
-        to_4k(cfg, os.path.join(out, "main.mp4"))
+        finish_video(cfg, os.path.join(out, "main.mp4"))
         files["main"] = "main.mp4"
         srts["main"] = narrate.timed_lines(main, "long")
         story_of["main"] = main
@@ -329,7 +365,7 @@ def make_munna_batch(cfg, brand, today, batch, seed, seed_bump, history, out, vo
         if key.startswith("short") and len([k for k in files if not k.startswith("tiktok")]) >= int(cfg.get("items_per_day", 3)) - (1 if wk else 0):
             continue
         render_video(cfg, st, os.path.join(out, key + ".mp4"), "short", budget_s=float(cfg.get("budget_short_s", 1500)), key=key)
-        to_4k(cfg, os.path.join(out, key + ".mp4"))
+        finish_video(cfg, os.path.join(out, key + ".mp4"))
         files[key] = key + ".mp4"
         srts[key] = narrate.timed_lines(st, "short")
         story_of[key] = st

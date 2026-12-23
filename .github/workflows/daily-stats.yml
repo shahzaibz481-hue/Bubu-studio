@@ -28,6 +28,7 @@ jobs:
         run: python -m bot.daily_stats
       - run: |
           git config user.name "bubu-bot"; git config user.email "bot@users.noreply.github.com"
-          git add docs/daily_stats.json data/stats data/tiktok_token.enc data/instagram_token.enc 2>/dev/null || true
+          # 23 Dec: one missing token file made the whole 'git add' fail, so no stats were saved after 14 Dec
+          for f in docs/daily_stats.json data/stats data/tiktok_token.enc data/instagram_token.enc; do [ -e "$f" ] && git add "$f"; done
           git commit -m "daily stats" || true
           for i in 1 2 3 4; do git pull --rebase -q && git push && break; sleep 7; done || true

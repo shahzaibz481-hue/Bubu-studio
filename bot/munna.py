@@ -428,6 +428,11 @@ class Story:
 
     def done(self):
         self.title = {k: rename(v) for k, v in self.title.items()}
+        # 23 Dec: a moral with slots ("पाँच {T}!") went into the YouTube description as "पाँच {T}!"; fill it like the lines
+        try:
+            self.moral = tuple(self.slots.fmt(x, i) if "{" in x else x for i, x in enumerate(self.moral))
+        except (KeyError, ValueError, IndexError):
+            pass
         self.moral = tuple(rename(x) for x in self.moral)
         return {"title": self.title["roman"], "music": "playful", "seed": self.seed, "music_seed": 2024 + self.seed % 7,
                 "scenes": self.scenes, "cast": CAST, "topic": f"munna-{self.category}-{self.seed % 10000}",
@@ -1003,9 +1008,44 @@ def _title(story, brand, kind):
     e = TITLE_EMOJI.get(m.get("category", ""), "😂")
     # 13 Dec 2026 (research): YouTube's kids-content principles count keyword stuffing as low quality, so the title
     # says the story, the two names and "Cartoon" once; the searched words live in the description and tags.
+    name = _unique_roman(t["roman"], m.get("thing"))
     if kind == "main":
-        return saga._fit([f"{t['roman']} {e} | Munna Aur Mama | Hindi Urdu Cartoon", f"{t['roman']} {e} | Munna Aur Mama"], 70)
-    return saga._fit([f"{t['roman']} {e} | Munna Aur Mama #shorts", f"{t['roman']} {e} #shorts"], 70)
+        return saga._fit([f"{name} {e} | Munna Aur Mama | Hindi Urdu Cartoon", f"{name} {e} | Munna Aur Mama"], 70)
+    # 23 Dec 2026 (owner: "SEO ka khyal nai"): Shorts titles had no word anybody searches ("Mishi Aur Bobo" is only
+    # known to our viewers); now they say "Urdu Cartoon" once, like the long titles say "Hindi Urdu Cartoon".
+    return saga._fit([f"{name} {e} | Urdu Cartoon | Munna Aur Mama #shorts", f"{name} {e} | Urdu Cartoon #shorts",
+                      f"{name} {e} #shorts"], 70)
+
+
+def _used_titles():
+    """The story names already posted (the part of each title before the emoji / " | "), lower case."""
+    d = _load(os.path.join(ROOT, "docs", "batches.json"), {})
+    out = set()
+    for b in d.get("batches", []):
+        if b.get("status") in ("cancelled", "redone"):
+            continue
+        for it in b.get("items", []):
+            out.add(it.get("title", "").split(" | ")[0].rsplit(" ", 1)[0].strip().lower())
+    return out
+
+
+def _unique_roman(roman, thing):
+    """23 Dec 2026: the same title went to YouTube again and again ("Bobo Ke Liye Surprise" 4 times in 10 days,
+    "Safai Ki Race!" 3 times). YouTube reads repeats as reused content and shows them to nobody, and a viewer who saw
+    one skips the next. When the story name was used before, the thing of this story is added ("...: Tarbooz")."""
+    try:
+        from .trend_engine import VOCAB
+        used = _used_titles()
+        if rename(roman).lower() not in used:
+            return roman
+        th = (VOCAB.get(thing) or {}).get("roman") if thing else None
+        if th and th.lower() not in roman.lower():
+            cand = f"{roman.rstrip('!?')}: {th}"
+            if rename(cand).lower() not in used:
+                return cand
+    except Exception as ex:  # a title is never lost over this
+        print("unique title skipped:", repr(ex)[:120])
+    return roman
 
 
 def description(story, brand, kind):
