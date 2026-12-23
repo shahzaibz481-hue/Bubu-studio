@@ -58,38 +58,36 @@ for chapter,voice in enumerate(voices,1):
     print(f"RESUME_CHAPTER {chapter} TOTAL_FRAMES {total}",flush=True)
     for start in range(1,total+1,CHUNK):
         end=min(total,start+CHUNK-1)
-        for frame in range(start,end+1):
-            frame_path=frames/f"frame_{frame:04d}.png"
-            if valid_png(frame_path):
-                continue
-            frame_path.unlink(missing_ok=True)
-            success=False
-            for attempt in range(1,4):
-                cmd=[blender,"--background","--threads","2","--python",
-                     str(repo/"scripts/render_documentary_3d.py"),"--",
-                     str(root),"--chapter",str(chapter),"--start-frame",str(frame),
-                     "--end-frame",str(frame)]
-                print(f"RENDER_FRAME chapter={chapter} frame={frame}/{total} attempt={attempt}",flush=True)
-                try:
-                    proc=subprocess.run(cmd,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,
-                                        timeout=PROCESS_TIMEOUT)
-                    print(proc.stdout[-10000:],flush=True)
-                    if proc.returncode==0 and valid_png(frame_path):
-                        success=True
-                        break
-                    print(f"FRAME_ATTEMPT_FAILED chapter={chapter} frame={frame} rc={proc.returncode}",flush=True)
-                except subprocess.TimeoutExpired as exc:
-                    tail=exc.stdout or ""
-                    if isinstance(tail,bytes):
-                        tail=tail.decode("utf-8","replace")
-                    print(tail[-10000:],flush=True)
-                    print(f"FRAME_ATTEMPT_TIMEOUT chapter={chapter} frame={frame}",flush=True)
-                time.sleep(attempt*3)
-            if not success:
-                raise RuntimeError(f"FRAME_FAILED_AFTER_3_ATTEMPTS chapter={chapter} frame={frame}")
-        missing=[n for n in range(start,end+1) if not valid_png(frames/f"frame_{n:04d}.png")]
-        if missing:
-            raise RuntimeError(f"FRAME_BATCH_CHECKPOINT_INVALID chapter={chapter} frames={missing}")
+        needed=[n for n in range(start,end+1) if not valid_png(frames/f"frame_{n:04d}.png")]
+        if not needed:
+            print(f"REUSE_VERIFIED_FRAME_BATCH chapter={chapter} frames={start}-{end}",flush=True)
+            continue
+        success=False
+        for attempt in range(1,4):
+            cmd=[blender,"--background","--threads","2","--python",
+                 str(repo/"scripts/render_documentary_3d.py"),"--",
+                 str(root),"--chapter",str(chapter),"--start-frame",str(start),
+                 "--end-frame",str(end)]
+            print(f"RENDER_FRAME_BATCH chapter={chapter} frames={start}-{end} attempt={attempt}",flush=True)
+            try:
+                proc=subprocess.run(cmd,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,
+                                    timeout=PROCESS_TIMEOUT)
+                print(proc.stdout[-12000:],flush=True)
+                complete=(proc.returncode==0 and all(valid_png(frames/f"frame_{n:04d}.png")
+                                                       for n in range(start,end+1)))
+                if complete:
+                    success=True
+                    break
+                print(f"FRAME_BATCH_ATTEMPT_FAILED chapter={chapter} frames={start}-{end} rc={proc.returncode}",flush=True)
+            except subprocess.TimeoutExpired as exc:
+                tail=exc.stdout or ""
+                if isinstance(tail,bytes):
+                    tail=tail.decode("utf-8","replace")
+                print(tail[-12000:],flush=True)
+                print(f"FRAME_BATCH_TIMEOUT chapter={chapter} frames={start}-{end}",flush=True)
+            time.sleep(attempt*5)
+        if not success:
+            raise RuntimeError(f"FRAME_BATCH_FAILED_AFTER_3_ATTEMPTS chapter={chapter} frames={start}-{end}")
         print(f"FRAME_BATCH_CHECKPOINT_VERIFIED chapter={chapter} frames={start}-{end}",flush=True)
     missing=[n for n in range(1,total+1) if not valid_png(frames/f"frame_{n:04d}.png")]
     if missing:
