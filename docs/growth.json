@@ -1,26 +1,26 @@
 {
- "updated": "2026-12-22T04:33Z",
+ "updated": "2026-12-23T04:35Z",
  "generic": [
   "urdu cartoon",
+  "urdu cartoon for kids",
   "urdu cartoon story",
   "urdu cartoon kahaniyan",
-  "urdu cartoons for kids",
   "urdu cartoon poems",
   "urdu cartoon shorts",
+  "urdu cartoon new",
   "urdu cartoons for baby",
   "urdu cartoon kahani",
-  "urdu cartoon hindi",
   "urdu cartoon short",
+  "urdu cartoon song",
   "hindi cartoon",
   "hindi cartoon story",
   "hindi cartoon video",
+  "hindi cartoon for kids",
   "hindi cartoon story new",
-  "hindi cartoon song",
   "hindi cartoons",
   "हिंदी कार्टून",
   "hindi cartoon story koo koo tv",
-  "हिंदी कार्टून नेटवर्क",
-  "हिंदी कार्टून वीडियो"
+  "हिंदी कार्टून नेटवर्क"
  ],
  "today": {
   "main": [],
@@ -32,6 +32,10 @@
   "tiktok4": []
  },
  "log": [
+  {
+   "t": "2026-12-23T04:35Z",
+   "text": "Research: 262 search phrases found for 44 topics (top now: urdu cartoon, urdu cartoon for kids, urdu cartoon story)"
+  },
   {
    "t": "2026-12-22T04:33Z",
    "text": "Facebook comment not posted: the Page token needs the permissions pages_manage_engagement and pages_read_user_content"
@@ -127,10 +131,6 @@
   {
    "t": "2026-12-08T04:48Z",
    "text": "YouTube: new search tags on a weak video (3 views): abc phonics song for kids, alphabet phonics song for kids, abc phonics song for toddlers, alphabet phonics song for toddlers"
-  },
-  {
-   "t": "2026-12-08T04:48Z",
-   "text": "YouTube: new search tags on a weak video (2 views): abc phonics song for kids, alphabet phonics song for kids, abc phonics song for toddlers, alphabet phonics song for toddlers"
   }
  ]
 }
