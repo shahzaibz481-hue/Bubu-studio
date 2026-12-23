@@ -10,7 +10,9 @@ COLS = 8  # different strands side by side in the picture
 # root, middle, light, tip: the browns of the owner's pictures
 # 20 Dec: cooler (under the warm light they came out red-brown; the official picture's hair is a deep, neutral dark brown)
 # 21 Dec: Mama's a touch warmer and lighter (he read as a black helmet in the close shots; the picture's is dark brown with a sheen)
-TONE = {"mama": ("#160F0D", "#2C1F1A", "#715244", "#3A2A24"), "munna": ("#221814", "#3B2A25", "#856556", "#4E3A30")}
+# 22 Dec: Munna's with more shine and depth (the official picture's hair runs from 40/10/1 in the shade to 90/47/24 in the light;
+# ours was a flat 53-67 red): darker roots, a warmer, brighter band of light
+TONE = {"mama": ("#160F0D", "#2C1F1A", "#715244", "#3A2A24"), "munna": ("#170E0A", "#3B2A25", "#9A6444", "#4E3A30")}
 
 
 def _rgb(h):
@@ -182,10 +184,11 @@ def _girl(r, surf, add, band):
             ex = np.array([.165 * np.sign(sn) * abs(sn) ** .85, .03 + .14 * max(cs, 0) ** .8, 1 - q_ex])
             w = np.clip(s / .42, 0, 1)[:, None]
             H = head((root - c) * (1 - w) + (ex - c) * w)
-            q1 = (.565, .56, .53)[layer] - .022 * r.rand() - .03 * abs(sn)
+            # 22 Dec: down to the hips as in the official picture (it ended at the waist)
+            q1 = (.605, .60, .565)[layer] - .022 * r.rand() - .03 * abs(sn)
             q = np.where(s < .42, 0, q_ex + (q1 - q_ex) * (s - .42) / .58)
-            rx = np.interp(q, (.22, .28, .33, .42, .50, .58), (.166, .182, .198, .221, .227, .204))
-            ry = np.interp(q, (.22, .28, .33, .42, .50, .58), (.140, .147, .145, .142, .140, .125))
+            rx = np.interp(q, (.22, .28, .33, .42, .50, .58, .62), (.166, .182, .198, .221, .229, .214, .200))
+            ry = np.interp(q, (.22, .28, .33, .42, .50, .58, .62), (.140, .147, .145, .142, .140, .132, .128))
             F = np.stack([rx * np.sign(sn) * abs(sn) ** .85, .030 + ry * max(cs, 0) ** .8, 1 - q], 1)
             P = np.where((s < .42)[:, None], H, F)
             for _ in range(44):  # rounds the place where the hair leaves the head

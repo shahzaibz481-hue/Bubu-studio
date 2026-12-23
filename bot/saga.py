@@ -236,7 +236,9 @@ class Stage:
                 if act == "hop" and w not in BABBLERS:
                     act = "wave"
                 sc["characters"][w]["actions"].append([round(t, 2), act])
-                if act not in ("laugh", "sad", "sleep", "dance", "shiver", "eat"):
+                if act == "proud":  # 22 Dec: the folded arms stay for the whole line (and a moment after)
+                    sc["characters"][w]["actions"].append([round(t + d + 0.4, 2), "idle"])
+                elif act not in ("laugh", "sad", "sleep", "dance", "shiver", "eat"):
                     sc["characters"][w]["actions"].append([round(t + min(d, 1.4), 2), "idle"])
             t += d + gap
         for w, ch in sc["characters"].items():

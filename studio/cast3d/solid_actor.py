@@ -14,6 +14,7 @@ from .puppet import TAU, _rnd, ease, hold, pulse
 
 STRIDE = .135  # half a step, in figure heights (render3d.footsteps uses it too)
 LIGHT = float(os.environ.get("BUBU_LIGHT", "0.42"))  # how much of the scene's own light and shade falls on the pictures
+UNDER = float(os.environ.get("BUBU_UNDER", "0.85"))  # 22 Dec: how much less of it falls on surfaces facing the ground
 
 
 def rot(axis, a):
@@ -49,7 +50,7 @@ def chain(p0, goal, l1, l2, pole):
 
 # where the hands go, relative to the body: (out to the side, forward, height); R = the girl's / boy's hand on the picture's right
 REST_POSE = dict(hL=(.195, .035, .408), hR=(.195, .035, .408), eL=0.0, eR=0.0, turn=0.0, lean=0.0, side=0.0, twist=0.0, hipx=0.0, down=0.0, up=0.0,
-                 nod=0.0, yaw=0.0, tip=0.0, palm=0.0, footL=(0.0, 0.0, 0.0), footR=(0.0, 0.0, 0.0), face="smile")
+                 nod=0.0, yaw=0.0, tip=0.0, palm=0.0, fold=0.0, footL=(0.0, 0.0, 0.0), footR=(0.0, 0.0, 0.0), face="smile")
 TALK = (dict(hL=(.27, .16, .55)), dict(hR=(.28, .15, .56)), dict(hL=(.25, .18, .52), hR=(.25, .18, .52)), dict(hR=(.03, .15, .52)), dict(hL=(.20, .20, .62)),
         dict(hR=(.31, .10, .63), hL=(.22, .10, .46)))
 
@@ -192,6 +193,15 @@ def action(act, tl, T, seed, tell):
             p[h] = tuple(a + (c - a) * on for a, c in zip(REST_POSE[h], (.09, .24, .60)))
         p["palm"] = on
         p["lean"], p["tip"], p["face"] = 7 * on, 8 * on, "closed"
+    elif act == "proud":  # 22 Dec: arms folded over the chest, chin up, a big smile: the pose of the official picture
+        on = ease(tl / .55) * (1 - .15 * ease((tl - 2.6) / .8))
+        sw = S(tl * TAU * .45)
+        p["hL"] = tuple(a + (c - a) * on for a, c in zip(REST_POSE["hL"], (-.030, .170, .524 + .004 * sw)))  # the left forearm in front
+        p["hR"] = tuple(a + (c - a) * on for a, c in zip(REST_POSE["hR"], (-.040, .128, .548 + .004 * sw)))  # the right one tucked under it
+        p["lean"], p["nod"] = -4 * on, (-5 + 1.5 * sw) * on
+        p["tip"], p["hipx"], p["side"] = 5 * on * (1 + .3 * sw), .010 * on, -2 * on
+        p["yaw"] *= 1 - .5 * on
+        p["face"], p["fold"] = "smile", on
     elif act == "sit":
         on = ease(tl / .7)
         p["down"] = .27 * on
@@ -225,6 +235,8 @@ class SolidActor(C.CardActor):
 
         def picture(a, n):
             p = os.path.join(tmp, f"solid_{key}_{n}.png")
+            if not n.startswith(("face_", "locks", "lace", "pearl")) and os.environ.get("BUBU_RICH", "1") != "0":
+                a = solid.richer(a, key)
             Image.fromarray((np.clip(a, 0, 1) * 255).astype("uint8")).save(p)
             return bpy.data.images.load(p)
         side = picture(solid.bleed(solid.no_eye(key, V.side), solid.hands(V.side, .4) | (solid.gaps(V.side) if key == "mama" else False)), "side")
@@ -413,6 +425,17 @@ class SolidActor(C.CardActor):
         em, di, mx, out = N("ShaderNodeEmission"), N("ShaderNodeBsdfDiffuse"), N("ShaderNodeMixShader"), N("ShaderNodeOutputMaterial")
         K(acc.outputs[0], em.inputs[0]); K(acc.outputs[0], di.inputs[0])
         mx.inputs[0].default_value = LIGHT
+        if UNDER > 0:  # 22 Dec: surfaces that face the ground (under the chin when the head is up, under the arms) keep their
+            # own warm colour: the scene's light there is only the green-grey bounce, which made a grey band under Munna's chin
+            ge, sz = N("ShaderNodeNewGeometry"), N("ShaderNodeSeparateXYZ")
+            K(ge.outputs["Normal"], sz.inputs[0])
+            dn = N("ShaderNodeMath"); dn.operation = "MULTIPLY"; dn.use_clamp = True
+            K(sz.outputs[2], dn.inputs[0]); dn.inputs[1].default_value = -1.0
+            fac = N("ShaderNodeMapRange")
+            K(dn.outputs[0], fac.inputs["Value"])
+            fac.inputs["From Min"].default_value, fac.inputs["From Max"].default_value = 0.0, 0.6
+            fac.inputs["To Min"].default_value, fac.inputs["To Max"].default_value = LIGHT, LIGHT * (1 - UNDER)
+            K(fac.outputs["Result"], mx.inputs[0])
         K(em.outputs[0], mx.inputs[1]); K(di.outputs[0], mx.inputs[2]); K(mx.outputs[0], out.inputs[0])
         try:
             m.cycles.emission_sampling = "NONE"
@@ -542,13 +565,16 @@ class SolidActor(C.CardActor):
                               (.435 + .09 * s["run"]) + .03 * abs(s["sw"])]) + np.array([0, 0, hips[2]])
                 g = g + (w - g) * go
             l1, l2 = np.linalg.norm(J[f"el{i}"] - J[f"sh{i}"]), np.linalg.norm(J[f"ha{i}"] - J[f"el{i}"])
-            e, f = chain(sh, g, l1, l2, np.array([.75 * sd, .55, -.75]))
+            po = np.array([.75 * sd, .55, -.75])
+            if late.get("fold", 0) > 0:  # 22 Dec: folded arms: the elbows go out to the sides, level with the hands
+                po = po + (np.array([1.0 * sd, -.15, -.12]) - po) * late["fold"]
+            e, f = chain(sh, g, l1, l2, po)
             B[f"up{i}"] = (swing(J[f"el{i}"] - J[f"sh{i}"], e - sh), J[f"sh{i}"], sh)
             Rf = swing(J[f"ha{i}"] - J[f"el{i}"], f - e)
             B[f"fo{i}"] = (Rf, J[f"el{i}"], e)
             # 17 Dec: the hand bends up at the wrist when the forearm points at the viewer (it was seen end-on, as a fist)
             u = (f - e) / np.linalg.norm(f - e)
-            fw = ease((-u[1] - .30) / .45) * .85 * (1 - go)
+            fw = ease((-u[1] - .30) / .45) * .85 * (1 - go) * (1 - late["fold"])  # (folded arms: the hand lies along the arm)
             d = u * (1 - fw) + np.array([0.0, -.10, 2 * ease((u[2] + .55) / .40) - 1]) * fw  # up, or hanging down when the arm is low
             d = d / np.linalg.norm(d)
             for b, k in (("wr", .5), ("hd", 1.0)):

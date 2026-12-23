@@ -45,7 +45,7 @@ LEARN = {"count", "healthy", "plant", "tidy", "guess", "brush", "shapes"}  # Sho
 LEARN_DAYS = (0, 2, 4)  # Monday, Wednesday, Friday
 # Dec 14, the owner's weekly mix: 3 learning, 2 funny, 1 mystery, 1 friendship / animal (the day's first Short)
 WEEK_MIX = {0: LEARN, 1: {"twist", "fair", "hiccup", "hide"}, 2: LEARN, 3: {"box", "magic", "lost"}, 4: LEARN,
-            5: {"twist", "fair", "hiccup", "hide"}, 6: {"echo", "castle", "slide", "kite", "thanks", "choice", "animal", "share"}}
+            5: {"twist", "fair", "hiccup", "hide"}, 6: {"echo", "castle", "slide", "kite", "thanks", "choice", "animal", "share", "brave", "please"}}  # 22 Dec: brave, please
 
 
 def build(start, days, seed=2026, favour=(), past=None):

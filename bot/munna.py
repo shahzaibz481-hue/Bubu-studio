@@ -212,7 +212,7 @@ ACT_WORDS = [  # (words in the Hindi line, action, moves across the set)
     (("गए", "गई", "आया", "आई", "चले", "चला", "चली", "पहुँच", "बढ़ा", "बढ़ी", "निकला", "निकली", "दौड़"), "walk", 0.1),
     (("ढूँढ", "देखा", "देखो", "सोच", "सुना"), "nod", 0),
 ]
-LONG_ACTS = ("laugh", "sad", "sleep", "dance", "shiver", "eat")
+LONG_ACTS = ("laugh", "sad", "sleep", "dance", "shiver", "eat", "proud")
 
 
 def _act_of(text):
@@ -416,7 +416,8 @@ class Story:
                  fx=[[0.3, "confetti", 0.5, 0.3]], sfx=[[0.1, "tada"]], boost=True, min_d=3.0)
 
     def ending(self, who, q_hi, q_ur):
-        self.add([(who, self.moral[0], self.moral[1], "nod"), N(q_hi, q_ur)], fx=[[0.4, "hearts", 0.5, 0.45]],
+        # 22 Dec: the moral is said with folded arms, chin up and a big smile: the pose of the official picture
+        self.add([(who, self.moral[0], self.moral[1], "proud"), N(q_hi, q_ur)], fx=[[0.4, "hearts", 0.5, 0.45]],
                  acts={("mama" if who == "munna" else "munna"): [[0.5, "clap"]]})
         self.bye()
 

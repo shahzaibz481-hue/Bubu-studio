@@ -191,3 +191,17 @@ Known gaps: face lines near the eyelids, pale colours, the dress shape. Not yet 
   learning Shorts (Mon/Wed/Fri). Calendar from 22 Dec planned again; they first come on 23 Dec.
 * Sound of yesterday's test video measured: -14 LUFS, true peak -2.3 dB, no clicks found; nothing changed there today.
 * Render time (local, 8 frames each, measured twice because of noise): long video and Shorts the same as before.
+
+## Daily improvements (22 Dec 2026, branch munna-improve; the 21 Dec work is on main)
+
+* Colours like the official picture: the dress's pink and the hoodie's blue are deeper (`solid.richer`: only strongly pink / blue
+  pixels; skin, lips, white lace and hair stay as painted). Measured: pink 246/140/178 -> about the picture's 252/121/175.
+* No grey band under Munna's chin when she looks up: surfaces that face the ground keep their own warm colour (`UNDER` in
+  `solid_actor.py`; the scene's light there was only the green-grey bounce).
+* Munna's long hair now reaches her hips as in the official picture (it ended at the waist), with darker roots and a warmer band
+  of shine (the picture's hair is glossy; ours was flat); checked from the front, side and back.
+* New pose `proud`: arms folded over the chest, chin up, a big smile (the official picture's pose). The moral at the end of every
+  long story is said with it (held for the whole line); the friend claps.
+* Stories: Shorts `brave` (Bahadur Munna: the big slide, one, two, three, "I did it!") and `please` (Jadoo Ka Lafz: please and
+  thank you); both use the folded arms. Calendar from 23 Dec planned again (they come in the Sunday friendship mix).
+* Render time (local, 4 frames, measured twice): the same as before (within 1-3%, the noise of the machine).

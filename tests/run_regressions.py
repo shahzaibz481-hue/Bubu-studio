@@ -294,6 +294,27 @@ def test_children_have_lace_and_clean_arms():
     assert "jeansfront" in {p["tex"] for p in solid.build("mama")[1]}
 
 
+def test_official_colours_hips_hair_and_folded_arms():
+    """22 Dec: dress pink and hoodie blue as deep as the official picture (skin and white lace untouched), Munna's hair
+    down to the hips, and the moral is said with folded arms (the official picture's pose), held for the whole line."""
+    import numpy as np
+    from cast3d import solid, solid_actor
+    px = np.array([[[246, 140, 178, 255], [240, 195, 164, 255], [250, 250, 250, 255], [15, 102, 210, 255]]], float) / 255
+    m, k = solid.richer(px, "munna") * 255, solid.richer(px, "mama") * 255
+    pink, skin, white = m[0, 0], m[0, 1], m[0, 2]
+    assert pink[1] < 130 and pink[0] > 235, pink  # deeper pink, not darker
+    assert np.abs(skin - px[0, 1] * 255).max() < 1 and np.abs(white - px[0, 2] * 255).max() < 1, (skin, white)
+    assert k[0, 3][1] < 100 and k[0, 3][2] > 195, k[0, 3]
+    V, parts = solid.build("munna")
+    locks = next(p for p in parts if p["name"] == "locks")
+    assert 1 - locks["v"][:, 2].min() > .58, 1 - locks["v"][:, 2].min()
+    p = solid_actor.action("proud", 1.5, 10.0, 3.7, 0)
+    assert p["fold"] > .9 and p["hL"][0] < 0 and p["hR"][0] < 0 and p["hL"][2] > .5, p
+    st = story("gen:race:train", "main")
+    held = [a for sc in st["scenes"][-3:] for ch in sc.get("characters", {}).values() for a in zip(ch["actions"], ch["actions"][1:]) if a[0][1] == "proud"]
+    assert held and all(b[0] - a[0] > 2.0 for a, b in held), held
+
+
 def test_spinning_things_stay_above_the_ground():
     """20 Dec: a spinning ball sank into the lawn half of the time."""
     import importlib.util
