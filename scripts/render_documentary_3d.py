@@ -238,7 +238,7 @@ def shot(index,frames,out,start_frame=1,end_frame=None,encode=True):
         frame_path = frame_dir / f"frame_{f:04d}.png"
         if frame_path.exists() and frame_path.stat().st_size > 256:
             with frame_path.open("rb") as check:
-                if check.read(8) == b"\\x89PNG\\r\\n\\x1a\\n":
+                if check.read(8) == b"\x89PNG\r\n\x1a\n":
                     continue
             frame_path.unlink(missing_ok=True)
         sc.frame_set(f)
