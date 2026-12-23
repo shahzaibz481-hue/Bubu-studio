@@ -89,7 +89,7 @@ jobs:
           test -s docs/rendered/narration-raw.mp3
           test "$(find docs/rendered -maxdepth 1 -name 'voice-*.mp3' | wc -l)" -ge 9
 
-      - name: Render animated 3D chapter clips with checkpoint recovery
+      - name: Render animated 3D chapter clips in resumable frame batches
         shell: bash
         env:
           LIBGL_ALWAYS_SOFTWARE: "1"
@@ -98,24 +98,7 @@ jobs:
           QT_QPA_PLATFORM: offscreen
         run: |
           set -euo pipefail
-          render_ok=0
-          # Each attempt has a hard limit so a hung Blender process cannot block
-          # recovery forever. The renderer reuses verified chapter checkpoints.
-          for attempt in 1 2 3 4 5; do
-            echo "BLENDER_RENDER_ATTEMPT=$attempt"
-            if timeout --signal=TERM --kill-after=60s 55m blender --background --threads 2 --python scripts/render_documentary_3d.py -- docs/rendered 2>&1 | tee "docs/rendered/blender-render-attempt-$attempt.log"; then
-              render_ok=1
-              break
-            else
-              render_rc=$?
-              echo "BLENDER_RENDER_ATTEMPT_FAILED attempt=$attempt exit_code=$render_rc"
-            fi
-            if [ "$attempt" -lt 5 ]; then
-              echo "Retrying from verified chapter checkpoints after a short backoff."
-              sleep $((attempt * 20))
-            fi
-          done
-          test "$render_ok" -eq 1 || { echo "BLENDER_RENDER_FAILED_AFTER_5_ATTEMPTS" >&2; exit 1; }
+          python3 scripts/render_documentary_batches.py docs/rendered 2>&1 | tee docs/rendered/blender-batch-render.log
 
       - name: Assemble chapters and narration
         shell: bash
@@ -292,5 +275,7 @@ jobs:
             docs/rendered/new-documentary-technical-check.json
             docs/rendered/scene-01.png
             docs/rendered/*attempt-*.log
+            docs/rendered/blender-batch-render.log
+            docs/rendered/3d-chapter-*-frames/*.png
           if-no-files-found: ignore
           retention-days: 14
