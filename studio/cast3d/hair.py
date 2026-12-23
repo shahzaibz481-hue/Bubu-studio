@@ -7,6 +7,7 @@ import math
 import numpy as np
 
 COLS = 8  # different strands side by side in the picture
+FRONT = 5  # 23 Dec: Munna's locks over each shoulder, down the front
 # root, middle, light, tip: the browns of the owner's pictures
 # 20 Dec: cooler (under the warm light they came out red-brown; the official picture's hair is a deep, neutral dark brown)
 # 21 Dec: Mama's a touch warmer and lighter (he read as a black helmet in the close shots; the picture's is dark brown with a sheen)
@@ -213,6 +214,33 @@ def _girl(r, surf, add, band):
             top = 1 - np.clip(s / .46, 0, 1) ** 2 * (3 - 2 * np.clip(s / .46, 0, 1))  # over the crown: wide and flat, one smooth head of hair
             P = behind(P)
             add(P, P - o, (.0235 + .006 * r.rand()) * (1 + .30 * top), .0125 * (1 - .28 * top), np.interp(s, (0, .06, .72, 1), (.14, .35, .50, 1)))
+    # 23 Dec: as in the official picture, some long waves come forward over the shoulders and fall down the front of the
+    # dress to the chest (all of it hung behind the shoulders, so from the front only two narrow bunches showed beside the neck)
+    for sd in (-1, 1):
+        for k in range(FRONT):
+            t = np.linspace(0, 1, 40)
+            j = k / max(1, FRONT - 1)
+            ctrl = np.array([  # (x, y, q): under the band behind the ear, behind the ear, over the shoulder, down the front
+                (.118 + .010 * j, .055 + .030 * j, .150),
+                (.150 + .008 * j, .050 + .025 * j, .262),
+                (.148 + .008 * j, .046 + .020 * j, .330),  # behind the flower earring
+                (.128 + .008 * j, -.018 + .016 * j, .372),
+                (.098 + .012 * j, -.074 + .010 * j, .400),  # inside the puffed sleeve, on the chest
+                (.088 + .016 * j, -.088 + .008 * j, .460),
+                (.086 + .020 * j, -.090 + .006 * j, .520 - .030 * j - .02 * r.rand())])
+            d = np.append(0, np.cumsum(np.linalg.norm(np.diff(ctrl, axis=0), axis=1))); d /= d[-1]
+            P = np.stack([np.interp(t, d, ctrl[:, i]) for i in range(3)], 1)
+            for _ in range(30):
+                P[1:-1] = .25 * P[:-2] + .5 * P[1:-1] + .25 * P[2:]
+            ph = 1.7 * k + 2.0 * r.rand() + (0 if sd > 0 else 1.3)
+            am = (.010 + .003 * r.rand()) * np.clip((t - .40) / .25, 0, 1)
+            wv = 2 * np.pi * P[:, 2] / .150 + ph
+            P[:, 0] = sd * (P[:, 0] + am * np.sin(wv))
+            P[:, 1] = P[:, 1] + .35 * am * np.cos(wv)
+            P[:, 2] = 1 - P[:, 2]
+            o = np.stack([P[:, 0], P[:, 1] * .4 + .02 * (P[:, 1] > 0), np.zeros(len(t))], 1)
+            o = o / (np.linalg.norm(o, axis=1)[:, None] + 1e-9)
+            add(P, P - o, .0225 + .004 * r.rand(), .0115, np.interp(t, (0, .08, .7, 1), (.2, .4, .55, 1)))
     for sd in (-1, 1):  # in front of the ears: short soft strands over the temple, in front of the band
         for k in range(9):
             t = np.linspace(0, 1, 16)
