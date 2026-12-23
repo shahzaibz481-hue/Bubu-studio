@@ -233,8 +233,13 @@ def shot(index,frames,out):
     sc.frame_set(1)
     frame_dir=root/(out.stem+"-frames")
     frame_dir.mkdir(parents=True,exist_ok=True)
-    sc.render.filepath=str(frame_dir/"frame_")
-    bpy.ops.render.render(animation=True)
+    for f in range(1, frames + 1):
+        frame_path = frame_dir / f"frame_{f:04d}.png"
+        if frame_path.exists() and frame_path.stat().st_size > 256:
+            continue
+        sc.frame_set(f)
+        sc.render.filepath = str(frame_path)
+        bpy.ops.render.render(write_still=True)
     pattern=str(frame_dir/"frame_%04d.png")
     subprocess.run(["ffmpeg","-y","-framerate",str(FPS),"-i",pattern,
                     "-vf",f"scale={W}:{H}:flags=lanczos",
