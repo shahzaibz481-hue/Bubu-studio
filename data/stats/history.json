@@ -581,6 +581,503 @@
 "available": false,
 "reason": "Instagram is posted through vidIQ; for free stats connect it once from docs/instagram.html (with the insights permission)"
 }
+},
+"2026-12-16": {
+"youtube": {
+"available": true,
+"backfilled": true,
+"updated": "2026-12-16T18:00Z",
+"followers": 34,
+"views_total": 9144,
+"videos": {}
+}
+},
+"2026-12-17": {
+"youtube": {
+"available": true,
+"backfilled": true,
+"updated": "2026-12-17T18:00Z",
+"followers": 35,
+"views_total": 9640,
+"videos": {}
+}
+},
+"2026-12-18": {
+"youtube": {
+"available": true,
+"backfilled": true,
+"updated": "2026-12-18T18:00Z",
+"followers": 35,
+"views_total": 10007,
+"videos": {}
+}
+},
+"2026-12-19": {
+"youtube": {
+"available": true,
+"backfilled": true,
+"updated": "2026-12-19T18:00Z",
+"followers": 38,
+"views_total": 10278,
+"videos": {}
+}
+},
+"2026-12-20": {
+"youtube": {
+"available": true,
+"backfilled": true,
+"updated": "2026-12-20T18:00Z",
+"followers": 37,
+"views_total": 10421,
+"videos": {}
+}
+},
+"2026-12-21": {
+"youtube": {
+"available": true,
+"backfilled": true,
+"updated": "2026-12-21T18:00Z",
+"followers": 37,
+"views_total": 10463,
+"videos": {}
+}
+},
+"2026-12-22": {
+"youtube": {
+"available": true,
+"backfilled": true,
+"updated": "2026-12-22T17:00Z",
+"followers": 37,
+"views_total": 10507,
+"videos": {}
+}
+},
+"2026-12-23": {
+"youtube": {
+"available": true,
+"backfilled": true,
+"updated": "2026-12-23T18:00Z",
+"followers": 37,
+"views_total": 10545,
+"videos": {}
+}
+},
+"2026-12-24": {
+"youtube": {
+"available": true,
+"updated": "2026-12-23T18:51:28Z",
+"followers": 37,
+"views_total": 10545,
+"videos": {
+"qoAJIvLEKlw": {
+"title": "Bari Daud: Phool Tak 🏁 | Mishi Aur Bobo | Hindi Urdu Cartoon",
+"views": 24,
+"likes": 0,
+"comments": 0,
+"short": false
+},
+"NNKjZuEhbDE": {
+"title": "Bobo Ke Liye Surprise 💖 | Mishi Aur Bobo #shorts",
+"views": 0,
+"likes": 0,
+"comments": 0,
+"short": true
+},
+"V78IpHlgMT4": {
+"title": "Safai Ki Race! 🧹 | Mishi Aur Bobo #shorts",
+"views": 0,
+"likes": 0,
+"comments": 0,
+"short": true
+},
+"8G3O0MQA0Rs": {
+"title": "Bari Daud: Tohfa Tak 🏁 | Mishi Aur Bobo | Hindi Urdu Cartoon",
+"views": 0,
+"likes": 0,
+"comments": 0,
+"short": false
+},
+"mNaScDK7nLw": {
+"title": "Kashti Ka Khazana 🗺️ | Mishi Aur Bobo | Hindi Urdu Cartoon",
+"views": 0,
+"likes": 0,
+"comments": 0,
+"short": false
+},
+"ZfFOB9r04yc": {
+"title": "Ghayab Seb! 😂 | Mishi Aur Bobo #shorts",
+"views": 1,
+"likes": 0,
+"comments": 0,
+"short": true
+},
+"KSNHECTcuQc": {
+"title": "Chalo Taare Ginein 🔢 | Mishi Aur Bobo #shorts",
+"views": 2,
+"likes": 0,
+"comments": 0,
+"short": true
+},
+"Wh0Omdua8_E": {
+"title": "Gaari Ka Khazana 🗺️ | Mishi Aur Bobo | Hindi Urdu Cartoon",
+"views": 65,
+"likes": 0,
+"comments": 0,
+"short": false
+},
+"kQf-XIzfzOY": {
+"title": "Safai Ki Race! 🧹 | Mishi Aur Bobo #shorts",
+"views": 0,
+"likes": 0,
+"comments": 0,
+"short": true
+},
+"HUWRTxj2XrQ": {
+"title": "Chalo Ginein Malta 🔢 | Mishi Aur Bobo #shorts",
+"views": 0,
+"likes": 0,
+"comments": 0,
+"short": true
+},
+"BD2c8u4XgUE": {
+"title": "Bada Tukda Kiska? 🍌 | Mishi Aur Bobo Funny Urdu Hindi Cartoon #Shorts",
+"views": 0,
+"likes": 0,
+"comments": 0,
+"short": true
+},
+"Pd4mrKBzh78": {
+"title": "Kashti Kahan Gayi? 😱 | Mishi Aur Bobo #shorts",
+"views": 0,
+"likes": 0,
+"comments": 0,
+"short": true
+},
+"Kw0iAv2wdSE": {
+"title": "Uchalta Hua Dabba! 🕵️ | Mishi Aur Bobo #shorts",
+"views": 5,
+"likes": 0,
+"comments": 0,
+"short": true
+},
+"YbGVvKorZ6s": {
+"title": "Xylophone Ka Khazana 🗺️ | Mishi Aur Bobo | Hindi Urdu Cartoon",
+"views": 1,
+"likes": 0,
+"comments": 0,
+"short": false
+},
+"5GF1ZmJgAjo": {
+"title": "Bhoola Hua Memna 🐶 | Mishi Aur Bobo | Hindi Urdu Cartoon",
+"views": 730,
+"likes": 0,
+"comments": 0,
+"short": false
+},
+"AFxBXAMt_Jw": {
+"title": "Safai Ki Race! 🧹 | Mishi Aur Bobo #shorts",
+"views": 2,
+"likes": 1,
+"comments": 0,
+"short": true
+},
+"qkLATrAZ2Bs": {
+"title": "Bobo Ke Liye Surprise 💖 | Mishi Aur Bobo #shorts",
+"views": 1,
+"likes": 0,
+"comments": 0,
+"short": true
+},
+"ejTXb6xKCoU": {
+"title": "Hichki Wala Nanha Suar! 🐼 | Mishi Aur Bobo #shorts",
+"views": 1,
+"likes": 0,
+"comments": 0,
+"short": true
+},
+"kDY7UYoiX1s": {
+"title": "Bada Tukda Kiska? Malta 😂 | Mishi Aur Bobo #shorts",
+"views": 0,
+"likes": 0,
+"comments": 0,
+"short": true
+},
+"khYgMvMGruU": {
+"title": "Truck Ka Khazana 🗺️ | Mishi Aur Bobo | Hindi Urdu Cartoon",
+"views": 1,
+"likes": 0,
+"comments": 0,
+"short": false
+},
+"ssDv2K_bpmA": {
+"title": "Yo-Yo Ka Khazana 🗺️ | Mishi Aur Bobo | Hindi Urdu Cartoon",
+"views": 1072,
+"likes": 1,
+"comments": 0,
+"short": false
+},
+"nwHxNxAwSlY": {
+"title": "Bobo Ke Liye Surprise 💖 | Mishi Aur Bobo #shorts",
+"views": 5,
+"likes": 0,
+"comments": 0,
+"short": true
+},
+"6knNUUeqCR8": {
+"title": "Jadui Phool ✨ | Mishi Aur Bobo #shorts",
+"views": 0,
+"likes": 0,
+"comments": 0,
+"short": true
+},
+"KwcshKkoypk": {
+"title": "Cake Kisne Khaya? Part 4 🕵️ | Urdu Hindi Cartoon | Churail Aur Kharoos #shorts",
+"views": 1,
+"likes": 0,
+"comments": 0,
+"short": true
+},
+"WtUWHcPupaw": {
+"title": "Raat Ko School Mein Bhoot! Part 4 👻 | Urdu Hindi Cartoon | Churail Aur Kharoos #shorts",
+"views": 1,
+"likes": 0,
+"comments": 0,
+"short": true
+},
+"V8yQ1vbkeYU": {
+"title": "Jadui Patang Ki Teen Khwahishein ✨ | Urdu Hindi Cartoon Kahani for Kids | Churail Aur Kharoos",
+"views": 0,
+"likes": 0,
+"comments": 0,
+"short": true
+},
+"TqIQq4yXl3E": {
+"title": "Bari Daud: Xylophone Tak 🏁 | Urdu Hindi Cartoon Kahani for Kids | Churail Aur Kharoos",
+"views": 1270,
+"likes": 1,
+"comments": 0,
+"short": true
+},
+"GItXIjCJ3OI": {
+"title": "Cake Kisne Khaya? Part 3 🕵️ | Urdu Hindi Cartoon | Churail Aur Kharoos #shorts",
+"views": 1,
+"likes": 0,
+"comments": 0,
+"short": true
+},
+"6p9ztBOz7T8": {
+"title": "Raat Ko School Mein Bhoot! Part 3 👻 | Urdu Hindi Cartoon | Churail Aur Kharoos #shorts",
+"views": 1,
+"likes": 0,
+"comments": 0,
+"short": true
+},
+"PxmmqSK__Io": {
+"title": "Bhoola Hua Pilla 🐶 | Urdu Hindi Cartoon Kahani for Kids | Churail Aur Kharoos",
+"views": 1,
+"likes": 0,
+"comments": 0,
+"short": true
+},
+"Nr-v7RyDU1E": {
+"title": "Raat Ko School Mein Bhoot! Part 2 👻 | Urdu Hindi Cartoon | Churail Aur Kharoos #shorts",
+"views": 1,
+"likes": 0,
+"comments": 0,
+"short": true
+},
+"o-hNnHXCpvI": {
+"title": "Bhoola Hua Billi Ka Bachcha 🐱 | Urdu Hindi Cartoon Kahani for Kids | Churail Aur Kharoos",
+"views": 1,
+"likes": 0,
+"comments": 0,
+"short": true
+},
+"UaHJyRz94z8": {
+"title": "Raat Ko School Mein Bhoot! Part 1 👻 | Urdu Hindi Cartoon | Churail Aur Kharoos #shorts",
+"views": 5,
+"likes": 1,
+"comments": 0,
+"short": true
+},
+"9_cFVGkA2iE": {
+"title": "Bus Kahan Gayi? | Munna Aur Mama | بس کہاں؟ #shorts #cartoon",
+"views": 381,
+"likes": 3,
+"comments": 0,
+"short": true
+},
+"fk1x5wEbCzI": {
+"title": "Bari Daud: Gubbara Tak | Munna Aur Mama | بڑی دوڑ: غبارہ تک | बड़ी दौड़: गुब्बारा तक | Bubu Toons",
+"views": 1066,
+"likes": 1,
+"comments": 0,
+"short": true
+},
+"VJFNGexGkcc": {
+"title": "Sorry Bolna Seekho | Munna Aur Mama | سوری بولنا سیکھو #shorts #cartoon",
+"views": 105,
+"likes": 1,
+"comments": 0,
+"short": true
+},
+"xWYn5tyFnHs": {
+"title": "Dadi Ka Zamana | Gubbara | دادی کا زمانہ | दादी का ज़माना #shorts #cartoon",
+"views": 7,
+"likes": 0,
+"comments": 0,
+"short": true
+},
+"Uhw7Y3slnYY": {
+"title": "Surprise for Dadi! | Balloon Cartoon | دادی کا سرپرائز | दादी का सरप्राइज़ | Bunty Pari Cartoon",
+"views": 813,
+"likes": 1,
+"comments": 0,
+"short": false
+},
+"wK4HPEUysWs": {
+"title": "Cake Kisne Khaya? | کیک کس نے کھایا؟ | केक किसने खाया? #shorts #cartoon",
+"views": 21,
+"likes": 0,
+"comments": 0,
+"short": true
+},
+"7Eh19E2jNLk": {
+"title": "Bunty Aur Upar Wala Cake | بنٹی اور اوپر والا کیک | बंटी और ऊपर वाला केक #shorts #cartoon",
+"views": 20,
+"likes": 0,
+"comments": 0,
+"short": true
+},
+"CYxWne5EQzo": {
+"title": "Baby Sher Ki Mama Kahan? | Lion Cartoon | ننھے شیر کی ماما | नन्हे शेर की मम्मा | Bunty Pari Cartoon",
+"views": 1405,
+"likes": 3,
+"comments": 0,
+"short": false
+},
+"W_pslgXGyus": {
+"title": "Ammi Ki Ginti: Ek... Do... | امی کی گنتی | अम्मी की गिनती #shorts #cartoon",
+"views": 19,
+"likes": 1,
+"comments": 0,
+"short": true
+},
+"e1_6WHdJSG4": {
+"title": "Bubu Toons Weekly | 18 Min Kids Cartoon | Learn Colors, ABC Phonics, ABC Phonics + More | Urdu Hindi",
+"views": 2181,
+"likes": 0,
+"comments": 0,
+"short": false
+},
+"qgBXFEvsNJQ": {
+"title": "Kitty and Friends | Billi Cartoon for Kids | بلی اور دوست | बिल्ली और दोस्त | Bubu Toons",
+"views": 1080,
+"likes": 3,
+"comments": 0,
+"short": false
+},
+"d4FUlLSqSsY": {
+"title": "Kitty and Friends | بلی اور دوست | बिल्ली और दोस्त #shorts #urducartoon",
+"views": 10,
+"likes": 1,
+"comments": 0,
+"short": true
+},
+"FkiM60JmfwY": {
+"title": "Surprise Birthday Party Song for Kids | سالگرہ کی سرپرائز پارٹی کا گانا #shorts #kidssongs",
+"views": 8,
+"likes": 2,
+"comments": 0,
+"short": true
+},
+"gGu97tm70S4": {
+"title": "Learn Colors for Kids | Colors Song | रंग सीखें | رنگ سیکھیں | Urdu Hindi Cartoon | Bubu Toons",
+"views": 8,
+"likes": 2,
+"comments": 0,
+"short": false
+},
+"-OkVPrMMfCM": {
+"title": "Learn Colors for Kids | رنگ سیکھیں | रंग सीखें #shorts #urducartoon",
+"views": 18,
+"likes": 1,
+"comments": 0,
+"short": true
+},
+"fG7p2lxNmig": {
+"title": "Machli Fish Song for Kids | مچھلی کا گانا | मछली का गाना #shorts #kidssongs",
+"views": 12,
+"likes": 0,
+"comments": 0,
+"short": true
+},
+"CguffaApvJc": {
+"title": "ABC Song for Kids | اے بی سی فونکس | एबीसी फोनिक्स #shorts #urducartoon",
+"views": 33,
+"likes": 0,
+"comments": 0,
+"short": true
+},
+"OQGleWSwDzQ": {
+"title": "ABC Song for Kids | A for Apple | एबीसी फोनिक्स | اے بی سی فونکس | Urdu Hindi Cartoon | Bubu Toons",
+"views": 5,
+"likes": 0,
+"comments": 0,
+"short": false
+},
+"Lg7Jl5jSfm4": {
+"title": "बारिश का मज़ा | بارش کا مزہ #shorts #hindicartoon #urducartoon",
+"views": 131,
+"likes": 1,
+"comments": 0,
+"short": true
+},
+"sAn69zA_GuM": {
+"title": "एबीसी फोनिक्स | اے بی سی فونکس #shorts #hindicartoon #urducartoon",
+"views": 16,
+"likes": 1,
+"comments": 0,
+"short": true
+},
+"JBW3mhM6DlU": {
+"title": "एबीसी फोनिक्स | اے بی سی فونکس | Hindi Urdu Cartoon | Bubu Toons",
+"views": 10,
+"likes": 0,
+"comments": 0,
+"short": false
+},
+"fk6RoqgfQak": {
+"title": "Surprise Birthday Party! (part 1) #shorts #kidscartoon",
+"views": 6,
+"likes": 0,
+"comments": 0,
+"short": true
+},
+"scPYRaP5CL4": {
+"title": "Dudi & Dam Dam: Surprise Birthday Party! 💚💜 Funny Cartoon for Kids | Bubu Toons",
+"views": 12,
+"likes": 3,
+"comments": 0,
+"short": true
+},
+"CQIxmlLPRvI": {
+"title": "Dudi & Dam Dam's First Snow Day! ❄️ Funny Cartoon for Kids | Bubu Toons",
+"views": 5,
+"likes": 1,
+"comments": 0,
+"short": true
+}
+}
+},
+"tiktok": {
+"available": false,
+"reason": "TikTok is posted through vidIQ; for free stats connect TikTok once from docs/tiktok.html (read permissions user.info.stats + video.list)"
+},
+"instagram": {
+"available": false,
+"reason": "Instagram is posted through vidIQ; for free stats connect it once from docs/instagram.html (with the insights permission)"
+}
 }
 }
 }
