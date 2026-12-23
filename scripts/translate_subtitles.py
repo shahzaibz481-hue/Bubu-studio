@@ -93,10 +93,10 @@ def write_urdu_vtt(path: Path, cues) -> int:
     lines = ["WEBVTT", ""]
     for start, end, _, _, ur_text in cues:
         lines.extend([f"{start} --> {end}", ur_text, ""])
-    path.write_text("\\n".join(lines).rstrip() + "\\n", encoding="utf-8")
+    path.write_text("\n".join(lines).rstrip() + "\n", encoding="utf-8")
     written = path.read_text(encoding="utf-8")
-    count = len(re.findall(r"^\\d{2}:\\d{2}:\\d{2}\\.\\d{3} --> ", written, re.M))
-    if not written.startswith("WEBVTT\\n") or count != len(cues):
+    count = len(re.findall(r"^\d{2}:\d{2}:\d{2}\.\d{3} --> ", written, re.M))
+    if not written.startswith("WEBVTT\n") or count != len(cues):
         raise RuntimeError("Generated Urdu WebVTT failed validation")
     return count
 
