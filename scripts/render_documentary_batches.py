@@ -1,3 +1,4 @@
+# Recovery policy: merge Run 40 + Run 45 artifacts; never pass Chapter 7 until Chapters 1-6 validate.
 #!/usr/bin/env python3
 """Resumable chapter renderer: short Blender processes and verified frame checkpoints."""
 import json, os, shutil, subprocess, sys, time
