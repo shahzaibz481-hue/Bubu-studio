@@ -9,7 +9,7 @@ from pathlib import Path
 args=sys.argv[sys.argv.index("--")+1:] if "--" in sys.argv else []
 root=Path(args[0] if args else "docs/rendered").resolve()
 root.mkdir(parents=True,exist_ok=True)
-W,H,FPS=1920,1080,12  # render at 12 fps, then encode at 24 fps to keep free CPU rendering feasible
+W,H,FPS=1920,1080,6  # render at 6 fps on a 50% internal scale, then upscale/encode to 1080p24 for CPU feasibility
 voice_files=sorted(root.glob("voice-*.mp3"))
 if not voice_files: raise RuntimeError("Narration segments missing; run build_documentary.py first")
 
@@ -86,7 +86,7 @@ def setup(frame_end):
     eevee=getattr(sc,"eevee",None)
     if eevee is not None and hasattr(eevee,"taa_render_samples"):
         eevee.taa_render_samples=16
-    sc.render.resolution_x=W; sc.render.resolution_y=H; sc.render.resolution_percentage=100
+    sc.render.resolution_x=W; sc.render.resolution_y=H; sc.render.resolution_percentage=50
     sc.render.fps=FPS; sc.frame_start=1; sc.frame_end=frame_end
     sc.world.color=(.22,.22,.22)
     sc.view_settings.view_transform="AgX"
@@ -237,6 +237,7 @@ def shot(index,frames,out):
     bpy.ops.render.render(animation=True)
     pattern=str(frame_dir/"frame_%04d.png")
     subprocess.run(["ffmpeg","-y","-framerate",str(FPS),"-i",pattern,
+                    "-vf",f"scale={W}:{H}:flags=lanczos",
                     "-c:v","libx264","-preset","veryfast","-crf","18",
                     "-pix_fmt","yuv420p","-r","24","-movflags","+faststart",str(out)],check=True)
     if not out.exists() or out.stat().st_size<100_000:
