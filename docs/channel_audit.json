@@ -8,7 +8,7 @@
   "viewCount": "10545",
   "subscriberCount": "37",
   "hiddenSubscriberCount": false,
-  "videoCount": "58"
+  "videoCount": "59"
  },
  "status": {
   "privacyStatus": "public",
@@ -19,6 +19,22 @@
  "keywords": "\"kids cartoon\" \"nursery rhymes\" \"toddler learning\" \"baby songs\" \"colors for kids\" \"numbers for kids\" \"abc for kids\" \"funny cartoon\" \"learning videos for kids\" \"bubu toons\"",
  "banner": true,
  "videos": [
+  {
+   "id": "QGZ-647DinY",
+   "title": "Chhota Sa Beej: Gajar \ud83c\udf31 | Mishi Aur Bobo #shorts",
+   "published": "2026-12-23T22:00:40Z",
+   "duration": "PT25S",
+   "privacy": "public",
+   "upload": "processed",
+   "reject": null,
+   "publishAt": null,
+   "kids": true,
+   "views": 0,
+   "likes": 0,
+   "comments": 0,
+   "tags": 12,
+   "desc_len": 495
+  },
   {
    "id": "2BHOBynCN_U",
    "title": "Chalo Ginein Taara \ud83d\udd22 | Mishi Aur Bobo #shorts",
@@ -34,22 +50,6 @@
    "comments": 0,
    "tags": 12,
    "desc_len": 481
-  },
-  {
-   "id": "QGZ-647DinY",
-   "title": "Chhota Sa Beej: Gajar \ud83c\udf31 | Mishi Aur Bobo #shorts",
-   "published": "2026-12-23T10:07:29Z",
-   "duration": "PT25S",
-   "privacy": "private",
-   "upload": "processed",
-   "reject": null,
-   "publishAt": "2026-12-23T22:00:00Z",
-   "kids": false,
-   "views": 0,
-   "likes": 0,
-   "comments": 0,
-   "tags": 12,
-   "desc_len": 495
   },
   {
    "id": "g9MqoR4qAFY",
@@ -996,5 +996,5 @@
    "desc_len": 1222
   }
  ],
- "checked": "2026-12-23T21:39:50Z"
+ "checked": "2026-12-23T22:41:29Z"
 }

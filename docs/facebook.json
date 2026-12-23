@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T21:39:50Z",
+ "updated": "2026-12-23T22:41:29Z",
  "videos": [
   {
    "id": "2380470846042061",
@@ -50,8 +50,8 @@
    "title": "Daant Chamkao! 🧹 | Mishi Aur Bobo #shorts",
    "url": "https://www.facebook.com/reel/1993178201864520/",
    "created": "2026-12-23T16:47:48+0000",
-   "published": false,
-   "scheduled": "2026-12-23T22:00:00+0000",
+   "published": true,
+   "scheduled": null,
    "length": 31.166,
    "likes": 0,
    "comments": 0,
@@ -779,11 +779,6 @@
  "likes": 1022,
  "total_views": 0,
  "history": [
-  {
-   "t": "2026-12-06T00:00Z",
-   "followers": 1021,
-   "views": 0
-  },
   {
    "t": "2026-12-06T01:00Z",
    "followers": 1021,
@@ -2456,6 +2451,11 @@
   },
   {
    "t": "2026-12-23T21:00Z",
+   "followers": 1022,
+   "views": 0
+  },
+  {
+   "t": "2026-12-23T22:00Z",
    "followers": 1022,
    "views": 0
   }
