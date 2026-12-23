@@ -180,7 +180,7 @@ def stamp(sec):
 subs=[]; cursor=0.0
 for i,(p,secs) in enumerate(zip(paragraphs,lengths),1):
     subs.append(f"{i}\n{stamp(cursor)} --> {stamp(cursor+secs)}\n{p}\n")
-    cursor+=secs+.35
+    cursor+=secs+.42
 (ROOT/"great-pyramid-new-ur.srt").write_text("\n".join(subs),encoding="utf-8")
 
 # The sequential workflow uses this script only to create narration assets.
@@ -212,7 +212,7 @@ def stamp(sec):
     return f"{h:02}:{m:02}:{s:02},{ms:03}"
 subs=[]; cursor=0.0
 for i,(p,secs) in enumerate(zip(paragraphs,lengths),1):
-    subs.append(f"{i}\n{stamp(cursor)} --> {stamp(cursor+secs)}\n{p}\n"); cursor+=secs+.35
+    subs.append(f"{i}\n{stamp(cursor)} --> {stamp(cursor+secs)}\n{p}\n"); cursor+=secs+.42
 (ROOT/"great-pyramid-new-ur.srt").write_text("\n".join(subs),encoding="utf-8")
 probe=json.loads(subprocess.check_output(["ffprobe","-v","error","-show_streams","-show_format","-of","json",str(out)]))
 v=next(s for s in probe["streams"] if s["codec_type"]=="video"); a=next(s for s in probe["streams"] if s["codec_type"]=="audio")
