@@ -315,6 +315,29 @@ def test_official_colours_hips_hair_and_folded_arms():
     assert held and all(b[0] - a[0] > 2.0 for a, b in held), held
 
 
+
+def test_mama_hair_close_at_the_sides_arms_relaxed_tiled_bathroom():
+    """23 Dec: Mama's hair is full on top but close over the ears (it made a wide bowl that hid the ears), the arms hang
+    near the body at rest (they stood out like a doll's), the bathroom has a tiled floor, the new Shorts build."""
+    import numpy as np
+    from cast3d import solid, solid_actor
+    V, parts = solid.build("mama")
+    head = next(p for p in parts if p["name"] == "head")["v"]
+    locks = next(p for p in parts if p["name"] == "locks")["v"]
+    ear = solid.EAR["mama"]
+    band = locks[np.abs((1 - locks[:, 2]) - (ear["y"] - ear["r"][2])) < .012]  # the hair at the top of the ear
+    assert np.abs(band[:, 0]).max() < ear["x"] + .016, np.abs(band[:, 0]).max()
+    assert np.abs(head[:, 0]).max() < .142, np.abs(head[:, 0]).max()
+    p = solid_actor.action("idle", 1.0, 5.0, 3.7, 0)
+    assert p["hL"][0] < .17 and p["hR"][0] < .17, p
+    import render3d
+    assert "#7FD0E8" in render3d.TILES and hasattr(render3d.Sets, "floor_tile_mat")
+    for k in ("gen:jhappi:balloon", "gen:jhappi:kite", "gen:wash:banana"):
+        st = story(k, "short")
+        assert 15 < sum(float(s["duration"]) for s in st["scenes"]) <= 40, k
+    acts = {a[1] for sc in story("gen:jhappi:kite", "short")["scenes"] for ch in sc["characters"].values() for a in ch["actions"]}
+    assert {"sad", "hug"} <= acts, acts
+
 def test_spinning_things_stay_above_the_ground():
     """20 Dec: a spinning ball sank into the lawn half of the time."""
     import importlib.util

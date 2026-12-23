@@ -49,7 +49,8 @@ def chain(p0, goal, l1, l2, pole):
 
 
 # where the hands go, relative to the body: (out to the side, forward, height); R = the girl's / boy's hand on the picture's right
-REST_POSE = dict(hL=(.195, .035, .408), hR=(.195, .035, .408), eL=0.0, eR=0.0, turn=0.0, lean=0.0, side=0.0, twist=0.0, hipx=0.0, down=0.0, up=0.0,
+# 23 Dec: at rest the arms hang closer to the body, elbows soft (.195 out held them out stiffly, like a doll in an A-pose)
+REST_POSE = dict(hL=(.160, .045, .402), hR=(.160, .045, .402), eL=0.0, eR=0.0, turn=0.0, lean=0.0, side=0.0, twist=0.0, hipx=0.0, down=0.0, up=0.0,
                  nod=0.0, yaw=0.0, tip=0.0, palm=0.0, fold=0.0, footL=(0.0, 0.0, 0.0), footR=(0.0, 0.0, 0.0), face="smile")
 TALK = (dict(hL=(.27, .16, .55)), dict(hR=(.28, .15, .56)), dict(hL=(.25, .18, .52), hR=(.25, .18, .52)), dict(hR=(.03, .15, .52)), dict(hL=(.20, .20, .62)),
         dict(hR=(.31, .10, .63), hL=(.22, .10, .46)))
@@ -75,8 +76,8 @@ def action(act, tl, T, seed, tell):
     p["nod"] = 3 * hold(T, seed + 5, 3.7, .5)
     p["tip"] = 3 * hold(T, seed + 7, 2.7, .6)
     br = .004 * math.sin(T * 2 + seed)
-    p["hL"] = (.195 + br, .035 + .02 * hold(T, seed + 11, 3.1), .408 + br)
-    p["hR"] = (.195 + br, .035 + .02 * hold(T, seed + 13, 2.7), .408 + br)
+    p["hL"] = (.160 + br, .045 + .02 * hold(T, seed + 11, 3.1), .402 + br)
+    p["hR"] = (.160 + br, .045 + .02 * hold(T, seed + 13, 2.7), .402 + br)
     if tell > 0:
         u = T / 1.7 + _rnd(seed, 3.3)
         k = math.floor(u)

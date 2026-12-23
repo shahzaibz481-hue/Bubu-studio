@@ -369,6 +369,42 @@
    "what": "NVIDIA Magpie TTS Multilingual 357M",
    "cost": "free (NVIDIA Open Model License, commercial allowed)",
    "owner_needs": "nothing (not proposed)"
+  },
+  {
+   "name": "Quipus 0.6 SpeechV2 (hyperneuronAILabs)",
+   "verdict": "not proposed: has Urdu and Hindi (MIT), but only adult male/female voices, gated download, and its examples need an NVIDIA card (vLLM, CUDA); our free GitHub machines have none",
+   "source": "https://huggingface.co/hyperneuronAILabs/quipus-0.6-speechv2",
+   "checked": "2026-12-23",
+   "what": "0.6B open text-to-speech for 22 Indian languages",
+   "cost": "free (MIT)",
+   "owner_needs": "nothing (not proposed)"
+  },
+  {
+   "name": "Voice.ai TTS Lite",
+   "verdict": "not proposed: English only; code not released yet ('coming soon')",
+   "source": "https://voice.ai/tts-lite",
+   "checked": "2026-12-23",
+   "what": "112M CPU text-to-speech (Apache 2.0)",
+   "cost": "free",
+   "owner_needs": "nothing (not proposed)"
+  },
+  {
+   "name": "HamzaSidhu786/urdu_text_to_speech_tts (SpeechT5 Urdu fine-tune)",
+   "verdict": "not proposed: small Common Voice fine-tune (about 4,200 sentences), author says not ready for business use, voice type unknown; Edge Urdu voices are better",
+   "source": "https://huggingface.co/HamzaSidhu786/urdu_text_to_speech_tts",
+   "checked": "2026-12-23",
+   "what": "Urdu text-to-speech",
+   "cost": "free (MIT)",
+   "owner_needs": "nothing (not proposed)"
+  },
+  {
+   "name": "Krikey AI (Android / web 3D character animation)",
+   "verdict": "not proposed: only 20 one-time free credits, free exports carry a watermark, characters made from a picture would not match our own 3D children; no automation",
+   "source": "https://androidexperto.com/apps/krikey-ai/",
+   "checked": "2026-12-23",
+   "what": "3D character animation from text or a picture",
+   "cost": "free plan 20 one-time credits; Pro is paid",
+   "owner_needs": "nothing (not proposed)"
   }
  ]
 }
