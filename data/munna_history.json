@@ -652,5 +652,53 @@
   "story": "short:gen:lost:star",
   "title": "Taara Kahan Gaya?",
   "seed": 7400124
+ },
+ {
+  "date": "2026-12-23",
+  "story": "main:gen:seaside:balloon",
+  "title": "Samandar Aur Gubbara",
+  "seed": 7399730
+ },
+ {
+  "date": "2026-12-23",
+  "story": "main:gen:lost_animal:balloon:cow",
+  "title": "Bhoola Hua Bachhra",
+  "seed": 7399730
+ },
+ {
+  "date": "2026-12-23",
+  "story": "short:gen:shapes:ball",
+  "title": "Shape Pehchano!",
+  "seed": 7399743
+ },
+ {
+  "date": "2026-12-23",
+  "story": "short:gen:brush:star",
+  "title": "Daant Chamkao!",
+  "seed": 7399756
+ },
+ {
+  "date": "2026-12-23",
+  "story": "short:gen:share:block",
+  "title": "Pehle Main! Block Ki Baari",
+  "seed": 7399831
+ },
+ {
+  "date": "2026-12-23",
+  "story": "short:gen:gift:ice_cream",
+  "title": "Bobo Ke Liye Surprise",
+  "seed": 7399932
+ },
+ {
+  "date": "2026-12-23",
+  "story": "short:gen:tidy:crown",
+  "title": "Safai Ki Race!",
+  "seed": 7400033
+ },
+ {
+  "date": "2026-12-23",
+  "story": "short:umbrella",
+  "title": "Ek Chhatri Do Dost",
+  "seed": 7400134
  }
 ]

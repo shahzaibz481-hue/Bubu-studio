@@ -862,5 +862,49 @@
     "gen:lost:star"
    ]
   }
+ },
+ {
+  "date": "2026-12-23",
+  "batch": "20261223",
+  "main": "munna-seaside-balloon-730",
+  "shorts": [
+   "munna-shapes-ball-743",
+   "munna-brush-star-756",
+   "munna-share-block-831",
+   "munna-gift-ice_cream-932",
+   "munna-tidy-crown-33",
+   "munna-umbrella-134"
+  ],
+  "formats": {
+   "main": "story",
+   "short1": "story",
+   "short2": "story",
+   "tiktok1": "story",
+   "tiktok2": "story",
+   "tiktok3": "story",
+   "tiktok4": "story"
+  },
+  "viral": {
+   "main": "Munna & Mama: seaside-adventure"
+  },
+  "status": "waiting",
+  "munna": {
+   "main": "gen:seaside:balloon",
+   "shorts": [
+    "gen:shapes:ball",
+    "gen:brush:star"
+   ],
+   "from": "calendar",
+   "research_main": {
+    "was": "gen:lost_animal:kite:bear",
+    "weight": 1.4
+   },
+   "tiktok": [
+    "gen:share:block",
+    "gen:gift:ice_cream",
+    "gen:tidy:crown",
+    "umbrella"
+   ]
+  }
  }
 ]

@@ -1,7 +1,7 @@
 {
  "engine": "munna",
  "variety_mains": 68,
- "variety_shorts": 194,
+ "variety_shorts": 196,
  "cast": [
   {
    "emoji": "👧",
@@ -115,8 +115,21 @@
  ],
  "recent": [
   {
-   "date": "2026-12-22",
+   "date": "2026-12-23",
    "status": "waiting",
+   "titles": [
+    "Samandar Aur Gubbara 😂",
+    "Shape Pehchano! 🎮",
+    "Daant Chamkao! 🧹",
+    "Pehle Main! Block Ki Baari 🤝",
+    "Bobo Ke Liye Surprise 💖",
+    "Safai Ki Race! 🧹",
+    "Ek Chhatri Do Dost 💖"
+   ]
+  },
+  {
+   "date": "2026-12-22",
+   "status": "approved",
    "titles": [
     "Hawai Jahaz Ka Khazana 🗺️",
     "Chalo Ginein Taara 🔢",
@@ -142,7 +155,7 @@
   },
   {
    "date": "2026-12-20",
-   "status": "approved",
+   "status": "published",
    "titles": [
     "Kashti Ka Khazana 🗺️",
     "Chalo Taare Ginein 🔢",
@@ -267,20 +280,11 @@
     "Raat Ko School Mein Bhoot! Part 1 👻",
     "Raat Ko School Mein Bhoot! Part 2 👻"
    ]
-  },
-  {
-   "date": "2026-12-09",
-   "status": "published",
-   "titles": [
-    "Jadui Gubbara Ki Teen Khwahishein",
-    "Bhooka Nanha Suar",
-    "Mama Ke Liye Surprise"
-   ]
   }
  ],
- "updated": "2026-12-22T03:51+00:00",
+ "updated": "2026-12-23T03:55+00:00",
  "today": {
-  "title": "Hawai Jahaz Ka Khazana",
-  "why": "Mishi & Bobo: treasure-hunt"
+  "title": "Samandar Aur Gubbara",
+  "why": "Mishi & Bobo: seaside-adventure"
  }
 }
