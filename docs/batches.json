@@ -229,6 +229,10 @@
    },
    "ig_errors": {
     "main": "file 245 MB, over the 100 MB Instagram limit in vidIQ"
+   },
+   "links": {
+    "main": "https://www.youtube.com/watch?v=g9MqoR4qAFY",
+    "short1": "https://www.youtube.com/watch?v=2BHOBynCN_U"
    }
   },
   {
@@ -243,7 +247,7 @@
     "tiktok3": "munna-healthy-carrot-13",
     "tiktok4": "munna-kite-kite-114"
    },
-   "status": "approved",
+   "status": "published",
    "thumb": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261221/thumb.jpg",
    "sheet": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261221/review.png",
    "topics": {
@@ -339,11 +343,11 @@
    "tt_links": {
     "main": "scheduled:33a42876-5f55-4f2f-8f0c-15afdc12432c",
     "short1": "scheduled:6a464a75-218a-4827-b2cc-c12250888fdb",
-    "short2": "scheduled:0c379f72-3588-4e67-80c0-9a7b717cfca7",
+    "short2": "https://www.tiktok.com/@bubutoonss/video/7722151027318803733",
     "tiktok1": "scheduled:958551e1-8452-4535-8418-aa4c04b98179",
-    "tiktok2": "scheduled:12323cd3-0185-46b6-a825-cde2fde358c7",
-    "tiktok3": "scheduled:b711fce7-8a41-4117-a3c5-9ee4629ec166",
-    "tiktok4": "scheduled:4fc49b13-9b05-4f62-9d38-fd13da3a5cff"
+    "tiktok2": "https://www.tiktok.com/@bubutoonss/video/7722128403796643093",
+    "tiktok3": "https://www.tiktok.com/@bubutoonss/video/7722143970570095879",
+    "tiktok4": "https://www.tiktok.com/@bubutoonss/video/7722159282862558484"
    },
    "ig_links": {
     "short1": "https://www.instagram.com/reel/DhNOqLAwRqV/",
@@ -351,7 +355,8 @@
    },
    "links": {
     "main": "https://www.youtube.com/watch?v=qoAJIvLEKlw",
-    "short1": "https://www.youtube.com/watch?v=V78IpHlgMT4"
+    "short1": "https://www.youtube.com/watch?v=V78IpHlgMT4",
+    "short2": "https://www.youtube.com/watch?v=QGZ-647DinY"
    },
    "ig_errors": {
     "main": "file 149 MB, over the 100 MB Instagram limit in vidIQ"
