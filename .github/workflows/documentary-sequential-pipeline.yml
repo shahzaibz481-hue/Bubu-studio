@@ -9,6 +9,7 @@ on:
       - "docs/pilot-great-pyramid-voice-ur.txt"
       - "scripts/build_documentary.py"
       - "scripts/render_documentary_3d.py"
+      - "scripts/render_documentary_batches.py"
       - "scripts/translate_subtitles.py"
       - "docs/documentary-master-instructions.json"
       - ".github/workflows/documentary-sequential-pipeline.yml"
@@ -88,6 +89,9 @@ jobs:
           python3 scripts/build_documentary.py 2>&1 | tee docs/rendered/narration-build.log
           test -s docs/rendered/narration-raw.mp3
           test "$(find docs/rendered -maxdepth 1 -name 'voice-*.mp3' | wc -l)" -ge 9
+
+      - name: Compile-check resumable rendering scripts
+        run: python3 -m py_compile scripts/render_documentary_3d.py scripts/render_documentary_batches.py
 
       - name: Render animated 3D chapter clips in resumable frame batches
         shell: bash
