@@ -1,0 +1,43 @@
+name: Documentary Studio 2.0 — Approval-Gated Publish
+on:
+  workflow_dispatch:
+    inputs:
+      production_id:
+        description: "Approved & locked production ID"
+        required: true
+      target_platform:
+        description: "Target platform"
+        required: true
+        type: choice
+        options: [youtube, youtube_shorts, tiktok, instagram, facebook]
+      approver:
+        description: "Owner name"
+        required: true
+concurrency:
+  group: doc-v2-publish-${{ inputs.production_id }}-${{ inputs.target_platform }}
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  publish_approved_only:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: documentary-studio-v2
+      - name: Enforce approval lock
+        env:
+          PROD_ID: ${{ inputs.production_id }}
+        run: |
+          python - << 'PY'
+          import json, os, sys
+          from pathlib import Path
+          qp = Path("data/doc_v2/review_queue.json")
+          if not qp.exists():
+              print("BLOCKED: review_queue.json missing."); sys.exit(1)
+          items = json.loads(qp.read_text(encoding="utf-8"))
+          m = next((x for x in items if x.get("production_id") == os.environ["PROD_ID"]), None)
+          if not m or not m.get("locked") or m.get("status") not in {"approved", "scheduled"}:
+              print("BLOCKED: Video is not explicitly approved and locked."); sys.exit(1)
+          print("VERIFIED: Approved & locked. Ready to dispatch via existing secrets.")
+          PY
