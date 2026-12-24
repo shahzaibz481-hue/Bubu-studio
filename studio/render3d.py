@@ -805,6 +805,7 @@ class Animal:
 OUTDOOR = ("meadow", "park", "night", "beach", "rain", "snow", "street", "garden", "jungle", "party_outdoor")
 
 
+TILES = {"#7FD0E8": "#FFC9DF"}  # 23 Dec: bathroom floor: aqua and pink tiles
 FLOOR2 = {"#C98E55": "#DDA66C", "#C79A6A": "#D9AE78", "#CDB79A": "#DCC6A8", "#C9A27A": "#D8B38A", "#D9A066": "#E8B87E", "#D6B48A": "#E2C29A"}
 
 
@@ -1208,6 +1209,8 @@ class Sets:
         bpy.ops.mesh.primitive_plane_add(size=size, location=(0, size / 2 - 12, 0))
         if planks:  # Dec 13: a real wooden floor (planks with seams and grain), not one beige sheet
             m_ = self.plank_mat(color, color2 or color)
+        elif color in TILES:  # 23 Dec: a tiled floor in two colours (the bathroom's lower half was one pale blue sheet)
+            m_ = self.floor_tile_mat(color, TILES[color])
         else:
             m_ = self.grass_mat(color, color2) if color == self.GRASS else (tex_mat(color, color2, 0.35, 0.9) if color2 else mat(color, 0.9))
         _new(bpy.context.object, n, None, m_)
@@ -1249,6 +1252,36 @@ class Sets:
         dark.inputs["Factor"].default_value = 1.0
         nt.links.new(_sock(dark.outputs, "Result_Color"), b.inputs["Base Color"])
         bump = nt.nodes.new("ShaderNodeBump"); bump.inputs["Strength"].default_value = 0.25; bump.inputs["Distance"].default_value = 0.01
+        nt.links.new(br.outputs["Fac"], bump.inputs["Height"]); nt.links.new(bump.outputs["Normal"], b.inputs["Normal"])
+        m.diffuse_color = hexc(c1)
+        _MATS[key] = m
+        return m
+
+    @staticmethod
+    def floor_tile_mat(c1, c2, size=0.62):
+        """23 Dec: square floor tiles in two colours, checkered, with thin white grout and a soft glaze."""
+        key = ("floor_tiles", c1, c2)
+        if key in _MATS:
+            return _MATS[key]
+        m = bpy.data.materials.new("tiles"); m.use_nodes = True
+        nt = m.node_tree; b = nt.nodes["Principled BSDF"]
+        b.inputs["Roughness"].default_value = 0.32
+        tc = nt.nodes.new("ShaderNodeTexCoord")
+        ck = nt.nodes.new("ShaderNodeTexChecker"); ck.inputs["Scale"].default_value = 1.0 / size
+        ck.inputs["Color1"].default_value = hexc(c1); ck.inputs["Color2"].default_value = hexc(c2)
+        nt.links.new(tc.outputs["Object"], ck.inputs["Vector"])
+        br = nt.nodes.new("ShaderNodeTexBrick")
+        br.offset = 0.0; br.squash = 1.0
+        br.inputs["Scale"].default_value = 1.0
+        br.inputs["Brick Width"].default_value = size; br.inputs["Row Height"].default_value = size
+        br.inputs["Mortar Size"].default_value = 0.018; br.inputs["Mortar Smooth"].default_value = 0.2
+        nt.links.new(tc.outputs["Object"], br.inputs["Vector"])
+        mix = nt.nodes.new("ShaderNodeMix"); mix.data_type = "RGBA"
+        nt.links.new(br.outputs["Fac"], mix.inputs["Factor"])
+        nt.links.new(ck.outputs["Color"], _sock(mix.inputs, "A_Color"))
+        _sock(mix.inputs, "B_Color").default_value = hexc("#F4FBFF")  # (the brick's Fac is 1 in the grout)
+        nt.links.new(_sock(mix.outputs, "Result_Color"), b.inputs["Base Color"])
+        bump = nt.nodes.new("ShaderNodeBump"); bump.inputs["Strength"].default_value = 0.2; bump.inputs["Distance"].default_value = 0.01
         nt.links.new(br.outputs["Fac"], bump.inputs["Height"]); nt.links.new(bump.outputs["Normal"], b.inputs["Normal"])
         m.diffuse_color = hexc(c1)
         _MATS[key] = m
@@ -1680,7 +1713,7 @@ class Sets:
         WALLS = {"#F3E2C7": ("#FFD39C", "#FFC37E", "#E8875A"), "#FFF3DC": ("#A6EDC4", "#8CE3B1", "#3FA06E"),  # living, kitchen
                  "#E7F0D9": ("#FFE9A8", "#FFDF8A", "#4FB3A5"),  # school (16 Dec: sunny yellow and teal)
                  "#D8F3FF": ("#A9ECF2", "#92E2EC", "#2FA7C4"),  # bathroom (21 Dec: aqua; it was a pale grey-blue)
-                 "#FFD6E8": ("#FFC0DA", "#FFA9CB", "#E0569A"), "#DCEBFF": ("#D6C2FF", "#C8ADFF", "#8E6AD8")}  # party, bedroom (Dec 10: richer still; Dec 14: bedroom lilac, the pale blue looked grey in the warm room light)
+                 "#FFD6E8": ("#FFC0DA", "#FFA9CB", "#E0569A"), "#DCEBFF": ("#C7AEFF", "#B596FF", "#7B52D6")}  # party, bedroom (Dec 10: richer still; Dec 14: bedroom lilac, the pale blue looked grey in the warm room light)
         base, stripe, dado = WALLS.get(wall, (wall, wall, "#C98B52"))
         bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 3.2, 8), rotation=(math.pi / 2, 0, 0))
         o = _new(bpy.context.object, n + "_wall", None, self.wallpaper(base, stripe, n)); o.scale = (30, 16, 1)  # Dec 9: taller, low angles never see over it

@@ -22,7 +22,9 @@ LAND = {"mama": dict(card=(0, .225, .341, .672, .927, 1), side=(0, .221, .343, .
 AXIS = {"mama": 250, "munna": 284}  # the body's axis in the side picture (pixels of 1400 a figure)
 FACING = {"mama": -1, "munna": 1}   # the side picture looks left / right
 # the head without ears and loose hair: (height, half width), fractions of the figure's height
-HEAD = {"mama": ((0.0, 0.0), (.012, .06), (.03, .098), (.064, .128), (.114, .150), (.165, .146), (.215, .124), (.245, .115), (.276, .107), (.306, .086), (.328, .052), (.345, 0.0)),
+# 23 Dec: Mama's skull narrower above the ears (.150 -> .136): the front picture's outline is the hair's, so the locks on top of it
+# made a wide bowl over the ears; in the official picture his hair is full on top and short and close at the sides
+HEAD = {"mama": ((0.0, 0.0), (.012, .058), (.03, .094), (.064, .122), (.114, .138), (.165, .136), (.215, .124), (.245, .115), (.276, .107), (.306, .086), (.328, .052), (.345, 0.0)),
         "munna": ((.035, 0.0), (.044, .066), (.055, .094), (.081, .124), (.122, .147), (.174, .154), (.226, .144), (.257, .126), (.298, .117), (.329, .096), (.352, .058), (.367, 0.0))}
 JAW = {"mama": .331, "munna": .340}  # height of plain chin skin in the front pictures
 HAIRPX = {"mama": (.42, 1 - .075), "munna": (.36, 1 - .115)}  # a plain hair-coloured spot of the front picture (u, v)

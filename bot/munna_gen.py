@@ -549,6 +549,43 @@ def sp_please(s):
     s.add([N(*s.moral, who="mama", act="proud")], bg=bg, props=[tp(s, 0.5, size=0.11)], fx=[[0.3, "hearts", 0.5, 0.4]])
 
 
+def sp_jhappi(s):
+    """23 Dec: Mama's balloon / kite flies away and he is sad; Munna doesn't laugh: she gives him a big hug (jhappi) and they
+    play together. Friendship: when a friend is sad, a hug and kind words."""
+    s.category = "friendship"
+    s.title = dict(roman="Pyari Si Jhappi!", hi="प्यारी सी झप्पी!", ur="پیاری سی جھپی!", thumb="DOST UDAAS?")
+    bg = s.r.choice(["park", "meadow", "garden"])
+    s.add([N("मामा {ka} {T} हवा में ऊपर, ऊपर, और ऊपर उड़ {gaya}!", "ماما {ka} {T} ہوا میں اوپر، اوپر، اور اوپر اڑ {gaya}!", who="mama", act="surprised")],
+          bg=bg, props=[tp(s, 0.64, y=[[0, 0.55], [1.0, 0.52], [4.2, 0.06]], size=0.12)], shot="two", trans="none", sfx=[[1.0, "whoosh"]])
+    s.add([N("मामा का मुँह उतर गया। वो चुपचाप नीचे देखने लगा।", "ماما کا منہ اتر گیا۔ وہ چپ چاپ نیچے دیکھنے لگا۔", who="mama", act="sad"),
+           N("मुन्ना हँसी नहीं। वो दौड़ के आई और बोली, आओ, एक प्यारी सी झप्पी!", "منا ہنسی نہیں۔ وہ دوڑ کے آئی اور بولی، آؤ، ایک پیاری سی جھپی!", who="munna", act="hug")],
+          bg=bg, sfx=[[4.2, "twinkle"]], fx=[[4.4, "hearts", 0.5, 0.4]])
+    s.add([N("मामा मुस्कुरा दिया! मुन्ना बोली, चलो, अब हम दोनों मिल के खेलेंगे!", "ماما مسکرا دیا! منا بولی، چلو، اب ہم دونوں مل کے کھیلیں گے!", who="mama", act="laugh"),
+           N("और दोनों ख़ुशी से नाचने लगे!", "اور دونوں خوشی سے ناچنے لگے!", who="munna", act="dance")],
+          bg=bg, shot="two", sfx=[[0.3, "tada"]], fx=[[0.4, "confetti", 0.5, 0.3]], boost=True)
+    s.moral = ("दोस्त उदास हो, तो एक प्यारी सी झप्पी दो! आज आप किसे झप्पी दोगे?", "دوست اداس ہو، تو ایک پیاری سی جھپی دو! آج آپ کسے جھپی دو گے؟")
+    s.add([N(*s.moral, who="munna", act="hug")], bg=bg, fx=[[0.3, "hearts", 0.5, 0.4]])
+
+
+def sp_wash(s):
+    """23 Dec: Mama is about to eat with dirty hands from the garden; Munna: first wash! Soap, bubbles, count to twenty.
+    Learning (good habit and counting)."""
+    s.category = "good-habits"
+    s.title = dict(roman="Pehle Haath Dho!", hi="पहले हाथ धो!", ur="پہلے ہاتھ دھو!", thumb="RUKO MAMA!")
+    s.add([N("मिट्टी में खेल के मामा आया, और झट से {T} हाथ में ले {liya}!", "مٹی میں کھیل کے ماما آیا، اور جھٹ سے {T} ہاتھ میں لے {liya}!", who="mama", act="eat")],
+          bg="kitchen", props=[tp(s, 0.4, size=0.08, held_by="mama")], trans="none", sfx=[[0.3, "boing"]])
+    s.add([N("मुन्ना बोली, रुको मामा! पहले हाथ धोओ! हाथों पे छोटे छोटे जर्म्स होते हैं!", "منا بولی، رکو ماما! پہلے ہاتھ دھوؤ! ہاتھوں پہ چھوٹے چھوٹے جراثیم ہوتے ہیں!", who="munna", act="surprised")],
+          bg="kitchen", props=[tp(s, 0.4, size=0.1)], sfx=[[0.4, "ding"]])
+    s.add([N("साबुन लगाओ, झाग बनाओ, और गिनो! एक, दो, तीन... बीस!", "صابن لگاؤ، جھاگ بناؤ، اور گنو! ایک، دو، تین... بیس!", who="mama", act="clap"),
+           N("पानी से धोया, और हाथ चमक उठे!", "پانی سے دھویا، اور ہاتھ چمک اٹھے!", who="munna", act="laugh")],
+          bg="bathroom", props=[s.P("bubble", x, y=[[0, 0.6], [3.4, 0.2]], size=0.075, start=0.3 + 0.35 * i) for i, x in enumerate((0.3, 0.42, 0.56, 0.7))],
+          sfx=[[0.6, "pop"], [1.4, "pop"], [4.3, "splash"], [5.2, "twinkle"]], fx=[[5.3, "sparkles", 0.5, 0.4]], boost=True)
+    s.add([N("अब साफ़ हाथों से {T}! मामा बोला, उम्म्म, मज़ेदार!", "اب صاف ہاتھوں سے {T}! ماما بولا، امم، مزے دار!", who="mama", act="eat")],
+          bg="kitchen", props=[tp(s, 0.4, size=0.08, held_by="mama")], sfx=[[0.4, "tada"]])
+    s.moral = ("खाने से पहले, हाथ धोना मत भूलो! आप बीस तक गिन सकते हो?", "کھانے سے پہلے، ہاتھ دھونا مت بھولو! آپ بیس تک گن سکتے ہو؟")
+    s.add([N(*s.moral, who="munna", act="clap")], bg="kitchen", fx=[[0.3, "confetti", 0.5, 0.3]])
+
+
 SHORT_PATTERNS = {"lost": (sp_lost, TOYS + ["star"]), "share": (sp_share, TOYS), "count": (sp_count, FOOD + ["star", "flower", "balloon", "ball", "car"]),
                   "broken": (sp_broken, ["car", "train", "boat", "plane", "xylophone", "crown", "truck", "bus"]), "magic": (sp_magic, TOYS + SKY),
                   "stuck": (sp_stuck, ["ball", "kite", "balloon", "yoyo", "crown", "plane"]), "gift": (sp_gift, TOYS + FOOD),
@@ -564,7 +601,8 @@ SHORT_PATTERNS = {"lost": (sp_lost, TOYS + ["star"]), "share": (sp_share, TOYS),
                   "castle": (sp_castle, ["crown"]), "slide": (sp_slide, ["ball"]),
                   "echo": (sp_echo, ["star"]), "hide": (sp_hide, ["ball"]),
                   "brush": (sp_brush, ["star"]), "shapes": (sp_shapes, ["ball"]),
-                  "brave": (sp_brave, ["ball"]), "please": (sp_please, ["ball", "car", "crown", "train", "yoyo", "kite"])}
+                  "brave": (sp_brave, ["ball"]), "please": (sp_please, ["ball", "car", "crown", "train", "yoyo", "kite"]),
+                  "jhappi": (sp_jhappi, ["balloon", "kite"]), "wash": (sp_wash, ["apple", "banana", "orange_fruit"])}
 ANIMAL_SHORTS = {"animal", "hiccup", "box"}  # Shorts whose key carries an animal: gen:<pattern>:<thing>:<animal>
 MINI_SHORTS = {"box", "kite", "guess"}  # Dec 14: 40-70 s mini stories / games (the others are 20-35 s micro stories)
 
