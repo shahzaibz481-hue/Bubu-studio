@@ -112,6 +112,17 @@
     "main": "https://facebook.com/1178736188211973",
     "short1": "https://facebook.com/2063820088320603",
     "short2": "https://facebook.com/2107065656582663"
+   },
+   "tt_links": {
+    "tiktok1": "scheduled:6075a3a0-6db5-4553-a8de-11024298a8c1",
+    "tiktok2": "scheduled:125c96ee-6604-4597-bf5b-dbf8e4c81a2e",
+    "tiktok3": "scheduled:740af56e-3ed3-4143-a22d-b0d1763636da",
+    "tiktok4": "scheduled:013c7597-1067-4034-b4e4-7ba43fd3f9cb"
+   },
+   "ig_links": {
+    "main": "https://www.instagram.com/reel/DhU8-61tCcs/",
+    "short1": "https://www.instagram.com/reel/DhU8-nZvWOf/",
+    "short2": "https://www.instagram.com/reel/DhU8-e_hfO0/"
    }
   },
   {
@@ -219,6 +230,23 @@
     "main": "https://facebook.com/1483349660036373",
     "short1": "https://facebook.com/1796771364722838",
     "short2": "https://facebook.com/2380470846042061"
+   },
+   "links": {
+    "main": "https://www.youtube.com/watch?v=Pg0PHLW76XA",
+    "short1": "https://www.youtube.com/watch?v=k0XXAzBAsAE"
+   },
+   "tt_links": {
+    "main": "scheduled:ba63d64b-8cef-4a44-8050-017cc1593f2b",
+    "short1": "scheduled:7fa7781c-3ef8-48fb-8ec7-ec3c47339f1f",
+    "tiktok1": "scheduled:7d735daa-741d-4354-8005-ed57354e526b",
+    "tiktok2": "scheduled:70bf4081-a025-4936-aa07-9474fe43d9bf",
+    "tiktok3": "scheduled:9f82e438-b020-4a56-b1fa-fc708e80bde3",
+    "tiktok4": "scheduled:f8c9c431-e4f1-4e6e-99e8-574cc4c7e3d3"
+   },
+   "ig_links": {
+    "main": "https://www.instagram.com/reel/DhU86X5JiMH/",
+    "short1": "https://www.instagram.com/reel/DhU8-j6hpbO/",
+    "short2": "https://www.instagram.com/reel/DhU8-ySCHm4/"
    }
   },
   {
@@ -339,7 +367,7 @@
     "tiktok3": "munna-healthy-orange_fruit-23",
     "tiktok4": "munna-lost-star-124"
    },
-   "status": "approved",
+   "status": "published",
    "thumb": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261222/thumb.jpg",
    "sheet": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261222/review.png",
    "topics": {
@@ -435,11 +463,11 @@
    "tt_links": {
     "main": "scheduled:50a46f4f-937c-4060-9b27-10784684254c",
     "short1": "scheduled:ddf1c5d6-175c-48cd-ad74-d83d8f1f357c",
-    "short2": "scheduled:6cc12331-3d89-44ec-b427-9a3c4de3515c",
+    "short2": "https://www.tiktok.com/@bubutoonss/video/7722522158420856085",
     "tiktok1": "scheduled:80056990-a714-4ca1-9c95-61a72aacbfd7",
-    "tiktok2": "scheduled:c4da690a-1c37-40d0-9932-d8b294ed57f9",
-    "tiktok3": "scheduled:b62726ad-b4a2-4351-917b-336cd8ba818d",
-    "tiktok4": "scheduled:c36c26bf-4441-4356-bf52-a38431dff727"
+    "tiktok2": "https://www.tiktok.com/@bubutoonss/video/7722499571556912436",
+    "tiktok3": "https://www.tiktok.com/@bubutoonss/video/7722515152465120532",
+    "tiktok4": "https://www.tiktok.com/@bubutoonss/video/7722530425440144658"
    },
    "ig_links": {
     "short1": "https://www.instagram.com/reel/DhPzkGVvlDT/",
@@ -450,7 +478,8 @@
    },
    "links": {
     "main": "https://www.youtube.com/watch?v=g9MqoR4qAFY",
-    "short1": "https://www.youtube.com/watch?v=2BHOBynCN_U"
+    "short1": "https://www.youtube.com/watch?v=2BHOBynCN_U",
+    "short2": "https://www.youtube.com/watch?v=Qv2mDz5jnmg"
    }
   },
   {
