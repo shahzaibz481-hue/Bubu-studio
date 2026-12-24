@@ -1,4 +1,4 @@
-name: Documentary Studio 2.0 — Daily Pipeline
+name: Documentary Studio 2.0 — Autonomous Daily Pipeline
 on:
   schedule:
     - cron: "0 1 * * *"
@@ -9,8 +9,9 @@ concurrency:
 permissions:
   contents: write
 jobs:
-  daily_run:
+  produce_and_deliver:
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
         with:
@@ -18,33 +19,23 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Update Documentary Studio 2.0 daily status
+      - name: Install free dependencies
         run: |
-          mkdir -p data/doc_v2
-          python - << 'PY'
-          import json
-          from datetime import datetime, timezone
-          from pathlib import Path
-          from documentary_v2.categories import get_category_for_date
-          slot = get_category_for_date()
-          status = {
-            "updated_at": datetime.now(timezone.utc).isoformat(),
-            "day": slot.day_name,
-            "category_slug": slot.slug,
-            "category_title": slot.title,
-            "status": "ready_for_render_worker",
-            "approval_required": True,
-          }
-          Path("data/doc_v2/latest_status.json").write_text(json.dumps(status, indent=2), encoding="utf-8")
-          qpath = Path("data/doc_v2/review_queue.json")
-          if not qpath.exists():
-            qpath.write_text("[]", encoding="utf-8")
-          print("Updated:", status)
-          PY
-      - name: Commit updated status JSON to documentary-studio-v2
+          python -m pip install --upgrade pip
+          pip install matplotlib pillow numpy edge-tts
+          command -v ffprobe >/dev/null 2>&1 || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+      - name: Run autonomous daily documentary producer
+        run: python -m documentary_v2.auto_producer .
+      - name: Upload rendered MP4 & subtitles artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: doc-v2-ready-${{ github.run_id }}
+          path: data/doc_v2/runs/
+          retention-days: 30
+      - name: Commit updated review queue & topic history
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/doc_v2/
-          git diff --cached --quiet || git commit -m "chore(doc-v2): update daily status"
+          git add data/doc_v2/review_queue.json data/doc_v2/topics.json
+          git diff --cached --quiet || git commit -m "chore(doc-v2): deliver QC-passed video to approval queue"
           git push origin documentary-studio-v2
