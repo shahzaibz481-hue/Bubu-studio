@@ -1,61 +1,54 @@
 {
- "updated": "2026-12-23T04:34Z",
+ "updated": "2026-12-24T04:35Z",
  "generic": [
   "urdu cartoon",
-  "urdu cartoon for kids",
   "urdu cartoon story",
+  "urdu cartoon for kids",
+  "urdu cartoon kahani",
   "urdu cartoon kahaniyan",
   "urdu cartoon poems",
   "urdu cartoon shorts",
-  "urdu cartoon new",
   "urdu cartoons for baby",
-  "urdu cartoon kahani",
   "urdu cartoon short",
   "urdu cartoon song",
   "hindi cartoon",
   "hindi cartoon story",
   "hindi cartoon video",
-  "hindi cartoon for kids",
+  "hindi cartoon song",
   "hindi cartoon story new",
   "hindi cartoons",
   "हिंदी कार्टून",
   "hindi cartoon story koo koo tv",
   "हिंदी कार्टून नेटवर्क",
   "हिंदी कार्टून वीडियो",
-  "bachon ki kahaniyan",
-  "bachon ki kahaniyan in urdu",
+  "bachon ki kahani",
   "bachon ki kahaniyan in urdu written",
+  "bachon ki kahani urdu",
+  "bachon ki kahaniyan in urdu",
   "bachon ki kahaniyan in urdu pakistan",
   "bachon ki kahani pashto",
   "bachon ki kahani pakistani",
   "bachon ki kahaniyan in pashto",
-  "bachon ki kahani in urdu",
-  "bachon ki kahani",
+  "bachon ki kahaniyan",
   "बच्चों की कहानी बच्चों की कहानी",
   "बच्चों की कहानी हिंदी",
   "बच्चों की कहानी इन हिंदी",
   "बच्चों की कहानियां इन हिंदी",
   "बच्चों की कहानियां हिंदी",
   "bachon ki kahaniyan in hindi",
-  "bachon ki kahani urdu",
   "kids songs hindi",
   "kids songs hindi bollywood",
-  "hindi rhymes"
+  "hindi rhymes",
+  "hindi rhymes for kids",
+  "hindi rhymes cartoon"
  ],
  "topics": {
   "rain": [
    "rainy day special cartoon",
    "baarish song",
    "barish song",
-   "preschool",
-   "nursery rhymes",
    "children songs",
-   "kids videos",
-   "kids animation",
-   "kids education",
-   "children",
-   "songs for children",
-   "kids"
+   "preschool"
   ],
   "music": [
    "dance party hindi",
@@ -87,7 +80,8 @@
   "birthday": [
    "birthday song",
    "birthday song for kids",
-   "janamdin song"
+   "janamdin song",
+   "nursery rhymes"
   ],
   "animals": [
    "animal sound hindi rhymes",
@@ -98,7 +92,10 @@
    "hindi rhymes",
    "hindi rhymes for kids",
    "hindi baby songs",
+   "baby songs",
+   "animal sounds for kids",
    "hindi nursery rhymes",
+   "nursery rhymes",
    "baby rhymes",
    "hindi rhymes for children",
    "baby songs hindi",
@@ -106,8 +103,7 @@
    "rhymes in hindi",
    "hindi rhymes playlist",
    "hindi kids rhymes",
-   "bachon ke songs hindi",
-   "baby songs"
+   "bachon ke songs hindi"
   ],
   "colors": [
    "colors song for kids",
@@ -120,6 +116,7 @@
    "colors cartoon urdu",
    "color song",
    "color song for kids",
+   "color songs for toddlers",
    "color song poem",
    "color song nunu tv nursery rhymes",
    "color song nursery rhymes",
@@ -133,20 +130,21 @@
    "nursery rhymes",
    "kids songs",
    "kids education",
-   "kids animation",
-   "baby songs"
+   "kids animation"
   ],
   "snow": [
    "first snow of winter cartoon",
    "cartoon",
-   "first snow cartoon",
+   "kids cartoon",
    "cartoon for kids",
-   "kids cartoon"
+   "first snow cartoon",
+   "friendship story for kids"
   ],
   "machli": [
    "machli song",
    "hindi rhyme",
-   "hindi rhymes"
+   "hindi rhymes",
+   "children's music"
   ],
   "phonics": [
    "abc phonics song for kids",
@@ -159,21 +157,21 @@
    "abc phonics ke sath",
    "abc sound hindi mein",
    "abc phonics sound ke sath",
+   "abc phonics word",
    "abc song phonics in urdu",
    "phonics urdu",
    "abc song",
    "abc song for kids",
    "abc song shorts",
-   "abc song phonics",
    "abc song cartoon",
+   "abc song phonics",
    "abc song ke sath",
    "abc songs for children",
-   "abc song video",
    "abc song with sounds",
+   "abc song poem",
    "a for apple song nursery rhymes",
    "a for apple song alphabet",
-   "alphabet song",
-   "nursery rhymes"
+   "alphabet song"
   ],
   "zoo": [
    "zoo song for kids",
@@ -248,7 +246,7 @@
    "paanch chuhe poem"
   ],
   "brushing": [
-   "brush brush teeth poem",
+   "brush brush wali poem",
    "brush song",
    "brush song baby",
    "brush song bacha box",
@@ -282,8 +280,7 @@
    "lori song",
    "lori songs for baby in urdu",
    "bedtime song",
-   "bedtime songs for kids",
-   "bedtime songs for toddlers"
+   "bedtime songs for kids"
   ],
   "bath": [
    "naana song",
@@ -317,8 +314,8 @@
    "shapes urdu",
    "shapes kg",
    "shape song",
-   "shape songs for preschool",
    "shape songs for kids",
+   "shape songs for preschool",
    "shape song babytv",
    "shape song poem",
    "circle song",
@@ -334,7 +331,6 @@
    "vehicles picture",
    "vehicles means",
    "vehicle song",
-   "vehicle songs for kids",
    "vehicle song for toddlers",
    "vehicle song cartoon",
    "garmi song",
@@ -377,11 +373,12 @@
    "garden information",
    "garden day",
    "garden hindi",
-   "garden madrasa",
-   "garden description"
+   "garden madrasa"
   ],
   "t_fish": [],
-  "t_bus": [],
+  "t_bus": [
+   "little busses"
+  ],
   "t_truck": [
    "go truck",
    "gogo truck",
