@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T07:00:40Z",
+ "updated": "2026-12-24T08:46:04Z",
  "videos": [
   {
    "id": "2107065656582663",
@@ -22,8 +22,8 @@
    "title": "Jadoo Ka Lafz! 😢 | Urdu Cartoon | Mishi Aur Bobo #shorts",
    "url": "https://www.facebook.com/reel/2063820088320603/",
    "created": "2026-12-24T03:52:34+0000",
-   "published": false,
-   "scheduled": "2026-12-24T07:30:00+0000",
+   "published": true,
+   "scheduled": null,
    "length": 33.133,
    "likes": 0,
    "comments": 0,
@@ -64,8 +64,8 @@
    "title": "Daant Chamkao! 🧹 | Urdu Cartoon | Mishi Aur Bobo #shorts",
    "url": "https://www.facebook.com/reel/1796771364722838/",
    "created": "2026-12-23T19:48:11+0000",
-   "published": false,
-   "scheduled": "2026-12-24T07:30:00+0000",
+   "published": true,
+   "scheduled": null,
    "length": 31.166,
    "likes": 0,
    "comments": 0,
@@ -821,11 +821,6 @@
  "likes": 1022,
  "total_views": 0,
  "history": [
-  {
-   "t": "2026-12-06T09:00Z",
-   "followers": 1021,
-   "views": 0
-  },
   {
    "t": "2026-12-06T10:00Z",
    "followers": 1021,
@@ -2498,6 +2493,11 @@
   },
   {
    "t": "2026-12-24T07:00Z",
+   "followers": 1022,
+   "views": 0
+  },
+  {
+   "t": "2026-12-24T08:00Z",
    "followers": 1022,
    "views": 0
   }
