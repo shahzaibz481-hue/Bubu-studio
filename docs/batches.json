@@ -19,7 +19,7 @@
     "tiktok3": "munna-stuck-kite-43",
     "tiktok4": "munna-lost-bus-144"
    },
-   "status": "waiting",
+   "status": "approved",
    "thumb": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261224/thumb.jpg",
    "sheet": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261224/review.png",
    "topics": {
@@ -107,6 +107,11 @@
    },
    "why": {
     "main": "Munna & Mama: seaside-adventure"
+   },
+   "fb_links": {
+    "main": "https://facebook.com/1178736188211973",
+    "short1": "https://facebook.com/2063820088320603",
+    "short2": "https://facebook.com/2107065656582663"
    }
   },
   {
