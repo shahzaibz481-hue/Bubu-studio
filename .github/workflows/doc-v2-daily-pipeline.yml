@@ -16,6 +16,11 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: documentary-studio-v2
+          path: v2
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: pages
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
@@ -25,17 +30,51 @@ jobs:
           pip install matplotlib pillow numpy edge-tts
           command -v ffprobe >/dev/null 2>&1 || (sudo apt-get update && sudo apt-get install -y ffmpeg)
       - name: Run autonomous daily documentary producer
-        run: python -m documentary_v2.auto_producer .
-      - name: Upload rendered MP4 & subtitles artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: doc-v2-ready-${{ github.run_id }}
-          path: data/doc_v2/runs/
-          retention-days: 30
-      - name: Commit updated review queue & topic history
         run: |
+          cd v2
+          python -m documentary_v2.auto_producer .
+      - name: Upload MP4 & thumbnail to GitHub Release (playable directly in dashboard)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - << 'PY'
+          import json, subprocess
+          from pathlib import Path
+          qp = Path("v2/data/doc_v2/review_queue.json")
+          items = json.loads(qp.read_text(encoding="utf-8"))
+          if not items:
+              raise SystemExit("No items in review_queue.json")
+          latest = items[-1]
+          pid = latest["production_id"]
+          mp4 = Path("v2") / latest["video_path"]
+          thumb = mp4.parent / "thumbnail.png"
+          tag = f"doc2-{pid}"
+          repo = "${{ github.repository }}"
+          assets = [str(mp4)] + ([str(thumb)] if thumb.exists() else [])
+          subprocess.run(["gh", "release", "create", tag, *assets, "--repo", repo, "--title", latest["title"], "--notes", "Auto-generated Documentary Studio 2.0 video ready for owner approval."], check=True)
+          latest["video_url"] = f"https://github.com/{repo}/releases/download/{tag}/{mp4.name}"
+          if thumb.exists():
+              latest["thumbnail_url"] = f"https://github.com/{repo}/releases/download/{tag}/{thumb.name}"
+          qp.write_text(json.dumps(items, indent=2, ensure_ascii=False), encoding="utf-8")
+          # Also copy small preview JSON into isolated docs/studio-v2/ on main (same-origin for dashboard!)
+          out_q = Path("pages/docs/studio-v2/review_queue.json")
+          out_q.parent.mkdir(parents=True, exist_ok=True)
+          out_q.write_text(json.dumps(items, indent=2, ensure_ascii=False), encoding="utf-8")
+          print("Published playable URL:", latest["video_url"])
+          PY
+      - name: Commit updated review_queue.json to documentary-studio-v2
+        run: |
+          cd v2
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/doc_v2/review_queue.json data/doc_v2/topics.json
-          git diff --cached --quiet || git commit -m "chore(doc-v2): deliver QC-passed video to approval queue"
+          git diff --cached --quiet || git commit -m "chore(doc-v2): update review queue with playable Release URL"
           git push origin documentary-studio-v2
+      - name: Sync isolated docs/studio-v2/review_queue.json to GitHub Pages (main)
+        run: |
+          cd pages
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/studio-v2/review_queue.json
+          git diff --cached --quiet || git commit -m "chore(studio-v2): sync playable review_queue.json to dashboard"
+          git push origin main
