@@ -863,6 +863,45 @@ def mp_birthday(s):
     s.ending("mama", "आपका जन्मदिन कब आता है? कमेंट में बताओ!", "آپ کی سالگرہ کب آتی ہے؟ کمنٹ میں بتاؤ!")
 
 
+def mp_rainy(s):
+    """24 Dec 2026: rain spoils the game outside; Mama folds paper boats (count the folds), Munna's comes out crooked but
+    floats too; the rain slows, the boats sail in a puddle, a rainbow; any weather can be fun with a little idea."""
+    s.category = "rainy-day"
+    s.title = dict(roman="Kaghaz Ki Kashti", hi="काग़ज़ की नाव", ur="کاغذ کی کشتی", thumb="BARISH!")
+    boat = lambda x, c="yellow", **k: s.P("boat", x, size=0.07, color=c, **k)
+    s.cold([N("बारिश के पानी में तैर रही थीं, दो नावें!", "بارش کے پانی میں تیر رہی تھیں، دو کشتیاں!", who="munna", act="jump"),
+            N("पर ये नावें आईं कहाँ से?", "پر یہ کشتیاں آئیں کہاں سے؟", who="mama", act="surprised")],
+           bg="rain", props=[boat([[0, 0.40], [6, 0.46]]), boat([[0, 0.55], [6, 0.62]], "red")])
+    s.title_card()
+    s.add([N("मुन्ना और मामा बाहर खेलने वाले थे।", "منا اور ماما باہر کھیلنے والے تھے۔", who="munna", act="jump"),
+           N("तभी, टप टप टप! बारिश शुरू हो गई!", "تبھی، ٹپ ٹپ ٹپ! بارش شروع ہو گئی!", who="mama", act="surprised")], bg="rain", sfx=[[2.2, "splash"]])
+    s.add([N("दोनों अंदर भागे। अब क्या करें?", "دونوں اندر بھاگے۔ اب کیا کریں؟", who="mama", act="sad"),
+           M("उफ़्फ़! बारिश ने सारा खेल ख़राब कर दिया!", "اف! بارش نے سارا کھیل خراب کر دیا!", "sad")], bg="living")
+    s.add([K("रुको! मेरे पास एक आइडिया है!", "رکو! میرے پاس ایک آئیڈیا ہے!", "jump"),
+           N("मामा एक काग़ज़ ले आया।", "ماما ایک کاغذ لے آیا۔", who="mama", act="nod")], bg="living", fx=[[0.5, "stars", 0.5, 0.4]])
+    s.add([N("एक बार मोड़ो, दो बार मोड़ो, तीन बार मोड़ो! आप भी गिनो!", "ایک بار موڑو، دو بار موڑو، تین بار موڑو! آپ بھی گنو!", who="mama", act="nod"),
+           N("और बन गई, एक काग़ज़ की नाव!", "اور بن گئی، ایک کاغذ کی کشتی!", who="munna", act="clap")],
+          bg="living", props=[boat(0.6, start=4.0, motion="bounce")], sfx=[[4.0, "tada"]], fx=[[4.1, "sparkles", 0.6, 0.5]])
+    s.add([M("मैं भी बनाऊँगी! पर मेरी नाव टेढ़ी बन गई!", "میں بھی بناؤں گی! پر میری کشتی ٹیڑھی بن گئی!", "laugh"),
+           K("कोई बात नहीं! टेढ़ी नाव भी तैरती है!", "کوئی بات نہیں! ٹیڑھی کشتی بھی تیرتی ہے!", "laugh")], bg="living", props=[boat(0.4, "red"), boat(0.6)])
+    s.interlude("living")
+    s.add([N("दोनों ने खिड़की से देखा। बारिश धीमी हो रही थी।", "دونوں نے کھڑکی سے دیکھا۔ بارش ہلکی ہو رہی تھی۔", who="munna", act="nod"),
+           N("और बाहर, पानी का एक छोटा सा तालाब बन गया था!", "اور باہر، پانی کا ایک چھوٹا سا تالاب بن گیا تھا!", who="mama", act="surprised")], bg="living")
+    s.add([N("दोनों ने अपनी नावें पानी में छोड़ीं। चलो नाव, चलो!", "دونوں نے اپنی کشتیاں پانی میں چھوڑیں۔ چلو کشتی، چلو!", who="munna", act="clap"),
+           N("देखो! दोनों नावें तैर रही हैं!", "دیکھو! دونوں کشتیاں تیر رہی ہیں!", who="mama", act="jump")],
+          bg="rain", props=[boat([[0, 0.40], [7, 0.47]], "red"), boat([[0, 0.55], [7, 0.63]])], sfx=[[0.5, "splash"]])
+    s.add([N("तभी आसमान में निकला, सतरंगी इंद्रधनुष!", "تبھی آسمان میں نکلی، سترنگی قوس قزح!", who="munna", act="surprised"),
+           N("लाल, पीला, हरा, नीला! आप कितने रंग गिन सकते हो?", "لال، پیلا، ہرا، نیلا! آپ کتنے رنگ گن سکتے ہو؟", who="mama", act="nod")],
+          bg="rain", fx=[[0.6, "sparkles", 0.5, 0.3]], sfx=[[0.5, "twinkle"]])
+    s.add([M("बारिश ने खेल ख़राब नहीं किया, नया खेल दे दिया!", "بارش نے کھیل خراب نہیں کیا، نیا کھیل دے دیا!", "laugh"),
+           N("दोनों ख़ूब हँसे, और ख़ूब खेले!", "دونوں خوب ہنسے، اور خوب کھیلے!", who="mama", act="dance")],
+          bg="rain", props=[boat(0.45, "red"), boat(0.6)], fx=[[0.5, "hearts", 0.5, 0.4]], boost=True)
+    s.interlude("rain")
+    s.moral = ("हर मौसम में मज़ा है, बस थोड़ा सा सोचो!", "ہر موسم میں مزہ ہے، بس تھوڑا سا سوچو!")
+    s.ending("munna", "आपको बारिश में क्या करना अच्छा लगता है? कमेंट में बताओ!", "آپ کو بارش میں کیا کرنا اچھا لگتا ہے؟ کمنٹ میں بتاؤ!")
+
+
 MAIN_PATTERNS = {"seaside": (mp_seaside, ["ball", "boat", "crown", "kite", "balloon", "plane"]), "lost_animal": (mp_lost_animal, ["ball", "balloon", "kite"]), "treasure": (mp_treasure, TOYS),
                  "wishes": (mp_wishes, ["star", "flower", "crown", "balloon", "bubble", "kite"]), "race": (mp_race, TOYS + ["cake", "flower"]),
-                 "birthday": (mp_birthday, ["kite", "crown", "flower", "star", "car", "boat", "plane"])}
+                 "birthday": (mp_birthday, ["kite", "crown", "flower", "star", "car", "boat", "plane"]),
+                 "rainy": (mp_rainy, ["boat"])}

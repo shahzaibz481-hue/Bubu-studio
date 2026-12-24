@@ -214,7 +214,10 @@ Known gaps: face lines near the eyelids, pale colours, the dress shape. Not yet 
 * New long story `birthday` (Mama Ki Salgirah): Munna seems to forget Mama's birthday but is secretly making him a gift
   with her own hands (bedroom), decorates a cake and counts the nine candles (kitchen), a surprise party with balloons;
   moral: a gift made with love is the most precious. Seven gifts (kite, crown, flower, star, car, boat, plane). On the dashboard.
-  Calendar re-planned from 25 Dec (the weekly rule: past days kept).
+* New long story `rainy` (Kaghaz Ki Kashti): rain spoils the game outside, Mama folds paper boats (count the folds), Munna's
+  comes out crooked but floats too, the boats sail in a puddle under the rainbow; moral: every weather is fun with a little idea.
+  The rainy garden got a bigger puddle in the middle for the boats (they sat on the grass).
+* Calendar re-planned from 25 Dec (the weekly rule: past days kept); the new stories first come on 15 Jan and 7 Mar.
 * Street: a warm brick-paved lane (honey and terracotta bricks, cream joints, soft patches) instead of one pale beige road
   with white markings; it filled the lower half of the picture and gave the palest frames of the 23 Dec test video.
 * Render time (local, samples 5): hair the same as before (4 frames of a long story: 54 s old, 48 s new, machine noise);

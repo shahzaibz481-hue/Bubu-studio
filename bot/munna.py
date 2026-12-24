@@ -1332,7 +1332,8 @@ DASH_MAINS = {"seaside": ("🏖️", "A day by the sea", "a wave takes a toy: st
               "treasure": ("🗺️", "Treasure hunt", "a map, clues and treasure at the end"),
               "wishes": ("✨", "Three wishes", "a magic thing, three wishes and real happiness"),
               "race": ("🏁", "The big race", "two friends race: friendship matters more than winning"),
-              "birthday": ("🎂", "Birthday surprise", "a gift made with your own hands, given with love")}
+              "birthday": ("🎂", "Birthday surprise", "a gift made with your own hands, given with love"),
+              "rainy": ("🌧️", "Paper boats", "a rainy day becomes a new game: paper boats and a rainbow")}
 DASH_SHORTS = {"castle": ("🏰", "Sand castle", "fallen down? build it again, together"), "slide": ("🛝", "Whose turn?", "one turn each on the slide"),
                "echo": ("⛰️", "The talking hill", "kind words come back to you"), "hide": ("🙈", "Hide and seek", "Bobo's funny way to hide"),
                "lost": ("🔎", "Where did it go?", "something is lost: find it and learn where it belongs"), "share": ("🤝", "Me first!", "taking turns"),

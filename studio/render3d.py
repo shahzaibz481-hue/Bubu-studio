@@ -2157,7 +2157,8 @@ class Sets:
         self.flower_bed(n + "_fb", -12, 12, 2.7, density=6)
         self.flowers(n, 50)
         water = mat("#8CC8F5", 0.06, coat=1.0)
-        for i, (x, y, r_) in enumerate(((-3.4, 0.9, 0.75), (3.3, 1.2, 0.85), (0.4, -1.5, 0.6), (-5.8, -0.9, 0.7), (6.0, -0.8, 0.7))):
+        # 24 Dec: a bigger puddle in the middle, where the paper boats of the rainy-day story sail (they sat on the grass)
+        for i, (x, y, r_) in enumerate(((-3.4, 0.9, 0.75), (3.3, 1.2, 0.85), (0.4, -1.5, 0.6), (-5.8, -0.9, 0.7), (6.0, -0.8, 0.7), (0.1, -0.4, 1.3))):
             ball(f"{n}_puddle{i}", r_, (x, y, 0.0), (1.25, 0.72, 0.022), None, water, seg=28)
         r = random.Random(77)
         vs, fs = [], []
