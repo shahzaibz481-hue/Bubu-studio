@@ -1,0 +1,210 @@
+[
+  {
+    "production_id": "doc2-20261224-history-civi-b9e10a0c",
+    "title": "How Mohenjo-daro Engineered Urban Drainage 4,500 Years Ago",
+    "category": "Real Stories & Events",
+    "duration_seconds": 24.0,
+    "video_path": "data/doc_v2/runs/doc2-20261224-history-civi-b9e10a0c/final_1080p.mp4",
+    "qc_passed": true,
+    "qc": {
+      "qc_passed": true,
+      "native_resolution": "1920x1080",
+      "output_resolution": "1920x1080",
+      "is_upscaled": false,
+      "checks": [
+        {
+          "name": "mp4_exists",
+          "passed": true
+        },
+        {
+          "name": "resolution_1080p",
+          "passed": true
+        },
+        {
+          "name": "fps_24",
+          "passed": true
+        },
+        {
+          "name": "audio_stream",
+          "passed": true
+        },
+        {
+          "name": "thumbnail",
+          "passed": true
+        },
+        {
+          "name": "sub_ur_srt",
+          "passed": true
+        },
+        {
+          "name": "sub_ur_vtt",
+          "passed": true
+        },
+        {
+          "name": "sub_en_vtt",
+          "passed": true
+        },
+        {
+          "name": "sub_hi_vtt",
+          "passed": true
+        },
+        {
+          "name": "sources",
+          "passed": true
+        },
+        {
+          "name": "seo",
+          "passed": true
+        }
+      ]
+    },
+    "audio": {
+      "engine": "edge-tts (ur-PK-AsadNeural)",
+      "voice_narrated": true
+    },
+    "seo": {
+      "youtube": {
+        "title": "How Mohenjo-daro Engineered Urban Drainage 4,500 Years Ago | Real Stories & Events (Urdu)",
+        "description": "4,500 سال پہلے وادی سندھ کا یہ شہر آج کے کئی شہروں سے زیادہ منظم تھا۔\n\nBetween 2600 and 1900 BCE, Mohenjo-daro featured baked-brick covered street drains, wells, and grid-planned streets documented by UNESCO and Britannica.\n\nSources:\n- UNESCO #138: https://whc.unesco.org/en/list/138/\n- Britannica: https://www.britannica.com/place/Mohenjo-daro\n\n#Mohenjo-daro #IndusValley #History",
+        "tags": [
+          "Mohenjo-daro",
+          "Indus Valley",
+          "History"
+        ]
+      },
+      "youtube_shorts": {
+        "title": "How Mohenjo-daro Engineered Urban Drainage 4,500 Years Ago #Shorts",
+        "caption": "4,500 سال پہلے وادی سندھ کا یہ شہر آج کے کئی شہروں سے زیادہ منظم تھا۔ #Shorts #Mohenjo-daro #IndusValley #History"
+      },
+      "tiktok": {
+        "caption": "4,500 سال پہلے وادی سندھ کا یہ شہر آج کے کئی شہروں سے زیادہ منظم تھا۔ #Mohenjo-daro #IndusValley #History #UrduDocumentary",
+        "daily_target": 8,
+        "min_spacing_hours": 3
+      },
+      "instagram": {
+        "caption": "How Mohenjo-daro Engineered Urban Drainage 4,500 Years Ago\nBetween 2600 and 1900 BCE, Mohenjo-daro featured baked-brick covered street drains, wells, and grid-planned streets documented by UNESCO and Britannica....\n#Mohenjo-daro #IndusValley #History"
+      },
+      "facebook": {
+        "caption": "How Mohenjo-daro Engineered Urban Drainage 4,500 Years Ago (Real Stories & Events)\n\n4,500 سال پہلے وادی سندھ کا یہ شہر آج کے کئی شہروں سے زیادہ منظم تھا۔\n\nBetween 2600 and 1900 BCE, Mohenjo-daro featured baked-brick covered street drains, wells, and grid-planned streets documented by UNESCO and Britannica.\n\n- UNESCO #138: https://whc.unesco.org/en/list/138/\n- Britannica: https://www.britannica.com/place/Mohenjo-daro"
+      }
+    },
+    "sources": [
+      {
+        "title": "UNESCO #138",
+        "url": "https://whc.unesco.org/en/list/138/"
+      },
+      {
+        "title": "Britannica",
+        "url": "https://www.britannica.com/place/Mohenjo-daro"
+      }
+    ],
+    "status": "ready_for_review",
+    "locked": false,
+    "submitted_at": "2026-12-24T04:58:00.875844+00:00"
+  },
+  {
+    "production_id": "doc2-20261224-science-univ-e0aff8b7",
+    "title": "Why Black Holes Cannot Be Seen Directly",
+    "category": "Real Stories & Events",
+    "duration_seconds": 24.0,
+    "video_path": "data/doc_v2/runs/doc2-20261224-science-univ-e0aff8b7/final_1080p.mp4",
+    "qc_passed": true,
+    "qc": {
+      "qc_passed": true,
+      "native_resolution": "1920x1080",
+      "output_resolution": "1920x1080",
+      "is_upscaled": false,
+      "checks": [
+        {
+          "name": "mp4_exists",
+          "passed": true
+        },
+        {
+          "name": "resolution_1080p",
+          "passed": true
+        },
+        {
+          "name": "fps_24",
+          "passed": true
+        },
+        {
+          "name": "audio_stream",
+          "passed": true
+        },
+        {
+          "name": "thumbnail",
+          "passed": true
+        },
+        {
+          "name": "sub_ur_srt",
+          "passed": true
+        },
+        {
+          "name": "sub_ur_vtt",
+          "passed": true
+        },
+        {
+          "name": "sub_en_vtt",
+          "passed": true
+        },
+        {
+          "name": "sub_hi_vtt",
+          "passed": true
+        },
+        {
+          "name": "sources",
+          "passed": true
+        },
+        {
+          "name": "seo",
+          "passed": true
+        }
+      ]
+    },
+    "audio": {
+      "engine": "edge-tts (ur-PK-AsadNeural)",
+      "voice_narrated": true
+    },
+    "seo": {
+      "youtube": {
+        "title": "Why Black Holes Cannot Be Seen Directly | Real Stories & Events (Urdu)",
+        "description": "کائنات میں ایک ایسی جگہ ہے جہاں سے روشنی بھی واپس نہیں آ سکتی — بلیک ہول۔\n\nA black hole traps even light past its event horizon, so astronomers detect them via accretion disks, stellar orbits, and gravitational waves documented by NASA and the Event Horizon Telescope.\n\nSources:\n- NASA Science — Black Holes: https://science.nasa.gov/universe/black-holes/\n- Event Horizon Telescope: https://eventhorizontelescope.org/science\n\n#science-universe #UrduDocumentary #Facts",
+        "tags": [
+          "science-universe",
+          "Urdu Documentary",
+          "Facts"
+        ]
+      },
+      "youtube_shorts": {
+        "title": "Why Black Holes Cannot Be Seen Directly #Shorts",
+        "caption": "کائنات میں ایک ایسی جگہ ہے جہاں سے روشنی بھی واپس نہیں آ سکتی — بلیک ہول۔ #Shorts #science-universe #UrduDocumentary #Facts"
+      },
+      "tiktok": {
+        "caption": "کائنات میں ایک ایسی جگہ ہے جہاں سے روشنی بھی واپس نہیں آ سکتی — بلیک ہول۔ #science-universe #UrduDocumentary #Facts #UrduDocumentary",
+        "daily_target": 8,
+        "min_spacing_hours": 3
+      },
+      "instagram": {
+        "caption": "Why Black Holes Cannot Be Seen Directly\nA black hole traps even light past its event horizon, so astronomers detect them via accretion disks, stellar orbits, and gravitational waves documented by NASA and the Event Horizon Telescope....\n#science-universe #UrduDocumentary #Facts"
+      },
+      "facebook": {
+        "caption": "Why Black Holes Cannot Be Seen Directly (Real Stories & Events)\n\nکائنات میں ایک ایسی جگہ ہے جہاں سے روشنی بھی واپس نہیں آ سکتی — بلیک ہول۔\n\nA black hole traps even light past its event horizon, so astronomers detect them via accretion disks, stellar orbits, and gravitational waves documented by NASA and the Event Horizon Telescope.\n\n- NASA Science — Black Holes: https://science.nasa.gov/universe/black-holes/\n- Event Horizon Telescope: https://eventhorizontelescope.org/science"
+      }
+    },
+    "sources": [
+      {
+        "title": "NASA Science — Black Holes",
+        "url": "https://science.nasa.gov/universe/black-holes/"
+      },
+      {
+        "title": "Event Horizon Telescope",
+        "url": "https://eventhorizontelescope.org/science"
+      }
+    ],
+    "status": "ready_for_review",
+    "locked": false,
+    "submitted_at": "2026-12-24T06:53:35.652742+00:00",
+    "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc2-doc2-20261224-science-univ-e0aff8b7/final_1080p.mp4",
+    "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc2-doc2-20261224-science-univ-e0aff8b7/thumbnail.png"
+  }
+]
