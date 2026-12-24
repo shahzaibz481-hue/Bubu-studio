@@ -26,5 +26,23 @@
       }
     ],
     "series_topic_id": "topic-20261224-729224"
+  },
+  {
+    "production_id": "doc2-20261224-real-stories-f2d1ec97",
+    "topic": "Antarctica",
+    "category_slug": "real-stories-events",
+    "score": 83.8,
+    "status": "ready_for_review",
+    "sources": [
+      {
+        "title": "Wikipedia — Antarctica",
+        "url": "https://en.wikipedia.org/wiki/Antarctica"
+      },
+      {
+        "title": "Encyclopaedia Britannica Search — Antarctica",
+        "url": "https://www.britannica.com/search?query=Antarctica"
+      }
+    ],
+    "series_topic_id": "topic-20261224-094b24"
   }
 ]
