@@ -205,3 +205,15 @@ Known gaps: face lines near the eyelids, pale colours, the dress shape. Not yet 
 * Stories: Shorts `brave` (Bahadur Munna: the big slide, one, two, three, "I did it!") and `please` (Jadoo Ka Lafz: please and
   thank you); both use the folded arms. Calendar from 23 Dec planned again (they come in the Sunday friendship mix).
 * Render time (local, 4 frames, measured twice): the same as before (within 1-3%, the noise of the machine).
+
+## Daily improvements (24 Dec 2026, branch munna-improve; the 23 Dec work is merged into main)
+
+* Munna's long hair is one full curtain as in the official picture: more locks (23/25/21 in the three layers) and wider below
+  the shoulders (about 11% wider at the elbows). From the front it read as two narrow bunches beside the arms, with the
+  garden showing between the locks.
+* New long story `birthday` (Mama Ki Salgirah): Munna seems to forget Mama's birthday but is secretly making him a gift
+  with her own hands (bedroom), decorates a cake and counts the nine candles (kitchen), a surprise party with balloons;
+  moral: a gift made with love is the most precious. Seven gifts (kite, crown, flower, star, car, boat, plane). On the dashboard.
+  Calendar re-planned from 25 Dec (the weekly rule: past days kept).
+* Render time (local, 4 frames of a long story, samples 5): the same as before (old 54 s, new 48 s: machine noise).
+* Free AI check: three more tools looked at, none proposed (see `data/ai_tools_checked.json`).

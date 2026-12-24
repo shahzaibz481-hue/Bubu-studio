@@ -181,7 +181,7 @@ def _girl(r, surf, add, band):
         k = np.clip((P[:, 2] - (band[:, 2].min() - .01)) / .03, 0, 1)
         out = P.copy(); out[:, 1] = P[:, 1] + k * np.maximum(0, by + .020 + .013 * np.clip(np.abs(P[:, 0]) / .13, 0, 1) ** 2 - P[:, 1])
         return out
-    for layer, cnt in ((0, 19), (1, 21), (2, 17)):
+    for layer, cnt in ((0, 23), (1, 25), (2, 21)):  # 24 Dec: more locks, one full curtain (gaps showed the garden through it)
         for k in range(cnt):
             b = .07 + .86 * (k + .5 + .5 * (r.rand() - .5)) / cnt  # along the band: 0 the ear on the picture's left, 1 the other
             j = b * (m - 1); j0 = int(min(m - 2, j))
@@ -195,7 +195,9 @@ def _girl(r, surf, add, band):
             # 22 Dec: down to the hips as in the official picture (it ended at the waist)
             q1 = (.605, .60, .565)[layer] - .022 * r.rand() - .03 * abs(sn)
             q = np.where(s < .42, 0, q_ex + (q1 - q_ex) * (s - .42) / .58)
-            rx = np.interp(q, (.22, .28, .33, .42, .50, .58, .62), (.166, .182, .198, .221, .229, .214, .200))
+            # 24 Dec: the curtain fans out wider below the shoulders, as in the official picture (from the front it read as two
+            # narrow bunches beside the arms; the picture's hair is about one and a half heads wide at the elbows)
+            rx = np.interp(q, (.22, .28, .33, .42, .50, .58, .62), (.170, .192, .216, .248, .262, .252, .238))
             ry = np.interp(q, (.22, .28, .33, .42, .50, .58, .62), (.140, .147, .145, .142, .140, .132, .128))
             F = np.stack([rx * np.sign(sn) * abs(sn) ** .85, .030 + ry * max(cs, 0) ** .8, 1 - q], 1)
             P = np.where((s < .42)[:, None], H, F)

@@ -405,6 +405,33 @@
    "what": "3D character animation from text or a picture",
    "cost": "free plan 20 one-time credits; Pro is paid",
    "owner_needs": "nothing (not proposed)"
+  },
+  {
+   "name": "arqamwadiwala/tts_urdu (SpeechT5 Urdu fine-tune)",
+   "checked": "2026-12-24",
+   "what": "Small (0.1B) Urdu text-to-speech, SpeechT5 trained on Common Voice Urdu.",
+   "cost": "free, MIT",
+   "owner_needs": "-",
+   "verdict": "not proposed: voice, speaker and quality not documented (model card mostly 'more information needed'); same kind as the SpeechT5 Urdu fine-tune rejected on 23 Dec; Edge is better",
+   "source": "https://huggingface.co/arqamwadiwala/tts_urdu"
+  },
+  {
+   "name": "Urdu S2S MVP (sufinity)",
+   "checked": "2026-12-24",
+   "what": "Experimental Pakistani Urdu voice assistant that can also speak typed Urdu / Roman Urdu / Devanagari text.",
+   "cost": "licence 'other' (not a standard free licence; the page says to check before commercial use); runs as a ZeroGPU Space",
+   "owner_needs": "-",
+   "verdict": "not proposed: one adult female assistant voice (no child voice), licence unclear for a channel that earns, no CPU route for the GitHub machines",
+   "source": "https://huggingface.co/sufinity/urdu-s2s-mvp"
+  },
+  {
+   "name": "AFK AI (Android 3D rig and animate app)",
+   "checked": "2026-12-24",
+   "what": "Phone app: AI adds a skeleton to a 3D model, then moves, camera and light by hand; exports video or GLB.",
+   "cost": "free plan: 3 scenes, 2 exports a month, 720p, at most 15 s, 3 AI rigs a month (no watermark said); paid plan for more; commercial use not stated",
+   "owner_needs": "-",
+   "verdict": "not proposed: far too few exports for daily videos, all by hand on the phone; our Blender children already have bones and their own animation",
+   "source": "https://ourcodeworld.com/articles/read/6409/3d-animation-apps-for-android-rig-and-animate-with-afk-ai"
   }
  ]
 }

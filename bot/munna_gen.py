@@ -820,5 +820,49 @@ def mp_seaside(s):
     s.ending("munna", "आपको समंदर में क्या सबसे अच्छा लगता है? कमेंट में बताओ!", "آپ کو سمندر میں کیا سب سے اچھا لگتا ہے؟ کمنٹ میں بتاؤ!")
 
 
+def mp_birthday(s):
+    """24 Dec 2026: Mama's birthday. Munna seems to have forgotten, but she is secretly making him a gift with her own hands;
+    count the colours and the nine candles; a surprise party; a gift made with love is the most precious one."""
+    s.category = "birthday-surprise"
+    s.title = dict(roman="Mama Ki Salgirah", hi="मामा का जन्मदिन", ur="ماما کی سالگرہ", thumb="SURPRISE!")
+    gift = lambda x=0.5, **k: tp(s, x, size=0.11, **k)
+    cake = lambda x=0.5, **k: s.P("cake", x, size=0.13, color="pink", **k)
+    balloons = lambda: [s.P("balloon", x, y=0.3, size=0.07, color=c, motion="float") for x, c in ((0.12, "red"), (0.88, "yellow"))]
+    # (the party room has its own cake on the table: no second cake on the floor there)
+    s.cold([N("आज मामा का जन्मदिन था, पर क्या सब भूल गए थे?", "آج ماما کی سالگرہ تھی، پر کیا سب بھول گئے تھے؟", who="mama", act="sad"),
+            N("या फिर... कोई सरप्राइज़ था!", "یا پھر... کوئی سرپرائز تھا!", who="munna", act="laugh")], bg="party", props=balloons())
+    s.title_card()
+    s.add([N("आज मामा का जन्मदिन था! वो सुबह से बहुत ख़ुश था।", "آج ماما کی سالگرہ تھی! وہ صبح سے بہت خوش تھا۔", who="mama", act="jump"),
+           K("मुन्ना! पता है आज क्या है?", "منا! پتا ہے آج کیا ہے؟", "laugh"),
+           M("आज? पता नहीं! मैं अभी बिज़ी हूँ!", "آج؟ پتا نہیں! میں ابھی بزی ہوں!", "shake")], bg="garden")
+    s.add([N("और मुन्ना भाग गई। मामा उदास हो गया।", "اور منا بھاگ گئی۔ ماما اداس ہو گیا۔", who="mama", act="sad"),
+           K("क्या मुन्ना मेरा जन्मदिन भूल गई?", "کیا منا میری سالگرہ بھول گئی؟", "sad")], bg="garden", who=["mama"])
+    s.add([N("पर मुन्ना कुछ नहीं भूली थी! वो छुप के एक तोहफ़ा बना रही थी।", "پر منا کچھ نہیں بھولی تھی! وہ چھپ کے ایک تحفہ بنا رہی تھی۔", who="munna", act="laugh"),
+           M("एक {pyara} {T}, अपने हाथों से!", "ایک {pyara} {T}، اپنے ہاتھوں سے!", "clap")], bg="bedroom", who=["munna"], props=[gift(0.62, y=0.6, start=1.5)])
+    s.add([N("लाल रंग, पीला रंग, और नीला रंग! आप भी बोलो!", "لال رنگ، پیلا رنگ، اور نیلا رنگ! آپ بھی بولو!", who="munna", act="nod"),
+           N("और बन {gaya}, सबसे {pyara} {T}!", "اور بن {gaya}، سب سے {pyara} {T}!", who="munna", act="jump")],
+          bg="bedroom", who=["munna"], props=[gift(0.62, y=0.5, motion="float")], fx=[[3.0, "sparkles", 0.6, 0.45]], sfx=[[2.9, "tada"]])
+    s.add([N("फिर मुन्ना ने अम्मी के साथ मिल के एक केक सजाया।", "پھر منا نے امی کے ساتھ مل کے ایک کیک سجایا۔", who="munna", act="clap"),
+           N("मामा नौ साल का हो रहा था। चलो, मोमबत्तियाँ गिनें!", "ماما نو سال کا ہو رہا تھا۔ چلو، موم بتیاں گنیں!"),
+           N("एक, दो, तीन, चार, पाँच, छह, सात, आठ, नौ!", "ایک، دو، تین، چار، پانچ، چھ، سات، آٹھ، نو!", who="munna", act="nod")],
+          bg="kitchen", who=["munna"], props=[cake(0.62)], text=[{"value": "9", "start": 5.0, "end": 30, "color": "#FF4D8B", "y": 0.2, "size": 0.13}])
+    s.add([N("उधर मामा अकेला बैठा था। तभी मुन्ना आई।", "ادھر ماما اکیلا بیٹھا تھا۔ تبھی منا آئی۔", who="mama", act="sit"),
+           M("मामा, मेरे साथ चलो! जल्दी जल्दी!", "ماما، میرے ساتھ چلو! جلدی جلدی!", "jump")], bg="garden")
+    s.add([N("दरवाज़ा खुला, और... सरप्राइज़!", "دروازہ کھلا، اور... سرپرائز!", who="munna", act="jump"),
+           N("हैप्पी बर्थडे मामा!", "ہیپی برتھ ڈے ماما!", who="munna", act="clap")],
+          bg="party", props=balloons(), fx=[[1.2, "confetti", 0.5, 0.3]], sfx=[[1.1, "tada"]], boost=True)
+    s.add([N("मामा की आँखें चमक उठीं! तो तुम भूली नहीं थी?", "ماما کی آنکھیں چمک اٹھیں! تو تم بھولی نہیں تھیں؟", who="mama", act="surprised"),
+           M("कभी नहीं! और ये रहा तुम्हारा तोहफ़ा!", "کبھی نہیں! اور یہ رہا تمہارا تحفہ!", "laugh")], bg="party", props=[gift(0.5, y=0.5, start=2.0, motion="bounce")])
+    s.add([K("ये तुमने ख़ुद बनाया? ये सबसे अच्छा तोहफ़ा है!", "یہ تم نے خود بنایا؟ یہ سب سے اچھا تحفہ ہے!", "laugh"),
+           N("मामा ने मुन्ना को गले लगाया।", "ماما نے منا کو گلے لگایا۔", who="mama", act="hug")], bg="party", fx=[[2.6, "hearts", 0.5, 0.4]])
+    s.add([N("फिर फूँक! सारी मोमबत्तियाँ बुझ गईं!", "پھر پھونک! ساری موم بتیاں بجھ گئیں!", who="mama", act="jump"),
+           N("और केक का पहला टुकड़ा, मामा ने मुन्ना को दिया!", "اور کیک کا پہلا ٹکڑا، ماما نے منا کو دیا!", who="mama", act="nod")],
+          bg="party", sfx=[[0.4, "whoosh"]], fx=[[0.8, "stars", 0.5, 0.4]])
+    s.interlude("party")
+    s.moral = ("प्यार से बना तोहफ़ा, सबसे क़ीमती होता है!", "پیار سے بنا تحفہ، سب سے قیمتی ہوتا ہے!")
+    s.ending("mama", "आपका जन्मदिन कब आता है? कमेंट में बताओ!", "آپ کی سالگرہ کب آتی ہے؟ کمنٹ میں بتاؤ!")
+
+
 MAIN_PATTERNS = {"seaside": (mp_seaside, ["ball", "boat", "crown", "kite", "balloon", "plane"]), "lost_animal": (mp_lost_animal, ["ball", "balloon", "kite"]), "treasure": (mp_treasure, TOYS),
-                 "wishes": (mp_wishes, ["star", "flower", "crown", "balloon", "bubble", "kite"]), "race": (mp_race, TOYS + ["cake", "flower"])}
+                 "wishes": (mp_wishes, ["star", "flower", "crown", "balloon", "bubble", "kite"]), "race": (mp_race, TOYS + ["cake", "flower"]),
+                 "birthday": (mp_birthday, ["kite", "crown", "flower", "star", "car", "boat", "plane"])}
