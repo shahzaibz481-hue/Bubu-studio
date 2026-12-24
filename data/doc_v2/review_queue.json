@@ -1,0 +1,105 @@
+[
+  {
+    "production_id": "doc2-20261224-history-civi-b9e10a0c",
+    "title": "How Mohenjo-daro Engineered Urban Drainage 4,500 Years Ago",
+    "category": "Real Stories & Events",
+    "duration_seconds": 24.0,
+    "video_path": "data/doc_v2/runs/doc2-20261224-history-civi-b9e10a0c/final_1080p.mp4",
+    "qc_passed": true,
+    "qc": {
+      "qc_passed": true,
+      "native_resolution": "1920x1080",
+      "output_resolution": "1920x1080",
+      "is_upscaled": false,
+      "checks": [
+        {
+          "name": "mp4_exists",
+          "passed": true
+        },
+        {
+          "name": "resolution_1080p",
+          "passed": true
+        },
+        {
+          "name": "fps_24",
+          "passed": true
+        },
+        {
+          "name": "audio_stream",
+          "passed": true
+        },
+        {
+          "name": "thumbnail",
+          "passed": true
+        },
+        {
+          "name": "sub_ur_srt",
+          "passed": true
+        },
+        {
+          "name": "sub_ur_vtt",
+          "passed": true
+        },
+        {
+          "name": "sub_en_vtt",
+          "passed": true
+        },
+        {
+          "name": "sub_hi_vtt",
+          "passed": true
+        },
+        {
+          "name": "sources",
+          "passed": true
+        },
+        {
+          "name": "seo",
+          "passed": true
+        }
+      ]
+    },
+    "audio": {
+      "engine": "edge-tts (ur-PK-AsadNeural)",
+      "voice_narrated": true
+    },
+    "seo": {
+      "youtube": {
+        "title": "How Mohenjo-daro Engineered Urban Drainage 4,500 Years Ago | Real Stories & Events (Urdu)",
+        "description": "4,500 سال پہلے وادی سندھ کا یہ شہر آج کے کئی شہروں سے زیادہ منظم تھا۔\n\nBetween 2600 and 1900 BCE, Mohenjo-daro featured baked-brick covered street drains, wells, and grid-planned streets documented by UNESCO and Britannica.\n\nSources:\n- UNESCO #138: https://whc.unesco.org/en/list/138/\n- Britannica: https://www.britannica.com/place/Mohenjo-daro\n\n#Mohenjo-daro #IndusValley #History",
+        "tags": [
+          "Mohenjo-daro",
+          "Indus Valley",
+          "History"
+        ]
+      },
+      "youtube_shorts": {
+        "title": "How Mohenjo-daro Engineered Urban Drainage 4,500 Years Ago #Shorts",
+        "caption": "4,500 سال پہلے وادی سندھ کا یہ شہر آج کے کئی شہروں سے زیادہ منظم تھا۔ #Shorts #Mohenjo-daro #IndusValley #History"
+      },
+      "tiktok": {
+        "caption": "4,500 سال پہلے وادی سندھ کا یہ شہر آج کے کئی شہروں سے زیادہ منظم تھا۔ #Mohenjo-daro #IndusValley #History #UrduDocumentary",
+        "daily_target": 8,
+        "min_spacing_hours": 3
+      },
+      "instagram": {
+        "caption": "How Mohenjo-daro Engineered Urban Drainage 4,500 Years Ago\nBetween 2600 and 1900 BCE, Mohenjo-daro featured baked-brick covered street drains, wells, and grid-planned streets documented by UNESCO and Britannica....\n#Mohenjo-daro #IndusValley #History"
+      },
+      "facebook": {
+        "caption": "How Mohenjo-daro Engineered Urban Drainage 4,500 Years Ago (Real Stories & Events)\n\n4,500 سال پہلے وادی سندھ کا یہ شہر آج کے کئی شہروں سے زیادہ منظم تھا۔\n\nBetween 2600 and 1900 BCE, Mohenjo-daro featured baked-brick covered street drains, wells, and grid-planned streets documented by UNESCO and Britannica.\n\n- UNESCO #138: https://whc.unesco.org/en/list/138/\n- Britannica: https://www.britannica.com/place/Mohenjo-daro"
+      }
+    },
+    "sources": [
+      {
+        "title": "UNESCO #138",
+        "url": "https://whc.unesco.org/en/list/138/"
+      },
+      {
+        "title": "Britannica",
+        "url": "https://www.britannica.com/place/Mohenjo-daro"
+      }
+    ],
+    "status": "ready_for_review",
+    "locked": false,
+    "submitted_at": "2026-12-24T04:58:00.875844+00:00"
+  }
+]
