@@ -206,5 +206,234 @@
     "submitted_at": "2026-12-24T06:53:35.652742+00:00",
     "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc2-doc2-20261224-science-univ-e0aff8b7/final_1080p.mp4",
     "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc2-doc2-20261224-science-univ-e0aff8b7/thumbnail.png"
+  },
+  {
+    "production_id": "doc2-20261224-history-civi-9dd8ca0c",
+    "mode": "main",
+    "title": "How Ancient Builders Aligned the Great Pyramid of Giza",
+    "category": "Real Stories & Events",
+    "category_slug": "history-civilizations",
+    "series_topic_id": "topic-20261224-729224",
+    "episode_id": "topic-20261224-729224-p1",
+    "part_number": 1,
+    "total_parts": 1,
+    "previous_part_id": null,
+    "continuation_hook": null,
+    "scheduled_date": "2026-12-24",
+    "selection_mode": "ai_research",
+    "duration_seconds": 210.0,
+    "size_mb": 20.14,
+    "size_in_target_60_100_mb": false,
+    "video_path": "data/doc_v2/runs/doc2-20261224-history-civi-9dd8ca0c/final_1080p.mp4",
+    "thumbnail_path": "data/doc_v2/runs/doc2-20261224-history-civi-9dd8ca0c/thumbnail.png",
+    "subtitles": {
+      "ur_srt": "data/doc_v2/runs/doc2-20261224-history-civi-9dd8ca0c/subtitles_ur.srt",
+      "ur_vtt": "data/doc_v2/runs/doc2-20261224-history-civi-9dd8ca0c/subtitles_ur.vtt",
+      "en_vtt": "data/doc_v2/runs/doc2-20261224-history-civi-9dd8ca0c/subtitles_en.vtt",
+      "hi_vtt": "data/doc_v2/runs/doc2-20261224-history-civi-9dd8ca0c/subtitles_hi.vtt"
+    },
+    "audio": {
+      "engine": "edge-tts (ur-PK-AsadNeural)",
+      "voice_narrated": true
+    },
+    "sources": [
+      {
+        "title": "Encyclopaedia Britannica — Pyramids of Giza",
+        "url": "https://www.britannica.com/topic/Pyramids-of-Giza"
+      },
+      {
+        "title": "Smithsonian Magazine — Great Pyramid Alignment",
+        "url": "https://www.smithsonianmag.com/smart-news/"
+      }
+    ],
+    "seo": {
+      "youtube": {
+        "title": "How Ancient Builders Aligned the Great Pyramid of Giza | Real Stories & Events Documentary (Urdu)",
+        "description": "بغیر کمپاس اور بغیر لیزر کے اہرام مصر کو حقیقی شمال کے اتنے قریب کیسے بنایا گیا؟\n\nBuilt around 2570 BCE for Pharaoh Khufu, the Great Pyramid aligns to true north within a fraction of a degree using stellar observations and careful surveying.\n\nSources & References:\n- Encyclopaedia Britannica — Pyramids of Giza: https://www.britannica.com/topic/Pyramids-of-Giza\n- Smithsonian Magazine — Great Pyramid Alignment: https://www.smithsonianmag.com/smart-news/\n\n#GreatPyramid #Giza #AncientEgypt #Astronomy #UrduDocumentary",
+        "tags": [
+          "Great Pyramid",
+          "Giza",
+          "Ancient Egypt",
+          "Astronomy",
+          "Urdu Documentary"
+        ],
+        "thumbnail_concept": "High-contrast focal visual for 'How Ancient Builders Aligned the Great Pyramid of Giza' with bold 3-word Urdu hook overlay.",
+        "schedule": {
+          "platform": "youtube",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "youtube_shorts": {
+        "title": "How Ancient Builders Aligned the Great Pyramid of Giza — Shocking Fact #Shorts",
+        "caption": "بغیر کمپاس اور بغیر لیزر کے اہرام مصر کو حقیقی شمال کے اتنے قریب کیسے بنایا گیا؟\n\nFull documentary on our channel. #Shorts #GreatPyramid #Giza #AncientEgypt #Astronomy #UrduDocumentary",
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "youtube_shorts",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "tiktok": {
+        "caption": "بغیر کمپاس اور بغیر لیزر کے اہرام مصر کو حقیقی شمال کے اتنے قریب کیسے بنایا گیا؟ — Watch till the end! #GreatPyramid #Giza #AncientEgypt #Astronomy #UrduDocumentary #UrduDocumentary #DidYouKnow",
+        "min_spacing_hours": 3,
+        "daily_target": 8,
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "tiktok",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "instagram": {
+        "caption": "How Ancient Builders Aligned the Great Pyramid of Giza\n\nBuilt around 2570 BCE for Pharaoh Khufu, the Great Pyramid aligns to true north within a fraction of a degree using stellar observations and careful surveying....\n\nSave & share this story.\n#GreatPyramid #Giza #AncientEgypt #Astronomy #UrduDocumentary",
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "instagram",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "facebook": {
+        "caption": "How Ancient Builders Aligned the Great Pyramid of Giza (Real Stories & Events)\n\nبغیر کمپاس اور بغیر لیزر کے اہرام مصر کو حقیقی شمال کے اتنے قریب کیسے بنایا گیا؟\n\nBuilt around 2570 BCE for Pharaoh Khufu, the Great Pyramid aligns to true north within a fraction of a degree using stellar observations and careful surveying.\n\nSources:\n- Encyclopaedia Britannica — Pyramids of Giza: https://www.britannica.com/topic/Pyramids-of-Giza\n- Smithsonian Magazine — Great Pyramid Alignment: https://www.smithsonianmag.com/smart-news/",
+        "aspect_ratio": "16:9",
+        "schedule": {
+          "platform": "facebook",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      }
+    },
+    "qc_passed": true,
+    "qc": {
+      "qc_passed": true,
+      "native_resolution": "1920x1080",
+      "output_resolution": "1920x1080",
+      "is_upscaled": false,
+      "checks": [
+        {
+          "name": "mp4_exists",
+          "passed": true,
+          "detail": "Size: 21119199 bytes",
+          "severity": "error"
+        },
+        {
+          "name": "resolution_1080p",
+          "passed": true,
+          "detail": "Detected 1920x1080 (target 1920x1080)",
+          "severity": "error"
+        },
+        {
+          "name": "fps_24",
+          "passed": true,
+          "detail": "Detected 24.00 FPS (target 24.0)",
+          "severity": "error"
+        },
+        {
+          "name": "audio_stream",
+          "passed": true,
+          "detail": "Audio stream present.",
+          "severity": "error"
+        },
+        {
+          "name": "resolution_honesty_logged",
+          "passed": true,
+          "detail": "Native: 1920x1080 | Output: 1920x1080 | Upscaled: False",
+          "severity": "error"
+        },
+        {
+          "name": "thumbnail_present",
+          "passed": true,
+          "detail": "Thumbnail verified.",
+          "severity": "error"
+        },
+        {
+          "name": "subtitle_ur_srt",
+          "passed": true,
+          "detail": "Present",
+          "severity": "error"
+        },
+        {
+          "name": "subtitle_ur_vtt",
+          "passed": true,
+          "detail": "Present",
+          "severity": "error"
+        },
+        {
+          "name": "subtitle_en_vtt",
+          "passed": true,
+          "detail": "Present",
+          "severity": "error"
+        },
+        {
+          "name": "subtitle_hi_vtt",
+          "passed": true,
+          "detail": "Present",
+          "severity": "error"
+        },
+        {
+          "name": "credible_sources",
+          "passed": true,
+          "detail": "2 verified source URLs attached.",
+          "severity": "error"
+        },
+        {
+          "name": "seo_metadata",
+          "passed": true,
+          "detail": "Platform SEO metadata populated.",
+          "severity": "error"
+        },
+        {
+          "name": "visual_variety",
+          "passed": true,
+          "detail": "Scene variety score: 0.92",
+          "severity": "error"
+        }
+      ],
+      "blocking_failure_count": 0
+    },
+    "facebook_qc": {
+      "valid": true,
+      "size_mb": 20.14,
+      "size_in_target_60_100_mb": false,
+      "duration_seconds": 210.02,
+      "video_codec": "h264",
+      "pix_fmt": "yuv420p",
+      "resolution": "1920x1080",
+      "fps": 24.0,
+      "audio_codec": "aac",
+      "sample_rate": 48000,
+      "checks": {
+        "video_codec_h264": true,
+        "pixel_format_yuv420p": true,
+        "resolution_1920x1080": true,
+        "fps_24": true,
+        "audio_codec_aac": true,
+        "audio_sample_rate_44k_or_48k": true,
+        "file_size_under_facebook_limit": true,
+        "duration_3_to_4_min": true
+      }
+    },
+    "native_resolution": "1920x1080",
+    "output_resolution": "1920x1080",
+    "fps": 24,
+    "score": 87.8,
+    "status": "ready_for_review",
+    "locked": false,
+    "submitted_at": "2026-12-24T14:24:14.189132+00:00",
+    "decision_history": [],
+    "publication_records": {},
+    "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc2-doc2-20261224-history-civi-9dd8ca0c/final_1080p.mp4",
+    "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc2-doc2-20261224-history-civi-9dd8ca0c/thumbnail.png"
   }
 ]
