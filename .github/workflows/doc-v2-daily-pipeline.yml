@@ -47,6 +47,9 @@ jobs:
           latest = items[-1]
           pid = latest["production_id"]
           mp4 = Path("v2") / latest["video_path"]
+          if not mp4.exists():
+              print("No new MP4 rendered in this run; skipping release upload.")
+              raise SystemExit(0)
           thumb = mp4.parent / "thumbnail.png"
           tag = f"doc2-{pid}"
           repo = "${{ github.repository }}"
