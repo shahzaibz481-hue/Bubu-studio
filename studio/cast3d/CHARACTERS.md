@@ -218,6 +218,8 @@ Known gaps: face lines near the eyelids, pale colours, the dress shape. Not yet 
   comes out crooked but floats too, the boats sail in a puddle under the rainbow; moral: every weather is fun with a little idea.
   The rainy garden got a bigger puddle in the middle for the boats (they sat on the grass).
 * Calendar re-planned from 25 Dec (the weekly rule: past days kept); the new stories first come on 15 Jan and 7 Mar.
+* Mama's hair: more and a little narrower clumps whose tips flick out more, so the outline is tousled pieces like the
+  official picture (it read as one smooth helmet in close shots). Render time the same (2 runs of 4 frames).
 * Street: a warm brick-paved lane (honey and terracotta bricks, cream joints, soft patches) instead of one pale beige road
   with white markings; it filled the lower half of the picture and gave the palest frames of the 23 Dec test video.
 * Render time (local, samples 5): hair the same as before (4 frames of a long story: 54 s old, 48 s new, machine noise);

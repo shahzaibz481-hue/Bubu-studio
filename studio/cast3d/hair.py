@@ -100,7 +100,9 @@ def _boy(r, surf, add):
     def dome(P):  # 17 Dec: a round, full top (the skull under it is nearly flat there)
         return P + np.array([0, 0, 1.0]) * (.042 * np.clip(1 - ((P[:, 0] / .150) ** 2 + ((P[:, 1] - .01) / .150) ** 2), 0, 1) ** .8)[:, None]
     # 21 Dec: closer to the head and tidier (the official picture: tousled on top, neat over the ears; it was a big messy nest)
-    rows = ((.58, 1.0, .000, .010, 20), (.38, .92, .004, .016, 19), (.18, .76, .009, .020, 17), (.02, .60, .013, .022, 15), (.0, .34, .016, .018, 10))
+    # 24 Dec: tips flick out more and the clumps are a little narrower, so the outline is tousled pieces as in the official
+    # picture (it read as one smooth helmet / mushroom in close shots)
+    rows = ((.58, 1.0, .000, .022, 24), (.38, .92, .004, .030, 22), (.18, .76, .009, .034, 19), (.02, .60, .013, .030, 16), (.0, .34, .016, .024, 11))
     for a0, a1, lift, flick, cnt in rows:
         for k in range(cnt):
             th = -180 + 360 * (k + .5 * r.rand() + .25) / cnt
@@ -113,9 +115,9 @@ def _boy(r, surf, add):
             h = lift + .012 * np.sin(np.pi * np.minimum(1, s * 1.1)) + flick * (.5 + r.rand()) * s ** 3
             sd_ = sides(th + sweep * s ** 1.3)  # 23 Dec: close at the sides, the tips tucked in (it stood out like a bowl over the ears)
             h = h * (1 - .80 * sd_) - .008 * sd_ * s ** 2
-            bend = (r.rand() - .5) * .020 * np.sin(np.pi * s * 1.5) + side * .016 * r.rand() * np.sin(2 * np.pi * s) * s  # clumps that curl, not straight blades
+            bend = (r.rand() - .5) * .030 * np.sin(np.pi * s * 1.5) + side * .022 * r.rand() * np.sin(2 * np.pi * s) * s  # clumps that curl, not straight blades
             P = dome(P) + o * h[:, None] + np.cross(o, np.array([0, 0, 1.0])) * bend[:, None]
-            add(P, c, .024 + .012 * r.rand(), .0125 * (1 - .25 * sd_.mean()), s)
+            add(P, c, .020 + .011 * r.rand(), .0125 * (1 - .25 * sd_.mean()), s)
     for k in range(7):  # over the parting
         th = part - 14 + 30 * (k + .5) / 7
         q = np.maximum(.004, np.linspace(.004, (.104, .118, .134, .142, .136, .120, .106)[k], n))
