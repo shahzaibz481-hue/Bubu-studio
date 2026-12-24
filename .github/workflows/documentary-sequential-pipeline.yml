@@ -20,7 +20,8 @@ permissions:
 
 concurrency:
   group: documentary-sequential-pipeline-v3
-  cancel-in-progress: true
+  # Keep the single sequential render alive; newer pushes must queue, not cancel checkpoints.
+  cancel-in-progress: false
 
 jobs:
   build-and-preview:
