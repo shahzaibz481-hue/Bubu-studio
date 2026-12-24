@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T14:27:00Z",
+ "updated": "2026-12-24T15:23:12Z",
  "videos": [
   {
    "id": "2107065656582663",
@@ -8,8 +8,8 @@
    "title": "Jadui Taaj ✨ | Urdu Cartoon | Mishi Aur Bobo #shorts",
    "url": "https://www.facebook.com/reel/2107065656582663/",
    "created": "2026-12-24T03:52:42+0000",
-   "published": false,
-   "scheduled": "2026-12-24T14:30:00+0000",
+   "published": true,
+   "scheduled": null,
    "length": 21.433,
    "likes": 0,
    "comments": 0,
@@ -50,8 +50,8 @@
    "title": "Shape Pehchano! 🎮 | Urdu Cartoon | Mishi Aur Bobo #shorts",
    "url": "https://www.facebook.com/reel/2380470846042061/",
    "created": "2026-12-23T19:48:20+0000",
-   "published": false,
-   "scheduled": "2026-12-24T14:30:00+0000",
+   "published": true,
+   "scheduled": null,
    "length": 27.166,
    "likes": 0,
    "comments": 0,
@@ -821,11 +821,6 @@
  "likes": 1022,
  "total_views": 0,
  "history": [
-  {
-   "t": "2026-12-06T16:00Z",
-   "followers": 1021,
-   "views": 0
-  },
   {
    "t": "2026-12-06T17:00Z",
    "followers": 1021,
@@ -2498,6 +2493,11 @@
   },
   {
    "t": "2026-12-24T14:00Z",
+   "followers": 1022,
+   "views": 0
+  },
+  {
+   "t": "2026-12-24T15:00Z",
    "followers": 1022,
    "views": 0
   }
