@@ -80,4 +80,5 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add docs/studio-v2/review_queue.json
           git diff --cached --quiet || git commit -m "chore(studio-v2): sync playable review_queue.json to dashboard"
+          git pull --rebase origin main
           git push origin main
