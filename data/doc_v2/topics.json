@@ -8,5 +8,23 @@
     "production_id": "doc2-20261224-science-univ-e0aff8b7",
     "topic": "Why Black Holes Cannot Be Seen Directly",
     "status": "ready_for_review"
+  },
+  {
+    "production_id": "doc2-20261224-history-civi-9dd8ca0c",
+    "topic": "How Ancient Builders Aligned the Great Pyramid of Giza",
+    "category_slug": "history-civilizations",
+    "score": 87.8,
+    "status": "ready_for_review",
+    "sources": [
+      {
+        "title": "Encyclopaedia Britannica — Pyramids of Giza",
+        "url": "https://www.britannica.com/topic/Pyramids-of-Giza"
+      },
+      {
+        "title": "Smithsonian Magazine — Great Pyramid Alignment",
+        "url": "https://www.smithsonianmag.com/smart-news/"
+      }
+    ],
+    "series_topic_id": "topic-20261224-729224"
   }
 ]
