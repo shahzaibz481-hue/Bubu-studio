@@ -30,7 +30,8 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 from documentary_v2.approval_manager import ApprovalManager
-from documentary_v2.categories import get_category_for_date
+from documentary_v2.auto_researcher import discover_live_topic_for_category
+from documentary_v2.categories import get_category_for_date, select_sunday_champion_category
 from documentary_v2.checkpoint_manager import (
     ChapterManifest,
     CheckpointManager,
@@ -50,6 +51,7 @@ from documentary_v2.qc_gate import run_qc_gate
 from documentary_v2.seo_scheduler import build_platform_seo
 from documentary_v2.topic_engine import (
     TopicCandidate,
+    load_topic_history,
     record_topic_history,
     select_best_topic,
 )
@@ -355,25 +357,58 @@ def _render_single_frame(scene, topic_meta, category_title, t, s_idx, px, py, fp
     plt.close(fig)
 
 
-def select_topic_with_weekly_planner(planner, topics_path, weekday_name, category_slug):
+
+
+def select_topic_with_weekly_planner(
+    planner,
+    topics_path,
+    weekday_name,
+    category_slug,
+    *,
+    allow_live_research=True,
+    performance_path=None,
+):
     day_plan = planner.resolve_day_plan(weekday_name)
     effective_slug = day_plan.get("category_slug") or category_slug
+    champion_info = None
+    if effective_slug == "weekly-champion":
+        perf_records = []
+        if performance_path and performance_path.exists():
+            try:
+                loaded = json.loads(performance_path.read_text(encoding="utf-8"))
+                if isinstance(loaded, list):
+                    perf_records = loaded
+            except Exception:
+                perf_records = []
+        champion_info = select_sunday_champion_category(perf_records)
+        effective_slug = champion_info["selected_slug"]
     if day_plan.get("use_manual_topic"):
         manual = day_plan["manual_topic"].strip().lower()
         for item in TOPIC_BANK:
             if manual in item["candidate"].title.lower():
-                return item, {"weighted_score": 100.0, "mode": "owner_override", "day_plan": day_plan}
+                return item, {"weighted_score": 100.0, "mode": "owner_override", "day_plan": day_plan, "champion": champion_info}
     eligible_items = [item for item in TOPIC_BANK if not planner.is_avoided(item["candidate"].title)]
     same_cat = [i for i in eligible_items if i["candidate"].category_slug == effective_slug]
-    pool = same_cat or eligible_items or TOPIC_BANK
+    if same_cat:
+        selection = select_best_topic([i["candidate"] for i in same_cat], topics_path)
+        if selection["selected"]:
+            winner_title = selection["selected"]["candidate"]["title"]
+            chosen = next(i for i in same_cat if i["candidate"].title == winner_title)
+            return chosen, {"weighted_score": selection["selected"]["weighted_score"], "mode": day_plan.get("selected_mode", "ai_research"), "day_plan": day_plan, "champion": champion_info}
+    if allow_live_research:
+        history = load_topic_history(topics_path)
+        sched = planner.load()
+        day_seed = len(history) + datetime.now(timezone.utc).timetuple().tm_yday
+        live_pack = discover_live_topic_for_category(effective_slug, history, avoid_topics=sched.get("avoid_topics", []), day_seed=day_seed)
+        if live_pack is not None:
+            return live_pack, {"weighted_score": live_pack["candidate"].weighted_score(), "mode": "live_wikipedia_auto", "day_plan": day_plan, "champion": champion_info}
+    pool = eligible_items or TOPIC_BANK
     selection = select_best_topic([i["candidate"] for i in pool], topics_path)
     if not selection["selected"]:
         raise RuntimeError("No eligible unique topic candidates remaining.")
     winner_title = selection["selected"]["candidate"]["title"]
     chosen = next(i for i in pool if i["candidate"].title == winner_title)
-    return chosen, {"weighted_score": selection["selected"]["weighted_score"], "mode": day_plan.get("selected_mode", "ai_research"), "day_plan": day_plan}
-
-
+    return chosen, {"weighted_score": selection["selected"]["weighted_score"], "mode": day_plan.get("selected_mode", "ai_research"), "day_plan": day_plan, "champion": champion_info}
 def _store_continuation_backlog(backlog_path, episodes):
     if len(episodes) <= 1:
         return
