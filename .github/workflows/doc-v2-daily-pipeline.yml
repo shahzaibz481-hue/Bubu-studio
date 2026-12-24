@@ -29,6 +29,8 @@ jobs:
           python -m pip install --upgrade pip
           pip install matplotlib pillow numpy edge-tts
           command -v ffprobe >/dev/null 2>&1 || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+      - name: Install Blender for 3D rendering
+        run: sudo apt-get update && sudo apt-get install -y blender
       - name: Run autonomous daily documentary producer
         run: |
           cd v2
