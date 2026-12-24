@@ -748,5 +748,53 @@
   "story": "short:gen:thanks:watermelon",
   "title": "Shukriya Bobo!",
   "seed": 7400336
+ },
+ {
+  "date": "2026-12-24",
+  "story": "main:gen:seaside:boat",
+  "title": "Samandar Aur Kashti",
+  "seed": 7399740
+ },
+ {
+  "date": "2026-12-24",
+  "story": "main:gen:treasure:train",
+  "title": "Rail Gaari Ka Khazana",
+  "seed": 7399740
+ },
+ {
+  "date": "2026-12-24",
+  "story": "short:gen:please:yoyo",
+  "title": "Jadoo Ka Lafz!",
+  "seed": 7399753
+ },
+ {
+  "date": "2026-12-24",
+  "story": "short:gen:magic:crown",
+  "title": "Jadui Taaj",
+  "seed": 7399766
+ },
+ {
+  "date": "2026-12-24",
+  "story": "short:gen:magic:car",
+  "title": "Jadui Gaari",
+  "seed": 7399841
+ },
+ {
+  "date": "2026-12-24",
+  "story": "short:gen:count:flower",
+  "title": "Chalo Ginein Phool",
+  "seed": 7399942
+ },
+ {
+  "date": "2026-12-24",
+  "story": "short:gen:stuck:kite",
+  "title": "Ped Pe Atka Patang",
+  "seed": 7400043
+ },
+ {
+  "date": "2026-12-24",
+  "story": "short:gen:lost:bus",
+  "title": "Bus Kahan Gayi?",
+  "seed": 7400144
  }
 ]

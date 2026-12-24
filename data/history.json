@@ -950,5 +950,49 @@
     "gen:thanks:watermelon"
    ]
   }
+ },
+ {
+  "date": "2026-12-24",
+  "batch": "20261224",
+  "main": "munna-seaside-boat-740",
+  "shorts": [
+   "munna-please-yoyo-753",
+   "munna-magic-crown-766",
+   "munna-magic-car-841",
+   "munna-count-flower-942",
+   "munna-stuck-kite-43",
+   "munna-lost-bus-144"
+  ],
+  "formats": {
+   "main": "story",
+   "short1": "story",
+   "short2": "story",
+   "tiktok1": "story",
+   "tiktok2": "story",
+   "tiktok3": "story",
+   "tiktok4": "story"
+  },
+  "viral": {
+   "main": "Munna & Mama: seaside-adventure"
+  },
+  "status": "waiting",
+  "munna": {
+   "main": "gen:seaside:boat",
+   "shorts": [
+    "gen:please:yoyo",
+    "gen:magic:crown"
+   ],
+   "from": "random",
+   "research_main": {
+    "was": "gen:race:ball",
+    "weight": 1.4
+   },
+   "tiktok": [
+    "gen:magic:car",
+    "gen:count:flower",
+    "gen:stuck:kite",
+    "gen:lost:bus"
+   ]
+  }
  }
 ]

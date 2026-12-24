@@ -115,8 +115,21 @@
  ],
  "recent": [
   {
-   "date": "2026-12-23",
+   "date": "2026-12-24",
    "status": "waiting",
+   "titles": [
+    "Samandar Aur Kashti 😂",
+    "Jadoo Ka Lafz! 😢",
+    "Jadui Taaj ✨",
+    "Jadui Gaari ✨",
+    "Chalo Ginein Phool 🔢",
+    "Ped Pe Atka Patang 😱",
+    "Bus Kahan Gayi? 😱"
+   ]
+  },
+  {
+   "date": "2026-12-23",
+   "status": "approved",
    "titles": [
     "Bhoola Hua Bhaalu Ka Bachcha 🐶",
     "Daant Chamkao! 🧹",
@@ -271,20 +284,11 @@
     "Raat Ko School Mein Bhoot! Part 3 👻",
     "Raat Ko School Mein Bhoot! Part 4 👻"
    ]
-  },
-  {
-   "date": "2026-12-10",
-   "status": "manual",
-   "titles": [
-    "Bhoola Hua Billi Ka Bachcha 🐶",
-    "Raat Ko School Mein Bhoot! Part 1 👻",
-    "Raat Ko School Mein Bhoot! Part 2 👻"
-   ]
   }
  ],
- "updated": "2026-12-23T19:36+00:00",
+ "updated": "2026-12-24T03:30+00:00",
  "today": {
-  "title": "Bhoola Hua Bhaalu Ka Bachcha",
-  "why": "Mishi & Bobo: animal-adventure"
+  "title": "Samandar Aur Kashti",
+  "why": "Mishi & Bobo: seaside-adventure"
  }
 }
