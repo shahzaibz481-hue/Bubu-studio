@@ -215,5 +215,8 @@ Known gaps: face lines near the eyelids, pale colours, the dress shape. Not yet 
   with her own hands (bedroom), decorates a cake and counts the nine candles (kitchen), a surprise party with balloons;
   moral: a gift made with love is the most precious. Seven gifts (kite, crown, flower, star, car, boat, plane). On the dashboard.
   Calendar re-planned from 25 Dec (the weekly rule: past days kept).
-* Render time (local, 4 frames of a long story, samples 5): the same as before (old 54 s, new 48 s: machine noise).
+* Street: a warm brick-paved lane (honey and terracotta bricks, cream joints, soft patches) instead of one pale beige road
+  with white markings; it filled the lower half of the picture and gave the palest frames of the 23 Dec test video.
+* Render time (local, samples 5): hair the same as before (4 frames of a long story: 54 s old, 48 s new, machine noise);
+  street frames about +7% (2 runs of 4 frames); the street is only a few scenes of some stories, so the day stays the same.
 * Free AI check: three more tools looked at, none proposed (see `data/ai_tools_checked.json`).
