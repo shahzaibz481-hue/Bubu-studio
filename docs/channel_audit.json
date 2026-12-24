@@ -5,7 +5,7 @@
  "country": "PK",
  "created": "2016-05-20T01:03:49Z",
  "stats": {
-  "viewCount": "10545",
+  "viewCount": "10565",
   "subscriberCount": "37",
   "hiddenSubscriberCount": false,
   "videoCount": "60"
@@ -19,22 +19,6 @@
  "keywords": "\"kids cartoon\" \"nursery rhymes\" \"toddler learning\" \"baby songs\" \"colors for kids\" \"numbers for kids\" \"abc for kids\" \"funny cartoon\" \"learning videos for kids\" \"bubu toons\"",
  "banner": true,
  "videos": [
-  {
-   "id": "Ser4jPqDH6s",
-   "title": "audit check (deleted automatically)",
-   "published": "2026-12-24T07:20:42Z",
-   "duration": "PT3S",
-   "privacy": "unlisted",
-   "upload": "processed",
-   "reject": null,
-   "publishAt": null,
-   "kids": true,
-   "views": 0,
-   "likes": 0,
-   "comments": 0,
-   "tags": 0,
-   "desc_len": 0
-  },
   {
    "id": "g9MqoR4qAFY",
    "title": "Hawai Jahaz Ka Khazana \ud83d\uddfa\ufe0f | Mishi Aur Bobo | Hindi Urdu Cartoon",
@@ -820,10 +804,10 @@
    "desc_len": 475
   },
   {
-   "id": "FkiM60JmfwY",
-   "title": "Surprise Birthday Party Song for Kids | \u0633\u0627\u0644\u06af\u0631\u06c1 \u06a9\u06cc \u0633\u0631\u067e\u0631\u0627\u0626\u0632 \u067e\u0627\u0631\u0679\u06cc \u06a9\u0627 \u06af\u0627\u0646\u0627 #shorts #kidssongs",
-   "published": "2026-12-05T16:00:07Z",
-   "duration": "PT39S",
+   "id": "gGu97tm70S4",
+   "title": "Learn Colors for Kids | Colors Song | \u0930\u0902\u0917 \u0938\u0940\u0916\u0947\u0902 | \u0631\u0646\u06af \u0633\u06cc\u06a9\u06be\u06cc\u06ba | Urdu Hindi Cartoon | Bubu Toons",
+   "published": "2026-12-05T14:00:05Z",
+   "duration": "PT4M25S",
    "privacy": "public",
    "upload": "processed",
    "reject": null,
@@ -832,8 +816,8 @@
    "views": 8,
    "likes": 2,
    "comments": 0,
-   "tags": 15,
-   "desc_len": 475
+   "tags": 19,
+   "desc_len": 559
   },
   {
    "id": "-OkVPrMMfCM",
@@ -1012,5 +996,5 @@
    "desc_len": 1222
   }
  ],
- "checked": "2026-12-24T08:46:04Z"
+ "checked": "2026-12-24T09:23:07Z"
 }
