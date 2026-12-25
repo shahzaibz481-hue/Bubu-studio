@@ -66,9 +66,12 @@ class TestBlenderEngineV22(unittest.TestCase):
     def test_generates_valid_bpy_scripts_and_reports_availability(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             out = Path(td)
-            for scene_type in ("cosmos", "ancient_monument"):
+            for scene_type in ("cosmos", "ancient_monument", "data_showcase", "timeline_corridor"):
                 script = blender_engine.build_blender_scene_script(
-                    out, scene_type=scene_type, frames=24, fps=24
+                    out, scene_type=scene_type, frames=24, fps=24,
+                    chart_values=[12.0, 28.0, 44.0, 63.0],
+                    chart_labels=["First fact", "Second fact", "Third fact", "Fourth fact"],
+                    timeline_labels=["1900 BCE", "1800 BCE", "1700 BCE", "1600 BCE"],
                 )
                 self.assertIn("import bpy", script)
                 self.assertIn("keyframe_insert", script)
