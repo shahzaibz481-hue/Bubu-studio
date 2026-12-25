@@ -72,7 +72,7 @@ video{width:100%;background:#000;border-radius:10px;max-height:390px}.thumb{widt
  <div class="panel" style="margin-top:14px">
   <h2>Production standards</h2>
   <div class="details">
-   <div class="detail"><b>Main documentary</b><span>8–12 minutes • 1920×1080 • 24 FPS</span></div>
+   <div class="detail"><b>Main documentary</b><span>3–4 minutes per part • 1920×1080 • 24 FPS</span></div>
    <div class="detail"><b>Visual engine</b><span>Blender 3D required for every main chapter</span></div>
    <div class="detail"><b>Data graphics</b><span>Animated data, maps, charts or timelines required</span></div>
    <div class="detail"><b>Audio & subtitles</b><span>Urdu narration, music, Urdu/English/Hindi subtitles</span></div>
@@ -101,7 +101,7 @@ video{width:100%;background:#000;border-radius:10px;max-height:390px}.thumb{widt
   const common=x.status==="ready_for_review" && x.qc_passed===true &&
    x.render_engine==="blender_3d" && !!x.video_url && Number(x.size_mb||0)<=100;
   if(x.mode==="short") return common && d>=30 && d<=60 && x.output_resolution==="1080x1920";
-  return common && d>=480 && d<=720 && qc.cinematic_3d_verified===true && qc.data_graphics_present===true;
+  return common && d>=180 && d<=240 && qc.cinematic_3d_verified===true && qc.data_graphics_present===true;
  };
  function node(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n}
  function link(url,label){const a=node("a","",label);a.href=url;a.target="_blank";a.rel="noopener";return a}
@@ -150,7 +150,7 @@ video{width:100%;background:#000;border-radius:10px;max-height:390px}.thumb{widt
   const subLine=node("p","small","Subtitles: ");
   for(const [key,label] of [["ur_srt","Urdu SRT"],["ur_vtt","Urdu VTT"],["en_vtt","English VTT"],["hi_vtt","Hindi VTT"]])if(subUrls[key]){subLine.appendChild(link(subUrls[key],label));subLine.appendChild(document.createTextNode(" · "))}
   right.appendChild(subLine);
-  const note=node("p","small "+(eligible?"":"muted"),eligible?"All required approval gates are satisfied.":"Approval is blocked until duration, genuine 3D, data graphics, hosted preview and QC requirements pass.");
+  const note=node("p","small "+(eligible?"":"muted"),eligible?"All required approval gates are satisfied.":"Approval is blocked until 3–4 minute duration, genuine 3D, data graphics, hosted preview and QC requirements pass.");
   right.appendChild(note);
   const actions=node("div","actions");
   if(item.status==="ready_for_review"){
