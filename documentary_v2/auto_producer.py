@@ -510,7 +510,7 @@ def run_autonomous_production(output_base: Path, *, mode: str = "main", target_s
         raw_chapters = [dict(ch) for ch in topic_meta["chapters"]]
         if len(raw_chapters) < 16:
             raise RuntimeError("Main documentary blocked: live research did not produce at least 16 substantive narration chapters. Refusing to pad a short script into an 8-12 minute video.")
-    prod_id = generate_production_id(winner["category_slug"])
+    prod_id = generate_production_id(winner["category_slug"], winner["title"])
     with job_lock(locks_dir, prod_id):
         cm = CheckpointManager(runs_dir, prod_id)
         seg_dir = cm.run_dir / "segments"; seg_dir.mkdir(parents=True, exist_ok=True)
