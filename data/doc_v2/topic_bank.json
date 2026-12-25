@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25T19:54:03.985562+00:00",
+  "updated": "2026-12-25T20:08:44.914968+00:00",
   "topics": {
     "history-civilizations": [
       {
@@ -1956,13 +1956,1233 @@
         "languages": 20
       }
     ],
-    "mystery-unsolved": [],
+    "mystery-unsolved": [
+      {
+        "title": "Odyssey",
+        "about": "Epic poem attributed to Homer",
+        "kind": "Mythological places",
+        "readers": 218605,
+        "languages": 135
+      },
+      {
+        "title": "Malaysia Airlines Flight 370",
+        "about": "2014 aircraft disappearance",
+        "kind": "Missing aircraft",
+        "readers": 202199,
+        "languages": 68
+      },
+      {
+        "title": "Nancy Grace Roman Space Telescope",
+        "about": "NASA infrared space telescope launched in 2026",
+        "kind": "Unsolved problems in astronomy",
+        "readers": 170058,
+        "languages": 44
+      },
+      {
+        "title": "Titanic",
+        "about": "British passenger liner that sank in 1912",
+        "kind": "Shipwrecks in the Atlantic Ocean",
+        "readers": 157018,
+        "languages": 141
+      },
+      {
+        "title": "South Park",
+        "about": "American animated sitcom",
+        "kind": "Curses",
+        "readers": 151524,
+        "languages": 111
+      },
+      {
+        "title": "Sinking of the Titanic",
+        "about": "1912 maritime disaster",
+        "kind": "Shipwrecks in the Atlantic Ocean",
+        "readers": 140057,
+        "languages": 37
+      },
+      {
+        "title": "Statue of Liberty",
+        "about": "Colossal sculpture in New York Harbor",
+        "kind": "Colossal statues",
+        "readers": 127918,
+        "languages": 149
+      },
+      {
+        "title": "D. B. Cooper",
+        "about": "Unidentified 1971 airplane hijacker",
+        "kind": "Unexplained disappearances",
+        "readers": 107944,
+        "languages": 46
+      },
+      {
+        "title": "Mona Lisa",
+        "about": "Painting by Leonardo da Vinci",
+        "kind": "Unexplained disappearances",
+        "readers": 104325,
+        "languages": 133
+      },
+      {
+        "title": "SS Edmund Fitzgerald",
+        "about": "Great Lakes freighter sunk in Lake Superior",
+        "kind": "Rogue wave incidents",
+        "readers": 82779,
+        "languages": 21
+      },
+      {
+        "title": "Rogue wave",
+        "about": "Unexpectedly large transient ocean surface wave",
+        "kind": "Rogue wave incidents",
+        "readers": 82742,
+        "languages": 32
+      },
+      {
+        "title": "Stonehenge",
+        "about": "Prehistoric monument in England",
+        "kind": "Megalithic monuments",
+        "readers": 82112,
+        "languages": 118
+      },
+      {
+        "title": "Voynich manuscript",
+        "about": "15th-century codex in an unknown script",
+        "kind": "Undeciphered writing systems",
+        "readers": 76425,
+        "languages": 68
+      },
+      {
+        "title": "Chicxulub crater",
+        "about": "Prehistoric impact crater in Mexico",
+        "kind": "Impact events",
+        "readers": 75375,
+        "languages": 55
+      },
+      {
+        "title": "Monty Python",
+        "about": "British surreal comedy group",
+        "kind": "Curses",
+        "readers": 75024,
+        "languages": 61
+      },
+      {
+        "title": "Christ the Redeemer (statue)",
+        "about": "Colossal statue in Rio de Janeiro, Brazil",
+        "kind": "Colossal statues",
+        "readers": 66087,
+        "languages": 92
+      },
+      {
+        "title": "Mount Rushmore",
+        "about": "Mountain with U.S. presidential sculptures",
+        "kind": "Colossal statues",
+        "readers": 64995,
+        "languages": 90
+      },
+      {
+        "title": "David (Michelangelo)",
+        "about": "Renaissance statue in Florence, Italy",
+        "kind": "Colossal statues",
+        "readers": 55187,
+        "languages": 75
+      },
+      {
+        "title": "Sikorsky UH-60 Black Hawk",
+        "about": "Series of military utility transport helicopters",
+        "kind": "Unexplained disappearances",
+        "readers": 53378,
+        "languages": 48
+      },
+      {
+        "title": "Fermi paradox",
+        "about": "Discrepancy of the lack of evidence for alien life despite its apparent likelihood",
+        "kind": "Unsolved problems in astronomy",
+        "readers": 45644,
+        "languages": 70
+      },
+      {
+        "title": "Roanoke Colony",
+        "about": "Failed colony in North America (1584–1590)",
+        "kind": "Unexplained disappearances",
+        "readers": 44630,
+        "languages": 40
+      },
+      {
+        "title": "Tunguska event",
+        "about": "1908 air burst explosion in Siberia, Russia",
+        "kind": "Unsolved problems in physics",
+        "readers": 42824,
+        "languages": 79
+      },
+      {
+        "title": "Dark matter",
+        "about": "Hypothetical invisible cosmic material",
+        "kind": "Unsolved problems in astronomy",
+        "readers": 41168,
+        "languages": 98
+      },
+      {
+        "title": "German battleship Bismarck",
+        "about": "German battleship of World War II",
+        "kind": "Shipwrecks in the Atlantic Ocean",
+        "readers": 40754,
+        "languages": 57
+      },
+      {
+        "title": "The Scream",
+        "about": "1893 painting by Edvard Munch",
+        "kind": "Lost works of art",
+        "readers": 39057,
+        "languages": 77
+      },
+      {
+        "title": "Atlantis",
+        "about": "Fictional island in Plato's works",
+        "kind": "Phantom islands",
+        "readers": 38451,
+        "languages": 94
+      },
+      {
+        "title": "Ötzi",
+        "about": "Natural mummy of a Chalcolithic man from Europe",
+        "kind": "Mummies",
+        "readers": 38022,
+        "languages": 67
+      },
+      {
+        "title": "Domesday Book",
+        "about": "11th-century survey of landholding in England",
+        "kind": "Extinct languages",
+        "readers": 37836,
+        "languages": 57
+      },
+      {
+        "title": "Julian calendar",
+        "about": "Solar calendar",
+        "kind": "Extinct languages",
+        "readers": 37591,
+        "languages": 125
+      },
+      {
+        "title": "Cuneiform",
+        "about": "Writing system of the ancient Near East",
+        "kind": "Archaeological artifacts",
+        "readers": 34823,
+        "languages": 101
+      },
+      {
+        "title": "Moai",
+        "about": "Monolithic statues on Easter Island",
+        "kind": "Megalithic monuments",
+        "readers": 34142,
+        "languages": 78
+      },
+      {
+        "title": "Navier–Stokes existence and smoothness",
+        "about": "Millennium Prize Problem",
+        "kind": "Unsolved problems in physics",
+        "readers": 34022,
+        "languages": 17
+      },
+      {
+        "title": "Extraterrestrial life",
+        "about": "Life that does not originate on Earth",
+        "kind": "Archaeological artifacts",
+        "readers": 33579,
+        "languages": 84
+      },
+      {
+        "title": "Evil eye",
+        "about": "Curse brought by a malevolent glare",
+        "kind": "Curses",
+        "readers": 33552,
+        "languages": 56
+      },
+      {
+        "title": "Vasa (ship)",
+        "about": "17th-century Swedish warship",
+        "kind": "Shipwrecks in the Atlantic Ocean",
+        "readers": 32882,
+        "languages": 48
+      },
+      {
+        "title": "Permian–Triassic extinction event",
+        "about": "Earth's most severe extinction event",
+        "kind": "Impact events",
+        "readers": 32174,
+        "languages": 55
+      },
+      {
+        "title": "RMS Lusitania",
+        "about": "British ocean liner (1907–1915)",
+        "kind": "Shipwrecks in the Atlantic Ocean",
+        "readers": 31349,
+        "languages": 53
+      },
+      {
+        "title": "Statue of Unity",
+        "about": "Colossal statue of Vallabhbhai Patel in Gujarat, India",
+        "kind": "Colossal statues",
+        "readers": 31088,
+        "languages": 68
+      },
+      {
+        "title": "Iron Cross",
+        "about": "German military decoration and symbol",
+        "kind": "Archaeological artifacts",
+        "readers": 30211,
+        "languages": 51
+      },
+      {
+        "title": "Costa Concordia disaster",
+        "about": "2012 cruise ship sinking off the Italian coast",
+        "kind": "Shipwrecks in the Mediterranean Sea",
+        "readers": 29654,
+        "languages": 32
+      },
+      {
+        "title": "Wreck of the Titanic",
+        "about": "Shipwreck in the North Atlantic Ocean",
+        "kind": "Shipwrecks in the Atlantic Ocean",
+        "readers": 29385,
+        "languages": 22
+      },
+      {
+        "title": "Koh-i-Noor",
+        "about": "Large cut diamond",
+        "kind": "Curses",
+        "readers": 29134,
+        "languages": 63
+      },
+      {
+        "title": "Wow! signal",
+        "about": "1977 radio signal detected as part of SETI",
+        "kind": "Unsolved problems in astronomy",
+        "readers": 28705,
+        "languages": 43
+      },
+      {
+        "title": "Zombie",
+        "about": "Undead being from Haitian folklore and horror fiction",
+        "kind": "Curses",
+        "readers": 28660,
+        "languages": 86
+      },
+      {
+        "title": "Obsidian",
+        "about": "Naturally occurring volcanic glass",
+        "kind": "Archaeological artifacts",
+        "readers": 28392,
+        "languages": 74
+      },
+      {
+        "title": "Somerton Man",
+        "about": "Mysterious death in 1940s Australia",
+        "kind": "Undeciphered historical codes and ciphers",
+        "readers": 27757,
+        "languages": 25
+      },
+      {
+        "title": "St. Elmo's fire",
+        "about": "Corona discharge from atmospheric electric field",
+        "kind": "Atmospheric ghost lights",
+        "readers": 27683,
+        "languages": 59
+      },
+      {
+        "title": "Costa Concordia",
+        "about": "Cruise ship that ran aground in a 2012 maritime accident",
+        "kind": "Shipwrecks in the Mediterranean Sea",
+        "readers": 27130,
+        "languages": 46
+      },
+      {
+        "title": "HMHS Britannic",
+        "about": "Olympic-class ocean liner and WWI hospital ship",
+        "kind": "Shipwrecks in the Mediterranean Sea",
+        "readers": 27097,
+        "languages": 42
+      },
+      {
+        "title": "Great Sphinx of Giza",
+        "about": "Limestone statue of a resting sphinx",
+        "kind": "Colossal statues",
+        "readers": 26263,
+        "languages": 83
+      },
+      {
+        "title": "RMS Olympic",
+        "about": "British ocean liner, 1911 to 1935",
+        "kind": "Rogue wave incidents",
+        "readers": 25496,
+        "languages": 43
+      },
+      {
+        "title": "Washington Monument",
+        "about": "U.S. national memorial in Washington, D.C.",
+        "kind": "Archaeological artifacts",
+        "readers": 24835,
+        "languages": 66
+      },
+      {
+        "title": "La Llorona",
+        "about": "Vengeful ghost in Latin American folklore",
+        "kind": "Curses",
+        "readers": 24647,
+        "languages": 32
+      },
+      {
+        "title": "Flying Dutchman",
+        "about": "Legendary ghost ship",
+        "kind": "Ghost ships",
+        "readers": 23131,
+        "languages": 52
+      },
+      {
+        "title": "Will-o'-the-wisp",
+        "about": "Atmospheric ghost lights",
+        "kind": "Atmospheric ghost lights",
+        "readers": 23095,
+        "languages": 58
+      },
+      {
+        "title": "Dark energy",
+        "about": "Energy driving the accelerated expansion of the universe",
+        "kind": "Unsolved problems in astronomy",
+        "readers": 23012,
+        "languages": 76
+      },
+      {
+        "title": "Neutrino",
+        "about": "Elementary particle with extremely low mass",
+        "kind": "Unsolved problems in astronomy",
+        "readers": 22408,
+        "languages": 93
+      },
+      {
+        "title": "Buddhas of Bamiyan",
+        "about": "Sculptures in Afghanistan before 2001",
+        "kind": "Lost works of art",
+        "readers": 21940,
+        "languages": 81
+      },
+      {
+        "title": "World's Columbian Exposition",
+        "about": "1893 world's fair in Chicago, Illinois, US",
+        "kind": "Archaeological artifacts",
+        "readers": 20919,
+        "languages": 35
+      },
+      {
+        "title": "Ball lightning",
+        "about": "Atmospheric electrical phenomenon",
+        "kind": "Unsolved problems in physics",
+        "readers": 20760,
+        "languages": 52
+      },
+      {
+        "title": "Euthanasia",
+        "about": "Intentionally ending a life to relieve pain and suffering",
+        "kind": "Mythological places",
+        "readers": 20648,
+        "languages": 90
+      },
+      {
+        "title": "Geneva Conventions",
+        "about": "International treaties of war",
+        "kind": "Unexplained disappearances",
+        "readers": 19963,
+        "languages": 80
+      },
+      {
+        "title": "SS Andrea Doria",
+        "about": "Italian ocean liner that sank in 1956",
+        "kind": "Shipwrecks in the Atlantic Ocean",
+        "readers": 19946,
+        "languages": 26
+      },
+      {
+        "title": "British Museum",
+        "about": "National museum in London, England",
+        "kind": "Archaeological artifacts",
+        "readers": 19258,
+        "languages": 106
+      },
+      {
+        "title": "Aeschylus",
+        "about": "5th-century BC Athenian Greek tragedian",
+        "kind": "Curses",
+        "readers": 19064,
+        "languages": 105
+      },
+      {
+        "title": "Extinction event",
+        "about": "Rapid decrease in Earth's biodiversity",
+        "kind": "Impact events",
+        "readers": 18678,
+        "languages": 63
+      },
+      {
+        "title": "Linear B",
+        "about": "Syllabic script used for writing Mycenaean Greek",
+        "kind": "Archaeological artifacts",
+        "readers": 18665,
+        "languages": 55
+      },
+      {
+        "title": "Inuyasha",
+        "about": "Japanese manga series",
+        "kind": "Curses",
+        "readers": 18399,
+        "languages": 51
+      },
+      {
+        "title": "Linear A",
+        "about": "Undeciphered writing system of ancient Crete",
+        "kind": "Undeciphered writing systems",
+        "readers": 17623,
+        "languages": 51
+      },
+      {
+        "title": "Sedna (dwarf planet)",
+        "about": "Distant body in the outer Solar System",
+        "kind": "Unsolved problems in astronomy",
+        "readers": 17576,
+        "languages": 84
+      },
+      {
+        "title": "Stone Mountain",
+        "about": "Mountain and park in Georgia, United States",
+        "kind": "Colossal statues",
+        "readers": 17415,
+        "languages": 24
+      },
+      {
+        "title": "USS Thresher (SSN-593)",
+        "about": "United States Navy submarine (1961–63)",
+        "kind": "Shipwrecks in the Atlantic Ocean",
+        "readers": 17332,
+        "languages": 19
+      },
+      {
+        "title": "Fountain (Duchamp)",
+        "about": "1917 sculpture by Elsa von Freytag-Loringhoven",
+        "kind": "Lost works of art",
+        "readers": 17259,
+        "languages": 28
+      },
+      {
+        "title": "Kelpie",
+        "about": "Shape-shifting water spirit in Scottish folklore",
+        "kind": "Curses",
+        "readers": 17080,
+        "languages": 34
+      },
+      {
+        "title": "Bleach (manga)",
+        "about": "Japanese manga series by Tite Kubo",
+        "kind": "Curses",
+        "readers": 16965,
+        "languages": 69
+      },
+      {
+        "title": "Bog body",
+        "about": "Corpse preserved in a bog",
+        "kind": "Bog bodies",
+        "readers": 16889,
+        "languages": 41
+      },
+      {
+        "title": "Queen Elizabeth 2",
+        "about": "British ocean liner",
+        "kind": "Rogue wave incidents",
+        "readers": 16871,
+        "languages": 29
+      },
+      {
+        "title": "Taboo",
+        "about": "Societal or cultural prohibition",
+        "kind": "Curses",
+        "readers": 16255,
+        "languages": 83
+      },
+      {
+        "title": "Queen Anne's Revenge",
+        "about": "Pirate Blackbeard's ship",
+        "kind": "Shipwrecks in the Atlantic Ocean",
+        "readers": 14995,
+        "languages": 25
+      },
+      {
+        "title": "Tollund Man",
+        "about": "Iron Age bog body from Denmark",
+        "kind": "Bog bodies",
+        "readers": 14282,
+        "languages": 45
+      },
+      {
+        "title": "Sator Square",
+        "about": "Roman-era word square with a Latin palindrome",
+        "kind": "Undeciphered historical codes and ciphers",
+        "readers": 14073,
+        "languages": 36
+      },
+      {
+        "title": "Flight 19",
+        "about": "US Navy training flight lost in 1945",
+        "kind": "Missing aircraft",
+        "readers": 13968,
+        "languages": 27
+      },
+      {
+        "title": "Gawain",
+        "about": "Knight in Arthurian legends",
+        "kind": "Phantom islands",
+        "readers": 13635,
+        "languages": 37
+      },
+      {
+        "title": "Cave painting",
+        "about": "Paintings, often prehistoric, on cave walls and ceilings",
+        "kind": "Archaeological artifacts",
+        "readers": 13337,
+        "languages": 62
+      },
+      {
+        "title": "International Red Cross and Red Crescent Movement",
+        "about": "International humanitarian movement",
+        "kind": "Unexplained disappearances",
+        "readers": 13263,
+        "languages": 128
+      },
+      {
+        "title": "USS Scorpion (SSN-589)",
+        "about": "Skipjack-class nuclear-powered submarine",
+        "kind": "Shipwrecks in the Atlantic Ocean",
+        "readers": 13094,
+        "languages": 16
+      },
+      {
+        "title": "Double Asteroid Redirection Test",
+        "about": "2021 NASA planetary defense mission",
+        "kind": "Impact events",
+        "readers": 12633,
+        "languages": 41
+      },
+      {
+        "title": "Thule",
+        "about": "Island mentioned in Ancient Greek and Roman literature",
+        "kind": "Phantom islands",
+        "readers": 12234,
+        "languages": 38
+      },
+      {
+        "title": "Nibiru cataclysm",
+        "about": "Supposed disastrous doomsday scenario",
+        "kind": "Impact events",
+        "readers": 11746,
+        "languages": 18
+      },
+      {
+        "title": "Charon (moon)",
+        "about": "Largest natural satellite of Pluto",
+        "kind": "Unsolved problems in astronomy",
+        "readers": 11643,
+        "languages": 91
+      },
+      {
+        "title": "Liberty Island",
+        "about": "Island in New York Harbor in the US",
+        "kind": "Colossal statues",
+        "readers": 11543,
+        "languages": 55
+      },
+      {
+        "title": "HMS Ark Royal (91)",
+        "about": "1938 British aircraft carrier",
+        "kind": "Shipwrecks in the Mediterranean Sea",
+        "readers": 11052,
+        "languages": 30
+      },
+      {
+        "title": "USS Monitor",
+        "about": "First ironclad of the US Navy, 1861–1862",
+        "kind": "Shipwrecks in the Atlantic Ocean",
+        "readers": 11015,
+        "languages": 28
+      },
+      {
+        "title": "American Museum of Natural History",
+        "about": "Natural history museum in Manhattan, New York",
+        "kind": "Archaeological artifacts",
+        "readers": 10853,
+        "languages": 56
+      },
+      {
+        "title": "Obelisk",
+        "about": "Tapered four-sided stone monument",
+        "kind": "Archaeological artifacts",
+        "readers": 10692,
+        "languages": 72
+      },
+      {
+        "title": "Spirit possession",
+        "about": "Purported control of a human body by spirits, ghosts, demons",
+        "kind": "Curses",
+        "readers": 10360,
+        "languages": 32
+      },
+      {
+        "title": "4 Vesta",
+        "about": "Second largest main-belt asteroid",
+        "kind": "Unsolved problems in astronomy",
+        "readers": 10340,
+        "languages": 94
+      },
+      {
+        "title": "Mpemba effect",
+        "about": "Physical paradox of water",
+        "kind": "Unsolved problems in physics",
+        "readers": 10265,
+        "languages": 35
+      },
+      {
+        "title": "Skara Brae",
+        "about": "Neolithic archaeological site in Scotland",
+        "kind": "Megalithic monuments",
+        "readers": 10095,
+        "languages": 46
+      },
+      {
+        "title": "Superconductivity",
+        "about": "Electrical conductivity with exactly zero resistance",
+        "kind": "Unsolved problems in physics",
+        "readers": 9843,
+        "languages": 81
+      },
+      {
+        "title": "Gravitational wave",
+        "about": "Aspect of relativity in physics",
+        "kind": "Unsolved problems in physics",
+        "readers": 9843,
+        "languages": 73
+      },
+      {
+        "title": "Nefertiti Bust",
+        "about": "Ancient sculpture from Egypt",
+        "kind": "Archaeological artifacts",
+        "readers": 9601,
+        "languages": 40
+      },
+      {
+        "title": "Uffington White Horse",
+        "about": "Prehistoric carving in Uffington, England",
+        "kind": "Geoglyphs",
+        "readers": 9504,
+        "languages": 26
+      },
+      {
+        "title": "Rongorongo",
+        "about": "System of glyphs from Easter Island",
+        "kind": "Undeciphered writing systems",
+        "readers": 9467,
+        "languages": 43
+      },
+      {
+        "title": "Phaistos Disc",
+        "about": "Inscribed clay disc found in Crete, Greece",
+        "kind": "Undeciphered writing systems",
+        "readers": 9169,
+        "languages": 40
+      },
+      {
+        "title": "Shape of the universe",
+        "about": "Local and global geometry of the universe",
+        "kind": "Unsolved problems in astronomy",
+        "readers": 9059,
+        "languages": 26
+      },
+      {
+        "title": "Stele",
+        "about": "Stone or wooden slab erected as a monument",
+        "kind": "Archaeological artifacts",
+        "readers": 8993,
+        "languages": 70
+      },
+      {
+        "title": "SS America (1939)",
+        "about": "Ocean liner and cruise ship from 1940 to 1994",
+        "kind": "Shipwrecks in the Atlantic Ocean",
+        "readers": 8727,
+        "languages": 17
+      },
+      {
+        "title": "Oligocene",
+        "about": "Third epoch of the Paleogene Period",
+        "kind": "Impact events",
+        "readers": 8673,
+        "languages": 72
+      },
+      {
+        "title": "Mobile Suit Gundam Wing",
+        "about": "Japanese mecha anime series",
+        "kind": "Impact events",
+        "readers": 8497,
+        "languages": 18
+      },
+      {
+        "title": "Phantom island",
+        "about": "Island recorded on maps but proven nonexistent",
+        "kind": "Phantom islands",
+        "readers": 8478,
+        "languages": 33
+      },
+      {
+        "title": "Giant-impact hypothesis",
+        "about": "Hypothesis of the formation of the Moon",
+        "kind": "Impact events",
+        "readers": 8429,
+        "languages": 39
+      },
+      {
+        "title": "Lactose intolerance",
+        "about": "Inability to digest lactose",
+        "kind": "Mummies",
+        "readers": 8373,
+        "languages": 58
+      },
+      {
+        "title": "Impact event",
+        "about": "Collision of two astronomical objects",
+        "kind": "Impact events",
+        "readers": 8270,
+        "languages": 40
+      },
+      {
+        "title": "SS Great Britain",
+        "about": "1840s British steamship, museum ship",
+        "kind": "Shipwrecks in the Atlantic Ocean",
+        "readers": 8187,
+        "languages": 24
+      },
+      {
+        "title": "International Committee of the Red Cross",
+        "about": "Humanitarian non-governmental organization",
+        "kind": "Unexplained disappearances",
+        "readers": 8161,
+        "languages": 76
+      },
+      {
+        "title": "Megalith",
+        "about": "Large stone used to build a structure or monument",
+        "kind": "Megalithic monuments",
+        "readers": 8151,
+        "languages": 71
+      },
+      {
+        "title": "Sonoluminescence",
+        "about": "Luminescence induced by sound waves",
+        "kind": "Unsolved problems in physics",
+        "readers": 8099,
+        "languages": 35
+      },
+      {
+        "title": "Cerne Abbas Giant",
+        "about": "Hill figure near Cerne Abbas in Dorset",
+        "kind": "Geoglyphs",
+        "readers": 8022,
+        "languages": 21
+      },
+      {
+        "title": "Bell Witch",
+        "about": "Legendary 19th century haunting in Middle Tennessee",
+        "kind": "Curses",
+        "readers": 7898,
+        "languages": 12
+      },
+      {
+        "title": "Nahanni National Park Reserve",
+        "about": "National park in the Northwest Territories, Canada",
+        "kind": "Curses",
+        "readers": 7861,
+        "languages": 44
+      },
+      {
+        "title": "Christie's",
+        "about": "British auction house",
+        "kind": "Archaeological artifacts",
+        "readers": 7737,
+        "languages": 41
+      },
+      {
+        "title": "Comet Shoemaker–Levy 9",
+        "about": "Comet that collided with Jupiter",
+        "kind": "Impact events",
+        "readers": 7736,
+        "languages": 57
+      },
+      {
+        "title": "Knife",
+        "about": "Tool or weapon with a cutting edge or blade",
+        "kind": "Archaeological artifacts",
+        "readers": 7667,
+        "languages": 154
+      },
+      {
+        "title": "Plain of Jars",
+        "about": "Megalithic archaeological landscape in Laos",
+        "kind": "Megalithic monuments",
+        "readers": 7217,
+        "languages": 43
+      },
+      {
+        "title": "Lambda-CDM model",
+        "about": "Mathematical model of the Big Bang",
+        "kind": "Unsolved problems in astronomy",
+        "readers": 7205,
+        "languages": 33
+      },
+      {
+        "title": "Cosmological constant",
+        "about": "Value representing energy density of space",
+        "kind": "Unsolved problems in astronomy",
+        "readers": 6972,
+        "languages": 53
+      },
+      {
+        "title": "Olmec colossal heads",
+        "about": "Stone representations of human heads",
+        "kind": "Colossal statues",
+        "readers": 6937,
+        "languages": 15
+      },
+      {
+        "title": "HMS Endeavour",
+        "about": "18th-century Royal Navy research vessel",
+        "kind": "Shipwrecks in the Atlantic Ocean",
+        "readers": 6699,
+        "languages": 30
+      },
+      {
+        "title": "Nuragic civilization",
+        "about": "Archaeological culture in Sardinia",
+        "kind": "Megalithic monuments",
+        "readers": 6569,
+        "languages": 32
+      },
+      {
+        "title": "Little Red Dots",
+        "about": "Poorly understood class of astronomical objects",
+        "kind": "Unsolved problems in astronomy",
+        "readers": 6431,
+        "languages": 12
+      },
+      {
+        "title": "Accretion disk",
+        "about": "Structure formed by diffuse material in orbital motion around a massive central body",
+        "kind": "Unsolved problems in physics",
+        "readers": 6162,
+        "languages": 52
+      },
+      {
+        "title": "Time perception",
+        "about": "Perception of events' position in time",
+        "kind": "Unsolved problems in physics",
+        "readers": 6130,
+        "languages": 20
+      },
+      {
+        "title": "Nebra sky disc",
+        "about": "Bronze artefact, c. 1600 BC, found in Nebra, Germany",
+        "kind": "Archaeological artifacts",
+        "readers": 5928,
+        "languages": 44
+      },
+      {
+        "title": "RMS Majestic (1914)",
+        "about": "Ocean liner from 1922 to 1939",
+        "kind": "Rogue wave incidents",
+        "readers": 5790,
+        "languages": 18
+      },
+      {
+        "title": "Lindow Man",
+        "about": "Bog body of an Iron Age man found in England",
+        "kind": "Bog bodies",
+        "readers": 5615,
+        "languages": 23
+      },
+      {
+        "title": "Avebury",
+        "about": "Neolithic henge monument in Wiltshire, England",
+        "kind": "Megalithic monuments",
+        "readers": 5550,
+        "languages": 41
+      },
+      {
+        "title": "Undeciphered writing systems",
+        "about": "Writing and symbol systems without accepted decipherments",
+        "kind": "Undeciphered writing systems",
+        "readers": 5469,
+        "languages": 13
+      },
+      {
+        "title": "2 Pallas",
+        "about": "Third-largest asteroid",
+        "kind": "Unsolved problems in astronomy",
+        "readers": 5161,
+        "languages": 92
+      },
+      {
+        "title": "Magnetic monopole",
+        "about": "Hypothetical particle with one magnetic pole",
+        "kind": "Unsolved problems in physics",
+        "readers": 5073,
+        "languages": 47
+      },
+      {
+        "title": "RMS Oceanic",
+        "about": "Transatlantic ocean liner",
+        "kind": "Shipwrecks in the Atlantic Ocean",
+        "readers": 4964,
+        "languages": 15
+      },
+      {
+        "title": "Yamashita's gold",
+        "about": "Purported treasure hidden in the Philippines",
+        "kind": "Treasure troves",
+        "readers": 4895,
+        "languages": 16
+      },
+      {
+        "title": "Provenance",
+        "about": "Chronology of the ownership, custody or location of a historical object",
+        "kind": "Archaeological artifacts",
+        "readers": 4846,
+        "languages": 16
+      },
+      {
+        "title": "Spamming",
+        "about": "Unsolicited electronic messages, especially advertisements",
+        "kind": "Curses",
+        "readers": 4843,
+        "languages": 75
+      },
+      {
+        "title": "50 State quarters",
+        "about": "Series of US coins",
+        "kind": "Colossal statues",
+        "readers": 4628,
+        "languages": 17
+      },
+      {
+        "title": "Tabby's Star",
+        "about": "Star noted for unusual dimming events",
+        "kind": "Unsolved problems in astronomy",
+        "readers": 4596,
+        "languages": 34
+      },
+      {
+        "title": "Beale ciphers",
+        "about": "Set of three ciphertexts",
+        "kind": "Undeciphered historical codes and ciphers",
+        "readers": 4579,
+        "languages": 13
+      },
+      {
+        "title": "Los Angeles County Museum of Art",
+        "about": "Art museum in California, United States",
+        "kind": "Archaeological artifacts",
+        "readers": 4553,
+        "languages": 30
+      },
+      {
+        "title": "Gwalior Fort",
+        "about": "Fort in Madhya Pradesh, India",
+        "kind": "Colossal statues",
+        "readers": 4550,
+        "languages": 23
+      },
+      {
+        "title": "Hurricane Ivan",
+        "about": "Category 5 Atlantic hurricane in 2004",
+        "kind": "Rogue wave incidents",
+        "readers": 4531,
+        "languages": 22
+      },
+      {
+        "title": "Earthquake light",
+        "about": "Reported luminous phenomenon associated with earthquakes",
+        "kind": "Atmospheric ghost lights",
+        "readers": 4461,
+        "languages": 21
+      },
+      {
+        "title": "Axion",
+        "about": "Hypothetical elementary particle",
+        "kind": "Unsolved problems in astronomy",
+        "readers": 4418,
+        "languages": 32
+      },
+      {
+        "title": "Impact crater",
+        "about": "Circular depression in a solid astronomical body formed by the impact of a smaller object",
+        "kind": "Impact events",
+        "readers": 4244,
+        "languages": 72
+      },
+      {
+        "title": "Pytheas",
+        "about": "Ancient Greek geographer (born ca. 350 BC)",
+        "kind": "Phantom islands",
+        "readers": 4187,
+        "languages": 57
+      },
+      {
+        "title": "Asteroid impact avoidance",
+        "about": "Methods to prevent destructive asteroid hits",
+        "kind": "Impact events",
+        "readers": 3897,
+        "languages": 19
+      },
+      {
+        "title": "Presidential dollar coins",
+        "about": "Series of circulating commemorative dollar coins",
+        "kind": "Colossal statues",
+        "readers": 3858,
+        "languages": 13
+      },
+      {
+        "title": "Colony collapse disorder",
+        "about": "Aspect of apiculture",
+        "kind": "Unexplained disappearances",
+        "readers": 3803,
+        "languages": 34
+      },
+      {
+        "title": "Museum of Fine Arts, Boston",
+        "about": "Art museum in Boston, Massachusetts",
+        "kind": "Archaeological artifacts",
+        "readers": 3793,
+        "languages": 43
+      },
+      {
+        "title": "Strangelet",
+        "about": "Type of hypothetical particle",
+        "kind": "Unsolved problems in astronomy",
+        "readers": 3757,
+        "languages": 15
+      },
+      {
+        "title": "Modified Newtonian dynamics",
+        "about": "Hypothesis proposing a modification of Newton's laws",
+        "kind": "Unsolved problems in astronomy",
+        "readers": 3586,
+        "languages": 25
+      },
+      {
+        "title": "German submarine U-96 (1940)",
+        "about": "German World War II submarine",
+        "kind": "Shipwrecks in the Atlantic Ocean",
+        "readers": 3558,
+        "languages": 21
+      },
+      {
+        "title": "High-temperature superconductivity",
+        "about": "Superconductive behavior at temperatures much higher than absolute zero",
+        "kind": "Unsolved problems in physics",
+        "readers": 3533,
+        "languages": 32
+      },
+      {
+        "title": "Antillia",
+        "about": "15th-century phantom island",
+        "kind": "Phantom islands",
+        "readers": 3496,
+        "languages": 20
+      },
+      {
+        "title": "Gundestrup cauldron",
+        "about": "Silver cauldron from Denmark dating to 200 BC to 300 AD",
+        "kind": "Treasure troves",
+        "readers": 3470,
+        "languages": 32
+      },
+      {
+        "title": "Solar corona",
+        "about": "Outermost layer of the Sun's atmosphere",
+        "kind": "Unsolved problems in astronomy",
+        "readers": 3109,
+        "languages": 68
+      },
+      {
+        "title": "Euclid (space telescope)",
+        "about": "European visible and near-infrared space observatory, launched in 2023",
+        "kind": "Unsolved problems in astronomy",
+        "readers": 3050,
+        "languages": 31
+      },
+      {
+        "title": "10 Hygiea",
+        "about": "Fourth-largest asteroid",
+        "kind": "Unsolved problems in astronomy",
+        "readers": 3035,
+        "languages": 79
+      },
+      {
+        "title": "Physics beyond the Standard Model",
+        "about": "Theories trying to extend known physics",
+        "kind": "Unsolved problems in physics",
+        "readers": 2983,
+        "languages": 16
+      },
+      {
+        "title": "Dynamo theory",
+        "about": "Mechanism by which a celestial body generates a magnetic field",
+        "kind": "Unsolved problems in physics",
+        "readers": 2969,
+        "languages": 23
+      },
+      {
+        "title": "120347 Salacia",
+        "about": "Possible dwarf planet",
+        "kind": "Unsolved problems in astronomy",
+        "readers": 2770,
+        "languages": 37
+      },
+      {
+        "title": "German submarine U-47 (1938)",
+        "about": "World War II German submarine",
+        "kind": "Missing ships",
+        "readers": 2756,
+        "languages": 29
+      },
+      {
+        "title": "Fast radio burst",
+        "about": "Astronomical high energy transient pulse",
+        "kind": "Unsolved problems in astronomy",
+        "readers": 2616,
+        "languages": 27
+      },
+      {
+        "title": "Amélie of Leuchtenberg",
+        "about": "Empress of Brazil from 1829 to 1831",
+        "kind": "Mummies",
+        "readers": 2574,
+        "languages": 32
+      },
+      {
+        "title": "Italia (airship)",
+        "about": "Semi-rigid airship",
+        "kind": "Missing aircraft",
+        "readers": 2515,
+        "languages": 16
+      }
+    ],
     "science-universe": [],
     "real-stories-events": [],
     "business-billionaires": [],
     "hidden-world-geography": []
   },
   "collected": {
-    "history-civilizations": "2026-12-25T19:54:03.985258+00:00"
+    "history-civilizations": "2026-12-25T19:54:03.985258+00:00",
+    "mystery-unsolved": "2026-12-25T20:08:44.914775+00:00"
   }
 }
