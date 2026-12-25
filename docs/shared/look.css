@@ -1,0 +1,85 @@
+/* The studio's look, shared by both dashboards. Three colours only: white, chocolate and a brighter chocolate.
+   Surfaces are moulded like chocolate pieces: light on the top edge, a thick dark side below. */
+:root:root:root{--choco:#3b2115;--bright:#7a4526;--side:#24120a;color-scheme:dark;
+ --bg:var(--choco);--s1:var(--bright);--s2:rgba(255,255,255,.12);--s3:rgba(255,255,255,.24);--bg2:var(--choco);--hover:rgba(255,255,255,.1);--stroke:rgba(255,255,255,.2);
+ --ink:#fff;--soft:rgba(255,255,255,.86);--mute:rgba(255,255,255,.78);--chipOn:#fff;--chipOnInk:var(--choco);--mint:#fff;--lav:#fff;--pink:#fff;--yel:#fff;--sky:#fff;--acc:#fff;--a1:#fff;--a2:#fff;--a3:#fff;
+ --sf:var(--bright);--sf2:rgba(255,255,255,.12);--bd:rgba(255,255,255,.22);--tx:#fff;--mu:rgba(255,255,255,.86);--ac:#fff;--on:var(--choco);--ok:#fff;--wa:#fff;--ba:#fff;
+ --piece:inset 0 1px 0 rgba(255,255,255,.34),inset 0 -1px 0 rgba(0,0,0,.25),0 6px 0 var(--side),0 18px 28px rgba(20,8,3,.4);
+ --display:"Fredoka","Nunito",system-ui,sans-serif;--text:"Nunito","Noto Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+html{background:var(--choco)}
+body,button,input,select,textarea,.btn,#gate,#studioChooser,.side button,.slicer button,.tools a,.tools button,.dock a,.vs,.kind,.ytl{font-family:var(--text)!important}
+h1,h2,h3,h4,h5,.logo,.live-n,.kpi b,.mini b,.dbox .n,.bignum,.nums strong,.bacc .num b,.vt b,.gl,.btn,.dock a,#sc-open{font-family:var(--display)!important;letter-spacing:0!important}
+.ur{font-family:"Noto Nastaliq Urdu","Jameel Noori Nastaleeq","Noto Naskh Arabic",serif!important}
+body{background:var(--choco);color:#fff}
+::selection{background:#fff;color:var(--choco)}
+select option{background:#fff;color:var(--choco)}
+
+/* moulded pieces */
+.card:not(.c-main):not(.c-short),.box,.nums button.box{background:var(--bright);border:0;border-radius:18px;box-shadow:var(--piece)}
+.kpi,.dbox,.ttgrid a,.linkg a,.castg div,.gen div,.bacc .num div{border-radius:14px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 3px 0 rgba(36,18,10,.55)}
+.player,.fr,.thumb{box-shadow:0 6px 0 var(--side),0 16px 26px rgba(20,8,3,.4)}.card .fr{box-shadow:none}
+.btn,.editbtn,.tools a,.tools button,.ytl,.dock a,.ed .row button,.set button,.sayact button,.chlink button,.bacc .more{box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 4px 0 var(--side);transition:transform .12s,box-shadow .12s}
+.btn.pr,.dock .ok,.go{background:#fff!important;color:var(--choco)!important}
+.btn:active,.editbtn:active,.tools a:active,.tools button:active,.dock a:active,.nums button:active,.bacc .more:active,#sc-open:active{transform:translateY(4px);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 0 0 var(--side)}
+.btn[disabled]{box-shadow:none;transform:none}
+dialog,dialog.ed,.tmenu,.dock{background:var(--choco);box-shadow:0 0 0 1px rgba(255,255,255,.2),0 8px 0 var(--side),0 30px 60px rgba(0,0,0,.5)}
+.themebtn{box-shadow:none}
+
+/* three colours: white marks instead of the old red, green and blue ones */
+.logo .mk,.kind.s,#gate .gl b{background:#fff}.logo .mk b,.kind.s,#gate .gl b{color:var(--choco)}
+.ytd,.fbdot,.ttd{background:#fff;color:var(--choco);box-shadow:none}.ytd:after{border-left-color:var(--choco)}.ttd:after{color:var(--choco);text-shadow:none}
+.side button[aria-current=page] .ytd,.slicer [aria-selected=true] .ytd,.side button[aria-current=page] .ttd,.slicer [aria-selected=true] .ttd,.side button[aria-current=page] .fbdot,.slicer [aria-selected=true] .fbdot{background:var(--choco);color:#fff}
+.side button[aria-current=page] .ytd:after,.slicer [aria-selected=true] .ytd:after{border-left-color:#fff}.side button[aria-current=page] .ttd:after,.slicer [aria-selected=true] .ttd:after{color:#fff}
+.live i,.status i,.side .bdg{background:#fff!important}.delta,.vs,.vs.public,.vs.sched,.vs.bad,:root .vs{background:rgba(255,255,255,.16)!important;color:#fff!important}.vs.bad{outline:1px solid #fff}
+.up,.down{color:#fff!important}.alert,.alert.ok,.alert.info,.plan li.bad{background:rgba(255,255,255,.12);border-left-color:#fff}.sched .t{background:var(--choco)}.gbar .b i{background:#fff}.mic.on{background:#fff;color:var(--choco)}
+.side button[aria-current=page],.side button[aria-current=page]:hover,.slicer button[aria-selected=true]:hover{background:#fff!important;color:var(--choco)!important}
+.bad{font-weight:700}.wait{border-color:#fff}
+::placeholder{color:rgba(255,255,255,.8);opacity:1}
+.btn{font-weight:600}
+input:focus,textarea:focus,select:focus{border-color:#fff!important}
+#navSubs{box-shadow:none}
+/* the old colour choices are replaced by the one studio look; this menu keeps Logout */
+.tmenu h4,#modeSeg,#accSw{display:none!important}.tmenu #logoutBtn{margin-top:0!important}.tmenu{width:200px}
+
+/* ---------- sign in and studio choice ---------- */
+#gate,.lw{overflow:hidden;background:radial-gradient(120% 90% at 50% 0,var(--bright),var(--choco) 70%)!important;color:#fff;perspective:1100px}
+.lw{position:relative}
+#gate form,.lw .lc{position:relative;z-index:1;background:var(--choco)!important;border:0!important;border-radius:26px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 0 0 1px rgba(255,255,255,.12),0 10px 0 var(--side),0 40px 70px rgba(15,6,2,.55)!important;padding:32px 26px!important;font-family:var(--text)}
+#gate h2,.lw h2{font:600 2rem/1.1 var(--display)!important;margin:0 0 6px}
+#gate .gl{font:600 1.25rem/1 var(--display)!important}#gate .gl span{color:#fff!important}
+#gate p,#gate label,#gate .show,.lw .mu{color:rgba(255,255,255,.88)!important}#gate label{font-size:.9rem!important}#gate p{font-size:1rem}
+#gate input:not([type=checkbox]),.lw .in1{background:var(--bright)!important;border:1px solid rgba(255,255,255,.3)!important;border-radius:14px!important;color:#fff!important;min-height:50px;box-shadow:inset 0 3px 6px rgba(20,8,3,.4)}
+#gate input::placeholder,.lw .in1::placeholder{color:rgba(255,255,255,.8)}
+#gate input[type=checkbox]{color-scheme:light;accent-color:var(--bright);width:20px!important;height:20px}
+#gate button,.lw .btn{height:52px!important;border-radius:16px!important;background:#fff!important;color:var(--choco)!important;font:600 1.1rem var(--display)!important;box-shadow:0 6px 0 var(--side);transition:transform .12s,box-shadow .12s}
+#gate button:active,.lw .btn:active{transform:translateY(6px);box-shadow:0 0 0 var(--side)}
+#gate .err,.lw .bad{color:#fff!important;font-weight:700}
+.bar3d{position:absolute;left:50%;top:50%;width:max(130vw,900px);aspect-ratio:7/6;margin:calc(max(130vw,900px)*-.43) 0 0 calc(max(130vw,900px)*-.5);display:grid;grid-template-columns:repeat(7,1fr);gap:1.1%;pointer-events:none;transform:rotateX(52deg) rotateZ(-28deg);transform-style:preserve-3d}
+.bar3d i{border-radius:9%;background:var(--bright);border:clamp(8px,1.6vw,18px) solid;border-color:#8a5130 #5c3019 #45220f #8a5130;box-shadow:0 10px 0 var(--side)}
+
+#studioChooser{overflow:auto;background:radial-gradient(120% 90% at 50% 0,var(--bright),var(--choco) 70%)!important;perspective:1200px}
+.pick{position:relative;z-index:1;width:min(760px,100%);text-align:center}
+.pick h2{font:600 clamp(1.8rem,6vw,2.6rem)/1.1 var(--display);margin:0 0 8px}.pick>p{margin:0 0 28px;font-size:1.05rem}
+.doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:24px;perspective:1000px}
+.door{display:grid;justify-items:center;gap:6px;padding:28px 20px 26px;border:0;border-radius:26px;background:var(--bright);color:#fff;text-decoration:none;cursor:pointer;font:400 1rem/1.4 var(--text);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 10px 0 var(--side),0 34px 50px rgba(15,6,2,.5);transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
+.door strong{font:600 1.55rem/1.2 var(--display)}.door svg{width:104px;height:104px;margin-bottom:6px}
+.door:focus-visible,#gate button:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.opener{position:fixed;z-index:950;background:var(--bright);border-radius:26px;box-shadow:inset 0 1px 0 rgba(255,255,255,.4);transform-origin:center;pointer-events:none}
+
+.opener-name{position:fixed;inset:0;z-index:951;display:grid;place-items:center;color:#fff;font:600 clamp(2rem,8vw,3.4rem)/1.1 var(--display);text-align:center;pointer-events:none}
+
+/* ---------- movement; switched off for people who ask their phone for less of it ---------- */
+@media (prefers-reduced-motion:no-preference){
+ @keyframes piece{0%,70%,100%{transform:translateZ(0)}35%{transform:translateZ(46px)}}
+ .bar3d i{animation:piece 7s ease-in-out infinite;animation-delay:calc(var(--n)*.16s)}
+ @keyframes land{from{opacity:0;transform:translateY(60px) rotateX(-24deg) scale(.94)}}
+ #gate form,.lw .lc,.pick h2,.pick>p,.door{animation:land .7s cubic-bezier(.2,.9,.25,1.15) backwards}.door:nth-child(1){animation-delay:.12s}.door:nth-child(2){animation-delay:.24s}
+ @keyframes shake{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}.shake{animation:shake .4s!important}
+ @keyframes turn{to{transform:rotate(360deg)}}@keyframes hop{0%,60%,100%{transform:none}30%{transform:translateY(-7px) rotate(-4deg)}}
+ .door .orbit{transform-origin:52px 52px;animation:turn 14s linear infinite}.door .hop{transform-origin:52px 60px;animation:hop 3s ease-in-out infinite}
+ @keyframes rise{from{opacity:0;transform:perspective(900px) translateY(34px) rotateX(-16deg)}}
+ .enter>*,.enter .grid>*,.enter .nums>*,.enter .bacc>*{animation:rise .55s cubic-bezier(.2,.85,.25,1.1) backwards}
+ .enter>:nth-child(2),.enter .grid>:nth-child(2),.enter .nums>:nth-child(2),.enter .bacc>:nth-child(2){animation-delay:.07s}.enter>:nth-child(3),.enter .grid>:nth-child(3),.enter .nums>:nth-child(3),.enter .bacc>:nth-child(3){animation-delay:.14s}.enter>:nth-child(n+4),.enter .grid>:nth-child(n+4),.enter .nums>:nth-child(4),.enter .bacc>:nth-child(n+4){animation-delay:.21s}
+ .tilt{transition:transform .2s ease-out}
+}
+@media (hover:hover){.door:hover{transform:translateY(-6px) rotateX(6deg)}}

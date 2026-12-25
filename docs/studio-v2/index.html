@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101418">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#3b2115">
 <title>Documentary Studio</title>
 <style>
 :root{--bg:#101418;--sf:#181e24;--sf2:#212931;--bd:#313b45;--tx:#eef1f3;--mu:#a3afb9;--ac:#f0b95a;--on:#231803;--ok:#6ed3a0;--wa:#f0b95a;--ba:#ff9b8e}
@@ -24,6 +24,7 @@ details{border-top:1px solid var(--bd);padding-top:10px}summary{cursor:pointer;m
 dialog{border:1px solid var(--bd);border-radius:16px;background:var(--sf);color:var(--tx);padding:22px;width:min(92vw,480px)}dialog::backdrop{background:rgba(0,0,0,.65)}dialog form{display:grid;gap:14px}
 .lw{min-height:100vh;display:grid;place-items:center;padding:16px}.lc{width:100%;max-width:400px;display:grid;gap:12px}
 </style>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400..700&family=Nunito:wght@400..800&display=swap" rel="stylesheet"><link rel="stylesheet" href="../shared/look.css"><script src="../shared/look.js" defer></script>
 </head>
 <body>
 <section id="lv" class="lw"><div class="box lc">
@@ -111,7 +112,7 @@ function card(i){
 ${last?`<p class="sm mu">Last decision: ${esc(({approve:"Approved",reject:"Rejected",request_revision:"Revision requested"})[last.action]||last.action)}, ${day(last.timestamp)}${last.notes?`. “${esc(last.notes)}”`:""}</p>`:""}
 ${i.status==="ready_for_review"&&r.length?`<p class="bad sm">Cannot be approved: ${r.map(x=>WHY[x]||x).join(", ")}.</p>`:""}${posts(i)}${act}
 <details><summary>Sources and facts (${(i.sources||[]).length})</summary><ul>${(i.sources||[]).map(x=>`<li><a href="${url(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a></li>`).join("")}</ul>${(i.facts||[]).length?`<ul>${i.facts.map(f=>`<li>${esc(f.claim)} <span class="${f.status==="established"?"ok":"wa"}">(${esc(f.status)})</span></li>`).join("")}</ul>`:""}</details>
-<details><summary>Title, description and hashtags</summary><p class="seo"><strong>${esc(y.title||"")}</strong>\n\n${esc(y.description||y.caption||"")}</p></details>
+<details><summary>Search (SEO)${((i.seo||{}).checks||[]).length?`: ${i.seo.checks.filter(c=>c.passed).length} of ${i.seo.checks.length} rules met`:""}</summary>${((i.seo||{}).checks||[]).length?`<ul>${i.seo.checks.map(c=>`<li class="${c.passed?"":"wa"}">${c.passed?"✓":"!"} ${esc(c.name)}</li>`).join("")}</ul>`:""}${((i.seo||{}).searches||[]).length?`<p class="sm mu">Real YouTube searches used: ${i.seo.searches.map(esc).join(", ")}</p>`:""}<p class="seo"><strong>${esc(y.title||"")}</strong>\n\n${esc(y.description||y.caption||"")}</p>${(y.tags||[]).length?`<p class="sm mu">Tags: ${y.tags.map(esc).join(", ")}</p>`:""}</details>
 <details><summary>Quality checks and subtitle files</summary><ul>${checks.map(c=>`<li class="${c.passed?"":c.severity==="error"?"bad":"wa"}">${c.passed?"✓":c.severity==="error"?"✕":"!"} ${esc(c.name.replace(/_/g," "))}: <span class="mu">${esc(c.detail)}</span></li>`).join("")}</ul><p class="row sm">${Object.entries(subs).map(([k,u])=>`<a href="${url(u)}" target="_blank" rel="noopener">${esc(k.replace("_"," ").toUpperCase())}</a>`).join("")}</p></details></div></article>`}
 
 /* Test videos are only for watching: they are not in the review queue and have no decision buttons. */

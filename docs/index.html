@@ -19,10 +19,10 @@ try{if(localStorage.getItem("bt-auth")===BT_AUTH.hash||sessionStorage.getItem("b
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0f0f0f">
+<meta name="theme-color" content="#3b2115">
 <title>Bubu Toons Studio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400..700&family=Nunito:wght@400..800&display=swap" rel="stylesheet">
 <style>
 /* YouTube-home style studio: flat surfaces, Roboto, guide sidebar, chips, video grid. Crisp on phones and 4K. */
 :root{
@@ -320,6 +320,7 @@ html.mini .side .bdg{position:absolute;margin:0;transform:translate(10px,-16px)}
 @media (max-width:420px){.dock{grid-template-columns:1fr 1fr}.dock .ok{grid-column:1/-1}}
 </style>
 <script>try{if(localStorage.getItem("bt-guide")==="mini")document.documentElement.classList.add("mini");const t=localStorage.getItem("bt-theme"),a=localStorage.getItem("bt-accent");if(t&&t!=="auto")document.documentElement.dataset.theme=t;if(a&&a!=="bubu")document.documentElement.dataset.accent=a}catch(e){}</script>
+<link rel="stylesheet" href="shared/look.css"><script src="shared/look.js" defer></script>
 </head>
 <body>
 <div id="gate"><form id="gateF" autocomplete="on">
@@ -342,18 +343,18 @@ html.mini .side .bdg{position:absolute;margin:0;transform:translate(10px,-16px)}
    if(h===BT_AUTH.hash){try{if(document.getElementById("gR").checked)localStorage.setItem("bt-auth",h);else{localStorage.removeItem("bt-auth");sessionStorage.setItem("bt-auth",h)}}catch(_){}document.documentElement.classList.add("authok")}
    else er.textContent="Wrong email or password."}catch(x){er.textContent="Could not sign in: "+x.message}
   bt.textContent="Login"}})();</script>
-<div id="studioChooser" style="display:none;position:fixed;inset:0;z-index:900;background:rgba(15,15,15,.97);place-items:center;padding:20px;font-family:Roboto,system-ui,sans-serif;color:#f1f1f1;">
-  <div style="width:min(680px,100%);text-align:center;">
-    <h2 style="margin:0 0 8px;font-size:26px;">Welcome back — Select Studio</h2>
-    <p style="margin:0 0 24px;color:#aaa;">Jis studio par kaam karna hai usay open karein:</p>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;">
-      <button type="button" id="pickCartoon" style="padding:28px 20px;border-radius:16px;border:1px solid rgba(255,255,255,.15);background:#181818;color:#f1f1f1;cursor:pointer;text-align:left;">
-        <div style="font-size:22px;font-weight:700;margin-bottom:6px;color:#ff4e86;">Cartoon Studio</div>
-        <div style="color:#aaa;font-size:13px;">Bubu Toons daily videos, Shorts, TikTok &amp; approvals</div>
+<div id="studioChooser" style="display:none;position:fixed;inset:0;z-index:900;place-items:center;padding:24px 20px;color:#fff">
+  <div class="pick">
+    <h2>Choose your studio</h2>
+    <p>Jis studio par kaam karna hai, us par click karein.</p>
+    <div class="doors">
+      <button type="button" class="door" id="pickCartoon">
+        <svg viewBox="0 0 104 104" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" aria-hidden="true"><g class="hop"><circle cx="52" cy="56" r="34"/><circle cx="26" cy="24" r="12"/><circle cx="78" cy="24" r="12"/><path d="M40 66q12 11 24 0"/><path d="M41 50v3M63 50v3" stroke-width="7"/></g></svg>
+        <strong>Cartoon Studio</strong><span>Bubu Toons videos, Shorts and all accounts</span>
       </button>
-      <a href="studio-v2/" style="padding:28px 20px;border-radius:16px;border:1px solid rgba(56,189,248,.4);background:#0f172a;color:#f1f1f1;text-decoration:none;text-align:left;display:block;">
-        <div style="font-size:22px;font-weight:700;margin-bottom:6px;color:#38bdf8;">Documentary Studio</div>
-        <div style="color:#cbd5e1;font-size:13px;">Daily 3m 30s Urdu documentaries, live review queue &amp; MP4 player</div>
+      <a class="door" id="pickDocumentary" href="studio-v2/">
+        <svg viewBox="0 0 104 104" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" aria-hidden="true"><circle cx="52" cy="52" r="28"/><path d="M24 52h56M52 24c-16 16-16 40 0 56M52 24c16 16 16 40 0 56"/><g class="orbit"><circle cx="52" cy="52" r="44" stroke-width="2.5" stroke-dasharray="4 11"/><circle cx="96" cy="52" r="5" fill="#fff" stroke="none"/></g></svg>
+        <strong>Documentary Studio</strong><span>Daily Urdu documentaries, Shorts and all accounts</span>
       </a>
     </div>
   </div>
@@ -364,7 +365,10 @@ html.mini .side .bdg{position:absolute;margin:0;transform:translate(10px,-16px)}
   const q=new URLSearchParams(location.search),el=document.getElementById("studioChooser"),inside=()=>document.documentElement.classList.contains("authok");
   let picked=inside()&&!q.has("studios")&&(location.hash.length>1||q.get("open")==="cartoon");
   const show=()=>{if(!inside())picked=false;el.style.display=inside()&&!picked?"grid":"none"};
-  document.getElementById("pickCartoon").onclick=()=>{picked=true;show();history.replaceState(null,"",location.pathname+(location.hash||"#home"))};
+  const look=(card,name,then)=>window.StudioLook?StudioLook.open(card,name,then):then(()=>{});let opening=false;
+  document.getElementById("pickCartoon").onclick=e=>{if(opening)return;opening=true;look(e.currentTarget,"Cartoon Studio",done=>{opening=false;picked=true;show();history.replaceState(null,"",location.pathname+(location.hash||"#home"));done();if(window.StudioLook)StudioLook.enter()})};
+  document.getElementById("pickDocumentary").onclick=e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();if(opening)return;opening=true;const to=e.currentTarget.href;look(e.currentTarget,"Documentary Studio",()=>{try{sessionStorage.setItem("bt-opening","1")}catch(x){}location.href=to})};
+  addEventListener("pageshow",e=>{if(e.persisted){opening=false;document.querySelectorAll(".opener").forEach(x=>x.remove())}});
   window.chooseStudio=()=>{picked=false;show();document.getElementById("pickCartoon").focus()};
   show();new MutationObserver(show).observe(document.documentElement,{attributes:true,attributeFilter:["class"]});
 })();</script>
@@ -373,7 +377,7 @@ html.mini .side .bdg{position:absolute;margin:0;transform:translate(10px,-16px)}
 
 <nav><div class="wrap navwrap"><div class="navin">
  <div class="logo"><button type="button" class="hamb" id="hamb" aria-label="Menu"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg></button><span class="mk"><b>B</b></span><span id="brandName">Bubu Toons</span><sup>Studio</sup><span class="live"><i></i><span>Live</span></span></div>
- <div class="navlinks"><span class="navsubs p-yt" id="navSubs" hidden>👥 <span id="navSubsN">0</span></span><button type="button" onclick="chooseStudio()" style="color:var(--ink);background:none;cursor:pointer;font-family:inherit;white-space:nowrap;border:1px solid var(--stroke);border-radius:18px;padding:7px 12px;font-size:12px;font-weight:600"><span class="hide">Switch </span>Studios</button><a href="test-videos.html" style="color:var(--ink);text-decoration:none;border:1px solid var(--stroke);border-radius:18px;padding:7px 12px;font-size:12px;font-weight:600;white-space:nowrap">Test<span class="hide"> Run</span> Videos</a><span id="links" style="display:contents"></span><button class="btn themebtn" id="themeBtn" aria-label="Change theme" aria-expanded="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 000 18c.83 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-.99 0-.83.67-1.5 1.5-1.5H16c2.76 0 5-2.24 5-5 0-4.42-4.03-8-9-8zm-5.5 9a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm3-4a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm5 0a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm3 4a1.5 1.5 0 110-3 1.5 1.5 0 010 3z"/></svg></button><img class="avatar" src="cast/reference_official.png" alt=""></div>
+ <div class="navlinks"><span class="navsubs p-yt" id="navSubs" hidden>👥 <span id="navSubsN">0</span></span><button type="button" onclick="chooseStudio()" style="color:var(--ink);background:none;cursor:pointer;font-family:inherit;white-space:nowrap;border:1px solid var(--stroke);border-radius:18px;padding:7px 12px;font-size:12px;font-weight:600"><span class="hide">Switch </span>Studios</button><a href="test-videos.html" style="color:var(--ink);text-decoration:none;border:1px solid var(--stroke);border-radius:18px;padding:7px 12px;font-size:12px;font-weight:600;white-space:nowrap">Test<span class="hide"> Run</span> Videos</a><span id="links" style="display:contents"></span><button class="btn themebtn" id="themeBtn" aria-label="Logout menu" aria-expanded="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 7l-1.4 1.4 2.6 2.6H8v2h10.2l-2.6 2.6L17 17l5-5-5-5zM4 5h8V3H4a2 2 0 00-2 2v14a2 2 0 002 2h8v-2H4V5z"/></svg></button><img class="avatar" src="cast/reference_official.png" alt=""></div>
 </div>
 <div class="tmenu" id="tmenu" hidden>
  <h4>Mode</h4>
