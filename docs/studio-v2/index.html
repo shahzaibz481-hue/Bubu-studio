@@ -181,7 +181,7 @@ video{width:100%;background:#000;border-radius:10px;max-height:390px}.thumb{widt
    const data=await r.json();if(!Array.isArray(data))throw new Error("Review queue format is invalid.");
    rows=data;el("countAll").textContent=rows.length;
    el("countReady").textContent=rows.filter(isEligible).length;
-   el("countBlocked").textContent=rows.filter(x=>x.status==="ready_for_review"&&!isEligible(x)).length;
+   el("countBlocked").textContent=rows.filter(x=>["ready_for_review","qc_failed"].includes(x.status)&&!isEligible(x)).length;
    el("refreshed").textContent=new Date().toLocaleTimeString();
    render();
   }catch(e){el("queue").replaceChildren(node("div","empty","Could not load the production queue: "+e.message))}
