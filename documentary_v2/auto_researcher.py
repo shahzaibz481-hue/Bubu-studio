@@ -144,19 +144,23 @@ def build_topic_pack_from_article(article: dict[str, Any], category_slug: str, *
     A topic is rejected if the source extract cannot support a genuinely long-form script.
     """
     sentences = _split_clean_sentences(article["extract"])
+    # Build narration-sized sections rather than 400+ character blocks.
+    # Wikipedia extracts often contain enough verified material for 16 chapters,
+    # but the old 420-character threshold collapsed them into too few sections.
     chunks: list[str] = []
     current = ""
     for sentence in sentences:
         candidate = (current + " " + sentence).strip()
-        if len(candidate) > 420 and current:
+        if len(candidate) > 255 and current:
             chunks.append(current)
             current = sentence
         else:
             current = candidate
     if current:
         chunks.append(current)
-    chunks = [x for x in chunks if len(x) >= 180]
+    chunks = [x for x in chunks if len(x) >= 135]
     if len(chunks) < 16:
+        print(f"[research] Rejected {article.get('title', 'unknown')}: only {len(chunks)} substantive narration sections (need 16).")
         return None
     chunks = chunks[:18]
     timeline = _extract_timeline_points(article["extract"], article["title"])
@@ -172,7 +176,16 @@ def build_topic_pack_from_article(article: dict[str, Any], category_slug: str, *
                 if fact not in numeric_facts:
                     numeric_facts.append(fact)
     sources = article.get("sources", [])
-    if len(sources) < 2 or not any(urlparse(x.get("url", "")).netloc.lower().endswith(TRUSTED_SOURCE_DOMAINS) for x in sources[1:]):
+    trusted_source_count = sum(
+        1 for source in sources[1:]
+        if any(
+            urlparse(source.get("url", "")).netloc.lower().split(":")[0] == domain
+            or urlparse(source.get("url", "")).netloc.lower().split(":")[0].endswith("." + domain)
+            for domain in TRUSTED_SOURCE_DOMAINS
+        )
+    )
+    if len(sources) < 2 or trusted_source_count < 1:
+        print(f"[research] Rejected {article.get('title', 'unknown')}: no independently linked trusted external source (found {trusted_source_count}).")
         return None
     if len(timeline) < 4 or len(numeric_facts) < 4:
         return None
