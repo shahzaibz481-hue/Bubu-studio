@@ -61,7 +61,10 @@ class StrictQCAndApprovalTests(unittest.TestCase):
         article = {
             "title": "Test Historical Engineering",
             "url": "https://en.wikipedia.org/wiki/Test_Historical_Engineering",
-            "britannica_search_url": "https://www.britannica.com/search?query=Test",
+            "sources": [
+                {"title": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Test_Historical_Engineering"},
+                {"title": "UNESCO", "url": "https://whc.unesco.org/en/list/123/"},
+            ],
             "extract": " ".join(sentences),
         }
         pack = build_topic_pack_from_article(article, "history-civilizations", translate_online=False)
