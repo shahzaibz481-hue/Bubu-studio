@@ -6,11 +6,11 @@ import json
 import os
 import tempfile
 import unittest
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from unittest.mock import patch
 
-from documentary_v2 import auto_producer as A, packs, research as R, script_writer as W, storyboard as B
+from documentary_v2 import auto_producer as A, packs, parts as T, research as R, script_writer as W, storyboard as B
 from documentary_v2.episode_planner import plan_documentary_episodes
 from documentary_v2.weekly_planner import WeeklyPlanner
 
@@ -26,7 +26,7 @@ def fake_voice(words_per_second):
 class Scripts(unittest.TestCase):
     def test_every_saved_script_is_valid_and_unique(self):
         self.assertGreaterEqual(len(PACKS), 2)
-        for p in PACKS: self.assertEqual(packs.validate(p), [], p["id"]); self.assertEqual(len(p["shorts"]), 5); self.assertIsNone(packs.duplicate_reason(p, PACKS, []))
+        for p in PACKS: self.assertEqual(packs.validate(p), [], p["id"]); self.assertEqual(len(p["shorts"]), 2); self.assertIsNone(packs.duplicate_reason(p, PACKS, []))
 
     def test_duplicates_are_refused(self):
         p = copy.deepcopy(PACKS[0]); p["id"] = "copy"; self.assertIn("same title", packs.duplicate_reason(p, PACKS, [])); p["title_en"] = "Something Else Entirely"; self.assertIn("too similar", packs.duplicate_reason(p, PACKS, []))
@@ -42,18 +42,26 @@ class Scripts(unittest.TestCase):
 
 class Storyboard(unittest.TestCase):
     def test_every_film_and_short_meets_its_length_at_any_natural_voice_speed(self):
-        for speed in (2.8, 3.1, 3.4):
+        for speed in (2.7, 2.9, 3.2):
             for p in PACKS:
                 with tempfile.TemporaryDirectory() as t: plans = A.storyboard_all(p, Path(t), fake_voice(speed))
-                self.assertEqual([v["mode"] for v in plans], ["main"] + ["short"] * 5)
+                self.assertEqual([v["mode"] for v in plans], ["main"] + ["short"] * 2)
                 for v in plans:
                     self.assertTrue((180 <= v["duration"] <= 240) if v["mode"] == "main" else (30 <= v["duration"] <= 60), (speed, v["id"], v["duration"])); self.assertEqual(sum(s["frames"] for s in v["shots"]), v["frames"]); self.assertTrue(all(s["frames"] >= 48 for s in v["shots"]))
                     for a, b in zip(v["cues"], v["cues"][1:]): self.assertLessEqual(a["end"], b["start"] + 1e-6)
-                    self.assertEqual(" ".join(c["text"] for c in v["cues"]).split(), " ".join(x["ur"] for x in v["lines"]).split())
+                    self.assertEqual(" ".join(c["text"] for c in v["cues"]).split(), " ".join(x["en"] for x in v["lines"]).split())
 
     def test_subtitles_in_three_languages(self):
         with tempfile.TemporaryDirectory() as t:
             v = A.storyboard_all(PACKS[0], Path(t), fake_voice(3.1))[1]; f = B.write_subtitles(v, Path(t)); self.assertEqual(set(f), {"ur_srt", "ur_vtt", "en_vtt", "hi_vtt"}); self.assertTrue(f["ur_vtt"].read_text(encoding="utf-8").startswith("WEBVTT\n\n00:00:00.120 --> ")); self.assertIn("1\n00:00:00,120 --> ", f["ur_srt"].read_text(encoding="utf-8"))
+
+    def test_the_film_is_cut_into_six_parts_between_sentences(self):
+        for speed in (2.7, 3.2):
+            for p in PACKS:
+                with tempfile.TemporaryDirectory() as t: v = A.storyboard_all(p, Path(t), fake_voice(speed))[0]
+                v["title"] = p["title_en"]; at = T.cut_points(v); cut = [T.clip_plan(v, a, b, k, 6) for k, (a, b) in enumerate(zip(at, at[1:]), 1)]
+                self.assertEqual((len(cut), sum(c["frames"] for c in cut), sum(len(c["lines"]) for c in cut)), (6, v["frames"], len(v["lines"])))
+                for c in cut: self.assertTrue(15 <= c["duration"] <= 60, c["duration"]); self.assertTrue(all(x["start"] >= 0 and x["end"] <= c["duration"] for x in c["lines"]))
 
     def test_slices_cover_every_frame_once(self):
         from documentary_v2.render_shard import shard_range
@@ -65,8 +73,17 @@ class Autonomy(unittest.TestCase):
     def tearDown(self): self.tmp.cleanup()
 
     def test_owner_choice_and_avoid_list(self):
-        w = WeeklyPlanner(self.d / "weekly_schedule.json"); w.update_day("Friday", manual_topic="Black Holes", status="locked"); day = A.day_plan(self.d, datetime(2026, 12, 25)); self.assertIn("Black Holes", A.next_ready_pack(self.d, day)["title_en"])
+        w = WeeklyPlanner(self.d / "weekly_schedule.json"); w.update_day("Friday", manual_topic="Black Holes", status="locked"); day = A.day_plan(self.d, datetime(2026, 12, 25, 13, tzinfo=timezone.utc)); self.assertIn("Black Holes", A.next_ready_pack(self.d, day)["title_en"])
         w.add_avoid_topic("Mohenjo-daro"); self.assertNotIn("Mohenjo", A.next_ready_pack(self.d, {"category_slug": "history-civilizations"})["title_en"])
+
+    def test_each_evening_makes_its_own_topic_once(self):
+        want = ["hidden-world-geography", None, "history-civilizations", "mystery-unsolved", "science-universe", "real-stories-events", "business-billionaires"]; start = datetime(2026, 12, 26, 13, tzinfo=timezone.utc)
+        (self.d / "performance.json").write_text(json.dumps([{"category_slug": "science-universe", "views": 900, "published_at": "2026-12-23T12:00:00+00:00"}, {"category_slug": "mystery-unsolved", "views": 90, "published_at": "2026-12-24T12:00:00+00:00"}]))
+        for i, slug in enumerate(want): self.assertEqual(A.day_plan(self.d, start + timedelta(days=i))["category_slug"], slug or "science-universe")
+        row = lambda s: (self.d / "production_status.json").write_text(json.dumps([{"status": s, "started_at": "2026-12-26T13:05:00+00:00"}])); row("completed"); self.assertTrue(A.started_today(self.d, datetime(2026, 12, 27, 3, tzinfo=timezone.utc))); self.assertFalse(A.started_today(self.d, datetime(2026, 12, 27, 13, tzinfo=timezone.utc))); row("cancelled"); self.assertFalse(A.started_today(self.d, start))
+
+    def test_a_subject_rests_for_months(self):
+        p = PACKS[0]; h = [{"production_id": "doc2-20261226-x", "topic": "Something Different", "subject": p["subject"], "status": "produced"}]; self.assertIn("subject used", packs.duplicate_reason(p, [], h, datetime(2027, 4, 1))); self.assertIsNone(packs.duplicate_reason(p, [], h, datetime(2027, 8, 1)))
 
     def test_a_script_is_never_used_twice(self):
         (self.d / "topics.json").write_text(json.dumps([{"pack_id": p["id"], "topic": p["title_en"], "status": "produced"} for p in PACKS])); self.assertIsNone(A.next_ready_pack(self.d, {"category_slug": "science-universe"}))
@@ -97,7 +114,7 @@ class Writer(unittest.TestCase):
         t = "The tower was completed in 1889 and stands 330 metres tall above the river."; self.assertTrue(R.quote_holds("It is 330 metres tall", "completed in 1889 and stands 330 metres tall", t)); self.assertFalse(R.quote_holds("It is 340 metres tall", "completed in 1889 and stands 330 metres tall", t)); self.assertFalse(R.quote_holds("It is old", "it is the oldest tower in the world", t))
 
     def test_narration_with_unknown_numbers_or_wrong_script_is_refused(self):
-        good = {"ur": "یہ مینار بہت بلند ہے۔", "en": "It is 330 metres tall.", "hi": "यह मीनार ऊँची है।"}; self.assertEqual(W.line_faults([good], {"330"}), []); self.assertTrue(W.line_faults([{**good, "en": "It is 500 metres tall."}], {"330"})); self.assertTrue(W.line_faults([{**good, "ur": "یہ tower ہے"}], {"330"})); self.assertTrue(W.line_faults([{**good, "hi": "It"}], {"330"}))
+        good = {"ur": "یہ مینار بہت بلند ہے۔", "en": "It is 330 metres tall.", "hi": "यह मीनार ऊँची है।"}; self.assertEqual(W.line_faults([good], {"330"}), []); self.assertTrue(W.line_faults([{**good, "en": "It is 500 metres tall."}], {"330"})); self.assertTrue(W.line_faults([{**good, "ur": "This tower is very old"}], {"330"})); self.assertTrue(W.line_faults([{**good, "hi": "It"}], {"330"}))
 
     def test_whole_pack_from_verified_facts(self):
         line = lambda n: {"ur": " ".join(["یہ", "شہر", "دریا", "کے", "کنارے", "بہت", "پرانا", "ہے"] * 9)[:0] + " ".join(f"{'اآبپتٹجچحخدڈرزسشصطعغفقکگلمنوہی'[(n * 7 + i * 3) % 30]}{'ابتجدرسلمن'[(n + i * i) % 10]}ا" for i in range(16)), "en": "The city is very old.", "hi": "यह शहर बहुत पुराना है।"}
@@ -109,12 +126,11 @@ class Writer(unittest.TestCase):
                 k = set(schema["properties"])
                 if k == {"lines"} and "ur" in json.dumps(schema["properties"]["lines"]["items"]["properties"]): lo = schema["properties"]["lines"]["minItems"]; Fake.n += 10; return {"lines": [line(Fake.n + i) for i in range(6 if lo == 6 else 5)]}
                 if k == {"lines"}: return {"lines": [{"line": i + 1, "ok": True, "why": ""} for i in range(schema["properties"]["lines"]["minItems"])]}
-                if "chapters" in k: return {"title_ur": "پرانا شہر", "title_en": "The Old City", "summary_en": "A city.", "keywords": ["a"] * 6, "chapters": [{"title_ur": "باب", "facts": [i * 2 + 1, i * 2 + 2]} for i in range(7)]}
-                if k == {"shorts"}: return {"shorts": [{"title_ur": "راز", "title_en": f"Secret {i}", "facts": [1, 2]} for i in range(5)]}
-                if k == {"ur"}: return {"ur": "پرانا شہر"}
+                if "chapters" in k: return {"title_en": "The Old City", "summary_en": "A city.", "keywords": ["a"] * 6, "chapters": [{"title_en": "Chapter", "facts": [i * 2 + 1, i * 2 + 2]} for i in range(7)]}
+                if k == {"shorts"}: return {"shorts": [{"title_en": f"Secret {i}", "facts": [1, 2]} for i in range(2)]}
                 if k == {"parts"}: return {"parts": [["archive", "excavation"]] * schema["properties"]["parts"]["minItems"]}
-                if k == {"events"}: return {"events": [{"year": str(1900 + i), "label_ur": "واقعہ", "bce": False, "fact": i} for i in (1, 2, 3)]}
-                return {"possible": True, "title_ur": "لمبائی", "unit": "m", "items": [{"label_ur": "ایک", "value": 999, "fact": 1}, {"label_ur": "دو", "value": 5, "fact": 2}]}
+                if k == {"events"}: return {"events": [{"year": str(1900 + i), "label": "Event", "bce": False, "fact": i} for i in (1, 2, 3)]}
+                return {"possible": True, "title": "Length", "unit": "m", "items": [{"label": "One", "value": 999, "fact": 1}, {"label": "Two", "value": 5, "fact": 2}]}
         art = {"title": "Old City", "url": "https://en.wikipedia.org/wiki/Old_City", "coordinates": (10.0, 20.0), "sections": [], "description": "", "links": []}; second = [{"title": "Old City", "url": "https://whc.unesco.org/en/list/1", "text": ""}]
         facts = [{"id": i, "claim": f"Wall {i} was built in {1900 + i}", "quote": f"wall {i} was built in {1900 + i}", "sources": ["wiki"], "status": "established", "section": ""} for i in range(1, 31)]
         with tempfile.TemporaryDirectory() as t, patch.object(W, "choose", return_value=[(art, second)]), patch.object(W, "collect_facts", return_value=facts): p = W.write_new_pack(Path(t), {"category_slug": "history-civilizations"}, datetime(2026, 12, 25), None, Fake())

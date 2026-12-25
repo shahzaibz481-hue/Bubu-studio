@@ -1,0 +1,722 @@
+{
+ "id": "lake-vostok-hidden-lake",
+ "category_slug": "hidden-world-geography",
+ "title_en": "Lake Vostok: The Lake Buried Under 4 km of Ice",
+ "summary_en": "Almost four kilometres beneath the coldest place on Earth lies a lake as large as Lake Ontario. This film follows how it was found, the long drilling to reach it, and why space scientists care about it.",
+ "keywords": [
+  "Lake Vostok",
+  "Antarctica",
+  "subglacial lake",
+  "coldest place on Earth",
+  "hidden lake",
+  "Europa ocean",
+  "Antarctica documentary"
+ ],
+ "sources": [
+  {
+   "id": "nasa",
+   "title": "NASA Earthdata: Fathoming Antarctica",
+   "url": "https://www.earthdata.nasa.gov/news/feature-articles/fathoming-antarctica"
+  },
+  {
+   "id": "wiki",
+   "title": "Wikipedia: Lake Vostok",
+   "url": "https://en.wikipedia.org/wiki/Lake_Vostok"
+  }
+ ],
+ "facts": [
+  {
+   "claim": "The lake lies about 4,000 m below the surface of the ice",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "It is about 250 km long and up to 50 km wide",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "It is roughly the size of Lake Ontario",
+   "sources": [
+    "nasa"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "Vostok Station recorded about minus 89 C on 21 July 1983",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "A Russian team reached the lake on 5 February 2012",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "The water may have been isolated for about 15 million years",
+   "sources": [
+    "wiki"
+   ],
+   "status": "estimate"
+  },
+  {
+   "claim": "More than 200 lakes had been found beneath Antarctica's ice when the article was written",
+   "sources": [
+    "nasa"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "Reports of life in the lake are disputed because samples may be contaminated",
+   "sources": [
+    "wiki"
+   ],
+   "status": "disputed"
+  },
+  {
+   "claim": "The water is about minus 3 C and stays liquid because of pressure",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  }
+ ],
+ "chapters": [
+  {
+   "key": "hook",
+   "title_en": "A Lake Nobody Has Seen",
+   "sources": [
+    "nasa",
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "اس برف کے نیچے ایک ایسی جھیل ہے جسے آج تک کسی انسان نے اپنی آنکھوں سے نہیں دیکھا۔",
+     "en": "Beneath this ice lies a lake that no human has ever seen with their own eyes.",
+     "hi": "इस बर्फ़ के नीचे एक ऐसी झील है जिसे आज तक किसी इंसान ने अपनी आँखों से नहीं देखा।"
+    },
+    {
+     "ur": "یہ جھیل چھوٹی نہیں ہے، یہ ڈھائی سو کلومیٹر لمبی ہے، اور اس کے اوپر تقریباً چار کلومیٹر موٹی برف ہے۔",
+     "en": "It is not small. It is two hundred and fifty kilometres long, under about four kilometres of ice.",
+     "hi": "यह झील छोटी नहीं है, यह ढाई सौ किलोमीटर लंबी है, और इसके ऊपर लगभग चार किलोमीटर मोटी बर्फ़ है।"
+    },
+    {
+     "ur": "Scientists کا اندازہ ہے کہ اس کا پانی شاید ڈیڑھ کروڑ سال سے باقی دنیا سے کٹا ہوا ہے۔",
+     "en": "Scientists estimate its water may have been cut off from the world for fifteen million years.",
+     "hi": "वैज्ञानिकों का अनुमान है कि इसका पानी शायद डेढ़ करोड़ साल से बाक़ी दुनिया से कटा हुआ है।"
+    },
+    {
+     "ur": "تو سوال یہ ہے، کیا وہاں اندھیرے میں کوئی زندہ چیز موجود ہے؟",
+     "en": "So the question is: is anything alive down there in the dark?",
+     "hi": "तो सवाल यह है, क्या वहाँ अँधेरे में कोई ज़िंदा चीज़ मौजूद है?"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "mountains",
+     "cam": 0,
+     "weight": 1.2,
+     "params": {
+      "style": "polar"
+     }
+    },
+    {
+     "scene": "globe",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {
+      "markers": [
+       {
+        "label": "Lake Vostok",
+        "lat": -77.5,
+        "lon": 106
+       }
+      ],
+      "lat": -50,
+      "lon": 106
+     }
+    },
+    {
+     "scene": "mountains",
+     "cam": 2,
+     "weight": 0.9,
+     "params": {
+      "style": "polar"
+     }
+    }
+   ]
+  },
+  {
+   "key": "place",
+   "title_en": "The Coldest Place on Earth",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "اس کا نام ہے Lake Vostok، اور یہ Antarctica کے بیچ میں ہے۔",
+     "en": "It is called Lake Vostok, and it lies deep inside Antarctica.",
+     "hi": "इसका नाम है लेक वोस्तोक, और यह अंटार्कटिका के बीच में है।"
+    },
+    {
+     "ur": "اس کے بالکل اوپر Russia کا ایک research station ہے، جس کا نام بھی Vostok ہے۔",
+     "en": "Directly above it is a Russian research station, also called Vostok.",
+     "hi": "इसके ठीक ऊपर रूस का एक रिसर्च स्टेशन है, जिसका नाम भी वोस्तोक है।"
+    },
+    {
+     "ur": "انیس سو تراسی میں یہاں temperature منفی نواسی degree تک گر گیا۔",
+     "en": "In 1983 the temperature here fell to minus eighty-nine degrees.",
+     "hi": "उन्नीस सौ तिरासी में यहाँ तापमान माइनस नवासी डिग्री तक गिर गया।"
+    },
+    {
+     "ur": "آپ کے گھر کا freezer تقریباً منفی اٹھارہ پر چلتا ہے، تو اب خود اندازہ لگا لیں۔",
+     "en": "Your freezer at home runs at about minus eighteen, so judge for yourself.",
+     "hi": "आपके घर का फ़्रीज़र लगभग माइनस अठारह पर चलता है, तो अब ख़ुद अंदाज़ा लगा लें।"
+    },
+    {
+     "ur": "اتنی خطرناک سردی میں کوئی سوچ بھی نہیں سکتا تھا کہ نیچے liquid پانی ہو گا۔",
+     "en": "In such brutal cold it was hard to believe there could be liquid water below.",
+     "hi": "इतनी ख़तरनाक सर्दी में कोई सोच भी नहीं सकता था कि नीचे तरल पानी होगा।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "map3d",
+     "cam": 0,
+     "weight": 1.5,
+     "params": {
+      "center": [
+       -60,
+       100
+      ],
+      "span": 60,
+      "highlight": [
+       "Antarctica"
+      ],
+      "markers": [
+       {
+        "label": "Lake Vostok",
+        "lat": -77.5,
+        "lon": 106,
+        "main": true
+       }
+      ]
+     }
+    },
+    {
+     "scene": "mountains",
+     "cam": 1,
+     "weight": 1.1,
+     "params": {
+      "style": "polar"
+     }
+    },
+    {
+     "scene": "mountains",
+     "cam": 0,
+     "weight": 0.8,
+     "params": {
+      "style": "polar",
+      "sky": "night"
+     }
+    }
+   ]
+  },
+  {
+   "key": "found",
+   "title_en": "Found From the Sky",
+   "sources": [
+    "nasa",
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "تو پھر یہ جھیل ملی کیسے؟ کسی نے کھدائی نہیں کی، اسے radar نے پکڑا۔",
+     "en": "So how was it found? Nobody dug. Radar caught it.",
+     "hi": "तो फिर यह झील मिली कैसे? किसी ने खुदाई नहीं की, इसे रडार ने पकड़ा।"
+    },
+    {
+     "ur": "انیس سو ستر کی دہائی میں جہازوں پر لگے radar نے برف کے نیچے عجیب signals دیکھے۔",
+     "en": "In the 1970s radar carried by aircraft picked up strange signals beneath the ice.",
+     "hi": "उन्नीस सौ सत्तर के दशक में विमानों पर लगे रडार ने बर्फ़ के नीचे अजीब सिग्नल देखे।"
+    },
+    {
+     "ur": "اوپر سے برف کا ایک حصہ حیران کن حد تک flat تھا، جیسے نیچے پانی کی سطح ہو۔",
+     "en": "From above, one area of ice was surprisingly flat, as if it rested on water.",
+     "hi": "ऊपर से बर्फ़ का एक हिस्सा हैरान करने वाली हद तक सपाट था, जैसे नीचे पानी की सतह हो।"
+    },
+    {
+     "ur": "پھر satellite data آیا، اور انیس سو چھیانوے میں دنیا کو officially بتایا گیا کہ یہ ایک بہت بڑی جھیل ہے۔",
+     "en": "Then came satellite data, and in 1996 the discovery of a giant lake was published.",
+     "hi": "फिर सैटेलाइट डेटा आया, और उन्नीस सौ छियानवे में दुनिया को आधिकारिक तौर पर बताया गया कि यह एक बहुत बड़ी झील है।"
+    },
+    {
+     "ur": "NASA کے مطابق اس کا size تقریباً Lake Ontario جتنا ہے۔",
+     "en": "According to NASA it is roughly the size of Lake Ontario.",
+     "hi": "नासा के मुताबिक़ इसका आकार लगभग लेक ओंटारियो जितना है।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "globe",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {
+      "lat": -60,
+      "lon": 100
+     }
+    },
+    {
+     "scene": "radio_dishes",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "archive",
+     "cam": 0,
+     "weight": 0.9,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "why",
+   "title_en": "Why It Never Freezes",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "اب ایک مزے کی بات، اس پانی کا temperature تقریباً منفی تین degree ہے، پھر بھی یہ جمتا نہیں۔",
+     "en": "Here is a curious thing: the water is about minus three degrees, and yet it does not freeze.",
+     "hi": "अब एक मज़े की बात, इस पानी का तापमान लगभग माइनस तीन डिग्री है, फिर भी यह जमता नहीं।"
+    },
+    {
+     "ur": "وجہ ہے pressure۔ چار کلومیٹر برف کا وزن اتنا زیادہ ہے کہ پانی liquid ہی رہتا ہے۔",
+     "en": "The reason is pressure. The weight of four kilometres of ice keeps the water liquid.",
+     "hi": "वजह है दबाव। चार किलोमीटर बर्फ़ का वज़न इतना ज़्यादा है कि पानी तरल ही रहता है।"
+    },
+    {
+     "ur": "اور یہ برف ایک کمبل کی طرح بھی کام کرتی ہے، جو زمین کی اپنی گرمی کو اندر روک لیتی ہے۔",
+     "en": "The ice also works like a blanket, holding in the Earth's own heat.",
+     "hi": "और यह बर्फ़ एक कंबल की तरह भी काम करती है, जो धरती की अपनी गर्मी को अंदर रोक लेती है।"
+    },
+    {
+     "ur": "جھیل کی گہرائی کچھ جگہوں پر شاید نو سو میٹر تک ہے۔",
+     "en": "In places the lake may be as much as nine hundred metres deep.",
+     "hi": "झील की गहराई कुछ जगहों पर शायद नौ सौ मीटर तक है।"
+    },
+    {
+     "ur": "نہ سورج، نہ ہوا، نہ کوئی آواز۔ بس مکمل اندھیرا۔",
+     "en": "No sunlight, no wind, no sound. Only complete darkness.",
+     "hi": "न सूरज, न हवा, न कोई आवाज़। बस पूरा अँधेरा।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "bars",
+     "cam": 0,
+     "weight": 1.5,
+     "params": {
+      "title": "Lake Vostok in numbers",
+      "values": [
+       4000,
+       900
+      ],
+      "labels": [
+       "Ice above",
+       "Deepest water"
+      ],
+      "unit": "m"
+     }
+    },
+    {
+     "scene": "mountains",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {
+      "style": "polar"
+     }
+    },
+    {
+     "scene": "planet",
+     "cam": 0,
+     "weight": 0.8,
+     "params": {
+      "color": [
+       0.45,
+       0.62,
+       0.78
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "key": "drill",
+   "title_en": "The Long Drill",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "Russian team نے فیصلہ کیا کہ وہ drill کر کے جھیل تک پہنچیں گے۔",
+     "en": "A Russian team decided to drill down to the lake.",
+     "hi": "रूसी टीम ने फ़ैसला किया कि वह ड्रिल करके झील तक पहुँचेगी।"
+    },
+    {
+     "ur": "یہ کام دنوں کا نہیں تھا، اس میں سالوں لگ گئے۔",
+     "en": "This was not a job of days. It took years.",
+     "hi": "यह काम दिनों का नहीं था, इसमें सालों लग गए।"
+    },
+    {
+     "ur": "آخر پانچ فروری دو ہزار بارہ کو، تقریباً پونے چار کلومیٹر برف کاٹنے کے بعد، drill پانی تک پہنچ گئی۔",
+     "en": "Finally, on 5 February 2012, after cutting almost 3.8 kilometres of ice, the drill reached water.",
+     "hi": "आख़िर पाँच फ़रवरी दो हज़ार बारह को, लगभग पौने चार किलोमीटर बर्फ़ काटने के बाद, ड्रिल पानी तक पहुँच गई।"
+    },
+    {
+     "ur": "پانی pressure سے اوپر چڑھا اور سوراخ میں ہی جم گیا، اور اگلے سال اسی جمے ہوئے پانی کا sample نکالا گیا۔",
+     "en": "Water pushed up into the hole and froze there, and the next year a sample of that ice was taken out.",
+     "hi": "पानी दबाव से ऊपर चढ़ा और छेद में ही जम गया, और अगले साल इसी जमे हुए पानी का नमूना निकाला गया।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "mountains",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {
+      "style": "polar"
+     }
+    },
+    {
+     "scene": "timeline",
+     "cam": 0,
+     "weight": 1.5,
+     "params": {
+      "events": [
+       {
+        "when": "1970s",
+        "label": "Radar finds a clue"
+       },
+       {
+        "when": "1996",
+        "label": "Lake announced"
+       },
+       {
+        "when": "2012",
+        "label": "Drill reaches water"
+       },
+       {
+        "when": "2017",
+        "label": "Samples doubted"
+       }
+      ]
+     }
+    },
+    {
+     "scene": "factory",
+     "cam": 1,
+     "weight": 0.8,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "life",
+   "title_en": "Is Anything Alive?",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "کچھ scientists نے کہا کہ انہیں اس برف میں bacteria کے نشان ملے ہیں۔",
+     "en": "Some scientists said they had found traces of bacteria in this ice.",
+     "hi": "कुछ वैज्ञानिकों ने कहा कि उन्हें इस बर्फ़ में बैक्टीरिया के निशान मिले हैं।"
+    },
+    {
+     "ur": "لیکن یہاں ایک بڑا problem تھا۔ سوراخ کو کھلا رکھنے کے لیے اس میں kerosene اور دوسرے chemicals ڈالے گئے تھے۔",
+     "en": "But there was a big problem. Kerosene and other chemicals had been used to keep the hole open.",
+     "hi": "लेकिन यहाँ एक बड़ी समस्या थी। छेद को खुला रखने के लिए इसमें केरोसिन और दूसरे केमिकल डाले गए थे।"
+    },
+    {
+     "ur": "اس لیے دوسرے experts کہتے ہیں کہ یہ bacteria شاید drilling کے ساتھ باہر سے آئے ہوں۔",
+     "en": "So other experts say these bacteria may have come from outside, with the drilling.",
+     "hi": "इसलिए दूसरे विशेषज्ञ कहते हैं कि ये बैक्टीरिया शायद ड्रिलिंग के साथ बाहर से आए हों।"
+    },
+    {
+     "ur": "یعنی honest جواب یہ ہے کہ ابھی تک کوئی نہیں جانتا، اور یہ بحث آج بھی جاری ہے۔",
+     "en": "The honest answer is that nobody knows yet, and the debate goes on.",
+     "hi": "यानी सच्चा जवाब यह है कि अभी तक कोई नहीं जानता, और यह बहस आज भी जारी है।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "archive",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "mountains",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {
+      "style": "polar",
+      "sky": "night"
+     }
+    },
+    {
+     "scene": "archive",
+     "cam": 0,
+     "weight": 0.9,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "space",
+   "title_en": "A Door to Other Worlds",
+   "sources": [
+    "nasa",
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "اب سوچیں، space scientists کو Antarctica کی ایک جھیل سے کیا مطلب؟",
+     "en": "Now ask yourself: why would space scientists care about a lake in Antarctica?",
+     "hi": "अब सोचिए, अंतरिक्ष वैज्ञानिकों को अंटार्कटिका की एक झील से क्या मतलब?"
+    },
+    {
+     "ur": "Jupiter کا ایک چاند ہے Europa، جس کی برف کے نیچے پورا سمندر ہونے کا امکان ہے۔",
+     "en": "Jupiter has a moon called Europa, which probably hides a whole ocean beneath its ice.",
+     "hi": "बृहस्पति का एक चाँद है यूरोपा, जिसकी बर्फ़ के नीचे पूरा समुद्र होने की संभावना है।"
+    },
+    {
+     "ur": "اگر Lake Vostok کے اندھیرے میں زندگی رہ سکتی ہے، تو شاید وہاں بھی رہ سکتی ہے۔",
+     "en": "If life can survive in the darkness of Lake Vostok, perhaps it can survive there too.",
+     "hi": "अगर लेक वोस्तोक के अँधेरे में ज़िंदगी रह सकती है, तो शायद वहाँ भी रह सकती है।"
+    },
+    {
+     "ur": "Antarctica کی برف کے نیچے ایسی دو سو سے زیادہ جھیلیں مل چکی ہیں۔",
+     "en": "More than two hundred such lakes have been found beneath Antarctica's ice.",
+     "hi": "अंटार्कटिका की बर्फ़ के नीचे ऐसी दो सौ से ज़्यादा झीलें मिल चुकी हैं।"
+    },
+    {
+     "ur": "ہم space میں نئی دنیا ڈھونڈ رہے ہیں، جبکہ ایک نامعلوم دنیا ہمارے اپنے planet پر، برف کے نیچے چھپی ہوئی ہے۔",
+     "en": "We search space for new worlds, while an unknown one lies hidden under the ice of our own planet.",
+     "hi": "हम अंतरिक्ष में नई दुनिया ढूँढ रहे हैं, जबकि एक अनजान दुनिया हमारे अपने ग्रह पर, बर्फ़ के नीचे छिपी हुई है।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "planet",
+     "cam": 0,
+     "weight": 1.2,
+     "params": {
+      "color": [
+       0.72,
+       0.66,
+       0.56
+      ]
+     }
+    },
+    {
+     "scene": "planet",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {
+      "color": [
+       0.45,
+       0.62,
+       0.78
+      ],
+      "rings": true
+     }
+    },
+    {
+     "scene": "mountains",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {
+      "style": "polar"
+     }
+    }
+   ]
+  }
+ ],
+ "shorts": [
+  {
+   "slug": "buried-lake",
+   "title_en": "There Is a Giant Lake Under This Ice",
+   "sources": [
+    "nasa",
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "Antarctica کی اس برف کے نیچے ایک ایسی جھیل چھپی ہے جو ڈھائی سو کلومیٹر لمبی ہے۔",
+     "en": "Beneath this Antarctic ice hides a lake two hundred and fifty kilometres long.",
+     "hi": "अंटार्कटिका की इस बर्फ़ के नीचे एक ऐसी झील छिपी है जो ढाई सौ किलोमीटर लंबी है।"
+    },
+    {
+     "ur": "اس کا نام ہے Lake Vostok، اور اس کے اوپر تقریباً چار کلومیٹر موٹی برف ہے۔",
+     "en": "It is called Lake Vostok, and about four kilometres of ice lie on top of it.",
+     "hi": "इसका नाम है लेक वोस्तोक, और इसके ऊपर लगभग चार किलोमीटर मोटी बर्फ़ है।"
+    },
+    {
+     "ur": "اسے کسی نے کھود کر نہیں ڈھونڈا، بلکہ radar اور satellite کے signals نے اس کا راز کھولا۔",
+     "en": "Nobody found it by digging. Radar and satellite signals gave it away.",
+     "hi": "इसे किसी ने खोदकर नहीं ढूँढा, बल्कि रडार और सैटेलाइट के सिग्नल ने इसका राज़ खोला।"
+    },
+    {
+     "ur": "اوپر temperature منفی نواسی degree تک گر چکا ہے، لیکن نیچے پانی آج بھی liquid ہے۔",
+     "en": "Above, it has been as cold as minus eighty-nine degrees, yet below the water is still liquid.",
+     "hi": "ऊपर तापमान माइनस नवासी डिग्री तक गिर चुका है, लेकिन नीचे पानी आज भी तरल है।"
+    },
+    {
+     "ur": "کیونکہ اتنی برف کا pressure اسے جمنے ہی نہیں دیتا۔",
+     "en": "The pressure of so much ice simply does not let it freeze.",
+     "hi": "क्योंकि इतनी बर्फ़ का दबाव इसे जमने ही नहीं देता।"
+    },
+    {
+     "ur": "اندازہ ہے کہ یہ پانی ڈیڑھ کروڑ سال سے بند ہے۔ آپ کے خیال میں وہاں کیا ہو گا؟",
+     "en": "This water may have been sealed in for fifteen million years. What do you think is down there?",
+     "hi": "अनुमान है कि यह पानी डेढ़ करोड़ साल से बंद है। आपके ख़याल में वहाँ क्या होगा?"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "mountains",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {
+      "style": "polar"
+     }
+    },
+    {
+     "scene": "globe",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {
+      "markers": [
+       {
+        "label": "Lake Vostok",
+        "lat": -77.5,
+        "lon": 106
+       }
+      ],
+      "lat": -50,
+      "lon": 106
+     }
+    },
+    {
+     "scene": "mountains",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {
+      "style": "polar"
+     }
+    },
+    {
+     "scene": "radio_dishes",
+     "cam": 0,
+     "weight": 0.8,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "slug": "alien-clue",
+   "title_en": "The Lake That Could Help Find Alien Life",
+   "sources": [
+    "nasa",
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "Aliens کو ڈھونڈنے کا راستہ شاید space سے نہیں، Antarctica کی ایک جھیل سے نکلتا ہے۔",
+     "en": "The way to find alien life may not start in space, but at a lake in Antarctica.",
+     "hi": "एलियन को ढूँढने का रास्ता शायद अंतरिक्ष से नहीं, अंटार्कटिका की एक झील से निकलता है।"
+    },
+    {
+     "ur": "اس جھیل کا نام Lake Vostok ہے، اور یہ چار کلومیٹر برف کے نیچے مکمل اندھیرے میں ہے۔",
+     "en": "The lake is called Vostok, and it lies in total darkness beneath four kilometres of ice.",
+     "hi": "इस झील का नाम लेक वोस्तोक है, और यह चार किलोमीटर बर्फ़ के नीचे पूरे अँधेरे में है।"
+    },
+    {
+     "ur": "Jupiter کے چاند Europa پر بھی برف ہے، اور اس کے نیچے شاید ایک پورا سمندر ہے۔",
+     "en": "Jupiter's moon Europa is icy too, and probably has an entire ocean beneath.",
+     "hi": "बृहस्पति के चाँद यूरोपा पर भी बर्फ़ है, और उसके नीचे शायद एक पूरा समुद्र है।"
+    },
+    {
+     "ur": "اس لیے scientists کہتے ہیں، پہلے یہ دیکھو کہ یہاں زندگی possible ہے یا نہیں۔",
+     "en": "So scientists say: first find out whether life is possible here.",
+     "hi": "इसलिए वैज्ञानिक कहते हैं, पहले यह देखो कि यहाँ ज़िंदगी मुमकिन है या नहीं।"
+    },
+    {
+     "ur": "کچھ لوگوں کو برف میں bacteria کے نشان ملے، لیکن دوسرے کہتے ہیں کہ وہ drilling سے آئے تھے۔",
+     "en": "Some found traces of bacteria in the ice, but others say they came from the drilling.",
+     "hi": "कुछ लोगों को बर्फ़ में बैक्टीरिया के निशान मिले, लेकिन दूसरे कहते हैं कि वे ड्रिलिंग से आए थे।"
+    },
+    {
+     "ur": "تو final جواب ابھی باقی ہے۔ آپ کیا کہتے ہیں، وہاں زندگی ہے یا نہیں؟",
+     "en": "So the final answer is still to come. What do you say: is there life down there?",
+     "hi": "तो आख़िरी जवाब अभी बाक़ी है। आप क्या कहते हैं, वहाँ ज़िंदगी है या नहीं?"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "planet",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {
+      "color": [
+       0.72,
+       0.66,
+       0.56
+      ]
+     }
+    },
+    {
+     "scene": "mountains",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {
+      "style": "polar"
+     }
+    },
+    {
+     "scene": "planet",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {
+      "color": [
+       0.45,
+       0.62,
+       0.78
+      ],
+      "rings": true
+     }
+    },
+    {
+     "scene": "archive",
+     "cam": 1,
+     "weight": 0.8,
+     "params": {}
+    }
+   ]
+  }
+ ],
+ "origin": "curated",
+ "subject": "Lake Vostok"
+}

@@ -1,0 +1,746 @@
+{
+ "id": "mary-celeste-ghost-ship",
+ "category_slug": "mystery-unsolved",
+ "title_en": "Mary Celeste: The Ship That Lost Its Crew",
+ "summary_en": "In December 1872 a sound ship was found drifting in the Atlantic with food, cargo and belongings aboard, and nobody on deck. This film follows the evidence, and separates the facts from the legend.",
+ "keywords": [
+  "Mary Celeste",
+  "ghost ship",
+  "unsolved mysteries",
+  "maritime mystery",
+  "Captain Briggs",
+  "Atlantic Ocean 1872",
+  "history mystery"
+ ],
+ "sources": [
+  {
+   "id": "smith",
+   "title": "Smithsonian Magazine: Abandoned Ship: The Mary Celeste",
+   "url": "https://www.smithsonianmag.com/history/abandoned-ship-the-mary-celeste-174488104/"
+  },
+  {
+   "id": "wiki",
+   "title": "Wikipedia: Mary Celeste",
+   "url": "https://en.wikipedia.org/wiki/Mary_Celeste"
+  }
+ ],
+ "facts": [
+  {
+   "claim": "The ship left New York in November 1872 for Genoa with ten people aboard",
+   "sources": [
+    "smith",
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "The cargo was 1,701 barrels of industrial alcohol",
+   "sources": [
+    "smith",
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "The Dei Gratia found her deserted in early December 1872 between the Azores and Portugal",
+   "sources": [
+    "smith",
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "The lifeboat was missing and about 3.5 feet of water was in the hold",
+   "sources": [
+    "smith",
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "There was a six-month supply of food and water aboard",
+   "sources": [
+    "smith"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "The last log entry was made on 25 November 1872 near Santa Maria in the Azores",
+   "sources": [
+    "smith",
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "The Gibraltar inquiry found no evidence of foul play",
+   "sources": [
+    "smith"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "A faulty pump and a navigation error may have made the captain think the ship was sinking",
+   "sources": [
+    "smith"
+   ],
+   "status": "disputed"
+  },
+  {
+   "claim": "The ship was deliberately wrecked off Haiti in January 1885 in an insurance fraud",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  }
+ ],
+ "chapters": [
+  {
+   "key": "hook",
+   "title_en": "The Empty Ship",
+   "sources": [
+    "smith",
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "دسمبر اٹھارہ سو بہتر، Atlantic Ocean کے بیچ ایک جہاز اکیلا تیر رہا تھا۔",
+     "en": "December 1872. In the middle of the Atlantic, a ship was drifting alone.",
+     "hi": "दिसंबर अठारह सौ बहत्तर, अटलांटिक महासागर के बीच एक जहाज़ अकेला तैर रहा था।"
+    },
+    {
+     "ur": "اس میں چھ مہینے کا کھانا موجود تھا، لوگوں کا سامان اپنی جگہ پڑا تھا، لیکن جہاز پر ایک بھی انسان نہیں تھا۔",
+     "en": "It held six months of food and the crew's belongings lay in place, but there was not one person aboard.",
+     "hi": "उसमें छह महीने का खाना मौजूद था, लोगों का सामान अपनी जगह पड़ा था, लेकिन जहाज़ पर एक भी इंसान नहीं था।"
+    },
+    {
+     "ur": "Captain، اس کی wife، دو سال کی بیٹی، اور سات crew members، سب غائب۔",
+     "en": "The captain, his wife, their two-year-old daughter and seven crew members were all gone.",
+     "hi": "कप्तान, उसकी पत्नी, दो साल की बेटी, और सात नाविक, सब ग़ायब।"
+    },
+    {
+     "ur": "یہ ہے Mary Celeste، سمندر کی سب سے مشہور unsolved mystery۔",
+     "en": "This is the Mary Celeste, the most famous unsolved mystery of the sea.",
+     "hi": "यह है मैरी सेलेस्ट, समुद्र का सबसे मशहूर अनसुलझा रहस्य।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "ocean_ship",
+     "cam": 0,
+     "weight": 1.3,
+     "params": {
+      "storm": 0.3
+     }
+    },
+    {
+     "scene": "ocean_ship",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {
+      "storm": 0.3
+     }
+    },
+    {
+     "scene": "archive",
+     "cam": 0,
+     "weight": 0.8,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "voyage",
+   "title_en": "New York to Genoa",
+   "sources": [
+    "smith",
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "نومبر اٹھارہ سو بہتر میں یہ جہاز New York سے نکلا، اور اسے Italy کے شہر Genoa جانا تھا۔",
+     "en": "In November 1872 the ship left New York, bound for Genoa in Italy.",
+     "hi": "नवंबर अठारह सौ बहत्तर में यह जहाज़ न्यूयॉर्क से निकला, और इसे इटली के शहर जेनोआ जाना था।"
+    },
+    {
+     "ur": "اس کے captain کا نام Benjamin Briggs تھا، ایک experienced اور عزت دار آدمی۔",
+     "en": "Its captain was Benjamin Briggs, an experienced and respected man.",
+     "hi": "इसके कप्तान का नाम बेंजामिन ब्रिग्स था, एक अनुभवी और इज़्ज़तदार आदमी।"
+    },
+    {
+     "ur": "وہ اپنی wife اور چھوٹی بیٹی کو ساتھ لے گیا، جبکہ سات سال کا بیٹا school کی وجہ سے گھر پر رہ گیا۔",
+     "en": "He took his wife and small daughter with him, while their seven-year-old son stayed home for school.",
+     "hi": "वह अपनी पत्नी और छोटी बेटी को साथ ले गया, जबकि सात साल का बेटा स्कूल की वजह से घर पर रह गया।"
+    },
+    {
+     "ur": "جہاز میں سترہ سو ایک barrels تھے، اور ان سب میں industrial alcohol بھرا تھا۔",
+     "en": "The ship carried 1,701 barrels, all of them filled with industrial alcohol.",
+     "hi": "जहाज़ में सत्रह सौ एक पीपे थे, और उन सब में औद्योगिक अल्कोहल भरा था।"
+    },
+    {
+     "ur": "شروع میں سب کچھ normal تھا، کسی کو نہیں پتا تھا کہ یہ ان کا آخری سفر ہے۔",
+     "en": "At first everything was normal. Nobody knew this would be their last voyage.",
+     "hi": "शुरू में सब कुछ सामान्य था, किसी को नहीं पता था कि यह उनका आख़िरी सफ़र है।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "map3d",
+     "cam": 0,
+     "weight": 1.5,
+     "params": {
+      "center": [
+       34,
+       -38
+      ],
+      "span": 46,
+      "highlight": [
+       "Portugal",
+       "Italy"
+      ],
+      "markers": [
+       {
+        "label": "New York",
+        "lat": 40.7,
+        "lon": -74.0
+       },
+       {
+        "label": "Found here",
+        "lat": 38.3,
+        "lon": -17.3,
+        "main": true,
+        "offset": [
+         -3,
+         0
+        ]
+       },
+       {
+        "label": "Genoa",
+        "lat": 44.4,
+        "lon": 8.9
+       }
+      ],
+      "routes": [
+       [
+        [
+         40.7,
+         -74.0
+        ],
+        [
+         37.0,
+         -25.0
+        ],
+        [
+         38.3,
+         -17.3
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "scene": "ocean_ship",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {
+      "storm": 0.4
+     }
+    }
+   ]
+  },
+  {
+   "key": "found",
+   "title_en": "What the Sailors Found",
+   "sources": [
+    "smith",
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "تقریباً ایک مہینے بعد Dei Gratia نام کے ایک دوسرے جہاز نے اسے دیکھا۔",
+     "en": "About a month later another ship, the Dei Gratia, sighted her.",
+     "hi": "लगभग एक महीने बाद डेई ग्रेशिया नाम के एक दूसरे जहाज़ ने उसे देखा।"
+    },
+    {
+     "ur": "وہ عجیب طرح سے چل رہا تھا، جیسے اسے کوئی control نہ کر رہا ہو۔",
+     "en": "She was moving strangely, as if nobody was in control.",
+     "hi": "वह अजीब तरह से चल रहा था, जैसे उसे कोई नियंत्रित न कर रहा हो।"
+    },
+    {
+     "ur": "Sailors اوپر گئے تو اندر maps بکھرے ہوئے تھے، ایک pump کھلا پڑا تھا، اور نیچے ساڑھے تین فٹ پانی تھا۔",
+     "en": "When sailors went aboard, charts were scattered, one pump lay in pieces, and there was three and a half feet of water below.",
+     "hi": "नाविक ऊपर गए तो अंदर नक़्शे बिखरे हुए थे, एक पंप खुला पड़ा था, और नीचे साढ़े तीन फ़ुट पानी था।"
+    },
+    {
+     "ur": "جہاز کی اکلوتی lifeboat بھی غائب تھی۔",
+     "en": "The ship's only lifeboat was missing too.",
+     "hi": "जहाज़ की इकलौती लाइफ़बोट भी ग़ायब थी।"
+    },
+    {
+     "ur": "لیکن جہاز ڈوب نہیں رہا تھا، وہ بالکل چلنے کے قابل تھا۔ تو پھر سب لوگ اسے چھوڑ کر کیوں گئے؟",
+     "en": "But she was not sinking. She was still fit to sail. So why did everyone leave her?",
+     "hi": "लेकिन जहाज़ डूब नहीं रहा था, वह पूरी तरह चलने लायक़ था। तो फिर सब लोग उसे छोड़कर क्यों गए?"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "ocean_ship",
+     "cam": 1,
+     "weight": 1.2,
+     "params": {
+      "storm": 0.35
+     }
+    },
+    {
+     "scene": "archive",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "ocean_ship",
+     "cam": 0,
+     "weight": 0.8,
+     "params": {
+      "storm": 0.35
+     }
+    }
+   ]
+  },
+  {
+   "key": "log",
+   "title_en": "The Last Entry",
+   "sources": [
+    "smith",
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "سب سے اہم clue جہاز کی log book تھی۔",
+     "en": "The most important clue was the ship's log.",
+     "hi": "सबसे अहम सुराग़ जहाज़ की लॉग बुक थी।"
+    },
+    {
+     "ur": "اس میں آخری entry پچیس نومبر کی صبح کی تھی، جب جہاز Azores islands کے پاس تھا۔",
+     "en": "Its last entry was from the morning of 25 November, when the ship was near the Azores.",
+     "hi": "उसमें आख़िरी एंट्री पच्चीस नवंबर की सुबह की थी, जब जहाज़ अज़ोर्स द्वीपों के पास था।"
+    },
+    {
+     "ur": "اس کے بعد ایک لفظ بھی نہیں لکھا گیا۔",
+     "en": "After that, not another word was written.",
+     "hi": "उसके बाद एक शब्द भी नहीं लिखा गया।"
+    },
+    {
+     "ur": "یعنی جہاز نو یا دس دن تک اکیلا، بغیر کسی انسان کے، تقریباً چار سو میل تک چلتا رہا۔",
+     "en": "So for nine or ten days the ship probably sailed alone, for almost four hundred miles.",
+     "hi": "यानी जहाज़ नौ या दस दिन तक शायद अकेला, बिना किसी इंसान के, लगभग चार सौ मील तक चलता रहा।"
+    },
+    {
+     "ur": "جو کچھ بھی ہوا، اسی پچیس نومبر کی صبح کے آس پاس ہوا ہو گا۔",
+     "en": "Whatever happened must have happened around that morning.",
+     "hi": "जो कुछ भी हुआ, उसी पच्चीस नवंबर की सुबह के आसपास हुआ होगा।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "timeline",
+     "cam": 0,
+     "weight": 1.5,
+     "params": {
+      "events": [
+       {
+        "when": "7 Nov 1872",
+        "label": "Leaves New York"
+       },
+       {
+        "when": "25 Nov",
+        "label": "Last log entry"
+       },
+       {
+        "when": "5 Dec",
+        "label": "Found empty"
+       },
+       {
+        "when": "1885",
+        "label": "Wrecked at Haiti"
+       }
+      ]
+     }
+    },
+    {
+     "scene": "archive",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "globe",
+     "cam": 0,
+     "weight": 0.8,
+     "params": {
+      "markers": [
+       {
+        "label": "Azores",
+        "lat": 37.0,
+        "lon": -25.1
+       }
+      ],
+      "lat": 25,
+      "lon": -30
+     }
+    }
+   ]
+  },
+  {
+   "key": "inquiry",
+   "title_en": "Murder, Pirates or Fraud?",
+   "sources": [
+    "smith",
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "جہاز کو Gibraltar لایا گیا، اور وہاں court میں investigation شروع ہوئی۔",
+     "en": "The ship was taken to Gibraltar, where a court began to investigate.",
+     "hi": "जहाज़ को जिब्राल्टर लाया गया, और वहाँ अदालत में जाँच शुरू हुई।"
+    },
+    {
+     "ur": "ایک officer کو پکا شک تھا کہ یہ murder کا case ہے۔",
+     "en": "One official was convinced it was a case of murder.",
+     "hi": "एक अफ़सर को पक्का शक था कि यह हत्या का मामला है।"
+    },
+    {
+     "ur": "اس نے تین مہینے سے زیادہ تحقیق کی، لیکن اسے foul play کا کوئی ثبوت نہیں ملا۔",
+     "en": "He investigated for more than three months, but found no evidence of foul play.",
+     "hi": "उसने तीन महीने से ज़्यादा जाँच की, लेकिन उसे किसी साज़िश का कोई सबूत नहीं मिला।"
+    },
+    {
+     "ur": "Pirates ہوتے تو قیمتی cargo لے جاتے، مگر barrels تو تقریباً سارے اپنی جگہ موجود تھے۔",
+     "en": "Pirates would have taken the valuable cargo, but almost every barrel was still in place.",
+     "hi": "समुद्री डाकू होते तो क़ीमती माल ले जाते, मगर पीपे तो लगभग सारे अपनी जगह मौजूद थे।"
+    },
+    {
+     "ur": "پھر Sherlock Holmes کے writer نے اس پر ایک خیالی کہانی لکھی، اور لوگ اسی کہانی کو سچ سمجھنے لگے۔",
+     "en": "Then the author of Sherlock Holmes wrote a fictional story about it, and people began to take that story as fact.",
+     "hi": "फिर शरलॉक होम्स के लेखक ने इस पर एक काल्पनिक कहानी लिखी, और लोग उसी कहानी को सच समझने लगे।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "archive",
+     "cam": 1,
+     "weight": 1.1,
+     "params": {}
+    },
+    {
+     "scene": "archive",
+     "cam": 0,
+     "weight": 0.9,
+     "params": {}
+    },
+    {
+     "scene": "ocean_ship",
+     "cam": 2,
+     "weight": 0.9,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "theory",
+   "title_en": "The Most Likely Answer",
+   "sources": [
+    "smith",
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "تو سب سے مضبوط theory کیا ہے؟ یاد رکھیں، یہ صرف ایک theory ہے، ثابت شدہ fact نہیں۔",
+     "en": "So what is the strongest theory? Remember, it is only a theory, not a proven fact.",
+     "hi": "तो सबसे मज़बूत थ्योरी क्या है? याद रखें, यह सिर्फ़ एक थ्योरी है, साबित हुआ तथ्य नहीं।"
+    },
+    {
+     "ur": "ہو سکتا ہے pump خراب ہو گیا ہو، اس لیے captain کو پتا نہ چل سکا کہ جہاز میں کتنا پانی آ چکا ہے۔",
+     "en": "The pump may have failed, so the captain could not tell how much water had come in.",
+     "hi": "हो सकता है पंप ख़राब हो गया हो, इसलिए कप्तान को पता न चल सका कि जहाज़ में कितना पानी आ चुका है।"
+    },
+    {
+     "ur": "اوپر سے موسم خراب تھا، اور اس کی گھڑی بھی شاید غلط location بتا رہی تھی۔",
+     "en": "The weather had been rough, and his chronometer was probably giving him the wrong position.",
+     "hi": "ऊपर से मौसम ख़राब था, और उसकी घड़ी भी शायद ग़लत जगह बता रही थी।"
+    },
+    {
+     "ur": "جب زمین نظر آئی، تو اس نے family کو بچانے کے لیے سب کو lifeboat میں بٹھا دیا۔",
+     "en": "When land came into sight, he may have put everyone in the lifeboat to save his family.",
+     "hi": "जब ज़मीन नज़र आई, तो हो सकता है उसने परिवार को बचाने के लिए सबको लाइफ़बोट में बिठा दिया हो।"
+    },
+    {
+     "ur": "لیکن جہاز ڈوبا نہیں، اور وہ چھوٹی سی کشتی کبھی کسی کو نہیں ملی۔",
+     "en": "But the ship never sank, and that small boat was never found.",
+     "hi": "लेकिन जहाज़ डूबा नहीं, और वह छोटी सी नाव कभी किसी को नहीं मिली।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "ocean_ship",
+     "cam": 1,
+     "weight": 1.2,
+     "params": {
+      "storm": 0.9
+     }
+    },
+    {
+     "scene": "bars",
+     "cam": 0,
+     "weight": 1.2,
+     "params": {
+      "title": "Barrels of alcohol aboard",
+      "values": [
+       1701,
+       9
+      ],
+      "labels": [
+       "Loaded",
+       "Found empty"
+      ],
+      "unit": ""
+     }
+    },
+    {
+     "scene": "ocean_ship",
+     "cam": 0,
+     "weight": 0.8,
+     "params": {
+      "storm": 0.7
+     }
+    }
+   ]
+  },
+  {
+   "key": "closing",
+   "title_en": "The Sea Keeps Its Secret",
+   "sources": [
+    "smith",
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "Mary Celeste خود اس کے بعد بھی بارہ سال تک چلتا رہا۔",
+     "en": "The Mary Celeste herself sailed on for another twelve years.",
+     "hi": "मैरी सेलेस्ट ख़ुद इसके बाद भी बारह साल तक चलता रहा।"
+    },
+    {
+     "ur": "پھر اٹھارہ سو پچاسی میں اس کے آخری captain نے insurance کے پیسوں کے لیے اسے جان بوجھ کر Haiti کے پاس چٹانوں سے ٹکرا دیا۔",
+     "en": "Then in 1885 her last captain deliberately ran her onto a reef near Haiti for the insurance money.",
+     "hi": "फिर अठारह सौ पचासी में उसके आख़िरी कप्तान ने बीमे के पैसों के लिए उसे जान-बूझकर हैती के पास चट्टानों से टकरा दिया।"
+    },
+    {
+     "ur": "جہاز ختم ہو گیا، لیکن سوال آج بھی زندہ ہے۔",
+     "en": "The ship was gone, but the question is still alive.",
+     "hi": "जहाज़ ख़त्म हो गया, लेकिन सवाल आज भी ज़िंदा है।"
+    },
+    {
+     "ur": "شاید captain نے ایک غلط فیصلہ کیا، یا شاید اس وقت وہی فیصلہ صحیح لگ رہا تھا۔",
+     "en": "Perhaps the captain made one wrong decision, or perhaps at that moment it seemed the right one.",
+     "hi": "शायद कप्तान ने एक ग़लत फ़ैसला किया, या शायद उस वक़्त वही फ़ैसला सही लग रहा था।"
+    },
+    {
+     "ur": "دس لوگوں کے ساتھ اصل میں کیا ہوا، یہ صرف سمندر جانتا ہے۔",
+     "en": "What really happened to those ten people, only the sea knows.",
+     "hi": "दस लोगों के साथ असल में क्या हुआ, यह सिर्फ़ समुद्र जानता है।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "ocean_ship",
+     "cam": 2,
+     "weight": 1.2,
+     "params": {
+      "storm": 0.4
+     }
+    },
+    {
+     "scene": "globe",
+     "cam": 1,
+     "weight": 0.9,
+     "params": {
+      "markers": [
+       {
+        "label": "Haiti",
+        "lat": 18.6,
+        "lon": -72.8
+       }
+      ],
+      "lat": 20,
+      "lon": -60
+     }
+    },
+    {
+     "scene": "ocean_ship",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {
+      "storm": 0.2
+     }
+    }
+   ]
+  }
+ ],
+ "shorts": [
+  {
+   "slug": "ghost-ship",
+   "title_en": "The Ship Found With Nobody Aboard",
+   "sources": [
+    "smith",
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "سمندر کے بیچ ایک جہاز ملا، سامان پورا، کھانا پورا، لیکن انسان ایک بھی نہیں۔",
+     "en": "A ship was found in mid-ocean. Cargo aboard, food aboard, but not a single person.",
+     "hi": "समुद्र के बीच एक जहाज़ मिला, सामान पूरा, खाना पूरा, लेकिन इंसान एक भी नहीं।"
+    },
+    {
+     "ur": "یہ دسمبر اٹھارہ سو بہتر کی بات ہے، اور جہاز کا نام تھا Mary Celeste۔",
+     "en": "It was December 1872, and the ship was the Mary Celeste.",
+     "hi": "यह दिसंबर अठारह सौ बहत्तर की बात है, और जहाज़ का नाम था मैरी सेलेस्ट।"
+    },
+    {
+     "ur": "اس پر captain، اس کی wife، دو سال کی بیٹی اور سات crew members سوار تھے۔",
+     "en": "Aboard had been the captain, his wife, their two-year-old daughter and seven crew.",
+     "hi": "उस पर कप्तान, उसकी पत्नी, दो साल की बेटी और सात नाविक सवार थे।"
+    },
+    {
+     "ur": "اندر چھ مہینے کا کھانا پڑا تھا، اور crew کا سامان بھی اپنی جگہ پر تھا۔",
+     "en": "Inside was six months of food, and the crew's belongings were still in place.",
+     "hi": "अंदर छह महीने का खाना पड़ा था, और नाविकों का सामान भी अपनी जगह पर था।"
+    },
+    {
+     "ur": "صرف ایک چیز غائب تھی، جہاز کی اکلوتی lifeboat۔",
+     "en": "One thing was missing: the ship's only lifeboat.",
+     "hi": "सिर्फ़ एक चीज़ ग़ायब थी, जहाज़ की इकलौती लाइफ़बोट।"
+    },
+    {
+     "ur": "یعنی وہ خود جہاز چھوڑ کر گئے، لیکن کیوں؟ جہاز تو ڈوب بھی نہیں رہا تھا۔",
+     "en": "So they seem to have left by themselves. But why? The ship was not even sinking.",
+     "hi": "यानी वे शायद ख़ुद जहाज़ छोड़कर गए, लेकिन क्यों? जहाज़ तो डूब भी नहीं रहा था।"
+    },
+    {
+     "ur": "وہ دس لوگ پھر کبھی نہیں ملے۔ آپ کے خیال میں کیا ہوا ہو گا؟",
+     "en": "Those ten people were never found. What do you think happened?",
+     "hi": "वे दस लोग फिर कभी नहीं मिले। आपके ख़याल में क्या हुआ होगा?"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "ocean_ship",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {
+      "storm": 0.3
+     }
+    },
+    {
+     "scene": "ocean_ship",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {
+      "storm": 0.4
+     }
+    },
+    {
+     "scene": "archive",
+     "cam": 0,
+     "weight": 0.9,
+     "params": {}
+    },
+    {
+     "scene": "ocean_ship",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {
+      "storm": 0.3
+     }
+    }
+   ]
+  },
+  {
+   "slug": "one-mistake",
+   "title_en": "One Mistake May Have Killed Them All",
+   "sources": [
+    "smith"
+   ],
+   "lines": [
+    {
+     "ur": "ہو سکتا ہے دس لوگوں کی جان صرف ایک خراب pump کی وجہ سے گئی ہو۔",
+     "en": "Ten people may have died because of one broken pump.",
+     "hi": "हो सकता है दस लोगों की जान सिर्फ़ एक ख़राब पंप की वजह से गई हो।"
+    },
+    {
+     "ur": "Mary Celeste پر جب sailors پہنچے، تو انہیں ایک pump کھلا ہوا ملا۔",
+     "en": "When sailors reached the Mary Celeste, they found one pump taken apart.",
+     "hi": "मैरी सेलेस्ट पर जब नाविक पहुँचे, तो उन्हें एक पंप खुला हुआ मिला।"
+    },
+    {
+     "ur": "Researchers کی theory یہ ہے کہ pump بند ہو گیا تھا، اور captain کو لگا کہ جہاز ڈوب رہا ہے۔",
+     "en": "Researchers suggest the pump was blocked, and the captain believed the ship was sinking.",
+     "hi": "शोधकर्ताओं की थ्योरी यह है कि पंप बंद हो गया था, और कप्तान को लगा कि जहाज़ डूब रहा है।"
+    },
+    {
+     "ur": "اس کی گھڑی بھی شاید غلط تھی، اس لیے وہ اپنی اصل location سے تقریباً ایک سو بیس میل دور سمجھ رہا تھا۔",
+     "en": "His chronometer was probably wrong too, putting him about 120 miles from where he thought he was.",
+     "hi": "उसकी घड़ी भी शायद ग़लत थी, इसलिए वह अपनी असली जगह से लगभग एक सौ बीस मील दूर समझ रहा था।"
+    },
+    {
+     "ur": "پھر زمین نظر آئی، اور اس نے سب کو lifeboat میں اترنے کا کہہ دیا۔",
+     "en": "Then land appeared, and he may have ordered everyone into the lifeboat.",
+     "hi": "फिर ज़मीन नज़र आई, और शायद उसने सबको लाइफ़बोट में उतरने को कह दिया।"
+    },
+    {
+     "ur": "مگر جہاز تو چلتا رہا، اور وہ کشتی سمندر میں گم ہو گئی۔",
+     "en": "But the ship sailed on, and the small boat was lost at sea.",
+     "hi": "मगर जहाज़ तो चलता रहा, और वह नाव समुद्र में खो गई।"
+    },
+    {
+     "ur": "یہ صرف ایک theory ہے، لیکن اگر یہ سچ ہے، تو وہ جہاز پر رہتے تو بچ جاتے۔",
+     "en": "It is only a theory. But if it is true, they would have lived had they stayed aboard.",
+     "hi": "यह सिर्फ़ एक थ्योरी है, लेकिन अगर यह सच है, तो वे जहाज़ पर रहते तो बच जाते।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "ocean_ship",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {
+      "storm": 0.95
+     }
+    },
+    {
+     "scene": "archive",
+     "cam": 1,
+     "weight": 0.9,
+     "params": {}
+    },
+    {
+     "scene": "ocean_ship",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {
+      "storm": 0.8
+     }
+    },
+    {
+     "scene": "ocean_ship",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {
+      "storm": 0.4
+     }
+    }
+   ]
+  }
+ ],
+ "origin": "curated",
+ "subject": "Mary Celeste"
+}

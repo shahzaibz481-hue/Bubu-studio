@@ -50,7 +50,8 @@ def narration_clarity(voice_wav: Path, script: str) -> tuple[bool | None, str]:
     """Free speech recognition (Whisper, local) must recognise the narration as the written script."""
     try:
         from faster_whisper import WhisperModel
-        segs, _ = WhisperModel("large-v3-turbo", device="cpu", compute_type="int8").transcribe(str(voice_wav), language="ur", beam_size=2, vad_filter=True); heard = " ".join(s.text for s in segs)
+        audio = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", str(voice_wav), "-ac", "1", "-ar", "16000", "-f", "f32le", "-"], capture_output=True, check=True).stdout, np.float32)
+        segs, _ = WhisperModel("large-v3-turbo", device="cpu", compute_type="int8").transcribe(audio, language="ur", beam_size=2, vad_filter=True); heard = " ".join(s.text for s in segs)
     except Exception as exc:
         return None, f"speech recogniser unavailable: {exc!r}"[:240]
     k = SequenceMatcher(None, _plain(script), _plain(heard), autojunk=False).ratio(); return k >= .62, f"{k:.0%} of the script recognised by independent speech recognition"

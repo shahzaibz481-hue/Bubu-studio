@@ -149,6 +149,15 @@ def correct_audience(rows: list[dict[str, Any]], save: Callable[[str], Any]) -> 
         save(todo[v["id"]])
 
 
+def views(rows: list[dict[str, Any]], items: dict[str, dict[str, Any]]) -> list[dict[str, Any]]:
+    """Real YouTube views of every posted documentary; Sunday's category comes from these."""
+    films = {video_id(r["url"]): r for r in rows if r["platform"] == "youtube" and r["mode"] == "main" and r["status"] in ("scheduled", "published") and video_id(r["url"])}
+    if not films or not os.environ.get("YT_REFRESH_TOKEN"): return []
+    from bot import publish
+    got = publish._yt().videos().list(part="statistics", id=",".join(list(films)[-50:])).execute().get("items", [])
+    return [{"production_id": films[v["id"]]["production_id"], "category_slug": items[films[v["id"]]["production_id"]]["category_slug"], "platform": "youtube", "published_at": films[v["id"]]["publish_at"], "views": int(v["statistics"].get("viewCount", 0)), "checked_at": utc_now_iso()} for v in got]
+
+
 def routes() -> dict[str, str]:
     """YouTube moves to GitHub by itself once Google's audit has passed (checked twice a week on main)."""
     try:
@@ -171,6 +180,7 @@ def cmd_run(owner: str) -> int:
             refused = isinstance(exc, (RuntimeError, ValueError)) and not isinstance(exc, (OSError, json.JSONDecodeError)); done = {"status": "pending" if refused and row["tries"] < MAX_TRIES else "failed" if refused else "check", "error": re.sub(r"access_token=[^&\s]+", "access_token=…", f"{type(exc).__name__}: {exc}")[:300]}; bad += 1
         with_state(lambda k=r["key"], d=done: mark(DATA, k, **d), f"doc-v2: {done['status']} {r['key']}"); print(f"[publish] {r['key']}: {done['status']} {done.get('url', '')}{done['error']}")
     correct_audience(rows, lambda k: with_state(lambda: mark(DATA, k, audience_checked=True), f"doc-v2: audience checked {k}"))
+    if seen := views(rows, {i["production_id"]: i for i in load(DATA / "review_queue.json", [])}): with_state(lambda: atomic_write_json(DATA / "performance.json", seen), "doc-v2: views of posted documentaries")
     for r in load(DATA / LOG, []): print(f"{r['key']}: {r['status']} via {r['route']} at {r['publish_at']}")
     return 1 if bad else 0
 

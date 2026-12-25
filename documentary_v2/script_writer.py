@@ -1,4 +1,4 @@
-"""Write a new, sourced documentary and five Shorts with free tools only.
+"""Write a new, sourced documentary and two Shorts with free tools only.
 
 topic (reader interest + history) -> verified facts -> outline -> narration in Urdu/English/Hindi ->
 line-by-line fact check -> 3D scene plan. A fact is used only if its supporting sentence is found,
@@ -25,7 +25,7 @@ SCENES = {
 FIT = {"history-civilizations": ("ancient_city", "excavation", "desert_pyramid", "archive", "ocean_ship", "mountains", "globe", "great_bath"), "mystery-unsolved": ("archive", "ocean_ship", "mountains", "mountains:polar", "globe", "excavation", "desert_pyramid", "radio_dishes"), "science-universe": ("planet", "globe", "radio_dishes", "star_orbits", "spacetime", "black_hole", "merger", "archive"),
        "real-stories-events": ("archive", "ocean_ship", "modern_city", "mountains", "mountains:polar", "mountains:volcano", "globe", "factory"), "business-billionaires": ("modern_city", "factory", "archive", "ocean_ship", "globe"), "hidden-world-geography": ("mountains", "mountains:volcano", "mountains:polar", "ocean_ship", "globe", "desert_pyramid", "excavation", "archive")}
 WANTED = {"history-civilizations": "ancient cities, empires, monuments, inventions of the past", "mystery-unsolved": "real unsolved historical mysteries, lost ships, unexplained places (no conspiracy theories)", "science-universe": "planets, space missions, physics and astronomy discoveries", "real-stories-events": "famous real expeditions, disasters, rescues and engineering events that ended before 2010", "business-billionaires": "histories of famous companies, trade routes and industries (not the private lives of living people)", "hidden-world-geography": "extreme, remote or strange real places on Earth"}
-STYLE = "Write spoken Urdu for a cinematic documentary: warm, clear, natural Pakistani Urdu, short sentences, no translated-sounding phrases, no headings. Write every number in Urdu words. Use only Urdu script in ur (names too) and only Devanagari in hi. In en write numbers as digits. en and hi must say exactly what ur says."
+STYLE = "ur is narration in the everyday Urdu people speak in Pakistan, never formal or literary: warm, clear, short sentences, no headings. Write Urdu words in Urdu script. Write common English words (such as discovery, system, pressure, scientists, record) and foreign names in English letters inside the sentence, about 1 word in 5. Example: ذرا imagine کریں، ایک شہر جہاں ہر گھر میں اپنا water system تھا۔ Write every number in Urdu words in Urdu script. hi is the same in simple Hindi, only Devanagari. en is plain English with digits. en and hi must say exactly what ur says."
 PARTS_AT = 27      # verified facts one 180-240 second film can carry without dropping anything
 
 
@@ -90,7 +90,8 @@ def show(facts: list[dict[str, Any]]) -> str: return "\n".join(f"{f['id']}. {f['
 def line_faults(lines: list[dict[str, str]], allowed: set[str]) -> list[str]:
     out = []
     for i, x in enumerate(lines, 1):
-        if not packs.URDU.search(x["ur"]) or packs.HINDI.search(x["ur"]) or re.search(r"[A-Za-z]{2,}", x["ur"]): out.append(f"line {i}: ur must be only Urdu script")
+        if not packs.spoken_urdu(x["ur"]): out.append(f"line {i}: ur must be Urdu in Urdu script with only some English words")
+        if re.search(r"\d", x["ur"]): out.append(f"line {i}: write numbers in Urdu words in ur")
         if not packs.HINDI.search(x["hi"]) or packs.URDU.search(x["hi"]): out.append(f"line {i}: hi must be only Devanagari")
         extra = {n for n in R.numbers(x["en"]) if n not in allowed}
         if extra: out.append(f"line {i}: the number {', '.join(sorted(extra))} is not in the facts")
@@ -121,22 +122,21 @@ def write_lines(w: Any, task: str, facts: list[dict[str, Any]], lo: int, hi: int
 
 
 # ------------------------------------------------------------------ 3D scene plan
-def data_shots(w: Any, art: dict[str, Any], title_ur: str, facts: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
+def data_shots(art: dict[str, Any], w: Any, facts: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
     """Map, timeline and chart built only from verified coordinates, years and figures."""
     out: dict[str, dict[str, Any]] = {}; by = {f["id"]: f for f in facts}
     if art["coordinates"]:
-        name = w.json(f"Write the name '{art['title']}' in Urdu script, at most 3 words, name only.", obj(ur=STR), temperature=0, max_tokens=60)["ur"]; lat, lon = art["coordinates"]
-        if packs.URDU.search(name) and not packs.LATIN.search(name): out["map3d"] = {"center": [lat, lon], "span": 26, "markers": [{"label": name, "lat": lat, "lon": lon, "main": True}]}
+        name = art["title"].split("(")[0].split(",")[0].strip()[:28]; lat, lon = art["coordinates"]; out["map3d"] = {"center": [lat, lon], "span": 26, "markers": [{"label": name, "lat": lat, "lon": lon, "main": True}]}
     dated = [f for f in facts if re.search(r"\b(1[0-9]{3}|20[0-2][0-9]|[1-9][0-9]{2,3} BCE?)\b", f["claim"])]
     if len(dated) >= 3:
-        ev = w.json(f"Choose 3 or 4 key dated events for a timeline. year: digits only as in the fact. label_ur: 2 to 4 Urdu words. fact: the fact number.\n{show(dated)}", obj(events=arr(obj(year=STR, label_ur=STR, bce={"type": "boolean"}, fact={"type": "integer"}), 3, 4)), temperature=.1, max_tokens=500)["events"]
-        ok = {e["year"]: e for e in ev if e["fact"] in by and e["year"].isdigit() and e["year"] in R.numbers(by[e["fact"]]["quote"]) and e["bce"] == bool(re.search(rf"{e['year']} ?B\.?C", by[e["fact"]]["claim"] + by[e["fact"]]["quote"])) and packs.URDU.search(e["label_ur"]) and not packs.LATIN.search(e["label_ur"])}
-        if len(ok) >= 3: out["timeline"] = {"events": [{"when": e["year"] + (" ق م" if e["bce"] else ""), "label": e["label_ur"]} for e in sorted(ok.values(), key=lambda e: -int(e["year"]) if e["bce"] else int(e["year"]))]}
+        ev = w.json(f"Choose 3 or 4 key dated events for a timeline. year: digits only as in the fact. label: 2 to 4 English words. fact: the fact number.\n{show(dated)}", obj(events=arr(obj(year=STR, label=STR, bce={"type": "boolean"}, fact={"type": "integer"}), 3, 4)), temperature=.1, max_tokens=500)["events"]
+        ok = {e["year"]: e for e in ev if e["fact"] in by and e["year"].isdigit() and e["year"] in R.numbers(by[e["fact"]]["quote"]) and e["bce"] == bool(re.search(rf"{e['year']} ?B\.?C", by[e["fact"]]["claim"] + by[e["fact"]]["quote"])) and packs.LATIN.search(e["label"])}
+        if len(ok) >= 3: out["timeline"] = {"events": [{"when": e["year"] + (" BCE" if e["bce"] else ""), "label": e["label"][:32]} for e in sorted(ok.values(), key=lambda e: -int(e["year"]) if e["bce"] else int(e["year"]))]}
     figured = [f for f in facts if len(R.numbers(f["quote"])) >= 1]
     if figured:
-        ch = w.json(f"Is there a fair comparison of 2 to 4 numbers that share the SAME unit and kind (all lengths, all people, all prices)? Years are not allowed. If yes give the chart, if not set possible to false. unit: short Latin symbol such as m, km, or empty. labels in Urdu, 1 to 3 words.\n{show(figured)}", obj(possible={"type": "boolean"}, title_ur=STR, unit=STR, items=arr(obj(label_ur=STR, value={"type": "number"}, fact={"type": "integer"}), 0, 4)), temperature=0, max_tokens=500); items = ch["items"] if ch["possible"] else []
-        good = [i for i in items if i["fact"] in by and i["value"] > 0 and f"{i['value']:g}" in {f"{float(n):g}" for n in R.numbers(by[i["fact"]]["quote"]) if n.count(".") < 2} and not packs.LATIN.search(i["label_ur"])]
-        if len(good) >= 2 and len(good) == len(items) and len(ch["unit"]) <= 4 and not all(1000 <= i["value"] <= 2030 for i in good): vals = [i["value"] for i in good]; out["bars"] = {"title": ch["title_ur"], "values": vals, "labels": [i["label_ur"] for i in good], "unit": ch["unit"], **({"scale": "log"} if max(vals) / min(vals) > 40 else {})}
+        ch = w.json(f"Is there a fair comparison of 2 to 4 numbers that share the SAME unit and kind (all lengths, all people, all prices)? Years are not allowed. If yes give the chart, if not set possible to false. unit: short Latin symbol such as m, km, or empty. title and labels in English, 1 to 3 words.\n{show(figured)}", obj(possible={"type": "boolean"}, title=STR, unit=STR, items=arr(obj(label=STR, value={"type": "number"}, fact={"type": "integer"}), 0, 4)), temperature=0, max_tokens=500); items = ch["items"] if ch["possible"] else []
+        good = [i for i in items if i["fact"] in by and i["value"] > 0 and f"{i['value']:g}" in {f"{float(n):g}" for n in R.numbers(by[i["fact"]]["quote"]) if n.count(".") < 2} and packs.LATIN.search(i["label"])]
+        if len(good) >= 2 and len(good) == len(items) and len(ch["unit"]) <= 4 and not all(1000 <= i["value"] <= 2030 for i in good): vals = [i["value"] for i in good]; out["bars"] = {"title": ch["title"][:40], "values": vals, "labels": [i["label"][:22] for i in good], "unit": ch["unit"], **({"scale": "log"} if max(vals) / min(vals) > 40 else {})}
     return out
 
 
@@ -158,20 +158,20 @@ ARC = ("hook: the most surprising verified fact, then a question the film will a
 
 def build(w: Any, slug: str, art: dict[str, Any], second: list[dict[str, str]], facts: list[dict[str, Any]], part: tuple[int, int] = (1, 1)) -> dict[str, Any]:
     ids = [f["id"] for f in facts]; by = {f["id"]: f for f in facts}; tail = f" This is part {part[0]} of {part[1]}." if part[1] > 1 else ""
-    plan = w.json(f"Plan a 3.5 minute Urdu documentary about {art['title']}.{tail} Its 7 chapters are: " + "; ".join(f"{i + 1}) {a}" for i, a in enumerate(ARC)) + ".\nGive each chapter 2 to 5 fact numbers; use every fact in the chapter where it fits best; a fact may appear twice only if chapter 1 teases it. title_ur: a gripping but honest Urdu title of 4 to 8 words. title_en: its English version. chapter titles: 2 to 4 Urdu words. summary_en: two sentences. keywords: 6 English search phrases.\nFACTS:\n" + show(facts), obj(title_ur=STR, title_en=STR, summary_en=STR, keywords=arr(STR, 6, 6), chapters=arr(obj(title_ur=STR, facts=arr({"type": "integer"}, 2, 6)), 7, 7)), temperature=.4, max_tokens=1000)
+    plan = w.json(f"Plan a 3.5 minute Urdu documentary about {art['title']}.{tail} Its 7 chapters are: " + "; ".join(f"{i + 1}) {a}" for i, a in enumerate(ARC)) + ".\nGive each chapter 2 to 5 fact numbers; use every fact in the chapter where it fits best; a fact may appear twice only if chapter 1 teases it. title_en: a gripping but honest English title of 4 to 9 words that names the subject. chapter titles: 2 to 5 English words. summary_en: two sentences. keywords: 6 English search phrases.\nFACTS:\n" + show(facts), obj(title_en=STR, summary_en=STR, keywords=arr(STR, 6, 6), chapters=arr(obj(title_en=STR, facts=arr({"type": "integer"}, 2, 6)), 7, 7)), temperature=.4, max_tokens=1000)
     chosen = [[i for i in dict.fromkeys(c["facts"]) if i in by] for c in plan["chapters"]]; missing = [i for i in ids if not any(i in c for c in chosen)]
     for i in missing: min(chosen[1:], key=lambda c: (len(c), abs((c[0] if c else i) - i))).append(i)     # nothing verified is dropped
     chapters = []; said = ""
     for k, (c, idx) in enumerate(zip(plan["chapters"], chosen)):
         use = [by[i] for i in idx] or facts[:3]; log(f"chapter {k + 1}: {len(use)} facts")
-        lines = write_lines(w, f"Film: {plan['title_en']}. Write chapter {k + 1} of 7: {ARC[k]}." + (f" The previous chapter ended with: {said}" if said else " Start with a strong first sentence; no greeting.") + " Do not repeat the previous chapter.", use, 78, 92, (4, 7)); said = lines[-1]["ur"]
-        chapters.append({"key": f"c{k + 1}", "title_ur": c["title_ur"], "lines": lines, "sources": sorted({s for f in use for s in f["sources"]})})
-    ideas = w.json(f"Plan 5 different vertical Shorts from this film. Each has one single idea, its own hook and 2 to 4 fact numbers. title_ur: 3 to 6 Urdu words that make people curious and are true. title_en: its English version.\nFACTS:\n{show(facts)}", obj(shorts=arr(obj(title_ur=STR, title_en=STR, facts=arr({"type": "integer"}, 2, 4)), 5, 5)), temperature=.5, max_tokens=700)["shorts"]; shorts = []
+        lines = write_lines(w, f"Film: {plan['title_en']}. Write chapter {k + 1} of 7: {ARC[k]}." + (f" The previous chapter ended with: {said}" if said else " Start with a strong first sentence; no greeting.") + " Do not repeat the previous chapter.", use, 70, 82, (4, 7)); said = lines[-1]["ur"]
+        chapters.append({"key": f"c{k + 1}", "title_en": c["title_en"], "lines": lines, "sources": sorted({s for f in use for s in f["sources"]})})
+    ideas = w.json(f"Plan 2 different vertical Shorts from this film. Each has one single idea, its own hook and 2 to 4 fact numbers. title_en: 4 to 9 English words that make people curious and are true.\nFACTS:\n{show(facts)}", obj(shorts=arr(obj(title_en=STR, facts=arr({"type": "integer"}, 2, 4)), 2, 2)), temperature=.5, max_tokens=700)["shorts"]; shorts = []
     for k, s in enumerate(ideas):
         use = [by[i] for i in dict.fromkeys(s["facts"]) if i in by] or facts[k:k + 3]; log(f"short {k + 1}: {s['title_en']}")
         lines = write_lines(w, f"Write the narration of a 35 second Short called '{s['title_en']}' about {art['title']}. The first sentence must stop people from scrolling. Name the subject early. End with a question or a strong last thought.", use, 95, 112, (6, 9))
-        shorts.append({"slug": re.sub(r"[^a-z0-9]+", "-", s["title_en"].lower()).strip("-")[:50] or f"short-{k + 1}", "title_ur": s["title_ur"], "title_en": s["title_en"], "lines": lines, "sources": sorted({x for f in use for x in f["sources"]})})
-    data = data_shots(w, art, plan["title_ur"], facts)
+        shorts.append({"slug": re.sub(r"[^a-z0-9]+", "-", s["title_en"].lower()).strip("-")[:50] or f"short-{k + 1}", "title_en": s["title_en"], "lines": lines, "sources": sorted({x for f in use for x in f["sources"]})})
+    data = data_shots(art, w, facts)
     if not data: raise ValueError("no map, timeline or chart can be built from verified data")
     looks = scene_plan(w, slug, [(" ".join(x["en"] for x in c["lines"]), 3) for c in chapters + shorts]); used: dict[str, int] = {}; menu = list(FIT.get(slug, tuple(SCENES)))
     for k, c in enumerate(chapters):
@@ -182,7 +182,7 @@ def build(w: Any, slug: str, art: dict[str, Any], second: list[dict[str, str]], 
         names = looks[7 + k] + [m for m in menu if m not in looks[7 + k]]; s["shots"] = [shot(n, used, 1.0) for n in (names[0], names[1], names[0], names[2])]
         if k == 0 and "map3d" in data: s["shots"][1] = shot("map3d", {}, 1.0, data["map3d"])
     host = lambda u: R.urlparse(u).netloc.removeprefix("www."); sources = [{"id": "wiki", "title": f"Wikipedia: {art['title']}", "url": art["url"]}] + [{"id": f"src{i + 1}", "title": f"{host(s['url'])}: {s['title']}"[:120], "url": s["url"]} for i, s in enumerate(second)]; suffix = f"-part-{part[0]}" if part[1] > 1 else ""
-    return {"id": re.sub(r"[^a-z0-9]+", "-", plan["title_en"].lower()).strip("-")[:60] + suffix, "subject": art["title"], "category_slug": slug, "title_ur": plan["title_ur"] + (f" (حصہ {part[0]})" if part[1] > 1 else ""), "title_en": plan["title_en"] + (f" (Part {part[0]} of {part[1]})" if part[1] > 1 else ""), "summary_en": plan["summary_en"], "keywords": [art["title"], *plan["keywords"]], "sources": sources, "facts": [{k: f[k] for k in ("claim", "quote", "sources", "status")} for f in facts], "chapters": chapters, "shorts": shorts, "origin": "local_model"}
+    return {"id": re.sub(r"[^a-z0-9]+", "-", plan["title_en"].lower()).strip("-")[:60] + suffix, "subject": art["title"], "category_slug": slug, "title_en": plan["title_en"] + (f" (Part {part[0]} of {part[1]})" if part[1] > 1 else ""), "summary_en": plan["summary_en"], "keywords": [art["title"], *plan["keywords"]], "sources": sources, "facts": [{k: f[k] for k in ("claim", "quote", "sources", "status")} for f in facts], "chapters": chapters, "shorts": shorts, "origin": "local_model"}
 
 
 def write_new_pack(data: Path, day: dict[str, Any], now: datetime, episode: dict[str, Any] | None = None, writer: Any = None) -> dict[str, Any]:

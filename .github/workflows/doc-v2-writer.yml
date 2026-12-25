@@ -1,0 +1,21 @@
+name: Documentary Studio V2 — Write a spare script
+# A free, open-weight writer runs on GitHub's own machine: no key, no account, no paid service.
+# It runs beside the nightly production and keeps a sourced, fact-checked script ready for the coming days.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: doc-v2-writer, cancel-in-progress: false }
+jobs:
+  write:
+    if: github.ref == 'refs/heads/documentary-studio-v2'
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env: { GH_TOKEN: "${{ github.token }}", PYTHONUNBUFFERED: "1" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: documentary-studio-v2 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install -q numpy==1.26.4
+      - run: python -m documentary_v2.auto_producer write

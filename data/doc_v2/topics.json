@@ -89,7 +89,7 @@
     "title_ur": "موہن جو دڑو: پانی کو قابو کرنے والا شہر",
     "category_slug": "history-civilizations",
     "subject": "",
-    "status": "in_production",
+    "status": "superseded",
     "sources": [
       {
         "id": "unesco",
@@ -119,7 +119,7 @@
     "topic": "Black Holes: How We Saw the Unseeable",
     "title_ur": "بلیک ہول: جو نظر نہیں آتا، اسے کیسے دیکھا گیا؟",
     "category_slug": "science-universe",
-    "status": "in_production",
+    "status": "superseded",
     "sources": [
       {
         "id": "nasa",

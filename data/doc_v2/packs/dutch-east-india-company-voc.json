@@ -1,0 +1,742 @@
+{
+ "id": "dutch-east-india-company-voc",
+ "category_slug": "business-billionaires",
+ "title_en": "VOC: The Company With Its Own Army",
+ "summary_en": "The Dutch East India Company sold shares to the public, sailed thousands of ships and could wage war. This film follows how a trading company became a power, and what its profits cost other people.",
+ "keywords": [
+  "Dutch East India Company",
+  "VOC",
+  "first stock exchange",
+  "business history",
+  "spice trade",
+  "richest company",
+  "company documentary"
+ ],
+ "sources": [
+  {
+   "id": "umass",
+   "title": "University of Massachusetts Dartmouth: The VOC",
+   "url": "https://euro.sites.umassd.edu/files/2017/02/thevoc.pdf"
+  },
+  {
+   "id": "wiki",
+   "title": "Wikipedia: Dutch East India Company",
+   "url": "https://en.wikipedia.org/wiki/Dutch_East_India_Company"
+  }
+ ],
+ "facts": [
+  {
+   "claim": "The company was founded on 20 March 1602",
+   "sources": [
+    "umass",
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "Its charter let it make treaties, wage war and build forts",
+   "sources": [
+    "umass",
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "Its first capital was about 6.4 million guilders",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "Trading in its shares led to the Amsterdam Stock Exchange",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "Batavia, today's Jakarta, became its Asian headquarters in 1619",
+   "sources": [
+    "umass",
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "Nearly a million Europeans travelled on 4,785 of its ships between 1602 and 1796",
+   "sources": [
+    "wiki"
+   ],
+   "status": "estimate"
+  },
+  {
+   "claim": "Of roughly 15,000 people on the Banda Islands, about 14,000 were killed, enslaved or fled",
+   "sources": [
+    "wiki"
+   ],
+   "status": "estimate"
+  },
+  {
+   "claim": "Later dividends exceeded earnings and war with Britain hurt it badly",
+   "sources": [
+    "umass",
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "The company ended in 1799",
+   "sources": [
+    "umass",
+    "wiki"
+   ],
+   "status": "established"
+  }
+ ],
+ "chapters": [
+  {
+   "key": "hook",
+   "title_en": "A Company With an Army",
+   "sources": [
+    "umass",
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "ذرا imagine کریں، ایک private company جس کے پاس اپنی army ہو، اپنے جنگی جہاز ہوں، اور اپنے coins بھی۔",
+     "en": "Imagine a private company with its own army, its own warships and even its own coins.",
+     "hi": "ज़रा सोचिए, एक निजी कंपनी जिसके पास अपनी फ़ौज हो, अपने जंगी जहाज़ हों, और अपने सिक्के भी।"
+    },
+    {
+     "ur": "وہ دوسرے ملکوں کے ساتھ جنگ بھی کر سکتی ہو، اور agreement بھی۔",
+     "en": "A company that could go to war with other countries, and sign treaties with them.",
+     "hi": "वह दूसरे देशों के साथ जंग भी कर सकती हो, और समझौता भी।"
+    },
+    {
+     "ur": "یہ آج کی Google یا Apple نہیں، یہ سولہ سو دو کی ایک company تھی۔",
+     "en": "This is not today's Google or Apple. It was a company founded in 1602.",
+     "hi": "यह आज की गूगल या ऐपल नहीं, यह सोलह सौ दो की एक कंपनी थी।"
+    },
+    {
+     "ur": "لیکن جس company نے دنیا کو share market دیا، وہ خود تباہ کیسے ہو گئی؟",
+     "en": "But how did the company that gave the world a stock market destroy itself?",
+     "hi": "लेकिन जिस कंपनी ने दुनिया को शेयर बाज़ार दिया, वह ख़ुद तबाह कैसे हो गई?"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "ocean_ship",
+     "cam": 0,
+     "weight": 1.2,
+     "params": {
+      "storm": 0.3,
+      "sky": "gold"
+     }
+    },
+    {
+     "scene": "modern_city",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "archive",
+     "cam": 0,
+     "weight": 0.9,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "spice",
+   "title_en": "It Began With Spices",
+   "sources": [
+    "umass",
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "اس زمانے میں Europe کے لوگ لونگ، کالی مرچ اور جائفل کے دیوانے تھے۔",
+     "en": "In those days Europe was mad for cloves, pepper and nutmeg.",
+     "hi": "उस ज़माने में यूरोप के लोग लौंग, काली मिर्च और जायफल के दीवाने थे।"
+    },
+    {
+     "ur": "یہ spices ہزاروں کلومیٹر دور، آج کے Indonesia کے islands سے آتے تھے۔",
+     "en": "These spices came from islands thousands of kilometres away, in today's Indonesia.",
+     "hi": "ये मसाले हज़ारों किलोमीटर दूर, आज के इंडोनेशिया के द्वीपों से आते थे।"
+    },
+    {
+     "ur": "ایک سفر میں مہینے لگتے تھے، اور بہت سے جہاز واپس ہی نہیں آتے تھے۔",
+     "en": "A single voyage took months, and many ships never came back.",
+     "hi": "एक सफ़र में महीने लगते थे, और बहुत से जहाज़ वापस ही नहीं आते थे।"
+    },
+    {
+     "ur": "Dutch تاجر آپس میں ہی competition کر رہے تھے، اور profit کم ہو رہا تھا۔",
+     "en": "Dutch merchants were competing with one another, and profits were falling.",
+     "hi": "डच व्यापारी आपस में ही मुक़ाबला कर रहे थे, और मुनाफ़ा कम हो रहा था।"
+    },
+    {
+     "ur": "تو بیس مارچ سولہ سو دو کو حکومت نے سب کو ملا کر ایک ہی company بنا دی، جس کا short نام تھا VOC۔",
+     "en": "So on 20 March 1602 the government merged them into a single company, known as the VOC.",
+     "hi": "तो बीस मार्च सोलह सौ दो को सरकार ने सबको मिलाकर एक ही कंपनी बना दी, जिसका छोटा नाम था वीओसी।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "map3d",
+     "cam": 0,
+     "weight": 1.5,
+     "params": {
+      "center": [
+       8,
+       62
+      ],
+      "span": 78,
+      "highlight": [
+       "Netherlands",
+       "Indonesia"
+      ],
+      "markers": [
+       {
+        "label": "Amsterdam",
+        "lat": 52.4,
+        "lon": 4.9,
+        "main": true
+       },
+       {
+        "label": "Batavia",
+        "lat": -6.2,
+        "lon": 106.8
+       }
+      ],
+      "routes": [
+       [
+        [
+         52.4,
+         4.9
+        ],
+        [
+         15,
+         -20
+        ],
+        [
+         -34.5,
+         18.5
+        ],
+        [
+         -10,
+         75
+        ],
+        [
+         -6.2,
+         106.8
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "scene": "ocean_ship",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {
+      "storm": 0.4
+     }
+    },
+    {
+     "scene": "archive",
+     "cam": 1,
+     "weight": 0.8,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "shares",
+   "title_en": "Anyone Could Buy a Share",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "اب مسئلہ یہ تھا کہ اتنے بڑے کام کے لیے پیسہ کہاں سے آئے؟",
+     "en": "The problem was: where would the money for such a huge project come from?",
+     "hi": "अब मसला यह था कि इतने बड़े काम के लिए पैसा कहाँ से आए?"
+    },
+    {
+     "ur": "Company نے ایک نیا idea نکالا، اس نے اپنے shares عام لوگوں کو بیچ دیے۔",
+     "en": "The company had a new idea. It sold its shares to the public.",
+     "hi": "कंपनी ने एक नया तरीक़ा निकाला, उसने अपने शेयर आम लोगों को बेच दिए।"
+    },
+    {
+     "ur": "اس طرح تقریباً چونسٹھ لاکھ guilders جمع ہو گئے، جو اس وقت بہت بڑی رقم تھی۔",
+     "en": "That raised about 6.4 million guilders, a huge sum at the time.",
+     "hi": "इस तरह लगभग चौंसठ लाख गिल्डर जमा हो गए, जो उस वक़्त बहुत बड़ी रक़म थी।"
+    },
+    {
+     "ur": "پھر لوگ یہ shares ایک دوسرے کو بیچنے لگے، اور یہیں سے Amsterdam Stock Exchange نکلی۔",
+     "en": "Then people began selling these shares to each other, and out of that grew the Amsterdam Stock Exchange.",
+     "hi": "फिर लोग ये शेयर एक-दूसरे को बेचने लगे, और यहीं से एम्स्टर्डम स्टॉक एक्सचेंज निकला।"
+    },
+    {
+     "ur": "آج جب آپ کسی company کا share خریدتے ہیں، تو کہیں نہ کہیں یہی idea کام کر رہا ہوتا ہے۔",
+     "en": "When you buy a share today, the same basic idea is still at work.",
+     "hi": "आज जब आप किसी कंपनी का शेयर ख़रीदते हैं, तो कहीं न कहीं यही विचार काम कर रहा होता है।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "modern_city",
+     "cam": 2,
+     "weight": 1.2,
+     "params": {}
+    },
+    {
+     "scene": "archive",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "modern_city",
+     "cam": 1,
+     "weight": 0.9,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "power",
+   "title_en": "Bigger Than a Business",
+   "sources": [
+    "umass",
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "VOC صرف ایک business نہیں تھی، یہ تقریباً ایک حکومت بن گئی۔",
+     "en": "The VOC was not just a business. It became almost a government.",
+     "hi": "वीओसी सिर्फ़ एक कारोबार नहीं थी, यह लगभग एक सरकार बन गई।"
+    },
+    {
+     "ur": "سولہ سو انیس میں اس نے Jakarta پر قبضہ کیا، اس کا نام Batavia رکھا، اور اسے اپنا Asian headquarters بنا لیا۔",
+     "en": "In 1619 it seized Jakarta, renamed it Batavia, and made it its Asian headquarters.",
+     "hi": "सोलह सौ उन्नीस में उसने जकार्ता पर क़ब्ज़ा किया, उसका नाम बटाविया रखा, और उसे अपना एशियाई मुख्यालय बना लिया।"
+    },
+    {
+     "ur": "اگلے تقریباً دو سو سال میں اس کے چار ہزار سات سو سے زیادہ جہاز Asia گئے۔",
+     "en": "Over almost two centuries more than 4,700 of its ships sailed to Asia.",
+     "hi": "अगले लगभग दो सौ साल में उसके चार हज़ार सात सौ से ज़्यादा जहाज़ एशिया गए।"
+    },
+    {
+     "ur": "ان جہازوں پر تقریباً دس لاکھ لوگ نکلے، اور ان میں سے زیادہ تر کبھی واپس نہیں آئے۔",
+     "en": "Nearly a million people sailed on them, and most of them never returned.",
+     "hi": "उन जहाज़ों पर लगभग दस लाख लोग निकले, और उनमें से ज़्यादातर कभी वापस नहीं आए।"
+    },
+    {
+     "ur": "English company بھی ان سے بہت پیچھے تھی۔",
+     "en": "Even its English rival sent far fewer ships.",
+     "hi": "अंग्रेज़ों की कंपनी भी उनसे बहुत पीछे थी।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "bars",
+     "cam": 0,
+     "weight": 1.4,
+     "params": {
+      "title": "Ships sent to Asia",
+      "values": [
+       4785,
+       2690
+      ],
+      "labels": [
+       "Dutch VOC",
+       "English company"
+      ],
+      "unit": ""
+     }
+    },
+    {
+     "scene": "ocean_ship",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {
+      "storm": 0.4
+     }
+    },
+    {
+     "scene": "factory",
+     "cam": 0,
+     "weight": 0.8,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "price",
+   "title_en": "The Dark Side",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "لیکن اس پیسے کے پیچھے ایک بہت dark کہانی بھی ہے۔",
+     "en": "But there is a very dark story behind this money.",
+     "hi": "लेकिन इस पैसे के पीछे एक बहुत काली कहानी भी है।"
+    },
+    {
+     "ur": "جائفل صرف Banda نام کے چھوٹے islands پر اگتا تھا، اور company کو اس پر پورا control چاہیے تھا۔",
+     "en": "Nutmeg grew on the tiny Banda Islands, and the company wanted total control of it.",
+     "hi": "जायफल बांडा नाम के छोटे द्वीपों पर उगता था, और कंपनी को उस पर पूरा नियंत्रण चाहिए था।"
+    },
+    {
+     "ur": "سولہ سو اکیس تک اس نے وہاں کے لوگوں پر حملے کیے۔",
+     "en": "By 1621 it had attacked and conquered the people who lived there.",
+     "hi": "सोलह सौ इक्कीस तक उसने वहाँ के लोगों पर हमले किए।"
+    },
+    {
+     "ur": "اندازہ ہے کہ پندرہ ہزار میں سے چودہ ہزار لوگ یا تو مارے گئے، یا غلام بنے، یا بھاگ گئے۔",
+     "en": "Of about fifteen thousand people, an estimated fourteen thousand were killed, enslaved or driven away.",
+     "hi": "अनुमान है कि पंद्रह हज़ार में से चौदह हज़ार लोग या तो मारे गए, या ग़ुलाम बने, या भाग गए।"
+    },
+    {
+     "ur": "یعنی Europe کی kitchen تک پہنچنے والی خوشبو کی قیمت کسی اور نے اپنی جان سے دی۔",
+     "en": "Other people paid with their lives for the scent that reached Europe's kitchens.",
+     "hi": "यानी यूरोप की रसोई तक पहुँचने वाली ख़ुशबू की क़ीमत किसी और ने अपनी जान से दी।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "mountains",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {
+      "style": "volcano",
+      "sky": "dusk"
+     }
+    },
+    {
+     "scene": "ocean_ship",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {
+      "storm": 0.8
+     }
+    },
+    {
+     "scene": "archive",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "fall",
+   "title_en": "How a Giant Fell",
+   "sources": [
+    "umass",
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "اتنی بڑی company ایک دن میں نہیں گری، یہ اندر سے کمزور ہوتی گئی۔",
+     "en": "A company this big did not fall in a day. It weakened from within.",
+     "hi": "इतनी बड़ी कंपनी एक दिन में नहीं गिरी, यह अंदर से कमज़ोर होती गई।"
+    },
+    {
+     "ur": "Corruption بڑھ گئی، اور دوسرے ملکوں کی companies بھی market میں آ گئیں۔",
+     "en": "Corruption spread, and companies from other countries entered the market.",
+     "hi": "भ्रष्टाचार बढ़ गया, और दूसरे देशों की कंपनियाँ भी बाज़ार में आ गईं।"
+    },
+    {
+     "ur": "سب سے بڑی غلطی یہ تھی کہ company جتنا کماتی تھی، اس سے زیادہ پیسہ shareholders کو دے رہی تھی۔",
+     "en": "Its biggest mistake was paying shareholders more than it earned.",
+     "hi": "सबसे बड़ी ग़लती यह थी कि कंपनी जितना कमाती थी, उससे ज़्यादा पैसा शेयरधारकों को दे रही थी।"
+    },
+    {
+     "ur": "پھر سترہ سو اسی میں Britain کے ساتھ جنگ ہوئی، اور اس کے جہاز اور پیسہ دونوں ختم ہونے لگے۔",
+     "en": "Then in 1780 came war with Britain, and it lost both ships and money.",
+     "hi": "फिर सत्रह सौ अस्सी में ब्रिटेन के साथ जंग हुई, और उसके जहाज़ और पैसा दोनों ख़त्म होने लगे।"
+    },
+    {
+     "ur": "آخر سترہ سو ننانوے میں یہ company ہمیشہ کے لیے بند ہو گئی۔",
+     "en": "Finally, in 1799, the company came to an end for good.",
+     "hi": "आख़िर सत्रह सौ निन्यानवे में यह कंपनी हमेशा के लिए बंद हो गई।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "timeline",
+     "cam": 0,
+     "weight": 1.5,
+     "params": {
+      "events": [
+       {
+        "when": "1602",
+        "label": "Company founded"
+       },
+       {
+        "when": "1619",
+        "label": "Batavia seized"
+       },
+       {
+        "when": "1780",
+        "label": "War with Britain"
+       },
+       {
+        "when": "1799",
+        "label": "The end"
+       }
+      ]
+     }
+    },
+    {
+     "scene": "archive",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "ocean_ship",
+     "cam": 2,
+     "weight": 0.8,
+     "params": {
+      "storm": 0.9
+     }
+    }
+   ]
+  },
+  {
+   "key": "lesson",
+   "title_en": "What It Left Behind",
+   "sources": [
+    "umass",
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "Company چلی گئی، لیکن اس کا اثر آج بھی ہمارے آس پاس ہے۔",
+     "en": "The company is gone, but its influence is still around us.",
+     "hi": "कंपनी चली गई, लेकिन उसका असर आज भी हमारे आसपास है।"
+    },
+    {
+     "ur": "Shares، stock exchange، اور public company کا model، ان سب پر اس کی چھاپ موجود ہے۔",
+     "en": "Shares, the stock exchange, the model of a public company: all of them carry its mark.",
+     "hi": "शेयर, स्टॉक एक्सचेंज, और पब्लिक कंपनी का मॉडल, इन सब पर उसकी छाप मौजूद है।"
+    },
+    {
+     "ur": "لیکن وہ ایک warning بھی چھوڑ گئی۔",
+     "en": "But it also left a warning.",
+     "hi": "लेकिन वह एक चेतावनी भी छोड़ गई।"
+    },
+    {
+     "ur": "جب کسی company کے پاس بہت زیادہ power ہو، اور اسے روکنے والا کوئی نہ ہو، تو قیمت عام لوگ دیتے ہیں۔",
+     "en": "When a company has too much power and nobody to stop it, ordinary people pay the price.",
+     "hi": "जब किसी कंपनी के पास बहुत ज़्यादा ताक़त हो, और उसे रोकने वाला कोई न हो, तो क़ीमत आम लोग देते हैं।"
+    },
+    {
+     "ur": "تو سوچیں، آج کی سب سے بڑی companies کو کون روک رہا ہے؟",
+     "en": "So ask yourself: who is watching the biggest companies of today?",
+     "hi": "तो सोचिए, आज की सबसे बड़ी कंपनियों को कौन रोक रहा है?"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "modern_city",
+     "cam": 0,
+     "weight": 1.1,
+     "params": {}
+    },
+    {
+     "scene": "globe",
+     "cam": 1,
+     "weight": 0.9,
+     "params": {
+      "markers": [
+       {
+        "label": "Amsterdam",
+        "lat": 52.4,
+        "lon": 4.9
+       },
+       {
+        "label": "Jakarta",
+        "lat": -6.2,
+        "lon": 106.8
+       }
+      ],
+      "links": [
+       [
+        0,
+        1
+       ]
+      ],
+      "lat": 20,
+      "lon": 55
+     }
+    },
+    {
+     "scene": "modern_city",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  }
+ ],
+ "shorts": [
+  {
+   "slug": "company-army",
+   "title_en": "The Company That Could Declare War",
+   "sources": [
+    "umass",
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "کیا کوئی company جنگ شروع کر سکتی ہے؟ ایک company واقعی ایسا کر سکتی تھی۔",
+     "en": "Can a company start a war? One company really could.",
+     "hi": "क्या कोई कंपनी जंग शुरू कर सकती है? एक कंपनी सच में ऐसा कर सकती थी।"
+    },
+    {
+     "ur": "اس کا نام تھا VOC، یعنی Dutch East India Company، اور یہ سولہ سو دو میں بنی۔",
+     "en": "It was the VOC, the Dutch East India Company, founded in 1602.",
+     "hi": "उसका नाम था वीओसी, यानी डच ईस्ट इंडिया कंपनी, और यह सोलह सौ दो में बनी।"
+    },
+    {
+     "ur": "حکومت نے اسے ایسے rights دیے جو آج کسی company کے پاس نہیں ہیں۔",
+     "en": "The government gave it rights that no ordinary company has today.",
+     "hi": "सरकार ने उसे ऐसे अधिकार दिए जो आज किसी आम कंपनी के पास नहीं हैं।"
+    },
+    {
+     "ur": "وہ army رکھ سکتی تھی، قلعے بنا سکتی تھی، اور اپنے coins بھی چلا سکتی تھی۔",
+     "en": "It could keep soldiers, build forts and even strike its own coins.",
+     "hi": "वह फ़ौज रख सकती थी, क़िले बना सकती थी, और अपने सिक्के भी चला सकती थी।"
+    },
+    {
+     "ur": "اس کے چار ہزار سات سو سے زیادہ جہاز Europe سے Asia گئے۔",
+     "en": "More than 4,700 of its ships sailed from Europe to Asia.",
+     "hi": "उसके चार हज़ार सात सौ से ज़्यादा जहाज़ यूरोप से एशिया गए।"
+    },
+    {
+     "ur": "لیکن اس power کی قیمت بہت سے بے گناہ لوگوں نے دی، اور سترہ سو ننانوے میں company خود بھی ختم ہو گئی۔",
+     "en": "But many innocent people paid for that power, and in 1799 the company itself came to an end.",
+     "hi": "लेकिन इस ताक़त की क़ीमत बहुत से बेगुनाह लोगों ने दी, और सत्रह सौ निन्यानवे में कंपनी ख़ुद भी ख़त्म हो गई।"
+    },
+    {
+     "ur": "آپ کے خیال میں کسی company کے پاس اتنی power ہونی چاہیے؟",
+     "en": "Do you think any company should have that much power?",
+     "hi": "आपके ख़याल में किसी कंपनी के पास इतनी ताक़त होनी चाहिए?"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "ocean_ship",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {
+      "storm": 0.4,
+      "sky": "gold"
+     }
+    },
+    {
+     "scene": "archive",
+     "cam": 0,
+     "weight": 0.9,
+     "params": {}
+    },
+    {
+     "scene": "ocean_ship",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {
+      "storm": 0.5
+     }
+    },
+    {
+     "scene": "modern_city",
+     "cam": 2,
+     "weight": 0.9,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "slug": "first-shares",
+   "title_en": "How the Stock Market Was Born",
+   "sources": [
+    "umass",
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "Share market کی کہانی کسی bank سے نہیں، بلکہ کالی مرچ اور لونگ سے شروع ہوتی ہے۔",
+     "en": "The story of the stock market does not begin with a bank, but with pepper and cloves.",
+     "hi": "शेयर बाज़ार की कहानी किसी बैंक से नहीं, बल्कि काली मिर्च और लौंग से शुरू होती है।"
+    },
+    {
+     "ur": "سولہ سو دو میں Dutch تاجروں کو Asia جہاز بھیجنے کے لیے بہت سارا پیسہ چاہیے تھا۔",
+     "en": "In 1602 Dutch merchants needed a great deal of money to send ships to Asia.",
+     "hi": "सोलह सौ दो में डच व्यापारियों को एशिया जहाज़ भेजने के लिए बहुत सारा पैसा चाहिए था।"
+    },
+    {
+     "ur": "لیکن risk بہت زیادہ تھا، کیونکہ جہاز ڈوب بھی سکتے تھے۔",
+     "en": "But the risk was high, because ships could sink.",
+     "hi": "लेकिन जोखिम बहुत ज़्यादा था, क्योंकि जहाज़ डूब भी सकते थे।"
+    },
+    {
+     "ur": "تو VOC نے کہا، آپ بھی تھوڑا پیسہ لگائیں، اور company میں حصہ لے لیں۔",
+     "en": "So the VOC said: put in some money yourself, and own a part of the company.",
+     "hi": "तो वीओसी ने कहा, आप भी थोड़ा पैसा लगाएँ, और कंपनी में हिस्सा ले लें।"
+    },
+    {
+     "ur": "اس طرح تقریباً چونسٹھ لاکھ guilders جمع ہو گئے۔",
+     "en": "In this way about 6.4 million guilders were raised.",
+     "hi": "इस तरह लगभग चौंसठ लाख गिल्डर जमा हो गए।"
+    },
+    {
+     "ur": "پھر لوگ یہ shares آپس میں بیچنے لگے، اور Amsterdam میں stock exchange بن گئی۔",
+     "en": "Then people began trading the shares, and a stock exchange grew up in Amsterdam.",
+     "hi": "फिर लोग ये शेयर आपस में बेचने लगे, और एम्स्टर्डम में स्टॉक एक्सचेंज बन गया।"
+    },
+    {
+     "ur": "اگر آپ اس وقت ہوتے، تو کیا آپ ایسے جہاز پر پیسہ لگاتے؟",
+     "en": "If you had lived then, would you have put your money on such a ship?",
+     "hi": "अगर आप उस वक़्त होते, तो क्या आप ऐसे जहाज़ पर पैसा लगाते?"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "modern_city",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "ocean_ship",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {
+      "storm": 0.4
+     }
+    },
+    {
+     "scene": "archive",
+     "cam": 1,
+     "weight": 0.9,
+     "params": {}
+    },
+    {
+     "scene": "modern_city",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  }
+ ],
+ "origin": "curated",
+ "subject": "Dutch East India Company"
+}

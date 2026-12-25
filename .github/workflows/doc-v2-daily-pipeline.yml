@@ -1,7 +1,7 @@
 name: Documentary Studio V2 — Produce documentary and Shorts
 # Research -> script -> voice -> Blender 3D -> assembly -> quality check -> review queue.
 # Every slice is saved as soon as it is finished; a failed run continues from there.
-# This workflow holds no social media credentials and cannot publish.
+# This workflow holds no social media credentials; approved videos are posted by a separate one.
 on:
   workflow_dispatch:
     inputs:
@@ -9,7 +9,7 @@ on:
         description: Produce this written script (leave empty for automatic choice)
         default: ""
       scheduled:
-        description: Stop if this week's three documentaries are already made
+        description: Stop if today's documentary is already made
         type: boolean
         default: false
   push:
@@ -34,6 +34,7 @@ jobs:
       pid: ${{ steps.plan.outputs.pid }}
       main: ${{ steps.plan.outputs.chunks_main }}
       shorts: ${{ steps.plan.outputs.chunks_shorts }}
+      behind: ${{ steps.plan.outputs.behind }}
     steps:
       - uses: actions/checkout@v4
         with: { ref: documentary-studio-v2 }
@@ -77,7 +78,7 @@ jobs:
     needs: [plan, render_main]
     if: ${{ !cancelled() && needs.plan.result == 'success' && needs.plan.outputs.pid != '' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 240
     env: { GROUP: main }
     steps: &finish
       - uses: actions/checkout@v4
@@ -117,6 +118,22 @@ jobs:
     timeout-minutes: 180
     env: { GROUP: shorts }
     steps: *finish
+
+  spare_scripts:
+    name: Ask for the next spare script
+    needs: plan
+    if: needs.plan.outputs.pid != ''
+    runs-on: ubuntu-latest
+    steps:
+      - run: gh workflow run doc-v2-writer.yml --repo "$GITHUB_REPOSITORY" --ref documentary-studio-v2
+
+  today:
+    name: Start today's documentary after an older one was finished
+    needs: [plan, finish_main, finish_shorts]
+    if: needs.plan.outputs.behind == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - run: gh workflow run doc-v2-daily-pipeline.yml --repo "$GITHUB_REPOSITORY" --ref documentary-studio-v2 -f scheduled=true
 
   resume:
     name: Continue after a failure

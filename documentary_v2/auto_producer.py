@@ -3,7 +3,8 @@
 Stages: research -> script -> fact check -> storyboard -> voice -> 3D render -> assembly ->
 quality check -> hosting -> review queue. Every stage is recorded in `production_status.json`.
 Finished narration and rendered slices are stored in a GitHub pre-release, so a failed run
-continues from the last completed slice. Nothing in this module can publish to a social platform.
+continues from the last completed slice. Videos only enter the review queue here; `publisher.py` posts
+what the owner approved.
 
     python -m documentary_v2.auto_producer plan        # choose/write a script, speak it, storyboard it
     python -m documentary_v2.auto_producer render --chunk 5
@@ -20,7 +21,7 @@ import sys
 import tarfile
 import time
 import urllib.request
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Callable
 
@@ -102,27 +103,46 @@ def _store_continuation_backlog(backlog_path: Path, episodes: list[dict[str, Any
     atomic_write_json(backlog_path, rows + [{**e, "status": "scheduled"} for e in episodes[1:] if e.get("episode_id") not in known])
 
 
+def studio_day(now: datetime) -> datetime:
+    """The Pakistan date on which a production night begins: 6 PM until the next morning is one studio day."""
+    return now.astimezone(timezone.utc) - timedelta(hours=7)
+
+
+def sunday_category(data: Path, now: datetime) -> str:
+    """Category of this week's most viewed film; before posts have views, of its most read subject on Wikipedia."""
+    since = now - timedelta(days=7); week = [r for r in load(data / "performance.json", []) if r.get("views") and datetime.fromisoformat(r["published_at"]) >= since]
+    if week: return max(week, key=lambda r: r["views"])["category_slug"]
+    made = [h for h in load_topic_history(data / "topics.json") if h.get("subject") and h.get("status") in ("produced", "in_production") and (d := packs.made_on(h)) and d >= since.replace(tzinfo=None) - timedelta(days=1)]
+    if made:
+        from documentary_v2 import research
+        def readers(h: dict[str, Any]) -> int:
+            try: return research.monthly_views(h["subject"])
+            except (OSError, ValueError, KeyError): return 0
+        return max(made, key=readers)["category_slug"]
+    return select_sunday_champion_category([], now)["selected_slug"]
+
+
 def day_plan(data: Path, now: datetime) -> dict[str, Any]:
     """Today's category or the owner's locked topic."""
-    plan = WeeklyPlanner(data / "weekly_schedule.json").resolve_day_plan(now.strftime("%A")); slug = plan.get("category_slug") or get_category_for_date(now).slug
-    if slug == "weekly-champion": slug = select_sunday_champion_category(load(data / "performance.json", []))["selected_slug"]
+    day = studio_day(now); plan = WeeklyPlanner(data / "weekly_schedule.json").resolve_day_plan(day.strftime("%A")); slug = plan.get("category_slug") or get_category_for_date(day).slug
+    if slug == "weekly-champion": slug = sunday_category(data, now)
     return {**plan, "category_slug": slug}
 
 
 def next_ready_pack(data: Path, plan: dict[str, Any]) -> dict[str, Any] | None:
-    """A validated, not yet produced script. Owner choice first, then today's category, then any."""
-    everything = packs.load_all(data / "packs"); history = load_topic_history(data / "topics.json"); used = {h.get("pack_id") for h in history}; planner = WeeklyPlanner(data / "weekly_schedule.json"); ok = []
+    """A validated, not yet produced script: the owner's choice, then today's category, then any other one."""
+    everything = packs.load_all(data / "packs"); history = load_topic_history(data / "topics.json"); used = {h.get("pack_id") for h in history if h.get("status") != "superseded"}; planner = WeeklyPlanner(data / "weekly_schedule.json"); ok = []
     for p in everything:
         if p["id"] in used or planner.is_avoided(p["title_en"]) or packs.validate(p) or packs.duplicate_reason(p, [o for o in everything if o["id"] in used], history): continue
         ok.append(p)
     if plan.get("use_manual_topic"):
-        wanted = plan["manual_topic"].strip().lower(); return next((p for p in ok if wanted in p["title_en"].lower() or wanted in p["title_ur"]), None)
-    ok.sort(key=lambda p: (p.get("priority", 5), p["category_slug"] != plan["category_slug"])); return ok[0] if ok else None
+        wanted = plan["manual_topic"].strip().lower(); return next((p for p in ok if wanted in p["title_en"].lower() or wanted in p["subject"].lower()), None)
+    ok.sort(key=lambda p: (p["category_slug"] != plan["category_slug"], p.get("priority", 5))); return ok[0] if ok else None
 
 
-def mains_this_week(data: Path, now: datetime) -> int:
-    wk = now.isocalendar()[:2]
-    return sum(1 for r in load(data / "review_queue.json", []) if r.get("mode") == "main" and r.get("render_engine") == "blender_3d" and r.get("video_url") and r.get("status") != "qc_failed" and datetime.fromisoformat(r["submitted_at"]).isocalendar()[:2] == wk)
+def started_today(data: Path, now: datetime) -> bool:
+    """One documentary a day: has today's already been started or finished?"""
+    return any(r["status"] not in ("cancelled", "failed") and studio_day(datetime.fromisoformat(r["started_at"])).date() == studio_day(now).date() for r in load(data / "production_status.json", []))
 
 
 # ------------------------------------------------------------------ GitHub pre-release used as checkpoint storage
@@ -158,9 +178,9 @@ def download(tag: str, pattern: str, folder: Path) -> None:
 # ------------------------------------------------------------------ stage 1-5: plan
 def storyboard_all(pack: dict[str, Any], folder: Path, say: Callable[..., dict[str, Any]]) -> list[dict[str, Any]]:
     from documentary_v2 import storyboard as B
-    jobs = [("main", "main", pack["chapters"], pack["title_ur"])] + [(f"short-{i:02d}", "short", [s], s["title_ur"]) for i, s in enumerate(pack["shorts"], 1)]; out = []
+    jobs = [("main", "main", pack["chapters"], pack["title_en"])] + [(f"short-{i:02d}", "short", [s], s["title_en"]) for i, s in enumerate(pack["shorts"], 1)]; out = []
     for k, (vid, mode, sections, title) in enumerate(jobs):
-        plan = B.layout(sections, mode, B.narrate(sections, mode, folder / "audio" / vid, say), seed=11 + 100 * k); plan.update(id=vid, title_ur=title); out.append(plan); print(f"[plan] {vid}: {plan['duration']:.1f}s, {plan['frames']} frames, {len(plan['shots'])} shots, pace {plan['speech_rate']:+d}%", flush=True)
+        plan = B.layout(sections, mode, B.narrate(sections, mode, folder / "audio" / vid, say), seed=11 + 100 * k); plan.update(id=vid, title=title); out.append(plan); print(f"[plan] {vid}: {plan['duration']:.1f}s, {plan['frames']} frames, {len(plan['shots'])} shots, pace {plan['speech_rate']:+d}%", flush=True)
     return out
 
 
@@ -175,7 +195,7 @@ def cmd_sample(a: argparse.Namespace) -> int:
     """A 12-18 second clip made exactly like the full films, for the owner to approve the style."""
     from documentary_v2 import storyboard as B, voice
     pack = load(DATA / "samples" / f"{a.pack}.json", None); work = Path(a.work); bundle = work / "bundle"; pid = f"{a.pack}-{datetime.now(timezone.utc):%Y%m%d%H%M}"
-    v = B.layout(pack["chapters"], "sample", B.narrate(pack["chapters"], "sample", bundle / "audio" / "sample", voice.say), seed=11); v.update(id="sample", title_ur=pack["title_ur"]); prod = {"production_id": pid, "sample": True, "pack": pack, "videos": [v], "chunks": make_chunks([v], 20)}; atomic_write_json(bundle / "production.json", prod); print(f"[sample] {v['duration']:.1f}s, {v['frames']} frames")
+    v = B.layout(pack["chapters"], "sample", B.narrate(pack["chapters"], "sample", bundle / "audio" / "sample", voice.say), seed=11); v.update(id="sample", title=pack["title_en"]); prod = {"production_id": pid, "sample": True, "pack": pack, "videos": [v], "chunks": make_chunks([v], 20)}; atomic_write_json(bundle / "production.json", prod); print(f"[sample] {v['duration']:.1f}s, {v['frames']} frames")
     if in_actions():
         with tarfile.open(work / "bundle.tar.gz", "w:gz") as t: t.add(bundle, "bundle")
         ensure_release(work_tag(pid), "Work in progress: style sample", "Temporary render checkpoints. Removed automatically."); upload(work_tag(pid), work / "bundle.tar.gz")
@@ -200,7 +220,7 @@ def cmd_plan(a: argparse.Namespace) -> int:
     if live: pid = live["production_id"]; pack = load(DATA / "packs" / f"{live['pack_id']}.json", None); print(f"[plan] resuming {pid}")
     elif a.pack: pack = load(DATA / "packs" / f"{a.pack}.json", None)
     else:
-        if a.scheduled and mains_this_week(DATA, now) >= S.WEEKLY_MAINS: print("[plan] weekly target already met"); return output(chunks_main=[], chunks_shorts=[], pid="")
+        if a.scheduled and started_today(DATA, now): print("[plan] today's documentary is already made"); return output(chunks_main=[], chunks_shorts=[], pid="")
         day = day_plan(DATA, now); pack = next_ready_pack(DATA, day)
         if pack is None:
             from documentary_v2 import script_writer
@@ -212,9 +232,9 @@ def cmd_plan(a: argparse.Namespace) -> int:
     pid = pid or generate_production_id(pack["category_slug"], pack["title_en"] + (f"#{a.pack}" if a.pack else ""))
     def begin() -> None:
         if not (DATA / "packs" / f"{pack['id']}.json").exists(): atomic_write_json(DATA / "packs" / f"{pack['id']}.json", pack)
-        for s in ("research", "script", "fact_check"): set_stage(pid, s, "done", title=pack["title_en"], title_ur=pack["title_ur"], pack_id=pack["id"], category_slug=pack["category_slug"], status="running")
+        for s in ("research", "script", "fact_check"): set_stage(pid, s, "done", title=pack["title_en"], pack_id=pack["id"], category_slug=pack["category_slug"], status="running")
         rows = load(DATA / "production_status.json", []); row = next(r for r in rows if r["production_id"] == pid); row["attempts"] += 1; atomic_write_json(DATA / "production_status.json", rows)
-        record_topic_history(DATA / "topics.json", {"production_id": pid, "pack_id": pack["id"], "topic": pack["title_en"], "title_ur": pack["title_ur"], "category_slug": pack["category_slug"], "subject": pack.get("subject", ""), "status": "in_production", "sources": pack["sources"]})
+        record_topic_history(DATA / "topics.json", {"production_id": pid, "pack_id": pack["id"], "topic": pack["title_en"], "category_slug": pack["category_slug"], "subject": pack["subject"], "series_topic_id": pack.get("series_topic_id"), "status": "in_production", "sources": pack["sources"]})
         _store_continuation_backlog(DATA / "episode_backlog.json", [{}, *later]); backlog = load(DATA / "episode_backlog.json", [])
         for ep in backlog:
             if ep["episode_id"] == pack.get("episode_id"): ep["status"] = "in_progress"
@@ -235,7 +255,19 @@ def cmd_plan(a: argparse.Namespace) -> int:
         for s in ("storyboard", "voice"): set_stage(pid, s, "done")
         set_stage(pid, "render", "running", slices=len(prod["chunks"]))
     with_state(planned, f"doc-v2: storyboard ready {pid}")
-    return output(pid=pid, chunks_main=[c["id"] for c in todo if c["group"] == "main"], chunks_shorts=[c["id"] for c in todo if c["group"] == "shorts"])
+    return output(pid=pid, behind="true" if live and not started_today(DATA, now) else "false", chunks_main=[c["id"] for c in todo if c["group"] == "main"], chunks_shorts=[c["id"] for c in todo if c["group"] == "shorts"])
+
+
+def cmd_write(a: argparse.Namespace) -> int:
+    """Keep a spare finished script for each of the coming days, so the nightly start never waits for writing."""
+    from documentary_v2 import script_writer
+    now = datetime.now(timezone.utc); history = load_topic_history(DATA / "topics.json"); everything = packs.load_all(DATA / "packs"); used = {h.get("pack_id") for h in history if h.get("status") != "superseded"}
+    spare = lambda slug: any(p["category_slug"] == slug and p["id"] not in used and not packs.validate(p) and not packs.duplicate_reason(p, [o for o in everything if o["id"] in used], history, now) for p in everything)
+    ahead = [day_plan(DATA, now + timedelta(days=d)) for d in range(1, 8)]; day = next((d for d in ahead if not spare(d["category_slug"])), None)
+    if day is None: print("[write] every coming day already has a script"); return 0
+    pack = script_writer.write_new_pack(DATA, day, now, consume_due_backlog_episode(DATA / "episode_backlog.json", DATA / "review_queue.json", now.strftime("%Y-%m-%d"))); later = pack.pop("backlog", [])
+    def save() -> None: atomic_write_json(DATA / "packs" / f"{pack['id']}.json", pack); _store_continuation_backlog(DATA / "episode_backlog.json", [{}, *later])
+    with_state(save, f"doc-v2: new script {pack['id']}"); print(f"[write] {pack['title_en']} ({pack['category_slug']})"); return 0
 
 
 def output(**kv: Any) -> int:
@@ -284,22 +316,22 @@ def assemble(prod: dict[str, Any], v: dict[str, Any], work: Path, out: Path) -> 
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(out / "list.txt"), "-c", "copy", str(picture)], check=True)
     cuts = soundtrack(pack, v, work, out)
     sec = pack["shorts"][int(v["id"][-2:]) - 1] if v["mode"] == "short" else None; used = [s for s in pack["sources"] if sec is None or s["id"] in sec["sources"]]
-    storyboard.write_ass(v, v["title_ur"], "ماخذ: " + " · ".join(s["title"].split(":")[0] for s in used[:3]), out / "captions.ass"); subs = storyboard.write_subtitles(v, out); video = out / f"{v['id']}.mp4"; rate = f"{min(6000, int(92 * 8192 / v['duration'] - 200))}k"   # always below the 100 MB limit
+    credit = "Sources: " + ", ".join(dict.fromkeys(s["title"].split(":")[0] for s in used[:3])); storyboard.write_ass(v, v["title"], credit, out / "captions.ass"); subs = storyboard.write_subtitles(v, out); video = out / f"{v['id']}.mp4"; rate = f"{min(6000, int(92 * 8192 / v['duration'] - 200))}k"   # always below the 100 MB limit
     fonts = str(graphics.ASSETS).replace(":", r"\:"); subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(picture), "-i", str(out / "mix.wav"), "-vf", f"ass={out / 'captions.ass'}:fontsdir={fonts}", "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-maxrate", rate, "-bufsize", "8M", "-pix_fmt", "yuv420p", "-r", str(v["fps"]), "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-t", f"{v['duration']:.3f}", "-movflags", "+faststart", str(video)], check=True)
     big = max((i for i, s in enumerate(v["shots"]) if s["scene"] not in packs.DATA_SCENES), key=lambda i: v["shots"][i]["frames"] * (2 if i == 0 else 1)); when = cuts[big] + v["shots"][big]["frames"] / v["fps"] * .6
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{when:.2f}", "-i", str(picture), "-frames:v", "1", str(out / "still.png")], check=True); thumb = graphics.make_thumbnail(out / "still.png", v["title_ur"], out / f"{v['id']}.jpg", portrait=v["mode"] == "short")
-    return {"video": video, "thumb": thumb, "subs": subs, "voice": out / "voice.wav", "render": meta, "sources": used, "section": sec}
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{when:.2f}", "-i", str(picture), "-frames:v", "1", str(out / "still.png")], check=True); thumb = graphics.make_thumbnail(out / "still.png", v["title"], out / f"{v['id']}.jpg", portrait=v["mode"] == "short")
+    return {"video": video, "thumb": thumb, "subs": subs, "voice": out / "voice.wav", "render": meta, "sources": used, "section": sec, "picture": picture, "mix": out / "mix.wav", "credit": credit}
 
 
 def check(prod: dict[str, Any], v: dict[str, Any], r: dict[str, Any], seo: dict[str, Any], category: str) -> dict[str, Any]:
     from documentary_v2 import media_checks as M
     from documentary_v2.qc_gate import run_qc_gate
-    a = M.analyse(r["video"], v["fps"]); main = v["mode"] == "main"; sync = M.caption_sync(r["voice"], v["cues"]); clear = M.narration_clarity(r["voice"], " ".join(x["ur"] for x in v["lines"])); looks = M.scene_changes(r["video"]); real = [m for m in r["render"] if m.get("engine") == "CYCLES" and str(m.get("blender", "")).startswith("5.")]; shown = sorted({s["scene"] for s in v["shots"]} & packs.DATA_SCENES)
-    measured = [("no_corrupted_frames", not a["decode_errors"] and abs(a["frames"] - a["expected_frames"]) <= 2, f"{a['frames']} of {a['expected_frames']} frames decode cleanly" if not a["decode_errors"] else a["decode_errors"][0]),
+    a = M.analyse(r["video"], v["fps"]); main = v["mode"] == "main"; sync = M.caption_sync(r["voice"], v["cues"]); clear = (True, "Checked on the whole documentary") if v["mode"] == "clip" else M.narration_clarity(r["voice"], " ".join(x["ur"] for x in v["lines"])); looks = M.scene_changes(r["video"]); real = [m for m in r["render"] if m.get("engine") == "CYCLES" and str(m.get("blender", "")).startswith("5.")]; shots = v.get("shots", []); shown = sorted({s["scene"] for s in shots} & packs.DATA_SCENES)
+    clip = v["mode"] == "clip"; measured = [("no_corrupted_frames", not a["decode_errors"] and abs(a["frames"] - a["expected_frames"]) <= 2, f"{a['frames']} of {a['expected_frames']} frames decode cleanly" if not a["decode_errors"] else a["decode_errors"][0]),
         ("no_black_screens", not a["black"], "No black screen of half a second or more" if not a["black"] else f"Black for {max(a['black']):.1f}s"), ("animation_and_movement", not a["freeze"], "Picture never stands still for 2.5s" if not a["freeze"] else f"Frozen for {max(a['freeze']):.1f}s"),
-        ("visual_variety", looks >= {"main": 12, "short": 3, "sample": 3}[v["mode"]], f"{looks} clearly different pictures"), ("audio_video_sync", a["av_gap"] <= .15, f"Sound and picture lengths differ by {a['av_gap']:.2f}s"), ("no_silent_gaps", not a["silence"], "No silent gaps" if not a["silence"] else f"Silent for {max(a['silence']):.1f}s"),
+        ("visual_variety", looks >= {"main": 12, "short": 3, "clip": 2, "sample": 3}[v["mode"]], f"{looks} clearly different pictures"), ("audio_video_sync", a["av_gap"] <= .15, f"Sound and picture lengths differ by {a['av_gap']:.2f}s"), ("no_silent_gaps", not a["silence"], "No silent gaps" if not a["silence"] else f"Silent for {max(a['silence']):.1f}s"),
         ("loudness", -12 <= a["lufs"] <= -7, f"{a['lufs']:.1f} LUFS"), ("caption_sync", *sync), ("narration_clarity", *clear)]
-    return run_qc_gate(r["video"], r["thumb"], r["subs"], r["sources"], seo, S.RESOLUTION[v["mode"]], S.RESOLUTION[v["mode"]], measured=measured, is_main_production=v["mode"] != "short", is_sample=v["mode"] == "sample", voice_narrated=sync[0], music_present=a["lufs"] > -40, translation_status={k: "ok" if all(x.get(k) for x in v["lines"]) else "incomplete" for k in ("ur", "en", "hi")}, category_title=category, production_id=prod["production_id"], render_engine="blender_3d" if len(real) == len(r["render"]) else "unverified", data_graphics_present=bool(shown), cinematic_3d_verified=len(real) == len(r["render"]), blender_chapters_rendered=len(v["shots"]) if len(real) == len(r["render"]) else 0, total_chapters=len(v["shots"]))
+    return run_qc_gate(r["video"], r["thumb"], r["subs"], r["sources"], seo, S.RESOLUTION[v["mode"]], S.RESOLUTION[v["mode"]], measured=measured, is_main_production=v["mode"] in ("main", "sample"), is_sample=v["mode"] == "sample", is_clip=clip, voice_narrated=sync[0], music_present=a["lufs"] > -40, translation_status={k: "ok" if all(x.get(k) for x in v["lines"]) else "incomplete" for k in ("ur", "en", "hi")}, category_title=category, production_id=prod["production_id"], render_engine="blender_3d" if len(real) == len(r["render"]) else "unverified", data_graphics_present=bool(shown), cinematic_3d_verified=len(real) == len(r["render"]), blender_chapters_rendered=max(1, len(shots)) if len(real) == len(r["render"]) else 0, total_chapters=max(1, len(shots)))
 
 
 def verify_url(url: str, size: int) -> None:
@@ -315,8 +347,8 @@ def verify_url(url: str, size: int) -> None:
 
 
 def record_for(prod: dict[str, Any], v: dict[str, Any], r: dict[str, Any], qc: dict[str, Any], seo: dict[str, Any], category: str, base: str) -> dict[str, Any]:
-    pack, main = prod["pack"], v["mode"] != "short"; pid = prod["production_id"]; ids = {s["id"] for s in r["sources"]}
-    return {"production_id": pid if main else f"{pid}-{v['id']}", "main_production_id": pid, "pack_id": pack["id"], "mode": v["mode"], "title": pack["title_en"] if main else r["section"]["title_en"], "title_ur": v["title_ur"], "summary": pack["summary_en"], "language": "Urdu", "category": category, "category_slug": pack["category_slug"],
+    pack, main = prod["pack"], v["mode"] in ("main", "sample"); clip = v["mode"] == "clip"; pid = prod["production_id"]; ids = {s["id"] for s in r["sources"]}
+    return {"production_id": pid if main else f"{pid}-{v['id']}", "main_production_id": pid, "pack_id": pack["id"], "mode": v["mode"], "title": f"{pack['title_en']} | Part {v['part']}/{v['parts']}" if clip else pack["title_en"] if main else r["section"]["title_en"], **({"part": v["part"], "parts": v["parts"]} if clip else {}), "on_screen_language": "English", "summary": pack["summary_en"], "language": "Urdu", "category": category, "category_slug": pack["category_slug"],
         "duration_seconds": qc["duration_seconds"], "size_mb": round(r["video"].stat().st_size / 1048576, 2), "output_resolution": S.RESOLUTION[v["mode"]], "native_resolution": S.RESOLUTION[v["mode"]], "fps": v["fps"], "render_engine": qc["render_engine"], "render_evidence": {"software": f"Blender {r['render'][0].get('blender')}", "frames": v["frames"], "machine_minutes": round(sum(m["seconds"] for m in r["render"]) / 60)},
         "video_path": f"data/doc_v2/runs/{pid}/{r['video'].name}", "video_url": base + r["video"].name, "thumbnail_url": base + r["thumb"].name, "subtitle_urls": {k: f"{RAW}{SUBS}/{pid}/{v['id']}_{p.name}" for k, p in r["subs"].items()}, "audio": {"engine": ", ".join(v["voice_engines"]), "voice_narrated": True}, "sources": r["sources"], "facts": [f for f in pack["facts"] if ids & set(f["sources"])],
         "chapters": [{"start": round(t, 1), "title": n} for t, n in zip(v["chapter_starts"], v["chapter_titles"])] if main else [], "seo": seo, "qc_passed": qc["qc_passed"], "qc": qc, "script_origin": pack.get("origin", "local_model"), **{k: pack.get(k) for k in ("series_topic_id", "episode_id", "part_number", "total_parts")}}
@@ -329,14 +361,17 @@ def all_delivered(prod: dict[str, Any]) -> bool:
 
 
 def cmd_finish(a: argparse.Namespace) -> int:
+    from documentary_v2 import graphics, parts
     work = Path(a.work); pid = a.pid; prod = fetch_bundle(pid, work); group = a.group; videos = [v for v in prod["videos"] if (v["mode"] != "short") == (group == "main")]; category = get_category_title_for_slug(prod["pack"]["category_slug"], "Documentary"); tag = f"doc-v2-{pid}"; base = f"{S.RELEASE_BASE}{tag}/"; stage = "assembly"; records, failures = [], []
     try:
         if in_actions(): download(work_tag(pid), "part_*", work)
         if in_actions(): ensure_release(tag, prod["pack"]["title_en"], "Review copy from Documentary Studio V2. Not published on any social platform.")
-        for v in videos:
-            stage = "assembly"; r = assemble(prod, v, work, work / "out" / v["id"]); lines = v["lines"]; sec = r["section"]; chap = list(zip(v["chapter_starts"], v["chapter_titles"])) if v["mode"] == "main" else None
-            seo = build_platform_seo(sec["title_en"] if sec else prod["pack"]["title_en"], category, lines[0]["ur"], prod["pack"]["summary_en"] if not sec else lines[0]["en"], prod["pack"]["keywords"], r["sources"], title_ur=v["title_ur"], chapters=chap); stage = "quality_check"; qc = check(prod, v, r, seo, category); bad = [f"{c['name']}: {c['detail']}" for c in qc["checks"] if not c["passed"] and c["severity"] == "error"]; print(f"[qc] {v['id']}: {'PASS' if qc['qc_passed'] else 'FAIL ' + '; '.join(bad)}", flush=True); atomic_write_json(work / "out" / v["id"] / "qc.json", qc)
+        jobs: list[tuple[dict[str, Any], dict[str, Any] | None]] = [(v, None) for v in videos]
+        while jobs:
+            v, r = jobs.pop(0); stage = "assembly"; r = r or assemble(prod, v, work, work / "out" / v["id"]); lines = v["lines"]; sec = r["section"]; chap = list(zip(v["chapter_starts"], v["chapter_titles"])) if v["mode"] == "main" else None
+            seo = build_platform_seo(sec["title_en"] if sec else prod["pack"]["title_en"], category, lines[0]["en"], prod["pack"]["summary_en"] if not sec else " ".join(x["en"] for x in lines[1:3]), prod["pack"]["keywords"], r["sources"], chapters=chap, mode=v["mode"], part=(v.get("part", 0), v.get("parts", 0))); stage = "quality_check"; qc = check(prod, v, r, seo, category); bad = [f"{c['name']}: {c['detail']}" for c in qc["checks"] if not c["passed"] and c["severity"] == "error"]; print(f"[qc] {v['id']}: {'PASS' if qc['qc_passed'] else 'FAIL ' + '; '.join(bad)}", flush=True); atomic_write_json(work / "out" / v["id"] / "qc.json", qc)
             if not qc["qc_passed"]: failures.append(f"{v['id']}: {'; '.join(bad)}"); continue
+            if v["mode"] == "main": jobs += [(p["plan"], {**r, **p, "section": None}) for p in parts.build(v, r["picture"], r["mix"], r["voice"], work / "out", r["credit"], graphics.ASSETS)]
             stage = "hosting"; named = []
             for p in r["subs"].values(): q = p.with_name(f"{v['id']}_{p.name}"); shutil.copy(p, q); named.append(q)
             if in_actions(): upload(tag, r["video"], r["thumb"], *named); verify_url(base + r["video"].name, r["video"].stat().st_size)
@@ -381,14 +416,14 @@ def cmd_preview(a: argparse.Namespace) -> int:
     if in_actions(): download(work_tag(pid), "part_*", work)
     chunks = [c for c in prod["chunks"] if c["video"] == v["id"]]; meta = [m for c in chunks if (work / f"part_{c['id']:03d}.mp4").exists() and (m := load(work / f"part_{c['id']:03d}.json", None))]
     if not meta: raise SystemExit("No slice of this film is finished yet.")
-    out = work / "preview"; out.mkdir(parents=True, exist_ok=True); soundtrack(pack, v, work, out); storyboard.write_ass(v, v["title_ur"], "ماخذ: " + " · ".join(s["title"].split(":")[0] for s in pack["sources"][:3]), out / "captions.ass"); groups = partial_preview.runs(meta); video = partial_preview.build(v, groups, work, out, graphics.ASSETS); seconds = sum(m["end"] - m["start"] for m in meta) / v["fps"]
+    out = work / "preview"; out.mkdir(parents=True, exist_ok=True); soundtrack(pack, v, work, out); storyboard.write_ass(v, v["title"], "Sources: " + ", ".join(dict.fromkeys(s["title"].split(":")[0] for s in pack["sources"][:3])), out / "captions.ass"); groups = partial_preview.runs(meta); video = partial_preview.build(v, groups, work, out, graphics.ASSETS); seconds = sum(m["end"] - m["start"] for m in meta) / v["fps"]
     name = f"{pid}-{len(meta):02d}-of-{len(chunks):02d}"; final, thumb = out / f"{name}.mp4", out / f"{name}.jpg"; shutil.copy(video, final)
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{seconds * .6:.2f}", "-i", str(video), "-frames:v", "1", "-vf", "scale=960:-2", "-q:v", "3", str(thumb)], check=True); print(f"[preview] {name}: {seconds:.0f}s in {len(groups)} stretches")
     tag = "doc-v2-test-videos"; base = f"{S.RELEASE_BASE}{tag}/"
     if in_actions(): ensure_release(tag, "Test videos", "Unfinished previews for the owner. Not reviewed and not published."); upload(tag, final, thumb); verify_url(base + final.name, final.stat().st_size)
     def save() -> None:
         path = DATA / "test_videos.json"; rows = [r for r in load(path, []) if r["production_id"] != pid]
-        atomic_write_json(path, (rows + [{"id": f"test-{pid}", "production_id": pid, "title": pack["title_en"], "title_ur": v["title_ur"], "parts_done": len(meta), "parts_total": len(chunks), "duration_seconds": round(seconds, 1), "video_url": base + final.name, "thumbnail_url": base + thumb.name, "created_at": utc_now_iso()}])[-20:])
+        atomic_write_json(path, (rows + [{"id": f"test-{pid}", "production_id": pid, "title": pack["title_en"], "parts_done": len(meta), "parts_total": len(chunks), "duration_seconds": round(seconds, 1), "video_url": base + final.name, "thumbnail_url": base + thumb.name, "created_at": utc_now_iso()}])[-20:])
     with_state(save, f"doc-v2: test video of {pid}, {len(meta)} of {len(chunks)} parts")
     return 0
 
@@ -398,7 +433,7 @@ def main(argv: list[str] | None = None) -> int:
     if in_actions() and os.environ.get("GITHUB_REF") != f"refs/heads/{BRANCH}":
         # The old daily job on `main` calls this module without a command. It must stay harmless.
         print("Documentary Studio V2 produces only from its own branch. Nothing was changed."); return 0
-    commands = {"plan": cmd_plan, "render": cmd_render, "finish": cmd_finish, "preview": cmd_preview}
+    commands = {"plan": cmd_plan, "write": cmd_write, "render": cmd_render, "finish": cmd_finish, "preview": cmd_preview}
     if a.command not in commands: ap.error(f"unknown command {a.command!r}")
     return commands[a.command](a)
 

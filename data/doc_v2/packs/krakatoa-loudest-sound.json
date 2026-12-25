@@ -1,0 +1,769 @@
+{
+ "id": "krakatoa-loudest-sound",
+ "category_slug": "hidden-world-geography",
+ "title_en": "Krakatoa: The Loudest Sound in History",
+ "summary_en": "In August 1883 a volcano between Java and Sumatra exploded so loudly that people heard it thousands of kilometres away. This film follows the blast, the waves and the ash, and the new island that rose afterwards.",
+ "keywords": [
+  "Krakatoa",
+  "1883 eruption",
+  "loudest sound ever",
+  "volcano documentary",
+  "Anak Krakatau",
+  "tsunami history",
+  "Indonesia volcano"
+ ],
+ "sources": [
+  {
+   "id": "noaa",
+   "title": "NOAA: Day of the historic Krakatau eruption, 1883",
+   "url": "https://www.ncei.noaa.gov/news/day-historic-krakatau-eruption-1883"
+  },
+  {
+   "id": "wiki",
+   "title": "Wikipedia: 1883 eruption of Krakatoa",
+   "url": "https://en.wikipedia.org/wiki/1883_eruption_of_Krakatoa"
+  }
+ ],
+ "facts": [
+  {
+   "claim": "The great eruption took place on 26 and 27 August 1883",
+   "sources": [
+    "noaa",
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "The northern two-thirds of the island collapsed beneath the sea",
+   "sources": [
+    "noaa"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "About 36,000 people died, most of them in tsunamis",
+   "sources": [
+    "noaa",
+    "wiki"
+   ],
+   "status": "estimate"
+  },
+  {
+   "claim": "The final explosion was heard about 4,600 to 4,800 km away",
+   "sources": [
+    "noaa",
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "Pressure waves were recorded on instruments around the world",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "Ash rose about 80 km and brought darkness for two and a half days",
+   "sources": [
+    "noaa"
+   ],
+   "status": "estimate"
+  },
+  {
+   "claim": "Temperatures fell by up to about half a degree in the following year",
+   "sources": [
+    "noaa",
+    "wiki"
+   ],
+   "status": "estimate"
+  },
+  {
+   "claim": "Anak Krakatau grew inside the old caldera from the 1920s",
+   "sources": [
+    "noaa"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "A collapse of Anak Krakatau on 22 December 2018 caused a tsunami that killed at least 437 people",
+   "sources": [
+    "noaa"
+   ],
+   "status": "established"
+  }
+ ],
+ "chapters": [
+  {
+   "key": "hook",
+   "title_en": "The Sound",
+   "sources": [
+    "noaa",
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "ذرا imagine کریں، ایک دھماکہ اتنا loud کہ تقریباً پانچ ہزار کلومیٹر دور بیٹھے لوگ بھی اسے سن لیں۔",
+     "en": "Imagine an explosion so loud that people almost five thousand kilometres away can hear it.",
+     "hi": "ज़रा सोचिए, एक धमाका इतना तेज़ कि लगभग पाँच हज़ार किलोमीटर दूर बैठे लोग भी उसे सुन लें।"
+    },
+    {
+     "ur": "یہ کوئی فلم کا scene نہیں، یہ اٹھارہ سو تراسی میں واقعی ہوا تھا۔",
+     "en": "This is not a film scene. It really happened, in 1883.",
+     "hi": "यह किसी फ़िल्म का सीन नहीं, यह अठारह सौ तिरासी में सच में हुआ था।"
+    },
+    {
+     "ur": "ایک چھوٹا سا volcanic island پھٹا، اور اس کی آواز modern history کی سب سے اونچی آواز مانی جاتی ہے۔",
+     "en": "A small volcanic island blew apart, and its sound is regarded as the loudest in modern recorded history.",
+     "hi": "एक छोटा सा ज्वालामुखी द्वीप फटा, और उसकी आवाज़ आधुनिक इतिहास की सबसे ऊँची आवाज़ मानी जाती है।"
+    },
+    {
+     "ur": "لیکن اصل تباہی آواز نے نہیں کی۔ تو پھر ہزاروں لوگوں کی جان کس چیز نے لی؟",
+     "en": "But the sound did not do the real damage. So what killed tens of thousands of people?",
+     "hi": "लेकिन असली तबाही आवाज़ ने नहीं की। तो फिर हज़ारों लोगों की जान किस चीज़ ने ली?"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "mountains",
+     "cam": 0,
+     "weight": 1.2,
+     "params": {
+      "style": "volcano"
+     }
+    },
+    {
+     "scene": "ocean_ship",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "globe",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {
+      "markers": [
+       {
+        "label": "Krakatoa",
+        "lat": -6.1,
+        "lon": 105.4
+       }
+      ],
+      "lat": -6,
+      "lon": 105
+     }
+    }
+   ]
+  },
+  {
+   "key": "context",
+   "title_en": "Between Java and Sumatra",
+   "sources": [
+    "noaa",
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "اس volcano کا نام ہے Krakatoa، اور یہ آج کے Indonesia میں ہے۔",
+     "en": "The volcano is called Krakatoa, and it lies in today's Indonesia.",
+     "hi": "इस ज्वालामुखी का नाम है क्राकाटोआ, और यह आज के इंडोनेशिया में है।"
+    },
+    {
+     "ur": "یہ Java اور Sumatra نام کے دو بڑے islands کے بیچ، سمندر کے ایک تنگ راستے میں کھڑا تھا۔",
+     "en": "It stood in a narrow strait between two large islands, Java and Sumatra.",
+     "hi": "यह जावा और सुमात्रा नाम के दो बड़े द्वीपों के बीच, समुद्र के एक तंग रास्ते में खड़ा था।"
+    },
+    {
+     "ur": "یہاں سے trading ships روز گزرتے تھے، کیونکہ یہ ایک busy route تھا۔",
+     "en": "Trading ships kept passing here, because it was a busy route.",
+     "hi": "यहाँ से व्यापारी जहाज़ गुज़रते रहते थे, क्योंकि यह एक व्यस्त रास्ता था।"
+    },
+    {
+     "ur": "خود Krakatoa پر کوئی آبادی نہیں تھی، اور تقریباً دو سو سال سے یہ volcano خاموش سمجھا جاتا تھا۔",
+     "en": "Nobody lived on Krakatoa itself, and for about two centuries the volcano was thought to be quiet.",
+     "hi": "ख़ुद क्राकाटोआ पर कोई आबादी नहीं थी, और लगभग दो सौ साल से यह ज्वालामुखी शांत समझा जाता था।"
+    },
+    {
+     "ur": "مگر زمین کے نیچے pressure آہستہ آہستہ بڑھ رہا تھا۔",
+     "en": "But below the ground, pressure was slowly building.",
+     "hi": "मगर ज़मीन के नीचे दबाव धीरे-धीरे बढ़ रहा था।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "map3d",
+     "cam": 0,
+     "weight": 1.6,
+     "params": {
+      "center": [
+       -3.5,
+       107
+      ],
+      "span": 26,
+      "highlight": [
+       "Indonesia"
+      ],
+      "markers": [
+       {
+        "label": "Krakatoa",
+        "lat": -6.1,
+        "lon": 105.4,
+        "main": true
+       },
+       {
+        "label": "Jakarta",
+        "lat": -6.2,
+        "lon": 106.8,
+        "offset": [
+         4.5,
+         -1.5
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "scene": "mountains",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {
+      "style": "volcano"
+     }
+    },
+    {
+     "scene": "ocean_ship",
+     "cam": 0,
+     "weight": 0.9,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "warning",
+   "title_en": "The First Warning",
+   "sources": [
+    "noaa",
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "مئی اٹھارہ سو تراسی میں ایک German جہاز کے captain نے island کے اوپر راکھ کا بڑا بادل دیکھا۔",
+     "en": "In May 1883 the captain of a German ship saw a great cloud of ash above the island.",
+     "hi": "मई अठारह सौ तिरासी में एक जर्मन जहाज़ के कप्तान ने द्वीप के ऊपर राख का बड़ा बादल देखा।"
+    },
+    {
+     "ur": "یہ پہلی warning تھی، لیکن لوگ ڈرے نہیں، بلکہ interested ہو گئے۔",
+     "en": "It was the first warning, but people were curious rather than afraid.",
+     "hi": "यह पहली चेतावनी थी, लेकिन लोग डरे नहीं, बल्कि दिलचस्पी लेने लगे।"
+    },
+    {
+     "ur": "اگلے دو مہینے ships پر لوگ صرف یہ نظارہ دیکھنے آتے رہے، جیسے کوئی tourist show چل رہا ہو۔",
+     "en": "For the next two months people came on ships just to watch, as if it were a tourist show.",
+     "hi": "अगले दो महीने जहाज़ों पर लोग सिर्फ़ यह नज़ारा देखने आते रहे, जैसे कोई टूरिस्ट शो चल रहा हो।"
+    },
+    {
+     "ur": "کسی کو اندازہ نہیں تھا کہ یہ صرف trailer ہے، اور اصل دھماکہ ابھی باقی ہے۔",
+     "en": "Nobody realised that this was only the trailer, and the real explosion was still to come.",
+     "hi": "किसी को अंदाज़ा नहीं था कि यह सिर्फ़ ट्रेलर है, और असली धमाका अभी बाक़ी है।"
+    },
+    {
+     "ur": "پھر چھبیس اگست کی دوپہر، سب کچھ بدل گیا۔",
+     "en": "Then, on the afternoon of 26 August, everything changed.",
+     "hi": "फिर छब्बीस अगस्त की दोपहर, सब कुछ बदल गया।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "ocean_ship",
+     "cam": 2,
+     "weight": 1.1,
+     "params": {}
+    },
+    {
+     "scene": "mountains",
+     "cam": 2,
+     "weight": 1.1,
+     "params": {
+      "style": "volcano"
+     }
+    },
+    {
+     "scene": "archive",
+     "cam": 0,
+     "weight": 0.8,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "blast",
+   "title_en": "Four Explosions",
+   "sources": [
+    "noaa",
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "راکھ کا کالا بادل ستائیس کلومیٹر اوپر تک پہنچ گیا، اور دن میں رات ہو گئی۔",
+     "en": "A black cloud of ash climbed twenty-seven kilometres, and day turned into night.",
+     "hi": "राख का काला बादल सत्ताईस किलोमीटर ऊपर तक पहुँच गया, और दिन में रात हो गई।"
+    },
+    {
+     "ur": "اگلی صبح چار بڑے دھماکے ہوئے، اور دس بجے کے قریب والا سب سے خطرناک تھا۔",
+     "en": "The next morning came four great explosions. The one at about ten o'clock was the most violent.",
+     "hi": "अगली सुबह चार बड़े धमाके हुए, और दस बजे के क़रीब वाला सबसे ख़तरनाक था।"
+    },
+    {
+     "ur": "اس کی آواز Australia کے شہر Perth تک گئی، جو تین ہزار کلومیٹر سے بھی زیادہ دور ہے۔",
+     "en": "It was heard in Perth, Australia, more than three thousand kilometres away.",
+     "hi": "इसकी आवाज़ ऑस्ट्रेलिया के शहर पर्थ तक गई, जो तीन हज़ार किलोमीटर से भी ज़्यादा दूर है।"
+    },
+    {
+     "ur": "اور Indian Ocean کے ایک island پر لوگوں کو لگا کہ کہیں دور توپیں چل رہی ہیں۔",
+     "en": "On an island in the Indian Ocean, people thought they were hearing distant cannon fire.",
+     "hi": "और हिंद महासागर के एक द्वीप पर लोगों को लगा कि कहीं दूर तोपें चल रही हैं।"
+    },
+    {
+     "ur": "اس دھماکے کی pressure wave نے پوری دنیا کا چکر لگایا، اور ایک بار نہیں، کئی بار۔",
+     "en": "Its pressure wave travelled right around the world, not once but several times.",
+     "hi": "इस धमाके की दबाव लहर ने पूरी दुनिया का चक्कर लगाया, और एक बार नहीं, कई बार।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "mountains",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {
+      "style": "volcano",
+      "sky": "dusk"
+     }
+    },
+    {
+     "scene": "bars",
+     "cam": 0,
+     "weight": 1.4,
+     "params": {
+      "title": "How far the blast was heard",
+      "values": [
+       160,
+       3110,
+       4800
+      ],
+      "labels": [
+       "Jakarta",
+       "Perth",
+       "Rodrigues"
+      ],
+      "unit": "km"
+     }
+    },
+    {
+     "scene": "globe",
+     "cam": 1,
+     "weight": 0.9,
+     "params": {
+      "markers": [
+       {
+        "label": "Krakatoa",
+        "lat": -6.1,
+        "lon": 105.4
+       },
+       {
+        "label": "Rodrigues",
+        "lat": -19.7,
+        "lon": 63.4
+       }
+      ],
+      "links": [
+       [
+        0,
+        1
+       ]
+      ],
+      "lat": -10,
+      "lon": 85
+     }
+    }
+   ]
+  },
+  {
+   "key": "wave",
+   "title_en": "The Giant Waves",
+   "sources": [
+    "noaa",
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "اب آتے ہیں اصل killer کی طرف۔",
+     "en": "Now we come to the real killer.",
+     "hi": "अब आते हैं असली क़ातिल की तरफ़।"
+    },
+    {
+     "ur": "Island کا تقریباً دو تہائی حصہ سمندر میں گر گیا، اور اتنا پانی اچانک ہل گیا کہ tsunami بن گئی۔",
+     "en": "About two thirds of the island fell into the sea, moving so much water at once that it raised tsunamis.",
+     "hi": "द्वीप का लगभग दो तिहाई हिस्सा समुद्र में गिर गया, और इतना पानी अचानक हिल गया कि सुनामी बन गई।"
+    },
+    {
+     "ur": "کچھ جگہوں پر لہریں چالیس میٹر سے بھی اونچی تھیں، یعنی تقریباً بارہ منزلہ building جتنی۔",
+     "en": "In places the waves were more than forty metres high, about as tall as a twelve-storey building.",
+     "hi": "कुछ जगहों पर लहरें चालीस मीटर से भी ऊँची थीं, यानी लगभग बारह मंज़िला इमारत जितनी।"
+    },
+    {
+     "ur": "ساحل کے سینکڑوں گاؤں اور شہر تباہ ہو گئے۔",
+     "en": "Hundreds of coastal towns and villages were destroyed.",
+     "hi": "तट के सैकड़ों गाँव और शहर तबाह हो गए।"
+    },
+    {
+     "ur": "اندازے کے مطابق چھتیس ہزار لوگ مارے گئے، اور ان میں سے زیادہ تر کی جان انہی لہروں نے لی۔",
+     "en": "An estimated thirty-six thousand people died, and most of them were killed by these waves.",
+     "hi": "अनुमान है कि छत्तीस हज़ार लोग मारे गए, और उनमें से ज़्यादातर की जान इन्हीं लहरों ने ली।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "ocean_ship",
+     "cam": 1,
+     "weight": 1.4,
+     "params": {
+      "storm": 1.0
+     }
+    },
+    {
+     "scene": "mountains",
+     "cam": 1,
+     "weight": 0.9,
+     "params": {
+      "style": "volcano",
+      "sky": "dusk"
+     }
+    },
+    {
+     "scene": "ocean_ship",
+     "cam": 0,
+     "weight": 0.9,
+     "params": {
+      "storm": 0.9
+     }
+    }
+   ]
+  },
+  {
+   "key": "sky",
+   "title_en": "The Sky Changes Colour",
+   "sources": [
+    "noaa",
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "راکھ اسی کلومیٹر کی height تک گئی، اور آس پاس ڈھائی دن تک اندھیرا رہا۔",
+     "en": "Ash rose to a height of eighty kilometres, and the region stayed dark for two and a half days.",
+     "hi": "राख अस्सी किलोमीटर की ऊँचाई तक गई, और आसपास ढाई दिन तक अँधेरा रहा।"
+    },
+    {
+     "ur": "پھر یہی باریک راکھ پوری دنیا کے آسمان میں پھیل گئی۔",
+     "en": "Then the fine ash spread through skies all over the world.",
+     "hi": "फिर यही बारीक राख पूरी दुनिया के आसमान में फैल गई।"
+    },
+    {
+     "ur": "America میں sunset اتنے لال ہو گئے کہ لوگوں نے آگ سمجھ کر fire brigade کو بلا لیا۔",
+     "en": "In America sunsets turned so red that people thought there was a fire and called the fire brigade.",
+     "hi": "अमेरिका में सूर्यास्त इतने लाल हो गए कि लोगों ने आग समझकर दमकल को बुला लिया।"
+    },
+    {
+     "ur": "اگلے سال دنیا کا temperature بھی تقریباً آدھا degree تک کم ہو گیا۔",
+     "en": "In the following year global temperatures also fell by as much as about half a degree.",
+     "hi": "अगले साल दुनिया का तापमान भी लगभग आधा डिग्री तक कम हो गया।"
+    },
+    {
+     "ur": "یعنی ایک چھوٹے سے island نے پوری دنیا کا موسم disturb کر دیا۔",
+     "en": "One small island had disturbed the weather of the whole planet.",
+     "hi": "यानी एक छोटे से द्वीप ने पूरी दुनिया का मौसम बिगाड़ दिया।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "globe",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {
+      "lat": 10,
+      "lon": 100
+     }
+    },
+    {
+     "scene": "timeline",
+     "cam": 0,
+     "weight": 1.4,
+     "params": {
+      "events": [
+       {
+        "when": "May 1883",
+        "label": "First ash cloud"
+       },
+       {
+        "when": "27 Aug 1883",
+        "label": "The great blast"
+       },
+       {
+        "when": "1920s",
+        "label": "New island rises"
+       },
+       {
+        "when": "2018",
+        "label": "Collapse and tsunami"
+       }
+      ]
+     }
+    },
+    {
+     "scene": "mountains",
+     "cam": 2,
+     "weight": 0.8,
+     "params": {
+      "sky": "dusk"
+     }
+    }
+   ]
+  },
+  {
+   "key": "child",
+   "title_en": "The Child of Krakatoa",
+   "sources": [
+    "noaa",
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "لیکن کہانی یہاں ختم نہیں ہوئی۔",
+     "en": "But the story did not end there.",
+     "hi": "लेकिन कहानी यहाँ ख़त्म नहीं हुई।"
+    },
+    {
+     "ur": "انیس سو بیس کی دہائی میں، اسی جگہ سمندر سے ایک نیا volcano نکلنا شروع ہوا۔",
+     "en": "In the 1920s a new volcano began to rise from the sea on the same spot.",
+     "hi": "उन्नीस सौ बीस के दशक में, उसी जगह समुद्र से एक नया ज्वालामुखी निकलना शुरू हुआ।"
+    },
+    {
+     "ur": "لوگوں نے اس کا نام رکھا Anak Krakatau، یعنی Krakatoa کا بچہ۔",
+     "en": "People named it Anak Krakatau, the child of Krakatoa.",
+     "hi": "लोगों ने इसका नाम रखा अनाक क्राकाटाऊ, यानी क्राकाटोआ का बच्चा।"
+    },
+    {
+     "ur": "دسمبر دو ہزار اٹھارہ میں اس کا ایک حصہ گرا، پھر tsunami آئی، اور کم از کم چار سو سینتیس لوگ جان سے گئے۔",
+     "en": "In December 2018 part of it collapsed, another tsunami came, and at least 437 people lost their lives.",
+     "hi": "दिसंबर दो हज़ार अठारह में इसका एक हिस्सा गिरा, फिर सुनामी आई, और कम से कम चार सौ सैंतीस लोगों की जान गई।"
+    },
+    {
+     "ur": "آج scientists اس پر نظر رکھتے ہیں، کیونکہ جس volcano نے کبھی پوری دنیا کو ہلا دیا تھا، اس کا بچہ ابھی بھی جاگ رہا ہے۔",
+     "en": "Scientists keep watch today, because the child of the volcano that once shook the world is still awake.",
+     "hi": "आज वैज्ञानिक इस पर नज़र रखते हैं, क्योंकि जिस ज्वालामुखी ने कभी पूरी दुनिया को हिला दिया था, उसका बच्चा अभी भी जाग रहा है।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "mountains",
+     "cam": 1,
+     "weight": 1.2,
+     "params": {
+      "style": "volcano"
+     }
+    },
+    {
+     "scene": "ocean_ship",
+     "cam": 2,
+     "weight": 0.9,
+     "params": {}
+    },
+    {
+     "scene": "globe",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {
+      "markers": [
+       {
+        "label": "Anak Krakatau",
+        "lat": -6.1,
+        "lon": 105.4
+       }
+      ],
+      "lat": -6,
+      "lon": 105
+     }
+    }
+   ]
+  }
+ ],
+ "shorts": [
+  {
+   "slug": "loudest-sound",
+   "title_en": "The Sound Heard 4,800 km Away",
+   "sources": [
+    "noaa",
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "ایک ایسی آواز جو تقریباً پانچ ہزار کلومیٹر دور سنی گئی، کیا یہ possible ہے؟",
+     "en": "A sound heard almost five thousand kilometres away. Is that possible?",
+     "hi": "एक ऐसी आवाज़ जो लगभग पाँच हज़ार किलोमीटर दूर सुनी गई, क्या यह मुमकिन है?"
+    },
+    {
+     "ur": "جی ہاں، ستائیس اگست اٹھارہ سو تراسی کو Indonesia کے volcano Krakatoa نے یہ کر دکھایا۔",
+     "en": "Yes. On 27 August 1883 Indonesia's volcano Krakatoa did it.",
+     "hi": "जी हाँ, सत्ताईस अगस्त अठारह सौ तिरासी को इंडोनेशिया के ज्वालामुखी क्राकाटोआ ने यह कर दिखाया।"
+    },
+    {
+     "ur": "صبح دس بجے کے قریب ایسا دھماکہ ہوا کہ Australia کے شہر Perth میں بھی لوگ چونک گئے۔",
+     "en": "At around ten in the morning came a blast that was heard even in Perth, Australia.",
+     "hi": "सुबह दस बजे के क़रीब ऐसा धमाका हुआ कि ऑस्ट्रेलिया के शहर पर्थ में भी सुनाई दिया।"
+    },
+    {
+     "ur": "Indian Ocean کے ایک چھوٹے island پر تو لوگ سمجھے کہ قریب کوئی جہاز توپ چلا رہا ہے۔",
+     "en": "On a small island in the Indian Ocean, people thought a ship was firing its cannon.",
+     "hi": "हिंद महासागर के एक छोटे द्वीप पर तो लोग समझे कि कहीं कोई जहाज़ तोप चला रहा है।"
+    },
+    {
+     "ur": "اس کی pressure wave نے پوری زمین کا کئی بار چکر لگایا، اور یہ record دنیا بھر کے instruments میں موجود ہے۔",
+     "en": "Its pressure wave circled the Earth several times, and instruments around the world recorded it.",
+     "hi": "इसकी दबाव लहर ने पूरी धरती का कई बार चक्कर लगाया, और यह दुनिया भर के उपकरणों में दर्ज है।"
+    },
+    {
+     "ur": "سوچیں، اگر یہ آج ہو، تو آپ کے شہر تک آواز آئے گی یا نہیں؟",
+     "en": "Think about it: if it happened today, would the sound reach your city?",
+     "hi": "सोचिए, अगर यह आज हो, तो आपके शहर तक आवाज़ आएगी या नहीं?"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "mountains",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {
+      "style": "volcano"
+     }
+    },
+    {
+     "scene": "globe",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {
+      "markers": [
+       {
+        "label": "Krakatoa",
+        "lat": -6.1,
+        "lon": 105.4
+       },
+       {
+        "label": "Rodrigues",
+        "lat": -19.7,
+        "lon": 63.4
+       }
+      ],
+      "links": [
+       [
+        0,
+        1
+       ]
+      ],
+      "lat": -10,
+      "lon": 85
+     }
+    },
+    {
+     "scene": "ocean_ship",
+     "cam": 1,
+     "weight": 0.9,
+     "params": {}
+    },
+    {
+     "scene": "mountains",
+     "cam": 2,
+     "weight": 0.9,
+     "params": {
+      "style": "volcano",
+      "sky": "dusk"
+     }
+    }
+   ]
+  },
+  {
+   "slug": "red-sky",
+   "title_en": "Why the Whole World's Sky Turned Red",
+   "sources": [
+    "noaa",
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "اٹھارہ سو تراسی میں America کے لوگوں نے آسمان دیکھا، اور ڈر کر fire brigade کو بلا لیا۔",
+     "en": "In 1883 people in America looked at the sky, took fright and called the fire brigade.",
+     "hi": "अठारह सौ तिरासी में अमेरिका के लोगों ने आसमान देखा, और डरकर दमकल को बुला लिया।"
+    },
+    {
+     "ur": "لیکن وہاں کوئی آگ نہیں تھی، وہ صرف ایک sunset تھا۔",
+     "en": "But there was no fire. It was only a sunset.",
+     "hi": "लेकिन वहाँ कोई आग नहीं थी, वह सिर्फ़ एक सूर्यास्त था।"
+    },
+    {
+     "ur": "اس کی وجہ ہزاروں کلومیٹر دور Indonesia میں تھی، جہاں Krakatoa volcano پھٹا تھا۔",
+     "en": "The cause was thousands of kilometres away in Indonesia, where the volcano Krakatoa had exploded.",
+     "hi": "इसकी वजह हज़ारों किलोमीटर दूर इंडोनेशिया में थी, जहाँ क्राकाटोआ ज्वालामुखी फटा था।"
+    },
+    {
+     "ur": "اس کی راکھ اسی کلومیٹر اوپر گئی، اور ہواؤں کے ساتھ پوری دنیا میں پھیل گئی۔",
+     "en": "Its ash rose eighty kilometres and spread around the world on the winds.",
+     "hi": "इसकी राख अस्सी किलोमीटर ऊपर गई, और हवाओं के साथ पूरी दुनिया में फैल गई।"
+    },
+    {
+     "ur": "اس باریک راکھ نے سورج کی روشنی کو filter کیا، اور آسمان خون جیسا لال ہو گیا۔",
+     "en": "The fine ash filtered the sunlight, and the sky turned blood red.",
+     "hi": "इस बारीक राख ने सूरज की रोशनी को छाना, और आसमान ख़ून जैसा लाल हो गया।"
+    },
+    {
+     "ur": "اور اگلے سال دنیا تھوڑی ٹھنڈی بھی ہو گئی۔ ایک volcano، اور اثر پوری دنیا پر!",
+     "en": "The next year the world was even a little cooler. One volcano, and the whole planet felt it.",
+     "hi": "और अगले साल दुनिया थोड़ी ठंडी भी हो गई। एक ज्वालामुखी, और असर पूरी दुनिया पर!"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "globe",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {
+      "lat": 10,
+      "lon": 100
+     }
+    },
+    {
+     "scene": "mountains",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {
+      "sky": "dusk"
+     }
+    },
+    {
+     "scene": "mountains",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {
+      "style": "volcano"
+     }
+    },
+    {
+     "scene": "ocean_ship",
+     "cam": 0,
+     "weight": 0.9,
+     "params": {}
+    }
+   ]
+  }
+ ],
+ "origin": "curated",
+ "subject": "Krakatoa"
+}

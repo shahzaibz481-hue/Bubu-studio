@@ -3,16 +3,25 @@ from __future__ import annotations
 
 import json
 import re
+from datetime import datetime, timedelta
 from difflib import SequenceMatcher
 from pathlib import Path
 from typing import Any
 
+from documentary_v2 import standards as S
 from documentary_v2.topic_engine import normalize_title
 
 DATA_SCENES = {"bars", "timeline", "map3d"}
 SCENE_NAMES = {"ancient_city", "drain", "great_bath", "excavation", "desert_pyramid", "map3d", "bars", "timeline", "black_hole", "infall", "star_orbits", "spacetime", "merger", "radio_dishes", "globe", "ocean_ship", "mountains", "modern_city", "factory", "archive", "planet"}
 MAX_SIMILARITY = 0.55
+SUBJECT_REST_DAYS = 180   # the same subject may return only after this, and only as a different film
 URDU, HINDI, LATIN = re.compile(r"[\u0600-\u06ff]"), re.compile(r"[\u0900-\u097f]"), re.compile(r"[A-Za-z]{3,}")
+
+
+def spoken_urdu(text: str) -> bool:
+    """Everyday Urdu in Urdu script. English words may stay in Latin letters, so the voice says them in English."""
+    ws = [w for w in text.split() if re.search(r"\w", w)]
+    return bool(ws) and not HINDI.search(text) and sum(bool(URDU.search(w)) for w in ws) >= .4 * len(ws)
 
 
 def words(lines: list[dict[str, str]], lang: str = "ur") -> int:
@@ -26,7 +35,7 @@ def text_of(pack: dict[str, Any]) -> str:
 def validate(pack: dict[str, Any]) -> list[str]:
     """Return every problem that makes a pack unfit for production."""
     bad: list[str] = []
-    for key in ("id", "title_ur", "title_en", "category_slug", "summary_en", "keywords"):
+    for key in ("id", "subject", "title_en", "category_slug", "summary_en", "keywords"):
         if not pack.get(key): bad.append(f"missing {key}")
     ids = {s.get("id") for s in pack.get("sources", []) if str(s.get("url", "")).startswith("https://")}
     if len(ids) < 2: bad.append("fewer than two sources")
@@ -35,19 +44,21 @@ def validate(pack: dict[str, Any]) -> list[str]:
         if not set(f.get("sources", [])) <= ids or not f.get("sources"): bad.append(f"fact without a listed source: {f.get('claim')}")
         if f.get("status") not in {"established", "estimate", "disputed"}: bad.append(f"fact without a certainty label: {f.get('claim')}")
     ch = pack.get("chapters", [])
+    if len(pack.get("shorts", [])) != S.SHORTS_PER_MAIN: bad.append(f"{len(pack.get('shorts', []))} Shorts, expected {S.SHORTS_PER_MAIN}")
     if len(ch) != 7: bad.append(f"{len(ch)} chapters, expected 7")
     if not DATA_SCENES & {s["scene"] for c in ch for s in c["shots"]}: bad.append("no map, chart or timeline")
     if len({s["scene"] for c in ch for s in c["shots"]}) < 4: bad.append("fewer than four different 3D scenes")
     for c in ch + pack.get("shorts", []):
         name = c.get("key") or c.get("slug")
+        if not str(c.get("title_en", "")).strip() or URDU.search(c["title_en"]): bad.append(f"{name}: English title missing")
         if not c["lines"] or not c["shots"]: bad.append(f"{name}: empty")
         if not c.get("sources") or not set(c["sources"]) <= ids: bad.append(f"{name}: no source")
         for s in c["shots"]:
             if s["scene"] not in SCENE_NAMES: bad.append(f"{name}: unknown scene {s['scene']}")
         for x in c["lines"]:
-            if not URDU.search(x.get("ur", "")) or HINDI.search(x["ur"]) or LATIN.search(x["ur"]): bad.append(f"{name}: narration is not clean Urdu: {x.get('ur')}")
+            if not spoken_urdu(x.get("ur", "")): bad.append(f"{name}: narration is not everyday Urdu: {x.get('ur')}")
             if not HINDI.search(x.get("hi", "")): bad.append(f"{name}: Hindi subtitle missing")
-            if not LATIN.search(x.get("en", "")): bad.append(f"{name}: English subtitle missing")
+            if not LATIN.search(x.get("en", "")) or URDU.search(x["en"]): bad.append(f"{name}: English subtitle missing")
     return bad
 
 
@@ -58,12 +69,22 @@ def similarity(a: str, b: str) -> float:
     return len(x & y) / max(1, min(len(x), len(y)))
 
 
-def duplicate_reason(pack: dict[str, Any], others: list[dict[str, Any]], history: list[dict[str, Any]]) -> str | None:
-    """Reject a topic, title or script that has already been produced successfully."""
+def made_on(h: dict[str, Any]) -> datetime | None:
+    m = re.search(r"-(\d{8})-", str(h.get("production_id", ""))); return datetime.strptime(m.group(1), "%Y%m%d") if m else None
+
+
+def same_subject(a: str, b: str) -> bool:
+    x, y = normalize_title(a), normalize_title(b); return bool(x and y) and (x == y or f" {x} " in f" {y} " or f" {y} " in f" {x} ")
+
+
+def duplicate_reason(pack: dict[str, Any], others: list[dict[str, Any]], history: list[dict[str, Any]], now: datetime | None = None) -> str | None:
+    """No film is ever made twice, and a subject rests for months before a different film about it."""
     t = normalize_title(pack["title_en"])
     for h in history:
         if h.get("status") in {"failed_qc", "superseded"} or h.get("pack_id") == pack["id"]: continue
         if SequenceMatcher(None, t, normalize_title(str(h.get("topic", "")))).ratio() > .85: return f"title already produced: {h.get('topic')}"
+        made = made_on(h); recent = made is None or (now or datetime.now()).replace(tzinfo=None) - made < timedelta(days=SUBJECT_REST_DAYS); series = pack.get("series_topic_id") and pack.get("series_topic_id") == h.get("series_topic_id")
+        if recent and not series and same_subject(pack.get("subject", ""), str(h.get("subject", ""))): return f"subject used less than {SUBJECT_REST_DAYS} days ago: {h.get('subject')}"
     mine = text_of(pack)
     for o in others:
         if o["id"] == pack["id"]: continue

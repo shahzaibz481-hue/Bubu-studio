@@ -1,0 +1,745 @@
+{
+ "id": "shackleton-endurance-survival",
+ "category_slug": "real-stories-events",
+ "title_en": "Endurance: 28 Men Against Antarctica",
+ "summary_en": "Shackleton's ship was crushed by ice in 1915 and his crew was stranded at the bottom of the world. This film follows the escape across the ice, the small-boat voyage and the rescue of everyone from the ship.",
+ "keywords": [
+  "Endurance",
+  "Ernest Shackleton",
+  "Antarctica survival",
+  "true survival story",
+  "Elephant Island",
+  "James Caird",
+  "shipwreck"
+ ],
+ "sources": [
+  {
+   "id": "natgeo",
+   "title": "National Geographic: Shackleton's ship is found",
+   "url": "https://www.nationalgeographic.com/magazine/article/endurance-shackleton-ship-found-off-antarctic-coast"
+  },
+  {
+   "id": "wiki",
+   "title": "Wikipedia: Imperial Trans-Antarctic Expedition",
+   "url": "https://en.wikipedia.org/wiki/Imperial_Trans-Antarctic_Expedition"
+  }
+ ],
+ "facts": [
+  {
+   "claim": "Endurance left South Georgia on 5 December 1914 with 28 men",
+   "sources": [
+    "natgeo",
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "The ship was trapped in the Weddell Sea ice in early 1915",
+   "sources": [
+    "natgeo",
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "The crew abandoned ship on 27 October 1915 and she sank in November",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "Three boats reached Elephant Island on 15 April 1916",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "Six men sailed the James Caird about 800 miles to South Georgia",
+   "sources": [
+    "natgeo",
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "Three of them crossed South Georgia in about 36 hours",
+   "sources": [
+    "natgeo",
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "The men on Elephant Island were rescued on 30 August 1916",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "The wreck was found in March 2022 about 10,000 feet down",
+   "sources": [
+    "natgeo"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "Men of the separate Ross Sea party did die on the expedition",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  }
+ ],
+ "chapters": [
+  {
+   "key": "hook",
+   "title_en": "Trapped",
+   "sources": [
+    "natgeo",
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "دنیا کے سب سے ٹھنڈے کونے میں ایک جہاز برف میں پھنس گیا، اور اس پر اٹھائیس لوگ تھے۔",
+     "en": "In the coldest corner of the world a ship was trapped in ice, with twenty-eight men aboard.",
+     "hi": "दुनिया के सबसे ठंडे कोने में एक जहाज़ बर्फ़ में फँस गया, और उस पर अट्ठाईस लोग थे।"
+    },
+    {
+     "ur": "نہ کوئی radio تھا جس سے help مانگی جا سکے، نہ کوئی جانتا تھا کہ وہ زندہ ہیں یا نہیں۔",
+     "en": "They had no working way to call for help, and nobody knew if they were alive.",
+     "hi": "न मदद माँगने का कोई ज़रिया था, न कोई जानता था कि वे ज़िंदा हैं या नहीं।"
+    },
+    {
+     "ur": "برف نے ان کا جہاز توڑ دیا، پھر بھی اس جہاز کے سارے لوگ زندہ گھر واپس آئے۔",
+     "en": "The ice crushed their ship, and yet every man from that ship came home alive.",
+     "hi": "बर्फ़ ने उनका जहाज़ तोड़ दिया, फिर भी उस जहाज़ के सारे लोग ज़िंदा घर वापस आए।"
+    },
+    {
+     "ur": "یہ کوئی film نہیں، یہ Ernest Shackleton اور اس کی team کی سچی کہانی ہے۔",
+     "en": "This is not a film. It is the true story of Ernest Shackleton and his team.",
+     "hi": "यह कोई फ़िल्म नहीं, यह अर्नेस्ट शैकलटन और उसकी टीम की सच्ची कहानी है।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "ocean_ship",
+     "cam": 0,
+     "weight": 1.1,
+     "params": {
+      "storm": 0.3
+     }
+    },
+    {
+     "scene": "mountains",
+     "cam": 0,
+     "weight": 1.1,
+     "params": {
+      "style": "polar"
+     }
+    },
+    {
+     "scene": "mountains",
+     "cam": 2,
+     "weight": 0.9,
+     "params": {
+      "style": "polar"
+     }
+    }
+   ]
+  },
+  {
+   "key": "plan",
+   "title_en": "The Impossible Plan",
+   "sources": [
+    "natgeo",
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "Shackleton کا plan بہت بڑا تھا، وہ پورے Antarctica کو پیدل پار کرنے والا پہلا انسان بننا چاہتا تھا۔",
+     "en": "Shackleton's plan was enormous. He wanted to lead the first crossing of Antarctica on foot.",
+     "hi": "शैकलटन की योजना बहुत बड़ी थी, वह पूरे अंटार्कटिका को पैदल पार करने वाला पहला इंसान बनना चाहता था।"
+    },
+    {
+     "ur": "اس کے جہاز کا نام تھا Endurance، یعنی برداشت کرنے کی طاقت۔",
+     "en": "His ship was called Endurance, the power to keep going.",
+     "hi": "उसके जहाज़ का नाम था एंड्योरेंस, यानी सहने की ताक़त।"
+    },
+    {
+     "ur": "پانچ دسمبر انیس سو چودہ کو یہ جہاز South Georgia island سے نکلا۔",
+     "en": "On 5 December 1914 the ship left the island of South Georgia.",
+     "hi": "पाँच दिसंबर उन्नीस सौ चौदह को यह जहाज़ साउथ जॉर्जिया द्वीप से निकला।"
+    },
+    {
+     "ur": "لیکن Antarctica پہنچنے سے پہلے ہی Weddell Sea کی برف نے اسے چاروں طرف سے پکڑ لیا۔",
+     "en": "But before it reached the continent, the ice of the Weddell Sea gripped it on every side.",
+     "hi": "लेकिन अंटार्कटिका पहुँचने से पहले ही वेडेल सागर की बर्फ़ ने उसे चारों तरफ़ से पकड़ लिया।"
+    },
+    {
+     "ur": "اب جہاز نہ آگے جا سکتا تھا، نہ پیچھے۔",
+     "en": "Now the ship could move neither forward nor back.",
+     "hi": "अब जहाज़ न आगे जा सकता था, न पीछे।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "map3d",
+     "cam": 0,
+     "weight": 1.5,
+     "params": {
+      "center": [
+       -60,
+       -45
+      ],
+      "span": 44,
+      "highlight": [
+       "Antarctica"
+      ],
+      "markers": [
+       {
+        "label": "South Georgia",
+        "lat": -54.3,
+        "lon": -36.7
+       },
+       {
+        "label": "Elephant Island",
+        "lat": -61.1,
+        "lon": -55.1
+       },
+       {
+        "label": "Endurance sank",
+        "lat": -68.7,
+        "lon": -52.3,
+        "main": true
+       }
+      ]
+     }
+    },
+    {
+     "scene": "ocean_ship",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {
+      "storm": 0.5
+     }
+    },
+    {
+     "scene": "globe",
+     "cam": 0,
+     "weight": 0.8,
+     "params": {
+      "lat": -50,
+      "lon": -45
+     }
+    }
+   ]
+  },
+  {
+   "key": "crush",
+   "title_en": "The Ice Wins",
+   "sources": [
+    "natgeo",
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "مہینوں تک وہ جہاز میں رہے، اور برف انہیں آہستہ آہستہ اپنے ساتھ بہاتی رہی۔",
+     "en": "For months they lived aboard while the ice slowly carried them along.",
+     "hi": "महीनों तक वे जहाज़ में रहे, और बर्फ़ उन्हें धीरे-धीरे अपने साथ बहाती रही।"
+    },
+    {
+     "ur": "پھر pressure بڑھنے لگا، اور جہاز کی موٹی لکڑی چیخنے لگی۔",
+     "en": "Then the pressure grew, and the ship's thick timbers began to scream.",
+     "hi": "फिर दबाव बढ़ने लगा, और जहाज़ की मोटी लकड़ी चीख़ने लगी।"
+    },
+    {
+     "ur": "ستائیس اکتوبر انیس سو پندرہ کو Shackleton نے order دیا، سب لوگ جہاز چھوڑ دیں۔",
+     "en": "On 27 October 1915 Shackleton gave the order: abandon ship.",
+     "hi": "सत्ताईस अक्टूबर उन्नीस सौ पंद्रह को शैकलटन ने आदेश दिया, सब लोग जहाज़ छोड़ दें।"
+    },
+    {
+     "ur": "نومبر میں Endurance ہمیشہ کے لیے برف کے نیچے چلا گیا۔",
+     "en": "In November the Endurance slipped beneath the ice for good.",
+     "hi": "नवंबर में एंड्योरेंस हमेशा के लिए बर्फ़ के नीचे चला गया।"
+    },
+    {
+     "ur": "اب اٹھائیس لوگ تھے، تین چھوٹی boats تھیں، اور نیچے صرف تیرتی ہوئی برف۔",
+     "en": "Now there were twenty-eight men, three small boats, and only floating ice beneath their feet.",
+     "hi": "अब अट्ठाईस लोग थे, तीन छोटी नावें थीं, और नीचे सिर्फ़ तैरती हुई बर्फ़।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "mountains",
+     "cam": 1,
+     "weight": 1.1,
+     "params": {
+      "style": "polar",
+      "sky": "night"
+     }
+    },
+    {
+     "scene": "ocean_ship",
+     "cam": 1,
+     "weight": 0.9,
+     "params": {
+      "storm": 0.2
+     }
+    },
+    {
+     "scene": "mountains",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {
+      "style": "polar"
+     }
+    }
+   ]
+  },
+  {
+   "key": "island",
+   "title_en": "A Rock in the Ocean",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "مہینوں تک وہ برف پر camp لگا کر رہے، یہاں تک کہ برف ٹوٹنے لگی۔",
+     "en": "For months they camped on the ice, until the ice itself began to break.",
+     "hi": "महीनों तक वे बर्फ़ पर कैंप लगाकर रहे, यहाँ तक कि बर्फ़ टूटने लगी।"
+    },
+    {
+     "ur": "اپریل انیس سو سولہ میں وہ تین boats میں بیٹھے، اور طوفانی سمندر سے لڑتے ہوئے Elephant Island پہنچے۔",
+     "en": "In April 1916 they took to the three boats and fought through stormy seas to Elephant Island.",
+     "hi": "अप्रैल उन्नीस सौ सोलह में वे तीन नावों में बैठे, और तूफ़ानी समुद्र से लड़ते हुए एलिफ़ेंट आइलैंड पहुँचे।"
+    },
+    {
+     "ur": "ایک سال سے بھی زیادہ وقت کے بعد انہوں نے پکی زمین پر پاؤں رکھا۔",
+     "en": "It was the first solid ground they had stood on in more than a year.",
+     "hi": "एक साल से भी ज़्यादा वक़्त के बाद उन्होंने पक्की ज़मीन पर पाँव रखा।"
+    },
+    {
+     "ur": "لیکن وہاں کوئی نہیں رہتا تھا، اور کوئی انہیں وہاں ڈھونڈنے نہیں آنے والا تھا۔",
+     "en": "But nobody lived there, and nobody was going to look for them there.",
+     "hi": "लेकिन वहाँ कोई नहीं रहता था, और कोई उन्हें वहाँ ढूँढने नहीं आने वाला था।"
+    },
+    {
+     "ur": "تو Shackleton نے ایک خطرناک فیصلہ کیا۔",
+     "en": "So Shackleton made a dangerous decision.",
+     "hi": "तो शैकलटन ने एक ख़तरनाक फ़ैसला किया।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "ocean_ship",
+     "cam": 0,
+     "weight": 1.1,
+     "params": {
+      "storm": 0.95
+     }
+    },
+    {
+     "scene": "timeline",
+     "cam": 0,
+     "weight": 1.4,
+     "params": {
+      "events": [
+       {
+        "when": "Dec 1914",
+        "label": "Leaves port"
+       },
+       {
+        "when": "Nov 1915",
+        "label": "Ship sinks"
+       },
+       {
+        "when": "Apr 1916",
+        "label": "Elephant Island"
+       },
+       {
+        "when": "Aug 1916",
+        "label": "Everyone rescued"
+       }
+      ]
+     }
+    },
+    {
+     "scene": "mountains",
+     "cam": 1,
+     "weight": 0.8,
+     "params": {
+      "style": "polar"
+     }
+    }
+   ]
+  },
+  {
+   "key": "boat",
+   "title_en": "800 Miles in a Small Boat",
+   "sources": [
+    "natgeo",
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "وہ صرف پانچ لوگوں کو ساتھ لے کر ایک چھوٹی سی boat میں help لینے نکل پڑا۔",
+     "en": "With only five men he set out in one small boat to fetch help.",
+     "hi": "वह सिर्फ़ पाँच लोगों को साथ लेकर एक छोटी सी नाव में मदद लेने निकल पड़ा।"
+    },
+    {
+     "ur": "یہ boat صرف سات میٹر لمبی تھی، اور سامنے دنیا کے سب سے خطرناک سمندروں میں سے ایک تھا۔",
+     "en": "The boat was only about seven metres long, facing one of the most dangerous seas in the world.",
+     "hi": "यह नाव सिर्फ़ सात मीटर लंबी थी, और सामने दुनिया के सबसे ख़तरनाक समुद्रों में से एक था।"
+    },
+    {
+     "ur": "تقریباً دو ہفتے تک ٹھنڈی لہریں ان پر گرتی رہیں، اور کپڑے کبھی سوکھے ہی نہیں۔",
+     "en": "For about two weeks freezing waves broke over them, and they were never dry.",
+     "hi": "लगभग दो हफ़्ते तक ठंडी लहरें उन पर गिरती रहीं, और कपड़े कभी सूखे ही नहीं।"
+    },
+    {
+     "ur": "آٹھ سو میل کے بعد انہیں South Georgia کے پہاڑ نظر آئے۔",
+     "en": "After eight hundred miles they saw the mountains of South Georgia.",
+     "hi": "आठ सौ मील के बाद उन्हें साउथ जॉर्जिया के पहाड़ नज़र आए।"
+    },
+    {
+     "ur": "ذرا سی navigation کی غلطی ہوتی، تو وہ کھلے سمندر میں گم ہو جاتے۔",
+     "en": "One small error in navigation, and they would have been lost in the open ocean.",
+     "hi": "ज़रा सी दिशा की ग़लती होती, तो वे खुले समुद्र में खो जाते।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "ocean_ship",
+     "cam": 1,
+     "weight": 1.3,
+     "params": {
+      "storm": 1.0
+     }
+    },
+    {
+     "scene": "bars",
+     "cam": 0,
+     "weight": 1.3,
+     "params": {
+      "title": "The escape in numbers",
+      "values": [
+       800,
+       28,
+       6
+      ],
+      "labels": [
+       "Miles sailed",
+       "Men stranded",
+       "Men in the boat"
+      ],
+      "unit": "",
+      "scale": "log"
+     }
+    },
+    {
+     "scene": "ocean_ship",
+     "cam": 2,
+     "weight": 0.8,
+     "params": {
+      "storm": 1.0
+     }
+    }
+   ]
+  },
+  {
+   "key": "rescue",
+   "title_en": "Nobody Left Behind",
+   "sources": [
+    "natgeo",
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "لیکن وہ island کی غلط side پر اترے تھے، اور لوگ دوسری طرف رہتے تھے۔",
+     "en": "But they had landed on the wrong side of the island. The people lived on the other side.",
+     "hi": "लेकिन वे द्वीप की ग़लत तरफ़ उतरे थे, और लोग दूसरी तरफ़ रहते थे।"
+    },
+    {
+     "ur": "Shackleton اور دو ساتھی چھتیس گھنٹے تک بغیر رکے برفیلے پہاڑ پار کرتے رہے۔",
+     "en": "Shackleton and two companions marched for thirty-six hours across the icy mountains.",
+     "hi": "शैकलटन और दो साथी छत्तीस घंटे तक बर्फ़ीले पहाड़ पार करते रहे।"
+    },
+    {
+     "ur": "وہاں سے اس نے بار بار rescue کی کوشش کی، تین بار برف نے راستہ روک دیا۔",
+     "en": "From there he tried again and again to reach his men. Three times the ice stopped him.",
+     "hi": "वहाँ से उसने बार-बार बचाव की कोशिश की, तीन बार बर्फ़ ने रास्ता रोक दिया।"
+    },
+    {
+     "ur": "چوتھی کوشش میں، تیس اگست انیس سو سولہ کو، وہ Elephant Island پہنچ گیا، اور سارے لوگ زندہ تھے۔",
+     "en": "On the fourth try, on 30 August 1916, he reached Elephant Island, and everyone was alive.",
+     "hi": "चौथी कोशिश में, तीस अगस्त उन्नीस सौ सोलह को, वह एलिफ़ेंट आइलैंड पहुँच गया, और सारे लोग ज़िंदा थे।"
+    },
+    {
+     "ur": "مگر سچ یہ بھی ہے کہ expedition کی دوسری team کے تین لوگ، جو Antarctica کے دوسرے کنارے پر تھے، واپس نہ آ سکے۔",
+     "en": "It is also true that three men of the expedition's other team, on the far side of Antarctica, never came back.",
+     "hi": "मगर सच यह भी है कि अभियान की दूसरी टीम के तीन लोग, जो अंटार्कटिका के दूसरे किनारे पर थे, वापस न आ सके।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "mountains",
+     "cam": 2,
+     "weight": 1.1,
+     "params": {
+      "style": "polar"
+     }
+    },
+    {
+     "scene": "mountains",
+     "cam": 0,
+     "weight": 0.9,
+     "params": {
+      "style": "polar"
+     }
+    },
+    {
+     "scene": "ocean_ship",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {
+      "storm": 0.4
+     }
+    }
+   ]
+  },
+  {
+   "key": "wreck",
+   "title_en": "Found After 107 Years",
+   "sources": [
+    "natgeo"
+   ],
+   "lines": [
+    {
+     "ur": "Endurance ایک سو چھ سال تک سمندر کے اندھیرے میں پڑا رہا۔",
+     "en": "For more than a century the Endurance lay in the darkness of the sea.",
+     "hi": "एंड्योरेंस सौ साल से भी ज़्यादा समुद्र के अँधेरे में पड़ा रहा।"
+    },
+    {
+     "ur": "پھر مارچ دو ہزار بائیس میں underwater robots نے اسے تقریباً تین کلومیٹر نیچے ڈھونڈ لیا۔",
+     "en": "Then in March 2022 underwater robots found it about three kilometres down.",
+     "hi": "फिर मार्च दो हज़ार बाईस में पानी के नीचे चलने वाले रोबोट ने उसे लगभग तीन किलोमीटर नीचे ढूँढ लिया।"
+    },
+    {
+     "ur": "وہ اپنے captain کی لکھی ہوئی آخری location سے صرف چند میل دور تھا۔",
+     "en": "It was only a few miles from the last position its captain had written down.",
+     "hi": "वह अपने कप्तान की लिखी हुई आख़िरी जगह से सिर्फ़ कुछ मील दूर था।"
+    },
+    {
+     "ur": "Shackleton اپنے mission میں fail ہوا، اس نے Antarctica کبھی پار نہیں کیا۔",
+     "en": "Shackleton failed in his mission. He never crossed Antarctica.",
+     "hi": "शैकलटन अपने मिशन में नाकाम रहा, उसने अंटार्कटिका कभी पार नहीं किया।"
+    },
+    {
+     "ur": "لیکن آج دنیا اسے ایک leader کے طور پر یاد رکھتی ہے، کیونکہ اس نے اپنے لوگوں کو کبھی نہیں چھوڑا۔",
+     "en": "But the world remembers him as a leader, because he never gave up on his men.",
+     "hi": "लेकिन आज दुनिया उसे एक लीडर के तौर पर याद रखती है, क्योंकि उसने अपने लोगों को कभी नहीं छोड़ा।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "ocean_ship",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {
+      "storm": 0.3
+     }
+    },
+    {
+     "scene": "mountains",
+     "cam": 1,
+     "weight": 1.1,
+     "params": {
+      "style": "polar"
+     }
+    }
+   ]
+  }
+ ],
+ "shorts": [
+  {
+   "slug": "small-boat",
+   "title_en": "800 Miles in a 7-Metre Boat",
+   "sources": [
+    "natgeo",
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "سات میٹر کی boat، چھ لوگ، اور سامنے آٹھ سو میل کا طوفانی سمندر۔",
+     "en": "A seven-metre boat, six men, and eight hundred miles of stormy sea ahead.",
+     "hi": "सात मीटर की नाव, छह लोग, और सामने आठ सौ मील का तूफ़ानी समुद्र।"
+    },
+    {
+     "ur": "یہ انیس سو سولہ کی بات ہے، Shackleton کا جہاز برف میں ٹوٹ کر ڈوب چکا تھا۔",
+     "en": "It was 1916. Shackleton's ship had been crushed by the ice and had sunk.",
+     "hi": "यह उन्नीस सौ सोलह की बात है, शैकलटन का जहाज़ बर्फ़ में टूटकर डूब चुका था।"
+    },
+    {
+     "ur": "اس کے بائیس ساتھی Elephant Island پر پھنسے تھے، اور کسی کو ان کا پتا نہیں تھا۔",
+     "en": "Twenty-two of his men were stranded on Elephant Island, and nobody knew where they were.",
+     "hi": "उसके बाईस साथी एलिफ़ेंट आइलैंड पर फँसे थे, और किसी को उनका पता नहीं था।"
+    },
+    {
+     "ur": "تو وہ پانچ لوگوں کے ساتھ خود help لینے نکل پڑا۔",
+     "en": "So he set out with five others to fetch help himself.",
+     "hi": "तो वह पाँच लोगों के साथ ख़ुद मदद लेने निकल पड़ा।"
+    },
+    {
+     "ur": "دو ہفتے تک برف جیسی لہریں، نہ نیند، نہ سوکھے کپڑے۔",
+     "en": "Two weeks of icy waves, with hardly any sleep and no dry clothes.",
+     "hi": "दो हफ़्ते तक बर्फ़ जैसी लहरें, न ठीक से नींद, न सूखे कपड़े।"
+    },
+    {
+     "ur": "پھر بھی وہ بالکل صحیح island پر پہنچ گئے، اور کچھ مہینے بعد اپنے سارے ساتھیوں کو بچا لیا۔",
+     "en": "Even so, they reached the right island, and a few months later every one of those men was rescued.",
+     "hi": "फिर भी वे बिल्कुल सही द्वीप पर पहुँच गए, और कुछ महीने बाद अपने सारे साथियों को बचा लिया।"
+    },
+    {
+     "ur": "کیا آپ اس boat میں بیٹھنے کی ہمت کرتے؟",
+     "en": "Would you have dared to get into that boat?",
+     "hi": "क्या आप उस नाव में बैठने की हिम्मत करते?"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "ocean_ship",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {
+      "storm": 1.0
+     }
+    },
+    {
+     "scene": "globe",
+     "cam": 0,
+     "weight": 0.9,
+     "params": {
+      "markers": [
+       {
+        "label": "Elephant Island",
+        "lat": -61.1,
+        "lon": -55.1
+       },
+       {
+        "label": "South Georgia",
+        "lat": -54.3,
+        "lon": -36.7
+       }
+      ],
+      "links": [
+       [
+        0,
+        1
+       ]
+      ],
+      "lat": -45,
+      "lon": -45
+     }
+    },
+    {
+     "scene": "ocean_ship",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {
+      "storm": 1.0
+     }
+    },
+    {
+     "scene": "mountains",
+     "cam": 0,
+     "weight": 0.9,
+     "params": {
+      "style": "polar"
+     }
+    }
+   ]
+  },
+  {
+   "slug": "lost-ship",
+   "title_en": "The Lost Ship Found 3 km Under the Ice",
+   "sources": [
+    "natgeo",
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "یہ جہاز انیس سو پندرہ میں ڈوبا، اور دو ہزار بائیس میں تین کلومیٹر نیچے مل گیا۔",
+     "en": "This ship sank in 1915 and was found in 2022, three kilometres down.",
+     "hi": "यह जहाज़ उन्नीस सौ पंद्रह में डूबा, और दो हज़ार बाईस में तीन किलोमीटर नीचे मिल गया।"
+    },
+    {
+     "ur": "اس کا نام Endurance ہے، اور یہ Shackleton کا مشہور جہاز تھا۔",
+     "en": "It is the Endurance, Shackleton's famous ship.",
+     "hi": "इसका नाम एंड्योरेंस है, और यह शैकलटन का मशहूर जहाज़ था।"
+    },
+    {
+     "ur": "Antarctica کے پاس برف نے اسے مہینوں تک دبایا، اور آخر میں توڑ دیا۔",
+     "en": "Near Antarctica the ice squeezed it for months and finally broke it.",
+     "hi": "अंटार्कटिका के पास बर्फ़ ने उसे महीनों तक दबाया, और आख़िर में तोड़ दिया।"
+    },
+    {
+     "ur": "Captain نے ڈوبنے سے پہلے location اپنی notebook میں لکھ لی تھی۔",
+     "en": "The captain recorded the position where it was lost.",
+     "hi": "कप्तान ने डूबने की जगह अपनी नोटबुक में लिख ली थी।"
+    },
+    {
+     "ur": "سو سال بعد ایک team وہاں گئی، اور underwater robots کو نیچے بھیجا۔",
+     "en": "A century later a team went there and sent robots into the deep.",
+     "hi": "सौ साल बाद एक टीम वहाँ गई, और पानी के नीचे रोबोट भेजे।"
+    },
+    {
+     "ur": "جہاز اس لکھی ہوئی جگہ سے صرف چار میل کے قریب دور ملا۔",
+     "en": "The ship lay only about four miles from the recorded spot.",
+     "hi": "जहाज़ उस लिखी हुई जगह से सिर्फ़ चार मील के क़रीब दूर मिला।"
+    },
+    {
+     "ur": "سب سے خاص بات، اس پر موجود سارے اٹھائیس لوگ زندہ بچ گئے تھے۔",
+     "en": "Best of all, all twenty-eight men who had been aboard survived the ordeal.",
+     "hi": "सबसे ख़ास बात, उस पर मौजूद सारे अट्ठाईस लोग ज़िंदा बच गए थे।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "mountains",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {
+      "style": "polar"
+     }
+    },
+    {
+     "scene": "ocean_ship",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {
+      "storm": 0.3
+     }
+    },
+    {
+     "scene": "archive",
+     "cam": 0,
+     "weight": 0.8,
+     "params": {}
+    },
+    {
+     "scene": "mountains",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {
+      "style": "polar"
+     }
+    }
+   ]
+  }
+ ],
+ "origin": "curated",
+ "subject": "Endurance expedition"
+}
