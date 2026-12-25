@@ -1,19 +1,32 @@
 """Headless Blender 3D documentary renderer with resumable frame output."""
 from __future__ import annotations
+import os
 import shutil, subprocess
 from pathlib import Path
 from typing import Any
 
+def blender_executable() -> str | None:
+    configured = os.environ.get("BLENDER_BIN", "").strip()
+    if configured and Path(configured).is_file():
+        return configured
+    return shutil.which("blender")
+
 def is_blender_available() -> bool:
-    return shutil.which("blender") is not None
+    return blender_executable() is not None
 
 def get_blender_version() -> str | None:
-    if not is_blender_available(): return None
-    try:
-        p = subprocess.run(["blender", "--version"], capture_output=True, text=True, check=False, timeout=20)
-        return p.stdout.splitlines()[0].strip() if p.returncode == 0 and p.stdout else None
-    except Exception:
+    executable = blender_executable()
+    if not executable:
+        print(f"[blender] Binary not found. BLENDER_BIN={os.environ.get('BLENDER_BIN', '')!r}; PATH={os.environ.get('PATH', '')}")
         return None
+    try:
+        p = subprocess.run([executable, "--version"], capture_output=True, text=True, check=False, timeout=60)
+        if p.returncode == 0 and p.stdout:
+            return p.stdout.splitlines()[0].strip()
+        print(f"[blender] Version probe failed: returncode={p.returncode}; stderr={(p.stderr or '')[-1200:]}")
+    except Exception as exc:
+        print(f"[blender] Version probe exception: {exc}")
+    return None
 
 def build_blender_scene_script(output_dir: Path, *, scene_type: str = "ancient_monument",
     frames: int = 120, fps: int = 24, width: int = 1920, height: int = 1080,
@@ -208,7 +221,7 @@ def render_blender_chapter(output_dir: Path, *, scene_type: str = "ancient_monum
     version=get_blender_version()
     if not version:
         return {"rendered":False,"engine":"blender_unavailable","script_path":str(script_path),"reason":"Blender binary unavailable."}
-    proc=subprocess.run(["blender","--background","--python",str(script_path)],capture_output=True,text=True,check=False)
+    proc=subprocess.run([blender_executable() or "blender","--background","--python",str(script_path)],capture_output=True,text=True,check=False,timeout=3600)
     if proc.returncode!=0:
         return {"rendered":False,"engine":"blender_failed","version":version,"script_path":str(script_path),"reason":(proc.stderr or proc.stdout)[-3000:]}
     expected=[output_dir/f"frame_{i:05d}.png" for i in range(1,frames+1)]
