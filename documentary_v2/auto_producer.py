@@ -29,6 +29,7 @@ from documentary_v2 import packs, standards as S
 from documentary_v2.approval_manager import ApprovalManager
 from documentary_v2.categories import WEEKLY_CATEGORIES, get_category_for_date, select_sunday_champion_category
 from documentary_v2.checkpoint_manager import atomic_write_json, generate_production_id, utc_now_iso
+from documentary_v2.decisions import settings
 from documentary_v2.seo_scheduler import build_platform_seo
 from documentary_v2.topic_engine import load_topic_history, record_topic_history
 from documentary_v2.weekly_planner import WeeklyPlanner
@@ -136,7 +137,7 @@ def next_ready_pack(data: Path, plan: dict[str, Any]) -> dict[str, Any] | None:
         if p["id"] in used or planner.is_avoided(p["title_en"]) or packs.validate(p) or packs.duplicate_reason(p, [o for o in everything if o["id"] in used], history): continue
         ok.append(p)
     if plan.get("use_manual_topic"):
-        wanted = plan["manual_topic"].strip().lower(); return next((p for p in ok if wanted in p["title_en"].lower() or wanted in p["subject"].lower()), None)
+        wanted = plan["manual_topic"].strip().lower(); return next((p for p in ok if wanted == p.get("requested_topic", "").lower() or wanted in p["title_en"].lower() or wanted in p["subject"].lower()), None)
     ok.sort(key=lambda p: (p["category_slug"] != plan["category_slug"], p.get("priority", 5))); return ok[0] if ok else None
 
 
@@ -213,7 +214,7 @@ def cmd_plan(a: argparse.Namespace) -> int:
     from documentary_v2 import voice
     if a.pack.startswith("style-sample"): return cmd_sample(a)
     if reason := style_gate(DATA): print(f"[plan] on hold: {reason}"); return output(chunks_main=[], chunks_shorts=[], pid="")
-    now, work = datetime.now(timezone.utc), Path(a.work); pid = pack = None; feedback = None
+    now, work = datetime.now(timezone.utc), Path(a.work); pid = pack = wanted = None
     status = load(DATA / "production_status.json", []); live = next((r for r in status if (r["status"] in ("running", "paused") and not a.pack) or (a.pack and a.pack == r.get("pack_id") and r["status"] not in ("completed", "failed"))), None)
     if live and live["attempts"] >= MAX_ATTEMPTS:
         with_state(lambda: set_stage(live["production_id"], "review", "failed", status="failed", error=f"stopped after {MAX_ATTEMPTS} attempts"), "doc-v2: stop production after repeated failures"); live = None
@@ -221,7 +222,9 @@ def cmd_plan(a: argparse.Namespace) -> int:
     elif a.pack: pack = load(DATA / "packs" / f"{a.pack}.json", None)
     else:
         if a.scheduled and started_today(DATA, now): print("[plan] today's documentary is already made"); return output(chunks_main=[], chunks_shorts=[], pid="")
-        day = day_plan(DATA, now); pack = next_ready_pack(DATA, day)
+        if a.scheduled and not settings(DATA)["production"]: print("[plan] the owner has paused production"); return output(chunks_main=[], chunks_shorts=[], pid="")
+        day = day_plan(DATA, now); pack = next_ready_pack(DATA, day); wanted = day if pack and day.get("use_manual_topic") else None
+        if pack is None and day.get("use_manual_topic"): print(f"[plan] the script about {day['manual_topic']} is not ready yet; it stays planned"); pack = next_ready_pack(DATA, {**day, "use_manual_topic": False})
         if pack is None:
             from documentary_v2 import script_writer
             pack = script_writer.write_new_pack(DATA, day, now, consume_due_backlog_episode(DATA / "episode_backlog.json", DATA / "review_queue.json", now.strftime("%Y-%m-%d")))
@@ -235,6 +238,7 @@ def cmd_plan(a: argparse.Namespace) -> int:
         for s in ("research", "script", "fact_check"): set_stage(pid, s, "done", title=pack["title_en"], pack_id=pack["id"], category_slug=pack["category_slug"], status="running")
         rows = load(DATA / "production_status.json", []); row = next(r for r in rows if r["production_id"] == pid); row["attempts"] += 1; atomic_write_json(DATA / "production_status.json", rows)
         record_topic_history(DATA / "topics.json", {"production_id": pid, "pack_id": pack["id"], "topic": pack["title_en"], "category_slug": pack["category_slug"], "subject": pack["subject"], "series_topic_id": pack.get("series_topic_id"), "status": "in_production", "sources": pack["sources"]})
+        if wanted: WeeklyPlanner(DATA / "weekly_schedule.json").update_day(wanted["day_name"], manual_topic="", status="ai_research")   # a chosen topic is made once
         _store_continuation_backlog(DATA / "episode_backlog.json", [{}, *later]); backlog = load(DATA / "episode_backlog.json", [])
         for ep in backlog:
             if ep["episode_id"] == pack.get("episode_id"): ep["status"] = "in_progress"
@@ -265,10 +269,20 @@ def cmd_write(a: argparse.Namespace) -> int:
     spare = [p["category_slug"] for p in everything if p["id"] not in used and not packs.validate(p) and not packs.duplicate_reason(p, [o for o in everything if o["id"] in used], history, now)]; day = None
     for d in range(0 if not started_today(DATA, now) else 1, 8):
         want = day_plan(DATA, now + timedelta(days=d))
+        if want.get("use_manual_topic"):
+            if next_ready_pack(DATA, want): continue
+            day = want; break
         if want["category_slug"] in spare: spare.remove(want["category_slug"])
         else: day = want; break
     if day is None: print("[write] every coming day already has a script"); return 0
-    pack = script_writer.write_new_pack(DATA, day, now, consume_due_backlog_episode(DATA / "episode_backlog.json", DATA / "review_queue.json", now.strftime("%Y-%m-%d"))); later = pack.pop("backlog", [])
+    chosen = day["manual_topic"] if day.get("use_manual_topic") else ""
+    try: pack = script_writer.write_new_pack(DATA, day, now, None if chosen else consume_due_backlog_episode(DATA / "episode_backlog.json", DATA / "review_queue.json", now.strftime("%Y-%m-%d")))
+    except SystemExit as exc:
+        if chosen:   # say why on the dashboard, and let the other days go on
+            with_state(lambda: (WeeklyPlanner(DATA / "weekly_schedule.json").update_day(day["day_name"], manual_topic="", status="ai_research"), atomic_write_json(DATA / "command_log.json", [*load(DATA / "command_log.json", []), {"command": "topic", "topic": chosen, "day": day["day_name"], "result": "refused", "reason": str(exc)[:300], "timestamp": utc_now_iso()}])), "doc-v2: chosen topic could not be written")
+        raise
+    if chosen: pack["requested_topic"] = chosen
+    later = pack.pop("backlog", [])
     def save() -> None: atomic_write_json(DATA / "packs" / f"{pack['id']}.json", pack); _store_continuation_backlog(DATA / "episode_backlog.json", [{}, *later])
     with_state(save, f"doc-v2: new script {pack['id']}"); print(f"[write] {pack['title_en']} ({pack['category_slug']})"); return 0
 

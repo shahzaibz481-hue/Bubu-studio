@@ -7,6 +7,7 @@ on:
       - "data/doc_v2/packs/**"
       - "tests/**"
       - "docs/studio-v2/index.html"
+      - "docs/shared/**"
       - ".github/workflows/doc-v2-*.yml"
       - ".github/workflows/doc-v2-decisions.yml"
   workflow_dispatch:
@@ -35,4 +36,5 @@ jobs:
       - name: Dashboard in a real browser (desktop and Android size)
         run: |
           ln -s /tmp/pw/node_modules node_modules
+          node tests/chatbot.test.cjs
           BROWSER_CHANNEL=chrome node tests/dashboard.test.cjs

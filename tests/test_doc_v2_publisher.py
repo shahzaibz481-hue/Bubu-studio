@@ -43,6 +43,12 @@ class Posting(unittest.TestCase):
         self.m.approve("doc-a", "owner"); self.m.approve("doc-b", "owner"); self.plan(); self.assertEqual(P.claim(self.d, "doc-a|facebook", "owner")["status"], "posting"); self.assertIsNone(P.claim(self.d, "doc-a|facebook", "owner"))
         self.m.reject("doc-b", "owner"); self.assertIsNone(P.claim(self.d, "doc-b|facebook", "owner")); rows = self.plan(); self.assertEqual(rows["doc-b|facebook"]["status"], "withdrawn"); self.assertEqual(rows["doc-a|facebook"]["status"], "posting")
 
+    def test_posting_switch(self):
+        sw = lambda on: (self.d / "studio_settings.json").write_text(json.dumps({"posting": on})); self.m.approve("doc-a", "owner"); self.plan(); sw(False); self.m.approve("doc-b", "owner")
+        self.assertEqual({r["status"] for r in self.plan().values()}, {"paused"}); self.assertIsNone(P.claim(self.d, "doc-a|facebook", "owner"))
+        self.m.reject("doc-a", "owner"); self.assertEqual(self.plan()["doc-a|facebook"]["status"], "withdrawn"); self.change("doc-a", status="ready_for_review"); self.m.approve("doc-a", "owner"); self.assertEqual(self.plan()["doc-a|facebook"]["status"], "paused")
+        sw(True); self.assertEqual({r["status"] for r in self.plan().values()}, {"pending"})
+
     def test_worker_results_are_checked(self):
         self.m.approve("doc-a", "owner"); self.plan(); box = self.d / "publish_results"; box.mkdir()
         (box / "1.json").write_text(json.dumps([{"key": "doc-a|youtube", "status": "scheduled", "url": "https://youtu.be/abcdefghijk"}, {"key": "doc-a|facebook", "status": "published"}, {"key": "x", "status": "published"}, {"key": "doc-a|youtube", "status": "published", "url": "javascript:1"}])); (box / "2.json").write_text("broken")

@@ -41,6 +41,10 @@ jobs:
               # Approving the style sample restarts the full documentaries (they still wait for review).
               if grep -q '"video": "style-sample' /tmp/decisions.txt && grep -q '"decision": "approve"' /tmp/decisions.txt && grep -q '"result": "recorded"' /tmp/decisions.txt; then
                 gh workflow run doc-v2-daily-pipeline.yml --repo "$GITHUB_REPOSITORY" --ref documentary-studio-v2
+              elif grep -q '"command": "start"' /tmp/decisions.txt && grep -q '"result": "recorded"' /tmp/decisions.txt; then
+                gh workflow run doc-v2-daily-pipeline.yml --repo "$GITHUB_REPOSITORY" --ref documentary-studio-v2 -f scheduled=true
+              elif grep -q '"command": "topic"' /tmp/decisions.txt && grep -q '"result": "recorded"' /tmp/decisions.txt; then
+                gh workflow run doc-v2-writer.yml --repo "$GITHUB_REPOSITORY" --ref documentary-studio-v2
               elif grep -q '"result": "recorded"' /tmp/decisions.txt; then
                 gh workflow run doc-v2-approval-publish.yml --repo "$GITHUB_REPOSITORY" --ref documentary-studio-v2
               fi

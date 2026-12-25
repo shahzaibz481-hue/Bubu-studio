@@ -88,6 +88,13 @@ class Decisions(unittest.TestCase):
         log = self.read("decision_log.json"); self.assertEqual([(x["action"], x["reviewer"], x["publishing_triggered"]) for x in log], [("approve", "Owner", False), ("reject", "Owner", False), ("request_revision", "Owner", False)]); self.assertTrue(all(x["timestamp"] for x in log)); self.assertEqual(self.read("revision_tasks.json")[0]["feedback"], "slower")
         self.assertFalse(any(i["publishing_enabled"] or i["publishing_triggered"] for i in self.read("review_queue.json"))); self.assertEqual(decisions.apply_inbox(self.d, "owner", "owner"), []); self.assertEqual(len(self.read("review_queue.json")[0]["decision_history"]), 1)
 
+    def test_assistant_commands_only_from_the_owner(self):
+        self.file("1.json", {"command": "topic", "day": "Monday", "topic": " Taj   Mahal "}); self.file("2.json", {"command": "avoid", "topic": "Bermuda Triangle"}); self.file("3.json", {"command": "posting", "on": False}); self.file("4.json", {"command": "start"})
+        self.assertEqual([r["result"] for r in decisions.apply_inbox(self.d, "owner", "owner")], ["recorded"] * 4); week = self.read("weekly_schedule.json"); self.assertEqual((week["days"]["Monday"]["manual_topic"], week["days"]["Monday"]["status"]), ("Taj Mahal", "locked")); self.assertIn("Bermuda Triangle", week["avoid_topics"])
+        self.assertEqual(decisions.settings(self.d), {"posting": False, "production": True}); self.assertEqual(len(self.read("command_log.json")), 4)
+        for n, b in enumerate(({"command": "posting", "on": "yes"}, {"command": "topic", "day": "Someday", "topic": "Rome"}, {"command": "topic", "day": "Monday", "topic": "<script>"}, {"command": "avoid", "topic": "a"}, {"command": "delete"})): self.file(f"b{n}.json", b)
+        self.assertNotIn("recorded", [r["result"] for r in decisions.apply_inbox(self.d, "owner", "owner")]); self.file("s.json", {"command": "posting", "on": True}); decisions.apply_inbox(self.d, "stranger", "owner"); self.assertFalse(decisions.settings(self.d)["posting"])
+
     def test_strangers_and_broken_notes_are_refused_and_logged(self):
         self.file("1.json", {"video": "doc-a", "decision": "approve"}); decisions.apply_inbox(self.d, "stranger", "owner")
         for n, b in (("2.json", "not json"), ("3.json", {"video": "../../x", "decision": "approve"}), ("4.json", {"video": "doc-a", "decision": "publish"}), ("5.json", {"video": "unknown", "decision": "approve"}), ("6.json", [])): self.file(n, b)

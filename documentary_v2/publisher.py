@@ -25,12 +25,13 @@ from typing import Any, Callable
 
 from documentary_v2 import standards as S
 from documentary_v2.checkpoint_manager import atomic_write_json, utc_now_iso
+from documentary_v2.decisions import settings
 
 DATA, LOG, PKT = Path("data/doc_v2"), "publish_log.json", timezone(timedelta(hours=5))
 GO_LIVE = "2026-12-25T17:29:00+00:00"   # the owner asked for publishing at this moment; earlier approvals were only reviews
 PLATFORMS = {"main": ("youtube", "facebook"), "short": ("youtube", "tiktok", "instagram", "facebook"), "clip": ("tiktok", "instagram")}
 SLOTS = {"youtube": ("12:30", "18:00", "20:30"), "facebook": ("13:00", "19:00", "21:00"), "tiktok": ("12:00", "13:30", "15:00", "16:30", "18:00", "19:30", "21:00", "22:30"), "instagram": ("12:15", "13:45", "15:15", "16:45", "18:15", "19:45", "21:15", "22:45")}
-OPEN, MAX_TRIES = {"pending"}, 3
+OPEN, MAX_TRIES = {"pending", "paused"}, 3   # "paused": the owner switched posting off
 
 
 def load(path: Path, default: Any) -> Any:
@@ -65,17 +66,19 @@ def text_for(item: dict[str, Any], platform: str) -> dict[str, Any]:
 
 def plan(data: Path, owner: str, now: datetime, routes: dict[str, str]) -> list[dict[str, Any]]:
     """Add one row per approved video and platform; withdraw waiting rows whose video is no longer approved."""
-    rows, items = load(data / LOG, []), {i["production_id"]: i for i in load(data / "review_queue.json", [])}; have = {r["key"] for r in rows}
+    rows, items = load(data / LOG, []), {i["production_id"]: i for i in load(data / "review_queue.json", [])}; have = {r["key"] for r in rows}; on = settings(data)["posting"]
     for r in rows:
         why = may_publish(items.get(r["production_id"], {}), owner)
+        if r["status"] == "pending" and not on: r.update(status="paused", updated_at=utc_now_iso())
+        elif r["status"] == "paused" and on: r.update(status="pending", updated_at=utc_now_iso(), publish_at=next_slot(r["platform"], {x["publish_at"] for x in rows if x["platform"] == r["platform"]}, now))
         if r["status"] in OPEN and why: r.update(status="withdrawn", error=why, updated_at=utc_now_iso())
-        elif r["status"] == "withdrawn" and not why: r.update(status="pending", error="", updated_at=utc_now_iso(), publish_at=next_slot(r["platform"], {x["publish_at"] for x in rows if x["platform"] == r["platform"]}, now))
+        elif r["status"] == "withdrawn" and not why: r.update(status="pending" if on else "paused", error="", updated_at=utc_now_iso(), publish_at=next_slot(r["platform"], {x["publish_at"] for x in rows if x["platform"] == r["platform"]}, now))
     for pid, item in items.items():
         if may_publish(item, owner): continue
         for p in PLATFORMS[item["mode"]]:
             if (key := f"{pid}|{p}") in have: continue
             at = next_slot(p, {r["publish_at"] for r in rows if r["platform"] == p}, now)
-            rows.append({"key": key, "production_id": pid, "platform": p, "mode": item["mode"], "route": routes[p], "status": "pending", "publish_at": at, "tries": 0, "url": "", "error": "", "video_url": item["video_url"], "thumbnail_url": item.get("thumbnail_url", ""), "duration_seconds": item["duration_seconds"], **text_for(item, p), "approved_at": item["approved_at"], "approved_by": item["approved_by"], "created_at": utc_now_iso(), "updated_at": utc_now_iso()})
+            rows.append({"key": key, "production_id": pid, "platform": p, "mode": item["mode"], "route": routes[p], "status": "pending" if on else "paused", "publish_at": at, "tries": 0, "url": "", "error": "", "video_url": item["video_url"], "thumbnail_url": item.get("thumbnail_url", ""), "duration_seconds": item["duration_seconds"], **text_for(item, p), "approved_at": item["approved_at"], "approved_by": item["approved_by"], "created_at": utc_now_iso(), "updated_at": utc_now_iso()})
     atomic_write_json(data / LOG, rows); return rows
 
 

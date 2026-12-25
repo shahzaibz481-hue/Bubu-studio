@@ -3,6 +3,8 @@
 GitHub itself authenticates the person (only accounts with write access can commit); the workflow
 passes the committer's login and only the repository owner is accepted. An approval lets the separate
 posting workflow post the video; this module holds no credentials and posts nothing itself.
+The dashboard assistant files its commands the same way ({"command": ...}): next topic, topics to avoid,
+posting or production on and off, and an early start.
 """
 from __future__ import annotations
 
@@ -15,16 +17,44 @@ from pathlib import Path
 from typing import Any
 
 from documentary_v2.approval_manager import ApprovalManager
-from documentary_v2.checkpoint_manager import utc_now_iso
+from documentary_v2.checkpoint_manager import atomic_write_json, utc_now_iso
 from documentary_v2.standards import blocking_reasons
+from documentary_v2.weekly_planner import WeeklyPlanner
 
 ACTIONS = {"approve", "reject", "revision"}
+COMMANDS = {"topic", "avoid", "posting", "production", "start"}
+DAYS = ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")
+SETTINGS = "studio_settings.json"
 PID = re.compile(r"^[A-Za-z0-9._-]{3,120}$")
 
 
-def parse(path: Path) -> dict[str, str]:
+def settings(data: Path) -> dict[str, bool]:
+    f = data / SETTINGS
+    return {"posting": True, "production": True, **(json.loads(f.read_text(encoding="utf-8")) if f.exists() else {})}
+
+
+def run_command(data: Path, d: dict[str, Any]) -> None:
+    planner = WeeklyPlanner(data / "weekly_schedule.json"); c = d["command"]
+    if c == "topic": planner.update_day(d["day"], manual_topic=d["topic"], status="locked" if d["topic"] else "ai_research")
+    elif c == "avoid": planner.add_avoid_topic(d["topic"])
+    elif c in ("posting", "production"): atomic_write_json(data / SETTINGS, {**settings(data), c: d["on"]})
+
+
+def parse(path: Path) -> dict[str, Any]:
     if path.stat().st_size > 8000: raise ValueError("decision file is too large")
     d = json.loads(path.read_text(encoding="utf-8"))
+    if isinstance(d, dict) and d.get("command") in COMMANDS:
+        out: dict[str, Any] = {"command": d["command"]}; topic = re.sub(r"\s+", " ", str(d.get("topic", ""))).strip()
+        if d["command"] in ("topic", "avoid"):
+            if len(topic) > 80 or re.search(r"[<>{}\\]", topic) or (d["command"] == "avoid" and len(topic) < 3): raise ValueError("not a usable topic")
+            out["topic"] = topic
+        if d["command"] == "topic":
+            if d.get("day") not in DAYS: raise ValueError("unknown day")
+            out["day"] = d["day"]
+        if d["command"] in ("posting", "production"):
+            if not isinstance(d.get("on"), bool): raise ValueError("on must be true or false")
+            out["on"] = d["on"]
+        return out
     if not isinstance(d, dict) or d.get("decision") not in ACTIONS or not PID.match(str(d.get("video", ""))): raise ValueError("not a valid decision note")
     return {"decision": d["decision"], "video": d["video"], "note": str(d.get("note", ""))[:2000]}
 
@@ -44,6 +74,8 @@ def apply_inbox(data: Path, actor: str, owner: str) -> list[dict[str, Any]]:
         try:
             if actor.lower() != owner.lower(): raise PermissionError(f"{actor} is not the owner")
             d = parse(f); res.update(d)
+            if "command" in d:
+                run_command(data, d); res["result"] = "recorded"; mgr._append(data / "command_log.json", res); shutil.move(str(f), done / f.name); out.append(res); continue
             act = {"approve": mgr.approve, "reject": mgr.reject, "revision": mgr.request_revision}[d["decision"]]; act(d["video"], actor, d["note"]); res["result"] = "recorded"; res["parts"] = 0
             for part in parts_of(mgr, d["video"], d["decision"]): act(part, actor, "Decided together with the main documentary"); res["parts"] += 1
         except Exception as exc:

@@ -76,6 +76,19 @@ class Autonomy(unittest.TestCase):
         w = WeeklyPlanner(self.d / "weekly_schedule.json"); w.update_day("Friday", manual_topic="Black Holes", status="locked"); day = A.day_plan(self.d, datetime(2026, 12, 25, 13, tzinfo=timezone.utc)); self.assertIn("Black Holes", A.next_ready_pack(self.d, day)["title_en"])
         w.add_avoid_topic("Mohenjo-daro"); self.assertNotIn("Mohenjo", A.next_ready_pack(self.d, {"category_slug": "history-civilizations"})["title_en"])
 
+    def test_production_switch_and_a_chosen_topic_is_used_once(self):
+        import types
+        now = datetime(2026, 12, 28, 14, tzinfo=timezone.utc); seen = {}; args = types.SimpleNamespace(work=str(self.d / "w"), pack="", scheduled=True); w = WeeklyPlanner(self.d / "weekly_schedule.json")
+        class Clock(datetime):
+            @classmethod
+            def now(cls, tz=None): return now
+        with patch.object(A, "DATA", self.d), patch.object(A, "datetime", Clock), patch.object(A, "output", lambda **k: seen.update(k) or 0), patch.object(A, "with_state", lambda f, m: f()), patch.object(A, "generate_production_id", side_effect=RuntimeError("chosen")) as check:
+            (self.d / "studio_settings.json").write_text('{"production": false}'); A.cmd_plan(args); self.assertEqual(seen["pid"], ""); check.assert_not_called(); (self.d / "studio_settings.json").unlink()
+            for topic, want in (("Black Holes", "Black Hole"), ("Taj Mahal", "")):   # not written yet: the day's own script is made and the choice stays
+                w.update_day("Monday", manual_topic=topic, status="locked")
+                with self.assertRaises(RuntimeError): A.cmd_plan(args)
+                self.assertIn(want, check.call_args[0][1]); self.assertEqual(w.load()["days"]["Monday"]["manual_topic"], topic)
+
     def test_each_evening_makes_its_own_topic_once(self):
         want = ["hidden-world-geography", None, "history-civilizations", "mystery-unsolved", "science-universe", "real-stories-events", "business-billionaires"]; start = datetime(2026, 12, 26, 13, tzinfo=timezone.utc)
         (self.d / "performance.json").write_text(json.dumps([{"category_slug": "science-universe", "views": 900, "published_at": "2026-12-23T12:00:00+00:00"}, {"category_slug": "mystery-unsolved", "views": 90, "published_at": "2026-12-24T12:00:00+00:00"}]))
