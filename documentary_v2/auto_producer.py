@@ -541,8 +541,11 @@ def run_autonomous_production(output_base: Path, *, mode: str = "main", target_s
                                   "timeline_corridor" if ch["key"] == "timeline" else
                                   "cosmos" if winner["category_slug"] == "science-universe" else
                                   "ancient_monument")
+                    timeline_labels = [f"{year} {label.replace(chr(10), ' ')}" for year, label in topic_meta.get("timeline", [])]
                     b_res = render_blender_chapter(ch_frames_dir, scene_type=scene_kind,
-                        frames=n_frames, fps=FPS, width=1920, height=1080)
+                        frames=n_frames, fps=FPS, width=1920, height=1080,
+                        chart_values=topic_meta.get("chart_values"), chart_labels=topic_meta.get("chart_labels"),
+                        timeline_labels=timeline_labels)
                     if b_res.get("rendered"):
                         rendered_by_blender = True
                         blender_chapters_rendered += 1
