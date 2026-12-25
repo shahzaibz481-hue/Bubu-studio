@@ -23,7 +23,7 @@ from mathutils import Vector
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene=bpy.context.scene
 scene.render.engine='BLENDER_EEVEE_NEXT'
-scene.eevee.taa_render_samples=16
+if hasattr(scene,'eevee'): scene.eevee.taa_render_samples=16
 scene.render.resolution_x={width}; scene.render.resolution_y={height}; scene.render.resolution_percentage=100
 scene.render.fps={fps}; scene.frame_start=1; scene.frame_end={frames}
 scene.render.image_settings.file_format='PNG'; scene.render.image_settings.color_mode='RGBA'
