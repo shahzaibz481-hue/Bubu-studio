@@ -9,6 +9,9 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: doc-v2-tests-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   strict-tests:
     runs-on: ubuntu-latest
