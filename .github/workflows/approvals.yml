@@ -35,7 +35,7 @@ jobs:
           root = Path("data/doc_v2")
           queue_path = root / "review_queue.json"
           title = os.environ["ISSUE_TITLE"].strip()
-          m = re.match(r"^(APPROVE|REJECT|REVISION) \\| ([A-Za-z0-9._-]+)$", title)
+          m = re.match(r"^(APPROVE|REJECT|REVISION) \| ([A-Za-z0-9._-]+)$", title)
           if not m:
               print("Invalid decision title."); sys.exit(1)
           action, pid = m.groups()
@@ -65,13 +65,13 @@ jobs:
           log_path = root / "decision_log.json"
           logs = json.loads(log_path.read_text(encoding="utf-8")) if log_path.exists() else []
           logs.append(decision)
-          log_path.write_text(json.dumps(logs, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+          log_path.write_text(json.dumps(logs, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
           if action == "REVISION":
               task_path = root / "revision_tasks.json"
               tasks = json.loads(task_path.read_text(encoding="utf-8")) if task_path.exists() else []
               tasks.append({"production_id":pid,"feedback":note,"status":"open","created_at":stamp,"created_by":os.environ["REVIEWER"],"issue_url":os.environ["ISSUE_URL"]})
-              task_path.write_text(json.dumps(tasks, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
-          queue_path.write_text(json.dumps(rows, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+              task_path.write_text(json.dumps(tasks, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          queue_path.write_text(json.dumps(rows, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
           print(f"Persisted {action} for {pid}; publishing remains disabled.")
           PY
       - name: Commit decision state
