@@ -227,5 +227,7 @@ def render_blender_chapter(output_dir: Path, *, scene_type: str = "ancient_monum
     expected=[output_dir/f"frame_{i:05d}.png" for i in range(1,frames+1)]
     missing=[str(p.name) for p in expected if not p.exists() or p.stat().st_size<=1024]
     if missing:
-        return {"rendered":False,"engine":"blender_incomplete","version":version,"missing_frames":missing[:20],"script_path":str(script_path)}
+        reason = f"Blender exited successfully but {len(missing)} of {frames} expected PNG frames are missing or too small: {missing[:12]}"
+        print(f"[blender] {reason}")
+        return {"rendered":False,"engine":"blender_incomplete","version":version,"missing_frames":missing[:20],"script_path":str(script_path),"reason":reason}
     return {"rendered":True,"engine":"blender_3d","version":version,"frames":frames,"script_path":str(script_path)}
