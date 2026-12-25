@@ -543,7 +543,7 @@ def run_autonomous_production(output_base: Path, *, mode: str = "main", target_s
         all_passed = bool(qc["qc_passed"] and fb_qc["valid"])
         if all_passed:
             cm.mark_final_mp4_validated(final_mp4); cm.safe_cleanup_temp_frames()
-       entry = {
+        entry = {
             "production_id": prod_id, "mode": mode, "title": active_ep["title"], "category":get_category_title_for_slug(winner["category_slug"], slot.title), "category_slug": winner["category_slug"],
             "series_topic_id": active_ep["series_topic_id"], "episode_id": active_ep["episode_id"], "part_number": active_ep["part_number"],
             "total_parts": active_ep["total_parts"], "previous_part_id": active_ep["previous_part_id"], "continuation_hook": active_ep["continuation_hook"],
