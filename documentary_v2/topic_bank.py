@@ -21,6 +21,7 @@ from documentary_v2.checkpoint_manager import atomic_write_json, utc_now_iso
 from documentary_v2.topic_engine import load_topic_history
 
 BANK, KEEP, LOW = "topic_bank.json", 320, 120      # subjects kept per category; refill below LOW
+ENOUGH = 15            # fitting articles directly in a category; with fewer, its subcategories are read as well
 MIN_BYTES, MIN_LANGUAGES, MIN_READERS = 30_000, 12, 2_500
 SEEDS: dict[str, tuple[str, ...]] = {
     "history-civilizations": ("Ancient cities", "Former empires", "Archaeological sites in Egypt", "Archaeological sites in Turkey", "Archaeological sites in Pakistan", "Archaeological sites in Iraq", "Archaeological sites in Iran", "Archaeological sites in Peru", "Archaeological sites in Mexico", "Archaeological sites in Greece", "Maya sites", "Ancient Roman buildings and structures", "World Heritage Sites in India", "World Heritage Sites in Pakistan", "World Heritage Sites in Italy", "World Heritage Sites in China", "Mughal architecture", "Seven Wonders of the Ancient World", "Archaeological cultures of South Asia", "Bronze Age civilizations", "Forts in Pakistan", "Forts in India", "Castles in Germany", "Lost ancient cities and towns", "Ancient inventions", "Trade routes", "Caliphates", "Mausoleums"),
@@ -33,6 +34,7 @@ SEEDS: dict[str, tuple[str, ...]] = {
 NOT_A_FILM = re.compile(r"^(list|lists|index|outline|timeline|glossary|history|geography|economy|demographics|culture|bibliography) of|\((?:\d{4} )?(film|album|song|novel|book|tv series|video game|band|disambiguation|magazine)|\bin (popular culture|fiction)\b", re.I)
 CRUEL = re.compile(r"massacre|genocide|holocaust|rape|sexual|porn|terror|shooting|bombing|suicide|murder|serial killer|slave|slavery|concentration camp|execution|lynching|hamas|israel|palestin|gaza|ukrain|kashmir|taliban|isis|al-qaeda|9/11|september 11|blasphem|caste", re.I)
 SENSITIVE_KINDS = re.compile(r"living|born \d{4}|politician|prophet|religio", re.I)
+OTHER_THINGS = re.compile(r"\b(films?|novels?|novella|short story|play by|opera|musical|album|song|single by|band|comics?|character|television|tv series|episode|video game|franchise|actor|actress|singer|musician|composer|footballer|player|athlete|wrestler|writer|author|poet|painter|artist|lawyer|judge|general|admiral|president|monarch|king of|queen of|emperor|prime minister|saint|apostle|theologian|journalist|activist|sovereign state|country in|state of|province of|county|capital (and|city)|species|genus|breed|family of|wikimedia|topics referred|surname|given name|website|academic|university|terrorist|militant|war in|civil war|insurgency)\b", re.I)
 
 
 def ask(**q: Any) -> Iterable[list[dict[str, Any]]]:
@@ -43,44 +45,37 @@ def ask(**q: Any) -> Iterable[list[dict[str, Any]]]:
             try: r = json.loads(R.fetch(R.WIKI + R.urllib.parse.urlencode({"format": "json", "formatversion": 2, "action": "query", "maxlag": 5, **q, **more}))); break
             except (OSError, ValueError):
                 if attempt == 3: return
-                time.sleep(3 * 2 ** attempt)
-        if "error" in r: time.sleep(6); continue
+        if "error" in r: print("[topics] Wikipedia:", str(r["error"])[:200]); time.sleep(10); continue
         yield r.get("query", {}).get("pages", [])
         more = r.get("continue", {})
         if not more: return
 
 
-def members(category: str, ns: int) -> list[str]:
-    return [p["title"] for page in ask(generator="categorymembers", gcmtitle=f"Category:{category}", gcmnamespace=ns, gcmlimit=500, prop="info") for p in page if not p.get("missing")]
-
-
-def details(titles: list[str]) -> list[dict[str, Any]]:
-    """Length, number of languages, short description and real readers of the last 30 days, fifty articles at a time."""
+def found(search: str) -> list[dict[str, Any]]:
+    """The fifty most linked articles of one category search, with all we need to judge them, in one or two requests."""
     out: dict[str, dict[str, Any]] = {}
-    for i in range(0, len(titles), 50):
-        for page in ask(titles="|".join(titles[i:i + 50]), prop="info|langlinkscount|description|pageviews|categories|coordinates", pvipdays=30, clcategories="Category:Living people|Category:All disambiguation pages", cllimit=500):
-            for p in page:
-                d = out.setdefault(p["title"], {"title": p["title"], "bytes": 0, "languages": 0, "readers": 0, "about": "", "bad": False, "place": False})
-                d["bytes"] = p.get("length", d["bytes"]); d["languages"] = p.get("langlinkscount", d["languages"]); d["about"] = p.get("description", d["about"]); d["bad"] |= bool(p.get("categories") or p.get("missing")); d["place"] |= bool(p.get("coordinates"))
-                if p.get("pageviews"): d["readers"] = sum(v or 0 for v in p["pageviews"].values())
+    for page in ask(generator="search", gsrsearch=search, gsrsort="incoming_links_desc", gsrnamespace=0, gsrlimit=50, prop="info|langlinkscount|description|pageviews|categories", pvipdays=30, clcategories="Category:Living people|Category:All disambiguation pages", cllimit=500):
+        for p in page:
+            d = out.setdefault(p["title"], {"title": p["title"], "bytes": 0, "languages": 0, "readers": 0, "about": "", "bad": False})
+            d["bytes"] = p.get("length", d["bytes"]); d["languages"] = p.get("langlinkscount", d["languages"]); d["about"] = p.get("description", d["about"]); d["bad"] |= bool(p.get("categories") or p.get("missing"))
+            if p.get("pageviews"): d["readers"] = sum(v or 0 for v in p["pageviews"].values())
     return list(out.values())
 
 
 def fit(d: dict[str, Any]) -> bool:
-    return not d["bad"] and d["bytes"] >= MIN_BYTES and d["languages"] >= MIN_LANGUAGES and d["readers"] >= MIN_READERS and not NOT_A_FILM.search(d["title"]) and not CRUEL.search(d["title"] + " " + d["about"]) and not SENSITIVE_KINDS.search(d["about"])
+    return not d["bad"] and d["bytes"] >= MIN_BYTES and d["languages"] >= MIN_LANGUAGES and d["readers"] >= MIN_READERS and not NOT_A_FILM.search(d["title"]) and not CRUEL.search(d["title"] + " " + d["about"]) and not SENSITIVE_KINDS.search(d["about"]) and not OTHER_THINGS.search(d["about"])
 
 
-def collect(slug: str, get_members: Callable[[str, int], list[str]] = members, get_details: Callable[[list[str]], list[dict[str, Any]]] = details, say: Callable[..., None] = print) -> list[dict[str, Any]]:
+def collect(slug: str, look: Callable[[str], list[dict[str, Any]]] = found, say: Callable[..., None] = print) -> list[dict[str, Any]]:
     """The most read subjects of one studio category."""
-    kind: dict[str, str] = {}
+    good: dict[str, dict[str, Any]] = {}
     for seed in SEEDS[slug]:
-        own = get_members(seed, 0); subs = get_members(seed, 14)[:40] if len(own) < 150 else []; before = len(kind)
-        for s in subs: own += get_members(s.split(":", 1)[-1], 0)[:120]
-        for t in own:
-            if not NOT_A_FILM.search(t) and not CRUEL.search(t): kind.setdefault(t, seed)
-        say(f"[topics] {slug} / {seed}: {len(kind) - before} new articles")
-    good = [d for d in get_details(list(kind)) if fit(d)]; good.sort(key=lambda d: -d["readers"])
-    return [{"title": d["title"], "about": d["about"][:90], "kind": kind.get(d["title"], ""), "readers": d["readers"], "languages": d["languages"]} for d in good[:KEEP]]
+        rows = [d for d in look(f'incategory:"{seed}"') if fit(d)]
+        if len(rows) < ENOUGH: rows += [d for d in look(f'deepcat:"{seed}"') if fit(d)]      # its subcategories too
+        before = len(good)
+        for d in rows: good.setdefault(d["title"], {"title": d["title"], "about": d["about"][:90], "kind": seed, "readers": d["readers"], "languages": d["languages"]})
+        say(f"[topics] {slug} / {seed}: {len(good) - before} new subjects", flush=True)
+    return sorted(good.values(), key=lambda d: -d["readers"])[:KEEP]
 
 
 def load(data: Path) -> dict[str, Any]:
