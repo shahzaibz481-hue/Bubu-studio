@@ -994,5 +994,49 @@
     "gen:lost:bus"
    ]
   }
+ },
+ {
+  "date": "2026-12-25",
+  "batch": "20261225",
+  "main": "munna-lost_animal-ball-panda-750",
+  "shorts": [
+   "munna-wash-orange_fruit-763",
+   "munna-count-orange_fruit-776",
+   "munna-magic-kite-851",
+   "munna-animal-cake-bear-952",
+   "munna-guess-ball-53",
+   "munna-healthy-watermelon-154"
+  ],
+  "formats": {
+   "main": "story",
+   "short1": "story",
+   "short2": "story",
+   "tiktok1": "story",
+   "tiktok2": "story",
+   "tiktok3": "story",
+   "tiktok4": "story"
+  },
+  "viral": {
+   "main": "Munna & Mama: animal-adventure"
+  },
+  "status": "waiting",
+  "munna": {
+   "main": "gen:lost_animal:ball:panda",
+   "shorts": [
+    "gen:wash:orange_fruit",
+    "gen:count:orange_fruit"
+   ],
+   "from": "calendar",
+   "research_main": {
+    "was": "gen:race:boat",
+    "weight": 2.86
+   },
+   "tiktok": [
+    "gen:magic:kite",
+    "gen:animal:cake:bear",
+    "gen:guess:ball",
+    "gen:healthy:watermelon"
+   ]
+  }
  }
 ]

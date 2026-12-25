@@ -1,7 +1,7 @@
 {
  "engine": "munna",
  "variety_mains": 68,
- "variety_shorts": 203,
+ "variety_shorts": 208,
  "cast": [
   {
    "emoji": "👧",
@@ -115,8 +115,21 @@
  ],
  "recent": [
   {
-   "date": "2026-12-24",
+   "date": "2026-12-25",
    "status": "waiting",
+   "titles": [
+    "Bhoola Hua Panda 🐶",
+    "Pehle Haath Dho! 🧹",
+    "Chalo Ginein Malta 🔢",
+    "Jadui Patang ✨",
+    "Bhooka Bhaalu Ka Bachcha 🐶",
+    "Kaun Bola? Pehchano: Gend 🎮",
+    "Taqat Wala Tarbooz 🥕"
+   ]
+  },
+  {
+   "date": "2026-12-24",
+   "status": "approved",
    "titles": [
     "Samandar Aur Kashti 😂",
     "Jadoo Ka Lafz! 😢",
@@ -142,7 +155,7 @@
   },
   {
    "date": "2026-12-22",
-   "status": "approved",
+   "status": "published",
    "titles": [
     "Hawai Jahaz Ka Khazana 🗺️",
     "Chalo Ginein Taara 🔢",
@@ -275,20 +288,11 @@
     "Cake Kisne Khaya? Part 3 🕵️",
     "Cake Kisne Khaya? Part 4 🕵️"
    ]
-  },
-  {
-   "date": "2026-12-11",
-   "status": "published",
-   "titles": [
-    "Bari Daud: Xylophone Tak 🏁",
-    "Raat Ko School Mein Bhoot! Part 3 👻",
-    "Raat Ko School Mein Bhoot! Part 4 👻"
-   ]
   }
  ],
- "updated": "2026-12-24T03:30+00:00",
+ "updated": "2026-12-25T03:39+00:00",
  "today": {
-  "title": "Samandar Aur Kashti",
-  "why": "Mishi & Bobo: seaside-adventure"
+  "title": "Bhoola Hua Panda",
+  "why": "Mishi & Bobo: animal-adventure"
  }
 }

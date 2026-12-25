@@ -796,5 +796,53 @@
   "story": "short:gen:lost:bus",
   "title": "Bus Kahan Gayi?",
   "seed": 7400144
+ },
+ {
+  "date": "2026-12-25",
+  "story": "main:gen:lost_animal:ball:panda",
+  "title": "Bhoola Hua Panda",
+  "seed": 7399750
+ },
+ {
+  "date": "2026-12-25",
+  "story": "main:gen:seaside:ball",
+  "title": "Samandar Aur Gend",
+  "seed": 7399750
+ },
+ {
+  "date": "2026-12-25",
+  "story": "short:gen:wash:orange_fruit",
+  "title": "Pehle Haath Dho!",
+  "seed": 7399763
+ },
+ {
+  "date": "2026-12-25",
+  "story": "short:gen:count:orange_fruit",
+  "title": "Chalo Ginein Malta",
+  "seed": 7399776
+ },
+ {
+  "date": "2026-12-25",
+  "story": "short:gen:magic:kite",
+  "title": "Jadui Patang",
+  "seed": 7399851
+ },
+ {
+  "date": "2026-12-25",
+  "story": "short:gen:animal:cake:bear",
+  "title": "Bhooka Bhaalu Ka Bachcha",
+  "seed": 7399952
+ },
+ {
+  "date": "2026-12-25",
+  "story": "short:gen:guess:ball",
+  "title": "Kaun Bola? Pehchano!",
+  "seed": 7400053
+ },
+ {
+  "date": "2026-12-25",
+  "story": "short:gen:healthy:watermelon",
+  "title": "Taqat Wala Tarbooz",
+  "seed": 7400154
  }
 ]
