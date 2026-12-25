@@ -19,12 +19,13 @@ def narrate(sections: list[dict[str, Any]], mode: str, folder: Path, say: Callab
     """Speak every line; if the film would miss its length rule, re-speak at a slightly different pace."""
     folder.mkdir(parents=True, exist_ok=True); rate = 0
     n = sum(len(c["lines"]) for c in sections); pauses = LEAD[mode] + TAIL[mode] + n * GAP[mode] + (len(sections) - 1) * CHAPTER_GAP
-    for attempt in range(3):
+    for attempt in range(4):
         clips = [[say(x["ur"], folder / f"{i:02d}_{j:02d}.wav", rate=rate) for j, x in enumerate(c["lines"])] for i, c in enumerate(sections)]
         speech = sum(k["duration"] for c in clips for k in c); total = speech + pauses; lo, hi, aim = SAFE[mode]
-        if lo <= total <= hi: return {"clips": clips, "rate": rate, "total": total}
+        if lo <= total <= hi: return {"clips": clips, "rate": rate, "total": total, "gap": 0.0}
+        if rate == -10 and (extra := (lo + .5 - total) / n) <= .35 and total < lo: return {"clips": clips, "rate": rate, "total": lo + .5, "gap": extra}   # breathe a little longer between sentences
         goal = min(max(aim, total * .90), hi - 3) if total > hi else max(lo + 2, min(aim, total * 1.10))
-        rate = max(-14, min(16, round(((1 + rate / 100) * speech / (goal - pauses) - 1) * 100)))
+        rate = max(-10, min(16, round(((1 + rate / 100) * speech / (goal - pauses) - 1) * 100)))
     raise RuntimeError(f"Narration is {total:.0f}s; the script itself is too {'long: split it into parts' if total > hi else 'short'}.")
 
 
@@ -49,13 +50,13 @@ def cue_times(text: str, start: float, clip: dict[str, Any], mode: str) -> list[
 
 def layout(sections: list[dict[str, Any]], mode: str, voice: dict[str, Any], seed: int = 1) -> dict[str, Any]:
     """Return timed captions, chapter starts and a frame-exact shot list."""
-    t = LEAD[mode]; lines, cues, starts = [], [], []
+    t = LEAD[mode]; gap = GAP[mode] + voice.get("gap", 0); lines, cues, starts = [], [], []
     for i, (c, clips) in enumerate(zip(sections, voice["clips"])):
         starts.append(0.0 if i == 0 else t - CHAPTER_GAP * .55)
         for j, (x, k) in enumerate(zip(c["lines"], clips)):
-            lines.append({"start": t, "end": t + k["duration"], "wav": f"{i:02d}_{j:02d}.wav", **x}); cues += cue_times(x["ur"], t, k, mode); t += k["duration"] + GAP[mode]
+            lines.append({"start": t, "end": t + k["duration"], "wav": f"{i:02d}_{j:02d}.wav", **x}); cues += cue_times(x["ur"], t, k, mode); t += k["duration"] + gap
         t += CHAPTER_GAP if i < len(sections) - 1 else 0
-    frames = math.ceil((t - GAP[mode] + TAIL[mode]) * S.FPS); w, h = map(int, S.RESOLUTION[mode].split("x")); shots: list[dict[str, Any]] = []
+    frames = math.ceil((t - gap + TAIL[mode]) * S.FPS); w, h = map(int, S.RESOLUTION[mode].split("x")); shots: list[dict[str, Any]] = []
     for i, c in enumerate(sections):
         a, b = round(starts[i] * S.FPS), round(starts[i + 1] * S.FPS) if i + 1 < len(sections) else frames; tw = sum(s["weight"] for s in c["shots"]); at = a; acc = 0.0
         for j, s in enumerate(c["shots"]):

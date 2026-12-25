@@ -1,1025 +1,1050 @@
 {
-  "sources": [
+ "sources": [
+  {
+   "id": "unesco",
+   "title": "UNESCO World Heritage: Archaeological Ruins at Moenjodaro",
+   "url": "https://whc.unesco.org/en/list/138/"
+  },
+  {
+   "id": "natgeo",
+   "title": "National Geographic: Mohenjo Daro",
+   "url": "https://www.nationalgeographic.com/history/article/mohenjo-daro"
+  },
+  {
+   "id": "wiki",
+   "title": "Wikipedia: Mohenjo-daro",
+   "url": "https://en.wikipedia.org/wiki/Mohenjo-daro"
+  },
+  {
+   "id": "bath",
+   "title": "Wikipedia: Great Bath (citing J. M. Kenoyer)",
+   "url": "https://en.wikipedia.org/wiki/Great_Bath"
+  }
+ ],
+ "facts": [
+  {
+   "claim": "Built around 2500 BCE",
+   "sources": [
+    "wiki",
+    "natgeo"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "At least 40,000 residents",
+   "sources": [
+    "wiki"
+   ],
+   "status": "estimate"
+  },
+  {
+   "claim": "More than 700 wells, about one for every three houses",
+   "sources": [
+    "wiki"
+   ],
+   "status": "estimate"
+  },
+  {
+   "claim": "Nearly every house had a bathing area and drainage",
+   "sources": [
+    "natgeo"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "Great Bath about 12 m x 7 m, up to 2.4 m deep, sealed with bitumen",
+   "sources": [
+    "bath"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "Great Bath used for religious bathing",
+   "sources": [
+    "bath"
+   ],
+   "status": "disputed"
+  },
+  {
+   "claim": "No evidence of kings or queens",
+   "sources": [
+    "natgeo"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "The Indus River changed course and hurt farming and trade",
+   "sources": [
+    "natgeo"
+   ],
+   "status": "disputed"
+  },
+  {
+   "claim": "UNESCO World Heritage Site since 1980",
+   "sources": [
+    "wiki",
+    "unesco"
+   ],
+   "status": "established"
+  }
+ ],
+ "chapters": [
+  {
+   "key": "hook",
+   "title_ur": "ساڑھے چار ہزار سال پرانا سوال",
+   "sources": [
+    "wiki",
+    "natgeo"
+   ],
+   "lines": [
     {
-      "id": "unesco",
-      "title": "UNESCO World Heritage: Archaeological Ruins at Moenjodaro",
-      "url": "https://whc.unesco.org/en/list/138/"
+     "ur": "ذرا تصور کیجیے، ساڑھے چار ہزار سال پہلے کا ایک شہر، جہاں تقریباً ہر گھر میں نہانے کی جگہ موجود تھی۔",
+     "en": "Imagine a city four and a half thousand years ago where nearly every house had a place to bathe.",
+     "hi": "ज़रा सोचिए, साढ़े चार हज़ार साल पहले का एक शहर, जहाँ लगभग हर घर में नहाने की जगह मौजूद थी।"
     },
     {
-      "id": "natgeo",
-      "title": "National Geographic: Mohenjo Daro",
-      "url": "https://www.nationalgeographic.com/history/article/mohenjo-daro"
+     "ur": "گلیوں کے نیچے ڈھکی ہوئی نالیاں بہتی تھیں، اور شہر میں سینکڑوں کنویں تھے۔",
+     "en": "Covered drains ran along the streets, and the city had hundreds of wells.",
+     "hi": "गलियों के नीचे ढकी हुई नालियाँ बहती थीं, और शहर में सैकड़ों कुएँ थे।"
     },
     {
-      "id": "wiki",
-      "title": "Wikipedia: Mohenjo-daro",
-      "url": "https://en.wikipedia.org/wiki/Mohenjo-daro"
+     "ur": "لیکن اس شہر میں کسی بادشاہ کا نام و نشان نہیں ملتا۔",
+     "en": "Yet there is no trace of any king here.",
+     "hi": "लेकिन इस शहर में किसी राजा का नामो-निशान नहीं मिलता।"
     },
     {
-      "id": "bath",
-      "title": "Wikipedia: Great Bath (citing J. M. Kenoyer)",
-      "url": "https://en.wikipedia.org/wiki/Great_Bath"
+     "ur": "یہ ہے موہن جو دڑو، وہ شہر جس نے پانی کو قابو میں کر لیا، اور پھر خود تاریخ میں گم ہو گیا۔",
+     "en": "This is Mohenjo-daro, the city that mastered water, and then vanished from history itself.",
+     "hi": "यह है मोहनजो-दड़ो, वह शहर जिसने पानी को क़ाबू में कर लिया, और फिर ख़ुद इतिहास में खो गया।"
     }
-  ],
-  "facts": [
+   ],
+   "shots": [
     {
-      "claim": "Built around 2500 BCE",
-      "sources": [
-        "wiki",
-        "natgeo"
-      ],
-      "status": "established"
+     "scene": "ancient_city",
+     "cam": 0,
+     "weight": 1.2,
+     "params": {}
     },
     {
-      "claim": "At least 40,000 residents",
-      "sources": [
-        "wiki"
-      ],
-      "status": "estimate"
+     "scene": "drain",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
     },
     {
-      "claim": "More than 700 wells, about one for every three houses",
-      "sources": [
-        "wiki"
-      ],
-      "status": "estimate"
-    },
-    {
-      "claim": "Nearly every house had a bathing area and drainage",
-      "sources": [
-        "natgeo"
-      ],
-      "status": "established"
-    },
-    {
-      "claim": "Great Bath about 12 m x 7 m, up to 2.4 m deep, sealed with bitumen",
-      "sources": [
-        "bath"
-      ],
-      "status": "established"
-    },
-    {
-      "claim": "Great Bath used for religious bathing",
-      "sources": [
-        "bath"
-      ],
-      "status": "disputed"
-    },
-    {
-      "claim": "No evidence of kings or queens",
-      "sources": [
-        "natgeo"
-      ],
-      "status": "established"
-    },
-    {
-      "claim": "The Indus River changed course and hurt farming and trade",
-      "sources": [
-        "natgeo"
-      ],
-      "status": "disputed"
-    },
-    {
-      "claim": "UNESCO World Heritage Site since 1980",
-      "sources": [
-        "wiki",
-        "unesco"
-      ],
-      "status": "established"
+     "scene": "ancient_city",
+     "cam": 3,
+     "weight": 0.8,
+     "params": {}
     }
-  ],
-  "chapters": [
+   ]
+  },
+  {
+   "key": "context",
+   "title_ur": "دریائے سندھ کے کنارے",
+   "sources": [
+    "wiki",
+    "natgeo"
+   ],
+   "lines": [
     {
-      "key": "hook",
-      "title_ur": "ساڑھے چار ہزار سال پرانا سوال",
-      "sources": [
-        "wiki",
-        "natgeo"
-      ],
-      "lines": [
-        {
-          "ur": "ذرا تصور کیجیے، ساڑھے چار ہزار سال پہلے کا ایک شہر، جہاں تقریباً ہر گھر میں نہانے کی جگہ موجود تھی۔",
-          "en": "Imagine a city four and a half thousand years ago where nearly every house had a place to bathe.",
-          "hi": "ज़रा सोचिए, साढ़े चार हज़ार साल पहले का एक शहर, जहाँ लगभग हर घर में नहाने की जगह मौजूद थी।"
-        },
-        {
-          "ur": "گلیوں کے نیچے ڈھکی ہوئی نالیاں بہتی تھیں، اور شہر میں سینکڑوں کنویں تھے۔",
-          "en": "Covered drains ran along the streets, and the city had hundreds of wells.",
-          "hi": "गलियों के नीचे ढकी हुई नालियाँ बहती थीं, और शहर में सैकड़ों कुएँ थे।"
-        },
-        {
-          "ur": "لیکن اس شہر میں کسی بادشاہ کا نام و نشان نہیں ملتا۔",
-          "en": "Yet there is no trace of any king here.",
-          "hi": "लेकिन इस शहर में किसी राजा का नामो-निशान नहीं मिलता।"
-        },
-        {
-          "ur": "یہ ہے موہن جو دڑو، وہ شہر جس نے پانی کو قابو میں کر لیا، اور پھر خود تاریخ میں گم ہو گیا۔",
-          "en": "This is Mohenjo-daro, the city that mastered water, and then vanished from history itself.",
-          "hi": "यह है मोहनजो-दड़ो, वह शहर जिसने पानी को क़ाबू में कर लिया, और फिर ख़ुद इतिहास में खो गया।"
-        }
-      ],
-      "shots": [
-        {
-          "scene": "ancient_city",
-          "cam": 0,
-          "weight": 1.2,
-          "params": {}
-        },
-        {
-          "scene": "drain",
-          "cam": 0,
-          "weight": 1.0,
-          "params": {}
-        },
-        {
-          "scene": "ancient_city",
-          "cam": 3,
-          "weight": 0.8,
-          "params": {}
-        }
-      ]
+     "ur": "یہ شہر آج کے پاکستان کے صوبہ سندھ میں، دریائے سندھ کے قریب آباد تھا۔",
+     "en": "The city stood near the Indus River, in today's Sindh province of Pakistan.",
+     "hi": "यह शहर आज के पाकिस्तान के सिंध प्रांत में, सिंधु नदी के पास बसा था।"
     },
     {
-      "key": "context",
-      "title_ur": "دریائے سندھ کے کنارے",
-      "sources": [
-        "wiki",
-        "natgeo"
-      ],
-      "lines": [
-        {
-          "ur": "یہ شہر آج کے پاکستان کے صوبہ سندھ میں، دریائے سندھ کے قریب آباد تھا۔",
-          "en": "The city stood near the Indus River, in today's Sindh province of Pakistan.",
-          "hi": "यह शहर आज के पाकिस्तान के सिंध प्रांत में, सिंधु नदी के पास बसा था।"
-        },
-        {
-          "ur": "ماہرین کے مطابق اس کی تعمیر تقریباً ڈھائی ہزار قبل مسیح میں ہوئی۔",
-          "en": "Experts date its construction to around 2500 BCE.",
-          "hi": "विशेषज्ञों के अनुसार इसका निर्माण लगभग ढाई हज़ार ईसा पूर्व में हुआ।"
-        },
-        {
-          "ur": "اندازہ ہے کہ یہاں کم از کم چالیس ہزار لوگ رہتے تھے۔",
-          "en": "An estimated forty thousand people or more lived here.",
-          "hi": "अनुमान है कि यहाँ कम से कम चालीस हज़ार लोग रहते थे।"
-        },
-        {
-          "ur": "ہڑپہ اور دھولاویرا جیسے شہر بھی اسی تہذیب کا حصہ تھے، جسے ہم وادیِ سندھ کی تہذیب کہتے ہیں۔",
-          "en": "Cities such as Harappa and Dholavira belonged to the same world: the Indus Valley Civilisation.",
-          "hi": "हड़प्पा और धोलावीरा जैसे शहर भी इसी सभ्यता का हिस्सा थे, जिसे हम सिंधु घाटी सभ्यता कहते हैं।"
-        },
-        {
-          "ur": "پکی اینٹوں کے گھر، سیدھی گلیاں، اور ایک اونچے ٹیلے پر بنا مرکزی علاقہ، سب کچھ ایک منصوبے کے تحت لگتا ہے۔",
-          "en": "Fired-brick homes, straight streets and a raised central mound all suggest a deliberate plan.",
-          "hi": "पक्की ईंटों के घर, सीधी गलियाँ, और एक ऊँचे टीले पर बना मुख्य इलाक़ा, सब कुछ एक योजना के तहत लगता है।"
-        }
-      ],
-      "shots": [
-        {
-          "scene": "map3d",
-          "cam": 0,
-          "weight": 1.5,
-          "params": {
-            "center": [
-              27.6,
-              70.6
-            ],
-            "span": 21,
-            "highlight": [
-              "Pakistan"
-            ],
-            "rivers": [
-              [
-                [
-                  34.0,
-                  72.3
-                ],
-                [
-                  32.0,
-                  71.2
-                ],
-                [
-                  29.0,
-                  70.6
-                ],
-                [
-                  27.7,
-                  68.7
-                ],
-                [
-                  26.4,
-                  68.0
-                ],
-                [
-                  25.4,
-                  68.3
-                ],
-                [
-                  24.1,
-                  67.6
-                ]
-              ]
-            ],
-            "markers": [
-              {
-                "label": "موہن جو دڑو",
-                "lat": 27.33,
-                "lon": 68.14,
-                "main": true
-              },
-              {
-                "label": "ہڑپہ",
-                "lat": 30.63,
-                "lon": 72.86
-              },
-              {
-                "label": "دھولاویرا",
-                "lat": 23.89,
-                "lon": 70.21
-              }
-            ]
-          }
-        },
-        {
-          "scene": "ancient_city",
-          "cam": 2,
-          "weight": 1.0,
-          "params": {}
-        },
-        {
-          "scene": "ancient_city",
-          "cam": 4,
-          "weight": 0.9,
-          "params": {}
-        }
-      ]
+     "ur": "ماہرین کے مطابق اس کی تعمیر تقریباً ڈھائی ہزار قبل مسیح میں ہوئی۔",
+     "en": "Experts date its construction to around 2500 BCE.",
+     "hi": "विशेषज्ञों के अनुसार इसका निर्माण लगभग ढाई हज़ार ईसा पूर्व में हुआ।"
     },
     {
-      "key": "wells",
-      "title_ur": "ہر تین گھروں پر ایک کنواں",
-      "sources": [
-        "wiki",
-        "natgeo"
-      ],
-      "lines": [
-        {
-          "ur": "اس شہر کی اصل طاقت اس کا پانی تھا۔",
-          "en": "The city's real power was its water.",
-          "hi": "इस शहर की असली ताक़त इसका पानी था।"
-        },
-        {
-          "ur": "یہاں سات سو سے زیادہ کنوؤں کا اندازہ لگایا گیا ہے، یعنی تقریباً ہر تین گھروں کے لیے ایک کنواں۔",
-          "en": "Researchers estimate more than seven hundred wells, about one for every three houses.",
-          "hi": "यहाँ सात सौ से ज़्यादा कुओं का अनुमान लगाया गया है, यानी लगभग हर तीन घरों के लिए एक कुआँ।"
-        },
-        {
-          "ur": "سوچیے، اُس زمانے میں صاف پانی کے لیے دریا تک جانے کی ضرورت ہی نہیں تھی۔",
-          "en": "Think about it: people did not need to walk to the river for water.",
-          "hi": "सोचिए, उस ज़माने में पानी के लिए नदी तक जाने की ज़रूरत ही नहीं थी।"
-        },
-        {
-          "ur": "نہانے کے فرش سے نکلنے والا پانی گھر کی دیوار کے پار، سیدھا گلی کی نالی میں جاتا تھا۔",
-          "en": "Water from the bathing floor passed through the house wall and straight into the street drain.",
-          "hi": "नहाने के फ़र्श से निकलने वाला पानी घर की दीवार के पार, सीधा गली की नाली में जाता था।"
-        },
-        {
-          "ur": "اور یہ سہولت صرف امیروں کے لیے نہیں تھی، تقریباً ہر گھر اس نظام سے جڑا ہوا تھا۔",
-          "en": "And this was not only for the rich: nearly every home was connected.",
-          "hi": "और यह सुविधा सिर्फ़ अमीरों के लिए नहीं थी, लगभग हर घर इस व्यवस्था से जुड़ा था।"
-        }
-      ],
-      "shots": [
-        {
-          "scene": "ancient_city",
-          "cam": 1,
-          "weight": 1.0,
-          "params": {}
-        },
-        {
-          "scene": "drain",
-          "cam": 2,
-          "weight": 1.1,
-          "params": {}
-        },
-        {
-          "scene": "ancient_city",
-          "cam": 3,
-          "weight": 0.9,
-          "params": {
-            "sky": "day"
-          }
-        }
-      ]
+     "ur": "اندازہ ہے کہ یہاں کم از کم چالیس ہزار لوگ رہتے تھے۔",
+     "en": "An estimated forty thousand people or more lived here.",
+     "hi": "अनुमान है कि यहाँ कम से कम चालीस हज़ार लोग रहते थे।"
     },
     {
-      "key": "drains",
-      "title_ur": "گلیوں کے نیچے چھپا نظام",
-      "sources": [
-        "wiki",
-        "natgeo"
-      ],
-      "lines": [
-        {
-          "ur": "اب ذرا گلی کی سلیں ہٹا کر نیچے دیکھتے ہیں۔",
-          "en": "Now let us lift the street slabs and look beneath.",
-          "hi": "अब ज़रा गली की सिलें हटाकर नीचे देखते हैं।"
-        },
-        {
-          "ur": "بڑی گلیوں کے ساتھ ساتھ پکی اینٹوں کی نالیاں بنی تھیں، اور انہیں اوپر سے ڈھانپ دیا گیا تھا۔",
-          "en": "Fired-brick drains ran along the major streets, and they were covered over.",
-          "hi": "बड़ी गलियों के साथ-साथ पक्की ईंटों की नालियाँ बनी थीं, और उन्हें ऊपर से ढक दिया गया था।"
-        },
-        {
-          "ur": "گھروں کا گندا پانی انہی نالیوں میں گرتا، اور شہر سے باہر بہہ جاتا۔",
-          "en": "Waste water from the houses fell into these drains and flowed away.",
-          "hi": "घरों का गंदा पानी इन्हीं नालियों में गिरता, और शहर से बाहर बह जाता।"
-        },
-        {
-          "ur": "ایسا نظام بنانا ایک گھر کا کام نہیں، پورے شہر کی منصوبہ بندی کا کام ہے۔",
-          "en": "No single household could build this. It took planning by a whole city.",
-          "hi": "ऐसी व्यवस्था बनाना एक घर का काम नहीं, पूरे शहर की योजना का काम है।"
-        },
-        {
-          "ur": "کسی کو ڈھلان ناپنی تھی، کسی کو نالیاں صاف رکھنی تھیں، اور سب کو اصول ماننے تھے۔",
-          "en": "Someone had to set the slope, someone had to keep the drains clear, and everyone had to follow the rules.",
-          "hi": "किसी को ढलान नापनी थी, किसी को नालियाँ साफ़ रखनी थीं, और सबको नियम मानने थे।"
-        }
-      ],
-      "shots": [
-        {
-          "scene": "drain",
-          "cam": 0,
-          "weight": 1.1,
-          "params": {}
-        },
-        {
-          "scene": "drain",
-          "cam": 1,
-          "weight": 1.0,
-          "params": {}
-        },
-        {
-          "scene": "drain",
-          "cam": 2,
-          "weight": 0.9,
-          "params": {
-            "sky": "gold"
-          }
-        }
-      ]
+     "ur": "ہڑپہ اور دھولاویرا جیسے شہر بھی اسی تہذیب کا حصہ تھے، جسے ہم وادیِ سندھ کی تہذیب کہتے ہیں۔",
+     "en": "Cities such as Harappa and Dholavira belonged to the same world: the Indus Valley Civilisation.",
+     "hi": "हड़प्पा और धोलावीरा जैसे शहर भी इसी सभ्यता का हिस्सा थे, जिसे हम सिंधु घाटी सभ्यता कहते हैं।"
     },
     {
-      "key": "bath",
-      "title_ur": "عظیم حمام",
-      "sources": [
-        "bath"
-      ],
-      "lines": [
-        {
-          "ur": "شہر کے اونچے ٹیلے پر اس کا سب سے مشہور راز چھپا تھا، عظیم حمام۔",
-          "en": "On the city's raised mound lay its most famous secret: the Great Bath.",
-          "hi": "शहर के ऊँचे टीले पर इसका सबसे मशहूर राज़ छिपा था, महान स्नानागार।"
-        },
-        {
-          "ur": "یہ تقریباً بارہ میٹر لمبا، سات میٹر چوڑا، اور دو اعشاریہ چار میٹر گہرا ہے۔",
-          "en": "It is about twelve metres long, seven metres wide and up to 2.4 metres deep.",
-          "hi": "यह लगभग बारह मीटर लंबा, सात मीटर चौड़ा, और दो दशमलव चार मीटर गहरा है।"
-        },
-        {
-          "ur": "دونوں سروں پر سیڑھیاں ہیں، اور پانی روکنے کے لیے دیواروں پر تارکول کی موٹی تہہ لگائی گئی تھی۔",
-          "en": "Stairs lead down at both ends, and a thick layer of bitumen kept the walls watertight.",
-          "hi": "दोनों सिरों पर सीढ़ियाँ हैं, और पानी रोकने के लिए दीवारों पर तारकोल की मोटी परत लगाई गई थी।"
-        },
-        {
-          "ur": "بہت سے ماہرین کا خیال ہے کہ یہاں مذہبی غسل ہوتا تھا، مگر یہ ایک رائے ہے، ثابت شدہ حقیقت نہیں۔",
-          "en": "Many scholars think it was used for ritual bathing, but that is an interpretation, not a proven fact.",
-          "hi": "बहुत से विशेषज्ञ मानते हैं कि यहाँ धार्मिक स्नान होता था, मगर यह एक राय है, साबित तथ्य नहीं।"
-        }
-      ],
-      "shots": [
-        {
-          "scene": "great_bath",
-          "cam": 0,
-          "weight": 1.1,
-          "params": {}
-        },
-        {
-          "scene": "bars",
-          "cam": 0,
-          "weight": 1.1,
-          "params": {
-            "title": "عظیم حمام کی پیمائش",
-            "values": [
-              12,
-              7,
-              2.4
-            ],
-            "labels": [
-              "لمبائی",
-              "چوڑائی",
-              "گہرائی"
-            ],
-            "unit": "m"
-          }
-        },
-        {
-          "scene": "great_bath",
-          "cam": 1,
-          "weight": 1.0,
-          "params": {}
-        }
-      ]
-    },
-    {
-      "key": "decline",
-      "title_ur": "شہر خالی کیوں ہوا؟",
-      "sources": [
-        "natgeo",
-        "wiki"
-      ],
-      "lines": [
-        {
-          "ur": "پھر تقریباً انیس سو قبل مسیح کے بعد، یہ شہر آہستہ آہستہ خالی ہونے لگا۔",
-          "en": "Then, after about 1900 BCE, the city slowly began to empty.",
-          "hi": "फिर लगभग उन्नीस सौ ईसा पूर्व के बाद, यह शहर धीरे-धीरे ख़ाली होने लगा।"
-        },
-        {
-          "ur": "ایک خیال یہ ہے کہ دریائے سندھ نے اپنا راستہ بدل لیا، جس سے کھیتی اور تجارت دونوں متاثر ہوئے۔",
-          "en": "One idea is that the Indus changed course, hurting both farming and trade.",
-          "hi": "एक विचार यह है कि सिंधु नदी ने अपना रास्ता बदल लिया, जिससे खेती और व्यापार दोनों प्रभावित हुए।"
-        },
-        {
-          "ur": "لیکن ماہرین اب تک کسی ایک وجہ پر متفق نہیں ہو سکے۔",
-          "en": "But experts have never agreed on a single cause.",
-          "hi": "लेकिन विशेषज्ञ अब तक किसी एक वजह पर सहमत नहीं हो सके।"
-        },
-        {
-          "ur": "یہاں ملنے والی تحریر بھی آج تک پڑھی نہیں جا سکی، اس لیے شہر والوں کی اپنی کہانی خاموش ہے۔",
-          "en": "Their writing has still not been deciphered, so the people's own story remains silent.",
-          "hi": "यहाँ मिली लिखाई भी आज तक पढ़ी नहीं जा सकी, इसलिए शहर वालों की अपनी कहानी ख़ामोश है।"
-        },
-        {
-          "ur": "انیس سو بیس کی دہائی کی کھدائی نے اس گمشدہ شہر کو دوبارہ دنیا کے سامنے کھڑا کر دیا۔",
-          "en": "Excavations in the 1920s brought the lost city back before the world.",
-          "hi": "उन्नीस सौ बीस के दशक की खुदाई ने इस खोए हुए शहर को फिर दुनिया के सामने खड़ा कर दिया।"
-        }
-      ],
-      "shots": [
-        {
-          "scene": "ancient_city",
-          "cam": 0,
-          "weight": 0.8,
-          "params": {
-            "sky": "dusk"
-          }
-        },
-        {
-          "scene": "timeline",
-          "cam": 0,
-          "weight": 1.7,
-          "params": {
-            "events": [
-              {
-                "when": "2500 ق م",
-                "label": "شہر کی تعمیر"
-              },
-              {
-                "when": "1900 ق م",
-                "label": "زوال کا آغاز"
-              },
-              {
-                "when": "1920 کی دہائی",
-                "label": "بڑی کھدائی"
-              },
-              {
-                "when": "1980",
-                "label": "عالمی ورثہ"
-              }
-            ]
-          }
-        },
-        {
-          "scene": "excavation",
-          "cam": 1,
-          "weight": 1.0,
-          "params": {}
-        }
-      ]
-    },
-    {
-      "key": "closing",
-      "title_ur": "پانی کا سبق",
-      "sources": [
-        "unesco",
-        "natgeo"
-      ],
-      "lines": [
-        {
-          "ur": "انیس سو اسی میں یونیسکو نے موہن جو دڑو کو عالمی ورثہ قرار دیا۔",
-          "en": "In 1980 UNESCO made Mohenjo-daro a World Heritage Site.",
-          "hi": "उन्नीस सौ अस्सी में यूनेस्को ने मोहनजो-दड़ो को विश्व धरोहर घोषित किया।"
-        },
-        {
-          "ur": "آج اس کی اینٹیں نمک، بارش اور وقت سے لڑ رہی ہیں۔",
-          "en": "Today its bricks are fighting salt, rain and time.",
-          "hi": "आज इसकी ईंटें नमक, बारिश और समय से लड़ रही हैं।"
-        },
-        {
-          "ur": "یہاں نہ سونے کا محل ملا، نہ کسی فاتح بادشاہ کا مجسمہ۔",
-          "en": "No golden palace was found here, and no statue of a conquering king.",
-          "hi": "यहाँ न सोने का महल मिला, न किसी विजेता राजा की मूर्ति।"
-        },
-        {
-          "ur": "اس شہر کی سب سے بڑی یادگار ایک نالی ہے، جو بتاتی ہے کہ عظیم تہذیب وہ ہے جو عام آدمی کے گھر تک صفائی پہنچائے۔",
-          "en": "Its greatest monument is a drain, a reminder that a great civilisation brings cleanliness to ordinary homes.",
-          "hi": "इस शहर का सबसे बड़ा स्मारक एक नाली है, जो बताती है कि महान सभ्यता वह है जो आम आदमी के घर तक सफ़ाई पहुँचाए।"
-        },
-        {
-          "ur": "سوال یہ ہے کہ ساڑھے چار ہزار سال بعد، ہمارے اپنے شہر اس امتحان میں کہاں کھڑے ہیں؟",
-          "en": "The question is: four and a half thousand years later, how do our own cities measure up?",
-          "hi": "सवाल यह है कि साढ़े चार हज़ार साल बाद, हमारे अपने शहर इस परीक्षा में कहाँ खड़े हैं?"
-        }
-      ],
-      "shots": [
-        {
-          "scene": "excavation",
-          "cam": 0,
-          "weight": 1.0,
-          "params": {}
-        },
-        {
-          "scene": "excavation",
-          "cam": 2,
-          "weight": 1.0,
-          "params": {}
-        },
-        {
-          "scene": "ancient_city",
-          "cam": 0,
-          "weight": 1.0,
-          "params": {}
-        }
-      ]
+     "ur": "پکی اینٹوں کے گھر، سیدھی گلیاں، اور ایک اونچے ٹیلے پر بنا مرکزی علاقہ، سب کچھ ایک منصوبے کے تحت لگتا ہے۔",
+     "en": "Fired-brick homes, straight streets and a raised central mound all suggest a deliberate plan.",
+     "hi": "पक्की ईंटों के घर, सीधी गलियाँ, और एक ऊँचे टीले पर बना मुख्य इलाक़ा, सब कुछ एक योजना के तहत लगता है।"
     }
-  ],
-  "shorts": [
+   ],
+   "shots": [
     {
-      "slug": "drain-secret",
-      "title_ur": "گلی کے نیچے کیا تھا؟",
-      "title_en": "What Lay Under This 4,500-Year-Old Street?",
-      "sources": [
-        "wiki",
-        "natgeo"
+     "scene": "map3d",
+     "cam": 0,
+     "weight": 1.5,
+     "params": {
+      "center": [
+       27.6,
+       70.6
       ],
-      "lines": [
-        {
-          "ur": "اس گلی کے نیچے ایک ایسا راز ہے جو ساڑھے چار ہزار سال پرانا ہے۔",
-          "en": "Under this street is a secret four and a half thousand years old.",
-          "hi": "इस गली के नीचे एक ऐसा राज़ है जो साढ़े चार हज़ार साल पुराना है।"
-        },
-        {
-          "ur": "پتھر ہٹائیں، تو نیچے پکی اینٹوں کی نالی نکلتی ہے۔",
-          "en": "Lift the cover, and there is a fired-brick drain.",
-          "hi": "ढक्कन हटाएँ, तो नीचे पक्की ईंटों की नाली निकलती है।"
-        },
-        {
-          "ur": "یہ موہن جو دڑو ہے، جہاں بڑی گلیوں کی نالیاں ڈھکی ہوئی تھیں۔",
-          "en": "This is Mohenjo-daro, where the drains of the major streets were covered.",
-          "hi": "यह मोहनजो-दड़ो है, जहाँ बड़ी गलियों की नालियाँ ढकी हुई थीं।"
-        },
-        {
-          "ur": "تقریباً ہر گھر میں نہانے کی جگہ تھی، اور اس کا پانی سیدھا اسی نالی میں گرتا تھا۔",
-          "en": "Nearly every house had a bathing area, and its water fell straight into this drain.",
-          "hi": "लगभग हर घर में नहाने की जगह थी, और उसका पानी सीधा इसी नाली में गिरता था।"
-        },
-        {
-          "ur": "نہ بجلی، نہ مشین، صرف ڈھلان اور سمجھ داری۔",
-          "en": "No electricity, no machines. Just slope and good sense.",
-          "hi": "न बिजली, न मशीन, सिर्फ़ ढलान और समझदारी।"
-        },
-        {
-          "ur": "آج بھی کئی شہروں میں نالیاں کھلی پڑی ہیں۔",
-          "en": "Even today, drains lie open in many cities.",
-          "hi": "आज भी कई शहरों में नालियाँ खुली पड़ी हैं।"
-        },
-        {
-          "ur": "تو بتائیے، زیادہ جدید کون ہوا؟ وہ، یا ہم؟",
-          "en": "So tell me, who is more modern? Them, or us?",
-          "hi": "तो बताइए, ज़्यादा आधुनिक कौन हुआ? वे, या हम?"
-        }
+      "span": 21,
+      "highlight": [
+       "Pakistan"
       ],
-      "shots": [
-        {
-          "scene": "drain",
-          "cam": 0,
-          "weight": 1.2,
-          "params": {}
-        },
-        {
-          "scene": "drain",
-          "cam": 1,
-          "weight": 1.0,
-          "params": {}
-        },
-        {
-          "scene": "drain",
-          "cam": 2,
-          "weight": 1.0,
-          "params": {}
-        },
-        {
-          "scene": "ancient_city",
-          "cam": 1,
-          "weight": 0.8,
-          "params": {}
-        }
+      "rivers": [
+       [
+        [
+         34.0,
+         72.3
+        ],
+        [
+         32.0,
+         71.2
+        ],
+        [
+         29.0,
+         70.6
+        ],
+        [
+         27.7,
+         68.7
+        ],
+        [
+         26.4,
+         68.0
+        ],
+        [
+         25.4,
+         68.3
+        ],
+        [
+         24.1,
+         67.6
+        ]
+       ]
+      ],
+      "markers": [
+       {
+        "label": "موہن جو دڑو",
+        "lat": 27.33,
+        "lon": 68.14,
+        "main": true
+       },
+       {
+        "label": "ہڑپہ",
+        "lat": 30.63,
+        "lon": 72.86
+       },
+       {
+        "label": "دھولاویرا",
+        "lat": 23.89,
+        "lon": 70.21
+       }
       ]
+     }
     },
     {
-      "slug": "great-bath",
-      "title_ur": "عظیم حمام کا راز",
-      "title_en": "The 4,500-Year-Old Pool That Still Puzzles Experts",
-      "sources": [
-        "bath"
-      ],
-      "lines": [
-        {
-          "ur": "یہ دنیا کے قدیم ترین عوامی تالابوں میں سے ایک مانا جاتا ہے۔",
-          "en": "This is regarded as one of the oldest public water tanks in the world.",
-          "hi": "इसे दुनिया के सबसे पुराने सार्वजनिक तालाबों में से एक माना जाता है।"
-        },
-        {
-          "ur": "لمبائی بارہ میٹر، چوڑائی سات میٹر، اور گہرائی دو اعشاریہ چار میٹر۔",
-          "en": "Twelve metres long, seven metres wide, 2.4 metres deep.",
-          "hi": "लंबाई बारह मीटर, चौड़ाई सात मीटर, और गहराई दो दशमलव चार मीटर।"
-        },
-        {
-          "ur": "پانی باہر نہ نکلے، اس لیے دیواروں پر تارکول کی موٹی تہہ چڑھائی گئی۔",
-          "en": "To hold the water in, builders coated the walls with a thick layer of bitumen.",
-          "hi": "पानी बाहर न निकले, इसलिए दीवारों पर तारकोल की मोटी परत चढ़ाई गई।"
-        },
-        {
-          "ur": "نیچے اترنے کے لیے دونوں طرف سیڑھیاں بنائی گئیں۔",
-          "en": "Stairs lead down from both ends.",
-          "hi": "नीचे उतरने के लिए दोनों तरफ़ सीढ़ियाँ बनाई गईं।"
-        },
-        {
-          "ur": "لیکن یہاں نہاتا کون تھا؟",
-          "en": "But who bathed here?",
-          "hi": "लेकिन यहाँ नहाता कौन था?"
-        },
-        {
-          "ur": "بہت سے ماہرین اسے مذہبی غسل کی جگہ سمجھتے ہیں، مگر اس کا کوئی تحریری ثبوت نہیں۔",
-          "en": "Many scholars see a place of ritual bathing, but there is no written proof.",
-          "hi": "बहुत से विशेषज्ञ इसे धार्मिक स्नान की जगह मानते हैं, मगर इसका कोई लिखित सबूत नहीं।"
-        },
-        {
-          "ur": "موہن جو دڑو نے پانی تو سنبھال لیا، اپنا راز آج تک نہیں کھولا۔",
-          "en": "Mohenjo-daro held its water, and it still holds its secret.",
-          "hi": "मोहनजो-दड़ो ने पानी तो सँभाल लिया, अपना राज़ आज तक नहीं खोला।"
-        }
-      ],
-      "shots": [
-        {
-          "scene": "great_bath",
-          "cam": 1,
-          "weight": 1.0,
-          "params": {}
-        },
-        {
-          "scene": "bars",
-          "cam": 0,
-          "weight": 1.0,
-          "params": {
-            "title": "عظیم حمام",
-            "values": [
-              12,
-              7,
-              2.4
-            ],
-            "labels": [
-              "لمبائی",
-              "چوڑائی",
-              "گہرائی"
-            ],
-            "unit": "m"
-          }
-        },
-        {
-          "scene": "great_bath",
-          "cam": 2,
-          "weight": 1.0,
-          "params": {}
-        },
-        {
-          "scene": "great_bath",
-          "cam": 0,
-          "weight": 1.0,
-          "params": {}
-        }
-      ]
+     "scene": "ancient_city",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {}
     },
     {
-      "slug": "no-king",
-      "title_ur": "بادشاہ کے بغیر شہر",
-      "title_en": "A Great City With No Sign of a King",
-      "sources": [
-        "natgeo",
-        "wiki"
-      ],
-      "lines": [
-        {
-          "ur": "چالیس ہزار لوگ، سیدھی گلیاں، اور بادشاہ کوئی نہیں؟",
-          "en": "Forty thousand people, straight streets, and no king?",
-          "hi": "चालीस हज़ार लोग, सीधी गलियाँ, और राजा कोई नहीं?"
-        },
-        {
-          "ur": "موہن جو دڑو میں آج تک کسی بادشاہ یا ملکہ کا ثبوت نہیں ملا۔",
-          "en": "No evidence of a king or queen has been found at Mohenjo-daro.",
-          "hi": "मोहनजो-दड़ो में आज तक किसी राजा या रानी का सबूत नहीं मिला।"
-        },
-        {
-          "ur": "یہاں سے ایک مشہور مجسمہ نکلا، جسے پجاری بادشاہ کہا گیا۔",
-          "en": "A famous statue from here was named the Priest King.",
-          "hi": "यहाँ से एक मशहूर मूर्ति निकली, जिसे पुजारी राजा कहा गया।"
-        },
-        {
-          "ur": "مگر ماہرین کے پاس کوئی ثبوت نہیں کہ وہ پجاری تھا، یا بادشاہ۔",
-          "en": "Yet there is no evidence that he was a priest, or a king.",
-          "hi": "मगर विशेषज्ञों के पास कोई सबूत नहीं कि वह पुजारी था, या राजा।"
-        },
-        {
-          "ur": "پھر یہ شہر چلاتا کون تھا؟",
-          "en": "Then who ran the city?",
-          "hi": "फिर यह शहर चलाता कौन था?"
-        },
-        {
-          "ur": "شاید منتخب نمائندے، شاید چند بااثر خاندان۔",
-          "en": "Perhaps elected officials, perhaps a few powerful families.",
-          "hi": "शायद चुने हुए प्रतिनिधि, शायद कुछ असरदार परिवार।"
-        },
-        {
-          "ur": "جواب ان کی تحریر میں ہو سکتا ہے، جو آج تک کوئی نہیں پڑھ سکا۔",
-          "en": "The answer may lie in their writing, which no one has been able to read.",
-          "hi": "जवाब उनकी लिखाई में हो सकता है, जो आज तक कोई नहीं पढ़ सका।"
-        }
-      ],
-      "shots": [
-        {
-          "scene": "ancient_city",
-          "cam": 0,
-          "weight": 1.0,
-          "params": {}
-        },
-        {
-          "scene": "ancient_city",
-          "cam": 1,
-          "weight": 1.0,
-          "params": {}
-        },
-        {
-          "scene": "ancient_city",
-          "cam": 2,
-          "weight": 1.0,
-          "params": {}
-        },
-        {
-          "scene": "excavation",
-          "cam": 1,
-          "weight": 1.0,
-          "params": {}
-        }
-      ]
-    },
-    {
-      "slug": "seven-hundred-wells",
-      "title_ur": "سات سو کنوؤں کا شہر",
-      "title_en": "The Ancient City With 700 Wells",
-      "sources": [
-        "wiki",
-        "natgeo"
-      ],
-      "lines": [
-        {
-          "ur": "ایک شہر، اور سات سو سے زیادہ کنویں۔",
-          "en": "One city, and more than seven hundred wells.",
-          "hi": "एक शहर, और सात सौ से ज़्यादा कुएँ।"
-        },
-        {
-          "ur": "یعنی تقریباً ہر تین گھروں کے لیے اپنا ایک کنواں۔",
-          "en": "That is about one well for every three houses.",
-          "hi": "यानी लगभग हर तीन घरों के लिए अपना एक कुआँ।"
-        },
-        {
-          "ur": "یہ اندازہ موہن جو دڑو کا ہے، جو ڈھائی ہزار قبل مسیح کے قریب بنا تھا۔",
-          "en": "That is the estimate for Mohenjo-daro, built around 2500 BCE.",
-          "hi": "यह अनुमान मोहनजो-दड़ो का है, जो ढाई हज़ार ईसा पूर्व के आसपास बना था।"
-        },
-        {
-          "ur": "پانی گھر کے پاس، نہانے کی جگہ گھر کے اندر، اور نکاسی دیوار کے پار۔",
-          "en": "Water near the home, bathing inside it, and drainage just through the wall.",
-          "hi": "पानी घर के पास, नहाने की जगह घर के अंदर, और निकासी दीवार के पार।"
-        },
-        {
-          "ur": "ایک پورا نظام، جو گھر گھر کو جوڑتا تھا۔",
-          "en": "A complete system that linked house to house.",
-          "hi": "एक पूरी व्यवस्था, जो घर-घर को जोड़ती थी।"
-        },
-        {
-          "ur": "اور یہ سب کچھ آج کے پاکستان میں ہوا۔",
-          "en": "And all of it happened in today's Pakistan.",
-          "hi": "और यह सब कुछ आज के पाकिस्तान में हुआ।"
-        },
-        {
-          "ur": "کیا آپ نے کبھی موہن جو دڑو دیکھا ہے؟ کمنٹ میں ضرور بتائیے۔",
-          "en": "Have you ever visited Mohenjo-daro? Tell us in the comments.",
-          "hi": "क्या आपने कभी मोहनजो-दड़ो देखा है? कमेंट में ज़रूर बताइए।"
-        }
-      ],
-      "shots": [
-        {
-          "scene": "ancient_city",
-          "cam": 4,
-          "weight": 1.0,
-          "params": {}
-        },
-        {
-          "scene": "ancient_city",
-          "cam": 3,
-          "weight": 1.0,
-          "params": {}
-        },
-        {
-          "scene": "drain",
-          "cam": 2,
-          "weight": 1.0,
-          "params": {}
-        },
-        {
-          "scene": "map3d",
-          "cam": 0,
-          "weight": 1.0,
-          "params": {
-            "center": [
-              28.2,
-              69.6
-            ],
-            "span": 17,
-            "highlight": [
-              "Pakistan"
-            ],
-            "markers": [
-              {
-                "label": "موہن جو دڑو",
-                "lat": 27.33,
-                "lon": 68.14,
-                "main": true
-              }
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "slug": "why-empty",
-      "title_ur": "شہر خالی کیوں ہوا؟",
-      "title_en": "Why Did Mohenjo-daro Fall Silent?",
-      "sources": [
-        "natgeo",
-        "wiki"
-      ],
-      "lines": [
-        {
-          "ur": "ایک دن یہ گلیاں لوگوں سے بھری تھیں، پھر یہاں خاموشی چھا گئی۔",
-          "en": "These streets were once full of people. Then came silence.",
-          "hi": "कभी ये गलियाँ लोगों से भरी थीं, फिर यहाँ ख़ामोशी छा गई।"
-        },
-        {
-          "ur": "موہن جو دڑو کو چھوڑ کر لوگ کہاں گئے، اور کیوں؟",
-          "en": "Where did the people of Mohenjo-daro go, and why?",
-          "hi": "मोहनजो-दड़ो को छोड़कर लोग कहाँ गए, और क्यों?"
-        },
-        {
-          "ur": "پہلا خیال، دریائے سندھ نے اپنا راستہ بدل لیا۔",
-          "en": "The first idea: the Indus River changed its course.",
-          "hi": "पहला विचार, सिंधु नदी ने अपना रास्ता बदल लिया।"
-        },
-        {
-          "ur": "دوسرا خیال، بار بار کے چھوٹے سیلاب، اور تھکی ہوئی زمین۔",
-          "en": "The second: repeated small floods, and exhausted land.",
-          "hi": "दूसरा विचार, बार-बार की छोटी बाढ़, और थकी हुई ज़मीन।"
-        },
-        {
-          "ur": "ایک ماہر نے صاف کہا کہ اصل وجہ کوئی نہیں جانتا۔",
-          "en": "One expert put it plainly: nobody knows the real cause.",
-          "hi": "एक विशेषज्ञ ने साफ़ कहा कि असली वजह कोई नहीं जानता।"
-        },
-        {
-          "ur": "شہر ایک رات میں نہیں مرا، آہستہ آہستہ خالی ہوا۔",
-          "en": "The city did not die in one night. It emptied slowly.",
-          "hi": "शहर एक रात में नहीं मरा, धीरे-धीरे ख़ाली हुआ।"
-        },
-        {
-          "ur": "آپ کے خیال میں وجہ کیا تھی؟ دریا، سیلاب، یا کچھ اور؟",
-          "en": "What do you think it was? The river, the floods, or something else?",
-          "hi": "आपके ख़याल में वजह क्या थी? नदी, बाढ़, या कुछ और?"
-        }
-      ],
-      "shots": [
-        {
-          "scene": "ancient_city",
-          "cam": 3,
-          "weight": 1.0,
-          "params": {
-            "sky": "dusk"
-          }
-        },
-        {
-          "scene": "map3d",
-          "cam": 0,
-          "weight": 1.0,
-          "params": {
-            "center": [
-              27.8,
-              69.6
-            ],
-            "span": 16,
-            "highlight": [
-              "Pakistan"
-            ],
-            "rivers": [
-              [
-                [
-                  34.0,
-                  72.3
-                ],
-                [
-                  32.0,
-                  71.2
-                ],
-                [
-                  29.0,
-                  70.6
-                ],
-                [
-                  27.7,
-                  68.7
-                ],
-                [
-                  26.4,
-                  68.0
-                ],
-                [
-                  25.4,
-                  68.3
-                ],
-                [
-                  24.1,
-                  67.6
-                ]
-              ]
-            ],
-            "markers": [
-              {
-                "label": "موہن جو دڑو",
-                "lat": 27.33,
-                "lon": 68.14,
-                "main": true
-              }
-            ]
-          }
-        },
-        {
-          "scene": "excavation",
-          "cam": 0,
-          "weight": 1.0,
-          "params": {}
-        },
-        {
-          "scene": "excavation",
-          "cam": 1,
-          "weight": 1.0,
-          "params": {}
-        }
-      ]
+     "scene": "ancient_city",
+     "cam": 4,
+     "weight": 0.9,
+     "params": {}
     }
-  ],
-  "id": "mohenjo-daro-water-city",
-  "category_slug": "history-civilizations",
-  "title_ur": "موہن جو دڑو: پانی کو قابو کرنے والا شہر",
-  "title_en": "Mohenjo-daro: The City That Mastered Water",
-  "summary_en": "Around 2500 BCE the Indus city of Mohenjo-daro gave its homes wells, bathing areas and covered street drains. This film follows the water through the city, and asks why it was abandoned.",
-  "keywords": [
-    "Mohenjo-daro",
-    "موہن جو دڑو",
-    "Indus Valley",
-    "وادی سندھ",
-    "Great Bath",
-    "Pakistan History",
-    "Ancient Engineering"
-  ],
-  "origin": "curated",
-  "replaces": [
-    "doc2-20261224-history-civi-b9e10a0c"
-  ],
-  "priority": 0
+   ]
+  },
+  {
+   "key": "wells",
+   "title_ur": "ہر تین گھروں پر ایک کنواں",
+   "sources": [
+    "wiki",
+    "natgeo"
+   ],
+   "lines": [
+    {
+     "ur": "اس شہر کی اصل طاقت اس کا پانی تھا۔",
+     "en": "The city's real power was its water.",
+     "hi": "इस शहर की असली ताक़त इसका पानी था।"
+    },
+    {
+     "ur": "یہاں سات سو سے زیادہ کنوؤں کا اندازہ لگایا گیا ہے، یعنی تقریباً ہر تین گھروں کے لیے ایک کنواں۔",
+     "en": "Researchers estimate more than seven hundred wells, about one for every three houses.",
+     "hi": "यहाँ सात सौ से ज़्यादा कुओं का अनुमान लगाया गया है, यानी लगभग हर तीन घरों के लिए एक कुआँ।"
+    },
+    {
+     "ur": "سوچیے، اُس زمانے میں صاف پانی کے لیے دریا تک جانے کی ضرورت ہی نہیں تھی۔",
+     "en": "Think about it: people did not need to walk to the river for water.",
+     "hi": "सोचिए, उस ज़माने में पानी के लिए नदी तक जाने की ज़रूरत ही नहीं थी।"
+    },
+    {
+     "ur": "نہانے کے فرش سے نکلنے والا پانی گھر کی دیوار کے پار، سیدھا گلی کی نالی میں جاتا تھا۔",
+     "en": "Water from the bathing floor passed through the house wall and straight into the street drain.",
+     "hi": "नहाने के फ़र्श से निकलने वाला पानी घर की दीवार के पार, सीधा गली की नाली में जाता था।"
+    },
+    {
+     "ur": "اور یہ سہولت صرف امیروں کے لیے نہیں تھی، تقریباً ہر گھر اس نظام سے جڑا ہوا تھا۔",
+     "en": "And this was not only for the rich: nearly every home was connected.",
+     "hi": "और यह सुविधा सिर्फ़ अमीरों के लिए नहीं थी, लगभग हर घर इस व्यवस्था से जुड़ा था।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "ancient_city",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "drain",
+     "cam": 2,
+     "weight": 1.1,
+     "params": {}
+    },
+    {
+     "scene": "ancient_city",
+     "cam": 3,
+     "weight": 0.9,
+     "params": {
+      "sky": "day"
+     }
+    }
+   ]
+  },
+  {
+   "key": "drains",
+   "title_ur": "گلیوں کے نیچے چھپا نظام",
+   "sources": [
+    "wiki",
+    "natgeo"
+   ],
+   "lines": [
+    {
+     "ur": "اب ذرا گلی کی سلیں ہٹا کر نیچے دیکھتے ہیں۔",
+     "en": "Now let us lift the street slabs and look beneath.",
+     "hi": "अब ज़रा गली की सिलें हटाकर नीचे देखते हैं।"
+    },
+    {
+     "ur": "بڑی گلیوں کے ساتھ ساتھ پکی اینٹوں کی نالیاں بنی تھیں، اور انہیں اوپر سے ڈھانپ دیا گیا تھا۔",
+     "en": "Fired-brick drains ran along the major streets, and they were covered over.",
+     "hi": "बड़ी गलियों के साथ-साथ पक्की ईंटों की नालियाँ बनी थीं, और उन्हें ऊपर से ढक दिया गया था।"
+    },
+    {
+     "ur": "گھروں کا گندا پانی انہی نالیوں میں گرتا، اور شہر سے باہر بہہ جاتا۔",
+     "en": "Waste water from the houses fell into these drains and flowed away.",
+     "hi": "घरों का गंदा पानी इन्हीं नालियों में गिरता, और शहर से बाहर बह जाता।"
+    },
+    {
+     "ur": "ایسا نظام بنانا ایک گھر کا کام نہیں، پورے شہر کی منصوبہ بندی کا کام ہے۔",
+     "en": "No single household could build this. It took planning by a whole city.",
+     "hi": "ऐसी व्यवस्था बनाना एक घर का काम नहीं, पूरे शहर की योजना का काम है।"
+    },
+    {
+     "ur": "کسی کو ڈھلان ناپنی تھی، کسی کو نالیاں صاف رکھنی تھیں، اور سب کو اصول ماننے تھے۔",
+     "en": "Someone had to set the slope, someone had to keep the drains clear, and everyone had to follow the rules.",
+     "hi": "किसी को ढलान नापनी थी, किसी को नालियाँ साफ़ रखनी थीं, और सबको नियम मानने थे।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "drain",
+     "cam": 0,
+     "weight": 1.1,
+     "params": {}
+    },
+    {
+     "scene": "drain",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "drain",
+     "cam": 2,
+     "weight": 0.9,
+     "params": {
+      "sky": "gold"
+     }
+    }
+   ]
+  },
+  {
+   "key": "bath",
+   "title_ur": "عظیم حمام",
+   "sources": [
+    "bath"
+   ],
+   "lines": [
+    {
+     "ur": "شہر کے اونچے ٹیلے پر اس کا سب سے مشہور راز چھپا تھا، عظیم حمام۔",
+     "en": "On the city's raised mound lay its most famous secret: the Great Bath.",
+     "hi": "शहर के ऊँचे टीले पर इसका सबसे मशहूर राज़ छिपा था, महान स्नानागार।"
+    },
+    {
+     "ur": "یہ تقریباً بارہ میٹر لمبا، سات میٹر چوڑا، اور دو اعشاریہ چار میٹر گہرا ہے۔",
+     "en": "It is about twelve metres long, seven metres wide and up to 2.4 metres deep.",
+     "hi": "यह लगभग बारह मीटर लंबा, सात मीटर चौड़ा, और दो दशमलव चार मीटर गहरा है।"
+    },
+    {
+     "ur": "دونوں سروں پر سیڑھیاں ہیں، اور پانی روکنے کے لیے دیواروں پر تارکول کی موٹی تہہ لگائی گئی تھی۔",
+     "en": "Stairs lead down at both ends, and a thick layer of bitumen kept the walls watertight.",
+     "hi": "दोनों सिरों पर सीढ़ियाँ हैं, और पानी रोकने के लिए दीवारों पर तारकोल की मोटी परत लगाई गई थी।"
+    },
+    {
+     "ur": "بہت سے ماہرین کا خیال ہے کہ یہاں مذہبی غسل ہوتا تھا، مگر یہ ایک رائے ہے، ثابت شدہ حقیقت نہیں۔",
+     "en": "Many scholars think it was used for ritual bathing, but that is an interpretation, not a proven fact.",
+     "hi": "बहुत से विशेषज्ञ मानते हैं कि यहाँ धार्मिक स्नान होता था, मगर यह एक राय है, साबित तथ्य नहीं।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "great_bath",
+     "cam": 0,
+     "weight": 1.1,
+     "params": {}
+    },
+    {
+     "scene": "bars",
+     "cam": 0,
+     "weight": 1.1,
+     "params": {
+      "title": "عظیم حمام کی پیمائش",
+      "values": [
+       12,
+       7,
+       2.4
+      ],
+      "labels": [
+       "لمبائی",
+       "چوڑائی",
+       "گہرائی"
+      ],
+      "unit": "m"
+     }
+    },
+    {
+     "scene": "great_bath",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "decline",
+   "title_ur": "شہر خالی کیوں ہوا؟",
+   "sources": [
+    "natgeo",
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "پھر تقریباً انیس سو قبل مسیح کے بعد، یہ شہر آہستہ آہستہ خالی ہونے لگا۔",
+     "en": "Then, after about 1900 BCE, the city slowly began to empty.",
+     "hi": "फिर लगभग उन्नीस सौ ईसा पूर्व के बाद, यह शहर धीरे-धीरे ख़ाली होने लगा।"
+    },
+    {
+     "ur": "ایک خیال یہ ہے کہ دریائے سندھ نے اپنا راستہ بدل لیا، جس سے کھیتی اور تجارت دونوں متاثر ہوئے۔",
+     "en": "One idea is that the Indus changed course, hurting both farming and trade.",
+     "hi": "एक विचार यह है कि सिंधु नदी ने अपना रास्ता बदल लिया, जिससे खेती और व्यापार दोनों प्रभावित हुए।"
+    },
+    {
+     "ur": "لیکن ماہرین اب تک کسی ایک وجہ پر متفق نہیں ہو سکے۔",
+     "en": "But experts have never agreed on a single cause.",
+     "hi": "लेकिन विशेषज्ञ अब तक किसी एक वजह पर सहमत नहीं हो सके।"
+    },
+    {
+     "ur": "یہاں ملنے والی تحریر بھی آج تک پڑھی نہیں جا سکی، اس لیے شہر والوں کی اپنی کہانی خاموش ہے۔",
+     "en": "Their writing has still not been deciphered, so the people's own story remains silent.",
+     "hi": "यहाँ मिली लिखाई भी आज तक पढ़ी नहीं जा सकी, इसलिए शहर वालों की अपनी कहानी ख़ामोश है।"
+    },
+    {
+     "ur": "انیس سو بیس کی دہائی کی کھدائی نے اس گمشدہ شہر کو دوبارہ دنیا کے سامنے کھڑا کر دیا۔",
+     "en": "Excavations in the 1920s brought the lost city back before the world.",
+     "hi": "उन्नीस सौ बीस के दशक की खुदाई ने इस खोए हुए शहर को फिर दुनिया के सामने खड़ा कर दिया।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "ancient_city",
+     "cam": 0,
+     "weight": 0.8,
+     "params": {
+      "sky": "dusk"
+     }
+    },
+    {
+     "scene": "timeline",
+     "cam": 0,
+     "weight": 1.7,
+     "params": {
+      "events": [
+       {
+        "when": "2500 ق م",
+        "label": "شہر کی تعمیر"
+       },
+       {
+        "when": "1900 ق م",
+        "label": "زوال کا آغاز"
+       },
+       {
+        "when": "1920 کی دہائی",
+        "label": "بڑی کھدائی"
+       },
+       {
+        "when": "1980",
+        "label": "عالمی ورثہ"
+       }
+      ]
+     }
+    },
+    {
+     "scene": "excavation",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "closing",
+   "title_ur": "پانی کا سبق",
+   "sources": [
+    "unesco",
+    "natgeo"
+   ],
+   "lines": [
+    {
+     "ur": "انیس سو اسی میں یونیسکو نے موہن جو دڑو کو عالمی ورثہ قرار دیا۔",
+     "en": "In 1980 UNESCO made Mohenjo-daro a World Heritage Site.",
+     "hi": "उन्नीस सौ अस्सी में यूनेस्को ने मोहनजो-दड़ो को विश्व धरोहर घोषित किया।"
+    },
+    {
+     "ur": "آج اس کی اینٹیں نمک، بارش اور وقت سے لڑ رہی ہیں۔",
+     "en": "Today its bricks are fighting salt, rain and time.",
+     "hi": "आज इसकी ईंटें नमक, बारिश और समय से लड़ रही हैं।"
+    },
+    {
+     "ur": "یہاں نہ سونے کا محل ملا، نہ کسی فاتح بادشاہ کا مجسمہ۔",
+     "en": "No golden palace was found here, and no statue of a conquering king.",
+     "hi": "यहाँ न सोने का महल मिला, न किसी विजेता राजा की मूर्ति।"
+    },
+    {
+     "ur": "اس شہر کی سب سے بڑی یادگار ایک نالی ہے، جو بتاتی ہے کہ عظیم تہذیب وہ ہے جو عام آدمی کے گھر تک صفائی پہنچائے۔",
+     "en": "Its greatest monument is a drain, a reminder that a great civilisation brings cleanliness to ordinary homes.",
+     "hi": "इस शहर का सबसे बड़ा स्मारक एक नाली है, जो बताती है कि महान सभ्यता वह है जो आम आदमी के घर तक सफ़ाई पहुँचाए।"
+    },
+    {
+     "ur": "سوال یہ ہے کہ ساڑھے چار ہزار سال بعد، ہمارے اپنے شہر اس امتحان میں کہاں کھڑے ہیں؟",
+     "en": "The question is: four and a half thousand years later, how do our own cities measure up?",
+     "hi": "सवाल यह है कि साढ़े चार हज़ार साल बाद, हमारे अपने शहर इस परीक्षा में कहाँ खड़े हैं?"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "excavation",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "excavation",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "ancient_city",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  }
+ ],
+ "shorts": [
+  {
+   "slug": "drain-secret",
+   "title_ur": "گلی کے نیچے کیا تھا؟",
+   "title_en": "What Lay Under This 4,500-Year-Old Street?",
+   "sources": [
+    "wiki",
+    "natgeo"
+   ],
+   "lines": [
+    {
+     "ur": "اس گلی کے نیچے ایک ایسا راز ہے جو ساڑھے چار ہزار سال پرانا ہے۔",
+     "en": "Under this street is a secret four and a half thousand years old.",
+     "hi": "इस गली के नीचे एक ऐसा राज़ है जो साढ़े चार हज़ार साल पुराना है।"
+    },
+    {
+     "ur": "پتھر ہٹائیں، تو نیچے پکی اینٹوں کی نالی نکلتی ہے۔",
+     "en": "Lift the cover, and there is a fired-brick drain.",
+     "hi": "ढक्कन हटाएँ, तो नीचे पक्की ईंटों की नाली निकलती है।"
+    },
+    {
+     "ur": "یہ موہن جو دڑو ہے، جہاں بڑی گلیوں کی نالیاں ڈھکی ہوئی تھیں۔",
+     "en": "This is Mohenjo-daro, where the drains of the major streets were covered.",
+     "hi": "यह मोहनजो-दड़ो है, जहाँ बड़ी गलियों की नालियाँ ढकी हुई थीं।"
+    },
+    {
+     "ur": "تقریباً ہر گھر میں نہانے کی جگہ تھی، اور اس کا پانی سیدھا اسی نالی میں گرتا تھا۔",
+     "en": "Nearly every house had a bathing area, and its water fell straight into this drain.",
+     "hi": "लगभग हर घर में नहाने की जगह थी, और उसका पानी सीधा इसी नाली में गिरता था।"
+    },
+    {
+     "ur": "پانی پہلے گھر کی چھوٹی نالی سے نکلتا، پھر گلی کی بڑی نالی میں شامل ہو جاتا۔",
+     "en": "The water left through a small house drain, then joined the larger one in the street.",
+     "hi": "पानी पहले घर की छोटी नाली से निकलता, फिर गली की बड़ी नाली में मिल जाता।"
+    },
+    {
+     "ur": "نہ بجلی، نہ مشین، صرف ڈھلان اور سمجھ داری۔",
+     "en": "No electricity, no machines. Just slope and good sense.",
+     "hi": "न बिजली, न मशीन, सिर्फ़ ढलान और समझदारी।"
+    },
+    {
+     "ur": "آج بھی کئی شہروں میں نالیاں کھلی پڑی ہیں۔",
+     "en": "Even today, drains lie open in many cities.",
+     "hi": "आज भी कई शहरों में नालियाँ खुली पड़ी हैं।"
+    },
+    {
+     "ur": "تو بتائیے، زیادہ جدید کون ہوا؟ وہ، یا ہم؟",
+     "en": "So tell me, who is more modern? Them, or us?",
+     "hi": "तो बताइए, ज़्यादा आधुनिक कौन हुआ? वे, या हम?"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "drain",
+     "cam": 0,
+     "weight": 1.2,
+     "params": {}
+    },
+    {
+     "scene": "drain",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "drain",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "ancient_city",
+     "cam": 1,
+     "weight": 0.8,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "slug": "great-bath",
+   "title_ur": "عظیم حمام کا راز",
+   "title_en": "The 4,500-Year-Old Pool That Still Puzzles Experts",
+   "sources": [
+    "bath"
+   ],
+   "lines": [
+    {
+     "ur": "یہ دنیا کے قدیم ترین عوامی تالابوں میں سے ایک مانا جاتا ہے۔",
+     "en": "This is regarded as one of the oldest public water tanks in the world.",
+     "hi": "इसे दुनिया के सबसे पुराने सार्वजनिक तालाबों में से एक माना जाता है।"
+    },
+    {
+     "ur": "لمبائی بارہ میٹر، چوڑائی سات میٹر، اور گہرائی دو اعشاریہ چار میٹر۔",
+     "en": "Twelve metres long, seven metres wide, 2.4 metres deep.",
+     "hi": "लंबाई बारह मीटर, चौड़ाई सात मीटर, और गहराई दो दशमलव चार मीटर।"
+    },
+    {
+     "ur": "پانی باہر نہ نکلے، اس لیے دیواروں پر تارکول کی موٹی تہہ چڑھائی گئی۔",
+     "en": "To hold the water in, builders coated the walls with a thick layer of bitumen.",
+     "hi": "पानी बाहर न निकले, इसलिए दीवारों पर तारकोल की मोटी परत चढ़ाई गई।"
+    },
+    {
+     "ur": "فرش کی اینٹیں کھڑی رکھ کر جپسم کے پلستر سے اتنی نفاست سے جوڑی گئیں کہ پانی نہ رسے۔",
+     "en": "The floor bricks were set on edge with gypsum plaster, fitted so finely that water could not seep out.",
+     "hi": "फ़र्श की ईंटें खड़ी रखकर जिप्सम के पलस्तर से इतनी बारीकी से जोड़ी गईं कि पानी न रिसे।"
+    },
+    {
+     "ur": "نیچے اترنے کے لیے دونوں طرف سیڑھیاں بنائی گئیں۔",
+     "en": "Stairs lead down from both ends.",
+     "hi": "नीचे उतरने के लिए दोनों तरफ़ सीढ़ियाँ बनाई गईं।"
+    },
+    {
+     "ur": "لیکن یہاں نہاتا کون تھا؟",
+     "en": "But who bathed here?",
+     "hi": "लेकिन यहाँ नहाता कौन था?"
+    },
+    {
+     "ur": "بہت سے ماہرین اسے مذہبی غسل کی جگہ سمجھتے ہیں، مگر اس کا کوئی تحریری ثبوت نہیں۔",
+     "en": "Many scholars see a place of ritual bathing, but there is no written proof.",
+     "hi": "बहुत से विशेषज्ञ इसे धार्मिक स्नान की जगह मानते हैं, मगर इसका कोई लिखित सबूत नहीं।"
+    },
+    {
+     "ur": "موہن جو دڑو نے پانی تو سنبھال لیا، اپنا راز آج تک نہیں کھولا۔",
+     "en": "Mohenjo-daro held its water, and it still holds its secret.",
+     "hi": "मोहनजो-दड़ो ने पानी तो सँभाल लिया, अपना राज़ आज तक नहीं खोला।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "great_bath",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "bars",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {
+      "title": "عظیم حمام",
+      "values": [
+       12,
+       7,
+       2.4
+      ],
+      "labels": [
+       "لمبائی",
+       "چوڑائی",
+       "گہرائی"
+      ],
+      "unit": "m"
+     }
+    },
+    {
+     "scene": "great_bath",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "great_bath",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "slug": "no-king",
+   "title_ur": "بادشاہ کے بغیر شہر",
+   "title_en": "A Great City With No Sign of a King",
+   "sources": [
+    "natgeo",
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "چالیس ہزار لوگ، سیدھی گلیاں، اور بادشاہ کوئی نہیں؟",
+     "en": "Forty thousand people, straight streets, and no king?",
+     "hi": "चालीस हज़ार लोग, सीधी गलियाँ, और राजा कोई नहीं?"
+    },
+    {
+     "ur": "موہن جو دڑو میں آج تک کسی بادشاہ یا ملکہ کا ثبوت نہیں ملا۔",
+     "en": "No evidence of a king or queen has been found at Mohenjo-daro.",
+     "hi": "मोहनजो-दड़ो में आज तक किसी राजा या रानी का सबूत नहीं मिला।"
+    },
+    {
+     "ur": "نہ کوئی شاندار محل ملا، نہ کسی حکمران کی یادگار۔ بس ترتیب سے بنے گھر، کنویں اور نالیاں۔",
+     "en": "No showy palace turned up, no ruler's monument. Just orderly houses, wells and drains.",
+     "hi": "न कोई शानदार महल मिला, न किसी शासक का स्मारक। बस क़रीने से बने घर, कुएँ और नालियाँ।"
+    },
+    {
+     "ur": "یہاں سے ایک مشہور مجسمہ نکلا، جسے پجاری بادشاہ کہا گیا۔",
+     "en": "A famous statue from here was named the Priest King.",
+     "hi": "यहाँ से एक मशहूर मूर्ति निकली, जिसे पुजारी राजा कहा गया।"
+    },
+    {
+     "ur": "مگر ماہرین کے پاس کوئی ثبوت نہیں کہ وہ پجاری تھا، یا بادشاہ۔",
+     "en": "Yet there is no evidence that he was a priest, or a king.",
+     "hi": "मगर विशेषज्ञों के पास कोई सबूत नहीं कि वह पुजारी था, या राजा।"
+    },
+    {
+     "ur": "پھر یہ شہر چلاتا کون تھا؟",
+     "en": "Then who ran the city?",
+     "hi": "फिर यह शहर चलाता कौन था?"
+    },
+    {
+     "ur": "شاید منتخب نمائندے، شاید چند بااثر خاندان۔",
+     "en": "Perhaps elected officials, perhaps a few powerful families.",
+     "hi": "शायद चुने हुए प्रतिनिधि, शायद कुछ असरदार परिवार।"
+    },
+    {
+     "ur": "جواب ان کی تحریر میں ہو سکتا ہے، جو آج تک کوئی نہیں پڑھ سکا۔",
+     "en": "The answer may lie in their writing, which no one has been able to read.",
+     "hi": "जवाब उनकी लिखाई में हो सकता है, जो आज तक कोई नहीं पढ़ सका।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "ancient_city",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "ancient_city",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "ancient_city",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "excavation",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "slug": "seven-hundred-wells",
+   "title_ur": "سات سو کنوؤں کا شہر",
+   "title_en": "The Ancient City With 700 Wells",
+   "sources": [
+    "wiki",
+    "natgeo"
+   ],
+   "lines": [
+    {
+     "ur": "ایک شہر، اور سات سو سے زیادہ کنویں۔",
+     "en": "One city, and more than seven hundred wells.",
+     "hi": "एक शहर, और सात सौ से ज़्यादा कुएँ।"
+    },
+    {
+     "ur": "یعنی تقریباً ہر تین گھروں کے لیے اپنا ایک کنواں۔",
+     "en": "That is about one well for every three houses.",
+     "hi": "यानी लगभग हर तीन घरों के लिए अपना एक कुआँ।"
+    },
+    {
+     "ur": "یہ اندازہ موہن جو دڑو کا ہے، جو ڈھائی ہزار قبل مسیح کے قریب بنا تھا۔",
+     "en": "That is the estimate for Mohenjo-daro, built around 2500 BCE.",
+     "hi": "यह अनुमान मोहनजो-दड़ो का है, जो ढाई हज़ार ईसा पूर्व के आसपास बना था।"
+    },
+    {
+     "ur": "پورا شہر کسی ایک تالاب کا محتاج نہیں تھا، پینے کا پانی اپنے ہی محلے میں مل جاتا تھا۔",
+     "en": "The city did not depend on a single tank. Drinking water was available in one's own neighbourhood.",
+     "hi": "पूरा शहर किसी एक तालाब का मोहताज नहीं था, पीने का पानी अपने ही मोहल्ले में मिल जाता था।"
+    },
+    {
+     "ur": "پانی گھر کے پاس، نہانے کی جگہ گھر کے اندر، اور نکاسی دیوار کے پار۔",
+     "en": "Water near the home, bathing inside it, and drainage just through the wall.",
+     "hi": "पानी घर के पास, नहाने की जगह घर के अंदर, और निकासी दीवार के पार।"
+    },
+    {
+     "ur": "ایک پورا نظام، جو گھر گھر کو جوڑتا تھا۔",
+     "en": "A complete system that linked house to house.",
+     "hi": "एक पूरी व्यवस्था, जो घर-घर को जोड़ती थी।"
+    },
+    {
+     "ur": "اور یہ سب کچھ آج کے پاکستان میں ہوا۔",
+     "en": "And all of it happened in today's Pakistan.",
+     "hi": "और यह सब कुछ आज के पाकिस्तान में हुआ।"
+    },
+    {
+     "ur": "کیا آپ نے کبھی موہن جو دڑو دیکھا ہے؟ کمنٹ میں ضرور بتائیے۔",
+     "en": "Have you ever visited Mohenjo-daro? Tell us in the comments.",
+     "hi": "क्या आपने कभी मोहनजो-दड़ो देखा है? कमेंट में ज़रूर बताइए।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "ancient_city",
+     "cam": 4,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "ancient_city",
+     "cam": 3,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "drain",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "map3d",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {
+      "center": [
+       28.2,
+       69.6
+      ],
+      "span": 17,
+      "highlight": [
+       "Pakistan"
+      ],
+      "markers": [
+       {
+        "label": "موہن جو دڑو",
+        "lat": 27.33,
+        "lon": 68.14,
+        "main": true
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "slug": "why-empty",
+   "title_ur": "شہر خالی کیوں ہوا؟",
+   "title_en": "Why Did Mohenjo-daro Fall Silent?",
+   "sources": [
+    "natgeo",
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "ایک دن یہ گلیاں لوگوں سے بھری تھیں، پھر یہاں خاموشی چھا گئی۔",
+     "en": "These streets were once full of people. Then came silence.",
+     "hi": "कभी ये गलियाँ लोगों से भरी थीं, फिर यहाँ ख़ामोशी छा गई।"
+    },
+    {
+     "ur": "موہن جو دڑو کو چھوڑ کر لوگ کہاں گئے، اور کیوں؟",
+     "en": "Where did the people of Mohenjo-daro go, and why?",
+     "hi": "मोहनजो-दड़ो को छोड़कर लोग कहाँ गए, और क्यों?"
+    },
+    {
+     "ur": "پہلا خیال، دریائے سندھ نے اپنا راستہ بدل لیا۔",
+     "en": "The first idea: the Indus River changed its course.",
+     "hi": "पहला विचार, सिंधु नदी ने अपना रास्ता बदल लिया।"
+    },
+    {
+     "ur": "اگر ایسا ہوا، تو کھیتی اور تجارت، دونوں کو سخت نقصان پہنچا ہوگا۔",
+     "en": "If so, both farming and trade would have suffered badly.",
+     "hi": "अगर ऐसा हुआ, तो खेती और व्यापार, दोनों को भारी नुक़सान पहुँचा होगा।"
+    },
+    {
+     "ur": "دوسرا خیال، بار بار کے چھوٹے سیلاب، اور تھکی ہوئی زمین۔",
+     "en": "The second: repeated small floods, and exhausted land.",
+     "hi": "दूसरा विचार, बार-बार की छोटी बाढ़, और थकी हुई ज़मीन।"
+    },
+    {
+     "ur": "ایک ماہر نے صاف کہا کہ اصل وجہ کوئی نہیں جانتا۔",
+     "en": "One expert put it plainly: nobody knows the real cause.",
+     "hi": "एक विशेषज्ञ ने साफ़ कहा कि असली वजह कोई नहीं जानता।"
+    },
+    {
+     "ur": "شہر ایک رات میں نہیں مرا، آہستہ آہستہ خالی ہوا۔",
+     "en": "The city did not die in one night. It emptied slowly.",
+     "hi": "शहर एक रात में नहीं मरा, धीरे-धीरे ख़ाली हुआ।"
+    },
+    {
+     "ur": "آپ کے خیال میں وجہ کیا تھی؟ دریا، سیلاب، یا کچھ اور؟",
+     "en": "What do you think it was? The river, the floods, or something else?",
+     "hi": "आपके ख़याल में वजह क्या थी? नदी, बाढ़, या कुछ और?"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "ancient_city",
+     "cam": 3,
+     "weight": 1.0,
+     "params": {
+      "sky": "dusk"
+     }
+    },
+    {
+     "scene": "map3d",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {
+      "center": [
+       27.8,
+       69.6
+      ],
+      "span": 16,
+      "highlight": [
+       "Pakistan"
+      ],
+      "rivers": [
+       [
+        [
+         34.0,
+         72.3
+        ],
+        [
+         32.0,
+         71.2
+        ],
+        [
+         29.0,
+         70.6
+        ],
+        [
+         27.7,
+         68.7
+        ],
+        [
+         26.4,
+         68.0
+        ],
+        [
+         25.4,
+         68.3
+        ],
+        [
+         24.1,
+         67.6
+        ]
+       ]
+      ],
+      "markers": [
+       {
+        "label": "موہن جو دڑو",
+        "lat": 27.33,
+        "lon": 68.14,
+        "main": true
+       }
+      ]
+     }
+    },
+    {
+     "scene": "excavation",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "excavation",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  }
+ ],
+ "id": "mohenjo-daro-water-city",
+ "category_slug": "history-civilizations",
+ "title_ur": "موہن جو دڑو: پانی کو قابو کرنے والا شہر",
+ "title_en": "Mohenjo-daro: The City That Mastered Water",
+ "summary_en": "Around 2500 BCE the Indus city of Mohenjo-daro gave its homes wells, bathing areas and covered street drains. This film follows the water through the city, and asks why it was abandoned.",
+ "keywords": [
+  "Mohenjo-daro",
+  "موہن جو دڑو",
+  "Indus Valley",
+  "وادی سندھ",
+  "Great Bath",
+  "Pakistan History",
+  "Ancient Engineering"
+ ],
+ "origin": "curated",
+ "replaces": [
+  "doc2-20261224-history-civi-b9e10a0c"
+ ],
+ "priority": 0
 }
