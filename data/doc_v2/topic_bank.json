@@ -1,0 +1,1968 @@
+{
+  "updated": "2026-12-25T19:54:03.985562+00:00",
+  "topics": {
+    "history-civilizations": [
+      {
+        "title": "World War I",
+        "about": "Global conflict from 1914 to 1918",
+        "kind": "Caliphates",
+        "readers": 252687,
+        "languages": 230
+      },
+      {
+        "title": "Ottoman Empire",
+        "about": "Former empire (c. 1299–1922)",
+        "kind": "Former empires",
+        "readers": 192300,
+        "languages": 191
+      },
+      {
+        "title": "American Civil War",
+        "about": "1861–1865 conflict in the United States",
+        "kind": "Trade routes",
+        "readers": 164983,
+        "languages": 154
+      },
+      {
+        "title": "Roman Empire",
+        "about": "27 BC–476/1453 AD state and civilization",
+        "kind": "Former empires",
+        "readers": 160049,
+        "languages": 194
+      },
+      {
+        "title": "Terracotta Army",
+        "about": "Collection of ancient Chinese military statues",
+        "kind": "World Heritage Sites in China",
+        "readers": 127806,
+        "languages": 90
+      },
+      {
+        "title": "Monaco",
+        "about": "Microstate in Western Europe",
+        "kind": "Ancient cities",
+        "readers": 119650,
+        "languages": 266
+      },
+      {
+        "title": "Byzantine Empire",
+        "about": "Continuation of the Roman Empire (330–1453)",
+        "kind": "Former empires",
+        "readers": 115692,
+        "languages": 176
+      },
+      {
+        "title": "Austria-Hungary",
+        "about": "1867–1918 dual monarchy in Central Europe",
+        "kind": "Former empires",
+        "readers": 112712,
+        "languages": 141
+      },
+      {
+        "title": "Taj Mahal",
+        "about": "Marble mausoleum in Agra, India",
+        "kind": "World Heritage Sites in India",
+        "readers": 100932,
+        "languages": 176
+      },
+      {
+        "title": "French Revolution",
+        "about": "1789–1799 sociopolitical change in France",
+        "kind": "Trade routes",
+        "readers": 100606,
+        "languages": 176
+      },
+      {
+        "title": "German Empire",
+        "about": "German state from 1871 to 1918",
+        "kind": "Former empires",
+        "readers": 94366,
+        "languages": 121
+      },
+      {
+        "title": "American Revolutionary War",
+        "about": "1775–1783 conflict in North America",
+        "kind": "Trade routes",
+        "readers": 92095,
+        "languages": 106
+      },
+      {
+        "title": "Great Wall of China",
+        "about": "Series of fortifications in northern China",
+        "kind": "World Heritage Sites in China",
+        "readers": 89280,
+        "languages": 176
+      },
+      {
+        "title": "Mongol Empire",
+        "about": "Empire in Eurasia (1206–1368)",
+        "kind": "Former empires",
+        "readers": 84716,
+        "languages": 137
+      },
+      {
+        "title": "Venus",
+        "about": "Second planet from the Sun",
+        "kind": "Bronze Age civilizations",
+        "readers": 81169,
+        "languages": 257
+      },
+      {
+        "title": "Achaemenid Empire",
+        "about": "Ancient Iranian empire (550–330 BC)",
+        "kind": "Former empires",
+        "readers": 77476,
+        "languages": 110
+      },
+      {
+        "title": "Iliad",
+        "about": "Epic poem attributed to Homer",
+        "kind": "Bronze Age civilizations",
+        "readers": 77071,
+        "languages": 153
+      },
+      {
+        "title": "Machu Picchu",
+        "about": "15th-century Inca citadel in Peru",
+        "kind": "Archaeological sites in Peru",
+        "readers": 77057,
+        "languages": 132
+      },
+      {
+        "title": "Troy",
+        "about": "Ancient city in northwest Asia Minor",
+        "kind": "Archaeological sites in Turkey",
+        "readers": 76367,
+        "languages": 111
+      },
+      {
+        "title": "Colosseum",
+        "about": "Ancient Roman amphitheater in Rome",
+        "kind": "Ancient Roman buildings and structures",
+        "readers": 74163,
+        "languages": 141
+      },
+      {
+        "title": "War of 1812",
+        "about": "1812–1815 conflict in North America",
+        "kind": "Trade routes",
+        "readers": 72693,
+        "languages": 85
+      },
+      {
+        "title": "New Orleans",
+        "about": "Consolidated city-parish in Louisiana, US",
+        "kind": "Trade routes",
+        "readers": 72252,
+        "languages": 145
+      },
+      {
+        "title": "Iraq War",
+        "about": "2003–2011 conflict in the Middle East",
+        "kind": "Trade routes",
+        "readers": 72247,
+        "languages": 95
+      },
+      {
+        "title": "Great Pyramid of Giza",
+        "about": "Largest pyramid in the Giza Necropolis, Egypt",
+        "kind": "Archaeological sites in Egypt",
+        "readers": 69593,
+        "languages": 122
+      },
+      {
+        "title": "Neuschwanstein Castle",
+        "about": "Palace in Bavaria, Germany",
+        "kind": "Castles in Germany",
+        "readers": 65638,
+        "languages": 89
+      },
+      {
+        "title": "Epic of Gilgamesh",
+        "about": "Epic poem from Mesopotamia",
+        "kind": "Archaeological sites in Iraq",
+        "readers": 64640,
+        "languages": 118
+      },
+      {
+        "title": "Ancient Egypt",
+        "about": "Cradle of civilization in North Africa",
+        "kind": "Bronze Age civilizations",
+        "readers": 63365,
+        "languages": 178
+      },
+      {
+        "title": "Napoleonic Wars",
+        "about": "1803–1815 series of wars led by Napoleon",
+        "kind": "Caliphates",
+        "readers": 61767,
+        "languages": 96
+      },
+      {
+        "title": "War in Afghanistan (2001–2021)",
+        "about": "U.S. armed conflict in South Asia",
+        "kind": "Trade routes",
+        "readers": 61457,
+        "languages": 73
+      },
+      {
+        "title": "Göbekli Tepe",
+        "about": "Neolithic archaeological site in Turkey",
+        "kind": "Archaeological sites in Turkey",
+        "readers": 60005,
+        "languages": 77
+      },
+      {
+        "title": "Bay of Pigs Invasion",
+        "about": "1961 failed landing operation of Cuba",
+        "kind": "Trade routes",
+        "readers": 57703,
+        "languages": 52
+      },
+      {
+        "title": "Sumer",
+        "about": "Ancient Mesopotamian civilization from 3300 to 1900 BC",
+        "kind": "Bronze Age civilizations",
+        "readers": 56844,
+        "languages": 132
+      },
+      {
+        "title": "Pompeii",
+        "about": "Ancient city near modern Naples, Italy",
+        "kind": "World Heritage Sites in Italy",
+        "readers": 55912,
+        "languages": 105
+      },
+      {
+        "title": "Paradise Lost",
+        "about": "1667 epic poem by John Milton",
+        "kind": "Archaeological sites in Iraq",
+        "readers": 55392,
+        "languages": 66
+      },
+      {
+        "title": "Seven Wonders of the Ancient World",
+        "about": "Remarkable constructions of classical antiquity",
+        "kind": "Seven Wonders of the Ancient World",
+        "readers": 54969,
+        "languages": 112
+      },
+      {
+        "title": "Mexican–American War",
+        "about": "1846–1848 conflict between Mexico and the United States",
+        "kind": "Trade routes",
+        "readers": 54642,
+        "languages": 74
+      },
+      {
+        "title": "Indus Valley Civilisation",
+        "about": "Bronze Age civilisation in South Asia",
+        "kind": "Archaeological cultures of South Asia",
+        "readers": 54093,
+        "languages": 112
+      },
+      {
+        "title": "Spanish–American War",
+        "about": "1898 conflict between Spain and the United States",
+        "kind": "Trade routes",
+        "readers": 53198,
+        "languages": 84
+      },
+      {
+        "title": "Maya civilization",
+        "about": "Mesoamerican civilization (c. 2000 BC – 1697 AD)",
+        "kind": "Maya sites",
+        "readers": 52719,
+        "languages": 133
+      },
+      {
+        "title": "Silk Road",
+        "about": "Historical network of Eurasian trade routes",
+        "kind": "World Heritage Sites in China",
+        "readers": 51625,
+        "languages": 126
+      },
+      {
+        "title": "Phoenicia",
+        "about": "Ancient Semitic maritime civilization",
+        "kind": "Ancient cities",
+        "readers": 51551,
+        "languages": 104
+      },
+      {
+        "title": "American Revolution",
+        "about": "Founding of the United States",
+        "kind": "Trade routes",
+        "readers": 49674,
+        "languages": 83
+      },
+      {
+        "title": "Austrian Empire",
+        "about": "Empire in Europe from 1804 to 1867",
+        "kind": "Former empires",
+        "readers": 47979,
+        "languages": 103
+      },
+      {
+        "title": "Sparta",
+        "about": "City-state in ancient Greece",
+        "kind": "Archaeological sites in Greece",
+        "readers": 47759,
+        "languages": 102
+      },
+      {
+        "title": "Antikythera mechanism",
+        "about": "Ancient Greek analogue astronomical computer",
+        "kind": "Ancient inventions",
+        "readers": 47719,
+        "languages": 71
+      },
+      {
+        "title": "Spanish Empire",
+        "about": "Colonial empire between 1492 and 1976",
+        "kind": "Former empires",
+        "readers": 47388,
+        "languages": 97
+      },
+      {
+        "title": "Nile",
+        "about": "Major river in northeast Africa",
+        "kind": "Bronze Age civilizations",
+        "readers": 44284,
+        "languages": 229
+      },
+      {
+        "title": "Mississippi River",
+        "about": "Major river in the United States",
+        "kind": "Trade routes",
+        "readers": 44267,
+        "languages": 171
+      },
+      {
+        "title": "Manchukuo",
+        "about": "1932–1945 Japanese puppet state in northern China",
+        "kind": "Former empires",
+        "readers": 44002,
+        "languages": 78
+      },
+      {
+        "title": "Teotihuacan",
+        "about": "Ancient Mesoamerican city",
+        "kind": "Ancient cities",
+        "readers": 43566,
+        "languages": 69
+      },
+      {
+        "title": "Book of Revelation",
+        "about": "Last book of the New Testament",
+        "kind": "Archaeological sites in Turkey",
+        "readers": 43416,
+        "languages": 104
+      },
+      {
+        "title": "Rosetta Stone",
+        "about": "Egyptian stele with three versions of a 196 BC decree",
+        "kind": "Archaeological sites in Egypt",
+        "readers": 42618,
+        "languages": 98
+      },
+      {
+        "title": "First French Empire",
+        "about": "France under Napoleon Bonaparte from 1804 to 1815",
+        "kind": "Former empires",
+        "readers": 40872,
+        "languages": 89
+      },
+      {
+        "title": "Corsica",
+        "about": "Single Territorial Collectivity within France",
+        "kind": "World Heritage Sites in Italy",
+        "readers": 40710,
+        "languages": 158
+      },
+      {
+        "title": "Ancient Carthage",
+        "about": "Phoenician city-state",
+        "kind": "Former empires",
+        "readers": 40612,
+        "languages": 60
+      },
+      {
+        "title": "Library of Alexandria",
+        "about": "Library in ancient Alexandria, Egypt",
+        "kind": "Archaeological sites in Egypt",
+        "readers": 40585,
+        "languages": 88
+      },
+      {
+        "title": "Ancient Rome",
+        "about": "Roman civilisation from the 8th century BC to the 5th century AD",
+        "kind": "Former empires",
+        "readers": 40081,
+        "languages": 149
+      },
+      {
+        "title": "Suez Canal",
+        "about": "Artificial sea-level waterway in Egypt",
+        "kind": "Archaeological sites in Egypt",
+        "readers": 39353,
+        "languages": 169
+      },
+      {
+        "title": "Forbidden City",
+        "about": "Imperial palace complex in Beijing, China",
+        "kind": "World Heritage Sites in China",
+        "readers": 39279,
+        "languages": 100
+      },
+      {
+        "title": "Gallipoli campaign",
+        "about": "Military campaign during World War I",
+        "kind": "Caliphates",
+        "readers": 38529,
+        "languages": 73
+      },
+      {
+        "title": "Papal States",
+        "about": "Italian state from 756 to 1870",
+        "kind": "World Heritage Sites in Italy",
+        "readers": 37559,
+        "languages": 88
+      },
+      {
+        "title": "Leaning Tower of Pisa",
+        "about": "Bell tower in Pisa, Italy",
+        "kind": "World Heritage Sites in Italy",
+        "readers": 37471,
+        "languages": 114
+      },
+      {
+        "title": "Carolingian Empire",
+        "about": "Frankish empire in Europe (800–887)",
+        "kind": "Former empires",
+        "readers": 36858,
+        "languages": 66
+      },
+      {
+        "title": "Parthian Empire",
+        "about": "Iranian empire (247 BC – 224 AD)",
+        "kind": "Bronze Age civilizations",
+        "readers": 36778,
+        "languages": 98
+      },
+      {
+        "title": "Antisemitism",
+        "about": "Hostility, prejudice, or discrimination against Jews",
+        "kind": "Trade routes",
+        "readers": 36590,
+        "languages": 101
+      },
+      {
+        "title": "St. Peter's Basilica",
+        "about": "Roman Catholic basilica and landmark in Vatican City",
+        "kind": "World Heritage Sites in Italy",
+        "readers": 35697,
+        "languages": 130
+      },
+      {
+        "title": "Hadrian's Wall",
+        "about": "Defensive fortification in Roman Britain",
+        "kind": "Ancient Roman buildings and structures",
+        "readers": 35454,
+        "languages": 75
+      },
+      {
+        "title": "Lighthouse of Alexandria",
+        "about": "Ancient lighthouse in Egypt",
+        "kind": "Seven Wonders of the Ancient World",
+        "readers": 35296,
+        "languages": 93
+      },
+      {
+        "title": "Cancer",
+        "about": "Group of diseases involving cell growth",
+        "kind": "World Heritage Sites in Italy",
+        "readers": 35208,
+        "languages": 182
+      },
+      {
+        "title": "Tenochtitlan",
+        "about": "Mexican city-state (1325–1521)",
+        "kind": "Archaeological sites in Mexico",
+        "readers": 35097,
+        "languages": 85
+      },
+      {
+        "title": "Panathinaikos F.C.",
+        "about": "Greek association football club",
+        "kind": "Archaeological sites in Greece",
+        "readers": 34651,
+        "languages": 66
+      },
+      {
+        "title": "Crete",
+        "about": "Largest Greek island",
+        "kind": "Bronze Age civilizations",
+        "readers": 34607,
+        "languages": 133
+      },
+      {
+        "title": "Assyria",
+        "about": "Major Mesopotamian civilization",
+        "kind": "Bronze Age civilizations",
+        "readers": 33213,
+        "languages": 112
+      },
+      {
+        "title": "Maurya Empire",
+        "about": "Ancient Indian empire (c. 321–185 BCE)",
+        "kind": "Former empires",
+        "readers": 32855,
+        "languages": 92
+      },
+      {
+        "title": "Vijayanagara Empire",
+        "about": "Karnata Empire in southern India (1336–1646)",
+        "kind": "Former empires",
+        "readers": 32157,
+        "languages": 68
+      },
+      {
+        "title": "Antioch",
+        "about": "Hellenistic city, modern Antakya, Turkey",
+        "kind": "Ancient cities",
+        "readers": 31958,
+        "languages": 80
+      },
+      {
+        "title": "Egyptian pyramids",
+        "about": "Ancient masonry structures in Egypt",
+        "kind": "Archaeological sites in Egypt",
+        "readers": 30696,
+        "languages": 83
+      },
+      {
+        "title": "Ganges",
+        "about": "Major river in Asia",
+        "kind": "Bronze Age civilizations",
+        "readers": 30692,
+        "languages": 170
+      },
+      {
+        "title": "Bangladesh Liberation War",
+        "about": "1971 Bangladesh–Pakistan armed conflict",
+        "kind": "Trade routes",
+        "readers": 30119,
+        "languages": 63
+      },
+      {
+        "title": "Septuagint",
+        "about": "Greek translation of Hebrew scriptures",
+        "kind": "Archaeological sites in Egypt",
+        "readers": 29796,
+        "languages": 83
+      },
+      {
+        "title": "London Bridge",
+        "about": "1973 Thames road bridge in London",
+        "kind": "Ancient Roman buildings and structures",
+        "readers": 29335,
+        "languages": 76
+      },
+      {
+        "title": "Louvre",
+        "about": "Art museum in Paris, France",
+        "kind": "Bronze Age civilizations",
+        "readers": 29006,
+        "languages": 157
+      },
+      {
+        "title": "Code of Hammurabi",
+        "about": "Babylonian legal text",
+        "kind": "Archaeological sites in Iraq",
+        "readers": 28541,
+        "languages": 84
+      },
+      {
+        "title": "Peninsular War",
+        "about": "1807–1814 war against Napoleon in Iberia",
+        "kind": "Caliphates",
+        "readers": 28444,
+        "languages": 64
+      },
+      {
+        "title": "South Ossetia",
+        "about": "Partially recognised state in the South Caucasus",
+        "kind": "Caliphates",
+        "readers": 27742,
+        "languages": 162
+      },
+      {
+        "title": "Portuguese Empire",
+        "about": "Colonial empire between 1469 and 1999",
+        "kind": "Former empires",
+        "readers": 27727,
+        "languages": 86
+      },
+      {
+        "title": "Nineveh",
+        "about": "Ancient Assyrian city",
+        "kind": "Archaeological sites in Iraq",
+        "readers": 27628,
+        "languages": 83
+      },
+      {
+        "title": "Pharaoh",
+        "about": "Title of Ancient Egyptian rulers",
+        "kind": "Bronze Age civilizations",
+        "readers": 27600,
+        "languages": 127
+      },
+      {
+        "title": "Chandragupta Maurya",
+        "about": "Founder of the Maurya Empire (340–295 BCE)",
+        "kind": "Archaeological cultures of South Asia",
+        "readers": 27185,
+        "languages": 82
+      },
+      {
+        "title": "Macedonia (ancient kingdom)",
+        "about": "Ancient Greek kingdom in the southern Balkans",
+        "kind": "Former empires",
+        "readers": 26457,
+        "languages": 101
+      },
+      {
+        "title": "Kingdom of Kush",
+        "about": "Ancient kingdom in Nubia, Africa",
+        "kind": "Former empires",
+        "readers": 25883,
+        "languages": 62
+      },
+      {
+        "title": "Ur",
+        "about": "Ancient Mesopotamian city-state",
+        "kind": "Archaeological sites in Iraq",
+        "readers": 25327,
+        "languages": 83
+      },
+      {
+        "title": "Metropolitan Museum of Art",
+        "about": "Art museum in New York City",
+        "kind": "Bronze Age civilizations",
+        "readers": 24926,
+        "languages": 85
+      },
+      {
+        "title": "Mausoleum at Halicarnassus",
+        "about": "One of the Seven Wonders of the Ancient World",
+        "kind": "Seven Wonders of the Ancient World",
+        "readers": 24620,
+        "languages": 88
+      },
+      {
+        "title": "Red Sea",
+        "about": "Arm of the Indian Ocean between Asia and Africa",
+        "kind": "Archaeological sites in Egypt",
+        "readers": 23940,
+        "languages": 181
+      },
+      {
+        "title": "Mumtaz Mahal",
+        "about": "Empress of the Mughal Empire from 1628 to 1631",
+        "kind": "Mughal architecture",
+        "readers": 23860,
+        "languages": 68
+      },
+      {
+        "title": "Sinai Peninsula",
+        "about": "Peninsula in Egypt",
+        "kind": "Archaeological sites in Egypt",
+        "readers": 23529,
+        "languages": 120
+      },
+      {
+        "title": "Babylonia",
+        "about": "Ancient Amorite-Akkadian state in Mesopotamia",
+        "kind": "Former empires",
+        "readers": 23310,
+        "languages": 97
+      },
+      {
+        "title": "Alfred, Duke of Saxe-Coburg and Gotha",
+        "about": "Duke of Saxe-Coburg and Gotha from 1893 to 1900",
+        "kind": "Mausoleums",
+        "readers": 22970,
+        "languages": 39
+      },
+      {
+        "title": "Nazca lines",
+        "about": "Geoglyphs in the Nazca Desert, Peru",
+        "kind": "Archaeological sites in Peru",
+        "readers": 22005,
+        "languages": 66
+      },
+      {
+        "title": "Uruk",
+        "about": "Ancient city of Sumer and Babylonia",
+        "kind": "Archaeological sites in Iraq",
+        "readers": 21650,
+        "languages": 72
+      },
+      {
+        "title": "Ayurveda",
+        "about": "Pseudoscientific alternative medicine originating from India",
+        "kind": "Bronze Age civilizations",
+        "readers": 21215,
+        "languages": 87
+      },
+      {
+        "title": "Rhodes",
+        "about": "Island in Greece",
+        "kind": "Archaeological sites in Greece",
+        "readers": 21036,
+        "languages": 99
+      },
+      {
+        "title": "Gospel of John",
+        "about": "Book of the New Testament",
+        "kind": "Archaeological sites in Turkey",
+        "readers": 21010,
+        "languages": 118
+      },
+      {
+        "title": "Mount Etna",
+        "about": "Active volcano on the east coast of Sicily, Italy",
+        "kind": "World Heritage Sites in Italy",
+        "readers": 20464,
+        "languages": 114
+      },
+      {
+        "title": "Euclid",
+        "about": "Ancient Greek mathematician (fl. 300 BC)",
+        "kind": "Archaeological sites in Egypt",
+        "readers": 20446,
+        "languages": 169
+      },
+      {
+        "title": "Qutb Minar",
+        "about": "Minaret in the Mehrauli area of Delhi, India",
+        "kind": "World Heritage Sites in India",
+        "readers": 19866,
+        "languages": 71
+      },
+      {
+        "title": "Arjuna",
+        "about": "Hero of the Indian epic Mahabharata",
+        "kind": "Archaeological cultures of South Asia",
+        "readers": 19832,
+        "languages": 76
+      },
+      {
+        "title": "Memphis, Egypt",
+        "about": "Ancient capital of Inebu-hedj, Egypt",
+        "kind": "Archaeological sites in Egypt",
+        "readers": 19741,
+        "languages": 81
+      },
+      {
+        "title": "Giza pyramid complex",
+        "about": "Archaeological site near Cairo, Egypt",
+        "kind": "Archaeological sites in Egypt",
+        "readers": 19402,
+        "languages": 87
+      },
+      {
+        "title": "Ignatius of Antioch",
+        "about": "Patriarch of Antioch from 68 to 107",
+        "kind": "Ancient Roman buildings and structures",
+        "readers": 19273,
+        "languages": 64
+      },
+      {
+        "title": "Whore of Babylon",
+        "about": "Female figure and also place of evil mentioned in the Book of Revelation",
+        "kind": "Archaeological sites in Iraq",
+        "readers": 19206,
+        "languages": 30
+      },
+      {
+        "title": "Compass",
+        "about": "Instrument used for navigation and orientation",
+        "kind": "Ancient inventions",
+        "readers": 19105,
+        "languages": 123
+      },
+      {
+        "title": "French Revolutionary Wars",
+        "about": "1792–1802 wars",
+        "kind": "World Heritage Sites in Italy",
+        "readers": 18875,
+        "languages": 57
+      },
+      {
+        "title": "Chanakya",
+        "about": "Semi-legendary adviser of Chandragupta Maurya",
+        "kind": "Archaeological cultures of South Asia",
+        "readers": 17912,
+        "languages": 129
+      },
+      {
+        "title": "Mohenjo-daro",
+        "about": "Archaeological site in Sindh, Pakistan",
+        "kind": "Archaeological sites in Pakistan",
+        "readers": 17844,
+        "languages": 90
+      },
+      {
+        "title": "First Bulgarian Empire",
+        "about": "681–1018 state in Southeast Europe",
+        "kind": "Former empires",
+        "readers": 17637,
+        "languages": 69
+      },
+      {
+        "title": "Abu Simbel",
+        "about": "UNESCO World Heritage Site in southern Egypt",
+        "kind": "Archaeological sites in Egypt",
+        "readers": 17424,
+        "languages": 85
+      },
+      {
+        "title": "Ajanta Caves",
+        "about": "Buddhist cave monuments in Maharashtra, India",
+        "kind": "World Heritage Sites in India",
+        "readers": 17408,
+        "languages": 79
+      },
+      {
+        "title": "Red Fort",
+        "about": "Historical Mughal fort in Delhi, India",
+        "kind": "World Heritage Sites in India",
+        "readers": 17339,
+        "languages": 74
+      },
+      {
+        "title": "Karna",
+        "about": "Warrior in the epic Mahabharata",
+        "kind": "Archaeological cultures of South Asia",
+        "readers": 17208,
+        "languages": 40
+      },
+      {
+        "title": "Vyasa",
+        "about": "Ancient Indian Sage",
+        "kind": "Archaeological cultures of South Asia",
+        "readers": 17075,
+        "languages": 69
+      },
+      {
+        "title": "Valley of the Kings",
+        "about": "Necropolis in ancient Egypt",
+        "kind": "Archaeological sites in Egypt",
+        "readers": 16624,
+        "languages": 80
+      },
+      {
+        "title": "Indus River",
+        "about": "River in Asia",
+        "kind": "Archaeological cultures of South Asia",
+        "readers": 16068,
+        "languages": 154
+      },
+      {
+        "title": "Wheel",
+        "about": "Circular component rotating on an axle",
+        "kind": "Ancient inventions",
+        "readers": 15580,
+        "languages": 165
+      },
+      {
+        "title": "Cotton gin",
+        "about": "Machine that separates cotton from seeds",
+        "kind": "Ancient inventions",
+        "readers": 15143,
+        "languages": 36
+      },
+      {
+        "title": "Almohad Caliphate",
+        "about": "1121–1269 Berber empire in North Africa and Iberia",
+        "kind": "Caliphates",
+        "readers": 15032,
+        "languages": 46
+      },
+      {
+        "title": "Smyrna",
+        "about": "Ancient Greek city, currently İzmir, Turkey",
+        "kind": "Archaeological sites in Turkey",
+        "readers": 14923,
+        "languages": 29
+      },
+      {
+        "title": "Khajuraho Group of Monuments",
+        "about": "Historic temples in Madhya Pradesh, India",
+        "kind": "World Heritage Sites in India",
+        "readers": 14549,
+        "languages": 29
+      },
+      {
+        "title": "Latin Empire",
+        "about": "Crusader state that replaced the Byzantine Empire from 1204–1261",
+        "kind": "Former empires",
+        "readers": 14475,
+        "languages": 79
+      },
+      {
+        "title": "Athanasius of Alexandria",
+        "about": "Pope of Alexandria from 328 to 373",
+        "kind": "Archaeological sites in Egypt",
+        "readers": 14435,
+        "languages": 68
+      },
+      {
+        "title": "Pergamon Altar",
+        "about": "Ancient Greek building from Pergamon, now in Berlin",
+        "kind": "Seven Wonders of the Ancient World",
+        "readers": 14409,
+        "languages": 35
+      },
+      {
+        "title": "Chhatrapati Shivaji Terminus",
+        "about": "Historic terminal train station in Mumbai, India",
+        "kind": "World Heritage Sites in India",
+        "readers": 14400,
+        "languages": 52
+      },
+      {
+        "title": "Ellora Caves",
+        "about": "Ancient cave temples in Maharashtra, India",
+        "kind": "World Heritage Sites in India",
+        "readers": 13462,
+        "languages": 72
+      },
+      {
+        "title": "Liquor",
+        "about": "Alcoholic drink produced by distillation",
+        "kind": "Ancient inventions",
+        "readers": 13371,
+        "languages": 69
+      },
+      {
+        "title": "Thebes, Egypt",
+        "about": "Ancient Egyptian city",
+        "kind": "Archaeological sites in Egypt",
+        "readers": 13310,
+        "languages": 79
+      },
+      {
+        "title": "Herculaneum",
+        "about": "Roman town destroyed by eruption of Mount Vesuvius",
+        "kind": "World Heritage Sites in Italy",
+        "readers": 12962,
+        "languages": 65
+      },
+      {
+        "title": "Western Ghats",
+        "about": "Mountain range along the western coast of India",
+        "kind": "World Heritage Sites in India",
+        "readers": 12916,
+        "languages": 80
+      },
+      {
+        "title": "Taklamakan Desert",
+        "about": "Desert in Xinjiang, China",
+        "kind": "World Heritage Sites in China",
+        "readers": 12892,
+        "languages": 90
+      },
+      {
+        "title": "Sundarbans",
+        "about": "Bengali mangrove forest",
+        "kind": "World Heritage Sites in India",
+        "readers": 12535,
+        "languages": 72
+      },
+      {
+        "title": "Mausoleum",
+        "about": "Burial chamber of a deceased person",
+        "kind": "Mausoleums",
+        "readers": 12087,
+        "languages": 78
+      },
+      {
+        "title": "Ctesiphon",
+        "about": "Ancient city in present-day Iraq",
+        "kind": "Archaeological sites in Iraq",
+        "readers": 12070,
+        "languages": 73
+      },
+      {
+        "title": "Chaldea",
+        "about": "Small Semitic nation of ancient Mesopotamia",
+        "kind": "Archaeological sites in Iraq",
+        "readers": 11884,
+        "languages": 57
+      },
+      {
+        "title": "Vedic period",
+        "about": "Ancient South Asian historical period",
+        "kind": "Archaeological cultures of South Asia",
+        "readers": 11850,
+        "languages": 64
+      },
+      {
+        "title": "2004 Summer Olympics",
+        "about": "Multi-sport event in Athens, Greece",
+        "kind": "Archaeological sites in Greece",
+        "readers": 11617,
+        "languages": 89
+      },
+      {
+        "title": "Italian Empire",
+        "about": "Colonial empire based in Italy (1882-1943)",
+        "kind": "Former empires",
+        "readers": 11324,
+        "languages": 51
+      },
+      {
+        "title": "Tian Shan",
+        "about": "System of mountain ranges in Central Asia",
+        "kind": "World Heritage Sites in China",
+        "readers": 11186,
+        "languages": 98
+      },
+      {
+        "title": "Messina",
+        "about": "Comune in Sicily, Italy",
+        "kind": "Archaeological sites in Greece",
+        "readers": 11173,
+        "languages": 117
+      },
+      {
+        "title": "Chittor Fort",
+        "about": "Historic fort in Rajasthan, India",
+        "kind": "World Heritage Sites in India",
+        "readers": 11126,
+        "languages": 28
+      },
+      {
+        "title": "Roman Forum",
+        "about": "Ancient Roman centre of Rome, Italy",
+        "kind": "Ancient Roman buildings and structures",
+        "readers": 11020,
+        "languages": 67
+      },
+      {
+        "title": "Matera",
+        "about": "Comune in Basilicata, Italy",
+        "kind": "World Heritage Sites in Italy",
+        "readers": 10948,
+        "languages": 89
+      },
+      {
+        "title": "Hampi",
+        "about": "Ancient and medieval monuments, a UNESCO World Heritage Site in Karnataka, India",
+        "kind": "World Heritage Sites in India",
+        "readers": 10850,
+        "languages": 68
+      },
+      {
+        "title": "Nalanda mahavihara",
+        "about": "Buddhist monastery and centre of learning in India",
+        "kind": "World Heritage Sites in India",
+        "readers": 10755,
+        "languages": 70
+      },
+      {
+        "title": "Grand Canal (China)",
+        "about": "System of interconnected canals",
+        "kind": "World Heritage Sites in China",
+        "readers": 10669,
+        "languages": 65
+      },
+      {
+        "title": "Appian Way",
+        "about": "Ancient Roman road",
+        "kind": "World Heritage Sites in Italy",
+        "readers": 10645,
+        "languages": 58
+      },
+      {
+        "title": "Tax",
+        "about": "Compulsory contribution to state revenue",
+        "kind": "Bronze Age civilizations",
+        "readers": 10634,
+        "languages": 146
+      },
+      {
+        "title": "Siena",
+        "about": "Comune in Tuscany, Italy",
+        "kind": "World Heritage Sites in Italy",
+        "readers": 10611,
+        "languages": 111
+      },
+      {
+        "title": "Tragedy",
+        "about": "Genre of drama based on human suffering",
+        "kind": "Ancient inventions",
+        "readers": 10439,
+        "languages": 98
+      },
+      {
+        "title": "Toilet",
+        "about": "Hardware for human waste disposal",
+        "kind": "Ancient inventions",
+        "readers": 9969,
+        "languages": 107
+      },
+      {
+        "title": "Kingdom of Georgia",
+        "about": "State in the Caucasus from 1008 to 1490",
+        "kind": "Former empires",
+        "readers": 9899,
+        "languages": 53
+      },
+      {
+        "title": "Amber Fort",
+        "about": "World Heritage Site in India",
+        "kind": "World Heritage Sites in India",
+        "readers": 9699,
+        "languages": 44
+      },
+      {
+        "title": "Susa",
+        "about": "Ancient city in Iran",
+        "kind": "Archaeological sites in Iran",
+        "readers": 9633,
+        "languages": 78
+      },
+      {
+        "title": "Greenpeace",
+        "about": "International non-governmental environmental organization",
+        "kind": "Archaeological sites in Peru",
+        "readers": 9572,
+        "languages": 87
+      },
+      {
+        "title": "Classics",
+        "about": "Study of classical antiquity",
+        "kind": "World Heritage Sites in Italy",
+        "readers": 9552,
+        "languages": 50
+      },
+      {
+        "title": "Oracle bone script",
+        "about": "Ancient form of written Chinese",
+        "kind": "World Heritage Sites in China",
+        "readers": 9424,
+        "languages": 42
+      },
+      {
+        "title": "Sanchi Stupa",
+        "about": "Buddhist complex in Madhya Pradesh, India",
+        "kind": "World Heritage Sites in India",
+        "readers": 9399,
+        "languages": 52
+      },
+      {
+        "title": "Santa Maria Maggiore",
+        "about": "Rome Catholic basilica and landmark in Rome, Italy",
+        "kind": "World Heritage Sites in Italy",
+        "readers": 9379,
+        "languages": 53
+      },
+      {
+        "title": "Distillation",
+        "about": "Method of separating mixtures",
+        "kind": "Ancient inventions",
+        "readers": 9267,
+        "languages": 86
+      },
+      {
+        "title": "Agra Fort",
+        "about": "Historical Mughal fort in India",
+        "kind": "World Heritage Sites in India",
+        "readers": 9243,
+        "languages": 76
+      },
+      {
+        "title": "Harran",
+        "about": "Ancient city in Upper Mesopotamia",
+        "kind": "Archaeological sites in Turkey",
+        "readers": 9163,
+        "languages": 61
+      },
+      {
+        "title": "Bhima",
+        "about": "Second Pandava in the Indian epic Mahabharata",
+        "kind": "Archaeological cultures of South Asia",
+        "readers": 9097,
+        "languages": 45
+      },
+      {
+        "title": "Serbian Empire",
+        "about": "Empire in Southeastern Europe (1346–1371)",
+        "kind": "Former empires",
+        "readers": 8858,
+        "languages": 43
+      },
+      {
+        "title": "1896 Summer Olympics",
+        "about": "Multi-sport event in Athens, Greece",
+        "kind": "Archaeological sites in Greece",
+        "readers": 8524,
+        "languages": 96
+      },
+      {
+        "title": "Harappa",
+        "about": "Archaeological site in Punjab, Pakistan",
+        "kind": "Archaeological sites in Pakistan",
+        "readers": 8368,
+        "languages": 73
+      },
+      {
+        "title": "Sabbath",
+        "about": "Day set aside for rest and worship",
+        "kind": "Archaeological sites in Iraq",
+        "readers": 8302,
+        "languages": 26
+      },
+      {
+        "title": "Sundial",
+        "about": "Time-telling device",
+        "kind": "Ancient inventions",
+        "readers": 8138,
+        "languages": 86
+      },
+      {
+        "title": "Humayun's tomb",
+        "about": "Mausoleum in Delhi, India",
+        "kind": "World Heritage Sites in India",
+        "readers": 7953,
+        "languages": 68
+      },
+      {
+        "title": "Dholavira",
+        "about": "Indus Valley Civilisation site in Gujarat, India",
+        "kind": "World Heritage Sites in India",
+        "readers": 7815,
+        "languages": 44
+      },
+      {
+        "title": "Census",
+        "about": "Compilation of information about a given population",
+        "kind": "World Heritage Sites in Italy",
+        "readers": 7695,
+        "languages": 108
+      },
+      {
+        "title": "March of the Volunteers",
+        "about": "National anthem of China",
+        "kind": "World Heritage Sites in China",
+        "readers": 7688,
+        "languages": 80
+      },
+      {
+        "title": "Mahdist State",
+        "about": "1885–1899 Sudanese state",
+        "kind": "Caliphates",
+        "readers": 7683,
+        "languages": 20
+      },
+      {
+        "title": "Grant's Tomb",
+        "about": "Mausoleum in Manhattan, New York",
+        "kind": "Archaeological sites in Iran",
+        "readers": 7676,
+        "languages": 16
+      },
+      {
+        "title": "Elephanta Caves",
+        "about": "Collection of cave temples in Maharashtra, India",
+        "kind": "World Heritage Sites in India",
+        "readers": 7676,
+        "languages": 54
+      },
+      {
+        "title": "Armillary sphere",
+        "about": "Model of objects in the sky consisting of a framework of rings",
+        "kind": "Ancient inventions",
+        "readers": 7640,
+        "languages": 49
+      },
+      {
+        "title": "Crane (machine)",
+        "about": "Type of machine",
+        "kind": "Ancient inventions",
+        "readers": 7538,
+        "languages": 73
+      },
+      {
+        "title": "Eridu",
+        "about": "Archaeological site in Iraq",
+        "kind": "Archaeological sites in Iraq",
+        "readers": 7481,
+        "languages": 52
+      },
+      {
+        "title": "Bengal Sultanate",
+        "about": "1352–1576 kingdom in Bengal",
+        "kind": "Former empires",
+        "readers": 7259,
+        "languages": 31
+      },
+      {
+        "title": "Lucian",
+        "about": "2nd-century Syrian satirist and rhetorician",
+        "kind": "Archaeological sites in Greece",
+        "readers": 7254,
+        "languages": 74
+      },
+      {
+        "title": "Uruk period",
+        "about": "Archaeological culture of Mesopotamia",
+        "kind": "Archaeological sites in Iraq",
+        "readers": 7213,
+        "languages": 39
+      },
+      {
+        "title": "Edessa",
+        "about": "Ancient city – now Urfa or Şanlıurfa, Turkey",
+        "kind": "Archaeological sites in Turkey",
+        "readers": 7122,
+        "languages": 41
+      },
+      {
+        "title": "Vicenza",
+        "about": "Comune in Veneto, Italy",
+        "kind": "World Heritage Sites in Italy",
+        "readers": 7009,
+        "languages": 97
+      },
+      {
+        "title": "Orrery",
+        "about": "Mechanical model of the Solar System",
+        "kind": "Ancient inventions",
+        "readers": 6917,
+        "languages": 21
+      },
+      {
+        "title": "Ferrara",
+        "about": "Comune in Emilia-Romagna, Italy",
+        "kind": "World Heritage Sites in Italy",
+        "readers": 6890,
+        "languages": 101
+      },
+      {
+        "title": "Mogao Caves",
+        "about": "Caves near Dunhuang City, Gansu, China",
+        "kind": "World Heritage Sites in China",
+        "readers": 6876,
+        "languages": 64
+      },
+      {
+        "title": "Sardis",
+        "about": "Ancient city in Turkey",
+        "kind": "Archaeological sites in Iran",
+        "readers": 6854,
+        "languages": 56
+      },
+      {
+        "title": "Spice trade",
+        "about": "Historic international commerce",
+        "kind": "Trade routes",
+        "readers": 6772,
+        "languages": 33
+      },
+      {
+        "title": "Pāṇini",
+        "about": "Ancient Sanskrit grammarian",
+        "kind": "Archaeological cultures of South Asia",
+        "readers": 6738,
+        "languages": 72
+      },
+      {
+        "title": "Mehrgarh",
+        "about": "Neolithic archaeological site in Balochistan, Pakistan",
+        "kind": "Archaeological sites in Pakistan",
+        "readers": 6735,
+        "languages": 51
+      },
+      {
+        "title": "Sanssouci",
+        "about": "Historical building in Potsdam, Germany",
+        "kind": "Castles in Germany",
+        "readers": 6735,
+        "languages": 50
+      },
+      {
+        "title": "Antibes",
+        "about": "Commune in Provence-Alpes-Côte d'Azur, France",
+        "kind": "Archaeological sites in Iran",
+        "readers": 6692,
+        "languages": 90
+      },
+      {
+        "title": "Chios",
+        "about": "Island in Greece",
+        "kind": "Archaeological sites in Greece",
+        "readers": 6686,
+        "languages": 72
+      },
+      {
+        "title": "Vending machine",
+        "about": "Machine which dispenses products to customers",
+        "kind": "Ancient inventions",
+        "readers": 6632,
+        "languages": 50
+      },
+      {
+        "title": "Palenque",
+        "about": "Ancient Maya city-state in Chiapas, Mexico",
+        "kind": "Archaeological sites in Mexico",
+        "readers": 6590,
+        "languages": 58
+      },
+      {
+        "title": "Paradise",
+        "about": "Place of exceptional happiness, delight, and bliss",
+        "kind": "Archaeological sites in Iraq",
+        "readers": 6558,
+        "languages": 79
+      },
+      {
+        "title": "Banknote",
+        "about": "Paper money issued by a bank",
+        "kind": "Ancient inventions",
+        "readers": 6556,
+        "languages": 97
+      },
+      {
+        "title": "Xochimilco",
+        "about": "Borough in Mexico City, Mexico",
+        "kind": "Archaeological sites in Mexico",
+        "readers": 6519,
+        "languages": 49
+      },
+      {
+        "title": "Pachacuti",
+        "about": "Sapa Inca of the Inca Empire",
+        "kind": "Archaeological sites in Peru",
+        "readers": 6488,
+        "languages": 44
+      },
+      {
+        "title": "Food and Agriculture Organization",
+        "about": "Specialized agency of the United Nations",
+        "kind": "World Heritage Sites in Italy",
+        "readers": 6478,
+        "languages": 96
+      },
+      {
+        "title": "Italian Football Federation",
+        "about": "Governing body of association football in Italy",
+        "kind": "World Heritage Sites in Italy",
+        "readers": 6153,
+        "languages": 58
+      },
+      {
+        "title": "Bactria–Margiana Archaeological Complex",
+        "about": "c. 2250–1700 BC Central Asian archaeological culture",
+        "kind": "Archaeological cultures of South Asia",
+        "readers": 6133,
+        "languages": 37
+      },
+      {
+        "title": "Cyril of Alexandria",
+        "about": "Patriarch of Alexandria from 412 to 444",
+        "kind": "Archaeological sites in Egypt",
+        "readers": 6122,
+        "languages": 60
+      },
+      {
+        "title": "Behistun inscription",
+        "about": "Ancient multilingual stone inscription in Iran",
+        "kind": "Archaeological sites in Iran",
+        "readers": 6096,
+        "languages": 67
+      },
+      {
+        "title": "Crescent",
+        "about": "Symbol of a lunar phase",
+        "kind": "Archaeological sites in Iraq",
+        "readers": 6066,
+        "languages": 46
+      },
+      {
+        "title": "Egyptian revolution of 1952",
+        "about": "Military overthrow of King Farouk",
+        "kind": "Archaeological sites in Egypt",
+        "readers": 6047,
+        "languages": 48
+      },
+      {
+        "title": "Greco-Buddhism",
+        "about": "Cultural syncretism in Central and South Asia in antiquity",
+        "kind": "Archaeological cultures of South Asia",
+        "readers": 6027,
+        "languages": 32
+      },
+      {
+        "title": "Samos",
+        "about": "Greek island in the eastern Aegean Sea",
+        "kind": "Archaeological sites in Greece",
+        "readers": 6017,
+        "languages": 71
+      },
+      {
+        "title": "Assur",
+        "about": "Former Assyrian capital, now archaeological site in Iraq",
+        "kind": "Archaeological sites in Iraq",
+        "readers": 5965,
+        "languages": 77
+      },
+      {
+        "title": "Jiuzhaigou",
+        "about": "Nature reserve and national park in Sichuan, China",
+        "kind": "World Heritage Sites in China",
+        "readers": 5847,
+        "languages": 53
+      },
+      {
+        "title": "Port Said",
+        "about": "Egyptian city on the northern end of the Suez Canal",
+        "kind": "Archaeological sites in Egypt",
+        "readers": 5822,
+        "languages": 81
+      },
+      {
+        "title": "Mount Tai",
+        "about": "Mountain in Shandong, China",
+        "kind": "World Heritage Sites in China",
+        "readers": 5759,
+        "languages": 63
+      },
+      {
+        "title": "El Mirador",
+        "about": "Pre-Columbian Maya settlement",
+        "kind": "Maya sites",
+        "readers": 5558,
+        "languages": 23
+      },
+      {
+        "title": "Nimrud",
+        "about": "Ancient Assyrian city",
+        "kind": "Archaeological sites in Iraq",
+        "readers": 5488,
+        "languages": 60
+      },
+      {
+        "title": "Heidelberg Castle",
+        "about": "Ruin in Heidelberg, Baden-Württemberg, Germany",
+        "kind": "Castles in Germany",
+        "readers": 5277,
+        "languages": 38
+      },
+      {
+        "title": "Ani",
+        "about": "Medieval Armenian city",
+        "kind": "Archaeological sites in Turkey",
+        "readers": 5252,
+        "languages": 55
+      },
+      {
+        "title": "Water wheel",
+        "about": "Machine powered by flowing or falling water",
+        "kind": "Ancient inventions",
+        "readers": 5236,
+        "languages": 52
+      },
+      {
+        "title": "Escapement",
+        "about": "Mechanism for regulating the speed of clocks",
+        "kind": "Ancient inventions",
+        "readers": 5235,
+        "languages": 28
+      },
+      {
+        "title": "Elephantine",
+        "about": "Island in the Nile",
+        "kind": "Archaeological sites in Egypt",
+        "readers": 5078,
+        "languages": 49
+      },
+      {
+        "title": "Santiniketan",
+        "about": "UNESCO heritage site in West Bengal, India",
+        "kind": "World Heritage Sites in India",
+        "readers": 5054,
+        "languages": 39
+      },
+      {
+        "title": "Kʼinich Janaabʼ Pakal",
+        "about": "Ajaw of Palenque from 615 to 683",
+        "kind": "Archaeological sites in Mexico",
+        "readers": 5019,
+        "languages": 32
+      },
+      {
+        "title": "Pattadakal",
+        "about": "World Heritage site with 7th- and 8th-century temples in India",
+        "kind": "World Heritage Sites in India",
+        "readers": 4989,
+        "languages": 46
+      },
+      {
+        "title": "Archimedes' screw",
+        "about": "Hydraulic machine",
+        "kind": "Ancient inventions",
+        "readers": 4949,
+        "languages": 65
+      },
+      {
+        "title": "Greco-Buddhist art",
+        "about": "Artistic syncretism between Classical Greece and Buddhist India",
+        "kind": "Archaeological cultures of South Asia",
+        "readers": 4884,
+        "languages": 32
+      },
+      {
+        "title": "1960 Summer Olympics",
+        "about": "Multi-sport event in Rome, Italy",
+        "kind": "World Heritage Sites in Italy",
+        "readers": 4863,
+        "languages": 81
+      },
+      {
+        "title": "Castra",
+        "about": "Roman term for a fortified military base",
+        "kind": "Ancient Roman buildings and structures",
+        "readers": 4816,
+        "languages": 40
+      },
+      {
+        "title": "Corinthian order",
+        "about": "Order of classical architecture",
+        "kind": "Archaeological sites in Greece",
+        "readers": 4750,
+        "languages": 53
+      },
+      {
+        "title": "Dujiangyan",
+        "about": "Ancient irrigation system in Sichuan, China",
+        "kind": "World Heritage Sites in China",
+        "readers": 4728,
+        "languages": 37
+      },
+      {
+        "title": "Fujian tulou",
+        "about": "Chinese rural dwellings",
+        "kind": "World Heritage Sites in China",
+        "readers": 4726,
+        "languages": 37
+      },
+      {
+        "title": "Trans-Saharan trade",
+        "about": "Trade between sub-Saharan Africa and North Africa",
+        "kind": "Trade routes",
+        "readers": 4541,
+        "languages": 47
+      },
+      {
+        "title": "Lahore Fort",
+        "about": "Citadel in Lahore, Pakistan",
+        "kind": "Archaeological sites in Pakistan",
+        "readers": 4465,
+        "languages": 49
+      },
+      {
+        "title": "Toothbrush",
+        "about": "Oral hygiene tool",
+        "kind": "Ancient inventions",
+        "readers": 4411,
+        "languages": 88
+      },
+      {
+        "title": "Kish (Sumer)",
+        "about": "Ancient Sumerian city",
+        "kind": "Archaeological sites in Iraq",
+        "readers": 4396,
+        "languages": 56
+      },
+      {
+        "title": "Darjeeling Himalayan Railway",
+        "about": "Narrow gauge mountain railway in north India",
+        "kind": "World Heritage Sites in India",
+        "readers": 4326,
+        "languages": 35
+      },
+      {
+        "title": "Pump",
+        "about": "Device that imparts energy to fluids by mechanical action",
+        "kind": "Ancient inventions",
+        "readers": 4282,
+        "languages": 75
+      },
+      {
+        "title": "West Lake",
+        "about": "Lake in Hangzhou, China",
+        "kind": "World Heritage Sites in China",
+        "readers": 4180,
+        "languages": 56
+      },
+      {
+        "title": "National Palace (Mexico)",
+        "about": "Palace in Mexico City",
+        "kind": "Archaeological sites in Mexico",
+        "readers": 4149,
+        "languages": 30
+      },
+      {
+        "title": "Western Chalukya Empire",
+        "about": "Empire in western Deccan, South India (957–1184)",
+        "kind": "Former empires",
+        "readers": 4084,
+        "languages": 25
+      },
+      {
+        "title": "Copán",
+        "about": "Maya archaeological site in western Honduras",
+        "kind": "Maya sites",
+        "readers": 4072,
+        "languages": 54
+      },
+      {
+        "title": "China–Pakistan Economic Corridor",
+        "about": "Network of infrastructure projects",
+        "kind": "Trade routes",
+        "readers": 4021,
+        "languages": 25
+      },
+      {
+        "title": "Nippur",
+        "about": "Archaeological site in Iraq",
+        "kind": "Archaeological sites in Iraq",
+        "readers": 4017,
+        "languages": 66
+      },
+      {
+        "title": "Hadrian's Villa",
+        "about": "Archaeological complex in Tivoli, Italy",
+        "kind": "World Heritage Sites in Italy",
+        "readers": 3949,
+        "languages": 48
+      },
+      {
+        "title": "Along the River During the Qingming Festival",
+        "about": "Painting attributed to Zhang Zeduan",
+        "kind": "World Heritage Sites in China",
+        "readers": 3936,
+        "languages": 27
+      },
+      {
+        "title": "Watermill",
+        "about": "Structure that uses a water wheel or turbine",
+        "kind": "Ancient inventions",
+        "readers": 3933,
+        "languages": 67
+      },
+      {
+        "title": "Meroë",
+        "about": "Ancient city along the eastern bank of the Nile River in Northern Sudan",
+        "kind": "Ancient cities",
+        "readers": 3927,
+        "languages": 61
+      },
+      {
+        "title": "Glassblowing",
+        "about": "Technique for forming glass",
+        "kind": "Ancient inventions",
+        "readers": 3905,
+        "languages": 25
+      },
+      {
+        "title": "Shanidar Cave",
+        "about": "Iraqi- Kurdish site of Neanderthal remains",
+        "kind": "Archaeological sites in Iraq",
+        "readers": 3878,
+        "languages": 40
+      },
+      {
+        "title": "Lagash",
+        "about": "Ancient Mesopotamian city state",
+        "kind": "Archaeological sites in Iraq",
+        "readers": 3796,
+        "languages": 58
+      },
+      {
+        "title": "Byzantine calendar",
+        "about": "Orthodox calendar used c. 691–1728",
+        "kind": "Archaeological sites in Egypt",
+        "readers": 3639,
+        "languages": 46
+      },
+      {
+        "title": "Rakhigarhi",
+        "about": "Archaeological site in Haryana, India",
+        "kind": "Archaeological sites in Pakistan",
+        "readers": 3616,
+        "languages": 23
+      },
+      {
+        "title": "Chapultepec",
+        "about": "Urban park in Mexico City",
+        "kind": "Archaeological sites in Mexico",
+        "readers": 3447,
+        "languages": 22
+      },
+      {
+        "title": "Ray, Iran",
+        "about": "Neighborhood in Tehran province, Iran",
+        "kind": "Archaeological sites in Iran",
+        "readers": 3395,
+        "languages": 50
+      },
+      {
+        "title": "Egyptology",
+        "about": "Scientific study of ancient Egypt",
+        "kind": "Bronze Age civilizations",
+        "readers": 3353,
+        "languages": 78
+      },
+      {
+        "title": "Trade route",
+        "about": "Path used to transport goods",
+        "kind": "Trade routes",
+        "readers": 3326,
+        "languages": 41
+      },
+      {
+        "title": "Central heating",
+        "about": "Type of heating system",
+        "kind": "Seven Wonders of the Ancient World",
+        "readers": 3314,
+        "languages": 34
+      },
+      {
+        "title": "Pericles, Prince of Tyre",
+        "about": "Play written in part by William Shakespeare",
+        "kind": "Seven Wonders of the Ancient World",
+        "readers": 3261,
+        "languages": 27
+      },
+      {
+        "title": "Limes (Roman Empire)",
+        "about": "Frontier and border defences of the Roman Empire",
+        "kind": "Ancient Roman buildings and structures",
+        "readers": 3185,
+        "languages": 55
+      },
+      {
+        "title": "Aṅgulimāla",
+        "about": "Important figure in early Buddhism",
+        "kind": "Archaeological cultures of South Asia",
+        "readers": 3172,
+        "languages": 22
+      },
+      {
+        "title": "Aihole",
+        "about": "Historic site in Karnataka, India",
+        "kind": "Forts in India",
+        "readers": 3165,
+        "languages": 24
+      },
+      {
+        "title": "Maritime Silk Road",
+        "about": "Ancient and medieval maritime trade route",
+        "kind": "Trade routes",
+        "readers": 3143,
+        "languages": 21
+      },
+      {
+        "title": "Pārśvanātha",
+        "about": "23rd Tirthankara in Jainism",
+        "kind": "Archaeological cultures of South Asia",
+        "readers": 3106,
+        "languages": 24
+      },
+      {
+        "title": "Kharg Island",
+        "about": "Iranian island in Persian Gulf",
+        "kind": "Archaeological sites in Iran",
+        "readers": 3053,
+        "languages": 54
+      },
+      {
+        "title": "Mausolus",
+        "about": "Satrap of Caria from 377 BCE to 353 BCE",
+        "kind": "Seven Wonders of the Ancient World",
+        "readers": 2991,
+        "languages": 39
+      },
+      {
+        "title": "International North–South Transport Corridor",
+        "about": "International freight corridor, Moscow to Mumbai",
+        "kind": "Trade routes",
+        "readers": 2935,
+        "languages": 17
+      },
+      {
+        "title": "Grid plan",
+        "about": "Urban plan in which city streets form a grid",
+        "kind": "Archaeological sites in Pakistan",
+        "readers": 2773,
+        "languages": 31
+      },
+      {
+        "title": "Sir John Soane's Museum",
+        "about": "Museum and former home of John Soane",
+        "kind": "Seven Wonders of the Ancient World",
+        "readers": 2757,
+        "languages": 22
+      },
+      {
+        "title": "Inca road system",
+        "about": "Transportation system of the Inca empire",
+        "kind": "Archaeological sites in Peru",
+        "readers": 2727,
+        "languages": 49
+      },
+      {
+        "title": "Fountain",
+        "about": "Decorative structure that jets water",
+        "kind": "Archaeological sites in Iraq",
+        "readers": 2692,
+        "languages": 80
+      },
+      {
+        "title": "Coba",
+        "about": "Pre-Columbian Maya site in the northeastern Yucatán peninsula",
+        "kind": "Archaeological sites in Mexico",
+        "readers": 2615,
+        "languages": 27
+      },
+      {
+        "title": "Rhaetian Railway",
+        "about": "Swiss transport company",
+        "kind": "World Heritage Sites in Italy",
+        "readers": 2557,
+        "languages": 38
+      },
+      {
+        "title": "Gwadar Port",
+        "about": "Deep-water seaport in Balochistan, Pakistan",
+        "kind": "Trade routes",
+        "readers": 2523,
+        "languages": 20
+      }
+    ],
+    "mystery-unsolved": [],
+    "science-universe": [],
+    "real-stories-events": [],
+    "business-billionaires": [],
+    "hidden-world-geography": []
+  },
+  "collected": {
+    "history-civilizations": "2026-12-25T19:54:03.985258+00:00"
+  }
+}
