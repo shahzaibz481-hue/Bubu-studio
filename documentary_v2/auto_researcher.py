@@ -123,17 +123,38 @@ def _extract_timeline_points(text: str, fallback_title: str) -> list[tuple[int, 
     return []
 
 
-def translate_text_free(text: str, target_lang: str, timeout: int = 8) -> str | None:
+def translate_text_free(text: str, target_lang: str, timeout: int = 15) -> str | None:
+    """Translate short narration chunks using free public endpoints, with fallback.
+
+    MyMemory's anonymous daily quota is frequently exhausted in CI. The previous
+    implementation returned None immediately, leaving Urdu/ Hindi chapters empty.
+    Google Translate's public web endpoint is tried as a no-key fallback.
+    """
     if not text.strip():
         return None
+    query = text[:450]
+    # First try MyMemory, but never let its quota warning block the fallback.
     try:
-        params = urllib.parse.urlencode({"q": text[:450], "langpair": f"en|{target_lang}"})
+        params = urllib.parse.urlencode({"q": query, "langpair": f"en|{target_lang}"})
         data = _http_get_json(f"https://api.mymemory.translated.net/get?{params}", timeout=timeout)
         translated = str(data.get("responseData", {}).get("translatedText", "")).strip()
         if translated and "MYMEMORY WARNING" not in translated.upper():
             return translated
-    except Exception:
-        return None
+    except Exception as exc:
+        print(f"[research] MyMemory {target_lang} translation unavailable; trying fallback: {exc}")
+    try:
+        params = urllib.parse.urlencode({
+            "client": "gtx", "sl": "en", "tl": target_lang, "dt": "t", "q": query
+        })
+        data = _http_get_json(f"https://translate.googleapis.com/translate_a/single?{params}", timeout=timeout)
+        translated = "".join(
+            str(segment[0]) for segment in data[0]
+            if isinstance(segment, list) and segment and segment[0]
+        ).strip()
+        if translated:
+            return translated
+    except Exception as exc:
+        print(f"[research] Google fallback {target_lang} translation failed: {exc}")
     return None
 
 
@@ -158,7 +179,7 @@ def build_topic_pack_from_article(article: dict[str, Any], category_slug: str, *
             current = candidate
     if current:
         chunks.append(current)
-    chunks = [x for x in chunks if len(x) >= 220]
+    chunks = [x for x in chunks if len(x) >= 250]
     if len(chunks) < 16:
         print(f"[research] Rejected {article.get('title', 'unknown')}: only {len(chunks)} substantive narration sections (need 16).")
         return None
