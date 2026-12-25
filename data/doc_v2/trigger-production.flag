@@ -9,3 +9,4 @@ Final retry after 26-test pass: source-backed longform, 3D category scenes, 20 v
 Retry after os import fix (commit 8a9c35d): full longform and Shorts integration run.
 
 Retry after narration-sized research chapter fix (commit afb22cd): run strict research, full Blender documentary and review-only Shorts pipeline.
+Retry after preserving full narration-length sections (commit b80e379): minimum 16 chapters, 30s scene targets, strict voiceover gate.
