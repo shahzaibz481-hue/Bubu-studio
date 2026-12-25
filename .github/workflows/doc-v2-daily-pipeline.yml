@@ -53,10 +53,89 @@ jobs:
           name: doc-v2-ready-${{ github.run_id }}
           path: data/doc_v2/runs/
           retention-days: 30
+      - name: Prepare review release metadata
+        id: review
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          q = Path("data/doc_v2/review_queue.json")
+          rows = json.loads(q.read_text(encoding="utf-8"))
+          if not rows:
+              raise SystemExit("Review queue is empty.")
+          item = next((x for x in reversed(rows) if x.get("status") == "ready_for_review"), None)
+          if not item:
+              raise SystemExit("No QC-passed video was submitted for review.")
+          base = Path(item["video_path"])
+          if not base.is_file():
+              raise SystemExit(f"Final MP4 is missing: {base}")
+          thumb = Path(item["thumbnail_path"])
+          subs = item.get("subtitles", {})
+          required = [Path(subs[k]) for k in ("ur_srt", "ur_vtt", "en_vtt", "hi_vtt")]
+          if not thumb.is_file() or any(not p.is_file() for p in required):
+              raise SystemExit("Thumbnail or required subtitle files are missing.")
+          out = os.environ["GITHUB_OUTPUT"]
+          with open(out, "a", encoding="utf-8") as f:
+              f.write(f"pid={item['production_id']}\\n")
+              f.write(f"title={item['title']}\\n")
+              f.write(f"mp4={base}\\n")
+              f.write(f"thumb={thumb}\\n")
+              for key, p in zip(("ur_srt","ur_vtt","en_vtt","hi_vtt"), required):
+                  f.write(f"{key}={p}\\n")
+          PY
+      - name: Create or update review-only GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PID: ${{ steps.review.outputs.pid }}
+          TITLE: ${{ steps.review.outputs.title }}
+          MP4: ${{ steps.review.outputs.mp4 }}
+          THUMB: ${{ steps.review.outputs.thumb }}
+          UR_SRT: ${{ steps.review.outputs.ur_srt }}
+          UR_VTT: ${{ steps.review.outputs.ur_vtt }}
+          EN_VTT: ${{ steps.review.outputs.en_vtt }}
+          HI_VTT: ${{ steps.review.outputs.hi_vtt }}
+        run: |
+          TAG="doc-v2-$PID"
+          ASSETS=("$MP4#final_1080p.mp4" "$THUMB#thumbnail.png" "$UR_SRT#subtitles_ur.srt" "$UR_VTT#subtitles_ur.vtt" "$EN_VTT#subtitles_en.vtt" "$HI_VTT#subtitles_hi.vtt")
+          if gh release view "$TAG" --repo "$GH_REPO" >/dev/null 2>&1; then
+            gh release upload "$TAG" "${ASSETS[@]}" --repo "$GH_REPO" --clobber
+          else
+            gh release create "$TAG" "${ASSETS[@]}" --repo "$GH_REPO" --title "$TITLE" --notes "Documentary Studio V2 review asset only. No social publishing, upload, or scheduling is enabled." --target documentary-studio-v2
+          fi
+      - name: Attach real preview URLs to review queue
+        env:
+          PID: ${{ steps.review.outputs.pid }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          q = Path("data/doc_v2/review_queue.json")
+          rows = json.loads(q.read_text(encoding="utf-8"))
+          pid = os.environ["PID"]
+          repo = os.environ["GH_REPO"]
+          tag = "doc-v2-" + pid
+          base = f"https://github.com/{repo}/releases/download/{tag}/"
+          for item in rows:
+              if item.get("production_id") == pid:
+                  item["video_url"] = base + "final_1080p.mp4"
+                  item["thumbnail_url"] = base + "thumbnail.png"
+                  item["subtitle_urls"] = {
+                      "ur_srt": base + "subtitles_ur.srt",
+                      "ur_vtt": base + "subtitles_ur.vtt",
+                      "en_vtt": base + "subtitles_en.vtt",
+                      "hi_vtt": base + "subtitles_hi.vtt",
+                  }
+                  item["publishing_enabled"] = False
+                  item["publishing_triggered"] = False
+                  break
+          q.write_text(json.dumps(rows, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+          PY
       - name: Commit updated review queue & topic history
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/doc_v2/review_queue.json data/doc_v2/topics.json
+          git add data/doc_v2/review_queue.json data/doc_v2/topics.json data/doc_v2/decision_log.json data/doc_v2/revision_tasks.json
           git diff --cached --quiet || git commit -m "chore(doc-v2): deliver QC-passed video to approval queue"
           git push origin documentary-studio-v2
