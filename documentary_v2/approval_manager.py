@@ -73,13 +73,13 @@ class ApprovalManager:
 
     def reject(self, production_id: str, reviewer: str = "owner", reason: str = "") -> dict[str, Any]:
         items = self._load(); item = self._find(items, production_id)
-        if item.get("status") not in {"ready_for_review", "revision_requested"}: raise ValueError("Invalid rejection state.")
+        if item.get("status") not in {"ready_for_review", "qc_failed", "revision_requested"}: raise ValueError("Invalid rejection state.")
         item.update({"status": "rejected", "locked": False})
         self._decision(item, "reject", reviewer, reason); self._save(items); return item
 
     def request_revision(self, production_id: str, reviewer: str = "owner", feedback: str = "") -> dict[str, Any]:
         items = self._load(); item = self._find(items, production_id)
-        if item.get("status") not in {"ready_for_review", "rejected", "revision_requested"}: raise ValueError("Invalid revision state.")
+        if item.get("status") not in {"ready_for_review", "qc_failed", "rejected", "revision_requested"}: raise ValueError("Invalid revision state.")
         item.update({"status": "revision_requested", "locked": False})
         decision = self._decision(item, "request_revision", reviewer, feedback)
         self._append(self.revision_tasks_path, {"production_id": production_id, "feedback": feedback,
