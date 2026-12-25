@@ -132,10 +132,31 @@ def build_topic_pack_from_article(article: dict[str, Any], category_slug: str, *
     chapter_keys = ["hook", "context", "timeline", "chart", "mechanism", "comparison", "closing"]
     chosen_en = [sentences[0], sentences[1], sentences[2], sentences[3], sentences[4], sentences[5], f"What part of {title} surprised you the most? Share your thoughts in the comments."]
     chapters: list[dict[str, Any]] = []
+    ur_ok_all = True
+    hi_ok_all = True
     for key, en_line in zip(chapter_keys, chosen_en):
-        ur_line = (translate_text_free(en_line, "ur") if translate_online else None) or f"{title}: {en_line}"
-        hi_line = (translate_text_free(en_line, "hi") if translate_online else None) or f"{title}: {en_line}"
-        chapters.append({"key": key, "duration": 30.0, "ur": ur_line, "en": en_line, "hi": hi_line})
+        ur_line = translate_text_free(en_line, "ur") if translate_online else None
+        hi_line = translate_text_free(en_line, "hi") if translate_online else None
+        if not ur_line:
+            ur_ok_all = False
+            ur_line = ""  # NEVER substitute English text as fake Urdu
+        if not hi_line:
+            hi_ok_all = False
+            hi_line = ""  # NEVER substitute English text as fake Hindi
+        chapters.append({
+            "key": key,
+            "duration": 30.0,
+            "ur": ur_line,
+            "en": en_line,
+            "hi": hi_line,
+        })
+    translation_status = {
+        "en": "ok",
+        "ur": "ok" if ur_ok_all else "incomplete",
+        "hi": "ok" if hi_ok_all else "incomplete",
+    }
+    word_count = len(article["extract"].split())
+    estimated_seconds = 510 if word_count >= 1000 else 210
     candidate = TopicCandidate(
         title=title,
         category_slug=category_slug,
@@ -150,7 +171,8 @@ def build_topic_pack_from_article(article: dict[str, Any], category_slug: str, *
     clean_kw = [w for w in re.findall(r"[A-Za-z0-9]+", title) if len(w) > 3][:5] + [category_slug.replace("-", " ").title(), "Urdu Documentary"]
     return {
         "candidate": candidate,
-        "estimated_seconds": 210,
+        "estimated_seconds": estimated_seconds,
+        "translation_status": translation_status,
         "keywords": clean_kw,
         "headline": title.upper()[:46],
         "accent": CATEGORY_ACCENTS.get(category_slug, "#38bdf8"),
