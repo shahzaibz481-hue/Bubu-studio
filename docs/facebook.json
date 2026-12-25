@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T07:03:42Z",
+ "updated": "2026-12-25T08:57:06Z",
  "videos": [
   {
    "id": "4624446294483028",
@@ -22,8 +22,8 @@
    "title": "Pehle Haath Dho! 🧹 | Urdu Cartoon | Mishi Aur Bobo #shorts",
    "url": "https://www.facebook.com/reel/1931108038239403/",
    "created": "2026-12-25T04:29:43+0000",
-   "published": false,
-   "scheduled": "2026-12-25T07:30:00+0000",
+   "published": true,
+   "scheduled": null,
    "length": 32.9,
    "likes": 0,
    "comments": 0,
@@ -863,11 +863,6 @@
  "likes": 1022,
  "total_views": 0,
  "history": [
-  {
-   "t": "2026-12-07T13:00Z",
-   "followers": 1022,
-   "views": 0
-  },
   {
    "t": "2026-12-07T14:00Z",
    "followers": 1022,
@@ -2540,6 +2535,11 @@
   },
   {
    "t": "2026-12-25T07:00Z",
+   "followers": 1022,
+   "views": 0
+  },
+  {
+   "t": "2026-12-25T08:00Z",
    "followers": 1022,
    "views": 0
   }
