@@ -90,6 +90,19 @@ class StrictQCAndApprovalTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             mgr.submit_for_review(bad)
 
+    def test_vertical_short_can_be_approved_without_publishing(self):
+        mgr = ApprovalManager(self.root / "review_queue.json")
+        item = {
+            "production_id": "doc-test-short-1", "mode": "short", "qc_passed": True,
+            "duration_seconds": 32, "size_mb": 5, "render_engine": "blender_3d",
+            "output_resolution": "1080x1920", "qc": {},
+        }
+        mgr.submit_for_review(item)
+        approved = mgr.approve("doc-test-short-1", reviewer="owner")
+        self.assertEqual(approved["status"], "approved")
+        self.assertFalse(approved["publishing_enabled"])
+        self.assertFalse(approved["publishing_triggered"])
+
     def test_revision_creates_traceable_task(self):
         mgr = ApprovalManager(self.root / "review_queue.json")
         item = {"production_id": "doc-test-3", "mode": "main", "qc_passed": True,
