@@ -2,29 +2,20 @@ name: V2 capability probe
 on: {push: {branches: [claude/project-thread-kuaq56], paths: [.github/workflows/v2-probe.yml]}}
 permissions: {contents: read}
 jobs:
-  tts:
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - run: |
-          sudo apt-get install -y -qq ffmpeg >/dev/null 2>&1; pip install -q --break-system-packages edge-tts piper-tts 2>&1 | tail -1
-          for v in ur-PK-AsadNeural ur-PK-UzmaNeural; do edge-tts --voice $v --text "ساڑھے چار ہزار سال پہلے وادیِ سندھ میں ایک ایسا شہر آباد تھا جس کی گلیاں سیدھی اور نالیاں ڈھکی ہوئی تھیں۔" --write-media $v.mp3; echo "DUR $v $(ffprobe -v error -show_entries format=duration -of csv=p=0 $v.mp3)"; done
-          B=https://huggingface.co/rhasspy/piper-voices/resolve/main/ur/ur_PK/fasih/medium; curl -sLO $B/ur_PK-fasih-medium.onnx; curl -sLO $B/ur_PK-fasih-medium.onnx.json
-          echo "ساڑھے چار ہزار سال پہلے وادیِ سندھ میں ایک شہر آباد تھا۔" | python3 -m piper -m ur_PK-fasih-medium.onnx -f p.wav; echo "DUR piper $(ffprobe -v error -show_entries format=duration -of csv=p=0 p.wav)"
   llm:
     runs-on: ubuntu-latest
     timeout-minutes: 60
-    strategy: {fail-fast: false, matrix: {m: ["unsloth/gemma-3-12b-it-GGUF|gemma-3-12b-it-Q4_K_M.gguf"]}}
+    strategy: {fail-fast: false, matrix: {m: ["unsloth/gemma-4-12B-it-qat-GGUF","unsloth/gemma-4-26B-A4B-it-qat-GGUF"]}}
     steps:
       - env: {M: "${{ matrix.m }}", T: "${{ github.token }}"}
         run: |
-          curl -s "https://huggingface.co/api/models?search=gemma-4&author=unsloth&limit=40" | python3 -c "import json,sys;print('G4',[m['id'] for m in json.load(sys.stdin)])"
+          F=$(curl -s "https://huggingface.co/api/models/$M/tree/main" | python3 -c "import json,sys;d=[(x['size'],x['path']) for x in json.load(sys.stdin) if x['path'].endswith('.gguf') and 'mmproj' not in x['path'] and 'mtp' not in x['path'].lower()];print('FILES',sorted(d),file=sys.stderr);print(max(x for x in d if x[0]<11.8e9)[1])"); echo "PICK $F"
           U=$(curl -s -H "Authorization: Bearer $T" https://api.github.com/repos/ggml-org/llama.cpp/releases?per_page=5 | python3 -c "import json,sys;print(next(a['browser_download_url'] for r in json.load(sys.stdin) for a in r['assets'] if 'ubuntu-x64' in a['name'] and 'vulkan' not in a['name'] and 'cpu' not in a['name'] or 'ubuntu-cpu-x64' in a['name']))"); echo "REL $U"
           mkdir l; curl -sL "$U" -o l.tgz; tar xf l.tgz -C l || unzip -q l.tgz -d l; S=$(find l -name llama-server -type f|head -1); echo $S
-          curl -sL "https://huggingface.co/${M%%|*}/resolve/main/${M##*|}" -o m.gguf; ls -la m.gguf
-          LD_LIBRARY_PATH=$(dirname $S) $S -m m.gguf -c 8192 -t 4 --port 8080 >srv.log 2>&1 & 
+          curl -sL "https://huggingface.co/$M/resolve/main/$F" -o m.gguf; ls -la m.gguf
+          LD_LIBRARY_PATH=$(dirname $S) $S -m m.gguf -c 8192 --jinja --reasoning-budget 0 -t 4 --port 8080 >srv.log 2>&1 & 
           for i in $(seq 60); do curl -sf localhost:8080/health >/dev/null && break; sleep 4; done
           cat > r.json <<'J'
-          {"temperature":0.4,"max_tokens":900,"messages":[{"role":"user","content":"You are an Urdu documentary scriptwriter. Using ONLY these facts write a 60-word opening hook in natural, fluent, grammatically correct Urdu narration (no translation-ese), then a faithful English version and Hindi version. Facts: Krakatoa, a volcanic island in Indonesia, erupted on 27 August 1883. The explosion was heard 4,800 km away on Rodrigues island. More than 36,000 people died, mostly from tsunamis. Return JSON with keys ur,en,hi."}],"response_format":{"type":"json_object"}}
+          {"temperature":0.4,"max_tokens":1500,"chat_template_kwargs":{"enable_thinking":false},"messages":[{"role":"user","content":"You are an Urdu documentary scriptwriter. Using ONLY these facts write a 60-word opening hook in natural, fluent, grammatically correct Urdu narration (no translation-ese), then a faithful English version and Hindi version. Facts: Krakatoa, a volcanic island in Indonesia, erupted on 27 August 1883. The explosion was heard 4,800 km away on Rodrigues island. More than 36,000 people died, mostly from tsunamis. Return JSON with keys ur,en,hi."}],"response_format":{"type":"json_object"}}
           J
           date +%s; curl -s localhost:8080/v1/chat/completions -H 'Content-Type: application/json' -d @r.json | python3 -c "import json,sys;d=json.load(sys.stdin);print(d['choices'][0]['message']['content']);print(d.get('timings'))"; tail -3 srv.log
