@@ -200,9 +200,7 @@ bpy.ops.object.camera_add(location=(13,-18,9)); cam=bpy.context.object; scene.ca
 bpy.ops.object.empty_add(location=(0,0,1.4)); target=bpy.context.object
 track=cam.constraints.new(type='TRACK_TO'); track.target=target; track.track_axis='TRACK_NEGATIVE_Z'; track.up_axis='UP_Y'
 cam.keyframe_insert(data_path="location",frame=1); cam.location=(-9,-15,6.2); cam.keyframe_insert(data_path="location",frame={frames})
-for action in bpy.data.actions:
-    for fc in action.fcurves:
-        for kp in fc.keyframe_points: kp.interpolation='BEZIER'
+# Blender 5 uses layered Actions; keyframes default to Bezier interpolation.
 # Render only missing frames so reruns preserve completed work.
 for frame in range(1,{frames}+1):
     out={prefix!r}+f"{{frame:05d}}.png"
