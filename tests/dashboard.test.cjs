@@ -39,7 +39,7 @@ const fits = page => page.evaluate(() => document.documentElement.scrollWidth <=
     await page.click("#lo"); ok("signing out returns to the login", await page.isVisible("#lv")); ok("no script errors at login", !errors.length); await ctx.close(); }
   for (const [name, opts] of [["desktop", { viewport: { width: 1280, height: 900 } }], ["android", devices["Pixel 7"]]]) {
     const { ctx, page, errors, opened } = await session(browser, opts); await ctx.addInitScript(h => localStorage.setItem("bt-auth", h), HASH); await page.goto(BASE);
-    await page.waitForSelector(".nums"); ok(`${name}: the main studio login opens the dashboard`, await page.isVisible("#av"));
+    await page.waitForSelector(".nums").catch(async e => { throw Error(`${name}: list did not load: ${(await page.innerText("body")).slice(0, 300)}`); }); ok(`${name}: the main studio login opens the dashboard`, await page.isVisible("#av"));
     ok(`${name}: all eight sections`, (await page.$$eval("#tb .tab", x => x.length)) === 8); ok(`${name}: overview fits the screen`, await fits(page)); await page.screenshot({ path: `${OUT}/${name}-overview.png` });
     if (LIVE) {
       const live = await page.evaluate(() => Q.length); ok(`${name}: the real queue loads (${live} records)`, live > 0); await tab(page, "status"); ok(`${name}: production status shows`, (await page.$$(".steps")).length > 0);
