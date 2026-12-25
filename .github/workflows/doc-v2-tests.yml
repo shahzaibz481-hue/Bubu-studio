@@ -23,7 +23,7 @@ jobs:
       - name: Install ffmpeg and Blender runtime libraries
         run: |
           sudo apt-get update -q
-          sudo apt-get install -y -q ffmpeg libxi6 libxrender1 libxxf86vm1 libxfixes3 libxkbcommon0 libsm6
+          sudo apt-get install -y -q ffmpeg libxi6 libxrender1 libxxf86vm1 libxfixes3 libxkbcommon0 libsm6 fonts-noto-core fonts-noto-extra
       - name: Install free Python test dependencies
         run: pip install numpy matplotlib pillow edge-tts
       - name: Compile all Documentary Studio Python modules
