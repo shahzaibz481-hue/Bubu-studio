@@ -7,7 +7,7 @@ from unittest.mock import patch
 
 from documentary_v2.qc_gate import run_qc_gate
 from documentary_v2.approval_manager import ApprovalManager
-from documentary_v2.auto_researcher import build_topic_pack_from_article
+from documentary_v2.auto_researcher import build_topic_pack_from_article, _related_title_matches_topic
 
 
 class StrictQCAndApprovalTests(unittest.TestCase):
@@ -73,6 +73,13 @@ class StrictQCAndApprovalTests(unittest.TestCase):
         self.assertEqual(pack["estimated_seconds"], 540)
         self.assertGreaterEqual(len(pack["timeline"]), 4)
         self.assertGreaterEqual(len(pack["chart_values"]), 4)
+
+    def test_related_research_rejects_unrelated_articles(self):
+        primary = "The Cola wars are the rivalry between Coca-Cola and PepsiCo in soft drink marketing."
+        self.assertTrue(_related_title_matches_topic("Cola wars", primary, "Pepsi Challenge"))
+        self.assertTrue(_related_title_matches_topic("Cola wars", primary, "New Coke"))
+        self.assertFalse(_related_title_matches_topic("Cola wars", primary, "History of Georgia (U.S. state)"))
+        self.assertFalse(_related_title_matches_topic("Cola wars", primary, "Gaza war protests"))
 
     def test_210_second_main_is_blocked(self):
         result = self.run_qc(duration="210.0")
