@@ -629,6 +629,7 @@ def run_autonomous_production(output_base: Path, *, mode: str = "main", target_s
                         frames=n_frames, fps=FPS, width=1920, height=1080,
                         chart_values=topic_meta.get("chart_values"), chart_labels=topic_meta.get("chart_labels"),
                         timeline_labels=timeline_labels)
+                    print(f"[blender] render result for {cid}: {b_res}")
                     if b_res.get("rendered"):
                         rendered_by_blender = True
                         blender_chapters_rendered += 1
