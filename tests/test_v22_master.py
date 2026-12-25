@@ -66,7 +66,7 @@ class TestBlenderEngineV22(unittest.TestCase):
     def test_generates_valid_bpy_scripts_and_reports_availability(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             out = Path(td)
-            for scene_type in ("cosmos", "ancient_monument", "data_showcase", "timeline_corridor"):
+            for scene_type in ("cosmos", "ancient_monument", "data_showcase", "timeline_corridor", "industrial_facility", "terrain_expedition", "archaeological_dig", "rescue_scene", "ancient_city"):
                 script = blender_engine.build_blender_scene_script(
                     out, scene_type=scene_type, frames=24, fps=24,
                     chart_values=[12.0, 28.0, 44.0, 63.0],
