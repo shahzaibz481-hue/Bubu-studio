@@ -107,6 +107,14 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: docs/rendered
 
+      - name: Restore latest Run 48 frame checkpoints and completed chapters
+        uses: actions/download-artifact@v4
+        with:
+          name: documentary-owner-review-preview
+          run-id: 51607787376
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: docs/rendered
+
       - name: Verify merged Run 40 and Run 45 recovery inputs
         shell: bash
         run: |
