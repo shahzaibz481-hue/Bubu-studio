@@ -5,6 +5,7 @@ on:
     paths:
       - "documentary_v2/**"
       - "tests/**"
+      - "docs/studio-v2/**"
       - ".github/workflows/doc-v2-tests.yml"
   workflow_dispatch:
 permissions:
@@ -31,5 +32,19 @@ jobs:
         run: pip install numpy matplotlib pillow edge-tts
       - name: Compile all Documentary Studio Python modules
         run: python -m py_compile documentary_v2/*.py tests/test_doc_v2_strict.py
+      - name: Validate live dashboard JavaScript
+        run: |
+          python - <<'PY'
+          import re
+          from pathlib import Path
+          page = Path("docs/studio-v2/index.html").read_text(encoding="utf-8")
+          match = re.search(r"<script>(.*?)</script>", page, re.S)
+          if not match:
+              raise SystemExit("Dashboard JavaScript block is missing.")
+          if "raw.githubusercontent.com" not in match.group(1) or "issueAction" not in match.group(1):
+              raise SystemExit("Dashboard is not wired to the live queue and owner review actions.")
+          Path("/tmp/doc-v2-dashboard.js").write_text(match.group(1), encoding="utf-8")
+          PY
+          node --check /tmp/doc-v2-dashboard.js
       - name: Run strict QC and approval regression tests
         run: python -m unittest discover -s tests -p 'test_*.py' -v
