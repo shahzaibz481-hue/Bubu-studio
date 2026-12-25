@@ -283,14 +283,6 @@ def discover_live_topic_for_category(category_slug: str, existing_history: list[
             for related_title in related_titles:
                 if normalize_title(related_title) == normalize_title(article["title"]):
                     continue
-                related_norm = normalize_title(related_title)
-                primary_words = {w for w in normalize_title(article["title"]).split() if len(w) > 3}
-                related_words = {w for w in related_norm.split() if len(w) > 3}
-                if primary_words and not (primary_words & related_words):
-                    # Search query context is still relevant, but reject obviously
-                    # unrelated titles before downloading their article text.
-                    if len(primary_words) > 1:
-                        continue
                 try:
                     related = fetch_wikipedia_article(related_title)
                 except Exception:
