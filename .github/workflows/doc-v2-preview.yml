@@ -1,0 +1,28 @@
+name: Documentary Studio V2 — Test video of a film in progress
+# Joins the finished slices of a running production for the dashboard's Test Videos section.
+# It does not touch the production, the review queue or any social platform.
+on:
+  push:
+    branches: [documentary-studio-v2]
+    paths: [data/doc_v2/preview_request.json]
+permissions:
+  contents: write
+concurrency:
+  group: doc-v2-preview
+  cancel-in-progress: true
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: documentary-studio-v2 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg libraqm0
+          pip install -q numpy==1.26.4 pillow shapely
+      - run: python -m documentary_v2.auto_producer preview

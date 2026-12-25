@@ -266,16 +266,23 @@ def cmd_render(a: argparse.Namespace) -> int:
 
 
 # ------------------------------------------------------------------ stage 7-10: assemble, check, host, queue
+def soundtrack(pack: dict[str, Any], v: dict[str, Any], work: Path, out: Path) -> list[float]:
+    """Write voice.wav and mix.wav for the whole video. Returns the start time of every shot."""
+    from documentary_v2 import sound_mix
+    audio = work / "bundle" / "audio" / v["id"]; sound_mix.voice_track([(x["start"], audio / x["wav"]) for x in v["lines"]], v["duration"], out / "voice.wav"); at, cuts, amb = 0, [], []
+    for s in v["shots"]: cuts.append(at / v["fps"]); amb.append((at / v["fps"], (at + s["frames"]) / v["fps"], s["scene"])); at += s["frames"]
+    sound_mix.write_wav(out / "music.wav", sound_mix.score(v["duration"], pack["category_slug"], cuts[1:], v["chapter_starts"][1:], amb, 2.0 if v["mode"] == "short" else 1.0)); sound_mix.mix(out / "voice.wav", out / "music.wav", out / "mix.wav")
+    return cuts
+
+
 def assemble(prod: dict[str, Any], v: dict[str, Any], work: Path, out: Path) -> dict[str, Any]:
     """Join slices, mix sound, burn captions, make the poster. Returns paths and render evidence."""
-    from documentary_v2 import graphics, sound_mix, storyboard
+    from documentary_v2 import graphics, storyboard
     out.mkdir(parents=True, exist_ok=True); parts = [c for c in prod["chunks"] if c["video"] == v["id"]]; meta = [load(work / f"part_{c['id']:03d}.json", {}) for c in parts]
     if [m.get("shard") for m in meta] != list(range(len(parts))) or sum(m["end"] - m["start"] for m in meta) != v["frames"]: raise RuntimeError(f"{v['id']}: rendered slices are incomplete")
     pack = prod["pack"]; (out / "list.txt").write_text("".join("file '{}'\n".format((work / "part_{:03d}.mp4".format(c["id"])).resolve()) for c in parts)); picture = out / "picture.mp4"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(out / "list.txt"), "-c", "copy", str(picture)], check=True)
-    audio = work / "bundle" / "audio" / v["id"]; sound_mix.voice_track([(x["start"], audio / x["wav"]) for x in v["lines"]], v["duration"], out / "voice.wav"); at, cuts, amb = 0, [], []
-    for s in v["shots"]: cuts.append(at / v["fps"]); amb.append((at / v["fps"], (at + s["frames"]) / v["fps"], s["scene"])); at += s["frames"]
-    sound_mix.write_wav(out / "music.wav", sound_mix.score(v["duration"], pack["category_slug"], cuts[1:], v["chapter_starts"][1:], amb, 2.0 if v["mode"] == "short" else 1.0)); sound_mix.mix(out / "voice.wav", out / "music.wav", out / "mix.wav")
+    cuts = soundtrack(pack, v, work, out)
     sec = pack["shorts"][int(v["id"][-2:]) - 1] if v["mode"] == "short" else None; used = [s for s in pack["sources"] if sec is None or s["id"] in sec["sources"]]
     storyboard.write_ass(v, v["title_ur"], "ماخذ: " + " · ".join(s["title"].split(":")[0] for s in used[:3]), out / "captions.ass"); subs = storyboard.write_subtitles(v, out); video = out / f"{v['id']}.mp4"; rate = f"{min(6000, int(92 * 8192 / v['duration'] - 200))}k"   # always below the 100 MB limit
     fonts = str(graphics.ASSETS).replace(":", r"\:"); subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(picture), "-i", str(out / "mix.wav"), "-vf", f"ass={out / 'captions.ass'}:fontsdir={fonts}", "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-maxrate", rate, "-bufsize", "8M", "-pix_fmt", "yuv420p", "-r", str(v["fps"]), "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-t", f"{v['duration']:.3f}", "-movflags", "+faststart", str(video)], check=True)
@@ -367,12 +374,31 @@ def cmd_finish(a: argparse.Namespace) -> int:
     return 1 if failures else 0
 
 
+def cmd_preview(a: argparse.Namespace) -> int:
+    """Put what is finished so far on the dashboard under Test Videos. The production itself is not touched."""
+    from documentary_v2 import graphics, partial_preview, storyboard
+    pid = a.pid or load(DATA / "preview_request.json", {}).get("production_id", ""); work = Path(a.work); prod = fetch_bundle(pid, work); v = next(x for x in prod["videos"] if x["mode"] != "short"); pack = prod["pack"]
+    if in_actions(): download(work_tag(pid), "part_*", work)
+    chunks = [c for c in prod["chunks"] if c["video"] == v["id"]]; meta = [m for c in chunks if (work / f"part_{c['id']:03d}.mp4").exists() and (m := load(work / f"part_{c['id']:03d}.json", None))]
+    if not meta: raise SystemExit("No slice of this film is finished yet.")
+    out = work / "preview"; out.mkdir(parents=True, exist_ok=True); soundtrack(pack, v, work, out); storyboard.write_ass(v, v["title_ur"], "ماخذ: " + " · ".join(s["title"].split(":")[0] for s in pack["sources"][:3]), out / "captions.ass"); groups = partial_preview.runs(meta); video = partial_preview.build(v, groups, work, out, graphics.ASSETS); seconds = sum(m["end"] - m["start"] for m in meta) / v["fps"]
+    name = f"{pid}-{len(meta):02d}-of-{len(chunks):02d}"; final, thumb = out / f"{name}.mp4", out / f"{name}.jpg"; shutil.copy(video, final)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{seconds * .6:.2f}", "-i", str(video), "-frames:v", "1", "-vf", "scale=960:-2", "-q:v", "3", str(thumb)], check=True); print(f"[preview] {name}: {seconds:.0f}s in {len(groups)} stretches")
+    tag = "doc-v2-test-videos"; base = f"{S.RELEASE_BASE}{tag}/"
+    if in_actions(): ensure_release(tag, "Test videos", "Unfinished previews for the owner. Not reviewed and not published."); upload(tag, final, thumb); verify_url(base + final.name, final.stat().st_size)
+    def save() -> None:
+        path = DATA / "test_videos.json"; rows = [r for r in load(path, []) if r["production_id"] != pid]
+        atomic_write_json(path, (rows + [{"id": f"test-{pid}", "production_id": pid, "title": pack["title_en"], "title_ur": v["title_ur"], "parts_done": len(meta), "parts_total": len(chunks), "duration_seconds": round(seconds, 1), "video_url": base + final.name, "thumbnail_url": base + thumb.name, "created_at": utc_now_iso()}])[-20:])
+    with_state(save, f"doc-v2: test video of {pid}, {len(meta)} of {len(chunks)} parts")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); ap.add_argument("command", nargs="?", default="plan"); ap.add_argument("--work", default="/tmp/docv2"); ap.add_argument("--pid", default=""); ap.add_argument("--pack", default=""); ap.add_argument("--chunk", type=int, default=0); ap.add_argument("--group", choices=("main", "shorts"), default="main"); ap.add_argument("--minutes", type=float, default=320); ap.add_argument("--scheduled", action="store_true"); a = ap.parse_args(argv)
     if in_actions() and os.environ.get("GITHUB_REF") != f"refs/heads/{BRANCH}":
         # The old daily job on `main` calls this module without a command. It must stay harmless.
         print("Documentary Studio V2 produces only from its own branch. Nothing was changed."); return 0
-    commands = {"plan": cmd_plan, "render": cmd_render, "finish": cmd_finish}
+    commands = {"plan": cmd_plan, "render": cmd_render, "finish": cmd_finish, "preview": cmd_preview}
     if a.command not in commands: ap.error(f"unknown command {a.command!r}")
     return commands[a.command](a)
 
