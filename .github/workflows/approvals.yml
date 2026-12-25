@@ -51,8 +51,17 @@ jobs:
                   print("Approval blocked: QC-failed records must be revised and revalidated."); sys.exit(1)
               duration = float(item.get("duration_seconds") or 0)
               qc = item.get("qc") or {}
-              if not item.get("qc_passed") or not 480 <= duration <= 720 or item.get("render_engine") != "blender_3d" or not qc.get("cinematic_3d_verified") or not qc.get("data_graphics_present"):
-                  print("Approval blocked: strict 8-12 minute Blender 3D QC is not satisfied."); sys.exit(1)
+              mode = item.get("mode", "main")
+              if not item.get("qc_passed") or item.get("render_engine") != "blender_3d":
+                  print("Approval blocked: QC or Blender 3D renderer is missing."); sys.exit(1)
+              if mode == "main":
+                  if not 480 <= duration <= 720 or not qc.get("cinematic_3d_verified") or not qc.get("data_graphics_present"):
+                      print("Approval blocked: strict 8-12 minute Blender 3D and data QC is not satisfied."); sys.exit(1)
+              elif mode == "short":
+                  if not 30 <= duration <= 60 or item.get("output_resolution") != "1080x1920":
+                      print("Approval blocked: short must be 30-60 seconds and vertical 1080x1920."); sys.exit(1)
+              else:
+                  print("Unsupported approval mode."); sys.exit(1)
               item.update(status="approved", locked=True, approved_at=datetime.now(timezone.utc).isoformat(), approved_by=os.environ["REVIEWER"])
           elif action == "REJECT":
               item.update(status="rejected", locked=False)
