@@ -31,7 +31,7 @@ import numpy as np
 
 from documentary_v2.approval_manager import ApprovalManager
 from documentary_v2.auto_researcher import discover_live_topic_for_category
-from documentary_v2.blender_engine import is_blender_available
+from documentary_v2.blender_engine import is_blender_available, render_blender_chapter
 from documentary_v2.sound_design import generate_documentary_bed_wav
 from documentary_v2.categories import WEEKLY_CATEGORIES, get_category_for_date, select_sunday_champion_category
 from documentary_v2.checkpoint_manager import (
@@ -256,36 +256,55 @@ async def _try_edge_tts(text: str, out_mp3: Path, voice: str = "ur-PK-AsadNeural
         return False
 
 
-def build_chapter_audio(chapter: dict[str, Any], out_wav: Path, target_duration: float) -> dict[str, Any]:
+def build_chapter_audio(
+    chapter: dict[str, Any],
+    out_wav: Path,
+    target_duration: float,
+    category_slug: str = "history-civilizations",
+    require_tts: bool = False,
+    tts_retries: int = 3,
+) -> dict[str, Any]:
     tts_mp3 = out_wav.with_suffix(".tts.mp3")
     tts_ok = False
-    try:
-        tts_ok = asyncio.run(_try_edge_tts(chapter["ur"], tts_mp3))
-    except Exception:
-        tts_ok = False
+    for _attempt in range(max(1, tts_retries)):
+        try:
+            tts_ok = asyncio.run(_try_edge_tts(chapter["ur"], tts_mp3))
+        except Exception:
+            tts_ok = False
+        if tts_ok:
+            break
+    if require_tts and not tts_ok:
+        raise RuntimeError(f"edge-tts failed after {tts_retries} retries for chapter {chapter.get('key', 'unknown')}")
     if tts_ok:
         tts_dur = _probe_duration(tts_mp3, target_duration)
         final_dur = max(target_duration, round(tts_dur + 0.8, 2))
+    else:
+        final_dur = target_duration
+    bed_wav = out_wav.with_suffix(".bed.wav")
+    generate_documentary_bed_wav(
+        bed_wav,
+        final_dur,
+        category_slug=category_slug,
+        include_transition_whoosh=True,
+    )
+    if tts_ok:
         cmd = [
-            "ffmpeg", "-y", "-i", str(tts_mp3),
-            "-f", "lavfi", "-i", f"sine=frequency=110:duration={final_dur}",
-            "-filter_complex", "[1:a]volume=0.04[bg];[0:a][bg]amix=inputs=2:duration=longest:dropout_transition=1.5",
+            "ffmpeg", "-y", "-i", str(tts_mp3), "-i", str(bed_wav),
+            "-filter_complex",
+            "[0:a]volume=1.0[vo];[1:a]volume=0.28[bg];[vo][bg]amix=inputs=2:duration=longest:dropout_transition=1.5",
             "-ar", "48000", "-ac", "2", "-t", str(final_dur), str(out_wav),
         ]
-        subprocess.run(cmd, check=True, capture_output=True)
-        return {"engine": "edge-tts (ur-PK-AsadNeural)", "voice_narrated": True, "duration": final_dur}
-    final_dur = target_duration
-    cmd = [
-        "ffmpeg", "-y",
-        "-f", "lavfi", "-i", f"sine=frequency=146.83:duration={final_dur}",
-        "-f", "lavfi", "-i", f"sine=frequency=220.00:duration={final_dur}",
-        "-filter_complex",
-        "[0:a]volume=0.08[a];[1:a]volume=0.05[b];[a][b]amix=inputs=2:duration=first,"
-        f"afade=t=in:st=0:d=0.6,afade=t=out:st={max(0.0, final_dur - 0.8):.2f}:d=0.8",
-        "-ar", "48000", "-ac", "2", str(out_wav),
-    ]
+    else:
+        cmd = [
+            "ffmpeg", "-y", "-i", str(bed_wav),
+            "-ar", "48000", "-ac", "2", "-t", str(final_dur), str(out_wav),
+        ]
     subprocess.run(cmd, check=True, capture_output=True)
-    return {"engine": "ffmpeg-ambient-fallback (offline)", "voice_narrated": False, "duration": final_dur}
+    return {
+        "engine": "edge-tts (ur-PK-AsadNeural) + procedural-score" if tts_ok else "procedural-score-only",
+        "voice_narrated": tts_ok,
+        "duration": final_dur,
+    }
 
 
 def _new_fig() -> tuple[plt.Figure, plt.Axes]:
@@ -496,24 +515,43 @@ def run_autonomous_production(output_base: Path, *, mode: str = "main", target_s
         seg_paths, audio_engines, voice_narrated_any, chapter_records = [], set(), False, []
         total_duration, total_frames = 0.0, 0
         thumb_path = cm.run_dir / "thumbnail.png"
+        actual_render_engine = "matplotlib_2d_fallback"
         total_est = max(1.0, sum(c["duration"] for c in raw_chapters))
         for s_idx, ch in enumerate(raw_chapters):
             cid = f"ch{s_idx + 1}_{ch['key']}"
             audio_wav, seg_mp4 = seg_dir / f"{cid}.wav", seg_dir / f"{cid}.mp4"
-            audio_info = build_chapter_audio(ch, audio_wav, float(ch["duration"]))
+            audio_info = build_chapter_audio(ch, audio_wav, float(ch["duration"]), category_slug=winner["category_slug"], require_tts=(mode == "main"))
             audio_engines.add(audio_info["engine"])
             voice_narrated_any = voice_narrated_any or bool(audio_info["voice_narrated"])
             dur = float(audio_info["duration"])
             n_frames = max(1, int(math.ceil(dur * FPS)))
             ch_frames_dir = cm.frames_dir / cid; ch_frames_dir.mkdir(parents=True, exist_ok=True)
             cm.register_chapter(ChapterManifest(cid, ch["key"].title(), total_frames + 1, total_frames + n_frames, worker="github-cpu"))
-            for local_f in range(n_frames):
-                t = local_f / max(1, n_frames - 1)
-                fpath = ch_frames_dir / f"frame_{local_f + 1:05d}.png"
-                if not fpath.exists():
-                    _render_single_frame(ch, topic_meta, slot.title, t, s_idx, px, py, fpath)
-                if local_f % FPS == 0 or local_f == n_frames - 1:
-                    cm.record_frame(cid, total_frames + local_f + 1, fpath)
+            rendered_by_blender = False
+            if (s_idx == 0 or ch["key"] in {"hook", "context"}) and is_blender_available():
+                b_res = render_blender_chapter(
+                    ch_frames_dir,
+                    scene_type=("cosmos" if winner["category_slug"] == "science-universe" else "ancient_monument"),
+                    frames=n_frames,
+                    fps=FPS,
+                    width=1920,
+                    height=1080,
+                )
+                if b_res.get("rendered"):
+                    rendered_by_blender = True
+                    actual_render_engine = "blender_3d"
+                    for local_f in range(n_frames):
+                        fpath = ch_frames_dir / f"frame_{local_f + 1:05d}.png"
+                        if local_f % FPS == 0 or local_f == n_frames - 1:
+                            cm.record_frame(cid, total_frames + local_f + 1, fpath)
+            if not rendered_by_blender:
+                for local_f in range(n_frames):
+                    t = local_f / max(1, n_frames - 1)
+                    fpath = ch_frames_dir / f"frame_{local_f + 1:05d}.png"
+                    if not fpath.exists():
+                        _render_single_frame(ch, topic_meta, slot.title, t, s_idx, px, py, fpath)
+                    if local_f % FPS == 0 or local_f == n_frames - 1:
+                        cm.record_frame(cid, total_frames + local_f + 1, fpath)
             if ch["key"] in {"chart", "comparison"} and not thumb_path.exists():
                 peak_idx = min(n_frames, max(1, int(n_frames * 0.8)))
                 thumb_src = ch_frames_dir / f"frame_{peak_idx:05d}.png"
@@ -538,7 +576,7 @@ def run_autonomous_production(output_base: Path, *, mode: str = "main", target_s
         subprocess.run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(concat_txt), "-c", "copy", "-movflags", "+faststart", str(final_mp4)], check=True, capture_output=True)
         subs = write_subtitles_from_chapters(chapter_records, cm.run_dir)
         seo = build_platform_seo(active_ep["title"], slot.title, raw_chapters[0]["ur"], winner["summary"], topic_meta.get("keywords", [winner["title"]]), winner["sources"])
-        qc = run_qc_gate(final_mp4, thumb_path, subs, winner["sources"], seo, "1920x1080", "1920x1080", min_scene_variety_score=0.92, is_main_production=(mode == "main"), category_title=get_category_title_for_slug(winner["category_slug"], slot.title), production_id=prod_id, render_engine="blender_3d" if is_blender_available() else "matplotlib_2d_fallback")
+        qc = run_qc_gate(final_mp4, thumb_path, subs, winner["sources"], seo, "1920x1080", "1920x1080", min_scene_variety_score=0.92, is_main_production=(mode == "main"), category_title=get_category_title_for_slug(winner["category_slug"], slot.title), production_id=prod_id, render_engine=actual_render_engine)
         fb_qc = validate_facebook_mp4(final_mp4, content_type="main_documentary" if mode == "main" else "pilot", min_duration_sec=float(MAIN_DOC_MIN_SECONDS), max_duration_sec=float(MAIN_DOC_MAX_SECONDS), max_size_mb=100.0)
         all_passed = bool(qc["qc_passed"] and fb_qc["valid"])
         if all_passed:
@@ -551,7 +589,7 @@ def run_autonomous_production(output_base: Path, *, mode: str = "main", target_s
             "size_mb": fb_qc.get("size_mb"), "size_in_target_60_100_mb": fb_qc.get("size_in_target_60_100_mb"), "video_path": str(final_mp4),
             "thumbnail_path": str(thumb_path), "subtitles": {k: str(v) for k, v in subs.items()}, "audio": {"engine": ", ".join(sorted(audio_engines)), "voice_narrated": voice_narrated_any},
             "sources": winner["sources"], "seo": seo, "qc_passed": all_passed, "qc": qc, "facebook_qc": fb_qc,
-            "native_resolution": "1920x1080", "output_resolution": "1920x1080", "fps": FPS, "score": sel_meta["weighted_score"],
+            "native_resolution": "1920x1080", "output_resolution": "1920x1080", "fps": FPS, "score": sel_meta["weighted_score"], "render_engine": actual_render_engine,
         }
         if mode == "main":
             mgr = ApprovalManager(queue_path)
@@ -564,7 +602,7 @@ def run_autonomous_production(output_base: Path, *, mode: str = "main", target_s
                 existing_pilots = []
             existing_pilots.append(record)
             atomic_write_json(pilot_queue_path, existing_pilots)
-        record_topic_history(topics_path, {"production_id": prod_id, "topic": winner["title"], "category_slug": winner["category_slug"], "score": sel_meta["weighted_score"], "status": "ready_for_review", "sources": winner["sources"], "series_topic_id": active_ep["series_topic_id"]})
+        record_topic_history(topics_path, {"production_id": prod_id, "topic": winner["title"], "category_slug": winner["category_slug"], "score": sel_meta["weighted_score"], "render_engine": actual_render_engine, "status": "ready_for_review", "sources": winner["sources"], "series_topic_id": active_ep["series_topic_id"]})
         return record
 
 
