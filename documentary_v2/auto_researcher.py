@@ -16,7 +16,7 @@ USER_AGENT = "BubuStudioV2/2.1 (https://github.com/shahzaibz481-hue/Bubu-studio;
 TRUSTED_SOURCE_DOMAINS = ("nasa.gov", "unesco.org", "britannica.com", "smithsonianmag.com",
     "si.edu", "nature.com", "science.org", "noaa.gov", "history.com", "loc.gov",
     "archives.gov", "worldbank.org", "un.org", "who.int", "nationalgeographic.com",
-    "jstor.org", "doi.org", "gov.uk", "edu")
+    "jstor.org", "doi.org", "gov.uk", "edu", "imf.org", "bis.org", "federalreserve.gov", "ecb.europa.eu", "oecd.org", "worldbank.org", "treasury.gov", "bankofengland.co.uk", "ec.europa.eu")
 
 CATEGORY_SEARCH_QUERIES: dict[str, list[str]] = {
     "history-civilizations": [
@@ -71,7 +71,7 @@ def search_wikipedia_titles(query: str, limit: int = 10) -> list[str]:
 
 
 def fetch_wikipedia_article(title: str) -> dict[str, Any] | None:
-    params = urllib.parse.urlencode({"action": "query", "prop": "extracts|info|extlinks", "inprop": "url", "explaintext": "1", "exintro": "0", "ellimit": "50", "redirects": "1", "titles": title, "format": "json"})
+    params = urllib.parse.urlencode({"action": "query", "prop": "extracts|info|extlinks", "inprop": "url", "explaintext": "1", "exintro": "0", "ellimit": "max", "redirects": "1", "titles": title, "format": "json"})
     data = _http_get_json(f"https://en.wikipedia.org/w/api.php?{params}")
     pages = data.get("query", {}).get("pages", {})
     if not pages:
@@ -265,5 +265,54 @@ def discover_live_topic_for_category(category_slug: str, existing_history: list[
             if pack is not None:
                 print(f"[research] Accepted long-form candidate: {article['title']} ({len(pack['chapters'])} chapters)")
                 return pack
-            print(f"[research] Rejected {article['title']}: insufficient long-form script, timeline or numeric facts")
+
+            # A single encyclopedia article is often too short for an 8-12 minute
+            # documentary. Expand the research dossier with closely related articles
+            # rather than padding narration or weakening the long-form QC gate.
+            try:
+                related_titles = search_wikipedia_titles(
+                    f"{article['title']} causes history timeline impact key events", limit=12
+                )
+            except Exception as exc:
+                related_titles = []
+                print(f"[research] Related-article search failed: {exc}")
+            merged_extract = [f"Primary subject: {article['title']}", article["extract"]]
+            merged_sources = list(article.get("sources", []))
+            seen_source_urls = {x.get("url") for x in merged_sources}
+            added_related = 0
+            for related_title in related_titles:
+                if normalize_title(related_title) == normalize_title(article["title"]):
+                    continue
+                related_norm = normalize_title(related_title)
+                primary_words = {w for w in normalize_title(article["title"]).split() if len(w) > 3}
+                related_words = {w for w in related_norm.split() if len(w) > 3}
+                if primary_words and not (primary_words & related_words):
+                    # Search query context is still relevant, but reject obviously
+                    # unrelated titles before downloading their article text.
+                    if len(primary_words) > 1:
+                        continue
+                try:
+                    related = fetch_wikipedia_article(related_title)
+                except Exception:
+                    continue
+                if not related or len(related.get("extract", "")) < 500:
+                    continue
+                merged_extract.extend([f"Related research: {related['title']}", related["extract"]])
+                for source in related.get("sources", []):
+                    if source.get("url") not in seen_source_urls:
+                        merged_sources.append(source)
+                        seen_source_urls.add(source.get("url"))
+                added_related += 1
+                combined = {
+                    "title": article["title"], "url": article["url"],
+                    "extract": "\n\n".join(merged_extract)[:18000],
+                    "sources": merged_sources,
+                }
+                pack = build_topic_pack_from_article(combined, category_slug, translate_online=translate_online)
+                if pack is not None:
+                    print(f"[research] Accepted expanded dossier: {article['title']} + {added_related} related sources ({len(pack['chapters'])} chapters)")
+                    return pack
+                if added_related >= 5:
+                    break
+            print(f"[research] Rejected {article['title']}: single and expanded dossier did not meet long-form source, timeline, numeric and narration requirements")
     return None
