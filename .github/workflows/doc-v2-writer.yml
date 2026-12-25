@@ -26,7 +26,7 @@ jobs:
       - name: Fill the list of subjects from Wikipedia when it runs low
         run: python -m documentary_v2.topic_bank
         continue-on-error: true
-        timeout-minutes: 60
+        timeout-minutes: 100
       # Half-written scripts are kept between runs, answer by answer.
       - uses: actions/cache/restore@v4
         with: { path: /tmp/docv2-llm/answers, key: "writer-${{ github.run_id }}-${{ github.run_attempt }}", restore-keys: writer- }

@@ -36,27 +36,39 @@ class Subjects(Folder):
 
     def test_only_fitting_articles_and_nothing_cruel(self):
         ok = {"title": "Lake Vostok", "about": "Lake in Antarctica", "bytes": 60000, "languages": 40, "readers": 20000, "bad": False}; self.assertTrue(T.fit(ok))
-        for x in ({"bytes": 900}, {"languages": 3}, {"readers": 10}, {"bad": True}, {"title": "List of lakes"}, {"title": "Titanic (1997 film)"}, {"title": "X massacre"}): self.assertFalse(T.fit({**ok, **x}), x)
+        for x in ({"bytes": 900}, {"languages": 3}, {"readers": 10}, {"bad": True}, {"title": "List of lakes"}, {"title": "Titanic (1997 film)"}, {"title": "X massacre"}, {"title": "Muhammad", "about": "Founder of Islam"}, {"about": "Hindu deity"}, {"about": "Capital of France"}, {"about": "Greek philosopher (384–322 BC)"}, {"about": ""}): self.assertFalse(T.fit({**ok, **x}), x)
+
+    def test_people_only_as_business_stories(self):
+        d = {"title": "John D. Rockefeller", "about": "American oil magnate (1839–1937)", "bytes": 60000, "languages": 40, "readers": 20000, "bad": False}; self.assertTrue(T.fit(d, "business-billionaires")); self.assertFalse(T.fit(d, "real-stories-events"))
 
     def test_refill_keeps_what_was_known(self):
         self.bank(**{"mystery-unsolved": [topic("Old", refused="2026-01-01"), topic("Kept")]}); fresh = [topic("Old"), *[topic(f"New {i}") for i in range(30)]]
         with patch.object(T, "collect", return_value=fresh): T.refill(self.d, ["mystery-unsolved"])()
         rows = {t["title"]: t for t in self.get(T.BANK)["topics"]["mystery-unsolved"]}; self.assertEqual((len(rows), rows["Old"].get("refused")), (32, "2026-01-01")); self.assertIn("Kept", rows)
+        self.assertNotIn("mystery-unsolved", T.stale(self.d), "collected just now, although it is short"); self.assertIn("science-universe", T.stale(self.d))
         with patch.object(T, "collect", return_value=[]): T.refill(self.d, ["mystery-unsolved"])()      # Wikipedia was down
         self.assertEqual(len(self.get(T.BANK)["topics"]["mystery-unsolved"]), 32)
+
+
+    def test_the_writer_reads_the_list_before_researching(self):
+        art = {"title": "Nazca Lines", "url": "https://en.wikipedia.org/wiki/N", "description": "", "coordinates": (1, 2), "sections": [("I", "x" * 9500)], "links": ["https://whc.unesco.org/x"]}; w = types.SimpleNamespace(json=lambda *a, **k: {"numbers": [2, 3]}); W.REFUSED.clear()
+        with patch.object(W.R, "article", side_effect=lambda t: {**art, "title": t}), patch.object(W.R, "second_sources", side_effect=lambda a: [] if a["title"] == "Dull" else [{"title": "t", "url": "u", "text": ""}]): got = W.choose(w, "mystery-unsolved", [], lambda n: False, "", ("India", "Dull", "Nazca Lines"))
+        self.assertEqual(([a["title"] for a, _ in got], W.REFUSED), (["Nazca Lines"], ["India", "Dull"])); W.REFUSED.clear()
 
 
 class Numbers(unittest.TestCase):
     ART = {"title": "K2", "sections": [("Introduction", "K2, at 8,611 metres above sea level, is the second-highest mountain.")]}
 
     def ask(self, q):
-        e = "http://www.wikidata.org/entity/"
-        if "VALUES" in q: return [{"q": e + "P2044", "a": "8611", "u": e + "Q11573"}, {"q": e + "P2044", "a": "8615", "u": e + "Q11573"}, {"q": e + "P2043", "a": "77", "u": e + "Q11573"}]
         return [{"i": n, "l": n, "t": n, "a": a} for n, a in (("Mount Everest", "8848.86"), ("Kilimanjaro", "5895"), ("Wrong", "4000"), ("Mont Blanc", "4806"))]
 
+    def claims(self, qid):
+        st = lambda a, unit="Q11573": {"rank": "normal", "mainsnak": {"datavalue": {"value": {"amount": f"+{a}", "unit": f"http://www.wikidata.org/entity/{unit}"}}}}
+        return {"P2044": [st(8611), st(8615)], "P2043": [st(77)], "P2046": [st(500, "Q11573")]}
+
     def test_a_number_needs_both_sources(self):
-        texts = {"Mount Everest": "elevation of 8,848.86 m", "Kilimanjaro": "It is 5,895 m high", "Wrong": "It is 4,999 metres", "Mont Blanc": "4,806 m"}; r = K.look_up(self.ART, item=lambda t: "Q43512", ask=self.ask, read=texts.get)
-        self.assertEqual([f["claim"] for f in r["facts"]], ["K2 stands 8,611 m above sea level."]); self.assertEqual(r["bars"]["labels"], ["K2", "Mount Everest", "Kilimanjaro", "Mont Blanc"])
+        texts = {"Mount Everest": "elevation of 8,848.86 m", "Kilimanjaro": "It is 5,895 m high", "Wrong": "It is 4,999 metres", "Mont Blanc": "4,806 m"}; r = K.look_up(self.ART, item=lambda t: "Q43512", claims=self.claims, ask=self.ask, read=texts.get)
+        self.assertEqual([f["claim"] for f in r["facts"]], ["The elevation of K2 is 8,611 m."]); self.assertEqual(r["bars"]["labels"], ["K2", "Mount Everest", "Kilimanjaro", "Mont Blanc"])
         self.assertEqual(r["bars"]["unit"], "m")
 
     def test_wikidata_may_be_down(self):

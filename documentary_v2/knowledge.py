@@ -15,9 +15,10 @@ from documentary_v2 import research as R
 ITEM = "https://www.wikidata.org/w/api.php?"
 SPARQL = "https://query.wikidata.org/sparql?"
 METRE, SQM = "Q11573", "Q25343"
+UNITS = {METRE: (METRE, 1), "Q828224": (METRE, 1000), "Q3710": (METRE, .3048), "Q253276": (METRE, 1609.344), SQM: (SQM, 1), "Q712226": (SQM, 1e6), "Q35852": (SQM, 1e4), "Q232291": (SQM, 2589988.11), "1": ("", 1), "Q199": ("", 1)}
 # property: (chart title, sentence, unit of the normalised value, True when only a dated figure makes sense)
 MEASURES: dict[str, tuple[str, str, str, bool]] = {
-    "P2044": ("Height above sea level", "{s} stands {v} above sea level.", METRE, False),
+    "P2044": ("Elevation", "The elevation of {s} is {v}.", METRE, False),
     "P2048": ("Height", "The height of {s} is {v}.", METRE, False),
     "P4511": ("Depth", "{s} reaches a depth of {v}.", METRE, False),
     "P2043": ("Length", "The length of {s} is {v}.", METRE, False),
@@ -60,15 +61,19 @@ def query(q: str) -> list[dict[str, str]]:
     return [{k: v["value"] for k, v in row.items()} for row in get(SPARQL + urllib.parse.urlencode({"query": q, "format": "json"}))["results"]["bindings"]]
 
 
-def figures(qid: str, ask: Callable[[str], list[dict[str, str]]] = query) -> dict[str, list[tuple[float, str]]]:
+def entity(qid: str) -> dict[str, Any]:
+    return get(ITEM + urllib.parse.urlencode({"action": "wbgetentities", "ids": qid, "props": "claims", "format": "json"}))["entities"][qid]["claims"]
+
+
+def figures(claims: dict[str, Any]) -> dict[str, list[tuple[float, str]]]:
     """{property: [(value in base units, year or '')]}, best rank only; of dated figures only the newest."""
-    want = " ".join(f"(p:{p} psv:{p} psn:{p} wd:{p})" for p in MEASURES); seen: dict[str, set[tuple[float, str]]] = {}
-    for r in ask(f"SELECT ?q ?a ?u ?d WHERE {{ VALUES (?p ?raw ?norm ?q) {{ {want} }} wd:{qid} ?p ?s . ?s a wikibase:BestRank . {{ ?s ?norm ?v }} UNION {{ ?s ?raw ?v FILTER NOT EXISTS {{ ?s ?norm ?n }} }} ?v wikibase:quantityAmount ?a ; wikibase:quantityUnit ?u . OPTIONAL {{ ?s pq:P585 ?d }} }}"):
-        p = r["q"].rsplit("/", 1)[1]; unit = r["u"].rsplit("/", 1)[1]
-        if unit == (MEASURES[p][2] or "Q199") and float(r["a"]) > 0: seen.setdefault(p, set()).add((float(r["a"]), r.get("d", "")[:4]))
     out: dict[str, list[tuple[float, str]]] = {}
-    for p, vals in seen.items():
-        if MEASURES[p][3]: vals = {max((v for v in vals if v[1]), key=lambda v: v[1])} if any(v[1] for v in vals) else set()
+    for p, (_, _, base, dated) in MEASURES.items():
+        rows = [s for s in claims.get(p, []) if s["rank"] != "deprecated" and s["mainsnak"].get("datavalue")]; best = [s for s in rows if s["rank"] == "preferred"] or rows; vals = set()
+        for s in best:
+            v = s["mainsnak"]["datavalue"]["value"]; unit = str(v["unit"]).rsplit("/", 1)[-1]; kind, factor = UNITS.get(unit, ("?", 0)); when = ((s.get("qualifiers") or {}).get("P585") or [{}])[0].get("datavalue", {}).get("value", {}).get("time", "")
+            if kind == base and float(v["amount"]) > 0: vals.add((float(v["amount"]) * factor, when[1:5]))
+        if dated: vals = {max((v for v in vals if v[1]), key=lambda v: v[1])} if any(v[1] for v in vals) else set()
         if vals: out[p] = sorted(vals)
     return out
 
@@ -86,13 +91,13 @@ def article_text(title: str) -> str:
     return R.api(prop="extracts", titles=title, explaintext=1)["query"]["pages"][0].get("extract", "")
 
 
-def look_up(art: dict[str, Any], *, item: Callable[[str], str] = item_of, ask: Callable[[str], list[dict[str, str]]] = query, read: Callable[[str], str] = article_text) -> dict[str, Any]:
+def look_up(art: dict[str, Any], *, item: Callable[[str], str] = item_of, claims: Callable[[str], dict[str, Any]] = entity, ask: Callable[[str], list[dict[str, str]]] = query, read: Callable[[str], str] = article_text) -> dict[str, Any]:
     """{'qid', 'facts': [...], 'bars': {...} or None}: figures on which Wikidata and Wikipedia agree."""
     name = art["title"].split("(")[0].strip(); text = " ".join(t for _, t in art["sections"]); out: dict[str, Any] = {"qid": "", "facts": [], "bars": None}
     try:
         out["qid"] = qid = item(art["title"])
         if not qid: return out
-        have = {p: said[0] for p, vals in figures(qid, ask).items() if len(said := [(shown(p, v), y) for v, y in vals if stated(*shown(p, v), text)]) == 1}      # of several figures, the one the article gives
+        have = {p: said[0] for p, vals in figures(claims(qid)).items() if len(said := [(shown(p, v), y) for v, y in vals if stated(*shown(p, v), text)]) == 1}      # of several figures, the one the article gives
     except (OSError, ValueError, KeyError) as exc: print(f"[wikidata] no answer for {name}: {exc!r}"); return out
     for p, ((v, u), y) in have.items():
         s = MEASURES[p][1].format(s=name, v=f"{v:,.10g} {u}".strip(), y=y); out["facts"].append({"claim": s, "quote": s})

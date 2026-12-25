@@ -44,7 +44,9 @@ REFUSED: list[str] = []      # subjects of the topic bank that could not carry a
 def choose(w: Any, slug: str, history: list[dict[str, Any]], avoided: Any, manual: str = "", bank: tuple[str, ...] = ()) -> list[tuple[dict[str, Any], list[dict[str, str]]]]:
     """Up to three researched subjects, best first. `bank` comes from Wikipedia's categories, already in order of real interest."""
     if manual: names = [manual]
-    elif bank: names = list(bank)
+    elif bank:      # Wikipedia's categories wander off now and then, so the model reads the list once before anything is researched
+        fit = set(w.json(f"Category of today's documentary: {WANTED.get(slug, slug)}. Which of these subjects belong to this category and give one concrete, visual, surprising true story that suits all ages? Leave out broad topics, ordinary countries and cities, people, fiction, religion and current politics.\n" + "\n".join(f"{i}. {n}" for i, n in enumerate(bank, 1)), obj(numbers=arr({"type": "integer"}, 0, len(bank))), temperature=0, max_tokens=300)["numbers"])
+        names = [n for i, n in enumerate(bank, 1) if i in fit]; REFUSED.extend(n for i, n in enumerate(bank, 1) if i not in fit); log(f"{len(names)} of {len(bank)} listed subjects fit: {', '.join(names)}")
     else:
         past = [str(h.get("topic", "")) for h in history][-60:]
         names = w.json(f"List 14 different subjects for a documentary. Category: {WANTED.get(slug, slug)}. Each must be the exact title of a long English Wikipedia article about one specific place, object, event or mission, with a surprising story and clear visuals. No living people, no wars still going on, no general topics.\nAlready made, do not repeat: {'; '.join(past) or 'none'}", obj(titles=arr(STR, 14, 14)), temperature=.9, max_tokens=500)["titles"]
