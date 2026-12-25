@@ -1,0 +1,16 @@
+name: V2 SEO suggestions check
+on: { push: { branches: [claude/project-thread-kuaq56], paths: [.github/workflows/v2-seo-check.yml] } }
+permissions: { contents: read }
+jobs:
+  go:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: documentary-studio-v2 }
+      - run: |
+          python3 - <<'X'
+          import json, glob
+          from documentary_v2.seo_scheduler import search_phrases
+          for f in sorted(glob.glob("data/doc_v2/packs/*.json")):
+              p = json.load(open(f)); print("SEO", p["subject"], search_phrases(p["subject"], p["keywords"]))
+          X
