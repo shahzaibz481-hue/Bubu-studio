@@ -41,6 +41,7 @@ def _subtitle_files(text: str, duration: float, output_dir: Path, stem: str) -> 
 def _concat_inputs(inputs: list[Path], output: Path) -> Path:
     if len(inputs) == 1:
         return inputs[0]
+    output.parent.mkdir(parents=True, exist_ok=True)
     listing = output.with_suffix(".txt")
     listing.write_text("\n".join(f"file '{p.resolve()}'" for p in inputs), encoding="utf-8")
     subprocess.run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(listing),
@@ -79,7 +80,7 @@ def generate_review_shorts(
         stem = f"short_{index:02d}"
         chosen = [chapters[i] for i in chapter_indices]
         source_list = [Path(segment_paths[i]) for i in chapter_indices]
-        source = _concat_inputs(source_list, output_dir / f"{stem}_source.mp4")
+        source = _concat_inputs(source_list, output_dir / "_source" / f"{stem}_source.mp4")
         duration = min(60.0, sum(float(ch.get("actual_duration", 30.0)) for ch in chosen))
         duration = max(30.0, duration)
         ur_text = " ".join(ch.get("ur", "") for ch in chosen).strip()
