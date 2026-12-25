@@ -31,6 +31,8 @@ import numpy as np
 
 from documentary_v2.approval_manager import ApprovalManager
 from documentary_v2.auto_researcher import discover_live_topic_for_category
+from documentary_v2.blender_engine import is_blender_available
+from documentary_v2.sound_design import generate_documentary_bed_wav
 from documentary_v2.categories import get_category_for_date, select_sunday_champion_category
 from documentary_v2.checkpoint_manager import (
     ChapterManifest,
@@ -409,6 +411,51 @@ def select_topic_with_weekly_planner(
     winner_title = selection["selected"]["candidate"]["title"]
     chosen = next(i for i in pool if i["candidate"].title == winner_title)
     return chosen, {"weighted_score": selection["selected"]["weighted_score"], "mode": day_plan.get("selected_mode", "ai_research"), "day_plan": day_plan, "champion": champion_info}
+def get_category_title_for_slug(slug: str, fallback: str) -> str:
+    """Resolve the ACTUAL topic's category title (never mislabel with weekday slot)."""
+    for slot_obj in WEEKLY_CATEGORIES.values():
+        if slot_obj.slug == slug:
+            return slot_obj.title
+    return fallback
+
+
+def consume_due_backlog_episode(
+    backlog_path: Path,
+    queue_path: Path,
+    today_date_str: str,
+) -> dict[str, Any] | None:
+    """Return the first scheduled Part 2+/N episode due on/before today whose previous part is published."""
+    if not backlog_path.exists():
+        return None
+    try:
+        backlog = json.loads(backlog_path.read_text(encoding="utf-8"))
+    except Exception:
+        return None
+    if not isinstance(backlog, list) or not backlog:
+        return None
+    published_ids: set[str] = set()
+    if queue_path.exists():
+        try:
+            q = json.loads(queue_path.read_text(encoding="utf-8"))
+            published_ids = {
+                str(i.get("episode_id"))
+                for i in q
+                if i.get("status") == "published" and i.get("episode_id")
+            }
+        except Exception:
+            published_ids = set()
+    for ep in backlog:
+        if ep.get("status") != "scheduled":
+            continue
+        sched = str(ep.get("scheduled_date", ""))
+        prev_id = ep.get("previous_part_id")
+        if sched and sched <= today_date_str and (not prev_id or prev_id in published_ids):
+            ep["status"] = "in_progress"
+            atomic_write_json(backlog_path, backlog)
+            return ep
+    return None
+
+
 def _store_continuation_backlog(backlog_path, episodes):
     if len(episodes) <= 1:
         return
@@ -492,13 +539,12 @@ def run_autonomous_production(output_base: Path, *, mode: str = "main", target_s
         subs = write_subtitles_from_chapters(chapter_records, cm.run_dir)
         seo = build_platform_seo(active_ep["title"], slot.title, raw_chapters[0]["ur"], winner["summary"], topic_meta.get("keywords", [winner["title"]]), winner["sources"])
         qc = run_qc_gate(final_mp4, thumb_path, subs, winner["sources"], seo, "1920x1080", "1920x1080", min_scene_variety_score=0.92)
-        fb_qc = validate_facebook_mp4(final_mp4, content_type="main_documentary" if mode == "main" else "pilot", min_duration_sec=float(MAIN_DOC_MIN_SECONDS), max_duration_sec=float(MAIN_DOC_MAX_SECONDS), target_min_mb=60.0, target_max_mb=100.0)
+        fb_qc = validate_facebook_mp4(final_mp4, content_type="main_documentary" if mode == "main" else "pilot", min_duration_sec=float(MAIN_DOC_MIN_SECONDS), max_duration_sec=float(MAIN_DOC_MAX_SECONDS), max_size_mb=100.0)
         all_passed = bool(qc["qc_passed"] and fb_qc["valid"])
         if all_passed:
             cm.mark_final_mp4_validated(final_mp4); cm.safe_cleanup_temp_frames()
-        mgr = ApprovalManager(queue_path)
-        record = mgr.submit_for_review({
-            "production_id": prod_id, "mode": mode, "title": active_ep["title"], "category": slot.title, "category_slug": winner["category_slug"],
+       entry = {
+            "production_id": prod_id, "mode": mode, "title": active_ep["title"], "category":get_category_title_for_slug(winner["category_slug"], slot.title), "category_slug": winner["category_slug"],
             "series_topic_id": active_ep["series_topic_id"], "episode_id": active_ep["episode_id"], "part_number": active_ep["part_number"],
             "total_parts": active_ep["total_parts"], "previous_part_id": active_ep["previous_part_id"], "continuation_hook": active_ep["continuation_hook"],
             "scheduled_date": active_ep["scheduled_date"], "selection_mode": sel_meta["mode"], "duration_seconds": round(total_duration, 2),
@@ -506,7 +552,18 @@ def run_autonomous_production(output_base: Path, *, mode: str = "main", target_s
             "thumbnail_path": str(thumb_path), "subtitles": {k: str(v) for k, v in subs.items()}, "audio": {"engine": ", ".join(sorted(audio_engines)), "voice_narrated": voice_narrated_any},
             "sources": winner["sources"], "seo": seo, "qc_passed": all_passed, "qc": qc, "facebook_qc": fb_qc,
             "native_resolution": "1920x1080", "output_resolution": "1920x1080", "fps": FPS, "score": sel_meta["weighted_score"],
-        })
+        }
+        if mode == "main":
+            mgr = ApprovalManager(queue_path)
+            record = mgr.submit_for_review(entry)
+        else:
+            pilot_queue_path = data_dir / "pilot_queue.json"
+            record = {**entry, "is_test_only": True, "status": "test_only"}
+            existing_pilots = json.loads(pilot_queue_path.read_text(encoding="utf-8")) if pilot_queue_path.exists() else []
+            if not isinstance(existing_pilots, list):
+                existing_pilots = []
+            existing_pilots.append(record)
+            atomic_write_json(pilot_queue_path, existing_pilots)
         record_topic_history(topics_path, {"production_id": prod_id, "topic": winner["title"], "category_slug": winner["category_slug"], "score": sel_meta["weighted_score"], "status": "ready_for_review", "sources": winner["sources"], "series_topic_id": active_ep["series_topic_id"]})
         return record
 
