@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T04:56:30Z",
+ "updated": "2026-12-25T05:53:40Z",
  "videos": [
   {
    "id": "4624446294483028",
@@ -36,8 +36,8 @@
    "title": "Bhoola Hua Panda 🐶 | Mishi Aur Bobo | Hindi Urdu Cartoon",
    "url": "https://www.facebook.com/reel/1556476509640009/",
    "created": "2026-12-25T04:29:36+0000",
-   "published": false,
-   "scheduled": "2026-12-25T05:00:00+0000",
+   "published": true,
+   "scheduled": null,
    "length": 266.233,
    "likes": 0,
    "comments": 0,
@@ -863,11 +863,6 @@
  "likes": 1022,
  "total_views": 0,
  "history": [
-  {
-   "t": "2026-12-07T10:00Z",
-   "followers": 1022,
-   "views": 0
-  },
   {
    "t": "2026-12-07T12:00Z",
    "followers": 1022,
@@ -2540,6 +2535,11 @@
   },
   {
    "t": "2026-12-25T04:00Z",
+   "followers": 1022,
+   "views": 0
+  },
+  {
+   "t": "2026-12-25T05:00Z",
    "followers": 1022,
    "views": 0
   }

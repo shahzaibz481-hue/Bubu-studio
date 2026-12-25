@@ -5,10 +5,10 @@
  "country": "PK",
  "created": "2016-05-20T01:03:49Z",
  "stats": {
-  "viewCount": "10580",
+  "viewCount": "10617",
   "subscriberCount": "37",
   "hiddenSubscriberCount": false,
-  "videoCount": "61"
+  "videoCount": "62"
  },
  "status": {
   "privacyStatus": "public",
@@ -19,6 +19,22 @@
  "keywords": "\"kids cartoon\" \"nursery rhymes\" \"toddler learning\" \"baby songs\" \"colors for kids\" \"numbers for kids\" \"abc for kids\" \"funny cartoon\" \"learning videos for kids\" \"bubu toons\"",
  "banner": true,
  "videos": [
+  {
+   "id": "Pg0PHLW76XA",
+   "title": "Bhoola Hua Bhaalu Ka Bachcha \ud83d\udc36 | Mishi Aur Bobo | Hindi Urdu Cartoon",
+   "published": "2026-12-25T05:00:13Z",
+   "duration": "PT4M18S",
+   "privacy": "public",
+   "upload": "processed",
+   "reject": null,
+   "publishAt": null,
+   "kids": true,
+   "views": 0,
+   "likes": 0,
+   "comments": 0,
+   "tags": 12,
+   "desc_len": 701
+  },
   {
    "id": "Qv2mDz5jnmg",
    "title": "Bobo Ke Liye Surprise \ud83d\udc96 | Mishi Aur Bobo #shorts",
@@ -50,22 +66,6 @@
    "comments": 0,
    "tags": 12,
    "desc_len": 534
-  },
-  {
-   "id": "Pg0PHLW76XA",
-   "title": "Bhoola Hua Bhaalu Ka Bachcha \ud83d\udc36 | Mishi Aur Bobo | Hindi Urdu Cartoon",
-   "published": "2026-12-24T10:09:04Z",
-   "duration": "PT4M18S",
-   "privacy": "private",
-   "upload": "processed",
-   "reject": null,
-   "publishAt": "2026-12-25T05:00:00Z",
-   "kids": false,
-   "views": 0,
-   "likes": 0,
-   "comments": 0,
-   "tags": 12,
-   "desc_len": 701
   },
   {
    "id": "g9MqoR4qAFY",
@@ -765,7 +765,7 @@
    "reject": null,
    "publishAt": null,
    "kids": true,
-   "views": 1420,
+   "views": 1421,
    "likes": 3,
    "comments": 0,
    "tags": 15,
@@ -1044,5 +1044,5 @@
    "desc_len": 1222
   }
  ],
- "checked": "2026-12-25T04:56:30Z"
+ "checked": "2026-12-25T05:53:40Z"
 }
