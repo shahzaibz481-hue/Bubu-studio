@@ -151,14 +151,14 @@ def build_topic_pack_from_article(article: dict[str, Any], category_slug: str, *
     current = ""
     for sentence in sentences:
         candidate = (current + " " + sentence).strip()
-        if len(candidate) > 320 and current:
+        if len(candidate) > 360 and current:
             chunks.append(current)
             current = sentence
         else:
             current = candidate
     if current:
         chunks.append(current)
-    chunks = [x for x in chunks if len(x) >= 190]
+    chunks = [x for x in chunks if len(x) >= 220]
     if len(chunks) < 16:
         print(f"[research] Rejected {article.get('title', 'unknown')}: only {len(chunks)} substantive narration sections (need 16).")
         return None
@@ -214,6 +214,11 @@ def build_topic_pack_from_article(article: dict[str, Any], category_slug: str, *
         if not hi_line:
             hi_ok_all = False
             hi_line = ""
+        # Reject thin translations before rendering. A 30-second chapter needs
+        # enough spoken words to sustain narration, not a long music-only gap.
+        if translate_online and len(ur_line.split()) < 45:
+            print(f"[research] Rejected {title}: chapter {key} has only {len(ur_line.split())} Urdu words; need at least 45.")
+            return None
         chapters.append({"key": key, "duration": 30.0, "ur": ur_line, "en": en_line, "hi": hi_line})
     translation_status = {"en": "ok", "ur": "ok" if ur_ok_all else "incomplete", "hi": "ok" if hi_ok_all else "incomplete"}
     candidate = TopicCandidate(
@@ -252,7 +257,15 @@ def discover_live_topic_for_category(category_slug: str, existing_history: list[
                 continue
             if any(a in t.lower() for a in avoid_lower):
                 continue
-            if any(skip in t.lower() for skip in ("list of ", "disambiguation", "category:", "index of ")):
+            if any(skip in t.lower() for skip in (
+                "list of ", "disambiguation", "category:", "index of ",
+                "school", "college", "university", "faculty", "department",
+                "police", "spider-man", "fictional", "comic", "novel", "film",
+                "television series", "video game", "strategic management",
+                "strategic planning",
+            )):
+                continue
+            if t.strip().lower() in {"brand", "management", "entrepreneurship", "businessperson"}:
                 continue
             try:
                 article = fetch_wikipedia_article(t)
