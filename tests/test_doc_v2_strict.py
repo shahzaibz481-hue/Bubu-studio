@@ -7,6 +7,7 @@ from unittest.mock import patch
 
 from documentary_v2.qc_gate import run_qc_gate
 from documentary_v2.approval_manager import ApprovalManager
+from documentary_v2.auto_researcher import build_topic_pack_from_article
 
 
 class StrictQCAndApprovalTests(unittest.TestCase):
@@ -47,6 +48,28 @@ class StrictQCAndApprovalTests(unittest.TestCase):
                 data_graphics_present=graphics, cinematic_3d_verified=verified,
                 blender_chapters_rendered=chapters, total_chapters=total,
             )
+
+    def test_research_pack_builds_longform_chapters_from_article_facts(self):
+        sentences = []
+        years = ["1200 BCE", "800 BCE", "400 BCE", "100 CE"]
+        for i in range(36):
+            year = years[i] if i < 4 else f"{1500 + i} CE"
+            sentences.append(
+                f"In {year}, the documented project recorded {20 + i} measured units and a major engineering change. "
+                f"Researchers describe the process, its materials, the regional context, and the evidence preserved in the historical record."
+            )
+        article = {
+            "title": "Test Historical Engineering",
+            "url": "https://en.wikipedia.org/wiki/Test_Historical_Engineering",
+            "britannica_search_url": "https://www.britannica.com/search?query=Test",
+            "extract": " ".join(sentences),
+        }
+        pack = build_topic_pack_from_article(article, "history-civilizations", translate_online=False)
+        self.assertIsNotNone(pack)
+        self.assertGreaterEqual(len(pack["chapters"]), 16)
+        self.assertEqual(pack["estimated_seconds"], 540)
+        self.assertGreaterEqual(len(pack["timeline"]), 4)
+        self.assertGreaterEqual(len(pack["chart_values"]), 4)
 
     def test_210_second_main_is_blocked(self):
         result = self.run_qc(duration="210.0")
