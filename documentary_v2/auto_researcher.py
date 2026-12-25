@@ -66,7 +66,7 @@ def search_wikipedia_titles(query: str, limit: int = 10) -> list[str]:
 
 
 def fetch_wikipedia_article(title: str) -> dict[str, Any] | None:
-    params = urllib.parse.urlencode({"action": "query", "prop": "extracts|info", "inprop": "url", "explaintext": "1", "exintro": "0", "exchars": "18000", "redirects": "1", "titles": title, "format": "json"})
+    params = urllib.parse.urlencode({"action": "query", "prop": "extracts|info", "inprop": "url", "explaintext": "1", "exintro": "0", "redirects": "1", "titles": title, "format": "json"})
     data = _http_get_json(f"https://en.wikipedia.org/w/api.php?{params}")
     pages = data.get("query", {}).get("pages", {})
     if not pages:
@@ -74,7 +74,7 @@ def fetch_wikipedia_article(title: str) -> dict[str, Any] | None:
     page = next(iter(pages.values()))
     if page.get("missing") is not None:
         return None
-    extract = str(page.get("extract", "")).strip()
+    extract = str(page.get("extract", "")).strip()[:18000]
     canonical_title = str(page.get("title", title)).strip()
     fullurl = str(page.get("fullurl", "")).strip()
     if len(extract) < 350 or not fullurl.startswith("https://"):
@@ -174,7 +174,7 @@ def build_topic_pack_from_article(article: dict[str, Any], category_slug: str, *
     hi_ok_all = True
     for idx, (key, en_line) in enumerate(zip(chapter_keys, chunks)):
         if idx == len(chunks) - 1:
-            en_line = f"To understand the lasting significance of {title}, connect the evidence, chronology, and human decisions explored in this documentary. What surprised you most?"
+            en_line = en_line[:340] + f" What part of {title} surprised you most?"
         ur_line = translate_text_free(en_line, "ur") if translate_online else None
         hi_line = translate_text_free(en_line, "hi") if translate_online else None
         if not ur_line:
@@ -211,10 +211,13 @@ def discover_live_topic_for_category(category_slug: str, existing_history: list[
     avoid_lower = [a.strip().lower() for a in (avoid_topics or []) if a.strip()]
     rotated = queries[day_seed % len(queries):] + queries[:day_seed % len(queries)]
     for q in rotated[:4]:
+        print(f"[research] Searching Wikipedia: {q}")
         try:
             titles = search_wikipedia_titles(q, limit=12)
-        except Exception:
+        except Exception as exc:
+            print(f"[research] Search failed for {q}: {exc}")
             continue
+        print(f"[research] {len(titles)} candidate titles found for {q}")
         for t in titles:
             norm = normalize_title(t)
             if not norm or norm in seen_norms:
@@ -229,7 +232,10 @@ def discover_live_topic_for_category(category_slug: str, existing_history: list[
                 continue
             if not article:
                 continue
+            print(f"[research] Candidate {article['title']} has {len(article['extract'])} source characters")
             pack = build_topic_pack_from_article(article, category_slug, translate_online=translate_online)
             if pack is not None:
+                print(f"[research] Accepted long-form candidate: {article['title']} ({len(pack['chapters'])} chapters)")
                 return pack
+            print(f"[research] Rejected {article['title']}: insufficient long-form script, timeline or numeric facts")
     return None
