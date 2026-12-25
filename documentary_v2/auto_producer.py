@@ -410,12 +410,7 @@ def select_topic_with_weekly_planner(
                 return item, {"weighted_score": 100.0, "mode": "owner_override", "day_plan": day_plan, "champion": champion_info}
     eligible_items = [item for item in TOPIC_BANK if not planner.is_avoided(item["candidate"].title)]
     same_cat = [i for i in eligible_items if i["candidate"].category_slug == effective_slug]
-    if same_cat:
-        selection = select_best_topic([i["candidate"] for i in same_cat], topics_path)
-        if selection["selected"]:
-            winner_title = selection["selected"]["candidate"]["title"]
-            chosen = next(i for i in same_cat if i["candidate"].title == winner_title)
-            return chosen, {"weighted_score": selection["selected"]["weighted_score"], "mode": day_plan.get("selected_mode", "ai_research"), "day_plan": day_plan, "champion": champion_info}
+    # Prefer a live research pack with enough source material for a long-form script.
     if allow_live_research:
         history = load_topic_history(topics_path)
         sched = planner.load()
@@ -423,6 +418,12 @@ def select_topic_with_weekly_planner(
         live_pack = discover_live_topic_for_category(effective_slug, history, avoid_topics=sched.get("avoid_topics", []), day_seed=day_seed)
         if live_pack is not None:
             return live_pack, {"weighted_score": live_pack["candidate"].weighted_score(), "mode": "live_wikipedia_auto", "day_plan": day_plan, "champion": champion_info}
+    if same_cat:
+        selection = select_best_topic([i["candidate"] for i in same_cat], topics_path)
+        if selection["selected"]:
+            winner_title = selection["selected"]["candidate"]["title"]
+            chosen = next(i for i in same_cat if i["candidate"].title == winner_title)
+            return chosen, {"weighted_score": selection["selected"]["weighted_score"], "mode": day_plan.get("selected_mode", "ai_research"), "day_plan": day_plan, "champion": champion_info}
     pool = eligible_items or TOPIC_BANK
     selection = select_best_topic([i["candidate"] for i in pool], topics_path)
     if not selection["selected"]:
@@ -504,9 +505,11 @@ def run_autonomous_production(output_base: Path, *, mode: str = "main", target_s
     active_ep = episodes[0]
     _store_continuation_backlog(backlog_path, episodes)
     if mode == "pilot":
-        raw_chapters = [{**ch, "duration": 6.0} for ch in (topic_meta["chapters"][0], topic_meta["chapters"][2], topic_meta["chapters"][3], topic_meta["chapters"][-1])]
+        raw_chapters = [{**ch, "duration": 8.0} for ch in (topic_meta["chapters"][0], topic_meta["chapters"][2], topic_meta["chapters"][3], topic_meta["chapters"][-1])]
     else:
         raw_chapters = [dict(ch) for ch in topic_meta["chapters"]]
+        if len(raw_chapters) < 16:
+            raise RuntimeError("Main documentary blocked: live research did not produce at least 16 substantive narration chapters. Refusing to pad a short script into an 8-12 minute video.")
     prod_id = generate_production_id(winner["category_slug"])
     with job_lock(locks_dir, prod_id):
         cm = CheckpointManager(runs_dir, prod_id)
@@ -515,7 +518,8 @@ def run_autonomous_production(output_base: Path, *, mode: str = "main", target_s
         seg_paths, audio_engines, voice_narrated_any, chapter_records = [], set(), False, []
         total_duration, total_frames = 0.0, 0
         thumb_path = cm.run_dir / "thumbnail.png"
-        actual_render_engine = "matplotlib_2d_fallback"
+        actual_render_engine = "blender_3d" if mode == "main" else "matplotlib_2d_fallback"
+        all_blender_chapters = True
         total_est = max(1.0, sum(c["duration"] for c in raw_chapters))
         for s_idx, ch in enumerate(raw_chapters):
             cid = f"ch{s_idx + 1}_{ch['key']}"
@@ -528,23 +532,25 @@ def run_autonomous_production(output_base: Path, *, mode: str = "main", target_s
             ch_frames_dir = cm.frames_dir / cid; ch_frames_dir.mkdir(parents=True, exist_ok=True)
             cm.register_chapter(ChapterManifest(cid, ch["key"].title(), total_frames + 1, total_frames + n_frames, worker="github-cpu"))
             rendered_by_blender = False
-            if (s_idx == 0 or ch["key"] in {"hook", "context"}) and is_blender_available():
-                b_res = render_blender_chapter(
-                    ch_frames_dir,
-                    scene_type=("cosmos" if winner["category_slug"] == "science-universe" else "ancient_monument"),
-                    frames=n_frames,
-                    fps=FPS,
-                    width=1920,
-                    height=1080,
-                )
-                if b_res.get("rendered"):
-                    rendered_by_blender = True
-                    actual_render_engine = "blender_3d"
-                    for local_f in range(n_frames):
-                        fpath = ch_frames_dir / f"frame_{local_f + 1:05d}.png"
-                        if local_f % FPS == 0 or local_f == n_frames - 1:
-                            cm.record_frame(cid, total_frames + local_f + 1, fpath)
+            if mode == "main" or (s_idx == 0 or ch["key"] in {"hook", "context"}):
+                if is_blender_available():
+                    scene_kind = ("cosmos" if winner["category_slug"] == "science-universe" else
+                                  "data_showcase" if ch["key"] == "chart" else
+                                  "timeline_corridor" if ch["key"] == "timeline" else
+                                  "ancient_monument")
+                    b_res = render_blender_chapter(ch_frames_dir, scene_type=scene_kind,
+                        frames=n_frames, fps=FPS, width=1920, height=1080)
+                    if b_res.get("rendered"):
+                        rendered_by_blender = True
+                        for local_f in range(n_frames):
+                            fpath = ch_frames_dir / f"frame_{local_f + 1:05d}.png"
+                            if local_f % FPS == 0 or local_f == n_frames - 1:
+                                cm.record_frame(cid, total_frames + local_f + 1, fpath)
+                if mode == "main" and not rendered_by_blender:
+                    reason = b_res.get("reason", "Blender unavailable") if "b_res" in locals() else "Blender unavailable"
+                    raise RuntimeError(f"Main documentary chapter {cid} failed genuine Blender 3D render: {reason}")
             if not rendered_by_blender:
+                all_blender_chapters = False
                 for local_f in range(n_frames):
                     t = local_f / max(1, n_frames - 1)
                     fpath = ch_frames_dir / f"frame_{local_f + 1:05d}.png"
@@ -576,8 +582,15 @@ def run_autonomous_production(output_base: Path, *, mode: str = "main", target_s
         subprocess.run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(concat_txt), "-c", "copy", "-movflags", "+faststart", str(final_mp4)], check=True, capture_output=True)
         subs = write_subtitles_from_chapters(chapter_records, cm.run_dir)
         seo = build_platform_seo(active_ep["title"], slot.title, raw_chapters[0]["ur"], winner["summary"], topic_meta.get("keywords", [winner["title"]]), winner["sources"])
-        qc = run_qc_gate(final_mp4, thumb_path, subs, winner["sources"], seo, "1920x1080", "1920x1080", min_scene_variety_score=0.92, is_main_production=(mode == "main"), category_title=get_category_title_for_slug(winner["category_slug"], slot.title), production_id=prod_id, render_engine=actual_render_engine)
-        fb_qc = validate_facebook_mp4(final_mp4, content_type="main_documentary" if mode == "main" else "pilot", min_duration_sec=float(MAIN_DOC_MIN_SECONDS), max_duration_sec=float(MAIN_DOC_MAX_SECONDS), max_size_mb=100.0)
+        data_graphics_ok = bool(topic_meta.get("chart_targets") and topic_meta.get("timeline"))
+        qc = run_qc_gate(final_mp4, thumb_path, subs, winner["sources"], seo, "1920x1080", "1920x1080",
+            min_scene_variety_score=0.92, is_main_production=(mode == "main"),
+            voice_narrated=voice_narrated_any, translation_status=topic_meta.get("translation_status"),
+            category_title=get_category_title_for_slug(winner["category_slug"], slot.title),
+            production_id=prod_id, render_engine=actual_render_engine,
+            data_graphics_present=data_graphics_ok, cinematic_3d_verified=(mode == "main" and all_blender_chapters))
+        fb_qc = validate_facebook_mp4(final_mp4, content_type="main_documentary" if mode == "main" else "pilot",
+            min_duration_sec=float(MAIN_DOC_MIN_SECONDS), max_duration_sec=float(MAIN_DOC_MAX_SECONDS), max_size_mb=100.0)
         all_passed = bool(qc["qc_passed"] and fb_qc["valid"])
         if all_passed:
             cm.mark_final_mp4_validated(final_mp4); cm.safe_cleanup_temp_frames()
