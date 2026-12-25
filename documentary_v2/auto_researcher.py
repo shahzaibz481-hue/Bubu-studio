@@ -151,14 +151,14 @@ def build_topic_pack_from_article(article: dict[str, Any], category_slug: str, *
     current = ""
     for sentence in sentences:
         candidate = (current + " " + sentence).strip()
-        if len(candidate) > 255 and current:
+        if len(candidate) > 320 and current:
             chunks.append(current)
             current = sentence
         else:
             current = candidate
     if current:
         chunks.append(current)
-    chunks = [x for x in chunks if len(x) >= 135]
+    chunks = [x for x in chunks if len(x) >= 190]
     if len(chunks) < 16:
         print(f"[research] Rejected {article.get('title', 'unknown')}: only {len(chunks)} substantive narration sections (need 16).")
         return None
