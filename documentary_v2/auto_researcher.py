@@ -216,8 +216,8 @@ def build_topic_pack_from_article(article: dict[str, Any], category_slug: str, *
             hi_line = ""
         # Reject thin translations before rendering. A 30-second chapter needs
         # enough spoken words to sustain narration, not a long music-only gap.
-        if translate_online and len(ur_line.split()) < 45:
-            print(f"[research] Rejected {title}: chapter {key} has only {len(ur_line.split())} Urdu words; need at least 45.")
+        if translate_online and len(ur_line.split()) < 52:
+            print(f"[research] Rejected {title}: chapter {key} has only {len(ur_line.split())} Urdu words; need at least 52.")
             return None
         chapters.append({"key": key, "duration": 30.0, "ur": ur_line, "en": en_line, "hi": hi_line})
     translation_status = {"en": "ok", "ur": "ok" if ur_ok_all else "incomplete", "hi": "ok" if hi_ok_all else "incomplete"}
