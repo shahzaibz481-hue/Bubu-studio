@@ -24,6 +24,8 @@ jobs:
         run: |
           sudo apt-get update -q
           sudo apt-get install -y -q ffmpeg libxi6 libxrender1 libxxf86vm1 libxfixes3 libxkbcommon0 libsm6
+      - name: Install free Python test dependencies
+        run: pip install numpy matplotlib pillow edge-tts
       - name: Compile all Documentary Studio Python modules
         run: python -m py_compile documentary_v2/*.py tests/test_doc_v2_strict.py
       - name: Run strict QC and approval regression tests
