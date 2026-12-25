@@ -1,7 +1,8 @@
 """Apply owner decisions that the dashboard files as small JSON notes in `data/doc_v2/decisions/inbox/`.
 
 GitHub itself authenticates the person (only accounts with write access can commit); the workflow
-passes the committer's login and only the repository owner is accepted. Nothing here publishes.
+passes the committer's login and only the repository owner is accepted. An approval lets the separate
+posting workflow post the video; this module holds no credentials and posts nothing itself.
 """
 from __future__ import annotations
 
@@ -15,6 +16,7 @@ from typing import Any
 
 from documentary_v2.approval_manager import ApprovalManager
 from documentary_v2.checkpoint_manager import utc_now_iso
+from documentary_v2.standards import blocking_reasons
 
 ACTIONS = {"approve", "reject", "revision"}
 PID = re.compile(r"^[A-Za-z0-9._-]{3,120}$")
@@ -27,6 +29,12 @@ def parse(path: Path) -> dict[str, str]:
     return {"decision": d["decision"], "video": d["video"], "note": str(d.get("note", ""))[:2000]}
 
 
+def parts_of(mgr: ApprovalManager, main_id: str, decision: str) -> list[str]:
+    """The six parts are cut from the main documentary, so its decision covers those not yet decided on."""
+    states = {"ready_for_review"} if decision == "approve" else {"ready_for_review", "approved"}
+    return [i["production_id"] for i in mgr._load() if i.get("mode") == "clip" and i.get("main_production_id") == main_id and i.get("status") in states and not (decision == "approve" and blocking_reasons(i))]
+
+
 def apply_inbox(data: Path, actor: str, owner: str) -> list[dict[str, Any]]:
     """Process every waiting note once. Each result, accepted or refused, is kept in the audit log."""
     box, done, mgr, out = data / "decisions" / "inbox", data / "decisions" / "processed", ApprovalManager(data / "review_queue.json"), []
@@ -36,7 +44,8 @@ def apply_inbox(data: Path, actor: str, owner: str) -> list[dict[str, Any]]:
         try:
             if actor.lower() != owner.lower(): raise PermissionError(f"{actor} is not the owner")
             d = parse(f); res.update(d)
-            {"approve": mgr.approve, "reject": mgr.reject, "revision": mgr.request_revision}[d["decision"]](d["video"], actor, d["note"]); res["result"] = "recorded"
+            act = {"approve": mgr.approve, "reject": mgr.reject, "revision": mgr.request_revision}[d["decision"]]; act(d["video"], actor, d["note"]); res["result"] = "recorded"; res["parts"] = 0
+            for part in parts_of(mgr, d["video"], d["decision"]): act(part, actor, "Decided together with the main documentary"); res["parts"] += 1
         except Exception as exc:
             res.update(result="refused", reason=str(exc)); mgr._append(data / "refused_decisions.json", res)
         shutil.move(str(f), done / f.name); out.append(res)

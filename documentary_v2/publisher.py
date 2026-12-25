@@ -1,19 +1,194 @@
-"""Publishing is intentionally disabled in Documentary Studio V2.
+"""Posts videos the owner has approved, each one once per platform. Nothing else can be posted.
 
-This compatibility module fails closed so legacy callers cannot upload, schedule,
-or post content. Owner approval is only a review decision.
+A row is posted only while its video is approved by the owner, still passes every quality rule, and has no
+earlier row for the same platform. A row is saved as `posting` before any upload starts, so a run that stops
+half way is flagged for checking and never uploaded a second time. Every step is kept in `publish_log.json`.
+
+Routes: `api` rows are posted by GitHub itself. `vidiq` rows are posted through the owner's connected vidIQ
+account, whose worker leaves its results in `publish_results/`; tokens never enter this repository.
+
+    python -m documentary_v2.publisher run        # plan, post what GitHub can post, record results
+    python -m documentary_v2.publisher accounts   # check the linked accounts, post nothing
 """
 from __future__ import annotations
-from typing import Any
 
-DISABLED_MESSAGE = "Publishing is disabled in Documentary Studio V2. No upload or scheduling action was performed."
+import argparse
+import json
+import os
+import re
+import sys
+import tempfile
+import urllib.request
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from typing import Any, Callable
 
-def audit_platform_connections(env: dict[str, str] | None = None) -> dict[str, Any]:
-    return {name: {"connected": False, "missing_secrets": ["publishing_disabled_by_scope"]}
-            for name in ("youtube", "youtube_shorts", "tiktok", "instagram", "facebook")}
+from documentary_v2 import standards as S
+from documentary_v2.checkpoint_manager import atomic_write_json, utc_now_iso
 
-def check_publish_eligibility(item: dict[str, Any], all_items: list[dict[str, Any]], platform: str) -> tuple[bool, str]:
-    return False, DISABLED_MESSAGE
+DATA, LOG, PKT = Path("data/doc_v2"), "publish_log.json", timezone(timedelta(hours=5))
+GO_LIVE = "2026-12-25T17:29:00+00:00"   # the owner asked for publishing at this moment; earlier approvals were only reviews
+PLATFORMS = {"main": ("youtube", "facebook"), "short": ("youtube", "tiktok", "instagram", "facebook"), "clip": ("tiktok", "instagram")}
+SLOTS = {"youtube": ("12:30", "18:00", "20:30"), "facebook": ("13:00", "19:00", "21:00"), "tiktok": ("12:00", "13:30", "15:00", "16:30", "18:00", "19:30", "21:00", "22:30"), "instagram": ("12:15", "13:45", "15:15", "16:45", "18:15", "19:45", "21:15", "22:45")}
+OPEN, MAX_TRIES = {"pending"}, 3
 
-def publish_approved_item(*args: Any, **kwargs: Any) -> dict[str, Any]:
-    return {"published": False, "scheduled": False, "upload_started": False, "error": DISABLED_MESSAGE}
+
+def load(path: Path, default: Any) -> Any:
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else default
+
+
+def may_publish(item: dict[str, Any], owner: str) -> str:
+    """Empty when this exact video may be posted now, otherwise the reason it may not."""
+    if item.get("mode") not in PLATFORMS: return "not a publishable video"
+    if item.get("status") != "approved": return f"status is {item.get('status')}"
+    if str(item.get("approved_by", "")).lower() != owner.lower(): return "not approved by the owner"
+    last = (item.get("decision_history") or [{}])[-1]
+    if last.get("action") != "approve" or str(last.get("reviewer", "")).lower() != owner.lower(): return "the newest decision is not the owner's approval"
+    if datetime.fromisoformat(item["approved_at"]) < datetime.fromisoformat(GO_LIVE): return "approved before publishing was switched on"
+    return ", ".join(S.blocking_reasons({**item, "status": "ready_for_review"}))
+
+
+def next_slot(platform: str, taken: set[str], now: datetime) -> str:
+    """First free posting time (Pakistan) at least 40 minutes ahead."""
+    day = now.astimezone(PKT).replace(hour=0, minute=0, second=0, microsecond=0)
+    for d in range(60):
+        for s in SLOTS[platform]:
+            h, m = map(int, s.split(":")); t = day + timedelta(days=d, hours=h, minutes=m)
+            if t >= now + timedelta(minutes=40) and t.isoformat() not in taken: return t.isoformat()
+    raise RuntimeError(f"No free posting time for {platform}")
+
+
+def text_for(item: dict[str, Any], platform: str) -> dict[str, Any]:
+    seo = item.get("seo") or {}; short = item["mode"] != "main"; y = seo.get("youtube_shorts" if platform == "youtube" and short else platform) or {}
+    return {"title": str(y.get("title") or item["title"])[:100], "text": str(y.get("description") or y.get("caption") or item.get("summary") or item["title"]), "tags": list(y.get("tags") or [])[:15]}
+
+
+def plan(data: Path, owner: str, now: datetime, routes: dict[str, str]) -> list[dict[str, Any]]:
+    """Add one row per approved video and platform; withdraw waiting rows whose video is no longer approved."""
+    rows, items = load(data / LOG, []), {i["production_id"]: i for i in load(data / "review_queue.json", [])}; have = {r["key"] for r in rows}
+    for r in rows:
+        why = may_publish(items.get(r["production_id"], {}), owner)
+        if r["status"] in OPEN and why: r.update(status="withdrawn", error=why, updated_at=utc_now_iso())
+        elif r["status"] == "withdrawn" and not why: r.update(status="pending", error="", updated_at=utc_now_iso(), publish_at=next_slot(r["platform"], {x["publish_at"] for x in rows if x["platform"] == r["platform"]}, now))
+    for pid, item in items.items():
+        if may_publish(item, owner): continue
+        for p in PLATFORMS[item["mode"]]:
+            if (key := f"{pid}|{p}") in have: continue
+            at = next_slot(p, {r["publish_at"] for r in rows if r["platform"] == p}, now)
+            rows.append({"key": key, "production_id": pid, "platform": p, "mode": item["mode"], "route": routes[p], "status": "pending", "publish_at": at, "tries": 0, "url": "", "error": "", "video_url": item["video_url"], "thumbnail_url": item.get("thumbnail_url", ""), "duration_seconds": item["duration_seconds"], **text_for(item, p), "approved_at": item["approved_at"], "approved_by": item["approved_by"], "created_at": utc_now_iso(), "updated_at": utc_now_iso()})
+    atomic_write_json(data / LOG, rows); return rows
+
+
+def mark(data: Path, key: str, **fields: Any) -> dict[str, Any]:
+    rows = load(data / LOG, []); row = next(r for r in rows if r["key"] == key); row.update(fields, updated_at=utc_now_iso()); row.setdefault("history", []).append({"at": utc_now_iso(), **{k: v for k, v in fields.items() if k in ("status", "url", "error")}}); atomic_write_json(data / LOG, rows); return row
+
+
+def claim(data: Path, key: str, owner: str) -> dict[str, Any] | None:
+    """Reserve a row just before uploading; None when it was taken, rejected or withdrawn meanwhile."""
+    row = next((r for r in load(data / LOG, []) if r["key"] == key), None); item = next((i for i in load(data / "review_queue.json", []) if row and i["production_id"] == row["production_id"]), {})
+    if not row or row["status"] != "pending" or may_publish(item, owner): return None
+    now = datetime.now(timezone.utc); at = row["publish_at"]
+    if datetime.fromisoformat(at) < now + timedelta(minutes=20): at = next_slot(row["platform"], {r["publish_at"] for r in load(data / LOG, []) if r["platform"] == row["platform"]}, now)
+    return mark(data, key, status="posting", tries=row["tries"] + 1, publish_at=at)
+
+
+def apply_results(data: Path) -> int:
+    """Take over what the vidIQ worker reported: [{key, status: posting|scheduled|published|failed, url, post_id, error}]."""
+    n = 0
+    for f in sorted((data / "publish_results").glob("*.json")):
+        known = {r["key"]: r for r in load(data / LOG, [])}
+        try: rows = json.loads(f.read_text(encoding="utf-8")); assert isinstance(rows, list)
+        except (ValueError, AssertionError): rows = []; print(f"[publish] unreadable result file {f.name}")
+        for x in rows:
+            r = known.get(x.get("key")); u = str(x.get("url") or "")
+            if not r or r["route"] != "vidiq" or x.get("status") not in {"posting", "scheduled", "published", "failed"} or r["status"] == "published" or (u and not u.startswith("https://")): print(f"[publish] ignored result for {x.get('key')}"); continue
+            mark(data, x["key"], status=x["status"], url=u or r["url"], error=str(x.get("error") or "")[:300], **({"post_id": str(x["post_id"])[:80]} if x.get("post_id") else {})); n += 1
+        f.unlink()
+    return n
+
+
+# ------------------------------------------------------------------ the uploads GitHub can do itself
+def fetch(url: str, out: Path) -> Path:
+    if not url.startswith(S.RELEASE_BASE): raise ValueError("The video is not hosted in this repository's releases.")
+    try:
+        with urllib.request.urlopen(url, timeout=120) as r: out.write_bytes(r.read())
+    except OSError as exc: raise RuntimeError(f"Video file could not be downloaded: {exc}") from exc
+    return out
+
+
+def upload(row: dict[str, Any], folder: Path) -> str:
+    """Post one video with the repository's existing upload code. Returns its public link."""
+    from bot import publish
+    at = datetime.fromisoformat(row["publish_at"]); video = fetch(row["video_url"], folder / "video.mp4")
+    if row["platform"] == "facebook":
+        if row["mode"] == "main": return publish.facebook_upload(str(video), row["title"], row["text"], at)
+        return publish.facebook_reel_upload(str(video), f"{row['title']}\n\n{row['text']}", at, row["title"])
+    from googleapiclient.http import MediaFileUpload
+    yt = publish._yt(); body = {"snippet": {"title": publish.clean(row["title"])[:100], "description": publish.clean(row["text"])[:4900], "tags": row["tags"], "categoryId": "27"}, "status": {"privacyStatus": "private", "publishAt": at.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z"), "selfDeclaredMadeForKids": False}}
+    req, res = yt.videos().insert(part="snippet,status", body=body, media_body=MediaFileUpload(str(video), chunksize=8 << 20, resumable=True)), None
+    while res is None: _, res = req.next_chunk()
+    try: yt.thumbnails().set(videoId=res["id"], media_body=MediaFileUpload(str(fetch(row["thumbnail_url"], folder / "thumb.jpg")))).execute()
+    except Exception as exc: print(f"[publish] poster not set: {exc}")
+    return f"https://youtu.be/{res['id']}"
+
+
+def video_id(url: str) -> str:
+    m = re.search(r"(?:v=|youtu\.be/|shorts/)([\w-]{11})", url or ""); return m.group(1) if m else ""
+
+
+def correct_audience(rows: list[dict[str, Any]], save: Callable[[str], Any]) -> None:
+    """The channel was set up for children's cartoons: documentaries must not carry its "made for kids" label."""
+    todo = {video_id(r["url"]): r["key"] for r in rows if r["platform"] == "youtube" and r["status"] in ("scheduled", "published") and not r.get("audience_checked") and video_id(r["url"])}
+    if not todo or not os.environ.get("YT_REFRESH_TOKEN"): return
+    from bot import publish
+    yt = publish._yt()
+    for v in yt.videos().list(part="status", id=",".join(list(todo)[:50])).execute().get("items", []):
+        st = v["status"]
+        if st.get("madeForKids") or st.get("selfDeclaredMadeForKids"):
+            yt.videos().update(part="status", body={"id": v["id"], "status": {**{k: st[k] for k in ("privacyStatus", "publishAt", "license", "embeddable", "publicStatsViewable") if k in st}, "selfDeclaredMadeForKids": False}}).execute()
+        save(todo[v["id"]])
+
+
+def routes() -> dict[str, str]:
+    """YouTube moves to GitHub by itself once Google's audit has passed (checked twice a week on main)."""
+    try:
+        with urllib.request.urlopen(f"https://raw.githubusercontent.com/{S.REPO}/main/config.json", timeout=30) as r: api = json.load(r).get("youtube_upload") == "api"
+    except (OSError, ValueError): api = False
+    return {"youtube": "api" if api else "vidiq", "facebook": "api", "tiktok": "vidiq", "instagram": "vidiq"}
+
+
+def cmd_run(owner: str) -> int:
+    from documentary_v2.auto_producer import with_state
+    way = routes(); rows = with_state(lambda: (apply_results(DATA), plan(DATA, owner, datetime.now(timezone.utc), way))[1], "doc-v2: publishing plan"); bad = 0
+    for r in [r for r in rows if r["route"] == "api" and r["status"] == "pending"]:
+        row = with_state(lambda k=r["key"]: claim(DATA, k, owner), f"doc-v2: posting {r['key']}")
+        if not row: continue
+        try:
+            with tempfile.TemporaryDirectory() as t: url = upload(row, Path(t))
+            done = {"status": "scheduled", "url": url, "error": ""}
+        except Exception as exc:
+            # Only a clear refusal by the platform is tried again; after a lost connection the post may exist.
+            refused = isinstance(exc, (RuntimeError, ValueError)) and not isinstance(exc, (OSError, json.JSONDecodeError)); done = {"status": "pending" if refused and row["tries"] < MAX_TRIES else "failed" if refused else "check", "error": re.sub(r"access_token=[^&\s]+", "access_token=…", f"{type(exc).__name__}: {exc}")[:300]}; bad += 1
+        with_state(lambda k=r["key"], d=done: mark(DATA, k, **d), f"doc-v2: {done['status']} {r['key']}"); print(f"[publish] {r['key']}: {done['status']} {done.get('url', '')}{done['error']}")
+    correct_audience(rows, lambda k: with_state(lambda: mark(DATA, k, audience_checked=True), f"doc-v2: audience checked {k}"))
+    for r in load(DATA / LOG, []): print(f"{r['key']}: {r['status']} via {r['route']} at {r['publish_at']}")
+    return 1 if bad else 0
+
+
+def cmd_accounts() -> int:
+    """Read-only check of the accounts GitHub is linked to."""
+    import requests
+    from bot import publish
+    from documentary_v2.auto_producer import with_state
+    out = load(DATA / "accounts.json", {}); way = routes(); now = utc_now_iso()
+    try: ch = publish._yt().channels().list(part="snippet,status", mine=True).execute()["items"][0]; out["youtube"] = {"name": ch["snippet"]["title"], "handle": ch["snippet"].get("customUrl", ""), "connected": True, "channel_made_for_kids": ch["status"].get("madeForKids"), "route": way["youtube"], "checked_at": now}
+    except Exception as exc: out["youtube"] = {**out.get("youtube", {}), "connected": False, "error": type(exc).__name__, "checked_at": now}
+    try:
+        page = os.environ["FB_PAGE_ID"]; j = requests.get(f"https://graph.facebook.com/v21.0/{page}", params={"fields": "name,link", "access_token": publish._fb_page_token(page, os.environ["FB_PAGE_TOKEN"])}, timeout=60).json(); out["facebook"] = {"name": j["name"], "handle": j.get("link", ""), "connected": True, "route": "api", "checked_at": now}
+    except Exception as exc: out["facebook"] = {**out.get("facebook", {}), "connected": False, "error": type(exc).__name__, "checked_at": now}
+    with_state(lambda: atomic_write_json(DATA / "accounts.json", out), "doc-v2: linked accounts checked"); print(json.dumps(out, ensure_ascii=False, indent=1)); return 0 if all(out[k]["connected"] for k in ("youtube", "facebook")) else 1
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser(); ap.add_argument("command", choices=("run", "accounts")); ap.add_argument("--owner", default=S.REPO.split("/")[0]); a = ap.parse_args()
+    sys.exit(cmd_accounts() if a.command == "accounts" else cmd_run(a.owner))

@@ -1,7 +1,7 @@
 name: Documentary Studio V2 — Record owner review decisions
 # The dashboard files each decision as a small note in data/doc_v2/decisions/inbox/.
 # GitHub signs the owner in; notes from anyone else are refused and logged.
-# This only records decisions. It holds no social media credentials and cannot publish.
+# It holds no social media credentials. After an approval it starts the separate posting workflow.
 # Named apart from the Cartoon Studio's approvals.yml, which is switched off while cartoon posting is frozen.
 on:
   push:
@@ -41,6 +41,8 @@ jobs:
               # Approving the style sample restarts the full documentaries (they still wait for review).
               if grep -q '"video": "style-sample' /tmp/decisions.txt && grep -q '"decision": "approve"' /tmp/decisions.txt && grep -q '"result": "recorded"' /tmp/decisions.txt; then
                 gh workflow run doc-v2-daily-pipeline.yml --repo "$GITHUB_REPOSITORY" --ref documentary-studio-v2
+              elif grep -q '"result": "recorded"' /tmp/decisions.txt; then
+                gh workflow run doc-v2-approval-publish.yml --repo "$GITHUB_REPOSITORY" --ref documentary-studio-v2
               fi
               exit 0
             fi

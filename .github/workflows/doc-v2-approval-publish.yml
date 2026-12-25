@@ -1,20 +1,31 @@
-name: Documentary Studio V2 — Publishing Disabled
+name: Documentary Studio V2 — Post approved videos
+# Posts only videos the owner approved on the dashboard, once per platform (documentary_v2/publisher.py).
+# Uses the accounts already linked to this repository. Tokens stay in GitHub's secrets.
 on:
+  push:
+    branches: [documentary-studio-v2]
+    paths: ["data/doc_v2/publish_results/**", ".github/workflows/doc-v2-approval-publish.yml"]
   workflow_dispatch:
-    inputs:
-      confirmation:
-        description: "This workflow is intentionally disabled. No publishing is available."
-        required: true
-        type: choice
-        options: [disabled]
 permissions:
-  contents: read
+  contents: write
+concurrency: { group: doc-v2-publish, cancel-in-progress: false }
 jobs:
-  blocked:
+  publish:
+    if: github.ref == 'refs/heads/documentary-studio-v2' && (github.actor == github.repository_owner || github.actor == 'github-actions[bot]')
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     steps:
-      - name: Explicitly block all publishing
+      - uses: actions/checkout@v4
+        with: { ref: documentary-studio-v2 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q requests google-api-python-client google-auth
+      - env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
         run: |
-          echo "Publishing, uploading, and scheduling are intentionally disabled in this project."
-          echo "Use the review-only decision workflow. No platform credentials are accessed."
-          exit 1
+          python -m documentary_v2.publisher accounts || echo "::warning::An account needs attention; see the check above."
+          python -m documentary_v2.publisher run

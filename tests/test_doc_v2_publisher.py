@@ -1,0 +1,61 @@
+"""Posting rules: owner approval only, once per platform, nothing repeated after a crash. No network."""
+import json
+import sys
+import tempfile
+import unittest
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from unittest import mock
+
+ROOT = Path(__file__).resolve().parents[1]; sys.path.insert(0, str(ROOT)); sys.path.insert(0, str(ROOT / "tests"))
+from documentary_v2 import publisher as P
+from documentary_v2.approval_manager import ApprovalManager
+from test_doc_v2_rules import video
+
+NOW, WAY = datetime(2027, 1, 4, 4, 0, tzinfo=timezone.utc), {"youtube": "vidiq", "facebook": "api", "tiktok": "vidiq", "instagram": "vidiq"}
+
+
+class Posting(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory(); self.d = Path(self.tmp.name); self.m = ApprovalManager(self.d / "review_queue.json")
+        for i in "abc": self.m.submit_for_review(video(production_id=f"doc-{i}"))
+        self.m.submit_for_review(video(production_id="doc-a-short-01", mode="short", duration_seconds=40, output_resolution="1080x1920"))
+    def tearDown(self): self.tmp.cleanup()
+    def plan(self): return {r["key"]: r for r in P.plan(self.d, "owner", NOW, WAY)}
+    def change(self, pid, **kw):
+        rows = json.loads((self.d / "review_queue.json").read_text()); next(r for r in rows if r["production_id"] == pid).update(kw); (self.d / "review_queue.json").write_text(json.dumps(rows))
+
+    def test_nothing_is_posted_without_the_owners_approval(self):
+        self.assertEqual(self.plan(), {}); self.m.approve("doc-a", "stranger"); self.m.reject("doc-b", "owner"); self.m.request_revision("doc-c", "owner", "x"); self.assertEqual(self.plan(), {})
+
+    def test_failed_quality_old_approvals_and_samples_are_never_posted(self):
+        for kw in (dict(qc_passed=False), dict(approved_at="2026-12-25T15:00:00+00:00"), dict(is_test_only=True), dict(mode="sample"), dict(duration_seconds=20)):
+            with self.subTest(kw):
+                self.setUp(); self.m.approve("doc-a", "owner"); self.change("doc-a", **kw); self.assertEqual(self.plan(), {})
+
+    def test_one_row_per_platform_and_no_duplicates(self):
+        self.m.approve("doc-a", "Owner"); self.m.approve("doc-a-short-01", "owner"); first = self.plan()
+        self.assertEqual(set(first), {"doc-a|youtube", "doc-a|facebook", "doc-a-short-01|youtube", "doc-a-short-01|tiktok", "doc-a-short-01|instagram", "doc-a-short-01|facebook"}); self.assertEqual(self.plan(), first)
+        for p in ("youtube", "facebook"): self.assertNotEqual(first[f"doc-a|{p}"]["publish_at"], first[f"doc-a-short-01|{p}"]["publish_at"])
+        self.assertTrue(all(datetime.fromisoformat(r["publish_at"]) >= NOW + timedelta(minutes=40) for r in first.values()))
+
+    def test_a_row_is_claimed_once_and_a_later_rejection_stops_it(self):
+        self.m.approve("doc-a", "owner"); self.m.approve("doc-b", "owner"); self.plan(); self.assertEqual(P.claim(self.d, "doc-a|facebook", "owner")["status"], "posting"); self.assertIsNone(P.claim(self.d, "doc-a|facebook", "owner"))
+        self.m.reject("doc-b", "owner"); self.assertIsNone(P.claim(self.d, "doc-b|facebook", "owner")); rows = self.plan(); self.assertEqual(rows["doc-b|facebook"]["status"], "withdrawn"); self.assertEqual(rows["doc-a|facebook"]["status"], "posting")
+
+    def test_worker_results_are_checked(self):
+        self.m.approve("doc-a", "owner"); self.plan(); box = self.d / "publish_results"; box.mkdir()
+        (box / "1.json").write_text(json.dumps([{"key": "doc-a|youtube", "status": "scheduled", "url": "https://youtu.be/abcdefghijk"}, {"key": "doc-a|facebook", "status": "published"}, {"key": "x", "status": "published"}, {"key": "doc-a|youtube", "status": "published", "url": "javascript:1"}])); (box / "2.json").write_text("broken")
+        self.assertEqual(P.apply_results(self.d), 1); rows = self.plan(); self.assertEqual((rows["doc-a|youtube"]["status"], rows["doc-a|facebook"]["status"]), ("scheduled", "pending")); self.assertFalse(list(box.glob("*")))
+
+    def test_upload_failures(self):
+        for exc, want in ((RuntimeError("400 refused"), "pending"), (ConnectionResetError("lost access_token=abc"), "check"), (json.JSONDecodeError("x", "", 0), "check")):
+            with self.subTest(want), mock.patch.object(P, "DATA", self.d), mock.patch.object(P, "routes", lambda: WAY), mock.patch.object(P, "upload", side_effect=exc):
+                self.setUp(); P.DATA = self.d; self.m.approve("doc-a", "owner"); self.assertEqual(P.cmd_run("owner"), 1); r = next(r for r in json.loads((self.d / P.LOG).read_text()) if r["key"] == "doc-a|facebook"); self.assertEqual(r["status"], want); self.assertNotIn("abc", r["error"])
+
+    def test_only_this_repositorys_files_are_fetched(self):
+        with self.assertRaises(ValueError): P.fetch("https://example.com/x.mp4", self.d / "x")
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -8,7 +8,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from documentary_v2 import decisions, facebook_qc, publisher
+from documentary_v2 import decisions, facebook_qc
 from documentary_v2.approval_manager import ApprovalManager
 from documentary_v2.qc_gate import run_qc_gate
 from documentary_v2.standards import blocking_reasons, duration_ok
@@ -103,9 +103,10 @@ class Decisions(unittest.TestCase):
             with self.subTest(bad), self.assertRaises(ValueError): self.m.submit_for_review(video(production_id="new", **bad))
         with self.assertRaises(ValueError): self.m.submit_for_review(video(production_id="doc-a"))
 
-    def test_publishing_is_disabled(self):
-        self.assertFalse(hasattr(self.m, "publish")); r = publisher.publish_approved_item({"production_id": "x"}, "youtube"); self.assertFalse(r["published"] or r["scheduled"])
-        for f in ("doc-v2-daily-pipeline.yml", "doc-v2-decisions.yml", "doc-v2-pages.yml", "doc-v2-tests.yml", "doc-v2-approval-publish.yml"): self.assertNotIn("secrets.", (ROOT / ".github/workflows" / f).read_text(), f)
+    def test_only_the_posting_workflow_holds_credentials(self):
+        self.assertFalse(hasattr(self.m, "publish"))
+        for f in (ROOT / ".github/workflows").glob("doc-v2-*.yml"):
+            if f.name != "doc-v2-approval-publish.yml": self.assertNotIn("secrets.", f.read_text(), f.name)
 
 
 if __name__ == "__main__":

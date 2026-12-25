@@ -8,12 +8,13 @@ from typing import Any
 
 MAIN_MIN_SECONDS, MAIN_TARGET_SECONDS, MAIN_MAX_SECONDS = 180.0, 210.0, 240.0
 SHORT_MIN_SECONDS, SHORT_MAX_SECONDS = 30.0, 60.0
+CLIP_MIN_SECONDS, CLIP_MAX_SECONDS = 15.0, 60.0   # "Part 1" to "Part 6", cut from the main documentary
 MAX_FILE_SIZE_MB = 100.0
 FPS = 24
 SAMPLE_MIN_SECONDS, SAMPLE_MAX_SECONDS = 12.0, 18.0   # a style clip the owner approves before full production
-RESOLUTION = {"main": "1920x1080", "short": "1080x1920", "sample": "1920x1080"}
-SHORTS_PER_MAIN = 5
-WEEKLY_MAINS = 3
+RESOLUTION = {"main": "1920x1080", "short": "1080x1920", "clip": "1080x1920", "sample": "1920x1080"}
+SHORTS_PER_MAIN, CLIPS_PER_MAIN = 2, 6
+DAILY_MAINS, WEEKLY_MAINS = 1, 7
 REPO = "shahzaibz481-hue/Bubu-studio"
 RELEASE_BASE = f"https://github.com/{REPO}/releases/download/"
 
@@ -23,6 +24,8 @@ def duration_ok(mode: str, seconds: float) -> bool:
         return MAIN_MIN_SECONDS <= seconds <= MAIN_MAX_SECONDS
     if mode == "sample":
         return SAMPLE_MIN_SECONDS <= seconds <= SAMPLE_MAX_SECONDS
+    if mode == "clip":
+        return CLIP_MIN_SECONDS <= seconds <= CLIP_MAX_SECONDS
     return mode == "short" and SHORT_MIN_SECONDS <= seconds <= SHORT_MAX_SECONDS
 
 

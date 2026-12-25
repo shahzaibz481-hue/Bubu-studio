@@ -1,4 +1,4 @@
-"""Approval-only state manager. No publishing, uploading, or scheduling code exists here."""
+"""Review decisions. Nothing is uploaded here; `publisher.py` posts what the owner approved."""
 from __future__ import annotations
 import json
 from pathlib import Path
@@ -14,7 +14,7 @@ class ApprovalManager:
         self.decision_log_path = self.data_dir / "decision_log.json"
         self.revision_tasks_path = self.data_dir / "revision_tasks.json"
 
-    # A later owner decision may replace an earlier one: nothing is published on approval.
+    # A later owner decision may replace an earlier one; videos still waiting for posting are then withdrawn.
     def _load(self) -> list[dict[str, Any]]:
         if not self.queue_path.exists(): return []
         data = json.loads(self.queue_path.read_text(encoding="utf-8"))
@@ -49,7 +49,7 @@ class ApprovalManager:
         mode, duration = item.get("mode", "main"), float(item.get("duration_seconds") or 0)
         if mode not in RESOLUTION: raise ValueError(f"Unsupported mode: {mode}.")
         if not duration_ok(mode, duration):
-            raise ValueError(f"Duration {duration:.2f}s is outside the {'180-240' if mode == 'main' else '30-60'} second rule. Split long topics into numbered parts.")
+            raise ValueError(f"Duration {duration:.2f}s is outside the length rule for {mode}. Split long topics into numbered parts.")
         reasons = blocking_reasons({**item, "status": "ready_for_review"})
         if reasons: raise ValueError(f"Video may not enter review: {', '.join(reasons)}")
         pid = item.get("production_id")
