@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25T20:36:43.748967+00:00",
+  "updated": "2026-12-25T20:51:10.408351+00:00",
   "topics": {
     "history-civilizations": [
       {
@@ -6953,13 +6953,2192 @@
         "languages": 13
       }
     ],
-    "business-billionaires": [],
+    "business-billionaires": [
+      {
+        "title": "YouTube",
+        "about": "Video-sharing platform",
+        "kind": "Video game companies of Japan",
+        "readers": 1000195,
+        "languages": 213
+      },
+      {
+        "title": "Google",
+        "about": "American multinational technology company",
+        "kind": "Multinational companies headquartered in the United States",
+        "readers": 582758,
+        "languages": 187
+      },
+      {
+        "title": "Berkshire Hathaway",
+        "about": "American multinational conglomerate holding company",
+        "kind": "Multinational companies headquartered in the United States",
+        "readers": 416878,
+        "languages": 54
+      },
+      {
+        "title": "Amazon (company)",
+        "about": "American multinational technology conglomerate",
+        "kind": "Companies based in Seattle",
+        "readers": 154142,
+        "languages": 116
+      },
+      {
+        "title": "Lockheed Martin F-35 Lightning II",
+        "about": "American stealth multirole fighter aircraft",
+        "kind": "Aircraft manufacturers of the United States",
+        "readers": 151240,
+        "languages": 73
+      },
+      {
+        "title": "John D. Rockefeller",
+        "about": "American business magnate (1839–1937)",
+        "kind": "American industrialists",
+        "readers": 146950,
+        "languages": 83
+      },
+      {
+        "title": "FTX",
+        "about": "Bankrupt Bahamian cryptocurrency exchange (2019–2022)",
+        "kind": "Corporate scandals",
+        "readers": 143826,
+        "languages": 25
+      },
+      {
+        "title": "J. Paul Getty",
+        "about": "American industrialist (1892–1976)",
+        "kind": "American industrialists",
+        "readers": 140474,
+        "languages": 50
+      },
+      {
+        "title": "Muammar Gaddafi",
+        "about": "Leader of Libya from 1969 to 2011",
+        "kind": "Defunct airlines of the United States",
+        "readers": 133968,
+        "languages": 145
+      },
+      {
+        "title": "Howard Hughes",
+        "about": "American aviator, aerospace engineer and business magnate (1905–1976)",
+        "kind": "Defunct airlines of the United States",
+        "readers": 128185,
+        "languages": 69
+      },
+      {
+        "title": "Apple Inc.",
+        "about": "American multinational technology company",
+        "kind": "Multinational companies headquartered in the United States",
+        "readers": 127756,
+        "languages": 157
+      },
+      {
+        "title": "The Walt Disney Company",
+        "about": "American media and entertainment conglomerate",
+        "kind": "Multinational companies headquartered in the United States",
+        "readers": 108659,
+        "languages": 125
+      },
+      {
+        "title": "Enron",
+        "about": "Defunct American energy company (1985–2007)",
+        "kind": "Economic bubbles",
+        "readers": 100543,
+        "languages": 41
+      },
+      {
+        "title": "Neil Armstrong",
+        "about": "American astronaut and lunar explorer (1930–2012)",
+        "kind": "Aircraft manufacturers of the United States",
+        "readers": 100527,
+        "languages": 174
+      },
+      {
+        "title": "General Dynamics F-16 Fighting Falcon",
+        "about": "American multi-role fighter aircraft",
+        "kind": "Aircraft manufacturers of the United States",
+        "readers": 99327,
+        "languages": 81
+      },
+      {
+        "title": "Microsoft",
+        "about": "American multinational technology conglomerate",
+        "kind": "Multinational companies headquartered in the United States",
+        "readers": 94497,
+        "languages": 166
+      },
+      {
+        "title": "Walmart",
+        "about": "American multinational retail corporation",
+        "kind": "Multinational companies headquartered in the United States",
+        "readers": 91573,
+        "languages": 81
+      },
+      {
+        "title": "Juventus FC",
+        "about": "Association football club in Turin, Italy",
+        "kind": "Car manufacturers of Italy",
+        "readers": 82717,
+        "languages": 120
+      },
+      {
+        "title": "Lockheed Martin F-22 Raptor",
+        "about": "American stealth air superiority fighter",
+        "kind": "Aircraft manufacturers of the United States",
+        "readers": 82265,
+        "languages": 80
+      },
+      {
+        "title": "Apollo 11",
+        "about": "First crewed Moon landing (1969)",
+        "kind": "Aircraft manufacturers of the United States",
+        "readers": 80051,
+        "languages": 105
+      },
+      {
+        "title": "East India Company",
+        "about": "British joint-stock company (1600–1874)",
+        "kind": "Trading companies",
+        "readers": 79460,
+        "languages": 92
+      },
+      {
+        "title": "McDonald's",
+        "about": "American multinational fast-food chain",
+        "kind": "Fast-food chains of the United States",
+        "readers": 78893,
+        "languages": 124
+      },
+      {
+        "title": "Alphabet Inc.",
+        "about": "American international technology conglomerate",
+        "kind": "Conglomerate companies of the United States",
+        "readers": 73649,
+        "languages": 71
+      },
+      {
+        "title": "Boeing 777",
+        "about": "Large twin-aisle airliner family",
+        "kind": "Aircraft manufacturers of the United States",
+        "readers": 70605,
+        "languages": 76
+      },
+      {
+        "title": "Tesla, Inc.",
+        "about": "American electric vehicle and clean energy company",
+        "kind": "Multinational companies headquartered in the United States",
+        "readers": 66832,
+        "languages": 106
+      },
+      {
+        "title": "Ford Motor Company",
+        "about": "American multinational automobile manufacturer",
+        "kind": "Multinational companies headquartered in the United States",
+        "readers": 66494,
+        "languages": 114
+      },
+      {
+        "title": "Boeing 747",
+        "about": "American wide-body four-engined jet long-range aircraft",
+        "kind": "Aircraft manufacturers of the United States",
+        "readers": 65213,
+        "languages": 86
+      },
+      {
+        "title": "Boeing B-52 Stratofortress",
+        "about": "American strategic bomber aircraft",
+        "kind": "Aircraft manufacturers of the United States",
+        "readers": 64505,
+        "languages": 67
+      },
+      {
+        "title": "United States dollar",
+        "about": "Currency",
+        "kind": "Currencies of Asia",
+        "readers": 63214,
+        "languages": 177
+      },
+      {
+        "title": "Oracle Corporation",
+        "about": "American multinational computer corporation",
+        "kind": "Multinational companies headquartered in the United States",
+        "readers": 62331,
+        "languages": 73
+      },
+      {
+        "title": "IBM",
+        "about": "American multinational technology company",
+        "kind": "Multinational companies headquartered in the United States",
+        "readers": 60441,
+        "languages": 102
+      },
+      {
+        "title": "Cornelius Vanderbilt",
+        "about": "American business tycoon (1794–1877)",
+        "kind": "American industrialists",
+        "readers": 59828,
+        "languages": 46
+      },
+      {
+        "title": "Niki Lauda",
+        "about": "Austrian racing driver (1949–2019)",
+        "kind": "Car manufacturers of Germany",
+        "readers": 59729,
+        "languages": 71
+      },
+      {
+        "title": "Enron scandal",
+        "about": "2001 accounting scandal",
+        "kind": "Accounting scandals",
+        "readers": 59549,
+        "languages": 26
+      },
+      {
+        "title": "Toyota",
+        "about": "Japanese automotive manufacturer",
+        "kind": "Multinational companies headquartered in Japan",
+        "readers": 59161,
+        "languages": 142
+      },
+      {
+        "title": "Andrew Carnegie",
+        "about": "American industrialist and philanthropist (1835–1919)",
+        "kind": "American industrialists",
+        "readers": 59013,
+        "languages": 79
+      },
+      {
+        "title": "Réunion",
+        "about": "Overseas department of France",
+        "kind": "Trading companies",
+        "readers": 58065,
+        "languages": 156
+      },
+      {
+        "title": "Euro",
+        "about": "Currency of the European Union",
+        "kind": "Currencies of Asia",
+        "readers": 57747,
+        "languages": 216
+      },
+      {
+        "title": "BMW",
+        "about": "German automotive manufacturer",
+        "kind": "Multinational companies headquartered in Germany",
+        "readers": 56840,
+        "languages": 109
+      },
+      {
+        "title": "Ted Turner",
+        "about": "American media mogul (1938–2026)",
+        "kind": "Companies based in Seattle",
+        "readers": 56606,
+        "languages": 64
+      },
+      {
+        "title": "Rocky Marciano",
+        "about": "American boxer (1923–1969)",
+        "kind": "Companies based in Seattle",
+        "readers": 55785,
+        "languages": 54
+      },
+      {
+        "title": "The Voice (American TV series)",
+        "about": "American talent competition series",
+        "kind": "Companies based in Seattle",
+        "readers": 55554,
+        "languages": 26
+      },
+      {
+        "title": "Yahoo",
+        "about": "American web portal",
+        "kind": "Multinational companies headquartered in the United States",
+        "readers": 54717,
+        "languages": 111
+      },
+      {
+        "title": "General Motors",
+        "about": "American multinational automotive company",
+        "kind": "Multinational companies headquartered in the United States",
+        "readers": 54418,
+        "languages": 83
+      },
+      {
+        "title": "Sony",
+        "about": "Japanese multinational conglomerate",
+        "kind": "Multinational companies headquartered in Japan",
+        "readers": 53964,
+        "languages": 107
+      },
+      {
+        "title": "McDonnell Douglas F-15 Eagle",
+        "about": "Multirole and air superiority fighter family",
+        "kind": "Aircraft manufacturers of the United States",
+        "readers": 52619,
+        "languages": 66
+      },
+      {
+        "title": "Naruto",
+        "about": "Japanese manga series by Masashi Kishimoto",
+        "kind": "Video game companies of Japan",
+        "readers": 52146,
+        "languages": 106
+      },
+      {
+        "title": "McDonnell Douglas F-4 Phantom II",
+        "about": "Fighter aircraft family developed from 1958",
+        "kind": "Aircraft manufacturers of the United States",
+        "readers": 51500,
+        "languages": 58
+      },
+      {
+        "title": "JPMorgan Chase",
+        "about": "American multinational banking institution",
+        "kind": "Multinational companies headquartered in the United States",
+        "readers": 51374,
+        "languages": 57
+      },
+      {
+        "title": "Rod Serling",
+        "about": "American screenwriter (1924–1975)",
+        "kind": "Companies based in Seattle",
+        "readers": 51268,
+        "languages": 35
+      },
+      {
+        "title": "Lockheed Martin",
+        "about": "American aerospace, defense, security, and technology company",
+        "kind": "Aircraft manufacturers of the United States",
+        "readers": 50399,
+        "languages": 67
+      },
+      {
+        "title": "Nike, Inc.",
+        "about": "American athletic equipment company",
+        "kind": "Multinational companies headquartered in the United States",
+        "readers": 50317,
+        "languages": 83
+      },
+      {
+        "title": "Boeing 737",
+        "about": "Single-aisle airliner family",
+        "kind": "Aircraft manufacturers of the United States",
+        "readers": 49884,
+        "languages": 87
+      },
+      {
+        "title": "Scuderia Ferrari",
+        "about": "Italian Formula One team",
+        "kind": "Car manufacturers of Italy",
+        "readers": 48814,
+        "languages": 65
+      },
+      {
+        "title": "Nestlé",
+        "about": "Swiss multinational food and drink company",
+        "kind": "Multinational companies headquartered in Switzerland",
+        "readers": 48499,
+        "languages": 90
+      },
+      {
+        "title": "Samsung",
+        "about": "South Korean multinational conglomerate",
+        "kind": "Multinational companies headquartered in South Korea",
+        "readers": 48451,
+        "languages": 122
+      },
+      {
+        "title": "EBay",
+        "about": "American multinational e-commerce corporation",
+        "kind": "Multinational companies headquartered in the United States",
+        "readers": 47681,
+        "languages": 89
+      },
+      {
+        "title": "Starbucks",
+        "about": "American multinational coffeehouse chain",
+        "kind": "Companies based in Seattle",
+        "readers": 47433,
+        "languages": 90
+      },
+      {
+        "title": "Ferrari",
+        "about": "Italian luxury sports car manufacturer",
+        "kind": "Car manufacturers of Italy",
+        "readers": 46047,
+        "languages": 90
+      },
+      {
+        "title": "Toyota Corolla",
+        "about": "Japanese compact car",
+        "kind": "Car manufacturers of Japan",
+        "readers": 45931,
+        "languages": 60
+      },
+      {
+        "title": "Mercedes-Benz",
+        "about": "German luxury automotive brand",
+        "kind": "Multinational companies headquartered in Germany",
+        "readers": 45108,
+        "languages": 114
+      },
+      {
+        "title": "Pan Am",
+        "about": "United States airline (1927–1991)",
+        "kind": "Defunct airlines of the United States",
+        "readers": 44985,
+        "languages": 54
+      },
+      {
+        "title": "Boeing CH-47 Chinook",
+        "about": "American tandem-rotor helicopter introduced in 1962 during the Cold War",
+        "kind": "Car manufacturers of Japan",
+        "readers": 44866,
+        "languages": 46
+      },
+      {
+        "title": "Lockheed C-130 Hercules",
+        "about": "American military transport aircraft",
+        "kind": "Aircraft manufacturers of the United States",
+        "readers": 44673,
+        "languages": 67
+      },
+      {
+        "title": "Pound sterling",
+        "about": "Currency of the United Kingdom",
+        "kind": "Currencies of Asia",
+        "readers": 44543,
+        "languages": 118
+      },
+      {
+        "title": "Dutch East India Company",
+        "about": "1602–1799 Dutch trading company",
+        "kind": "Trading companies",
+        "readers": 44377,
+        "languages": 86
+      },
+      {
+        "title": "McDonnell Douglas F/A-18 Hornet",
+        "about": "American carrier-capable multirole strike aircraft",
+        "kind": "Aircraft manufacturers of the United States",
+        "readers": 43317,
+        "languages": 63
+      },
+      {
+        "title": "Tencent",
+        "about": "Chinese conglomerate and holding company",
+        "kind": "Multinational companies headquartered in China",
+        "readers": 43286,
+        "languages": 58
+      },
+      {
+        "title": "The Temptations",
+        "about": "American rhythm and blues group",
+        "kind": "Companies based in Seattle",
+        "readers": 42276,
+        "languages": 37
+      },
+      {
+        "title": "General Electric",
+        "about": "American multinational conglomerate (1892–2024)",
+        "kind": "Multinational companies headquartered in the United States",
+        "readers": 41457,
+        "languages": 68
+      },
+      {
+        "title": "Larsen & Toubro",
+        "about": "Indian multinational conglomerate company",
+        "kind": "Multinational companies headquartered in India",
+        "readers": 41073,
+        "languages": 19
+      },
+      {
+        "title": "TWA Flight 800",
+        "about": "1996 aviation accident in the Atlantic Ocean",
+        "kind": "Defunct airlines of the United States",
+        "readers": 40972,
+        "languages": 29
+      },
+      {
+        "title": "KFC",
+        "about": "American fast food restaurant chain",
+        "kind": "Multinational companies headquartered in the United States",
+        "readers": 40795,
+        "languages": 96
+      },
+      {
+        "title": "Indian Rebellion of 1857",
+        "about": "Uprising against British Company rule",
+        "kind": "Trading companies",
+        "readers": 40494,
+        "languages": 79
+      },
+      {
+        "title": "Honda Civic",
+        "about": "Japanese compact car",
+        "kind": "Car manufacturers of Japan",
+        "readers": 40410,
+        "languages": 45
+      },
+      {
+        "title": "Warner Bros. Discovery",
+        "about": "Former American mass media company",
+        "kind": "Multinational companies headquartered in the United States",
+        "readers": 40164,
+        "languages": 57
+      },
+      {
+        "title": "Boeing B-29 Superfortress",
+        "about": "US heavy bomber aircraft (1944–1960)",
+        "kind": "Aircraft manufacturers of the United States",
+        "readers": 40060,
+        "languages": 58
+      },
+      {
+        "title": "ASEAN",
+        "about": "Intergovernmental forum of Southeast Asian nations",
+        "kind": "Trading companies",
+        "readers": 40048,
+        "languages": 157
+      },
+      {
+        "title": "Indian Super League",
+        "about": "Indian association football league",
+        "kind": "Conglomerate companies of India",
+        "readers": 39932,
+        "languages": 42
+      },
+      {
+        "title": "Red Bull Racing",
+        "about": "Formula One racing team",
+        "kind": "Car manufacturers of Japan",
+        "readers": 39790,
+        "languages": 63
+      },
+      {
+        "title": "Boeing",
+        "about": "American aerospace and defense corporation",
+        "kind": "Multinational companies headquartered in the United States",
+        "readers": 39636,
+        "languages": 96
+      },
+      {
+        "title": "7-Eleven",
+        "about": "American multinational convenience store chain",
+        "kind": "Fast-food chains of the United States",
+        "readers": 39598,
+        "languages": 49
+      },
+      {
+        "title": "Volkswagen",
+        "about": "German automobile brand",
+        "kind": "Car manufacturers of Germany",
+        "readers": 39263,
+        "languages": 117
+      },
+      {
+        "title": "McLaren",
+        "about": "British auto racing team",
+        "kind": "Car manufacturers of Germany",
+        "readers": 39207,
+        "languages": 64
+      },
+      {
+        "title": "Honda",
+        "about": "Japanese automotive manufacturer",
+        "kind": "Multinational companies headquartered in Japan",
+        "readers": 38941,
+        "languages": 98
+      },
+      {
+        "title": "Lamborghini",
+        "about": "Italian automobile manufacturer",
+        "kind": "Car manufacturers of Italy",
+        "readers": 38904,
+        "languages": 81
+      },
+      {
+        "title": "Lufthansa",
+        "about": "German airline group",
+        "kind": "Multinational companies headquartered in Germany",
+        "readers": 38865,
+        "languages": 93
+      },
+      {
+        "title": "Nintendo DS",
+        "about": "Handheld game console",
+        "kind": "Video game companies of Japan",
+        "readers": 38791,
+        "languages": 66
+      },
+      {
+        "title": "Boeing B-17 Flying Fortress",
+        "about": "American heavy bomber aircraft",
+        "kind": "Aircraft manufacturers of the United States",
+        "readers": 38455,
+        "languages": 61
+      },
+      {
+        "title": "North American P-51 Mustang",
+        "about": "American WWII-era fighter aircraft",
+        "kind": "Aircraft manufacturers of the United States",
+        "readers": 38424,
+        "languages": 55
+      },
+      {
+        "title": "Adidas",
+        "about": "German multinational clothing and apparel corporation",
+        "kind": "Multinational companies headquartered in Germany",
+        "readers": 38288,
+        "languages": 100
+      },
+      {
+        "title": "Goldman Sachs",
+        "about": "American investment bank",
+        "kind": "Economic bubbles",
+        "readers": 38191,
+        "languages": 59
+      },
+      {
+        "title": "Volkswagen Group",
+        "about": "German multinational conglomerate automotive manufacturer",
+        "kind": "Multinational companies headquartered in Germany",
+        "readers": 38066,
+        "languages": 68
+      },
+      {
+        "title": "Air India",
+        "about": "Flag carrier of India",
+        "kind": "Conglomerate companies of India",
+        "readers": 37933,
+        "languages": 63
+      },
+      {
+        "title": "Chick-fil-A",
+        "about": "American fast food restaurant chain",
+        "kind": "Fast-food chains of the United States",
+        "readers": 37748,
+        "languages": 37
+      },
+      {
+        "title": "Burger King",
+        "about": "American fast food restaurant chain",
+        "kind": "Fast-food chains of the United States",
+        "readers": 37334,
+        "languages": 105
+      },
+      {
+        "title": "Volkswagen Beetle",
+        "about": "Small family car (1938–2003)",
+        "kind": "Car manufacturers of Germany",
+        "readers": 37155,
+        "languages": 61
+      },
+      {
+        "title": "Jay Gould",
+        "about": "American railroad magnate (1836–1892)",
+        "kind": "American industrialists",
+        "readers": 37016,
+        "languages": 23
+      },
+      {
+        "title": "Lockheed F-104 Starfighter",
+        "about": "1956 fighter aircraft family by Lockheed",
+        "kind": "Aircraft manufacturers of the United States",
+        "readers": 36557,
+        "languages": 44
+      },
+      {
+        "title": "Porsche",
+        "about": "German automobile manufacturer",
+        "kind": "Car manufacturers of Germany",
+        "readers": 36372,
+        "languages": 83
+      },
+      {
+        "title": "Dot-com bubble",
+        "about": "Tech stock speculative craze, c. 1995–2003",
+        "kind": "Economic bubbles",
+        "readers": 36359,
+        "languages": 47
+      },
+      {
+        "title": "Wall Street crash of 1929",
+        "about": "Major stock market crash in the United States",
+        "kind": "Economic bubbles",
+        "readers": 35398,
+        "languages": 62
+      },
+      {
+        "title": "HSBC",
+        "about": "British bank and financial services group",
+        "kind": "Stock exchanges in Asia",
+        "readers": 35251,
+        "languages": 57
+      },
+      {
+        "title": "Intel",
+        "about": "American technology company",
+        "kind": "Multinational companies headquartered in the United States",
+        "readers": 35061,
+        "languages": 96
+      },
+      {
+        "title": "Hudson's Bay Company",
+        "about": "Canadian retail business holding company (1670–2025)",
+        "kind": "Trading companies",
+        "readers": 34645,
+        "languages": 47
+      },
+      {
+        "title": "Nintendo 3DS",
+        "about": "Handheld game console",
+        "kind": "Video game companies of Japan",
+        "readers": 34393,
+        "languages": 52
+      },
+      {
+        "title": "Renminbi",
+        "about": "Currency of China",
+        "kind": "Currencies of Asia",
+        "readers": 33745,
+        "languages": 114
+      },
+      {
+        "title": "HAL Tejas",
+        "about": "Indian combat aircraft",
+        "kind": "Conglomerate companies of India",
+        "readers": 33483,
+        "languages": 40
+      },
+      {
+        "title": "Comcast",
+        "about": "American multinational telecommunications and media conglomerate",
+        "kind": "Multinational companies headquartered in the United States",
+        "readers": 33433,
+        "languages": 52
+      },
+      {
+        "title": "Game Boy",
+        "about": "Handheld Nintendo game console",
+        "kind": "Video game companies of Japan",
+        "readers": 33239,
+        "languages": 59
+      },
+      {
+        "title": "Reliance Industries",
+        "about": "Indian multinational conglomerate",
+        "kind": "Multinational companies headquartered in India",
+        "readers": 33185,
+        "languages": 41
+      },
+      {
+        "title": "Motorola",
+        "about": "American telecommunications company (1928–2011)",
+        "kind": "Stock exchanges in Asia",
+        "readers": 33037,
+        "languages": 75
+      },
+      {
+        "title": "Nissan",
+        "about": "Japanese automobile manufacturer",
+        "kind": "Multinational companies headquartered in Japan",
+        "readers": 32796,
+        "languages": 85
+      },
+      {
+        "title": "Enzo Ferrari",
+        "about": "Italian racing driver, engineer and entrepreneur (1898–1988)",
+        "kind": "Car manufacturers of Italy",
+        "readers": 32414,
+        "languages": 69
+      },
+      {
+        "title": "Aditya Birla Group",
+        "about": "Indian multinational conglomerate",
+        "kind": "Multinational companies headquartered in India",
+        "readers": 32192,
+        "languages": 19
+      },
+      {
+        "title": "Douglas DC-3",
+        "about": "Airliner and military transport aircraft family",
+        "kind": "Aircraft manufacturers of the United States",
+        "readers": 31653,
+        "languages": 54
+      },
+      {
+        "title": "Geely",
+        "about": "Chinese automotive conglomerate",
+        "kind": "Multinational companies headquartered in China",
+        "readers": 31489,
+        "languages": 48
+      },
+      {
+        "title": "Lenovo",
+        "about": "Chinese multinational technology company",
+        "kind": "Multinational companies headquartered in China",
+        "readers": 31347,
+        "languages": 80
+      },
+      {
+        "title": "Maybach",
+        "about": "German luxury car brand",
+        "kind": "Car manufacturers of Germany",
+        "readers": 31085,
+        "languages": 45
+      },
+      {
+        "title": "Bank of America",
+        "about": "American multinational banking and financial services corporation",
+        "kind": "Multinational companies headquartered in the United States",
+        "readers": 31000,
+        "languages": 59
+      },
+      {
+        "title": "Alibaba Group",
+        "about": "Chinese multinational technology company",
+        "kind": "Multinational companies headquartered in China",
+        "readers": 30931,
+        "languages": 68
+      },
+      {
+        "title": "State Bank of India",
+        "about": "Indian public sector bank",
+        "kind": "Multinational companies headquartered in India",
+        "readers": 30683,
+        "languages": 42
+      },
+      {
+        "title": "Game Boy Advance",
+        "about": "Handheld game console by Nintendo",
+        "kind": "Video game companies of Japan",
+        "readers": 30590,
+        "languages": 53
+      },
+      {
+        "title": "Audi",
+        "about": "German automotive manufacturer",
+        "kind": "Car manufacturers of Germany",
+        "readers": 30216,
+        "languages": 109
+      },
+      {
+        "title": "Hasbro",
+        "about": "American multinational toy and entertainment company",
+        "kind": "Multinational companies headquartered in the United States",
+        "readers": 30072,
+        "languages": 43
+      },
+      {
+        "title": "Hyundai Motor Company",
+        "about": "South Korean multinational automaker",
+        "kind": "Multinational companies headquartered in South Korea",
+        "readers": 29858,
+        "languages": 75
+      },
+      {
+        "title": "Jaguar Cars",
+        "about": "British automotive brand",
+        "kind": "Conglomerate companies of India",
+        "readers": 29793,
+        "languages": 67
+      },
+      {
+        "title": "AT&T",
+        "about": "American telecommunications company",
+        "kind": "Multinational companies headquartered in the United States",
+        "readers": 29692,
+        "languages": 69
+      },
+      {
+        "title": "Lockheed P-38 Lightning",
+        "about": "American twin-engined fighter of WWII",
+        "kind": "Aircraft manufacturers of the United States",
+        "readers": 29691,
+        "languages": 50
+      },
+      {
+        "title": "Panasonic",
+        "about": "Japanese multinational electronics corporation",
+        "kind": "Multinational companies headquartered in Japan",
+        "readers": 29673,
+        "languages": 77
+      },
+      {
+        "title": "Mercedes-Benz in Formula One",
+        "about": "Formula One activities of Mercedes-Benz",
+        "kind": "Car manufacturers of Germany",
+        "readers": 28864,
+        "languages": 20
+      },
+      {
+        "title": "SAP",
+        "about": "German multinational enterprise-software company",
+        "kind": "Multinational companies headquartered in Germany",
+        "readers": 28578,
+        "languages": 62
+      },
+      {
+        "title": "Taco Bell",
+        "about": "American fast-food chain",
+        "kind": "Fast-food chains of the United States",
+        "readers": 28488,
+        "languages": 48
+      },
+      {
+        "title": "Procter & Gamble",
+        "about": "American multinational consumer goods corporation",
+        "kind": "Multinational companies headquartered in the United States",
+        "readers": 28325,
+        "languages": 61
+      },
+      {
+        "title": "Best Buy",
+        "about": "American multinational consumer electronics retailer",
+        "kind": "Multinational companies headquartered in the United States",
+        "readers": 28149,
+        "languages": 31
+      },
+      {
+        "title": "Hawaiian Islands",
+        "about": "Archipelago in the Pacific Ocean",
+        "kind": "Trading companies",
+        "readers": 28005,
+        "languages": 80
+      },
+      {
+        "title": "Square Enix",
+        "about": "Japanese entertainment company",
+        "kind": "Multinational companies headquartered in Japan",
+        "readers": 27909,
+        "languages": 49
+      },
+      {
+        "title": "Lexus",
+        "about": "Japanese luxury vehicle brand owned by Toyota",
+        "kind": "Car manufacturers of Japan",
+        "readers": 27881,
+        "languages": 56
+      },
+      {
+        "title": "Boeing 727",
+        "about": "Three-engined single-aisle airliner family",
+        "kind": "Aircraft manufacturers of the United States",
+        "readers": 27576,
+        "languages": 66
+      },
+      {
+        "title": "Spirit Airlines",
+        "about": "U.S. ultra-low-cost airline (1992–2026)",
+        "kind": "Defunct airlines of the United States",
+        "readers": 27555,
+        "languages": 38
+      },
+      {
+        "title": "Mazda",
+        "about": "Japanese multinational automaker",
+        "kind": "Multinational companies headquartered in Japan",
+        "readers": 27475,
+        "languages": 79
+      },
+      {
+        "title": "Subaru",
+        "about": "Japanese automobile manufacturer",
+        "kind": "Car manufacturers of Japan",
+        "readers": 27337,
+        "languages": 58
+      },
+      {
+        "title": "24 Hours of Daytona",
+        "about": "Sports car endurance race held in Daytona, Florida",
+        "kind": "Watch manufacturing companies of Switzerland",
+        "readers": 27236,
+        "languages": 23
+      },
+      {
+        "title": "Bata Corporation",
+        "about": "Czech footwear and fashion manufacturer",
+        "kind": "Multinational companies headquartered in Switzerland",
+        "readers": 27228,
+        "languages": 35
+      },
+      {
+        "title": "ByteDance",
+        "about": "Chinese Internet technology company",
+        "kind": "Multinational companies headquartered in China",
+        "readers": 27054,
+        "languages": 51
+      },
+      {
+        "title": "Indian rupee",
+        "about": "Currency of India",
+        "kind": "Currencies of Asia",
+        "readers": 26842,
+        "languages": 91
+      },
+      {
+        "title": "Morgan Stanley",
+        "about": "American financial services company",
+        "kind": "Economic bubbles",
+        "readers": 26794,
+        "languages": 49
+      },
+      {
+        "title": "Huawei",
+        "about": "Chinese multinational technology company",
+        "kind": "Multinational companies headquartered in China",
+        "readers": 26447,
+        "languages": 92
+      },
+      {
+        "title": "Samsung Electronics",
+        "about": "South Korean multinational electronics corporation",
+        "kind": "Multinational companies headquartered in South Korea",
+        "readers": 26424,
+        "languages": 61
+      },
+      {
+        "title": "Trans World Airlines",
+        "about": "Airline of the United States (1930–2001)",
+        "kind": "Defunct airlines of the United States",
+        "readers": 26359,
+        "languages": 35
+      },
+      {
+        "title": "Mattel",
+        "about": "American multinational toy manufacturing and entertainment company",
+        "kind": "Corporate scandals",
+        "readers": 26247,
+        "languages": 44
+      },
+      {
+        "title": "Kia",
+        "about": "South Korean automobile manufacturer",
+        "kind": "Multinational companies headquartered in South Korea",
+        "readers": 26010,
+        "languages": 76
+      },
+      {
+        "title": "Indira Gandhi International Airport",
+        "about": "International airport serving Delhi, India",
+        "kind": "Conglomerate companies of India",
+        "readers": 25759,
+        "languages": 60
+      },
+      {
+        "title": "Northrop Grumman",
+        "about": "American aerospace and defense company",
+        "kind": "Aircraft manufacturers of the United States",
+        "readers": 25453,
+        "languages": 44
+      },
+      {
+        "title": "Subaru Impreza",
+        "about": "Model of compact car",
+        "kind": "Car manufacturers of Japan",
+        "readers": 25401,
+        "languages": 34
+      },
+      {
+        "title": "Land Rover",
+        "about": "Car marque and former British car company",
+        "kind": "Conglomerate companies of India",
+        "readers": 25181,
+        "languages": 65
+      },
+      {
+        "title": "Pizza Hut",
+        "about": "American multinational restaurant chain",
+        "kind": "Fast-food chains of the United States",
+        "readers": 25045,
+        "languages": 95
+      },
+      {
+        "title": "Wendy's",
+        "about": "American international fast food chain",
+        "kind": "Fast-food chains of the United States",
+        "readers": 25043,
+        "languages": 45
+      },
+      {
+        "title": "Consolidated B-24 Liberator",
+        "about": "1939 bomber aircraft family by Consolidated Aircraft",
+        "kind": "Aircraft manufacturers of the United States",
+        "readers": 25033,
+        "languages": 43
+      },
+      {
+        "title": "Nürburgring",
+        "about": "Race track in Nürburg, Rhineland-Palatinate, Germany",
+        "kind": "Car manufacturers of Germany",
+        "readers": 24921,
+        "languages": 44
+      },
+      {
+        "title": "Xiaomi",
+        "about": "Chinese multinational electronics company",
+        "kind": "Multinational companies headquartered in China",
+        "readers": 24773,
+        "languages": 86
+      },
+      {
+        "title": "FedEx",
+        "about": "American multinational conglomerate",
+        "kind": "Multinational companies headquartered in the United States",
+        "readers": 24661,
+        "languages": 46
+      },
+      {
+        "title": "Rolex",
+        "about": "Swiss watch designer and manufacturer",
+        "kind": "Luxury brands",
+        "readers": 24601,
+        "languages": 63
+      },
+      {
+        "title": "Super Smash Bros.",
+        "about": "Series of crossover fighting games",
+        "kind": "Video game companies of Japan",
+        "readers": 24566,
+        "languages": 36
+      },
+      {
+        "title": "In-N-Out Burger",
+        "about": "American fast food chain",
+        "kind": "Fast-food chains of the United States",
+        "readers": 24458,
+        "languages": 43
+      },
+      {
+        "title": "SAIC Motor",
+        "about": "Chinese automotive manufacturing company",
+        "kind": "Multinational companies headquartered in China",
+        "readers": 24338,
+        "languages": 36
+      },
+      {
+        "title": "Baidu",
+        "about": "Chinese internet services company",
+        "kind": "Multinational companies headquartered in China",
+        "readers": 24296,
+        "languages": 70
+      },
+      {
+        "title": "Global Positioning System",
+        "about": "American satellite-based radio navigation service",
+        "kind": "Aircraft manufacturers of the United States",
+        "readers": 24155,
+        "languages": 119
+      },
+      {
+        "title": "Johnson & Johnson",
+        "about": "American multinational pharmaceutical and medical device company",
+        "kind": "Multinational companies headquartered in the United States",
+        "readers": 23990,
+        "languages": 50
+      },
+      {
+        "title": "Maserati",
+        "about": "Italian luxury car manufacturer",
+        "kind": "Car manufacturers of Italy",
+        "readers": 23853,
+        "languages": 61
+      },
+      {
+        "title": "McDonnell Douglas",
+        "about": "American aerospace company (1967–1997)",
+        "kind": "Aircraft manufacturers of the United States",
+        "readers": 23810,
+        "languages": 55
+      },
+      {
+        "title": "Jollibee",
+        "about": "Filipino fast-food restaurant chain",
+        "kind": "Fast-food chains of the United States",
+        "readers": 23686,
+        "languages": 47
+      },
+      {
+        "title": "RTX Corporation",
+        "about": "American multinational aerospace and defense conglomerate",
+        "kind": "Conglomerate companies of the United States",
+        "readers": 23313,
+        "languages": 25
+      },
+      {
+        "title": "Curry",
+        "about": "Spiced Asian-inspired sauces and dishes",
+        "kind": "Chartered companies",
+        "readers": 23260,
+        "languages": 82
+      },
+      {
+        "title": "Aeroflot",
+        "about": "National airline of Russia",
+        "kind": "Stock exchanges in Asia",
+        "readers": 23156,
+        "languages": 71
+      },
+      {
+        "title": "Opel",
+        "about": "German automotive brand",
+        "kind": "Car manufacturers of Germany",
+        "readers": 23138,
+        "languages": 84
+      },
+      {
+        "title": "De Beers",
+        "about": "International corporation specialising in diamonds",
+        "kind": "Luxury brands",
+        "readers": 22935,
+        "languages": 44
+      },
+      {
+        "title": "Dairy Queen",
+        "about": "American multinational fast food chain",
+        "kind": "Fast-food chains of the United States",
+        "readers": 22745,
+        "languages": 30
+      },
+      {
+        "title": "Chhatrapati Shivaji Maharaj International Airport",
+        "about": "Airport serving Mumbai, Maharashtra, India",
+        "kind": "Conglomerate companies of India",
+        "readers": 22743,
+        "languages": 49
+      },
+      {
+        "title": "Sinking of MV Sewol",
+        "about": "2014 ferry sinking disaster in South Korea",
+        "kind": "Corporate scandals",
+        "readers": 22701,
+        "languages": 38
+      },
+      {
+        "title": "ExxonMobil",
+        "about": "American multinational oil and gas company",
+        "kind": "Multinational companies headquartered in the United States",
+        "readers": 22695,
+        "languages": 68
+      },
+      {
+        "title": "BYD Company",
+        "about": "Chinese manufacturing company",
+        "kind": "Multinational companies headquartered in China",
+        "readers": 22616,
+        "languages": 36
+      },
+      {
+        "title": "Tim Hortons",
+        "about": "Canadian multinational coffeehouse and restaurant chain",
+        "kind": "Fast-food chains of the United States",
+        "readers": 22528,
+        "languages": 34
+      },
+      {
+        "title": "Dallas Fort Worth International Airport",
+        "about": "International airport in Texas, United States",
+        "kind": "Defunct airlines of the United States",
+        "readers": 22504,
+        "languages": 49
+      },
+      {
+        "title": "Toho",
+        "about": "Japanese entertainment conglomerate",
+        "kind": "Multinational companies headquartered in Japan",
+        "readers": 22465,
+        "languages": 41
+      },
+      {
+        "title": "Chipotle Mexican Grill",
+        "about": "American Mexican restaurant chain",
+        "kind": "Fast-food chains of the United States",
+        "readers": 22319,
+        "languages": 20
+      },
+      {
+        "title": "TCL Technology",
+        "about": "Chinese multinational electronics company",
+        "kind": "Multinational companies headquartered in China",
+        "readers": 22219,
+        "languages": 33
+      },
+      {
+        "title": "Toyota Prius",
+        "about": "Hybrid compact car produced by Toyota",
+        "kind": "Car manufacturers of Japan",
+        "readers": 22204,
+        "languages": 50
+      },
+      {
+        "title": "Douglas C-47 Skytrain",
+        "about": "Military transport aircraft derived from DC-3",
+        "kind": "Aircraft manufacturers of the United States",
+        "readers": 21992,
+        "languages": 39
+      },
+      {
+        "title": "Alfa Romeo",
+        "about": "Italian automotive manufacturer",
+        "kind": "Car manufacturers of Italy",
+        "readers": 21536,
+        "languages": 75
+      },
+      {
+        "title": "Infosys",
+        "about": "Indian multinational technology company founded in 1981",
+        "kind": "Multinational companies headquartered in India",
+        "readers": 21328,
+        "languages": 43
+      },
+      {
+        "title": "Node.js",
+        "about": "JavaScript runtime environment",
+        "kind": "Multinational companies headquartered in South Korea",
+        "readers": 21279,
+        "languages": 51
+      },
+      {
+        "title": "Arthur Andersen",
+        "about": "1913–2002 American accounting firm",
+        "kind": "Accounting scandals",
+        "readers": 21178,
+        "languages": 22
+      },
+      {
+        "title": "Wizards of the Coast",
+        "about": "American game publisher",
+        "kind": "Video game companies of Japan",
+        "readers": 21091,
+        "languages": 26
+      },
+      {
+        "title": "New Japan Pro-Wrestling",
+        "about": "Japanese professional wrestling promotion",
+        "kind": "Video game companies of Japan",
+        "readers": 21019,
+        "languages": 27
+      },
+      {
+        "title": "Hit 'Em Up",
+        "about": "1996 diss track by 2Pac",
+        "kind": "Business rivalries",
+        "readers": 20973,
+        "languages": 18
+      },
+      {
+        "title": "Puma (brand)",
+        "about": "German clothing and consumer goods manufacturer",
+        "kind": "Multinational companies headquartered in Germany",
+        "readers": 20962,
+        "languages": 68
+      },
+      {
+        "title": "East Coast–West Coast hip-hop rivalry",
+        "about": "1990s dispute between hip-hop artists and fans in the US",
+        "kind": "Business rivalries",
+        "readers": 20955,
+        "languages": 16
+      },
+      {
+        "title": "Mitsubishi Lancer Evolution",
+        "about": "Sports sedan and rally car",
+        "kind": "Car manufacturers of Japan",
+        "readers": 20683,
+        "languages": 31
+      },
+      {
+        "title": "Suzuki",
+        "about": "Japanese multinational corporation",
+        "kind": "Multinational companies headquartered in Japan",
+        "readers": 20490,
+        "languages": 79
+      },
+      {
+        "title": "Mercedes-Benz Group",
+        "about": "German multinational automotive company",
+        "kind": "Multinational companies headquartered in Germany",
+        "readers": 20338,
+        "languages": 71
+      },
+      {
+        "title": "SM Entertainment",
+        "about": "South Korean entertainment company",
+        "kind": "Stock exchanges in Asia",
+        "readers": 20133,
+        "languages": 45
+      },
+      {
+        "title": "Cisco",
+        "about": "American multinational technology company",
+        "kind": "Multinational companies headquartered in the United States",
+        "readers": 20083,
+        "languages": 67
+      },
+      {
+        "title": "Mediterranean Shipping Company",
+        "about": "Swiss international shipping line",
+        "kind": "Multinational companies headquartered in Switzerland",
+        "readers": 19957,
+        "languages": 30
+      },
+      {
+        "title": "Consolidated PBY Catalina",
+        "about": "American 1930s flying boat",
+        "kind": "Aircraft manufacturers of the United States",
+        "readers": 19826,
+        "languages": 39
+      },
+      {
+        "title": "Wall Street",
+        "about": "Street in Manhattan, New York",
+        "kind": "Chartered companies",
+        "readers": 19785,
+        "languages": 79
+      },
+      {
+        "title": "General Dynamics",
+        "about": "American defense manufacturing conglomerate",
+        "kind": "Aircraft manufacturers of the United States",
+        "readers": 19695,
+        "languages": 40
+      },
+      {
+        "title": "North American B-25 Mitchell",
+        "about": "American WWII medium bomber",
+        "kind": "Aircraft manufacturers of the United States",
+        "readers": 19651,
+        "languages": 41
+      },
+      {
+        "title": "Caterpillar Inc.",
+        "about": "American construction-equipment manufacturer",
+        "kind": "Multinational companies headquartered in the United States",
+        "readers": 19595,
+        "languages": 49
+      },
+      {
+        "title": "Barclays",
+        "about": "British banking and financial services company",
+        "kind": "Stock exchanges in Asia",
+        "readers": 19552,
+        "languages": 53
+      },
+      {
+        "title": "Dell",
+        "about": "American multinational technology company",
+        "kind": "Multinational companies headquartered in the United States",
+        "readers": 19484,
+        "languages": 76
+      },
+      {
+        "title": "Subway (restaurant)",
+        "about": "American fast food chain",
+        "kind": "Fast-food chains of the United States",
+        "readers": 19408,
+        "languages": 58
+      },
+      {
+        "title": "Swarovski",
+        "about": "Austrian company",
+        "kind": "Luxury brands",
+        "readers": 19345,
+        "languages": 44
+      },
+      {
+        "title": "SoftBank Group",
+        "about": "Japanese investment holding company",
+        "kind": "Multinational companies headquartered in Japan",
+        "readers": 19330,
+        "languages": 41
+      },
+      {
+        "title": "Tulip mania",
+        "about": "17th-century economic bubble in the Netherlands",
+        "kind": "Economic bubbles",
+        "readers": 19322,
+        "languages": 44
+      },
+      {
+        "title": "Samsung Galaxy",
+        "about": "Series Android smartphones, mobile computing device and Android applications",
+        "kind": "Multinational companies headquartered in South Korea",
+        "readers": 19240,
+        "languages": 47
+      },
+      {
+        "title": "Chevron Corporation",
+        "about": "American multinational energy corporation",
+        "kind": "Multinational companies headquartered in the United States",
+        "readers": 19102,
+        "languages": 58
+      },
+      {
+        "title": "Fiat",
+        "about": "Italian automobile manufacturer",
+        "kind": "Car manufacturers of Italy",
+        "readers": 19032,
+        "languages": 83
+      },
+      {
+        "title": "Adani Group",
+        "about": "Indian multinational conglomerate private company",
+        "kind": "Corporate scandals",
+        "readers": 18797,
+        "languages": 22
+      },
+      {
+        "title": "Popeyes",
+        "about": "American multinational fast food chain",
+        "kind": "Fast-food chains of the United States",
+        "readers": 18763,
+        "languages": 36
+      },
+      {
+        "title": "Crunchyroll",
+        "about": "American video streaming service",
+        "kind": "Video game companies of Japan",
+        "readers": 18383,
+        "languages": 39
+      },
+      {
+        "title": "Hisense",
+        "about": "Chinese multinational electronics company",
+        "kind": "Multinational companies headquartered in China",
+        "readers": 17853,
+        "languages": 36
+      },
+      {
+        "title": "Boeing B-47 Stratojet",
+        "about": "Cold War-era American jet bomber",
+        "kind": "Aircraft manufacturers of the United States",
+        "readers": 17817,
+        "languages": 36
+      },
+      {
+        "title": "The Trump Organization",
+        "about": "Businesses owned by Donald Trump",
+        "kind": "Luxury brands",
+        "readers": 17656,
+        "languages": 46
+      },
+      {
+        "title": "Bayer",
+        "about": "German multinational pharmaceutical and biotechnology company",
+        "kind": "Multinational companies headquartered in Germany",
+        "readers": 17494,
+        "languages": 64
+      },
+      {
+        "title": "Honeywell",
+        "about": "Defunct American multinational industrial automation company",
+        "kind": "Conglomerate companies of the United States",
+        "readers": 17442,
+        "languages": 37
+      },
+      {
+        "title": "UBS",
+        "about": "Multinational investment bank headquartered in Switzerland",
+        "kind": "Economic bubbles",
+        "readers": 17388,
+        "languages": 53
+      },
+      {
+        "title": "Citigroup",
+        "about": "American multinational investment bank and financial services corporation",
+        "kind": "Economic bubbles",
+        "readers": 17351,
+        "languages": 46
+      },
+      {
+        "title": "Visa Inc.",
+        "about": "American payment card services corporation",
+        "kind": "Multinational companies headquartered in the United States",
+        "readers": 17299,
+        "languages": 63
+      },
+      {
+        "title": "Black Monday (1987)",
+        "about": "Global stock market crash",
+        "kind": "Stock market crashes",
+        "readers": 17130,
+        "languages": 36
+      },
+      {
+        "title": "Dizzy Gillespie",
+        "about": "American jazz trumpeter (1917–1993)",
+        "kind": "Chartered companies",
+        "readers": 17104,
+        "languages": 59
+      },
+      {
+        "title": "One UI",
+        "about": "Android distribution by Samsung Electronics",
+        "kind": "Multinational companies headquartered in South Korea",
+        "readers": 17102,
+        "languages": 38
+      },
+      {
+        "title": "Papa John's",
+        "about": "American pizza restaurant chain",
+        "kind": "Fast-food chains of the United States",
+        "readers": 16867,
+        "languages": 27
+      },
+      {
+        "title": "Hyatt",
+        "about": "American multinational hospitality company",
+        "kind": "Defunct airlines of the United States",
+        "readers": 16801,
+        "languages": 26
+      },
+      {
+        "title": "Domino's",
+        "about": "American multinational pizza restaurant chain",
+        "kind": "Fast-food chains of the United States",
+        "readers": 16786,
+        "languages": 56
+      },
+      {
+        "title": "Hitachi",
+        "about": "Japanese multinational engineering and electronics company",
+        "kind": "Multinational companies headquartered in Japan",
+        "readers": 16777,
+        "languages": 59
+      },
+      {
+        "title": "D. W. Griffith",
+        "about": "American filmmaker (1875–1948)",
+        "kind": "Companies based in Seattle",
+        "readers": 16652,
+        "languages": 77
+      },
+      {
+        "title": "Nissan Stadium (Nashville)",
+        "about": "Stadium in Nashville, Tennessee",
+        "kind": "Car manufacturers of Japan",
+        "readers": 16570,
+        "languages": 27
+      },
+      {
+        "title": "Bosch (company)",
+        "about": "German engineering and technology company",
+        "kind": "Multinational companies headquartered in Germany",
+        "readers": 16485,
+        "languages": 64
+      },
+      {
+        "title": "Cape of Good Hope",
+        "about": "Headland of Cape Peninsula, South Africa",
+        "kind": "Trading companies",
+        "readers": 16384,
+        "languages": 101
+      },
+      {
+        "title": "White Castle (restaurant)",
+        "about": "American fast food restaurant chain",
+        "kind": "Fast-food chains of the United States",
+        "readers": 16378,
+        "languages": 23
+      },
+      {
+        "title": "HCLTech",
+        "about": "Indian multinational technology company",
+        "kind": "Multinational companies headquartered in India",
+        "readers": 16331,
+        "languages": 16
+      },
+      {
+        "title": "Cunard Line",
+        "about": "British cruise line",
+        "kind": "Luxury brands",
+        "readers": 16309,
+        "languages": 40
+      },
+      {
+        "title": "KTM",
+        "about": "Austrian motorcycle and sports car manufacturer",
+        "kind": "Conglomerate companies of India",
+        "readers": 16254,
+        "languages": 45
+      },
+      {
+        "title": "Oyo Rooms",
+        "about": "Indian multinational hospitality company",
+        "kind": "Multinational companies headquartered in India",
+        "readers": 16233,
+        "languages": 19
+      },
+      {
+        "title": "Lindt",
+        "about": "Swiss chocolate maker",
+        "kind": "Multinational companies headquartered in Switzerland",
+        "readers": 16176,
+        "languages": 40
+      },
+      {
+        "title": "Russian ruble",
+        "about": "Currency of Russia",
+        "kind": "Currencies of Asia",
+        "readers": 16167,
+        "languages": 104
+      },
+      {
+        "title": "Porsche 911 GT3",
+        "about": "Porsche sports car",
+        "kind": "Car manufacturers of Germany",
+        "readers": 16147,
+        "languages": 19
+      },
+      {
+        "title": "Cygames",
+        "about": "Japanese entertainment company",
+        "kind": "Video game companies of Japan",
+        "readers": 16112,
+        "languages": 16
+      },
+      {
+        "title": "Northwest Airlines",
+        "about": "Airline of the United States (1926–2010)",
+        "kind": "Defunct airlines of the United States",
+        "readers": 16098,
+        "languages": 40
+      },
+      {
+        "title": "Tata Consultancy Services",
+        "about": "Indian multinational technology company",
+        "kind": "Multinational companies headquartered in India",
+        "readers": 15985,
+        "languages": 31
+      },
+      {
+        "title": "Patek Philippe",
+        "about": "Swiss luxury watch and clock manufacturer",
+        "kind": "Watch manufacturing companies of Switzerland",
+        "readers": 15697,
+        "languages": 38
+      },
+      {
+        "title": "Continental Airlines",
+        "about": "Airline of the United States (1934–2012)",
+        "kind": "Defunct airlines of the United States",
+        "readers": 15650,
+        "languages": 41
+      },
+      {
+        "title": "3M",
+        "about": "American multinational corporation",
+        "kind": "Conglomerate companies of the United States",
+        "readers": 15648,
+        "languages": 45
+      },
+      {
+        "title": "South Korean won",
+        "about": "Currency of South Korea",
+        "kind": "Currencies of Asia",
+        "readers": 15585,
+        "languages": 77
+      },
+      {
+        "title": "Bharti Airtel",
+        "about": "Indian multinational telecommunications company",
+        "kind": "Multinational companies headquartered in India",
+        "readers": 15441,
+        "languages": 26
+      },
+      {
+        "title": "Mitsubishi Motors",
+        "about": "Japanese automobile manufacturer",
+        "kind": "Car manufacturers of Japan",
+        "readers": 15400,
+        "languages": 60
+      },
+      {
+        "title": "US Airways",
+        "about": "Airline of the United States (1939–2015)",
+        "kind": "Defunct airlines of the United States",
+        "readers": 15372,
+        "languages": 44
+      },
+      {
+        "title": "El Al Flight 1862",
+        "about": "1992 aircraft accident in the Netherlands",
+        "kind": "Aircraft manufacturers of the United States",
+        "readers": 15345,
+        "languages": 25
+      },
+      {
+        "title": "Four Seasons Hotels and Resorts",
+        "about": "Canadian headquartered international hotel chain",
+        "kind": "Luxury brands",
+        "readers": 15318,
+        "languages": 27
+      },
+      {
+        "title": "Denny's",
+        "about": "Restaurant chain established in the United States",
+        "kind": "Fast-food chains of the United States",
+        "readers": 15001,
+        "languages": 15
+      },
+      {
+        "title": "ICICI Bank",
+        "about": "Indian private sector bank",
+        "kind": "Multinational companies headquartered in India",
+        "readers": 14838,
+        "languages": 33
+      },
+      {
+        "title": "Xerox",
+        "about": "American document management corporation",
+        "kind": "Multinational companies headquartered in the United States",
+        "readers": 14801,
+        "languages": 53
+      },
+      {
+        "title": "XPeng",
+        "about": "Chinese car company",
+        "kind": "Multinational companies headquartered in China",
+        "readers": 14725,
+        "languages": 32
+      },
+      {
+        "title": "National Stock Exchange of India",
+        "about": "Indian stock exchange in Mumbai",
+        "kind": "Conglomerate companies of India",
+        "readers": 14677,
+        "languages": 36
+      },
+      {
+        "title": "ABB",
+        "about": "Swedish–Swiss multinational company private ltd",
+        "kind": "Multinational companies headquartered in Switzerland",
+        "readers": 14665,
+        "languages": 48
+      },
+      {
+        "title": "Yamaha Motor Company",
+        "about": "Japanese motorcycle manufacturer",
+        "kind": "Stock exchanges in Asia",
+        "readers": 14590,
+        "languages": 92
+      },
+      {
+        "title": "Volkswagen emissions scandal",
+        "about": "2010s diesel emissions scandal involving Volkswagen",
+        "kind": "Corporate scandals",
+        "readers": 14484,
+        "languages": 28
+      },
+      {
+        "title": "Rakuten",
+        "about": "Japanese e-commerce and technology company",
+        "kind": "Multinational companies headquartered in Japan",
+        "readers": 14469,
+        "languages": 36
+      },
+      {
+        "title": "Australian dollar",
+        "about": "Currency of Australia",
+        "kind": "Currencies of Asia",
+        "readers": 14449,
+        "languages": 91
+      },
+      {
+        "title": "Asics",
+        "about": "Japanese sportswear company",
+        "kind": "Multinational companies headquartered in Japan",
+        "readers": 14257,
+        "languages": 43
+      },
+      {
+        "title": "Deutsche Bank",
+        "about": "German banking and financial services company",
+        "kind": "Multinational companies headquartered in Germany",
+        "readers": 14142,
+        "languages": 67
+      },
+      {
+        "title": "Panda Express",
+        "about": "American fast food restaurant chain",
+        "kind": "Fast-food chains of the United States",
+        "readers": 14041,
+        "languages": 23
+      },
+      {
+        "title": "Company rule in India",
+        "about": "Period of Indian history (1757–1858)",
+        "kind": "Trading companies",
+        "readers": 14010,
+        "languages": 29
+      },
+      {
+        "title": "Mastercard",
+        "about": "American multinational financial services corporation",
+        "kind": "Multinational companies headquartered in the United States",
+        "readers": 13995,
+        "languages": 62
+      },
+      {
+        "title": "Krispy Kreme",
+        "about": "US-based doughnut company and coffeehouse chain",
+        "kind": "Fast-food chains of the United States",
+        "readers": 13957,
+        "languages": 28
+      },
+      {
+        "title": "Video game crash of 1983",
+        "about": "1983 US video gaming economic recession",
+        "kind": "Economic bubbles",
+        "readers": 13932,
+        "languages": 29
+      },
+      {
+        "title": "AI winter",
+        "about": "Period of reduced funding and interest in AI research",
+        "kind": "Economic bubbles",
+        "readers": 13924,
+        "languages": 23
+      },
+      {
+        "title": "Hero MotoCorp",
+        "about": "Indian two-wheeler manufacturing company",
+        "kind": "Multinational companies headquartered in India",
+        "readers": 13852,
+        "languages": 26
+      },
+      {
+        "title": "Isuzu",
+        "about": "Japanese multinational automobile manufacturer",
+        "kind": "Car manufacturers of Japan",
+        "readers": 13709,
+        "languages": 51
+      },
+      {
+        "title": "Monsanto",
+        "about": "American agribusiness corporation (1901–2018)",
+        "kind": "Accounting scandals",
+        "readers": 13656,
+        "languages": 48
+      },
+      {
+        "title": "Endianness",
+        "about": "Order of bytes in a computer word",
+        "kind": "Business rivalries",
+        "readers": 13622,
+        "languages": 30
+      },
+      {
+        "title": "Iranian rial",
+        "about": "Currency of Iran",
+        "kind": "Currencies of Asia",
+        "readers": 13595,
+        "languages": 73
+      },
+      {
+        "title": "Acura",
+        "about": "Luxury and performance vehicle brand by Honda",
+        "kind": "Car manufacturers of Japan",
+        "readers": 13585,
+        "languages": 47
+      },
+      {
+        "title": "Little Caesars",
+        "about": "American multinational pizza chain",
+        "kind": "Fast-food chains of the United States",
+        "readers": 13550,
+        "languages": 22
+      },
+      {
+        "title": "Seiko",
+        "about": "Japanese manufacturing company",
+        "kind": "Luxury brands",
+        "readers": 13502,
+        "languages": 39
+      },
+      {
+        "title": "Wipro",
+        "about": "Multinational IT services and consulting company",
+        "kind": "Multinational companies headquartered in India",
+        "readers": 13476,
+        "languages": 25
+      },
+      {
+        "title": "Ashok Leyland",
+        "about": "Indian multinational automotive company",
+        "kind": "Multinational companies headquartered in India",
+        "readers": 13427,
+        "languages": 25
+      },
+      {
+        "title": "Henry Clay Frick",
+        "about": "American industrialist (1849–1919)",
+        "kind": "American industrialists",
+        "readers": 13416,
+        "languages": 18
+      },
+      {
+        "title": "Getty Images",
+        "about": "American visual media company",
+        "kind": "Companies based in Seattle",
+        "readers": 13407,
+        "languages": 28
+      },
+      {
+        "title": "Infiniti",
+        "about": "Japanese luxury car brand, a subsidiary of Nissan",
+        "kind": "Car manufacturers of Japan",
+        "readers": 13368,
+        "languages": 43
+      },
+      {
+        "title": "Richemont",
+        "about": "Swiss luxury goods company",
+        "kind": "Multinational companies headquartered in Switzerland",
+        "readers": 13309,
+        "languages": 25
+      },
+      {
+        "title": "Lancia",
+        "about": "Automobile brand manufacturing subsidiary of Stellantis",
+        "kind": "Car manufacturers of Italy",
+        "readers": 13268,
+        "languages": 57
+      },
+      {
+        "title": "Takata Corporation",
+        "about": "Former Japanese automotive supplier",
+        "kind": "Corporate scandals",
+        "readers": 13041,
+        "languages": 12
+      },
+      {
+        "title": "Juan Manuel Fangio",
+        "about": "Argentine racing driver (1911–1995)",
+        "kind": "Car manufacturers of Italy",
+        "readers": 13018,
+        "languages": 71
+      },
+      {
+        "title": "SK Group",
+        "about": "South Korean conglomerate",
+        "kind": "Multinational companies headquartered in South Korea",
+        "readers": 12863,
+        "languages": 24
+      },
+      {
+        "title": "Cessna",
+        "about": "Aircraft manufacturing subsidiary of Textron",
+        "kind": "Aircraft manufacturers of the United States",
+        "readers": 12839,
+        "languages": 40
+      },
+      {
+        "title": "Bridgestone",
+        "about": "Japanese multinational manufacturing corporation",
+        "kind": "Multinational companies headquartered in Japan",
+        "readers": 12758,
+        "languages": 51
+      },
+      {
+        "title": "Expedia Group",
+        "about": "American travel technology company",
+        "kind": "Companies based in Seattle",
+        "readers": 12743,
+        "languages": 17
+      },
+      {
+        "title": "Vietnamese đồng",
+        "about": "Currency of Vietnam",
+        "kind": "Currencies of Asia",
+        "readers": 12735,
+        "languages": 61
+      },
+      {
+        "title": "News Corp",
+        "about": "American multinational mass media company",
+        "kind": "Conglomerate companies of the United States",
+        "readers": 12697,
+        "languages": 31
+      },
+      {
+        "title": "WarnerMedia",
+        "about": "American media conglomerate (1972–2022)",
+        "kind": "Multinational companies headquartered in the United States",
+        "readers": 12611,
+        "languages": 58
+      },
+      {
+        "title": "Rajiv Gandhi International Airport",
+        "about": "Airport serving Hyderabad, Telangana, India",
+        "kind": "Conglomerate companies of India",
+        "readers": 12607,
+        "languages": 39
+      },
+      {
+        "title": "Eastern Air Lines",
+        "about": "Airline of the United States (1926–1991)",
+        "kind": "Defunct airlines of the United States",
+        "readers": 12602,
+        "languages": 24
+      },
+      {
+        "title": "Koch, Inc.",
+        "about": "American conglomerate corporation",
+        "kind": "Oil companies of the United States",
+        "readers": 12486,
+        "languages": 33
+      },
+      {
+        "title": "Shake Shack",
+        "about": "American fast casual burger restaurant",
+        "kind": "Fast-food chains of the United States",
+        "readers": 12410,
+        "languages": 19
+      },
+      {
+        "title": "Glencore",
+        "about": "Multinational commodity trading and mining company",
+        "kind": "Multinational companies headquartered in Switzerland",
+        "readers": 12186,
+        "languages": 38
+      },
+      {
+        "title": "Beechcraft Model 18",
+        "about": "American twin-engine, light aircraft produced 1937–1970",
+        "kind": "Aircraft manufacturers of the United States",
+        "readers": 12148,
+        "languages": 20
+      },
+      {
+        "title": "Usury",
+        "about": "Loans with unfairly high interest rate",
+        "kind": "Economic bubbles",
+        "readers": 12058,
+        "languages": 49
+      },
+      {
+        "title": "Kia Forum",
+        "about": "Indoor arena in Inglewood, California, U.S.",
+        "kind": "Multinational companies headquartered in South Korea",
+        "readers": 12047,
+        "languages": 21
+      },
+      {
+        "title": "Arby's",
+        "about": "American sandwich chain based in Sandy Springs, Georgia",
+        "kind": "Fast-food chains of the United States",
+        "readers": 12024,
+        "languages": 26
+      }
+    ],
     "hidden-world-geography": []
   },
   "collected": {
     "history-civilizations": "2026-12-25T19:54:03.985258+00:00",
     "mystery-unsolved": "2026-12-25T20:08:44.914775+00:00",
     "science-universe": "2026-12-25T20:23:07.422062+00:00",
-    "real-stories-events": "2026-12-25T20:36:43.748689+00:00"
+    "real-stories-events": "2026-12-25T20:36:43.748689+00:00",
+    "business-billionaires": "2026-12-25T20:51:10.407985+00:00"
   }
 }
