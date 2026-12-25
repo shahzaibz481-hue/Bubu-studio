@@ -7,5 +7,68 @@
     "timestamp": "2026-12-25T15:38:45.373767+00:00",
     "publishing_enabled": false,
     "publishing_triggered": false
+  },
+  {
+    "production_id": "doc2-20261225-business-bil-65565d7f",
+    "action": "approve",
+    "reviewer": "shahzaibz481-hue",
+    "notes": "",
+    "timestamp": "2026-12-25T22:29:06.313470+00:00",
+    "publishing_enabled": false,
+    "publishing_triggered": false
+  },
+  {
+    "production_id": "doc2-20261225-business-bil-65565d7f-part-01",
+    "action": "approve",
+    "reviewer": "shahzaibz481-hue",
+    "notes": "Decided together with the main documentary",
+    "timestamp": "2026-12-25T22:29:06.318603+00:00",
+    "publishing_enabled": false,
+    "publishing_triggered": false
+  },
+  {
+    "production_id": "doc2-20261225-business-bil-65565d7f-part-02",
+    "action": "approve",
+    "reviewer": "shahzaibz481-hue",
+    "notes": "Decided together with the main documentary",
+    "timestamp": "2026-12-25T22:29:06.322410+00:00",
+    "publishing_enabled": false,
+    "publishing_triggered": false
+  },
+  {
+    "production_id": "doc2-20261225-business-bil-65565d7f-part-03",
+    "action": "approve",
+    "reviewer": "shahzaibz481-hue",
+    "notes": "Decided together with the main documentary",
+    "timestamp": "2026-12-25T22:29:06.326075+00:00",
+    "publishing_enabled": false,
+    "publishing_triggered": false
+  },
+  {
+    "production_id": "doc2-20261225-business-bil-65565d7f-part-04",
+    "action": "approve",
+    "reviewer": "shahzaibz481-hue",
+    "notes": "Decided together with the main documentary",
+    "timestamp": "2026-12-25T22:29:06.342790+00:00",
+    "publishing_enabled": false,
+    "publishing_triggered": false
+  },
+  {
+    "production_id": "doc2-20261225-business-bil-65565d7f-part-05",
+    "action": "approve",
+    "reviewer": "shahzaibz481-hue",
+    "notes": "Decided together with the main documentary",
+    "timestamp": "2026-12-25T22:29:06.346373+00:00",
+    "publishing_enabled": false,
+    "publishing_triggered": false
+  },
+  {
+    "production_id": "doc2-20261225-business-bil-65565d7f-part-06",
+    "action": "approve",
+    "reviewer": "shahzaibz481-hue",
+    "notes": "Decided together with the main documentary",
+    "timestamp": "2026-12-25T22:29:06.349926+00:00",
+    "publishing_enabled": false,
+    "publishing_triggered": false
   }
 ]
