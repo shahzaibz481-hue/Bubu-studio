@@ -5,7 +5,7 @@ from pathlib import Path
 from typing import Any
 from documentary_v2.checkpoint_manager import atomic_write_json, utc_now_iso
 
-MIN_MAIN_SECONDS, MAX_MAIN_SECONDS, MAX_FILE_SIZE_MB = 480.0, 720.0, 100.0
+MIN_MAIN_SECONDS, MAX_MAIN_SECONDS, MAX_FILE_SIZE_MB = 180.0, 240.0, 100.0
 
 class ApprovalManager:
     def __init__(self, queue_path: Path) -> None:
@@ -48,7 +48,7 @@ class ApprovalManager:
         duration = float(item.get("duration_seconds") or 0)
         mode = item.get("mode", "main")
         if mode == "main" and not MIN_MAIN_SECONDS <= duration <= MAX_MAIN_SECONDS:
-            raise ValueError(f"Main documentary must be 480-720 seconds; received {duration:.2f}s.")
+            raise ValueError(f"Each main documentary part must be 180-240 seconds; split complete topics into numbered parts rather than omitting information. Received {duration:.2f}s.")
         if mode == "short" and not 30.0 <= duration <= 60.0:
             raise ValueError(f"Short-form video must be 30-60 seconds; received {duration:.2f}s.")
         if mode == "short" and item.get("output_resolution") != "1080x1920":
@@ -78,7 +78,7 @@ class ApprovalManager:
         if mode == "main":
             qc = item.get("qc") or {}
             if not MIN_MAIN_SECONDS <= duration <= MAX_MAIN_SECONDS or not qc.get("cinematic_3d_verified") or not qc.get("data_graphics_present"):
-                raise ValueError("Approval blocked: main documentary duration or strict 3D/data QC failed.")
+                raise ValueError("Approval blocked: main documentary part must be 180-240 seconds and pass strict 3D/data QC.")
         elif mode == "short":
             if not 30.0 <= duration <= 60.0 or item.get("output_resolution") != "1080x1920":
                 raise ValueError("Approval blocked: short-form duration or vertical resolution failed.")
