@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25T20:23:07.422304+00:00",
+  "updated": "2026-12-25T20:36:43.748967+00:00",
   "topics": {
     "history-civilizations": [
       {
@@ -5285,13 +5285,1681 @@
         "languages": 55
       }
     ],
-    "real-stories-events": [],
+    "real-stories-events": [
+      {
+        "title": "Chernobyl disaster",
+        "about": "1986 nuclear accident in the Soviet Union",
+        "kind": "Nuclear accidents and incidents",
+        "readers": 150628,
+        "languages": 111
+      },
+      {
+        "title": "2020 United States presidential election",
+        "about": "Election of Joe Biden",
+        "kind": "Pandemics",
+        "readers": 130147,
+        "languages": 88
+      },
+      {
+        "title": "Uruguayan Air Force Flight 571",
+        "about": "1972 aviation accident in the Andes mountains of Argentina",
+        "kind": "Aviation accidents and incidents caused by pilot error",
+        "readers": 116533,
+        "languages": 37
+      },
+      {
+        "title": "COVID-19 pandemic",
+        "about": "2020s pandemic caused by SARS-CoV-2",
+        "kind": "Pandemics",
+        "readers": 102275,
+        "languages": 169
+      },
+      {
+        "title": "Black Death",
+        "about": "1346–1353 plague pandemic in Eurasia and North Africa",
+        "kind": "Pandemics",
+        "readers": 97796,
+        "languages": 127
+      },
+      {
+        "title": "The Day the Music Died",
+        "about": "1959 American plane crash",
+        "kind": "Aviation accidents and incidents caused by pilot error",
+        "readers": 82134,
+        "languages": 30
+      },
+      {
+        "title": "Halifax Explosion",
+        "about": "1917 maritime disaster in Halifax, Nova Scotia, Canada",
+        "kind": "Tsunamis",
+        "readers": 73709,
+        "languages": 41
+      },
+      {
+        "title": "Hindenburg disaster",
+        "about": "1937 airship fire in the US",
+        "kind": "Airships",
+        "readers": 64531,
+        "languages": 27
+      },
+      {
+        "title": "1960 Valdivia earthquake",
+        "about": "9.4–9.6 magnitude earthquake in Chile",
+        "kind": "Megathrust earthquakes",
+        "readers": 63455,
+        "languages": 51
+      },
+      {
+        "title": "2011 Tōhoku earthquake and tsunami",
+        "about": "Megathrust earthquake off Japan's east coast",
+        "kind": "Megathrust earthquakes",
+        "readers": 60151,
+        "languages": 90
+      },
+      {
+        "title": "1992 Los Angeles riots",
+        "about": "Riots and protests following the beating of Rodney King",
+        "kind": "Urban fires",
+        "readers": 59456,
+        "languages": 37
+      },
+      {
+        "title": "HIV/AIDS",
+        "about": "Spectrum of conditions caused by HIV infection",
+        "kind": "Pandemics",
+        "readers": 58389,
+        "languages": 196
+      },
+      {
+        "title": "Tenerife airport disaster",
+        "about": "1977 runway collision in the Canary Islands",
+        "kind": "Aviation accidents and incidents caused by pilot error",
+        "readers": 57670,
+        "languages": 50
+      },
+      {
+        "title": "Ketamine",
+        "about": "Dissociative anesthetic and anti-depressant",
+        "kind": "Pandemics",
+        "readers": 55226,
+        "languages": 75
+      },
+      {
+        "title": "Great Famine (Ireland)",
+        "about": "1845–1852 mass starvation in Ireland",
+        "kind": "Famines",
+        "readers": 53616,
+        "languages": 66
+      },
+      {
+        "title": "2026 Nepal–Tibet floods",
+        "about": "Flash flood disaster in Nepal and China",
+        "kind": "Floods in China",
+        "readers": 51549,
+        "languages": 57
+      },
+      {
+        "title": "United Airlines Flight 232",
+        "about": "1989 aviation accident in Iowa",
+        "kind": "Airliner accidents and incidents caused by mechanical failure",
+        "readers": 49175,
+        "languages": 27
+      },
+      {
+        "title": "The Crystal Palace",
+        "about": "Glasshouse for the 1851 Great Exhibition in London",
+        "kind": "Urban fires",
+        "readers": 49141,
+        "languages": 49
+      },
+      {
+        "title": "Aberfan disaster",
+        "about": "1966 Welsh colliery disaster",
+        "kind": "Mining disasters",
+        "readers": 47531,
+        "languages": 27
+      },
+      {
+        "title": "Alexandra Palace",
+        "about": "Listed entertainment and sports venue in London",
+        "kind": "Urban fires",
+        "readers": 45195,
+        "languages": 28
+      },
+      {
+        "title": "Fukushima nuclear accident",
+        "about": "2011 nuclear accident in Japan",
+        "kind": "Megathrust earthquakes",
+        "readers": 44601,
+        "languages": 65
+      },
+      {
+        "title": "1989 Loma Prieta earthquake",
+        "about": "Major earthquake in Northern California",
+        "kind": "Tsunamis",
+        "readers": 40321,
+        "languages": 27
+      },
+      {
+        "title": "Air France Flight 447",
+        "about": "2009 aircraft accident in the Atlantic Ocean",
+        "kind": "Aviation accidents and incidents caused by pilot error",
+        "readers": 39480,
+        "languages": 51
+      },
+      {
+        "title": "Franklin's lost expedition",
+        "about": "1845–48 British failed Arctic exploration",
+        "kind": "Expeditions from the United Kingdom",
+        "readers": 39022,
+        "languages": 33
+      },
+      {
+        "title": "SS United States",
+        "about": "American ocean liner",
+        "kind": "Ocean liners",
+        "readers": 37963,
+        "languages": 24
+      },
+      {
+        "title": "Goiânia accident",
+        "about": "1987 radioactive contamination incident in Brazil",
+        "kind": "Nuclear accidents and incidents",
+        "readers": 36808,
+        "languages": 27
+      },
+      {
+        "title": "Gunfight at the O.K. Corral",
+        "about": "1881 shootout in Tombstone, Arizona, United States",
+        "kind": "Gold rushes",
+        "readers": 36710,
+        "languages": 30
+      },
+      {
+        "title": "Spanish flu",
+        "about": "1918–1920 global influenza pandemic",
+        "kind": "Pandemics",
+        "readers": 36681,
+        "languages": 98
+      },
+      {
+        "title": "HIV",
+        "about": "Human retrovirus, cause of AIDS",
+        "kind": "Pandemics",
+        "readers": 35182,
+        "languages": 111
+      },
+      {
+        "title": "Three Mile Island accident",
+        "about": "1979 nuclear accident in Pennsylvania",
+        "kind": "Nuclear accidents and incidents",
+        "readers": 34447,
+        "languages": 38
+      },
+      {
+        "title": "Mount Vesuvius",
+        "about": "Active stratovolcano in the Gulf of Naples, Italy",
+        "kind": "Volcanic eruptions",
+        "readers": 34097,
+        "languages": 124
+      },
+      {
+        "title": "Volcano",
+        "about": "Rupture in a planet's crust where material escapes",
+        "kind": "Volcanic eruptions",
+        "readers": 33969,
+        "languages": 207
+      },
+      {
+        "title": "Opium",
+        "about": "Dried latex of the opium poppy containing narcotic compounds",
+        "kind": "Pandemics",
+        "readers": 33600,
+        "languages": 93
+      },
+      {
+        "title": "Cholera",
+        "about": "Bacterial infection of the small intestine",
+        "kind": "Pandemics",
+        "readers": 32884,
+        "languages": 146
+      },
+      {
+        "title": "1883 eruption of Krakatoa",
+        "about": "Volcanic eruption in the Sunda Strait",
+        "kind": "Volcanic eruptions",
+        "readers": 32735,
+        "languages": 31
+      },
+      {
+        "title": "1906 San Francisco earthquake",
+        "about": "Earthquake in California",
+        "kind": "Tsunamis",
+        "readers": 31862,
+        "languages": 49
+      },
+      {
+        "title": "Air France Flight 4590",
+        "about": "2000 aviation accident in France",
+        "kind": "Airliner accidents and incidents caused by mechanical failure",
+        "readers": 31067,
+        "languages": 37
+      },
+      {
+        "title": "2020 United States census",
+        "about": "24th United States national census",
+        "kind": "Pandemics",
+        "readers": 30857,
+        "languages": 33
+      },
+      {
+        "title": "Earthquake",
+        "about": "Sudden movement of the Earth's crust",
+        "kind": "Natural disasters",
+        "readers": 30720,
+        "languages": 205
+      },
+      {
+        "title": "2020 Calabasas helicopter crash",
+        "about": "2020 helicopter accident in California",
+        "kind": "Aviation accidents and incidents caused by pilot error",
+        "readers": 30451,
+        "languages": 17
+      },
+      {
+        "title": "Great Leap Forward",
+        "about": "1958–1962 Chinese socioeconomic campaign",
+        "kind": "Famines",
+        "readers": 30384,
+        "languages": 70
+      },
+      {
+        "title": "Battle of Jutland",
+        "about": "1916 major naval battle during World War I",
+        "kind": "Shipwrecks",
+        "readers": 29622,
+        "languages": 56
+      },
+      {
+        "title": "Virus",
+        "about": "Infectious agent that replicates in cells",
+        "kind": "Pandemics",
+        "readers": 29428,
+        "languages": 179
+      },
+      {
+        "title": "Nitrous oxide",
+        "about": "Colourless non-flammable greenhouse gas",
+        "kind": "Pandemics",
+        "readers": 28691,
+        "languages": 67
+      },
+      {
+        "title": "Castle Bravo",
+        "about": "1954 U.S. thermonuclear weapon test in the Marshall Islands",
+        "kind": "Nuclear accidents and incidents",
+        "readers": 28445,
+        "languages": 33
+      },
+      {
+        "title": "Korean Air Lines Flight 007",
+        "about": "1983 aircraft shotdown over the Sea of Japan",
+        "kind": "Shipwrecks",
+        "readers": 27554,
+        "languages": 42
+      },
+      {
+        "title": "1964 Alaska earthquake",
+        "about": "Second most powerful earthquake in recorded history",
+        "kind": "Megathrust earthquakes",
+        "readers": 26939,
+        "languages": 33
+      },
+      {
+        "title": "Alaska Airlines Flight 261",
+        "about": "2000 aviation accident in the Pacific Ocean",
+        "kind": "Airliner accidents and incidents caused by mechanical failure",
+        "readers": 26880,
+        "languages": 21
+      },
+      {
+        "title": "Grenfell Tower fire",
+        "about": "2017 fatal fire in West London",
+        "kind": "Urban fires",
+        "readers": 26494,
+        "languages": 36
+      },
+      {
+        "title": "World Health Organization",
+        "about": "Specialized agency of the United Nations",
+        "kind": "Pandemics",
+        "readers": 26454,
+        "languages": 190
+      },
+      {
+        "title": "Great Fire of London",
+        "about": "1666 conflagration in England",
+        "kind": "Urban fires",
+        "readers": 25874,
+        "languages": 71
+      },
+      {
+        "title": "RMS Empress of Ireland",
+        "about": "Canadian ocean liner that sank in 1914",
+        "kind": "Ocean liners",
+        "readers": 25820,
+        "languages": 20
+      },
+      {
+        "title": "American Airlines Flight 587",
+        "about": "2001 aviation accident in New York",
+        "kind": "Aviation accidents and incidents caused by pilot error",
+        "readers": 25222,
+        "languages": 30
+      },
+      {
+        "title": "Amundsen's South Pole expedition",
+        "about": "1911 expedition to the South Pole",
+        "kind": "Exploration of Antarctica",
+        "readers": 24532,
+        "languages": 38
+      },
+      {
+        "title": "Mount Erebus disaster",
+        "about": "1979 aircraft accident in Antarctica",
+        "kind": "Aviation accidents and incidents caused by pilot error",
+        "readers": 24515,
+        "languages": 30
+      },
+      {
+        "title": "Zeppelin",
+        "about": "Rigid airship type",
+        "kind": "Airships",
+        "readers": 23826,
+        "languages": 50
+      },
+      {
+        "title": "Kuril Islands",
+        "about": "Island chain in Northeast Asia",
+        "kind": "Shipwrecks",
+        "readers": 23492,
+        "languages": 94
+      },
+      {
+        "title": "Glucose",
+        "about": "Naturally produced monosaccharide",
+        "kind": "Pandemics",
+        "readers": 23467,
+        "languages": 113
+      },
+      {
+        "title": "First Opium War",
+        "about": "1839–1842 war between the United Kingdom and China",
+        "kind": "Expeditions from the United Kingdom",
+        "readers": 22966,
+        "languages": 77
+      },
+      {
+        "title": "Eruption of Mount Vesuvius in 79 AD",
+        "about": "Volcanic eruption in Italy",
+        "kind": "Volcanic eruptions",
+        "readers": 21853,
+        "languages": 36
+      },
+      {
+        "title": "Great Chicago Fire",
+        "about": "1871 conflagration in Illinois, US",
+        "kind": "Urban fires",
+        "readers": 21765,
+        "languages": 41
+      },
+      {
+        "title": "2020 Summer Olympics",
+        "about": "Multi-sport event in Tokyo, Japan",
+        "kind": "Pandemics",
+        "readers": 21383,
+        "languages": 112
+      },
+      {
+        "title": "RMS Carpathia",
+        "about": "Ocean liner known for rescuing survivors of RMS Titanic",
+        "kind": "Maritime incidents in 1912",
+        "readers": 21038,
+        "languages": 41
+      },
+      {
+        "title": "Year Without a Summer",
+        "about": "1816 volcanic winter climate event",
+        "kind": "Famines",
+        "readers": 20799,
+        "languages": 52
+      },
+      {
+        "title": "Giant's Causeway",
+        "about": "Interlocking basalt columns in Northern Ireland",
+        "kind": "Volcanic eruptions",
+        "readers": 20530,
+        "languages": 70
+      },
+      {
+        "title": "2010 Haiti earthquake",
+        "about": "Magnitude 7.0 Mw earthquake",
+        "kind": "Tsunamis",
+        "readers": 20251,
+        "languages": 78
+      },
+      {
+        "title": "Gol Transportes Aéreos Flight 1907",
+        "about": "2006 mid-air collision over Brazil",
+        "kind": "Aviation accidents and incidents caused by pilot error",
+        "readers": 20232,
+        "languages": 21
+      },
+      {
+        "title": "Endurance (1912 ship)",
+        "about": "Ernest Shackleton's ship, 1914–1917",
+        "kind": "Exploration of Antarctica",
+        "readers": 19727,
+        "languages": 30
+      },
+      {
+        "title": "California gold rush",
+        "about": "Gold rush from 1848 to 1855",
+        "kind": "Gold rushes",
+        "readers": 19620,
+        "languages": 49
+      },
+      {
+        "title": "Airship",
+        "about": "Powered lighter-than-air aircraft",
+        "kind": "Airships",
+        "readers": 19566,
+        "languages": 84
+      },
+      {
+        "title": "Gimli Glider",
+        "about": "1983 aviation accident in Canada",
+        "kind": "Aviation accidents and incidents caused by pilot error",
+        "readers": 19501,
+        "languages": 31
+      },
+      {
+        "title": "Criticality accident",
+        "about": "Uncontrolled nuclear fission chain reaction",
+        "kind": "Nuclear accidents and incidents",
+        "readers": 19124,
+        "languages": 15
+      },
+      {
+        "title": "Triangle Shirtwaist Factory fire",
+        "about": "1911 factory fire in New York City",
+        "kind": "Urban fires",
+        "readers": 19082,
+        "languages": 28
+      },
+      {
+        "title": "LZ 129 Hindenburg",
+        "about": "German airship burned in fire (in service 1936–1937)",
+        "kind": "Airships",
+        "readers": 18315,
+        "languages": 53
+      },
+      {
+        "title": "Passengers of the Titanic",
+        "about": "List of the passengers of RMS Titanic",
+        "kind": "Ocean liners",
+        "readers": 17843,
+        "languages": 20
+      },
+      {
+        "title": "1856 United States presidential election",
+        "about": "Election of James Buchanan",
+        "kind": "Gold rushes",
+        "readers": 17358,
+        "languages": 27
+      },
+      {
+        "title": "Operation Eagle Claw",
+        "about": "Failed 1980 American military operation in Iran",
+        "kind": "Rescue operations",
+        "readers": 17276,
+        "languages": 27
+      },
+      {
+        "title": "Basalt",
+        "about": "Magnesium- and iron-rich extrusive igneous rock",
+        "kind": "Volcanic eruptions",
+        "readers": 16666,
+        "languages": 93
+      },
+      {
+        "title": "Asiana Airlines Flight 214",
+        "about": "2013 aircraft accident in California",
+        "kind": "Aviation accidents and incidents caused by pilot error",
+        "readers": 16545,
+        "languages": 29
+      },
+      {
+        "title": "1755 Lisbon earthquake",
+        "about": "Catastrophic earthquake that primarily affected Lisbon, Portugal",
+        "kind": "Tsunamis",
+        "readers": 16351,
+        "languages": 58
+      },
+      {
+        "title": "Miklós Horthy",
+        "about": "Regent of Hungary from 1920 to 1944",
+        "kind": "Prison escapes",
+        "readers": 16173,
+        "languages": 63
+      },
+      {
+        "title": "1953 British Mount Everest expedition",
+        "about": "First successful ascent of Mount Everest",
+        "kind": "Expeditions from the United Kingdom",
+        "readers": 15946,
+        "languages": 17
+      },
+      {
+        "title": "Johnstown Flood",
+        "about": "1889 disaster in Pennsylvania",
+        "kind": "Dam failures",
+        "readers": 15726,
+        "languages": 13
+      },
+      {
+        "title": "Imperial Trans-Antarctic Expedition",
+        "about": "1914–17 British expedition led by Sir Ernest Shackleton",
+        "kind": "Exploration of Antarctica",
+        "readers": 15687,
+        "languages": 32
+      },
+      {
+        "title": "Amundsen–Scott South Pole Station",
+        "about": "US scientific research station at the South Pole, Antarctica",
+        "kind": "Exploration of Antarctica",
+        "readers": 15230,
+        "languages": 49
+      },
+      {
+        "title": "Air Florida Flight 90",
+        "about": "1982 aircraft accident in Washington, D.C.",
+        "kind": "Bridge disasters",
+        "readers": 15212,
+        "languages": 23
+      },
+      {
+        "title": "Burning of Washington",
+        "about": "1814 British attack on the United States",
+        "kind": "Urban fires",
+        "readers": 14945,
+        "languages": 25
+      },
+      {
+        "title": "Polyester",
+        "about": "Category of polymers, in which the monomers are joined together by ester links",
+        "kind": "Airships",
+        "readers": 14891,
+        "languages": 58
+      },
+      {
+        "title": "Bengal famine of 1943",
+        "about": "Famine in British India during World War II",
+        "kind": "Famines",
+        "readers": 14734,
+        "languages": 42
+      },
+      {
+        "title": "Maersk Alabama hijacking",
+        "about": "2009 piracy incident",
+        "kind": "Rescue operations",
+        "readers": 14504,
+        "languages": 14
+      },
+      {
+        "title": "Klondike Gold Rush",
+        "about": "1896–1899 migration to Yukon, Canada",
+        "kind": "Gold rushes",
+        "readers": 14483,
+        "languages": 43
+      },
+      {
+        "title": "Hampton Court Palace",
+        "about": "Historic royal palace in Greater London",
+        "kind": "Urban fires",
+        "readers": 14386,
+        "languages": 52
+      },
+      {
+        "title": "Iranian Embassy siege",
+        "about": "1980 hostage situation in London",
+        "kind": "Urban fires",
+        "readers": 14358,
+        "languages": 28
+      },
+      {
+        "title": "Colgan Air Flight 3407",
+        "about": "2009 aviation accident in New York",
+        "kind": "Aviation accidents and incidents caused by pilot error",
+        "readers": 14342,
+        "languages": 24
+      },
+      {
+        "title": "Terra Nova Expedition",
+        "about": "1910–13 British Antarctic expedition",
+        "kind": "Exploration of Antarctica",
+        "readers": 14228,
+        "languages": 36
+      },
+      {
+        "title": "Mount Erebus",
+        "about": "Volcano on Ross Island, Antarctica",
+        "kind": "Aviation accidents and incidents caused by pilot error",
+        "readers": 13348,
+        "languages": 67
+      },
+      {
+        "title": "Rana Plaza collapse",
+        "about": "2013 industrial building collapse in Savar, Bangladesh",
+        "kind": "Mining disasters",
+        "readers": 13295,
+        "languages": 35
+      },
+      {
+        "title": "Cutty Sark",
+        "about": "British clipper ship, on display at Greenwich, England",
+        "kind": "Urban fires",
+        "readers": 13148,
+        "languages": 41
+      },
+      {
+        "title": "Jeans",
+        "about": "Pants/trousers made from denim or dungaree cloth",
+        "kind": "Gold rushes",
+        "readers": 12811,
+        "languages": 82
+      },
+      {
+        "title": "RMS Queen Elizabeth",
+        "about": "Ocean liner (1938–1968)",
+        "kind": "Urban fires",
+        "readers": 12601,
+        "languages": 25
+      },
+      {
+        "title": "Iroquois Theatre fire",
+        "about": "1903 building fire in Chicago, Illinois",
+        "kind": "Urban fires",
+        "readers": 12520,
+        "languages": 18
+      },
+      {
+        "title": "Sunshine Skyway Bridge",
+        "about": "Bridge over Tampa Bay, Florida, United States",
+        "kind": "Bridge disasters",
+        "readers": 12371,
+        "languages": 17
+      },
+      {
+        "title": "2011 England riots",
+        "about": "6–11 August riots in cities and towns across England",
+        "kind": "Urban fires",
+        "readers": 12360,
+        "languages": 41
+      },
+      {
+        "title": "Ocean liner",
+        "about": "Type of passenger ship",
+        "kind": "Ocean liners",
+        "readers": 12307,
+        "languages": 48
+      },
+      {
+        "title": "SS Californian",
+        "about": "Cargo ship that missed the Titanic's distress signals",
+        "kind": "Maritime incidents in 1912",
+        "readers": 12300,
+        "languages": 21
+      },
+      {
+        "title": "Anglo-Zanzibar War",
+        "about": "1896 military conflict in East Africa",
+        "kind": "Expeditions from the United Kingdom",
+        "readers": 12007,
+        "languages": 72
+      },
+      {
+        "title": "Hot air balloon",
+        "about": "Lighter-than-air aircraft",
+        "kind": "Airships",
+        "readers": 11916,
+        "languages": 56
+      },
+      {
+        "title": "Royal Society",
+        "about": "British learned society",
+        "kind": "Pandemics",
+        "readers": 11875,
+        "languages": 87
+      },
+      {
+        "title": "Natural disaster",
+        "about": "Type of adverse event",
+        "kind": "Natural disasters",
+        "readers": 11809,
+        "languages": 119
+      },
+      {
+        "title": "Watts riots",
+        "about": "1965 riots in Los Angeles, United States",
+        "kind": "Urban fires",
+        "readers": 11759,
+        "languages": 16
+      },
+      {
+        "title": "Lava",
+        "about": "Molten rock expelled by a volcano during an eruption",
+        "kind": "Volcanic eruptions",
+        "readers": 11706,
+        "languages": 102
+      },
+      {
+        "title": "Northwest Airlines Flight 255",
+        "about": "1987 aviation accident in Michigan",
+        "kind": "Aviation accidents and incidents caused by pilot error",
+        "readers": 11687,
+        "languages": 20
+      },
+      {
+        "title": "SS Great Eastern",
+        "about": "British sailing steamship launched in 1858",
+        "kind": "Ocean liners",
+        "readers": 11497,
+        "languages": 33
+      },
+      {
+        "title": "Great Kantō Earthquake",
+        "about": "1923 megathrust earthquake in Japan",
+        "kind": "Megathrust earthquakes",
+        "readers": 11378,
+        "languages": 48
+      },
+      {
+        "title": "Silver Bridge",
+        "about": "Former suspension bridge (stood 1928–1967)",
+        "kind": "Bridge disasters",
+        "readers": 11232,
+        "languages": 13
+      },
+      {
+        "title": "Gold rush",
+        "about": "Gold discovery triggering an onrush of miners seeking fortune",
+        "kind": "Gold rushes",
+        "readers": 11199,
+        "languages": 44
+      },
+      {
+        "title": "Smolensk air disaster",
+        "about": "2010 aviation accident in Russia",
+        "kind": "Aviation accidents and incidents caused by pilot error",
+        "readers": 11148,
+        "languages": 60
+      },
+      {
+        "title": "USS Saratoga (CV-3)",
+        "about": "Lexington-class aircraft carrier",
+        "kind": "Shipwrecks",
+        "readers": 11064,
+        "languages": 30
+      },
+      {
+        "title": "Vajont Dam",
+        "about": "Disused gravity arch dam in Erto e Casso, Italy",
+        "kind": "Dam failures",
+        "readers": 10916,
+        "languages": 19
+      },
+      {
+        "title": "1983–1985 famine in Ethiopia",
+        "about": "Famine in Ethiopia during the Derg rule",
+        "kind": "Famines",
+        "readers": 10852,
+        "languages": 21
+      },
+      {
+        "title": "Canadian Caper",
+        "about": "1980 rescue of US diplomats from Iran",
+        "kind": "Rescue operations",
+        "readers": 10813,
+        "languages": 18
+      },
+      {
+        "title": "Lauda Air Flight 004",
+        "about": "1991 aircraft accident in Thailand",
+        "kind": "Airliner accidents and incidents caused by mechanical failure",
+        "readers": 10588,
+        "languages": 23
+      },
+      {
+        "title": "San Francisco–Oakland Bay Bridge",
+        "about": "Complex of two bridges spanning San Francisco Bay",
+        "kind": "Bridge disasters",
+        "readers": 10583,
+        "languages": 35
+      },
+      {
+        "title": "Supervolcano",
+        "about": "Volcano that has erupted with a volcanic explosivity index of 8",
+        "kind": "Volcanic eruptions",
+        "readers": 10489,
+        "languages": 45
+      },
+      {
+        "title": "Wildfire",
+        "about": "Uncontrolled fire in forests or open spaces",
+        "kind": "Natural disasters",
+        "readers": 10325,
+        "languages": 61
+      },
+      {
+        "title": "SS Normandie",
+        "about": "Ocean liner",
+        "kind": "Ocean liners",
+        "readers": 10279,
+        "languages": 33
+      },
+      {
+        "title": "WHO Model List of Essential Medicines",
+        "about": "Formulary by the World Health Organization",
+        "kind": "Pandemics",
+        "readers": 10267,
+        "languages": 47
+      },
+      {
+        "title": "Soviet famine of 1930–1933",
+        "about": "Famine that affected the major grain-producing areas of the Soviet Union",
+        "kind": "Famines",
+        "readers": 10220,
+        "languages": 30
+      },
+      {
+        "title": "Sinking of RMS Lusitania",
+        "about": "World War I maritime disaster",
+        "kind": "Ocean liners",
+        "readers": 10141,
+        "languages": 17
+      },
+      {
+        "title": "Famine",
+        "about": "Widespread scarcity of food",
+        "kind": "Famines",
+        "readers": 10013,
+        "languages": 88
+      },
+      {
+        "title": "HMS Erebus (1826)",
+        "about": "Hecla-class bomb vessel best known for Antarctic and Arctic exploration",
+        "kind": "Arctic expeditions",
+        "readers": 9942,
+        "languages": 20
+      },
+      {
+        "title": "American Airlines Flight 965",
+        "about": "1995 aviation accident in Colombia",
+        "kind": "Aviation accidents and incidents caused by pilot error",
+        "readers": 9877,
+        "languages": 22
+      },
+      {
+        "title": "Hostage Rescue Team",
+        "about": "Elite tactical unit of the Federal Bureau of Investigation",
+        "kind": "Rescue operations",
+        "readers": 9876,
+        "languages": 17
+      },
+      {
+        "title": "Spanair Flight 5022",
+        "about": "2008 aviation accident in Spain",
+        "kind": "Aviation accidents and incidents caused by pilot error",
+        "readers": 9820,
+        "languages": 30
+      },
+      {
+        "title": "Scuttling",
+        "about": "Act of deliberately sinking a ship by allowing water to flow into the hull",
+        "kind": "Shipwrecks",
+        "readers": 9794,
+        "languages": 15
+      },
+      {
+        "title": "Windscale fire",
+        "about": "1957 nuclear accident in England",
+        "kind": "Nuclear accidents and incidents",
+        "readers": 9790,
+        "languages": 19
+      },
+      {
+        "title": "Starvation",
+        "about": "Caloric intake below what is needed to maintain an organism's life",
+        "kind": "Famines",
+        "readers": 9718,
+        "languages": 44
+      },
+      {
+        "title": "TAM Airlines Flight 3054",
+        "about": "2007 aviation accident in Brazil",
+        "kind": "Aviation accidents and incidents caused by pilot error",
+        "readers": 9425,
+        "languages": 26
+      },
+      {
+        "title": "Nyonoksa radiation accident",
+        "about": "2019 radiation accident in Russia",
+        "kind": "Nuclear accidents and incidents",
+        "readers": 9411,
+        "languages": 15
+      },
+      {
+        "title": "COVID-19 vaccine",
+        "about": "Vaccine against SARS-CoV-2",
+        "kind": "Pandemics",
+        "readers": 9293,
+        "languages": 76
+      },
+      {
+        "title": "Surtsey",
+        "about": "Volcanic island off the coast of Iceland",
+        "kind": "Volcanic eruptions",
+        "readers": 9281,
+        "languages": 60
+      },
+      {
+        "title": "1985 Mexico City earthquake",
+        "about": "Earthquake in Mexico",
+        "kind": "Megathrust earthquakes",
+        "readers": 8816,
+        "languages": 29
+      },
+      {
+        "title": "Sinkhole",
+        "about": "Geologically-formed topological depression",
+        "kind": "Natural disasters",
+        "readers": 8718,
+        "languages": 59
+      },
+      {
+        "title": "Corium (nuclear reactor)",
+        "about": "Material in core during nuclear meltdown",
+        "kind": "Nuclear accidents and incidents",
+        "readers": 8464,
+        "languages": 17
+      },
+      {
+        "title": "USAir Flight 427",
+        "about": "1994 aviation accident in Pennsylvania",
+        "kind": "Airliner accidents and incidents caused by mechanical failure",
+        "readers": 8395,
+        "languages": 20
+      },
+      {
+        "title": "Daigo Fukuryū Maru",
+        "about": "Japanese fishing boat",
+        "kind": "Nuclear accidents and incidents",
+        "readers": 8374,
+        "languages": 24
+      },
+      {
+        "title": "Sinking of the Rainbow Warrior",
+        "about": "1985 covert attack by French foreign intelligence service on a Greenpeace ship",
+        "kind": "Shipwrecks",
+        "readers": 8160,
+        "languages": 16
+      },
+      {
+        "title": "Indonesia AirAsia Flight 8501",
+        "about": "2014 aviation accident in the Java Sea",
+        "kind": "Aviation accidents and incidents caused by pilot error",
+        "readers": 8124,
+        "languages": 50
+      },
+      {
+        "title": "Night attack at Târgoviște",
+        "about": "1462 Wallachian battle with the Ottomans",
+        "kind": "Urban fires",
+        "readers": 7984,
+        "languages": 19
+      },
+      {
+        "title": "Pumice",
+        "about": "Volcanic rock",
+        "kind": "Volcanic eruptions",
+        "readers": 7973,
+        "languages": 68
+      },
+      {
+        "title": "1990s North Korean famine",
+        "about": "1994–1999 famine in North Korea",
+        "kind": "Famines",
+        "readers": 7908,
+        "languages": 29
+      },
+      {
+        "title": "Minoan eruption",
+        "about": "Major volcanic eruption around 1600 BC",
+        "kind": "Tsunamis",
+        "readers": 7719,
+        "languages": 32
+      },
+      {
+        "title": "RMS Aquitania",
+        "about": "British ocean liner (in service 1914–1950)",
+        "kind": "Ocean liners",
+        "readers": 7558,
+        "languages": 26
+      },
+      {
+        "title": "Tuff",
+        "about": "Rock consolidated from volcanic ash",
+        "kind": "Volcanic eruptions",
+        "readers": 7512,
+        "languages": 59
+      },
+      {
+        "title": "STS-107",
+        "about": "2003 failed flight of the Space Shuttle Columbia",
+        "kind": "Space accidents and incidents",
+        "readers": 7485,
+        "languages": 35
+      },
+      {
+        "title": "1956 Grand Canyon mid-air collision",
+        "about": "1956 mid-air collision over Arizona",
+        "kind": "Aviation accidents and incidents caused by pilot error",
+        "readers": 7356,
+        "languages": 19
+      },
+      {
+        "title": "USS Akron",
+        "about": "U.S. Navy airship destroyed in 1933",
+        "kind": "Airships",
+        "readers": 7330,
+        "languages": 19
+      },
+      {
+        "title": "LZ 127 Graf Zeppelin",
+        "about": "German rigid airship (1928–1940)",
+        "kind": "Airships",
+        "readers": 7281,
+        "languages": 31
+      },
+      {
+        "title": "Comair Flight 5191",
+        "about": "2006 aviation accident in Kentucky",
+        "kind": "Aviation accidents and incidents caused by pilot error",
+        "readers": 7265,
+        "languages": 16
+      },
+      {
+        "title": "Heroic Age of Antarctic Exploration",
+        "about": "Period of history from the 1890s to the 1920s",
+        "kind": "Exploration of Antarctica",
+        "readers": 7253,
+        "languages": 30
+      },
+      {
+        "title": "Singapore Airlines Flight 006",
+        "about": "2000 aviation accident in Taiwan",
+        "kind": "Aviation accidents and incidents caused by pilot error",
+        "readers": 7073,
+        "languages": 22
+      },
+      {
+        "title": "Hôtel Ritz Paris",
+        "about": "Hotel in central Paris, France",
+        "kind": "Urban fires",
+        "readers": 7041,
+        "languages": 34
+      },
+      {
+        "title": "Nuclear meltdown",
+        "about": "Reactor accident due to core overheating",
+        "kind": "Nuclear accidents and incidents",
+        "readers": 6608,
+        "languages": 41
+      },
+      {
+        "title": "Shipwreck",
+        "about": "Physical remains of a beached or sunk ship",
+        "kind": "Shipwrecks",
+        "readers": 6569,
+        "languages": 32
+      },
+      {
+        "title": "Corn Laws",
+        "about": "19th-century trade restrictions on import food and grain in Great Britain",
+        "kind": "Famines",
+        "readers": 6312,
+        "languages": 30
+      },
+      {
+        "title": "Truss",
+        "about": "Rigid structure that consists of two-force members only",
+        "kind": "Airships",
+        "readers": 6301,
+        "languages": 40
+      },
+      {
+        "title": "I-35W Mississippi River bridge",
+        "about": "Truss arch bridge in Minneapolis, US",
+        "kind": "Bridge disasters",
+        "readers": 6259,
+        "languages": 24
+      },
+      {
+        "title": "Air India Express Flight 812",
+        "about": "2010 aircraft accident in India",
+        "kind": "Aviation accidents and incidents caused by pilot error",
+        "readers": 6254,
+        "languages": 30
+      },
+      {
+        "title": "Collectivization in the Soviet Union",
+        "about": "Forced economic reforms of collective ownership of the means of production",
+        "kind": "Famines",
+        "readers": 6092,
+        "languages": 37
+      },
+      {
+        "title": "Chuuk Lagoon",
+        "about": "Atoll in the Federated States of Micronesia",
+        "kind": "Shipwrecks",
+        "readers": 6080,
+        "languages": 32
+      },
+      {
+        "title": "SS France (1960)",
+        "about": "Ocean liner and cruise ship from 1962 to 2005",
+        "kind": "Ocean liners",
+        "readers": 6075,
+        "languages": 18
+      },
+      {
+        "title": "13 May incident",
+        "about": "1969 Sino-Malay sectarian violence in Kuala Lumpur",
+        "kind": "Urban fires",
+        "readers": 6041,
+        "languages": 17
+      },
+      {
+        "title": "Lokomotiv Yaroslavl plane crash",
+        "about": "2011 aviation accident in Russia",
+        "kind": "Aviation accidents and incidents caused by pilot error",
+        "readers": 6038,
+        "languages": 44
+      },
+      {
+        "title": "1975 Banqiao Dam failure",
+        "about": "Failure of multiple dams in China",
+        "kind": "Dam failures",
+        "readers": 5897,
+        "languages": 13
+      },
+      {
+        "title": "British European Airways Flight 548",
+        "about": "1972 aircraft accident in England",
+        "kind": "Aviation accidents and incidents caused by pilot error",
+        "readers": 5750,
+        "languages": 13
+      },
+      {
+        "title": "Lundy",
+        "about": "English island in the Bristol Channel",
+        "kind": "Shipwrecks",
+        "readers": 5683,
+        "languages": 34
+      },
+      {
+        "title": "LOT Polish Airlines Flight 5055",
+        "about": "1987 aviation accident in Poland",
+        "kind": "Airliner accidents and incidents caused by mechanical failure",
+        "readers": 5583,
+        "languages": 18
+      },
+      {
+        "title": "2010 Chile earthquake",
+        "about": "Megathrust earthquake off the coast of central Chile",
+        "kind": "Megathrust earthquakes",
+        "readers": 5511,
+        "languages": 51
+      },
+      {
+        "title": "Voyage of the James Caird",
+        "about": "Small-boat journey by Sir Ernest Shackleton and five companions",
+        "kind": "Exploration of Antarctica",
+        "readers": 5491,
+        "languages": 15
+      },
+      {
+        "title": "Mining accident",
+        "about": "Accident occurring during the process of mining minerals",
+        "kind": "Mining disasters",
+        "readers": 5472,
+        "languages": 15
+      },
+      {
+        "title": "Tephra",
+        "about": "Fragmental material produced by a volcanic eruption",
+        "kind": "Volcanic eruptions",
+        "readers": 5347,
+        "languages": 48
+      },
+      {
+        "title": "Ship breaking",
+        "about": "Disposal process for scrap",
+        "kind": "Shipwrecks",
+        "readers": 5325,
+        "languages": 22
+      },
+      {
+        "title": "R101",
+        "about": "British rigid airship destroyed in 1930",
+        "kind": "Airships",
+        "readers": 5122,
+        "languages": 15
+      },
+      {
+        "title": "Adam Air Flight 574",
+        "about": "2007 aviation accident in the Makassar Strait",
+        "kind": "Airliner accidents and incidents caused by mechanical failure",
+        "readers": 5111,
+        "languages": 34
+      },
+      {
+        "title": "The Black Book of Communism",
+        "about": "1997 book by Stéphane Courtois and others",
+        "kind": "Famines",
+        "readers": 5066,
+        "languages": 43
+      },
+      {
+        "title": "LOT Polish Airlines Flight 007",
+        "about": "1980 aviation accident in Poland",
+        "kind": "Airliner accidents and incidents caused by mechanical failure",
+        "readers": 4977,
+        "languages": 15
+      },
+      {
+        "title": "Flydubai Flight 981",
+        "about": "2016 aircraft accident in Russia",
+        "kind": "Aviation accidents and incidents caused by pilot error",
+        "readers": 4850,
+        "languages": 33
+      },
+      {
+        "title": "Landslide",
+        "about": "Natural hazard involving ground movement",
+        "kind": "Natural disasters",
+        "readers": 4822,
+        "languages": 91
+      },
+      {
+        "title": "Soil liquefaction",
+        "about": "Soil material that is ordinarily a solid behaving like a thick liquid",
+        "kind": "Natural disasters",
+        "readers": 4810,
+        "languages": 32
+      },
+      {
+        "title": "Great Bengal famine of 1770",
+        "about": "Famine affecting lower regions of India in 1770",
+        "kind": "Famines",
+        "readers": 4807,
+        "languages": 29
+      },
+      {
+        "title": "1968 Thule Air Base B-52 crash",
+        "about": "1968 aviation accident",
+        "kind": "Nuclear accidents and incidents",
+        "readers": 4773,
+        "languages": 16
+      },
+      {
+        "title": "American Airlines Flight 1420",
+        "about": "1999 aviation accident in Arkansas",
+        "kind": "Aviation accidents and incidents caused by pilot error",
+        "readers": 4692,
+        "languages": 22
+      },
+      {
+        "title": "First voyage of James Cook",
+        "about": "Combined Royal Navy and Royal Society expedition to the south Pacific",
+        "kind": "Expeditions from the United Kingdom",
+        "readers": 4683,
+        "languages": 15
+      },
+      {
+        "title": "Skagway, Alaska",
+        "about": "Consolidated city-borough in Alaska, US",
+        "kind": "Gold rushes",
+        "readers": 4585,
+        "languages": 49
+      },
+      {
+        "title": "Flood basalt",
+        "about": "Very large volume eruption of basalt lava",
+        "kind": "Volcanic eruptions",
+        "readers": 4580,
+        "languages": 24
+      },
+      {
+        "title": "Entebbe International Airport",
+        "about": "International airport in Uganda",
+        "kind": "Rescue operations",
+        "readers": 4561,
+        "languages": 41
+      },
+      {
+        "title": "Eureka Rebellion",
+        "about": "1851–1854 gold miners' revolt in Victoria, Australia",
+        "kind": "Gold rushes",
+        "readers": 4537,
+        "languages": 20
+      },
+      {
+        "title": "2010 eruptions of Eyjafjallajökull",
+        "about": "Volcanic events in Iceland",
+        "kind": "Volcanic eruptions",
+        "readers": 4365,
+        "languages": 34
+      },
+      {
+        "title": "Sriwijaya Air Flight 182",
+        "about": "2021 aviation accident in the Java Sea",
+        "kind": "Airliner accidents and incidents caused by mechanical failure",
+        "readers": 4247,
+        "languages": 37
+      },
+      {
+        "title": "Food security",
+        "about": "Measure of food availability",
+        "kind": "Famines",
+        "readers": 4244,
+        "languages": 48
+      },
+      {
+        "title": "Swine influenza",
+        "about": "Infection caused by influenza viruses endemic to pig",
+        "kind": "Pandemics",
+        "readers": 4239,
+        "languages": 90
+      },
+      {
+        "title": "Komagata Maru incident",
+        "about": "1914 exclusion of migrants in Vancouver",
+        "kind": "Ocean liners",
+        "readers": 4236,
+        "languages": 13
+      },
+      {
+        "title": "International Nuclear and Radiological Event Scale",
+        "about": "Scale to enable communication of safety information in nuclear accidents",
+        "kind": "Nuclear accidents and incidents",
+        "readers": 4207,
+        "languages": 44
+      },
+      {
+        "title": "Burning of Smyrna",
+        "about": "1922 fire during the Greco-Turkish War",
+        "kind": "Urban fires",
+        "readers": 4151,
+        "languages": 28
+      },
+      {
+        "title": "1908 Messina earthquake",
+        "about": "Earthquake in southern Italy",
+        "kind": "Tsunamis",
+        "readers": 4016,
+        "languages": 34
+      },
+      {
+        "title": "Pilot error",
+        "about": "Decision, action, or inaction by an aircraft pilot",
+        "kind": "Aviation accidents and incidents caused by pilot error",
+        "readers": 3996,
+        "languages": 12
+      },
+      {
+        "title": "SS Vaterland (1913)",
+        "about": "Ocean liner (1913–1946)",
+        "kind": "Ocean liners",
+        "readers": 3993,
+        "languages": 13
+      },
+      {
+        "title": "MS Stockholm (1946)",
+        "about": "Cruise ship",
+        "kind": "Ocean liners",
+        "readers": 3960,
+        "languages": 13
+      },
+      {
+        "title": "Kimberlite",
+        "about": "Igneous rock which sometimes contains diamonds",
+        "kind": "Volcanic eruptions",
+        "readers": 3828,
+        "languages": 51
+      },
+      {
+        "title": "ICD-10",
+        "about": "Medical classification created by the World Health Organisation (WHO)",
+        "kind": "Pandemics",
+        "readers": 3828,
+        "languages": 40
+      },
+      {
+        "title": "USS Macon (ZRS-5)",
+        "about": "United States historic airship",
+        "kind": "Airships",
+        "readers": 3822,
+        "languages": 16
+      },
+      {
+        "title": "California Trail",
+        "about": "Historic migration route in the western United States",
+        "kind": "Gold rushes",
+        "readers": 3764,
+        "languages": 12
+      },
+      {
+        "title": "SpaceShipTwo",
+        "about": "Former suborbital spaceplane for space tourism",
+        "kind": "Space accidents and incidents",
+        "readers": 3749,
+        "languages": 27
+      },
+      {
+        "title": "Andrée's Arctic balloon expedition",
+        "about": "Failed attempt to reach the North Pole by balloon",
+        "kind": "Arctic expeditions",
+        "readers": 3741,
+        "languages": 23
+      },
+      {
+        "title": "Air India Express Flight 1344",
+        "about": "2020 aviation accident in Kerala, India",
+        "kind": "Aviation accidents and incidents caused by pilot error",
+        "readers": 3694,
+        "languages": 30
+      },
+      {
+        "title": "Mystery airship",
+        "about": "1896/97 UAP sightings across the United States",
+        "kind": "Airships",
+        "readers": 3534,
+        "languages": 14
+      },
+      {
+        "title": "Moon rock",
+        "about": "Rocks on or from the Moon",
+        "kind": "Volcanic eruptions",
+        "readers": 3518,
+        "languages": 33
+      },
+      {
+        "title": "Geomagnetic storm",
+        "about": "Disturbance of the Earth's magnetosphere",
+        "kind": "Natural disasters",
+        "readers": 3461,
+        "languages": 50
+      },
+      {
+        "title": "Challenger expedition",
+        "about": "Oceanographic research expedition (1872–1876)",
+        "kind": "Expeditions from the United Kingdom",
+        "readers": 3361,
+        "languages": 28
+      },
+      {
+        "title": "International Classification of Diseases",
+        "about": "International standard diagnostic tool",
+        "kind": "Pandemics",
+        "readers": 3332,
+        "languages": 71
+      },
+      {
+        "title": "Discovery Expedition",
+        "about": "British scientific expedition to Antarctica (1901 to 1904)",
+        "kind": "Exploration of Antarctica",
+        "readers": 3214,
+        "languages": 33
+      },
+      {
+        "title": "Second voyage of HMS Beagle",
+        "about": "Scientific survey mission, carrying Charles Darwin (1831–1836)",
+        "kind": "Expeditions from the United Kingdom",
+        "readers": 3204,
+        "languages": 18
+      },
+      {
+        "title": "Radioactive contamination",
+        "about": "Undesirable presence of radioactive substances",
+        "kind": "Nuclear accidents and incidents",
+        "readers": 3036,
+        "languages": 38
+      },
+      {
+        "title": "Aeroflot Flight 821",
+        "about": "2008 aviation accident in Russia",
+        "kind": "Aviation accidents and incidents caused by pilot error",
+        "readers": 3010,
+        "languages": 23
+      },
+      {
+        "title": "Siege of Sidney Street",
+        "about": "1911 gunfight in the East End of London",
+        "kind": "Urban fires",
+        "readers": 2981,
+        "languages": 22
+      },
+      {
+        "title": "British expedition to Tibet",
+        "about": "1903–1904 military expedition",
+        "kind": "Expeditions from the United Kingdom",
+        "readers": 2974,
+        "languages": 28
+      },
+      {
+        "title": "Nimrod Expedition",
+        "about": "1900s Ernest Shackleton Antarctic expedition",
+        "kind": "Exploration of Antarctica",
+        "readers": 2954,
+        "languages": 33
+      },
+      {
+        "title": "Musicians of the Titanic",
+        "about": "Musicians lost in the Titanic sinking",
+        "kind": "Maritime incidents in 1912",
+        "readers": 2936,
+        "languages": 13
+      },
+      {
+        "title": "Volcanic ash",
+        "about": "Natural material created during volcanic eruptions",
+        "kind": "Volcanic eruptions",
+        "readers": 2922,
+        "languages": 57
+      },
+      {
+        "title": "RRS Discovery",
+        "about": "Wooden barque museum ship built (1901) for Antarctic research",
+        "kind": "Exploration of Antarctica",
+        "readers": 2893,
+        "languages": 18
+      },
+      {
+        "title": "Dam failure",
+        "about": "Catastrophic failure of dam barrier by uncontrolled release of water",
+        "kind": "Dam failures",
+        "readers": 2876,
+        "languages": 17
+      },
+      {
+        "title": "Cold wave",
+        "about": "Weather phenomenon",
+        "kind": "Natural disasters",
+        "readers": 2794,
+        "languages": 32
+      },
+      {
+        "title": "Marine salvage",
+        "about": "Recovering a ship or cargo after a maritime casualty",
+        "kind": "Shipwrecks",
+        "readers": 2789,
+        "languages": 14
+      },
+      {
+        "title": "Basic reproduction number",
+        "about": "Metric in epidemiology",
+        "kind": "Pandemics",
+        "readers": 2775,
+        "languages": 36
+      },
+      {
+        "title": "Mediterranean tropical-like cyclone",
+        "about": "Hurricane-like storms in the Mediterranean Sea",
+        "kind": "Natural disasters",
+        "readers": 2685,
+        "languages": 22
+      },
+      {
+        "title": "SS Cap Arcona",
+        "about": "German ship of the 1930s and 40s",
+        "kind": "Ocean liners",
+        "readers": 2584,
+        "languages": 25
+      },
+      {
+        "title": "Second voyage of James Cook",
+        "about": "1772–75 British maritime voyage",
+        "kind": "Exploration of Antarctica",
+        "readers": 2516,
+        "languages": 12
+      },
+      {
+        "title": "British expedition to Abyssinia",
+        "about": "1867–1868 war between the British and Ethiopian Empires",
+        "kind": "Expeditions from the United Kingdom",
+        "readers": 2515,
+        "languages": 13
+      }
+    ],
     "business-billionaires": [],
     "hidden-world-geography": []
   },
   "collected": {
     "history-civilizations": "2026-12-25T19:54:03.985258+00:00",
     "mystery-unsolved": "2026-12-25T20:08:44.914775+00:00",
-    "science-universe": "2026-12-25T20:23:07.422062+00:00"
+    "science-universe": "2026-12-25T20:23:07.422062+00:00",
+    "real-stories-events": "2026-12-25T20:36:43.748689+00:00"
   }
 }
