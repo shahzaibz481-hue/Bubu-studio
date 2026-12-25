@@ -12,3 +12,4 @@ Retry after narration-sized research chapter fix (commit afb22cd): run strict re
 Retry after preserving full narration-length sections (commit b80e379): minimum 16 chapters, 30s scene targets, strict voiceover gate.
 Retry with multi-article source-backed research dossier (commits f13005b and dd9aee5); no script padding or duplicate topics.
 Retry after rejecting academic/fictional topics, requiring 52 Urdu words per 30-second chapter, and fixing checkpoint commit identity.
+Retry after fixing free Urdu/Hindi translation fallback, preserving long factual sentences, and broadening unique topic discovery.
