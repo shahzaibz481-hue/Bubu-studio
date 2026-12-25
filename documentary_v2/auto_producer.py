@@ -541,6 +541,8 @@ def run_autonomous_production(output_base: Path, *, mode: str = "main", target_s
                 "topic_pack": pack_for_resume, "weighted_score": sel_meta["weighted_score"],
                 "selection_mode": sel_meta["mode"], "started_at": now.isoformat()}
             atomic_write_json(active_path, active_state)
+    if not prod_id:
+        prod_id = generate_production_id(winner["category_slug"], winner["title"])
     with job_lock(locks_dir, prod_id):
         cm = CheckpointManager(runs_dir, prod_id)
         seg_dir = cm.run_dir / "segments"; seg_dir.mkdir(parents=True, exist_ok=True)
