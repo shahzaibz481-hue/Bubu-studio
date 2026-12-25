@@ -1,44 +1,89 @@
-name: Approvals and publishing
+name: Documentary Studio V2 — Owner Review Decisions Only
 on:
-  issue_comment:
-    types: [created]     # your "ok / redo / cancel" comment starts this instantly
   issues:
-    types: [opened]      # the dashboard's Approve / Redo / Cancel buttons open an issue
+    types: [opened]
 permissions:
   contents: write
   issues: write
-  actions: write    # Redo starts the 3D daily workflow
-concurrency: { group: studio, cancel-in-progress: false }
+concurrency:
+  group: doc-v2-review-decision
+  cancel-in-progress: false
 jobs:
-  publish:
-    if: >-
-      (github.event_name == 'issue_comment' && contains(github.event.issue.labels.*.name, 'approval') && contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association)) ||
-      (github.event_name == 'issues' && contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.issue.author_association) &&
-       (startsWith(github.event.issue.title, 'APPROVE') || startsWith(github.event.issue.title, 'REDO') || startsWith(github.event.issue.title, 'CANCEL') ||
-        startsWith(github.event.issue.title, 'EDIT') || startsWith(github.event.issue.title, 'SETTINGS')))
+  apply-owner-decision:
+    if: github.event.issue.author_association == 'OWNER' && (startsWith(github.event.issue.title, 'APPROVE | ') || startsWith(github.event.issue.title, 'REJECT | ') || startsWith(github.event.issue.title, 'REVISION | '))
     runs-on: ubuntu-latest
-    timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: documentary-studio-v2
+          token: ${{ github.token }}
       - uses: actions/setup-python@v5
-        with: { python-version: "3.11" }
-      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg libcairo2-dev pkg-config fonts-dejavu-core espeak-ng && mkdir -p ~/.fonts && cp fonts/*.ttf ~/.fonts/ && fc-cache -f
-      - run: pip install -q -r requirements.txt
-      - env:
+        with:
+          python-version: '3.11'
+      - name: Apply persistent review decision (publishing disabled)
+        env:
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          REVIEWER: ${{ github.event.issue.user.login }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          ISSUE_URL: ${{ github.event.issue.html_url }}
+        run: |
+          python - <<'PY'
+          import json, os, re, sys
+          from pathlib import Path
+          from datetime import datetime, timezone
+          root = Path("data/doc_v2")
+          queue_path = root / "review_queue.json"
+          title = os.environ["ISSUE_TITLE"].strip()
+          m = re.match(r"^(APPROVE|REJECT|REVISION) \\| ([A-Za-z0-9._-]+)$", title)
+          if not m:
+              print("Invalid decision title."); sys.exit(1)
+          action, pid = m.groups()
+          rows = json.loads(queue_path.read_text(encoding="utf-8"))
+          item = next((x for x in rows if x.get("production_id") == pid), None)
+          if not item:
+              print("Unknown production_id."); sys.exit(1)
+          if item.get("status") != "ready_for_review":
+              print("Only ready_for_review records can receive a decision."); sys.exit(1)
+          if action == "APPROVE":
+              duration = float(item.get("duration_seconds") or 0)
+              qc = item.get("qc") or {}
+              if not item.get("qc_passed") or not 480 <= duration <= 720 or item.get("render_engine") != "blender_3d" or not qc.get("cinematic_3d_verified") or not qc.get("data_graphics_present"):
+                  print("Approval blocked: strict 8-12 minute Blender 3D QC is not satisfied."); sys.exit(1)
+              item.update(status="approved", locked=True, approved_at=datetime.now(timezone.utc).isoformat(), approved_by=os.environ["REVIEWER"])
+          elif action == "REJECT":
+              item.update(status="rejected", locked=False)
+          else:
+              item.update(status="revision_requested", locked=False)
+          stamp = datetime.now(timezone.utc).isoformat()
+          note = (os.environ.get("ISSUE_BODY") or "").strip()[:3000]
+          decision = {"production_id":pid,"action":action.lower(),"reviewer":os.environ["REVIEWER"],"notes":note,"timestamp":stamp,"issue_url":os.environ["ISSUE_URL"],"publishing_enabled":False,"publishing_triggered":False}
+          item.setdefault("decision_history", []).append(decision)
+          item["publishing_enabled"] = False
+          item["publishing_triggered"] = False
+          root.mkdir(parents=True, exist_ok=True)
+          log_path = root / "decision_log.json"
+          logs = json.loads(log_path.read_text(encoding="utf-8")) if log_path.exists() else []
+          logs.append(decision)
+          log_path.write_text(json.dumps(logs, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+          if action == "REVISION":
+              task_path = root / "revision_tasks.json"
+              tasks = json.loads(task_path.read_text(encoding="utf-8")) if task_path.exists() else []
+              tasks.append({"production_id":pid,"feedback":note,"status":"open","created_at":stamp,"created_by":os.environ["REVIEWER"],"issue_url":os.environ["ISSUE_URL"]})
+              task_path.write_text(json.dumps(tasks, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+          queue_path.write_text(json.dumps(rows, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+          print(f"Persisted {action} for {pid}; publishing remains disabled.")
+          PY
+      - name: Commit decision state
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/doc_v2/review_queue.json data/doc_v2/decision_log.json data/doc_v2/revision_tasks.json
+          git commit -m "review(doc-v2): persist owner decision" || exit 0
+          git push origin documentary-studio-v2
+      - name: Close decision issue
+        env:
           GH_TOKEN: ${{ github.token }}
-          YT_API_KEY: ${{ secrets.YT_API_KEY }}
-          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
-          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
-          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
-          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
-          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
-          IG_APP_ID: ${{ secrets.IG_APP_ID }}
-          IG_APP_SECRET: ${{ secrets.IG_APP_SECRET }}
-          TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
-          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
-        run: python -m bot.approvals
-      - run: |
-          git config user.name "bubu-bot"; git config user.email "bot@users.noreply.github.com"
-          git add data stories docs config.json || true
-          git commit -m "approval" || true
-          for i in 1 2 3 4; do git pull --rebase -q && git push && break; sleep 7; done || true
+          GH_REPO: ${{ github.repository }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: gh issue close "$ISSUE_NUMBER" --repo "$GH_REPO" --comment "Decision recorded in Documentary Studio V2. Publishing and uploads remain disabled."
