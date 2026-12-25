@@ -6,11 +6,11 @@
  --sf:var(--bright);--sf2:rgba(255,255,255,.12);--bd:rgba(255,255,255,.22);--tx:#fff;--mu:rgba(255,255,255,.86);--ac:#fff;--on:var(--choco);--ok:#fff;--wa:#fff;--ba:#fff;
  --piece:inset 0 1px 0 rgba(255,255,255,.34),inset 0 -1px 0 rgba(0,0,0,.25),0 6px 0 var(--side),0 18px 28px rgba(20,8,3,.4);
  --display:"Fredoka","Nunito",system-ui,sans-serif;--text:"Nunito","Noto Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
-html{background:var(--choco)}
+html{background:var(--choco);overflow-x:clip}
 body,button,input,select,textarea,.btn,#gate,#studioChooser,.side button,.slicer button,.tools a,.tools button,.dock a,.vs,.kind,.ytl{font-family:var(--text)!important}
 h1,h2,h3,h4,h5,.logo,.live-n,.kpi b,.mini b,.dbox .n,.bignum,.nums strong,.bacc .num b,.vt b,.gl,.btn,.dock a,#sc-open{font-family:var(--display)!important;letter-spacing:0!important}
 .ur{font-family:"Noto Nastaliq Urdu","Jameel Noori Nastaleeq","Noto Naskh Arabic",serif!important}
-body{background:var(--choco);color:#fff}
+body{background:var(--choco);color:#fff;overflow-x:clip}   /* leaning cards never make the page scroll sideways */
 ::selection{background:#fff;color:var(--choco)}
 select option{background:#fff;color:var(--choco)}
 
