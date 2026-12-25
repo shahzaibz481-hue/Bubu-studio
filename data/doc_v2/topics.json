@@ -44,5 +44,23 @@
       }
     ],
     "series_topic_id": "topic-20261224-094b24"
+  },
+  {
+    "production_id": "doc2-20261225-business-bil-5bce12dc",
+    "topic": "Semiconductor industry",
+    "category_slug": "business-billionaires",
+    "score": 83.8,
+    "status": "ready_for_review",
+    "sources": [
+      {
+        "title": "Wikipedia — Semiconductor industry",
+        "url": "https://en.wikipedia.org/wiki/Semiconductor_industry"
+      },
+      {
+        "title": "Encyclopaedia Britannica Search — Semiconductor industry",
+        "url": "https://www.britannica.com/search?query=Semiconductor%20industry"
+      }
+    ],
+    "series_topic_id": "topic-20261225-d61029"
   }
 ]
