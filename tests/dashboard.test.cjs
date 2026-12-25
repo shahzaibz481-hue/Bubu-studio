@@ -30,7 +30,7 @@ const fits = page => page.evaluate(() => document.documentElement.scrollWidth <=
 
 (async () => {
   if (!LIVE) assert.equal(spawnSync("ffmpeg", ["-v", "error", "-y", "-f", "lavfi", "-i", "testsrc=s=320x180:d=3", "-c:v", "libvpx", `${OUT}/v.webm`]).status, 0);
-  const browser = await chromium.launch(LIVE ? { channel: "chrome", args: ["--autoplay-policy=no-user-gesture-required"] } : {});
+  const browser = await chromium.launch(LIVE || process.env.BROWSER_CHANNEL ? { channel: "chrome", args: ["--autoplay-policy=no-user-gesture-required"] } : {});
   { // login
     const { ctx, page, errors } = await session(browser, { viewport: { width: 1280, height: 900 } }); await page.goto(BASE);
     ok("signed-out visitors see only the login", await page.isVisible("#lv") && !(await page.isVisible("#av")));

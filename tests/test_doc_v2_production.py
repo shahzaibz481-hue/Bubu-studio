@@ -1,0 +1,121 @@
+"""Scripts, storyboard, resume logic, duplicate protection and the automatic writer."""
+from __future__ import annotations
+
+import copy
+import json
+import os
+import tempfile
+import unittest
+from datetime import datetime, timezone
+from pathlib import Path
+from unittest.mock import patch
+
+from documentary_v2 import auto_producer as A, packs, research as R, script_writer as W, storyboard as B
+from documentary_v2.episode_planner import plan_documentary_episodes
+from documentary_v2.weekly_planner import WeeklyPlanner
+
+ROOT = Path(__file__).resolve().parent.parent
+PACKS = packs.load_all(ROOT / "data/doc_v2/packs")
+
+
+def fake_voice(words_per_second):
+    def say(text, wav, rate=0, voice=None): n = len(text.split()); d = n / words_per_second / (1 + rate / 100); return {"duration": d, "engine": "test", "marks": [(.1 + i * d / n, .1 + (i + 1) * d / n) for i in range(n)]}
+    return say
+
+
+class Scripts(unittest.TestCase):
+    def test_every_saved_script_is_valid_and_unique(self):
+        self.assertGreaterEqual(len(PACKS), 2)
+        for p in PACKS: self.assertEqual(packs.validate(p), [], p["id"]); self.assertEqual(len(p["shorts"]), 5); self.assertIsNone(packs.duplicate_reason(p, PACKS, []))
+
+    def test_duplicates_are_refused(self):
+        p = copy.deepcopy(PACKS[0]); p["id"] = "copy"; self.assertIn("same title", packs.duplicate_reason(p, PACKS, [])); p["title_en"] = "Something Else Entirely"; self.assertIn("too similar", packs.duplicate_reason(p, PACKS, []))
+        self.assertIn("already produced", packs.duplicate_reason(PACKS[0], [], [{"topic": PACKS[0]["title_en"], "status": "produced"}])); self.assertIsNone(packs.duplicate_reason(PACKS[0], [], [{"topic": PACKS[0]["title_en"], "status": "failed_qc"}]))
+
+    def test_incomplete_scripts_are_refused(self):
+        for hurt in (lambda p: p["sources"].clear(), lambda p: p["chapters"].pop(), lambda p: p["chapters"][0]["lines"][0].update(ur="hello world"), lambda p: p["chapters"][0]["lines"][0].update(hi=""), lambda p: p["facts"][0].update(status=""), lambda p: p["shorts"][0]["shots"][0].update(scene="unknown")):
+            p = copy.deepcopy(PACKS[0]); hurt(p); self.assertTrue(packs.validate(p))
+
+    def test_long_subjects_become_numbered_parts(self):
+        e = plan_documentary_episodes("T", "science-universe", 480, datetime(2026, 12, 25)); self.assertEqual([x["part_number"] for x in e], [1, 2]); self.assertEqual(e[1]["previous_part_id"], e[0]["episode_id"]); self.assertTrue(all(180 <= x["target_duration_seconds"] <= 240 for x in e)); self.assertEqual(len(plan_documentary_episodes("T", "x", 240, datetime(2026, 12, 25))), 1)
+
+
+class Storyboard(unittest.TestCase):
+    def test_every_film_and_short_meets_its_length_at_any_natural_voice_speed(self):
+        for speed in (2.8, 3.1, 3.4):
+            for p in PACKS:
+                with tempfile.TemporaryDirectory() as t: plans = A.storyboard_all(p, Path(t), fake_voice(speed))
+                self.assertEqual([v["mode"] for v in plans], ["main"] + ["short"] * 5)
+                for v in plans:
+                    self.assertTrue((180 <= v["duration"] <= 240) if v["mode"] == "main" else (30 <= v["duration"] <= 60), (speed, v["id"], v["duration"])); self.assertEqual(sum(s["frames"] for s in v["shots"]), v["frames"]); self.assertTrue(all(s["frames"] >= 48 for s in v["shots"]))
+                    for a, b in zip(v["cues"], v["cues"][1:]): self.assertLessEqual(a["end"], b["start"] + 1e-6)
+                    self.assertEqual(" ".join(c["text"] for c in v["cues"]).split(), " ".join(x["ur"] for x in v["lines"]).split())
+
+    def test_subtitles_in_three_languages(self):
+        with tempfile.TemporaryDirectory() as t:
+            v = A.storyboard_all(PACKS[0], Path(t), fake_voice(3.1))[1]; f = B.write_subtitles(v, Path(t)); self.assertEqual(set(f), {"ur_srt", "ur_vtt", "en_vtt", "hi_vtt"}); self.assertTrue(f["ur_vtt"].read_text(encoding="utf-8").startswith("WEBVTT\n\n00:00:00.120 --> ")); self.assertIn("1\n00:00:00,120 --> ", f["ur_srt"].read_text(encoding="utf-8"))
+
+    def test_slices_cover_every_frame_once(self):
+        from documentary_v2.render_shard import shard_range
+        for total, n in ((5148, 20), (769, 3), (7, 7)): r = [shard_range(total, i, n) for i in range(n)]; self.assertEqual((r[0][0], r[-1][1]), (0, total)); self.assertTrue(all(a[1] == b[0] for a, b in zip(r, r[1:])))
+
+
+class Autonomy(unittest.TestCase):
+    def setUp(self): self.tmp = tempfile.TemporaryDirectory(); self.d = Path(self.tmp.name); (self.d / "packs").mkdir(); [(self.d / "packs" / f"{p['id']}.json").write_text(json.dumps(p), encoding="utf-8") for p in PACKS]
+    def tearDown(self): self.tmp.cleanup()
+
+    def test_owner_choice_and_avoid_list(self):
+        w = WeeklyPlanner(self.d / "weekly_schedule.json"); w.update_day("Friday", manual_topic="Black Holes", status="locked"); day = A.day_plan(self.d, datetime(2026, 12, 25)); self.assertIn("Black Holes", A.next_ready_pack(self.d, day)["title_en"])
+        w.add_avoid_topic("Mohenjo-daro"); self.assertNotIn("Mohenjo", A.next_ready_pack(self.d, {"category_slug": "history-civilizations"})["title_en"])
+
+    def test_a_script_is_never_used_twice(self):
+        (self.d / "topics.json").write_text(json.dumps([{"pack_id": p["id"], "topic": p["title_en"], "status": "produced"} for p in PACKS])); self.assertIsNone(A.next_ready_pack(self.d, {"category_slug": "science-universe"}))
+
+    def test_later_parts_wait_for_the_earlier_part(self):
+        b, q = self.d / "b.json", self.d / "q.json"; eps = [{"episode_id": f"s-p{i}", "part_number": i, "scheduled_date": "2026-12-20", "previous_part_id": f"s-p{i - 1}" if i > 1 else None} for i in (1, 2, 3)]; A._store_continuation_backlog(b, eps); A._store_continuation_backlog(b, eps); self.assertEqual(len(json.loads(b.read_text())), 2)
+        self.assertIsNone(A.consume_due_backlog_episode(b, q, "2026-12-24")); q.write_text(json.dumps([{"episode_id": "s-p1", "status": "approved"}])); self.assertIsNone(A.consume_due_backlog_episode(b, q, "2026-12-19")); self.assertEqual(A.consume_due_backlog_episode(b, q, "2026-12-24")["part_number"], 2); self.assertIsNone(A.consume_due_backlog_episode(b, q, "2026-12-24"))
+
+    def test_harmless_from_the_main_branch(self):
+        with patch.dict(os.environ, {"GITHUB_ACTIONS": "true", "GITHUB_REF": "refs/heads/main"}), patch.object(A, "cmd_plan", side_effect=AssertionError): self.assertEqual(A.main(["."]), 0)
+
+    def test_stage_record_keeps_errors(self):
+        with patch.object(A, "DATA", self.d): A.set_stage("p", "voice", "failed", error="no net", status="running"); A.set_stage("p", "voice", "done"); r = json.loads((self.d / "production_status.json").read_text())[0]
+        self.assertEqual((r["stages"]["voice"]["status"], r["status"], r["log"][0]["error"]), ("done", "running", "no net"))
+
+    def test_missing_slices_stop_assembly(self):
+        v = {"id": "main", "frames": 10}; prod = {"chunks": [{"id": 0, "video": "main", "shard": 0}], "pack": {}}
+        with self.assertRaisesRegex(RuntimeError, "incomplete"): A.assemble(prod, v, self.d, self.d / "out")
+
+
+class Writer(unittest.TestCase):
+    """The writer is replaced by a scripted one, so these tests check the guards around it."""
+    def test_facts_need_a_real_quote_and_the_same_figures(self):
+        t = "The tower was completed in 1889 and stands 330 metres tall above the river."; self.assertTrue(R.quote_holds("It is 330 metres tall", "completed in 1889 and stands 330 metres tall", t)); self.assertFalse(R.quote_holds("It is 340 metres tall", "completed in 1889 and stands 330 metres tall", t)); self.assertFalse(R.quote_holds("It is old", "it is the oldest tower in the world", t))
+
+    def test_narration_with_unknown_numbers_or_wrong_script_is_refused(self):
+        good = {"ur": "یہ مینار بہت بلند ہے۔", "en": "It is 330 metres tall.", "hi": "यह मीनार ऊँची है।"}; self.assertEqual(W.line_faults([good], {"330"}), []); self.assertTrue(W.line_faults([{**good, "en": "It is 500 metres tall."}], {"330"})); self.assertTrue(W.line_faults([{**good, "ur": "یہ tower ہے"}], {"330"})); self.assertTrue(W.line_faults([{**good, "hi": "It"}], {"330"}))
+
+    def test_whole_pack_from_verified_facts(self):
+        line = lambda n: {"ur": " ".join(["یہ", "شہر", "دریا", "کے", "کنارے", "بہت", "پرانا", "ہے"] * 9)[:0] + " ".join(f"{'اآبپتٹجچحخدڈرزسشصطعغفقکگلمنوہی'[(n * 7 + i * 3) % 30]}{'ابتجدرسلمن'[(n + i * i) % 10]}ا" for i in range(16)), "en": "The city is very old.", "hi": "यह शहर बहुत पुराना है।"}
+        class Fake:
+            n = 0
+            def __enter__(self): return self
+            def __exit__(self, *a): pass
+            def json(self, prompt, schema, **kw):
+                k = set(schema["properties"])
+                if k == {"lines"} and "ur" in json.dumps(schema["properties"]["lines"]["items"]["properties"]): lo = schema["properties"]["lines"]["minItems"]; Fake.n += 10; return {"lines": [line(Fake.n + i) for i in range(6 if lo == 6 else 5)]}
+                if k == {"lines"}: return {"lines": [{"line": i + 1, "ok": True, "why": ""} for i in range(schema["properties"]["lines"]["minItems"])]}
+                if "chapters" in k: return {"title_ur": "پرانا شہر", "title_en": "The Old City", "summary_en": "A city.", "keywords": ["a"] * 6, "chapters": [{"title_ur": "باب", "facts": [i * 2 + 1, i * 2 + 2]} for i in range(7)]}
+                if k == {"shorts"}: return {"shorts": [{"title_ur": "راز", "title_en": f"Secret {i}", "facts": [1, 2]} for i in range(5)]}
+                if k == {"ur"}: return {"ur": "پرانا شہر"}
+                if k == {"parts"}: return {"parts": [["archive", "excavation"]] * schema["properties"]["parts"]["minItems"]}
+                if k == {"events"}: return {"events": [{"year": str(1900 + i), "label_ur": "واقعہ", "bce": False, "fact": i} for i in (1, 2, 3)]}
+                return {"possible": True, "title_ur": "لمبائی", "unit": "m", "items": [{"label_ur": "ایک", "value": 999, "fact": 1}, {"label_ur": "دو", "value": 5, "fact": 2}]}
+        art = {"title": "Old City", "url": "https://en.wikipedia.org/wiki/Old_City", "coordinates": (10.0, 20.0), "sections": [], "description": "", "links": []}; second = [{"title": "Old City", "url": "https://whc.unesco.org/en/list/1", "text": ""}]
+        facts = [{"id": i, "claim": f"Wall {i} was built in {1900 + i}", "quote": f"wall {i} was built in {1900 + i}", "sources": ["wiki"], "status": "established", "section": ""} for i in range(1, 31)]
+        with tempfile.TemporaryDirectory() as t, patch.object(W, "choose", return_value=[(art, second)]), patch.object(W, "collect_facts", return_value=facts): p = W.write_new_pack(Path(t), {"category_slug": "history-civilizations"}, datetime(2026, 12, 25), None, Fake())
+        self.assertEqual([len(p["backlog"]), p["total_parts"], p["backlog"][0]["previous_part_id"]], [1, 2, p["episode_id"]]); self.assertEqual(len(p["facts"]) + len(p["backlog"][0]["material"]["facts"]), 30, "no verified fact is dropped"); shown = {s["scene"] for c in p["chapters"] for s in c["shots"]}; self.assertIn("map3d", shown); self.assertIn("timeline", shown); self.assertNotIn("bars", shown, "a chart with a figure that is not in the source is refused"); self.assertEqual(packs.validate(p), [])
+
+
+if __name__ == "__main__":
+    unittest.main()
