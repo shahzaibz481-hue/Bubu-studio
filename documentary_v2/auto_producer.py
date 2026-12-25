@@ -33,7 +33,7 @@ from documentary_v2.approval_manager import ApprovalManager
 from documentary_v2.auto_researcher import discover_live_topic_for_category
 from documentary_v2.blender_engine import is_blender_available
 from documentary_v2.sound_design import generate_documentary_bed_wav
-from documentary_v2.categories import get_category_for_date, select_sunday_champion_category
+from documentary_v2.categories import WEEKLY_CATEGORIES, get_category_for_date, select_sunday_champion_category
 from documentary_v2.checkpoint_manager import (
     ChapterManifest,
     CheckpointManager,
