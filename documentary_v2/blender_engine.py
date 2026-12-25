@@ -98,6 +98,78 @@ elif kind=="timeline_corridor":
         orb.keyframe_insert(data_path="location",frame=1); orb.location.z=4.15; orb.keyframe_insert(data_path="location",frame={frames})
         label(str(year)[:32],(x-1.4,1.0,4.35),0.30,white)
     cube("Timeline Rail",(0,0,0.4),(16,0.12,0.12),gold)
+elif kind=="industrial_facility":
+    cube("Factory Floor",(0,0,-0.3),(24,18,0.6),dark)
+    for row in range(3):
+        for col in range(4):
+            x=-8+col*5.2; y=-4+row*4.0
+            cube("Industrial Server Rack",(x,y,2.1),(1.8,1.5,4.2),blue)
+            for level in range(5):
+                cube("Rack Module",(x,y-0.82,0.55+level*0.72),(1.35,0.12,0.38),white if level%2 else gold)
+    cube("Conveyor Belt",(0,-7,0.25),(18,1.8,0.35),sand)
+    for i in range(8):
+        bpy.ops.mesh.primitive_cylinder_add(vertices=32,radius=0.34,depth=1.6,location=(-7+i*2,-7,0.45),rotation=(math.radians(90),0,0))
+        roller=bpy.context.object; roller.name="Conveyor Roller"; roller.data.materials.append(gold)
+        roller.keyframe_insert(data_path="rotation_euler",frame=1); roller.rotation_euler.y=math.tau; roller.keyframe_insert(data_path="rotation_euler",frame={frames})
+    bpy.ops.mesh.primitive_cylinder_add(vertices=64,radius=2.1,depth=0.25,location=(0,2,0.3))
+    wafer=bpy.context.object; wafer.name="Semiconductor Wafer"; wafer.data.materials.append(blue)
+    for i in range(12):
+        cube("Wafer Circuit Trace",(-1.6+(i%4)*1.05,1.0+(i//4)*0.7,0.48),(0.72,0.06,0.035),gold)
+elif kind=="terrain_expedition":
+    bpy.ops.mesh.primitive_grid_add(x_subdivisions=48,y_subdivisions=48,size=16,location=(0,0,0))
+    terrain=bpy.context.object; terrain.name="Geographic Terrain"
+    for v in terrain.data.vertices:
+        x,y=v.co.x,v.co.y
+        v.co.z=0.9*math.sin(x*0.75)*math.cos(y*0.62)+0.35*math.sin((x+y)*1.1)
+    terrain.data.materials.append(mat("Terrain Surface",(0.22,0.34,0.22),rough=0.95))
+    cube("Ocean Plane",(0,0,-1.4),(80,80,0.6),blue)
+    for i in range(7):
+        x=-8+i*2.6
+        bpy.ops.mesh.primitive_cone_add(vertices=8,radius1=1.6+(i%3)*0.4,radius2=0.05,depth=4.5+(i%4)*1.3,location=(x,4+(i%2)*2,1.8))
+        peak=bpy.context.object; peak.name="Mountain Peak"; peak.data.materials.append(sand if i%2 else white)
+elif kind=="archaeological_dig":
+    cube("Excavation Ground",(0,0,-0.35),(22,18,0.7),sand)
+    cube("Excavation Trench",(0,0,0.05),(10,6,0.12),dark)
+    for x in (-4.6,4.6):
+        cube("Trench Wall",(x,0,0.7),(0.35,6,1.4),gold)
+    for y in (-2.7,2.7):
+        cube("Trench Wall",(0,y,0.7),(9.5,0.35,1.4),gold)
+    bpy.ops.mesh.primitive_torus_add(major_radius=1.15,minor_radius=0.22,location=(0,0,1.0),rotation=(math.radians(22),0,0))
+    artifact=bpy.context.object; artifact.name="Recovered Artifact"; artifact.data.materials.append(gold)
+    artifact.keyframe_insert(data_path="rotation_euler",frame=1); artifact.rotation_euler.z=math.tau; artifact.keyframe_insert(data_path="rotation_euler",frame={frames})
+    for i in range(6):
+        cube("Survey Marker",(-3.8+i*1.5,3.9,0.4),(0.12,0.12,0.8),blue)
+elif kind=="rescue_scene":
+    cube("Ocean Surface",(0,0,-0.6),(70,70,0.8),blue)
+    cube("Rescue Vessel Hull",(0,-1,0.2),(8,2.2,0.8),dark)
+    cube("Rescue Vessel Deck",(0,-1,0.75),(6.5,1.9,0.35),sand)
+    cube("Rescue Cabin",(0,-1,1.55),(2.6,1.5,1.4),white)
+    cube("Bridge Span",(0,6,2.5),(18,0.8,0.55),gold)
+    for x in range(-8,9,4):
+        cube("Bridge Support",(x,6,1.0),(0.55,0.55,2.0),sand)
+    bpy.ops.object.light_add(type="SPOT",location=(0,-1,3.2))
+    beacon=bpy.context.object; beacon.data.energy=800; beacon.data.color=(0.2,0.6,1.0); beacon.rotation_euler=(0,0,0)
+    bpy.context.object.keyframe_insert(data_path="rotation_euler",frame=1)
+    beacon.rotation_euler.z=math.radians(35); beacon.keyframe_insert(data_path="rotation_euler",frame={frames})
+    boat=bpy.data.objects.get("Rescue Vessel Hull")
+    boat.keyframe_insert(data_path="location",frame=1); boat.location.x=1.4; boat.keyframe_insert(data_path="location",frame={frames})
+elif kind=="ancient_city":
+    cube("Indus Valley City Ground",(0,0,-0.35),(24,24,0.7),sand)
+    for i in range(-4,5,2):
+        cube("Ancient Street",(i*1.8,0,0.03),(0.42,22,0.08),dark)
+        cube("Ancient Street",(0,i*1.8,0.03),(22,0.42,0.08),dark)
+    for row in range(5):
+        for col in range(5):
+            x=-8+col*4; y=-8+row*4
+            if abs(x)<1 and abs(y)<1: continue
+            cube("Baked Brick Building",(x,y,0.75),(2.6,2.4,1.5),sand if (row+col)%2 else gold)
+    for x in (-3.6,3.6):
+        cube("Covered Drain Channel",(x,0,0.16),(0.42,20,0.18),blue)
+    for y in (-3.6,3.6):
+        cube("Covered Drain Channel",(0,y,0.16),(20,0.42,0.18),blue)
+    for x,y in [(-7,-7),(7,-7),(-7,7),(7,7),(0,0)]:
+        bpy.ops.mesh.primitive_cylinder_add(vertices=48,radius=0.62,depth=1.1,location=(x,y,0.6))
+        well=bpy.context.object; well.name="Ancient Well"; well.data.materials.append(blue)
 else:
     cube("Desert Ground",(0,0,-0.35),(70,70,0.7),sand)
     bpy.ops.mesh.primitive_cone_add(vertices=4,radius1=5.0,radius2=0.08,depth=6.4,location=(0,0,3.0))
