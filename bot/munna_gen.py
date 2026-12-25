@@ -586,6 +586,45 @@ def sp_wash(s):
     s.add([N(*s.moral, who="munna", act="clap")], bg="kitchen", fx=[[0.3, "confetti", 0.5, 0.3]])
 
 
+def sp_colours(s):
+    """25 Dec: a colour game with five balloons (stars, flowers): red, yellow, green, blue, pink, then the colours of their own
+    clothes (her pink dress, his blue hoodie). Learning (colours)."""
+    s.category = "learning-colours"
+    s.title = dict(roman="Rang Birange!", hi="रंग बिरंगे!", ur="رنگ برنگے!", thumb="KAUNSA RANG?")
+    bg = s.r.choice(["garden", "park", "meadow", "living"])
+    cols = [("red", "लाल", "لال"), ("yellow", "पीला", "پیلا"), ("green", "हरा", "ہرا"), ("blue", "नीला", "نیلا"), ("pink", "गुलाबी", "گلابی")]
+    xs = (0.32, 0.41, 0.5, 0.59, 0.68)  # (all five inside the narrow Short picture)
+    s.add([N("देखो, कितने सारे रंग! चलो, रंग पहचानें! आप भी साथ बोलो!", "دیکھو، کتنے سارے رنگ! چلو، رنگ پہچانیں! آپ بھی ساتھ بولو!", who="mama", act="jump")],
+          bg=bg, trans="none", sfx=[[0.3, "boing"]])
+    s.add([N(hi + "!", ur + "!", who=("munna" if i % 2 == 0 else "mama"), act=("wave" if i % 2 == 0 else "clap")) for i, (_, hi, ur) in enumerate(cols)],
+          bg=bg, props=[tp(s, x, y=0.5, size=0.085, color=c, start=0.35 + i * 0.95, motion="bounce") for i, (x, (c, _, _)) in enumerate(zip(xs, cols))],
+          sfx=[[0.35 + i * 0.95, "ding"] for i in range(5)])
+    s.add([N("मुन्ना हँसी, और मेरी ड्रेस? गुलाबी! और मामा की हुडी? नीली!", "منا ہنسی، اور میری ڈریس؟ گلابی! اور ماما کی ہڈی؟ نیلی!", who="munna", act="laugh"),
+           N("सारे रंग मिल गए, तो बन गई इंद्रधनुष जैसी दुनिया!", "سارے رنگ مل گئے، تو بن گئی قوس قزح جیسی دنیا!", who="mama", act="dance")],
+          bg=bg, shot="two", props=[tp(s, x, y=0.5, size=0.085, color=c, motion="bounce") for x, (c, _, _) in zip(xs, cols)],
+          sfx=[[0.3, "twinkle"]], fx=[[3.4, "confetti", 0.5, 0.3]], boost=True)
+    s.moral = ("हर रंग प्यारा है! आपका पसंदीदा रंग कौन सा है?", "ہر رنگ پیارا ہے! آپ کا پسندیدہ رنگ کون سا ہے؟")
+    s.add([N(*s.moral, who="munna", act="clap")], bg=bg, fx=[[0.3, "hearts", 0.5, 0.4]])
+
+
+def sp_shadow(s):
+    """25 Dec: in the sunny garden Munna feels someone following her: she runs, it runs; she jumps, it jumps! Mama laughs: it is
+    her own shadow. They make shadow shapes together. Funny / a little mystery."""
+    s.category = "mystery-funny"
+    s.title = dict(roman="Kaun Hai Peeche?", hi="कौन है पीछे?", ur="کون ہے پیچھے؟", thumb="KAUN HAI?!")
+    bg = s.r.choice(["garden", "park", "meadow"])
+    s.add([N("धूप में मुन्ना चल रही थी, कि उसे लगा, कोई उसके पीछे पीछे आ रहा है!", "دھوپ میں منا چل رہی تھی، کہ اسے لگا، کوئی اس کے پیچھے پیچھے آ رہا ہے!", who="munna", act="surprised")],
+          bg=bg, trans="none", sfx=[[0.5, "boing"]], cam={"zoom": [1.1, 1.0], "focus": [0.5, 0.6]})
+    s.add([N("मुन्ना भागी, वो भी भागा! मुन्ना कूदी, वो भी कूदा!", "منا بھاگی، وہ بھی بھاگا! منا کودی، وہ بھی کودا!", who="munna", act="jump"),
+           N("मुन्ना चिल्लाई, मामा! बचाओ! कोई मेरी नक़ल कर रहा है!", "منا چلائی، ماما! بچاؤ! کوئی میری نقل کر رہا ہے!", who="munna", act="shake")],
+          bg=bg, sfx=[[0.3, "whoosh"], [1.6, "boing"]])
+    s.add([N("मामा हँसते हँसते लोटपोट! वो तो तुम्हारी अपनी परछाई है, मुन्ना!", "ماما ہنستے ہنستے لوٹ پوٹ! وہ تو تمہاری اپنی پرچھائیں ہے، منا!", who="mama", act="laugh"),
+           N("फिर दोनों ने परछाई से चिड़िया और खरगोश बनाए!", "پھر دونوں نے پرچھائیں سے چڑیا اور خرگوش بنائے!", who="munna", act="dance")],
+          bg=bg, shot="two", sfx=[[0.3, "giggle"], [4.0, "twinkle"]], fx=[[4.2, "sparkles", 0.5, 0.4]], boost=True)
+    s.moral = ("धूप में परछाई हमेशा साथ चलती है! आप अपनी परछाई से क्या बनाओगे?", "دھوپ میں پرچھائیں ہمیشہ ساتھ چلتی ہے! آپ اپنی پرچھائیں سے کیا بناؤ گے؟")
+    s.add([N(*s.moral, who="mama", act="clap")], bg=bg, fx=[[0.3, "stars", 0.5, 0.4]])
+
+
 SHORT_PATTERNS = {"lost": (sp_lost, TOYS + ["star"]), "share": (sp_share, TOYS), "count": (sp_count, FOOD + ["star", "flower", "balloon", "ball", "car"]),
                   "broken": (sp_broken, ["car", "train", "boat", "plane", "xylophone", "crown", "truck", "bus"]), "magic": (sp_magic, TOYS + SKY),
                   "stuck": (sp_stuck, ["ball", "kite", "balloon", "yoyo", "crown", "plane"]), "gift": (sp_gift, TOYS + FOOD),
@@ -602,7 +641,8 @@ SHORT_PATTERNS = {"lost": (sp_lost, TOYS + ["star"]), "share": (sp_share, TOYS),
                   "echo": (sp_echo, ["star"]), "hide": (sp_hide, ["ball"]),
                   "brush": (sp_brush, ["star"]), "shapes": (sp_shapes, ["ball"]),
                   "brave": (sp_brave, ["ball"]), "please": (sp_please, ["ball", "car", "crown", "train", "yoyo", "kite"]),
-                  "jhappi": (sp_jhappi, ["balloon", "kite"]), "wash": (sp_wash, ["apple", "banana", "orange_fruit"])}
+                  "jhappi": (sp_jhappi, ["balloon", "kite"]), "wash": (sp_wash, ["apple", "banana", "orange_fruit"]),
+                  "colours": (sp_colours, ["balloon", "star", "flower"]), "shadow": (sp_shadow, ["ball"])}
 ANIMAL_SHORTS = {"animal", "hiccup", "box"}  # Shorts whose key carries an animal: gen:<pattern>:<thing>:<animal>
 MINI_SHORTS = {"box", "kite", "guess"}  # Dec 14: 40-70 s mini stories / games (the others are 20-35 s micro stories)
 

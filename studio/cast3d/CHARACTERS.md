@@ -225,3 +225,21 @@ Known gaps: face lines near the eyelids, pale colours, the dress shape. Not yet 
 * Render time (local, samples 5): hair the same as before (4 frames of a long story: 54 s old, 48 s new, machine noise);
   street frames about +7% (2 runs of 4 frames); the street is only a few scenes of some stories, so the day stays the same.
 * Free AI check: three more tools looked at, none proposed (see `data/ai_tools_checked.json`).
+
+## Daily improvements (25 Dec 2026, branch munna-improve; the 24 Dec work is merged into main)
+
+* Voices act along (`saga.MOOD_VOICE`, filled in `bot/munna.py`): a line acted with a jump, surprise, laugh, clap or dance is said a
+  little quicker, higher and louder; a sad or sleepy line slower, lower and softer (a few % and Hz, about 1-2 LU; the narrator half
+  as much). Same voices as before, so Munna and Mama always sound like themselves. Not heard yet on this machine (the voice service
+  is not reachable from here); the GitHub test run makes the real voices.
+* Kitchen: sunny yellow walls with an orange lower wall and aqua and pink tiles (pale mint and pastel tiles were the least colourful
+  room of the 24 Dec test video).
+* Seaside: every island has a sandy shore, leafy bumps in several greens and two or three palms (each was one flat lime blob);
+  the beach umbrella in deeper colours with a little glow (its shaded underside was grey and olive).
+* Party room: gifts in both corners, two balloon bunches tied to the floor, paper confetti (the wide shots showed a big bare floor).
+* New Shorts: `colours` (Rang Birange: red, yellow, green, blue, pink balloons / stars / flowers, then her pink dress and his blue
+  hoodie; learning, Mon/Wed/Fri) and `shadow` (Kaun Hai Peeche?: Munna is followed by... her own shadow; funny mystery, Thursdays).
+  Calendar re-planned from 26 Dec (past days kept); they first come on 28 and 31 Dec.
+* Render time (local, samples 5, single frames): beach, kitchen and party frames the same as before within machine noise
+  (beach 9.5 s for 2 frames before and after; party 6-7 s a frame).
+* Free AI check: three more looked at, none proposed (`data/ai_tools_checked.json`).

@@ -218,7 +218,7 @@ def _has_rubberband():
     return _RUBBER
 
 
-def voice_filter(kid):
+def voice_filter(kid, lufs=-17.0):
     """ffmpeg chain for one TTS line.
     - trims the silence Edge adds, but keeps 60 ms before the first sound so the first syllable is never cut,
       then fades in over 12 ms (no click) and adds 80 ms of lead-in silence;
@@ -239,7 +239,7 @@ def voice_filter(kid):
            # above 8 kHz that the free voice service leaves out, sharp "s" sounds held back
            "equalizer=f=290:t=q:w=0.9:g=-2.5,equalizer=f=3300:t=q:w=0.8:g=2.5,deesser=i=0.25:m=0.5:f=0.28,"
            "aexciter=amount=0.6:drive=3:freq=7500:blend=0,"  # (20 Dec: was 1.2: it made every "s" and "ch" 3-5 dB sharper)
-           "afade=t=in:d=0.012,adelay=80,loudnorm=I=-17:TP=-2:LRA=9,aresample=44100")
+           f"afade=t=in:d=0.012,adelay=80,loudnorm=I={lufs:g}:TP=-2:LRA=9,aresample=44100")  # (25 Dec: -17 or a mood's own, saga.MOOD_VOICE)
     return af
 
 
@@ -302,7 +302,8 @@ class Voice:
         text = re.sub(r",\s*([!?।؟])", r"\1", text)
         p = prof or {}
         vo, ra, pi, kid = p.get("voice", self.voice), p.get("rate", self.rate), p.get("pitch", self.pitch), float(p.get("kid", self.kid))
-        key = hashlib.md5(f"v4|{vo}|{ra}|{pi}|{kid}|{text}".encode()).hexdigest()[:16]
+        lufs = float(p.get("lufs", -17.0))
+        key = hashlib.md5((f"v4|{vo}|{ra}|{pi}|{kid}|{text}" + (f"|{lufs:g}" if lufs != -17.0 else "")).encode()).hexdigest()[:16]
         wav = os.path.join(self.dir, key + ".wav")
         if not os.path.exists(wav):
             mp3 = wav[:-4] + ".mp3"
@@ -323,7 +324,7 @@ class Voice:
                     break
                 time.sleep(min(8.0, 1.0 + 1.5 * i))
             if ok:
-                af = voice_filter(kid)
+                af = voice_filter(kid, lufs)
                 subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", mp3, "-af", af, "-ac", "1", "-ar", "44100", wav], check=True)
                 try:
                     soften_s(wav)
