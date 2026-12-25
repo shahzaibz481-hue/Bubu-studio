@@ -101,7 +101,29 @@ def _split_clean_sentences(text: str) -> list[str]:
     cleaned = re.sub(r"==+[^=]+==+", " ", text)
     cleaned = re.sub(r"\s+", " ", cleaned).strip()
     raw = re.split(r"(?<=[.!?])\s+", cleaned)
-    return [s.strip() for s in raw if 45 <= len(s.strip()) <= 220 and not s.strip().startswith(("See also", "References", "External links"))]
+    sentences: list[str] = []
+    for sentence in raw:
+        sentence = sentence.strip()
+        if len(sentence) < 45 or sentence.startswith(("See also", "References", "External links")):
+            continue
+        # Preserve long factual sentences instead of silently dropping them.
+        # Split at natural clause boundaries so translation requests stay small.
+        if len(sentence) > 420:
+            clauses = re.split(r"(?<=[,;:])\s+", sentence)
+            buffer = ""
+            for clause in clauses:
+                candidate = (buffer + " " + clause).strip()
+                if len(candidate) > 360 and buffer:
+                    if len(buffer) >= 45:
+                        sentences.append(buffer)
+                    buffer = clause
+                else:
+                    buffer = candidate
+            if buffer and len(buffer) >= 45:
+                sentences.append(buffer)
+        else:
+            sentences.append(sentence)
+    return sentences
 
 
 def _extract_timeline_points(text: str, fallback_title: str) -> list[tuple[int, str]]:
@@ -264,7 +286,7 @@ def discover_live_topic_for_category(category_slug: str, existing_history: list[
     seen_norms = {normalize_title(str(h.get("topic", ""))) for h in existing_history}
     avoid_lower = [a.strip().lower() for a in (avoid_topics or []) if a.strip()]
     rotated = queries[day_seed % len(queries):] + queries[:day_seed % len(queries)]
-    for q in rotated[:4]:
+    for q in rotated:
         print(f"[research] Searching Wikipedia: {q}")
         try:
             titles = search_wikipedia_titles(q, limit=12)
