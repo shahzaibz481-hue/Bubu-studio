@@ -21,3 +21,4 @@ Resume saved 2008 financial crisis pack with forced main-documentary Blender pro
 Retry with explicit real-Blender smoke render and exact frame-output diagnostics before resuming saved documentary.
 Retry Blender smoke with captured stdout/stderr to diagnose missing frame output.
 Retry after correcting Blender 5.0.1 render-engine enum to supported EEVEE.
+Retry Blender smoke after correcting generated-script f-string brace interpolation.
