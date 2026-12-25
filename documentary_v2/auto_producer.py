@@ -493,6 +493,15 @@ def _store_continuation_backlog(backlog_path, episodes):
 
 
 def run_autonomous_production(output_base: Path, *, mode: str = "main", target_size_mb: float = DEFAULT_TARGET_SIZE_MB, now_dt=None):
+    # GitHub-hosted runners install Blender under RUNNER_TEMP. Resolve its
+    # absolute path inside the Python process as well as in the shell workflow.
+    runner_temp = os.environ.get("RUNNER_TEMP", "").strip()
+    if runner_temp:
+        runner_blender = Path(runner_temp) / "blender-5.0.1-linux-x64" / "blender"
+        if runner_blender.is_file():
+            os.environ["BLENDER_BIN"] = str(runner_blender)
+            os.environ["PATH"] = str(runner_blender.parent) + os.pathsep + os.environ.get("PATH", "")
+    print(f"[blender] producer sees BLENDER_BIN={os.environ.get('BLENDER_BIN', '')!r}; available={is_blender_available()}")
     if os.environ.get("GITHUB_ACTIONS", "").lower() == "true" and os.environ.get("GITHUB_REF") != "refs/heads/documentary-studio-v2":
         raise RuntimeError("Safety stop: Documentary Studio V2 may run only from the documentary-studio-v2 branch. The legacy default-branch scheduler was blocked before it could write to main or V2.")
     if mode not in {"main", "pilot"}:
