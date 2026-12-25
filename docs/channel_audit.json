@@ -5,10 +5,10 @@
  "country": "PK",
  "created": "2016-05-20T01:03:49Z",
  "stats": {
-  "viewCount": "10617",
+  "viewCount": "10649",
   "subscriberCount": "37",
   "hiddenSubscriberCount": false,
-  "videoCount": "63"
+  "videoCount": "64"
  },
  "status": {
   "privacyStatus": "public",
@@ -19,6 +19,22 @@
  "keywords": "\"kids cartoon\" \"nursery rhymes\" \"toddler learning\" \"baby songs\" \"colors for kids\" \"numbers for kids\" \"abc for kids\" \"funny cartoon\" \"learning videos for kids\" \"bubu toons\"",
  "banner": true,
  "videos": [
+  {
+   "id": "RVILVfFbEdc",
+   "title": "Shape Pehchano! \ud83c\udfae | Urdu Cartoon | Mishi Aur Bobo #shorts",
+   "published": "2026-12-25T14:30:33Z",
+   "duration": "PT28S",
+   "privacy": "public",
+   "upload": "processed",
+   "reject": null,
+   "publishAt": null,
+   "kids": true,
+   "views": 0,
+   "likes": 0,
+   "comments": 0,
+   "tags": 12,
+   "desc_len": 518
+  },
   {
    "id": "PmVBmhltKek",
    "title": "Jadoo Ka Lafz! \ud83d\ude22 | Urdu Cartoon | Mishi Aur Bobo #shorts",
@@ -52,22 +68,6 @@
    "desc_len": 710
   },
   {
-   "id": "RVILVfFbEdc",
-   "title": "Shape Pehchano! \ud83c\udfae | Urdu Cartoon | Mishi Aur Bobo #shorts",
-   "published": "2026-12-25T10:08:12Z",
-   "duration": "PT28S",
-   "privacy": "private",
-   "upload": "processed",
-   "reject": null,
-   "publishAt": "2026-12-25T14:30:00Z",
-   "kids": false,
-   "views": 0,
-   "likes": 0,
-   "comments": 0,
-   "tags": 12,
-   "desc_len": 518
-  },
-  {
    "id": "k0XXAzBAsAE",
    "title": "Daant Chamkao! \ud83e\uddf9 | Urdu Cartoon | Mishi Aur Bobo #shorts",
    "published": "2026-12-25T07:30:28Z",
@@ -93,7 +93,7 @@
    "reject": null,
    "publishAt": null,
    "kids": true,
-   "views": 7,
+   "views": 8,
    "likes": 0,
    "comments": 0,
    "tags": 12,
@@ -109,7 +109,7 @@
    "reject": null,
    "publishAt": null,
    "kids": true,
-   "views": 1,
+   "views": 2,
    "likes": 0,
    "comments": 0,
    "tags": 12,
@@ -141,7 +141,7 @@
    "reject": null,
    "publishAt": null,
    "kids": true,
-   "views": 1,
+   "views": 3,
    "likes": 0,
    "comments": 0,
    "tags": 12,
@@ -333,7 +333,7 @@
    "reject": null,
    "publishAt": null,
    "kids": true,
-   "views": 1,
+   "views": 2,
    "likes": 0,
    "comments": 0,
    "tags": 10,
@@ -1092,5 +1092,5 @@
    "desc_len": 1222
   }
  ],
- "checked": "2026-12-25T14:21:47Z"
+ "checked": "2026-12-25T15:18:19Z"
 }
