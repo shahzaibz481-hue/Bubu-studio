@@ -43,9 +43,12 @@ jobs:
           item = next((x for x in rows if x.get("production_id") == pid), None)
           if not item:
               print("Unknown production_id."); sys.exit(1)
-          if item.get("status") != "ready_for_review":
-              print("Only ready_for_review records can receive a decision."); sys.exit(1)
+          allowed = {"ready_for_review", "qc_failed"}
+          if item.get("status") not in allowed:
+              print("This record is not awaiting an owner review decision."); sys.exit(1)
           if action == "APPROVE":
+              if item.get("status") != "ready_for_review":
+                  print("Approval blocked: QC-failed records must be revised and revalidated."); sys.exit(1)
               duration = float(item.get("duration_seconds") or 0)
               qc = item.get("qc") or {}
               if not item.get("qc_passed") or not 480 <= duration <= 720 or item.get("render_engine") != "blender_3d" or not qc.get("cinematic_3d_verified") or not qc.get("data_graphics_present"):
