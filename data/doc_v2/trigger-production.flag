@@ -10,3 +10,4 @@ Retry after os import fix (commit 8a9c35d): full longform and Shorts integration
 
 Retry after narration-sized research chapter fix (commit afb22cd): run strict research, full Blender documentary and review-only Shorts pipeline.
 Retry after preserving full narration-length sections (commit b80e379): minimum 16 chapters, 30s scene targets, strict voiceover gate.
+Retry with multi-article source-backed research dossier (commits f13005b and dd9aee5); no script padding or duplicate topics.
