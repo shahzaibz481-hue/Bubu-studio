@@ -1,0 +1,22 @@
+name: V2 capability probe
+on: {push: {branches: [claude/project-thread-kuaq56], paths: [.github/workflows/v2-probe.yml]}}
+permissions: {contents: read, models: read}
+jobs:
+  net:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: hosts
+        run: |
+          nproc; free -g | head -2; lscpu | grep "Model name"; df -h / | tail -1
+          for u in https://huggingface.co/api/models/unsloth/gemma-3-12b-it-GGUF https://huggingface.co/rhasspy/piper-voices/resolve/main/ur/ur_PK/fasih/medium/ur_PK-fasih-medium.onnx.json "https://en.wikipedia.org/api/rest_v1/page/summary/Mohenjo-daro" https://shahzaibz481-hue.github.io/Bubu-studio/studio-v2/ https://shahzaibz481-hue.github.io/Bubu-studio/; do echo "HOST $(curl -sL -o /dev/null -w '%{http_code}' -m 20 "$u") $u"; done
+          curl -s https://shahzaibz481-hue.github.io/Bubu-studio/studio-v2/ | sha256sum
+      - name: models
+        env: {T: "${{ github.token }}"}
+        run: |
+          curl -s https://models.github.ai/catalog/models -H "Authorization: Bearer $T" | python3 -c "import json,sys;d=json.load(sys.stdin);print('CATALOG',[m['id'] for m in d])" || true
+          for m in openai/gpt-4.1 openai/gpt-4o openai/gpt-4.1-mini; do echo "MODEL $m"; curl -s -m 60 -w '\n%{http_code}\n' https://models.github.ai/inference/chat/completions -H "Authorization: Bearer $T" -H 'Content-Type: application/json' -d "{\"model\":\"$m\",\"messages\":[{\"role\":\"user\",\"content\":\"اردو میں دو جملوں میں بتائیں کہ موہن جو دڑو کیا تھا۔\"}],\"max_tokens\":200}" | head -c 900; done
+      - name: tts
+        run: |
+          pip install -q edge-tts
+          for v in ur-PK-AsadNeural ur-PK-UzmaNeural; do edge-tts --voice $v --text "ساڑھے چار ہزار سال پہلے وادیِ سندھ میں ایک ایسا شہر آباد تھا جس کی گلیاں سیدھی اور نالیاں ڈھکی ہوئی تھیں۔" --write-media $v.mp3 --write-subtitles $v.srt; ffprobe -v error -show_entries format=duration -of csv=p=0 $v.mp3; head -8 $v.srt; done; edge-tts --version
