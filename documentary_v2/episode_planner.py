@@ -1,19 +1,14 @@
-"""Bubu Studio 2.0 — Duration Enforcement (3-4 min) & Long-Topic Weekly Episode Splitter."""
-
+"""Documentary duration planning: 8-12 minute main films, separate short-form clips."""
 from __future__ import annotations
-
-import math
-import uuid
+import math, uuid
 from dataclasses import dataclass, asdict
 from datetime import datetime, timedelta
 from typing import Any
 
-
-MAIN_DOC_MIN_SECONDS = 180
-MAIN_DOC_TARGET_SECONDS = 210
-MAIN_DOC_MAX_SECONDS = 240
-LONG_TOPIC_SPLIT_THRESHOLD_SECONDS = 480
-
+MAIN_DOC_MIN_SECONDS = 480
+MAIN_DOC_TARGET_SECONDS = 540
+MAIN_DOC_MAX_SECONDS = 720
+LONG_TOPIC_SPLIT_THRESHOLD_SECONDS = 1440
 
 @dataclass
 class PlannedEpisode:
@@ -30,107 +25,45 @@ class PlannedEpisode:
     continuation_hook: str | None
     previous_part_id: str | None = None
     episode_id: str = ""
-
-    def __post_init__(self) -> None:
+    def __post_init__(self):
         if not self.episode_id:
             self.episode_id = f"{self.series_topic_id}-p{self.part_number}"
 
-
-def calculate_adaptive_video_bitrate_kbps(
-    duration_seconds: float,
-    target_size_mb: float = 80.0,
-    audio_bitrate_kbps: int = 160,
-    min_video_kbps: int = 1800,
-    max_video_kbps: int = 3800,
-) -> int:
-    if duration_seconds <= 0:
-        raise ValueError("duration_seconds must be positive.")
+def calculate_adaptive_video_bitrate_kbps(duration_seconds: float, target_size_mb: float = 80.0,
+    audio_bitrate_kbps: int = 160, min_video_kbps: int = 900, max_video_kbps: int = 2200) -> int:
+    if duration_seconds <= 0: raise ValueError("duration_seconds must be positive.")
     total_kilobits = target_size_mb * 1024 * 8
-    total_kbps = total_kilobits / duration_seconds
-    video_kbps = int(round(total_kbps - audio_bitrate_kbps))
-    return max(min_video_kbps, min(max_video_kbps, video_kbps))
+    return max(min_video_kbps, min(max_video_kbps, int(round(total_kilobits / duration_seconds - audio_bitrate_kbps))))
 
-
-def plan_documentary_episodes(
-    topic_title: str,
-    category_slug: str,
-    estimated_seconds: int,
-    start_date: datetime,
-    content_type: str = "main_documentary",
-    series_topic_id: str | None = None,
-) -> list[dict[str, Any]]:
+def plan_documentary_episodes(topic_title: str, category_slug: str, estimated_seconds: int,
+    start_date: datetime, content_type: str = "main_documentary", series_topic_id: str | None = None) -> list[dict[str, Any]]:
     if content_type != "main_documentary":
-        return [{
-            "series_topic_id": series_topic_id or f"short-{uuid.uuid4().hex[:8]}",
-            "part_number": 1,
-            "total_parts": 1,
-            "title": topic_title,
-            "category_slug": category_slug,
-            "target_duration_seconds": estimated_seconds,
-            "scheduled_date": start_date.strftime("%Y-%m-%d"),
-            "weekday_name": start_date.strftime("%A"),
-            "is_continuation": False,
-            "repeat_full_intro": False,
-            "continuation_hook": None,
-            "content_type": content_type,
-        }]
-
+        return [{"series_topic_id": series_topic_id or f"short-{uuid.uuid4().hex[:8]}",
+            "part_number": 1, "total_parts": 1, "title": topic_title, "category_slug": category_slug,
+            "target_duration_seconds": estimated_seconds, "scheduled_date": start_date.strftime("%Y-%m-%d"),
+            "weekday_name": start_date.strftime("%A"), "is_continuation": False, "repeat_full_intro": False,
+            "continuation_hook": None, "content_type": content_type}]
     sid = series_topic_id or f"topic-{start_date.strftime('%Y%m%d')}-{uuid.uuid4().hex[:6]}"
-    if estimated_seconds < LONG_TOPIC_SPLIT_THRESHOLD_SECONDS:
-        target = max(MAIN_DOC_MIN_SECONDS, min(MAIN_DOC_MAX_SECONDS, estimated_seconds or MAIN_DOC_TARGET_SECONDS))
-        ep = PlannedEpisode(
-            series_topic_id=sid,
-            part_number=1,
-            total_parts=1,
-            title=topic_title,
-            category_slug=category_slug,
-            target_duration_seconds=target,
-            scheduled_date=start_date.strftime("%Y-%m-%d"),
-            weekday_name=start_date.strftime("%A"),
-            is_continuation=False,
-            repeat_full_intro=False,
-            continuation_hook=None,
-        )
-        return [asdict(ep)]
-
-    num_parts = max(2, math.ceil(estimated_seconds / MAIN_DOC_MAX_SECONDS))
-    per_part = max(MAIN_DOC_MIN_SECONDS, min(MAIN_DOC_MAX_SECONDS, round(estimated_seconds / num_parts)))
-    episodes: list[PlannedEpisode] = []
-    for p in range(1, num_parts + 1):
-        sched_dt = start_date + timedelta(days=7 * (p - 1))
-        has_next = p < num_parts
-        ep = PlannedEpisode(
-            series_topic_id=sid,
-            part_number=p,
-            total_parts=num_parts,
-            title=f"{topic_title} — Part {p} of {num_parts}",
-            category_slug=category_slug,
-            target_duration_seconds=per_part,
-            scheduled_date=sched_dt.strftime("%Y-%m-%d"),
-            weekday_name=sched_dt.strftime("%A"),
-            is_continuation=(p > 1),
-            repeat_full_intro=False,
-            continuation_hook=(
-                f"Next {sched_dt.strftime('%A')} in Part {p + 1}, we uncover what happened next."
-                if has_next else None
-            ),
-            previous_part_id=f"{sid}-p{p - 1}" if p > 1 else None,
-        )
-        episodes.append(ep)
-    return [asdict(e) for e in episodes]
-
+    estimate = max(MAIN_DOC_MIN_SECONDS, min(MAIN_DOC_MAX_SECONDS, int(estimated_seconds or MAIN_DOC_TARGET_SECONDS)))
+    if estimated_seconds <= LONG_TOPIC_SPLIT_THRESHOLD_SECONDS:
+        return [asdict(PlannedEpisode(sid, 1, 1, topic_title, category_slug, estimate,
+            start_date.strftime("%Y-%m-%d"), start_date.strftime("%A"), False, False, None))]
+    count = max(2, math.ceil(estimated_seconds / MAIN_DOC_MAX_SECONDS))
+    per_part = max(MAIN_DOC_MIN_SECONDS, min(MAIN_DOC_MAX_SECONDS, round(estimated_seconds / count)))
+    episodes = []
+    for part in range(1, count + 1):
+        date = start_date + timedelta(days=7 * (part - 1))
+        episodes.append(PlannedEpisode(sid, part, count, f"{topic_title} — Part {part} of {count}",
+            category_slug, per_part, date.strftime("%Y-%m-%d"), date.strftime("%A"), part > 1, False,
+            f"Next week in Part {part + 1}, we continue the investigation." if part < count else None,
+            f"{sid}-p{part - 1}" if part > 1 else None))
+    return [asdict(x) for x in episodes]
 
 def can_publish_episode(episode: dict[str, Any], all_episodes: list[dict[str, Any]]) -> tuple[bool, str]:
-    part_num = int(episode.get("part_number", 1))
-    if part_num <= 1:
-        return True, "Part 1 is eligible when approved."
+    part = int(episode.get("part_number", 1))
+    if part <= 1: return True, "Part 1 is eligible for owner review when QC passes."
     sid = episode.get("series_topic_id")
-    prev = next(
-        (e for e in all_episodes if e.get("series_topic_id") == sid and int(e.get("part_number", 0)) == part_num - 1),
-        None,
-    )
-    if not prev:
-        return False, f"Previous episode Part {part_num - 1} for series {sid} not found."
-    if prev.get("status") != "published":
-        return False, f"Blocked: Part {part_num} cannot be published before Part {part_num - 1} (status: {prev.get('status')})."
-    return True, f"Part {part_num - 1} is published; Part {part_num} is eligible."
+    previous = next((x for x in all_episodes if x.get("series_topic_id") == sid and int(x.get("part_number", 0)) == part - 1), None)
+    if not previous: return False, f"Previous episode Part {part - 1} for series {sid} not found."
+    if previous.get("status") != "approved": return False, f"Blocked: Part {part} requires previous part approval (status: {previous.get('status')})."
+    return True, f"Part {part - 1} is approved; Part {part} is eligible for production review."
