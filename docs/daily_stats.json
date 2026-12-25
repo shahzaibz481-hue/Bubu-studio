@@ -1,11 +1,11 @@
 {
- "made": "2026-12-25 09:06 PKT",
+ "made": "2026-12-25 15:01 PKT",
  "today": "2026-12-25",
  "platforms": {
   "youtube": {
    "available": true,
    "reason": null,
-   "updated": "2026-12-25T03:52:25Z",
+   "updated": "2026-12-25T09:19:00Z",
    "followers": 37,
    "yesterday": {
     "date": "2026-12-24",
@@ -52,23 +52,49 @@
   "batches": [
    "20261225"
   ],
-  "waiting_for_approve": [
-   "20261225"
-  ],
+  "waiting_for_approve": [],
   "youtube": {
-   "state": "waiting for your Approve",
+   "state": "pending",
    "done": 0,
-   "of": 0
+   "scheduled": 0,
+   "of": 3,
+   "failed": [],
+   "pending": [
+    "20261225:main",
+    "20261225:short1",
+    "20261225:short2"
+   ],
+   "links": {}
   },
   "tiktok": {
-   "state": "waiting for your Approve",
+   "state": "pending",
    "done": 0,
-   "of": 0
+   "scheduled": 0,
+   "of": 7,
+   "failed": [],
+   "pending": [
+    "20261225:main",
+    "20261225:short1",
+    "20261225:short2",
+    "20261225:tiktok1",
+    "20261225:tiktok2",
+    "20261225:tiktok3",
+    "20261225:tiktok4"
+   ],
+   "links": {}
   },
   "instagram": {
-   "state": "waiting for your Approve",
+   "state": "pending",
    "done": 0,
-   "of": 0
+   "scheduled": 0,
+   "of": 3,
+   "failed": [],
+   "pending": [
+    "20261225:main",
+    "20261225:short1",
+    "20261225:short2"
+   ],
+   "links": {}
   }
  }
 }
