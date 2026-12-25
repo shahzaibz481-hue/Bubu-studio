@@ -7,22 +7,20 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          g(){ curl -s -m 25 -o /tmp/o -D /tmp/h -w "NET %{http_code} %{time_total}s $1 | $3\n" -A "$2" "$3"; head -c 200 /tmp/o; echo; grep -iE "retry-after|x-ratelimit|^server" /tmp/h || true; }
-          U="documentary-research/2.0 (non-commercial educational script research)"
-          for i in 1 2 3; do g own "$U" "https://en.wikipedia.org/w/api.php?action=query&titles=K2&format=json&prop=info"; done
-          g mozilla "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/140 Safari/537.36" "https://en.wikipedia.org/w/api.php?action=query&titles=K2&format=json&prop=info&origin=*"
-          g own "$U" "https://en.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&maxlag=5&generator=categorymembers&gcmtitle=Category:Ghost_ships&gcmnamespace=0&gcmlimit=500&prop=info"
-          g own "$U" "https://en.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&titles=K2|Krakatoa|Stonehenge&prop=info|langlinkscount|description|pageviews|coordinates&pvipdays=30"
-          g own "$U" "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q43512&props=claims&format=json"
-          python3 -c "
-          import json
-          for s in json.load(open('/tmp/o'))['entities']['Q43512']['claims'].get('P2044',[]): print('EL',s['rank'],s['mainsnak']['datavalue']['value'],list(s.get('qualifiers',{})))" || true
-          g own "$U" "https://query.wikidata.org/sparql?query=SELECT%20%3Fa%20WHERE%20%7Bwd%3AQ43512%20wdt%3AP2044%20%3Fa%7D&format=json"
-          timeout 60 python3 -u -c "
-          import time; from documentary_v2 import knowledge as K, research as R
-          a=time.time(); art=R.article('K2'); print('ART',time.time()-a); 
-          for f in (lambda:K.item_of('K2'),lambda:K.figures('Q43512'),lambda:K.peers('Q43512','P2044')):
+          timeout 100 python3 -u - <<'P'
+          import time,json,urllib.error; from documentary_v2 import research as R
+          U=lambda **q: R.WIKI+R.urllib.parse.urlencode({"format":"json","formatversion":2,"action":"query",**q})
+          for c in ("Ghost ships","Shipwrecks","Economic bubbles","Former empires","Rainforests","Missions to Mars","Unexplained disappearances"):
               a=time.time()
-              try: r=f()
-              except Exception as e: r=repr(e)
-              print('PY',round(time.time()-a,1),r)"
+              try:
+                  r=json.loads(R.fetch(U(list="search",srsearch=f'deepcat:"{c}"',srsort="incoming_links_desc",srlimit=60,srprop=""))); print("DC",c,round(time.time()-a,1),r["query"].get("searchinfo"),r.get("warnings"),[x["title"] for x in r["query"]["search"]])
+              except Exception as e: print("DC",c,repr(e),getattr(e,"headers",None) and dict(e.headers).get("retry-after"))
+          for lag in (None,5):
+              n=0; a=time.time()
+              for i in range(45):
+                  try:
+                      r=json.loads(R.fetch(U(titles=f"K{i}",prop="info",**({"maxlag":lag} if lag else {}))));
+                      if "error" in r: print("LAG",lag,i,str(r["error"])[:200]); time.sleep(1)
+                  except urllib.error.HTTPError as e: print("HTTP",lag,i,e.code,dict(e.headers).get("Retry-After"),e.read()[:200]); break
+              print("BURST",lag,i,round(time.time()-a,1))
+          P
