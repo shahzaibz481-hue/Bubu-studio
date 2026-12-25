@@ -1,0 +1,46 @@
+name: V2 rehearsal (no 3D, nothing published)
+on:
+  push:
+    branches: [claude/project-thread-kuaq56]
+    paths: [.github/workflows/v2-rehearsal.yml]
+permissions: { contents: read }
+jobs:
+  go:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        pack: [krakatoa-loudest-sound, lake-vostok-hidden-lake, mohenjo-daro-water-city, mary-celeste-ghost-ship, seeing-the-unseeable-black-holes, shackleton-endurance-survival, dutch-east-india-company-voc]
+    env: { P: "${{ matrix.pack }}", PYTHONUNBUFFERED: "1" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: documentary-studio-v2 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg libraqm0
+          pip install -q numpy==1.26.4 pillow shapely edge-tts piper-tts faster-whisper
+      - run: |
+          export GITHUB_ACTIONS=false
+          python -m documentary_v2.auto_producer plan --pack $P --work /tmp/w
+          cat > fake.py <<'X'
+          import json, subprocess
+          from concurrent.futures import ThreadPoolExecutor
+          from pathlib import Path
+          from documentary_v2.render_shard import shard_range
+          w = Path("/tmp/w"); prod = json.loads((w / "bundle/production.json").read_text())
+          def one(c):
+              v = next(x for x in prod["videos"] if x["id"] == c["video"]); s, e = shard_range(v["frames"], c["shard"], c["shards"]); n = f"part_{c['id']:03d}"
+              subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", f"testsrc2=s={v['width']}x{v['height']}:r=24", "-vf", f"hue=h='trunc((n+{s})/60)*47':s='1+0.6*mod(trunc((n+{s})/60)\\,3)',negate=enable='lt(mod(n+{s}\\,140)\\,60)'", "-frames:v", str(e - s), "-c:v", "libx264", "-preset", "ultrafast", "-pix_fmt", "yuv420p", str(w / f"{n}.mp4")], check=True)
+              (w / f"{n}.json").write_text(json.dumps({**c, "start": s, "end": e, "blender": "5.0 REHEARSAL", "engine": "CYCLES", "seconds": 1, "bytes": 1}))
+          list(ThreadPoolExecutor(2).map(one, prod["chunks"])); print("pid", prod["production_id"], [(v["id"], round(v["duration"], 1), v["speech_rate"]) for v in prod["videos"]]); Path("pid").write_text(prod["production_id"])
+          X
+          python fake.py
+          for g in main shorts; do python -m documentary_v2.auto_producer finish --work /tmp/w --pid "$(cat pid)" --group $g || echo "GROUP $g FAILED"; done
+          python -c "
+          import json;q=json.load(open('data/doc_v2/review_queue.json'))
+          for x in q[-9:]: print(x['mode'],x['title'],x['duration_seconds'],x['status'],x['qc_passed'],[c['detail'] for c in x['qc']['checks'] if c['name'] in('caption_sync','narration_clarity','loudness')])"
+      - if: always() && matrix.pack == 'krakatoa-loudest-sound'
+        uses: actions/upload-artifact@v4
+        with: { name: rehearsal, path: /tmp/w/out/part-02, retention-days: 1 }
