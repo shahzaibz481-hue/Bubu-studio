@@ -7,3 +7,5 @@ Retry with official Blender mirror URL.
 Final retry after 26-test pass: source-backed longform, 3D category scenes, 20 vertical Shorts, chapter resume, owner-review-only releases.
 
 Retry after os import fix (commit 8a9c35d): full longform and Shorts integration run.
+
+Retry after narration-sized research chapter fix (commit afb22cd): run strict research, full Blender documentary and review-only Shorts pipeline.
