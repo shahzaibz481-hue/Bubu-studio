@@ -596,10 +596,17 @@ def run_autonomous_production(output_base: Path, *, mode: str = "main", target_s
             rendered_by_blender = False
             if mode == "main" or (s_idx == 0 or ch["key"] in {"hook", "context"}):
                 if is_blender_available():
+                    category_scene = {
+                        "history-civilizations": "ancient_city",
+                        "mystery-unsolved": "archaeological_dig",
+                        "science-universe": "cosmos",
+                        "real-stories-events": "rescue_scene",
+                        "business-billionaires": "industrial_facility",
+                        "hidden-world-geography": "terrain_expedition",
+                    }
                     scene_kind = ("data_showcase" if ch["key"] == "chart" else
                                   "timeline_corridor" if ch["key"] == "timeline" else
-                                  "cosmos" if winner["category_slug"] == "science-universe" else
-                                  "ancient_monument")
+                                  category_scene.get(winner["category_slug"], "ancient_city"))
                     timeline_labels = [f"{year} {label.replace(chr(10), ' ')}" for year, label in topic_meta.get("timeline", [])]
                     b_res = render_blender_chapter(ch_frames_dir, scene_type=scene_kind,
                         frames=n_frames, fps=FPS, width=1920, height=1080,
