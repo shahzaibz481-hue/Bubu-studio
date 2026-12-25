@@ -49,6 +49,10 @@ class Posting(unittest.TestCase):
         self.m.reject("doc-a", "owner"); self.assertEqual(self.plan()["doc-a|facebook"]["status"], "withdrawn"); self.change("doc-a", status="ready_for_review"); self.m.approve("doc-a", "owner"); self.assertEqual(self.plan()["doc-a|facebook"]["status"], "paused")
         sw(True); self.assertEqual({r["status"] for r in self.plan().values()}, {"pending"})
 
+    def test_a_waiting_short_links_to_the_full_film(self):
+        self.m.approve("doc-a", "owner"); self.m.approve("doc-a-short-01", "owner"); self.plan(); P.mark(self.d, "doc-a|youtube", status="scheduled", url="https://youtu.be/abcdefghijk")
+        rows = self.plan(); rows = self.plan(); self.assertEqual(rows["doc-a-short-01|youtube"]["text"].count("https://youtu.be/abcdefghijk"), 1); self.assertNotIn("youtu.be", rows["doc-a-short-01|tiktok"]["text"])
+
     def test_worker_results_are_checked(self):
         self.m.approve("doc-a", "owner"); self.plan(); box = self.d / "publish_results"; box.mkdir()
         (box / "1.json").write_text(json.dumps([{"key": "doc-a|youtube", "status": "scheduled", "url": "https://youtu.be/abcdefghijk"}, {"key": "doc-a|facebook", "status": "published"}, {"key": "x", "status": "published"}, {"key": "doc-a|youtube", "status": "published", "url": "javascript:1"}])); (box / "2.json").write_text("broken")

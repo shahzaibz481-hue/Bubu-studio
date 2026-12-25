@@ -30,7 +30,7 @@ from documentary_v2.approval_manager import ApprovalManager
 from documentary_v2.categories import WEEKLY_CATEGORIES, get_category_for_date, select_sunday_champion_category
 from documentary_v2.checkpoint_manager import atomic_write_json, generate_production_id, utc_now_iso
 from documentary_v2.decisions import settings
-from documentary_v2.seo_scheduler import build_platform_seo
+from documentary_v2.seo_scheduler import build_platform_seo, search_phrases
 from documentary_v2.topic_engine import load_topic_history, record_topic_history
 from documentary_v2.weekly_planner import WeeklyPlanner
 
@@ -111,7 +111,7 @@ def studio_day(now: datetime) -> datetime:
 
 def sunday_category(data: Path, now: datetime) -> str:
     """Category of this week's most viewed film; before posts have views, of its most read subject on Wikipedia."""
-    since = now - timedelta(days=7); week = [r for r in load(data / "performance.json", []) if r.get("views") and datetime.fromisoformat(r["published_at"]) >= since]
+    since = now - timedelta(days=7); week = [r for r in load(data / "performance.json", []) if r.get("views") and r.get("mode", "main") == "main" and datetime.fromisoformat(r["published_at"]) >= since]
     if week: return max(week, key=lambda r: r["views"])["category_slug"]
     made = [h for h in load_topic_history(data / "topics.json") if h.get("subject") and h.get("status") in ("produced", "in_production") and (d := packs.made_on(h)) and d >= since.replace(tzinfo=None) - timedelta(days=1)]
     if made:
@@ -384,9 +384,10 @@ def cmd_finish(a: argparse.Namespace) -> int:
         if in_actions(): download(work_tag(pid), "part_*", work)
         if in_actions(): ensure_release(tag, prod["pack"]["title_en"], "Review copy from Documentary Studio V2. Not published on any social platform.")
         jobs: list[tuple[dict[str, Any], dict[str, Any] | None]] = [(v, None) for v in videos]
+        subject = prod["pack"].get("subject") or prod["pack"]["title_en"]; searches = search_phrases(subject, prod["pack"]["keywords"]) if in_actions() else []; print(f"[seo] {len(searches)} real searches about {subject}: {', '.join(searches)}")
         while jobs:
             v, r = jobs.pop(0); stage = "assembly"; r = r or assemble(prod, v, work, work / "out" / v["id"]); lines = v["lines"]; sec = r["section"]; chap = list(zip(v["chapter_starts"], v["chapter_titles"])) if v["mode"] == "main" else None
-            seo = build_platform_seo(sec["title_en"] if sec else prod["pack"]["title_en"], category, lines[0]["en"], prod["pack"]["summary_en"] if not sec else " ".join(x["en"] for x in lines[1:3]), prod["pack"]["keywords"], r["sources"], chapters=chap, mode=v["mode"], part=(v.get("part", 0), v.get("parts", 0))); stage = "quality_check"; qc = check(prod, v, r, seo, category); bad = [f"{c['name']}: {c['detail']}" for c in qc["checks"] if not c["passed"] and c["severity"] == "error"]; print(f"[qc] {v['id']}: {'PASS' if qc['qc_passed'] else 'FAIL ' + '; '.join(bad)}", flush=True); atomic_write_json(work / "out" / v["id"] / "qc.json", qc)
+            seo = build_platform_seo(sec["title_en"] if sec else prod["pack"]["title_en"], category, lines[0]["en"], prod["pack"]["summary_en"] if not sec else " ".join(x["en"] for x in lines[1:3]), prod["pack"]["keywords"], r["sources"], chapters=chap, mode=v["mode"], part=(v.get("part", 0), v.get("parts", 0)), subject=subject, searches=searches); print(f"[seo] {v['id']}: {sum(c['passed'] for c in seo['checks'])} of {len(seo['checks'])} search rules met" + "".join(f"; not met: {c['name']}" for c in seo["checks"] if not c["passed"])); stage = "quality_check"; qc = check(prod, v, r, seo, category); bad = [f"{c['name']}: {c['detail']}" for c in qc["checks"] if not c["passed"] and c["severity"] == "error"]; print(f"[qc] {v['id']}: {'PASS' if qc['qc_passed'] else 'FAIL ' + '; '.join(bad)}", flush=True); atomic_write_json(work / "out" / v["id"] / "qc.json", qc)
             if not qc["qc_passed"]: failures.append(f"{v['id']}: {'; '.join(bad)}"); continue
             if v["mode"] == "main": jobs += [(p["plan"], {**r, **p, "section": None}) for p in parts.build(v, r["picture"], r["mix"], r["voice"], work / "out", r["credit"], graphics.ASSETS)]
             stage = "hosting"; named = []

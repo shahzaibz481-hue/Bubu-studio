@@ -1,0 +1,33 @@
+"""Search rules: real searches only about the subject, a complete text for every platform, posting times learnt from views. No network."""
+import json
+import unittest
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+from documentary_v2 import seo_scheduler as Q
+
+PACKS = [json.loads(p.read_text(encoding="utf-8")) for p in sorted((Path(__file__).resolve().parent.parent / "data/doc_v2/packs").glob("*.json"))]
+
+
+class Search(unittest.TestCase):
+    def test_only_searches_about_the_subject_are_used(self):
+        got = Q.relevant_phrases(["Krakatoa eruption 1883", "krakatoa documentary in urdu", "krakatoa song", "some creator krakatoa", "volcano documentary", "krakatoa", "krakatoa <b>x</b>", "krakatoa eruption 1883"], "Krakatoa", ["1883 eruption"])
+        self.assertEqual(got, ["krakatoa eruption 1883", "krakatoa documentary in urdu"])
+        def broken(q): raise OSError("down")
+        self.assertEqual(Q.search_phrases("Krakatoa", ["volcano"], broken), []); self.assertEqual(Q.search_phrases("Krakatoa", [], lambda q: ["krakatoa volcano history", "krakatoa history"]), ["krakatoa history"])
+
+    def test_every_saved_script_meets_every_search_rule(self):
+        for p in PACKS:
+            chapters = [(i * 30.0 + (2 if i else 0), c.get("title_en", "")) for i, c in enumerate(p["chapters"])]
+            for mode, title in [("main", p["title_en"]), *(("short", s["title_en"]) for s in p["shorts"]), ("clip", p["title_en"])]:
+                with self.subTest(p["id"], mode=mode, title=title):
+                    seo = Q.build_platform_seo(title, "Science", "A first line.", p["summary_en"], p["keywords"], p["sources"], chapters=chapters if mode == "main" else None, mode=mode, part=(2, 6) if mode == "clip" else (0, 0), subject=p["subject"], searches=[f"{p['subject'].lower()} explained"])
+                    self.assertEqual([c["name"] for c in seo["checks"] if not c["passed"]], []); self.assertIn(f"{p['subject'].lower()} explained", [t.lower() for t in seo["youtube"]["tags"]])
+
+    def test_best_times_come_from_real_views(self):
+        slots, day = ("12:30", "18:00", "20:30"), datetime(2027, 1, 1, tzinfo=timezone(timedelta(hours=5))); post = lambda s, v, d=0: {"platform": "youtube", "views": v, "published_at": (day + timedelta(days=d, hours=int(s[:2]), minutes=int(s[3:]))).isoformat()}
+        few = [post("20:30", 900)]; self.assertEqual(Q.best_slots(slots, few), slots)
+        self.assertEqual(Q.best_slots(slots, [post(s, v, d) for d in (0, 1) for s, v in (("12:30", 10), ("18:00", 50), ("20:30", 90))]), ("20:30", "18:00", "12:30"))
+
+
+if __name__ == "__main__": unittest.main()

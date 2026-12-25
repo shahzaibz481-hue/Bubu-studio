@@ -26,6 +26,7 @@ from typing import Any, Callable
 from documentary_v2 import standards as S
 from documentary_v2.checkpoint_manager import atomic_write_json, utc_now_iso
 from documentary_v2.decisions import settings
+from documentary_v2.seo_scheduler import best_slots
 
 DATA, LOG, PKT = Path("data/doc_v2"), "publish_log.json", timezone(timedelta(hours=5))
 GO_LIVE = "2026-12-25T17:29:00+00:00"   # the owner asked for publishing at this moment; earlier approvals were only reviews
@@ -49,11 +50,11 @@ def may_publish(item: dict[str, Any], owner: str) -> str:
     return ", ".join(S.blocking_reasons({**item, "status": "ready_for_review"}))
 
 
-def next_slot(platform: str, taken: set[str], now: datetime) -> str:
-    """First free posting time (Pakistan) at least 40 minutes ahead."""
+def next_slot(platform: str, taken: set[str], now: datetime, posts: list[dict[str, Any]] | None = None) -> str:
+    """The next day with a free posting time (Pakistan) at least 40 minutes ahead; on that day the most watched free time first."""
     day = now.astimezone(PKT).replace(hour=0, minute=0, second=0, microsecond=0)
     for d in range(60):
-        for s in SLOTS[platform]:
+        for s in best_slots(SLOTS[platform], [p for p in posts or [] if p.get("platform") == platform]):
             h, m = map(int, s.split(":")); t = day + timedelta(days=d, hours=h, minutes=m)
             if t >= now + timedelta(minutes=40) and t.isoformat() not in taken: return t.isoformat()
     raise RuntimeError(f"No free posting time for {platform}")
@@ -61,12 +62,12 @@ def next_slot(platform: str, taken: set[str], now: datetime) -> str:
 
 def text_for(item: dict[str, Any], platform: str) -> dict[str, Any]:
     seo = item.get("seo") or {}; short = item["mode"] != "main"; y = seo.get("youtube_shorts" if platform == "youtube" and short else platform) or {}
-    return {"title": str(y.get("title") or item["title"])[:100], "text": str(y.get("description") or y.get("caption") or item.get("summary") or item["title"]), "tags": list(y.get("tags") or [])[:15]}
+    return {"title": str(y.get("title") or item["title"])[:100], "text": str(y.get("description") or y.get("caption") or item.get("summary") or item["title"]), "tags": list(y.get("tags") or [])[:20]}
 
 
 def plan(data: Path, owner: str, now: datetime, routes: dict[str, str]) -> list[dict[str, Any]]:
     """Add one row per approved video and platform; withdraw waiting rows whose video is no longer approved."""
-    rows, items = load(data / LOG, []), {i["production_id"]: i for i in load(data / "review_queue.json", [])}; have = {r["key"] for r in rows}; on = settings(data)["posting"]
+    rows, items = load(data / LOG, []), {i["production_id"]: i for i in load(data / "review_queue.json", [])}; have = {r["key"] for r in rows}; on = settings(data)["posting"]; seen = load(data / "performance.json", [])
     for r in rows:
         why = may_publish(items.get(r["production_id"], {}), owner)
         if r["status"] == "pending" and not on: r.update(status="paused", updated_at=utc_now_iso())
@@ -77,8 +78,11 @@ def plan(data: Path, owner: str, now: datetime, routes: dict[str, str]) -> list[
         if may_publish(item, owner): continue
         for p in PLATFORMS[item["mode"]]:
             if (key := f"{pid}|{p}") in have: continue
-            at = next_slot(p, {r["publish_at"] for r in rows if r["platform"] == p}, now)
+            at = next_slot(p, {r["publish_at"] for r in rows if r["platform"] == p}, now, seen)
             rows.append({"key": key, "production_id": pid, "platform": p, "mode": item["mode"], "route": routes[p], "status": "pending" if on else "paused", "publish_at": at, "tries": 0, "url": "", "error": "", "video_url": item["video_url"], "thumbnail_url": item.get("thumbnail_url", ""), "duration_seconds": item["duration_seconds"], **text_for(item, p), "approved_at": item["approved_at"], "approved_by": item["approved_by"], "created_at": utc_now_iso(), "updated_at": utc_now_iso()})
+    for r in rows:   # a waiting Short sends its viewers to the full film once that has an address
+        full = next((x["url"] for x in rows if x["mode"] == "main" and x["platform"] == "youtube" and x["url"] and r["production_id"].startswith(x["production_id"] + "-")), "")
+        if full and r["status"] in OPEN and r["platform"] in ("youtube", "facebook") and full not in r["text"]: r["text"] = f"Full documentary: {full}\n\n{r['text']}"
     atomic_write_json(data / LOG, rows); return rows
 
 
@@ -127,7 +131,7 @@ def upload(row: dict[str, Any], folder: Path) -> str:
         if row["mode"] == "main": return publish.facebook_upload(str(video), row["title"], row["text"], at)
         return publish.facebook_reel_upload(str(video), f"{row['title']}\n\n{row['text']}", at, row["title"])
     from googleapiclient.http import MediaFileUpload
-    yt = publish._yt(); body = {"snippet": {"title": publish.clean(row["title"])[:100], "description": publish.clean(row["text"])[:4900], "tags": row["tags"], "categoryId": "27"}, "status": {"privacyStatus": "private", "publishAt": at.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z"), "selfDeclaredMadeForKids": False}}
+    yt = publish._yt(); body = {"snippet": {"title": publish.clean(row["title"])[:100], "description": publish.clean(row["text"])[:4900], "tags": row["tags"], "categoryId": "27", "defaultLanguage": "en", "defaultAudioLanguage": "ur"}, "status": {"privacyStatus": "private", "publishAt": at.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z"), "selfDeclaredMadeForKids": False}}
     req, res = yt.videos().insert(part="snippet,status", body=body, media_body=MediaFileUpload(str(video), chunksize=8 << 20, resumable=True)), None
     while res is None: _, res = req.next_chunk()
     try: yt.thumbnails().set(videoId=res["id"], media_body=MediaFileUpload(str(fetch(row["thumbnail_url"], folder / "thumb.jpg")))).execute()
@@ -153,12 +157,12 @@ def correct_audience(rows: list[dict[str, Any]], save: Callable[[str], Any]) -> 
 
 
 def views(rows: list[dict[str, Any]], items: dict[str, dict[str, Any]]) -> list[dict[str, Any]]:
-    """Real YouTube views of every posted documentary; Sunday's category comes from these."""
-    films = {video_id(r["url"]): r for r in rows if r["platform"] == "youtube" and r["mode"] == "main" and r["status"] in ("scheduled", "published") and video_id(r["url"])}
+    """Real YouTube views of every posted video: Sunday's category and the best posting times come from these."""
+    films = {video_id(r["url"]): r for r in rows if r["platform"] == "youtube" and r["status"] in ("scheduled", "published") and video_id(r["url"])}
     if not films or not os.environ.get("YT_REFRESH_TOKEN"): return []
     from bot import publish
     got = publish._yt().videos().list(part="statistics", id=",".join(list(films)[-50:])).execute().get("items", [])
-    return [{"production_id": films[v["id"]]["production_id"], "category_slug": items[films[v["id"]]["production_id"]]["category_slug"], "platform": "youtube", "published_at": films[v["id"]]["publish_at"], "views": int(v["statistics"].get("viewCount", 0)), "checked_at": utc_now_iso()} for v in got]
+    return [{"production_id": films[v["id"]]["production_id"], "category_slug": items[films[v["id"]]["production_id"]]["category_slug"], "platform": "youtube", "mode": films[v["id"]]["mode"], "published_at": films[v["id"]]["publish_at"], "views": int(v["statistics"].get("viewCount", 0)), "checked_at": utc_now_iso()} for v in got]
 
 
 def routes() -> dict[str, str]:
