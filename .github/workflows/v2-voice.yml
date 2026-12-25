@@ -8,6 +8,7 @@ jobs:
     env: {GH_TOKEN: "${{ github.token }}", GH_REPO: "${{ github.repository }}"}
     steps:
       - run: |
+          command -v ffmpeg >/dev/null || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
           pip install -q edge-tts faster-whisper
           python3 - <<'P'
           import asyncio, edge_tts, subprocess
@@ -25,12 +26,14 @@ jobs:
                       print(k,"marks",m,"words",len(t.split()))
                   except Exception as e: print(k,"ERR",repr(e)[:200])
           asyncio.run(go())
+          subprocess.run("gh release upload doc-v2-test-videos *.mp3 --clobber",shell=True)
           from faster_whisper import WhisperModel
           w=WhisperModel("small",compute_type="int8")
           import os
           for k in T:
               if os.path.exists(k+".mp3") and os.path.getsize(k+".mp3")>2000:
+                  import numpy as np
+                  x=np.frombuffer(subprocess.run(["ffmpeg","-v","error","-i",k+".mp3","-ar","16000","-ac","1","-f","s16le","-"],capture_output=True).stdout,"<i2").astype("float32")/32768
                   for lang in ("en","ur"):
-                      s,i=w.transcribe(k+".mp3",language=lang); print(k,lang,round(i.duration,1)," ".join(x.text for x in s))
+                      s,i=w.transcribe(x,language=lang); print(k,lang,round(i.duration,1)," ".join(x.text for x in s))
           P
-          gh release upload doc-v2-test-videos *.mp3 --clobber; ls -la *.mp3
