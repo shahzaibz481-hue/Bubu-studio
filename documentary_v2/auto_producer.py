@@ -51,6 +51,7 @@ from documentary_v2.episode_planner import (
 from documentary_v2.facebook_qc import probe_mp4, validate_facebook_mp4
 from documentary_v2.qc_gate import run_qc_gate
 from documentary_v2.seo_scheduler import build_platform_seo
+from documentary_v2.shorts_producer import generate_review_shorts
 from documentary_v2.topic_engine import (
     TopicCandidate,
     load_topic_history,
@@ -600,6 +601,14 @@ def run_autonomous_production(output_base: Path, *, mode: str = "main", target_s
         fb_qc = validate_facebook_mp4(final_mp4, content_type="main_documentary" if mode == "main" else "pilot",
             min_duration_sec=float(MAIN_DOC_MIN_SECONDS), max_duration_sec=float(MAIN_DOC_MAX_SECONDS), max_size_mb=100.0)
         all_passed = bool(qc["qc_passed"] and fb_qc["valid"])
+        short_records = []
+        shorts_dir = cm.run_dir / "shorts"
+        if all_passed and mode == "main":
+            short_records = generate_review_shorts(
+                main_production_id=prod_id, main_title=active_ep["title"],
+                category_title=get_category_title_for_slug(winner["category_slug"], slot.title),
+                chapters=chapter_records, segment_paths=seg_paths, output_dir=shorts_dir,
+                keywords=topic_meta.get("keywords", [winner["title"]]), sources=winner["sources"])
         if all_passed:
             cm.mark_final_mp4_validated(final_mp4); cm.safe_cleanup_temp_frames()
         entry = {
@@ -613,11 +622,14 @@ def run_autonomous_production(output_base: Path, *, mode: str = "main", target_s
             "native_resolution": "1920x1080", "output_resolution": "1920x1080", "fps": FPS, "score": sel_meta["weighted_score"], "render_engine": actual_render_engine,
             "blender_chapters_rendered": blender_chapters_rendered, "total_chapters": len(raw_chapters),
             "cinematic_3d_verified": bool(mode == "main" and all_blender_chapters and blender_chapters_rendered == len(raw_chapters)),
-            "data_graphics_present": data_graphics_ok,
+            "data_graphics_present": data_graphics_ok, "shorts_dir": str(shorts_dir),
+            "short_count": len(short_records),
         }
         if mode == "main":
             mgr = ApprovalManager(queue_path)
             record = mgr.submit_for_review(entry)
+            for short_record in short_records:
+                mgr.submit_for_review(short_record)
         else:
             pilot_queue_path = data_dir / "pilot_queue.json"
             record = {**entry, "is_test_only": True, "status": "test_only"}
