@@ -1,0 +1,28 @@
+name: probe net
+on: { push: { branches: [claude/project-thread-kuaq56], paths: [.github/workflows/v2-net-probe.yml] } }
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          g(){ curl -s -m 25 -o /tmp/o -D /tmp/h -w "NET %{http_code} %{time_total}s $1 | $3\n" -A "$2" "$3"; head -c 200 /tmp/o; echo; grep -iE "retry-after|x-ratelimit|^server" /tmp/h || true; }
+          U="documentary-research/2.0 (non-commercial educational script research)"
+          for i in 1 2 3; do g own "$U" "https://en.wikipedia.org/w/api.php?action=query&titles=K2&format=json&prop=info"; done
+          g mozilla "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/140 Safari/537.36" "https://en.wikipedia.org/w/api.php?action=query&titles=K2&format=json&prop=info&origin=*"
+          g own "$U" "https://en.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&maxlag=5&generator=categorymembers&gcmtitle=Category:Ghost_ships&gcmnamespace=0&gcmlimit=500&prop=info"
+          g own "$U" "https://en.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&titles=K2|Krakatoa|Stonehenge&prop=info|langlinkscount|description|pageviews|coordinates&pvipdays=30"
+          g own "$U" "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q43512&props=claims&format=json"
+          python3 -c "
+          import json
+          for s in json.load(open('/tmp/o'))['entities']['Q43512']['claims'].get('P2044',[]): print('EL',s['rank'],s['mainsnak']['datavalue']['value'],list(s.get('qualifiers',{})))" || true
+          g own "$U" "https://query.wikidata.org/sparql?query=SELECT%20%3Fa%20WHERE%20%7Bwd%3AQ43512%20wdt%3AP2044%20%3Fa%7D&format=json"
+          timeout 60 python3 -u -c "
+          import time; from documentary_v2 import knowledge as K, research as R
+          a=time.time(); art=R.article('K2'); print('ART',time.time()-a); 
+          for f in (lambda:K.item_of('K2'),lambda:K.figures('Q43512'),lambda:K.peers('Q43512','P2044')):
+              a=time.time()
+              try: r=f()
+              except Exception as e: r=repr(e)
+              print('PY',round(time.time()-a,1),r)"
