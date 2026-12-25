@@ -53,6 +53,7 @@ video{width:100%;background:#000;border-radius:10px;max-height:390px}.thumb{widt
   <div class="tabs">
    <button class="tab active" data-filter="all">All videos</button>
    <button class="tab" data-filter="ready">Approval eligible</button>
+   <button class="tab" data-filter="shorts">Shorts</button>
    <button class="tab" data-filter="blocked">Blocked / needs correction</button>
    <button class="tab" data-filter="approved">Approved</button>
   </div>
@@ -165,7 +166,7 @@ video{width:100%;background:#000;border-radius:10px;max-height:390px}.thumb{widt
  function render(){
   const q=(el("search").value||"").toLowerCase();
   const filtered=rows.filter(x=>{
-   const ok=filter==="all"||(filter==="ready"&&isEligible(x))||(filter==="blocked"&&x.status==="ready_for_review"&&!isEligible(x))||(filter==="approved"&&x.status==="approved");
+   const ok=filter==="all"||(filter==="ready"&&isEligible(x))||(filter==="shorts"&&x.mode==="short")||(filter==="blocked"&&["ready_for_review","qc_failed"].includes(x.status)&&!isEligible(x))||(filter==="approved"&&x.status==="approved");
    return ok&&(safe(x.title,"")+" "+safe(x.category,"")+" "+safe(x.status,"")).toLowerCase().includes(q);
   });
   const root=el("queue");root.replaceChildren();
