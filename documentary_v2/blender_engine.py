@@ -16,7 +16,9 @@ def get_blender_version() -> str | None:
         return None
 
 def build_blender_scene_script(output_dir: Path, *, scene_type: str = "ancient_monument",
-    frames: int = 120, fps: int = 24, width: int = 1920, height: int = 1080) -> str:
+    frames: int = 120, fps: int = 24, width: int = 1920, height: int = 1080,
+    chart_values: list[float] | None = None, chart_labels: list[str] | None = None,
+    timeline_labels: list[str] | None = None) -> str:
     prefix = str((output_dir / "frame_").resolve())
     return f'''import bpy, math, os
 from mathutils import Vector
@@ -52,6 +54,9 @@ def label(body,loc,size,material):
     o=bpy.context.object; o.data.body=body; o.data.size=size; o.data.extrude=0.006; o.data.materials.append(material); return o
 
 kind={scene_type!r}
+chart_values={chart_values!r} or [22.0, 38.0, 29.0, 50.0]
+chart_labels={chart_labels!r} or ["Metric A", "Metric B", "Metric C", "Metric D"]
+timeline_labels={timeline_labels!r} or ["ORIGIN", "RISE", "TURNING POINT", "LEGACY"]
 sand=mat("Warm Limestone",(0.62,0.43,0.23),rough=0.82)
 blue=mat("Electric Blue",(0.025,0.38,0.95),metal=0.35,emission=0.45)
 gold=mat("Warm Gold",(0.95,0.48,0.08),metal=0.55,emission=0.22)
@@ -69,24 +74,29 @@ if kind=="cosmos":
         bpy.ops.mesh.primitive_uv_sphere_add(segments=12,ring_count=8,radius=0.045+(i%3)*0.018,location=(math.cos(a)*r,math.sin(a)*r,((i%5)-2)*0.25))
         bpy.context.object.data.materials.append(white)
 elif kind=="data_showcase":
-    cube("Data Floor",(0,0,-0.25),(18,14,0.5),dark)
-    for i,h in enumerate([2.2,3.8,2.9,5.0,4.1]):
-        x=(i-2)*2.2
-        bar=cube("Animated Data Bar",(x,0,h/2),(1.05,1.05,h),[blue,gold,white][i%3])
+    cube("Data Floor",(0,0,-0.25),(22,14,0.5),dark)
+    values=[float(v) for v in chart_values[:6]]
+    labels=chart_labels[:len(values)]
+    peak=max(values) if values else 1.0
+    for i,value in enumerate(values):
+        h=1.0+4.2*(value/peak)
+        x=(i-(len(values)-1)/2)*2.35
+        bar=cube("Source Data Bar",(x,0,h/2),(1.05,1.05,h),[blue,gold,white][i%3])
         bar.scale.z=0.02; bar.keyframe_insert(data_path="scale",frame=1)
         bar.scale.z=1.0; bar.keyframe_insert(data_path="scale",frame=max(2,int({frames}*0.62)))
         bar.keyframe_insert(data_path="scale",frame={frames})
-        label(str((i+1)*20)+"%",(x-0.48,0.8,h+0.25),0.42,white)
-    for x in range(-8,9,2): cube("Grid Line",(x,0,0.02),(0.025,12,0.025),blue)
+        label(f"{value:g}",(x-0.48,0.9,h+0.25),0.38,white)
+        label(str(labels[i])[:22],(x-0.95,1.7,0.12),0.20,white)
+    for x in range(-10,11,2): cube("Grid Line",(x,0,0.02),(0.025,12,0.025),blue)
 elif kind=="timeline_corridor":
     cube("Timeline Base",(0,0,-0.25),(20,8,0.5),dark)
-    for i,year in enumerate(["ORIGIN","RISE","TURNING POINT","LEGACY"]):
+    for i,year in enumerate(timeline_labels[:4]):
         x=(i-1.5)*4.2
         pillar=cube("Timeline Marker",(x,0,1.7),(0.18,0.18,3.4),blue if i%2==0 else gold)
         bpy.ops.mesh.primitive_uv_sphere_add(segments=24,ring_count=12,radius=0.42,location=(x,0,3.5))
         orb=bpy.context.object; orb.data.materials.append(gold if i%2==0 else blue)
         orb.keyframe_insert(data_path="location",frame=1); orb.location.z=4.15; orb.keyframe_insert(data_path="location",frame={frames})
-        label(year,(x-1.1,1.0,4.35),0.36,white)
+        label(str(year)[:32],(x-1.4,1.0,4.35),0.30,white)
     cube("Timeline Rail",(0,0,0.4),(16,0.12,0.12),gold)
 else:
     cube("Desert Ground",(0,0,-0.35),(70,70,0.7),sand)
@@ -116,10 +126,13 @@ for frame in range(1,{frames}+1):
     bpy.ops.render.render(write_still=True)
 '''
 def render_blender_chapter(output_dir: Path, *, scene_type: str = "ancient_monument",
-    frames: int = 120, fps: int = 24, width: int = 1920, height: int = 1080) -> dict[str, Any]:
+    frames: int = 120, fps: int = 24, width: int = 1920, height: int = 1080,
+    chart_values: list[float] | None = None, chart_labels: list[str] | None = None,
+    timeline_labels: list[str] | None = None) -> dict[str, Any]:
     output_dir.mkdir(parents=True, exist_ok=True)
     script_path=output_dir/"render_scene.py"
-    script_path.write_text(build_blender_scene_script(output_dir,scene_type=scene_type,frames=frames,fps=fps,width=width,height=height),encoding="utf-8")
+    script_path.write_text(build_blender_scene_script(output_dir,scene_type=scene_type,frames=frames,fps=fps,width=width,height=height,
+        chart_values=chart_values,chart_labels=chart_labels,timeline_labels=timeline_labels),encoding="utf-8")
     version=get_blender_version()
     if not version:
         return {"rendered":False,"engine":"blender_unavailable","script_path":str(script_path),"reason":"Blender binary unavailable."}
