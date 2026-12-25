@@ -3,9 +3,9 @@
     "production_id": "doc2-20261224-history-civi-b9e10a0c",
     "title": "How Mohenjo-daro Engineered Urban Drainage 4,500 Years Ago",
     "category": "Real Stories & Events",
-    "duration_seconds": 24.0,
+    "duration_seconds": 24,
     "video_path": "data/doc_v2/runs/doc2-20261224-history-civi-b9e10a0c/final_1080p.mp4",
-    "qc_passed": true,
+    "qc_passed": false,
     "qc": {
       "qc_passed": true,
       "native_resolution": "1920x1080",
@@ -98,17 +98,30 @@
         "url": "https://www.britannica.com/place/Mohenjo-daro"
       }
     ],
-    "status": "ready_for_review",
+    "status": "qc_failed",
     "locked": false,
-    "submitted_at": "2026-12-24T04:58:00.875844+00:00"
+    "submitted_at": "2026-12-24T04:58:00.875844+00:00",
+    "publishing_enabled": false,
+    "publishing_triggered": false,
+    "v3_acceptance": {
+      "eligible": false,
+      "reasons": [
+        "Duration 24s is outside the required 480-720s.",
+        "Renderer is unknown, not verified Blender 3D.",
+        "Per-chapter cinematic 3D verification is missing.",
+        "Research-backed animated data graphics are not verified.",
+        "Hosted MP4 preview URL is missing."
+      ],
+      "checked_at": "2026-12-25T09:37:46.909Z"
+    }
   },
   {
     "production_id": "doc2-20261224-science-univ-e0aff8b7",
     "title": "Why Black Holes Cannot Be Seen Directly",
     "category": "Real Stories & Events",
-    "duration_seconds": 24.0,
+    "duration_seconds": 24,
     "video_path": "data/doc_v2/runs/doc2-20261224-science-univ-e0aff8b7/final_1080p.mp4",
-    "qc_passed": true,
+    "qc_passed": false,
     "qc": {
       "qc_passed": true,
       "native_resolution": "1920x1080",
@@ -201,11 +214,23 @@
         "url": "https://eventhorizontelescope.org/science"
       }
     ],
-    "status": "ready_for_review",
+    "status": "qc_failed",
     "locked": false,
     "submitted_at": "2026-12-24T06:53:35.652742+00:00",
     "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc2-doc2-20261224-science-univ-e0aff8b7/final_1080p.mp4",
-    "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc2-doc2-20261224-science-univ-e0aff8b7/thumbnail.png"
+    "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc2-doc2-20261224-science-univ-e0aff8b7/thumbnail.png",
+    "publishing_enabled": false,
+    "publishing_triggered": false,
+    "v3_acceptance": {
+      "eligible": false,
+      "reasons": [
+        "Duration 24s is outside the required 480-720s.",
+        "Renderer is unknown, not verified Blender 3D.",
+        "Per-chapter cinematic 3D verification is missing.",
+        "Research-backed animated data graphics are not verified."
+      ],
+      "checked_at": "2026-12-25T09:37:46.909Z"
+    }
   },
   {
     "production_id": "doc2-20261224-history-civi-9dd8ca0c",
@@ -221,7 +246,7 @@
     "continuation_hook": null,
     "scheduled_date": "2026-12-24",
     "selection_mode": "ai_research",
-    "duration_seconds": 210.0,
+    "duration_seconds": 210,
     "size_mb": 20.14,
     "size_in_target_60_100_mb": false,
     "video_path": "data/doc_v2/runs/doc2-20261224-history-civi-9dd8ca0c/final_1080p.mp4",
@@ -314,7 +339,7 @@
         }
       }
     },
-    "qc_passed": true,
+    "qc_passed": false,
     "qc": {
       "qc_passed": true,
       "native_resolution": "1920x1080",
@@ -410,7 +435,7 @@
       "video_codec": "h264",
       "pix_fmt": "yuv420p",
       "resolution": "1920x1080",
-      "fps": 24.0,
+      "fps": 24,
       "audio_codec": "aac",
       "sample_rate": 48000,
       "checks": {
@@ -428,13 +453,25 @@
     "output_resolution": "1920x1080",
     "fps": 24,
     "score": 87.8,
-    "status": "ready_for_review",
+    "status": "qc_failed",
     "locked": false,
     "submitted_at": "2026-12-24T14:24:14.189132+00:00",
     "decision_history": [],
     "publication_records": {},
     "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc2-doc2-20261224-history-civi-9dd8ca0c/final_1080p.mp4",
-    "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc2-doc2-20261224-history-civi-9dd8ca0c/thumbnail.png"
+    "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc2-doc2-20261224-history-civi-9dd8ca0c/thumbnail.png",
+    "publishing_enabled": false,
+    "publishing_triggered": false,
+    "v3_acceptance": {
+      "eligible": false,
+      "reasons": [
+        "Duration 210s is outside the required 480-720s.",
+        "Renderer is unknown, not verified Blender 3D.",
+        "Per-chapter cinematic 3D verification is missing.",
+        "Research-backed animated data graphics are not verified."
+      ],
+      "checked_at": "2026-12-25T09:37:46.909Z"
+    }
   },
   {
     "production_id": "doc2-20261224-real-stories-f2d1ec97",
@@ -450,7 +487,7 @@
     "continuation_hook": null,
     "scheduled_date": "2026-12-24",
     "selection_mode": "live_wikipedia_auto",
-    "duration_seconds": 210.0,
+    "duration_seconds": 210,
     "size_mb": 18.85,
     "size_in_target_60_100_mb": false,
     "video_path": "data/doc_v2/runs/doc2-20261224-real-stories-f2d1ec97/final_1080p.mp4",
@@ -541,7 +578,7 @@
         }
       }
     },
-    "qc_passed": true,
+    "qc_passed": false,
     "qc": {
       "qc_passed": true,
       "native_resolution": "1920x1080",
@@ -637,7 +674,7 @@
       "video_codec": "h264",
       "pix_fmt": "yuv420p",
       "resolution": "1920x1080",
-      "fps": 24.0,
+      "fps": 24,
       "audio_codec": "aac",
       "sample_rate": 48000,
       "checks": {
@@ -655,13 +692,25 @@
     "output_resolution": "1920x1080",
     "fps": 24,
     "score": 83.8,
-    "status": "ready_for_review",
+    "status": "qc_failed",
     "locked": false,
     "submitted_at": "2026-12-24T15:24:00.726913+00:00",
     "decision_history": [],
     "publication_records": {},
     "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc2-doc2-20261224-real-stories-f2d1ec97/final_1080p.mp4",
-    "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc2-doc2-20261224-real-stories-f2d1ec97/thumbnail.png"
+    "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc2-doc2-20261224-real-stories-f2d1ec97/thumbnail.png",
+    "publishing_enabled": false,
+    "publishing_triggered": false,
+    "v3_acceptance": {
+      "eligible": false,
+      "reasons": [
+        "Duration 210s is outside the required 480-720s.",
+        "Renderer is unknown, not verified Blender 3D.",
+        "Per-chapter cinematic 3D verification is missing.",
+        "Research-backed animated data graphics are not verified."
+      ],
+      "checked_at": "2026-12-25T09:37:46.909Z"
+    }
   },
   {
     "production_id": "doc2-20261225-business-bil-5bce12dc",
@@ -677,7 +726,7 @@
     "continuation_hook": null,
     "scheduled_date": "2026-12-25",
     "selection_mode": "live_wikipedia_auto",
-    "duration_seconds": 210.0,
+    "duration_seconds": 210,
     "size_mb": 19.15,
     "size_in_target_60_100_mb": null,
     "video_path": "data/doc_v2/runs/doc2-20261225-business-bil-5bce12dc/final_1080p.mp4",
@@ -769,7 +818,7 @@
         }
       }
     },
-    "qc_passed": true,
+    "qc_passed": false,
     "qc": {
       "qc_passed": true,
       "native_resolution": "1920x1080",
@@ -897,13 +946,13 @@
     "facebook_qc": {
       "valid": true,
       "size_mb": 19.15,
-      "max_size_mb": 100.0,
+      "max_size_mb": 100,
       "size_within_100_mb": true,
       "duration_seconds": 210.02,
       "video_codec": "h264",
       "pix_fmt": "yuv420p",
       "resolution": "1920x1080",
-      "fps": 24.0,
+      "fps": 24,
       "audio_codec": "aac",
       "sample_rate": 48000,
       "checks": {
@@ -922,13 +971,24 @@
     "fps": 24,
     "score": 83.8,
     "is_test_only": false,
-    "status": "ready_for_review",
+    "status": "qc_failed",
     "locked": false,
     "submitted_at": "2026-12-25T07:09:30.978973+00:00",
     "decision_history": [],
     "publication_records": {},
     "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc2-doc2-20261225-business-bil-5bce12dc/final_1080p.mp4",
-    "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc2-doc2-20261225-business-bil-5bce12dc/thumbnail.png"
+    "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc2-doc2-20261225-business-bil-5bce12dc/thumbnail.png",
+    "publishing_enabled": false,
+    "publishing_triggered": false,
+    "v3_acceptance": {
+      "eligible": false,
+      "reasons": [
+        "Duration 210s is outside the required 480-720s.",
+        "Per-chapter cinematic 3D verification is missing.",
+        "Research-backed animated data graphics are not verified."
+      ],
+      "checked_at": "2026-12-25T09:37:46.909Z"
+    }
   },
   {
     "production_id": "doc2-20261225-business-bil-0b3249ca",
@@ -944,7 +1004,7 @@
     "continuation_hook": null,
     "scheduled_date": "2026-12-25",
     "selection_mode": "live_wikipedia_auto",
-    "duration_seconds": 210.0,
+    "duration_seconds": 210,
     "size_mb": 19.04,
     "size_in_target_60_100_mb": null,
     "video_path": "data/doc_v2/runs/doc2-20261225-business-bil-0b3249ca/final_1080p.mp4",
@@ -1036,7 +1096,7 @@
         }
       }
     },
-    "qc_passed": true,
+    "qc_passed": false,
     "qc": {
       "qc_passed": true,
       "native_resolution": "1920x1080",
@@ -1164,13 +1224,13 @@
     "facebook_qc": {
       "valid": true,
       "size_mb": 19.04,
-      "max_size_mb": 100.0,
+      "max_size_mb": 100,
       "size_within_100_mb": true,
       "duration_seconds": 210.02,
       "video_codec": "h264",
       "pix_fmt": "yuv420p",
       "resolution": "1920x1080",
-      "fps": 24.0,
+      "fps": 24,
       "audio_codec": "aac",
       "sample_rate": 48000,
       "checks": {
@@ -1190,12 +1250,24 @@
     "score": 83.8,
     "render_engine": "matplotlib_2d_fallback",
     "is_test_only": false,
-    "status": "ready_for_review",
+    "status": "qc_failed",
     "locked": false,
     "submitted_at": "2026-12-25T07:56:40.815241+00:00",
     "decision_history": [],
     "publication_records": {},
     "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc2-doc2-20261225-business-bil-0b3249ca/final_1080p.mp4",
-    "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc2-doc2-20261225-business-bil-0b3249ca/thumbnail.png"
+    "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc2-doc2-20261225-business-bil-0b3249ca/thumbnail.png",
+    "publishing_enabled": false,
+    "publishing_triggered": false,
+    "v3_acceptance": {
+      "eligible": false,
+      "reasons": [
+        "Duration 210s is outside the required 480-720s.",
+        "Renderer is matplotlib_2d_fallback, not verified Blender 3D.",
+        "Per-chapter cinematic 3D verification is missing.",
+        "Research-backed animated data graphics are not verified."
+      ],
+      "checked_at": "2026-12-25T09:37:46.909Z"
+    }
   }
 ]
