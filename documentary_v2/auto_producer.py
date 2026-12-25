@@ -557,12 +557,35 @@ def run_autonomous_production(output_base: Path, *, mode: str = "main", target_s
         for s_idx, ch in enumerate(raw_chapters):
             cid = f"ch{s_idx + 1}_{ch['key']}"
             audio_wav, seg_mp4 = seg_dir / f"{cid}.wav", seg_dir / f"{cid}.mp4"
+            chapter_meta_path = seg_dir / f"{cid}.json"
+            ch_frames_dir = cm.frames_dir / cid; ch_frames_dir.mkdir(parents=True, exist_ok=True)
+            reused = False
+            if seg_mp4.is_file() and chapter_meta_path.is_file():
+                try:
+                    saved = json.loads(chapter_meta_path.read_text(encoding="utf-8"))
+                    probe = probe_mp4(seg_mp4)
+                    valid_streams = "_error" not in probe and any(x.get("codec_type") == "video" for x in probe.get("streams", [])) and any(x.get("codec_type") == "audio" for x in probe.get("streams", []))
+                    if valid_streams and (mode != "main" or saved.get("render_engine") == "blender_3d"):
+                        dur = float(saved["duration"])
+                        n_frames = int(saved["frames"])
+                        audio_engines.add(saved.get("audio_engine", "edge-tts"))
+                        voice_narrated_any = voice_narrated_any or bool(saved.get("voice_narrated"))
+                        cm.register_chapter(ChapterManifest(cid, ch["key"].title(), total_frames + 1, total_frames + n_frames, worker="github-cpu"))
+                        cm.mark_chapter_validated(cid)
+                        seg_paths.append(seg_mp4)
+                        chapter_records.append({**ch, "actual_duration": dur, "frames": n_frames, "render_engine": saved["render_engine"]})
+                        total_duration += dur; total_frames += n_frames
+                        reused = True
+                        print(f"[resume] Reused validated chapter segment {cid}")
+                except Exception as exc:
+                    print(f"[resume] Re-rendering {cid}; saved segment validation failed: {exc}")
+            if reused:
+                continue
             audio_info = build_chapter_audio(ch, audio_wav, float(ch["duration"]), category_slug=winner["category_slug"], require_tts=(mode == "main"))
             audio_engines.add(audio_info["engine"])
             voice_narrated_any = voice_narrated_any or bool(audio_info["voice_narrated"])
             dur = float(audio_info["duration"])
             n_frames = max(1, int(math.ceil(dur * FPS)))
-            ch_frames_dir = cm.frames_dir / cid; ch_frames_dir.mkdir(parents=True, exist_ok=True)
             cm.register_chapter(ChapterManifest(cid, ch["key"].title(), total_frames + 1, total_frames + n_frames, worker="github-cpu"))
             rendered_by_blender = False
             if mode == "main" or (s_idx == 0 or ch["key"] in {"hook", "context"}):
@@ -607,7 +630,10 @@ def run_autonomous_production(output_base: Path, *, mode: str = "main", target_s
                 "-pix_fmt", "yuv420p", "-preset", "fast", "-r", str(FPS), "-c:a", "aac", "-b:a", f"{AUDIO_BITRATE_KBPS}k", "-ar", "48000", "-shortest", str(seg_mp4),
             ], check=True, capture_output=True)
             cm.mark_chapter_validated(cid)
-            seg_paths.append(seg_mp4); chapter_records.append({**ch, "actual_duration": dur, "frames": n_frames, "render_engine": "blender_3d" if rendered_by_blender else "matplotlib_2d_fallback"})
+            segment_renderer = "blender_3d" if rendered_by_blender else "matplotlib_2d_fallback"
+            atomic_write_json(chapter_meta_path, {"duration": dur, "frames": n_frames, "render_engine": segment_renderer,
+                "audio_engine": audio_info["engine"], "voice_narrated": bool(audio_info["voice_narrated"])})
+            seg_paths.append(seg_mp4); chapter_records.append({**ch, "actual_duration": dur, "frames": n_frames, "render_engine": segment_renderer})
             total_duration += dur; total_frames += n_frames
         if not thumb_path.exists() and seg_paths:
             fallback_src = cm.frames_dir / f"ch1_{raw_chapters[0]['key']}" / "frame_00001.png"
