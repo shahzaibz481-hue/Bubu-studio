@@ -82,13 +82,14 @@ const kept={get(){try{return JSON.parse(localStorage.getItem("doc-v2-waiting")||
 const real=i=>i.render_engine==="blender_3d"&&i.status!=="qc_failed"&&i.status!=="superseded";
 const PICK={main:i=>real(i)&&(i.mode||"main")==="main",shorts:i=>real(i)&&i.mode==="short",pending:i=>i.status==="ready_for_review",approved:i=>i.status==="approved"||i.status==="published",rejected:i=>i.status==="rejected",revision:i=>i.status==="revision_requested"};
 
-async function getJSON(ref,name){const r=await fetch(`${RAW}${ref}/${DATA}${name}?t=${Date.now()}`,{cache:"no-store"});if(r.status===404)return[];if(!r.ok)throw Error(r.status);return r.json()}
+/* Newest state first; each source has a time limit and the next one is tried when it fails. */
+async function getJSON(ref,name){let last;for(const u of[`${RAW}${ref}/${DATA}${name}?t=${Date.now()}`,`${RAW}${BRANCH}/${DATA}${name}`,`https://api.github.com/repos/${OWNER}/${REPO}/contents/${DATA}${name}?ref=${BRANCH}`])try{const r=await fetch(u,{cache:"no-store",headers:u.includes("api.github")?{Accept:"application/vnd.github.raw"}:{},signal:AbortSignal.timeout(9000)});if(r.status===404)return[];if(r.ok)return await r.json();last=r.status}catch(e){last=e.name}throw Error(last)}
 async function load(){
   let ref=BRANCH;
-  try{const r=await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/commits/${BRANCH}`,{headers:{Accept:"application/vnd.github.sha"},cache:"no-store"});if(r.ok){const t=(await r.text()).trim();if(/^[0-9a-f]{40}$/.test(t))ref=t}}catch(e){}
+  try{const r=await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/commits/${BRANCH}`,{headers:{Accept:"application/vnd.github.sha"},cache:"no-store",signal:AbortSignal.timeout(5000)});if(r.ok){const t=(await r.text()).trim();if(/^[0-9a-f]{40}$/.test(t))ref=t}}catch(e){}
   try{const[q,p]=await Promise.all([getJSON(ref,"review_queue.json"),getJSON(ref,"production_status.json")]);const same=loaded&&JSON.stringify([q,p])===JSON.stringify([Q,P]);Q=q;P=p;loaded=true;$("err").hidden=true;settle();if(!same)draw()}
-  catch(e){$("err").textContent="The video list could not be loaded. Check your connection; this page keeps trying.";$("err").hidden=false;if(!loaded)$("pn").innerHTML=""}
-  clearTimeout(timer);timer=setTimeout(load,Object.keys(kept.get()).length?20000:120000)}
+  catch(e){$("err").textContent=`The video list could not be loaded (${e.message}). This page keeps trying.`;$("err").hidden=false;if(!loaded)$("pn").innerHTML=""}
+  clearTimeout(timer);timer=setTimeout(load,!$("err").hidden?8000:Object.keys(kept.get()).length?20000:120000)}
 function settle(){const w=kept.get();let ch=false;for(const id in w){const i=Q.find(x=>x.production_id===id);if(!i||(i.decision_history||[]).length>w[id].seen||Date.now()-w[id].at>36e5){delete w[id];ch=true}}if(ch){kept.set(w);draw()}}
 
 function card(i){
