@@ -205,3 +205,23 @@ Known gaps: face lines near the eyelids, pale colours, the dress shape. Not yet 
 * Stories: Shorts `brave` (Bahadur Munna: the big slide, one, two, three, "I did it!") and `please` (Jadoo Ka Lafz: please and
   thank you); both use the folded arms. Calendar from 23 Dec planned again (they come in the Sunday friendship mix).
 * Render time (local, 4 frames, measured twice): the same as before (within 1-3%, the noise of the machine).
+
+## Daily improvements (24 Dec 2026, branch munna-improve; the 23 Dec work is merged into main)
+
+* Munna's long hair is one full curtain as in the official picture: more locks (23/25/21 in the three layers) and wider below
+  the shoulders (about 11% wider at the elbows). From the front it read as two narrow bunches beside the arms, with the
+  garden showing between the locks.
+* New long story `birthday` (Mama Ki Salgirah): Munna seems to forget Mama's birthday but is secretly making him a gift
+  with her own hands (bedroom), decorates a cake and counts the nine candles (kitchen), a surprise party with balloons;
+  moral: a gift made with love is the most precious. Seven gifts (kite, crown, flower, star, car, boat, plane). On the dashboard.
+* New long story `rainy` (Kaghaz Ki Kashti): rain spoils the game outside, Mama folds paper boats (count the folds), Munna's
+  comes out crooked but floats too, the boats sail in a puddle under the rainbow; moral: every weather is fun with a little idea.
+  The rainy garden got a bigger puddle in the middle for the boats (they sat on the grass).
+* Calendar re-planned from 25 Dec (the weekly rule: past days kept); the new stories first come on 15 Jan and 7 Mar.
+* Mama's hair: more and a little narrower clumps whose tips flick out more, so the outline is tousled pieces like the
+  official picture (it read as one smooth helmet in close shots). Render time the same (2 runs of 4 frames).
+* Street: a warm brick-paved lane (honey and terracotta bricks, cream joints, soft patches) instead of one pale beige road
+  with white markings; it filled the lower half of the picture and gave the palest frames of the 23 Dec test video.
+* Render time (local, samples 5): hair the same as before (4 frames of a long story: 54 s old, 48 s new, machine noise);
+  street frames about +7% (2 runs of 4 frames); the street is only a few scenes of some stories, so the day stays the same.
+* Free AI check: three more tools looked at, none proposed (see `data/ai_tools_checked.json`).

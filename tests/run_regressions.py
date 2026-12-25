@@ -471,6 +471,24 @@ def test_daily_stats_calculations():
     t = D.platform_summary(hist, "tiktok", "2026-12-12")
     assert not t["available"] and "not connected" in (t["reason"] or ""), t
 
+
+def test_full_hair_curtain_and_birthday_story():
+    """24 Dec (also the rainy-day story): Munna's long hair is one wide curtain below the shoulders as in the official picture (from the front it read
+    as two narrow bunches); the birthday main story builds, keeps Mama out of the secret scenes and is on the dashboard."""
+    from bot import munna, munna_gen as G
+    from cast3d import solid
+    V, parts = solid.build("munna")
+    v = next(p for p in parts if p["name"] == "locks")["v"]
+    q = 1 - v[:, 2]
+    low = v[(q > .45) & (q < .52)]
+    assert abs(low[:, 0]).max() > .285, abs(low[:, 0]).max()  # (it was .266)
+    assert "birthday" in G.MAIN_PATTERNS and "birthday" in munna.DASH_MAINS
+    st = story("gen:birthday:kite", "main")
+    secret = [sc for sc in st["scenes"] if sc.get("background") in ("bedroom", "kitchen") and sc["characters"].keys() == {"munna"}]
+    assert len(secret) >= 3, len(secret)
+    st = story("gen:rainy:boat", "main")
+    assert "rainy" in munna.DASH_MAINS and {"rain", "living"} <= {sc.get("background") for sc in st["scenes"]}
+
 TESTS = [v for k, v in list(globals().items()) if k.startswith("test_")]
 
 if __name__ == "__main__":

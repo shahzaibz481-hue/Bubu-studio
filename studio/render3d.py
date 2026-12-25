@@ -1288,6 +1288,40 @@ class Sets:
         return m
 
     @staticmethod
+    def paving_mat(c1="#EFAE6E", c2="#E58A5E", grout="#FFF0D4"):
+        """24 Dec: a warm brick-paved lane in two sunny colours with cream joints (the street's road was one pale beige sheet
+        that filled the lower half of the picture: the palest frames of the 23 Dec test video)."""
+        key = ("paving", c1, c2, grout)
+        if key in _MATS:
+            return _MATS[key]
+        m = bpy.data.materials.new("paving"); m.use_nodes = True
+        nt = m.node_tree; b = nt.nodes["Principled BSDF"]
+        b.inputs["Roughness"].default_value = 0.8
+        tc = nt.nodes.new("ShaderNodeTexCoord")
+        br = nt.nodes.new("ShaderNodeTexBrick")
+        br.offset = 0.5; br.squash = 1.0
+        br.inputs["Scale"].default_value = 1.0
+        br.inputs["Brick Width"].default_value = 0.6; br.inputs["Row Height"].default_value = 0.3
+        br.inputs["Mortar Size"].default_value = 0.022; br.inputs["Mortar Smooth"].default_value = 0.35
+        br.inputs["Bias"].default_value = -0.2
+        br.inputs["Color1"].default_value = hexc(c1); br.inputs["Color2"].default_value = hexc(c2)
+        br.inputs["Mortar"].default_value = hexc(grout)
+        nt.links.new(tc.outputs["Object"], br.inputs["Vector"])
+        sp = nt.nodes.new("ShaderNodeTexNoise"); sp.inputs["Scale"].default_value = 3.0; sp.inputs["Detail"].default_value = 3.0
+        nt.links.new(tc.outputs["Object"], sp.inputs["Vector"])
+        sr = nt.nodes.new("ShaderNodeValToRGB")  # soft lighter and darker patches, so it is not a printed pattern
+        sr.color_ramp.elements[0].color = (0.9, 0.88, 0.86, 1); sr.color_ramp.elements[1].color = (1.06, 1.04, 1.0, 1)
+        nt.links.new(sp.outputs["Fac"], sr.inputs["Fac"])
+        mul = nt.nodes.new("ShaderNodeMix"); mul.data_type = "RGBA"; mul.blend_type = "MULTIPLY"; mul.inputs["Factor"].default_value = 1.0
+        nt.links.new(br.outputs["Color"], _sock(mul.inputs, "A_Color")); nt.links.new(sr.outputs["Color"], _sock(mul.inputs, "B_Color"))
+        nt.links.new(_sock(mul.outputs, "Result_Color"), b.inputs["Base Color"])
+        bump = nt.nodes.new("ShaderNodeBump"); bump.inputs["Strength"].default_value = 0.3; bump.inputs["Distance"].default_value = 0.015
+        nt.links.new(br.outputs["Fac"], bump.inputs["Height"]); nt.links.new(bump.outputs["Normal"], b.inputs["Normal"])
+        m.diffuse_color = hexc(c1)
+        _MATS[key] = m
+        return m
+
+    @staticmethod
     def path_mat(c1="#E9A964", c2="#F7CF8F"):
         """Dec 13: a sunny earth path like the official picture: light sandy patches, darker damp spots, tiny pebbles
         and a little grain you can feel (it was one smooth orange strip)."""
@@ -1934,6 +1968,8 @@ class Sets:
         # Dec 9: a sunny, colourful lane (was grey). 16 Dec: real little houses (gable roofs, framed windows with flower boxes,
         # arched doors, striped shop awnings, lamps, street trees, strings of flags) instead of plain coloured boxes
         self.ground(n + "_road", "#D9B98E", color2="#E9CDA4"); self.sky(n, self.SKY_TOP, low=self.SKY_LOW)
+        rd = bpy.data.objects[n + "_road"].data  # 24 Dec: a warm brick-paved lane (it was one pale beige sheet)
+        rd.materials.clear(); rd.materials.append(self.paving_mat())
         box(n + "_footpath", (40, 2.0, 0.15), (0, 3.2, 0.075), None, tex_mat("#D98B6A", "#E8A07E", 2.0, 0.9), bevel=0.02)
         for j in range(34):  # kerb stones, two colours in turn
             box(f"{n}_kerb{j}", (1.14, 0.2, 0.2), (-19.5 + j * 1.18, 2.12, 0.1), None, mat("#FFF3DA" if j % 2 else "#F2A65A", 0.8), bevel=0.04)
@@ -2004,8 +2040,7 @@ class Sets:
             me.materials.append(flag[j % 5])
             o = bpy.data.objects.new(f"{n}_flag{j}", me); bpy.context.scene.collection.objects.link(o)
             o.location = (fx, 2.48, 3.0 - sag)
-        for j in range(8):
-            box(f"{n}_dash{j}", (1.2, 0.15, 0.01), (-14 + j * 4, -0.5, 0.005), None, mat("#FFFDF5", 0.5), bevel=0)
+        # (24 Dec: no white road markings on the paved lane)
 
     def palm(self, n, x, y, h=4.2, lean=0.5):
         """17 Dec: a palm tree: a curved ringed trunk, long drooping leaves, coconuts."""
@@ -2122,7 +2157,8 @@ class Sets:
         self.flower_bed(n + "_fb", -12, 12, 2.7, density=6)
         self.flowers(n, 50)
         water = mat("#8CC8F5", 0.06, coat=1.0)
-        for i, (x, y, r_) in enumerate(((-3.4, 0.9, 0.75), (3.3, 1.2, 0.85), (0.4, -1.5, 0.6), (-5.8, -0.9, 0.7), (6.0, -0.8, 0.7))):
+        # 24 Dec: a bigger puddle in the middle, where the paper boats of the rainy-day story sail (they sat on the grass)
+        for i, (x, y, r_) in enumerate(((-3.4, 0.9, 0.75), (3.3, 1.2, 0.85), (0.4, -1.5, 0.6), (-5.8, -0.9, 0.7), (6.0, -0.8, 0.7), (0.1, -0.4, 1.3))):
             ball(f"{n}_puddle{i}", r_, (x, y, 0.0), (1.25, 0.72, 0.022), None, water, seg=28)
         r = random.Random(77)
         vs, fs = [], []
