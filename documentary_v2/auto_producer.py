@@ -277,6 +277,8 @@ def build_chapter_audio(
         raise RuntimeError(f"edge-tts failed after {tts_retries} retries for chapter {chapter.get('key', 'unknown')}")
     if tts_ok:
         tts_dur = _probe_duration(tts_mp3, target_duration)
+        if tts_dur < target_duration * 0.65:
+            raise RuntimeError(f"Narration for chapter {chapter.get('key', 'unknown')} is too short ({tts_dur:.1f}s for a {target_duration:.1f}s chapter). Refusing music-only padding.")
         final_dur = max(target_duration, round(tts_dur + 0.8, 2))
     else:
         final_dur = target_duration
@@ -535,9 +537,9 @@ def run_autonomous_production(output_base: Path, *, mode: str = "main", target_s
             rendered_by_blender = False
             if mode == "main" or (s_idx == 0 or ch["key"] in {"hook", "context"}):
                 if is_blender_available():
-                    scene_kind = ("cosmos" if winner["category_slug"] == "science-universe" else
-                                  "data_showcase" if ch["key"] == "chart" else
+                    scene_kind = ("data_showcase" if ch["key"] == "chart" else
                                   "timeline_corridor" if ch["key"] == "timeline" else
+                                  "cosmos" if winner["category_slug"] == "science-universe" else
                                   "ancient_monument")
                     b_res = render_blender_chapter(ch_frames_dir, scene_type=scene_kind,
                         frames=n_frames, fps=FPS, width=1920, height=1080)
