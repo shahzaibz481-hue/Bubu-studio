@@ -38,7 +38,7 @@ OTHER_THINGS = re.compile(r"\b(films?|novels?|novella|short story|play by|opera|
 
 
 def ask(**q: Any) -> Iterable[list[dict[str, Any]]]:
-    """Every page of a query result, following Wikipedia's own continuation."""
+    """All details of the first fifty results, following Wikipedia's own continuation."""
     more: dict[str, Any] = {}
     for _ in range(12):
         for attempt in range(4):
@@ -48,7 +48,7 @@ def ask(**q: Any) -> Iterable[list[dict[str, Any]]]:
         if "error" in r: print("[topics] Wikipedia:", str(r["error"])[:200]); time.sleep(10); continue
         yield r.get("query", {}).get("pages", [])
         more = r.get("continue", {})
-        if not more: return
+        if not more or "gsroffset" in more: return      # details of these fifty go on, the next fifty are not needed
 
 
 def found(search: str) -> list[dict[str, Any]]:
@@ -144,8 +144,8 @@ def refill(data: Path, slugs: list[str]) -> Callable[[], None]:
 def main() -> int:
     from documentary_v2.auto_producer import DATA, with_state
     want = stale(DATA)
-    if not want: print("[topics] enough subjects in every category:", left(DATA)); return 0
-    with_state(refill(DATA, want), "doc-v2: topic bank refilled from Wikipedia"); print("[topics] unused subjects:", left(DATA)); return 0
+    for slug in want: with_state(refill(DATA, [slug]), f"doc-v2: subjects for {slug} from Wikipedia")      # saved one by one, so a stopped run loses little
+    print("[topics] unused subjects:", left(DATA)); return 0
 
 
 if __name__ == "__main__":

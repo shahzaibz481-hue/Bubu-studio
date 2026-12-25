@@ -3,15 +3,15 @@ on: { push: { branches: [claude/project-thread-kuaq56], paths: [.github/workflow
 jobs:
   p:
     runs-on: ubuntu-latest
-    timeout-minutes: 16
+    timeout-minutes: 8
     strategy: { fail-fast: false, matrix: { slug: [history-civilizations, mystery-unsolved, science-universe, real-stories-events, business-billionaires, hidden-world-geography] } }
     steps:
       - uses: actions/checkout@v4
       - run: |
-          timeout 840 python -u - <<'P'
-          import time; from documentary_v2 import topic_bank as T
+          timeout 400 python -u - <<'P'
+          import time; from documentary_v2 import topic_bank as T; T.SEEDS={k:v[::4] for k,v in T.SEEDS.items()}
           t=time.time(); r=T.collect("${{ matrix.slug }}"); print("KEPT",len(r),round(time.time()-t),"s")
-          for x in r[:60]+r[-15:]: print("T",x["readers"],x["languages"],x["title"],"|",x["about"],"|",x["kind"])
+          for x in r[:70]: print("T",x["readers"],x["languages"],x["title"],"|",x["about"],"|",x["kind"])
           from documentary_v2 import knowledge as K, research as R
           for t in {"history-civilizations":["Great Pyramid of Giza"],"mystery-unsolved":["RMS Titanic"],"science-universe":["Olympus Mons"],"hidden-world-geography":["K2"],"business-billionaires":["Toyota"],"real-stories-events":["Krakatoa"]}["${{ matrix.slug }}"]:
               art=R.article(t); print("NUM",t,K.look_up(art))
