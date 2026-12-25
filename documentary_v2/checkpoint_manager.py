@@ -18,9 +18,11 @@ def utc_now_iso() -> str:
     return datetime.now(timezone.utc).isoformat()
 
 
-def generate_production_id(category_slug: str) -> str:
+def generate_production_id(category_slug: str, topic_title: str | None = None) -> str:
+    """Stable per-day/topic ID so failed workflow reruns reuse the same checkpoint folder."""
     date_part = datetime.now(timezone.utc).strftime("%Y%m%d")
-    short = uuid.uuid4().hex[:8]
+    seed = f"{date_part}:{category_slug}:{topic_title or uuid.uuid4().hex}"
+    short = hashlib.sha256(seed.encode("utf-8")).hexdigest()[:8]
     return f"doc2-{date_part}-{category_slug[:12]}-{short}"
 
 
