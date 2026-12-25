@@ -1,0 +1,156 @@
+"""Years of documentary subjects from Wikipedia's own categories. No AI, no key, no cost.
+
+A subject is kept when its article is long, exists in many languages, is really being read, and is neither about a
+living person nor about cruelty. `next_subjects` hands out unused ones; kinds that did well with our viewers come first.
+
+    python -m documentary_v2.topic_bank            # refill the bank when a category runs low
+"""
+from __future__ import annotations
+
+import json
+import math
+import re
+import sys
+import time
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from typing import Any, Callable, Iterable
+
+from documentary_v2 import packs, research as R
+from documentary_v2.checkpoint_manager import atomic_write_json, utc_now_iso
+from documentary_v2.topic_engine import load_topic_history
+
+BANK, KEEP, LOW = "topic_bank.json", 320, 120      # subjects kept per category; refill below LOW
+MIN_BYTES, MIN_LANGUAGES, MIN_READERS = 30_000, 12, 2_500
+SEEDS: dict[str, tuple[str, ...]] = {
+    "history-civilizations": ("Ancient cities", "Former empires", "Archaeological sites in Egypt", "Archaeological sites in Turkey", "Archaeological sites in Pakistan", "Archaeological sites in Iraq", "Archaeological sites in Iran", "Archaeological sites in Peru", "Archaeological sites in Mexico", "Archaeological sites in Greece", "Maya sites", "Ancient Roman buildings and structures", "World Heritage Sites in India", "World Heritage Sites in Pakistan", "World Heritage Sites in Italy", "World Heritage Sites in China", "Mughal architecture", "Seven Wonders of the Ancient World", "Archaeological cultures of South Asia", "Bronze Age civilizations", "Forts in Pakistan", "Forts in India", "Castles in Germany", "Lost ancient cities and towns", "Ancient inventions", "Trade routes", "Caliphates", "Mausoleums"),
+    "mystery-unsolved": ("Maritime incidents involving ghost ships", "Ghost ships", "Missing ships", "Missing aircraft", "Unexplained disappearances", "Undeciphered writing systems", "Undeciphered historical codes and ciphers", "Megalithic monuments", "Stone circles in England", "Lost cities and towns", "Mythical islands", "Phantom islands", "Mythological places", "Out-of-place artifacts", "Archaeological artifacts", "Geoglyphs", "Unsolved problems in astronomy", "Unsolved problems in physics", "Unidentified sounds", "Lost works of art", "Treasure troves", "Lost buildings and structures", "Shipwrecks in the Atlantic Ocean", "Shipwrecks in the Mediterranean Sea", "Rogue wave incidents", "Impact events", "Atmospheric ghost lights", "Curses", "Colossal statues", "Ancient astronomical observatories", "Extinct languages", "Bog bodies", "Mummies", "Ancient mysteries"),
+    "science-universe": ("Missions to Mars", "Missions to the Moon", "Missions to Jupiter", "Missions to Saturn", "Missions to Venus", "Apollo program missions", "Space telescopes", "Moons of Jupiter", "Moons of Saturn", "Planets of the Solar System", "Dwarf planets", "Supermassive black holes", "Black holes", "Galaxies", "Nebulae", "Supernovae", "Stellar evolution", "Comets", "Asteroids visited by spacecraft", "Space stations", "Particle accelerators", "Astronomical observatories", "Radio telescopes", "Physical phenomena", "Atmospheric optical phenomena", "Weather hazards", "Elementary particles", "Physical cosmology", "Exoplanets", "Extinction events", "Hypothetical astronomical objects", "Fundamental physics concepts", "Space Shuttle program", "Solar phenomena", "Human spaceflight programs"),
+    "real-stories-events": ("Shipwrecks", "Maritime incidents in 1912", "Aviation accidents and incidents caused by pilot error", "Emergency landings", "Airliner accidents and incidents caused by mechanical failure", "Volcanic eruptions", "Natural disasters", "Megathrust earthquakes", "Tsunamis", "Industrial disasters", "Mining disasters", "Nuclear accidents and incidents", "Exploration of Antarctica", "Expeditions from the United Kingdom", "Arctic expeditions", "Voyages of discovery", "Rescue operations", "Famines", "Pandemics", "Gold rushes", "Space accidents and incidents", "Dam failures", "Bridge disasters", "Avalanches", "Great fires", "Urban fires", "Circumnavigators", "Airships", "Survivors of seafaring accidents or incidents", "Prison escapes", "Heists", "Floods in China", "Ocean liners"),
+    "business-billionaires": ("Economic bubbles", "Stock market crashes", "Trading companies", "Chartered companies", "Defunct airlines of the United States", "Accounting scandals", "Corporate scandals", "Companies based in Seattle", "Multinational companies headquartered in the United States", "Multinational companies headquartered in Japan", "Multinational companies headquartered in South Korea", "Multinational companies headquartered in Germany", "Multinational companies headquartered in India", "Multinational companies headquartered in Pakistan", "Multinational companies headquartered in China", "Multinational companies headquartered in Switzerland", "Car manufacturers of Germany", "Car manufacturers of Italy", "Car manufacturers of Japan", "Video game companies of Japan", "Fast-food chains of the United States", "Luxury brands", "Watch manufacturing companies of Switzerland", "Aircraft manufacturers of the United States", "Oil companies of the United States", "Conglomerate companies of the United States", "Conglomerate companies of India", "Conglomerate companies of Pakistan", "Product recalls", "Business rivalries", "Diamond mining companies", "Stock exchanges in Asia", "American industrialists", "Currencies of Asia"),
+    "hidden-world-geography": ("Volcanoes of Indonesia", "Decade Volcanoes", "Supervolcanoes", "Active volcanoes", "Deserts of Asia", "Deserts of Africa", "Oceanic trenches", "Caves of Mexico", "Limestone caves", "Sinkholes", "Glaciers of Antarctica", "Subglacial lakes", "Lakes of Russia", "Saline lakes", "Endorheic lakes", "Eight-thousanders", "Mountains of Pakistan", "Glaciers of Pakistan", "Waterfalls of South America", "Canyons and gorges of the United States", "Extreme points of Earth", "Remote islands", "Uninhabited islands", "Volcanic islands", "Ghost towns", "Exclusion zones", "Straits", "Ship canals", "Rainforests", "Biosphere reserves", "Seas of the Arctic Ocean", "Marginal seas of the Pacific Ocean", "Former seas", "Coral reefs", "Rock formations", "Hot springs", "Rivers of Asia", "Rivers of Africa", "Islands of the Indian Ocean", "Peninsulas"),
+}
+NOT_A_FILM = re.compile(r"^(list|lists|index|outline|timeline|glossary|history|geography|economy|demographics|culture|bibliography) of|\((film|album|song|novel|book|tv series|video game|band|disambiguation|magazine)|\bin (popular culture|fiction)\b", re.I)
+CRUEL = re.compile(r"massacre|genocide|holocaust|rape|sexual|porn|terror|shooting|bombing|suicide|murder|serial killer|slave|slavery|concentration camp|execution|lynching|hamas|israel|palestin|gaza|ukrain|kashmir|taliban|isis|al-qaeda|9/11|september 11|blasphem|caste", re.I)
+SENSITIVE_KINDS = re.compile(r"living|born \d{4}|politician|prophet|religio", re.I)
+
+
+def ask(**q: Any) -> Iterable[list[dict[str, Any]]]:
+    """Every page of a query result, following Wikipedia's own continuation."""
+    more: dict[str, Any] = {}
+    for _ in range(12):
+        for attempt in range(4):
+            try: r = json.loads(R.fetch(R.WIKI + R.urllib.parse.urlencode({"format": "json", "formatversion": 2, "action": "query", "maxlag": 5, **q, **more}))); break
+            except (OSError, ValueError):
+                if attempt == 3: return
+                time.sleep(3 * 2 ** attempt)
+        if "error" in r: time.sleep(6); continue
+        yield r.get("query", {}).get("pages", [])
+        more = r.get("continue", {})
+        if not more: return
+
+
+def members(category: str, ns: int) -> list[str]:
+    return [p["title"] for page in ask(generator="categorymembers", gcmtitle=f"Category:{category}", gcmnamespace=ns, gcmlimit=500, prop="info") for p in page if not p.get("missing")]
+
+
+def details(titles: list[str]) -> list[dict[str, Any]]:
+    """Length, number of languages, short description and real readers of the last 30 days, fifty articles at a time."""
+    out: dict[str, dict[str, Any]] = {}
+    for i in range(0, len(titles), 50):
+        for page in ask(titles="|".join(titles[i:i + 50]), prop="info|langlinkscount|description|pageviews|categories|coordinates", pvipdays=30, clcategories="Category:Living people|Category:All disambiguation pages", cllimit=500):
+            for p in page:
+                d = out.setdefault(p["title"], {"title": p["title"], "bytes": 0, "languages": 0, "readers": 0, "about": "", "bad": False, "place": False})
+                d["bytes"] = p.get("length", d["bytes"]); d["languages"] = p.get("langlinkscount", d["languages"]); d["about"] = p.get("description", d["about"]); d["bad"] |= bool(p.get("categories") or p.get("missing")); d["place"] |= bool(p.get("coordinates"))
+                if p.get("pageviews"): d["readers"] = sum(v or 0 for v in p["pageviews"].values())
+    return list(out.values())
+
+
+def fit(d: dict[str, Any]) -> bool:
+    return not d["bad"] and d["bytes"] >= MIN_BYTES and d["languages"] >= MIN_LANGUAGES and d["readers"] >= MIN_READERS and not NOT_A_FILM.search(d["title"]) and not CRUEL.search(d["title"] + " " + d["about"]) and not SENSITIVE_KINDS.search(d["about"])
+
+
+def collect(slug: str, get_members: Callable[[str, int], list[str]] = members, get_details: Callable[[list[str]], list[dict[str, Any]]] = details, say: Callable[..., None] = print) -> list[dict[str, Any]]:
+    """The most read subjects of one studio category."""
+    kind: dict[str, str] = {}
+    for seed in SEEDS[slug]:
+        own = get_members(seed, 0); subs = get_members(seed, 14)[:40] if len(own) < 150 else []; before = len(kind)
+        for s in subs: own += get_members(s.split(":", 1)[-1], 0)[:120]
+        for t in own:
+            if not NOT_A_FILM.search(t) and not CRUEL.search(t): kind.setdefault(t, seed)
+        say(f"[topics] {slug} / {seed}: {len(kind) - before} new articles")
+    good = [d for d in get_details(list(kind)) if fit(d)]; good.sort(key=lambda d: -d["readers"])
+    return [{"title": d["title"], "about": d["about"][:90], "kind": kind.get(d["title"], ""), "readers": d["readers"], "languages": d["languages"]} for d in good[:KEEP]]
+
+
+def load(data: Path) -> dict[str, Any]:
+    p = data / BANK; return json.loads(p.read_text(encoding="utf-8")) if p.exists() else {"updated": "", "topics": {}}
+
+
+def used_names(data: Path) -> list[str]:
+    """Everything filmed or already written; the repeat rule itself (180 days) is checked again before a script is accepted."""
+    return [str(h.get("subject") or h.get("topic", "")) for h in load_topic_history(data / "topics.json") if h.get("status") not in ("failed_qc", "superseded")] + [p["subject"] for p in packs.load_all(data / "packs")]
+
+
+def liked(data: Path) -> dict[str, float]:
+    """How each kind of subject did with our own viewers, against our average: 0.6 (weak) to 1.7 (strong)."""
+    p = data / "performance.json"; rows = json.loads(p.read_text(encoding="utf-8")) if p.exists() else []; by: dict[str, list[float]] = {}
+    seen = [r for r in rows if r.get("mode", "main") == "main" and r.get("views") is not None and r.get("kind")]
+    if len(seen) < 6: return {}
+    mean = sum(r["views"] for r in seen) / len(seen) or 1
+    for r in seen: by.setdefault(r["kind"], []).append(r["views"])
+    return {k: max(.6, min(1.7, (sum(v) + 2 * mean) / (len(v) + 2) / mean)) for k, v in by.items()}      # two average films are mixed in, so one lucky video does not decide
+
+
+def next_subjects(data: Path, slug: str, n: int = 14, avoided: Callable[[str], bool] = lambda _: False) -> list[dict[str, Any]]:
+    """Unused subjects, best first, never more than two of one kind in a row of suggestions."""
+    used = used_names(data); like = liked(data); out: list[dict[str, Any]] = []; kinds: dict[str, int] = {}
+    pool = [t for t in load(data)["topics"].get(slug, []) if not t.get("refused") and not avoided(t["title"]) and not any(packs.same_subject(t["title"], u) for u in used)]
+    for t in sorted(pool, key=lambda t: -(math.log10(t["readers"] + 10) + .012 * min(t["languages"], 100)) * like.get(t["kind"], 1)):
+        if kinds.get(t["kind"], 0) < 2: out.append(t); kinds[t["kind"]] = kinds.get(t["kind"], 0) + 1
+        if len(out) == n: break
+    return out
+
+
+def left(data: Path) -> dict[str, int]:
+    used = used_names(data); return {s: sum(not t.get("refused") and not any(packs.same_subject(t["title"], u) for u in used) for t in load(data)["topics"].get(s, [])) for s in SEEDS}
+
+
+def refuse(data: Path, title: str) -> None:
+    """The article could not carry a film (no second source, too few facts): do not try it every night."""
+    b = load(data)
+    for rows in b["topics"].values():
+        for t in rows:
+            if t["title"] == title: t["refused"] = utc_now_iso()[:10]
+    atomic_write_json(data / BANK, b)
+
+
+def stale(data: Path, now: datetime | None = None) -> list[str]:
+    """Categories to collect again: running low, or older than half a year (what people read changes)."""
+    b = load(data); old = not b["updated"] or datetime.fromisoformat(b["updated"]) < (now or datetime.now(timezone.utc)) - timedelta(days=180); n = left(data); return [s for s in SEEDS if old or n[s] < LOW]
+
+
+def refill(data: Path, slugs: list[str]) -> Callable[[], None]:
+    """Collect now; the returned function saves on top of the newest state and never loses a known subject."""
+    fresh = {s: collect(s) for s in slugs}
+    def save() -> None:
+        b = load(data)
+        for s, rows in fresh.items():
+            if len(rows) < 20: print(f"[topics] {s}: only {len(rows)} found, the old list stays"); continue
+            old = {t["title"]: t for t in b["topics"].get(s, [])}; new = {t["title"] for t in rows}
+            b["topics"][s] = ([{**t, **({"refused": old[t["title"]]["refused"]} if old.get(t["title"], {}).get("refused") else {})} for t in rows] + [t for k, t in old.items() if k not in new])[:2 * KEEP]
+        taken: set[str] = set()
+        for s in SEEDS: b["topics"][s] = [t for t in b["topics"].get(s, []) if not (t["title"] in taken or taken.add(t["title"]))]      # one category per subject
+        b["updated"] = utc_now_iso(); atomic_write_json(data / BANK, b)
+    return save
+
+
+def main() -> int:
+    from documentary_v2.auto_producer import DATA, with_state
+    want = stale(DATA)
+    if not want: print("[topics] enough subjects in every category:", left(DATA)); return 0
+    with_state(refill(DATA, want), "doc-v2: topic bank refilled from Wikipedia"); print("[topics] unused subjects:", left(DATA)); return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

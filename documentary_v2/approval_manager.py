@@ -1,0 +1,84 @@
+"""Review decisions. Nothing is uploaded here; `publisher.py` posts what the owner approved."""
+from __future__ import annotations
+import json
+from pathlib import Path
+from typing import Any
+from documentary_v2.checkpoint_manager import atomic_write_json, utc_now_iso
+
+from documentary_v2.standards import MAX_FILE_SIZE_MB, RESOLUTION, blocking_reasons, duration_ok
+
+class ApprovalManager:
+    def __init__(self, queue_path: Path) -> None:
+        self.queue_path = Path(queue_path)
+        self.data_dir = self.queue_path.parent
+        self.decision_log_path = self.data_dir / "decision_log.json"
+        self.revision_tasks_path = self.data_dir / "revision_tasks.json"
+
+    # A later owner decision may replace an earlier one; videos still waiting for posting are then withdrawn.
+    def _load(self) -> list[dict[str, Any]]:
+        if not self.queue_path.exists(): return []
+        data = json.loads(self.queue_path.read_text(encoding="utf-8"))
+        if not isinstance(data, list): raise ValueError("Review queue must be a JSON array.")
+        return data
+
+    def _save(self, items: list[dict[str, Any]]) -> None:
+        atomic_write_json(self.queue_path, items)
+
+    def _append(self, path: Path, value: dict[str, Any]) -> None:
+        rows = json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
+        if not isinstance(rows, list): raise ValueError(f"{path.name} must contain a JSON array.")
+        rows.append(value); atomic_write_json(path, rows)
+
+    def _find(self, items: list[dict[str, Any]], production_id: str) -> dict[str, Any]:
+        for item in items:
+            if item.get("production_id") == production_id: return item
+        raise KeyError(f"Unknown production_id: {production_id}")
+
+    def _decision(self, item: dict[str, Any], action: str, reviewer: str, notes: str) -> dict[str, Any]:
+        row = {"production_id": item["production_id"], "action": action, "reviewer": reviewer,
+            "notes": notes, "timestamp": utc_now_iso(), "publishing_enabled": False, "publishing_triggered": False}
+        item.setdefault("decision_history", []).append(row)
+        item["publishing_enabled"] = False; item["publishing_triggered"] = False
+        self._append(self.decision_log_path, row)
+        return row
+
+    def submit_for_review(self, item: dict[str, Any]) -> dict[str, Any]:
+        if item.get("is_test_only") or item.get("mode") in {"pilot", "test"}:
+            raise ValueError("Pilot/test videos cannot enter the production approval queue.")
+        if not item.get("qc_passed"): raise ValueError("QC must pass before review.")
+        mode, duration = item.get("mode", "main"), float(item.get("duration_seconds") or 0)
+        if mode not in RESOLUTION: raise ValueError(f"Unsupported mode: {mode}.")
+        if not duration_ok(mode, duration):
+            raise ValueError(f"Duration {duration:.2f}s is outside the length rule for {mode}. Split long topics into numbered parts.")
+        reasons = blocking_reasons({**item, "status": "ready_for_review"})
+        if reasons: raise ValueError(f"Video may not enter review: {', '.join(reasons)}")
+        pid = item.get("production_id")
+        if not pid: raise ValueError("production_id is required.")
+        items = self._load()
+        if any(x.get("production_id") == pid for x in items): raise ValueError(f"Duplicate production ID: {pid}")
+        record = {**item, "is_test_only": False, "status": "ready_for_review", "locked": False,
+            "publishing_enabled": False, "publishing_triggered": False,
+            "submitted_at": utc_now_iso(), "decision_history": []}
+        items.append(record); self._save(items); return record
+
+    def approve(self, production_id: str, reviewer: str = "owner", notes: str = "") -> dict[str, Any]:
+        items = self._load(); item = self._find(items, production_id)
+        reasons = blocking_reasons(item)
+        if reasons: raise ValueError(f"Approval blocked: {', '.join(reasons)}")
+        item.update({"status": "approved", "locked": True, "approved_at": utc_now_iso(), "approved_by": reviewer})
+        self._decision(item, "approve", reviewer, notes); self._save(items); return item
+
+    def reject(self, production_id: str, reviewer: str = "owner", reason: str = "") -> dict[str, Any]:
+        items = self._load(); item = self._find(items, production_id)
+        if item.get("status") not in {"ready_for_review", "qc_failed", "revision_requested", "approved"}: raise ValueError("Invalid rejection state.")
+        item.update({"status": "rejected", "locked": False})
+        self._decision(item, "reject", reviewer, reason); self._save(items); return item
+
+    def request_revision(self, production_id: str, reviewer: str = "owner", feedback: str = "") -> dict[str, Any]:
+        items = self._load(); item = self._find(items, production_id)
+        if item.get("status") not in {"ready_for_review", "qc_failed", "rejected", "revision_requested", "approved"}: raise ValueError("Invalid revision state.")
+        item.update({"status": "revision_requested", "locked": False})
+        decision = self._decision(item, "request_revision", reviewer, feedback)
+        self._append(self.revision_tasks_path, {"production_id": production_id, "feedback": feedback,
+            "status": "open", "created_at": decision["timestamp"], "created_by": reviewer})
+        self._save(items); return item

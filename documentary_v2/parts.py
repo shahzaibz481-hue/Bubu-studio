@@ -1,0 +1,49 @@
+"""Cut the finished documentary into six vertical clips, "Part 1/6" to "Part 6/6", for TikTok and Instagram.
+
+Cuts fall in the pauses between two sentences, so no word is cut. The clips use the film's own 3D picture
+and sound; only the layout, title and subtitles are drawn again for a phone screen.
+"""
+from __future__ import annotations
+
+import itertools
+import subprocess
+from pathlib import Path
+from typing import Any
+
+from documentary_v2 import standards as S
+
+
+def cut_points(v: dict[str, Any], n: int = S.CLIPS_PER_MAIN) -> list[float]:
+    """n + 1 times. Chooses the pauses that give the most even parts, preferring a new chapter."""
+    lines, total = v["lines"], v["duration"]; pauses = [(a["end"] + b["start"]) / 2 for a, b in zip(lines, lines[1:])]; chapters = set(v["chapter_starts"][1:]); cost = lambda t, want: abs(t - want) - (3 if any(abs(t - c) < 1.2 for c in chapters) else 0)
+    near = [sorted(pauses, key=lambda t, w=total * k / n: cost(t, w))[:4] for k in range(1, n)]; best = None
+    for pick in itertools.product(*near):
+        at = [0.0, *pick, total]; size = [b - a for a, b in zip(at, at[1:])]
+        if min(size) < S.CLIP_MIN_SECONDS + 1 or max(size) > S.CLIP_MAX_SECONDS - 1: continue
+        score = sum((x - total / n) ** 2 for x in size) + sum(20 * cost(t, total * k / n) for k, t in enumerate(pick, 1))
+        if best is None or score < best[0]: best = (score, at)
+    if best is None: raise RuntimeError("The documentary cannot be cut into six parts between sentences.")
+    return best[1]
+
+
+def clip_plan(v: dict[str, Any], a: float, b: float, k: int, n: int) -> dict[str, Any]:
+    """The same kind of plan as a whole video, with times counted from the start of the part."""
+    from documentary_v2 import storyboard as B
+    first, last = round(a * v["fps"]), round(b * v["fps"]) if k < n else v["frames"]; start = first / v["fps"]; lines = [{**x, "start": x["start"] - start, "end": x["end"] - start} for x in v["lines"] if a <= x["start"] < b]; w, h = map(int, S.RESOLUTION["clip"].split("x"))
+    cues = [c for x in lines for c in B.cue_times(x[B.CAPTION], x["start"], {"duration": x["end"] - x["start"], "marks": x.get("marks")}, "clip", x["ur"])]
+    return {"id": f"part-{k:02d}", "mode": "clip", "part": k, "parts": n, "width": w, "height": h, "fps": v["fps"], "first": first, "frames": last - first, "duration": (last - first) / v["fps"], "lines": lines, "cues": cues, "chapter_starts": [0.0], "chapter_titles": [""], "voice_engines": v["voice_engines"], "title": v["title"]}
+
+
+def build(v: dict[str, Any], picture: Path, sound: Path, voice: Path, out: Path, credit: str, fonts: Path) -> list[dict[str, Any]]:
+    """Make every part. Returns, for each, its plan and finished files."""
+    from documentary_v2 import graphics, storyboard as B
+    at = cut_points(v); n = len(at) - 1; made = []
+    for k, (a, b) in enumerate(zip(at, at[1:]), 1):
+        p = clip_plan(v, a, b, k, n); d = out / p["id"]; d.mkdir(parents=True, exist_ok=True); start, long = p["first"] / p["fps"], p["duration"]; video = d / f"{p['id']}.mp4"
+        B.write_ass(p, v["title"], credit, d / "captions.ass", badge=f"Part {k}/{n}"); subs = B.write_subtitles(p, d)
+        look = f"[0:v]trim=start_frame={p['first']}:end_frame={p['first'] + p['frames']},setpts=PTS-STARTPTS,split[a][b];[a]scale=108:192:force_original_aspect_ratio=increase,crop=108:192,gblur=sigma=6,eq=brightness=-0.10:saturation=1.2,scale=1080:1920:flags=bicubic[bg];[b]crop=1440:1080,scale=1080:810:flags=lanczos[fg];[bg][fg]overlay=0:540,ass={d / 'captions.ass'}:fontsdir={fonts}[v];[1:a]atrim={start:.4f}:{start + long:.4f},asetpts=PTS-STARTPTS,afade=t=in:d=0.12,afade=t=out:st={max(0, long - .25):.3f}:d=0.25[s]"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(picture), "-i", str(sound), "-filter_complex", look, "-map", "[v]", "-map", "[s]", "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-maxrate", "8M", "-bufsize", "12M", "-pix_fmt", "yuv420p", "-r", str(p["fps"]), "-frames:v", str(p["frames"]), "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-t", f"{long:.4f}", "-movflags", "+faststart", str(video)], check=True)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{start:.4f}", "-t", f"{long:.4f}", "-i", str(voice), str(d / "voice.wav")], check=True)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{start + long * .4:.2f}", "-i", str(picture), "-frames:v", "1", str(d / "still.png")], check=True)
+        made.append({"plan": p, "video": video, "thumb": graphics.make_thumbnail(d / "still.png", f"{v['title']} Part {k}/{n}", d / f"{p['id']}.jpg", portrait=True), "subs": subs, "voice": d / "voice.wav"})
+    return made
