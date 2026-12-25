@@ -1,0 +1,17 @@
+name: probe numbers
+on: { push: { branches: [claude/project-thread-kuaq56], paths: [.github/workflows/v2-num-probe.yml] } }
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python - <<'P'
+          import time; from documentary_v2 import knowledge as K, research as R
+          for t in ("Krakatoa","Mariana Trench","Lake Baikal","RMS Titanic","Great Pyramid of Giza","Mohenjo-daro","Toyota","Olympus Mons","K2","Burj Khalifa"):
+              a=time.time(); art=R.article(t); r=K.look_up(art); print("K",t,r,round(time.time()-a,1),"s")
+              if r["qid"] and not r["bars"]:
+                  try: print("   figures",K.figures(r["qid"]))
+                  except Exception as e: print("   ERR",repr(e))
+          P
