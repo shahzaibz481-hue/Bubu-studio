@@ -10,7 +10,8 @@ MAIN_MIN_SECONDS, MAIN_TARGET_SECONDS, MAIN_MAX_SECONDS = 180.0, 210.0, 240.0
 SHORT_MIN_SECONDS, SHORT_MAX_SECONDS = 30.0, 60.0
 MAX_FILE_SIZE_MB = 100.0
 FPS = 24
-RESOLUTION = {"main": "1920x1080", "short": "1080x1920"}
+SAMPLE_MIN_SECONDS, SAMPLE_MAX_SECONDS = 12.0, 18.0   # a style clip the owner approves before full production
+RESOLUTION = {"main": "1920x1080", "short": "1080x1920", "sample": "1920x1080"}
 SHORTS_PER_MAIN = 5
 WEEKLY_MAINS = 3
 REPO = "shahzaibz481-hue/Bubu-studio"
@@ -20,6 +21,8 @@ RELEASE_BASE = f"https://github.com/{REPO}/releases/download/"
 def duration_ok(mode: str, seconds: float) -> bool:
     if mode == "main":
         return MAIN_MIN_SECONDS <= seconds <= MAIN_MAX_SECONDS
+    if mode == "sample":
+        return SAMPLE_MIN_SECONDS <= seconds <= SAMPLE_MAX_SECONDS
     return mode == "short" and SHORT_MIN_SECONDS <= seconds <= SHORT_MAX_SECONDS
 
 

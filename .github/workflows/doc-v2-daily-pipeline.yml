@@ -121,7 +121,7 @@ jobs:
   resume:
     name: Continue after a failure
     needs: [plan, finish_main, finish_shorts]
-    if: ${{ !cancelled() && needs.plan.outputs.pid != '' && (needs.finish_main.result == 'failure' || needs.finish_shorts.result == 'failure') }}
+    if: ${{ !cancelled() && needs.plan.outputs.pid != '' && !startsWith(needs.plan.outputs.pid, 'style-sample') && (needs.finish_main.result == 'failure' || needs.finish_shorts.result == 'failure') }}
     runs-on: ubuntu-latest
     steps:
       # The planner stops a production after four attempts, so this cannot loop forever.

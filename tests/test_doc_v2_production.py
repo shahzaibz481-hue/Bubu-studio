@@ -78,6 +78,10 @@ class Autonomy(unittest.TestCase):
     def test_harmless_from_the_main_branch(self):
         with patch.dict(os.environ, {"GITHUB_ACTIONS": "true", "GITHUB_REF": "refs/heads/main"}), patch.object(A, "cmd_plan", side_effect=AssertionError): self.assertEqual(A.main(["."]), 0)
 
+    def test_full_production_waits_for_the_style_sample(self):
+        self.assertEqual(A.style_gate(self.d), ""); (self.d / "production_hold.json").write_text('{"hold": true}'); q = self.d / "review_queue.json"; self.assertTrue(A.style_gate(self.d))
+        for status, waits in (("ready_for_review", True), ("revision_requested", True), ("rejected", True), ("approved", False)): q.write_text(json.dumps([{"mode": "sample", "status": status}])); self.assertEqual(bool(A.style_gate(self.d)), waits, status)
+
     def test_stage_record_keeps_errors(self):
         with patch.object(A, "DATA", self.d): A.set_stage("p", "voice", "failed", error="no net", status="running"); A.set_stage("p", "voice", "done"); r = json.loads((self.d / "production_status.json").read_text())[0]
         self.assertEqual((r["stages"]["voice"]["status"], r["status"], r["log"][0]["error"]), ("done", "running", "no net"))

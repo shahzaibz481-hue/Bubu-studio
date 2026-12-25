@@ -8,11 +8,11 @@ from typing import Any, Callable
 from documentary_v2 import standards as S
 from documentary_v2.graphics import NASKH
 
-GAP = {"main": .36, "short": .20}
-LEAD, CHAPTER_GAP, TAIL = {"main": .7, "short": .12}, .75, {"main": 2.4, "short": .7}
-SAFE = {"main": (186.0, 234.0, 212.0), "short": (32.0, 57.5, 40.0)}   # low, high, aim
-WIDTH = {"main": 1500, "short": 860}
-SIZE = {"main": 58, "short": 74}
+GAP = {"main": .36, "short": .20, "sample": .36}
+LEAD, CHAPTER_GAP, TAIL = {"main": .7, "short": .12, "sample": .5}, .75, {"main": 2.4, "short": .7, "sample": 1.4}
+SAFE = {"main": (186.0, 234.0, 212.0), "short": (32.0, 57.5, 40.0), "sample": (12.5, 16.0, 14.5)}   # low, high, aim
+WIDTH = {"main": 1500, "short": 860, "sample": 1500}
+SIZE = {"main": 58, "short": 74, "sample": 58}
 
 
 def narrate(sections: list[dict[str, Any]], mode: str, folder: Path, say: Callable[..., dict[str, Any]]) -> dict[str, Any]:
@@ -31,7 +31,7 @@ def narrate(sections: list[dict[str, Any]], mode: str, folder: Path, say: Callab
 
 def split_caption(text: str, mode: str) -> list[str]:
     """Break a sentence into readable captions, preferring punctuation."""
-    limit = 11 if mode == "main" else 6; ws = text.split(); out: list[list[str]] = [[]]
+    limit = 6 if mode == "short" else 11; ws = text.split(); out: list[list[str]] = [[]]
     for i, w in enumerate(ws):
         out[-1].append(w); left = len(ws) - i - 1
         if left >= 3 and (len(out[-1]) >= limit or (w[-1] in "،:؟۔" and len(out[-1]) >= 4)): out.append([])
@@ -62,7 +62,7 @@ def layout(sections: list[dict[str, Any]], mode: str, voice: dict[str, Any], see
         for j, s in enumerate(c["shots"]):
             acc += s["weight"]; end = b if j == len(c["shots"]) - 1 else a + round((b - a) * acc / tw)
             shots.append({"id": f"{i + 1}-{j + 1}", "scene": s["scene"], "cam": s.get("cam", 0), "params": s.get("params") or {}, "frames": end - at, "seed": seed + i * 7 + j,
-                          **({"fade_in": .5 if i else .7} if j == 0 and mode == "main" else {}), **({"fade_out": .35} if j == len(c["shots"]) - 1 and mode == "main" and i < len(sections) - 1 else {}), **({"fade_out": 1.2} if mode == "main" and i == len(sections) - 1 and j == len(c["shots"]) - 1 else {})}); at = end
+                          **({"fade_in": .5 if i else .7} if j == 0 and mode != "short" else {}), **({"fade_out": .35} if j == len(c["shots"]) - 1 and mode == "main" and i < len(sections) - 1 else {}), **({"fade_out": 1.2 if mode == "main" else .6} if mode != "short" and i == len(sections) - 1 and j == len(c["shots"]) - 1 else {})}); at = end
     return {"mode": mode, "width": w, "height": h, "fps": S.FPS, "frames": frames, "duration": frames / S.FPS, "lines": lines, "cues": cues, "chapter_starts": starts, "chapter_titles": [c.get("title_ur", "") for c in sections], "shots": shots, "speech_rate": voice["rate"], "voice_engines": sorted({k["engine"] for c in voice["clips"] for k in c})}
 
 
@@ -92,9 +92,9 @@ def write_ass(plan: dict[str, Any], title: str, credit: str, out: Path) -> Path:
         end = c["end"] + .12; nxt = plan["cues"][i + 1]["start"] if i + 1 < len(plan["cues"]) else 1e9
         ev.append(f"Dialogue: 0,{t(c['start'])},{t(min(end, nxt))},Cap,,0,0,0,,{{\\fad(70,50)}}{one(c['text'])}")
     if short: ev.append(f"Dialogue: 1,{t(0)},{t(2.6)},Title,,0,0,0,,{{\\fad(0,250)}}" + rtl(wrap(title, font(84), 900, d)))
-    else:
+    elif m == "main":
         for i, (a, name) in enumerate(zip(plan["chapter_starts"], plan["chapter_titles"])):
             if i: ev.append(f"Dialogue: 1,{t(a + .35)},{t(a + 4.2)},Chap,,0,0,0,,{{\\fad(350,350)}}{name}")
         last = plan["lines"][-1]["end"]; ev.append(f"Dialogue: 1,{t(last + .25)},{t(plan['duration'] - .3)},Title,,0,0,0,,{{\\fad(300,400)}}" + rtl(wrap(title, font(92), 1500, d)))
-    ev.append(f"Dialogue: 1,{t(3 if short else 5)},{t(9 if short else 12)},Src,,0,0,0,,{{\\fad(300,300)}}{credit}")
+    ev.append(f"Dialogue: 1,{t(3 if short else 5)},{t(min(9 if short else 12, plan['duration'] - .5))},Src,,0,0,0,,{{\\fad(300,300)}}{credit}")
     out.write_text("\n".join(head + ev) + "\n", encoding="utf-8"); assert NASKH.exists(); return out

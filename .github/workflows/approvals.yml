@@ -9,6 +9,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  actions: write
 concurrency:
   group: doc-v2-review-decision
   cancel-in-progress: false
@@ -24,17 +25,24 @@ jobs:
         env:
           ACTOR: ${{ github.actor }}
           OWNER: ${{ github.repository_owner }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           # Re-applied on top of the newest state if a production saves at the same moment.
           for attempt in 1 2 3 4 5 6; do
             git fetch -q origin documentary-studio-v2 && git reset -q --hard origin/documentary-studio-v2
-            python3 -m documentary_v2.decisions --actor "$ACTOR" --owner "$OWNER"
+            python3 -m documentary_v2.decisions --actor "$ACTOR" --owner "$OWNER" | tee /tmp/decisions.txt
             git add -A data/doc_v2
             if git diff --cached --quiet; then echo "No decision waiting."; exit 0; fi
             git commit -q -m "review(doc-v2): record owner decision"
-            if git push -q origin HEAD:documentary-studio-v2; then exit 0; fi
+            if git push -q origin HEAD:documentary-studio-v2; then
+              # Approving the style sample restarts the full documentaries (they still wait for review).
+              if grep -q '"video": "style-sample' /tmp/decisions.txt && grep -q '"decision": "approve"' /tmp/decisions.txt && grep -q '"result": "recorded"' /tmp/decisions.txt; then
+                gh workflow run doc-v2-daily-pipeline.yml --repo "$GITHUB_REPOSITORY" --ref documentary-studio-v2
+              fi
+              exit 0
+            fi
             sleep $((attempt * 3))
           done
           exit 1

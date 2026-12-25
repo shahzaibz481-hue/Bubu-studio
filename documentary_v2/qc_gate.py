@@ -10,7 +10,7 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import urlparse
 
-from documentary_v2.standards import MAIN_MAX_SECONDS, MAIN_MIN_SECONDS, SHORT_MAX_SECONDS, SHORT_MIN_SECONDS
+from documentary_v2.standards import duration_ok, MAIN_MAX_SECONDS, MAIN_MIN_SECONDS, SHORT_MAX_SECONDS, SHORT_MIN_SECONDS
 
 TARGET_WIDTH, TARGET_HEIGHT, TARGET_FPS = 1920, 1080, 24.0
 MAX_FILE_SIZE_MB = 100.0
@@ -40,7 +40,7 @@ def probe_media(mp4_path: Path) -> dict[str, Any]:
 def run_qc_gate(mp4_path: Path, thumbnail_path: Path | None, subtitles: dict[str, Path],
     sources: list[dict[str, str]], seo_metadata: dict[str, Any], native_resolution: str,
     output_resolution: str = "1920x1080", *, measured: list[tuple[str, bool | None, str]] | None = None,
-    is_main_production: bool = True, voice_narrated: bool = True, music_present: bool = True,
+    is_main_production: bool = True, is_sample: bool = False, voice_narrated: bool = True, music_present: bool = True,
     translation_status: dict[str, str] | None = None, category_title: str = "",
     production_id: str = "", existing_production_ids: set[str] | None = None,
     render_engine: str = "unknown", data_graphics_present: bool = False,
@@ -60,7 +60,9 @@ def run_qc_gate(mp4_path: Path, thumbnail_path: Path | None, subtitles: dict[str
         streams, fmt = probe.get("streams", []), probe.get("format", {})
         try: duration = float(fmt.get("duration", 0.0))
         except (TypeError, ValueError): duration = 0.0
-        if is_main_production:
+        if is_sample:
+            checks.append(QCCheck("duration_sample_12_to_18_sec", duration_ok("sample", duration), f"Detected {duration:.2f}s; required 12-18s."))
+        elif is_main_production:
             ok = MIN_MAIN_DURATION_SEC <= duration <= MAX_MAIN_DURATION_SEC
             checks.append(QCCheck("duration_3_to_4_min", ok,
                 f"Detected {duration:.2f}s; required {MIN_MAIN_DURATION_SEC:.0f}-{MAX_MAIN_DURATION_SEC:.0f}s."))

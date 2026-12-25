@@ -1,0 +1,185 @@
+{
+ "id": "style-sample-1",
+ "title_en": "Style sample: Mohenjo-daro",
+ "title_ur": "نمونہ: موہن جو دڑو",
+ "category_slug": "history-civilizations",
+ "summary_en": "A short sample of the real 3D, voice, subtitles and music. Approve it to restart the full documentaries in this style.",
+ "keywords": [
+  "Mohenjo-daro",
+  "موہن جو دڑو",
+  "Indus Valley",
+  "وادی سندھ",
+  "Great Bath",
+  "Pakistan History",
+  "Ancient Engineering"
+ ],
+ "sources": [
+  {
+   "id": "unesco",
+   "title": "UNESCO World Heritage: Archaeological Ruins at Moenjodaro",
+   "url": "https://whc.unesco.org/en/list/138/"
+  },
+  {
+   "id": "natgeo",
+   "title": "National Geographic: Mohenjo Daro",
+   "url": "https://www.nationalgeographic.com/history/article/mohenjo-daro"
+  },
+  {
+   "id": "wiki",
+   "title": "Wikipedia: Mohenjo-daro",
+   "url": "https://en.wikipedia.org/wiki/Mohenjo-daro"
+  },
+  {
+   "id": "bath",
+   "title": "Wikipedia: Great Bath (citing J. M. Kenoyer)",
+   "url": "https://en.wikipedia.org/wiki/Great_Bath"
+  }
+ ],
+ "facts": [
+  {
+   "claim": "Built around 2500 BCE",
+   "sources": [
+    "wiki",
+    "natgeo"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "At least 40,000 residents",
+   "sources": [
+    "wiki"
+   ],
+   "status": "estimate"
+  },
+  {
+   "claim": "More than 700 wells, about one for every three houses",
+   "sources": [
+    "wiki"
+   ],
+   "status": "estimate"
+  },
+  {
+   "claim": "Nearly every house had a bathing area and drainage",
+   "sources": [
+    "natgeo"
+   ],
+   "status": "established"
+  }
+ ],
+ "origin": "curated",
+ "shorts": [],
+ "chapters": [
+  {
+   "key": "sample",
+   "title_ur": "نمونہ",
+   "sources": [
+    "unesco",
+    "natgeo",
+    "wiki",
+    "bath"
+   ],
+   "lines": [
+    {
+     "ur": "ذرا تصور کیجیے، ساڑھے چار ہزار سال پہلے کا ایک شہر، جہاں تقریباً ہر گھر میں نہانے کی جگہ موجود تھی۔",
+     "en": "Imagine a city four and a half thousand years ago where nearly every house had a place to bathe.",
+     "hi": "ज़रा सोचिए, साढ़े चार हज़ार साल पहले का एक शहर, जहाँ लगभग हर घर में नहाने की जगह मौजूद थी।"
+    },
+    {
+     "ur": "گلیوں کے نیچے ڈھکی ہوئی نالیاں بہتی تھیں، اور شہر میں سینکڑوں کنویں تھے۔",
+     "en": "Covered drains ran along the streets, and the city had hundreds of wells.",
+     "hi": "गलियों के नीचे ढकी हुई नालियाँ बहती थीं, और शहर में सैकड़ों कुएँ थे।"
+    },
+    {
+     "ur": "یہ ہے موہن جو دڑو۔",
+     "en": "This is Mohenjo-daro.",
+     "hi": "यह है मोहनजो-दड़ो।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "ancient_city",
+     "cam": 0,
+     "weight": 3.9,
+     "params": {}
+    },
+    {
+     "scene": "great_bath",
+     "cam": 1,
+     "weight": 3.2,
+     "params": {}
+    },
+    {
+     "scene": "drain",
+     "cam": 0,
+     "weight": 4.5,
+     "params": {}
+    },
+    {
+     "scene": "map3d",
+     "cam": 0,
+     "weight": 3.1,
+     "params": {
+      "center": [
+       27.6,
+       70.6
+      ],
+      "span": 21,
+      "highlight": [
+       "Pakistan"
+      ],
+      "rivers": [
+       [
+        [
+         34.0,
+         72.3
+        ],
+        [
+         32.0,
+         71.2
+        ],
+        [
+         29.0,
+         70.6
+        ],
+        [
+         27.7,
+         68.7
+        ],
+        [
+         26.4,
+         68.0
+        ],
+        [
+         25.4,
+         68.3
+        ],
+        [
+         24.1,
+         67.6
+        ]
+       ]
+      ],
+      "markers": [
+       {
+        "label": "موہن جو دڑو",
+        "lat": 27.33,
+        "lon": 68.14,
+        "main": true
+       },
+       {
+        "label": "ہڑپہ",
+        "lat": 30.63,
+        "lon": 72.86
+       },
+       {
+        "label": "دھولاویرا",
+        "lat": 23.89,
+        "lon": 70.21
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

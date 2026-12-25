@@ -18,7 +18,7 @@ SRC = [{"title": "NASA", "url": "https://www.nasa.gov/x"}, {"title": "Wikipedia"
 
 
 def video(mode: str = "main", **change):
-    return {"production_id": "doc2-test", "title": "T", "mode": mode, "status": "ready_for_review", "duration_seconds": 210 if mode == "main" else 40, "size_mb": 60, "output_resolution": "1920x1080" if mode == "main" else "1080x1920",
+    return {"production_id": "doc2-test", "title": "T", "mode": mode, "status": "ready_for_review", "duration_seconds": 210 if mode == "main" else 40, "size_mb": 60, "output_resolution": "1080x1920" if mode == "short" else "1920x1080",
             "render_engine": "blender_3d", "video_url": "https://github.com/x/y.mp4", "sources": SRC, "qc_passed": True, "qc": {"qc_passed": True, "cinematic_3d_verified": True, "data_graphics_present": True, "checks": []}, **change}
 
 
@@ -26,7 +26,7 @@ CASES = [(video(duration_seconds=d), ok) for d, ok in ((179, 0), (180, 1), (210,
     (video("short", output_resolution="1920x1080"), 0), (video(output_resolution="1280x720"), 0), (video(output_resolution="1080x1920"), 0), (video(video_url=""), 0), (video(video_url=None), 0), (video(size_mb=0), 0), (video(size_mb=101), 0),
     (video(qc_passed=False), 0), (video(qc={}), 0), (video(qc={"qc_passed": True, "cinematic_3d_verified": True, "data_graphics_present": True, "checks": [{"name": "x", "passed": False, "severity": "error"}]}), 0), (video(qc={"qc_passed": True, "cinematic_3d_verified": True, "data_graphics_present": True, "checks": [{"name": "x", "passed": False, "severity": "warning"}]}), 1),
     (video(sources=[]), 0), (video(sources=SRC[:1]), 0), (video("short", sources=SRC[:1]), 1), (video(render_engine="matplotlib_2d_fallback"), 0), (video(qc={"qc_passed": True, "data_graphics_present": True}), 0), (video(qc={"qc_passed": True, "cinematic_3d_verified": True}), 0),
-    (video(status="qc_failed"), 0), (video(status="rejected"), 0), (video(status="revision_requested"), 0), (video(status="approved"), 0), (video(is_test_only=True), 0), (video(mode="pilot"), 0)]
+    (video(status="qc_failed"), 0), (video(status="rejected"), 0), (video(status="revision_requested"), 0), (video(status="approved"), 0), (video(is_test_only=True), 0), (video(mode="pilot"), 0), (video(mode="sample", duration_seconds=14.7), 1), (video(mode="sample", duration_seconds=11), 0), (video(mode="sample", duration_seconds=19), 0)]
 
 
 class Rules(unittest.TestCase):

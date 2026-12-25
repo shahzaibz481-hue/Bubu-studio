@@ -167,14 +167,34 @@ def storyboard_all(pack: dict[str, Any], folder: Path, say: Callable[..., dict[s
 def make_chunks(videos: list[dict[str, Any]], size: int = CHUNK_FRAMES) -> list[dict[str, Any]]:
     out = []
     for v in videos:
-        n = max(1, round(v["frames"] / size)); out += [{"id": len(out) + i, "video": v["id"], "shard": i, "shards": n, "group": "main" if v["mode"] == "main" else "shorts"} for i in range(n)]
+        n = max(1, round(v["frames"] / size)); out += [{"id": len(out) + i, "video": v["id"], "shard": i, "shards": n, "group": "shorts" if v["mode"] == "short" else "main"} for i in range(n)]
     return out
+
+
+def cmd_sample(a: argparse.Namespace) -> int:
+    """A 12-18 second clip made exactly like the full films, for the owner to approve the style."""
+    from documentary_v2 import storyboard as B, voice
+    pack = load(DATA / "samples" / f"{a.pack}.json", None); work = Path(a.work); bundle = work / "bundle"; pid = f"{a.pack}-{datetime.now(timezone.utc):%Y%m%d%H%M}"
+    v = B.layout(pack["chapters"], "sample", B.narrate(pack["chapters"], "sample", bundle / "audio" / "sample", voice.say), seed=11); v.update(id="sample", title_ur=pack["title_ur"]); prod = {"production_id": pid, "sample": True, "pack": pack, "videos": [v], "chunks": make_chunks([v], 20)}; atomic_write_json(bundle / "production.json", prod); print(f"[sample] {v['duration']:.1f}s, {v['frames']} frames")
+    if in_actions():
+        with tarfile.open(work / "bundle.tar.gz", "w:gz") as t: t.add(bundle, "bundle")
+        ensure_release(work_tag(pid), "Work in progress: style sample", "Temporary render checkpoints. Removed automatically."); upload(work_tag(pid), work / "bundle.tar.gz")
+    return output(pid=pid, chunks_main=[c["id"] for c in prod["chunks"]], chunks_shorts=[])
+
+
+def style_gate(data: Path) -> str:
+    """Full production waits while the newest style sample is not approved. Returns the reason, or ''."""
+    if (hold := load(data / "production_hold.json", {})).get("hold") is not True: return ""
+    last = next((r for r in reversed(load(data / "review_queue.json", [])) if r.get("mode") == "sample"), None)
+    return "" if last and last["status"] == "approved" else hold.get("reason", "waiting for the owner to approve the style sample")
 
 
 def cmd_plan(a: argparse.Namespace) -> int:
     from documentary_v2 import voice
+    if a.pack.startswith("style-sample"): return cmd_sample(a)
+    if reason := style_gate(DATA): print(f"[plan] on hold: {reason}"); return output(chunks_main=[], chunks_shorts=[], pid="")
     now, work = datetime.now(timezone.utc), Path(a.work); pid = pack = None; feedback = None
-    status = load(DATA / "production_status.json", []); live = next((r for r in status if r["status"] == "running" and a.pack in ("", r.get("pack_id"))), None)
+    status = load(DATA / "production_status.json", []); live = next((r for r in status if r["status"] in ("running", "paused") and a.pack in ("", r.get("pack_id"))), None)
     if live and live["attempts"] >= MAX_ATTEMPTS:
         with_state(lambda: set_stage(live["production_id"], "review", "failed", status="failed", error=f"stopped after {MAX_ATTEMPTS} attempts"), "doc-v2: stop production after repeated failures"); live = None
     if live: pid = live["production_id"]; pack = load(DATA / "packs" / f"{live['pack_id']}.json", None); print(f"[plan] resuming {pid}")
@@ -255,7 +275,7 @@ def assemble(prod: dict[str, Any], v: dict[str, Any], work: Path, out: Path) -> 
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(out / "list.txt"), "-c", "copy", str(picture)], check=True)
     audio = work / "bundle" / "audio" / v["id"]; sound_mix.voice_track([(x["start"], audio / x["wav"]) for x in v["lines"]], v["duration"], out / "voice.wav"); at, cuts, amb = 0, [], []
     for s in v["shots"]: cuts.append(at / v["fps"]); amb.append((at / v["fps"], (at + s["frames"]) / v["fps"], s["scene"])); at += s["frames"]
-    sound_mix.write_wav(out / "music.wav", sound_mix.score(v["duration"], pack["category_slug"], cuts[1:], v["chapter_starts"][1:], amb, 1.0 if v["mode"] == "main" else 2.0)); sound_mix.mix(out / "voice.wav", out / "music.wav", out / "mix.wav")
+    sound_mix.write_wav(out / "music.wav", sound_mix.score(v["duration"], pack["category_slug"], cuts[1:], v["chapter_starts"][1:], amb, 2.0 if v["mode"] == "short" else 1.0)); sound_mix.mix(out / "voice.wav", out / "music.wav", out / "mix.wav")
     sec = pack["shorts"][int(v["id"][-2:]) - 1] if v["mode"] == "short" else None; used = [s for s in pack["sources"] if sec is None or s["id"] in sec["sources"]]
     storyboard.write_ass(v, v["title_ur"], "ماخذ: " + " · ".join(s["title"].split(":")[0] for s in used[:3]), out / "captions.ass"); subs = storyboard.write_subtitles(v, out); video = out / f"{v['id']}.mp4"; rate = f"{min(6000, int(92 * 8192 / v['duration'] - 200))}k"   # always below the 100 MB limit
     fonts = str(graphics.ASSETS).replace(":", r"\:"); subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(picture), "-i", str(out / "mix.wav"), "-vf", f"ass={out / 'captions.ass'}:fontsdir={fonts}", "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-maxrate", rate, "-bufsize", "8M", "-pix_fmt", "yuv420p", "-r", str(v["fps"]), "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-t", f"{v['duration']:.3f}", "-movflags", "+faststart", str(video)], check=True)
@@ -270,9 +290,9 @@ def check(prod: dict[str, Any], v: dict[str, Any], r: dict[str, Any], seo: dict[
     a = M.analyse(r["video"], v["fps"]); main = v["mode"] == "main"; sync = M.caption_sync(r["voice"], v["cues"]); clear = M.narration_clarity(r["voice"], " ".join(x["ur"] for x in v["lines"])); looks = M.scene_changes(r["video"]); real = [m for m in r["render"] if m.get("engine") == "CYCLES" and str(m.get("blender", "")).startswith("5.")]; shown = sorted({s["scene"] for s in v["shots"]} & packs.DATA_SCENES)
     measured = [("no_corrupted_frames", not a["decode_errors"] and abs(a["frames"] - a["expected_frames"]) <= 2, f"{a['frames']} of {a['expected_frames']} frames decode cleanly" if not a["decode_errors"] else a["decode_errors"][0]),
         ("no_black_screens", not a["black"], "No black screen of half a second or more" if not a["black"] else f"Black for {max(a['black']):.1f}s"), ("animation_and_movement", not a["freeze"], "Picture never stands still for 2.5s" if not a["freeze"] else f"Frozen for {max(a['freeze']):.1f}s"),
-        ("visual_variety", looks >= (12 if main else 3), f"{looks} clearly different pictures"), ("audio_video_sync", a["av_gap"] <= .15, f"Sound and picture lengths differ by {a['av_gap']:.2f}s"), ("no_silent_gaps", not a["silence"], "No silent gaps" if not a["silence"] else f"Silent for {max(a['silence']):.1f}s"),
+        ("visual_variety", looks >= {"main": 12, "short": 3, "sample": 3}[v["mode"]], f"{looks} clearly different pictures"), ("audio_video_sync", a["av_gap"] <= .15, f"Sound and picture lengths differ by {a['av_gap']:.2f}s"), ("no_silent_gaps", not a["silence"], "No silent gaps" if not a["silence"] else f"Silent for {max(a['silence']):.1f}s"),
         ("loudness", -18 <= a["lufs"] <= -12, f"{a['lufs']:.1f} LUFS"), ("caption_sync", *sync), ("narration_clarity", *clear)]
-    return run_qc_gate(r["video"], r["thumb"], r["subs"], r["sources"], seo, S.RESOLUTION[v["mode"]], S.RESOLUTION[v["mode"]], measured=measured, is_main_production=main, voice_narrated=sync[0], music_present=a["lufs"] > -40, translation_status={k: "ok" if all(x.get(k) for x in v["lines"]) else "incomplete" for k in ("ur", "en", "hi")}, category_title=category, production_id=prod["production_id"], render_engine="blender_3d" if len(real) == len(r["render"]) else "unverified", data_graphics_present=bool(shown), cinematic_3d_verified=len(real) == len(r["render"]), blender_chapters_rendered=len(v["shots"]) if len(real) == len(r["render"]) else 0, total_chapters=len(v["shots"]))
+    return run_qc_gate(r["video"], r["thumb"], r["subs"], r["sources"], seo, S.RESOLUTION[v["mode"]], S.RESOLUTION[v["mode"]], measured=measured, is_main_production=v["mode"] != "short", is_sample=v["mode"] == "sample", voice_narrated=sync[0], music_present=a["lufs"] > -40, translation_status={k: "ok" if all(x.get(k) for x in v["lines"]) else "incomplete" for k in ("ur", "en", "hi")}, category_title=category, production_id=prod["production_id"], render_engine="blender_3d" if len(real) == len(r["render"]) else "unverified", data_graphics_present=bool(shown), cinematic_3d_verified=len(real) == len(r["render"]), blender_chapters_rendered=len(v["shots"]) if len(real) == len(r["render"]) else 0, total_chapters=len(v["shots"]))
 
 
 def verify_url(url: str, size: int) -> None:
@@ -288,7 +308,7 @@ def verify_url(url: str, size: int) -> None:
 
 
 def record_for(prod: dict[str, Any], v: dict[str, Any], r: dict[str, Any], qc: dict[str, Any], seo: dict[str, Any], category: str, base: str) -> dict[str, Any]:
-    pack, main = prod["pack"], v["mode"] == "main"; pid = prod["production_id"]; ids = {s["id"] for s in r["sources"]}
+    pack, main = prod["pack"], v["mode"] != "short"; pid = prod["production_id"]; ids = {s["id"] for s in r["sources"]}
     return {"production_id": pid if main else f"{pid}-{v['id']}", "main_production_id": pid, "pack_id": pack["id"], "mode": v["mode"], "title": pack["title_en"] if main else r["section"]["title_en"], "title_ur": v["title_ur"], "summary": pack["summary_en"], "language": "Urdu", "category": category, "category_slug": pack["category_slug"],
         "duration_seconds": qc["duration_seconds"], "size_mb": round(r["video"].stat().st_size / 1048576, 2), "output_resolution": S.RESOLUTION[v["mode"]], "native_resolution": S.RESOLUTION[v["mode"]], "fps": v["fps"], "render_engine": qc["render_engine"], "render_evidence": {"software": f"Blender {r['render'][0].get('blender')}", "frames": v["frames"], "machine_minutes": round(sum(m["seconds"] for m in r["render"]) / 60)},
         "video_path": f"data/doc_v2/runs/{pid}/{r['video'].name}", "video_url": base + r["video"].name, "thumbnail_url": base + r["thumb"].name, "subtitle_urls": {k: f"{RAW}{SUBS}/{pid}/{v['id']}_{p.name}" for k, p in r["subs"].items()}, "audio": {"engine": ", ".join(v["voice_engines"]), "voice_narrated": True}, "sources": r["sources"], "facts": [f for f in pack["facts"] if ids & set(f["sources"])],
@@ -296,7 +316,7 @@ def record_for(prod: dict[str, Any], v: dict[str, Any], r: dict[str, Any], qc: d
 
 
 def cmd_finish(a: argparse.Namespace) -> int:
-    work = Path(a.work); pid = a.pid; prod = fetch_bundle(pid, work); group = a.group; videos = [v for v in prod["videos"] if (v["mode"] == "main") == (group == "main")]; category = get_category_title_for_slug(prod["pack"]["category_slug"], "Documentary"); tag = f"doc-v2-{pid}"; base = f"{S.RELEASE_BASE}{tag}/"; stage = "assembly"; records, failures = [], []
+    work = Path(a.work); pid = a.pid; prod = fetch_bundle(pid, work); group = a.group; videos = [v for v in prod["videos"] if (v["mode"] != "short") == (group == "main")]; category = get_category_title_for_slug(prod["pack"]["category_slug"], "Documentary"); tag = f"doc-v2-{pid}"; base = f"{S.RELEASE_BASE}{tag}/"; stage = "assembly"; records, failures = [], []
     try:
         if in_actions(): download(work_tag(pid), "part_*", work)
         if in_actions(): ensure_release(tag, prod["pack"]["title_en"], "Review copy from Documentary Studio V2. Not published on any social platform.")
@@ -309,11 +329,20 @@ def cmd_finish(a: argparse.Namespace) -> int:
             if in_actions(): upload(tag, r["video"], r["thumb"], *named); verify_url(base + r["video"].name, r["video"].stat().st_size)
             records.append(record_for(prod, v, r, qc, seo, category, base))
     except Exception as exc:
-        with_state(lambda e=exc, s=stage: set_stage(pid, s, "failed", error=e), f"doc-v2: {stage} failed {pid}"); raise
-    def deliver() -> None:
+        if not prod.get("sample"): with_state(lambda e=exc, s=stage: set_stage(pid, s, "failed", error=e), f"doc-v2: {stage} failed {pid}"); raise
+    def deliver_sample() -> None:
+        copy_subtitles()
+        for x in records: ApprovalManager(DATA / "review_queue.json").submit_for_review(x)
+    def copy_subtitles() -> None:
         folder = Path(SUBS) / pid; folder.mkdir(parents=True, exist_ok=True)
         for x in records:
             for u in x["subtitle_urls"].values(): name = u.rsplit("/", 1)[1]; shutil.copy(work / "out" / name.split("_")[0] / name, folder / name)
+    if prod.get("sample"):
+        if records: with_state(deliver_sample, f"doc-v2: style sample {pid} ready for review")
+        if in_actions() and not failures: gh("release", "delete", work_tag(pid), "--repo", S.REPO, "--yes", "--cleanup-tag", check=False)
+        return 1 if failures else 0
+    def deliver() -> None:
+        copy_subtitles()
         mgr = ApprovalManager(DATA / "review_queue.json"); have = {x["production_id"] for x in load(DATA / "review_queue.json", [])}
         for x in records:
             if x["production_id"] not in have: mgr.submit_for_review(x)

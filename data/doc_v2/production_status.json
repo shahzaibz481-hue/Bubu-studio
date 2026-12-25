@@ -2,8 +2,8 @@
   {
     "production_id": "doc2-20261225-history-civi-8196644c",
     "started_at": "2026-12-25T13:52:35.039321+00:00",
-    "status": "running",
-    "attempts": 2,
+    "status": "paused",
+    "attempts": 0,
     "stages": {
       "research": {
         "status": "done",
@@ -47,8 +47,8 @@
   {
     "production_id": "doc2-20261225-science-univ-b2f5ee36",
     "started_at": "2026-12-25T13:56:18.072682+00:00",
-    "status": "running",
-    "attempts": 1,
+    "status": "paused",
+    "attempts": 0,
     "stages": {
       "research": {
         "status": "done",
