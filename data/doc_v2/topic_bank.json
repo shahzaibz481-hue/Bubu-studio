@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25T20:08:44.914968+00:00",
+  "updated": "2026-12-25T20:23:07.422304+00:00",
   "topics": {
     "history-civilizations": [
       {
@@ -3176,13 +3176,2122 @@
         "languages": 16
       }
     ],
-    "science-universe": [],
+    "science-universe": [
+      {
+        "title": "France",
+        "about": "Country primarily in Western Europe",
+        "kind": "Planets of the Solar System",
+        "readers": 216039,
+        "languages": 337
+      },
+      {
+        "title": "Earth",
+        "about": "Third planet from the Sun",
+        "kind": "Planets of the Solar System",
+        "readers": 196942,
+        "languages": 318
+      },
+      {
+        "title": "California",
+        "about": "U.S. state",
+        "kind": "Planets of the Solar System",
+        "readers": 176843,
+        "languages": 234
+      },
+      {
+        "title": "U.S. state",
+        "about": "Constituent polity of the United States",
+        "kind": "Planets of the Solar System",
+        "readers": 159213,
+        "languages": 124
+      },
+      {
+        "title": "England",
+        "about": "Country within the United Kingdom",
+        "kind": "Planets of the Solar System",
+        "readers": 149842,
+        "languages": 256
+      },
+      {
+        "title": "Black hole",
+        "about": "Compact astronomical body",
+        "kind": "Black holes",
+        "readers": 116255,
+        "languages": 187
+      },
+      {
+        "title": "Scotland",
+        "about": "Country within the United Kingdom",
+        "kind": "Planets of the Solar System",
+        "readers": 107800,
+        "languages": 226
+      },
+      {
+        "title": "Jupiter",
+        "about": "Fifth planet from the Sun",
+        "kind": "Planets of the Solar System",
+        "readers": 104602,
+        "languages": 244
+      },
+      {
+        "title": "Area 51",
+        "about": "U.S. Air Force facility in Nevada, U.S.",
+        "kind": "Atmospheric optical phenomena",
+        "readers": 102170,
+        "languages": 65
+      },
+      {
+        "title": "Ireland",
+        "about": "Island in the North Atlantic Ocean",
+        "kind": "Planets of the Solar System",
+        "readers": 101552,
+        "languages": 153
+      },
+      {
+        "title": "Pennsylvania",
+        "about": "U.S. state",
+        "kind": "Planets of the Solar System",
+        "readers": 95828,
+        "languages": 201
+      },
+      {
+        "title": "Voyager 1",
+        "about": "NASA space probe launched in 1977",
+        "kind": "Missions to Jupiter",
+        "readers": 95555,
+        "languages": 99
+      },
+      {
+        "title": "El Niño–Southern Oscillation",
+        "about": "Global climate phenomenon",
+        "kind": "Weather hazards",
+        "readers": 93606,
+        "languages": 42
+      },
+      {
+        "title": "Wales",
+        "about": "Country within the United Kingdom",
+        "kind": "Planets of the Solar System",
+        "readers": 86989,
+        "languages": 215
+      },
+      {
+        "title": "Mars",
+        "about": "Fourth planet from the Sun",
+        "kind": "Planets of the Solar System",
+        "readers": 84096,
+        "languages": 257
+      },
+      {
+        "title": "Milky Way",
+        "about": "Galaxy containing the Solar System",
+        "kind": "Galaxies",
+        "readers": 81519,
+        "languages": 198
+      },
+      {
+        "title": "Saturn",
+        "about": "Sixth planet from the Sun",
+        "kind": "Planets of the Solar System",
+        "readers": 74563,
+        "languages": 240
+      },
+      {
+        "title": "Space Shuttle Challenger disaster",
+        "about": "1986 American crewed rocket launch accident",
+        "kind": "Space Shuttle program",
+        "readers": 68726,
+        "languages": 49
+      },
+      {
+        "title": "Pluto",
+        "about": "Largest dwarf planet in the Solar System",
+        "kind": "Dwarf planets",
+        "readers": 68606,
+        "languages": 206
+      },
+      {
+        "title": "Illinois",
+        "about": "U.S. state",
+        "kind": "Planets of the Solar System",
+        "readers": 67299,
+        "languages": 204
+      },
+      {
+        "title": "Mercury (planet)",
+        "about": "First planet from the Sun",
+        "kind": "Planets of the Solar System",
+        "readers": 66953,
+        "languages": 249
+      },
+      {
+        "title": "International Space Station",
+        "about": "Modular space station in low Earth orbit",
+        "kind": "Space stations",
+        "readers": 65855,
+        "languages": 122
+      },
+      {
+        "title": "Neptune",
+        "about": "Eighth planet from the Sun",
+        "kind": "Planets of the Solar System",
+        "readers": 63305,
+        "languages": 237
+      },
+      {
+        "title": "Apollo program",
+        "about": "1961–1972 American crewed lunar exploration program",
+        "kind": "Human spaceflight programs",
+        "readers": 60182,
+        "languages": 96
+      },
+      {
+        "title": "Aurora",
+        "about": "Atmospheric effect caused by the solar wind",
+        "kind": "Atmospheric optical phenomena",
+        "readers": 59822,
+        "languages": 105
+      },
+      {
+        "title": "Tiangong space station",
+        "about": "Chinese modular space station (since 2021)",
+        "kind": "Space stations",
+        "readers": 54108,
+        "languages": 53
+      },
+      {
+        "title": "Andromeda Galaxy",
+        "about": "Barred spiral galaxy in the Local Group",
+        "kind": "Galaxies",
+        "readers": 52596,
+        "languages": 109
+      },
+      {
+        "title": "Uranus",
+        "about": "Seventh planet from the Sun",
+        "kind": "Planets of the Solar System",
+        "readers": 52182,
+        "languages": 242
+      },
+      {
+        "title": "Mars Reconnaissance Orbiter",
+        "about": "NASA spacecraft active since 2005",
+        "kind": "Missions to Mars",
+        "readers": 51763,
+        "languages": 53
+      },
+      {
+        "title": "Sirius",
+        "about": "Brightest star in Earth's night sky",
+        "kind": "Space telescopes",
+        "readers": 50949,
+        "languages": 99
+      },
+      {
+        "title": "BepiColombo",
+        "about": "ESA/JAXA mission to study Mercury in orbit (since 2018)",
+        "kind": "Missions to Venus",
+        "readers": 50697,
+        "languages": 43
+      },
+      {
+        "title": "Space Shuttle Columbia disaster",
+        "about": "2003 American crewed spaceflight accident",
+        "kind": "Space Shuttle program",
+        "readers": 50487,
+        "languages": 39
+      },
+      {
+        "title": "Apollo 13",
+        "about": "Aborted Moon landing mission in the Apollo program",
+        "kind": "Missions to the Moon",
+        "readers": 47384,
+        "languages": 64
+      },
+      {
+        "title": "Halley's Comet",
+        "about": "Periodic comet",
+        "kind": "Comets",
+        "readers": 45832,
+        "languages": 100
+      },
+      {
+        "title": "Titan (moon)",
+        "about": "Largest moon of Saturn",
+        "kind": "Moons of Saturn",
+        "readers": 44094,
+        "languages": 114
+      },
+      {
+        "title": "Betelgeuse",
+        "about": "Red supergiant star in the constellation Orion",
+        "kind": "Space telescopes",
+        "readers": 42765,
+        "languages": 90
+      },
+      {
+        "title": "James Webb Space Telescope",
+        "about": "NASA/ESA/CSA infrared space telescope launched in 2021",
+        "kind": "Space telescopes",
+        "readers": 41968,
+        "languages": 101
+      },
+      {
+        "title": "Space opera",
+        "about": "Subgenre of science fiction and science fantasy",
+        "kind": "Galaxies",
+        "readers": 39326,
+        "languages": 47
+      },
+      {
+        "title": "Universe",
+        "about": "Everything in space and time",
+        "kind": "Physical cosmology",
+        "readers": 39213,
+        "languages": 201
+      },
+      {
+        "title": "Proxima Centauri",
+        "about": "Nearest star to the Solar System",
+        "kind": "Space telescopes",
+        "readers": 38829,
+        "languages": 88
+      },
+      {
+        "title": "Sagittarius A*",
+        "about": "Supermassive black hole at the center of the Milky Way",
+        "kind": "Supermassive black holes",
+        "readers": 38692,
+        "languages": 57
+      },
+      {
+        "title": "Hubble Space Telescope",
+        "about": "NASA/ESA space telescope launched in 1990",
+        "kind": "Space telescopes",
+        "readers": 37925,
+        "languages": 109
+      },
+      {
+        "title": "Ceres (dwarf planet)",
+        "about": "Dwarf planet in the asteroid belt",
+        "kind": "Dwarf planets",
+        "readers": 37503,
+        "languages": 140
+      },
+      {
+        "title": "Voyager Golden Record",
+        "about": "Two phonograph records aboard NASA's Voyager spacecraft",
+        "kind": "Missions to Jupiter",
+        "readers": 37109,
+        "languages": 51
+      },
+      {
+        "title": "Tornado",
+        "about": "Violently rotating column of air",
+        "kind": "Weather hazards",
+        "readers": 36740,
+        "languages": 157
+      },
+      {
+        "title": "Galaxy",
+        "about": "System of stars and interstellar matter",
+        "kind": "Galaxies",
+        "readers": 36422,
+        "languages": 186
+      },
+      {
+        "title": "Europa (moon)",
+        "about": "Smallest Galilean moon of Jupiter",
+        "kind": "Moons of Jupiter",
+        "readers": 36030,
+        "languages": 108
+      },
+      {
+        "title": "Alpha Centauri",
+        "about": "Star system in the Centaurus constellation",
+        "kind": "Space telescopes",
+        "readers": 35759,
+        "languages": 91
+      },
+      {
+        "title": "Sailor Moon",
+        "about": "Japanese manga series by Naoko Takeuchi",
+        "kind": "Galaxies",
+        "readers": 35034,
+        "languages": 55
+      },
+      {
+        "title": "Wormhole",
+        "about": "Hypothetical topological feature of spacetime",
+        "kind": "Black holes",
+        "readers": 34139,
+        "languages": 71
+      },
+      {
+        "title": "Space Shuttle",
+        "about": "Partially reusable launch system and space plane",
+        "kind": "Space Shuttle program",
+        "readers": 32811,
+        "languages": 99
+      },
+      {
+        "title": "Moa",
+        "about": "Extinct order of birds",
+        "kind": "Extinction events",
+        "readers": 32605,
+        "languages": 70
+      },
+      {
+        "title": "Moons of Jupiter",
+        "about": "Natural satellites of the planet Jupiter",
+        "kind": "Moons of Jupiter",
+        "readers": 31095,
+        "languages": 89
+      },
+      {
+        "title": "Supernova",
+        "about": "Astrophysical phenomenon",
+        "kind": "Supernovae",
+        "readers": 31020,
+        "languages": 105
+      },
+      {
+        "title": "Ganymede (moon)",
+        "about": "Largest moon of Jupiter",
+        "kind": "Moons of Jupiter",
+        "readers": 30548,
+        "languages": 110
+      },
+      {
+        "title": "Polaris",
+        "about": "Northern pole-star; brightest star in Ursa Minor",
+        "kind": "Space telescopes",
+        "readers": 30531,
+        "languages": 96
+      },
+      {
+        "title": "Quark",
+        "about": "Elementary particle, fundamental constituent of matter",
+        "kind": "Elementary particles",
+        "readers": 30021,
+        "languages": 105
+      },
+      {
+        "title": "2001 Mars Odyssey",
+        "about": "NASA orbiter for geology and hydrology",
+        "kind": "Missions to Mars",
+        "readers": 29561,
+        "languages": 49
+      },
+      {
+        "title": "Voyager 2",
+        "about": "NASA space probe launched in 1977",
+        "kind": "Missions to Jupiter",
+        "readers": 29357,
+        "languages": 91
+      },
+      {
+        "title": "Higgs boson",
+        "about": "Elementary particle involved with rest mass",
+        "kind": "Elementary particles",
+        "readers": 29334,
+        "languages": 91
+      },
+      {
+        "title": "Apollo 1",
+        "about": "Planned United States spaceflight (1967)",
+        "kind": "Apollo program missions",
+        "readers": 28698,
+        "languages": 57
+      },
+      {
+        "title": "Time",
+        "about": "Continuous progression from past to future",
+        "kind": "Physical phenomena",
+        "readers": 28555,
+        "languages": 202
+      },
+      {
+        "title": "Moons of Saturn",
+        "about": "Natural satellites of the planet Saturn",
+        "kind": "Moons of Saturn",
+        "readers": 27527,
+        "languages": 78
+      },
+      {
+        "title": "Eris (dwarf planet)",
+        "about": "Most massive dwarf planet",
+        "kind": "Dwarf planets",
+        "readers": 27426,
+        "languages": 120
+      },
+      {
+        "title": "Large Hadron Collider",
+        "about": "Particle accelerator at CERN, Switzerland",
+        "kind": "Particle accelerators",
+        "readers": 27057,
+        "languages": 91
+      },
+      {
+        "title": "Planet Nine",
+        "about": "Hypothetical Solar System planet",
+        "kind": "Hypothetical astronomical objects",
+        "readers": 26294,
+        "languages": 63
+      },
+      {
+        "title": "Rainbow",
+        "about": "Meteorological phenomenon",
+        "kind": "Atmospheric optical phenomena",
+        "readers": 26258,
+        "languages": 178
+      },
+      {
+        "title": "Multiverse",
+        "about": "Hypothetical group of multiple universes",
+        "kind": "Physical cosmology",
+        "readers": 26235,
+        "languages": 67
+      },
+      {
+        "title": "Passenger pigeon",
+        "about": "Extinct North American migratory pigeon",
+        "kind": "Extinction events",
+        "readers": 25912,
+        "languages": 63
+      },
+      {
+        "title": "Supermassive black hole",
+        "about": "Largest type of black hole",
+        "kind": "Supermassive black holes",
+        "readers": 25858,
+        "languages": 57
+      },
+      {
+        "title": "Artemis program",
+        "about": "NASA-led lunar exploration program",
+        "kind": "Human spaceflight programs",
+        "readers": 25651,
+        "languages": 67
+      },
+      {
+        "title": "Io (moon)",
+        "about": "Innermost Galilean moon of Jupiter",
+        "kind": "Moons of Jupiter",
+        "readers": 25434,
+        "languages": 109
+      },
+      {
+        "title": "Dwarf planet",
+        "about": "Small planetary-mass object",
+        "kind": "Dwarf planets",
+        "readers": 25364,
+        "languages": 134
+      },
+      {
+        "title": "Carrington Event",
+        "about": "Geomagnetic storm in 1859",
+        "kind": "Solar phenomena",
+        "readers": 24539,
+        "languages": 34
+      },
+      {
+        "title": "Oort cloud",
+        "about": "Distant planetesimals in the Solar System",
+        "kind": "Nebulae",
+        "readers": 23982,
+        "languages": 100
+      },
+      {
+        "title": "Exoplanet",
+        "about": "Planet outside of the Solar System",
+        "kind": "Exoplanets",
+        "readers": 23684,
+        "languages": 105
+      },
+      {
+        "title": "Saturn V",
+        "about": "American super heavy-lift expendable rocket",
+        "kind": "Human spaceflight programs",
+        "readers": 23373,
+        "languages": 60
+      },
+      {
+        "title": "Dyson sphere",
+        "about": "Hypothetical megastructure around a star",
+        "kind": "Hypothetical astronomical objects",
+        "readers": 23227,
+        "languages": 51
+      },
+      {
+        "title": "Space Shuttle Columbia",
+        "about": "Space Shuttle orbiter (1981–2003)",
+        "kind": "Space Shuttle program",
+        "readers": 23059,
+        "languages": 57
+      },
+      {
+        "title": "Tau Ceti",
+        "about": "Single yellow-hued star in the constellation Cetus",
+        "kind": "Space telescopes",
+        "readers": 22796,
+        "languages": 47
+      },
+      {
+        "title": "Curiosity (rover)",
+        "about": "NASA rover exploring Mars since 2012",
+        "kind": "Missions to Mars",
+        "readers": 22771,
+        "languages": 56
+      },
+      {
+        "title": "North American X-15",
+        "about": "Rocket-powered aircraft and spaceplane operated by NASA and the US Air Force",
+        "kind": "Human spaceflight programs",
+        "readers": 22713,
+        "languages": 43
+      },
+      {
+        "title": "Geography",
+        "about": "Study of Earth's spatial information",
+        "kind": "Planets of the Solar System",
+        "readers": 22205,
+        "languages": 264
+      },
+      {
+        "title": "Electron",
+        "about": "Elementary particle with negative charge",
+        "kind": "Elementary particles",
+        "readers": 22101,
+        "languages": 167
+      },
+      {
+        "title": "Holographic principle",
+        "about": "Principle in theoretical physics",
+        "kind": "Black holes",
+        "readers": 22085,
+        "languages": 30
+      },
+      {
+        "title": "Moon landing",
+        "about": "Arrival of a spacecraft on the Moon's surface",
+        "kind": "Missions to the Moon",
+        "readers": 21911,
+        "languages": 59
+      },
+      {
+        "title": "Holocene extinction",
+        "about": "Ongoing extinction event caused by human activity",
+        "kind": "Extinction events",
+        "readers": 21348,
+        "languages": 39
+      },
+      {
+        "title": "Europa Clipper",
+        "about": "NASA space mission to Jupiter and Europa",
+        "kind": "Missions to Mars",
+        "readers": 21221,
+        "languages": 33
+      },
+      {
+        "title": "Tropical cyclone",
+        "about": "Rapidly rotating storm system",
+        "kind": "Weather hazards",
+        "readers": 21204,
+        "languages": 139
+      },
+      {
+        "title": "Apollo 17",
+        "about": "Sixth and most recent crewed Moon landing",
+        "kind": "Missions to the Moon",
+        "readers": 20653,
+        "languages": 64
+      },
+      {
+        "title": "Unidentified flying object",
+        "about": "Apparent unusual observation in the sky",
+        "kind": "Atmospheric optical phenomena",
+        "readers": 20643,
+        "languages": 95
+      },
+      {
+        "title": "Photon",
+        "about": "Elementary particle or quantum of light",
+        "kind": "Elementary particles",
+        "readers": 20236,
+        "languages": 117
+      },
+      {
+        "title": "New Horizons",
+        "about": "NASA space probe launched in 2006",
+        "kind": "Missions to Jupiter",
+        "readers": 20215,
+        "languages": 87
+      },
+      {
+        "title": "Butterfly effect",
+        "about": "Idea that small causes can have large effects",
+        "kind": "Physical phenomena",
+        "readers": 19968,
+        "languages": 63
+      },
+      {
+        "title": "Proxima Centauri b",
+        "about": "Terrestrial planet orbiting the star Proxima Centauri",
+        "kind": "Exoplanets",
+        "readers": 19941,
+        "languages": 58
+      },
+      {
+        "title": "Moon landing conspiracy theories",
+        "about": "Claims that the Apollo Moon landings were faked",
+        "kind": "Human spaceflight programs",
+        "readers": 19793,
+        "languages": 47
+      },
+      {
+        "title": "Trilobite",
+        "about": "Class of extinct, Paleozoic arthropods",
+        "kind": "Extinction events",
+        "readers": 19725,
+        "languages": 80
+      },
+      {
+        "title": "Nuclear fusion",
+        "about": "Reaction that combines atomic nuclei",
+        "kind": "Physical phenomena",
+        "readers": 19603,
+        "languages": 102
+      },
+      {
+        "title": "White dwarf",
+        "about": "Stellar core remnant",
+        "kind": "Stellar evolution",
+        "readers": 19514,
+        "languages": 92
+      },
+      {
+        "title": "Isles of Scilly",
+        "about": "Group of islands in Cornwall, England",
+        "kind": "Atmospheric optical phenomena",
+        "readers": 19431,
+        "languages": 70
+      },
+      {
+        "title": "Architecture",
+        "about": "Art and technique of designing buildings",
+        "kind": "Planets of the Solar System",
+        "readers": 19180,
+        "languages": 194
+      },
+      {
+        "title": "Lightning",
+        "about": "Weather phenomenon involving electrostatic discharge",
+        "kind": "Weather hazards",
+        "readers": 19145,
+        "languages": 155
+      },
+      {
+        "title": "The Blue Marble",
+        "about": "Photograph of Earth taken by Apollo 17 crew",
+        "kind": "Missions to the Moon",
+        "readers": 19110,
+        "languages": 60
+      },
+      {
+        "title": "Chronology of the universe",
+        "about": "History and future of the universe",
+        "kind": "Physical cosmology",
+        "readers": 18771,
+        "languages": 36
+      },
+      {
+        "title": "Snow",
+        "about": "Precipitation in the form of ice crystal flakes",
+        "kind": "Weather hazards",
+        "readers": 18592,
+        "languages": 200
+      },
+      {
+        "title": "Orion Nebula",
+        "about": "Diffuse nebula in the constellation Orion",
+        "kind": "Nebulae",
+        "readers": 18429,
+        "languages": 78
+      },
+      {
+        "title": "Cherenkov radiation",
+        "about": "Electromagnetic radiation from a charged particle in a medium",
+        "kind": "Physical phenomena",
+        "readers": 18295,
+        "languages": 57
+      },
+      {
+        "title": "Purple",
+        "about": "Range of colors with the hues between blue and red",
+        "kind": "Atmospheric optical phenomena",
+        "readers": 18289,
+        "languages": 96
+      },
+      {
+        "title": "Carbon monoxide",
+        "about": "Poisonous gas consisting of carbon and oxygen",
+        "kind": "Atmospheric optical phenomena",
+        "readers": 18231,
+        "languages": 106
+      },
+      {
+        "title": "Carina Nebula",
+        "about": "Interstellar clouds in the constellation Carina",
+        "kind": "Nebulae",
+        "readers": 18081,
+        "languages": 51
+      },
+      {
+        "title": "Elementary particle",
+        "about": "Subatomic particle having no substructure",
+        "kind": "Elementary particles",
+        "readers": 17907,
+        "languages": 105
+      },
+      {
+        "title": "Messier 87",
+        "about": "Galaxy in the constellation Virgo",
+        "kind": "Supermassive black holes",
+        "readers": 17563,
+        "languages": 62
+      },
+      {
+        "title": "Anthropic principle",
+        "about": "Hypothesis about sapient life and the universe",
+        "kind": "Physical cosmology",
+        "readers": 17560,
+        "languages": 45
+      },
+      {
+        "title": "Comet",
+        "about": "Natural object in space that releases gas",
+        "kind": "Comets",
+        "readers": 17461,
+        "languages": 184
+      },
+      {
+        "title": "Comet Hale–Bopp",
+        "about": "Great Comet of 1997",
+        "kind": "Comets",
+        "readers": 17107,
+        "languages": 70
+      },
+      {
+        "title": "Oyster",
+        "about": "Variety of families of Mollusca",
+        "kind": "Atmospheric optical phenomena",
+        "readers": 16973,
+        "languages": 68
+      },
+      {
+        "title": "Perseverance (rover)",
+        "about": "NASA Mars rover deployed in 2021",
+        "kind": "Missions to Mars",
+        "readers": 16499,
+        "languages": 62
+      },
+      {
+        "title": "Triton (moon)",
+        "about": "Largest moon of Neptune",
+        "kind": "Dwarf planets",
+        "readers": 16194,
+        "languages": 97
+      },
+      {
+        "title": "Vega",
+        "about": "Brightest star in the constellation Lyra",
+        "kind": "Space telescopes",
+        "readers": 16179,
+        "languages": 83
+      },
+      {
+        "title": "Late Pleistocene extinctions",
+        "about": "Extinction of large animals at the end of the last Ice Age",
+        "kind": "Extinction events",
+        "readers": 16122,
+        "languages": 23
+      },
+      {
+        "title": "Monsoon",
+        "about": "Seasonal changes in atmospheric circulation and precipitation",
+        "kind": "Weather hazards",
+        "readers": 15817,
+        "languages": 102
+      },
+      {
+        "title": "Space Shuttle Challenger",
+        "about": "Space Shuttle orbiter (1983–1986)",
+        "kind": "Space Shuttle program",
+        "readers": 15732,
+        "languages": 65
+      },
+      {
+        "title": "Apollo 8",
+        "about": "First crewed space mission to orbit the Moon",
+        "kind": "Missions to the Moon",
+        "readers": 15724,
+        "languages": 64
+      },
+      {
+        "title": "Coriolis force",
+        "about": "Apparent force in a rotating reference frame",
+        "kind": "Physical phenomena",
+        "readers": 15688,
+        "languages": 78
+      },
+      {
+        "title": "Miracle of the Sun",
+        "about": "Purported miracle in 1917",
+        "kind": "Solar phenomena",
+        "readers": 15560,
+        "languages": 17
+      },
+      {
+        "title": "Enceladus",
+        "about": "Natural satellite orbiting Saturn",
+        "kind": "Moons of Saturn",
+        "readers": 15401,
+        "languages": 91
+      },
+      {
+        "title": "Space Launch System",
+        "about": "NASA super heavy-lift expendable rocket used in the Artemis program",
+        "kind": "Missions to the Moon",
+        "readers": 15338,
+        "languages": 46
+      },
+      {
+        "title": "Ultimate fate of the universe",
+        "about": "Theories about the end of the universe",
+        "kind": "Physical cosmology",
+        "readers": 15190,
+        "languages": 35
+      },
+      {
+        "title": "Voyager program",
+        "about": "Ongoing NASA interstellar program",
+        "kind": "Missions to Jupiter",
+        "readers": 14826,
+        "languages": 65
+      },
+      {
+        "title": "Hollow Earth",
+        "about": "Disproven hypothesis",
+        "kind": "Galaxies",
+        "readers": 14207,
+        "languages": 32
+      },
+      {
+        "title": "Haumea",
+        "about": "Dwarf planet with a ring and two moons",
+        "kind": "Dwarf planets",
+        "readers": 13882,
+        "languages": 108
+      },
+      {
+        "title": "Tachyon",
+        "about": "Hypothetical faster-than-light particle",
+        "kind": "Elementary particles",
+        "readers": 13823,
+        "languages": 56
+      },
+      {
+        "title": "White hole",
+        "about": "Hypothetical object of spacetime",
+        "kind": "Black holes",
+        "readers": 13813,
+        "languages": 56
+      },
+      {
+        "title": "Arecibo Telescope",
+        "about": "Former radio telescope in Puerto Rico, United States",
+        "kind": "Radio telescopes",
+        "readers": 13566,
+        "languages": 19
+      },
+      {
+        "title": "Hawking radiation",
+        "about": "Hypothetical astrophysical effect",
+        "kind": "Black holes",
+        "readers": 13554,
+        "languages": 55
+      },
+      {
+        "title": "Parker Solar Probe",
+        "about": "NASA probe of the Sun's outer corona",
+        "kind": "Missions to Venus",
+        "readers": 13418,
+        "languages": 50
+      },
+      {
+        "title": "Ammonoidea",
+        "about": "Extinct subclass of cephalopod molluscs",
+        "kind": "Extinction events",
+        "readers": 13355,
+        "languages": 73
+      },
+      {
+        "title": "Youngest Toba eruption",
+        "about": "Volcanic supereruption 74,000 years ago in Indonesia",
+        "kind": "Extinction events",
+        "readers": 13255,
+        "languages": 15
+      },
+      {
+        "title": "Cassini–Huygens",
+        "about": "Mission to Saturn (1997–2017)",
+        "kind": "Missions to the Moon",
+        "readers": 13117,
+        "languages": 80
+      },
+      {
+        "title": "Callisto (moon)",
+        "about": "Second-largest moon of Jupiter",
+        "kind": "Moons of Jupiter",
+        "readers": 13068,
+        "languages": 99
+      },
+      {
+        "title": "Faster-than-light",
+        "about": "Propagation of information or matter faster than the speed of light",
+        "kind": "Elementary particles",
+        "readers": 12827,
+        "languages": 31
+      },
+      {
+        "title": "Atomic orbital",
+        "about": "Function describing an electron in an atom",
+        "kind": "Elementary particles",
+        "readers": 12647,
+        "languages": 64
+      },
+      {
+        "title": "Project Mercury",
+        "about": "Initial American crewed spaceflight program (1958–1963)",
+        "kind": "Human spaceflight programs",
+        "readers": 12500,
+        "languages": 53
+      },
+      {
+        "title": "Arecibo Observatory",
+        "about": "Radio observatory in Arecibo, Puerto Rico",
+        "kind": "Astronomical observatories",
+        "readers": 12459,
+        "languages": 40
+      },
+      {
+        "title": "Arcturus",
+        "about": "Brightest star in the constellation Boötes",
+        "kind": "Hypothetical astronomical objects",
+        "readers": 12443,
+        "languages": 77
+      },
+      {
+        "title": "Ion",
+        "about": "Particle, atom or molecule with a net electrical charge",
+        "kind": "Elementary particles",
+        "readers": 12354,
+        "languages": 122
+      },
+      {
+        "title": "Radiation",
+        "about": "Waves or particles moving through space",
+        "kind": "Physical phenomena",
+        "readers": 12101,
+        "languages": 100
+      },
+      {
+        "title": "Juno (spacecraft)",
+        "about": "Second NASA orbiter mission to Jupiter launched in 2011",
+        "kind": "Missions to Jupiter",
+        "readers": 12039,
+        "languages": 62
+      },
+      {
+        "title": "Crab Nebula",
+        "about": "Supernova remnant in the constellation Taurus",
+        "kind": "Nebulae",
+        "readers": 12038,
+        "languages": 78
+      },
+      {
+        "title": "TRAPPIST-1",
+        "about": "Red dwarf star in the constellation Aquarius",
+        "kind": "Exoplanets",
+        "readers": 11986,
+        "languages": 63
+      },
+      {
+        "title": "Makemake",
+        "about": "Dwarf planet in the Kuiper belt",
+        "kind": "Dwarf planets",
+        "readers": 11983,
+        "languages": 112
+      },
+      {
+        "title": "Redshift",
+        "about": "Change in wavelength of light",
+        "kind": "Physical cosmology",
+        "readers": 11657,
+        "languages": 88
+      },
+      {
+        "title": "Cosmology",
+        "about": "Study of the universe",
+        "kind": "Physical cosmology",
+        "readers": 11634,
+        "languages": 106
+      },
+      {
+        "title": "Pioneer 10",
+        "about": "First spacecraft to visit Jupiter and the outer Solar System (1972–2003)",
+        "kind": "Missions to Jupiter",
+        "readers": 11566,
+        "languages": 70
+      },
+      {
+        "title": "Orion (spacecraft)",
+        "about": "Artemis program crewed spacecraft",
+        "kind": "Missions to the Moon",
+        "readers": 11409,
+        "languages": 56
+      },
+      {
+        "title": "Fundamental interaction",
+        "about": "Most basic type of physical force",
+        "kind": "Physical phenomena",
+        "readers": 11394,
+        "languages": 80
+      },
+      {
+        "title": "Project Gemini",
+        "about": "1961–1966 American human spaceflight program",
+        "kind": "Human spaceflight programs",
+        "readers": 11283,
+        "languages": 57
+      },
+      {
+        "title": "Snowball Earth",
+        "about": "Worldwide glaciation episodes during the Proterozoic eon",
+        "kind": "Extinction events",
+        "readers": 11231,
+        "languages": 38
+      },
+      {
+        "title": "Fog",
+        "about": "Atmospheric phenomenon",
+        "kind": "Atmospheric optical phenomena",
+        "readers": 11161,
+        "languages": 127
+      },
+      {
+        "title": "Particle accelerator",
+        "about": "Research apparatus for particle physics",
+        "kind": "Particle accelerators",
+        "readers": 11118,
+        "languages": 77
+      },
+      {
+        "title": "Opportunity (rover)",
+        "about": "NASA Mars rover deployed in 2004",
+        "kind": "Missions to Mars",
+        "readers": 11097,
+        "languages": 57
+      },
+      {
+        "title": "Great Oxidation Event",
+        "about": "Paleoproterozoic surge in atmospheric oxygen",
+        "kind": "Extinction events",
+        "readers": 11060,
+        "languages": 35
+      },
+      {
+        "title": "Apollo Lunar Module",
+        "about": "NASA crewed Moon landing spacecraft (1969–1972)",
+        "kind": "Missions to the Moon",
+        "readers": 11009,
+        "languages": 44
+      },
+      {
+        "title": "Gravitational singularity",
+        "about": "Condition in which spacetime itself breaks down",
+        "kind": "Physical phenomena",
+        "readers": 10952,
+        "languages": 54
+      },
+      {
+        "title": "Plesiosaur",
+        "about": "Order of reptiles (fossil)",
+        "kind": "Extinction events",
+        "readers": 10910,
+        "languages": 48
+      },
+      {
+        "title": "Planets beyond Neptune",
+        "about": "Hypothetical planets further than Neptune",
+        "kind": "Planets of the Solar System",
+        "readers": 10849,
+        "languages": 33
+      },
+      {
+        "title": "Dragonfly (Titan space probe)",
+        "about": "Future NASA mission to Titan",
+        "kind": "Missions to Saturn",
+        "readers": 10815,
+        "languages": 25
+      },
+      {
+        "title": "Rogue planet",
+        "about": "Planet not gravitationally bound to a star",
+        "kind": "Exoplanets",
+        "readers": 10797,
+        "languages": 47
+      },
+      {
+        "title": "Galilean moons",
+        "about": "Four largest moons of Jupiter",
+        "kind": "Moons of Jupiter",
+        "readers": 10710,
+        "languages": 69
+      },
+      {
+        "title": "Thunderstorm",
+        "about": "Storm characterized by lightning",
+        "kind": "Weather hazards",
+        "readers": 10708,
+        "languages": 88
+      },
+      {
+        "title": "Death Valley National Park",
+        "about": "National park in California and Nevada, United States",
+        "kind": "Atmospheric optical phenomena",
+        "readers": 10697,
+        "languages": 47
+      },
+      {
+        "title": "Pink",
+        "about": "Pale tint of red",
+        "kind": "Atmospheric optical phenomena",
+        "readers": 10559,
+        "languages": 125
+      },
+      {
+        "title": "Blizzard",
+        "about": "Type of snowstorm",
+        "kind": "Weather hazards",
+        "readers": 10505,
+        "languages": 71
+      },
+      {
+        "title": "Aldebaran",
+        "about": "Brightest star in Taurus",
+        "kind": "Hypothetical astronomical objects",
+        "readers": 10481,
+        "languages": 80
+      },
+      {
+        "title": "Ichthyosauria",
+        "about": "Extinct order of large marine reptiles",
+        "kind": "Extinction events",
+        "readers": 10382,
+        "languages": 61
+      },
+      {
+        "title": "Cyclone",
+        "about": "Large scale rotating air mass",
+        "kind": "Weather hazards",
+        "readers": 10343,
+        "languages": 91
+      },
+      {
+        "title": "Casimir effect",
+        "about": "Force resulting from the quantisation of a field",
+        "kind": "Physical phenomena",
+        "readers": 10248,
+        "languages": 38
+      },
+      {
+        "title": "Apollo 10",
+        "about": "Second crewed mission to orbit the Moon",
+        "kind": "Missions to the Moon",
+        "readers": 10033,
+        "languages": 54
+      },
+      {
+        "title": "Muon",
+        "about": "Subatomic particle",
+        "kind": "Elementary particles",
+        "readers": 9930,
+        "languages": 74
+      },
+      {
+        "title": "Hubble's law",
+        "about": "Observation in physical cosmology",
+        "kind": "Physical cosmology",
+        "readers": 9914,
+        "languages": 66
+      },
+      {
+        "title": "Virgin Galactic",
+        "about": "Space tourism company",
+        "kind": "Human spaceflight programs",
+        "readers": 9870,
+        "languages": 37
+      },
+      {
+        "title": "Stellar evolution",
+        "about": "Changes to stars over their lifespans",
+        "kind": "Stellar evolution",
+        "readers": 9840,
+        "languages": 59
+      },
+      {
+        "title": "Human mission to Mars",
+        "about": "Proposed crewed spaceflight to Mars",
+        "kind": "Missions to Mars",
+        "readers": 9790,
+        "languages": 33
+      },
+      {
+        "title": "Apollo 12",
+        "about": "Second crewed Moon landing",
+        "kind": "Missions to the Moon",
+        "readers": 9744,
+        "languages": 58
+      },
+      {
+        "title": "Space Shuttle Discovery",
+        "about": "Space Shuttle orbiter (1984–2011)",
+        "kind": "Space Shuttle program",
+        "readers": 9711,
+        "languages": 57
+      },
+      {
+        "title": "Positron",
+        "about": "Antiparticle of the electron",
+        "kind": "Elementary particles",
+        "readers": 9412,
+        "languages": 91
+      },
+      {
+        "title": "Jupiter Icy Moons Explorer",
+        "about": "European mission to study Jupiter and its moons since 2023",
+        "kind": "Missions to Jupiter",
+        "readers": 9322,
+        "languages": 39
+      },
+      {
+        "title": "Space Shuttle orbiter",
+        "about": "Spaceplane component of the Space Shuttle",
+        "kind": "Space Shuttle program",
+        "readers": 9302,
+        "languages": 21
+      },
+      {
+        "title": "Avalanche",
+        "about": "Rapid flow of a mass of snow down a slope",
+        "kind": "Weather hazards",
+        "readers": 9187,
+        "languages": 120
+      },
+      {
+        "title": "Gamma-ray burst",
+        "about": "Flash of gamma rays from a distant galaxy",
+        "kind": "Astronomical observatories",
+        "readers": 9086,
+        "languages": 58
+      },
+      {
+        "title": "Cosmos",
+        "about": "Universe as a complex and orderly system or entity",
+        "kind": "Physical cosmology",
+        "readers": 8997,
+        "languages": 58
+      },
+      {
+        "title": "Telescope",
+        "about": "Instrument that makes distant objects appear magnified",
+        "kind": "Astronomical observatories",
+        "readers": 8991,
+        "languages": 134
+      },
+      {
+        "title": "Space station",
+        "about": "Habitable artificial satellite",
+        "kind": "Space stations",
+        "readers": 8924,
+        "languages": 88
+      },
+      {
+        "title": "Cyclotron",
+        "about": "Type of particle accelerator",
+        "kind": "Particle accelerators",
+        "readers": 8898,
+        "languages": 57
+      },
+      {
+        "title": "Barnard's Star",
+        "about": "Red dwarf star in the constellation Ophiuchus",
+        "kind": "Exoplanets",
+        "readers": 8826,
+        "languages": 55
+      },
+      {
+        "title": "Waterspout",
+        "about": "Vortex or tornado occurring over a body of water",
+        "kind": "Weather hazards",
+        "readers": 8817,
+        "languages": 50
+      },
+      {
+        "title": "Lorentz force",
+        "about": "Force acting on charged particles in electric and magnetic fields",
+        "kind": "Physical phenomena",
+        "readers": 8742,
+        "languages": 71
+      },
+      {
+        "title": "Mosasaur",
+        "about": "Extinct marine lizards of the Late Cretaceous",
+        "kind": "Extinction events",
+        "readers": 8708,
+        "languages": 36
+      },
+      {
+        "title": "Extended periodic table",
+        "about": "Periodic table of the elements with eight or more periods",
+        "kind": "Elementary particles",
+        "readers": 8648,
+        "languages": 39
+      },
+      {
+        "title": "Derecho",
+        "about": "Widespread, long-lived, straight-line wind storm",
+        "kind": "Weather hazards",
+        "readers": 8631,
+        "languages": 14
+      },
+      {
+        "title": "Ingenuity (helicopter)",
+        "about": "Retired NASA helicopter on the Mars 2020 mission",
+        "kind": "Missions to Mars",
+        "readers": 8581,
+        "languages": 51
+      },
+      {
+        "title": "First observation of gravitational waves",
+        "about": "2015 detection made by LIGO interferometers",
+        "kind": "Black holes",
+        "readers": 8520,
+        "languages": 25
+      },
+      {
+        "title": "Apollo 15",
+        "about": "Fourth crewed Moon landing",
+        "kind": "Missions to the Moon",
+        "readers": 8512,
+        "languages": 53
+      },
+      {
+        "title": "Positron emission tomography",
+        "about": "Medical imaging technique",
+        "kind": "Elementary particles",
+        "readers": 8510,
+        "languages": 49
+      },
+      {
+        "title": "Cosmic ray",
+        "about": "High-energy particle, mainly originating outside the Solar System",
+        "kind": "Solar phenomena",
+        "readers": 8438,
+        "languages": 88
+      },
+      {
+        "title": "Vacuum",
+        "about": "Space that is empty of matter",
+        "kind": "Physical phenomena",
+        "readers": 8209,
+        "languages": 128
+      },
+      {
+        "title": "Soyuz (spacecraft)",
+        "about": "Series of spacecraft designed for the Soviet space programme",
+        "kind": "Space stations",
+        "readers": 8164,
+        "languages": 64
+      },
+      {
+        "title": "Smoking",
+        "about": "Inhaling burnt substance for psychoactive effects",
+        "kind": "Atmospheric optical phenomena",
+        "readers": 8161,
+        "languages": 56
+      },
+      {
+        "title": "Apollo 14",
+        "about": "Third crewed Moon landing",
+        "kind": "Missions to the Moon",
+        "readers": 8049,
+        "languages": 56
+      },
+      {
+        "title": "Electron configuration",
+        "about": "Mode of arrangement of electrons in different shells of an atom",
+        "kind": "Elementary particles",
+        "readers": 7836,
+        "languages": 71
+      },
+      {
+        "title": "Cygnus X-1",
+        "about": "X-ray binary in Cygnus containing a stellar black hole",
+        "kind": "Black holes",
+        "readers": 7788,
+        "languages": 46
+      },
+      {
+        "title": "Primordial black hole",
+        "about": "Hypothetical black hole formed soon after the Big Bang",
+        "kind": "Black holes",
+        "readers": 7778,
+        "languages": 28
+      },
+      {
+        "title": "Eurypterid",
+        "about": "Order of arthropods (fossil)",
+        "kind": "Extinction events",
+        "readers": 7771,
+        "languages": 42
+      },
+      {
+        "title": "Apollo–Soyuz",
+        "about": "First international crewed spaceflight mission",
+        "kind": "Missions to the Moon",
+        "readers": 7663,
+        "languages": 41
+      },
+      {
+        "title": "Space Shuttle program",
+        "about": "1972–2011 American human spaceflight program",
+        "kind": "Space Shuttle program",
+        "readers": 7626,
+        "languages": 34
+      },
+      {
+        "title": "Hail",
+        "about": "Form of solid precipitation",
+        "kind": "Weather hazards",
+        "readers": 7563,
+        "languages": 125
+      },
+      {
+        "title": "Flood",
+        "about": "Water overflow submerging usually-dry land",
+        "kind": "Weather hazards",
+        "readers": 7540,
+        "languages": 159
+      },
+      {
+        "title": "Diffraction",
+        "about": "Interference phenomenon of waves",
+        "kind": "Physical phenomena",
+        "readers": 7383,
+        "languages": 74
+      },
+      {
+        "title": "Quaoar",
+        "about": "Ringed dwarf planet in the Kuiper belt",
+        "kind": "Dwarf planets",
+        "readers": 7377,
+        "languages": 73
+      },
+      {
+        "title": "Scanning electron microscope",
+        "about": "Type of electron microscope",
+        "kind": "Elementary particles",
+        "readers": 7362,
+        "languages": 42
+      },
+      {
+        "title": "Iapetus (moon)",
+        "about": "Moon of Saturn",
+        "kind": "Moons of Saturn",
+        "readers": 7332,
+        "languages": 74
+      },
+      {
+        "title": "MESSENGER",
+        "about": "NASA mission to Mercury (2004–2015)",
+        "kind": "Missions to Venus",
+        "readers": 7320,
+        "languages": 57
+      },
+      {
+        "title": "Tobacco smoking",
+        "about": "Burning tobacco and inhaling the smoke",
+        "kind": "Atmospheric optical phenomena",
+        "readers": 7307,
+        "languages": 58
+      },
+      {
+        "title": "Super-Earth",
+        "about": "Type of exoplanet larger than Earth",
+        "kind": "Exoplanets",
+        "readers": 7268,
+        "languages": 43
+      },
+      {
+        "title": "Lepton",
+        "about": "Class of elementary particles",
+        "kind": "Elementary particles",
+        "readers": 7263,
+        "languages": 82
+      },
+      {
+        "title": "Apollo 16",
+        "about": "Fifth crewed Moon landing",
+        "kind": "Missions to the Moon",
+        "readers": 7211,
+        "languages": 52
+      },
+      {
+        "title": "Eta Carinae",
+        "about": "Stellar system in the constellation Carina",
+        "kind": "Nebulae",
+        "readers": 7176,
+        "languages": 49
+      },
+      {
+        "title": "Planetary nebula",
+        "about": "Type of emission nebula created by dying red giants",
+        "kind": "Nebulae",
+        "readers": 7172,
+        "languages": 69
+      },
+      {
+        "title": "Solar wind",
+        "about": "Stream of charged particles from the Sun",
+        "kind": "Solar phenomena",
+        "readers": 7056,
+        "languages": 85
+      },
+      {
+        "title": "486958 Arrokoth",
+        "about": "Kuiper belt object",
+        "kind": "Missions to Jupiter",
+        "readers": 7016,
+        "languages": 55
+      },
+      {
+        "title": "Atomic nucleus",
+        "about": "Core of an atom composed of nucleons",
+        "kind": "Elementary particles",
+        "readers": 7008,
+        "languages": 124
+      },
+      {
+        "title": "Late Ordovician mass extinction",
+        "about": "Mass extinction event c. 444 million years ago",
+        "kind": "Extinction events",
+        "readers": 6932,
+        "languages": 37
+      },
+      {
+        "title": "Brandenburg Concertos",
+        "about": "Collection of six works by Johann Sebastian Bach",
+        "kind": "Missions to Jupiter",
+        "readers": 6900,
+        "languages": 37
+      },
+      {
+        "title": "Gonggong (dwarf planet)",
+        "about": "Dwarf planet in the scattered-disc",
+        "kind": "Dwarf planets",
+        "readers": 6895,
+        "languages": 53
+      },
+      {
+        "title": "Coronal mass ejection",
+        "about": "Ejecta from the Sun's corona",
+        "kind": "Solar phenomena",
+        "readers": 6813,
+        "languages": 41
+      },
+      {
+        "title": "Pion",
+        "about": "Subatomic particle; lightest meson",
+        "kind": "Elementary particles",
+        "readers": 6784,
+        "languages": 57
+      },
+      {
+        "title": "Analemma",
+        "about": "Diagrammatic representation of Sun's position over a period of time",
+        "kind": "Solar phenomena",
+        "readers": 6677,
+        "languages": 38
+      },
+      {
+        "title": "Magnus effect",
+        "about": "Deflection of a spinning object moving through a fluid",
+        "kind": "Physical phenomena",
+        "readers": 6615,
+        "languages": 39
+      },
+      {
+        "title": "Carnian pluvial episode",
+        "about": "Major climatic change and biotic turnover during the Triassic",
+        "kind": "Extinction events",
+        "readers": 6577,
+        "languages": 15
+      },
+      {
+        "title": "Wright-Patterson Air Force Base",
+        "about": "United States Air Force base near Dayton, Ohio, United States",
+        "kind": "Atmospheric optical phenomena",
+        "readers": 6562,
+        "languages": 22
+      },
+      {
+        "title": "Future of an expanding universe",
+        "about": "Aspect of physical cosmology",
+        "kind": "Physical cosmology",
+        "readers": 6522,
+        "languages": 20
+      },
+      {
+        "title": "Apollo 7",
+        "about": "First crewed spaceflight of the Apollo program",
+        "kind": "Apollo program missions",
+        "readers": 6503,
+        "languages": 52
+      },
+      {
+        "title": "Cavitation",
+        "about": "Low-pressure voids formed in liquids",
+        "kind": "Physical phenomena",
+        "readers": 6463,
+        "languages": 48
+      },
+      {
+        "title": "Apollo command and service module",
+        "about": "Component of the Apollo spacecraft",
+        "kind": "Missions to the Moon",
+        "readers": 6382,
+        "languages": 31
+      },
+      {
+        "title": "Five-hundred-meter Aperture Spherical Telescope",
+        "about": "Radio telescope in Guizhou, China",
+        "kind": "Radio telescopes",
+        "readers": 6348,
+        "languages": 35
+      },
+      {
+        "title": "From the Earth to the Moon (miniseries)",
+        "about": "1998 American TV miniseries about NASA's Apollo program",
+        "kind": "Missions to the Moon",
+        "readers": 6309,
+        "languages": 19
+      },
+      {
+        "title": "W and Z bosons",
+        "about": "Bosons that mediate the weak interaction",
+        "kind": "Elementary particles",
+        "readers": 6302,
+        "languages": 50
+      },
+      {
+        "title": "Meson",
+        "about": "Subatomic particle; made of equal numbers of quarks and antiquarks",
+        "kind": "Elementary particles",
+        "readers": 6241,
+        "languages": 73
+      },
+      {
+        "title": "Phase transition",
+        "about": "Physical process of transition between basic states of matter",
+        "kind": "Physical phenomena",
+        "readers": 6230,
+        "languages": 62
+      },
+      {
+        "title": "Thermoelectric effect",
+        "about": "Direct conversion of temperature differences to electric voltage and vice versa",
+        "kind": "Physical phenomena",
+        "readers": 6130,
+        "languages": 45
+      },
+      {
+        "title": "Fine-tuned universe",
+        "about": "Hypothesis about life in the universe",
+        "kind": "Physical cosmology",
+        "readers": 6037,
+        "languages": 26
+      },
+      {
+        "title": "Epsilon Eridani",
+        "about": "Star in the constellation Eridanus",
+        "kind": "Nebulae",
+        "readers": 5928,
+        "languages": 42
+      },
+      {
+        "title": "Solar flare",
+        "about": "Eruption of electromagnetic radiation",
+        "kind": "Solar phenomena",
+        "readers": 5927,
+        "languages": 58
+      },
+      {
+        "title": "Omega Centauri",
+        "about": "Globular cluster in the constellation Centaurus",
+        "kind": "Black holes",
+        "readers": 5906,
+        "languages": 59
+      },
+      {
+        "title": "Drought",
+        "about": "Period with less precipitation than normal",
+        "kind": "Weather hazards",
+        "readers": 5887,
+        "languages": 111
+      },
+      {
+        "title": "Black hole information paradox",
+        "about": "Puzzle of disappearance of information in a black hole",
+        "kind": "Black holes",
+        "readers": 5848,
+        "languages": 28
+      },
+      {
+        "title": "RS-25",
+        "about": "Space Shuttle and SLS main engine",
+        "kind": "Space Shuttle program",
+        "readers": 5783,
+        "languages": 26
+      },
+      {
+        "title": "Venera program",
+        "about": "Soviet program that explored Venus with multiple probes",
+        "kind": "Missions to Venus",
+        "readers": 5766,
+        "languages": 52
+      },
+      {
+        "title": "Sojourner (rover)",
+        "about": "First NASA Mars rover on Mars Pathfinder mission",
+        "kind": "Missions to Mars",
+        "readers": 5753,
+        "languages": 25
+      },
+      {
+        "title": "Pioneer 11",
+        "about": "First spacecraft to visit Saturn (1973–1995)",
+        "kind": "Missions to Jupiter",
+        "readers": 5728,
+        "languages": 66
+      },
+      {
+        "title": "Hubble Deep Field",
+        "about": "Multiple exposure image of deep space in the constellation Ursa Major",
+        "kind": "Physical cosmology",
+        "readers": 5674,
+        "languages": 37
+      },
+      {
+        "title": "Ionization",
+        "about": "Process by which atoms or molecules acquire charge by gaining or losing electrons",
+        "kind": "Elementary particles",
+        "readers": 5664,
+        "languages": 74
+      },
+      {
+        "title": "Orcus (dwarf planet)",
+        "about": "Trans-Neptunian dwarf planet",
+        "kind": "Dwarf planets",
+        "readers": 5662,
+        "languages": 67
+      },
+      {
+        "title": "Density functional theory",
+        "about": "Computational quantum mechanical modelling method to investigate electronic structure",
+        "kind": "Elementary particles",
+        "readers": 5623,
+        "languages": 28
+      },
+      {
+        "title": "Type Ia supernova",
+        "about": "Type of supernova in binary systems",
+        "kind": "Supernovae",
+        "readers": 5622,
+        "languages": 31
+      },
+      {
+        "title": "Spiral galaxy",
+        "about": "Class of galaxy that has spiral structures extending from their cores",
+        "kind": "Galaxies",
+        "readers": 5609,
+        "languages": 75
+      },
+      {
+        "title": "Huygens (spacecraft)",
+        "about": "First spacecraft to land on Titan",
+        "kind": "Missions to the Moon",
+        "readers": 5562,
+        "languages": 37
+      },
+      {
+        "title": "Mimas",
+        "about": "Moon of Saturn",
+        "kind": "Moons of Saturn",
+        "readers": 5559,
+        "languages": 78
+      },
+      {
+        "title": "Apollo 9",
+        "about": "Third crewed mission of the Apollo program",
+        "kind": "Apollo program missions",
+        "readers": 5556,
+        "languages": 45
+      },
+      {
+        "title": "Lunar Gateway",
+        "about": "Cancelled lunar orbital space station",
+        "kind": "Missions to the Moon",
+        "readers": 5528,
+        "languages": 34
+      },
+      {
+        "title": "Coandă effect",
+        "about": "Tendency of a fluid jet to stay attached to a surface of any form",
+        "kind": "Physical phenomena",
+        "readers": 5476,
+        "languages": 26
+      },
+      {
+        "title": "Electron microscope",
+        "about": "Type of microscope with electrons as a source of illumination",
+        "kind": "Elementary particles",
+        "readers": 5475,
+        "languages": 78
+      },
+      {
+        "title": "Cosmic dust",
+        "about": "Dust floating in space",
+        "kind": "Nebulae",
+        "readers": 5438,
+        "languages": 62
+      },
+      {
+        "title": "Rhea (moon)",
+        "about": "Second-largest moon of Saturn",
+        "kind": "Moons of Saturn",
+        "readers": 5392,
+        "languages": 79
+      },
+      {
+        "title": "Fire whirl",
+        "about": "Whirlwind induced by and often composed of fire",
+        "kind": "Weather hazards",
+        "readers": 5352,
+        "languages": 27
+      },
+      {
+        "title": "Ferromagnetism",
+        "about": "Mechanism by which materials form into and are attracted to magnets",
+        "kind": "Physical phenomena",
+        "readers": 5333,
+        "languages": 61
+      },
+      {
+        "title": "67P/Churyumov–Gerasimenko",
+        "about": "Periodic contact binary comet",
+        "kind": "Comets",
+        "readers": 5326,
+        "languages": 65
+      },
+      {
+        "title": "Moons of Pluto",
+        "about": "Natural satellites orbiting Pluto",
+        "kind": "Dwarf planets",
+        "readers": 5237,
+        "languages": 62
+      },
+      {
+        "title": "Chandra X-ray Observatory",
+        "about": "NASA space telescope launched in 1999",
+        "kind": "Space telescopes",
+        "readers": 5203,
+        "languages": 54
+      },
+      {
+        "title": "Placoderm",
+        "about": "Extinct paraphyletic class of fishes",
+        "kind": "Extinction events",
+        "readers": 5149,
+        "languages": 53
+      },
+      {
+        "title": "Cretaceous–Paleogene boundary",
+        "about": "Geological boundary between time periods",
+        "kind": "Extinction events",
+        "readers": 5102,
+        "languages": 25
+      },
+      {
+        "title": "Spirit (rover)",
+        "about": "NASA Mars rover, active from 2004 to 2010",
+        "kind": "Missions to Mars",
+        "readers": 4995,
+        "languages": 60
+      },
+      {
+        "title": "Space Shuttle Solid Rocket Booster",
+        "about": "Solid propellant rocket used by the Space Shuttle",
+        "kind": "Space Shuttle program",
+        "readers": 4995,
+        "languages": 23
+      },
+      {
+        "title": "SN 1987A",
+        "about": "1987 supernova event in the constellation Dorado",
+        "kind": "Nebulae",
+        "readers": 4993,
+        "languages": 36
+      },
+      {
+        "title": "H II region",
+        "about": "Large, low-density interstellar cloud of partially ionized gas",
+        "kind": "Nebulae",
+        "readers": 4897,
+        "languages": 54
+      },
+      {
+        "title": "Solar irradiance",
+        "about": "Measurement of electromagnetic radiation",
+        "kind": "Solar phenomena",
+        "readers": 4859,
+        "languages": 29
+      },
+      {
+        "title": "Sunspot",
+        "about": "Temporary dark spots on the Sun's surface",
+        "kind": "Solar phenomena",
+        "readers": 4853,
+        "languages": 74
+      },
+      {
+        "title": "Solar cycle",
+        "about": "Periodic change in the Sun's activity",
+        "kind": "Solar phenomena",
+        "readers": 4820,
+        "languages": 36
+      },
+      {
+        "title": "Johnson Space Center",
+        "about": "NASA operations facility in Texas",
+        "kind": "Human spaceflight programs",
+        "readers": 4754,
+        "languages": 44
+      },
+      {
+        "title": "Heat wave",
+        "about": "Prolonged period of excessively hot weather",
+        "kind": "Weather hazards",
+        "readers": 4705,
+        "languages": 66
+      },
+      {
+        "title": "Nemesis (hypothetical star)",
+        "about": "Hypothetical star orbiting the Sun, supposedly responsible for extinction events",
+        "kind": "Comets",
+        "readers": 4647,
+        "languages": 43
+      },
+      {
+        "title": "Mars Science Laboratory",
+        "about": "Robotic mission that deployed the ''Curiosity'' rover to Mars in 2012",
+        "kind": "Missions to Mars",
+        "readers": 4635,
+        "languages": 49
+      },
+      {
+        "title": "Celestial spheres",
+        "about": "Elements of some cosmological models",
+        "kind": "Physical cosmology",
+        "readers": 4616,
+        "languages": 14
+      },
+      {
+        "title": "Mars Pathfinder",
+        "about": "Mission including first robotic rover to operate on Mars (1997)",
+        "kind": "Missions to Mars",
+        "readers": 4615,
+        "languages": 51
+      },
+      {
+        "title": "Physical cosmology",
+        "about": "Branch of physics that studies mathematical models of the universe",
+        "kind": "Physical cosmology",
+        "readers": 4579,
+        "languages": 50
+      },
+      {
+        "title": "Temnospondyli",
+        "about": "Extinct order of tetrapods",
+        "kind": "Extinction events",
+        "readers": 4573,
+        "languages": 30
+      },
+      {
+        "title": "Schwarzschild metric",
+        "about": "Solution to the Einstein field equations",
+        "kind": "Black holes",
+        "readers": 4555,
+        "languages": 38
+      },
+      {
+        "title": "The Force",
+        "about": "Fictional energy source in Star Wars",
+        "kind": "Galaxies",
+        "readers": 4540,
+        "languages": 36
+      },
+      {
+        "title": "Akatsuki (spacecraft)",
+        "about": "Japanese orbiter mission to Venus (2010–2024)",
+        "kind": "Missions to Venus",
+        "readers": 4528,
+        "languages": 34
+      },
+      {
+        "title": "Triassic–Jurassic extinction",
+        "about": "Mass extinction ending the Triassic period",
+        "kind": "Extinction events",
+        "readers": 4520,
+        "languages": 34
+      },
+      {
+        "title": "Mars Orbiter Mission",
+        "about": "Indian orbiter mission to Mars (2013–2022)",
+        "kind": "Missions to Mars",
+        "readers": 4490,
+        "languages": 55
+      }
+    ],
     "real-stories-events": [],
     "business-billionaires": [],
     "hidden-world-geography": []
   },
   "collected": {
     "history-civilizations": "2026-12-25T19:54:03.985258+00:00",
-    "mystery-unsolved": "2026-12-25T20:08:44.914775+00:00"
+    "mystery-unsolved": "2026-12-25T20:08:44.914775+00:00",
+    "science-universe": "2026-12-25T20:23:07.422062+00:00"
   }
 }
