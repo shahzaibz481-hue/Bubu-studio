@@ -262,8 +262,11 @@ def cmd_write(a: argparse.Namespace) -> int:
     """Keep a spare finished script for each of the coming days, so the nightly start never waits for writing."""
     from documentary_v2 import script_writer
     now = datetime.now(timezone.utc); history = load_topic_history(DATA / "topics.json"); everything = packs.load_all(DATA / "packs"); used = {h.get("pack_id") for h in history if h.get("status") != "superseded"}
-    spare = lambda slug: any(p["category_slug"] == slug and p["id"] not in used and not packs.validate(p) and not packs.duplicate_reason(p, [o for o in everything if o["id"] in used], history, now) for p in everything)
-    ahead = [day_plan(DATA, now + timedelta(days=d)) for d in range(1, 8)]; day = next((d for d in ahead if not spare(d["category_slug"])), None)
+    spare = [p["category_slug"] for p in everything if p["id"] not in used and not packs.validate(p) and not packs.duplicate_reason(p, [o for o in everything if o["id"] in used], history, now)]; day = None
+    for d in range(0 if not started_today(DATA, now) else 1, 8):
+        want = day_plan(DATA, now + timedelta(days=d))
+        if want["category_slug"] in spare: spare.remove(want["category_slug"])
+        else: day = want; break
     if day is None: print("[write] every coming day already has a script"); return 0
     pack = script_writer.write_new_pack(DATA, day, now, consume_due_backlog_episode(DATA / "episode_backlog.json", DATA / "review_queue.json", now.strftime("%Y-%m-%d"))); later = pack.pop("backlog", [])
     def save() -> None: atomic_write_json(DATA / "packs" / f"{pack['id']}.json", pack); _store_continuation_backlog(DATA / "episode_backlog.json", [{}, *later])

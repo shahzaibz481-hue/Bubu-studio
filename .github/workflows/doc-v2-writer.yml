@@ -3,6 +3,9 @@ name: Documentary Studio V2 — Write a spare script
 # It runs beside the nightly production and keeps a sourced, fact-checked script ready for the coming days.
 on:
   workflow_dispatch:
+  push:
+    branches: [documentary-studio-v2]
+    paths: [.github/workflows/doc-v2-writer.yml]
 permissions:
   contents: write
 concurrency: { group: doc-v2-writer, cancel-in-progress: false }
