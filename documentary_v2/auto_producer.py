@@ -538,7 +538,7 @@ def run_autonomous_production(output_base: Path, *, mode: str = "main", target_s
         subprocess.run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(concat_txt), "-c", "copy", "-movflags", "+faststart", str(final_mp4)], check=True, capture_output=True)
         subs = write_subtitles_from_chapters(chapter_records, cm.run_dir)
         seo = build_platform_seo(active_ep["title"], slot.title, raw_chapters[0]["ur"], winner["summary"], topic_meta.get("keywords", [winner["title"]]), winner["sources"])
-        qc = run_qc_gate(final_mp4, thumb_path, subs, winner["sources"], seo, "1920x1080", "1920x1080", min_scene_variety_score=0.92)
+        qc = run_qc_gate(final_mp4, thumb_path, subs, winner["sources"], seo, "1920x1080", "1920x1080", min_scene_variety_score=0.92, is_main_production=(mode == "main"), category_title=get_category_title_for_slug(winner["category_slug"], slot.title), production_id=prod_id, render_engine="blender_3d" if is_blender_available() else "matplotlib_2d_fallback")
         fb_qc = validate_facebook_mp4(final_mp4, content_type="main_documentary" if mode == "main" else "pilot", min_duration_sec=float(MAIN_DOC_MIN_SECONDS), max_duration_sec=float(MAIN_DOC_MAX_SECONDS), max_size_mb=100.0)
         all_passed = bool(qc["qc_passed"] and fb_qc["valid"])
         if all_passed:
