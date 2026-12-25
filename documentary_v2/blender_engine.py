@@ -37,7 +37,8 @@ def build_blender_scene_script(output_dir: Path, *, scene_type: str = "ancient_m
 from mathutils import Vector
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene=bpy.context.scene
-scene.render.engine='BLENDER_EEVEE_NEXT'
+available_engines = {item.identifier for item in scene.render.bl_rna.properties["engine"].enum_items}
+scene.render.engine = "BLENDER_EEVEE" if "BLENDER_EEVEE" in available_engines else ("BLENDER_EEVEE_NEXT" if "BLENDER_EEVEE_NEXT" in available_engines else "CYCLES")
 if hasattr(scene,'eevee'): scene.eevee.taa_render_samples=16
 scene.render.resolution_x={width}; scene.render.resolution_y={height}; scene.render.resolution_percentage=100
 scene.render.fps={fps}; scene.frame_start=1; scene.frame_end={frames}
