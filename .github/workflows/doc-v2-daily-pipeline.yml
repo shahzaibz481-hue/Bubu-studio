@@ -1,86 +1,39 @@
-name: Documentary Studio 2.0 — Autonomous Daily Pipeline
+name: Documentary Studio V2 — Daily start
+# GitHub runs timers only from the main branch, so this file is just the clock.
+# All production code lives on documentary-studio-v2. Nothing here renders or publishes.
 on:
   schedule:
-    - cron: "0 1 * * *"
+    - cron: "0 13 * * *"    # 6:00 PM in Pakistan
+    - cron: "40 14 * * *"   # second chance if GitHub skipped the first; never makes a second documentary
   workflow_dispatch:
+    inputs:
+      check_only:
+        description: Only check that the clock works; start nothing
+        type: boolean
+        default: false
 concurrency:
-  group: doc-v2-daily-production
+  group: doc-v2-daily-start
   cancel-in-progress: false
 permissions:
-  contents: write
+  actions: write
 jobs:
-  produce_and_deliver:
+  start:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      CHECK_ONLY: ${{ inputs.check_only }}
     steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: documentary-studio-v2
-          path: v2
-      - uses: actions/checkout@v4
-        with:
-          ref: main
-          path: pages
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
-      - name: Install free dependencies
+      - name: Start production unless one is already running or waiting
         run: |
-          python -m pip install --upgrade pip
-          pip install matplotlib pillow numpy edge-tts
-          command -v ffprobe >/dev/null 2>&1 || (sudo apt-get update && sudo apt-get install -y ffmpeg)
-      - name: Install Blender for 3D rendering
-        run: sudo apt-get update && sudo apt-get install -y blender
-      - name: Run autonomous daily documentary producer
-        run: |
-          cd v2
-          python -m documentary_v2.auto_producer .
-      - name: Upload MP4 & thumbnail to GitHub Release (playable directly in dashboard)
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          python - << 'PY'
-          import json, subprocess
-          from pathlib import Path
-          qp = Path("v2/data/doc_v2/review_queue.json")
-          items = json.loads(qp.read_text(encoding="utf-8"))
-          if not items:
-              raise SystemExit("No items in review_queue.json")
-          latest = items[-1]
-          pid = latest["production_id"]
-          mp4 = Path("v2") / latest["video_path"]
-          if not mp4.exists():
-              print("No new MP4 rendered in this run; skipping release upload.")
-              raise SystemExit(0)
-          thumb = mp4.parent / "thumbnail.png"
-          tag = f"doc2-{pid}"
-          repo = "${{ github.repository }}"
-          assets = [str(mp4)] + ([str(thumb)] if thumb.exists() else [])
-          subprocess.run(["gh", "release", "create", tag, *assets, "--repo", repo, "--title", latest["title"], "--notes", "Auto-generated Documentary Studio 2.0 video ready for owner approval."], check=True)
-          latest["video_url"] = f"https://github.com/{repo}/releases/download/{tag}/{mp4.name}"
-          if thumb.exists():
-              latest["thumbnail_url"] = f"https://github.com/{repo}/releases/download/{tag}/{thumb.name}"
-          qp.write_text(json.dumps(items, indent=2, ensure_ascii=False), encoding="utf-8")
-          # Also copy small preview JSON into isolated docs/studio-v2/ on main (same-origin for dashboard!)
-          out_q = Path("pages/docs/studio-v2/review_queue.json")
-          out_q.parent.mkdir(parents=True, exist_ok=True)
-          out_q.write_text(json.dumps(items, indent=2, ensure_ascii=False), encoding="utf-8")
-          print("Published playable URL:", latest["video_url"])
-          PY
-      - name: Commit updated review_queue.json to documentary-studio-v2
-        run: |
-          cd v2
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/doc_v2/review_queue.json data/doc_v2/topics.json
-          git diff --cached --quiet || git commit -m "chore(doc-v2): update review queue with playable Release URL"
-          git push origin documentary-studio-v2
-      - name: Sync isolated docs/studio-v2/review_queue.json to GitHub Pages (main)
-        run: |
-          cd pages
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/studio-v2/review_queue.json
-          git diff --cached --quiet || git commit -m "chore(studio-v2): sync playable review_queue.json to dashboard"
-          git pull --rebase origin main
-          git push origin main
+          set -euo pipefail
+          busy=0
+          for s in queued in_progress pending waiting requested; do
+            n=$(gh api "repos/$GH_REPO/actions/workflows/doc-v2-daily-pipeline.yml/runs?branch=documentary-studio-v2&status=$s" -q .total_count)
+            busy=$((busy + n))
+          done
+          if [ "$busy" -gt 0 ]; then echo "A production is already running or waiting."; exit 0; fi
+          # The pipeline resumes unfinished work first and stops if today's documentary is already made.
+          if [ "$CHECK_ONLY" = true ]; then echo "The clock works; nothing was started."; exit 0; fi
+          gh workflow run doc-v2-daily-pipeline.yml --ref documentary-studio-v2 -f scheduled=true
