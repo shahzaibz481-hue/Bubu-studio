@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import math
+import re
 from pathlib import Path
 from typing import Any, Callable
 
@@ -30,17 +31,45 @@ def narrate(sections: list[dict[str, Any]], mode: str, folder: Path, say: Callab
     raise RuntimeError(f"Narration is {total:.0f}s; the script itself is too {'long: split it into parts' if total > hi else 'short'}.")
 
 
+SENTENCE, ABBREVIATIONS = re.compile(r"[.?!۔؟][\"')”]?$"), {"Dr.", "Mr.", "Mrs.", "St.", "Mt.", "No.", "vs.", "c."}
+
+
 def split_caption(text: str, mode: str) -> list[str]:
     """Break a sentence into readable captions, preferring punctuation."""
     limit = 7 if mode in ("short", "clip") else 12; ws = text.split(); out: list[list[str]] = [[]]
     for i, w in enumerate(ws):
         out[-1].append(w); left = len(ws) - i - 1
-        if left >= 3 and (len(out[-1]) >= limit or (w[-1] in ",;:.?!،؟۔" and len(out[-1]) >= 4)): out.append([])
+        if left >= 2 and len(out[-1]) >= 2 and SENTENCE.search(w) and w not in ABBREVIATIONS: out.append([])   # never one caption across two sentences
+        elif left >= 3 and (len(out[-1]) >= limit or (w[-1] in ",;:.?!،؟۔" and len(out[-1]) >= 4)): out.append([])
     return [" ".join(x) for x in out if x]
 
 
-def cue_times(text: str, start: float, clip: dict[str, Any], mode: str) -> list[dict[str, Any]]:
+def sentences(text: str) -> list[str]:
+    out: list[list[str]] = [[]]; ws = text.split()
+    for i, w in enumerate(ws):
+        out[-1].append(w)
+        if SENTENCE.search(w) and w not in ABBREVIATIONS and i < len(ws) - 1: out.append([])
+    return [" ".join(x) for x in out if x]
+
+
+def sentence_spans(said: str, marks: list[tuple[float, float]], duration: float) -> list[tuple[float, float]]:
+    """When each spoken sentence begins and ends: the word marks nearest to its end, at the voice's longest pause there."""
+    parts = sentences(said); total = sum(len(p.split()) for p in parts); shift = marks[0][0]; cuts, n = [0], 0
+    for p in parts[:-1]:
+        n += len(p.split()); at = round(n * len(marks) / total); near = [j for j in range(at - 2, at + 3) if cuts[-1] < j < len(marks)]
+        if not near: return []
+        cuts.append(max(near, key=lambda j: marks[j][0] - marks[j - 1][1]))
+    out = []
+    for i, k in enumerate(cuts):
+        last = i == len(cuts) - 1; out.append((marks[k][0] - shift, duration if last else min(marks[cuts[i + 1] - 1][1] + .12, marks[cuts[i + 1]][0]) - shift))
+    return out
+
+
+def cue_times(text: str, start: float, clip: dict[str, Any], mode: str, said: str = "") -> list[dict[str, Any]]:
     """Time caption parts by the voice's own word marks when available, otherwise by length."""
+    shown = sentences(text); marks = clip.get("marks") or []
+    if len(shown) > 1 and marks and len(shown) == len(sentences(said)) and (spans := sentence_spans(said, marks, clip["duration"])):   # each sentence on its own speech, nothing over the pause between them
+        return [c for x, (a, b) in zip(shown, spans) for c in cue_times(x, start + a, {"duration": b - a}, mode)]
     parts = split_caption(text, mode); counts = [len(p.split()) for p in parts]; marks = clip.get("marks") or []; exact = len(marks) == sum(counts); out, k, chars, seen = [], 0, sum(map(len, parts)), 0
     for i, (p, c) in enumerate(zip(parts, counts)):
         shift = marks[0][0] if marks else 0
@@ -55,7 +84,7 @@ def layout(sections: list[dict[str, Any]], mode: str, voice: dict[str, Any], see
     for i, (c, clips) in enumerate(zip(sections, voice["clips"])):
         starts.append(0.0 if i == 0 else t - CHAPTER_GAP * .55)
         for j, (x, k) in enumerate(zip(c["lines"], clips)):
-            lines.append({"start": t, "end": t + k["duration"], "wav": f"{i:02d}_{j:02d}.wav", **x}); cues += cue_times(x[CAPTION], t, k, mode); t += k["duration"] + gap
+            lines.append({"start": t, "end": t + k["duration"], "wav": f"{i:02d}_{j:02d}.wav", "marks": k.get("marks") or [], **x}); cues += cue_times(x[CAPTION], t, k, mode, x["ur"]); t += k["duration"] + gap
         t += CHAPTER_GAP if i < len(sections) - 1 else 0
     frames = math.ceil((t - gap + TAIL[mode]) * S.FPS); w, h = map(int, S.RESOLUTION[mode].split("x")); shots: list[dict[str, Any]] = []
     for i, c in enumerate(sections):

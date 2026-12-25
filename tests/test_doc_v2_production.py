@@ -51,6 +51,12 @@ class Storyboard(unittest.TestCase):
                     for a, b in zip(v["cues"], v["cues"][1:]): self.assertLessEqual(a["end"], b["start"] + 1e-6)
                     self.assertEqual(" ".join(c["text"] for c in v["cues"]).split(), " ".join(x["en"] for x in v["lines"]).split())
 
+    def test_captions_never_sit_on_the_pause_between_sentences(self):
+        ur, en = "اور اگلے سال دنیا تھوڑی ٹھنڈی بھی ہو گئی۔ ایک volcano، اور اثر پوری دنیا پر!", "The next year the world was even a little cooler. One volcano, and the whole planet felt it."
+        n = len(ur.split()); marks = [(.1 + i * .4 + (1.2 if i >= 9 else 0), .1 + i * .4 + .38 + (1.2 if i >= 9 else 0)) for i in range(n)]; cues = B.cue_times(en, 10.0, {"duration": marks[-1][1], "marks": marks}, "short", ur); a, b = 10 + marks[8][1] - .1, 10 + marks[9][0] - .1
+        self.assertEqual(" ".join(c["text"] for c in cues), en); self.assertTrue(all(c["end"] <= a + .13 or c["start"] >= b - .001 for c in cues), cues); self.assertTrue(all(c["end"] > c["start"] for c in cues))
+        self.assertIn("a little cooler.", [c["text"] for c in cues])
+
     def test_subtitles_in_three_languages(self):
         with tempfile.TemporaryDirectory() as t:
             v = A.storyboard_all(PACKS[0], Path(t), fake_voice(3.1))[1]; f = B.write_subtitles(v, Path(t)); self.assertEqual(set(f), {"ur_srt", "ur_vtt", "en_vtt", "hi_vtt"}); self.assertTrue(f["ur_vtt"].read_text(encoding="utf-8").startswith("WEBVTT\n\n00:00:00.120 --> ")); self.assertIn("1\n00:00:00,120 --> ", f["ur_srt"].read_text(encoding="utf-8"))

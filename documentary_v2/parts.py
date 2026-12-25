@@ -30,7 +30,7 @@ def clip_plan(v: dict[str, Any], a: float, b: float, k: int, n: int) -> dict[str
     """The same kind of plan as a whole video, with times counted from the start of the part."""
     from documentary_v2 import storyboard as B
     first, last = round(a * v["fps"]), round(b * v["fps"]) if k < n else v["frames"]; start = first / v["fps"]; lines = [{**x, "start": x["start"] - start, "end": x["end"] - start} for x in v["lines"] if a <= x["start"] < b]; w, h = map(int, S.RESOLUTION["clip"].split("x"))
-    cues = [c for x in lines for c in B.cue_times(x[B.CAPTION], x["start"], {"duration": x["end"] - x["start"]}, "clip")]
+    cues = [c for x in lines for c in B.cue_times(x[B.CAPTION], x["start"], {"duration": x["end"] - x["start"], "marks": x.get("marks")}, "clip", x["ur"])]
     return {"id": f"part-{k:02d}", "mode": "clip", "part": k, "parts": n, "width": w, "height": h, "fps": v["fps"], "first": first, "frames": last - first, "duration": (last - first) / v["fps"], "lines": lines, "cues": cues, "chapter_starts": [0.0], "chapter_titles": [""], "voice_engines": v["voice_engines"], "title": v["title"]}
 
 
