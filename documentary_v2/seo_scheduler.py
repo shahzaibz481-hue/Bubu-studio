@@ -44,7 +44,7 @@ def recommend_dynamic_posting_time(platform: str, historical_posts: list[dict[st
 
 # Words that may stand beside the subject in a search phrase. Anything else (other creators' names, films, songs) is
 # left out: a tag that is not about the video is misleading and YouTube punishes it.
-PLAIN = set("a an and the of in on at by to for from with about is was were are did does how what when where who why which urdu hindi english documentary documentaries history historical story real true facts fact explained full film video kahani information mystery science animation 3d map timeline summary".split())
+PLAIN = set("a an and the of in on at by to for from with about is was were are did does how what when where who why which urdu hindi documentary documentaries history historical story real true facts fact explained full film video kahani information mystery science animation 3d map timeline summary".split())
 STOP = set("the and with from that this their into over company history documentary story".split())
 
 
