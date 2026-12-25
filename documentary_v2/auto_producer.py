@@ -492,6 +492,8 @@ def _store_continuation_backlog(backlog_path, episodes):
 
 
 def run_autonomous_production(output_base: Path, *, mode: str = "main", target_size_mb: float = DEFAULT_TARGET_SIZE_MB, now_dt=None):
+    if os.environ.get("GITHUB_ACTIONS", "").lower() == "true" and os.environ.get("GITHUB_REF") != "refs/heads/documentary-studio-v2":
+        raise RuntimeError("Safety stop: Documentary Studio V2 may run only from the documentary-studio-v2 branch. The legacy default-branch scheduler was blocked before it could write to main or V2.")
     if mode not in {"main", "pilot"}:
         raise ValueError(f"Unsupported mode: {mode}")
     now = now_dt or datetime.now(timezone.utc)
