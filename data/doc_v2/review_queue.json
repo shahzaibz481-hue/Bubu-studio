@@ -1635,11 +1635,23 @@
     "part_number": null,
     "total_parts": null,
     "is_test_only": false,
-    "status": "ready_for_review",
-    "locked": false,
+    "status": "approved",
+    "locked": true,
     "publishing_enabled": false,
     "publishing_triggered": false,
     "submitted_at": "2026-12-25T14:45:57.551206+00:00",
-    "decision_history": []
+    "decision_history": [
+      {
+        "production_id": "style-sample-1-202612251432",
+        "action": "approve",
+        "reviewer": "Zaib (repository owner)",
+        "notes": "Approved in the project chat on 2026-12-25: volume 2x, more colourful, the rest is fine.",
+        "timestamp": "2026-12-25T15:38:45.373767+00:00",
+        "publishing_enabled": false,
+        "publishing_triggered": false
+      }
+    ],
+    "approved_at": "2026-12-25T15:38:45.373702+00:00",
+    "approved_by": "Zaib (repository owner)"
   }
 ]

@@ -105,10 +105,12 @@ class Stage:
             nz = n.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 3.1; nz.inputs["Detail"].default_value = 6
             l.new(geo.outputs["Generated"], nz.inputs["Vector"])
             band = n.new("ShaderNodeMapRange"); band.inputs["From Min"].default_value, band.inputs["From Max"].default_value = .48, .80
-            band.inputs["To Max"].default_value = .10 if name == "space" else .05
+            band.inputs["To Max"].default_value = .20 if name == "space" else .05
             l.new(nz.outputs[0], band.inputs["Value"])
             neb = n.new("ShaderNodeMixRGB"); neb.blend_type = "MULTIPLY"; neb.inputs[0].default_value = 1
-            neb.inputs[2].default_value = (.42, .50, 1, 1)
+            hue, tint = n.new("ShaderNodeTexNoise"), n.new("ShaderNodeValToRGB"); hue.inputs["Scale"].default_value = 1.5; l.new(geo.outputs["Generated"], hue.inputs["Vector"]); l.new(hue.outputs[0], tint.inputs[0])
+            for e, (at, c) in zip([*tint.color_ramp.elements, tint.color_ramp.elements.new(.5)], ((.36, (.05, .75, .95, 1)), (.64, (1, .16, .55, 1)), (.5, (.36, .24, 1, 1)))): e.position, e.color = at, c
+            l.new(tint.outputs[0], neb.inputs[2])
             l.new(band.outputs[0], neb.inputs[1])
             a1, a2 = n.new("ShaderNodeMixRGB"), n.new("ShaderNodeMixRGB")
             for a in (a1, a2):
@@ -309,7 +311,7 @@ class Stage:
 
     # ---------- reusable props
     def person(self, path, color, phase=0.0, speed=1.0, size=1.0, carry=False, still=False):
-        skin = self.mat("skin", (.34, .19, .11), rough=.7); cloth = self.mat("cloth", color, rough=.95)
+        skin = self.mat("skin", (.34, .19, .11), rough=.7); cloth = self.mat("cloth" + "_".join(f"{c:.2f}" for c in color), color, rough=.95)
         root = self.empty(); root.scale = (size,) * 3
         self.lathe([(.17, .62), (.23, .74), (.20, 1.05), (.25, 1.36), (.10, 1.46)], cloth, seg=12, parent=root)
         self.lathe([(.25, .34), (.20, .92)], cloth, seg=12, parent=root)
@@ -335,7 +337,7 @@ class Stage:
             for j, s in arms: j.rotation_euler.y = (-2.75 if carry else -sw * s * .8 if not still else -.5 + sw * s)
         self.on(step); return root
 
-    def crowd(self, routes, n, colors=((.72, .62, .46), (.62, .30, .16), (.34, .40, .42), (.78, .70, .58), (.50, .20, .14))):
+    def crowd(self, routes, n, colors=((.85, .72, .42), (.80, .12, .06), (.03, .34, .52), (.92, .50, .05), (.10, .42, .20), (.62, .08, .32))):
         for i in range(n):
             r = routes[i % len(routes)]; off = Vector((self.rng.uniform(-.7, .7), self.rng.uniform(-.7, .7), 0))
             pts = [Vector(p) + off for p in (r if self.rng.random() < .5 else r[::-1])]
@@ -388,8 +390,13 @@ class Stage:
             if h > 3: self.box((x + k * w * .3, y - d / 2 - .01, base + h * .74), (.5, .08, .42), dark); self.box((x + w / 2 + .01, y + k * d * .3, base + h * .74), (.08, .5, .42), dark)
         if self.rng.random() < .6: self.box((x - side * w * .22, y + d * .18, top + .95), (w * .42, d * .42, 1.9), mat)
         if self.rng.random() < .5: self.pot((x + side * w * .25, y - d * .25, top + .25), .5)
-        if self.rng.random() < .4:
-            m = self.mat("awning", self.rng.choice(((.50, .18, .10), (.20, .32, .36), (.66, .52, .28))), rough=.95); aw = self.box((x, y - d / 2 - .8, base + 2.5), (w * .55, 1.6, .05), m); aw.rotation_euler.x = .22
+        if self.rng.random() < .85:
+            c = self.rng.randrange(len(CLOTH)); m = self.mat(f"cloth{c}", CLOTH[c], rough=.95); aw = self.box((x, y - d / 2 - .8, base + 2.5), (w * .55, 1.6, .05), m); aw.rotation_euler.x = .22
+        if self.rng.random() < .55:   # dyed cloth and mats drying on the roof
+            c = self.rng.randrange(len(CLOTH)); self.box((x + side * w * .18, y + d * .20, top + .06), (w * .34, d * .30, .05), self.mat(f"cloth{c}", CLOTH[c], rough=.95))
+
+
+CLOTH = ((.78, .07, .05), (.02, .36, .46), (.92, .46, .03), (.05, .10, .46), (.05, .36, .12), (.70, .08, .30))   # strong dyed colours
 
 
 def ease(x: float) -> float:
@@ -411,9 +418,9 @@ def noise2(x, y, seed=0.0):
 
 # ================================================================ scenes
 def ancient_city(s: Stage):
-    s.sky(s.p.get("sky", "gold"), fog=.0022)
-    brick = [s.mat(f"brick{i}", c, vary=.18, scale=1.5, brick=True) for i, c in enumerate(((.50, .255, .145), (.56, .31, .18), (.44, .22, .13)))]
-    s.grid(700, 700, 60, 60, s.mat("plain", (.42, .30, .19), vary=.22, scale=.08, bump=.2), lambda x, y: 0 if abs(x) < 75 and abs(y) < 75 else .8 * noise2(x * .05, y * .05))
+    s.sky(s.p.get("sky", "day"), fog=.0009)
+    brick = [s.mat(f"brick{i}", c, vary=.18, scale=1.5, brick=True) for i, c in enumerate(((.52, .20, .10), (.66, .38, .19), (.74, .56, .36)))]
+    s.grid(700, 700, 60, 60, s.mat("plain", (.56, .34, .15), vary=.22, scale=.08, bump=.2), lambda x, y: 0 if abs(x) < 75 and abs(y) < 75 else .8 * noise2(x * .05, y * .05))
     s.grid(150, 150, 1, 1, s.mat("street", (.47, .34, .22), vary=.18, scale=.9, bump=.3), loc=(0, 0, .02))
     B, N = 19.0, 3   # block pitch gives straight main streets
     for bx in range(-N, N + 1):
@@ -428,9 +435,9 @@ def ancient_city(s: Stage):
     s.box((-19, 38, 2.0), (36, 36, 4.0), brick[2]); s.box((-19, 38, 4.6), (31, 31, 1.2), brick[0])
     for k in range(6): s.box((-19 + (k % 3 - 1) * 9, 32 + (k // 3) * 12, 7.2), (6.5, 8, 4), brick[k % 3])
     for k in range(9): s.box((-19, 19.4 - k * .5, 4.0 - k * .45), (7, .55, .45), brick[1])
-    for x, y in ((3.6, -28), (-3.4, 12), (22.6, -8), (3.8, 42), (-60, -70), (62, -74), (70, 40), (-78, 10)): s.palm((x, y, 0), s.rng.uniform(5.5, 8))
+    for x, y in ((3.6, -28), (-3.4, 12), (22.6, -8), (3.8, 42), (-60, -70), (62, -74), (70, 40), (-78, 10), (22, 26), (-22, -30), (41, 6), (41, -34), (3.5, 6), (22.4, -44), (60, -20), (-41, -8)): s.palm((x, y, 0), s.rng.uniform(5.5, 8))
     s.water(46, 600, (118, 0, .15), amp=.04, n=40, wl=5)
-    s.crowd([[(0, -60, 0), (0, 62, 0)], [(-55, 0, 0), (58, 0, 0)], [(19, -50, 0), (19, 50, 0)]], 16)
+    s.crowd([[(-2.4, -6, 0), (-2.4, 62, 0)], [(-55, 0, 0), (58, 0, 0)], [(19, -50, 0), (19, 50, 0)]], 16)
     for x, y in ((14, 14), (-24, -24), (34, 33)): s.smoke((x, y, 6), 8, .55)
     s.birds((5, 10, 24), 10)
     s.pick([
@@ -446,7 +453,7 @@ def drain(s: Stage):
     """Cut-away street: covered brick drain, house outlets, flowing water, cover slabs lifting."""
     import numpy as np
     s.sky(s.p.get("sky", "day"), fog=.003)
-    b1, b2 = s.mat("dbrick", (.52, .27, .15), vary=.2, brick=True, scale=1.5), s.mat("dbrick2", (.44, .22, .13), vary=.2, brick=True, scale=1.5)
+    b1, b2 = s.mat("dbrick", (.52, .27, .15), vary=.2, brick=True, scale=1.5), s.mat("dbrick2", (.70, .48, .27), vary=.2, brick=True, scale=1.5)
     earth = s.mat("earth", (.26, .165, .10), vary=.3, scale=1.2, bump=.6); street = s.mat("st", (.48, .35, .23), vary=.18, scale=1.1, bump=.3)
     for side in (-1, 1):
         s.box((side * 4.6, 0, -1.6), (7.4, 44, 3.0), earth); s.box((side * 4.6, 0, -.05), (7.4, 44, .10), street)
@@ -458,6 +465,7 @@ def drain(s: Stage):
         y = -14 + k * 8
         for side in (-1, 1):
             s.house(side * 6.4, y, 4.8, 6.4, 3.5 + (k % 2) * 1.4, b1 if k % 2 else b2)
+            c = CLOTH[(k * 2 + (side > 0)) % len(CLOTH)]; aw = s.box((side * 3.6, y - 1.6, 2.45), (1.1, 2.6, .05), s.mat("cloth", c, rough=.95)); aw.rotation_euler.y = side * .25; s.box((side * 3.96, y + 1.7, 1.5), (.05, .95, 1.5), s.mat("cloth", CLOTH[(k + 3) % len(CLOTH)], rough=.95))
             s.box((side * 2.4, y + 1.4, -.12), (3.0, .5, .34), b2); s.box((side * 2.4, y + 1.4, .07), (3.0, .26, .06), s.mat("flow", (.03, .15, .19)))
             fall = s.box((side * .60, y + 1.4, -.55), (.07, .24, 1.05), s.mat("spill", (.45, .66, .74), rough=.1, emit=.12))
             s.on(lambda t, u, f=fall, p=k: setattr(f, "scale", (1 + .25 * math.sin(t * 13 + p), 1 + .12 * math.sin(t * 9 + p), 1)))
@@ -687,9 +695,9 @@ def infall(s: Stage):
 def star_orbits(s: Stage):
     """Stars circling an unseen mass on Kepler ellipses, with the S2 star highlighted."""
     s.sky("space"); focus = s.ball((0, 0, 0), .16, s.glow("shadow", (0, 0, 0), 0), 24); s.torus(.24, .02, s.glow("mark", (1, .55, .14), 5), seg=48, ring=6)
-    data = [(5.2, .88, 16.0, .4, .6, (.70, .84, 1), .20), (3.6, .55, 12, 2.0, -.5, (1, .80, .55), .13), (6.8, .40, 26, 3.4, .35, (1, .72, .48), .14), (4.4, .72, 14, 4.6, .9, (.75, .86, 1), .12), (7.8, .62, 32, 5.5, -.3, (1, .92, .80), .13), (2.6, .30, 9, 1.2, .2, (.80, .90, 1), .10)]
+    data = [(5.2, .88, 16.0, .4, .6, (.20, .55, 1), .20), (3.6, .55, 12, 2.0, -.5, (1, .50, .10), .13), (6.8, .40, 26, 3.4, .35, (1, .18, .12), .14), (4.4, .72, 14, 4.6, .9, (.15, .85, .80), .12), (7.8, .62, 32, 5.5, -.3, (1, .78, .15), .13), (2.6, .30, 9, 1.2, .2, (.75, .25, 1), .10)]
     for i, (a, e, T, w, inc, c, r) in enumerate(data):
-        ro = s.empty(); ro.rotation_euler = (inc, 0, w); pt = lambda E, a=a, e=e: Vector((a * (math.cos(E) - e), a * math.sqrt(1 - e * e) * math.sin(E), 0)); s.path([pt(TAU * k / 140) for k in range(141)], .028 if i == 0 else .012, s.glow(f"orb{i}", c, 1.6 if i == 0 else .5)).parent = ro; st = s.ball((0, 0, 0), r, s.glow(f"s{i}", c, 9), 18); st.parent = ro
+        ro = s.empty(); ro.rotation_euler = (inc, 0, w); pt = lambda E, a=a, e=e: Vector((a * (math.cos(E) - e), a * math.sqrt(1 - e * e) * math.sin(E), 0)); s.path([pt(TAU * k / 140) for k in range(141)], .028 if i == 0 else .012, s.glow(f"orb{i}", c, 1.6 if i == 0 else .5)).parent = ro; st = s.ball((0, 0, 0), r, s.glow(f"s{i}", c, 3.2), 18); st.parent = ro
         def step(t, u, st=st, pt=pt, e=e, T=T, i=i):
             M = TAU * (t / T * 1.6 + i * .21 + .35); E = M
             for _ in range(7): E -= (E - e * math.sin(E) - M) / (1 - e * math.cos(E))

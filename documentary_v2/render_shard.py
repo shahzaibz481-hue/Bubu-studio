@@ -30,7 +30,7 @@ CURVE = [min(255, max(0, int(255 * ((x / 255) + .16 * ((x / 255) - .42) * 4 * (x
 
 def grade(im: Image.Image, fade: float = 1.0) -> Image.Image:
     """Filmic finishing: contrast curve, colour, soft highlight bloom, vignette and fades."""
-    im = ImageEnhance.Color(im.convert("RGB").point(CURVE)).enhance(1.26)
+    im = ImageEnhance.Color(im.convert("RGB").point(CURVE)).enhance(1.52)
     small = im.resize((im.width // 4, im.height // 4), Image.BILINEAR).point(lambda v: int(max(0, v - 178) * .62)).filter(ImageFilter.GaussianBlur(im.height / 130))
     im = ImageChops.multiply(ImageChops.screen(im, small.resize(im.size, Image.BILINEAR)), _vignette(im.size))
     return im if fade >= .999 else ImageEnhance.Brightness(im).enhance(max(0.0, fade))

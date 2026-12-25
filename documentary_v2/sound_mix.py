@@ -70,8 +70,8 @@ def voice_track(items: list[tuple[float, Path]], seconds: float, out: Path) -> N
 
 
 def mix(voice: Path, music: Path, out: Path) -> None:
-    """Narration on top; the score ducks whenever the narrator speaks; broadcast-style loudness."""
+    """Narration on top; the score ducks whenever the narrator speaks; then +6 dB (twice the level), as the owner asked."""
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(voice), "-i", str(music), "-filter_complex",
         "[0:a]highpass=f=75,acompressor=threshold=-20dB:ratio=2.6:attack=8:release=140,volume=3dB,aformat=channel_layouts=stereo,asplit[v][k];[1:a]volume=0.42[m];"
-        "[m][k]sidechaincompress=threshold=0.02:ratio=7:attack=60:release=520[d];[v][d]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-15:TP=-1.5:LRA=9,aresample=48000[a]",
+        "[m][k]sidechaincompress=threshold=0.02:ratio=7:attack=60:release=520[d];[v][d]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-15:TP=-1.5:LRA=9,volume=6dB,alimiter=limit=0.84:attack=4:release=60:level=0,aresample=48000[a]",
         "-map", "[a]", "-ac", "2", str(out)], check=True)

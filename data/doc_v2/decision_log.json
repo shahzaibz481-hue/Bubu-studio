@@ -1,1 +1,11 @@
-[]
+[
+  {
+    "production_id": "style-sample-1-202612251432",
+    "action": "approve",
+    "reviewer": "Zaib (repository owner)",
+    "notes": "Approved in the project chat on 2026-12-25: volume 2x, more colourful, the rest is fine.",
+    "timestamp": "2026-12-25T15:38:45.373767+00:00",
+    "publishing_enabled": false,
+    "publishing_triggered": false
+  }
+]
