@@ -1,11 +1,11 @@
 {
- "made": "2026-12-25 00:30 PKT",
+ "made": "2026-12-25 09:06 PKT",
  "today": "2026-12-25",
  "platforms": {
   "youtube": {
    "available": true,
    "reason": null,
-   "updated": "2026-12-24T19:22:25Z",
+   "updated": "2026-12-25T03:52:25Z",
    "followers": 37,
    "yesterday": {
     "date": "2026-12-24",
@@ -48,49 +48,27 @@
  ],
  "best_video_yesterday": null,
  "posting": {
-  "date": "2026-12-24",
+  "date": "2026-12-25",
   "batches": [
-   "20261224"
+   "20261225"
   ],
-  "waiting_for_approve": [],
+  "waiting_for_approve": [
+   "20261225"
+  ],
   "youtube": {
-   "state": "pending",
+   "state": "waiting for your Approve",
    "done": 0,
-   "scheduled": 0,
-   "of": 3,
-   "failed": [],
-   "pending": [
-    "20261224:main",
-    "20261224:short1",
-    "20261224:short2"
-   ],
-   "links": {}
+   "of": 0
   },
   "tiktok": {
-   "state": "pending",
+   "state": "waiting for your Approve",
    "done": 0,
-   "scheduled": 4,
-   "of": 7,
-   "failed": [],
-   "pending": [
-    "20261224:main",
-    "20261224:short1",
-    "20261224:short2"
-   ],
-   "links": {}
+   "of": 0
   },
   "instagram": {
-   "state": "posted",
-   "done": 3,
-   "scheduled": 0,
-   "of": 3,
-   "failed": [],
-   "pending": [],
-   "links": {
-    "20261224:main": "https://www.instagram.com/reel/DhU8-61tCcs/",
-    "20261224:short1": "https://www.instagram.com/reel/DhU8-nZvWOf/",
-    "20261224:short2": "https://www.instagram.com/reel/DhU8-e_hfO0/"
-   }
+   "state": "waiting for your Approve",
+   "done": 0,
+   "of": 0
   }
  }
 }
