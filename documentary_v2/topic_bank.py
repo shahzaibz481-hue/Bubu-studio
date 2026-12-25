@@ -35,6 +35,11 @@ NOT_A_FILM = re.compile(r"^(list|lists|index|outline|timeline|glossary|history|g
 CRUEL = re.compile(r"massacre|genocide|holocaust|rape|sexual|porn|terror|shooting|bombing|suicide|murder|serial killer|slave|slavery|concentration camp|execution|lynching|hamas|israel|palestin|gaza|ukrain|kashmir|taliban|isis|al-qaeda|9/11|september 11|blasphem|caste", re.I)
 SENSITIVE_KINDS = re.compile(r"living|born \d{4}|politician|prophet|religio", re.I)
 OTHER_THINGS = re.compile(r"\b(films?|novels?|novella|short story|play by|opera|musical|album|song|single by|band|comics?|character|television|tv series|episode|video game|franchise|actor|actress|singer|musician|composer|footballer|player|athlete|wrestler|writer|author|poet|painter|artist|lawyer|judge|general|admiral|president|monarch|king of|queen of|emperor|prime minister|saint|apostle|theologian|journalist|activist|sovereign state|country in|state of|province of|county|capital (and|city)|species|genus|breed|family of|wikimedia|topics referred|surname|given name|website|academic|university|terrorist|militant|war in|civil war|insurgency)\b", re.I)
+# Never filmed, whatever the numbers say: faith and its figures, and hateful people. A narrator on a kids-branded channel must not go near them.
+FAITH = re.compile(r"\b(god|gods|goddess|deity|deities|religion|religious|islam\w*|muslim|muhammad|christian\w*|jesus|jewish|judaism|hindu\w*|sikh\w*|buddha|biblical|bible|quran|torah|holy|sacred|pilgrimage|mosque|church|temple|synagogue|shrine|relig\w*|theolog\w*|spiritual|sect|cult|creed|prayer|afterlife|abrahamic|mytholog\w*|angel|demon|hell|heaven|scientology|mary|ark of|saints?|nazi|hitler|dictator)\b", re.I)
+ORDINARY = re.compile(r"(?<!ancient )(?<!ruined )(?<!former )(?<!lost )(?<!abandoned )\b(city|town|capital|municipality|metropolis) (in|of|and)\b|largest city|\b(territory|region|district|prefecture|island country|continent|language|medication|drug|chemical|colou?r|animal|mammal|plant|cat|dog|beverage|newspaper|magazine|concept|theory|philosoph\w*|practice|disorder|disease|political|politics|dynasty|ethnic group|people)\b", re.I)
+THING = re.compile(r"\b(ship|warship|liner|vessel|submarine|airship|aircraft|orbiter|spacecraft|spaceflight|probe|rover|mission|expedition|colony|empire|city-state|civili[sz]ation|bridge|tower)\b", re.I)
+PERSON = re.compile(r"\((c\. ?|born |died )?\d{1,4}[^)]*\)|\b(businessman|businesswoman|industrialist|magnate|explorer|astronaut|physicist|astronomer|scientist|engineer|officer|navigator|mountaineer|aviator|socialite|queen|princess|prince|sultan|caliph|pharaoh|ruler|founder|leader of|revolutionary|statesman)\b", re.I)
 
 
 def ask(**q: Any) -> Iterable[list[dict[str, Any]]]:
@@ -62,7 +67,9 @@ def found(search: str) -> list[dict[str, Any]]:
     return list(out.values())
 
 
-def fit(d: dict[str, Any]) -> bool:
+def fit(d: dict[str, Any], slug: str = "") -> bool:
+    about, both = d["about"], d["title"] + " " + d["about"]
+    if not about or FAITH.search(both) or ORDINARY.search(about) or (PERSON.search(about) and slug != "business-billionaires" and not THING.search(about)): return False      # no description: nothing to judge it by
     return not d["bad"] and d["bytes"] >= MIN_BYTES and d["languages"] >= MIN_LANGUAGES and d["readers"] >= MIN_READERS and not NOT_A_FILM.search(d["title"]) and not CRUEL.search(d["title"] + " " + d["about"]) and not SENSITIVE_KINDS.search(d["about"]) and not OTHER_THINGS.search(d["about"])
 
 
@@ -70,8 +77,8 @@ def collect(slug: str, look: Callable[[str], list[dict[str, Any]]] = found, say:
     """The most read subjects of one studio category."""
     good: dict[str, dict[str, Any]] = {}
     for seed in SEEDS[slug]:
-        rows = [d for d in look(f'incategory:"{seed}"') if fit(d)]
-        if len(rows) < ENOUGH: rows += [d for d in look(f'deepcat:"{seed}"') if fit(d)]      # its subcategories too
+        rows = [d for d in look(f'incategory:"{seed}"') if fit(d, slug)]
+        if len(rows) < ENOUGH: rows += [d for d in look(f'deepcat:"{seed}"') if fit(d, slug)]      # its subcategories too
         before = len(good)
         for d in rows: good.setdefault(d["title"], {"title": d["title"], "about": d["about"][:90], "kind": seed, "readers": d["readers"], "languages": d["languages"]})
         say(f"[topics] {slug} / {seed}: {len(good) - before} new subjects", flush=True)
@@ -123,7 +130,8 @@ def refuse(data: Path, title: str) -> None:
 
 def stale(data: Path, now: datetime | None = None) -> list[str]:
     """Categories to collect again: running low, or older than half a year (what people read changes)."""
-    b = load(data); old = not b["updated"] or datetime.fromisoformat(b["updated"]) < (now or datetime.now(timezone.utc)) - timedelta(days=180); n = left(data); return [s for s in SEEDS if old or n[s] < LOW]
+    seen = load(data).get("collected", {}); n = left(data); today = now or datetime.now(timezone.utc); age = lambda s: today - datetime.fromisoformat(seen[s]) if s in seen else timedelta(days=9999)
+    return [s for s in SEEDS if age(s) > timedelta(days=180) or (n[s] < LOW and age(s) > timedelta(days=30))]
 
 
 def refill(data: Path, slugs: list[str]) -> Callable[[], None]:
@@ -133,7 +141,7 @@ def refill(data: Path, slugs: list[str]) -> Callable[[], None]:
         b = load(data)
         for s, rows in fresh.items():
             if len(rows) < 20: print(f"[topics] {s}: only {len(rows)} found, the old list stays"); continue
-            old = {t["title"]: t for t in b["topics"].get(s, [])}; new = {t["title"] for t in rows}
+            b.setdefault("collected", {})[s] = utc_now_iso(); old = {t["title"]: t for t in b["topics"].get(s, [])}; new = {t["title"] for t in rows}
             b["topics"][s] = ([{**t, **({"refused": old[t["title"]]["refused"]} if old.get(t["title"], {}).get("refused") else {})} for t in rows] + [t for k, t in old.items() if k not in new])[:2 * KEEP]
         taken: set[str] = set()
         for s in SEEDS: b["topics"][s] = [t for t in b["topics"].get(s, []) if not (t["title"] in taken or taken.add(t["title"]))]      # one category per subject

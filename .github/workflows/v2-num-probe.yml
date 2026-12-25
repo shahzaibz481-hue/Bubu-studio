@@ -1,0 +1,17 @@
+name: probe numbers
+on: { push: { branches: [claude/project-thread-kuaq56], paths: [.github/workflows/v2-num-probe.yml] } }
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    strategy: { fail-fast: false, matrix: { t: ["K2|Krakatoa", "Titanic|Burj Khalifa", "Olympus Mons|Mariana Trench", "Great Pyramid of Giza|Lake Baikal", "Toyota|RMS Queen Mary"] } }
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          timeout 390 python -u - <<'P'
+          import time; from documentary_v2 import knowledge as K, research as R
+          for t in "${{ matrix.t }}".split("|"):
+              a=time.time(); art=R.article(t)
+              try: r=K.look_up(art); print("NUM",t,r,round(time.time()-a),"s")
+              except Exception as e: print("NUM",t,repr(e))
+          P
