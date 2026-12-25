@@ -4858,5 +4858,877 @@
     ],
     "approved_at": "2026-12-25T22:29:06.349915+00:00",
     "approved_by": "shahzaibz481-hue"
+  },
+  {
+    "production_id": "doc2-20261225-business-bil-65565d7f-short-01",
+    "main_production_id": "doc2-20261225-business-bil-65565d7f",
+    "pack_id": "dutch-east-india-company-voc",
+    "mode": "short",
+    "title": "The Company That Could Declare War",
+    "on_screen_language": "English",
+    "summary": "The Dutch East India Company sold shares to the public, sailed thousands of ships and could wage war. This film follows how a trading company became a power, and what its profits cost other people.",
+    "language": "Urdu",
+    "category": "Business & Billionaires",
+    "category_slug": "business-billionaires",
+    "duration_seconds": 34.17,
+    "size_mb": 25.13,
+    "output_resolution": "1080x1920",
+    "native_resolution": "1080x1920",
+    "fps": 24,
+    "render_engine": "blender_3d",
+    "render_evidence": {
+      "software": "Blender 5.0.1",
+      "frames": 820,
+      "machine_minutes": 262
+    },
+    "video_path": "data/doc_v2/runs/doc2-20261225-business-bil-65565d7f/short-01.mp4",
+    "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261225-business-bil-65565d7f/short-01.mp4",
+    "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261225-business-bil-65565d7f/short-01.jpg",
+    "subtitle_urls": {
+      "en_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261225-business-bil-65565d7f/short-01_subtitles_en.vtt",
+      "ur_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261225-business-bil-65565d7f/short-01_subtitles_ur.vtt",
+      "hi_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261225-business-bil-65565d7f/short-01_subtitles_hi.vtt",
+      "ur_srt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261225-business-bil-65565d7f/short-01_subtitles_ur.srt"
+    },
+    "audio": {
+      "engine": "edge-tts ur-PK-AsadNeural",
+      "voice_narrated": true
+    },
+    "sources": [
+      {
+        "id": "umass",
+        "title": "University of Massachusetts Dartmouth: The VOC",
+        "url": "https://euro.sites.umassd.edu/files/2017/02/thevoc.pdf"
+      },
+      {
+        "id": "wiki",
+        "title": "Wikipedia: Dutch East India Company",
+        "url": "https://en.wikipedia.org/wiki/Dutch_East_India_Company"
+      }
+    ],
+    "facts": [
+      {
+        "claim": "The company was founded on 20 March 1602",
+        "sources": [
+          "umass",
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "Its charter let it make treaties, wage war and build forts",
+        "sources": [
+          "umass",
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "Its first capital was about 6.4 million guilders",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "Trading in its shares led to the Amsterdam Stock Exchange",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "Batavia, today's Jakarta, became its Asian headquarters in 1619",
+        "sources": [
+          "umass",
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "Nearly a million Europeans travelled on 4,785 of its ships between 1602 and 1796",
+        "sources": [
+          "wiki"
+        ],
+        "status": "estimate"
+      },
+      {
+        "claim": "Of roughly 15,000 people on the Banda Islands, about 14,000 were killed, enslaved or fled",
+        "sources": [
+          "wiki"
+        ],
+        "status": "estimate"
+      },
+      {
+        "claim": "Later dividends exceeded earnings and war with Britain hurt it badly",
+        "sources": [
+          "umass",
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The company ended in 1799",
+        "sources": [
+          "umass",
+          "wiki"
+        ],
+        "status": "established"
+      }
+    ],
+    "chapters": [],
+    "seo": {
+      "youtube": {
+        "title": "The Company That Could Declare War | Dutch East India Company Urdu Documentary",
+        "description": "Can a company start a war? One company really could.\nDutch East India Company documentary in Urdu: real facts, sources below.\n\nIt was the VOC, the Dutch East India Company, founded in 1602. The government gave it rights that no ordinary company has today.\n\nNarration: Urdu. Subtitles: English.\n\nWhich part surprised you most? Tell us in the comments.\n\nSources\n- University of Massachusetts Dartmouth: The VOC: https://euro.sites.umassd.edu/files/2017/02/thevoc.pdf\n- Wikipedia: Dutch East India Company: https://en.wikipedia.org/wiki/Dutch_East_India_Company\n\n#DutchEastIndiaCompany #UrduDocumentary #Documentary #VOC #FirstStockExchange",
+        "tags": [
+          "Dutch East India Company",
+          "Dutch East India Company documentary",
+          "Dutch East India Company urdu",
+          "dutch east india company explained",
+          "dutch east india company hindi",
+          "dutch east india company history",
+          "history of dutch east india company",
+          "dutch east india company voc",
+          "the dutch east india company",
+          "dutch east india company in hindi",
+          "VOC",
+          "first stock exchange",
+          "business history",
+          "spice trade",
+          "richest company",
+          "company documentary",
+          "Urdu documentary"
+        ],
+        "schedule": {
+          "platform": "youtube",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "youtube_shorts": {
+        "title": "The Company That Could Declare War | Dutch East India Company #Shorts",
+        "description": "Can a company start a war? One company really could.\nDutch East India Company documentary in Urdu: real facts, sources below.\n\nNarration: Urdu. Subtitles: English.\n\nSources\n- University of Massachusetts Dartmouth: The VOC: https://euro.sites.umassd.edu/files/2017/02/thevoc.pdf\n- Wikipedia: Dutch East India Company: https://en.wikipedia.org/wiki/Dutch_East_India_Company\n\n#Shorts #DutchEastIndiaCompany #UrduDocumentary #VOC",
+        "tags": [
+          "Dutch East India Company",
+          "Dutch East India Company documentary",
+          "Dutch East India Company urdu",
+          "dutch east india company explained",
+          "dutch east india company hindi",
+          "dutch east india company history",
+          "history of dutch east india company",
+          "dutch east india company voc",
+          "the dutch east india company",
+          "dutch east india company in hindi",
+          "VOC",
+          "first stock exchange",
+          "business history",
+          "spice trade",
+          "richest company",
+          "company documentary",
+          "Urdu documentary"
+        ],
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "youtube_shorts",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "tiktok": {
+        "caption": "The Company That Could Declare War\n\nCan a company start a war? One company really could.\n\nFollow for a new documentary every day.\n\n#DutchEastIndiaCompany #documentary #urdu #LearnOnTikTok #VOC #FirstStockExchange #BusinessHistory #SpiceTrade",
+        "min_spacing_hours": 1.5,
+        "daily_target": 8,
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "tiktok",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "instagram": {
+        "caption": "The Company That Could Declare War\n\nCan a company start a war? One company really could.\n\nFollow for a new documentary every day.\n\n#DutchEastIndiaCompany #documentary #urdu #VOC #FirstStockExchange",
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "instagram",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "facebook": {
+        "title": "The Company That Could Declare War",
+        "caption": "Can a company start a war? One company really could.\n\nIt was the VOC, the Dutch East India Company, founded in 1602. The government gave it rights that no ordinary company has today.\n\nNarration: Urdu. Subtitles: English.\n\nSources\n- University of Massachusetts Dartmouth: The VOC: https://euro.sites.umassd.edu/files/2017/02/thevoc.pdf\n- Wikipedia: Dutch East India Company: https://en.wikipedia.org/wiki/Dutch_East_India_Company\n\n#DutchEastIndiaCompany #documentary #urdu #VOC",
+        "aspect_ratio": "16:9 / 9:16",
+        "schedule": {
+          "platform": "facebook",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "subject": "Dutch East India Company",
+      "searches": [
+        "dutch east india company",
+        "dutch east india company documentary",
+        "dutch east india company explained",
+        "dutch east india company hindi",
+        "dutch east india company history",
+        "history of dutch east india company",
+        "dutch east india company voc",
+        "the dutch east india company",
+        "dutch east india company in hindi"
+      ],
+      "checks": [
+        {
+          "name": "The subject is in the title",
+          "passed": true
+        },
+        {
+          "name": "The title fits (100 characters)",
+          "passed": true
+        },
+        {
+          "name": "The subject is in the first two lines",
+          "passed": true
+        },
+        {
+          "name": "8 or more search tags, within 500 characters",
+          "passed": true
+        },
+        {
+          "name": "3 to 5 hashtags on YouTube",
+          "passed": true
+        },
+        {
+          "name": "5 or fewer hashtags on Instagram",
+          "passed": true
+        },
+        {
+          "name": "Sources are linked",
+          "passed": true
+        }
+      ]
+    },
+    "qc_passed": true,
+    "qc": {
+      "qc_passed": true,
+      "native_resolution": "1080x1920",
+      "output_resolution": "1080x1920",
+      "duration_seconds": 34.17,
+      "render_engine": "blender_3d",
+      "is_main_production": false,
+      "cinematic_3d_verified": true,
+      "data_graphics_present": false,
+      "checks": [
+        {
+          "name": "mp4_exists",
+          "passed": true,
+          "detail": "MP4 exists: /tmp/docv2/out/short-01/short-01.mp4",
+          "severity": "error"
+        },
+        {
+          "name": "file_size_max_100mb",
+          "passed": true,
+          "detail": "Size 25.13 MB; maximum 100 MB.",
+          "severity": "error"
+        },
+        {
+          "name": "duration_short_30_to_60_sec",
+          "passed": true,
+          "detail": "Detected 34.17s; required 30-60s.",
+          "severity": "error"
+        },
+        {
+          "name": "resolution",
+          "passed": true,
+          "detail": "Detected 1080x1920; required 1080x1920.",
+          "severity": "error"
+        },
+        {
+          "name": "fps_24",
+          "passed": true,
+          "detail": "Detected 24.00 FPS.",
+          "severity": "error"
+        },
+        {
+          "name": "audio_stream",
+          "passed": true,
+          "detail": "Audio stream present.",
+          "severity": "error"
+        },
+        {
+          "name": "narration_present",
+          "passed": true,
+          "detail": "Urdu narration present.",
+          "severity": "error"
+        },
+        {
+          "name": "background_music_present",
+          "passed": true,
+          "detail": "Background score present.",
+          "severity": "error"
+        },
+        {
+          "name": "thumbnail_present",
+          "passed": true,
+          "detail": "Thumbnail verified.",
+          "severity": "error"
+        },
+        {
+          "name": "subtitle_ur_vtt",
+          "passed": true,
+          "detail": "Present.",
+          "severity": "error"
+        },
+        {
+          "name": "credible_sources",
+          "passed": true,
+          "detail": "2 source URLs supplied; 1 from trusted domains. Requires 1+ sources, and 1 trusted for main films.",
+          "severity": "error"
+        },
+        {
+          "name": "seo_metadata",
+          "passed": true,
+          "detail": "YouTube SEO present.",
+          "severity": "error"
+        },
+        {
+          "name": "category_set",
+          "passed": true,
+          "detail": "Category: Business & Billionaires",
+          "severity": "error"
+        },
+        {
+          "name": "no_duplicate_production_id",
+          "passed": true,
+          "detail": "Production ID unique.",
+          "severity": "error"
+        },
+        {
+          "name": "cinematic_3d_verified",
+          "passed": true,
+          "detail": "Renderer=blender_3d; Blender shots=4/4; explicit verification=True.",
+          "severity": "error"
+        },
+        {
+          "name": "data_graphics_present",
+          "passed": true,
+          "detail": "Main documentary data graphics not verified.",
+          "severity": "error"
+        },
+        {
+          "name": "no_corrupted_frames",
+          "passed": true,
+          "detail": "820 of 820 frames decode cleanly",
+          "severity": "error"
+        },
+        {
+          "name": "no_black_screens",
+          "passed": true,
+          "detail": "No black screen of half a second or more",
+          "severity": "error"
+        },
+        {
+          "name": "animation_and_movement",
+          "passed": true,
+          "detail": "Picture never stands still for 2.5s",
+          "severity": "error"
+        },
+        {
+          "name": "visual_variety",
+          "passed": true,
+          "detail": "23 clearly different pictures",
+          "severity": "error"
+        },
+        {
+          "name": "audio_video_sync",
+          "passed": true,
+          "detail": "Sound and picture lengths differ by 0.00s",
+          "severity": "error"
+        },
+        {
+          "name": "no_silent_gaps",
+          "passed": true,
+          "detail": "No silent gaps",
+          "severity": "error"
+        },
+        {
+          "name": "loudness",
+          "passed": true,
+          "detail": "-9.9 LUFS",
+          "severity": "error"
+        },
+        {
+          "name": "caption_sync",
+          "passed": true,
+          "detail": "16 captions, 0 without speech, 0.0% of speech uncaptioned",
+          "severity": "error"
+        },
+        {
+          "name": "narration_clarity",
+          "passed": true,
+          "detail": "87% of the script recognised by independent speech recognition",
+          "severity": "error"
+        }
+      ],
+      "blocking_failure_count": 0
+    },
+    "script_origin": "curated",
+    "series_topic_id": null,
+    "episode_id": null,
+    "part_number": null,
+    "total_parts": null,
+    "is_test_only": false,
+    "status": "ready_for_review",
+    "locked": false,
+    "publishing_enabled": false,
+    "publishing_triggered": false,
+    "submitted_at": "2026-12-25T23:57:30.181810+00:00",
+    "decision_history": []
+  },
+  {
+    "production_id": "doc2-20261225-business-bil-65565d7f-short-02",
+    "main_production_id": "doc2-20261225-business-bil-65565d7f",
+    "pack_id": "dutch-east-india-company-voc",
+    "mode": "short",
+    "title": "How the Stock Market Was Born",
+    "on_screen_language": "English",
+    "summary": "The Dutch East India Company sold shares to the public, sailed thousands of ships and could wage war. This film follows how a trading company became a power, and what its profits cost other people.",
+    "language": "Urdu",
+    "category": "Business & Billionaires",
+    "category_slug": "business-billionaires",
+    "duration_seconds": 34.58,
+    "size_mb": 25.55,
+    "output_resolution": "1080x1920",
+    "native_resolution": "1080x1920",
+    "fps": 24,
+    "render_engine": "blender_3d",
+    "render_evidence": {
+      "software": "Blender 5.0.1",
+      "frames": 830,
+      "machine_minutes": 211
+    },
+    "video_path": "data/doc_v2/runs/doc2-20261225-business-bil-65565d7f/short-02.mp4",
+    "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261225-business-bil-65565d7f/short-02.mp4",
+    "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261225-business-bil-65565d7f/short-02.jpg",
+    "subtitle_urls": {
+      "en_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261225-business-bil-65565d7f/short-02_subtitles_en.vtt",
+      "ur_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261225-business-bil-65565d7f/short-02_subtitles_ur.vtt",
+      "hi_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261225-business-bil-65565d7f/short-02_subtitles_hi.vtt",
+      "ur_srt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261225-business-bil-65565d7f/short-02_subtitles_ur.srt"
+    },
+    "audio": {
+      "engine": "edge-tts ur-PK-AsadNeural",
+      "voice_narrated": true
+    },
+    "sources": [
+      {
+        "id": "umass",
+        "title": "University of Massachusetts Dartmouth: The VOC",
+        "url": "https://euro.sites.umassd.edu/files/2017/02/thevoc.pdf"
+      },
+      {
+        "id": "wiki",
+        "title": "Wikipedia: Dutch East India Company",
+        "url": "https://en.wikipedia.org/wiki/Dutch_East_India_Company"
+      }
+    ],
+    "facts": [
+      {
+        "claim": "The company was founded on 20 March 1602",
+        "sources": [
+          "umass",
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "Its charter let it make treaties, wage war and build forts",
+        "sources": [
+          "umass",
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "Its first capital was about 6.4 million guilders",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "Trading in its shares led to the Amsterdam Stock Exchange",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "Batavia, today's Jakarta, became its Asian headquarters in 1619",
+        "sources": [
+          "umass",
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "Nearly a million Europeans travelled on 4,785 of its ships between 1602 and 1796",
+        "sources": [
+          "wiki"
+        ],
+        "status": "estimate"
+      },
+      {
+        "claim": "Of roughly 15,000 people on the Banda Islands, about 14,000 were killed, enslaved or fled",
+        "sources": [
+          "wiki"
+        ],
+        "status": "estimate"
+      },
+      {
+        "claim": "Later dividends exceeded earnings and war with Britain hurt it badly",
+        "sources": [
+          "umass",
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The company ended in 1799",
+        "sources": [
+          "umass",
+          "wiki"
+        ],
+        "status": "established"
+      }
+    ],
+    "chapters": [],
+    "seo": {
+      "youtube": {
+        "title": "How the Stock Market Was Born | Dutch East India Company Urdu Documentary",
+        "description": "The story of the stock market does not begin with a bank, but with pepper and cloves.\nDutch East India Company documentary in Urdu: real facts, sources below.\n\nIn 1602 Dutch merchants needed a great deal of money to send ships to Asia. But the risk was high, because ships could sink.\n\nNarration: Urdu. Subtitles: English.\n\nWhich part surprised you most? Tell us in the comments.\n\nSources\n- University of Massachusetts Dartmouth: The VOC: https://euro.sites.umassd.edu/files/2017/02/thevoc.pdf\n- Wikipedia: Dutch East India Company: https://en.wikipedia.org/wiki/Dutch_East_India_Company\n\n#DutchEastIndiaCompany #UrduDocumentary #Documentary #VOC #FirstStockExchange",
+        "tags": [
+          "Dutch East India Company",
+          "Dutch East India Company documentary",
+          "Dutch East India Company urdu",
+          "dutch east india company explained",
+          "dutch east india company hindi",
+          "dutch east india company history",
+          "history of dutch east india company",
+          "dutch east india company voc",
+          "the dutch east india company",
+          "dutch east india company in hindi",
+          "VOC",
+          "first stock exchange",
+          "business history",
+          "spice trade",
+          "richest company",
+          "company documentary",
+          "Urdu documentary"
+        ],
+        "schedule": {
+          "platform": "youtube",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "youtube_shorts": {
+        "title": "How the Stock Market Was Born | Dutch East India Company #Shorts",
+        "description": "The story of the stock market does not begin with a bank, but with pepper and cloves.\nDutch East India Company documentary in Urdu: real facts, sources below.\n\nNarration: Urdu. Subtitles: English.\n\nSources\n- University of Massachusetts Dartmouth: The VOC: https://euro.sites.umassd.edu/files/2017/02/thevoc.pdf\n- Wikipedia: Dutch East India Company: https://en.wikipedia.org/wiki/Dutch_East_India_Company\n\n#Shorts #DutchEastIndiaCompany #UrduDocumentary #VOC",
+        "tags": [
+          "Dutch East India Company",
+          "Dutch East India Company documentary",
+          "Dutch East India Company urdu",
+          "dutch east india company explained",
+          "dutch east india company hindi",
+          "dutch east india company history",
+          "history of dutch east india company",
+          "dutch east india company voc",
+          "the dutch east india company",
+          "dutch east india company in hindi",
+          "VOC",
+          "first stock exchange",
+          "business history",
+          "spice trade",
+          "richest company",
+          "company documentary",
+          "Urdu documentary"
+        ],
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "youtube_shorts",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "tiktok": {
+        "caption": "How the Stock Market Was Born\n\nThe story of the stock market does not begin with a bank, but with pepper and cloves.\n\nFollow for a new documentary every day.\n\n#DutchEastIndiaCompany #documentary #urdu #LearnOnTikTok #VOC #FirstStockExchange #BusinessHistory #SpiceTrade",
+        "min_spacing_hours": 1.5,
+        "daily_target": 8,
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "tiktok",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "instagram": {
+        "caption": "How the Stock Market Was Born\n\nThe story of the stock market does not begin with a bank, but with pepper and cloves.\n\nFollow for a new documentary every day.\n\n#DutchEastIndiaCompany #documentary #urdu #VOC #FirstStockExchange",
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "instagram",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "facebook": {
+        "title": "How the Stock Market Was Born",
+        "caption": "The story of the stock market does not begin with a bank, but with pepper and cloves.\n\nIn 1602 Dutch merchants needed a great deal of money to send ships to Asia. But the risk was high, because ships could sink.\n\nNarration: Urdu. Subtitles: English.\n\nSources\n- University of Massachusetts Dartmouth: The VOC: https://euro.sites.umassd.edu/files/2017/02/thevoc.pdf\n- Wikipedia: Dutch East India Company: https://en.wikipedia.org/wiki/Dutch_East_India_Company\n\n#DutchEastIndiaCompany #documentary #urdu #VOC",
+        "aspect_ratio": "16:9 / 9:16",
+        "schedule": {
+          "platform": "facebook",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "subject": "Dutch East India Company",
+      "searches": [
+        "dutch east india company",
+        "dutch east india company documentary",
+        "dutch east india company explained",
+        "dutch east india company hindi",
+        "dutch east india company history",
+        "history of dutch east india company",
+        "dutch east india company voc",
+        "the dutch east india company",
+        "dutch east india company in hindi"
+      ],
+      "checks": [
+        {
+          "name": "The subject is in the title",
+          "passed": true
+        },
+        {
+          "name": "The title fits (100 characters)",
+          "passed": true
+        },
+        {
+          "name": "The subject is in the first two lines",
+          "passed": true
+        },
+        {
+          "name": "8 or more search tags, within 500 characters",
+          "passed": true
+        },
+        {
+          "name": "3 to 5 hashtags on YouTube",
+          "passed": true
+        },
+        {
+          "name": "5 or fewer hashtags on Instagram",
+          "passed": true
+        },
+        {
+          "name": "Sources are linked",
+          "passed": true
+        }
+      ]
+    },
+    "qc_passed": true,
+    "qc": {
+      "qc_passed": true,
+      "native_resolution": "1080x1920",
+      "output_resolution": "1080x1920",
+      "duration_seconds": 34.58,
+      "render_engine": "blender_3d",
+      "is_main_production": false,
+      "cinematic_3d_verified": true,
+      "data_graphics_present": false,
+      "checks": [
+        {
+          "name": "mp4_exists",
+          "passed": true,
+          "detail": "MP4 exists: /tmp/docv2/out/short-02/short-02.mp4",
+          "severity": "error"
+        },
+        {
+          "name": "file_size_max_100mb",
+          "passed": true,
+          "detail": "Size 25.55 MB; maximum 100 MB.",
+          "severity": "error"
+        },
+        {
+          "name": "duration_short_30_to_60_sec",
+          "passed": true,
+          "detail": "Detected 34.58s; required 30-60s.",
+          "severity": "error"
+        },
+        {
+          "name": "resolution",
+          "passed": true,
+          "detail": "Detected 1080x1920; required 1080x1920.",
+          "severity": "error"
+        },
+        {
+          "name": "fps_24",
+          "passed": true,
+          "detail": "Detected 24.00 FPS.",
+          "severity": "error"
+        },
+        {
+          "name": "audio_stream",
+          "passed": true,
+          "detail": "Audio stream present.",
+          "severity": "error"
+        },
+        {
+          "name": "narration_present",
+          "passed": true,
+          "detail": "Urdu narration present.",
+          "severity": "error"
+        },
+        {
+          "name": "background_music_present",
+          "passed": true,
+          "detail": "Background score present.",
+          "severity": "error"
+        },
+        {
+          "name": "thumbnail_present",
+          "passed": true,
+          "detail": "Thumbnail verified.",
+          "severity": "error"
+        },
+        {
+          "name": "subtitle_ur_vtt",
+          "passed": true,
+          "detail": "Present.",
+          "severity": "error"
+        },
+        {
+          "name": "credible_sources",
+          "passed": true,
+          "detail": "2 source URLs supplied; 1 from trusted domains. Requires 1+ sources, and 1 trusted for main films.",
+          "severity": "error"
+        },
+        {
+          "name": "seo_metadata",
+          "passed": true,
+          "detail": "YouTube SEO present.",
+          "severity": "error"
+        },
+        {
+          "name": "category_set",
+          "passed": true,
+          "detail": "Category: Business & Billionaires",
+          "severity": "error"
+        },
+        {
+          "name": "no_duplicate_production_id",
+          "passed": true,
+          "detail": "Production ID unique.",
+          "severity": "error"
+        },
+        {
+          "name": "cinematic_3d_verified",
+          "passed": true,
+          "detail": "Renderer=blender_3d; Blender shots=4/4; explicit verification=True.",
+          "severity": "error"
+        },
+        {
+          "name": "data_graphics_present",
+          "passed": true,
+          "detail": "Main documentary data graphics not verified.",
+          "severity": "error"
+        },
+        {
+          "name": "no_corrupted_frames",
+          "passed": true,
+          "detail": "830 of 830 frames decode cleanly",
+          "severity": "error"
+        },
+        {
+          "name": "no_black_screens",
+          "passed": true,
+          "detail": "No black screen of half a second or more",
+          "severity": "error"
+        },
+        {
+          "name": "animation_and_movement",
+          "passed": true,
+          "detail": "Picture never stands still for 2.5s",
+          "severity": "error"
+        },
+        {
+          "name": "visual_variety",
+          "passed": true,
+          "detail": "30 clearly different pictures",
+          "severity": "error"
+        },
+        {
+          "name": "audio_video_sync",
+          "passed": true,
+          "detail": "Sound and picture lengths differ by 0.00s",
+          "severity": "error"
+        },
+        {
+          "name": "no_silent_gaps",
+          "passed": true,
+          "detail": "No silent gaps",
+          "severity": "error"
+        },
+        {
+          "name": "loudness",
+          "passed": true,
+          "detail": "-10.0 LUFS",
+          "severity": "error"
+        },
+        {
+          "name": "caption_sync",
+          "passed": true,
+          "detail": "16 captions, 0 without speech, 0.0% of speech uncaptioned",
+          "severity": "error"
+        },
+        {
+          "name": "narration_clarity",
+          "passed": true,
+          "detail": "89% of the script recognised by independent speech recognition",
+          "severity": "error"
+        }
+      ],
+      "blocking_failure_count": 0
+    },
+    "script_origin": "curated",
+    "series_topic_id": null,
+    "episode_id": null,
+    "part_number": null,
+    "total_parts": null,
+    "is_test_only": false,
+    "status": "ready_for_review",
+    "locked": false,
+    "publishing_enabled": false,
+    "publishing_triggered": false,
+    "submitted_at": "2026-12-25T23:57:30.187190+00:00",
+    "decision_history": []
   }
 ]
