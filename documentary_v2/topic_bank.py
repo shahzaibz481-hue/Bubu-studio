@@ -95,7 +95,8 @@ def used_names(data: Path) -> list[str]:
 def liked(data: Path) -> dict[str, float]:
     """How each kind of subject did with our own viewers, against our average: 0.6 (weak) to 1.7 (strong)."""
     p = data / "performance.json"; rows = json.loads(p.read_text(encoding="utf-8")) if p.exists() else []; by: dict[str, list[float]] = {}
-    seen = [r for r in rows if r.get("mode", "main") == "main" and r.get("views") is not None and r.get("kind")]
+    kind = {t["title"]: t["kind"] for ts in load(data)["topics"].values() for t in ts}; film = {h.get("production_id"): kind.get(str(h.get("subject"))) for h in load_topic_history(data / "topics.json")}
+    seen = [{**r, "kind": k} for r in rows if r.get("mode", "main") == "main" and r.get("views") is not None and (k := film.get(r["production_id"]))]
     if len(seen) < 6: return {}
     mean = sum(r["views"] for r in seen) / len(seen) or 1
     for r in seen: by.setdefault(r["kind"], []).append(r["views"])

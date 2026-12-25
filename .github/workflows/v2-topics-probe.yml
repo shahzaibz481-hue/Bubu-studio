@@ -3,12 +3,12 @@ on: { push: { branches: [claude/project-thread-kuaq56], paths: [.github/workflow
 jobs:
   p:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 9
     strategy: { fail-fast: false, matrix: { slug: [history-civilizations, mystery-unsolved, science-universe, real-stories-events, business-billionaires, hidden-world-geography] } }
     steps:
       - uses: actions/checkout@v4
       - run: |
-          python - <<'P'
+          timeout 420 python -u - <<'P'
           import time; from documentary_v2 import topic_bank as T
           t=time.time(); r=T.collect("${{ matrix.slug }}"); print("KEPT",len(r),round(time.time()-t),"s")
           for x in r[:60]+r[-15:]: print("T",x["readers"],x["languages"],x["title"],"|",x["about"],"|",x["kind"])

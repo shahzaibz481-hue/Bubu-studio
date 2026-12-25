@@ -41,6 +41,7 @@ DATA = Path("data/doc_v2")
 STAGES = ("research", "script", "fact_check", "storyboard", "voice", "render", "assembly", "quality_check", "hosting", "review")
 CHUNK_FRAMES = 260
 MAX_ATTEMPTS = 4
+RESERVE_DAYS = 14      # scripts kept ready
 
 
 # ------------------------------------------------------------------ small helpers
@@ -263,28 +264,48 @@ def cmd_plan(a: argparse.Namespace) -> int:
 
 
 def cmd_write(a: argparse.Namespace) -> int:
-    """Keep a spare finished script for each of the coming days, so the nightly start never waits for writing."""
+    """Keep a finished script for each of the next two weeks, so the nightly start never waits for writing.
+
+    Writes one after another until the reserve is full or the time is up; an unfinished script goes on in the next run."""
+    from documentary_v2.llm import OutOfTime
+    until = time.time() + a.minutes * 60; more = True
+    try:
+        while more and time.time() < until: more = write_one(until)
+    except OutOfTime: print("[write] time is up; the next run goes on from here"); more = True
+    return output(more="true" if more else "false")
+
+
+def store_refused() -> None:
+    from documentary_v2 import script_writer, topic_bank
+    names = list(dict.fromkeys(script_writer.REFUSED)); script_writer.REFUSED.clear()
+    if names: with_state(lambda: [topic_bank.refuse(DATA, n) for n in names], "doc-v2: subjects without enough sourced facts set aside")
+
+
+def write_one(until: float) -> bool:
+    """Write the next missing script. False when every coming day has one."""
     from documentary_v2 import script_writer
     now = datetime.now(timezone.utc); history = load_topic_history(DATA / "topics.json"); everything = packs.load_all(DATA / "packs"); used = {h.get("pack_id") for h in history if h.get("status") != "superseded"}
     spare = [p["category_slug"] for p in everything if p["id"] not in used and not packs.validate(p) and not packs.duplicate_reason(p, [o for o in everything if o["id"] in used], history, now)]; day = None
-    for d in range(0 if not started_today(DATA, now) else 1, 8):
-        want = day_plan(DATA, now + timedelta(days=d))
+    for d in range(0 if not started_today(DATA, now) else 1, RESERVE_DAYS + 1):
+        want = day_plan(DATA, now + timedelta(days=d)); want = want if d < 7 else {**want, "use_manual_topic": False}
         if want.get("use_manual_topic"):
             if next_ready_pack(DATA, want): continue
             day = want; break
         if want["category_slug"] in spare: spare.remove(want["category_slug"])
         else: day = want; break
-    if day is None: print("[write] every coming day already has a script"); return 0
+    if day is None: print("[write] every coming day already has a script"); return False
     chosen = day["manual_topic"] if day.get("use_manual_topic") else ""
-    try: pack = script_writer.write_new_pack(DATA, day, now, None if chosen else consume_due_backlog_episode(DATA / "episode_backlog.json", DATA / "review_queue.json", now.strftime("%Y-%m-%d")))
+    try: pack = script_writer.write_new_pack(DATA, day, now, None if chosen else consume_due_backlog_episode(DATA / "episode_backlog.json", DATA / "review_queue.json", now.strftime("%Y-%m-%d")), until=until)
     except SystemExit as exc:
+        more = bool(script_writer.REFUSED); store_refused()
+        if not chosen and more: print(exc); return True      # those subjects are set aside; the next ones get their turn
         if chosen:   # say why on the dashboard, and let the other days go on
-            with_state(lambda: (WeeklyPlanner(DATA / "weekly_schedule.json").update_day(day["day_name"], manual_topic="", status="ai_research"), atomic_write_json(DATA / "command_log.json", [*load(DATA / "command_log.json", []), {"command": "topic", "topic": chosen, "day": day["day_name"], "result": "refused", "reason": str(exc)[:300], "timestamp": utc_now_iso()}])), "doc-v2: chosen topic could not be written")
+            print(exc); with_state(lambda: (WeeklyPlanner(DATA / "weekly_schedule.json").update_day(day["day_name"], manual_topic="", status="ai_research"), atomic_write_json(DATA / "command_log.json", [*load(DATA / "command_log.json", []), {"command": "topic", "topic": chosen, "day": day["day_name"], "result": "refused", "reason": str(exc)[:300], "timestamp": utc_now_iso()}])), "doc-v2: chosen topic could not be written"); return True
         raise
     if chosen: pack["requested_topic"] = chosen
     later = pack.pop("backlog", [])
     def save() -> None: atomic_write_json(DATA / "packs" / f"{pack['id']}.json", pack); _store_continuation_backlog(DATA / "episode_backlog.json", [{}, *later])
-    with_state(save, f"doc-v2: new script {pack['id']}"); print(f"[write] {pack['title_en']} ({pack['category_slug']})"); return 0
+    with_state(save, f"doc-v2: new script {pack['id']}"); store_refused(); print(f"[write] {pack['title_en']} ({pack['category_slug']})"); return True
 
 
 def output(**kv: Any) -> int:
