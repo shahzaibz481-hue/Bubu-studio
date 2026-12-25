@@ -1,0 +1,66 @@
+"""Urdu-safe text images and thumbnails (Pillow with raqm shaping)."""
+from __future__ import annotations
+
+import hashlib
+import re
+from pathlib import Path
+
+from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont, features
+
+ASSETS = Path(__file__).resolve().parent / "assets"
+NASTALIQ, NASKH = ASSETS / "NotoNastaliqUrdu_700Bold.ttf", ASSETS / "NotoNaskhArabic_700Bold.ttf"
+ARABIC = re.compile(r"[\u0600-\u06ff\u0750-\u077f\ufb50-\ufeff]")
+
+
+def font(size: int, *, display: bool = False) -> ImageFont.FreeTypeFont:
+    if not features.check("raqm"):
+        raise RuntimeError("Pillow without raqm cannot shape Urdu text correctly.")
+    return ImageFont.truetype(str(NASTALIQ if display else NASKH), size, layout_engine=ImageFont.Layout.RAQM)
+
+
+def _dir(text: str) -> str:
+    return "rtl" if ARABIC.search(text) else "ltr"
+
+
+def label_image(text: str, color: tuple[int, int, int], cache: Path, size: int = 110, plate: bool = False) -> tuple[Path, int, int, int]:
+    """Transparent label PNG with a soft dark outline, plus its size and line count."""
+    lines = text.split("\n")
+    out = cache / f"label_{hashlib.sha1(f'{text}{color}{size}{plate}'.encode()).hexdigest()[:14]}.png"
+    f = font(size); probe = ImageDraw.Draw(Image.new("L", (8, 8)))
+    boxes = [probe.textbbox((0, 0), ln, font=f, direction=_dir(ln)) for ln in lines]
+    lh = int(size * 1.75); w = max(b[2] - b[0] for b in boxes) + size; h = lh * len(lines)
+    if not out.exists():
+        im = Image.new("RGBA", (w, h), (4, 9, 18, 170) if plate else (*[c // 8 for c in color], 0)); d = ImageDraw.Draw(im)
+        for i, (ln, b) in enumerate(zip(lines, boxes)):
+            d.text((w / 2, lh * (i + .5)), ln, font=f, fill=(*color, 255), anchor="mm", direction=_dir(ln), stroke_width=5, stroke_fill=(4, 9, 18, 235))
+        im.save(out)
+    return out, w, h, len(lines)
+
+
+def wrap(text: str, f, width: int, d: ImageDraw.ImageDraw) -> list[str]:
+    lines, cur = [], ""
+    for word in text.split():
+        trial = f"{cur} {word}".strip()
+        if cur and d.textlength(trial, font=f, direction=_dir(trial)) > width:
+            lines.append(cur); cur = word
+        else:
+            cur = trial
+    return lines + ([cur] if cur else [])
+
+
+def make_thumbnail(frame: Path, title_ur: str, out: Path, *, portrait: bool = False) -> Path:
+    """Poster from a genuine rendered frame with a large Urdu title."""
+    W, H = (1080, 1920) if portrait else (1280, 720)
+    im = Image.open(frame).convert("RGB"); k = max(W / im.width, H / im.height)
+    im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS); x, y = (im.width - W) // 2, (im.height - H) // 2
+    im = ImageEnhance.Contrast(ImageEnhance.Color(im.crop((x, y, x + W, y + H))).enhance(1.25)).enhance(1.08)
+    shade = Image.linear_gradient("L").resize((W, H)).point(lambda v: int(max(0, v - 70) * 1.25)); im.paste(Image.new("RGB", (W, H), (4, 8, 16)), mask=shade)
+    d = ImageDraw.Draw(im); size = 104 if portrait else 84
+    while True:
+        f = font(size, display=True); lines = wrap(title_ur, f, int(W * .88), d)
+        if len(lines) <= (4 if portrait else 2) or size <= 44: break
+        size -= 6
+    lh = int(size * 2.05); y = H - lh * len(lines) - (260 if portrait else 34)
+    for i, ln in enumerate(lines):
+        d.text((W / 2, y + lh * (i + .5)), ln, font=f, fill=(255, 214, 120) if i == 0 else (255, 255, 255), anchor="mm", direction="rtl", stroke_width=6, stroke_fill=(5, 8, 14))
+    im.save(out, quality=90); return out

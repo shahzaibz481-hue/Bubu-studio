@@ -106,7 +106,7 @@
     "v3_acceptance": {
       "eligible": false,
       "reasons": [
-        "Duration 24s is outside the required 480-720s.",
+        "Duration 24s is outside the required 180-240s.",
         "Renderer is unknown, not verified Blender 3D.",
         "Per-chapter cinematic 3D verification is missing.",
         "Research-backed animated data graphics are not verified.",
@@ -224,7 +224,7 @@
     "v3_acceptance": {
       "eligible": false,
       "reasons": [
-        "Duration 24s is outside the required 480-720s.",
+        "Duration 24s is outside the required 180-240s.",
         "Renderer is unknown, not verified Blender 3D.",
         "Per-chapter cinematic 3D verification is missing.",
         "Research-backed animated data graphics are not verified."
@@ -465,7 +465,6 @@
     "v3_acceptance": {
       "eligible": false,
       "reasons": [
-        "Duration 210s is outside the required 480-720s.",
         "Renderer is unknown, not verified Blender 3D.",
         "Per-chapter cinematic 3D verification is missing.",
         "Research-backed animated data graphics are not verified."
@@ -704,7 +703,6 @@
     "v3_acceptance": {
       "eligible": false,
       "reasons": [
-        "Duration 210s is outside the required 480-720s.",
         "Renderer is unknown, not verified Blender 3D.",
         "Per-chapter cinematic 3D verification is missing.",
         "Research-backed animated data graphics are not verified."
@@ -983,7 +981,6 @@
     "v3_acceptance": {
       "eligible": false,
       "reasons": [
-        "Duration 210s is outside the required 480-720s.",
         "Per-chapter cinematic 3D verification is missing.",
         "Research-backed animated data graphics are not verified."
       ],
@@ -1262,7 +1259,6 @@
     "v3_acceptance": {
       "eligible": false,
       "reasons": [
-        "Duration 210s is outside the required 480-720s.",
         "Renderer is matplotlib_2d_fallback, not verified Blender 3D.",
         "Per-chapter cinematic 3D verification is missing.",
         "Research-backed animated data graphics are not verified."

@@ -35,15 +35,18 @@ def recommend_dynamic_posting_time(platform: str, historical_posts: list[dict[st
     return {"platform": platform, "is_provisional_test": False, "recommended_local_hour": best_hour, "recommended_window": f"{best_hour:02d}:00–{(best_hour + 1) % 24:02d}:00 (UTC+{timezone_offset_hours})", "sample_size": len(relevant), "note": "Derived from verified historical views, retention, and engagement."}
 
 
-def build_platform_seo(topic_title: str, category_title: str, hook_urdu: str, summary: str, keywords: list[str], sources: list[dict[str, str]], historical_posts: list[dict[str, Any]] | None = None) -> dict[str, Any]:
-    hist = historical_posts or []
-    clean_kw = [k.strip() for k in keywords if k.strip()][:12]
-    tags_hash = " ".join(f"#{k.replace(' ', '')}" for k in clean_kw[:6])
-    src_lines = "\n".join(f"- {s['title']}: {s['url']}" for s in sources if s.get("url"))
+def build_platform_seo(topic_title: str, category_title: str, hook_urdu: str, summary: str, keywords: list[str], sources: list[dict[str, str]], historical_posts: list[dict[str, Any]] | None = None, *, title_ur: str = "", chapters: list[tuple[float, str]] | None = None) -> dict[str, Any]:
+    """Titles, descriptions, hashtags and captions written separately for each platform."""
+    hist, ur = historical_posts or [], title_ur or topic_title
+    kw = [k.strip() for k in keywords if k.strip()][:12]
+    tag = lambda n, *extra: " ".join(dict.fromkeys([f"#{k.replace(' ', '').replace('*', '')}" for k in kw[:n]] + list(extra)))
+    src = "\n".join(f"- {s['title']}: {s['url']}" for s in sources if s.get("url"))
+    marks = "\n".join(f"{int(t // 60)}:{int(t % 60):02d} {name}" for t, name in chapters or [])
+    when = lambda p: recommend_dynamic_posting_time(p, hist)
     return {
-        "youtube": {"title": f"{topic_title} | {category_title} Documentary (Urdu)", "description": f"{hook_urdu}\n\n{summary}\n\nSources & References:\n{src_lines}\n\n{tags_hash}", "tags": clean_kw, "thumbnail_concept": f"High-contrast focal visual for '{topic_title}' with bold 3-word Urdu hook overlay.", "schedule": recommend_dynamic_posting_time("youtube", hist)},
-        "youtube_shorts": {"title": f"{topic_title} — Shocking Fact #Shorts", "caption": f"{hook_urdu}\n\nFull documentary on our channel. #Shorts {tags_hash}", "aspect_ratio": "9:16", "schedule": recommend_dynamic_posting_time("youtube_shorts", hist)},
-        "tiktok": {"caption": f"{hook_urdu} — Watch till the end! {tags_hash} #UrduDocumentary #DidYouKnow", "min_spacing_hours": 3, "daily_target": 8, "aspect_ratio": "9:16", "schedule": recommend_dynamic_posting_time("tiktok", hist)},
-        "instagram": {"caption": f"{topic_title}\n\n{summary[:240]}...\n\nSave & share this story.\n{tags_hash}", "aspect_ratio": "9:16", "schedule": recommend_dynamic_posting_time("instagram", hist)},
-        "facebook": {"caption": f"{topic_title} ({category_title})\n\n{hook_urdu}\n\n{summary}\n\nSources:\n{src_lines}", "aspect_ratio": "16:9", "schedule": recommend_dynamic_posting_time("facebook", hist)},
+        "youtube": {"title": f"{ur} | {topic_title}"[:100], "description": f"{hook_urdu}\n\n{summary}\n\n{marks + chr(10) * 2 if marks else ''}ماخذ / Sources:\n{src}\n\n{tag(5, '#UrduDocumentary')}", "tags": kw + ["Urdu Documentary", category_title], "schedule": when("youtube")},
+        "youtube_shorts": {"title": f"{ur} #Shorts"[:100], "description": f"{hook_urdu}\n\n{topic_title}\n\n{tag(4, '#Shorts', '#Urdu')}", "tags": kw, "aspect_ratio": "9:16", "schedule": when("youtube_shorts")},
+        "tiktok": {"caption": f"{hook_urdu} {tag(4, '#urdu', '#documentary', '#learnontiktok')}"[:2200], "min_spacing_hours": 3, "daily_target": 8, "aspect_ratio": "9:16", "schedule": when("tiktok")},
+        "instagram": {"caption": f"{ur}\n\n{hook_urdu}\n\n{topic_title}\n\n{tag(8, '#urdu', '#reels', '#documentary')}"[:2200], "aspect_ratio": "9:16", "schedule": when("instagram")},
+        "facebook": {"title": ur[:250], "caption": f"{hook_urdu}\n\n{summary}\n\nماخذ / Sources:\n{src}\n\n{tag(3)}", "aspect_ratio": "16:9 / 9:16", "schedule": when("facebook")},
     }

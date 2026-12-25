@@ -2,19 +2,19 @@
   {
     "production_id": "doc2-20261224-history-civi-b9e10a0c",
     "topic": "How Mohenjo-daro Engineered Urban Drainage 4,500 Years Ago",
-    "status": "ready_for_review"
+    "status": "failed_qc"
   },
   {
     "production_id": "doc2-20261224-science-univ-e0aff8b7",
     "topic": "Why Black Holes Cannot Be Seen Directly",
-    "status": "ready_for_review"
+    "status": "failed_qc"
   },
   {
     "production_id": "doc2-20261224-history-civi-9dd8ca0c",
     "topic": "How Ancient Builders Aligned the Great Pyramid of Giza",
     "category_slug": "history-civilizations",
     "score": 87.8,
-    "status": "ready_for_review",
+    "status": "failed_qc",
     "sources": [
       {
         "title": "Encyclopaedia Britannica — Pyramids of Giza",
@@ -32,7 +32,7 @@
     "topic": "Antarctica",
     "category_slug": "real-stories-events",
     "score": 83.8,
-    "status": "ready_for_review",
+    "status": "failed_qc",
     "sources": [
       {
         "title": "Wikipedia — Antarctica",
@@ -50,7 +50,7 @@
     "topic": "Semiconductor industry",
     "category_slug": "business-billionaires",
     "score": 83.8,
-    "status": "ready_for_review",
+    "status": "failed_qc",
     "sources": [
       {
         "title": "Wikipedia — Semiconductor industry",
@@ -69,7 +69,7 @@
     "category_slug": "business-billionaires",
     "score": 83.8,
     "render_engine": "matplotlib_2d_fallback",
-    "status": "ready_for_review",
+    "status": "failed_qc",
     "sources": [
       {
         "title": "Wikipedia — Teledyne Technologies",

@@ -1,203 +1,128 @@
-name: Documentary Studio 2.0 — Autonomous Daily Pipeline
+name: Documentary Studio V2 — Produce documentary and Shorts
+# Research -> script -> voice -> Blender 3D -> assembly -> quality check -> review queue.
+# Every slice is saved as soon as it is finished; a failed run continues from there.
+# This workflow holds no social media credentials and cannot publish.
 on:
-  schedule:
-    - cron: "0 1 * * 1,3,5"
   workflow_dispatch:
+    inputs:
+      pack:
+        description: Produce this written script (leave empty for automatic choice)
+        default: ""
+      scheduled:
+        description: Stop if this week's three documentaries are already made
+        type: boolean
+        default: false
   push:
     branches: [documentary-studio-v2]
-    paths:
-      - "data/doc_v2/trigger-production.flag"
-concurrency:
-  group: doc-v2-daily-production
-  cancel-in-progress: false
+    paths: [data/doc_v2/production_request.json]
 permissions:
   contents: write
+  actions: write
+concurrency:
+  group: doc-v2-production-v3
+  cancel-in-progress: false
+env:
+  GH_TOKEN: ${{ github.token }}
+  PYTHONUNBUFFERED: "1"
 jobs:
-  produce_and_deliver:
+  plan:
+    name: Script, voice and storyboard
+    if: github.ref == 'refs/heads/documentary-studio-v2'
     runs-on: ubuntu-latest
-    timeout-minutes: 360
+    timeout-minutes: 340
+    outputs:
+      pid: ${{ steps.plan.outputs.pid }}
+      main: ${{ steps.plan.outputs.chunks_main }}
+      shorts: ${{ steps.plan.outputs.chunks_shorts }}
     steps:
       - uses: actions/checkout@v4
-        with:
-          ref: documentary-studio-v2
+        with: { ref: documentary-studio-v2 }
       - uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
-      - name: Install free dependencies
-        run: |
-          python -m pip install --upgrade pip
-          pip install matplotlib pillow numpy edge-tts
-          command -v ffprobe >/dev/null 2>&1 || (sudo apt-get update && sudo apt-get install -y ffmpeg)
-      - name: Install Blender 5.0.1 for genuine 3D rendering
-        run: |
-          sudo apt-get update -q
-          sudo apt-get install -y -q ffmpeg libxi6 libxrender1 libxxf86vm1 libxfixes3 libxkbcommon0 libsm6 libegl1 libgl1 libglx0 libopengl0 libgbm1 fonts-noto-core fonts-noto-extra
-          curl -fL --retry 3 -o /tmp/blender.tar.xz https://mirror.blender.org/release/Blender5.0/blender-5.0.1-linux-x64.tar.xz
-          test "$(stat -c%s /tmp/blender.tar.xz)" -gt 300000000
-          tar -xf /tmp/blender.tar.xz -C "$RUNNER_TEMP"
-          BLENDER_DIR="$RUNNER_TEMP/blender-5.0.1-linux-x64"
-          echo "$BLENDER_DIR" >> "$GITHUB_PATH"
-          export PATH="$BLENDER_DIR:$PATH"
-          "$BLENDER_DIR/blender" --version
-      - name: Smoke-test the real Blender 3D renderer
+        with: { python-version: "3.11" }
+      - run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg libraqm0
+          pip install -q numpy==1.26.4 pillow shapely edge-tts piper-tts
+      - id: plan
         env:
-          BLENDER_BIN: ${{ runner.temp }}/blender-5.0.1-linux-x64/blender
+          PACK: ${{ inputs.pack }}
+          SCHEDULED: ${{ inputs.scheduled }}
         run: |
-          export PATH="$(dirname "$BLENDER_BIN"):$PATH"
-          python - <<'PY'
-          from pathlib import Path
-          from documentary_v2.blender_engine import render_blender_chapter
-          result = render_blender_chapter(
-              Path("/tmp/doc-v2-blender-smoke"),
-              scene_type="industrial_facility",
-              frames=2, fps=24, width=640, height=360,
-          )
-          print(f"[blender-smoke] {result}")
-          if not result.get("rendered"):
-              raise SystemExit("Real Blender smoke render failed: " + str(result))
-          PY
-      - name: Prepare render cache directory
-        run: mkdir -p data/doc_v2/runs
-      - name: Restore prior chapter frames for checkpoint resume
-        uses: actions/cache/restore@v4
-        with:
-          path: data/doc_v2/runs
-          key: doc-v2-frames-${{ github.ref_name }}-${{ github.run_id }}
-          restore-keys: |
-            doc-v2-frames-${{ github.ref_name }}-
-      - name: Run autonomous daily documentary producer
-        run: |
-          export BLENDER_BIN="$RUNNER_TEMP/blender-5.0.1-linux-x64/blender"
-          export PATH="$RUNNER_TEMP/blender-5.0.1-linux-x64:$PATH"
-          test -x "$BLENDER_BIN"
-          command -v blender
-          "$BLENDER_BIN" --version
-          python -m documentary_v2.auto_producer .
-      - name: Save chapter frames even when a render fails
-        if: always()
-        uses: actions/cache/save@v4
-        with:
-          path: data/doc_v2/runs
-          key: doc-v2-frames-${{ github.ref_name }}-${{ github.run_id }}
-      - name: Upload rendered MP4 & subtitles artifact
+          if [ "${{ github.event_name }}" = push ]; then PACK=$(python -c "import json;print(json.load(open('data/doc_v2/production_request.json')).get('pack',''))"); fi
+          args=(); [ -n "$PACK" ] && args+=(--pack "$PACK"); [ "$SCHEDULED" = true ] && args+=(--scheduled)
+          python -m documentary_v2.auto_producer plan "${args[@]}"
+
+  render_main:
+    name: 3D documentary slice ${{ matrix.chunk }}
+    needs: plan
+    if: needs.plan.outputs.main != '[]' && needs.plan.outputs.main != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    strategy:
+      fail-fast: false
+      max-parallel: 15
+      matrix:
+        chunk: ${{ fromJSON(needs.plan.outputs.main) }}
+    steps: &render
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11", cache: pip, cache-dependency-path: documentary_v2/requirements.txt }
+      - run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg libraqm0 libxi6 libxrender1 libxxf86vm1 libxfixes3 libxkbcommon0 libsm6 libegl1 libgl1
+          pip install -q -r documentary_v2/requirements.txt
+      - run: python -m documentary_v2.auto_producer render --pid "${{ needs.plan.outputs.pid }}" --chunk ${{ matrix.chunk }} | grep -vE "Saved:|^Time:|^Fra:|^$"
+        shell: bash
+
+  finish_main:
+    name: Assemble and check the documentary
+    needs: [plan, render_main]
+    if: ${{ !cancelled() && needs.plan.result == 'success' && needs.plan.outputs.pid != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env: { GROUP: main }
+    steps: &finish
+      - uses: actions/checkout@v4
+        with: { ref: documentary-studio-v2 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg libraqm0
+          pip install -q numpy==1.26.4 pillow shapely faster-whisper
+      - run: python -m documentary_v2.auto_producer finish --pid "${{ needs.plan.outputs.pid }}" --group "$GROUP"
+      - if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: doc-v2-ready-${{ github.run_id }}
-          path: |
-            data/doc_v2/runs/**/final_1080p.mp4
-            data/doc_v2/runs/**/thumbnail.png
-            data/doc_v2/runs/**/subtitles_*.srt
-            data/doc_v2/runs/**/subtitles_*.vtt
-            data/doc_v2/runs/**/shorts/*.mp4
-            data/doc_v2/runs/**/shorts/*.jpg
-            data/doc_v2/runs/**/shorts/*.vtt
-          if-no-files-found: error
-          retention-days: 30
-      - name: Prepare review release metadata
-        id: review
-        run: |
-          python - <<'PY'
-          import json, os
-          from pathlib import Path
-          q = Path("data/doc_v2/review_queue.json")
-          rows = json.loads(q.read_text(encoding="utf-8"))
-          item = next((x for x in reversed(rows) if x.get("status") == "ready_for_review" and x.get("mode", "main") == "main"), None)
-          if not item:
-              raise SystemExit("No QC-passed main documentary was submitted for review.")
-          base = Path(item["video_path"])
-          thumb = Path(item["thumbnail_path"])
-          subs = item.get("subtitles", {})
-          required = [Path(subs[k]) for k in ("ur_srt", "ur_vtt", "en_vtt", "hi_vtt")]
-          if not base.is_file() or not thumb.is_file() or any(not p.is_file() for p in required):
-              raise SystemExit("Main MP4, thumbnail or required subtitle files are missing.")
-          shorts_dir = Path(item.get("shorts_dir", ""))
-          shorts = [x for x in rows if x.get("main_production_id") == item["production_id"] and x.get("mode") == "short" and x.get("status") == "ready_for_review"]
-          if len(shorts) != 20 or not shorts_dir.is_dir():
-              raise SystemExit(f"Expected 20 QC-passed Shorts; found {len(shorts)}.")
-          for short in shorts:
-              if not Path(short["video_path"]).is_file() or not Path(short["thumbnail_path"]).is_file() or not Path(short["subtitles"]["ur_vtt"]).is_file():
-                  raise SystemExit(f"Short assets missing for {short['production_id']}.")
-          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
-              f.write(f"pid={item['production_id']}\n")
-              f.write(f"title={item['title']}\n")
-              f.write(f"mp4={base}\n")
-              f.write(f"thumb={thumb}\n")
-              for key, p in zip(("ur_srt","ur_vtt","en_vtt","hi_vtt"), required):
-                  f.write(f"{key}={p}\n")
-              f.write(f"shorts_dir={shorts_dir}\n")
-          PY
-      - name: Create or update review-only GitHub release
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-          PID: ${{ steps.review.outputs.pid }}
-          TITLE: ${{ steps.review.outputs.title }}
-          MP4: ${{ steps.review.outputs.mp4 }}
-          THUMB: ${{ steps.review.outputs.thumb }}
-          UR_SRT: ${{ steps.review.outputs.ur_srt }}
-          UR_VTT: ${{ steps.review.outputs.ur_vtt }}
-          EN_VTT: ${{ steps.review.outputs.en_vtt }}
-          HI_VTT: ${{ steps.review.outputs.hi_vtt }}
-          SHORTS_DIR: ${{ steps.review.outputs.shorts_dir }}
-        run: |
-          TAG="doc-v2-$PID"
-          ASSETS=("$MP4#final_1080p.mp4" "$THUMB#thumbnail.png" "$UR_SRT#subtitles_ur.srt" "$UR_VTT#subtitles_ur.vtt" "$EN_VTT#subtitles_en.vtt" "$HI_VTT#subtitles_hi.vtt")
-          for f in "$SHORTS_DIR"/*.mp4 "$SHORTS_DIR"/*.jpg "$SHORTS_DIR"/*.vtt; do
-            [ -f "$f" ] && ASSETS+=("$f#$(basename "$f")")
-          done
-          if gh release view "$TAG" --repo "$GH_REPO" >/dev/null 2>&1; then
-            gh release upload "$TAG" "${ASSETS[@]}" --repo "$GH_REPO" --clobber
-          else
-            gh release create "$TAG" "${ASSETS[@]}" --repo "$GH_REPO" --title "$TITLE" --notes "Documentary Studio V2 review asset only. No social publishing, upload, or scheduling is enabled." --target documentary-studio-v2
-          fi
-      - name: Attach real preview URLs to review queue
-        env:
-          PID: ${{ steps.review.outputs.pid }}
-          GH_REPO: ${{ github.repository }}
-        run: |
-          python - <<'PY'
-          import json, os
-          from pathlib import Path
-          q = Path("data/doc_v2/review_queue.json")
-          rows = json.loads(q.read_text(encoding="utf-8"))
-          pid = os.environ["PID"]
-          repo = os.environ["GH_REPO"]
-          tag = "doc-v2-" + pid
-          base = f"https://github.com/{repo}/releases/download/{tag}/"
-          for item in rows:
-              if item.get("production_id") == pid:
-                  item["video_url"] = base + "final_1080p.mp4"
-                  item["thumbnail_url"] = base + "thumbnail.png"
-                  item["subtitle_urls"] = {
-                      "ur_srt": base + "subtitles_ur.srt",
-                      "ur_vtt": base + "subtitles_ur.vtt",
-                      "en_vtt": base + "subtitles_en.vtt",
-                      "hi_vtt": base + "subtitles_hi.vtt",
-                  }
-              elif item.get("main_production_id") == pid and item.get("mode") == "short":
-                  item["video_url"] = base + Path(item["video_path"]).name
-                  item["thumbnail_url"] = base + Path(item["thumbnail_path"]).name
-                  item["subtitle_urls"] = {"ur_vtt": base + Path(item["subtitles"]["ur_vtt"]).name}
-              if item.get("production_id") == pid or item.get("main_production_id") == pid:
-                  item["publishing_enabled"] = False
-                  item["publishing_triggered"] = False
-          q.write_text(json.dumps(rows, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-          PY
-      - name: Commit updated review queue & topic history
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/doc_v2/review_queue.json data/doc_v2/topics.json data/doc_v2/decision_log.json data/doc_v2/revision_tasks.json data/doc_v2/active_production.json
-          git diff --cached --quiet || git commit -m "chore(doc-v2): deliver QC-passed video to approval queue"
-          git push origin documentary-studio-v2
-      - name: Persist active production checkpoint after failure
-        if: failure() && hashFiles('data/doc_v2/active_production.json') != ''
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/doc_v2/active_production.json
-          git diff --cached --quiet && exit 0
-          git commit -m "checkpoint(doc-v2): persist resumable active production"
-          git push origin documentary-studio-v2
+          name: checked-${{ env.GROUP }}-${{ github.run_attempt }}
+          path: /tmp/docv2/out/*/*.mp4
+          retention-days: 3
+          if-no-files-found: ignore
+
+  render_shorts:
+    name: 3D Shorts slice ${{ matrix.chunk }}
+    needs: [plan, render_main]
+    if: ${{ !cancelled() && needs.plan.result == 'success' && needs.plan.outputs.shorts != '[]' && needs.plan.outputs.shorts != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    strategy:
+      fail-fast: false
+      max-parallel: 15
+      matrix:
+        chunk: ${{ fromJSON(needs.plan.outputs.shorts) }}
+    steps: *render
+
+  finish_shorts:
+    name: Assemble and check the Shorts
+    needs: [plan, render_shorts, finish_main]
+    if: ${{ !cancelled() && needs.plan.result == 'success' && needs.plan.outputs.pid != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env: { GROUP: shorts }
+    steps: *finish
+
+  resume:
+    name: Continue after a failure
+    needs: [plan, finish_main, finish_shorts]
+    if: ${{ !cancelled() && needs.plan.outputs.pid != '' && (needs.finish_main.result == 'failure' || needs.finish_shorts.result == 'failure') }}
+    runs-on: ubuntu-latest
+    steps:
+      # The planner stops a production after four attempts, so this cannot loop forever.
+      - run: gh workflow run doc-v2-daily-pipeline.yml --repo "$GITHUB_REPOSITORY" --ref documentary-studio-v2

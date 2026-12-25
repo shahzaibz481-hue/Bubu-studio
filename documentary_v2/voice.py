@@ -1,0 +1,63 @@
+"""Free Urdu narration, one audio file per sentence, with real word timings.
+
+Primary: Microsoft Edge's free neural voice (edge-tts, no key). Fallback: Piper `ur_PK-fasih`,
+an open-source voice that runs locally. If both fail the production stops; there is no silent video.
+"""
+from __future__ import annotations
+
+import asyncio
+import subprocess
+import sys
+import time
+import urllib.request
+from pathlib import Path
+from typing import Any
+
+VOICE = "ur-PK-AsadNeural"
+SHORTS_VOICE = "ur-PK-AsadNeural"
+PIPER = "https://huggingface.co/rhasspy/piper-voices/resolve/main/ur/ur_PK/fasih/medium/ur_PK-fasih-medium.onnx"
+
+
+async def _edge(text: str, out: Path, voice: str, rate: int) -> list[tuple[float, float]]:
+    import edge_tts
+    marks: list[tuple[float, float]] = []
+    with out.open("wb") as fh:
+        async for c in edge_tts.Communicate(text, voice, rate=f"{rate:+d}%", boundary="WordBoundary").stream():
+            if c["type"] == "audio": fh.write(c["data"])
+            elif c["type"] == "WordBoundary": marks.append((c["offset"] / 1e7, (c["offset"] + c["duration"]) / 1e7))
+    return marks
+
+
+def _piper(text: str, out: Path, rate: int) -> list:
+    model = Path.home() / ".cache" / "piper" / "ur.onnx"
+    if not model.exists():
+        model.parent.mkdir(parents=True, exist_ok=True)
+        for suffix in (".json", ""): urllib.request.urlretrieve(PIPER + suffix, str(model) + suffix)
+    subprocess.run([sys.executable, "-m", "piper", "-m", str(model), "--length-scale", f"{1.12 / (1 + rate / 100):.3f}", "-f", str(out)], input=text.encode(), check=True, capture_output=True)
+    return []
+
+
+def say(text: str, wav: Path, *, rate: int = 0, voice: str = VOICE) -> dict[str, Any]:
+    """Speak one sentence to a trimmed 48 kHz mono WAV and return its duration, engine and word marks."""
+    raw, engine, marks, errors = wav.with_suffix(".src"), "", [], []
+    for attempt in range(4):
+        try:
+            marks = asyncio.run(_edge(text, raw, voice, rate)); engine = f"edge-tts {voice}"
+            if raw.stat().st_size > 800: break
+            engine = ""
+        except Exception as exc:
+            errors.append(repr(exc)); time.sleep(2 * 2 ** attempt)
+    if not engine:
+        try:
+            _piper(text, raw, rate); engine = "piper ur_PK-fasih"
+        except Exception as exc:
+            raise RuntimeError(f"Urdu narration failed on every free voice: {errors[-1:]} / {exc!r}") from exc
+    trim = "silenceremove=start_periods=1:start_threshold=-48dB:start_silence=0.03"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(raw), "-af", f"areverse,{trim},areverse", "-ar", "48000", "-ac", "1", str(wav)], check=True)
+    raw.unlink(missing_ok=True)
+    return {"duration": wav_seconds(wav), "engine": engine, "marks": marks}
+
+
+def wav_seconds(path: Path) -> float:
+    import wave
+    with wave.open(str(path)) as w: return w.getnframes() / w.getframerate()

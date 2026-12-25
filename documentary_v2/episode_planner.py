@@ -1,14 +1,17 @@
-"""Documentary duration planning: 8-12 minute main films, separate short-form clips."""
+"""Documentary duration planning: 3-4 minute main films, separate short-form clips."""
 from __future__ import annotations
 import math, uuid
 from dataclasses import dataclass, asdict
 from datetime import datetime, timedelta
 from typing import Any
 
-MAIN_DOC_MIN_SECONDS = 480
-MAIN_DOC_TARGET_SECONDS = 540
-MAIN_DOC_MAX_SECONDS = 720
-LONG_TOPIC_SPLIT_THRESHOLD_SECONDS = 1440
+from documentary_v2.standards import MAIN_MAX_SECONDS, MAIN_MIN_SECONDS, MAIN_TARGET_SECONDS
+
+MAIN_DOC_MIN_SECONDS = int(MAIN_MIN_SECONDS)
+MAIN_DOC_TARGET_SECONDS = int(MAIN_TARGET_SECONDS)
+MAIN_DOC_MAX_SECONDS = int(MAIN_MAX_SECONDS)
+# Anything longer than one complete film becomes numbered parts; nothing is cut to fit.
+LONG_TOPIC_SPLIT_THRESHOLD_SECONDS = MAIN_DOC_MAX_SECONDS
 
 @dataclass
 class PlannedEpisode:

@@ -3,6 +3,9 @@ from __future__ import annotations
 import json, subprocess
 from pathlib import Path
 from typing import Any
+
+from documentary_v2.standards import MAIN_MAX_SECONDS, MAIN_MIN_SECONDS
+
 MAX_FILE_SIZE_MB = 100.0
 
 def probe_mp4(mp4_path: Path) -> dict[str, Any]:
@@ -14,7 +17,7 @@ def probe_mp4(mp4_path: Path) -> dict[str, Any]:
     except Exception as exc: return {"_error": str(exc)}
 
 def validate_facebook_mp4(mp4_path: Path, *, content_type: str = "main_documentary",
-    min_duration_sec: float = 480.0, max_duration_sec: float = 720.0,
+    min_duration_sec: float = MAIN_MIN_SECONDS, max_duration_sec: float = MAIN_MAX_SECONDS,
     max_size_mb: float = MAX_FILE_SIZE_MB, target_min_mb: float | None = None,
     target_max_mb: float | None = None) -> dict[str, Any]:
     """Legacy name retained for compatibility; validates media only and never uploads."""
@@ -44,7 +47,7 @@ def validate_facebook_mp4(mp4_path: Path, *, content_type: str = "main_documenta
         "file_size_max_100_mb": size <= effective_max,
     }
     if is_short: checks["duration_30_to_60_sec"] = 30 <= duration <= 60
-    else: checks["duration_8_to_12_min"] = min_duration_sec <= duration <= max_duration_sec
+    else: checks["duration_3_to_4_min"] = min_duration_sec <= duration <= max_duration_sec
     return {"valid": all(checks.values()), "size_mb": round(size, 2), "max_size_mb": effective_max,
         "duration_seconds": round(duration, 2), "video_codec": codec, "pix_fmt": pix,
         "resolution": f"{w}x{h}", "fps": round(fps, 2), "audio_codec": audio_codec,

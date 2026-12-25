@@ -5,7 +5,7 @@ from pathlib import Path
 from typing import Any
 from documentary_v2.checkpoint_manager import atomic_write_json, utc_now_iso
 
-MIN_MAIN_SECONDS, MAX_MAIN_SECONDS, MAX_FILE_SIZE_MB = 180.0, 240.0, 100.0
+from documentary_v2.standards import MAX_FILE_SIZE_MB, RESOLUTION, blocking_reasons, duration_ok
 
 class ApprovalManager:
     def __init__(self, queue_path: Path) -> None:
@@ -14,6 +14,7 @@ class ApprovalManager:
         self.decision_log_path = self.data_dir / "decision_log.json"
         self.revision_tasks_path = self.data_dir / "revision_tasks.json"
 
+    # A later owner decision may replace an earlier one: nothing is published on approval.
     def _load(self) -> list[dict[str, Any]]:
         if not self.queue_path.exists(): return []
         data = json.loads(self.queue_path.read_text(encoding="utf-8"))
@@ -45,20 +46,12 @@ class ApprovalManager:
         if item.get("is_test_only") or item.get("mode") in {"pilot", "test"}:
             raise ValueError("Pilot/test videos cannot enter the production approval queue.")
         if not item.get("qc_passed"): raise ValueError("QC must pass before review.")
-        duration = float(item.get("duration_seconds") or 0)
-        mode = item.get("mode", "main")
-        if mode == "main" and not MIN_MAIN_SECONDS <= duration <= MAX_MAIN_SECONDS:
-            raise ValueError(f"Each main documentary part must be 180-240 seconds; split complete topics into numbered parts rather than omitting information. Received {duration:.2f}s.")
-        if mode == "short" and not 30.0 <= duration <= 60.0:
-            raise ValueError(f"Short-form video must be 30-60 seconds; received {duration:.2f}s.")
-        if mode == "short" and item.get("output_resolution") != "1080x1920":
-            raise ValueError("Short-form video must be vertical 1080x1920.")
-        size = float(item.get("size_mb") or 0)
-        if size > MAX_FILE_SIZE_MB: raise ValueError("Video exceeds 100 MB maximum.")
-        if item.get("render_engine") != "blender_3d": raise ValueError("Main documentary requires Blender 3D.")
-        qc = item.get("qc") or {}
-        if mode == "main" and not (qc.get("cinematic_3d_verified") and qc.get("data_graphics_present")):
-            raise ValueError("QC must explicitly verify cinematic 3D and data graphics.")
+        mode, duration = item.get("mode", "main"), float(item.get("duration_seconds") or 0)
+        if mode not in RESOLUTION: raise ValueError(f"Unsupported mode: {mode}.")
+        if not duration_ok(mode, duration):
+            raise ValueError(f"Duration {duration:.2f}s is outside the {'180-240' if mode == 'main' else '30-60'} second rule. Split long topics into numbered parts.")
+        reasons = blocking_reasons({**item, "status": "ready_for_review"})
+        if reasons: raise ValueError(f"Video may not enter review: {', '.join(reasons)}")
         pid = item.get("production_id")
         if not pid: raise ValueError("production_id is required.")
         items = self._load()
@@ -70,32 +63,20 @@ class ApprovalManager:
 
     def approve(self, production_id: str, reviewer: str = "owner", notes: str = "") -> dict[str, Any]:
         items = self._load(); item = self._find(items, production_id)
-        if item.get("status") != "ready_for_review": raise ValueError("Only ready_for_review videos can be approved.")
-        if not item.get("qc_passed") or item.get("render_engine") != "blender_3d":
-            raise ValueError("Approval blocked: QC or Blender 3D verification missing.")
-        mode = item.get("mode", "main")
-        duration = float(item.get("duration_seconds") or 0)
-        if mode == "main":
-            qc = item.get("qc") or {}
-            if not MIN_MAIN_SECONDS <= duration <= MAX_MAIN_SECONDS or not qc.get("cinematic_3d_verified") or not qc.get("data_graphics_present"):
-                raise ValueError("Approval blocked: main documentary part must be 180-240 seconds and pass strict 3D/data QC.")
-        elif mode == "short":
-            if not 30.0 <= duration <= 60.0 or item.get("output_resolution") != "1080x1920":
-                raise ValueError("Approval blocked: short-form duration or vertical resolution failed.")
-        else:
-            raise ValueError(f"Unsupported approval mode: {mode}.")
+        reasons = blocking_reasons(item)
+        if reasons: raise ValueError(f"Approval blocked: {', '.join(reasons)}")
         item.update({"status": "approved", "locked": True, "approved_at": utc_now_iso(), "approved_by": reviewer})
         self._decision(item, "approve", reviewer, notes); self._save(items); return item
 
     def reject(self, production_id: str, reviewer: str = "owner", reason: str = "") -> dict[str, Any]:
         items = self._load(); item = self._find(items, production_id)
-        if item.get("status") not in {"ready_for_review", "qc_failed", "revision_requested"}: raise ValueError("Invalid rejection state.")
+        if item.get("status") not in {"ready_for_review", "qc_failed", "revision_requested", "approved"}: raise ValueError("Invalid rejection state.")
         item.update({"status": "rejected", "locked": False})
         self._decision(item, "reject", reviewer, reason); self._save(items); return item
 
     def request_revision(self, production_id: str, reviewer: str = "owner", feedback: str = "") -> dict[str, Any]:
         items = self._load(); item = self._find(items, production_id)
-        if item.get("status") not in {"ready_for_review", "qc_failed", "rejected", "revision_requested"}: raise ValueError("Invalid revision state.")
+        if item.get("status") not in {"ready_for_review", "qc_failed", "rejected", "revision_requested", "approved"}: raise ValueError("Invalid revision state.")
         item.update({"status": "revision_requested", "locked": False})
         decision = self._decision(item, "request_revision", reviewer, feedback)
         self._append(self.revision_tasks_path, {"production_id": production_id, "feedback": feedback,

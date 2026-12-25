@@ -1,0 +1,7 @@
+# Free, open-source packages only. No account, key or card is needed for any of them.
+bpy==5.0.1
+numpy==1.26.4
+pillow
+shapely
+edge-tts
+piper-tts
