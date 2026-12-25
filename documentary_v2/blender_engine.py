@@ -85,7 +85,7 @@ elif kind=="data_showcase":
         bar.scale.z=0.02; bar.keyframe_insert(data_path="scale",frame=1)
         bar.scale.z=1.0; bar.keyframe_insert(data_path="scale",frame=max(2,int({frames}*0.62)))
         bar.keyframe_insert(data_path="scale",frame={frames})
-        label(f"{value:g}",(x-0.48,0.9,h+0.25),0.38,white)
+        label(f"{{value:g}}",(x-0.48,0.9,h+0.25),0.38,white)
         label(str(labels[i])[:22],(x-0.95,1.7,0.12),0.20,white)
     for x in range(-10,11,2): cube("Grid Line",(x,0,0.02),(0.025,12,0.025),blue)
 elif kind=="timeline_corridor":
