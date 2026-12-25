@@ -1,0 +1,15 @@
+name: probe facts
+on: { push: { branches: [claude/project-thread-kuaq56], paths: [.github/workflows/v2-facts-probe.yml] } }
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: |
+          npm init -y >/dev/null; npm i playwright >/dev/null 2>&1
+          cat > a.cjs <<'J'
+          const{chromium}=require("playwright");(async()=>{const b=await chromium.launch({channel:"chrome"}),p=await b.newPage();p.on("console",m=>console.log("CON",m.text().slice(0,300)));p.on("response",r=>/wiki/.test(r.url())&&console.log("RES",r.status(),r.url().slice(0,90)));
+          await p.goto("https://shahzaibz481-hue.github.io/Bubu-studio/studio-v2/");await p.addScriptTag({url:"../shared/facts.js"});
+          for(const q of ["K2","Mount Everest"])console.log("OUT",JSON.stringify(await p.evaluate(q=>StudioFacts.find(q).catch(e=>String(e)),q)).slice(0,900));await b.close()})()
+          J
+          node a.cjs
