@@ -105,7 +105,7 @@ def _extract_timeline_points(text: str, fallback_title: str) -> list[tuple[int, 
         while len(chosen) < 4:
             chosen.append(chosen[-1] + 1)
         return [(y, f"{y}\nKey Event") for y in chosen[:4]]
-    return [(1, "Phase 1\nOrigin"), (2, "Phase 2\nDiscovery"), (3, "Phase 3\nTurning Point"), (4, "Phase 4\nModern Record")]
+    return []
 
 
 def translate_text_free(text: str, target_lang: str, timeout: int = 8) -> str | None:
@@ -144,6 +144,25 @@ def build_topic_pack_from_article(article: dict[str, Any], category_slug: str, *
     if len(chunks) < 16:
         return None
     chunks = chunks[:18]
+    timeline = _extract_timeline_points(article["extract"], article["title"])
+    numeric_facts: list[tuple[str, float]] = []
+    for sentence in sentences:
+        for raw in re.findall(r"(?<![A-Za-z])\\d[\\d,]*(?:\\.\\d+)?", sentence):
+            try:
+                value = float(raw.replace(",", ""))
+            except ValueError:
+                continue
+            if value > 0:
+                fact = (sentence[:42].strip(), value)
+                if fact not in numeric_facts:
+                    numeric_facts.append(fact)
+    if len(timeline) < 4 or len(numeric_facts) < 4:
+        return None
+    numeric_facts = numeric_facts[:6]
+    chart_labels = [x[0] for x in numeric_facts]
+    chart_values = [x[1] for x in numeric_facts]
+    peak = max(chart_values) or 1.0
+    chart_targets = [round((x / peak) * 100, 1) for x in chart_values]
     chapter_keys = ["hook", "context", "timeline", "chart", "mechanism", "comparison"] + [f"deep_dive_{i:02d}" for i in range(7, len(chunks))] + ["closing"]
     if len(chapter_keys) > len(chunks):
         chapter_keys = chapter_keys[:len(chunks)]
@@ -181,9 +200,9 @@ def build_topic_pack_from_article(article: dict[str, Any], category_slug: str, *
         "candidate": candidate, "estimated_seconds": 540, "translation_status": translation_status,
         "keywords": clean_kw, "headline": title.upper()[:46],
         "accent": CATEGORY_ACCENTS.get(category_slug, "#38bdf8"),
-        "timeline": _extract_timeline_points(article["extract"], title),
-        "chart_labels": ["Research Evidence", "Chronology", "Key Mechanism", "Measured Impact"],
-        "chart_targets": [92, 85, 84, 82], "chapters": chapters,
+        "timeline": timeline,
+        "chart_labels": chart_labels, "chart_values": chart_values,
+        "chart_targets": chart_targets, "chapters": chapters,
     }
 
 def discover_live_topic_for_category(category_slug: str, existing_history: list[dict[str, Any]], avoid_topics: list[str] | None = None, *, day_seed: int = 0, translate_online: bool = True) -> dict[str, Any] | None:
