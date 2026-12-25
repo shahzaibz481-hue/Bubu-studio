@@ -59,6 +59,16 @@ video{width:100%;background:#000;border-radius:10px;max-height:390px}.thumb{widt
   <div id="queue" class="cards"><div class="empty">Loading production queue…</div></div>
  </div>
  <div class="panel" style="margin-top:14px">
+  <h2>Weekly content production targets</h2>
+  <div class="details">
+   <div class="detail"><b>YouTube main documentaries</b><span>3 per week</span></div>
+   <div class="detail"><b>YouTube Shorts</b><span>14 per week • 30–60 seconds • vertical</span></div>
+   <div class="detail"><b>TikTok content</b><span>8 per day • 56 per week • 3-hour spacing cadence</span></div>
+   <div class="detail"><b>Instagram / Facebook</b><span>Preserve existing configured quantities and platform-specific SEO.</span></div>
+  </div>
+  <p class="muted small">These are production targets only. This dashboard does not publish, upload, or schedule content.</p>
+ </div>
+ <div class="panel" style="margin-top:14px">
   <h2>Production standards</h2>
   <div class="details">
    <div class="detail"><b>Main documentary</b><span>8–12 minutes • 1920×1080 • 24 FPS</span></div>
@@ -86,11 +96,11 @@ video{width:100%;background:#000;border-radius:10px;max-height:390px}.thumb{widt
  const safe=(v, fallback="Not provided")=>v===undefined||v===null||v===""?fallback:String(v);
  const duration=v=>{const n=Number(v||0);return Math.floor(n/60)+"m "+Math.round(n%60)+"s"};
  const isEligible=x=>{
-  const qc=x.qc||{};
-  return x.status==="ready_for_review" && x.qc_passed===true &&
-   Number(x.duration_seconds)>=480 && Number(x.duration_seconds)<=720 &&
-   x.render_engine==="blender_3d" && qc.cinematic_3d_verified===true &&
-   qc.data_graphics_present===true && !!x.video_url && Number(x.size_mb||0)<=100;
+  const qc=x.qc||{}, d=Number(x.duration_seconds||0);
+  const common=x.status==="ready_for_review" && x.qc_passed===true &&
+   x.render_engine==="blender_3d" && !!x.video_url && Number(x.size_mb||0)<=100;
+  if(x.mode==="short") return common && d>=30 && d<=60 && x.output_resolution==="1080x1920";
+  return common && d>=480 && d<=720 && qc.cinematic_3d_verified===true && qc.data_graphics_present===true;
  };
  function node(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n}
  function link(url,label){const a=node("a","",label);a.href=url;a.target="_blank";a.rel="noopener";return a}
@@ -105,6 +115,7 @@ video{width:100%;background:#000;border-radius:10px;max-height:390px}.thumb{widt
   const title=node("h3","",safe(item.title,"Untitled documentary"));left.appendChild(title);
   const eligible=isEligible(item), status=node("span","pill "+(eligible?"good":item.status==="approved"?"good":"warn"),eligible?"QC eligible":safe(item.status,"Unknown status"));
   left.appendChild(status);
+  left.appendChild(node("span","pill",item.mode==="short"?"Short 9:16":"Main documentary"));
   left.appendChild(node("span","pill",safe(item.category)));
   left.appendChild(node("span","pill",duration(item.duration_seconds)));
   if(item.video_url){
