@@ -578,6 +578,10 @@ def run_autonomous_production(output_base: Path, *, mode: str = "main", target_s
                         n_frames = int(saved["frames"])
                         audio_engines.add(saved.get("audio_engine", "edge-tts"))
                         voice_narrated_any = voice_narrated_any or bool(saved.get("voice_narrated"))
+                        if saved.get("render_engine") == "blender_3d":
+                            blender_chapters_rendered += 1
+                        else:
+                            all_blender_chapters = False
                         cm.register_chapter(ChapterManifest(cid, ch["key"].title(), total_frames + 1, total_frames + n_frames, worker="github-cpu"))
                         cm.mark_chapter_validated(cid)
                         seg_paths.append(seg_mp4)
