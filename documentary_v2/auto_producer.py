@@ -711,7 +711,7 @@ def run_autonomous_production(output_base: Path, *, mode: str = "main", target_s
 def _parse_args(argv=None):
     parser = argparse.ArgumentParser(description="Bubu Studio 2.0 Autonomous Producer")
     parser.add_argument("output_base", nargs="?", default=".", help="Repository/output base directory")
-    parser.add_argument("--mode", choices=["main", "pilot"], default="main", help="Production mode: main (3-4 min) or pilot (24s)")
+    parser.add_argument("--mode", choices=["main", "pilot"], default="main", help="Production mode: main (8-12 min) or pilot (32s)")
     parser.add_argument("--target-size-mb", type=float, default=DEFAULT_TARGET_SIZE_MB, help="Adaptive MP4 target size in MB")
     return parser.parse_args(argv)
 
