@@ -76,12 +76,12 @@ jobs:
               raise SystemExit("Thumbnail or required subtitle files are missing.")
           out = os.environ["GITHUB_OUTPUT"]
           with open(out, "a", encoding="utf-8") as f:
-              f.write(f"pid={item['production_id']}\\n")
-              f.write(f"title={item['title']}\\n")
-              f.write(f"mp4={base}\\n")
-              f.write(f"thumb={thumb}\\n")
+              f.write(f"pid={item['production_id']}\n")
+              f.write(f"title={item['title']}\n")
+              f.write(f"mp4={base}\n")
+              f.write(f"thumb={thumb}\n")
               for key, p in zip(("ur_srt","ur_vtt","en_vtt","hi_vtt"), required):
-                  f.write(f"{key}={p}\\n")
+                  f.write(f"{key}={p}\n")
           PY
       - name: Create or update review-only GitHub release
         env:
@@ -130,7 +130,7 @@ jobs:
                   item["publishing_enabled"] = False
                   item["publishing_triggered"] = False
                   break
-          q.write_text(json.dumps(rows, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+          q.write_text(json.dumps(rows, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
           PY
       - name: Commit updated review queue & topic history
         run: |
