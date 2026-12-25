@@ -147,5 +147,26 @@
         "url": "https://en.wikipedia.org/wiki/First_observation_of_gravitational_waves"
       }
     ]
+  },
+  {
+    "production_id": "doc2-20261225-business-bil-65565d7f",
+    "pack_id": "dutch-east-india-company-voc",
+    "topic": "VOC: The Company With Its Own Army",
+    "category_slug": "business-billionaires",
+    "subject": "Dutch East India Company",
+    "series_topic_id": null,
+    "status": "in_production",
+    "sources": [
+      {
+        "id": "umass",
+        "title": "University of Massachusetts Dartmouth: The VOC",
+        "url": "https://euro.sites.umassd.edu/files/2017/02/thevoc.pdf"
+      },
+      {
+        "id": "wiki",
+        "title": "Wikipedia: Dutch East India Company",
+        "url": "https://en.wikipedia.org/wiki/Dutch_East_India_Company"
+      }
+    ]
   }
 ]
