@@ -1,0 +1,39 @@
+name: Freeze - unschedule the two cartoon uploads on YouTube, check Facebook numbers
+on:
+  push:
+    branches: [claude/project-thread-kuaq56]
+    paths: [.github/workflows/v2-freeze.yml]
+permissions: { contents: read }
+jobs:
+  go:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - run: pip install -q google-api-python-client google-auth requests
+      - env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+        run: |
+          python - <<'PY'
+          import os, requests, json
+          from bot import publish
+          yt = publish._yt(); ids = "PmVBmhltKek,9zvmmxixdQQ"
+          for v in yt.videos().list(part="status,snippet", id=ids).execute()["items"]:
+              s = v["status"]; print("before", v["id"], v["snippet"]["title"], s)
+              if s["privacyStatus"] == "private" and s.get("publishAt"):
+                  yt.videos().update(part="status", body={"id": v["id"], "status": {"privacyStatus": "private", **{k: s[k] for k in ("license", "embeddable", "publicStatsViewable", "selfDeclaredMadeForKids") if k in s}}}).execute()
+          for v in yt.videos().list(part="status", id=ids).execute()["items"]: print("after", v["id"], v["status"])
+          G = "https://graph.facebook.com/v21.0"; page = os.environ["FB_PAGE_ID"]; t = publish._fb_page_token(page, os.environ["FB_PAGE_TOKEN"])
+          def g(p, **k):
+              j = requests.get(f"{G}/{p}", params={"access_token": t, **k}, timeout=60).json(); return j.get("error", {}).get("message") or j
+          print("perms", g("debug_token", input_token=t).get("data", {}).get("scopes") if isinstance(g("debug_token", input_token=t), dict) else g("debug_token", input_token=t))
+          vids = [v["id"] for v in json.load(open("docs/facebook.json"))["videos"] if v.get("batch")][5:8]
+          for i in vids:
+              for f in ("views", "reactions.summary(true).limit(0)", "likes.summary(true).limit(0)", "post_views", "video_insights"): print(i, f, json.dumps(g(i, fields=f))[:300])
+          print("scheduled", json.dumps(g(f"{page}/scheduled_posts", fields="id,message,scheduled_publish_time"))[:500])
+          PY
