@@ -83,16 +83,16 @@ class TestFacebookQCV22(unittest.TestCase):
     def test_no_minimum_size_and_100mb_hard_cap(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             mp4 = Path(td) / "small.mp4"
-            _make_dummy_mp4(mp4, duration=3.0)
+            _make_dummy_mp4(mp4, duration=32.0, width=1080, height=1920)
             res = facebook_qc.validate_facebook_mp4(
-                mp4, content_type="short", min_duration_sec=1.0, max_duration_sec=60.0, max_size_mb=100.0
+                mp4, content_type="short", min_duration_sec=30.0, max_duration_sec=60.0, max_size_mb=100.0
             )
             self.assertTrue(res["checks"].get("file_size_max_100_mb"))
             self.assertNotIn("size_in_target_60_100_mb", res["checks"])
             self.assertTrue(res["valid"], f"Expected valid, got checks={res['checks']}")
 
             tiny_cap = facebook_qc.validate_facebook_mp4(
-                mp4, content_type="short", min_duration_sec=1.0, max_duration_sec=60.0, max_size_mb=0.001
+                mp4, content_type="short", min_duration_sec=30.0, max_duration_sec=60.0, max_size_mb=0.001
             )
             self.assertFalse(tiny_cap["checks"].get("file_size_max_100_mb"))
             self.assertFalse(tiny_cap["valid"])
@@ -107,8 +107,10 @@ class TestApprovalManagerV22(unittest.TestCase):
                 "title": "Test Doc",
                 "category": "History & Civilizations",
                 "mode": "main",
-                "duration_seconds": 210.0,
+                "duration_seconds": 540.0,
                 "size_mb": 20.5,
+                "render_engine": "blender_3d",
+                "qc": {"cinematic_3d_verified": True, "data_graphics_present": True},
                 "is_test_only": False,
                 "qc_passed": True,
             }
@@ -122,11 +124,11 @@ class TestApprovalManagerV22(unittest.TestCase):
             self.assertEqual(item["status"], "ready_for_review")
             with self.assertRaises(ValueError):
                 mgr.submit_for_review(base)
-            mgr.approve("doc2-test-001", notes="ok")
-            pub = mgr.record_publication(
-                "doc2-test-001", "youtube", "yt_abc123", True, post_url="https://youtu.be/yt_abc123"
-            )
-            self.assertEqual(pub["publication_records"]["youtube"]["post_url"], "https://youtu.be/yt_abc123")
+            approved = mgr.approve("doc2-test-001", notes="owner approved for review only")
+            self.assertTrue(approved["locked"])
+            self.assertFalse(approved["publishing_enabled"])
+            self.assertFalse(approved["publishing_triggered"])
+            self.assertFalse(hasattr(mgr, "record_publication"))
 
 
 class TestQCGateV22(unittest.TestCase):
@@ -143,9 +145,9 @@ class TestQCGateV22(unittest.TestCase):
             report = qc_gate.run_qc_gate(
                 mp4_path=mp4,
                 thumbnail_path=thumb,
-                subtitles={"en": srt},
+                subtitles={"ur_srt": srt, "ur_vtt": srt, "en_vtt": srt, "hi_vtt": srt},
                 sources=[{"title": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Giza"}],
-                seo_metadata={"title": "Giza", "description": "Doc", "tags": ["history"]},
+                seo_metadata={"youtube": {"title": "Giza", "description": "Doc"}},
                 native_resolution="1920x1080",
                 output_resolution="1920x1080",
                 is_main_production=True,
@@ -163,43 +165,17 @@ class TestQCGateV22(unittest.TestCase):
             self.assertFalse(checks_map["translation_complete"])
             self.assertFalse(checks_map["category_set"])
             self.assertFalse(checks_map["no_duplicate_production_id"])
-            self.assertIn("render_engine_disclosure", checks_map)
+            self.assertFalse(checks_map["cinematic_3d_verified"])
+            self.assertFalse(checks_map["data_graphics_present"])
+            self.assertFalse(checks_map["duration_8_to_12_min"])
 
 
-class TestPublisherV22(unittest.TestCase):
-    def test_audit_and_eligibility_enforcement(self) -> None:
-        audit = publisher.audit_platform_connections(env={})
-        for plat in ("youtube", "facebook", "instagram", "tiktok"):
-            self.assertIn(plat, audit)
-            self.assertFalse(audit[plat]["connected"])
-            self.assertTrue(len(audit[plat]["missing_secrets"]) > 0)
-
+class TestPublishingDisabledV22(unittest.TestCase):
+    def test_approval_manager_has_no_publishing_action(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             mgr = approval_manager.ApprovalManager(Path(td) / "review_queue.json")
-            item = mgr.submit_for_review({
-                "production_id": "pub-001",
-                "title": "Pub Test",
-                "category": "Science & Universe",
-                "mode": "main",
-                "duration_seconds": 210.0,
-                "size_mb": 22.0,
-                "is_test_only": False,
-                "qc_passed": True,
-                "part_number": 2,
-                "series_topic_id": "series-a",
-            })
-            ok, reason = publisher.check_publish_eligibility(item, [item], "youtube")
-            self.assertFalse(ok)
-            self.assertIn("approv", reason.lower())
-
-            mgr.approve("pub-001", notes="ok")
-            item2 = next(x for x in mgr._load() if x["production_id"] == "pub-001")
-            ok2, reason2 = publisher.check_publish_eligibility(item2, [item2], "youtube")
-            self.assertFalse(ok2)
-            self.assertIn("part 1", reason2.lower())
-
-            res = publisher.publish_approved_item(mgr, "pub-001", "youtube", env={})
-            self.assertFalse(res.get("published", False))
+            self.assertFalse(hasattr(mgr, "record_publication"))
+            self.assertFalse(hasattr(mgr, "publish"))
 
 
 class TestAutoProducerAndResearcherV22(unittest.TestCase):
