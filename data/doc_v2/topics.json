@@ -62,5 +62,24 @@
       }
     ],
     "series_topic_id": "topic-20261225-d61029"
+  },
+  {
+    "production_id": "doc2-20261225-business-bil-0b3249ca",
+    "topic": "Teledyne Technologies",
+    "category_slug": "business-billionaires",
+    "score": 83.8,
+    "render_engine": "matplotlib_2d_fallback",
+    "status": "ready_for_review",
+    "sources": [
+      {
+        "title": "Wikipedia — Teledyne Technologies",
+        "url": "https://en.wikipedia.org/wiki/Teledyne_Technologies"
+      },
+      {
+        "title": "Encyclopaedia Britannica Search — Teledyne Technologies",
+        "url": "https://www.britannica.com/search?query=Teledyne%20Technologies"
+      }
+    ],
+    "series_topic_id": "topic-20261225-444cff"
   }
 ]
