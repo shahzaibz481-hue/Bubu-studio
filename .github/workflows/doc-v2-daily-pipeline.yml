@@ -31,7 +31,7 @@ jobs:
       - name: Install Blender 5.0.1 for genuine 3D rendering
         run: |
           sudo apt-get update -q
-          sudo apt-get install -y -q ffmpeg libxi6 libxrender1 libxxf86vm1 libxfixes3 libxkbcommon0 libsm6
+          sudo apt-get install -y -q ffmpeg libxi6 libxrender1 libxxf86vm1 libxfixes3 libxkbcommon0 libsm6 fonts-noto-core fonts-noto-extra
           curl -fL --retry 3 -o /tmp/blender.tar.xz https://mirror.blender.org/release/Blender5.0/blender-5.0.1-linux-x64.tar.xz
           test "$(stat -c%s /tmp/blender.tar.xz)" -gt 300000000
           tar -xf /tmp/blender.tar.xz -C "$RUNNER_TEMP"
@@ -65,6 +65,9 @@ jobs:
             data/doc_v2/runs/**/thumbnail.png
             data/doc_v2/runs/**/subtitles_*.srt
             data/doc_v2/runs/**/subtitles_*.vtt
+            data/doc_v2/runs/**/shorts/*.mp4
+            data/doc_v2/runs/**/shorts/*.jpg
+            data/doc_v2/runs/**/shorts/*.vtt
           if-no-files-found: error
           retention-days: 30
       - name: Prepare review release metadata
@@ -75,27 +78,30 @@ jobs:
           from pathlib import Path
           q = Path("data/doc_v2/review_queue.json")
           rows = json.loads(q.read_text(encoding="utf-8"))
-          if not rows:
-              raise SystemExit("Review queue is empty.")
-          item = next((x for x in reversed(rows) if x.get("status") == "ready_for_review"), None)
+          item = next((x for x in reversed(rows) if x.get("status") == "ready_for_review" and x.get("mode", "main") == "main"), None)
           if not item:
-              raise SystemExit("No QC-passed video was submitted for review.")
+              raise SystemExit("No QC-passed main documentary was submitted for review.")
           base = Path(item["video_path"])
-          if not base.is_file():
-              raise SystemExit(f"Final MP4 is missing: {base}")
           thumb = Path(item["thumbnail_path"])
           subs = item.get("subtitles", {})
           required = [Path(subs[k]) for k in ("ur_srt", "ur_vtt", "en_vtt", "hi_vtt")]
-          if not thumb.is_file() or any(not p.is_file() for p in required):
-              raise SystemExit("Thumbnail or required subtitle files are missing.")
-          out = os.environ["GITHUB_OUTPUT"]
-          with open(out, "a", encoding="utf-8") as f:
-              f.write(f"pid={item['production_id']}\n")
-              f.write(f"title={item['title']}\n")
-              f.write(f"mp4={base}\n")
-              f.write(f"thumb={thumb}\n")
+          if not base.is_file() or not thumb.is_file() or any(not p.is_file() for p in required):
+              raise SystemExit("Main MP4, thumbnail or required subtitle files are missing.")
+          shorts_dir = Path(item.get("shorts_dir", ""))
+          shorts = [x for x in rows if x.get("main_production_id") == item["production_id"] and x.get("mode") == "short" and x.get("status") == "ready_for_review"]
+          if len(shorts) != 20 or not shorts_dir.is_dir():
+              raise SystemExit(f"Expected 20 QC-passed Shorts; found {len(shorts)}.")
+          for short in shorts:
+              if not Path(short["video_path"]).is_file() or not Path(short["thumbnail_path"]).is_file() or not Path(short["subtitles"]["ur_vtt"]).is_file():
+                  raise SystemExit(f"Short assets missing for {short['production_id']}.")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
+              f.write(f"pid={item['production_id']}\\n")
+              f.write(f"title={item['title']}\\n")
+              f.write(f"mp4={base}\\n")
+              f.write(f"thumb={thumb}\\n")
               for key, p in zip(("ur_srt","ur_vtt","en_vtt","hi_vtt"), required):
-                  f.write(f"{key}={p}\n")
+                  f.write(f"{key}={p}\\n")
+              f.write(f"shorts_dir={shorts_dir}\\n")
           PY
       - name: Create or update review-only GitHub release
         env:
@@ -109,9 +115,13 @@ jobs:
           UR_VTT: ${{ steps.review.outputs.ur_vtt }}
           EN_VTT: ${{ steps.review.outputs.en_vtt }}
           HI_VTT: ${{ steps.review.outputs.hi_vtt }}
+          SHORTS_DIR: ${{ steps.review.outputs.shorts_dir }}
         run: |
           TAG="doc-v2-$PID"
           ASSETS=("$MP4#final_1080p.mp4" "$THUMB#thumbnail.png" "$UR_SRT#subtitles_ur.srt" "$UR_VTT#subtitles_ur.vtt" "$EN_VTT#subtitles_en.vtt" "$HI_VTT#subtitles_hi.vtt")
+          for f in "$SHORTS_DIR"/*.mp4 "$SHORTS_DIR"/*.jpg "$SHORTS_DIR"/*.vtt; do
+            [ -f "$f" ] && ASSETS+=("$f#$(basename "$f")")
+          done
           if gh release view "$TAG" --repo "$GH_REPO" >/dev/null 2>&1; then
             gh release upload "$TAG" "${ASSETS[@]}" --repo "$GH_REPO" --clobber
           else
@@ -141,9 +151,13 @@ jobs:
                       "en_vtt": base + "subtitles_en.vtt",
                       "hi_vtt": base + "subtitles_hi.vtt",
                   }
+              elif item.get("main_production_id") == pid and item.get("mode") == "short":
+                  item["video_url"] = base + Path(item["video_path"]).name
+                  item["thumbnail_url"] = base + Path(item["thumbnail_path"]).name
+                  item["subtitle_urls"] = {"ur_vtt": base + Path(item["subtitles"]["ur_vtt"]).name}
+              if item.get("production_id") == pid or item.get("main_production_id") == pid:
                   item["publishing_enabled"] = False
                   item["publishing_triggered"] = False
-                  break
           q.write_text(json.dumps(rows, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
           PY
       - name: Commit updated review queue & topic history
