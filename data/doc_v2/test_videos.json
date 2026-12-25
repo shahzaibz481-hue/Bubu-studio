@@ -1,0 +1,14 @@
+[
+  {
+    "id": "test-doc2-20261225-history-civi-8196644c",
+    "production_id": "doc2-20261225-history-civi-8196644c",
+    "title": "Mohenjo-daro: The City That Mastered Water",
+    "title_ur": "موہن جو دڑو: پانی کو قابو کرنے والا شہر",
+    "parts_done": 10,
+    "parts_total": 18,
+    "duration_seconds": 110.2,
+    "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-test-videos/doc2-20261225-history-civi-8196644c-10-of-18.mp4",
+    "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-test-videos/doc2-20261225-history-civi-8196644c-10-of-18.jpg",
+    "created_at": "2026-12-25T17:10:44.480804+00:00"
+  }
+]
