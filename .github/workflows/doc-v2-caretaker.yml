@@ -1,0 +1,25 @@
+name: Documentary Studio V2 — Look after the studio
+# Started every three hours by the clock on main. Restarts what stopped, keeps scripts in reserve, tidies up,
+# and opens an issue (e-mailed to the owner) only when something needs a person. It never approves or posts.
+on:
+  workflow_dispatch:
+  push:
+    branches: [documentary-studio-v2]
+    paths: [.github/workflows/doc-v2-caretaker.yml, documentary_v2/caretaker.py]
+permissions:
+  contents: write
+  actions: write
+  issues: write
+concurrency: { group: doc-v2-caretaker, cancel-in-progress: false }
+jobs:
+  look:
+    if: github.ref == 'refs/heads/documentary-studio-v2'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env: { GH_TOKEN: "${{ github.token }}", PYTHONUNBUFFERED: "1" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: documentary-studio-v2 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: python -m documentary_v2.caretaker

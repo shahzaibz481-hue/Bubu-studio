@@ -1,6 +1,6 @@
 name: Documentary Studio V2 — Write a spare script
 # A free, open-weight writer runs on GitHub's own machine: no key, no account, no paid service.
-# It runs beside the nightly production and keeps a sourced, fact-checked script ready for the coming days.
+# It keeps two weeks of sourced, fact-checked scripts ready, and the list of subjects from Wikipedia filled.
 on:
   workflow_dispatch:
   push:
@@ -8,17 +8,61 @@ on:
     paths: [.github/workflows/doc-v2-writer.yml]
 permissions:
   contents: write
+  actions: write
 concurrency: { group: doc-v2-writer, cancel-in-progress: false }
+env: { GH_TOKEN: "${{ github.token }}", PYTHONUNBUFFERED: "1" }
 jobs:
   write:
     if: github.ref == 'refs/heads/documentary-studio-v2'
     runs-on: ubuntu-latest
     timeout-minutes: 350
-    env: { GH_TOKEN: "${{ github.token }}", PYTHONUNBUFFERED: "1" }
+    outputs: { more: "${{ steps.write.outputs.more }}" }
     steps:
       - uses: actions/checkout@v4
         with: { ref: documentary-studio-v2 }
       - uses: actions/setup-python@v5
         with: { python-version: "3.11" }
       - run: pip install -q numpy==1.26.4
-      - run: python -m documentary_v2.auto_producer write
+      - name: Fill the list of subjects from Wikipedia when it runs low
+        run: python -m documentary_v2.topic_bank
+        continue-on-error: true
+        timeout-minutes: 60
+      # Half-written scripts are kept between runs, answer by answer.
+      - uses: actions/cache/restore@v4
+        with: { path: /tmp/docv2-llm/answers, key: "writer-${{ github.run_id }}-${{ github.run_attempt }}", restore-keys: writer- }
+      - run: find /tmp/docv2-llm/answers -type f -mtime +14 -delete 2>/dev/null || true
+      - id: write
+        run: python -m documentary_v2.auto_producer write --minutes 235
+      - if: always()
+        uses: actions/cache/save@v4
+        with: { path: /tmp/docv2-llm/answers, key: "writer-${{ github.run_id }}-${{ github.run_attempt }}" }
+
+  go_on:
+    name: Go on writing until the reserve is full
+    needs: write
+    if: needs.write.outputs.more == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - run: gh workflow run doc-v2-writer.yml --repo "$GITHUB_REPOSITORY" --ref documentary-studio-v2
+
+  keep_tools:
+    name: Keep our own copy of the free writer
+    if: github.ref == 'refs/heads/documentary-studio-v2'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: documentary-studio-v2 }
+      - name: Copy the program and the model once
+        run: |
+          set -euo pipefail
+          tag=doc-v2-writer-tools
+          if gh release view "$tag" --json assets -q '.assets[].name' 2>/dev/null | grep -q '^complete.txt$'; then echo "already kept"; exit 0; fi
+          gh release view "$tag" >/dev/null 2>&1 || gh release create "$tag" --prerelease --latest=false --target documentary-studio-v2 --title "Writer tools" --notes "Unchanged copies of llama.cpp (MIT) and Google Gemma (its own licence), used only if their download pages stop working."
+          python - <<'P'
+          from documentary_v2 import llm
+          llm.HOME.mkdir(parents=True, exist_ok=True); llm._get(llm._program_url(), llm.HOME / "llama.tgz"); llm._get(llm.MODEL, llm.HOME / "model.gguf")
+          P
+          cd /tmp/docv2-llm; split -b 1900M -d -a 2 model.gguf model.gguf. ; rm model.gguf; ls -la
+          for f in llama.tgz model.gguf.*; do gh release upload "$tag" "$f" --clobber --repo "$GITHUB_REPOSITORY"; done
+          date > complete.txt; gh release upload "$tag" complete.txt --clobber --repo "$GITHUB_REPOSITORY"

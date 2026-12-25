@@ -181,7 +181,7 @@ def correct_audience(rows: list[dict[str, Any]], save: Callable[[str], Any]) -> 
 
 def views(rows: list[dict[str, Any]], items: dict[str, dict[str, Any]]) -> list[dict[str, Any]]:
     """Real YouTube views of every posted video: Sunday's category and the best posting times come from these."""
-    films = {video_id(r["url"]): r for r in rows if r["platform"] == "youtube" and r["status"] in ("scheduled", "published") and video_id(r["url"])}
+    films = {video_id(r["url"]): r for r in rows if r["platform"] == "youtube" and r["status"] in ("scheduled", "published") and video_id(r["url"]) and r["production_id"] in items}
     if not films or not os.environ.get("YT_REFRESH_TOKEN"): return []
     from bot import publish
     got = publish._yt().videos().list(part="statistics", id=",".join(list(films)[-50:])).execute().get("items", [])

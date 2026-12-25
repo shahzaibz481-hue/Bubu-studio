@@ -1,0 +1,118 @@
+"""Two years without outside help: subjects, real numbers, the script reserve and the caretaker."""
+import json
+import tempfile
+import time
+import types
+import unittest
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from unittest.mock import patch
+
+from documentary_v2 import auto_producer as A, caretaker as C, knowledge as K, llm, packs, publisher, script_writer as W, topic_bank as T
+
+NOW = datetime(2026, 12, 28, 15, tzinfo=timezone.utc)
+PACKS = packs.load_all(Path("data/doc_v2/packs"))
+topic = lambda t, kind="k", readers=9000, **x: {"title": t, "about": "", "kind": kind, "readers": readers, "languages": 40, **x}
+
+
+class Folder(unittest.TestCase):
+    def setUp(self): self.tmp = tempfile.TemporaryDirectory(); self.d = Path(self.tmp.name); (self.d / "packs").mkdir()
+    def tearDown(self): self.tmp.cleanup()
+    def put(self, name, x): (self.d / name).write_text(json.dumps(x), encoding="utf-8")
+    def get(self, name): return json.loads((self.d / name).read_text(encoding="utf-8"))
+    def bank(self, **by): self.put(T.BANK, {"updated": "2026-12-20T00:00:00+00:00", "topics": by})
+
+
+class Subjects(Folder):
+    def test_no_subject_comes_twice(self):
+        self.bank(mystery=[topic("Mary Celeste"), topic("Voynich manuscript"), topic("Nazca Lines", refused="2026-12-01"), topic("Stonehenge")]); self.put("topics.json", [{"subject": "Mary Celeste", "status": "produced", "production_id": "doc2-20250101-x"}])
+        self.put("packs/a.json", {"subject": "Stonehenge"}); self.assertEqual([t["title"] for t in T.next_subjects(self.d, "mystery")], ["Voynich manuscript"])
+        T.refuse(self.d, "Voynich manuscript"); self.assertEqual(T.next_subjects(self.d, "mystery"), [])
+
+    def test_kinds_our_viewers_like_come_first(self):
+        self.bank(s=[topic(f"Ship {i}", "ships", 5000) for i in range(5)] + [topic(f"Comet {i}", "comets", 9000) for i in range(5)]); self.assertTrue(T.next_subjects(self.d, "s")[0]["title"].startswith("Comet")); self.assertEqual(len(T.next_subjects(self.d, "s")), 4, "two of a kind at most")
+        self.put("topics.json", [{"production_id": f"p{i}", "subject": f"{'Ship' if i < 4 else 'Comet'} {i % 4}", "status": "produced"} for i in range(8)]); self.put("performance.json", [{"production_id": f"p{i}", "mode": "main", "views": 900 if i < 4 else 50} for i in range(8)])
+        self.assertEqual(T.next_subjects(self.d, "s")[0]["title"], "Ship 4")
+
+    def test_only_fitting_articles_and_nothing_cruel(self):
+        ok = {"title": "Lake Vostok", "about": "Lake in Antarctica", "bytes": 60000, "languages": 40, "readers": 20000, "bad": False}; self.assertTrue(T.fit(ok))
+        for x in ({"bytes": 900}, {"languages": 3}, {"readers": 10}, {"bad": True}, {"title": "List of lakes"}, {"title": "Titanic (1997 film)"}, {"title": "X massacre"}): self.assertFalse(T.fit({**ok, **x}), x)
+
+    def test_refill_keeps_what_was_known(self):
+        self.bank(**{"mystery-unsolved": [topic("Old", refused="2026-01-01"), topic("Kept")]}); fresh = [topic("Old"), *[topic(f"New {i}") for i in range(30)]]
+        with patch.object(T, "collect", return_value=fresh): T.refill(self.d, ["mystery-unsolved"])()
+        rows = {t["title"]: t for t in self.get(T.BANK)["topics"]["mystery-unsolved"]}; self.assertEqual((len(rows), rows["Old"].get("refused")), (32, "2026-01-01")); self.assertIn("Kept", rows)
+        with patch.object(T, "collect", return_value=[]): T.refill(self.d, ["mystery-unsolved"])()      # Wikipedia was down
+        self.assertEqual(len(self.get(T.BANK)["topics"]["mystery-unsolved"]), 32)
+
+
+class Numbers(unittest.TestCase):
+    ART = {"title": "K2", "sections": [("Introduction", "K2, at 8,611 metres above sea level, is the second-highest mountain.")]}
+
+    def ask(self, q):
+        e = "http://www.wikidata.org/entity/"
+        if "VALUES" in q: return [{"q": e + "P2044", "a": "8611", "u": e + "Q11573"}, {"q": e + "P2043", "a": "77", "u": e + "Q11573"}]
+        return [{"i": n, "l": n, "t": n, "a": a} for n, a in (("Mount Everest", "8848.86"), ("Kilimanjaro", "5895"), ("Wrong", "4000"), ("Mont Blanc", "4806"))]
+
+    def test_a_number_needs_both_sources(self):
+        texts = {"Mount Everest": "elevation of 8,848.86 m", "Kilimanjaro": "It is 5,895 m high", "Wrong": "It is 4,999 metres", "Mont Blanc": "4,806 m"}; r = K.look_up(self.ART, item=lambda t: "Q43512", ask=self.ask, read=texts.get)
+        self.assertEqual([f["claim"] for f in r["facts"]], ["K2 stands 8,611 m above sea level."]); self.assertEqual(r["bars"]["labels"], ["K2", "Mount Everest", "Kilimanjaro", "Mont Blanc"])
+        self.assertEqual(r["bars"]["unit"], "m")
+
+    def test_wikidata_may_be_down(self):
+        def down(*a): raise OSError("down")
+        self.assertEqual(K.look_up(self.ART, item=down), {"qid": "", "facts": [], "bars": None})
+
+    def test_units(self):
+        self.assertTrue(K.stated(6650, "km", "about 6,650 km (4,130 mi) long")); self.assertFalse(K.stated(6650, "m", "about 6,650 km long")); self.assertFalse(K.stated(5, "km", "5 km")); self.assertEqual(K.shown("P2046", 31.5e9), (31500.0, "km²"))
+
+
+class Reserve(Folder):
+    def test_answers_survive_the_end_of_a_run(self):
+        w = llm.Writer(until=time.time() - 1); body = json.dumps({"choices": [{"message": {"content": '{"a": 1}'}}]}).encode()
+        class Reply:
+            def __enter__(self): return self
+            def __exit__(self, *a): pass
+            def read(self, *a): return body
+        with patch.object(llm, "ANSWERS", self.d / "answers"):
+            with patch.object(llm.urllib.request, "urlopen", return_value=Reply()): self.assertEqual(llm.Writer().json("q", {}), {"a": 1})
+            self.assertEqual(w.json("q", {}), {"a": 1}, "known answers cost no time")
+            with self.assertRaises(llm.OutOfTime): w.json("another question", {})
+
+    def test_writes_until_two_weeks_are_ready(self):
+        made = []
+        def new(data, day, now, episode=None, until=None):
+            if not made: made.append("dropped"); W.REFUSED.append("Bad Subject"); raise SystemExit("no facts")
+            made.append(day["category_slug"]); return {**PACKS[0], "id": f"p{len(made)}", "subject": f"Subject {'abcdefghijklmnopqrstuvwxyz'[len(made)] * 4}", "title_en": f"{'abcdefghijklmnopqrstuvwxyz'[len(made)] * 9} title", "category_slug": day["category_slug"]}
+        self.bank(x=[topic("Bad Subject")]); out = {}
+        with patch.object(A, "DATA", self.d), patch.object(A, "with_state", lambda f, m: f()), patch.object(W, "write_new_pack", new), patch.object(packs, "similarity", return_value=0), patch.object(A, "output", lambda **k: out.update(k) or 0): A.cmd_write(types.SimpleNamespace(minutes=5))
+        self.assertEqual((len(made) - 1, out["more"]), (A.RESERVE_DAYS + 1, "false")); self.assertTrue(self.get(T.BANK)["topics"]["x"][0]["refused"])
+
+    def test_a_half_finished_script_goes_on_in_the_next_run(self):
+        out = {}
+        with patch.object(A, "DATA", self.d), patch.object(W, "write_new_pack", side_effect=llm.OutOfTime), patch.object(A, "output", lambda **k: out.update(k) or 0): A.cmd_write(types.SimpleNamespace(minutes=5))
+        self.assertEqual(out["more"], "true")
+
+
+class Caretaker(Folder):
+    def look(self, busy=None, now=NOW): return C.look(self.d, now, busy or {})
+    def test_restarts_what_stopped_and_nothing_twice(self):
+        self.put("production_status.json", [{"production_id": "p", "status": "running", "started_at": "2026-12-27T13:00:00+00:00"}]); self.assertIn((C.PIPELINE, {}), self.look()["start"]); self.assertEqual([w for w, _ in self.look({C.PIPELINE: 1})["start"]], [C.WRITER]); self.assertEqual(self.look({C.PIPELINE: 1, C.WRITER: 1})["start"], [])
+        self.put("production_status.json", [{"production_id": "p", "status": "completed", "started_at": "2026-12-27T13:00:00+00:00"}]); self.assertIn((C.PIPELINE, {"scheduled": "true"}), self.look()["start"]); self.assertNotIn(C.PIPELINE, [w for w, _ in self.look(now=NOW.replace(hour=8))["start"]])
+        self.put("studio_settings.json", {"production": False}); self.assertNotIn(C.PIPELINE, [w for w, _ in self.look()["start"]], "the owner switched it off")
+
+    def test_tells_the_owner_only_what_needs_a_person(self):
+        [self.put(f"packs/{p['id']}.json", p) for p in PACKS]; self.assertEqual(self.look()["tell"], []); row = {"key": "a|tiktok", "production_id": "a", "platform": "tiktok", "status": "pending", "title": "T", "error": "", "publish_at": (NOW - timedelta(days=2)).isoformat(), "updated_at": NOW.isoformat()}
+        self.put("publish_log.json", [row]); self.assertIn("Copy for ChatGPT", self.look()["tell"][0]); self.put("publish_log.json", [{**row, "status": "published"}]); self.assertEqual(self.look()["tell"], [])
+
+    def test_old_videos_leave_the_dashboard_files_but_open_posts_stay(self):
+        item = lambda day, x="": {"production_id": f"doc2-{day}-a{x}", "main_production_id": f"doc2-{day}-a", "status": "approved"}; post = lambda day, s: {"production_id": f"doc2-{day}-a", "status": s, "publish_at": "2026-09-02T00:00:00+00:00"}
+        self.put("review_queue.json", [item("20260901"), item("20260901", "-short-01"), item("20260902"), item("20261220")]); self.put("publish_log.json", [post("20260901", "published"), post("20260902", "pending"), post("20261220", "published")])
+        self.assertEqual(C.archive(self.d, NOW), 2); self.assertEqual([i["production_id"] for i in self.get("review_queue.json")], ["doc2-20260902-a", "doc2-20261220-a"]); a = self.get("archive/2026-09.json"); self.assertEqual((len(a["videos"]), len(a["posts"])), (2, 1)); self.assertEqual(C.archive(self.d, NOW), 0)
+
+    def test_views_of_archived_videos_do_not_break_posting(self):
+        with patch.dict("os.environ", {"YT_REFRESH_TOKEN": "x"}): self.assertEqual(publisher.views([{"platform": "youtube", "status": "published", "url": "https://youtu.be/abcdefghijk", "production_id": "gone"}], {}), [])
+
+
+if __name__ == "__main__":
+    unittest.main()

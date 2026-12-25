@@ -14,7 +14,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
-from documentary_v2 import packs, research as R
+from documentary_v2 import knowledge, packs, research as R
 from documentary_v2.episode_planner import plan_documentary_episodes
 from documentary_v2.topic_engine import TopicCandidate, evaluate_candidate, load_topic_history, normalize_title
 
@@ -38,29 +38,29 @@ def log(*a: Any) -> None: print(f"[writer {time.strftime('%H:%M:%S')}]", *a, flu
 
 
 # ------------------------------------------------------------------ topic
-def choose(w: Any, slug: str, history: list[dict[str, Any]], avoided: Any, manual: str = "") -> list[tuple[dict[str, Any], list[dict[str, str]]]]:
-    """Best researched subjects first. Reader interest comes from real Wikimedia page views."""
+REFUSED: list[str] = []      # subjects of the topic bank that could not carry a film; the caller stores them
+
+
+def choose(w: Any, slug: str, history: list[dict[str, Any]], avoided: Any, manual: str = "", bank: tuple[str, ...] = ()) -> list[tuple[dict[str, Any], list[dict[str, str]]]]:
+    """Up to three researched subjects, best first. `bank` comes from Wikipedia's categories, already in order of real interest."""
     if manual: names = [manual]
+    elif bank: names = list(bank)
     else:
         past = [str(h.get("topic", "")) for h in history][-60:]
         names = w.json(f"List 14 different subjects for a documentary. Category: {WANTED.get(slug, slug)}. Each must be the exact title of a long English Wikipedia article about one specific place, object, event or mission, with a surprising story and clear visuals. No living people, no wars still going on, no general topics.\nAlready made, do not repeat: {'; '.join(past) or 'none'}", obj(titles=arr(STR, 14, 14)), temperature=.9, max_tokens=500)["titles"]
-    ranked = []
+    out = []
     for n in dict.fromkeys(names):
+        if len(out) == (3 if not manual else 1): break
         if avoided(n): continue
         try: art = R.article(n)
-        except (OSError, ValueError, KeyError): continue
-        if not art or avoided(art["title"]) or sum(len(t) for _, t in art["sections"]) < 9000: continue
-        if any(normalize_title(art["title"]) and normalize_title(art["title"]) in normalize_title(str(h.get("topic", "")) + " " + str(h.get("subject", ""))) for h in history if h.get("status") not in {"failed_qc", "superseded"}): continue
-        views = R.monthly_views(art["title"]); size = sum(len(t) for _, t in art["sections"]); cited = len({R.urlparse(u).netloc for u in art["links"] if R.trusted(u)})
-        c = TopicCandidate(art["title"], slug, art["description"], [{"title": "Wikipedia", "url": art["url"]}, {"title": "Cited", "url": art["url"] + "#References"}], {"audience_interest": min(100, 22 * math.log10(views + 1)), "viral_curiosity": min(100, 20 * math.log10(views + 1)), "storytelling": min(100, 50 + size / 900), "verified_sources": min(100, cited * 14), "visual_potential": 90 if art["coordinates"] else 65, "competition_gap": 60})
-        e = evaluate_candidate(c, history); log(f"candidate {art['title']}: {e['weighted_score']} ({views} readers a month, {cited} trusted sites cited)")
-        if e["eligible"] and cited: ranked.append((e["weighted_score"], art))
-    ranked.sort(key=lambda x: -x[0]); out = []
-    for _, art in ranked[:6]:
-        second = R.second_sources(art)
-        if second: out.append((art, second))
-        else: log(f"skipped {art['title']}: no trusted second source could be opened")
-        if len(out) == 3: break
+        except (OSError, ValueError, KeyError): continue      # no answer now is not the subject's fault
+        if not art or avoided(art["title"]): continue
+        size = sum(len(t) for _, t in art["sections"]); second: list[dict[str, str]] = []; cited = len({R.urlparse(u).netloc for u in art["links"] if R.trusted(u)})
+        if any(packs.same_subject(art["title"], str(h.get("subject", ""))) for h in history if h.get("status") not in {"failed_qc", "superseded"} and packs.resting(h)): continue
+        c = TopicCandidate(art["title"], slug, art["description"], [{"title": "Wikipedia", "url": art["url"]}, {"title": "Cited", "url": art["url"] + "#References"}], {"storytelling": min(100, 50 + size / 900), "verified_sources": min(100, cited * 14), "visual_potential": 90 if art["coordinates"] else 65})
+        if size >= 9000 and cited and evaluate_candidate(c, history)["eligible"]: second = R.second_sources(art)
+        if second: out.append((art, second)); log(f"subject {art['title']}: {size} characters, {cited} trusted sites cited")
+        else: log(f"skipped {art['title']}: too short, or no trusted second source could be opened"); REFUSED.extend([n] if n in bank else [])
     return out
 
 
@@ -80,6 +80,9 @@ def collect_facts(w: Any, art: dict[str, Any], second: list[dict[str, str]]) -> 
             if not R.quote_holds(f["claim"], f["quote"], text) or any(packs.SequenceMatcher(None, f["claim"].lower(), o["claim"].lower()).ratio() > .72 for o in facts): continue
             src = [sid] + [f"src{n + 1}" for n, s in enumerate(second) if f"src{n + 1}" != sid and R.also_in(f["claim"], s["text"])]; facts.append({"id": len(facts) + 1, "claim": f["claim"].strip(), "quote": f["quote"], "sources": src, "status": f["certainty"], "section": head}); kept += 1
         log(f"{sid} / {head[:40]}: {kept} of {len(got)} facts verified")
+    told = set().union(*(R.numbers(f["claim"]) for f in facts)) if facts else set()
+    for f in art.get("wikidata", {}).get("facts", []):      # figures on which Wikidata and the article agree
+        if not R.numbers(f["claim"]) <= told: facts.append({"id": len(facts) + 1, **f, "sources": ["wikidata", "wiki"], "status": "established", "section": "Wikidata"})
     return facts
 
 
@@ -137,6 +140,7 @@ def data_shots(art: dict[str, Any], w: Any, facts: list[dict[str, Any]]) -> dict
         ch = w.json(f"Is there a fair comparison of 2 to 4 numbers that share the SAME unit and kind (all lengths, all people, all prices)? Years are not allowed. If yes give the chart, if not set possible to false. unit: short Latin symbol such as m, km, or empty. title and labels in English, 1 to 3 words.\n{show(figured)}", obj(possible={"type": "boolean"}, title=STR, unit=STR, items=arr(obj(label=STR, value={"type": "number"}, fact={"type": "integer"}), 0, 4)), temperature=0, max_tokens=500); items = ch["items"] if ch["possible"] else []
         good = [i for i in items if i["fact"] in by and i["value"] > 0 and f"{i['value']:g}" in {f"{float(n):g}" for n in R.numbers(by[i["fact"]]["quote"]) if n.count(".") < 2} and packs.LATIN.search(i["label"])]
         if len(good) >= 2 and len(good) == len(items) and len(ch["unit"]) <= 4 and not all(1000 <= i["value"] <= 2030 for i in good): vals = [i["value"] for i in good]; out["bars"] = {"title": ch["title"][:40], "values": vals, "labels": [i["label"][:22] for i in good], "unit": ch["unit"], **({"scale": "log"} if max(vals) / min(vals) > 40 else {})}
+    if art.get("wikidata", {}).get("bars"): out["compare"] = art["wikidata"]["bars"]
     return out
 
 
@@ -178,32 +182,35 @@ def build(w: Any, slug: str, art: dict[str, Any], second: list[dict[str, str]], 
         names = looks[k] + [m for m in menu if m not in looks[k]]; c["shots"] = [shot(n, used, 1.2 - .1 * j) for j, n in enumerate(names[:3])]
     for name, at in (("map3d", 1), ("bars", 3), ("timeline", 4)):
         if name in data: chapters[at]["shots"][1 if name != "map3d" else 0] = shot(name, {}, 1.5, data[name])
+    if "compare" in data:      # the subject beside the best known things of its kind
+        k = 5 if "bars" in data else 3; chapters[k]["shots"][1] = shot("bars", {}, 1.5, data["compare"]); chapters[k]["sources"] = sorted({*chapters[k]["sources"], "wikidata"})
     for k, s in enumerate(shorts):
         names = looks[7 + k] + [m for m in menu if m not in looks[7 + k]]; s["shots"] = [shot(n, used, 1.0) for n in (names[0], names[1], names[0], names[2])]
         if k == 0 and "map3d" in data: s["shots"][1] = shot("map3d", {}, 1.0, data["map3d"])
-    host = lambda u: R.urlparse(u).netloc.removeprefix("www."); sources = [{"id": "wiki", "title": f"Wikipedia: {art['title']}", "url": art["url"]}] + [{"id": f"src{i + 1}", "title": f"{host(s['url'])}: {s['title']}"[:120], "url": s["url"]} for i, s in enumerate(second)]; suffix = f"-part-{part[0]}" if part[1] > 1 else ""
+    host = lambda u: R.urlparse(u).netloc.removeprefix("www."); sources = [{"id": "wiki", "title": f"Wikipedia: {art['title']}", "url": art["url"]}] + [{"id": f"src{i + 1}", "title": f"{host(s['url'])}: {s['title']}"[:120], "url": s["url"]} for i, s in enumerate(second)] + ([{"id": "wikidata", "title": f"Wikidata: {art['title']}", "url": f"https://www.wikidata.org/wiki/{art['wikidata']['qid']}"}] if art.get("wikidata", {}).get("qid") else []); suffix = f"-part-{part[0]}" if part[1] > 1 else ""
     return {"id": re.sub(r"[^a-z0-9]+", "-", plan["title_en"].lower()).strip("-")[:60] + suffix, "subject": art["title"], "category_slug": slug, "title_en": plan["title_en"] + (f" (Part {part[0]} of {part[1]})" if part[1] > 1 else ""), "summary_en": plan["summary_en"], "keywords": [art["title"], *plan["keywords"]], "sources": sources, "facts": [{k: f[k] for k in ("claim", "quote", "sources", "status")} for f in facts], "chapters": chapters, "shorts": shorts, "origin": "local_model"}
 
 
-def write_new_pack(data: Path, day: dict[str, Any], now: datetime, episode: dict[str, Any] | None = None, writer: Any = None) -> dict[str, Any]:
+def write_new_pack(data: Path, day: dict[str, Any], now: datetime, episode: dict[str, Any] | None = None, writer: Any = None, until: float | None = None) -> dict[str, Any]:
     """Return one validated pack. `pack['backlog']` holds later parts when a subject needs more than one film."""
+    from documentary_v2 import topic_bank
     from documentary_v2.llm import Writer
     from documentary_v2.weekly_planner import WeeklyPlanner
     history, everything = load_topic_history(data / "topics.json"), packs.load_all(data / "packs"); planner = WeeklyPlanner(data / "weekly_schedule.json"); errors = []
-    with (writer or Writer()) as w:
+    with (writer or Writer(until)) as w:
         if episode: slug = episode["category_slug"]; jobs = [(episode["material"]["article"], episode["material"]["second"], episode["material"]["facts"], (episode["part_number"], episode["total_parts"]))]
-        else: slug = day["category_slug"]; jobs = [(a, s, None, (1, 1)) for a, s in choose(w, slug, history, planner.is_avoided, day["manual_topic"].strip() if day.get("use_manual_topic") else "")]
+        else: slug = day["category_slug"]; jobs = [(a, s, None, (1, 1)) for a, s in choose(w, slug, history, planner.is_avoided, day["manual_topic"].strip() if day.get("use_manual_topic") else "", tuple(t["title"] for t in topic_bank.next_subjects(data, slug, avoided=planner.is_avoided)))]
         for art, second, facts, part in jobs:
             try:
                 backlog: list[dict[str, Any]] = []; meta: dict[str, Any] = {k: episode[k] for k in ("series_topic_id", "episode_id", "part_number", "total_parts")} if episode else {}
                 if facts is None:
-                    log(f"researching {art['title']}"); facts = collect_facts(w, art, second)
+                    log(f"researching {art['title']}"); art["wikidata"] = knowledge.look_up(art); facts = collect_facts(w, art, second)
                     if len(facts) < 12: raise ValueError(f"only {len(facts)} verified facts")
                     n = math.ceil(len(facts) / PARTS_AT); eps = plan_documentary_episodes(art["title"], slug, 210 if n == 1 else 240 * n, now); n = len(eps); size = math.ceil(len(facts) / n); groups = [facts[i * size:(i + 1) * size] for i in range(n)]; meta = {k: eps[0][k] for k in ("series_topic_id", "episode_id", "part_number", "total_parts")}; part, facts = (1, n), groups[0]
-                    small = {k: art[k] for k in ("title", "url", "coordinates")}; backlog = [{**e, "status": "scheduled", "material": {"article": small, "second": [{"title": s["title"], "url": s["url"]} for s in second], "facts": g}} for e, g in zip(eps[1:], groups[1:])]
+                    small = {k: art[k] for k in ("title", "url", "coordinates", "wikidata")}; backlog = [{**e, "status": "scheduled", "material": {"article": small, "second": [{"title": s["title"], "url": s["url"]} for s in second], "facts": g}} for e, g in zip(eps[1:], groups[1:])]
                 pack = {**build(w, slug, art, second, facts, part), **meta}; used = {s for c in pack["chapters"] + pack["shorts"] for s in c["sources"]} | {s for f in pack["facts"] for s in f["sources"]}
                 pack["sources"] = [s for s in pack["sources"] if s["id"] in used or s["id"] == "src1"]; bad = packs.validate(pack) or [x for x in [packs.duplicate_reason(pack, everything, history)] if x]
                 if bad: raise ValueError("; ".join(bad))
                 return {**pack, **({"backlog": backlog} if backlog else {})}
-            except (ValueError, RuntimeError, KeyError) as exc: errors.append(f"{art['title']}: {exc}"); log("subject dropped:", errors[-1][:400])
+            except (ValueError, RuntimeError, KeyError) as exc: errors.append(f"{art['title']}: {exc}"); REFUSED.append(art["title"]); log("subject dropped:", errors[-1][:400])
     raise SystemExit("No subject passed research and fact checking today:\n- " + "\n- ".join(errors or ["no eligible subject found"]))

@@ -73,6 +73,11 @@ def made_on(h: dict[str, Any]) -> datetime | None:
     m = re.search(r"-(\d{8})-", str(h.get("production_id", ""))); return datetime.strptime(m.group(1), "%Y%m%d") if m else None
 
 
+def resting(h: dict[str, Any], now: datetime | None = None) -> bool:
+    """Was this subject filmed too recently to return? A subject rests half a year, twice the owner's three months."""
+    made = made_on(h); return made is None or (now or datetime.now()).replace(tzinfo=None) - made < timedelta(days=SUBJECT_REST_DAYS)
+
+
 def same_subject(a: str, b: str) -> bool:
     x, y = normalize_title(a), normalize_title(b); return bool(x and y) and (x == y or f" {x} " in f" {y} " or f" {y} " in f" {x} ")
 
@@ -83,7 +88,7 @@ def duplicate_reason(pack: dict[str, Any], others: list[dict[str, Any]], history
     for h in history:
         if h.get("status") in {"failed_qc", "superseded"} or h.get("pack_id") == pack["id"]: continue
         if SequenceMatcher(None, t, normalize_title(str(h.get("topic", "")))).ratio() > .85: return f"title already produced: {h.get('topic')}"
-        made = made_on(h); recent = made is None or (now or datetime.now()).replace(tzinfo=None) - made < timedelta(days=SUBJECT_REST_DAYS); series = pack.get("series_topic_id") and pack.get("series_topic_id") == h.get("series_topic_id")
+        recent = resting(h, now); series = pack.get("series_topic_id") and pack.get("series_topic_id") == h.get("series_topic_id")
         if recent and not series and same_subject(pack.get("subject", ""), str(h.get("subject", ""))): return f"subject used less than {SUBJECT_REST_DAYS} days ago: {h.get('subject')}"
     mine = text_of(pack)
     for o in others:
