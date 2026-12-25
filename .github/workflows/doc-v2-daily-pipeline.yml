@@ -1,7 +1,7 @@
 name: Documentary Studio 2.0 — Autonomous Daily Pipeline
 on:
   schedule:
-    - cron: "0 1 * * *"
+    - cron: "0 1 * * 1,3,5"
   workflow_dispatch:
   push:
     branches: [documentary-studio-v2]
