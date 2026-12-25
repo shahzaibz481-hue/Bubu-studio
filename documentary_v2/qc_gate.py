@@ -37,7 +37,8 @@ def run_qc_gate(mp4_path: Path, thumbnail_path: Path | None, subtitles: dict[str
     translation_status: dict[str, str] | None = None, category_title: str = "",
     production_id: str = "", existing_production_ids: set[str] | None = None,
     render_engine: str = "unknown", data_graphics_present: bool = False,
-    cinematic_3d_verified: bool | None = None) -> dict[str, Any]:
+    cinematic_3d_verified: bool | None = None, blender_chapters_rendered: int = 0,
+    total_chapters: int = 0) -> dict[str, Any]:
     checks: list[QCCheck] = []
     exists = mp4_path.exists() and mp4_path.is_file() and mp4_path.stat().st_size > 1024
     size_mb = mp4_path.stat().st_size / (1024 * 1024) if exists else 0.0
@@ -92,9 +93,10 @@ def run_qc_gate(mp4_path: Path, thumbnail_path: Path | None, subtitles: dict[str
     checks.append(QCCheck("category_set", bool(category_title.strip()), f"Category: {category_title or 'MISSING'}"))
     is_dup = bool(production_id and existing_production_ids and production_id in existing_production_ids)
     checks.append(QCCheck("no_duplicate_production_id", not is_dup, "Production ID unique." if not is_dup else f"Duplicate ID: {production_id}"))
-    blender_ok = render_engine == "blender_3d" and (cinematic_3d_verified is not False)
+    blender_ok = (render_engine == "blender_3d" and cinematic_3d_verified is True
+        and total_chapters > 0 and blender_chapters_rendered == total_chapters)
     checks.append(QCCheck("cinematic_3d_verified", blender_ok if is_main_production else True,
-        f"Renderer={render_engine}; 3D verification={cinematic_3d_verified}."))
+        f"Renderer={render_engine}; Blender chapters={blender_chapters_rendered}/{total_chapters}; explicit verification={cinematic_3d_verified}."))
     checks.append(QCCheck("data_graphics_present", bool(data_graphics_present) if is_main_production else True,
         "Data-driven graphics declared present." if data_graphics_present else "Main documentary data graphics not verified."))
     if min_scene_variety_score > 0:
