@@ -1,0 +1,256 @@
+{
+  "production_id": "doc2-20261225-business-bil-2067c36b",
+  "status": "in_progress",
+  "mode": "main",
+  "topic_pack": {
+    "candidate": {
+      "title": "Cola wars",
+      "category_slug": "business-billionaires",
+      "summary": "Primary subject: Cola wars The Cola wars are the long-time rivalry between soft drink producers The Coca-Cola Company and PepsiCo, who have engaged in mutually targeted marketing campaigns for the direct competition between each company's product lines, especially their flagship colas, Coca-Cola and Pepsi. Beginning in the late 1970s and into the 1980s, the competition escalated until it became known as the cola wars. state) The history of Georgia in the United States of America spans pre-Columbian time to the present-day U.S.",
+      "sources": [
+        {
+          "title": "Wikipedia — Cola wars",
+          "url": "https://en.wikipedia.org/wiki/Cola_wars"
+        },
+        {
+          "title": "www.history.com",
+          "url": "https://www.history.com/news/cola-wars-pepsi-new-coke-failure"
+        },
+        {
+          "title": "www.britannica.com",
+          "url": "https://www.britannica.com/list/all-119-references-in-we-didnt-start-the-fire-explained"
+        },
+        {
+          "title": "sc.edu",
+          "url": "https://sc.edu/about/offices_and_divisions/research/news_and_pubs/caravel/archive/2015/2015-caravel-pepsi-paradox.php"
+        },
+        {
+          "title": "Wikipedia — History of Georgia (U.S. state)",
+          "url": "https://en.wikipedia.org/wiki/History_of_Georgia_(U.S._state)"
+        },
+        {
+          "title": "www.jstor.org",
+          "url": "https://www.jstor.org/pss/1324271"
+        },
+        {
+          "title": "www.jstor.org",
+          "url": "https://www.jstor.org/stable/40580343"
+        },
+        {
+          "title": "www.jstor.org",
+          "url": "https://www.jstor.org/pss/2204713"
+        },
+        {
+          "title": "www.loc.gov",
+          "url": "https://www.loc.gov/rr/genealogy/bib_guid/states/ga/ga.html"
+        },
+        {
+          "title": "dlynx.rhodes.edu",
+          "url": "https://dlynx.rhodes.edu/jspui/bitstream/10267/31663/6/MW_v18n95_1950-05-23.pdf"
+        },
+        {
+          "title": "Wikipedia — Gaza war protests",
+          "url": "https://en.wikipedia.org/wiki/Gaza_war_protests"
+        },
+        {
+          "title": "news.columbia.edu",
+          "url": "https://news.columbia.edu/news/statement-gerald-rosberg-chair-special-committee-campus-safety"
+        },
+        {
+          "title": "som.yale.edu",
+          "url": "https://som.yale.edu/story/2023/list-companies-have-condemned-hamas-terrorist-attack-israel"
+        }
+      ],
+      "scores": {
+        "audience_interest": 84,
+        "viral_curiosity": 80,
+        "storytelling": 85,
+        "verified_sources": 92,
+        "visual_potential": 82,
+        "competition_gap": 78
+      },
+      "has_fabricated_claims": false,
+      "research_notes": "Long-form research extract collected from https://en.wikipedia.org/wiki/Cola_wars on 2026-12-25."
+    },
+    "estimated_seconds": 540,
+    "translation_status": {
+      "en": "ok",
+      "ur": "ok",
+      "hi": "ok"
+    },
+    "keywords": [
+      "Cola",
+      "wars",
+      "Business Billionaires",
+      "Urdu Documentary"
+    ],
+    "headline": "COLA WARS",
+    "accent": "#34d399",
+    "timeline": [
+      [
+        1732,
+        "1732\nKey Event"
+      ],
+      [
+        1875,
+        "1875\nKey Event"
+      ],
+      [
+        1996,
+        "1996\nKey Event"
+      ],
+      [
+        2025,
+        "2025\nKey Event"
+      ]
+    ],
+    "chart_labels": [
+      "Beginning in the late 1970s and into the 1",
+      "Beginning in the late 1970s and into the 1",
+      "A modest Spanish presence was established",
+      "The Spanish had largely withdrawn from the",
+      "(Most Spanish place names in Georgia date",
+      "(Most Spanish place names in Georgia date"
+    ],
+    "chart_values": [
+      1970.0,
+      1980.0,
+      16.0,
+      18.0,
+      19.0,
+      1732.0
+    ],
+    "chart_targets": [
+      99.5,
+      100.0,
+      0.8,
+      0.9,
+      1.0,
+      87.5
+    ],
+    "chapters": [
+      {
+        "key": "hook",
+        "duration": 30.0,
+        "ur": "بنیادی موضوع: کولا وارز کولا وارز سافٹ ڈرنک بنانے والی کمپنیوں The Coca-Cola Company اور PepsiCo کے درمیان طویل عرصے سے جاری ہونے والی دشمنی ہے، جو ہر کمپنی کی پروڈکٹ لائنز، خاص طور پر ان کی معروف کولا مشروبات، Coca-Cola اور Pepsi کے درمیان براہ راست مقابلے کے لیے ایک دوسرے کو نشانہ بنانے والی مارکیٹنگ کی مہمات میں مصروف ہیں۔ 1970 کی دہائی کے آخر سے لے کر 1980 کی دہائی تک، یہ مقابلہ اس قدر بڑھ گیا کہ اسے کولا وارز کے نام سے جانا جانے لگا۔",
+        "en": "Primary subject: Cola wars The Cola wars are the long-time rivalry between soft drink producers The Coca-Cola Company and PepsiCo, who have engaged in mutually targeted marketing campaigns for the direct competition between each company's product lines, especially their flagship colas, Coca-Cola and Pepsi. Beginning in the late 1970s and into the 1980s, the competition escalated until it became known as the cola wars.",
+        "hi": "मुख्य विषय: कोला वॉर्स कोला वॉर्स, कोल्ड ड्रिंक उत्पादकों द कोका-कोला कंपनी और पेप्सिको के बीच लंबे समय से चली आ रही प्रतिद्वंद्विता है, जिन्होंने एक-दूसरे को निशाना बनाने वाली मार्केटिंग मुहिमों के ज़रिए एक-दूसरे की उत्पाद लाइनों, खासकर उनके प्रमुख कोला ब्रांडों, कोका-कोला और पेप्सी के बीच सीधी प्रतिस्पर्धा की है। 1970 के दशक के उत्तरार्ध से लेकर 1980 के दशक तक, प्रतिस्पर्धा इतनी बढ़ गई कि इसे कोला वॉर्स के नाम से जाना जाने लगा।"
+      },
+      {
+        "key": "context",
+        "duration": 30.0,
+        "ur": "ریاست) ریاستہائے متحدہ امریکہ میں جارجیا کی تاریخ کولمبس سے پہلے کے زمانے سے لے کر موجودہ دور کے امریکہ تک پھیلی ہوئی ہے۔ یہ علاقہ ہزاروں سالوں سے مقامی قبائل کا مسکن رہا ہے۔ 16ویں صدی کے آخر میں ایک معمولی سی ہسپانوی موجودگی قائم ہوئی جو زیادہ تر کیتھولک مشنز پر مرکوز تھی۔ ہسپانوی باشندے 18ویں صدی کے اوائل تک اس علاقے سے کافی حد تک نکل چکے تھے، حالانکہ ان کی قریبی فلوریڈا میں آبادیاں تھیں۔",
+        "en": "state) The history of Georgia in the United States of America spans pre-Columbian time to the present-day U.S. The area was inhabited by Aboriginal tribes for thousands of years. A modest Spanish presence was established in the late 16th century, mostly centered on Catholic missions. The Spanish had largely withdrawn from the territory by the early 18th century, although they had settlements in nearby Florida.",
+        "hi": "राज्य) संयुक्त राज्य अमेरिका में जॉर्जिया का इतिहास कोलंबस के आगमन से पहले के समय से लेकर आज के अमेरिका तक फैला हुआ है। यह क्षेत्र हज़ारों सालों तक आदिवासी जनजातियों का बसेरा रहा है। 16वीं सदी के उत्तरार्ध में स्पेनियों की थोड़ी-बहुत उपस्थिति दर्ज हुई, जो ज़्यादातर कैथोलिक मिशनों पर केंद्रित थी। 18वीं सदी की शुरुआत तक स्पेनिश लोग इस क्षेत्र से काफ़ी हद तक हट चुके थे, हालाँकि पास के फ़्लोरिडा में उनकी बस्तियाँ मौजूद थीं।"
+      },
+      {
+        "key": "timeline",
+        "duration": 30.0,
+        "ur": "تاریخی طور پر ان کا اس علاقے پر بہت کم اثر تھا جو بعد میں جارجیا بن گیا۔ (جارجیا میں زیادہ تر ہسپانوی مقامات کے نام 19ویں صدی سے تعلق رکھتے ہیں، نہ کہ نوآبادیاتی دور سے۔) جارجیا کی بنیاد 1732 میں جیمز اوگلتھورپ نے رکھی تھی۔ اوگلتھورپ نے نئی کالونی کو ان قرضداروں کے لیے پناہ گاہ کے طور پر تصور کیا جو لندن کی جیلوں میں بھرے ہوئے تھے؛ تاہم، ابتدائی آباد کاروں میں ایسے کوئی قیدی شامل نہیں تھے۔",
+        "en": "They had little influence historically in what would become Georgia. (Most Spanish place names in Georgia date from the 19th century, not from the age of colonization.) Georgia was founded by James Oglethorpe in 1732. Oglethorpe envisioned the new colony as a refuge for the debtors who crowded London prisons; however, no such prisoners were among the initial settlers.",
+        "hi": "ऐतिहासिक रूप से उनका उस क्षेत्र पर बहुत कम प्रभाव था जो बाद में जॉर्जिया बना। (जॉर्जिया में अधिकांश स्पेनिश स्थान-नाम 19वीं सदी के हैं, उपनिवेशीकरण के युग के नहीं।) जॉर्जिया की स्थापना 1732 में जेम्स ओग्लेथोरप ने की थी। ऑग्लथोरप ने नई कॉलोनी को उन देनदारों के लिए एक आश्रय स्थल के रूप में देखा था, जो लंदन की जेलों में भरे हुए थे; हालाँकि, शुरुआती बसने वालों में ऐसे कोई भी कैदी शामिल नहीं थे।"
+      },
+      {
+        "key": "chart",
+        "duration": 30.0,
+        "ur": "فوجی خدشات برطانوی حکومت کے لیے کہیں زیادہ محرک قوت تھے، جو جارجیا (جس کا نام کنگ جارج دوم کے نام پر رکھا گیا تھا) کو ایک بفر زون کے طور پر چاہتی تھی تاکہ جنوبی کیرولائنا اور اس کی دیگر جنوبی کالونیوں کو فلوریڈا سے ہسپانویوں کی طرف سے حملوں سے محفوظ رکھا جا سکے، جو شمالی امریکی علاقے کے لیے برطانیہ کے سب سے بڑے حریف تھے۔ نتیجتاً، ساحل کے ساتھ ساتھ ایک سلسلہ وار قلعے تعمیر کیے گئے اور کئی مواقع پر، خاص طور پر سینٹ پر بلڈی مارش کی جنگ میں",
+        "en": "Military concerns were a far more motivating force for the British government, which wanted Georgia (named for King George II) as a buffer zone to protect South Carolina and its other southern colonies against incursions from Florida by the Spanish, Britain’s greatest rival for North American territory. As a result, a series of fortifications was built along the coast, and on several occasions, most notably the Battle of Bloody Marsh on St.",
+        "hi": "ब्रिटिश सरकार के लिए सैन्य चिंताएँ कहीं ज़्यादा प्रेरक शक्ति थीं, क्योंकि वह जॉर्जिया (जिसका नाम किंग जॉर्ज द्वितीय के नाम पर रखा गया था) को एक बफ़र ज़ोन के रूप में चाहता था, ताकि साउथ कैरोलाइना और उसकी अन्य दक्षिणी कॉलोनियों को फ़्लोरिडा से स्पेनियों के हमलों से बचाया जा सके। स्पेन ब्रिटिश का उत्तर अमेरिकी क्षेत्र के लिए सबसे बड़ा प्रतिद्वंद्वी था। नतीजतन, तट के किनारे कई किले बनाए गए और कई मौकों पर, खासकर सेंट साइमन द्वीप पर हुए ब्लडी मार्श की लड़ाई के दौरान,"
+      },
+      {
+        "key": "mechanism",
+        "duration": 30.0,
+        "ur": "سائمنز آئلینڈ میں، برطانوی فوجیں جن کی کمان اور مالی اعانت اوگلتھورپ کی جانب سے کی جاتی تھی، نے ہسپانویوں کو قابو میں رکھا۔ یورپی امریکیوں نے جارجیا میں آباد ہونا شروع کر دیا، حالانکہ یہ کریک اور چی 赵کی دونوں قوموں کا علاقہ تھا۔ انہوں نے ریاستی اور وفاقی حکومت پر ہندوستانیوں کو ہٹانے کے لیے دباؤ ڈالا۔ صدر اینڈریو جیکسن کے دور میں 1830 کی دہائی میں ہندوستانیوں کی بے دخلی کے بعد، یورپی امریکیوں کی جانب سے آبادکاری کی رفتار تیزی سے بڑھ گئی۔",
+        "en": "Simons Island, British troops that were commanded and financed by Oglethorpe kept the Spanish at bay. European Americans began to settle in Georgia, although it was territory of both the Creek and the Cherokee nations. They pressured state and the federal government to remove the Indians. After Indian Removal in the 1830s, under President Andrew Jackson, the pace of settlement by European Americans increased rapidly.",
+        "hi": "साइमन्स आइलैंड में, ऑग्लेथोरप की कमान और वित्त पोषण वाले ब्रिटिश सैनिकों ने स्पेनियों को दूर रखा। यूरोपीय अमेरिकी जॉर्जिया में बसने लगे, हालाँकि यह क्रीक और चेरोकी दोनों राष्ट्रों का इलाका था। उन्होंने राज्य और संघीय सरकार पर दबाव डाला कि वे यहाँ से इन भारतीयों को हटा दें। 1830 के दशक में राष्ट्रपति एंड्रयू जैक्सन के शासनकाल में, जब मूल अमेरिकी लोगों को विस्थापित कर दिया गया, तो यूरोपीय मूल के अमेरिकियों द्वारा बसे जाने की गति तेज़ी से बढ़ी।"
+      },
+      {
+        "key": "comparison",
+        "duration": 30.0,
+        "ur": "18ویں صدی کے آخر میں ایجاد ہونے والی نئی کاٹن جن نے مختصر ریشوں والی روئی کی منافع بخش پروسیسنگ کو ممکن بنایا، جسے اب اندرون ملک اور اپ کنٹری کے علاقوں میں اگایا جا سکتا تھا۔ اس تبدیلی نے جارجیا اور زیادہ تر ڈیپ ساؤتھ میں کپاس کے فروغ کو فروغ دیا جس کے نتیجے میں کپاس ایک اہم اقتصادی محرک بن گئی جسے غلاموں کی محنت سے کاشت کیا جاتا تھا۔",
+        "en": "The new cotton gin, invented at the end of the 18th century, enabled the profitable processing of short-staple cotton, which could now be grown in the inland and upcountry regions. This change stimulated the cotton boom in Georgia and much of the Deep South, resulting in cotton being a main economic driver, cultivated on slave labor.",
+        "hi": "18वीं सदी के अंत में आविष्कृत नए कॉटन जिन की बदौलत छोटे रेशों वाले कपास को मुनाफ़ेदार तरीके से प्रोसेस किया जा सका, जिसे अब भीतरी और दूरदराज़ के इलाकों में उगाया जा सकता था। इस बदलाव ने जॉर्जिया और डीप साउथ के ज़्यादातर हिस्सों में कपास के उत्पादन में तेज़ी लाई, जिसके चलते कपास मुख्य आर्थिक चालक बन गया, जिसकी खेती गुलामों की मेहनत से की जाती थी।"
+      },
+      {
+        "key": "deep_dive_07",
+        "duration": 30.0,
+        "ur": "غلامی کی بنیاد پر، بنیادی طور پر غلام سیاہ فام افریقیوں کی محنت سے، زمینداروں نے بڑے کپاس کے کھیت صاف کیے اور انہیں تیار کیا۔ بہت سے لوگ بے حد امیر بن گئے، لیکن زیادہ تر سفید فام کسانوں کے پاس غلام نہیں تھے اور وہ خاندانی زراعت پر کام کرتے تھے۔ 19 جنوری، 1861 کو جارجیا نے یونین سے علیحدگی اختیار کی اور 8 فروری، 1861 کو دیگر جنوبی ریاستوں، جو سبھی غلام معاشرے تھیں، کے ساتھ مل کر کنفیڈریٹ اسٹیٹس آف امریکہ تشکیل دیا۔",
+        "en": "Based on enslaved labor, predominantly enslaved black Africans, planters cleared and developed large cotton plantations. Many became immensely wealthy, but most of the yeomen whites did not own slaves and worked family subsistence farms. On January 19, 1861, Georgia seceded from the Union and on February 8, 1861, joined other Southern states, all slave societies, to form the Confederate States of America.",
+        "hi": "मुख्य रूप से अश्वेत अफ़्रीकी गुलामों की श्रम-शक्ति पर निर्भर रहकर, बागान मालिकों ने बड़े-बड़े कपास के बागान तैयार किए और उनका विकास किया। कई लोग बेहद अमीर बन गए, लेकिन ज़्यादातर छोटे ज़मींदार श्वेत लोगों के पास गुलाम नहीं थे और वे अपने परिवार के साथ मिलकर निर्वाह कृषि करते थे। 19 जनवरी, 1861 को, जॉर्जिया ने संघ से अलग होने की घोषणा की और 8 फ़रवरी, 1861 को, अन्य दक्षिणी राज्यों, जो सभी ग़ुलाम-प्रथा वाले समाज थे, के साथ मिलकर कॉन्फ़ेडरेट स्टेट्स ऑफ़ अमेरिका का गठन किया।"
+      },
+      {
+        "key": "deep_dive_08",
+        "duration": 30.0,
+        "ur": "جارجیا نے کنفیڈریسی میں تقریباً ایک لاکھ بیس ہزار فوجیوں کا حصہ ڈالا، جبکہ تقریباً پانچ ہزار جارجیائی (سیاہ فام اور سفید فام دونوں) یونین آرمی میں شامل ہوئے۔ ریاست میں پہلی بڑی جنگ چِکاماگا کی جنگ تھی، جو کنفیڈریٹس کی فتح تھی اور مغرب میں کنفیڈریٹس کی آخری بڑی فتح تھی۔ 1864 میں، یونین کے جنرل ولیم ٹیکمسہ شرمین کی فوجوں نے اٹلانٹا کی مہم کے ایک حصے کے طور پر جارجیا پر حملہ کیا۔",
+        "en": "Georgia contributed nearly one hundred twenty thousand soldiers to the Confederacy, with about five thousand Georgians (both black and white) joining the Union Army. The first major battle in the state was the Battle of Chickamauga, a Confederate victory, and the last major Confederate victory in the west. In 1864, Union General William Tecumseh Sherman's armies invaded Georgia as part of the Atlanta campaign.",
+        "hi": "जॉर्जिया ने कॉन्फ़ेडरेसी में लगभग एक लाख बीस हज़ार सैनिकों का योगदान दिया, जिनमें से लगभग पाँच हज़ार जॉर्जिया के लोग (श्वेत और अश्वेत दोनों) यूनियन आर्मी में शामिल हुए। राज्य में पहला बड़ा युद्ध चिकमाउगा का युद्ध था, जिसमें कॉन्फ़ेडरेट की जीत हुई थी और यह पश्चिम में कॉन्फ़ेडरेट की आखिरी बड़ी जीत थी। 1864 में, अटलांटा अभियान के तहत यूनियन सेना के जनरल विलियम टेकुमसे शेरमैन की सेनाओं ने जॉर्जिया पर हमला किया।"
+      },
+      {
+        "key": "deep_dive_09",
+        "duration": 30.0,
+        "ur": "اٹلانٹا کو جلانے (جو تجارتی لحاظ سے ایک اہم ریلوے کا مرکز تھا لیکن ابھی تک ریاست کا دارالحکومت نہیں تھا— جو اس وقت ملیج ویل تھا) کے بعد شیرمین کا سمندر کی طرف مارچ ہوا، جس نے 1864 کے آخر میں اٹلانٹا سے سیوانا تک ریاست کے ایک وسیع حصے کو تباہ کر دیا۔ یہ واقعات ریاست کی یاد میں مشہور ہو گئے اور پوری کنفیڈریسی کو ایک تباہ کن معاشی دھچکا لگا۔ جنگ کے بعد، جارجیا کے باشندوں نے معاشی مشکلات کے ایک دور کا سامنا کیا۔",
+        "en": "The burning of Atlanta (which was a commercially vital railroad hub but not yet the state capital— which was, at the time, Milledgeville) was followed by Sherman's March to the Sea, which laid waste to a wide swath of the state from Atlanta to Savannah in late 1864. These events became iconic in the state's memory and dealt a devastating economic blow to the entire Confederacy. After the war, Georgians endured a period of economic hardship.",
+        "hi": "अटलांटा को जलाए जाने (जो व्यावसायिक रूप से एक महत्त्वपूर्ण रेलवे केंद्र था, लेकिन अभी तक राज्य की राजधानी नहीं बना था— जो उस समय मिल्डगेविल था) के बाद, शेरमैन का 'मार्च टू द सी' हुआ, जिसने 1864 के उत्तरार्ध में अटलांटा से सवाना तक राज्य के एक बड़े हिस्से को तबाह कर दिया। ये घटनाएँ राज्य की स्मृति में यादगार बन गईं और पूरे कॉन्फ़ेडरेसी को आर्थिक रूप से भारी झटका दिया। युद्ध के बाद, जॉर्जिया के लोगों को आर्थिक कठिनाइयों का सामना करना पड़ा।"
+      },
+      {
+        "key": "deep_dive_10",
+        "duration": 30.0,
+        "ur": "تعمیر نو فوجی قبضے کا ایک دور تھا۔ ریپبلکن پارٹی کے ساتھ اتحاد کرنے والے آزاد کردہ افراد کو ووٹ کا حق دینے کے ساتھ ہی ایک دو نسلی قانون ساز اسمبلی منتخب کی گئی۔ اس نے ریاست میں پہلی بار عوامی تعلیم اور فلاحی ادارے قائم کیے اور معاشی پروگراموں کا آغاز کیا۔ تعمیر نو کا دور 1875 میں اس وقت ختم ہوا جب سفید فام ڈیموکریٹس نے انتخابات میں تشدد اور دھمکیوں کے ذریعے ریاست کا سیاسی کنٹرول دوبارہ حاصل کر لیا۔",
+        "en": "Reconstruction was a period of military occupation. With enfranchisement of freedmen, who allied with the Republican Party, a biracial legislature was elected. It established public education and welfare institutions for the first time in the state, and initiated economic programs. Reconstruction ended in 1875 after white Democrats regained political control of the state, through violence and intimidation at elections.",
+        "hi": "पुनर्निर्माण सैन्य कब्जे की अवधि थी। रिपब्लिकन पार्टी के साथ गठबंधन करने वाले मुक्त किए गए लोगों को मताधिकार दिए जाने के साथ ही, एक द्वि-जातीय विधायिका चुनी गई। इसने राज्य में पहली बार सार्वजनिक शिक्षा और कल्याण संस्थानों की स्थापना की और आर्थिक कार्यक्रम शुरू किए। पुनर्निर्माण का दौर 1875 में तब खत्म हुआ, जब श्वेत डेमोक्रेट्स ने चुनावों के दौरान हिंसा और डराने-धमकाने के ज़रिए राज्य का राजनीतिक नियंत्रण फिर से अपने हाथों में ले लिया।"
+      },
+      {
+        "key": "deep_dive_11",
+        "duration": 30.0,
+        "ur": "انہوں نے نئے قوانین اور آئینی ترامیم منظور کیں جن سے صدی کے آغاز کے قریب سیاہ فام افراد اور بہت سے غریب سفید فام افراد کو ووٹ کا حق نہیں ملا۔ 19ویں صدی کے آخر سے 1964 تک کے جِم کراؤ دور میں سیاہ فام افراد کو دوسرے درجے کے شہری کے طور پر دبایا گیا اور انہیں سیاست سے تقریباً مکمل طور پر خارج کر دیا گیا۔ ہزاروں سیاہ فام افراد ان حالات اور اس سے وابستہ تشدد سے بچنے کے لیے شمال کی طرف ہجرت کر گئے۔",
+        "en": "They passed new laws and constitutional amendments that disenfranchised blacks and many poor whites near the turn of the century. In the Jim Crow era from the late 19th century to 1964, blacks were suppressed as second-class citizens, nearly excluded from politics. Thousands of blacks migrated North to escape these conditions and associated violence.",
+        "hi": "उन्होंने नए कानून और संवैधानिक संशोधन पारित किए, जिनके कारण सदी के अंत में अश्वेतों और कई गरीब श्वेतों को मताधिकार से वंचित कर दिया गया। 19वीं सदी के उत्तरार्ध से लेकर 1964 तक के जिम क्रो युग में, अश्वेतों को दूसरे दर्जे के नागरिक के रूप में दबाया गया और उन्हें राजनीति से लगभग पूरी तरह से बाहर रखा गया। इन परिस्थितियों और उनसे जुड़ी हिंसा से बचने के लिए हज़ारों अश्वेत लोग उत्तर की ओर चले गए।"
+      },
+      {
+        "key": "deep_dive_12",
+        "duration": 30.0,
+        "ur": "یہ ریاست بنیادی طور پر دیہی تھی، جس کی زرعی معیشت 20 ویں صدی تک کپاس پر مبنی تھی۔ ریاست کے تمام باشندے 1930 کی دہائی کی عظیم کساد بازاری سے متاثر ہوئے۔ دوسری عالمی جنگ کے دوران قائم کیے گئے بہت سے تربیتی اڈے اور اسلحہ بنانے والے کارخانے نے معیشت کو فروغ دیا اور سیاہ فام لوگوں کے لیے کچھ نئے مواقع فراہم کیے۔",
+        "en": "The state was predominately rural, with an agricultural economy based on cotton into the 20th century. All residents of the state suffered in the Great Depression of the 1930s. The many training bases and munitions plants established in World War II stimulated the economy, and provided some new opportunities for blacks.",
+        "hi": "यह राज्य मुख्य रूप से ग्रामीण था, जिसकी कृषि अर्थव्यवस्था 20वीं सदी तक कपास पर आधारित थी। 1930 के दशक की मंदी के दौरान राज्य के सभी निवासियों को नुकसान हुआ। द्वितीय विश्व युद्ध के दौरान स्थापित किए गए कई प्रशिक्षण केंद्रों और गोला-बारूद कारखानों ने अर्थव्यवस्था को बढ़ावा दिया और अश्वेतों के लिए कुछ नए अवसर पैदा किए।"
+      },
+      {
+        "key": "deep_dive_13",
+        "duration": 30.0,
+        "ur": "1950 اور 1960 کی دہائیوں میں شہری حقوق کی تحریک کی وسیع پیمانے پر سرگرمیوں کے دوران، اٹلانٹا، جارجیا افریقی نژاد امریکی رہنما، پادری مارٹن لوتھر کنگ جونیئر کا مرکز تھا۔ 1950 کے بعد معیشت میں ترقی ہوئی اور یہ زیادہ متنوع ہو گئی، جس میں کپاس کی اہمیت کم ہوتی گئی۔ اٹلانٹا ایک اہم علاقائی شہر اور ٹرانسپورٹ کا مرکز بن گیا اور اپنے تیزی سے بڑھتے ہوئے مضافاتی علاقوں کے ذریعے ہمسایہ کمیونٹیز میں پھیل گیا۔",
+        "en": "During the broad-based activism of the Civil rights movement in the 1950s and 1960s, Atlanta, Georgia was the base of African-American leader, minister Martin Luther King Jr. After 1950 the economy grew and became more diverse, with cotton receding in importance. Atlanta became a major regional city and transportation hub, expanding into neighboring communities through its fast-growing suburbs.",
+        "hi": "1950 और 1960 के दशक में नागरिक अधिकार आंदोलन के व्यापक स्तर पर चले आंदोलन के दौरान, जॉर्जिया का अटलांटा शहर अफ़्रीकी-अमेरिकी नेता, पादरी मार्टिन लूथर किंग जूनियर का गढ़ था। 1950 के बाद अर्थव्यवस्था बढ़ी और ज़्यादा विविधतापूर्ण हो गई, जबकि कपास का महत्त्व कम होता गया। अटलांटा एक प्रमुख क्षेत्रीय शहर और परिवहन केंद्र बन गया, जो अपने तेज़ी से बढ़ते उपनगरों के ज़रिए आस-पास की बस्तियों में फैलता गया।"
+      },
+      {
+        "key": "deep_dive_14",
+        "duration": 30.0,
+        "ur": "سیاسی طور پر، جارجیا 1964 تک 'سالڈ ساؤتھ' کا حصہ رہا، جب اس نے پہلی بار صدارت کے لیے ریپبلکن امیدوار کو ووٹ دیا۔ ڈیموکریٹک امیدواروں کو ریاستی اور مقامی انتخابات میں اکثریت سے سفید فاموں کی حمایت ملتی رہی یہاں تک کہ 1990 کی دہائی تک جب قدامت پسند سفید فاموں کی صف بندی ریپبلکن پارٹی کی طرف منتقل ہو گئی۔ اٹلانٹا 1996 کے سمر اولمپکس کا میزبان تھا، جس نے جدید اولمپک کھیلوں کی 100 ویں سالگرہ منائی۔",
+        "en": "Politically, Georgia was part of the Solid South until 1964, when it first voted for a Republican candidate for president. Democratic candidates continued to receive majority-white support in state and local elections until the 1990s, when the realignment of conservative whites shifted to the Republican Party. Atlanta was the host of the 1996 Summer Olympics, which marked the 100th anniversary of the modern Olympic Games.",
+        "hi": "राजनीतिक रूप से, जॉर्जिया 1964 तक सॉलिड साउथ का हिस्सा था, जब उसने पहली बार राष्ट्रपति पद के लिए रिपब्लिकन उम्मीदवार को वोट दिया। डेमोक्रेटिक उम्मीदवारों को 1990 के दशक तक राज्य और स्थानीय चुनावों में श्वेत बहुसंख्यक का समर्थन मिलता रहा, जब रूढ़िवादी श्वेतों का झुकाव रिपब्लिकन पार्टी की ओर हो गया। अटलांटा 1996 के ग्रीष्मकालीन ओलंपिक का मेज़बान था, जिसने आधुनिक ओलंपिक खेलों की 100वीं वर्षगाँठ का जश्न मनाया था।"
+      },
+      {
+        "key": "deep_dive_15",
+        "duration": 30.0,
+        "ur": "جارجیا 20 ویں صدی کے آخر سے 21 ویں صدی کے اوائل تک آبادی اور معاشی لحاظ سے تیزی سے ترقی کرے گا۔ 2014 میں، جارجیا کی آبادی 10 ملین سے تجاوز کر گئی تھی، اور یہ امریکہ کی چوتھی تیز ترین بڑھتی ہوئی ریاست تھی۔ متعلقہ تحقیق: غزہ کی جنگ کے خلاف احتجاج غزہ کی جنگ نے دنیا بھر میں احتجاج، مظاہروں اور جاگتا رہنے کے اجتماعات کو جنم دیا ہے۔",
+        "en": "Georgia would grow rapidly both population wise and economically in the late 20th to early 21st century. In 2014, Georgia's population topped 10 million people, and was the fourth fastest growing U.S. Related research: Gaza war protests The Gaza war has sparked protests, demonstrations, and vigils around the world.",
+        "hi": "जॉर्जिया 20वीं सदी के उत्तरार्ध से लेकर 21वीं सदी की शुरुआत तक जनसंख्या और आर्थिक दोनों ही स्तरों पर तेज़ी से आगे बढ़ता रहा। साल 2014 में, जॉर्जिया की आबादी 1 करोड़ लोगों से ज़्यादा हो गई थी और यह अमेरिका में सबसे तेज़ी से बढ़ती हुई चौथी सबसे बड़ी आबादी थी। संबंधित रिसर्च: गाज़ा युद्ध के विरोध-प्रदर्शन गाज़ा युद्ध की वजह से दुनिया भर में विरोध-प्रदर्शन, प्रदर्शन और जागरण सभाएँ हुई हैं।"
+      },
+      {
+        "key": "deep_dive_16",
+        "duration": 30.0,
+        "ur": "یہ احتجاجات تنازعہ سے متعلق مختلف مسائل پر مرکوز تھے، جن میں جنگ بندی کے مطالبات، اسرائیلی ناکہ بندی اور قبضے کا خاتمہ، اسرائیلی یرغمالیوں کی واپسی، جنگی جرائم کے خلاف احتجاج، اسرائیل کے لیے امریکی حمایت کا خاتمہ اور غزہ کو انسانی بنیادوں پر امداد کی فراہمی شامل تھے۔ ان میں سے کچھ احتجاجوں کے نتیجے میں تشدد اور یہودیت مخالف اور فلسطینی مخالف ہونے کے الزامات عائد کیے گئے ہیں۔",
+        "en": "These protests focused on a variety of issues related to the conflict, including demands for a ceasefire, an end to the Israeli blockade and occupation, return of Israeli hostages, protesting war crimes, ending US support for Israel and providing humanitarian aid to Gaza. Some of the protests have resulted in violence and accusations of antisemitism and anti-Palestinianism.",
+        "hi": "इन विरोध प्रदर्शनों में संघर्ष से जुड़े कई मुद्दों पर ध्यान केंद्रित किया गया, जिनमें युद्धविराम की माँग, इजरायल की नाकाबंदी और कब्जे को समाप्त करने, इजरायली बंधकों की वापसी, युद्ध अपराधों के विरोध में प्रदर्शन करने, इजरायल को मिलने वाले अमेरिकी समर्थन को समाप्त करने और गाज़ा को मानवीय सहायता प्रदान करने की माँग शामिल थी। कुछ विरोध प्रदर्शनों के कारण हिंसा हुई है और यहूदी-विरोधी और फ़िलिस्तीनी-विरोधी होने के आरोप लगे हैं।"
+      },
+      {
+        "key": "closing",
+        "duration": 30.0,
+        "ur": "کچھ یورپی ممالک میں، اور خود فلسطین میں، مظاہرین کو مجرم قرار دیا گیا، ایسے ممالک میں جیسے فرانس، جرمنی، برطانیہ اور ہنگری، جنہوں نے فلسطین کے حامی سیاسی تقریروں پر پابندی عائد کی، جبکہ اسرائیلی میڈیا آؤٹ لیٹ Ynet نے اطلاع دی کہ غزہ میں حماس نے حماس مخالف مظاہرین کو تشدد کا نشانہ بنایا اور انہیں سزائے موت دی۔ اس تنازعے نے یہ بھی جنم لیا  کوکا کولا کی جنگوں کے کس حصے نے آپ کو سب سے زیادہ حیران کیا؟",
+        "en": "In some European countries, and Palestine itself, protestors were criminalized, in countries such as France, Germany, the United Kingdom, and Hungary, which restricted pro-Palestinian political speech, while the Israeli media outlet Ynet reported that Hamas in Gaza tortured and executed anti-Hamas demonstrators. The conflict also sparked  What part of Cola wars surprised you most?",
+        "hi": "कुछ यूरोपीय देशों और स्वयं फ़िलिस्तीन में प्रदर्शनकारियों को अपराधी ठहराया गया। फ़्रांस, जर्मनी, यूनाइटेड किंगडम और हंगरी जैसे देशों ने फ़िलिस्तीन के पक्ष में राजनीतिक भाषण देने पर पाबंदियाँ लगा दीं, जबकि इजरायली मीडिया आउटलेट Ynet ने बताया कि गाज़ा में हमास ने हमास-विरोधी प्रदर्शनकारियों को प्रताड़ित किया और उन्हें मार डाला। इस संघर्ष की वजह से  भी शुरू हुआ। कोला वॉर्स के किस हिस्से ने आपको सबसे ज़्यादा हैरान किया?"
+      }
+    ]
+  },
+  "weighted_score": 83.8,
+  "selection_mode": "live_wikipedia_auto",
+  "started_at": "2026-12-25T10:21:11.551170+00:00"
+}
