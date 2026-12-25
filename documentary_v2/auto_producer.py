@@ -520,6 +520,7 @@ def run_autonomous_production(output_base: Path, *, mode: str = "main", target_s
         thumb_path = cm.run_dir / "thumbnail.png"
         actual_render_engine = "blender_3d" if mode == "main" else "matplotlib_2d_fallback"
         all_blender_chapters = True
+        blender_chapters_rendered = 0
         total_est = max(1.0, sum(c["duration"] for c in raw_chapters))
         for s_idx, ch in enumerate(raw_chapters):
             cid = f"ch{s_idx + 1}_{ch['key']}"
@@ -542,6 +543,7 @@ def run_autonomous_production(output_base: Path, *, mode: str = "main", target_s
                         frames=n_frames, fps=FPS, width=1920, height=1080)
                     if b_res.get("rendered"):
                         rendered_by_blender = True
+                        blender_chapters_rendered += 1
                         for local_f in range(n_frames):
                             fpath = ch_frames_dir / f"frame_{local_f + 1:05d}.png"
                             if local_f % FPS == 0 or local_f == n_frames - 1:
@@ -570,7 +572,7 @@ def run_autonomous_production(output_base: Path, *, mode: str = "main", target_s
                 "-pix_fmt", "yuv420p", "-preset", "fast", "-r", str(FPS), "-c:a", "aac", "-b:a", f"{AUDIO_BITRATE_KBPS}k", "-ar", "48000", "-shortest", str(seg_mp4),
             ], check=True, capture_output=True)
             cm.mark_chapter_validated(cid)
-            seg_paths.append(seg_mp4); chapter_records.append({**ch, "actual_duration": dur, "frames": n_frames})
+            seg_paths.append(seg_mp4); chapter_records.append({**ch, "actual_duration": dur, "frames": n_frames, "render_engine": "blender_3d" if rendered_by_blender else "matplotlib_2d_fallback"})
             total_duration += dur; total_frames += n_frames
         if not thumb_path.exists() and seg_paths:
             fallback_src = cm.frames_dir / f"ch1_{raw_chapters[0]['key']}" / "frame_00001.png"
@@ -588,7 +590,8 @@ def run_autonomous_production(output_base: Path, *, mode: str = "main", target_s
             voice_narrated=voice_narrated_any, translation_status=topic_meta.get("translation_status"),
             category_title=get_category_title_for_slug(winner["category_slug"], slot.title),
             production_id=prod_id, render_engine=actual_render_engine,
-            data_graphics_present=data_graphics_ok, cinematic_3d_verified=(mode == "main" and all_blender_chapters))
+            data_graphics_present=data_graphics_ok, cinematic_3d_verified=(mode == "main" and all_blender_chapters),
+            blender_chapters_rendered=blender_chapters_rendered, total_chapters=len(raw_chapters))
         fb_qc = validate_facebook_mp4(final_mp4, content_type="main_documentary" if mode == "main" else "pilot",
             min_duration_sec=float(MAIN_DOC_MIN_SECONDS), max_duration_sec=float(MAIN_DOC_MAX_SECONDS), max_size_mb=100.0)
         all_passed = bool(qc["qc_passed"] and fb_qc["valid"])
@@ -603,6 +606,9 @@ def run_autonomous_production(output_base: Path, *, mode: str = "main", target_s
             "thumbnail_path": str(thumb_path), "subtitles": {k: str(v) for k, v in subs.items()}, "audio": {"engine": ", ".join(sorted(audio_engines)), "voice_narrated": voice_narrated_any},
             "sources": winner["sources"], "seo": seo, "qc_passed": all_passed, "qc": qc, "facebook_qc": fb_qc,
             "native_resolution": "1920x1080", "output_resolution": "1920x1080", "fps": FPS, "score": sel_meta["weighted_score"], "render_engine": actual_render_engine,
+            "blender_chapters_rendered": blender_chapters_rendered, "total_chapters": len(raw_chapters),
+            "cinematic_3d_verified": bool(mode == "main" and all_blender_chapters and blender_chapters_rendered == len(raw_chapters)),
+            "data_graphics_present": data_graphics_ok,
         }
         if mode == "main":
             mgr = ApprovalManager(queue_path)
