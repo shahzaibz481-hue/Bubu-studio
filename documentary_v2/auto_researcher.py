@@ -172,7 +172,7 @@ def build_topic_pack_from_article(article: dict[str, Any], category_slug: str, *
     current = ""
     for sentence in sentences:
         candidate = (current + " " + sentence).strip()
-        if len(candidate) > 360 and current:
+        if len(candidate) > 450 and current:
             chunks.append(current)
             current = sentence
         else:
