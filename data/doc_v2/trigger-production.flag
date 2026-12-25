@@ -22,3 +22,4 @@ Retry with explicit real-Blender smoke render and exact frame-output diagnostics
 Retry Blender smoke with captured stdout/stderr to diagnose missing frame output.
 Retry after correcting Blender 5.0.1 render-engine enum to supported EEVEE.
 Retry Blender smoke after correcting generated-script f-string brace interpolation.
+Retry Blender 5.0.1 smoke after removing legacy Action.fcurves API access.
