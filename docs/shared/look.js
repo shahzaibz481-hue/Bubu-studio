@@ -1,9 +1,25 @@
-/* Movement for the studio's look (look.css): the chocolate bar behind the sign-in, the opening of a studio, sections
-   that rise into place and cards that lean towards the pointer. Decoration only: nothing here signs anyone in. */
+/* Movement for the studio's look (look.css): the video screens beside the sign-in, the opening of a studio, sections
+   that rise into place, cards that lean towards the pointer and the phone menu. Nothing here signs anyone in. */
 (function(){
 "use strict";
 const calm=matchMedia("(prefers-reduced-motion:reduce)").matches,$=x=>document.getElementById(x);
-const bar=()=>{const d=document.createElement("div");d.className="bar3d";d.setAttribute("aria-hidden","true");for(let i=0;i<42;i++){const p=document.createElement("i");p.style.setProperty("--n",(i%7)+Math.floor(i/7));d.append(p)}return d};
+/* Beside the sign-in: frames of the owner's own videos as three floating screens. */
+const stage=()=>{const d=document.createElement("div");d.className="stage";d.setAttribute("aria-hidden","true");d.innerHTML='<div class="world"><i class="scr s1"></i><i class="scr s2"></i><i class="scr s3"></i></div><p>New videos every morning. You decide what goes out.</p>';
+  if(!calm)addEventListener("pointermove",e=>{if(e.pointerType==="mouse"&&d.offsetParent)d.firstChild.style.transform=`rotateY(${((e.clientX/innerWidth-.5)*10).toFixed(1)}deg) rotateX(${((.5-e.clientY/innerHeight)*7).toFixed(1)}deg)`},{passive:true});return d};
+/* The menu at the bottom of a phone. It only presses the buttons of the page's own menu, so both always agree. */
+const APPS={documentary:[["overview","Home",["overview"]],["pending","Review",["pending"]],["main","Videos",["main","shorts","parts","tests","approved","rejected","revision"]],["youtube","Accounts",["youtube","tiktok","instagram","facebook"]],["status","Progress",["status"]]],
+ cartoon:[["home","Home",["home"]],["approve","Approvals",["approve"]],["youtube","Accounts",["youtube","tiktok","instagram","facebook"]],["stats","Results",["stats"]],["more","More",[]]]};
+function menu(){
+  const doc=!!$("tb"),from=doc?$("av"):$("side"),app=doc?$("av"):null,items=doc?APPS.documentary:APPS.cartoon;if(!from)return;
+  const n=document.createElement("nav");n.id="appnav";n.setAttribute("aria-label","Main menu");n.innerHTML=items.map(([g,t])=>`<button type="button" class="ico${t==="Accounts"?" i-people":""}" data-go="${g}">${t}<b></b></button>`).join("");document.body.append(n);
+  const press=g=>{const b=from.querySelector(`#ac [data-go=${g}],#tb [data-go=${g}]`)||(doc?null:from.querySelector(`[data-go=${g}]`));if(b)b.click()},sheet=on=>document.body.classList.toggle("sheet",on);let last="youtube";
+  n.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(!b)return;e.stopPropagation();if(b.dataset.go==="more")return sheet(!document.body.classList.contains("sheet"));sheet(false);press(b.dataset.go==="youtube"?last:b.dataset.go);requestAnimationFrame(()=>enter(area()))});
+  if(!doc){for(const b of from.querySelectorAll("[data-go]"))if(APPS.cartoon[2][2].includes(b.dataset.go))b.classList.add("acc4");document.addEventListener("click",e=>{if(document.body.classList.contains("sheet")&&!n.contains(e.target))sheet(false)});document.addEventListener("keydown",e=>{if(e.key==="Escape")sheet(false)})}
+  const sync=()=>{const c=from.querySelector("#tb [aria-selected=true],#ac [aria-current],.side>[aria-current]")||from.querySelector("[aria-current=page]"),go=c&&c.dataset.go,it=items.find(x=>x[2].includes(go))||(doc?items[0]:items[4]);
+    if(items.some(x=>x[1]==="Accounts"&&x[2].includes(go)))last=go;document.body.dataset.view=it[1].toLowerCase();document.body.classList.toggle("signed",doc?!app.hidden:document.documentElement.classList.contains("authok"));
+    const wait=doc?(($("tb").querySelector("[data-go=pending] b")||{}).textContent||""):($("bdgHome")&&!$("bdgHome").hidden?"!":"");
+    n.querySelectorAll("button").forEach((b,k)=>{if(items[k]===it)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");const t=k===(doc?1:0)&&wait!=="0"?wait:"",x=b.querySelector("b");if(x.textContent!==t)x.textContent=t})};
+  const w=new MutationObserver(sync),o={attributes:true,subtree:true,attributeFilter:["aria-current","aria-selected","hidden"],childList:true};if(doc){w.observe($("tb").parentElement,o);w.observe(app,{attributes:true,attributeFilter:["hidden"]})}else{w.observe(from,o);w.observe(document.documentElement,{attributes:true,attributeFilter:["class"]})}sync()}
 /* A studio opens: its card grows until it is the whole screen. */
 function open(card,name,then){
   if(calm)return then(()=>{});
@@ -14,11 +30,13 @@ function enter(box){if(!box||calm)return;box.classList.remove("enter");void box.
 const area=()=>$("pn")||document.querySelector(".bento");
 window.StudioLook={open,enter:()=>enter(area())};
 function ready(){
-  for(const id of["gate","studioChooser","lv"])if($(id))$(id).prepend(bar());
+  for(const id of["gate","lv"])if($(id))$(id).prepend(stage());
+  const eye=$("gS"),pw=$("gP");if(eye&&pw){const f=document.createElement("div"),b=document.createElement("button");f.className="field";pw.before(f);f.append(pw,b);b.type="button";b.className="peek ico i-eye";b.setAttribute("aria-label","Show password");b.setAttribute("aria-pressed","false");b.onclick=()=>{eye.click();b.setAttribute("aria-pressed",String(eye.checked))}}
+  menu();
   for(const[err,box]of[["gErr","gateF"],["le",null]]){const e=$(err);if(e)new MutationObserver(()=>{const b=box?$(box):e.closest(".box");if(e.textContent&&b){b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake")}}).observe(e,{childList:true})}
   document.addEventListener("click",e=>{if(e.target.closest("[data-go]"))requestAnimationFrame(()=>enter(area()))});
-  if(!calm&&matchMedia("(hover:hover) and (pointer:fine)").matches){let on=null;const kind=".nums button,.kpi,.dbox,.ttgrid a,.linkg a,.bacc .num div,.door";
-    document.addEventListener("pointermove",e=>{const c=e.target.closest&&e.target.closest(kind);if(on&&on!==c){on.style.transform="";on=null}if(!c)return;on=c;c.classList.add("tilt");const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(700px) rotateX(${(-y*12).toFixed(1)}deg) rotateY(${(x*14).toFixed(1)}deg) translateZ(8px)`},{passive:true})}
+  if(!calm&&matchMedia("(hover:hover) and (pointer:fine)").matches){let on=null;const kind=".nums button,.lean,.kpi,.dbox,.ttgrid a,.linkg a,.door";
+    document.addEventListener("pointermove",e=>{const c=e.target.closest&&e.target.closest(kind);if(on&&on!==c){on.style.transform="";on=null}if(!c)return;on=c;c.classList.add("tilt");const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(700px) rotateX(${(-y*7).toFixed(1)}deg) rotateY(${(x*8).toFixed(1)}deg) translateZ(6px)`},{passive:true})}
   let came=false;try{came=sessionStorage.getItem("bt-opening")==="1";sessionStorage.removeItem("bt-opening")}catch(e){}
   if(came&&!calm&&$("pn")){const o=document.createElement("div");o.className="opener";o.style.cssText="inset:0;border-radius:0";document.body.append(o);o.animate([{opacity:1},{opacity:0}],{duration:420,delay:80,fill:"both"}).finished.then(()=>o.remove());setTimeout(()=>enter(area()),120)}}
 document.readyState==="loading"?document.addEventListener("DOMContentLoaded",ready):ready();

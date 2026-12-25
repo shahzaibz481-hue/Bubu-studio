@@ -67,19 +67,20 @@ def text_for(item: dict[str, Any], platform: str) -> dict[str, Any]:
 
 def plan(data: Path, owner: str, now: datetime, routes: dict[str, str]) -> list[dict[str, Any]]:
     """Add one row per approved video and platform; withdraw waiting rows whose video is no longer approved."""
-    rows, items = load(data / LOG, []), {i["production_id"]: i for i in load(data / "review_queue.json", [])}; have = {r["key"] for r in rows}; on = settings(data)["posting"]; seen = load(data / "performance.json", [])
+    rows, items = load(data / LOG, []), {i["production_id"]: i for i in load(data / "review_queue.json", [])}; have = {r["key"] for r in rows}; wait = "pending" if settings(data)["posting"] else "paused"; seen = load(data / "performance.json", [])
     for r in rows:
         why = may_publish(items.get(r["production_id"], {}), owner)
-        if r["status"] == "pending" and not on: r.update(status="paused", updated_at=utc_now_iso())
-        elif r["status"] == "paused" and on: r.update(status="pending", updated_at=utc_now_iso(), publish_at=next_slot(r["platform"], {x["publish_at"] for x in rows if x["platform"] == r["platform"]}, now))
+        if r["status"] in OPEN and r["status"] != wait:
+            if r["status"] == "paused": r["publish_at"] = next_slot(r["platform"], {x["publish_at"] for x in rows if x["platform"] == r["platform"]}, now)
+            r.update(status=wait, updated_at=utc_now_iso())
         if r["status"] in OPEN and why: r.update(status="withdrawn", error=why, updated_at=utc_now_iso())
-        elif r["status"] == "withdrawn" and not why: r.update(status="pending" if on else "paused", error="", updated_at=utc_now_iso(), publish_at=next_slot(r["platform"], {x["publish_at"] for x in rows if x["platform"] == r["platform"]}, now))
+        elif r["status"] == "withdrawn" and not why: r.update(status=wait, error="", updated_at=utc_now_iso(), publish_at=next_slot(r["platform"], {x["publish_at"] for x in rows if x["platform"] == r["platform"]}, now))
     for pid, item in items.items():
         if may_publish(item, owner): continue
         for p in PLATFORMS[item["mode"]]:
             if (key := f"{pid}|{p}") in have: continue
             at = next_slot(p, {r["publish_at"] for r in rows if r["platform"] == p}, now, seen)
-            rows.append({"key": key, "production_id": pid, "platform": p, "mode": item["mode"], "route": routes[p], "status": "pending" if on else "paused", "publish_at": at, "tries": 0, "url": "", "error": "", "video_url": item["video_url"], "thumbnail_url": item.get("thumbnail_url", ""), "duration_seconds": item["duration_seconds"], **text_for(item, p), "approved_at": item["approved_at"], "approved_by": item["approved_by"], "created_at": utc_now_iso(), "updated_at": utc_now_iso()})
+            rows.append({"key": key, "production_id": pid, "platform": p, "mode": item["mode"], "route": routes[p], "status": wait, "publish_at": at, "tries": 0, "url": "", "error": "", "video_url": item["video_url"], "thumbnail_url": item.get("thumbnail_url", ""), "duration_seconds": item["duration_seconds"], **text_for(item, p), "approved_at": item["approved_at"], "approved_by": item["approved_by"], "created_at": utc_now_iso(), "updated_at": utc_now_iso()})
     for r in rows:   # a waiting Short sends its viewers to the full film once that has an address
         full = next((x["url"] for x in rows if x["mode"] == "main" and x["platform"] == "youtube" and x["url"] and r["production_id"].startswith(x["production_id"] + "-")), "")
         if full and r["status"] in OPEN and r["platform"] in ("youtube", "facebook") and full not in r["text"]: r["text"] = f"Full documentary: {full}\n\n{r['text']}"
@@ -88,6 +89,28 @@ def plan(data: Path, owner: str, now: datetime, routes: dict[str, str]) -> list[
 
 def mark(data: Path, key: str, **fields: Any) -> dict[str, Any]:
     rows = load(data / LOG, []); row = next(r for r in rows if r["key"] == key); row.update(fields, updated_at=utc_now_iso()); row.setdefault("history", []).append({"at": utc_now_iso(), **{k: v for k, v in fields.items() if k in ("status", "url", "error")}}); atomic_write_json(data / LOG, rows); return row
+
+
+def posted_by_owner(data: Path, pid: str, urls: dict[str, str]) -> None:
+    """The owner posted this video with ChatGPT: record it, so nothing posts it a second time."""
+    known = {r["key"]: r for r in load(data / LOG, [])}; keys = [f"{pid}|{p}" for p in urls]
+    for k in keys:
+        if k not in known: raise ValueError(f"no post planned for {k}")
+        if known[k]["status"] in ("posting", "scheduled", "published") and not (known[k]["status"] == "published" and not known[k]["url"]): raise ValueError(f"{k} is already posted or being posted")
+    for k in keys: mark(data, k, status="published", url=urls[k.split("|")[1]], error="", posted_by="owner")
+
+
+def find_posted(rows: list[dict[str, Any]], channel: list[dict[str, Any]]) -> dict[str, str]:
+    """Waiting YouTube posts that are on the channel already, whoever put them there: {key: link}. Titles must be the same."""
+    plain = lambda t: re.sub(r"\W+", " ", str(t)).strip().lower(); there = {plain(v.get("title")): v["id"] for v in channel if v.get("id") and (v.get("privacy") == "public" or v.get("publishAt"))}
+    return {r["key"]: f"https://youtu.be/{there[plain(r['title'])]}" for r in rows if r["platform"] == "youtube" and r["status"] in OPEN and plain(r["title"]) in there}
+
+
+def channel_videos() -> list[dict[str, Any]]:
+    """The channel's video list, refreshed twice an hour on main."""
+    try:
+        with urllib.request.urlopen(f"https://raw.githubusercontent.com/{S.REPO}/main/docs/channel_audit.json", timeout=30) as r: return json.load(r).get("videos") or []
+    except (OSError, ValueError): return []
 
 
 def claim(data: Path, key: str, owner: str) -> dict[str, Any] | None:
@@ -175,7 +198,12 @@ def routes() -> dict[str, str]:
 
 def cmd_run(owner: str) -> int:
     from documentary_v2.auto_producer import with_state
-    way = routes(); rows = with_state(lambda: (apply_results(DATA), plan(DATA, owner, datetime.now(timezone.utc), way))[1], "doc-v2: publishing plan"); bad = 0
+    way, channel = routes(), channel_videos(); bad = 0
+    def update() -> list[dict[str, Any]]:
+        apply_results(DATA); found = find_posted(plan(DATA, owner, datetime.now(timezone.utc), way), channel)
+        for key, url in found.items(): mark(DATA, key, status="published", url=url, error="")
+        return load(DATA / LOG, [])
+    rows = with_state(update, "doc-v2: publishing plan")
     for r in [r for r in rows if r["route"] == "api" and r["status"] == "pending"]:
         row = with_state(lambda k=r["key"]: claim(DATA, k, owner), f"doc-v2: posting {r['key']}")
         if not row: continue

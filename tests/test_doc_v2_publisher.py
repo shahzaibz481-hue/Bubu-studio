@@ -49,6 +49,14 @@ class Posting(unittest.TestCase):
         self.m.reject("doc-a", "owner"); self.assertEqual(self.plan()["doc-a|facebook"]["status"], "withdrawn"); self.change("doc-a", status="ready_for_review"); self.m.approve("doc-a", "owner"); self.assertEqual(self.plan()["doc-a|facebook"]["status"], "paused")
         sw(True); self.assertEqual({r["status"] for r in self.plan().values()}, {"pending"})
 
+    def test_a_post_made_with_chatgpt_is_never_posted_again(self):
+        self.m.approve("doc-a", "owner"); self.plan(); P.posted_by_owner(self.d, "doc-a", {"youtube": "https://youtu.be/abcdefghijk"}); rows = self.plan()
+        self.assertEqual((rows["doc-a|youtube"]["status"], rows["doc-a|youtube"]["url"]), ("published", "https://youtu.be/abcdefghijk")); self.assertIsNone(P.claim(self.d, "doc-a|youtube", "owner"))
+        for pid in ("doc-a", "doc-b"):
+            with self.assertRaises(ValueError): P.posted_by_owner(self.d, pid, {"youtube": ""})
+        self.m.approve("doc-b", "owner"); row = self.plan()["doc-b|youtube"]; on = lambda **k: P.find_posted([row], [{"id": "abcdefghijk", "title": row["title"].upper() + "!", **k}])
+        self.assertEqual(on(privacy="public"), {"doc-b|youtube": "https://youtu.be/abcdefghijk"}); self.assertEqual(on(privacy="private"), {}); self.assertEqual(P.find_posted([row], [{"id": "x", "title": "Other", "privacy": "public"}]), {})
+
     def test_a_waiting_short_links_to_the_full_film(self):
         self.m.approve("doc-a", "owner"); self.m.approve("doc-a-short-01", "owner"); self.plan(); P.mark(self.d, "doc-a|youtube", status="scheduled", url="https://youtu.be/abcdefghijk")
         rows = self.plan(); rows = self.plan(); self.assertEqual(rows["doc-a-short-01|youtube"]["text"].count("https://youtu.be/abcdefghijk"), 1); self.assertNotIn("youtu.be", rows["doc-a-short-01|tiktok"]["text"])
@@ -60,7 +68,7 @@ class Posting(unittest.TestCase):
 
     def test_upload_failures(self):
         for exc, want in ((RuntimeError("400 refused"), "pending"), (ConnectionResetError("lost access_token=abc"), "check"), (json.JSONDecodeError("x", "", 0), "check")):
-            with self.subTest(want), mock.patch.object(P, "DATA", self.d), mock.patch.object(P, "routes", lambda: WAY), mock.patch.object(P, "upload", side_effect=exc):
+            with self.subTest(want), mock.patch.object(P, "DATA", self.d), mock.patch.object(P, "routes", lambda: WAY), mock.patch.object(P, "channel_videos", lambda: []), mock.patch.object(P, "upload", side_effect=exc):
                 self.setUp(); P.DATA = self.d; self.m.approve("doc-a", "owner"); self.assertEqual(P.cmd_run("owner"), 1); r = next(r for r in json.loads((self.d / P.LOG).read_text()) if r["key"] == "doc-a|facebook"); self.assertEqual(r["status"], want); self.assertNotIn("abc", r["error"])
 
     def test_only_this_repositorys_files_are_fetched(self):

@@ -4,7 +4,8 @@ GitHub itself authenticates the person (only accounts with write access can comm
 passes the committer's login and only the repository owner is accepted. An approval lets the separate
 posting workflow post the video; this module holds no credentials and posts nothing itself.
 The dashboard assistant files its commands the same way ({"command": ...}): next topic, topics to avoid,
-posting or production on and off, and an early start.
+posting or production on and off, an early start, and which posts the
+owner has made with ChatGPT.
 """
 from __future__ import annotations
 
@@ -22,13 +23,14 @@ from documentary_v2.standards import blocking_reasons
 from documentary_v2.weekly_planner import WeeklyPlanner
 
 ACTIONS = {"approve", "reject", "revision"}
-COMMANDS = {"topic", "avoid", "posting", "production", "start"}
+COMMANDS = {"topic", "avoid", "posting", "production", "start", "posted"}
 DAYS = ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")
 SETTINGS = "studio_settings.json"
+SITES = {"youtube": r"https://((www|m)\.)?(youtube\.com|youtu\.be)/[\w./?=&%-]+$", "tiktok": r"https://((www|vm|vt)\.)?tiktok\.com/[\w./?=&%@-]+$", "instagram": r"https://(www\.)?instagram\.com/[\w./?=&%-]+$"}
 PID = re.compile(r"^[A-Za-z0-9._-]{3,120}$")
 
 
-def settings(data: Path) -> dict[str, bool]:
+def settings(data: Path) -> dict[str, Any]:
     f = data / SETTINGS
     return {"posting": True, "production": True, **(json.loads(f.read_text(encoding="utf-8")) if f.exists() else {})}
 
@@ -38,6 +40,9 @@ def run_command(data: Path, d: dict[str, Any]) -> None:
     if c == "topic": planner.update_day(d["day"], manual_topic=d["topic"], status="locked" if d["topic"] else "ai_research")
     elif c == "avoid": planner.add_avoid_topic(d["topic"])
     elif c in ("posting", "production"): atomic_write_json(data / SETTINGS, {**settings(data), c: d["on"]})
+    elif c == "posted":
+        from documentary_v2.publisher import posted_by_owner
+        posted_by_owner(data, d["video"], d["urls"])
 
 
 def parse(path: Path) -> dict[str, Any]:
@@ -54,6 +59,12 @@ def parse(path: Path) -> dict[str, Any]:
         if d["command"] in ("posting", "production"):
             if not isinstance(d.get("on"), bool): raise ValueError("on must be true or false")
             out["on"] = d["on"]
+        if d["command"] == "posted":
+            urls = d.get("urls"); video = str(d.get("video", ""))
+            if not PID.match(video) or not isinstance(urls, dict) or not urls or not set(urls) <= set(SITES): raise ValueError("not a valid posting note")
+            for k, u in urls.items():
+                if u and not (isinstance(u, str) and len(u) < 300 and re.match(SITES[k], u)): raise ValueError(f"not a {k} link")
+            out.update(video=video, urls={k: u or "" for k, u in urls.items()})
         return out
     if not isinstance(d, dict) or d.get("decision") not in ACTIONS or not PID.match(str(d.get("video", ""))): raise ValueError("not a valid decision note")
     return {"decision": d["decision"], "video": d["video"], "note": str(d.get("note", ""))[:2000]}
