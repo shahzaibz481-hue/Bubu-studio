@@ -28,7 +28,6 @@ from documentary_v2 import packs, standards as S
 from documentary_v2.approval_manager import ApprovalManager
 from documentary_v2.categories import WEEKLY_CATEGORIES, get_category_for_date, select_sunday_champion_category
 from documentary_v2.checkpoint_manager import atomic_write_json, generate_production_id, utc_now_iso
-from documentary_v2.episode_planner import plan_documentary_episodes
 from documentary_v2.seo_scheduler import build_platform_seo
 from documentary_v2.topic_engine import load_topic_history, record_topic_history
 from documentary_v2.weekly_planner import WeeklyPlanner
@@ -187,6 +186,7 @@ def cmd_plan(a: argparse.Namespace) -> int:
             from documentary_v2 import script_writer
             pack = script_writer.write_new_pack(DATA, day, now, consume_due_backlog_episode(DATA / "episode_backlog.json", DATA / "review_queue.json", now.strftime("%Y-%m-%d")))
     if not pack: raise SystemExit("No script available.")
+    later = pack.pop("backlog", [])
     problems = packs.validate(pack)
     if problems: raise SystemExit("Script rejected:\n- " + "\n- ".join(problems))
     pid = pid or generate_production_id(pack["category_slug"], pack["title_en"] + (f"#{a.pack}" if a.pack else ""))
@@ -194,7 +194,11 @@ def cmd_plan(a: argparse.Namespace) -> int:
         if not (DATA / "packs" / f"{pack['id']}.json").exists(): atomic_write_json(DATA / "packs" / f"{pack['id']}.json", pack)
         for s in ("research", "script", "fact_check"): set_stage(pid, s, "done", title=pack["title_en"], title_ur=pack["title_ur"], pack_id=pack["id"], category_slug=pack["category_slug"], status="running")
         rows = load(DATA / "production_status.json", []); row = next(r for r in rows if r["production_id"] == pid); row["attempts"] += 1; atomic_write_json(DATA / "production_status.json", rows)
-        record_topic_history(DATA / "topics.json", {"production_id": pid, "pack_id": pack["id"], "topic": pack["title_en"], "title_ur": pack["title_ur"], "category_slug": pack["category_slug"], "status": "in_production", "sources": pack["sources"]})
+        record_topic_history(DATA / "topics.json", {"production_id": pid, "pack_id": pack["id"], "topic": pack["title_en"], "title_ur": pack["title_ur"], "category_slug": pack["category_slug"], "subject": pack.get("subject", ""), "status": "in_production", "sources": pack["sources"]})
+        _store_continuation_backlog(DATA / "episode_backlog.json", [{}, *later]); backlog = load(DATA / "episode_backlog.json", [])
+        for ep in backlog:
+            if ep["episode_id"] == pack.get("episode_id"): ep["status"] = "in_progress"
+        if backlog: atomic_write_json(DATA / "episode_backlog.json", backlog)
     with_state(begin, f"doc-v2: start {pid}")
     bundle = work / "bundle"; bundle.mkdir(parents=True, exist_ok=True); tag = work_tag(pid)
     try:
