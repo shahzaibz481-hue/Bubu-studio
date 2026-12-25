@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+from dataclasses import asdict
 import json
 import math
 import subprocess
@@ -499,9 +500,26 @@ def run_autonomous_production(output_base: Path, *, mode: str = "main", target_s
     topics_path, queue_path = data_dir / "topics.json", data_dir / "review_queue.json"
     schedule_path, backlog_path = data_dir / "weekly_schedule.json", data_dir / "episode_backlog.json"
     locks_dir, runs_dir = data_dir / "locks", data_dir / "runs"
+    active_path = data_dir / "active_production.json"
     slot = get_category_for_date(now)
     planner = WeeklyPlanner(schedule_path)
-    topic_meta, sel_meta = select_topic_with_weekly_planner(planner, topics_path, weekday_name, slot.slug)
+    active_state = None
+    if mode == "main" and active_path.exists():
+        try:
+            candidate_state = json.loads(active_path.read_text(encoding="utf-8"))
+            if candidate_state.get("status") in {"in_progress", "rendered_ready_for_release"} and candidate_state.get("topic_pack"):
+                active_state = candidate_state
+        except Exception:
+            active_state = None
+    if active_state is not None:
+        topic_meta = dict(active_state["topic_pack"])
+        topic_meta["candidate"] = TopicCandidate(**topic_meta["candidate"])
+        sel_meta = {"weighted_score": active_state["weighted_score"], "mode": active_state["selection_mode"]}
+        prod_id = active_state["production_id"]
+        print(f"[resume] Reusing production {prod_id}: {topic_meta['candidate'].title}")
+    else:
+        topic_meta, sel_meta = select_topic_with_weekly_planner(planner, topics_path, weekday_name, slot.slug)
+        prod_id = None
     winner_cand = topic_meta["candidate"]
     winner = {"title": winner_cand.title, "category_slug": winner_cand.category_slug, "summary": winner_cand.summary, "sources": winner_cand.sources}
     episodes = plan_documentary_episodes(winner["title"], winner["category_slug"], topic_meta.get("estimated_seconds", MAIN_DOC_TARGET_SECONDS), now, content_type="main_documentary")
@@ -513,7 +531,16 @@ def run_autonomous_production(output_base: Path, *, mode: str = "main", target_s
         raw_chapters = [dict(ch) for ch in topic_meta["chapters"]]
         if len(raw_chapters) < 16:
             raise RuntimeError("Main documentary blocked: live research did not produce at least 16 substantive narration chapters. Refusing to pad a short script into an 8-12 minute video.")
-    prod_id = generate_production_id(winner["category_slug"], winner["title"])
+        translations = topic_meta.get("translation_status", {})
+        if any(translations.get(lang) != "ok" for lang in ("en", "ur", "hi")):
+            raise RuntimeError(f"Main documentary blocked: complete English, Urdu and Hindi script translations are required; status={translations}.")
+        if active_state is None:
+            prod_id = generate_production_id(winner["category_slug"], winner["title"])
+            pack_for_resume = {**topic_meta, "candidate": asdict(winner_cand)}
+            active_state = {"production_id": prod_id, "status": "in_progress", "mode": "main",
+                "topic_pack": pack_for_resume, "weighted_score": sel_meta["weighted_score"],
+                "selection_mode": sel_meta["mode"], "started_at": now.isoformat()}
+            atomic_write_json(active_path, active_state)
     with job_lock(locks_dir, prod_id):
         cm = CheckpointManager(runs_dir, prod_id)
         seg_dir = cm.run_dir / "segments"; seg_dir.mkdir(parents=True, exist_ok=True)
@@ -639,6 +666,11 @@ def run_autonomous_production(output_base: Path, *, mode: str = "main", target_s
             existing_pilots.append(record)
             atomic_write_json(pilot_queue_path, existing_pilots)
         record_topic_history(topics_path, {"production_id": prod_id, "topic": winner["title"], "category_slug": winner["category_slug"], "score": sel_meta["weighted_score"], "render_engine": actual_render_engine, "status": "ready_for_review", "sources": winner["sources"], "series_topic_id": active_ep["series_topic_id"]})
+        if mode == "main":
+            active_state = json.loads(active_path.read_text(encoding="utf-8"))
+            active_state["status"] = "rendered_ready_for_release"
+            active_state["rendered_at"] = datetime.now(timezone.utc).isoformat()
+            atomic_write_json(active_path, active_state)
         return record
 
 
