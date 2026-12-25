@@ -179,6 +179,9 @@ class TestPublishingDisabledV22(unittest.TestCase):
             mgr = approval_manager.ApprovalManager(Path(td) / "review_queue.json")
             self.assertFalse(hasattr(mgr, "record_publication"))
             self.assertFalse(hasattr(mgr, "publish"))
+            result = publisher.publish_approved_item({"production_id": "blocked"}, "youtube")
+            self.assertFalse(result["published"])
+            self.assertFalse(result["scheduled"])
 
 
 class TestAutoProducerAndResearcherV22(unittest.TestCase):
