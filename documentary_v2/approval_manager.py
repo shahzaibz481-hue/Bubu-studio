@@ -46,13 +46,18 @@ class ApprovalManager:
             raise ValueError("Pilot/test videos cannot enter the production approval queue.")
         if not item.get("qc_passed"): raise ValueError("QC must pass before review.")
         duration = float(item.get("duration_seconds") or 0)
-        if item.get("mode", "main") == "main" and not MIN_MAIN_SECONDS <= duration <= MAX_MAIN_SECONDS:
+        mode = item.get("mode", "main")
+        if mode == "main" and not MIN_MAIN_SECONDS <= duration <= MAX_MAIN_SECONDS:
             raise ValueError(f"Main documentary must be 480-720 seconds; received {duration:.2f}s.")
+        if mode == "short" and not 30.0 <= duration <= 60.0:
+            raise ValueError(f"Short-form video must be 30-60 seconds; received {duration:.2f}s.")
+        if mode == "short" and item.get("output_resolution") != "1080x1920":
+            raise ValueError("Short-form video must be vertical 1080x1920.")
         size = float(item.get("size_mb") or 0)
         if size > MAX_FILE_SIZE_MB: raise ValueError("Video exceeds 100 MB maximum.")
         if item.get("render_engine") != "blender_3d": raise ValueError("Main documentary requires Blender 3D.")
         qc = item.get("qc") or {}
-        if item.get("mode", "main") == "main" and not (qc.get("cinematic_3d_verified") and qc.get("data_graphics_present")):
+        if mode == "main" and not (qc.get("cinematic_3d_verified") and qc.get("data_graphics_present")):
             raise ValueError("QC must explicitly verify cinematic 3D and data graphics.")
         pid = item.get("production_id")
         if not pid: raise ValueError("production_id is required.")
@@ -68,6 +73,17 @@ class ApprovalManager:
         if item.get("status") != "ready_for_review": raise ValueError("Only ready_for_review videos can be approved.")
         if not item.get("qc_passed") or item.get("render_engine") != "blender_3d":
             raise ValueError("Approval blocked: QC or Blender 3D verification missing.")
+        mode = item.get("mode", "main")
+        duration = float(item.get("duration_seconds") or 0)
+        if mode == "main":
+            qc = item.get("qc") or {}
+            if not MIN_MAIN_SECONDS <= duration <= MAX_MAIN_SECONDS or not qc.get("cinematic_3d_verified") or not qc.get("data_graphics_present"):
+                raise ValueError("Approval blocked: main documentary duration or strict 3D/data QC failed.")
+        elif mode == "short":
+            if not 30.0 <= duration <= 60.0 or item.get("output_resolution") != "1080x1920":
+                raise ValueError("Approval blocked: short-form duration or vertical resolution failed.")
+        else:
+            raise ValueError(f"Unsupported approval mode: {mode}.")
         item.update({"status": "approved", "locked": True, "approved_at": utc_now_iso(), "approved_by": reviewer})
         self._decision(item, "approve", reviewer, notes); self._save(items); return item
 
