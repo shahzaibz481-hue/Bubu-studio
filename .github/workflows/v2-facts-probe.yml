@@ -6,10 +6,11 @@ jobs:
     timeout-minutes: 5
     steps:
       - run: |
-          npm init -y >/dev/null; npm i playwright >/dev/null 2>&1
-          cat > a.cjs <<'J'
-          const{chromium}=require("playwright");(async()=>{const b=await chromium.launch({channel:"chrome"}),p=await b.newPage();p.on("console",m=>console.log("CON",m.text().slice(0,300)));p.on("response",r=>/wiki/.test(r.url())&&console.log("RES",r.status(),r.url().slice(0,90)));
-          await p.goto("https://shahzaibz481-hue.github.io/Bubu-studio/studio-v2/");await p.addScriptTag({url:"../shared/facts.js"});
-          for(const q of ["K2","Mount Everest"])console.log("OUT",JSON.stringify(await p.evaluate(q=>StudioFacts.find(q).catch(e=>String(e)),q)).slice(0,900));await b.close()})()
-          J
-          node a.cjs
+          for q in Q513 Q43512; do curl -s -A "documentary-research/2.0 (non-commercial educational script research)" "https://www.wikidata.org/w/api.php?format=json&formatversion=2&action=wbgetentities&ids=$q&props=claims" > o.json; python3 - <<'P'
+          import json
+          d=json.load(open("o.json")); print("OUT",str(d)[:80])
+          for e in d.get("entities",{}).values():
+              for p in ("P2044","P2048","P2660","P1082"):
+                  for s in e["claims"].get(p,[]): print("OUT",e["id"],p,s["rank"],s["mainsnak"].get("datavalue",{}).get("value"),[(k,str(v)[:160]) for k,v in s.get("qualifiers",{}).items()])
+          P
+          done
