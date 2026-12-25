@@ -1,137 +1,87 @@
-"""Bubu Studio 2.0 — Approval-First Publishing State Machine (V2.2).
-
-Strict production queue protection:
-- Pilot/test videos are hard-blocked from entering `review_queue.json`.
-- Only validated 3-4 min (180-240s) main documentaries <= 100 MB can enter production review.
-- Never allows duplicate production IDs or unapproved publishing.
-"""
-
+"""Approval-only state manager. No publishing, uploading, or scheduling code exists here."""
 from __future__ import annotations
-
 import json
 from pathlib import Path
 from typing import Any
-
 from documentary_v2.checkpoint_manager import atomic_write_json, utc_now_iso
 
-VALID_STATUSES = {
-    "queued", "researching", "scripting", "narration", "rendering", "editing",
-    "subtitles", "validation", "test_only", "ready_for_review", "approved",
-    "rejected", "revision_requested", "scheduled", "published", "failed", "recovering",
-}
-
+MIN_MAIN_SECONDS, MAX_MAIN_SECONDS, MAX_FILE_SIZE_MB = 480.0, 720.0, 100.0
 
 class ApprovalManager:
     def __init__(self, queue_path: Path) -> None:
-        self.queue_path = queue_path
+        self.queue_path = Path(queue_path)
+        self.data_dir = self.queue_path.parent
+        self.decision_log_path = self.data_dir / "decision_log.json"
+        self.revision_tasks_path = self.data_dir / "revision_tasks.json"
 
     def _load(self) -> list[dict[str, Any]]:
-        if not self.queue_path.exists():
-            return []
-        try:
-            data = json.loads(self.queue_path.read_text(encoding="utf-8"))
-            return data if isinstance(data, list) else []
-        except (json.JSONDecodeError, OSError):
-            return []
+        if not self.queue_path.exists(): return []
+        data = json.loads(self.queue_path.read_text(encoding="utf-8"))
+        if not isinstance(data, list): raise ValueError("Review queue must be a JSON array.")
+        return data
 
     def _save(self, items: list[dict[str, Any]]) -> None:
         atomic_write_json(self.queue_path, items)
 
-    def submit_for_review(self, item: dict[str, Any]) -> dict[str, Any]:
-        """Add a validated 3-4 min production documentary to the owner's review queue."""
-        if item.get("is_test_only") or item.get("mode") in {"pilot", "test"}:
-            raise ValueError("TEST ONLY pilot videos cannot enter the production approval queue.")
-        if not item.get("qc_passed"):
-            raise ValueError("Documentary cannot enter review queue without passing QC.")
-        size_mb = item.get("size_mb")
-        if size_mb is not None and float(size_mb) > 100.0:
-            raise ValueError(f"Documentary size {size_mb} MB exceeds the 100 MB maximum limit.")
-        dur = item.get("duration_seconds")
-        if item.get("mode") == "main" and dur is not None and not (180.0 <= float(dur) <= 240.0):
-            raise ValueError(f"Main documentary duration {dur}s must be between 180s and 240s.")
+    def _append(self, path: Path, value: dict[str, Any]) -> None:
+        rows = json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
+        if not isinstance(rows, list): raise ValueError(f"{path.name} must contain a JSON array.")
+        rows.append(value); atomic_write_json(path, rows)
 
+    def _find(self, items: list[dict[str, Any]], production_id: str) -> dict[str, Any]:
+        for item in items:
+            if item.get("production_id") == production_id: return item
+        raise KeyError(f"Unknown production_id: {production_id}")
+
+    def _decision(self, item: dict[str, Any], action: str, reviewer: str, notes: str) -> dict[str, Any]:
+        row = {"production_id": item["production_id"], "action": action, "reviewer": reviewer,
+            "notes": notes, "timestamp": utc_now_iso(), "publishing_enabled": False, "publishing_triggered": False}
+        item.setdefault("decision_history", []).append(row)
+        item["publishing_enabled"] = False; item["publishing_triggered"] = False
+        self._append(self.decision_log_path, row)
+        return row
+
+    def submit_for_review(self, item: dict[str, Any]) -> dict[str, Any]:
+        if item.get("is_test_only") or item.get("mode") in {"pilot", "test"}:
+            raise ValueError("Pilot/test videos cannot enter the production approval queue.")
+        if not item.get("qc_passed"): raise ValueError("QC must pass before review.")
+        duration = float(item.get("duration_seconds") or 0)
+        if item.get("mode", "main") == "main" and not MIN_MAIN_SECONDS <= duration <= MAX_MAIN_SECONDS:
+            raise ValueError(f"Main documentary must be 480-720 seconds; received {duration:.2f}s.")
+        size = float(item.get("size_mb") or 0)
+        if size > MAX_FILE_SIZE_MB: raise ValueError("Video exceeds 100 MB maximum.")
+        if item.get("render_engine") != "blender_3d": raise ValueError("Main documentary requires Blender 3D.")
+        qc = item.get("qc") or {}
+        if item.get("mode", "main") == "main" and not (qc.get("cinematic_3d_verified") and qc.get("data_graphics_present")):
+            raise ValueError("QC must explicitly verify cinematic 3D and data graphics.")
+        pid = item.get("production_id")
+        if not pid: raise ValueError("production_id is required.")
         items = self._load()
-        prod_id = item["production_id"]
-        if any(x.get("production_id") == prod_id for x in items):
-            raise ValueError(f"Production ID {prod_id} is already in the review queue.")
-        record = {
-            **item,
-            "is_test_only": False,
-            "status": "ready_for_review",
-            "locked": False,
-            "submitted_at": utc_now_iso(),
-            "decision_history": [],
-            "publication_records": {},
-        }
-        items.append(record)
-        self._save(items)
-        return record
+        if any(x.get("production_id") == pid for x in items): raise ValueError(f"Duplicate production ID: {pid}")
+        record = {**item, "is_test_only": False, "status": "ready_for_review", "locked": False,
+            "publishing_enabled": False, "publishing_triggered": False,
+            "submitted_at": utc_now_iso(), "decision_history": []}
+        items.append(record); self._save(items); return record
 
     def approve(self, production_id: str, reviewer: str = "owner", notes: str = "") -> dict[str, Any]:
-        items = self._load()
-        for item in items:
-            if item.get("production_id") == production_id:
-                if item.get("is_test_only"):
-                    raise ValueError("TEST ONLY video cannot be approved for publishing.")
-                if item.get("status") == "published":
-                    raise ValueError("Already published; duplicate publishing blocked.")
-                item["status"] = "approved"
-                item["locked"] = True
-                item["approved_at"] = utc_now_iso()
-                item["approved_by"] = reviewer
-                item["decision_history"].append({"action": "approve", "by": reviewer, "notes": notes, "at": utc_now_iso()})
-                self._save(items)
-                return item
-        raise KeyError(f"Unknown production_id: {production_id}")
+        items = self._load(); item = self._find(items, production_id)
+        if item.get("status") != "ready_for_review": raise ValueError("Only ready_for_review videos can be approved.")
+        if not item.get("qc_passed") or item.get("render_engine") != "blender_3d":
+            raise ValueError("Approval blocked: QC or Blender 3D verification missing.")
+        item.update({"status": "approved", "locked": True, "approved_at": utc_now_iso(), "approved_by": reviewer})
+        self._decision(item, "approve", reviewer, notes); self._save(items); return item
 
     def reject(self, production_id: str, reviewer: str = "owner", reason: str = "") -> dict[str, Any]:
-        items = self._load()
-        for item in items:
-            if item.get("production_id") == production_id:
-                item["status"] = "rejected"
-                item["locked"] = False
-                item["decision_history"].append({"action": "reject", "by": reviewer, "notes": reason, "at": utc_now_iso()})
-                self._save(items)
-                return item
-        raise KeyError(f"Unknown production_id: {production_id}")
+        items = self._load(); item = self._find(items, production_id)
+        if item.get("status") not in {"ready_for_review", "revision_requested"}: raise ValueError("Invalid rejection state.")
+        item.update({"status": "rejected", "locked": False})
+        self._decision(item, "reject", reviewer, reason); self._save(items); return item
 
     def request_revision(self, production_id: str, reviewer: str = "owner", feedback: str = "") -> dict[str, Any]:
-        items = self._load()
-        for item in items:
-            if item.get("production_id") == production_id:
-                item["status"] = "revision_requested"
-                item["locked"] = False
-                item["decision_history"].append({"action": "request_revision", "by": reviewer, "notes": feedback, "at": utc_now_iso()})
-                self._save(items)
-                return item
-        raise KeyError(f"Unknown production_id: {production_id}")
-
-    def record_publication(
-        self,
-        production_id: str,
-        platform: str,
-        publication_id: str | None,
-        success: bool,
-        error: str | None = None,
-        post_url: str | None = None,
-    ) -> dict[str, Any]:
-        items = self._load()
-        for item in items:
-            if item.get("production_id") == production_id:
-                if not item.get("locked") or item.get("status") not in {"approved", "scheduled", "published"}:
-                    raise PermissionError("Cannot publish an unapproved video.")
-                existing = item["publication_records"].get(platform)
-                if existing and existing.get("status") == "published":
-                    raise ValueError(f"Duplicate publish blocked for {production_id} on {platform}.")
-                item["publication_records"][platform] = {
-                    "status": "published" if (success and publication_id) else "failed",
-                    "publication_id": publication_id if success else None,
-                    "post_url": post_url if success else None,
-                    "error": error,
-                    "at": utc_now_iso(),
-                }
-                if success and publication_id:
-                    item["status"] = "published"
-                self._save(items)
-                return item
-        raise KeyError(f"Unknown production_id: {production_id}")
+        items = self._load(); item = self._find(items, production_id)
+        if item.get("status") not in {"ready_for_review", "rejected", "revision_requested"}: raise ValueError("Invalid revision state.")
+        item.update({"status": "revision_requested", "locked": False})
+        decision = self._decision(item, "request_revision", reviewer, feedback)
+        self._append(self.revision_tasks_path, {"production_id": production_id, "feedback": feedback,
+            "status": "open", "created_at": decision["timestamp"], "created_by": reviewer})
+        self._save(items); return item
