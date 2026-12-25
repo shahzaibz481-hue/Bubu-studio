@@ -508,7 +508,13 @@ def run_autonomous_production(output_base: Path, *, mode: str = "main", target_s
         try:
             candidate_state = json.loads(active_path.read_text(encoding="utf-8"))
             if candidate_state.get("status") in {"in_progress", "rendered_ready_for_release"} and candidate_state.get("topic_pack"):
-                active_state = candidate_state
+                queued = json.loads(queue_path.read_text(encoding="utf-8")) if queue_path.exists() else []
+                if any(x.get("production_id") == candidate_state.get("production_id") for x in queued):
+                    candidate_state["status"] = "completed"
+                    candidate_state["completed_at"] = datetime.now(timezone.utc).isoformat()
+                    atomic_write_json(active_path, candidate_state)
+                else:
+                    active_state = candidate_state
         except Exception:
             active_state = None
     if active_state is not None:
