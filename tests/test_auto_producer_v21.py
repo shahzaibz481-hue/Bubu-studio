@@ -18,7 +18,7 @@ from documentary_v2.weekly_planner import WeeklyPlanner
 
 
 class TestAutoProducerV21(unittest.TestCase):
-    def test_topic_bank_has_three_verified_topics_with_210s_chapters(self) -> None:
+    def test_legacy_topic_bank_is_not_longform_eligible(self) -> None:
         self.assertGreaterEqual(len(TOPIC_BANK), 3)
         for item in TOPIC_BANK:
             cand = item["candidate"]
@@ -59,7 +59,7 @@ class TestAutoProducerV21(unittest.TestCase):
             planner = WeeklyPlanner(sched_path)
             planner.add_avoid_topic("Mohenjo-daro")
             chosen, meta = select_topic_with_weekly_planner(
-                planner, topics_path, "Monday", "history-civilizations"
+                planner, topics_path, "Monday", "history-civilizations", allow_live_research=False
             )
             self.assertNotIn("Mohenjo-daro", chosen["candidate"].title)
             self.assertIn("Great Pyramid", chosen["candidate"].title)
