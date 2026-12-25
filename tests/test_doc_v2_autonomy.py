@@ -51,7 +51,7 @@ class Numbers(unittest.TestCase):
 
     def ask(self, q):
         e = "http://www.wikidata.org/entity/"
-        if "VALUES" in q: return [{"q": e + "P2044", "a": "8611", "u": e + "Q11573"}, {"q": e + "P2043", "a": "77", "u": e + "Q11573"}]
+        if "VALUES" in q: return [{"q": e + "P2044", "a": "8611", "u": e + "Q11573"}, {"q": e + "P2044", "a": "8615", "u": e + "Q11573"}, {"q": e + "P2043", "a": "77", "u": e + "Q11573"}]
         return [{"i": n, "l": n, "t": n, "a": a} for n, a in (("Mount Everest", "8848.86"), ("Kilimanjaro", "5895"), ("Wrong", "4000"), ("Mont Blanc", "4806"))]
 
     def test_a_number_needs_both_sources(self):

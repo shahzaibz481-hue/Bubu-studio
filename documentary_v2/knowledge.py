@@ -60,16 +60,16 @@ def query(q: str) -> list[dict[str, str]]:
     return [{k: v["value"] for k, v in row.items()} for row in get(SPARQL + urllib.parse.urlencode({"query": q, "format": "json"}))["results"]["bindings"]]
 
 
-def figures(qid: str, ask: Callable[[str], list[dict[str, str]]] = query) -> dict[str, tuple[float, str]]:
-    """{property: (value in base units, year or '')}, best rank only; a property with several values is left out."""
+def figures(qid: str, ask: Callable[[str], list[dict[str, str]]] = query) -> dict[str, list[tuple[float, str]]]:
+    """{property: [(value in base units, year or '')]}, best rank only; of dated figures only the newest."""
     want = " ".join(f"(p:{p} psv:{p} psn:{p} wd:{p})" for p in MEASURES); seen: dict[str, set[tuple[float, str]]] = {}
     for r in ask(f"SELECT ?q ?a ?u ?d WHERE {{ VALUES (?p ?raw ?norm ?q) {{ {want} }} wd:{qid} ?p ?s . ?s a wikibase:BestRank . {{ ?s ?norm ?v }} UNION {{ ?s ?raw ?v FILTER NOT EXISTS {{ ?s ?norm ?n }} }} ?v wikibase:quantityAmount ?a ; wikibase:quantityUnit ?u . OPTIONAL {{ ?s pq:P585 ?d }} }}"):
         p = r["q"].rsplit("/", 1)[1]; unit = r["u"].rsplit("/", 1)[1]
         if unit == (MEASURES[p][2] or "Q199") and float(r["a"]) > 0: seen.setdefault(p, set()).add((float(r["a"]), r.get("d", "")[:4]))
-    out = {}
+    out: dict[str, list[tuple[float, str]]] = {}
     for p, vals in seen.items():
         if MEASURES[p][3]: vals = {max((v for v in vals if v[1]), key=lambda v: v[1])} if any(v[1] for v in vals) else set()
-        if len(vals) == 1: out[p] = vals.pop()
+        if vals: out[p] = sorted(vals)
     return out
 
 
@@ -92,7 +92,7 @@ def look_up(art: dict[str, Any], *, item: Callable[[str], str] = item_of, ask: C
     try:
         out["qid"] = qid = item(art["title"])
         if not qid: return out
-        have = {p: (shown(p, v), y) for p, (v, y) in figures(qid, ask).items()}; have = {p: x for p, x in have.items() if stated(*x[0], text)}
+        have = {p: said[0] for p, vals in figures(qid, ask).items() if len(said := [(shown(p, v), y) for v, y in vals if stated(*shown(p, v), text)]) == 1}      # of several figures, the one the article gives
     except (OSError, ValueError, KeyError) as exc: print(f"[wikidata] no answer for {name}: {exc!r}"); return out
     for p, ((v, u), y) in have.items():
         s = MEASURES[p][1].format(s=name, v=f"{v:,.10g} {u}".strip(), y=y); out["facts"].append({"claim": s, "quote": s})
