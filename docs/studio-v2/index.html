@@ -7,9 +7,10 @@
 :root{--bg:#101418;--sf:#181e24;--sf2:#212931;--bd:#313b45;--tx:#eef1f3;--mu:#a3afb9;--ac:#f0b95a;--on:#231803;--ok:#6ed3a0;--wa:#f0b95a;--ba:#ff9b8e}
 *{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--tx);min-height:100vh}
 [hidden]{display:none!important}a{color:var(--ac)}h1,h2,h3,p{margin:0}button,a.btn{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
-.ct{max-width:1180px;margin:0 auto;padding:0 16px 64px}header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 0}header h1{font-size:1.15rem}header div{display:flex;gap:8px}
+.ct{max-width:1180px;margin:0 auto;padding:0 16px 104px}header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 0}header h1{font-size:1.15rem}header div{display:flex;gap:8px}header .btn{white-space:nowrap}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--bd);background:var(--sf2);color:var(--tx);font-weight:600;text-decoration:none}.btn.pr{background:var(--ac);border-color:var(--ac);color:var(--on)}.btn.ba{color:var(--ba)}.btn[disabled]{opacity:.45;cursor:not-allowed}
 .tabs{display:flex;gap:4px;overflow-x:auto;position:sticky;top:0;background:var(--bg);z-index:5;padding:8px 0;border-bottom:1px solid var(--bd);margin-bottom:20px;scrollbar-width:thin}.tab{white-space:nowrap;min-height:44px;padding:8px 12px;border:0;border-radius:10px;background:none;color:var(--mu);font-weight:600}.tab[aria-selected=true]{background:var(--sf2);color:var(--tx)}.tab b{margin-left:6px;color:var(--ac);font-variant-numeric:tabular-nums}
+.accs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding-bottom:8px}.accs .btn{padding:8px 4px;font-size:.92rem;min-width:0}.accs [aria-current]{background:var(--ac);border-color:var(--ac);color:var(--on)}
 .box{background:var(--sf);border:1px solid var(--bd);border-radius:14px;padding:18px}.mu{color:var(--mu)}.sm{font-size:.9rem}.st{display:grid;gap:18px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.nums button{text-align:left;color:inherit}.nums strong{display:block;font-size:2rem;line-height:1.1;font-variant-numeric:tabular-nums}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px;align-items:start}.card{padding:0;overflow:hidden}.card .in{padding:16px;display:grid;gap:12px}
@@ -34,12 +35,14 @@ dialog{border:1px solid var(--bd);border-radius:16px;background:var(--sf);color:
 <p class="mu sm">Preview passphrase: <code>bubu-preview</code> (SHA-256 verified)</p>
 </div></section>
 <main id="av" class="ct" hidden>
-<header><h1>Documentary Studio</h1><div><a class="btn" href="../">Cartoon Studio</a><button id="lo" class="btn">Sign Out</button></div></header>
+<header><h1>Documentary Studio</h1><div><a class="btn" href="../?studios">Studios</a><button id="lo" class="btn">Sign Out</button></div></header>
+<nav class="accs" id="ac" aria-label="Accounts"></nav>
 <nav class="tabs" id="tb" role="tablist" aria-label="Sections"></nav>
 <p id="err" class="box bad" role="alert" hidden></p>
 <div id="pn" aria-live="polite"></div>
 </main>
 <dialog id="dg"><form method="dialog"><h2 id="dt"></h2><p id="dx"></p><label id="dnl" class="st" style="gap:6px"><span id="dnt"></span><textarea id="dn" rows="3" maxlength="1200"></textarea></label><p class="mu sm">GitHub opens to confirm that you are the owner. Tap the green <strong>Commit changes</strong> button there, then return to this page.</p><div class="acts"><button class="btn" value="no">Cancel</button><button id="dy" class="btn" type="button"></button></div></form></dialog>
+<script src="../shared/accounts.js"></script><script src="../shared/chatbot.js"></script>
 <script>
 "use strict";
 /* Login: same two checks as before, unchanged. */
@@ -73,10 +76,10 @@ const STAGES={research:"Research",script:"Script",fact_check:"Fact check",storyb
 const ST={ready_for_review:["Pending review","wa"],approved:["Approved","ok"],rejected:["Rejected","bad"],revision_requested:["Revision required","wa"],qc_failed:["Failed quality check","bad"],superseded:["Cancelled or replaced","mu"],published:["Published","ok"]};
 const $=x=>document.getElementById(x);
 const PNAME={youtube:"YouTube",facebook:"Facebook",tiktok:"TikTok",instagram:"Instagram"},PLATFORMS={main:["youtube","facebook"],short:["youtube","tiktok","instagram","facebook"],clip:["tiktok","instagram"]};
-const POST={pending:["Waiting for its time","wa"],posting:["Uploading","wa"],scheduled:["Scheduled","ok"],published:["Posted","ok"],failed:["Not posted","bad"],check:["Please check: the upload stopped half way","bad"],withdrawn:["Stopped","mu"]};
+const POST={pending:["Waiting for its time","wa"],paused:["Posting is switched off","wa"],posting:["Uploading","wa"],scheduled:["Scheduled","ok"],published:["Posted","ok"],failed:["Not posted","bad"],check:["Please check: the upload stopped half way","bad"],withdrawn:["Stopped","mu"]};
 const WEEK=["Sunday: the week's most viewed topic","Monday: History & Civilizations","Tuesday: Mystery & Unsolved","Wednesday: Science & Universe","Thursday: Real Stories & Events","Friday: Business & Billionaires","Saturday: Hidden World & Geography"];
 let Q=[],P=[],T=[],L=[],A={},tab=location.hash.slice(1)||"overview",find="",cat="",sort="new",loaded=false,timer=0;
-if(!TABS.some(t=>t[0]===tab))tab="overview";
+if(!TABS.some(t=>t[0]===tab)&&!PNAME[tab])tab="overview";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const url=u=>/^https:\/\//.test(u||"")?esc(u):"";
 const len=s=>`${Math.floor(s/60)}:${String(Math.round(s%60)).padStart(2,"0")}`;
@@ -132,10 +135,11 @@ function status(){const old=Q.filter(i=>i.status==="qc_failed"||i.status==="supe
 function draw(){
   if($("pn").querySelector("video:not([data-ended])")&&draw.tab===tab&&draw.keep){draw.late=true;tabs();return}
   tabs();draw.tab=tab;const a=document.activeElement&&document.activeElement.id,p=document.activeElement&&document.activeElement.selectionStart;
+  if(PNAME[tab]){let b=$("acc");if(!b||b.dataset.p!==tab){$("pn").innerHTML=`<div id="acc" class="box" data-p="${tab}"></div>`;b=$("acc")}if(window.BubuAccounts)BubuAccounts.open(b,tab,"documentary");else b.textContent="The account page could not be loaded. Please refresh.";return}
   $("pn").innerHTML=!loaded?`<p class="mu">Loading videos…</p>`:tab==="overview"?overview():tab==="status"?status():tab==="tests"?tests():list();
   if(a==="fq"){$("fq").focus();try{$("fq").setSelectionRange(p,p)}catch(e){}}}
-function tabs(){const at=$("tb").scrollLeft;$("tb").innerHTML=TABS.map(([k,t])=>`<button class="tab" role="tab" aria-selected="${k===tab}" data-go="${k}">${t}${PICK[k]&&loaded?`<b>${Q.filter(PICK[k]).length+(k==="tests"?T.length:0)}</b>`:""}</button>`).join("");$("tb").scrollLeft=at}
-function go(t){tab=t;find=cat="";draw.keep=false;history.replaceState(null,"","#"+t);draw();const s=$("tb").querySelector("[aria-selected=true]");s.scrollIntoView({block:"nearest",inline:"center"});scrollTo(0,0)}
+function tabs(){const at=$("tb").scrollLeft;$("ac").innerHTML=Object.keys(PNAME).map(k=>`<button class="btn" data-go="${k}" ${k===tab?'aria-current="page"':""}>${PNAME[k]}</button>`).join("");$("tb").innerHTML=TABS.map(([k,t])=>`<button class="tab" role="tab" aria-selected="${k===tab}" data-go="${k}">${t}${PICK[k]&&loaded?`<b>${Q.filter(PICK[k]).length+(k==="tests"?T.length:0)}</b>`:""}</button>`).join("");$("tb").scrollLeft=at}
+function go(t){tab=t;find=cat="";draw.keep=false;history.replaceState(null,"","#"+t);draw();const s=$("tb").querySelector("[aria-selected=true]");if(s)s.scrollIntoView({block:"nearest",inline:"center"});scrollTo(0,0)}
 async function play(id){const i=Q.find(x=>x.production_id===id)||T.find(x=>x.id===id),b=document.querySelector(`[data-play="${CSS.escape(id)}"]`).parentElement,v=document.createElement("video");v.controls=v.playsInline=true;v.src=i.video_url;v.poster=i.thumbnail_url||"";v.setAttribute("aria-label",i.title);draw.keep=true;
   v.onerror=()=>{b.insertAdjacentHTML("afterend",`<p class="in bad sm">The video did not load. <a href="${url(i.video_url)}">Open the file</a></p>`)};b.replaceChildren(v);v.play().catch(()=>{});
   for(const[k,l]of i.on_screen_language==="English"?[["ur","Urdu"],["hi","Hindi"]]:[["en","English"],["hi","Hindi"]]){const u=(i.subtitle_urls||{})[k+"_vtt"];if(!u)continue;try{const r=await fetch(u);if(!r.ok)continue;const t=document.createElement("track");t.kind="subtitles";t.label=l;t.srclang=k;t.src=URL.createObjectURL(new Blob([await r.text()],{type:"text/vtt"}));v.append(t)}catch(e){}}}
@@ -148,10 +152,14 @@ function ask(id,a){const i=Q.find(x=>x.production_id===id),T={approve:["Approve 
 document.addEventListener("click",e=>{const b=e.target.closest("[data-go],[data-play],[data-act],[data-undo]");if(!b)return;const d=b.dataset;if(d.go)go(d.go);else if(d.play)play(d.play);else if(d.act)ask(d.id,d.act);else{const w=kept.get();delete w[d.undo];kept.set(w);draw()}});
 document.addEventListener("input",e=>{if(e.target.id==="fq")find=e.target.value;else if(e.target.id==="fc")cat=e.target.value;else if(e.target.id==="fs")sort=e.target.value;else return;draw.keep=false;draw()});
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!$("av").hidden)load()});
-function enter(){$("lv").hidden=true;$("av").hidden=false;draw();load()}
+/* What the assistant may read and do here. Commands are filed like decisions: only the owner can confirm them on GitHub. */
+function commandUrl(c){return decisionUrl("assistant",c.command,"").replace(/value=.*/,"value="+encodeURIComponent(JSON.stringify(c,null,2)+"\n"))}
+function chat(){if(window.StudioChat)StudioChat.start({studio:"documentary",queue:()=>Q,production:()=>P,posts:()=>L,go,stage:k=>STAGES[k]||k,studioTo:()=>{location.href="../?open=cartoon"},ask:(id,a,note)=>{const i=Q.find(x=>x.production_id===id);if(!i)return;const m=i.mode||"main";go(m==="sample"?"tests":{main:"main",short:"shorts",clip:"parts"}[m]);ask(id,a);if(note)$("dn").value=note},command:c=>window.open(commandUrl(c),"_blank","noopener"),
+  schedule:async()=>{const r=await getJSON(BRANCH,"weekly_schedule.json").catch(()=>({})),o={};for(const[d,x]of Object.entries(r.days||{}))if(x.manual_topic&&["locked","approved"].includes(x.status))o[d]=x.manual_topic+" (aap ka chuna hua)";return o}})}
+function enter(){$("lv").hidden=true;$("av").hidden=false;draw();load();chat()}
 $("lb").onclick=async()=>{const h=await sha($("pw").value);if(h===H){sessionStorage.setItem("bubu_auth","1");$("le").textContent="";enter()}else $("le").textContent="Invalid passphrase"};
 $("pw").onkeydown=e=>{if(e.key==="Enter")$("lb").click()};
-$("lo").onclick=()=>{sessionStorage.removeItem("bubu_auth");clearTimeout(timer);$("av").hidden=true;$("lv").hidden=false};
+$("lo").onclick=()=>{for(const x of["sc","sc-open"]){const e=$(x);if(e)e.remove()}sessionStorage.removeItem("bubu_auth");clearTimeout(timer);$("av").hidden=true;$("lv").hidden=false};
 if(isParentAuthenticated()||sessionStorage.getItem("bubu_auth")==="1")enter();
 </script>
 </body></html>

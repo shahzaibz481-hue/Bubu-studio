@@ -347,7 +347,7 @@ html.mini .side .bdg{position:absolute;margin:0;transform:translate(10px,-16px)}
     <h2 style="margin:0 0 8px;font-size:26px;">Welcome back — Select Studio</h2>
     <p style="margin:0 0 24px;color:#aaa;">Jis studio par kaam karna hai usay open karein:</p>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;">
-      <button type="button" onclick="document.getElementById('studioChooser').style.display='none';try{sessionStorage.setItem('bt-picked','cartoon')}catch(e){}" style="padding:28px 20px;border-radius:16px;border:1px solid rgba(255,255,255,.15);background:#181818;color:#f1f1f1;cursor:pointer;text-align:left;">
+      <button type="button" id="pickCartoon" style="padding:28px 20px;border-radius:16px;border:1px solid rgba(255,255,255,.15);background:#181818;color:#f1f1f1;cursor:pointer;text-align:left;">
         <div style="font-size:22px;font-weight:700;margin-bottom:6px;color:#ff4e86;">Cartoon Studio</div>
         <div style="color:#aaa;font-size:13px;">Bubu Toons daily videos, Shorts, TikTok &amp; approvals</div>
       </button>
@@ -359,20 +359,21 @@ html.mini .side .bdg{position:absolute;margin:0;transform:translate(10px,-16px)}
   </div>
 </div>
 <script>(function(){
-  function maybeShow(){
-    if(document.documentElement.classList.contains("authok")){
-      try{ if(sessionStorage.getItem("bt-picked")!=="cartoon") document.getElementById("studioChooser").style.display="grid"; }catch(e){}
-    }
-  }
-  maybeShow();
-  new MutationObserver(maybeShow).observe(document.documentElement,{attributes:true,attributeFilter:["class"]});
+  /* After every login, and whenever the site is opened, the owner picks a studio. A link to a section, a refresh
+     and "?open=cartoon" stay in the Cartoon Studio. */
+  const q=new URLSearchParams(location.search),el=document.getElementById("studioChooser"),inside=()=>document.documentElement.classList.contains("authok");
+  let picked=inside()&&!q.has("studios")&&(location.hash.length>1||q.get("open")==="cartoon");
+  const show=()=>{if(!inside())picked=false;el.style.display=inside()&&!picked?"grid":"none"};
+  document.getElementById("pickCartoon").onclick=()=>{picked=true;show();history.replaceState(null,"",location.pathname+(location.hash||"#home"))};
+  window.chooseStudio=()=>{picked=false;show();document.getElementById("pickCartoon").focus()};
+  show();new MutationObserver(show).observe(document.documentElement,{attributes:true,attributeFilter:["class"]});
 })();</script>
  
 <div class="aurora"><i></i><i></i><i></i></div><div class="grain"></div>
 
 <nav><div class="wrap navwrap"><div class="navin">
  <div class="logo"><button type="button" class="hamb" id="hamb" aria-label="Menu"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg></button><span class="mk"><b>B</b></span><span id="brandName">Bubu Toons</span><sup>Studio</sup><span class="live"><i></i><span>Live</span></span></div>
- <div class="navlinks"><span class="navsubs p-yt" id="navSubs" hidden>👥 <span id="navSubsN">0</span></span><a href="studio-v2/" style="color:var(--ink);text-decoration:none;border:1px solid var(--stroke);border-radius:18px;padding:7px 12px;font-size:12px;font-weight:600">Documentary Studio</a><a href="test-videos.html" style="color:var(--ink);text-decoration:none;border:1px solid var(--stroke);border-radius:18px;padding:7px 12px;font-size:12px;font-weight:600">Test Run Videos</a><span id="links" style="display:contents"></span><button class="btn themebtn" id="themeBtn" aria-label="Change theme" aria-expanded="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 000 18c.83 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-.99 0-.83.67-1.5 1.5-1.5H16c2.76 0 5-2.24 5-5 0-4.42-4.03-8-9-8zm-5.5 9a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm3-4a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm5 0a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm3 4a1.5 1.5 0 110-3 1.5 1.5 0 010 3z"/></svg></button><img class="avatar" src="cast/reference_official.png" alt=""></div>
+ <div class="navlinks"><span class="navsubs p-yt" id="navSubs" hidden>👥 <span id="navSubsN">0</span></span><button type="button" onclick="chooseStudio()" style="color:var(--ink);background:none;cursor:pointer;font-family:inherit;white-space:nowrap;border:1px solid var(--stroke);border-radius:18px;padding:7px 12px;font-size:12px;font-weight:600"><span class="hide">Switch </span>Studios</button><a href="test-videos.html" style="color:var(--ink);text-decoration:none;border:1px solid var(--stroke);border-radius:18px;padding:7px 12px;font-size:12px;font-weight:600;white-space:nowrap">Test<span class="hide"> Run</span> Videos</a><span id="links" style="display:contents"></span><button class="btn themebtn" id="themeBtn" aria-label="Change theme" aria-expanded="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 000 18c.83 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-.99 0-.83.67-1.5 1.5-1.5H16c2.76 0 5-2.24 5-5 0-4.42-4.03-8-9-8zm-5.5 9a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm3-4a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm5 0a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm3 4a1.5 1.5 0 110-3 1.5 1.5 0 010 3z"/></svg></button><img class="avatar" src="cast/reference_official.png" alt=""></div>
 </div>
 <div class="tmenu" id="tmenu" hidden>
  <h4>Mode</h4>
@@ -399,6 +400,7 @@ html.mini .side .bdg{position:absolute;margin:0;transform:translate(10px,-16px)}
   <h5>Channels</h5>
   <button type="button" data-go="youtube"><span class="ic"><span class="ytd"></span></span><span>YouTube</span></button>
   <button type="button" data-go="tiktok"><span class="ic"><span class="ttd"></span></span><span>TikTok</span></button>
+  <button type="button" data-go="instagram"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a5 5 0 015 5v10a5 5 0 01-5 5H7a5 5 0 01-5-5V7a5 5 0 015-5zm0 2a3 3 0 00-3 3v10a3 3 0 003 3h10a3 3 0 003-3V7a3 3 0 00-3-3H7zm5 3a5 5 0 110 10 5 5 0 010-10zm0 2a3 3 0 100 6 3 3 0 000-6zm5.3-3.5a1.2 1.2 0 110 2.4 1.2 1.2 0 010-2.4z"/></svg></span><span>Instagram</span></button>
   <button type="button" data-go="facebook"><span class="ic"><span class="fbdot">f</span></span><span>Facebook</span></button>
   <button type="button" data-go="stats"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9.2h3V19H5zM10.6 5h2.8v14h-2.8zm5.6 8H19v6h-2.8z"/></svg></span><span>Performance</span></button>
   <button type="button" data-go="growth"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z"/></svg></span><span>Growth</span></button>
@@ -423,7 +425,9 @@ html.mini .side .bdg{position:absolute;margin:0;transform:translate(10px,-16px)}
   <button type="button" role="tab" data-p="tt"><span class="ttd"></span> TikTok</button>
   <button type="button" role="tab" data-p="fb"><span class="fbdot">f</span> Facebook</button>
  </div>
+ <p id="frozen" style="margin:0 0 16px;padding:12px 16px;border:1px solid var(--stroke);border-radius:12px;font-size:14px;line-height:1.5">Cartoon posting is switched off, as you asked. New cartoon videos are still made, but Approve, New, Edit and Settings do nothing until posting is switched on again.</p>
  <div class="bento">
+  <section class="card" id="acctCard" data-sec="accounts" style="grid-column:1/-1;min-width:0"><div id="acctBox"></div></section>
   <section class="card c-live p-yt" id="liveCard" data-sec="youtube" hidden>
    <div class="big"><div class="label"><span class="live"><i></i></span>Live subscribers · <span id="chTitle">BUBU TOONS</span></div>
     <div class="live-n" id="subsN">0</div><span class="delta zero" id="subsD">— today</span>
@@ -570,6 +574,7 @@ html.mini .side .bdg{position:absolute;margin:0;transform:translate(10px,-16px)}
 </form></dialog>
 <div id="dockWrap"></div>
 
+<script src="shared/accounts.js"></script><script src="shared/chatbot.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -598,12 +603,13 @@ const setPlat=p=>{if(p==="all")delete root.dataset.plat;else root.dataset.plat=p
 setPlat(get("bt-plat","all"));
 $("slicer").onclick=e=>{const x=e.target.closest("[data-p]");if(x)setPlat(x.dataset.p)};
 /* sidebar: one section at a time (#home, #story ... in the address, so Back works) */
-const SECS=["home","approve","mystory","story","youtube","tiktok","facebook","stats","growth","history","say","settings","links"];
+const SECS=["home","approve","mystory","story","youtube","tiktok","instagram","facebook","stats","growth","history","say","settings","links"];
 const TITLES={mystory:["My story","Your own story becomes a video, no AI"],approve:["Approvals","Every set's approval issue, and your APPROVE"],story:["Story tool","Mishi and Bobo: how the stories are made"],
- youtube:["YouTube","Live subscribers and channel health"],facebook:["Facebook","Page and videos"],tiktok:["TikTok","@bubutoonss: daily videos, at the YouTube times"],stats:["Performance","Which kind of video is working"],
+ youtube:["YouTube","Live subscribers and channel health"],facebook:["Facebook","Page and videos"],tiktok:["TikTok","@bubutoonss: daily videos, at the YouTube times"],instagram:["Instagram","@bub_utoons: posts, history and links"],stats:["Performance","Which kind of video is working"],
  growth:["Growth","What people are searching for"],history:["Past sets","Sets from earlier days"],say:["Say it","Type or speak a change"],
  settings:["Settings","Times, topic and upload method"],links:["All links","Dashboard, GitHub, YouTube, TikTok, Facebook in one place"]};
 const showSec=(sec,push)=>{if(!SECS.includes(sec))sec="home";
+  const acct=["youtube","tiktok","instagram","facebook"].includes(sec);$("acctCard").dataset.sec=acct?sec:"accounts";$("frozen").hidden=!["home","approve","say","settings"].includes(sec);
   document.querySelectorAll("[data-sec]").forEach(el=>el.classList.toggle("secoff",el.dataset.sec!==sec));
   document.querySelectorAll("#side [data-go]").forEach(b=>{if(b.dataset.go===sec){b.setAttribute("aria-current","page");try{b.scrollIntoView({inline:"center",block:"nearest"})}catch(e){}}else b.removeAttribute("aria-current")});
   $("hero").classList.toggle("secoff",sec!=="home");
@@ -613,7 +619,8 @@ const showSec=(sec,push)=>{if(!SECS.includes(sec))sec="home";
   h.hidden=sec==="home";if(TITLES[sec])h.innerHTML=`<div><h2>${TITLES[sec][0]}</h2><p>${TITLES[sec][1]}</p></div>`;
   const dw=$("dockWrap");if(dw)dw.hidden=sec!=="home";
   if(push&&location.hash!=="#"+sec)history.pushState(null,"","#"+sec);
-  window.scrollTo({top:0,behavior:"instant"});put("bt-sec",sec)};
+  window.scrollTo({top:0,behavior:"instant"});put("bt-sec",sec);
+  if(acct&&window.BubuAccounts){const old=$("acctBox"),box=document.createElement("div");box.id="acctBox";old.replaceWith(box);BubuAccounts.open(box,sec,"cartoon")}};
 $("side").onclick=e=>{const b=e.target.closest("[data-go]");if(b)showSec(b.dataset.go,true)};
 $("hamb").onclick=()=>{const wide=innerWidth>1312;if(wide){root.classList.toggle("mini");put("bt-guide",root.classList.contains("mini")?"mini":"full")}else root.classList.toggle("full")};
 window.addEventListener("popstate",()=>showSec(location.hash.slice(1)||"home"));
@@ -967,7 +974,7 @@ function fillStats(){const {b}=window.BT||{};if(!b)return;
     el.innerHTML=out.join("")})}
 const loadFb=()=>fetch("facebook.json?"+Date.now()).then(r=>r.ok?r.json():null).then(f=>{if(!f)return;FB=f;$("fbCard").hidden=false;
   $("fbName").textContent=f.name||"Page";$("fbFollowers").textContent=f.followers==null?"—":nf(f.followers);
-  $("fbViews").textContent=nf(f.total_views);$("fbCount").textContent=nf((f.videos||[]).length);
+  $("fbViews").textContent=(f.videos||[]).some(v=>v.views!=null)?nf(f.total_views):"–";$("fbCount").textContent=nf((f.videos||[]).length);
   $("fbUpd").textContent=f.updated?pkt(f.updated):"";
   const al=[];if(f.error)al.push(["","Facebook did not answer: "+f.error+" — the Page token may need a refresh (SETUP_URDU.md, Step 4)."]);
   if((f.videos||[]).some(v=>v.views==null&&v.published!==false))al.push(["info","Some view counts are hidden: the Page token needs the “read_insights” permission to show them."]);
@@ -1034,5 +1041,9 @@ fetch("batches.json?"+Date.now()).then(r=>r.ok?r.json():null).then(d=>{const rep
 }).catch(()=>{});
 }
 </script>
+<script>/* The assistant opens once the owner is signed in. */
+(function(){const go=()=>{if(!document.documentElement.classList.contains("authok")||!window.StudioChat)return false;StudioChat.start({studio:"cartoon",queue:()=>[],go:t=>showSec({shorts:"home",parts:"tiktok"}[t]||t,true),studioTo:()=>{location.href="studio-v2/"}});return true};
+if(!go()){const o=new MutationObserver(()=>{if(go())o.disconnect()});o.observe(document.documentElement,{attributes:true,attributeFilter:["class"]})}})();</script>
+<style>@media(max-width:700px){#navSubs{display:none!important}}</style>
 </body>
 </html>
