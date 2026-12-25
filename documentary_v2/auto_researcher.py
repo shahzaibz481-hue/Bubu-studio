@@ -147,7 +147,7 @@ def build_topic_pack_from_article(article: dict[str, Any], category_slug: str, *
     timeline = _extract_timeline_points(article["extract"], article["title"])
     numeric_facts: list[tuple[str, float]] = []
     for sentence in sentences:
-        for raw in re.findall(r"(?<![A-Za-z])\\d[\\d,]*(?:\\.\\d+)?", sentence):
+        for raw in re.findall(r"(?<![A-Za-z])\d[\d,]*(?:\.\d+)?", sentence):
             try:
                 value = float(raw.replace(",", ""))
             except ValueError:
