@@ -8,7 +8,7 @@ on:
       - "tests/**"
       - "docs/studio-v2/index.html"
       - ".github/workflows/doc-v2-*.yml"
-      - ".github/workflows/approvals.yml"
+      - ".github/workflows/doc-v2-decisions.yml"
   workflow_dispatch:
 permissions:
   contents: read

@@ -2,10 +2,11 @@ name: Documentary Studio V2 — Record owner review decisions
 # The dashboard files each decision as a small note in data/doc_v2/decisions/inbox/.
 # GitHub signs the owner in; notes from anyone else are refused and logged.
 # This only records decisions. It holds no social media credentials and cannot publish.
+# Named apart from the Cartoon Studio's approvals.yml, which is switched off while cartoon posting is frozen.
 on:
   push:
     branches: [documentary-studio-v2]
-    paths: ["data/doc_v2/decisions/inbox/**"]
+    paths: ["data/doc_v2/decisions/inbox/**", ".github/workflows/doc-v2-decisions.yml"]
   workflow_dispatch:
 permissions:
   contents: write

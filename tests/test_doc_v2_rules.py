@@ -105,7 +105,7 @@ class Decisions(unittest.TestCase):
 
     def test_publishing_is_disabled(self):
         self.assertFalse(hasattr(self.m, "publish")); r = publisher.publish_approved_item({"production_id": "x"}, "youtube"); self.assertFalse(r["published"] or r["scheduled"])
-        for f in ("doc-v2-daily-pipeline.yml", "approvals.yml", "doc-v2-pages.yml", "doc-v2-tests.yml", "doc-v2-approval-publish.yml"): self.assertNotIn("secrets.", (ROOT / ".github/workflows" / f).read_text(), f)
+        for f in ("doc-v2-daily-pipeline.yml", "doc-v2-decisions.yml", "doc-v2-pages.yml", "doc-v2-tests.yml", "doc-v2-approval-publish.yml"): self.assertNotIn("secrets.", (ROOT / ".github/workflows" / f).read_text(), f)
 
 
 if __name__ == "__main__":
