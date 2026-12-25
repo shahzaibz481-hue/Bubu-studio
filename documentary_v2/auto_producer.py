@@ -304,7 +304,9 @@ def write_one(until: float) -> bool:
         raise
     if chosen: pack["requested_topic"] = chosen
     later = pack.pop("backlog", [])
-    def save() -> None: atomic_write_json(DATA / "packs" / f"{pack['id']}.json", pack); _store_continuation_backlog(DATA / "episode_backlog.json", [{}, *later])
+    def save() -> None:
+        atomic_write_json(DATA / "packs" / f"{pack['id']}.json", pack); _store_continuation_backlog(DATA / "episode_backlog.json", [{}, *later]); rows = load(DATA / "episode_backlog.json", [])
+        if any(e.get("episode_id") == pack.get("episode_id") for e in rows): atomic_write_json(DATA / "episode_backlog.json", [{**e, "status": "in_progress"} if e.get("episode_id") == pack.get("episode_id") else e for e in rows])      # written once
     with_state(save, f"doc-v2: new script {pack['id']}"); store_refused(); print(f"[write] {pack['title_en']} ({pack['category_slug']})"); return True
 
 

@@ -4,6 +4,8 @@ from __future__ import annotations
 import html
 import json
 import re
+import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
@@ -18,7 +20,24 @@ SKIP = re.compile(r"^(see also|references|notes|external links|further reading|b
 NUMBER = re.compile(r"\d+(?:[.,]\d+)*")
 
 
+WIKIMEDIA = re.compile(r"https://[\w.-]*\.?(wikipedia|wikidata|wikimedia)\.org/")
+PAUSE = 6.3            # Wikimedia answers clients without contact details ten times a minute
+_last = [0.0]
+
+
 def fetch(url: str, timeout: int = 25, limit: int = 3_000_000) -> str:
+    """One page. Wikimedia's sites are asked slowly, and again after a "too many requests"."""
+    if not WIKIMEDIA.match(url): return _open(url, timeout, limit)
+    for attempt in range(6):
+        time.sleep(max(0.0, _last[0] + PAUSE - time.monotonic())); _last[0] = time.monotonic()
+        try: return _open(url, timeout, limit)
+        except urllib.error.HTTPError as exc:
+            if exc.code not in (429, 503) or attempt == 5: raise
+            wait = exc.headers.get("Retry-After", "") if exc.headers else ""; time.sleep(min(120, int(wait)) if wait.isdigit() else 20 * (attempt + 1))
+    raise OSError("unreachable")
+
+
+def _open(url: str, timeout: int, limit: int) -> str:
     with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout) as r: return r.read(limit).decode("utf-8", "replace")
 
 

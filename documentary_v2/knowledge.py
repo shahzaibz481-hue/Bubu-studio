@@ -37,7 +37,7 @@ def get(url: str, timeout: int = 60) -> Any:
 def shown(prop: str, value: float) -> tuple[float, str]:
     """Value and unit as people say them: 6400 m, 6650 km, 31500 km²."""
     unit = MEASURES[prop][2]
-    if unit == METRE: return (round(value / 1000, 1), "km") if value >= 10_000 else (round(value, 1), "m")
+    if unit == METRE: return (round(value / 1000, 1), "km") if value >= 10_000 else (round(value, 2), "m")
     if unit == SQM: return (round(value / 1e6, 1), "km²") if value >= 1e6 else (round(value), "m²")
     return round(value), ""
 
