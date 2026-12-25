@@ -73,7 +73,7 @@ def generate_review_shorts(
         raise ValueError("Shorts require the complete long-form chapter and segment set.")
     output_dir.mkdir(parents=True, exist_ok=True)
     combos = [(0, 1), (len(chapters) - 2, len(chapters) - 1)]
-    plans: list[tuple[list[int], str]] = [([i], chapters[i]["key"].replace("_", " ").title()) for i in range(len(chapters))]
+    plans: list[tuple[list[int], str]] = [([i], (chapters[i].get("en", "").split(".")[0][:58].strip() or chapters[i]["key"].replace("_", " ").title())) for i in range(len(chapters))]
     plans.extend([(list(pair), "Opening Highlights" if pair[0] == 0 else "Final Insights") for pair in combos])
     records: list[dict[str, Any]] = []
     for index, (chapter_indices, label) in enumerate(plans, 1):
