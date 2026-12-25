@@ -112,6 +112,17 @@
     "main": "https://facebook.com/1556476509640009",
     "short1": "https://facebook.com/1931108038239403",
     "short2": "https://facebook.com/4624446294483028"
+   },
+   "tt_links": {
+    "tiktok1": "scheduled:f7f17d54-e419-43d1-8e57-794ae9d5bd6d",
+    "tiktok2": "scheduled:bd8368b7-2865-4f2d-a498-0da23dafac7e",
+    "tiktok3": "scheduled:82215790-cd59-4fb4-bb36-762ad3957cd3",
+    "tiktok4": "scheduled:5295bd4e-2452-4266-b96d-6059b51ab179"
+   },
+   "ig_links": {
+    "main": "https://www.instagram.com/reel/DhXh7grBQHI/",
+    "short1": "https://www.instagram.com/reel/DhXh7IeBgqB/",
+    "short2": "https://www.instagram.com/reel/DhXh7Pog_c_/"
    }
   },
   {
@@ -224,12 +235,18 @@
     "tiktok1": "scheduled:6075a3a0-6db5-4553-a8de-11024298a8c1",
     "tiktok2": "scheduled:125c96ee-6604-4597-bf5b-dbf8e4c81a2e",
     "tiktok3": "scheduled:740af56e-3ed3-4143-a22d-b0d1763636da",
-    "tiktok4": "scheduled:013c7597-1067-4034-b4e4-7ba43fd3f9cb"
+    "tiktok4": "scheduled:013c7597-1067-4034-b4e4-7ba43fd3f9cb",
+    "main": "scheduled:e0956f11-1a37-4a68-afc5-c03b1a56ee88",
+    "short1": "scheduled:5908b890-2ba8-4fad-afd4-f2479f7fb927"
    },
    "ig_links": {
     "main": "https://www.instagram.com/reel/DhU8-61tCcs/",
     "short1": "https://www.instagram.com/reel/DhU8-nZvWOf/",
     "short2": "https://www.instagram.com/reel/DhU8-e_hfO0/"
+   },
+   "links": {
+    "main": "https://www.youtube.com/watch?v=9zvmmxixdQQ",
+    "short1": "https://www.youtube.com/watch?v=PmVBmhltKek"
    }
   },
   {
@@ -244,7 +261,7 @@
     "tiktok3": "munna-share-boat-235",
     "tiktok4": "munna-thanks-watermelon-336"
    },
-   "status": "approved",
+   "status": "published",
    "thumb": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261223r202/thumb.jpg",
    "sheet": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/batch-20261223r202/review.png",
    "topics": {
@@ -340,15 +357,17 @@
    },
    "links": {
     "main": "https://www.youtube.com/watch?v=Pg0PHLW76XA",
-    "short1": "https://www.youtube.com/watch?v=k0XXAzBAsAE"
+    "short1": "https://www.youtube.com/watch?v=k0XXAzBAsAE",
+    "short2": "https://www.youtube.com/watch?v=RVILVfFbEdc"
    },
    "tt_links": {
-    "main": "scheduled:ba63d64b-8cef-4a44-8050-017cc1593f2b",
-    "short1": "scheduled:7fa7781c-3ef8-48fb-8ec7-ec3c47339f1f",
+    "main": "https://www.tiktok.com/@bubutoonss/video/7722893482582461748",
+    "short1": "https://www.tiktok.com/@bubutoonss/video/7722908879465549077",
     "tiktok1": "scheduled:7d735daa-741d-4354-8005-ed57354e526b",
     "tiktok2": "scheduled:70bf4081-a025-4936-aa07-9474fe43d9bf",
     "tiktok3": "scheduled:9f82e438-b020-4a56-b1fa-fc708e80bde3",
-    "tiktok4": "scheduled:f8c9c431-e4f1-4e6e-99e8-574cc4c7e3d3"
+    "tiktok4": "scheduled:f8c9c431-e4f1-4e6e-99e8-574cc4c7e3d3",
+    "short2": "scheduled:144810b1-5efb-43ca-8355-aaae2b11dbb6"
    },
    "ig_links": {
     "main": "https://www.instagram.com/reel/DhU86X5JiMH/",
