@@ -294,7 +294,7 @@ def _related_title_matches_topic(primary_title: str, primary_extract: str, relat
     # from every later paragraph in an encyclopedia article.
     opening = primary_extract[:1800]
     entity_terms: set[str] = set()
-    for phrase in re.findall(r"\\b(?:[A-Z][a-zA-Z0-9&-]+(?:\\s+[A-Z][a-zA-Z0-9&-]+){0,2})", opening):
+    for phrase in re.findall(r"\b(?:[A-Z][a-zA-Z0-9&-]+(?:\s+[A-Z][a-zA-Z0-9&-]+){0,2})", opening):
         entity_terms.update(tokens(phrase))
     topic_terms = title_terms | entity_terms
     # Common documented aliases that make related title matching useful.
