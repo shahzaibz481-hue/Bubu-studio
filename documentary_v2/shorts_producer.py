@@ -77,7 +77,7 @@ def generate_review_shorts(
     plans.extend([(list(pair), "Opening Highlights" if pair[0] == 0 else "Final Insights") for pair in combos])
     records: list[dict[str, Any]] = []
     for index, (chapter_indices, label) in enumerate(plans, 1):
-        stem = f"short_{index:02d}"
+        stem = f"short-{index:02d}"
         chosen = [chapters[i] for i in chapter_indices]
         source_list = [Path(segment_paths[i]) for i in chapter_indices]
         source = _concat_inputs(source_list, output_dir / "_source" / f"{stem}_source.mp4")
