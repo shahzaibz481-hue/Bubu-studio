@@ -1,183 +1,133 @@
-"""Bubu Studio 2.0 — Blender 3D Procedural Documentary Scene Engine.
-
-Generates genuine headless Blender (`bpy`) 3D scene scripts for cinematic
-documentary shots with:
-- Realistic 3D terrain / architecture / celestial geometry
-- Smooth keyframed camera tracking, dolly, pan & orbit moves
-- Physical directional sun/key lighting, soft shadows, atmospheric fog/world shader
-- Frame-level resume support (renders only missing PNG frames)
-
-Honesty guarantee:
-- If `blender` is NOT installed on the runner, `is_blender_available()` returns False
-  and callers MUST label any fallback output accurately (never claim 2D graphics are 3D).
-"""
-
+"""Headless Blender 3D documentary renderer with resumable frame output."""
 from __future__ import annotations
-
-import shutil
-import subprocess
+import shutil, subprocess
 from pathlib import Path
 from typing import Any
-
 
 def is_blender_available() -> bool:
     return shutil.which("blender") is not None
 
-
 def get_blender_version() -> str | None:
-    if not is_blender_available():
+    if not is_blender_available(): return None
+    try:
+        p = subprocess.run(["blender", "--version"], capture_output=True, text=True, check=False, timeout=20)
+        return p.stdout.splitlines()[0].strip() if p.returncode == 0 and p.stdout else None
+    except Exception:
         return None
-    proc = subprocess.run(["blender", "--version"], capture_output=True, text=True, check=False, timeout=15)
-    if proc.returncode != 0:
-        return None
-    return proc.stdout.splitlines()[0].strip() if proc.stdout else None
 
-
-def build_blender_scene_script(
-    output_dir: Path,
-    *,
-    scene_type: str = "ancient_monument",  # ancient_monument | cosmos | terrain_map
-    frames: int = 120,
-    fps: int = 24,
-    width: int = 1920,
-    height: int = 1080,
-) -> str:
-    """Emit a self-contained Blender Python (`bpy`) script for headless CPU rendering."""
-    out_pattern = str((output_dir / "frame_").resolve())
-    return f'''import math
-import bpy
-
+def build_blender_scene_script(output_dir: Path, *, scene_type: str = "ancient_monument",
+    frames: int = 120, fps: int = 24, width: int = 1920, height: int = 1080) -> str:
+    prefix = str((output_dir / "frame_").resolve())
+    return f'''import bpy, math, os
+from mathutils import Vector
 bpy.ops.wm.read_factory_settings(use_empty=True)
-scene = bpy.context.scene
-scene.render.engine = 'BLENDER_EEVEE_NEXT' if 'BLENDER_EEVEE_NEXT' in [e.identifier for e in scene.render.bl_rna.properties['render'].fixed_type.properties['engine'].enum_items] else 'BLENDER_EEVEE'
-scene.render.resolution_x = {width}
-scene.render.resolution_y = {height}
-scene.render.fps = {fps}
-scene.frame_start = 1
-scene.frame_end = {frames}
-scene.render.image_settings.file_format = 'PNG'
-scene.render.filepath = {out_pattern!r}
+scene=bpy.context.scene
+scene.render.engine='BLENDER_EEVEE_NEXT'
+scene.eevee.taa_render_samples=16
+scene.render.resolution_x={width}; scene.render.resolution_y={height}; scene.render.resolution_percentage=100
+scene.render.fps={fps}; scene.frame_start=1; scene.frame_end={frames}
+scene.render.image_settings.file_format='PNG'; scene.render.image_settings.color_mode='RGBA'
+scene.view_settings.view_transform='AgX'
+world=bpy.data.worlds.new("DocWorld"); scene.world=world; world.use_nodes=True
+bg=world.node_tree.nodes.get("Background")
+if bg: bg.inputs[0].default_value=(0.008,0.015,0.035,1); bg.inputs[1].default_value=0.45
 
-# Dark cinematic world background
-world = bpy.data.worlds.new("DocWorld")
-scene.world = world
-world.use_nodes = True
-bg = world.node_tree.nodes.get("Background")
-if bg:
-    bg.inputs[0].default_value = (0.02, 0.03, 0.07, 1.0)
-    bg.inputs[1].default_value = 0.6
-
-def make_mat(name, color, roughness=0.65, metallic=0.0):
-    m = bpy.data.materials.new(name)
-    m.use_nodes = True
-    bsdf = m.node_tree.nodes.get("Principled BSDF")
-    if bsdf:
-        bsdf.inputs["Base Color"].default_value = (*color, 1.0)
-        bsdf.inputs["Roughness"].default_value = roughness
-        bsdf.inputs["Metallic"].default_value = metallic
+def mat(name,color,metal=0.0,rough=0.55,emission=0.0):
+    m=bpy.data.materials.new(name); m.diffuse_color=(*color,1); m.use_nodes=True
+    bs=m.node_tree.nodes.get("Principled BSDF")
+    if bs:
+        bs.inputs["Base Color"].default_value=(*color,1)
+        bs.inputs["Metallic"].default_value=metal; bs.inputs["Roughness"].default_value=rough
+        if "Emission Color" in bs.inputs: bs.inputs["Emission Color"].default_value=(*color,1)
+        if "Emission Strength" in bs.inputs: bs.inputs["Emission Strength"].default_value=emission
     return m
 
-scene_type = {scene_type!r}
-if scene_type == "cosmos":
-    bpy.ops.mesh.primitive_uv_sphere_add(radius=2.2, location=(0, 0, 0), segments=64, ring_count=32)
-    core = bpy.context.active_object
-    core.data.materials.append(make_mat("Horizon", (0.01, 0.01, 0.015), roughness=0.95))
-    bpy.ops.mesh.primitive_torus_add(major_radius=4.0, minor_radius=0.35, location=(0, 0, 0), major_segments=96, minor_segments=32)
-    ring = bpy.context.active_object
-    ring.rotation_euler = (math.radians(14), math.radians(-8), 0)
-    ring.data.materials.append(make_mat("AccretionDisk", (0.95, 0.45, 0.12), roughness=0.2, metallic=0.3))
-    ring.keyframe_insert(data_path="rotation_euler", frame=1)
-    ring.rotation_euler = (math.radians(14), math.radians(-8), math.radians(120))
-    ring.keyframe_insert(data_path="rotation_euler", frame={frames})
+def cube(name,loc,scale,material):
+    bpy.ops.mesh.primitive_cube_add(size=1, location=loc); o=bpy.context.object; o.name=name
+    o.dimensions=scale; bpy.ops.object.transform_apply(location=False,rotation=False,scale=True)
+    o.data.materials.append(material); return o
+
+def label(body,loc,size,material):
+    bpy.ops.object.text_add(location=loc, rotation=(math.radians(68),0,0))
+    o=bpy.context.object; o.data.body=body; o.data.size=size; o.data.extrude=0.006; o.data.materials.append(material); return o
+
+kind={scene_type!r}
+sand=mat("Warm Limestone",(0.62,0.43,0.23),rough=0.82)
+blue=mat("Electric Blue",(0.025,0.38,0.95),metal=0.35,emission=0.45)
+gold=mat("Warm Gold",(0.95,0.48,0.08),metal=0.55,emission=0.22)
+white=mat("Soft White",(0.78,0.88,1.0),emission=0.18)
+dark=mat("Dark Ground",(0.018,0.035,0.065),rough=0.92)
+
+if kind=="cosmos":
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=64, ring_count=32, radius=2.0, location=(0,0,0))
+    core=bpy.context.object; core.name="Black Hole"; core.data.materials.append(mat("Event Horizon",(0.001,0.001,0.002),rough=1))
+    bpy.ops.mesh.primitive_torus_add(major_radius=3.3,minor_radius=0.42,major_segments=128,minor_segments=24)
+    disk=bpy.context.object; disk.name="Accretion Disk"; disk.rotation_euler=(math.radians(18),math.radians(12),0); disk.data.materials.append(gold)
+    disk.keyframe_insert(data_path="rotation_euler",frame=1); disk.rotation_euler.z=math.radians(150); disk.keyframe_insert(data_path="rotation_euler",frame={frames})
+    for i in range(28):
+        a=i*math.tau/28; r=4.8+(i%4)*0.35
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=12,ring_count=8,radius=0.045+(i%3)*0.018,location=(math.cos(a)*r,math.sin(a)*r,((i%5)-2)*0.25))
+        bpy.context.object.data.materials.append(white)
+elif kind=="data_showcase":
+    cube("Data Floor",(0,0,-0.25),(18,14,0.5),dark)
+    for i,h in enumerate([2.2,3.8,2.9,5.0,4.1]):
+        x=(i-2)*2.2
+        bar=cube("Animated Data Bar",(x,0,h/2),(1.05,1.05,h),[blue,gold,white][i%3])
+        bar.scale.z=0.02; bar.keyframe_insert(data_path="scale",frame=1)
+        bar.scale.z=1.0; bar.keyframe_insert(data_path="scale",frame=max(2,int({frames}*0.62)))
+        bar.keyframe_insert(data_path="scale",frame={frames})
+        label(str((i+1)*20)+"%",(x-0.48,0.8,h+0.25),0.42,white)
+    for x in range(-8,9,2): cube("Grid Line",(x,0,0.02),(0.025,12,0.025),blue)
+elif kind=="timeline_corridor":
+    cube("Timeline Base",(0,0,-0.25),(20,8,0.5),dark)
+    for i,year in enumerate(["ORIGIN","RISE","TURNING POINT","LEGACY"]):
+        x=(i-1.5)*4.2
+        pillar=cube("Timeline Marker",(x,0,1.7),(0.18,0.18,3.4),blue if i%2==0 else gold)
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=24,ring_count=12,radius=0.42,location=(x,0,3.5))
+        orb=bpy.context.object; orb.data.materials.append(gold if i%2==0 else blue)
+        orb.keyframe_insert(data_path="location",frame=1); orb.location.z=4.15; orb.keyframe_insert(data_path="location",frame={frames})
+        label(year,(x-1.1,1.0,4.35),0.36,white)
+    cube("Timeline Rail",(0,0,0.4),(16,0.12,0.12),gold)
 else:
-    # Desert/ground terrain plane + monument reconstruction blocks
-    bpy.ops.mesh.primitive_plane_add(size=80, location=(0, 0, 0))
-    ground = bpy.context.active_object
-    ground.data.materials.append(make_mat("Terrain", (0.45, 0.36, 0.25), roughness=0.9))
-    bpy.ops.mesh.primitive_cone_add(vertices=4, radius1=5.2, radius2=0.1, depth=6.2, location=(0, 0, 3.1))
-    monument = bpy.context.active_object
-    monument.rotation_euler = (0, 0, math.radians(45))
-    monument.data.materials.append(make_mat("Limestone", (0.72, 0.60, 0.42), roughness=0.72))
+    cube("Desert Ground",(0,0,-0.35),(70,70,0.7),sand)
+    bpy.ops.mesh.primitive_cone_add(vertices=4,radius1=5.0,radius2=0.08,depth=6.4,location=(0,0,3.0))
+    monument=bpy.context.object; monument.name="Monument Reconstruction"; monument.rotation_euler.z=math.radians(45); monument.data.materials.append(sand)
+    for i in range(9):
+        x=-7+(i%3)*2.2; y=4+(i//3)*2.0
+        cube("Ancient Building",(x,y,0.55),(1.7,1.5,1.1),gold if i%2 else sand)
 
-# Key sun light + rim fill
-bpy.ops.object.light_add(type='SUN', location=(12, -10, 16))
-sun = bpy.context.active_object
-sun.data.energy = 3.6
-sun.rotation_euler = (math.radians(52), math.radians(12), math.radians(38))
-
-bpy.ops.object.light_add(type='AREA', location=(-10, 8, 9))
-fill = bpy.context.active_object
-fill.data.energy = 280.0
-fill.data.color = (0.45, 0.68, 1.0)
-
-# Animated tracking camera
-bpy.ops.object.camera_add(location=(13, -15, 7.5))
-cam = bpy.context.active_object
-scene.camera = cam
-bpy.ops.object.empty_add(location=(0, 0, 2.2))
-target = bpy.context.active_object
-track = cam.constraints.new(type='TRACK_TO')
-track.target = target
-track.track_axis = 'TRACK_NEGATIVE_Z'
-track.up_axis = 'UP_Y'
-
-cam.keyframe_insert(data_path="location", frame=1)
-cam.location = (-8.5, -13.5, 4.8)
-cam.keyframe_insert(data_path="location", frame={frames})
-
-bpy.ops.render.render(animation=True)
+# Grounded cinematic lighting and animated tracking camera
+bpy.ops.object.light_add(type='SUN',location=(10,-12,18)); sun=bpy.context.object
+sun.data.energy=2.4; sun.rotation_euler=(math.radians(35),math.radians(-18),math.radians(-28))
+bpy.ops.object.light_add(type='AREA',location=(-8,-5,10)); fill=bpy.context.object
+fill.data.energy=1800; fill.data.shape='DISK'; fill.data.size=10; fill.data.color=(0.34,0.58,1.0)
+bpy.ops.object.camera_add(location=(13,-18,9)); cam=bpy.context.object; scene.camera=cam
+bpy.ops.object.empty_add(location=(0,0,1.4)); target=bpy.context.object
+track=cam.constraints.new(type='TRACK_TO'); track.target=target; track.track_axis='TRACK_NEGATIVE_Z'; track.up_axis='UP_Y'
+cam.keyframe_insert(data_path="location",frame=1); cam.location=(-9,-15,6.2); cam.keyframe_insert(data_path="location",frame={frames})
+for action in bpy.data.actions:
+    for fc in action.fcurves:
+        for kp in fc.keyframe_points: kp.interpolation='BEZIER'
+# Render only missing frames so reruns preserve completed work.
+for frame in range(1,{frames}+1):
+    out={prefix!r}+f"{{frame:05d}}.png"
+    if os.path.exists(out) and os.path.getsize(out)>1024: continue
+    scene.frame_set(frame); scene.render.filepath=out
+    bpy.ops.render.render(write_still=True)
 '''
-
-
-def render_blender_chapter(
-    output_dir: Path,
-    *,
-    scene_type: str = "ancient_monument",
-    frames: int = 120,
-    fps: int = 24,
-    width: int = 1920,
-    height: int = 1080,
-) -> dict[str, Any]:
-    """Run headless Blender rendering when available; return honest status otherwise."""
+def render_blender_chapter(output_dir: Path, *, scene_type: str = "ancient_monument",
+    frames: int = 120, fps: int = 24, width: int = 1920, height: int = 1080) -> dict[str, Any]:
     output_dir.mkdir(parents=True, exist_ok=True)
-    script_path = output_dir / "render_scene.py"
-    script_path.write_text(
-        build_blender_scene_script(
-            output_dir,
-            scene_type=scene_type,
-            frames=frames,
-            fps=fps,
-            width=width,
-            height=height,
-        ),
-        encoding="utf-8",
-    )
-    if not is_blender_available():
-        return {
-            "rendered": False,
-            "engine": "blender_unavailable",
-            "script_path": str(script_path),
-            "reason": "Blender binary is not installed in this environment.",
-        }
-
-    proc = subprocess.run(
-        ["blender", "--background", "--python", str(script_path)],
-        capture_output=True,
-        text=True,
-        check=False,
-        timeout=900,
-    )
-    if proc.returncode != 0:
-        return {
-            "rendered": False,
-            "engine": "blender_failed",
-            "script_path": str(script_path),
-            "reason": proc.stderr[-800:] if proc.stderr else "Blender exited non-zero.",
-        }
-    pngs = sorted(output_dir.glob("frame_*.png"))
-    return {
-        "rendered": len(pngs) >= frames,
-        "engine": "blender_3d",
-        "frame_count": len(pngs),
-        "script_path": str(script_path),
-    }
+    script_path=output_dir/"render_scene.py"
+    script_path.write_text(build_blender_scene_script(output_dir,scene_type=scene_type,frames=frames,fps=fps,width=width,height=height),encoding="utf-8")
+    version=get_blender_version()
+    if not version:
+        return {"rendered":False,"engine":"blender_unavailable","script_path":str(script_path),"reason":"Blender binary unavailable."}
+    proc=subprocess.run(["blender","--background","--python",str(script_path)],capture_output=True,text=True,check=False)
+    if proc.returncode!=0:
+        return {"rendered":False,"engine":"blender_failed","version":version,"script_path":str(script_path),"reason":(proc.stderr or proc.stdout)[-3000:]}
+    expected=[output_dir/f"frame_{i:05d}.png" for i in range(1,frames+1)]
+    missing=[str(p.name) for p in expected if not p.exists() or p.stat().st_size<=1024]
+    if missing:
+        return {"rendered":False,"engine":"blender_incomplete","version":version,"missing_frames":missing[:20],"script_path":str(script_path)}
+    return {"rendered":True,"engine":"blender_3d","version":version,"frames":frames,"script_path":str(script_path)}
