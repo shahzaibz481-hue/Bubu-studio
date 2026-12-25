@@ -611,7 +611,8 @@ def run_autonomous_production(output_base: Path, *, mode: str = "main", target_s
             cm.register_chapter(ChapterManifest(cid, ch["key"].title(), total_frames + 1, total_frames + n_frames, worker="github-cpu"))
             rendered_by_blender = False
             if mode == "main" or (s_idx == 0 or ch["key"] in {"hook", "context"}):
-                if is_blender_available():
+                print(f"[blender] chapter {cid}: available={is_blender_available()} executable={os.environ.get('BLENDER_BIN', '')!r}")
+                if mode == "main" or is_blender_available():
                     category_scene = {
                         "history-civilizations": "ancient_city",
                         "mystery-unsolved": "archaeological_dig",
