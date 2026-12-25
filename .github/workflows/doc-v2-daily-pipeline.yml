@@ -95,13 +95,13 @@ jobs:
               if not Path(short["video_path"]).is_file() or not Path(short["thumbnail_path"]).is_file() or not Path(short["subtitles"]["ur_vtt"]).is_file():
                   raise SystemExit(f"Short assets missing for {short['production_id']}.")
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
-              f.write(f"pid={item['production_id']}\\n")
-              f.write(f"title={item['title']}\\n")
-              f.write(f"mp4={base}\\n")
-              f.write(f"thumb={thumb}\\n")
+              f.write(f"pid={item['production_id']}\n")
+              f.write(f"title={item['title']}\n")
+              f.write(f"mp4={base}\n")
+              f.write(f"thumb={thumb}\n")
               for key, p in zip(("ur_srt","ur_vtt","en_vtt","hi_vtt"), required):
-                  f.write(f"{key}={p}\\n")
-              f.write(f"shorts_dir={shorts_dir}\\n")
+                  f.write(f"{key}={p}\n")
+              f.write(f"shorts_dir={shorts_dir}\n")
           PY
       - name: Create or update review-only GitHub release
         env:
