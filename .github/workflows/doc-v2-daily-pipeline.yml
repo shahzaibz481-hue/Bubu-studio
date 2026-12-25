@@ -3,6 +3,10 @@ on:
   schedule:
     - cron: "0 1 * * *"
   workflow_dispatch:
+  push:
+    branches: [documentary-studio-v2]
+    paths:
+      - "data/doc_v2/trigger-production.flag"
 concurrency:
   group: doc-v2-daily-production
   cancel-in-progress: false
@@ -51,7 +55,12 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: doc-v2-ready-${{ github.run_id }}
-          path: data/doc_v2/runs/
+          path: |
+            data/doc_v2/runs/**/final_1080p.mp4
+            data/doc_v2/runs/**/thumbnail.png
+            data/doc_v2/runs/**/subtitles_*.srt
+            data/doc_v2/runs/**/subtitles_*.vtt
+          if-no-files-found: error
           retention-days: 30
       - name: Prepare review release metadata
         id: review
