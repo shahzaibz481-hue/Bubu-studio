@@ -34,6 +34,8 @@ from documentary_v2.topic_engine import load_topic_history, record_topic_history
 from documentary_v2.weekly_planner import WeeklyPlanner
 
 BRANCH = "documentary-studio-v2"
+RAW = f"https://raw.githubusercontent.com/{S.REPO}/{BRANCH}/"
+SUBS = "data/doc_v2/subtitles"   # small text files; the dashboard player can only load them from here
 DATA = Path("data/doc_v2")
 STAGES = ("research", "script", "fact_check", "storyboard", "voice", "render", "assembly", "quality_check", "hosting", "review")
 CHUNK_FRAMES = 260
@@ -285,7 +287,7 @@ def record_for(prod: dict[str, Any], v: dict[str, Any], r: dict[str, Any], qc: d
     pack, main = prod["pack"], v["mode"] == "main"; pid = prod["production_id"]; ids = {s["id"] for s in r["sources"]}
     return {"production_id": pid if main else f"{pid}-{v['id']}", "main_production_id": pid, "pack_id": pack["id"], "mode": v["mode"], "title": pack["title_en"] if main else r["section"]["title_en"], "title_ur": v["title_ur"], "summary": pack["summary_en"], "language": "Urdu", "category": category, "category_slug": pack["category_slug"],
         "duration_seconds": qc["duration_seconds"], "size_mb": round(r["video"].stat().st_size / 1048576, 2), "output_resolution": S.RESOLUTION[v["mode"]], "native_resolution": S.RESOLUTION[v["mode"]], "fps": v["fps"], "render_engine": qc["render_engine"], "render_evidence": {"software": f"Blender {r['render'][0].get('blender')}", "frames": v["frames"], "machine_minutes": round(sum(m["seconds"] for m in r["render"]) / 60)},
-        "video_path": f"data/doc_v2/runs/{pid}/{r['video'].name}", "video_url": base + r["video"].name, "thumbnail_url": base + r["thumb"].name, "subtitle_urls": {k: f"{base}{v['id']}_{p.name}" for k, p in r["subs"].items()}, "audio": {"engine": ", ".join(v["voice_engines"]), "voice_narrated": True}, "sources": r["sources"], "facts": [f for f in pack["facts"] if ids & set(f["sources"])],
+        "video_path": f"data/doc_v2/runs/{pid}/{r['video'].name}", "video_url": base + r["video"].name, "thumbnail_url": base + r["thumb"].name, "subtitle_urls": {k: f"{RAW}{SUBS}/{pid}/{v['id']}_{p.name}" for k, p in r["subs"].items()}, "audio": {"engine": ", ".join(v["voice_engines"]), "voice_narrated": True}, "sources": r["sources"], "facts": [f for f in pack["facts"] if ids & set(f["sources"])],
         "chapters": [{"start": round(t, 1), "title": n} for t, n in zip(v["chapter_starts"], v["chapter_titles"])] if main else [], "seo": seo, "qc_passed": qc["qc_passed"], "qc": qc, "script_origin": pack.get("origin", "local_model"), **{k: pack.get(k) for k in ("series_topic_id", "episode_id", "part_number", "total_parts")}}
 
 
@@ -305,6 +307,9 @@ def cmd_finish(a: argparse.Namespace) -> int:
     except Exception as exc:
         with_state(lambda e=exc, s=stage: set_stage(pid, s, "failed", error=e), f"doc-v2: {stage} failed {pid}"); raise
     def deliver() -> None:
+        folder = Path(SUBS) / pid; folder.mkdir(parents=True, exist_ok=True)
+        for x in records:
+            for u in x["subtitle_urls"].values(): name = u.rsplit("/", 1)[1]; shutil.copy(work / "out" / name.split("_")[0] / name, folder / name)
         mgr = ApprovalManager(DATA / "review_queue.json"); have = {x["production_id"] for x in load(DATA / "review_queue.json", [])}
         for x in records:
             if x["production_id"] not in have: mgr.submit_for_review(x)

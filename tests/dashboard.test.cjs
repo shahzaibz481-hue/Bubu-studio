@@ -1,0 +1,63 @@
+/* Uses the dashboard in a real browser.
+   node tests/dashboard.test.cjs            local page with a fixed test queue
+   LIVE=https://... node tests/dashboard.test.cjs   the live page with the real queue (no decision is sent) */
+const fs = require("fs"), path = require("path"), assert = require("assert"), { spawnSync } = require("child_process");
+const { chromium, devices } = require(process.env.NODE_PATH && process.env.LIVE ? "playwright-core" : "playwright");
+const LIVE = process.env.LIVE, ROOT = path.join(__dirname, ".."), OUT = "/tmp/dash", BASE = LIVE || "https://studio.test/studio-v2/";
+const HASH = "872823bdba34049ce52c8bc68e5b03addddf2e965a0c62a900ff15721429b9e0";
+fs.mkdirSync(OUT, { recursive: true });
+const item = (id, mode, status, extra = {}) => ({ production_id: id, mode, status, title: `Title ${id}`, title_ur: "موہن جو دڑو", category: mode === "main" ? "History & Civilizations" : "Science & Universe", language: "Urdu", duration_seconds: mode === "main" ? 210 : 40, size_mb: 50, output_resolution: mode === "main" ? "1920x1080" : "1080x1920", render_engine: "blender_3d", video_url: "https://media.test/v.mp4", thumbnail_url: "https://media.test/t.png", subtitle_urls: { en_vtt: "https://raw.githubusercontent.com/x.vtt" }, qc_passed: true, qc: { qc_passed: true, cinematic_3d_verified: true, data_graphics_present: true, checks: [{ name: "a_check", passed: true, severity: "error", detail: "fine" }] }, sources: [{ title: "S1", url: "https://a.test" }, { title: "S2", url: "https://b.test" }], facts: [{ claim: "<img src=x onerror=window.hacked=1>", status: "estimate" }], seo: { youtube: { title: "T", description: "D #tag" } }, submitted_at: "2026-12-25T10:00:00Z", decision_history: [], ...extra });
+let queue = [item("m1", "main", "ready_for_review"), item("s1", "short", "ready_for_review"), item("m2", "main", "ready_for_review", { duration_seconds: 241 }), item("m3", "main", "approved"), item("s2", "short", "rejected"), item("m4", "main", "revision_requested"), item("m5", "main", "qc_failed", { qc_passed: false })];
+const prod = [{ production_id: "p", title: "Being made", status: "running", started_at: "2026-12-25T10:00:00Z", updated_at: "2026-12-25T10:00:00Z", stages: { research: { status: "done" }, render: { status: "running" } } }];
+let passed = 0; const ok = (name, v) => { assert(v, name); passed++; console.log("ok -", name); };
+
+async function session(browser, opts) {
+  const ctx = await browser.newContext(opts), page = await ctx.newPage(); page.setDefaultTimeout(LIVE ? 30000 : 6000); const errors = [], opened = []; page.on("pageerror", e => errors.push(e.message));
+  if (!LIVE) await ctx.route("**/*", r => { const u = r.request().url();
+    if (u.startsWith("https://studio.test")) return r.fulfill({ contentType: "text/html", body: fs.readFileSync(path.join(ROOT, "docs/studio-v2/index.html")) });
+    if (u.includes("review_queue.json")) return r.fulfill({ json: queue, headers: { "access-control-allow-origin": "*" } });
+    if (u.includes("production_status.json")) return r.fulfill({ json: prod, headers: { "access-control-allow-origin": "*" } });
+    if (u.includes("api.github.com")) return r.fulfill({ body: "a".repeat(40), headers: { "access-control-allow-origin": "*" } });
+    if (u.endsWith(".mp4")) return r.fulfill({ path: `${OUT}/v.webm`, contentType: "video/webm" });
+    if (u.endsWith(".vtt")) return r.fulfill({ body: "WEBVTT\n\n00:00.000 --> 00:01.000\nHi\n", headers: { "access-control-allow-origin": "*" } });
+    if (u.startsWith("https://github.com")) { opened.push(u); return r.fulfill({ contentType: "text/html", body: "github" }); }
+    return r.abort(); });
+  return { ctx, page, errors, opened };
+}
+const plays = async (page, card) => { await card.locator("[data-play]").click(); const v = card.locator("video"); await v.waitFor(); await page.waitForFunction(() => { const v = document.querySelector("video"); return v && v.currentTime > .3 && v.videoWidth > 0; }, null, { timeout: 45000 }); return v.evaluate(x => [x.videoWidth, x.videoHeight]); };
+const tab = (page, k) => page.click(`#tb [data-go=${k}]`), ids = page => page.$$eval("[data-card]", x => x.map(e => e.dataset.card));
+const fits = page => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
+
+(async () => {
+  if (!LIVE) assert.equal(spawnSync("ffmpeg", ["-v", "error", "-y", "-f", "lavfi", "-i", "testsrc=s=320x180:d=3", "-c:v", "libvpx", `${OUT}/v.webm`]).status, 0);
+  const browser = await chromium.launch(LIVE ? { channel: "chrome", args: ["--autoplay-policy=no-user-gesture-required"] } : {});
+  { // login
+    const { ctx, page, errors } = await session(browser, { viewport: { width: 1280, height: 900 } }); await page.goto(BASE);
+    ok("signed-out visitors see only the login", await page.isVisible("#lv") && !(await page.isVisible("#av")));
+    await page.fill("#pw", "wrong"); await page.click("#lb"); await page.waitForFunction(() => document.getElementById("le").textContent); ok("a wrong passphrase is refused", !(await page.isVisible("#av")));
+    await page.fill("#pw", "bubu-preview"); await page.click("#lb"); await page.waitForSelector("#av:not([hidden])"); ok("the studio passphrase still works", true);
+    await page.click("#lo"); ok("signing out returns to the login", await page.isVisible("#lv")); ok("no script errors at login", !errors.length); await ctx.close(); }
+  for (const [name, opts] of [["desktop", { viewport: { width: 1280, height: 900 } }], ["android", devices["Pixel 7"]]]) {
+    const { ctx, page, errors, opened } = await session(browser, opts); await ctx.addInitScript(h => localStorage.setItem("bt-auth", h), HASH); await page.goto(BASE);
+    await page.waitForSelector(".nums"); ok(`${name}: the main studio login opens the dashboard`, await page.isVisible("#av"));
+    ok(`${name}: all eight sections`, (await page.$$eval("#tb .tab", x => x.length)) === 8); ok(`${name}: overview fits the screen`, await fits(page)); await page.screenshot({ path: `${OUT}/${name}-overview.png` });
+    if (LIVE) {
+      const live = await page.evaluate(() => Q.length); ok(`${name}: the real queue loads (${live} records)`, live > 0); await tab(page, "status"); ok(`${name}: production status shows`, (await page.$$(".steps")).length > 0);
+      for (const k of ["main", "shorts"]) { await tab(page, k); await page.screenshot({ path: `${OUT}/${name}-${k}.png` }); const c = page.locator("[data-card]").first(); if (await c.count()) { const [w, h] = await plays(page, c); ok(`${name}: a real ${k} video plays (${w}x${h})`, k === "main" ? w === 1920 && h === 1080 : w === 1080 && h === 1920); ok(`${name}: ${k} subtitles load`, await page.waitForFunction(() => document.querySelectorAll("video track").length === 2, null, { timeout: 15000 }).then(() => true)); } else if (process.env.REQUIRE_VIDEOS) assert.fail(`no ${k} video`); }
+      await page.reload(); await page.waitForSelector("[data-go]"); ok(`${name}: refresh keeps working`, await page.isVisible("#av"));
+    } else {
+      for (const [k, want] of Object.entries({ main: "m1,m2,m3,m4", shorts: "s1,s2", pending: "m1,m2,s1", approved: "m3", rejected: "s2", revision: "m4" })) { await tab(page, k); assert.equal((await ids(page)).sort().join(), want, k); } ok(`${name}: every section shows the right videos`, true);
+      await tab(page, "pending"); ok(`${name}: review cards fit the screen`, await fits(page)); await page.screenshot({ path: `${OUT}/${name}-pending.png`, fullPage: true });
+      await page.fill("#fq", "s1"); ok(`${name}: search filters`, (await ids(page)).join() === "s1"); await page.fill("#fq", ""); await page.selectOption("#fc", "Science & Universe"); ok(`${name}: category filters`, (await ids(page)).join() === "s1"); await page.selectOption("#fc", "");
+      const card = id => page.locator(`[data-card=${id}]`); await plays(page, card("m1")); ok(`${name}: preview plays`, true);
+      ok(`${name}: a 241 second video cannot be approved`, await card("m2").locator("[data-act=approve]").isDisabled() && /Length/.test(await card("m2").innerText())); ok(`${name}: text from data is never run as code`, !(await page.evaluate(() => window.hacked)));
+      for (const [id, act, note] of [["m1", "approve", ""], ["s1", "revision", "Slower voice"]]) {
+        await card(id).locator(`[data-act=${act}]`).click(); ok(`${name}: ${act} asks for confirmation`, await page.isVisible("#dg")); if (act === "revision") { await page.click("#dy"); ok(`${name}: a revision needs a note`, await page.isVisible("#dg")); await page.fill("#dn", note); }
+        const [pop] = await Promise.all([ctx.waitForEvent("page"), page.click("#dy")]); await pop.waitForLoadState(); const u = new URL(opened.at(-1)), d = JSON.parse(u.searchParams.get("value")); await pop.close();
+        ok(`${name}: ${act} opens the right confirmation`, u.pathname.endsWith("/new/documentary-studio-v2/data/doc_v2/decisions/inbox") && d.video === id && d.decision === act && d.note === note && /^[\w.-]+\.json$/.test(u.searchParams.get("filename"))); ok(`${name}: ${act} shows as waiting`, /Waiting for your confirmation/.test(await card(id).innerText())); }
+      const before = queue; queue = queue.map(i => i.production_id === "m1" ? { ...i, status: "approved", decision_history: [{ action: "approve", timestamp: "2026-12-25T11:00:00Z" }] } : i); await page.evaluate(() => load()); await tab(page, "approved"); ok(`${name}: the recorded decision moves the video to Approved`, (await ids(page)).includes("m1"));
+      await page.reload(); await page.waitForSelector("[data-card]"); ok(`${name}: the decision is still there after a refresh`, (await ids(page)).includes("m1")); queue = before; await tab(page, "status"); await page.screenshot({ path: `${OUT}/${name}-status.png` });
+    }
+    ok(`${name}: no script errors`, !errors.length || !console.log(errors)); await ctx.close(); }
+  await browser.close(); console.log(`${passed} dashboard checks passed`);
+})().catch(e => { console.error("FAILED:", e.message); process.exit(1); });

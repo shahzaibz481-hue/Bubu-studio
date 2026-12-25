@@ -1,194 +1,143 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Documentary Studio V2 | Bubu Studio</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101418">
+<title>Documentary Studio</title>
 <style>
-:root{color-scheme:dark;--bg:#07101d;--panel:#101d30;--panel2:#172740;--line:#29415e;--text:#edf4ff;--muted:#a6b8ce;--blue:#51b7f4;--green:#45d6a1;--amber:#f5c76a;--red:#ff7d83}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 90% -10%,#193c61 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.5 system-ui,Segoe UI,Arial,sans-serif}
-a{color:var(--blue)}button{font:inherit}.wrap{max-width:1200px;margin:auto;padding:20px}
-header,.panel,.video-card{background:var(--panel);border:1px solid var(--line);border-radius:16px}
-header{padding:18px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:16px}
-h1{font-size:1.35rem;margin:0}h2{font-size:1.08rem;margin:0 0 12px}h3{font-size:1rem;margin:0 0 8px}
-.muted{color:var(--muted)}.small{font-size:.83rem}.pill{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:3px 9px;font-size:.75rem;color:var(--muted);margin-right:5px}
-.pill.good{border-color:var(--green);color:var(--green)}.pill.warn{border-color:var(--amber);color:var(--amber)}.pill.bad{border-color:var(--red);color:var(--red)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:14px 0}
-.panel{padding:16px}.metric{font-size:1.55rem;font-weight:750}.tabs{display:flex;gap:8px;overflow:auto;margin:16px 0}
-.tab,.btn{border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--text);padding:9px 13px;cursor:pointer;text-decoration:none;display:inline-block}
-.tab.active{border-color:var(--blue);color:var(--blue)}.btn.primary{background:#125c8d;border-color:#237db3}.btn.reject{border-color:var(--red);color:var(--red)}.btn.revise{border-color:var(--amber);color:var(--amber)}
-.btn:disabled{opacity:.45;cursor:not-allowed}
-input{width:100%;padding:10px 12px;background:#081525;color:var(--text);border:1px solid var(--line);border-radius:10px;margin:8px 0}
-.cards{display:grid;gap:14px}.video-card{padding:16px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(260px,1fr);gap:16px}
-video{width:100%;background:#000;border-radius:10px;max-height:390px}.thumb{width:100%;border-radius:10px;max-height:240px;object-fit:cover;background:#000}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.details{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:9px;margin-top:12px}
-.detail{padding:9px;background:var(--panel2);border-radius:9px}.detail b{display:block;font-size:.75rem;color:var(--muted);font-weight:500}.detail span{overflow-wrap:anywhere}
-.qc-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:6px;margin-top:10px}.qc{font-size:.8rem;padding:6px 8px;border-radius:7px;background:var(--panel2)}.qc.pass{border-left:3px solid var(--green)}.qc.fail{border-left:3px solid var(--red)}
-.hidden{display:none!important}.empty{padding:28px;text-align:center;border:1px dashed var(--line);border-radius:14px;color:var(--muted)}
-@media(max-width:760px){.video-card{grid-template-columns:1fr}.wrap{padding:12px}header{align-items:flex-start}}
+:root{--bg:#101418;--sf:#181e24;--sf2:#212931;--bd:#313b45;--tx:#eef1f3;--mu:#a3afb9;--ac:#f0b95a;--on:#231803;--ok:#6ed3a0;--wa:#f0b95a;--ba:#ff9b8e}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--tx);min-height:100vh}
+[hidden]{display:none!important}a{color:var(--ac)}h1,h2,h3,p{margin:0}button,a.btn{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.ct{max-width:1180px;margin:0 auto;padding:0 16px 64px}header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 0}header h1{font-size:1.15rem}header div{display:flex;gap:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--bd);background:var(--sf2);color:var(--tx);font-weight:600;text-decoration:none}.btn.pr{background:var(--ac);border-color:var(--ac);color:var(--on)}.btn.ba{color:var(--ba)}.btn[disabled]{opacity:.45;cursor:not-allowed}
+.tabs{display:flex;gap:4px;overflow-x:auto;position:sticky;top:0;background:var(--bg);z-index:5;padding:8px 0;border-bottom:1px solid var(--bd);margin-bottom:20px;scrollbar-width:thin}.tab{white-space:nowrap;min-height:44px;padding:8px 12px;border:0;border-radius:10px;background:none;color:var(--mu);font-weight:600}.tab[aria-selected=true]{background:var(--sf2);color:var(--tx)}.tab b{margin-left:6px;color:var(--ac);font-variant-numeric:tabular-nums}
+.box{background:var(--sf);border:1px solid var(--bd);border-radius:14px;padding:18px}.mu{color:var(--mu)}.sm{font-size:.9rem}.st{display:grid;gap:18px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.nums button{text-align:left;color:inherit}.nums strong{display:block;font-size:2rem;line-height:1.1;font-variant-numeric:tabular-nums}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px;align-items:start}.card{padding:0;overflow:hidden}.card .in{padding:16px;display:grid;gap:12px}
+.fr{position:relative;background:#000;aspect-ratio:16/9}.fr.v{aspect-ratio:9/12}.fr video,.fr img{width:100%;height:100%;object-fit:contain;display:block}.play{position:absolute;inset:0;width:100%;border:0;background:rgba(0,0,0,.18);display:grid;place-items:center}.play span{background:var(--ac);color:var(--on);border-radius:99px;padding:12px 22px;font-weight:700}
+.ur{font-family:"Noto Nastaliq Urdu","Jameel Noori Nastaleeq","Noto Naskh Arabic",serif;font-size:1.2rem;line-height:2;direction:rtl;text-align:right}.card h3{font-size:1.05rem;line-height:1.35}
+dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0;font-size:.92rem}dt{color:var(--mu)}dd{margin:0;overflow-wrap:anywhere}.ok{color:var(--ok)}.wa{color:var(--wa)}.bad{color:var(--ba)}
+details{border-top:1px solid var(--bd);padding-top:10px}summary{cursor:pointer;min-height:32px;font-weight:600}details ul{margin:8px 0;padding-left:20px;font-size:.92rem}details li{margin:4px 0;overflow-wrap:anywhere}.seo{font-size:.92rem;white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0 12px}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}.acts .pr{grid-column:1/-1}.wait{border:1px solid var(--ac);border-radius:10px;padding:12px}
+.fl{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}.fl input,.fl select,.in1,textarea{font:inherit;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--bd);background:var(--sf);color:var(--tx)}.fl input{flex:1 1 220px;min-width:0}textarea,.in1{width:100%}
+.steps{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:6px}.steps li{display:grid;grid-template-columns:1.6em 1fr;gap:4px}
+dialog{border:1px solid var(--bd);border-radius:16px;background:var(--sf);color:var(--tx);padding:22px;width:min(92vw,480px)}dialog::backdrop{background:rgba(0,0,0,.65)}dialog form{display:grid;gap:14px}
+.lw{min-height:100vh;display:grid;place-items:center;padding:16px}.lc{width:100%;max-width:400px;display:grid;gap:12px}
 </style>
 </head>
 <body>
-<div class="wrap">
-<header>
- <div><h1>Documentary Studio V2</h1><div class="muted small">Production, quality control and owner review. Publishing is disabled.</div></div>
- <div><span class="pill good">Approval only</span><a class="btn" href="../">Studio Home</a></div>
-</header>
-<div id="authNotice" class="panel hidden">
- <h2>Studio login required</h2><p class="muted">Open the main Bubu Studio dashboard and sign in first. This page uses the existing studio login session.</p>
- <a class="btn primary" href="../">Open Studio Login</a>
-</div>
-<main id="app" class="hidden">
- <div class="grid">
-  <div class="panel"><div class="muted small">Production records</div><div class="metric" id="countAll">—</div></div>
-  <div class="panel"><div class="muted small">Eligible for approval</div><div class="metric" id="countReady">—</div></div>
-  <div class="panel"><div class="muted small">Needs correction / blocked</div><div class="metric" id="countBlocked">—</div></div>
-  <div class="panel"><div class="muted small">Last queue refresh</div><div class="metric" style="font-size:1rem" id="refreshed">—</div></div>
- </div>
- <div class="panel">
-  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
-   <div><h2>Production review queue</h2><div class="muted small">Actual records from the V2 production queue. A QC pass flag alone is not sufficient.</div></div>
-   <div class="actions" style="margin:0"><button class="btn" id="refresh">Refresh Queue</button><a class="btn" href="https://github.com/shahzaibz481-hue/Bubu-studio/actions/workflows/doc-v2-daily-pipeline.yml" target="_blank" rel="noopener">Production Workflow</a></div>
-  </div>
-  <input id="search" placeholder="Search documentary title, topic or status">
-  <div class="tabs">
-   <button class="tab active" data-filter="all">All videos</button>
-   <button class="tab" data-filter="ready">Approval eligible</button>
-   <button class="tab" data-filter="shorts">Shorts</button>
-   <button class="tab" data-filter="blocked">Blocked / needs correction</button>
-   <button class="tab" data-filter="approved">Approved</button>
-  </div>
-  <div id="queue" class="cards"><div class="empty">Loading production queue…</div></div>
- </div>
- <div class="panel" style="margin-top:14px">
-  <h2>Weekly content production targets</h2>
-  <div class="details">
-   <div class="detail"><b>YouTube main documentaries</b><span>3 per week</span></div>
-   <div class="detail"><b>YouTube Shorts</b><span>14 per week • 30–60 seconds • vertical</span></div>
-   <div class="detail"><b>TikTok content</b><span>8 per day • 56 per week • 3-hour spacing cadence</span></div>
-   <div class="detail"><b>Instagram / Facebook</b><span>Preserve existing configured quantities and platform-specific SEO.</span></div>
-  </div>
-  <p class="muted small">These are production targets only. This dashboard does not publish, upload, or schedule content.</p>
- </div>
- <div class="panel" style="margin-top:14px">
-  <h2>Production standards</h2>
-  <div class="details">
-   <div class="detail"><b>Main documentary</b><span>3–4 minutes per part • 1920×1080 • 24 FPS</span></div>
-   <div class="detail"><b>Visual engine</b><span>Blender 3D required for every main chapter</span></div>
-   <div class="detail"><b>Data graphics</b><span>Animated data, maps, charts or timelines required</span></div>
-   <div class="detail"><b>Audio & subtitles</b><span>Urdu narration, music, Urdu/English/Hindi subtitles</span></div>
-   <div class="detail"><b>File size</b><span>100 MB maximum</span></div>
-   <div class="detail"><b>Publishing</b><span>Disabled. Approval never uploads or schedules.</span></div>
-  </div>
- </div>
+<section id="lv" class="lw"><div class="box lc">
+<h2>Bubu Studio 2.0</h2>
+<p class="mu sm">Sign in at the <a href="../">main studio</a>, or use the studio passphrase here.</p>
+<input id="pw" class="in1" type="password" placeholder="Studio passphrase" aria-label="Studio passphrase" autocomplete="current-password">
+<button id="lb" class="btn pr">Sign In</button>
+<p id="le" class="bad sm" role="alert"></p>
+<p class="mu sm">Preview passphrase: <code>bubu-preview</code> (SHA-256 verified)</p>
+</div></section>
+<main id="av" class="ct" hidden>
+<header><h1>Documentary Studio</h1><div><a class="btn" href="../">Cartoon Studio</a><button id="lo" class="btn">Sign Out</button></div></header>
+<nav class="tabs" id="tb" role="tablist" aria-label="Sections"></nav>
+<p id="err" class="box bad" role="alert" hidden></p>
+<div id="pn" aria-live="polite"></div>
 </main>
-</div>
+<dialog id="dg"><form method="dialog"><h2 id="dt"></h2><p id="dx"></p><label id="dnl" class="st" style="gap:6px"><span id="dnt"></span><textarea id="dn" rows="3" maxlength="1200"></textarea></label><p class="mu sm">GitHub opens to confirm that you are the owner. Tap the green <strong>Commit changes</strong> button there, then return to this page.</p><div class="acts"><button class="btn" value="no">Cancel</button><button id="dy" class="btn" type="button"></button></div></form></dialog>
 <script>
-(() => {
- "use strict";
- const OWNER="shahzaibz481-hue", REPO="Bubu-studio", BRANCH="documentary-studio-v2";
- const QUEUE_URL="https://raw.githubusercontent.com/"+OWNER+"/"+REPO+"/"+BRANCH+"/data/doc_v2/review_queue.json";
- const AUTH_HASH="872823bdba34049ce52c8bc68e5b03addddf2e965a0c62a900ff15721429b9e0";
- const auth=(()=>{try{return localStorage.getItem("bt-auth")===AUTH_HASH||sessionStorage.getItem("bt-auth")===AUTH_HASH}catch(e){return false}})();
- const app=document.getElementById("app"), notice=document.getElementById("authNotice");
- if(!auth){notice.classList.remove("hidden");return}
- app.classList.remove("hidden");
- let rows=[], filter="all";
- const el=id=>document.getElementById(id);
- const safe=(v, fallback="Not provided")=>v===undefined||v===null||v===""?fallback:String(v);
- const duration=v=>{const n=Number(v||0);return Math.floor(n/60)+"m "+Math.round(n%60)+"s"};
- const isEligible=x=>{
-  const qc=x.qc||{}, d=Number(x.duration_seconds||0);
-  const common=x.status==="ready_for_review" && x.qc_passed===true &&
-   x.render_engine==="blender_3d" && !!x.video_url && Number(x.size_mb||0)<=100;
-  if(x.mode==="short") return common && d>=30 && d<=60 && x.output_resolution==="1080x1920";
-  return common && d>=180 && d<=240 && qc.cinematic_3d_verified===true && qc.data_graphics_present===true;
- };
- function node(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n}
- function link(url,label){const a=node("a","",label);a.href=url;a.target="_blank";a.rel="noopener";return a}
- function issueAction(action,item){
-  const title=action+" | "+item.production_id;
-  const body="Documentary Studio V2 owner decision.\nProduction ID: "+item.production_id+"\nTitle: "+safe(item.title)+"\n\n"+(action==="REVISION"?"Please correct the failed or incomplete QC requirements and resubmit the video.":"Owner review decision. Publishing remains disabled.");
-  const url="https://github.com/"+OWNER+"/"+REPO+"/issues/new?title="+encodeURIComponent(title)+"&body="+encodeURIComponent(body);
-  window.open(url,"_blank","noopener");
- }
- function makeCard(item){
-  const card=node("article","video-card"), left=node("div"), right=node("div");
-  const title=node("h3","",safe(item.title,"Untitled documentary"));left.appendChild(title);
-  const eligible=isEligible(item), status=node("span","pill "+(eligible?"good":item.status==="approved"?"good":"warn"),eligible?"QC eligible":safe(item.status,"Unknown status"));
-  left.appendChild(status);
-  left.appendChild(node("span","pill",item.mode==="short"?"Short 9:16":"Main documentary"));
-  left.appendChild(node("span","pill",safe(item.category)));
-  left.appendChild(node("span","pill",duration(item.duration_seconds)));
-  if(item.video_url){
-   const v=node("video");v.controls=true;v.preload="metadata";v.src=item.video_url;v.setAttribute("playsinline","");left.appendChild(v);
-  } else if(item.thumbnail_url){const im=node("img","thumb");im.src=item.thumbnail_url;im.alt="Documentary thumbnail";left.appendChild(im)}
-  else left.appendChild(node("div","empty","No hosted MP4 preview is attached to this record."));
-  const details=node("div","details");
-  const fields=[
-   ["Production ID",item.production_id],["Duration",duration(item.duration_seconds)],
-   ["Resolution",item.output_resolution||item.native_resolution||"Unknown"],
-   ["Frame rate",item.fps?item.fps+" FPS":"Unknown"],["Renderer",item.render_engine||item.qc?.render_engine||"Not recorded"],
-   ["File size",item.size_mb?Number(item.size_mb).toFixed(2)+" MB":"Not recorded"]
-  ];
-  for(const [k,v] of fields){const d=node("div","detail");d.appendChild(node("b","",k));d.appendChild(node("span","",safe(v)));details.appendChild(d)}
-  left.appendChild(details);
-  const qcTitle=node("h3","","Quality control");right.appendChild(qcTitle);
-  const checks=(item.qc&&Array.isArray(item.qc.checks))?item.qc.checks:[];
-  const qcl=node("div","qc-list");
-  for(const c of checks){qcl.appendChild(node("div","qc "+(c.passed?"pass":"fail"),(c.passed?"PASS · ":"FAIL · ")+safe(c.name)+": "+safe(c.detail,"")))}
-  if(!checks.length)qcl.appendChild(node("div","qc fail","No detailed QC report is stored."));
-  right.appendChild(qcl);
-  const srcTitle=node("h3","","Research sources");srcTitle.style.marginTop="14px";right.appendChild(srcTitle);
-  const srcs=Array.isArray(item.sources)?item.sources:[];
-  if(srcs.length){for(const s of srcs){const p=node("p","small");p.appendChild(link(s.url,s.title||s.url));right.appendChild(p)}}else right.appendChild(node("p","muted small","No source references attached."));
-  const seoTitle=node("h3","","SEO metadata");seoTitle.style.marginTop="14px";right.appendChild(seoTitle);
-  const seo=item.seo||{};
-  const yt=seo.youtube||{};
-  right.appendChild(node("p","small", "YouTube: "+safe(yt.title)));
-  right.appendChild(node("p","small", "Description: "+safe(yt.description,"Not provided").slice(0,280)));
-  const subUrls=item.subtitle_urls||{};
-  const subLine=node("p","small","Subtitles: ");
-  for(const [key,label] of [["ur_srt","Urdu SRT"],["ur_vtt","Urdu VTT"],["en_vtt","English VTT"],["hi_vtt","Hindi VTT"]])if(subUrls[key]){subLine.appendChild(link(subUrls[key],label));subLine.appendChild(document.createTextNode(" · "))}
-  right.appendChild(subLine);
-  const note=node("p","small "+(eligible?"":"muted"),eligible?"All required approval gates are satisfied.":"Approval is blocked until 3–4 minute duration, genuine 3D, data graphics, hosted preview and QC requirements pass.");
-  right.appendChild(note);
-  const actions=node("div","actions");
-  if(item.status==="ready_for_review"){
-   const approve=node("button","btn primary","Approve");approve.disabled=!eligible;approve.title=eligible?"Submit owner approval":"Blocked by strict QC";approve.onclick=()=>issueAction("APPROVE",item);actions.appendChild(approve);
-   const revision=node("button","btn revise","Request Revision");revision.onclick=()=>issueAction("REVISION",item);actions.appendChild(revision);
-   const reject=node("button","btn reject","Reject");reject.onclick=()=>issueAction("REJECT",item);actions.appendChild(reject);
-  }
-  if(item.video_url)actions.appendChild(link(item.video_url,"Open MP4"));
-  if(item.thumbnail_url)actions.appendChild(link(item.thumbnail_url,"Open thumbnail"));
-  right.appendChild(actions);
-  card.append(left,right);return card;
- }
- function render(){
-  const q=(el("search").value||"").toLowerCase();
-  const filtered=rows.filter(x=>{
-   const ok=filter==="all"||(filter==="ready"&&isEligible(x))||(filter==="shorts"&&x.mode==="short")||(filter==="blocked"&&["ready_for_review","qc_failed"].includes(x.status)&&!isEligible(x))||(filter==="approved"&&x.status==="approved");
-   return ok&&(safe(x.title,"")+" "+safe(x.category,"")+" "+safe(x.status,"")).toLowerCase().includes(q);
-  });
-  const root=el("queue");root.replaceChildren();
-  if(!filtered.length){root.appendChild(node("div","empty","No videos match this filter. No video will be presented as approval-ready unless strict QC passes."));return}
-  for(const item of filtered)root.appendChild(makeCard(item));
- }
- async function load(){
-  el("queue").replaceChildren(node("div","empty","Loading the real V2 review queue…"));
-  try{
-   const r=await fetch(QUEUE_URL+"?t="+Date.now(),{cache:"no-store"});
-   if(!r.ok)throw new Error("Queue fetch failed: HTTP "+r.status);
-   const data=await r.json();if(!Array.isArray(data))throw new Error("Review queue format is invalid.");
-   rows=data;el("countAll").textContent=rows.length;
-   el("countReady").textContent=rows.filter(isEligible).length;
-   el("countBlocked").textContent=rows.filter(x=>["ready_for_review","qc_failed"].includes(x.status)&&!isEligible(x)).length;
-   el("refreshed").textContent=new Date().toLocaleTimeString();
-   render();
-  }catch(e){el("queue").replaceChildren(node("div","empty","Could not load the production queue: "+e.message))}
- }
- el("refresh").onclick=load;el("search").oninput=render;
- document.querySelectorAll("[data-filter]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-filter]").forEach(x=>x.classList.remove("active"));b.classList.add("active");filter=b.dataset.filter;render()});
- load();
-})();
+"use strict";
+/* Login: same two checks as before, unchanged. */
+const BT_AUTH_HASH="872823bdba34049ce52c8bc68e5b03addddf2e965a0c62a900ff15721429b9e0",H="4c5ac5842276feea46acc52f35d06e2155419f32a002a7c0824eba96446538bd";
+function isParentAuthenticated(){try{return localStorage.getItem("bt-auth")===BT_AUTH_HASH||sessionStorage.getItem("bt-auth")===BT_AUTH_HASH}catch(e){return false}}
+async function sha(x){return Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(x)))).map(b=>b.toString(16).padStart(2,"0")).join("")}
+
+const OWNER="shahzaibz481-hue",REPO="Bubu-studio",BRANCH="documentary-studio-v2",RAW=`https://raw.githubusercontent.com/${OWNER}/${REPO}/`,DATA="data/doc_v2/";
+/* RULES-START: mirrors documentary_v2/standards.py; the test suite compares both on the same cases. */
+const RES={main:"1920x1080",short:"1080x1920"},LEN={main:[180,240],short:[30,60]};
+function blockingReasons(i){
+  const qc=i.qc||{},m=i.mode||"main",out=[],s=Number(i.duration_seconds)||0,mb=Number(i.size_mb)||0;
+  if(!RES[m])return["unknown_type"];
+  if(i.status!=="ready_for_review")out.push("not_awaiting_review");
+  if(i.is_test_only)out.push("test_only");
+  if(i.qc_passed!==true||qc.qc_passed!==true)out.push("qc_failed");
+  if((qc.checks||[]).some(c=>!c.passed&&(c.severity||"error")==="error"))out.push("qc_check_failed");
+  if(i.render_engine!=="blender_3d")out.push("not_blender_3d");
+  if(!String(i.video_url||"").startsWith("https://"))out.push("no_video_url");
+  if(!(mb>0&&mb<=100))out.push("file_size");
+  if(!(s>=LEN[m][0]&&s<=LEN[m][1]))out.push("duration");
+  if(i.output_resolution!==RES[m])out.push("resolution");
+  if(qc.cinematic_3d_verified!==true)out.push("3d_not_verified");
+  if(m==="main"&&qc.data_graphics_present!==true)out.push("no_data_graphics");
+  if((i.sources||[]).filter(x=>String(x.url||"").startsWith("https://")).length<(m==="main"?2:1))out.push("sources_missing");
+  return out}
+/* RULES-END */
+const WHY={unknown_type:"Unknown video type",not_awaiting_review:"Not waiting for review",test_only:"Test video",qc_failed:"Quality check failed",qc_check_failed:"One quality check failed",not_blender_3d:"Not made in Blender 3D",no_video_url:"Video file is missing",file_size:"File size is outside the limit",duration:"Length is outside the rule",resolution:"Wrong picture size","3d_not_verified":"3D rendering not verified",no_data_graphics:"No map, chart or timeline",sources_missing:"Sources are missing"};
+const TABS=[["overview","Overview"],["main","Main Documentaries"],["shorts","Shorts"],["pending","Pending Review"],["approved","Approved"],["rejected","Rejected"],["revision","Revision Required"],["status","Production Status"]];
+const STAGES={research:"Research",script:"Script",fact_check:"Fact check",storyboard:"Storyboard",voice:"Urdu voice",render:"3D rendering",assembly:"Assembly",quality_check:"Quality check",hosting:"Hosting",review:"Ready for you"};
+const ST={ready_for_review:["Pending review","wa"],approved:["Approved","ok"],rejected:["Rejected","bad"],revision_requested:["Revision required","wa"],qc_failed:["Failed quality check","bad"],superseded:["Replaced by a new version","mu"],published:["Published","ok"]};
+const $=x=>document.getElementById(x);
+let Q=[],P=[],tab=location.hash.slice(1)||"overview",find="",cat="",sort="new",loaded=false,timer=0;
+if(!TABS.some(t=>t[0]===tab))tab="overview";
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const url=u=>/^https:\/\//.test(u||"")?esc(u):"";
+const len=s=>`${Math.floor(s/60)}:${String(Math.round(s%60)).padStart(2,"0")}`;
+const day=d=>d?new Date(d).toLocaleString([],{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"}):"Unknown";
+const kept={get(){try{return JSON.parse(localStorage.getItem("doc-v2-waiting")||"{}")}catch(e){return{}}},set(v){try{localStorage.setItem("doc-v2-waiting",JSON.stringify(v))}catch(e){}}};
+const real=i=>i.render_engine==="blender_3d"&&i.status!=="qc_failed"&&i.status!=="superseded";
+const PICK={main:i=>real(i)&&(i.mode||"main")==="main",shorts:i=>real(i)&&i.mode==="short",pending:i=>i.status==="ready_for_review",approved:i=>i.status==="approved"||i.status==="published",rejected:i=>i.status==="rejected",revision:i=>i.status==="revision_requested"};
+
+async function getJSON(ref,name){const r=await fetch(`${RAW}${ref}/${DATA}${name}?t=${Date.now()}`,{cache:"no-store"});if(r.status===404)return[];if(!r.ok)throw Error(r.status);return r.json()}
+async function load(){
+  let ref=BRANCH;
+  try{const r=await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/commits/${BRANCH}`,{headers:{Accept:"application/vnd.github.sha"},cache:"no-store"});if(r.ok){const t=(await r.text()).trim();if(/^[0-9a-f]{40}$/.test(t))ref=t}}catch(e){}
+  try{const[q,p]=await Promise.all([getJSON(ref,"review_queue.json"),getJSON(ref,"production_status.json")]);const same=loaded&&JSON.stringify([q,p])===JSON.stringify([Q,P]);Q=q;P=p;loaded=true;$("err").hidden=true;settle();if(!same)draw()}
+  catch(e){$("err").textContent="The video list could not be loaded. Check your connection; this page keeps trying.";$("err").hidden=false;if(!loaded)$("pn").innerHTML=""}
+  clearTimeout(timer);timer=setTimeout(load,Object.keys(kept.get()).length?20000:120000)}
+function settle(){const w=kept.get();let ch=false;for(const id in w){const i=Q.find(x=>x.production_id===id);if(!i||(i.decision_history||[]).length>w[id].seen||Date.now()-w[id].at>36e5){delete w[id];ch=true}}if(ch){kept.set(w);draw()}}
+
+function card(i){
+  const v=i.mode==="short",r=blockingReasons(i),s=ST[i.status]||[i.status,"mu"],w=kept.get()[i.production_id],id=esc(i.production_id),open=["ready_for_review","approved","rejected","revision_requested"].includes(i.status),y=(i.seo||{})[v?"youtube_shorts":"youtube"]||{},subs=i.subtitle_urls||{},checks=(i.qc||{}).checks||[],last=(i.decision_history||[]).slice(-1)[0];
+  const act=w?`<div class="wait sm" role="status"><strong>Waiting for your confirmation on GitHub.</strong><br>After you tap Commit changes there, this card updates by itself within about a minute. <button class="btn" data-undo="${id}">I did not confirm it</button></div>`
+   :open?`<div class="acts">${i.status==="ready_for_review"?`<button class="btn pr" data-act="approve" data-id="${id}" ${r.length?"disabled":""}>Approve</button>`:""}${i.status==="revision_requested"?"":`<button class="btn" data-act="revision" data-id="${id}">Request Revision</button>`}${i.status==="rejected"?"":`<button class="btn ba" data-act="reject" data-id="${id}">Reject</button>`}</div>`:"";
+  return`<article class="box card" data-card="${id}"><div class="fr ${v?"v":""}">${url(i.video_url)?`<img src="${url(i.thumbnail_url)}" alt="" loading="lazy"><button class="play" data-play="${id}" aria-label="Play ${esc(i.title)}"><span>▶ Play ${len(i.duration_seconds)}</span></button>`:`<p class="in mu">No video file</p>`}</div><div class="in">
+<div>${i.title_ur?`<p class="ur" lang="ur">${esc(i.title_ur)}</p>`:""}<h3>${esc(i.title)}</h3></div>
+<dl><dt>Status</dt><dd class="${s[1]}">${esc(s[0])}</dd><dt>Quality check</dt><dd class="${i.qc_passed?"ok":"bad"}">${i.qc_passed?`Passed${checks.length?` (${checks.filter(c=>c.passed).length} of ${checks.length} checks)`:""}`:"Failed"}</dd><dt>Type</dt><dd>${v?"Short":"Main documentary"}, ${len(i.duration_seconds)}, ${esc(i.output_resolution||"")}</dd><dt>Language</dt><dd>${esc(i.language||"Urdu")}</dd><dt>Subtitles</dt><dd>${Object.keys(subs).length?"Urdu (on screen), English, Hindi":"Missing"}</dd><dt>Created</dt><dd>${day(i.submitted_at)}</dd></dl>
+${last?`<p class="sm mu">Last decision: ${esc(({approve:"Approved",reject:"Rejected",request_revision:"Revision requested"})[last.action]||last.action)}, ${day(last.timestamp)}${last.notes?`. “${esc(last.notes)}”`:""}</p>`:""}
+${i.status==="ready_for_review"&&r.length?`<p class="bad sm">Cannot be approved: ${r.map(x=>WHY[x]||x).join(", ")}.</p>`:""}${act}
+<details><summary>Sources and facts (${(i.sources||[]).length})</summary><ul>${(i.sources||[]).map(x=>`<li><a href="${url(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a></li>`).join("")}</ul>${(i.facts||[]).length?`<ul>${i.facts.map(f=>`<li>${esc(f.claim)} <span class="${f.status==="established"?"ok":"wa"}">(${esc(f.status)})</span></li>`).join("")}</ul>`:""}</details>
+<details><summary>Title, description and hashtags</summary><p class="seo"><strong>${esc(y.title||"")}</strong>\n\n${esc(y.description||y.caption||"")}</p></details>
+<details><summary>Quality checks and subtitle files</summary><ul>${checks.map(c=>`<li class="${c.passed?"":c.severity==="error"?"bad":"wa"}">${c.passed?"✓":c.severity==="error"?"✕":"!"} ${esc(c.name.replace(/_/g," "))}: <span class="mu">${esc(c.detail)}</span></li>`).join("")}</ul><p class="row sm">${Object.entries(subs).map(([k,u])=>`<a href="${url(u)}" target="_blank" rel="noopener">${esc(k.replace("_"," ").toUpperCase())}</a>`).join("")}</p></details></div></article>`}
+
+const mark={done:"✓",running:"◐",failed:"✕"};
+function production(p,full){const n=Object.keys(STAGES),now=n.find(k=>(p.stages[k]||{}).status==="running"),bad=n.find(k=>(p.stages[k]||{}).status==="failed"),words={completed:["Finished","ok"],failed:["Stopped after repeated failures","bad"],needs_attention:["Partly finished: some videos failed their checks","bad"],running:[bad&&!now?`Will retry: ${STAGES[bad]}`:`In progress${now?`: ${STAGES[now]}`:""}`,"wa"]}[p.status]||[p.status,"mu"];
+  return`<article class="box"><div class="row" style="justify-content:space-between"><h3>${esc(p.title)}</h3><span class="${words[1]}">${esc(words[0])}</span></div>${p.title_ur?`<p class="ur" lang="ur">${esc(p.title_ur)}</p>`:""}<p class="sm mu">Started ${day(p.started_at)}. Last change ${day(p.updated_at)}.</p>${full?`<ol class="steps">${n.map(k=>{const s=p.stages[k]||{};return`<li><span class="${s.status==="done"?"ok":s.status==="failed"?"bad":s.status?"wa":"mu"}">${mark[s.status]||"○"}</span><span>${STAGES[k]}${s.error?`<br><span class="sm bad">${esc(s.error)}</span>`:""}</span></li>`}).join("")}</ol>`:""}</article>`}
+function overview(){const c=k=>Q.filter(PICK[k]).length,mon=new Date;mon.setHours(0,0,0,0);mon.setDate(mon.getDate()-(mon.getDay()+6)%7);const wk=k=>Q.filter(i=>PICK[k](i)&&new Date(i.submitted_at)>=mon).length,run=P.filter(p=>p.status==="running"),n=c("pending");
+  return`<div class="st"><section class="nums">${[["pending","Waiting for you"],["approved","Approved"],["revision","Revision required"],["rejected","Rejected"]].map(([k,t])=>`<button class="box" data-go="${k}"><strong>${c(k)}</strong>${t}</button>`).join("")}</section>
+<p>${n?`<button class="btn pr" data-go="pending">Review ${n} video${n>1?"s":""}</button>`:"Nothing is waiting for your review."}</p>
+<section class="box st" style="gap:8px"><h2>This week</h2><p>Main documentaries made: <strong>${wk("main")} of 3</strong></p><p>Shorts made: <strong>${wk("shorts")} of 14</strong> for YouTube</p><p class="mu sm">Nothing is ever published from here. Approving a video only records your decision.</p></section>
+<section class="st"><h2>Being made now</h2>${run.length?run.map(p=>production(p)).join(""):`<p class="mu">No video is being made at the moment.</p>`}</section></div>`}
+function list(){const t=TABS.find(x=>x[0]===tab)[1],all=Q.filter(PICK[tab]),cats=[...new Set(all.map(i=>i.category))].sort(),f=find.toLowerCase(),rows=all.filter(i=>(!cat||i.category===cat)&&`${i.title} ${i.title_ur} ${i.category}`.toLowerCase().includes(f)).sort((a,b)=>sort==="long"?b.duration_seconds-a.duration_seconds:(sort==="old"?1:-1)*String(a.submitted_at).localeCompare(String(b.submitted_at)));
+  return`<div class="fl"><input id="fq" type="search" placeholder="Search by title" aria-label="Search by title" value="${esc(find)}"><select id="fc" aria-label="Category"><option value="">All categories</option>${cats.map(c=>`<option ${c===cat?"selected":""}>${esc(c)}</option>`).join("")}</select><select id="fs" aria-label="Order"><option value="new">Newest first</option><option value="old" ${sort==="old"?"selected":""}>Oldest first</option><option value="long" ${sort==="long"?"selected":""}>Longest first</option></select></div><div class="grid">${rows.map(card).join("")||`<p class="mu">${all.length?"No video matches this search.":`No videos in ${t} yet.`}</p>`}</div>`}
+function status(){const old=Q.filter(i=>i.status==="qc_failed"||i.status==="superseded").reverse();return`<div class="st">${P.slice().reverse().map(p=>production(p,true)).join("")||`<p class="mu">No production has started yet.</p>`}${old.length?`<section class="box"><h2>Earlier versions that failed the quality check</h2><p class="mu sm">These cannot be approved.</p><ul>${old.map(i=>`<li>${esc(i.title)}: <span class="${(ST[i.status]||[])[1]}">${ST[i.status][0]}</span></li>`).join("")}</ul></section>`:""}</div>`}
+function draw(){
+  if($("pn").querySelector("video:not([data-ended])")&&draw.tab===tab&&draw.keep){draw.late=true;tabs();return}
+  tabs();draw.tab=tab;const a=document.activeElement&&document.activeElement.id,p=document.activeElement&&document.activeElement.selectionStart;
+  $("pn").innerHTML=!loaded?`<p class="mu">Loading videos…</p>`:tab==="overview"?overview():tab==="status"?status():list();
+  if(a==="fq"){$("fq").focus();try{$("fq").setSelectionRange(p,p)}catch(e){}}}
+function tabs(){const at=$("tb").scrollLeft;$("tb").innerHTML=TABS.map(([k,t])=>`<button class="tab" role="tab" aria-selected="${k===tab}" data-go="${k}">${t}${PICK[k]&&loaded?`<b>${Q.filter(PICK[k]).length}</b>`:""}</button>`).join("");$("tb").scrollLeft=at}
+function go(t){tab=t;find=cat="";draw.keep=false;history.replaceState(null,"","#"+t);draw();const s=$("tb").querySelector("[aria-selected=true]");s.scrollIntoView({block:"nearest",inline:"center"});scrollTo(0,0)}
+async function play(id){const i=Q.find(x=>x.production_id===id),b=document.querySelector(`[data-play="${CSS.escape(id)}"]`).parentElement,v=document.createElement("video");v.controls=v.playsInline=true;v.src=i.video_url;v.poster=i.thumbnail_url||"";v.setAttribute("aria-label",i.title);draw.keep=true;
+  v.onerror=()=>{b.insertAdjacentHTML("afterend",`<p class="in bad sm">The video did not load. <a href="${url(i.video_url)}">Open the file</a></p>`)};b.replaceChildren(v);v.play().catch(()=>{});
+  for(const[k,l]of[["en","English"],["hi","Hindi"]]){const u=(i.subtitle_urls||{})[k+"_vtt"];if(!u)continue;try{const r=await fetch(u);if(!r.ok)continue;const t=document.createElement("track");t.kind="subtitles";t.label=l;t.srclang=k;t.src=URL.createObjectURL(new Blob([await r.text()],{type:"text/vtt"}));v.append(t)}catch(e){}}}
+function decisionUrl(id,decision,note){const name=`${new Date().toISOString().replace(/\D/g,"").slice(0,14)}-${id}-${decision}.json`,value=JSON.stringify({video:id,decision,note},null,2)+"\n";return`https://github.com/${OWNER}/${REPO}/new/${BRANCH}/${DATA}decisions/inbox?filename=${encodeURIComponent(name)}&value=${encodeURIComponent(value)}`}
+function ask(id,a){const i=Q.find(x=>x.production_id===id),T={approve:["Approve this video?","It moves to Approved. It is not published anywhere.","Note (optional)","Yes, approve"],reject:["Reject this video?","It moves to Rejected and will never be published.","Reason (optional)","Yes, reject"],revision:["Request a revision?","It moves to Revision Required with your note.","What should change?","Send request"]}[a];
+  if(a==="approve"&&blockingReasons(i).length)return;
+  $("dt").textContent=T[0];$("dx").textContent=`${i.title}. ${T[1]}`;$("dnt").textContent=T[2];$("dn").value="";$("dy").textContent=T[3];$("dy").className="btn "+(a==="reject"?"ba":"pr");$("dy").style.gridColumn="auto";
+  $("dy").onclick=()=>{const note=$("dn").value.trim();if(a==="revision"&&!note){$("dnt").textContent="Please write what should change";$("dn").focus();return}const w=kept.get();w[id]={decision:a,at:Date.now(),seen:(i.decision_history||[]).length};kept.set(w);$("dg").close();window.open(decisionUrl(id,a,note),"_blank","noopener");draw.keep=false;draw();clearTimeout(timer);timer=setTimeout(load,20000)};
+  $("dg").showModal()}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-go],[data-play],[data-act],[data-undo]");if(!b)return;const d=b.dataset;if(d.go)go(d.go);else if(d.play)play(d.play);else if(d.act)ask(d.id,d.act);else{const w=kept.get();delete w[d.undo];kept.set(w);draw()}});
+document.addEventListener("input",e=>{if(e.target.id==="fq")find=e.target.value;else if(e.target.id==="fc")cat=e.target.value;else if(e.target.id==="fs")sort=e.target.value;else return;draw.keep=false;draw()});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!$("av").hidden)load()});
+function enter(){$("lv").hidden=true;$("av").hidden=false;draw();load()}
+$("lb").onclick=async()=>{const h=await sha($("pw").value);if(h===H){sessionStorage.setItem("bubu_auth","1");$("le").textContent="";enter()}else $("le").textContent="Invalid passphrase"};
+$("pw").onkeydown=e=>{if(e.key==="Enter")$("lb").click()};
+$("lo").onclick=()=>{sessionStorage.removeItem("bubu_auth");clearTimeout(timer);$("av").hidden=true;$("lv").hidden=false};
+if(isParentAuthenticated()||sessionStorage.getItem("bubu_auth")==="1")enter();
 </script>
 </body></html>

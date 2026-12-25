@@ -1,101 +1,40 @@
-name: Documentary Studio V2 — Owner Review Decisions Only
+name: Documentary Studio V2 — Record owner review decisions
+# The dashboard files each decision as a small note in data/doc_v2/decisions/inbox/.
+# GitHub signs the owner in; notes from anyone else are refused and logged.
+# This only records decisions. It holds no social media credentials and cannot publish.
 on:
-  issues:
-    types: [opened]
+  push:
+    branches: [documentary-studio-v2]
+    paths: ["data/doc_v2/decisions/inbox/**"]
+  workflow_dispatch:
 permissions:
   contents: write
-  issues: write
 concurrency:
   group: doc-v2-review-decision
   cancel-in-progress: false
 jobs:
-  apply-owner-decision:
-    if: github.event.issue.author_association == 'OWNER' && (startsWith(github.event.issue.title, 'APPROVE | ') || startsWith(github.event.issue.title, 'REJECT | ') || startsWith(github.event.issue.title, 'REVISION | '))
+  record:
+    if: github.ref == 'refs/heads/documentary-studio-v2'
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-        with:
-          ref: documentary-studio-v2
-          token: ${{ github.token }}
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
-      - name: Apply persistent review decision (publishing disabled)
+        with: { ref: documentary-studio-v2 }
+      - name: Apply and save the decision
         env:
-          ISSUE_TITLE: ${{ github.event.issue.title }}
-          ISSUE_BODY: ${{ github.event.issue.body }}
-          REVIEWER: ${{ github.event.issue.user.login }}
-          ISSUE_NUMBER: ${{ github.event.issue.number }}
-          ISSUE_URL: ${{ github.event.issue.html_url }}
-        run: |
-          python - <<'PY'
-          import json, os, re, sys
-          from pathlib import Path
-          from datetime import datetime, timezone
-          root = Path("data/doc_v2")
-          queue_path = root / "review_queue.json"
-          title = os.environ["ISSUE_TITLE"].strip()
-          m = re.match(r"^(APPROVE|REJECT|REVISION) \| ([A-Za-z0-9._-]+)$", title)
-          if not m:
-              print("Invalid decision title."); sys.exit(1)
-          action, pid = m.groups()
-          rows = json.loads(queue_path.read_text(encoding="utf-8"))
-          item = next((x for x in rows if x.get("production_id") == pid), None)
-          if not item:
-              print("Unknown production_id."); sys.exit(1)
-          allowed = {"ready_for_review", "qc_failed"}
-          if item.get("status") not in allowed:
-              print("This record is not awaiting an owner review decision."); sys.exit(1)
-          if action == "APPROVE":
-              if item.get("status") != "ready_for_review":
-                  print("Approval blocked: QC-failed records must be revised and revalidated."); sys.exit(1)
-              duration = float(item.get("duration_seconds") or 0)
-              qc = item.get("qc") or {}
-              mode = item.get("mode", "main")
-              if not item.get("qc_passed") or item.get("render_engine") != "blender_3d":
-                  print("Approval blocked: QC or Blender 3D renderer is missing."); sys.exit(1)
-              if mode == "main":
-                  if not 180 <= duration <= 240 or not qc.get("cinematic_3d_verified") or not qc.get("data_graphics_present"):
-                      print("Approval blocked: strict 3-4 minute Blender 3D and data QC is not satisfied."); sys.exit(1)
-              elif mode == "short":
-                  if not 30 <= duration <= 60 or item.get("output_resolution") != "1080x1920":
-                      print("Approval blocked: short must be 30-60 seconds and vertical 1080x1920."); sys.exit(1)
-              else:
-                  print("Unsupported approval mode."); sys.exit(1)
-              item.update(status="approved", locked=True, approved_at=datetime.now(timezone.utc).isoformat(), approved_by=os.environ["REVIEWER"])
-          elif action == "REJECT":
-              item.update(status="rejected", locked=False)
-          else:
-              item.update(status="revision_requested", locked=False)
-          stamp = datetime.now(timezone.utc).isoformat()
-          note = (os.environ.get("ISSUE_BODY") or "").strip()[:3000]
-          decision = {"production_id":pid,"action":action.lower(),"reviewer":os.environ["REVIEWER"],"notes":note,"timestamp":stamp,"issue_url":os.environ["ISSUE_URL"],"publishing_enabled":False,"publishing_triggered":False}
-          item.setdefault("decision_history", []).append(decision)
-          item["publishing_enabled"] = False
-          item["publishing_triggered"] = False
-          root.mkdir(parents=True, exist_ok=True)
-          log_path = root / "decision_log.json"
-          logs = json.loads(log_path.read_text(encoding="utf-8")) if log_path.exists() else []
-          logs.append(decision)
-          log_path.write_text(json.dumps(logs, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-          if action == "REVISION":
-              task_path = root / "revision_tasks.json"
-              tasks = json.loads(task_path.read_text(encoding="utf-8")) if task_path.exists() else []
-              tasks.append({"production_id":pid,"feedback":note,"status":"open","created_at":stamp,"created_by":os.environ["REVIEWER"],"issue_url":os.environ["ISSUE_URL"]})
-              task_path.write_text(json.dumps(tasks, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-          queue_path.write_text(json.dumps(rows, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-          print(f"Persisted {action} for {pid}; publishing remains disabled.")
-          PY
-      - name: Commit decision state
+          ACTOR: ${{ github.actor }}
+          OWNER: ${{ github.repository_owner }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/doc_v2/review_queue.json data/doc_v2/decision_log.json data/doc_v2/revision_tasks.json
-          git commit -m "review(doc-v2): persist owner decision" || exit 0
-          git push origin documentary-studio-v2
-      - name: Close decision issue
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-          ISSUE_NUMBER: ${{ github.event.issue.number }}
-        run: gh issue close "$ISSUE_NUMBER" --repo "$GH_REPO" --comment "Decision recorded in Documentary Studio V2. Publishing and uploads remain disabled."
+          # Re-applied on top of the newest state if a production saves at the same moment.
+          for attempt in 1 2 3 4 5 6; do
+            git fetch -q origin documentary-studio-v2 && git reset -q --hard origin/documentary-studio-v2
+            python3 -m documentary_v2.decisions --actor "$ACTOR" --owner "$OWNER"
+            git add -A data/doc_v2
+            if git diff --cached --quiet; then echo "No decision waiting."; exit 0; fi
+            git commit -q -m "review(doc-v2): record owner decision"
+            if git push -q origin HEAD:documentary-studio-v2; then exit 0; fi
+            sleep $((attempt * 3))
+          done
+          exit 1
