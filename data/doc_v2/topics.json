@@ -81,5 +81,35 @@
       }
     ],
     "series_topic_id": "topic-20261225-444cff"
+  },
+  {
+    "production_id": "doc2-20261225-history-civi-8196644c",
+    "pack_id": "mohenjo-daro-water-city",
+    "topic": "Mohenjo-daro: The City That Mastered Water",
+    "title_ur": "موہن جو دڑو: پانی کو قابو کرنے والا شہر",
+    "category_slug": "history-civilizations",
+    "status": "in_production",
+    "sources": [
+      {
+        "id": "unesco",
+        "title": "UNESCO World Heritage: Archaeological Ruins at Moenjodaro",
+        "url": "https://whc.unesco.org/en/list/138/"
+      },
+      {
+        "id": "natgeo",
+        "title": "National Geographic: Mohenjo Daro",
+        "url": "https://www.nationalgeographic.com/history/article/mohenjo-daro"
+      },
+      {
+        "id": "wiki",
+        "title": "Wikipedia: Mohenjo-daro",
+        "url": "https://en.wikipedia.org/wiki/Mohenjo-daro"
+      },
+      {
+        "id": "bath",
+        "title": "Wikipedia: Great Bath (citing J. M. Kenoyer)",
+        "url": "https://en.wikipedia.org/wiki/Great_Bath"
+      }
+    ]
   }
 ]
