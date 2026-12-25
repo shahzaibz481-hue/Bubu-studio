@@ -16,13 +16,24 @@
       "fact_check": {
         "status": "done",
         "at": "2026-12-25T13:52:35.041897+00:00"
+      },
+      "voice": {
+        "status": "failed",
+        "at": "2026-12-25T13:55:41.367172+00:00",
+        "error": "Narration is 30s; the script itself is too short."
       }
     },
-    "log": [],
+    "log": [
+      {
+        "at": "2026-12-25T13:55:41.367178+00:00",
+        "stage": "voice",
+        "error": "Narration is 30s; the script itself is too short."
+      }
+    ],
     "title": "Mohenjo-daro: The City That Mastered Water",
     "title_ur": "موہن جو دڑو: پانی کو قابو کرنے والا شہر",
     "pack_id": "mohenjo-daro-water-city",
     "category_slug": "history-civilizations",
-    "updated_at": "2026-12-25T13:52:35.041884+00:00"
+    "updated_at": "2026-12-25T13:55:41.367157+00:00"
   }
 ]
