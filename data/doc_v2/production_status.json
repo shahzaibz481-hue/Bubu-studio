@@ -98,14 +98,30 @@
       },
       "render": {
         "status": "running",
-        "at": "2026-12-25T20:48:35.485102+00:00"
+        "at": "2026-12-25T22:15:16.066161+00:00"
+      },
+      "assembly": {
+        "status": "done",
+        "at": "2026-12-25T22:15:16.066845+00:00"
+      },
+      "hosting": {
+        "status": "done",
+        "at": "2026-12-25T22:15:16.067501+00:00"
+      },
+      "quality_check": {
+        "status": "done",
+        "at": "2026-12-25T22:15:16.068195+00:00"
+      },
+      "review": {
+        "status": "done",
+        "at": "2026-12-25T22:15:16.069612+00:00"
       }
     },
     "log": [],
     "title": "VOC: The Company With Its Own Army",
     "pack_id": "dutch-east-india-company-voc",
     "category_slug": "business-billionaires",
-    "updated_at": "2026-12-25T20:48:35.485096+00:00",
+    "updated_at": "2026-12-25T22:15:16.069606+00:00",
     "slices": 24,
     "redo": {
       "1": 2,
