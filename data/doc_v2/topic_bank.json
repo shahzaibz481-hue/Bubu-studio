@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25T20:51:10.408351+00:00",
+  "updated": "2026-12-25T21:08:55.529069+00:00",
   "topics": {
     "history-civilizations": [
       {
@@ -9132,13 +9132,1891 @@
         "languages": 26
       }
     ],
-    "hidden-world-geography": []
+    "hidden-world-geography": [
+      {
+        "title": "World War II",
+        "about": "Global conflict from 1939 to 1945",
+        "kind": "Volcanic islands",
+        "readers": 530623,
+        "languages": 242
+      },
+      {
+        "title": "Instagram",
+        "about": "Social media platform owned by Meta",
+        "kind": "Peninsulas",
+        "readers": 428744,
+        "languages": 156
+      },
+      {
+        "title": "Attack on Pearl Harbor",
+        "about": "1941 Japanese attack on the US",
+        "kind": "Volcanic islands",
+        "readers": 216440,
+        "languages": 86
+      },
+      {
+        "title": "Mount Everest",
+        "about": "Earth's highest mountain",
+        "kind": "Eight-thousanders",
+        "readers": 144279,
+        "languages": 216
+      },
+      {
+        "title": "Korean War",
+        "about": "1950–1953 conflict on the Korean Peninsula",
+        "kind": "Peninsulas",
+        "readers": 141941,
+        "languages": 133
+      },
+      {
+        "title": "Normandy landings",
+        "about": "World War II landing operation in Europe",
+        "kind": "Straits",
+        "readers": 124016,
+        "languages": 70
+      },
+      {
+        "title": "Florida",
+        "about": "U.S. state",
+        "kind": "Peninsulas",
+        "readers": 123006,
+        "languages": 213
+      },
+      {
+        "title": "Alaska",
+        "about": "U.S. state",
+        "kind": "Extreme points of Earth",
+        "readers": 115432,
+        "languages": 222
+      },
+      {
+        "title": "Falkland Islands",
+        "about": "Archipelago in the South Atlantic Ocean",
+        "kind": "Extreme points of Earth",
+        "readers": 94955,
+        "languages": 165
+      },
+      {
+        "title": "Easter Island",
+        "about": "Island in the southeastern Pacific",
+        "kind": "Volcanic islands",
+        "readers": 88290,
+        "languages": 139
+      },
+      {
+        "title": "Detroit Lions",
+        "about": "NFL team in Detroit, Michigan",
+        "kind": "Straits",
+        "readers": 86696,
+        "languages": 43
+      },
+      {
+        "title": "Wayback Machine",
+        "about": "Digital archive by the Internet Archive",
+        "kind": "Peninsulas",
+        "readers": 84413,
+        "languages": 119
+      },
+      {
+        "title": "Jersey",
+        "about": "Crown Dependency in the English Channel",
+        "kind": "Straits",
+        "readers": 82004,
+        "languages": 127
+      },
+      {
+        "title": "Canary Islands",
+        "about": "Spanish archipelago off the coast of Northwest Africa",
+        "kind": "Volcanic islands",
+        "readers": 81055,
+        "languages": 170
+      },
+      {
+        "title": "Wikimedia Foundation",
+        "about": "American charitable organization",
+        "kind": "Peninsulas",
+        "readers": 79956,
+        "languages": 185
+      },
+      {
+        "title": "Curaçao",
+        "about": "Constituent country of the Kingdom of the Netherlands",
+        "kind": "Volcanic islands",
+        "readers": 76057,
+        "languages": 141
+      },
+      {
+        "title": "Svalbard",
+        "about": "Norwegian archipelago in the Arctic Ocean",
+        "kind": "Extreme points of Earth",
+        "readers": 68248,
+        "languages": 136
+      },
+      {
+        "title": "Bali",
+        "about": "Province in Lesser Sunda Islands, Indonesia",
+        "kind": "Oceanic trenches",
+        "readers": 64205,
+        "languages": 70
+      },
+      {
+        "title": "K2",
+        "about": "Second highest mountain on Earth",
+        "kind": "Eight-thousanders",
+        "readers": 63672,
+        "languages": 106
+      },
+      {
+        "title": "Mariana Trench",
+        "about": "Deepest oceanic trench on Earth",
+        "kind": "Oceanic trenches",
+        "readers": 62181,
+        "languages": 102
+      },
+      {
+        "title": "Battle of Iwo Jima",
+        "about": "Major World War II battle in the Pacific Theater",
+        "kind": "Uninhabited islands",
+        "readers": 59003,
+        "languages": 62
+      },
+      {
+        "title": "Pacific Ocean",
+        "about": "Largest ocean on Earth",
+        "kind": "Extreme points of Earth",
+        "readers": 57415,
+        "languages": 249
+      },
+      {
+        "title": "AMD",
+        "about": "American multinational semiconductor company",
+        "kind": "Exclusion zones",
+        "readers": 52781,
+        "languages": 75
+      },
+      {
+        "title": "Lake Baikal",
+        "about": "Freshwater rift lake in Russia",
+        "kind": "Lakes of Russia",
+        "readers": 51312,
+        "languages": 169
+      },
+      {
+        "title": "Mount Fuji",
+        "about": "Volcano in Japan",
+        "kind": "Active volcanoes",
+        "readers": 49515,
+        "languages": 131
+      },
+      {
+        "title": "Carthage",
+        "about": "Ancient city in Tunisia",
+        "kind": "Deserts of Africa",
+        "readers": 48450,
+        "languages": 107
+      },
+      {
+        "title": "North Pole",
+        "about": "Northernmost point on Earth",
+        "kind": "Extreme points of Earth",
+        "readers": 48406,
+        "languages": 156
+      },
+      {
+        "title": "Mount St. Helens",
+        "about": "Volcano in Washington, United States",
+        "kind": "Active volcanoes",
+        "readers": 48106,
+        "languages": 77
+      },
+      {
+        "title": "Atlantic Ocean",
+        "about": "Oceanic division",
+        "kind": "Extreme points of Earth",
+        "readers": 46926,
+        "languages": 251
+      },
+      {
+        "title": "Galápagos Islands",
+        "about": "Ecuadorian volcanic archipelago",
+        "kind": "Biosphere reserves",
+        "readers": 45257,
+        "languages": 114
+      },
+      {
+        "title": "Panama Canal",
+        "about": "Shipping route across Central America",
+        "kind": "Ship canals",
+        "readers": 45202,
+        "languages": 154
+      },
+      {
+        "title": "Borneo",
+        "about": "Island in Southeast Asia",
+        "kind": "Oceanic trenches",
+        "readers": 43375,
+        "languages": 132
+      },
+      {
+        "title": "Anchorage, Alaska",
+        "about": "Consolidated city-borough in Alaska, US",
+        "kind": "Extreme points of Earth",
+        "readers": 43295,
+        "languages": 125
+      },
+      {
+        "title": "Caspian Sea",
+        "about": "Lake in Eurasia",
+        "kind": "Lakes of Russia",
+        "readers": 43250,
+        "languages": 196
+      },
+      {
+        "title": "Amazon rainforest",
+        "about": "Large rainforest in South America",
+        "kind": "Rainforests",
+        "readers": 42967,
+        "languages": 89
+      },
+      {
+        "title": "Operation Overlord",
+        "about": "World War II operation in France",
+        "kind": "Straits",
+        "readers": 42323,
+        "languages": 59
+      },
+      {
+        "title": "Himalayas",
+        "about": "Mountain range in Asia",
+        "kind": "Mountains of Pakistan",
+        "readers": 41976,
+        "languages": 192
+      },
+      {
+        "title": "Sakha Republic",
+        "about": "Administrative division of eastern Russia",
+        "kind": "Seas of the Arctic Ocean",
+        "readers": 41755,
+        "languages": 135
+      },
+      {
+        "title": "Guangdong",
+        "about": "Province in South China",
+        "kind": "Marginal seas of the Pacific Ocean",
+        "readers": 40989,
+        "languages": 118
+      },
+      {
+        "title": "Ring of Fire",
+        "about": "Tectonic belt of earthquakes and volcanoes",
+        "kind": "Extreme points of Earth",
+        "readers": 40909,
+        "languages": 78
+      },
+      {
+        "title": "Christmas Eve",
+        "about": "Evening or day before Christmas Day",
+        "kind": "Volcanic islands",
+        "readers": 40463,
+        "languages": 79
+      },
+      {
+        "title": "Grand Canyon",
+        "about": "Steep-sided canyon in Arizona, US",
+        "kind": "Canyons and gorges of the United States",
+        "readers": 38136,
+        "languages": 111
+      },
+      {
+        "title": "Iwo Jima",
+        "about": "One of the Japanese Volcano Islands",
+        "kind": "Oceanic trenches",
+        "readers": 37505,
+        "languages": 55
+      },
+      {
+        "title": "Channel Tunnel",
+        "about": "Undersea rail tunnel linking France to the UK",
+        "kind": "Straits",
+        "readers": 36348,
+        "languages": 82
+      },
+      {
+        "title": "Yellowstone National Park",
+        "about": "National park in the western United States",
+        "kind": "Supervolcanoes",
+        "readers": 35787,
+        "languages": 99
+      },
+      {
+        "title": "Motown",
+        "about": "American record label",
+        "kind": "Straits",
+        "readers": 35747,
+        "languages": 49
+      },
+      {
+        "title": "Guernsey",
+        "about": "English Channel island near Normandy",
+        "kind": "Straits",
+        "readers": 35518,
+        "languages": 37
+      },
+      {
+        "title": "Diego Garcia",
+        "about": "Atoll in the Chagos Archipelago, Indian Ocean",
+        "kind": "Coral reefs",
+        "readers": 34503,
+        "languages": 68
+      },
+      {
+        "title": "Bikini",
+        "about": "Two-piece swimwear",
+        "kind": "Coral reefs",
+        "readers": 33991,
+        "languages": 83
+      },
+      {
+        "title": "Mount Rainier",
+        "about": "Stratovolcano in Washington, United States",
+        "kind": "Decade Volcanoes",
+        "readers": 33605,
+        "languages": 67
+      },
+      {
+        "title": "Bengal tiger",
+        "about": "Tiger population on the Indian subcontinent",
+        "kind": "Rainforests",
+        "readers": 33593,
+        "languages": 89
+      },
+      {
+        "title": "Niagara Falls",
+        "about": "Waterfalls between the United States and Canada",
+        "kind": "Ship canals",
+        "readers": 33447,
+        "languages": 122
+      },
+      {
+        "title": "British Hong Kong",
+        "about": "British colony in East Asia (1841–1997)",
+        "kind": "Marginal seas of the Pacific Ocean",
+        "readers": 32845,
+        "languages": 44
+      },
+      {
+        "title": "Aleutian Islands",
+        "about": "Chain of islands in the Pacific Ocean",
+        "kind": "Oceanic trenches",
+        "readers": 32720,
+        "languages": 85
+      },
+      {
+        "title": "Lake Ontario",
+        "about": "Easternmost of Great Lakes in North America",
+        "kind": "Ship canals",
+        "readers": 32492,
+        "languages": 105
+      },
+      {
+        "title": "Grunge",
+        "about": "Genre of rock music",
+        "kind": "Marginal seas of the Pacific Ocean",
+        "readers": 32351,
+        "languages": 71
+      },
+      {
+        "title": "Cantonese",
+        "about": "Prestige variety of Yue Chinese",
+        "kind": "Marginal seas of the Pacific Ocean",
+        "readers": 32126,
+        "languages": 87
+      },
+      {
+        "title": "Dead Sea",
+        "about": "Salt lake in the Levant",
+        "kind": "Saline lakes",
+        "readers": 31957,
+        "languages": 152
+      },
+      {
+        "title": "Krakatoa",
+        "about": "Volcanic caldera in the Sunda Strait, Indonesia",
+        "kind": "Volcanoes of Indonesia",
+        "readers": 31899,
+        "languages": 88
+      },
+      {
+        "title": "Congo River",
+        "about": "River in Central Africa",
+        "kind": "Rainforests",
+        "readers": 31439,
+        "languages": 163
+      },
+      {
+        "title": "Socotra",
+        "about": "Largest of four islands of the Socotra Archipelago, Yemen",
+        "kind": "Biosphere reserves",
+        "readers": 31296,
+        "languages": 85
+      },
+      {
+        "title": "Pole of inaccessibility",
+        "about": "Geographic location",
+        "kind": "Extreme points of Earth",
+        "readers": 31208,
+        "languages": 34
+      },
+      {
+        "title": "Algerian War",
+        "about": "1954–1962 war of Algerian independence from France",
+        "kind": "Deserts of Africa",
+        "readers": 31138,
+        "languages": 69
+      },
+      {
+        "title": "Midway Atoll",
+        "about": "US atoll in the North Pacific Ocean",
+        "kind": "Uninhabited islands",
+        "readers": 31021,
+        "languages": 92
+      },
+      {
+        "title": "Dutch East Indies",
+        "about": "Dutch colony in Indonesia (1800–1949)",
+        "kind": "Volcanic islands",
+        "readers": 30951,
+        "languages": 82
+      },
+      {
+        "title": "Mayotte",
+        "about": "Overseas department of France",
+        "kind": "Straits",
+        "readers": 30573,
+        "languages": 143
+      },
+      {
+        "title": "Spam (food)",
+        "about": "Canned pork product",
+        "kind": "Coral reefs",
+        "readers": 30573,
+        "languages": 29
+      },
+      {
+        "title": "Aral Sea",
+        "about": "Lake in Kazakhstan and Uzbekistan",
+        "kind": "Saline lakes",
+        "readers": 30455,
+        "languages": 131
+      },
+      {
+        "title": "1996 Mount Everest disaster",
+        "about": "Death of eight climbers",
+        "kind": "Eight-thousanders",
+        "readers": 30448,
+        "languages": 19
+      },
+      {
+        "title": "Cinnamon",
+        "about": "Spice from Cinnamomum trees",
+        "kind": "Islands of the Indian Ocean",
+        "readers": 29993,
+        "languages": 115
+      },
+      {
+        "title": "Detroit Red Wings",
+        "about": "National Hockey League team in Detroit, Michigan",
+        "kind": "Straits",
+        "readers": 29216,
+        "languages": 48
+      },
+      {
+        "title": "Detroit Pistons",
+        "about": "National Basketball Association team in Detroit, Michigan",
+        "kind": "Straits",
+        "readers": 29061,
+        "languages": 66
+      },
+      {
+        "title": "Indian Ocean",
+        "about": "Oceanic division",
+        "kind": "Extreme points of Earth",
+        "readers": 28954,
+        "languages": 236
+      },
+      {
+        "title": "Channel Islands",
+        "about": "Archipelago in the English Channel",
+        "kind": "Straits",
+        "readers": 28726,
+        "languages": 93
+      },
+      {
+        "title": "Amazon River",
+        "about": "Major river in Northern South America",
+        "kind": "Rainforests",
+        "readers": 28137,
+        "languages": 204
+      },
+      {
+        "title": "Bedouin",
+        "about": "Nomadic Arab tribes",
+        "kind": "Deserts of Africa",
+        "readers": 27865,
+        "languages": 72
+      },
+      {
+        "title": "Sahrawi Arab Democratic Republic",
+        "about": "Partially recognised state in North Africa",
+        "kind": "Deserts of Africa",
+        "readers": 27692,
+        "languages": 121
+      },
+      {
+        "title": "Muses",
+        "about": "Inspirational goddesses of literature, science, and the arts",
+        "kind": "Biosphere reserves",
+        "readers": 26890,
+        "languages": 86
+      },
+      {
+        "title": "Closed city",
+        "about": "Settlement with restricted access",
+        "kind": "Exclusion zones",
+        "readers": 26824,
+        "languages": 39
+      },
+      {
+        "title": "Yunnan",
+        "about": "Province in Southwest China",
+        "kind": "Rivers of Asia",
+        "readers": 26806,
+        "languages": 118
+      },
+      {
+        "title": "Salton Sea",
+        "about": "Shallow saline lake in California, United States",
+        "kind": "Saline lakes",
+        "readers": 25803,
+        "languages": 46
+      },
+      {
+        "title": "Kangchenjunga",
+        "about": "3rd-highest mountain on Earth",
+        "kind": "Eight-thousanders",
+        "readers": 25477,
+        "languages": 100
+      },
+      {
+        "title": "Ural Mountains",
+        "about": "Mountain range in Eurasia",
+        "kind": "Uninhabited islands",
+        "readers": 25456,
+        "languages": 135
+      },
+      {
+        "title": "Mount Olympus",
+        "about": "Highest mountain in Greece",
+        "kind": "Biosphere reserves",
+        "readers": 24876,
+        "languages": 103
+      },
+      {
+        "title": "Bikini Atoll",
+        "about": "Coral atoll in the Marshall Islands",
+        "kind": "Coral reefs",
+        "readers": 24843,
+        "languages": 65
+      },
+      {
+        "title": "Great Barrier Reef",
+        "about": "Coral reef system in Queensland, Australia",
+        "kind": "Coral reefs",
+        "readers": 24748,
+        "languages": 141
+      },
+      {
+        "title": "Yellow River",
+        "about": "Major river in China",
+        "kind": "Rivers of Asia",
+        "readers": 23872,
+        "languages": 148
+      },
+      {
+        "title": "Gondwana",
+        "about": "Neoproterozoic to Cretaceous landmass",
+        "kind": "Exclusion zones",
+        "readers": 23769,
+        "languages": 99
+      },
+      {
+        "title": "North African campaign",
+        "about": "Major military campaign of WWII fought in North Africa",
+        "kind": "Deserts of Africa",
+        "readers": 23710,
+        "languages": 49
+      },
+      {
+        "title": "Southern Ocean",
+        "about": "Ocean around Antarctica",
+        "kind": "Extreme points of Earth",
+        "readers": 23419,
+        "languages": 189
+      },
+      {
+        "title": "Raising the Flag on Iwo Jima",
+        "about": "1945 photograph by Joe Rosenthal",
+        "kind": "Uninhabited islands",
+        "readers": 23199,
+        "languages": 41
+      },
+      {
+        "title": "Gobi Desert",
+        "about": "Desert in East Asia",
+        "kind": "Deserts of Asia",
+        "readers": 23023,
+        "languages": 111
+      },
+      {
+        "title": "Devils Tower",
+        "about": "Flat-topped volcanic plug in Wyoming, US",
+        "kind": "Rock formations",
+        "readers": 22937,
+        "languages": 44
+      },
+      {
+        "title": "Penang",
+        "about": "State in Malaysia",
+        "kind": "Straits",
+        "readers": 22685,
+        "languages": 78
+      },
+      {
+        "title": "Yangtze",
+        "about": "Longest river in Asia",
+        "kind": "Rivers of Asia",
+        "readers": 22655,
+        "languages": 160
+      },
+      {
+        "title": "Baltic Sea",
+        "about": "Sea in northern Europe",
+        "kind": "Extreme points of Earth",
+        "readers": 22535,
+        "languages": 187
+      },
+      {
+        "title": "Queen Maud Land",
+        "about": "Norway's territorial claim in Antarctica",
+        "kind": "Exclusion zones",
+        "readers": 22283,
+        "languages": 66
+      },
+      {
+        "title": "Coral",
+        "about": "Marine invertebrates of the subphylum Anthozoa",
+        "kind": "Coral reefs",
+        "readers": 22028,
+        "languages": 97
+      },
+      {
+        "title": "Koine Greek",
+        "about": "Dialect of Greek in the ancient world",
+        "kind": "Deserts of Africa",
+        "readers": 21853,
+        "languages": 71
+      },
+      {
+        "title": "Wake Island",
+        "about": "Pacific island administered by the United States",
+        "kind": "Uninhabited islands",
+        "readers": 21779,
+        "languages": 99
+      },
+      {
+        "title": "Royal Canadian Mounted Police",
+        "about": "Federal police service of Canada",
+        "kind": "Extreme points of Earth",
+        "readers": 21545,
+        "languages": 38
+      },
+      {
+        "title": "Antarctic Treaty System",
+        "about": "International treaties concerning Antarctica",
+        "kind": "Extreme points of Earth",
+        "readers": 21396,
+        "languages": 70
+      },
+      {
+        "title": "Arab League",
+        "about": "Regional organisation",
+        "kind": "Rivers of Africa",
+        "readers": 21097,
+        "languages": 142
+      },
+      {
+        "title": "Hudson River",
+        "about": "River in New York and New Jersey, US",
+        "kind": "Exclusion zones",
+        "readers": 21080,
+        "languages": 90
+      },
+      {
+        "title": "Volga",
+        "about": "River in Russia; longest river in Europe",
+        "kind": "Lakes of Russia",
+        "readers": 20981,
+        "languages": 179
+      },
+      {
+        "title": "Bouvet Island",
+        "about": "Uninhabited subantarctic volcanic island",
+        "kind": "Uninhabited islands",
+        "readers": 20667,
+        "languages": 94
+      },
+      {
+        "title": "Kerguelen Islands",
+        "about": "French-administered sub-Antarctic archipelago",
+        "kind": "Volcanic islands",
+        "readers": 20273,
+        "languages": 74
+      },
+      {
+        "title": "Sergeant",
+        "about": "Rank in many uniformed organizations",
+        "kind": "Islands of the Indian Ocean",
+        "readers": 20068,
+        "languages": 63
+      },
+      {
+        "title": "Nanga Parbat",
+        "about": "9th-highest mountain on Earth",
+        "kind": "Eight-thousanders",
+        "readers": 19432,
+        "languages": 86
+      },
+      {
+        "title": "Mali War",
+        "about": "Ongoing conflict in West Africa since 2012",
+        "kind": "Deserts of Africa",
+        "readers": 19271,
+        "languages": 43
+      },
+      {
+        "title": "Eight-thousander",
+        "about": "Mountain peaks of over 8,000 metres in elevation",
+        "kind": "Eight-thousanders",
+        "readers": 19194,
+        "languages": 60
+      },
+      {
+        "title": "Cape Horn",
+        "about": "Headland of the Tierra del Fuego archipelago in Chile",
+        "kind": "Extreme points of Earth",
+        "readers": 19140,
+        "languages": 80
+      },
+      {
+        "title": "English Channel",
+        "about": "Body of water between Great Britain and France",
+        "kind": "Straits",
+        "readers": 18925,
+        "languages": 123
+      },
+      {
+        "title": "Union Pacific Railroad",
+        "about": "Class I freight railroad in the United States",
+        "kind": "Exclusion zones",
+        "readers": 18649,
+        "languages": 39
+      },
+      {
+        "title": "Santorini",
+        "about": "Greek island in the Aegean Sea",
+        "kind": "Decade Volcanoes",
+        "readers": 18346,
+        "languages": 75
+      },
+      {
+        "title": "Honshu",
+        "about": "Largest island of Japan",
+        "kind": "Oceanic trenches",
+        "readers": 18265,
+        "languages": 135
+      },
+      {
+        "title": "Novaya Zemlya",
+        "about": "Archipelago in northern Russia",
+        "kind": "Uninhabited islands",
+        "readers": 17846,
+        "languages": 92
+      },
+      {
+        "title": "Ayyubid dynasty",
+        "about": "Sultanate in Egypt and Levant from 1171 to 1341",
+        "kind": "Deserts of Africa",
+        "readers": 17367,
+        "languages": 73
+      },
+      {
+        "title": "Ghost town",
+        "about": "Abandoned settlement with intact features",
+        "kind": "Ghost towns",
+        "readers": 17311,
+        "languages": 55
+      },
+      {
+        "title": "Euphrates",
+        "about": "River in Turkey, Iraq, and Syria",
+        "kind": "Rivers of Asia",
+        "readers": 17277,
+        "languages": 139
+      },
+      {
+        "title": "Coral reef",
+        "about": "Outcrop of rock in the sea formed by the growth and deposit of stony coral skeletons",
+        "kind": "Coral reefs",
+        "readers": 17056,
+        "languages": 94
+      },
+      {
+        "title": "Andaman Islands",
+        "about": "Indian archipelago in the Bay of Bengal",
+        "kind": "Oceanic trenches",
+        "readers": 16987,
+        "languages": 77
+      },
+      {
+        "title": "Arctic Ocean",
+        "about": "Oceanic division",
+        "kind": "Extreme points of Earth",
+        "readers": 16941,
+        "languages": 220
+      },
+      {
+        "title": "Second Battle of El Alamein",
+        "about": "Battle in the Western Desert Campaign of the Second World War",
+        "kind": "Deserts of Africa",
+        "readers": 16873,
+        "languages": 45
+      },
+      {
+        "title": "Lake Victoria",
+        "about": "Lake in East-central Africa",
+        "kind": "Rivers of Africa",
+        "readers": 16738,
+        "languages": 156
+      },
+      {
+        "title": "Jiangsu",
+        "about": "Province in East China",
+        "kind": "Marginal seas of the Pacific Ocean",
+        "readers": 16657,
+        "languages": 112
+      },
+      {
+        "title": "South Pole",
+        "about": "Southernmost point on Earth",
+        "kind": "Extreme points of Earth",
+        "readers": 16639,
+        "languages": 152
+      },
+      {
+        "title": "Gran Canaria",
+        "about": "Spanish island in the North Atlantic",
+        "kind": "Biosphere reserves",
+        "readers": 16262,
+        "languages": 77
+      },
+      {
+        "title": "New Year's Day",
+        "about": "First day of the year in the Gregorian calendar",
+        "kind": "Deserts of Africa",
+        "readers": 15830,
+        "languages": 60
+      },
+      {
+        "title": "Mariana Islands",
+        "about": "Archipelago in the north-western Pacific Ocean",
+        "kind": "Oceanic trenches",
+        "readers": 15738,
+        "languages": 81
+      },
+      {
+        "title": "Karakoram",
+        "about": "Mountain range spanning the borders between Pakistan, India and China",
+        "kind": "Mountains of Pakistan",
+        "readers": 15659,
+        "languages": 95
+      },
+      {
+        "title": "Yellowstone Caldera",
+        "about": "Volcanic caldera in the United States",
+        "kind": "Supervolcanoes",
+        "readers": 15614,
+        "languages": 37
+      },
+      {
+        "title": "Hudson Bay",
+        "about": "Large body of saltwater in northeastern Canada",
+        "kind": "Seas of the Arctic Ocean",
+        "readers": 15598,
+        "languages": 104
+      },
+      {
+        "title": "Atoll",
+        "about": "Ring-shaped coral reef",
+        "kind": "Coral reefs",
+        "readers": 15516,
+        "languages": 102
+      },
+      {
+        "title": "Lesser Antilles",
+        "about": "Archipelago in the Southeast Caribbean",
+        "kind": "Oceanic trenches",
+        "readers": 15300,
+        "languages": 96
+      },
+      {
+        "title": "Kauaʻi",
+        "about": "Fourth-largest island in Hawaii",
+        "kind": "Volcanic islands",
+        "readers": 15255,
+        "languages": 62
+      },
+      {
+        "title": "Kīlauea",
+        "about": "Active volcano in Hawaii",
+        "kind": "Active volcanoes",
+        "readers": 15120,
+        "languages": 62
+      },
+      {
+        "title": "Mauna Loa",
+        "about": "Volcano in Hawaii, United States",
+        "kind": "Decade Volcanoes",
+        "readers": 15088,
+        "languages": 76
+      },
+      {
+        "title": "Baikonur Cosmodrome",
+        "about": "Spaceport in Kazakhstan leased to Russia",
+        "kind": "Exclusion zones",
+        "readers": 14973,
+        "languages": 81
+      },
+      {
+        "title": "Jordan River",
+        "about": "River that flows to the Dead Sea",
+        "kind": "Rivers of Asia",
+        "readers": 14929,
+        "languages": 117
+      },
+      {
+        "title": "Nevis",
+        "about": "Island in the Caribbean Sea",
+        "kind": "Oceanic trenches",
+        "readers": 14805,
+        "languages": 54
+      },
+      {
+        "title": "International Date Line",
+        "about": "Line dividing one calendar day from the next",
+        "kind": "Seas of the Arctic Ocean",
+        "readers": 14679,
+        "languages": 72
+      },
+      {
+        "title": "Lake Erie",
+        "about": "One of the Great Lakes in North America",
+        "kind": "Ship canals",
+        "readers": 14620,
+        "languages": 100
+      },
+      {
+        "title": "Great Salt Lake",
+        "about": "Salt lake in Utah, United States",
+        "kind": "Saline lakes",
+        "readers": 14606,
+        "languages": 68
+      },
+      {
+        "title": "Cenote",
+        "about": "Natural pit or sinkhole that exposes groundwater underneath",
+        "kind": "Caves of Mexico",
+        "readers": 14596,
+        "languages": 42
+      },
+      {
+        "title": "Rainforest",
+        "about": "Type of forest with high rainfall",
+        "kind": "Rainforests",
+        "readers": 14595,
+        "languages": 116
+      },
+      {
+        "title": "Techno",
+        "about": "Genre of electronic dance music",
+        "kind": "Straits",
+        "readers": 14547,
+        "languages": 61
+      },
+      {
+        "title": "L'Anse aux Meadows",
+        "about": "Norse archaeological site in Newfoundland, Canada",
+        "kind": "Ghost towns",
+        "readers": 14071,
+        "languages": 52
+      },
+      {
+        "title": "Operation Crossroads",
+        "about": "1946 nuclear weapon tests at Bikini Atoll",
+        "kind": "Coral reefs",
+        "readers": 13894,
+        "languages": 32
+      },
+      {
+        "title": "Bay of Bengal",
+        "about": "Northeastern part of the Indian Ocean",
+        "kind": "Islands of the Indian Ocean",
+        "readers": 13846,
+        "languages": 126
+      },
+      {
+        "title": "Mekong",
+        "about": "Major river in Southeast Asia",
+        "kind": "Rivers of Asia",
+        "readers": 13726,
+        "languages": 117
+      },
+      {
+        "title": "Roosevelt Island",
+        "about": "Island and neighborhood in New York City",
+        "kind": "Straits",
+        "readers": 13705,
+        "languages": 36
+      },
+      {
+        "title": "Ford Field",
+        "about": "Stadium in Detroit, Michigan",
+        "kind": "Ship canals",
+        "readers": 13553,
+        "languages": 29
+      },
+      {
+        "title": "Mainland China",
+        "about": "Geopolitical term for China without Hong Kong, Macao, and Taiwan",
+        "kind": "Straits",
+        "readers": 13471,
+        "languages": 67
+      },
+      {
+        "title": "La Jolla",
+        "about": "Neighborhood in San Diego, California, United States",
+        "kind": "Hot springs",
+        "readers": 13410,
+        "languages": 40
+      },
+      {
+        "title": "Baffin Island",
+        "about": "Largest Arctic island in Nunavut, Canada",
+        "kind": "Seas of the Arctic Ocean",
+        "readers": 13215,
+        "languages": 92
+      },
+      {
+        "title": "Naxalite–Maoist insurgency",
+        "about": "Indian anti-government conflict since 1967",
+        "kind": "Rainforests",
+        "readers": 13143,
+        "languages": 25
+      },
+      {
+        "title": "Battle of the Hydaspes",
+        "about": "Part of the Indian campaign of Alexander the Great",
+        "kind": "Mountains of Pakistan",
+        "readers": 12873,
+        "languages": 48
+      },
+      {
+        "title": "Clipperton Island",
+        "about": "Atoll in the eastern Pacific Ocean",
+        "kind": "Uninhabited islands",
+        "readers": 12829,
+        "languages": 81
+      },
+      {
+        "title": "Mount Tambora",
+        "about": "Active stratovolcano on Sumbawa, Indonesia",
+        "kind": "Volcanoes of Indonesia",
+        "readers": 12638,
+        "languages": 69
+      },
+      {
+        "title": "Dunkirk",
+        "about": "Subprefecture and commune in Hauts-de-France, France",
+        "kind": "Straits",
+        "readers": 12601,
+        "languages": 113
+      },
+      {
+        "title": "Palawan",
+        "about": "Province in Mimaropa, Philippines",
+        "kind": "Biosphere reserves",
+        "readers": 12521,
+        "languages": 62
+      },
+      {
+        "title": "Pamir Mountains",
+        "about": "Mountain range in Central Asia",
+        "kind": "Mountains of Pakistan",
+        "readers": 12483,
+        "languages": 88
+      },
+      {
+        "title": "South China Sea",
+        "about": "Marginal sea of the Western Pacific Ocean",
+        "kind": "Marginal seas of the Pacific Ocean",
+        "readers": 12309,
+        "languages": 136
+      },
+      {
+        "title": "Teide",
+        "about": "Volcano and highest mountain in Spain",
+        "kind": "Decade Volcanoes",
+        "readers": 12277,
+        "languages": 102
+      },
+      {
+        "title": "Bryce Canyon National Park",
+        "about": "National park in Utah, United States",
+        "kind": "Rock formations",
+        "readers": 12189,
+        "languages": 54
+      },
+      {
+        "title": "Dnieper",
+        "about": "Major river in Eastern Europe",
+        "kind": "Rivers of Asia",
+        "readers": 12176,
+        "languages": 119
+      },
+      {
+        "title": "Krasnoyarsk Krai",
+        "about": "First-level administrative division of Russia",
+        "kind": "Seas of the Arctic Ocean",
+        "readers": 12066,
+        "languages": 110
+      },
+      {
+        "title": "Seine",
+        "about": "Major river in northern France",
+        "kind": "Straits",
+        "readers": 12006,
+        "languages": 119
+      },
+      {
+        "title": "Arabian Sea",
+        "about": "Sea of the northern Indian Ocean",
+        "kind": "Islands of the Indian Ocean",
+        "readers": 11650,
+        "languages": 137
+      },
+      {
+        "title": "Jan Mayen",
+        "about": "Norwegian island in the Arctic Ocean",
+        "kind": "Uninhabited islands",
+        "readers": 11612,
+        "languages": 102
+      },
+      {
+        "title": "Endorheic basin",
+        "about": "Closed drainage basin that has no outflow",
+        "kind": "Endorheic lakes",
+        "readers": 11526,
+        "languages": 50
+      },
+      {
+        "title": "Edwards Air Force Base",
+        "about": "US Air Force base in California",
+        "kind": "Exclusion zones",
+        "readers": 11365,
+        "languages": 44
+      },
+      {
+        "title": "Blackbuck",
+        "about": "Antelope native to India and Nepal",
+        "kind": "Deserts of Asia",
+        "readers": 11280,
+        "languages": 71
+      },
+      {
+        "title": "Lake Champlain",
+        "about": "Lake in New York, Vermont and Quebec",
+        "kind": "Biosphere reserves",
+        "readers": 11055,
+        "languages": 49
+      },
+      {
+        "title": "Mount Hood",
+        "about": "Stratovolcano in Oregon, United States",
+        "kind": "Active volcanoes",
+        "readers": 10978,
+        "languages": 40
+      },
+      {
+        "title": "Mammoth Cave National Park",
+        "about": "National park in Kentucky, United States",
+        "kind": "Limestone caves",
+        "readers": 10949,
+        "languages": 52
+      },
+      {
+        "title": "Lake Vostok",
+        "about": "Antarctica's largest known subglacial lake",
+        "kind": "Subglacial lakes",
+        "readers": 10754,
+        "languages": 70
+      },
+      {
+        "title": "Chinese Taipei",
+        "about": "Name used by Taiwan in international organizations and events",
+        "kind": "Straits",
+        "readers": 10462,
+        "languages": 54
+      },
+      {
+        "title": "Niger River",
+        "about": "Major river in West Africa",
+        "kind": "Rivers of Africa",
+        "readers": 10426,
+        "languages": 155
+      },
+      {
+        "title": "Pituffik Space Base",
+        "about": "US space base in Greenland",
+        "kind": "Seas of the Arctic Ocean",
+        "readers": 10285,
+        "languages": 25
+      },
+      {
+        "title": "Lord Howe Island",
+        "about": "Australian island in the Tasman Sea",
+        "kind": "Rainforests",
+        "readers": 10162,
+        "languages": 69
+      },
+      {
+        "title": "Lake Chad",
+        "about": "Lake in West-Central Africa",
+        "kind": "Endorheic lakes",
+        "readers": 10051,
+        "languages": 102
+      },
+      {
+        "title": "Deception Island",
+        "about": "Active volcanic island in the South Shetland archipelago",
+        "kind": "Active volcanoes",
+        "readers": 9891,
+        "languages": 34
+      },
+      {
+        "title": "Zion National Park",
+        "about": "National park in Utah, United States",
+        "kind": "Canyons and gorges of the United States",
+        "readers": 9860,
+        "languages": 50
+      },
+      {
+        "title": "Chimborazo",
+        "about": "Volcano and highest mountain in Ecuador",
+        "kind": "Extreme points of Earth",
+        "readers": 9552,
+        "languages": 81
+      },
+      {
+        "title": "Popocatépetl",
+        "about": "Stratovolcano in Puebla, Mexico",
+        "kind": "Active volcanoes",
+        "readers": 9297,
+        "languages": 70
+      },
+      {
+        "title": "Spratly Islands",
+        "about": "Disputed archipelago in the South China Sea",
+        "kind": "Coral reefs",
+        "readers": 9214,
+        "languages": 69
+      },
+      {
+        "title": "Cairo International Airport",
+        "about": "International airport in Egypt",
+        "kind": "Rivers of Africa",
+        "readers": 9192,
+        "languages": 51
+      },
+      {
+        "title": "Menorca",
+        "about": "Island in Spain",
+        "kind": "Biosphere reserves",
+        "readers": 9183,
+        "languages": 78
+      },
+      {
+        "title": "Lake Toba",
+        "about": "Volcanic lake located in North Sumatra Province, Indonesia",
+        "kind": "Volcanoes of Indonesia",
+        "readers": 9134,
+        "languages": 72
+      },
+      {
+        "title": "Sea of Japan",
+        "about": "Marginal sea between Japan, Russia and Korea",
+        "kind": "Marginal seas of the Pacific Ocean",
+        "readers": 9120,
+        "languages": 127
+      },
+      {
+        "title": "Calais",
+        "about": "Subprefecture and commune in Hauts-de-France, France",
+        "kind": "Straits",
+        "readers": 9066,
+        "languages": 104
+      },
+      {
+        "title": "Madras Presidency",
+        "about": "Administrative subdivision of India from 1652 to 1950",
+        "kind": "Coral reefs",
+        "readers": 9061,
+        "languages": 32
+      },
+      {
+        "title": "Auckland Islands",
+        "about": "Volcanic archipelago in New Zealand",
+        "kind": "Uninhabited islands",
+        "readers": 9045,
+        "languages": 53
+      },
+      {
+        "title": "Zambezi",
+        "about": "Major river in southern Africa",
+        "kind": "Rivers of Africa",
+        "readers": 8990,
+        "languages": 109
+      },
+      {
+        "title": "Timor",
+        "about": "Island in Indonesia and Timor-Leste",
+        "kind": "Oceanic trenches",
+        "readers": 8960,
+        "languages": 99
+      },
+      {
+        "title": "Pantanal",
+        "about": "Tropical wetland in Brazil, Bolivia and Paraguay",
+        "kind": "Biosphere reserves",
+        "readers": 8938,
+        "languages": 64
+      },
+      {
+        "title": "Sequoia National Park",
+        "about": "National park in California, United States",
+        "kind": "Biosphere reserves",
+        "readers": 8876,
+        "languages": 45
+      },
+      {
+        "title": "Port Royal",
+        "about": "Former town in Kingston Parish, Jamaica",
+        "kind": "Ghost towns",
+        "readers": 8750,
+        "languages": 42
+      },
+      {
+        "title": "Everglades National Park",
+        "about": "National park in Florida, United States",
+        "kind": "Biosphere reserves",
+        "readers": 8546,
+        "languages": 62
+      },
+      {
+        "title": "Kwajalein Atoll",
+        "about": "Atoll in the Marshall Islands",
+        "kind": "Coral reefs",
+        "readers": 8539,
+        "languages": 42
+      },
+      {
+        "title": "Navassa Island",
+        "about": "Disputed island in the Caribbean",
+        "kind": "Uninhabited islands",
+        "readers": 8505,
+        "languages": 97
+      },
+      {
+        "title": "Occidental Petroleum",
+        "about": "American oil company",
+        "kind": "Ghost towns",
+        "readers": 8441,
+        "languages": 21
+      },
+      {
+        "title": "Howland Island",
+        "about": "US-controlled coral island in the central Pacific Ocean",
+        "kind": "Uninhabited islands",
+        "readers": 8393,
+        "languages": 80
+      },
+      {
+        "title": "Glacier National Park (U.S.)",
+        "about": "National park in Montana, United States",
+        "kind": "Biosphere reserves",
+        "readers": 8381,
+        "languages": 54
+      },
+      {
+        "title": "Cyrene, Libya",
+        "about": "Ancient Greek and Roman city near present-day Shahhat, Libya",
+        "kind": "Decade Volcanoes",
+        "readers": 8369,
+        "languages": 73
+      },
+      {
+        "title": "Raja Ampat Islands",
+        "about": "Archipelago in Southwest Papua, Indonesia",
+        "kind": "Coral reefs",
+        "readers": 8340,
+        "languages": 36
+      },
+      {
+        "title": "La Palma",
+        "about": "Canary island",
+        "kind": "Active volcanoes",
+        "readers": 8185,
+        "languages": 64
+      },
+      {
+        "title": "Hot spring",
+        "about": "Spring produced by the emergence of geothermally heated groundwater",
+        "kind": "Hot springs",
+        "readers": 8119,
+        "languages": 73
+      },
+      {
+        "title": "CITES",
+        "about": "Multilateral treaty to protect flora and fauna",
+        "kind": "Volcanic islands",
+        "readers": 7802,
+        "languages": 65
+      },
+      {
+        "title": "Tropical rainforest",
+        "about": "Tropical broadleaf forest with high rainfall",
+        "kind": "Rainforests",
+        "readers": 7776,
+        "languages": 70
+      },
+      {
+        "title": "Grand Canyon National Park",
+        "about": "National park in Arizona, United States",
+        "kind": "Canyons and gorges of the United States",
+        "readers": 7750,
+        "languages": 50
+      },
+      {
+        "title": "St. Lawrence Seaway",
+        "about": "System of waterways in Canada and the US",
+        "kind": "Ship canals",
+        "readers": 7669,
+        "languages": 36
+      },
+      {
+        "title": "Eyjafjallajökull",
+        "about": "Glacier and volcano in Iceland",
+        "kind": "Active volcanoes",
+        "readers": 7542,
+        "languages": 74
+      },
+      {
+        "title": "Siachen Glacier",
+        "about": "Glacier in the Karakoram range in the Himalayas",
+        "kind": "Mountains of Pakistan",
+        "readers": 7530,
+        "languages": 46
+      },
+      {
+        "title": "Panama Canal Zone",
+        "about": "American concession in Panama between 1903 and 1979",
+        "kind": "Ship canals",
+        "readers": 7372,
+        "languages": 37
+      },
+      {
+        "title": "Ojos del Salado",
+        "about": "Earth's highest volcano",
+        "kind": "Active volcanoes",
+        "readers": 7230,
+        "languages": 70
+      },
+      {
+        "title": "Fried rice",
+        "about": "Asian rice dish",
+        "kind": "Coral reefs",
+        "readers": 7193,
+        "languages": 46
+      },
+      {
+        "title": "Mount Paektu",
+        "about": "Mountain on the China–North Korea border",
+        "kind": "Active volcanoes",
+        "readers": 6753,
+        "languages": 71
+      },
+      {
+        "title": "Senkaku Islands",
+        "about": "Disputed islands in the East China Sea",
+        "kind": "Uninhabited islands",
+        "readers": 6720,
+        "languages": 59
+      },
+      {
+        "title": "Mount Taranaki",
+        "about": "Volcano in North Island of New Zealand",
+        "kind": "Active volcanoes",
+        "readers": 6597,
+        "languages": 38
+      },
+      {
+        "title": "Manaslu",
+        "about": "8th-highest mountain on Earth",
+        "kind": "Eight-thousanders",
+        "readers": 6501,
+        "languages": 81
+      },
+      {
+        "title": "Farallon Islands",
+        "about": "Group of islands off the coast of California, United States",
+        "kind": "Rock formations",
+        "readers": 6476,
+        "languages": 23
+      },
+      {
+        "title": "Arches National Park",
+        "about": "National park in Utah, United States",
+        "kind": "Rock formations",
+        "readers": 6323,
+        "languages": 43
+      },
+      {
+        "title": "Prince Edward Islands",
+        "about": "Two small subantarctic islands belonging to South Africa",
+        "kind": "Volcanic islands",
+        "readers": 6317,
+        "languages": 50
+      },
+      {
+        "title": "Kołobrzeg",
+        "about": "Place in West Pomeranian Voivodeship, Poland",
+        "kind": "Hot springs",
+        "readers": 6313,
+        "languages": 61
+      },
+      {
+        "title": "Geyser",
+        "about": "Natural explosive eruption of hot water",
+        "kind": "Hot springs",
+        "readers": 6305,
+        "languages": 93
+      },
+      {
+        "title": "Ischia",
+        "about": "Volcanic island in the Tyrrhenian Sea",
+        "kind": "Supervolcanoes",
+        "readers": 6200,
+        "languages": 55
+      },
+      {
+        "title": "Sea of Okhotsk",
+        "about": "Marginal sea of the Pacific Ocean",
+        "kind": "Marginal seas of the Pacific Ocean",
+        "readers": 6184,
+        "languages": 107
+      },
+      {
+        "title": "Mono Lake",
+        "about": "Endorheic lake in California",
+        "kind": "Saline lakes",
+        "readers": 6143,
+        "languages": 46
+      },
+      {
+        "title": "Carlsbad Caverns National Park",
+        "about": "National park in New Mexico, United States",
+        "kind": "Limestone caves",
+        "readers": 6093,
+        "languages": 48
+      },
+      {
+        "title": "Fort McMurray",
+        "about": "Place in Alberta, Canada",
+        "kind": "Seas of the Arctic Ocean",
+        "readers": 6050,
+        "languages": 39
+      },
+      {
+        "title": "Laki",
+        "about": "Volcanic fissure in Iceland",
+        "kind": "Active volcanoes",
+        "readers": 6037,
+        "languages": 50
+      },
+      {
+        "title": "Yellow Sea",
+        "about": "Sea in northeast Asia between China and Korea",
+        "kind": "Marginal seas of the Pacific Ocean",
+        "readers": 5981,
+        "languages": 105
+      },
+      {
+        "title": "Cloud forest",
+        "about": "Type of rainforest",
+        "kind": "Rainforests",
+        "readers": 5969,
+        "languages": 48
+      },
+      {
+        "title": "Joe Louis Arena",
+        "about": "Former arena in Detroit, Michigan, US",
+        "kind": "Ship canals",
+        "readers": 5956,
+        "languages": 25
+      },
+      {
+        "title": "Salish Sea",
+        "about": "Marginal sea in British Columbia and Washington state",
+        "kind": "Marginal seas of the Pacific Ocean",
+        "readers": 5939,
+        "languages": 35
+      },
+      {
+        "title": "Taal Volcano",
+        "about": "Volcano in Batangas, Philippines",
+        "kind": "Decade Volcanoes",
+        "readers": 5912,
+        "languages": 49
+      },
+      {
+        "title": "Lake Turkana",
+        "about": "Alkaline lake on the border of Ethiopia and Kenya",
+        "kind": "Saline lakes",
+        "readers": 5839,
+        "languages": 80
+      },
+      {
+        "title": "Anak Krakatoa",
+        "about": "Volcanic island in the Sunda Strait, Indonesia",
+        "kind": "Volcanoes of Indonesia",
+        "readers": 5788,
+        "languages": 26
+      },
+      {
+        "title": "Coconut milk",
+        "about": "Liquid extracted from coconuts",
+        "kind": "Coral reefs",
+        "readers": 5699,
+        "languages": 71
+      },
+      {
+        "title": "Mount Ruapehu",
+        "about": "Volcano in New Zealand",
+        "kind": "Supervolcanoes",
+        "readers": 5697,
+        "languages": 50
+      },
+      {
+        "title": "Oceanic trench",
+        "about": "Long and narrow depressions of the sea floor",
+        "kind": "Oceanic trenches",
+        "readers": 5453,
+        "languages": 61
+      },
+      {
+        "title": "Antarctic Peninsula",
+        "about": "Peninsula located in northern Antarctica",
+        "kind": "Exclusion zones",
+        "readers": 5442,
+        "languages": 69
+      },
+      {
+        "title": "Tonga Trench",
+        "about": "Deepest oceanic trench in the southwestern Pacific Ocean",
+        "kind": "Extreme points of Earth",
+        "readers": 5434,
+        "languages": 36
+      },
+      {
+        "title": "Mount Baker",
+        "about": "Mountain in Washington state, United States",
+        "kind": "Active volcanoes",
+        "readers": 5424,
+        "languages": 36
+      },
+      {
+        "title": "Kos",
+        "about": "Island in Greece",
+        "kind": "Oceanic trenches",
+        "readers": 5419,
+        "languages": 63
+      },
+      {
+        "title": "Welland Canal",
+        "about": "Ship canal in Ontario, Canada, connecting Lake Ontario and Lake Erie",
+        "kind": "Ship canals",
+        "readers": 5414,
+        "languages": 27
+      },
+      {
+        "title": "Mount Mazama",
+        "about": "Complex volcano in the Cascade Range",
+        "kind": "Active volcanoes",
+        "readers": 5370,
+        "languages": 24
+      },
+      {
+        "title": "Coral Sea",
+        "about": "Marginal sea of the South Pacific off the northeast coast of Australia",
+        "kind": "Marginal seas of the Pacific Ocean",
+        "readers": 5273,
+        "languages": 96
+      },
+      {
+        "title": "Qumran",
+        "about": "Archaeological site in the West Bank",
+        "kind": "Deserts of Asia",
+        "readers": 5221,
+        "languages": 45
+      },
+      {
+        "title": "Chaco Culture National Historical Park",
+        "about": "U.S. national park in New Mexico",
+        "kind": "Canyons and gorges of the United States",
+        "readers": 5194,
+        "languages": 49
+      },
+      {
+        "title": "Jarvis Island",
+        "about": "Coral island in the South Pacific Ocean",
+        "kind": "Uninhabited islands",
+        "readers": 5008,
+        "languages": 81
+      },
+      {
+        "title": "Spa",
+        "about": "Location where mineral-rich spring water is used to give medicinal baths",
+        "kind": "Hot springs",
+        "readers": 4956,
+        "languages": 29
+      },
+      {
+        "title": "Enewetak Atoll",
+        "about": "Coral atoll in the Marshall Islands; site of U.S. nuclear testing during the Cold War",
+        "kind": "Coral reefs",
+        "readers": 4766,
+        "languages": 36
+      },
+      {
+        "title": "Karakoram Highway",
+        "about": "International highway running through Pakistan and China",
+        "kind": "Mountains of Pakistan",
+        "readers": 4751,
+        "languages": 49
+      },
+      {
+        "title": "Fuji Speedway",
+        "about": "Motorsport track in Japan",
+        "kind": "Oceanic trenches",
+        "readers": 4727,
+        "languages": 38
+      },
+      {
+        "title": "Whakaari / White Island",
+        "about": "Island volcano in New Zealand's Bay of Plenty",
+        "kind": "Supervolcanoes",
+        "readers": 4723,
+        "languages": 37
+      },
+      {
+        "title": "Cocos Island",
+        "about": "Island designated as a National Park off the shore of Costa Rica",
+        "kind": "Volcanic islands",
+        "readers": 4633,
+        "languages": 58
+      },
+      {
+        "title": "Banda Islands",
+        "about": "Volcanic islands in the Banda Sea, Maluku, Indonesia",
+        "kind": "Islands of the Indian Ocean",
+        "readers": 4633,
+        "languages": 43
+      },
+      {
+        "title": "L'Aquila",
+        "about": "Comune in Abruzzo, Italy",
+        "kind": "Ghost towns",
+        "readers": 4554,
+        "languages": 101
+      },
+      {
+        "title": "Hierapolis",
+        "about": "Ancient Greek city",
+        "kind": "Hot springs",
+        "readers": 4546,
+        "languages": 53
+      },
+      {
+        "title": "Ulithi",
+        "about": "Atoll in Yap, Federated States of Micronesia",
+        "kind": "Coral reefs",
+        "readers": 4540,
+        "languages": 25
+      },
+      {
+        "title": "Azure Window",
+        "about": "Former natural arch in Gozo, Malta",
+        "kind": "Rock formations",
+        "readers": 4481,
+        "languages": 40
+      },
+      {
+        "title": "Lake Van",
+        "about": "Large salt lake in eastern Turkey",
+        "kind": "Saline lakes",
+        "readers": 4442,
+        "languages": 87
+      },
+      {
+        "title": "Banten",
+        "about": "Province in Java, Indonesia",
+        "kind": "Islands of the Indian Ocean",
+        "readers": 4436,
+        "languages": 78
+      },
+      {
+        "title": "White Sea–Baltic Canal",
+        "about": "Ship canal in Russia",
+        "kind": "Ship canals",
+        "readers": 4403,
+        "languages": 50
+      }
+    ]
   },
   "collected": {
     "history-civilizations": "2026-12-25T19:54:03.985258+00:00",
     "mystery-unsolved": "2026-12-25T20:08:44.914775+00:00",
     "science-universe": "2026-12-25T20:23:07.422062+00:00",
     "real-stories-events": "2026-12-25T20:36:43.748689+00:00",
-    "business-billionaires": "2026-12-25T20:51:10.407985+00:00"
+    "business-billionaires": "2026-12-25T20:51:10.407985+00:00",
+    "hidden-world-geography": "2026-12-25T21:08:55.528703+00:00"
   }
 }
