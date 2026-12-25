@@ -66,7 +66,7 @@ def search_wikipedia_titles(query: str, limit: int = 10) -> list[str]:
 
 
 def fetch_wikipedia_article(title: str) -> dict[str, Any] | None:
-    params = urllib.parse.urlencode({"action": "query", "prop": "extracts|info", "inprop": "url", "explaintext": "1", "exintro": "0", "exchars": "3800", "redirects": "1", "titles": title, "format": "json"})
+    params = urllib.parse.urlencode({"action": "query", "prop": "extracts|info", "inprop": "url", "explaintext": "1", "exintro": "0", "exchars": "18000", "redirects": "1", "titles": title, "format": "json"})
     data = _http_get_json(f"https://en.wikipedia.org/w/api.php?{params}")
     pages = data.get("query", {}).get("pages", {})
     if not pages:
@@ -123,65 +123,68 @@ def translate_text_free(text: str, target_lang: str, timeout: int = 8) -> str | 
 
 
 def build_topic_pack_from_article(article: dict[str, Any], category_slug: str, *, translate_online: bool = True) -> dict[str, Any] | None:
+    """Build a research-led long-form script pack from up to 18 source-backed sections.
+
+    Each translated section stays within the free translation endpoint's safe text limit.
+    A topic is rejected if the source extract cannot support a genuinely long-form script.
+    """
     sentences = _split_clean_sentences(article["extract"])
-    if len(sentences) < 5:
+    chunks: list[str] = []
+    current = ""
+    for sentence in sentences:
+        candidate = (current + " " + sentence).strip()
+        if len(candidate) > 420 and current:
+            chunks.append(current)
+            current = sentence
+        else:
+            current = candidate
+    if current:
+        chunks.append(current)
+    chunks = [x for x in chunks if len(x) >= 180]
+    if len(chunks) < 16:
         return None
-    while len(sentences) < 7:
-        sentences.append(f"Verified historical and factual records for {article['title']} are documented in public encyclopedias.")
+    chunks = chunks[:18]
+    chapter_keys = ["hook", "context", "timeline", "chart", "mechanism", "comparison"] + [f"deep_dive_{i:02d}" for i in range(7, len(chunks))] + ["closing"]
+    if len(chapter_keys) > len(chunks):
+        chapter_keys = chapter_keys[:len(chunks)]
+    if len(chunks) < 16:
+        return None
     title = article["title"]
-    chapter_keys = ["hook", "context", "timeline", "chart", "mechanism", "comparison", "closing"]
-    chosen_en = [sentences[0], sentences[1], sentences[2], sentences[3], sentences[4], sentences[5], f"What part of {title} surprised you the most? Share your thoughts in the comments."]
     chapters: list[dict[str, Any]] = []
     ur_ok_all = True
     hi_ok_all = True
-    for key, en_line in zip(chapter_keys, chosen_en):
+    for idx, (key, en_line) in enumerate(zip(chapter_keys, chunks)):
+        if idx == len(chunks) - 1:
+            en_line = f"To understand the lasting significance of {title}, connect the evidence, chronology, and human decisions explored in this documentary. What surprised you most?"
         ur_line = translate_text_free(en_line, "ur") if translate_online else None
         hi_line = translate_text_free(en_line, "hi") if translate_online else None
         if not ur_line:
             ur_ok_all = False
-            ur_line = ""  # NEVER substitute English text as fake Urdu
+            ur_line = ""
         if not hi_line:
             hi_ok_all = False
-            hi_line = ""  # NEVER substitute English text as fake Hindi
-        chapters.append({
-            "key": key,
-            "duration": 30.0,
-            "ur": ur_line,
-            "en": en_line,
-            "hi": hi_line,
-        })
-    translation_status = {
-        "en": "ok",
-        "ur": "ok" if ur_ok_all else "incomplete",
-        "hi": "ok" if hi_ok_all else "incomplete",
-    }
-    word_count = len(article["extract"].split())
-    estimated_seconds = 510 if word_count >= 1000 else 210
+            hi_line = ""
+        chapters.append({"key": key, "duration": 30.0, "ur": ur_line, "en": en_line, "hi": hi_line})
+    translation_status = {"en": "ok", "ur": "ok" if ur_ok_all else "incomplete", "hi": "ok" if hi_ok_all else "incomplete"}
     candidate = TopicCandidate(
-        title=title,
-        category_slug=category_slug,
-        summary=" ".join(sentences[:2])[:420],
+        title=title, category_slug=category_slug,
+        summary=" ".join(sentences[:3])[:700],
         sources=[
             {"title": f"Wikipedia — {title}", "url": article["url"]},
             {"title": f"Encyclopaedia Britannica Search — {title}", "url": article["britannica_search_url"]},
         ],
         scores={"audience_interest": 84, "viral_curiosity": 80, "storytelling": 85, "verified_sources": 92, "visual_potential": 82, "competition_gap": 78},
-        research_notes=f"Auto-researched from live Wikipedia API on {datetime.now(timezone.utc).strftime('%Y-%m-%d')}.",
+        research_notes=f"Long-form research extract collected from {article['url']} on {datetime.now(timezone.utc).strftime('%Y-%m-%d')}.",
     )
     clean_kw = [w for w in re.findall(r"[A-Za-z0-9]+", title) if len(w) > 3][:5] + [category_slug.replace("-", " ").title(), "Urdu Documentary"]
     return {
-        "candidate": candidate,
-        "estimated_seconds": estimated_seconds,
-        "translation_status": translation_status,
-        "keywords": clean_kw,
-        "headline": title.upper()[:46],
+        "candidate": candidate, "estimated_seconds": 540, "translation_status": translation_status,
+        "keywords": clean_kw, "headline": title.upper()[:46],
         "accent": CATEGORY_ACCENTS.get(category_slug, "#38bdf8"),
         "timeline": _extract_timeline_points(article["extract"], title),
-        "chart_labels": ["Source\nVerification", "Story\nClarity", "Timeline\nDepth", "Visual\nPotential"],
-        "chart_targets": [92, 85, 84, 82],
-        "chapters": chapters,
+        "chart_labels": ["Research Evidence", "Chronology", "Key Mechanism", "Measured Impact"],
+        "chart_targets": [92, 85, 84, 82], "chapters": chapters,
     }
-
 
 def discover_live_topic_for_category(category_slug: str, existing_history: list[dict[str, Any]], avoid_topics: list[str] | None = None, *, day_seed: int = 0, translate_online: bool = True) -> dict[str, Any] | None:
     queries = CATEGORY_SEARCH_QUERIES.get(category_slug, CATEGORY_SEARCH_QUERIES["history-civilizations"])
