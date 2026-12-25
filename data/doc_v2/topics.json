@@ -111,5 +111,40 @@
         "url": "https://en.wikipedia.org/wiki/Great_Bath"
       }
     ]
+  },
+  {
+    "production_id": "doc2-20261225-science-univ-b2f5ee36",
+    "pack_id": "seeing-the-unseeable-black-holes",
+    "topic": "Black Holes: How We Saw the Unseeable",
+    "title_ur": "بلیک ہول: جو نظر نہیں آتا، اسے کیسے دیکھا گیا؟",
+    "category_slug": "science-universe",
+    "status": "in_production",
+    "sources": [
+      {
+        "id": "nasa",
+        "title": "NASA Science: Black Holes",
+        "url": "https://science.nasa.gov/universe/black-holes/"
+      },
+      {
+        "id": "nobel",
+        "title": "Nobel Prize in Physics 2020: Popular information",
+        "url": "https://www.nobelprize.org/prizes/physics/2020/popular-information/"
+      },
+      {
+        "id": "eso",
+        "title": "ESO: First image of a black hole (eso1907)",
+        "url": "https://www.eso.org/public/news/eso1907/"
+      },
+      {
+        "id": "nsf",
+        "title": "U.S. National Science Foundation: Sagittarius A* image",
+        "url": "https://www.nsf.gov/news/we-got-it-astronomers-reveal-first-image-black-hole-heart"
+      },
+      {
+        "id": "gw",
+        "title": "Wikipedia: First observation of gravitational waves",
+        "url": "https://en.wikipedia.org/wiki/First_observation_of_gravitational_waves"
+      }
+    ]
   }
 ]

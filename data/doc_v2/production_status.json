@@ -35,5 +35,31 @@
     "pack_id": "mohenjo-daro-water-city",
     "category_slug": "history-civilizations",
     "updated_at": "2026-12-25T13:55:41.367157+00:00"
+  },
+  {
+    "production_id": "doc2-20261225-science-univ-b2f5ee36",
+    "started_at": "2026-12-25T13:56:18.072682+00:00",
+    "status": "running",
+    "attempts": 1,
+    "stages": {
+      "research": {
+        "status": "done",
+        "at": "2026-12-25T13:56:18.072701+00:00"
+      },
+      "script": {
+        "status": "done",
+        "at": "2026-12-25T13:56:18.073969+00:00"
+      },
+      "fact_check": {
+        "status": "done",
+        "at": "2026-12-25T13:56:18.074796+00:00"
+      }
+    },
+    "log": [],
+    "title": "Black Holes: How We Saw the Unseeable",
+    "title_ur": "بلیک ہول: جو نظر نہیں آتا، اسے کیسے دیکھا گیا؟",
+    "pack_id": "seeing-the-unseeable-black-holes",
+    "category_slug": "science-universe",
+    "updated_at": "2026-12-25T13:56:18.074783+00:00"
   }
 ]
