@@ -50,9 +50,11 @@ jobs:
             doc-v2-frames-${{ github.ref_name }}-
       - name: Run autonomous daily documentary producer
         run: |
+          export BLENDER_BIN="$RUNNER_TEMP/blender-5.0.1-linux-x64/blender"
           export PATH="$RUNNER_TEMP/blender-5.0.1-linux-x64:$PATH"
+          test -x "$BLENDER_BIN"
           command -v blender
-          blender --version
+          "$BLENDER_BIN" --version
           python -m documentary_v2.auto_producer .
       - name: Save chapter frames even when a render fails
         if: always()
