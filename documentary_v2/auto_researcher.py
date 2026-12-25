@@ -6,12 +6,17 @@ import json
 import re
 import urllib.parse
 import urllib.request
+from urllib.parse import urlparse
 from datetime import datetime, timezone
 from typing import Any
 
 from documentary_v2.topic_engine import TopicCandidate, normalize_title
 
 USER_AGENT = "BubuStudioV2/2.1 (https://github.com/shahzaibz481-hue/Bubu-studio; educational documentary bot)"
+TRUSTED_SOURCE_DOMAINS = ("nasa.gov", "unesco.org", "britannica.com", "smithsonianmag.com",
+    "si.edu", "nature.com", "science.org", "noaa.gov", "history.com", "loc.gov",
+    "archives.gov", "worldbank.org", "un.org", "who.int", "nationalgeographic.com",
+    "jstor.org", "doi.org", "gov.uk", "edu")
 
 CATEGORY_SEARCH_QUERIES: dict[str, list[str]] = {
     "history-civilizations": [
@@ -66,7 +71,7 @@ def search_wikipedia_titles(query: str, limit: int = 10) -> list[str]:
 
 
 def fetch_wikipedia_article(title: str) -> dict[str, Any] | None:
-    params = urllib.parse.urlencode({"action": "query", "prop": "extracts|info", "inprop": "url", "explaintext": "1", "exintro": "0", "redirects": "1", "titles": title, "format": "json"})
+    params = urllib.parse.urlencode({"action": "query", "prop": "extracts|info|extlinks", "inprop": "url", "explaintext": "1", "exintro": "0", "ellimit": "50", "redirects": "1", "titles": title, "format": "json"})
     data = _http_get_json(f"https://en.wikipedia.org/w/api.php?{params}")
     pages = data.get("query", {}).get("pages", {})
     if not pages:
@@ -79,7 +84,17 @@ def fetch_wikipedia_article(title: str) -> dict[str, Any] | None:
     fullurl = str(page.get("fullurl", "")).strip()
     if len(extract) < 350 or not fullurl.startswith("https://"):
         return None
-    return {"title": canonical_title, "url": fullurl, "extract": extract, "britannica_search_url": f"https://www.britannica.com/search?query={urllib.parse.quote(canonical_title)}"}
+    external = []
+    for link in page.get("extlinks", []):
+        url = str(link.get("*", "")).strip()
+        host = urlparse(url).netloc.lower().split(":")[0]
+        if url.startswith("https://") and any(host == domain or host.endswith("." + domain) for domain in TRUSTED_SOURCE_DOMAINS):
+            if url not in [x["url"] for x in external]:
+                external.append({"title": host, "url": url})
+        if len(external) >= 5:
+            break
+    sources = [{"title": f"Wikipedia — {canonical_title}", "url": fullurl}] + external
+    return {"title": canonical_title, "url": fullurl, "extract": extract[:18000], "sources": sources}
 
 
 def _split_clean_sentences(text: str) -> list[str]:
@@ -156,6 +171,9 @@ def build_topic_pack_from_article(article: dict[str, Any], category_slug: str, *
                 fact = (sentence[:42].strip(), value)
                 if fact not in numeric_facts:
                     numeric_facts.append(fact)
+    sources = article.get("sources", [])
+    if len(sources) < 2 or not any(urlparse(x.get("url", "")).netloc.lower().endswith(TRUSTED_SOURCE_DOMAINS) for x in sources[1:]):
+        return None
     if len(timeline) < 4 or len(numeric_facts) < 4:
         return None
     numeric_facts = numeric_facts[:6]
@@ -188,10 +206,7 @@ def build_topic_pack_from_article(article: dict[str, Any], category_slug: str, *
     candidate = TopicCandidate(
         title=title, category_slug=category_slug,
         summary=" ".join(sentences[:3])[:700],
-        sources=[
-            {"title": f"Wikipedia — {title}", "url": article["url"]},
-            {"title": f"Encyclopaedia Britannica Search — {title}", "url": article["britannica_search_url"]},
-        ],
+        sources=sources,
         scores={"audience_interest": 84, "viral_curiosity": 80, "storytelling": 85, "verified_sources": 92, "visual_potential": 82, "competition_gap": 78},
         research_notes=f"Long-form research extract collected from {article['url']} on {datetime.now(timezone.utc).strftime('%Y-%m-%d')}.",
     )
