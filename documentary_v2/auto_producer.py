@@ -194,7 +194,7 @@ def cmd_plan(a: argparse.Namespace) -> int:
     if a.pack.startswith("style-sample"): return cmd_sample(a)
     if reason := style_gate(DATA): print(f"[plan] on hold: {reason}"); return output(chunks_main=[], chunks_shorts=[], pid="")
     now, work = datetime.now(timezone.utc), Path(a.work); pid = pack = None; feedback = None
-    status = load(DATA / "production_status.json", []); live = next((r for r in status if r["status"] in ("running", "paused") and a.pack in ("", r.get("pack_id"))), None)
+    status = load(DATA / "production_status.json", []); live = next((r for r in status if (r["status"] in ("running", "paused") and not a.pack) or (a.pack and a.pack == r.get("pack_id") and r["status"] not in ("completed", "failed"))), None)
     if live and live["attempts"] >= MAX_ATTEMPTS:
         with_state(lambda: set_stage(live["production_id"], "review", "failed", status="failed", error=f"stopped after {MAX_ATTEMPTS} attempts"), "doc-v2: stop production after repeated failures"); live = None
     if live: pid = live["production_id"]; pack = load(DATA / "packs" / f"{live['pack_id']}.json", None); print(f"[plan] resuming {pid}")
@@ -315,6 +315,12 @@ def record_for(prod: dict[str, Any], v: dict[str, Any], r: dict[str, Any], qc: d
         "chapters": [{"start": round(t, 1), "title": n} for t, n in zip(v["chapter_starts"], v["chapter_titles"])] if main else [], "seo": seo, "qc_passed": qc["qc_passed"], "qc": qc, "script_origin": pack.get("origin", "local_model"), **{k: pack.get(k) for k in ("series_topic_id", "episode_id", "part_number", "total_parts")}}
 
 
+def all_delivered(prod: dict[str, Any]) -> bool:
+    """True once the documentary and every Short of this production are in the review queue."""
+    have = {x["production_id"] for x in load(DATA / "review_queue.json", [])}; pid = prod["production_id"]
+    return all((pid if v["mode"] == "main" else f"{pid}-{v['id']}") in have for v in prod["videos"])
+
+
 def cmd_finish(a: argparse.Namespace) -> int:
     work = Path(a.work); pid = a.pid; prod = fetch_bundle(pid, work); group = a.group; videos = [v for v in prod["videos"] if (v["mode"] != "short") == (group == "main")]; category = get_category_title_for_slug(prod["pack"]["category_slug"], "Documentary"); tag = f"doc-v2-{pid}"; base = f"{S.RELEASE_BASE}{tag}/"; stage = "assembly"; records, failures = [], []
     try:
@@ -355,9 +361,9 @@ def cmd_finish(a: argparse.Namespace) -> int:
             if h.get("production_id") in prod["pack"].get("replaces", []) and records: h["status"] = "superseded"
         atomic_write_json(DATA / "topics.json", hist)
         for s in ("render", "assembly", "hosting") if records else ("render", "assembly"): set_stage(pid, s, "done" if group == "shorts" or s != "render" else "running")
-        set_stage(pid, "quality_check", "failed" if failures else "done", error=" | ".join(failures) or None); done = group == "shorts" and not failures; set_stage(pid, "review", "done" if records else "failed", **({"status": "completed"} if done else {"status": "needs_attention"} if group == "shorts" else {}))
+        set_stage(pid, "quality_check", "failed" if failures else "done", error=" | ".join(failures) or None); done = not failures and all_delivered(prod); set_stage(pid, "review", "done" if records else "failed", **({"status": "completed"} if done else {"status": "needs_attention"} if failures else {}))
     with_state(deliver, f"doc-v2: deliver {group} of {pid} to review")
-    if in_actions() and group == "shorts" and not failures: gh("release", "delete", work_tag(pid), "--repo", S.REPO, "--yes", "--cleanup-tag", check=False)
+    if in_actions() and not failures and all_delivered(prod): gh("release", "delete", work_tag(pid), "--repo", S.REPO, "--yes", "--cleanup-tag", check=False)
     return 1 if failures else 0
 
 

@@ -112,7 +112,7 @@ jobs:
   finish_shorts:
     name: Assemble and check the Shorts
     needs: [plan, render_shorts, finish_main]
-    if: ${{ !cancelled() && needs.plan.result == 'success' && needs.plan.outputs.pid != '' }}
+    if: ${{ !cancelled() && needs.plan.result == 'success' && needs.plan.outputs.pid != '' && !startsWith(needs.plan.outputs.pid, 'style-sample') }}
     runs-on: ubuntu-latest
     timeout-minutes: 180
     env: { GROUP: shorts }
