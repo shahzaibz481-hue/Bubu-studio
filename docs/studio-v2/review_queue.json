@@ -435,5 +435,499 @@
     "publication_records": {},
     "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc2-doc2-20261224-history-civi-9dd8ca0c/final_1080p.mp4",
     "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc2-doc2-20261224-history-civi-9dd8ca0c/thumbnail.png"
+  },
+  {
+    "production_id": "doc2-20261224-real-stories-f2d1ec97",
+    "mode": "main",
+    "title": "Antarctica",
+    "category": "Real Stories & Events",
+    "category_slug": "real-stories-events",
+    "series_topic_id": "topic-20261224-094b24",
+    "episode_id": "topic-20261224-094b24-p1",
+    "part_number": 1,
+    "total_parts": 1,
+    "previous_part_id": null,
+    "continuation_hook": null,
+    "scheduled_date": "2026-12-24",
+    "selection_mode": "live_wikipedia_auto",
+    "duration_seconds": 210.0,
+    "size_mb": 18.85,
+    "size_in_target_60_100_mb": false,
+    "video_path": "data/doc_v2/runs/doc2-20261224-real-stories-f2d1ec97/final_1080p.mp4",
+    "thumbnail_path": "data/doc_v2/runs/doc2-20261224-real-stories-f2d1ec97/thumbnail.png",
+    "subtitles": {
+      "ur_srt": "data/doc_v2/runs/doc2-20261224-real-stories-f2d1ec97/subtitles_ur.srt",
+      "ur_vtt": "data/doc_v2/runs/doc2-20261224-real-stories-f2d1ec97/subtitles_ur.vtt",
+      "en_vtt": "data/doc_v2/runs/doc2-20261224-real-stories-f2d1ec97/subtitles_en.vtt",
+      "hi_vtt": "data/doc_v2/runs/doc2-20261224-real-stories-f2d1ec97/subtitles_hi.vtt"
+    },
+    "audio": {
+      "engine": "edge-tts (ur-PK-AsadNeural)",
+      "voice_narrated": true
+    },
+    "sources": [
+      {
+        "title": "Wikipedia — Antarctica",
+        "url": "https://en.wikipedia.org/wiki/Antarctica"
+      },
+      {
+        "title": "Encyclopaedia Britannica Search — Antarctica",
+        "url": "https://www.britannica.com/search?query=Antarctica"
+      }
+    ],
+    "seo": {
+      "youtube": {
+        "title": "Antarctica | Real Stories & Events Documentary (Urdu)",
+        "description": "Antarctica: Antarctica ( ) is Earth's southernmost and least-populated continent.\n\nAntarctica ( ) is Earth's southernmost and least-populated continent. Situated almost entirely south of the Antarctic Circle and surrounded by the Southern Ocean (also known as the Antarctic Ocean), it contains the geographic South Pole.\n\nSources & References:\n- Wikipedia — Antarctica: https://en.wikipedia.org/wiki/Antarctica\n- Encyclopaedia Britannica Search — Antarctica: https://www.britannica.com/search?query=Antarctica\n\n#Antarctica #RealStoriesEvents #UrduDocumentary",
+        "tags": [
+          "Antarctica",
+          "Real Stories Events",
+          "Urdu Documentary"
+        ],
+        "thumbnail_concept": "High-contrast focal visual for 'Antarctica' with bold 3-word Urdu hook overlay.",
+        "schedule": {
+          "platform": "youtube",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "youtube_shorts": {
+        "title": "Antarctica — Shocking Fact #Shorts",
+        "caption": "Antarctica: Antarctica ( ) is Earth's southernmost and least-populated continent.\n\nFull documentary on our channel. #Shorts #Antarctica #RealStoriesEvents #UrduDocumentary",
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "youtube_shorts",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "tiktok": {
+        "caption": "Antarctica: Antarctica ( ) is Earth's southernmost and least-populated continent. — Watch till the end! #Antarctica #RealStoriesEvents #UrduDocumentary #UrduDocumentary #DidYouKnow",
+        "min_spacing_hours": 3,
+        "daily_target": 8,
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "tiktok",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "instagram": {
+        "caption": "Antarctica\n\nAntarctica ( ) is Earth's southernmost and least-populated continent. Situated almost entirely south of the Antarctic Circle and surrounded by the Southern Ocean (also known as the Antarctic Ocean), it contains the geographic South Pole....\n\nSave & share this story.\n#Antarctica #RealStoriesEvents #UrduDocumentary",
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "instagram",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "facebook": {
+        "caption": "Antarctica (Real Stories & Events)\n\nAntarctica: Antarctica ( ) is Earth's southernmost and least-populated continent.\n\nAntarctica ( ) is Earth's southernmost and least-populated continent. Situated almost entirely south of the Antarctic Circle and surrounded by the Southern Ocean (also known as the Antarctic Ocean), it contains the geographic South Pole.\n\nSources:\n- Wikipedia — Antarctica: https://en.wikipedia.org/wiki/Antarctica\n- Encyclopaedia Britannica Search — Antarctica: https://www.britannica.com/search?query=Antarctica",
+        "aspect_ratio": "16:9",
+        "schedule": {
+          "platform": "facebook",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      }
+    },
+    "qc_passed": true,
+    "qc": {
+      "qc_passed": true,
+      "native_resolution": "1920x1080",
+      "output_resolution": "1920x1080",
+      "is_upscaled": false,
+      "checks": [
+        {
+          "name": "mp4_exists",
+          "passed": true,
+          "detail": "Size: 19764731 bytes",
+          "severity": "error"
+        },
+        {
+          "name": "resolution_1080p",
+          "passed": true,
+          "detail": "Detected 1920x1080 (target 1920x1080)",
+          "severity": "error"
+        },
+        {
+          "name": "fps_24",
+          "passed": true,
+          "detail": "Detected 24.00 FPS (target 24.0)",
+          "severity": "error"
+        },
+        {
+          "name": "audio_stream",
+          "passed": true,
+          "detail": "Audio stream present.",
+          "severity": "error"
+        },
+        {
+          "name": "resolution_honesty_logged",
+          "passed": true,
+          "detail": "Native: 1920x1080 | Output: 1920x1080 | Upscaled: False",
+          "severity": "error"
+        },
+        {
+          "name": "thumbnail_present",
+          "passed": true,
+          "detail": "Thumbnail verified.",
+          "severity": "error"
+        },
+        {
+          "name": "subtitle_ur_srt",
+          "passed": true,
+          "detail": "Present",
+          "severity": "error"
+        },
+        {
+          "name": "subtitle_ur_vtt",
+          "passed": true,
+          "detail": "Present",
+          "severity": "error"
+        },
+        {
+          "name": "subtitle_en_vtt",
+          "passed": true,
+          "detail": "Present",
+          "severity": "error"
+        },
+        {
+          "name": "subtitle_hi_vtt",
+          "passed": true,
+          "detail": "Present",
+          "severity": "error"
+        },
+        {
+          "name": "credible_sources",
+          "passed": true,
+          "detail": "2 verified source URLs attached.",
+          "severity": "error"
+        },
+        {
+          "name": "seo_metadata",
+          "passed": true,
+          "detail": "Platform SEO metadata populated.",
+          "severity": "error"
+        },
+        {
+          "name": "visual_variety",
+          "passed": true,
+          "detail": "Scene variety score: 0.92",
+          "severity": "error"
+        }
+      ],
+      "blocking_failure_count": 0
+    },
+    "facebook_qc": {
+      "valid": true,
+      "size_mb": 18.85,
+      "size_in_target_60_100_mb": false,
+      "duration_seconds": 210.02,
+      "video_codec": "h264",
+      "pix_fmt": "yuv420p",
+      "resolution": "1920x1080",
+      "fps": 24.0,
+      "audio_codec": "aac",
+      "sample_rate": 48000,
+      "checks": {
+        "video_codec_h264": true,
+        "pixel_format_yuv420p": true,
+        "resolution_1920x1080": true,
+        "fps_24": true,
+        "audio_codec_aac": true,
+        "audio_sample_rate_44k_or_48k": true,
+        "file_size_under_facebook_limit": true,
+        "duration_3_to_4_min": true
+      }
+    },
+    "native_resolution": "1920x1080",
+    "output_resolution": "1920x1080",
+    "fps": 24,
+    "score": 83.8,
+    "status": "ready_for_review",
+    "locked": false,
+    "submitted_at": "2026-12-24T15:24:00.726913+00:00",
+    "decision_history": [],
+    "publication_records": {},
+    "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc2-doc2-20261224-real-stories-f2d1ec97/final_1080p.mp4",
+    "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc2-doc2-20261224-real-stories-f2d1ec97/thumbnail.png"
+  },
+  {
+    "production_id": "doc2-20261225-business-bil-5bce12dc",
+    "mode": "main",
+    "title": "Semiconductor industry",
+    "category": "Business & Billionaires",
+    "category_slug": "business-billionaires",
+    "series_topic_id": "topic-20261225-d61029",
+    "episode_id": "topic-20261225-d61029-p1",
+    "part_number": 1,
+    "total_parts": 1,
+    "previous_part_id": null,
+    "continuation_hook": null,
+    "scheduled_date": "2026-12-25",
+    "selection_mode": "live_wikipedia_auto",
+    "duration_seconds": 210.0,
+    "size_mb": 19.15,
+    "size_in_target_60_100_mb": null,
+    "video_path": "data/doc_v2/runs/doc2-20261225-business-bil-5bce12dc/final_1080p.mp4",
+    "thumbnail_path": "data/doc_v2/runs/doc2-20261225-business-bil-5bce12dc/thumbnail.png",
+    "subtitles": {
+      "ur_srt": "data/doc_v2/runs/doc2-20261225-business-bil-5bce12dc/subtitles_ur.srt",
+      "ur_vtt": "data/doc_v2/runs/doc2-20261225-business-bil-5bce12dc/subtitles_ur.vtt",
+      "en_vtt": "data/doc_v2/runs/doc2-20261225-business-bil-5bce12dc/subtitles_en.vtt",
+      "hi_vtt": "data/doc_v2/runs/doc2-20261225-business-bil-5bce12dc/subtitles_hi.vtt"
+    },
+    "audio": {
+      "engine": "edge-tts (ur-PK-AsadNeural)",
+      "voice_narrated": true
+    },
+    "sources": [
+      {
+        "title": "Wikipedia — Semiconductor industry",
+        "url": "https://en.wikipedia.org/wiki/Semiconductor_industry"
+      },
+      {
+        "title": "Encyclopaedia Britannica Search — Semiconductor industry",
+        "url": "https://www.britannica.com/search?query=Semiconductor%20industry"
+      }
+    ],
+    "seo": {
+      "youtube": {
+        "title": "Semiconductor industry | Business & Billionaires Documentary (Urdu)",
+        "description": "سیمِک کنڈکٹر کی صنعت اُن کمپنیوں کا مجموعہ ہے جو سیمِک کنڈکٹرز اور سیمِک کنڈکٹر آلات، جیسے ٹرانزِسٹرز اور انٹیگریٹڈ سرکٹس کے ڈیزائن اور تیاری میں مصروف ہیں۔\n\nThe semiconductor industry is the aggregate of companies engaged in the design and fabrication of semiconductors and semiconductor devices, such as transistors and integrated circuits. Its roots can be traced to the invention of the transistor by Shockley, Brattain, and Bardeen at Bell Labs in 1948.\n\nSources & References:\n- Wikipedia — Semiconductor industry: https://en.wikipedia.org/wiki/Semiconductor_industry\n- Encyclopaedia Britannica Search — Semiconductor industry: https://www.britannica.com/search?query=Semiconductor%20industry\n\n#Semiconductor #industry #BusinessBillionaires #UrduDocumentary",
+        "tags": [
+          "Semiconductor",
+          "industry",
+          "Business Billionaires",
+          "Urdu Documentary"
+        ],
+        "thumbnail_concept": "High-contrast focal visual for 'Semiconductor industry' with bold 3-word Urdu hook overlay.",
+        "schedule": {
+          "platform": "youtube",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "youtube_shorts": {
+        "title": "Semiconductor industry — Shocking Fact #Shorts",
+        "caption": "سیمِک کنڈکٹر کی صنعت اُن کمپنیوں کا مجموعہ ہے جو سیمِک کنڈکٹرز اور سیمِک کنڈکٹر آلات، جیسے ٹرانزِسٹرز اور انٹیگریٹڈ سرکٹس کے ڈیزائن اور تیاری میں مصروف ہیں۔\n\nFull documentary on our channel. #Shorts #Semiconductor #industry #BusinessBillionaires #UrduDocumentary",
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "youtube_shorts",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "tiktok": {
+        "caption": "سیمِک کنڈکٹر کی صنعت اُن کمپنیوں کا مجموعہ ہے جو سیمِک کنڈکٹرز اور سیمِک کنڈکٹر آلات، جیسے ٹرانزِسٹرز اور انٹیگریٹڈ سرکٹس کے ڈیزائن اور تیاری میں مصروف ہیں۔ — Watch till the end! #Semiconductor #industry #BusinessBillionaires #UrduDocumentary #UrduDocumentary #DidYouKnow",
+        "min_spacing_hours": 3,
+        "daily_target": 8,
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "tiktok",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "instagram": {
+        "caption": "Semiconductor industry\n\nThe semiconductor industry is the aggregate of companies engaged in the design and fabrication of semiconductors and semiconductor devices, such as transistors and integrated circuits. Its roots can be traced to the invention of the transis...\n\nSave & share this story.\n#Semiconductor #industry #BusinessBillionaires #UrduDocumentary",
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "instagram",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "facebook": {
+        "caption": "Semiconductor industry (Business & Billionaires)\n\nسیمِک کنڈکٹر کی صنعت اُن کمپنیوں کا مجموعہ ہے جو سیمِک کنڈکٹرز اور سیمِک کنڈکٹر آلات، جیسے ٹرانزِسٹرز اور انٹیگریٹڈ سرکٹس کے ڈیزائن اور تیاری میں مصروف ہیں۔\n\nThe semiconductor industry is the aggregate of companies engaged in the design and fabrication of semiconductors and semiconductor devices, such as transistors and integrated circuits. Its roots can be traced to the invention of the transistor by Shockley, Brattain, and Bardeen at Bell Labs in 1948.\n\nSources:\n- Wikipedia — Semiconductor industry: https://en.wikipedia.org/wiki/Semiconductor_industry\n- Encyclopaedia Britannica Search — Semiconductor industry: https://www.britannica.com/search?query=Semiconductor%20industry",
+        "aspect_ratio": "16:9",
+        "schedule": {
+          "platform": "facebook",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      }
+    },
+    "qc_passed": true,
+    "qc": {
+      "qc_passed": true,
+      "native_resolution": "1920x1080",
+      "output_resolution": "1920x1080",
+      "render_engine": "blender_3d",
+      "is_main_production": true,
+      "checks": [
+        {
+          "name": "mp4_exists",
+          "passed": true,
+          "detail": "Size: 19.15 MB",
+          "severity": "error"
+        },
+        {
+          "name": "file_size_max_100mb",
+          "passed": true,
+          "detail": "Size 19.15 MB (max 100 MB; no minimum required)",
+          "severity": "error"
+        },
+        {
+          "name": "duration_3_to_4_min",
+          "passed": true,
+          "detail": "Detected 210.02s (target 180-240s)",
+          "severity": "error"
+        },
+        {
+          "name": "resolution_1080p",
+          "passed": true,
+          "detail": "Detected 1920x1080",
+          "severity": "error"
+        },
+        {
+          "name": "fps_24",
+          "passed": true,
+          "detail": "Detected 24.00 FPS",
+          "severity": "error"
+        },
+        {
+          "name": "audio_stream",
+          "passed": true,
+          "detail": "Audio stream present.",
+          "severity": "error"
+        },
+        {
+          "name": "narration_present",
+          "passed": true,
+          "detail": "Real Urdu narration verified.",
+          "severity": "error"
+        },
+        {
+          "name": "background_music_present",
+          "passed": true,
+          "detail": "Procedural documentary score present.",
+          "severity": "warning"
+        },
+        {
+          "name": "thumbnail_present",
+          "passed": true,
+          "detail": "Thumbnail verified.",
+          "severity": "error"
+        },
+        {
+          "name": "subtitle_ur_srt",
+          "passed": true,
+          "detail": "Present",
+          "severity": "error"
+        },
+        {
+          "name": "subtitle_ur_vtt",
+          "passed": true,
+          "detail": "Present",
+          "severity": "error"
+        },
+        {
+          "name": "subtitle_en_vtt",
+          "passed": true,
+          "detail": "Present",
+          "severity": "error"
+        },
+        {
+          "name": "subtitle_hi_vtt",
+          "passed": true,
+          "detail": "Present",
+          "severity": "error"
+        },
+        {
+          "name": "credible_sources",
+          "passed": true,
+          "detail": "2 verified source URLs attached.",
+          "severity": "error"
+        },
+        {
+          "name": "seo_metadata",
+          "passed": true,
+          "detail": "Platform SEO populated.",
+          "severity": "error"
+        },
+        {
+          "name": "category_set",
+          "passed": true,
+          "detail": "Category: Business & Billionaires",
+          "severity": "error"
+        },
+        {
+          "name": "no_duplicate_production_id",
+          "passed": true,
+          "detail": "Unique ID.",
+          "severity": "error"
+        },
+        {
+          "name": "render_engine_disclosure",
+          "passed": true,
+          "detail": "Render engine: blender_3d",
+          "severity": "error"
+        },
+        {
+          "name": "visual_variety",
+          "passed": true,
+          "detail": "Scene variety score: 0.92",
+          "severity": "error"
+        }
+      ],
+      "blocking_failure_count": 0
+    },
+    "facebook_qc": {
+      "valid": true,
+      "size_mb": 19.15,
+      "max_size_mb": 100.0,
+      "size_within_100_mb": true,
+      "duration_seconds": 210.02,
+      "video_codec": "h264",
+      "pix_fmt": "yuv420p",
+      "resolution": "1920x1080",
+      "fps": 24.0,
+      "audio_codec": "aac",
+      "sample_rate": 48000,
+      "checks": {
+        "video_codec_h264": true,
+        "pixel_format_yuv420p": true,
+        "resolution_1920x1080": true,
+        "fps_24": true,
+        "audio_codec_aac": true,
+        "audio_sample_rate_44k_or_48k": true,
+        "file_size_max_100_mb": true,
+        "duration_3_to_4_min": true
+      }
+    },
+    "native_resolution": "1920x1080",
+    "output_resolution": "1920x1080",
+    "fps": 24,
+    "score": 83.8,
+    "is_test_only": false,
+    "status": "ready_for_review",
+    "locked": false,
+    "submitted_at": "2026-12-25T07:09:30.978973+00:00",
+    "decision_history": [],
+    "publication_records": {},
+    "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc2-doc2-20261225-business-bil-5bce12dc/final_1080p.mp4",
+    "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc2-doc2-20261225-business-bil-5bce12dc/thumbnail.png"
   }
 ]
