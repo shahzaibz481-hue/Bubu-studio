@@ -81,18 +81,19 @@ def write_ass(plan: dict[str, Any], title: str, credit: str, out: Path) -> Path:
     """Burned-in Urdu captions, chapter titles and source credit (shaped by libass/HarfBuzz)."""
     from PIL import ImageDraw, Image
     from documentary_v2.graphics import font, wrap
-    m, W, H = plan["mode"], plan["width"], plan["height"]; f, d = font(SIZE[m]), ImageDraw.Draw(Image.new("L", (8, 8))); t = lambda x: f"{int(x // 3600)}:{int(x // 60 % 60):02d}:{x % 60:05.2f}"; one = lambda s: r"\N".join(wrap(s, f, WIDTH[m], d)); face = "Noto Naskh Arabic"; short = m == "short"
+    m, W, H = plan["mode"], plan["width"], plan["height"]; f, d = font(SIZE[m]), ImageDraw.Draw(Image.new("L", (8, 8))); t = lambda x: f"{int(x // 3600)}:{int(x // 60 % 60):02d}:{x % 60:05.2f}"; rtl = lambda rows: r"\N".join(f"\u200f{x}\u200f" for x in rows)   # keeps commas on the correct side
+    one = lambda s: rtl(wrap(s, f, WIDTH[m], d)); face = "Noto Naskh Arabic"; short = m == "short"
     st = lambda n, size, col, bord, al, mv, extra="&H00100804", bs=1: f"Style: {n},{face},{size},{col},{col},{extra},&H96000000,-1,0,0,0,100,100,0,0,{bs},{bord},1,{al},90,90,{mv},1"
     head = ["[Script Info]", "ScriptType: v4.00+", f"PlayResX: {W}", f"PlayResY: {H}", "WrapStyle: 2", "ScaledBorderAndShadow: yes", "", "[V4+ Styles]", "Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding",
-            st("Cap", 104 if short else 74, "&H00FFFFFF", 5 if short else 4, 2, 470 if short else 58), st("Chap", 92, "&H0078D6FF", 4, 9, 70), st("Title", 118 if short else 128, "&H0078D6FF", 6, 8 if short else 5, 260 if short else 0), st("Src", 38 if short else 34, "&H00E6DCD2", 2, 8 if short else 7, 130 if short else 48), "", "[Events]", "Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text"]
+            st("Cap", 128 if short else 100, "&H00FFFFFF", 5 if short else 4, 2, 470 if short else 58), st("Chap", 122, "&H0078D6FF", 4, 9, 70), st("Title", 144 if short else 156, "&H0078D6FF", 6, 8 if short else 5, 260 if short else 0), st("Src", 62 if short else 56, "&H00E6DCD2", 2, 8 if short else 7, 130 if short else 48), "", "[Events]", "Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text"]
     ev = []
     for i, c in enumerate(plan["cues"]):
         end = c["end"] + .12; nxt = plan["cues"][i + 1]["start"] if i + 1 < len(plan["cues"]) else 1e9
         ev.append(f"Dialogue: 0,{t(c['start'])},{t(min(end, nxt))},Cap,,0,0,0,,{{\\fad(70,50)}}{one(c['text'])}")
-    if short: ev.append(f"Dialogue: 1,{t(0)},{t(2.6)},Title,,0,0,0,,{{\\fad(0,250)}}" + r"\N".join(wrap(title, font(84), 900, d)))
+    if short: ev.append(f"Dialogue: 1,{t(0)},{t(2.6)},Title,,0,0,0,,{{\\fad(0,250)}}" + rtl(wrap(title, font(84), 900, d)))
     else:
         for i, (a, name) in enumerate(zip(plan["chapter_starts"], plan["chapter_titles"])):
             if i: ev.append(f"Dialogue: 1,{t(a + .35)},{t(a + 4.2)},Chap,,0,0,0,,{{\\fad(350,350)}}{name}")
-        last = plan["lines"][-1]["end"]; ev.append(f"Dialogue: 1,{t(last + .25)},{t(plan['duration'] - .3)},Title,,0,0,0,,{{\\fad(300,400)}}" + r"\N".join(wrap(title, font(92), 1500, d)))
+        last = plan["lines"][-1]["end"]; ev.append(f"Dialogue: 1,{t(last + .25)},{t(plan['duration'] - .3)},Title,,0,0,0,,{{\\fad(300,400)}}" + rtl(wrap(title, font(92), 1500, d)))
     ev.append(f"Dialogue: 1,{t(3 if short else 5)},{t(9 if short else 12)},Src,,0,0,0,,{{\\fad(300,300)}}{credit}")
     out.write_text("\n".join(head + ev) + "\n", encoding="utf-8"); assert NASKH.exists(); return out
