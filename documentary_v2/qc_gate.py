@@ -92,7 +92,7 @@ def run_qc_gate(mp4_path: Path, thumbnail_path: Path | None, subtitles: dict[str
         checks.append(QCCheck("translation_complete", not incomplete,
             "All requested translations complete." if not incomplete else f"Incomplete: {', '.join(incomplete)}"))
     valid_sources = [s for s in sources if str(s.get("url", "")).startswith(("http://", "https://"))]
-    trusted_sources = [s for s in valid_sources if urlparse(str(s.get("url", ""))).netloc.lower().split(":")[0].endswith(TRUSTED_SOURCE_DOMAINS)]
+    trusted_sources = [s for s in valid_sources if (lambda host: any(host == d or host.endswith("." + d) for d in TRUSTED_SOURCE_DOMAINS))(urlparse(str(s.get("url", ""))).netloc.lower().split(":")[0])]
     sources_ok = len(valid_sources) >= 2 and len(trusted_sources) >= 1
     checks.append(QCCheck("credible_sources", sources_ok,
         f"{len(valid_sources)} source URLs supplied; {len(trusted_sources)} from trusted domains. Requires at least 2 sources and 1 trusted source."))
