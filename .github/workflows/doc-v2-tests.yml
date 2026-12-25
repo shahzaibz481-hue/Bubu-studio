@@ -4,7 +4,7 @@ on:
     branches: [documentary-studio-v2]
     paths:
       - "documentary_v2/**"
-      - "tests/test_doc_v2_strict.py"
+      - "tests/**"
       - ".github/workflows/doc-v2-tests.yml"
   workflow_dispatch:
 permissions:
