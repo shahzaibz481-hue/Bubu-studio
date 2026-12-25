@@ -2,97 +2,181 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Bubu Studio 2.0 — Dual-Studio Dashboard</title>
+<title>Documentary Studio V2 | Bubu Studio</title>
 <style>
-:root{--bg:#070c18;--sf:#0f172a;--sf2:#16223d;--bd:#243558;--tx:#eef2ff;--mu:#94a3b8;--ac:#38bdf8;--ok:#34d399;--wa:#fbbf24;--ba:#f87171}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:radial-gradient(circle at top right,#162547,var(--bg) 55%);color:var(--tx);min-height:100vh}
-a{color:var(--ac);text-decoration:none}.hi{display:none!important}.ct{max-width:1120px;margin:0 auto;padding:14px}
-header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;background:var(--sf);border:1px solid var(--bd);border-radius:14px;margin-bottom:14px;flex-wrap:wrap}
-.card{background:var(--sf);border:1px solid var(--bd);border-radius:14px;padding:16px}.sub{background:var(--sf2);border:1px solid var(--bd);border-radius:12px;padding:14px}
-.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
-.btn{border:1px solid var(--bd);background:var(--sf2);color:var(--tx);padding:8px 13px;border-radius:10px;font-weight:600;cursor:pointer;font-size:.84rem}
-.btn.pr{background:linear-gradient(135deg,#0284c7,#4f46e5);border:0}.btn.ok{color:var(--ok);border-color:var(--ok)}.btn.wa{color:var(--wa);border-color:var(--wa)}.btn.ba{color:var(--ba);border-color:var(--ba)}
-.in{width:100%;padding:10px;border-radius:10px;border:1px solid var(--bd);background:#0a1122;color:var(--tx);margin:6px 0}
-.bdg{display:inline-block;padding:3px 9px;border-radius:99px;font-size:.72rem;font-weight:600;border:1px solid var(--bd);background:var(--sf2);color:var(--mu)}
-.bdg.ok{color:var(--ok);border-color:var(--ok)}.bdg.wa{color:var(--wa);border-color:var(--wa)}.bdg.ac{color:var(--ac);border-color:var(--ac)}
-.tabs{display:flex;gap:7px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px}.tab{white-space:nowrap;padding:7px 12px;border-radius:99px;border:1px solid var(--bd);background:var(--sf);color:var(--mu);cursor:pointer;font-weight:600;font-size:.82rem}
-.tab.on{background:var(--sf2);color:var(--tx);border-color:var(--ac)}.lw{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px}.lc{width:100%;max-width:400px}
-table{width:100%;border-collapse:collapse;font-size:.84rem}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--bd)}th{color:var(--mu)}
-.mu{color:var(--mu);font-size:.85rem;line-height:1.5}pre{background:#080d1a;border:1px solid var(--bd);border-radius:10px;padding:10px;overflow-x:auto;font-size:.76rem}
+:root{color-scheme:dark;--bg:#07101d;--panel:#101d30;--panel2:#172740;--line:#29415e;--text:#edf4ff;--muted:#a6b8ce;--blue:#51b7f4;--green:#45d6a1;--amber:#f5c76a;--red:#ff7d83}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 90% -10%,#193c61 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.5 system-ui,Segoe UI,Arial,sans-serif}
+a{color:var(--blue)}button{font:inherit}.wrap{max-width:1200px;margin:auto;padding:20px}
+header,.panel,.video-card{background:var(--panel);border:1px solid var(--line);border-radius:16px}
+header{padding:18px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+h1{font-size:1.35rem;margin:0}h2{font-size:1.08rem;margin:0 0 12px}h3{font-size:1rem;margin:0 0 8px}
+.muted{color:var(--muted)}.small{font-size:.83rem}.pill{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:3px 9px;font-size:.75rem;color:var(--muted);margin-right:5px}
+.pill.good{border-color:var(--green);color:var(--green)}.pill.warn{border-color:var(--amber);color:var(--amber)}.pill.bad{border-color:var(--red);color:var(--red)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:14px 0}
+.panel{padding:16px}.metric{font-size:1.55rem;font-weight:750}.tabs{display:flex;gap:8px;overflow:auto;margin:16px 0}
+.tab,.btn{border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--text);padding:9px 13px;cursor:pointer;text-decoration:none;display:inline-block}
+.tab.active{border-color:var(--blue);color:var(--blue)}.btn.primary{background:#125c8d;border-color:#237db3}.btn.reject{border-color:var(--red);color:var(--red)}.btn.revise{border-color:var(--amber);color:var(--amber)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+input{width:100%;padding:10px 12px;background:#081525;color:var(--text);border:1px solid var(--line);border-radius:10px;margin:8px 0}
+.cards{display:grid;gap:14px}.video-card{padding:16px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(260px,1fr);gap:16px}
+video{width:100%;background:#000;border-radius:10px;max-height:390px}.thumb{width:100%;border-radius:10px;max-height:240px;object-fit:cover;background:#000}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.details{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:9px;margin-top:12px}
+.detail{padding:9px;background:var(--panel2);border-radius:9px}.detail b{display:block;font-size:.75rem;color:var(--muted);font-weight:500}.detail span{overflow-wrap:anywhere}
+.qc-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:6px;margin-top:10px}.qc{font-size:.8rem;padding:6px 8px;border-radius:7px;background:var(--panel2)}.qc.pass{border-left:3px solid var(--green)}.qc.fail{border-left:3px solid var(--red)}
+.hidden{display:none!important}.empty{padding:28px;text-align:center;border:1px dashed var(--line);border-radius:14px;color:var(--muted)}
+@media(max-width:760px){.video-card{grid-template-columns:1fr}.wrap{padding:12px}header{align-items:flex-start}}
 </style>
 </head>
 <body>
-<section id="lv" class="lw"><div class="card lc">
-<h2 style="margin:0 0 6px">Bubu Studio 2.0</h2>
-<p class="mu">Dual-Studio Login. No API keys or secrets stored in browser JS.</p>
-<input id="pw" class="in" type="password" placeholder="Studio passphrase">
-<button id="lb" class="btn pr" style="width:100%">Sign In</button>
-<p id="le" class="mu" style="color:var(--ba)"></p>
-<p class="mu" style="font-size:.76rem">Preview passphrase: <code>bubu-preview</code> (SHA-256 verified)</p>
-</div></section>
-<main id="av" class="ct hi">
-<header><strong>Bubu Studio 2.0 <span class="bdg ok">Zero Budget</span> <span class="bdg ac">Approval-First</span></strong>
-<div style="display:flex;gap:8px"><button id="sw" class="btn">Switch Studio</button><button id="lo" class="btn">Sign Out</button></div></header>
-<section id="sv" class="g2">
-<div class="card"><span class="bdg ok">Preserved • Untouched</span><h3>Cartoon Studio</h3>
-<p class="mu">Opens your existing live Cartoon Studio on branch <code>main</code>. All characters, workflows, and schedules remain untouched.</p>
-<a class="btn pr" href="https://shahzaibz481-hue.github.io/Bubu-studio/" target="_blank" rel="noopener">Open Cartoon Studio ↗</a></div>
-<div class="card"><span class="bdg ac">New v2 • Isolated</span><h3>Documentary Studio 2.0</h3>
-<p class="mu">7 weekly categories, weighted topic scoring, free hybrid render workers, atomic checkpoints, QC gate, Urdu/EN/HI subtitles, and approval-locked publishing.</p>
-<button id="od" class="btn pr">Open Documentary Studio 2.0</button></div>
-</section>
-<section id="dv" class="hi">
-<div class="tabs" id="tb">
-<button class="tab on" data-t="ov">Overview</button><button class="tab" data-t="rq">Review Queue</button>
-<button class="tab" data-t="cat">Categories</button><button class="tab" data-t="sc">Topic Scorer</button>
-<button class="tab" data-t="rw">Render Workers</button><button class="tab" data-t="cl">Cleanup &amp; Security</button>
+<div class="wrap">
+<header>
+ <div><h1>Documentary Studio V2</h1><div class="muted small">Production, quality control and owner review. Publishing is disabled.</div></div>
+ <div><span class="pill good">Approval only</span><a class="btn" href="../">Studio Home</a></div>
+</header>
+<div id="authNotice" class="panel hidden">
+ <h2>Studio login required</h2><p class="muted">Open the main Bubu Studio dashboard and sign in first. This page uses the existing studio login session.</p>
+ <a class="btn primary" href="../">Open Studio Login</a>
 </div>
-<div class="pn" data-p="ov"><div class="g3">
-<div class="card"><div class="mu">Branch</div><strong>documentary-studio-v2</strong></div>
-<div class="card"><div class="mu">Publishing Gate</div><strong>100% Approval-Locked</strong></div>
-<div class="card"><div class="mu">Old Run #47</div><strong>Cancelled (Backup Kept)</strong></div>
-</div><div class="card" style="margin-top:12px"><h3>Target Quotas</h3><table><tr><th>Platform</th><th>Quota</th><th>Format</th></tr>
-<tr><td>YouTube Long</td><td>3 / week</td><td>16:9 • 1920x1080 • 24 FPS</td></tr>
-<tr><td>YouTube Shorts</td><td>14 / week</td><td>9:16 • 1080x1920</td></tr>
-<tr><td>TikTok</td><td>8 / day (56 / week)</td><td>~3h spacing • 9:16</td></tr>
-<tr><td>Instagram &amp; Facebook</td><td>Existing preserved</td><td>Platform-adapted</td></tr></table></div></div>
-<div class="pn hi" data-p="rq"><div class="card"><h3>Approval-First Review Queue</h3>
-<input id="qs" class="in" placeholder="Search topic or category...">
-<div id="ql" style="display:grid;gap:10px;margin-top:10px"></div>
-<pre id="dp" class="hi"></pre></div></div>
-<div class="pn hi" data-p="cat"><div class="card"><h3>Weekly Master Categories</h3><table>
-<tr><th>Day</th><th>Category</th></tr>
-<tr><td>Monday</td><td>History &amp; Civilizations</td></tr><tr><td>Tuesday</td><td>Mystery &amp; Unsolved</td></tr>
-<tr><td>Wednesday</td><td>Science &amp; Universe</td></tr><tr><td>Thursday</td><td>Real Stories &amp; Events</td></tr>
-<tr><td>Friday</td><td>Business &amp; Billionaires</td></tr><tr><td>Saturday</td><td>Hidden World &amp; Geography</td></tr>
-<tr><td>Sunday</td><td>Weekly Champion (28-day: Views 35%, Watch 30%, Completion 20%, Engagement 15%)</td></tr></table></div></div>
-<div class="pn hi" data-p="sc"><div class="card"><h3>Topic Score Calculator</h3>
-<div class="g3"><input id="s1" class="in" type="number" value="85" title="Audience 25%"><input id="s2" class="in" type="number" value="80" title="Viral 20%"><input id="s3" class="in" type="number" value="88" title="Story 20%"><input id="s4" class="in" type="number" value="90" title="Sources 15%"><input id="s5" class="in" type="number" value="82" title="Visual 10%"><input id="s6" class="in" type="number" value="75" title="Gap 10%"></div>
-<button id="cb" class="btn pr">Calculate</button> <span id="so" class="bdg ac">—</span></div></div>
-<div class="pn hi" data-p="rw"><div class="card"><h3>Zero-Budget Hybrid Render Workers</h3><table>
-<tr><th>Worker</th><th>Use</th><th>Verified Limits</th></tr>
-<tr><td>GitHub Actions CPU</td><td>2D charts, FFmpeg, subtitles, QC</td><td>CPU-only, 6h job limit</td></tr>
-<tr><td>SheepIt Farm</td><td>Blender 3D scenes</td><td>Free points, ~2GB cap, no fixed deadline</td></tr>
-<tr><td>Google Colab Free T4</td><td>Manual GPU bursts</td><td>12h max, no guaranteed GPU, no scheduled notebooks</td></tr></table></div></div>
-<div class="pn hi" data-p="cl"><div class="card"><h3>Status &amp; Cleanup Gate</h3>
-<p class="mu">Cartoon Studio (<code>main</code>) is protected. Old documentary Run #47 is cancelled. 10 old workflows &amp; 3 old branches are held pending explicit owner approval (<code>OLD_DOCUMENTARY_CLEANUP_REPORT.md</code>).</p>
-<p class="mu">vidIQ &amp; Facebook API credentials remain strictly in GitHub Secrets.</p></div></div>
-</section></main>
+<main id="app" class="hidden">
+ <div class="grid">
+  <div class="panel"><div class="muted small">Production records</div><div class="metric" id="countAll">—</div></div>
+  <div class="panel"><div class="muted small">Eligible for approval</div><div class="metric" id="countReady">—</div></div>
+  <div class="panel"><div class="muted small">Needs correction / blocked</div><div class="metric" id="countBlocked">—</div></div>
+  <div class="panel"><div class="muted small">Last queue refresh</div><div class="metric" style="font-size:1rem" id="refreshed">—</div></div>
+ </div>
+ <div class="panel">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+   <div><h2>Production review queue</h2><div class="muted small">Actual records from the V2 production queue. A QC pass flag alone is not sufficient.</div></div>
+   <div class="actions" style="margin:0"><button class="btn" id="refresh">Refresh Queue</button><a class="btn" href="https://github.com/shahzaibz481-hue/Bubu-studio/actions/workflows/doc-v2-daily-pipeline.yml" target="_blank" rel="noopener">Production Workflow</a></div>
+  </div>
+  <input id="search" placeholder="Search documentary title, topic or status">
+  <div class="tabs">
+   <button class="tab active" data-filter="all">All videos</button>
+   <button class="tab" data-filter="ready">Approval eligible</button>
+   <button class="tab" data-filter="blocked">Blocked / needs correction</button>
+   <button class="tab" data-filter="approved">Approved</button>
+  </div>
+  <div id="queue" class="cards"><div class="empty">Loading production queue…</div></div>
+ </div>
+ <div class="panel" style="margin-top:14px">
+  <h2>Production standards</h2>
+  <div class="details">
+   <div class="detail"><b>Main documentary</b><span>8–12 minutes • 1920×1080 • 24 FPS</span></div>
+   <div class="detail"><b>Visual engine</b><span>Blender 3D required for every main chapter</span></div>
+   <div class="detail"><b>Data graphics</b><span>Animated data, maps, charts or timelines required</span></div>
+   <div class="detail"><b>Audio & subtitles</b><span>Urdu narration, music, Urdu/English/Hindi subtitles</span></div>
+   <div class="detail"><b>File size</b><span>100 MB maximum</span></div>
+   <div class="detail"><b>Publishing</b><span>Disabled. Approval never uploads or schedules.</span></div>
+  </div>
+ </div>
+</main>
+</div>
 <script>
-const H="4c5ac5842276feea46acc52f35d06e2155419f32a002a7c0824eba96446538bd",K="bubu_v2_dec";
-const Q=[{id:"doc2-preview-001",t:"Mohenjo-daro Urban Drainage Engineering",c:"History & Civilizations",s:"ready_for_review",src:"https://whc.unesco.org/en/list/138/",vtt:"WEBVTT\n\n00:00:00.000 --> 00:00:05.000\n4,500 years ago, this city engineered covered drainage."}];
-async function sha(x){return Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(x)))).map(b=>b.toString(16).padStart(2,"0")).join("")}
-const gd=()=>{try{return JSON.parse(localStorage.getItem(K)||"{}")}catch{return{}}};
-const sd=(i,a)=>{const m=gd();m[i]={a,at:new Date().toISOString()};localStorage.setItem(K,JSON.stringify(m))};
-const lv=document.getElementById("lv"),av=document.getElementById("av"),sv=document.getElementById("sv"),dv=document.getElementById("dv");
-if(sessionStorage.getItem("bubu_auth")==="1"){lv.classList.add("hi");av.classList.remove("hi")}
-document.getElementById("lb").onclick=async()=>{const h=await sha(document.getElementById("pw").value);if(h===H){sessionStorage.setItem("bubu_auth","1");lv.classList.add("hi");av.classList.remove("hi")}else document.getElementById("le").textContent="Invalid passphrase"};
-document.getElementById("lo").onclick=()=>{sessionStorage.removeItem("bubu_auth");av.classList.add("hi");lv.classList.remove("hi")};
-document.getElementById("od").onclick=()=>{sv.classList.add("hi");dv.classList.remove("hi");rq()};
-document.getElementById("sw").onclick=()=>{dv.classList.add("hi");sv.classList.remove("hi")};
-document.querySelectorAll("#tb .tab").forEach(b=>b.onclick=()=>{document.querySelectorAll("#tb .tab").forEach(x=>x.classList.remove("on"));document.querySelectorAll(".pn").forEach(x=>x.classList.add("hi"));b.classList.add("on");document.querySelector(`[data-p="${b.dataset.t}"]`).classList.remove("hi")});
-function rq(){const q=(document.getElementById("qs").value||"").toLowerCase(),l=document.getElementById("ql");l.innerHTML="";const d=gd();Q.filter(i=>(i.t+i.c).toLowerCase().includes(q)).forEach(i=>{const st=d[i.id]?d[i.id].a:i.s,e=document.createElement("div");e.className="sub";e.innerHTML=`<strong>${i.t}</strong> <span class="bdg ac">${st}</span><p class="mu">${i.c} • <a href="${i.src}" target="_blank">UNESCO Source ↗</a></p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ok" data-a="approved">Approve</button><button class="btn wa" data-a="revision_requested">Revision</button><button class="btn ba" data-a="rejected">Reject</button><button class="btn" data-dl="1">Download VTT</button></div>`;e.querySelectorAll("[data-a]").forEach(x=>x.onclick=()=>{sd(i.id,x.dataset.a);const p=document.getElementById("dp");p.classList.remove("hi");p.textContent=JSON.stringify({workflow:"doc-v2-approval-publish.yml",id:i.id,status:x.dataset.a,locked:x.dataset.a==="approved"},null,2);rq()});e.querySelector("[data-dl]").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([i.vtt],{type:"text/plain"}));a.download=i.id+".vtt";a.click()};l.appendChild(e)})}
-document.getElementById("qs").oninput=rq;
-document.getElementById("cb").onclick=()=>{const n=id=>+document.getElementById(id).value||0,v=n("s1")*.25+n("s2")*.2+n("s3")*.2+n("s4")*.15+n("s5")*.1+n("s6")*.1;document.getElementById("so").textContent="Score: "+v.toFixed(1)+"/100"};
+(() => {
+ "use strict";
+ const OWNER="shahzaibz481-hue", REPO="Bubu-studio", BRANCH="documentary-studio-v2";
+ const QUEUE_URL="https://raw.githubusercontent.com/"+OWNER+"/"+REPO+"/"+BRANCH+"/data/doc_v2/review_queue.json";
+ const AUTH_HASH="872823bdba34049ce52c8bc68e5b03addddf2e965a0c62a900ff15721429b9e0";
+ const auth=(()=>{try{return localStorage.getItem("bt-auth")===AUTH_HASH||sessionStorage.getItem("bt-auth")===AUTH_HASH}catch(e){return false}})();
+ const app=document.getElementById("app"), notice=document.getElementById("authNotice");
+ if(!auth){notice.classList.remove("hidden");return}
+ app.classList.remove("hidden");
+ let rows=[], filter="all";
+ const el=id=>document.getElementById(id);
+ const safe=(v, fallback="Not provided")=>v===undefined||v===null||v===""?fallback:String(v);
+ const duration=v=>{const n=Number(v||0);return Math.floor(n/60)+"m "+Math.round(n%60)+"s"};
+ const isEligible=x=>{
+  const qc=x.qc||{};
+  return x.status==="ready_for_review" && x.qc_passed===true &&
+   Number(x.duration_seconds)>=480 && Number(x.duration_seconds)<=720 &&
+   x.render_engine==="blender_3d" && qc.cinematic_3d_verified===true &&
+   qc.data_graphics_present===true && !!x.video_url && Number(x.size_mb||0)<=100;
+ };
+ function node(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n}
+ function link(url,label){const a=node("a","",label);a.href=url;a.target="_blank";a.rel="noopener";return a}
+ function issueAction(action,item){
+  const title=action+" | "+item.production_id;
+  const body="Documentary Studio V2 owner decision.\nProduction ID: "+item.production_id+"\nTitle: "+safe(item.title)+"\n\n"+(action==="REVISION"?"Please correct the failed or incomplete QC requirements and resubmit the video.":"Owner review decision. Publishing remains disabled.");
+  const url="https://github.com/"+OWNER+"/"+REPO+"/issues/new?title="+encodeURIComponent(title)+"&body="+encodeURIComponent(body);
+  window.open(url,"_blank","noopener");
+ }
+ function makeCard(item){
+  const card=node("article","video-card"), left=node("div"), right=node("div");
+  const title=node("h3","",safe(item.title,"Untitled documentary"));left.appendChild(title);
+  const eligible=isEligible(item), status=node("span","pill "+(eligible?"good":item.status==="approved"?"good":"warn"),eligible?"QC eligible":safe(item.status,"Unknown status"));
+  left.appendChild(status);
+  left.appendChild(node("span","pill",safe(item.category)));
+  left.appendChild(node("span","pill",duration(item.duration_seconds)));
+  if(item.video_url){
+   const v=node("video");v.controls=true;v.preload="metadata";v.src=item.video_url;v.setAttribute("playsinline","");left.appendChild(v);
+  } else if(item.thumbnail_url){const im=node("img","thumb");im.src=item.thumbnail_url;im.alt="Documentary thumbnail";left.appendChild(im)}
+  else left.appendChild(node("div","empty","No hosted MP4 preview is attached to this record."));
+  const details=node("div","details");
+  const fields=[
+   ["Production ID",item.production_id],["Duration",duration(item.duration_seconds)],
+   ["Resolution",item.output_resolution||item.native_resolution||"Unknown"],
+   ["Frame rate",item.fps?item.fps+" FPS":"Unknown"],["Renderer",item.render_engine||item.qc?.render_engine||"Not recorded"],
+   ["File size",item.size_mb?Number(item.size_mb).toFixed(2)+" MB":"Not recorded"]
+  ];
+  for(const [k,v] of fields){const d=node("div","detail");d.appendChild(node("b","",k));d.appendChild(node("span","",safe(v)));details.appendChild(d)}
+  left.appendChild(details);
+  const qcTitle=node("h3","","Quality control");right.appendChild(qcTitle);
+  const checks=(item.qc&&Array.isArray(item.qc.checks))?item.qc.checks:[];
+  const qcl=node("div","qc-list");
+  for(const c of checks){qcl.appendChild(node("div","qc "+(c.passed?"pass":"fail"),(c.passed?"PASS · ":"FAIL · ")+safe(c.name)+": "+safe(c.detail,"")))}
+  if(!checks.length)qcl.appendChild(node("div","qc fail","No detailed QC report is stored."));
+  right.appendChild(qcl);
+  const srcTitle=node("h3","","Research sources");srcTitle.style.marginTop="14px";right.appendChild(srcTitle);
+  const srcs=Array.isArray(item.sources)?item.sources:[];
+  if(srcs.length){for(const s of srcs){const p=node("p","small");p.appendChild(link(s.url,s.title||s.url));right.appendChild(p)}}else right.appendChild(node("p","muted small","No source references attached."));
+  const seoTitle=node("h3","","SEO metadata");seoTitle.style.marginTop="14px";right.appendChild(seoTitle);
+  const seo=item.seo||{};
+  const yt=seo.youtube||{};
+  right.appendChild(node("p","small", "YouTube: "+safe(yt.title)));
+  right.appendChild(node("p","small", "Description: "+safe(yt.description,"Not provided").slice(0,280)));
+  const subUrls=item.subtitle_urls||{};
+  const subLine=node("p","small","Subtitles: ");
+  for(const [key,label] of [["ur_srt","Urdu SRT"],["ur_vtt","Urdu VTT"],["en_vtt","English VTT"],["hi_vtt","Hindi VTT"]])if(subUrls[key]){subLine.appendChild(link(subUrls[key],label));subLine.appendChild(document.createTextNode(" · "))}
+  right.appendChild(subLine);
+  const note=node("p","small "+(eligible?"":"muted"),eligible?"All required approval gates are satisfied.":"Approval is blocked until duration, genuine 3D, data graphics, hosted preview and QC requirements pass.");
+  right.appendChild(note);
+  const actions=node("div","actions");
+  if(item.status==="ready_for_review"){
+   const approve=node("button","btn primary","Approve");approve.disabled=!eligible;approve.title=eligible?"Submit owner approval":"Blocked by strict QC";approve.onclick=()=>issueAction("APPROVE",item);actions.appendChild(approve);
+   const revision=node("button","btn revise","Request Revision");revision.onclick=()=>issueAction("REVISION",item);actions.appendChild(revision);
+   const reject=node("button","btn reject","Reject");reject.onclick=()=>issueAction("REJECT",item);actions.appendChild(reject);
+  }
+  if(item.video_url)actions.appendChild(link(item.video_url,"Open MP4"));
+  if(item.thumbnail_url)actions.appendChild(link(item.thumbnail_url,"Open thumbnail"));
+  right.appendChild(actions);
+  card.append(left,right);return card;
+ }
+ function render(){
+  const q=(el("search").value||"").toLowerCase();
+  const filtered=rows.filter(x=>{
+   const ok=filter==="all"||(filter==="ready"&&isEligible(x))||(filter==="blocked"&&x.status==="ready_for_review"&&!isEligible(x))||(filter==="approved"&&x.status==="approved");
+   return ok&&(safe(x.title,"")+" "+safe(x.category,"")+" "+safe(x.status,"")).toLowerCase().includes(q);
+  });
+  const root=el("queue");root.replaceChildren();
+  if(!filtered.length){root.appendChild(node("div","empty","No videos match this filter. No video will be presented as approval-ready unless strict QC passes."));return}
+  for(const item of filtered)root.appendChild(makeCard(item));
+ }
+ async function load(){
+  el("queue").replaceChildren(node("div","empty","Loading the real V2 review queue…"));
+  try{
+   const r=await fetch(QUEUE_URL+"?t="+Date.now(),{cache:"no-store"});
+   if(!r.ok)throw new Error("Queue fetch failed: HTTP "+r.status);
+   const data=await r.json();if(!Array.isArray(data))throw new Error("Review queue format is invalid.");
+   rows=data;el("countAll").textContent=rows.length;
+   el("countReady").textContent=rows.filter(isEligible).length;
+   el("countBlocked").textContent=rows.filter(x=>x.status==="ready_for_review"&&!isEligible(x)).length;
+   el("refreshed").textContent=new Date().toLocaleTimeString();
+   render();
+  }catch(e){el("queue").replaceChildren(node("div","empty","Could not load the production queue: "+e.message))}
+ }
+ el("refresh").onclick=load;el("search").oninput=render;
+ document.querySelectorAll("[data-filter]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-filter]").forEach(x=>x.classList.remove("active"));b.classList.add("active");filter=b.dataset.filter;render()});
+ load();
+})();
 </script>
 </body></html>
