@@ -5,6 +5,7 @@ on:
   schedule:
     - cron: "0 13 * * *"    # 6:00 PM in Pakistan
     - cron: "40 14 * * *"   # second chance if GitHub skipped the first; never makes a second documentary
+    - cron: "20 1-22/3 * * *"   # every three hours: the caretaker looks for anything that stopped
   workflow_dispatch:
     inputs:
       check_only:
@@ -12,12 +13,20 @@ on:
         type: boolean
         default: false
 concurrency:
-  group: doc-v2-daily-start
+  group: doc-v2-clock-${{ github.event.schedule || 'manual' }}
   cancel-in-progress: false
 permissions:
   actions: write
 jobs:
+  care:
+    if: github.event.schedule == '20 1-22/3 * * *'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: gh workflow run doc-v2-caretaker.yml --repo "$GITHUB_REPOSITORY" --ref documentary-studio-v2
+        env: { GH_TOKEN: "${{ github.token }}" }
   start:
+    if: github.event.schedule != '20 1-22/3 * * *'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     env:
