@@ -281,6 +281,31 @@ def build_topic_pack_from_article(article: dict[str, Any], category_slug: str, *
         "chart_targets": chart_targets, "chapters": chapters,
     }
 
+def _related_title_matches_topic(primary_title: str, primary_extract: str, related_title: str) -> bool:
+    """Reject unrelated Wikipedia search hits before merging research dossiers."""
+    stop = {"about", "after", "before", "during", "from", "into", "that", "this",
+            "with", "without", "history", "world", "state", "company", "companies",
+            "international", "national", "list", "people", "the", "and"}
+    def tokens(value: str) -> set[str]:
+        return {x.lower() for x in re.findall(r"[A-Za-z][A-Za-z0-9-]{2,}", value)
+                if x.lower() not in stop}
+    title_terms = tokens(primary_title)
+    # Include named entities from the opening source passage, not generic words
+    # from every later paragraph in an encyclopedia article.
+    opening = primary_extract[:1800]
+    entity_terms: set[str] = set()
+    for phrase in re.findall(r"\\b(?:[A-Z][a-zA-Z0-9&-]+(?:\\s+[A-Z][a-zA-Z0-9&-]+){0,2})", opening):
+        entity_terms.update(tokens(phrase))
+    topic_terms = title_terms | entity_terms
+    # Common documented aliases that make related title matching useful.
+    if {"coca", "cola"} & topic_terms or "pepsico" in topic_terms:
+        topic_terms.update({"coke", "pepsi", "pepsico", "coca-cola"})
+    if "industrialization" in topic_terms:
+        topic_terms.update({"industrial", "industry"})
+    related_terms = tokens(related_title)
+    return bool(topic_terms & related_terms)
+
+
 def discover_live_topic_for_category(category_slug: str, existing_history: list[dict[str, Any]], avoid_topics: list[str] | None = None, *, day_seed: int = 0, translate_online: bool = True) -> dict[str, Any] | None:
     queries = CATEGORY_SEARCH_QUERIES.get(category_slug, CATEGORY_SEARCH_QUERIES["history-civilizations"])
     seen_norms = {normalize_title(str(h.get("topic", ""))) for h in existing_history}
@@ -338,6 +363,9 @@ def discover_live_topic_for_category(category_slug: str, existing_history: list[
             added_related = 0
             for related_title in related_titles:
                 if normalize_title(related_title) == normalize_title(article["title"]):
+                    continue
+                if not _related_title_matches_topic(article["title"], article["extract"], related_title):
+                    print(f"[research] Skipping unrelated expansion result: {related_title}")
                     continue
                 try:
                     related = fetch_wikipedia_article(related_title)
