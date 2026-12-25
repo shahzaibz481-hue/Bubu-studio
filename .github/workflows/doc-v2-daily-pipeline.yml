@@ -39,6 +39,23 @@ jobs:
           echo "$BLENDER_DIR" >> "$GITHUB_PATH"
           export PATH="$BLENDER_DIR:$PATH"
           "$BLENDER_DIR/blender" --version
+      - name: Smoke-test the real Blender 3D renderer
+        env:
+          BLENDER_BIN: ${{ runner.temp }}/blender-5.0.1-linux-x64/blender
+        run: |
+          export PATH="$(dirname "$BLENDER_BIN"):$PATH"
+          python - <<'PY'
+          from pathlib import Path
+          from documentary_v2.blender_engine import render_blender_chapter
+          result = render_blender_chapter(
+              Path("/tmp/doc-v2-blender-smoke"),
+              scene_type="industrial_facility",
+              frames=2, fps=24, width=640, height=360,
+          )
+          print(f"[blender-smoke] {result}")
+          if not result.get("rendered"):
+              raise SystemExit("Real Blender smoke render failed: " + str(result))
+          PY
       - name: Prepare render cache directory
         run: mkdir -p data/doc_v2/runs
       - name: Restore prior chapter frames for checkpoint resume
