@@ -44,3 +44,4 @@ jobs:
       - if: always() && matrix.pack == 'krakatoa-loudest-sound'
         uses: actions/upload-artifact@v4
         with: { name: rehearsal, path: /tmp/w/out/part-02, retention-days: 1 }
+# rerun 1803: sentence-timed captions
