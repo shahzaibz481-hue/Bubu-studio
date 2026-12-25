@@ -106,6 +106,16 @@
     "pack_id": "dutch-east-india-company-voc",
     "category_slug": "business-billionaires",
     "updated_at": "2026-12-25T20:18:31.880892+00:00",
-    "slices": 24
+    "slices": 24,
+    "redo": {
+      "1": 2,
+      "2": 2,
+      "4": 2,
+      "5": 2,
+      "6": 2,
+      "11": 2,
+      "12": 2,
+      "14": 2
+    }
   }
 ]

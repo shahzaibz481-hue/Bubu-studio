@@ -106,6 +106,12 @@ class Reserve(Folder):
         self.assertEqual(out["more"], "true")
 
 
+class Again(Folder):
+    def test_a_slice_can_be_rendered_again_beside_the_old_one(self):
+        self.put("production_status.json", [{"production_id": "p", "redo": {"5": 2}}])
+        with patch.object(A, "DATA", self.d): self.assertEqual([A.slice_name("p", 5), A.slice_name("p", 6), A.slice_name("other", 5)], ["part_005_v2", "part_006", "part_005"])
+
+
 class Caretaker(Folder):
     def look(self, busy=None, now=NOW): return C.look(self.d, now, busy or {})
     def test_restarts_what_stopped_and_nothing_twice(self):

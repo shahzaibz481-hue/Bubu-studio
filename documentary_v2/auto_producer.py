@@ -255,7 +255,7 @@ def cmd_plan(a: argparse.Namespace) -> int:
                 ensure_release(tag, f"Work in progress: {pack['title_en']}", "Temporary render checkpoints for Documentary Studio V2. Removed automatically when the videos are finished."); upload(tag, work / "bundle.tar.gz")
     except Exception as exc:
         with_state(lambda: set_stage(pid, "voice", "failed", error=exc), f"doc-v2: voice failed {pid}"); raise
-    prod = load(bundle / "production.json", {}); have = assets(tag) if in_actions() else {}; todo = [c for c in prod["chunks"] if f"part_{c['id']:03d}.mp4" not in have]
+    prod = load(bundle / "production.json", {}); have = assets(tag) if in_actions() else {}; todo = [c for c in prod["chunks"] if f"{slice_name(pid, c['id'])}.mp4" not in have]
     def planned() -> None:
         for s in ("storyboard", "voice"): set_stage(pid, s, "done")
         set_stage(pid, "render", "running", slices=len(prod["chunks"]))
@@ -317,6 +317,11 @@ def output(**kv: Any) -> int:
     return 0
 
 
+def slice_name(pid: str, chunk_id: int) -> str:
+    """File name of a rendered slice. A slice listed under `redo` in production_status.json ({"5": 2}) is rendered again as part_005_v2; the old file stays."""
+    row = next((r for r in load(DATA / "production_status.json", []) if r["production_id"] == pid), {}); again = (row.get("redo") or {}).get(str(chunk_id)); return f"part_{chunk_id:03d}" + (f"_v{again}" if again else "")
+
+
 def fetch_bundle(pid: str, work: Path) -> dict[str, Any]:
     if not (work / "bundle" / "production.json").exists():
         download(work_tag(pid), "bundle.tar.gz", work)
@@ -327,7 +332,7 @@ def fetch_bundle(pid: str, work: Path) -> dict[str, Any]:
 # ------------------------------------------------------------------ stage 6: render one slice
 def cmd_render(a: argparse.Namespace) -> int:
     from documentary_v2 import render_shard as R
-    work = Path(a.work); prod = fetch_bundle(a.pid, work); c = prod["chunks"][a.chunk]; name = f"part_{c['id']:03d}"
+    work = Path(a.work); prod = fetch_bundle(a.pid, work); c = prod["chunks"][a.chunk]; name = slice_name(a.pid, c["id"])
     if in_actions() and {f"{name}.mp4", f"{name}.json"} <= assets(work_tag(a.pid)).keys(): print(f"[render] {name} already finished"); return 0
     v = next(x for x in prod["videos"] if x["id"] == c["video"]); s, e = R.shard_range(v["frames"], c["shard"], c["shards"]); frames = work / "frames" / name; t0 = time.time()
     if R.render(v, s, e, frames, t0 + a.minutes * 60): print("[render] time limit reached; saved frames continue in the next run"); return 75
@@ -350,9 +355,9 @@ def soundtrack(pack: dict[str, Any], v: dict[str, Any], work: Path, out: Path) -
 def assemble(prod: dict[str, Any], v: dict[str, Any], work: Path, out: Path) -> dict[str, Any]:
     """Join slices, mix sound, burn captions, make the poster. Returns paths and render evidence."""
     from documentary_v2 import graphics, storyboard
-    out.mkdir(parents=True, exist_ok=True); parts = [c for c in prod["chunks"] if c["video"] == v["id"]]; meta = [load(work / f"part_{c['id']:03d}.json", {}) for c in parts]
+    out.mkdir(parents=True, exist_ok=True); parts = [c for c in prod["chunks"] if c["video"] == v["id"]]; names = [slice_name(prod.get("production_id", ""), c["id"]) for c in parts]; meta = [load(work / f"{n}.json", {}) for n in names]
     if [m.get("shard") for m in meta] != list(range(len(parts))) or sum(m["end"] - m["start"] for m in meta) != v["frames"]: raise RuntimeError(f"{v['id']}: rendered slices are incomplete")
-    pack = prod["pack"]; (out / "list.txt").write_text("".join("file '{}'\n".format((work / "part_{:03d}.mp4".format(c["id"])).resolve()) for c in parts)); picture = out / "picture.mp4"
+    pack = prod["pack"]; (out / "list.txt").write_text("".join("file '{}'\n".format((work / f"{n}.mp4").resolve()) for n in names)); picture = out / "picture.mp4"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(out / "list.txt"), "-c", "copy", str(picture)], check=True)
     cuts = soundtrack(pack, v, work, out)
     sec = pack["shorts"][int(v["id"][-2:]) - 1] if v["mode"] == "short" else None; used = [s for s in pack["sources"] if sec is None or s["id"] in sec["sources"]]
