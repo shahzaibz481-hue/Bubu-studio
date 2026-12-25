@@ -8,9 +8,14 @@ import json, subprocess
 from dataclasses import dataclass, asdict
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlparse
 
 TARGET_WIDTH, TARGET_HEIGHT, TARGET_FPS = 1920, 1080, 24.0
 MAX_FILE_SIZE_MB = 100.0
+TRUSTED_SOURCE_DOMAINS = ("nasa.gov", "unesco.org", "britannica.com", "smithsonianmag.com",
+    "si.edu", "nature.com", "science.org", "noaa.gov", "history.com", "loc.gov",
+    "archives.gov", "worldbank.org", "un.org", "who.int", "nationalgeographic.com",
+    "jstor.org", "doi.org", "gov.uk", "edu")
 MIN_MAIN_DURATION_SEC, MAX_MAIN_DURATION_SEC = 480.0, 720.0
 MIN_SHORT_DURATION_SEC, MAX_SHORT_DURATION_SEC = 30.0, 60.0
 
@@ -87,7 +92,10 @@ def run_qc_gate(mp4_path: Path, thumbnail_path: Path | None, subtitles: dict[str
         checks.append(QCCheck("translation_complete", not incomplete,
             "All requested translations complete." if not incomplete else f"Incomplete: {', '.join(incomplete)}"))
     valid_sources = [s for s in sources if str(s.get("url", "")).startswith(("http://", "https://"))]
-    checks.append(QCCheck("credible_sources", len(valid_sources) >= 2, f"{len(valid_sources)} source URLs supplied; at least 2 required."))
+    trusted_sources = [s for s in valid_sources if urlparse(str(s.get("url", ""))).netloc.lower().split(":")[0].endswith(TRUSTED_SOURCE_DOMAINS)]
+    sources_ok = len(valid_sources) >= 2 and len(trusted_sources) >= 1
+    checks.append(QCCheck("credible_sources", sources_ok,
+        f"{len(valid_sources)} source URLs supplied; {len(trusted_sources)} from trusted domains. Requires at least 2 sources and 1 trusted source."))
     seo_ok = bool(seo_metadata.get("youtube", {}).get("title") and seo_metadata.get("youtube", {}).get("description"))
     checks.append(QCCheck("seo_metadata", seo_ok, "YouTube SEO present." if seo_ok else "SEO title/description missing."))
     checks.append(QCCheck("category_set", bool(category_title.strip()), f"Category: {category_title or 'MISSING'}"))
