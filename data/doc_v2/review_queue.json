@@ -1265,5 +1265,381 @@
       ],
       "checked_at": "2026-12-25T09:37:46.909Z"
     }
+  },
+  {
+    "production_id": "style-sample-1-202612251432",
+    "main_production_id": "style-sample-1-202612251432",
+    "pack_id": "style-sample-1",
+    "mode": "sample",
+    "title": "Style sample: Mohenjo-daro",
+    "title_ur": "نمونہ: موہن جو دڑو",
+    "summary": "A short sample of the real 3D, voice, subtitles and music. Approve it to restart the full documentaries in this style.",
+    "language": "Urdu",
+    "category": "History & Civilizations",
+    "category_slug": "history-civilizations",
+    "duration_seconds": 15.17,
+    "size_mb": 11.36,
+    "output_resolution": "1920x1080",
+    "native_resolution": "1920x1080",
+    "fps": 24,
+    "render_engine": "blender_3d",
+    "render_evidence": {
+      "software": "Blender 5.0.1",
+      "frames": 364,
+      "machine_minutes": 115
+    },
+    "video_path": "data/doc_v2/runs/style-sample-1-202612251432/sample.mp4",
+    "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-style-sample-1-202612251432/sample.mp4",
+    "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-style-sample-1-202612251432/sample.jpg",
+    "subtitle_urls": {
+      "ur_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/style-sample-1-202612251432/sample_subtitles_ur.vtt",
+      "en_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/style-sample-1-202612251432/sample_subtitles_en.vtt",
+      "hi_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/style-sample-1-202612251432/sample_subtitles_hi.vtt",
+      "ur_srt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/style-sample-1-202612251432/sample_subtitles_ur.srt"
+    },
+    "audio": {
+      "engine": "edge-tts ur-PK-AsadNeural",
+      "voice_narrated": true
+    },
+    "sources": [
+      {
+        "id": "unesco",
+        "title": "UNESCO World Heritage: Archaeological Ruins at Moenjodaro",
+        "url": "https://whc.unesco.org/en/list/138/"
+      },
+      {
+        "id": "natgeo",
+        "title": "National Geographic: Mohenjo Daro",
+        "url": "https://www.nationalgeographic.com/history/article/mohenjo-daro"
+      },
+      {
+        "id": "wiki",
+        "title": "Wikipedia: Mohenjo-daro",
+        "url": "https://en.wikipedia.org/wiki/Mohenjo-daro"
+      },
+      {
+        "id": "bath",
+        "title": "Wikipedia: Great Bath (citing J. M. Kenoyer)",
+        "url": "https://en.wikipedia.org/wiki/Great_Bath"
+      }
+    ],
+    "facts": [
+      {
+        "claim": "Built around 2500 BCE",
+        "sources": [
+          "wiki",
+          "natgeo"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "At least 40,000 residents",
+        "sources": [
+          "wiki"
+        ],
+        "status": "estimate"
+      },
+      {
+        "claim": "More than 700 wells, about one for every three houses",
+        "sources": [
+          "wiki"
+        ],
+        "status": "estimate"
+      },
+      {
+        "claim": "Nearly every house had a bathing area and drainage",
+        "sources": [
+          "natgeo"
+        ],
+        "status": "established"
+      }
+    ],
+    "chapters": [
+      {
+        "start": 0.0,
+        "title": "نمونہ"
+      }
+    ],
+    "seo": {
+      "youtube": {
+        "title": "نمونہ: موہن جو دڑو | Style sample: Mohenjo-daro",
+        "description": "ذرا تصور کیجیے، ساڑھے چار ہزار سال پہلے کا ایک شہر، جہاں تقریباً ہر گھر میں نہانے کی جگہ موجود تھی۔\n\nA short sample of the real 3D, voice, subtitles and music. Approve it to restart the full documentaries in this style.\n\nماخذ / Sources:\n- UNESCO World Heritage: Archaeological Ruins at Moenjodaro: https://whc.unesco.org/en/list/138/\n- National Geographic: Mohenjo Daro: https://www.nationalgeographic.com/history/article/mohenjo-daro\n- Wikipedia: Mohenjo-daro: https://en.wikipedia.org/wiki/Mohenjo-daro\n- Wikipedia: Great Bath (citing J. M. Kenoyer): https://en.wikipedia.org/wiki/Great_Bath\n\n#Mohenjo-daro #موہنجودڑو #IndusValley #وادیسندھ #GreatBath #UrduDocumentary",
+        "tags": [
+          "Mohenjo-daro",
+          "موہن جو دڑو",
+          "Indus Valley",
+          "وادی سندھ",
+          "Great Bath",
+          "Pakistan History",
+          "Ancient Engineering",
+          "Urdu Documentary",
+          "History & Civilizations"
+        ],
+        "schedule": {
+          "platform": "youtube",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "youtube_shorts": {
+        "title": "نمونہ: موہن جو دڑو #Shorts",
+        "description": "ذرا تصور کیجیے، ساڑھے چار ہزار سال پہلے کا ایک شہر، جہاں تقریباً ہر گھر میں نہانے کی جگہ موجود تھی۔\n\nStyle sample: Mohenjo-daro\n\n#Mohenjo-daro #موہنجودڑو #IndusValley #وادیسندھ #Shorts #Urdu",
+        "tags": [
+          "Mohenjo-daro",
+          "موہن جو دڑو",
+          "Indus Valley",
+          "وادی سندھ",
+          "Great Bath",
+          "Pakistan History",
+          "Ancient Engineering"
+        ],
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "youtube_shorts",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "tiktok": {
+        "caption": "ذرا تصور کیجیے، ساڑھے چار ہزار سال پہلے کا ایک شہر، جہاں تقریباً ہر گھر میں نہانے کی جگہ موجود تھی۔ #Mohenjo-daro #موہنجودڑو #IndusValley #وادیسندھ #urdu #documentary #learnontiktok",
+        "min_spacing_hours": 3,
+        "daily_target": 8,
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "tiktok",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "instagram": {
+        "caption": "نمونہ: موہن جو دڑو\n\nذرا تصور کیجیے، ساڑھے چار ہزار سال پہلے کا ایک شہر، جہاں تقریباً ہر گھر میں نہانے کی جگہ موجود تھی۔\n\nStyle sample: Mohenjo-daro\n\n#Mohenjo-daro #موہنجودڑو #IndusValley #وادیسندھ #GreatBath #PakistanHistory #AncientEngineering #urdu #reels #documentary",
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "instagram",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "facebook": {
+        "title": "نمونہ: موہن جو دڑو",
+        "caption": "ذرا تصور کیجیے، ساڑھے چار ہزار سال پہلے کا ایک شہر، جہاں تقریباً ہر گھر میں نہانے کی جگہ موجود تھی۔\n\nA short sample of the real 3D, voice, subtitles and music. Approve it to restart the full documentaries in this style.\n\nماخذ / Sources:\n- UNESCO World Heritage: Archaeological Ruins at Moenjodaro: https://whc.unesco.org/en/list/138/\n- National Geographic: Mohenjo Daro: https://www.nationalgeographic.com/history/article/mohenjo-daro\n- Wikipedia: Mohenjo-daro: https://en.wikipedia.org/wiki/Mohenjo-daro\n- Wikipedia: Great Bath (citing J. M. Kenoyer): https://en.wikipedia.org/wiki/Great_Bath\n\n#Mohenjo-daro #موہنجودڑو #IndusValley",
+        "aspect_ratio": "16:9 / 9:16",
+        "schedule": {
+          "platform": "facebook",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      }
+    },
+    "qc_passed": true,
+    "qc": {
+      "qc_passed": true,
+      "native_resolution": "1920x1080",
+      "output_resolution": "1920x1080",
+      "duration_seconds": 15.17,
+      "render_engine": "blender_3d",
+      "is_main_production": true,
+      "cinematic_3d_verified": true,
+      "data_graphics_present": true,
+      "checks": [
+        {
+          "name": "mp4_exists",
+          "passed": true,
+          "detail": "MP4 exists: /tmp/docv2/out/sample/sample.mp4",
+          "severity": "error"
+        },
+        {
+          "name": "file_size_max_100mb",
+          "passed": true,
+          "detail": "Size 11.36 MB; maximum 100 MB.",
+          "severity": "error"
+        },
+        {
+          "name": "duration_sample_12_to_18_sec",
+          "passed": true,
+          "detail": "Detected 15.17s; required 12-18s.",
+          "severity": "error"
+        },
+        {
+          "name": "resolution",
+          "passed": true,
+          "detail": "Detected 1920x1080; required 1920x1080.",
+          "severity": "error"
+        },
+        {
+          "name": "fps_24",
+          "passed": true,
+          "detail": "Detected 24.00 FPS.",
+          "severity": "error"
+        },
+        {
+          "name": "audio_stream",
+          "passed": true,
+          "detail": "Audio stream present.",
+          "severity": "error"
+        },
+        {
+          "name": "narration_present",
+          "passed": true,
+          "detail": "Urdu narration present.",
+          "severity": "error"
+        },
+        {
+          "name": "background_music_present",
+          "passed": true,
+          "detail": "Background score present.",
+          "severity": "error"
+        },
+        {
+          "name": "thumbnail_present",
+          "passed": true,
+          "detail": "Thumbnail verified.",
+          "severity": "error"
+        },
+        {
+          "name": "subtitle_ur_srt",
+          "passed": true,
+          "detail": "Present.",
+          "severity": "error"
+        },
+        {
+          "name": "subtitle_ur_vtt",
+          "passed": true,
+          "detail": "Present.",
+          "severity": "error"
+        },
+        {
+          "name": "subtitle_en_vtt",
+          "passed": true,
+          "detail": "Present.",
+          "severity": "error"
+        },
+        {
+          "name": "subtitle_hi_vtt",
+          "passed": true,
+          "detail": "Present.",
+          "severity": "error"
+        },
+        {
+          "name": "translation_complete",
+          "passed": true,
+          "detail": "All requested translations complete.",
+          "severity": "error"
+        },
+        {
+          "name": "credible_sources",
+          "passed": true,
+          "detail": "4 source URLs supplied; 2 from trusted domains. Requires 2+ sources, and 1 trusted for main films.",
+          "severity": "error"
+        },
+        {
+          "name": "seo_metadata",
+          "passed": true,
+          "detail": "YouTube SEO present.",
+          "severity": "error"
+        },
+        {
+          "name": "category_set",
+          "passed": true,
+          "detail": "Category: History & Civilizations",
+          "severity": "error"
+        },
+        {
+          "name": "no_duplicate_production_id",
+          "passed": true,
+          "detail": "Production ID unique.",
+          "severity": "error"
+        },
+        {
+          "name": "cinematic_3d_verified",
+          "passed": true,
+          "detail": "Renderer=blender_3d; Blender shots=4/4; explicit verification=True.",
+          "severity": "error"
+        },
+        {
+          "name": "data_graphics_present",
+          "passed": true,
+          "detail": "Data-driven graphics declared present.",
+          "severity": "error"
+        },
+        {
+          "name": "no_corrupted_frames",
+          "passed": true,
+          "detail": "364 of 364 frames decode cleanly",
+          "severity": "error"
+        },
+        {
+          "name": "no_black_screens",
+          "passed": true,
+          "detail": "No black screen of half a second or more",
+          "severity": "error"
+        },
+        {
+          "name": "animation_and_movement",
+          "passed": true,
+          "detail": "Picture never stands still for 2.5s",
+          "severity": "error"
+        },
+        {
+          "name": "visual_variety",
+          "passed": true,
+          "detail": "13 clearly different pictures",
+          "severity": "error"
+        },
+        {
+          "name": "audio_video_sync",
+          "passed": true,
+          "detail": "Sound and picture lengths differ by 0.00s",
+          "severity": "error"
+        },
+        {
+          "name": "no_silent_gaps",
+          "passed": true,
+          "detail": "No silent gaps",
+          "severity": "error"
+        },
+        {
+          "name": "loudness",
+          "passed": true,
+          "detail": "-15.1 LUFS",
+          "severity": "error"
+        },
+        {
+          "name": "caption_sync",
+          "passed": true,
+          "detail": "5 captions, 0 without speech, 0.0% of speech uncaptioned",
+          "severity": "error"
+        },
+        {
+          "name": "narration_clarity",
+          "passed": true,
+          "detail": "98% of the script recognised by independent speech recognition",
+          "severity": "error"
+        }
+      ],
+      "blocking_failure_count": 0
+    },
+    "script_origin": "curated",
+    "series_topic_id": null,
+    "episode_id": null,
+    "part_number": null,
+    "total_parts": null,
+    "is_test_only": false,
+    "status": "ready_for_review",
+    "locked": false,
+    "publishing_enabled": false,
+    "publishing_triggered": false,
+    "submitted_at": "2026-12-25T14:45:57.551206+00:00",
+    "decision_history": []
   }
 ]
