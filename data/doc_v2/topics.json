@@ -189,5 +189,26 @@
         "url": "https://en.wikipedia.org/wiki/1883_eruption_of_Krakatoa"
       }
     ]
+  },
+  {
+    "production_id": "doc2-20261226-hidden-world-f399597d",
+    "pack_id": "krakatoa-loudest-sound-2",
+    "topic": "Krakatoa: The Loudest Sound in History",
+    "category_slug": "hidden-world-geography",
+    "subject": "Krakatoa",
+    "series_topic_id": null,
+    "status": "in_production",
+    "sources": [
+      {
+        "id": "noaa",
+        "title": "NOAA: Day of the historic Krakatau eruption, 1883",
+        "url": "https://www.ncei.noaa.gov/news/day-historic-krakatau-eruption-1883"
+      },
+      {
+        "id": "wiki",
+        "title": "Wikipedia: 1883 eruption of Krakatoa",
+        "url": "https://en.wikipedia.org/wiki/1883_eruption_of_Krakatoa"
+      }
+    ]
   }
 ]
