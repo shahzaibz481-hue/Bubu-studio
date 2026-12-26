@@ -1,0 +1,811 @@
+{
+  "id": "amazon-the-rise-and-reality-of-a-giant-part-1",
+  "subject": "Amazon (company)",
+  "category_slug": "business-billionaires",
+  "title_en": "Amazon: The Rise and Reality of a Giant (Part 1 of 2)",
+  "summary_en": "This documentary explores the meteoric rise of Amazon from a small online bookstore to a global retail and tech hegemon. It examines the company's massive infrastructure, its dominance in e-commerce, and the growing controversies surrounding its labor practices.",
+  "keywords": [
+    "Amazon (company)",
+    "Amazon company history",
+    "Jeff Bezos business empire",
+    "Amazon e-commerce growth",
+    "Amazon labor strikes",
+    "Amazon marketplace secrets",
+    "Amazon AI investments"
+  ],
+  "sources": [
+    {
+      "id": "wiki",
+      "title": "Wikipedia: Amazon (company)",
+      "url": "https://en.wikipedia.org/wiki/Amazon_(company)"
+    },
+    {
+      "id": "src1",
+      "title": "bbc.com: Amazon 2017 sales jump by nearly a third",
+      "url": "https://www.bbc.com/news/business-42911123"
+    }
+  ],
+  "facts": [
+    {
+      "claim": "Amazon was founded in 1994 by Jeff Bezos.",
+      "quote": "Founded in 1994 by Jeff Bezos in Bellevue, Washington",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Amazon was the world's largest company by revenue as of 2026.",
+      "quote": "the largest company in the world by revenue as of 2026.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Amazon surpassed Walmart as the world's largest retailer outside of China in 2021.",
+      "quote": "In 2021, it surpassed Walmart as the world's largest retailer outside of China",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Amazon was the world's 13th-most visited website as of October 2026.",
+      "quote": "As of October 2026, Amazon was the world's 13th-most visited website.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Amazon has been criticized for various issues including poor working conditions and environmental harm.",
+      "quote": "Amazon has been criticized for its alleged business practices, including surveillance partnerships, poor working conditions, anti-union efforts, environmental harm",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Jeff Bezos stepped down as CEO in July 2021.",
+      "quote": "On July 5, 2021, Bezos moved from CEO to executive board chair.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Amazon cut over 18,000 jobs in January 2023 to reduce costs.",
+      "quote": "In January 2023, Amazon cut over 18,000 jobs, primarily in consumer retail and its human resources division in an attempt to cut costs.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Amazon invested $1.25B in Anthropic during 2023.",
+      "quote": "In 2023, Amazon invested $1.25B in Anthropic.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Amazon joined the Dow Jones Industrial Average in February 2024.",
+      "quote": "On February 26, 2024, Amazon became a component of the Dow Jones Industrial Average.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Workers led by the Teamsters went on strike in December 2024.",
+      "quote": "On December 19, 2024, Amazon workers, led by the International Brotherhood of Teamsters labor union, went on strike against Amazon in at least four states.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Amazon entered talks to invest up to $50 billion in OpenAI in January 2026.",
+      "quote": "In January 2026, Amazon entered talks with OpenAI to invest up to $50 billion.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "estimate"
+    },
+    {
+      "claim": "Amazon derived around 40% of its sales from third-party sellers in 2008.",
+      "quote": "Amazon derives many of its sales (around 40% in 2008) from third-party sellers who sell products on Amazon.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "estimate"
+    },
+    {
+      "claim": "Large e-commerce sellers use Amazon to sell products alongside their own direct sales.",
+      "quote": "Some other large e-commerce sellers use Amazon to sell their products in addition to selling direct.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Amazon.com processes the orders which are then sent to individual sellers.",
+      "quote": "Orders are processed through Amazon.com and end up at individual sellers for processing and order.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Some sellers lease physical space from Amazon.",
+      "quote": "Some sellers lease space from Amazon.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Small sellers of new and used goods use the Amazon Marketplace.",
+      "quote": "Small sellers of used and new goods go to Amazon Marketplace to offer goods.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The ASR determines which products are featured on bestseller lists.",
+      "quote": "While the ASR has no direct effect on product sales, it determines which products appear in its bestseller lists.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Products with large ranking jumps may be featured as movers and shakers.",
+      "quote": "Products that experience large jumps (up or down) in the rankings may appear on Amazon's lists of \"movers and shakers\".",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Amazon does not release its specific sales rank algorithm.",
+      "quote": "Amazon does not release the details of its sales rank algorithm.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Amazon does not release its actual sales figures.",
+      "quote": "For competitive reasons, Amazon does not release sales figures.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Companies use the ASR to generate sales estimates.",
+      "quote": "Some companies analyze Amazon sales data to generate sales estimates based on the ASR",
+      "sources": [
+        "wiki"
+      ],
+      "status": "estimate"
+    },
+    {
+      "claim": "Amazon's global headquarters occupy more than 40 buildings.",
+      "quote": "Amazon's global headquarters occupy more than 40 buildings spread across Seattle's adjacent South Lake Union, Denny Triangle, and Downtown neighborhoods.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Amazon purchased 14 buildings in South Lake Union for $1.16 billion in 2016.",
+      "quote": "The first 14 buildings Amazon occupied in South Lake Union were purchased for $1.16 billion in 2016.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    }
+  ],
+  "chapters": [
+    {
+      "key": "c1",
+      "title_en": "The Global Giant",
+      "lines": [
+        {
+          "ur": "دو ہزار چھبیس تک Amazon دنیا کی سب سے بڑی کمپنی بن چکی تھی۔",
+          "en": "By 2026, Amazon had become the world's largest company.",
+          "hi": "2026 तक Amazon दुनिया की सबसे बड़ी कंपनी बन चुकी थी।"
+        },
+        {
+          "ur": "لیکن یہ اتنی بڑی کمپنی یہاں تک کیسے پہنچی؟",
+          "en": "But how did this company reach such a big size?",
+          "hi": "लेकिन यह इतनी बड़ी कंपनी यहाँ तक कैसे पहुँची?"
+        },
+        {
+          "ur": "کیا یہ صرف ایک آن لائن دکان ہے؟",
+          "en": "Is it just an online store?",
+          "hi": "क्या यह सिर्फ एक ऑनलाइन दुकान है?"
+        },
+        {
+          "ur": "پھر وہ اپنا خفیہ سیلز رینک الگورتھم کیوں نہیں بتاتے؟",
+          "en": "Then why don't they reveal their secret sales rank algorithm?",
+          "hi": "फिर वे अपना गुप्त सेल्स रैंक एल्गोरिदम क्यों नहीं बताते?"
+        },
+        {
+          "ur": "اکتویر دو ہزار چھبیس تک Amazon دنیا کی تیرہویں سب سے زیادہ وزٹ کی جانے والی ویب سائٹ بن چکی تھی۔",
+          "en": "By October 2026, Amazon had become the world's 13th-most visited website.",
+          "hi": "अक्टूबर 2026 तक Amazon दुनिया की 13वीं सबसे ज्यादा विज़िट की जाने वाली वेबसाइट बन चुकी थी।"
+        },
+        {
+          "ur": "Amazon اپنا مخصوص سیلز رینک الگورتھم ظاہر نہیں کرتا۔",
+          "en": "Amazon does not release its specific sales rank algorithm.",
+          "hi": "Amazon अपना विशिष्ट सेल्स रैंक एल्गोरिदम जारी नहीं करता।"
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "modern_city",
+          "cam": 0,
+          "weight": 1.2,
+          "params": {}
+        },
+        {
+          "scene": "globe",
+          "cam": 0,
+          "weight": 1.0999999999999999,
+          "params": {}
+        },
+        {
+          "scene": "archive",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c2",
+      "title_en": "Origins of an Empire",
+      "lines": [
+        {
+          "ur": "Amazon کی کہانی انیس سو چورانوے میں Jeff Bezos سے شروع ہوئی۔",
+          "en": "The story of Amazon started in 1994 with Jeff Bezos.",
+          "hi": "Amazon की कहानी 1994 में Jeff Bezos से शुरू हुई।"
+        },
+        {
+          "ur": "پھر یہ کمپنی بہت بڑی ہو گئی۔",
+          "en": "Then this company became very big.",
+          "hi": "फिर यह कंपनी बहुत बड़ी हो गई।"
+        },
+        {
+          "ur": "کیا یہ سب ایک دم ہو گیا؟",
+          "en": "Did all this happen suddenly?",
+          "hi": "क्या यह सब एक दम हो गया?"
+        },
+        {
+          "ur": "نہیں، اس نے دو ہزار سولہ میں South Lake Union میں چودہ عمارتیں خریدیں۔",
+          "en": "No, it purchased 14 buildings in South Lake Union in 2016.",
+          "hi": "नहीं, इसने 2016 में South Lake Union में 14 इमारतें खरीदीं।"
+        },
+        {
+          "ur": "لیکن یہ صرف چند عمارتیں نہیں تھیں۔",
+          "en": "But these were not just a few buildings.",
+          "hi": "लेकिन यह सिर्फ कुछ इमारतें नहीं थीं।"
+        },
+        {
+          "ur": "اس کمپنی کا جال پوری دنیا میں پھیل گیا۔",
+          "en": "The company's web spread all over the world.",
+          "hi": "इस कंपनी का जाल पूरी दुनिया में फैल गया।"
+        },
+        {
+          "ur": "اس کی قیمت ایک ارب سولہ کروڑ ڈالر تھی۔",
+          "en": "Its price was $1.16 billion.",
+          "hi": "इसकी कीमत $1.16 billion थी।"
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "archive",
+          "cam": 1,
+          "weight": 1.2,
+          "params": {}
+        },
+        {
+          "scene": "modern_city",
+          "cam": 1,
+          "weight": 1.0999999999999999,
+          "params": {}
+        },
+        {
+          "scene": "globe",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c3",
+      "title_en": "Building the Marketplace",
+      "lines": [
+        {
+          "ur": "Amazon نے اپنا کام پھیلانے کے لیے ایک خاص طریقہ اپنایا۔",
+          "en": "Amazon adopted a special method to expand its business.",
+          "hi": "Amazon ने अपना काम फैलाने के लिए एक खास तरीका अपनाया।"
+        },
+        {
+          "ur": "بڑے e-commerce بیچنے والے اپنی براہِ راست فروخت کے ساتھ Amazon کو بھی استعمال کرتے ہیں۔",
+          "en": "Large e-commerce sellers use Amazon alongside their own direct sales.",
+          "hi": "बड़े e-commerce बेचने वाले अपनी सीधी बिक्री के साथ Amazon का भी उपयोग करते हैं।"
+        },
+        {
+          "ur": "کیا چھوٹے دکاندار بھی وہاں شامل ہیں؟",
+          "en": "Are small shopkeepers also included there?",
+          "hi": "क्या छोटे दुकानदार भी वहां शामिल हैं?"
+        },
+        {
+          "ur": "جی ہاں، نئی اور پرانی چیزیں بیچنے والے چھوٹے بیچنے والے بھی Amazon Marketplace استعمال کرتے ہیں۔",
+          "en": "Yes, small sellers of new and used goods also use the Amazon Marketplace.",
+          "hi": "हाँ, नई और पुरानी चीजें बेचने वाले छोटे विक्रेता भी Amazon Marketplace का उपयोग करते हैं।"
+        },
+        {
+          "ur": "Amazon.com آرڈرز کو پروسیس کرتا ہے اور پھر وہ انفرادی بیچنے والوں کو بھیج دیے جاتے ہیں۔",
+          "en": "Amazon.com processes the orders and then they are sent to individual sellers.",
+          "hi": "Amazon.com ऑर्डर प्रोसेस करता है और फिर वे व्यक्तिगत विक्रेताओं को भेज दिए जाते हैं।"
+        },
+        {
+          "ur": "کچھ بیچنے والے Amazon سے جسمانی جگہ بھی کرایے پر لیتے ہیں۔",
+          "en": "Some sellers also lease physical space from Amazon.",
+          "hi": "कुछ विक्रेता Amazon से भौतिक स्थान भी किराए पर लेते हैं।"
+        },
+        {
+          "ur": "دو ہزار آٹھ میں Amazon کی تقریباً چالیس فیصد فروخت تھرڈ پارٹی بیچنے والوں سے آئی۔",
+          "en": "In 2008, around 40% of Amazon's sales came from third-party sellers.",
+          "hi": "2008 में Amazon की लगभग 40% बिक्री थर्ड-पार्टी विक्रेताओं से आई।"
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "factory",
+          "cam": 0,
+          "weight": 1.2,
+          "params": {}
+        },
+        {
+          "scene": "modern_city",
+          "cam": 2,
+          "weight": 1.0999999999999999,
+          "params": {}
+        },
+        {
+          "scene": "archive",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c4",
+      "title_en": "Dominating Retail",
+      "lines": [
+        {
+          "ur": "کمپنیز اس ASR کو استعمال کر کے سیلز کا اندازہ لگاتی ہیں۔",
+          "en": "Companies use the ASR to generate sales estimates.",
+          "hi": "कंपनियां इस ASR का इस्तेमाल करके सेल्स का अंदाज़ा लगाती हैं।"
+        },
+        {
+          "ur": "لیکن کیا یہ صرف سامان بیچنے تک محدود ہے؟",
+          "en": "But is it limited only to selling goods?",
+          "hi": "लेकिन क्या यह सिर्फ सामान बेचने तक सीमित है?"
+        },
+        {
+          "ur": "Amazon نے دو ہزار اکیس میں Walmart کو پیچھے چھوڑ دیا۔",
+          "en": "Amazon surpassed Walmart in 2021.",
+          "hi": "Amazon ने 2021 में Walmart को पीछे छोड़ दिया।"
+        },
+        {
+          "ur": "یہ سسٹم خود جواب دیتا ہے کہ کیا یہ صرف سامان بیچنے تک محدود ہے؟",
+          "en": "This system answers itself whether it is limited only to selling goods?",
+          "hi": "यह सिस्टम खुद जवाब देता है कि क्या यह सिर्फ सामान बेचने तक सीमित है?"
+        },
+        {
+          "ur": "اسی سسٹم سے یہ طے ہوتا ہے کہ کون سا پروڈکٹ بیسٹ سیلر فہرست میں آئے گا۔",
+          "en": "This same system determines which product will appear on the bestseller list.",
+          "hi": "इसी सिस्टम से यह तय होता है कि कौन सा प्रोडक्ट बेस्ट सेलर लिस्ट में आएगा।"
+        },
+        {
+          "ur": "پھر بڑی رینکنگ چھلانگ والے پروڈکٹس کو موورز اینڈ شیکرز قرار دیا جاتا ہے۔",
+          "en": "Then products with large ranking jumps are designated as movers and shakers.",
+          "hi": "फिर बड़ी रैंकिंग छलांग वाले प्रोडक्ट्स को मूवर्स एंड शेकर्स करार दिया जाता है।"
+        },
+        {
+          "ur": "فروری دو ہزار چوبیس میں Amazon نے Dow Jones Industrial Average میں جگہ لی۔",
+          "en": "In February 2024, Amazon joined the Dow Jones Industrial Average.",
+          "hi": "फरवरी 2024 में Amazon ने Dow Jones Industrial Average में जगह ली।"
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "modern_city",
+          "cam": 3,
+          "weight": 1.2,
+          "params": {}
+        },
+        {
+          "scene": "bars",
+          "cam": 0,
+          "weight": 1.5,
+          "params": {
+            "title": "Amazon Building Count",
+            "values": [
+              40,
+              14
+            ],
+            "labels": [
+              "Global Headquarters",
+              "South Lake Union"
+            ],
+            "unit": ""
+          }
+        },
+        {
+          "scene": "globe",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c5",
+      "title_en": "The Human Cost",
+      "lines": [
+        {
+          "ur": "لیکن اس کامیابی کے پیچھے کچھ تلخ حقائق بھی چھپے ہیں۔",
+          "en": "But behind this success, some bitter facts are also hidden.",
+          "hi": "लेकिन इस कामयाबी के पीछे कुछ कड़वे सच भी छिपे हैं।"
+        },
+        {
+          "ur": "Amazon پر کام کرنے کے حالات اور ماحول کو نقصان پہنچانے پر تنقید ہوئی ہے۔",
+          "en": "Amazon has been criticized for working conditions and environmental harm.",
+          "hi": "Amazon पर काम करने की स्थितियों और पर्यावरण को नुकसान पहुँचाने पर आलोचना हुई है।"
+        },
+        {
+          "ur": "کیا ملازمین کے ساتھ اچھا سلوک نہیں ہوا؟",
+          "en": "Were the workers not treated well?",
+          "hi": "क्या कर्मचारियों के साथ अच्छा व्यवहार नहीं हुआ?"
+        },
+        {
+          "ur": "Amazon نے جنوری دو ہزار تئیس میں اخراجات کم کرنے کے لیے اٹھارہ ہزار ملازمتیں ختم کر دیں۔",
+          "en": "Amazon cut 18,000 jobs in January 2023 to reduce costs.",
+          "hi": "Amazon ने January 2023 में लागत कम करने के लिए 18,000 नौकरियां खत्म कर दीं।"
+        },
+        {
+          "ur": "پھر دسمبر دو ہزار چوبیس میں Teamsters کے لیڈ والے ورکرز نے ہڑتال کر دی۔",
+          "en": "Then in December 2024, workers led by the Teamsters went on strike.",
+          "hi": "फिर December 2024 में Teamsters के नेतृत्व वाले श्रमिकों ने हड़ताल कर दी।"
+        },
+        {
+          "ur": "اب آگے کیا ہوگا؟",
+          "en": "What will happen next?",
+          "hi": "अब आगे क्या होगा?"
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "factory",
+          "cam": 2,
+          "weight": 1.2,
+          "params": {}
+        },
+        {
+          "scene": "timeline",
+          "cam": 0,
+          "weight": 1.5,
+          "params": {
+            "events": [
+              {
+                "when": "1994",
+                "label": "Amazon founded"
+              },
+              {
+                "when": "2021",
+                "label": "Bezos steps down"
+              },
+              {
+                "when": "2024",
+                "label": "Joins Dow Jones"
+              },
+              {
+                "when": "2026",
+                "label": "Largest company revenue"
+              }
+            ]
+          }
+        },
+        {
+          "scene": "modern_city",
+          "cam": 4,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c6",
+      "title_en": "Leadership and Evolution",
+      "lines": [
+        {
+          "ur": "جولائی دو ہزار اکیس میں Jeff Bezos نے CEO کا عہدہ چھوڑ دیا۔",
+          "en": "In July 2021, Jeff Bezos stepped down as CEO.",
+          "hi": "July 2021 में Jeff Bezos ने CEO का पद छोड़ दिया।"
+        },
+        {
+          "ur": "لیکن کمپنی اب نئے راستوں پر چل رہی ہے۔",
+          "en": "But the company is now moving on new paths.",
+          "hi": "लेकिन कंपनी अब नए रास्तों पर चल रही है।"
+        },
+        {
+          "ur": "Amazon نے دو ہزار تئیس میں Anthropic میں ایک پوائنٹ دو پانچ ڈالر B لگائے۔",
+          "en": "Amazon invested $1.25B in Anthropic during 2023.",
+          "hi": "Amazon ने 2023 में Anthropic में $1.25B लगाए।"
+        },
+        {
+          "ur": "کیا اب وہ OpenAI میں بھی پیسہ لگائیں گے؟",
+          "en": "Will they invest in OpenAI too?",
+          "hi": "क्या अब वे OpenAI में भी पैसा लगाएंगे?"
+        },
+        {
+          "ur": "جی ہاں، جنوری دو ہزار چھبیس میں وہ پچاس ارب ڈالر تک لگانے کی بات کر رہے ہیں۔",
+          "en": "Yes, in January 2026 they are talking to invest up to $50 billion.",
+          "hi": "हाँ, January 2026 में वे $50 billion तक लगाने की बात कर रहे हैं।"
+        },
+        {
+          "ur": "پھر یہ سب کہاں تک جائے گا؟",
+          "en": "Then where will all this go?",
+          "hi": "फिर यह सब कहाँ तक जाएगा?"
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "globe",
+          "cam": 3,
+          "weight": 1.2,
+          "params": {}
+        },
+        {
+          "scene": "modern_city",
+          "cam": 5,
+          "weight": 1.0999999999999999,
+          "params": {}
+        },
+        {
+          "scene": "archive",
+          "cam": 4,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c7",
+      "title_en": "A Legacy of Power",
+      "lines": [
+        {
+          "ur": "لیکن اس کامیابی کے پیچھے کام کرنے والوں کے حالات اور ماحول کو نقصان پہنچانے پر تنقید ہوتی ہے۔",
+          "en": "But there is criticism regarding the working conditions of the laborers and the harm to the environment.",
+          "hi": "लेकिन इस कामयाबी के पीछे काम करने वालों के हालात और पर्यावरण को नुकसान पहुंचाने पर आलोचना होती है।"
+        },
+        {
+          "ur": "لیکن اس ترقی کے ساتھ کام کرنے والوں کے لیے مشکل حالات اور ماحول کو نقصان پہنچانے کے الزامات بھی ساتھ چل رہے ہیں۔",
+          "en": "But along with this progress, allegations of difficult conditions for workers and harm to the environment are also going on.",
+          "hi": "लेकिन इस तरक्की के साथ काम करने वालों के लिए मुश्किल हालात और पर्यावरण को नुकसान पहुँचाने के इल्ज़ाम भी साथ चल रहे हैं।"
+        },
+        {
+          "ur": "کیا یہ سب صرف پیسے کا کھیل ہے؟",
+          "en": "Is all this just a game of money?",
+          "hi": "क्या यह सब सिर्फ पैसे का खेल है?"
+        },
+        {
+          "ur": "Amazon نے دو ہزار اکیس میں Walmart کو پیچھے چھوڑ کر چین سے باہر سب سے بڑا ریٹیلر بننے کا مقام حاصل کیا۔",
+          "en": "Amazon surpassed Walmart to become the world's largest retailer outside of China in 2021.",
+          "hi": "Amazon ने 2021 में Walmart को पीछे छोड़ कर चीन से बाहर सबसे बड़ा रिटेलर बनने का मुकाम हासिल किया।"
+        },
+        {
+          "ur": "یہ بہت بڑا ہے، مگر اس کی حقیقت اب آپ کے سامنے ہے۔",
+          "en": "It is very big, but its reality is now before you.",
+          "hi": "यह बहुत बड़ा है, मगर इसकी हकीकत अब आपके सामने है।"
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "archive",
+          "cam": 5,
+          "weight": 1.2,
+          "params": {}
+        },
+        {
+          "scene": "factory",
+          "cam": 3,
+          "weight": 1.0999999999999999,
+          "params": {}
+        },
+        {
+          "scene": "ocean_ship",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    }
+  ],
+  "shorts": [
+    {
+      "slug": "the-secret-power-behind-amazon-s-massive-growth",
+      "title_en": "The Secret Power Behind Amazon's Massive Growth",
+      "lines": [
+        {
+          "ur": "Amazon کی کامیابی کے پیچھے ایک بہت بڑا راز چھپا ہے۔",
+          "en": "There is a huge secret behind the success of Amazon.",
+          "hi": "Amazon की कामयाबी के पीछे एक बहुत बड़ा राज छिपा है।"
+        },
+        {
+          "ur": "Jeff Bezos نے انیس سو چورانوے میں اس کمپنی کی بنیاد رکھی۔",
+          "en": "Jeff Bezos founded this company in 1994.",
+          "hi": "Jeff Bezos ने 1994 में इस कंपनी की बुनियाद रखी।"
+        },
+        {
+          "ur": "دو ہزار اکیس میں Amazon نے چین کے باہر سب سے بڑے ریٹیلر Walmart کو پیچھے چھوڑ دیا۔",
+          "en": "In 2021, Amazon surpassed Walmart as the world's largest retailer outside of China.",
+          "hi": "2021 में Amazon ने चीन के बाहर सबसे बड़े रिटेलर Walmart को पीछे छोड़ दिया।"
+        },
+        {
+          "ur": "لیکن Amazon اپنا مخصوص سیلز رینک الگورتھم کبھی ظاہر نہیں کرتا۔",
+          "en": "But Amazon never reveals its specific sales rank algorithm.",
+          "hi": "लेकिन Amazon अपना विशिष्ट सेल्स रैंक एल्गोरिदम कभी जाहिर नहीं करता।"
+        },
+        {
+          "ur": "دو ہزار چھبیس تک یہ دنیا کی تیرہویں سب سے زیادہ دیکھی جانے والی ویب سائٹ بن گئی۔",
+          "en": "By 2026, it became the 13th most visited website in the world.",
+          "hi": "2026 तक यह दुनिया की 13वीं सबसे ज्यादा देखी जाने वाली वेबसाइट बन गई।"
+        },
+        {
+          "ur": "دو ہزار چھبیس تک یہ کمائی کے لحاظ سے دنیا کی سب سے بڑی کمپنی بن چکی تھی۔",
+          "en": "By 2026, it had become the world's largest company by revenue.",
+          "hi": "2026 तक यह कमाई के लिहाज से दुनिया की सबसे बड़ी कंपनी बन चुकी थी।"
+        },
+        {
+          "ur": "پھر بھی، اسے کام کے حالات اور ماحول کو نقصان پہنچانے پر تنقید کا سامنا ہے۔",
+          "en": "Still, it faces criticism for working conditions and causing environmental harm.",
+          "hi": "फिर भी, इसे काम के हालात और पर्यावरण को नुकसान पहुँचाने पर आलोचना का सामना करना पड़ता है।"
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "modern_city",
+          "cam": 6,
+          "weight": 1.0,
+          "params": {}
+        },
+        {
+          "scene": "archive",
+          "cam": 6,
+          "weight": 1.0,
+          "params": {}
+        },
+        {
+          "scene": "modern_city",
+          "cam": 7,
+          "weight": 1.0,
+          "params": {}
+        },
+        {
+          "scene": "globe",
+          "cam": 4,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "slug": "how-amazon-became-a-global-retail-giant",
+      "title_en": "How Amazon Became a Global Retail Giant",
+      "lines": [
+        {
+          "ur": "کیا آپ جانتے ہیں Amazon ایک چھوٹی سی کمپنی سے عالمی Giant بن گئی؟",
+          "en": "Do you know how Amazon became a global giant from a small company?",
+          "hi": "क्या आप जानते हैं Amazon एक छोटी सी कंपनी से वैश्विक Giant बन गई?"
+        },
+        {
+          "ur": "Jeff Bezos نے انیس سو چورانوے میں اس کی بنیاد رکھی۔",
+          "en": "Jeff Bezos founded it in 1994.",
+          "hi": "Jeff Bezos ने 1994 में इसकी नींव रखी।"
+        },
+        {
+          "ur": "پھر یہ کمپنی بہت بڑی ہو گئی۔",
+          "en": "Then this company became very big.",
+          "hi": "फिर यह कंपनी बहुत बड़ी हो गई।"
+        },
+        {
+          "ur": "لیکن جولائی دو ہزار اکیس میں Jeff Bezos نے CEO کا عہدہ چھوڑ دیا۔",
+          "en": "But in July 2021, Jeff Bezos stepped down as CEO.",
+          "hi": "लेकिन July 2021 में Jeff Bezos ने CEO का पद छोड़ दिया।"
+        },
+        {
+          "ur": "جنوری دو ہزار تئیس میں Amazon نے اخراجات کم کرنے کے لیے اٹھارہ ہزار Jobs ختم کر دیں۔",
+          "en": "In January 2023, Amazon cut 18,000 jobs to reduce costs.",
+          "hi": "January 2023 में Amazon ने खर्च कम करने के लिए 18,000 Jobs खत्म कर दीं।"
+        },
+        {
+          "ur": "آج یہ دنیا کی سب سے بڑی ریٹیل کمپنیوں میں سے ایک ہے۔",
+          "en": "Today it is one of the world's largest retail companies.",
+          "hi": "आज यह दुनिया की सबसे बड़ी रिटेल कंपनियों में से एक है।"
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "globe",
+          "cam": 5,
+          "weight": 1.0,
+          "params": {}
+        },
+        {
+          "scene": "archive",
+          "cam": 7,
+          "weight": 1.0,
+          "params": {}
+        },
+        {
+          "scene": "globe",
+          "cam": 6,
+          "weight": 1.0,
+          "params": {}
+        },
+        {
+          "scene": "modern_city",
+          "cam": 8,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    }
+  ],
+  "origin": "local_model",
+  "series_topic_id": "topic-20261226-dff6aa",
+  "episode_id": "topic-20261226-dff6aa-p1",
+  "part_number": 1,
+  "total_parts": 2
+}

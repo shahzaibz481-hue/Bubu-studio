@@ -262,5 +262,269 @@
         }
       ]
     }
+  },
+  {
+    "series_topic_id": "topic-20261226-dff6aa",
+    "part_number": 2,
+    "total_parts": 2,
+    "title": "Amazon (company) — Part 2 of 2",
+    "category_slug": "business-billionaires",
+    "target_duration_seconds": 240,
+    "scheduled_date": "2027-01-02",
+    "weekday_name": "Saturday",
+    "is_continuation": true,
+    "repeat_full_intro": false,
+    "continuation_hook": null,
+    "previous_part_id": "topic-20261226-dff6aa-p1",
+    "episode_id": "topic-20261226-dff6aa-p2",
+    "status": "scheduled",
+    "material": {
+      "article": {
+        "title": "Amazon (company)",
+        "url": "https://en.wikipedia.org/wiki/Amazon_(company)",
+        "coordinates": null,
+        "wikidata": {
+          "qid": "Q3884",
+          "facts": [],
+          "bars": null
+        }
+      },
+      "second": [
+        {
+          "title": "Amazon 2017 sales jump by nearly a third",
+          "url": "https://www.bbc.com/news/business-42911123"
+        },
+        {
+          "title": "Amazon announces Astro the home robot - BBC News",
+          "url": "https://www.bbc.co.uk/news/technology-58727057"
+        },
+        {
+          "title": "BBC NEWS | Business | Toys R Us wins Amazon lawsuit",
+          "url": "https://news.bbc.co.uk/1/hi/business/4769896.stm"
+        }
+      ],
+      "facts": [
+        {
+          "id": 24,
+          "claim": "Amazon was headquartered in rented space from 1998 to 2011.",
+          "quote": "The company was previously headquartered in rented space within the Pacific Medical Center, from 1998 to 2011.",
+          "sources": [
+            "wiki"
+          ],
+          "status": "established",
+          "section": "Headquarters"
+        },
+        {
+          "id": 25,
+          "claim": "Amazon built a complex in Denny Triangle to house more than 45,000 corporate employees.",
+          "quote": "Amazon built a four tower, four low-rise, complex in Seattle's Denny Triangle neighborhood to serve as primary headquarters, though it retained many other buildings to house its more than 45,000 corporate employees.",
+          "sources": [
+            "wiki"
+          ],
+          "status": "established",
+          "section": "Headquarters"
+        },
+        {
+          "id": 26,
+          "claim": "The new campus was named Rufus 2.0.",
+          "quote": "The new campus was designed by NBBJ and named \"Rufus 2.0\" after a dog, once a fixture of the company.",
+          "sources": [
+            "wiki"
+          ],
+          "status": "established",
+          "section": "Headquarters"
+        },
+        {
+          "id": 27,
+          "claim": "The first tower, nicknamed Doppler, opened on December 14, 2015.",
+          "quote": "The first tower, nicknamed Doppler, opened on December 14, 2015.",
+          "sources": [
+            "wiki"
+          ],
+          "status": "established",
+          "section": "Headquarters"
+        },
+        {
+          "id": 28,
+          "claim": "Amazon launched its distribution network in 1997.",
+          "quote": "Amazon launched its distribution network in 1997 with fulfillment centers in Seattle and New Castle, Delaware.",
+          "sources": [
+            "wiki"
+          ],
+          "status": "established",
+          "section": "Supply chain"
+        },
+        {
+          "id": 29,
+          "claim": "The US had 75 fulfillment centers and 25 sorting centers in 2018.",
+          "quote": "As of 2018 the US had 75 fulfillment centers and 25 sorting centers with over 125,000 employees.",
+          "sources": [
+            "wiki"
+          ],
+          "status": "established",
+          "section": "Supply chain"
+        },
+        {
+          "id": 30,
+          "claim": "The US distribution network employed over 125,000 people in 2018.",
+          "quote": "As of 2018 the US had 75 fulfillment centers and 25 sorting centers with over 125,000 employees.",
+          "sources": [
+            "wiki"
+          ],
+          "status": "estimate",
+          "section": "Supply chain"
+        },
+        {
+          "id": 31,
+          "claim": "A picker may walk 10 or more miles in a single day.",
+          "quote": "A picker may walk 10 or more miles a day.",
+          "sources": [
+            "wiki"
+          ],
+          "status": "established",
+          "section": "Supply chain"
+        },
+        {
+          "id": 32,
+          "claim": "Some warehouses use four-wheeled robots to bring pods to pickers.",
+          "quote": "In some fulfillment centers, items are stored on pods and are brought to pickers by four-wheeled robots.",
+          "sources": [
+            "wiki"
+          ],
+          "status": "established",
+          "section": "Supply chain"
+        },
+        {
+          "id": 33,
+          "claim": "The Fulfillment By Amazon program serves small sellers and third-party platforms.",
+          "quote": "The Fulfillment By Amazon program handles storage, packing and distribution of products and services for small sellers. Third-party sellers can use FBA to ship for other platforms, such as eBay.",
+          "sources": [
+            "wiki"
+          ],
+          "status": "established",
+          "section": "Supply chain"
+        },
+        {
+          "id": 34,
+          "claim": "Bezos wanted to instill customer obsession at all levels of Amazon.",
+          "quote": "A common theme was his desire to instill customer-centricity (in his words, \"customer obsession\") at all levels of Amazon",
+          "sources": [
+            "wiki"
+          ],
+          "status": "established",
+          "section": "Corporate culture"
+        },
+        {
+          "id": 35,
+          "claim": "Senior executives were required to handle customer support queries at call centers.",
+          "quote": "notably by making all senior executives field customer support queries for a time at Amazon call centers.",
+          "sources": [
+            "wiki"
+          ],
+          "status": "established",
+          "section": "Corporate culture"
+        },
+        {
+          "id": 36,
+          "claim": "Bezos mandated that all teams expose their data and functionality through service interfaces.",
+          "quote": "his mandate for all teams to \"expose their data and functionality\" through service interfaces \"designed from the ground up to be externalizable\".",
+          "sources": [
+            "wiki"
+          ],
+          "status": "established",
+          "section": "Corporate culture"
+        },
+        {
+          "id": 37,
+          "claim": "The service-oriented architecture resulted in mandatory dogfooding of services.",
+          "quote": "This process, commonly known as a service-oriented architecture (SOA), resulted in mandatory dogfooding of services",
+          "sources": [
+            "wiki"
+          ],
+          "status": "established",
+          "section": "Corporate culture"
+        },
+        {
+          "id": 38,
+          "claim": "Amazon used the Just Do It Award to encourage employee initiative.",
+          "quote": "Amazon used internal recognition programs such as the Just Do It Award to encourage employee initiative.",
+          "sources": [
+            "wiki"
+          ],
+          "status": "established",
+          "section": "Corporate culture"
+        },
+        {
+          "id": 39,
+          "claim": "Fourth-quarter sales rose by 38% to reach $60.5bn.",
+          "quote": "The company said fourth-quarter sales rose by 38% to hit a quarterly record of $60.5bn (£42.4bn).",
+          "sources": [
+            "src1"
+          ],
+          "status": "established",
+          "section": "Amazon 2017 sales jump by nearly a third"
+        },
+        {
+          "id": 40,
+          "claim": "Amazon looked to capture roughly 50% of all e-commerce holiday season sales.",
+          "quote": "looked to capture roughly 50% of all e-commerce holiday season sales.",
+          "sources": [
+            "src1"
+          ],
+          "status": "estimate",
+          "section": "Amazon 2017 sales jump by nearly a third"
+        },
+        {
+          "id": 41,
+          "claim": "Amazon is launching Astro as its first household robot.",
+          "quote": "Amazon is launching Astro, its first household robot, powered by its Alexa smart home technology.",
+          "sources": [
+            "src2"
+          ],
+          "status": "established",
+          "section": "Amazon announces Astro the home robot - BBC News"
+        },
+        {
+          "id": 42,
+          "claim": "The robot will initially cost $999.99 in the US market.",
+          "quote": "The technology and retail giant suggested that the $999.99 (£740) robot could be a help to the elderly.",
+          "sources": [
+            "src2"
+          ],
+          "status": "established",
+          "section": "Amazon announces Astro the home robot - BBC News"
+        },
+        {
+          "id": 43,
+          "claim": "The price will increase to $1,449.99 after the initial limited run.",
+          "quote": "And after the initial, limited run, its price will go up to $1,449.99, it said.",
+          "sources": [
+            "src2"
+          ],
+          "status": "established",
+          "section": "Amazon announces Astro the home robot - BBC News"
+        },
+        {
+          "id": 44,
+          "claim": "Astro will only ship in the US later this year.",
+          "quote": "The robot will ship later this year, Amazon said - but only in the US.",
+          "sources": [
+            "src2"
+          ],
+          "status": "established",
+          "section": "Amazon announces Astro the home robot - BBC News"
+        },
+        {
+          "id": 45,
+          "claim": "Astro can be set with out of bounds zones to restrict its movement.",
+          "quote": "It said Astro can be set with \"out of bounds\" zones, so it cannot go into certain areas",
+          "sources": [
+            "src2"
+          ],
+          "status": "established",
+          "section": "Amazon announces Astro the home robot - BBC News"
+        }
+      ]
+    }
   }
 ]
