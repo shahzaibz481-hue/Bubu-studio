@@ -13,7 +13,7 @@ radar=ریڈار;gravity=گریویٹی;telescope=ٹیلی اسکوپ;bath=با�
 tsunami=سونامی;murder=مرڈر;profit=پرافٹ;order=آرڈر;indonesia=انڈونیشیا;underwater=انڈر واٹر;fuel=فیول;business=بزنس;kitchen=کچن;competition=کمپٹیشن;data=ڈیٹا;covered=کورڈ;plan=پلان;gratia=گریشیا
 russia=رشیا;entry=انٹری;brigade=بریگیڈ;short=شارٹ;orbit=آربٹ;york=یارک;normal=نارمل;georgia=جارجیا;europe=یورپ;record=ریکارڈ;camera=کیمرا;history=ہسٹری;officer=آفیسر;voc=وی او سی;nasa=ناسا;planet=پلینٹ
 size=سائز;final=فائنل;central=سینٹرل;indian=انڈین;corruption=کرپشن;president=پریزیڈنٹ;pyramid=پیرامڈ;pyramids=پیرامڈز;airport=ایئرپورٹ;explorer=ایکسپلورر;export=ایکسپورٹ;transport=ٹرانسپورٹ;internet=انٹرنیٹ
-earthquake=ارتھ کوئیک;desert=ڈیزرٹ;virus=وائرس;london=لندن;products=پروڈکٹس;trillion=ٹریلین;empire=ایمپائر;kilometer=کلومیٹر;airplane=ایئرپلین;north=نارتھ;storm=اسٹارم;report=رپورٹ;important=امپورٹنٹ""".replace("\n", ";").split(";"))
+earthquake=ارتھ کوئیک;desert=ڈیزرٹ;virus=وائرس;london=لندن;products=پروڈکٹس;trillion=ٹریلین;empire=ایمپائر;kilometer=کلومیٹر;airplane=ایئرپلین;north=نارتھ;storm=اسٹارم;report=رپورٹ;important=امپورٹنٹ;mohenjo-daro=موہنجو دڑو""".replace("\n", ";").split(";"))
 WORD = re.compile(r"[A-Za-z]+(?:-[A-Za-z]+)*")
 EIGHTY = re.compile(r"(?<=سو )اسی(?![\u0600-\u06ff])|(?<![\u0600-\u06ff])اسی(?= (?:ہزار|لاکھ|کروڑ|ارب|فیصد|کلومیٹر|میٹر|فٹ|سال|دن|لوگ|کلو|ٹن|ملین|بلین|ڈالر|million|billion|percent|سے زیادہ))")   # otherwise the word is "isi", this very one
 URDU = ((re.compile(r"(?<![\u0600-\u06ff])انیس(?![\u0600-\u06ff])"), "اُن نِیس"), (EIGHTY, "assi"), (re.compile(r"(?<![\u0600-\u06ff])چون(?![\u0600-\u06ff])"), "چوون"))
