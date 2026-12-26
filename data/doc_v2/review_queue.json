@@ -2140,7 +2140,7 @@
     "part_number": null,
     "total_parts": null,
     "is_test_only": false,
-    "status": "ready_for_review",
+    "status": "approved",
     "locked": true,
     "publishing_enabled": false,
     "publishing_triggered": false,
@@ -2161,9 +2161,18 @@
         "reviewer": "studio",
         "notes": "The voice was corrected. Please approve this version.",
         "timestamp": "2026-12-26T04:16:16.958609+00:00"
+      },
+      {
+        "production_id": "doc2-20261225-business-bil-65565d7f",
+        "action": "approve",
+        "reviewer": "shahzaibz481-hue",
+        "notes": "",
+        "timestamp": "2026-12-26T04:20:11.355123+00:00",
+        "publishing_enabled": false,
+        "publishing_triggered": false
       }
     ],
-    "approved_at": "2026-12-25T22:29:06.313456+00:00",
+    "approved_at": "2026-12-26T04:20:11.355115+00:00",
     "approved_by": "shahzaibz481-hue",
     "voice_version": 2
   },
@@ -2598,7 +2607,7 @@
     "part_number": null,
     "total_parts": null,
     "is_test_only": false,
-    "status": "ready_for_review",
+    "status": "approved",
     "locked": true,
     "publishing_enabled": false,
     "publishing_triggered": false,
@@ -2619,9 +2628,18 @@
         "reviewer": "studio",
         "notes": "The voice was corrected. Please approve this version.",
         "timestamp": "2026-12-26T04:16:16.958625+00:00"
+      },
+      {
+        "production_id": "doc2-20261225-business-bil-65565d7f-part-01",
+        "action": "approve",
+        "reviewer": "shahzaibz481-hue",
+        "notes": "",
+        "timestamp": "2026-12-26T04:20:11.390694+00:00",
+        "publishing_enabled": false,
+        "publishing_triggered": false
       }
     ],
-    "approved_at": "2026-12-25T22:29:06.318592+00:00",
+    "approved_at": "2026-12-26T04:20:11.390686+00:00",
     "approved_by": "shahzaibz481-hue",
     "voice_version": 2
   },
@@ -3056,7 +3074,7 @@
     "part_number": null,
     "total_parts": null,
     "is_test_only": false,
-    "status": "ready_for_review",
+    "status": "approved",
     "locked": true,
     "publishing_enabled": false,
     "publishing_triggered": false,
@@ -3077,9 +3095,18 @@
         "reviewer": "studio",
         "notes": "The voice was corrected. Please approve this version.",
         "timestamp": "2026-12-26T04:16:16.958628+00:00"
+      },
+      {
+        "production_id": "doc2-20261225-business-bil-65565d7f-part-02",
+        "action": "approve",
+        "reviewer": "shahzaibz481-hue",
+        "notes": "",
+        "timestamp": "2026-12-26T04:20:11.400555+00:00",
+        "publishing_enabled": false,
+        "publishing_triggered": false
       }
     ],
-    "approved_at": "2026-12-25T22:29:06.322400+00:00",
+    "approved_at": "2026-12-26T04:20:11.400548+00:00",
     "approved_by": "shahzaibz481-hue",
     "voice_version": 2
   },
@@ -3514,7 +3541,7 @@
     "part_number": null,
     "total_parts": null,
     "is_test_only": false,
-    "status": "ready_for_review",
+    "status": "approved",
     "locked": true,
     "publishing_enabled": false,
     "publishing_triggered": false,
@@ -3535,9 +3562,18 @@
         "reviewer": "studio",
         "notes": "The voice was corrected. Please approve this version.",
         "timestamp": "2026-12-26T04:16:16.958631+00:00"
+      },
+      {
+        "production_id": "doc2-20261225-business-bil-65565d7f-part-03",
+        "action": "approve",
+        "reviewer": "shahzaibz481-hue",
+        "notes": "",
+        "timestamp": "2026-12-26T04:20:11.426689+00:00",
+        "publishing_enabled": false,
+        "publishing_triggered": false
       }
     ],
-    "approved_at": "2026-12-25T22:29:06.326066+00:00",
+    "approved_at": "2026-12-26T04:20:11.426683+00:00",
     "approved_by": "shahzaibz481-hue",
     "voice_version": 2
   },
@@ -3972,7 +4008,7 @@
     "part_number": null,
     "total_parts": null,
     "is_test_only": false,
-    "status": "ready_for_review",
+    "status": "approved",
     "locked": true,
     "publishing_enabled": false,
     "publishing_triggered": false,
@@ -3993,9 +4029,18 @@
         "reviewer": "studio",
         "notes": "The voice was corrected. Please approve this version.",
         "timestamp": "2026-12-26T04:16:16.958633+00:00"
+      },
+      {
+        "production_id": "doc2-20261225-business-bil-65565d7f-part-04",
+        "action": "approve",
+        "reviewer": "shahzaibz481-hue",
+        "notes": "",
+        "timestamp": "2026-12-26T04:20:11.434390+00:00",
+        "publishing_enabled": false,
+        "publishing_triggered": false
       }
     ],
-    "approved_at": "2026-12-25T22:29:06.342780+00:00",
+    "approved_at": "2026-12-26T04:20:11.434364+00:00",
     "approved_by": "shahzaibz481-hue",
     "voice_version": 2
   },
@@ -4430,7 +4475,7 @@
     "part_number": null,
     "total_parts": null,
     "is_test_only": false,
-    "status": "ready_for_review",
+    "status": "approved",
     "locked": true,
     "publishing_enabled": false,
     "publishing_triggered": false,
@@ -4451,9 +4496,18 @@
         "reviewer": "studio",
         "notes": "The voice was corrected. Please approve this version.",
         "timestamp": "2026-12-26T04:16:16.958635+00:00"
+      },
+      {
+        "production_id": "doc2-20261225-business-bil-65565d7f-part-05",
+        "action": "approve",
+        "reviewer": "shahzaibz481-hue",
+        "notes": "",
+        "timestamp": "2026-12-26T04:20:11.446509+00:00",
+        "publishing_enabled": false,
+        "publishing_triggered": false
       }
     ],
-    "approved_at": "2026-12-25T22:29:06.346362+00:00",
+    "approved_at": "2026-12-26T04:20:11.446502+00:00",
     "approved_by": "shahzaibz481-hue",
     "voice_version": 2
   },
@@ -4888,7 +4942,7 @@
     "part_number": null,
     "total_parts": null,
     "is_test_only": false,
-    "status": "ready_for_review",
+    "status": "approved",
     "locked": true,
     "publishing_enabled": false,
     "publishing_triggered": false,
@@ -4909,9 +4963,18 @@
         "reviewer": "studio",
         "notes": "The voice was corrected. Please approve this version.",
         "timestamp": "2026-12-26T04:16:16.958637+00:00"
+      },
+      {
+        "production_id": "doc2-20261225-business-bil-65565d7f-part-06",
+        "action": "approve",
+        "reviewer": "shahzaibz481-hue",
+        "notes": "",
+        "timestamp": "2026-12-26T04:20:11.462643+00:00",
+        "publishing_enabled": false,
+        "publishing_triggered": false
       }
     ],
-    "approved_at": "2026-12-25T22:29:06.349915+00:00",
+    "approved_at": "2026-12-26T04:20:11.462636+00:00",
     "approved_by": "shahzaibz481-hue",
     "voice_version": 2
   },
@@ -5344,7 +5407,7 @@
     "part_number": null,
     "total_parts": null,
     "is_test_only": false,
-    "status": "ready_for_review",
+    "status": "approved",
     "locked": true,
     "publishing_enabled": false,
     "publishing_triggered": false,
@@ -5365,9 +5428,18 @@
         "reviewer": "studio",
         "notes": "The voice was corrected. Please approve this version.",
         "timestamp": "2026-12-26T04:16:16.958639+00:00"
+      },
+      {
+        "production_id": "doc2-20261225-business-bil-65565d7f-short-01",
+        "action": "approve",
+        "reviewer": "shahzaibz481-hue",
+        "notes": "",
+        "timestamp": "2026-12-26T04:20:11.364206+00:00",
+        "publishing_enabled": false,
+        "publishing_triggered": false
       }
     ],
-    "approved_at": "2026-12-26T03:29:25.058783+00:00",
+    "approved_at": "2026-12-26T04:20:11.364199+00:00",
     "approved_by": "shahzaibz481-hue",
     "voice_version": 2
   },
@@ -5800,8 +5872,8 @@
     "part_number": null,
     "total_parts": null,
     "is_test_only": false,
-    "status": "ready_for_review",
-    "locked": false,
+    "status": "approved",
+    "locked": true,
     "publishing_enabled": false,
     "publishing_triggered": false,
     "submitted_at": "2026-12-25T23:57:30.187190+00:00",
@@ -5812,8 +5884,19 @@
         "reviewer": "studio",
         "notes": "The voice was corrected. Please approve this version.",
         "timestamp": "2026-12-26T04:16:16.958642+00:00"
+      },
+      {
+        "production_id": "doc2-20261225-business-bil-65565d7f-short-02",
+        "action": "approve",
+        "reviewer": "shahzaibz481-hue",
+        "notes": "",
+        "timestamp": "2026-12-26T04:20:11.378390+00:00",
+        "publishing_enabled": false,
+        "publishing_triggered": false
       }
     ],
-    "voice_version": 2
+    "voice_version": 2,
+    "approved_at": "2026-12-26T04:20:11.378366+00:00",
+    "approved_by": "shahzaibz481-hue"
   }
 ]
