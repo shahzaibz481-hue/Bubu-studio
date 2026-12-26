@@ -7421,7 +7421,8 @@
         "about": "American multinational conglomerate holding company",
         "kind": "Multinational companies headquartered in the United States",
         "readers": 416878,
-        "languages": 54
+        "languages": 54,
+        "refused": "2026-12-26"
       },
       {
         "title": "Amazon (company)",
@@ -7865,7 +7866,8 @@
         "about": "Currency of the United Kingdom",
         "kind": "Currencies of Asia",
         "readers": 44543,
-        "languages": 118
+        "languages": 118,
+        "refused": "2026-12-26"
       },
       {
         "title": "Dutch East India Company",
