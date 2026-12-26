@@ -7024,7 +7024,8 @@
         "about": "American aviator, aerospace engineer and business magnate (1905–1976)",
         "kind": "Defunct airlines of the United States",
         "readers": 128185,
-        "languages": 69
+        "languages": 69,
+        "refused": "2026-12-26"
       },
       {
         "title": "Apple Inc.",
@@ -7288,7 +7289,8 @@
         "about": "Japanese manga series by Masashi Kishimoto",
         "kind": "Video game companies of Japan",
         "readers": 52146,
-        "languages": 106
+        "languages": 106,
+        "refused": "2026-12-26"
       },
       {
         "title": "McDonnell Douglas F-4 Phantom II",
