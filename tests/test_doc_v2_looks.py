@@ -64,6 +64,9 @@ class LooksTest(unittest.TestCase):
         for title in ("Map of India", "Pakistan location map", "Flag of Java", "Kashmir valley", "Company logo", "Prophet Muhammad", "Dead bodies on the beach"): self.assertIsNone(imagery.usable(row(title)), title)
         self.assertIsNone(imagery.usable(row(width=500, height=300))); self.assertIn("/1920px-", imagery.usable(row())["url"]); self.assertIn("/1280px-", imagery.usable(row(width=1500))["url"])
 
+    def test_animals_named_after_the_subject_are_left_out(self):
+        self.assertTrue(imagery.named_after("Krakatoa", "Hypselodoris krakatoa 2")); self.assertFalse(imagery.named_after("Krakatoa", "Anak Krakatoa erupts")); self.assertFalse(imagery.named_after("Mary Celeste", "The Mary Celeste in 1861"))
+
     def test_captions_are_read_from_the_article(self):
         got = imagery.in_article("{{Infobox\n| image = Ship one.jpg\n| caption = The [[Ship|old ship]]\n}}\n[[File:Crew_two.jpg|thumb|upright|The crew of the [[Mary Celeste|ship]] in 1872]]"); self.assertEqual(got, {"Ship one.jpg": "The old ship", "Crew two.jpg": "The crew of the ship in 1872"})
 
@@ -72,7 +75,7 @@ class LooksTest(unittest.TestCase):
         self.assertEqual(looks.likeness(b, past, "b"), (0.0, "")); share, which = looks.likeness(a[:10] + b[:30], past, "b"); self.assertGreater(share, looks.LIMIT); self.assertEqual(which, "First"); self.assertEqual(looks.likeness(a, past, "a")[0], 0)
 
     def test_a_remake_is_no_duplicate_but_never_chosen_by_itself(self):
-        a = PACKS["krakatoa-loudest-sound"]; b = PACKS["krakatoa-loudest-sound-3"]; self.assertIsNone(packs.duplicate_reason(b, [a], [])); self.assertIsNotNone(packs.duplicate_reason({**b, "remake_of": None}, [a], []))
+        a = PACKS["krakatoa-loudest-sound"]; b = PACKS["krakatoa-loudest-sound-4"]; self.assertIsNone(packs.duplicate_reason(b, [a], [])); self.assertIsNotNone(packs.duplicate_reason({**b, "remake_of": None}, [a], []))
         self.assertIsNotNone(packs.duplicate_reason(b, [a], [{"pack_id": a["id"], "topic": a["title_en"], "status": "produced"}]))
 
     def test_what_was_shown_is_remembered_once(self):

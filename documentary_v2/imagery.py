@@ -19,13 +19,13 @@ from documentary_v2 import research
 
 SITES = {"wiki": "https://en.wikipedia.org/w/api.php?", "commons": "https://commons.wikimedia.org/w/api.php?"}
 FREE = re.compile(r"^(public domain|pd\b|cc0|cc[- ]by[- ][\d.]+|cc[- ]by$|no restrictions|attribution$)", re.I)
-NOT_A_PICTURE = re.compile(r"\b(maps?|mapa|karte|carte|locat(?:ion|or)|flags?|logos?|icons?|coats? of arms|seals?|emblem|symbol|diagram|chart|graph|plot|signature|autograph|stamps?|banknote|qr|screenshot|portal|wiki\w*|commons|question book|crystal|padlock|stub|sheet music|title page|book cover|spectrum|seismogram|timeline|schema\w*|cross[- ]section|text page|manuscript page|djvu|pdf|blank|topograph\w*|bathymet\w*|territor\w*|border|kashmir|siachen)\b", re.I)
+NOT_A_PICTURE = re.compile(r"\b(maps?|mapa|karte|carte|locat(?:ion|or)|flags?|logos?|icons?|coats? of arms|seals?|emblem|symbol|diagram|chart|graph|plot|signature|autograph|stamps?|banknote|qr|screenshot|portal|wiki\w*|commons|question book|crystal|padlock|stub|sheet music|title page|book cover|spectrum|seismogram|timeline|schema\w*|cross[- ]section|text page|manuscript page|djvu|pdf|blank|topograph\w*|comparison|collage|montage|infographic|cutaway|bathymet\w*|territor\w*|border|kashmir|siachen)\b", re.I)
 OTHER_KIND = re.compile(r"\b(nudibranch\w*|species|genus|slugs?|beetles?|moths?|butterfl\w+|insects?|fungi|herbarium|holotype|inaturalist|asteroid belt|album|football\w*|cosplay|locomotives?|video game)\b", re.I)      # things that only share the name
 NOT_FOR_US = re.compile(r"\b(nudes?|naked|nudity|erotic\w*|breasts?|corpses?|cadavers?|dead bod\w+|bodies|beheading|decapitat\w+|execution|hanged|hanging of|massacre|mutilat\w+|torture\w*|gore|swastika|nazi|hitler|muhammad|mohammed|prophets?|dancing girl|alcohol|beer|wine|goddess|gods?|deity|deities)\b", re.I)
 COMMON = set("about above after again against almost along already also although always among another around because been before began being below between both came century could down during each early even every first from great have here himself into itself just know known large last later like little long made make many more most much must near never next north nothing only other over part people place same several should since small some south still such than that their them then there these they thing this those three through time today under until upon very water were west what when where which while whole will with within without world would year years your east file image picture photo photograph view wikipedia commons called found left right seen shows showing people's".split())
 
 
-SPARING = ((re.compile(r"\b(landsat|sentinel|copernicus|noaa|viirs|modis|dnb|satellites?|world ?wind|suomi|nasa|from space|esa\d*|himawari)\b", re.I), 4), (re.compile(r"\b(pumice|rock|specimen|mineral|sample|coins?|fragment|sherds?|plaque|memorial|grave\w*)\b", re.I), 2))      # kinds that look alike: only a few of each in a film
+SPARING = ((re.compile(r"\b(landsat|sentinel|copernicus|noaa|viirs|modis|dnb|satellites?|world ?wind|suomi|nasa|from space|esa\d*|himawari)\b", re.I), 4), (re.compile(r"\b(pumice|rock|specimen|mineral|sample|coins?|fragment|sherds?|ash|aske|bottle|jar|vial|plaque|memorial|grave\w*)\b", re.I), 2))      # kinds that look alike: only a few of each in a film
 
 
 def _ask(site: str, **q: Any) -> dict[str, Any]:
@@ -47,6 +47,16 @@ def unwiki(t: str) -> str:
 
 def stems(t: str) -> set[str]:
     return {w[:6] for w in re.findall(r"[a-z]{4,}", t.lower()) if w not in COMMON}
+
+
+def named_after(subject: str, title: str) -> bool:
+    """An animal or plant with the subject in its Latin name, such as "Hypselodoris krakatoa"."""
+    return any(w[:1].isupper() and re.search(rf"\b[A-Z][a-z]+ {re.escape(w.lower())}\b", title) for w in subject.split())
+
+
+def coordinates(page: str) -> tuple[float, float] | None:
+    try: c = _ask("wiki", prop="coordinates", titles=page, redirects=1)["query"]["pages"][0].get("coordinates") or []; return (c[0]["lat"], c[0]["lon"]) if c else None
+    except (OSError, ValueError, KeyError, IndexError): return None
 
 
 def in_article(text: str) -> dict[str, str]:
@@ -83,7 +93,7 @@ def usable(row: dict[str, Any]) -> dict[str, Any] | None:
     if not FREE.match(licence) or re.search(r"\b(sa|nc|nd)\b", licence, re.I): return None
     if NOT_A_PICTURE.search(re.sub(r"[_\-]", " ", title)) or NOT_A_PICTURE.search(m.get("ImageDescription", "")[:90]) or NOT_FOR_US.search(f"{about} {m.get('Categories', '')}"): return None
     if OTHER_KIND.search(f"{about} {m.get('Categories', '')}"): return None
-    if re.search(r"\b(maps? of|maps\b)", m.get("Categories", ""), re.I): return None
+    if re.search(r"\b(maps? of|maps\b|diagrams?\b|charts?\b|infographics?\b|collages?\b)", m.get("Categories", ""), re.I): return None
     size = max(s for s in SIZES if s < w); thumb = str(i.get("thumburl", "")).replace("/960px-", f"/{size}px-"); maker = re.sub(r"(?i)\b(unknown (author|artist|photographer)|see page|user:)\b.*", "", m.get("Artist", "")).strip(" ,;()"); maker = maker if len(maker) <= 48 else maker[:46].rsplit(" ", 1)[0]; short = "public domain" if re.match(r"(?i)public|pd|no restr", licence) else licence
     return {"title": title, "about": about, "url": thumb, "page": i.get("descriptionurl", ""), "w": w, "h": h, "kind": f"{title} {m.get('ImageDescription', '')} {m.get('Categories', '')}".replace("_", " "), "old": bool(re.search(r"\b(1[0-8]\d\d|19[0-4]\d)\b(?!.*\b20[0-2]\d\b)", f"{title} {m.get('DateTimeOriginal', '')}")), "credit": f"{maker + ', ' if maker else ''}{short}, Wikimedia Commons"}
 
@@ -97,7 +107,7 @@ def search(subject: str, pages: list[str], told: list[str], also: tuple[str, ...
     found: dict[str, dict[str, Any]] = {}; notes: dict[str, str] = {}; rank: dict[str, float] = {}; whole = " ".join(told); key = stems(subject)
     def take(rows: list[dict[str, Any]], base: float) -> None:
         for r in rows:
-            if (p := usable(r)) and p["title"] not in found: p["about"] = f"{notes.get(p['title'], '')} {p['about']}"; p["rank"] = rank.get(p["title"], base); found[p["title"]] = p
+            if (p := usable(r)) and p["title"] not in found and not named_after(subject, p["title"]): p["about"] = f"{notes.get(p['title'], '')} {p['about']}"; p["rank"] = rank.get(p["title"], base); found[p["title"]] = p
     links: list[str] = []; names: list[str] = []
     for page in dict.fromkeys(pages):
         try: rows = _ask("wiki", prop="revisions", rvprop="content", rvslots="main", titles=page, redirects=1)["query"]["pages"]; text = rows[0]["revisions"][0]["slots"]["main"]["content"]
@@ -167,8 +177,8 @@ def collect(subject: str, pages: list[str], told: list[str], folder: Path, tones
         except (OSError, ValueError, SyntaxError) as exc: print(f"[look] left out {p['title'][:60]}: {type(exc).__name__}"); continue
         h = dhash(im)
         if any(alike(h, m) < 46 for m in marks) or not .4 <= im.width / im.height <= 3.4: continue
-        name = f"p{len(out) + 1:02d}"; im.save(folder / f"{name}.jpg", quality=90); big = p["w"] > 1920 and p["h"] >= 1000; marks.append(h)
+        name = f"p{len(out) + 1:02d}"; im.save(folder / f"{name}.jpg", quality=90); big = p["w"] > 1920 and p["h"] >= 1000 and kind != 1; marks.append(h)
         if kind is not None: kinds[kind] += 1
         if big: detail(im).save(folder / f"{name}d.jpg", quality=90)
-        out.append({"file": f"{name}.jpg", "detail": f"{name}d.jpg" if big else "", "ratio": round(im.width / im.height, 3), "strike": 0.0 if kind is not None else round(striking(im.resize((320, 200))), 1), "words": sorted(stems(p["about"])), **{k: p[k] for k in ("title", "credit", "page")}})
+        out.append({"file": f"{name}.jpg", "detail": f"{name}d.jpg" if big else "", "ratio": round(im.width / im.height, 3), "strike": 0.0 if kind is not None else round(striking(im.resize((320, 200))), 1), "words": sorted(stems(p["about"])), "thing": kind == 1, **{k: p[k] for k in ("title", "credit", "page")}})
     return out

@@ -106,13 +106,13 @@ def smooth(x: float) -> float: x = max(0.0, min(1.0, x)); return x * x * (3 - 2 
 
 def pic_hall(s) -> None:
     """A dark hall of large glowing pictures; the camera flies past them to the one this moment is about."""
-    t = s.p.get("tone", (.2, .25, .3)); _dark(s, tuple(.012 * c for c in t)); s.box((0, 14, -2.55), (60, 90, .1), s.mat("floor", (.012, .013, .016), rough=.10, vary=.2, scale=.5, fog=False)); names = (s.p.get("more") or [])[:4]; edge = s.glow("edge", tuple(.35 + .65 * c for c in t), 1.6)
+    t = s.p.get("tone", (.2, .25, .3)); _dark(s, tuple(.07 * c for c in t)); s.box((0, 14, -2.55), (60, 90, .1), s.mat("floor", (.012, .013, .016), rough=.10, vary=.2, scale=.5, fog=False)); names = (s.p.get("more") or [])[:3]; edge = s.glow("edge", tuple(.35 + .65 * c for c in t), 1.6)
     def stand(name, x, y, h, rot):
         i = _image(name); w = h * _size(i)
         if w > 7.6: h, w = h * 7.6 / w, 7.6
         root = s.empty((x, y, h / 2 - 2.3)); root.rotation_euler.z = rot; o = _sheet(s, w, h, _picture(s, i, .92, .4, .95)); o.parent = root; s.box((0, .05, -h / 2 - .06), (w, .06, .05), edge, parent=root); return h
-    for k, name in enumerate(names): sg = -1 if k % 2 == 0 else 1; stand(name, sg * (3.3 if s.portrait else 4.8), 3 + k * 5.2, 4.2, sg * -.72)
-    end = 3 + len(names) * 5.2 + 3.2; h = stand(s.p["file"], 0, end, 5.6, 0); mid = h / 2 - 2.3; _air(s, s.p.get("mood", "dust"), -6, -2, 4, 3); stop = end - (11.5 if s.portrait else 8.8)
+    for k, name in enumerate(names): sg = -1 if k % 2 == 0 else 1; stand(name, sg * (3.3 if s.portrait else 4.8), 1.5 + k * 3.8, 4.4, sg * -.72)
+    end = 1.5 + len(names) * 3.8 + 2.2; h = stand(s.p["file"], 0, end, 6.4, 0); mid = h / 2 - 2.3; _air(s, s.p.get("mood", "dust"), -6, -2, 4, 3); stop = end - (11.5 if s.portrait else 9.2)
     s.pick([([(-.9, -7.5, .4), (0, stop, mid)], [(.2, end, .2), (0, end, mid)], 27), ([(1.6, -6, 2.2), (.4, stop, mid + .2)], [(0, end, 0), (0, end, mid)], 27), ([(0, -8, -1.4), (0, stop, mid - .3)], [(0, end, .6), (0, end, mid)], 25)])
 
 

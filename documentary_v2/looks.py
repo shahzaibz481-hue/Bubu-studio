@@ -27,8 +27,8 @@ SAME = 46                # bits of 256 in which two frames may differ and still 
 ENOUGH = 10              # pictures a film should at least have
 LIMIT = .12              # share of a film that may look like an earlier film
 PALETTES = [             # name, shadow, middle, light of toned pictures, tint of the whole film, sky of the landscape
-    ("ember", "#1a0508", "#c2512b", "#ffe9c4", (1.05, .98, .92), "dusk"), ("lagoon", "#03141c", "#2a8a93", "#f3f6dd", (.94, 1.01, 1.06), "day"), ("violet", "#0e0820", "#8a5bb8", "#ffe6d6", (1.02, .96, 1.07), "dawn"), ("moss", "#071108", "#6d8f3c", "#fbf3cf", (.98, 1.05, .93), "gold"),
-    ("cobalt", "#040a22", "#3e6fc4", "#fff0d8", (.94, .99, 1.09), "dawn"), ("saffron", "#1b0d02", "#d8922b", "#fff5da", (1.07, 1.01, .88), "gold"), ("rose", "#1c0713", "#c65a7c", "#ffeadf", (1.06, .96, 1.0), "dusk"), ("silver", "#0b0f14", "#7d93a3", "#fbfaf2", (.98, 1.0, 1.04), "day")]
+    ("ember", "#0e1430", "#c2512b", "#ffe9c4", (1.05, .98, .92), "dusk"), ("lagoon", "#03141c", "#2a8a93", "#f3f6dd", (.94, 1.01, 1.06), "day"), ("violet", "#0a1440", "#8a5bb8", "#ffe6d6", (1.02, .96, 1.07), "dawn"), ("moss", "#08262a", "#6d8f3c", "#fbf3cf", (.98, 1.05, .93), "gold"),
+    ("cobalt", "#040a22", "#3e6fc4", "#fff0d8", (.94, .99, 1.09), "dawn"), ("saffron", "#0a2036", "#d8922b", "#fff5da", (1.07, 1.01, .88), "gold"), ("rose", "#121a3c", "#c65a7c", "#ffeadf", (1.06, .96, 1.0), "dusk"), ("silver", "#0b0f14", "#7d93a3", "#fbfaf2", (.98, 1.0, 1.04), "day")]
 FITTING = {"embers": ("ember", "saffron", "rose", "violet"), "snow": ("cobalt", "silver", "lagoon", "violet"), "spray": ("lagoon", "cobalt", "silver", "rose"), "stars": ("violet", "cobalt", "rose", "ember"), "dust": ("saffron", "moss", "rose", "ember")}      # colours that suit what is in the air
 WAYS = [("pic_table", "pic_tiles"), ("pic_hall", "pic_wall"), ("pic_tiles", "pic_hall"), ("pic_wall", "pic_table"), ("pic_hall", "pic_table"), ("pic_wall", "pic_tiles")]
 MOODS = [("embers", r"volcan|erupt|fire\b|burn|lava|explo|bomb|furnace"), ("snow", r"antarc|arctic|polar|\bice\b|snow|glaci|himalay|frozen"), ("stars", r"black hole|galax|planet|\bstars?\b|space|universe|telescope|asteroid|comet"), ("spray", r"\bships?\b|sail|shipwreck|voyage|captain|harbour"), ("dust", r"desert|ancient|ruin|excavat|tomb|pyramid|archaeolog")]
@@ -64,20 +64,22 @@ def place_of(pack: dict[str, Any]) -> tuple[float, float, str] | None:
     return None
 
 
-def ground(pack: dict[str, Any], folder: Path, text: str) -> list[dict[str, Any]]:
+def ground(pack: dict[str, Any], folder: Path, text: str, exact: Any = None) -> list[dict[str, Any]]:
     """The real landscape around the place, near and far. Left out where the ground is flat, because there is nothing to see."""
     import numpy as np
     spot = place_of(pack); out = []
     if not spot: return []
-    lat, lon, name = spot
+    lat, lon, name = spot; true = exact(pack.get("subject") or name) if exact else None
+    if true and abs(true[0] - lat) < .5 and abs(true[1] - lon) < .6: lat, lon = true        # the pins of a wide map are rounded
+    fiery = mood_of(text) == "embers" and bool(re.search(r"volcan|erupt", text + str(pack.get("keywords")), re.I))
     for km in (28, 120):
         file = folder / f"ground{km}.npz"
         try: z = np.load(relief.fetch(lat, lon, km, file))["z"]
         except (OSError, ValueError) as exc: print(f"[look] no landscape: {exc}"); continue
         land = z[z > 1]
         if land.size < z.size * .02 or float(np.percentile(land, 99) - np.percentile(land, 1)) < (90 if land.size < z.size * .95 else 150): continue
-        wild = "ice" if abs(lat) > 62 else "ash" if km < 60 and re.search(r"volcan", text, re.I) and abs(lat) > 15 else "tropic" if abs(lat) < 13 else "desert" if re.search(r"desert|arid|sand dune|indus|egypt|sahara", text, re.I) else "temperate"
-        out.append({"file": f"look/{file.name}", "land": wild, "label": name, "credit": relief.CREDIT, "plume": bool(km < 60 and re.search(r"volcan", text, re.I) and re.search(r"erupt", text, re.I))})
+        wild = "ice" if abs(lat) > 62 else "ash" if km < 60 and fiery and abs(lat) > 15 else "tropic" if abs(lat) < 13 else "desert" if re.search(r"desert|arid|sand dune|indus|egypt|sahara", text, re.I) else "temperate"
+        out.append({"file": f"look/{file.name}", "land": wild, "label": name, "credit": relief.CREDIT, "plume": km < 60 and fiery})
     return out
 
 
@@ -111,7 +113,7 @@ def dress(pack: dict[str, Any], bundle: Path, remembered: list[dict[str, Any]], 
         try: pics = max(pics, find(), key=len)
         except (OSError, ValueError, KeyError) as exc: print(f"[look] no pictures: {exc}")
         if len(pics) >= ENOUGH: break
-    lands = ground(pack, folder, everything); seen = {s for r in near for s in r.get("scenes", [])}; room = 2 * sum(bool(p["detail"]) for p in pics) + sum(not p["detail"] for p in pics); total = len(out["chapters"]) * SHOTS["main"]; spare = max(2, total - room) if pics else total; counted: dict[str, int] = {}; turns = [rng.randrange(4), rng.randrange(4)]; landed = 0
+    lands = ground(pack, folder, everything, None if collect else imagery.coordinates); seen = {s for r in near for s in r.get("scenes", [])}; room = 2 * sum(bool(p["detail"]) for p in pics) + sum(not p["detail"] for p in pics); total = len(out["chapters"]) * SHOTS["main"]; spare = max(2, total - room) if pics else total; counted: dict[str, int] = {}; turns = [rng.randrange(4), rng.randrange(4)]; landed = 0
     print(f"[look] {len(pics)} pictures of {subject}, {len(lands)} landscapes, colours {pal[0]}, shown as {' and '.join(ways)}, air {mood}")
     loud = [bool(re.search(r"tsunami|\bwaves?\b|sound|heard|blast|earthquake|shock", t, re.I)) and mood == "embers" for t in texts]
     def earth(i: int) -> dict[str, Any] | None:
@@ -128,17 +130,17 @@ def dress(pack: dict[str, Any], bundle: Path, remembered: list[dict[str, Any]], 
             if counted.get(k, 0) >= (1 if pics or lands else 3) or (not data and (s["scene"] in seen or spare <= 0)): continue
             counted[k] = counted.get(k, 0) + 1; spare -= 0 if data else 1; own.append(s)
         row = sequence(own[:n - 1], earth(c) if (c in ((1, 3, 4, 6) if len(lands) > 1 else (1, 4)) if main else True) else None, n, c == 0 or not main); plans.append(row); needs += [(c, j) for j, x in enumerate(row) if x is None]
-    best = sorted((p for p in pics if p["ratio"] >= 1.1 and imagery.stems(subject) & set(p["words"])), key=lambda p: -p["strike"]) or pics; chapters = len(out["chapters"]); opening = {(c, 0): best[k % len(best)] for k, c in enumerate([0, *range(chapters, len(sections))]) if best}      # the first second decides whether people stay: the strongest picture of the subject, another one for every video
+    core = imagery.stems(" ".join([subject, pack["title_en"], *pack.get("keywords", [])])); best = sorted((p for p in pics if p["strike"] and imagery.stems(subject) & set(p["words"])), key=lambda p: -(1.5 * len(core & imagery.stems(p["title"])) + p["strike"] / 60)) or pics; chapters = len(out["chapters"]); opening = {(c, 0): best[k % len(best)] for k, c in enumerate([0, *range(chapters, len(sections))]) if best}      # the first second decides whether people stay: the strongest picture of the subject, another one for every video
     given = {(0, 0): (opening[0, 0], False)} if opening else {}; kept = {p["file"] for (c, _), p in opening.items() if c and p is not opening[0, 0]} if len(pics) >= 12 else set(); given |= assign([x for x in needs if x[0] < chapters and x not in given], texts, [p for p in pics if p["file"] not in kept], start=given); shorts = [x for x in needs if x[0] >= len(out["chapters"])]
     for c in sorted({x[0] for x in shorts}):
         first = {(c, 0): (opening[c, 0], False)} if opening else {}; given |= first | assign([x for x in shorts if x[0] == c and x not in first], texts, pics, 4, given | first, True)      # what the documentary has not shown comes first
-    shown = 0; last = ""; as_seen: set[tuple[str, str]] = set()
+    shown = rooms = 0; last = ""; as_seen: set[tuple[str, str]] = set()
     for c, (sec, row) in enumerate(zip(sections, plans)):
         shots = []
         for j, x in enumerate(row):
             if x is None and (c, j) in given:
-                p, closer = given[c, j]; way = "pic_depth" if j == 0 or shown % 5 in (0, 3) or closer else ways[(shown % 5) // 2 % 2]; way = "pic_depth" if way == last and way != "pic_depth" else way; file = p["detail"] if closer else p["file"]; order = [way, *(w for w in ("pic_depth", *ways, "pic_hall", "pic_wall", "pic_table", "pic_tiles") if j or w != "pic_tiles")]; way = next((w for w in order if (w, file) not in as_seen), way); as_seen.add((way, file)); others = [q["file"] for q in sorted(pics, key=lambda q: -len(set(q["words"]) & imagery.stems(texts[c]))) if q is not p][:4]
-                x = {"scene": way, "cam": (turns[1] + shown) % 3, "weight": 1.0, "params": {"file": f"look/{file}", "credit": p["credit"], "tone": [round(v, 3) for v in mid], "mood": mood, **({"more": [f"look/{o}" for o in others]} if way in ("pic_wall", "pic_table", "pic_hall") else {})}}; shown += 1
+                p, closer = given[c, j]; way = "pic_depth" if j == 0 or shown % 5 in (0, 3) or closer else ways[rooms % 2]; way = "pic_depth" if way == last and way != "pic_depth" else way; file = p["detail"] if closer else p["file"]; order = [way, *(w for w in ("pic_depth", *ways, "pic_hall", "pic_wall", "pic_table", "pic_tiles") if j or w != "pic_tiles")]; way = next((w for w in order if (w, file) not in as_seen), way); as_seen.add((way, file)); others = [q["file"] for q in sorted(pics, key=lambda q: -len(set(q["words"]) & imagery.stems(texts[c]))) if q is not p and not q.get("thing")][:4]
+                x = {"scene": way, "cam": (turns[1] + shown) % 3, "weight": 1.0, "params": {"file": f"look/{file}", "credit": p["credit"], "tone": [round(v, 3) for v in mid], "mood": mood, **({"more": [f"look/{o}" for o in others]} if way in ("pic_wall", "pic_table", "pic_hall") else {})}}; shown += 1; rooms += way != "pic_depth"
             if x is not None: shots.append(x); last = x["scene"]
         while len(shots) < 3:            # too few pictures: the landscape from another side, then the scenes the script asked for
             extra = earth(c) if landed < 9 else None; asked = [s for s in sec["shots"] if s["scene"] not in packs.DATA_SCENES and not any(y["scene"] == s["scene"] and y.get("cam") == s.get("cam") for y in shots)]; asked.sort(key=lambda s: (s["scene"] in seen, s["scene"] in [y["scene"] for y in shots]))
