@@ -64,6 +64,18 @@ class LooksTest(unittest.TestCase):
         for title in ("Map of India", "Pakistan location map", "Flag of Java", "Kashmir valley", "Company logo", "Prophet Muhammad", "Dead bodies on the beach"): self.assertIsNone(imagery.usable(row(title)), title)
         self.assertIsNone(imagery.usable(row(width=500, height=300))); self.assertIn("/1920px-", imagery.usable(row())["url"]); self.assertIn("/1280px-", imagery.usable(row(width=1500))["url"])
 
+    def test_museum_pictures_follow_the_same_rules(self):
+        row = {"title": "Eruption of Krakatoa, 1888", "width": 2000, "height": 1400, "license": "pdm", "source": "met", "provider": "met", "url": "u", "foreign_landing_url": "f", "creator": "Anonymous"}
+        self.assertEqual(imagery.museum_picture(row)["credit"], "public domain, met")
+        for bad in ({"license": "by-sa"}, {"source": "flickr"}, {"title": "Map of Krakatoa"}, {"width": 800}): self.assertIsNone(imagery.museum_picture({**row, **bad}))
+
+    def test_museums_are_asked_when_wikimedia_does_not_answer(self):
+        from unittest import mock
+        with mock.patch.object(imagery, "search", side_effect=OSError("busy")), mock.patch.object(imagery, "museums", return_value=[{"title": "a"}]): self.assertEqual(imagery.candidates("Krakatoa", [], []), [{"title": "a"}])
+
+    def test_a_script_with_too_few_pictures_waits(self):
+        self.assertTrue(looks.thin("a", {"a": {"pictures": 3}})); self.assertFalse(looks.thin("a", {"a": {"pictures": 30}})); self.assertFalse(looks.thin("new", {}))
+
     def test_animals_named_after_the_subject_are_left_out(self):
         self.assertTrue(imagery.named_after("Krakatoa", "Hypselodoris krakatoa 2")); self.assertFalse(imagery.named_after("Krakatoa", "Anak Krakatoa erupts")); self.assertFalse(imagery.named_after("Mary Celeste", "The Mary Celeste in 1861"))
 

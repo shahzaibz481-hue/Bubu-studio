@@ -139,7 +139,7 @@ def next_ready_pack(data: Path, plan: dict[str, Any]) -> dict[str, Any] | None:
         ok.append(p)
     if plan.get("use_manual_topic"):
         wanted = plan["manual_topic"].strip().lower(); return next((p for p in ok if wanted == p.get("requested_topic", "").lower() or wanted in p["title_en"].lower() or wanted in p["subject"].lower()), None)
-    ok.sort(key=lambda p: (p["category_slug"] != plan["category_slug"], p.get("priority", 5))); return ok[0] if ok else None
+    stock = load(data / "picture_stock.json", {}); ok.sort(key=lambda p: (p["category_slug"] != plan["category_slug"], looks.thin(p["id"], stock), p.get("priority", 5))); return ok[0] if ok else None
 
 
 def started_today(data: Path, now: datetime) -> bool:
@@ -285,7 +285,7 @@ def write_one(until: float) -> bool:
     """Write the next missing script. False when every coming day has one."""
     from documentary_v2 import script_writer
     now = datetime.now(timezone.utc); history = load_topic_history(DATA / "topics.json"); everything = packs.load_all(DATA / "packs"); used = {h.get("pack_id") for h in history if h.get("status") != "superseded"}
-    spare = [p["category_slug"] for p in everything if p["id"] not in used and not packs.validate(p) and not packs.duplicate_reason(p, [o for o in everything if o["id"] in used], history, now)]; day = None
+    stock = load(DATA / "picture_stock.json", {}); spare = [p["category_slug"] for p in everything if p["id"] not in used and not looks.thin(p["id"], stock) and not packs.validate(p) and not packs.duplicate_reason(p, [o for o in everything if o["id"] in used], history, now)]; day = None
     for d in range(0 if not started_today(DATA, now) else 1, RESERVE_DAYS + 1):
         want = day_plan(DATA, now + timedelta(days=d)); want = want if d < 7 else {**want, "use_manual_topic": False}
         if want.get("use_manual_topic"):
@@ -308,6 +308,17 @@ def write_one(until: float) -> bool:
         atomic_write_json(DATA / "packs" / f"{pack['id']}.json", pack); _store_continuation_backlog(DATA / "episode_backlog.json", [{}, *later]); rows = load(DATA / "episode_backlog.json", [])
         if any(e.get("episode_id") == pack.get("episode_id") for e in rows): atomic_write_json(DATA / "episode_backlog.json", [{**e, "status": "in_progress"} if e.get("episode_id") == pack.get("episode_id") else e for e in rows])      # written once
     with_state(save, f"doc-v2: new script {pack['id']}"); store_refused(); print(f"[write] {pack['title_en']} ({pack['category_slug']})"); return True
+
+
+def cmd_scout(a: argparse.Namespace) -> int:
+    """Look on the internet for pictures of every waiting script. One with too few is told last, and the writer writes another in its place."""
+    until = time.time() + min(a.minutes, 40) * 60; used = {h.get("pack_id") for h in load_topic_history(DATA / "topics.json") if h.get("status") != "superseded"}; waiting = [p for p in packs.load_all(DATA / "packs") if p["id"] not in used and not p.get("remake_of")]
+    for p in waiting:
+        stock = load(DATA / "picture_stock.json", {}); old = stock.get(p["id"], {}); again = not old or old["pictures"] < looks.ENOUGH and old.get("tries", 1) < 3      # a poor answer may only have been a busy site
+        if not again or time.time() > until: continue
+        row = {**looks.scout(p), "tries": old.get("tries", 0) + 1, "looked_at": utc_now_iso()}; print(f"[scout] {p['title_en']}: {row['pictures']} pictures {row['seen']}")
+        with_state(lambda: atomic_write_json(DATA / "picture_stock.json", {**load(DATA / "picture_stock.json", {}), p["id"]: row}), f"doc-v2: pictures found for {p['id']}")
+    return 0
 
 
 def output(**kv: Any) -> int:
@@ -505,7 +516,7 @@ def main(argv: list[str] | None = None) -> int:
     if in_actions() and os.environ.get("GITHUB_REF") != f"refs/heads/{BRANCH}":
         # The old daily job on `main` calls this module without a command. It must stay harmless.
         print("Documentary Studio V2 produces only from its own branch. Nothing was changed."); return 0
-    commands = {"plan": cmd_plan, "write": cmd_write, "render": cmd_render, "finish": cmd_finish, "preview": cmd_preview}
+    commands = {"plan": cmd_plan, "write": cmd_write, "scout": cmd_scout, "render": cmd_render, "finish": cmd_finish, "preview": cmd_preview}
     if a.command not in commands: ap.error(f"unknown command {a.command!r}")
     return commands[a.command](a)
 

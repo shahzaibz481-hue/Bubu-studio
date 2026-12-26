@@ -1,4 +1,4 @@
-"""Real pictures of a film's own subject, from Wikipedia and Wikimedia Commons. Free, without a key and without AI.
+"""Real pictures of a film's own subject, from Wikipedia and Wikimedia Commons, then from museums and NASA. Free, without a key and without AI.
 
 Only pictures that may be used in a video that is posted: public domain, CC0 and CC BY (the maker is named on the picture and
 in the description). Maps, flags, logos and drawings of data are left out: maps come only from `geography.py`, which keeps
@@ -133,6 +133,42 @@ def search(subject: str, pages: list[str], told: list[str], also: tuple[str, ...
     return sorted(found.values(), key=value, reverse=True)[:want]
 
 
+MUSEUMS = re.compile(r"^(met|rijksmuseum|clevelandmuseum|nypl|nasa|sciencemuseum|wellcome_images|brooklynmuseum|museumsvictoria|digitaltmuseum|europeana|statensmuseum|smithsonian\w*)$")
+OPENVERSE = "https://api.openverse.org/v1/images/?"
+
+
+def museum_picture(row: dict[str, Any]) -> dict[str, Any] | None:
+    """The same rules as `usable`, for one picture of a museum or NASA."""
+    title = plain(str(row.get("title") or "")); w, h = row.get("width") or 0, row.get("height") or 0; tags = " ".join(str(t.get("name", "")) for t in row.get("tags") or []); licence = str(row.get("license", "")).lower(); about = f"{title} {tags}"[:500]; source = str(row.get("source", ""))
+    if licence not in ("cc0", "pdm", "by") or not MUSEUMS.match(source) or not title or w <= 960 or h < 420 or not .42 <= w / h <= 3.2: return None
+    if NOT_A_PICTURE.search(re.sub(r"[_\-]", " ", title)) or NOT_FOR_US.search(about) or OTHER_KIND.search(about): return None
+    maker = plain(str(row.get("creator") or "")); maker = "" if re.search(r"(?i)unknown|anonymous", maker) else maker[:46]; short = f"CC BY {row.get('license_version') or ''}".strip() if licence == "by" else "CC0" if licence == "cc0" else "public domain"
+    return {"title": title, "about": about, "url": row.get("url", ""), "page": row.get("foreign_landing_url", ""), "w": w, "h": h, "kind": about, "old": bool(re.search(r"\b(1[0-8]\d\d|19[0-4]\d)\b", title)), "rank": 1.0, "credit": f"{maker + ', ' if maker else ''}{short}, {row.get('provider') or source}"}
+
+
+def museums(subject: str, also: tuple[str, ...] = ()) -> list[dict[str, Any]]:
+    """The second place to look when Wikipedia and Wikimedia have too little or do not answer: museums and NASA, found through Openverse (free, no key)."""
+    found: dict[str, dict[str, Any]] = {}
+    for q in dict.fromkeys([subject, *also]):
+        try: rows = json.loads(research.fetch(OPENVERSE + urllib.parse.urlencode({"q": q, "license": "cc0,pdm,by", "page_size": 20})))["results"]
+        except (OSError, ValueError, KeyError) as exc: print(f"[look] museums: {type(exc).__name__}"); continue
+        for r in rows:
+            p = museum_picture(r)
+            if p and p["title"] not in found and stems(q) <= stems(p["about"]) and not named_after(subject, p["title"]): found[p["title"]] = p
+        time.sleep(1)
+    return list(found.values())
+
+
+def candidates(subject: str, pages: list[str], told: list[str], also: tuple[str, ...] = ()) -> list[dict[str, Any]]:
+    try: found = search(subject, pages, told, also)
+    except (OSError, ValueError, KeyError) as exc: print(f"[look] Wikimedia: {exc}"); found = []
+    if len(found) < PLENTY: names = {p["title"] for p in found}; found += [p for p in museums(subject, also) if p["title"] not in names]
+    return found
+
+
+PLENTY = 24            # candidates; about half of them survive the check for doubles
+
+
 def dhash(im: Any, n: int = 16) -> int:
     """A fingerprint of a picture: nearly the same pictures have nearly the same bits."""
     import numpy as np
@@ -169,7 +205,7 @@ def collect(subject: str, pages: list[str], told: list[str], folder: Path, tones
     """Download the best pictures into `folder`. Pictures of earlier films and near doubles are left out."""
     from documentary_v2.graphics import striking
     folder.mkdir(parents=True, exist_ok=True); out: list[dict[str, Any]] = []; marks: list[int] = []; kinds = [0] * len(SPARING)
-    for p in search(subject, pages, told, also):
+    for p in candidates(subject, pages, told, also):
         if len(out) >= want: break
         kind = next((k for k, (rx, _) in enumerate(SPARING) if rx.search(re.sub(r"[_\-]", " ", p["title"] if k else p["kind"]))), None)
         if p["title"] in used or kind is not None and kinds[kind] >= SPARING[kind][1]: continue

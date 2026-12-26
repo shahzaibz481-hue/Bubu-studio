@@ -1,0 +1,24 @@
+name: Documentary Studio V2 — Pictures of the coming films
+# Looks on Wikipedia, Wikimedia, museums and NASA whether every waiting script has enough free pictures of its own subject.
+# No AI, no key. The result is data/doc_v2/picture_stock.json; the nightly start and the writer read it.
+on:
+  workflow_dispatch:
+  push:
+    branches: [documentary-studio-v2]
+    paths: [.github/workflows/doc-v2-pictures.yml]
+permissions:
+  contents: write
+concurrency: { group: doc-v2-pictures, cancel-in-progress: false }
+jobs:
+  look:
+    if: github.ref == 'refs/heads/documentary-studio-v2'
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    env: { PYTHONUNBUFFERED: "1", GH_TOKEN: "${{ github.token }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: documentary-studio-v2 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install -q numpy==1.26.4 pillow shapely
+      - run: python -m documentary_v2.auto_producer scout --minutes 40

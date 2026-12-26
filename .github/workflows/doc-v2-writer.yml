@@ -27,6 +27,10 @@ jobs:
         run: python -m documentary_v2.topic_bank
         continue-on-error: true
         timeout-minutes: 100
+      - name: Look for pictures of every waiting script
+        run: python -m documentary_v2.auto_producer scout --minutes 30
+        continue-on-error: true
+        timeout-minutes: 35
       # Half-written scripts are kept between runs, answer by answer.
       - uses: actions/cache/restore@v4
         with: { path: /tmp/docv2-llm/answers, key: "writer-${{ github.run_id }}-${{ github.run_attempt }}", restore-keys: writer- }
@@ -44,6 +48,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: gh workflow run doc-v2-writer.yml --repo "$GITHUB_REPOSITORY" --ref documentary-studio-v2
+
+  pictures:
+    name: Look for pictures of the new scripts
+    needs: write
+    if: always() && github.ref == 'refs/heads/documentary-studio-v2'
+    runs-on: ubuntu-latest
+    steps:
+      - run: gh workflow run doc-v2-pictures.yml --repo "$GITHUB_REPOSITORY" --ref documentary-studio-v2
 
   keep_tools:
     name: Keep our own copy of the free writer

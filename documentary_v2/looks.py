@@ -102,11 +102,23 @@ def sequence(own: list[dict[str, Any]], place: dict[str, Any] | None, n: int, le
     return out
 
 
+def words_for(pack: dict[str, Any]) -> tuple[str, ...]: return tuple(k for k in pack.get("keywords", []) if not re.search(r"documentary|urdu|hindi|history$", k, re.I))[:5]
+
+
+def scout(pack: dict[str, Any]) -> dict[str, Any]:
+    """How many usable pictures the internet has for a waiting script, without loading them."""
+    found = imagery.candidates(pack.get("subject") or pack["title_en"], pages_of(pack), told(pack["chapters"] + pack["shorts"]), words_for(pack))
+    return {"pictures": len(found), "seen": [p["title"][:70] for p in found[:12]]}
+
+
+def thin(pack_id: str, stock: dict[str, Any]) -> bool: return stock.get(pack_id, {}).get("pictures", ENOUGH) < ENOUGH
+
+
 def dress(pack: dict[str, Any], bundle: Path, remembered: list[dict[str, Any]], pid: str, collect: Any = None, tries: int = 1) -> tuple[dict[str, Any], dict[str, Any]]:
     """The same script with a look of its own. Returns the pack for this film and what has to be remembered about it."""
     out = copy.deepcopy(pack); rng = random.Random(int(hashlib.sha1(pid.encode()).hexdigest()[:8], 16)); past = [r for r in remembered if r["pid"] != pid]; near = past[-REST:]; sections = out["chapters"] + out["shorts"]; texts = told(sections); everything = " ".join(texts); subject = pack.get("subject") or pack["title_en"]; folder = bundle / "look"; folder.mkdir(parents=True, exist_ok=True)
     mood = mood_of(everything); suits = [p for p in PALETTES if p[0] in FITTING[mood]]; pal = least_used(suits, [p[0] for p in suits], [r.get("palette", "") for r in past], rng); ways = least_used(WAYS, ["+".join(w) for w in WAYS], [r.get("ways", "") for r in past], rng); mid = tuple(int(pal[2][i:i + 2], 16) / 255 for i in (1, 3, 5)); tones = (pal[1], pal[3], "#" + "".join(f"{round((.62 * c + .38 * w) * 255):02x}" for c, w in zip(mid, (.60, .50, .40))))      # old prints: warm, with a touch of the film's colour
-    find = lambda: (collect or imagery.collect)(subject, pages_of(pack), texts, folder, tones, {t for r in past for t in r.get("pictures", [])}, tuple(k for k in pack.get("keywords", []) if not re.search(r"documentary|urdu|hindi|history$", k, re.I))[:5])
+    find = lambda: (collect or imagery.collect)(subject, pages_of(pack), texts, folder, tones, {t for r in past for t in r.get("pictures", [])}, words_for(pack))
     pics: list[dict[str, Any]] = []
     for attempt in range(tries):         # a busy Wikimedia is asked again later: a film without its own pictures is the exception
         if attempt: time.sleep(300)
