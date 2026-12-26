@@ -88,6 +88,13 @@ class Posting(unittest.TestCase):
         self.m.approve("doc-a", "owner"); self.plan(); P.mark(self.d, "doc-a|youtube", status="failed", error="daily limit"); P.mark(self.d, "doc-a|facebook", status="failed", error="refused"); rows = self.plan()
         self.assertEqual((rows["doc-a|youtube"]["status"], rows["doc-a|facebook"]["status"]), ("pending", "failed"))
 
+    def test_a_film_whose_time_has_come_is_opened_once_and_nothing_else_is(self):
+        row = lambda key, vid, at, **kw: {"key": key, "platform": "youtube", "status": "scheduled", "url": f"https://youtu.be/{vid}", "publish_at": at.isoformat(), **kw}; past, later = NOW - timedelta(hours=1), NOW + timedelta(hours=1)
+        rows = [row("late", "aaaaaaaaaaa", past), row("open", "bbbbbbbbbbb", past), row("waits", "ccccccccccc", later), row("hidden", "ddddddddddd", past, seen_public=True), row("back", "eeeeeeeeeee", past) | {"status": "withdrawn"}]
+        yt = mock.MagicMock(); yt.videos().list().execute.return_value = {"items": [{"id": "aaaaaaaaaaa", "status": {"privacyStatus": "private", "publishAt": "x", "selfDeclaredMadeForKids": False}}, {"id": "bbbbbbbbbbb", "status": {"privacyStatus": "public"}}]}; yt.videos().update().execute.return_value = {"status": {"privacyStatus": "public"}}; yt.reset_mock(); saved = []
+        with mock.patch.dict(sys.modules, {"bot.publish": mock.MagicMock(_yt=lambda: yt)}), mock.patch("bot.publish", mock.MagicMock(_yt=lambda: yt), create=True), mock.patch.dict("os.environ", {"YT_REFRESH_TOKEN": "x"}): P.make_public(rows, NOW, saved.append)
+        self.assertEqual(yt.videos().list.call_args.kwargs["id"], "aaaaaaaaaaa,bbbbbbbbbbb"); self.assertEqual(yt.videos().update.call_count, 1); self.assertEqual(yt.videos().update.call_args.kwargs["body"], {"id": "aaaaaaaaaaa", "status": {"selfDeclaredMadeForKids": False, "privacyStatus": "public"}}); self.assertEqual(saved, ["late", "open"])
+
 
 if __name__ == "__main__":
     unittest.main()
