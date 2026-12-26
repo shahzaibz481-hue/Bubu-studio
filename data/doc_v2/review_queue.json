@@ -5288,12 +5288,24 @@
     "part_number": null,
     "total_parts": null,
     "is_test_only": false,
-    "status": "ready_for_review",
-    "locked": false,
+    "status": "approved",
+    "locked": true,
     "publishing_enabled": false,
     "publishing_triggered": false,
     "submitted_at": "2026-12-25T23:57:30.181810+00:00",
-    "decision_history": []
+    "decision_history": [
+      {
+        "production_id": "doc2-20261225-business-bil-65565d7f-short-01",
+        "action": "approve",
+        "reviewer": "shahzaibz481-hue",
+        "notes": "",
+        "timestamp": "2026-12-26T03:29:25.058792+00:00",
+        "publishing_enabled": false,
+        "publishing_triggered": false
+      }
+    ],
+    "approved_at": "2026-12-26T03:29:25.058783+00:00",
+    "approved_by": "shahzaibz481-hue"
   },
   {
     "production_id": "doc2-20261225-business-bil-65565d7f-short-02",
