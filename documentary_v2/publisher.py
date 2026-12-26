@@ -31,8 +31,8 @@ from documentary_v2.seo_scheduler import best_slots
 DATA, LOG, PKT = Path("data/doc_v2"), "publish_log.json", timezone(timedelta(hours=5))
 GO_LIVE = "2026-12-25T17:29:00+00:00"   # the owner asked for publishing at this moment; earlier approvals were only reviews
 PLATFORMS = {"main": ("youtube", "facebook"), "short": ("youtube", "tiktok", "instagram", "facebook"), "clip": ("tiktok", "instagram")}
-SLOTS = {"youtube": ("12:30", "18:00", "20:30"), "facebook": ("13:00", "19:00", "21:00"), "tiktok": ("12:00", "13:30", "15:00", "16:30", "18:00", "19:30", "21:00", "22:30"), "instagram": ("12:15", "13:45", "15:15", "16:45", "18:15", "19:45", "21:15", "22:45")}
-OPEN, MAX_TRIES = {"pending", "paused"}, 3   # "paused": the owner switched posting off
+SLOTS = {"youtube": ("18:00", "20:30", "22:00"), "facebook": ("13:00", "19:00", "21:00"), "tiktok": ("12:00", "13:30", "15:00", "16:30", "18:00", "19:30", "21:00", "22:30"), "instagram": ("12:15", "13:45", "15:15", "16:45", "18:15", "19:45", "21:15", "22:45")}
+OPEN, CLOSED, MAX_TRIES = {"pending", "paused"}, {"withdrawn", "failed"}, 3   # "paused": the owner switched posting off
 
 
 def load(path: Path, default: Any) -> Any:
@@ -69,17 +69,18 @@ def plan(data: Path, owner: str, now: datetime, routes: dict[str, str]) -> list[
     """Add one row per approved video and platform; withdraw waiting rows whose video is no longer approved."""
     rows, items = load(data / LOG, []), {i["production_id"]: i for i in load(data / "review_queue.json", [])}; have = {r["key"] for r in rows}; wait = "pending" if settings(data)["posting"] else "paused"; seen = load(data / "performance.json", [])
     for r in rows:
+        if r["status"] == "failed" and r["error"] == "daily limit": r.update(status=wait, publish_at=next_slot(r["platform"], {x["publish_at"] for x in rows if x["platform"] == r["platform"] and x["status"] not in CLOSED}, now), updated_at=utc_now_iso())   # nothing was uploaded; YouTube's free uploads start again at 13:00 Pakistan time
         why = may_publish(items.get(r["production_id"], {}), owner)
         if r["status"] in OPEN and r["status"] != wait:
-            if r["status"] == "paused": r["publish_at"] = next_slot(r["platform"], {x["publish_at"] for x in rows if x["platform"] == r["platform"] and x["status"] != "withdrawn"}, now)
+            if r["status"] == "paused": r["publish_at"] = next_slot(r["platform"], {x["publish_at"] for x in rows if x["platform"] == r["platform"] and x["status"] not in CLOSED}, now)
             r.update(status=wait, updated_at=utc_now_iso())
         if r["status"] in OPEN and why: r.update(status="withdrawn", error=why, updated_at=utc_now_iso())
-        elif r["status"] == "withdrawn" and not why: r.update(video_url=items[r["production_id"]]["video_url"], approved_at=items[r["production_id"]]["approved_at"], status=wait, error="", updated_at=utc_now_iso(), publish_at=next_slot(r["platform"], {x["publish_at"] for x in rows if x["platform"] == r["platform"] and x["status"] != "withdrawn"}, now))
+        elif r["status"] == "withdrawn" and not why: r.update(video_url=items[r["production_id"]]["video_url"], approved_at=items[r["production_id"]]["approved_at"], status=wait, error="", updated_at=utc_now_iso(), publish_at=next_slot(r["platform"], {x["publish_at"] for x in rows if x["platform"] == r["platform"] and x["status"] not in CLOSED}, now))
     for pid, item in items.items():
         if may_publish(item, owner): continue
         for p in PLATFORMS[item["mode"]]:
             if (key := f"{pid}|{p}") in have: continue
-            at = next_slot(p, {r["publish_at"] for r in rows if r["platform"] == p and r["status"] != "withdrawn"}, now, seen)
+            at = next_slot(p, {r["publish_at"] for r in rows if r["platform"] == p and r["status"] not in CLOSED}, now, seen)
             rows.append({"key": key, "production_id": pid, "platform": p, "mode": item["mode"], "route": routes[p], "status": wait, "publish_at": at, "tries": 0, "url": "", "error": "", "video_url": item["video_url"], "thumbnail_url": item.get("thumbnail_url", ""), "duration_seconds": item["duration_seconds"], **text_for(item, p), "approved_at": item["approved_at"], "approved_by": item["approved_by"], "created_at": utc_now_iso(), "updated_at": utc_now_iso()})
     for r in rows:   # a waiting Short sends its viewers to the full film once that has an address
         full = next((x["url"] for x in rows if x["mode"] == "main" and x["platform"] == "youtube" and x["url"] and r["production_id"].startswith(x["production_id"] + "-")), "")

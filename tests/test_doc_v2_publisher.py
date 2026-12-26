@@ -84,6 +84,10 @@ class Posting(unittest.TestCase):
         P.mark(self.d, "doc-a|facebook", status="withdrawn", url=""); self.m.approve("doc-a", "owner"); rows = self.plan()
         for k in ("doc-a|youtube", "doc-a|facebook"): self.assertEqual(rows[k]["status"], "pending"); self.assertTrue(rows[k]["video_url"].endswith("main_v2.mp4")); self.assertEqual(rows[k]["publish_at"], old[k]["publish_at"])   # its own time is free again
 
+    def test_a_daily_limit_only_delays_a_post(self):
+        self.m.approve("doc-a", "owner"); self.plan(); P.mark(self.d, "doc-a|youtube", status="failed", error="daily limit"); P.mark(self.d, "doc-a|facebook", status="failed", error="refused"); rows = self.plan()
+        self.assertEqual((rows["doc-a|youtube"]["status"], rows["doc-a|facebook"]["status"]), ("pending", "failed"))
+
 
 if __name__ == "__main__":
     unittest.main()
