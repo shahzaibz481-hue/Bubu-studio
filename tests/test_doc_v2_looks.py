@@ -84,6 +84,13 @@ class LooksTest(unittest.TestCase):
         for t in ("New York, Enumeration District 23, Sheet No. 7B", "Vostok 420ky 4curves insolation to 2004", "Indus Valley, Ladakh, India"): self.assertTrue(imagery.NOT_A_PICTURE.search(t), t)
         self.assertTrue(imagery.NOT_FOR_US.search("Lingam Mohenjo Daro")); self.assertFalse(imagery.NOT_A_PICTURE.search("Mary Celeste engraving"))
 
+    def test_the_quality_check_compares_with_earlier_films(self):
+        from documentary_v2 import auto_producer as A, media_checks as M, qc_gate
+        fine = {"decode_errors": [], "frames": 9, "expected_frames": 9, "black": [], "freeze": [], "av_gap": 0, "silence": [], "lufs": -9.0}; r = {"video": "v", "voice": "a", "picture": "p", "thumb": "t", "subs": "s", "sources": [], "render": [{"engine": "CYCLES", "blender": "5.0"}]}; v = {"id": "x", "mode": "short", "fps": 24, "cues": [], "lines": [], "shots": []}
+        with mock.patch.object(M, "analyse", return_value=fine), mock.patch.object(M, "caption_sync", return_value=(True, "")), mock.patch.object(M, "narration_clarity", return_value=(True, "")), mock.patch.object(M, "scene_changes", return_value=5), mock.patch.object(looks, "frames_of", return_value=["f0" * 32]), mock.patch.object(qc_gate, "run_qc_gate", side_effect=lambda *a, **k: k["measured"]):
+            got = {m[0]: m[1] for m in A.check({"production_id": "p"}, v, r, {}, "c")}
+        self.assertTrue(got["own_pictures"]); self.assertTrue(got["visual_variety"])
+
     def test_captions_are_read_from_the_article(self):
         got = imagery.in_article("{{Infobox\n| image = Ship one.jpg\n| caption = The [[Ship|old ship]]\n}}\n[[File:Crew_two.jpg|thumb|upright|The crew of the [[Mary Celeste|ship]] in 1872]]"); self.assertEqual(got, {"Ship one.jpg": "The old ship", "Crew two.jpg": "The crew of the ship in 1872"})
 
