@@ -1,1 +1,257 @@
-[]
+[
+  {
+    "series_topic_id": "topic-20261226-daf888",
+    "part_number": 2,
+    "total_parts": 2,
+    "title": "YouTube — Part 2 of 2",
+    "category_slug": "business-billionaires",
+    "target_duration_seconds": 240,
+    "scheduled_date": "2027-01-02",
+    "weekday_name": "Saturday",
+    "is_continuation": true,
+    "repeat_full_intro": false,
+    "continuation_hook": null,
+    "previous_part_id": "topic-20261226-daf888-p1",
+    "episode_id": "topic-20261226-daf888-p2",
+    "status": "scheduled",
+    "material": {
+      "article": {
+        "title": "YouTube",
+        "url": "https://en.wikipedia.org/wiki/YouTube",
+        "coordinates": null,
+        "wikidata": {
+          "qid": "Q866",
+          "facts": [],
+          "bars": null
+        }
+      },
+      "second": [
+        {
+          "title": "How a computer that 'drunk dials' videos is exposing YouTube's secrets",
+          "url": "https://www.bbc.com/future/article/20250213-youtube-at-20-a-computer-that-drunk-dials-online-videos-reveals-statistics-that-google-doesnt-want-you-to-know"
+        },
+        {
+          "title": "Turkey goes into battle with Google - BBC News",
+          "url": "https://www.bbc.co.uk/news/10480877"
+        },
+        {
+          "title": "BBC NEWS | World | Africa | YouTube site 'blocked' in Morocco",
+          "url": "https://news.bbc.co.uk/2/hi/africa/6702973.stm"
+        }
+      ],
+      "facts": [
+        {
+          "id": 22,
+          "claim": "YouTube announced the service on February 28, 2017.",
+          "quote": "On February 28, 2017, in a press announcement held at YouTube Space Los Angeles, YouTube announced YouTube TV",
+          "sources": [
+            "wiki"
+          ],
+          "status": "established",
+          "section": "YouTube TV"
+        },
+        {
+          "id": 23,
+          "claim": "The service launched in 5 major markets on April 5, 2017.",
+          "quote": "Initially launching in five major markets (New York City, Los Angeles, Chicago, Philadelphia and San Francisco) on April 5, 2017",
+          "sources": [
+            "wiki"
+          ],
+          "status": "established",
+          "section": "YouTube TV"
+        },
+        {
+          "id": 24,
+          "claim": "The subscription service costs US$65 per month.",
+          "quote": "YouTube announced YouTube TV, an over-the-top MVPD-style subscription service that would be available for United States customers for US$65 per month.",
+          "sources": [
+            "wiki"
+          ],
+          "status": "established",
+          "section": "YouTube TV"
+        },
+        {
+          "id": 25,
+          "claim": "The service includes approximately 60 cable channels.",
+          "quote": "as well as approximately 60 cable channels owned by companies such as The Walt Disney Company, Paramount Global, Fox Corporation, NBCUniversal, Allen Media Group and Warner Bros. Discovery",
+          "sources": [
+            "wiki"
+          ],
+          "status": "estimate",
+          "section": "YouTube TV"
+        },
+        {
+          "id": 26,
+          "claim": "Customers can purchase most premium add-ons without a base subscription.",
+          "quote": "In September 2022, YouTube TV began allowing customers to purchase most of its premium add-ons (excluding certain services such as NBA League Pass and AMC+) without an existing subscription",
+          "sources": [
+            "wiki"
+          ],
+          "status": "established",
+          "section": "YouTube TV"
+        },
+        {
+          "id": 27,
+          "claim": "Thailand blocked YouTube in April 2007.",
+          "quote": "Thailand blocked access in April 2007 over a video said to be insulting the Thai king.",
+          "sources": [
+            "wiki"
+          ],
+          "status": "established",
+          "section": "State censorship of YouTube content"
+        },
+        {
+          "id": 28,
+          "claim": "Morocco blocked YouTube in May 2007.",
+          "quote": "Morocco blocked access in May 2007, possibly as a result of videos critical of Morocco's occupation of Western Sahara.",
+          "sources": [
+            "wiki",
+            "src3"
+          ],
+          "status": "estimate",
+          "section": "State censorship of YouTube content"
+        },
+        {
+          "id": 29,
+          "claim": "Turkey blocked YouTube between 2008 and 2010.",
+          "quote": "Turkey blocked access between 2008 and 2010 after controversy over videos deemed insulting to Mustafa Kemal Atatürk.",
+          "sources": [
+            "wiki"
+          ],
+          "status": "established",
+          "section": "State censorship of YouTube content"
+        },
+        {
+          "id": 30,
+          "claim": "Pakistan blocked YouTube on February 23, 2008.",
+          "quote": "Pakistan blocked access on February 23, 2008, because of \"offensive material\" towards the Islamic faith",
+          "sources": [
+            "wiki"
+          ],
+          "status": "established",
+          "section": "State censorship of YouTube content"
+        },
+        {
+          "id": 31,
+          "claim": "YouTube's revenues made up nearly 10% of Alphabet's total revenue in 2019.",
+          "quote": "YouTube's revenues made up nearly 10% of the total Alphabet revenue in 2019.",
+          "sources": [
+            "wiki"
+          ],
+          "status": "established",
+          "section": "Finances"
+        },
+        {
+          "id": 32,
+          "claim": "YouTube had $29.2 billion in ads revenue in 2022.",
+          "quote": "YouTube had $29.2 billion ads revenue in 2022, up by $398 million from the prior year.",
+          "sources": [
+            "wiki"
+          ],
+          "status": "established",
+          "section": "Finances"
+        },
+        {
+          "id": 33,
+          "claim": "Ad revenue rose to $8.66 billion in Q2 2024.",
+          "quote": "In Q2 2024, ad revenue rose to $8.66 billion, up 13% on Q1.",
+          "sources": [
+            "wiki"
+          ],
+          "status": "established",
+          "section": "Finances"
+        },
+        {
+          "id": 34,
+          "claim": "The average mobile app user watches 29 hours of content per month.",
+          "quote": "the average mobile app user watches something like 29 hours a month",
+          "sources": [
+            "src1"
+          ],
+          "status": "estimate",
+          "section": "How a computer that 'drunk dials' videos is exposing YouTube's secrets"
+        },
+        {
+          "id": 35,
+          "claim": "Humanity consumes approximately 8.3 million years of videos on YouTube every month.",
+          "quote": "This would tell us that humanity consumes something like 8.3 million years of videos on YouTube every month.",
+          "sources": [
+            "src1"
+          ],
+          "status": "estimate",
+          "section": "How a computer that 'drunk dials' videos is exposing YouTube's secrets"
+        },
+        {
+          "id": 36,
+          "claim": "The first video was uploaded to YouTube on 23 April 2005.",
+          "quote": "the company prefers to celebrate 23 April 2005, the day the first video was uploaded.",
+          "sources": [
+            "src1"
+          ],
+          "status": "established",
+          "section": "How a computer that 'drunk dials' videos is exposing YouTube's secrets"
+        },
+        {
+          "id": 37,
+          "claim": "It is difficult to obtain an unbiased sampling of videos for study.",
+          "quote": "an unbiased selection that's worthy of real study is hard to come by.",
+          "sources": [
+            "src1"
+          ],
+          "status": "established",
+          "section": "How a computer that 'drunk dials' videos is exposing YouTube's secrets"
+        },
+        {
+          "id": 38,
+          "claim": "YouTube was officially banned by a court in Ankara on 5 May 2008.",
+          "quote": "The ban on YouTube was imposed by a court in Ankara on 5 May 2008",
+          "sources": [
+            "src2"
+          ],
+          "status": "established",
+          "section": "Turkey goes into battle with Google - BBC News"
+        },
+        {
+          "id": 39,
+          "claim": "The government passed Law No 5651 in 2007 to regulate the internet.",
+          "quote": "In 2007 the government passed a sweeping law regulating the internet, known as Law No 5651.",
+          "sources": [
+            "src2"
+          ],
+          "status": "established",
+          "section": "Turkey goes into battle with Google - BBC News"
+        },
+        {
+          "id": 40,
+          "claim": "Campaigners estimate that more than 4,000 websites are currently blocked in Turkey.",
+          "quote": "campaigners for internet freedom estimate that more than 4,000 websites are currently blocked",
+          "sources": [
+            "src2"
+          ],
+          "status": "estimate",
+          "section": "Turkey goes into battle with Google - BBC News"
+        },
+        {
+          "id": 41,
+          "claim": "The ban on YouTube followed a series of 17 temporary bans in the preceding year.",
+          "quote": "after a series of 17 temporary bans the preceding year.",
+          "sources": [
+            "src2"
+          ],
+          "status": "established",
+          "section": "Turkey goes into battle with Google - BBC News"
+        },
+        {
+          "id": 42,
+          "claim": "The government refuses to publish official statistics regarding blocked websites.",
+          "quote": "The Turkish government refuses to publish statistics",
+          "sources": [
+            "src2"
+          ],
+          "status": "established",
+          "section": "Turkey goes into battle with Google - BBC News"
+        }
+      ]
+    }
+  }
+]
