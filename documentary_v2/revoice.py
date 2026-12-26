@@ -67,22 +67,22 @@ def build(pid: str, pack: dict[str, Any], work: Path, version: int) -> list[dict
     return made
 
 
-def apply(pid: str, version: int) -> None:
+def apply(pid: str, version: int, names: list[str] | None = None, why: str = "The voice was corrected.") -> None:
+    """Ask for a new approval of the corrected videos (`names`, or all of them)."""
     from documentary_v2.publisher import LOG, mark
-    mine = lambda i: i == pid or i.startswith(pid + "-")
+    name = lambda i: "main" if i == pid else i[len(pid) + 1:] if i.startswith(pid + "-") else ""
+    mine = lambda i: bool(name(i)) and (names is None or name(i) in names)
     def change() -> None:
         for r in A.load(A.DATA / LOG, []):
-            why = "Voice corrected; waiting for a new approval"
-            if mine(r["production_id"]) and r["status"] in ("pending", "paused"): mark(A.DATA, r["key"], status="withdrawn", error=why)
-            elif mine(r["production_id"]) and r["platform"] == "facebook" and r["status"] == "scheduled": mark(A.DATA, r["key"], status="cancel", error=why)      # the posting workflow holds the key to Facebook
+            if mine(r["production_id"]) and r["status"] in ("pending", "paused"): mark(A.DATA, r["key"], status="withdrawn", error=f"{why} Waiting for a new approval.")
+            elif mine(r["production_id"]) and r["platform"] == "facebook" and r["status"] == "scheduled": mark(A.DATA, r["key"], status="cancel", error=f"{why} Waiting for a new approval.")      # the posting workflow holds the key to Facebook
         rows = A.load(A.DATA / "review_queue.json", [])
         for i in rows:
             if mine(i["production_id"]) and i.get("voice_version", 1) < version and i["status"] in ("approved", "ready_for_review"):
-                name = "main" if i["mode"] == "main" else i["production_id"][len(pid) + 1:]
-                i.setdefault("decision_history", []).append({"production_id": i["production_id"], "action": "voice_corrected", "reviewer": "studio", "notes": "The voice was corrected. Please approve this version.", "timestamp": utc_now_iso()})
-                i.update(video_url=f"{S.RELEASE_BASE}doc-v2-{pid}/{name}_v{version}.mp4", status="ready_for_review", voice_version=version)
+                i.setdefault("decision_history", []).append({"production_id": i["production_id"], "action": "corrected", "reviewer": "studio", "notes": f"{why} Please approve this version.", "timestamp": utc_now_iso()})
+                i.update(video_url=f"{S.RELEASE_BASE}doc-v2-{pid}/{name(i['production_id'])}_v{version}.mp4", status="ready_for_review", voice_version=version)
         atomic_write_json(A.DATA / "review_queue.json", rows)
-    A.with_state(change, f"doc-v2: corrected voice of {pid} ready for review")
+    A.with_state(change, f"doc-v2: corrected version of {pid} ready for review")
 
 
 if __name__ == "__main__":
