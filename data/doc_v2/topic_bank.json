@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26T18:58:53.687889+00:00",
+  "updated": "2026-12-26T19:01:50.079414+00:00",
   "topics": {
     "history-civilizations": [
       {
@@ -7483,6 +7483,375 @@
     ],
     "business-billionaires": [
       {
+        "title": "Universal Epic Universe",
+        "about": "Theme park at Universal Orlando",
+        "kind": "Companies established in",
+        "readers": 11132,
+        "languages": 10,
+        "new": true,
+        "since": ""
+      },
+      {
+        "title": "Somali Airlines",
+        "about": "Flag carrier of Somalia",
+        "kind": "Companies established in",
+        "readers": 22465,
+        "languages": 14,
+        "new": true,
+        "since": ""
+      },
+      {
+        "title": "Monstercat",
+        "about": "Canadian electronic music label",
+        "kind": "mergers and acquisitions",
+        "readers": 3153,
+        "languages": 22,
+        "new": true,
+        "since": ""
+      },
+      {
+        "title": "Skydance Media",
+        "about": "American production and media financing company (2006–2025)",
+        "kind": "mergers and acquisitions",
+        "readers": 41546,
+        "languages": 25,
+        "new": true,
+        "since": ""
+      },
+      {
+        "title": "WME Group",
+        "about": "American talent agency",
+        "kind": "mergers and acquisitions",
+        "readers": 12438,
+        "languages": 15,
+        "new": true,
+        "since": ""
+      },
+      {
+        "title": "IMG (company)",
+        "about": "Global sports, events and talent management company",
+        "kind": "mergers and acquisitions",
+        "readers": 7142,
+        "languages": 14,
+        "new": true,
+        "since": ""
+      },
+      {
+        "title": "Pioneer Corporation",
+        "about": "Japanese audiovisual equipment company",
+        "kind": "mergers and acquisitions",
+        "readers": 5805,
+        "languages": 39,
+        "new": true,
+        "since": ""
+      },
+      {
+        "title": "McLaren Automotive",
+        "about": "British automobile manufacturer",
+        "kind": "mergers and acquisitions",
+        "readers": 17940,
+        "languages": 35,
+        "new": true,
+        "since": ""
+      },
+      {
+        "title": "Versace",
+        "about": "Italian luxury fashion house in Milan",
+        "kind": "mergers and acquisitions",
+        "readers": 14433,
+        "languages": 58,
+        "new": true,
+        "since": ""
+      },
+      {
+        "title": "London Irish",
+        "about": "Professional English rugby union club",
+        "kind": "mergers and acquisitions",
+        "readers": 6317,
+        "languages": 16,
+        "new": true,
+        "since": ""
+      },
+      {
+        "title": "Newcastle Red Bulls",
+        "about": "English rugby union club, based in Newcastle upon Tyne",
+        "kind": "mergers and acquisitions",
+        "readers": 6118,
+        "languages": 19,
+        "new": true,
+        "since": ""
+      },
+      {
+        "title": "Vaio",
+        "about": "Japanese personal computer manufacturer",
+        "kind": "mergers and acquisitions",
+        "readers": 4516,
+        "languages": 31,
+        "new": true,
+        "since": ""
+      },
+      {
+        "title": "Paramount Global",
+        "about": "American multinational mass media and entertainment conglomerate (2019–2025)",
+        "kind": "in economic history",
+        "readers": 16235,
+        "languages": 43,
+        "new": true,
+        "since": ""
+      },
+      {
+        "title": "RCD Espanyol",
+        "about": "Association football club in Spain",
+        "kind": "in economic history",
+        "readers": 27447,
+        "languages": 79,
+        "new": true,
+        "since": ""
+      },
+      {
+        "title": "Bellator MMA",
+        "about": "American mixed martial arts promoter",
+        "kind": "in economic history",
+        "readers": 8527,
+        "languages": 25,
+        "new": true,
+        "since": ""
+      },
+      {
+        "title": "Vimeo",
+        "about": "American video hosting platform",
+        "kind": "in economic history",
+        "readers": 11051,
+        "languages": 54,
+        "new": true,
+        "since": ""
+      },
+      {
+        "title": "Real Salt Lake",
+        "about": "American professional soccer club based in Salt Lake City",
+        "kind": "in economic history",
+        "readers": 9387,
+        "languages": 39,
+        "new": true,
+        "since": ""
+      },
+      {
+        "title": "Simon & Schuster",
+        "about": "American publishing company",
+        "kind": "in economic history",
+        "readers": 14374,
+        "languages": 38,
+        "new": true,
+        "since": ""
+      },
+      {
+        "title": "Dumbarton F.C.",
+        "about": "Association football club in Scotland",
+        "kind": "in economic history",
+        "readers": 3896,
+        "languages": 34,
+        "new": true,
+        "since": ""
+      },
+      {
+        "title": "Yeovil Town F.C.",
+        "about": "Association football club in England",
+        "kind": "in economic history",
+        "readers": 8039,
+        "languages": 35,
+        "new": true,
+        "since": ""
+      },
+      {
+        "title": "U.S. Steel",
+        "about": "American steel-producing company",
+        "kind": "in economic history",
+        "readers": 13419,
+        "languages": 31,
+        "new": true,
+        "since": ""
+      },
+      {
+        "title": "Reading F.C.",
+        "about": "Association football club in England",
+        "kind": "in economic history",
+        "readers": 18445,
+        "languages": 67,
+        "new": true,
+        "since": ""
+      },
+      {
+        "title": "Madison Square Garden",
+        "about": "Multi-purpose indoor arena in New York City, U.S.",
+        "kind": "in economic history",
+        "readers": 38304,
+        "languages": 57,
+        "new": true,
+        "since": ""
+      },
+      {
+        "title": "New York Rangers",
+        "about": "National Hockey League team in New York City",
+        "kind": "in economic history",
+        "readers": 25585,
+        "languages": 48,
+        "new": true,
+        "since": ""
+      },
+      {
+        "title": "Rhodes piano",
+        "about": "Electric piano",
+        "kind": "in economic history",
+        "readers": 6914,
+        "languages": 26,
+        "new": true,
+        "since": ""
+      },
+      {
+        "title": "Boston Celtics",
+        "about": "Basketball team in Boston, Massachusetts",
+        "kind": "in economic history",
+        "readers": 68558,
+        "languages": 76,
+        "new": true,
+        "since": ""
+      },
+      {
+        "title": "Hellas Verona FC",
+        "about": "Association football club in Italy",
+        "kind": "in economic history",
+        "readers": 11538,
+        "languages": 68,
+        "new": true,
+        "since": ""
+      },
+      {
+        "title": "All3Media",
+        "about": "British media company",
+        "kind": "mergers and acquisitions",
+        "readers": 2947,
+        "languages": 13,
+        "new": true,
+        "since": "2026-12-26"
+      },
+      {
+        "title": "Roku, Inc.",
+        "about": "American technology company",
+        "kind": "mergers and acquisitions",
+        "readers": 7636,
+        "languages": 9,
+        "new": true,
+        "since": "2026-12-26"
+      },
+      {
+        "title": "Guess (company)",
+        "about": "American clothing line brand",
+        "kind": "mergers and acquisitions",
+        "readers": 6423,
+        "languages": 31,
+        "new": true,
+        "since": "2026-12-26"
+      },
+      {
+        "title": "Seven Seas Entertainment",
+        "about": "American publishing company",
+        "kind": "mergers and acquisitions",
+        "readers": 3213,
+        "languages": 17,
+        "new": true,
+        "since": "2026-12-26"
+      },
+      {
+        "title": "Sun Country Airlines",
+        "about": "Ultra-low-cost airline of the United States",
+        "kind": "mergers and acquisitions",
+        "readers": 11833,
+        "languages": 23,
+        "new": true,
+        "since": "2026-12-26"
+      },
+      {
+        "title": "WWE Network",
+        "about": "Defunct WWE produced subscription network",
+        "kind": "in economic history",
+        "readers": 4569,
+        "languages": 22,
+        "new": true,
+        "since": "2026-12-26"
+      },
+      {
+        "title": "Wikinews",
+        "about": "Defunct free-content news wiki",
+        "kind": "in economic history",
+        "readers": 5658,
+        "languages": 93,
+        "new": true,
+        "since": "2026-12-26"
+      },
+      {
+        "title": "SpaceX",
+        "about": "American aerospace and AI conglomerate",
+        "kind": "in economic history",
+        "readers": 86001,
+        "languages": 106,
+        "new": true,
+        "since": "2026-12-26"
+      },
+      {
+        "title": "Asiana Airlines",
+        "about": "Airline of South Korea (1988–2026)",
+        "kind": "in economic history",
+        "readers": 82604,
+        "languages": 48,
+        "new": true,
+        "since": "2026-12-26"
+      },
+      {
+        "title": "Indian Motorcycle",
+        "about": "American brand of motorcycles",
+        "kind": "in economic history",
+        "readers": 10640,
+        "languages": 22,
+        "new": true,
+        "since": "2026-12-26"
+      },
+      {
+        "title": "Iveco",
+        "about": "Italian commercial vehicle manufacturing company",
+        "kind": "in economic history",
+        "readers": 11937,
+        "languages": 51,
+        "new": true,
+        "since": "2026-12-26"
+      },
+      {
+        "title": "Corporation for Public Broadcasting",
+        "about": "American non-profit corporation (1967–2026)",
+        "kind": "in economic history",
+        "readers": 8608,
+        "languages": 13,
+        "new": true,
+        "since": "2026-12-26"
+      },
+      {
+        "title": "The World Factbook",
+        "about": "Reference book produced by the CIA",
+        "kind": "in economic history",
+        "readers": 6833,
+        "languages": 63,
+        "new": true,
+        "since": "2026-12-26"
+      },
+      {
+        "title": "AOL",
+        "about": "American internet portal",
+        "kind": "in economic history",
+        "readers": 24945,
+        "languages": 50,
+        "new": true,
+        "since": "2026-12-26"
+      },
+      {
         "title": "YouTube",
         "about": "Video-sharing platform",
         "kind": "Video game companies of Japan",
@@ -8022,7 +8391,7 @@
         "title": "Warner Bros. Discovery",
         "about": "Former American mass media company",
         "kind": "Multinational companies headquartered in the United States",
-        "readers": 40164,
+        "readers": 40030,
         "languages": 57
       },
       {
@@ -8471,7 +8840,7 @@
         "title": "Spirit Airlines",
         "about": "U.S. ultra-low-cost airline (1992–2026)",
         "kind": "Defunct airlines of the United States",
-        "readers": 27555,
+        "readers": 28046,
         "languages": 38
       },
       {
@@ -9199,7 +9568,7 @@
         "title": "KTM",
         "about": "Austrian motorcycle and sports car manufacturer",
         "kind": "Conglomerate companies of India",
-        "readers": 16254,
+        "readers": 16574,
         "languages": 45
       },
       {
@@ -9318,7 +9687,7 @@
         "title": "Denny's",
         "about": "Restaurant chain established in the United States",
         "kind": "Fast-food chains of the United States",
-        "readers": 15001,
+        "readers": 14556,
         "languages": 15
       },
       {
@@ -11563,6 +11932,7 @@
     "history-civilizations": "2026-12-26T18:49:45.739285+00:00",
     "mystery-unsolved": "2026-12-26T18:50:49.836403+00:00",
     "science-universe": "2026-12-26T18:53:45.061176+00:00",
-    "real-stories-events": "2026-12-26T18:58:53.687877+00:00"
+    "real-stories-events": "2026-12-26T18:58:53.687877+00:00",
+    "business-billionaires": "2026-12-26T19:01:50.079403+00:00"
   }
 }
