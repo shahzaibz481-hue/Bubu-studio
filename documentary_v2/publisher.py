@@ -71,15 +71,15 @@ def plan(data: Path, owner: str, now: datetime, routes: dict[str, str]) -> list[
     for r in rows:
         why = may_publish(items.get(r["production_id"], {}), owner)
         if r["status"] in OPEN and r["status"] != wait:
-            if r["status"] == "paused": r["publish_at"] = next_slot(r["platform"], {x["publish_at"] for x in rows if x["platform"] == r["platform"]}, now)
+            if r["status"] == "paused": r["publish_at"] = next_slot(r["platform"], {x["publish_at"] for x in rows if x["platform"] == r["platform"] and x["status"] != "withdrawn"}, now)
             r.update(status=wait, updated_at=utc_now_iso())
         if r["status"] in OPEN and why: r.update(status="withdrawn", error=why, updated_at=utc_now_iso())
-        elif r["status"] == "withdrawn" and not why: r.update(video_url=items[r["production_id"]]["video_url"], approved_at=items[r["production_id"]]["approved_at"], status=wait, error="", updated_at=utc_now_iso(), publish_at=next_slot(r["platform"], {x["publish_at"] for x in rows if x["platform"] == r["platform"]}, now))
+        elif r["status"] == "withdrawn" and not why: r.update(video_url=items[r["production_id"]]["video_url"], approved_at=items[r["production_id"]]["approved_at"], status=wait, error="", updated_at=utc_now_iso(), publish_at=next_slot(r["platform"], {x["publish_at"] for x in rows if x["platform"] == r["platform"] and x["status"] != "withdrawn"}, now))
     for pid, item in items.items():
         if may_publish(item, owner): continue
         for p in PLATFORMS[item["mode"]]:
             if (key := f"{pid}|{p}") in have: continue
-            at = next_slot(p, {r["publish_at"] for r in rows if r["platform"] == p}, now, seen)
+            at = next_slot(p, {r["publish_at"] for r in rows if r["platform"] == p and r["status"] != "withdrawn"}, now, seen)
             rows.append({"key": key, "production_id": pid, "platform": p, "mode": item["mode"], "route": routes[p], "status": wait, "publish_at": at, "tries": 0, "url": "", "error": "", "video_url": item["video_url"], "thumbnail_url": item.get("thumbnail_url", ""), "duration_seconds": item["duration_seconds"], **text_for(item, p), "approved_at": item["approved_at"], "approved_by": item["approved_by"], "created_at": utc_now_iso(), "updated_at": utc_now_iso()})
     for r in rows:   # a waiting Short sends its viewers to the full film once that has an address
         full = next((x["url"] for x in rows if x["mode"] == "main" and x["platform"] == "youtube" and x["url"] and r["production_id"].startswith(x["production_id"] + "-")), "")

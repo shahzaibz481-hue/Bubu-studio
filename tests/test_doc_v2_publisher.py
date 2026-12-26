@@ -78,11 +78,11 @@ class Posting(unittest.TestCase):
     def test_a_corrected_voice_needs_a_new_approval_and_posts_the_new_file(self):
         from unittest.mock import patch
         from documentary_v2 import auto_producer as A, revoice
-        self.m.approve("doc-a", "owner"); self.plan(); P.mark(self.d, "doc-a|facebook", status="scheduled", url="https://facebook.com/1")
+        self.m.approve("doc-a", "owner"); old = self.plan(); P.mark(self.d, "doc-a|facebook", status="scheduled", url="https://facebook.com/1")
         with patch.object(A, "DATA", self.d), patch.object(A, "with_state", lambda f, m: f()): revoice.apply("doc-a", 2)
         rows = self.plan(); self.assertEqual((rows["doc-a|youtube"]["status"], rows["doc-a|facebook"]["status"]), ("withdrawn", "cancel"))
         P.mark(self.d, "doc-a|facebook", status="withdrawn", url=""); self.m.approve("doc-a", "owner"); rows = self.plan()
-        for k in ("doc-a|youtube", "doc-a|facebook"): self.assertEqual(rows[k]["status"], "pending"); self.assertTrue(rows[k]["video_url"].endswith("main_v2.mp4"))
+        for k in ("doc-a|youtube", "doc-a|facebook"): self.assertEqual(rows[k]["status"], "pending"); self.assertTrue(rows[k]["video_url"].endswith("main_v2.mp4")); self.assertEqual(rows[k]["publish_at"], old[k]["publish_at"])   # its own time is free again
 
 
 if __name__ == "__main__":
