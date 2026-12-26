@@ -22,7 +22,7 @@ from documentary_v2 import imagery, packs, relief
 
 REST = 8                 # films before a ready-made scene may come back
 KEEP = 150               # films remembered
-SHOTS = {"main": 4, "short": 4}
+SHOTS = {"main": 5, "short": 5}
 SAME = 46                # bits of 256 in which two frames may differ and still count as the same picture
 ENOUGH = 10              # pictures a film should at least have
 LIMIT = .12              # share of a film that may look like an earlier film
@@ -152,7 +152,7 @@ def dress(pack: dict[str, Any], bundle: Path, remembered: list[dict[str, Any]], 
         for j, x in enumerate(row):
             if x is None and (c, j) in given:
                 p, closer = given[c, j]; way = "pic_depth" if j == 0 or shown % 5 in (0, 3) or closer else ways[rooms % 2]; way = "pic_depth" if way == last and way != "pic_depth" else way; file = p["detail"] if closer else p["file"]; order = [way, *(w for w in ("pic_depth", *ways, "pic_hall", "pic_wall", "pic_table", "pic_tiles") if j or w != "pic_tiles")]; way = next((w for w in order if (w, file) not in as_seen), way); as_seen.add((way, file)); others = [q["file"] for q in sorted(pics, key=lambda q: -len(set(q["words"]) & imagery.stems(texts[c]))) if q is not p and not q.get("thing")][:4]
-                x = {"scene": way, "cam": (turns[1] + shown) % 3, "weight": 1.0, "params": {"file": f"look/{file}", "credit": p["credit"], "tone": [round(v, 3) for v in mid], "mood": mood, **({"more": [f"look/{o}" for o in others]} if way in ("pic_wall", "pic_table", "pic_hall") else {})}}; shown += 1; rooms += way != "pic_depth"
+                x = {"scene": way, "cam": (turns[1] + shown) % 3, "weight": 1.0, "params": {"file": f"look/{file}", "credit": p["credit"], "tone": [round(v, 3) for v in mid], "mood": mood, **({"hook": True} if j == 0 and (c == 0 or c >= len(out["chapters"])) else {}), **({"blast": True} if loud[c] and shown % 3 == 1 else {}), **({"more": [f"look/{o}" for o in others]} if way in ("pic_wall", "pic_table", "pic_hall") else {})}}; shown += 1; rooms += way != "pic_depth"
             if x is not None: shots.append(x); last = x["scene"]
         while len(shots) < 3:            # too few pictures: the landscape from another side, then the scenes the script asked for
             extra = earth(c) if landed < 9 else None; asked = [s for s in sec["shots"] if s["scene"] not in packs.DATA_SCENES and not any(y["scene"] == s["scene"] and y.get("cam") == s.get("cam") for y in shots)]; asked.sort(key=lambda s: (s["scene"] in seen, s["scene"] in [y["scene"] for y in shots]))

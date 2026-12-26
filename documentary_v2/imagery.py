@@ -202,7 +202,7 @@ def detail(im: Any, share: float = .56) -> Any:
     out = im.crop((round(i / 63 * W), round(j / 63 * H), round((i + n) / 63 * W), round((j + n) / 63 * H))); k = 1600 / max(out.size); return out.resize((round(out.width * k), round(out.height * k))) if k > 1 else out
 
 
-def collect(subject: str, pages: list[str], told: list[str], folder: Path, tones: tuple, used: set[str], also: tuple[str, ...] = (), want: int = 26) -> list[dict[str, Any]]:
+def collect(subject: str, pages: list[str], told: list[str], folder: Path, tones: tuple, used: set[str], also: tuple[str, ...] = (), want: int = 34) -> list[dict[str, Any]]:
     """Download the best pictures into `folder`. Pictures of earlier films and near doubles are left out."""
     from documentary_v2.graphics import striking
     folder.mkdir(parents=True, exist_ok=True); out: list[dict[str, Any]] = []; marks: list[int] = []; kinds = [0] * len(SPARING)

@@ -46,12 +46,24 @@ def _dark(s, color=(.004, .005, .008)):
 
 def _air(s, mood: str, near: float, far: float, w: float, h: float) -> None:
     """What floats between the viewer and the picture: it belongs to the subject (embers, snow, spray, dust, stars, rain)."""
-    look = {"embers": ((1, .20, .02), 1.6, .9, 46), "snow": ((.92, .96, 1), 1.0, -.5, 60), "spray": ((.70, .86, .95), .7, .5, 40), "dust": ((1, .84, .56), .8, .10, 36), "stars": ((.75, .86, 1), 3, .03, 40), "rain": ((.70, .80, .95), .8, -4.5, 54)}[mood if mood in ("embers", "snow", "spray", "stars", "rain") else "dust"]
+    look = {"embers": ((1, .20, .02), 1.8, .9, 90), "snow": ((.92, .96, 1), 1.0, -.5, 110), "spray": ((.70, .86, .95), .7, .5, 40), "dust": ((1, .84, .56), .8, .10, 36), "stars": ((.75, .86, 1), 3, .03, 40), "rain": ((.70, .80, .95), .8, -4.5, 54)}[mood if mood in ("embers", "snow", "spray", "stars", "rain") else "dust"]
     m = s.glow("air", look[0], look[1])
     for _ in range(look[3]):
-        y, x, z, ph = s.rng.uniform(near, far), s.rng.uniform(-w, w), s.rng.uniform(-h, h), s.rng.uniform(0, 6.3); r = s.rng.uniform(.0010, .0028) * abs(near) * 2.2; o = s.box((0, 0, 0), (r * .25, r * .25, r * 9), m) if mood == "rain" else s.ball((0, 0, 0), r, m, 6)
+        y, x, z, ph = s.rng.uniform(near, far), s.rng.uniform(-w, w), s.rng.uniform(-h, h), s.rng.uniform(0, 6.3); r = (.0007 + .0019 * s.rng.random() ** 3) * abs(near) * 2.2; o = s.box((0, 0, 0), (r * .25, r * .25, r * 9), m) if mood == "rain" else s.ball((0, 0, 0), r, m, 6)
         k = abs(y) / abs(near); sp = look[2] * s.rng.uniform(.6, 1.3) * h * .22
         s.on(lambda t, u, o=o, x=x, y=y, z=z, ph=ph, k=k, sp=sp: setattr(o, "location", (k * .8 * (x + .10 * w * math.sin(t * .7 + ph)), y, k * .8 * ((z + h + sp * t) % (2 * h) - h))))
+
+
+VEIL = {"embers": ((.30, .17, .13), .62), "snow": ((.80, .88, .96), .42), "spray": ((.60, .74, .82), .40), "dust": ((.62, .48, .32), .40), "stars": ((.20, .16, .42), .45), "rain": ((.30, .36, .44), .55)}      # smoke, blown snow, sea mist, dust, nebula
+
+
+def _veil(s, mood: str, y: float, w: float, h: float) -> None:
+    """Thin smoke or mist that drifts between the viewer and the picture, thicker at the edges, so the middle stays clear."""
+    color, most = VEIL.get(mood, VEIL["dust"]); m = bpy.data.materials.new("veil"); m.use_nodes = True; n, l = m.node_tree.nodes, m.node_tree.links; n.clear(); out, mix, clear, em = n.new("ShaderNodeOutputMaterial"), n.new("ShaderNodeMixShader"), n.new("ShaderNodeBsdfTransparent"), n.new("ShaderNodeEmission"); em.inputs[0].default_value = (*color, 1); em.inputs[1].default_value = .8
+    tc, mp, no, ramp = n.new("ShaderNodeTexCoord"), n.new("ShaderNodeMapping"), n.new("ShaderNodeTexNoise"), n.new("ShaderNodeMapRange"); no.inputs["Scale"].default_value = 2.1; no.inputs["Detail"].default_value = 5; no.inputs["Roughness"].default_value = .58; ramp.inputs["From Min"].default_value, ramp.inputs["From Max"].default_value = .44, .68
+    ce, le, ed, mu = n.new("ShaderNodeVectorMath"), n.new("ShaderNodeVectorMath"), n.new("ShaderNodeMapRange"), n.new("ShaderNodeMath"); ce.operation, le.operation, mu.operation = "SUBTRACT", "LENGTH", "MULTIPLY"; ce.inputs[1].default_value = (.5, .5, 0); ed.inputs["From Min"].default_value, ed.inputs["From Max"].default_value = .12, .52; ed.inputs["To Max"].default_value = min(.8, most * 1.3)
+    for a, b in ((tc.outputs["UV"], mp.inputs[0]), (mp.outputs[0], no.inputs["Vector"]), (no.outputs[0], ramp.inputs["Value"]), (tc.outputs["UV"], ce.inputs[0]), (ce.outputs[0], le.inputs[0]), (le.outputs["Value"], ed.inputs["Value"]), (ramp.outputs[0], mu.inputs[0]), (ed.outputs[0], mu.inputs[1]), (mu.outputs[0], mix.inputs[0]), (clear.outputs[0], mix.inputs[1]), (em.outputs[0], mix.inputs[2]), (mix.outputs[0], out.inputs[0])): l.new(a, b)
+    o = _sheet(s, w, h, m); o.location.y = y; ph = s.rng.uniform(0, 50); s.on(lambda t, u, mp=mp: setattr(mp.inputs["Location"], "default_value", (ph + t * .055, -t * .075, t * .03)))
 
 
 def pic_depth(s) -> None:
@@ -60,16 +72,19 @@ def pic_depth(s) -> None:
     room_x, room_z = (W - vw * 1.10) / 2, (H - vh * 1.10) / 2; nx, nz = 72, 44; v, f, uvs = [], [], []; way = 1 if s.rng.random() < .5 else -1; c0 = Vector((0, -D, 0))
     for j in range(nz + 1):
         for i in range(nx + 1):
-            a, b = i / nx, j / nz; p = Vector(((a - .5) * W, 0, (b - .5) * H)); low = max(0.0, 1 - b / .62); mid = math.exp(-((a - .5) ** 2 / .05 + (b - .45) ** 2 / .06)); k = 1.05 - .20 * low ** 1.4 - .06 * mid; v.append(tuple(c0 + (p - c0) * k)); uvs.append((a, b))
+            a, b = i / nx, j / nz; p = Vector(((a - .5) * W, 0, (b - .5) * H)); low = max(0.0, 1 - b / .62); mid = math.exp(-((a - .5) ** 2 / .05 + (b - .45) ** 2 / .06)); k = 1.06 - .27 * low ** 1.4 - .08 * mid; v.append(tuple(c0 + (p - c0) * k)); uvs.append((a, b))
     f = [(j * (nx + 1) + i, j * (nx + 1) + i + 1, (j + 1) * (nx + 1) + i + 1, (j + 1) * (nx + 1) + i) for j in range(nz) for i in range(nx)]; me = bpy.data.meshes.new("depth"); me.from_pydata(v, [], f); uv = me.uv_layers.new()
     for q in me.polygons:
         for li, vi in zip(q.loop_indices, q.vertices): uv.data[li].uv = uvs[vi]
     m = bpy.data.materials.new("shown"); m.use_nodes = True; n, l = m.node_tree.nodes, m.node_tree.links; n.clear(); o, e, t = n.new("ShaderNodeOutputMaterial"), n.new("ShaderNodeEmission"), n.new("ShaderNodeTexImage"); t.image = img; t.extension = "EXTEND"; l.new(t.outputs[0], e.inputs[0]); l.new(e.outputs[0], o.inputs[0]); me.materials.append(m); s.link(bpy.data.objects.new("depth", me))
-    _air(s, s.p.get("mood", "dust"), -D * .62, -D * .25, vw * .55, vh * .55)
+    mood = s.p.get("mood", "dust"); _air(s, mood, -D * .62, -D * .25, vw * .55, vh * .55); _veil(s, mood, -D * .42, vw * .86, vh * .86)
     sx, sz = max(.03 * vw, min(room_x * .85, vw * .42)) * way, min(max(0, room_z) * .8, vh * .34) * (1 if cam % 2 else -1); push = (.6, 1.25, .3)[cam % 3]
     if room_x > .06 * vw or room_z > .06 * vh: keys, looks = [(-sx, -D, -sz), (sx, -D + push * .5, sz)], [(-sx * .96, 0, -sz), (sx * .96, 0, sz)]
     else: keys, looks = [(-sx, -D, 0), (sx * .6, -D + push, 0)], [(-sx * .35, 0, 0), (sx * .2, 0, 0)]
+    if s.p.get("hook"): up = abs(sz); keys, looks = [(-sx * .3, -D, up * .35), (sx * .2, -D * .74, up * .6)], [(-sx * .28, 0, up * .35), (sx * .19, 0, up * .6)]      # the first seconds rush towards the subject
     s.camera(keys, looks, lens, shake=.002)
+    if s.p.get("blast"):       # the ground trembles, then calms down
+        s.on(lambda t, u: setattr(s.cam, "location", s.cam.location + Vector((math.sin(t * 41) + math.sin(t * 27 + 1), 0, math.sin(t * 36 + 2) + math.sin(t * 23))) * .035 * math.exp(-1.6 * t)))
 
 
 def pic_wall(s) -> None:
