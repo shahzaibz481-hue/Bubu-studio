@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26T18:49:45.739297+00:00",
+  "updated": "2026-12-26T18:50:49.836413+00:00",
   "topics": {
     "history-civilizations": [
       {
@@ -1963,6 +1963,33 @@
       }
     ],
     "mystery-unsolved": [
+      {
+        "title": "United States strikes on alleged drug traffickers during Operation Southern Spear",
+        "about": "Caribbean Sea and Pacific Ocean airstrikes",
+        "kind": "Maritime incidents in",
+        "readers": 8280,
+        "languages": 14,
+        "new": true,
+        "since": ""
+      },
+      {
+        "title": "MV Hondius hantavirus outbreak",
+        "about": "2026 outbreak on cruise ship",
+        "kind": "Maritime incidents in",
+        "readers": 5491,
+        "languages": 45,
+        "new": true,
+        "since": "2026-12-26"
+      },
+      {
+        "title": "Russian corvette Merkury",
+        "about": "Corvette of the Russian Navy",
+        "kind": "Maritime incidents in",
+        "readers": 25942,
+        "languages": 8,
+        "new": true,
+        "since": "2026-12-26"
+      },
       {
         "title": "Odyssey",
         "about": "Epic poem attributed to Homer",
@@ -11038,6 +11065,7 @@
     "hidden-world-geography": "2026-12-25T21:08:55.528703+00:00"
   },
   "new_collected": {
-    "history-civilizations": "2026-12-26T18:49:45.739285+00:00"
+    "history-civilizations": "2026-12-26T18:49:45.739285+00:00",
+    "mystery-unsolved": "2026-12-26T18:50:49.836403+00:00"
   }
 }
