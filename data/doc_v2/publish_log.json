@@ -52,9 +52,9 @@
     "platform": "facebook",
     "mode": "main",
     "route": "api",
-    "status": "pending",
+    "status": "posting",
     "publish_at": "2026-12-26T21:00:00+05:00",
-    "tries": 1,
+    "tries": 2,
     "url": "",
     "error": "",
     "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261225-business-bil-65565d7f/main_v2.mp4",
@@ -66,7 +66,7 @@
     "approved_at": "2026-12-26T04:20:11.355115+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-25T22:29:27.587086+00:00",
-    "updated_at": "2026-12-26T04:20:29.875505+00:00",
+    "updated_at": "2026-12-26T04:20:31.101260+00:00",
     "history": [
       {
         "at": "2026-12-25T22:29:28.942571+00:00",
@@ -87,6 +87,10 @@
         "at": "2026-12-26T04:16:45.533097+00:00",
         "status": "withdrawn",
         "url": ""
+      },
+      {
+        "at": "2026-12-26T04:20:31.101269+00:00",
+        "status": "posting"
       }
     ]
   },
