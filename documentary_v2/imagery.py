@@ -25,7 +25,7 @@ NOT_FOR_US = re.compile(r"\b(nudes?|naked|nudity|erotic\w*|breasts?|corpses?|cad
 COMMON = set("about above after again against almost along already also although always among another around because been before began being below between both came century could down during each early even every first from great have here himself into itself just know known large last later like little long made make many more most much must near never next north nothing only other over part people place same several should since small some south still such than that their them then there these they thing this those three through time today under until upon very water were west what when where which while whole will with within without world would year years your east file image picture photo photograph view wikipedia commons called found left right seen shows showing people's".split())
 
 
-SPARING = ((re.compile(r"\b(landsat|sentinel|copernicus|noaa|viirs|modis|dnb|satellites?|world ?wind|suomi|nasa|from space|esa\d*|himawari)\b", re.I), 4), (re.compile(r"\b(pumice|rock|specimen|mineral|sample|coins?|fragment|sherds?|ash|aske|bottle|jar|vial|plaque|memorial|grave\w*)\b", re.I), 2))      # kinds that look alike: only a few of each in a film
+SPARING = ((re.compile(r"\b(landsat|sentinel|copernicus|noaa|viirs|modis|dnb|satellites?|world ?wind|suomi|nasa|from space|esa\d*|himawari)\b", re.I), 4), (re.compile(r"\b(pumice|rock|specimen|mineral|sample|coins?|fragment|sherds?|ash|aske|bottle|jar|vial|plaque|memorial|grave\w*|newspaper|herald|gazette|tribune)\b", re.I), 2))      # kinds that look alike: only a few of each in a film
 
 
 def _ask(site: str, **q: Any) -> dict[str, Any]:
