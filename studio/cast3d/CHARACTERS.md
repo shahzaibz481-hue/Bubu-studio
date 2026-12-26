@@ -252,6 +252,8 @@ Known gaps: face lines near the eyelids, pale colours, the dress shape. Not yet 
   stalk in close shots. Checked from the front, the side and in a head shake (60 frames: no popping, nothing pokes through).
 * Living room: fresh leaf-green striped walls and a coral lower wall (it was peach and orange, like the yellow kitchen: one warm
   orange room after another); the turquoise sofa stays (green + turquoise + pink dress looked the most colourful of 5 tries).
+* Munna's long locks a little wider below the ears (up to 26%), so they overlap into one fuller mass beside her cheeks
+  (close shots showed thin strands with the room between them). Same number of locks, same render time.
 * Bathroom: a deeper aqua wall and deeper pink floor tiles (a survey of all 14 sets: it was the palest one in use, colour
   0.32; now 0.38).
 * New Short `road` (Ruko, Dekho, Chalo!): Mama's ball rolls to the street, Munna stops him, a car goes by (vroom), look left,

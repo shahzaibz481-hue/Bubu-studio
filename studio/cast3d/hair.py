@@ -217,7 +217,10 @@ def _girl(r, surf, add, band):
             P = P + o * (lift * np.clip(s / .06, 0, 1) + am * np.sin(wv))[:, None] + side * (am * 1.0 * np.cos(wv))[:, None]
             top = 1 - np.clip(s / .46, 0, 1) ** 2 * (3 - 2 * np.clip(s / .46, 0, 1))  # over the crown: wide and flat, one smooth head of hair
             P = behind(P)
-            add(P, P - o, (.0235 + .006 * r.rand()) * (1 + .30 * top), .0125 * (1 - .28 * top), np.interp(s, (0, .06, .72, 1), (.14, .35, .50, 1)))
+            # 26 Dec: a little wider below the ears, so neighbours overlap into one full mass (close shots showed thin strands with
+            # the garden between them beside her cheeks, against the official picture's thick soft waves)
+            low = np.clip((s - .40) / .25, 0, 1) * (1 - .5 * np.clip((s - .85) / .15, 0, 1))
+            add(P, P - o, (.0235 + .006 * r.rand()) * (1 + .30 * top + .26 * low), .0125 * (1 - .28 * top), np.interp(s, (0, .06, .72, 1), (.14, .35, .50, 1)))
     # 23 Dec: as in the official picture, some long waves come forward over the shoulders and fall down the front of the
     # dress to the chest (all of it hung behind the shoulders, so from the front only two narrow bunches showed beside the neck)
     for sd in (-1, 1):
