@@ -6959,14 +6959,16 @@
         "about": "Video-sharing platform",
         "kind": "Video game companies of Japan",
         "readers": 1000195,
-        "languages": 213
+        "languages": 213,
+        "refused": "2026-12-26"
       },
       {
         "title": "Google",
         "about": "American multinational technology company",
         "kind": "Multinational companies headquartered in the United States",
         "readers": 582758,
-        "languages": 187
+        "languages": 187,
+        "refused": "2026-12-26"
       },
       {
         "title": "Berkshire Hathaway",
@@ -6980,7 +6982,8 @@
         "about": "American multinational technology conglomerate",
         "kind": "Companies based in Seattle",
         "readers": 154142,
-        "languages": 116
+        "languages": 116,
+        "refused": "2026-12-26"
       },
       {
         "title": "Lockheed Martin F-35 Lightning II",
@@ -7015,7 +7018,8 @@
         "about": "Leader of Libya from 1969 to 2011",
         "kind": "Defunct airlines of the United States",
         "readers": 133968,
-        "languages": 145
+        "languages": 145,
+        "refused": "2026-12-26"
       },
       {
         "title": "Howard Hughes",
@@ -7050,7 +7054,8 @@
         "about": "American astronaut and lunar explorer (1930–2012)",
         "kind": "Aircraft manufacturers of the United States",
         "readers": 100527,
-        "languages": 174
+        "languages": 174,
+        "refused": "2026-12-26"
       },
       {
         "title": "General Dynamics F-16 Fighting Falcon",
@@ -7211,7 +7216,8 @@
         "about": "Overseas department of France",
         "kind": "Trading companies",
         "readers": 58065,
-        "languages": 156
+        "languages": 156,
+        "refused": "2026-12-26"
       },
       {
         "title": "Euro",
