@@ -24,6 +24,11 @@ class ComingYearsTest(unittest.TestCase):
         asked = []; rows = T.collect_new("real-stories-events", datetime(2031, 5, 1, tzinfo=timezone.utc), lambda q: asked.append(q) or ([self.ROW] if "2031 earthquakes" in q else []))
         self.assertIn('deepcat:"2031 earthquakes"', asked); self.assertIn('deepcat:"2030 earthquakes"', asked); self.assertEqual([(r["title"], r["new"], r["since"]) for r in rows], [("Great Quake", True, "2031-05-01")])
 
+    def test_only_happenings_count_as_new_and_no_politics(self):
+        ok = lambda t, a: T.fit({**self.ROW, "title": t, "about": a}, "science-universe", True)
+        self.assertTrue(ok("Tianwen-2", "Chinese asteroid mission")); self.assertTrue(ok("Solar eclipse of August 12, 2026", "Total eclipse"))
+        for t, a in (("Audi A4", "Compact executive car"), ("Russian corvette Merkury", "Ship lost in 2026"), ("United States strikes on ships", "2025 operation")): self.assertFalse(ok(t, a), t)
+
     def test_a_new_event_waits_until_its_facts_are_settled(self):
         with tempfile.TemporaryDirectory() as d:
             data = Path(d); day = lambda n: (datetime.now(timezone.utc) - timedelta(days=n)).strftime("%Y-%m-%d"); (data / T.BANK).write_text('{"updated": "", "topics": {}}'); base = {"about": "Earthquake", "kind": "earthquakes", "readers": 9000, "languages": 9, "new": True}

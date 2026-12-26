@@ -35,11 +35,13 @@ SEEDS: dict[str, tuple[str, ...]] = {
 YEARLY: dict[str, tuple[str, ...]] = {
     "history-civilizations": ("{y} archaeological discoveries",),
     "mystery-unsolved": ("Maritime incidents in {y}", "{y} archaeological discoveries"),
-    "science-universe": ("{y} in spaceflight", "Spacecraft launched in {y}", "{y} in outer space", "{y} in science", "{y} in technology"),
+    "science-universe": ("{y} in spaceflight", "Spacecraft launched in {y}", "{y} in outer space", "{y} in science"),
     "real-stories-events": ("{y} natural disasters", "{y} disasters", "{y} earthquakes", "Maritime incidents in {y}", "Aviation accidents and incidents in {y}", "{y} floods", "{y} fires"),
     "business-billionaires": ("{y} in economic history", "{y} mergers and acquisitions", "Companies established in {y}"),
     "hidden-world-geography": ("Volcanic eruptions in {y}", "{y} earthquakes"),
 }
+HAPPENED = re.compile(r"\b(20\d\d|earthquake|eruption|tsunami|flood\w*|storm|cyclone|hurricane|typhoon|wildfires?|landslide|avalanche|crash|collision|sinking|shipwreck|capsiz\w+|disaster|accident|rescue|discover\w*|eclipse|comet|asteroid|meteor\w*|spaceflight|spacecraft|space (?:probe|mission|telescope|station|shuttle)|(?:lunar|mars|moon|venus|asteroid) (?:mission|lander|orbiter|rover|probe)|lander|orbiter|rover|satellite|mission|expedition|tomb|hoard)\b", re.I)
+POLITICS = re.compile(r"\b(strikes?|airstrikes?|wars?|military|navy|naval|army|corvette|frigate|destroyer|missiles?|drones?|troops|invasion|conflict|protests?|elections?|coup|sanctions|tariffs?|drug|traffick\w+|president\w*|minister|government|referendum|terroris\w*|hijack\w*|hostages?|migrants?|refugees?|epstein|outbreak|epidemic|pandemic)\b", re.I)      # new events only: still disputed, so not for us
 SETTLE = 45            # days a new event waits, until its facts and numbers are settled
 NOT_A_FILM = re.compile(r"^(list|lists|index|outline|timeline|glossary|history|geography|economy|demographics|culture|bibliography) of|\((?:\d{4} )?(film|album|song|novel|book|tv series|video game|band|disambiguation|magazine)|\bin (popular culture|fiction)\b", re.I)
 CRUEL = re.compile(r"massacre|genocide|holocaust|rape|sexual|porn|terror|shooting|bombing|suicide|murder|serial killer|slave|slavery|concentration camp|execution|lynching|hamas|israel|palestin|gaza|ukrain|kashmir|taliban|isis|al-qaeda|9/11|september 11|blasphem|caste", re.I)
@@ -79,6 +81,7 @@ def found(search: str) -> list[dict[str, Any]]:
 
 def fit(d: dict[str, Any], slug: str = "", new: bool = False) -> bool:
     """`new`: a recent event has a shorter article in fewer languages."""
+    if new and (POLITICS.search(d["title"] + " " + d["about"]) or slug != "business-billionaires" and not HAPPENED.search(d["title"] + " " + d["about"])): return False      # a car model is no happening
     size, languages = (20_000, 8) if new else (MIN_BYTES, MIN_LANGUAGES)
     about, both = d["about"], d["title"] + " " + d["about"]
     if not about or FAITH.search(both) or ORDINARY.search(about) or (PERSON.search(about) and slug != "business-billionaires" and not THING.search(about)): return False      # no description: nothing to judge it by
