@@ -1,7 +1,10 @@
 name: Documentary Studio V2 — Correct the voice of a finished documentary
-# Speaks the narration again and keeps the 3D picture. "build" makes and checks the new files; "apply" cancels posts of the
+# Speaks the narration again and keeps the 3D picture. "build" makes and checks the new files; "apply" withdraws posts of the
 # old files that are not out yet and asks the owner to approve the corrected videos.
 on:
+  push:
+    branches: [documentary-studio-v2]
+    paths: [data/doc_v2/revoice_request.json]
   workflow_dispatch:
     inputs:
       pid: { description: Production id, type: string, required: true }
@@ -9,7 +12,8 @@ on:
       version: { description: Number of the new version, type: string, default: "2" }
 permissions:
   contents: write
-concurrency: { group: doc-v2-publish, cancel-in-progress: false }
+  actions: write
+concurrency: { group: doc-v2-revoice, cancel-in-progress: false }
 jobs:
   revoice:
     if: github.ref == 'refs/heads/documentary-studio-v2' && github.actor == github.repository_owner
@@ -17,22 +21,28 @@ jobs:
     timeout-minutes: 90
     env:
       GH_TOKEN: ${{ github.token }}
-      PID: ${{ inputs.pid }}
-      VERSION: ${{ inputs.version }}
     steps:
       - uses: actions/checkout@v4
         with: { ref: documentary-studio-v2 }
+      - id: want
+        env: { PID: "${{ inputs.pid }}", STEP: "${{ inputs.step }}", VERSION: "${{ inputs.version }}" }
+        run: |
+          python3 - >> "$GITHUB_OUTPUT" <<'P'
+          import json, os, re
+          d = {"pid": os.environ["PID"], "step": os.environ["STEP"], "version": os.environ["VERSION"]}
+          if not d["pid"]: d = json.load(open("data/doc_v2/revoice_request.json"))
+          assert re.fullmatch(r"[\w-]+", d["pid"]) and d["step"] in ("build", "apply")
+          print(f"step={d['step']}"); open(os.environ["GITHUB_ENV"], "a").write(f"PID={d['pid']}\nVERSION={int(d['version'])}\n")
+          P
       - uses: actions/setup-python@v5
         with: { python-version: "3.11" }
-      - if: inputs.step == 'build'
+      - if: steps.want.outputs.step == 'build'
         run: |
           sudo apt-get update -q && sudo apt-get install -y -q ffmpeg libraqm0
           pip install -q numpy==1.26.4 pillow shapely edge-tts piper-tts faster-whisper
           python -u -m documentary_v2.revoice build --pid "$PID" --version "$VERSION"
-      - if: inputs.step == 'apply'
-        env:
-          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
-          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+      - if: steps.want.outputs.step == 'apply'
         run: |
-          pip install -q requests google-api-python-client google-auth numpy==1.26.4 pillow shapely
+          pip install -q numpy==1.26.4 pillow shapely
           python -u -m documentary_v2.revoice apply --pid "$PID" --version "$VERSION"
+          gh workflow run doc-v2-approval-publish.yml --repo "$GITHUB_REPOSITORY" --ref documentary-studio-v2

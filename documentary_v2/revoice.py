@@ -1,7 +1,7 @@
 """Speak a finished documentary again with corrected pronunciation. The 3D picture is kept, so nothing is rendered.
 
-`build` makes the corrected files beside the old ones and checks them. `apply` cancels posts of the old files that are
-still in the future and puts the corrected videos back in the review queue: the owner has to approve what will be posted.
+`build` makes the corrected files beside the old ones and checks them. `apply` withdraws posts of the old files that are
+not out yet and puts the corrected videos back in the review queue: the owner has to approve what will be posted.
 """
 from __future__ import annotations
 
@@ -10,7 +10,6 @@ import json
 import re
 import subprocess
 import sys
-from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
@@ -61,24 +60,14 @@ def build(pid: str, pack: dict[str, Any], work: Path, version: int) -> list[dict
     return made
 
 
-def cancel_facebook(row: dict[str, Any]) -> None:
-    """Take a post back that Facebook has not published yet."""
-    import os
-    import requests
-    from bot import publish
-    if datetime.fromisoformat(row["publish_at"]) < datetime.now(timezone.utc) + timedelta(minutes=5): raise RuntimeError(f"{row['key']} is already out or about to be")
-    r = requests.delete(f"https://graph.facebook.com/v21.0/{row['url'].rstrip('/').rsplit('/', 1)[1]}", params={"access_token": publish._fb_page_token(os.environ["FB_PAGE_ID"], os.environ["FB_PAGE_TOKEN"])}, timeout=60)
-    if not (r.ok and r.json().get("success")): raise RuntimeError(f"Facebook refused to cancel {row['key']}: HTTP {r.status_code}")
-
-
 def apply(pid: str, version: int) -> None:
     from documentary_v2.publisher import LOG, mark
-    mine = lambda i: i == pid or i.startswith(pid + "-"); gone = []
-    for r in A.load(A.DATA / LOG, []):
-        if mine(r["production_id"]) and r["platform"] == "facebook" and r["status"] == "scheduled": cancel_facebook(r); gone.append(r["key"]); print(f"[revoice] cancelled {r['key']}")
+    mine = lambda i: i == pid or i.startswith(pid + "-")
     def change() -> None:
         for r in A.load(A.DATA / LOG, []):
-            if r["key"] in gone or (mine(r["production_id"]) and r["status"] in ("pending", "paused")): mark(A.DATA, r["key"], status="withdrawn", url="", error="Voice corrected; waiting for a new approval")
+            why = "Voice corrected; waiting for a new approval"
+            if mine(r["production_id"]) and r["status"] in ("pending", "paused"): mark(A.DATA, r["key"], status="withdrawn", error=why)
+            elif mine(r["production_id"]) and r["platform"] == "facebook" and r["status"] == "scheduled": mark(A.DATA, r["key"], status="cancel", error=why)      # the posting workflow holds the key to Facebook
         rows = A.load(A.DATA / "review_queue.json", [])
         for i in rows:
             if mine(i["production_id"]) and i.get("voice_version", 1) < version and i["status"] in ("approved", "ready_for_review"):

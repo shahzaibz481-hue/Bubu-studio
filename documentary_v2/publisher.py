@@ -162,6 +162,15 @@ def upload(row: dict[str, Any], folder: Path) -> str:
     return f"https://youtu.be/{res['id']}"
 
 
+def cancel_facebook(row: dict[str, Any]) -> None:
+    """Take a post back that Facebook has not published yet."""
+    import requests
+    from bot import publish
+    if datetime.fromisoformat(row["publish_at"]) < datetime.now(timezone.utc) + timedelta(minutes=5): raise RuntimeError(f"{row['key']} is already out or about to be")
+    r = requests.delete(f"https://graph.facebook.com/v21.0/{row['url'].rstrip('/').rsplit('/', 1)[1]}", params={"access_token": publish._fb_page_token(os.environ["FB_PAGE_ID"], os.environ["FB_PAGE_TOKEN"])}, timeout=60)
+    if not (r.ok and r.json().get("success")): raise RuntimeError(f"Facebook refused to cancel {row['key']}: HTTP {r.status_code}")
+
+
 def video_id(url: str) -> str:
     m = re.search(r"(?:v=|youtu\.be/|shorts/)([\w-]{11})", url or ""); return m.group(1) if m else ""
 
@@ -203,6 +212,10 @@ def cmd_run(owner: str) -> int:
         apply_results(DATA); found = find_posted(plan(DATA, owner, datetime.now(timezone.utc), way), channel)
         for key, url in found.items(): mark(DATA, key, status="published", url=url, error="")
         return load(DATA / LOG, [])
+    for r in [r for r in load(DATA / LOG, []) if r["status"] == "cancel"]:
+        try: cancel_facebook(r); done = {"status": "withdrawn", "url": ""}
+        except Exception as exc: done = {"status": "check", "error": re.sub(r"access_token=[^&\s]+", "access_token=…", str(exc))[:300]}; bad += 1
+        with_state(lambda k=r["key"], d=done: mark(DATA, k, **d), f"doc-v2: {done['status']} {r['key']}"); print(f"[publish] cancel {r['key']}: {done['status']}")
     rows = with_state(update, "doc-v2: publishing plan")
     for r in [r for r in rows if r["route"] == "api" and r["status"] == "pending"]:
         row = with_state(lambda k=r["key"]: claim(DATA, k, owner), f"doc-v2: posting {r['key']}")
