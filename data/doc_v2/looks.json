@@ -173,5 +173,697 @@
       "f398f788e708eb88cc80dc80da409a40934097409fc49ec41e841f94cf54cf44",
       "fb8cf7867f867b867c84fe066b425b425b434bc34fc31f831f831f574f0646a6"
     ]
+  },
+  {
+    "pid": "doc2-20261226-hidden-world-f2467d59",
+    "pack_id": "krakatoa-loudest-sound-4",
+    "title": "Krakatoa: The Loudest Sound in History",
+    "palette": "ember",
+    "ways": "pic_wall+pic_table",
+    "scenes": [],
+    "pictures": [
+      "John Webber Plate XV View in the Island of Cracatoa",
+      "Rhyodacite pumice (late August 1883 eruption of Krakatoa Volcano, Indonesia; collected at Takwa Beach, coastal Kenya, eastern Africa) 1",
+      "Krakatoa eruption lithograph",
+      "The Scream",
+      "Houghton 71-1250 - Krakatoa, twilight and afterglow",
+      "AMH-8034-KB View of Gunung Api",
+      "The island and volcano of Krakatoa, Strait of Sunda, submerged during the late eruption LCCN2002714721",
+      "Rhyodacite pumice (late August 1883 eruption of Krakatoa Volcano, Indonesia; collected floating in the ocean)",
+      "Explosion du (volcan) Krakatoa (Pacific) - btv1b53197665p",
+      "Explosion du (volcan) Krakatoa (Pacific) - btv1b531976647",
+      "Le Krakatoa en éruption (CNews) - btv1b532112022",
+      "Houghton 71-1250 - Krakatoa, 1883 eruption",
+      "Herald-krakatoa",
+      "Krakatoa eruption 2008",
+      "Krakatoa, Indonesia Tanah Airku, p12",
+      "Anak Krakatau (Anak Krakatoa), Indonesia - 12 May 2023 (52891922902)",
+      "New eruption at Krakatoa Volcano ESA23939618",
+      "Anak Krakatau with some activity visible, Indonesia - April 13th, 2020 (49771127913)",
+      "Anak Krakatau eruption by Sentinel-3 ESA525525"
+    ],
+    "shots": [
+      [
+        {
+          "scene": "pic_depth",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p07.jpg",
+            "credit": "Miscellaneous Items in High Demand, PPOC,, public domain, Wikimedia Commons",
+            "tone": [
+              0.761,
+              0.318,
+              0.169
+            ],
+            "mood": "embers"
+          }
+        },
+        {
+          "scene": "pic_wall",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p02.jpg",
+            "credit": "James St. John, CC BY 2.0, Wikimedia Commons",
+            "tone": [
+              0.761,
+              0.318,
+              0.169
+            ],
+            "mood": "embers",
+            "more": [
+              "look/p01.jpg",
+              "look/p07.jpg",
+              "look/p16.jpg",
+              "look/p17.jpg"
+            ]
+          }
+        },
+        {
+          "scene": "pic_table",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p08.jpg",
+            "credit": "James St. John, CC BY 2.0, Wikimedia Commons",
+            "tone": [
+              0.761,
+              0.318,
+              0.169
+            ],
+            "mood": "embers",
+            "more": [
+              "look/p01.jpg",
+              "look/p07.jpg",
+              "look/p16.jpg",
+              "look/p17.jpg"
+            ]
+          }
+        },
+        {
+          "scene": "pic_depth",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p06.jpg",
+            "credit": "Pieter de Hondt / Jakob van der Schley, public domain, Wikimedia Commons",
+            "tone": [
+              0.761,
+              0.318,
+              0.169
+            ],
+            "mood": "embers"
+          }
+        }
+      ],
+      [
+        {
+          "scene": "pic_depth",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p01.jpg",
+            "credit": "John Webber (1751-1793, public domain, Wikimedia Commons",
+            "tone": [
+              0.761,
+              0.318,
+              0.169
+            ],
+            "mood": "embers"
+          }
+        },
+        {
+          "scene": "terrain",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "file": "look/ground120.npz",
+            "land": "tropic",
+            "label": "Krakatoa",
+            "credit": "Terrain Tiles (Mapzen, SRTM, GMTED2010, ETOPO1)",
+            "plume": false,
+            "sky": "dusk",
+            "rings": false,
+            "accent": [
+              0.9509803921568627,
+              0.39705882352941174,
+              0.21078431372549022
+            ]
+          }
+        },
+        {
+          "scene": "pic_depth",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p19.jpg",
+            "credit": "European Space Agency, Attribution, Wikimedia Commons",
+            "tone": [
+              0.761,
+              0.318,
+              0.169
+            ],
+            "mood": "embers"
+          }
+        },
+        {
+          "scene": "map3d",
+          "cam": 0,
+          "weight": 1.6,
+          "params": {
+            "center": [
+              -3.5,
+              107
+            ],
+            "span": 26,
+            "highlight": [
+              "Indonesia"
+            ],
+            "markers": [
+              {
+                "label": "Krakatoa",
+                "lat": -6.1,
+                "lon": 105.4,
+                "main": true
+              },
+              {
+                "label": "Jakarta",
+                "lat": -6.2,
+                "lon": 106.8,
+                "offset": [
+                  4.5,
+                  -1.5
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      [
+        {
+          "scene": "pic_depth",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p12.jpg",
+            "credit": "Krakatoa Committee of the Royal Society, G., public domain, Wikimedia Commons",
+            "tone": [
+              0.761,
+              0.318,
+              0.169
+            ],
+            "mood": "embers"
+          }
+        },
+        {
+          "scene": "pic_wall",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p13.jpg",
+            "credit": "Los Angeles Herald, public domain, Wikimedia Commons",
+            "tone": [
+              0.761,
+              0.318,
+              0.169
+            ],
+            "mood": "embers",
+            "more": [
+              "look/p01.jpg",
+              "look/p03.jpg",
+              "look/p04.jpg",
+              "look/p05.jpg"
+            ]
+          }
+        },
+        {
+          "scene": "pic_depth",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p14.jpg",
+            "credit": "Thomas.Schiet, public domain, Wikimedia Commons",
+            "tone": [
+              0.761,
+              0.318,
+              0.169
+            ],
+            "mood": "embers"
+          }
+        },
+        {
+          "scene": "pic_depth",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p04d.jpg",
+            "credit": "Edvard Munch, public domain, Wikimedia Commons",
+            "tone": [
+              0.761,
+              0.318,
+              0.169
+            ],
+            "mood": "embers"
+          }
+        }
+      ],
+      [
+        {
+          "scene": "pic_depth",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p09.jpg",
+            "credit": "Pacific and Atlantic (Agence photographique)., public domain, Wikimedia Commons",
+            "tone": [
+              0.761,
+              0.318,
+              0.169
+            ],
+            "mood": "embers"
+          }
+        },
+        {
+          "scene": "terrain",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "file": "look/ground28.npz",
+            "land": "tropic",
+            "label": "Krakatoa",
+            "credit": "Terrain Tiles (Mapzen, SRTM, GMTED2010, ETOPO1)",
+            "plume": true,
+            "sky": "day",
+            "rings": true,
+            "accent": [
+              0.9509803921568627,
+              0.39705882352941174,
+              0.21078431372549022
+            ]
+          }
+        },
+        {
+          "scene": "pic_table",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p10.jpg",
+            "credit": "Pacific and Atlantic (Agence photographique)., public domain, Wikimedia Commons",
+            "tone": [
+              0.761,
+              0.318,
+              0.169
+            ],
+            "mood": "embers",
+            "more": [
+              "look/p09.jpg",
+              "look/p11.jpg",
+              "look/p16.jpg",
+              "look/p18.jpg"
+            ]
+          }
+        },
+        {
+          "scene": "bars",
+          "cam": 0,
+          "weight": 1.4,
+          "params": {
+            "title": "How far the blast was heard",
+            "values": [
+              160,
+              3110,
+              4800
+            ],
+            "labels": [
+              "Jakarta",
+              "Perth",
+              "Rodrigues"
+            ],
+            "unit": "km"
+          }
+        }
+      ],
+      [
+        {
+          "scene": "pic_depth",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p19d.jpg",
+            "credit": "European Space Agency, Attribution, Wikimedia Commons",
+            "tone": [
+              0.761,
+              0.318,
+              0.169
+            ],
+            "mood": "embers"
+          }
+        },
+        {
+          "scene": "terrain",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "file": "look/ground120.npz",
+            "land": "tropic",
+            "label": "Krakatoa",
+            "credit": "Terrain Tiles (Mapzen, SRTM, GMTED2010, ETOPO1)",
+            "plume": false,
+            "sky": "dusk",
+            "rings": true,
+            "accent": [
+              0.9509803921568627,
+              0.39705882352941174,
+              0.21078431372549022
+            ]
+          }
+        },
+        {
+          "scene": "pic_depth",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p11d.jpg",
+            "credit": "Central News (Agence photographique). Agence, public domain, Wikimedia Commons",
+            "tone": [
+              0.761,
+              0.318,
+              0.169
+            ],
+            "mood": "embers"
+          }
+        },
+        {
+          "scene": "pic_depth",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p13d.jpg",
+            "credit": "Los Angeles Herald, public domain, Wikimedia Commons",
+            "tone": [
+              0.761,
+              0.318,
+              0.169
+            ],
+            "mood": "embers"
+          }
+        }
+      ],
+      [
+        {
+          "scene": "pic_depth",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p17.jpg",
+            "credit": "European Space Agency, Attribution, Wikimedia Commons",
+            "tone": [
+              0.761,
+              0.318,
+              0.169
+            ],
+            "mood": "embers"
+          }
+        },
+        {
+          "scene": "timeline",
+          "cam": 0,
+          "weight": 1.4,
+          "params": {
+            "events": [
+              {
+                "when": "May 1883",
+                "label": "First ash cloud"
+              },
+              {
+                "when": "27 Aug 1883",
+                "label": "The great blast"
+              },
+              {
+                "when": "1920s",
+                "label": "New island rises"
+              },
+              {
+                "when": "2018",
+                "label": "Collapse and tsunami"
+              }
+            ]
+          }
+        },
+        {
+          "scene": "pic_wall",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p04.jpg",
+            "credit": "Edvard Munch, public domain, Wikimedia Commons",
+            "tone": [
+              0.761,
+              0.318,
+              0.169
+            ],
+            "mood": "embers",
+            "more": [
+              "look/p01.jpg",
+              "look/p16.jpg",
+              "look/p17.jpg",
+              "look/p18.jpg"
+            ]
+          }
+        },
+        {
+          "scene": "pic_table",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p16.jpg",
+            "credit": "Pierre Markuse, CC BY 2.0, Wikimedia Commons",
+            "tone": [
+              0.761,
+              0.318,
+              0.169
+            ],
+            "mood": "embers",
+            "more": [
+              "look/p01.jpg",
+              "look/p17.jpg",
+              "look/p18.jpg",
+              "look/p03.jpg"
+            ]
+          }
+        }
+      ],
+      [
+        {
+          "scene": "pic_depth",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p18.jpg",
+            "credit": "Pierre Markuse from Hamm, Germany, CC BY 2.0, Wikimedia Commons",
+            "tone": [
+              0.761,
+              0.318,
+              0.169
+            ],
+            "mood": "embers"
+          }
+        },
+        {
+          "scene": "terrain",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "file": "look/ground28.npz",
+            "land": "tropic",
+            "label": "",
+            "credit": "Terrain Tiles (Mapzen, SRTM, GMTED2010, ETOPO1)",
+            "plume": true,
+            "sky": "dusk",
+            "rings": true,
+            "accent": [
+              0.9509803921568627,
+              0.39705882352941174,
+              0.21078431372549022
+            ]
+          }
+        },
+        {
+          "scene": "pic_wall",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p05.jpg",
+            "credit": "Krakatoa Committee of the Royal Society, G., public domain, Wikimedia Commons",
+            "tone": [
+              0.761,
+              0.318,
+              0.169
+            ],
+            "mood": "embers",
+            "more": [
+              "look/p16.jpg",
+              "look/p17.jpg",
+              "look/p18.jpg",
+              "look/p19.jpg"
+            ]
+          }
+        },
+        {
+          "scene": "pic_depth",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p11.jpg",
+            "credit": "Central News (Agence photographique). Agence, public domain, Wikimedia Commons",
+            "tone": [
+              0.761,
+              0.318,
+              0.169
+            ],
+            "mood": "embers"
+          }
+        }
+      ],
+      [
+        {
+          "scene": "pic_depth",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p15.jpg",
+            "credit": "Uncredited, public domain, Wikimedia Commons",
+            "tone": [
+              0.761,
+              0.318,
+              0.169
+            ],
+            "mood": "embers"
+          }
+        },
+        {
+          "scene": "terrain",
+          "cam": 3,
+          "weight": 1.0,
+          "params": {
+            "file": "look/ground120.npz",
+            "land": "tropic",
+            "label": "",
+            "credit": "Terrain Tiles (Mapzen, SRTM, GMTED2010, ETOPO1)",
+            "plume": false,
+            "sky": "gold",
+            "rings": true,
+            "accent": [
+              0.9509803921568627,
+              0.39705882352941174,
+              0.21078431372549022
+            ]
+          }
+        },
+        {
+          "scene": "pic_table",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p03.jpg",
+            "credit": "Lithograph: Parker & Coward, Britain, public domain, Wikimedia Commons",
+            "tone": [
+              0.761,
+              0.318,
+              0.169
+            ],
+            "mood": "embers",
+            "more": [
+              "look/p01.jpg",
+              "look/p16.jpg",
+              "look/p17.jpg",
+              "look/p18.jpg"
+            ]
+          }
+        },
+        {
+          "scene": "pic_depth",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p02.jpg",
+            "credit": "James St. John, CC BY 2.0, Wikimedia Commons",
+            "tone": [
+              0.761,
+              0.318,
+              0.169
+            ],
+            "mood": "embers"
+          }
+        }
+      ],
+      [
+        {
+          "scene": "pic_depth",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p03.jpg",
+            "credit": "Lithograph: Parker & Coward, Britain, public domain, Wikimedia Commons",
+            "tone": [
+              0.761,
+              0.318,
+              0.169
+            ],
+            "mood": "embers"
+          }
+        },
+        {
+          "scene": "terrain",
+          "cam": 3,
+          "weight": 1.0,
+          "params": {
+            "file": "look/ground28.npz",
+            "land": "tropic",
+            "label": "",
+            "credit": "Terrain Tiles (Mapzen, SRTM, GMTED2010, ETOPO1)",
+            "plume": true,
+            "sky": "day",
+            "rings": false,
+            "accent": [
+              0.9509803921568627,
+              0.39705882352941174,
+              0.21078431372549022
+            ]
+          }
+        },
+        {
+          "scene": "pic_depth",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p16d.jpg",
+            "credit": "Pierre Markuse, CC BY 2.0, Wikimedia Commons",
+            "tone": [
+              0.761,
+              0.318,
+              0.169
+            ],
+            "mood": "embers"
+          }
+        },
+        {
+          "scene": "pic_depth",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p18d.jpg",
+            "credit": "Pierre Markuse from Hamm, Germany, CC BY 2.0, Wikimedia Commons",
+            "tone": [
+              0.761,
+              0.318,
+              0.169
+            ],
+            "mood": "embers"
+          }
+        }
+      ]
+    ]
   }
 ]
