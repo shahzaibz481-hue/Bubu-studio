@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import copy
 import json
+import random
 import os
 import tempfile
 import unittest
@@ -133,7 +134,7 @@ class Writer(unittest.TestCase):
         t = "The tower was completed in 1889 and stands 330 metres tall above the river."; self.assertTrue(R.quote_holds("It is 330 metres tall", "completed in 1889 and stands 330 metres tall", t)); self.assertFalse(R.quote_holds("It is 340 metres tall", "completed in 1889 and stands 330 metres tall", t)); self.assertFalse(R.quote_holds("It is old", "it is the oldest tower in the world", t))
 
     def test_narration_with_unknown_numbers_or_wrong_script_is_refused(self):
-        good = {"ur": "یہ مینار بہت بلند ہے۔", "en": "It is 330 metres tall.", "hi": "यह मीनार ऊँची है।"}; self.assertEqual(W.line_faults([good], {"330"}), []); self.assertTrue(W.line_faults([{**good, "en": "It is 500 metres tall."}], {"330"})); self.assertTrue(W.line_faults([{**good, "ur": "This tower is very old"}], {"330"})); self.assertTrue(W.line_faults([{**good, "hi": "It"}], {"330"}))
+        good = {"ur": "یہ مینار 330 میٹر بلند ہے۔", "en": "It is 330 metres tall.", "hi": "यह मीनार ऊँची है।"}; self.assertEqual(W.line_faults([good], {"330"}), []); self.assertTrue(W.line_faults([{**good, "en": "It is 500 metres tall."}], {"330"})); self.assertTrue(W.line_faults([{**good, "ur": "This tower is very old"}], {"330"})); self.assertTrue(W.line_faults([{**good, "hi": "It"}], {"330"}))
 
     def test_digits_become_spoken_urdu(self):
         from documentary_v2.urdu_numbers import WORDS, spoken
@@ -154,8 +155,23 @@ class Writer(unittest.TestCase):
         with patch.object(W, "write_lines", side_effect=lines): got, use = W.write_part(None, "t", facts[4:6], facts, 70, 82, (4, 7))
         self.assertEqual((got, seen, len(use)), (["ok"], [2, 7], 7))
 
+    def test_numbers_said_wrongly_or_twice_never_pass(self):
+        from documentary_v2.urdu_numbers import differs
+        for ur, en in (("اس کے ایک Point پانچ سو ہزار subscribers تھے", "It had 1.5 million subscribers"), ("یہ 2.07 ارب ہیں", "They are 2.7 billion"), ("یہ 2.7 million ہیں", "They are 2.7 billion"), ("یہ چھسی بلین کا تھا", "It cost 1.65 billion"), ("یہ 14 لاکھ ہیں", "They are 14")): self.assertTrue(differs(ur, en), ur)
+        for ur, en in (("Google نے 1.65 ارب ڈالر دیے", "Google paid 1.65 billion dollars"), ("دو لوگ آئے", "Two people came"), ("14 فروری 2005 کو", "On February 14, 2005")): self.assertEqual(differs(ur, en), "")
+        said = [{"en": "Google bought YouTube for 1.65 billion dollars in 2006."}]; self.assertTrue(W.told({"en": "In 2006 Google purchased YouTube for 1.65 billion dollars."}, said)); self.assertFalse(W.told({"en": "Google opened a new office in 2006."}, said))
+
+    def test_only_refused_lines_are_written_again_and_a_short_part_grows(self):
+        ur = lambda k: " ".join(["یہ شہر دریا کے کنارے"] * k); first = {"ur": ur(4), "en": "The city stood beside a wide river.", "hi": "शहर"}; bad = {"ur": ur(4), "en": "It had 900 walls.", "hi": "दीवार"}; last = {"ur": ur(4), "en": "Nobody knows why people left.", "hi": "लोग"}; asked = []
+        class Fake:
+            def json(self, prompt, schema, **kw):
+                n = schema["properties"]["lines"]["minItems"]
+                if "ok" in schema["properties"]["lines"]["items"]["properties"]: return {"lines": [{"line": i + 1, "ok": True, "why": ""} for i in range(n)]}
+                asked.append(n); return {"lines": [first, bad, last] if len(asked) == 1 else [{"ur": ur(4), "en": "Traders arrived with copper and cloth."  if len(asked) == 2 else "Every house had its own well.", "hi": "घर"}] * n}
+        out = W.write_lines(Fake(), "t", [{"id": 1, "claim": "a", "quote": "a", "status": "established"}], 80, 90, (3, 5)); self.assertEqual([x["en"] for x in out], [first["en"], "Traders arrived with copper and cloth.", "Every house had its own well.", last["en"]]); self.assertEqual(asked, [3, 1, 1])
+
     def test_whole_pack_from_verified_facts(self):
-        line = lambda n: {"ur": " ".join(["یہ", "شہر", "دریا", "کے", "کنارے", "بہت", "پرانا", "ہے"] * 9)[:0] + " ".join(f"{'اآبپتٹجچحخدڈرزسشصطعغفقکگلمنوہی'[(n * 7 + i * 3) % 30]}{'ابتجدرسلمن'[(n + i * i) % 10]}ا" for i in range(16)), "en": "The city is very old.", "hi": "यह शहर बहुत पुराना है।"}
+        line = lambda n: {"ur": " ".join(["یہ", "شہر", "دریا", "کے", "کنارے", "بہت", "پرانا", "ہے"] * 9)[:0] + " ".join(f"{'اآبپتٹجچحخدڈرزسشصطعغفقکگلمنوہی'[(n * 7 + i * 3) % 30]}{'ابتجدرسلمن'[(n + i * i) % 10]}ا" for i in range(16)), "en": "The " + " ".join("".join(random.Random(n * 50 + i).choices("abcdefghijklmnopqrstuvwxyz", k=7)) for i in range(6)) + ".", "hi": "यह शहर बहुत पुराना है।"}
         class Fake:
             n = 0
             def __enter__(self): return self

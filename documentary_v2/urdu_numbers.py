@@ -37,3 +37,18 @@ def spoken(text: str) -> str:
     t = re.sub(r"(?<=[A-Za-z])-?(?=\d)", " ", t)
     t = re.sub(NUMBER, lambda m: say(m[0]), t)
     return re.sub(r"(?<=[\u0600-\u06ff])(?=[A-Za-z])", " ", t)
+
+
+# Number words that cannot be anything else; "ایک", "دو" or "ستر" have other meanings and are left alone.
+_WRITTEN = re.compile(r"(?<!\w)(?:" + "|".join(w for w in WORDS[11:] if w not in ("ستر", "نوے", "سولہ", "اسی", "تیس")) + r"|پوائنٹ|point|hundred|thousand|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)(?!\w)", re.I)
+_SAME = ((r"\bbillion", r"ارب|بلین|billion"), (r"\bmillion", r"ملین|million"), (r"\btrillion", r"ٹریلین|trillion"))
+
+
+def differs(ur: str, en: str) -> str:
+    """Why the numbers of the Urdu line are not those of the English one, or nothing. The writer gives digits; `spoken` turns them into words."""
+    found = lambda t: sorted(n.replace(",", "") for n in re.findall(NUMBER, t.translate(ASCII)))
+    if m := _WRITTEN.search(ur): return f"ur has the number word '{m[0]}'; write that number in digits, as in en"
+    if set(found(ur)) != set(found(en)): return f"the numbers differ: ur has {found(ur) or 'none'}, en has {found(en) or 'none'}; use the same digits in both"
+    for size, words in _SAME:
+        if bool(re.search(size, en, re.I)) != bool(re.search(words, ur, re.I)): return "ur and en must use the same size word (billion = ارب, million = million)"
+    return "use the same size word as en, not لاکھ or کروڑ" if re.search(r"\d\s*(?:لاکھ|کروڑ|کھرب)", ur.translate(ASCII)) else ""

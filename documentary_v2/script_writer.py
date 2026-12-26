@@ -25,7 +25,7 @@ SCENES = {
 FIT = {"history-civilizations": ("ancient_city", "excavation", "desert_pyramid", "archive", "ocean_ship", "mountains", "globe", "great_bath"), "mystery-unsolved": ("archive", "ocean_ship", "mountains", "mountains:polar", "globe", "excavation", "desert_pyramid", "radio_dishes"), "science-universe": ("planet", "globe", "radio_dishes", "star_orbits", "spacetime", "black_hole", "merger", "archive"),
        "real-stories-events": ("archive", "ocean_ship", "modern_city", "mountains", "mountains:polar", "mountains:volcano", "globe", "factory"), "business-billionaires": ("modern_city", "factory", "archive", "ocean_ship", "globe"), "hidden-world-geography": ("mountains", "mountains:volcano", "mountains:polar", "ocean_ship", "globe", "desert_pyramid", "excavation", "archive")}
 WANTED = {"history-civilizations": "ancient cities, empires, monuments, inventions of the past", "mystery-unsolved": "real unsolved historical mysteries, lost ships, unexplained places (no conspiracy theories)", "science-universe": "planets, space missions, physics and astronomy discoveries", "real-stories-events": "famous real expeditions, disasters, rescues and engineering events that ended before 2010", "business-billionaires": "histories of famous companies, trade routes and industries (not the private lives of living people)", "hidden-world-geography": "extreme, remote or strange real places on Earth"}
-STYLE = "ur is narration in the everyday Urdu people speak in Pakistan, never formal or literary: warm, clear, short sentences, no headings. Tell a story, do not list facts: begin inside a moment with a person, a place or a danger, let each sentence make the listener want the next one, use turns such as لیکن، پھر، اسی لیے, mix very short sentences with longer ones, speak to the listener now and then (ذرا سوچیں). Never invent feelings, words or details that the facts do not give. Write Urdu words in Urdu script. Write common English words (such as discovery, system, pressure, scientists, record) and foreign names in English letters inside the sentence, about 1 word in 8. Example: لوگ سمندر کی طرف دیکھتے ہیں، لیکن وہاں کوئی جہاز نہیں ہے۔ پھر یہ آواز آئی کہاں سے؟ Write every number in Urdu words in Urdu script. hi is the same in simple Hindi, only Devanagari. en is plain English with digits. en and hi must say exactly what ur says."
+STYLE = "ur is narration in the everyday Urdu people speak in Pakistan, never formal or literary: warm, clear, short sentences, no headings. Tell a story, do not list facts: begin inside a moment with a person, a place or a danger, let each sentence make the listener want the next one, use turns such as لیکن، پھر، اسی لیے, mix very short sentences with longer ones, speak to the listener now and then (ذرا سوچیں). Never invent feelings, words or details that the facts do not give. Write Urdu words in Urdu script. Write common English words (such as discovery, system, pressure, scientists, record) and foreign names in English letters inside the sentence, about 1 word in 8. Example: لوگ سمندر کی طرف دیکھتے ہیں، لیکن وہاں کوئی جہاز نہیں ہے۔ پھر یہ آواز آئی کہاں سے؟ Write every number in digits, exactly the same digits and size word in ur and en (1.65 ارب = 1.65 billion). hi is the same in simple Hindi, only Devanagari. en is plain English with digits. en and hi must say exactly what ur says."
 PARTS_AT = 27      # verified facts one 180-240 second film can carry without dropping anything
 
 
@@ -99,6 +99,9 @@ def line_faults(lines: list[dict[str, str]], allowed: set[str]) -> list[str]:
         if not packs.HINDI.search(x["hi"]) or packs.URDU.search(x["hi"]): out.append(f"line {i}: hi must be only Devanagari")
         extra = {n for n in R.numbers(x["en"]) | R.numbers(x["ur"].translate(urdu_numbers.ASCII)) if n not in allowed}
         if extra: out.append(f"line {i}: the number {', '.join(sorted(extra))} is not in the facts")
+        elif why := urdu_numbers.differs(x["ur"], x["en"]): out.append(f"line {i}: {why}")
+        plain = re.findall(r"(?<![A-Za-z])[a-z][a-z-]+", x["ur"])      # names have capitals; these are ordinary English words
+        if len(plain) > max(2, len(x["ur"].split()) / 6): out.append(f"line {i}: too much English in ur ({', '.join(plain)}); say most of it in everyday Urdu")
         if len(x["ur"].split()) > 30: out.append(f"line {i}: too long, split it")
     return out
 
@@ -109,30 +112,57 @@ def checked(w: Any, lines: list[dict[str, str]], facts: list[dict[str, Any]]) ->
     return {x["line"]: str(x["why"]).strip()[:160] for x in r if not x["ok"] and 1 <= x["line"] <= len(lines)}
 
 
-def write_lines(w: Any, task: str, facts: list[dict[str, Any]], lo: int, hi: int, n: tuple[int, int]) -> list[dict[str, str]]:
-    """Narration for one chapter or Short: right length, clean script, every figure and claim sourced."""
-    allowed = set().union(*(R.numbers(f["claim"] + " " + f["quote"]) for f in facts)); base = f"{STYLE}\nUse ONLY these facts, invent nothing, do not add numbers, names or causes that are not here:\n{show(facts)}\n\n{task}\nLength: {lo} to {hi} Urdu words in total, in {n[0]} to {n[1]} lines."; note = ""; best: list[dict[str, str]] = []
-    for attempt in range(4):
-        got = w.json(base + note, obj(lines=arr(LINE, *n)), temperature=.55 + .1 * attempt, max_tokens=1900)["lines"]; faults = line_faults(got, allowed)
-        got = [{**x, "ur": urdu_numbers.spoken(x["ur"])} for x in got]
-        if not faults and (wrong := checked(w, got, facts)): faults = [f"line {i}: not supported by the facts, or Urdu and English differ ({why})" for i, why in wrong.items()]
-        bad = {int(re.search(r"\d+", f).group()) for f in faults}; good = [x for i, x in enumerate(got, 1) if i not in bad]
-        if packs.words(good) > packs.words(best): best = good
-        count = packs.words(got)
-        if not faults and lo * .92 <= count <= hi * 1.12: log("written:", " ".join(x["ur"] for x in got)); return got
-        if not lo * .92 <= count <= hi * 1.12: faults.append(f"it had {count} Urdu words, it must have {lo} to {hi}")
-        log("rewrite:", "; ".join(faults)[:900]); note = "\n\nYour last version was refused: " + "; ".join(faults) + "\nLast version:\n" + json.dumps(got, ensure_ascii=False)[:2600]
-    if packs.words(best) >= lo * (.8 if lo > 90 else .68): return best      # every line in it passed; `build` makes up for a short chapter
+def told(line: dict[str, str], before: list[dict[str, str]]) -> bool:
+    """Has the film said this already? The same wording, or the same figures about the same thing."""
+    plain = lambda t: re.sub(r"[^a-z0-9 ]", "", t.lower()); a = plain(line["en"]); names = {x for x in a.split() if len(x) > 4}
+    return any(packs.SequenceMatcher(None, a, plain(o["en"])).ratio() > .68 or ((n := R.numbers(line["en"])) and n <= R.numbers(o["en"]) and len(names & set(plain(o["en"]).split())) >= .6 * max(1, len(names))) for o in before)
+
+
+def write_lines(w: Any, task: str, facts: list[dict[str, Any]], lo: int, hi: int, n: tuple[int, int], before: list[dict[str, str]] | None = None) -> list[dict[str, str]]:
+    """Narration for one chapter or Short: right length, clean script, every figure and claim sourced.
+
+    Good lines are kept. Only the refused ones are written again, a short part gets more lines, and a line that stays wrong is left out."""
+    allowed = set().union(*(R.numbers(f["claim"] + " " + f["quote"]) for f in facts)); before = before or []
+    base = f"{STYLE}\nUse ONLY these facts, invent nothing, do not add numbers, names or causes that are not here:\n{show(facts)}\n\n{task}\nLength: {lo} to {hi} Urdu words in total, in {n[0]} to {n[1]} lines."
+    lines = w.json(base, obj(lines=arr(LINE, *n)), temperature=.55, max_tokens=1900)["lines"]; passed: set[str] = set(); tries: dict[int, int] = {}
+    key = lambda x: json.dumps(x, sort_keys=True, ensure_ascii=False); numbered = lambda: "\n".join(f"{i}. {json.dumps(x, ensure_ascii=False)}" for i, x in enumerate(lines, 1))
+    for attempt in range(8):
+        faults: dict[int, str] = {}
+        for i, x in enumerate(lines, 1):
+            if key(x) in passed: continue
+            if why := line_faults([x], allowed): faults[i] = "; ".join(f.split(": ", 1)[1] for f in why)
+            elif told(x, before + lines[:i - 1]): faults[i] = "the film has said this already; tell something new from the facts"
+        fresh = [i for i, x in enumerate(lines, 1) if i not in faults and key(x) not in passed]
+        if fresh:
+            wrong = checked(w, [lines[i - 1] for i in fresh], facts)
+            for k, i in enumerate(fresh, 1):
+                if k in wrong: faults[i] = f"not supported by the facts, or Urdu and English differ ({wrong[k]})"
+                else: passed.add(key(lines[i - 1]))
+        if faults:
+            log("rewrite:", "; ".join(f"line {i}: {y}" for i, y in faults.items())[:900]); out = [i for i in faults if tries.get(i, 0) >= 2]
+            if out: lines = [x for i, x in enumerate(lines, 1) if i not in out]; tries = {}; continue      # it will not come right: the part does without it
+            bad = sorted(faults); got = w.json(base + "\n\nThe narration so far:\n" + numbered() + "\n\nWrite only these lines again, in this order, so that they fit between their neighbours:\n" + "\n".join(f"line {i}: {faults[i]}" for i in bad), obj(lines=arr(LINE, len(bad), len(bad))), temperature=.5 + .06 * attempt, max_tokens=1500)["lines"]
+            for i, x in zip(bad, got): lines[i - 1] = x; tries[i] = tries.get(i, 0) + 1
+            continue
+        count = packs.words([{"ur": urdu_numbers.spoken(x["ur"])} for x in lines])
+        if count < lo * .92 and len(lines) < n[1] + 3:
+            more = max(1, min(3, round((lo - count) / 14))); log(f"{count} words, {lo} wanted: {more} more")
+            got = w.json(base + "\n\nThe narration so far:\n" + numbered() + f"\n\nIt is too short. Write {more} more line(s) of 12 to 18 Urdu words to stand just before the last line, with something from the facts that is not said yet, or a question or thought that makes the listener curious.", obj(lines=arr(LINE, more, more)), temperature=.6 + .05 * attempt, max_tokens=900)["lines"]; at = max(0, len(lines) - 1); lines[at:at] = got; tries = {}; continue
+        while count > hi * 1.15 and len(lines) > n[0]:      # cut a line from the middle, never the opening or the end
+            cut = min(range(1, len(lines) - 1), key=lambda i: abs(count - len(lines[i]["ur"].split()) - (lo + hi) / 2)); lines.pop(cut); count = packs.words([{"ur": urdu_numbers.spoken(x["ur"])} for x in lines])
+        break
+    good = [{**x, "ur": urdu_numbers.spoken(x["ur"])} for x in lines if key(x) in passed]
+    if packs.words(good) >= lo * (.8 if lo > 90 else .68): log("written:", " ".join(x["ur"] for x in good)); return good      # `build` makes up for a short chapter
     raise ValueError("no version of this part passed the fact check")
 
 
-def write_part(w: Any, task: str, use: list[dict[str, Any]], facts: list[dict[str, Any]], lo: int, hi: int, n: tuple[int, int]) -> tuple[list[dict[str, str]], list[dict[str, Any]]]:
+def write_part(w: Any, task: str, use: list[dict[str, Any]], facts: list[dict[str, Any]], lo: int, hi: int, n: tuple[int, int], before: list[dict[str, str]] | None = None) -> tuple[list[dict[str, str]], list[dict[str, Any]]]:
     """The narration and the facts behind it. Two or three facts can be too little to say, so a refused part gets its neighbours too:
     one hard chapter must not throw away two hours of research."""
-    try: return write_lines(w, task, use, lo, hi, n), use
+    try: return write_lines(w, task, use, lo, hi, n, before), use
     except ValueError: log("once more, with more facts to tell")
     at = use[0]["id"]; more = sorted((f for f in facts if f not in use), key=lambda f: abs(f["id"] - at))[:max(3, 7 - len(use))]; use = use + more
-    return write_lines(w, task + " Say each fact plainly, close to its wording.", use, lo, hi, n), use
+    return write_lines(w, task + " Say each fact plainly, close to its wording.", use, lo, hi, n, before), use
 
 
 # ------------------------------------------------------------------ 3D scene plan
@@ -180,7 +210,7 @@ def build(w: Any, slug: str, art: dict[str, Any], second: list[dict[str, str]], 
     for k, (c, idx) in enumerate(zip(plan["chapters"], chosen)):
         use = [by[i] for i in idx] or facts[:3]; log(f"chapter {k + 1}: {len(use)} facts")
         owed = min(12, max(0, 70 * k - sum(packs.words(x["lines"]) for x in chapters)))      # words the chapters so far fell short by
-        lines, use = write_part(w, f"Film: {plan['title_en']}. Write chapter {k + 1} of 7: {ARC[k]}." + (f" The previous chapter ended with: {said}" if said else " Start with a strong first sentence; no greeting.") + " Do not repeat the previous chapter." + (" End with a sentence that makes the listener wait for the next chapter, using only the facts." if k < 6 else " End with a thought that stays with the listener."), use, facts, 70 + owed, 82 + owed, (4, 7)); said = lines[-1]["ur"]
+        lines, use = write_part(w, f"Film: {plan['title_en']}. Write chapter {k + 1} of 7: {ARC[k]}." + (f" The previous chapter ended with: {said}" if said else " Start with a strong first sentence; no greeting.") + " Do not repeat the previous chapter." + (" End with a sentence that makes the listener wait for the next chapter, using only the facts." if k < 6 else " End with a thought that stays with the listener."), use, facts, 70 + owed, 82 + owed, (4, 7), [x for c in chapters for x in c["lines"]]); said = lines[-1]["ur"]
         chapters.append({"key": f"c{k + 1}", "title_en": c["title_en"], "lines": lines, "sources": sorted({s for f in use for s in f["sources"]})})
     ideas = w.json(f"Plan 2 different vertical Shorts from this film. Each has one single idea, its own hook and 2 to 4 fact numbers. title_en: 4 to 9 English words that make people curious and are true.\nFACTS:\n{show(facts)}", obj(shorts=arr(obj(title_en=STR, facts=arr({"type": "integer"}, 2, 4)), 2, 2)), temperature=.5, max_tokens=700)["shorts"]; shorts = []
     for k, s in enumerate(ideas):
