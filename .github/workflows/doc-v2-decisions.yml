@@ -1,6 +1,6 @@
 name: Documentary Studio V2 — Record owner review decisions
-# The dashboard files each decision as a small note in data/doc_v2/decisions/inbox/.
-# GitHub signs the owner in; notes from anyone else are refused and logged.
+# The dashboard sends each decision as a GitHub issue titled "[Documentary] ..."; the clock on main hands its number to this file.
+# GitHub signs the owner in; issues and notes from anyone else are refused.
 # It holds no social media credentials. After an approval it starts the separate posting workflow.
 # Named apart from the Cartoon Studio's approvals.yml, which is switched off while cartoon posting is frozen.
 on:
@@ -8,11 +8,14 @@ on:
     branches: [documentary-studio-v2]
     paths: ["data/doc_v2/decisions/inbox/**", ".github/workflows/doc-v2-decisions.yml"]
   workflow_dispatch:
+    inputs:
+      issue: { description: Number of the dashboard issue, type: string, default: "" }
 permissions:
   contents: write
+  issues: write
   actions: write
 concurrency:
-  group: doc-v2-review-decision
+  group: doc-v2-review-decision-${{ inputs.issue }}
   cancel-in-progress: false
 jobs:
   record:
@@ -27,17 +30,30 @@ jobs:
           ACTOR: ${{ github.actor }}
           OWNER: ${{ github.repository_owner }}
           GH_TOKEN: ${{ github.token }}
+          ISSUE: ${{ inputs.issue }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          with=()
+          if [ -n "$ISSUE" ]; then
+            case "$ISSUE" in *[!0-9]*) echo "Not an issue number."; exit 1;; esac
+            gh api "repos/$GITHUB_REPOSITORY/issues/$ISSUE" > /tmp/issue.json; with=(--issue /tmp/issue.json)
+          fi
+          answer() {   # tell the owner what happened and close the issue
+            [ -n "$ISSUE" ] || return 0
+            ok=$(grep -c '"result": "recorded"' /tmp/decisions.txt || true); no=$(grep -c '"result": "refused"' /tmp/decisions.txt || true)
+            gh api "repos/$GITHUB_REPOSITORY/issues/$ISSUE/comments" -f body="Recorded: $ok. Refused: $no. You can go back to the dashboard." >/dev/null
+            gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/$ISSUE" -f state=closed >/dev/null
+          }
           # Re-applied on top of the newest state if a production saves at the same moment.
           for attempt in 1 2 3 4 5 6; do
             git fetch -q origin documentary-studio-v2 && git reset -q --hard origin/documentary-studio-v2
-            python3 -m documentary_v2.decisions --actor "$ACTOR" --owner "$OWNER" | tee /tmp/decisions.txt
+            python3 -m documentary_v2.decisions --actor "$ACTOR" --owner "$OWNER" "${with[@]}" | tee /tmp/decisions.txt
             git add -A data/doc_v2
-            if git diff --cached --quiet; then echo "No decision waiting."; exit 0; fi
+            if git diff --cached --quiet; then echo "No decision waiting."; answer; exit 0; fi
             git commit -q -m "review(doc-v2): record owner decision"
             if git push -q origin HEAD:documentary-studio-v2; then
+              answer || echo "The issue could not be answered; the decision is saved."
               # Approving the style sample restarts the full documentaries (they still wait for review).
               if grep -q '"video": "style-sample' /tmp/decisions.txt && grep -q '"decision": "approve"' /tmp/decisions.txt && grep -q '"result": "recorded"' /tmp/decisions.txt; then
                 gh workflow run doc-v2-daily-pipeline.yml --repo "$GITHUB_REPOSITORY" --ref documentary-studio-v2

@@ -100,6 +100,13 @@ class Decisions(unittest.TestCase):
         for n, b in (("2.json", "not json"), ("3.json", {"video": "../../x", "decision": "approve"}), ("4.json", {"video": "doc-a", "decision": "publish"}), ("5.json", {"video": "unknown", "decision": "approve"}), ("6.json", [])): self.file(n, b)
         decisions.apply_inbox(self.d, "owner", "owner"); self.assertEqual(set(self.status().values()), {"ready_for_review"}); self.assertEqual(len(self.read("refused_decisions.json")), 6); self.assertFalse(list((self.d / "decisions/inbox").glob("*")))
 
+    def test_one_issue_approves_every_ticked_video_and_only_those(self):
+        issue = lambda v, who="Owner", role="OWNER": {"number": 7, "user": {"login": who}, "author_association": role, "body": "Sent from the dashboard.\n\n```json\n" + json.dumps(v) + "\n```"}
+        run = lambda i: ((self.d / "issue.json").write_text(json.dumps(i)), decisions.main(["--data", str(self.d), "--actor", "github-actions[bot]", "--owner", "owner", "--issue", str(self.d / "issue.json")]))
+        for bad in (issue({"approve": ["doc-a"]}, "stranger", "NONE"), issue({"approve": ["doc-a"]}, "owner", "NONE"), issue({"approve": []}), {**issue({}), "body": "hello"}): run(bad)
+        self.assertEqual(self.status()["doc-a"], "ready_for_review"); run(issue({"approve": ["doc-a", "doc-b"]})); self.assertEqual(self.status(), {"doc-a": "approved", "doc-b": "approved", "doc-c": "ready_for_review"})
+        self.assertEqual(self.read("decision_log.json")[-1]["reviewer"], "Owner"); run(issue({"video": "doc-c", "decision": "reject", "note": "no"})); self.assertEqual(self.status()["doc-c"], "rejected")
+
     def test_rejected_revision_and_failed_videos_cannot_be_approved(self):
         self.m.reject("doc-a"); self.m.request_revision("doc-b", feedback="x"); rows = self.read("review_queue.json"); rows[2]["qc_passed"] = False; (self.d / "review_queue.json").write_text(json.dumps(rows))
         for i in "abc":
