@@ -49,36 +49,25 @@ def pieces(todo: list[Span]) -> list[Span]: return [(i, min(i + PIECE, b)) for a
 def overlap(todo: list[Span], a: int, b: int) -> list[Span]: return [(max(a, x), min(b, y)) for x, y in todo if x < b and y > a]
 
 
-def sew(old: Path, new: Path, todo: list[Span], first: int, frames: int, look: str, fps: int, rate: str, out: Path) -> None:
-    """Replace frames of `old` by those of `new`, which counts from the start of the documentary. `look` is what the old picture got as well."""
-    cuts, at, part = [], 0, []
-    for a, b in [(x - first, y - first) for x, y in todo]:
-        if a > at: cuts.append(("old", at, a))
-        cuts.append(("new", a, b)); at = b
-    if at < frames: cuts.append(("old", at, frames))
-    n = sum(c[0] == "old" for c in cuts); m = len(cuts) - n; graph = [f"[1:v]trim=start_frame={first}:end_frame={first + frames},setpts=PTS-STARTPTS,{look}[drawn]", "[0:v]split=" + str(n) + "".join(f"[o{i}]" for i in range(n)) if n else "", f"[drawn]split={m}" + "".join(f"[n{i}]" for i in range(m))]; i = j = 0
-    for k, (which, a, b) in enumerate(cuts):
-        src = f"[o{i}]" if which == "old" else f"[n{j}]"; i, j = i + (which == "old"), j + (which == "new")
-        graph.append(f"{src}trim=start_frame={a}:end_frame={b},setpts=PTS-STARTPTS,setsar=1[c{k}]"); part.append(f"[c{k}]")
-    graph.append("".join(part) + f"concat=n={len(part)}:v=1:a=0,fps={fps}[v]")
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(old), "-i", str(new), "-filter_complex", ";".join(g for g in graph if g), "-map", "[v]", "-map", "0:a", *X264, "-crf", "17", "-maxrate", rate, "-bufsize", "12M", "-r", str(fps), "-frames:v", str(frames), "-c:a", "copy", "-movflags", "+faststart", str(out)], check=True)
-
-
-def filmstrip(folder: Path, v: dict[str, Any], todo: list[Span], out: Path) -> None:
-    """One silent video with the new frames at their own times. The gaps are filled with black and never used."""
-    fps, at, files = v["fps"], 0, []
-    def gap(n: int) -> None:
-        f = out.with_name(f"gap_{at}.mp4"); subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", f"color=black:s={v['width']}x{v['height']}:r={fps}", "-frames:v", str(n), *X264, "-crf", "30", "-g", str(fps), "-video_track_timescale", "24000", str(f)], check=True); files.append(f)
-    for a, b in pieces(todo):
-        if a > at: gap(a - at)
-        files.append(folder / f"new_{a:06d}.mp4"); at = b
-    if at < v["frames"]: gap(v["frames"] - at)
-    listing = out.with_suffix(".txt"); listing.write_text("".join(f"file '{f.resolve()}'\n" for f in files)); subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(listing), "-c", "copy", str(out)], check=True)
+def sew(old: Path, folder: Path, todo: list[Span], first: int, frames: int, look: str, fps: int, rate: str, out: Path) -> None:
+    """Replace frames of `old`, a piece of the documentary that starts at frame `first`, by the new ones. `look` is what the old picture got as well."""
+    even = "scale=out_range=tv:out_color_matrix=bt709,format=yuv420p,setsar=1"; inputs, graph, cuts, at = ["-i", str(old)], [], [], 0      # old and new pictures may be coded differently
+    for n, (a, b) in enumerate(todo, 1):
+        x, y = max(a, first), min(b, first + frames)
+        if x >= y: continue
+        listing = folder / f"new_{a:06d}.txt"; listing.write_text("".join(f"file '{(folder / f'new_{i:06d}.mp4').resolve()}'\n" for i, _ in pieces([(a, b)]))); inputs += ["-f", "concat", "-safe", "0", "-i", str(listing)]
+        if x - first > at: cuts.append((f"o{n}", at, x - first))
+        graph.append(f"[{inputs.count('-i') - 1}:v]trim=start_frame={x - a}:end_frame={y - a},setpts=PTS-STARTPTS+{x - first}/{fps}/TB,{even},{look},setpts=PTS-STARTPTS,setsar=1[n{n}]"); cuts.append((f"n{n}", x - first, y - first)); at = y - first
+    if at < frames: cuts.append(("last", at, frames))
+    kept = [c for c in cuts if c[0][0] != "n"]
+    if kept: graph += [f"[0:v]{even},split={len(kept)}" + "".join(f"[_{n}]" for n, _, _ in kept)] + [f"[_{n}]trim=start_frame={a}:end_frame={b},setpts=PTS-STARTPTS[{n}]" for n, a, b in kept]
+    graph.append("".join(f"[{n}]" for n, _, _ in cuts) + f"concat=n={len(cuts)}:v=1:a=0,fps={fps}[v]")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", *inputs, "-filter_complex", ";".join(graph), "-map", "[v]", "-map", "0:a", *X264, "-color_range", "tv", "-colorspace", "bt709", "-crf", "17", "-maxrate", rate, "-bufsize", "12M", "-r", str(fps), "-frames:v", str(frames), "-c:a", "copy", "-movflags", "+faststart", str(out)], check=True)
 
 
 def finish(pid: str, pack: dict[str, Any], v: dict[str, Any], todo: list[Span], work: Path, now: int, version: int) -> list[str]:
     from documentary_v2 import graphics
-    tag = f"doc-v2-{pid}"; suffix = lambda n: f"_v{n}" if n > 1 else ""; film = work / "drawn.mp4"; filmstrip(work, v, todo, film); fonts = str(graphics.ASSETS).replace(":", r"\:"); done = []
+    tag = f"doc-v2-{pid}"; suffix = lambda n: f"_v{n}" if n > 1 else ""; fonts = str(graphics.ASSETS).replace(":", r"\:"); done = []
     credit = "Sources: " + ", ".join(dict.fromkeys(s["title"].split(":")[0] for s in pack["sources"][:3])); at = parts.cut_points(v); n = len(at) - 1; jobs = [("main", None)] + [(p["id"], p) for p in (parts.clip_plan(v, a, b, k, n) for k, (a, b) in enumerate(zip(at, at[1:]), 1))]
     for name, p in jobs:
         first, frames = (p["first"], p["frames"]) if p else (0, v["frames"]); here = overlap(todo, first, first + frames)
@@ -87,7 +76,7 @@ def finish(pid: str, pack: dict[str, Any], v: dict[str, Any], todo: list[Span], 
         if had != frames: raise RuntimeError(f"{name}: {had} frames, expected {frames}")
         if p: p["cues"] = [{**c, "start": c["start"] - first / v["fps"], "end": c["end"] - first / v["fps"]} for c in v["cues"] if first / v["fps"] <= c["start"] < (first + frames) / v["fps"]]
         B.write_ass(p or v, v["title"], credit, ass, **({"badge": f"Part {p['part']}/{p['parts']}"} if p else {})); look = parts.look(ass, fonts) if p else f"ass={ass}:fontsdir={fonts}"
-        sew(old, film, here, first, frames, look, v["fps"], "8M" if p else f"{min(6000, int(92 * 8192 / v['duration'] - 200))}k", new); a = M.analyse(new)
+        sew(old, work, todo, first, frames, look, v["fps"], "8M" if p else f"{min(6000, int(92 * 8192 / v['duration'] - 200))}k", new); a = M.analyse(new)
         bad = [x for x, ok in (("damaged", not a["decode_errors"]), ("length", a["frames"] == frames), ("sound length", a["av_gap"] <= .15), ("black", not a["black"]), ("frozen", not a["freeze"]), ("silence", not a["silence"])) if not ok]; print(f"[redraw] {name}: {a['frames']} frames, {a['lufs']} LUFS", bad or "passed", flush=True)
         if bad: raise RuntimeError(f"{name}: {', '.join(bad)}")
         A.upload(tag, new); A.verify_url(f"{S.RELEASE_BASE}{tag}/{new.name}", new.stat().st_size); done.append(name)
