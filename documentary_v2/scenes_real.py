@@ -142,6 +142,9 @@ def terrain(s) -> None:
     s.mesh("ground", np.stack([X, Y, V], -1).reshape(-1, 3).tolist(), quads, m, smooth=True)
     if wet: s.water(260, 260, (0, 0, 0), color=sea, amp=.012, n=120, wl=.5)
     px, py = float(d["x"]) * size, float(d["y"]) * size; j, i = min(n, max(0, round((py / size + .5) * n))), min(n, max(0, round((px / size + .5) * n))); z = max(.05, float(V[max(0, j - 2):j + 3, max(0, i - 2):i + 3].max())); pin = s.glow("pin", tuple(s.p.get("accent", (1, .62, .12))), 3.2); root = s.empty((px, py, z)); s.lathe([(.015, 0), (.05, 2.0)], pin, parent=root, seg=10); s.ball((0, 0, 2.0), .20, pin, 14, root); q = s.torus(.6, .035, pin, (0, 0, .08), 40, 6, root); s.on(lambda t, u: setattr(q, "scale", (.4 + 1.5 * ((t * .5) % 1),) * 3))
+    if s.p.get("rings"):       # the blast and its waves run out over sea and land
+        m = s.glow("ring", (1, .86, .62), 1.5)
+        for k in range(3): o = s.torus(1, .006, m, (px, py, z * .35 + .1), 72, 6); s.on(lambda t, u, o=o, k=k: setattr(o, "scale", ((r := .3 + 17 * ((t * .16 + k / 3) % 1)), r, 1 + r * .5)))
     if s.p.get("label"): s.label(s.p["label"], (px, py, z + (6.2 if s.p.get("plume") else 2.9)), 1.0, (255, 246, 228), appear=.10)
     if s.p.get("plume"): s.smoke((px, py, z - .1), 22, .62, .9, (.20, .18, .17))
     T = (px, py, z + .8)

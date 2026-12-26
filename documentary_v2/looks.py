@@ -29,6 +29,7 @@ LIMIT = .12              # share of a film that may look like an earlier film
 PALETTES = [             # name, shadow, middle, light of toned pictures, tint of the whole film, sky of the landscape
     ("ember", "#1a0508", "#c2512b", "#ffe9c4", (1.05, .98, .92), "dusk"), ("lagoon", "#03141c", "#2a8a93", "#f3f6dd", (.94, 1.01, 1.06), "day"), ("violet", "#0e0820", "#8a5bb8", "#ffe6d6", (1.02, .96, 1.07), "dawn"), ("moss", "#071108", "#6d8f3c", "#fbf3cf", (.98, 1.05, .93), "gold"),
     ("cobalt", "#040a22", "#3e6fc4", "#fff0d8", (.94, .99, 1.09), "dawn"), ("saffron", "#1b0d02", "#d8922b", "#fff5da", (1.07, 1.01, .88), "gold"), ("rose", "#1c0713", "#c65a7c", "#ffeadf", (1.06, .96, 1.0), "dusk"), ("silver", "#0b0f14", "#7d93a3", "#fbfaf2", (.98, 1.0, 1.04), "day")]
+FITTING = {"embers": ("ember", "saffron", "rose", "violet"), "snow": ("cobalt", "silver", "lagoon", "violet"), "spray": ("lagoon", "cobalt", "silver", "rose"), "stars": ("violet", "cobalt", "rose", "ember"), "dust": ("saffron", "moss", "rose", "ember")}      # colours that suit what is in the air
 WAYS = [("pic_table", "pic_tiles"), ("pic_hall", "pic_wall"), ("pic_tiles", "pic_hall"), ("pic_wall", "pic_table"), ("pic_hall", "pic_table"), ("pic_wall", "pic_tiles")]
 MOODS = [("embers", r"volcan|erupt|fire\b|burn|lava|explo|bomb|furnace"), ("snow", r"antarc|arctic|polar|\bice\b|snow|glaci|himalay|frozen"), ("stars", r"black hole|galax|planet|\bstars?\b|space|universe|telescope|asteroid|comet"), ("spray", r"\bships?\b|sail|shipwreck|voyage|captain|harbour"), ("dust", r"desert|ancient|ruin|excavat|tomb|pyramid|archaeolog")]
 
@@ -102,7 +103,7 @@ def sequence(own: list[dict[str, Any]], place: dict[str, Any] | None, n: int, le
 def dress(pack: dict[str, Any], bundle: Path, remembered: list[dict[str, Any]], pid: str, collect: Any = None, tries: int = 1) -> tuple[dict[str, Any], dict[str, Any]]:
     """The same script with a look of its own. Returns the pack for this film and what has to be remembered about it."""
     out = copy.deepcopy(pack); rng = random.Random(int(hashlib.sha1(pid.encode()).hexdigest()[:8], 16)); past = [r for r in remembered if r["pid"] != pid]; near = past[-REST:]; sections = out["chapters"] + out["shorts"]; texts = told(sections); everything = " ".join(texts); subject = pack.get("subject") or pack["title_en"]; folder = bundle / "look"; folder.mkdir(parents=True, exist_ok=True)
-    pal = least_used(PALETTES, [p[0] for p in PALETTES], [r.get("palette", "") for r in past], rng); ways = least_used(WAYS, ["+".join(w) for w in WAYS], [r.get("ways", "") for r in past], rng); mood = mood_of(everything); mid = tuple(int(pal[2][i:i + 2], 16) / 255 for i in (1, 3, 5)); tones = (pal[1], pal[3], pal[2])
+    mood = mood_of(everything); suits = [p for p in PALETTES if p[0] in FITTING[mood]]; pal = least_used(suits, [p[0] for p in suits], [r.get("palette", "") for r in past], rng); ways = least_used(WAYS, ["+".join(w) for w in WAYS], [r.get("ways", "") for r in past], rng); mid = tuple(int(pal[2][i:i + 2], 16) / 255 for i in (1, 3, 5)); tones = (pal[1], pal[3], "#" + "".join(f"{round((.62 * c + .38 * w) * 255):02x}" for c, w in zip(mid, (.60, .50, .40))))      # old prints: warm, with a touch of the film's colour
     find = lambda: (collect or imagery.collect)(subject, pages_of(pack), texts, folder, tones, {t for r in past for t in r.get("pictures", [])}, tuple(k for k in pack.get("keywords", []) if not re.search(r"documentary|urdu|hindi|history$", k, re.I))[:5])
     pics: list[dict[str, Any]] = []
     for attempt in range(tries):         # a busy Wikimedia is asked again later: a film without its own pictures is the exception
@@ -112,10 +113,11 @@ def dress(pack: dict[str, Any], bundle: Path, remembered: list[dict[str, Any]], 
         if len(pics) >= ENOUGH: break
     lands = ground(pack, folder, everything); seen = {s for r in near for s in r.get("scenes", [])}; room = 2 * sum(bool(p["detail"]) for p in pics) + sum(not p["detail"] for p in pics); total = len(out["chapters"]) * SHOTS["main"]; spare = max(2, total - room) if pics else total; counted: dict[str, int] = {}; turns = [rng.randrange(4), rng.randrange(4)]; landed = 0
     print(f"[look] {len(pics)} pictures of {subject}, {len(lands)} landscapes, colours {pal[0]}, shown as {' and '.join(ways)}, air {mood}")
+    loud = [bool(re.search(r"tsunami|\bwaves?\b|sound|heard|blast|earthquake|shock", t, re.I)) and mood == "embers" for t in texts]
     def earth(i: int) -> dict[str, Any] | None:
         nonlocal landed
         if not lands: return None
-        g = lands[(i + 1) % len(lands)]; cam = (turns[0] + landed) % 4; landed += 1; return {"scene": "terrain", "cam": cam, "weight": 1.0, "params": {**g, "sky": (pal[5], "gold", "day", "dusk")[landed % 4 if landed > 1 else 0], "accent": [min(1.0, c * 1.25) for c in mid], **({"label": ""} if landed > 3 else {})}}
+        g = lands[(i + 1) % len(lands)]; cam = (turns[0] + landed) % 4; landed += 1; return {"scene": "terrain", "cam": cam, "weight": 1.0, "params": {**g, "sky": (pal[5], "gold", "day", "dusk")[landed % 4 if landed > 1 else 0], "rings": loud[i], "accent": [min(1.0, c * 1.25) for c in mid], **({"label": ""} if landed > 3 else {})}}
     needs, plans = [], []
     for c, sec in enumerate(sections):
         main = c < len(out["chapters"]); n = SHOTS["main" if main else "short"]
@@ -125,7 +127,7 @@ def dress(pack: dict[str, Any], bundle: Path, remembered: list[dict[str, Any]], 
             data = s["scene"] in packs.DATA_SCENES; k = s["scene"] if not data else s["scene"] + json.dumps(s.get("params"), sort_keys=True)[:80]
             if counted.get(k, 0) >= (1 if pics or lands else 3) or (not data and (s["scene"] in seen or spare <= 0)): continue
             counted[k] = counted.get(k, 0) + 1; spare -= 0 if data else 1; own.append(s)
-        row = sequence(own[:n - 1], earth(c) if (c in (1, 4) if main else True) else None, n, c == 0 or not main); plans.append(row); needs += [(c, j) for j, x in enumerate(row) if x is None]
+        row = sequence(own[:n - 1], earth(c) if (c in ((1, 3, 4) if len(lands) > 1 else (1, 4)) if main else True) else None, n, c == 0 or not main); plans.append(row); needs += [(c, j) for j, x in enumerate(row) if x is None]
     best = sorted((p for p in pics if p["ratio"] >= 1.1 and imagery.stems(subject) & set(p["words"])), key=lambda p: -p["strike"]) or pics; chapters = len(out["chapters"]); opening = {(c, 0): best[k % len(best)] for k, c in enumerate([0, *range(chapters, len(sections))]) if best}      # the first second decides whether people stay: the strongest picture of the subject, another one for every video
     given = {(0, 0): (opening[0, 0], False)} if opening else {}; given |= assign([x for x in needs if x[0] < chapters and x not in given], texts, pics, start=given); shorts = [x for x in needs if x[0] >= len(out["chapters"])]
     for c in sorted({x[0] for x in shorts}):
