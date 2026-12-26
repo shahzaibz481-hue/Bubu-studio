@@ -1,11 +1,14 @@
 name: Documentary Studio V2 — Daily start
-# GitHub runs timers only from the main branch, so this file is just the clock.
+# GitHub runs timers and reads new issues only from the main branch, so this file is the clock and the doorbell:
+# a decision sent from the dashboard arrives as an issue, and this hands its number to the documentary branch.
 # All production code lives on documentary-studio-v2. Nothing here renders or publishes.
 on:
   schedule:
     - cron: "0 13 * * *"    # 6:00 PM in Pakistan
     - cron: "40 14 * * *"   # second chance if GitHub skipped the first; never makes a second documentary
     - cron: "20 1-22/3 * * *"   # every three hours: the caretaker looks for anything that stopped
+  issues:
+    types: [opened]
   workflow_dispatch:
     inputs:
       check_only:
@@ -13,11 +16,18 @@ on:
         type: boolean
         default: false
 concurrency:
-  group: doc-v2-clock-${{ github.event.schedule || 'manual' }}
+  group: doc-v2-clock-${{ github.event.schedule || github.event.issue.number || 'manual' }}
   cancel-in-progress: false
 permissions:
   actions: write
 jobs:
+  decision:
+    if: github.event_name == 'issues' && startsWith(github.event.issue.title, '[Documentary]') && github.event.issue.author_association == 'OWNER'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: gh workflow run doc-v2-decisions.yml --repo "$GITHUB_REPOSITORY" --ref documentary-studio-v2 -f issue="$N"
+        env: { GH_TOKEN: "${{ github.token }}", N: "${{ github.event.issue.number }}" }
   care:
     if: github.event.schedule == '20 1-22/3 * * *'
     runs-on: ubuntu-latest
@@ -26,7 +36,7 @@ jobs:
       - run: gh workflow run doc-v2-caretaker.yml --repo "$GITHUB_REPOSITORY" --ref documentary-studio-v2
         env: { GH_TOKEN: "${{ github.token }}" }
   start:
-    if: github.event.schedule != '20 1-22/3 * * *'
+    if: github.event_name != 'issues' && github.event.schedule != '20 1-22/3 * * *'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     env:
