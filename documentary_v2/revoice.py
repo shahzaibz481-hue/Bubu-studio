@@ -23,14 +23,21 @@ def spoken_at(srt: str) -> list[tuple[float, float]]:
     return [(sec(a), sec(b)) for a, b in re.findall(r"(\d\d:\d\d:\d\d,\d{3}) --> (\d\d:\d\d:\d\d,\d{3})", srt)]
 
 
-def fit(text: str, wav: Path, seconds: float) -> dict[str, Any]:
+def fit(text: str, wav: Path, seconds: float, how: dict[str, Any]) -> dict[str, Any]:
     """Speak a line so that it lasts exactly as long as before: first by the voice's own pace, the rest by a tiny stretch."""
-    k = voice.say(text, wav); rate = round((k["duration"] / seconds - 1) * 100)
-    if abs(rate) > 1: k = voice.say(text, wav, rate=max(-14, min(18, rate)))
+    k = voice.say(text, wav, **how); rate = round((k["duration"] / seconds - 1) * 100)
+    if abs(rate) > 1: k = voice.say(text, wav, rate=max(-14, min(18, rate)), **how)
     pace = k["duration"] / seconds
     if not .85 < pace < 1.18: raise RuntimeError(f"The new voice does not fit the old picture ({pace:.2f}): {text}")
     tmp = wav.with_suffix(".fit.wav"); subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(wav), "-af", f"atempo={pace:.5f},apad", "-t", f"{seconds:.4f}", "-ar", "48000", "-ac", "1", str(tmp)], check=True); tmp.replace(wav)
     return {**k, "duration": seconds, "marks": []}
+
+
+def pauses(sections: list[dict[str, Any]], clips: list[list[dict[str, Any]]], gaps: list[float]) -> list[list[dict[str, Any]]]:
+    """Give every line the silence that followed it in the finished film."""
+    out, k = [], iter([*gaps, min(gaps)])
+    for i, c in enumerate(clips): out.append([{**x, "pause": next(k) - min(gaps) - (B.CHAPTER_GAP if j == len(c) - 1 and i < len(clips) - 1 else 0)} for j, x in enumerate(c)])
+    return out
 
 
 def build(pid: str, pack: dict[str, Any], work: Path, version: int) -> list[dict[str, Any]]:
@@ -44,8 +51,8 @@ def build(pid: str, pack: dict[str, Any], work: Path, version: int) -> list[dict
     for name, mode, sections in jobs:
         srt = (Path(A.SUBS) / pid / f"{name}_subtitles_ur.srt").read_text(encoding="utf-8"); at = spoken_at(srt); out = work / "out" / name; audio = work / "bundle" / "audio" / name; audio.mkdir(parents=True, exist_ok=True); out.mkdir(parents=True, exist_ok=True)
         if len(at) != sum(len(c["lines"]) for c in sections): raise RuntimeError(f"{name}: the script and the subtitles do not have the same lines")
-        k = iter(at); clips = [[fit(x["ur"], audio / f"{i:02d}_{j:02d}.wav", (t := next(k))[1] - t[0]) for j, x in enumerate(c["lines"])] for i, c in enumerate(sections)]
-        gaps = [b[0] - a[1] for a, b in zip(at, at[1:])]; v = B.layout(sections, mode, {"clips": clips, "gap": min(gaps) - B.GAP[mode], "rate": 0}); v.update(id=name, title=pack["title_en"] if mode == "main" else sections[0]["title_en"])
+        k = iter(at); clips = [[fit(x["ur"], audio / f"{i:02d}_{j:02d}.wav", (t := next(k))[1] - t[0], {a: b for a, b in B.tone(x["ur"], j == 0, j == len(c["lines"]) - 1, who[j]).items() if a != "pace"}) for who in [B.speakers(c["lines"])] for j, x in enumerate(c["lines"])] for i, c in enumerate(sections)]
+        gaps = [b[0] - a[1] for a, b in zip(at, at[1:])]; v = B.layout(sections, mode, {"clips": pauses(sections, clips, gaps), "gap": min(gaps) - B.GAP[mode], "rate": 0}); v.update(id=name, title=pack["title_en"] if mode == "main" else sections[0]["title_en"])
         for x, (s, e) in zip(v["lines"], at):
             if abs(x["start"] - s) > .06: raise RuntimeError(f"{name}: timing could not be restored ({x['start']:.2f} and {s:.2f})")
             x["start"], x["end"] = s, e

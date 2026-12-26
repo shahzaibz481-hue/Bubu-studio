@@ -17,22 +17,39 @@ WIDTH = {"main": 1500, "short": 880, "clip": 940, "sample": 1500}
 SIZE = {"main": 54, "short": 66, "clip": 58, "sample": 54}
 
 
-def tone(text: str, first: bool, last: bool) -> dict[str, int]:
-    """How a storyteller would say this line: short lines and endings slower and lower, questions a little higher."""
-    pace, pitch = 0, 0
-    if text.rstrip().endswith("؟"): pitch = 3
-    elif last: pace, pitch = -5, -3
-    if len(text.split()) <= 7: pace -= 4
-    elif not first and not last: pace += 2
+ASKS = "ur-PK-UzmaNeural"      # the second voice: a curious listener who asks what everybody is thinking
+PAUSE = {"main": (.40, .30), "sample": (.40, .30), "short": (.16, .12)}   # silence added after a question, and before the last line of a chapter
+
+
+def is_question(text: str) -> bool: return all(x.rstrip().endswith("؟") for x in sentences(text)) and len(text.split()) <= 14
+
+
+def speakers(lines: list[dict[str, Any]]) -> list[str]:
+    """Who says each line. Like a radio play: once in a chapter the listener asks and the narrator answers. Nobody's words are made up."""
+    who = ["narrator"] * len(lines)
+    for j in range(1, len(lines) - 1):
+        if is_question(lines[j]["ur"]): who[j] = "listener"; break
+    return who
+
+
+def tone(text: str, first: bool, last: bool, who: str = "narrator") -> dict[str, Any]:
+    """How a storyteller would say this line: deep and unhurried; short lines and endings slower still, questions a little higher."""
+    if who == "listener": return {"pace": 0, "pitch": 0, "voice": ASKS}
+    pace, pitch = -3, -8
+    if text.rstrip().endswith("؟"): pitch = -4
+    elif last: pace, pitch = -7, -11
+    if len(text.split()) <= 7: pace -= 3
+    elif not first and not last: pace += 3
     return {"pace": pace, "pitch": pitch}
 
 
 def narrate(sections: list[dict[str, Any]], mode: str, folder: Path, say: Callable[..., dict[str, Any]]) -> dict[str, Any]:
     """Speak every line; if the film would miss its length rule, re-speak at a slightly different pace."""
     folder.mkdir(parents=True, exist_ok=True); rate = 0
-    n = sum(len(c["lines"]) for c in sections); pauses = LEAD[mode] + TAIL[mode] + n * GAP[mode] + (len(sections) - 1) * CHAPTER_GAP
+    rest = [[PAUSE[mode][0] * x["ur"].rstrip().endswith("؟") + PAUSE[mode][1] * (j == len(c["lines"]) - 2) if j < len(c["lines"]) - 1 else 0.0 for j, x in enumerate(c["lines"])] for c in sections]; roles = [speakers(c["lines"]) for c in sections]
+    n = sum(len(c["lines"]) for c in sections); pauses = LEAD[mode] + TAIL[mode] + n * GAP[mode] + (len(sections) - 1) * CHAPTER_GAP + sum(map(sum, rest))
     for attempt in range(4):
-        clips = [[say(x["ur"], folder / f"{i:02d}_{j:02d}.wav", rate=rate + (k := tone(x["ur"], j == 0, j == len(c["lines"]) - 1))["pace"], pitch=k["pitch"]) for j, x in enumerate(c["lines"])] for i, c in enumerate(sections)]
+        clips = [[{**say(x["ur"], folder / f"{i:02d}_{j:02d}.wav", rate=rate + (k := tone(x["ur"], j == 0, j == len(c["lines"]) - 1, roles[i][j])).pop("pace"), **k), "pause": rest[i][j]} for j, x in enumerate(c["lines"])] for i, c in enumerate(sections)]
         speech = sum(k["duration"] for c in clips for k in c); total = speech + pauses; lo, hi, aim = SAFE[mode]
         if lo <= total <= hi: return {"clips": clips, "rate": rate, "total": total, "gap": 0.0}
         if rate == -10 and (extra := (lo + .5 - total) / n) <= .35 and total < lo: return {"clips": clips, "rate": rate, "total": lo + .5, "gap": extra}   # breathe a little longer between sentences
@@ -94,7 +111,7 @@ def layout(sections: list[dict[str, Any]], mode: str, voice: dict[str, Any], see
     for i, (c, clips) in enumerate(zip(sections, voice["clips"])):
         starts.append(0.0 if i == 0 else t - CHAPTER_GAP * .55)
         for j, (x, k) in enumerate(zip(c["lines"], clips)):
-            lines.append({"start": t, "end": t + k["duration"], "wav": f"{i:02d}_{j:02d}.wav", "marks": k.get("marks") or [], **x}); cues += cue_times(x[CAPTION], t, k, mode, x["ur"]); t += k["duration"] + gap
+            lines.append({"start": t, "end": t + k["duration"], "wav": f"{i:02d}_{j:02d}.wav", "marks": k.get("marks") or [], **x}); cues += cue_times(x[CAPTION], t, k, mode, x["ur"]); t += k["duration"] + gap + k.get("pause", 0)
         t += CHAPTER_GAP if i < len(sections) - 1 else 0
     frames = math.ceil((t - gap + TAIL[mode]) * S.FPS); w, h = map(int, S.RESOLUTION[mode].split("x")); shots: list[dict[str, Any]] = []
     for i, c in enumerate(sections):
