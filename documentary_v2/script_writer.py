@@ -14,7 +14,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
-from documentary_v2 import knowledge, packs, research as R
+from documentary_v2 import knowledge, packs, research as R, urdu_numbers
 from documentary_v2.episode_planner import plan_documentary_episodes
 from documentary_v2.topic_engine import TopicCandidate, evaluate_candidate, load_topic_history, normalize_title
 
@@ -96,18 +96,17 @@ def line_faults(lines: list[dict[str, str]], allowed: set[str]) -> list[str]:
     out = []
     for i, x in enumerate(lines, 1):
         if not packs.spoken_urdu(x["ur"]): out.append(f"line {i}: ur must be Urdu in Urdu script with only some English words")
-        if re.search(r"\d", x["ur"]): out.append(f"line {i}: write numbers in Urdu words in ur")
         if not packs.HINDI.search(x["hi"]) or packs.URDU.search(x["hi"]): out.append(f"line {i}: hi must be only Devanagari")
-        extra = {n for n in R.numbers(x["en"]) if n not in allowed}
+        extra = {n for n in R.numbers(x["en"]) | R.numbers(x["ur"].translate(urdu_numbers.ASCII)) if n not in allowed}
         if extra: out.append(f"line {i}: the number {', '.join(sorted(extra))} is not in the facts")
         if len(x["ur"].split()) > 30: out.append(f"line {i}: too long, split it")
     return out
 
 
-def checked(w: Any, lines: list[dict[str, str]], facts: list[dict[str, Any]]) -> list[int]:
-    """Second reading by the model as a strict fact checker; returns the numbers of unsupported lines."""
+def checked(w: Any, lines: list[dict[str, str]], facts: list[dict[str, Any]]) -> dict[int, str]:
+    """Second reading by the model as a strict fact checker; returns the unsupported lines and what is wrong with them."""
     r = w.json("You are a strict fact checker. For every script line decide: ok = true only if each factual statement in it is supported by the facts, the Urdu and the English say the same thing, and nothing is exaggerated. Questions, greetings and plain reflections without a new factual claim are ok.\nFACTS:\n" + show(facts) + "\nLINES:\n" + "\n".join(f"{i}. UR: {x['ur']} | EN: {x['en']}" for i, x in enumerate(lines, 1)), obj(lines=arr(obj(line={"type": "integer"}, ok={"type": "boolean"}, why=STR), len(lines), len(lines))), temperature=0, max_tokens=900)["lines"]
-    return [x["line"] for x in r if not x["ok"] and 1 <= x["line"] <= len(lines)]
+    return {x["line"]: str(x["why"]).strip()[:160] for x in r if not x["ok"] and 1 <= x["line"] <= len(lines)}
 
 
 def write_lines(w: Any, task: str, facts: list[dict[str, Any]], lo: int, hi: int, n: tuple[int, int]) -> list[dict[str, str]]:
@@ -115,15 +114,25 @@ def write_lines(w: Any, task: str, facts: list[dict[str, Any]], lo: int, hi: int
     allowed = set().union(*(R.numbers(f["claim"] + " " + f["quote"]) for f in facts)); base = f"{STYLE}\nUse ONLY these facts, invent nothing, do not add numbers, names or causes that are not here:\n{show(facts)}\n\n{task}\nLength: {lo} to {hi} Urdu words in total, in {n[0]} to {n[1]} lines."; note = ""; best: list[dict[str, str]] = []
     for attempt in range(4):
         got = w.json(base + note, obj(lines=arr(LINE, *n)), temperature=.55 + .1 * attempt, max_tokens=1900)["lines"]; faults = line_faults(got, allowed)
-        if not faults and (wrong := checked(w, got, facts)): faults = [f"line {i}: not supported by the facts, or Urdu and English differ" for i in wrong]
+        got = [{**x, "ur": urdu_numbers.spoken(x["ur"])} for x in got]
+        if not faults and (wrong := checked(w, got, facts)): faults = [f"line {i}: not supported by the facts, or Urdu and English differ ({why})" for i, why in wrong.items()]
         bad = {int(re.search(r"\d+", f).group()) for f in faults}; good = [x for i, x in enumerate(got, 1) if i not in bad]
         if packs.words(good) > packs.words(best): best = good
         count = packs.words(got)
-        if not faults and lo * .92 <= count <= hi * 1.12: return got
+        if not faults and lo * .92 <= count <= hi * 1.12: log("written:", " ".join(x["ur"] for x in got)); return got
         if not lo * .92 <= count <= hi * 1.12: faults.append(f"it had {count} Urdu words, it must have {lo} to {hi}")
-        log("rewrite:", "; ".join(faults)[:240]); note = "\n\nYour last version was refused: " + "; ".join(faults) + "\nLast version:\n" + json.dumps(got, ensure_ascii=False)[:2600]
-    if packs.words(best) >= lo * .8: return best
+        log("rewrite:", "; ".join(faults)[:900]); note = "\n\nYour last version was refused: " + "; ".join(faults) + "\nLast version:\n" + json.dumps(got, ensure_ascii=False)[:2600]
+    if packs.words(best) >= lo * (.8 if lo > 90 else .68): return best      # every line in it passed; `build` makes up for a short chapter
     raise ValueError("no version of this part passed the fact check")
+
+
+def write_part(w: Any, task: str, use: list[dict[str, Any]], facts: list[dict[str, Any]], lo: int, hi: int, n: tuple[int, int]) -> tuple[list[dict[str, str]], list[dict[str, Any]]]:
+    """The narration and the facts behind it. Two or three facts can be too little to say, so a refused part gets its neighbours too:
+    one hard chapter must not throw away two hours of research."""
+    try: return write_lines(w, task, use, lo, hi, n), use
+    except ValueError: log("once more, with more facts to tell")
+    at = use[0]["id"]; more = sorted((f for f in facts if f not in use), key=lambda f: abs(f["id"] - at))[:max(3, 7 - len(use))]; use = use + more
+    return write_lines(w, task + " Say each fact plainly, close to its wording.", use, lo, hi, n), use
 
 
 # ------------------------------------------------------------------ 3D scene plan
@@ -170,13 +179,15 @@ def build(w: Any, slug: str, art: dict[str, Any], second: list[dict[str, str]], 
     chapters = []; said = ""
     for k, (c, idx) in enumerate(zip(plan["chapters"], chosen)):
         use = [by[i] for i in idx] or facts[:3]; log(f"chapter {k + 1}: {len(use)} facts")
-        lines = write_lines(w, f"Film: {plan['title_en']}. Write chapter {k + 1} of 7: {ARC[k]}." + (f" The previous chapter ended with: {said}" if said else " Start with a strong first sentence; no greeting.") + " Do not repeat the previous chapter.", use, 70, 82, (4, 7)); said = lines[-1]["ur"]
+        owed = min(12, max(0, 70 * k - sum(packs.words(x["lines"]) for x in chapters)))      # words the chapters so far fell short by
+        lines, use = write_part(w, f"Film: {plan['title_en']}. Write chapter {k + 1} of 7: {ARC[k]}." + (f" The previous chapter ended with: {said}" if said else " Start with a strong first sentence; no greeting.") + " Do not repeat the previous chapter.", use, facts, 70 + owed, 82 + owed, (4, 7)); said = lines[-1]["ur"]
         chapters.append({"key": f"c{k + 1}", "title_en": c["title_en"], "lines": lines, "sources": sorted({s for f in use for s in f["sources"]})})
     ideas = w.json(f"Plan 2 different vertical Shorts from this film. Each has one single idea, its own hook and 2 to 4 fact numbers. title_en: 4 to 9 English words that make people curious and are true.\nFACTS:\n{show(facts)}", obj(shorts=arr(obj(title_en=STR, facts=arr({"type": "integer"}, 2, 4)), 2, 2)), temperature=.5, max_tokens=700)["shorts"]; shorts = []
     for k, s in enumerate(ideas):
         use = [by[i] for i in dict.fromkeys(s["facts"]) if i in by] or facts[k:k + 3]; log(f"short {k + 1}: {s['title_en']}")
-        lines = write_lines(w, f"Write the narration of a 35 second Short called '{s['title_en']}' about {art['title']}. The first sentence must stop people from scrolling. Name the subject early. End with a question or a strong last thought.", use, 95, 112, (6, 9))
+        lines, use = write_part(w, f"Write the narration of a 35 second Short called '{s['title_en']}' about {art['title']}. The first sentence must stop people from scrolling. Name the subject early. End with a question or a strong last thought.", use, facts, 95, 112, (6, 9))
         shorts.append({"slug": re.sub(r"[^a-z0-9]+", "-", s["title_en"].lower()).strip("-")[:50] or f"short-{k + 1}", "title_en": s["title_en"], "lines": lines, "sources": sorted({x for f in use for x in f["sources"]})})
+    if (total := sum(packs.words(c["lines"]) for c in chapters)) < 445: raise ValueError(f"only {total} words, too short for three minutes")
     data = data_shots(art, w, facts)
     if not data: raise ValueError("no map, timeline or chart can be built from verified data")
     looks = scene_plan(w, slug, [(" ".join(x["en"] for x in c["lines"]), 3) for c in chapters + shorts]); used: dict[str, int] = {}; menu = list(FIT.get(slug, tuple(SCENES)))

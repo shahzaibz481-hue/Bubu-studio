@@ -6959,16 +6959,14 @@
         "about": "Video-sharing platform",
         "kind": "Video game companies of Japan",
         "readers": 1000195,
-        "languages": 213,
-        "refused": "2026-12-26"
+        "languages": 213
       },
       {
         "title": "Google",
         "about": "American multinational technology company",
         "kind": "Multinational companies headquartered in the United States",
         "readers": 582758,
-        "languages": 187,
-        "refused": "2026-12-26"
+        "languages": 187
       },
       {
         "title": "Berkshire Hathaway",
@@ -6982,8 +6980,7 @@
         "about": "American multinational technology conglomerate",
         "kind": "Companies based in Seattle",
         "readers": 154142,
-        "languages": 116,
-        "refused": "2026-12-26"
+        "languages": 116
       },
       {
         "title": "Lockheed Martin F-35 Lightning II",

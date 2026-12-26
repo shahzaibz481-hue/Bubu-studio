@@ -135,6 +135,21 @@ class Writer(unittest.TestCase):
     def test_narration_with_unknown_numbers_or_wrong_script_is_refused(self):
         good = {"ur": "یہ مینار بہت بلند ہے۔", "en": "It is 330 metres tall.", "hi": "यह मीनार ऊँची है।"}; self.assertEqual(W.line_faults([good], {"330"}), []); self.assertTrue(W.line_faults([{**good, "en": "It is 500 metres tall."}], {"330"})); self.assertTrue(W.line_faults([{**good, "ur": "This tower is very old"}], {"330"})); self.assertTrue(W.line_faults([{**good, "hi": "It"}], {"330"}))
 
+    def test_digits_become_spoken_urdu(self):
+        from documentary_v2.urdu_numbers import WORDS, spoken
+        self.assertEqual(len(set(WORDS)), 100)
+        for a, b in {"1995 میں": "انیس سو پچانوے میں", "2005 میں": "دو ہزار پانچ میں", "$1.65 billion میں": "ایک پوائنٹ چھ پانچ billion ڈالر میں", "18,000 لوگ": "اٹھارہ ہزار لوگ", "90% لوگ": "نوے فیصد لوگ", "10-12 سال": "دس سے بارہ سال", "Apollo-11 نے": "Apollo گیارہ نے", "20ویں صدی": "بیسویں صدی", "۱۹۰۰ میں": "انیس سو میں", "3400000 لوگ": "چونتیس لاکھ لوگ", "0.5 meter": "صفر پوائنٹ پانچ meter"}.items(): self.assertEqual(spoken(a), b)
+        self.assertTrue(W.line_faults([{"ur": "یہ 1995 میں بنا۔", "en": "It was built then.", "hi": "यह तब बना।"}], {"1994"}), "a wrong year in the Urdu is caught")
+
+    def test_a_refused_chapter_is_tried_again_with_more_facts(self):
+        facts = [{"id": i, "claim": f"Fact {i}"} for i in range(1, 12)]; seen = []
+        def lines(w, task, use, *a):
+            seen.append(len(use))
+            if len(seen) == 1: raise ValueError("no")
+            return ["ok"]
+        with patch.object(W, "write_lines", side_effect=lines): got, use = W.write_part(None, "t", facts[4:6], facts, 70, 82, (4, 7))
+        self.assertEqual((got, seen, len(use)), (["ok"], [2, 7], 7))
+
     def test_whole_pack_from_verified_facts(self):
         line = lambda n: {"ur": " ".join(["یہ", "شہر", "دریا", "کے", "کنارے", "بہت", "پرانا", "ہے"] * 9)[:0] + " ".join(f"{'اآبپتٹجچحخدڈرزسشصطعغفقکگلمنوہی'[(n * 7 + i * 3) % 30]}{'ابتجدرسلمن'[(n + i * i) % 10]}ا" for i in range(16)), "en": "The city is very old.", "hi": "यह शहर बहुत पुराना है।"}
         class Fake:
