@@ -805,7 +805,7 @@ class Animal:
 OUTDOOR = ("meadow", "park", "night", "beach", "rain", "snow", "street", "garden", "jungle", "party_outdoor")
 
 
-TILES = {"#7FD0E8": "#FFC9DF"}  # 23 Dec: bathroom floor: aqua and pink tiles
+TILES = {"#7FD0E8": "#FFA6CA"}  # 23 Dec: bathroom floor: aqua and pink tiles (26 Dec: a deeper pink; the room was the palest set)
 FLOOR2 = {"#C98E55": "#DDA66C", "#C79A6A": "#D9AE78", "#CDB79A": "#DCC6A8", "#C9A27A": "#D8B38A", "#D9A066": "#E8B87E", "#D6B48A": "#E2C29A"}
 
 
@@ -1746,7 +1746,7 @@ class Sets:
         self.ground(n + "_floor", floor, 40, color2=FLOOR2.get(floor), planks=floor in FLOOR2)  # Dec 13: wooden planks
         WALLS = {"#F3E2C7": ("#B9E98A", "#CDF2A2", "#FF7A59"), "#FFF3DC": ("#FFD95E", "#FFCB3D", "#FF8A3D"),  # living (26 Dec: fresh leaf green and a coral lower wall; it was peach like the kitchen, one warm orange room after another), kitchen (25 Dec: sunny yellow; the pale mint was the least colourful room)
                  "#E7F0D9": ("#FFE9A8", "#FFDF8A", "#4FB3A5"),  # school (16 Dec: sunny yellow and teal)
-                 "#D8F3FF": ("#A9ECF2", "#92E2EC", "#2FA7C4"),  # bathroom (21 Dec: aqua; it was a pale grey-blue)
+                 "#D8F3FF": ("#86E2EE", "#6FD8E8", "#1E98C6"),  # bathroom (21 Dec: aqua; it was a pale grey-blue. 26 Dec: a deeper aqua, the palest set of all)
                  "#FFD6E8": ("#FFC0DA", "#FFA9CB", "#E0569A"), "#DCEBFF": ("#C7AEFF", "#B596FF", "#7B52D6")}  # party, bedroom (Dec 10: richer still; Dec 14: bedroom lilac, the pale blue looked grey in the warm room light)
         base, stripe, dado = WALLS.get(wall, (wall, wall, "#C98B52"))
         bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 3.2, 8), rotation=(math.pi / 2, 0, 0))
