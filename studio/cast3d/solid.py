@@ -353,6 +353,9 @@ def _build(key):
         add("hips", v, f, "F", tex="jeansfront", uv=apose_uv(V, v))
     v, f = loft(1 - np.linspace(.32, .40, 6), np.zeros(6), np.array((.034, .038, .042, .042, .042, .042)), np.full(6, .0), np.full(6, .040), n=32, p=2)
     add("neck", v, f, "F")
+    if key == "mama":  # 26 Dec: the hood lying round his neck, as in the official picture
+        v, f, uv = hood()
+        add("hood", v, f, "F", tex="hood", uv=uv)
     if key == "munna":
         fy = np.linspace(.545, .812, 36)
         wd = V.width(V.card, fy); d = V.depth(np.clip(fy, .56, .833))
@@ -484,6 +487,62 @@ def cheeks(key, img):
         z = np.broadcast_to(z, fill.shape[:2] + (1,))
         out = out * (1 - z) + fill * z
     return np.concatenate([out, whole[len(img):, :, :3]])
+
+
+def hood(n=48, m=16):
+    """26 Dec: the boy's hood, fallen back and lying round his neck (the official picture shows a thick blue roll from the
+    shoulders round the back of the neck, under the jaw; ours had only the hoodie's thin front edge, so the neck stood
+    bare like a stalk). A soft tube along a U round the neck, open in front where the zip and the shirt are; its ends
+    get thin and sink into the hoodie's front. -> vertices, faces, uv (u along the hood, v round the tube: 0 inside)."""
+    s = np.linspace(-1, 1, n)
+    ph = np.radians(142) * s                      # 0 = behind the neck
+    cy, ax, ay = .036, .082, .068
+    end = _step(.55, 1.0, np.abs(s))              # the two front ends
+    cx_, cy_ = ax * np.sin(ph), cy + ay * np.cos(ph)
+    cz = (1 - .346) + .016 * np.cos(ph / 2) ** 4 - .012 * end   # it stands up behind the neck, the ends lower
+    rh = .028 * (1 - .50 * end)                   # thickness outward
+    rv = .024 * (1 - .40 * end)                   # thickness up and down
+    out = np.stack([np.sin(ph) * ay, np.cos(ph) * ax, np.zeros(n)], 1)
+    out /= np.linalg.norm(out, axis=1)[:, None]
+    th = np.linspace(0, 2 * np.pi, m, endpoint=False)
+    V_, U_ = [], []
+    for i in range(n):
+        c = np.array([cx_[i], cy_[i], cz[i]])
+        for t in th:
+            # a flat-bottomed roll: it rests on the shoulders
+            sv = np.sin(t); sv = sv if sv > 0 else .45 * sv
+            V_.append(c + out[i] * rh[i] * np.cos(t) + np.array([0, 0, 1]) * rv[i] * sv)
+            U_.append(((s[i] + 1) / 2, (1 - np.cos(t)) / 2))
+    v = np.array(V_)
+    f = []
+    for i in range(n - 1):
+        for j in range(m):
+            k = (j + 1) % m
+            f.append((i * m + j, i * m + k, (i + 1) * m + k, (i + 1) * m + j))
+    a, b = len(v), len(v) + 1  # close both ends
+    v = np.concatenate([v, [[cx_[0], cy_[0], cz[0]], [cx_[-1], cy_[-1], cz[-1]]]])
+    U = np.concatenate([np.array(U_), [[0, .5], [1, .5]]])
+    L = (n - 1) * m
+    f += [(a, (j + 1) % m, j) for j in range(m)] + [(b, L + j, L + (j + 1) % m) for j in range(m)]
+    # wound to look outward: check with the first quad
+    q = f[0]; nrm = np.cross(v[q[1]] - v[q[0]], v[q[2]] - v[q[0]])
+    if nrm @ (v[q[0]] - np.array([cx_[0], cy_[0], cz[0]])) < 0:
+        f = [tuple(reversed(q)) for q in f]
+    return v, f, U
+
+
+def hood_picture(card, w=128, h=64):
+    """The hood's cloth: the hoodie's own blue from the front picture, a deeper blue on the inside of the roll and a soft
+    lighter crest (u along the hood, v round the roll: 0 and 1 inside, .5 outside)."""
+    hsv = np.asarray(Image.fromarray((card[..., :3] * 255).astype("uint8")).convert("HSV")).astype(int)
+    y = np.arange(card.shape[0])[:, None] / card.shape[0]
+    m = (card[..., 3] > .9) & (hsv[..., 0] > 138) & (hsv[..., 0] < 180) & (hsv[..., 1] > 165) & (hsv[..., 2] > 60) & (y > .35) & (y < .62)
+    c = np.median(card[m][:, :3], axis=0) if m.sum() > 50 else np.array([.06, .32, .80])
+    v = np.linspace(0, 1, h)[:, None] * np.ones((1, w))
+    shade = .86 + .30 * np.sin(np.pi * v) ** 1.5           # the inside darker, the outside in full light
+    a = np.ones((h, w, 4), np.float32)
+    a[..., :3] = np.clip(c[None, None] * shade[..., None], 0, 1)
+    return a
 
 
 def flower(key):

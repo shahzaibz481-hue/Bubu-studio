@@ -243,3 +243,20 @@ Known gaps: face lines near the eyelids, pale colours, the dress shape. Not yet 
 * Render time (local, samples 5, single frames): beach, kitchen and party frames the same as before within machine noise
   (beach 9.5 s for 2 frames before and after; party 6-7 s a frame).
 * Free AI check: three more looked at, none proposed (`data/ai_tools_checked.json`).
+
+## Daily improvements (26 Dec 2026, branch munna-improve; the 25 Dec work is merged into main)
+
+* Mama's hood (`solid.hood`, `solid.hood_picture`): a soft blue roll lying round his neck, on the shoulders and standing up a
+  little behind, open in front where the zip and the white shirt are, in the hoodie's own blue (darker inside the roll). The
+  official picture shows the fallen-back hood framing his neck; ours had only the thin front edge, so the neck stood bare like a
+  stalk in close shots. Checked from the front, the side and in a head shake (60 frames: no popping, nothing pokes through).
+* Living room: fresh leaf-green striped walls and a coral lower wall (it was peach and orange, like the yellow kitchen: one warm
+  orange room after another); the turquoise sofa stays (green + turquoise + pink dress looked the most colourful of 5 tries).
+* New Short `road` (Ruko, Dekho, Chalo!): Mama's ball rolls to the street, Munna stops him, a car goes by (vroom), look left,
+  right, left, and cross only holding Ammi's hand; moral: stop, look, then go, always with a grown-up. Learning (Mon/Wed/Fri).
+  Calendar re-planned from 27 Dec (past days kept); it first comes on 28 Dec.
+* Tests: yesterday's test (`test_mood_voices_and_colour_shorts`) was written after the list of tests was made, so it never ran;
+  the list is now made at the end (29 tests, all pass). New test for the hood, the living room and the road Short.
+* Sound of the 25 Dec test video measured: -14.2 LUFS, true peak -2.1 dB, no clicks; nothing changed there today.
+* Render time (local, 8 frames of a long story at the daily size): 135.2 s before, 134.9 s after.
+* Free AI check: three more looked at, none proposed (`data/ai_tools_checked.json`).

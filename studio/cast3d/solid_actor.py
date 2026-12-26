@@ -260,6 +260,7 @@ class SolidActor(C.CardActor):
         front["hips"] = front[None]
         if key == "mama":
             front["jeansfront"] = picture(solid.jeans_front(V), "jeansfront")
+            front["hood"] = picture(solid.hood_picture(V.card), "hood")
         else:
             front["lace"] = picture(solid.lace(), "lace")
         front["locks"] = picture(hair.strands(key), "locks")
@@ -309,6 +310,8 @@ class SolidActor(C.CardActor):
             elif n == "neck":
                 k = st(.33, .39, 1 - v[:, 2])
                 W["head"], W["chest"] = 1 - k, k
+            elif n == "hood":  # (26 Dec) it lies on the shoulders
+                W["chest"] = np.ones(len(v))
             elif n == "trunk":
                 k = st(.50, .66, 1 - v[:, 2]) if key == "mama" else st(.50, .57, 1 - v[:, 2])
                 W["chest"], W["hips"] = 1 - k, k

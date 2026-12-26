@@ -1744,7 +1744,7 @@ class Sets:
 
     def room(self, n, wall, floor, window=True, sky="#8FD3FF", shelf=True):
         self.ground(n + "_floor", floor, 40, color2=FLOOR2.get(floor), planks=floor in FLOOR2)  # Dec 13: wooden planks
-        WALLS = {"#F3E2C7": ("#FFD39C", "#FFC37E", "#E8875A"), "#FFF3DC": ("#FFD95E", "#FFCB3D", "#FF8A3D"),  # living, kitchen (25 Dec: sunny yellow; the pale mint was the least colourful room)
+        WALLS = {"#F3E2C7": ("#B9E98A", "#CDF2A2", "#FF7A59"), "#FFF3DC": ("#FFD95E", "#FFCB3D", "#FF8A3D"),  # living (26 Dec: fresh leaf green and a coral lower wall; it was peach like the kitchen, one warm orange room after another), kitchen (25 Dec: sunny yellow; the pale mint was the least colourful room)
                  "#E7F0D9": ("#FFE9A8", "#FFDF8A", "#4FB3A5"),  # school (16 Dec: sunny yellow and teal)
                  "#D8F3FF": ("#A9ECF2", "#92E2EC", "#2FA7C4"),  # bathroom (21 Dec: aqua; it was a pale grey-blue)
                  "#FFD6E8": ("#FFC0DA", "#FFA9CB", "#E0569A"), "#DCEBFF": ("#C7AEFF", "#B596FF", "#7B52D6")}  # party, bedroom (Dec 10: richer still; Dec 14: bedroom lilac, the pale blue looked grey in the warm room light)
