@@ -77,7 +77,7 @@ def parse_srt(path: Path):
 
 def translate_cue(translator, text: str, language: str) -> str:
     last_error = None
-    for attempt in range(1, 4):
+    for attempt in range(1, 6):
         try:
             result = translator.translate(text)
             if result and result.strip() and result.strip() != text.strip():
@@ -85,9 +85,12 @@ def translate_cue(translator, text: str, language: str) -> str:
             last_error = "Translation endpoint returned empty or unchanged text"
         except Exception as exc:
             last_error = str(exc)
-        if attempt < 3:
-            time.sleep(attempt * 2)
-    raise RuntimeError(f"{language} translation failed after 3 attempts: {last_error}")
+        if attempt < 5:
+            # Google Translate unofficial endpoint throttles aggregate requests across languages.
+            wait = min(90, 15 * (2 ** (attempt - 1)))
+            print(f"{language} translation retry {attempt}/5; waiting {wait}s: {last_error}", flush=True)
+            time.sleep(wait)
+    raise RuntimeError(f"{language} translation failed after 5 attempts: {last_error}")
 
 
 def write_urdu_vtt(path: Path, cues) -> int:
@@ -103,11 +106,21 @@ def write_urdu_vtt(path: Path, cues) -> int:
 
 
 def write_vtt(path: Path, cues, translator, language: str) -> int:
+    # Persist each completed cue so a later rerun can reuse verified translations.
     lines = ["WEBVTT", ""]
-    for start, end, _, _, ur_text in cues:
+    if path.is_file():
+        existing = path.read_text(encoding="utf-8").splitlines()
+        if existing and existing[0] == "WEBVTT":
+            lines = existing
+    completed = len(re.findall(r"^\\d{2}:\\d{2}:\\d{2}\\.\\d{3} --> ", "\\n".join(lines), re.M))
+    for index, (start, end, _, _, ur_text) in enumerate(cues):
+        if index < completed:
+            continue
         translated = translate_cue(translator, ur_text, language)
         lines.extend([f"{start} --> {end}", translated, ""])
-        time.sleep(0.25)
+        path.write_text("\\n".join(lines).rstrip() + "\\n", encoding="utf-8")
+        # Stay comfortably below the public endpoint request ceiling.
+        time.sleep(1.25)
     path.write_text("\n".join(lines).rstrip() + "\n", encoding="utf-8")
     # Re-open and verify a complete WebVTT header and one cue per source cue.
     written = path.read_text(encoding="utf-8")
