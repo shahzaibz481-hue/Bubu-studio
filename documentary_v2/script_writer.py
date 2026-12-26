@@ -92,7 +92,7 @@ def show(facts: list[dict[str, Any]]) -> str: return "\n".join(f"{f['id']}. {f['
 
 
 # ------------------------------------------------------------------ narration
-EMPTY = re.compile(r"\b(this|the|our) film\b|next (part|chapter|step)|already said|said (this )?already|just think|think about it|story behind|only the beginning|just the beginning|surprising fact|is an estimate|what happened next|something new", re.I)
+EMPTY = re.compile(r"\b(this|the|our) film\b|next (part|chapter|step)|already said|said (this )?already|just think|think about it|story behind|only the beginning|just the beginning|surprising fact|is an estimate|what happened next|something new|based on (true |real )?facts", re.I)
 
 
 def line_faults(lines: list[dict[str, str]], allowed: set[str]) -> list[str]:
@@ -106,6 +106,7 @@ def line_faults(lines: list[dict[str, str]], allowed: set[str]) -> list[str]:
         plain = re.findall(r"(?<![A-Za-z])[a-z][a-z-]+", x["ur"])      # names have capitals; these are ordinary English words
         if len(plain) > max(1, len(x["ur"].split()) / 9): out.append(f"line {i}: too much English in ur ({', '.join(plain)}); say most of it in everyday Urdu")
         if geography.needs_owner(x["en"]): out.append(f"line {i}: leave this place out; the owner decides about it")
+        if re.search(r"\brevenue|\bearnings", x["en"], re.I) and "منافع" in x["ur"]: out.append(f"line {i}: revenue is کمائی in Urdu, not منافع (profit)")
         if EMPTY.search(x["en"]): out.append(f"line {i}: an empty phrase, or words about the film itself; tell what happened instead")
         if len(x["ur"].split()) > 30: out.append(f"line {i}: too long, split it")
     return out
@@ -123,6 +124,11 @@ def told(line: dict[str, str], before: list[dict[str, str]]) -> bool:
     return any(packs.SequenceMatcher(None, a, plain(o["en"])).ratio() > .68 or packs.SequenceMatcher(None, line["ur"], o["ur"]).ratio() > .8 or ((n := R.numbers(line["en"])) and n <= R.numbers(o["en"]) and len(names & set(plain(o["en"]).split())) >= .6 * max(1, len(names))) for o in before)
 
 
+def answers_nothing(line: dict[str, str], previous: dict[str, str] | None) -> bool:
+    """"No, ..." and "Yes, ..." make sense only straight after a question."""
+    return bool(re.match(r"(yes|no),", line["en"].strip(), re.I)) and not (previous and previous["en"].strip().endswith("?"))
+
+
 def write_lines(w: Any, task: str, facts: list[dict[str, Any]], lo: int, hi: int, n: tuple[int, int], before: list[dict[str, str]] | None = None) -> list[dict[str, str]]:
     """Narration for one chapter or Short: right length, clean script, every figure and claim sourced.
 
@@ -135,6 +141,7 @@ def write_lines(w: Any, task: str, facts: list[dict[str, Any]], lo: int, hi: int
         faults: dict[int, str] = {}
         for i, x in enumerate(lines, 1):
             if told(x, before + lines[:i - 1]): faults[i] = "a line before it already tells this; use another fact"      # also for lines that passed: an added line can be a copy
+            elif answers_nothing(x, (before + lines[:i - 1] or [None])[-1]): faults[i] = "it answers a question that nobody asked; say it as a plain sentence"
             elif key(x) not in passed and (why := line_faults([x], allowed)): faults[i] = "; ".join(f.split(": ", 1)[1] for f in why)
         fresh = [i for i, x in enumerate(lines, 1) if i not in faults and key(x) not in passed]
         if fresh:
@@ -155,7 +162,10 @@ def write_lines(w: Any, task: str, facts: list[dict[str, Any]], lo: int, hi: int
         while count > hi * 1.15 and len(lines) > n[0]:      # cut a line from the middle, never the opening or the end
             cut = min(range(1, len(lines) - 1), key=lambda i: abs(count - len(lines[i]["ur"].split()) - (lo + hi) / 2)); lines.pop(cut); count = packs.words([{"ur": urdu_numbers.spoken(x["ur"])} for x in lines])
         break
-    good = [{**x, "ur": urdu_numbers.spoken(x["ur"])} for x in lines if key(x) in passed]
+    kept: list[dict[str, str]] = []      # the tries can end with a copy, or an answer without its question, still inside
+    for x in lines:
+        if key(x) in passed and not told(x, before + kept) and not answers_nothing(x, (before + kept or [None])[-1]): kept.append(x)
+    good = [{**x, "ur": urdu_numbers.spoken(x["ur"])} for x in kept]
     if packs.words(good) >= lo * (.8 if lo > 90 else .68): log("written:", " ".join(x["ur"] for x in good)); return good      # `build` makes up for a short chapter
     raise ValueError("no version of this part passed the fact check")
 

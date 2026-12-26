@@ -55,6 +55,7 @@ def validate(pack: dict[str, Any]) -> list[str]:
         if not c.get("sources") or not set(c["sources"]) <= ids: bad.append(f"{name}: no source")
         for s in c["shots"]:
             if s["scene"] not in SCENE_NAMES: bad.append(f"{name}: unknown scene {s['scene']}")
+        if len({x.get("en", "").strip().lower() for x in c["lines"]}) < len(c["lines"]): bad.append(f"{name}: the same line twice")
         for x in c["lines"]:
             if not spoken_urdu(x.get("ur", "")): bad.append(f"{name}: narration is not everyday Urdu: {x.get('ur')}")
             if not HINDI.search(x.get("hi", "")): bad.append(f"{name}: Hindi subtitle missing")

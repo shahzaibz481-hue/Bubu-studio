@@ -158,7 +158,7 @@ class Writer(unittest.TestCase):
     def test_numbers_said_wrongly_or_twice_never_pass(self):
         from documentary_v2.urdu_numbers import differs
         for ur, en in (("اس کے ایک Point پانچ سو ہزار subscribers تھے", "It had 1.5 million subscribers"), ("یہ 2.07 ارب ہیں", "They are 2.7 billion"), ("یہ 2.7 million ہیں", "They are 2.7 billion"), ("یہ چھسی بلین کا تھا", "It cost 1.65 billion"), ("یہ 14 لاکھ ہیں", "They are 14")): self.assertTrue(differs(ur, en), ur)
-        for ur, en in (("Google نے 1.65 ارب ڈالر دیے", "Google paid 1.65 billion dollars"), ("دو لوگ آئے", "Two people came"), ("14 فروری 2005 کو", "On February 14, 2005")): self.assertEqual(differs(ur, en), "")
+        for ur, en in (("Google نے 1.65 ارب ڈالر دیے", "Google paid 1.65 billion dollars"), ("دو لوگ آئے", "Two people came"), ("سائنس دانوں نے نئے تجارب کیے", "Scientists did new experiments"), ("14 فروری 2005 کو", "On February 14, 2005")): self.assertEqual(differs(ur, en), "")
         said = [{"ur": "ا", "en": "Google bought YouTube for 1.65 billion dollars in 2006."}]; self.assertTrue(W.told({"ur": "ب", "en": "In 2006 Google purchased YouTube for 1.65 billion dollars."}, said)); self.assertFalse(W.told({"ur": "ج", "en": "Google opened a new office in 2006."}, said))
 
     def test_only_refused_lines_are_written_again_and_a_short_part_grows(self):
@@ -169,6 +169,16 @@ class Writer(unittest.TestCase):
                 if "ok" in schema["properties"]["lines"]["items"]["properties"]: return {"lines": [{"line": i + 1, "ok": True, "why": ""} for i in range(n)]}
                 asked.append(n); return {"lines": [first, bad, last] if len(asked) == 1 else [{"ur": ur(4), "en": "Traders arrived with copper and cloth."  if len(asked) == 2 else "Every house had its own well.", "hi": "घर"}] * n}
         out = W.write_lines(Fake(), "t", [{"id": 1, "claim": "a", "quote": "a", "status": "established"}], 80, 90, (3, 5)); self.assertEqual([x["en"] for x in out], [first["en"], "Traders arrived with copper and cloth.", "Every house had its own well.", last["en"]]); self.assertEqual(asked, [3, 1, 1])
+
+    def test_a_line_is_never_told_twice_even_when_the_writer_insists(self):
+        dice = random.Random(2); one = lambda en: {"ur": " ".join("".join(dice.choices("ابتجدرسلمنوہی", k=5)) for _ in range(20)), "en": en, "hi": "शहर"}; lines = [one("The city stood beside a wide river."), one("Nobody knows why people left."), one("Traders arrived with copper and cloth.")]
+        class Stubborn:
+            def json(self, prompt, schema, **kw):
+                n = schema["properties"]["lines"]["minItems"]
+                if "ok" in schema["properties"]["lines"]["items"]["properties"]: return {"lines": [{"line": i + 1, "ok": True, "why": ""} for i in range(n)]}
+                return {"lines": (lines + [lines[0]] * n)[:max(n, 4)] if n >= 3 else [lines[0]] * n}
+        out = [x["en"] for x in W.write_lines(Stubborn(), "t", [{"id": 1, "claim": "a", "quote": "a", "status": "established"}], 80, 90, (4, 5))]; self.assertEqual(len(out), len(set(out)))
+        self.assertTrue(W.answers_nothing({"en": "No, their goal was to grow."}, {"en": "It began in 2015."})); self.assertFalse(W.answers_nothing({"en": "No, it was not."}, {"en": "Was it over?"}))
 
     def test_whole_pack_from_verified_facts(self):
         line = lambda n: {"ur": " ".join("".join(random.Random(n * 90 + i).choices("ابتجدرسلمنوہی", k=5)) for i in range(16)), "en": "The " + " ".join("".join(random.Random(n * 50 + i).choices("abcdefghijklmnopqrstuvwxyz", k=7)) for i in range(6)) + ".", "hi": "यह शहर बहुत पुराना है।"}

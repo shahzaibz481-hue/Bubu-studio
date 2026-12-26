@@ -54,7 +54,7 @@ def spoken(text: str) -> str:
 
 # Number words that cannot be anything else; "ایک", "دو" or "ستر" have other meanings and are left alone.
 _WRITTEN = re.compile(r"(?<!\w)(?:" + "|".join(w for w in WORDS[11:] if w not in ("ستر", "نوے", "سولہ", "اسی", "تیس")) + r"|پوائنٹ|point|hundred|thousand|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)(?!\w)", re.I)
-_SAME = ((r"\bbillion", r"ارب|بلین|billion"), (r"\bmillion", r"ملین|million"), (r"\btrillion", r"ٹریلین|trillion"))
+_SAME = ((r"\bbillion", r"(?<![^\W\d_])(?:ارب|بلین|billion)"), (r"\bmillion", r"ملین|million"), (r"\btrillion", r"ٹریلین|trillion"))
 
 
 def differs(ur: str, en: str) -> str:
