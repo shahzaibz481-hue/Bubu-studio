@@ -14,7 +14,7 @@ jobs:
     if: github.actor == github.repository_owner
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    outputs: { step: "${{ steps.want.outputs.step }}", pieces: "${{ steps.want.outputs.pieces }}" }
+    outputs: { step: "${{ steps.want.outputs.step }}", pieces: "${{ steps.want.outputs.pieces }}", drawn: "${{ steps.want.outputs.drawn }}" }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -23,10 +23,11 @@ jobs:
         run: |
           pip install -q numpy==1.26.4 pillow shapely
           echo "step=$(python3 -c 'import json; print({"build": "build", "apply": "apply"}[json.load(open("data/doc_v2/redraw_request.json"))["step"]])')" >> "$GITHUB_OUTPUT"
+          echo "drawn=$(python3 -c 'import json; print(int(json.load(open("data/doc_v2/redraw_request.json")).get("drawn_run", 0)) or "")')" >> "$GITHUB_OUTPUT"   # an earlier run whose slices can be used again
           echo "pieces=$(python3 -m documentary_v2.redraw list)" >> "$GITHUB_OUTPUT"
   render:
     needs: plan
-    if: needs.plan.outputs.step == 'build'
+    if: needs.plan.outputs.step == 'build' && needs.plan.outputs.drawn == ''
     runs-on: ubuntu-latest
     timeout-minutes: 60
     strategy:
@@ -44,6 +45,7 @@ jobs:
         with: { name: "drawn-${{ matrix.piece }}", path: /tmp/redraw/new_*.mp4, retention-days: 2 }
   finish:
     needs: [plan, render]
+    if: ${{ !cancelled() && needs.plan.outputs.step == 'build' && (needs.render.result == 'success' || needs.plan.outputs.drawn != '') }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env: { GH_TOKEN: "${{ github.token }}" }
@@ -52,7 +54,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.11" }
       - uses: actions/download-artifact@v4
-        with: { pattern: drawn-*, path: /tmp/redraw, merge-multiple: true }
+        with: { pattern: drawn-*, path: /tmp/redraw, merge-multiple: true, github-token: "${{ github.token }}", run-id: "${{ needs.plan.outputs.drawn || github.run_id }}" }
       - run: |
           sudo apt-get update -q && sudo apt-get install -y -q ffmpeg libraqm0
           pip install -q numpy==1.26.4 pillow shapely

@@ -73,7 +73,8 @@ def finish(pid: str, pack: dict[str, Any], v: dict[str, Any], todo: list[Span], 
         first, frames = (p["first"], p["frames"]) if p else (0, v["frames"]); here = overlap(todo, first, first + frames)
         if not here: continue
         A.download(tag, f"{name}{suffix(now)}.mp4", work); old, new, ass = work / f"{name}{suffix(now)}.mp4", work / f"{name}{suffix(version)}.mp4", work / f"{name}.ass"; had = M.analyse(old)["frames"]
-        if had != frames: raise RuntimeError(f"{name}: {had} frames, expected {frames}")
+        if abs(had - frames) > 2: raise RuntimeError(f"{name}: {had} frames, expected {frames}")
+        frames = had          # a corrected voice may have shortened the end by a frame or two
         if p: p["cues"] = [{**c, "start": c["start"] - first / v["fps"], "end": c["end"] - first / v["fps"]} for c in v["cues"] if first / v["fps"] <= c["start"] < (first + frames) / v["fps"]]
         B.write_ass(p or v, v["title"], credit, ass, **({"badge": f"Part {p['part']}/{p['parts']}"} if p else {})); look = parts.look(ass, fonts) if p else f"ass={ass}:fontsdir={fonts}"
         sew(old, work, todo, first, frames, look, v["fps"], "8M" if p else f"{min(6000, int(92 * 8192 / v['duration'] - 200))}k", new); a = M.analyse(new)
