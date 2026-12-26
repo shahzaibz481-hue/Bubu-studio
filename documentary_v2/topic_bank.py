@@ -16,7 +16,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Callable, Iterable
 
-from documentary_v2 import packs, research as R
+from documentary_v2 import geography, packs, research as R
 from documentary_v2.checkpoint_manager import atomic_write_json, utc_now_iso
 from documentary_v2.topic_engine import load_topic_history
 
@@ -108,7 +108,7 @@ def liked(data: Path) -> dict[str, float]:
 def next_subjects(data: Path, slug: str, n: int = 14, avoided: Callable[[str], bool] = lambda _: False) -> list[dict[str, Any]]:
     """Unused subjects, best first, never more than two of one kind in a row of suggestions."""
     used = used_names(data); like = liked(data); out: list[dict[str, Any]] = []; kinds: dict[str, int] = {}
-    pool = [t for t in load(data)["topics"].get(slug, []) if not t.get("refused") and not avoided(t["title"]) and not any(packs.same_subject(t["title"], u) for u in used)]
+    pool = [t for t in load(data)["topics"].get(slug, []) if not t.get("refused") and not geography.needs_owner(t["title"] + " " + str(t.get("about", ""))) and not avoided(t["title"]) and not any(packs.same_subject(t["title"], u) for u in used)]
     for t in sorted(pool, key=lambda t: -(math.log10(t["readers"] + 10) + .012 * min(t["languages"], 100)) * like.get(t["kind"], 1)):
         if kinds.get(t["kind"], 0) < 2: out.append(t); kinds[t["kind"]] = kinds.get(t["kind"], 0) + 1
         if len(out) == n: break

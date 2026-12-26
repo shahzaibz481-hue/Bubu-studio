@@ -14,7 +14,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
-from documentary_v2 import knowledge, packs, research as R, urdu_numbers
+from documentary_v2 import geography, knowledge, packs, research as R, urdu_numbers
 from documentary_v2.episode_planner import plan_documentary_episodes
 from documentary_v2.topic_engine import TopicCandidate, evaluate_candidate, load_topic_history, normalize_title
 
@@ -105,6 +105,7 @@ def line_faults(lines: list[dict[str, str]], allowed: set[str]) -> list[str]:
         elif why := urdu_numbers.differs(x["ur"], x["en"]): out.append(f"line {i}: {why}")
         plain = re.findall(r"(?<![A-Za-z])[a-z][a-z-]+", x["ur"])      # names have capitals; these are ordinary English words
         if len(plain) > max(1, len(x["ur"].split()) / 9): out.append(f"line {i}: too much English in ur ({', '.join(plain)}); say most of it in everyday Urdu")
+        if geography.needs_owner(x["en"]): out.append(f"line {i}: leave this place out; the owner decides about it")
         if EMPTY.search(x["en"]): out.append(f"line {i}: an empty phrase, or words about the film itself; tell what happened instead")
         if len(x["ur"].split()) > 30: out.append(f"line {i}: too long, split it")
     return out

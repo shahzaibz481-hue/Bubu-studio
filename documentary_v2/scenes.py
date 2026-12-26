@@ -6,7 +6,6 @@ calls `stage.update(frame)` before each frame. Labels are Urdu/Latin images shap
 """
 from __future__ import annotations
 
-import json
 import math
 import random
 import tempfile
@@ -16,7 +15,8 @@ from typing import Any, Callable
 import bpy
 from mathutils import Vector
 
-ASSETS = Path(__file__).resolve().parent / "assets"
+from documentary_v2.geography import topology
+
 TAU = math.tau
 
 # name: (sun colour, sun strength, elevation, azimuth, zenith, horizon, ground/fog, sky strength)
@@ -556,23 +556,6 @@ def desert_pyramid(s: Stage):
 
 
 # ---------------------------------------------------------------- maps, charts, timeline
-def _topology():
-    d = json.loads((ASSETS / "countries-50m.json").read_text()); sx, sy = d["transform"]["scale"]; tx, ty = d["transform"]["translate"]; arcs = []
-    for a in d["arcs"]:
-        x = y = 0; pts = []
-        for dx, dy in a: x += dx; y += dy; pts.append((x * sx + tx, y * sy + ty))
-        arcs.append(pts)
-    def ring(ids):
-        out = []
-        for i in ids: seg = arcs[i] if i >= 0 else arcs[~i][::-1]; out += seg if not out else seg[1:]
-        return out
-    res = []
-    for g in d["objects"]["countries"]["geometries"]:
-        polys = [g["arcs"]] if g["type"] == "Polygon" else g["arcs"] if g["type"] == "MultiPolygon" else []
-        res.append((g["properties"]["name"], [[ring(r) for r in p] for p in polys]))
-    return res
-
-
 def map3d(s: Stage):
     """Real Natural Earth geography, extruded, with pins at true coordinates."""
     from shapely.geometry import Polygon, box as sbox
@@ -582,7 +565,7 @@ def map3d(s: Stage):
     X, Y = lambda lon: (lon - lon0) * cl * k, lambda lat: (lat - lat0) * k
     land, high, line = s.mat("land", (.19, .22, .20), rough=.85, vary=.25, scale=.35, bump=.35), s.mat("high", (.56, .33, .13), rough=.75, vary=.25, scale=.35, bump=.35), s.glow("border", (.55, .68, .78), .55)
     win = sbox(lon0 - span * 1.7 / cl, lat0 - span * 1.4, lon0 + span * 1.7 / cl, lat0 + span * 1.7)
-    for name, polys in _topology():
+    for name, polys in topology():
         H = .85 if name in hi else .5
         for rings in polys:
             if len(rings[0]) < 4: continue
@@ -758,7 +741,7 @@ def globe(s: Stage):
     """Earth from real coastlines, with markers and links at true coordinates."""
     from PIL import Image, ImageDraw
     s.sky("space"); W, H = 4096, 2048; im = Image.new("RGB", (W, H), (7, 26, 54)); d = ImageDraw.Draw(im); P = lambda r: [((a + 180) / 360 * W, (90 - b) / 180 * H) for a, b in r]
-    for name, polys in _topology():
+    for name, polys in topology():
         for rings in polys:
             if len(rings[0]) > 3: lat = sum(q[1] for q in rings[0]) / len(rings[0]); d.polygon(P(rings[0]), fill=(222, 230, 238) if abs(lat) > 66 else (104, 96, 62) if 12 < abs(lat) < 33 else (46, 82, 50), outline=(130, 150, 130))
     f = s.cache / "earth.png"; im.save(f); m = bpy.data.materials.new("earth"); m.use_nodes = True; n, l = m.node_tree.nodes, m.node_tree.links; tex = n.new("ShaderNodeTexImage"); tex.image = bpy.data.images.load(str(f)); l.new(tex.outputs[0], n["Principled BSDF"].inputs["Base Color"]); n["Principled BSDF"].inputs["Roughness"].default_value = .55
