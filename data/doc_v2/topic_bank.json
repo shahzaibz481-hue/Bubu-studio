@@ -6994,7 +6994,8 @@
         "about": "American business magnate (1839–1937)",
         "kind": "American industrialists",
         "readers": 146950,
-        "languages": 83
+        "languages": 83,
+        "refused": "2026-12-26"
       },
       {
         "title": "FTX",
@@ -7080,7 +7081,8 @@
         "about": "Association football club in Turin, Italy",
         "kind": "Car manufacturers of Italy",
         "readers": 82717,
-        "languages": 120
+        "languages": 120,
+        "refused": "2026-12-26"
       },
       {
         "title": "Lockheed Martin F-22 Raptor",
@@ -7094,7 +7096,8 @@
         "about": "First crewed Moon landing (1969)",
         "kind": "Aircraft manufacturers of the United States",
         "readers": 80051,
-        "languages": 105
+        "languages": 105,
+        "refused": "2026-12-26"
       },
       {
         "title": "East India Company",
@@ -7221,7 +7224,8 @@
         "about": "Currency of the European Union",
         "kind": "Currencies of Asia",
         "readers": 57747,
-        "languages": 216
+        "languages": 216,
+        "refused": "2026-12-26"
       },
       {
         "title": "BMW",
