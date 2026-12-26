@@ -111,6 +111,11 @@ class Again(Folder):
         self.put("production_status.json", [{"production_id": "p", "redo": {"5": 2}}])
         with patch.object(A, "DATA", self.d): self.assertEqual([A.slice_name("p", 5), A.slice_name("p", 6), A.slice_name("other", 5)], ["part_005_v2", "part_006", "part_005"])
 
+    def test_one_shot_can_show_another_picture(self):
+        self.put("production_status.json", [{"production_id": "p", "swap": {"main:5-4": {"file": "b.jpg"}}}]); (self.d / "bundle").mkdir(); (self.d / "bundle" / "production.json").write_text(json.dumps({"videos": [{"id": "main", "shots": [{"id": "5-3", "params": {"file": "a.jpg"}}, {"id": "5-4", "params": {"file": "a.jpg", "mood": "x"}}]}]}))
+        with patch.object(A, "DATA", self.d): got = A.fetch_bundle("p", self.d)["videos"][0]["shots"]
+        self.assertEqual([s["params"] for s in got], [{"file": "a.jpg"}, {"file": "b.jpg", "mood": "x"}])
+
 
 class Caretaker(Folder):
     def look(self, busy=None, now=NOW): return C.look(self.d, now, busy or {})

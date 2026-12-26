@@ -326,7 +326,10 @@ def fetch_bundle(pid: str, work: Path) -> dict[str, Any]:
     if not (work / "bundle" / "production.json").exists():
         download(work_tag(pid), "bundle.tar.gz", work)
         with tarfile.open(work / "bundle.tar.gz") as t: t.extractall(work, filter="data")
-    return load(work / "bundle" / "production.json", {})
+    prod = load(work / "bundle" / "production.json", {}); row = next((r for r in load(DATA / "production_status.json", []) if r["production_id"] == pid), {})
+    for v in prod.get("videos", []):          # `swap` in the status row shows another picture in one shot: {"main:5-4": {"file": "look/p03d.jpg", "credit": "..."}}; `redo` renders its slice again
+        for s in v["shots"]: s["params"] = {**(s.get("params") or {}), **(row.get("swap") or {}).get(f"{v['id']}:{s['id']}", {})}
+    return prod
 
 
 # ------------------------------------------------------------------ stage 6: render one slice
