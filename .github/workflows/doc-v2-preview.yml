@@ -23,6 +23,6 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.11" }
       - run: |
-          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg libraqm0
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg libraqm0 fluidsynth fluid-soundfont-gm
           pip install -q numpy==1.26.4 pillow shapely
       - run: python -m documentary_v2.auto_producer preview

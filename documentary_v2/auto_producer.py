@@ -345,10 +345,11 @@ def cmd_render(a: argparse.Namespace) -> int:
 # ------------------------------------------------------------------ stage 7-10: assemble, check, host, queue
 def soundtrack(pack: dict[str, Any], v: dict[str, Any], work: Path, out: Path) -> list[float]:
     """Write voice.wav and mix.wav for the whole video. Returns the start time of every shot."""
-    from documentary_v2 import sound_mix
+    from documentary_v2 import composer, sound_mix
     audio = work / "bundle" / "audio" / v["id"]; sound_mix.voice_track([(x["start"], audio / x["wav"]) for x in v["lines"]], v["duration"], out / "voice.wav"); at, cuts, amb = 0, [], []
     for s in v["shots"]: cuts.append(at / v["fps"]); amb.append((at / v["fps"], (at + s["frames"]) / v["fps"], s["scene"])); at += s["frames"]
-    sound_mix.write_wav(out / "music.wav", sound_mix.score(v["duration"], pack["category_slug"], cuts[1:], v["chapter_starts"][1:], amb, 2.0 if v["mode"] == "short" else 1.0)); sound_mix.mix(out / "voice.wav", out / "music.wav", out / "mix.wav")
+    short = v["mode"] == "short"; played = composer.play(v["duration"], pack["category_slug"], v["chapter_starts"][1:], f"{pack['id']}:{v['id']}", short, out)
+    sound_mix.write_wav(out / "effects.wav", sound_mix.score(v["duration"], pack["category_slug"], cuts[1:], v["chapter_starts"][1:], amb, 2.0 if short else 1.0, notes=played is None)); sound_mix.mix(out / "voice.wav", out / "effects.wav", out / "mix.wav", played)
     return cuts
 
 

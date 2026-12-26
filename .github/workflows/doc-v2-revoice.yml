@@ -38,7 +38,7 @@ jobs:
         with: { python-version: "3.11" }
       - if: steps.want.outputs.step == 'build'
         run: |
-          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg libraqm0
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg libraqm0 fluidsynth fluid-soundfont-gm
           pip install -q numpy==1.26.4 pillow shapely edge-tts piper-tts faster-whisper
           python -u -m documentary_v2.revoice build --pid "$PID" --version "$VERSION"
       - if: steps.want.outputs.step == 'apply'
