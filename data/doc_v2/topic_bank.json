@@ -7161,7 +7161,8 @@
         "about": "Currency",
         "kind": "Currencies of Asia",
         "readers": 63214,
-        "languages": 177
+        "languages": 177,
+        "refused": "2026-12-26"
       },
       {
         "title": "Oracle Corporation",
