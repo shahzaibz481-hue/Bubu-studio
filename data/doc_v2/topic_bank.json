@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26T18:53:45.061189+00:00",
+  "updated": "2026-12-26T18:58:53.687889+00:00",
   "topics": {
     "history-civilizations": [
       {
@@ -5608,6 +5608,213 @@
     ],
     "real-stories-events": [
       {
+        "title": "Port of Shahid Rajaee explosion",
+        "about": "2025 explosion in Hormozgan province, Iran",
+        "kind": "fires",
+        "readers": 3105,
+        "languages": 18,
+        "new": true,
+        "since": ""
+      },
+      {
+        "title": "January 2025 Southern California wildfires",
+        "about": "Series of wildfires in California, United States",
+        "kind": "fires",
+        "readers": 12701,
+        "languages": 41,
+        "new": true,
+        "since": ""
+      },
+      {
+        "title": "Cyclone Senyar",
+        "about": "2025 North Indian Ocean and Pacific tropical cyclone",
+        "kind": "floods",
+        "readers": 3099,
+        "languages": 13,
+        "new": true,
+        "since": ""
+      },
+      {
+        "title": "July 2025 Central Texas floods",
+        "about": "Natural disaster in Texas, U.S.",
+        "kind": "floods",
+        "readers": 7625,
+        "languages": 23,
+        "new": true,
+        "since": ""
+      },
+      {
+        "title": "Cyclone Ditwah",
+        "about": "North Indian Ocean cyclonic storm in 2025",
+        "kind": "floods",
+        "readers": 4141,
+        "languages": 9,
+        "new": true,
+        "since": ""
+      },
+      {
+        "title": "UPS Airlines Flight 2976",
+        "about": "2025 aviation accident in Louisville, Kentucky, US",
+        "kind": "Aviation accidents and incidents in",
+        "readers": 28963,
+        "languages": 22,
+        "new": true,
+        "since": ""
+      },
+      {
+        "title": "Air India Flight 171",
+        "about": "2025 aviation accident in India",
+        "kind": "Aviation accidents and incidents in",
+        "readers": 67840,
+        "languages": 62,
+        "new": true,
+        "since": ""
+      },
+      {
+        "title": "Delta Connection Flight 4819",
+        "about": "2025 aviation accident in Canada",
+        "kind": "Aviation accidents and incidents in",
+        "readers": 7703,
+        "languages": 20,
+        "new": true,
+        "since": ""
+      },
+      {
+        "title": "Med Jets Flight 056",
+        "about": "2025 aviation accident in Pennsylvania",
+        "kind": "Aviation accidents and incidents in",
+        "readers": 8379,
+        "languages": 19,
+        "new": true,
+        "since": ""
+      },
+      {
+        "title": "2025 Potomac River mid-air collision",
+        "about": "2025 mid-air collision over Washington, D.C.",
+        "kind": "Aviation accidents and incidents in",
+        "readers": 32721,
+        "languages": 41,
+        "new": true,
+        "since": ""
+      },
+      {
+        "title": "2025 Kamchatka earthquake",
+        "about": "Megathrust earthquake in Russia",
+        "kind": "earthquakes",
+        "readers": 5902,
+        "languages": 41,
+        "new": true,
+        "since": ""
+      },
+      {
+        "title": "Vijay Rupani",
+        "about": "Chief Minister of Gujarat from 2016 to 2021",
+        "kind": "disasters",
+        "readers": 6433,
+        "languages": 23,
+        "new": true,
+        "since": ""
+      },
+      {
+        "title": "2025 Myanmar earthquake",
+        "about": "Earthquake impacting Myanmar and Thailand",
+        "kind": "natural disasters",
+        "readers": 5539,
+        "languages": 71,
+        "new": true,
+        "since": ""
+      },
+      {
+        "title": "2026 Papua riots",
+        "about": "Ongoing protests in Western New Guinea",
+        "kind": "fires",
+        "readers": 68144,
+        "languages": 9,
+        "new": true,
+        "since": "2026-12-26"
+      },
+      {
+        "title": "2026 Crans-Montana bar fire",
+        "about": "Deadly nightclub fire in Switzerland",
+        "kind": "fires",
+        "readers": 16933,
+        "languages": 41,
+        "new": true,
+        "since": "2026-12-26"
+      },
+      {
+        "title": "2026 Florida Learjet 60 crash",
+        "about": "Aviation accident in Florida, US",
+        "kind": "Aviation accidents and incidents in",
+        "readers": 81162,
+        "languages": 15,
+        "new": true,
+        "since": "2026-12-26"
+      },
+      {
+        "title": "K2 Airways Flight 1732",
+        "about": "2026 aviation accident in the Arabian Sea",
+        "kind": "Aviation accidents and incidents in",
+        "readers": 5428,
+        "languages": 13,
+        "new": true,
+        "since": "2026-12-26"
+      },
+      {
+        "title": "2026 Rio de Janeiro mid-air collision",
+        "about": "Two-helicopter aviation accident in Brazil",
+        "kind": "Aviation accidents and incidents in",
+        "readers": 27937,
+        "languages": 13,
+        "new": true,
+        "since": "2026-12-26"
+      },
+      {
+        "title": "Air Canada Express Flight 8646",
+        "about": "2026 aviation accident in New York, U.S.",
+        "kind": "Aviation accidents and incidents in",
+        "readers": 21813,
+        "languages": 21,
+        "new": true,
+        "since": "2026-12-26"
+      },
+      {
+        "title": "2026 Kumamoto earthquake",
+        "about": "Fatal disaster in southern Japan",
+        "kind": "earthquakes",
+        "readers": 5541,
+        "languages": 25,
+        "new": true,
+        "since": "2026-12-26"
+      },
+      {
+        "title": "2026 Venezuela earthquakes",
+        "about": "M7.2 and M7.5 doublet earthquake",
+        "kind": "earthquakes",
+        "readers": 19512,
+        "languages": 52,
+        "new": true,
+        "since": "2026-12-26"
+      },
+      {
+        "title": "2026 Mindanao earthquake",
+        "about": "Magnitude 7.8 earthquake in the Philippines",
+        "kind": "earthquakes",
+        "readers": 4326,
+        "languages": 28,
+        "new": true,
+        "since": "2026-12-26"
+      },
+      {
+        "title": "Hurricane Polo",
+        "about": "Category 5 Pacific hurricane in 2026",
+        "kind": "natural disasters",
+        "readers": 8886,
+        "languages": 9,
+        "new": true,
+        "since": "2026-12-26"
+      },
+      {
         "title": "Chernobyl disaster",
         "about": "1986 nuclear accident in the Soviet Union",
         "kind": "Nuclear accidents and incidents",
@@ -5716,7 +5923,7 @@
         "title": "2026 Nepal–Tibet floods",
         "about": "Flash flood disaster in Nepal and China",
         "kind": "Floods in China",
-        "readers": 51549,
+        "readers": 51588,
         "languages": 57
       },
       {
@@ -11355,6 +11562,7 @@
   "new_collected": {
     "history-civilizations": "2026-12-26T18:49:45.739285+00:00",
     "mystery-unsolved": "2026-12-26T18:50:49.836403+00:00",
-    "science-universe": "2026-12-26T18:53:45.061176+00:00"
+    "science-universe": "2026-12-26T18:53:45.061176+00:00",
+    "real-stories-events": "2026-12-26T18:58:53.687877+00:00"
   }
 }
