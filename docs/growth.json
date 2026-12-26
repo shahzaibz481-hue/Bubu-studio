@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T04:38Z",
+ "updated": "2026-12-26T04:29Z",
  "generic": [
   "urdu cartoon",
   "urdu cartoon story",
@@ -14,13 +14,13 @@
   "hindi cartoon",
   "hindi cartoon story",
   "hindi cartoon video",
+  "hindi cartoon kahani",
   "hindi cartoon song",
-  "hindi cartoon story new",
+  "hindi cartoon kahaniyan",
   "hindi cartoons",
   "हिंदी कार्टून",
   "hindi cartoon story koo koo tv",
-  "हिंदी कार्टून नेटवर्क",
-  "हिंदी कार्टून वीडियो"
+  "हिंदी कार्टून नेटवर्क"
  ],
  "today": {
   "main": [],
@@ -32,6 +32,10 @@
   "tiktok4": []
  },
  "log": [
+  {
+   "t": "2026-12-26T04:29Z",
+   "text": "Research: 268 search phrases found for 44 topics (top now: urdu cartoon, urdu cartoon story, urdu cartoon for kids)"
+  },
   {
    "t": "2026-12-25T04:38Z",
    "text": "Research: 283 search phrases found for 44 topics (top now: urdu cartoon, urdu cartoon story, urdu cartoon for kids)"
@@ -127,10 +131,6 @@
   {
    "t": "2026-12-09T05:10Z",
    "text": "Research: 276 search phrases found for 44 topics (top now: urdu cartoon, urdu cartoon story, urdu cartoon for kids)"
-  },
-  {
-   "t": "2026-12-08T04:48Z",
-   "text": "Facebook comment not posted: the Page token needs the permissions pages_manage_engagement and pages_read_user_content"
   }
  ]
 }
