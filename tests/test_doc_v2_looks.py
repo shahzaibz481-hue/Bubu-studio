@@ -64,6 +64,10 @@ class LooksTest(unittest.TestCase):
         rng = np.random.default_rng(1); a = [f"{int(''.join(map(str, rng.integers(0, 2, 256))), 2):064x}" for _ in range(40)]; b = [f"{int(''.join(map(str, rng.integers(0, 2, 256))), 2):064x}" for _ in range(40)]; past = [{"pid": "a", "title": "First", "marks": a}]
         self.assertEqual(looks.likeness(b, past, "b"), (0.0, "")); share, which = looks.likeness(a[:10] + b[:30], past, "b"); self.assertGreater(share, looks.LIMIT); self.assertEqual(which, "First"); self.assertEqual(looks.likeness(a, past, "a")[0], 0)
 
+    def test_a_remake_is_no_duplicate_but_never_chosen_by_itself(self):
+        a = PACKS["krakatoa-loudest-sound"]; b = PACKS["krakatoa-loudest-sound-2"]; self.assertIsNone(packs.duplicate_reason(b, [a], [])); self.assertIsNotNone(packs.duplicate_reason({**b, "remake_of": None}, [a], []))
+        self.assertIsNotNone(packs.duplicate_reason(b, [a], [{"pack_id": a["id"], "topic": a["title_en"], "status": "produced"}]))
+
     def test_what_was_shown_is_remembered_once(self):
         path = self.dir / "looks.json"; looks.remember(path, {"pid": "a", "pictures": ["x"], "shots": [[]]}); looks.remember(path, {"pid": "a", "marks": ["0"]}); self.assertEqual(looks.load(path), [{"pid": "a", "pictures": ["x"], "shots": [[]], "marks": ["0"]}])
 

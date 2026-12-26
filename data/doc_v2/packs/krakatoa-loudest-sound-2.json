@@ -825,5 +825,6 @@
     }
   ],
   "origin": "curated",
-  "subject": "Krakatoa"
+  "subject": "Krakatoa",
+  "remake_of": "krakatoa-loudest-sound"
 }

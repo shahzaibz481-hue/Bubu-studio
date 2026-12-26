@@ -94,7 +94,7 @@ def duplicate_reason(pack: dict[str, Any], others: list[dict[str, Any]], history
         if recent and not series and same_subject(pack.get("subject", ""), str(h.get("subject", ""))): return f"subject used less than {SUBJECT_REST_DAYS} days ago: {h.get('subject')}"
     mine = text_of(pack)
     for o in others:
-        if o["id"] == pack["id"]: continue
+        if o["id"] in (pack["id"], pack.get("remake_of")) or o.get("remake_of") == pack["id"]: continue      # the owner rejected the pictures, not the script
         if normalize_title(o["title_en"]) == t: return f"same title as {o['id']}"
         if similarity(mine, text_of(o)) > MAX_SIMILARITY: return f"script too similar to {o['id']}"
     return None
