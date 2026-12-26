@@ -517,5 +517,279 @@
         }
       ]
     }
+  },
+  {
+    "series_topic_id": "topic-20261226-2733bc",
+    "part_number": 2,
+    "total_parts": 2,
+    "title": "Ottoman Empire — Part 2 of 2",
+    "category_slug": "history-civilizations",
+    "target_duration_seconds": 240,
+    "scheduled_date": "2027-01-02",
+    "weekday_name": "Saturday",
+    "is_continuation": true,
+    "repeat_full_intro": false,
+    "continuation_hook": null,
+    "previous_part_id": "topic-20261226-2733bc-p1",
+    "episode_id": "topic-20261226-2733bc-p2",
+    "status": "scheduled",
+    "material": {
+      "article": {
+        "title": "Ottoman Empire",
+        "url": "https://en.wikipedia.org/wiki/Ottoman_Empire",
+        "coordinates": null,
+        "wikidata": {
+          "qid": "Q12560",
+          "facts": [],
+          "bars": null
+        }
+      },
+      "second": [
+        {
+          "title": "Ottoman and Turkish Studies - Middle Eastern and North African Studies - Research Guides at University of Mich",
+          "url": "https://guides.lib.umich.edu/NE/ottoman"
+        },
+        {
+          "title": "Ottoman Empire - WWI, Decline & Definition | HISTORY",
+          "url": "https://www.history.com/topics/middle-east/ottoman-empire"
+        },
+        {
+          "title": "Why there is more to Syria conflict than sectarianism - BBC News",
+          "url": "https://www.bbc.co.uk/news/world-middle-east-22770219"
+        }
+      ],
+      "facts": [
+        {
+          "id": 25,
+          "claim": "The Ottoman treasury and chancery were leading among contemporaries until the 17th century.",
+          "quote": "the organisation of the treasury and chancery were developed under the Ottoman Empire more than any other Islamic government and, until the 17th century, they were the leading organisation",
+          "sources": [
+            "wiki"
+          ],
+          "status": "established",
+          "section": "Economy"
+        },
+        {
+          "id": 26,
+          "claim": "New sea routes caused a decline in the significance of land routes to the East.",
+          "quote": "It is possible to see the decline in the significance of the land routes to the East as Western Europe opened the ocean routes",
+          "sources": [
+            "wiki"
+          ],
+          "status": "estimate",
+          "section": "Economy"
+        },
+        {
+          "id": 27,
+          "claim": "Paul Bairoch argues that free trade contributed to deindustrialisation in the Ottoman Empire.",
+          "quote": "Economic historian Paul Bairoch argues that free trade contributed to deindustrialisation in the Ottoman Empire.",
+          "sources": [
+            "wiki"
+          ],
+          "status": "disputed",
+          "section": "Economy"
+        },
+        {
+          "id": 28,
+          "claim": "Non-Muslims were granted the right to worship and own property.",
+          "quote": "the Ottoman Empire guaranteed limited freedoms to Christians, Jews, and other \"people of the book\", such as the right to worship, own property",
+          "sources": [
+            "wiki"
+          ],
+          "status": "established",
+          "section": "Christianity and Judaism"
+        },
+        {
+          "id": 29,
+          "claim": "Dhimmi subjects were required to pay higher taxes including the jizya.",
+          "quote": "they were required to pay higher taxes than Muslim subjects, including the jizya, which was a key source of state revenue.",
+          "sources": [
+            "wiki"
+          ],
+          "status": "established",
+          "section": "Christianity and Judaism"
+        },
+        {
+          "id": 30,
+          "claim": "The millet system granted non-Muslim communities political and religious autonomy.",
+          "quote": "the Ottomans developed a unique sociopolitical system known as the millet, which granted non-Muslim communities a large degree of political, legal, and religious autonomy",
+          "sources": [
+            "wiki"
+          ],
+          "status": "established",
+          "section": "Christianity and Judaism"
+        },
+        {
+          "id": 31,
+          "claim": "The Rum Millet was governed by the Byzantine-era Corpus Juris Civilis.",
+          "quote": "The Rum Millet, which encompassed most Eastern Orthodox Christians, was governed by the Byzantine-era Corpus Juris Civilis (Code of Justinian)",
+          "sources": [
+            "wiki"
+          ],
+          "status": "established",
+          "section": "Christianity and Judaism"
+        },
+        {
+          "id": 32,
+          "claim": "Jews and Armenians were well represented in the wealthy merchant class.",
+          "quote": "Jews and Armenians were also well represented among the wealthy merchant class, as well as in public administration.",
+          "sources": [
+            "wiki"
+          ],
+          "status": "established",
+          "section": "Christianity and Judaism"
+        },
+        {
+          "id": 33,
+          "claim": "Some scholars view the millet system as an early example of religious pluralism.",
+          "quote": "Some modern scholars consider the millet system to be an early example of religious pluralism",
+          "sources": [
+            "wiki"
+          ],
+          "status": "disputed",
+          "section": "Christianity and Judaism"
+        },
+        {
+          "id": 34,
+          "claim": "Many publications were located in Constantinople.",
+          "quote": "Many of these publications were centred in Constantinople",
+          "sources": [
+            "wiki"
+          ],
+          "status": "established",
+          "section": "Media"
+        },
+        {
+          "id": 35,
+          "claim": "Non-Muslim ethnic minorities used French as a lingua franca.",
+          "quote": "Non-Muslim ethnic minorities in the empire used French as a lingua franca",
+          "sources": [
+            "wiki"
+          ],
+          "status": "established",
+          "section": "Media"
+        },
+        {
+          "id": 36,
+          "claim": "Some provincial newspapers were published in Arabic.",
+          "quote": "some provincial newspapers were published in Arabic.",
+          "sources": [
+            "wiki"
+          ],
+          "status": "established",
+          "section": "Media"
+        },
+        {
+          "id": 37,
+          "claim": "French media use persisted until 1923.",
+          "quote": "The use of French in the media persisted until the end of the empire in 1923",
+          "sources": [
+            "wiki"
+          ],
+          "status": "established",
+          "section": "Media"
+        },
+        {
+          "id": 38,
+          "claim": "The Ottoman Empire existed from 1288 to 1918.",
+          "quote": "Turkey -- History -- Ottoman Empire, 1288-1918",
+          "sources": [
+            "src1"
+          ],
+          "status": "established",
+          "section": "Ottoman and Turkish Studies - Middle Eastern and North African Studies - Research Guides at University of Mich"
+        },
+        {
+          "id": 39,
+          "claim": "The Muteferriqa portal contains 7 million pages of Ottoman Turkish printed books and periodicals.",
+          "quote": "Muteferriqa is a primary source research portal containing 7 million pages of Ottoman Turkish printed books and periodicals",
+          "sources": [
+            "src1"
+          ],
+          "status": "established",
+          "section": "Ottoman and Turkish Studies - Middle Eastern and North African Studies - Research Guides at University of Mich"
+        },
+        {
+          "id": 40,
+          "claim": "Muteferriqa contains printed materials from the 18th to mid-20th century.",
+          "quote": "It contains an exceptionally rich collection of printed materials published in the Ottoman Empire from the 18th to mid-20th century.",
+          "sources": [
+            "src1"
+          ],
+          "status": "established",
+          "section": "Ottoman and Turkish Studies - Middle Eastern and North African Studies - Research Guides at University of Mich"
+        },
+        {
+          "id": 41,
+          "claim": "The Library of Congress follows a specific principle for Ottoman Romanization.",
+          "quote": "Library of Congress Romanization / Transliteration practice for Ottoman follows the principle of conversion to modern Turkish orthography.",
+          "sources": [
+            "src1"
+          ],
+          "status": "established",
+          "section": "Ottoman and Turkish Studies - Middle Eastern and North African Studies - Research Guides at University of Mich"
+        },
+        {
+          "id": 42,
+          "claim": "The Online Bibliography of Ottoman Turkish Literature is a free database of references.",
+          "quote": "Online Bibliography of Ottoman Turkish Literature Free and extensive database of references to theses, books, articles, papers and projects",
+          "sources": [
+            "src1"
+          ],
+          "status": "established",
+          "section": "Ottoman and Turkish Studies - Middle Eastern and North African Studies - Research Guides at University of Mich"
+        },
+        {
+          "id": 43,
+          "claim": "The Ottoman Empire ruled large areas for more than 600 years.",
+          "quote": "This Islamic-run superpower ruled large areas of the Middle East, Eastern Europe and North Africa for more than 600 years.",
+          "sources": [
+            "src2"
+          ],
+          "status": "established",
+          "section": "Ottoman Empire - WWI, Decline & Definition | HISTORY"
+        },
+        {
+          "id": 44,
+          "claim": "Osman I founded the Ottoman Empire around 1299.",
+          "quote": "Osman I, a leader of the Turkish tribes in Anatolia, founded the Ottoman Empire around 1299.",
+          "sources": [
+            "src2"
+          ],
+          "status": "established",
+          "section": "Ottoman Empire - WWI, Decline & Definition | HISTORY"
+        },
+        {
+          "id": 45,
+          "claim": "The Ottoman Empire reached its peak between 1520 and 1566.",
+          "quote": "The Ottoman Empire reached its peak between 1520 and 1566, during the reign of Suleiman the Magnificent.",
+          "sources": [
+            "src2"
+          ],
+          "status": "established",
+          "section": "Ottoman Empire - WWI, Decline & Definition | HISTORY"
+        },
+        {
+          "id": 46,
+          "claim": "Selim I brought Syria, Arabia, Palestine, and Egypt under Ottoman control by 1517.",
+          "quote": "By 1517, Bayezid’s son, Selim I, brought Syria , Arabia, Palestine , and Egypt under Ottoman control.",
+          "sources": [
+            "src2"
+          ],
+          "status": "established",
+          "section": "Ottoman Empire - WWI, Decline & Definition | HISTORY"
+        },
+        {
+          "id": 47,
+          "claim": "The Sultan held absolute religious and political authority.",
+          "quote": "The chief leader, known as the Sultan, was given absolute religious and political authority over his people.",
+          "sources": [
+            "src2"
+          ],
+          "status": "established",
+          "section": "Ottoman Empire - WWI, Decline & Definition | HISTORY"
+        }
+      ]
+    }
   }
 ]

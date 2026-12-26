@@ -1,0 +1,820 @@
+{
+  "id": "the-rise-and-fall-of-the-ottoman-empire-part-1",
+  "subject": "Ottoman Empire",
+  "category_slug": "history-civilizations",
+  "title_en": "The Rise and Fall of the Ottoman Empire (Part 1 of 2)",
+  "summary_en": "This documentary explores the majestic trajectory of the Ottoman Empire from its humble beginnings to its status as a global superpower. It examines the structural triumphs, human costs, and the eventual internal struggles that shaped its legacy.",
+  "keywords": [
+    "Ottoman Empire",
+    "Ottoman Empire history",
+    "Rise of the Ottomans",
+    "Mehmed the Conqueror",
+    "Islamic Caliphate history",
+    "Ottoman decline and fall",
+    "Young Turk Revolution"
+  ],
+  "sources": [
+    {
+      "id": "wiki",
+      "title": "Wikipedia: Ottoman Empire",
+      "url": "https://en.wikipedia.org/wiki/Ottoman_Empire"
+    },
+    {
+      "id": "src1",
+      "title": "guides.lib.umich.edu: Ottoman and Turkish Studies - Middle Eastern and North African Studies - Research Guides at Univer",
+      "url": "https://guides.lib.umich.edu/NE/ottoman"
+    },
+    {
+      "id": "src2",
+      "title": "history.com: Ottoman Empire - WWI, Decline & Definition | HISTORY",
+      "url": "https://www.history.com/topics/middle-east/ottoman-empire"
+    }
+  ],
+  "facts": [
+    {
+      "claim": "The Ottoman Empire existed from the 14th century to the early 20th century.",
+      "quote": "was a state that spanned much of Southeastern Europe, West Asia, and North Africa from the 14th century to the early 20th century",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The empire was founded in 1299 by Osman I.",
+      "quote": "founded in northwestern Anatolia in c. 1299 by the Turkoman tribal leader Osman I.",
+      "sources": [
+        "wiki",
+        "src2"
+      ],
+      "status": "estimate"
+    },
+    {
+      "claim": "Mehmed II conquered Constantinople in 1453.",
+      "quote": "The Ottomans ended the Byzantine Empire with the conquest of Constantinople in 1453 by Mehmed II",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The empire was a global power during the 16th century.",
+      "quote": "During the reign of Suleiman the Magnificent in the 16th century, the Ottoman Empire became a global power.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The empire began to decline after the defeat in 1683.",
+      "quote": "Modern academic consensus posits that the empire began to decline after defeat in the Second Siege of Vienna in 1683",
+      "sources": [
+        "wiki"
+      ],
+      "status": "disputed"
+    },
+    {
+      "claim": "The Young Turk Revolution occurred in 1908.",
+      "quote": "culminating in the Young Turk Revolution of 1908 led by the Committee of Union and Progress (CUP)",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The Ottoman Empire faced severe economic and military pressures around the year 1600.",
+      "quote": "These pressures led to a series of crises around the year 1600, placing great strain upon the Ottoman system of government.",
+      "sources": [
+        "wiki",
+        "src2"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The Ottoman Empire successfully adapted its institutions to remain powerful in the 17th century.",
+      "quote": "The empire underwent a series of transformations of its political and military institutions in response to these challenges, enabling it to successfully adapt to the new conditions of the 17th century",
+      "sources": [
+        "wiki",
+        "src2"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The Portuguese discovery of the Cape of Good Hope in 1488 started naval wars in the Indian Ocean.",
+      "quote": "The Portuguese discovery of the Cape of Good Hope in 1488 initiated a series of Ottoman-Portuguese naval wars in the Indian Ocean throughout the 16th century.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The Ottoman Empire and the Crimean Khanate conducted slave raids in Eastern Europe until the end of the 17th century.",
+      "quote": "The Ottoman Empire and its vassal, the Crimean Khanate, continued to invade Eastern Europe in a series of slave raids, and remained a significant power in Eastern Europe until the end of the 17th century.",
+      "sources": [
+        "wiki",
+        "src2"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The Ottoman siege of Nicosia in 1570 resulted in 50,000 Christian deaths and 180,000 people being enslaved.",
+      "quote": "on 22 July 1570, Nicosia was besieged; 50,000 Christians died, and 180,000 were enslaved.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The Young Turk Revolution established the Second Constitutional Era.",
+      "quote": "The defeat and dissolution of the Ottoman Empire (1908–1922) began with the Second Constitutional Era, a moment of hope and promise established with the Young Turk Revolution.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The revolution introduced a two-stage electoral system.",
+      "quote": "It restored the Constitution of the Ottoman Empire and brought in multi-party politics with a two-stage electoral system (electoral law) under the Ottoman parliament.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The Committee of Union and Progress was a major party.",
+      "quote": "Among them the Committee of Union and Progress and the Freedom and Accord Party were major parties.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Austria-Hungary annexed Bosnia and Herzegovina in 1908.",
+      "quote": "Profiting from the civil strife, Austria-Hungary officially annexed Bosnia and Herzegovina in 1908.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The Empire lost most European territories in the Balkan Wars (1912–1913).",
+      "quote": "the Empire lost its North African territories and the Dodecanese in the Italo-Turkish War (1911) and almost all of its European territories in the Balkan Wars (1912–1913).",
+      "sources": [
+        "wiki",
+        "src2"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The Empire faced two coups in 1912 and 1913.",
+      "quote": "The Empire faced continuous unrest in the years leading up to World War I, including the 31 March Incident and two further coups in 1912 and 1913.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The Sultan held the highest position in the Ottoman state system.",
+      "quote": "The Sultan was in the highest position in the system.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The Ottoman dynasty ruled for a duration unparalleled in the Islamic world.",
+      "quote": "the House of Osman, was unprecedented and unequalled in the Islamic world for its size and duration.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The Ottoman sultan claimed the title of caliph starting with Selim I.",
+      "quote": "The highest position in Islam, caliph, was claimed by the sultans starting with Selim I, which was established as the Ottoman Caliphate.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The Imperial Harem was one of the most important powers of the Ottoman court.",
+      "quote": "The Imperial Harem was one of the most important powers of the Ottoman court.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The empire's annual income quadrupled between 1523 and 1748.",
+      "quote": "The empire's annual income quadrupled between 1523 and 1748, adjusted for inflation.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The Ottoman economy saw high growth rates during the first half of the 18th century.",
+      "quote": "The Ottoman economy greatly expanded during the early modern period, with particularly high growth rates during the first half of the 18th century.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The state aimed to increase revenues by making productive classes prosperous.",
+      "quote": "the way to reach it was to get rich resources of revenues by making the productive classes prosperous.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    }
+  ],
+  "chapters": [
+    {
+      "key": "c1",
+      "title_en": "The Eternal Dynasty",
+      "lines": [
+        {
+          "ur": "Ottoman dynasty نے Islamic world میں سب سے طویل دور تک حکومت کی۔",
+          "en": "The Ottoman dynasty ruled for the longest duration in the Islamic world.",
+          "hi": "Ottoman dynasty ने Islamic world में सबसे लंबे समय तक शासन किया।"
+        },
+        {
+          "ur": "لیکن یہ سلطنت اتنی بڑی کیسے بنی؟",
+          "en": "But how did this empire become so big?",
+          "hi": "लेकिन यह सल्तनत इतनी बड़ी कैसे बनी?"
+        },
+        {
+          "ur": "Selim I نے Sultan کے ساتھ Caliph کا title لینا شروع کیا۔",
+          "en": "Selim I started taking the title of Caliph along with Sultan.",
+          "hi": "Selim I ने Sultan के साथ Caliph का title लेना शुरू किया।"
+        },
+        {
+          "ur": "Ottoman dynasty نے Islamic world میں سب سے طویل دور تک حکومت کی۔",
+          "en": "The Ottoman dynasty ruled for the longest duration in the Islamic world.",
+          "hi": "Ottoman dynasty ने Islamic world में सबसे लंबे समय तक शासन किया।"
+        },
+        {
+          "ur": "ذرا سوچیں، یہ طاقت کیسے حاصل ہوئی؟",
+          "en": "Just think, how was this power achieved?",
+          "hi": "ज़रा सोचें, यह ताकत कैसे हासिल हुई?"
+        },
+        {
+          "ur": "Ottoman dynasty نے Islamic world میں سب سے طویل دور تک حکومت کی۔",
+          "en": "The Ottoman dynasty ruled for the longest duration in the Islamic world.",
+          "hi": "Ottoman dynasty ने Islamic world में सबसे लंबे समय तक शासन किया।"
+        },
+        {
+          "ur": "اگلے حصے میں اس کا راز دیکھیں گے۔",
+          "en": "We will see its secret in the next part.",
+          "hi": "अगले हिस्से में इसका राज देखेंगे।"
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "ancient_city",
+          "cam": 0,
+          "weight": 1.2,
+          "params": {}
+        },
+        {
+          "scene": "archive",
+          "cam": 0,
+          "weight": 1.0999999999999999,
+          "params": {}
+        },
+        {
+          "scene": "globe",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c2",
+      "title_en": "Origins of an Empire",
+      "lines": [
+        {
+          "ur": "اب بات کرتے ہیں کہ یہ سب کہاں سے شروع ہوا۔",
+          "en": "Now let's talk about where it all started.",
+          "hi": "अब बात करते हैं कि यह सब कहाँ से शुरू हुआ।"
+        },
+        {
+          "ur": "Ottoman Empire کی کہانی چودہ th century سے شروع ہوتی ہے، لیکن اس کی بنیاد بارہ سو ننانوے میں Osman I نے رکھی تھی۔",
+          "en": "The story of the Ottoman Empire starts from the 14th century, but its foundation was laid in 1299 by Osman I.",
+          "hi": "Ottoman Empire की कहानी 14th century से शुरू होती है, लेकिन इसकी बुनियाद 1299 में Osman I ने रखी थी।"
+        },
+        {
+          "ur": "ذرا سوچیں، اس System میں Sultan سب سے اوپر ہوتا تھا۔",
+          "en": "Just think, in this system, the Sultan was at the very top.",
+          "hi": "ज़रा सोचें, इस System में Sultan सबसे ऊपर होता था।"
+        },
+        {
+          "ur": "پھر یہ سلطنت بیس th century کے شروع تک قائم رہی۔",
+          "en": "Then this empire remained established until the beginning of the 20th century.",
+          "hi": "फिर यह सल्तनत 20th century के शुरू तक कायम रही।"
+        },
+        {
+          "ur": "لیکن اس کے آگے کیا ہوا؟",
+          "en": "But what happened next?",
+          "hi": "लेकिन इसके आगे क्या हुआ?"
+        }
+      ],
+      "sources": [
+        "src2",
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "archive",
+          "cam": 1,
+          "weight": 1.2,
+          "params": {}
+        },
+        {
+          "scene": "ancient_city",
+          "cam": 1,
+          "weight": 1.0999999999999999,
+          "params": {}
+        },
+        {
+          "scene": "mountains",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c3",
+      "title_en": "Building a Superpower",
+      "lines": [
+        {
+          "ur": "چودہ سو ترپن میں Mehmed II نے Constantinople کو فتح کر لیا۔",
+          "en": "In 1453, Mehmed II conquered Constantinople.",
+          "hi": "1453 में Mehmed II ने Constantinople को जीत लिया।"
+        },
+        {
+          "ur": "پھر یہ سلطنت ایک global power بن گئی۔",
+          "en": "Then this empire became a global power.",
+          "hi": "फिर यह साम्राज्य एक global power बन गया।"
+        },
+        {
+          "ur": "ذرا سوچیں، اس نے سولہ th century میں کتنا اثر دکھایا۔",
+          "en": "Just think, how much influence it showed in the 16th century.",
+          "hi": "ज़रा सोचें, इसने 16th century में कितना प्रभाव दिखाया।"
+        },
+        {
+          "ur": "لیکن اس کا main goal کیا تھا؟",
+          "en": "But what was its main goal?",
+          "hi": "लेकिन इसका main goal क्या था?"
+        },
+        {
+          "ur": "State کا مقصد محنتی لوگوں کو خوشحال بنا کر اپنی آمدنی بڑھانا تھا۔",
+          "en": "The state's aim was to increase revenues by making productive classes prosperous.",
+          "hi": "State का लक्ष्य मेहनती लोगों को खुशहाल बनाकर अपनी आमदनी बढ़ाना था।"
+        },
+        {
+          "ur": "لیکن اس سلطنت کی طاقت کا اصل راز کیا تھا؟",
+          "en": "But what was the real secret of this empire's power?",
+          "hi": "लेकिन इस साम्राज्य की ताकत का असली राज क्या था?"
+        },
+        {
+          "ur": "لیکن اس سلطنت کی طاقت کا اصل راز کیا تھا؟",
+          "en": "But what was the real secret of this empire's power?",
+          "hi": "लेकिन इस साम्राज्य की ताकत का असली राज क्या था?"
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "ocean_ship",
+          "cam": 0,
+          "weight": 1.2,
+          "params": {}
+        },
+        {
+          "scene": "ancient_city",
+          "cam": 2,
+          "weight": 1.0999999999999999,
+          "params": {}
+        },
+        {
+          "scene": "globe",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c4",
+      "title_en": "The Height of Power",
+      "lines": [
+        {
+          "ur": "اس سلطنت نے Islamic world میں ایک ایسا duration حاصل کیا جس کی کوئی مثال نہیں تھی۔",
+          "en": "This empire achieved a duration in the Islamic world that has no equal.",
+          "hi": "इस सल्तनत ने Islamic world में एक ऐसा duration हासिल किया जिसकी कोई मिसाल नहीं थी।"
+        },
+        {
+          "ur": "Selim I سے سلطان نے Caliph کا title Lena شروع کیا۔",
+          "en": "Starting with Selim I, the Sultan began to claim the title of Caliph.",
+          "hi": "Selim I से सुल्तान ने Caliph का title लेना शुरू किया।"
+        },
+        {
+          "ur": "Imperial Harem اس Ottoman court کی سب سے اہم powers میں سے ایک تھی۔",
+          "en": "The Imperial Harem was one of the most important powers of the Ottoman court.",
+          "hi": "Imperial Harem इस Ottoman court की सबसे महत्वपूर्ण powers में से एक थी।"
+        },
+        {
+          "ur": "پھر اٹھارہ th century کے پہلے حصے میں معیشت میں بہت تیز ترقی دیکھی گئی۔",
+          "en": "Then, in the first half of the 18th century, very fast progress was seen in the economy.",
+          "hi": "फिर 18th century के पहले हिस्से में अर्थव्यवस्था में बहुत तेज़ प्रगति देखी गई।"
+        },
+        {
+          "ur": "اسی لیے پندرہ سو تئیس اور سترہ سو اڑتالیس کے درمیان سالانہ آمدنی چار گنا بڑھ گئی۔",
+          "en": "Therefore, between 1523 and 1748, the annual income increased fourfold.",
+          "hi": "इसीलिए 1523 और 1748 के बीच सालाना आमदनी चार गुना बढ़ गई।"
+        },
+        {
+          "ur": "لیکن انیس سو بارہ اور انیس سو تیرہ میں Empire کو coups کا سامنا کرنا پڑا۔",
+          "en": "But in 1912 and 1913, the Empire faced coups.",
+          "hi": "लेकिन 1912 और 1913 में Empire को coups का सामना करना पड़ा।"
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "great_bath",
+          "cam": 0,
+          "weight": 1.2,
+          "params": {}
+        },
+        {
+          "scene": "bars",
+          "cam": 0,
+          "weight": 1.5,
+          "params": {
+            "title": "Siege Casualties",
+            "values": [
+              50000,
+              180000
+            ],
+            "labels": [
+              "Christian Deaths",
+              "Enslaved People"
+            ],
+            "unit": ""
+          }
+        },
+        {
+          "scene": "ancient_city",
+          "cam": 3,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c5",
+      "title_en": "The Human Cost",
+      "lines": [
+        {
+          "ur": "فلم میں یہ پہلے ہی بتایا جا چکا ہے، لیکن اب کچھ نئی باتیں سنیں۔",
+          "en": "The film has already said this, but now listen to some new things.",
+          "hi": "फिल्म में यह पहले ही बताया जा चुका है, लेकिन अब कुछ नई बातें सुनें।"
+        },
+        {
+          "ur": "پھر پندرہ سو ستر میں Nicosia کا siege ہوا، جس میں پچاس ہزار Christians مر گئے اور ایک لاکھ اسی ہزار لوگوں کو enslaved کر دیا گیا۔",
+          "en": "Then in 1570, the siege of Nicosia happened, in which 50,000 Christians died and 180,000 people were enslaved.",
+          "hi": "फिर 1570 में Nicosia का siege हुआ, जिसमें 50,000 Christians मर गए और 180,000 लोगों को enslaved कर दिया गया।"
+        },
+        {
+          "ur": "پھر پندرہ سو ستر میں Nicosia کا siege ہوا، جس میں پچاس ہزار Christians مر گئے اور ایک لاکھ اسی ہزار لوگوں کو enslaved کر دیا گیا۔",
+          "en": "Then in 1570, the siege of Nicosia happened, in which 50,000 Christians died and 180,000 people were enslaved.",
+          "hi": "फिर 1570 में Nicosia का siege हुआ, जिसमें 50,000 Christians मर गए और 180,000 लोगों को enslaved कर दिया गया।"
+        },
+        {
+          "ur": "Ottoman Empire اور Crimean Khanate نے سترہ th century کے آخر تک Eastern Europe میں غلاموں کے لیے حملے کیے تھے۔",
+          "en": "The Ottoman Empire and Crimean Khanate conducted slave raids in Eastern Europe until the end of the 17th century.",
+          "hi": "Ottoman Empire और Crimean Khanate ने 17th century के अंत तक Eastern Europe में गुलामों के लिए हमले किए थे।"
+        }
+      ],
+      "sources": [
+        "src2",
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "ocean_ship",
+          "cam": 1,
+          "weight": 1.2,
+          "params": {}
+        },
+        {
+          "scene": "timeline",
+          "cam": 0,
+          "weight": 1.5,
+          "params": {
+            "events": [
+              {
+                "when": "1299",
+                "label": "Empire founded"
+              },
+              {
+                "when": "1453",
+                "label": "Conquered Constantinople"
+              },
+              {
+                "when": "1683",
+                "label": "Empire began decline"
+              },
+              {
+                "when": "1908",
+                "label": "Young Turk Revolution"
+              }
+            ]
+          }
+        },
+        {
+          "scene": "mountains",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c6",
+      "title_en": "The Turning Tide",
+      "lines": [
+        {
+          "ur": "لیکن سولہ سو کے آس پاس Ottoman Empire پر شدید معاشی اور فوجی دباؤ آ گیا۔",
+          "en": "But around 1600, the Ottoman Empire faced severe economic and military pressures.",
+          "hi": "लेकिन 1600 के आसपास Ottoman Empire पर गंभीर आर्थिक और सैन्य दबाव आया।"
+        },
+        {
+          "ur": "پھر انہوں نے اپنے نظام کو بدلا تاکہ سترہ th century میں طاقتور رہ سکیں۔",
+          "en": "Then they adapted their institutions to remain powerful in the 17th century.",
+          "hi": "फिर उन्होंने अपने institutions को बदल दिया ताकि 17th century में शक्तिशाली बने रहें।"
+        },
+        {
+          "ur": "ذرا سوچیں، کیا یہ تبدیلی کافی تھی؟",
+          "en": "Just think, was this change enough?",
+          "hi": "ज़रा सोचें, क्या यह बदलाव काफी था?"
+        },
+        {
+          "ur": "ذرا سوچیں، کیا یہ تبدیلی کافی تھی؟",
+          "en": "Just think, was this change enough?",
+          "hi": "ज़रा सोचें, क्या यह बदलाव काफी था?"
+        },
+        {
+          "ur": "لیکن اس سے پہلے، چودہ سو اٹھاسی میں Portuguese کا Cape of Good Hope کی discovery نے Indian Ocean میں naval wars شروع کر دی تھیں۔",
+          "en": "But before this, the Portuguese discovery of the Cape of Good Hope in 1488 started naval wars in the Indian Ocean.",
+          "hi": "लेकिन इससे पहले, 1488 में Portuguese का Cape of Good Hope की discovery ने Indian Ocean में naval wars शुरू कर दी थीं। "
+        },
+        {
+          "ur": "تاریخ دانوں میں بحث ہے کہ سولہ سو تراسی کی شکست کے بعد سلطنت زوال کا شکار ہوئی۔",
+          "en": "There is a debate among historians that the empire began to decline after the defeat in 1683.",
+          "hi": "इतिहासकारों के बीच बहस है कि 1683 की हार के बाद empire decline होना शुरू हुआ।in "
+        }
+      ],
+      "sources": [
+        "src2",
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "mountains",
+          "cam": 2,
+          "weight": 1.2,
+          "params": {}
+        },
+        {
+          "scene": "archive",
+          "cam": 3,
+          "weight": 1.0999999999999999,
+          "params": {}
+        },
+        {
+          "scene": "ocean_ship",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c7",
+      "title_en": "Legacy of the Sultan",
+      "lines": [
+        {
+          "ur": "تاریخ دانوں میں بحث ہے کہ سلطنت زوال کا شکار ہوئی۔ لیکن انیس سو آٹھ میں Young Turk Revolution ہوا اور Second Constitutional Era شروع ہوا۔",
+          "en": "Historians debate that the empire suffered a decline. But in 1908, the Young Turk Revolution occurred and the Second Constitutional Era began.",
+          "hi": "इतिहासकारों के बीच बहस है कि साम्राज्य का पतन हुआ। लेकिन 1908 में Young Turk Revolution हुआ और Second Constitutional Era शुरू हुआ।S "
+        },
+        {
+          "ur": "Committee of Union and Progress ایک بڑی پارٹی بن گئی۔ ذرا سوچیں، اس وقت Austria-Hungary نے Bosnia and Herzegovina کو اپنی ملکیت میں شامل کر لیا۔",
+          "en": "The Committee of Union and Progress became a major party. Just think, at that time Austria-Hungary annexed Bosnia and Herzegovina.",
+          "hi": "Committee of Union and Progress एक बड़ी पार्टी बन गई। जरा सोचें, उस समय Austria-Hungary ने Bosnia and Herzegovina को अपनी मिल्कियत में शामिल कर लिया।"
+        },
+        {
+          "ur": "پھر Balkan Wars (انیس سو بارہ سے انیس سو تیرہ) میں Empire نے زیادہ European علاقے کھو دیے۔ اس نے دو مرحلوں والا voting system متعارف کرایا۔",
+          "en": "Then in the Balkan Wars (1912–1913), the Empire lost most European territories. It introduced a two-stage electoral system.",
+          "hi": "फिर Balkan Wars (1912–1913) में Empire ने ज्यादा European इलाके खो दिए। इसने दो चरणों वाला voting system पेश किया।"
+        },
+        {
+          "ur": "آج یہ ہمیں بتاتا ہے کہ بڑی سلطنتیں کیسے بدلتی ہیں۔ کیا کوئی بڑی طاقت ہمیشہ قائم رہ سکتی ہے؟",
+          "en": "Today this tells us how great empires change. Can any great power remain forever?",
+          "hi": "आज यह हमें बताता है कि बड़ी सल्तनतें कैसे बदलती हैं। क्या कोई बड़ी शक्ति हमेशा कायम रह सकती है?"
+        }
+      ],
+      "sources": [
+        "src2",
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "archive",
+          "cam": 4,
+          "weight": 1.2,
+          "params": {}
+        },
+        {
+          "scene": "ancient_city",
+          "cam": 5,
+          "weight": 1.0999999999999999,
+          "params": {}
+        },
+        {
+          "scene": "globe",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    }
+  ],
+  "shorts": [
+    {
+      "slug": "the-empire-that-ruled-for-centuries",
+      "title_en": "The Empire That Ruled For Centuries",
+      "lines": [
+        {
+          "ur": "کیا آپ جانتے ہیں کہ ایک ایسا Empire تھا جس نے صدیوں تک حکومت کی؟",
+          "en": "Do you know there was an Empire that ruled for centuries?",
+          "hi": "क्या आप जानते हैं कि एक ऐसा Empire था जिसने सदियों तक हुकूमत की?"
+        },
+        {
+          "ur": "یہ Ottoman Empire ہے، جس کی کہانی چودہ th century سے شروع ہوتی ہے۔",
+          "en": "This is the Ottoman Empire, whose story starts from the 14th century.",
+          "hi": "यह Ottoman Empire है, जिसकी कहानी 14th century से शुरू होती है।"
+        },
+        {
+          "ur": "لیکن اس کی بنیاد بارہ سو ننانوے میں Osman I نے رکھی تھی۔",
+          "en": "But its foundation was laid in 1299 by Osman I.",
+          "hi": "लेकिन इसकी बुनियाद 1299 में Osman I ने रखी थी।"
+        },
+        {
+          "ur": "پھر یہ Dynasty اسلامی دنیا میں ایک ایسا record بن گئی جو بے مثال تھا۔",
+          "en": "Then this Dynasty became a record in the Islamic world that was unparalleled.",
+          "hi": "फिर यह Dynasty इस्लामी दुनिया में एक ऐसा record बन गई जो बेमिसाल था।"
+        },
+        {
+          "ur": "ذرا سوچیں، یہ کتنا بڑا دور تھا۔",
+          "en": "Just think, how long a period it was.",
+          "hi": "ज़रा सोचें, यह कितना बड़ा दौर था।"
+        },
+        {
+          "ur": "کیا آپ جانتے ہیں کہ ایک ایسا Empire تھا جس نے صدیوں تک حکومت کی؟",
+          "en": "Do you know there was an Empire that ruled for centuries?",
+          "hi": "क्या आप जानते हैं कि एक ऐसा Empire था जिसने सदियों तक हुकूमत की?"
+        },
+        {
+          "ur": "یہ سلطنت بیس th century کے شروع تک قائم رہی۔",
+          "en": "This empire remained until the early 20th century.",
+          "hi": "यह सल्तनत 20th century के शुरू तक कायम रही।"
+        },
+        {
+          "ur": "کیا آپ اس طاقت کو محسوس کر سکتے ہیں؟",
+          "en": "Can you feel this power?",
+          "hi": "क्या आप इस ताकत को महसूस कर सकते हैं?"
+        }
+      ],
+      "sources": [
+        "src2",
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "ancient_city",
+          "cam": 6,
+          "weight": 1.0,
+          "params": {}
+        },
+        {
+          "scene": "archive",
+          "cam": 5,
+          "weight": 1.0,
+          "params": {}
+        },
+        {
+          "scene": "ancient_city",
+          "cam": 7,
+          "weight": 1.0,
+          "params": {}
+        },
+        {
+          "scene": "mountains",
+          "cam": 3,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "slug": "the-brutal-reality-of-ottoman-conquests",
+      "title_en": "The Brutal Reality Of Ottoman Conquests",
+      "lines": [
+        {
+          "ur": "Ottoman Empire کی تاریخ صرف جیت نہیں، بلکہ بہت زیادہ خون اور تکلیف کی کہانی ہے۔",
+          "en": "The history of the Ottoman Empire is not just about victory, but a story of a lot of blood and pain.",
+          "hi": "ऑटोमन एम्पायर की तारीख सिर्फ जीत नहीं, बल्कि बहुत ज्यादा खून और तकलीफ की कहानी है।"
+        },
+        {
+          "ur": "ذرا سوچیں، چودہ سو ترپن میں Mehmed II نے Constantinople کو فتح کیا۔",
+          "en": "Just think, in 1453 Mehmed II conquered Constantinople.",
+          "hi": "ज़रा सोचें, 1453 में Mehmed II ने Constantinople को फतह किया।"
+        },
+        {
+          "ur": "Ottoman Empire کی تاریخ صرف جیت نہیں، بلکہ بہت زیادہ خون اور تکلیف کی کہانی ہے۔",
+          "en": "The history of the Ottoman Empire is not just about victory, but a story of a lot of blood and pain.",
+          "hi": "ऑटोमन एम्पायर की तारीख सिर्फ जीत नहीं, बल्कि बहुत ज्यादा खून और तकलीफ की कहानी है।"
+        },
+        {
+          "ur": "اسی لیے پندرہ سو ستر میں Nicosia کے siege کے دوران بہت بڑا ظلم ہوا۔",
+          "en": "That is why during the siege of Nicosia in 1570, a great cruelty occurred.",
+          "hi": "इसीलिए 1570 में Nicosia के siege के दौरान बहुत बड़ा ज़ुल्म हुआ।"
+        },
+        {
+          "ur": "اس میں پچاس ہزار Christian لوگ مارے گئے اور ایک لاکھ اسی ہزار لوگوں کو enslaved کر دیا گیا۔",
+          "en": "In this, 50,000 Christian people were killed and 180,000 people were enslaved.",
+          "hi": "इसमें 50,000 Christian लोग मारे गए और 180,000 लोगों को enslaved कर दिया गया।"
+        },
+        {
+          "ur": "لیکن وقت بدلا، پھر انیس سو بارہ سے انیس سو تیرہ کے Balkan Wars میں Empire نے اپنے زیادہ European territories کھو دیے۔",
+          "en": "But time changed, then in the 1912–1913 Balkan Wars, the Empire lost most of its European territories.",
+          "hi": "लेकिन वक्त बदला, फिर 1912–1913 के Balkan Wars में Empire ने अपने ज़्यादा European territories खो दिए।"
+        },
+        {
+          "ur": "کیا یہ صرف ایک سلطنت کی کہانی ہے یا انسانیت کا نقصان؟",
+          "en": "Is this just the story of one empire or a loss of humanity?",
+          "hi": "क्या यह सिर्फ एक सल्तनत की कहानी है या इंसानियत का नुकसान?"
+        }
+      ],
+      "sources": [
+        "src2",
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "ocean_ship",
+          "cam": 3,
+          "weight": 1.0,
+          "params": {}
+        },
+        {
+          "scene": "excavation",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {}
+        },
+        {
+          "scene": "ocean_ship",
+          "cam": 4,
+          "weight": 1.0,
+          "params": {}
+        },
+        {
+          "scene": "ancient_city",
+          "cam": 8,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    }
+  ],
+  "origin": "local_model",
+  "series_topic_id": "topic-20261226-2733bc",
+  "episode_id": "topic-20261226-2733bc-p1",
+  "part_number": 1,
+  "total_parts": 2
+}
