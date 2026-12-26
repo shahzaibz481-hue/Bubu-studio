@@ -18,6 +18,7 @@ import os
 import re
 import sys
 import tempfile
+import time
 import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -199,8 +200,9 @@ def finish_youtube(rows: list[dict[str, Any]], items: dict[str, dict[str, Any]],
     for v in yt.videos().list(part="snippet", id=",".join(list(todo)[:50])).execute().get("items", []):
         row, s = todo[v["id"]], v["snippet"]; name = f"{items[row['production_id']]['category']} | Urdu Hindi Documentaries"
         yt.videos().update(part="snippet", body={"id": v["id"], "snippet": {**{k: s[k] for k in ("title", "description", "tags") if k in s}, "categoryId": "27", "defaultLanguage": "en", "defaultAudioLanguage": "ur"}}).execute()
-        if name not in mine: mine[name] = yt.playlists().insert(part="snippet,status", body={"snippet": {"title": name, "description": "A new documentary every day. Narration in Urdu, subtitles in English. Real facts with sources.", "defaultLanguage": "en"}, "status": {"privacyStatus": "public"}}).execute()["id"]
-        there = yt.playlistItems().list(part="id", playlistId=mine[name], videoId=v["id"]).execute().get("items")
+        if new := name not in mine: mine[name] = yt.playlists().insert(part="snippet,status", body={"snippet": {"title": name, "description": "A new documentary every day. Narration in Urdu, subtitles in English. Real facts with sources.", "defaultLanguage": "en"}, "status": {"privacyStatus": "public"}}).execute()["id"]
+        if new: time.sleep(20)          # YouTube needs a moment before a new playlist can be used
+        there = [] if new else yt.playlistItems().list(part="id", playlistId=mine[name], videoId=v["id"]).execute().get("items")
         if not there: yt.playlistItems().insert(part="snippet", body={"snippet": {"playlistId": mine[name], "resourceId": {"kind": "youtube#video", "videoId": v["id"]}}}).execute()
         save(row["key"]); print(f"[publish] {row['key']}: language and playlist set")
 
