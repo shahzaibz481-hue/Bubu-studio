@@ -6,7 +6,7 @@
 "use strict";
 const REPO="shahzaibz481-hue/Bubu-studio",ROOT=new URL("../",document.currentScript.src).href,RAW=`https://raw.githubusercontent.com/${REPO}/`,V2=RAW+"documentary-studio-v2/data/doc_v2/";
 const NAME={youtube:"YouTube",tiktok:"TikTok",instagram:"Instagram",facebook:"Facebook"};
-const HOME={youtube:["@bubutouns","https://www.youtube.com/@bubutouns"],tiktok:["@bubutoonss","https://www.tiktok.com/@bubutoonss"],instagram:["@bub_utoons","https://www.instagram.com/bub_utoons/"],facebook:["Bubu Toons","https://www.facebook.com/1277090715692566"]};
+const HOME={youtube:["Bubu Noir","https://www.youtube.com/channel/UCRm4t-WrvIHlI-j2H7KZDEA"],tiktok:["@bubutoonss","https://www.tiktok.com/@bubutoonss"],instagram:["@bub_utoons","https://www.instagram.com/bub_utoons/"],facebook:["Bubu Toons","https://www.facebook.com/1277090715692566"]};
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const link=u=>/^https:\/\//.test(u||"")?esc(u):"",num=n=>n==null?"–":Number(n).toLocaleString("en"),ms=d=>d?new Date(d).getTime()||0:0;
 const when=d=>d?new Date(d).toLocaleString("en-GB",{timeZone:"Asia/Karachi",day:"numeric",month:"short",hour:"numeric",minute:"2-digit",hour12:true}):"";
@@ -33,7 +33,7 @@ function posts(D,p){
     const mine=new Map(docs.map(r=>[ytId(r.url),r])),cartoon=new Map();D.batches.forEach(b=>Object.entries(b.links||{}).forEach(([k,u])=>cartoon.set(ytId(u),k)));
     for(const v of(D.audit.videos||[])){const r=mine.get(v.id),secs=(m=>m?(+m[1]||0)*3600+(+m[2]||0)*60+(+m[3]||0):0)(/PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/.exec(v.duration||""));
       if(r){doc(r,v);continue}
-      rows.push({title:v.title,url:"https://www.youtube.com/watch?v="+v.id,when:v.publishAt||v.published,studio:cartoon.has(v.id)||v.kids||/cartoon|mishi|bobo|bubu|churail/i.test(v.title)?"cartoon":"other",kind:cartoon.has(v.id)?key(cartoon.get(v.id)):secs<=180?"Short":"Video",state:v.privacy==="public"?"posted":v.publishAt?"scheduled":v.privacy==="unlisted"?"unlisted":"private",views:v.views,likes:v.likes,comments:v.comments})}
+      rows.push({title:v.title,url:"https://www.youtube.com/watch?v="+v.id,when:v.publishAt||v.published,studio:cartoon.has(v.id)||v.kids||/cartoon|mishi|bobo|bubu(?!\s*noir)|churail/i.test(v.title)?"cartoon":"other",kind:cartoon.has(v.id)?key(cartoon.get(v.id)):secs<=180?"Short":"Video",state:v.privacy==="public"?"posted":v.publishAt?"scheduled":v.privacy==="unlisted"?"unlisted":"private",views:v.views,likes:v.likes,comments:v.comments})}
     const seen=new Set((D.audit.videos||[]).map(v=>v.id));docs.filter(r=>!seen.has(ytId(r.url))).forEach(r=>doc(r))}
   else if(p==="facebook"){
     const mine=new Map(docs.map(r=>[tail(r.url),r]));
