@@ -1,6 +1,18 @@
 {
- "updated": "2026-12-26T13:44:48Z",
+ "updated": "2026-12-26T14:36:09Z",
  "videos": [
+  {
+   "id": "4847162758848238",
+   "title": "How the Stock Market Was Born",
+   "url": "https://www.facebook.com/reel/4847162758848238/",
+   "created": "2026-12-26T04:20:53+0000",
+   "published": true,
+   "scheduled": null,
+   "length": 34.583,
+   "likes": 0,
+   "comments": 0,
+   "views": null
+  },
   {
    "id": "1159878953313328",
    "title": "The Company That Could Declare War",
@@ -875,11 +887,6 @@
  "likes": 1021,
  "total_views": 0,
  "history": [
-  {
-   "t": "2026-12-09T02:00Z",
-   "followers": 1022,
-   "views": 0
-  },
   {
    "t": "2026-12-09T04:00Z",
    "followers": 1022,
@@ -2552,6 +2559,11 @@
   },
   {
    "t": "2026-12-26T13:00Z",
+   "followers": 1021,
+   "views": 0
+  },
+  {
+   "t": "2026-12-26T14:00Z",
    "followers": 1021,
    "views": 0
   }
