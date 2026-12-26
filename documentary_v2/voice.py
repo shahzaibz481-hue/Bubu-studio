@@ -13,16 +13,18 @@ import urllib.request
 from pathlib import Path
 from typing import Any
 
+from documentary_v2.pronounce import for_voice
+
 VOICE = "ur-PK-AsadNeural"
 SHORTS_VOICE = "ur-PK-AsadNeural"
 PIPER = "https://huggingface.co/rhasspy/piper-voices/resolve/main/ur/ur_PK/fasih/medium/ur_PK-fasih-medium.onnx"
 
 
-async def _edge(text: str, out: Path, voice: str, rate: int) -> list[tuple[float, float]]:
+async def _edge(text: str, out: Path, voice: str, rate: int, pitch: int = 0) -> list[tuple[float, float]]:
     import edge_tts
     marks: list[tuple[float, float]] = []
     with out.open("wb") as fh:
-        async for c in edge_tts.Communicate(text, voice, rate=f"{rate:+d}%", boundary="WordBoundary").stream():
+        async for c in edge_tts.Communicate(text, voice, rate=f"{rate:+d}%", pitch=f"{pitch:+d}Hz", boundary="WordBoundary").stream():
             if c["type"] == "audio": fh.write(c["data"])
             elif c["type"] == "WordBoundary": marks.append((c["offset"] / 1e7, (c["offset"] + c["duration"]) / 1e7))
     return marks
@@ -37,12 +39,12 @@ def _piper(text: str, out: Path, rate: int) -> list:
     return []
 
 
-def say(text: str, wav: Path, *, rate: int = 0, voice: str = VOICE) -> dict[str, Any]:
+def say(text: str, wav: Path, *, rate: int = 0, pitch: int = 0, voice: str = VOICE) -> dict[str, Any]:
     """Speak one sentence to a trimmed 48 kHz mono WAV and return its duration, engine and word marks."""
-    raw, engine, marks, errors = wav.with_suffix(".src"), "", [], []
+    raw, engine, marks, errors = wav.with_suffix(".src"), "", [], []; text = for_voice(text)
     for attempt in range(4):
         try:
-            marks = asyncio.run(_edge(text, raw, voice, rate)); engine = f"edge-tts {voice}"
+            marks = asyncio.run(_edge(text, raw, voice, rate, pitch)); engine = f"edge-tts {voice}"
             if raw.stat().st_size > 800: break
             engine = ""
         except Exception as exc:

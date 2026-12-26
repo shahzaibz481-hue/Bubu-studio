@@ -141,6 +141,10 @@ class Writer(unittest.TestCase):
         for a, b in {"1995 میں": "انیس سو پچانوے میں", "2005 میں": "دو ہزار پانچ میں", "$1.65 billion میں": "ایک پوائنٹ چھ پانچ billion ڈالر میں", "18,000 لوگ": "اٹھارہ ہزار لوگ", "90% لوگ": "نوے فیصد لوگ", "10-12 سال": "دس سے بارہ سال", "Apollo-11 نے": "Apollo گیارہ نے", "20ویں صدی": "بیسویں صدی", "۱۹۰۰ میں": "انیس سو میں", "3400000 لوگ": "چونتیس لاکھ لوگ", "0.5 meter": "صفر پوائنٹ پانچ meter"}.items(): self.assertEqual(spoken(a), b)
         self.assertTrue(W.line_faults([{"ur": "یہ 1995 میں بنا۔", "en": "It was built then.", "hi": "यह तब बना।"}], {"1994"}), "a wrong year in the Urdu is caught")
 
+    def test_the_voice_gets_the_measured_spelling(self):
+        from documentary_v2.pronounce import for_voice
+        for a, b in {"ایک Company تھی۔": "ایک کم پنی تھی۔", "سولہ سو انیس میں": "سولہ سو اُن نِیس میں", "سترہ سو اسی میں": "سترہ سو assi میں", "راکھ اسی کلومیٹر اوپر": "راکھ assi کلومیٹر اوپر", "اسی جگہ": "اسی جگہ", "Google": "Google"}.items(): self.assertEqual(for_voice(a), b)
+
     def test_a_refused_chapter_is_tried_again_with_more_facts(self):
         facts = [{"id": i, "claim": f"Fact {i}"} for i in range(1, 12)]; seen = []
         def lines(w, task, use, *a):

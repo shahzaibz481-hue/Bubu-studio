@@ -1,0 +1,38 @@
+name: Documentary Studio V2 — Correct the voice of a finished documentary
+# Speaks the narration again and keeps the 3D picture. "build" makes and checks the new files; "apply" cancels posts of the
+# old files that are not out yet and asks the owner to approve the corrected videos.
+on:
+  workflow_dispatch:
+    inputs:
+      pid: { description: Production id, type: string, required: true }
+      step: { description: build or apply, type: choice, options: [build, apply], default: build }
+      version: { description: Number of the new version, type: string, default: "2" }
+permissions:
+  contents: write
+concurrency: { group: doc-v2-publish, cancel-in-progress: false }
+jobs:
+  revoice:
+    if: github.ref == 'refs/heads/documentary-studio-v2' && github.actor == github.repository_owner
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PID: ${{ inputs.pid }}
+      VERSION: ${{ inputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: documentary-studio-v2 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - if: inputs.step == 'build'
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg libraqm0
+          pip install -q numpy==1.26.4 pillow shapely edge-tts piper-tts faster-whisper
+          python -u -m documentary_v2.revoice build --pid "$PID" --version "$VERSION"
+      - if: inputs.step == 'apply'
+        env:
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+        run: |
+          pip install -q requests google-api-python-client google-auth numpy==1.26.4 pillow shapely
+          python -u -m documentary_v2.revoice apply --pid "$PID" --version "$VERSION"

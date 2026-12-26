@@ -74,7 +74,7 @@ def plan(data: Path, owner: str, now: datetime, routes: dict[str, str]) -> list[
             if r["status"] == "paused": r["publish_at"] = next_slot(r["platform"], {x["publish_at"] for x in rows if x["platform"] == r["platform"]}, now)
             r.update(status=wait, updated_at=utc_now_iso())
         if r["status"] in OPEN and why: r.update(status="withdrawn", error=why, updated_at=utc_now_iso())
-        elif r["status"] == "withdrawn" and not why: r.update(status=wait, error="", updated_at=utc_now_iso(), publish_at=next_slot(r["platform"], {x["publish_at"] for x in rows if x["platform"] == r["platform"]}, now))
+        elif r["status"] == "withdrawn" and not why: r.update(video_url=items[r["production_id"]]["video_url"], approved_at=items[r["production_id"]]["approved_at"], status=wait, error="", updated_at=utc_now_iso(), publish_at=next_slot(r["platform"], {x["publish_at"] for x in rows if x["platform"] == r["platform"]}, now))
     for pid, item in items.items():
         if may_publish(item, owner): continue
         for p in PLATFORMS[item["mode"]]:
