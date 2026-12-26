@@ -35,6 +35,11 @@ class Search(unittest.TestCase):
         for name in ("tiktok", "instagram"):
             text = seo[name]["caption"]; self.assertTrue(text.startswith(f"{p['subject']}: The Warning | Part 2/6")); self.assertIn("But what was wrong? Tell us in the comments.", text); self.assertIn("Part 3: The Night.", text)
 
+    def test_the_channel_is_named_once_and_only_on_youtube(self):
+        p = PACKS[0]; seo = Q.build_platform_seo(p["title_en"], "Science", "A first line.", p["summary_en"], p["keywords"], p["sources"], subject=p["subject"])
+        for k in ("youtube", "youtube_shorts"): text = seo[k]["description"]; self.assertEqual(text.count("Subscribe to Bubu Noir"), 1); self.assertEqual(Q.with_channel(text), text); self.assertLess(text.index("Bubu Noir"), text.index("Sources"))
+        for k in ("tiktok", "instagram", "facebook"): self.assertNotIn("Bubu Noir", seo[k]["caption"])
+
     def test_the_picture_ends_with_the_next_step(self):
         from documentary_v2.storyboard import end_card
         self.assertEqual(end_card({"mode": "clip", "part": 2, "next": "The Night"})[0], "Part 3: The Night"); self.assertEqual(end_card({"mode": "clip", "part": 6, "next": ""})[0], "A new story every day"); self.assertIn("Subscribe", end_card({"mode": "main"})[1])

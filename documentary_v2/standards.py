@@ -15,6 +15,7 @@ SAMPLE_MIN_SECONDS, SAMPLE_MAX_SECONDS = 12.0, 18.0   # a style clip the owner a
 RESOLUTION = {"main": "1920x1080", "short": "1080x1920", "clip": "1080x1920", "sample": "1920x1080"}
 SHORTS_PER_MAIN, CLIPS_PER_MAIN = 2, 6
 DAILY_MAINS, WEEKLY_MAINS = 1, 7
+YOUTUBE_NAME = "Bubu Noir"   # the owner renamed the YouTube channel on 26 Dec 2026; the other accounts keep their names
 REPO = "shahzaibz481-hue/Bubu-studio"
 RELEASE_BASE = f"https://github.com/{REPO}/releases/download/"
 

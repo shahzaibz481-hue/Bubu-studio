@@ -13,6 +13,8 @@ from collections import defaultdict
 from datetime import datetime, timedelta, timezone
 from typing import Any, Callable
 
+from documentary_v2.standards import YOUTUBE_NAME
+
 WEEKLY_QUOTAS: dict[str, dict[str, Any]] = {
     "youtube_long": {"per_week": 7, "aspect": "16:9", "resolution": "1920x1080"},
     "youtube_shorts": {"per_week": 14, "aspect": "9:16", "resolution": "1080x1920"},
@@ -84,6 +86,13 @@ def _tags(items: list[str], limit: int = 460) -> list[str]:
 def _fit(limit: int, *choices: str) -> str: return next((c for c in choices if len(c) <= limit), choices[-1][:limit])
 
 
+def with_channel(text: str) -> str:
+    """A YouTube description with the channel's name in it, once, before the list of sources."""
+    line = f"Subscribe to {YOUTUBE_NAME} for a new documentary every day."
+    if line in text: return text
+    return text.replace("\n\nSources\n", f"\n{line}\n\nSources\n", 1) if "\n\nSources\n" in text else f"{text.rstrip()}\n\n{line}"
+
+
 def build_platform_seo(topic_title: str, category_title: str, hook: str, summary: str, keywords: list[str], sources: list[dict[str, str]], historical_posts: list[dict[str, Any]] | None = None, *, chapters: list[tuple[float, str]] | None = None, mode: str = "main", part: tuple[int, int] = (0, 0), subject: str = "", searches: list[str] | None = None, native: tuple[str, ...] = (), scene: str = "", question: str = "", after: str = "") -> dict[str, Any]:
     """English titles, descriptions, hashtags and tags written separately for each platform. The narration is Urdu, which
     Hindi speakers follow as well; `native` is the opening line in Urdu and Hindi script, for people who search in those letters. `scene` names what one part is about, so that no two parts read the same.
@@ -107,6 +116,7 @@ def build_platform_seo(topic_title: str, category_title: str, hook: str, summary
         "instagram": {"caption": f"{lead}\n\n{hook}\n{subject} documentary in Urdu / Hindi.\n\n{ask}\n{follow}\n\n{tag(5, word(subject), '#documentary', '#urdu')}"[:2200], "aspect_ratio": "9:16", "schedule": when("instagram")},   # TikTok and Instagram allow five hashtags
         "facebook": {"title": name[:250], "caption": f"{hook}\n{about}\n\n{summary}\n\n{ask}\n\n{own + chr(10) * 2 if own else ''}{note}\n\nSources\n{src}\n\n{tag(4, word(subject), '#documentary', '#urdu')}", "aspect_ratio": "16:9 / 9:16", "schedule": when("facebook")},
     }
+    for k in ("youtube", "youtube_shorts"): out[k]["description"] = with_channel(out[k]["description"])
     return {**out, "subject": subject, "searches": found, "checks": seo_checks(out, subject, mode)}
 
 

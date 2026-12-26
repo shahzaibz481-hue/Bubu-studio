@@ -27,7 +27,7 @@ from typing import Any, Callable
 from documentary_v2 import standards as S
 from documentary_v2.checkpoint_manager import atomic_write_json, utc_now_iso
 from documentary_v2.decisions import settings
-from documentary_v2.seo_scheduler import best_slots
+from documentary_v2.seo_scheduler import best_slots, with_channel
 
 DATA, LOG, PKT = Path("data/doc_v2"), "publish_log.json", timezone(timedelta(hours=5))
 GO_LIVE = "2026-12-25T17:29:00+00:00"   # the owner asked for publishing at this moment; earlier approvals were only reviews
@@ -83,6 +83,8 @@ def plan(data: Path, owner: str, now: datetime, routes: dict[str, str]) -> list[
             if (key := f"{pid}|{p}") in have: continue
             at = next_slot(p, {r["publish_at"] for r in rows if r["platform"] == p and r["status"] not in CLOSED}, now, seen)
             rows.append({"key": key, "production_id": pid, "platform": p, "mode": item["mode"], "route": routes[p], "status": wait, "publish_at": at, "tries": 0, "url": "", "error": "", "video_url": item["video_url"], "thumbnail_url": item.get("thumbnail_url", ""), "duration_seconds": item["duration_seconds"], **text_for(item, p), "approved_at": item["approved_at"], "approved_by": item["approved_by"], "created_at": utc_now_iso(), "updated_at": utc_now_iso()})
+    for r in rows:
+        if r["platform"] == "youtube" and r["status"] in OPEN: r["text"] = with_channel(r["text"])
     for r in rows:   # a waiting Short sends its viewers to the full film once that has an address
         full = next((x["url"] for x in rows if x["mode"] == "main" and x["platform"] == "youtube" and x["url"] and r["production_id"].startswith(x["production_id"] + "-")), "")
         if full and r["status"] in OPEN and r["platform"] in ("youtube", "facebook") and full not in r["text"]: r["text"] = f"Full documentary: {full}\n\n{r['text']}"
