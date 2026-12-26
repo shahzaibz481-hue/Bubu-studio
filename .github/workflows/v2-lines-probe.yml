@@ -1,0 +1,9 @@
+name: probe lines
+on: { push: { branches: [claude/project-thread-kuaq56], paths: [lines_probe.py] } }
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get install -y -q ffmpeg >/dev/null 2>&1; pip -q install edge-tts soundfile transformers torch --extra-index-url https://download.pytorch.org/whl/cpu; python -u lines_probe.py
