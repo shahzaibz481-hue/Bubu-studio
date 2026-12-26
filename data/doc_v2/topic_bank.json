@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26T18:50:49.836413+00:00",
+  "updated": "2026-12-26T18:53:45.061189+00:00",
   "topics": {
     "history-civilizations": [
       {
@@ -2008,7 +2008,7 @@
         "title": "Nancy Grace Roman Space Telescope",
         "about": "NASA infrared space telescope launched in 2026",
         "kind": "Unsolved problems in astronomy",
-        "readers": 170058,
+        "readers": 171572,
         "languages": 44
       },
       {
@@ -3210,6 +3210,294 @@
       }
     ],
     "science-universe": [
+      {
+        "title": "Deepfake",
+        "about": "Realistic artificially generated media",
+        "kind": "in technology",
+        "readers": 30143,
+        "languages": 59,
+        "new": true,
+        "since": ""
+      },
+      {
+        "title": "Generative adversarial network",
+        "about": "Machine learning framework",
+        "kind": "in technology",
+        "readers": 7063,
+        "languages": 29,
+        "new": true,
+        "since": ""
+      },
+      {
+        "title": "DeviantArt",
+        "about": "American online art community",
+        "kind": "in technology",
+        "readers": 34469,
+        "languages": 47,
+        "new": true,
+        "since": ""
+      },
+      {
+        "title": "Nissan GT-R",
+        "about": "Sports car manufactured by Japanese automobile manufacturer Nissan",
+        "kind": "in technology",
+        "readers": 39850,
+        "languages": 38,
+        "new": true,
+        "since": ""
+      },
+      {
+        "title": "Navi Mumbai International Airport",
+        "about": "International airport in Maharashtra, India",
+        "kind": "in technology",
+        "readers": 15602,
+        "languages": 14,
+        "new": true,
+        "since": ""
+      },
+      {
+        "title": "Fiat 500 (2007)",
+        "about": "City car",
+        "kind": "in technology",
+        "readers": 9871,
+        "languages": 27,
+        "new": true,
+        "since": ""
+      },
+      {
+        "title": "Sauber Motorsport",
+        "about": "Swiss motorsport engineering company",
+        "kind": "in technology",
+        "readers": 9446,
+        "languages": 54,
+        "new": true,
+        "since": ""
+      },
+      {
+        "title": "Intelligent agent",
+        "about": "Software agent which acts autonomously",
+        "kind": "in technology",
+        "readers": 5308,
+        "languages": 39,
+        "new": true,
+        "since": ""
+      },
+      {
+        "title": "Ford Escape",
+        "about": "Compact crossover SUV manufactured by Ford",
+        "kind": "in technology",
+        "readers": 15897,
+        "languages": 21,
+        "new": true,
+        "since": ""
+      },
+      {
+        "title": "Chevrolet Cavalier",
+        "about": "Compact car",
+        "kind": "in technology",
+        "readers": 10508,
+        "languages": 20,
+        "new": true,
+        "since": ""
+      },
+      {
+        "title": "Juniper Networks",
+        "about": "American multinational technology company",
+        "kind": "in technology",
+        "readers": 5538,
+        "languages": 28,
+        "new": true,
+        "since": ""
+      },
+      {
+        "title": "Audi A4",
+        "about": "Luxury compact executive car",
+        "kind": "in technology",
+        "readers": 24036,
+        "languages": 45,
+        "new": true,
+        "since": ""
+      },
+      {
+        "title": "Renault Mégane",
+        "about": "Car model manufactured by Renault",
+        "kind": "in technology",
+        "readers": 10623,
+        "languages": 36,
+        "new": true,
+        "since": ""
+      },
+      {
+        "title": "Ford Focus",
+        "about": "Compact/small family car manufactured by the Ford Motor Company 1998–2025",
+        "kind": "in technology",
+        "readers": 19186,
+        "languages": 43,
+        "new": true,
+        "since": ""
+      },
+      {
+        "title": "Generative art",
+        "about": "Art created by a set of rules, often using computers",
+        "kind": "in technology",
+        "readers": 2843,
+        "languages": 26,
+        "new": true,
+        "since": ""
+      },
+      {
+        "title": "Tianwen-2",
+        "about": "Chinese asteroid and comet exploration mission",
+        "kind": "in spaceflight",
+        "readers": 7314,
+        "languages": 19,
+        "new": true,
+        "since": ""
+      },
+      {
+        "title": "Tesla Model S",
+        "about": "Battery-electric full-size car",
+        "kind": "in technology",
+        "readers": 13678,
+        "languages": 43,
+        "new": true,
+        "since": "2026-12-26"
+      },
+      {
+        "title": "Noida International Airport",
+        "about": "International airport in Uttar Pradesh, India",
+        "kind": "in technology",
+        "readers": 13575,
+        "languages": 12,
+        "new": true,
+        "since": "2026-12-26"
+      },
+      {
+        "title": "Audi A1",
+        "about": "Subcompact luxury car by Audi",
+        "kind": "in technology",
+        "readers": 5964,
+        "languages": 35,
+        "new": true,
+        "since": "2026-12-26"
+      },
+      {
+        "title": "Daihatsu Copen",
+        "about": "2-door convertible kei car",
+        "kind": "in technology",
+        "readers": 5374,
+        "languages": 16,
+        "new": true,
+        "since": "2026-12-26"
+      },
+      {
+        "title": "Chevrolet Malibu",
+        "about": "American mid-sized car",
+        "kind": "in technology",
+        "readers": 20813,
+        "languages": 28,
+        "new": true,
+        "since": "2026-12-26"
+      },
+      {
+        "title": "Cox Communications",
+        "about": "American cable provider",
+        "kind": "in technology",
+        "readers": 6334,
+        "languages": 8,
+        "new": true,
+        "since": "2026-12-26"
+      },
+      {
+        "title": "Great Western Railway (train operating company)",
+        "about": "Train operating company in Great Britain",
+        "kind": "in technology",
+        "readers": 16730,
+        "languages": 12,
+        "new": true,
+        "since": "2026-12-26"
+      },
+      {
+        "title": "Audi A8",
+        "about": "Full-size luxury sedan",
+        "kind": "in technology",
+        "readers": 17466,
+        "languages": 37,
+        "new": true,
+        "since": "2026-12-26"
+      },
+      {
+        "title": "Volkswagen Touareg",
+        "about": "Mid-size luxury crossover SUV",
+        "kind": "in technology",
+        "readers": 16149,
+        "languages": 38,
+        "new": true,
+        "since": "2026-12-26"
+      },
+      {
+        "title": "Excite (web portal)",
+        "about": "Internet portal",
+        "kind": "in technology",
+        "readers": 4124,
+        "languages": 15,
+        "new": true,
+        "since": "2026-12-26"
+      },
+      {
+        "title": "John Wayne Airport",
+        "about": "Airport in California, U.S.",
+        "kind": "in technology",
+        "readers": 95893,
+        "languages": 31,
+        "new": true,
+        "since": "2026-12-26"
+      },
+      {
+        "title": "Solar eclipse of August 12, 2026",
+        "about": "Total solar eclipse",
+        "kind": "in science",
+        "readers": 5073,
+        "languages": 42,
+        "new": true,
+        "since": "2026-12-26"
+      },
+      {
+        "title": "Expedition 75",
+        "about": "Current long-duration mission to the International Space Station",
+        "kind": "in spaceflight",
+        "readers": 3058,
+        "languages": 8,
+        "new": true,
+        "since": "2026-12-26"
+      },
+      {
+        "title": "Martian Moons eXploration",
+        "about": "Japanese sample-return mission to Phobos",
+        "kind": "in spaceflight",
+        "readers": 3787,
+        "languages": 18,
+        "new": true,
+        "since": "2026-12-26"
+      },
+      {
+        "title": "Starlink",
+        "about": "SpaceX satellite Internet constellation",
+        "kind": "in spaceflight",
+        "readers": 54544,
+        "languages": 70,
+        "new": true,
+        "since": "2026-12-26"
+      },
+      {
+        "title": "Artemis II",
+        "about": "2026 crewed flyby of the Moon",
+        "kind": "in spaceflight",
+        "readers": 42016,
+        "languages": 70,
+        "new": true,
+        "since": "2026-12-26"
+      },
       {
         "title": "France",
         "about": "Country primarily in Western Europe",
@@ -11066,6 +11354,7 @@
   },
   "new_collected": {
     "history-civilizations": "2026-12-26T18:49:45.739285+00:00",
-    "mystery-unsolved": "2026-12-26T18:50:49.836403+00:00"
+    "mystery-unsolved": "2026-12-26T18:50:49.836403+00:00",
+    "science-universe": "2026-12-26T18:53:45.061176+00:00"
   }
 }
