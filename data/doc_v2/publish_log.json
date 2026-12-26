@@ -5,22 +5,22 @@
     "platform": "youtube",
     "mode": "main",
     "route": "vidiq",
-    "status": "withdrawn",
-    "publish_at": "2026-12-26T18:00:00+05:00",
+    "status": "pending",
+    "publish_at": "2026-12-27T18:00:00+05:00",
     "tries": 0,
-    "url": "https://www.youtube.com/watch?v=sVqzNPgOsdU",
-    "error": "Taken back on the owner's wish: the map is being corrected.",
-    "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261225-business-bil-65565d7f/main_v2.mp4",
+    "url": "",
+    "error": "",
+    "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261225-business-bil-65565d7f/main_v3.mp4",
     "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261225-business-bil-65565d7f/main.jpg",
     "duration_seconds": 191.04,
-    "title": "VOC: The Company With Its Own Army | Dutch East India Company Urdu Documentary",
-    "text": "Imagine a private company with its own army, its own warships and even its own coins.\nDutch East India Company documentary in Urdu: real facts, sources below.\n\nThe Dutch East India Company sold shares to the public, sailed thousands of ships and could wage war. This film follows how a trading company became a power, and what its profits cost other people.\n\nNarration: Urdu. Subtitles: English.\n\nChapters\n0:00 A Company With an Army\n0:22 It Began With Spices\n0:51 Anyone Could Buy a Share\n1:19 Bigger Than a Business\n1:48 The Dark Side\n2:16 How a Giant Fell\n2:44 What It Left Behind\n\nWhich part surprised you most? Tell us in the comments.\n\nSources\n- University of Massachusetts Dartmouth: The VOC: https://euro.sites.umassd.edu/files/2017/02/thevoc.pdf\n- Wikipedia: Dutch East India Company: https://en.wikipedia.org/wiki/Dutch_East_India_Company\n\n#DutchEastIndiaCompany #UrduDocumentary #Documentary #VOC #FirstStockExchange",
+    "title": "VOC: The Company With Its Own Army | Dutch East India Company Urdu Hindi Documentary",
+    "text": "Imagine a private company with its own army, its own warships and even its own coins.\nDutch East India Company documentary in Urdu / Hindi: real facts, sources below.\n\nThe Dutch East India Company sold shares to the public, sailed thousands of ships and could wage war. This film follows how a trading company became a power, and what its profits cost other people.\n\nذرا imagine کریں، ایک private company جس کے پاس اپنی army ہو، اپنے جنگی جہاز ہوں، اور اپنے coins بھی۔\nज़रा सोचिए, एक निजी कंपनी जिसके पास अपनी फ़ौज हो, अपने जंगी जहाज़ हों, और अपने सिक्के भी।\n\nNarration: Urdu. Subtitles: English.\n\nChapters\n0:00 A Company With an Army\n0:22 It Began With Spices\n0:51 Anyone Could Buy a Share\n1:19 Bigger Than a Business\n1:48 The Dark Side\n2:16 How a Giant Fell\n2:44 What It Left Behind\n\nWhich part surprised you most? Tell us in the comments.\n\nSources\n- University of Massachusetts Dartmouth: The VOC: https://euro.sites.umassd.edu/files/2017/02/thevoc.pdf\n- Wikipedia: Dutch East India Company: https://en.wikipedia.org/wiki/Dutch_East_India_Company\n\n#DutchEastIndiaCompany #UrduDocumentary #Documentary #VOC #FirstStockExchange",
     "tags": [
       "Dutch East India Company",
       "Dutch East India Company documentary",
       "Dutch East India Company urdu",
+      "Dutch East India Company hindi",
       "dutch east india company explained",
-      "dutch east india company hindi",
       "dutch east india company history",
       "history of dutch east india company",
       "dutch east india company voc",
@@ -34,10 +34,10 @@
       "company documentary",
       "Urdu documentary"
     ],
-    "approved_at": "2026-12-26T04:20:11.355115+00:00",
+    "approved_at": "2026-12-26T12:20:52.390667+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-25T22:29:27.587056+00:00",
-    "updated_at": "2026-12-26T12:19:00.268714+00:00",
+    "updated_at": "2026-12-26T12:21:18.166054+00:00",
     "history": [
       {
         "at": "2026-12-26T04:16:16.933281+00:00",
@@ -86,21 +86,21 @@
     "platform": "facebook",
     "mode": "main",
     "route": "api",
-    "status": "withdrawn",
+    "status": "pending",
     "publish_at": "2026-12-26T21:00:00+05:00",
-    "tries": 2,
+    "tries": 0,
     "url": "",
-    "error": "The map now shows Pakistan as the Government of Pakistan does. Waiting for a new approval.",
-    "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261225-business-bil-65565d7f/main_v2.mp4",
+    "error": "",
+    "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261225-business-bil-65565d7f/main_v3.mp4",
     "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261225-business-bil-65565d7f/main.jpg",
     "duration_seconds": 191.04,
     "title": "VOC: The Company With Its Own Army",
-    "text": "Imagine a private company with its own army, its own warships and even its own coins.\n\nThe Dutch East India Company sold shares to the public, sailed thousands of ships and could wage war. This film follows how a trading company became a power, and what its profits cost other people.\n\nNarration: Urdu. Subtitles: English.\n\nSources\n- University of Massachusetts Dartmouth: The VOC: https://euro.sites.umassd.edu/files/2017/02/thevoc.pdf\n- Wikipedia: Dutch East India Company: https://en.wikipedia.org/wiki/Dutch_East_India_Company\n\n#DutchEastIndiaCompany #documentary #urdu #VOC",
+    "text": "Imagine a private company with its own army, its own warships and even its own coins.\nDutch East India Company documentary in Urdu / Hindi: real facts, sources below.\n\nThe Dutch East India Company sold shares to the public, sailed thousands of ships and could wage war. This film follows how a trading company became a power, and what its profits cost other people.\n\nذرا imagine کریں، ایک private company جس کے پاس اپنی army ہو، اپنے جنگی جہاز ہوں، اور اپنے coins بھی۔\nज़रा सोचिए, एक निजी कंपनी जिसके पास अपनी फ़ौज हो, अपने जंगी जहाज़ हों, और अपने सिक्के भी।\n\nNarration: Urdu. Subtitles: English.\n\nSources\n- University of Massachusetts Dartmouth: The VOC: https://euro.sites.umassd.edu/files/2017/02/thevoc.pdf\n- Wikipedia: Dutch East India Company: https://en.wikipedia.org/wiki/Dutch_East_India_Company\n\n#DutchEastIndiaCompany #documentary #urdu #VOC",
     "tags": [],
-    "approved_at": "2026-12-26T04:20:11.355115+00:00",
+    "approved_at": "2026-12-26T12:20:52.390667+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-25T22:29:27.587086+00:00",
-    "updated_at": "2026-12-26T12:20:15.533920+00:00",
+    "updated_at": "2026-12-26T12:21:18.166141+00:00",
     "history": [
       {
         "at": "2026-12-25T22:29:28.942571+00:00",
@@ -246,10 +246,10 @@
     "platform": "tiktok",
     "mode": "clip",
     "route": "vidiq",
-    "status": "scheduled",
+    "status": "published",
     "publish_at": "2026-12-26T13:30:00+05:00",
     "tries": 0,
-    "url": "",
+    "url": "https://www.tiktok.com/@bubutoonss/video/7723527272304512277",
     "error": "",
     "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261225-business-bil-65565d7f/part-02_v2.mp4",
     "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261225-business-bil-65565d7f/part-02.jpg",
@@ -260,7 +260,7 @@
     "approved_at": "2026-12-26T04:20:11.400548+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-25T22:29:27.587183+00:00",
-    "updated_at": "2026-12-26T06:24:15.115820+00:00",
+    "updated_at": "2026-12-26T12:21:18.154082+00:00",
     "history": [
       {
         "at": "2026-12-26T04:16:16.939493+00:00",
@@ -278,6 +278,12 @@
         "status": "scheduled",
         "url": "",
         "error": ""
+      },
+      {
+        "at": "2026-12-26T12:21:18.154097+00:00",
+        "status": "published",
+        "url": "https://www.tiktok.com/@bubutoonss/video/7723527272304512277",
+        "error": ""
       }
     ],
     "post_id": "1954b907-6f73-434f-bac0-23cce6a27ce6"
@@ -288,10 +294,10 @@
     "platform": "instagram",
     "mode": "clip",
     "route": "vidiq",
-    "status": "scheduled",
+    "status": "published",
     "publish_at": "2026-12-26T13:45:00+05:00",
     "tries": 0,
-    "url": "",
+    "url": "https://www.instagram.com/reel/DhZ9IqJCA-y/",
     "error": "",
     "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261225-business-bil-65565d7f/part-02_v2.mp4",
     "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261225-business-bil-65565d7f/part-02.jpg",
@@ -302,7 +308,7 @@
     "approved_at": "2026-12-26T04:20:11.400548+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-25T22:29:27.587207+00:00",
-    "updated_at": "2026-12-26T06:24:15.123735+00:00",
+    "updated_at": "2026-12-26T12:21:18.155997+00:00",
     "history": [
       {
         "at": "2026-12-26T04:16:16.940750+00:00",
@@ -320,6 +326,12 @@
         "status": "scheduled",
         "url": "",
         "error": ""
+      },
+      {
+        "at": "2026-12-26T12:21:18.156004+00:00",
+        "status": "published",
+        "url": "https://www.instagram.com/reel/DhZ9IqJCA-y/",
+        "error": ""
       }
     ],
     "post_id": "4e067fdc-67bf-42ba-9671-d658b48bc272"
@@ -330,10 +342,10 @@
     "platform": "tiktok",
     "mode": "clip",
     "route": "vidiq",
-    "status": "scheduled",
+    "status": "published",
     "publish_at": "2026-12-26T15:00:00+05:00",
     "tries": 0,
-    "url": "",
+    "url": "https://www.tiktok.com/@bubutoonss/video/7723550955332996373",
     "error": "",
     "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261225-business-bil-65565d7f/part-03_v2.mp4",
     "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261225-business-bil-65565d7f/part-03.jpg",
@@ -344,7 +356,7 @@
     "approved_at": "2026-12-26T04:20:11.426683+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-25T22:29:27.587247+00:00",
-    "updated_at": "2026-12-26T06:24:15.116942+00:00",
+    "updated_at": "2026-12-26T12:21:18.157666+00:00",
     "history": [
       {
         "at": "2026-12-26T04:16:16.941939+00:00",
@@ -362,6 +374,12 @@
         "status": "scheduled",
         "url": "",
         "error": ""
+      },
+      {
+        "at": "2026-12-26T12:21:18.157674+00:00",
+        "status": "published",
+        "url": "https://www.tiktok.com/@bubutoonss/video/7723550955332996373",
+        "error": ""
       }
     ],
     "post_id": "7df186d0-9ec0-4a99-b9eb-8aba58b57911"
@@ -372,10 +390,10 @@
     "platform": "instagram",
     "mode": "clip",
     "route": "vidiq",
-    "status": "scheduled",
+    "status": "published",
     "publish_at": "2026-12-26T15:15:00+05:00",
     "tries": 0,
-    "url": "",
+    "url": "https://www.instagram.com/reel/DhaHVsLRml8/",
     "error": "",
     "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261225-business-bil-65565d7f/part-03_v2.mp4",
     "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261225-business-bil-65565d7f/part-03.jpg",
@@ -386,7 +404,7 @@
     "approved_at": "2026-12-26T04:20:11.426683+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-25T22:29:27.587282+00:00",
-    "updated_at": "2026-12-26T06:24:15.124800+00:00",
+    "updated_at": "2026-12-26T12:21:18.159250+00:00",
     "history": [
       {
         "at": "2026-12-26T04:16:16.943232+00:00",
@@ -404,6 +422,12 @@
         "status": "scheduled",
         "url": "",
         "error": ""
+      },
+      {
+        "at": "2026-12-26T12:21:18.159257+00:00",
+        "status": "published",
+        "url": "https://www.instagram.com/reel/DhaHVsLRml8/",
+        "error": ""
       }
     ],
     "post_id": "a30d44ba-150a-4ef8-870f-24825f3ed11e"
@@ -414,10 +438,10 @@
     "platform": "tiktok",
     "mode": "clip",
     "route": "vidiq",
-    "status": "scheduled",
+    "status": "published",
     "publish_at": "2026-12-26T16:30:00+05:00",
     "tries": 0,
-    "url": "",
+    "url": "https://www.tiktok.com/@bubutoonss/video/7723573735877315858",
     "error": "",
     "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261225-business-bil-65565d7f/part-04_v2.mp4",
     "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261225-business-bil-65565d7f/part-04.jpg",
@@ -428,7 +452,7 @@
     "approved_at": "2026-12-26T04:20:11.434364+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-25T22:29:27.587326+00:00",
-    "updated_at": "2026-12-26T06:24:15.117869+00:00",
+    "updated_at": "2026-12-26T12:21:18.160893+00:00",
     "history": [
       {
         "at": "2026-12-26T04:16:16.944375+00:00",
@@ -446,6 +470,12 @@
         "status": "scheduled",
         "url": "",
         "error": ""
+      },
+      {
+        "at": "2026-12-26T12:21:18.160901+00:00",
+        "status": "published",
+        "url": "https://www.tiktok.com/@bubutoonss/video/7723573735877315858",
+        "error": ""
       }
     ],
     "post_id": "0e5f57f7-51ce-44d0-b6b0-87fbf3608b1c"
@@ -456,10 +486,10 @@
     "platform": "instagram",
     "mode": "clip",
     "route": "vidiq",
-    "status": "scheduled",
+    "status": "published",
     "publish_at": "2026-12-26T16:45:00+05:00",
     "tries": 0,
-    "url": "",
+    "url": "https://www.instagram.com/reel/DhaRotCv_HD/",
     "error": "",
     "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261225-business-bil-65565d7f/part-04_v2.mp4",
     "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261225-business-bil-65565d7f/part-04.jpg",
@@ -470,7 +500,7 @@
     "approved_at": "2026-12-26T04:20:11.434364+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-25T22:29:27.587362+00:00",
-    "updated_at": "2026-12-26T06:24:15.125718+00:00",
+    "updated_at": "2026-12-26T12:21:18.162451+00:00",
     "history": [
       {
         "at": "2026-12-26T04:16:16.945731+00:00",
@@ -487,6 +517,12 @@
         "at": "2026-12-26T06:24:15.125722+00:00",
         "status": "scheduled",
         "url": "",
+        "error": ""
+      },
+      {
+        "at": "2026-12-26T12:21:18.162477+00:00",
+        "status": "published",
+        "url": "https://www.instagram.com/reel/DhaRotCv_HD/",
         "error": ""
       }
     ],
