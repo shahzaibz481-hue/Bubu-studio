@@ -1,0 +1,5 @@
+{
+  "checked_at": "2026-12-26T15:30:14.585264+00:00",
+  "available": false,
+  "reason": "HttpError: <HttpError 403 when requesting  returned \"YouTube Analytics API has not been used in project 68525759206 before or it is disabled. Enable it by visiting  then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.\". Details: \"[{'m"
+}
