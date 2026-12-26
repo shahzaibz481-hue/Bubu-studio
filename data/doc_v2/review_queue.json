@@ -13366,5 +13366,1137 @@
     "publishing_triggered": false,
     "submitted_at": "2026-12-26T21:05:28.630407+00:00",
     "decision_history": []
+  },
+  {
+    "production_id": "doc2-20261226-hidden-world-f2467d59-short-01",
+    "main_production_id": "doc2-20261226-hidden-world-f2467d59",
+    "pack_id": "krakatoa-loudest-sound-4",
+    "mode": "short",
+    "title": "The Sound Heard 4,800 km Away",
+    "on_screen_language": "English",
+    "summary": "In August 1883 a volcano between Java and Sumatra exploded so loudly that people heard it thousands of kilometres away. This film follows the blast, the waves and the ash, and the new island that rose afterwards.",
+    "language": "Urdu",
+    "category": "Hidden World & Geography",
+    "category_slug": "hidden-world-geography",
+    "duration_seconds": 37.17,
+    "size_mb": 27.31,
+    "output_resolution": "1080x1920",
+    "native_resolution": "1080x1920",
+    "fps": 24,
+    "render_engine": "blender_3d",
+    "render_evidence": {
+      "software": "Blender 5.0.1",
+      "frames": 892,
+      "machine_minutes": 114
+    },
+    "video_path": "data/doc_v2/runs/doc2-20261226-hidden-world-f2467d59/short-01.mp4",
+    "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/short-01.mp4",
+    "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/short-01.jpg",
+    "subtitle_urls": {
+      "en_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261226-hidden-world-f2467d59/short-01_subtitles_en.vtt",
+      "ur_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261226-hidden-world-f2467d59/short-01_subtitles_ur.vtt",
+      "hi_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261226-hidden-world-f2467d59/short-01_subtitles_hi.vtt",
+      "ur_srt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261226-hidden-world-f2467d59/short-01_subtitles_ur.srt"
+    },
+    "audio": {
+      "engine": "edge-tts ur-PK-AsadNeural, edge-tts ur-PK-UzmaNeural",
+      "voice_narrated": true
+    },
+    "sources": [
+      {
+        "id": "noaa",
+        "title": "NOAA: Day of the historic Krakatau eruption, 1883",
+        "url": "https://www.ncei.noaa.gov/news/day-historic-krakatau-eruption-1883"
+      },
+      {
+        "id": "wiki",
+        "title": "Wikipedia: 1883 eruption of Krakatoa",
+        "url": "https://en.wikipedia.org/wiki/1883_eruption_of_Krakatoa"
+      }
+    ],
+    "facts": [
+      {
+        "claim": "The great eruption took place on 26 and 27 August 1883",
+        "sources": [
+          "noaa",
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The northern two-thirds of the island collapsed beneath the sea",
+        "sources": [
+          "noaa"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "About 36,000 people died, most of them in tsunamis",
+        "sources": [
+          "noaa",
+          "wiki"
+        ],
+        "status": "estimate"
+      },
+      {
+        "claim": "The final explosion was heard about 4,600 to 4,800 km away",
+        "sources": [
+          "noaa",
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "Pressure waves were recorded on instruments around the world",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "Ash rose about 80 km and brought darkness for two and a half days",
+        "sources": [
+          "noaa"
+        ],
+        "status": "estimate"
+      },
+      {
+        "claim": "Temperatures fell by up to about half a degree in the following year",
+        "sources": [
+          "noaa",
+          "wiki"
+        ],
+        "status": "estimate"
+      },
+      {
+        "claim": "Anak Krakatau grew inside the old caldera from the 1920s",
+        "sources": [
+          "noaa"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "A collapse of Anak Krakatau on 22 December 2018 caused a tsunami that killed at least 437 people",
+        "sources": [
+          "noaa"
+        ],
+        "status": "established"
+      }
+    ],
+    "chapters": [],
+    "seo": {
+      "youtube": {
+        "title": "The Sound Heard 4,800 km Away | Krakatoa Urdu Hindi Documentary",
+        "titles": {
+          "search": "The Sound Heard 4,800 km Away | Krakatoa Urdu Hindi Documentary",
+          "plain": "The Sound Heard 4,800 km Away | Krakatoa",
+          "question": "The Sound Heard 4,800 km Away | Urdu Hindi Documentary"
+        },
+        "description": "People heard cannon fire. But there was no cannon.\nKrakatoa documentary in Urdu / Hindi: real facts, sources below.\n\nIt was the morning of 27 August 1883, on a small island in the Indian Ocean. Then where did the sound come from?\n\nلوگوں نے توپ کی آواز سنی۔ لیکن وہاں کوئی توپ تھی ہی نہیں۔\nलोगों ने तोप की आवाज़ सुनी। लेकिन वहाँ कोई तोप थी ही नहीं।\n\nNarration: Urdu. Subtitles: English.\n\nIf it happened today, would it reach your city? Tell us in the comments.\nSubscribe to Bubu Noir for a new documentary every day.\n\nSources\n- NOAA: Day of the historic Krakatau eruption, 1883: https://www.ncei.noaa.gov/news/day-historic-krakatau-eruption-1883\n- Wikipedia: 1883 eruption of Krakatoa: https://en.wikipedia.org/wiki/1883_eruption_of_Krakatoa\n\n#Krakatoa #UrduDocumentary #Documentary #1883Eruption #LoudestSoundEver\n\nPictures (Wikimedia Commons): John Webber (1751-1793, public domain; James St. John, CC BY 2.0; Lithograph: Parker & Coward, Britain, public domain; Edvard Munch, public domain; Krakatoa Committee of the Royal Society, G., public domain; Pieter de Hondt / Jakob van der Schley, public domain; Miscellaneous Items in High Demand, PPOC,, public domain; Pacific and Atlantic (Agence photographique)., public domain; Central News (Agence photographique). Agence, public domain; Los Angeles Herald, public domain; Thomas.Schiet, public domain; Uncredited, public domain; Pierre Markuse, CC BY 2.0; European Space Agency, Attribution; Pierre Markuse from Hamm, Germany, CC BY 2.0",
+        "tags": [
+          "Krakatoa",
+          "Krakatoa documentary",
+          "Krakatoa urdu",
+          "Krakatoa hindi",
+          "krakatoa eruption sound",
+          "krakatoa eruption",
+          "krakatoa volcano",
+          "krakatoa eruption 1883",
+          "krakatoa volcano sound",
+          "krakatoa 1883",
+          "krakatoa volcano eruption",
+          "krakatoa documentary film",
+          "krakatoa documentary 1883",
+          "anak krakatoa documentary",
+          "krakatoa eruption hindi",
+          "1883 eruption",
+          "loudest sound ever",
+          "volcano documentary",
+          "Anak Krakatau",
+          "tsunami history"
+        ],
+        "schedule": {
+          "platform": "youtube",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "youtube_shorts": {
+        "title": "The Sound Heard 4,800 km Away | Krakatoa #Shorts",
+        "titles": {
+          "search": "The Sound Heard 4,800 km Away | Krakatoa #Shorts",
+          "plain": "The Sound Heard 4,800 km Away | Krakatoa",
+          "question": "The Sound Heard 4,800 km Away #Shorts"
+        },
+        "description": "People heard cannon fire. But there was no cannon.\nKrakatoa documentary in Urdu / Hindi: real facts, sources below.\n\nIf it happened today, would it reach your city? Tell us in the comments.\n\nلوگوں نے توپ کی آواز سنی۔ لیکن وہاں کوئی توپ تھی ہی نہیں۔\nलोगों ने तोप की आवाज़ सुनी। लेकिन वहाँ कोई तोप थी ही नहीं।\n\nNarration: Urdu. Subtitles: English.\nSubscribe to Bubu Noir for a new documentary every day.\n\nSources\n- NOAA: Day of the historic Krakatau eruption, 1883: https://www.ncei.noaa.gov/news/day-historic-krakatau-eruption-1883\n- Wikipedia: 1883 eruption of Krakatoa: https://en.wikipedia.org/wiki/1883_eruption_of_Krakatoa\n\n#Shorts #Krakatoa #UrduDocumentary #1883Eruption\n\nPictures (Wikimedia Commons): John Webber (1751-1793, public domain; James St. John, CC BY 2.0; Lithograph: Parker & Coward, Britain, public domain; Edvard Munch, public domain; Krakatoa Committee of the Royal Society, G., public domain; Pieter de Hondt / Jakob van der Schley, public domain; Miscellaneous Items in High Demand, PPOC,, public domain; Pacific and Atlantic (Agence photographique)., public domain; Central News (Agence photographique). Agence, public domain; Los Angeles Herald, public domain; Thomas.Schiet, public domain; Uncredited, public domain; Pierre Markuse, CC BY 2.0; European Space Agency, Attribution; Pierre Markuse from Hamm, Germany, CC BY 2.0",
+        "tags": [
+          "Krakatoa",
+          "Krakatoa documentary",
+          "Krakatoa urdu",
+          "Krakatoa hindi",
+          "krakatoa eruption sound",
+          "krakatoa eruption",
+          "krakatoa volcano",
+          "krakatoa eruption 1883",
+          "krakatoa volcano sound",
+          "krakatoa 1883",
+          "krakatoa volcano eruption",
+          "krakatoa documentary film",
+          "krakatoa documentary 1883",
+          "anak krakatoa documentary",
+          "krakatoa eruption hindi",
+          "1883 eruption",
+          "loudest sound ever",
+          "volcano documentary",
+          "Anak Krakatau",
+          "tsunami history"
+        ],
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "youtube_shorts",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "tiktok": {
+        "caption": "Krakatoa: The Sound Heard 4,800 km Away\n\nPeople heard cannon fire. But there was no cannon.\nKrakatoa documentary in Urdu / Hindi.\n\nلوگوں نے توپ کی آواز سنی۔ لیکن وہاں کوئی توپ تھی ہی نہیں۔\nलोगों ने तोप की आवाज़ सुनी। लेकिन वहाँ कोई तोप थी ही नहीं।\n\nIf it happened today, would it reach your city? Tell us in the comments.\nFollow for a new documentary every day.\n\n#Krakatoa #documentary #urdu #hindi #Hidden",
+        "min_spacing_hours": 1.5,
+        "daily_target": 8,
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "tiktok",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "instagram": {
+        "caption": "Krakatoa: The Sound Heard 4,800 km Away\n\nPeople heard cannon fire. But there was no cannon.\nKrakatoa documentary in Urdu / Hindi.\n\nلوگوں نے توپ کی آواز سنی۔ لیکن وہاں کوئی توپ تھی ہی نہیں۔\nलोगों ने तोप की आवाज़ सुनी। लेकिन वहाँ कोई तोप थी ही नहीं।\n\nIf it happened today, would it reach your city? Tell us in the comments.\nFollow for a new documentary every day.\n\n#Krakatoa #documentary #urdu #hindi #Hidden",
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "instagram",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "facebook": {
+        "title": "The Sound Heard 4,800 km Away",
+        "caption": "People heard cannon fire. But there was no cannon.\nKrakatoa documentary in Urdu / Hindi: real facts, sources below.\n\nIt was the morning of 27 August 1883, on a small island in the Indian Ocean. Then where did the sound come from?\n\nIf it happened today, would it reach your city? Tell us in the comments.\n\nلوگوں نے توپ کی آواز سنی۔ لیکن وہاں کوئی توپ تھی ہی نہیں۔\nलोगों ने तोप की आवाज़ सुनी। लेकिन वहाँ कोई तोप थी ही नहीं।\n\nNarration: Urdu. Subtitles: English.\n\nSources\n- NOAA: Day of the historic Krakatau eruption, 1883: https://www.ncei.noaa.gov/news/day-historic-krakatau-eruption-1883\n- Wikipedia: 1883 eruption of Krakatoa: https://en.wikipedia.org/wiki/1883_eruption_of_Krakatoa\n\n#Krakatoa #documentary #urdu #1883Eruption",
+        "aspect_ratio": "16:9 / 9:16",
+        "schedule": {
+          "platform": "facebook",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "style": "search",
+      "subject": "Krakatoa",
+      "searches": [
+        "krakatoa eruption sound",
+        "krakatoa eruption",
+        "krakatoa volcano",
+        "krakatoa eruption 1883",
+        "krakatoa volcano sound",
+        "krakatoa 1883",
+        "krakatoa volcano eruption",
+        "krakatoa documentary",
+        "krakatoa documentary film",
+        "krakatoa documentary 1883",
+        "anak krakatoa documentary",
+        "krakatoa eruption hindi"
+      ],
+      "checks": [
+        {
+          "name": "The subject is in the title",
+          "passed": true
+        },
+        {
+          "name": "The title fits (100 characters)",
+          "passed": true
+        },
+        {
+          "name": "The subject is in the first two lines",
+          "passed": true
+        },
+        {
+          "name": "8 or more search tags, within 500 characters",
+          "passed": true
+        },
+        {
+          "name": "3 to 5 hashtags on YouTube",
+          "passed": true
+        },
+        {
+          "name": "No more hashtags than TikTok and Instagram allow",
+          "passed": true
+        },
+        {
+          "name": "The subject is in the first words on TikTok and Instagram",
+          "passed": true
+        },
+        {
+          "name": "A question invites comments",
+          "passed": true
+        },
+        {
+          "name": "Sources are linked",
+          "passed": true
+        }
+      ]
+    },
+    "qc_passed": true,
+    "qc": {
+      "qc_passed": true,
+      "native_resolution": "1080x1920",
+      "output_resolution": "1080x1920",
+      "duration_seconds": 37.17,
+      "render_engine": "blender_3d",
+      "is_main_production": false,
+      "cinematic_3d_verified": true,
+      "data_graphics_present": false,
+      "checks": [
+        {
+          "name": "mp4_exists",
+          "passed": true,
+          "detail": "MP4 exists: /tmp/docv2/out/short-01/short-01.mp4",
+          "severity": "error"
+        },
+        {
+          "name": "file_size_max_100mb",
+          "passed": true,
+          "detail": "Size 27.31 MB; maximum 100 MB.",
+          "severity": "error"
+        },
+        {
+          "name": "duration_short_30_to_60_sec",
+          "passed": true,
+          "detail": "Detected 37.17s; required 30-60s.",
+          "severity": "error"
+        },
+        {
+          "name": "resolution",
+          "passed": true,
+          "detail": "Detected 1080x1920; required 1080x1920.",
+          "severity": "error"
+        },
+        {
+          "name": "fps_24",
+          "passed": true,
+          "detail": "Detected 24.00 FPS.",
+          "severity": "error"
+        },
+        {
+          "name": "audio_stream",
+          "passed": true,
+          "detail": "Audio stream present.",
+          "severity": "error"
+        },
+        {
+          "name": "narration_present",
+          "passed": true,
+          "detail": "Urdu narration present.",
+          "severity": "error"
+        },
+        {
+          "name": "background_music_present",
+          "passed": true,
+          "detail": "Background score present.",
+          "severity": "error"
+        },
+        {
+          "name": "thumbnail_present",
+          "passed": true,
+          "detail": "Thumbnail verified.",
+          "severity": "error"
+        },
+        {
+          "name": "subtitle_ur_vtt",
+          "passed": true,
+          "detail": "Present.",
+          "severity": "error"
+        },
+        {
+          "name": "credible_sources",
+          "passed": true,
+          "detail": "2 source URLs supplied; 1 from trusted domains. Requires 1+ sources, and 1 trusted for main films.",
+          "severity": "error"
+        },
+        {
+          "name": "seo_metadata",
+          "passed": true,
+          "detail": "YouTube SEO present.",
+          "severity": "error"
+        },
+        {
+          "name": "category_set",
+          "passed": true,
+          "detail": "Category: Hidden World & Geography",
+          "severity": "error"
+        },
+        {
+          "name": "no_duplicate_production_id",
+          "passed": true,
+          "detail": "Production ID unique.",
+          "severity": "error"
+        },
+        {
+          "name": "cinematic_3d_verified",
+          "passed": true,
+          "detail": "Renderer=blender_3d; Blender shots=4/4; explicit verification=True.",
+          "severity": "error"
+        },
+        {
+          "name": "data_graphics_present",
+          "passed": true,
+          "detail": "Main documentary data graphics not verified.",
+          "severity": "error"
+        },
+        {
+          "name": "no_corrupted_frames",
+          "passed": true,
+          "detail": "892 of 892 frames decode cleanly",
+          "severity": "error"
+        },
+        {
+          "name": "no_black_screens",
+          "passed": true,
+          "detail": "No black screen of half a second or more",
+          "severity": "error"
+        },
+        {
+          "name": "animation_and_movement",
+          "passed": true,
+          "detail": "Picture never stands still for 2.5s",
+          "severity": "error"
+        },
+        {
+          "name": "visual_variety",
+          "passed": true,
+          "detail": "34 clearly different pictures",
+          "severity": "error"
+        },
+        {
+          "name": "audio_video_sync",
+          "passed": true,
+          "detail": "Sound and picture lengths differ by 0.00s",
+          "severity": "error"
+        },
+        {
+          "name": "no_silent_gaps",
+          "passed": true,
+          "detail": "No silent gaps",
+          "severity": "error"
+        },
+        {
+          "name": "loudness",
+          "passed": true,
+          "detail": "-10.6 LUFS",
+          "severity": "error"
+        },
+        {
+          "name": "caption_sync",
+          "passed": true,
+          "detail": "16 captions, 0 without speech, 0.1% of speech uncaptioned",
+          "severity": "error"
+        },
+        {
+          "name": "narration_clarity",
+          "passed": true,
+          "detail": "93% of the script recognised by independent speech recognition",
+          "severity": "error"
+        },
+        {
+          "name": "own_pictures",
+          "passed": true,
+          "detail": "0% of the pictures look like an earlier film",
+          "severity": "error"
+        }
+      ],
+      "blocking_failure_count": 0
+    },
+    "script_origin": "curated",
+    "pictures": [
+      {
+        "title": "John Webber Plate XV View in the Island of Cracatoa",
+        "credit": "John Webber (1751-1793, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:John_Webber_Plate_XV_View_in_the_Island_of_Cracatoa.jpg"
+      },
+      {
+        "title": "Rhyodacite pumice (late August 1883 eruption of Krakatoa Volcano, Indonesia; collected at Takwa Beach, coastal Kenya, eastern Africa) 1",
+        "credit": "James St. John, CC BY 2.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Rhyodacite_pumice_(late_August_1883_eruption_of_Krakatoa_Volcano,_Indonesia;_collected_at_Takwa_Beach,_coastal_Kenya,_eastern_Africa)_1.jpg"
+      },
+      {
+        "title": "Krakatoa eruption lithograph",
+        "credit": "Lithograph: Parker & Coward, Britain, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Krakatoa_eruption_lithograph.jpg"
+      },
+      {
+        "title": "The Scream",
+        "credit": "Edvard Munch, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:The_Scream.jpg"
+      },
+      {
+        "title": "Houghton 71-1250 - Krakatoa, twilight and afterglow",
+        "credit": "Krakatoa Committee of the Royal Society, G., public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Houghton_71-1250_-_Krakatoa,_twilight_and_afterglow.jpg"
+      },
+      {
+        "title": "AMH-8034-KB View of Gunung Api",
+        "credit": "Pieter de Hondt / Jakob van der Schley, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:AMH-8034-KB_View_of_Gunung_Api.jpg"
+      },
+      {
+        "title": "The island and volcano of Krakatoa, Strait of Sunda, submerged during the late eruption LCCN2002714721",
+        "credit": "Miscellaneous Items in High Demand, PPOC,, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:The_island_and_volcano_of_Krakatoa,_Strait_of_Sunda,_submerged_during_the_late_eruption_LCCN2002714721.jpg"
+      },
+      {
+        "title": "Rhyodacite pumice (late August 1883 eruption of Krakatoa Volcano, Indonesia; collected floating in the ocean)",
+        "credit": "James St. John, CC BY 2.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Rhyodacite_pumice_(late_August_1883_eruption_of_Krakatoa_Volcano,_Indonesia;_collected_floating_in_the_ocean).jpg"
+      },
+      {
+        "title": "Explosion du (volcan) Krakatoa (Pacific) - btv1b53197665p",
+        "credit": "Pacific and Atlantic (Agence photographique)., public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Explosion_du_(volcan)_Krakatoa_(Pacific)_-_btv1b53197665p.jpg"
+      },
+      {
+        "title": "Explosion du (volcan) Krakatoa (Pacific) - btv1b531976647",
+        "credit": "Pacific and Atlantic (Agence photographique)., public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Explosion_du_(volcan)_Krakatoa_(Pacific)_-_btv1b531976647.jpg"
+      },
+      {
+        "title": "Le Krakatoa en éruption (CNews) - btv1b532112022",
+        "credit": "Central News (Agence photographique). Agence, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Le_Krakatoa_en_%C3%A9ruption_(CNews)_-_btv1b532112022.jpg"
+      },
+      {
+        "title": "Houghton 71-1250 - Krakatoa, 1883 eruption",
+        "credit": "Krakatoa Committee of the Royal Society, G., public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Houghton_71-1250_-_Krakatoa,_1883_eruption.jpg"
+      },
+      {
+        "title": "Herald-krakatoa",
+        "credit": "Los Angeles Herald, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Herald-krakatoa.jpeg"
+      },
+      {
+        "title": "Krakatoa eruption 2008",
+        "credit": "Thomas.Schiet, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Krakatoa_eruption_2008.jpg"
+      },
+      {
+        "title": "Krakatoa, Indonesia Tanah Airku, p12",
+        "credit": "Uncredited, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Krakatoa,_Indonesia_Tanah_Airku,_p12.jpg"
+      },
+      {
+        "title": "Anak Krakatau (Anak Krakatoa), Indonesia - 12 May 2023 (52891922902)",
+        "credit": "Pierre Markuse, CC BY 2.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Anak_Krakatau_(Anak_Krakatoa),_Indonesia_-_12_May_2023_(52891922902).jpg"
+      },
+      {
+        "title": "New eruption at Krakatoa Volcano ESA23939618",
+        "credit": "European Space Agency, Attribution, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:New_eruption_at_Krakatoa_Volcano_ESA23939618.jpeg"
+      },
+      {
+        "title": "Anak Krakatau with some activity visible, Indonesia - April 13th, 2020 (49771127913)",
+        "credit": "Pierre Markuse from Hamm, Germany, CC BY 2.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Anak_Krakatau_with_some_activity_visible,_Indonesia_-_April_13th,_2020_(49771127913).jpg"
+      },
+      {
+        "title": "Anak Krakatau eruption by Sentinel-3 ESA525525",
+        "credit": "European Space Agency, Attribution, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Anak_Krakatau_eruption_by_Sentinel-3_ESA525525.jpg"
+      }
+    ],
+    "series_topic_id": null,
+    "episode_id": null,
+    "part_number": null,
+    "total_parts": null,
+    "is_test_only": false,
+    "status": "ready_for_review",
+    "locked": false,
+    "publishing_enabled": false,
+    "publishing_triggered": false,
+    "submitted_at": "2026-12-26T21:10:00.170385+00:00",
+    "decision_history": []
+  },
+  {
+    "production_id": "doc2-20261226-hidden-world-f2467d59-short-02",
+    "main_production_id": "doc2-20261226-hidden-world-f2467d59",
+    "pack_id": "krakatoa-loudest-sound-4",
+    "mode": "short",
+    "title": "Why the Whole World's Sky Turned Red",
+    "on_screen_language": "English",
+    "summary": "In August 1883 a volcano between Java and Sumatra exploded so loudly that people heard it thousands of kilometres away. This film follows the blast, the waves and the ash, and the new island that rose afterwards.",
+    "language": "Urdu",
+    "category": "Hidden World & Geography",
+    "category_slug": "hidden-world-geography",
+    "duration_seconds": 38.58,
+    "size_mb": 25.09,
+    "output_resolution": "1080x1920",
+    "native_resolution": "1080x1920",
+    "fps": 24,
+    "render_engine": "blender_3d",
+    "render_evidence": {
+      "software": "Blender 5.0.1",
+      "frames": 926,
+      "machine_minutes": 84
+    },
+    "video_path": "data/doc_v2/runs/doc2-20261226-hidden-world-f2467d59/short-02.mp4",
+    "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/short-02.mp4",
+    "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/short-02.jpg",
+    "subtitle_urls": {
+      "en_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261226-hidden-world-f2467d59/short-02_subtitles_en.vtt",
+      "ur_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261226-hidden-world-f2467d59/short-02_subtitles_ur.vtt",
+      "hi_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261226-hidden-world-f2467d59/short-02_subtitles_hi.vtt",
+      "ur_srt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261226-hidden-world-f2467d59/short-02_subtitles_ur.srt"
+    },
+    "audio": {
+      "engine": "edge-tts ur-PK-AsadNeural, edge-tts ur-PK-UzmaNeural",
+      "voice_narrated": true
+    },
+    "sources": [
+      {
+        "id": "noaa",
+        "title": "NOAA: Day of the historic Krakatau eruption, 1883",
+        "url": "https://www.ncei.noaa.gov/news/day-historic-krakatau-eruption-1883"
+      },
+      {
+        "id": "wiki",
+        "title": "Wikipedia: 1883 eruption of Krakatoa",
+        "url": "https://en.wikipedia.org/wiki/1883_eruption_of_Krakatoa"
+      }
+    ],
+    "facts": [
+      {
+        "claim": "The great eruption took place on 26 and 27 August 1883",
+        "sources": [
+          "noaa",
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The northern two-thirds of the island collapsed beneath the sea",
+        "sources": [
+          "noaa"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "About 36,000 people died, most of them in tsunamis",
+        "sources": [
+          "noaa",
+          "wiki"
+        ],
+        "status": "estimate"
+      },
+      {
+        "claim": "The final explosion was heard about 4,600 to 4,800 km away",
+        "sources": [
+          "noaa",
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "Pressure waves were recorded on instruments around the world",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "Ash rose about 80 km and brought darkness for two and a half days",
+        "sources": [
+          "noaa"
+        ],
+        "status": "estimate"
+      },
+      {
+        "claim": "Temperatures fell by up to about half a degree in the following year",
+        "sources": [
+          "noaa",
+          "wiki"
+        ],
+        "status": "estimate"
+      },
+      {
+        "claim": "Anak Krakatau grew inside the old caldera from the 1920s",
+        "sources": [
+          "noaa"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "A collapse of Anak Krakatau on 22 December 2018 caused a tsunami that killed at least 437 people",
+        "sources": [
+          "noaa"
+        ],
+        "status": "established"
+      }
+    ],
+    "chapters": [],
+    "seo": {
+      "youtube": {
+        "title": "Why the Whole World's Sky Turned Red | Krakatoa Urdu Hindi Documentary",
+        "titles": {
+          "search": "Why the Whole World's Sky Turned Red | Krakatoa Urdu Hindi Documentary",
+          "plain": "Why the Whole World's Sky Turned Red | Krakatoa",
+          "question": "Where was the fire? | Krakatoa Urdu Documentary"
+        },
+        "description": "It was evening. The sky turned blood red. Frightened people called the fire brigade.\nKrakatoa documentary in Urdu / Hindi: real facts, sources below.\n\nThis was America, and the year was 1883. Where was the fire?\n\nشام کا وقت تھا۔ آسمان خون جیسا لال ہو گیا۔ لوگوں نے گھبرا کر آگ بجھانے والوں کو بلا لیا۔\nशाम का वक़्त था। आसमान ख़ून जैसा लाल हो गया। लोगों ने घबरा कर आग बुझाने वालों को बुला लिया।\n\nNarration: Urdu. Subtitles: English.\n\nWhere was the fire? Tell us in the comments.\nSubscribe to Bubu Noir for a new documentary every day.\n\nSources\n- NOAA: Day of the historic Krakatau eruption, 1883: https://www.ncei.noaa.gov/news/day-historic-krakatau-eruption-1883\n- Wikipedia: 1883 eruption of Krakatoa: https://en.wikipedia.org/wiki/1883_eruption_of_Krakatoa\n\n#Krakatoa #UrduDocumentary #Documentary #1883Eruption #LoudestSoundEver\n\nPictures (Wikimedia Commons): John Webber (1751-1793, public domain; James St. John, CC BY 2.0; Lithograph: Parker & Coward, Britain, public domain; Edvard Munch, public domain; Krakatoa Committee of the Royal Society, G., public domain; Pieter de Hondt / Jakob van der Schley, public domain; Miscellaneous Items in High Demand, PPOC,, public domain; Pacific and Atlantic (Agence photographique)., public domain; Central News (Agence photographique). Agence, public domain; Los Angeles Herald, public domain; Thomas.Schiet, public domain; Uncredited, public domain; Pierre Markuse, CC BY 2.0; European Space Agency, Attribution; Pierre Markuse from Hamm, Germany, CC BY 2.0",
+        "tags": [
+          "Krakatoa",
+          "Krakatoa documentary",
+          "Krakatoa urdu",
+          "Krakatoa hindi",
+          "krakatoa eruption sound",
+          "krakatoa eruption",
+          "krakatoa volcano",
+          "krakatoa eruption 1883",
+          "krakatoa volcano sound",
+          "krakatoa 1883",
+          "krakatoa volcano eruption",
+          "krakatoa documentary film",
+          "krakatoa documentary 1883",
+          "anak krakatoa documentary",
+          "krakatoa eruption hindi",
+          "1883 eruption",
+          "loudest sound ever",
+          "volcano documentary",
+          "Anak Krakatau",
+          "tsunami history"
+        ],
+        "schedule": {
+          "platform": "youtube",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "youtube_shorts": {
+        "title": "Why the Whole World's Sky Turned Red | Krakatoa #Shorts",
+        "titles": {
+          "search": "Why the Whole World's Sky Turned Red | Krakatoa #Shorts",
+          "plain": "Why the Whole World's Sky Turned Red | Krakatoa",
+          "question": "Where was the fire? | Krakatoa #Shorts"
+        },
+        "description": "It was evening. The sky turned blood red. Frightened people called the fire brigade.\nKrakatoa documentary in Urdu / Hindi: real facts, sources below.\n\nWhere was the fire? Tell us in the comments.\n\nشام کا وقت تھا۔ آسمان خون جیسا لال ہو گیا۔ لوگوں نے گھبرا کر آگ بجھانے والوں کو بلا لیا۔\nशाम का वक़्त था। आसमान ख़ून जैसा लाल हो गया। लोगों ने घबरा कर आग बुझाने वालों को बुला लिया।\n\nNarration: Urdu. Subtitles: English.\nSubscribe to Bubu Noir for a new documentary every day.\n\nSources\n- NOAA: Day of the historic Krakatau eruption, 1883: https://www.ncei.noaa.gov/news/day-historic-krakatau-eruption-1883\n- Wikipedia: 1883 eruption of Krakatoa: https://en.wikipedia.org/wiki/1883_eruption_of_Krakatoa\n\n#Shorts #Krakatoa #UrduDocumentary #1883Eruption\n\nPictures (Wikimedia Commons): John Webber (1751-1793, public domain; James St. John, CC BY 2.0; Lithograph: Parker & Coward, Britain, public domain; Edvard Munch, public domain; Krakatoa Committee of the Royal Society, G., public domain; Pieter de Hondt / Jakob van der Schley, public domain; Miscellaneous Items in High Demand, PPOC,, public domain; Pacific and Atlantic (Agence photographique)., public domain; Central News (Agence photographique). Agence, public domain; Los Angeles Herald, public domain; Thomas.Schiet, public domain; Uncredited, public domain; Pierre Markuse, CC BY 2.0; European Space Agency, Attribution; Pierre Markuse from Hamm, Germany, CC BY 2.0",
+        "tags": [
+          "Krakatoa",
+          "Krakatoa documentary",
+          "Krakatoa urdu",
+          "Krakatoa hindi",
+          "krakatoa eruption sound",
+          "krakatoa eruption",
+          "krakatoa volcano",
+          "krakatoa eruption 1883",
+          "krakatoa volcano sound",
+          "krakatoa 1883",
+          "krakatoa volcano eruption",
+          "krakatoa documentary film",
+          "krakatoa documentary 1883",
+          "anak krakatoa documentary",
+          "krakatoa eruption hindi",
+          "1883 eruption",
+          "loudest sound ever",
+          "volcano documentary",
+          "Anak Krakatau",
+          "tsunami history"
+        ],
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "youtube_shorts",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "tiktok": {
+        "caption": "Krakatoa: Why the Whole World's Sky Turned Red\n\nIt was evening. The sky turned blood red. Frightened people called the fire brigade.\nKrakatoa documentary in Urdu / Hindi.\n\nشام کا وقت تھا۔ آسمان خون جیسا لال ہو گیا۔ لوگوں نے گھبرا کر آگ بجھانے والوں کو بلا لیا۔\nशाम का वक़्त था। आसमान ख़ून जैसा लाल हो गया। लोगों ने घबरा कर आग बुझाने वालों को बुला लिया।\n\nWhere was the fire? Tell us in the comments.\nFollow for a new documentary every day.\n\n#Krakatoa #documentary #urdu #hindi #Hidden",
+        "min_spacing_hours": 1.5,
+        "daily_target": 8,
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "tiktok",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "instagram": {
+        "caption": "Krakatoa: Why the Whole World's Sky Turned Red\n\nIt was evening. The sky turned blood red. Frightened people called the fire brigade.\nKrakatoa documentary in Urdu / Hindi.\n\nشام کا وقت تھا۔ آسمان خون جیسا لال ہو گیا۔ لوگوں نے گھبرا کر آگ بجھانے والوں کو بلا لیا۔\nशाम का वक़्त था। आसमान ख़ून जैसा लाल हो गया। लोगों ने घबरा कर आग बुझाने वालों को बुला लिया।\n\nWhere was the fire? Tell us in the comments.\nFollow for a new documentary every day.\n\n#Krakatoa #documentary #urdu #hindi #Hidden",
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "instagram",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "facebook": {
+        "title": "Why the Whole World's Sky Turned Red",
+        "caption": "It was evening. The sky turned blood red. Frightened people called the fire brigade.\nKrakatoa documentary in Urdu / Hindi: real facts, sources below.\n\nThis was America, and the year was 1883. Where was the fire?\n\nWhere was the fire? Tell us in the comments.\n\nشام کا وقت تھا۔ آسمان خون جیسا لال ہو گیا۔ لوگوں نے گھبرا کر آگ بجھانے والوں کو بلا لیا۔\nशाम का वक़्त था। आसमान ख़ून जैसा लाल हो गया। लोगों ने घबरा कर आग बुझाने वालों को बुला लिया।\n\nNarration: Urdu. Subtitles: English.\n\nSources\n- NOAA: Day of the historic Krakatau eruption, 1883: https://www.ncei.noaa.gov/news/day-historic-krakatau-eruption-1883\n- Wikipedia: 1883 eruption of Krakatoa: https://en.wikipedia.org/wiki/1883_eruption_of_Krakatoa\n\n#Krakatoa #documentary #urdu #1883Eruption",
+        "aspect_ratio": "16:9 / 9:16",
+        "schedule": {
+          "platform": "facebook",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "style": "search",
+      "subject": "Krakatoa",
+      "searches": [
+        "krakatoa eruption sound",
+        "krakatoa eruption",
+        "krakatoa volcano",
+        "krakatoa eruption 1883",
+        "krakatoa volcano sound",
+        "krakatoa 1883",
+        "krakatoa volcano eruption",
+        "krakatoa documentary",
+        "krakatoa documentary film",
+        "krakatoa documentary 1883",
+        "anak krakatoa documentary",
+        "krakatoa eruption hindi"
+      ],
+      "checks": [
+        {
+          "name": "The subject is in the title",
+          "passed": true
+        },
+        {
+          "name": "The title fits (100 characters)",
+          "passed": true
+        },
+        {
+          "name": "The subject is in the first two lines",
+          "passed": true
+        },
+        {
+          "name": "8 or more search tags, within 500 characters",
+          "passed": true
+        },
+        {
+          "name": "3 to 5 hashtags on YouTube",
+          "passed": true
+        },
+        {
+          "name": "No more hashtags than TikTok and Instagram allow",
+          "passed": true
+        },
+        {
+          "name": "The subject is in the first words on TikTok and Instagram",
+          "passed": true
+        },
+        {
+          "name": "A question invites comments",
+          "passed": true
+        },
+        {
+          "name": "Sources are linked",
+          "passed": true
+        }
+      ]
+    },
+    "qc_passed": true,
+    "qc": {
+      "qc_passed": true,
+      "native_resolution": "1080x1920",
+      "output_resolution": "1080x1920",
+      "duration_seconds": 38.58,
+      "render_engine": "blender_3d",
+      "is_main_production": false,
+      "cinematic_3d_verified": true,
+      "data_graphics_present": false,
+      "checks": [
+        {
+          "name": "mp4_exists",
+          "passed": true,
+          "detail": "MP4 exists: /tmp/docv2/out/short-02/short-02.mp4",
+          "severity": "error"
+        },
+        {
+          "name": "file_size_max_100mb",
+          "passed": true,
+          "detail": "Size 25.09 MB; maximum 100 MB.",
+          "severity": "error"
+        },
+        {
+          "name": "duration_short_30_to_60_sec",
+          "passed": true,
+          "detail": "Detected 38.58s; required 30-60s.",
+          "severity": "error"
+        },
+        {
+          "name": "resolution",
+          "passed": true,
+          "detail": "Detected 1080x1920; required 1080x1920.",
+          "severity": "error"
+        },
+        {
+          "name": "fps_24",
+          "passed": true,
+          "detail": "Detected 24.00 FPS.",
+          "severity": "error"
+        },
+        {
+          "name": "audio_stream",
+          "passed": true,
+          "detail": "Audio stream present.",
+          "severity": "error"
+        },
+        {
+          "name": "narration_present",
+          "passed": true,
+          "detail": "Urdu narration present.",
+          "severity": "error"
+        },
+        {
+          "name": "background_music_present",
+          "passed": true,
+          "detail": "Background score present.",
+          "severity": "error"
+        },
+        {
+          "name": "thumbnail_present",
+          "passed": true,
+          "detail": "Thumbnail verified.",
+          "severity": "error"
+        },
+        {
+          "name": "subtitle_ur_vtt",
+          "passed": true,
+          "detail": "Present.",
+          "severity": "error"
+        },
+        {
+          "name": "credible_sources",
+          "passed": true,
+          "detail": "2 source URLs supplied; 1 from trusted domains. Requires 1+ sources, and 1 trusted for main films.",
+          "severity": "error"
+        },
+        {
+          "name": "seo_metadata",
+          "passed": true,
+          "detail": "YouTube SEO present.",
+          "severity": "error"
+        },
+        {
+          "name": "category_set",
+          "passed": true,
+          "detail": "Category: Hidden World & Geography",
+          "severity": "error"
+        },
+        {
+          "name": "no_duplicate_production_id",
+          "passed": true,
+          "detail": "Production ID unique.",
+          "severity": "error"
+        },
+        {
+          "name": "cinematic_3d_verified",
+          "passed": true,
+          "detail": "Renderer=blender_3d; Blender shots=4/4; explicit verification=True.",
+          "severity": "error"
+        },
+        {
+          "name": "data_graphics_present",
+          "passed": true,
+          "detail": "Main documentary data graphics not verified.",
+          "severity": "error"
+        },
+        {
+          "name": "no_corrupted_frames",
+          "passed": true,
+          "detail": "926 of 926 frames decode cleanly",
+          "severity": "error"
+        },
+        {
+          "name": "no_black_screens",
+          "passed": true,
+          "detail": "No black screen of half a second or more",
+          "severity": "error"
+        },
+        {
+          "name": "animation_and_movement",
+          "passed": true,
+          "detail": "Picture never stands still for 2.5s",
+          "severity": "error"
+        },
+        {
+          "name": "visual_variety",
+          "passed": true,
+          "detail": "34 clearly different pictures",
+          "severity": "error"
+        },
+        {
+          "name": "audio_video_sync",
+          "passed": true,
+          "detail": "Sound and picture lengths differ by 0.00s",
+          "severity": "error"
+        },
+        {
+          "name": "no_silent_gaps",
+          "passed": true,
+          "detail": "No silent gaps",
+          "severity": "error"
+        },
+        {
+          "name": "loudness",
+          "passed": true,
+          "detail": "-10.6 LUFS",
+          "severity": "error"
+        },
+        {
+          "name": "caption_sync",
+          "passed": true,
+          "detail": "16 captions, 0 without speech, 0.0% of speech uncaptioned",
+          "severity": "error"
+        },
+        {
+          "name": "narration_clarity",
+          "passed": true,
+          "detail": "97% of the script recognised by independent speech recognition",
+          "severity": "error"
+        },
+        {
+          "name": "own_pictures",
+          "passed": true,
+          "detail": "0% of the pictures look like an earlier film",
+          "severity": "error"
+        }
+      ],
+      "blocking_failure_count": 0
+    },
+    "script_origin": "curated",
+    "pictures": [
+      {
+        "title": "John Webber Plate XV View in the Island of Cracatoa",
+        "credit": "John Webber (1751-1793, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:John_Webber_Plate_XV_View_in_the_Island_of_Cracatoa.jpg"
+      },
+      {
+        "title": "Rhyodacite pumice (late August 1883 eruption of Krakatoa Volcano, Indonesia; collected at Takwa Beach, coastal Kenya, eastern Africa) 1",
+        "credit": "James St. John, CC BY 2.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Rhyodacite_pumice_(late_August_1883_eruption_of_Krakatoa_Volcano,_Indonesia;_collected_at_Takwa_Beach,_coastal_Kenya,_eastern_Africa)_1.jpg"
+      },
+      {
+        "title": "Krakatoa eruption lithograph",
+        "credit": "Lithograph: Parker & Coward, Britain, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Krakatoa_eruption_lithograph.jpg"
+      },
+      {
+        "title": "The Scream",
+        "credit": "Edvard Munch, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:The_Scream.jpg"
+      },
+      {
+        "title": "Houghton 71-1250 - Krakatoa, twilight and afterglow",
+        "credit": "Krakatoa Committee of the Royal Society, G., public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Houghton_71-1250_-_Krakatoa,_twilight_and_afterglow.jpg"
+      },
+      {
+        "title": "AMH-8034-KB View of Gunung Api",
+        "credit": "Pieter de Hondt / Jakob van der Schley, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:AMH-8034-KB_View_of_Gunung_Api.jpg"
+      },
+      {
+        "title": "The island and volcano of Krakatoa, Strait of Sunda, submerged during the late eruption LCCN2002714721",
+        "credit": "Miscellaneous Items in High Demand, PPOC,, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:The_island_and_volcano_of_Krakatoa,_Strait_of_Sunda,_submerged_during_the_late_eruption_LCCN2002714721.jpg"
+      },
+      {
+        "title": "Rhyodacite pumice (late August 1883 eruption of Krakatoa Volcano, Indonesia; collected floating in the ocean)",
+        "credit": "James St. John, CC BY 2.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Rhyodacite_pumice_(late_August_1883_eruption_of_Krakatoa_Volcano,_Indonesia;_collected_floating_in_the_ocean).jpg"
+      },
+      {
+        "title": "Explosion du (volcan) Krakatoa (Pacific) - btv1b53197665p",
+        "credit": "Pacific and Atlantic (Agence photographique)., public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Explosion_du_(volcan)_Krakatoa_(Pacific)_-_btv1b53197665p.jpg"
+      },
+      {
+        "title": "Explosion du (volcan) Krakatoa (Pacific) - btv1b531976647",
+        "credit": "Pacific and Atlantic (Agence photographique)., public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Explosion_du_(volcan)_Krakatoa_(Pacific)_-_btv1b531976647.jpg"
+      },
+      {
+        "title": "Le Krakatoa en éruption (CNews) - btv1b532112022",
+        "credit": "Central News (Agence photographique). Agence, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Le_Krakatoa_en_%C3%A9ruption_(CNews)_-_btv1b532112022.jpg"
+      },
+      {
+        "title": "Houghton 71-1250 - Krakatoa, 1883 eruption",
+        "credit": "Krakatoa Committee of the Royal Society, G., public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Houghton_71-1250_-_Krakatoa,_1883_eruption.jpg"
+      },
+      {
+        "title": "Herald-krakatoa",
+        "credit": "Los Angeles Herald, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Herald-krakatoa.jpeg"
+      },
+      {
+        "title": "Krakatoa eruption 2008",
+        "credit": "Thomas.Schiet, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Krakatoa_eruption_2008.jpg"
+      },
+      {
+        "title": "Krakatoa, Indonesia Tanah Airku, p12",
+        "credit": "Uncredited, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Krakatoa,_Indonesia_Tanah_Airku,_p12.jpg"
+      },
+      {
+        "title": "Anak Krakatau (Anak Krakatoa), Indonesia - 12 May 2023 (52891922902)",
+        "credit": "Pierre Markuse, CC BY 2.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Anak_Krakatau_(Anak_Krakatoa),_Indonesia_-_12_May_2023_(52891922902).jpg"
+      },
+      {
+        "title": "New eruption at Krakatoa Volcano ESA23939618",
+        "credit": "European Space Agency, Attribution, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:New_eruption_at_Krakatoa_Volcano_ESA23939618.jpeg"
+      },
+      {
+        "title": "Anak Krakatau with some activity visible, Indonesia - April 13th, 2020 (49771127913)",
+        "credit": "Pierre Markuse from Hamm, Germany, CC BY 2.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Anak_Krakatau_with_some_activity_visible,_Indonesia_-_April_13th,_2020_(49771127913).jpg"
+      },
+      {
+        "title": "Anak Krakatau eruption by Sentinel-3 ESA525525",
+        "credit": "European Space Agency, Attribution, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Anak_Krakatau_eruption_by_Sentinel-3_ESA525525.jpg"
+      }
+    ],
+    "series_topic_id": null,
+    "episode_id": null,
+    "part_number": null,
+    "total_parts": null,
+    "is_test_only": false,
+    "status": "ready_for_review",
+    "locked": false,
+    "publishing_enabled": false,
+    "publishing_triggered": false,
+    "submitted_at": "2026-12-26T21:10:00.187763+00:00",
+    "decision_history": []
   }
 ]
