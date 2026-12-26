@@ -84,9 +84,9 @@ def _tags(items: list[str], limit: int = 460) -> list[str]:
 def _fit(limit: int, *choices: str) -> str: return next((c for c in choices if len(c) <= limit), choices[-1][:limit])
 
 
-def build_platform_seo(topic_title: str, category_title: str, hook: str, summary: str, keywords: list[str], sources: list[dict[str, str]], historical_posts: list[dict[str, Any]] | None = None, *, chapters: list[tuple[float, str]] | None = None, mode: str = "main", part: tuple[int, int] = (0, 0), subject: str = "", searches: list[str] | None = None, native: tuple[str, ...] = ()) -> dict[str, Any]:
+def build_platform_seo(topic_title: str, category_title: str, hook: str, summary: str, keywords: list[str], sources: list[dict[str, str]], historical_posts: list[dict[str, Any]] | None = None, *, chapters: list[tuple[float, str]] | None = None, mode: str = "main", part: tuple[int, int] = (0, 0), subject: str = "", searches: list[str] | None = None, native: tuple[str, ...] = (), scene: str = "") -> dict[str, Any]:
     """English titles, descriptions, hashtags and tags written separately for each platform. The narration is Urdu, which
-    Hindi speakers follow as well; `native` is the opening line in Urdu and Hindi script, for people who search in those letters."""
+    Hindi speakers follow as well; `native` is the opening line in Urdu and Hindi script, for people who search in those letters. `scene` names what one part is about, so that no two parts read the same."""
     hist = historical_posts or []; kw = [k.strip() for k in keywords if k.strip()][:12]; subject = subject or (kw[0] if kw else topic_title); found = searches or []; name = f"{topic_title} | Part {part[0]}/{part[1]}" if mode == "clip" else topic_title
     named = subject.lower() in topic_title.lower() or any(w in _words(topic_title) for w in _words(subject) if len(w) > 3 and w not in STOP)   # the subject must be in the title: that is what people search
     word = lambda k: "#" + "".join(w[:1].upper() + w[1:] for w in re.sub(r"[^A-Za-z0-9 ]", "", k).split())
@@ -94,6 +94,7 @@ def build_platform_seo(topic_title: str, category_title: str, hook: str, summary
     src = "\n".join(f"- {s['title']}: {s['url']}" for s in sources if s.get("url")); named_at = [(t, n) for t, n in chapters or [] if n]; named_at = [(0.0, "Introduction"), *named_at] if named_at and named_at[0][0] >= 1 else named_at   # YouTube reads chapters only when the list begins at 0:00
     marks = "\n".join(f"{int(t // 60)}:{int(t % 60):02d} {n}" for t, n in named_at)
     follow = f"Part {part[0] + 1} is on this page." if mode == "clip" and part[0] < part[1] else "Follow for a new documentary every day."; when = lambda p: recommend_dynamic_posting_time(p, hist); note = "Narration: Urdu. Subtitles: English."
+    lead = f"{subject}: {scene or topic_title}" if mode == "clip" or not subject.lower() in topic_title.lower() else topic_title; lead += f" | Part {part[0]}/{part[1]}" if mode == "clip" else ""   # TikTok and Instagram search weigh the first words most
     about = f"{subject} documentary in Urdu / Hindi: real facts, sources below."; own = "\n".join(x for x in native if x); ask = "Which part surprised you most? Tell us in the comments."
     long_title = _fit(100, *([] if named else [f"{topic_title} | {subject} Urdu Hindi Documentary", f"{topic_title} | {subject} Urdu Documentary"]), f"{topic_title} | Urdu Hindi Documentary", f"{topic_title} | Urdu Documentary", topic_title)
     short_title = _fit(100, *([] if named else [f"{topic_title} | {subject} #Shorts"]), f"{topic_title} #Shorts", f"{topic_title[:91]} #Shorts")
@@ -101,8 +102,8 @@ def build_platform_seo(topic_title: str, category_title: str, hook: str, summary
     out = {
         "youtube": {"title": long_title, "description": f"{hook}\n{about}\n\n{summary}\n\n{own + chr(10) * 2 if own else ''}{note}\n\n{'Chapters' + chr(10) + marks + chr(10) * 2 if marks else ''}{ask}\n\nSources\n{src}\n\n{tag(5, word(subject), '#UrduDocumentary', '#Documentary')}", "tags": tags, "schedule": when("youtube")},
         "youtube_shorts": {"title": short_title, "description": f"{hook}\n{about}\n\n{own + chr(10) * 2 if own else ''}{note}\n\nSources\n{src}\n\n{tag(4, '#Shorts', word(subject), '#UrduDocumentary')}", "tags": tags, "aspect_ratio": "9:16", "schedule": when("youtube_shorts")},
-        "tiktok": {"caption": f"{name}\n\n{hook}\n{subject} documentary in Urdu / Hindi.\n\n{follow}\n\n{tag(8, word(subject), '#documentary', '#urdu', '#LearnOnTikTok')}"[:2200], "min_spacing_hours": 1.5, "daily_target": 8, "aspect_ratio": "9:16", "schedule": when("tiktok")},
-        "instagram": {"caption": f"{name}\n\n{hook}\n{subject} documentary in Urdu / Hindi.\n\n{follow}\n\n{tag(5, word(subject), '#documentary', '#urdu')}"[:2200], "aspect_ratio": "9:16", "schedule": when("instagram")},   # Instagram allows five hashtags
+        "tiktok": {"caption": f"{lead}\n\n{hook}\n{subject} documentary in Urdu / Hindi.\n\n{follow}\n\n{tag(5, word(subject), '#documentary', '#urdu')}"[:2200], "min_spacing_hours": 1.5, "daily_target": 8, "aspect_ratio": "9:16", "schedule": when("tiktok")},
+        "instagram": {"caption": f"{lead}\n\n{hook}\n{subject} documentary in Urdu / Hindi.\n\n{follow}\n\n{tag(5, word(subject), '#documentary', '#urdu')}"[:2200], "aspect_ratio": "9:16", "schedule": when("instagram")},   # TikTok and Instagram allow five hashtags
         "facebook": {"title": name[:250], "caption": f"{hook}\n{about}\n\n{summary}\n\n{own + chr(10) * 2 if own else ''}{note}\n\nSources\n{src}\n\n{tag(4, word(subject), '#documentary', '#urdu')}", "aspect_ratio": "16:9 / 9:16", "schedule": when("facebook")},
     }
     return {**out, "subject": subject, "searches": found, "checks": seo_checks(out, subject, mode)}
@@ -113,7 +114,7 @@ def seo_checks(seo: dict[str, Any], subject: str, mode: str) -> list[dict[str, A
     y = seo["youtube" if mode == "main" else "youtube_shorts"]; first = "\n".join(y["description"].split("\n")[:2]).lower(); near = lambda text: any(w in _words(text) for w in _words(subject) if len(w) > 3 and w not in STOP) or subject.lower() in text.lower(); hashtags = lambda t: re.findall(r"#\w+", t); rows = [
         ("The subject is in the title", near(y["title"])), ("The title fits (100 characters)", 15 <= len(y["title"]) <= 100), ("The subject is in the first two lines", subject.lower() in first),
         ("8 or more search tags, within 500 characters", len(y["tags"]) >= 8 and sum(len(t) + 3 for t in y["tags"]) <= 500), ("3 to 5 hashtags on YouTube", 3 <= len(hashtags(y["description"])) <= 5),
-        ("5 or fewer hashtags on Instagram", 3 <= len(hashtags(seo["instagram"]["caption"])) <= 5), ("Sources are linked", "https://" in y["description"])]
+        ("5 or fewer hashtags on TikTok and Instagram", all(3 <= len(hashtags(seo[p]["caption"])) <= 5 for p in ("tiktok", "instagram"))), ("The subject is in the first words on TikTok and Instagram", all(near(seo[p]["caption"].split("\n")[0]) for p in ("tiktok", "instagram"))), ("Sources are linked", "https://" in y["description"])]
     if mode == "main": rows.append(("Chapters start at 0:00", "\n0:00 " in y["description"]))
     return [{"name": n, "passed": bool(ok)} for n, ok in rows]
 
