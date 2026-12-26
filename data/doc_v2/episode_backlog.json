@@ -253,5 +253,269 @@
         }
       ]
     }
+  },
+  {
+    "series_topic_id": "topic-20261226-917468",
+    "part_number": 2,
+    "total_parts": 2,
+    "title": "Google — Part 2 of 2",
+    "category_slug": "business-billionaires",
+    "target_duration_seconds": 240,
+    "scheduled_date": "2027-01-02",
+    "weekday_name": "Saturday",
+    "is_continuation": true,
+    "repeat_full_intro": false,
+    "continuation_hook": null,
+    "previous_part_id": "topic-20261226-917468-p1",
+    "episode_id": "topic-20261226-917468-p2",
+    "status": "scheduled",
+    "material": {
+      "article": {
+        "title": "Google",
+        "url": "https://en.wikipedia.org/wiki/Google",
+        "coordinates": null,
+        "wikidata": {
+          "qid": "Q95",
+          "facts": [],
+          "bars": null
+        }
+      },
+      "second": [
+        {
+          "title": "Google - powerful and responsible?",
+          "url": "https://www.bbc.com/news/business-42060091"
+        },
+        {
+          "title": "Google spin-off Calico to search for answers to ageing - BBC News",
+          "url": "https://www.bbc.co.uk/news/technology-24158924"
+        },
+        {
+          "title": "BBC NEWS | Technology | Google ranked 'worst' on privacy",
+          "url": "https://news.bbc.co.uk/2/hi/technology/6740075.stm"
+        }
+      ],
+      "facts": [
+        {
+          "id": 24,
+          "claim": "Google planned a campus in Hyderabad, India, to accommodate 13,000 employees.",
+          "quote": "The new campus, reported to be the company's largest outside the United States, will accommodate 13,000 employees.",
+          "sources": [
+            "wiki"
+          ],
+          "status": "established",
+          "section": "Real estate"
+        },
+        {
+          "id": 25,
+          "claim": "The company is accused of manipulating search results and using others' intellectual property.",
+          "quote": "Other criticisms are alleged misuse and manipulation of search results, its use of other people's intellectual property",
+          "sources": [
+            "wiki"
+          ],
+          "status": "established",
+          "section": "Criticism and controversies"
+        },
+        {
+          "id": 26,
+          "claim": "Data compilation by Google raises concerns about Internet privacy.",
+          "quote": "concerns that its compilation of data may violate Internet privacy",
+          "sources": [
+            "wiki"
+          ],
+          "status": "established",
+          "section": "Criticism and controversies"
+        },
+        {
+          "id": 27,
+          "claim": "The energy consumption of Google's servers is a point of concern.",
+          "quote": "the energy consumption of its servers",
+          "sources": [
+            "wiki"
+          ],
+          "status": "established",
+          "section": "Criticism and controversies"
+        },
+        {
+          "id": 28,
+          "claim": "Google faces traditional business concerns like monopoly and anti-competitive practices.",
+          "quote": "concerns over traditional business issues such as monopoly, restraint of trade, anti-competitive practices",
+          "sources": [
+            "wiki"
+          ],
+          "status": "established",
+          "section": "Criticism and controversies"
+        },
+        {
+          "id": 29,
+          "claim": "The lawsuit alleged a wage gap of around $17,000 for female employees.",
+          "quote": "The lawsuit cited the wage gap was around $17,000",
+          "sources": [
+            "wiki"
+          ],
+          "status": "estimate",
+          "section": "Gender discrimination lawsuit"
+        },
+        {
+          "id": 30,
+          "claim": "Google allegedly locked women into lower career tracks to limit salaries.",
+          "quote": "Google locked women into lower career tracks, leading to smaller salaries and bonuses.",
+          "sources": [
+            "wiki"
+          ],
+          "status": "established",
+          "section": "Gender discrimination lawsuit"
+        },
+        {
+          "id": 31,
+          "claim": "Google agreed to pay a $118 million settlement in June 2022.",
+          "quote": "In June 2022, Google agreed to pay a $118 million settlement",
+          "sources": [
+            "wiki"
+          ],
+          "status": "established",
+          "section": "Gender discrimination lawsuit"
+        },
+        {
+          "id": 32,
+          "claim": "The settlement covers 15,550 female employees in California.",
+          "quote": "a $118 million settlement to 15,550 female employees working in California",
+          "sources": [
+            "wiki"
+          ],
+          "status": "established",
+          "section": "Gender discrimination lawsuit"
+        },
+        {
+          "id": 33,
+          "claim": "Google agreed to hire a third party to analyze its practices.",
+          "quote": "Google also agreed to hire a third party to analyze its hiring and compensation practices.",
+          "sources": [
+            "wiki"
+          ],
+          "status": "established",
+          "section": "Gender discrimination lawsuit"
+        },
+        {
+          "id": 34,
+          "claim": "Google has collected more information than any company in history.",
+          "quote": "It has collected, digitised, arranged and presented more information than any company in history.",
+          "sources": [
+            "src1"
+          ],
+          "status": "established",
+          "section": "Google - powerful and responsible?"
+        },
+        {
+          "id": 35,
+          "claim": "50% of the world is currently not online.",
+          "quote": "50% of the world is still not online",
+          "sources": [
+            "src1"
+          ],
+          "status": "established",
+          "section": "Google - powerful and responsible?"
+        },
+        {
+          "id": 36,
+          "claim": "75% of UK businesses cannot find employees with the right digital skills.",
+          "quote": "75% of UK businesses say they can't find employees with the right digital skills",
+          "sources": [
+            "src1"
+          ],
+          "status": "established",
+          "section": "Google - powerful and responsible?"
+        },
+        {
+          "id": 37,
+          "claim": "Google's Adwords service generates $100m of revenue every day.",
+          "quote": "a service that charges companies for showing up on Google searches - which generates $100m of revenue a DAY.",
+          "sources": [
+            "src1"
+          ],
+          "status": "established",
+          "section": "Google - powerful and responsible?"
+        },
+        {
+          "id": 38,
+          "claim": "The EU fined Google €2.4bn for prioritizing its own shopping service.",
+          "quote": "The EU fined Google €2.4bn for doing this, which the search company is appealing.",
+          "sources": [
+            "src1"
+          ],
+          "status": "established",
+          "section": "Google - powerful and responsible?"
+        },
+        {
+          "id": 39,
+          "claim": "Google is a pioneer in Artificial Intelligence and robotics.",
+          "quote": "They are pioneers in Artificial Intelligence and robotics that will bring many benefits to the world",
+          "sources": [
+            "src1"
+          ],
+          "status": "established",
+          "section": "Google - powerful and responsible?"
+        },
+        {
+          "id": 40,
+          "claim": "Google formed a company named Calico to address the challenge of ageing.",
+          "quote": "It has formed a company named Calico, which will be led by Apple chairman Arthur Levinson.",
+          "sources": [
+            "src2"
+          ],
+          "status": "established",
+          "section": "Google spin-off Calico to search for answers to ageing - BBC News"
+        },
+        {
+          "id": 41,
+          "claim": "Calico will be led by Apple chairman Arthur Levinson.",
+          "quote": "It has formed a company named Calico, which will be led by Apple chairman Arthur Levinson.",
+          "sources": [
+            "src2"
+          ],
+          "status": "established",
+          "section": "Google spin-off Calico to search for answers to ageing - BBC News"
+        },
+        {
+          "id": 42,
+          "claim": "Larry Page believes the project can improve millions of lives.",
+          "quote": "I believe we can improve millions of lives,\" he said in a blog post.",
+          "sources": [
+            "src2"
+          ],
+          "status": "established",
+          "section": "Google spin-off Calico to search for answers to ageing - BBC News"
+        },
+        {
+          "id": 43,
+          "claim": "Sergey Brin has a 50% chance of getting Parkinson's disease.",
+          "quote": "Sergey Brin has been funding research into Parkinson's disease since he learnt in 2008 that he has a flawed gene that means that he has a 50% chance",
+          "sources": [
+            "src2"
+          ],
+          "status": "established",
+          "section": "Google spin-off Calico to search for answers to ageing - BBC News"
+        },
+        {
+          "id": 44,
+          "claim": "Sergey Brin donated $132m to help create a DNA database of 7,000 patients.",
+          "quote": "So far he has donated $132m (£82m) to help create a DNA database of 7,000 patients",
+          "sources": [
+            "src2"
+          ],
+          "status": "established",
+          "section": "Google spin-off Calico to search for answers to ageing - BBC News"
+        },
+        {
+          "id": 45,
+          "claim": "Experts think Calico will use Google's vast databases to search for solutions.",
+          "quote": "experts think that it is likely that it will use Google's vast databases to search for solutions.",
+          "sources": [
+            "src2"
+          ],
+          "status": "estimate",
+          "section": "Google spin-off Calico to search for answers to ageing - BBC News"
+        }
+      ]
+    }
   }
 ]

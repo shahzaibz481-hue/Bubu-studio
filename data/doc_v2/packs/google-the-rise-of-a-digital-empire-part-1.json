@@ -1,0 +1,777 @@
+{
+  "id": "google-the-rise-of-a-digital-empire-part-1",
+  "subject": "Google",
+  "category_slug": "business-billionaires",
+  "title_en": "Google: The Rise of a Digital Empire (Part 1 of 2)",
+  "summary_en": "This documentary explores the meteoric rise of Google from a garage startup to a global tech titan. It examines the company's evolution, its controversial financial tactics, and its current dominance in the AI era.",
+  "keywords": [
+    "Google",
+    "Google history documentary",
+    "Larry Page and Sergey Brin",
+    "Google tax controversy",
+    "Google AI evolution",
+    "Alphabet market capitalization",
+    "History of search engines"
+  ],
+  "sources": [
+    {
+      "id": "wiki",
+      "title": "Wikipedia: Google",
+      "url": "https://en.wikipedia.org/wiki/Google"
+    },
+    {
+      "id": "src1",
+      "title": "bbc.com: Google - powerful and responsible?",
+      "url": "https://www.bbc.com/news/business-42060091"
+    }
+  ],
+  "facts": [
+    {
+      "claim": "Google was founded in 1998 by Larry Page and Sergey Brin.",
+      "quote": "Google was founded in 1998 by American computer scientists Larry Page and Sergey Brin.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Google went public via an initial public offering in 2004.",
+      "quote": "The company went public via an initial public offering (IPO) in 2004.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Google is the largest provider of search engines and mapping applications by market share.",
+      "quote": "Google is the largest provider of search engines, mapping and navigation applications, email services, office suites, online video platforms, photo and cloud storage, mobile operating systems, web browsers, machine learning frameworks, and AI virtual assistants in the world as measured by market share.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Google became a public company on August 19, 2004.",
+      "quote": "On August 19, 2004, Google became a public company via an initial public offering.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Google offered 19,605,052 shares at a price of $85 per share.",
+      "quote": "with an offering of 19,605,052 shares at a price of $85 per share.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The sale of $1.67 billion gave Google a market capitalization of more than $23 billion.",
+      "quote": "The sale of $1.67 billion gave Google a market capitalization of more than $23 billion.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Google uses a dual-class stock structure with different voting rights.",
+      "quote": "Google has a dual-class stock structure in which each Class B share gets ten votes compared to each Class A share getting one.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Page and Brin chose the share structure to support a long term focus.",
+      "quote": "Page and Brin believed that the share structure and not publishing quarterly guidance would support a focus on the long term.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Google released the generative AI chatbot Bard in March 2023.",
+      "quote": "In March 2023, in direct response to the rapid rise of ChatGPT, Google released Bard, a generative AI chatbot.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Google replaced Bard with Gemini in March 2024.",
+      "quote": "It was replaced by Gemini in March 2024.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "NotebookLM gained attention in September 2024 for its Audio Overview feature.",
+      "quote": "In September 2024, it gained attention for its \"Audio Overview\" feature, which generates podcast-like summaries of documents.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "UK regulators instructed Google in June 2026 regarding AI-generated snippets.",
+      "quote": "In June 2026, UK regulators instructed Google to give publishers the ability to choose how their content is used and resurfaced in its AI-generated snippets.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Google saved $3.1 billion in taxes between 2007 and 2010.",
+      "quote": "Google saved $3.1 billion between 2007 and 2010 in taxes by shuttling non-U.S. profits through Ireland and the Netherlands and then to Bermuda.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Google's non-U.S. tax rate was lowered to 2.3 per cent.",
+      "quote": "Such techniques lower its non-U.S. tax rate to 2.3 per cent",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The UK corporate tax rate is 28 per cent.",
+      "quote": "while normally the corporate tax rate in, for instance, the UK is 28 per cent.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Google reached a settlement with the UK to pay £130m in back taxes in 2016.",
+      "quote": "In January 2016, Google reached a settlement with the UK to pay £130m in back taxes plus higher taxes in future.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Google channeled $22.7 billion from the Netherlands to Bermuda in 2017.",
+      "quote": "In 2017, Google channeled $22.7 billion from the Netherlands to Bermuda to reduce its tax bill.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Google's UK sales team made no sales and owed no sales taxes to the UK.",
+      "quote": "Matt Brittin testified to the Public Accounts Committee of the UK House of Commons that his UK sales team made no sales and hence owed no sales taxes",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Google bought the Googleplex property from SGI for $319 million.",
+      "quote": "Three years later, Google bought the property from SGI for $319 million.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Google has a total of 86 global office locations.",
+      "quote": "Google's Global Offices sum a total of 86 locations worldwide",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Google bought the Manhattan headquarters building for around $1.9 billion.",
+      "quote": "In 2010, Google bought the building housing the headquarters, in a deal that valued the property at around $1.9 billion.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "estimate"
+    },
+    {
+      "claim": "Alphabet bought the Chelsea Market building for $2.4 billion.",
+      "quote": "In March 2018, Google's parent company Alphabet bought the nearby Chelsea Market building for $2.4 billion.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Google planned a 1,700,000-square-foot headquarters in Manhattan's Hudson Square.",
+      "quote": "it was announced that a $1 billion, 1,700,000-square-foot (160,000 m2) headquarters for Google would be built in Manhattan's Hudson Square neighborhood.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    }
+  ],
+  "chapters": [
+    {
+      "key": "c1",
+      "title_en": "The Invisible Giant",
+      "lines": [
+        {
+          "ur": "Google نے دو ہزار سترہ میں Netherlands سے Bermuda تک بائیس پوائنٹ سات billion ڈالر منتقل کیے۔",
+          "en": "Google channeled $22.7 billion from the Netherlands to Bermuda in 2017.",
+          "hi": "Google ने 2017 में Netherlands से Bermuda तक $22.7 billion स्थानांतरित किया।"
+        },
+        {
+          "ur": "ذرا سوچیں، یہ رقم اتنی بڑی کیوں تھی؟",
+          "en": "Just think, why was this amount so large?",
+          "hi": "ज़रा सोचें, यह रकम इतनी बड़ी क्यों थी?"
+        },
+        {
+          "ur": "لیکن یہ صرف ایک رقم نہیں ہے، یہ ایک Digital Empire کی کہانی ہے۔",
+          "en": "But this is not just an amount, it is the story of a Digital Empire.",
+          "hi": "लेकिन यह सिर्फ एक रकम नहीं है, यह एक Digital Empire की कहानी है।"
+        },
+        {
+          "ur": "Google نے دو ہزار سترہ میں Netherlands سے Bermuda تک بائیس پوائنٹ سات billion ڈالر منتقل کیے۔",
+          "en": "Google channeled $22.7 billion from the Netherlands to Bermuda in 2017.",
+          "hi": "Google ने 2017 में Netherlands से Bermuda तक $22.7 billion स्थानांतरित किया।"
+        },
+        {
+          "ur": "پھر اس کمپنی نے March دو ہزار تئیس میں generative AI chatbot Bard ریلیز کیا۔",
+          "en": "Then this company released the generative AI chatbot Bard in March 2023.",
+          "hi": "फिर इस कंपनी ने March 2023 में generative AI chatbot Bard रिलीज़ किया।"
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "modern_city",
+          "cam": 0,
+          "weight": 1.2,
+          "params": {}
+        },
+        {
+          "scene": "globe",
+          "cam": 0,
+          "weight": 1.0999999999999999,
+          "params": {}
+        },
+        {
+          "scene": "factory",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c2",
+      "title_en": "The Garage Origins",
+      "lines": [
+        {
+          "ur": "لیکن اس سب کے پیچھے ایک کہانی شروع ہوئی تھی۔",
+          "en": "But behind all this, a story began.",
+          "hi": "लेकिन इस सब के पीछे एक कहानी शुरू हुई थी।"
+        },
+        {
+          "ur": "یہ کہانی شروع ہوئی انیس سو اٹھانوے میں جب Larry Page اور Sergey Brin نے Google بنایا۔",
+          "en": "This story started in 1998 when Larry Page and Sergey Brin founded Google.",
+          "hi": "यह कहानी शुरू हुई 1998 में जब Larry Page और Sergey Brin ने Google बनाया।"
+        },
+        {
+          "ur": "ذرا سوچیں، انہوں نے SGI سے تین سو انیس million ڈالر میں Googleplex property خریدی۔",
+          "en": "Just think, they bought the Googleplex property from SGI for $319 million.",
+          "hi": "ज़रा सोचें, उन्होंने SGI से $319 million में Googleplex property खरीदी।"
+        },
+        {
+          "ur": "لیکن اس سب کے پیچھے ایک کہانی شروع ہوئی تھی۔",
+          "en": "But behind all this, a story began.",
+          "hi": "लेकिन इस सब के पीछे एक कहानी शुरू हुई थी।"
+        },
+        {
+          "ur": "لیکن یہ صرف ایک عمارت تک محدود نہیں رہی۔",
+          "en": "But it did not remain limited to just one building.",
+          "hi": "लेकिन यह सिर्फ एक इमारत तक सीमित नहीं रही। "
+        },
+        {
+          "ur": "اب دیکھیں کہ یہ empire کیسے بڑا ہوا۔",
+          "en": "Now see how this empire grew.",
+          "hi": "अब देखें कि यह empire कैसे बड़ा हुआ।"
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "archive",
+          "cam": 0,
+          "weight": 1.2,
+          "params": {}
+        },
+        {
+          "scene": "modern_city",
+          "cam": 1,
+          "weight": 1.0999999999999999,
+          "params": {}
+        },
+        {
+          "scene": "globe",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c3",
+      "title_en": "Building the Foundation",
+      "lines": [
+        {
+          "ur": "فلم میں یہ پہلے ہی بتایا جا چکا ہے، لیکن اب کچھ نیا سنیں۔",
+          "en": "The film has already said this, but now hear something new.",
+          "hi": "फिल्म में यह पहले ही बताया जा चुका है, लेकिन अब कुछ नया सुनें।"
+        },
+        {
+          "ur": "ذرا سوچیں، Alphabet نے Chelsea Market building دو پوائنٹ چار billion ڈالر میں لی۔",
+          "en": "Just think, Alphabet bought the Chelsea Market building for $2.4 billion.",
+          "hi": "ज़रा सोचें, Alphabet ने Chelsea Market building $2.4 billion में ली।"
+        },
+        {
+          "ur": "پھر Google نے Manhattan میں ایک پوائنٹ نو billion ڈالر کے قریب headquarters کی عمارت خریدی۔",
+          "en": "Then Google bought the headquarters building in Manhattan for around $1.9 billion.",
+          "hi": "फिर Google ने Manhattan में $1.9 billion के करीब headquarters की इमारत खरीदी।"
+        },
+        {
+          "ur": "لیکن کیا آپ کو معلوم ہے کہ انہوں نے Hudson Square میں سترہ لاکھ-square-foot کا plan بنایا تھا؟",
+          "en": "But do you know that they planned a 1,700,000-square-foot headquarters in Hudson Square?",
+          "hi": "लेकिन क्या आपको मालूम है कि उन्होंने Hudson Square में 1,700,000-square-foot का plan बनाया था?"
+        },
+        {
+          "ur": "اب دیکھیں کہ اس کا اگلا قدم کیا تھا۔",
+          "en": "Now see what the next step was.",
+          "hi": "अब देखें कि इसका अगला कदम क्या था।"
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "modern_city",
+          "cam": 2,
+          "weight": 1.2,
+          "params": {}
+        },
+        {
+          "scene": "factory",
+          "cam": 1,
+          "weight": 1.0999999999999999,
+          "params": {}
+        },
+        {
+          "scene": "archive",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c4",
+      "title_en": "Going Public",
+      "lines": [
+        {
+          "ur": "اب دیکھیں کہ اس کا اگلا قدم کیا تھا۔ Google نے انیس August, دو ہزار چار کو اپنا initial public offering شروع کیا۔",
+          "en": "Now see what its next step was. Google started its initial public offering on 19 August, 2004.",
+          "hi": "अब देखें कि इसका अगला कदम क्या था। Google ने अपना initial public offering 19 August, 2004 को शुरू किया।"
+        },
+        {
+          "ur": "انہوں نے ایک کروڑ چھیانوے لاکھ پانچ ہزار باون حصے پچاسی ڈالر فی حصے کی قیمت پر بیچے۔ پھر اس فروخت سے ایک پوائنٹ چھ سات billion ڈالر جمع ہوئے۔",
+          "en": "They sold 19,605,052 shares at a price of $85 per share. Then, $1.67 billion were collected from this sale.",
+          "hi": "उन्होंने 19,605,052 shares को $85 per share की कीमत पर बेचा। फिर इस sale से $1.67 billion जमा हुए।"
+        },
+        {
+          "ur": "ذرا سوچیں، اس سے Google کی کل مالیت تئیس billion سے زیادہ ہو گئی۔ لیکن انہوں نے ووٹنگ کے الگ حقوق والا dual-class stock structure اپنایا۔",
+          "en": "Just think, this made Google's market capitalization more than 23 billion. But they used a dual-class stock structure.",
+          "hi": "ज़रा सोचें, इससे Google की market capitalization 23 billion से ज़्यादा हो गई। लेकिन उन्होंने voting के अलग rights वाला dual-class stock structure अपनाया।"
+        },
+        {
+          "ur": "Page اور Brin نے یہ نظام اس لیے چنا تاکہ وہ طویل مدت کے مقصد پر توجہ دے سکیں۔ اب آگے کیا ہوا؟",
+          "en": "Page and Brin chose this share structure to maintain long term focus. Now what happened next?",
+          "hi": "Page और Brin ने यह system इसलिए चुना ताकि वे long term focus पर ध्यान दे सकें। अब आगे क्या हुआ?"
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "globe",
+          "cam": 2,
+          "weight": 1.2,
+          "params": {}
+        },
+        {
+          "scene": "bars",
+          "cam": 0,
+          "weight": 1.5,
+          "params": {
+            "title": "Google Property Acquisitions",
+            "values": [
+              1.9,
+              2.4
+            ],
+            "labels": [
+              "Manhattan HQ",
+              "Chelsea Market"
+            ],
+            "unit": "$"
+          }
+        },
+        {
+          "scene": "factory",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c5",
+      "title_en": "The Human Ambition",
+      "lines": [
+        {
+          "ur": "پھر September دو ہزار چوبیس میں NotebookLM نے سب کی توجہ اپنی طرف کھینچ لی۔",
+          "en": "Then in September 2024, NotebookLM gained attention.",
+          "hi": "फिर September 2024 में NotebookLM ने सबका ध्यान अपनी ओर खींचा।"
+        },
+        {
+          "ur": "اس کی Audio Overview feature نے لوگوں کو حیران کر دیا۔",
+          "en": "Its Audio Overview feature surprised people.",
+          "hi": "इसके Audio Overview feature ने लोगों को हैरान कर दिया।"
+        },
+        {
+          "ur": "ذرا سوچیں، یہ سب کیسے ممکن ہوا؟",
+          "en": "Just think, how did all this become possible?",
+          "hi": "ज़रा सोचें, यह सब कैसे मुमकिन हुआ?"
+        },
+        {
+          "ur": "لیکن اس کامیابی کے پیچھے کی کہانی ابھی باقی ہے۔",
+          "en": "But the story behind this success is still remaining.",
+          "hi": "लेकिन इस कामयाबी के पीछे की कहानी अभी बाकी है।"
+        },
+        {
+          "ur": "لیکن اس کامیابی کے پیچھے کی کہانی ابھی باقی ہے۔",
+          "en": "But the story behind this success is still remaining.",
+          "hi": "लेकिन इस कामयाबी के पीछे की कहानी अभी बाकी है।"
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "factory",
+          "cam": 3,
+          "weight": 1.2,
+          "params": {}
+        },
+        {
+          "scene": "timeline",
+          "cam": 0,
+          "weight": 1.5,
+          "params": {
+            "events": [
+              {
+                "when": "2004",
+                "label": "Google Goes Public"
+              },
+              {
+                "when": "2023",
+                "label": "Bard Released"
+              },
+              {
+                "when": "2024",
+                "label": "Gemini Replaces Bard"
+              }
+            ]
+          }
+        },
+        {
+          "scene": "modern_city",
+          "cam": 4,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c6",
+      "title_en": "The Price of Power",
+      "lines": [
+        {
+          "ur": "لیکن اس کامیابی کے پیچھے کچھ ایسے معاملات تھے جن پر بحث شروع ہوئی۔",
+          "en": "But behind this success, there were some matters that started a debate.",
+          "hi": "लेकिन इस कामयाबी के पीछे कुछ ऐसे मामले थे जिन पर बहस शुरू हुई।"
+        },
+        {
+          "ur": "Google نے دو ہزار سات اور دو ہزار دس کے درمیان تین پوائنٹ ایک billion ڈالر taxes بچائے۔",
+          "en": "Google saved $3.1 billion taxes between 2007 and 2010.",
+          "hi": "Google ने 2007 और 2010 के बीच $3.1 billion taxes बचाए।"
+        },
+        {
+          "ur": "ذرا سوچیں، امریکہ سے باہر ان پر ٹیکس کی شرح کم کر کے صرف دو پوائنٹ تین per cent کر دی گئی۔",
+          "en": "Just think, outside the U.S. their tax rate was lowered to only 2.3 per cent.",
+          "hi": "ज़रा सोचें, अमेरिका से बाहर उन पर टैक्स की दर कम करके सिर्फ 2.3 per cent कर दी गई।"
+        },
+        {
+          "ur": "دو ہزار سولہ میں Google نے UK کے ساتھ settlement کیا اور ایک سو تیس پاؤنڈ m پرانے ٹیکس ادا کرنے کا فیصلہ ہوا۔",
+          "en": "In 2016, Google reached a settlement with the UK and the decision was made to pay £130m back taxes.",
+          "hi": "2016 में Google ने UK के साथ settlement किया और £130m पुराने टैक्स अदा करने का फैसला हुआ।"
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "archive",
+          "cam": 3,
+          "weight": 1.2,
+          "params": {}
+        },
+        {
+          "scene": "ocean_ship",
+          "cam": 0,
+          "weight": 1.0999999999999999,
+          "params": {}
+        },
+        {
+          "scene": "modern_city",
+          "cam": 5,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c7",
+      "title_en": "The AI Frontier",
+      "lines": [
+        {
+          "ur": "آج Google انٹرنیٹ پر معلومات تلاش کرنے اور نقشے دکھانے کا سب سے بڑا ذریعہ ہے۔",
+          "en": "Today Google is the largest source for searching information and showing maps on the internet.",
+          "hi": "आज Google इंटरनेट पर जानकारी खोजने और नक्शे दिखाने का सबसे बड़ा स्रोत है।"
+        },
+        {
+          "ur": "لیکن اس سفر میں تبدیلی مسلسل جاری ہے۔",
+          "en": "But in this journey, change is constant.",
+          "hi": "लेकिन इस यात्रा में बदलाव लगातार जारी है।"
+        },
+        {
+          "ur": "لیکن اس سفر میں تبدیلی مسلسل جاری ہے۔",
+          "en": "But in this journey, change is constant.",
+          "hi": "लेकिन इस यात्रा में बदलाव लगातार जारी है।"
+        },
+        {
+          "ur": "اسی لیے March دو ہزار چوبیس میں Gemini نے اس کی جگہ لے لی۔",
+          "en": "That is why in March 2024, Gemini replaced it.",
+          "hi": "इसीलिए मार्च 2024 में Gemini ने इसकी जगह ले ली।"
+        },
+        {
+          "ur": "اب یہ کمپنی صرف سرچ انجن نہیں رہی۔",
+          "en": "Now this company is not just a search engine.",
+          "hi": "अब यह कंपनी सिर्फ सर्च इंजन नहीं रही।"
+        },
+        {
+          "ur": "اسی لیے March دو ہزار چوبیس میں Gemini نے اس کی جگہ لے لی۔",
+          "en": "That is why in March 2024, Gemini replaced it.",
+          "hi": "इसीलिए मार्च 2024 में Gemini ने इसकी जगह ले ली।"
+        },
+        {
+          "ur": "کیا یہ ٹیکنالوجی ہماری زندگی کو آسان بنا رہی ہے یا بدل رہی ہے؟",
+          "en": "Is this technology making our lives easier or changing them?",
+          "hi": "क्या यह टेक्नोलॉजी हमारी ज़िंदगी को आसान बना रही है या बदल रही है?"
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "globe",
+          "cam": 3,
+          "weight": 1.2,
+          "params": {}
+        },
+        {
+          "scene": "modern_city",
+          "cam": 6,
+          "weight": 1.0999999999999999,
+          "params": {}
+        },
+        {
+          "scene": "factory",
+          "cam": 4,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    }
+  ],
+  "shorts": [
+    {
+      "slug": "how-google-became-a-trillion-dollar-giant",
+      "title_en": "How Google Became A Trillion Dollar Giant",
+      "lines": [
+        {
+          "ur": "کیا آپ جانتے ہیں کہ Google کیسے اتنا بڑا بن گیا؟",
+          "en": "Do you know how Google became so big?",
+          "hi": "क्या आप जानते हैं कि Google कैसे इतना बड़ा बन गया?"
+        },
+        {
+          "ur": "اس کمپنی نے ایک کروڑ چھیانوے لاکھ پانچ ہزار باون shares فروخت کیے، اور ہر share کی قیمت پچاسی ڈالر تھی۔",
+          "en": "This company sold 19,605,052 shares, and the price of each share was $85.",
+          "hi": "इस कंपनी ने 19,605,052 shares बेचे, और हर share की कीमत $85 थी।"
+        },
+        {
+          "ur": "کیا آپ جانتے ہیں کہ Google کیسے اتنا بڑا بن گیا؟",
+          "en": "Do you know how Google became so big?",
+          "hi": "क्या आप जानते हैं कि Google कैसे इतना बड़ा बन गया?"
+        },
+        {
+          "ur": "پھر انہوں نے Manhattan میں اپنا headquarters بھی خرید لیا۔",
+          "en": "Then they also bought their headquarters in Manhattan.",
+          "hi": "फिर उन्होंने Manhattan में अपना headquarters भी खरीद लिया।"
+        },
+        {
+          "ur": "اس کی قیمت تقریباً ایک پوائنٹ نو billion ڈالر تھی، جو کہ ایک estimate ہے۔",
+          "en": "Its price was around $1.9 billion, which is an estimate.",
+          "hi": "इसकी कीमत लगभग $1.9 billion थी, जो कि एक estimate है।"
+        },
+        {
+          "ur": "کیا آپ جانتے ہیں کہ Google کیسے اتنا بڑا بن گیا؟",
+          "en": "Do you know how Google became so big?",
+          "hi": "क्या आप जानते हैं कि Google कैसे इतना बड़ा बन गया?"
+        },
+        {
+          "ur": "ذرا سوچیں، اتنی تیزی سے ترقی کیسے ممکن ہوئی؟",
+          "en": "Just think, how was such rapid progress possible?",
+          "hi": "ज़रा सोचें, इतनी तेज़ी से तरक्की कैसे मुमकिन हुई?"
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "modern_city",
+          "cam": 7,
+          "weight": 1.0,
+          "params": {}
+        },
+        {
+          "scene": "archive",
+          "cam": 4,
+          "weight": 1.0,
+          "params": {}
+        },
+        {
+          "scene": "modern_city",
+          "cam": 8,
+          "weight": 1.0,
+          "params": {}
+        },
+        {
+          "scene": "globe",
+          "cam": 4,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "slug": "the-secret-tax-loophole-google-used",
+      "title_en": "The Secret Tax Loophole Google Used",
+      "lines": [
+        {
+          "ur": "کیا آپ کو معلوم ہے کہ Google نے اربوں ڈالرز ٹیکس بچانے کے لیے کیا چال چلی؟",
+          "en": "Do you know what trick Google used to save billions of dollars in taxes?",
+          "hi": "क्या आप जानते हैं कि Google ने अरबों डॉलर टैक्स बचाने के लिए क्या चाल चली?"
+        },
+        {
+          "ur": "اس کمپنی نے دو ہزار سات اور دو ہزار دس کے درمیان تین پوائنٹ ایک billion ڈالر ٹیکس بچائے۔",
+          "en": "This company saved $3.1 billion in taxes between 2007 and 2010.",
+          "hi": "इस कंपनी ने 2007 और 2010 के बीच $3.1 billion टैक्स बचाए।"
+        },
+        {
+          "ur": "لیکن یہ صرف شروع تھا۔",
+          "en": "But this was just the beginning.",
+          "hi": "लेकिन यह सिर्फ शुरुआत थी।"
+        },
+        {
+          "ur": "کیا آپ کو معلوم ہے کہ Google نے اربوں ڈالرز ٹیکس بچانے کے لیے کیا چال چلی؟",
+          "en": "Do you know what trick Google used to save billions of dollars in taxes?",
+          "hi": "क्या आप जानते हैं कि Google ने अरबों डॉलर टैक्स बचाने के लिए क्या चाल चली?"
+        },
+        {
+          "ur": "پھر دو ہزار سترہ میں ایک بڑا move ہوا، ذرا سوچیں!",
+          "en": "Then in 2017 a big move happened, just think!",
+          "hi": "फिर 2017 में एक बड़ा move हुआ, ज़रा सोचें!"
+        },
+        {
+          "ur": "انہوں نے Netherlands سے بائیس پوائنٹ سات billion ڈالر Bermuda بھیجے۔",
+          "en": "They sent $22.7 billion from Netherlands to Bermuda.",
+          "hi": "उन्होंने Netherlands से $22.7 billion Bermuda भेजा।"
+        },
+        {
+          "ur": "اسی لیے یہ system اتنا پیچیدہ لگتا ہے۔",
+          "en": "That is why this system seems so complex.",
+          "hi": "इसीलिए यह system इतना जटिल लगता है।"
+        },
+        {
+          "ur": "کیا یہ ٹیکس بچانا درست ہے؟",
+          "en": "Is saving taxes like this right?",
+          "hi": "क्या टैक्स बचाना ऐसा सही है?"
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "archive",
+          "cam": 5,
+          "weight": 1.0,
+          "params": {}
+        },
+        {
+          "scene": "ocean_ship",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {}
+        },
+        {
+          "scene": "archive",
+          "cam": 6,
+          "weight": 1.0,
+          "params": {}
+        },
+        {
+          "scene": "factory",
+          "cam": 5,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    }
+  ],
+  "origin": "local_model",
+  "series_topic_id": "topic-20261226-917468",
+  "episode_id": "topic-20261226-917468-p1",
+  "part_number": 1,
+  "total_parts": 2
+}
