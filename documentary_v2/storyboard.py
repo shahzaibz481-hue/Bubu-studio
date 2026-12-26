@@ -119,7 +119,7 @@ def layout(sections: list[dict[str, Any]], mode: str, voice: dict[str, Any], see
         for j, s in enumerate(c["shots"]):
             acc += s["weight"]; end = b if j == len(c["shots"]) - 1 else a + round((b - a) * acc / tw)
             shots.append({"id": f"{i + 1}-{j + 1}", "scene": s["scene"], "cam": s.get("cam", 0), "params": s.get("params") or {}, "frames": end - at, "seed": seed + i * 7 + j,
-                          **({"fade_in": .5 if i else .7} if j == 0 and mode != "short" else {}), **({"fade_out": .35} if j == len(c["shots"]) - 1 and mode == "main" and i < len(sections) - 1 else {}), **({"fade_out": 1.2 if mode == "main" else .6} if mode != "short" and i == len(sections) - 1 and j == len(c["shots"]) - 1 else {})}); at = end
+                          **({"fade_in": .25} if j == 0 and i and mode != "short" else {}), **({"fade_out": .25} if j == len(c["shots"]) - 1 and mode == "main" and i < len(sections) - 1 else {}), **({"fade_out": 1.2 if mode == "main" else .6} if mode != "short" and i == len(sections) - 1 and j == len(c["shots"]) - 1 else {})}); at = end
     return {"mode": mode, "width": w, "height": h, "fps": S.FPS, "frames": frames, "duration": frames / S.FPS, "lines": lines, "cues": cues, "chapter_starts": starts, "chapter_titles": [c.get("title_en", "") for c in sections], "shots": shots, "speech_rate": voice["rate"], "voice_engines": sorted({k["engine"] for c in voice["clips"] for k in c})}
 
 

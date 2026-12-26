@@ -10,7 +10,7 @@ import subprocess
 from pathlib import Path
 from typing import Any
 
-from documentary_v2 import standards as S
+from documentary_v2 import pace, standards as S
 
 
 def cut_points(v: dict[str, Any], n: int = S.CLIPS_PER_MAIN) -> list[float]:
@@ -52,9 +52,10 @@ def build(v: dict[str, Any], picture: Path, sound: Path, voice: Path, out: Path,
     for k, (a, b) in enumerate(zip(at, at[1:]), 1):
         p = {**clip_plan(v, a, b, k, n), "next": names[k] if k < n else ""}; d = out / p["id"]; d.mkdir(parents=True, exist_ok=True); start, long = p["first"] / p["fps"], p["duration"]; video = d / f"{p['id']}.mp4"
         B.write_ass(p, p["scene"] or v["title"], credit, d / "captions.ass", badge=f"Part {k}/{n}"); subs = B.write_subtitles(p, d)
-        graph = f"[0:v]trim=start_frame={p['first']}:end_frame={p['first'] + p['frames']},setpts=PTS-STARTPTS,{look(d / 'captions.ass', fonts)}[v];[1:a]atrim={start:.4f}:{start + long:.4f},asetpts=PTS-STARTPTS,afade=t=in:d=0.12,afade=t=out:st={max(0, long - .25):.3f}:d=0.25[s]"
+        last = p["first"] + p["frames"]; lively = pace.bright_start(v["shots"], p["fps"], p["first"], last) + pace.moves(v["shots"], [x["start"] for x in v["lines"]], p["fps"], p["first"], last, (v["width"], v["height"]))
+        graph = f"[0:v]trim=start_frame={p['first']}:end_frame={p['first'] + p['frames']},setpts=PTS-STARTPTS,{lively}{look(d / 'captions.ass', fonts)}[v];[1:a]atrim={start:.4f}:{start + long:.4f},asetpts=PTS-STARTPTS,afade=t=in:d=0.12,afade=t=out:st={max(0, long - .25):.3f}:d=0.25[s]"
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(picture), "-i", str(sound), "-filter_complex", graph, "-map", "[v]", "-map", "[s]", "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-maxrate", "8M", "-bufsize", "12M", "-pix_fmt", "yuv420p", "-r", str(p["fps"]), "-frames:v", str(p["frames"]), "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-t", f"{long:.4f}", "-movflags", "+faststart", str(video)], check=True)
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{start:.4f}", "-t", f"{long:.4f}", "-i", str(voice), str(d / "voice.wav")], check=True)
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{start + long * .4:.2f}", "-i", str(picture), "-frames:v", "1", str(d / "still.png")], check=True)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{graphics.best_moment(picture, v, d, start, start + long):.2f}", "-i", str(picture), "-frames:v", "1", str(d / "still.png")], check=True)
         made.append({"plan": p, "video": video, "thumb": graphics.make_thumbnail(d / "still.png", f"{p['scene'] or v['title']} Part {k}/{n}", d / f"{p['id']}.jpg", portrait=True), "subs": subs, "voice": d / "voice.wav"})
     return made

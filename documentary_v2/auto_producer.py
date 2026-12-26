@@ -25,12 +25,12 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Callable
 
-from documentary_v2 import packs, standards as S
+from documentary_v2 import packs, seo_learning, standards as S
 from documentary_v2.approval_manager import ApprovalManager
 from documentary_v2.categories import WEEKLY_CATEGORIES, get_category_for_date, select_sunday_champion_category
 from documentary_v2.checkpoint_manager import atomic_write_json, generate_production_id, utc_now_iso
 from documentary_v2.decisions import settings
-from documentary_v2.seo_scheduler import build_platform_seo, comment_question, search_phrases
+from documentary_v2.seo_scheduler import build_platform_seo, comment_question, opening_question, search_phrases
 from documentary_v2.topic_engine import load_topic_history, record_topic_history
 from documentary_v2.weekly_planner import WeeklyPlanner
 
@@ -355,7 +355,7 @@ def soundtrack(pack: dict[str, Any], v: dict[str, Any], work: Path, out: Path) -
 
 def assemble(prod: dict[str, Any], v: dict[str, Any], work: Path, out: Path) -> dict[str, Any]:
     """Join slices, mix sound, burn captions, make the poster. Returns paths and render evidence."""
-    from documentary_v2 import graphics, storyboard
+    from documentary_v2 import graphics, pace, storyboard
     out.mkdir(parents=True, exist_ok=True); parts = [c for c in prod["chunks"] if c["video"] == v["id"]]; names = [slice_name(prod.get("production_id", ""), c["id"]) for c in parts]; meta = [load(work / f"{n}.json", {}) for n in names]
     if [m.get("shard") for m in meta] != list(range(len(parts))) or sum(m["end"] - m["start"] for m in meta) != v["frames"]: raise RuntimeError(f"{v['id']}: rendered slices are incomplete")
     pack = prod["pack"]; (out / "list.txt").write_text("".join("file '{}'\n".format((work / f"{n}.mp4").resolve()) for n in names)); picture = out / "picture.mp4"
@@ -363,8 +363,9 @@ def assemble(prod: dict[str, Any], v: dict[str, Any], work: Path, out: Path) -> 
     cuts = soundtrack(pack, v, work, out)
     sec = pack["shorts"][int(v["id"][-2:]) - 1] if v["mode"] == "short" else None; used = [s for s in pack["sources"] if sec is None or s["id"] in sec["sources"]]
     credit = "Sources: " + ", ".join(dict.fromkeys(s["title"].split(":")[0] for s in used[:3])); storyboard.write_ass(v, v["title"], credit, out / "captions.ass"); subs = storyboard.write_subtitles(v, out); video = out / f"{v['id']}.mp4"; rate = f"{min(6000, int(92 * 8192 / v['duration'] - 200))}k"   # always below the 100 MB limit
-    fonts = str(graphics.ASSETS).replace(":", r"\:"); subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(picture), "-i", str(out / "mix.wav"), "-vf", f"ass={out / 'captions.ass'}:fontsdir={fonts}", "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-maxrate", rate, "-bufsize", "8M", "-pix_fmt", "yuv420p", "-r", str(v["fps"]), "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-t", f"{v['duration']:.3f}", "-movflags", "+faststart", str(video)], check=True)
-    big = max((i for i, s in enumerate(v["shots"]) if s["scene"] not in packs.DATA_SCENES), key=lambda i: v["shots"][i]["frames"] * (2 if i == 0 else 1)); when = cuts[big] + v["shots"][big]["frames"] / v["fps"] * .6
+    moves = pace.moves(v["shots"], [x["start"] for x in v["lines"]], v["fps"], 0, v["frames"], (v["width"], v["height"])) if v["mode"] == "short" else ""
+    fonts = str(graphics.ASSETS).replace(":", r"\:"); subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(picture), "-i", str(out / "mix.wav"), "-vf", f"{pace.bright_start(v['shots'], v['fps'], 0, v['frames'])}{moves}ass={out / 'captions.ass'}:fontsdir={fonts}", "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-maxrate", rate, "-bufsize", "8M", "-pix_fmt", "yuv420p", "-r", str(v["fps"]), "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-t", f"{v['duration']:.3f}", "-movflags", "+faststart", str(video)], check=True)
+    when = graphics.best_moment(picture, v, out, 0, v["duration"])
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{when:.2f}", "-i", str(picture), "-frames:v", "1", str(out / "still.png")], check=True); thumb = graphics.make_thumbnail(out / "still.png", v["title"], out / f"{v['id']}.jpg", portrait=v["mode"] == "short")
     return {"video": video, "thumb": thumb, "subs": subs, "voice": out / "voice.wav", "render": meta, "sources": used, "section": sec, "picture": picture, "mix": out / "mix.wav", "credit": credit}
 
@@ -414,9 +415,11 @@ def cmd_finish(a: argparse.Namespace) -> int:
         if in_actions(): ensure_release(tag, prod["pack"]["title_en"], "Review copy from Documentary Studio V2. Not published on any social platform.")
         jobs: list[tuple[dict[str, Any], dict[str, Any] | None]] = [(v, None) for v in videos]
         subject = prod["pack"].get("subject") or prod["pack"]["title_en"]; searches = search_phrases(subject, prod["pack"]["keywords"]) if in_actions() else []; print(f"[seo] {len(searches)} real searches about {subject}: {', '.join(searches)}")
+        seen = load(DATA / "performance.json", []); made = [r for r in load(DATA / "publish_log.json", []) if r["platform"] == "youtube" and r["status"] not in ("withdrawn", "failed")]
+        style_for = lambda v: seo_learning.pick_style(seen, v["mode"], sum(r["mode"] == v["mode"] for r in made) + (int(v["id"][-1]) - 1 if v["mode"] == "short" else 0)) if v["mode"] in seo_learning.STYLES else "search"      # the two Shorts of a day try two patterns
         while jobs:
             v, r = jobs.pop(0); stage = "assembly"; r = r or assemble(prod, v, work, work / "out" / v["id"]); lines = v["lines"]; sec = r["section"]; chap = list(zip(v["chapter_starts"], v["chapter_titles"])) if v["mode"] == "main" else None
-            seo = build_platform_seo(sec["title_en"] if sec else prod["pack"]["title_en"], category, lines[0]["en"], prod["pack"]["summary_en"] if not sec else " ".join(x["en"] for x in lines[1:3]), prod["pack"]["keywords"], r["sources"], chapters=chap, mode=v["mode"], part=(v.get("part", 0), v.get("parts", 0)), subject=subject, searches=searches, scene=v.get("scene", ""), after=v.get("next", ""), question=comment_question(lines), native=(lines[0].get("ur", ""), lines[0].get("hi", ""))); print(f"[seo] {v['id']}: {sum(c['passed'] for c in seo['checks'])} of {len(seo['checks'])} search rules met" + "".join(f"; not met: {c['name']}" for c in seo["checks"] if not c["passed"])); stage = "quality_check"; qc = check(prod, v, r, seo, category); bad = [f"{c['name']}: {c['detail']}" for c in qc["checks"] if not c["passed"] and c["severity"] == "error"]; print(f"[qc] {v['id']}: {'PASS' if qc['qc_passed'] else 'FAIL ' + '; '.join(bad)}", flush=True); atomic_write_json(work / "out" / v["id"] / "qc.json", qc)
+            seo = build_platform_seo(sec["title_en"] if sec else prod["pack"]["title_en"], category, lines[0]["en"], prod["pack"]["summary_en"] if not sec else " ".join(x["en"] for x in lines[1:3]), prod["pack"]["keywords"], r["sources"], chapters=chap, mode=v["mode"], part=(v.get("part", 0), v.get("parts", 0)), subject=subject, searches=searches, scene=v.get("scene", ""), after=v.get("next", ""), question=comment_question(lines), opening=opening_question(lines), style=style_for(v), native=(lines[0].get("ur", ""), lines[0].get("hi", ""))); print(f"[seo] {v['id']}: {sum(c['passed'] for c in seo['checks'])} of {len(seo['checks'])} search rules met" + "".join(f"; not met: {c['name']}" for c in seo["checks"] if not c["passed"])); stage = "quality_check"; qc = check(prod, v, r, seo, category); bad = [f"{c['name']}: {c['detail']}" for c in qc["checks"] if not c["passed"] and c["severity"] == "error"]; print(f"[qc] {v['id']}: {'PASS' if qc['qc_passed'] else 'FAIL ' + '; '.join(bad)}", flush=True); atomic_write_json(work / "out" / v["id"] / "qc.json", qc)
             if not qc["qc_passed"]: failures.append(f"{v['id']}: {'; '.join(bad)}"); continue
             if v["mode"] == "main": jobs += [(p["plan"], {**r, **p, "section": None}) for p in parts.build(v, r["picture"], r["mix"], r["voice"], work / "out", r["credit"], graphics.ASSETS)]
             stage = "hosting"; named = []

@@ -3,8 +3,11 @@ from __future__ import annotations
 
 import hashlib
 import re
+import subprocess
 from pathlib import Path
+from typing import Any
 
+import numpy as np
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont, features
 
 ASSETS = Path(__file__).resolve().parent / "assets"
@@ -50,19 +53,39 @@ def wrap(text: str, f, width: int, d: ImageDraw.ImageDraw) -> list[str]:
     return lines + ([cur] if cur else [])
 
 
+def best_moment(picture: Path, v: dict[str, Any], folder: Path, a: float, b: float) -> float:
+    """The most striking 3D moment between two times: colour, contrast and detail are measured, not guessed. Maps and charts are not used."""
+    from documentary_v2.packs import DATA_SCENES
+    at, times, lead = 0.0, [], v["shots"][0]["scene"]      # the opening scene was chosen because it fits the subject best
+    for s in v["shots"]:
+        end = at + s["frames"] / v["fps"]; lo, hi = max(at, a), min(end, b)
+        if s["scene"] not in DATA_SCENES and hi - lo > 1.2: times += [(lo + (hi - lo) * k, 1.35 if s["scene"] == lead else 1.0) for k in (.35, .65)]
+        at = end
+    best = (-1.0, a + (b - a) * .4); shot = folder / "try.png"
+    for t, fit in times:
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{t:.2f}", "-i", str(picture), "-frames:v", "1", "-vf", "scale=320:-2", str(shot)], check=True); best = max(best, (fit * striking(Image.open(shot).convert("RGB")), t))
+    shot.unlink(missing_ok=True); return best[1]
+
+
+def striking(im: Image.Image) -> float:
+    """Colourful, neither dark nor washed out, with strong light and shade."""
+    px = np.asarray(im, np.float32); r, g, b = px[..., 0], px[..., 1], px[..., 2]; rg, yb = r - g, (r + g) / 2 - b; light = px.mean(-1)
+    colour = float(np.hypot(rg.std(), yb.std()) + .3 * np.hypot(rg.mean(), yb.mean())); return colour + float(light.std()) - .25 * abs(float(light.mean()) - 115)
+
+
 def make_thumbnail(frame: Path, title: str, out: Path, *, portrait: bool = False) -> Path:
-    """Poster from a genuine rendered frame with a large title."""
+    """Poster from a genuine rendered frame, a little closer and richer in colour, with a title that can be read on a phone."""
     W, H = (1080, 1920) if portrait else (1280, 720)
-    im = Image.open(frame).convert("RGB"); k = max(W / im.width, H / im.height)
+    im = Image.open(frame).convert("RGB"); k = max(W / im.width, H / im.height) * 1.12
     im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS); x, y = (im.width - W) // 2, (im.height - H) // 2
-    im = ImageEnhance.Contrast(ImageEnhance.Color(im.crop((x, y, x + W, y + H))).enhance(1.25)).enhance(1.08)
+    im = ImageEnhance.Contrast(ImageEnhance.Color(im.crop((x, y, x + W, y + H))).enhance(1.45)).enhance(1.18)
     shade = Image.linear_gradient("L").resize((W, H)).point(lambda v: int(max(0, v - 70) * 1.25)); im.paste(Image.new("RGB", (W, H), (4, 8, 16)), mask=shade)
-    d = ImageDraw.Draw(im); size = 104 if portrait else 84
+    d = ImageDraw.Draw(im); size = 150 if portrait else 140
     while True:
-        f = font(size, display=True, text=title); lines = wrap(title, f, int(W * .88), d)
-        if len(lines) <= (5 if portrait else 2) or size <= 44: break
+        f = font(size, display=True, text=title); lines = wrap(title, f, int(W * .92), d)
+        if (len(lines) <= (4 if portrait else 2) and max(d.textlength(x, font=f, direction=_dir(x)) for x in lines) <= W * .94) or size <= 44: break
         size -= 6
     lh = int(size * (2.05 if ARABIC.search(title) else 1.02)); y = H - lh * len(lines) - (260 if portrait else 34)
     for i, ln in enumerate(lines):
-        d.text((W / 2, y + lh * (i + .5)), ln, font=f, fill=(255, 214, 120) if i == 0 else (255, 255, 255), anchor="mm", direction=_dir(ln), stroke_width=6, stroke_fill=(5, 8, 14))
+        d.text((W / 2, y + lh * (i + .5)), ln, font=f, fill=(255, 214, 120) if i == 0 else (255, 255, 255), anchor="mm", direction=_dir(ln), stroke_width=max(6, size // 13), stroke_fill=(5, 8, 14))
     im.save(out, quality=90); return out

@@ -24,7 +24,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Callable
 
-from documentary_v2 import standards as S
+from documentary_v2 import seo_learning, standards as S
 from documentary_v2.checkpoint_manager import atomic_write_json, utc_now_iso
 from documentary_v2.decisions import settings
 from documentary_v2.seo_scheduler import best_slots, with_channel
@@ -63,7 +63,7 @@ def next_slot(platform: str, taken: set[str], now: datetime, posts: list[dict[st
 
 def text_for(item: dict[str, Any], platform: str) -> dict[str, Any]:
     seo = item.get("seo") or {}; short = item["mode"] != "main"; y = seo.get("youtube_shorts" if platform == "youtube" and short else platform) or {}
-    return {"title": str(y.get("title") or item["title"])[:100], "text": str(y.get("description") or y.get("caption") or item.get("summary") or item["title"]), "tags": list(y.get("tags") or [])[:20]}
+    return {"title": str(y.get("title") or item["title"])[:100], "text": str(y.get("description") or y.get("caption") or item.get("summary") or item["title"]), "tags": list(y.get("tags") or [])[:20], **({"style": seo.get("style", "search")} if platform == "youtube" else {})}
 
 
 def plan(data: Path, owner: str, now: datetime, routes: dict[str, str]) -> list[dict[str, Any]]:
@@ -225,13 +225,72 @@ def finish_youtube(rows: list[dict[str, Any]], items: dict[str, dict[str, Any]],
         save(row["key"]); print(f"[publish] {row['key']}: language and playlist set")
 
 
+def edit_live(rows: list[dict[str, Any]], save: Callable[..., Any]) -> None:
+    """Give posts that are already out a better title and text, without posting them again. YouTube and Facebook allow it; TikTok and Instagram do not."""
+    todo = [r for r in rows if r.get("edit") and r["status"] in ("scheduled", "published") and r["url"] and r["platform"] in ("youtube", "facebook")]
+    if not todo: return
+    import requests
+    from bot import publish
+    for r in todo:
+        try:
+            if r["platform"] == "youtube":
+                yt = publish._yt(); s = yt.videos().list(part="snippet", id=video_id(r["url"])).execute()["items"][0]["snippet"]
+                yt.videos().update(part="snippet", body={"id": video_id(r["url"]), "snippet": {**{k: s[k] for k in ("categoryId", "defaultLanguage", "defaultAudioLanguage") if k in s}, "title": publish.clean(r["title"])[:100], "description": publish.clean(r["text"])[:4900], "tags": r["tags"]}}).execute()
+            else:
+                a = requests.post(f"https://graph.facebook.com/v21.0/{r['url'].rstrip('/').rsplit('/', 1)[1]}", data={"description": r["text"] if r["mode"] == "main" else f"{r['title']}\n\n{r['text']}", "access_token": publish._fb_page_token(os.environ["FB_PAGE_ID"], os.environ["FB_PAGE_TOKEN"])}, timeout=60).json()
+                if "error" in a: raise RuntimeError(a["error"].get("message", "refused"))
+            save(r["key"], edit=False, edit_error=""); print(f"[publish] {r['key']}: text improved")
+        except Exception as exc: reason = re.sub(r"access_token=[^&\s]+", "access_token=…", f"{type(exc).__name__}: {exc}")[:200]; save(r["key"], edit=False, edit_error=reason); print(f"::warning::{r['key']}: text not changed: {reason}")
+
+
+def retitle(data: Path, now: datetime) -> list[str]:
+    """A film that found almost nobody gets its next title pattern, once. The new title is one of those written for it before the owner approved it."""
+    seen = load(data / "performance.json", []); rows = load(data / LOG, []); items = {i["production_id"]: i for i in load(data / "review_queue.json", [])}; done = []
+    for r in rows:
+        p = next((x for x in seen if x["production_id"] == r["production_id"] and x["platform"] == r["platform"]), None)
+        if r["platform"] != "youtube" or r["status"] != "published" or r.get("retitled") or not p or not seo_learning.needs_new_title(p, seen, now): continue
+        titles = ((items.get(r["production_id"], {}).get("seo") or {}).get("youtube" if r["mode"] == "main" else "youtube_shorts") or {}).get("titles") or {}; style = seo_learning.next_style(r.get("style", "search"), r["mode"])
+        if titles.get(style) in (None, r["title"]): style = seo_learning.next_style(style, r["mode"])
+        if titles.get(style) in (None, r["title"]): continue
+        r.setdefault("history", []).append({"at": utc_now_iso(), "old_title": r["title"], "views": p["views"]}); r.update(title=titles[style], style=style, retitled=True, edit=True, updated_at=utc_now_iso()); done.append(r["key"])
+    if done: atomic_write_json(data / LOG, rows)
+    return done
+
+
+KEYWORDS = "documentary; urdu documentary; hindi documentary; history; mystery; science; true stories; business stories; 3d documentary; space; Bubu Noir"
+
+
+def channel_keywords() -> None:
+    """The channel still told YouTube that it is about nursery rhymes. Only the keywords change; the name and description stay as the owner wrote them."""
+    if not os.environ.get("YT_REFRESH_TOKEN"): return
+    from bot import publish
+    yt = publish._yt(); ch = yt.channels().list(part="brandingSettings", mine=True).execute()["items"][0]; c = dict(ch["brandingSettings"].get("channel", {}))
+    if not re.search(r"nursery|kids|toddler|bubu toons", c.get("keywords", ""), re.I): return
+    c["keywords"] = " ".join(f'"{k.strip()}"' if " " in k.strip() else k.strip() for k in KEYWORDS.split(";"))
+    yt.channels().update(part="brandingSettings", body={"id": ch["id"], "brandingSettings": {"channel": c}}).execute(); print("[publish] channel keywords are about documentaries now")
+
+
+def insights(now: datetime) -> dict[str, Any]:
+    """How people find the channel and how long they stay, from YouTube's own analytics. Without that permission only the reason is kept."""
+    from google.oauth2.credentials import Credentials
+    from googleapiclient.discovery import build
+    out: dict[str, Any] = {"checked_at": utc_now_iso(), "available": False}
+    try:
+        cred = Credentials(None, refresh_token=os.environ["YT_REFRESH_TOKEN"], token_uri="https://oauth2.googleapis.com/token", client_id=os.environ["YT_CLIENT_ID"], client_secret=os.environ["YT_CLIENT_SECRET"], scopes=["https://www.googleapis.com/auth/youtube"])
+        api = build("youtubeAnalytics", "v2", credentials=cred, cache_discovery=False); since, until = (now - timedelta(days=28)).date().isoformat(), now.date().isoformat()
+        ask = lambda **q: (lambda a: [dict(zip([h["name"] for h in a["columnHeaders"]], x)) for x in a.get("rows") or []])(api.reports().query(ids="channel==MINE", startDate=since, endDate=until, **q).execute())
+        out |= {"days": ask(metrics="views,estimatedMinutesWatched,averageViewPercentage,subscribersGained,subscribersLost", dimensions="day", sort="day"), "sources": ask(metrics="views,estimatedMinutesWatched", dimensions="insightTrafficSourceType", sort="-views"), "countries": ask(metrics="views", dimensions="country", sort="-views", maxResults=8), "videos": ask(metrics="views,averageViewPercentage,averageViewDuration", dimensions="video", sort="-views", maxResults=50), "available": True}
+    except Exception as exc: out["reason"] = re.sub(r"https?://\S+", "", f"{type(exc).__name__}: {exc}")[:300]
+    return out
+
+
 def views(rows: list[dict[str, Any]], items: dict[str, dict[str, Any]]) -> list[dict[str, Any]]:
     """Real YouTube views of every posted video: Sunday's category and the best posting times come from these."""
     films = {video_id(r["url"]): r for r in rows if r["platform"] == "youtube" and r["status"] in ("scheduled", "published") and video_id(r["url"]) and r["production_id"] in items}
     if not films or not os.environ.get("YT_REFRESH_TOKEN"): return []
     from bot import publish
-    got = publish._yt().videos().list(part="statistics", id=",".join(list(films)[-50:])).execute().get("items", [])
-    return [{"production_id": films[v["id"]]["production_id"], "category_slug": items[films[v["id"]]["production_id"]]["category_slug"], "platform": "youtube", "mode": films[v["id"]]["mode"], "published_at": films[v["id"]]["publish_at"], "views": int(v["statistics"].get("viewCount", 0)), "checked_at": utc_now_iso()} for v in got]
+    got = publish._yt().videos().list(part="statistics", id=",".join(list(films)[-50:])).execute().get("items", [])          # the latest 50 films
+    return [{"production_id": films[v["id"]]["production_id"], "category_slug": items[films[v["id"]]["production_id"]]["category_slug"], "platform": "youtube", "mode": films[v["id"]]["mode"], "title": films[v["id"]]["title"], "url": films[v["id"]]["url"], "style": films[v["id"]].get("style", "search"), "published_at": films[v["id"]]["publish_at"], "views": int(v["statistics"].get("viewCount", 0)), "likes": int(v["statistics"].get("likeCount", 0)), "comments": int(v["statistics"].get("commentCount", 0)), "checked_at": utc_now_iso()} for v in got]
 
 
 def routes() -> dict[str, str]:
@@ -269,7 +328,12 @@ def cmd_run(owner: str) -> int:
     except Exception as exc: print(f"::warning::YouTube visibility not checked: {type(exc).__name__}: {str(exc)[:200]}")
     try: finish_youtube(rows, {i["production_id"]: i for i in load(DATA / "review_queue.json", [])}, lambda k: with_state(lambda: mark(DATA, k, finished=True), f"doc-v2: YouTube details set {k}"))
     except Exception as exc: print(f"::warning::YouTube language and playlist not set: {type(exc).__name__}: {str(exc)[:200]}")          # a bonus: it never stops the posting
-    if seen := views(rows, {i["production_id"]: i for i in load(DATA / "review_queue.json", [])}): with_state(lambda: atomic_write_json(DATA / "performance.json", seen), "doc-v2: views of posted documentaries")
+    now = datetime.now(timezone.utc)
+    if seen := views(rows, {i["production_id"]: i for i in load(DATA / "review_queue.json", [])}): with_state(lambda: atomic_write_json(DATA / "performance.json", seo_learning.remember([dict(x) for x in seen], load(DATA / "performance.json", []), now)), "doc-v2: views of posted documentaries")
+    for name, step in (("titles", lambda: with_state(lambda: retitle(DATA, now), "doc-v2: another title for films few people found")), ("live texts", lambda: edit_live(load(DATA / LOG, []), lambda k, **f: with_state(lambda: mark(DATA, k, **f), f"doc-v2: live text {k}"))), ("channel keywords", channel_keywords)):
+        try: step()
+        except Exception as exc: print(f"::warning::{name}: {type(exc).__name__}: {str(exc)[:200]}")          # improvements never stop the posting
+    if os.environ.get("YT_REFRESH_TOKEN"): found = insights(now); with_state(lambda: atomic_write_json(DATA / "insights.json", found), "doc-v2: how viewers find the channel"); print("[publish] insights:", found.get("reason") or f"{len(found['sources'])} sources")
     for r in load(DATA / LOG, []): print(f"{r['key']}: {r['status']} via {r['route']} at {r['publish_at']}")
     return 1 if bad else 0
 
