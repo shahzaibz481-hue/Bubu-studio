@@ -6004,7 +6004,7 @@
     "category": "Hidden World & Geography",
     "category_slug": "hidden-world-geography",
     "duration_seconds": 231.75,
-    "size_mb": 90.31,
+    "size_mb": 90.24,
     "output_resolution": "1920x1080",
     "native_resolution": "1920x1080",
     "fps": 24,
@@ -6140,7 +6140,12 @@
     ],
     "seo": {
       "youtube": {
-        "title": "Krakatoa: The Loudest Sound in History | Urdu Hindi Documentary",
+        "title": "Krakatoa: The Loudest Sound in History",
+        "titles": {
+          "search": "Krakatoa: The Loudest Sound in History | Urdu Hindi Documentary",
+          "plain": "Krakatoa: The Loudest Sound in History",
+          "question": "Krakatoa: The Loudest Sound in History | Urdu Hindi Documentary"
+        },
         "description": "27 August 1883. It is morning.\nKrakatoa documentary in Urdu / Hindi: real facts, sources below.\n\nIn August 1883 a volcano between Java and Sumatra exploded so loudly that people heard it thousands of kilometres away. This film follows the blast, the waves and the ash, and the new island that rose afterwards.\n\nستائیس اگست، اٹھارہ سو تراسی۔ صبح کا وقت ہے۔\nसत्ताईस अगस्त, अठारह सौ तिरासी। सुबह का वक़्त है।\n\nNarration: Urdu. Subtitles: English.\n\nChapters\n0:00 The Sound\n0:31 Between Java and Sumatra\n0:58 The First Warning\n1:28 Four Explosions\n2:03 The Giant Waves\n2:33 The Sky Changes Colour\n3:14 The Child of Krakatoa\n\nThe question is, will we listen this time? Tell us in the comments.\nSubscribe to Bubu Noir for a new documentary every day.\n\nSources\n- NOAA: Day of the historic Krakatau eruption, 1883: https://www.ncei.noaa.gov/news/day-historic-krakatau-eruption-1883\n- Wikipedia: 1883 eruption of Krakatoa: https://en.wikipedia.org/wiki/1883_eruption_of_Krakatoa\n\n#Krakatoa #UrduDocumentary #Documentary #1883Eruption #LoudestSoundEver",
         "tags": [
           "Krakatoa",
@@ -6173,7 +6178,12 @@
         }
       },
       "youtube_shorts": {
-        "title": "Krakatoa: The Loudest Sound in History #Shorts",
+        "title": "Krakatoa: The Loudest Sound in History",
+        "titles": {
+          "search": "Krakatoa: The Loudest Sound in History #Shorts",
+          "plain": "Krakatoa: The Loudest Sound in History",
+          "question": "Krakatoa: The Loudest Sound in History #Shorts"
+        },
         "description": "27 August 1883. It is morning.\nKrakatoa documentary in Urdu / Hindi: real facts, sources below.\n\nThe question is, will we listen this time? Tell us in the comments.\n\nستائیس اگست، اٹھارہ سو تراسی۔ صبح کا وقت ہے۔\nसत्ताईस अगस्त, अठारह सौ तिरासी। सुबह का वक़्त है।\n\nNarration: Urdu. Subtitles: English.\nSubscribe to Bubu Noir for a new documentary every day.\n\nSources\n- NOAA: Day of the historic Krakatau eruption, 1883: https://www.ncei.noaa.gov/news/day-historic-krakatau-eruption-1883\n- Wikipedia: 1883 eruption of Krakatoa: https://en.wikipedia.org/wiki/1883_eruption_of_Krakatoa\n\n#Shorts #Krakatoa #UrduDocumentary #1883Eruption",
         "tags": [
           "Krakatoa",
@@ -6207,7 +6217,7 @@
         }
       },
       "tiktok": {
-        "caption": "Krakatoa: The Loudest Sound in History\n\n27 August 1883. It is morning.\nKrakatoa documentary in Urdu / Hindi.\n\nThe question is, will we listen this time? Tell us in the comments.\nFollow for a new documentary every day.\n\n#Krakatoa #documentary #urdu #1883Eruption #LoudestSoundEver",
+        "caption": "Krakatoa: The Loudest Sound in History\n\n27 August 1883. It is morning.\nKrakatoa documentary in Urdu / Hindi.\n\nستائیس اگست، اٹھارہ سو تراسی۔ صبح کا وقت ہے۔\nसत्ताईस अगस्त, अठारह सौ तिरासी। सुबह का वक़्त है।\n\nThe question is, will we listen this time? Tell us in the comments.\nFollow for a new documentary every day.\n\n#Krakatoa #documentary #urdu #hindi #Hidden",
         "min_spacing_hours": 1.5,
         "daily_target": 8,
         "aspect_ratio": "9:16",
@@ -6220,7 +6230,7 @@
         }
       },
       "instagram": {
-        "caption": "Krakatoa: The Loudest Sound in History\n\n27 August 1883. It is morning.\nKrakatoa documentary in Urdu / Hindi.\n\nThe question is, will we listen this time? Tell us in the comments.\nFollow for a new documentary every day.\n\n#Krakatoa #documentary #urdu #1883Eruption #LoudestSoundEver",
+        "caption": "Krakatoa: The Loudest Sound in History\n\n27 August 1883. It is morning.\nKrakatoa documentary in Urdu / Hindi.\n\nستائیس اگست، اٹھارہ سو تراسی۔ صبح کا وقت ہے۔\nसत्ताईस अगस्त, अठारह सौ तिरासी। सुबह का वक़्त है।\n\nThe question is, will we listen this time? Tell us in the comments.\nFollow for a new documentary every day.\n\n#Krakatoa #documentary #urdu #hindi #Hidden",
         "aspect_ratio": "9:16",
         "schedule": {
           "platform": "instagram",
@@ -6242,6 +6252,7 @@
           "sample_size": 0
         }
       },
+      "style": "plain",
       "subject": "Krakatoa",
       "searches": [
         "krakatoa eruption sound",
@@ -6279,7 +6290,7 @@
           "passed": true
         },
         {
-          "name": "5 or fewer hashtags on TikTok and Instagram",
+          "name": "No more hashtags than TikTok and Instagram allow",
           "passed": true
         },
         {
@@ -6320,7 +6331,7 @@
         {
           "name": "file_size_max_100mb",
           "passed": true,
-          "detail": "Size 90.31 MB; maximum 100 MB.",
+          "detail": "Size 90.24 MB; maximum 100 MB.",
           "severity": "error"
         },
         {
@@ -6452,7 +6463,7 @@
         {
           "name": "visual_variety",
           "passed": true,
-          "detail": "64 clearly different pictures",
+          "detail": "63 clearly different pictures",
           "severity": "error"
         },
         {
@@ -6515,7 +6526,7 @@
     "category": "Hidden World & Geography",
     "category_slug": "hidden-world-geography",
     "duration_seconds": 41.54,
-    "size_mb": 14.41,
+    "size_mb": 14.51,
     "output_resolution": "1080x1920",
     "native_resolution": "1080x1920",
     "fps": 24,
@@ -6623,6 +6634,11 @@
     "seo": {
       "youtube": {
         "title": "Krakatoa: The Loudest Sound in History | Urdu Hindi Documentary",
+        "titles": {
+          "search": "Krakatoa: The Loudest Sound in History | Urdu Hindi Documentary",
+          "plain": "Krakatoa: The Loudest Sound in History",
+          "question": "Krakatoa: The Loudest Sound in History | Urdu Hindi Documentary"
+        },
         "description": "27 August 1883. It is morning.\nKrakatoa documentary in Urdu / Hindi: real facts, sources below.\n\nIn August 1883 a volcano between Java and Sumatra exploded so loudly that people heard it thousands of kilometres away. This film follows the blast, the waves and the ash, and the new island that rose afterwards.\n\nستائیس اگست، اٹھارہ سو تراسی۔ صبح کا وقت ہے۔\nसत्ताईस अगस्त, अठारह सौ तिरासी। सुबह का वक़्त है।\n\nNarration: Urdu. Subtitles: English.\n\nIs someone attacking? Tell us in the comments.\nSubscribe to Bubu Noir for a new documentary every day.\n\nSources\n- NOAA: Day of the historic Krakatau eruption, 1883: https://www.ncei.noaa.gov/news/day-historic-krakatau-eruption-1883\n- Wikipedia: 1883 eruption of Krakatoa: https://en.wikipedia.org/wiki/1883_eruption_of_Krakatoa\n\n#Krakatoa #UrduDocumentary #Documentary #1883Eruption #LoudestSoundEver",
         "tags": [
           "Krakatoa",
@@ -6656,6 +6672,11 @@
       },
       "youtube_shorts": {
         "title": "Krakatoa: The Loudest Sound in History #Shorts",
+        "titles": {
+          "search": "Krakatoa: The Loudest Sound in History #Shorts",
+          "plain": "Krakatoa: The Loudest Sound in History",
+          "question": "Krakatoa: The Loudest Sound in History #Shorts"
+        },
         "description": "27 August 1883. It is morning.\nKrakatoa documentary in Urdu / Hindi: real facts, sources below.\n\nIs someone attacking? Tell us in the comments.\n\nستائیس اگست، اٹھارہ سو تراسی۔ صبح کا وقت ہے۔\nसत्ताईस अगस्त, अठारह सौ तिरासी। सुबह का वक़्त है।\n\nNarration: Urdu. Subtitles: English.\nSubscribe to Bubu Noir for a new documentary every day.\n\nSources\n- NOAA: Day of the historic Krakatau eruption, 1883: https://www.ncei.noaa.gov/news/day-historic-krakatau-eruption-1883\n- Wikipedia: 1883 eruption of Krakatoa: https://en.wikipedia.org/wiki/1883_eruption_of_Krakatoa\n\n#Shorts #Krakatoa #UrduDocumentary #1883Eruption",
         "tags": [
           "Krakatoa",
@@ -6689,7 +6710,7 @@
         }
       },
       "tiktok": {
-        "caption": "Krakatoa: The Sound | Part 1/6\n\n27 August 1883. It is morning.\nKrakatoa documentary in Urdu / Hindi.\n\nIs someone attacking? Tell us in the comments.\nFollow so you do not miss Part 2: The First Warning.\n\n#Krakatoa #documentary #urdu #1883Eruption #LoudestSoundEver",
+        "caption": "Krakatoa: The Sound | Part 1/6\n\n27 August 1883. It is morning.\nKrakatoa documentary in Urdu / Hindi.\n\nستائیس اگست، اٹھارہ سو تراسی۔ صبح کا وقت ہے۔\nसत्ताईस अगस्त, अठारह सौ तिरासी। सुबह का वक़्त है।\n\nIs someone attacking? Tell us in the comments.\nFollow so you do not miss Part 2: The First Warning.\n\n#Krakatoa #documentary #urdu #hindi #Hidden",
         "min_spacing_hours": 1.5,
         "daily_target": 8,
         "aspect_ratio": "9:16",
@@ -6702,7 +6723,7 @@
         }
       },
       "instagram": {
-        "caption": "Krakatoa: The Sound | Part 1/6\n\n27 August 1883. It is morning.\nKrakatoa documentary in Urdu / Hindi.\n\nIs someone attacking? Tell us in the comments.\nFollow so you do not miss Part 2: The First Warning.\n\n#Krakatoa #documentary #urdu #1883Eruption #LoudestSoundEver",
+        "caption": "Krakatoa: The Sound | Part 1/6\n\n27 August 1883. It is morning.\nKrakatoa documentary in Urdu / Hindi.\n\nستائیس اگست، اٹھارہ سو تراسی۔ صبح کا وقت ہے۔\nसत्ताईस अगस्त, अठारह सौ तिरासी। सुबह का वक़्त है।\n\nIs someone attacking? Tell us in the comments.\nFollow so you do not miss Part 2: The First Warning.\n\n#Krakatoa #documentary #urdu #hindi #Hidden",
         "aspect_ratio": "9:16",
         "schedule": {
           "platform": "instagram",
@@ -6724,6 +6745,7 @@
           "sample_size": 0
         }
       },
+      "style": "search",
       "subject": "Krakatoa",
       "searches": [
         "krakatoa eruption sound",
@@ -6761,7 +6783,7 @@
           "passed": true
         },
         {
-          "name": "5 or fewer hashtags on TikTok and Instagram",
+          "name": "No more hashtags than TikTok and Instagram allow",
           "passed": true
         },
         {
@@ -6798,7 +6820,7 @@
         {
           "name": "file_size_max_100mb",
           "passed": true,
-          "detail": "Size 14.41 MB; maximum 100 MB.",
+          "detail": "Size 14.51 MB; maximum 100 MB.",
           "severity": "error"
         },
         {
@@ -6906,7 +6928,7 @@
         {
           "name": "visual_variety",
           "passed": true,
-          "detail": "6 clearly different pictures",
+          "detail": "7 clearly different pictures",
           "severity": "error"
         },
         {
@@ -6969,7 +6991,7 @@
     "category": "Hidden World & Geography",
     "category_slug": "hidden-world-geography",
     "duration_seconds": 38.46,
-    "size_mb": 12.42,
+    "size_mb": 12.55,
     "output_resolution": "1080x1920",
     "native_resolution": "1080x1920",
     "fps": 24,
@@ -7077,6 +7099,11 @@
     "seo": {
       "youtube": {
         "title": "Krakatoa: The Loudest Sound in History | Urdu Hindi Documentary",
+        "titles": {
+          "search": "Krakatoa: The Loudest Sound in History | Urdu Hindi Documentary",
+          "plain": "Krakatoa: The Loudest Sound in History",
+          "question": "Krakatoa: The Loudest Sound in History | Urdu Hindi Documentary"
+        },
         "description": "Ships sailed past the mountain every day.\nKrakatoa documentary in Urdu / Hindi: real facts, sources below.\n\nIn August 1883 a volcano between Java and Sumatra exploded so loudly that people heard it thousands of kilometres away. This film follows the blast, the waves and the ash, and the new island that rose afterwards.\n\nجہاز روز اس پہاڑ کے پاس سے گزر جاتے تھے۔\nजहाज़ रोज़ इस पहाड़ के पास से गुज़र जाते थे।\n\nNarration: Urdu. Subtitles: English.\n\nSo did people run away? Tell us in the comments.\nSubscribe to Bubu Noir for a new documentary every day.\n\nSources\n- NOAA: Day of the historic Krakatau eruption, 1883: https://www.ncei.noaa.gov/news/day-historic-krakatau-eruption-1883\n- Wikipedia: 1883 eruption of Krakatoa: https://en.wikipedia.org/wiki/1883_eruption_of_Krakatoa\n\n#Krakatoa #UrduDocumentary #Documentary #1883Eruption #LoudestSoundEver",
         "tags": [
           "Krakatoa",
@@ -7110,6 +7137,11 @@
       },
       "youtube_shorts": {
         "title": "Krakatoa: The Loudest Sound in History #Shorts",
+        "titles": {
+          "search": "Krakatoa: The Loudest Sound in History #Shorts",
+          "plain": "Krakatoa: The Loudest Sound in History",
+          "question": "Krakatoa: The Loudest Sound in History #Shorts"
+        },
         "description": "Ships sailed past the mountain every day.\nKrakatoa documentary in Urdu / Hindi: real facts, sources below.\n\nSo did people run away? Tell us in the comments.\n\nجہاز روز اس پہاڑ کے پاس سے گزر جاتے تھے۔\nजहाज़ रोज़ इस पहाड़ के पास से गुज़र जाते थे।\n\nNarration: Urdu. Subtitles: English.\nSubscribe to Bubu Noir for a new documentary every day.\n\nSources\n- NOAA: Day of the historic Krakatau eruption, 1883: https://www.ncei.noaa.gov/news/day-historic-krakatau-eruption-1883\n- Wikipedia: 1883 eruption of Krakatoa: https://en.wikipedia.org/wiki/1883_eruption_of_Krakatoa\n\n#Shorts #Krakatoa #UrduDocumentary #1883Eruption",
         "tags": [
           "Krakatoa",
@@ -7143,7 +7175,7 @@
         }
       },
       "tiktok": {
-        "caption": "Krakatoa: The First Warning | Part 2/6\n\nShips sailed past the mountain every day.\nKrakatoa documentary in Urdu / Hindi.\n\nSo did people run away? Tell us in the comments.\nFollow so you do not miss Part 3: Four Explosions.\n\n#Krakatoa #documentary #urdu #1883Eruption #LoudestSoundEver",
+        "caption": "Krakatoa: The First Warning | Part 2/6\n\nShips sailed past the mountain every day.\nKrakatoa documentary in Urdu / Hindi.\n\nجہاز روز اس پہاڑ کے پاس سے گزر جاتے تھے۔\nजहाज़ रोज़ इस पहाड़ के पास से गुज़र जाते थे।\n\nSo did people run away? Tell us in the comments.\nFollow so you do not miss Part 3: Four Explosions.\n\n#Krakatoa #documentary #urdu #hindi #Hidden",
         "min_spacing_hours": 1.5,
         "daily_target": 8,
         "aspect_ratio": "9:16",
@@ -7156,7 +7188,7 @@
         }
       },
       "instagram": {
-        "caption": "Krakatoa: The First Warning | Part 2/6\n\nShips sailed past the mountain every day.\nKrakatoa documentary in Urdu / Hindi.\n\nSo did people run away? Tell us in the comments.\nFollow so you do not miss Part 3: Four Explosions.\n\n#Krakatoa #documentary #urdu #1883Eruption #LoudestSoundEver",
+        "caption": "Krakatoa: The First Warning | Part 2/6\n\nShips sailed past the mountain every day.\nKrakatoa documentary in Urdu / Hindi.\n\nجہاز روز اس پہاڑ کے پاس سے گزر جاتے تھے۔\nजहाज़ रोज़ इस पहाड़ के पास से गुज़र जाते थे।\n\nSo did people run away? Tell us in the comments.\nFollow so you do not miss Part 3: Four Explosions.\n\n#Krakatoa #documentary #urdu #hindi #Hidden",
         "aspect_ratio": "9:16",
         "schedule": {
           "platform": "instagram",
@@ -7178,6 +7210,7 @@
           "sample_size": 0
         }
       },
+      "style": "search",
       "subject": "Krakatoa",
       "searches": [
         "krakatoa eruption sound",
@@ -7215,7 +7248,7 @@
           "passed": true
         },
         {
-          "name": "5 or fewer hashtags on TikTok and Instagram",
+          "name": "No more hashtags than TikTok and Instagram allow",
           "passed": true
         },
         {
@@ -7252,7 +7285,7 @@
         {
           "name": "file_size_max_100mb",
           "passed": true,
-          "detail": "Size 12.42 MB; maximum 100 MB.",
+          "detail": "Size 12.55 MB; maximum 100 MB.",
           "severity": "error"
         },
         {
@@ -7360,7 +7393,7 @@
         {
           "name": "visual_variety",
           "passed": true,
-          "detail": "7 clearly different pictures",
+          "detail": "9 clearly different pictures",
           "severity": "error"
         },
         {
@@ -7423,7 +7456,7 @@
     "category": "Hidden World & Geography",
     "category_slug": "hidden-world-geography",
     "duration_seconds": 39.92,
-    "size_mb": 13.12,
+    "size_mb": 13.28,
     "output_resolution": "1080x1920",
     "native_resolution": "1080x1920",
     "fps": 24,
@@ -7531,6 +7564,11 @@
     "seo": {
       "youtube": {
         "title": "Krakatoa: The Loudest Sound in History | Urdu Hindi Documentary",
+        "titles": {
+          "search": "Krakatoa: The Loudest Sound in History | Urdu Hindi Documentary",
+          "plain": "Krakatoa: The Loudest Sound in History",
+          "question": "Krakatoa: The Loudest Sound in History | Urdu Hindi Documentary"
+        },
         "description": "The summer went by. The mountain went on smoking. And then came the afternoon of 26 August.\nKrakatoa documentary in Urdu / Hindi: real facts, sources below.\n\nIn August 1883 a volcano between Java and Sumatra exploded so loudly that people heard it thousands of kilometres away. This film follows the blast, the waves and the ash, and the new island that rose afterwards.\n\nگرمیاں گزرتی رہیں۔ پہاڑ دھواں دیتا رہا۔ اور پھر آئی چھبیس اگست کی دوپہر۔\nगर्मियाँ गुज़रती रहीं। पहाड़ धुआँ देता रहा। और फिर आई छब्बीस अगस्त की दोपहर।\n\nNarration: Urdu. Subtitles: English.\n\nHow far did that sound travel? Tell us in the comments.\nSubscribe to Bubu Noir for a new documentary every day.\n\nSources\n- NOAA: Day of the historic Krakatau eruption, 1883: https://www.ncei.noaa.gov/news/day-historic-krakatau-eruption-1883\n- Wikipedia: 1883 eruption of Krakatoa: https://en.wikipedia.org/wiki/1883_eruption_of_Krakatoa\n\n#Krakatoa #UrduDocumentary #Documentary #1883Eruption #LoudestSoundEver",
         "tags": [
           "Krakatoa",
@@ -7564,6 +7602,11 @@
       },
       "youtube_shorts": {
         "title": "Krakatoa: The Loudest Sound in History #Shorts",
+        "titles": {
+          "search": "Krakatoa: The Loudest Sound in History #Shorts",
+          "plain": "Krakatoa: The Loudest Sound in History",
+          "question": "Krakatoa: The Loudest Sound in History #Shorts"
+        },
         "description": "The summer went by. The mountain went on smoking. And then came the afternoon of 26 August.\nKrakatoa documentary in Urdu / Hindi: real facts, sources below.\n\nHow far did that sound travel? Tell us in the comments.\n\nگرمیاں گزرتی رہیں۔ پہاڑ دھواں دیتا رہا۔ اور پھر آئی چھبیس اگست کی دوپہر۔\nगर्मियाँ गुज़रती रहीं। पहाड़ धुआँ देता रहा। और फिर आई छब्बीस अगस्त की दोपहर।\n\nNarration: Urdu. Subtitles: English.\nSubscribe to Bubu Noir for a new documentary every day.\n\nSources\n- NOAA: Day of the historic Krakatau eruption, 1883: https://www.ncei.noaa.gov/news/day-historic-krakatau-eruption-1883\n- Wikipedia: 1883 eruption of Krakatoa: https://en.wikipedia.org/wiki/1883_eruption_of_Krakatoa\n\n#Shorts #Krakatoa #UrduDocumentary #1883Eruption",
         "tags": [
           "Krakatoa",
@@ -7597,7 +7640,7 @@
         }
       },
       "tiktok": {
-        "caption": "Krakatoa: Four Explosions | Part 3/6\n\nThe summer went by. The mountain went on smoking. And then came the afternoon of 26 August.\nKrakatoa documentary in Urdu / Hindi.\n\nHow far did that sound travel? Tell us in the comments.\nFollow so you do not miss Part 4: The Giant Waves.\n\n#Krakatoa #documentary #urdu #1883Eruption #LoudestSoundEver",
+        "caption": "Krakatoa: Four Explosions | Part 3/6\n\nThe summer went by. The mountain went on smoking. And then came the afternoon of 26 August.\nKrakatoa documentary in Urdu / Hindi.\n\nگرمیاں گزرتی رہیں۔ پہاڑ دھواں دیتا رہا۔ اور پھر آئی چھبیس اگست کی دوپہر۔\nगर्मियाँ गुज़रती रहीं। पहाड़ धुआँ देता रहा। और फिर आई छब्बीस अगस्त की दोपहर।\n\nHow far did that sound travel? Tell us in the comments.\nFollow so you do not miss Part 4: The Giant Waves.\n\n#Krakatoa #documentary #urdu #hindi #Hidden",
         "min_spacing_hours": 1.5,
         "daily_target": 8,
         "aspect_ratio": "9:16",
@@ -7610,7 +7653,7 @@
         }
       },
       "instagram": {
-        "caption": "Krakatoa: Four Explosions | Part 3/6\n\nThe summer went by. The mountain went on smoking. And then came the afternoon of 26 August.\nKrakatoa documentary in Urdu / Hindi.\n\nHow far did that sound travel? Tell us in the comments.\nFollow so you do not miss Part 4: The Giant Waves.\n\n#Krakatoa #documentary #urdu #1883Eruption #LoudestSoundEver",
+        "caption": "Krakatoa: Four Explosions | Part 3/6\n\nThe summer went by. The mountain went on smoking. And then came the afternoon of 26 August.\nKrakatoa documentary in Urdu / Hindi.\n\nگرمیاں گزرتی رہیں۔ پہاڑ دھواں دیتا رہا۔ اور پھر آئی چھبیس اگست کی دوپہر۔\nगर्मियाँ गुज़रती रहीं। पहाड़ धुआँ देता रहा। और फिर आई छब्बीस अगस्त की दोपहर।\n\nHow far did that sound travel? Tell us in the comments.\nFollow so you do not miss Part 4: The Giant Waves.\n\n#Krakatoa #documentary #urdu #hindi #Hidden",
         "aspect_ratio": "9:16",
         "schedule": {
           "platform": "instagram",
@@ -7632,6 +7675,7 @@
           "sample_size": 0
         }
       },
+      "style": "search",
       "subject": "Krakatoa",
       "searches": [
         "krakatoa eruption sound",
@@ -7669,7 +7713,7 @@
           "passed": true
         },
         {
-          "name": "5 or fewer hashtags on TikTok and Instagram",
+          "name": "No more hashtags than TikTok and Instagram allow",
           "passed": true
         },
         {
@@ -7706,7 +7750,7 @@
         {
           "name": "file_size_max_100mb",
           "passed": true,
-          "detail": "Size 13.12 MB; maximum 100 MB.",
+          "detail": "Size 13.28 MB; maximum 100 MB.",
           "severity": "error"
         },
         {
@@ -7877,7 +7921,7 @@
     "category": "Hidden World & Geography",
     "category_slug": "hidden-world-geography",
     "duration_seconds": 33.46,
-    "size_mb": 14.1,
+    "size_mb": 14.5,
     "output_resolution": "1080x1920",
     "native_resolution": "1080x1920",
     "fps": 24,
@@ -7985,6 +8029,11 @@
     "seo": {
       "youtube": {
         "title": "Krakatoa: The Loudest Sound in History | Urdu Hindi Documentary",
+        "titles": {
+          "search": "Krakatoa: The Loudest Sound in History | Urdu Hindi Documentary",
+          "plain": "Krakatoa: The Loudest Sound in History",
+          "question": "Where could anyone run? | Krakatoa Urdu Documentary"
+        },
         "description": "But the real disaster was still to come.\nKrakatoa documentary in Urdu / Hindi: real facts, sources below.\n\nIn August 1883 a volcano between Java and Sumatra exploded so loudly that people heard it thousands of kilometres away. This film follows the blast, the waves and the ash, and the new island that rose afterwards.\n\nلیکن اصل تباہی ابھی باقی تھی۔\nलेकिन असल तबाही अभी बाक़ी थी।\n\nNarration: Urdu. Subtitles: English.\n\nWhere could anyone run? Tell us in the comments.\nSubscribe to Bubu Noir for a new documentary every day.\n\nSources\n- NOAA: Day of the historic Krakatau eruption, 1883: https://www.ncei.noaa.gov/news/day-historic-krakatau-eruption-1883\n- Wikipedia: 1883 eruption of Krakatoa: https://en.wikipedia.org/wiki/1883_eruption_of_Krakatoa\n\n#Krakatoa #UrduDocumentary #Documentary #1883Eruption #LoudestSoundEver",
         "tags": [
           "Krakatoa",
@@ -8018,6 +8067,11 @@
       },
       "youtube_shorts": {
         "title": "Krakatoa: The Loudest Sound in History #Shorts",
+        "titles": {
+          "search": "Krakatoa: The Loudest Sound in History #Shorts",
+          "plain": "Krakatoa: The Loudest Sound in History",
+          "question": "Where could anyone run? | Krakatoa #Shorts"
+        },
         "description": "But the real disaster was still to come.\nKrakatoa documentary in Urdu / Hindi: real facts, sources below.\n\nWhere could anyone run? Tell us in the comments.\n\nلیکن اصل تباہی ابھی باقی تھی۔\nलेकिन असल तबाही अभी बाक़ी थी।\n\nNarration: Urdu. Subtitles: English.\nSubscribe to Bubu Noir for a new documentary every day.\n\nSources\n- NOAA: Day of the historic Krakatau eruption, 1883: https://www.ncei.noaa.gov/news/day-historic-krakatau-eruption-1883\n- Wikipedia: 1883 eruption of Krakatoa: https://en.wikipedia.org/wiki/1883_eruption_of_Krakatoa\n\n#Shorts #Krakatoa #UrduDocumentary #1883Eruption",
         "tags": [
           "Krakatoa",
@@ -8051,7 +8105,7 @@
         }
       },
       "tiktok": {
-        "caption": "Krakatoa: The Giant Waves | Part 4/6\n\nBut the real disaster was still to come.\nKrakatoa documentary in Urdu / Hindi.\n\nWhere could anyone run? Tell us in the comments.\nFollow so you do not miss Part 5: The Sky Changes Colour.\n\n#Krakatoa #documentary #urdu #1883Eruption #LoudestSoundEver",
+        "caption": "Krakatoa: The Giant Waves | Part 4/6\n\nBut the real disaster was still to come.\nKrakatoa documentary in Urdu / Hindi.\n\nلیکن اصل تباہی ابھی باقی تھی۔\nलेकिन असल तबाही अभी बाक़ी थी।\n\nWhere could anyone run? Tell us in the comments.\nFollow so you do not miss Part 5: The Sky Changes Colour.\n\n#Krakatoa #documentary #urdu #hindi #Hidden",
         "min_spacing_hours": 1.5,
         "daily_target": 8,
         "aspect_ratio": "9:16",
@@ -8064,7 +8118,7 @@
         }
       },
       "instagram": {
-        "caption": "Krakatoa: The Giant Waves | Part 4/6\n\nBut the real disaster was still to come.\nKrakatoa documentary in Urdu / Hindi.\n\nWhere could anyone run? Tell us in the comments.\nFollow so you do not miss Part 5: The Sky Changes Colour.\n\n#Krakatoa #documentary #urdu #1883Eruption #LoudestSoundEver",
+        "caption": "Krakatoa: The Giant Waves | Part 4/6\n\nBut the real disaster was still to come.\nKrakatoa documentary in Urdu / Hindi.\n\nلیکن اصل تباہی ابھی باقی تھی۔\nलेकिन असल तबाही अभी बाक़ी थी।\n\nWhere could anyone run? Tell us in the comments.\nFollow so you do not miss Part 5: The Sky Changes Colour.\n\n#Krakatoa #documentary #urdu #hindi #Hidden",
         "aspect_ratio": "9:16",
         "schedule": {
           "platform": "instagram",
@@ -8086,6 +8140,7 @@
           "sample_size": 0
         }
       },
+      "style": "search",
       "subject": "Krakatoa",
       "searches": [
         "krakatoa eruption sound",
@@ -8123,7 +8178,7 @@
           "passed": true
         },
         {
-          "name": "5 or fewer hashtags on TikTok and Instagram",
+          "name": "No more hashtags than TikTok and Instagram allow",
           "passed": true
         },
         {
@@ -8160,7 +8215,7 @@
         {
           "name": "file_size_max_100mb",
           "passed": true,
-          "detail": "Size 14.10 MB; maximum 100 MB.",
+          "detail": "Size 14.50 MB; maximum 100 MB.",
           "severity": "error"
         },
         {
@@ -8268,7 +8323,7 @@
         {
           "name": "visual_variety",
           "passed": true,
-          "detail": "5 clearly different pictures",
+          "detail": "8 clearly different pictures",
           "severity": "error"
         },
         {
@@ -8331,7 +8386,7 @@
     "category": "Hidden World & Geography",
     "category_slug": "hidden-world-geography",
     "duration_seconds": 40.75,
-    "size_mb": 12.5,
+    "size_mb": 12.55,
     "output_resolution": "1080x1920",
     "native_resolution": "1080x1920",
     "fps": 24,
@@ -8439,6 +8494,11 @@
     "seo": {
       "youtube": {
         "title": "Krakatoa: The Loudest Sound in History | Urdu Hindi Documentary",
+        "titles": {
+          "search": "Krakatoa: The Loudest Sound in History | Urdu Hindi Documentary",
+          "plain": "Krakatoa: The Loudest Sound in History",
+          "question": "Where was the fire? | Krakatoa Urdu Documentary"
+        },
         "description": "The fire died. The sea grew calm. But Krakatoa was not done with the world.\nKrakatoa documentary in Urdu / Hindi: real facts, sources below.\n\nIn August 1883 a volcano between Java and Sumatra exploded so loudly that people heard it thousands of kilometres away. This film follows the blast, the waves and the ash, and the new island that rose afterwards.\n\nآگ بجھ گئی۔ سمندر تھم گیا۔ لیکن Krakatoa نے ابھی دنیا کو چھوڑا نہیں تھا۔\nआग बुझ गई। समुद्र थम गया। लेकिन क्राकाटोआ ने अभी दुनिया को छोड़ा नहीं था।\n\nNarration: Urdu. Subtitles: English.\n\nWhere was the fire? Tell us in the comments.\nSubscribe to Bubu Noir for a new documentary every day.\n\nSources\n- NOAA: Day of the historic Krakatau eruption, 1883: https://www.ncei.noaa.gov/news/day-historic-krakatau-eruption-1883\n- Wikipedia: 1883 eruption of Krakatoa: https://en.wikipedia.org/wiki/1883_eruption_of_Krakatoa\n\n#Krakatoa #UrduDocumentary #Documentary #1883Eruption #LoudestSoundEver",
         "tags": [
           "Krakatoa",
@@ -8472,6 +8532,11 @@
       },
       "youtube_shorts": {
         "title": "Krakatoa: The Loudest Sound in History #Shorts",
+        "titles": {
+          "search": "Krakatoa: The Loudest Sound in History #Shorts",
+          "plain": "Krakatoa: The Loudest Sound in History",
+          "question": "Where was the fire? | Krakatoa #Shorts"
+        },
         "description": "The fire died. The sea grew calm. But Krakatoa was not done with the world.\nKrakatoa documentary in Urdu / Hindi: real facts, sources below.\n\nWhere was the fire? Tell us in the comments.\n\nآگ بجھ گئی۔ سمندر تھم گیا۔ لیکن Krakatoa نے ابھی دنیا کو چھوڑا نہیں تھا۔\nआग बुझ गई। समुद्र थम गया। लेकिन क्राकाटोआ ने अभी दुनिया को छोड़ा नहीं था।\n\nNarration: Urdu. Subtitles: English.\nSubscribe to Bubu Noir for a new documentary every day.\n\nSources\n- NOAA: Day of the historic Krakatau eruption, 1883: https://www.ncei.noaa.gov/news/day-historic-krakatau-eruption-1883\n- Wikipedia: 1883 eruption of Krakatoa: https://en.wikipedia.org/wiki/1883_eruption_of_Krakatoa\n\n#Shorts #Krakatoa #UrduDocumentary #1883Eruption",
         "tags": [
           "Krakatoa",
@@ -8505,7 +8570,7 @@
         }
       },
       "tiktok": {
-        "caption": "Krakatoa: The Sky Changes Colour | Part 5/6\n\nThe fire died. The sea grew calm. But Krakatoa was not done with the world.\nKrakatoa documentary in Urdu / Hindi.\n\nWhere was the fire? Tell us in the comments.\nFollow so you do not miss Part 6: The Child of Krakatoa.\n\n#Krakatoa #documentary #urdu #1883Eruption #LoudestSoundEver",
+        "caption": "Krakatoa: The Sky Changes Colour | Part 5/6\n\nThe fire died. The sea grew calm. But Krakatoa was not done with the world.\nKrakatoa documentary in Urdu / Hindi.\n\nآگ بجھ گئی۔ سمندر تھم گیا۔ لیکن Krakatoa نے ابھی دنیا کو چھوڑا نہیں تھا۔\nआग बुझ गई। समुद्र थम गया। लेकिन क्राकाटोआ ने अभी दुनिया को छोड़ा नहीं था।\n\nWhere was the fire? Tell us in the comments.\nFollow so you do not miss Part 6: The Child of Krakatoa.\n\n#Krakatoa #documentary #urdu #hindi #Hidden",
         "min_spacing_hours": 1.5,
         "daily_target": 8,
         "aspect_ratio": "9:16",
@@ -8518,7 +8583,7 @@
         }
       },
       "instagram": {
-        "caption": "Krakatoa: The Sky Changes Colour | Part 5/6\n\nThe fire died. The sea grew calm. But Krakatoa was not done with the world.\nKrakatoa documentary in Urdu / Hindi.\n\nWhere was the fire? Tell us in the comments.\nFollow so you do not miss Part 6: The Child of Krakatoa.\n\n#Krakatoa #documentary #urdu #1883Eruption #LoudestSoundEver",
+        "caption": "Krakatoa: The Sky Changes Colour | Part 5/6\n\nThe fire died. The sea grew calm. But Krakatoa was not done with the world.\nKrakatoa documentary in Urdu / Hindi.\n\nآگ بجھ گئی۔ سمندر تھم گیا۔ لیکن Krakatoa نے ابھی دنیا کو چھوڑا نہیں تھا۔\nआग बुझ गई। समुद्र थम गया। लेकिन क्राकाटोआ ने अभी दुनिया को छोड़ा नहीं था।\n\nWhere was the fire? Tell us in the comments.\nFollow so you do not miss Part 6: The Child of Krakatoa.\n\n#Krakatoa #documentary #urdu #hindi #Hidden",
         "aspect_ratio": "9:16",
         "schedule": {
           "platform": "instagram",
@@ -8540,6 +8605,7 @@
           "sample_size": 0
         }
       },
+      "style": "search",
       "subject": "Krakatoa",
       "searches": [
         "krakatoa eruption sound",
@@ -8577,7 +8643,7 @@
           "passed": true
         },
         {
-          "name": "5 or fewer hashtags on TikTok and Instagram",
+          "name": "No more hashtags than TikTok and Instagram allow",
           "passed": true
         },
         {
@@ -8614,7 +8680,7 @@
         {
           "name": "file_size_max_100mb",
           "passed": true,
-          "detail": "Size 12.50 MB; maximum 100 MB.",
+          "detail": "Size 12.55 MB; maximum 100 MB.",
           "severity": "error"
         },
         {
@@ -8785,7 +8851,7 @@
     "category": "Hidden World & Geography",
     "category_slug": "hidden-world-geography",
     "duration_seconds": 37.62,
-    "size_mb": 12.59,
+    "size_mb": 12.68,
     "output_resolution": "1080x1920",
     "native_resolution": "1080x1920",
     "fps": 24,
@@ -8893,6 +8959,11 @@
     "seo": {
       "youtube": {
         "title": "Krakatoa: The Loudest Sound in History | Urdu Hindi Documentary",
+        "titles": {
+          "search": "Krakatoa: The Loudest Sound in History | Urdu Hindi Documentary",
+          "plain": "Krakatoa: The Loudest Sound in History",
+          "question": "Krakatoa: The Loudest Sound in History | Urdu Hindi Documentary"
+        },
         "description": "About forty years passed. Then, in that very place, something began to rise from under the water.\nKrakatoa documentary in Urdu / Hindi: real facts, sources below.\n\nIn August 1883 a volcano between Java and Sumatra exploded so loudly that people heard it thousands of kilometres away. This film follows the blast, the waves and the ash, and the new island that rose afterwards.\n\nتقریباً چالیس سال گزر گئے۔ پھر، ٹھیک اسی جگہ، پانی کے نیچے سے کچھ اوپر آنے لگا۔\nलगभग चालीस साल गुज़र गए। फिर, ठीक उसी जगह, पानी के नीचे से कुछ ऊपर आने लगा।\n\nNarration: Urdu. Subtitles: English.\n\nThe question is, will we listen this time? Tell us in the comments.\nSubscribe to Bubu Noir for a new documentary every day.\n\nSources\n- NOAA: Day of the historic Krakatau eruption, 1883: https://www.ncei.noaa.gov/news/day-historic-krakatau-eruption-1883\n- Wikipedia: 1883 eruption of Krakatoa: https://en.wikipedia.org/wiki/1883_eruption_of_Krakatoa\n\n#Krakatoa #UrduDocumentary #Documentary #1883Eruption #LoudestSoundEver",
         "tags": [
           "Krakatoa",
@@ -8926,6 +8997,11 @@
       },
       "youtube_shorts": {
         "title": "Krakatoa: The Loudest Sound in History #Shorts",
+        "titles": {
+          "search": "Krakatoa: The Loudest Sound in History #Shorts",
+          "plain": "Krakatoa: The Loudest Sound in History",
+          "question": "Krakatoa: The Loudest Sound in History #Shorts"
+        },
         "description": "About forty years passed. Then, in that very place, something began to rise from under the water.\nKrakatoa documentary in Urdu / Hindi: real facts, sources below.\n\nThe question is, will we listen this time? Tell us in the comments.\n\nتقریباً چالیس سال گزر گئے۔ پھر، ٹھیک اسی جگہ، پانی کے نیچے سے کچھ اوپر آنے لگا۔\nलगभग चालीस साल गुज़र गए। फिर, ठीक उसी जगह, पानी के नीचे से कुछ ऊपर आने लगा।\n\nNarration: Urdu. Subtitles: English.\nSubscribe to Bubu Noir for a new documentary every day.\n\nSources\n- NOAA: Day of the historic Krakatau eruption, 1883: https://www.ncei.noaa.gov/news/day-historic-krakatau-eruption-1883\n- Wikipedia: 1883 eruption of Krakatoa: https://en.wikipedia.org/wiki/1883_eruption_of_Krakatoa\n\n#Shorts #Krakatoa #UrduDocumentary #1883Eruption",
         "tags": [
           "Krakatoa",
@@ -8959,7 +9035,7 @@
         }
       },
       "tiktok": {
-        "caption": "Krakatoa: The Child of Krakatoa | Part 6/6\n\nAbout forty years passed. Then, in that very place, something began to rise from under the water.\nKrakatoa documentary in Urdu / Hindi.\n\nThe question is, will we listen this time? Tell us in the comments.\nFollow for a new documentary every day.\n\n#Krakatoa #documentary #urdu #1883Eruption #LoudestSoundEver",
+        "caption": "Krakatoa: The Child of Krakatoa | Part 6/6\n\nAbout forty years passed. Then, in that very place, something began to rise from under the water.\nKrakatoa documentary in Urdu / Hindi.\n\nتقریباً چالیس سال گزر گئے۔ پھر، ٹھیک اسی جگہ، پانی کے نیچے سے کچھ اوپر آنے لگا۔\nलगभग चालीस साल गुज़र गए। फिर, ठीक उसी जगह, पानी के नीचे से कुछ ऊपर आने लगा।\n\nThe question is, will we listen this time? Tell us in the comments.\nFollow for a new documentary every day.\n\n#Krakatoa #documentary #urdu #hindi #Hidden",
         "min_spacing_hours": 1.5,
         "daily_target": 8,
         "aspect_ratio": "9:16",
@@ -8972,7 +9048,7 @@
         }
       },
       "instagram": {
-        "caption": "Krakatoa: The Child of Krakatoa | Part 6/6\n\nAbout forty years passed. Then, in that very place, something began to rise from under the water.\nKrakatoa documentary in Urdu / Hindi.\n\nThe question is, will we listen this time? Tell us in the comments.\nFollow for a new documentary every day.\n\n#Krakatoa #documentary #urdu #1883Eruption #LoudestSoundEver",
+        "caption": "Krakatoa: The Child of Krakatoa | Part 6/6\n\nAbout forty years passed. Then, in that very place, something began to rise from under the water.\nKrakatoa documentary in Urdu / Hindi.\n\nتقریباً چالیس سال گزر گئے۔ پھر، ٹھیک اسی جگہ، پانی کے نیچے سے کچھ اوپر آنے لگا۔\nलगभग चालीस साल गुज़र गए। फिर, ठीक उसी जगह, पानी के नीचे से कुछ ऊपर आने लगा।\n\nThe question is, will we listen this time? Tell us in the comments.\nFollow for a new documentary every day.\n\n#Krakatoa #documentary #urdu #hindi #Hidden",
         "aspect_ratio": "9:16",
         "schedule": {
           "platform": "instagram",
@@ -8994,6 +9070,7 @@
           "sample_size": 0
         }
       },
+      "style": "search",
       "subject": "Krakatoa",
       "searches": [
         "krakatoa eruption sound",
@@ -9031,7 +9108,7 @@
           "passed": true
         },
         {
-          "name": "5 or fewer hashtags on TikTok and Instagram",
+          "name": "No more hashtags than TikTok and Instagram allow",
           "passed": true
         },
         {
@@ -9068,7 +9145,7 @@
         {
           "name": "file_size_max_100mb",
           "passed": true,
-          "detail": "Size 12.59 MB; maximum 100 MB.",
+          "detail": "Size 12.68 MB; maximum 100 MB.",
           "severity": "error"
         },
         {
