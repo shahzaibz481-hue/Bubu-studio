@@ -6505,12 +6505,22 @@
     "part_number": null,
     "total_parts": null,
     "is_test_only": false,
-    "status": "ready_for_review",
+    "status": "rejected",
     "locked": false,
     "publishing_enabled": false,
     "publishing_triggered": false,
     "submitted_at": "2026-12-26T15:25:42.423411+00:00",
-    "decision_history": []
+    "decision_history": [
+      {
+        "production_id": "doc2-20261226-hidden-world-711a4be7",
+        "action": "reject",
+        "reviewer": "shahzaibz481-hue",
+        "notes": "Rejected by the owner in the project thread on 2026-12-26 15:58 UTC (message cmsg_01XxhiA7xixTGwewFnFSjnf2FtbwX79ax2W8Gv1qWmDNKU), recorded by Claude, not through the dashboard: the pictures are the same as in the film before.",
+        "timestamp": "2026-12-26T15:59:53.015395+00:00",
+        "publishing_enabled": false,
+        "publishing_triggered": false
+      }
+    ]
   },
   {
     "production_id": "doc2-20261226-hidden-world-711a4be7-part-01",
@@ -6970,12 +6980,22 @@
     "part_number": null,
     "total_parts": null,
     "is_test_only": false,
-    "status": "ready_for_review",
+    "status": "rejected",
     "locked": false,
     "publishing_enabled": false,
     "publishing_triggered": false,
     "submitted_at": "2026-12-26T15:25:42.431977+00:00",
-    "decision_history": []
+    "decision_history": [
+      {
+        "production_id": "doc2-20261226-hidden-world-711a4be7-part-01",
+        "action": "reject",
+        "reviewer": "shahzaibz481-hue",
+        "notes": "Rejected by the owner in the project thread on 2026-12-26 15:58 UTC (message cmsg_01XxhiA7xixTGwewFnFSjnf2FtbwX79ax2W8Gv1qWmDNKU), recorded by Claude, not through the dashboard: the pictures are the same as in the film before.",
+        "timestamp": "2026-12-26T15:59:53.033915+00:00",
+        "publishing_enabled": false,
+        "publishing_triggered": false
+      }
+    ]
   },
   {
     "production_id": "doc2-20261226-hidden-world-711a4be7-part-02",
@@ -7435,12 +7455,22 @@
     "part_number": null,
     "total_parts": null,
     "is_test_only": false,
-    "status": "ready_for_review",
+    "status": "rejected",
     "locked": false,
     "publishing_enabled": false,
     "publishing_triggered": false,
     "submitted_at": "2026-12-26T15:25:42.439783+00:00",
-    "decision_history": []
+    "decision_history": [
+      {
+        "production_id": "doc2-20261226-hidden-world-711a4be7-part-02",
+        "action": "reject",
+        "reviewer": "shahzaibz481-hue",
+        "notes": "Rejected by the owner in the project thread on 2026-12-26 15:58 UTC (message cmsg_01XxhiA7xixTGwewFnFSjnf2FtbwX79ax2W8Gv1qWmDNKU), recorded by Claude, not through the dashboard: the pictures are the same as in the film before.",
+        "timestamp": "2026-12-26T15:59:53.047096+00:00",
+        "publishing_enabled": false,
+        "publishing_triggered": false
+      }
+    ]
   },
   {
     "production_id": "doc2-20261226-hidden-world-711a4be7-part-03",
@@ -7900,12 +7930,22 @@
     "part_number": null,
     "total_parts": null,
     "is_test_only": false,
-    "status": "ready_for_review",
+    "status": "rejected",
     "locked": false,
     "publishing_enabled": false,
     "publishing_triggered": false,
     "submitted_at": "2026-12-26T15:25:42.448144+00:00",
-    "decision_history": []
+    "decision_history": [
+      {
+        "production_id": "doc2-20261226-hidden-world-711a4be7-part-03",
+        "action": "reject",
+        "reviewer": "shahzaibz481-hue",
+        "notes": "Rejected by the owner in the project thread on 2026-12-26 15:58 UTC (message cmsg_01XxhiA7xixTGwewFnFSjnf2FtbwX79ax2W8Gv1qWmDNKU), recorded by Claude, not through the dashboard: the pictures are the same as in the film before.",
+        "timestamp": "2026-12-26T15:59:53.059796+00:00",
+        "publishing_enabled": false,
+        "publishing_triggered": false
+      }
+    ]
   },
   {
     "production_id": "doc2-20261226-hidden-world-711a4be7-part-04",
@@ -8365,12 +8405,22 @@
     "part_number": null,
     "total_parts": null,
     "is_test_only": false,
-    "status": "ready_for_review",
+    "status": "rejected",
     "locked": false,
     "publishing_enabled": false,
     "publishing_triggered": false,
     "submitted_at": "2026-12-26T15:25:42.456799+00:00",
-    "decision_history": []
+    "decision_history": [
+      {
+        "production_id": "doc2-20261226-hidden-world-711a4be7-part-04",
+        "action": "reject",
+        "reviewer": "shahzaibz481-hue",
+        "notes": "Rejected by the owner in the project thread on 2026-12-26 15:58 UTC (message cmsg_01XxhiA7xixTGwewFnFSjnf2FtbwX79ax2W8Gv1qWmDNKU), recorded by Claude, not through the dashboard: the pictures are the same as in the film before.",
+        "timestamp": "2026-12-26T15:59:53.073141+00:00",
+        "publishing_enabled": false,
+        "publishing_triggered": false
+      }
+    ]
   },
   {
     "production_id": "doc2-20261226-hidden-world-711a4be7-part-05",
@@ -8830,12 +8880,22 @@
     "part_number": null,
     "total_parts": null,
     "is_test_only": false,
-    "status": "ready_for_review",
+    "status": "rejected",
     "locked": false,
     "publishing_enabled": false,
     "publishing_triggered": false,
     "submitted_at": "2026-12-26T15:25:42.466279+00:00",
-    "decision_history": []
+    "decision_history": [
+      {
+        "production_id": "doc2-20261226-hidden-world-711a4be7-part-05",
+        "action": "reject",
+        "reviewer": "shahzaibz481-hue",
+        "notes": "Rejected by the owner in the project thread on 2026-12-26 15:58 UTC (message cmsg_01XxhiA7xixTGwewFnFSjnf2FtbwX79ax2W8Gv1qWmDNKU), recorded by Claude, not through the dashboard: the pictures are the same as in the film before.",
+        "timestamp": "2026-12-26T15:59:53.088713+00:00",
+        "publishing_enabled": false,
+        "publishing_triggered": false
+      }
+    ]
   },
   {
     "production_id": "doc2-20261226-hidden-world-711a4be7-part-06",
@@ -9295,11 +9355,21 @@
     "part_number": null,
     "total_parts": null,
     "is_test_only": false,
-    "status": "ready_for_review",
+    "status": "rejected",
     "locked": false,
     "publishing_enabled": false,
     "publishing_triggered": false,
     "submitted_at": "2026-12-26T15:25:42.475620+00:00",
-    "decision_history": []
+    "decision_history": [
+      {
+        "production_id": "doc2-20261226-hidden-world-711a4be7-part-06",
+        "action": "reject",
+        "reviewer": "shahzaibz481-hue",
+        "notes": "Rejected by the owner in the project thread on 2026-12-26 15:58 UTC (message cmsg_01XxhiA7xixTGwewFnFSjnf2FtbwX79ax2W8Gv1qWmDNKU), recorded by Claude, not through the dashboard: the pictures are the same as in the film before.",
+        "timestamp": "2026-12-26T15:59:53.105104+00:00",
+        "publishing_enabled": false,
+        "publishing_triggered": false
+      }
+    ]
   }
 ]

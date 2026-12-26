@@ -137,7 +137,7 @@
   {
     "production_id": "doc2-20261226-hidden-world-711a4be7",
     "started_at": "2026-12-26T13:27:17.026804+00:00",
-    "status": "running",
+    "status": "cancelled",
     "attempts": 1,
     "stages": {
       "research": {
@@ -185,7 +185,7 @@
     "title": "Krakatoa: The Loudest Sound in History",
     "pack_id": "krakatoa-loudest-sound",
     "category_slug": "hidden-world-geography",
-    "updated_at": "2026-12-26T15:47:31.711145+00:00",
+    "updated_at": "2026-12-26T15:59:53.116964+00:00",
     "slices": 28
   }
 ]
