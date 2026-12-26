@@ -1027,7 +1027,7 @@
     "platform": "youtube",
     "mode": "short",
     "route": "vidiq",
-    "status": "scheduled",
+    "status": "published",
     "publish_at": "2026-12-26T22:00:00+05:00",
     "tries": 0,
     "url": "https://www.youtube.com/watch?v=KaB3vkrvOgg",
@@ -1059,7 +1059,7 @@
     "approved_at": "2026-12-26T04:20:11.378366+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-26T04:20:29.875916+00:00",
-    "updated_at": "2026-12-26T15:30:09.256085+00:00",
+    "updated_at": "2026-12-26T19:52:41.094748+00:00",
     "history": [
       {
         "at": "2026-12-26T06:21:48.404754+00:00",
@@ -1093,6 +1093,10 @@
       },
       {
         "at": "2026-12-26T15:30:09.256099+00:00"
+      },
+      {
+        "at": "2026-12-26T19:52:41.094763+00:00",
+        "status": "published"
       }
     ],
     "post_id": "91867f03-9f8f-4aed-8e9f-da35a7929598",
@@ -1100,7 +1104,8 @@
     "finished": true,
     "style": "search",
     "edit": false,
-    "edit_error": ""
+    "edit_error": "",
+    "seen_public": true
   },
   {
     "key": "doc2-20261225-business-bil-65565d7f-short-02|tiktok",
