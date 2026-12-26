@@ -92,7 +92,7 @@ def show(facts: list[dict[str, Any]]) -> str: return "\n".join(f"{f['id']}. {f['
 
 
 # ------------------------------------------------------------------ narration
-EMPTY = re.compile(r"\b(this|the|our) film\b|next (part|chapter|step)|already said|said (this )?already|just think|think about it|story behind|only the beginning|just the beginning|surprising fact|is an estimate|what happened next|something new|based on (true |real )?facts", re.I)
+EMPTY = re.compile(r"\b(this|the|our) film\b|next (part|chapter|step)|already said|said (this )?already|just think|think about it|story behind|only the beginning|just the beginning|surprising fact|is an estimate|what happened next|something new|(is|became|become|got|grew) (very |so )?(big|huge|large)\.?$|moving on new paths|answers itself|game of money|where will (all )?this go|a huge secret|now before you|did all this happen|based on (true |real )?facts", re.I)
 
 
 def line_faults(lines: list[dict[str, str]], allowed: set[str]) -> list[str]:
@@ -121,7 +121,7 @@ def checked(w: Any, lines: list[dict[str, str]], facts: list[dict[str, Any]]) ->
 def told(line: dict[str, str], before: list[dict[str, str]]) -> bool:
     """Has the film said this already? The same wording, or the same figures about the same thing."""
     plain = lambda t: re.sub(r"[^a-z0-9 ]", "", t.lower()); a = plain(line["en"]); names = {x for x in a.split() if len(x) > 4}
-    return any(packs.SequenceMatcher(None, a, plain(o["en"])).ratio() > .68 or packs.SequenceMatcher(None, line["ur"], o["ur"]).ratio() > .8 or ((n := R.numbers(line["en"])) and n <= R.numbers(o["en"]) and len(names & set(plain(o["en"]).split())) >= .6 * max(1, len(names))) for o in before)
+    return any(packs.retold(line["en"], o["en"]) or packs.SequenceMatcher(None, a, plain(o["en"])).ratio() > .68 or packs.SequenceMatcher(None, line["ur"], o["ur"]).ratio() > .8 or ((n := R.numbers(line["en"])) and n <= R.numbers(o["en"]) and len(names & set(plain(o["en"]).split())) >= .6 * max(1, len(names))) for o in before)
 
 
 def answers_nothing(line: dict[str, str], previous: dict[str, str] | None) -> bool:

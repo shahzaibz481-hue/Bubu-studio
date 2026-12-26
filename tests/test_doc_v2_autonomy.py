@@ -16,6 +16,15 @@ topic = lambda t, kind="k", readers=9000, **x: {"title": t, "about": "", "kind":
 
 
 
+class RetoldTest(unittest.TestCase):
+    def test_the_same_statement_in_other_words_is_found(self):
+        self.assertTrue(packs.retold("Amazon surpassed Walmart in 2021.", "Amazon surpassed Walmart to become the largest retailer outside of China in 2021."))
+        self.assertFalse(packs.retold("Were the workers not treated well?", "The workers were not treated well in the big halls.")); self.assertFalse(packs.retold("The ship sailed in 1912.", "The ship was found in 1985."))
+
+    def test_every_waiting_script_says_each_thing_once(self):
+        for p in packs.load_all(A.DATA / "packs"): self.assertEqual([x for x in packs.validate(p) if x.startswith("told twice")], [], p["id"])
+
+
 class ComingYearsTest(unittest.TestCase):
     """New happenings become subjects without anybody adding them."""
     ROW = {"title": "Great Quake", "bytes": 30000, "languages": 9, "readers": 9000, "about": "Earthquake in the Pacific", "bad": False}

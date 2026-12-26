@@ -33,6 +33,16 @@ def text_of(pack: dict[str, Any]) -> str:
     return " ".join(x["ur"] for c in pack.get("chapters", []) for x in c["lines"])
 
 
+SMALL = set("about after again also because been being between came does down each even every from have here into it's just like made many more most much only other over said same should some still such than that their them then there these they this those through very want were what when where which while whole will with would year years them became become company film".split())
+
+
+def retold(a: str, b: str) -> bool:
+    """Do two statements tell the same thing in other words? A question may share its words with the answer."""
+    if a.strip().endswith("?") != b.strip().endswith("?"): return False
+    x, y = ({w[:6] for w in re.findall(r"[a-z]{4,}|\d+", t.lower()) if w not in SMALL} for t in (a, b)); small = min(len(x), len(y))
+    return small >= 3 and len(x & y) >= .7 * small
+
+
 def validate(pack: dict[str, Any]) -> list[str]:
     """Return every problem that makes a pack unfit for production."""
     bad: list[str] = []
@@ -45,6 +55,8 @@ def validate(pack: dict[str, Any]) -> list[str]:
         if not set(f.get("sources", [])) <= ids or not f.get("sources"): bad.append(f"fact without a listed source: {f.get('claim')}")
         if f.get("status") not in {"established", "estimate", "disputed"}: bad.append(f"fact without a certainty label: {f.get('claim')}")
     ch = pack.get("chapters", [])
+    if pack.get("origin") == "local_model":
+        told = [x.get("en", "") for c in ch for x in c.get("lines", [])]; bad += [f"told twice: {b}" for i, b in enumerate(told) if any(retold(a, b) for a in told[:i])]
     if len(pack.get("shorts", [])) != S.SHORTS_PER_MAIN: bad.append(f"{len(pack.get('shorts', []))} Shorts, expected {S.SHORTS_PER_MAIN}")
     if len(ch) != 7: bad.append(f"{len(ch)} chapters, expected 7")
     if not DATA_SCENES & {s["scene"] for c in ch for s in c["shots"]}: bad.append("no map, chart or timeline")

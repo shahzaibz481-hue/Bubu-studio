@@ -87,7 +87,7 @@ class LooksTest(unittest.TestCase):
     def test_the_quality_check_compares_with_earlier_films(self):
         from documentary_v2 import auto_producer as A, media_checks as M, qc_gate
         fine = {"decode_errors": [], "frames": 9, "expected_frames": 9, "black": [], "freeze": [], "av_gap": 0, "silence": [], "lufs": -9.0}; r = {"video": "v", "voice": "a", "picture": "p", "thumb": "t", "subs": "s", "sources": [], "render": [{"engine": "CYCLES", "blender": "5.0"}]}; v = {"id": "x", "mode": "short", "fps": 24, "cues": [], "lines": [], "shots": []}
-        with mock.patch.object(M, "analyse", return_value=fine), mock.patch.object(M, "caption_sync", return_value=(True, "")), mock.patch.object(M, "narration_clarity", return_value=(True, "")), mock.patch.object(M, "scene_changes", return_value=5), mock.patch.object(looks, "frames_of", return_value=["f0" * 32]), mock.patch.object(qc_gate, "run_qc_gate", side_effect=lambda *a, **k: k["measured"]):
+        with mock.patch.object(M, "analyse", return_value=fine), mock.patch.object(M, "caption_sync", return_value=(True, "")), mock.patch.object(M, "narration_clarity", return_value=(True, "")), mock.patch.object(M, "scene_changes", return_value=5), mock.patch.object(looks, "frames_of", return_value=["f0" * 32]), mock.patch.object(looks, "load", return_value=[]), mock.patch.object(qc_gate, "run_qc_gate", side_effect=lambda *a, **k: k["measured"]):
             got = {m[0]: m[1] for m in A.check({"production_id": "p"}, v, r, {}, "c")}
         self.assertTrue(got["own_pictures"]); self.assertTrue(got["visual_variety"])
 
