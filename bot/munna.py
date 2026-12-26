@@ -38,6 +38,13 @@ saga.VOICES.update({
     "mama": dict(voice="ur-PK-AsadNeural", rate="+6%", pitch="+2Hz", kid=1.1, script="ur"),  # owner: a bit more manly
 })
 KIDS = ("munna", "mama")
+# 25 Dec 2026 (owner: realistic voices): the acting of a line colours its voice (rate %, pitch Hz, loudness LU; saga.mood_voice).
+# Small steps, so Munna and Mama always sound like themselves.
+saga.MOOD_VOICE.update({
+    "jump": (4, 5, 0.8), "surprised": (3, 8, 1.0), "laugh": (3, 6, 0.6), "giggle": (3, 6, 0.4), "clap": (3, 4, 0.6),
+    "dance": (3, 4, 0.5), "spin": (2, 3, 0.4), "wave": (2, 3, 0.3),
+    "sad": (-9, -7, -1.5), "sleep": (-10, -6, -2.0), "shiver": (-4, -3, -0.5), "proud": (-3, 2, 0.3),
+})
 
 # ------------------------------------------------------------------ the names the two are called by (owner, 9 Dec 2026)
 # The stories are written with "Munna" and "Mama"; from 10 Dec 2026 the owner called them Churail and Kharoos; from 13 Dec 2026
@@ -158,6 +165,8 @@ HOOKS = {
     "hide": ("मामा कहाँ छुपा है? ढूँढो तो जानें!", "ماما کہاں چھپا ہے؟ ڈھونڈو تو جانیں!"),
     "brush": ("रात को ब्रश नहीं किया तो क्या होगा?", "رات کو برش نہیں کیا تو کیا ہوگا؟"),
     "shapes": ("ये कौन सी शेप है? जल्दी बताओ!", "یہ کون سی شیپ ہے؟ جلدی بتاؤ!"),
+    "colours": ("ये कौन सा रंग है? जल्दी बताओ!", "یہ کون سا رنگ ہے؟ جلدی بتاؤ!"),
+    "shadow": ("मुन्ना के पीछे पीछे कौन आ रहा है?", "منا کے پیچھے پیچھے کون آ رہا ہے؟"),
     "slide": ("एक झूला, दो दोस्त! पहले कौन चढ़ेगा?", "ایک جھولا، دو دوست! پہلے کون چڑھے گا؟"),
     "lost": ("अरे! मुन्ना {ka} {T} ग़ायब हो {gaya}! कहाँ {gaya}?", "ارے! منا {ka} {T} غائب ہو {gaya}! کہاں {gaya}؟"),
     "share": ("एक {T}, और दो दोस्त! अब क्या होगा?", "ایک {T}، اور دو دوست! اب کیا ہوگا؟"),

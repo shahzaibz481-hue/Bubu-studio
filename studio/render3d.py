@@ -1744,7 +1744,7 @@ class Sets:
 
     def room(self, n, wall, floor, window=True, sky="#8FD3FF", shelf=True):
         self.ground(n + "_floor", floor, 40, color2=FLOOR2.get(floor), planks=floor in FLOOR2)  # Dec 13: wooden planks
-        WALLS = {"#F3E2C7": ("#FFD39C", "#FFC37E", "#E8875A"), "#FFF3DC": ("#A6EDC4", "#8CE3B1", "#3FA06E"),  # living, kitchen
+        WALLS = {"#F3E2C7": ("#FFD39C", "#FFC37E", "#E8875A"), "#FFF3DC": ("#FFD95E", "#FFCB3D", "#FF8A3D"),  # living, kitchen (25 Dec: sunny yellow; the pale mint was the least colourful room)
                  "#E7F0D9": ("#FFE9A8", "#FFDF8A", "#4FB3A5"),  # school (16 Dec: sunny yellow and teal)
                  "#D8F3FF": ("#A9ECF2", "#92E2EC", "#2FA7C4"),  # bathroom (21 Dec: aqua; it was a pale grey-blue)
                  "#FFD6E8": ("#FFC0DA", "#FFA9CB", "#E0569A"), "#DCEBFF": ("#C7AEFF", "#B596FF", "#7B52D6")}  # party, bedroom (Dec 10: richer still; Dec 14: bedroom lilac, the pale blue looked grey in the warm room light)
@@ -2090,11 +2090,20 @@ class Sets:
             o_ = bpy.data.objects.new(foam.name, foam); bpy.context.scene.collection.objects.link(o_)
             o_.visible_shadow = False  # (20 Dec: its shadow drew a black line along every wave)
         for k, (x, y, r_) in enumerate(((-15, 36, 5.0), (17, 38, 6.5), (25, 37, 4.0))):  # green islands far away
-            ball(f"{n}_isl{k}", r_, (x, y, -0.3), (1.5, 0.5, 0.45), None, mat(("#5FC74A", "#47B347")[k % 2], 0.9), seg=28)
+            ball(f"{n}_isl{k}", r_, (x, y, -0.3), (1.5, 0.5, 0.45), None, mat(("#4DB848", "#3FA844")[k % 2], 0.9), seg=28)
+            # 25 Dec: a sandy shore and leafy bumps with palms on every island (each was one flat lime blob, the
+            # cheapest-looking thing in the seaside close-ups)
+            ball(f"{n}_isls{k}", r_ * 1.08, (x, y - 0.4, -0.55), (1.5, 0.5, 0.2), None, mat("#F5D27E", 0.9), seg=28)
+            for j in range(5):
+                u = (j - 2) / 2.6
+                ball(f"{n}_islb{k}{j}", r_ * (0.36 - 0.05 * abs(j - 2)), (x + u * r_ * 1.05, y - 0.8, r_ * 0.2 + r_ * 0.16 * (1 - abs(u))), (1.3, 0.8, 0.75), None,
+                     mat(("#2F9A3C", "#5CC24E", "#3FAE43", "#7AD05A", "#2F9A3C")[(j + k) % 5], 0.85), seg=16)
+            for j, (u, h_, le) in enumerate(((-0.45, 0.62, 0.35), (0.1, 0.78, -0.3), (0.5, 0.55, 0.25))[: 2 + k % 2]):
+                self.palm(f"{n}_ip{k}{j}", x + u * r_, y - 1.2, r_ * (0.42 + h_ * 0.8), le * r_ * 0.25)
         self.palm(n + "_p1", -5.6, 3.2, 4.4, 0.8); self.palm(n + "_p2", 6.2, 3.6, 4.0, -0.7); self.palm(n + "_p3", -9.0, 4.6, 5.0, 0.4)
         # the umbrella in coloured wedges, a towel, a pail
         cyl(n + "_umb", 0.05, 2.7, (4.1, 3.0, 1.35), None, mat("#FFFFFF", 0.5), verts=12)
-        cols = ("#FF5A6E", "#FFFFFF", "#FFD23F", "#FFFFFF", "#4AB8FF", "#FFFFFF", "#62D26F", "#FFFFFF")
+        cols = ("#FF4F6A", "#FFF4D6", "#FFC629", "#FFF4D6", "#2FA8FF", "#FFF4D6", "#4FCB5F", "#FFF4D6")
         for k in range(16):
             a0, a1 = k / 16 * math.tau, (k + 1) / 16 * math.tau
             me = bpy.data.meshes.new(f"{n}_um{k}")
@@ -2102,7 +2111,7 @@ class Sets:
             mid = [(4.1 + R * 0.62 * math.cos(a), 3.0 + R * 0.62 * math.sin(a), 2.95) for a in (a0, a1)]
             rim = [(4.1 + R * math.cos(a), 3.0 + R * math.sin(a), 2.45) for a in (a0, a1)]
             me.from_pydata([(4.1, 3.0, 3.2)] + mid + rim, [], [(0, 1, 2), (1, 3, 4, 2)])
-            me.materials.append(mat(cols[k // 2], 0.7))
+            me.materials.append(mat(cols[k // 2], 0.7, emit=0.3))  # 25 Dec: a little glow, like sunlight through the cloth (the shaded underside was grey and olive)
             bpy.context.scene.collection.objects.link(bpy.data.objects.new(me.name, me))
         ball(n + "_umk", 0.08, (4.1, 3.0, 3.24), (1, 1, 1), None, mat("#FF5A6E", 0.5), seg=10)
         for k in range(7):
@@ -2286,7 +2295,7 @@ class Sets:
         door, body = mat("#FF8FB0", 0.5), mat("#FFF6EA", 0.6)
         box(n + "_counter", (16, 1.2, 1.3), (-1.5, 2.55, 0.65), None, body, bevel=0.05)
         box(n + "_top", (16.2, 1.35, 0.1), (-1.5, 2.5, 1.33), None, tex_mat("#F3EADF", "#E2D5C4", 3.0, 0.3), bevel=0.02)  # Dec 14: cream stone (was grey)
-        box(n + "_tiles", (16, 0.05, 0.98), (-1.5, 3.10, 1.87), None, self.tile_mat("#8FE0F5", "#FFF1A8"), bevel=0)
+        box(n + "_tiles", (16, 0.05, 0.98), (-1.5, 3.10, 1.87), None, self.tile_mat("#36C3EC", "#FF8FC0"), bevel=0)  # 25 Dec: aqua and pink tiles (pastel blue and cream looked washed out)
         for k in range(8):
             box(f"{n}_cab{k}", (1.6, 0.05, 1.0), (-8.5 + k * 2.0, 1.92, 0.65), None, door if k % 2 else mat("#6FD6C4", 0.5), bevel=0.04)
             ball(f"{n}_knob{k}", 0.06, (-7.9 + k * 2.0, 1.87, 0.9), (1, 1, 1), None, mat("#FFFFFF", 0.3), seg=10)
@@ -2371,6 +2380,28 @@ class Sets:
             cx, cy = 5.0 + math.cos(a) * 0.22, 2.4 + math.sin(a) * 0.2
             cyl(f"{n}_cd{j}", 0.025, 0.26, (cx, cy, 2.03), None, mat(cols[j], 0.5), verts=10)
             ball(f"{n}_fl{j}", 0.04, (cx, cy, 2.21), (1, 1, 1.7), None, mat("#FFC83D", 0.5, emit=3.0), seg=8)
+        # 25 Dec: the wide party shots showed a big bare floor: gifts in the corners, balloon bunches tied to them,
+        # confetti on the floor
+        for k, (x, y, sz, c, rz) in enumerate(((-5.3, 2.4, 1.5, "#4AA3FF", 0.3), (-4.4, 2.6, 1.1, "#FFD43B", -0.4), (-4.9, 1.8, 0.9, "#3EC98A", 0.8),
+                                               (7.0, 2.3, 1.3, "#B98CFF", -0.2), (7.6, 1.6, 0.95, "#FF4D4D", 0.5))):
+            self.thing(f"{n}_gift{k}", "gift", x, y, 0.0, sz, c, rz)
+        for g, (gx, gy) in enumerate(((-6.2, 2.6), (8.0, 2.5))):
+            for k in range(5):
+                a = k / 5 * math.tau + g
+                bx, by, bz = gx + 0.42 * math.cos(a), gy + 0.25 * math.sin(a), 2.55 + 0.35 * ((k * 3) % 5) / 4
+                ball(f"{n}_bb{g}{k}", 0.34, (bx, by, bz), (1, 1, 1.22), None, mat(cols[(k + 2 * g) % len(cols)], 0.15, coat=1.0), seg=20)
+                tube(f"{n}_bs{g}{k}", [(gx, gy, 0.05), ((gx + bx) / 2, (gy + by) / 2, bz * 0.45), (bx, by, bz - 0.4)], [0.008, 0.008, 0.008], None, mat("#FFFFFF", 0.6))
+        dots = [bpy.data.meshes.new(f"{n}_cf{c}") for c in range(len(cols))]
+        for c, me in enumerate(dots):
+            vs = [(0.06 * math.cos(a / 8 * math.tau), 0.06 * math.sin(a / 8 * math.tau), 0) for a in range(8)]
+            me.from_pydata(vs, [], [tuple(range(8))]); me.materials.append(mat(cols[c], 0.6))
+        for k in range(160):
+            x, y = self.rng.uniform(-9, 9), self.rng.uniform(-2.5, 2.9)
+            if (x / 2.45) ** 2 + ((y - 0.6) / 1.55) ** 2 < 1:  # (not on the rug: same height)
+                continue
+            o = inst(f"{n}_cfi{k}", dots[k % len(dots)], (x, y, 0.004), self.rng.uniform(0, 3), self.rng.uniform(0.6, 1.2))
+            o.scale = (o.scale[0] * 1.6, o.scale[1] * 0.8, 1)  # (little paper strips)
+            o.visible_shadow = False
 
     def _bathroom(self, n):
         # 21 Dec: a cheerful bathroom for the tooth-brushing Short (it was a pale blue room with one white box): aqua tiled walls,

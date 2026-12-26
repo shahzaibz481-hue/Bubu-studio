@@ -432,6 +432,33 @@
    "owner_needs": "-",
    "verdict": "not proposed: far too few exports for daily videos, all by hand on the phone; our Blender children already have bones and their own animation",
    "source": "https://ourcodeworld.com/articles/read/6409/3d-animation-apps-for-android-rig-and-animate-with-afk-ai"
+  },
+  {
+   "name": "SILMA TTS (maanka2/silma-tts, 150M)",
+   "checked": "2026-12-25",
+   "what": "Small open text-to-speech that clones a voice from a short clip.",
+   "cost": "free, weights Apache-2.0, code MIT, not gated; CPU speed not stated",
+   "owner_needs": "-",
+   "verdict": "not proposed: Arabic and English only (no Urdu, no Hindi), no preset child voice; cloning needs a real voice",
+   "source": "https://huggingface.co/maanka2/silma-tts"
+  },
+  {
+   "name": "TweenCraft (Android cartoon app)",
+   "checked": "2026-12-25",
+   "what": "Phone app for short cartoon clips with its own ready-made characters.",
+   "cost": "free app, advanced options paid (in-app purchases)",
+   "owner_needs": "-",
+   "verdict": "not proposed: only its own library characters (cannot use Munna and Mama), all by hand on the phone, the listing itself says the free features are limited for commercial use",
+   "source": "https://sourceforge.net/app/tweencraft-animation-comics/"
+  },
+  {
+   "name": "Open Urdu TTS search (25 Dec)",
+   "checked": "2026-12-25",
+   "what": "Searched again for new Urdu / Hindi child-voice text-to-speech.",
+   "cost": "-",
+   "owner_needs": "-",
+   "verdict": "nothing new: the results were tools already in this list (Matcha Urdu, Piper Urdu, Orpheus Urdu, Shruti, Audar, XTTS fine-tune, SpeechT5 fine-tunes, Rumik, svara, pocket-tts-hindi)",
+   "source": "https://huggingface.co/AhsanTalal/urdu-matcha-tts"
   }
  ]
 }

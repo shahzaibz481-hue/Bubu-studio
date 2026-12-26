@@ -78,6 +78,34 @@ VOICES = {  # studio-v2: every grown-up has a real voice of their own (Urdu voic
     "ammi": dict(voice="ur-PK-UzmaNeural", script="ur", rate="+5%", pitch="+0Hz", kid=1.0),
 }
 
+# 25 Dec 2026 (owner: realistic, smooth voices): a line's acting colours its voice a little: (rate %, pitch Hz, loudness LU)
+# added to the speaker's own tuning. Happy jumps and surprises come out brighter and quicker, sad or sleepy lines slower,
+# lower and softer, like a real child telling it. Empty here; a show fills it (bot/munna.py) so other shows stay as they were.
+MOOD_VOICE = {}
+
+
+def _shift(v, d, unit):
+    try:
+        x = int(round(float(str(v).replace(unit, "")) + d))
+    except ValueError:
+        return v
+    return f"{x:+d}{unit}"
+
+
+def mood_voice(prof, act, narrator=False):
+    """The speaker's voice profile coloured by the line's act (MOOD_VOICE); the narrator only half as much."""
+    m = MOOD_VOICE.get(act)
+    if not m or prof is None:
+        return prof
+    k = 0.5 if narrator else 1.0
+    p = dict(prof)
+    p["rate"] = _shift(p.get("rate", "+0%"), m[0] * k, "%")
+    p["pitch"] = _shift(p.get("pitch", "+0Hz"), m[1] * k, "Hz")
+    if len(m) > 2 and m[2]:
+        p["lufs"] = round(-17.0 + m[2] * k, 1)
+    return p
+
+
 FORMS = {  # words that change with the thing's gender: hi m, hi f, ur m, ur f
     "aa": ("ा", "ी", "ا", "ی"), "gaya": ("गया", "गई", "گیا", "گئی"), "naya": ("नया", "नई", "نیا", "نئی"),
     "hua": ("हुआ", "हुई", "ہوا", "ہوئی"), "aaya": ("आया", "आई", "آیا", "آئی"),
@@ -217,7 +245,7 @@ class Stage:
                 d = 0.35 + 0.28 * len(ln[1].split())
             else:
                 line = L(self.s.fmt(ln[1], 0), self.s.fmt(ln[2], 1))
-                wav, d = self.v.make(line, VOICES.get("narrator" if w == "N" else w))
+                wav, d = self.v.make(line, mood_voice(VOICES.get("narrator" if w == "N" else w), act, w == "N"))
                 info = dict(line, wav=wav, dur=round(d, 2))
                 if w == "N" and len(ln) > 4 and ln[4]:  # 9 Dec 2026 (owner): the narrator tells it, this character acts it
                     info["actor"] = ln[4]

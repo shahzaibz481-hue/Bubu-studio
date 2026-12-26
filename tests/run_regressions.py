@@ -491,6 +491,22 @@ def test_full_hair_curtain_and_birthday_story():
 
 TESTS = [v for k, v in list(globals().items()) if k.startswith("test_")]
 
+def test_mood_voices_and_colour_shorts():
+    """25 Dec: a line's acting colours the voice a little (never a neutral line); the voice cache key keeps neutral lines as
+    they were; the colour Short shows all five colours inside the narrow picture."""
+    from bot import munna, narrate, saga  # noqa: F401  (munna fills saga.MOOD_VOICE)
+    base = saga.VOICES["munna"]
+    assert saga.mood_voice(base, None) is base and saga.mood_voice(base, "nod") is base
+    sad, joy = saga.mood_voice(base, "sad"), saga.mood_voice(base, "jump")
+    assert int(sad["rate"][:-1]) < int(base["rate"][:-1]) < int(joy["rate"][:-1]) and sad["lufs"] < -17 < joy["lufs"]
+    assert "loudnorm=I=-18.5:" in narrate.voice_filter(1.0, -18.5) and "loudnorm=I=-17:" in narrate.voice_filter(1.0)
+    st = story("gen:colours:balloon", "short")
+    cols = {p.get("color") for sc in st["scenes"] for p in sc.get("props", [])}
+    assert {"red", "yellow", "green", "blue", "pink"} <= cols, cols
+    assert all(0.3 <= p["x"] <= 0.7 for sc in st["scenes"] for p in sc.get("props", []) if p.get("type") == "balloon")
+    story("gen:shadow:ball", "short")
+
+
 if __name__ == "__main__":
     failed = 0
     for t in TESTS:
