@@ -268,7 +268,7 @@
     "production_id": "doc2-20261226-hidden-world-f2467d59",
     "started_at": "2026-12-26T17:29:40.525036+00:00",
     "status": "running",
-    "attempts": 4,
+    "attempts": 1,
     "stages": {
       "research": {
         "status": "done",
