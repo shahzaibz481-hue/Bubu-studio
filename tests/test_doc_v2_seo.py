@@ -29,5 +29,15 @@ class Search(unittest.TestCase):
         few = [post("20:30", 900)]; self.assertEqual(Q.best_slots(slots, few), slots)
         self.assertEqual(Q.best_slots(slots, [post(s, v, d) for d in (0, 1) for s, v in (("12:30", 10), ("18:00", 50), ("20:30", 90))]), ("20:30", "18:00", "12:30"))
 
+    def test_captions_ask_and_lead_on(self):
+        lines = [{"en": "Then came May. But what was wrong?"}, {"en": "Nobody knew."}]; ask = Q.comment_question(lines); self.assertEqual(ask, "But what was wrong?"); self.assertEqual(Q.comment_question(lines[1:]), "")
+        p = PACKS[0]; seo = Q.build_platform_seo(p["title_en"], "Science", "A first line.", p["summary_en"], p["keywords"], p["sources"], mode="clip", part=(2, 6), subject=p["subject"], scene="The Warning", question=ask, after="The Night")
+        for name in ("tiktok", "instagram"):
+            text = seo[name]["caption"]; self.assertTrue(text.startswith(f"{p['subject']}: The Warning | Part 2/6")); self.assertIn("But what was wrong? Tell us in the comments.", text); self.assertIn("Part 3: The Night.", text)
+
+    def test_the_picture_ends_with_the_next_step(self):
+        from documentary_v2.storyboard import end_card
+        self.assertEqual(end_card({"mode": "clip", "part": 2, "next": "The Night"})[0], "Part 3: The Night"); self.assertEqual(end_card({"mode": "clip", "part": 6, "next": ""})[0], "A new story every day"); self.assertIn("Subscribe", end_card({"mode": "main"})[1])
+
 
 if __name__ == "__main__": unittest.main()

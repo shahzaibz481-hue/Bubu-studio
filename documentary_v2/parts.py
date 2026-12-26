@@ -37,7 +37,7 @@ def clip_plan(v: dict[str, Any], a: float, b: float, k: int, n: int) -> dict[str
     from documentary_v2 import storyboard as B
     first, last = round(a * v["fps"]), round(b * v["fps"]) if k < n else v["frames"]; start = first / v["fps"]; lines = [{**x, "start": x["start"] - start, "end": x["end"] - start} for x in v["lines"] if a <= x["start"] < b]; w, h = map(int, S.RESOLUTION["clip"].split("x"))
     cues = [c for x in lines for c in B.cue_times(x[B.CAPTION], x["start"], {"duration": x["end"] - x["start"], "marks": x.get("marks")}, "clip", x["ur"])]
-    return {"id": f"part-{k:02d}", "mode": "clip", "part": k, "parts": n, "width": w, "height": h, "fps": v["fps"], "first": first, "frames": last - first, "duration": (last - first) / v["fps"], "lines": lines, "cues": cues, "chapter_starts": [0.0], "chapter_titles": [""], "scene": scene(v, a, b), "voice_engines": v["voice_engines"], "title": v["title"]}
+    return {"id": f"part-{k:02d}", "mode": "clip", "part": k, "parts": n, "width": w, "height": h, "fps": v["fps"], "first": first, "frames": last - first, "duration": (last - first) / v["fps"], "lines": lines, "cues": cues, "chapter_starts": [0.0], "chapter_titles": [""], "scene": scene(v, a, b), "next": "", "voice_engines": v["voice_engines"], "title": v["title"]}
 
 
 def look(captions: Path, fonts: Path | str) -> str:
@@ -48,9 +48,9 @@ def look(captions: Path, fonts: Path | str) -> str:
 def build(v: dict[str, Any], picture: Path, sound: Path, voice: Path, out: Path, credit: str, fonts: Path) -> list[dict[str, Any]]:
     """Make every part. Returns, for each, its plan and finished files."""
     from documentary_v2 import graphics, storyboard as B
-    at = cut_points(v); n = len(at) - 1; made = []
+    at = cut_points(v); n = len(at) - 1; made = []; names = [scene(v, a, b) for a, b in zip(at, at[1:])]
     for k, (a, b) in enumerate(zip(at, at[1:]), 1):
-        p = clip_plan(v, a, b, k, n); d = out / p["id"]; d.mkdir(parents=True, exist_ok=True); start, long = p["first"] / p["fps"], p["duration"]; video = d / f"{p['id']}.mp4"
+        p = {**clip_plan(v, a, b, k, n), "next": names[k] if k < n else ""}; d = out / p["id"]; d.mkdir(parents=True, exist_ok=True); start, long = p["first"] / p["fps"], p["duration"]; video = d / f"{p['id']}.mp4"
         B.write_ass(p, p["scene"] or v["title"], credit, d / "captions.ass", badge=f"Part {k}/{n}"); subs = B.write_subtitles(p, d)
         graph = f"[0:v]trim=start_frame={p['first']}:end_frame={p['first'] + p['frames']},setpts=PTS-STARTPTS,{look(d / 'captions.ass', fonts)}[v];[1:a]atrim={start:.4f}:{start + long:.4f},asetpts=PTS-STARTPTS,afade=t=in:d=0.12,afade=t=out:st={max(0, long - .25):.3f}:d=0.25[s]"
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(picture), "-i", str(sound), "-filter_complex", graph, "-map", "[v]", "-map", "[s]", "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-maxrate", "8M", "-bufsize", "12M", "-pix_fmt", "yuv420p", "-r", str(p["fps"]), "-frames:v", str(p["frames"]), "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-t", f"{long:.4f}", "-movflags", "+faststart", str(video)], check=True)

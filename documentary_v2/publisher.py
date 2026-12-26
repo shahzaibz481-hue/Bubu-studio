@@ -75,7 +75,7 @@ def plan(data: Path, owner: str, now: datetime, routes: dict[str, str]) -> list[
             if r["status"] == "paused": r["publish_at"] = next_slot(r["platform"], {x["publish_at"] for x in rows if x["platform"] == r["platform"] and x["status"] not in CLOSED}, now)
             r.update(status=wait, updated_at=utc_now_iso())
         if r["status"] in OPEN and why: r.update(status="withdrawn", error=why, updated_at=utc_now_iso())
-        elif r["status"] == "withdrawn" and not why: r.update(**text_for(items[r["production_id"]], r["platform"]), url="", tries=0, video_url=items[r["production_id"]]["video_url"], approved_at=items[r["production_id"]]["approved_at"], status=wait, error="", updated_at=utc_now_iso(), publish_at=next_slot(r["platform"], {x["publish_at"] for x in rows if x["platform"] == r["platform"] and x["status"] not in CLOSED}, now))
+        elif r["status"] == "withdrawn" and not why: r.update(**text_for(items[r["production_id"]], r["platform"]), url="", tries=0, finished=False, audience_checked=False, video_url=items[r["production_id"]]["video_url"], approved_at=items[r["production_id"]]["approved_at"], status=wait, error="", updated_at=utc_now_iso(), publish_at=next_slot(r["platform"], {x["publish_at"] for x in rows if x["platform"] == r["platform"] and x["status"] not in CLOSED}, now))
     for pid, item in items.items():
         if may_publish(item, owner): continue
         for p in PLATFORMS[item["mode"]]:
@@ -189,6 +189,22 @@ def correct_audience(rows: list[dict[str, Any]], save: Callable[[str], Any]) -> 
         save(todo[v["id"]])
 
 
+def finish_youtube(rows: list[dict[str, Any]], items: dict[str, dict[str, Any]], save: Callable[[str], Any]) -> None:
+    """Tell YouTube that the film is spoken in Urdu, so that it is shown to people who watch in Urdu and Hindi, and put it in
+    the playlist of its category, so that one film leads to the next."""
+    todo = {video_id(r["url"]): r for r in rows if r["platform"] == "youtube" and r["status"] in ("scheduled", "published") and not r.get("finished") and video_id(r["url"]) and r["production_id"] in items}
+    if not todo or not os.environ.get("YT_REFRESH_TOKEN"): return
+    from bot import publish
+    yt = publish._yt(); mine = {p["snippet"]["title"]: p["id"] for p in yt.playlists().list(part="snippet", mine=True, maxResults=50).execute().get("items", [])}
+    for v in yt.videos().list(part="snippet", id=",".join(list(todo)[:50])).execute().get("items", []):
+        row, s = todo[v["id"]], v["snippet"]; name = f"{items[row['production_id']]['category']} | Urdu Hindi Documentaries"
+        yt.videos().update(part="snippet", body={"id": v["id"], "snippet": {**{k: s[k] for k in ("title", "description", "tags") if k in s}, "categoryId": "27", "defaultLanguage": "en", "defaultAudioLanguage": "ur"}}).execute()
+        if name not in mine: mine[name] = yt.playlists().insert(part="snippet,status", body={"snippet": {"title": name, "description": "A new documentary every day. Narration in Urdu, subtitles in English. Real facts with sources.", "defaultLanguage": "en"}, "status": {"privacyStatus": "public"}}).execute()["id"]
+        there = yt.playlistItems().list(part="id", playlistId=mine[name], videoId=v["id"]).execute().get("items")
+        if not there: yt.playlistItems().insert(part="snippet", body={"snippet": {"playlistId": mine[name], "resourceId": {"kind": "youtube#video", "videoId": v["id"]}}}).execute()
+        save(row["key"]); print(f"[publish] {row['key']}: language and playlist set")
+
+
 def views(rows: list[dict[str, Any]], items: dict[str, dict[str, Any]]) -> list[dict[str, Any]]:
     """Real YouTube views of every posted video: Sunday's category and the best posting times come from these."""
     films = {video_id(r["url"]): r for r in rows if r["platform"] == "youtube" and r["status"] in ("scheduled", "published") and video_id(r["url"]) and r["production_id"] in items}
@@ -229,6 +245,8 @@ def cmd_run(owner: str) -> int:
             refused = isinstance(exc, (RuntimeError, ValueError)) and not isinstance(exc, (OSError, json.JSONDecodeError)); done = {"status": "pending" if refused and row["tries"] < MAX_TRIES else "failed" if refused else "check", "error": re.sub(r"access_token=[^&\s]+", "access_token=…", f"{type(exc).__name__}: {exc}")[:300]}; bad += 1
         with_state(lambda k=r["key"], d=done: mark(DATA, k, **d), f"doc-v2: {done['status']} {r['key']}"); print(f"[publish] {r['key']}: {done['status']} {done.get('url', '')}{done['error']}")
     correct_audience(rows, lambda k: with_state(lambda: mark(DATA, k, audience_checked=True), f"doc-v2: audience checked {k}"))
+    try: finish_youtube(rows, {i["production_id"]: i for i in load(DATA / "review_queue.json", [])}, lambda k: with_state(lambda: mark(DATA, k, finished=True), f"doc-v2: YouTube details set {k}"))
+    except Exception as exc: print(f"::warning::YouTube language and playlist not set: {type(exc).__name__}: {str(exc)[:200]}")          # a bonus: it never stops the posting
     if seen := views(rows, {i["production_id"]: i for i in load(DATA / "review_queue.json", [])}): with_state(lambda: atomic_write_json(DATA / "performance.json", seen), "doc-v2: views of posted documentaries")
     for r in load(DATA / LOG, []): print(f"{r['key']}: {r['status']} via {r['route']} at {r['publish_at']}")
     return 1 if bad else 0

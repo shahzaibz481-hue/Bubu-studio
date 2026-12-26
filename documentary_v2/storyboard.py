@@ -135,6 +135,13 @@ def write_subtitles(plan: dict[str, Any], out: Path) -> dict[str, Path]:
     p = out / "subtitles_ur.srt"; p.write_text("\n".join(f"{i}\n{stamp(a, ',')} --> {stamp(b, ',')}\n{t}\n" for i, (a, b, t) in enumerate(rows["ur"], 1)), encoding="utf-8"); files["ur_srt"] = p; return files
 
 
+def end_card(plan: dict[str, Any]) -> tuple[str, str]:
+    """What the viewer is asked to do at the end: a big line and a small one."""
+    if plan["mode"] == "clip": return (f"Part {plan['part'] + 1}: {plan['next']}" if plan.get("next") else "A new story every day", "Follow so you do not miss it")
+    if plan["mode"] == "short": return ("What do you think?", "Comment and follow for a new story every day")
+    return ("", "Subscribe: a new documentary every day")
+
+
 def write_ass(plan: dict[str, Any], title: str, credit: str, out: Path, badge: str = "") -> Path:
     """Burned-in English subtitles, chapter titles and source credit. `badge` marks a part ("Part 2/6")."""
     from PIL import ImageDraw, Image
@@ -148,11 +155,13 @@ def write_ass(plan: dict[str, Any], title: str, credit: str, out: Path, badge: s
     for i, c in enumerate(plan["cues"]):
         end = c["end"] + .12; nxt = plan["cues"][i + 1]["start"] if i + 1 < len(plan["cues"]) else 1e9
         ev.append(f"Dialogue: 0,{t(c['start'])},{t(min(end, nxt))},Cap,,0,0,0,,{{\\fad(70,50)}}{one(c['text'])}")
-    if clip: ev += [f"Dialogue: 1,{t(0)},{t(plan['duration'])},Title,,0,0,0,,{join(wrap(title, font(66, text='A'), 900, d)[:2])}", f"Dialogue: 1,{t(0)},{t(plan['duration'])},Badge,,0,0,0,,{badge}"]
+    ending = end_card(plan); away = plan["duration"] - 3.0          # the last three seconds ask for the next step, in the place of the title
+    if clip: ev += [f"Dialogue: 1,{t(0)},{t(away)},Title,,0,0,0,,{join(wrap(title, font(66, text='A'), 900, d)[:2])}", f"Dialogue: 1,{t(0)},{t(away)},Badge,,0,0,0,,{badge}", *([f"Dialogue: 1,{t(away)},{t(plan['duration'])},Badge,,0,0,0,,Next"] if plan.get("next") else [])]
     elif short: ev.append(f"Dialogue: 1,{t(0)},{t(2.6)},Title,,0,0,0,,{{\\fad(0,250)}}" + join(wrap(title, font(84, text="A"), 900, d)))
     elif m == "main":
         for i, (a, name) in enumerate(zip(plan["chapter_starts"], plan["chapter_titles"])):
             if i: ev.append(f"Dialogue: 1,{t(a + .35)},{t(a + 4.2)},Chap,,0,0,0,,{{\\fad(350,350)}}{name}")
-        last = plan["lines"][-1]["end"]; ev.append(f"Dialogue: 1,{t(last + .25)},{t(plan['duration'] - .3)},Title,,0,0,0,,{{\\fad(300,400)}}" + join(wrap(title, font(96, text="A"), 1500, d)))
+        last = plan["lines"][-1]["end"]; ev.append(f"Dialogue: 1,{t(last + .25)},{t(plan['duration'] - .3)},Title,,0,0,0,,{{\\fad(300,400)}}" + join(wrap(title, font(96, text="A"), 1500, d)) + f"\\N{{\\fs54\\c&HFFFFFF&}}{ending[1]}")
+    if m in ("clip", "short"): ev += [f"Dialogue: 2,{t(away)},{t(plan['duration'])},Title,,0,0,0,,{{\\fad(200,0)}}{join(wrap(ending[0], font(66 if clip else 84, text='A'), 900, d)[:2])}\\N{{\\fs46\\c&HFFFFFF&}}{ending[1]}"]
     ev.append(f"Dialogue: 1,{t(3 if short else 5)},{t(min(9 if short else 12, plan['duration'] - .5))},Src,,0,0,0,,{{\\fad(300,300)}}{credit}")
     out.write_text("\n".join(head + ev) + "\n", encoding="utf-8"); assert ENGLISH.exists(); return out
