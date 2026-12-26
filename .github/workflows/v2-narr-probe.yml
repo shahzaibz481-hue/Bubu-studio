@@ -1,0 +1,14 @@
+name: probe narration
+on: { push: { branches: [claude/project-thread-kuaq56], paths: [narr_probe.py] } }
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { ref: documentary-studio-v2, path: v2 }
+      - run: sudo apt-get update -q >/dev/null; sudo apt-get install -y -q ffmpeg fluidsynth fluid-soundfont-gm >/dev/null 2>&1; pip -q install edge-tts numpy==1.26.4 pillow shapely piper-tts faster-whisper; python -u narr_probe.py
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: narration, path: out/*.mp3 }
