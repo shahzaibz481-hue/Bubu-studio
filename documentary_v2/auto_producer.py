@@ -427,7 +427,7 @@ def cmd_finish(a: argparse.Namespace) -> int:
             if in_actions(): upload(tag, r["video"], r["thumb"], *named); verify_url(base + r["video"].name, r["video"].stat().st_size)
             records.append(record_for(prod, v, r, qc, seo, category, base))
     except Exception as exc:
-        if not prod.get("sample"): with_state(lambda e=exc, s=stage: set_stage(pid, s, "failed", error=e), f"doc-v2: {stage} failed {pid}"); raise
+        if not prod.get("sample") and not a.again: with_state(lambda e=exc, s=stage: set_stage(pid, s, "failed", error=e), f"doc-v2: {stage} failed {pid}"); raise
     def deliver_sample() -> None:
         copy_subtitles()
         for x in records: ApprovalManager(DATA / "review_queue.json").submit_for_review(x)
@@ -445,6 +445,9 @@ def cmd_finish(a: argparse.Namespace) -> int:
         for x in records:
             if x["production_id"] not in have: mgr.submit_for_review(x)
         rows = load(DATA / "review_queue.json", [])
+        for old in rows:   # put together again before the owner decided: the same entry, with the new texts and numbers
+            new = next((x for x in records if x["production_id"] == old["production_id"]), None)
+            if new and a.again and old["status"] == "ready_for_review": old.update(new)
         for old in rows:   # an earlier failed attempt at the same subject is replaced, never approved
             if old["production_id"] in prod["pack"].get("replaces", []) and records and group == "main": old.update(status="superseded", superseded_by=pid)
         atomic_write_json(DATA / "review_queue.json", rows); hist = load_topic_history(DATA / "topics.json")
@@ -479,7 +482,7 @@ def cmd_preview(a: argparse.Namespace) -> int:
 
 
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); ap.add_argument("command", nargs="?", default="plan"); ap.add_argument("--work", default="/tmp/docv2"); ap.add_argument("--pid", default=""); ap.add_argument("--pack", default=""); ap.add_argument("--chunk", type=int, default=0); ap.add_argument("--group", choices=("main", "shorts"), default="main"); ap.add_argument("--minutes", type=float, default=320); ap.add_argument("--scheduled", action="store_true"); a = ap.parse_args(argv)
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); ap.add_argument("command", nargs="?", default="plan"); ap.add_argument("--work", default="/tmp/docv2"); ap.add_argument("--pid", default=""); ap.add_argument("--pack", default=""); ap.add_argument("--chunk", type=int, default=0); ap.add_argument("--group", choices=("main", "shorts"), default="main"); ap.add_argument("--minutes", type=float, default=320); ap.add_argument("--scheduled", action="store_true"); ap.add_argument("--again", action="store_true"); a = ap.parse_args(argv)
     if in_actions() and os.environ.get("GITHUB_REF") != f"refs/heads/{BRANCH}":
         # The old daily job on `main` calls this module without a command. It must stay harmless.
         print("Documentary Studio V2 produces only from its own branch. Nothing was changed."); return 0

@@ -1,0 +1,31 @@
+name: Documentary Studio V2 — Put a finished documentary together again
+# Joins the finished 3D slices again with the present code (opening, covers, titles) while the film still waits for approval.
+# Nothing is rendered, and a video the owner has already decided on keeps its entry.
+on:
+  push:
+    branches: [documentary-studio-v2]
+    paths: [data/doc_v2/again_request.json]
+permissions:
+  contents: write
+concurrency: { group: doc-v2-again, cancel-in-progress: false }
+jobs:
+  again:
+    if: github.actor == github.repository_owner
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env: { GH_TOKEN: "${{ github.token }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: documentary-studio-v2 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg libraqm0 fluidsynth fluid-soundfont-gm
+          pip install -q numpy==1.26.4 pillow shapely faster-whisper
+          python3 - >> "$GITHUB_ENV" <<'P'
+          import json, re
+          d = json.load(open("data/doc_v2/again_request.json"))
+          assert re.fullmatch(r"[\w-]+", d["pid"]) and d["group"] in ("main", "shorts")
+          print(f"PID={d['pid']}\nGROUP={d['group']}")
+          P
+      - run: python -u -m documentary_v2.auto_producer finish --again --pid "$PID" --group "$GROUP"
