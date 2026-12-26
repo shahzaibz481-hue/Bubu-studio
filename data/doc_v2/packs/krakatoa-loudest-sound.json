@@ -103,24 +103,29 @@
    ],
    "lines": [
     {
-     "ur": "ذرا imagine کریں، ایک دھماکہ اتنا loud کہ تقریباً پانچ ہزار کلومیٹر دور بیٹھے لوگ بھی اسے سن لیں۔",
-     "en": "Imagine an explosion so loud that people almost five thousand kilometres away can hear it.",
-     "hi": "ज़रा सोचिए, एक धमाका इतना तेज़ कि लगभग पाँच हज़ार किलोमीटर दूर बैठे लोग भी उसे सुन लें।"
+     "ur": "یہ ستائیس اگست اٹھارہ سو تراسی کی صبح ہے۔ Indian Ocean کے ایک چھوٹے سے island پر لوگوں کو توپ چلنے کی آواز آتی ہے۔",
+     "en": "It is the morning of 27 August 1883. On a small island in the Indian Ocean, people hear what sounds like cannon fire.",
+     "hi": "यह सत्ताईस अगस्त अठारह सौ तिरासी की सुबह है। हिंद महासागर के एक छोटे से द्वीप पर लोगों को तोप चलने की आवाज़ आती है।"
     },
     {
-     "ur": "یہ کوئی فلم کا scene نہیں، یہ اٹھارہ سو تراسی میں واقعی ہوا تھا۔",
-     "en": "This is not a film scene. It really happened, in 1883.",
-     "hi": "यह किसी फ़िल्म का सीन नहीं, यह अठारह सौ तिरासी में सच में हुआ था।"
+     "ur": "وہ سمندر کی طرف دیکھتے ہیں، لیکن وہاں کوئی جنگ نہیں ہو رہی۔",
+     "en": "They look out to sea, but there is no battle there.",
+     "hi": "वे समुद्र की तरफ़ देखते हैं, लेकिन वहाँ कोई जंग नहीं हो रही।"
     },
     {
-     "ur": "ایک چھوٹا سا volcanic island پھٹا، اور اس کی آواز modern history کی سب سے اونچی آواز مانی جاتی ہے۔",
-     "en": "A small volcanic island blew apart, and its sound is regarded as the loudest in modern recorded history.",
-     "hi": "एक छोटा सा ज्वालामुखी द्वीप फटा, और उसकी आवाज़ आधुनिक इतिहास की सबसे ऊँची आवाज़ मानी जाती है।"
+     "ur": "یہ آواز تقریباً پانچ ہزار کلومیٹر دور سے آئی ہے، ایک ایسے پہاڑ سے جو ابھی ابھی پھٹا ہے۔",
+     "en": "The sound has come from almost five thousand kilometres away, from a mountain that has just exploded.",
+     "hi": "यह आवाज़ लगभग पाँच हज़ार किलोमीटर दूर से आई है, एक ऐसे पहाड़ से जो अभी अभी फटा है।"
     },
     {
-     "ur": "لیکن اصل تباہی آواز نے نہیں کی۔ تو پھر ہزاروں لوگوں کی جان کس چیز نے لی؟",
-     "en": "But the sound did not do the real damage. So what killed tens of thousands of people?",
-     "hi": "लेकिन असली तबाही आवाज़ ने नहीं की। तो फिर हज़ारों लोगों की जान किस चीज़ ने ली?"
+     "ur": "اسے آج بھی تاریخ کی سب سے اونچی آواز مانا جاتا ہے۔",
+     "en": "It is still regarded as the loudest sound in recorded history.",
+     "hi": "इसे आज भी इतिहास की सबसे ऊँची आवाज़ माना जाता है।"
+    },
+    {
+     "ur": "لیکن ہزاروں لوگوں کی جان اس آواز نے نہیں لی۔ وہ چیز تو ابھی راستے میں تھی۔",
+     "en": "But it was not the sound that killed tens of thousands of people. That was still on its way.",
+     "hi": "लेकिन हज़ारों लोगों की जान इस आवाज़ ने नहीं ली। वह चीज़ तो अभी रास्ते में थी।"
     }
    ],
    "shots": [
@@ -165,29 +170,29 @@
    ],
    "lines": [
     {
-     "ur": "اس volcano کا نام ہے Krakatoa، اور یہ آج کے Indonesia میں ہے۔",
-     "en": "The volcano is called Krakatoa, and it lies in today's Indonesia.",
-     "hi": "इस ज्वालामुखी का नाम है क्राकाटोआ, और यह आज के इंडोनेशिया में है।"
+     "ur": "اس پہاڑ کا نام تھا Krakatoa، اور یہ آج کے Indonesia میں ہے۔",
+     "en": "The mountain was called Krakatoa, and it lies in today's Indonesia.",
+     "hi": "इस पहाड़ का नाम था क्राकाटोआ, और यह आज के इंडोनेशिया में है।"
     },
     {
-     "ur": "یہ Java اور Sumatra نام کے دو بڑے islands کے بیچ، سمندر کے ایک تنگ راستے میں کھڑا تھا۔",
-     "en": "It stood in a narrow strait between two large islands, Java and Sumatra.",
-     "hi": "यह जावा और सुमात्रा नाम के दो बड़े द्वीपों के बीच, समुद्र के एक तंग रास्ते में खड़ा था।"
+     "ur": "ایک طرف Java، دوسری طرف Sumatra، اور بیچ میں سمندر کا ایک تنگ راستہ۔",
+     "en": "Java on one side, Sumatra on the other, and a narrow strip of sea between them.",
+     "hi": "एक तरफ़ जावा, दूसरी तरफ़ सुमात्रा, और बीच में समुद्र का एक तंग रास्ता।"
     },
     {
-     "ur": "یہاں سے trading ships روز گزرتے تھے، کیونکہ یہ ایک busy route تھا۔",
-     "en": "Trading ships kept passing here, because it was a busy route.",
-     "hi": "यहाँ से व्यापारी जहाज़ गुज़रते रहते थे, क्योंकि यह एक व्यस्त रास्ता था।"
+     "ur": "اسی راستے کے بیچ میں Krakatoa اکیلا کھڑا تھا، اور جہاز روز اس کے پاس سے گزر جاتے تھے۔",
+     "en": "In the middle of it Krakatoa stood alone, and ships sailed past it every day.",
+     "hi": "इसी रास्ते के बीच में क्राकाटोआ अकेला खड़ा था, और जहाज़ रोज़ इसके पास से गुज़र जाते थे।"
     },
     {
-     "ur": "خود Krakatoa پر کوئی آبادی نہیں تھی، اور تقریباً دو سو سال سے یہ volcano خاموش سمجھا جاتا تھا۔",
-     "en": "Nobody lived on Krakatoa itself, and for about two centuries the volcano was thought to be quiet.",
-     "hi": "ख़ुद क्राकाटोआ पर कोई आबादी नहीं थी, और लगभग दो सौ साल से यह ज्वालामुखी शांत समझा जाता था।"
+     "ur": "کوئی اس سے ڈرتا نہیں تھا۔ ڈرتا بھی کیوں؟ یہ تقریباً دو سو سال سے سو رہا تھا۔",
+     "en": "Nobody feared it. Why would they? It had been asleep for about two hundred years.",
+     "hi": "कोई इससे डरता नहीं था। डरता भी क्यों? यह लगभग दो सौ साल से सो रहा था।"
     },
     {
-     "ur": "مگر زمین کے نیچے pressure آہستہ آہستہ بڑھ رہا تھا۔",
-     "en": "But below the ground, pressure was slowly building.",
-     "hi": "मगर ज़मीन के नीचे दबाव धीरे-धीरे बढ़ रहा था।"
+     "ur": "مگر جو چیز اوپر سے خاموش تھی، اس کے نیچے pressure ہر دن بڑھ رہا تھا۔",
+     "en": "But beneath that silence, the pressure was growing day by day.",
+     "hi": "मगर जो चीज़ ऊपर से ख़ामोश थी, उसके नीचे दबाव हर दिन बढ़ रहा था।"
     }
    ],
    "shots": [
@@ -248,29 +253,34 @@
    ],
    "lines": [
     {
-     "ur": "مئی اٹھارہ سو تراسی میں ایک German جہاز کے captain نے island کے اوپر راکھ کا بڑا بادل دیکھا۔",
-     "en": "In May 1883 the captain of a German ship saw a great cloud of ash above the island.",
-     "hi": "मई अठारह सौ तिरासी में एक जर्मन जहाज़ के कप्तान ने द्वीप के ऊपर राख का बड़ा बादल देखा।"
+     "ur": "پھر مئی کا مہینہ آیا۔ ایک German جہاز وہاں سے گزر رہا تھا کہ captain نے اوپر دیکھا، اور دیکھتا رہ گیا۔",
+     "en": "Then came May. A German ship was passing when its captain looked up, and could not look away.",
+     "hi": "फिर मई का महीना आया। एक जर्मन जहाज़ वहाँ से गुज़र रहा था कि कप्तान ने ऊपर देखा, और देखता रह गया।"
     },
     {
-     "ur": "یہ پہلی warning تھی، لیکن لوگ ڈرے نہیں، بلکہ interested ہو گئے۔",
-     "en": "It was the first warning, but people were curious rather than afraid.",
-     "hi": "यह पहली चेतावनी थी, लेकिन लोग डरे नहीं, बल्कि दिलचस्पी लेने लगे।"
+     "ur": "Island کے اوپر راکھ کا ایک بہت بڑا بادل کھڑا تھا۔",
+     "en": "A huge cloud of ash was standing above the island.",
+     "hi": "द्वीप के ऊपर राख का एक बहुत बड़ा बादल खड़ा था।"
     },
     {
-     "ur": "اگلے دو مہینے ships پر لوگ صرف یہ نظارہ دیکھنے آتے رہے، جیسے کوئی tourist show چل رہا ہو۔",
-     "en": "For the next two months people came on ships just to watch, as if it were a tourist show.",
-     "hi": "अगले दो महीने जहाज़ों पर लोग सिर्फ़ यह नज़ारा देखने आते रहे, जैसे कोई टूरिस्ट शो चल रहा हो।"
+     "ur": "یہ پہلی warning تھی۔ اب لوگوں کو وہاں سے دور جانا چاہیے تھا، لیکن ہوا الٹا۔",
+     "en": "It was the first warning. People should have stayed away, but the opposite happened.",
+     "hi": "यह पहली चेतावनी थी। अब लोगों को वहाँ से दूर जाना चाहिए था, लेकिन हुआ उल्टा।"
     },
     {
-     "ur": "کسی کو اندازہ نہیں تھا کہ یہ صرف trailer ہے، اور اصل دھماکہ ابھی باقی ہے۔",
-     "en": "Nobody realised that this was only the trailer, and the real explosion was still to come.",
-     "hi": "किसी को अंदाज़ा नहीं था कि यह सिर्फ़ ट्रेलर है, और असली धमाका अभी बाक़ी है।"
+     "ur": "لوگ جہازوں میں بیٹھ کر یہ نظارہ دیکھنے آنے لگے، جیسے کوئی میلہ لگا ہو۔",
+     "en": "They came by ship to watch it, as if it were a fair.",
+     "hi": "लोग जहाज़ों में बैठ कर यह नज़ारा देखने आने लगे, जैसे कोई मेला लगा हो।"
     },
     {
-     "ur": "پھر چھبیس اگست کی دوپہر، سب کچھ بدل گیا۔",
-     "en": "Then, on the afternoon of 26 August, everything changed.",
-     "hi": "फिर छब्बीस अगस्त की दोपहर, सब कुछ बदल गया।"
+     "ur": "دو مہینے وہ آتے رہے، دیکھتے رہے، اور پہاڑ تیار ہوتا رہا۔",
+     "en": "For two months they watched, while the mountain made itself ready.",
+     "hi": "दो महीने वे आते रहे, देखते रहे, और पहाड़ तैयार होता रहा।"
+    },
+    {
+     "ur": "پھر آئی چھبیس اگست کی دوپہر۔",
+     "en": "Then came the afternoon of 26 August.",
+     "hi": "फिर आई छब्बीस अगस्त की दोपहर।"
     }
    ],
    "shots": [
@@ -305,29 +315,34 @@
    ],
    "lines": [
     {
-     "ur": "راکھ کا کالا بادل ستائیس کلومیٹر اوپر تک پہنچ گیا، اور دن میں رات ہو گئی۔",
-     "en": "A black cloud of ash climbed twenty-seven kilometres, and day turned into night.",
-     "hi": "राख का काला बादल सत्ताईस किलोमीटर ऊपर तक पहुँच गया, और दिन में रात हो गई।"
+     "ur": "دوپہر کا وقت تھا، لیکن اچانک اندھیرا چھانے لگا۔",
+     "en": "It was afternoon, but suddenly it began to grow dark.",
+     "hi": "दोपहर का वक़्त था, लेकिन अचानक अँधेरा छाने लगा।"
     },
     {
-     "ur": "اگلی صبح چار بڑے دھماکے ہوئے، اور دس بجے کے قریب والا سب سے خطرناک تھا۔",
-     "en": "The next morning came four great explosions. The one at about ten o'clock was the most violent.",
-     "hi": "अगली सुबह चार बड़े धमाके हुए, और दस बजे के क़रीब वाला सबसे ख़तरनाक था।"
+     "ur": "راکھ کا کالا بادل ستائیس کلومیٹر اوپر تک جا پہنچا، اور سورج غائب ہو گیا۔",
+     "en": "A black cloud of ash climbed twenty-seven kilometres high, and the sun disappeared.",
+     "hi": "राख का काला बादल सत्ताईस किलोमीटर ऊपर तक जा पहुँचा, और सूरज ग़ायब हो गया।"
     },
     {
-     "ur": "اس کی آواز Australia کے شہر Perth تک گئی، جو تین ہزار کلومیٹر سے بھی زیادہ دور ہے۔",
-     "en": "It was heard in Perth, Australia, more than three thousand kilometres away.",
-     "hi": "इसकी आवाज़ ऑस्ट्रेलिया के शहर पर्थ तक गई, जो तीन हज़ार किलोमीटर से भी ज़्यादा दूर है।"
+     "ur": "پوری رات پہاڑ گرجتا رہا۔ اور صبح ہوئی تو ایک نہیں، چار بڑے دھماکے ہوئے۔",
+     "en": "All night the mountain roared. And in the morning came not one great explosion, but four.",
+     "hi": "पूरी रात पहाड़ गरजता रहा। और सुबह हुई तो एक नहीं, चार बड़े धमाके हुए।"
     },
     {
-     "ur": "اور Indian Ocean کے ایک island پر لوگوں کو لگا کہ کہیں دور توپیں چل رہی ہیں۔",
-     "en": "On an island in the Indian Ocean, people thought they were hearing distant cannon fire.",
-     "hi": "और हिंद महासागर के एक द्वीप पर लोगों को लगा कि कहीं दूर तोपें चल रही हैं।"
+     "ur": "ان میں سے ایک، دس بجے کے قریب، سب سے خوفناک تھا۔",
+     "en": "One of them, at about ten o'clock, was the most terrible of all.",
+     "hi": "उनमें से एक, दस बजे के क़रीब, सबसे ख़ौफ़नाक था।"
     },
     {
-     "ur": "اس دھماکے کی pressure wave نے پوری دنیا کا چکر لگایا، اور ایک بار نہیں، کئی بار۔",
-     "en": "Its pressure wave travelled right around the world, not once but several times.",
-     "hi": "इस धमाके की दबाव लहर ने पूरी दुनिया का चक्कर लगाया, और एक बार नहीं, कई बार।"
+     "ur": "تین ہزار کلومیٹر سے بھی زیادہ دور، Australia کے شہر Perth میں لوگوں نے اسے سنا۔",
+     "en": "More than three thousand kilometres away, people in Perth, Australia, heard it.",
+     "hi": "तीन हज़ार किलोमीटर से भी ज़्यादा दूर, ऑस्ट्रेलिया के शहर पर्थ में लोगों ने इसे सुना।"
+    },
+    {
+     "ur": "اس کے pressure کی لہر پوری دنیا کا چکر لگا کر واپس آئی، اور پھر چل پڑی، بار بار۔",
+     "en": "Its pressure wave went right around the world, and then around again, several times.",
+     "hi": "इसके दबाव की लहर पूरी दुनिया का चक्कर लगा कर वापस आई, और फिर चल पड़ी, बार बार।"
     }
    ],
    "shots": [
@@ -397,29 +412,29 @@
    ],
    "lines": [
     {
-     "ur": "اب آتے ہیں اصل killer کی طرف۔",
-     "en": "Now we come to the real killer.",
-     "hi": "अब आते हैं असली क़ातिल की तरफ़।"
+     "ur": "اور پھر سمندر پیچھے سے آیا۔",
+     "en": "And then the sea came.",
+     "hi": "और फिर समुद्र पीछे से आया।"
     },
     {
-     "ur": "Island کا تقریباً دو تہائی حصہ سمندر میں گر گیا، اور اتنا پانی اچانک ہل گیا کہ tsunami بن گئی۔",
-     "en": "About two thirds of the island fell into the sea, moving so much water at once that it raised tsunamis.",
-     "hi": "द्वीप का लगभग दो तिहाई हिस्सा समुद्र में गिर गया, और इतना पानी अचानक हिल गया कि सुनामी बन गई।"
+     "ur": "Island کا دو تہائی حصہ ایک دم پانی میں گر چکا تھا، اور اتنے بڑے جھٹکے نے سمندر کو ہی اٹھا دیا۔",
+     "en": "Two thirds of the island had collapsed into the water, and the shock lifted the sea itself.",
+     "hi": "द्वीप का दो तिहाई हिस्सा एक दम पानी में गिर चुका था, और इतने बड़े झटके ने समुद्र को ही उठा दिया।"
     },
     {
-     "ur": "کچھ جگہوں پر لہریں چالیس میٹر سے بھی اونچی تھیں، یعنی تقریباً بارہ منزلہ building جتنی۔",
-     "en": "In places the waves were more than forty metres high, about as tall as a twelve-storey building.",
-     "hi": "कुछ जगहों पर लहरें चालीस मीटर से भी ऊँची थीं, यानी लगभग बारह मंज़िला इमारत जितनी।"
+     "ur": "ذرا سوچیں، آپ ساحل پر کھڑے ہیں، اور سامنے چالیس میٹر تک اونچی پانی کی دیوار ہے۔ یعنی بارہ منزلہ عمارت جتنی۔",
+     "en": "Imagine standing on the shore, facing a wall of water up to forty metres high, as tall as a twelve-storey building.",
+     "hi": "ज़रा सोचिए, आप साहिल पर खड़े हैं, और सामने चालीस मीटर तक ऊँची पानी की दीवार है। यानी बारह मंज़िला इमारत जितनी।"
     },
     {
-     "ur": "ساحل کے سینکڑوں گاؤں اور شہر تباہ ہو گئے۔",
-     "en": "Hundreds of coastal towns and villages were destroyed.",
-     "hi": "तट के सैकड़ों गाँव और शहर तबाह हो गए।"
+     "ur": "بھاگنے کی جگہ ہی کہاں تھی؟ سینکڑوں گاؤں اور شہر تباہ ہو گئے۔",
+     "en": "Where could anyone run? Hundreds of villages and towns were destroyed.",
+     "hi": "भागने की जगह ही कहाँ थी? सैकड़ों गाँव और शहर तबाह हो गए।"
     },
     {
-     "ur": "اندازے کے مطابق چھتیس ہزار لوگ مارے گئے، اور ان میں سے زیادہ تر کی جان انہی لہروں نے لی۔",
-     "en": "An estimated thirty-six thousand people died, and most of them were killed by these waves.",
-     "hi": "अनुमान है कि छत्तीस हज़ार लोग मारे गए, और उनमें से ज़्यादातर की जान इन्हीं लहरों ने ली।"
+     "ur": "اندازہ ہے کہ چھتیس ہزار لوگ مارے گئے، اور ان میں سے زیادہ تر کی جان پہاڑ نے نہیں، پانی نے لی۔",
+     "en": "An estimated thirty-six thousand people died, and most were killed not by the mountain but by the water.",
+     "hi": "अंदाज़ा है कि छत्तीस हज़ार लोग मारे गए, और उनमें से ज़्यादातर की जान पहाड़ ने नहीं, पानी ने ली।"
     }
    ],
    "shots": [
@@ -459,29 +474,34 @@
    ],
    "lines": [
     {
-     "ur": "راکھ اسی کلومیٹر کی height تک گئی، اور آس پاس ڈھائی دن تک اندھیرا رہا۔",
-     "en": "Ash rose to a height of eighty kilometres, and the region stayed dark for two and a half days.",
-     "hi": "राख अस्सी किलोमीटर की ऊँचाई तक गई, और आसपास ढाई दिन तक अँधेरा रहा।"
+     "ur": "آگ بجھ گئی، سمندر تھم گیا، لیکن Krakatoa نے ابھی دنیا کو چھوڑا نہیں تھا۔",
+     "en": "The fire died and the sea grew calm, but Krakatoa was not done with the world.",
+     "hi": "आग बुझ गई, समुद्र थम गया, लेकिन क्राकाटोआ ने अभी दुनिया को छोड़ा नहीं था।"
     },
     {
-     "ur": "پھر یہی باریک راکھ پوری دنیا کے آسمان میں پھیل گئی۔",
-     "en": "Then the fine ash spread through skies all over the world.",
-     "hi": "फिर यही बारीक राख पूरी दुनिया के आसमान में फैल गई।"
+     "ur": "اس کی راکھ اسی کلومیٹر اوپر جا چکی تھی۔ آس پاس ڈھائی دن تک سورج نہیں نکلا۔",
+     "en": "Its ash had risen eighty kilometres. Nearby, the sun was hidden for two and a half days.",
+     "hi": "इसकी राख अस्सी किलोमीटर ऊपर जा चुकी थी। आस पास ढाई दिन तक सूरज नहीं निकला।"
     },
     {
-     "ur": "America میں sunset اتنے لال ہو گئے کہ لوگوں نے آگ سمجھ کر fire brigade کو بلا لیا۔",
-     "en": "In America sunsets turned so red that people thought there was a fire and called the fire brigade.",
-     "hi": "अमेरिका में सूर्यास्त इतने लाल हो गए कि लोगों ने आग समझकर दमकल को बुला लिया।"
+     "ur": "پھر یہی راکھ ہوا کے ساتھ پوری دنیا میں پھیل گئی۔",
+     "en": "Then the wind carried that ash around the whole world.",
+     "hi": "फिर यही राख हवा के साथ पूरी दुनिया में फैल गई।"
     },
     {
-     "ur": "اگلے سال دنیا کا temperature بھی تقریباً آدھا degree تک کم ہو گیا۔",
-     "en": "In the following year global temperatures also fell by as much as about half a degree.",
-     "hi": "अगले साल दुनिया का तापमान भी लगभग आधा डिग्री तक कम हो गया।"
+     "ur": "ہزاروں کلومیٹر دور America میں ایک شام آسمان اتنا لال ہوا کہ لوگوں نے fire brigade کو بلا لیا۔",
+     "en": "Thousands of kilometres away in America, the evening sky turned so red that people called the fire brigade.",
+     "hi": "हज़ारों किलोमीटर दूर अमेरिका में एक शाम आसमान इतना लाल हुआ कि लोगों ने फ़ायर ब्रिगेड को बुला लिया।"
     },
     {
-     "ur": "یعنی ایک چھوٹے سے island نے پوری دنیا کا موسم disturb کر دیا۔",
-     "en": "One small island had disturbed the weather of the whole planet.",
-     "hi": "यानी एक छोटे से द्वीप ने पूरी दुनिया का मौसम बिगाड़ दिया।"
+     "ur": "وہ آگ ڈھونڈتے رہے، لیکن وہ آگ نہیں تھی۔ وہ Krakatoa کی راکھ تھی۔",
+     "en": "They were looking for a fire, but there was none. It was the ash of Krakatoa.",
+     "hi": "वे आग ढूँढते रहे, लेकिन वह आग नहीं थी। वह क्राकाटोआ की राख थी।"
+    },
+    {
+     "ur": "اگلے سال پوری دنیا تھوڑی ٹھنڈی ہو گئی، تقریباً آدھا degree تک۔",
+     "en": "The next year the whole world cooled a little, by up to about half a degree.",
+     "hi": "अगले साल पूरी दुनिया थोड़ी ठंडी हो गई, लगभग आधा डिग्री तक।"
     }
    ],
    "shots": [
@@ -538,29 +558,29 @@
    ],
    "lines": [
     {
-     "ur": "لیکن کہانی یہاں ختم نہیں ہوئی۔",
-     "en": "But the story did not end there.",
-     "hi": "लेकिन कहानी यहाँ ख़त्म नहीं हुई।"
+     "ur": "جہاں کبھی پہاڑ تھا، وہاں اب صرف سمندر رہ گیا تھا۔ کہانی ختم؟ نہیں۔",
+     "en": "Where the mountain had stood, there was mostly sea. The end of the story? No.",
+     "hi": "जहाँ कभी पहाड़ था, वहाँ अब सिर्फ़ समुद्र रह गया था। कहानी ख़त्म? नहीं।"
     },
     {
-     "ur": "انیس سو بیس کی دہائی میں، اسی جگہ سمندر سے ایک نیا volcano نکلنا شروع ہوا۔",
-     "en": "In the 1920s a new volcano began to rise from the sea on the same spot.",
-     "hi": "उन्नीस सौ बीस के दशक में, उसी जगह समुद्र से एक नया ज्वालामुखी निकलना शुरू हुआ।"
+     "ur": "تقریباً چالیس سال بعد، ٹھیک اسی جگہ، پانی کے نیچے سے کچھ اوپر آنے لگا۔",
+     "en": "About forty years later, in that very place, something began to rise from under the water.",
+     "hi": "लगभग चालीस साल बाद, ठीक उसी जगह, पानी के नीचे से कुछ ऊपर आने लगा।"
     },
     {
-     "ur": "لوگوں نے اس کا نام رکھا Anak Krakatau، یعنی Krakatoa کا بچہ۔",
-     "en": "People named it Anak Krakatau, the child of Krakatoa.",
-     "hi": "लोगों ने इसका नाम रखा अनाक क्राकाटाऊ, यानी क्राकाटोआ का बच्चा।"
+     "ur": "ایک نیا volcano۔ لوگوں نے اس کا نام رکھا Anak Krakatau، یعنی Krakatoa کا بچہ۔",
+     "en": "A new volcano. People named it Anak Krakatau, the child of Krakatoa.",
+     "hi": "एक नया ज्वालामुखी। लोगों ने इसका नाम रखा अनाक क्राकाटाऊ, यानी क्राकाटोआ का बच्चा।"
     },
     {
-     "ur": "دسمبر دو ہزار اٹھارہ میں اس کا ایک حصہ گرا، پھر tsunami آئی، اور کم از کم چار سو سینتیس لوگ جان سے گئے۔",
-     "en": "In December 2018 part of it collapsed, another tsunami came, and at least 437 people lost their lives.",
-     "hi": "दिसंबर दो हज़ार अठारह में इसका एक हिस्सा गिरा, फिर सुनामी आई, और कम से कम चार सौ सैंतीस लोगों की जान गई।"
+     "ur": "اور یہ بچہ بھی خاموش نہیں ہے۔ دسمبر دو ہزار اٹھارہ میں اس کا ایک حصہ گرا، پھر وہی لہریں آئیں، اور کم از کم چار سو سینتیس لوگ مارے گئے۔",
+     "en": "And this child is not quiet either. In December 2018 part of it collapsed, the waves came again, and at least 437 people died.",
+     "hi": "और यह बच्चा भी ख़ामोश नहीं है। दिसंबर दो हज़ार अठारह में इसका एक हिस्सा गिरा, फिर वही लहरें आईं, और कम से कम चार सौ सैंतीस लोग मारे गए।"
     },
     {
-     "ur": "آج scientists اس پر نظر رکھتے ہیں، کیونکہ جس volcano نے کبھی پوری دنیا کو ہلا دیا تھا، اس کا بچہ ابھی بھی جاگ رہا ہے۔",
-     "en": "Scientists keep watch today, because the child of the volcano that once shook the world is still awake.",
-     "hi": "आज वैज्ञानिक इस पर नज़र रखते हैं, क्योंकि जिस ज्वालामुखी ने कभी पूरी दुनिया को हिला दिया था, उसका बच्चा अभी भी जाग रहा है।"
+     "ur": "آج دنیا اس پر نظر رکھے ہوئے ہے، کیونکہ اس کے باپ کی warning کسی نے نہیں سنی تھی۔",
+     "en": "Today the world keeps watch on it, because nobody listened when its parent gave a warning.",
+     "hi": "आज दुनिया इस पर नज़र रखे हुए है, क्योंकि इसके बाप की चेतावनी किसी ने नहीं सुनी थी।"
     }
    ],
    "shots": [
@@ -607,34 +627,39 @@
    ],
    "lines": [
     {
-     "ur": "ایک ایسی آواز جو تقریباً پانچ ہزار کلومیٹر دور سنی گئی، کیا یہ possible ہے؟",
-     "en": "A sound heard almost five thousand kilometres away. Is that possible?",
-     "hi": "एक ऐसी आवाज़ जो लगभग पाँच हज़ार किलोमीटर दूर सुनी गई, क्या यह मुमकिन है?"
+     "ur": "لوگوں نے توپ کی آواز سنی، لیکن وہاں کوئی توپ تھی ہی نہیں۔",
+     "en": "People heard cannon fire, but there was no cannon.",
+     "hi": "लोगों ने तोप की आवाज़ सुनी, लेकिन वहाँ कोई तोप थी ही नहीं।"
     },
     {
-     "ur": "جی ہاں، ستائیس اگست اٹھارہ سو تراسی کو Indonesia کے volcano Krakatoa نے یہ کر دکھایا۔",
-     "en": "Yes. On 27 August 1883 Indonesia's volcano Krakatoa did it.",
-     "hi": "जी हाँ, सत्ताईस अगस्त अठारह सौ तिरासी को इंडोनेशिया के ज्वालामुखी क्राकाटोआ ने यह कर दिखाया।"
+     "ur": "یہ ستائیس اگست اٹھارہ سو تراسی کی صبح تھی، Indian Ocean کے ایک چھوٹے سے island پر۔",
+     "en": "It was the morning of 27 August 1883, on a small island in the Indian Ocean.",
+     "hi": "यह सत्ताईस अगस्त अठारह सौ तिरासी की सुबह थी, हिंद महासागर के एक छोटे से द्वीप पर।"
     },
     {
-     "ur": "صبح دس بجے کے قریب ایسا دھماکہ ہوا کہ Australia کے شہر Perth میں بھی لوگ چونک گئے۔",
-     "en": "At around ten in the morning came a blast that was heard even in Perth, Australia.",
-     "hi": "सुबह दस बजे के क़रीब ऐसा धमाका हुआ कि ऑस्ट्रेलिया के शहर पर्थ में भी सुनाई दिया।"
+     "ur": "آواز آئی کہاں سے؟ تقریباً پانچ ہزار کلومیٹر دور، Indonesia کے volcano Krakatoa سے۔",
+     "en": "So where did it come from? Almost five thousand kilometres away, from Indonesia's volcano Krakatoa.",
+     "hi": "आवाज़ आई कहाँ से? लगभग पाँच हज़ार किलोमीटर दूर, इंडोनेशिया के ज्वालामुखी क्राकाटोआ से।"
     },
     {
-     "ur": "Indian Ocean کے ایک چھوٹے island پر تو لوگ سمجھے کہ قریب کوئی جہاز توپ چلا رہا ہے۔",
-     "en": "On a small island in the Indian Ocean, people thought a ship was firing its cannon.",
-     "hi": "हिंद महासागर के एक छोटे द्वीप पर तो लोग समझे कि कहीं कोई जहाज़ तोप चला रहा है।"
+     "ur": "یہ دھماکہ Australia کے شہر Perth تک سنا گیا، جو خود تین ہزار کلومیٹر سے زیادہ دور ہے۔",
+     "en": "The blast was heard even in Perth, Australia, more than three thousand kilometres away.",
+     "hi": "यह धमाका ऑस्ट्रेलिया के शहर पर्थ तक सुना गया, जो ख़ुद तीन हज़ार किलोमीटर से ज़्यादा दूर है।"
     },
     {
-     "ur": "اس کی pressure wave نے پوری زمین کا کئی بار چکر لگایا، اور یہ record دنیا بھر کے instruments میں موجود ہے۔",
-     "en": "Its pressure wave circled the Earth several times, and instruments around the world recorded it.",
-     "hi": "इसकी दबाव लहर ने पूरी धरती का कई बार चक्कर लगाया, और यह दुनिया भर के उपकरणों में दर्ज है।"
+     "ur": "اور اس کے pressure کی لہر رکی نہیں، وہ پوری زمین کا چکر لگاتی رہی، ایک بار نہیں، کئی بار۔",
+     "en": "And its pressure wave did not stop. It circled the whole Earth, not once but several times.",
+     "hi": "और इसके दबाव की लहर रुकी नहीं, वह पूरी ज़मीन का चक्कर लगाती रही, एक बार नहीं, कई बार।"
     },
     {
-     "ur": "سوچیں، اگر یہ آج ہو، تو آپ کے شہر تک آواز آئے گی یا نہیں؟",
-     "en": "Think about it: if it happened today, would the sound reach your city?",
-     "hi": "सोचिए, अगर यह आज हो, तो आपके शहर तक आवाज़ आएगी या नहीं?"
+     "ur": "آج تک اس سے اونچی آواز تاریخ میں نہیں مانی جاتی۔",
+     "en": "To this day it is regarded as the loudest sound in recorded history.",
+     "hi": "आज तक इससे ऊँची आवाज़ इतिहास में नहीं मानी जाती।"
+    },
+    {
+     "ur": "اب سوچیں، اگر یہ آج ہو، تو کیا آپ کے شہر تک پہنچے گی؟",
+     "en": "Now think: if it happened today, would it reach your city?",
+     "hi": "अब सोचिए, अगर यह आज हो, तो क्या आपके शहर तक पहुँचेगी?"
     }
    ],
    "shots": [
@@ -699,34 +724,39 @@
    ],
    "lines": [
     {
-     "ur": "اٹھارہ سو تراسی میں America کے لوگوں نے آسمان دیکھا، اور ڈر کر fire brigade کو بلا لیا۔",
-     "en": "In 1883 people in America looked at the sky, took fright and called the fire brigade.",
-     "hi": "अठारह सौ तिरासी में अमेरिका के लोगों ने आसमान देखा, और डरकर दमकल को बुला लिया।"
+     "ur": "شام کا وقت تھا، آسمان خون جیسا لال ہو گیا، اور لوگوں نے گھبرا کر fire brigade کو بلا لیا۔",
+     "en": "It was evening, the sky turned blood red, and frightened people called the fire brigade.",
+     "hi": "शाम का वक़्त था, आसमान ख़ून जैसा लाल हो गया, और लोगों ने घबरा कर फ़ायर ब्रिगेड को बुला लिया।"
     },
     {
-     "ur": "لیکن وہاں کوئی آگ نہیں تھی، وہ صرف ایک sunset تھا۔",
-     "en": "But there was no fire. It was only a sunset.",
-     "hi": "लेकिन वहाँ कोई आग नहीं थी, वह सिर्फ़ एक सूर्यास्त था।"
+     "ur": "یہ America تھا، اور سال تھا اٹھارہ سو تراسی۔ لیکن آگ کہیں نہیں ملی۔",
+     "en": "This was America, and the year was 1883. But no fire was found.",
+     "hi": "यह अमेरिका था, और साल था अठारह सौ तिरासी। लेकिन आग कहीं नहीं मिली।"
     },
     {
-     "ur": "اس کی وجہ ہزاروں کلومیٹر دور Indonesia میں تھی، جہاں Krakatoa volcano پھٹا تھا۔",
-     "en": "The cause was thousands of kilometres away in Indonesia, where the volcano Krakatoa had exploded.",
-     "hi": "इसकी वजह हज़ारों किलोमीटर दूर इंडोनेशिया में थी, जहाँ क्राकाटोआ ज्वालामुखी फटा था।"
+     "ur": "کیونکہ یہ آگ تھی ہی نہیں۔ یہ راکھ تھی، جو ہزاروں کلومیٹر دور سے آئی تھی۔",
+     "en": "Because it was not fire at all. It was ash, from thousands of kilometres away.",
+     "hi": "क्योंकि यह आग थी ही नहीं। यह राख थी, जो हज़ारों किलोमीटर दूर से आई थी।"
     },
     {
-     "ur": "اس کی راکھ اسی کلومیٹر اوپر گئی، اور ہواؤں کے ساتھ پوری دنیا میں پھیل گئی۔",
-     "en": "Its ash rose eighty kilometres and spread around the world on the winds.",
-     "hi": "इसकी राख अस्सी किलोमीटर ऊपर गई, और हवाओं के साथ पूरी दुनिया में फैल गई।"
+     "ur": "Indonesia میں Krakatoa نام کا volcano پھٹا تھا، اور اس کی راکھ اسی کلومیٹر اوپر چلی گئی تھی۔",
+     "en": "In Indonesia the volcano Krakatoa had exploded, and its ash had risen eighty kilometres.",
+     "hi": "इंडोनेशिया में क्राकाटोआ नाम का ज्वालामुखी फटा था, और इसकी राख अस्सी किलोमीटर ऊपर चली गई थी।"
     },
     {
-     "ur": "اس باریک راکھ نے سورج کی روشنی کو filter کیا، اور آسمان خون جیسا لال ہو گیا۔",
-     "en": "The fine ash filtered the sunlight, and the sky turned blood red.",
-     "hi": "इस बारीक राख ने सूरज की रोशनी को छाना, और आसमान ख़ून जैसा लाल हो गया।"
+     "ur": "ہوا نے یہ راکھ پوری دنیا کے آسمان میں پھیلا دی، اور ہر شام سورج کی روشنی اس سے گزر کر لال ہو جاتی۔",
+     "en": "The wind spread it through skies all over the world, and evening sunlight passing through it turned red.",
+     "hi": "हवा ने यह राख पूरी दुनिया के आसमान में फैला दी, और हर शाम सूरज की रोशनी इससे गुज़र कर लाल हो जाती।"
     },
     {
-     "ur": "اور اگلے سال دنیا تھوڑی ٹھنڈی بھی ہو گئی۔ ایک volcano، اور اثر پوری دنیا پر!",
-     "en": "The next year the world was even a little cooler. One volcano, and the whole planet felt it.",
-     "hi": "और अगले साल दुनिया थोड़ी ठंडी भी हो गई। एक ज्वालामुखी, और असर पूरी दुनिया पर!"
+     "ur": "اگلے سال دنیا تھوڑی ٹھنڈی بھی ہو گئی۔",
+     "en": "The next year the world even grew a little cooler.",
+     "hi": "अगले साल दुनिया थोड़ी ठंडी भी हो गई।"
+    },
+    {
+     "ur": "ایک پہاڑ پھٹا، اور پوری دنیا کا آسمان بدل گیا۔",
+     "en": "One mountain exploded, and the sky changed over the whole world.",
+     "hi": "एक पहाड़ फटा, और पूरी दुनिया का आसमान बदल गया।"
     }
    ],
    "shots": [

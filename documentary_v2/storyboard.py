@@ -17,12 +17,22 @@ WIDTH = {"main": 1500, "short": 880, "clip": 940, "sample": 1500}
 SIZE = {"main": 54, "short": 66, "clip": 58, "sample": 54}
 
 
+def tone(text: str, first: bool, last: bool) -> dict[str, int]:
+    """How a storyteller would say this line: short lines and endings slower and lower, questions a little higher."""
+    pace, pitch = 0, 0
+    if text.rstrip().endswith("؟"): pitch = 3
+    elif last: pace, pitch = -5, -3
+    if len(text.split()) <= 7: pace -= 4
+    elif not first and not last: pace += 2
+    return {"pace": pace, "pitch": pitch}
+
+
 def narrate(sections: list[dict[str, Any]], mode: str, folder: Path, say: Callable[..., dict[str, Any]]) -> dict[str, Any]:
     """Speak every line; if the film would miss its length rule, re-speak at a slightly different pace."""
     folder.mkdir(parents=True, exist_ok=True); rate = 0
     n = sum(len(c["lines"]) for c in sections); pauses = LEAD[mode] + TAIL[mode] + n * GAP[mode] + (len(sections) - 1) * CHAPTER_GAP
     for attempt in range(4):
-        clips = [[say(x["ur"], folder / f"{i:02d}_{j:02d}.wav", rate=rate) for j, x in enumerate(c["lines"])] for i, c in enumerate(sections)]
+        clips = [[say(x["ur"], folder / f"{i:02d}_{j:02d}.wav", rate=rate + (k := tone(x["ur"], j == 0, j == len(c["lines"]) - 1))["pace"], pitch=k["pitch"]) for j, x in enumerate(c["lines"])] for i, c in enumerate(sections)]
         speech = sum(k["duration"] for c in clips for k in c); total = speech + pauses; lo, hi, aim = SAFE[mode]
         if lo <= total <= hi: return {"clips": clips, "rate": rate, "total": total, "gap": 0.0}
         if rate == -10 and (extra := (lo + .5 - total) / n) <= .35 and total < lo: return {"clips": clips, "rate": rate, "total": lo + .5, "gap": extra}   # breathe a little longer between sentences

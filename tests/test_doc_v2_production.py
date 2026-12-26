@@ -19,7 +19,7 @@ PACKS = packs.load_all(ROOT / "data/doc_v2/packs")
 
 
 def fake_voice(words_per_second):
-    def say(text, wav, rate=0, voice=None): n = len(text.split()); d = n / words_per_second / (1 + rate / 100); return {"duration": d, "engine": "test", "marks": [(.1 + i * d / n, .1 + (i + 1) * d / n) for i in range(n)]}
+    def say(text, wav, rate=0, pitch=0, voice=None): n = len(text.split()); d = n / words_per_second / (1 + rate / 100); return {"duration": d, "engine": "test", "marks": [(.1 + i * d / n, .1 + (i + 1) * d / n) for i in range(n)]}
     return say
 
 
