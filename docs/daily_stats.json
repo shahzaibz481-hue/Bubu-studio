@@ -1,38 +1,38 @@
 {
- "made": "2026-12-26 18:53 PKT",
- "today": "2026-12-26",
+ "made": "2026-12-27 00:24 PKT",
+ "today": "2026-12-27",
  "platforms": {
   "youtube": {
    "available": true,
    "reason": null,
-   "updated": "2026-12-26T13:44:47Z",
+   "updated": "2026-12-26T18:42:47Z",
    "followers": 37,
    "yesterday": {
-    "date": "2026-12-25",
-    "views": 52,
+    "date": "2026-12-26",
+    "views": 44,
     "new_followers": 0,
     "followers": 37,
-    "shorts_views": 20,
-    "long_views": 53,
-    "likes": 0,
+    "shorts_views": 32,
+    "long_views": 12,
+    "likes": 1,
     "comments": 0
    },
    "day_before": {
-    "date": "2026-12-24",
-    "views": 20,
+    "date": "2026-12-25",
+    "views": 52,
     "new_followers": 0
    },
-   "views_change_pct": 160.0,
+   "views_change_pct": -15.4,
    "best_video_yesterday": {
-    "id": "g9MqoR4qAFY",
-    "title": "Hawai Jahaz Ka Khazana 🗺️ | Mishi Aur Bobo | Hindi Urdu Cartoon",
-    "views": 30
+    "id": "W_pslgXGyus",
+    "title": "Ammi Ki Ginti: Ek... Do... | امی کی گنتی | अम्मी की गिनती #shorts #cartoon",
+    "views": 19
    },
    "last_7_days": {
-    "views": 610,
-    "new_followers": 2,
-    "views_growth_pct": -84.4,
-    "followers_growth_pct": 5.7
+    "views": 383,
+    "new_followers": -1,
+    "views_growth_pct": -89.2,
+    "followers_growth_pct": -2.6
    },
    "last_30_days": null
   },
@@ -51,15 +51,15 @@
    "note": "no complete day saved yet"
   }
  },
- "total_views_yesterday": 52,
+ "total_views_yesterday": 44,
  "total_counts": [
   "youtube"
  ],
  "best_video_yesterday": {
   "platform": "youtube",
-  "id": "g9MqoR4qAFY",
-  "title": "Hawai Jahaz Ka Khazana 🗺️ | Mishi Aur Bobo | Hindi Urdu Cartoon",
-  "views": 30
+  "id": "W_pslgXGyus",
+  "title": "Ammi Ki Ginti: Ek... Do... | امی کی گنتی | अम्मी की गिनती #shorts #cartoon",
+  "views": 19
  },
  "posting": {
   "date": "2026-12-26",
