@@ -5938,5 +5938,3238 @@
     "voice_version": 2,
     "approved_at": "2026-12-26T04:20:11.378366+00:00",
     "approved_by": "shahzaibz481-hue"
+  },
+  {
+    "production_id": "doc2-20261226-hidden-world-711a4be7",
+    "main_production_id": "doc2-20261226-hidden-world-711a4be7",
+    "pack_id": "krakatoa-loudest-sound",
+    "mode": "main",
+    "title": "Krakatoa: The Loudest Sound in History",
+    "on_screen_language": "English",
+    "summary": "In August 1883 a volcano between Java and Sumatra exploded so loudly that people heard it thousands of kilometres away. This film follows the blast, the waves and the ash, and the new island that rose afterwards.",
+    "language": "Urdu",
+    "category": "Hidden World & Geography",
+    "category_slug": "hidden-world-geography",
+    "duration_seconds": 231.75,
+    "size_mb": 90.31,
+    "output_resolution": "1920x1080",
+    "native_resolution": "1920x1080",
+    "fps": 24,
+    "render_engine": "blender_3d",
+    "render_evidence": {
+      "software": "Blender 5.0.1",
+      "frames": 5562,
+      "machine_minutes": 1013
+    },
+    "video_path": "data/doc_v2/runs/doc2-20261226-hidden-world-711a4be7/main.mp4",
+    "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-711a4be7/main.mp4",
+    "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-711a4be7/main.jpg",
+    "subtitle_urls": {
+      "en_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261226-hidden-world-711a4be7/main_subtitles_en.vtt",
+      "ur_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261226-hidden-world-711a4be7/main_subtitles_ur.vtt",
+      "hi_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261226-hidden-world-711a4be7/main_subtitles_hi.vtt",
+      "ur_srt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261226-hidden-world-711a4be7/main_subtitles_ur.srt"
+    },
+    "audio": {
+      "engine": "edge-tts ur-PK-AsadNeural, edge-tts ur-PK-UzmaNeural",
+      "voice_narrated": true
+    },
+    "sources": [
+      {
+        "id": "noaa",
+        "title": "NOAA: Day of the historic Krakatau eruption, 1883",
+        "url": "https://www.ncei.noaa.gov/news/day-historic-krakatau-eruption-1883"
+      },
+      {
+        "id": "wiki",
+        "title": "Wikipedia: 1883 eruption of Krakatoa",
+        "url": "https://en.wikipedia.org/wiki/1883_eruption_of_Krakatoa"
+      }
+    ],
+    "facts": [
+      {
+        "claim": "The great eruption took place on 26 and 27 August 1883",
+        "sources": [
+          "noaa",
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The northern two-thirds of the island collapsed beneath the sea",
+        "sources": [
+          "noaa"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "About 36,000 people died, most of them in tsunamis",
+        "sources": [
+          "noaa",
+          "wiki"
+        ],
+        "status": "estimate"
+      },
+      {
+        "claim": "The final explosion was heard about 4,600 to 4,800 km away",
+        "sources": [
+          "noaa",
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "Pressure waves were recorded on instruments around the world",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "Ash rose about 80 km and brought darkness for two and a half days",
+        "sources": [
+          "noaa"
+        ],
+        "status": "estimate"
+      },
+      {
+        "claim": "Temperatures fell by up to about half a degree in the following year",
+        "sources": [
+          "noaa",
+          "wiki"
+        ],
+        "status": "estimate"
+      },
+      {
+        "claim": "Anak Krakatau grew inside the old caldera from the 1920s",
+        "sources": [
+          "noaa"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "A collapse of Anak Krakatau on 22 December 2018 caused a tsunami that killed at least 437 people",
+        "sources": [
+          "noaa"
+        ],
+        "status": "established"
+      }
+    ],
+    "chapters": [
+      {
+        "start": 0.0,
+        "title": "The Sound"
+      },
+      {
+        "start": 31.3,
+        "title": "Between Java and Sumatra"
+      },
+      {
+        "start": 58.4,
+        "title": "The First Warning"
+      },
+      {
+        "start": 88.4,
+        "title": "Four Explosions"
+      },
+      {
+        "start": 123.3,
+        "title": "The Giant Waves"
+      },
+      {
+        "start": 153.5,
+        "title": "The Sky Changes Colour"
+      },
+      {
+        "start": 194.3,
+        "title": "The Child of Krakatoa"
+      }
+    ],
+    "seo": {
+      "youtube": {
+        "title": "Krakatoa: The Loudest Sound in History | Urdu Hindi Documentary",
+        "description": "27 August 1883. It is morning.\nKrakatoa documentary in Urdu / Hindi: real facts, sources below.\n\nIn August 1883 a volcano between Java and Sumatra exploded so loudly that people heard it thousands of kilometres away. This film follows the blast, the waves and the ash, and the new island that rose afterwards.\n\nستائیس اگست، اٹھارہ سو تراسی۔ صبح کا وقت ہے۔\nसत्ताईस अगस्त, अठारह सौ तिरासी। सुबह का वक़्त है।\n\nNarration: Urdu. Subtitles: English.\n\nChapters\n0:00 The Sound\n0:31 Between Java and Sumatra\n0:58 The First Warning\n1:28 Four Explosions\n2:03 The Giant Waves\n2:33 The Sky Changes Colour\n3:14 The Child of Krakatoa\n\nThe question is, will we listen this time? Tell us in the comments.\nSubscribe to Bubu Noir for a new documentary every day.\n\nSources\n- NOAA: Day of the historic Krakatau eruption, 1883: https://www.ncei.noaa.gov/news/day-historic-krakatau-eruption-1883\n- Wikipedia: 1883 eruption of Krakatoa: https://en.wikipedia.org/wiki/1883_eruption_of_Krakatoa\n\n#Krakatoa #UrduDocumentary #Documentary #1883Eruption #LoudestSoundEver",
+        "tags": [
+          "Krakatoa",
+          "Krakatoa documentary",
+          "Krakatoa urdu",
+          "Krakatoa hindi",
+          "krakatoa eruption sound",
+          "krakatoa eruption",
+          "krakatoa volcano",
+          "krakatoa eruption 1883",
+          "krakatoa volcano sound",
+          "krakatoa 1883",
+          "krakatoa volcano eruption",
+          "krakatoa documentary film",
+          "krakatoa documentary 1883",
+          "anak krakatoa documentary",
+          "krakatoa eruption hindi",
+          "1883 eruption",
+          "loudest sound ever",
+          "volcano documentary",
+          "Anak Krakatau",
+          "tsunami history"
+        ],
+        "schedule": {
+          "platform": "youtube",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "youtube_shorts": {
+        "title": "Krakatoa: The Loudest Sound in History #Shorts",
+        "description": "27 August 1883. It is morning.\nKrakatoa documentary in Urdu / Hindi: real facts, sources below.\n\nThe question is, will we listen this time? Tell us in the comments.\n\nستائیس اگست، اٹھارہ سو تراسی۔ صبح کا وقت ہے۔\nसत्ताईस अगस्त, अठारह सौ तिरासी। सुबह का वक़्त है।\n\nNarration: Urdu. Subtitles: English.\nSubscribe to Bubu Noir for a new documentary every day.\n\nSources\n- NOAA: Day of the historic Krakatau eruption, 1883: https://www.ncei.noaa.gov/news/day-historic-krakatau-eruption-1883\n- Wikipedia: 1883 eruption of Krakatoa: https://en.wikipedia.org/wiki/1883_eruption_of_Krakatoa\n\n#Shorts #Krakatoa #UrduDocumentary #1883Eruption",
+        "tags": [
+          "Krakatoa",
+          "Krakatoa documentary",
+          "Krakatoa urdu",
+          "Krakatoa hindi",
+          "krakatoa eruption sound",
+          "krakatoa eruption",
+          "krakatoa volcano",
+          "krakatoa eruption 1883",
+          "krakatoa volcano sound",
+          "krakatoa 1883",
+          "krakatoa volcano eruption",
+          "krakatoa documentary film",
+          "krakatoa documentary 1883",
+          "anak krakatoa documentary",
+          "krakatoa eruption hindi",
+          "1883 eruption",
+          "loudest sound ever",
+          "volcano documentary",
+          "Anak Krakatau",
+          "tsunami history"
+        ],
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "youtube_shorts",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "tiktok": {
+        "caption": "Krakatoa: The Loudest Sound in History\n\n27 August 1883. It is morning.\nKrakatoa documentary in Urdu / Hindi.\n\nThe question is, will we listen this time? Tell us in the comments.\nFollow for a new documentary every day.\n\n#Krakatoa #documentary #urdu #1883Eruption #LoudestSoundEver",
+        "min_spacing_hours": 1.5,
+        "daily_target": 8,
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "tiktok",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "instagram": {
+        "caption": "Krakatoa: The Loudest Sound in History\n\n27 August 1883. It is morning.\nKrakatoa documentary in Urdu / Hindi.\n\nThe question is, will we listen this time? Tell us in the comments.\nFollow for a new documentary every day.\n\n#Krakatoa #documentary #urdu #1883Eruption #LoudestSoundEver",
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "instagram",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "facebook": {
+        "title": "Krakatoa: The Loudest Sound in History",
+        "caption": "27 August 1883. It is morning.\nKrakatoa documentary in Urdu / Hindi: real facts, sources below.\n\nIn August 1883 a volcano between Java and Sumatra exploded so loudly that people heard it thousands of kilometres away. This film follows the blast, the waves and the ash, and the new island that rose afterwards.\n\nThe question is, will we listen this time? Tell us in the comments.\n\nستائیس اگست، اٹھارہ سو تراسی۔ صبح کا وقت ہے۔\nसत्ताईस अगस्त, अठारह सौ तिरासी। सुबह का वक़्त है।\n\nNarration: Urdu. Subtitles: English.\n\nSources\n- NOAA: Day of the historic Krakatau eruption, 1883: https://www.ncei.noaa.gov/news/day-historic-krakatau-eruption-1883\n- Wikipedia: 1883 eruption of Krakatoa: https://en.wikipedia.org/wiki/1883_eruption_of_Krakatoa\n\n#Krakatoa #documentary #urdu #1883Eruption",
+        "aspect_ratio": "16:9 / 9:16",
+        "schedule": {
+          "platform": "facebook",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "subject": "Krakatoa",
+      "searches": [
+        "krakatoa eruption sound",
+        "krakatoa eruption",
+        "krakatoa volcano",
+        "krakatoa eruption 1883",
+        "krakatoa volcano sound",
+        "krakatoa 1883",
+        "krakatoa volcano eruption",
+        "krakatoa documentary",
+        "krakatoa documentary film",
+        "krakatoa documentary 1883",
+        "anak krakatoa documentary",
+        "krakatoa eruption hindi"
+      ],
+      "checks": [
+        {
+          "name": "The subject is in the title",
+          "passed": true
+        },
+        {
+          "name": "The title fits (100 characters)",
+          "passed": true
+        },
+        {
+          "name": "The subject is in the first two lines",
+          "passed": true
+        },
+        {
+          "name": "8 or more search tags, within 500 characters",
+          "passed": true
+        },
+        {
+          "name": "3 to 5 hashtags on YouTube",
+          "passed": true
+        },
+        {
+          "name": "5 or fewer hashtags on TikTok and Instagram",
+          "passed": true
+        },
+        {
+          "name": "The subject is in the first words on TikTok and Instagram",
+          "passed": true
+        },
+        {
+          "name": "A question invites comments",
+          "passed": true
+        },
+        {
+          "name": "Sources are linked",
+          "passed": true
+        },
+        {
+          "name": "Chapters start at 0:00",
+          "passed": true
+        }
+      ]
+    },
+    "qc_passed": true,
+    "qc": {
+      "qc_passed": true,
+      "native_resolution": "1920x1080",
+      "output_resolution": "1920x1080",
+      "duration_seconds": 231.75,
+      "render_engine": "blender_3d",
+      "is_main_production": true,
+      "cinematic_3d_verified": true,
+      "data_graphics_present": true,
+      "checks": [
+        {
+          "name": "mp4_exists",
+          "passed": true,
+          "detail": "MP4 exists: /tmp/docv2/out/main/main.mp4",
+          "severity": "error"
+        },
+        {
+          "name": "file_size_max_100mb",
+          "passed": true,
+          "detail": "Size 90.31 MB; maximum 100 MB.",
+          "severity": "error"
+        },
+        {
+          "name": "duration_3_to_4_min",
+          "passed": true,
+          "detail": "Detected 231.75s; required 180-240s.",
+          "severity": "error"
+        },
+        {
+          "name": "resolution",
+          "passed": true,
+          "detail": "Detected 1920x1080; required 1920x1080.",
+          "severity": "error"
+        },
+        {
+          "name": "fps_24",
+          "passed": true,
+          "detail": "Detected 24.00 FPS.",
+          "severity": "error"
+        },
+        {
+          "name": "audio_stream",
+          "passed": true,
+          "detail": "Audio stream present.",
+          "severity": "error"
+        },
+        {
+          "name": "narration_present",
+          "passed": true,
+          "detail": "Urdu narration present.",
+          "severity": "error"
+        },
+        {
+          "name": "background_music_present",
+          "passed": true,
+          "detail": "Background score present.",
+          "severity": "error"
+        },
+        {
+          "name": "thumbnail_present",
+          "passed": true,
+          "detail": "Thumbnail verified.",
+          "severity": "error"
+        },
+        {
+          "name": "subtitle_ur_srt",
+          "passed": true,
+          "detail": "Present.",
+          "severity": "error"
+        },
+        {
+          "name": "subtitle_ur_vtt",
+          "passed": true,
+          "detail": "Present.",
+          "severity": "error"
+        },
+        {
+          "name": "subtitle_en_vtt",
+          "passed": true,
+          "detail": "Present.",
+          "severity": "error"
+        },
+        {
+          "name": "subtitle_hi_vtt",
+          "passed": true,
+          "detail": "Present.",
+          "severity": "error"
+        },
+        {
+          "name": "translation_complete",
+          "passed": true,
+          "detail": "All requested translations complete.",
+          "severity": "error"
+        },
+        {
+          "name": "credible_sources",
+          "passed": true,
+          "detail": "2 source URLs supplied; 1 from trusted domains. Requires 2+ sources, and 1 trusted for main films.",
+          "severity": "error"
+        },
+        {
+          "name": "seo_metadata",
+          "passed": true,
+          "detail": "YouTube SEO present.",
+          "severity": "error"
+        },
+        {
+          "name": "category_set",
+          "passed": true,
+          "detail": "Category: Hidden World & Geography",
+          "severity": "error"
+        },
+        {
+          "name": "no_duplicate_production_id",
+          "passed": true,
+          "detail": "Production ID unique.",
+          "severity": "error"
+        },
+        {
+          "name": "cinematic_3d_verified",
+          "passed": true,
+          "detail": "Renderer=blender_3d; Blender shots=21/21; explicit verification=True.",
+          "severity": "error"
+        },
+        {
+          "name": "data_graphics_present",
+          "passed": true,
+          "detail": "Data-driven graphics declared present.",
+          "severity": "error"
+        },
+        {
+          "name": "no_corrupted_frames",
+          "passed": true,
+          "detail": "5562 of 5562 frames decode cleanly",
+          "severity": "error"
+        },
+        {
+          "name": "no_black_screens",
+          "passed": true,
+          "detail": "No black screen of half a second or more",
+          "severity": "error"
+        },
+        {
+          "name": "animation_and_movement",
+          "passed": true,
+          "detail": "Picture never stands still for 2.5s",
+          "severity": "error"
+        },
+        {
+          "name": "visual_variety",
+          "passed": true,
+          "detail": "64 clearly different pictures",
+          "severity": "error"
+        },
+        {
+          "name": "audio_video_sync",
+          "passed": true,
+          "detail": "Sound and picture lengths differ by 0.00s",
+          "severity": "error"
+        },
+        {
+          "name": "no_silent_gaps",
+          "passed": true,
+          "detail": "No silent gaps",
+          "severity": "error"
+        },
+        {
+          "name": "loudness",
+          "passed": true,
+          "detail": "-10.8 LUFS",
+          "severity": "error"
+        },
+        {
+          "name": "caption_sync",
+          "passed": true,
+          "detail": "90 captions, 0 without speech, 0.0% of speech uncaptioned",
+          "severity": "error"
+        },
+        {
+          "name": "narration_clarity",
+          "passed": true,
+          "detail": "97% of the script recognised by independent speech recognition",
+          "severity": "error"
+        }
+      ],
+      "blocking_failure_count": 0
+    },
+    "script_origin": "curated",
+    "series_topic_id": null,
+    "episode_id": null,
+    "part_number": null,
+    "total_parts": null,
+    "is_test_only": false,
+    "status": "ready_for_review",
+    "locked": false,
+    "publishing_enabled": false,
+    "publishing_triggered": false,
+    "submitted_at": "2026-12-26T15:25:42.423411+00:00",
+    "decision_history": []
+  },
+  {
+    "production_id": "doc2-20261226-hidden-world-711a4be7-part-01",
+    "main_production_id": "doc2-20261226-hidden-world-711a4be7",
+    "pack_id": "krakatoa-loudest-sound",
+    "mode": "clip",
+    "title": "Krakatoa: The Loudest Sound in History | Part 1/6",
+    "part": 1,
+    "parts": 6,
+    "on_screen_language": "English",
+    "summary": "In August 1883 a volcano between Java and Sumatra exploded so loudly that people heard it thousands of kilometres away. This film follows the blast, the waves and the ash, and the new island that rose afterwards.",
+    "language": "Urdu",
+    "category": "Hidden World & Geography",
+    "category_slug": "hidden-world-geography",
+    "duration_seconds": 41.54,
+    "size_mb": 14.41,
+    "output_resolution": "1080x1920",
+    "native_resolution": "1080x1920",
+    "fps": 24,
+    "render_engine": "blender_3d",
+    "render_evidence": {
+      "software": "Blender 5.0.1",
+      "frames": 997,
+      "machine_minutes": 1013
+    },
+    "video_path": "data/doc_v2/runs/doc2-20261226-hidden-world-711a4be7/part-01.mp4",
+    "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-711a4be7/part-01.mp4",
+    "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-711a4be7/part-01.jpg",
+    "subtitle_urls": {
+      "en_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261226-hidden-world-711a4be7/part-01_subtitles_en.vtt",
+      "ur_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261226-hidden-world-711a4be7/part-01_subtitles_ur.vtt",
+      "hi_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261226-hidden-world-711a4be7/part-01_subtitles_hi.vtt",
+      "ur_srt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261226-hidden-world-711a4be7/part-01_subtitles_ur.srt"
+    },
+    "audio": {
+      "engine": "edge-tts ur-PK-AsadNeural, edge-tts ur-PK-UzmaNeural",
+      "voice_narrated": true
+    },
+    "sources": [
+      {
+        "id": "noaa",
+        "title": "NOAA: Day of the historic Krakatau eruption, 1883",
+        "url": "https://www.ncei.noaa.gov/news/day-historic-krakatau-eruption-1883"
+      },
+      {
+        "id": "wiki",
+        "title": "Wikipedia: 1883 eruption of Krakatoa",
+        "url": "https://en.wikipedia.org/wiki/1883_eruption_of_Krakatoa"
+      }
+    ],
+    "facts": [
+      {
+        "claim": "The great eruption took place on 26 and 27 August 1883",
+        "sources": [
+          "noaa",
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The northern two-thirds of the island collapsed beneath the sea",
+        "sources": [
+          "noaa"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "About 36,000 people died, most of them in tsunamis",
+        "sources": [
+          "noaa",
+          "wiki"
+        ],
+        "status": "estimate"
+      },
+      {
+        "claim": "The final explosion was heard about 4,600 to 4,800 km away",
+        "sources": [
+          "noaa",
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "Pressure waves were recorded on instruments around the world",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "Ash rose about 80 km and brought darkness for two and a half days",
+        "sources": [
+          "noaa"
+        ],
+        "status": "estimate"
+      },
+      {
+        "claim": "Temperatures fell by up to about half a degree in the following year",
+        "sources": [
+          "noaa",
+          "wiki"
+        ],
+        "status": "estimate"
+      },
+      {
+        "claim": "Anak Krakatau grew inside the old caldera from the 1920s",
+        "sources": [
+          "noaa"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "A collapse of Anak Krakatau on 22 December 2018 caused a tsunami that killed at least 437 people",
+        "sources": [
+          "noaa"
+        ],
+        "status": "established"
+      }
+    ],
+    "chapters": [],
+    "seo": {
+      "youtube": {
+        "title": "Krakatoa: The Loudest Sound in History | Urdu Hindi Documentary",
+        "description": "27 August 1883. It is morning.\nKrakatoa documentary in Urdu / Hindi: real facts, sources below.\n\nIn August 1883 a volcano between Java and Sumatra exploded so loudly that people heard it thousands of kilometres away. This film follows the blast, the waves and the ash, and the new island that rose afterwards.\n\nستائیس اگست، اٹھارہ سو تراسی۔ صبح کا وقت ہے۔\nसत्ताईस अगस्त, अठारह सौ तिरासी। सुबह का वक़्त है।\n\nNarration: Urdu. Subtitles: English.\n\nIs someone attacking? Tell us in the comments.\nSubscribe to Bubu Noir for a new documentary every day.\n\nSources\n- NOAA: Day of the historic Krakatau eruption, 1883: https://www.ncei.noaa.gov/news/day-historic-krakatau-eruption-1883\n- Wikipedia: 1883 eruption of Krakatoa: https://en.wikipedia.org/wiki/1883_eruption_of_Krakatoa\n\n#Krakatoa #UrduDocumentary #Documentary #1883Eruption #LoudestSoundEver",
+        "tags": [
+          "Krakatoa",
+          "Krakatoa documentary",
+          "Krakatoa urdu",
+          "Krakatoa hindi",
+          "krakatoa eruption sound",
+          "krakatoa eruption",
+          "krakatoa volcano",
+          "krakatoa eruption 1883",
+          "krakatoa volcano sound",
+          "krakatoa 1883",
+          "krakatoa volcano eruption",
+          "krakatoa documentary film",
+          "krakatoa documentary 1883",
+          "anak krakatoa documentary",
+          "krakatoa eruption hindi",
+          "1883 eruption",
+          "loudest sound ever",
+          "volcano documentary",
+          "Anak Krakatau",
+          "tsunami history"
+        ],
+        "schedule": {
+          "platform": "youtube",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "youtube_shorts": {
+        "title": "Krakatoa: The Loudest Sound in History #Shorts",
+        "description": "27 August 1883. It is morning.\nKrakatoa documentary in Urdu / Hindi: real facts, sources below.\n\nIs someone attacking? Tell us in the comments.\n\nستائیس اگست، اٹھارہ سو تراسی۔ صبح کا وقت ہے۔\nसत्ताईस अगस्त, अठारह सौ तिरासी। सुबह का वक़्त है।\n\nNarration: Urdu. Subtitles: English.\nSubscribe to Bubu Noir for a new documentary every day.\n\nSources\n- NOAA: Day of the historic Krakatau eruption, 1883: https://www.ncei.noaa.gov/news/day-historic-krakatau-eruption-1883\n- Wikipedia: 1883 eruption of Krakatoa: https://en.wikipedia.org/wiki/1883_eruption_of_Krakatoa\n\n#Shorts #Krakatoa #UrduDocumentary #1883Eruption",
+        "tags": [
+          "Krakatoa",
+          "Krakatoa documentary",
+          "Krakatoa urdu",
+          "Krakatoa hindi",
+          "krakatoa eruption sound",
+          "krakatoa eruption",
+          "krakatoa volcano",
+          "krakatoa eruption 1883",
+          "krakatoa volcano sound",
+          "krakatoa 1883",
+          "krakatoa volcano eruption",
+          "krakatoa documentary film",
+          "krakatoa documentary 1883",
+          "anak krakatoa documentary",
+          "krakatoa eruption hindi",
+          "1883 eruption",
+          "loudest sound ever",
+          "volcano documentary",
+          "Anak Krakatau",
+          "tsunami history"
+        ],
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "youtube_shorts",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "tiktok": {
+        "caption": "Krakatoa: The Sound | Part 1/6\n\n27 August 1883. It is morning.\nKrakatoa documentary in Urdu / Hindi.\n\nIs someone attacking? Tell us in the comments.\nFollow so you do not miss Part 2: The First Warning.\n\n#Krakatoa #documentary #urdu #1883Eruption #LoudestSoundEver",
+        "min_spacing_hours": 1.5,
+        "daily_target": 8,
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "tiktok",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "instagram": {
+        "caption": "Krakatoa: The Sound | Part 1/6\n\n27 August 1883. It is morning.\nKrakatoa documentary in Urdu / Hindi.\n\nIs someone attacking? Tell us in the comments.\nFollow so you do not miss Part 2: The First Warning.\n\n#Krakatoa #documentary #urdu #1883Eruption #LoudestSoundEver",
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "instagram",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "facebook": {
+        "title": "Krakatoa: The Loudest Sound in History | Part 1/6",
+        "caption": "27 August 1883. It is morning.\nKrakatoa documentary in Urdu / Hindi: real facts, sources below.\n\nIn August 1883 a volcano between Java and Sumatra exploded so loudly that people heard it thousands of kilometres away. This film follows the blast, the waves and the ash, and the new island that rose afterwards.\n\nIs someone attacking? Tell us in the comments.\n\nستائیس اگست، اٹھارہ سو تراسی۔ صبح کا وقت ہے۔\nसत्ताईस अगस्त, अठारह सौ तिरासी। सुबह का वक़्त है।\n\nNarration: Urdu. Subtitles: English.\n\nSources\n- NOAA: Day of the historic Krakatau eruption, 1883: https://www.ncei.noaa.gov/news/day-historic-krakatau-eruption-1883\n- Wikipedia: 1883 eruption of Krakatoa: https://en.wikipedia.org/wiki/1883_eruption_of_Krakatoa\n\n#Krakatoa #documentary #urdu #1883Eruption",
+        "aspect_ratio": "16:9 / 9:16",
+        "schedule": {
+          "platform": "facebook",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "subject": "Krakatoa",
+      "searches": [
+        "krakatoa eruption sound",
+        "krakatoa eruption",
+        "krakatoa volcano",
+        "krakatoa eruption 1883",
+        "krakatoa volcano sound",
+        "krakatoa 1883",
+        "krakatoa volcano eruption",
+        "krakatoa documentary",
+        "krakatoa documentary film",
+        "krakatoa documentary 1883",
+        "anak krakatoa documentary",
+        "krakatoa eruption hindi"
+      ],
+      "checks": [
+        {
+          "name": "The subject is in the title",
+          "passed": true
+        },
+        {
+          "name": "The title fits (100 characters)",
+          "passed": true
+        },
+        {
+          "name": "The subject is in the first two lines",
+          "passed": true
+        },
+        {
+          "name": "8 or more search tags, within 500 characters",
+          "passed": true
+        },
+        {
+          "name": "3 to 5 hashtags on YouTube",
+          "passed": true
+        },
+        {
+          "name": "5 or fewer hashtags on TikTok and Instagram",
+          "passed": true
+        },
+        {
+          "name": "The subject is in the first words on TikTok and Instagram",
+          "passed": true
+        },
+        {
+          "name": "A question invites comments",
+          "passed": true
+        },
+        {
+          "name": "Sources are linked",
+          "passed": true
+        }
+      ]
+    },
+    "qc_passed": true,
+    "qc": {
+      "qc_passed": true,
+      "native_resolution": "1080x1920",
+      "output_resolution": "1080x1920",
+      "duration_seconds": 41.54,
+      "render_engine": "blender_3d",
+      "is_main_production": false,
+      "cinematic_3d_verified": true,
+      "data_graphics_present": false,
+      "checks": [
+        {
+          "name": "mp4_exists",
+          "passed": true,
+          "detail": "MP4 exists: /tmp/docv2/out/part-01/part-01.mp4",
+          "severity": "error"
+        },
+        {
+          "name": "file_size_max_100mb",
+          "passed": true,
+          "detail": "Size 14.41 MB; maximum 100 MB.",
+          "severity": "error"
+        },
+        {
+          "name": "duration_part_15_to_60_sec",
+          "passed": true,
+          "detail": "Detected 41.54s; required 15-60s.",
+          "severity": "error"
+        },
+        {
+          "name": "resolution",
+          "passed": true,
+          "detail": "Detected 1080x1920; required 1080x1920.",
+          "severity": "error"
+        },
+        {
+          "name": "fps_24",
+          "passed": true,
+          "detail": "Detected 24.00 FPS.",
+          "severity": "error"
+        },
+        {
+          "name": "audio_stream",
+          "passed": true,
+          "detail": "Audio stream present.",
+          "severity": "error"
+        },
+        {
+          "name": "narration_present",
+          "passed": true,
+          "detail": "Urdu narration present.",
+          "severity": "error"
+        },
+        {
+          "name": "background_music_present",
+          "passed": true,
+          "detail": "Background score present.",
+          "severity": "error"
+        },
+        {
+          "name": "thumbnail_present",
+          "passed": true,
+          "detail": "Thumbnail verified.",
+          "severity": "error"
+        },
+        {
+          "name": "subtitle_ur_vtt",
+          "passed": true,
+          "detail": "Present.",
+          "severity": "error"
+        },
+        {
+          "name": "credible_sources",
+          "passed": true,
+          "detail": "2 source URLs supplied; 1 from trusted domains. Requires 1+ sources, and 1 trusted for main films.",
+          "severity": "error"
+        },
+        {
+          "name": "seo_metadata",
+          "passed": true,
+          "detail": "YouTube SEO present.",
+          "severity": "error"
+        },
+        {
+          "name": "category_set",
+          "passed": true,
+          "detail": "Category: Hidden World & Geography",
+          "severity": "error"
+        },
+        {
+          "name": "no_duplicate_production_id",
+          "passed": true,
+          "detail": "Production ID unique.",
+          "severity": "error"
+        },
+        {
+          "name": "cinematic_3d_verified",
+          "passed": true,
+          "detail": "Renderer=blender_3d; Blender shots=1/1; explicit verification=True.",
+          "severity": "error"
+        },
+        {
+          "name": "data_graphics_present",
+          "passed": true,
+          "detail": "Main documentary data graphics not verified.",
+          "severity": "error"
+        },
+        {
+          "name": "no_corrupted_frames",
+          "passed": true,
+          "detail": "997 of 997 frames decode cleanly",
+          "severity": "error"
+        },
+        {
+          "name": "no_black_screens",
+          "passed": true,
+          "detail": "No black screen of half a second or more",
+          "severity": "error"
+        },
+        {
+          "name": "animation_and_movement",
+          "passed": true,
+          "detail": "Picture never stands still for 2.5s",
+          "severity": "error"
+        },
+        {
+          "name": "visual_variety",
+          "passed": true,
+          "detail": "6 clearly different pictures",
+          "severity": "error"
+        },
+        {
+          "name": "audio_video_sync",
+          "passed": true,
+          "detail": "Sound and picture lengths differ by 0.01s",
+          "severity": "error"
+        },
+        {
+          "name": "no_silent_gaps",
+          "passed": true,
+          "detail": "No silent gaps",
+          "severity": "error"
+        },
+        {
+          "name": "loudness",
+          "passed": true,
+          "detail": "-10.6 LUFS",
+          "severity": "error"
+        },
+        {
+          "name": "caption_sync",
+          "passed": true,
+          "detail": "18 captions, 0 without speech, 0.0% of speech uncaptioned",
+          "severity": "error"
+        },
+        {
+          "name": "narration_clarity",
+          "passed": true,
+          "detail": "Checked on the whole documentary",
+          "severity": "error"
+        }
+      ],
+      "blocking_failure_count": 0
+    },
+    "script_origin": "curated",
+    "series_topic_id": null,
+    "episode_id": null,
+    "part_number": null,
+    "total_parts": null,
+    "is_test_only": false,
+    "status": "ready_for_review",
+    "locked": false,
+    "publishing_enabled": false,
+    "publishing_triggered": false,
+    "submitted_at": "2026-12-26T15:25:42.431977+00:00",
+    "decision_history": []
+  },
+  {
+    "production_id": "doc2-20261226-hidden-world-711a4be7-part-02",
+    "main_production_id": "doc2-20261226-hidden-world-711a4be7",
+    "pack_id": "krakatoa-loudest-sound",
+    "mode": "clip",
+    "title": "Krakatoa: The Loudest Sound in History | Part 2/6",
+    "part": 2,
+    "parts": 6,
+    "on_screen_language": "English",
+    "summary": "In August 1883 a volcano between Java and Sumatra exploded so loudly that people heard it thousands of kilometres away. This film follows the blast, the waves and the ash, and the new island that rose afterwards.",
+    "language": "Urdu",
+    "category": "Hidden World & Geography",
+    "category_slug": "hidden-world-geography",
+    "duration_seconds": 38.46,
+    "size_mb": 12.42,
+    "output_resolution": "1080x1920",
+    "native_resolution": "1080x1920",
+    "fps": 24,
+    "render_engine": "blender_3d",
+    "render_evidence": {
+      "software": "Blender 5.0.1",
+      "frames": 923,
+      "machine_minutes": 1013
+    },
+    "video_path": "data/doc_v2/runs/doc2-20261226-hidden-world-711a4be7/part-02.mp4",
+    "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-711a4be7/part-02.mp4",
+    "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-711a4be7/part-02.jpg",
+    "subtitle_urls": {
+      "en_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261226-hidden-world-711a4be7/part-02_subtitles_en.vtt",
+      "ur_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261226-hidden-world-711a4be7/part-02_subtitles_ur.vtt",
+      "hi_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261226-hidden-world-711a4be7/part-02_subtitles_hi.vtt",
+      "ur_srt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261226-hidden-world-711a4be7/part-02_subtitles_ur.srt"
+    },
+    "audio": {
+      "engine": "edge-tts ur-PK-AsadNeural, edge-tts ur-PK-UzmaNeural",
+      "voice_narrated": true
+    },
+    "sources": [
+      {
+        "id": "noaa",
+        "title": "NOAA: Day of the historic Krakatau eruption, 1883",
+        "url": "https://www.ncei.noaa.gov/news/day-historic-krakatau-eruption-1883"
+      },
+      {
+        "id": "wiki",
+        "title": "Wikipedia: 1883 eruption of Krakatoa",
+        "url": "https://en.wikipedia.org/wiki/1883_eruption_of_Krakatoa"
+      }
+    ],
+    "facts": [
+      {
+        "claim": "The great eruption took place on 26 and 27 August 1883",
+        "sources": [
+          "noaa",
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The northern two-thirds of the island collapsed beneath the sea",
+        "sources": [
+          "noaa"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "About 36,000 people died, most of them in tsunamis",
+        "sources": [
+          "noaa",
+          "wiki"
+        ],
+        "status": "estimate"
+      },
+      {
+        "claim": "The final explosion was heard about 4,600 to 4,800 km away",
+        "sources": [
+          "noaa",
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "Pressure waves were recorded on instruments around the world",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "Ash rose about 80 km and brought darkness for two and a half days",
+        "sources": [
+          "noaa"
+        ],
+        "status": "estimate"
+      },
+      {
+        "claim": "Temperatures fell by up to about half a degree in the following year",
+        "sources": [
+          "noaa",
+          "wiki"
+        ],
+        "status": "estimate"
+      },
+      {
+        "claim": "Anak Krakatau grew inside the old caldera from the 1920s",
+        "sources": [
+          "noaa"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "A collapse of Anak Krakatau on 22 December 2018 caused a tsunami that killed at least 437 people",
+        "sources": [
+          "noaa"
+        ],
+        "status": "established"
+      }
+    ],
+    "chapters": [],
+    "seo": {
+      "youtube": {
+        "title": "Krakatoa: The Loudest Sound in History | Urdu Hindi Documentary",
+        "description": "Ships sailed past the mountain every day.\nKrakatoa documentary in Urdu / Hindi: real facts, sources below.\n\nIn August 1883 a volcano between Java and Sumatra exploded so loudly that people heard it thousands of kilometres away. This film follows the blast, the waves and the ash, and the new island that rose afterwards.\n\nجہاز روز اس پہاڑ کے پاس سے گزر جاتے تھے۔\nजहाज़ रोज़ इस पहाड़ के पास से गुज़र जाते थे।\n\nNarration: Urdu. Subtitles: English.\n\nSo did people run away? Tell us in the comments.\nSubscribe to Bubu Noir for a new documentary every day.\n\nSources\n- NOAA: Day of the historic Krakatau eruption, 1883: https://www.ncei.noaa.gov/news/day-historic-krakatau-eruption-1883\n- Wikipedia: 1883 eruption of Krakatoa: https://en.wikipedia.org/wiki/1883_eruption_of_Krakatoa\n\n#Krakatoa #UrduDocumentary #Documentary #1883Eruption #LoudestSoundEver",
+        "tags": [
+          "Krakatoa",
+          "Krakatoa documentary",
+          "Krakatoa urdu",
+          "Krakatoa hindi",
+          "krakatoa eruption sound",
+          "krakatoa eruption",
+          "krakatoa volcano",
+          "krakatoa eruption 1883",
+          "krakatoa volcano sound",
+          "krakatoa 1883",
+          "krakatoa volcano eruption",
+          "krakatoa documentary film",
+          "krakatoa documentary 1883",
+          "anak krakatoa documentary",
+          "krakatoa eruption hindi",
+          "1883 eruption",
+          "loudest sound ever",
+          "volcano documentary",
+          "Anak Krakatau",
+          "tsunami history"
+        ],
+        "schedule": {
+          "platform": "youtube",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "youtube_shorts": {
+        "title": "Krakatoa: The Loudest Sound in History #Shorts",
+        "description": "Ships sailed past the mountain every day.\nKrakatoa documentary in Urdu / Hindi: real facts, sources below.\n\nSo did people run away? Tell us in the comments.\n\nجہاز روز اس پہاڑ کے پاس سے گزر جاتے تھے۔\nजहाज़ रोज़ इस पहाड़ के पास से गुज़र जाते थे।\n\nNarration: Urdu. Subtitles: English.\nSubscribe to Bubu Noir for a new documentary every day.\n\nSources\n- NOAA: Day of the historic Krakatau eruption, 1883: https://www.ncei.noaa.gov/news/day-historic-krakatau-eruption-1883\n- Wikipedia: 1883 eruption of Krakatoa: https://en.wikipedia.org/wiki/1883_eruption_of_Krakatoa\n\n#Shorts #Krakatoa #UrduDocumentary #1883Eruption",
+        "tags": [
+          "Krakatoa",
+          "Krakatoa documentary",
+          "Krakatoa urdu",
+          "Krakatoa hindi",
+          "krakatoa eruption sound",
+          "krakatoa eruption",
+          "krakatoa volcano",
+          "krakatoa eruption 1883",
+          "krakatoa volcano sound",
+          "krakatoa 1883",
+          "krakatoa volcano eruption",
+          "krakatoa documentary film",
+          "krakatoa documentary 1883",
+          "anak krakatoa documentary",
+          "krakatoa eruption hindi",
+          "1883 eruption",
+          "loudest sound ever",
+          "volcano documentary",
+          "Anak Krakatau",
+          "tsunami history"
+        ],
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "youtube_shorts",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "tiktok": {
+        "caption": "Krakatoa: The First Warning | Part 2/6\n\nShips sailed past the mountain every day.\nKrakatoa documentary in Urdu / Hindi.\n\nSo did people run away? Tell us in the comments.\nFollow so you do not miss Part 3: Four Explosions.\n\n#Krakatoa #documentary #urdu #1883Eruption #LoudestSoundEver",
+        "min_spacing_hours": 1.5,
+        "daily_target": 8,
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "tiktok",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "instagram": {
+        "caption": "Krakatoa: The First Warning | Part 2/6\n\nShips sailed past the mountain every day.\nKrakatoa documentary in Urdu / Hindi.\n\nSo did people run away? Tell us in the comments.\nFollow so you do not miss Part 3: Four Explosions.\n\n#Krakatoa #documentary #urdu #1883Eruption #LoudestSoundEver",
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "instagram",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "facebook": {
+        "title": "Krakatoa: The Loudest Sound in History | Part 2/6",
+        "caption": "Ships sailed past the mountain every day.\nKrakatoa documentary in Urdu / Hindi: real facts, sources below.\n\nIn August 1883 a volcano between Java and Sumatra exploded so loudly that people heard it thousands of kilometres away. This film follows the blast, the waves and the ash, and the new island that rose afterwards.\n\nSo did people run away? Tell us in the comments.\n\nجہاز روز اس پہاڑ کے پاس سے گزر جاتے تھے۔\nजहाज़ रोज़ इस पहाड़ के पास से गुज़र जाते थे।\n\nNarration: Urdu. Subtitles: English.\n\nSources\n- NOAA: Day of the historic Krakatau eruption, 1883: https://www.ncei.noaa.gov/news/day-historic-krakatau-eruption-1883\n- Wikipedia: 1883 eruption of Krakatoa: https://en.wikipedia.org/wiki/1883_eruption_of_Krakatoa\n\n#Krakatoa #documentary #urdu #1883Eruption",
+        "aspect_ratio": "16:9 / 9:16",
+        "schedule": {
+          "platform": "facebook",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "subject": "Krakatoa",
+      "searches": [
+        "krakatoa eruption sound",
+        "krakatoa eruption",
+        "krakatoa volcano",
+        "krakatoa eruption 1883",
+        "krakatoa volcano sound",
+        "krakatoa 1883",
+        "krakatoa volcano eruption",
+        "krakatoa documentary",
+        "krakatoa documentary film",
+        "krakatoa documentary 1883",
+        "anak krakatoa documentary",
+        "krakatoa eruption hindi"
+      ],
+      "checks": [
+        {
+          "name": "The subject is in the title",
+          "passed": true
+        },
+        {
+          "name": "The title fits (100 characters)",
+          "passed": true
+        },
+        {
+          "name": "The subject is in the first two lines",
+          "passed": true
+        },
+        {
+          "name": "8 or more search tags, within 500 characters",
+          "passed": true
+        },
+        {
+          "name": "3 to 5 hashtags on YouTube",
+          "passed": true
+        },
+        {
+          "name": "5 or fewer hashtags on TikTok and Instagram",
+          "passed": true
+        },
+        {
+          "name": "The subject is in the first words on TikTok and Instagram",
+          "passed": true
+        },
+        {
+          "name": "A question invites comments",
+          "passed": true
+        },
+        {
+          "name": "Sources are linked",
+          "passed": true
+        }
+      ]
+    },
+    "qc_passed": true,
+    "qc": {
+      "qc_passed": true,
+      "native_resolution": "1080x1920",
+      "output_resolution": "1080x1920",
+      "duration_seconds": 38.46,
+      "render_engine": "blender_3d",
+      "is_main_production": false,
+      "cinematic_3d_verified": true,
+      "data_graphics_present": false,
+      "checks": [
+        {
+          "name": "mp4_exists",
+          "passed": true,
+          "detail": "MP4 exists: /tmp/docv2/out/part-02/part-02.mp4",
+          "severity": "error"
+        },
+        {
+          "name": "file_size_max_100mb",
+          "passed": true,
+          "detail": "Size 12.42 MB; maximum 100 MB.",
+          "severity": "error"
+        },
+        {
+          "name": "duration_part_15_to_60_sec",
+          "passed": true,
+          "detail": "Detected 38.46s; required 15-60s.",
+          "severity": "error"
+        },
+        {
+          "name": "resolution",
+          "passed": true,
+          "detail": "Detected 1080x1920; required 1080x1920.",
+          "severity": "error"
+        },
+        {
+          "name": "fps_24",
+          "passed": true,
+          "detail": "Detected 24.00 FPS.",
+          "severity": "error"
+        },
+        {
+          "name": "audio_stream",
+          "passed": true,
+          "detail": "Audio stream present.",
+          "severity": "error"
+        },
+        {
+          "name": "narration_present",
+          "passed": true,
+          "detail": "Urdu narration present.",
+          "severity": "error"
+        },
+        {
+          "name": "background_music_present",
+          "passed": true,
+          "detail": "Background score present.",
+          "severity": "error"
+        },
+        {
+          "name": "thumbnail_present",
+          "passed": true,
+          "detail": "Thumbnail verified.",
+          "severity": "error"
+        },
+        {
+          "name": "subtitle_ur_vtt",
+          "passed": true,
+          "detail": "Present.",
+          "severity": "error"
+        },
+        {
+          "name": "credible_sources",
+          "passed": true,
+          "detail": "2 source URLs supplied; 1 from trusted domains. Requires 1+ sources, and 1 trusted for main films.",
+          "severity": "error"
+        },
+        {
+          "name": "seo_metadata",
+          "passed": true,
+          "detail": "YouTube SEO present.",
+          "severity": "error"
+        },
+        {
+          "name": "category_set",
+          "passed": true,
+          "detail": "Category: Hidden World & Geography",
+          "severity": "error"
+        },
+        {
+          "name": "no_duplicate_production_id",
+          "passed": true,
+          "detail": "Production ID unique.",
+          "severity": "error"
+        },
+        {
+          "name": "cinematic_3d_verified",
+          "passed": true,
+          "detail": "Renderer=blender_3d; Blender shots=1/1; explicit verification=True.",
+          "severity": "error"
+        },
+        {
+          "name": "data_graphics_present",
+          "passed": true,
+          "detail": "Main documentary data graphics not verified.",
+          "severity": "error"
+        },
+        {
+          "name": "no_corrupted_frames",
+          "passed": true,
+          "detail": "923 of 923 frames decode cleanly",
+          "severity": "error"
+        },
+        {
+          "name": "no_black_screens",
+          "passed": true,
+          "detail": "No black screen of half a second or more",
+          "severity": "error"
+        },
+        {
+          "name": "animation_and_movement",
+          "passed": true,
+          "detail": "Picture never stands still for 2.5s",
+          "severity": "error"
+        },
+        {
+          "name": "visual_variety",
+          "passed": true,
+          "detail": "7 clearly different pictures",
+          "severity": "error"
+        },
+        {
+          "name": "audio_video_sync",
+          "passed": true,
+          "detail": "Sound and picture lengths differ by 0.00s",
+          "severity": "error"
+        },
+        {
+          "name": "no_silent_gaps",
+          "passed": true,
+          "detail": "No silent gaps",
+          "severity": "error"
+        },
+        {
+          "name": "loudness",
+          "passed": true,
+          "detail": "-10.8 LUFS",
+          "severity": "error"
+        },
+        {
+          "name": "caption_sync",
+          "passed": true,
+          "detail": "17 captions, 0 without speech, 0.0% of speech uncaptioned",
+          "severity": "error"
+        },
+        {
+          "name": "narration_clarity",
+          "passed": true,
+          "detail": "Checked on the whole documentary",
+          "severity": "error"
+        }
+      ],
+      "blocking_failure_count": 0
+    },
+    "script_origin": "curated",
+    "series_topic_id": null,
+    "episode_id": null,
+    "part_number": null,
+    "total_parts": null,
+    "is_test_only": false,
+    "status": "ready_for_review",
+    "locked": false,
+    "publishing_enabled": false,
+    "publishing_triggered": false,
+    "submitted_at": "2026-12-26T15:25:42.439783+00:00",
+    "decision_history": []
+  },
+  {
+    "production_id": "doc2-20261226-hidden-world-711a4be7-part-03",
+    "main_production_id": "doc2-20261226-hidden-world-711a4be7",
+    "pack_id": "krakatoa-loudest-sound",
+    "mode": "clip",
+    "title": "Krakatoa: The Loudest Sound in History | Part 3/6",
+    "part": 3,
+    "parts": 6,
+    "on_screen_language": "English",
+    "summary": "In August 1883 a volcano between Java and Sumatra exploded so loudly that people heard it thousands of kilometres away. This film follows the blast, the waves and the ash, and the new island that rose afterwards.",
+    "language": "Urdu",
+    "category": "Hidden World & Geography",
+    "category_slug": "hidden-world-geography",
+    "duration_seconds": 39.92,
+    "size_mb": 13.12,
+    "output_resolution": "1080x1920",
+    "native_resolution": "1080x1920",
+    "fps": 24,
+    "render_engine": "blender_3d",
+    "render_evidence": {
+      "software": "Blender 5.0.1",
+      "frames": 958,
+      "machine_minutes": 1013
+    },
+    "video_path": "data/doc_v2/runs/doc2-20261226-hidden-world-711a4be7/part-03.mp4",
+    "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-711a4be7/part-03.mp4",
+    "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-711a4be7/part-03.jpg",
+    "subtitle_urls": {
+      "en_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261226-hidden-world-711a4be7/part-03_subtitles_en.vtt",
+      "ur_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261226-hidden-world-711a4be7/part-03_subtitles_ur.vtt",
+      "hi_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261226-hidden-world-711a4be7/part-03_subtitles_hi.vtt",
+      "ur_srt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261226-hidden-world-711a4be7/part-03_subtitles_ur.srt"
+    },
+    "audio": {
+      "engine": "edge-tts ur-PK-AsadNeural, edge-tts ur-PK-UzmaNeural",
+      "voice_narrated": true
+    },
+    "sources": [
+      {
+        "id": "noaa",
+        "title": "NOAA: Day of the historic Krakatau eruption, 1883",
+        "url": "https://www.ncei.noaa.gov/news/day-historic-krakatau-eruption-1883"
+      },
+      {
+        "id": "wiki",
+        "title": "Wikipedia: 1883 eruption of Krakatoa",
+        "url": "https://en.wikipedia.org/wiki/1883_eruption_of_Krakatoa"
+      }
+    ],
+    "facts": [
+      {
+        "claim": "The great eruption took place on 26 and 27 August 1883",
+        "sources": [
+          "noaa",
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The northern two-thirds of the island collapsed beneath the sea",
+        "sources": [
+          "noaa"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "About 36,000 people died, most of them in tsunamis",
+        "sources": [
+          "noaa",
+          "wiki"
+        ],
+        "status": "estimate"
+      },
+      {
+        "claim": "The final explosion was heard about 4,600 to 4,800 km away",
+        "sources": [
+          "noaa",
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "Pressure waves were recorded on instruments around the world",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "Ash rose about 80 km and brought darkness for two and a half days",
+        "sources": [
+          "noaa"
+        ],
+        "status": "estimate"
+      },
+      {
+        "claim": "Temperatures fell by up to about half a degree in the following year",
+        "sources": [
+          "noaa",
+          "wiki"
+        ],
+        "status": "estimate"
+      },
+      {
+        "claim": "Anak Krakatau grew inside the old caldera from the 1920s",
+        "sources": [
+          "noaa"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "A collapse of Anak Krakatau on 22 December 2018 caused a tsunami that killed at least 437 people",
+        "sources": [
+          "noaa"
+        ],
+        "status": "established"
+      }
+    ],
+    "chapters": [],
+    "seo": {
+      "youtube": {
+        "title": "Krakatoa: The Loudest Sound in History | Urdu Hindi Documentary",
+        "description": "The summer went by. The mountain went on smoking. And then came the afternoon of 26 August.\nKrakatoa documentary in Urdu / Hindi: real facts, sources below.\n\nIn August 1883 a volcano between Java and Sumatra exploded so loudly that people heard it thousands of kilometres away. This film follows the blast, the waves and the ash, and the new island that rose afterwards.\n\nگرمیاں گزرتی رہیں۔ پہاڑ دھواں دیتا رہا۔ اور پھر آئی چھبیس اگست کی دوپہر۔\nगर्मियाँ गुज़रती रहीं। पहाड़ धुआँ देता रहा। और फिर आई छब्बीस अगस्त की दोपहर।\n\nNarration: Urdu. Subtitles: English.\n\nHow far did that sound travel? Tell us in the comments.\nSubscribe to Bubu Noir for a new documentary every day.\n\nSources\n- NOAA: Day of the historic Krakatau eruption, 1883: https://www.ncei.noaa.gov/news/day-historic-krakatau-eruption-1883\n- Wikipedia: 1883 eruption of Krakatoa: https://en.wikipedia.org/wiki/1883_eruption_of_Krakatoa\n\n#Krakatoa #UrduDocumentary #Documentary #1883Eruption #LoudestSoundEver",
+        "tags": [
+          "Krakatoa",
+          "Krakatoa documentary",
+          "Krakatoa urdu",
+          "Krakatoa hindi",
+          "krakatoa eruption sound",
+          "krakatoa eruption",
+          "krakatoa volcano",
+          "krakatoa eruption 1883",
+          "krakatoa volcano sound",
+          "krakatoa 1883",
+          "krakatoa volcano eruption",
+          "krakatoa documentary film",
+          "krakatoa documentary 1883",
+          "anak krakatoa documentary",
+          "krakatoa eruption hindi",
+          "1883 eruption",
+          "loudest sound ever",
+          "volcano documentary",
+          "Anak Krakatau",
+          "tsunami history"
+        ],
+        "schedule": {
+          "platform": "youtube",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "youtube_shorts": {
+        "title": "Krakatoa: The Loudest Sound in History #Shorts",
+        "description": "The summer went by. The mountain went on smoking. And then came the afternoon of 26 August.\nKrakatoa documentary in Urdu / Hindi: real facts, sources below.\n\nHow far did that sound travel? Tell us in the comments.\n\nگرمیاں گزرتی رہیں۔ پہاڑ دھواں دیتا رہا۔ اور پھر آئی چھبیس اگست کی دوپہر۔\nगर्मियाँ गुज़रती रहीं। पहाड़ धुआँ देता रहा। और फिर आई छब्बीस अगस्त की दोपहर।\n\nNarration: Urdu. Subtitles: English.\nSubscribe to Bubu Noir for a new documentary every day.\n\nSources\n- NOAA: Day of the historic Krakatau eruption, 1883: https://www.ncei.noaa.gov/news/day-historic-krakatau-eruption-1883\n- Wikipedia: 1883 eruption of Krakatoa: https://en.wikipedia.org/wiki/1883_eruption_of_Krakatoa\n\n#Shorts #Krakatoa #UrduDocumentary #1883Eruption",
+        "tags": [
+          "Krakatoa",
+          "Krakatoa documentary",
+          "Krakatoa urdu",
+          "Krakatoa hindi",
+          "krakatoa eruption sound",
+          "krakatoa eruption",
+          "krakatoa volcano",
+          "krakatoa eruption 1883",
+          "krakatoa volcano sound",
+          "krakatoa 1883",
+          "krakatoa volcano eruption",
+          "krakatoa documentary film",
+          "krakatoa documentary 1883",
+          "anak krakatoa documentary",
+          "krakatoa eruption hindi",
+          "1883 eruption",
+          "loudest sound ever",
+          "volcano documentary",
+          "Anak Krakatau",
+          "tsunami history"
+        ],
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "youtube_shorts",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "tiktok": {
+        "caption": "Krakatoa: Four Explosions | Part 3/6\n\nThe summer went by. The mountain went on smoking. And then came the afternoon of 26 August.\nKrakatoa documentary in Urdu / Hindi.\n\nHow far did that sound travel? Tell us in the comments.\nFollow so you do not miss Part 4: The Giant Waves.\n\n#Krakatoa #documentary #urdu #1883Eruption #LoudestSoundEver",
+        "min_spacing_hours": 1.5,
+        "daily_target": 8,
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "tiktok",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "instagram": {
+        "caption": "Krakatoa: Four Explosions | Part 3/6\n\nThe summer went by. The mountain went on smoking. And then came the afternoon of 26 August.\nKrakatoa documentary in Urdu / Hindi.\n\nHow far did that sound travel? Tell us in the comments.\nFollow so you do not miss Part 4: The Giant Waves.\n\n#Krakatoa #documentary #urdu #1883Eruption #LoudestSoundEver",
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "instagram",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "facebook": {
+        "title": "Krakatoa: The Loudest Sound in History | Part 3/6",
+        "caption": "The summer went by. The mountain went on smoking. And then came the afternoon of 26 August.\nKrakatoa documentary in Urdu / Hindi: real facts, sources below.\n\nIn August 1883 a volcano between Java and Sumatra exploded so loudly that people heard it thousands of kilometres away. This film follows the blast, the waves and the ash, and the new island that rose afterwards.\n\nHow far did that sound travel? Tell us in the comments.\n\nگرمیاں گزرتی رہیں۔ پہاڑ دھواں دیتا رہا۔ اور پھر آئی چھبیس اگست کی دوپہر۔\nगर्मियाँ गुज़रती रहीं। पहाड़ धुआँ देता रहा। और फिर आई छब्बीस अगस्त की दोपहर।\n\nNarration: Urdu. Subtitles: English.\n\nSources\n- NOAA: Day of the historic Krakatau eruption, 1883: https://www.ncei.noaa.gov/news/day-historic-krakatau-eruption-1883\n- Wikipedia: 1883 eruption of Krakatoa: https://en.wikipedia.org/wiki/1883_eruption_of_Krakatoa\n\n#Krakatoa #documentary #urdu #1883Eruption",
+        "aspect_ratio": "16:9 / 9:16",
+        "schedule": {
+          "platform": "facebook",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "subject": "Krakatoa",
+      "searches": [
+        "krakatoa eruption sound",
+        "krakatoa eruption",
+        "krakatoa volcano",
+        "krakatoa eruption 1883",
+        "krakatoa volcano sound",
+        "krakatoa 1883",
+        "krakatoa volcano eruption",
+        "krakatoa documentary",
+        "krakatoa documentary film",
+        "krakatoa documentary 1883",
+        "anak krakatoa documentary",
+        "krakatoa eruption hindi"
+      ],
+      "checks": [
+        {
+          "name": "The subject is in the title",
+          "passed": true
+        },
+        {
+          "name": "The title fits (100 characters)",
+          "passed": true
+        },
+        {
+          "name": "The subject is in the first two lines",
+          "passed": true
+        },
+        {
+          "name": "8 or more search tags, within 500 characters",
+          "passed": true
+        },
+        {
+          "name": "3 to 5 hashtags on YouTube",
+          "passed": true
+        },
+        {
+          "name": "5 or fewer hashtags on TikTok and Instagram",
+          "passed": true
+        },
+        {
+          "name": "The subject is in the first words on TikTok and Instagram",
+          "passed": true
+        },
+        {
+          "name": "A question invites comments",
+          "passed": true
+        },
+        {
+          "name": "Sources are linked",
+          "passed": true
+        }
+      ]
+    },
+    "qc_passed": true,
+    "qc": {
+      "qc_passed": true,
+      "native_resolution": "1080x1920",
+      "output_resolution": "1080x1920",
+      "duration_seconds": 39.92,
+      "render_engine": "blender_3d",
+      "is_main_production": false,
+      "cinematic_3d_verified": true,
+      "data_graphics_present": false,
+      "checks": [
+        {
+          "name": "mp4_exists",
+          "passed": true,
+          "detail": "MP4 exists: /tmp/docv2/out/part-03/part-03.mp4",
+          "severity": "error"
+        },
+        {
+          "name": "file_size_max_100mb",
+          "passed": true,
+          "detail": "Size 13.12 MB; maximum 100 MB.",
+          "severity": "error"
+        },
+        {
+          "name": "duration_part_15_to_60_sec",
+          "passed": true,
+          "detail": "Detected 39.92s; required 15-60s.",
+          "severity": "error"
+        },
+        {
+          "name": "resolution",
+          "passed": true,
+          "detail": "Detected 1080x1920; required 1080x1920.",
+          "severity": "error"
+        },
+        {
+          "name": "fps_24",
+          "passed": true,
+          "detail": "Detected 24.00 FPS.",
+          "severity": "error"
+        },
+        {
+          "name": "audio_stream",
+          "passed": true,
+          "detail": "Audio stream present.",
+          "severity": "error"
+        },
+        {
+          "name": "narration_present",
+          "passed": true,
+          "detail": "Urdu narration present.",
+          "severity": "error"
+        },
+        {
+          "name": "background_music_present",
+          "passed": true,
+          "detail": "Background score present.",
+          "severity": "error"
+        },
+        {
+          "name": "thumbnail_present",
+          "passed": true,
+          "detail": "Thumbnail verified.",
+          "severity": "error"
+        },
+        {
+          "name": "subtitle_ur_vtt",
+          "passed": true,
+          "detail": "Present.",
+          "severity": "error"
+        },
+        {
+          "name": "credible_sources",
+          "passed": true,
+          "detail": "2 source URLs supplied; 1 from trusted domains. Requires 1+ sources, and 1 trusted for main films.",
+          "severity": "error"
+        },
+        {
+          "name": "seo_metadata",
+          "passed": true,
+          "detail": "YouTube SEO present.",
+          "severity": "error"
+        },
+        {
+          "name": "category_set",
+          "passed": true,
+          "detail": "Category: Hidden World & Geography",
+          "severity": "error"
+        },
+        {
+          "name": "no_duplicate_production_id",
+          "passed": true,
+          "detail": "Production ID unique.",
+          "severity": "error"
+        },
+        {
+          "name": "cinematic_3d_verified",
+          "passed": true,
+          "detail": "Renderer=blender_3d; Blender shots=1/1; explicit verification=True.",
+          "severity": "error"
+        },
+        {
+          "name": "data_graphics_present",
+          "passed": true,
+          "detail": "Main documentary data graphics not verified.",
+          "severity": "error"
+        },
+        {
+          "name": "no_corrupted_frames",
+          "passed": true,
+          "detail": "958 of 958 frames decode cleanly",
+          "severity": "error"
+        },
+        {
+          "name": "no_black_screens",
+          "passed": true,
+          "detail": "No black screen of half a second or more",
+          "severity": "error"
+        },
+        {
+          "name": "animation_and_movement",
+          "passed": true,
+          "detail": "Picture never stands still for 2.5s",
+          "severity": "error"
+        },
+        {
+          "name": "visual_variety",
+          "passed": true,
+          "detail": "12 clearly different pictures",
+          "severity": "error"
+        },
+        {
+          "name": "audio_video_sync",
+          "passed": true,
+          "detail": "Sound and picture lengths differ by 0.00s",
+          "severity": "error"
+        },
+        {
+          "name": "no_silent_gaps",
+          "passed": true,
+          "detail": "No silent gaps",
+          "severity": "error"
+        },
+        {
+          "name": "loudness",
+          "passed": true,
+          "detail": "-11.0 LUFS",
+          "severity": "error"
+        },
+        {
+          "name": "caption_sync",
+          "passed": true,
+          "detail": "17 captions, 0 without speech, 0.0% of speech uncaptioned",
+          "severity": "error"
+        },
+        {
+          "name": "narration_clarity",
+          "passed": true,
+          "detail": "Checked on the whole documentary",
+          "severity": "error"
+        }
+      ],
+      "blocking_failure_count": 0
+    },
+    "script_origin": "curated",
+    "series_topic_id": null,
+    "episode_id": null,
+    "part_number": null,
+    "total_parts": null,
+    "is_test_only": false,
+    "status": "ready_for_review",
+    "locked": false,
+    "publishing_enabled": false,
+    "publishing_triggered": false,
+    "submitted_at": "2026-12-26T15:25:42.448144+00:00",
+    "decision_history": []
+  },
+  {
+    "production_id": "doc2-20261226-hidden-world-711a4be7-part-04",
+    "main_production_id": "doc2-20261226-hidden-world-711a4be7",
+    "pack_id": "krakatoa-loudest-sound",
+    "mode": "clip",
+    "title": "Krakatoa: The Loudest Sound in History | Part 4/6",
+    "part": 4,
+    "parts": 6,
+    "on_screen_language": "English",
+    "summary": "In August 1883 a volcano between Java and Sumatra exploded so loudly that people heard it thousands of kilometres away. This film follows the blast, the waves and the ash, and the new island that rose afterwards.",
+    "language": "Urdu",
+    "category": "Hidden World & Geography",
+    "category_slug": "hidden-world-geography",
+    "duration_seconds": 33.46,
+    "size_mb": 14.1,
+    "output_resolution": "1080x1920",
+    "native_resolution": "1080x1920",
+    "fps": 24,
+    "render_engine": "blender_3d",
+    "render_evidence": {
+      "software": "Blender 5.0.1",
+      "frames": 803,
+      "machine_minutes": 1013
+    },
+    "video_path": "data/doc_v2/runs/doc2-20261226-hidden-world-711a4be7/part-04.mp4",
+    "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-711a4be7/part-04.mp4",
+    "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-711a4be7/part-04.jpg",
+    "subtitle_urls": {
+      "en_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261226-hidden-world-711a4be7/part-04_subtitles_en.vtt",
+      "ur_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261226-hidden-world-711a4be7/part-04_subtitles_ur.vtt",
+      "hi_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261226-hidden-world-711a4be7/part-04_subtitles_hi.vtt",
+      "ur_srt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261226-hidden-world-711a4be7/part-04_subtitles_ur.srt"
+    },
+    "audio": {
+      "engine": "edge-tts ur-PK-AsadNeural, edge-tts ur-PK-UzmaNeural",
+      "voice_narrated": true
+    },
+    "sources": [
+      {
+        "id": "noaa",
+        "title": "NOAA: Day of the historic Krakatau eruption, 1883",
+        "url": "https://www.ncei.noaa.gov/news/day-historic-krakatau-eruption-1883"
+      },
+      {
+        "id": "wiki",
+        "title": "Wikipedia: 1883 eruption of Krakatoa",
+        "url": "https://en.wikipedia.org/wiki/1883_eruption_of_Krakatoa"
+      }
+    ],
+    "facts": [
+      {
+        "claim": "The great eruption took place on 26 and 27 August 1883",
+        "sources": [
+          "noaa",
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The northern two-thirds of the island collapsed beneath the sea",
+        "sources": [
+          "noaa"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "About 36,000 people died, most of them in tsunamis",
+        "sources": [
+          "noaa",
+          "wiki"
+        ],
+        "status": "estimate"
+      },
+      {
+        "claim": "The final explosion was heard about 4,600 to 4,800 km away",
+        "sources": [
+          "noaa",
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "Pressure waves were recorded on instruments around the world",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "Ash rose about 80 km and brought darkness for two and a half days",
+        "sources": [
+          "noaa"
+        ],
+        "status": "estimate"
+      },
+      {
+        "claim": "Temperatures fell by up to about half a degree in the following year",
+        "sources": [
+          "noaa",
+          "wiki"
+        ],
+        "status": "estimate"
+      },
+      {
+        "claim": "Anak Krakatau grew inside the old caldera from the 1920s",
+        "sources": [
+          "noaa"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "A collapse of Anak Krakatau on 22 December 2018 caused a tsunami that killed at least 437 people",
+        "sources": [
+          "noaa"
+        ],
+        "status": "established"
+      }
+    ],
+    "chapters": [],
+    "seo": {
+      "youtube": {
+        "title": "Krakatoa: The Loudest Sound in History | Urdu Hindi Documentary",
+        "description": "But the real disaster was still to come.\nKrakatoa documentary in Urdu / Hindi: real facts, sources below.\n\nIn August 1883 a volcano between Java and Sumatra exploded so loudly that people heard it thousands of kilometres away. This film follows the blast, the waves and the ash, and the new island that rose afterwards.\n\nلیکن اصل تباہی ابھی باقی تھی۔\nलेकिन असल तबाही अभी बाक़ी थी।\n\nNarration: Urdu. Subtitles: English.\n\nWhere could anyone run? Tell us in the comments.\nSubscribe to Bubu Noir for a new documentary every day.\n\nSources\n- NOAA: Day of the historic Krakatau eruption, 1883: https://www.ncei.noaa.gov/news/day-historic-krakatau-eruption-1883\n- Wikipedia: 1883 eruption of Krakatoa: https://en.wikipedia.org/wiki/1883_eruption_of_Krakatoa\n\n#Krakatoa #UrduDocumentary #Documentary #1883Eruption #LoudestSoundEver",
+        "tags": [
+          "Krakatoa",
+          "Krakatoa documentary",
+          "Krakatoa urdu",
+          "Krakatoa hindi",
+          "krakatoa eruption sound",
+          "krakatoa eruption",
+          "krakatoa volcano",
+          "krakatoa eruption 1883",
+          "krakatoa volcano sound",
+          "krakatoa 1883",
+          "krakatoa volcano eruption",
+          "krakatoa documentary film",
+          "krakatoa documentary 1883",
+          "anak krakatoa documentary",
+          "krakatoa eruption hindi",
+          "1883 eruption",
+          "loudest sound ever",
+          "volcano documentary",
+          "Anak Krakatau",
+          "tsunami history"
+        ],
+        "schedule": {
+          "platform": "youtube",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "youtube_shorts": {
+        "title": "Krakatoa: The Loudest Sound in History #Shorts",
+        "description": "But the real disaster was still to come.\nKrakatoa documentary in Urdu / Hindi: real facts, sources below.\n\nWhere could anyone run? Tell us in the comments.\n\nلیکن اصل تباہی ابھی باقی تھی۔\nलेकिन असल तबाही अभी बाक़ी थी।\n\nNarration: Urdu. Subtitles: English.\nSubscribe to Bubu Noir for a new documentary every day.\n\nSources\n- NOAA: Day of the historic Krakatau eruption, 1883: https://www.ncei.noaa.gov/news/day-historic-krakatau-eruption-1883\n- Wikipedia: 1883 eruption of Krakatoa: https://en.wikipedia.org/wiki/1883_eruption_of_Krakatoa\n\n#Shorts #Krakatoa #UrduDocumentary #1883Eruption",
+        "tags": [
+          "Krakatoa",
+          "Krakatoa documentary",
+          "Krakatoa urdu",
+          "Krakatoa hindi",
+          "krakatoa eruption sound",
+          "krakatoa eruption",
+          "krakatoa volcano",
+          "krakatoa eruption 1883",
+          "krakatoa volcano sound",
+          "krakatoa 1883",
+          "krakatoa volcano eruption",
+          "krakatoa documentary film",
+          "krakatoa documentary 1883",
+          "anak krakatoa documentary",
+          "krakatoa eruption hindi",
+          "1883 eruption",
+          "loudest sound ever",
+          "volcano documentary",
+          "Anak Krakatau",
+          "tsunami history"
+        ],
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "youtube_shorts",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "tiktok": {
+        "caption": "Krakatoa: The Giant Waves | Part 4/6\n\nBut the real disaster was still to come.\nKrakatoa documentary in Urdu / Hindi.\n\nWhere could anyone run? Tell us in the comments.\nFollow so you do not miss Part 5: The Sky Changes Colour.\n\n#Krakatoa #documentary #urdu #1883Eruption #LoudestSoundEver",
+        "min_spacing_hours": 1.5,
+        "daily_target": 8,
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "tiktok",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "instagram": {
+        "caption": "Krakatoa: The Giant Waves | Part 4/6\n\nBut the real disaster was still to come.\nKrakatoa documentary in Urdu / Hindi.\n\nWhere could anyone run? Tell us in the comments.\nFollow so you do not miss Part 5: The Sky Changes Colour.\n\n#Krakatoa #documentary #urdu #1883Eruption #LoudestSoundEver",
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "instagram",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "facebook": {
+        "title": "Krakatoa: The Loudest Sound in History | Part 4/6",
+        "caption": "But the real disaster was still to come.\nKrakatoa documentary in Urdu / Hindi: real facts, sources below.\n\nIn August 1883 a volcano between Java and Sumatra exploded so loudly that people heard it thousands of kilometres away. This film follows the blast, the waves and the ash, and the new island that rose afterwards.\n\nWhere could anyone run? Tell us in the comments.\n\nلیکن اصل تباہی ابھی باقی تھی۔\nलेकिन असल तबाही अभी बाक़ी थी।\n\nNarration: Urdu. Subtitles: English.\n\nSources\n- NOAA: Day of the historic Krakatau eruption, 1883: https://www.ncei.noaa.gov/news/day-historic-krakatau-eruption-1883\n- Wikipedia: 1883 eruption of Krakatoa: https://en.wikipedia.org/wiki/1883_eruption_of_Krakatoa\n\n#Krakatoa #documentary #urdu #1883Eruption",
+        "aspect_ratio": "16:9 / 9:16",
+        "schedule": {
+          "platform": "facebook",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "subject": "Krakatoa",
+      "searches": [
+        "krakatoa eruption sound",
+        "krakatoa eruption",
+        "krakatoa volcano",
+        "krakatoa eruption 1883",
+        "krakatoa volcano sound",
+        "krakatoa 1883",
+        "krakatoa volcano eruption",
+        "krakatoa documentary",
+        "krakatoa documentary film",
+        "krakatoa documentary 1883",
+        "anak krakatoa documentary",
+        "krakatoa eruption hindi"
+      ],
+      "checks": [
+        {
+          "name": "The subject is in the title",
+          "passed": true
+        },
+        {
+          "name": "The title fits (100 characters)",
+          "passed": true
+        },
+        {
+          "name": "The subject is in the first two lines",
+          "passed": true
+        },
+        {
+          "name": "8 or more search tags, within 500 characters",
+          "passed": true
+        },
+        {
+          "name": "3 to 5 hashtags on YouTube",
+          "passed": true
+        },
+        {
+          "name": "5 or fewer hashtags on TikTok and Instagram",
+          "passed": true
+        },
+        {
+          "name": "The subject is in the first words on TikTok and Instagram",
+          "passed": true
+        },
+        {
+          "name": "A question invites comments",
+          "passed": true
+        },
+        {
+          "name": "Sources are linked",
+          "passed": true
+        }
+      ]
+    },
+    "qc_passed": true,
+    "qc": {
+      "qc_passed": true,
+      "native_resolution": "1080x1920",
+      "output_resolution": "1080x1920",
+      "duration_seconds": 33.46,
+      "render_engine": "blender_3d",
+      "is_main_production": false,
+      "cinematic_3d_verified": true,
+      "data_graphics_present": false,
+      "checks": [
+        {
+          "name": "mp4_exists",
+          "passed": true,
+          "detail": "MP4 exists: /tmp/docv2/out/part-04/part-04.mp4",
+          "severity": "error"
+        },
+        {
+          "name": "file_size_max_100mb",
+          "passed": true,
+          "detail": "Size 14.10 MB; maximum 100 MB.",
+          "severity": "error"
+        },
+        {
+          "name": "duration_part_15_to_60_sec",
+          "passed": true,
+          "detail": "Detected 33.46s; required 15-60s.",
+          "severity": "error"
+        },
+        {
+          "name": "resolution",
+          "passed": true,
+          "detail": "Detected 1080x1920; required 1080x1920.",
+          "severity": "error"
+        },
+        {
+          "name": "fps_24",
+          "passed": true,
+          "detail": "Detected 24.00 FPS.",
+          "severity": "error"
+        },
+        {
+          "name": "audio_stream",
+          "passed": true,
+          "detail": "Audio stream present.",
+          "severity": "error"
+        },
+        {
+          "name": "narration_present",
+          "passed": true,
+          "detail": "Urdu narration present.",
+          "severity": "error"
+        },
+        {
+          "name": "background_music_present",
+          "passed": true,
+          "detail": "Background score present.",
+          "severity": "error"
+        },
+        {
+          "name": "thumbnail_present",
+          "passed": true,
+          "detail": "Thumbnail verified.",
+          "severity": "error"
+        },
+        {
+          "name": "subtitle_ur_vtt",
+          "passed": true,
+          "detail": "Present.",
+          "severity": "error"
+        },
+        {
+          "name": "credible_sources",
+          "passed": true,
+          "detail": "2 source URLs supplied; 1 from trusted domains. Requires 1+ sources, and 1 trusted for main films.",
+          "severity": "error"
+        },
+        {
+          "name": "seo_metadata",
+          "passed": true,
+          "detail": "YouTube SEO present.",
+          "severity": "error"
+        },
+        {
+          "name": "category_set",
+          "passed": true,
+          "detail": "Category: Hidden World & Geography",
+          "severity": "error"
+        },
+        {
+          "name": "no_duplicate_production_id",
+          "passed": true,
+          "detail": "Production ID unique.",
+          "severity": "error"
+        },
+        {
+          "name": "cinematic_3d_verified",
+          "passed": true,
+          "detail": "Renderer=blender_3d; Blender shots=1/1; explicit verification=True.",
+          "severity": "error"
+        },
+        {
+          "name": "data_graphics_present",
+          "passed": true,
+          "detail": "Main documentary data graphics not verified.",
+          "severity": "error"
+        },
+        {
+          "name": "no_corrupted_frames",
+          "passed": true,
+          "detail": "803 of 803 frames decode cleanly",
+          "severity": "error"
+        },
+        {
+          "name": "no_black_screens",
+          "passed": true,
+          "detail": "No black screen of half a second or more",
+          "severity": "error"
+        },
+        {
+          "name": "animation_and_movement",
+          "passed": true,
+          "detail": "Picture never stands still for 2.5s",
+          "severity": "error"
+        },
+        {
+          "name": "visual_variety",
+          "passed": true,
+          "detail": "5 clearly different pictures",
+          "severity": "error"
+        },
+        {
+          "name": "audio_video_sync",
+          "passed": true,
+          "detail": "Sound and picture lengths differ by 0.00s",
+          "severity": "error"
+        },
+        {
+          "name": "no_silent_gaps",
+          "passed": true,
+          "detail": "No silent gaps",
+          "severity": "error"
+        },
+        {
+          "name": "loudness",
+          "passed": true,
+          "detail": "-10.7 LUFS",
+          "severity": "error"
+        },
+        {
+          "name": "caption_sync",
+          "passed": true,
+          "detail": "15 captions, 0 without speech, 0.0% of speech uncaptioned",
+          "severity": "error"
+        },
+        {
+          "name": "narration_clarity",
+          "passed": true,
+          "detail": "Checked on the whole documentary",
+          "severity": "error"
+        }
+      ],
+      "blocking_failure_count": 0
+    },
+    "script_origin": "curated",
+    "series_topic_id": null,
+    "episode_id": null,
+    "part_number": null,
+    "total_parts": null,
+    "is_test_only": false,
+    "status": "ready_for_review",
+    "locked": false,
+    "publishing_enabled": false,
+    "publishing_triggered": false,
+    "submitted_at": "2026-12-26T15:25:42.456799+00:00",
+    "decision_history": []
+  },
+  {
+    "production_id": "doc2-20261226-hidden-world-711a4be7-part-05",
+    "main_production_id": "doc2-20261226-hidden-world-711a4be7",
+    "pack_id": "krakatoa-loudest-sound",
+    "mode": "clip",
+    "title": "Krakatoa: The Loudest Sound in History | Part 5/6",
+    "part": 5,
+    "parts": 6,
+    "on_screen_language": "English",
+    "summary": "In August 1883 a volcano between Java and Sumatra exploded so loudly that people heard it thousands of kilometres away. This film follows the blast, the waves and the ash, and the new island that rose afterwards.",
+    "language": "Urdu",
+    "category": "Hidden World & Geography",
+    "category_slug": "hidden-world-geography",
+    "duration_seconds": 40.75,
+    "size_mb": 12.5,
+    "output_resolution": "1080x1920",
+    "native_resolution": "1080x1920",
+    "fps": 24,
+    "render_engine": "blender_3d",
+    "render_evidence": {
+      "software": "Blender 5.0.1",
+      "frames": 978,
+      "machine_minutes": 1013
+    },
+    "video_path": "data/doc_v2/runs/doc2-20261226-hidden-world-711a4be7/part-05.mp4",
+    "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-711a4be7/part-05.mp4",
+    "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-711a4be7/part-05.jpg",
+    "subtitle_urls": {
+      "en_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261226-hidden-world-711a4be7/part-05_subtitles_en.vtt",
+      "ur_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261226-hidden-world-711a4be7/part-05_subtitles_ur.vtt",
+      "hi_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261226-hidden-world-711a4be7/part-05_subtitles_hi.vtt",
+      "ur_srt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261226-hidden-world-711a4be7/part-05_subtitles_ur.srt"
+    },
+    "audio": {
+      "engine": "edge-tts ur-PK-AsadNeural, edge-tts ur-PK-UzmaNeural",
+      "voice_narrated": true
+    },
+    "sources": [
+      {
+        "id": "noaa",
+        "title": "NOAA: Day of the historic Krakatau eruption, 1883",
+        "url": "https://www.ncei.noaa.gov/news/day-historic-krakatau-eruption-1883"
+      },
+      {
+        "id": "wiki",
+        "title": "Wikipedia: 1883 eruption of Krakatoa",
+        "url": "https://en.wikipedia.org/wiki/1883_eruption_of_Krakatoa"
+      }
+    ],
+    "facts": [
+      {
+        "claim": "The great eruption took place on 26 and 27 August 1883",
+        "sources": [
+          "noaa",
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The northern two-thirds of the island collapsed beneath the sea",
+        "sources": [
+          "noaa"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "About 36,000 people died, most of them in tsunamis",
+        "sources": [
+          "noaa",
+          "wiki"
+        ],
+        "status": "estimate"
+      },
+      {
+        "claim": "The final explosion was heard about 4,600 to 4,800 km away",
+        "sources": [
+          "noaa",
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "Pressure waves were recorded on instruments around the world",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "Ash rose about 80 km and brought darkness for two and a half days",
+        "sources": [
+          "noaa"
+        ],
+        "status": "estimate"
+      },
+      {
+        "claim": "Temperatures fell by up to about half a degree in the following year",
+        "sources": [
+          "noaa",
+          "wiki"
+        ],
+        "status": "estimate"
+      },
+      {
+        "claim": "Anak Krakatau grew inside the old caldera from the 1920s",
+        "sources": [
+          "noaa"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "A collapse of Anak Krakatau on 22 December 2018 caused a tsunami that killed at least 437 people",
+        "sources": [
+          "noaa"
+        ],
+        "status": "established"
+      }
+    ],
+    "chapters": [],
+    "seo": {
+      "youtube": {
+        "title": "Krakatoa: The Loudest Sound in History | Urdu Hindi Documentary",
+        "description": "The fire died. The sea grew calm. But Krakatoa was not done with the world.\nKrakatoa documentary in Urdu / Hindi: real facts, sources below.\n\nIn August 1883 a volcano between Java and Sumatra exploded so loudly that people heard it thousands of kilometres away. This film follows the blast, the waves and the ash, and the new island that rose afterwards.\n\nآگ بجھ گئی۔ سمندر تھم گیا۔ لیکن Krakatoa نے ابھی دنیا کو چھوڑا نہیں تھا۔\nआग बुझ गई। समुद्र थम गया। लेकिन क्राकाटोआ ने अभी दुनिया को छोड़ा नहीं था।\n\nNarration: Urdu. Subtitles: English.\n\nWhere was the fire? Tell us in the comments.\nSubscribe to Bubu Noir for a new documentary every day.\n\nSources\n- NOAA: Day of the historic Krakatau eruption, 1883: https://www.ncei.noaa.gov/news/day-historic-krakatau-eruption-1883\n- Wikipedia: 1883 eruption of Krakatoa: https://en.wikipedia.org/wiki/1883_eruption_of_Krakatoa\n\n#Krakatoa #UrduDocumentary #Documentary #1883Eruption #LoudestSoundEver",
+        "tags": [
+          "Krakatoa",
+          "Krakatoa documentary",
+          "Krakatoa urdu",
+          "Krakatoa hindi",
+          "krakatoa eruption sound",
+          "krakatoa eruption",
+          "krakatoa volcano",
+          "krakatoa eruption 1883",
+          "krakatoa volcano sound",
+          "krakatoa 1883",
+          "krakatoa volcano eruption",
+          "krakatoa documentary film",
+          "krakatoa documentary 1883",
+          "anak krakatoa documentary",
+          "krakatoa eruption hindi",
+          "1883 eruption",
+          "loudest sound ever",
+          "volcano documentary",
+          "Anak Krakatau",
+          "tsunami history"
+        ],
+        "schedule": {
+          "platform": "youtube",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "youtube_shorts": {
+        "title": "Krakatoa: The Loudest Sound in History #Shorts",
+        "description": "The fire died. The sea grew calm. But Krakatoa was not done with the world.\nKrakatoa documentary in Urdu / Hindi: real facts, sources below.\n\nWhere was the fire? Tell us in the comments.\n\nآگ بجھ گئی۔ سمندر تھم گیا۔ لیکن Krakatoa نے ابھی دنیا کو چھوڑا نہیں تھا۔\nआग बुझ गई। समुद्र थम गया। लेकिन क्राकाटोआ ने अभी दुनिया को छोड़ा नहीं था।\n\nNarration: Urdu. Subtitles: English.\nSubscribe to Bubu Noir for a new documentary every day.\n\nSources\n- NOAA: Day of the historic Krakatau eruption, 1883: https://www.ncei.noaa.gov/news/day-historic-krakatau-eruption-1883\n- Wikipedia: 1883 eruption of Krakatoa: https://en.wikipedia.org/wiki/1883_eruption_of_Krakatoa\n\n#Shorts #Krakatoa #UrduDocumentary #1883Eruption",
+        "tags": [
+          "Krakatoa",
+          "Krakatoa documentary",
+          "Krakatoa urdu",
+          "Krakatoa hindi",
+          "krakatoa eruption sound",
+          "krakatoa eruption",
+          "krakatoa volcano",
+          "krakatoa eruption 1883",
+          "krakatoa volcano sound",
+          "krakatoa 1883",
+          "krakatoa volcano eruption",
+          "krakatoa documentary film",
+          "krakatoa documentary 1883",
+          "anak krakatoa documentary",
+          "krakatoa eruption hindi",
+          "1883 eruption",
+          "loudest sound ever",
+          "volcano documentary",
+          "Anak Krakatau",
+          "tsunami history"
+        ],
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "youtube_shorts",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "tiktok": {
+        "caption": "Krakatoa: The Sky Changes Colour | Part 5/6\n\nThe fire died. The sea grew calm. But Krakatoa was not done with the world.\nKrakatoa documentary in Urdu / Hindi.\n\nWhere was the fire? Tell us in the comments.\nFollow so you do not miss Part 6: The Child of Krakatoa.\n\n#Krakatoa #documentary #urdu #1883Eruption #LoudestSoundEver",
+        "min_spacing_hours": 1.5,
+        "daily_target": 8,
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "tiktok",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "instagram": {
+        "caption": "Krakatoa: The Sky Changes Colour | Part 5/6\n\nThe fire died. The sea grew calm. But Krakatoa was not done with the world.\nKrakatoa documentary in Urdu / Hindi.\n\nWhere was the fire? Tell us in the comments.\nFollow so you do not miss Part 6: The Child of Krakatoa.\n\n#Krakatoa #documentary #urdu #1883Eruption #LoudestSoundEver",
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "instagram",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "facebook": {
+        "title": "Krakatoa: The Loudest Sound in History | Part 5/6",
+        "caption": "The fire died. The sea grew calm. But Krakatoa was not done with the world.\nKrakatoa documentary in Urdu / Hindi: real facts, sources below.\n\nIn August 1883 a volcano between Java and Sumatra exploded so loudly that people heard it thousands of kilometres away. This film follows the blast, the waves and the ash, and the new island that rose afterwards.\n\nWhere was the fire? Tell us in the comments.\n\nآگ بجھ گئی۔ سمندر تھم گیا۔ لیکن Krakatoa نے ابھی دنیا کو چھوڑا نہیں تھا۔\nआग बुझ गई। समुद्र थम गया। लेकिन क्राकाटोआ ने अभी दुनिया को छोड़ा नहीं था।\n\nNarration: Urdu. Subtitles: English.\n\nSources\n- NOAA: Day of the historic Krakatau eruption, 1883: https://www.ncei.noaa.gov/news/day-historic-krakatau-eruption-1883\n- Wikipedia: 1883 eruption of Krakatoa: https://en.wikipedia.org/wiki/1883_eruption_of_Krakatoa\n\n#Krakatoa #documentary #urdu #1883Eruption",
+        "aspect_ratio": "16:9 / 9:16",
+        "schedule": {
+          "platform": "facebook",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "subject": "Krakatoa",
+      "searches": [
+        "krakatoa eruption sound",
+        "krakatoa eruption",
+        "krakatoa volcano",
+        "krakatoa eruption 1883",
+        "krakatoa volcano sound",
+        "krakatoa 1883",
+        "krakatoa volcano eruption",
+        "krakatoa documentary",
+        "krakatoa documentary film",
+        "krakatoa documentary 1883",
+        "anak krakatoa documentary",
+        "krakatoa eruption hindi"
+      ],
+      "checks": [
+        {
+          "name": "The subject is in the title",
+          "passed": true
+        },
+        {
+          "name": "The title fits (100 characters)",
+          "passed": true
+        },
+        {
+          "name": "The subject is in the first two lines",
+          "passed": true
+        },
+        {
+          "name": "8 or more search tags, within 500 characters",
+          "passed": true
+        },
+        {
+          "name": "3 to 5 hashtags on YouTube",
+          "passed": true
+        },
+        {
+          "name": "5 or fewer hashtags on TikTok and Instagram",
+          "passed": true
+        },
+        {
+          "name": "The subject is in the first words on TikTok and Instagram",
+          "passed": true
+        },
+        {
+          "name": "A question invites comments",
+          "passed": true
+        },
+        {
+          "name": "Sources are linked",
+          "passed": true
+        }
+      ]
+    },
+    "qc_passed": true,
+    "qc": {
+      "qc_passed": true,
+      "native_resolution": "1080x1920",
+      "output_resolution": "1080x1920",
+      "duration_seconds": 40.75,
+      "render_engine": "blender_3d",
+      "is_main_production": false,
+      "cinematic_3d_verified": true,
+      "data_graphics_present": false,
+      "checks": [
+        {
+          "name": "mp4_exists",
+          "passed": true,
+          "detail": "MP4 exists: /tmp/docv2/out/part-05/part-05.mp4",
+          "severity": "error"
+        },
+        {
+          "name": "file_size_max_100mb",
+          "passed": true,
+          "detail": "Size 12.50 MB; maximum 100 MB.",
+          "severity": "error"
+        },
+        {
+          "name": "duration_part_15_to_60_sec",
+          "passed": true,
+          "detail": "Detected 40.75s; required 15-60s.",
+          "severity": "error"
+        },
+        {
+          "name": "resolution",
+          "passed": true,
+          "detail": "Detected 1080x1920; required 1080x1920.",
+          "severity": "error"
+        },
+        {
+          "name": "fps_24",
+          "passed": true,
+          "detail": "Detected 24.00 FPS.",
+          "severity": "error"
+        },
+        {
+          "name": "audio_stream",
+          "passed": true,
+          "detail": "Audio stream present.",
+          "severity": "error"
+        },
+        {
+          "name": "narration_present",
+          "passed": true,
+          "detail": "Urdu narration present.",
+          "severity": "error"
+        },
+        {
+          "name": "background_music_present",
+          "passed": true,
+          "detail": "Background score present.",
+          "severity": "error"
+        },
+        {
+          "name": "thumbnail_present",
+          "passed": true,
+          "detail": "Thumbnail verified.",
+          "severity": "error"
+        },
+        {
+          "name": "subtitle_ur_vtt",
+          "passed": true,
+          "detail": "Present.",
+          "severity": "error"
+        },
+        {
+          "name": "credible_sources",
+          "passed": true,
+          "detail": "2 source URLs supplied; 1 from trusted domains. Requires 1+ sources, and 1 trusted for main films.",
+          "severity": "error"
+        },
+        {
+          "name": "seo_metadata",
+          "passed": true,
+          "detail": "YouTube SEO present.",
+          "severity": "error"
+        },
+        {
+          "name": "category_set",
+          "passed": true,
+          "detail": "Category: Hidden World & Geography",
+          "severity": "error"
+        },
+        {
+          "name": "no_duplicate_production_id",
+          "passed": true,
+          "detail": "Production ID unique.",
+          "severity": "error"
+        },
+        {
+          "name": "cinematic_3d_verified",
+          "passed": true,
+          "detail": "Renderer=blender_3d; Blender shots=1/1; explicit verification=True.",
+          "severity": "error"
+        },
+        {
+          "name": "data_graphics_present",
+          "passed": true,
+          "detail": "Main documentary data graphics not verified.",
+          "severity": "error"
+        },
+        {
+          "name": "no_corrupted_frames",
+          "passed": true,
+          "detail": "978 of 978 frames decode cleanly",
+          "severity": "error"
+        },
+        {
+          "name": "no_black_screens",
+          "passed": true,
+          "detail": "No black screen of half a second or more",
+          "severity": "error"
+        },
+        {
+          "name": "animation_and_movement",
+          "passed": true,
+          "detail": "Picture never stands still for 2.5s",
+          "severity": "error"
+        },
+        {
+          "name": "visual_variety",
+          "passed": true,
+          "detail": "14 clearly different pictures",
+          "severity": "error"
+        },
+        {
+          "name": "audio_video_sync",
+          "passed": true,
+          "detail": "Sound and picture lengths differ by 0.00s",
+          "severity": "error"
+        },
+        {
+          "name": "no_silent_gaps",
+          "passed": true,
+          "detail": "No silent gaps",
+          "severity": "error"
+        },
+        {
+          "name": "loudness",
+          "passed": true,
+          "detail": "-10.8 LUFS",
+          "severity": "error"
+        },
+        {
+          "name": "caption_sync",
+          "passed": true,
+          "detail": "19 captions, 0 without speech, 0.0% of speech uncaptioned",
+          "severity": "error"
+        },
+        {
+          "name": "narration_clarity",
+          "passed": true,
+          "detail": "Checked on the whole documentary",
+          "severity": "error"
+        }
+      ],
+      "blocking_failure_count": 0
+    },
+    "script_origin": "curated",
+    "series_topic_id": null,
+    "episode_id": null,
+    "part_number": null,
+    "total_parts": null,
+    "is_test_only": false,
+    "status": "ready_for_review",
+    "locked": false,
+    "publishing_enabled": false,
+    "publishing_triggered": false,
+    "submitted_at": "2026-12-26T15:25:42.466279+00:00",
+    "decision_history": []
+  },
+  {
+    "production_id": "doc2-20261226-hidden-world-711a4be7-part-06",
+    "main_production_id": "doc2-20261226-hidden-world-711a4be7",
+    "pack_id": "krakatoa-loudest-sound",
+    "mode": "clip",
+    "title": "Krakatoa: The Loudest Sound in History | Part 6/6",
+    "part": 6,
+    "parts": 6,
+    "on_screen_language": "English",
+    "summary": "In August 1883 a volcano between Java and Sumatra exploded so loudly that people heard it thousands of kilometres away. This film follows the blast, the waves and the ash, and the new island that rose afterwards.",
+    "language": "Urdu",
+    "category": "Hidden World & Geography",
+    "category_slug": "hidden-world-geography",
+    "duration_seconds": 37.62,
+    "size_mb": 12.59,
+    "output_resolution": "1080x1920",
+    "native_resolution": "1080x1920",
+    "fps": 24,
+    "render_engine": "blender_3d",
+    "render_evidence": {
+      "software": "Blender 5.0.1",
+      "frames": 903,
+      "machine_minutes": 1013
+    },
+    "video_path": "data/doc_v2/runs/doc2-20261226-hidden-world-711a4be7/part-06.mp4",
+    "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-711a4be7/part-06.mp4",
+    "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-711a4be7/part-06.jpg",
+    "subtitle_urls": {
+      "en_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261226-hidden-world-711a4be7/part-06_subtitles_en.vtt",
+      "ur_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261226-hidden-world-711a4be7/part-06_subtitles_ur.vtt",
+      "hi_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261226-hidden-world-711a4be7/part-06_subtitles_hi.vtt",
+      "ur_srt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261226-hidden-world-711a4be7/part-06_subtitles_ur.srt"
+    },
+    "audio": {
+      "engine": "edge-tts ur-PK-AsadNeural, edge-tts ur-PK-UzmaNeural",
+      "voice_narrated": true
+    },
+    "sources": [
+      {
+        "id": "noaa",
+        "title": "NOAA: Day of the historic Krakatau eruption, 1883",
+        "url": "https://www.ncei.noaa.gov/news/day-historic-krakatau-eruption-1883"
+      },
+      {
+        "id": "wiki",
+        "title": "Wikipedia: 1883 eruption of Krakatoa",
+        "url": "https://en.wikipedia.org/wiki/1883_eruption_of_Krakatoa"
+      }
+    ],
+    "facts": [
+      {
+        "claim": "The great eruption took place on 26 and 27 August 1883",
+        "sources": [
+          "noaa",
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The northern two-thirds of the island collapsed beneath the sea",
+        "sources": [
+          "noaa"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "About 36,000 people died, most of them in tsunamis",
+        "sources": [
+          "noaa",
+          "wiki"
+        ],
+        "status": "estimate"
+      },
+      {
+        "claim": "The final explosion was heard about 4,600 to 4,800 km away",
+        "sources": [
+          "noaa",
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "Pressure waves were recorded on instruments around the world",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "Ash rose about 80 km and brought darkness for two and a half days",
+        "sources": [
+          "noaa"
+        ],
+        "status": "estimate"
+      },
+      {
+        "claim": "Temperatures fell by up to about half a degree in the following year",
+        "sources": [
+          "noaa",
+          "wiki"
+        ],
+        "status": "estimate"
+      },
+      {
+        "claim": "Anak Krakatau grew inside the old caldera from the 1920s",
+        "sources": [
+          "noaa"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "A collapse of Anak Krakatau on 22 December 2018 caused a tsunami that killed at least 437 people",
+        "sources": [
+          "noaa"
+        ],
+        "status": "established"
+      }
+    ],
+    "chapters": [],
+    "seo": {
+      "youtube": {
+        "title": "Krakatoa: The Loudest Sound in History | Urdu Hindi Documentary",
+        "description": "About forty years passed. Then, in that very place, something began to rise from under the water.\nKrakatoa documentary in Urdu / Hindi: real facts, sources below.\n\nIn August 1883 a volcano between Java and Sumatra exploded so loudly that people heard it thousands of kilometres away. This film follows the blast, the waves and the ash, and the new island that rose afterwards.\n\nتقریباً چالیس سال گزر گئے۔ پھر، ٹھیک اسی جگہ، پانی کے نیچے سے کچھ اوپر آنے لگا۔\nलगभग चालीस साल गुज़र गए। फिर, ठीक उसी जगह, पानी के नीचे से कुछ ऊपर आने लगा।\n\nNarration: Urdu. Subtitles: English.\n\nThe question is, will we listen this time? Tell us in the comments.\nSubscribe to Bubu Noir for a new documentary every day.\n\nSources\n- NOAA: Day of the historic Krakatau eruption, 1883: https://www.ncei.noaa.gov/news/day-historic-krakatau-eruption-1883\n- Wikipedia: 1883 eruption of Krakatoa: https://en.wikipedia.org/wiki/1883_eruption_of_Krakatoa\n\n#Krakatoa #UrduDocumentary #Documentary #1883Eruption #LoudestSoundEver",
+        "tags": [
+          "Krakatoa",
+          "Krakatoa documentary",
+          "Krakatoa urdu",
+          "Krakatoa hindi",
+          "krakatoa eruption sound",
+          "krakatoa eruption",
+          "krakatoa volcano",
+          "krakatoa eruption 1883",
+          "krakatoa volcano sound",
+          "krakatoa 1883",
+          "krakatoa volcano eruption",
+          "krakatoa documentary film",
+          "krakatoa documentary 1883",
+          "anak krakatoa documentary",
+          "krakatoa eruption hindi",
+          "1883 eruption",
+          "loudest sound ever",
+          "volcano documentary",
+          "Anak Krakatau",
+          "tsunami history"
+        ],
+        "schedule": {
+          "platform": "youtube",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "youtube_shorts": {
+        "title": "Krakatoa: The Loudest Sound in History #Shorts",
+        "description": "About forty years passed. Then, in that very place, something began to rise from under the water.\nKrakatoa documentary in Urdu / Hindi: real facts, sources below.\n\nThe question is, will we listen this time? Tell us in the comments.\n\nتقریباً چالیس سال گزر گئے۔ پھر، ٹھیک اسی جگہ، پانی کے نیچے سے کچھ اوپر آنے لگا۔\nलगभग चालीस साल गुज़र गए। फिर, ठीक उसी जगह, पानी के नीचे से कुछ ऊपर आने लगा।\n\nNarration: Urdu. Subtitles: English.\nSubscribe to Bubu Noir for a new documentary every day.\n\nSources\n- NOAA: Day of the historic Krakatau eruption, 1883: https://www.ncei.noaa.gov/news/day-historic-krakatau-eruption-1883\n- Wikipedia: 1883 eruption of Krakatoa: https://en.wikipedia.org/wiki/1883_eruption_of_Krakatoa\n\n#Shorts #Krakatoa #UrduDocumentary #1883Eruption",
+        "tags": [
+          "Krakatoa",
+          "Krakatoa documentary",
+          "Krakatoa urdu",
+          "Krakatoa hindi",
+          "krakatoa eruption sound",
+          "krakatoa eruption",
+          "krakatoa volcano",
+          "krakatoa eruption 1883",
+          "krakatoa volcano sound",
+          "krakatoa 1883",
+          "krakatoa volcano eruption",
+          "krakatoa documentary film",
+          "krakatoa documentary 1883",
+          "anak krakatoa documentary",
+          "krakatoa eruption hindi",
+          "1883 eruption",
+          "loudest sound ever",
+          "volcano documentary",
+          "Anak Krakatau",
+          "tsunami history"
+        ],
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "youtube_shorts",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "tiktok": {
+        "caption": "Krakatoa: The Child of Krakatoa | Part 6/6\n\nAbout forty years passed. Then, in that very place, something began to rise from under the water.\nKrakatoa documentary in Urdu / Hindi.\n\nThe question is, will we listen this time? Tell us in the comments.\nFollow for a new documentary every day.\n\n#Krakatoa #documentary #urdu #1883Eruption #LoudestSoundEver",
+        "min_spacing_hours": 1.5,
+        "daily_target": 8,
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "tiktok",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "instagram": {
+        "caption": "Krakatoa: The Child of Krakatoa | Part 6/6\n\nAbout forty years passed. Then, in that very place, something began to rise from under the water.\nKrakatoa documentary in Urdu / Hindi.\n\nThe question is, will we listen this time? Tell us in the comments.\nFollow for a new documentary every day.\n\n#Krakatoa #documentary #urdu #1883Eruption #LoudestSoundEver",
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "instagram",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "facebook": {
+        "title": "Krakatoa: The Loudest Sound in History | Part 6/6",
+        "caption": "About forty years passed. Then, in that very place, something began to rise from under the water.\nKrakatoa documentary in Urdu / Hindi: real facts, sources below.\n\nIn August 1883 a volcano between Java and Sumatra exploded so loudly that people heard it thousands of kilometres away. This film follows the blast, the waves and the ash, and the new island that rose afterwards.\n\nThe question is, will we listen this time? Tell us in the comments.\n\nتقریباً چالیس سال گزر گئے۔ پھر، ٹھیک اسی جگہ، پانی کے نیچے سے کچھ اوپر آنے لگا۔\nलगभग चालीस साल गुज़र गए। फिर, ठीक उसी जगह, पानी के नीचे से कुछ ऊपर आने लगा।\n\nNarration: Urdu. Subtitles: English.\n\nSources\n- NOAA: Day of the historic Krakatau eruption, 1883: https://www.ncei.noaa.gov/news/day-historic-krakatau-eruption-1883\n- Wikipedia: 1883 eruption of Krakatoa: https://en.wikipedia.org/wiki/1883_eruption_of_Krakatoa\n\n#Krakatoa #documentary #urdu #1883Eruption",
+        "aspect_ratio": "16:9 / 9:16",
+        "schedule": {
+          "platform": "facebook",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "subject": "Krakatoa",
+      "searches": [
+        "krakatoa eruption sound",
+        "krakatoa eruption",
+        "krakatoa volcano",
+        "krakatoa eruption 1883",
+        "krakatoa volcano sound",
+        "krakatoa 1883",
+        "krakatoa volcano eruption",
+        "krakatoa documentary",
+        "krakatoa documentary film",
+        "krakatoa documentary 1883",
+        "anak krakatoa documentary",
+        "krakatoa eruption hindi"
+      ],
+      "checks": [
+        {
+          "name": "The subject is in the title",
+          "passed": true
+        },
+        {
+          "name": "The title fits (100 characters)",
+          "passed": true
+        },
+        {
+          "name": "The subject is in the first two lines",
+          "passed": true
+        },
+        {
+          "name": "8 or more search tags, within 500 characters",
+          "passed": true
+        },
+        {
+          "name": "3 to 5 hashtags on YouTube",
+          "passed": true
+        },
+        {
+          "name": "5 or fewer hashtags on TikTok and Instagram",
+          "passed": true
+        },
+        {
+          "name": "The subject is in the first words on TikTok and Instagram",
+          "passed": true
+        },
+        {
+          "name": "A question invites comments",
+          "passed": true
+        },
+        {
+          "name": "Sources are linked",
+          "passed": true
+        }
+      ]
+    },
+    "qc_passed": true,
+    "qc": {
+      "qc_passed": true,
+      "native_resolution": "1080x1920",
+      "output_resolution": "1080x1920",
+      "duration_seconds": 37.62,
+      "render_engine": "blender_3d",
+      "is_main_production": false,
+      "cinematic_3d_verified": true,
+      "data_graphics_present": false,
+      "checks": [
+        {
+          "name": "mp4_exists",
+          "passed": true,
+          "detail": "MP4 exists: /tmp/docv2/out/part-06/part-06.mp4",
+          "severity": "error"
+        },
+        {
+          "name": "file_size_max_100mb",
+          "passed": true,
+          "detail": "Size 12.59 MB; maximum 100 MB.",
+          "severity": "error"
+        },
+        {
+          "name": "duration_part_15_to_60_sec",
+          "passed": true,
+          "detail": "Detected 37.62s; required 15-60s.",
+          "severity": "error"
+        },
+        {
+          "name": "resolution",
+          "passed": true,
+          "detail": "Detected 1080x1920; required 1080x1920.",
+          "severity": "error"
+        },
+        {
+          "name": "fps_24",
+          "passed": true,
+          "detail": "Detected 24.00 FPS.",
+          "severity": "error"
+        },
+        {
+          "name": "audio_stream",
+          "passed": true,
+          "detail": "Audio stream present.",
+          "severity": "error"
+        },
+        {
+          "name": "narration_present",
+          "passed": true,
+          "detail": "Urdu narration present.",
+          "severity": "error"
+        },
+        {
+          "name": "background_music_present",
+          "passed": true,
+          "detail": "Background score present.",
+          "severity": "error"
+        },
+        {
+          "name": "thumbnail_present",
+          "passed": true,
+          "detail": "Thumbnail verified.",
+          "severity": "error"
+        },
+        {
+          "name": "subtitle_ur_vtt",
+          "passed": true,
+          "detail": "Present.",
+          "severity": "error"
+        },
+        {
+          "name": "credible_sources",
+          "passed": true,
+          "detail": "2 source URLs supplied; 1 from trusted domains. Requires 1+ sources, and 1 trusted for main films.",
+          "severity": "error"
+        },
+        {
+          "name": "seo_metadata",
+          "passed": true,
+          "detail": "YouTube SEO present.",
+          "severity": "error"
+        },
+        {
+          "name": "category_set",
+          "passed": true,
+          "detail": "Category: Hidden World & Geography",
+          "severity": "error"
+        },
+        {
+          "name": "no_duplicate_production_id",
+          "passed": true,
+          "detail": "Production ID unique.",
+          "severity": "error"
+        },
+        {
+          "name": "cinematic_3d_verified",
+          "passed": true,
+          "detail": "Renderer=blender_3d; Blender shots=1/1; explicit verification=True.",
+          "severity": "error"
+        },
+        {
+          "name": "data_graphics_present",
+          "passed": true,
+          "detail": "Main documentary data graphics not verified.",
+          "severity": "error"
+        },
+        {
+          "name": "no_corrupted_frames",
+          "passed": true,
+          "detail": "903 of 903 frames decode cleanly",
+          "severity": "error"
+        },
+        {
+          "name": "no_black_screens",
+          "passed": true,
+          "detail": "No black screen of half a second or more",
+          "severity": "error"
+        },
+        {
+          "name": "animation_and_movement",
+          "passed": true,
+          "detail": "Picture never stands still for 2.5s",
+          "severity": "error"
+        },
+        {
+          "name": "visual_variety",
+          "passed": true,
+          "detail": "8 clearly different pictures",
+          "severity": "error"
+        },
+        {
+          "name": "audio_video_sync",
+          "passed": true,
+          "detail": "Sound and picture lengths differ by 0.00s",
+          "severity": "error"
+        },
+        {
+          "name": "no_silent_gaps",
+          "passed": true,
+          "detail": "No silent gaps",
+          "severity": "error"
+        },
+        {
+          "name": "loudness",
+          "passed": true,
+          "detail": "-10.9 LUFS",
+          "severity": "error"
+        },
+        {
+          "name": "caption_sync",
+          "passed": true,
+          "detail": "15 captions, 0 without speech, 0.3% of speech uncaptioned",
+          "severity": "error"
+        },
+        {
+          "name": "narration_clarity",
+          "passed": true,
+          "detail": "Checked on the whole documentary",
+          "severity": "error"
+        }
+      ],
+      "blocking_failure_count": 0
+    },
+    "script_origin": "curated",
+    "series_topic_id": null,
+    "episode_id": null,
+    "part_number": null,
+    "total_parts": null,
+    "is_test_only": false,
+    "status": "ready_for_review",
+    "locked": false,
+    "publishing_enabled": false,
+    "publishing_triggered": false,
+    "submitted_at": "2026-12-26T15:25:42.475620+00:00",
+    "decision_history": []
   }
 ]
