@@ -262,5 +262,6 @@ Known gaps: face lines near the eyelids, pale colours, the dress shape. Not yet 
 * Tests: yesterday's test (`test_mood_voices_and_colour_shorts`) was written after the list of tests was made, so it never ran;
   the list is now made at the end (29 tests, all pass). New test for the hood, the living room and the road Short.
 * Sound of the 25 Dec test video measured: -14.2 LUFS, true peak -2.1 dB, no clicks; nothing changed there today.
-* Render time (local, 8 frames of a long story at the daily size): 135.2 s before, 134.9 s after.
+* Render time (local, 8 frames at the daily size): long story 135.2 s before, 134.9 / 137.3 s after (machine noise);
+  a Short 111.5 s before, 111.8 s after.
 * Free AI check: three more looked at, none proposed (`data/ai_tools_checked.json`).
