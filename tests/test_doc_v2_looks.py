@@ -43,6 +43,10 @@ class LooksTest(unittest.TestCase):
     def test_no_picture_twice_in_the_same_form(self):
         film, _ = self.dress("krakatoa-loudest-sound"); files = [s["params"]["file"] for c in film["chapters"] for s in c["shots"] if s["scene"].startswith("pic_")]; self.assertEqual(len(files), len(set(files)))
 
+    def test_no_clip_twice_in_a_whole_day_of_videos(self):
+        for n in (9, 14, 24):
+            film, _ = self.dress("krakatoa-loudest-sound", n=n); clips = [(s["scene"], s["params"].get("file"), s["cam"] if s["scene"] == "terrain" else 0) for c in film["chapters"] + film["shorts"] for s in c["shots"] if s["scene"] in packs.OWN_SCENES]; self.assertEqual(len(clips), len(set(clips)), n)
+
     def test_ready_made_scenes_of_recent_films_do_not_return(self):
         _, first = self.dress("dutch-east-india-company-voc", pid="a"); film, second = self.dress("krakatoa-loudest-sound", [first], pid="b")
         self.assertFalse(set(first["scenes"]) & set(second["scenes"])); self.assertNotEqual(first["palette"], second["palette"]); self.assertNotEqual(first["ways"], second["ways"]); self.assertFalse(set(first["pictures"]) & set(second["pictures"]))

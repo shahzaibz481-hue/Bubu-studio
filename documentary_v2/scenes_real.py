@@ -141,12 +141,19 @@ def terrain(s) -> None:
     ns, st, mx = nt.new("ShaderNodeSeparateXYZ"), nt.new("ShaderNodeMapRange"), nt.new("ShaderNodeMixRGB"); st.inputs["From Min"].default_value, st.inputs["From Max"].default_value = .86, .55; mx.inputs[2].default_value = (*rock, 1); l.new(geo.outputs["Normal"], ns.inputs[0]); l.new(ns.outputs[2], st.inputs["Value"]); l.new(st.outputs[0], mx.inputs[0]); l.new(ramp.outputs[0], mx.inputs[1]); l.new(mx.outputs[0], bs.inputs["Base Color"])
     s.mesh("ground", np.stack([X, Y, V], -1).reshape(-1, 3).tolist(), quads, m, smooth=True)
     if wet: s.water(260, 260, (0, 0, 0), color=sea, amp=.012, n=120, wl=.5)
-    px, py = float(d["x"]) * size, float(d["y"]) * size; j, i = min(n, max(0, round((py / size + .5) * n))), min(n, max(0, round((px / size + .5) * n))); z = max(.05, float(V[max(0, j - 2):j + 3, max(0, i - 2):i + 3].max())); pin = s.glow("pin", tuple(s.p.get("accent", (1, .62, .12))), 3.2); root = s.empty((px, py, z)); s.lathe([(.015, 0), (.05, 2.0)], pin, parent=root, seg=10); s.ball((0, 0, 2.0), .20, pin, 14, root); q = s.torus(.6, .035, pin, (0, 0, .08), 40, 6, root); s.on(lambda t, u: setattr(q, "scale", (.4 + 1.5 * ((t * .5) % 1),) * 3))
+    px, py = float(d["x"]) * size, float(d["y"]) * size; j, i = min(n, max(0, round((py / size + .5) * n))), min(n, max(0, round((px / size + .5) * n))); z = max(.05, float(V[max(0, j - 2):j + 3, max(0, i - 2):i + 3].max())); pin = s.glow("pin", tuple(s.p.get("accent", (1, .62, .12))), 3.2); root = s.empty((px, py, z)); q = s.torus(.6, .035, pin, (0, 0, .08), 40, 6, root)
+    if not s.p.get("plume"): s.lathe([(.015, 0), (.05, 2.0)], pin, parent=root, seg=10); s.ball((0, 0, 2.0), .20, pin, 14, root)
+    s.on(lambda t, u: setattr(q, "scale", (.4 + 1.5 * ((t * .5) % 1),) * 3))
+    if s.p.get("plume"):       # the eruption: glowing crater, thrown embers, ash cloud
+        hot, ash = s.glow("lava", (1, .16, .02), 2.2), (.16, .14, .14); s.smoke((px + .15, py, z + .1), 26, 1.0, 1.25, ash); s.ball((px, py, z - .02), .22, hot, 12)
+        L = bpy.data.lights.new("fire", "POINT"); L.color, L.shadow_soft_size = (1, .34, .08), .5; o = s.link(bpy.data.objects.new("fire", L)); o.location = (px, py, z + .7); o.visible_glossy = False; s.on(lambda t, u, L=L: setattr(L, "energy", 420 + 160 * math.sin(t * 9) * math.sin(t * 5.3)))
+        for _ in range(42):
+            a, v, up2, ph = s.rng.uniform(0, 6.3), s.rng.uniform(.25, 1.1), s.rng.uniform(2.2, 4.4), s.rng.random(); o = s.ball((0, 0, 0), s.rng.uniform(.025, .07), hot, 6)
+            s.on(lambda t, u, o=o, a=a, v=v, up2=up2, ph=ph: setattr(o, "location", (px + math.cos(a) * v * (q := ((t * .62 + ph) % 1) * 1.7), py + math.sin(a) * v * q, max(.02, z + up2 * q - 1.75 * q * q))))
     if s.p.get("rings"):       # the blast and its waves run out over sea and land
         m = s.glow("ring", (1, .86, .62), 1.5)
         for k in range(3): o = s.torus(1, .006, m, (px, py, z * .35 + .1), 72, 6); s.on(lambda t, u, o=o, k=k: setattr(o, "scale", ((r := .3 + 17 * ((t * .16 + k / 3) % 1)), r, 1 + r * .5)))
-    if s.p.get("label"): s.label(s.p["label"], (px, py, z + (6.2 if s.p.get("plume") else 2.9)), 1.0, (255, 246, 228), appear=.10)
-    if s.p.get("plume"): s.smoke((px, py, z - .1), 22, .62, .9, (.20, .18, .17))
+    if s.p.get("label"): s.label(s.p["label"], (px - ((1.7 if s.portrait else 3.4) if s.p.get("plume") else 0), py, z + (3.4 if s.p.get("plume") else 2.9)), 1.0, (255, 246, 228), appear=.10)
     T = (px, py, z + .8)
     s.pick([([(px - 15, py - 17, z + 9), (px + 1, py - 13, z + 5)], [T, T], 30), ([(px + 15, py - 6, z + 4.5), (px + 7, py - 12, z + 5.5)], [T, T], 30), ([(px, py - 3, z + 26), (px - 5, py - 14, z + 9)], [(px, py, 0), T], 30), ([(px + 4, py + 15, z + 6), (px + 13, py + 7, z + 4.5)], [T, T], 32)])
 
