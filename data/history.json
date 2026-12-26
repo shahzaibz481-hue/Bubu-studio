@@ -1038,5 +1038,49 @@
     "gen:healthy:watermelon"
    ]
   }
+ },
+ {
+  "date": "2026-12-26",
+  "batch": "20261226",
+  "main": "munna-race-ball-760",
+  "shorts": [
+   "munna-magic-block-773",
+   "munna-fair-watermelon-786",
+   "munna-share-balloon-861",
+   "munna-animal-carrot-cat-962",
+   "munna-lost-car-63",
+   "munna-broken-truck-164"
+  ],
+  "formats": {
+   "main": "story",
+   "short1": "story",
+   "short2": "story",
+   "tiktok1": "story",
+   "tiktok2": "story",
+   "tiktok3": "story",
+   "tiktok4": "story"
+  },
+  "viral": {
+   "main": "Munna & Mama: friendship-race"
+  },
+  "status": "waiting",
+  "munna": {
+   "main": "gen:race:ball",
+   "shorts": [
+    "gen:magic:block",
+    "gen:fair:watermelon"
+   ],
+   "from": "random",
+   "research_main": {
+    "was": "gen:birthday:plane",
+    "weight": 1.547
+   },
+   "tiktok": [
+    "gen:share:balloon",
+    "gen:animal:carrot:cat",
+    "gen:lost:car",
+    "gen:broken:truck"
+   ]
+  }
  }
 ]

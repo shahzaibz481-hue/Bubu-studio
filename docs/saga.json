@@ -1,6 +1,6 @@
 {
  "engine": "munna",
- "variety_mains": 68,
+ "variety_mains": 76,
  "variety_shorts": 208,
  "cast": [
   {
@@ -39,6 +39,16 @@
    "emoji": "🏁",
    "name": "The big race",
    "about": "two friends race: friendship matters more than winning"
+  },
+  {
+   "emoji": "🎂",
+   "name": "Birthday surprise",
+   "about": "a gift made with your own hands, given with love"
+  },
+  {
+   "emoji": "🌧️",
+   "name": "Paper boats",
+   "about": "a rainy day becomes a new game: paper boats and a rainbow"
   }
  ],
  "shorts": [
@@ -115,8 +125,21 @@
  ],
  "recent": [
   {
-   "date": "2026-12-25",
+   "date": "2026-12-26",
    "status": "waiting",
+   "titles": [
+    "Bari Daud: Gend Tak 🏁",
+    "Jadui Block ✨",
+    "Bada Tukda Kiska? Tarbooz 😂",
+    "Pehle Main! Gubbara Ki Baari 🤝",
+    "Bhooka Billi Ka Bachcha: Gajar 🐶",
+    "Gaari Kahan Gayi? 😱",
+    "Sorry Mishi! Truck Toot Gaya 😢"
+   ]
+  },
+  {
+   "date": "2026-12-25",
+   "status": "approved",
    "titles": [
     "Bhoola Hua Panda 🐶",
     "Pehle Haath Dho! 🧹",
@@ -142,7 +165,7 @@
   },
   {
    "date": "2026-12-23",
-   "status": "approved",
+   "status": "published",
    "titles": [
     "Bhoola Hua Bhaalu Ka Bachcha 🐶",
     "Daant Chamkao! 🧹",
@@ -279,20 +302,11 @@
     "Sorry Mishi! Taaj Toot Gaya 😢",
     "Yo-Yo Kahan Gaya? 😱"
    ]
-  },
-  {
-   "date": "2026-12-13",
-   "status": "published",
-   "titles": [
-    "Jadui Patang Ki Teen Khwahishein ✨",
-    "Cake Kisne Khaya? Part 3 🕵️",
-    "Cake Kisne Khaya? Part 4 🕵️"
-   ]
   }
  ],
- "updated": "2026-12-25T03:39+00:00",
+ "updated": "2026-12-26T03:40+00:00",
  "today": {
-  "title": "Bhoola Hua Panda",
-  "why": "Mishi & Bobo: animal-adventure"
+  "title": "Bari Daud: Gend Tak",
+  "why": "Mishi & Bobo: friendship-race"
  }
 }

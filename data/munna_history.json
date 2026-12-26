@@ -844,5 +844,53 @@
   "story": "short:gen:healthy:watermelon",
   "title": "Taqat Wala Tarbooz",
   "seed": 7400154
+ },
+ {
+  "date": "2026-12-26",
+  "story": "main:gen:race:ball",
+  "title": "Bari Daud: Gend Tak",
+  "seed": 7399760
+ },
+ {
+  "date": "2026-12-26",
+  "story": "main:gen:wishes:bubble",
+  "title": "Jadui Bulbula Ki Teen Khwahishein",
+  "seed": 7399760
+ },
+ {
+  "date": "2026-12-26",
+  "story": "short:gen:magic:block",
+  "title": "Jadui Block",
+  "seed": 7399773
+ },
+ {
+  "date": "2026-12-26",
+  "story": "short:gen:fair:watermelon",
+  "title": "Bada Tukda Kiska? Tarbooz",
+  "seed": 7399786
+ },
+ {
+  "date": "2026-12-26",
+  "story": "short:gen:share:balloon",
+  "title": "Pehle Main! Gubbara Ki Baari",
+  "seed": 7399861
+ },
+ {
+  "date": "2026-12-26",
+  "story": "short:gen:animal:carrot:cat",
+  "title": "Bhooka Billi Ka Bachcha",
+  "seed": 7399962
+ },
+ {
+  "date": "2026-12-26",
+  "story": "short:gen:lost:car",
+  "title": "Gaari Kahan Gayi?",
+  "seed": 7400063
+ },
+ {
+  "date": "2026-12-26",
+  "story": "short:gen:broken:truck",
+  "title": "Sorry Mishi! Truck Toot Gaya",
+  "seed": 7400164
  }
 ]
