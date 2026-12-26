@@ -27,7 +27,7 @@ class ComingYearsTest(unittest.TestCase):
     def test_only_happenings_count_as_new_and_no_politics(self):
         ok = lambda t, a: T.fit({**self.ROW, "title": t, "about": a}, "science-universe", True)
         self.assertTrue(ok("Tianwen-2", "Chinese asteroid mission")); self.assertTrue(ok("Solar eclipse of August 12, 2026", "Total eclipse"))
-        for t, a in (("Audi A4", "Compact executive car"), ("Russian corvette Merkury", "Ship lost in 2026"), ("United States strikes on ships", "2025 operation")): self.assertFalse(ok(t, a), t)
+        for t, a in (("Audi A4", "Compact executive car"), ("Fiat 500 (2007)", "City car"), ("London Irish", "Professional English rugby union club"), ("Russian corvette Merkury", "Ship lost in 2026"), ("United States strikes on ships", "2025 operation")): self.assertFalse(ok(t, a), t)
 
     def test_a_new_event_waits_until_its_facts_are_settled(self):
         with tempfile.TemporaryDirectory() as d:
