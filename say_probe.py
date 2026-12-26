@@ -20,7 +20,7 @@ for i,(k,w,c) in enumerate(jobs):
     if marks is None: print("SAY",k,w,c,"ERR",err); continue
     subprocess.run("ffmpeg -v error -y -i a.mp3 -ar 16000 -ac 1 a.wav",shell=True,check=True); a,_=sf.read("a.wav",dtype="float32")
     with torch.no_grad(): ids=m(fx(a,sampling_rate=16000,return_tensors="pt").input_values).logits[0].argmax(-1).tolist()
-    s=marks[1][1]-.02; e=marks[-1][0]+.02; out=[]; last=None
+    s=marks[2][0]-.04; e=marks[-1][0]+.02; out=[]; last=None
     for n,x in enumerate(ids):
         if x!=last and vocab[x] not in("<pad>","|","<s>","</s>") and s<=n*.02+.0125<=e: out.append(vocab[x])
         last=x
