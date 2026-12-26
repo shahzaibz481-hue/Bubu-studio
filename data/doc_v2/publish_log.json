@@ -5,7 +5,7 @@
     "platform": "youtube",
     "mode": "main",
     "route": "vidiq",
-    "status": "pending",
+    "status": "posting",
     "publish_at": "2026-12-26T12:30:00+05:00",
     "tries": 0,
     "url": "",
@@ -37,12 +37,18 @@
     "approved_at": "2026-12-26T04:20:11.355115+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-25T22:29:27.587056+00:00",
-    "updated_at": "2026-12-26T04:20:29.875445+00:00",
+    "updated_at": "2026-12-26T06:21:48.361960+00:00",
     "history": [
       {
         "at": "2026-12-26T04:16:16.933281+00:00",
         "status": "withdrawn",
         "error": "Voice corrected; waiting for a new approval"
+      },
+      {
+        "at": "2026-12-26T06:21:48.361976+00:00",
+        "status": "posting",
+        "url": "",
+        "error": ""
       }
     ]
   },
@@ -106,7 +112,7 @@
     "platform": "tiktok",
     "mode": "clip",
     "route": "vidiq",
-    "status": "pending",
+    "status": "posting",
     "publish_at": "2026-12-26T12:00:00+05:00",
     "tries": 0,
     "url": "",
@@ -120,12 +126,18 @@
     "approved_at": "2026-12-26T04:20:11.390686+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-25T22:29:27.587127+00:00",
-    "updated_at": "2026-12-26T04:20:29.875533+00:00",
+    "updated_at": "2026-12-26T06:21:48.363632+00:00",
     "history": [
       {
         "at": "2026-12-26T04:16:16.936707+00:00",
         "status": "withdrawn",
         "error": "Voice corrected; waiting for a new approval"
+      },
+      {
+        "at": "2026-12-26T06:21:48.363642+00:00",
+        "status": "posting",
+        "url": "",
+        "error": ""
       }
     ]
   },
@@ -135,7 +147,7 @@
     "platform": "instagram",
     "mode": "clip",
     "route": "vidiq",
-    "status": "pending",
+    "status": "posting",
     "publish_at": "2026-12-26T12:15:00+05:00",
     "tries": 0,
     "url": "",
@@ -149,12 +161,18 @@
     "approved_at": "2026-12-26T04:20:11.390686+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-25T22:29:27.587147+00:00",
-    "updated_at": "2026-12-26T04:20:29.875571+00:00",
+    "updated_at": "2026-12-26T06:21:48.365316+00:00",
     "history": [
       {
         "at": "2026-12-26T04:16:16.938099+00:00",
         "status": "withdrawn",
         "error": "Voice corrected; waiting for a new approval"
+      },
+      {
+        "at": "2026-12-26T06:21:48.365325+00:00",
+        "status": "posting",
+        "url": "",
+        "error": ""
       }
     ]
   },
@@ -164,7 +182,7 @@
     "platform": "tiktok",
     "mode": "clip",
     "route": "vidiq",
-    "status": "pending",
+    "status": "posting",
     "publish_at": "2026-12-26T13:30:00+05:00",
     "tries": 0,
     "url": "",
@@ -178,12 +196,18 @@
     "approved_at": "2026-12-26T04:20:11.400548+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-25T22:29:27.587183+00:00",
-    "updated_at": "2026-12-26T04:20:29.875612+00:00",
+    "updated_at": "2026-12-26T06:21:48.366741+00:00",
     "history": [
       {
         "at": "2026-12-26T04:16:16.939493+00:00",
         "status": "withdrawn",
         "error": "Voice corrected; waiting for a new approval"
+      },
+      {
+        "at": "2026-12-26T06:21:48.366748+00:00",
+        "status": "posting",
+        "url": "",
+        "error": ""
       }
     ]
   },
@@ -193,7 +217,7 @@
     "platform": "instagram",
     "mode": "clip",
     "route": "vidiq",
-    "status": "pending",
+    "status": "posting",
     "publish_at": "2026-12-26T13:45:00+05:00",
     "tries": 0,
     "url": "",
@@ -207,12 +231,18 @@
     "approved_at": "2026-12-26T04:20:11.400548+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-25T22:29:27.587207+00:00",
-    "updated_at": "2026-12-26T04:20:29.875624+00:00",
+    "updated_at": "2026-12-26T06:21:48.368034+00:00",
     "history": [
       {
         "at": "2026-12-26T04:16:16.940750+00:00",
         "status": "withdrawn",
         "error": "Voice corrected; waiting for a new approval"
+      },
+      {
+        "at": "2026-12-26T06:21:48.368042+00:00",
+        "status": "posting",
+        "url": "",
+        "error": ""
       }
     ]
   },
@@ -222,7 +252,7 @@
     "platform": "tiktok",
     "mode": "clip",
     "route": "vidiq",
-    "status": "pending",
+    "status": "posting",
     "publish_at": "2026-12-26T15:00:00+05:00",
     "tries": 0,
     "url": "",
@@ -236,12 +266,18 @@
     "approved_at": "2026-12-26T04:20:11.426683+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-25T22:29:27.587247+00:00",
-    "updated_at": "2026-12-26T04:20:29.875636+00:00",
+    "updated_at": "2026-12-26T06:21:48.369510+00:00",
     "history": [
       {
         "at": "2026-12-26T04:16:16.941939+00:00",
         "status": "withdrawn",
         "error": "Voice corrected; waiting for a new approval"
+      },
+      {
+        "at": "2026-12-26T06:21:48.369517+00:00",
+        "status": "posting",
+        "url": "",
+        "error": ""
       }
     ]
   },
@@ -251,7 +287,7 @@
     "platform": "instagram",
     "mode": "clip",
     "route": "vidiq",
-    "status": "pending",
+    "status": "posting",
     "publish_at": "2026-12-26T15:15:00+05:00",
     "tries": 0,
     "url": "",
@@ -265,12 +301,18 @@
     "approved_at": "2026-12-26T04:20:11.426683+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-25T22:29:27.587282+00:00",
-    "updated_at": "2026-12-26T04:20:29.875651+00:00",
+    "updated_at": "2026-12-26T06:21:48.370976+00:00",
     "history": [
       {
         "at": "2026-12-26T04:16:16.943232+00:00",
         "status": "withdrawn",
         "error": "Voice corrected; waiting for a new approval"
+      },
+      {
+        "at": "2026-12-26T06:21:48.370983+00:00",
+        "status": "posting",
+        "url": "",
+        "error": ""
       }
     ]
   },
@@ -280,7 +322,7 @@
     "platform": "tiktok",
     "mode": "clip",
     "route": "vidiq",
-    "status": "pending",
+    "status": "posting",
     "publish_at": "2026-12-26T16:30:00+05:00",
     "tries": 0,
     "url": "",
@@ -294,12 +336,18 @@
     "approved_at": "2026-12-26T04:20:11.434364+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-25T22:29:27.587326+00:00",
-    "updated_at": "2026-12-26T04:20:29.875666+00:00",
+    "updated_at": "2026-12-26T06:21:48.372331+00:00",
     "history": [
       {
         "at": "2026-12-26T04:16:16.944375+00:00",
         "status": "withdrawn",
         "error": "Voice corrected; waiting for a new approval"
+      },
+      {
+        "at": "2026-12-26T06:21:48.372337+00:00",
+        "status": "posting",
+        "url": "",
+        "error": ""
       }
     ]
   },
@@ -309,7 +357,7 @@
     "platform": "instagram",
     "mode": "clip",
     "route": "vidiq",
-    "status": "pending",
+    "status": "posting",
     "publish_at": "2026-12-26T16:45:00+05:00",
     "tries": 0,
     "url": "",
@@ -323,12 +371,18 @@
     "approved_at": "2026-12-26T04:20:11.434364+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-25T22:29:27.587362+00:00",
-    "updated_at": "2026-12-26T04:20:29.875686+00:00",
+    "updated_at": "2026-12-26T06:21:48.374004+00:00",
     "history": [
       {
         "at": "2026-12-26T04:16:16.945731+00:00",
         "status": "withdrawn",
         "error": "Voice corrected; waiting for a new approval"
+      },
+      {
+        "at": "2026-12-26T06:21:48.374011+00:00",
+        "status": "posting",
+        "url": "",
+        "error": ""
       }
     ]
   },
@@ -338,7 +392,7 @@
     "platform": "tiktok",
     "mode": "clip",
     "route": "vidiq",
-    "status": "pending",
+    "status": "posting",
     "publish_at": "2026-12-26T18:00:00+05:00",
     "tries": 0,
     "url": "",
@@ -352,12 +406,18 @@
     "approved_at": "2026-12-26T04:20:11.446502+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-25T22:29:27.587408+00:00",
-    "updated_at": "2026-12-26T04:20:29.875705+00:00",
+    "updated_at": "2026-12-26T06:21:48.395053+00:00",
     "history": [
       {
         "at": "2026-12-26T04:16:16.947040+00:00",
         "status": "withdrawn",
         "error": "Voice corrected; waiting for a new approval"
+      },
+      {
+        "at": "2026-12-26T06:21:48.395061+00:00",
+        "status": "posting",
+        "url": "",
+        "error": ""
       }
     ]
   },
@@ -367,7 +427,7 @@
     "platform": "instagram",
     "mode": "clip",
     "route": "vidiq",
-    "status": "pending",
+    "status": "posting",
     "publish_at": "2026-12-26T18:15:00+05:00",
     "tries": 0,
     "url": "",
@@ -381,12 +441,18 @@
     "approved_at": "2026-12-26T04:20:11.446502+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-25T22:29:27.587451+00:00",
-    "updated_at": "2026-12-26T04:20:29.875725+00:00",
+    "updated_at": "2026-12-26T06:21:48.396373+00:00",
     "history": [
       {
         "at": "2026-12-26T04:16:16.948228+00:00",
         "status": "withdrawn",
         "error": "Voice corrected; waiting for a new approval"
+      },
+      {
+        "at": "2026-12-26T06:21:48.396381+00:00",
+        "status": "posting",
+        "url": "",
+        "error": ""
       }
     ]
   },
@@ -396,7 +462,7 @@
     "platform": "tiktok",
     "mode": "clip",
     "route": "vidiq",
-    "status": "pending",
+    "status": "posting",
     "publish_at": "2026-12-26T19:30:00+05:00",
     "tries": 0,
     "url": "",
@@ -410,12 +476,18 @@
     "approved_at": "2026-12-26T04:20:11.462636+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-25T22:29:27.587506+00:00",
-    "updated_at": "2026-12-26T04:20:29.875747+00:00",
+    "updated_at": "2026-12-26T06:21:48.397772+00:00",
     "history": [
       {
         "at": "2026-12-26T04:16:16.949533+00:00",
         "status": "withdrawn",
         "error": "Voice corrected; waiting for a new approval"
+      },
+      {
+        "at": "2026-12-26T06:21:48.397779+00:00",
+        "status": "posting",
+        "url": "",
+        "error": ""
       }
     ]
   },
@@ -425,7 +497,7 @@
     "platform": "instagram",
     "mode": "clip",
     "route": "vidiq",
-    "status": "pending",
+    "status": "posting",
     "publish_at": "2026-12-26T19:45:00+05:00",
     "tries": 0,
     "url": "",
@@ -439,12 +511,18 @@
     "approved_at": "2026-12-26T04:20:11.462636+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-25T22:29:27.587556+00:00",
-    "updated_at": "2026-12-26T04:20:29.875771+00:00",
+    "updated_at": "2026-12-26T06:21:48.399112+00:00",
     "history": [
       {
         "at": "2026-12-26T04:16:16.951006+00:00",
         "status": "withdrawn",
         "error": "Voice corrected; waiting for a new approval"
+      },
+      {
+        "at": "2026-12-26T06:21:48.399118+00:00",
+        "status": "posting",
+        "url": "",
+        "error": ""
       }
     ]
   },
@@ -454,7 +532,7 @@
     "platform": "youtube",
     "mode": "short",
     "route": "vidiq",
-    "status": "pending",
+    "status": "posting",
     "publish_at": "2026-12-26T18:00:00+05:00",
     "tries": 0,
     "url": "",
@@ -486,12 +564,18 @@
     "approved_at": "2026-12-26T04:20:11.364199+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-26T03:29:44.084507+00:00",
-    "updated_at": "2026-12-26T04:20:29.875796+00:00",
+    "updated_at": "2026-12-26T06:21:48.400498+00:00",
     "history": [
       {
         "at": "2026-12-26T04:16:16.952218+00:00",
         "status": "withdrawn",
         "error": "Voice corrected; waiting for a new approval"
+      },
+      {
+        "at": "2026-12-26T06:21:48.400504+00:00",
+        "status": "posting",
+        "url": "",
+        "error": ""
       }
     ]
   },
@@ -501,7 +585,7 @@
     "platform": "tiktok",
     "mode": "short",
     "route": "vidiq",
-    "status": "pending",
+    "status": "posting",
     "publish_at": "2026-12-26T21:00:00+05:00",
     "tries": 0,
     "url": "",
@@ -515,12 +599,18 @@
     "approved_at": "2026-12-26T04:20:11.364199+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-26T03:29:44.084551+00:00",
-    "updated_at": "2026-12-26T04:20:29.875810+00:00",
+    "updated_at": "2026-12-26T06:21:48.401898+00:00",
     "history": [
       {
         "at": "2026-12-26T04:16:16.953648+00:00",
         "status": "withdrawn",
         "error": "Voice corrected; waiting for a new approval"
+      },
+      {
+        "at": "2026-12-26T06:21:48.401904+00:00",
+        "status": "posting",
+        "url": "",
+        "error": ""
       }
     ]
   },
@@ -530,7 +620,7 @@
     "platform": "instagram",
     "mode": "short",
     "route": "vidiq",
-    "status": "pending",
+    "status": "posting",
     "publish_at": "2026-12-26T21:15:00+05:00",
     "tries": 0,
     "url": "",
@@ -544,12 +634,18 @@
     "approved_at": "2026-12-26T04:20:11.364199+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-26T03:29:44.084582+00:00",
-    "updated_at": "2026-12-26T04:20:29.875836+00:00",
+    "updated_at": "2026-12-26T06:21:48.403304+00:00",
     "history": [
       {
         "at": "2026-12-26T04:16:16.954879+00:00",
         "status": "withdrawn",
         "error": "Voice corrected; waiting for a new approval"
+      },
+      {
+        "at": "2026-12-26T06:21:48.403311+00:00",
+        "status": "posting",
+        "url": "",
+        "error": ""
       }
     ]
   },
@@ -613,7 +709,7 @@
     "platform": "youtube",
     "mode": "short",
     "route": "vidiq",
-    "status": "pending",
+    "status": "posting",
     "publish_at": "2026-12-26T20:30:00+05:00",
     "tries": 0,
     "url": "",
@@ -645,7 +741,15 @@
     "approved_at": "2026-12-26T04:20:11.378366+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-26T04:20:29.875916+00:00",
-    "updated_at": "2026-12-26T04:20:29.875917+00:00"
+    "updated_at": "2026-12-26T06:21:48.404748+00:00",
+    "history": [
+      {
+        "at": "2026-12-26T06:21:48.404754+00:00",
+        "status": "posting",
+        "url": "",
+        "error": ""
+      }
+    ]
   },
   {
     "key": "doc2-20261225-business-bil-65565d7f-short-02|tiktok",
@@ -653,7 +757,7 @@
     "platform": "tiktok",
     "mode": "short",
     "route": "vidiq",
-    "status": "pending",
+    "status": "posting",
     "publish_at": "2026-12-26T22:30:00+05:00",
     "tries": 0,
     "url": "",
@@ -667,7 +771,15 @@
     "approved_at": "2026-12-26T04:20:11.378366+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-26T04:20:29.875944+00:00",
-    "updated_at": "2026-12-26T04:20:29.875945+00:00"
+    "updated_at": "2026-12-26T06:21:48.405968+00:00",
+    "history": [
+      {
+        "at": "2026-12-26T06:21:48.405975+00:00",
+        "status": "posting",
+        "url": "",
+        "error": ""
+      }
+    ]
   },
   {
     "key": "doc2-20261225-business-bil-65565d7f-short-02|instagram",
@@ -675,7 +787,7 @@
     "platform": "instagram",
     "mode": "short",
     "route": "vidiq",
-    "status": "pending",
+    "status": "posting",
     "publish_at": "2026-12-26T22:45:00+05:00",
     "tries": 0,
     "url": "",
@@ -689,7 +801,15 @@
     "approved_at": "2026-12-26T04:20:11.378366+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-26T04:20:29.875970+00:00",
-    "updated_at": "2026-12-26T04:20:29.875971+00:00"
+    "updated_at": "2026-12-26T06:21:48.407439+00:00",
+    "history": [
+      {
+        "at": "2026-12-26T06:21:48.407445+00:00",
+        "status": "posting",
+        "url": "",
+        "error": ""
+      }
+    ]
   },
   {
     "key": "doc2-20261225-business-bil-65565d7f-short-02|facebook",
