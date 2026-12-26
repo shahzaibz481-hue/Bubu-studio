@@ -112,13 +112,13 @@ def write_vtt(path: Path, cues, translator, language: str) -> int:
         existing = path.read_text(encoding="utf-8").splitlines()
         if existing and existing[0] == "WEBVTT":
             lines = existing
-    completed = len(re.findall(r"^\\d{2}:\\d{2}:\\d{2}\\.\\d{3} --> ", "\\n".join(lines), re.M))
+    completed = len(re.findall(r"^\d{2}:\d{2}:\d{2}\.\d{3} --> ", "\n".join(lines), re.M))
     for index, (start, end, _, _, ur_text) in enumerate(cues):
         if index < completed:
             continue
         translated = translate_cue(translator, ur_text, language)
         lines.extend([f"{start} --> {end}", translated, ""])
-        path.write_text("\\n".join(lines).rstrip() + "\\n", encoding="utf-8")
+        path.write_text("\n".join(lines).rstrip() + "\n", encoding="utf-8")
         # Stay comfortably below the public endpoint request ceiling.
         time.sleep(1.25)
     path.write_text("\n".join(lines).rstrip() + "\n", encoding="utf-8")
