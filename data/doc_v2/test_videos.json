@@ -10,5 +10,16 @@
     "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-test-videos/doc2-20261225-history-civi-8196644c-10-of-18.mp4",
     "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-test-videos/doc2-20261225-history-civi-8196644c-10-of-18.jpg",
     "created_at": "2026-12-25T17:10:44.480804+00:00"
+  },
+  {
+    "id": "test-doc2-20261226-hidden-world-f2467d59",
+    "production_id": "doc2-20261226-hidden-world-f2467d59",
+    "title": "Krakatoa: The Loudest Sound in History",
+    "parts_done": 5,
+    "parts_total": 21,
+    "duration_seconds": 55.1,
+    "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-test-videos/doc2-20261226-hidden-world-f2467d59-05-of-21.mp4",
+    "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-test-videos/doc2-20261226-hidden-world-f2467d59-05-of-21.jpg",
+    "created_at": "2026-12-26T18:05:00.156784+00:00"
   }
 ]
