@@ -86,11 +86,11 @@
     "platform": "facebook",
     "mode": "main",
     "route": "api",
-    "status": "scheduled",
+    "status": "cancel",
     "publish_at": "2026-12-26T21:00:00+05:00",
     "tries": 2,
     "url": "https://facebook.com/1497556338543301",
-    "error": "",
+    "error": "The map now shows Pakistan as the Government of Pakistan does. Waiting for a new approval.",
     "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261225-business-bil-65565d7f/main_v2.mp4",
     "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261225-business-bil-65565d7f/main.jpg",
     "duration_seconds": 191.04,
@@ -100,7 +100,7 @@
     "approved_at": "2026-12-26T04:20:11.355115+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-25T22:29:27.587086+00:00",
-    "updated_at": "2026-12-26T04:20:39.738704+00:00",
+    "updated_at": "2026-12-26T12:19:50.908349+00:00",
     "history": [
       {
         "at": "2026-12-25T22:29:28.942571+00:00",
@@ -131,6 +131,11 @@
         "status": "scheduled",
         "url": "https://facebook.com/1497556338543301",
         "error": ""
+      },
+      {
+        "at": "2026-12-26T12:19:50.908368+00:00",
+        "status": "cancel",
+        "error": "The map now shows Pakistan as the Government of Pakistan does. Waiting for a new approval."
       }
     ]
   },
