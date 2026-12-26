@@ -28,12 +28,23 @@ def _vignette(size: tuple[int, int]) -> Image.Image:
 CURVE = [min(255, max(0, int(255 * ((x / 255) + .16 * ((x / 255) - .42) * 4 * (x / 255) * (1 - x / 255))))) for x in range(256)] * 3
 
 
-def grade(im: Image.Image, fade: float = 1.0) -> Image.Image:
-    """Filmic finishing: contrast curve, colour, soft highlight bloom, vignette and fades."""
-    im = ImageEnhance.Color(im.convert("RGB").point(CURVE)).enhance(1.52)
+def grade(im: Image.Image, fade: float = 1.0, colour: float = 1.52, tint: tuple[float, ...] = (1, 1, 1), credit: str = "") -> Image.Image:
+    """Filmic finishing: contrast curve, colour, soft highlight bloom, vignette and fades. `tint` is the film's own colour, `credit` names who made a picture."""
+    im = ImageEnhance.Color(im.convert("RGB").point(CURVE)).enhance(colour)
+    if tuple(tint) != (1, 1, 1): im = im.point([min(255, round(v * k)) for k in tint for v in range(256)])
     small = im.resize((im.width // 4, im.height // 4), Image.BILINEAR).point(lambda v: int(max(0, v - 178) * .62)).filter(ImageFilter.GaussianBlur(im.height / 130))
     im = ImageChops.multiply(ImageChops.screen(im, small.resize(im.size, Image.BILINEAR)), _vignette(im.size))
+    if credit: write_credit(im, credit)
     return im if fade >= .999 else ImageEnhance.Brightness(im).enhance(max(0.0, fade))
+
+
+def write_credit(im: Image.Image, text: str) -> None:
+    """Small, in a corner on a wide film and under the subtitles on a phone film."""
+    from PIL import ImageDraw
+    from documentary_v2.graphics import font
+    W, H = im.size; d = ImageDraw.Draw(im); f = font(max(9, round(min(W, H) * .024)), text="A"); edge = {"font": f, "fill": (235, 230, 220), "stroke_width": max(1, H // 700), "stroke_fill": (12, 10, 8)}
+    if W > H: d.text((W * .985, H * .025), text, anchor="ra", **edge)
+    else: d.text((W / 2, H * .795), text, anchor="ma", **edge)
 
 
 def shard_range(total: int, shard: int, shards: int) -> tuple[int, int]:
@@ -62,7 +73,7 @@ def render(plan: dict[str, Any], a: int, b: int, out: Path, deadline: float | No
                 stage.update(f - start); raw = out / "raw.png"
                 bpy.context.scene.render.filepath = str(raw); bpy.ops.render.render(write_still=True)
                 tmp = out / f"f_{f:06d}.tmp.jpg"
-                grade(Image.open(raw), fade_at(shot, f - start, plan["fps"])).save(tmp, quality=96, subsampling=0); tmp.replace(out / f"f_{f:06d}.jpg"); done += 1
+                grade(Image.open(raw), fade_at(shot, f - start, plan["fps"]), 1.18 if shot["scene"].startswith("pic_") else 1.52, plan.get("tint") or (1, 1, 1), (shot.get("params") or {}).get("credit", "")).save(tmp, quality=96, subsampling=0); tmp.replace(out / f"f_{f:06d}.jpg"); done += 1
             print(f"[render] {shot['id']} {shot['scene']}: {done}/{len(todo)} frames, {(time.time() - t0) / max(1, done):.1f}s each", flush=True)
         start += n
     return missing

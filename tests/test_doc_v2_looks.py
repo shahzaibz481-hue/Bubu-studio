@@ -1,0 +1,75 @@
+"""Every film shows its own subject and never looks like an earlier one."""
+import json
+import tempfile
+import unittest
+from pathlib import Path
+from unittest import mock
+
+import numpy as np
+
+from documentary_v2 import imagery, looks, packs
+
+PACKS = {p["id"]: p for p in packs.load_all(Path("data/doc_v2/packs"))}
+
+
+def row(title="Harbour at dawn", licence="Public domain", **info):
+    return {"title": f"File:{title}.jpg", "imageinfo": [{"mime": "image/jpeg", "width": 3000, "height": 2000, "size": 900000, "thumburl": "https://thumb.wikimedia.org/a/960px-a.jpg", "descriptionurl": "https://commons.wikimedia.org/a", **info, "extmetadata": {"LicenseShortName": {"value": licence}, "Artist": {"value": "<a>Jane Roe</a>"}, "ImageDescription": {"value": "A harbour"}, **info.get("extmetadata", {})}}]}
+
+
+def fake(n, detail=True):
+    def collect(subject, pages, told, folder, tones, used, also=(), want=26):
+        told = [sorted(imagery.stems(t)) for t in told]
+        return [{"file": f"p{k:02d}.jpg", "detail": f"p{k:02d}d.jpg" if detail else "", "ratio": 1.5, "words": told[k % len(told)][:6], "title": f"{subject} {k}", "credit": "public domain, Wikimedia Commons", "page": ""} for k in range(n) if f"{subject} {k}" not in used]
+    return collect
+
+
+def hills(lat, lon, km, out, points=420):
+    y, x = np.mgrid[-1:1:60j, -1:1:60j]; np.savez_compressed(out, z=(900 * np.exp(-6 * (x * x + y * y)) - 50).astype(np.float32), km=km, x=0.0, y=0.0); return out
+
+
+class LooksTest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory(); self.addCleanup(self.tmp.cleanup); self.dir = Path(self.tmp.name); p = mock.patch("documentary_v2.relief.fetch", hills); p.start(); self.addCleanup(p.stop)
+
+    def dress(self, pack, past=(), n=24, pid="x"): return looks.dress(PACKS[pack], self.dir, list(past), pid, fake(n))
+
+    def test_a_film_shows_its_own_subject(self):
+        film, seen = self.dress("krakatoa-loudest-sound"); main = [s for c in film["chapters"] for s in c["shots"]]; own = [s for s in main if s["scene"] in packs.OWN_SCENES]
+        self.assertGreater(len(own), .7 * len(main)); self.assertTrue(film["chapters"][0]["shots"][0]["scene"].startswith("pic_")); self.assertFalse(packs.validate(film)); self.assertIn("terrain", {s["scene"] for s in main}); self.assertTrue(seen["pictures"])
+
+    def test_no_picture_twice_in_the_same_form(self):
+        film, _ = self.dress("krakatoa-loudest-sound"); files = [s["params"]["file"] for c in film["chapters"] for s in c["shots"] if s["scene"].startswith("pic_")]; self.assertEqual(len(files), len(set(files)))
+
+    def test_ready_made_scenes_of_recent_films_do_not_return(self):
+        _, first = self.dress("dutch-east-india-company-voc", pid="a"); film, second = self.dress("krakatoa-loudest-sound", [first], pid="b")
+        self.assertFalse(set(first["scenes"]) & set(second["scenes"])); self.assertNotEqual(first["palette"], second["palette"]); self.assertNotEqual(first["ways"], second["ways"]); self.assertFalse(set(first["pictures"]) & set(second["pictures"]))
+
+    def test_every_waiting_script_gets_a_valid_look_even_without_pictures(self):
+        for name in PACKS:
+            for n in (0, 3, 24):
+                with self.subTest(name=name, pictures=n): film, _ = self.dress(name, n=n); self.assertFalse([b for b in packs.validate(film) if "scene" in b or "empty" in b or "map" in b]); self.assertTrue(all(len(c["shots"]) >= 2 for c in film["chapters"] + film["shorts"]))
+
+    def test_the_same_production_always_gets_the_same_look(self): self.assertEqual(self.dress("krakatoa-loudest-sound"), self.dress("krakatoa-loudest-sound"))
+
+    def test_only_free_pictures_without_maps_are_used(self):
+        self.assertEqual(imagery.usable(row())["credit"], "Jane Roe, public domain, Wikimedia Commons"); self.assertTrue(imagery.usable(row(licence="CC BY 4.0"))); self.assertTrue(imagery.usable(row(licence="CC0")))
+        for licence in ("CC BY-SA 4.0", "CC BY-NC 2.0", "Fair use", "GFDL", ""): self.assertIsNone(imagery.usable(row(licence=licence)), licence)
+        for title in ("Map of India", "Pakistan location map", "Flag of Java", "Kashmir valley", "Company logo", "Prophet Muhammad", "Dead bodies on the beach"): self.assertIsNone(imagery.usable(row(title)), title)
+        self.assertIsNone(imagery.usable(row(width=500, height=300))); self.assertIn("/1920px-", imagery.usable(row())["url"]); self.assertIn("/1280px-", imagery.usable(row(width=1500))["url"])
+
+    def test_captions_are_read_from_the_article(self):
+        got = imagery.in_article("{{Infobox\n| image = Ship one.jpg\n| caption = The [[Ship|old ship]]\n}}\n[[File:Crew_two.jpg|thumb|upright|The crew of the [[Mary Celeste|ship]] in 1872]]"); self.assertEqual(got, {"Ship one.jpg": "The old ship", "Crew two.jpg": "The crew of the ship in 1872"})
+
+    def test_a_film_like_an_earlier_one_is_found(self):
+        rng = np.random.default_rng(1); a = [f"{int(''.join(map(str, rng.integers(0, 2, 256))), 2):064x}" for _ in range(40)]; b = [f"{int(''.join(map(str, rng.integers(0, 2, 256))), 2):064x}" for _ in range(40)]; past = [{"pid": "a", "title": "First", "marks": a}]
+        self.assertEqual(looks.likeness(b, past, "b"), (0.0, "")); share, which = looks.likeness(a[:10] + b[:30], past, "b"); self.assertGreater(share, looks.LIMIT); self.assertEqual(which, "First"); self.assertEqual(looks.likeness(a, past, "a")[0], 0)
+
+    def test_what_was_shown_is_remembered_once(self):
+        path = self.dir / "looks.json"; looks.remember(path, {"pid": "a", "pictures": ["x"], "shots": [[]]}); looks.remember(path, {"pid": "a", "marks": ["0"]}); self.assertEqual(looks.load(path), [{"pid": "a", "pictures": ["x"], "shots": [[]], "marks": ["0"]}])
+
+    def test_makers_are_named_in_the_description(self):
+        from documentary_v2.auto_producer import add_pictures
+        seo = {k: {"description": "Text"} for k in ("youtube", "youtube_shorts")}; add_pictures(seo, [{"credit": "Jane Roe, CC BY 4.0, Wikimedia Commons"}, {"credit": "public domain, Wikimedia Commons"}]); self.assertIn("Jane Roe, CC BY 4.0", seo["youtube"]["description"]); self.assertNotIn("public domain", seo["youtube"]["description"])
+
+
+if __name__ == "__main__": unittest.main()

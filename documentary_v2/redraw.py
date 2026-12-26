@@ -14,7 +14,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from documentary_v2 import auto_producer as A, media_checks as M, packs, parts, revoice, standards as S, storyboard as B
+from documentary_v2 import auto_producer as A, looks, media_checks as M, packs, parts, revoice, standards as S, storyboard as B
 
 PIECE = 48                          # frames in one slice
 Span = tuple[int, int]
@@ -93,7 +93,7 @@ def still_ours(pid: str, names: list[str], log: list[dict[str, Any]], when: date
 def main() -> int:
     ap = argparse.ArgumentParser(); ap.add_argument("command", choices=("list", "render", "finish", "apply")); ap.add_argument("--piece", type=int, default=0); ap.add_argument("--work", default="/tmp/redraw"); a = ap.parse_args()
     want = json.loads((A.DATA / "redraw_request.json").read_text(encoding="utf-8")); pid, version, work = want["pid"], int(want["version"]), Path(a.work); work.mkdir(parents=True, exist_ok=True)
-    item = next(i for i in A.load(A.DATA / "review_queue.json", []) if i["production_id"] == pid); pack = next(p for p in packs.load_all(A.DATA / "packs") if p["id"] == item["pack_id"]); v = plan(pid, pack); todo = spans(v, want["scenes"])
+    item = next(i for i in A.load(A.DATA / "review_queue.json", []) if i["production_id"] == pid); pack = looks.redress(next(p for p in packs.load_all(A.DATA / "packs") if p["id"] == item["pack_id"]), pid, A.DATA / "looks.json"); v = plan(pid, pack); todo = spans(v, want["scenes"])
     if a.command == "list": print(json.dumps(list(range(len(pieces(todo))))))
     elif a.command == "render":
         from documentary_v2 import render_shard as R

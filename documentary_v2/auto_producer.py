@@ -25,7 +25,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Callable
 
-from documentary_v2 import packs, seo_learning, standards as S
+from documentary_v2 import looks, packs, seo_learning, standards as S
 from documentary_v2.approval_manager import ApprovalManager
 from documentary_v2.categories import WEEKLY_CATEGORIES, get_category_for_date, select_sunday_champion_category
 from documentary_v2.checkpoint_manager import atomic_write_json, generate_production_id, utc_now_iso
@@ -182,7 +182,7 @@ def storyboard_all(pack: dict[str, Any], folder: Path, say: Callable[..., dict[s
     from documentary_v2 import storyboard as B
     jobs = [("main", "main", pack["chapters"], pack["title_en"])] + [(f"short-{i:02d}", "short", [s], s["title_en"]) for i, s in enumerate(pack["shorts"], 1)]; out = []
     for k, (vid, mode, sections, title) in enumerate(jobs):
-        plan = B.layout(sections, mode, B.narrate(sections, mode, folder / "audio" / vid, say), seed=11 + 100 * k); plan.update(id=vid, title=title); out.append(plan); print(f"[plan] {vid}: {plan['duration']:.1f}s, {plan['frames']} frames, {len(plan['shots'])} shots, pace {plan['speech_rate']:+d}%", flush=True)
+        plan = B.layout(sections, mode, B.narrate(sections, mode, folder / "audio" / vid, say), seed=11 + 100 * k); plan.update(id=vid, title=title, tint=(pack.get("look") or {}).get("tint")); out.append(plan); print(f"[plan] {vid}: {plan['duration']:.1f}s, {plan['frames']} frames, {len(plan['shots'])} shots, pace {plan['speech_rate']:+d}%", flush=True)
     return out
 
 
@@ -249,7 +249,7 @@ def cmd_plan(a: argparse.Namespace) -> int:
     try:
         if in_actions() and "bundle.tar.gz" in assets(tag): fetch_bundle(pid, work); print("[plan] reusing saved narration and storyboard")
         else:
-            videos = storyboard_all(pack, bundle, voice.say); prod = {"production_id": pid, "pack": pack, "videos": videos, "chunks": make_chunks(videos)}; atomic_write_json(bundle / "production.json", prod)
+            pack, look = looks.dress(pack, bundle, looks.load(DATA / "looks.json"), pid, tries=3 if in_actions() else 1); with_state(lambda: looks.remember(DATA / "looks.json", look), f"doc-v2: look of {pid}"); videos = storyboard_all(pack, bundle, voice.say); prod = {"production_id": pid, "pack": pack, "videos": videos, "chunks": make_chunks(videos)}; atomic_write_json(bundle / "production.json", prod)
             if in_actions():
                 with tarfile.open(work / "bundle.tar.gz", "w:gz") as t: t.add(bundle, "bundle")
                 ensure_release(tag, f"Work in progress: {pack['title_en']}", "Temporary render checkpoints for Documentary Studio V2. Removed automatically when the videos are finished."); upload(tag, work / "bundle.tar.gz")
@@ -335,6 +335,7 @@ def cmd_render(a: argparse.Namespace) -> int:
     work = Path(a.work); prod = fetch_bundle(a.pid, work); c = prod["chunks"][a.chunk]; name = slice_name(a.pid, c["id"])
     if in_actions() and {f"{name}.mp4", f"{name}.json"} <= assets(work_tag(a.pid)).keys(): print(f"[render] {name} already finished"); return 0
     v = next(x for x in prod["videos"] if x["id"] == c["video"]); s, e = R.shard_range(v["frames"], c["shard"], c["shards"]); frames = work / "frames" / name; t0 = time.time()
+    from documentary_v2 import scenes_real; scenes_real.ROOT[0] = work / "bundle"
     if R.render(v, s, e, frames, t0 + a.minutes * 60): print("[render] time limit reached; saved frames continue in the next run"); return 75
     import bpy
     R.encode(frames, s, e, v["fps"], work / f"{name}.mp4"); atomic_write_json(work / f"{name}.json", {**c, "start": s, "end": e, "blender": bpy.app.version_string, "engine": bpy.context.scene.render.engine if s < e else "", "seconds": round(time.time() - t0), "bytes": (work / f"{name}.mp4").stat().st_size})
@@ -378,6 +379,8 @@ def check(prod: dict[str, Any], v: dict[str, Any], r: dict[str, Any], seo: dict[
         ("no_black_screens", not a["black"], "No black screen of half a second or more" if not a["black"] else f"Black for {max(a['black']):.1f}s"), ("animation_and_movement", not a["freeze"], "Picture never stands still for 2.5s" if not a["freeze"] else f"Frozen for {max(a['freeze']):.1f}s"),
         ("visual_variety", looks >= {"main": 12, "short": 3, "clip": 2, "sample": 3}[v["mode"]], f"{looks} clearly different pictures"), ("audio_video_sync", a["av_gap"] <= .15, f"Sound and picture lengths differ by {a['av_gap']:.2f}s"), ("no_silent_gaps", not a["silence"], "No silent gaps" if not a["silence"] else f"Silent for {max(a['silence']):.1f}s"),
         ("loudness", -12 <= a["lufs"] <= -7, f"{a['lufs']:.1f} LUFS"), ("caption_sync", *sync), ("narration_clarity", *clear)]
+    if v["mode"] != "clip":     # the parts are cut from the documentary, which is checked here
+        r["marks"] = looks.frames_of(r["picture"]); share, which = looks.likeness(r["marks"], looks.load(DATA / "looks.json"), prod["production_id"]); measured.append(("own_pictures", share <= looks.LIMIT, f"{share:.0%} of the pictures look like an earlier film" + (f" ({which})" if which else "")))
     return run_qc_gate(r["video"], r["thumb"], r["subs"], r["sources"], seo, S.RESOLUTION[v["mode"]], S.RESOLUTION[v["mode"]], measured=measured, is_main_production=v["mode"] in ("main", "sample"), is_sample=v["mode"] == "sample", is_clip=clip, voice_narrated=sync[0], music_present=a["lufs"] > -40, translation_status={k: "ok" if all(x.get(k) for x in v["lines"]) else "incomplete" for k in ("ur", "en", "hi")}, category_title=category, production_id=prod["production_id"], render_engine="blender_3d" if len(real) == len(r["render"]) else "unverified", data_graphics_present=bool(shown), cinematic_3d_verified=len(real) == len(r["render"]), blender_chapters_rendered=max(1, len(shots)) if len(real) == len(r["render"]) else 0, total_chapters=max(1, len(shots)))
 
 
@@ -398,7 +401,18 @@ def record_for(prod: dict[str, Any], v: dict[str, Any], r: dict[str, Any], qc: d
     return {"production_id": pid if main else f"{pid}-{v['id']}", "main_production_id": pid, "pack_id": pack["id"], "mode": v["mode"], "title": f"{pack['title_en']} | Part {v['part']}/{v['parts']}" if clip else pack["title_en"] if main else r["section"]["title_en"], **({"part": v["part"], "parts": v["parts"]} if clip else {}), "on_screen_language": "English", "summary": pack["summary_en"], "language": "Urdu", "category": category, "category_slug": pack["category_slug"],
         "duration_seconds": qc["duration_seconds"], "size_mb": round(r["video"].stat().st_size / 1048576, 2), "output_resolution": S.RESOLUTION[v["mode"]], "native_resolution": S.RESOLUTION[v["mode"]], "fps": v["fps"], "render_engine": qc["render_engine"], "render_evidence": {"software": f"Blender {r['render'][0].get('blender')}", "frames": v["frames"], "machine_minutes": round(sum(m["seconds"] for m in r["render"]) / 60)},
         "video_path": f"data/doc_v2/runs/{pid}/{r['video'].name}", "video_url": base + r["video"].name, "thumbnail_url": base + r["thumb"].name, "subtitle_urls": {k: f"{RAW}{SUBS}/{pid}/{v['id']}_{p.name}" for k, p in r["subs"].items()}, "audio": {"engine": ", ".join(v["voice_engines"]), "voice_narrated": True}, "sources": r["sources"], "facts": [f for f in pack["facts"] if ids & set(f["sources"])],
-        "chapters": [{"start": round(t, 1), "title": n} for t, n in zip(v["chapter_starts"], v["chapter_titles"])] if main else [], "seo": seo, "qc_passed": qc["qc_passed"], "qc": qc, "script_origin": pack.get("origin", "local_model"), **{k: pack.get(k) for k in ("series_topic_id", "episode_id", "part_number", "total_parts")}}
+        "chapters": [{"start": round(t, 1), "title": n} for t, n in zip(v["chapter_starts"], v["chapter_titles"])] if main else [], "seo": seo, "qc_passed": qc["qc_passed"], "qc": qc, "script_origin": pack.get("origin", "local_model"), "pictures": pack.get("pictures", []), **{k: pack.get(k) for k in ("series_topic_id", "episode_id", "part_number", "total_parts")}}
+
+
+def add_pictures(seo: dict[str, Any], pictures: list[dict[str, Any]]) -> None:
+    """Name the makers of the pictures under the sources, as their licences ask, as far as the platform leaves room."""
+    makers = list(dict.fromkeys(p["credit"].removesuffix(", Wikimedia Commons") for p in pictures if not p["credit"].startswith("public domain")))
+    if not makers: return
+    for platform, room in (("youtube", 4700), ("youtube_shorts", 4700)):
+        text = seo[platform]["description"]; line = "\n\nPictures (Wikimedia Commons): "
+        for m in makers:
+            if len((text + line + m).encode()) < room: line += m + "; "
+        seo[platform]["description"] = text + line.rstrip("; ")
 
 
 def all_delivered(prod: dict[str, Any]) -> bool:
@@ -409,7 +423,7 @@ def all_delivered(prod: dict[str, Any]) -> bool:
 
 def cmd_finish(a: argparse.Namespace) -> int:
     from documentary_v2 import graphics, parts
-    work = Path(a.work); pid = a.pid; prod = fetch_bundle(pid, work); group = a.group; videos = [v for v in prod["videos"] if (v["mode"] != "short") == (group == "main")]; category = get_category_title_for_slug(prod["pack"]["category_slug"], "Documentary"); tag = f"doc-v2-{pid}"; base = f"{S.RELEASE_BASE}{tag}/"; stage = "assembly"; records, failures = [], []
+    work = Path(a.work); pid = a.pid; prod = fetch_bundle(pid, work); group = a.group; videos = [v for v in prod["videos"] if (v["mode"] != "short") == (group == "main")]; category = get_category_title_for_slug(prod["pack"]["category_slug"], "Documentary"); tag = f"doc-v2-{pid}"; base = f"{S.RELEASE_BASE}{tag}/"; stage = "assembly"; records, failures = [], []; marks: list[str] = []
     try:
         if in_actions(): download(work_tag(pid), "part_*", work)
         if in_actions(): ensure_release(tag, prod["pack"]["title_en"], "Review copy from Documentary Studio V2. Not published on any social platform.")
@@ -419,9 +433,10 @@ def cmd_finish(a: argparse.Namespace) -> int:
         style_for = lambda v: seo_learning.pick_style(seen, v["mode"], sum(r["mode"] == v["mode"] for r in made) + (int(v["id"][-1]) - 1 if v["mode"] == "short" else 0)) if v["mode"] in seo_learning.STYLES else "search"      # the two Shorts of a day try two patterns
         while jobs:
             v, r = jobs.pop(0); stage = "assembly"; r = r or assemble(prod, v, work, work / "out" / v["id"]); lines = v["lines"]; sec = r["section"]; chap = list(zip(v["chapter_starts"], v["chapter_titles"])) if v["mode"] == "main" else None
-            seo = build_platform_seo(sec["title_en"] if sec else prod["pack"]["title_en"], category, lines[0]["en"], prod["pack"]["summary_en"] if not sec else " ".join(x["en"] for x in lines[1:3]), prod["pack"]["keywords"], r["sources"], chapters=chap, mode=v["mode"], part=(v.get("part", 0), v.get("parts", 0)), subject=subject, searches=searches, scene=v.get("scene", ""), after=v.get("next", ""), question=comment_question(lines), opening=opening_question(lines), style=style_for(v), native=(lines[0].get("ur", ""), lines[0].get("hi", ""))); print(f"[seo] {v['id']}: {sum(c['passed'] for c in seo['checks'])} of {len(seo['checks'])} search rules met" + "".join(f"; not met: {c['name']}" for c in seo["checks"] if not c["passed"])); stage = "quality_check"; qc = check(prod, v, r, seo, category); bad = [f"{c['name']}: {c['detail']}" for c in qc["checks"] if not c["passed"] and c["severity"] == "error"]; print(f"[qc] {v['id']}: {'PASS' if qc['qc_passed'] else 'FAIL ' + '; '.join(bad)}", flush=True); atomic_write_json(work / "out" / v["id"] / "qc.json", qc)
+            seo = build_platform_seo(sec["title_en"] if sec else prod["pack"]["title_en"], category, lines[0]["en"], prod["pack"]["summary_en"] if not sec else " ".join(x["en"] for x in lines[1:3]), prod["pack"]["keywords"], r["sources"], chapters=chap, mode=v["mode"], part=(v.get("part", 0), v.get("parts", 0)), subject=subject, searches=searches, scene=v.get("scene", ""), after=v.get("next", ""), question=comment_question(lines), opening=opening_question(lines), style=style_for(v), native=(lines[0].get("ur", ""), lines[0].get("hi", ""))); print(f"[seo] {v['id']}: {sum(c['passed'] for c in seo['checks'])} of {len(seo['checks'])} search rules met" + "".join(f"; not met: {c['name']}" for c in seo["checks"] if not c["passed"])); add_pictures(seo, prod["pack"].get("pictures", [])); stage = "quality_check"; qc = check(prod, v, r, seo, category); bad = [f"{c['name']}: {c['detail']}" for c in qc["checks"] if not c["passed"] and c["severity"] == "error"]; print(f"[qc] {v['id']}: {'PASS' if qc['qc_passed'] else 'FAIL ' + '; '.join(bad)}", flush=True); atomic_write_json(work / "out" / v["id"] / "qc.json", qc)
             if not qc["qc_passed"]: failures.append(f"{v['id']}: {'; '.join(bad)}"); continue
             if v["mode"] == "main": jobs += [(p["plan"], {**r, **p, "section": None}) for p in parts.build(v, r["picture"], r["mix"], r["voice"], work / "out", r["credit"], graphics.ASSETS)]
+            if r.get("marks") and v["mode"] == "main": marks = r["marks"]
             stage = "hosting"; named = []
             for p in r["subs"].values(): q = p.with_name(f"{v['id']}_{p.name}"); shutil.copy(p, q); named.append(q)
             if in_actions(): upload(tag, r["video"], r["thumb"], *named); verify_url(base + r["video"].name, r["video"].stat().st_size)
@@ -441,6 +456,7 @@ def cmd_finish(a: argparse.Namespace) -> int:
         return 1 if failures else 0
     def deliver() -> None:
         copy_subtitles()
+        if marks: looks.remember(DATA / "looks.json", {"pid": pid, "title": prod["pack"]["title_en"], "marks": marks})
         mgr = ApprovalManager(DATA / "review_queue.json"); have = {x["production_id"] for x in load(DATA / "review_queue.json", [])}
         for x in records:
             if x["production_id"] not in have: mgr.submit_for_review(x)

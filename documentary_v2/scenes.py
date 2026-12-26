@@ -850,6 +850,8 @@ def planet(s: Stage):
 
 
 SCENES: dict[str, Callable[[Stage], None]] = {f.__name__: f for f in (ancient_city, drain, great_bath, excavation, desert_pyramid, map3d, bars, timeline, black_hole, infall, star_orbits, spacetime, merger, radio_dishes, globe, ocean_ship, mountains, modern_city, factory, archive, planet)}
+from documentary_v2 import scenes_real      # noqa: E402  (needs Blender, like this file)
+SCENES.update(scenes_real.REAL)
 
 
 def build(shot: dict[str, Any], frames: int, fps: int, width: int, height: int, cache: Path | None = None) -> Stage:

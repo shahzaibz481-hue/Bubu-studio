@@ -1,0 +1,178 @@
+"""Every film gets a look of its own, made from its own subject.
+
+The script says what is told; this file decides what is seen: real pictures of the subject (`imagery`), the real landscape of
+the place (`relief`), and colours, light, weather and camera that the last films did not have. A ready-made 3D scene is used
+only when the script asked for it, and never when one of the last films already showed it. `data/doc_v2/looks.json` remembers what every film
+showed; `likeness` compares a finished film with all of them, and a film that looks like an earlier one does not pass.
+"""
+from __future__ import annotations
+
+import copy
+import hashlib
+import json
+import random
+import re
+import subprocess
+import time
+from pathlib import Path
+from typing import Any
+from urllib.parse import unquote
+
+from documentary_v2 import imagery, packs, relief
+
+REST = 8                 # films before a ready-made scene may come back
+KEEP = 150               # films remembered
+SHOTS = {"main": 4, "short": 4}
+SAME = 46                # bits of 256 in which two frames may differ and still count as the same picture
+ENOUGH = 10              # pictures a film should at least have
+LIMIT = .12              # share of a film that may look like an earlier film
+PALETTES = [             # name, shadow, middle, light of toned pictures, tint of the whole film, sky of the landscape
+    ("ember", "#1a0508", "#c2512b", "#ffe9c4", (1.05, .98, .92), "dusk"), ("lagoon", "#03141c", "#2a8a93", "#f3f6dd", (.94, 1.01, 1.06), "day"), ("violet", "#0e0820", "#8a5bb8", "#ffe6d6", (1.02, .96, 1.07), "dawn"), ("moss", "#071108", "#6d8f3c", "#fbf3cf", (.98, 1.05, .93), "gold"),
+    ("cobalt", "#040a22", "#3e6fc4", "#fff0d8", (.94, .99, 1.09), "dawn"), ("saffron", "#1b0d02", "#d8922b", "#fff5da", (1.07, 1.01, .88), "gold"), ("rose", "#1c0713", "#c65a7c", "#ffeadf", (1.06, .96, 1.0), "dusk"), ("silver", "#0b0f14", "#7d93a3", "#fbfaf2", (.98, 1.0, 1.04), "day")]
+WAYS = [("pic_table", "pic_tiles"), ("pic_hall", "pic_wall"), ("pic_tiles", "pic_hall"), ("pic_wall", "pic_table"), ("pic_hall", "pic_table"), ("pic_wall", "pic_tiles")]
+MOODS = [("embers", r"volcan|erupt|fire\b|burn|lava|explo|bomb|furnace"), ("snow", r"antarc|arctic|polar|\bice\b|snow|glaci|himalay|frozen"), ("stars", r"black hole|galax|planet|\bstars?\b|space|universe|telescope|asteroid|comet"), ("spray", r"\bships?\b|sail|shipwreck|voyage|captain|harbour"), ("dust", r"desert|ancient|ruin|excavat|tomb|pyramid|archaeolog")]
+
+
+def load(path: Path) -> list[dict[str, Any]]: return json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
+
+
+def told(sections: list[dict[str, Any]]) -> list[str]: return [f"{c.get('title_en', '')}. " + " ".join(x["en"] for x in c["lines"]) for c in sections]
+
+
+def pages_of(pack: dict[str, Any]) -> list[str]:
+    """The Wikipedia articles the script was written from, then the subject itself."""
+    own = [unquote(m.group(1)).replace("_", " ") for s in pack["sources"] if (m := re.search(r"en\.wikipedia\.org/wiki/([^?#]+)", s.get("url", "")))]; return list(dict.fromkeys([*own, pack.get("subject") or pack["title_en"]]))[:4]
+
+
+def mood_of(text: str) -> str:
+    n = {name: len(re.findall(rx, text, re.I)) for name, rx in MOODS}; best = max(n, key=n.get); return best if n[best] >= 3 else "dust"
+
+
+def least_used(options: list[Any], names: list[str], recent: list[str], rng: random.Random) -> Any:
+    """The option that was used longest ago; among equals, by chance."""
+    last = {n: i for i, n in enumerate(recent)}; oldest = min(last.get(n, -1) for n in names); return rng.choice([o for o, n in zip(options, names) if last.get(n, -1) == oldest])
+
+
+def place_of(pack: dict[str, Any]) -> tuple[float, float, str] | None:
+    """Where the story happens: the main pin of its map."""
+    for want in (True, False):
+        for c in pack["chapters"] + pack["shorts"]:
+            for s in c["shots"]:
+                for m in (s.get("params") or {}).get("markers", []):
+                    if s["scene"] == "map3d" and "lat" in m and (m.get("main") or not want): return m["lat"], m["lon"], m["label"]
+    return None
+
+
+def ground(pack: dict[str, Any], folder: Path, text: str) -> list[dict[str, Any]]:
+    """The real landscape around the place, near and far. Left out where the ground is flat, because there is nothing to see."""
+    import numpy as np
+    spot = place_of(pack); out = []
+    if not spot: return []
+    lat, lon, name = spot
+    for km in (28, 120):
+        file = folder / f"ground{km}.npz"
+        try: z = np.load(relief.fetch(lat, lon, km, file))["z"]
+        except (OSError, ValueError) as exc: print(f"[look] no landscape: {exc}"); continue
+        land = z[z > 1]
+        if land.size < z.size * .02 or float(np.percentile(land, 99) - np.percentile(land, 1)) < (90 if land.size < z.size * .95 else 150): continue
+        wild = "ice" if abs(lat) > 62 else "ash" if km < 60 and re.search(r"volcan", text, re.I) and abs(lat) > 15 else "tropic" if abs(lat) < 13 else "desert" if re.search(r"desert|arid|sand dune|indus|egypt|sahara", text, re.I) else "temperate"
+        out.append({"file": f"look/{file.name}", "land": wild, "label": name, "credit": relief.CREDIT, "plume": bool(km < 60 and re.search(r"volcan", text, re.I) and re.search(r"erupt", text, re.I))})
+    return out
+
+
+def assign(needs: list[tuple[int, int]], texts: list[str], pics: list[dict[str, Any]], again: int = 2) -> dict[tuple[int, int], tuple[dict[str, Any], bool]]:
+    """The picture for every shot: the one that belongs to what is said, each new one before any is shown a second time."""
+    words = [imagery.stems(t) for t in texts]; rare = {w: 1 / sum(w in p["words"] for p in pics) ** .5 for p in pics for w in p["words"]}; uses = {p["file"]: [] for p in pics}; out: dict[tuple[int, int], tuple[dict[str, Any], bool]] = {}
+    fit = lambda c, k: sum(rare[w] for w in pics[k]["words"] if w in words[c]) + .5 / (1 + k)
+    for turn in range(again):
+        while (free := [n for n in needs if n not in out]) and (left := [k for k, p in enumerate(pics) if len(uses[p["file"]]) == turn and (turn == 0 or p["detail"])]):
+            best = max(((fit(c, k) - (9 if c in uses[pics[k]["file"]] else 0) - (.8 if any(abs(c - x) == 1 for x in uses[pics[k]["file"]]) else 0), (c, j), k) for c, j in free for k in left), key=lambda x: (x[0], -x[1][0], -x[1][1]))
+            _, slot, k = best; out[slot] = (pics[k], turn > 0); uses[pics[k]["file"]].append(slot[0])
+    return out
+
+
+def sequence(own: list[dict[str, Any]], place: dict[str, Any] | None, n: int, lead: bool) -> list[dict[str, Any] | None]:
+    """Order inside a chapter: pictures (None) around the map, chart or landscape. The film opens on a picture of its subject."""
+    fixed = ([place] if place else []) + own; fixed = fixed[:n - 1]; out: list[dict[str, Any] | None] = [None] * n; at = 1
+    for s in fixed: out[at] = s; at = at + 2 if at + 2 < n else 0 if not lead and out[0] is None else next((i for i, x in enumerate(out) if x is None), at)
+    return out
+
+
+def dress(pack: dict[str, Any], bundle: Path, remembered: list[dict[str, Any]], pid: str, collect: Any = None, tries: int = 1) -> tuple[dict[str, Any], dict[str, Any]]:
+    """The same script with a look of its own. Returns the pack for this film and what has to be remembered about it."""
+    out = copy.deepcopy(pack); rng = random.Random(int(hashlib.sha1(pid.encode()).hexdigest()[:8], 16)); past = [r for r in remembered if r["pid"] != pid]; near = past[-REST:]; sections = out["chapters"] + out["shorts"]; texts = told(sections); everything = " ".join(texts); subject = pack.get("subject") or pack["title_en"]; folder = bundle / "look"; folder.mkdir(parents=True, exist_ok=True)
+    pal = least_used(PALETTES, [p[0] for p in PALETTES], [r.get("palette", "") for r in past], rng); ways = least_used(WAYS, ["+".join(w) for w in WAYS], [r.get("ways", "") for r in past], rng); mood = mood_of(everything); mid = tuple(int(pal[2][i:i + 2], 16) / 255 for i in (1, 3, 5)); tones = (pal[1], pal[3], pal[2])
+    find = lambda: (collect or imagery.collect)(subject, pages_of(pack), texts, folder, tones, {t for r in past for t in r.get("pictures", [])}, tuple(k for k in pack.get("keywords", []) if not re.search(r"documentary|urdu|hindi|history$", k, re.I))[:5])
+    pics: list[dict[str, Any]] = []
+    for attempt in range(tries):         # a busy Wikimedia is asked again later: a film without its own pictures is the exception
+        if attempt: time.sleep(300)
+        try: pics = max(pics, find(), key=len)
+        except (OSError, ValueError, KeyError) as exc: print(f"[look] no pictures: {exc}")
+        if len(pics) >= ENOUGH: break
+    lands = ground(pack, folder, everything); seen = {s for r in near for s in r.get("scenes", [])}; room = 2 * sum(bool(p["detail"]) for p in pics) + sum(not p["detail"] for p in pics); total = len(out["chapters"]) * SHOTS["main"]; spare = max(2, total - room) if pics else total; counted: dict[str, int] = {}; turns = [rng.randrange(4), rng.randrange(4)]; landed = 0
+    print(f"[look] {len(pics)} pictures of {subject}, {len(lands)} landscapes, colours {pal[0]}, shown as {' and '.join(ways)}, air {mood}")
+    def earth(i: int) -> dict[str, Any] | None:
+        nonlocal landed
+        if not lands: return None
+        g = lands[(i + 1) % len(lands)]; cam = (turns[0] + landed) % 4; landed += 1; return {"scene": "terrain", "cam": cam, "weight": 1.0, "params": {**g, "sky": (pal[5], "gold", "day", "dusk")[landed % 4 if landed > 1 else 0], "accent": [min(1.0, c * 1.25) for c in mid], **({"label": ""} if landed > 3 else {})}}
+    needs, plans = [], []
+    for c, sec in enumerate(sections):
+        main = c < len(out["chapters"]); n = SHOTS["main" if main else "short"]
+        if not main: counted = {} if c == len(out["chapters"]) else counted
+        own = []
+        for s in sec["shots"]:
+            data = s["scene"] in packs.DATA_SCENES; k = s["scene"] if not data else s["scene"] + json.dumps(s.get("params"), sort_keys=True)[:80]
+            if counted.get(k, 0) >= (1 if pics or lands else 3) or (not data and (s["scene"] in seen or spare <= 0)): continue
+            counted[k] = counted.get(k, 0) + 1; spare -= 0 if data else 1; own.append(s)
+        row = sequence(own[:n - 1], earth(c) if (c in (1, 4) if main else True) else None, n, c == 0 or not main); plans.append(row); needs += [(c, j) for j, x in enumerate(row) if x is None]
+    given = assign([x for x in needs if x[0] < len(out["chapters"])], texts, pics); shorts = [x for x in needs if x[0] >= len(out["chapters"])]
+    for c in sorted({x[0] for x in shorts}): given |= assign([x for x in shorts if x[0] == c], texts, pics, 1)      # a Short is a video of its own: the best pictures may be used again
+    shown = 0; last = ""
+    for c, (sec, row) in enumerate(zip(sections, plans)):
+        shots = []
+        for j, x in enumerate(row):
+            if x is None and (c, j) in given:
+                p, closer = given[c, j]; way = "pic_depth" if j == 0 or shown % 5 not in (1, 3) or closer else ways[(shown % 5) // 2]; way = "pic_depth" if way == last and way != "pic_depth" else way; others = [q["file"] for q in sorted(pics, key=lambda q: -len(set(q["words"]) & imagery.stems(texts[c]))) if q is not p][:4]
+                x = {"scene": way, "cam": (turns[1] + shown) % 3, "weight": 1.0, "params": {"file": f"look/{p['detail'] if closer else p['file']}", "credit": p["credit"], "tone": [round(v, 3) for v in mid], "mood": mood, **({"more": [f"look/{o}" for o in others]} if way in ("pic_wall", "pic_table", "pic_hall") else {})}}; shown += 1
+            if x is not None: shots.append(x); last = x["scene"]
+        while len(shots) < 3:            # too few pictures: the landscape from another side, then the scenes the script asked for
+            extra = earth(c) if landed < 9 else None; asked = [s for s in sec["shots"] if s["scene"] not in packs.DATA_SCENES and not any(y["scene"] == s["scene"] and y.get("cam") == s.get("cam") for y in shots)]; asked.sort(key=lambda s: (s["scene"] in seen, s["scene"] in [y["scene"] for y in shots]))
+            if extra and not any(y["scene"] == "terrain" for y in shots): shots.append(extra)
+            elif asked: shots.append(asked[0] if asked[0] not in shots else {**asked[0], "cam": (asked[0].get("cam", 0) + 1) % 3})
+            else: break
+        sec["shots"] = shots or sec["shots"]
+    out["look"] = {"palette": pal[0], "tint": list(pal[4])}; made = [s for sec in sections for s in sec["shots"]]; from_pics = {s["params"]["file"] for s in made if "file" in (s.get("params") or {})}
+    shown_pics = [p for p in pics if {f"look/{p['file']}", f"look/{p['detail']}"} & from_pics]; out["pictures"] = [{k: p[k] for k in ("title", "credit", "page")} for p in shown_pics]
+    return out, {"pid": pid, "pack_id": pack["id"], "title": pack["title_en"], "palette": pal[0], "ways": "+".join(ways), "scenes": sorted({s["scene"] for s in made} - packs.DATA_SCENES - packs.OWN_SCENES), "pictures": [p["title"] for p in shown_pics], "shots": [[{k: s[k] for k in ("scene", "cam", "weight", "params") if k in s} for s in sec["shots"]] for sec in sections]}
+
+
+def remember(path: Path, row: dict[str, Any]) -> None:
+    from documentary_v2.checkpoint_manager import atomic_write_json
+    rows = load(path); old = next((r for r in rows if r["pid"] == row["pid"]), {}); rows = [r for r in rows if r["pid"] != row["pid"]] + [{**old, **row}]
+    for r in rows[:-12]: r.pop("shots", None)        # only needed while a film can still be corrected
+    atomic_write_json(path, rows[-KEEP:])
+
+
+def redress(pack: dict[str, Any], pid: str, path: Path) -> dict[str, Any]:
+    """The shots a finished film really has, for corrections made later."""
+    row = next((r for r in load(path) if r["pid"] == pid and r.get("shots")), None)
+    if not row: return pack
+    out = copy.deepcopy(pack)
+    for sec, shots in zip(out["chapters"] + out["shorts"], row["shots"]): sec["shots"] = shots
+    return out
+
+
+def frames_of(video: Path, every: float = 3.0) -> list[str]:
+    """Fingerprints of a film, one every three seconds, without the strip where the subtitles are."""
+    from PIL import Image
+    w, h = 136, 96; raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(video), "-an", "-vf", f"fps=1/{every},crop=iw:ih*0.76:0:ih*0.07,scale={w}:{h}", "-f", "rawvideo", "-pix_fmt", "gray", "-"], check=True, capture_output=True).stdout
+    return [f"{imagery.dhash(Image.frombytes('L', (w, h), raw[i:i + w * h])):064x}" for i in range(0, len(raw) - w * h + 1, w * h)]
+
+
+def likeness(marks: list[str], remembered: list[dict[str, Any]], pid: str) -> tuple[float, str]:
+    """The share of this film that looks like one earlier film, and which film that is."""
+    mine = [int(m, 16) for m in marks]; worst = (0.0, "")
+    for r in remembered:
+        if r["pid"] == pid or not r.get("marks") or not mine: continue
+        theirs = [int(m, 16) for m in r["marks"]]; share = sum(any(imagery.alike(a, b) <= SAME for b in theirs if bin(b).count("1") > 12) for a in mine if bin(a).count("1") > 12) / len(mine); worst = max(worst, (share, r["title"])) if share else worst
+    return worst

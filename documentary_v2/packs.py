@@ -12,7 +12,8 @@ from documentary_v2 import standards as S
 from documentary_v2.topic_engine import normalize_title
 
 DATA_SCENES = {"bars", "timeline", "map3d"}
-SCENE_NAMES = {"ancient_city", "drain", "great_bath", "excavation", "desert_pyramid", "map3d", "bars", "timeline", "black_hole", "infall", "star_orbits", "spacetime", "merger", "radio_dishes", "globe", "ocean_ship", "mountains", "modern_city", "factory", "archive", "planet"}
+OWN_SCENES = {"pic_depth", "pic_wall", "pic_table", "pic_hall", "pic_tiles", "terrain"}   # made from the subject itself, see looks.py
+SCENE_NAMES = OWN_SCENES | {"ancient_city", "drain", "great_bath", "excavation", "desert_pyramid", "map3d", "bars", "timeline", "black_hole", "infall", "star_orbits", "spacetime", "merger", "radio_dishes", "globe", "ocean_ship", "mountains", "modern_city", "factory", "archive", "planet"}
 MAX_SIMILARITY = 0.55
 SUBJECT_REST_DAYS = 180   # the same subject may return only after this, and only as a different film
 URDU, HINDI, LATIN = re.compile(r"[\u0600-\u06ff]"), re.compile(r"[\u0900-\u097f]"), re.compile(r"[A-Za-z]{3,}")

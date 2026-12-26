@@ -8,7 +8,7 @@ from pathlib import Path
 import numpy as np
 
 SR = 48000
-AMBIENCE = {"drain": "water", "great_bath": "water", "ocean_ship": "sea", "mountains": "wind", "excavation": "wind", "desert_pyramid": "wind", "ancient_city": "wind", "radio_dishes": "night", "modern_city": "hum", "factory": "hum"}
+AMBIENCE = {"terrain": "wind", "drain": "water", "great_bath": "water", "ocean_ship": "sea", "mountains": "wind", "excavation": "wind", "desert_pyramid": "wind", "ancient_city": "wind", "radio_dishes": "night", "modern_city": "hum", "factory": "hum"}
 SCALES = {  # root Hz and mode, chosen per category mood
     "history-civilizations": (146.83, (0, 1, 4, 5, 7, 8, 10)), "mystery-unsolved": (130.81, (0, 2, 3, 5, 7, 8, 11)), "science-universe": (110.0, (0, 2, 4, 6, 7, 9, 11)),
     "real-stories-events": (146.83, (0, 2, 3, 5, 7, 8, 10)), "business-billionaires": (130.81, (0, 2, 4, 5, 7, 9, 10)), "hidden-world-geography": (123.47, (0, 2, 3, 5, 7, 9, 10))}
