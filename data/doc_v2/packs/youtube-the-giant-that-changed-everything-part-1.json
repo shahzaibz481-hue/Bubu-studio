@@ -1,0 +1,790 @@
+{
+  "id": "youtube-the-giant-that-changed-everything-part-1",
+  "subject": "YouTube",
+  "category_slug": "business-billionaires",
+  "title_en": "YouTube: The Giant That Changed Everything (Part 1 of 2)",
+  "summary_en": "This documentary explores the meteoric rise of YouTube from a small startup to a global media powerhouse. It examines how a simple video-sharing site transformed human communication, entertainment, and the global economy.",
+  "keywords": [
+    "YouTube",
+    "History of YouTube",
+    "YouTube growth facts",
+    "Evolution of social media",
+    "YouTube business model",
+    "Digital revolution documentary",
+    "How YouTube started"
+  ],
+  "sources": [
+    {
+      "id": "wiki",
+      "title": "Wikipedia: YouTube",
+      "url": "https://en.wikipedia.org/wiki/YouTube"
+    },
+    {
+      "id": "src1",
+      "title": "bbc.com: How a computer that 'drunk dials' videos is exposing YouTube's secrets",
+      "url": "https://www.bbc.com/future/article/20250213-youtube-at-20-a-computer-that-drunk-dials-online-videos-reveals-statistics-that-google-doesnt-want-you-to-know"
+    }
+  ],
+  "facts": [
+    {
+      "claim": "YouTube was founded on February 14, 2005.",
+      "quote": "YouTube was founded on February 14, 2005, by Chad Hurley, Jawed Karim, and Steve Chen",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "YouTube reached more than 2.7 billion monthly active users in January 2024.",
+      "quote": "In January 2024, YouTube had reached more than 2.7 billion monthly active users",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Google purchased YouTube for 1.65 billion USD in 2006.",
+      "quote": "On November 13, 2006, YouTube was purchased by Google for 1.65 billion USD",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "YouTube's advertising revenue was $40.4 billion in 2025.",
+      "quote": "In 2025, YouTube's advertising revenue was $40.4 billion.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "There were approximately 14.8 billion videos on the platform by mid-2024.",
+      "quote": "as of mid-2024, there were approximately 14.8 billion videos in total.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "estimate"
+    },
+    {
+      "claim": "Susan Wojcicki became the CEO of YouTube in February 2014.",
+      "quote": "In February 2014, Susan Wojcicki was appointed CEO of YouTube.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "YouTube purchased an office park for $215 million in January 2016.",
+      "quote": "In January 2016, YouTube expanded its headquarters in San Bruno by purchasing an office park for $215 million.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "YouTube launched the YouTube Red premium service in 2015.",
+      "quote": "the service continued to evolve in 2015 when YouTube announced YouTube Red, a new premium service",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "YouTube released a mobile app for children called YouTube Kids in 2015.",
+      "quote": "YouTube released a mobile app known as YouTube Kids in 2015, which was designed to provide an experience optimized for children.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "One billion hours of YouTube videos were watched every day by February 2017.",
+      "quote": "By February 2017, one billion hours of YouTube videos were being watched every day",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "YouTube accounted for an estimated 16% of all internet traffic in 2024.",
+      "quote": "Forbes estimated that YouTube accounted for 16% of all internet traffic, as of 2024",
+      "sources": [
+        "wiki"
+      ],
+      "status": "estimate"
+    },
+    {
+      "claim": "Visitors spent an average of 15 minutes a day on YouTube in 2012.",
+      "quote": "In January 2012, it was estimated that visitors to YouTube spent an average of 15 minutes a day on the site",
+      "sources": [
+        "wiki"
+      ],
+      "status": "estimate"
+    },
+    {
+      "claim": "Two billion views were removed from Universal and Sony music videos in December 2012.",
+      "quote": "In December 2012, two billion views were removed from the view counts of Universal and Sony music videos on YouTube",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "YouTube started hiding dislike counts on videos on November 11, 2021.",
+      "quote": "On November 11, 2021, after testing out this change in March of the same year, YouTube announced it would start hiding dislike counts on videos",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "YouTube has an estimated 14.8 billion videos.",
+      "quote": "YouTube has an estimated 14.8 billion videos",
+      "sources": [
+        "wiki",
+        "src1"
+      ],
+      "status": "estimate"
+    },
+    {
+      "claim": "Just over 85% of videos have fewer than 1,000 views.",
+      "quote": "Just over 85% have fewer than 1,000 views.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "YouTube Premium was originally announced on November 12, 2014.",
+      "quote": "YouTube Premium was originally announced on November 12, 2014, as \"Music Key\"",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The service was relaunched as YouTube Red on October 28, 2015.",
+      "quote": "On October 28, 2015, the service was relaunched as YouTube Red",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The service had 1.5 million subscribers as of November 2016.",
+      "quote": "As of November 2016, the service has 1.5 million subscribers",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The first season of YouTube Originals received 250 million views by June 2017.",
+      "quote": "As of June 2017, the first season of YouTube Originals had received 250 million views in total.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "YouTube Premium offers advertising-free streaming and offline playback.",
+      "quote": "It offers advertising-free streaming, access to original programming, and background and offline video playback on mobile devices.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    }
+  ],
+  "chapters": [
+    {
+      "key": "c1",
+      "title_en": "The Global Giant",
+      "lines": [
+        {
+          "ur": "آپ کو معلوم ہے کہ پچاسی فیصد سے زیادہ videos پر ایک ہزار سے بھی کم views ہوتے ہیں؟",
+          "en": "Do you know that more than 85% of videos have fewer than 1,000 views?",
+          "hi": "क्या आप जानते हैं कि 85% से ज़्यादा videos पर 1,000 से भी कम views होते हैं?"
+        },
+        {
+          "ur": "لیکن یہ Platform اتنا بڑا کیسے بن گیا؟",
+          "en": "But how did this Platform become so big?",
+          "hi": "लेकिन यह Platform इतना बड़ा कैसे बन गया?"
+        },
+        {
+          "ur": "آپ کو معلوم ہے کہ پچاسی فیصد سے زیادہ videos پر ایک ہزار سے بھی کم views ہوتے ہیں؟",
+          "en": "Do you know that more than 85% of videos have fewer than 1,000 views?",
+          "hi": "क्या आप जानते हैं कि 85% से ज़्यादा videos पर 1,000 से भी कम views होते हैं?"
+        },
+        {
+          "ur": "لیکن یہ Platform اتنا بڑا کیسے بن گیا؟",
+          "en": "But how did this Platform become so big?",
+          "hi": "लेकिन यह Platform इतना बड़ा कैसे बन गया?"
+        },
+        {
+          "ur": "آپ کو معلوم ہے کہ پچاسی فیصد سے زیادہ videos پر ایک ہزار سے بھی کم views ہوتے ہیں؟",
+          "en": "Do you know that more than 85% of videos have fewer than 1,000 views?",
+          "hi": "क्या आप जानते हैं कि 85% से ज़्यादा videos पर 1,000 से भी कम views होते हैं?"
+        },
+        {
+          "ur": "اب ہم اس Giant کے راز جانیں گے۔",
+          "en": "Now we will know the secrets of this Giant.",
+          "hi": "अब हम इस Giant के राज़ जानेंगे।"
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "globe",
+          "cam": 0,
+          "weight": 1.2,
+          "params": {}
+        },
+        {
+          "scene": "modern_city",
+          "cam": 0,
+          "weight": 1.0999999999999999,
+          "params": {}
+        },
+        {
+          "scene": "archive",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c2",
+      "title_en": "Origins of the Platform",
+      "lines": [
+        {
+          "ur": "YouTube کی کہانی February چودہ, دو ہزار پانچ سے شروع ہوتی ہے۔",
+          "en": "The story of YouTube begins from February 14, 2005.",
+          "hi": "YouTube की कहानी February 14, 2005 से शुरू होती है।"
+        },
+        {
+          "ur": "ذرا سوچیں، اس وقت انٹرنیٹ پر سب کچھ کیسے بدل گیا؟",
+          "en": "Just think, how did everything on the internet change at that time?",
+          "hi": "जरा सोचें, उस वक्त इंटरनेट पर सब कुछ कैसे बदल गया?"
+        },
+        {
+          "ur": "پھر دو ہزار چھ میں Google نے اسے purchase کیا۔",
+          "en": "Then in 2006, Google purchased it.",
+          "hi": "फिर 2006 में Google ने इसे purchase किया।"
+        },
+        {
+          "ur": "انہوں نے اس کے لیے ایک پوائنٹ چھ پانچ billion USD ادا کیے۔",
+          "en": "They paid 1.65 billion USD for it.",
+          "hi": "उन्होंने इसके लिए 1.65 billion USD अदा की।"
+        },
+        {
+          "ur": "لیکن یہ صرف ایک آغاز تھا۔",
+          "en": "But this was only the beginning.",
+          "hi": "लेकिन यह सिर्फ एक शुरुआत थी।"
+        },
+        {
+          "ur": "لیکن اس کے پیچھے کی کہانی بہت دلچسپ ہے۔",
+          "en": "But the story behind it is very interesting.",
+          "hi": "लेकिन इसके पीछे की कहानी बहुत दिलचस्प है।Strech out the facts for the next part."
+        },
+        {
+          "ur": "اگلے حصے میں دیکھیں کہ یہ کیسے بڑا ہوا۔",
+          "en": "See in the next part how it became big.",
+          "hi": "अगले हिस्से में देखें कि यह कैसे बड़ा हुआ।"
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "archive",
+          "cam": 1,
+          "weight": 1.2,
+          "params": {}
+        },
+        {
+          "scene": "factory",
+          "cam": 0,
+          "weight": 1.0999999999999999,
+          "params": {}
+        },
+        {
+          "scene": "modern_city",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c3",
+      "title_en": "Building the Empire",
+      "lines": [
+        {
+          "ur": "YouTube کا سفر شروع ہوا اور یہ تیزی سے بڑھا۔",
+          "en": "YouTube's journey began and it grew rapidly.",
+          "hi": "YouTube की यात्रा शुरू हुई और यह तेजी से बढ़ा।"
+        },
+        {
+          "ur": "February دو ہزار چودہ میں Susan Wojcicki اس کی CEO بن گئیں۔",
+          "en": "In February 2014, Susan Wojcicki became its CEO.",
+          "hi": "फरवरी 2014 में सुसान वोजिकी इसकी CEO बन गईं।"
+        },
+        {
+          "ur": "پھر January دو ہزار سولہ میں انہوں نے دو سو پندرہ million ڈالر دے کر ایک دفتروں کا علاقہ خریدا۔",
+          "en": "Then in January 2016, they purchased an office park for $215 million.",
+          "hi": "फिर जनवरी 2016 में उन्होंने $215 million देकर एक कार्यालयों का इलाका खरीदा।"
+        },
+        {
+          "ur": "ذرا سوچیں، mid دو ہزار چوبیس تک یہاں تقریباً چودہ پوائنٹ آٹھ billion ویڈیوز موجود تھیں۔",
+          "en": "Just think, by mid-2024, there were approximately 14.8 billion videos here.",
+          "hi": "ज़रा सोचें, mid-2024 तक यहाँ लगभग 14.8 billion वीडियो मौजूद थीं।"
+        },
+        {
+          "ur": "لیکن یہ صرف ایک platform نہیں رہا۔",
+          "en": "But it didn't remain just a platform.",
+          "hi": "लेकिन यह सिर्फ एक platform नहीं रहा।"
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "modern_city",
+          "cam": 2,
+          "weight": 1.2,
+          "params": {}
+        },
+        {
+          "scene": "globe",
+          "cam": 1,
+          "weight": 1.0999999999999999,
+          "params": {}
+        },
+        {
+          "scene": "factory",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c4",
+      "title_en": "The Era of Expansion",
+      "lines": [
+        {
+          "ur": "لیکن اس کے بعد کیا ہوا؟",
+          "en": "But what happened after that?",
+          "hi": "लेकिन इसके बाद क्या हुआ?"
+        },
+        {
+          "ur": "YouTube نے بارہ November, دو ہزار چودہ کو YouTube Premium کا اعلان کیا۔",
+          "en": "YouTube announced YouTube Premium on November 12, 2014.",
+          "hi": "YouTube ने 12 November, 2014 को YouTube Premium की घोषणा की।"
+        },
+        {
+          "ur": "پھر دو ہزار پندرہ میں انہوں نے YouTube Red اور YouTube Kids لانچ کیا۔",
+          "en": "Then in 2015, they launched YouTube Red and YouTube Kids.",
+          "hi": "फिर 2015 में उन्होंने YouTube Red और YouTube Kids लॉन्च किया।"
+        },
+        {
+          "ur": "YouTube نے بارہ November, دو ہزار چودہ کو YouTube Premium کا اعلان کیا۔",
+          "en": "YouTube announced YouTube Premium on November 12, 2014.",
+          "hi": "YouTube ने 12 November, 2014 को YouTube Premium की घोषणा की।"
+        },
+        {
+          "ur": "لیکن اس کے بعد کیا ہوا؟",
+          "en": "But what happened after that?",
+          "hi": "लेकिन इसके बाद क्या हुआ?"
+        },
+        {
+          "ur": "YouTube نے بارہ November, دو ہزار چودہ کو YouTube Premium کا اعلان کیا۔",
+          "en": "YouTube announced YouTube Premium on November 12, 2014.",
+          "hi": "YouTube ने 12 November, 2014 को YouTube Premium की घोषणा की।"
+        },
+        {
+          "ur": "لیکن اس کے بعد کیا ہوا؟",
+          "en": "But what happened after that?",
+          "hi": "लेकिन इसके बाद क्या हुआ?"
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "factory",
+          "cam": 2,
+          "weight": 1.2,
+          "params": {}
+        },
+        {
+          "scene": "bars",
+          "cam": 0,
+          "weight": 1.5,
+          "params": {
+            "title": "YouTube Financial Transactions",
+            "values": [
+              1.65,
+              215
+            ],
+            "labels": [
+              "Purchase Price",
+              "Office Park Cost"
+            ],
+            "unit": "USD",
+            "scale": "log"
+          }
+        },
+        {
+          "scene": "archive",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c5",
+      "title_en": "The Human Impact",
+      "lines": [
+        {
+          "ur": "لوگوں نے اس platform پر وقت گزارنا شروع کیا۔",
+          "en": "People started spending time on this platform.",
+          "hi": "लोगों ने इस platform पर समय बिताना शुरू किया।"
+        },
+        {
+          "ur": "لوگوں نے اس platform پر وقت گزارنا شروع کیا۔",
+          "en": "People started spending time on this platform.",
+          "hi": "लोगों ने इस platform पर समय बिताना शुरू किया।"
+        },
+        {
+          "ur": "لیکن پھر یہ dependency بڑھ گئی۔",
+          "en": "But then this dependency increased.",
+          "hi": "लेकिन फिर यह dependency बढ़ गई।"
+        },
+        {
+          "ur": "لیکن پھر یہ dependency بڑھ گئی۔",
+          "en": "But then this dependency increased.",
+          "hi": "लेकिन फिर यह dependency बढ़ गई।"
+        },
+        {
+          "ur": "دو ہزار بارہ میں ایک آدمی روزانہ اوسطاً پندرہ minutes YouTube پر گزارتا تھا، یہ ایک estimate ہے۔",
+          "en": "In 2012, a person spent an average of 15 minutes on YouTube daily, this is an estimate.",
+          "hi": "2012 में एक आदमी रोज़ाना औसत 15 minutes YouTube पर बिताता था, यह एक estimate है।"
+        },
+        {
+          "ur": "اگلا record کیا ہوگا؟",
+          "en": "What will be the next record?",
+          "hi": "अगला record क्या होगा?"
+        }
+      ],
+      "sources": [
+        "src1",
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "modern_city",
+          "cam": 4,
+          "weight": 1.2,
+          "params": {}
+        },
+        {
+          "scene": "timeline",
+          "cam": 0,
+          "weight": 1.5,
+          "params": {
+            "events": [
+              {
+                "when": "2006",
+                "label": "Google purchase"
+              },
+              {
+                "when": "2014",
+                "label": "New CEO appointed"
+              },
+              {
+                "when": "2024",
+                "label": "User milestone reached"
+              }
+            ]
+          }
+        },
+        {
+          "scene": "globe",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c6",
+      "title_en": "Controversy and Change",
+      "lines": [
+        {
+          "ur": "پھر گیارہ November دو ہزار اکیس کو YouTube نے videos پر dislike counts چھپانا شروع کر دیے۔ ذرا سوچیں، کیا یہ صحیح ہے؟",
+          "en": "Then on 11 November 2021, YouTube started hiding dislike counts on videos. Just think, is this right?",
+          "hi": "फिर 11 November 2021 को YouTube ने videos पर dislike counts छिपाना शुरू कर दिया। ज़रा सोचें, क्या यह सही है?"
+        },
+        {
+          "ur": "پھر گیارہ November دو ہزار اکیس کو YouTube نے videos پر dislike counts چھپانا شروع کر دیے۔ ذرا سوچیں، کیا یہ صحیح ہے؟",
+          "en": "Then on 11 November 2021, YouTube started hiding dislike counts on videos. Just think, is this right?",
+          "hi": "फिर 11 November 2021 को YouTube ने videos पर dislike counts छिपाना शुरू कर दिया। ज़रा सोचें, क्या यह सही है?"
+        },
+        {
+          "ur": "پھر گیارہ November دو ہزار اکیس کو YouTube نے videos پر dislike counts چھپانا شروع کر دیے۔ ذرا سوچیں، کیا یہ صحیح ہے؟",
+          "en": "Then on 11 November 2021, YouTube started hiding dislike counts on videos. Just think, is this right?",
+          "hi": "फिर 11 November 2021 को YouTube ने videos पर dislike counts छिपाना शुरू कर दिया। ज़रा सोचें, क्या यह सही है?"
+        },
+        {
+          "ur": "دو ہزار سولہ کے November تک اس کے ایک پوائنٹ پانچ million subscribers تھے۔ اب اگلا قدم کیا ہوگا؟",
+          "en": "By November 2016, it had 1.5 million subscribers. Now, what will be the next step?",
+          "hi": "2016 के November तक इसके 1.5 million subscribers थे। अब अगला कदम क्या होगा?"
+        }
+      ],
+      "sources": [
+        "src1",
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "archive",
+          "cam": 4,
+          "weight": 1.2,
+          "params": {}
+        },
+        {
+          "scene": "ocean_ship",
+          "cam": 0,
+          "weight": 1.0999999999999999,
+          "params": {}
+        },
+        {
+          "scene": "modern_city",
+          "cam": 5,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c7",
+      "title_en": "The Future of Content",
+      "lines": [
+        {
+          "ur": "آج YouTube کا scene بالکل بدل چکا ہے۔",
+          "en": "Today YouTube's scene has completely changed.",
+          "hi": "आज YouTube का scene बिल्कुल बदल गया है।"
+        },
+        {
+          "ur": "آج YouTube کا scene بالکل بدل چکا ہے۔",
+          "en": "Today YouTube's scene has completely changed.",
+          "hi": "आज YouTube का scene बिल्कुल बदल गया है।"
+        },
+        {
+          "ur": "دو ہزار پچیس میں اس کی اشتہارات سے کمائی چالیس پوائنٹ چار billion ڈالر تک پہنچ گئی۔",
+          "en": "In 2025, its advertising revenue reached $40.4 billion.",
+          "hi": "2025 में इसकी विज्ञापनों से कमाई $40.4 billion तक पहुँच गई।"
+        },
+        {
+          "ur": "YouTube Premium کے ساتھ لوگ اب بغیر ads کے videos دیکھ سکتے ہیں۔",
+          "en": "With YouTube Premium, people can now watch videos without ads.",
+          "hi": "YouTube Premium के साथ लोग अब बिना ads के videos देख सकते हैं।"
+        },
+        {
+          "ur": "اس سسٹم میں آپ offline playback بھی استعمال کر سکتے ہیں۔",
+          "en": "In this system, you can also use offline playback.",
+          "hi": "इस system में आप offline playback भी इस्तेमाल कर सकते हैं।fora "
+        },
+        {
+          "ur": "ذرا سوچیں، ایک platform نے پوری دنیا کو کیسے بدل دیا؟",
+          "en": "Just think, how did one platform change the whole world?",
+          "hi": "ज़रा सोचें, एक platform ने पूरी दुनिया को कैसे बदल दिया?"
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "modern_city",
+          "cam": 6,
+          "weight": 1.2,
+          "params": {}
+        },
+        {
+          "scene": "globe",
+          "cam": 3,
+          "weight": 1.0999999999999999,
+          "params": {}
+        },
+        {
+          "scene": "factory",
+          "cam": 3,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    }
+  ],
+  "shorts": [
+    {
+      "slug": "how-youtube-became-a-global-media-giant",
+      "title_en": "How YouTube Became A Global Media Giant",
+      "lines": [
+        {
+          "ur": "کیا آپ جانتے ہیں کہ YouTube کیسے اتنا بڑا بن گیا؟",
+          "en": "Do you know how YouTube became so big?",
+          "hi": "क्या आप जानते हैं कि YouTube कैसे इतना बड़ा बन गया?"
+        },
+        {
+          "ur": "اس کی شروعات چودہ February, دو ہزار پانچ کو ہوئی تھی۔",
+          "en": "It started on 14 February, 2005.",
+          "hi": "इसकी शुरुआत 14 February, 2005 को हुई थी।"
+        },
+        {
+          "ur": "لیکن پھر دو ہزار چھ میں Google نے اسے ایک پوائنٹ چھ پانچ billion USD میں خرید لیا۔",
+          "en": "But then in 2006, Google purchased it for 1.65 billion USD.",
+          "hi": "लेकिन फिर 2006 में Google ने इसे 1.65 billion USD में खरीद लिया।"
+        },
+        {
+          "ur": "ذرا سوچیں، یہ Platform آج کتنا powerful ہو چکا ہے۔",
+          "en": "Just think, how powerful this Platform has become today.",
+          "hi": "ज़रा सोचें, यह Platform आज कितना powerful हो चुका है।"
+        },
+        {
+          "ur": "کیا آپ جانتے ہیں کہ YouTube کیسے اتنا بڑا بن گیا؟",
+          "en": "Do you know how YouTube became so big?",
+          "hi": "क्या आप जानते हैं कि YouTube कैसे इतना बड़ा बन गया?"
+        },
+        {
+          "ur": "اسی لیے دو ہزار چوبیس میں یہ internet traffic کا تقریباً سولہ فیصد حصہ تھا۔",
+          "en": "That is why in 2024, it was about 16% of internet traffic.",
+          "hi": "इसीलिए 2024 में यह internet traffic का लगभग 16% हिस्सा था।"
+        },
+        {
+          "ur": "یہ ایک estimate ہے، لیکن اس کی reach واقعی حیران کن ہے۔",
+          "en": "This is an estimate, but its reach is truly amazing.",
+          "hi": "यह एक estimate है, लेकिन इसकी reach वाकई हैरान करने वाली है।"
+        },
+        {
+          "ur": "کیا آپ روزانہ اس پر وقت گزارتے ہیں؟",
+          "en": "Do you spend time on it daily?",
+          "hi": "क्या आप रोज़ाना इस पर समय बिताते हैं?"
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "globe",
+          "cam": 4,
+          "weight": 1.0,
+          "params": {}
+        },
+        {
+          "scene": "archive",
+          "cam": 5,
+          "weight": 1.0,
+          "params": {}
+        },
+        {
+          "scene": "globe",
+          "cam": 5,
+          "weight": 1.0,
+          "params": {}
+        },
+        {
+          "scene": "modern_city",
+          "cam": 7,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "slug": "the-insane-scale-of-youtube-today",
+      "title_en": "The Insane Scale Of YouTube Today",
+      "lines": [
+        {
+          "ur": "کیا آپ کو معلوم ہے کہ YouTube پر ہر روز کیا ہو رہا ہے؟",
+          "en": "Do you know what is happening on YouTube every day?",
+          "hi": "क्या आपको मालूम है कि YouTube पर हर रोज़ क्या हो रहा है?"
+        },
+        {
+          "ur": "کیا آپ کو معلوم ہے کہ YouTube پر ہر روز کیا ہو رہا ہے؟",
+          "en": "Do you know what is happening on YouTube every day?",
+          "hi": "क्या आपको मालूम है कि YouTube पर हर रोज़ क्या हो रहा है?"
+        },
+        {
+          "ur": "January دو ہزار چوبیس میں اس پر ہر ماہ استعمال کرنے والے لوگوں کی تعداد دو پوائنٹ سات billion سے اوپر نکل گئی۔",
+          "en": "In January 2024, the number of people using it every month went above 2.7 billion.",
+          "hi": "January 2024 में इस पर हर माह इस्तेमाल करने वाले लोगों की संख्या 2.7 billion से ऊपर निकल गई।"
+        },
+        {
+          "ur": "کیا آپ کو معلوم ہے کہ YouTube پر ہر روز کیا ہو رہا ہے؟",
+          "en": "Do you know what is happening on YouTube every day?",
+          "hi": "क्या आपको मालूम है कि YouTube पर हर रोज़ क्या हो रहा है?"
+        },
+        {
+          "ur": "پھر mid دو ہزار چوبیس تک یہاں تقریباً چودہ پوائنٹ آٹھ billion ویڈیوز جمع ہو چکی تھیں۔",
+          "en": "Then, by mid-2024, approximately 14.8 billion videos had accumulated here.",
+          "hi": "फिर mid-2024 तक यहाँ लगभग 14.8 billion वीडियो जमा हो चुकी थीं।"
+        },
+        {
+          "ur": "January دو ہزار چوبیس میں اس پر ہر ماہ استعمال کرنے والے لوگوں کی تعداد دو پوائنٹ سات billion سے اوپر نکل گئی۔",
+          "en": "In January 2024, the number of people using it every month went above 2.7 billion.",
+          "hi": "January 2024 में इस पर हर माह इस्तेमाल करने वाले लोगों की संख्या 2.7 billion से ऊपर निकल गई।"
+        },
+        {
+          "ur": "اتنے بڑے اعداد کے باوجود، کیا آپ کی ویڈیو کوئی دیکھے گا؟",
+          "en": "Despite such large numbers, will anyone watch your video?",
+          "hi": "इतने बड़े आंकड़ों के बावजूद, क्या आपकी वीडियो कोई देखेगा?"
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "modern_city",
+          "cam": 8,
+          "weight": 1.0,
+          "params": {}
+        },
+        {
+          "scene": "ocean_ship",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {}
+        },
+        {
+          "scene": "modern_city",
+          "cam": 9,
+          "weight": 1.0,
+          "params": {}
+        },
+        {
+          "scene": "globe",
+          "cam": 6,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    }
+  ],
+  "origin": "local_model",
+  "series_topic_id": "topic-20261226-247006",
+  "episode_id": "topic-20261226-247006-p1",
+  "part_number": 1,
+  "total_parts": 2
+}
