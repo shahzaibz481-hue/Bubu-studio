@@ -1,21 +1,12 @@
 [
   {
-    "production_id": "doc2-20261225-business-bil-65565d7f",
-    "category_slug": "business-billionaires",
-    "platform": "youtube",
-    "mode": "main",
-    "published_at": "2026-12-26T18:00:00+05:00",
-    "views": 0,
-    "checked_at": "2026-12-26T09:43:01.615722+00:00"
-  },
-  {
     "production_id": "doc2-20261225-business-bil-65565d7f-short-01",
     "category_slug": "business-billionaires",
     "platform": "youtube",
     "mode": "short",
     "published_at": "2026-12-26T20:30:00+05:00",
     "views": 0,
-    "checked_at": "2026-12-26T09:43:01.615742+00:00"
+    "checked_at": "2026-12-26T12:20:17.142180+00:00"
   },
   {
     "production_id": "doc2-20261225-business-bil-65565d7f-short-02",
@@ -24,6 +15,6 @@
     "mode": "short",
     "published_at": "2026-12-26T22:00:00+05:00",
     "views": 0,
-    "checked_at": "2026-12-26T09:43:01.615747+00:00"
+    "checked_at": "2026-12-26T12:20:17.142195+00:00"
   }
 ]
