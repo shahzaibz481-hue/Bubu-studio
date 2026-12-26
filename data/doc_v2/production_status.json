@@ -293,13 +293,24 @@
       "render": {
         "status": "running",
         "at": "2026-12-26T17:40:05.139453+00:00"
+      },
+      "assembly": {
+        "status": "failed",
+        "at": "2026-12-26T19:06:12.080036+00:00",
+        "error": "main: rendered slices are incomplete"
       }
     },
-    "log": [],
+    "log": [
+      {
+        "at": "2026-12-26T19:06:12.080043+00:00",
+        "stage": "assembly",
+        "error": "main: rendered slices are incomplete"
+      }
+    ],
     "title": "Krakatoa: The Loudest Sound in History",
     "pack_id": "krakatoa-loudest-sound-4",
     "category_slug": "hidden-world-geography",
-    "updated_at": "2026-12-26T17:40:05.139446+00:00",
+    "updated_at": "2026-12-26T19:06:12.080009+00:00",
     "slices": 28,
     "swap": {
       "main:5-4": {
