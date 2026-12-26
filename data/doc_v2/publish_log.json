@@ -5,11 +5,11 @@
     "platform": "youtube",
     "mode": "main",
     "route": "vidiq",
-    "status": "scheduled",
+    "status": "withdrawn",
     "publish_at": "2026-12-26T18:00:00+05:00",
     "tries": 0,
     "url": "https://www.youtube.com/watch?v=sVqzNPgOsdU",
-    "error": "",
+    "error": "Taken back on the owner's wish: the map is being corrected.",
     "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261225-business-bil-65565d7f/main_v2.mp4",
     "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261225-business-bil-65565d7f/main.jpg",
     "duration_seconds": 191.04,
@@ -37,7 +37,7 @@
     "approved_at": "2026-12-26T04:20:11.355115+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-25T22:29:27.587056+00:00",
-    "updated_at": "2026-12-26T08:06:07.954220+00:00",
+    "updated_at": "2026-12-26T12:19:00.268714+00:00",
     "history": [
       {
         "at": "2026-12-26T04:16:16.933281+00:00",
@@ -70,6 +70,11 @@
       },
       {
         "at": "2026-12-26T08:06:07.954234+00:00"
+      },
+      {
+        "at": "2026-12-26T12:19:00.268752+00:00",
+        "status": "withdrawn",
+        "error": "Taken back on the owner's wish: the map is being corrected."
       }
     ],
     "post_id": "8548ebba-c187-4268-ac34-a91c8352a3e6",
@@ -567,11 +572,11 @@
     "platform": "tiktok",
     "mode": "clip",
     "route": "vidiq",
-    "status": "scheduled",
+    "status": "withdrawn",
     "publish_at": "2026-12-26T19:30:00+05:00",
     "tries": 0,
     "url": "",
-    "error": "",
+    "error": "Taken back on the owner's wish: the map is being corrected.",
     "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261225-business-bil-65565d7f/part-06_v2.mp4",
     "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261225-business-bil-65565d7f/part-06.jpg",
     "duration_seconds": 31.96,
@@ -581,7 +586,7 @@
     "approved_at": "2026-12-26T04:20:11.462636+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-25T22:29:27.587506+00:00",
-    "updated_at": "2026-12-26T06:24:15.119959+00:00",
+    "updated_at": "2026-12-26T12:19:00.272344+00:00",
     "history": [
       {
         "at": "2026-12-26T04:16:16.949533+00:00",
@@ -599,6 +604,11 @@
         "status": "scheduled",
         "url": "",
         "error": ""
+      },
+      {
+        "at": "2026-12-26T12:19:00.272361+00:00",
+        "status": "withdrawn",
+        "error": "Taken back on the owner's wish: the map is being corrected."
       }
     ],
     "post_id": "66b6f68a-1cf8-457e-9e1d-2179895ff644"
@@ -609,11 +619,11 @@
     "platform": "instagram",
     "mode": "clip",
     "route": "vidiq",
-    "status": "scheduled",
+    "status": "withdrawn",
     "publish_at": "2026-12-26T19:45:00+05:00",
     "tries": 0,
     "url": "",
-    "error": "",
+    "error": "Taken back on the owner's wish: the map is being corrected.",
     "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261225-business-bil-65565d7f/part-06_v2.mp4",
     "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261225-business-bil-65565d7f/part-06.jpg",
     "duration_seconds": 31.96,
@@ -623,7 +633,7 @@
     "approved_at": "2026-12-26T04:20:11.462636+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-25T22:29:27.587556+00:00",
-    "updated_at": "2026-12-26T06:24:15.127750+00:00",
+    "updated_at": "2026-12-26T12:19:00.275475+00:00",
     "history": [
       {
         "at": "2026-12-26T04:16:16.951006+00:00",
@@ -641,6 +651,11 @@
         "status": "scheduled",
         "url": "",
         "error": ""
+      },
+      {
+        "at": "2026-12-26T12:19:00.275493+00:00",
+        "status": "withdrawn",
+        "error": "Taken back on the owner's wish: the map is being corrected."
       }
     ],
     "post_id": "5075e6e3-e9f8-45f6-898d-b86cf3cd0cc3"
