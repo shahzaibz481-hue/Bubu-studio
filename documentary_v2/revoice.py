@@ -45,7 +45,7 @@ def build(pid: str, pack: dict[str, Any], work: Path, version: int) -> list[dict
         srt = (Path(A.SUBS) / pid / f"{name}_subtitles_ur.srt").read_text(encoding="utf-8"); at = spoken_at(srt); out = work / "out" / name; audio = work / "bundle" / "audio" / name; audio.mkdir(parents=True, exist_ok=True); out.mkdir(parents=True, exist_ok=True)
         if len(at) != sum(len(c["lines"]) for c in sections): raise RuntimeError(f"{name}: the script and the subtitles do not have the same lines")
         k = iter(at); clips = [[fit(x["ur"], audio / f"{i:02d}_{j:02d}.wav", (t := next(k))[1] - t[0]) for j, x in enumerate(c["lines"])] for i, c in enumerate(sections)]
-        gaps = [b[0] - a[1] for a, b in zip(at, at[1:])]; v = B.layout(sections, mode, {"clips": clips, "gap": min(gaps) - B.GAP[mode], "rate": 0}); v["id"] = name
+        gaps = [b[0] - a[1] for a, b in zip(at, at[1:])]; v = B.layout(sections, mode, {"clips": clips, "gap": min(gaps) - B.GAP[mode], "rate": 0}); v.update(id=name, title=pack["title_en"] if mode == "main" else sections[0]["title_en"])
         for x, (s, e) in zip(v["lines"], at):
             if abs(x["start"] - s) > .06: raise RuntimeError(f"{name}: timing could not be restored ({x['start']:.2f} and {s:.2f})")
             x["start"], x["end"] = s, e

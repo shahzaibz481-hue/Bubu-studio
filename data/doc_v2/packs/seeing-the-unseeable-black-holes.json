@@ -119,24 +119,29 @@
    ],
    "lines": [
     {
-     "ur": "Universe میں ایک ایسی جگہ ہے جہاں سے light بھی واپس نہیں آ سکتی۔",
-     "en": "There is a place in the universe from which not even light can return.",
-     "hi": "ब्रह्मांड में एक ऐसी जगह है जहाँ से रोशनी भी वापस नहीं आ सकती।"
+     "ur": "کائنات میں ایک جگہ ایسی ہے جہاں جانے کا راستہ ہے، واپسی کا نہیں۔",
+     "en": "There is a place in the universe with a way in and no way out.",
+     "hi": "कायनात में एक जगह ऐसी है जहाँ जाने का रास्ता है, वापसी का नहीं।"
     },
     {
-     "ur": "نہ وہ خود چمکتی ہے، نہ light کو واپس بھیجتی ہے، اسی لیے اسے سیدھا دیکھنا ممکن ہی نہیں۔",
-     "en": "It neither shines nor reflects, so it cannot be seen directly.",
-     "hi": "न वह चमकती है, न रोशनी को लौटाती है, इसीलिए उसे सीधे देखना नामुमकिन है।"
+     "ur": "وہاں سے روشنی بھی باہر نہیں آ سکتی، جو دنیا کی سب سے تیز چیز ہے۔",
+     "en": "Not even light can escape from it, and nothing is faster than light.",
+     "hi": "वहाँ से रोशनी भी बाहर नहीं आ सकती, जो दुनिया की सबसे तेज़ चीज़ है।"
     },
     {
-     "ur": "پھر بھی دو ہزار انیس میں، scientists نے پوری دنیا کو اس کی تصویر دکھا دی۔",
-     "en": "And yet in 2019, scientists showed the world its picture.",
-     "hi": "फिर भी दो हज़ार उन्नीस में, वैज्ञानिकों ने दुनिया को उसकी तस्वीर दिखा दी।"
+     "ur": "اس کا نام ہے black hole، اور اسے سیدھا دیکھنا ممکن ہی نہیں۔",
+     "en": "It is called a black hole, and it cannot be seen directly.",
+     "hi": "इसका नाम है ब्लैक होल, और इसे सीधा देखना मुमकिन ही नहीं।"
     },
     {
-     "ur": "تو سوال یہ ہے کہ جو چیز نظر ہی نہیں آتی، اس کی photo کیسے لی گئی؟",
+     "ur": "پھر بھی دو ہزار انیس میں دنیا نے اس کی تصویر دیکھی۔",
+     "en": "And yet in 2019 the world saw its picture.",
+     "hi": "फिर भी दो हज़ार उन्नीस में दुनिया ने इसकी तस्वीर देखी।"
+    },
+    {
+     "ur": "تو جو چیز نظر ہی نہیں آتی، اس کی تصویر کس نے اور کیسے لے لی؟",
      "en": "So how do you photograph something that cannot be seen?",
-     "hi": "सवाल यह है कि जो चीज़ नज़र ही नहीं आती, उसकी तस्वीर कैसे ली गई?"
+     "hi": "तो जो चीज़ नज़र ही नहीं आती, उसकी तस्वीर किसने और कैसे ले ली?"
     }
    ],
    "shots": [
@@ -163,29 +168,29 @@
    ],
    "lines": [
     {
-     "ur": "کہانی شروع ہوتی ہے نومبر انیس سو پندرہ سے، جب Einstein نے gravity کی ایک نئی theory پیش کی۔",
-     "en": "The story begins in November 1915, when Einstein presented a new theory of gravity.",
-     "hi": "कहानी नवंबर उन्नीस सौ पंद्रह से शुरू होती है, जब आइंस्टाइन ने गुरुत्वाकर्षण का नया सिद्धांत पेश किया।"
+     "ur": "کہانی ایک کاغذ سے شروع ہوتی ہے۔ نومبر انیس سو پندرہ میں Einstein نے gravity کی ایک نئی theory پیش کی۔",
+     "en": "The story begins on paper. In November 1915 Einstein presented a new theory of gravity.",
+     "hi": "कहानी एक काग़ज़ से शुरू होती है। नवंबर उन्नीस सौ पंद्रह में आइंस्टाइन ने गुरुत्वाकर्षण की एक नई थ्योरी पेश की।"
     },
     {
-     "ur": "اس theory کے مطابق matter، space اور time دونوں کو موڑ دیتا ہے۔",
-     "en": "It says that matter bends space and time.",
-     "hi": "इसके अनुसार पदार्थ, अंतरिक्ष और समय को मोड़ देता है।"
+     "ur": "اس نے کہا کہ بھاری چیزیں اپنے آس پاس کی جگہ اور وقت، دونوں کو موڑ دیتی ہیں۔",
+     "en": "It said that matter bends both space and time around it.",
+     "hi": "उसने कहा कि भारी चीज़ें अपने आस पास की जगह और वक़्त, दोनों को मोड़ देती हैं।"
     },
     {
-     "ur": "جب کسی بہت بڑے star کا fuel ختم ہو جائے، تو اس کا center اپنے ہی وزن کے نیچے collapse ہو سکتا ہے۔",
-     "en": "When a massive star runs out of fuel, its core can collapse under its own weight.",
-     "hi": "जब किसी बहुत बड़े तारे का ईंधन ख़त्म हो जाए, तो उसका केंद्र अपने ही वज़न तले ढह सकता है।"
+     "ur": "اب سوچیں، ایک بہت بڑا ستارہ ہے، اور اس کا ایندھن ختم ہو جاتا ہے۔",
+     "en": "Now imagine a massive star that runs out of fuel.",
+     "hi": "अब सोचिए, एक बहुत बड़ा सितारा है, और उसका ईंधन ख़त्म हो जाता है।"
     },
     {
-     "ur": "یوں ایک boundary بنتی ہے، جسے Event Horizon کہتے ہیں۔ جو اس کے پار گیا، وہ واپس نہیں آتا۔",
-     "en": "This creates a boundary called the event horizon. Whatever crosses it does not come back.",
-     "hi": "यूँ एक सीमा बनती है, जिसे इवेंट होराइज़न कहते हैं। जो इसके अंदर गया, वह वापस नहीं आया।"
+     "ur": "وہ اپنے ہی وزن کے نیچے گر سکتا ہے، اور ایک ایسی حد بن جاتی ہے جسے پار کرنے والا واپس نہیں آتا۔",
+     "en": "Its core can collapse under its own weight, creating a boundary. Whatever crosses it does not come back.",
+     "hi": "वह अपने ही वज़न के नीचे गिर सकता है, और एक ऐसी हद बन जाती है जिसे पार करने वाला वापस नहीं आता।"
     },
     {
-     "ur": "اگر ہمارے سورج جتنا matter ایک black hole بن جائے، تو اس boundary کا radius صرف تین کلومیٹر کے قریب ہوگا۔",
-     "en": "For the mass of our Sun, that boundary would have a radius of only about three kilometres.",
-     "hi": "अगर सूरज जितना पदार्थ ब्लैक होल बन जाए, तो इस सीमा की त्रिज्या सिर्फ़ तीन किलोमीटर के क़रीब होगी।"
+     "ur": "یہ سب حساب کی باتیں تھیں۔ لیکن کیا یہ چیز سچ میں کہیں تھی؟",
+     "en": "So far it was mathematics. But did such a thing really exist?",
+     "hi": "यह सब हिसाब की बातें थीं। लेकिन क्या यह चीज़ सच में कहीं थी?"
     }
    ],
    "shots": [
@@ -217,29 +222,29 @@
    ],
    "lines": [
     {
-     "ur": "پہلا clue ہماری اپنی galaxy کے center سے ملا۔",
+     "ur": "پہلا سراغ ہماری اپنی galaxy کے بیچ سے ملا۔",
      "en": "The first clue came from the centre of our own galaxy.",
-     "hi": "पहला सुराग़ हमारी अपनी आकाशगंगा के केंद्र से मिला।"
+     "hi": "पहला सुराग़ हमारी अपनी गैलेक्सी के बीच से मिला।"
     },
     {
-     "ur": "وہاں کچھ stars کسی ایسی چیز کے گرد گھوم رہے تھے، جو نظر ہی نہیں آتی تھی۔",
-     "en": "Stars there were circling something that could not be seen.",
-     "hi": "वहाँ कुछ तारे किसी ऐसी चीज़ के गिर्द घूम रहे थे, जो दिखाई नहीं देती थी।"
+     "ur": "وہاں کچھ ستارے گول گول گھوم رہے تھے، لیکن جس چیز کے گرد گھوم رہے تھے، وہ خالی جگہ تھی۔",
+     "en": "Stars there were circling something, but where that something should be, nothing could be seen.",
+     "hi": "वहाँ कुछ सितारे गोल गोल घूम रहे थे, लेकिन जिस चीज़ के गिर्द घूम रहे थे, वह ख़ाली जगह थी।"
     },
     {
-     "ur": "S2 نام کا ایک star اپنا پورا چکر سولہ سال سے بھی کم میں مکمل کر لیتا ہے۔",
-     "en": "A star called S2 completes its whole orbit in less than sixteen years.",
-     "hi": "एस टू नाम का तारा अपना पूरा चक्कर सोलह साल से भी कम में पूरा कर लेता है।"
+     "ur": "ان میں ایک ستارہ سولہ سال سے بھی کم میں اپنا پورا چکر لگا لیتا ہے۔",
+     "en": "One of them completes its whole orbit in less than sixteen years.",
+     "hi": "उनमें एक सितारा सोलह साल से भी कम में अपना पूरा चक्कर लगा लेता है।"
     },
     {
-     "ur": "حساب لگایا گیا تو پتا چلا کہ وہاں تقریباً چالیس لاکھ سورجوں جتنا matter بھرا ہوا ہے۔",
-     "en": "The sums showed about four million Suns' worth of matter packed in there.",
-     "hi": "हिसाब लगाया गया तो पता चला कि वहाँ लगभग चालीस लाख सूरजों जितना पदार्थ सिमटा हुआ है।"
+     "ur": "حساب لگایا گیا، تو پتا چلا کہ وہاں چالیس لاکھ سورجوں جتنا وزن چھپا ہوا ہے۔",
+     "en": "The sums showed that about four million Suns' worth of matter was hidden there.",
+     "hi": "हिसाब लगाया गया, तो पता चला कि वहाँ चालीस लाख सूरजों जितना वज़न छुपा हुआ है।"
     },
     {
-     "ur": "اس discovery پر Andrea Ghez اور Reinhard Genzel کو دو ہزار بیس کے Nobel Prize میں حصہ ملا۔",
-     "en": "The discovery earned Andrea Ghez and Reinhard Genzel a share of the 2020 Nobel Prize.",
-     "hi": "इस खोज पर एंड्रिया गेज़ और राइनहार्ड गेंज़ेल को दो हज़ार बीस का नोबेल पुरस्कार मिला।"
+     "ur": "اس کام پر Andrea Ghez اور Reinhard Genzel کو دو ہزار بیس کے Nobel Prize میں حصہ ملا۔",
+     "en": "The work earned Andrea Ghez and Reinhard Genzel a share of the 2020 Nobel Prize.",
+     "hi": "इस काम पर एंड्रिया गेज़ और राइनहार्ड गेंज़ेल को दो हज़ार बीस के नोबेल पुरस्कार में हिस्सा मिला।"
     }
    ],
    "shots": [
@@ -267,29 +272,29 @@
    ],
    "lines": [
     {
-     "ur": "دوسرا clue ہے light، لیکن black hole کی نہیں، اس کے گرد گھومتی ہوئی gas کی۔",
-     "en": "The second clue is light. Not from the black hole, but from the gas around it.",
-     "hi": "दूसरा सुराग़ रोशनी है, मगर ब्लैक होल की नहीं, उसके गिर्द घूमती गैस की।"
+     "ur": "دوسرا سراغ روشنی نے دیا۔ عجیب بات ہے نا؟",
+     "en": "The second clue came from light. Strange, isn't it?",
+     "hi": "दूसरा सुराग़ रोशनी ने दिया। अजीब बात है ना?"
     },
     {
-     "ur": "یہ gas اتنی تیز گھومتی ہے اور اتنی گرم ہو جاتی ہے کہ X-rays میں چمکنے لگتی ہے۔",
-     "en": "The gas spins so fast and grows so hot that it shines in X-rays.",
-     "hi": "यह गैस इतनी तेज़ी से घूमती और गर्म होती है कि एक्स-रे छोड़ने लगती है।"
+     "ur": "Black hole خود نہیں چمکتا، لیکن اس کے گرد گھومتی گرم gas چمکتی ہے، اور بہت تیز چمکتی ہے۔",
+     "en": "A black hole does not shine, but the hot gas spinning around it does, very brightly.",
+     "hi": "ब्लैक होल ख़ुद नहीं चमकता, लेकिन उसके गिर्द घूमती गर्म गैस चमकती है, और बहुत तेज़ चमकती है।"
     },
     {
-     "ur": "Black hole کی gravity روشنی کو بھی موڑ دیتی ہے، اسی لیے پیچھے کی چمک اوپر سے گھومتی ہوئی دکھائی دیتی ہے۔",
-     "en": "The black hole's gravity also bends light, so the glow from behind appears to arch over the top.",
-     "hi": "ब्लैक होल का खिंचाव रोशनी के रास्ते को भी मोड़ देता है, इसीलिए पीछे की चमक ऊपर से झलकती दिखाई देती है।"
+     "ur": "تو کیا یہ ہر چیز کو کھینچ کر نگل جاتا ہے، جیسے فلموں میں دکھاتے ہیں؟ نہیں۔",
+     "en": "So does it suck in everything, the way films show it? No.",
+     "hi": "तो क्या यह हर चीज़ को खींच कर निगल जाता है, जैसे फ़िल्मों में दिखाते हैं? नहीं।"
     },
     {
-     "ur": "اور ہاں، black hole کوئی vacuum cleaner نہیں ہے۔ دور سے اس کی کشش اتنے ہی وزن کی کسی بھی چیز جیسی ہوتی ہے۔",
-     "en": "And no, a black hole is not a cosmic vacuum cleaner. From far away, it pulls just like any object of the same mass.",
-     "hi": "और हाँ, ब्लैक होल कोई अंतरिक्षीय वैक्यूम क्लीनर नहीं। दूर से इसका खिंचाव बिल्कुल आम तारे जैसा होता है।"
+     "ur": "اگر سورج کی جگہ اتنے ہی وزن کا black hole آ جائے، تو زمین اسی راستے پر گھومتی رہے گی۔",
+     "en": "If a black hole of equal mass took the Sun's place, Earth would keep circling on the same path.",
+     "hi": "अगर सूरज की जगह इतने ही वज़न का ब्लैक होल आ जाए, तो ज़मीन उसी रास्ते पर घूमती रहेगी।"
     },
     {
-     "ur": "اگر سورج کی جگہ اتنا ہی بھاری black hole آ جائے، تو ہماری زمین اسی orbit میں گھومتی رہے گی۔",
-     "en": "If a black hole of equal mass took the Sun's place, Earth would keep circling in the same orbit.",
-     "hi": "अगर सूरज की जगह उतना ही भारी ब्लैक होल आ जाए, तो पृथ्वी उसी तरह अपनी कक्षा में घूमती रहेगी।"
+     "ur": "خطرہ صرف پاس جانے میں ہے۔",
+     "en": "The danger lies only in going close.",
+     "hi": "ख़तरा सिर्फ़ पास जाने में है।"
     }
    ],
    "shots": [
@@ -321,29 +326,29 @@
    ],
    "lines": [
     {
-     "ur": "چودہ ستمبر دو ہزار پندرہ کو، space خود کانپ اٹھا۔",
-     "en": "On 14 September 2015, space itself trembled.",
-     "hi": "चौदह सितंबर दो हज़ार पंद्रह को, अंतरिक्ष ख़ुद काँप उठा।"
+     "ur": "پھر چودہ ستمبر دو ہزار پندرہ کو وہ ہوا جس کا سو سال سے انتظار تھا۔",
+     "en": "Then, on 14 September 2015, came something a century in the making.",
+     "hi": "फिर चौदह सितंबर दो हज़ार पंद्रह को वह हुआ जिसका सौ साल से इंतज़ार था।"
     },
     {
-     "ur": "ایک ارب سال سے بھی پہلے ٹکرانے والے دو black holes کی waves آخرکار زمین تک پہنچ گئیں۔",
-     "en": "Ripples reached Earth from two black holes that collided more than a billion years ago.",
-     "hi": "एक अरब साल से भी पहले टकराने वाले दो ब्लैक होल की लहरें धरती तक पहुँचीं।"
+     "ur": "خود خلا کانپ اٹھا۔",
+     "en": "Space itself trembled.",
+     "hi": "ख़ुद ख़ला काँप उठा।"
     },
     {
-     "ur": "انہیں America میں LIGO کے دو detectors نے پکڑا، جو ایک دوسرے سے تین ہزار کلومیٹر دور ہیں۔",
-     "en": "They were caught by the two LIGO detectors in the United States, three thousand kilometres apart.",
-     "hi": "इन्हें अमेरिका में लाइगो की दो प्रयोगशालाओं ने पकड़ा, जो एक-दूसरे से तीन हज़ार किलोमीटर दूर हैं।"
+     "ur": "ایک ارب سال سے بھی پہلے، دو black holes آپس میں ٹکرائے تھے، اور اس ٹکر کی لہر اب زمین تک پہنچی تھی۔",
+     "en": "More than a billion years ago two black holes had collided, and the ripple from that crash had only now reached Earth.",
+     "hi": "एक अरब साल से भी पहले, दो ब्लैक होल आपस में टकराए थे, और उस टक्कर की लहर अब ज़मीन तक पहुँची थी।"
     },
     {
-     "ur": "ایک black hole تقریباً چھتیس سورجوں جتنا بھاری تھا، اور دوسرا انتیس سورجوں جتنا۔",
-     "en": "One weighed about thirty-six Suns, the other twenty-nine.",
-     "hi": "एक लगभग छत्तीस सूरजों के बराबर था, और दूसरा उनतीस के।"
+     "ur": "America میں تین ہزار کلومیٹر دور لگی دو مشینوں نے اسے پکڑ لیا۔",
+     "en": "Two detectors in the United States, three thousand kilometres apart, caught it.",
+     "hi": "अमेरिका में तीन हज़ार किलोमीटर दूर लगी दो मशीनों ने इसे पकड़ लिया।"
     },
     {
-     "ur": "دونوں مل کر تقریباً باسٹھ سورجوں کے برابر بنے۔ باقی تین سورجوں جتنا matter، waves کی energy بن گیا۔",
-     "en": "Together they made one of about sixty-two. The missing three Suns became the energy of the waves.",
-     "hi": "मिलकर जो बना, वह बासठ सूरजों के बराबर था। बाक़ी तीन सूरजों जितना पदार्थ लहरों की ऊर्जा बन गया।"
+     "ur": "دونوں مل کر ایک ہوئے، اور تین سورجوں جتنا وزن لہروں کی طاقت بن کر اڑ گیا۔",
+     "en": "The two became one, and three Suns' worth of mass flew off as the energy of the waves.",
+     "hi": "दोनों मिल कर एक हुए, और तीन सूरजों जितना वज़न लहरों की ताक़त बन कर उड़ गया।"
     }
    ],
    "shots": [
@@ -383,29 +388,29 @@
    ],
    "lines": [
     {
-     "ur": "اب صرف ایک چیز باقی تھی، ایک تصویر۔",
-     "en": "Only one thing was missing: a picture.",
-     "hi": "अब सिर्फ़ एक चीज़ बाक़ी थी, तस्वीर।"
+     "ur": "اب ثبوت بہت تھے۔ صرف ایک چیز باقی تھی، تصویر۔",
+     "en": "There was plenty of evidence now. Only one thing was missing: a picture.",
+     "hi": "अब सबूत बहुत थे। सिर्फ़ एक चीज़ बाक़ी थी, तस्वीर।"
     },
     {
-     "ur": "Hawaii، Chile، Spain، Mexico، Arizona اور South Pole، ان جگہوں کی آٹھ observatories کو ملا کر زمین جتنا بڑا telescope بنایا گیا۔",
-     "en": "From Hawaii, Chile, Spain, Mexico, Arizona and the South Pole, eight observatories became one telescope the size of Earth.",
-     "hi": "हवाई, चिली, स्पेन, मेक्सिको, एरिज़ोना और दक्षिणी ध्रुव, आठ वेधशालाओं को मिलाकर धरती जितनी बड़ी दूरबीन बनाई गई।"
+     "ur": "لیکن اس کے لیے زمین جتنی بڑی دوربین چاہیے تھی۔ تو ماہرین نے پوری زمین کو ہی دوربین بنا دیا۔",
+     "en": "But that needed a telescope as big as the Earth. So scientists turned the Earth into one.",
+     "hi": "लेकिन उसके लिए ज़मीन जितनी बड़ी दूरबीन चाहिए थी। तो माहिरीन ने पूरी ज़मीन को ही दूरबीन बना दिया।"
     },
     {
-     "ur": "دس اپریل دو ہزار انیس کو پہلی تصویر سامنے آئی، ساڑھے پانچ کروڑ light-years دور ایک black hole کا shadow۔",
-     "en": "On 10 April 2019 the first image appeared: the shadow of a black hole 55 million light-years away.",
-     "hi": "दस अप्रैल दो हज़ार उन्नीस को पहली तस्वीर सामने आई, साढ़े पाँच करोड़ प्रकाश-वर्ष दूर एक ब्लैक होल की परछाईं।"
+     "ur": "Hawaii سے South Pole تک، آٹھ دوربینوں نے مل کر ایک آنکھ کی طرح دیکھا۔",
+     "en": "From Hawaii to the South Pole, eight observatories looked together, like a single eye.",
+     "hi": "हवाई से दक्षिणी ध्रुव तक, आठ दूरबीनों ने मिल कर एक आँख की तरह देखा।"
     },
     {
-     "ur": "وہ ساڑھے چھ ارب سورجوں جتنا بھاری ہے، اور ہم نے اسے نہیں، صرف اس کا shadow دیکھا۔",
-     "en": "It is as heavy as six and a half billion Suns, and what we saw was not the hole, but its shadow.",
-     "hi": "वह साढ़े छह अरब सूरजों जितना भारी है, और हमने उसे नहीं, उसकी परछाईं को देखा।"
+     "ur": "دس اپریل دو ہزار انیس کو تصویر سامنے آئی۔ آگ جیسا ایک گول حلقہ، اور بیچ میں اندھیرا۔",
+     "en": "On 10 April 2019 the picture came out: a ring like fire, with darkness in the middle.",
+     "hi": "दस अप्रैल दो हज़ार उन्नीस को तस्वीर सामने आई। आग जैसा एक गोल हल्क़ा, और बीच में अँधेरा।"
     },
     {
-     "ur": "اس ring کا ایک حصہ زیادہ bright ہے، کیونکہ وہاں کی gas تقریباً light کی speed سے ہماری طرف آ رہی ہے۔",
-     "en": "One side of the ring is brighter, because the gas there is rushing towards us at close to the speed of light.",
-     "hi": "छल्ले का एक हिस्सा ज़्यादा चमकीला है, क्योंकि वहाँ की गैस लगभग प्रकाश की रफ़्तार से हमारी ओर आ रही है।"
+     "ur": "وہ اندھیرا ہی black hole کا سایہ تھا، ساڑھے پانچ کروڑ light-years دور۔",
+     "en": "That darkness was the shadow of a black hole, 55 million light-years away.",
+     "hi": "वह अँधेरा ही ब्लैक होल का साया था, साढ़े पाँच करोड़ प्रकाश वर्ष दूर।"
     }
    ],
    "shots": [
@@ -475,24 +480,24 @@
    ],
    "lines": [
     {
-     "ur": "پھر دو ہزار بائیس میں، ہماری اپنی galaxy کے black hole کی باری آئی، جو ستائیس ہزار light-years دور ہے۔",
-     "en": "Then in 2022 came the turn of our own galaxy's black hole, 27,000 light-years away.",
-     "hi": "फिर दो हज़ार बाईस में, हमारी अपनी आकाशगंगा के ब्लैक होल की बारी आई, जो सत्ताईस हज़ार प्रकाश-वर्ष दूर है।"
+     "ur": "دو ہزار بائیس میں ہماری اپنی galaxy کے black hole کی تصویر بھی آ گئی، ستائیس ہزار light-years دور سے۔",
+     "en": "In 2022 came the picture of our own galaxy's black hole, 27,000 light-years away.",
+     "hi": "दो हज़ार बाईस में हमारी अपनी गैलेक्सी के ब्लैक होल की तस्वीर भी आ गई, सत्ताईस हज़ार प्रकाश वर्ष दूर से।"
     },
     {
-     "ur": "سو سال میں، کاغذ پر لکھی ہوئی ایک equation، آسمان کی ایک تصویر بن گئی۔",
-     "en": "In a hundred years, an equation on paper became a picture in the sky.",
-     "hi": "सौ साल में, काग़ज़ पर लिखा एक समीकरण, आसमान में एक तस्वीर बन गया।"
+     "ur": "سو سال پہلے یہ کاغذ پر لکھا ایک حساب تھا۔ آج وہ آسمان میں نظر آتا ہے۔",
+     "en": "A hundred years ago it was a calculation on paper. Today we can see it in the sky.",
+     "hi": "सौ साल पहले यह काग़ज़ पर लिखा एक हिसाब था। आज वह आसमान में नज़र आता है।"
     },
     {
-     "ur": "ہم نے اندھیرے کو نہیں دیکھا۔ ہم نے یہ دیکھا کہ اندھیرا light کے ساتھ کیا کرتا ہے۔",
-     "en": "We never saw the darkness. We saw what the darkness does to light.",
-     "hi": "हमने अँधेरे को नहीं देखा। हमने यह देखा कि अँधेरा रोशनी के साथ क्या करता है।"
+     "ur": "سچ یہ ہے کہ ہم نے اندھیرے کو نہیں دیکھا۔ ہم نے دیکھا کہ اندھیرا روشنی کے ساتھ کیا کرتا ہے۔",
+     "en": "The truth is, we never saw the darkness. We saw what the darkness does to light.",
+     "hi": "सच यह है कि हमने अँधेरे को नहीं देखा। हमने देखा कि अँधेरा रोशनी के साथ क्या करता है।"
     },
     {
-     "ur": "اور شاید science اسی کا نام ہے، جو چیز نظر نہ آئے، اس کا سراغ ڈھونڈ لینا۔",
-     "en": "Perhaps that is what science is: finding the trail of what cannot be seen.",
-     "hi": "और शायद विज्ञान इसी का नाम है, जो नज़र न आए, उसका सुराग़ ढूँढ लेना।"
+     "ur": "اور شاید science یہی ہے۔ جو نظر نہ آئے، اس کے پیچھے چلتے رہنا۔",
+     "en": "And perhaps that is what science is: following the trail of what cannot be seen.",
+     "hi": "और शायद साइंस यही है। जो नज़र न आए, उसके पीछे चलते रहना।"
     }
    ],
    "shots": [
@@ -541,49 +546,39 @@
    ],
    "lines": [
     {
-     "ur": "یہ تصویر impossible ہونی چاہیے تھی۔",
+     "ur": "یہ تصویر لینا ناممکن ہونا چاہیے تھا۔",
      "en": "This picture should have been impossible.",
-     "hi": "यह तस्वीर नामुमकिन होनी चाहिए थी।"
+     "hi": "यह तस्वीर लेना नामुमकिन होना चाहिए था।"
     },
     {
-     "ur": "Black hole تو light کو قید کر لیتا ہے، تو پھر camera دیکھے گا کیا؟",
-     "en": "A black hole traps light, so what is there for a camera to see?",
-     "hi": "ब्लैक होल रोशनी को क़ैद कर लेता है, तो कैमरा देखेगा क्या?"
+     "ur": "کیونکہ black hole سے روشنی باہر نہیں آتی۔ تو camera دیکھے گا کیا؟",
+     "en": "No light comes out of a black hole. So what is there for a camera to see?",
+     "hi": "क्योंकि ब्लैक होल से रोशनी बाहर नहीं आती। तो कैमरा देखेगा क्या?"
     },
     {
-     "ur": "جواب ہے، اس کا shadow۔",
-     "en": "The answer: its shadow.",
-     "hi": "जवाब है, उसकी परछाईं।"
+     "ur": "جواب ہے، اس کا سایہ۔ اس کے گرد گرم gas چمکتی ہے، اور بیچ میں اندھیرا رہ جاتا ہے۔",
+     "en": "The answer: its shadow. Hot gas glows around it, leaving darkness in the middle.",
+     "hi": "जवाब है, उसका साया। उसके गिर्द गर्म गैस चमकती है, और बीच में अँधेरा रह जाता है।"
     },
     {
-     "ur": "اس کے گرد گرم gas چمکتی ہے، اور بیچ میں اندھیرا رہ جاتا ہے۔",
-     "en": "Hot gas glows around it, leaving darkness in the middle.",
-     "hi": "उसके गिर्द दहकती गैस चमकती है, और बीच में अँधेरा रह जाता है।"
+     "ur": "لیکن یہ سایہ اتنا دور تھا کہ دیکھنے کے لیے زمین جتنی بڑی دوربین چاہیے تھی۔",
+     "en": "But it was so far away that seeing it took a telescope the size of the Earth.",
+     "hi": "लेकिन यह साया इतना दूर था कि देखने के लिए ज़मीन जितनी बड़ी दूरबीन चाहिए थी।"
     },
     {
-     "ur": "Ring کا ایک حصہ زیادہ bright ہے، کیونکہ وہاں کی gas ہماری طرف آ رہی ہے۔",
-     "en": "One side of the ring is brighter, because the gas there is moving towards us.",
-     "hi": "छल्ले का एक हिस्सा ज़्यादा चमकीला है, क्योंकि वहाँ की गैस हमारी ओर आ रही है।"
+     "ur": "تو دنیا بھر کی آٹھ دوربینوں نے ایک ساتھ آسمان کی طرف دیکھا۔",
+     "en": "So eight observatories around the world looked at the sky together.",
+     "hi": "तो दुनिया भर की आठ दूरबीनों ने एक साथ आसमान की तरफ़ देखा।"
     },
     {
-     "ur": "اسے دیکھنے کے لیے دنیا بھر کی آٹھ observatories نے ایک ہو کر کام کیا۔",
-     "en": "To see it, eight observatories around the world worked as one.",
-     "hi": "उसे देखने के लिए दुनिया भर की आठ वेधशालाओं को एक कर दिया गया।"
+     "ur": "اور دو ہزار انیس میں ساڑھے پانچ کروڑ light-years دور کا وہ اندھیرا سب کے سامنے تھا۔",
+     "en": "And in 2019 that darkness, 55 million light-years away, was there for everyone to see.",
+     "hi": "और दो हज़ार उन्नीस में साढ़े पाँच करोड़ प्रकाश वर्ष दूर का वह अँधेरा सब के सामने था।"
     },
     {
-     "ur": "یوں زمین جتنا بڑا telescope بنا، اور دو ہزار انیس میں پہلی تصویر سامنے آئی۔",
-     "en": "That made a telescope the size of Earth, and in 2019 came the first image.",
-     "hi": "यूँ धरती जितनी बड़ी दूरबीन बनी, और दो हज़ार उन्नीस में पहली तस्वीर आई।"
-    },
-    {
-     "ur": "فاصلہ، ساڑھے پانچ کروڑ light-years۔",
-     "en": "The distance: 55 million light-years.",
-     "hi": "दूरी, साढ़े पाँच करोड़ प्रकाश-वर्ष।"
-    },
-    {
-     "ur": "اور وزن، ساڑھے چھ ارب سورجوں کے برابر۔",
-     "en": "And the mass: six and a half billion Suns.",
-     "hi": "और वज़न, साढ़े छह अरब सूरजों के बराबर।"
+     "ur": "اس کا وزن؟ ساڑھے چھ ارب سورجوں جتنا۔",
+     "en": "And its mass? Six and a half billion Suns.",
+     "hi": "उसका वज़न? साढ़े छह अरब सूरजों जितना।"
     }
    ],
    "shots": [
@@ -648,44 +643,39 @@
    ],
    "lines": [
     {
-     "ur": "اگر سورج کی جگہ اتنا ہی بھاری black hole آ جائے، تو کیا ہماری زمین اس میں گر جائے گی؟",
-     "en": "If a black hole of equal mass replaced the Sun, would Earth fall in?",
-     "hi": "अगर सूरज की जगह उतना ही भारी ब्लैक होल आ जाए, तो क्या धरती उसमें गिर जाएगी?"
+     "ur": "سوچیں، ابھی اسی وقت سورج کی جگہ اتنے ہی وزن کا ایک black hole آ جائے۔ کیا زمین اس میں گر جائے گی؟",
+     "en": "Imagine that right now a black hole of the same mass replaced the Sun. Would Earth fall in?",
+     "hi": "सोचिए, अभी इसी वक़्त सूरज की जगह इतने ही वज़न का एक ब्लैक होल आ जाए। क्या ज़मीन उसमें गिर जाएगी?"
     },
     {
-     "ur": "جواب ہے، نہیں۔",
-     "en": "The answer is no.",
-     "hi": "जवाब है, नहीं।"
+     "ur": "زیادہ تر لوگ کہیں گے، ہاں۔ لیکن جواب ہے، نہیں۔",
+     "en": "Many people would say yes. But the answer is no.",
+     "hi": "ज़्यादातर लोग कहेंगे, हाँ। लेकिन जवाब है, नहीं।"
     },
     {
-     "ur": "NASA کے مطابق black holes کوئی cosmic vacuum cleaner نہیں ہیں۔",
-     "en": "NASA says black holes are not cosmic vacuum cleaners.",
-     "hi": "नासा के अनुसार ब्लैक होल कोई अंतरिक्षीय वैक्यूम क्लीनर नहीं।"
+     "ur": "NASA کہتا ہے کہ black hole کوئی vacuum cleaner نہیں ہے جو ہر چیز کھینچ لے۔",
+     "en": "NASA says a black hole is not a vacuum cleaner that sucks everything in.",
+     "hi": "नासा कहता है कि ब्लैक होल कोई वैक्यूम क्लीनर नहीं है जो हर चीज़ खींच ले।"
     },
     {
-     "ur": "دور سے اس کی کشش بالکل ویسی ہی ہوتی ہے، جیسی اتنے ہی وزن کے کسی star کی۔",
-     "en": "From far away, its pull is the same as a star of equal mass.",
-     "hi": "दूर से उसका खिंचाव उतने ही वज़न के किसी तारे जैसा होता है।"
+     "ur": "دور سے وہ اتنا ہی کھینچتا ہے جتنا اسی وزن کا کوئی ستارہ۔",
+     "en": "From far away it pulls only as much as a star of the same mass.",
+     "hi": "दूर से वह उतना ही खींचता है जितना उसी वज़न का कोई सितारा।"
     },
     {
-     "ur": "نہ planets اس کی طرف کھنچتے، نہ چاند ہم سے چھنتا، کیونکہ وزن بھی وہی ہے اور فاصلہ بھی۔",
-     "en": "The planets would not be pulled in and we would not lose the Moon, because the mass and the distance are the same.",
-     "hi": "न ग्रह उसकी ओर खिंचते, न चाँद हमसे छिनता, क्योंकि वज़न भी वही है, और दूरी भी।"
+     "ur": "تو زمین چپ چاپ اپنے راستے پر گھومتی رہے گی۔ بس اندھیرا ہوگا، اور بہت سردی۔",
+     "en": "So Earth would quietly keep circling. It would just be dark, and very cold.",
+     "hi": "तो ज़मीन चुप चाप अपने रास्ते पर घूमती रहेगी। बस अँधेरा होगा, और बहुत सर्दी।"
     },
     {
-     "ur": "زمین اپنے orbit میں گھومتی رہتی، بس ہر طرف اندھیرا اور سردی ہوتی۔",
-     "en": "Earth would keep orbiting. It would just be dark and cold.",
-     "hi": "धरती अपनी कक्षा में घूमती रहती, बस हर तरफ़ अँधेरा और ठंड होती।"
+     "ur": "خطرہ تب ہے جب آپ بہت پاس چلے جائیں۔",
+     "en": "The danger comes only if you go too close.",
+     "hi": "ख़तरा तब है जब आप बहुत पास चले जाएँ।"
     },
     {
-     "ur": "خطرہ صرف زیادہ قریب جانے میں ہے۔",
-     "en": "The danger lies only in going close.",
-     "hi": "ख़तरा सिर्फ़ क़रीब जाने में है।"
-    },
-    {
-     "ur": "کیونکہ ایک boundary کے بعد، light بھی واپس نہیں آتی۔",
-     "en": "Because past one boundary, even light does not come back.",
-     "hi": "क्योंकि एक सीमा के बाद, रोशनी भी वापस नहीं आती।"
+     "ur": "کیونکہ ایک حد کے بعد، روشنی بھی واپس نہیں آتی۔",
+     "en": "Because past a certain boundary, even light does not come back.",
+     "hi": "क्योंकि एक हद के बाद, रोशनी भी वापस नहीं आती।"
     }
    ],
    "shots": [
