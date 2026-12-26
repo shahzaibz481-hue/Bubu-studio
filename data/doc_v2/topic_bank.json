@@ -7,7 +7,8 @@
         "about": "Global conflict from 1914 to 1918",
         "kind": "Caliphates",
         "readers": 252687,
-        "languages": 230
+        "languages": 230,
+        "refused": "2026-12-26"
       },
       {
         "title": "Ottoman Empire",
@@ -21,7 +22,8 @@
         "about": "1861–1865 conflict in the United States",
         "kind": "Trade routes",
         "readers": 164983,
-        "languages": 154
+        "languages": 154,
+        "refused": "2026-12-26"
       },
       {
         "title": "Roman Empire",
@@ -42,7 +44,8 @@
         "about": "Microstate in Western Europe",
         "kind": "Ancient cities",
         "readers": 119650,
-        "languages": 266
+        "languages": 266,
+        "refused": "2026-12-26"
       },
       {
         "title": "Byzantine Empire",
@@ -70,7 +73,8 @@
         "about": "1789–1799 sociopolitical change in France",
         "kind": "Trade routes",
         "readers": 100606,
-        "languages": 176
+        "languages": 176,
+        "refused": "2026-12-26"
       },
       {
         "title": "German Empire",
@@ -105,7 +109,8 @@
         "about": "Second planet from the Sun",
         "kind": "Bronze Age civilizations",
         "readers": 81169,
-        "languages": 257
+        "languages": 257,
+        "refused": "2026-12-26"
       },
       {
         "title": "Achaemenid Empire",
@@ -119,7 +124,8 @@
         "about": "Epic poem attributed to Homer",
         "kind": "Bronze Age civilizations",
         "readers": 77071,
-        "languages": 153
+        "languages": 153,
+        "refused": "2026-12-26"
       },
       {
         "title": "Machu Picchu",
