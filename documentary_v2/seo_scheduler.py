@@ -84,8 +84,9 @@ def _tags(items: list[str], limit: int = 460) -> list[str]:
 def _fit(limit: int, *choices: str) -> str: return next((c for c in choices if len(c) <= limit), choices[-1][:limit])
 
 
-def build_platform_seo(topic_title: str, category_title: str, hook: str, summary: str, keywords: list[str], sources: list[dict[str, str]], historical_posts: list[dict[str, Any]] | None = None, *, chapters: list[tuple[float, str]] | None = None, mode: str = "main", part: tuple[int, int] = (0, 0), subject: str = "", searches: list[str] | None = None) -> dict[str, Any]:
-    """English titles, descriptions, hashtags and tags written separately for each platform. The narration is Urdu."""
+def build_platform_seo(topic_title: str, category_title: str, hook: str, summary: str, keywords: list[str], sources: list[dict[str, str]], historical_posts: list[dict[str, Any]] | None = None, *, chapters: list[tuple[float, str]] | None = None, mode: str = "main", part: tuple[int, int] = (0, 0), subject: str = "", searches: list[str] | None = None, native: tuple[str, ...] = ()) -> dict[str, Any]:
+    """English titles, descriptions, hashtags and tags written separately for each platform. The narration is Urdu, which
+    Hindi speakers follow as well; `native` is the opening line in Urdu and Hindi script, for people who search in those letters."""
     hist = historical_posts or []; kw = [k.strip() for k in keywords if k.strip()][:12]; subject = subject or (kw[0] if kw else topic_title); found = searches or []; name = f"{topic_title} | Part {part[0]}/{part[1]}" if mode == "clip" else topic_title
     named = subject.lower() in topic_title.lower() or any(w in _words(topic_title) for w in _words(subject) if len(w) > 3 and w not in STOP)   # the subject must be in the title: that is what people search
     word = lambda k: "#" + "".join(w[:1].upper() + w[1:] for w in re.sub(r"[^A-Za-z0-9 ]", "", k).split())
@@ -93,16 +94,16 @@ def build_platform_seo(topic_title: str, category_title: str, hook: str, summary
     src = "\n".join(f"- {s['title']}: {s['url']}" for s in sources if s.get("url")); named_at = [(t, n) for t, n in chapters or [] if n]; named_at = [(0.0, "Introduction"), *named_at] if named_at and named_at[0][0] >= 1 else named_at   # YouTube reads chapters only when the list begins at 0:00
     marks = "\n".join(f"{int(t // 60)}:{int(t % 60):02d} {n}" for t, n in named_at)
     follow = f"Part {part[0] + 1} is on this page." if mode == "clip" and part[0] < part[1] else "Follow for a new documentary every day."; when = lambda p: recommend_dynamic_posting_time(p, hist); note = "Narration: Urdu. Subtitles: English."
-    about = f"{subject} documentary in Urdu: real facts, sources below."; ask = "Which part surprised you most? Tell us in the comments."
-    long_title = _fit(100, *([] if named else [f"{topic_title} | {subject} Urdu Documentary"]), f"{topic_title} | Urdu Documentary", topic_title)
+    about = f"{subject} documentary in Urdu / Hindi: real facts, sources below."; own = "\n".join(x for x in native if x); ask = "Which part surprised you most? Tell us in the comments."
+    long_title = _fit(100, *([] if named else [f"{topic_title} | {subject} Urdu Hindi Documentary", f"{topic_title} | {subject} Urdu Documentary"]), f"{topic_title} | Urdu Hindi Documentary", f"{topic_title} | Urdu Documentary", topic_title)
     short_title = _fit(100, *([] if named else [f"{topic_title} | {subject} #Shorts"]), f"{topic_title} #Shorts", f"{topic_title[:91]} #Shorts")
-    tags = _tags([subject, f"{subject} documentary", f"{subject} urdu", *found, *kw, "Urdu documentary", "documentary in Urdu", category_title])
+    tags = _tags([subject, f"{subject} documentary", f"{subject} urdu", f"{subject} hindi", *found, *kw, "Urdu documentary", "documentary in Urdu", category_title])
     out = {
-        "youtube": {"title": long_title, "description": f"{hook}\n{about}\n\n{summary}\n\n{note}\n\n{'Chapters' + chr(10) + marks + chr(10) * 2 if marks else ''}{ask}\n\nSources\n{src}\n\n{tag(5, word(subject), '#UrduDocumentary', '#Documentary')}", "tags": tags, "schedule": when("youtube")},
-        "youtube_shorts": {"title": short_title, "description": f"{hook}\n{about}\n\n{note}\n\nSources\n{src}\n\n{tag(4, '#Shorts', word(subject), '#UrduDocumentary')}", "tags": tags, "aspect_ratio": "9:16", "schedule": when("youtube_shorts")},
-        "tiktok": {"caption": f"{name}\n\n{hook}\n\n{follow}\n\n{tag(8, word(subject), '#documentary', '#urdu', '#LearnOnTikTok')}"[:2200], "min_spacing_hours": 1.5, "daily_target": 8, "aspect_ratio": "9:16", "schedule": when("tiktok")},
-        "instagram": {"caption": f"{name}\n\n{hook}\n\n{follow}\n\n{tag(5, word(subject), '#documentary', '#urdu')}"[:2200], "aspect_ratio": "9:16", "schedule": when("instagram")},   # Instagram allows five hashtags
-        "facebook": {"title": name[:250], "caption": f"{hook}\n\n{summary}\n\n{note}\n\nSources\n{src}\n\n{tag(4, word(subject), '#documentary', '#urdu')}", "aspect_ratio": "16:9 / 9:16", "schedule": when("facebook")},
+        "youtube": {"title": long_title, "description": f"{hook}\n{about}\n\n{summary}\n\n{own + chr(10) * 2 if own else ''}{note}\n\n{'Chapters' + chr(10) + marks + chr(10) * 2 if marks else ''}{ask}\n\nSources\n{src}\n\n{tag(5, word(subject), '#UrduDocumentary', '#Documentary')}", "tags": tags, "schedule": when("youtube")},
+        "youtube_shorts": {"title": short_title, "description": f"{hook}\n{about}\n\n{own + chr(10) * 2 if own else ''}{note}\n\nSources\n{src}\n\n{tag(4, '#Shorts', word(subject), '#UrduDocumentary')}", "tags": tags, "aspect_ratio": "9:16", "schedule": when("youtube_shorts")},
+        "tiktok": {"caption": f"{name}\n\n{hook}\n{subject} documentary in Urdu / Hindi.\n\n{follow}\n\n{tag(8, word(subject), '#documentary', '#urdu', '#LearnOnTikTok')}"[:2200], "min_spacing_hours": 1.5, "daily_target": 8, "aspect_ratio": "9:16", "schedule": when("tiktok")},
+        "instagram": {"caption": f"{name}\n\n{hook}\n{subject} documentary in Urdu / Hindi.\n\n{follow}\n\n{tag(5, word(subject), '#documentary', '#urdu')}"[:2200], "aspect_ratio": "9:16", "schedule": when("instagram")},   # Instagram allows five hashtags
+        "facebook": {"title": name[:250], "caption": f"{hook}\n{about}\n\n{summary}\n\n{own + chr(10) * 2 if own else ''}{note}\n\nSources\n{src}\n\n{tag(4, word(subject), '#documentary', '#urdu')}", "aspect_ratio": "16:9 / 9:16", "schedule": when("facebook")},
     }
     return {**out, "subject": subject, "searches": found, "checks": seo_checks(out, subject, mode)}
 
