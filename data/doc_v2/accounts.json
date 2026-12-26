@@ -14,18 +14,18 @@
     "checked_at": "2026-12-25T17:31:33+00:00"
   },
   "youtube": {
-    "name": "BUBU TOONS",
-    "handle": "@bubutouns",
+    "name": "BUBU NOIR",
+    "handle": "@bubunoirs",
     "connected": true,
     "channel_made_for_kids": null,
     "route": "vidiq",
-    "checked_at": "2026-12-26T12:29:39.505133+00:00"
+    "checked_at": "2026-12-26T14:17:08.722847+00:00"
   },
   "facebook": {
     "name": "Bubu Toons",
     "handle": "https://www.facebook.com/1277090715692566",
     "connected": true,
     "route": "api",
-    "checked_at": "2026-12-26T12:29:39.505133+00:00"
+    "checked_at": "2026-12-26T14:17:08.722847+00:00"
   }
 }
