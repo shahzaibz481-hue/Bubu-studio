@@ -15,6 +15,26 @@ PACKS = packs.load_all(Path("data/doc_v2/packs"))
 topic = lambda t, kind="k", readers=9000, **x: {"title": t, "about": "", "kind": kind, "readers": readers, "languages": 40, **x}
 
 
+
+class ComingYearsTest(unittest.TestCase):
+    """New happenings become subjects without anybody adding them."""
+    ROW = {"title": "Great Quake", "bytes": 30000, "languages": 9, "readers": 9000, "about": "Earthquake in the Pacific", "bad": False}
+
+    def test_the_year_moves_on_by_itself(self):
+        asked = []; rows = T.collect_new("real-stories-events", datetime(2031, 5, 1, tzinfo=timezone.utc), lambda q: asked.append(q) or ([self.ROW] if "2031 earthquakes" in q else []))
+        self.assertIn('deepcat:"2031 earthquakes"', asked); self.assertIn('deepcat:"2030 earthquakes"', asked); self.assertEqual([(r["title"], r["new"], r["since"]) for r in rows], [("Great Quake", True, "2031-05-01")])
+
+    def test_a_new_event_waits_until_its_facts_are_settled(self):
+        with tempfile.TemporaryDirectory() as d:
+            data = Path(d); day = lambda n: (datetime.now(timezone.utc) - timedelta(days=n)).strftime("%Y-%m-%d"); (data / T.BANK).write_text('{"updated": "", "topics": {}}'); base = {"about": "Earthquake", "kind": "earthquakes", "readers": 9000, "languages": 9, "new": True}
+            T.add_new(data, "real-stories-events", [{**base, "title": "Fresh", "since": day(3)}, {**base, "title": "Settled", "since": day(60)}]); T.add_new(data, "real-stories-events", [{**base, "title": "Settled", "since": day(0)}])
+            self.assertEqual([t["title"] for t in T.next_subjects(data, "real-stories-events")], ["Settled"])
+
+    def test_a_dry_list_opens_related_categories(self):
+        page = lambda title, *cs: {"title": title, "categories": [{"title": "Category:" + c} for c in cs]}; rows = [{"title": x, "readers": 1} for x in ("A", "B")]
+        self.assertEqual(T.neighbours(rows, ["Volcanoes"], lambda **q: [[page("A", "Calderas", "Volcanoes", "1883 disasters"), page("B", "Calderas", "Volcanoes", "1883 disasters", "Only one")]]), ["Calderas"])
+
+
 class Folder(unittest.TestCase):
     def setUp(self): self.tmp = tempfile.TemporaryDirectory(); self.d = Path(self.tmp.name); (self.d / "packs").mkdir()
     def tearDown(self): self.tmp.cleanup()
