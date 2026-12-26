@@ -24,6 +24,9 @@ NOT_FOR_US = re.compile(r"\b(nudes?|naked|nudity|erotic\w*|breasts?|corpses?|cad
 COMMON = set("about above after again against almost along already also although always among another around because been before began being below between both came century could down during each early even every first from great have here himself into itself just know known large last later like little long made make many more most much must near never next north nothing only other over part people place same several should since small some south still such than that their them then there these they thing this those three through time today under until upon very water were west what when where which while whole will with within without world would year years your east file image picture photo photograph view wikipedia commons called found left right seen shows showing people's".split())
 
 
+SPARING = ((re.compile(r"\b(landsat|sentinel|copernicus|noaa|viirs|modis|dnb|esa\d*|satellite|world ?wind|aster|suomi|goes)\b", re.I), 4), (re.compile(r"\b(pumice|rock|specimen|mineral|sample|coins?|fragment|sherds?|plaque|memorial|grave\w*)\b", re.I), 2))      # kinds that look alike: only a few of each in a film
+
+
 def _ask(site: str, **q: Any) -> dict[str, Any]:
     return json.loads(research.fetch(SITES[site] + urllib.parse.urlencode({"format": "json", "formatversion": 2, "action": "query", **q})))
 
@@ -146,15 +149,18 @@ def detail(im: Any, share: float = .56) -> Any:
 
 def collect(subject: str, pages: list[str], told: list[str], folder: Path, tones: tuple, used: set[str], also: tuple[str, ...] = (), want: int = 26) -> list[dict[str, Any]]:
     """Download the best pictures into `folder`. Pictures of earlier films and near doubles are left out."""
-    folder.mkdir(parents=True, exist_ok=True); out: list[dict[str, Any]] = []; marks: list[int] = []
+    from documentary_v2.graphics import striking
+    folder.mkdir(parents=True, exist_ok=True); out: list[dict[str, Any]] = []; marks: list[int] = []; kinds = [0] * len(SPARING)
     for p in search(subject, pages, told, also):
         if len(out) >= want: break
-        if p["title"] in used: continue
+        kind = next((k for k, (rx, _) in enumerate(SPARING) if rx.search(re.sub(r"[_\-]", " ", p["title"]))), None)
+        if p["title"] in used or kind is not None and kinds[kind] >= SPARING[kind][1]: continue
         try: im = clean(research.fetch_bytes(p["url"]), tones)
         except (OSError, ValueError, SyntaxError) as exc: print(f"[look] left out {p['title'][:60]}: {type(exc).__name__}"); continue
         h = dhash(im)
         if any(alike(h, m) < 46 for m in marks) or not .4 <= im.width / im.height <= 3.4: continue
         name = f"p{len(out) + 1:02d}"; im.save(folder / f"{name}.jpg", quality=90); big = p["w"] > 1920 and p["h"] >= 1000; marks.append(h)
+        if kind is not None: kinds[kind] += 1
         if big: detail(im).save(folder / f"{name}d.jpg", quality=90)
-        out.append({"file": f"{name}.jpg", "detail": f"{name}d.jpg" if big else "", "ratio": round(im.width / im.height, 3), "words": sorted(stems(p["about"])), **{k: p[k] for k in ("title", "credit", "page")}})
+        out.append({"file": f"{name}.jpg", "detail": f"{name}d.jpg" if big else "", "ratio": round(im.width / im.height, 3), "strike": 0.0 if kind is not None else round(striking(im.resize((320, 200))), 1), "words": sorted(stems(p["about"])), **{k: p[k] for k in ("title", "credit", "page")}})
     return out

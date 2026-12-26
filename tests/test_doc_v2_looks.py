@@ -18,8 +18,8 @@ def row(title="Harbour at dawn", licence="Public domain", **info):
 
 def fake(n, detail=True):
     def collect(subject, pages, told, folder, tones, used, also=(), want=26):
-        told = [sorted(imagery.stems(t)) for t in told]
-        return [{"file": f"p{k:02d}.jpg", "detail": f"p{k:02d}d.jpg" if detail else "", "ratio": 1.5, "words": told[k % len(told)][:6], "title": f"{subject} {k}", "credit": "public domain, Wikimedia Commons", "page": ""} for k in range(n) if f"{subject} {k}" not in used]
+        told = [sorted(imagery.stems(t), key=lambda w: w not in imagery.stems(subject)) for t in told]
+        return [{"file": f"p{k:02d}.jpg", "detail": f"p{k:02d}d.jpg" if detail else "", "ratio": 1.5, "strike": float(k == 7) * 9 + k / 100, "words": told[k % len(told)][:6], "title": f"{subject} {k}", "credit": "public domain, Wikimedia Commons", "page": ""} for k in range(n) if f"{subject} {k}" not in used]
     return collect
 
 
@@ -36,6 +36,9 @@ class LooksTest(unittest.TestCase):
     def test_a_film_shows_its_own_subject(self):
         film, seen = self.dress("krakatoa-loudest-sound"); main = [s for c in film["chapters"] for s in c["shots"]]; own = [s for s in main if s["scene"] in packs.OWN_SCENES]
         self.assertGreater(len(own), .7 * len(main)); self.assertTrue(film["chapters"][0]["shots"][0]["scene"].startswith("pic_")); self.assertFalse(packs.validate(film)); self.assertIn("terrain", {s["scene"] for s in main}); self.assertTrue(seen["pictures"])
+
+    def test_the_film_opens_on_its_strongest_picture_and_the_shorts_on_others(self):
+        film, _ = self.dress("krakatoa-loudest-sound"); first = [c["shots"][0]["params"]["file"] for c in [film["chapters"][0], *film["shorts"]]]; self.assertEqual(first[0], "look/p07.jpg"); self.assertEqual(len(set(first)), 3)
 
     def test_no_picture_twice_in_the_same_form(self):
         film, _ = self.dress("krakatoa-loudest-sound"); files = [s["params"]["file"] for c in film["chapters"] for s in c["shots"] if s["scene"].startswith("pic_")]; self.assertEqual(len(files), len(set(files)))

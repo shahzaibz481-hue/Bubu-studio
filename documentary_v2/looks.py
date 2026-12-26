@@ -80,9 +80,10 @@ def ground(pack: dict[str, Any], folder: Path, text: str) -> list[dict[str, Any]
     return out
 
 
-def assign(needs: list[tuple[int, int]], texts: list[str], pics: list[dict[str, Any]], again: int = 2) -> dict[tuple[int, int], tuple[dict[str, Any], bool]]:
+def assign(needs: list[tuple[int, int]], texts: list[str], pics: list[dict[str, Any]], again: int = 2, start: dict[tuple[int, int], tuple[dict[str, Any], bool]] | None = None) -> dict[tuple[int, int], tuple[dict[str, Any], bool]]:
     """The picture for every shot: the one that belongs to what is said, each new one before any is shown a second time."""
     words = [imagery.stems(t) for t in texts]; rare = {w: 1 / sum(w in p["words"] for p in pics) ** .5 for p in pics for w in p["words"]}; uses = {p["file"]: [] for p in pics}; out: dict[tuple[int, int], tuple[dict[str, Any], bool]] = {}
+    for (c, _), (p, _) in (start or {}).items(): uses[p["file"]].append(c)
     fit = lambda c, k: sum(rare[w] for w in pics[k]["words"] if w in words[c]) + .5 / (1 + k)
     for turn in range(again):
         while (free := [n for n in needs if n not in out]) and (left := [k for k, p in enumerate(pics) if len(uses[p["file"]]) == turn and (turn == 0 or p["detail"])]):
@@ -125,8 +126,10 @@ def dress(pack: dict[str, Any], bundle: Path, remembered: list[dict[str, Any]], 
             if counted.get(k, 0) >= (1 if pics or lands else 3) or (not data and (s["scene"] in seen or spare <= 0)): continue
             counted[k] = counted.get(k, 0) + 1; spare -= 0 if data else 1; own.append(s)
         row = sequence(own[:n - 1], earth(c) if (c in (1, 4) if main else True) else None, n, c == 0 or not main); plans.append(row); needs += [(c, j) for j, x in enumerate(row) if x is None]
-    given = assign([x for x in needs if x[0] < len(out["chapters"])], texts, pics); shorts = [x for x in needs if x[0] >= len(out["chapters"])]
-    for c in sorted({x[0] for x in shorts}): given |= assign([x for x in shorts if x[0] == c], texts, pics, 1)      # a Short is a video of its own: the best pictures may be used again
+    best = sorted((p for p in pics if p["ratio"] >= 1.1 and imagery.stems(subject) & set(p["words"])), key=lambda p: -p["strike"]) or pics; chapters = len(out["chapters"]); opening = {(c, 0): best[k % len(best)] for k, c in enumerate([0, *range(chapters, len(sections))]) if best}      # the first second decides whether people stay: the strongest picture of the subject, another one for every video
+    given = {(0, 0): (opening[0, 0], False)} if opening else {}; given |= assign([x for x in needs if x[0] < chapters and x not in given], texts, pics, start=given); shorts = [x for x in needs if x[0] >= len(out["chapters"])]
+    for c in sorted({x[0] for x in shorts}):
+        first = {(c, 0): (opening[c, 0], False)} if opening else {}; given |= first | assign([x for x in shorts if x[0] == c and x not in first], texts, pics, 1, first)      # a Short is a video of its own: the best pictures may be used again
     shown = 0; last = ""
     for c, (sec, row) in enumerate(zip(sections, plans)):
         shots = []
