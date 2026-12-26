@@ -263,5 +263,30 @@
     "category_slug": "hidden-world-geography",
     "updated_at": "2026-12-26T17:25:42.162150+00:00",
     "slices": 28
+  },
+  {
+    "production_id": "doc2-20261226-hidden-world-f2467d59",
+    "started_at": "2026-12-26T17:29:40.525036+00:00",
+    "status": "running",
+    "attempts": 1,
+    "stages": {
+      "research": {
+        "status": "done",
+        "at": "2026-12-26T17:29:40.525057+00:00"
+      },
+      "script": {
+        "status": "done",
+        "at": "2026-12-26T17:29:40.526490+00:00"
+      },
+      "fact_check": {
+        "status": "done",
+        "at": "2026-12-26T17:29:40.527477+00:00"
+      }
+    },
+    "log": [],
+    "title": "Krakatoa: The Loudest Sound in History",
+    "pack_id": "krakatoa-loudest-sound-4",
+    "category_slug": "hidden-world-geography",
+    "updated_at": "2026-12-26T17:29:40.527468+00:00"
   }
 ]
