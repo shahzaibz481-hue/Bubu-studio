@@ -19,9 +19,9 @@ from documentary_v2 import research
 
 SITES = {"wiki": "https://en.wikipedia.org/w/api.php?", "commons": "https://commons.wikimedia.org/w/api.php?"}
 FREE = re.compile(r"^(public domain|pd\b|cc0|cc[- ]by[- ][\d.]+|cc[- ]by$|no restrictions|attribution$)", re.I)
-NOT_A_PICTURE = re.compile(r"\b(maps?|mapa|karte|carte|locat(?:ion|or)|flags?|logos?|icons?|coats? of arms|seals?|emblem|symbol|diagram|chart|graph|plot|signature|autograph|stamps?|banknote|qr|screenshot|portal|wiki\w*|commons|question book|crystal|padlock|stub|sheet music|title page|book cover|spectrum|seismogram|timeline|schema\w*|cross[- ]section|text page|manuscript page|djvu|pdf|blank|topograph\w*|comparison|collage|montage|infographic|cutaway|bathymet\w*|territor\w*|border|kashmir|siachen)\b", re.I)
+NOT_A_PICTURE = re.compile(r"\b(maps?|mapa|karte|carte|locat(?:ion|or)|flags?|logos?|icons?|coats? of arms|seals?|emblem|symbol|diagram|chart|graph|plot|signature|autograph|stamps?|banknote|qr|screenshot|portal|wiki\w*|commons|question book|crystal|padlock|stub|sheet music|title page|book cover|spectrum|seismogram|timeline|schema\w*|cross[- ]section|text page|manuscript page|djvu|pdf|blank|topograph\w*|comparison|collage|montage|infographic|cutaway|bathymet\w*|territor\w*|border|kashmir|siachen|ladakh|jammu|srinagar|gilgit|aksai|census|enumeration district|sheet no|insolation|\d*curves?|evolution of|wallpapers?)\b", re.I)
 OTHER_KIND = re.compile(r"\b(nudibranch\w*|species|genus|slugs?|beetles?|moths?|butterfl\w+|insects?|fungi|herbarium|holotype|inaturalist|asteroid belt|album|football\w*|cosplay|locomotives?|video game)\b", re.I)      # things that only share the name
-NOT_FOR_US = re.compile(r"\b(nudes?|naked|nudity|erotic\w*|breasts?|corpses?|cadavers?|dead bod\w+|bodies|beheading|decapitat\w+|execution|hanged|hanging of|massacre|mutilat\w+|torture\w*|gore|swastika|nazi|hitler|muhammad|mohammed|prophets?|dancing girl|alcohol|beer|wine|goddess|gods?|deity|deities)\b", re.I)
+NOT_FOR_US = re.compile(r"\b(nudes?|naked|nudity|erotic\w*|breasts?|corpses?|cadavers?|dead bod\w+|bodies|beheading|decapitat\w+|execution|hanged|hanging of|massacre|mutilat\w+|torture\w*|gore|swastika|nazi|hitler|muhammad|mohammed|prophets?|dancing girl|alcohol|beer|wine|goddess|gods?|deity|deities|lingam|linga|lajja|yoni|shiva)\b", re.I)
 COMMON = set("about above after again against almost along already also although always among another around because been before began being below between both came century could down during each early even every first from great have here himself into itself just know known large last later like little long made make many more most much must near never next north nothing only other over part people place same several should since small some south still such than that their them then there these they thing this those three through time today under until upon very water were west what when where which while whole will with within without world would year years your east file image picture photo photograph view wikipedia commons called found left right seen shows showing people's".split())
 
 
@@ -50,7 +50,8 @@ def stems(t: str) -> set[str]:
 
 
 def named_after(subject: str, title: str) -> bool:
-    """An animal or plant with the subject in its Latin name, such as "Hypselodoris krakatoa"."""
+    """Something that only carries the name: an animal such as "Hypselodoris krakatoa", a painting of the "Google Art Project"."""
+    if re.search(r"google", subject, re.I) and re.search(r"google (art project|earth|maps|street view)|art project", title, re.I): return True      # a painting scanned by Google says nothing about Google
     return any(w[:1].isupper() and re.search(rf"\b[A-Z][a-z]+ {re.escape(w.lower())}\b", title) for w in subject.split())
 
 
@@ -141,7 +142,7 @@ def museum_picture(row: dict[str, Any]) -> dict[str, Any] | None:
     """The same rules as `usable`, for one picture of a museum or NASA."""
     title = plain(str(row.get("title") or "")); w, h = row.get("width") or 0, row.get("height") or 0; tags = " ".join(str(t.get("name", "")) for t in row.get("tags") or []); licence = str(row.get("license", "")).lower(); about = f"{title} {tags}"[:500]; source = str(row.get("source", ""))
     if licence not in ("cc0", "pdm", "by") or not MUSEUMS.match(source) or not title or w <= 960 or h < 420 or not .42 <= w / h <= 3.2: return None
-    if NOT_A_PICTURE.search(re.sub(r"[_\-]", " ", title)) or NOT_FOR_US.search(about) or OTHER_KIND.search(about): return None
+    if NOT_A_PICTURE.search(re.sub(r"[_\-]", " ", title)) or NOT_FOR_US.search(about) or OTHER_KIND.search(about) or NOT_A_PICTURE.search(tags[:200]): return None
     maker = plain(str(row.get("creator") or "")); maker = "" if re.search(r"(?i)unknown|anonymous", maker) else maker[:46]; short = f"CC BY {row.get('license_version') or ''}".strip() if licence == "by" else "CC0" if licence == "cc0" else "public domain"
     return {"title": title, "about": about, "url": row.get("url", ""), "page": row.get("foreign_landing_url", ""), "w": w, "h": h, "kind": about, "old": bool(re.search(r"\b(1[0-8]\d\d|19[0-4]\d)\b", title)), "rank": 1.0, "credit": f"{maker + ', ' if maker else ''}{short}, {row.get('provider') or source}"}
 

@@ -79,6 +79,11 @@ class LooksTest(unittest.TestCase):
     def test_animals_named_after_the_subject_are_left_out(self):
         self.assertTrue(imagery.named_after("Krakatoa", "Hypselodoris krakatoa 2")); self.assertFalse(imagery.named_after("Krakatoa", "Anak Krakatoa erupts")); self.assertFalse(imagery.named_after("Mary Celeste", "The Mary Celeste in 1861"))
 
+    def test_pictures_the_check_of_the_waiting_scripts_brought_up_stay_out(self):
+        self.assertTrue(imagery.named_after("Google", "The Ambassadors - Google Art Project")); self.assertFalse(imagery.named_after("Google", "Google Headquarters in Ireland"))
+        for t in ("New York, Enumeration District 23, Sheet No. 7B", "Vostok 420ky 4curves insolation to 2004", "Indus Valley, Ladakh, India"): self.assertTrue(imagery.NOT_A_PICTURE.search(t), t)
+        self.assertTrue(imagery.NOT_FOR_US.search("Lingam Mohenjo Daro")); self.assertFalse(imagery.NOT_A_PICTURE.search("Mary Celeste engraving"))
+
     def test_captions_are_read_from_the_article(self):
         got = imagery.in_article("{{Infobox\n| image = Ship one.jpg\n| caption = The [[Ship|old ship]]\n}}\n[[File:Crew_two.jpg|thumb|upright|The crew of the [[Mary Celeste|ship]] in 1872]]"); self.assertEqual(got, {"Ship one.jpg": "The old ship", "Crew two.jpg": "The crew of the ship in 1872"})
 
