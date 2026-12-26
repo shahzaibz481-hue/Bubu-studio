@@ -25,7 +25,7 @@ SCENES = {
 FIT = {"history-civilizations": ("ancient_city", "excavation", "desert_pyramid", "archive", "ocean_ship", "mountains", "globe", "great_bath"), "mystery-unsolved": ("archive", "ocean_ship", "mountains", "mountains:polar", "globe", "excavation", "desert_pyramid", "radio_dishes"), "science-universe": ("planet", "globe", "radio_dishes", "star_orbits", "spacetime", "black_hole", "merger", "archive"),
        "real-stories-events": ("archive", "ocean_ship", "modern_city", "mountains", "mountains:polar", "mountains:volcano", "globe", "factory"), "business-billionaires": ("modern_city", "factory", "archive", "ocean_ship", "globe"), "hidden-world-geography": ("mountains", "mountains:volcano", "mountains:polar", "ocean_ship", "globe", "desert_pyramid", "excavation", "archive")}
 WANTED = {"history-civilizations": "ancient cities, empires, monuments, inventions of the past", "mystery-unsolved": "real unsolved historical mysteries, lost ships, unexplained places (no conspiracy theories)", "science-universe": "planets, space missions, physics and astronomy discoveries", "real-stories-events": "famous real expeditions, disasters, rescues and engineering events that ended before 2010", "business-billionaires": "histories of famous companies, trade routes and industries (not the private lives of living people)", "hidden-world-geography": "extreme, remote or strange real places on Earth"}
-STYLE = "ur is narration in the everyday Urdu people speak in Pakistan, never formal or literary: warm, clear, short sentences, no headings. Tell a story, do not list facts: begin inside a moment with a person, a place or a danger, let each sentence make the listener want the next one, use turns such as لیکن، پھر، اسی لیے, mix very short sentences with longer ones, speak to the listener now and then (ذرا سوچیں). Never invent feelings, words or details that the facts do not give. Write Urdu words in Urdu script. Write common English words (such as discovery, system, pressure, scientists, record) and foreign names in English letters inside the sentence, about 1 word in 8. Example: لوگ سمندر کی طرف دیکھتے ہیں، لیکن وہاں کوئی جہاز نہیں ہے۔ پھر یہ آواز آئی کہاں سے؟ Write every number in digits, exactly the same digits and size word in ur and en (1.65 ارب = 1.65 billion). hi is the same in simple Hindi, only Devanagari. en is plain English with digits. en and hi must say exactly what ur says."
+STYLE = "ur is narration in the everyday Urdu people speak in Pakistan, never formal or literary: warm, clear, short sentences, no headings. Tell a story, do not list facts: begin inside a moment with a person, a place or a danger, let each sentence make the listener want the next one, use turns such as لیکن، پھر، اسی لیے, mix very short sentences with longer ones, speak to the listener now and then (ذرا سوچیں). Never invent feelings, words or details that the facts do not give. Write Urdu words in Urdu script. Use almost no English: say everything in the plain Urdu of a family conversation (خریدا not purchase, کمائی not revenue, دباؤ not pressure). Only names of people, places and companies are in English letters, and a rare word that has no everyday Urdu. The narration is like a radio play: short lines of 4 to 18 words, a pause where it hurts, and once in the chapter, not first and not last, one short question of a curious listener as its own line (such as کیا لوگ وہاں سے بھاگ گئے؟), answered by the very next line. Every line tells something new; never repeat a line, never fill space with empty phrases such as 'think about it' or 'the story behind it is interesting', never talk about the film itself. Example: لوگ سمندر کی طرف دیکھتے ہیں، لیکن وہاں کوئی جہاز نہیں ہے۔ پھر یہ آواز آئی کہاں سے؟ Write every number in digits, exactly the same digits and size word in ur and en (1.65 ارب = 1.65 billion). hi is the same in simple Hindi, only Devanagari. en is plain English with digits. en and hi must say exactly what ur says."
 PARTS_AT = 27      # verified facts one 180-240 second film can carry without dropping anything
 
 
@@ -92,6 +92,9 @@ def show(facts: list[dict[str, Any]]) -> str: return "\n".join(f"{f['id']}. {f['
 
 
 # ------------------------------------------------------------------ narration
+EMPTY = re.compile(r"\b(this|the|our) film\b|next (part|chapter|step)|already said|said (this )?already|just think|think about it|story behind|only the beginning|just the beginning|surprising fact|is an estimate|what happened next|something new", re.I)
+
+
 def line_faults(lines: list[dict[str, str]], allowed: set[str]) -> list[str]:
     out = []
     for i, x in enumerate(lines, 1):
@@ -101,7 +104,8 @@ def line_faults(lines: list[dict[str, str]], allowed: set[str]) -> list[str]:
         if extra: out.append(f"line {i}: the number {', '.join(sorted(extra))} is not in the facts")
         elif why := urdu_numbers.differs(x["ur"], x["en"]): out.append(f"line {i}: {why}")
         plain = re.findall(r"(?<![A-Za-z])[a-z][a-z-]+", x["ur"])      # names have capitals; these are ordinary English words
-        if len(plain) > max(2, len(x["ur"].split()) / 6): out.append(f"line {i}: too much English in ur ({', '.join(plain)}); say most of it in everyday Urdu")
+        if len(plain) > max(1, len(x["ur"].split()) / 9): out.append(f"line {i}: too much English in ur ({', '.join(plain)}); say most of it in everyday Urdu")
+        if EMPTY.search(x["en"]): out.append(f"line {i}: an empty phrase, or words about the film itself; tell what happened instead")
         if len(x["ur"].split()) > 30: out.append(f"line {i}: too long, split it")
     return out
 
@@ -115,7 +119,7 @@ def checked(w: Any, lines: list[dict[str, str]], facts: list[dict[str, Any]]) ->
 def told(line: dict[str, str], before: list[dict[str, str]]) -> bool:
     """Has the film said this already? The same wording, or the same figures about the same thing."""
     plain = lambda t: re.sub(r"[^a-z0-9 ]", "", t.lower()); a = plain(line["en"]); names = {x for x in a.split() if len(x) > 4}
-    return any(packs.SequenceMatcher(None, a, plain(o["en"])).ratio() > .68 or ((n := R.numbers(line["en"])) and n <= R.numbers(o["en"]) and len(names & set(plain(o["en"]).split())) >= .6 * max(1, len(names))) for o in before)
+    return any(packs.SequenceMatcher(None, a, plain(o["en"])).ratio() > .68 or packs.SequenceMatcher(None, line["ur"], o["ur"]).ratio() > .8 or ((n := R.numbers(line["en"])) and n <= R.numbers(o["en"]) and len(names & set(plain(o["en"]).split())) >= .6 * max(1, len(names))) for o in before)
 
 
 def write_lines(w: Any, task: str, facts: list[dict[str, Any]], lo: int, hi: int, n: tuple[int, int], before: list[dict[str, str]] | None = None) -> list[dict[str, str]]:
@@ -129,9 +133,8 @@ def write_lines(w: Any, task: str, facts: list[dict[str, Any]], lo: int, hi: int
     for attempt in range(8):
         faults: dict[int, str] = {}
         for i, x in enumerate(lines, 1):
-            if key(x) in passed: continue
-            if why := line_faults([x], allowed): faults[i] = "; ".join(f.split(": ", 1)[1] for f in why)
-            elif told(x, before + lines[:i - 1]): faults[i] = "the film has said this already; tell something new from the facts"
+            if told(x, before + lines[:i - 1]): faults[i] = "a line before it already tells this; use another fact"      # also for lines that passed: an added line can be a copy
+            elif key(x) not in passed and (why := line_faults([x], allowed)): faults[i] = "; ".join(f.split(": ", 1)[1] for f in why)
         fresh = [i for i, x in enumerate(lines, 1) if i not in faults and key(x) not in passed]
         if fresh:
             wrong = checked(w, [lines[i - 1] for i in fresh], facts)
@@ -210,7 +213,7 @@ def build(w: Any, slug: str, art: dict[str, Any], second: list[dict[str, str]], 
     for k, (c, idx) in enumerate(zip(plan["chapters"], chosen)):
         use = [by[i] for i in idx] or facts[:3]; log(f"chapter {k + 1}: {len(use)} facts")
         owed = min(12, max(0, 70 * k - sum(packs.words(x["lines"]) for x in chapters)))      # words the chapters so far fell short by
-        lines, use = write_part(w, f"Film: {plan['title_en']}. Write chapter {k + 1} of 7: {ARC[k]}." + (f" The previous chapter ended with: {said}" if said else " Start with a strong first sentence; no greeting.") + " Do not repeat the previous chapter." + (" End with a sentence that makes the listener wait for the next chapter, using only the facts." if k < 6 else " End with a thought that stays with the listener."), use, facts, 70 + owed, 82 + owed, (4, 7), [x for c in chapters for x in c["lines"]]); said = lines[-1]["ur"]
+        lines, use = write_part(w, f"Film: {plan['title_en']}. Write chapter {k + 1} of 7: {ARC[k]}." + (f" The previous chapter ended with: {said}" if said else " Start with a strong first sentence; no greeting.") + " Do not repeat the previous chapter." + (" The last line is a cliffhanger of at most 10 words that makes the listener need the next chapter, using only the facts." if k < 6 else " End with a thought that stays with the listener."), use, facts, 70 + owed, 82 + owed, (4, 7), [x for c in chapters for x in c["lines"]]); said = lines[-1]["ur"]
         chapters.append({"key": f"c{k + 1}", "title_en": c["title_en"], "lines": lines, "sources": sorted({s for f in use for s in f["sources"]})})
     ideas = w.json(f"Plan 2 different vertical Shorts from this film. Each has one single idea, its own hook and 2 to 4 fact numbers. title_en: 4 to 9 English words that make people curious and are true.\nFACTS:\n{show(facts)}", obj(shorts=arr(obj(title_en=STR, facts=arr({"type": "integer"}, 2, 4)), 2, 2)), temperature=.5, max_tokens=700)["shorts"]; shorts = []
     for k, s in enumerate(ideas):

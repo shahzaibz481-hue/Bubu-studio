@@ -139,7 +139,7 @@ class Writer(unittest.TestCase):
     def test_digits_become_spoken_urdu(self):
         from documentary_v2.urdu_numbers import WORDS, spoken
         self.assertEqual(len(set(WORDS)), 100)
-        for a, b in {"1995 میں": "انیس سو پچانوے میں", "2005 میں": "دو ہزار پانچ میں", "$1.65 billion میں": "ایک پوائنٹ چھ پانچ billion ڈالر میں", "18,000 لوگ": "اٹھارہ ہزار لوگ", "90% لوگ": "نوے فیصد لوگ", "10-12 سال": "دس سے بارہ سال", "Apollo-11 نے": "Apollo گیارہ نے", "20ویں صدی": "بیسویں صدی", "۱۹۰۰ میں": "انیس سو میں", "3400000 لوگ": "چونتیس لاکھ لوگ", "0.5 meter": "صفر پوائنٹ پانچ meter"}.items(): self.assertEqual(spoken(a), b)
+        for a, b in {"1995 میں": "انیس سو پچانوے میں", "2005 میں": "دو ہزار پانچ میں", "$1.65 billion میں": "ایک ارب پینسٹھ کروڑ ڈالر میں", "18,000 لوگ": "اٹھارہ ہزار لوگ", "90% لوگ": "نوے فیصد لوگ", "10-12 سال": "دس سے بارہ سال", "Apollo-11 نے": "Apollo گیارہ نے", "20ویں صدی": "بیسویں صدی", "۱۹۰۰ میں": "انیس سو میں", "3400000 لوگ": "چونتیس لاکھ لوگ", "0.5 meter": "صفر پوائنٹ پانچ meter", "319 million لوگ": "اکتیس کروڑ نوے لاکھ لوگ", "14th century میں": "چودہویں صدی میں", "14 February 2005": "چودہ فروری دو ہزار پانچ"}.items(): self.assertEqual(spoken(a), b)
         self.assertTrue(W.line_faults([{"ur": "یہ 1995 میں بنا۔", "en": "It was built then.", "hi": "यह तब बना।"}], {"1994"}), "a wrong year in the Urdu is caught")
 
     def test_the_voice_gets_the_measured_spelling(self):
@@ -159,10 +159,10 @@ class Writer(unittest.TestCase):
         from documentary_v2.urdu_numbers import differs
         for ur, en in (("اس کے ایک Point پانچ سو ہزار subscribers تھے", "It had 1.5 million subscribers"), ("یہ 2.07 ارب ہیں", "They are 2.7 billion"), ("یہ 2.7 million ہیں", "They are 2.7 billion"), ("یہ چھسی بلین کا تھا", "It cost 1.65 billion"), ("یہ 14 لاکھ ہیں", "They are 14")): self.assertTrue(differs(ur, en), ur)
         for ur, en in (("Google نے 1.65 ارب ڈالر دیے", "Google paid 1.65 billion dollars"), ("دو لوگ آئے", "Two people came"), ("14 فروری 2005 کو", "On February 14, 2005")): self.assertEqual(differs(ur, en), "")
-        said = [{"en": "Google bought YouTube for 1.65 billion dollars in 2006."}]; self.assertTrue(W.told({"en": "In 2006 Google purchased YouTube for 1.65 billion dollars."}, said)); self.assertFalse(W.told({"en": "Google opened a new office in 2006."}, said))
+        said = [{"ur": "ا", "en": "Google bought YouTube for 1.65 billion dollars in 2006."}]; self.assertTrue(W.told({"ur": "ب", "en": "In 2006 Google purchased YouTube for 1.65 billion dollars."}, said)); self.assertFalse(W.told({"ur": "ج", "en": "Google opened a new office in 2006."}, said))
 
     def test_only_refused_lines_are_written_again_and_a_short_part_grows(self):
-        ur = lambda k: " ".join(["یہ شہر دریا کے کنارے"] * k); first = {"ur": ur(4), "en": "The city stood beside a wide river.", "hi": "शहर"}; bad = {"ur": ur(4), "en": "It had 900 walls.", "hi": "दीवार"}; last = {"ur": ur(4), "en": "Nobody knows why people left.", "hi": "लोग"}; asked = []
+        dice = random.Random(1); ur = lambda k: " ".join("".join(dice.choices("ابتجدرسلمنوہی", k=5)) for _ in range(k * 5)); first = {"ur": ur(4), "en": "The city stood beside a wide river.", "hi": "शहर"}; bad = {"ur": ur(4), "en": "It had 900 walls.", "hi": "दीवार"}; last = {"ur": ur(4), "en": "Nobody knows why people left.", "hi": "लोग"}; asked = []
         class Fake:
             def json(self, prompt, schema, **kw):
                 n = schema["properties"]["lines"]["minItems"]
@@ -171,7 +171,7 @@ class Writer(unittest.TestCase):
         out = W.write_lines(Fake(), "t", [{"id": 1, "claim": "a", "quote": "a", "status": "established"}], 80, 90, (3, 5)); self.assertEqual([x["en"] for x in out], [first["en"], "Traders arrived with copper and cloth.", "Every house had its own well.", last["en"]]); self.assertEqual(asked, [3, 1, 1])
 
     def test_whole_pack_from_verified_facts(self):
-        line = lambda n: {"ur": " ".join(["یہ", "شہر", "دریا", "کے", "کنارے", "بہت", "پرانا", "ہے"] * 9)[:0] + " ".join(f"{'اآبپتٹجچحخدڈرزسشصطعغفقکگلمنوہی'[(n * 7 + i * 3) % 30]}{'ابتجدرسلمن'[(n + i * i) % 10]}ا" for i in range(16)), "en": "The " + " ".join("".join(random.Random(n * 50 + i).choices("abcdefghijklmnopqrstuvwxyz", k=7)) for i in range(6)) + ".", "hi": "यह शहर बहुत पुराना है।"}
+        line = lambda n: {"ur": " ".join("".join(random.Random(n * 90 + i).choices("ابتجدرسلمنوہی", k=5)) for i in range(16)), "en": "The " + " ".join("".join(random.Random(n * 50 + i).choices("abcdefghijklmnopqrstuvwxyz", k=7)) for i in range(6)) + ".", "hi": "यह शहर बहुत पुराना है।"}
         class Fake:
             n = 0
             def __enter__(self): return self

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import re
+from decimal import Decimal
 
 WORDS = ("صفر ایک دو تین چار پانچ چھ سات آٹھ نو دس گیارہ بارہ تیرہ چودہ پندرہ سولہ سترہ اٹھارہ انیس "
          "بیس اکیس بائیس تئیس چوبیس پچیس چھبیس ستائیس اٹھائیس انتیس تیس اکتیس بتیس تینتیس چونتیس پینتیس چھتیس سینتیس اڑتیس انتالیس "
@@ -28,12 +29,24 @@ def say(number: str) -> str:
     return text + (" پوائنٹ " + " ".join(WORDS[int(d)] for d in right) if right else "")
 
 
+MONTHS = dict(zip("january february march april may june july august september october november december".split(), "جنوری فروری مارچ اپریل مئی جون جولائی اگست ستمبر اکتوبر نومبر دسمبر".split()))
+BIG = {"million": 10 ** 6, "ملین": 10 ** 6, "billion": 10 ** 9, "بلین": 10 ** 9, "ارب": 10 ** 9, "trillion": 10 ** 12, "ٹریلین": 10 ** 12}
+
+
+def _counted(m: re.Match) -> str:
+    """22.7 billion -> بائیس ارب ستر کروڑ, as people in Pakistan count."""
+    n = round(Decimal(m[1].replace(",", "")) * BIG[m[2].lower()]); return whole(n) if n % 1000 == 0 and n < 10 ** 13 else m[0]
+
+
 def spoken(text: str) -> str:
     """The sentence with every number in words, currency and percent after the number as people say them."""
     t = text.translate(ASCII)
+    t = re.sub(r"(\d+)\s*(?:st|nd|rd|th)\s+century", r"\1ویں صدی", t, flags=re.I)
+    t = re.sub(r"\b(" + "|".join(MONTHS) + r")\b", lambda m: m[0] if m[0] == "may" else MONTHS[m[0].lower()], t, flags=re.I)
     t = re.sub(rf"([$€£])\s*({NUMBER}{SIZE})", lambda m: f"{m[2]} {MONEY[m[1]]}", t)
     t = re.sub(rf"({NUMBER})\s*%", r"\1 فیصد", t)
     t = re.sub(rf"({NUMBER})\s*[-–]\s*(?={NUMBER})", r"\1 سے ", t)
+    t = re.sub(rf"({NUMBER})\s*({'|'.join(BIG)})\b", _counted, t, flags=re.I)
     t = re.sub(r"(?<=[A-Za-z])-?(?=\d)", " ", t)
     t = re.sub(NUMBER, lambda m: say(m[0]), t)
     return re.sub(r"(?<=[\u0600-\u06ff])(?=[A-Za-z])", " ", t)
