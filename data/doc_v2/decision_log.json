@@ -160,5 +160,14 @@
     "timestamp": "2026-12-26T04:20:11.462643+00:00",
     "publishing_enabled": false,
     "publishing_triggered": false
+  },
+  {
+    "production_id": "doc2-20261225-business-bil-65565d7f",
+    "action": "approve",
+    "reviewer": "shahzaibz481-hue",
+    "notes": "Approved by the owner in the project thread on 2026-12-26 12:10 UTC (message cmsg_01XxhiA7xixTGwewFnFSjnf2HjJk51UZPwwtQJyn1CCR29), recorded by Claude, not through the dashboard.",
+    "timestamp": "2026-12-26T12:20:52.390717+00:00",
+    "publishing_enabled": false,
+    "publishing_triggered": false
   }
 ]
