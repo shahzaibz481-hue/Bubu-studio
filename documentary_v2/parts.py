@@ -42,7 +42,7 @@ def clip_plan(v: dict[str, Any], a: float, b: float, k: int, n: int) -> dict[str
 
 def look(captions: Path, fonts: Path | str) -> str:
     """The wide picture on a tall screen: a soft copy behind, the film in the middle, title and subtitles above and below."""
-    return f"split[a][b];[a]scale=108:192:force_original_aspect_ratio=increase,crop=108:192,gblur=sigma=6,eq=brightness=-0.10:saturation=1.2,scale=1080:1920:flags=bicubic[bg];[b]crop=1440:1080,scale=1080:810:flags=lanczos[fg];[bg][fg]overlay=0:540,ass={captions}:fontsdir={fonts}"
+    return f"split[a][b];[a]scale=108:192:force_original_aspect_ratio=increase,crop=108:192,gblur=sigma=6,eq=brightness=-0.10:saturation=1.2,scale=1080:1920:flags=bicubic[bg];[b]crop=1440:1080,scale=1080:810:flags=lanczos[fg];[bg][fg]overlay=0:540,setsar=1,ass={captions}:fontsdir={fonts}"
 
 
 def build(v: dict[str, Any], picture: Path, sound: Path, voice: Path, out: Path, credit: str, fonts: Path) -> list[dict[str, Any]]:

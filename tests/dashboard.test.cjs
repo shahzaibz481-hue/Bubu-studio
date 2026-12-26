@@ -41,8 +41,8 @@ async function session(browser, opts) {
 }
 const plays = async (page, card) => { await card.locator("[data-play]").click(); const v = card.locator("video"); await v.waitFor(); await page.waitForFunction(() => { const v = document.querySelector("video"); return v && v.currentTime > .3 && v.videoWidth > 0; }, null, { timeout: 45000 }); return v.evaluate(x => [x.videoWidth, x.videoHeight]); };
 // On a phone the sections sit behind the app menu at the bottom, so go through it like a finger does.
-const GROUP = { overview: "overview", pending: "pending", status: "status", youtube: "youtube", tiktok: "youtube", instagram: "youtube", facebook: "youtube" };
-const go = async (page, k, box = "#tb") => { const nav = page.locator("#appnav"); if (await nav.isVisible().catch(() => false)) { const g = GROUP[k] || "main"; if (!(await page.locator(`${box} [data-go=${k}]`).isVisible())) { await nav.locator(`[data-go=${g}]`).click(); if (g === k && box === "#tb") return; } } await page.click(`${box} [data-go=${k}]`); };
+const GROUP = { overview: "overview", pending: "pending", analytics: "analytics", youtube: "youtube", tiktok: "youtube", instagram: "youtube", facebook: "youtube" };
+const go = async (page, k, box = "#tb") => { const nav = page.locator("#appnav"); if (await nav.isVisible().catch(() => false)) { if (k === "status") { await nav.locator("[data-go=overview]").click(); return page.locator(".home .lk[data-go=status]").click(); } const g = GROUP[k] || "main"; if (!(await page.locator(`${box} [data-go=${k}]`).isVisible())) { await nav.locator(`[data-go=${g}]`).click(); if (g === k && box === "#tb") return; } } await page.click(`${box} [data-go=${k}]`); };
 const tab = (page, k) => go(page, k), ids = page => page.$$eval("[data-card]", x => x.map(e => e.dataset.card));
 const note = body => JSON.parse(/```json\s*(\{[\s\S]*\})\s*```/.exec(body)[1]);      // what the dashboard asks GitHub to record
 const fits = page => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);

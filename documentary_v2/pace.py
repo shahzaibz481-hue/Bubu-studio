@@ -52,4 +52,4 @@ def moves(shots: list[dict[str, Any]], starts: list[float], fps: int, first: int
         at += s["frames"]
     z = "+".join(f"between(on,{a},{b - 1})" for a, b in close) or "0"; push = "" if flat else f"+{CLOSE - 1:.2f}*max(0,1-on/{PUSH})"
     if not close and flat: return ""
-    return f"zoompan=z='1+{CLOSE - 1:.2f}*min(1,{z}){push}':x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':d=1:s={size[0]}x{size[1]}:fps={fps},"
+    return f"zoompan=z='1+{CLOSE - 1:.2f}*min(1,{z}){push}':x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':d=1:s={size[0]}x{size[1]}:fps={fps},setsar=1,"
