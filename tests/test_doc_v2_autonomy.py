@@ -29,6 +29,10 @@ class EverydayVoiceTest(unittest.TestCase):
         for t in ("In 1883 a mountain exploded.", "27 August 1883. It is morning.", "This story begins in 1976.", "Stop, do you know how Apple grew?"[6:]): self.assertTrue(everyday.weak_hook({"en": t, "ur": "ایک"}), t)
         self.assertEqual(everyday.weak_hook({"en": "People heard cannon fire. But there was no cannon.", "ur": "لوگوں نے توپ کی آواز سنی۔"}), "")
 
+    def test_a_line_with_a_figure_is_not_taken_for_a_translation(self):
+        for ur, hi in (("یہ بات 1981 کی ہے۔", "ये बात 1981 की है।"), ("یہ بات 1981 کی ہے۔", "ये बात उन्नीस सौ इक्यासी की है।"), ("3,110 لوگ آئے۔", "3,110 लोग आए।")): self.assertEqual(spoken.foreign(ur, hi), []); self.assertGreater(spoken.same_words(ur, hi), .95)
+        self.assertTrue(spoken.foreign("یہ بات 1981 کی ہے۔", "ये बात 1975 की है।"))
+
     def test_a_voice_for_devanagari_gets_the_same_words_in_devanagari(self):
         from documentary_v2 import voice as V
         got = []

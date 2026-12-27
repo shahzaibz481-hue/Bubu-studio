@@ -127,6 +127,11 @@ def told(line: dict[str, str], before: list[dict[str, str]]) -> bool:
     return any(packs.retold(line["en"], o["en"]) or packs.SequenceMatcher(None, a, plain(o["en"])).ratio() > .68 or packs.SequenceMatcher(None, line["ur"], o["ur"]).ratio() > .8 or ((n := R.numbers(line["en"])) and n <= R.numbers(o["en"]) and len(names & set(plain(o["en"]).split())) >= .6 * max(1, len(names))) for o in before)
 
 
+def untold(facts: list[dict[str, Any]], lines: list[dict[str, str]]) -> list[dict[str, Any]]:
+    """Facts that no line has told yet. Naming one is what gets a small model off the fact it keeps repeating."""
+    return [f for f in facts if not told({"en": f["claim"], "ur": ""}, lines)]
+
+
 def answers_nothing(line: dict[str, str], previous: dict[str, str] | None) -> bool:
     """"No, ..." and "Yes, ..." make sense only straight after a question."""
     return bool(re.match(r"(yes|no),", line["en"].strip(), re.I)) and not (previous and previous["en"].strip().endswith("?"))
@@ -141,9 +146,9 @@ def write_lines(w: Any, task: str, facts: list[dict[str, Any]], lo: int, hi: int
     lines = w.json(base, obj(lines=arr(LINE, *n)), temperature=.55, max_tokens=1900)["lines"]; passed: set[str] = set(); tries: dict[int, int] = {}
     key = lambda x: json.dumps(x, sort_keys=True, ensure_ascii=False); numbered = lambda: "\n".join(f"{i}. {json.dumps(x, ensure_ascii=False)}" for i, x in enumerate(lines, 1))
     for attempt in range(8):
-        faults: dict[int, str] = {}
+        faults: dict[int, str] = {}; spare = untold(facts, before + lines)
         for i, x in enumerate(lines, 1):
-            if told(x, before + lines[:i - 1]): faults[i] = "a line before it already tells this; use another fact"      # also for lines that passed: an added line can be a copy
+            if told(x, before + lines[:i - 1]): faults[i] = "a line before it already tells this; " + (f"tell only this instead: {spare.pop(0)['claim']}" if spare else "ask the listener a short question about what was just told instead")      # also for lines that passed: an added line can be a copy
             elif answers_nothing(x, (before + lines[:i - 1] or [None])[-1]): faults[i] = "it answers a question that nobody asked; say it as a plain sentence"
             elif i == 1 and not before and (hook := everyday.weak_hook(x)): faults[i] = hook
             elif key(x) not in passed and (why := line_faults([x], allowed)): faults[i] = "; ".join(f.split(": ", 1)[1] for f in why)
@@ -162,7 +167,7 @@ def write_lines(w: Any, task: str, facts: list[dict[str, Any]], lo: int, hi: int
         count = packs.words([{"ur": urdu_numbers.spoken(x["ur"])} for x in lines])
         if count < lo * .92 and len(lines) < n[1] + 3:
             more = max(1, min(3, round((lo - count) / 14))); log(f"{count} words, {lo} wanted: {more} more")
-            got = w.json(base + "\n\nThe narration so far:\n" + numbered() + f"\n\nIt is too short. Write {more} more line(s) of 12 to 18 Urdu words to stand just before the last line, with something from the facts that is not said yet, or a question or thought that makes the listener curious.", obj(lines=arr(LINE, more, more)), temperature=.6 + .05 * attempt, max_tokens=900)["lines"]; at = max(0, len(lines) - 1); lines[at:at] = got; tries = {}; continue
+            got = w.json(base + "\n\nThe narration so far:\n" + numbered() + f"\n\nIt is too short. Write {more} more line(s) of 12 to 18 Urdu words to stand just before the last line, with something from the facts that is not said yet, or a question or thought that makes the listener curious." + ("\nNot said yet:\n" + show(spare[:4]) if spare else ""), obj(lines=arr(LINE, more, more)), temperature=.6 + .05 * attempt, max_tokens=900)["lines"]; at = max(0, len(lines) - 1); lines[at:at] = got; tries = {}; continue
         while count > hi * 1.15 and len(lines) > n[0]:      # cut a line from the middle, never the opening or the end
             cut = min(range(1, len(lines) - 1), key=lambda i: abs(count - len(lines[i]["ur"].split()) - (lo + hi) / 2)); lines.pop(cut); count = packs.words([{"ur": urdu_numbers.spoken(x["ur"])} for x in lines])
         break

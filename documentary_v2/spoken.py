@@ -34,7 +34,8 @@ def words(text: str) -> str:
 
 def _ur(text: str) -> str:
     from documentary_v2.pronounce import for_voice
-    return "".join(UR.get(c, "") for c in re.sub(r"[A-Za-z][\w-]*", "", for_voice(text)))
+    # A figure in the Urdu line is compared as the words people say for it, just as in the Devanagari line.
+    return "".join(_hi(t) if "\u0900" <= t[0] <= "\u097f" else "".join(UR.get(c, "") for c in t) for t in re.findall(r"[\u0900-\u097f]+|[^\u0900-\u097f]+", words(re.sub(r"[A-Za-z][\w-]*", "", for_voice(text)))))
 
 
 def _hi(text: str) -> str:
@@ -53,6 +54,6 @@ def foreign(ur: str, hi: str) -> list[str]:
     """Words of the Devanagari line that the Urdu line does not have: a translation, or a name that Urdu writes in English letters."""
     squeeze = lambda t: re.sub(r"(.)\1+", r"\1", t.replace("v", "").replace("h", "").replace("z", "j").replace("f", "p"))
     names = len(re.findall(r"[A-Za-z]+", ur))
-    whole = [squeeze(_ur(w)) for w in ur.split()]; whole += [a + b for a, b in zip(whole, whole[1:])]
+    whole = [squeeze(_ur(w)) for w in words(ur).split()]; whole += [a + b for a, b in zip(whole, whole[1:])]
     out = [w for w in re.findall(r"[\u0900-\u0963]+", words(hi)) if len(k := squeeze(_hi(w))) > 1 and not any(k == x or (len(k) > 2 and SequenceMatcher(None, k, x).ratio() >= .75) for x in whole)]
     return out if len(out) > names else []
