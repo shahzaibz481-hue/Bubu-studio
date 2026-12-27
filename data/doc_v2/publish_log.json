@@ -1280,10 +1280,10 @@
     "platform": "facebook",
     "mode": "main",
     "route": "api",
-    "status": "posting",
+    "status": "scheduled",
     "publish_at": "2026-12-27T13:00:00+05:00",
     "tries": 1,
-    "url": "",
+    "url": "https://facebook.com/1557152959849172",
     "error": "",
     "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/main.mp4",
     "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/main.jpg",
@@ -1294,7 +1294,7 @@
     "approved_at": "2026-12-27T03:36:21.273771+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-27T03:36:44.157812+00:00",
-    "updated_at": "2026-12-27T04:13:16.234001+00:00",
+    "updated_at": "2026-12-27T04:13:23.818184+00:00",
     "history": [
       {
         "at": "2026-12-27T03:36:45.756198+00:00",
@@ -1319,6 +1319,12 @@
       {
         "at": "2026-12-27T04:13:16.234012+00:00",
         "status": "posting"
+      },
+      {
+        "at": "2026-12-27T04:13:23.818197+00:00",
+        "status": "scheduled",
+        "url": "https://facebook.com/1557152959849172",
+        "error": ""
       }
     ],
     "finished": false,
