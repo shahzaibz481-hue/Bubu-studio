@@ -9,6 +9,7 @@ from documentary_v2.packs import DATA_SCENES
 
 CLOSE = 1.14            # how much closer the second view is
 MIN_VIEW = 2.0          # seconds a view stays at least
+VIVID = "curves=all='0/0 0.2/0.27 0.5/0.62 0.8/0.89 1/1',vibrance=intensity=0.35,"          # brighter middle tones and stronger pale colours; strong colours and white stay as they are
 PUSH = 10               # frames of the quick move at the very start
 
 

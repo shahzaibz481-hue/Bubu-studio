@@ -10,7 +10,7 @@ import subprocess
 from pathlib import Path
 from typing import Any
 
-from documentary_v2 import pace, standards as S
+from documentary_v2 import figures, pace, standards as S
 
 
 def cut_points(v: dict[str, Any], n: int = S.CLIPS_PER_MAIN) -> list[float]:
@@ -37,12 +37,12 @@ def clip_plan(v: dict[str, Any], a: float, b: float, k: int, n: int) -> dict[str
     from documentary_v2 import storyboard as B
     first, last = round(a * v["fps"]), round(b * v["fps"]) if k < n else v["frames"]; start = first / v["fps"]; lines = [{**x, "start": x["start"] - start, "end": x["end"] - start} for x in v["lines"] if a <= x["start"] < b]; w, h = map(int, S.RESOLUTION["clip"].split("x"))
     cues = [c for x in lines for c in B.cue_times(x[B.CAPTION], x["start"], {"duration": x["end"] - x["start"], "marks": x.get("marks")}, "clip", x["ur"])]
-    return {"id": f"part-{k:02d}", "mode": "clip", "part": k, "parts": n, "width": w, "height": h, "fps": v["fps"], "first": first, "frames": last - first, "duration": (last - first) / v["fps"], "lines": lines, "cues": cues, "chapter_starts": [0.0], "chapter_titles": [""], "scene": scene(v, a, b), "next": "", "voice_engines": v["voice_engines"], "title": v["title"]}
+    return {"id": f"part-{k:02d}", "mode": "clip", "part": k, "parts": n, "width": w, "height": h, "fps": v["fps"], "first": first, "frames": last - first, "duration": (last - first) / v["fps"], "lines": lines, "cues": cues, "chapter_starts": [0.0], "chapter_titles": [""], "scene": scene(v, a, b), "next": "", "charts": figures.charts(v["shots"], v["fps"], first, last), "voice_engines": v["voice_engines"], "title": v["title"]}
 
 
 def look(captions: Path, fonts: Path | str) -> str:
     """The wide picture on a tall screen: a soft copy behind, the film in the middle, title and subtitles above and below."""
-    return f"split[a][b];[a]scale=108:192:force_original_aspect_ratio=increase,crop=108:192,gblur=sigma=6,eq=brightness=-0.10:saturation=1.2,scale=1080:1920:flags=bicubic[bg];[b]crop=1440:1080,scale=1080:810:flags=lanczos[fg];[bg][fg]overlay=0:540,setsar=1,ass={captions}:fontsdir={fonts}"
+    return f"split[a][b];[a]scale=108:192:force_original_aspect_ratio=increase,crop=108:192,gblur=sigma=6,eq=brightness=-0.04:saturation=1.45,scale=1080:1920:flags=bicubic[bg];[b]crop=1440:1080,scale=1080:810:flags=lanczos[fg];[bg][fg]overlay=0:540,setsar=1,ass={captions}:fontsdir={fonts}"
 
 
 def build(v: dict[str, Any], picture: Path, sound: Path, voice: Path, out: Path, credit: str, fonts: Path) -> list[dict[str, Any]]:
@@ -53,7 +53,7 @@ def build(v: dict[str, Any], picture: Path, sound: Path, voice: Path, out: Path,
         p = {**clip_plan(v, a, b, k, n), "next": names[k] if k < n else ""}; d = out / p["id"]; d.mkdir(parents=True, exist_ok=True); start, long = p["first"] / p["fps"], p["duration"]; video = d / f"{p['id']}.mp4"
         B.write_ass(p, p["scene"] or v["title"], credit, d / "captions.ass", badge=f"Part {k}/{n}"); subs = B.write_subtitles(p, d)
         last = p["first"] + p["frames"]; lively = pace.bright_start(v["shots"], p["fps"], p["first"], last) + pace.moves(v["shots"], [x["start"] for x in v["lines"]], p["fps"], p["first"], last, (v["width"], v["height"]))
-        graph = f"[0:v]trim=start_frame={p['first']}:end_frame={p['first'] + p['frames']},setpts=PTS-STARTPTS,{lively}{look(d / 'captions.ass', fonts)}[v];[1:a]atrim={start:.4f}:{start + long:.4f},asetpts=PTS-STARTPTS,afade=t=in:d=0.12,afade=t=out:st={max(0, long - .25):.3f}:d=0.25[s]"
+        graph = f"[0:v]trim=start_frame={p['first']}:end_frame={p['first'] + p['frames']},setpts=PTS-STARTPTS,{pace.VIVID}{lively}{look(d / 'captions.ass', fonts)}[v];[1:a]atrim={start:.4f}:{start + long:.4f},asetpts=PTS-STARTPTS,afade=t=in:d=0.12,afade=t=out:st={max(0, long - .25):.3f}:d=0.25[s]"
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(picture), "-i", str(sound), "-filter_complex", graph, "-map", "[v]", "-map", "[s]", "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-maxrate", "8M", "-bufsize", "12M", "-pix_fmt", "yuv420p", "-r", str(p["fps"]), "-frames:v", str(p["frames"]), "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-t", f"{long:.4f}", "-movflags", "+faststart", str(video)], check=True)
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{start:.4f}", "-t", f"{long:.4f}", "-i", str(voice), str(d / "voice.wav")], check=True)
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{graphics.best_moment(picture, v, d, start, start + long):.2f}", "-i", str(picture), "-frames:v", "1", str(d / "still.png")], check=True)

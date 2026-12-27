@@ -144,23 +144,26 @@ def end_card(plan: dict[str, Any]) -> tuple[str, str]:
 def write_ass(plan: dict[str, Any], title: str, credit: str, out: Path, badge: str = "") -> Path:
     """Burned-in English subtitles, chapter titles and source credit. `badge` marks a part ("Part 2/6")."""
     from PIL import ImageDraw, Image
+    from documentary_v2 import figures
     from documentary_v2.graphics import font, wrap
     m, W, H = plan["mode"], plan["width"], plan["height"]; f, d = font(SIZE[m], text="A"), ImageDraw.Draw(Image.new("L", (8, 8))); t = lambda x: f"{int(x // 3600)}:{int(x // 60 % 60):02d}:{x % 60:05.2f}"; join = lambda rows: r"\N".join(rows)
-    one = lambda s: join(wrap(s, f, WIDTH[m], d)); face = "Poppins"; clip = m == "clip"; short = m == "short" or clip
+    one = lambda s: join(map(figures.lit, wrap(s, f, WIDTH[m], d))); face = "Poppins"; clip = m == "clip"; short = m == "short" or clip
     st = lambda n, size, col, bord, al, mv, extra="&H00100804", bs=1: f"Style: {n},{face},{size},{col},{col},{extra},&H96000000,-1,0,0,0,100,100,0,0,{bs},{bord},1,{al},90,90,{mv},1"
     head = ["[Script Info]", "ScriptType: v4.00+", f"PlayResX: {W}", f"PlayResY: {H}", "WrapStyle: 2", "ScaledBorderAndShadow: yes", "", "[V4+ Styles]", "Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding",
-            st("Cap", 72 if clip else 82 if short else 66, "&H00FFFFFF", 5 if short else 4, 8 if clip else 2, 1420 if clip else 470 if short else 58), st("Chap", 78, "&H0078D6FF", 4, 7, 70), st("Title", 80 if clip else 100 if short else 112, "&H0078D6FF", 6, 8 if short else 5, 300 if clip else 260 if short else 0), st("Src", 36, "&H00E6DCD2", 2, 8 if short else 7, 1790 if clip else 170 if short else 60), st("Badge", 62, "&H00FFFFFF", 5, 8, 215), "", "[Events]", "Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text"]
+            st("Cap", 72 if clip else 82 if short else 66, "&H00FFFFFF", 5 if short else 4, 8 if clip else 2, 1420 if clip else 470 if short else 58), st("Chap", 78, "&H0078D6FF", 4, 7, 70), st("Title", 80 if clip else 100 if short else 112, "&H0078D6FF", 6, 8 if short else 5, 300 if clip else 260 if short else 0), st("Src", 36, "&H00E6DCD2", 2, 8 if short else 7, 1790 if clip else 170 if short else 60), st("Badge", 62, "&H00FFFFFF", 5, 8, 215), figures.STYLE, "", "[Events]", "Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text"]
     ev = []
     for i, c in enumerate(plan["cues"]):
         end = c["end"] + .12; nxt = plan["cues"][i + 1]["start"] if i + 1 < len(plan["cues"]) else 1e9
         ev.append(f"Dialogue: 0,{t(c['start'])},{t(min(end, nxt))},Cap,,0,0,0,,{{\\fad(70,50)}}{one(c['text'])}")
     ending = end_card(plan); away = plan["duration"] - 3.0          # the last three seconds ask for the next step, in the place of the title
     if clip: ev += [f"Dialogue: 1,{t(0)},{t(away)},Title,,0,0,0,,{join(wrap(title, font(66, text='A'), 900, d)[:2])}", f"Dialogue: 1,{t(0)},{t(away)},Badge,,0,0,0,,{badge}", *([f"Dialogue: 1,{t(away)},{t(plan['duration'])},Badge,,0,0,0,,Next"] if plan.get("next") else [])]
-    elif short: ev.append(f"Dialogue: 1,{t(0)},{t(2.6)},Title,,0,0,0,,{{\\fad(0,250)}}" + join(wrap(title, font(84, text="A"), 900, d)))
+    elif short: ev.append(f"Dialogue: 1,{t(0)},{t(2.6)},Title,,0,0,0,,{{\\fscx112\\fscy112\\t(0,260,\\fscx100\\fscy100)\\fad(0,250)}}" + join(wrap(title, font(84, text="A"), 900, d)))
     elif m == "main":
+        ev.append(f"Dialogue: 1,{t(0)},{t(3.2)},Title,,0,0,0,,{{\\fscx112\\fscy112\\t(0,300,\\fscx100\\fscy100)\\fad(0,300)}}" + join(wrap(title, font(96, text="A"), 1500, d)))      # what the film is about, from the very first picture
         for i, (a, name) in enumerate(zip(plan["chapter_starts"], plan["chapter_titles"])):
             if i: ev.append(f"Dialogue: 1,{t(a + .35)},{t(a + 4.2)},Chap,,0,0,0,,{{\\fad(350,350)}}{name}")
         last = plan["lines"][-1]["end"]; ev.append(f"Dialogue: 1,{t(last + .25)},{t(plan['duration'] - .3)},Title,,0,0,0,,{{\\fad(300,400)}}" + join(wrap(title, font(96, text="A"), 1500, d)) + f"\\N{{\\fs54\\c&HFFFFFF&}}{ending[1]}")
     if m in ("clip", "short"): ev += [f"Dialogue: 2,{t(away)},{t(plan['duration'])},Title,,0,0,0,,{{\\fad(200,0)}}{join(wrap(ending[0], font(66 if clip else 84, text='A'), 900, d)[:2])}\\N{{\\fs46\\c&HFFFFFF&}}{ending[1]}"]
     ev.append(f"Dialogue: 1,{t(3 if short else 5)},{t(min(9 if short else 12, plan['duration'] - .5))},Src,,0,0,0,,{{\\fad(300,300)}}{credit}")
+    if plan.get("lines"): ev += figures.events(plan)          # the tall film has none: its picture already carries them
     out.write_text("\n".join(head + ev) + "\n", encoding="utf-8"); assert ENGLISH.exists(); return out
