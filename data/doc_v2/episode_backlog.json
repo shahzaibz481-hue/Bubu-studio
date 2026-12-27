@@ -1,1 +1,276 @@
-[]
+[
+  {
+    "series_topic_id": "topic-20261227-9d51f7",
+    "part_number": 2,
+    "total_parts": 2,
+    "title": "Yahoo — Part 2 of 2",
+    "category_slug": "business-billionaires",
+    "target_duration_seconds": 240,
+    "scheduled_date": "2027-01-03",
+    "weekday_name": "Sunday",
+    "is_continuation": true,
+    "repeat_full_intro": false,
+    "continuation_hook": null,
+    "previous_part_id": "topic-20261227-9d51f7-p1",
+    "episode_id": "topic-20261227-9d51f7-p2",
+    "status": "scheduled",
+    "material": {
+      "article": {
+        "title": "Yahoo",
+        "url": "https://en.wikipedia.org/wiki/Yahoo",
+        "coordinates": null,
+        "wikidata": {
+          "qid": "Q37093",
+          "facts": [],
+          "bars": null
+        }
+      },
+      "second": [
+        {
+          "title": "Tech layoffs: Yahoo to slash 20% of its workforce",
+          "url": "https://www.bbc.com/news/technology-64596061"
+        },
+        {
+          "title": "Yahoo knew of 'state-backed' hack in 2014 - BBC News",
+          "url": "https://www.bbc.co.uk/news/technology-37936219"
+        },
+        {
+          "title": "BBC News | Business | Yahoo! still first portal call",
+          "url": "https://news.bbc.co.uk/1/hi/business/107667.stm"
+        }
+      ],
+      "facts": [
+        {
+          "id": 25,
+          "claim": "Security issues impacted the company's financial valuation.",
+          "quote": "These security issues culminated in the massive Yahoo data breaches, which later directly impacted the company's financial valuation.",
+          "sources": [
+            "wiki"
+          ],
+          "status": "established",
+          "section": "Strategic errors and security breaches"
+        },
+        {
+          "id": 26,
+          "claim": "Verizon announced the acquisition of Yahoo's core business for $4.83 billion on July 25, 2016.",
+          "quote": "On July 25, 2016, Verizon Communications announced it would acquire Yahoo's core Internet business for $4.83 billion",
+          "sources": [
+            "wiki"
+          ],
+          "status": "established",
+          "section": "Sale to Verizon and Apollo"
+        },
+        {
+          "id": 27,
+          "claim": "The Verizon deal excluded Yahoo's 15% stake in Alibaba and 35.5% stake in Yahoo Japan.",
+          "quote": "The deal explicitly excluded Yahoo's 15% stake in Alibaba Group and its 35.5% stake in Yahoo Japan.",
+          "sources": [
+            "wiki"
+          ],
+          "status": "established",
+          "section": "Sale to Verizon and Apollo"
+        },
+        {
+          "id": 28,
+          "claim": "Verizon lowered the purchase price by $350 million in February 2017 due to data breaches.",
+          "quote": "on February 21, 2017, Verizon lowered its purchase price by $350 million and reached an agreement to share liabilities",
+          "sources": [
+            "wiki"
+          ],
+          "status": "established",
+          "section": "Sale to Verizon and Apollo"
+        },
+        {
+          "id": 29,
+          "claim": "Apollo Global Management acquired 90% of the company from Verizon in September 2021.",
+          "quote": "Yahoo's corporate identity changed hands again in September 2021, when investment funds managed by Apollo Global Management acquired 90% of the company from Verizon.",
+          "sources": [
+            "wiki"
+          ],
+          "status": "established",
+          "section": "Sale to Verizon and Apollo"
+        },
+        {
+          "id": 30,
+          "claim": "Yahoo ended its operations in mainland China in November 2021.",
+          "quote": "in November 2021, the company announced it was ending operations in mainland China",
+          "sources": [
+            "wiki"
+          ],
+          "status": "established",
+          "section": "Sale to Verizon and Apollo"
+        },
+        {
+          "id": 31,
+          "claim": "Yahoo reduced its workforce by 20% in 2023, shedding roughly 1,000 employees.",
+          "quote": "In 2023, Yahoo announced a 20% reduction in its workforce – shedding roughly 1,000 of its 8,600 employees",
+          "sources": [
+            "wiki"
+          ],
+          "status": "established",
+          "section": "Sale to Verizon and Apollo"
+        },
+        {
+          "id": 32,
+          "claim": "Yahoo sent a DMCA takedown notice to the whistleblower website Cryptome in 2009.",
+          "quote": "In 2009, the Electronic Frontier Foundation criticized Yahoo for sending a DMCA takedown notice to whistleblower website Cryptome",
+          "sources": [
+            "wiki"
+          ],
+          "status": "established",
+          "section": "Criticism"
+        },
+        {
+          "id": 33,
+          "claim": "Yahoo profited from partnerships with adware and spyware distributors starting in 2006.",
+          "quote": "Yahoo profited from partnerships with adware and spyware distributors whose pop-up advertisements appeared on users' computers, with a former employee stating in 2006",
+          "sources": [
+            "wiki"
+          ],
+          "status": "established",
+          "section": "Criticism"
+        },
+        {
+          "id": 34,
+          "claim": "Yahoo provided user information to Chinese authorities that led to the 2005 imprisonment of Shi Tao.",
+          "quote": "The company provided user information to Chinese authorities that enabled the prosecution of journalists and dissidents, including Shi Tao, sentenced to ten years in prison in 2005",
+          "sources": [
+            "wiki"
+          ],
+          "status": "established",
+          "section": "Criticism"
+        },
+        {
+          "id": 35,
+          "claim": "Yahoo's General Counsel denied knowledge of Chinese censorship cases to Congress in February 2006.",
+          "quote": "In February 2006, Yahoo's General Counsel denied knowledge of these cases to Congress",
+          "sources": [
+            "wiki"
+          ],
+          "status": "established",
+          "section": "Criticism"
+        },
+        {
+          "id": 36,
+          "claim": "Yahoo deleted millions of user profiles without notice in October 2008.",
+          "quote": "In October 2008, Yahoo deleted millions of user profiles without notice or explanation.",
+          "sources": [
+            "wiki"
+          ],
+          "status": "established",
+          "section": "Criticism"
+        },
+        {
+          "id": 37,
+          "claim": "Yahoo closed GeoCities in 2009, deleting millions of user web pages.",
+          "quote": "In 2009, Yahoo closed GeoCities when it was among the web's most-visited sites, deleting millions of user web pages.",
+          "sources": [
+            "wiki"
+          ],
+          "status": "established",
+          "section": "Criticism"
+        },
+        {
+          "id": 38,
+          "claim": "Yahoo plans to lay off more than 20% of its 8,600 employees.",
+          "quote": "Yahoo plans to lay off more than 20% of its total 8,600 workforce as part of a major restructuring.",
+          "sources": [
+            "src1"
+          ],
+          "status": "established",
+          "section": "Tech layoffs: Yahoo to slash 20% of its workforce"
+        },
+        {
+          "id": 39,
+          "claim": "The advertising unit will lose more than half of its staff by year-end.",
+          "quote": "The veteran tech company is reorganising its advertising unit, which will lose more than half of the department by the end of the year.",
+          "sources": [
+            "src1"
+          ],
+          "status": "established",
+          "section": "Tech layoffs: Yahoo to slash 20% of its workforce"
+        },
+        {
+          "id": 40,
+          "claim": "Nearly 1,000 employees will be affected by the cuts by the end of the week.",
+          "quote": "Nearly 1,000 employees will be affected by the cuts by the end of the week.",
+          "sources": [
+            "src1"
+          ],
+          "status": "established",
+          "section": "Tech layoffs: Yahoo to slash 20% of its workforce"
+        },
+        {
+          "id": 41,
+          "claim": "Yahoo was owned by Apollo Global Management following a $5bn buyout in 2021.",
+          "quote": "Yahoo, which has been owned by private equity firm Apollo Global Management since a $5bn buyout in 2021",
+          "sources": [
+            "src1"
+          ],
+          "status": "established",
+          "section": "Tech layoffs: Yahoo to slash 20% of its workforce"
+        },
+        {
+          "id": 42,
+          "claim": "The company intends to stop competing directly against Google and Meta for digital advertising dominance.",
+          "quote": "The re-focus signals an intention by the firm to stop competing directly against the likes of Google and Facebook's Meta for digital advertising dominance.",
+          "sources": [
+            "src1"
+          ],
+          "status": "established",
+          "section": "Tech layoffs: Yahoo to slash 20% of its workforce"
+        },
+        {
+          "id": 43,
+          "claim": "US layoffs hit a more than two-year high in January.",
+          "quote": "Layoffs in the US hit a more than two-year high in January",
+          "sources": [
+            "src1"
+          ],
+          "status": "established",
+          "section": "Tech layoffs: Yahoo to slash 20% of its workforce"
+        },
+        {
+          "id": 44,
+          "claim": "The breach affected at least 500 million user accounts.",
+          "quote": "Yahoo indicates that it only discovered information from at least 500 million accounts",
+          "sources": [
+            "src2"
+          ],
+          "status": "established",
+          "section": "Yahoo knew of 'state-backed' hack in 2014 - BBC News"
+        },
+        {
+          "id": 45,
+          "claim": "The hack was identified in late 2014.",
+          "quote": "re-examine \"access to the company's network by a state-sponsored actor\", which it had identified in late 2014.",
+          "sources": [
+            "src2"
+          ],
+          "status": "established",
+          "section": "Yahoo knew of 'state-backed' hack in 2014 - BBC News"
+        },
+        {
+          "id": 46,
+          "claim": "The hacker used cookies to bypass password requirements.",
+          "quote": "evidence had since come to light that suggested the hacker had created cookies that let them bypass the need to enter passwords",
+          "sources": [
+            "src2"
+          ],
+          "status": "established",
+          "section": "Yahoo knew of 'state-backed' hack in 2014 - BBC News"
+        },
+        {
+          "id": 47,
+          "claim": "The 2014 cyber-breach was believed to be launched from Russia.",
+          "quote": "the tech firm had detected a cyber-breach in the autumn of 2014 that it believed had been launched from computers in Russia.",
+          "sources": [
+            "src2"
+          ],
+          "status": "disputed",
+          "section": "Yahoo knew of 'state-backed' hack in 2014 - BBC News"
+        }
+      ]
+    }
+  }
+]
