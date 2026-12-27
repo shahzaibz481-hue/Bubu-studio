@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T12:07:33Z",
+ "updated": "2026-12-27T13:26:08Z",
  "videos": [
   {
    "id": "1522143479860387",
@@ -10,7 +10,7 @@
    "scheduled": null,
    "length": 231.583,
    "likes": 0,
-   "comments": 0,
+   "comments": 2,
    "views": null
   },
   {
@@ -869,11 +869,6 @@
  "likes": 1021,
  "total_views": 0,
  "history": [
-  {
-   "t": "2026-12-10T18:00Z",
-   "followers": 1022,
-   "views": 0
-  },
   {
    "t": "2026-12-10T19:00Z",
    "followers": 1022,
@@ -2546,6 +2541,11 @@
   },
   {
    "t": "2026-12-27T12:00Z",
+   "followers": 1021,
+   "views": 0
+  },
+  {
+   "t": "2026-12-27T13:00Z",
    "followers": 1021,
    "views": 0
   }
