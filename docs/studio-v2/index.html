@@ -59,6 +59,8 @@ section.hero h2{font-size:clamp(1.7rem,4.4vw,2.7rem);line-height:1.08;max-width:
 <div id="pn" aria-live="polite"></div></div>
 </main>
 <dialog id="dg"><form method="dialog"><h2 id="dt"></h2><p id="dx"></p><label id="dnl" class="st" style="gap:6px"><span id="dnt"></span><textarea id="dn" rows="3" maxlength="1200"></textarea></label><p class="mu sm" data-gh>GitHub opens once to confirm that it is you. Tap <strong>Create</strong> there, then return to this page.</p><div class="acts"><button class="btn" value="no">Cancel</button><button id="dy" class="btn" type="button"></button></div></form></dialog>
+<dialog id="gd"><form method="dialog"><h2 id="gt"></h2><ol class="sm" style="padding-left:18px;margin:0"><li>Tap Open ChatGPT.</li><li>Press long in its message box, choose Paste, then send.</li><li>If it asks to use vidIQ, allow it.</li></ol><div class="acts"><button class="btn">Close</button><a id="gl" class="btn pr" style="grid-column:auto" href="https://chatgpt.com/" target="_blank" rel="noopener">Open ChatGPT</a></div></form></dialog>
+<dialog id="gpt-d"><form method="dialog"><h2>Paste ChatGPT's answer</h2><p class="sm mu">Copy the last box ChatGPT wrote and paste it here. Every post in it is marked at once.</p><textarea id="gpt-x" rows="6" aria-label="ChatGPT's answer"></textarea><p id="gpt-e" class="bad sm" role="alert"></p><p class="mu sm" data-gh>GitHub opens once to confirm that it is you. Tap <strong>Create</strong> there, and the studio never posts these again.</p><div class="acts"><button class="btn" value="no">Cancel</button><button id="gpt-y" class="btn pr" style="grid-column:auto" type="button">Save</button></div></form></dialog>
 <dialog id="pd"><form method="dialog"><h2>Which ones are posted?</h2><p id="px"></p><div id="pl" class="pick1"></div><p id="pe" class="bad sm" role="alert"></p><p class="mu sm" data-gh>GitHub opens once to confirm that it is you. Tap <strong>Create</strong> there, and the studio never posts these again.</p><div class="acts"><button class="btn" value="no">Cancel</button><button id="py" class="btn pr" style="grid-column:auto" type="button">Save</button></div></form></dialog>
 <dialog id="ad"><form method="dialog"><h2 id="at"></h2><p class="mu sm">Untick a video to leave it out. Ticked videos are posted on your linked accounts at their own times.</p><div id="al" class="pick1"></div><p class="mu sm" data-gh>GitHub opens once to confirm that it is you. Tap <strong>Create</strong> there, then return to this page.</p><div class="acts"><button class="btn" value="no">Cancel</button><button id="ay" class="btn pr" style="grid-column:auto" type="button"></button></div></form></dialog>
 <p id="toast" role="status" hidden></p>
@@ -126,7 +128,7 @@ function posts(i){const rows=L.filter(r=>r.production_id===i.production_id);if(!
    look for the same posts first, and "Mark as posted" tells the studio, so neither side posts a video twice. */
 const SELF=["pending","paused","failed"],byHand=i=>L.filter(r=>r.production_id===i.production_id&&r.platform!=="facebook"&&SELF.includes(r.status));
 function hand(i){const rows=byHand(i),w=kept.get()[i.production_id+"|posted"],id=esc(i.production_id);if(w)return`<div class="wait sm" role="status"><strong>Waiting for your confirmation on GitHub.</strong><br>After you tap Create there, this updates by itself. <button class="btn" data-undo="${id}|posted">I did not confirm it</button></div>`;
-  return rows.length?`<div class="hand"><p class="sm"><strong>Claude not available?</strong> Copy this, paste it in ChatGPT (with its vidIQ app on) and it posts to ${rows.map(r=>PNAME[r.platform]).join(", ")}. Then tap Mark as posted.</p><div class="acts"><button class="btn pr ico i-copy" style="gap:8px" data-gpt="${id}">Copy for ChatGPT</button><button class="btn" style="grid-column:1/-1" data-posted="${id}">Mark as posted</button></div></div>`:""}
+  return rows.length?`<div class="hand"><p class="sm"><strong>Claude not available?</strong> ChatGPT opens with the text already copied: paste it and send. It posts to ${rows.map(r=>PNAME[r.platform]).join(", ")}. Then copy its last box and tap Paste ChatGPT's answer.</p><div class="acts"><button class="btn pr ico i-copy" style="gap:8px" data-gpt="${id}">Post with ChatGPT</button><button class="btn" style="grid-column:1/-1" data-answer>Paste ChatGPT's answer</button><button class="btn" style="grid-column:1/-1" data-posted="${id}">Mark as posted by hand</button></div></div>`:""}
 function gptText(rows){const V=rows.map(r=>({key:r.key,platform:r.platform,title:r.title,text:r.text,...(r.platform==="youtube"?{tags:r.tags}:{}),video_url:r.video_url,...(r.platform==="youtube"&&r.mode==="main"?{thumbnail_url:r.thumbnail_url}:{}),publish_at:r.publish_at}));
 return`Post my documentary videos with the vidIQ app. I am the owner and I approved every video in the list below on my dashboard. Talk to me in simple Roman Urdu. Use only vidIQ tools that cost 0 credits. Post nothing that is not in the list.
 
@@ -147,12 +149,40 @@ STEP 3: POST, one entry at a time.
 - Instagram: a Reel. Schedule it as a vidIQ post if vidIQ offers that, otherwise publish the Reel directly.
 - If something is refused, correct the same draft. If a call times out, check its status first. Never start the same post a second time.
 
-STEP 4: When you finish, give me the public link of every post, one per line, and what failed and why. Then tell me: "Ab dashboard par Mark as posted dabayein aur ye links paste kar dein." This matters most for Instagram, because vidIQ does not list Reels that were published directly.
+STEP 4: When you finish, tell me what failed and why. Then end with one code block that has one line for every post you really made or scheduled, in exactly this form, with - where there is no link yet:
+DONE <key from the list> <public link or ->
+Write no DONE line for anything that was skipped or failed. Then tell me: "Yeh box copy karein aur dashboard par Paste ChatGPT's answer dabayein."
 
 LIST:
 ${JSON.stringify(V,null,1)}`}
-async function copyGpt(id){const rows=id==="all"?L.filter(r=>r.platform!=="facebook"&&SELF.includes(r.status)&&PICK.approved(Q.find(i=>i.production_id===r.production_id)||{})):byHand({production_id:id});if(!rows.length)return;const t=gptText(rows);
-  try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement("textarea");a.value=t;document.body.append(a);a.select();document.execCommand("copy");a.remove()}say("Copied. Now paste it in ChatGPT.")}
+/* The trial finds out if ChatGPT can do the job at all (its plan, the vidIQ app, the linked accounts). It posts nothing. */
+const TRIAL=`This is a trial. Post NOTHING, schedule NOTHING, upload NOTHING and create no draft, even if it looks useful. Talk to me in simple Roman Urdu. Use only vidIQ tools that cost 0 credits.
+
+1. Can you use the vidIQ app in this chat? If not, stop and tell me how to turn it on, or that my ChatGPT plan does not have it.
+2. Open ${RAW}${BRANCH}/${DATA}publish_log.json and tell me how many entries have the status "pending".
+3. Call vidiq_social_account_list. Are these three linked: YouTube channel UCRm4t-WrvIHlI-j2H7KZDEA, TikTok @bubutoonss, Instagram bub_utoons?
+4. Call vidiq_social_post_list for the last 3 days and tell me how many posts you see.
+5. Look at your vidIQ tools, without calling them: do you have vidiq_video_upload, vidiq_social_post_draft_create and vidiq_social_post_publish?
+
+End with exactly these five lines, with yes or no:
+TRIAL app: 
+TRIAL log: 
+TRIAL accounts: 
+TRIAL list: 
+TRIAL posting tools: `;
+const waiting=()=>L.filter(r=>r.platform!=="facebook"&&SELF.includes(r.status)&&PICK.approved(Q.find(i=>i.production_id===r.production_id)||{}));
+/* ChatGPT gets the next three videos at a time: a longer list is where it starts to skip things. */
+function nextThree(){const rows=waiting().sort((a,b)=>a.publish_at<b.publish_at?-1:1),ids=[...new Set(rows.map(r=>r.production_id))].slice(0,3);return rows.filter(r=>ids.includes(r.production_id))}
+async function copyGpt(id){const rows=id==="all"?nextThree():id==="trial"?[]:byHand({production_id:id});if(!rows.length&&id!=="trial")return;const t=id==="trial"?TRIAL:gptText(rows);
+  try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement("textarea");a.value=t;document.body.append(a);a.select();document.execCommand("copy");a.remove()}
+  $("gt").textContent=id==="trial"?"The trial text is copied":"The text is copied";$("gd").showModal()}
+/* What ChatGPT wrote, read back: only posts that are still waiting count, and a wrong link is never kept. */
+function readAnswer(t){const open=new Set(L.filter(r=>r.platform!=="facebook"&&SELF.includes(r.status)).map(r=>r.key)),out={};let bad=0;
+  for(const m of t.matchAll(/DONE\s+([\w.-]+)\s*\\?\|\s*(youtube|tiktok|instagram)\b[ \t|]*(\S+)?/g)){if(!open.has(m[1]+"|"+m[2])){bad++;continue}const u=((m[3]||"").match(/https:\/\/[^\s)\]>|]+/)||[""])[0];(out[m[1]]=out[m[1]]||{})[m[2]]=LINK[m[2]].test(u)?u:""}return{out,bad}}
+function answer(){$("gpt-x").value="";$("gpt-e").textContent="";
+  $("gpt-y").onclick=()=>{const {out,bad}=readAnswer($("gpt-x").value),ids=Object.keys(out);if(!ids.length){$("gpt-e").textContent=bad?"These posts are marked already.":"There is no DONE line in this text. Copy ChatGPT's last box.";return}
+    const drop=()=>{const w=kept.get();for(const id of ids)delete w[id+"|posted"];kept.set(w)},w=kept.get();for(const id of ids)w[id+"|posted"]={at:Date.now(),posted:Object.keys(out[id]).map(p=>id+"|"+p)};kept.set(w);$("gpt-d").close();send("Mark as posted",{posted:out},drop)};
+  noGh();$("gpt-d").showModal()}
 function say(t){$("toast").textContent=t;$("toast").hidden=false;clearTimeout(say.t);say.t=setTimeout(()=>{$("toast").hidden=true},4500)}
 const LINK={youtube:/^https:\/\/((www|m)\.)?(youtube\.com|youtu\.be)\/[\w.\/?=&%-]+$/,tiktok:/^https:\/\/((www|vm|vt)\.)?tiktok\.com\/[\w.\/?=&%@-]+$/,instagram:/^https:\/\/(www\.)?instagram\.com\/[\w.\/?=&%-]+$/};
 function markPosted(id){const i=Q.find(x=>x.production_id===id),rows=byHand(i);$("px").textContent=i.title;$("pe").textContent="";
@@ -199,10 +229,10 @@ function overview(){numbers();const c=k=>Q.filter(PICK[k]).length,start=new Date
   return`<div class="home"><div class="me wide"><img src="../shared/bubu-noir.webp" alt="" width="96" height="96"><div><strong>${esc(((A.youtube||{}).name||"Bubu Noir").replace(/\b([A-Z])([A-Z]+)\b/g,(m,a,b)=>a+b.toLowerCase()))}</strong><span class="mu sm">${BR&&BR.people!=null?`${n0(BR.people)} subscribers on YouTube`:"YouTube, TikTok, Instagram and Facebook"}</span></div></div>
 <div class="col">${hero(n,run)}
 <section class="nums">${[["pending","Waiting for you"],["approved","Approved"],["revision","Revision required"],["rejected","Rejected"]].map(([k,t])=>`<button class="box" data-go="${k}"><strong>${c(k)}</strong>${t}</button>`).join("")}</section>
-${open?`<section class="box st" style="gap:12px"><h2>${open} approved video${open>1?"s are":" is"} waiting to be posted</h2><p class="mu sm">They are posted automatically at 11:20 AM and 5:20 PM. If Claude is not available, ChatGPT can post them. Afterwards open each video and tap Mark as posted.</p><p class="row"><button class="btn ico i-copy" style="gap:8px" data-gpt="all">Copy all for ChatGPT</button><button class="btn" data-go="approved">Open approved videos</button></p></section>`:""}
+${open?`<section class="box st" style="gap:12px"><h2>${open} approved video${open>1?"s are":" is"} waiting to be posted</h2><p class="mu sm">They are posted automatically at 11:20 AM and 5:20 PM. If Claude is not available, ChatGPT can post them, the next three videos at a time.</p><p class="row"><button class="btn ico i-copy" style="gap:8px" data-gpt="all">Post with ChatGPT</button><button class="btn" data-answer>Paste ChatGPT's answer</button><button class="btn" data-go="approved">Open approved videos</button></p></section>`:""}
 <section class="box"><div class="sec"><h2>Today</h2><span class="mu sm">Ready by 9 AM</span></div><div class="today">${ring("main",dy("main"),1,"Documentary")}${ring("shorts",dy("shorts"),2,"Shorts")}${ring("parts",dy("parts"),6,"Parts")}</div><button class="lk" style="margin-top:14px" data-go="status">Production status</button></section></div>
 <div class="col">${channel()}</div>
-<div class="col">${latest()}<section class="box"><div class="sec"><h2>Linked accounts</h2></div><div class="acs">${Object.keys(PNAME).map(k=>{const x=A[k],f=AC&&AC[k]&&AC[k].followers;return`<button class="lean" data-go="${k}"><span class="h ico" data-go="${k}">${PNAME[k]}</span><span class="n${f==null?" off":""}">${f==null?"Not connected":n0(f)}</span><span class="mu">${f==null?"Followers":k==="youtube"?"subscribers":"followers"}</span><span class="${x&&!x.connected?"bad":""}">${x?x.connected?`Linked${x.name?": "+esc(x.name):""}`:"Needs to be linked again":"Not checked yet"}</span></button>`}).join("")}</div></section></div>
+<div class="col">${latest()}<section class="box"><div class="sec"><h2>Linked accounts</h2></div><div class="acs">${Object.keys(PNAME).map(k=>{const x=A[k],f=AC&&AC[k]&&AC[k].followers;return`<button class="lean" data-go="${k}"><span class="h ico" data-go="${k}">${PNAME[k]}</span><span class="n${f==null?" off":""}">${f==null?"Not connected":n0(f)}</span><span class="mu">${f==null?"Followers":k==="youtube"?"subscribers":"followers"}</span><span class="${x&&!x.connected?"bad":""}">${x?x.connected?`Linked${x.name?": "+esc(x.name):""}`:"Needs to be linked again":"Not checked yet"}</span></button>`}).join("")}</div><p class="mu sm" style="margin-top:14px">For the days without Claude: test once if your ChatGPT can post. The test posts nothing.</p><button class="btn" data-gpt="trial">Test ChatGPT</button></section></div>
 <section class="box all"><div class="sec"><h2>Weekly topics</h2><span class="mu sm">A new documentary every day at 6 PM</span></div><ul class="week">${[1,2,3,4,5,6,0].map(d=>{const[a,b]=WEEK[d].split(": ");return`<li ${d===today?'class="on"':""}><strong>${d===today?"Today":a}</strong>${esc(b[0].toUpperCase()+b.slice(1))}</li>`}).join("")}</ul></section></div>`}
 const ready=()=>Q.filter(i=>i.status==="ready_for_review"&&!blockingReasons(i).length&&!kept.get()[i.production_id]);
 function bar(){const n=ready().length;return n&&tab!=="rejected"&&tab!=="revision"?`<div class="abar"><p><strong>${n} video${n>1?"s":""} ready.</strong> One button for all of them.</p><button class="btn pr" data-approve="all">Approve</button></div>`:""}
@@ -246,7 +276,7 @@ function ask(id,a){if(a==="approve")return approve(id);const i=Q.find(x=>x.produ
   $("dt").textContent=T[0];$("dx").textContent=`${i.title}. ${T[1]}`;$("dnt").textContent=T[2];$("dn").value="";$("dy").textContent=T[3];$("dy").className="btn "+(a==="reject"?"ba":"pr");$("dy").style.gridColumn="auto";
   $("dy").onclick=()=>{const note=$("dn").value.trim();if(a==="revision"&&!note){$("dnt").textContent="Please write what should change";$("dn").focus();return}wait([id],a);$("dg").close();send(`${a==="reject"?"Reject":"Revision"}: ${i.title}`.slice(0,120),{video:id,decision:a,note},unwait([id]))};
   noGh();$("dg").showModal()}
-document.addEventListener("click",e=>{const b=e.target.closest("[data-go],[data-play],[data-act],[data-undo],[data-gpt],[data-posted],[data-approve]");if(!b)return;const d=b.dataset;if(d.go)go(d.go);else if(d.play)play(d.play);else if(d.act)ask(d.id,d.act);else if(d.approve)approve();else if(d.gpt)copyGpt(d.gpt);else if(d.posted)markPosted(d.posted);else{const w=kept.get();delete w[d.undo];kept.set(w);draw()}});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-go],[data-play],[data-act],[data-undo],[data-gpt],[data-answer],[data-posted],[data-approve]");if(!b)return;const d=b.dataset;if(d.go)go(d.go);else if(d.play)play(d.play);else if(d.act)ask(d.id,d.act);else if(d.approve)approve();else if(d.gpt)copyGpt(d.gpt);else if("answer" in d)answer();else if(d.posted)markPosted(d.posted);else{const w=kept.get();delete w[d.undo];kept.set(w);draw()}});
 document.addEventListener("input",e=>{if(e.target.id==="fq")find=e.target.value;else if(e.target.id==="fc")cat=e.target.value;else if(e.target.id==="fs")sort=e.target.value;else return;draw.keep=false;draw()});
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!$("av").hidden)load()});
 /* What the assistant may read and do here. Commands are filed like decisions: only the owner can confirm them on GitHub. */
