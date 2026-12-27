@@ -857,8 +857,8 @@ SCENES.update(scenes_real.REAL)
 def build(shot: dict[str, Any], frames: int, fps: int, width: int, height: int, cache: Path | None = None) -> Stage:
     """Reset Blender, configure Cycles for free 4-core CPU runners and construct one shot."""
     bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene; r, c = sc.render, sc.cycles if hasattr(sc, "cycles") else None
-    r.engine = "CYCLES"; c = sc.cycles; c.device, c.samples, c.use_adaptive_sampling = "CPU", int(shot.get("samples", 5)), False
-    c.use_denoising, c.denoiser, c.denoising_quality, c.denoising_prefilter = True, "OPENIMAGEDENOISE", "FAST", "FAST"; c.max_bounces, c.diffuse_bounces, c.glossy_bounces, c.transparent_max_bounces, c.sample_clamp_indirect, c.caustics_reflective, c.caustics_refractive = 3, 2, 2, 12, 4.0, False, False
+    r.engine = "CYCLES"; c = sc.cycles; c.device, c.samples, c.use_adaptive_sampling = "CPU", int(shot.get("samples", 12)), False
+    c.use_denoising, c.denoiser, c.denoising_quality, c.denoising_prefilter = True, "OPENIMAGEDENOISE", "HIGH", "ACCURATE"; c.max_bounces, c.diffuse_bounces, c.glossy_bounces, c.transparent_max_bounces, c.sample_clamp_indirect, c.caustics_reflective, c.caustics_refractive = 3, 2, 2, 12, 4.0, False, False
     r.use_persistent_data = True; r.resolution_x, r.resolution_y, r.resolution_percentage, r.fps = width, height, 100, fps; r.image_settings.file_format = "PNG"; r.image_settings.color_mode = "RGB"; r.image_settings.compression = 5; sc.view_settings.view_transform = "AgX"; sc.view_settings.look = "AgX - Medium High Contrast"; sc.view_settings.exposure = float((shot.get("params") or {}).get("exposure", .1))
     cache = cache or Path(tempfile.mkdtemp(prefix="docv2_")); cache.mkdir(parents=True, exist_ok=True); st = Stage(shot, frames, fps, height > width, cache)
     # Labels copy the camera's rotation, so the camera must exist first: scenes create it last, labels resolve it here.

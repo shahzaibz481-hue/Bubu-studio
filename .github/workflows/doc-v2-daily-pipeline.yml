@@ -60,7 +60,7 @@ jobs:
     timeout-minutes: 345
     strategy:
       fail-fast: false
-      max-parallel: 15
+      max-parallel: 18
       matrix:
         chunk: ${{ fromJSON(needs.plan.outputs.main) }}
     steps: &render
@@ -105,7 +105,7 @@ jobs:
     timeout-minutes: 345
     strategy:
       fail-fast: false
-      max-parallel: 15
+      max-parallel: 18
       matrix:
         chunk: ${{ fromJSON(needs.plan.outputs.shorts) }}
     steps: *render
