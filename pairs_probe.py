@@ -10,7 +10,7 @@ def clean(s):
     for a,b in (("ʈ","t"),("ɖ","d"),("ɾ","r"),("ɽ","r"),("ɹ","r"),("ʋ","v"),("w","v"),("ɦ","h"),("ɛ","e"),("æ","e"),("ɔ","o"),("ʊ","u"),("ɪ","i"),("ʌ","ə"),("ɐ","ə"),("ɑ","a"),("ɒ","a"),("ɜ","ə"),("ɡ","g"),("q","k"),("ɳ","n"),("ŋ","n"),("c","tʃ"),("ɟ","dʒ")): s=s.replace(a,b)
     return s
 for i,(u,h) in enumerate(P):
-    if i%10!=part: continue
+    if i%10!=part or i>=40: continue
     ref=clean(subprocess.run(["espeak-ng","-q","--ipa","-v","hi",h],capture_output=True,text=True).stdout); row={}
     for n,(v,k) in V.items():
         ok=0
@@ -24,5 +24,5 @@ for i,(u,h) in enumerate(P):
         for x in ids:
             if x!=last and vocab[x] not in("<pad>","|","<s>","</s>"): out.append(vocab[x])
             last=x
-        g=clean("".join(out)); row[n]=(round(SM(None,ref,g,autojunk=False).ratio(),3),g)
+        g=clean("".join(out)); row[n]=(round(SM(None,ref,g,autojunk=False).ratio(),3),"".join(out))
     print("PAIR",json.dumps({"i":i,"u":u,"ref":ref,**row},ensure_ascii=False),flush=True)
