@@ -551,5 +551,317 @@
         }
       ]
     }
+  },
+  {
+    "series_topic_id": "topic-20261227-29da89",
+    "part_number": 2,
+    "total_parts": 2,
+    "title": "Alaska — Part 2 of 2",
+    "category_slug": "hidden-world-geography",
+    "target_duration_seconds": 240,
+    "scheduled_date": "2027-01-03",
+    "weekday_name": "Sunday",
+    "is_continuation": true,
+    "repeat_full_intro": false,
+    "continuation_hook": null,
+    "previous_part_id": "topic-20261227-29da89-p1",
+    "episode_id": "topic-20261227-29da89-p2",
+    "status": "scheduled",
+    "material": {
+      "article": {
+        "title": "Alaska",
+        "url": "https://en.wikipedia.org/wiki/Alaska",
+        "coordinates": [
+          64,
+          -152
+        ],
+        "wikidata": {
+          "qid": "Q797",
+          "facts": [
+            {
+              "claim": "The area of Alaska is 1,717,856 km².",
+              "quote": "The area of Alaska is 1,717,856 km²."
+            },
+            {
+              "claim": "Alaska had a population of 733,391 in 2020.",
+              "quote": "Alaska had a population of 733,391 in 2020."
+            }
+          ],
+          "bars": {
+            "title": "Area",
+            "values": [
+              1717856.0,
+              423970.0,
+              141300.0
+            ],
+            "labels": [
+              "Alaska",
+              "California",
+              "New York"
+            ],
+            "unit": "km²",
+            "focus": 0
+          }
+        }
+      },
+      "second": [
+        {
+          "title": "Introduction - Alaska: State Resource Guide - Research Guides at Library of Congress",
+          "url": "https://www.loc.gov/rr/program/bib/states/alaska/index.html"
+        },
+        {
+          "title": "Tracing Alaska's Russian Heritage",
+          "url": "https://www.smithsonianmag.com/travel/alaska-russian-heritage-smithsonian-journeys-travel-quarterly-180959449/"
+        },
+        {
+          "title": "Geography of Alaska lake districts: Identification, description, and analysis of lake-rich regions of a divers",
+          "url": "https://www.usgs.gov/publications/geography-alaska-lake-districts-identification-description-and-analysis-lake-rich"
+        }
+      ],
+      "facts": [
+        {
+          "id": 25,
+          "claim": "Rural Alaska faces severely high prices for food and consumer goods.",
+          "quote": "Rural Alaska suffers from severely high prices for food and consumer goods compared to the rest of the country",
+          "sources": [
+            "wiki"
+          ],
+          "status": "established",
+          "section": "Cost of living"
+        },
+        {
+          "id": 26,
+          "claim": "Limited transportation infrastructure causes high prices in rural Alaska.",
+          "quote": "due to the relatively limited transportation infrastructure.",
+          "sources": [
+            "wiki"
+          ],
+          "status": "established",
+          "section": "Cost of living"
+        },
+        {
+          "id": 27,
+          "claim": "Providence Alaska Medical Center was the largest hospital in the state in 2021.",
+          "quote": "Providence Alaska Medical Center in Anchorage is the largest hospital in the state as of 2021",
+          "sources": [
+            "wiki"
+          ],
+          "status": "established",
+          "section": "Hospitals"
+        },
+        {
+          "id": 28,
+          "claim": "Fairbanks and Juneau have local hospitals.",
+          "quote": "Alaska's other major cities such as Fairbanks and Juneau also have local hospitals.",
+          "sources": [
+            "wiki"
+          ],
+          "status": "established",
+          "section": "Hospitals"
+        },
+        {
+          "id": 29,
+          "claim": "The Southeast Alaska Regional Health Consortium runs facilities across 27 communities as of 2022.",
+          "quote": "Southeast Alaska Regional Health Consortium, runs healthcare facilities across 27 communities as of 2022",
+          "sources": [
+            "wiki"
+          ],
+          "status": "established",
+          "section": "Hospitals"
+        },
+        {
+          "id": 30,
+          "claim": "The consortium includes hospitals in Sitka and Wrangell.",
+          "quote": "including hospitals in Sitka and Wrangell",
+          "sources": [
+            "wiki"
+          ],
+          "status": "established",
+          "section": "Hospitals"
+        },
+        {
+          "id": 31,
+          "claim": "The consortium originally served only Native Americans.",
+          "quote": "although it originally served Native Americans only",
+          "sources": [
+            "wiki"
+          ],
+          "status": "established",
+          "section": "Hospitals"
+        },
+        {
+          "id": 32,
+          "claim": "GCI and Alaska Communications are the two major telecommunications companies in Alaska.",
+          "quote": "Alaska's internet and other data transport systems are provided largely through the two major telecommunications companies: GCI and Alaska Communications.",
+          "sources": [
+            "wiki"
+          ],
+          "status": "established",
+          "section": "Communication"
+        },
+        {
+          "id": 33,
+          "claim": "GCI operates the Alaska United Fiber Optic system.",
+          "quote": "GCI owns and operates what it calls the Alaska United Fiber Optic system.",
+          "sources": [
+            "wiki"
+          ],
+          "status": "established",
+          "section": "Communication"
+        },
+        {
+          "id": 34,
+          "claim": "A $1 billion project was planned to connect Asia and rural Alaska in 2011.",
+          "quote": "In January 2011, it was reported that a $1 billion project to connect Asia and rural Alaska was being planned",
+          "sources": [
+            "wiki"
+          ],
+          "status": "established",
+          "section": "Communication"
+        },
+        {
+          "id": 35,
+          "claim": "The project was aided by $350 million in federal stimulus.",
+          "quote": "aided in part by $350 million in stimulus from the federal government.",
+          "sources": [
+            "wiki"
+          ],
+          "status": "established",
+          "section": "Communication"
+        },
+        {
+          "id": 36,
+          "claim": "Alaska was purchased from Russia in 1867.",
+          "quote": "Alaska was purchased from Russia in 1867.",
+          "sources": [
+            "src1"
+          ],
+          "status": "established",
+          "section": "Introduction - Alaska: State Resource Guide - Research Guides at Library of Congress"
+        },
+        {
+          "id": 37,
+          "claim": "The Alaska statehood bill received Congressional approval in 1958.",
+          "quote": "Congressional approval of the Alaska statehood bill in 1958",
+          "sources": [
+            "src1"
+          ],
+          "status": "established",
+          "section": "Introduction - Alaska: State Resource Guide - Research Guides at Library of Congress"
+        },
+        {
+          "id": 38,
+          "claim": "Alaska formally entered the union in 1959.",
+          "quote": "followed by formal entry into the union in 1959.",
+          "sources": [
+            "src1"
+          ],
+          "status": "established",
+          "section": "Introduction - Alaska: State Resource Guide - Research Guides at Library of Congress"
+        },
+        {
+          "id": 39,
+          "claim": "The Library of Congress contains digital materials associated with Alaska.",
+          "quote": "The digital collections of the Library of Congress contain a wide variety of material associated with Alaska.",
+          "sources": [
+            "src1"
+          ],
+          "status": "established",
+          "section": "Introduction - Alaska: State Resource Guide - Research Guides at Library of Congress"
+        },
+        {
+          "id": 40,
+          "claim": "The guide includes links to manuscripts, maps, and images.",
+          "quote": "This guide compiles links to digital materials related to Alaska such as manuscripts, maps, and images",
+          "sources": [
+            "src1"
+          ],
+          "status": "established",
+          "section": "Introduction - Alaska: State Resource Guide - Research Guides at Library of Congress"
+        },
+        {
+          "id": 41,
+          "claim": "A photograph of Eskimo fishing in ice was taken between ca. 1900 and ca. 1930.",
+          "quote": "Eskimo fishing in ice \"Tom Kod Peluk,\" Nome, Alaska . [between ca. 1900 and ca. 1930].",
+          "sources": [
+            "src1"
+          ],
+          "status": "estimate",
+          "section": "Introduction - Alaska: State Resource Guide - Research Guides at Library of Congress"
+        },
+        {
+          "id": 42,
+          "claim": "The village of Ninilchik was founded in 1847 when Alaska was part of the Russian Empire.",
+          "quote": "since the village was founded in 1847, when Alaska was part of the Russian Empire.",
+          "sources": [
+            "src2"
+          ],
+          "status": "established",
+          "section": "Tracing Alaska's Russian Heritage"
+        },
+        {
+          "id": 43,
+          "claim": "The village of Ninilchik has a population of 880 people.",
+          "quote": "the hamlet of Ninilchik, population 880.",
+          "sources": [
+            "src2"
+          ],
+          "status": "established",
+          "section": "Tracing Alaska's Russian Heritage"
+        },
+        {
+          "id": 44,
+          "claim": "Russian descendants were largely cut off from other communities until 1950.",
+          "quote": "until the Sterling Highway connected Ninilchik to the outside world in 1950, Russian descendants here were largely cut off from other communities.",
+          "sources": [
+            "src2"
+          ],
+          "status": "established",
+          "section": "Tracing Alaska's Russian Heritage"
+        },
+        {
+          "id": 45,
+          "claim": "A trip to the nearest trading post required a 40-mile dogsled journey.",
+          "quote": "a trip to the nearest trading post meant a 40-mile mush on a dogsled.",
+          "sources": [
+            "src2"
+          ],
+          "status": "established",
+          "section": "Tracing Alaska's Russian Heritage"
+        },
+        {
+          "id": 46,
+          "claim": "Joe Leman is a 96-year-old descendant of the village founder.",
+          "quote": "Joe Leman, 96, a slight man with a full head of gray hair. Leman is a descendant of Ninilchik founder Grigory Kvasnikoff",
+          "sources": [
+            "src2"
+          ],
+          "status": "established",
+          "section": "Tracing Alaska's Russian Heritage"
+        },
+        {
+          "id": 47,
+          "claim": "The area of Alaska is 1,717,856 km².",
+          "quote": "The area of Alaska is 1,717,856 km².",
+          "sources": [
+            "wikidata",
+            "wiki"
+          ],
+          "status": "established",
+          "section": "Wikidata"
+        },
+        {
+          "id": 48,
+          "claim": "Alaska had a population of 733,391 in 2020.",
+          "quote": "Alaska had a population of 733,391 in 2020.",
+          "sources": [
+            "wikidata",
+            "wiki"
+          ],
+          "status": "established",
+          "section": "Wikidata"
+        }
+      ]
+    }
   }
 ]

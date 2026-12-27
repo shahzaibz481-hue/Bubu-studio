@@ -1,0 +1,879 @@
+{
+  "id": "alaska-the-frozen-frontier-of-survival-part-1",
+  "subject": "Alaska",
+  "category_slug": "hidden-world-geography",
+  "title_en": "Alaska: The Frozen Frontier of Survival (Part 1 of 2)",
+  "summary_en": "This documentary explores the vast history and cultural landscape of America's largest state. It examines how a purchased wilderness became a resilient home for diverse cultures.",
+  "keywords": [
+    "Alaska",
+    "Alaska history documentary",
+    "Alaska geography facts",
+    "Native American land rights",
+    "Alaska cost of living",
+    "Alaska earthquake reconstruction",
+    "Alaska demographics"
+  ],
+  "sources": [
+    {
+      "id": "wiki",
+      "title": "Wikipedia: Alaska",
+      "url": "https://en.wikipedia.org/wiki/Alaska"
+    },
+    {
+      "id": "src1",
+      "title": "loc.gov: Introduction - Alaska: State Resource Guide - Research Guides at Library of Congress",
+      "url": "https://www.loc.gov/rr/program/bib/states/alaska/index.html"
+    },
+    {
+      "id": "wikidata",
+      "title": "Wikidata: Alaska",
+      "url": "https://www.wikidata.org/wiki/Q797"
+    }
+  ],
+  "facts": [
+    {
+      "claim": "Alaska is the largest U.S. state by area.",
+      "quote": "Alaska is the largest U.S. state by area—comprising more total area than the next three largest states of Texas, California, and Montana combined",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Alaska is the closest U.S. state to another continent.",
+      "quote": "and is closest U.S. state to another continent (Asia).",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The U.S. purchased Alaska from the Russian Empire in 1867 for 7.2 million dollars.",
+      "quote": "prompted its sale to the U.S. in 1867 for US$7.2 million",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Alaska was admitted as the 49th state of the U.S. on January 3, 1959.",
+      "quote": "It was admitted as the 49th state of the U.S. on January 3, 1959.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Alaska has the highest proportion of Native Americans of any U.S. state at 22 percent.",
+      "quote": "Alaska has the highest proportion of Native Americans of any U.S. state, at 22 percent.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The region is believed to be the entry point for the initial settlement of the Americas.",
+      "quote": "it is widely believed that the region served as the entry point for the initial settlement of the Americas by way of the Bering land bridge.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "disputed"
+    },
+    {
+      "claim": "The earthquake had a magnitude of 9.2.",
+      "quote": "the catastrophic events that continued to develop following the magnitude 9.2 earthquake",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "A military airlift delivered 2,570,000 pounds of supplies.",
+      "quote": "delivering 2,570,000 pounds (1,170,000 kg) of food and other supplies.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "President Lyndon B. Johnson declared Alaska a major disaster area.",
+      "quote": "President Lyndon B. Johnson declared all of Alaska a major disaster area the day after the quake.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The U.S. Army Corps of Engineers spent $110 million on reconstruction.",
+      "quote": "led the effort to rebuild roads, clear debris, and establish new townsites for communities that had been completely destroyed, at a cost of $110 million.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The West Coast and Alaska Tsunami Warning Center was created.",
+      "quote": "The West Coast and Alaska Tsunami Warning Center was formed as a direct response to the disaster.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The Alaska National Guard founded the Alaska Division of Emergency Services.",
+      "quote": "the Alaska National Guard founded the Alaska Division of Emergency Services to respond to any future disasters.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The Bureau of Land Management manages 87 million acres of public land in Alaska.",
+      "quote": "the Bureau of Land Management manages 87 million acres (35 million hectares), or 23.8% of the state.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The Arctic National Wildlife Refuge covers 16 million acres.",
+      "quote": "comprising 16 million acres (6.5 million hectares).",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The state of Alaska owns 101 million acres.",
+      "quote": "the state of Alaska owns 101 million acres (41 million hectares), its entitlement under the Alaska Statehood Act.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Native corporations own 44 million acres of land.",
+      "quote": "Another 44 million acres (18 million hectares) are owned by 12 regional, and scores of local, Native corporations",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Native corporations hold title but cannot sell the land.",
+      "quote": "Effectively, the corporations hold title (including subsurface title in many cases, a privilege denied to individual Alaskans) but cannot sell the land.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "In 2019, 60.2% of the population was white.",
+      "quote": "The 2019 American Community Survey estimated 60.2% of the population was white",
+      "sources": [
+        "wiki"
+      ],
+      "status": "estimate"
+    },
+    {
+      "claim": "The white population in Alaska was 77.2% in 1960.",
+      "quote": "In 1960, the United States Census Bureau reported Alaska's population as 77.2% white",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The largest Asian groups in Alaska were Filipinos, Korean Americans, and Japanese and Chinese Americans.",
+      "quote": "The largest Asian groups living in the state were Filipinos, Korean Americans, and Japanese and Chinese Americans.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The top countries of origin for Alaska's immigrants in 2018 were the Philippines, Mexico, Canada, Thailand and South Korea.",
+      "quote": "In 2018, the top countries of origin for Alaska's immigrants were the Philippines, Mexico, Canada, Thailand and South Korea.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The cost of goods in Alaska is higher than in the 48 contiguous states.",
+      "quote": "The cost of goods in Alaska has long been higher than in the contiguous 48 states.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Federal employees often receive a Cost of Living Allowance set at 25% of base pay.",
+      "quote": "Federal government employees, particularly United States Postal Service (USPS) workers and active-duty military members, receive a Cost of Living Allowance usually set at 25% of base pay",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Alaska remains one of the highest cost of living areas in the country.",
+      "quote": "it is still one of the highest in the country.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    }
+  ],
+  "chapters": [
+    {
+      "key": "c1",
+      "title_en": "The Vast Frontier",
+      "lines": [
+        {
+          "ur": "یہ جگہ دوسرے continent کے سب سے قریب ہے۔",
+          "en": "This place is closest to another continent.",
+          "hi": "यह जगह दूसरे continent के सबसे करीब है।"
+        },
+        {
+          "ur": "لیکن یہاں رہنے کا خرچہ پورے ملک میں بہت زیادہ ہے۔",
+          "en": "But the cost of living here is very high in the whole country.",
+          "hi": "लेकिन यहाँ रहने का खर्चा पूरे मुल्क में बहुत ज़्यादा है।"
+        },
+        {
+          "ur": "کیا لوگ یہاں پہلے سے رہتے تھے؟",
+          "en": "Did people live here before?",
+          "hi": "क्या लोग यहाँ पहले से रहते थे?"
+        },
+        {
+          "ur": "Alaska رقبے کے لحاظ سے امریکہ کا سب سے بڑا state ہے۔",
+          "en": "Alaska is the largest U.S. state by area.",
+          "hi": "अलास्का रकबे के लिहाज़ से अमेरिका का सबसे बड़ा state है।"
+        },
+        {
+          "ur": "پھر اٹھارہ سو سڑسٹھ میں اسے Russia سے خریدا گیا۔",
+          "en": "Then it was purchased from Russia in 1867.",
+          "hi": "फिर 1867 में इसे Russia से खरीदा गया।"
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "mountains",
+          "cam": 0,
+          "weight": 1.2,
+          "params": {
+            "style": "polar"
+          }
+        },
+        {
+          "scene": "globe",
+          "cam": 0,
+          "weight": 1.0999999999999999,
+          "params": {}
+        },
+        {
+          "scene": "mountains",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "style": "volcano"
+          }
+        }
+      ]
+    },
+    {
+      "key": "c2",
+      "title_en": "A Purchased Empire",
+      "lines": [
+        {
+          "ur": "اب یہ جگہ امریکہ کا حصہ بن چکی تھی۔",
+          "en": "Now this place had become a part of America.",
+          "hi": "अब यह जगह अमेरिका का हिस्सा बन चुकी थी।"
+        },
+        {
+          "ur": "لیکن اس کا سفر ابھی ختم نہیں ہوا تھا۔",
+          "en": "But its journey was not over yet.",
+          "hi": "लेकिन इसका सफर अभी खत्म नहीं हुआ था।"
+        },
+        {
+          "ur": "پھر تین جنوری انیس سو انسٹھ کو ایک بڑا فیصلہ ہوا۔",
+          "en": "Then on 3 January 1959 a big decision happened.",
+          "hi": "फिर 3 January 1959 को एक बड़ा फैसला हुआ।"
+        },
+        {
+          "ur": "کیا اسے ایک مکمل ریاست بنا دیا گیا؟",
+          "en": "Was it made a complete state?",
+          "hi": "क्या इसे एक मुकम्मल रियासत बना दिया गया?"
+        },
+        {
+          "ur": "جی ہاں، اسے امریکہ کی انچاس th state قرار دے دیا گیا۔",
+          "en": "Yes, it was declared the 49th state of America.",
+          "hi": "जी हाँ, इसे अमेरिका की 49th state करार दे दिया गया।"
+        },
+        {
+          "ur": "کیا اسے امریکہ کا باقاعدہ حصہ بنا دیا گیا؟",
+          "en": "Was it made a formal part of America?",
+          "hi": "क्या इसे अमेरिका का बाक़ायदा हिस्सा बना दिया गया?"
+        },
+        {
+          "ur": "اس کی کہانی اب آگے بڑھتی ہے۔",
+          "en": "Its story moves forward now.",
+          "hi": "इसकी कहानी अब आगे बढ़ती है।"
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "map3d",
+          "cam": 0,
+          "weight": 1.5,
+          "params": {
+            "center": [
+              64,
+              -152
+            ],
+            "span": 26,
+            "markers": [
+              {
+                "label": "Alaska",
+                "lat": 64,
+                "lon": -152,
+                "main": true
+              }
+            ]
+          }
+        },
+        {
+          "scene": "archive",
+          "cam": 0,
+          "weight": 1.0999999999999999,
+          "params": {}
+        },
+        {
+          "scene": "mountains",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "style": "polar"
+          }
+        }
+      ]
+    },
+    {
+      "key": "c3",
+      "title_en": "Land of the Ancestors",
+      "lines": [
+        {
+          "ur": "لیکن یہاں کا ایک کروڑ ساٹھ لاکھ acres کا حصہ Arctic National Wildlife Refuge ہے۔",
+          "en": "But a 16 million acre part here is the Arctic National Wildlife Refuge.",
+          "hi": "लेकिन यहाँ का 16 million acres का हिस्सा Arctic National Wildlife Refuge है।"
+        },
+        {
+          "ur": "کیا یہاں کوئی اور بھی ہے؟",
+          "en": "Is there anyone else here?",
+          "hi": "क्या यहाँ कोई और भी है?"
+        },
+        {
+          "ur": "لیکن اس بات پر ابھی بھی اختلاف ہے۔",
+          "en": "But there is still a dispute over this.",
+          "hi": "लेकिन इस बात पर अभी भी इख़तिलाफ़ है।"
+        },
+        {
+          "ur": "کچھ لوگ مانتے ہیں کہ یہیں سے امریکہ میں پہلی سیٹلمنٹ شروع ہوئی تھی۔",
+          "en": "Some people believe the first settlement in the Americas started from here.",
+          "hi": "कुछ लोग मानते हैं कि यहीं से अमेरिका में पहली settlement शुरू हुई थी।"
+        },
+        {
+          "ur": "اس پورے علاقے کو دیکھیں۔",
+          "en": "Look at this entire region.",
+          "hi": "इस पूरे इलाके को देखें।"
+        },
+        {
+          "ur": "Alaska کی حکومت کے پاس یہاں کی دس کروڑ دس لاکھ acres زمین ہے۔",
+          "en": "The state of Alaska owns 101 million acres of land here.",
+          "hi": "Alaska की सरकार के पास यहाँ की 101 million acres ज़मीन है।"
+        },
+        {
+          "ur": "پھر ان زمینوں کا کیا ہوگا؟",
+          "en": "Then what will happen to these lands?",
+          "hi": "फिर इन ज़मीनों का क्या होगा?"
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "mountains",
+          "cam": 3,
+          "weight": 1.2,
+          "params": {
+            "style": "polar"
+          }
+        },
+        {
+          "scene": "mountains",
+          "cam": 4,
+          "weight": 1.0999999999999999,
+          "params": {
+            "style": "volcano"
+          }
+        },
+        {
+          "scene": "globe",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c4",
+      "title_en": "The Great Quake",
+      "lines": [
+        {
+          "ur": "زلزلے کی شدت نو پوائنٹ دو تھی، جس نے سب کچھ ہلا دیا۔",
+          "en": "The earthquake had a magnitude of 9.2, which shook everything.",
+          "hi": "ज़लज़ले की शिद्दत 9.2 थी, जिस ने सब कुछ हिला दिया।"
+        },
+        {
+          "ur": "پھر فوج کے جہازوں نے پچیس لاکھ ستر ہزار pounds سامان پہنچایا۔",
+          "en": "Then military planes delivered 2,570,000 pounds of supplies.",
+          "hi": "फिर फ़ौज के जहाज़ों ने 2,570,000 pounds सामान पहुँचाया।"
+        },
+        {
+          "ur": "کیا امداد وقت پر پہنچی؟",
+          "en": "Did the aid arrive on time?",
+          "hi": "क्या मदद वक़्त पर पहुँची?"
+        },
+        {
+          "ur": "جی ہاں، اس کے بعد President Lyndon B. Johnson نے Alaska کو major disaster area قرار دیا۔",
+          "en": "Yes, after that President Lyndon B. Johnson declared Alaska a major disaster area.",
+          "hi": "जी हाँ, इस के बाद President Lyndon B. Johnson ने Alaska को major disaster area क़रार दिया।"
+        },
+        {
+          "ur": "اس کے بعد U.S. Army Corps of Engineers نے reconstruction پر گیارہ کروڑ ڈالر خرچ کیے۔",
+          "en": "After that, the U.S. Army Corps of Engineers spent $110 million on reconstruction.",
+          "hi": "इस के बाद U.S. Army Corps of Engineers ने reconstruction पर $110 million ख़र्च कीं।"
+        },
+        {
+          "ur": "لیکن کیا یہ سب کافی تھا؟",
+          "en": "But was all this enough?",
+          "hi": "लेकिन क्या यह सब काफ़ी था?"
+        }
+      ],
+      "sources": [
+        "wiki",
+        "wikidata"
+      ],
+      "shots": [
+        {
+          "scene": "mountains",
+          "cam": 5,
+          "weight": 1.2,
+          "params": {
+            "style": "volcano"
+          }
+        },
+        {
+          "scene": "bars",
+          "cam": 0,
+          "weight": 1.5,
+          "params": {
+            "title": "Area",
+            "values": [
+              1717856.0,
+              423970.0,
+              141300.0
+            ],
+            "labels": [
+              "Alaska",
+              "California",
+              "New York"
+            ],
+            "unit": "km²",
+            "focus": 0
+          }
+        },
+        {
+          "scene": "mountains",
+          "cam": 6,
+          "weight": 1.0,
+          "params": {
+            "style": "polar"
+          }
+        }
+      ]
+    },
+    {
+      "key": "c5",
+      "title_en": "Voices of the North",
+      "lines": [
+        {
+          "ur": "سب سے حیران کن بات یہ ہے کہ اس نے سب کچھ بدل دیا ہے۔",
+          "en": "The most surprising part is that this has changed everything.",
+          "hi": "सब से हैरान करने वाली बात ये है कि इसने सब कुछ बदल दिया है।"
+        },
+        {
+          "ur": "Alaska میں Native Americans کی تعداد بہت زیادہ ہے۔",
+          "en": "The proportion of Native Americans in Alaska is very high.",
+          "hi": "अलास्का में नेटिव अमेरिकन्स की तादाद बहुत ज्यादा है।"
+        },
+        {
+          "ur": "کیا ان کے پاس اپنی زمین ہے؟",
+          "en": "Do they have their own land?",
+          "hi": "क्या उनके पास अपनी ज़मीन है?"
+        },
+        {
+          "ur": "لیکن وہ اسے بیچنے کا حق نہیں رکھتے۔",
+          "en": "But they do not have the right to sell it.",
+          "hi": "लेकिन वो इसे बेचने का हक नहीं रखते।"
+        },
+        {
+          "ur": "لیکن وہ اس زمین کو بیچ نہیں سکتے۔",
+          "en": "But they cannot sell this land.",
+          "hi": "लेकिन वो इस ज़मीन को बेच नहीं सकते।"
+        },
+        {
+          "ur": "پھر انیس سو ساٹھ میں white population ستتر پوائنٹ دو فیصد تھی، لیکن اب یہ ساٹھ پوائنٹ دو فیصد ہے۔",
+          "en": "Then in 1960 the white population was 77.2%, but now it is 60.2%.",
+          "hi": "फिर 1960 में व्हाइट पॉपुलेशन 77.2% थी, लेकिन अब ये 60.2% है।"
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "archive",
+          "cam": 1,
+          "weight": 1.2,
+          "params": {}
+        },
+        {
+          "scene": "timeline",
+          "cam": 0,
+          "weight": 1.5,
+          "params": {
+            "events": [
+              {
+                "when": "1959",
+                "label": "Statehood Admitted"
+              },
+              {
+                "when": "1960",
+                "label": "White Population Percentage"
+              },
+              {
+                "when": "2019",
+                "label": "Demographic Estimate"
+              }
+            ]
+          }
+        },
+        {
+          "scene": "mountains",
+          "cam": 7,
+          "weight": 1.0,
+          "params": {
+            "style": "polar"
+          }
+        }
+      ]
+    },
+    {
+      "key": "c6",
+      "title_en": "The Modern Struggle",
+      "lines": [
+        {
+          "ur": "لیکن یہاں زندگی گزارنا اتنا آسان نہیں ہے کیونکہ Alaska میں سامان بہت مہنگا ہے۔",
+          "en": "But living here is not that easy because goods in Alaska are very expensive.",
+          "hi": "लेकिन यहाँ ज़िंदगी गुज़ारना इतना आसान नहीं है क्योंकि Alaska में सामान बहुत महँगा है।"
+        },
+        {
+          "ur": "کیا وہاں خطرے سے بچنے کے لیے کوئی خاص team بنی؟",
+          "en": "Was there a special team formed there to save from danger?",
+          "hi": "क्या वहाँ ख़तरे से बचने के लिए कोई ख़ास team बनी?"
+        },
+        {
+          "ur": "اسی لیے یہاں چیزوں کی قیمت اڑتالیس contiguous states سے بہت زیادہ ہے۔",
+          "en": "That is why the cost of goods here is much higher than in the 48 contiguous states.",
+          "hi": "इसीलिए यहाँ चीज़ों की क़ीमत 48 contiguous states से बहुत ज़्यादा है।"
+        },
+        {
+          "ur": "لیکن کیا یہاں کام کرنے والوں کو کوئی اضافی فائدہ ملتا ہے؟",
+          "en": "But do the people working here get any extra benefits?",
+          "hi": "लेकिन क्या यहाँ काम करने वालों को कोई इज़ाफी फ़ायदा मिलता है?"
+        },
+        {
+          "ur": "ہاں، وفاقی ملازمین کو اکثر ان کی بنیادی تنخواہ کا پچیس فیصد Cost of Living Allowance ملتا ہے۔",
+          "en": "Yes, federal employees often receive a 25% Cost of Living Allowance of their base pay.",
+          "hi": "हाँ, फ़ेडरल मुलाज़मीन को अक्सर उनकी बुनियादी तनख्वाह का 25% Cost of Living Allowance मिलता है।ja "
+        },
+        {
+          "ur": "پھر West Coast اور Alaska Tsunami Warning Center بھی بنایا گیا۔",
+          "en": "Then the West Coast and Alaska Tsunami Warning Center was also created.",
+          "hi": "फिर West Coast और Alaska Tsunami Warning Center भी बनाया गया।"
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "ocean_ship",
+          "cam": 1,
+          "weight": 1.2,
+          "params": {}
+        },
+        {
+          "scene": "mountains",
+          "cam": 8,
+          "weight": 1.0999999999999999,
+          "params": {
+            "style": "volcano"
+          }
+        },
+        {
+          "scene": "archive",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c7",
+      "title_en": "A Resilient Identity",
+      "lines": [
+        {
+          "ur": "کیا ان سب کے لیے یہ برفیلے علاقے اب گھر بن چکے ہیں؟",
+          "en": "Have these frozen areas now become homes for all of them?",
+          "hi": "क्या इन सब के लिए ये बर्फ़ीले इलाके अब घर बन चुके हैं?"
+        },
+        {
+          "ur": "اسی لیے وہاں رہنے والوں کا خرچہ بہت زیادہ ہوتا ہے۔",
+          "en": "That is why the expenses for people living there are very high.",
+          "hi": "इसीलिए वहाँ रहने वालों का खर्चा बहुत ज़्यादा होता है।"
+        },
+        {
+          "ur": "کیا وہاں زیادہ تر لوگ کہاں سے آئے ہیں؟",
+          "en": "Where do most people there come from?",
+          "hi": "क्या वहाँ ज़्यादातर लोग कहाँ से आए हैं?"
+        },
+        {
+          "ur": "دو ہزار اٹھارہ میں سب سے زیادہ immigrants Philippines، Mexico، Canada، Thailand اور South Korea سے تھے۔",
+          "en": "In 2018, the highest number of immigrants were from Philippines, Mexico, Canada, Thailand and South Korea.",
+          "hi": "2018 में सबसे ज़्यादा immigrants Philippines, Mexico, Canada, Thailand और South Korea से थे।"
+        },
+        {
+          "ur": "لیکن Alaska آج بھی امریکہ کے سب سے مہنگے علاقوں میں سے ایک ہے۔",
+          "en": "But Alaska remains one of the most expensive areas in the US today.",
+          "hi": "लेकिन Alaska आज भी अमेरिका के सबसे महंगे इलाकों में से एक है।"
+        },
+        {
+          "ur": "پھر وہاں کے سب سے بڑے Asian groups Filipinos، Korean Americans، Japanese اور Chinese Americans تھے۔",
+          "en": "Then the largest Asian groups there were Filipinos, Korean Americans, Japanese and Chinese Americans.",
+          "hi": "फिर वहाँ के सबसे बड़े Asian groups Filipinos, Korean Americans, Japanese और Chinese Americans थे।"
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "mountains",
+          "cam": 9,
+          "weight": 1.2,
+          "params": {
+            "style": "polar"
+          }
+        },
+        {
+          "scene": "globe",
+          "cam": 3,
+          "weight": 1.0999999999999999,
+          "params": {}
+        },
+        {
+          "scene": "ocean_ship",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    }
+  ],
+  "shorts": [
+    {
+      "slug": "the-most-expensive-state-in-america",
+      "title_en": "The Most Expensive State in America?",
+      "lines": [
+        {
+          "ur": "Alaska میں چیزوں کی قیمت باقی اڑتالیس states سے زیادہ ہے۔",
+          "en": "The cost of goods in Alaska is higher than in the 48 contiguous states.",
+          "hi": "अलास्का में चीज़ों की कीमत बाकी 48 states से ज़्यादा है।"
+        },
+        {
+          "ur": "یہ امریکہ کے سب سے مہنگے علاقوں میں سے ایک ہے۔",
+          "en": "Alaska remains one of the highest cost of living areas in the country.",
+          "hi": "यह अमेरिका के सबसे महंगे इलाकों में से एक है।"
+        },
+        {
+          "ur": "لیکن یہاں رہنے والے لوگوں کا حساب بہت الگ ہے۔",
+          "en": "But the calculation of people living here is very different.",
+          "hi": "लेकिन यहाँ रहने वाले लोगों का हिसाब बहुत अलग है।"
+        },
+        {
+          "ur": "کیا وہاں زیادہ تر سفید لوگ رہتے ہیں؟",
+          "en": "Do mostly white people live there?",
+          "hi": "क्या वहाँ ज़्यादातर सफेद लोग रहते हैं?"
+        },
+        {
+          "ur": "انیس سو ساٹھ میں سفید آبادی ستتر پوائنٹ دو فیصد تھی، لیکن دو ہزار انیس میں یہ کم ہو کر ساٹھ پوائنٹ دو فیصد رہ گئی۔",
+          "en": "In 1960, the white population was 77.2%, but in 2019, it decreased to 60.2%.",
+          "hi": "1960 में सफेद आबादी 77.2% थी, लेकिन 2019 में यह कम होकर 60.2% रह गई।"
+        },
+        {
+          "ur": "پھر دو ہزار اٹھارہ میں زیادہ تر immigrants Philippines، Mexico، Canada، Thailand اور South Korea سے آئے۔",
+          "en": "Then in 2018, most immigrants came from Philippines, Mexico, Canada, Thailand and South Korea.",
+          "hi": "फिर 2018 में ज़्यादातर immigrants Philippines, Mexico, Canada, Thailand और South Korea से आए।"
+        },
+        {
+          "ur": "اسی لیے یہاں کے بڑے Asian گروپس میں Filipinos، Korean Americans، Japanese اور Chinese Americans شامل ہیں۔",
+          "en": "That is why the largest Asian groups here include Filipinos, Korean Americans, Japanese and Chinese Americans.",
+          "hi": "इसीलिए यहाँ के बड़े Asian ग्रुप्स में Filipinos, Korean Americans, Japanese और Chinese Americans शामिल हैं।"
+        },
+        {
+          "ur": "کیا آپ اتنی مہنگی جگہ پر رہنا چاہیں گے؟",
+          "en": "Would you want to live in such an expensive place?",
+          "hi": "क्या आप इतनी महंगी जगह पर रहना चाहेंगे?"
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "archive",
+          "cam": 3,
+          "weight": 1.0,
+          "params": {}
+        },
+        {
+          "scene": "map3d",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "center": [
+              64,
+              -152
+            ],
+            "span": 26,
+            "markers": [
+              {
+                "label": "Alaska",
+                "lat": 64,
+                "lon": -152,
+                "main": true
+              }
+            ]
+          }
+        },
+        {
+          "scene": "archive",
+          "cam": 4,
+          "weight": 1.0,
+          "params": {}
+        },
+        {
+          "scene": "excavation",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "slug": "how-the-u-s-bought-alaska-for-pennies",
+      "title_en": "How the U.S. Bought Alaska for Pennies",
+      "lines": [
+        {
+          "ur": "امریکہ نے صرف بہتر لاکھ dollars میں Alaska خرید لیا۔",
+          "en": "The U.S. bought Alaska for only 7.2 million dollars.",
+          "hi": "अमेरिका ने सिर्फ 7.2 million dollars में Alaska खरीद लिया।"
+        },
+        {
+          "ur": "یہ بہت بڑی رقم لگتی ہے، لیکن اس وقت یہ بہت کم تھی۔",
+          "en": "It seems like a huge amount, but it was very little back then.",
+          "hi": "यह बहुत बड़ी रकम लगती है, लेकिन उस वक्त यह बहुत कम थी।"
+        },
+        {
+          "ur": "Russian Empire نے اٹھارہ سو سڑسٹھ میں یہ زمین امریکہ کو بیچ دی۔",
+          "en": "The Russian Empire sold this land to the U.S. in 1867.",
+          "hi": "Russian Empire ने 1867 में यह ज़मीन अमेरिका को बेच दी।"
+        },
+        {
+          "ur": "Alaska امریکہ کا سب سے بڑا state ہے اور دوسرے continent کے سب سے قریب ہے۔",
+          "en": "Alaska is the largest U.S. state and is closest to another continent.",
+          "hi": "Alaska अमेरिका का सबसे बड़ा state है और दूसरे continent के सबसे करीब है।"
+        },
+        {
+          "ur": "کیا وہاں بہت زیادہ لوگ رہتے ہیں؟",
+          "en": "Do many people live there?",
+          "hi": "क्या वहाँ बहुत ज़्यादा लोग रहते हैं?"
+        },
+        {
+          "ur": "وہاں بائیس percent Native Americans رہتے ہیں جو کسی بھی دوسرے state سے زیادہ ہے۔",
+          "en": "22 percent Native Americans live there, which is more than any other state.",
+          "hi": "वहाँ 22 percent Native Americans रहते हैं जो किसी भी दूसरे state से ज़्यादा है।"
+        },
+        {
+          "ur": "پھر تین جنوری انیس سو انسٹھ کو اسے انچاس th state بنا دیا گیا۔",
+          "en": "Then on January 3, 1959, it was made the 49th state.",
+          "hi": "फिर 3 January 1959 को इसे 49th state बना दिया गया।"
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "globe",
+          "cam": 4,
+          "weight": 1.0,
+          "params": {}
+        },
+        {
+          "scene": "mountains",
+          "cam": 11,
+          "weight": 1.0,
+          "params": {
+            "style": "volcano"
+          }
+        },
+        {
+          "scene": "globe",
+          "cam": 5,
+          "weight": 1.0,
+          "params": {}
+        },
+        {
+          "scene": "archive",
+          "cam": 5,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    }
+  ],
+  "origin": "local_model",
+  "series_topic_id": "topic-20261227-29da89",
+  "episode_id": "topic-20261227-29da89-p1",
+  "part_number": 1,
+  "total_parts": 2
+}
