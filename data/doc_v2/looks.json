@@ -944,5 +944,754 @@
       "1d901f9036b02d904c108e5084146534e63ce330c330e370e330e3a4e32cf2a8",
       "1b703ef1b6f0967816981c901fd036903590ed588e5a86526716e73ce318e338"
     ]
+  },
+  {
+    "pid": "doc2-20261227-hidden-world-e326a727",
+    "pack_id": "lake-vostok-hidden-lake",
+    "title": "Lake Vostok: The Lake Buried Under 4 km of Ice",
+    "palette": "cobalt",
+    "ways": "pic_tiles+pic_hall",
+    "scenes": [
+      "planet",
+      "radio_dishes"
+    ],
+    "pictures": [
+      "Wostok-Station core32",
+      "GISP2 team photo core37",
+      "2017-02-19 13-14-45 water provisioning at vostok base IMG 3103",
+      "2017-02-19 13-13-58 water provisioning at vostok base IMG 3098",
+      "2017-02-19 13-14-39 water provisioning at vostok base IMG 3102",
+      "2017-02-19 13-13-24 water provisioning at vostok base IMG 3096",
+      "428-GX-K-35382 (24328070296)",
+      "428-GX-K-102671 (23727431743)",
+      "Russian station Vostok",
+      "428-GX-K-43003 (23726080114)",
+      "Europa - Perijove 45 (cropped)",
+      "428-GX-K-102549 (24246019512)",
+      "428-GX-K-102503 (24058682070)",
+      "428-GX-K-43408 (23986463179)",
+      "2017-08-02 08-44-31 water provisioning at vostok base IMG 3374",
+      "Vostok Station 2024",
+      "Lake Vostok NASA",
+      "Jupiter OPAL 2024",
+      "Balloons on Ice: Launch # 2 takes flight in Antarctica",
+      "Antarctica Melts Under Its Hottest Days on Record"
+    ],
+    "shots": [
+      [
+        {
+          "scene": "pic_depth",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p15.jpg",
+            "credit": "Akulovz, CC BY 4.0, Wikimedia Commons",
+            "tone": [
+              0.243,
+              0.435,
+              0.769
+            ],
+            "mood": "snow",
+            "hook": true
+          }
+        },
+        {
+          "scene": "pic_tiles",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p06.jpg",
+            "credit": "Akulovz, CC BY 4.0, Wikimedia Commons",
+            "tone": [
+              0.243,
+              0.435,
+              0.769
+            ],
+            "mood": "snow"
+          }
+        },
+        {
+          "scene": "pic_hall",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p10.jpg",
+            "credit": "National Museum of the U.S. Navy, public domain, Wikimedia Commons",
+            "tone": [
+              0.243,
+              0.435,
+              0.769
+            ],
+            "mood": "snow",
+            "more": [
+              "look/p09.jpg",
+              "look/p17.jpg",
+              "look/p01.jpg",
+              "look/p02.jpg"
+            ]
+          }
+        },
+        {
+          "scene": "pic_depth",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p12.jpg",
+            "credit": "National Museum of the U.S. Navy, public domain, Wikimedia Commons",
+            "tone": [
+              0.243,
+              0.435,
+              0.769
+            ],
+            "mood": "snow"
+          }
+        },
+        {
+          "scene": "pic_tiles",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p13.jpg",
+            "credit": "National Museum of the U.S. Navy, public domain, Wikimedia Commons",
+            "tone": [
+              0.243,
+              0.435,
+              0.769
+            ],
+            "mood": "snow"
+          }
+        }
+      ],
+      [
+        {
+          "scene": "pic_depth",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p01.jpg",
+            "credit": "Todd Sowers, Lamont-Doherty Earth Observatory, public domain, Wikimedia Commons",
+            "tone": [
+              0.243,
+              0.435,
+              0.769
+            ],
+            "mood": "snow"
+          }
+        },
+        {
+          "scene": "terrain",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "file": "look/ground120.npz",
+            "land": "ice",
+            "label": "Lake Vostok",
+            "credit": "Terrain Tiles (Mapzen, SRTM, GMTED2010, ETOPO1)",
+            "plume": false,
+            "sky": "dawn",
+            "rings": false,
+            "accent": [
+              0.30392156862745096,
+              0.5441176470588236,
+              0.9607843137254902
+            ]
+          }
+        },
+        {
+          "scene": "pic_hall",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p07.jpg",
+            "credit": "National Museum of the U.S. Navy, public domain, Wikimedia Commons",
+            "tone": [
+              0.243,
+              0.435,
+              0.769
+            ],
+            "mood": "snow",
+            "more": [
+              "look/p09.jpg",
+              "look/p01.jpg",
+              "look/p14.jpg",
+              "look/p17.jpg"
+            ]
+          }
+        },
+        {
+          "scene": "map3d",
+          "cam": 0,
+          "weight": 1.5,
+          "params": {
+            "center": [
+              -60,
+              100
+            ],
+            "span": 60,
+            "highlight": [
+              "Antarctica"
+            ],
+            "markers": [
+              {
+                "label": "Lake Vostok",
+                "lat": -77.5,
+                "lon": 106,
+                "main": true
+              }
+            ]
+          }
+        },
+        {
+          "scene": "pic_tiles",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p17.jpg",
+            "credit": "NASA/Goddard Space Flight Center Scientific, public domain, Wikimedia Commons",
+            "tone": [
+              0.243,
+              0.435,
+              0.769
+            ],
+            "mood": "snow"
+          }
+        }
+      ],
+      [
+        {
+          "scene": "pic_depth",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p19.jpg",
+            "credit": "NASA Goddard Photo and Video, CC BY 2.0, flickr",
+            "tone": [
+              0.243,
+              0.435,
+              0.769
+            ],
+            "mood": "snow"
+          }
+        },
+        {
+          "scene": "radio_dishes",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {}
+        },
+        {
+          "scene": "pic_depth",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p03d.jpg",
+            "credit": "Akulovz, CC BY 4.0, Wikimedia Commons",
+            "tone": [
+              0.243,
+              0.435,
+              0.769
+            ],
+            "mood": "snow"
+          }
+        },
+        {
+          "scene": "pic_depth",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p04d.jpg",
+            "credit": "Akulovz, CC BY 4.0, Wikimedia Commons",
+            "tone": [
+              0.243,
+              0.435,
+              0.769
+            ],
+            "mood": "snow"
+          }
+        },
+        {
+          "scene": "pic_depth",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p05d.jpg",
+            "credit": "Akulovz, CC BY 4.0, Wikimedia Commons",
+            "tone": [
+              0.243,
+              0.435,
+              0.769
+            ],
+            "mood": "snow"
+          }
+        }
+      ],
+      [
+        {
+          "scene": "pic_depth",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p17d.jpg",
+            "credit": "NASA/Goddard Space Flight Center Scientific, public domain, Wikimedia Commons",
+            "tone": [
+              0.243,
+              0.435,
+              0.769
+            ],
+            "mood": "snow"
+          }
+        },
+        {
+          "scene": "bars",
+          "cam": 0,
+          "weight": 1.5,
+          "params": {
+            "title": "Lake Vostok in numbers",
+            "values": [
+              4000,
+              900
+            ],
+            "labels": [
+              "Ice above",
+              "Deepest water"
+            ],
+            "unit": "m"
+          }
+        },
+        {
+          "scene": "pic_depth",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p06d.jpg",
+            "credit": "Akulovz, CC BY 4.0, Wikimedia Commons",
+            "tone": [
+              0.243,
+              0.435,
+              0.769
+            ],
+            "mood": "snow"
+          }
+        },
+        {
+          "scene": "planet",
+          "cam": 0,
+          "weight": 0.8,
+          "params": {
+            "color": [
+              0.45,
+              0.62,
+              0.78
+            ]
+          }
+        },
+        {
+          "scene": "pic_depth",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p12d.jpg",
+            "credit": "National Museum of the U.S. Navy, public domain, Wikimedia Commons",
+            "tone": [
+              0.243,
+              0.435,
+              0.769
+            ],
+            "mood": "snow"
+          }
+        }
+      ],
+      [
+        {
+          "scene": "pic_depth",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p02.jpg",
+            "credit": "Todd Sowers, LDEO, Columbia University,, public domain, Wikimedia Commons",
+            "tone": [
+              0.243,
+              0.435,
+              0.769
+            ],
+            "mood": "snow"
+          }
+        },
+        {
+          "scene": "terrain",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "file": "look/ground120.npz",
+            "land": "ice",
+            "label": "Lake Vostok",
+            "credit": "Terrain Tiles (Mapzen, SRTM, GMTED2010, ETOPO1)",
+            "plume": false,
+            "sky": "day",
+            "rings": false,
+            "accent": [
+              0.30392156862745096,
+              0.5441176470588236,
+              0.9607843137254902
+            ]
+          }
+        },
+        {
+          "scene": "pic_hall",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p08.jpg",
+            "credit": "National Museum of the U.S. Navy, public domain, Wikimedia Commons",
+            "tone": [
+              0.243,
+              0.435,
+              0.769
+            ],
+            "mood": "snow",
+            "more": [
+              "look/p09.jpg",
+              "look/p02.jpg",
+              "look/p03.jpg",
+              "look/p04.jpg"
+            ]
+          }
+        },
+        {
+          "scene": "timeline",
+          "cam": 0,
+          "weight": 1.5,
+          "params": {
+            "events": [
+              {
+                "when": "1970s",
+                "label": "Radar finds a clue"
+              },
+              {
+                "when": "1996",
+                "label": "Lake announced"
+              },
+              {
+                "when": "2012",
+                "label": "Drill reaches water"
+              },
+              {
+                "when": "2017",
+                "label": "Samples doubted"
+              }
+            ]
+          }
+        },
+        {
+          "scene": "pic_tiles",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p20.jpg",
+            "credit": "NASA Goddard Photo and Video, CC BY 2.0, flickr",
+            "tone": [
+              0.243,
+              0.435,
+              0.769
+            ],
+            "mood": "snow"
+          }
+        }
+      ],
+      [
+        {
+          "scene": "pic_depth",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p14.jpg",
+            "credit": "National Museum of the U.S. Navy, public domain, Wikimedia Commons",
+            "tone": [
+              0.243,
+              0.435,
+              0.769
+            ],
+            "mood": "snow"
+          }
+        },
+        {
+          "scene": "pic_depth",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p13d.jpg",
+            "credit": "National Museum of the U.S. Navy, public domain, Wikimedia Commons",
+            "tone": [
+              0.243,
+              0.435,
+              0.769
+            ],
+            "mood": "snow"
+          }
+        },
+        {
+          "scene": "pic_depth",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p08d.jpg",
+            "credit": "National Museum of the U.S. Navy, public domain, Wikimedia Commons",
+            "tone": [
+              0.243,
+              0.435,
+              0.769
+            ],
+            "mood": "snow"
+          }
+        }
+      ],
+      [
+        {
+          "scene": "pic_depth",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p11.jpg",
+            "credit": "NASA/JPL-Caltech/SwRI/MSSS/Kevin M. Gill, CC BY 2.0, Wikimedia Commons",
+            "tone": [
+              0.243,
+              0.435,
+              0.769
+            ],
+            "mood": "snow"
+          }
+        },
+        {
+          "scene": "pic_hall",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p18.jpg",
+            "credit": "NASA/STSCI (S.T.A.R.S, public domain, Wikimedia Commons",
+            "tone": [
+              0.243,
+              0.435,
+              0.769
+            ],
+            "mood": "snow",
+            "more": [
+              "look/p01.jpg",
+              "look/p03.jpg",
+              "look/p04.jpg",
+              "look/p05.jpg"
+            ]
+          }
+        },
+        {
+          "scene": "pic_depth",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p03.jpg",
+            "credit": "Akulovz, CC BY 4.0, Wikimedia Commons",
+            "tone": [
+              0.243,
+              0.435,
+              0.769
+            ],
+            "mood": "snow"
+          }
+        },
+        {
+          "scene": "pic_tiles",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p04.jpg",
+            "credit": "Akulovz, CC BY 4.0, Wikimedia Commons",
+            "tone": [
+              0.243,
+              0.435,
+              0.769
+            ],
+            "mood": "snow"
+          }
+        },
+        {
+          "scene": "pic_depth",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p05.jpg",
+            "credit": "Akulovz, CC BY 4.0, Wikimedia Commons",
+            "tone": [
+              0.243,
+              0.435,
+              0.769
+            ],
+            "mood": "snow"
+          }
+        }
+      ],
+      [
+        {
+          "scene": "pic_depth",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p09.jpg",
+            "credit": "NSF/Josh Landis, employee 1999-2001, public domain, Wikimedia Commons",
+            "tone": [
+              0.243,
+              0.435,
+              0.769
+            ],
+            "mood": "snow",
+            "hook": true
+          }
+        },
+        {
+          "scene": "terrain",
+          "cam": 3,
+          "weight": 1.0,
+          "params": {
+            "file": "look/ground120.npz",
+            "land": "ice",
+            "label": "Lake Vostok",
+            "credit": "Terrain Tiles (Mapzen, SRTM, GMTED2010, ETOPO1)",
+            "plume": false,
+            "sky": "dusk",
+            "rings": false,
+            "accent": [
+              0.30392156862745096,
+              0.5441176470588236,
+              0.9607843137254902
+            ]
+          }
+        },
+        {
+          "scene": "pic_hall",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p16.jpg",
+            "credit": "Arctic and Antarctic Research Institute, CC BY 4.0, Wikimedia Commons",
+            "tone": [
+              0.243,
+              0.435,
+              0.769
+            ],
+            "mood": "snow",
+            "more": [
+              "look/p17.jpg",
+              "look/p07.jpg",
+              "look/p03.jpg",
+              "look/p04.jpg"
+            ]
+          }
+        },
+        {
+          "scene": "radio_dishes",
+          "cam": 0,
+          "weight": 0.8,
+          "params": {}
+        },
+        {
+          "scene": "pic_depth",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p07.jpg",
+            "credit": "National Museum of the U.S. Navy, public domain, Wikimedia Commons",
+            "tone": [
+              0.243,
+              0.435,
+              0.769
+            ],
+            "mood": "snow"
+          }
+        }
+      ],
+      [
+        {
+          "scene": "pic_depth",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p16.jpg",
+            "credit": "Arctic and Antarctic Research Institute, CC BY 4.0, Wikimedia Commons",
+            "tone": [
+              0.243,
+              0.435,
+              0.769
+            ],
+            "mood": "snow",
+            "hook": true
+          }
+        },
+        {
+          "scene": "terrain",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "file": "look/ground120.npz",
+            "land": "ice",
+            "label": "",
+            "credit": "Terrain Tiles (Mapzen, SRTM, GMTED2010, ETOPO1)",
+            "plume": false,
+            "sky": "dawn",
+            "rings": false,
+            "accent": [
+              0.30392156862745096,
+              0.5441176470588236,
+              0.9607843137254902
+            ]
+          }
+        },
+        {
+          "scene": "pic_tiles",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p11.jpg",
+            "credit": "NASA/JPL-Caltech/SwRI/MSSS/Kevin M. Gill, CC BY 2.0, Wikimedia Commons",
+            "tone": [
+              0.243,
+              0.435,
+              0.769
+            ],
+            "mood": "snow"
+          }
+        },
+        {
+          "scene": "planet",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "color": [
+              0.72,
+              0.66,
+              0.56
+            ]
+          }
+        },
+        {
+          "scene": "pic_hall",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p01.jpg",
+            "credit": "Todd Sowers, Lamont-Doherty Earth Observatory, public domain, Wikimedia Commons",
+            "tone": [
+              0.243,
+              0.435,
+              0.769
+            ],
+            "mood": "snow",
+            "more": [
+              "look/p17.jpg",
+              "look/p03.jpg",
+              "look/p04.jpg",
+              "look/p05.jpg"
+            ]
+          }
+        }
+      ]
+    ]
   }
 ]
