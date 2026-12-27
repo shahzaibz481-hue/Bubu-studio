@@ -1226,11 +1226,11 @@
     "platform": "youtube",
     "mode": "main",
     "route": "vidiq",
-    "status": "pending",
+    "status": "withdrawn",
     "publish_at": "2026-12-27T18:00:00+05:00",
     "tries": 0,
     "url": "",
-    "error": "",
+    "error": "Zaib asked for a better voice first. Waiting for a new approval.",
     "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/main.mp4",
     "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/main.jpg",
     "duration_seconds": 231.75,
@@ -1262,7 +1262,14 @@
     "approved_at": "2026-12-27T03:36:21.273771+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-27T03:36:44.157788+00:00",
-    "updated_at": "2026-12-27T03:36:44.157791+00:00"
+    "updated_at": "2026-12-27T04:12:37.531136+00:00",
+    "history": [
+      {
+        "at": "2026-12-27T04:12:37.531450+00:00",
+        "status": "withdrawn",
+        "error": "Zaib asked for a better voice first. Waiting for a new approval."
+      }
+    ]
   },
   {
     "key": "doc2-20261226-hidden-world-f2467d59|facebook",
@@ -1270,11 +1277,11 @@
     "platform": "facebook",
     "mode": "main",
     "route": "api",
-    "status": "scheduled",
+    "status": "cancel",
     "publish_at": "2026-12-27T13:00:00+05:00",
     "tries": 1,
     "url": "https://facebook.com/1495019852123724",
-    "error": "",
+    "error": "Zaib asked for a better voice first. Waiting for a new approval.",
     "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/main.mp4",
     "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/main.jpg",
     "duration_seconds": 231.75,
@@ -1284,7 +1291,7 @@
     "approved_at": "2026-12-27T03:36:21.273771+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-27T03:36:44.157812+00:00",
-    "updated_at": "2026-12-27T03:36:58.883715+00:00",
+    "updated_at": "2026-12-27T04:12:37.536558+00:00",
     "history": [
       {
         "at": "2026-12-27T03:36:45.756198+00:00",
@@ -1295,6 +1302,11 @@
         "status": "scheduled",
         "url": "https://facebook.com/1495019852123724",
         "error": ""
+      },
+      {
+        "at": "2026-12-27T04:12:37.536583+00:00",
+        "status": "cancel",
+        "error": "Zaib asked for a better voice first. Waiting for a new approval."
       }
     ]
   },
@@ -1304,11 +1316,11 @@
     "platform": "tiktok",
     "mode": "clip",
     "route": "vidiq",
-    "status": "pending",
+    "status": "withdrawn",
     "publish_at": "2026-12-27T12:00:00+05:00",
     "tries": 0,
     "url": "",
-    "error": "",
+    "error": "Zaib asked for a better voice first. Waiting for a new approval.",
     "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/part-01.mp4",
     "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/part-01.jpg",
     "duration_seconds": 41.54,
@@ -1318,7 +1330,14 @@
     "approved_at": "2026-12-27T03:36:21.305102+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-27T03:36:44.157842+00:00",
-    "updated_at": "2026-12-27T03:36:44.157843+00:00"
+    "updated_at": "2026-12-27T04:12:37.540114+00:00",
+    "history": [
+      {
+        "at": "2026-12-27T04:12:37.540133+00:00",
+        "status": "withdrawn",
+        "error": "Zaib asked for a better voice first. Waiting for a new approval."
+      }
+    ]
   },
   {
     "key": "doc2-20261226-hidden-world-f2467d59-part-01|instagram",
@@ -1326,11 +1345,11 @@
     "platform": "instagram",
     "mode": "clip",
     "route": "vidiq",
-    "status": "pending",
+    "status": "withdrawn",
     "publish_at": "2026-12-27T12:15:00+05:00",
     "tries": 0,
     "url": "",
-    "error": "",
+    "error": "Zaib asked for a better voice first. Waiting for a new approval.",
     "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/part-01.mp4",
     "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/part-01.jpg",
     "duration_seconds": 41.54,
@@ -1340,7 +1359,14 @@
     "approved_at": "2026-12-27T03:36:21.305102+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-27T03:36:44.157859+00:00",
-    "updated_at": "2026-12-27T03:36:44.157860+00:00"
+    "updated_at": "2026-12-27T04:12:37.543485+00:00",
+    "history": [
+      {
+        "at": "2026-12-27T04:12:37.543506+00:00",
+        "status": "withdrawn",
+        "error": "Zaib asked for a better voice first. Waiting for a new approval."
+      }
+    ]
   },
   {
     "key": "doc2-20261226-hidden-world-f2467d59-part-02|tiktok",
@@ -1348,11 +1374,11 @@
     "platform": "tiktok",
     "mode": "clip",
     "route": "vidiq",
-    "status": "pending",
+    "status": "withdrawn",
     "publish_at": "2026-12-27T13:30:00+05:00",
     "tries": 0,
     "url": "",
-    "error": "",
+    "error": "Zaib asked for a better voice first. Waiting for a new approval.",
     "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/part-02.mp4",
     "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/part-02.jpg",
     "duration_seconds": 38.46,
@@ -1362,7 +1388,14 @@
     "approved_at": "2026-12-27T03:36:21.314074+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-27T03:36:44.157884+00:00",
-    "updated_at": "2026-12-27T03:36:44.157885+00:00"
+    "updated_at": "2026-12-27T04:12:37.546596+00:00",
+    "history": [
+      {
+        "at": "2026-12-27T04:12:37.546613+00:00",
+        "status": "withdrawn",
+        "error": "Zaib asked for a better voice first. Waiting for a new approval."
+      }
+    ]
   },
   {
     "key": "doc2-20261226-hidden-world-f2467d59-part-02|instagram",
@@ -1370,11 +1403,11 @@
     "platform": "instagram",
     "mode": "clip",
     "route": "vidiq",
-    "status": "pending",
+    "status": "withdrawn",
     "publish_at": "2026-12-27T13:45:00+05:00",
     "tries": 0,
     "url": "",
-    "error": "",
+    "error": "Zaib asked for a better voice first. Waiting for a new approval.",
     "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/part-02.mp4",
     "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/part-02.jpg",
     "duration_seconds": 38.46,
@@ -1384,7 +1417,14 @@
     "approved_at": "2026-12-27T03:36:21.314074+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-27T03:36:44.157903+00:00",
-    "updated_at": "2026-12-27T03:36:44.157904+00:00"
+    "updated_at": "2026-12-27T04:12:37.549803+00:00",
+    "history": [
+      {
+        "at": "2026-12-27T04:12:37.549820+00:00",
+        "status": "withdrawn",
+        "error": "Zaib asked for a better voice first. Waiting for a new approval."
+      }
+    ]
   },
   {
     "key": "doc2-20261226-hidden-world-f2467d59-part-03|tiktok",
@@ -1392,11 +1432,11 @@
     "platform": "tiktok",
     "mode": "clip",
     "route": "vidiq",
-    "status": "pending",
+    "status": "withdrawn",
     "publish_at": "2026-12-27T15:00:00+05:00",
     "tries": 0,
     "url": "",
-    "error": "",
+    "error": "Zaib asked for a better voice first. Waiting for a new approval.",
     "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/part-03.mp4",
     "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/part-03.jpg",
     "duration_seconds": 39.92,
@@ -1406,7 +1446,14 @@
     "approved_at": "2026-12-27T03:36:21.322354+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-27T03:36:44.157930+00:00",
-    "updated_at": "2026-12-27T03:36:44.157931+00:00"
+    "updated_at": "2026-12-27T04:12:37.553007+00:00",
+    "history": [
+      {
+        "at": "2026-12-27T04:12:37.553026+00:00",
+        "status": "withdrawn",
+        "error": "Zaib asked for a better voice first. Waiting for a new approval."
+      }
+    ]
   },
   {
     "key": "doc2-20261226-hidden-world-f2467d59-part-03|instagram",
@@ -1414,11 +1461,11 @@
     "platform": "instagram",
     "mode": "clip",
     "route": "vidiq",
-    "status": "pending",
+    "status": "withdrawn",
     "publish_at": "2026-12-27T15:15:00+05:00",
     "tries": 0,
     "url": "",
-    "error": "",
+    "error": "Zaib asked for a better voice first. Waiting for a new approval.",
     "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/part-03.mp4",
     "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/part-03.jpg",
     "duration_seconds": 39.92,
@@ -1428,7 +1475,14 @@
     "approved_at": "2026-12-27T03:36:21.322354+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-27T03:36:44.157952+00:00",
-    "updated_at": "2026-12-27T03:36:44.157955+00:00"
+    "updated_at": "2026-12-27T04:12:37.556376+00:00",
+    "history": [
+      {
+        "at": "2026-12-27T04:12:37.556394+00:00",
+        "status": "withdrawn",
+        "error": "Zaib asked for a better voice first. Waiting for a new approval."
+      }
+    ]
   },
   {
     "key": "doc2-20261226-hidden-world-f2467d59-part-04|tiktok",
@@ -1436,11 +1490,11 @@
     "platform": "tiktok",
     "mode": "clip",
     "route": "vidiq",
-    "status": "pending",
+    "status": "withdrawn",
     "publish_at": "2026-12-27T16:30:00+05:00",
     "tries": 0,
     "url": "",
-    "error": "",
+    "error": "Zaib asked for a better voice first. Waiting for a new approval.",
     "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/part-04.mp4",
     "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/part-04.jpg",
     "duration_seconds": 33.46,
@@ -1450,7 +1504,14 @@
     "approved_at": "2026-12-27T03:36:21.330503+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-27T03:36:44.157985+00:00",
-    "updated_at": "2026-12-27T03:36:44.157986+00:00"
+    "updated_at": "2026-12-27T04:12:37.559752+00:00",
+    "history": [
+      {
+        "at": "2026-12-27T04:12:37.559770+00:00",
+        "status": "withdrawn",
+        "error": "Zaib asked for a better voice first. Waiting for a new approval."
+      }
+    ]
   },
   {
     "key": "doc2-20261226-hidden-world-f2467d59-part-04|instagram",
@@ -1458,11 +1519,11 @@
     "platform": "instagram",
     "mode": "clip",
     "route": "vidiq",
-    "status": "pending",
+    "status": "withdrawn",
     "publish_at": "2026-12-27T16:45:00+05:00",
     "tries": 0,
     "url": "",
-    "error": "",
+    "error": "Zaib asked for a better voice first. Waiting for a new approval.",
     "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/part-04.mp4",
     "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/part-04.jpg",
     "duration_seconds": 33.46,
@@ -1472,7 +1533,14 @@
     "approved_at": "2026-12-27T03:36:21.330503+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-27T03:36:44.158013+00:00",
-    "updated_at": "2026-12-27T03:36:44.158014+00:00"
+    "updated_at": "2026-12-27T04:12:37.563530+00:00",
+    "history": [
+      {
+        "at": "2026-12-27T04:12:37.563548+00:00",
+        "status": "withdrawn",
+        "error": "Zaib asked for a better voice first. Waiting for a new approval."
+      }
+    ]
   },
   {
     "key": "doc2-20261226-hidden-world-f2467d59-part-05|tiktok",
@@ -1480,11 +1548,11 @@
     "platform": "tiktok",
     "mode": "clip",
     "route": "vidiq",
-    "status": "pending",
+    "status": "withdrawn",
     "publish_at": "2026-12-27T18:00:00+05:00",
     "tries": 0,
     "url": "",
-    "error": "",
+    "error": "Zaib asked for a better voice first. Waiting for a new approval.",
     "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/part-05.mp4",
     "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/part-05.jpg",
     "duration_seconds": 40.75,
@@ -1494,7 +1562,14 @@
     "approved_at": "2026-12-27T03:36:21.338740+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-27T03:36:44.158046+00:00",
-    "updated_at": "2026-12-27T03:36:44.158047+00:00"
+    "updated_at": "2026-12-27T04:12:37.567954+00:00",
+    "history": [
+      {
+        "at": "2026-12-27T04:12:37.567981+00:00",
+        "status": "withdrawn",
+        "error": "Zaib asked for a better voice first. Waiting for a new approval."
+      }
+    ]
   },
   {
     "key": "doc2-20261226-hidden-world-f2467d59-part-05|instagram",
@@ -1502,11 +1577,11 @@
     "platform": "instagram",
     "mode": "clip",
     "route": "vidiq",
-    "status": "pending",
+    "status": "withdrawn",
     "publish_at": "2026-12-27T18:15:00+05:00",
     "tries": 0,
     "url": "",
-    "error": "",
+    "error": "Zaib asked for a better voice first. Waiting for a new approval.",
     "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/part-05.mp4",
     "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/part-05.jpg",
     "duration_seconds": 40.75,
@@ -1516,7 +1591,14 @@
     "approved_at": "2026-12-27T03:36:21.338740+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-27T03:36:44.158076+00:00",
-    "updated_at": "2026-12-27T03:36:44.158077+00:00"
+    "updated_at": "2026-12-27T04:12:37.573184+00:00",
+    "history": [
+      {
+        "at": "2026-12-27T04:12:37.573203+00:00",
+        "status": "withdrawn",
+        "error": "Zaib asked for a better voice first. Waiting for a new approval."
+      }
+    ]
   },
   {
     "key": "doc2-20261226-hidden-world-f2467d59-part-06|tiktok",
@@ -1524,11 +1606,11 @@
     "platform": "tiktok",
     "mode": "clip",
     "route": "vidiq",
-    "status": "pending",
+    "status": "withdrawn",
     "publish_at": "2026-12-27T19:30:00+05:00",
     "tries": 0,
     "url": "",
-    "error": "",
+    "error": "Zaib asked for a better voice first. Waiting for a new approval.",
     "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/part-06.mp4",
     "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/part-06.jpg",
     "duration_seconds": 37.62,
@@ -1538,7 +1620,14 @@
     "approved_at": "2026-12-27T03:36:21.347498+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-27T03:36:44.158116+00:00",
-    "updated_at": "2026-12-27T03:36:44.158117+00:00"
+    "updated_at": "2026-12-27T04:12:37.577198+00:00",
+    "history": [
+      {
+        "at": "2026-12-27T04:12:37.577217+00:00",
+        "status": "withdrawn",
+        "error": "Zaib asked for a better voice first. Waiting for a new approval."
+      }
+    ]
   },
   {
     "key": "doc2-20261226-hidden-world-f2467d59-part-06|instagram",
@@ -1546,11 +1635,11 @@
     "platform": "instagram",
     "mode": "clip",
     "route": "vidiq",
-    "status": "pending",
+    "status": "withdrawn",
     "publish_at": "2026-12-27T19:45:00+05:00",
     "tries": 0,
     "url": "",
-    "error": "",
+    "error": "Zaib asked for a better voice first. Waiting for a new approval.",
     "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/part-06.mp4",
     "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/part-06.jpg",
     "duration_seconds": 37.62,
@@ -1560,7 +1649,14 @@
     "approved_at": "2026-12-27T03:36:21.347498+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-27T03:36:44.158146+00:00",
-    "updated_at": "2026-12-27T03:36:44.158147+00:00"
+    "updated_at": "2026-12-27T04:12:37.581494+00:00",
+    "history": [
+      {
+        "at": "2026-12-27T04:12:37.581519+00:00",
+        "status": "withdrawn",
+        "error": "Zaib asked for a better voice first. Waiting for a new approval."
+      }
+    ]
   },
   {
     "key": "doc2-20261226-hidden-world-f2467d59-short-01|youtube",
@@ -1568,11 +1664,11 @@
     "platform": "youtube",
     "mode": "short",
     "route": "vidiq",
-    "status": "pending",
+    "status": "withdrawn",
     "publish_at": "2026-12-27T20:30:00+05:00",
     "tries": 0,
     "url": "",
-    "error": "",
+    "error": "Zaib asked for a better voice first. Waiting for a new approval.",
     "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/short-01.mp4",
     "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/short-01.jpg",
     "duration_seconds": 37.17,
@@ -1604,7 +1700,14 @@
     "approved_at": "2026-12-27T03:36:21.283804+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-27T03:36:44.158181+00:00",
-    "updated_at": "2026-12-27T03:36:44.158183+00:00"
+    "updated_at": "2026-12-27T04:12:37.585979+00:00",
+    "history": [
+      {
+        "at": "2026-12-27T04:12:37.585998+00:00",
+        "status": "withdrawn",
+        "error": "Zaib asked for a better voice first. Waiting for a new approval."
+      }
+    ]
   },
   {
     "key": "doc2-20261226-hidden-world-f2467d59-short-01|tiktok",
@@ -1612,11 +1715,11 @@
     "platform": "tiktok",
     "mode": "short",
     "route": "vidiq",
-    "status": "pending",
+    "status": "withdrawn",
     "publish_at": "2026-12-27T21:00:00+05:00",
     "tries": 0,
     "url": "",
-    "error": "",
+    "error": "Zaib asked for a better voice first. Waiting for a new approval.",
     "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/short-01.mp4",
     "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/short-01.jpg",
     "duration_seconds": 37.17,
@@ -1626,7 +1729,14 @@
     "approved_at": "2026-12-27T03:36:21.283804+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-27T03:36:44.158214+00:00",
-    "updated_at": "2026-12-27T03:36:44.158216+00:00"
+    "updated_at": "2026-12-27T04:12:37.590543+00:00",
+    "history": [
+      {
+        "at": "2026-12-27T04:12:37.590562+00:00",
+        "status": "withdrawn",
+        "error": "Zaib asked for a better voice first. Waiting for a new approval."
+      }
+    ]
   },
   {
     "key": "doc2-20261226-hidden-world-f2467d59-short-01|instagram",
@@ -1634,11 +1744,11 @@
     "platform": "instagram",
     "mode": "short",
     "route": "vidiq",
-    "status": "pending",
+    "status": "withdrawn",
     "publish_at": "2026-12-27T21:15:00+05:00",
     "tries": 0,
     "url": "",
-    "error": "",
+    "error": "Zaib asked for a better voice first. Waiting for a new approval.",
     "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/short-01.mp4",
     "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/short-01.jpg",
     "duration_seconds": 37.17,
@@ -1648,7 +1758,14 @@
     "approved_at": "2026-12-27T03:36:21.283804+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-27T03:36:44.158247+00:00",
-    "updated_at": "2026-12-27T03:36:44.158248+00:00"
+    "updated_at": "2026-12-27T04:12:37.595943+00:00",
+    "history": [
+      {
+        "at": "2026-12-27T04:12:37.595968+00:00",
+        "status": "withdrawn",
+        "error": "Zaib asked for a better voice first. Waiting for a new approval."
+      }
+    ]
   },
   {
     "key": "doc2-20261226-hidden-world-f2467d59-short-01|facebook",
@@ -1656,11 +1773,11 @@
     "platform": "facebook",
     "mode": "short",
     "route": "api",
-    "status": "scheduled",
+    "status": "cancel",
     "publish_at": "2026-12-27T19:00:00+05:00",
     "tries": 1,
     "url": "https://facebook.com/1392050176283124",
-    "error": "",
+    "error": "Zaib asked for a better voice first. Waiting for a new approval.",
     "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/short-01.mp4",
     "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/short-01.jpg",
     "duration_seconds": 37.17,
@@ -1670,7 +1787,7 @@
     "approved_at": "2026-12-27T03:36:21.283804+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-27T03:36:44.158263+00:00",
-    "updated_at": "2026-12-27T03:37:13.969813+00:00",
+    "updated_at": "2026-12-27T04:12:37.602168+00:00",
     "history": [
       {
         "at": "2026-12-27T03:37:00.348349+00:00",
@@ -1681,6 +1798,11 @@
         "status": "scheduled",
         "url": "https://facebook.com/1392050176283124",
         "error": ""
+      },
+      {
+        "at": "2026-12-27T04:12:37.602191+00:00",
+        "status": "cancel",
+        "error": "Zaib asked for a better voice first. Waiting for a new approval."
       }
     ]
   },
@@ -1690,11 +1812,11 @@
     "platform": "youtube",
     "mode": "short",
     "route": "vidiq",
-    "status": "pending",
+    "status": "withdrawn",
     "publish_at": "2026-12-27T22:00:00+05:00",
     "tries": 0,
     "url": "",
-    "error": "",
+    "error": "Zaib asked for a better voice first. Waiting for a new approval.",
     "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/short-02.mp4",
     "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/short-02.jpg",
     "duration_seconds": 38.58,
@@ -1726,7 +1848,14 @@
     "approved_at": "2026-12-27T03:36:21.296103+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-27T03:36:44.158299+00:00",
-    "updated_at": "2026-12-27T03:36:44.158300+00:00"
+    "updated_at": "2026-12-27T04:12:37.606788+00:00",
+    "history": [
+      {
+        "at": "2026-12-27T04:12:37.606814+00:00",
+        "status": "withdrawn",
+        "error": "Zaib asked for a better voice first. Waiting for a new approval."
+      }
+    ]
   },
   {
     "key": "doc2-20261226-hidden-world-f2467d59-short-02|tiktok",
@@ -1734,11 +1863,11 @@
     "platform": "tiktok",
     "mode": "short",
     "route": "vidiq",
-    "status": "pending",
+    "status": "withdrawn",
     "publish_at": "2026-12-27T22:30:00+05:00",
     "tries": 0,
     "url": "",
-    "error": "",
+    "error": "Zaib asked for a better voice first. Waiting for a new approval.",
     "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/short-02.mp4",
     "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/short-02.jpg",
     "duration_seconds": 38.58,
@@ -1748,7 +1877,14 @@
     "approved_at": "2026-12-27T03:36:21.296103+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-27T03:36:44.158336+00:00",
-    "updated_at": "2026-12-27T03:36:44.158337+00:00"
+    "updated_at": "2026-12-27T04:12:37.610708+00:00",
+    "history": [
+      {
+        "at": "2026-12-27T04:12:37.610726+00:00",
+        "status": "withdrawn",
+        "error": "Zaib asked for a better voice first. Waiting for a new approval."
+      }
+    ]
   },
   {
     "key": "doc2-20261226-hidden-world-f2467d59-short-02|instagram",
@@ -1756,11 +1892,11 @@
     "platform": "instagram",
     "mode": "short",
     "route": "vidiq",
-    "status": "pending",
+    "status": "withdrawn",
     "publish_at": "2026-12-27T22:45:00+05:00",
     "tries": 0,
     "url": "",
-    "error": "",
+    "error": "Zaib asked for a better voice first. Waiting for a new approval.",
     "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/short-02.mp4",
     "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/short-02.jpg",
     "duration_seconds": 38.58,
@@ -1770,7 +1906,14 @@
     "approved_at": "2026-12-27T03:36:21.296103+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-27T03:36:44.158372+00:00",
-    "updated_at": "2026-12-27T03:36:44.158373+00:00"
+    "updated_at": "2026-12-27T04:12:37.614709+00:00",
+    "history": [
+      {
+        "at": "2026-12-27T04:12:37.614730+00:00",
+        "status": "withdrawn",
+        "error": "Zaib asked for a better voice first. Waiting for a new approval."
+      }
+    ]
   },
   {
     "key": "doc2-20261226-hidden-world-f2467d59-short-02|facebook",
@@ -1778,11 +1921,11 @@
     "platform": "facebook",
     "mode": "short",
     "route": "api",
-    "status": "scheduled",
+    "status": "cancel",
     "publish_at": "2026-12-27T21:00:00+05:00",
     "tries": 1,
     "url": "https://facebook.com/1494005682895038",
-    "error": "",
+    "error": "Zaib asked for a better voice first. Waiting for a new approval.",
     "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/short-02.mp4",
     "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/short-02.jpg",
     "duration_seconds": 38.58,
@@ -1792,7 +1935,7 @@
     "approved_at": "2026-12-27T03:36:21.296103+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-27T03:36:44.158393+00:00",
-    "updated_at": "2026-12-27T03:37:26.675425+00:00",
+    "updated_at": "2026-12-27T04:12:37.617862+00:00",
     "history": [
       {
         "at": "2026-12-27T03:37:15.638330+00:00",
@@ -1803,6 +1946,11 @@
         "status": "scheduled",
         "url": "https://facebook.com/1494005682895038",
         "error": ""
+      },
+      {
+        "at": "2026-12-27T04:12:37.617919+00:00",
+        "status": "cancel",
+        "error": "Zaib asked for a better voice first. Waiting for a new approval."
       }
     ]
   }
