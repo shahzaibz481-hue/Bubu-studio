@@ -7309,7 +7309,8 @@
         "readers": 38304,
         "languages": 57,
         "new": true,
-        "since": ""
+        "since": "",
+        "refused": "2026-12-27"
       },
       {
         "title": "All3Media",
@@ -7438,7 +7439,8 @@
         "about": "American stealth multirole fighter aircraft",
         "kind": "Aircraft manufacturers of the United States",
         "readers": 151240,
-        "languages": 73
+        "languages": 73,
+        "refused": "2026-12-27"
       },
       {
         "title": "John D. Rockefeller",
@@ -7491,7 +7493,8 @@
         "about": "American media and entertainment conglomerate",
         "kind": "Multinational companies headquartered in the United States",
         "readers": 108659,
-        "languages": 125
+        "languages": 125,
+        "refused": "2026-12-27"
       },
       {
         "title": "Enron",
@@ -7520,7 +7523,8 @@
         "about": "American multinational technology conglomerate",
         "kind": "Multinational companies headquartered in the United States",
         "readers": 94497,
-        "languages": 166
+        "languages": 166,
+        "refused": "2026-12-27"
       },
       {
         "title": "Walmart",
