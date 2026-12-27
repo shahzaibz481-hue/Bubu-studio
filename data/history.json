@@ -1082,5 +1082,49 @@
     "gen:broken:truck"
    ]
   }
+ },
+ {
+  "date": "2026-12-27",
+  "batch": "20261227",
+  "main": "munna-seaside-crown-770",
+  "shorts": [
+   "munna-please-train-783",
+   "munna-thanks-train-796",
+   "munna-tidy-car-871",
+   "munna-stuck-balloon-972",
+   "munna-healthy-banana-73",
+   "munna-share-xylophone-174"
+  ],
+  "formats": {
+   "main": "story",
+   "short1": "story",
+   "short2": "story",
+   "tiktok1": "story",
+   "tiktok2": "story",
+   "tiktok3": "story",
+   "tiktok4": "story"
+  },
+  "viral": {
+   "main": "Munna & Mama: seaside-adventure"
+  },
+  "status": "waiting",
+  "munna": {
+   "main": "gen:seaside:crown",
+   "shorts": [
+    "gen:please:train",
+    "gen:thanks:train"
+   ],
+   "from": "calendar",
+   "research_main": {
+    "was": "gen:lost_animal:kite:dog",
+    "weight": 1.4
+   },
+   "tiktok": [
+    "gen:tidy:car",
+    "gen:stuck:balloon",
+    "gen:healthy:banana",
+    "gen:share:xylophone"
+   ]
+  }
  }
 ]

@@ -1,7 +1,7 @@
 {
  "engine": "munna",
  "variety_mains": 76,
- "variety_shorts": 208,
+ "variety_shorts": 212,
  "cast": [
   {
    "emoji": "👧",
@@ -124,6 +124,19 @@
   }
  ],
  "recent": [
+  {
+   "date": "2026-12-27",
+   "status": "waiting",
+   "titles": [
+    "Samandar Aur Taaj 😂",
+    "Jadoo Ka Lafz: Rail Gaari 😢",
+    "Shukriya Bobo: Rail Gaari 🤗",
+    "Safai Ki Race: Gaari 🧹",
+    "Ped Pe Atka Gubbara 😱",
+    "Taqat Wala Kela 🥕",
+    "Pehle Main! Xylophone Ki Baari 🤝"
+   ]
+  },
   {
    "date": "2026-12-26",
    "status": "waiting",
@@ -292,21 +305,11 @@
     "Ghayab Cake! 😂",
     "Chalo Ginein Juice 🔢"
    ]
-  },
-  {
-   "date": "2026-12-13",
-   "status": "published",
-   "titles": [
-    "Bobo Ke Liye Surprise 💖",
-    "Bhooka Billi Ka Bachcha 🐶",
-    "Sorry Mishi! Taaj Toot Gaya 😢",
-    "Yo-Yo Kahan Gaya? 😱"
-   ]
   }
  ],
- "updated": "2026-12-26T03:40+00:00",
+ "updated": "2026-12-27T03:37+00:00",
  "today": {
-  "title": "Bari Daud: Gend Tak",
-  "why": "Mishi & Bobo: friendship-race"
+  "title": "Samandar Aur Taaj",
+  "why": "Mishi & Bobo: seaside-adventure"
  }
 }

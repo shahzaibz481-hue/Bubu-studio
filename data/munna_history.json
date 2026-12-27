@@ -892,5 +892,53 @@
   "story": "short:gen:broken:truck",
   "title": "Sorry Mishi! Truck Toot Gaya",
   "seed": 7400164
+ },
+ {
+  "date": "2026-12-27",
+  "story": "main:gen:seaside:crown",
+  "title": "Samandar Aur Taaj",
+  "seed": 7399770
+ },
+ {
+  "date": "2026-12-27",
+  "story": "main:gen:birthday:flower",
+  "title": "Bobo Ki Salgirah",
+  "seed": 7399770
+ },
+ {
+  "date": "2026-12-27",
+  "story": "short:gen:please:train",
+  "title": "Jadoo Ka Lafz!",
+  "seed": 7399783
+ },
+ {
+  "date": "2026-12-27",
+  "story": "short:gen:thanks:train",
+  "title": "Shukriya Bobo!",
+  "seed": 7399796
+ },
+ {
+  "date": "2026-12-27",
+  "story": "short:gen:tidy:car",
+  "title": "Safai Ki Race!",
+  "seed": 7399871
+ },
+ {
+  "date": "2026-12-27",
+  "story": "short:gen:stuck:balloon",
+  "title": "Ped Pe Atka Gubbara",
+  "seed": 7399972
+ },
+ {
+  "date": "2026-12-27",
+  "story": "short:gen:healthy:banana",
+  "title": "Taqat Wala Kela",
+  "seed": 7400073
+ },
+ {
+  "date": "2026-12-27",
+  "story": "short:gen:share:xylophone",
+  "title": "Pehle Main! Xylophone Ki Baari",
+  "seed": 7400174
  }
 ]
