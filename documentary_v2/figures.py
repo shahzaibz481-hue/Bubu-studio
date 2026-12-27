@@ -171,8 +171,10 @@ def events(plan: dict[str, Any]) -> list[str]:
             put(12, a, b, rf"\an7\move({zero - s / 2:.0f},{y + h / 2 - s / 2:.0f},{x - s / 2:.0f},{y + h / 2 - s / 2:.0f},0,800)\p1\bord5\shad0\1c{WHITE}{fade}", _box(s, s, s / 2))
             for label, at in ((f"−{high:,}°", cx - w / 2), ("0°", zero), (f"{high:,}°", cx + w / 2)):
                 if cold or at != zero or label == "0°": put(12, a, b, rf"\an8\pos({at:.0f},{y + h + 16 * k:.0f})\fs{38 * k:.0f}\bord4\1c{WHITE}{fade}", label)
-        else: drawing(11, a, b, cx - w / 2, y, w, 10 * k, colour, r=5 * k, more=rf"\fscx0\t(0,700,.5,\fscx100){fade}")
+        else:          # the line is the edge of a mirror: the finished number stands in it upside down
+            put(9, a + .8, b, rf"\an5\pos({cx:.0f},{2 * y + 10 * k - top:.0f})\frx180\fs{size:.0f}\1c{colour}\1a&H98&\3a&HD0&\4a&HFF&\blur4{fade}", shown(f))
+            drawing(11, a, b, cx - w / 2, y, w, 10 * k, colour, r=5 * k, more=rf"\fscx0\t(0,700,.5,\fscx100){fade}")
     return out
 
 
-STYLE = "Style: Fig,Poppins,120,&H00FFFFFF,&H00FFFFFF,&H00160C06,&H78000000,-1,0,0,0,100,100,0,0,1,7,4,5,20,20,20,1"
+STYLE = "Style: Fig,Poppins,120,&H00FFFFFF,&H00FFFFFF,&H00160C06,&H78000000,-1,0,0,0,100,100,0,0,1,7,11,5,20,20,20,1"
