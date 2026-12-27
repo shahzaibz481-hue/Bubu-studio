@@ -109,6 +109,15 @@ class Posting(unittest.TestCase):
             with mock.patch.dict(sys.modules, {"requests": web, "bot.publish": mock.MagicMock()}), mock.patch("bot.publish", mock.MagicMock(), create=True), mock.patch.dict("os.environ", {"FB_PAGE_TOKEN": "x", "FB_PAGE_ID": "1"}): P.facebook_live([row, {**row, "publish_at": (NOW + timedelta(hours=1)).isoformat()}], NOW, saved.append)
             self.assertEqual(saved, want)
 
+    def test_facebook_gets_the_tall_film_and_no_outside_links(self):
+        self.change("doc-a", tall_video_url="https://github.com/x/facebook.mp4", seo={"facebook": {"title": "T", "caption": "Hook.\n\nSources\n- NOAA: The day: https://noaa.gov/a\n\n#Krakatoa"}}); item = next(i for i in json.loads((self.d / "review_queue.json").read_text()) if i["production_id"] == "doc-a")
+        self.assertEqual((P.file_for(item, "facebook"), P.file_for(item, "youtube")), ("https://github.com/x/facebook.mp4", item["video_url"])); self.assertEqual(P.file_for({**item, "mode": "short"}, "facebook"), item["video_url"])
+        self.assertEqual(P.text_for(item, "facebook")["text"], "Hook.\n\nSources\n- NOAA: The day\n\n#Krakatoa"); self.assertEqual(P.without_links("Full documentary: https://youtu.be/x\n\nHook."), "Hook.")
+
+    def test_tall_film_reads_the_subtitles_of_the_parts(self):
+        from documentary_v2.tall import cues_of
+        self.assertEqual(cues_of("WEBVTT\n\n00:00:00.700 --> 00:00:03.036\n27 August\n1883.\n\n00:01:03.500 --> 00:01:05.000\nIt is morning.\n"), [{"start": .7, "end": 3.036, "text": "27 August 1883."}, {"start": 63.5, "end": 65.0, "text": "It is morning."}])
+
 
 if __name__ == "__main__":
     unittest.main()

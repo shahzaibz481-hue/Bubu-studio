@@ -61,9 +61,20 @@ def next_slot(platform: str, taken: set[str], now: datetime, posts: list[dict[st
     raise RuntimeError(f"No free posting time for {platform}")
 
 
+def without_links(text: str) -> str:
+    """Facebook hardly spreads posts that lead away from it: the sources stay by name, their addresses are on YouTube."""
+    text = re.sub(r"(?m)^Full documentary: https?://\S+\n*", "", text); return re.sub(r"[ \t]*:?[ \t]*https?://\S+", "", text).strip()
+
+
+def file_for(item: dict[str, Any], platform: str) -> str:
+    """Facebook puts every video in a tall frame, so it gets the film's tall version when there is one."""
+    return (item.get("tall_video_url") if platform == "facebook" and item["mode"] == "main" else "") or item["video_url"]
+
+
 def text_for(item: dict[str, Any], platform: str) -> dict[str, Any]:
     seo = item.get("seo") or {}; short = item["mode"] != "main"; y = seo.get("youtube_shorts" if platform == "youtube" and short else platform) or {}
-    return {"title": str(y.get("title") or item["title"])[:100], "text": str(y.get("description") or y.get("caption") or item.get("summary") or item["title"]), "tags": list(y.get("tags") or [])[:20], **({"style": seo.get("style", "search")} if platform == "youtube" else {})}
+    text = str(y.get("description") or y.get("caption") or item.get("summary") or item["title"])
+    return {"title": str(y.get("title") or item["title"])[:100], "text": without_links(text) if platform == "facebook" else text, "tags": list(y.get("tags") or [])[:20], **({"style": seo.get("style", "search")} if platform == "youtube" else {})}
 
 
 def plan(data: Path, owner: str, now: datetime, routes: dict[str, str]) -> list[dict[str, Any]]:
@@ -76,18 +87,18 @@ def plan(data: Path, owner: str, now: datetime, routes: dict[str, str]) -> list[
             if r["status"] == "paused": r["publish_at"] = next_slot(r["platform"], {x["publish_at"] for x in rows if x["platform"] == r["platform"] and x["status"] not in CLOSED}, now)
             r.update(status=wait, updated_at=utc_now_iso())
         if r["status"] in OPEN and why: r.update(status="withdrawn", error=why, updated_at=utc_now_iso())
-        elif r["status"] == "withdrawn" and not why: r.update(**text_for(items[r["production_id"]], r["platform"]), url="", tries=0, finished=False, audience_checked=False, seen_public=False, video_url=items[r["production_id"]]["video_url"], approved_at=items[r["production_id"]]["approved_at"], status=wait, error="", updated_at=utc_now_iso(), publish_at=next_slot(r["platform"], {x["publish_at"] for x in rows if x["platform"] == r["platform"] and x["status"] not in CLOSED}, now))
+        elif r["status"] == "withdrawn" and not why: r.update(**text_for(items[r["production_id"]], r["platform"]), url="", tries=0, finished=False, audience_checked=False, seen_public=False, video_url=file_for(items[r["production_id"]], r["platform"]), approved_at=items[r["production_id"]]["approved_at"], status=wait, error="", updated_at=utc_now_iso(), publish_at=next_slot(r["platform"], {x["publish_at"] for x in rows if x["platform"] == r["platform"] and x["status"] not in CLOSED}, now))
     for pid, item in items.items():
         if may_publish(item, owner): continue
         for p in PLATFORMS[item["mode"]]:
             if (key := f"{pid}|{p}") in have: continue
             at = next_slot(p, {r["publish_at"] for r in rows if r["platform"] == p and r["status"] not in CLOSED}, now, seen)
-            rows.append({"key": key, "production_id": pid, "platform": p, "mode": item["mode"], "route": routes[p], "status": wait, "publish_at": at, "tries": 0, "url": "", "error": "", "video_url": item["video_url"], "thumbnail_url": item.get("thumbnail_url", ""), "duration_seconds": item["duration_seconds"], **text_for(item, p), "approved_at": item["approved_at"], "approved_by": item["approved_by"], "created_at": utc_now_iso(), "updated_at": utc_now_iso()})
+            rows.append({"key": key, "production_id": pid, "platform": p, "mode": item["mode"], "route": routes[p], "status": wait, "publish_at": at, "tries": 0, "url": "", "error": "", "video_url": file_for(item, p), "thumbnail_url": item.get("thumbnail_url", ""), "duration_seconds": item["duration_seconds"], **text_for(item, p), "approved_at": item["approved_at"], "approved_by": item["approved_by"], "created_at": utc_now_iso(), "updated_at": utc_now_iso()})
     for r in rows:
         if r["platform"] == "youtube" and r["status"] in OPEN: r["text"] = with_channel(r["text"])
     for r in rows:   # a waiting Short sends its viewers to the full film once that has an address
         full = next((x["url"] for x in rows if x["mode"] == "main" and x["platform"] == "youtube" and x["url"] and r["production_id"].startswith(x["production_id"] + "-")), "")
-        if full and r["status"] in OPEN and r["platform"] in ("youtube", "facebook") and full not in r["text"]: r["text"] = f"Full documentary: {full}\n\n{r['text']}"
+        if full and r["status"] in OPEN and r["platform"] == "youtube" and full not in r["text"]: r["text"] = f"Full documentary: {full}\n\n{r['text']}"
     atomic_write_json(data / LOG, rows); return rows
 
 

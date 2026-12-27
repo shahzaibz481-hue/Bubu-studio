@@ -455,6 +455,15 @@ def cmd_finish(a: argparse.Namespace) -> int:
             for p in r["subs"].values(): q = p.with_name(f"{v['id']}_{p.name}"); shutil.copy(p, q); named.append(q)
             if in_actions(): upload(tag, r["video"], r["thumb"], *named); verify_url(base + r["video"].name, r["video"].stat().st_size)
             records.append(record_for(prod, v, r, qc, seo, category, base))
+        if clips := sorted((x for x in records if x["mode"] == "clip"), key=lambda x: x["part"]):          # Facebook shows every film in a tall frame
+            from documentary_v2 import tall
+            try:
+                film, out = next(x for x in records if x["mode"] == "main"), work / "out"; names = [f"part-{x['part']:02d}" for x in clips]
+                made = tall.make([(out / n / f"{n}.mp4", next((out / n).glob("*subtitles_en.vtt")).read_text(encoding="utf-8")) for n in names], next(p for p in (out / "main").glob("main*.mp4")), film["chapters"], subject, "", out / f"{tall.NAME}.mp4", film["fps"])
+                if wrong := tall.faults(made, film["duration_seconds"]): raise RuntimeError(", ".join(wrong))
+                if in_actions(): upload(tag, made); verify_url(base + made.name, made.stat().st_size); film["tall_video_url"] = base + made.name
+                print(f"[tall] {made.name} passed", flush=True)
+            except Exception as exc: print(f"::warning::No tall film for Facebook, the wide one is used: {type(exc).__name__}: {str(exc)[:200]}")
     except Exception as exc:
         if not prod.get("sample") and not a.again: with_state(lambda e=exc, s=stage: set_stage(pid, s, "failed", error=e), f"doc-v2: {stage} failed {pid}"); raise
     def deliver_sample() -> None:

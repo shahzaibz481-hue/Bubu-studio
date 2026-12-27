@@ -120,7 +120,7 @@ def build_platform_seo(topic_title: str, category_title: str, hook: str, summary
         "youtube_shorts": {"title": short_title, "titles": short_titles, "description": body(yl["description"] - 80, f"{hook}\n{about}", ask, (own, 1), note, f"Sources\n{src}", tag(min(4, yl["hashtags"]), "#Shorts", word(subject), "#UrduDocumentary")), "tags": tags, "aspect_ratio": "9:16", "schedule": when("youtube_shorts")},
         "tiktok": {"caption": social(tt), "min_spacing_hours": 1.5, "daily_target": 8, "aspect_ratio": "9:16", "schedule": when("tiktok")},
         "instagram": {"caption": social(ig, (own, 1)), "aspect_ratio": "9:16", "schedule": when("instagram")},
-        "facebook": {"title": name[:fb["title"]], "caption": body(fb["caption"], f"{hook}\n{about}", (summary, 2), ask, (own, 1), note, f"Sources\n{src}", tag(fb["hashtags"], word(subject), "#documentary", "#urdu")), "aspect_ratio": "16:9 / 9:16", "schedule": when("facebook")},
+        "facebook": {"title": name[:fb["title"]], "caption": body(fb["caption"], f"{hook}\n{about}", (summary, 2), ask, (own, 1), note, f"Sources\n{src}", tag(fb["hashtags"], word(subject), "#UrduDocumentary")), "aspect_ratio": "16:9 / 9:16", "schedule": when("facebook")},
     }
     for k in ("youtube", "youtube_shorts"): out[k]["description"] = with_channel(out[k]["description"])
     return {**out, "style": style, "subject": subject, "searches": found, "checks": seo_checks(out, subject, mode, lim)}

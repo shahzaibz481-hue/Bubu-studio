@@ -16,7 +16,7 @@ RULES: dict[str, dict[str, int]] = {
     "youtube": {"title": 100, "description": 4900, "tags": 460, "hashtags": 5},
     "tiktok": {"caption": 2200, "hashtags": 5},
     "instagram": {"caption": 2200, "hashtags": 5},
-    "facebook": {"title": 250, "caption": 5000, "hashtags": 4},
+    "facebook": {"title": 250, "caption": 5000, "hashtags": 2},
 }
 BOUNDS = {"title": (40, 500), "description": (500, 20000), "tags": (100, 2000), "hashtags": (1, 30), "caption": (150, 20000)}
 STYLES = {"main": ("search", "plain", "question"), "short": ("search", "plain", "question")}      # see `titles` in seo_scheduler

@@ -1,0 +1,30 @@
+name: Documentary Studio V2 — Tall film for Facebook
+# Makes the phone version of a finished documentary from its six parts. It posts nothing.
+on:
+  push:
+    branches: [documentary-studio-v2]
+    paths: [data/doc_v2/tall_request.json]
+permissions:
+  contents: write
+concurrency: { group: doc-v2-tall, cancel-in-progress: false }
+jobs:
+  tall:
+    if: github.ref == 'refs/heads/documentary-studio-v2' && github.actor == github.repository_owner
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: documentary-studio-v2 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg libraqm0
+          pip install -q numpy==1.26.4 pillow shapely
+          python3 - >> "$GITHUB_ENV" <<'P'
+          import json, re
+          d = json.load(open("data/doc_v2/tall_request.json")); assert re.fullmatch(r"[\w-]+", d["pid"])
+          print(f"PID={d['pid']}\nVERSION={int(d['version'])}")
+          P
+      - run: python -u -m documentary_v2.tall --pid "$PID" --version "$VERSION"

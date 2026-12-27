@@ -62,7 +62,11 @@ def build(pid: str, pack: dict[str, Any], work: Path, version: int) -> list[dict
         if mode == "main":
             cuts = parts.cut_points(v)
             for n, (a, b) in enumerate(zip(cuts, cuts[1:]), 1): p = parts.clip_plan(v, a, b, n, len(cuts) - 1); s, long = p["first"] / p["fps"], p["duration"]; finish(p["id"], out / "mix.wav", f"atrim={s:.4f}:{s + long:.4f},asetpts=PTS-STARTPTS,afade=t=in:d=0.12,afade=t=out:st={max(0, long - .25):.3f}:d=0.25", script, out / "voice.wav")
-    A.upload(tag, *[m["file"] for m in made])
+    from documentary_v2 import tall
+    names = sorted(m["id"] for m in made if m["id"].startswith("part")); subs = Path(A.SUBS) / pid; film = next(i for i in A.load(A.DATA / "review_queue.json", []) if i["production_id"] == pid)
+    phone = tall.make([(work / f"{n}_v{version}.mp4", (subs / f"{n}_subtitles_en.vtt").read_text(encoding="utf-8")) for n in names], work / f"main_v{version}.mp4", film["chapters"], pack["subject"], "", work / f"{tall.NAME}_v{version}.mp4", film["fps"])
+    if bad := tall.faults(phone, film["duration_seconds"]): raise RuntimeError(f"tall film: {', '.join(bad)}")
+    made.append({"id": tall.NAME, "file": phone}); A.upload(tag, *[m["file"] for m in made])
     for m in made: A.verify_url(f"{S.RELEASE_BASE}{tag}/{m['file'].name}", m["file"].stat().st_size)
     return made
 
@@ -72,6 +76,8 @@ def apply(pid: str, version: int, names: list[str] | None = None, why: str = "Th
     from documentary_v2.publisher import LOG, mark
     name = lambda i: "main" if i == pid else i[len(pid) + 1:] if i.startswith(pid + "-") else ""
     mine = lambda i: bool(name(i)) and (names is None or name(i) in names)
+    from documentary_v2.tall import NAME
+    phone = f"{NAME}_v{version}.mp4"; phone = f"{S.RELEASE_BASE}doc-v2-{pid}/{phone}" if phone in A.assets(f"doc-v2-{pid}") else ""
     def change() -> None:
         for r in A.load(A.DATA / LOG, []):
             if mine(r["production_id"]) and r["status"] in ("pending", "paused"): mark(A.DATA, r["key"], status="withdrawn", error=f"{why} Waiting for a new approval.")
@@ -80,7 +86,7 @@ def apply(pid: str, version: int, names: list[str] | None = None, why: str = "Th
         for i in rows:
             if mine(i["production_id"]) and i.get("voice_version", 1) < version and i["status"] in ("approved", "ready_for_review"):
                 i.setdefault("decision_history", []).append({"production_id": i["production_id"], "action": "corrected", "reviewer": "studio", "notes": f"{why} Please approve this version.", "timestamp": utc_now_iso()})
-                i.update(video_url=f"{S.RELEASE_BASE}doc-v2-{pid}/{name(i['production_id'])}_v{version}.mp4", status="ready_for_review", voice_version=version)
+                i.update(video_url=f"{S.RELEASE_BASE}doc-v2-{pid}/{name(i['production_id'])}_v{version}.mp4", status="ready_for_review", voice_version=version, **({"tall_video_url": phone} if i["production_id"] == pid else {}))
         atomic_write_json(A.DATA / "review_queue.json", rows)
     A.with_state(change, f"doc-v2: corrected version of {pid} ready for review")
 
