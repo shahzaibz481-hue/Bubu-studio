@@ -7517,7 +7517,8 @@
         "about": "American multi-role fighter aircraft",
         "kind": "Aircraft manufacturers of the United States",
         "readers": 99327,
-        "languages": 81
+        "languages": 81,
+        "refused": "2026-12-27"
       },
       {
         "title": "Microsoft",
@@ -7636,7 +7637,8 @@
         "about": "American multinational technology company",
         "kind": "Multinational companies headquartered in the United States",
         "readers": 60441,
-        "languages": 102
+        "languages": 102,
+        "refused": "2026-12-27"
       },
       {
         "title": "Cornelius Vanderbilt",
@@ -7695,7 +7697,8 @@
         "about": "German automotive manufacturer",
         "kind": "Multinational companies headquartered in Germany",
         "readers": 56840,
-        "languages": 109
+        "languages": 109,
+        "refused": "2026-12-27"
       },
       {
         "title": "Ted Turner",
