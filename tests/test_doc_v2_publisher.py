@@ -119,6 +119,18 @@ class Posting(unittest.TestCase):
                 if refuses: self.assertRaises(RuntimeError, go); self.assertEqual((now["url"], now["swap"], steps), ("https://facebook.com/1", "", []))
                 else: go(); self.assertEqual((now["url"], now["video_url"], now["swap"], steps), ("https://facebook.com/2", "tall.mp4", "", ["upload tall.mp4", "delete 1"]))
 
+    def test_a_big_film_goes_to_facebook_in_pieces(self):
+        f = self.d / "film.mp4"; f.write_bytes(bytes(range(250))); got, last = [], {}
+        def post(u, data, files=None, timeout=0):
+            k = data["upload_phase"]; a = {"start": {"upload_session_id": "s", "video_id": "9", "start_offset": "0", "end_offset": "100"}, "finish": {"success": True}}.get(k)
+            if k == "transfer": piece = files["video_file_chunk"][1]; got.append(piece); at = data["start_offset"] + len(piece); a = {"start_offset": str(at), "end_offset": str(min(250, at + 100))}
+            if k == "finish": last.update(data)
+            return mock.MagicMock(ok=True, status_code=200, json=lambda: a)
+        web = mock.MagicMock(); web.post = post; later = datetime.now(timezone.utc) + timedelta(hours=1)
+        with mock.patch.dict(sys.modules, {"requests": web, "bot.publish": mock.MagicMock()}), mock.patch("bot.publish", mock.MagicMock(), create=True), mock.patch.dict("os.environ", {"FB_PAGE_TOKEN": "x", "FB_PAGE_ID": "1"}):
+            self.assertEqual(P.facebook_film(f, "T", "Words", later), "https://facebook.com/9"); self.assertEqual((b"".join(got), len(got)), (f.read_bytes(), 3)); self.assertEqual((last["published"], last["scheduled_publish_time"], last["description"]), ("false", int(later.timestamp()), "Words"))
+            web.post = lambda *a, **k: mock.MagicMock(ok=False, status_code=413, json=lambda: {"error": {"message": "no"}}); self.assertRaises(RuntimeError, P.facebook_film, f, "T", "x", later)
+
     def test_facebook_gets_the_tall_film_and_no_outside_links(self):
         self.change("doc-a", tall_video_url="https://github.com/x/facebook.mp4", seo={"facebook": {"title": "T", "caption": "Hook.\n\nSources\n- NOAA: The day: https://noaa.gov/a\n\n#Krakatoa"}}); item = next(i for i in json.loads((self.d / "review_queue.json").read_text()) if i["production_id"] == "doc-a")
         self.assertEqual((P.file_for(item, "facebook"), P.file_for(item, "youtube")), ("https://github.com/x/facebook.mp4", item["video_url"])); self.assertEqual(P.file_for({**item, "mode": "short"}, "facebook"), item["video_url"])

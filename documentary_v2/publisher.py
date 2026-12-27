@@ -161,12 +161,32 @@ def fetch(url: str, out: Path) -> Path:
     return out
 
 
+def facebook_film(path: Path, title: str, text: str, at: datetime) -> str:
+    """Upload a film to Facebook piece by piece: in one piece Facebook refuses files over about 100 MB (HTTP 413)."""
+    import requests
+    from bot import publish
+    page = os.environ["FB_PAGE_ID"]; token = publish._fb_page_token(page, os.environ["FB_PAGE_TOKEN"])
+    def ask(phase: str, files: Any = None, **data: Any) -> dict[str, Any]:
+        r = requests.post(f"https://graph-video.facebook.com/v21.0/{page}/videos", data={"access_token": token, "upload_phase": phase, **data}, files=files, timeout=600)
+        try: a = r.json()
+        except ValueError: a = {}
+        if not r.ok or "error" in a: raise RuntimeError(f"Facebook refused the {phase} of the upload: HTTP {r.status_code} {(a.get('error') or {}).get('message', '')}")
+        return a
+    s = ask("start", file_size=path.stat().st_size); session = s["upload_session_id"]; a, b = int(s["start_offset"]), int(s["end_offset"])
+    with path.open("rb") as f:
+        while a < b:
+            f.seek(a); n = ask("transfer", {"video_file_chunk": ("part.mp4", f.read(b - a), "application/octet-stream")}, upload_session_id=session, start_offset=a); a, b = int(n["start_offset"]), int(n["end_offset"])
+    when = {"published": "false", "scheduled_publish_time": int(at.timestamp())} if at > datetime.now(timezone.utc) + timedelta(minutes=11) else {}
+    if not ask("finish", upload_session_id=session, title=title[:250], description=text[:5000], **when).get("success"): raise RuntimeError("Facebook did not accept the finished upload")
+    return f"https://facebook.com/{s['video_id']}"
+
+
 def upload(row: dict[str, Any], folder: Path) -> str:
     """Post one video with the repository's existing upload code. Returns its public link."""
     from bot import publish
     at = datetime.fromisoformat(row["publish_at"]); video = fetch(row["video_url"], folder / "video.mp4")
     if row["platform"] == "facebook":
-        if row["mode"] == "main": return publish.facebook_upload(str(video), row["title"], row["text"], at)
+        if row["mode"] == "main": return facebook_film(video, row["title"], row["text"], at)
         return publish.facebook_reel_upload(str(video), f"{row['title']}\n\n{row['text']}", at, row["title"])
     from googleapiclient.http import MediaFileUpload
     yt = publish._yt(); body = {"snippet": {"title": publish.clean(row["title"])[:100], "description": publish.clean(row["text"])[:4900], "tags": row["tags"], "categoryId": "27", "defaultLanguage": "en", "defaultAudioLanguage": "ur"}, "status": {"privacyStatus": "private", "publishAt": at.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z"), "selfDeclaredMadeForKids": False}}
