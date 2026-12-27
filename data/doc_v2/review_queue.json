@@ -9395,7 +9395,7 @@
       "machine_minutes": 721
     },
     "video_path": "data/doc_v2/runs/doc2-20261226-hidden-world-f2467d59/main.mp4",
-    "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/main.mp4",
+    "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/main_v2.mp4",
     "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/main.jpg",
     "subtitle_urls": {
       "en_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261226-hidden-world-f2467d59/main_subtitles_en.vtt",
@@ -9988,7 +9988,7 @@
     "part_number": null,
     "total_parts": null,
     "is_test_only": false,
-    "status": "approved",
+    "status": "ready_for_review",
     "locked": true,
     "publishing_enabled": false,
     "publishing_triggered": false,
@@ -10002,10 +10002,18 @@
         "timestamp": "2026-12-27T03:36:21.273783+00:00",
         "publishing_enabled": false,
         "publishing_triggered": false
+      },
+      {
+        "production_id": "doc2-20261226-hidden-world-f2467d59",
+        "action": "corrected",
+        "reviewer": "studio",
+        "notes": "The voice was corrected. Please approve this version.",
+        "timestamp": "2026-12-27T05:10:39.559496+00:00"
       }
     ],
     "approved_at": "2026-12-27T03:36:21.273771+00:00",
-    "approved_by": "shahzaibz481-hue"
+    "approved_by": "shahzaibz481-hue",
+    "voice_version": 2
   },
   {
     "production_id": "doc2-20261226-hidden-world-f2467d59-part-01",
@@ -10032,7 +10040,7 @@
       "machine_minutes": 721
     },
     "video_path": "data/doc_v2/runs/doc2-20261226-hidden-world-f2467d59/part-01.mp4",
-    "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/part-01.mp4",
+    "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/part-01_v2.mp4",
     "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/part-01.jpg",
     "subtitle_urls": {
       "en_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261226-hidden-world-f2467d59/part-01_subtitles_en.vtt",
@@ -10562,7 +10570,7 @@
     "part_number": null,
     "total_parts": null,
     "is_test_only": false,
-    "status": "approved",
+    "status": "ready_for_review",
     "locked": true,
     "publishing_enabled": false,
     "publishing_triggered": false,
@@ -10576,10 +10584,18 @@
         "timestamp": "2026-12-27T03:36:21.305110+00:00",
         "publishing_enabled": false,
         "publishing_triggered": false
+      },
+      {
+        "production_id": "doc2-20261226-hidden-world-f2467d59-part-01",
+        "action": "corrected",
+        "reviewer": "studio",
+        "notes": "The voice was corrected. Please approve this version.",
+        "timestamp": "2026-12-27T05:10:39.559508+00:00"
       }
     ],
     "approved_at": "2026-12-27T03:36:21.305102+00:00",
-    "approved_by": "shahzaibz481-hue"
+    "approved_by": "shahzaibz481-hue",
+    "voice_version": 2
   },
   {
     "production_id": "doc2-20261226-hidden-world-f2467d59-part-02",
@@ -10606,7 +10622,7 @@
       "machine_minutes": 721
     },
     "video_path": "data/doc_v2/runs/doc2-20261226-hidden-world-f2467d59/part-02.mp4",
-    "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/part-02.mp4",
+    "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/part-02_v2.mp4",
     "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/part-02.jpg",
     "subtitle_urls": {
       "en_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261226-hidden-world-f2467d59/part-02_subtitles_en.vtt",
@@ -11136,7 +11152,7 @@
     "part_number": null,
     "total_parts": null,
     "is_test_only": false,
-    "status": "approved",
+    "status": "ready_for_review",
     "locked": true,
     "publishing_enabled": false,
     "publishing_triggered": false,
@@ -11150,10 +11166,18 @@
         "timestamp": "2026-12-27T03:36:21.314080+00:00",
         "publishing_enabled": false,
         "publishing_triggered": false
+      },
+      {
+        "production_id": "doc2-20261226-hidden-world-f2467d59-part-02",
+        "action": "corrected",
+        "reviewer": "studio",
+        "notes": "The voice was corrected. Please approve this version.",
+        "timestamp": "2026-12-27T05:10:39.559512+00:00"
       }
     ],
     "approved_at": "2026-12-27T03:36:21.314074+00:00",
-    "approved_by": "shahzaibz481-hue"
+    "approved_by": "shahzaibz481-hue",
+    "voice_version": 2
   },
   {
     "production_id": "doc2-20261226-hidden-world-f2467d59-part-03",
@@ -11180,7 +11204,7 @@
       "machine_minutes": 721
     },
     "video_path": "data/doc_v2/runs/doc2-20261226-hidden-world-f2467d59/part-03.mp4",
-    "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/part-03.mp4",
+    "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/part-03_v2.mp4",
     "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/part-03.jpg",
     "subtitle_urls": {
       "en_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261226-hidden-world-f2467d59/part-03_subtitles_en.vtt",
@@ -11710,7 +11734,7 @@
     "part_number": null,
     "total_parts": null,
     "is_test_only": false,
-    "status": "approved",
+    "status": "ready_for_review",
     "locked": true,
     "publishing_enabled": false,
     "publishing_triggered": false,
@@ -11724,10 +11748,18 @@
         "timestamp": "2026-12-27T03:36:21.322360+00:00",
         "publishing_enabled": false,
         "publishing_triggered": false
+      },
+      {
+        "production_id": "doc2-20261226-hidden-world-f2467d59-part-03",
+        "action": "corrected",
+        "reviewer": "studio",
+        "notes": "The voice was corrected. Please approve this version.",
+        "timestamp": "2026-12-27T05:10:39.559516+00:00"
       }
     ],
     "approved_at": "2026-12-27T03:36:21.322354+00:00",
-    "approved_by": "shahzaibz481-hue"
+    "approved_by": "shahzaibz481-hue",
+    "voice_version": 2
   },
   {
     "production_id": "doc2-20261226-hidden-world-f2467d59-part-04",
@@ -11754,7 +11786,7 @@
       "machine_minutes": 721
     },
     "video_path": "data/doc_v2/runs/doc2-20261226-hidden-world-f2467d59/part-04.mp4",
-    "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/part-04.mp4",
+    "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/part-04_v2.mp4",
     "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/part-04.jpg",
     "subtitle_urls": {
       "en_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261226-hidden-world-f2467d59/part-04_subtitles_en.vtt",
@@ -12284,7 +12316,7 @@
     "part_number": null,
     "total_parts": null,
     "is_test_only": false,
-    "status": "approved",
+    "status": "ready_for_review",
     "locked": true,
     "publishing_enabled": false,
     "publishing_triggered": false,
@@ -12298,10 +12330,18 @@
         "timestamp": "2026-12-27T03:36:21.330509+00:00",
         "publishing_enabled": false,
         "publishing_triggered": false
+      },
+      {
+        "production_id": "doc2-20261226-hidden-world-f2467d59-part-04",
+        "action": "corrected",
+        "reviewer": "studio",
+        "notes": "The voice was corrected. Please approve this version.",
+        "timestamp": "2026-12-27T05:10:39.559519+00:00"
       }
     ],
     "approved_at": "2026-12-27T03:36:21.330503+00:00",
-    "approved_by": "shahzaibz481-hue"
+    "approved_by": "shahzaibz481-hue",
+    "voice_version": 2
   },
   {
     "production_id": "doc2-20261226-hidden-world-f2467d59-part-05",
@@ -12328,7 +12368,7 @@
       "machine_minutes": 721
     },
     "video_path": "data/doc_v2/runs/doc2-20261226-hidden-world-f2467d59/part-05.mp4",
-    "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/part-05.mp4",
+    "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/part-05_v2.mp4",
     "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/part-05.jpg",
     "subtitle_urls": {
       "en_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261226-hidden-world-f2467d59/part-05_subtitles_en.vtt",
@@ -12858,7 +12898,7 @@
     "part_number": null,
     "total_parts": null,
     "is_test_only": false,
-    "status": "approved",
+    "status": "ready_for_review",
     "locked": true,
     "publishing_enabled": false,
     "publishing_triggered": false,
@@ -12872,10 +12912,18 @@
         "timestamp": "2026-12-27T03:36:21.338746+00:00",
         "publishing_enabled": false,
         "publishing_triggered": false
+      },
+      {
+        "production_id": "doc2-20261226-hidden-world-f2467d59-part-05",
+        "action": "corrected",
+        "reviewer": "studio",
+        "notes": "The voice was corrected. Please approve this version.",
+        "timestamp": "2026-12-27T05:10:39.559522+00:00"
       }
     ],
     "approved_at": "2026-12-27T03:36:21.338740+00:00",
-    "approved_by": "shahzaibz481-hue"
+    "approved_by": "shahzaibz481-hue",
+    "voice_version": 2
   },
   {
     "production_id": "doc2-20261226-hidden-world-f2467d59-part-06",
@@ -12902,7 +12950,7 @@
       "machine_minutes": 721
     },
     "video_path": "data/doc_v2/runs/doc2-20261226-hidden-world-f2467d59/part-06.mp4",
-    "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/part-06.mp4",
+    "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/part-06_v2.mp4",
     "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/part-06.jpg",
     "subtitle_urls": {
       "en_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261226-hidden-world-f2467d59/part-06_subtitles_en.vtt",
@@ -13432,7 +13480,7 @@
     "part_number": null,
     "total_parts": null,
     "is_test_only": false,
-    "status": "approved",
+    "status": "ready_for_review",
     "locked": true,
     "publishing_enabled": false,
     "publishing_triggered": false,
@@ -13446,10 +13494,18 @@
         "timestamp": "2026-12-27T03:36:21.347504+00:00",
         "publishing_enabled": false,
         "publishing_triggered": false
+      },
+      {
+        "production_id": "doc2-20261226-hidden-world-f2467d59-part-06",
+        "action": "corrected",
+        "reviewer": "studio",
+        "notes": "The voice was corrected. Please approve this version.",
+        "timestamp": "2026-12-27T05:10:39.559528+00:00"
       }
     ],
     "approved_at": "2026-12-27T03:36:21.347498+00:00",
-    "approved_by": "shahzaibz481-hue"
+    "approved_by": "shahzaibz481-hue",
+    "voice_version": 2
   },
   {
     "production_id": "doc2-20261226-hidden-world-f2467d59-short-01",
@@ -13474,7 +13530,7 @@
       "machine_minutes": 114
     },
     "video_path": "data/doc_v2/runs/doc2-20261226-hidden-world-f2467d59/short-01.mp4",
-    "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/short-01.mp4",
+    "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/short-01_v2.mp4",
     "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/short-01.jpg",
     "subtitle_urls": {
       "en_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261226-hidden-world-f2467d59/short-01_subtitles_en.vtt",
@@ -14010,7 +14066,7 @@
     "part_number": null,
     "total_parts": null,
     "is_test_only": false,
-    "status": "approved",
+    "status": "ready_for_review",
     "locked": true,
     "publishing_enabled": false,
     "publishing_triggered": false,
@@ -14024,10 +14080,18 @@
         "timestamp": "2026-12-27T03:36:21.283815+00:00",
         "publishing_enabled": false,
         "publishing_triggered": false
+      },
+      {
+        "production_id": "doc2-20261226-hidden-world-f2467d59-short-01",
+        "action": "corrected",
+        "reviewer": "studio",
+        "notes": "The voice was corrected. Please approve this version.",
+        "timestamp": "2026-12-27T05:10:39.559531+00:00"
       }
     ],
     "approved_at": "2026-12-27T03:36:21.283804+00:00",
-    "approved_by": "shahzaibz481-hue"
+    "approved_by": "shahzaibz481-hue",
+    "voice_version": 2
   },
   {
     "production_id": "doc2-20261226-hidden-world-f2467d59-short-02",
@@ -14052,7 +14116,7 @@
       "machine_minutes": 84
     },
     "video_path": "data/doc_v2/runs/doc2-20261226-hidden-world-f2467d59/short-02.mp4",
-    "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/short-02.mp4",
+    "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/short-02_v2.mp4",
     "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/short-02.jpg",
     "subtitle_urls": {
       "en_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261226-hidden-world-f2467d59/short-02_subtitles_en.vtt",
@@ -14588,7 +14652,7 @@
     "part_number": null,
     "total_parts": null,
     "is_test_only": false,
-    "status": "approved",
+    "status": "ready_for_review",
     "locked": true,
     "publishing_enabled": false,
     "publishing_triggered": false,
@@ -14602,9 +14666,17 @@
         "timestamp": "2026-12-27T03:36:21.296111+00:00",
         "publishing_enabled": false,
         "publishing_triggered": false
+      },
+      {
+        "production_id": "doc2-20261226-hidden-world-f2467d59-short-02",
+        "action": "corrected",
+        "reviewer": "studio",
+        "notes": "The voice was corrected. Please approve this version.",
+        "timestamp": "2026-12-27T05:10:39.559547+00:00"
       }
     ],
     "approved_at": "2026-12-27T03:36:21.296103+00:00",
-    "approved_by": "shahzaibz481-hue"
+    "approved_by": "shahzaibz481-hue",
+    "voice_version": 2
   }
 ]
