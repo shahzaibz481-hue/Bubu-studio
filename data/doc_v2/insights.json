@@ -1,15 +1,7 @@
 {
-  "checked_at": "2026-12-26T22:53:48.119572+00:00",
+  "checked_at": "2026-12-27T02:33:25.353714+00:00",
   "available": true,
   "days": [
-    {
-      "day": "2026-11-28",
-      "views": 0,
-      "estimatedMinutesWatched": 0,
-      "averageViewPercentage": 0,
-      "subscribersGained": 0,
-      "subscribersLost": 0
-    },
     {
       "day": "2026-11-29",
       "views": 0,
@@ -352,7 +344,7 @@
     },
     {
       "video": "9_cFVGkA2iE",
-      "views": 378,
+      "views": 377,
       "averageViewPercentage": 111.09,
       "averageViewDuration": 22
     },
