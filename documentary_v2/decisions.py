@@ -77,7 +77,9 @@ def from_issue(data: Path, issue: dict[str, Any]) -> int:
     if not m or len(text) > 60000: raise ValueError("this issue holds no decision")
     d = json.loads(m.group(1)); ids = d.get("approve") if isinstance(d, dict) else None
     if ids is not None and (not isinstance(ids, list) or not 0 < len(ids) <= 200): raise ValueError("not a valid approval")
-    notes = [d] if ids is None else [{"video": i, "decision": "approve", "note": "", "alone": True} for i in ids]
+    posted = d.get("posted") if isinstance(d, dict) else None      # ChatGPT's whole answer: {video: {platform: link}}
+    if posted is not None and (not isinstance(posted, dict) or not 0 < len(posted) <= 50): raise ValueError("not a valid posting note")
+    notes = [{"command": "posted", "video": v, "urls": u} for v, u in posted.items()] if posted else [d] if ids is None else [{"video": i, "decision": "approve", "note": "", "alone": True} for i in ids]
     box = data / "decisions" / "inbox"; box.mkdir(parents=True, exist_ok=True)
     for k, n in enumerate(notes): atomic_write_json(box / f"issue-{int(issue['number']):06d}-{k:03d}.json", n)
     return len(notes)

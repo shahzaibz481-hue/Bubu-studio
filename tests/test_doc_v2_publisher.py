@@ -109,6 +109,16 @@ class Posting(unittest.TestCase):
             with mock.patch.dict(sys.modules, {"requests": web, "bot.publish": mock.MagicMock()}), mock.patch("bot.publish", mock.MagicMock(), create=True), mock.patch.dict("os.environ", {"FB_PAGE_TOKEN": "x", "FB_PAGE_ID": "1"}): P.facebook_live([row, {**row, "publish_at": (NOW + timedelta(hours=1)).isoformat()}], NOW, saved.append)
             self.assertEqual(saved, want)
 
+    def test_a_better_facebook_file_goes_up_before_the_old_post_goes(self):
+        row = {"key": "k", "mode": "main", "url": "https://facebook.com/1", "swap": "tall.mp4", "video_url": "wide.mp4"}
+        for refuses in (False, True):
+            steps = []; web = mock.MagicMock(); web.delete.side_effect = lambda u, **k: steps.append("delete " + u[-1]) or mock.MagicMock(ok=True)
+            up = mock.MagicMock(side_effect=RuntimeError("no") if refuses else lambda r, f: steps.append("upload " + r["video_url"]) or "https://facebook.com/2")
+            with mock.patch.dict(sys.modules, {"requests": web, "bot.publish": mock.MagicMock()}), mock.patch("bot.publish", mock.MagicMock(), create=True), mock.patch.dict("os.environ", {"FB_PAGE_TOKEN": "x", "FB_PAGE_ID": "1"}), mock.patch.object(P, "upload", up):
+                now = dict(row); go = lambda: P.swap_facebook(row, self.d, lambda **f: now.update(f), NOW)
+                if refuses: self.assertRaises(RuntimeError, go); self.assertEqual((now["url"], now["swap"], steps), ("https://facebook.com/1", "", []))
+                else: go(); self.assertEqual((now["url"], now["video_url"], now["swap"], steps), ("https://facebook.com/2", "tall.mp4", "", ["upload tall.mp4", "delete 1"]))
+
     def test_facebook_gets_the_tall_film_and_no_outside_links(self):
         self.change("doc-a", tall_video_url="https://github.com/x/facebook.mp4", seo={"facebook": {"title": "T", "caption": "Hook.\n\nSources\n- NOAA: The day: https://noaa.gov/a\n\n#Krakatoa"}}); item = next(i for i in json.loads((self.d / "review_queue.json").read_text()) if i["production_id"] == "doc-a")
         self.assertEqual((P.file_for(item, "facebook"), P.file_for(item, "youtube")), ("https://github.com/x/facebook.mp4", item["video_url"])); self.assertEqual(P.file_for({**item, "mode": "short"}, "facebook"), item["video_url"])

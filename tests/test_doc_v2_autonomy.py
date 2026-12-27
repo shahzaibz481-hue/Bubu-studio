@@ -182,7 +182,7 @@ class Caretaker(Folder):
 
     def test_tells_the_owner_only_what_needs_a_person(self):
         [self.put(f"packs/{p['id']}.json", p) for p in PACKS]; self.assertEqual(self.look()["tell"], []); row = {"key": "a|tiktok", "production_id": "a", "platform": "tiktok", "status": "pending", "title": "T", "error": "", "publish_at": (NOW - timedelta(days=2)).isoformat(), "updated_at": NOW.isoformat()}
-        self.put("publish_log.json", [row]); self.assertIn("Copy for ChatGPT", self.look()["tell"][0]); self.put("publish_log.json", [{**row, "status": "published"}]); self.assertEqual(self.look()["tell"], [])
+        self.put("publish_log.json", [row]); self.assertIn("Post with ChatGPT", self.look()["tell"][0]); self.put("publish_log.json", [{**row, "status": "published"}]); self.assertEqual(self.look()["tell"], [])
 
     def test_old_videos_leave_the_dashboard_files_but_open_posts_stay(self):
         item = lambda day, x="": {"production_id": f"doc2-{day}-a{x}", "main_production_id": f"doc2-{day}-a", "status": "approved"}; post = lambda day, s: {"production_id": f"doc2-{day}-a", "status": s, "publish_at": "2026-09-02T00:00:00+00:00"}

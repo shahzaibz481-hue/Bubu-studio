@@ -88,6 +88,13 @@ class Decisions(unittest.TestCase):
         log = self.read("decision_log.json"); self.assertEqual([(x["action"], x["reviewer"], x["publishing_triggered"]) for x in log], [("approve", "Owner", False), ("reject", "Owner", False), ("request_revision", "Owner", False)]); self.assertTrue(all(x["timestamp"] for x in log)); self.assertEqual(self.read("revision_tasks.json")[0]["feedback"], "slower")
         self.assertFalse(any(i["publishing_enabled"] or i["publishing_triggered"] for i in self.read("review_queue.json"))); self.assertEqual(decisions.apply_inbox(self.d, "owner", "owner"), []); self.assertEqual(len(self.read("review_queue.json")[0]["decision_history"]), 1)
 
+    def test_one_pasted_chatgpt_answer_becomes_one_note_per_video(self):
+        say = lambda d: {"number": 7, "body": "```json\n" + json.dumps(d) + "\n```"}
+        self.assertEqual(decisions.from_issue(self.d, say({"posted": {"doc-a": {"tiktok": ""}, "doc-b": {"youtube": "https://youtu.be/abcdefghijk"}}})), 2)
+        notes = [decisions.parse(f) for f in sorted((self.d / "decisions" / "inbox").glob("issue-*.json"))]; self.assertEqual([(n["command"], n["video"], n["urls"]) for n in notes], [("posted", "doc-a", {"tiktok": ""}), ("posted", "doc-b", {"youtube": "https://youtu.be/abcdefghijk"})])
+        for wrong in ({}, [], "x"):
+            with self.assertRaises(ValueError): decisions.from_issue(self.d, say({"posted": wrong}))
+
     def test_assistant_commands_only_from_the_owner(self):
         self.file("1.json", {"command": "topic", "day": "Monday", "topic": " Taj   Mahal "}); self.file("2.json", {"command": "avoid", "topic": "Bermuda Triangle"}); self.file("3.json", {"command": "posting", "on": False}); self.file("4.json", {"command": "start"})
         self.assertEqual([r["result"] for r in decisions.apply_inbox(self.d, "owner", "owner")], ["recorded"] * 4); week = self.read("weekly_schedule.json"); self.assertEqual((week["days"]["Monday"]["manual_topic"], week["days"]["Monday"]["status"]), ("Taj Mahal", "locked")); self.assertIn("Bermuda Triangle", week["avoid_topics"])

@@ -51,7 +51,7 @@ def look(data: Path, now: datetime, busy: dict[str, int]) -> dict[str, Any]:
     if on and film and now.replace(tzinfo=None) - film > timedelta(days=3): tell.append(f"{(now.replace(tzinfo=None) - film).days} din se koi nayi documentary poori nahi hui.")
     late = [r for r in load(data, "publish_log.json") if r["status"] == "pending" and at(r["publish_at"]) < now - timedelta(hours=30)]
     for p in sorted({r["platform"] for r in late}):
-        n = sum(r["platform"] == p for r in late); tell.append(f"{p.title()} par {n} approved video{'s' if n > 1 else ''} post nahi hui. Dashboard par video khol kar \"Copy for ChatGPT\" dabayen, ya khud post kar ke \"Mark as posted\" dabayen.")
+        n = sum(r["platform"] == p for r in late); tell.append(f"{p.title()} par {n} approved video{'s' if n > 1 else ''} post nahi hui. Dashboard par video khol kar \"Post with ChatGPT\" dabayen, ya khud post kar ke \"Mark as posted\" dabayen.")
     bad = [r for r in load(data, "publish_log.json") if r["status"] in ("failed", "check") and at(r["updated_at"]) > now - timedelta(days=7)]
     for r in bad[:6]: tell.append(f"{r['platform'].title()} par \"{r['title']}\" post nahi ho saki: {r['error'] or 'wajah maloom nahi'}")
     return {"start": start, "tell": tell, "scripts_ready": ready, "topics_left": sum(topics.values()), "lowest_category": min(topics.values()) if topics else 0}

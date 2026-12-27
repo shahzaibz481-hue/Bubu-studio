@@ -186,6 +186,17 @@ def cancel_facebook(row: dict[str, Any]) -> None:
     if not (r.ok and r.json().get("success")): raise RuntimeError(f"Facebook refused to cancel {row['key']}: HTTP {r.status_code}")
 
 
+def swap_facebook(row: dict[str, Any], folder: Path, save: Callable[..., Any], now: datetime) -> None:
+    """Put a better file of the same film on Facebook in place of a post that is out, when the owner asked for it ("swap" is
+    the new file's address). The new post is made first, so a refused upload leaves the old one standing."""
+    import requests
+    from bot import publish
+    old = row["url"]; at = (now + timedelta(minutes=25)).astimezone(timezone(timedelta(hours=5))).isoformat(timespec="seconds"); save(swap="", swapped_from=old)      # noted first: a broken run never posts it twice
+    new = upload({**row, "video_url": row["swap"], "publish_at": at}, folder); save(status="scheduled", url=new, video_url=row["swap"], publish_at=at, error="", edit=False)
+    r = requests.delete(f"https://graph.facebook.com/v21.0/{old.rstrip('/').rsplit('/', 1)[1]}", params={"access_token": publish._fb_page_token(os.environ["FB_PAGE_ID"], os.environ["FB_PAGE_TOKEN"])}, timeout=60)
+    if not (r.ok and r.json().get("success")): save(error=f"The old post is still there: {old}"); raise RuntimeError(f"Facebook refused to delete the old post: HTTP {r.status_code}")
+
+
 def video_id(url: str) -> str:
     m = re.search(r"(?:v=|youtu\.be/|shorts/)([\w-]{11})", url or ""); return m.group(1) if m else ""
 
@@ -366,6 +377,10 @@ def cmd_run(owner: str) -> int:
         except Exception as exc: done = {"status": "check", "error": re.sub(r"access_token=[^&\s]+", "access_token=…", str(exc))[:300]}; bad += 1
         with_state(lambda k=r["key"], d=done: mark(DATA, k, **d), f"doc-v2: {done['status']} {r['key']}"); print(f"[publish] cancel {r['key']}: {done['status']}")
     rows = with_state(update, "doc-v2: publishing plan")
+    for r in [r for r in rows if r["platform"] == "facebook" and r.get("swap") and r["url"] and r["status"] in ("scheduled", "published")]:
+        try:
+            with tempfile.TemporaryDirectory() as t: swap_facebook(r, Path(t), lambda k=r["key"], **f: with_state(lambda: mark(DATA, k, **f), f"doc-v2: new file on Facebook {k}"), datetime.now(timezone.utc)); print(f"[publish] {r['key']}: new file on Facebook, old post deleted")
+        except Exception as exc: bad += 1; why = re.sub(r"access_token=[^&\s]+", "access_token=…", str(exc))[:200]; print(f"::warning::{r['key']}: not replaced: {why}")
     for r in [r for r in rows if r["route"] == "api" and r["status"] == "pending"]:
         row = with_state(lambda k=r["key"]: claim(DATA, k, owner), f"doc-v2: posting {r['key']}")
         if not row: continue
