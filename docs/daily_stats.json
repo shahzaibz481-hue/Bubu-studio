@@ -1,38 +1,38 @@
 {
- "made": "2026-12-27 18:55 PKT",
- "today": "2026-12-27",
+ "made": "2026-12-28 00:24 PKT",
+ "today": "2026-12-28",
  "platforms": {
   "youtube": {
    "available": true,
    "reason": null,
-   "updated": "2026-12-27T13:26:06Z",
+   "updated": "2026-12-27T18:44:25Z",
    "followers": 37,
    "yesterday": {
-    "date": "2026-12-26",
-    "views": 44,
+    "date": "2026-12-27",
+    "views": 73,
     "new_followers": 0,
     "followers": 37,
-    "shorts_views": 32,
-    "long_views": 12,
+    "shorts_views": 49,
+    "long_views": 42,
     "likes": 1,
     "comments": 0
    },
    "day_before": {
-    "date": "2026-12-25",
-    "views": 52,
+    "date": "2026-12-26",
+    "views": 44,
     "new_followers": 0
    },
-   "views_change_pct": -15.4,
+   "views_change_pct": 65.9,
    "best_video_yesterday": {
-    "id": "W_pslgXGyus",
-    "title": "Ammi Ki Ginti: Ek... Do... | امی کی گنتی | अम्मी की गिनती #shorts #cartoon",
-    "views": 19
+    "id": "Pg0PHLW76XA",
+    "title": "Bhoola Hua Bhaalu Ka Bachcha 🐶 | Mishi Aur Bobo | Hindi Urdu Cartoon",
+    "views": 29
    },
    "last_7_days": {
-    "views": 383,
-    "new_followers": -1,
-    "views_growth_pct": -89.2,
-    "followers_growth_pct": -2.6
+    "views": 313,
+    "new_followers": 0,
+    "views_growth_pct": -91.1,
+    "followers_growth_pct": 0.0
    },
    "last_30_days": null
   },
@@ -51,15 +51,15 @@
    "note": "no complete day saved yet"
   }
  },
- "total_views_yesterday": 44,
+ "total_views_yesterday": 73,
  "total_counts": [
   "youtube"
  ],
  "best_video_yesterday": {
   "platform": "youtube",
-  "id": "W_pslgXGyus",
-  "title": "Ammi Ki Ginti: Ek... Do... | امی کی گنتی | अम्मी की गिनती #shorts #cartoon",
-  "views": 19
+  "id": "Pg0PHLW76XA",
+  "title": "Bhoola Hua Bhaalu Ka Bachcha 🐶 | Mishi Aur Bobo | Hindi Urdu Cartoon",
+  "views": 29
  },
  "posting": {
   "date": "2026-12-27",
