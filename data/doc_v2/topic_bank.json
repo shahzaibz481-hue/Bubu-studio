@@ -9614,21 +9614,24 @@
         "about": "Global conflict from 1939 to 1945",
         "kind": "Volcanic islands",
         "readers": 530623,
-        "languages": 242
+        "languages": 242,
+        "refused": "2026-12-27"
       },
       {
         "title": "Instagram",
         "about": "Social media platform owned by Meta",
         "kind": "Peninsulas",
         "readers": 428744,
-        "languages": 156
+        "languages": 156,
+        "refused": "2026-12-27"
       },
       {
         "title": "Attack on Pearl Harbor",
         "about": "1941 Japanese attack on the US",
         "kind": "Volcanic islands",
         "readers": 216440,
-        "languages": 86
+        "languages": 86,
+        "refused": "2026-12-27"
       },
       {
         "title": "Mount Everest",
@@ -9642,14 +9645,16 @@
         "about": "1950–1953 conflict on the Korean Peninsula",
         "kind": "Peninsulas",
         "readers": 141941,
-        "languages": 133
+        "languages": 133,
+        "refused": "2026-12-27"
       },
       {
         "title": "Normandy landings",
         "about": "World War II landing operation in Europe",
         "kind": "Straits",
         "readers": 124016,
-        "languages": 70
+        "languages": 70,
+        "refused": "2026-12-27"
       },
       {
         "title": "Florida",
@@ -9698,7 +9703,8 @@
         "about": "Crown Dependency in the English Channel",
         "kind": "Straits",
         "readers": 82004,
-        "languages": 127
+        "languages": 127,
+        "refused": "2026-12-27"
       },
       {
         "title": "Canary Islands",
@@ -9782,7 +9788,8 @@
         "about": "Volcano in Japan",
         "kind": "Active volcanoes",
         "readers": 49515,
-        "languages": 131
+        "languages": 131,
+        "refused": "2026-12-27"
       },
       {
         "title": "Carthage",
