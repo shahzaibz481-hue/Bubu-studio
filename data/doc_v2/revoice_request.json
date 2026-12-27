@@ -1,6 +1,5 @@
 {
  "pid": "doc2-20261226-hidden-world-f2467d59",
- "step": "build",
- "version": 2,
- "again": 1
+ "step": "apply",
+ "version": 2
 }
