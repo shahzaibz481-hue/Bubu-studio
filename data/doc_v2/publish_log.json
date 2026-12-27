@@ -1656,9 +1656,9 @@
     "platform": "facebook",
     "mode": "short",
     "route": "api",
-    "status": "pending",
+    "status": "posting",
     "publish_at": "2026-12-27T19:00:00+05:00",
-    "tries": 0,
+    "tries": 1,
     "url": "",
     "error": "",
     "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/short-01.mp4",
@@ -1670,7 +1670,13 @@
     "approved_at": "2026-12-27T03:36:21.283804+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-27T03:36:44.158263+00:00",
-    "updated_at": "2026-12-27T03:36:44.158264+00:00"
+    "updated_at": "2026-12-27T03:37:00.348339+00:00",
+    "history": [
+      {
+        "at": "2026-12-27T03:37:00.348349+00:00",
+        "status": "posting"
+      }
+    ]
   },
   {
     "key": "doc2-20261226-hidden-world-f2467d59-short-02|youtube",
