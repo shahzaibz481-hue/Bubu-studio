@@ -555,6 +555,9 @@ def test_mama_warm_skin_party_dots_and_picnic_story():
     assert {"kitchen", "meadow", "park"} <= {sc.get("background") for sc in st["scenes"]}
     assert any(p.get("type") == "goat" for sc in st["scenes"] for p in sc.get("props", []))
     assert '"goat": dict(fur="#F6F1E6"' in src and 'ears == "goat"' in src  # a white kid goat (the tan one read as a puppy)
+    assert "tap" in G.SHORT_PATTERNS and "tap" in munna.HOOKS and "tap" in munna.DASH_SHORTS
+    st = story("gen:tap:star", "short")
+    assert {sc.get("background") for sc in st["scenes"]} == {"bathroom"} and sum(float(sc["duration"]) for sc in st["scenes"]) <= 40
 
 
 TESTS = [v for k, v in list(globals().items()) if k.startswith("test_")]

@@ -646,6 +646,23 @@ def sp_road(s):
     s.add([N(*s.moral, who="munna", act="proud")], bg="street", fx=[[0.3, "hearts", 0.5, 0.4]])
 
 
+def sp_tap(s):
+    """27 Dec: Mama brushes his teeth with the tap running and running; Munna: close the tap, water is precious! Tap shut
+    while brushing, open only to rinse; every drop saved earns a shiny star. Learning (save water)."""
+    s.category = "good-habits"
+    s.title = dict(roman="Nalka Band Karo!", hi="नल बंद करो!", ur="نلکا بند کرو!", thumb="PAANI BACHAO!")
+    s.add([N("मामा ब्रश कर रहा था, और नल खुला छोड़ दिया! पानी बहता रहा, बहता रहा!", "ماما برش کر رہا تھا، اور نلکا کھلا چھوڑ دیا! پانی بہتا رہا، بہتا رہا!", who="mama", act="nod")],
+          bg="bathroom", trans="none", sfx=[[0.3, "splash"], [2.6, "splash"]])
+    s.add([N("मुन्ना बोली, रुको मामा! नल बंद करो! पानी बहुत क़ीमती है!", "منا بولی، رکو ماما! نلکا بند کرو! پانی بہت قیمتی ہے!", who="munna", act="surprised")],
+          bg="bathroom", sfx=[[0.4, "ding"]])
+    s.add([N("मामा ने झट से नल बंद किया। ब्रश करते वक़्त नल बंद, और कुल्ला करते वक़्त खोलो!", "ماما نے جھٹ سے نلکا بند کیا۔ برش کرتے وقت نلکا بند، اور کلی کرتے وقت کھولو!", who="mama", act="nod"),
+           N("एक बूँद, दो बूँद, तीन बूँद! हर बूँद बच गई!", "ایک بوند، دو بوند، تین بوند! ہر بوند بچ گئی!", who="munna", act="clap")],
+          bg="bathroom", shot="two", props=[s.P("star", 0.5, y=0.45, size=0.08, color="yellow", start=4.5, motion="float")],
+          sfx=[[4.4, "twinkle"]], fx=[[4.6, "sparkles", 0.5, 0.35]], boost=True)
+    s.moral = ("पानी बचाओ, नल बंद करो! आप पानी कैसे बचाते हो?", "پانی بچاؤ، نلکا بند کرو! آپ پانی کیسے بچاتے ہو؟")
+    s.add([N(*s.moral, who="munna", act="proud")], bg="bathroom", fx=[[0.3, "stars", 0.5, 0.4]])
+
+
 SHORT_PATTERNS = {"lost": (sp_lost, TOYS + ["star"]), "share": (sp_share, TOYS), "count": (sp_count, FOOD + ["star", "flower", "balloon", "ball", "car"]),
                   "broken": (sp_broken, ["car", "train", "boat", "plane", "xylophone", "crown", "truck", "bus"]), "magic": (sp_magic, TOYS + SKY),
                   "stuck": (sp_stuck, ["ball", "kite", "balloon", "yoyo", "crown", "plane"]), "gift": (sp_gift, TOYS + FOOD),
@@ -664,7 +681,7 @@ SHORT_PATTERNS = {"lost": (sp_lost, TOYS + ["star"]), "share": (sp_share, TOYS),
                   "brave": (sp_brave, ["ball"]), "please": (sp_please, ["ball", "car", "crown", "train", "yoyo", "kite"]),
                   "jhappi": (sp_jhappi, ["balloon", "kite"]), "wash": (sp_wash, ["apple", "banana", "orange_fruit"]),
                   "colours": (sp_colours, ["balloon", "star", "flower"]), "shadow": (sp_shadow, ["ball"]),
-                  "road": (sp_road, ["ball"])}
+                  "road": (sp_road, ["ball"]), "tap": (sp_tap, ["star"])}
 ANIMAL_SHORTS = {"animal", "hiccup", "box"}  # Shorts whose key carries an animal: gen:<pattern>:<thing>:<animal>
 MINI_SHORTS = {"box", "kite", "guess"}  # Dec 14: 40-70 s mini stories / games (the others are 20-35 s micro stories)
 

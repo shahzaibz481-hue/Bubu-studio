@@ -283,7 +283,10 @@ Known gaps: face lines near the eyelids, pale colours, the dress shape. Not yet 
 * Goat (`ANIMAL_LOOK["goat"]`, used in the picnic, the lost-animal story and the animal Shorts): white with a pink muzzle and
   nose, long side ears with honey insides, a longer snout, little horn buds even on a kid, a small beard on a grown goat. The
   tan goat with a black nose read as a puppy next to the children.
-* Calendar re-planned from 28 Dec (past days kept); the picnic first comes on 17 Jan.
+* New Short `tap` (Nalka Band Karo!): Mama brushes with the tap running and running, Munna: close it, water is precious;
+  tap shut while brushing, open to rinse, every drop saved earns a shiny star. Learning (Mon/Wed/Fri), bathroom. The `road`
+  Short (26 Dec) also got its own teaser line ("Mama ki gend sadak ki taraf! Ab kya hoga?"; it had the general one) and its dashboard card.
+* Calendar re-planned from 28 Dec (past days kept).
 * New test `test_mama_warm_skin_party_dots_and_picnic_story` (30 tests).
 * Render time (local, 8 frames of the birthday story at the daily size, incl. party frames, two runs each): 84.5 / 83.2 s
   before, 83.0 / 82.6 s after: the same.

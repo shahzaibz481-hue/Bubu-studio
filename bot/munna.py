@@ -167,6 +167,8 @@ HOOKS = {
     "shapes": ("ये कौन सी शेप है? जल्दी बताओ!", "یہ کون سی شیپ ہے؟ جلدی بتاؤ!"),
     "colours": ("ये कौन सा रंग है? जल्दी बताओ!", "یہ کون سا رنگ ہے؟ جلدی بتاؤ!"),
     "shadow": ("मुन्ना के पीछे पीछे कौन आ रहा है?", "منا کے پیچھے پیچھے کون آ رہا ہے؟"),
+    "tap": ("पानी बहता रहा, बहता रहा! अब क्या होगा?", "پانی بہتا رہا، بہتا رہا! اب کیا ہوگا؟"),
+    "road": ("मामा {ka} {T} सड़क की तरफ़! अब क्या होगा?", "ماما {ka} {T} سڑک کی طرف! اب کیا ہوگا؟"),
     "slide": ("एक झूला, दो दोस्त! पहले कौन चढ़ेगा?", "ایک جھولا، دو دوست! پہلے کون چڑھے گا؟"),
     "lost": ("अरे! मुन्ना {ka} {T} ग़ायब हो {gaya}! कहाँ {gaya}?", "ارے! منا {ka} {T} غائب ہو {gaya}! کہاں {gaya}؟"),
     "share": ("एक {T}, और दो दोस्त! अब क्या होगा?", "ایک {T}، اور دو دوست! اب کیا ہوگا؟"),
@@ -1350,7 +1352,8 @@ DASH_SHORTS = {"castle": ("🏰", "Sand castle", "fallen down? build it again, t
                "count": ("🔢", "Let's count", "counting from 1 to 5"), "broken": ("🙏", "Sorry", "say sorry when you make a mistake"),
                "magic": ("🪄", "Magic", "a little magic"), "stuck": ("🌳", "Stuck up high", "solve it together"),
                "gift": ("🎁", "Surprise", "a gift for a friend"), "animal": ("🐷", "Hungry animal", "love for animals"),
-               "plant": ("🌱", "A tiny seed", "patience pays off"), "tidy": ("🧹", "Cleanup race", "a good habit")}
+               "plant": ("🌱", "A tiny seed", "patience pays off"), "tidy": ("🧹", "Cleanup race", "a good habit"),
+               "road": ("🚸", "Stop, look, go", "cross the road with a grown-up"), "tap": ("🚰", "Close the tap", "every drop of water is precious")}
 
 
 def variety():
