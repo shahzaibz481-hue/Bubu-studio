@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-27T12:22:12.073357+00:00",
+  "checked_at": "2026-12-27T12:24:34.202349+00:00",
   "followers": 162,
   "videos": {
     "7723504379327761684": {
@@ -33,7 +33,7 @@
       "shares": 0
     },
     "7723620214440611080": {
-      "views": 194,
+      "views": 195,
       "likes": 4,
       "comments": 0,
       "shares": 3
@@ -49,12 +49,36 @@
       "likes": 0,
       "comments": 0,
       "shares": 0
+    },
+    "7723956242913299732": {
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0
+    },
+    "7723898278156225812": {
+      "views": 3,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0
+    },
+    "7723922084849650945": {
+      "views": 3,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0
+    },
+    "7723944917852015893": {
+      "views": 3,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0
     }
   },
   "days": {
     "2026-12-27": {
       "followers": 162,
-      "views_total": 623
+      "views_total": 633
     }
   }
 }
