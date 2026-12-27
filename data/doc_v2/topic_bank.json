@@ -7462,7 +7462,8 @@
         "about": "American industrialist (1892–1976)",
         "kind": "American industrialists",
         "readers": 140474,
-        "languages": 50
+        "languages": 50,
+        "refused": "2026-12-27"
       },
       {
         "title": "Muammar Gaddafi",
@@ -7590,14 +7591,16 @@
         "about": "American electric vehicle and clean energy company",
         "kind": "Multinational companies headquartered in the United States",
         "readers": 66832,
-        "languages": 106
+        "languages": 106,
+        "refused": "2026-12-27"
       },
       {
         "title": "Ford Motor Company",
         "about": "American multinational automobile manufacturer",
         "kind": "Multinational companies headquartered in the United States",
         "readers": 66494,
-        "languages": 114
+        "languages": 114,
+        "refused": "2026-12-27"
       },
       {
         "title": "Boeing 747",
@@ -7661,7 +7664,8 @@
         "about": "Japanese automotive manufacturer",
         "kind": "Multinational companies headquartered in Japan",
         "readers": 59161,
-        "languages": 142
+        "languages": 142,
+        "refused": "2026-12-27"
       },
       {
         "title": "Andrew Carnegie",
