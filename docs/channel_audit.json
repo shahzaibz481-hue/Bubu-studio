@@ -5,10 +5,10 @@
  "country": "PK",
  "created": "2016-05-20T01:03:49Z",
  "stats": {
-  "viewCount": "10734",
+  "viewCount": "10747",
   "subscriberCount": "37",
   "hiddenSubscriberCount": false,
-  "videoCount": "68"
+  "videoCount": "69"
  },
  "status": {
   "privacyStatus": "public",
@@ -19,6 +19,22 @@
  "keywords": "documentary \"urdu documentary\" \"hindi documentary\" history mystery science \"true stories\" \"business stories\" \"3d documentary\" space \"Bubu Noir\"",
  "banner": true,
  "videos": [
+  {
+   "id": "DSoapj2DU5w",
+   "title": "The Sound Heard 4,800 km Away | Krakatoa #Shorts",
+   "published": "2026-12-27T15:30:26Z",
+   "duration": "PT38S",
+   "privacy": "public",
+   "upload": "processed",
+   "reject": null,
+   "publishAt": null,
+   "kids": false,
+   "views": 0,
+   "likes": 0,
+   "comments": 0,
+   "tags": 20,
+   "desc_len": 1351
+  },
   {
    "id": "_N7a6Svkri0",
    "title": "Krakatoa: The Loudest Sound in History",
@@ -34,22 +50,6 @@
    "comments": 0,
    "tags": 20,
    "desc_len": 1859
-  },
-  {
-   "id": "DSoapj2DU5w",
-   "title": "The Sound Heard 4,800 km Away | Krakatoa #Shorts",
-   "published": "2026-12-27T12:22:18Z",
-   "duration": "PT38S",
-   "privacy": "private",
-   "upload": "processed",
-   "reject": null,
-   "publishAt": "2026-12-27T15:30:00Z",
-   "kids": false,
-   "views": 0,
-   "likes": 0,
-   "comments": 0,
-   "tags": 20,
-   "desc_len": 1351
   },
   {
    "id": "Ygw9B080h4M",
@@ -893,7 +893,7 @@
    "reject": null,
    "publishAt": null,
    "kids": true,
-   "views": 25,
+   "views": 23,
    "likes": 0,
    "comments": 0,
    "tags": 15,
@@ -1188,5 +1188,5 @@
    "desc_len": 1222
   }
  ],
- "checked": "2026-12-27T15:06:31Z"
+ "checked": "2026-12-27T15:38:42Z"
 }
