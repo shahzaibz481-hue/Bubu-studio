@@ -272,5 +272,284 @@
         }
       ]
     }
+  },
+  {
+    "series_topic_id": "topic-20261227-9de62d",
+    "part_number": 2,
+    "total_parts": 2,
+    "title": "Mount Everest — Part 2 of 2",
+    "category_slug": "hidden-world-geography",
+    "target_duration_seconds": 240,
+    "scheduled_date": "2027-01-03",
+    "weekday_name": "Sunday",
+    "is_continuation": true,
+    "repeat_full_intro": false,
+    "continuation_hook": null,
+    "previous_part_id": "topic-20261227-9de62d-p1",
+    "episode_id": "topic-20261227-9de62d-p2",
+    "status": "scheduled",
+    "material": {
+      "article": {
+        "title": "Mount Everest",
+        "url": "https://en.wikipedia.org/wiki/Mount_Everest",
+        "coordinates": [
+          27.98833333,
+          86.92527778
+        ],
+        "wikidata": {
+          "qid": "Q513",
+          "facts": [
+            {
+              "claim": "The elevation of Mount Everest is 8,848.86 m.",
+              "quote": "The elevation of Mount Everest is 8,848.86 m."
+            }
+          ],
+          "bars": {
+            "title": "Elevation",
+            "values": [
+              8848.86,
+              1281.0,
+              4805.59,
+              5642.0
+            ],
+            "labels": [
+              "Mount Everest",
+              "Mount Vesuvius",
+              "Mont Blanc",
+              "Mount Elbrus"
+            ],
+            "unit": "m",
+            "focus": 0
+          }
+        }
+      },
+      "second": [
+        {
+          "title": "7 Things You Should Know About Mount Everest | HISTORY",
+          "url": "https://www.history.com/news/7-things-you-should-know-about-mount-everest"
+        },
+        {
+          "title": "Coronavirus cancels Everest climbing season | National Geographic",
+          "url": "https://www.nationalgeographic.com/adventure/2020/03/will-coronavirus-shut-down-everest/"
+        },
+        {
+          "title": "Death in the clouds: The problem with Everest’s 200+ bodies",
+          "url": "https://www.bbc.com/future/story/20151008-the-graveyard-in-the-clouds-everests-200-dead-bodies"
+        }
+      ],
+      "facts": [
+        {
+          "id": 22,
+          "claim": "Most guiding services cost between US$35,000 and US$200,000 by 2016.",
+          "quote": "By 2016, most guiding services cost between US$35,000 and US$200,000.",
+          "sources": [
+            "wiki"
+          ],
+          "status": "established",
+          "section": "Commercial climbing"
+        },
+        {
+          "id": 23,
+          "claim": "Tourism contributed 7.9 per cent of the gross domestic product in 2019.",
+          "quote": "Tourism contributed 7.9 per cent of the gross domestic product (GDP) in 2019",
+          "sources": [
+            "wiki"
+          ],
+          "status": "established",
+          "section": "Commercial climbing"
+        },
+        {
+          "id": 24,
+          "claim": "A limited support service can cost as little as US$7,000 as of 2007.",
+          "quote": "A limited support service, offering only some meals at base camp and bureaucratic overhead like a permit, can cost as little as US$7,000 as of 2007.",
+          "sources": [
+            "wiki"
+          ],
+          "status": "established",
+          "section": "Commercial climbing"
+        },
+        {
+          "id": 25,
+          "claim": "The permit to enter the Everest area from the south costs US$10,000 to US$30,000.",
+          "quote": "The permit to enter the Everest area from the south via Nepal costs US$10,000 to US$30,000 per person",
+          "sources": [
+            "wiki"
+          ],
+          "status": "established",
+          "section": "Commercial climbing"
+        },
+        {
+          "id": 26,
+          "claim": "The death zone begins at altitudes higher than 8,000 m.",
+          "quote": "the death zone (altitudes higher than 8,000 m or 26,000 ft)",
+          "sources": [
+            "wiki"
+          ],
+          "status": "established",
+          "section": "Death zone"
+        },
+        {
+          "id": 27,
+          "claim": "Atmospheric pressure at the summit is about 0.333 standard atmospheres.",
+          "quote": "The atmospheric pressure at the top of Everest is about a third of sea level pressure or 0.333 standard atmospheres (337 mbar)",
+          "sources": [
+            "wiki"
+          ],
+          "status": "estimate",
+          "section": "Death zone"
+        },
+        {
+          "id": 28,
+          "claim": "Breathing rates can increase to 80–90 breaths per minute due to low blood oxygen.",
+          "quote": "A side effect of low blood oxygen is a greatly increased breathing rate, often 80–90 breaths per minute as opposed to a more typical 20–30.",
+          "sources": [
+            "wiki"
+          ],
+          "status": "established",
+          "section": "Death zone"
+        },
+        {
+          "id": 29,
+          "claim": "Didier Delsalle landed a helicopter on the summit of Mount Everest in May 2005.",
+          "quote": "In May 2005, pilot Didier Delsalle of France landed a Eurocopter AS350 B3 helicopter on the summit of Mount Everest.",
+          "sources": [
+            "wiki"
+          ],
+          "status": "established",
+          "section": "2005: Pilot summits with helicopter"
+        },
+        {
+          "id": 30,
+          "claim": "The flight set world records for the highest rotorcraft landing and take-off.",
+          "quote": "The flight set rotorcraft world records, for highest of both landing and take-off.",
+          "sources": [
+            "wiki"
+          ],
+          "status": "established",
+          "section": "2005: Pilot summits with helicopter"
+        },
+        {
+          "id": 31,
+          "claim": "The Fédération Aéronautique Internationale confirmed the Everest records.",
+          "quote": "with this landing and the Everest records confirmed by the FAI.",
+          "sources": [
+            "wiki"
+          ],
+          "status": "established",
+          "section": "2005: Pilot summits with helicopter"
+        },
+        {
+          "id": 32,
+          "claim": "Some reports suggested the summit landing was a misunderstanding of a South Col landing.",
+          "quote": "Some press reports suggested that the report of the summit landing was a misunderstanding of a South Col landing",
+          "sources": [
+            "wiki"
+          ],
+          "status": "disputed",
+          "section": "2005: Pilot summits with helicopter"
+        },
+        {
+          "id": 33,
+          "claim": "Surveyors calculated the height of Everest as 29,002 feet in 1856.",
+          "quote": "by 1856 they had calculated its height as 29,002 feet above sea level.",
+          "sources": [
+            "src1"
+          ],
+          "status": "established",
+          "section": "7 Things You Should Know About Mount Everest | HISTORY"
+        },
+        {
+          "id": 34,
+          "claim": "Some people believe Mallory and Irvine reached the summit before they died.",
+          "quote": "Some people believe that Mallory and Irvine reached the summit before dying on the way down.",
+          "sources": [
+            "src1"
+          ],
+          "status": "disputed",
+          "section": "7 Things You Should Know About Mount Everest | HISTORY"
+        },
+        {
+          "id": 35,
+          "claim": "A boot and sock belonging to A.C. Irvine were found in September 2024.",
+          "quote": "in September 2024, a boot, foot and sock with the label \"A.C. Irvine\" stitched into it were found",
+          "sources": [
+            "src1"
+          ],
+          "status": "established",
+          "section": "7 Things You Should Know About Mount Everest | HISTORY"
+        },
+        {
+          "id": 36,
+          "claim": "Tenzing Norgay and a Swiss climber came within 800 vertical feet of the top in 1952.",
+          "quote": "In 1952 he and a Swiss climber came within about 800 vertical feet of the top",
+          "sources": [
+            "src1"
+          ],
+          "status": "estimate",
+          "section": "7 Things You Should Know About Mount Everest | HISTORY"
+        },
+        {
+          "id": 37,
+          "claim": "More than 300 people have died while attempting to climb Mount Everest.",
+          "quote": "More than 300 people have died attempting to climb Mount Everest.",
+          "sources": [
+            "src1",
+            "src2"
+          ],
+          "status": "established",
+          "section": "7 Things You Should Know About Mount Everest | HISTORY"
+        },
+        {
+          "id": 38,
+          "claim": "China and Nepal canceled the upcoming climbing season for both sides of Mount Everest.",
+          "quote": "China and Nepal have canceled the upcoming climbing season for both sides of Mount Everest.",
+          "sources": [
+            "src2"
+          ],
+          "status": "established",
+          "section": "Coronavirus cancels Everest climbing season | National Geographic"
+        },
+        {
+          "id": 39,
+          "claim": "This is the first time no one will summit the mountain since 2015.",
+          "quote": "It will be the first time no one will summit the world's highest mountain since a massive earthquake closed the peak in 2015.",
+          "sources": [
+            "src2"
+          ],
+          "status": "established",
+          "section": "Coronavirus cancels Everest climbing season | National Geographic"
+        },
+        {
+          "id": 40,
+          "claim": "Nepal stopped issuing on-arrival tourist visas from March 14 until April 30.",
+          "quote": "The visa suspension will go into effect March 14 and last until April 30.",
+          "sources": [
+            "src2"
+          ],
+          "status": "established",
+          "section": "Coronavirus cancels Everest climbing season | National Geographic"
+        },
+        {
+          "id": 41,
+          "claim": "Everest climbers contribute more than $300 million to Nepal's economy.",
+          "quote": "Everest climbers alone contribute more than $300 million to the country",
+          "sources": [
+            "src2"
+          ],
+          "status": "established",
+          "section": "Coronavirus cancels Everest climbing season | National Geographic"
+        },
+        {
+          "id": 42,
+          "claim": "One tourist supports 11 Nepali families.",
+          "quote": "“One tourist supports 11 Nepali families,” says Jiban Ghimire",
+          "sources": [
+            "src2"
+          ],
+          "status": "established",
+          "section": "Coronavirus cancels Everest climbing season | National Geographic"
+        }
+      ]
+    }
   }
 ]

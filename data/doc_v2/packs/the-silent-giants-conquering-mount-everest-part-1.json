@@ -1,0 +1,886 @@
+{
+  "id": "the-silent-giants-conquering-mount-everest-part-1",
+  "subject": "Mount Everest",
+  "category_slug": "hidden-world-geography",
+  "title_en": "The Silent Giants: Conquering Mount Everest (Part 1 of 2)",
+  "summary_en": "This documentary explores the geological majesty and the grueling human struggle to reach the world's highest peak. It traces the history from the first documented ascent to the modern era of commercial mountaineering.",
+  "keywords": [
+    "Mount Everest",
+    "Mount Everest history",
+    "Hillary and Norgay",
+    "Everest climbing facts",
+    "Himalayas documentary",
+    "Mount Everest deaths",
+    "Mountaineering achievements"
+  ],
+  "sources": [
+    {
+      "id": "wiki",
+      "title": "Wikipedia: Mount Everest",
+      "url": "https://en.wikipedia.org/wiki/Mount_Everest"
+    },
+    {
+      "id": "src1",
+      "title": "history.com: 7 Things You Should Know About Mount Everest | HISTORY",
+      "url": "https://www.history.com/news/7-things-you-should-know-about-mount-everest"
+    },
+    {
+      "id": "src3",
+      "title": "bbc.com: Death in the clouds: The problem with Everest’s 200+ bodies",
+      "url": "https://www.bbc.com/future/story/20151008-the-graveyard-in-the-clouds-everests-200-dead-bodies"
+    },
+    {
+      "id": "wikidata",
+      "title": "Wikidata: Mount Everest",
+      "url": "https://www.wikidata.org/wiki/Q513"
+    }
+  ],
+  "facts": [
+    {
+      "claim": "Mount Everest is the highest mountain on Earth above sea level.",
+      "quote": "Mount Everest is the highest mountain on Earth above sea level.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The height of Mount Everest was measured as 8,848.86 m in 2020.",
+      "quote": "Its height was most recently measured in 2020 through a joint survey by Nepalese and Chinese authorities as 8,848.86 m",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "A total of 340 people have died on Mount Everest as of May 2024.",
+      "quote": "As of May 2024, 340 people have died on Everest.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Over 200 bodies remain on the mountain.",
+      "quote": "Over 200 bodies remain on the mountain and have not been removed due to the dangerous conditions.",
+      "sources": [
+        "wiki",
+        "src3"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Tenzing Norgay and Edmund Hillary made the first documented ascent in 1953.",
+      "quote": "Tenzing Norgay and Edmund Hillary made the first documented ascent of Everest in 1953, using the Southeast Ridge route.",
+      "sources": [
+        "wiki",
+        "src3"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "It is debated whether George Mallory and Andrew Irvine were the first to reach the top.",
+      "quote": "George Mallory and Andrew Irvine made a final summit attempt on 8 June but never returned, leading to debate as to whether they were the first to reach the top.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "disputed"
+    },
+    {
+      "claim": "A 60 m thick thrombolite bed forms the base of the summit pyramid.",
+      "quote": "A thick, white-weathering thrombolite bed that is 60 m (200 ft) thick comprises the foot of the \"Third Step\", and base of the summit pyramid of Everest.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The North Col Formation makes up the bulk of the mountain between 7,000 and 8,600 m.",
+      "quote": "The bulk of Mount Everest, between 7,000 and 8,600 m (23,000 and 28,200 ft), consists of the North Col Formation",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The Yellow Band is located between 8,200 and 8,600 m.",
+      "quote": "the Yellow Band forms the upper part between 8,200 to 8,600 m (26,900 to 28,200 ft).",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The North Col Formation consists of schist, phyllite, and marble between 7,000 and 8,200 m.",
+      "quote": "The remainder of the North Col Formation, exposed between 7,000 to 8,200 m (23,000 to 26,900 ft) on Mount Everest, consists of interlayered and deformed schist, phyllite, and minor marble.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "A ninth British expedition led by John Hunt returned to Nepal in 1953.",
+      "quote": "In 1953, a ninth British expedition, led by John Hunt, returned to Nepal.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Tom Bourdillon and Charles Evans came within 100 m of the summit on 26 May 1953.",
+      "quote": "The first, Tom Bourdillon and Charles Evans, came within 100 m (330 ft) of the summit on 26 May 1953",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Edmund Hillary and Tenzing Norgay reached the summit at 11:30 am on 29 May 1953.",
+      "quote": "They reached the summit at 11:30 am local time on 29 May 1953 via the South Col route.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Tenzing Norgay revealed that Hillary put his foot on the summit first.",
+      "quote": "Tenzing revealed a few years later that Hillary had put his foot on the summit first.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The climbers buried sweets and a small cross in the snow.",
+      "quote": "They took photos and buried sweets and a small cross in the snow before descending.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The first pair's work in routefinding and oxygen caches aided the second pair.",
+      "quote": "As planned, their work in routefinding, breaking trail and oxygen caches were of great aid to the following pair.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Disasters in 2013 and 2014 caused record deaths.",
+      "quote": "disasters in 2013 and 2014 causing record deaths",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "There were no summits in 2015 for the first time in decades.",
+      "quote": "In 2015 there were no summits for the first time in decades.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Over 890 people summited in 2019.",
+      "quote": "A record was set in 2019 with over 890 summiters.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The era of commercialisation of Everest started in 1985.",
+      "quote": "the era of commercialisation of Everest started in 1985",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Rob Hall had successfully guided 39 clients to the summit before 1996.",
+      "quote": "Rob Hall, one of the mountaineers who died in the 1996 disaster, had successfully guided 39 clients to the summit",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    }
+  ],
+  "chapters": [
+    {
+      "key": "c1",
+      "title_en": "The Peak of Mystery",
+      "lines": [
+        {
+          "ur": "یہ دنیا کا سب سے اونچا پہاڑ ہے جو سمندر کے level سے اوپر ہے۔",
+          "en": "It is the highest mountain on Earth above sea level.",
+          "hi": "यह दुनिया का सबसे ऊँचा पहाड़ है जो समंदर के लेवल से ऊपर है।"
+        },
+        {
+          "ur": "لیکن کیا یہ سب لوگ وہاں پہنچنے کی کوشش میں مارے گئے؟",
+          "en": "But did all these people die trying to reach there?",
+          "hi": "लेकिन क्या ये सब लोग वहाँ पहुँचने की कोशिश में मारे गए?"
+        },
+        {
+          "ur": "پہلے وہ لوگ وہاں پہنچے تھے کیا؟",
+          "en": "Did those people reach there first?",
+          "hi": "पहले वो लोग वहाँ पहुँचे थे क्या?"
+        },
+        {
+          "ur": "مئی دو ہزار چوبیس تک یہاں کل تین سو چالیس لوگ اپنی جان گنوا چکے ہیں۔",
+          "en": "By May 2024, a total of 340 people have died here.",
+          "hi": "May 2024 तक यहाँ कुल 340 लोग अपनी जान गँवा चुके हैं।"
+        },
+        {
+          "ur": "کیا George Mallory اور Andrew Irvine سب سے پہلے وہاں پہنچے تھے؟",
+          "en": "Did George Mallory and Andrew Irvine reach there first?",
+          "hi": "क्या George Mallory और Andrew Irvine सबसे पहले वहाँ पहुँचे थे?"
+        },
+        {
+          "ur": "اس کا جواب اب ملنے والا ہے۔",
+          "en": "The answer is about to be found now.",
+          "hi": "इसका जवाब अब मिलने वाला है।"
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "mountains",
+          "cam": 0,
+          "weight": 1.2,
+          "params": {
+            "style": "volcano"
+          }
+        },
+        {
+          "scene": "mountains",
+          "cam": 1,
+          "weight": 1.0999999999999999,
+          "params": {
+            "style": "polar"
+          }
+        },
+        {
+          "scene": "globe",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c2",
+      "title_en": "The World's Highest Point",
+      "lines": [
+        {
+          "ur": "یہ کہانی ہے Mount Everest کی، جو دنیا کا سب سے اونچا پہاڑ ہے۔",
+          "en": "This is the story of Mount Everest, which is the highest mountain in the world.",
+          "hi": "यह कहानी है Mount Everest की, जो दुनिया का सबसे ऊँचा पहाड़ है।"
+        },
+        {
+          "ur": "سمندر کے level سے اس کی اونچائی بہت زیادہ ہے۔",
+          "en": "Its height from the sea level is very high.",
+          "hi": "समुद्र के level से इसकी ऊँचाई बहुत ज़्यादा है।S. "
+        },
+        {
+          "ur": "کیا اس کی صحیح اونچائی معلوم ہے؟",
+          "en": "Is its exact height known?",
+          "hi": "क्या इसकी सही ऊँचाई मालूम है?"
+        },
+        {
+          "ur": "جی ہاں، دو ہزار بیس میں اس کی اونچائی آٹھ ہزار آٹھ سو اڑتالیس پوائنٹ آٹھ چھ m ناپی گئی۔",
+          "en": "Yes, in 2020 its height was measured as 8,848.86 m.",
+          "hi": "जी हाँ, 2020 में इसकी ऊँचाई 8,848.86 m नापी गई।"
+        },
+        {
+          "ur": "لیکن اس پہاڑ پر پہنچنا کوئی آسان کام نہیں ہے۔",
+          "en": "But reaching this mountain is no easy task.",
+          "hi": "लेकिन इस पहाड़ पर पहुँचना कोई आसान काम नहीं है।"
+        },
+        {
+          "ur": "پھر لوگ یہاں پہنچنے کے لیے کیا کرتے ہیں؟",
+          "en": "Then what do people do to reach here?",
+          "hi": "फिर लोग यहाँ पहुँचने के लिए क्या करते हैं?"
+        },
+        {
+          "ur": "اس کا جواب بہت خطرناک ہے۔",
+          "en": "The answer to this is very dangerous.",
+          "hi": "इसका जवाब बहुत खतरनाक है।"
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "map3d",
+          "cam": 0,
+          "weight": 1.5,
+          "params": {
+            "center": [
+              27.98833333,
+              86.92527778
+            ],
+            "span": 26,
+            "markers": [
+              {
+                "label": "Mount Everest",
+                "lat": 27.98833333,
+                "lon": 86.92527778,
+                "main": true
+              }
+            ]
+          }
+        },
+        {
+          "scene": "mountains",
+          "cam": 3,
+          "weight": 1.0999999999999999,
+          "params": {
+            "style": "polar"
+          }
+        },
+        {
+          "scene": "ocean_ship",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c3",
+      "title_en": "Geology of the Summit",
+      "lines": [
+        {
+          "ur": "پہلے ہم سات ہزار m سے اوپر جاتے ہیں۔",
+          "en": "First we go above 7,000 m.",
+          "hi": "पहले हम 7,000 m से ऊपर जाते हैं।"
+        },
+        {
+          "ur": "یہاں North Col Formation پہاڑ کا بڑا حصہ بناتی ہے۔",
+          "en": "Here the North Col Formation makes up the bulk of the mountain.",
+          "hi": "यहाँ North Col Formation पहाड़ का बड़ा हिस्सा बनाती है।"
+        },
+        {
+          "ur": "لیکن کیا اوپر کا راستہ آسان ہے؟",
+          "en": "But is the path above easy?",
+          "hi": "लेकिन क्या ऊपर का रास्ता आसान है?"
+        },
+        {
+          "ur": "نہیں، آٹھ ہزار دو سو m سے آٹھ ہزار چھ سو m کے درمیان Yellow Band آتا ہے۔",
+          "en": "No, between 8,200 m and 8,600 m comes the Yellow Band.",
+          "hi": "नहीं, 8,200 m से 8,600 m के बीच Yellow Band आता है।"
+        },
+        {
+          "ur": "اس سے نیچے سات ہزار m اور آٹھ ہزار دو سو m کے درمیان North Col Formation میں schist، phyllite اور marble موجود ہیں۔",
+          "en": "Below this, between 7,000 m and 8,200 m, there are schist, phyllite, and marble in the North Col Formation.",
+          "hi": "इससे नीचे 7,000 m और 8,200 m के बीच North Col Formation में schist, phyllite और marble मौजूद हैं।"
+        },
+        {
+          "ur": "پہاڑ کی چوٹی پر ایک pyramid بنتا ہے۔",
+          "en": "A pyramid forms on the mountain's peak.",
+          "hi": "पहाड़ की चोटी पर एक pyramid बनता है।"
+        },
+        {
+          "ur": "اب آگے کیا ہے؟",
+          "en": "What is next?",
+          "hi": "अब आगे क्या है?"
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "mountains",
+          "cam": 4,
+          "weight": 1.2,
+          "params": {
+            "style": "volcano"
+          }
+        },
+        {
+          "scene": "mountains",
+          "cam": 5,
+          "weight": 1.0999999999999999,
+          "params": {
+            "style": "polar"
+          }
+        },
+        {
+          "scene": "desert_pyramid",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c4",
+      "title_en": "The First Conquest",
+      "lines": [
+        {
+          "ur": "چھبیس مئی انیس سو ترپن کو Tom Bourdillon اور Charles Evans چوٹی کے بہت قریب پہنچ گئے۔",
+          "en": "On 26 May 1953, Tom Bourdillon and Charles Evans reached very close to the summit.",
+          "hi": "26 May 1953 को Tom Bourdillon और Charles Evans चोटी के बहुत करीब पहुँच गए।"
+        },
+        {
+          "ur": "لیکن وہ وہاں سے واپس آ گئے۔",
+          "en": "But they came back from there.",
+          "hi": "लेकिन वो वहाँ से वापस आ गए।"
+        },
+        {
+          "ur": "پھر انتیس مئی انیس سو ترپن کو Edmund Hillary اور Tenzing Norgay چوٹی پر پہنچ گئے۔",
+          "en": "Then on 29 May 1953, Edmund Hillary and Tenzing Norgay reached the summit.",
+          "hi": "फिर 29 May 1953 को Edmund Hillary और Tenzing Norgay चोटी पर पहुँच गए।"
+        },
+        {
+          "ur": "کیا انہوں نے یہ اکیلے کیا؟",
+          "en": "Did they do this alone?",
+          "hi": "क्या उन्होंने यह अकेले किया?"
+        },
+        {
+          "ur": "نہیں، پہلی جوڑی نے راستہ ڈھونڈنے اور oxygen caches میں بہت مدد کی۔",
+          "en": "No, the first pair helped a lot in routefinding and oxygen caches.",
+          "hi": "नहीं, पहली जोड़ी ने रास्ता ढूँढने और oxygen caches में बहुत मदद की।"
+        },
+        {
+          "ur": "John Hunt کی team واپس نیپال جا رہی تھی۔",
+          "en": "John Hunt's team was returning to Nepal.",
+          "hi": "John Hunt की team वापस नेपाल जा रही थी।"
+        }
+      ],
+      "sources": [
+        "src3",
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "mountains",
+          "cam": 6,
+          "weight": 1.2,
+          "params": {
+            "style": "volcano"
+          }
+        },
+        {
+          "scene": "bars",
+          "cam": 0,
+          "weight": 1.5,
+          "params": {
+            "title": "Everest Elevation Ranges",
+            "values": [
+              7000,
+              8600,
+              8200,
+              8600
+            ],
+            "labels": [
+              "North Col Formation",
+              "North Col Formation",
+              "Yellow Band",
+              "Yellow Band"
+            ],
+            "unit": "m"
+          }
+        },
+        {
+          "scene": "archive",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c5",
+      "title_en": "Humanity in the Snow",
+      "lines": [
+        {
+          "ur": "پھر سالوں بعد کچھ نئی باتیں سامنے آئیں۔",
+          "en": "Then after years, some new things came out.",
+          "hi": "फिर सालों बाद कुछ नई बातें सामने आईं।"
+        },
+        {
+          "ur": "Tenzing Norgay نے بتایا کہ Hillary نے پہلے اپنا پاؤں چوٹی پر رکھا۔",
+          "en": "Tenzing Norgay revealed that Hillary put his foot on the summit first.",
+          "hi": "तेन्ज़िंग नॉरगे ने बताया कि हिलेरी ने पहले अपना पाँव चोटी पर रखा।"
+        },
+        {
+          "ur": "کیا یہ بات سچ تھی؟",
+          "en": "Was this true?",
+          "hi": "क्या यह बात सच थी?"
+        },
+        {
+          "ur": "اس کے علاوہ، climbers نے برف میں مٹھائیاں اور ایک چھوٹا cross دفن کیا۔",
+          "en": "Besides this, the climbers buried sweets and a small cross in the snow.",
+          "hi": "इसके अलावा, क्लाइंबर्स ने बर्फ में मिठाइयाँ और एक छोटा क्रॉस दफन किया।"
+        },
+        {
+          "ur": "Rob Hall نے انیس سو چھیانوے سے پہلے انتالیس clients کو چوٹی تک پہنچایا تھا۔",
+          "en": "Rob Hall had successfully guided 39 clients to the summit before 1996.",
+          "hi": "रॉब हॉल ने 1996 से पहले 39 क्लायंट्स को चोटी तक पहुँचाया था।"
+        },
+        {
+          "ur": "لیکن پھر وہ سب کچھ کیسے بدلا؟",
+          "en": "But then how did all that change?",
+          "hi": "लेकिन फिर वह सब कुछ कैसे बदला?"
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "mountains",
+          "cam": 8,
+          "weight": 1.2,
+          "params": {
+            "style": "volcano"
+          }
+        },
+        {
+          "scene": "timeline",
+          "cam": 0,
+          "weight": 1.5,
+          "params": {
+            "events": [
+              {
+                "when": "1985",
+                "label": "Commercialisation era starts"
+              },
+              {
+                "when": "2020",
+                "label": "New height measurement"
+              },
+              {
+                "when": "2024",
+                "label": "Total death count"
+              }
+            ]
+          }
+        },
+        {
+          "scene": "excavation",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c6",
+      "title_en": "The Cost of Glory",
+      "lines": [
+        {
+          "ur": "دو ہزار تیرہ اور دو ہزار چودہ میں وہاں بہت بڑے disasters آئے، جس کی وجہ سے record deaths ہوئیں۔",
+          "en": "In 2013 and 2014, there were huge disasters there, which caused record deaths.",
+          "hi": "2013 और 2014 में वहाँ बहुत बड़े disasters आए, जिसकी वजह से record deaths हुईं।"
+        },
+        {
+          "ur": "پھر دو ہزار پندرہ میں ایک عجیب بات ہوئی۔",
+          "en": "Then something strange happened in 2015.",
+          "hi": "फिर 2015 में एक अजीब बात हुई।"
+        },
+        {
+          "ur": "کیا اس سال کسی نے چوٹی پر قدم رکھا؟",
+          "en": "Did anyone step on the summit this year?",
+          "hi": "क्या इस साल किसी ने चोटी पर कदम रखा?"
+        },
+        {
+          "ur": "نہیں، کئی دہائیوں میں پہلی بار دو ہزار پندرہ میں کوئی summits نہیں ہوئے۔",
+          "en": "No, for the first time in decades, there were no summits in 2015.",
+          "hi": "नहीं, कई दशकों में पहली बार 2015 में कोई summits नहीं हुए।"
+        },
+        {
+          "ur": "لیکن پہاڑ پر ابھی بھی دو سو سے زیادہ bodies رہ گئی ہیں۔",
+          "en": "But over 200 bodies still remain on the mountain.",
+          "hi": "लेकिन पहाड़ पर अभी भी 200 से ज़्यादा bodies रह गई हैं।"
+        }
+      ],
+      "sources": [
+        "src3",
+        "wiki",
+        "wikidata"
+      ],
+      "shots": [
+        {
+          "scene": "mountains",
+          "cam": 10,
+          "weight": 1.2,
+          "params": {
+            "style": "volcano"
+          }
+        },
+        {
+          "scene": "bars",
+          "cam": 0,
+          "weight": 1.5,
+          "params": {
+            "title": "Elevation",
+            "values": [
+              8848.86,
+              1281.0,
+              4805.59,
+              5642.0
+            ],
+            "labels": [
+              "Mount Everest",
+              "Mount Vesuvius",
+              "Mont Blanc",
+              "Mount Elbrus"
+            ],
+            "unit": "m",
+            "focus": 0
+          }
+        },
+        {
+          "scene": "globe",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c7",
+      "title_en": "The Commercial Era",
+      "lines": [
+        {
+          "ur": "لیکن آج یہ سب ایک بہت بڑا business بن چکا ہے۔",
+          "en": "But today all this has become a very big business.",
+          "hi": "लेकिन आज ये सब एक बहुत बड़ा business बन चुका है।"
+        },
+        {
+          "ur": "Everest کی commercialisation کا دور انیس سو پچاسی میں شروع ہوا۔",
+          "en": "The era of Everest's commercialisation started in 1985.",
+          "hi": "Everest की commercialisation का दौर 1985 में शुरू हुआ।"
+        },
+        {
+          "ur": "کیا اب یہ صرف ایک adventure ہے؟",
+          "en": "Is it just an adventure now?",
+          "hi": "क्या अब ये सिर्फ एक adventure है?"
+        },
+        {
+          "ur": "نہیں، اب یہ ایک بہت بڑی market بن گئی ہے۔",
+          "en": "No, now it has become a very big market.",
+          "hi": "नहीं, अब ये एक बहुत बड़ी market बन गई है।"
+        },
+        {
+          "ur": "دو ہزار انیس میں آٹھ سو نوے سے زیادہ لوگوں نے summit کیا۔",
+          "en": "Over 890 people summited in 2019.",
+          "hi": "2019 में 890 से ज़्यादा लोगों ने summit किया।"
+        },
+        {
+          "ur": "کیا آپ سوچ سکتے ہیں کہ اتنے لوگ ایک ساتھ وہاں کیسے پہنچتے ہیں؟",
+          "en": "Can you imagine how so many people reach there together?",
+          "hi": "क्या आप सोच सकते हैं कि इतने लोग एक साथ वहाँ कैसे पहुँचते हैं?"
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "mountains",
+          "cam": 12,
+          "weight": 1.2,
+          "params": {
+            "style": "volcano"
+          }
+        },
+        {
+          "scene": "mountains",
+          "cam": 13,
+          "weight": 1.0999999999999999,
+          "params": {
+            "style": "polar"
+          }
+        },
+        {
+          "scene": "ocean_ship",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    }
+  ],
+  "shorts": [
+    {
+      "slug": "the-deadly-reality-of-mount-everest",
+      "title_en": "The Deadly Reality of Mount Everest",
+      "lines": [
+        {
+          "ur": "لیکن اس پہاڑ پر اب بھی دو سو سے زیادہ bodies پڑی ہیں۔",
+          "en": "But over 200 bodies still lie on this mountain.",
+          "hi": "लेकिन इस पहाड़ पर अब भी 200 से ज़्यादा bodies पड़ी हैं।"
+        },
+        {
+          "ur": "Mount Everest زمین پر sea level سے سب سے اونچا پہاڑ ہے۔",
+          "en": "Mount Everest is the highest mountain on Earth above sea level.",
+          "hi": "माउंट एवरेस्ट ज़मीन पर sea level से सबसे ऊँचा पहाड़ है।"
+        },
+        {
+          "ur": "دو ہزار بیس میں اس کی height آٹھ ہزار آٹھ سو اڑتالیس پوائنٹ آٹھ چھ m ناپی گئی تھی۔",
+          "en": "In 2020, its height was measured as 8,848.86 m.",
+          "hi": "2020 में इसकी height 8,848.86 m नापी गई थी।"
+        },
+        {
+          "ur": "کیا لوگ وہاں سے بھاگ گئے؟",
+          "en": "Did people run away from there?",
+          "hi": "क्या लोग वहाँ से भाग गए?"
+        },
+        {
+          "ur": "پھر دو ہزار پندرہ میں کئی دہائیوں میں پہلی بار کوئی summit نہیں ہوا۔",
+          "en": "Then in 2015, for the first time in decades, there were no summits.",
+          "hi": "फिर 2015 में कई दशकों में पहली बार कोई summit नहीं हुआ।"
+        },
+        {
+          "ur": "Tenzing Norgay اور Edmund Hillary نے انیس سو ترپن میں پہلی ascent کی۔",
+          "en": "Tenzing Norgay and Edmund Hillary made the first ascent in 1953.",
+          "hi": "Tenzing Norgay और Edmund Hillary ने 1953 में पहली ascent की।"
+        }
+      ],
+      "sources": [
+        "src3",
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "mountains",
+          "cam": 14,
+          "weight": 1.0,
+          "params": {
+            "style": "volcano"
+          }
+        },
+        {
+          "scene": "map3d",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "center": [
+              27.98833333,
+              86.92527778
+            ],
+            "span": 26,
+            "markers": [
+              {
+                "label": "Mount Everest",
+                "lat": 27.98833333,
+                "lon": 86.92527778,
+                "main": true
+              }
+            ]
+          }
+        },
+        {
+          "scene": "mountains",
+          "cam": 16,
+          "weight": 1.0,
+          "params": {
+            "style": "volcano"
+          }
+        },
+        {
+          "scene": "archive",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "slug": "the-secret-history-of-the-first-ascent",
+      "title_en": "The Secret History of the First Ascent",
+      "lines": [
+        {
+          "ur": "اس پہاڑ پر دو سو سے زیادہ جسم ابھی بھی موجود ہیں۔",
+          "en": "More than 200 bodies still remain on this mountain.",
+          "hi": "इस पहाड़ पर 200 से ज़्यादा जिस्म अभी भी मौजूद हैं।"
+        },
+        {
+          "ur": "پہلی بار انیس سو ترپن میں اس کی چوٹی پر پہنچا گیا۔",
+          "en": "The first time, the summit was reached in 1953.",
+          "hi": "पहली बार 1953 में इसकी चोटी पर पहुँचा गया।"
+        },
+        {
+          "ur": "Tenzing Norgay اور Edmund Hillary نے یہ کامیابی حاصل کی۔",
+          "en": "Tenzing Norgay and Edmund Hillary achieved this success.",
+          "hi": "Tenzing Norgay और Edmund Hillary ने यह कामयाबी हासिल की।"
+        },
+        {
+          "ur": "کیا وہ پہلے لوگ تھے جو چوٹی پر پہنچے؟",
+          "en": "Were they the first people to reach the summit?",
+          "hi": "क्या वो पहले लोग थे जो चोटी पर पहुँचे?"
+        },
+        {
+          "ur": "George Mallory اور Andrew Irvine کے بارے میں یہ disputed ہے۔",
+          "en": "It is disputed regarding George Mallory and Andrew Irvine.",
+          "hi": "George Mallory और Andrew Irvine के बारे में यह disputed है।"
+        },
+        {
+          "ur": "Hillary اور Tenzing انتیس مئی انیس سو ترپن کو گیارہ:تیس am پر وہاں پہنچے۔",
+          "en": "Hillary and Tenzing reached there at 11:30 am on 29 May 1953.",
+          "hi": "Hillary और Tenzing 29 May 1953 को 11:30 am पर वहाँ पहुँचे।"
+        },
+        {
+          "ur": "Tenzing نے بتایا کہ Hillary نے پہلے اپنا قدم رکھا۔",
+          "en": "Tenzing revealed that Hillary put his foot first.",
+          "hi": "Tenzing ने बताया कि Hillary ने पहले अपना कदम रखा।"
+        },
+        {
+          "ur": "چوٹی کے پیرامیڈ کی بنیاد پر ساٹھ m موٹا thrombolite bed ہے۔",
+          "en": "There is a 60 m thick thrombolite bed at the base of the summit pyramid.",
+          "hi": "चोटी के पिरामिड की बुनियाद पर 60 m मोटा thrombolite bed है।"
+        }
+      ],
+      "sources": [
+        "src3",
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "mountains",
+          "cam": 17,
+          "weight": 1.0,
+          "params": {
+            "style": "volcano"
+          }
+        },
+        {
+          "scene": "mountains",
+          "cam": 18,
+          "weight": 1.0,
+          "params": {
+            "style": "polar"
+          }
+        },
+        {
+          "scene": "mountains",
+          "cam": 19,
+          "weight": 1.0,
+          "params": {
+            "style": "volcano"
+          }
+        },
+        {
+          "scene": "excavation",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    }
+  ],
+  "origin": "local_model",
+  "series_topic_id": "topic-20261227-9de62d",
+  "episode_id": "topic-20261227-9de62d-p1",
+  "part_number": 1,
+  "total_parts": 2
+}
