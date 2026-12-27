@@ -9988,12 +9988,24 @@
     "part_number": null,
     "total_parts": null,
     "is_test_only": false,
-    "status": "ready_for_review",
-    "locked": false,
+    "status": "approved",
+    "locked": true,
     "publishing_enabled": false,
     "publishing_triggered": false,
     "submitted_at": "2026-12-26T21:05:28.542409+00:00",
-    "decision_history": []
+    "decision_history": [
+      {
+        "production_id": "doc2-20261226-hidden-world-f2467d59",
+        "action": "approve",
+        "reviewer": "shahzaibz481-hue",
+        "notes": "",
+        "timestamp": "2026-12-27T03:36:21.273783+00:00",
+        "publishing_enabled": false,
+        "publishing_triggered": false
+      }
+    ],
+    "approved_at": "2026-12-27T03:36:21.273771+00:00",
+    "approved_by": "shahzaibz481-hue"
   },
   {
     "production_id": "doc2-20261226-hidden-world-f2467d59-part-01",
@@ -10550,12 +10562,24 @@
     "part_number": null,
     "total_parts": null,
     "is_test_only": false,
-    "status": "ready_for_review",
-    "locked": false,
+    "status": "approved",
+    "locked": true,
     "publishing_enabled": false,
     "publishing_triggered": false,
     "submitted_at": "2026-12-26T21:05:28.554518+00:00",
-    "decision_history": []
+    "decision_history": [
+      {
+        "production_id": "doc2-20261226-hidden-world-f2467d59-part-01",
+        "action": "approve",
+        "reviewer": "shahzaibz481-hue",
+        "notes": "",
+        "timestamp": "2026-12-27T03:36:21.305110+00:00",
+        "publishing_enabled": false,
+        "publishing_triggered": false
+      }
+    ],
+    "approved_at": "2026-12-27T03:36:21.305102+00:00",
+    "approved_by": "shahzaibz481-hue"
   },
   {
     "production_id": "doc2-20261226-hidden-world-f2467d59-part-02",
@@ -11112,12 +11136,24 @@
     "part_number": null,
     "total_parts": null,
     "is_test_only": false,
-    "status": "ready_for_review",
-    "locked": false,
+    "status": "approved",
+    "locked": true,
     "publishing_enabled": false,
     "publishing_triggered": false,
     "submitted_at": "2026-12-26T21:05:28.565885+00:00",
-    "decision_history": []
+    "decision_history": [
+      {
+        "production_id": "doc2-20261226-hidden-world-f2467d59-part-02",
+        "action": "approve",
+        "reviewer": "shahzaibz481-hue",
+        "notes": "",
+        "timestamp": "2026-12-27T03:36:21.314080+00:00",
+        "publishing_enabled": false,
+        "publishing_triggered": false
+      }
+    ],
+    "approved_at": "2026-12-27T03:36:21.314074+00:00",
+    "approved_by": "shahzaibz481-hue"
   },
   {
     "production_id": "doc2-20261226-hidden-world-f2467d59-part-03",
@@ -11674,12 +11710,24 @@
     "part_number": null,
     "total_parts": null,
     "is_test_only": false,
-    "status": "ready_for_review",
-    "locked": false,
+    "status": "approved",
+    "locked": true,
     "publishing_enabled": false,
     "publishing_triggered": false,
     "submitted_at": "2026-12-26T21:05:28.590586+00:00",
-    "decision_history": []
+    "decision_history": [
+      {
+        "production_id": "doc2-20261226-hidden-world-f2467d59-part-03",
+        "action": "approve",
+        "reviewer": "shahzaibz481-hue",
+        "notes": "",
+        "timestamp": "2026-12-27T03:36:21.322360+00:00",
+        "publishing_enabled": false,
+        "publishing_triggered": false
+      }
+    ],
+    "approved_at": "2026-12-27T03:36:21.322354+00:00",
+    "approved_by": "shahzaibz481-hue"
   },
   {
     "production_id": "doc2-20261226-hidden-world-f2467d59-part-04",
@@ -12236,12 +12284,24 @@
     "part_number": null,
     "total_parts": null,
     "is_test_only": false,
-    "status": "ready_for_review",
-    "locked": false,
+    "status": "approved",
+    "locked": true,
     "publishing_enabled": false,
     "publishing_triggered": false,
     "submitted_at": "2026-12-26T21:05:28.603167+00:00",
-    "decision_history": []
+    "decision_history": [
+      {
+        "production_id": "doc2-20261226-hidden-world-f2467d59-part-04",
+        "action": "approve",
+        "reviewer": "shahzaibz481-hue",
+        "notes": "",
+        "timestamp": "2026-12-27T03:36:21.330509+00:00",
+        "publishing_enabled": false,
+        "publishing_triggered": false
+      }
+    ],
+    "approved_at": "2026-12-27T03:36:21.330503+00:00",
+    "approved_by": "shahzaibz481-hue"
   },
   {
     "production_id": "doc2-20261226-hidden-world-f2467d59-part-05",
@@ -12798,12 +12858,24 @@
     "part_number": null,
     "total_parts": null,
     "is_test_only": false,
-    "status": "ready_for_review",
-    "locked": false,
+    "status": "approved",
+    "locked": true,
     "publishing_enabled": false,
     "publishing_triggered": false,
     "submitted_at": "2026-12-26T21:05:28.616389+00:00",
-    "decision_history": []
+    "decision_history": [
+      {
+        "production_id": "doc2-20261226-hidden-world-f2467d59-part-05",
+        "action": "approve",
+        "reviewer": "shahzaibz481-hue",
+        "notes": "",
+        "timestamp": "2026-12-27T03:36:21.338746+00:00",
+        "publishing_enabled": false,
+        "publishing_triggered": false
+      }
+    ],
+    "approved_at": "2026-12-27T03:36:21.338740+00:00",
+    "approved_by": "shahzaibz481-hue"
   },
   {
     "production_id": "doc2-20261226-hidden-world-f2467d59-part-06",
@@ -13360,12 +13432,24 @@
     "part_number": null,
     "total_parts": null,
     "is_test_only": false,
-    "status": "ready_for_review",
-    "locked": false,
+    "status": "approved",
+    "locked": true,
     "publishing_enabled": false,
     "publishing_triggered": false,
     "submitted_at": "2026-12-26T21:05:28.630407+00:00",
-    "decision_history": []
+    "decision_history": [
+      {
+        "production_id": "doc2-20261226-hidden-world-f2467d59-part-06",
+        "action": "approve",
+        "reviewer": "shahzaibz481-hue",
+        "notes": "",
+        "timestamp": "2026-12-27T03:36:21.347504+00:00",
+        "publishing_enabled": false,
+        "publishing_triggered": false
+      }
+    ],
+    "approved_at": "2026-12-27T03:36:21.347498+00:00",
+    "approved_by": "shahzaibz481-hue"
   },
   {
     "production_id": "doc2-20261226-hidden-world-f2467d59-short-01",
@@ -13926,12 +14010,24 @@
     "part_number": null,
     "total_parts": null,
     "is_test_only": false,
-    "status": "ready_for_review",
-    "locked": false,
+    "status": "approved",
+    "locked": true,
     "publishing_enabled": false,
     "publishing_triggered": false,
     "submitted_at": "2026-12-26T21:10:00.170385+00:00",
-    "decision_history": []
+    "decision_history": [
+      {
+        "production_id": "doc2-20261226-hidden-world-f2467d59-short-01",
+        "action": "approve",
+        "reviewer": "shahzaibz481-hue",
+        "notes": "",
+        "timestamp": "2026-12-27T03:36:21.283815+00:00",
+        "publishing_enabled": false,
+        "publishing_triggered": false
+      }
+    ],
+    "approved_at": "2026-12-27T03:36:21.283804+00:00",
+    "approved_by": "shahzaibz481-hue"
   },
   {
     "production_id": "doc2-20261226-hidden-world-f2467d59-short-02",
@@ -14492,11 +14588,23 @@
     "part_number": null,
     "total_parts": null,
     "is_test_only": false,
-    "status": "ready_for_review",
-    "locked": false,
+    "status": "approved",
+    "locked": true,
     "publishing_enabled": false,
     "publishing_triggered": false,
     "submitted_at": "2026-12-26T21:10:00.187763+00:00",
-    "decision_history": []
+    "decision_history": [
+      {
+        "production_id": "doc2-20261226-hidden-world-f2467d59-short-02",
+        "action": "approve",
+        "reviewer": "shahzaibz481-hue",
+        "notes": "",
+        "timestamp": "2026-12-27T03:36:21.296111+00:00",
+        "publishing_enabled": false,
+        "publishing_triggered": false
+      }
+    ],
+    "approved_at": "2026-12-27T03:36:21.296103+00:00",
+    "approved_by": "shahzaibz481-hue"
   }
 ]
