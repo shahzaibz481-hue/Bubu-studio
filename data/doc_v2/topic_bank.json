@@ -7414,7 +7414,8 @@
         "about": "American multinational technology company",
         "kind": "Multinational companies headquartered in the United States",
         "readers": 582758,
-        "languages": 187
+        "languages": 187,
+        "refused": "2026-12-27"
       },
       {
         "title": "Berkshire Hathaway",
@@ -7482,7 +7483,8 @@
         "about": "American multinational technology company",
         "kind": "Multinational companies headquartered in the United States",
         "readers": 127756,
-        "languages": 157
+        "languages": 157,
+        "refused": "2026-12-27"
       },
       {
         "title": "The Walt Disney Company",
@@ -7562,7 +7564,8 @@
         "about": "American multinational fast-food chain",
         "kind": "Fast-food chains of the United States",
         "readers": 78893,
-        "languages": 124
+        "languages": 124,
+        "refused": "2026-12-27"
       },
       {
         "title": "Alphabet Inc.",
