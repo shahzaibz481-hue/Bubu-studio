@@ -1,0 +1,787 @@
+{
+  "id": "apple-the-rise-of-a-tech-empire-part-1",
+  "subject": "Apple Inc.",
+  "category_slug": "business-billionaires",
+  "title_en": "Apple: The Rise of a Tech Empire (Part 1 of 2)",
+  "summary_en": "This documentary explores the evolution of Apple Inc. from a garage startup to a multi-trillion dollar global powerhouse. It examines the company's technological milestones, leadership shifts, and its enduring impact on the modern world.",
+  "keywords": [
+    "Apple Inc.",
+    "Apple Inc. history",
+    "Steve Jobs legacy",
+    "Apple market capitalization",
+    "Tech industry evolution",
+    "iPad and Vision Pro",
+    "Apple silicon transition"
+  ],
+  "sources": [
+    {
+      "id": "wiki",
+      "title": "Wikipedia: Apple Inc.",
+      "url": "https://en.wikipedia.org/wiki/Apple_Inc."
+    },
+    {
+      "id": "src1",
+      "title": "news.bbc.co.uk: BBC NEWS | Business | Apple enjoys ongoing iPod demand",
+      "url": "https://news.bbc.co.uk/2/hi/business/4625262.stm"
+    }
+  ],
+  "facts": [
+    {
+      "claim": "Apple Inc. was founded in 1976 by Steve Jobs, Steve Wozniak, and Ronald Wayne.",
+      "quote": "Founded in 1976 as Apple Computer Company by Steve Jobs, Steve Wozniak, and Ronald Wayne",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The company adopted its current name in 2007.",
+      "quote": "Its current name was adopted in 2007 as the company expanded its focus from computers to consumer electronics.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Apple became the first publicly traded US company valued at over $1 trillion in 2018.",
+      "quote": "Apple became the first publicly traded US company to be valued at over $1 trillion in 2018",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "As of November 2025, the company is valued at just over $5 trillion.",
+      "quote": "as of November 2025, is valued at just over $5 trillion.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Apple is the largest manufacturing company by revenue as of 2024.",
+      "quote": "as of 2024, is the largest manufacturing company by revenue",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Apple has been the world's largest company by market capitalization for the most part since 2011.",
+      "quote": "Since 2011, Apple has for the most part been the world's largest company by market capitalization",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Apple discontinued the Apple II in 1993.",
+      "quote": "Apple discontinued the Apple II in 1993 after encouraging developers and customers to transition to the Macintosh",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The lawsuit against Microsoft was decided in Microsoft's favor in 1994.",
+      "quote": "In 1994, Apple's lawsuit against Microsoft, filed in 1988 over similarities between Windows and the Lisa operating system, was decided in Microsoft's favor.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "John Sculley was replaced as CEO in 1993.",
+      "quote": "In 1993, John Sculley was replaced as CEO by Michael Spindler.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Gil Amelio replaced Spindler as CEO in 1996.",
+      "quote": "In 1996, Spindler was replaced as CEO by Gil Amelio",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Apple announced the transition to its own silicon in 2020.",
+      "quote": "Apple announced its transition away from Intel processors to Apple-designed silicon at WWDC in 2020.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Apple's move to its own processors reduced reliance on external suppliers.",
+      "quote": "The transition to Apple-designed processors also reduced the company's dependence on external suppliers during the global semiconductor shortage.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Apple announced the Vision Pro in June 2023.",
+      "quote": "In June 2023, Apple announced the Vision Pro, a mixed-reality headset.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Apple's industrial design registrations ranked 6th in the world in 2025.",
+      "quote": "In 2025 Apple's number of designs in industrial design registrations published under the Hague System was ranked as 6th in the world",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The first-generation iPad was announced on January 27, 2010.",
+      "quote": "The first-generation iPad was announced on January 27, 2010.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Apple sold more than 500 million iPads as of September 2020.",
+      "quote": "As of September 2020, Apple had sold more than 500 million iPads",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The iPad remains the most popular tablet computer by sales as of the second quarter of 2020.",
+      "quote": "The iPad remains the most popular tablet computer by sales as of the second quarter of 2020",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The iPad Pro uses the same M-series chips as the Mac.",
+      "quote": "the iPad Pro adopting the same M-series chips as the Mac",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Sales of the iPad peaked in 2013.",
+      "quote": "though sales peaked in 2013.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "France fined Apple €1.1 billion for colluding with wholesalers to stifle competition.",
+      "quote": "France fined Apple €1.1 billion for colluding with two wholesalers to stifle competition and keep prices high by impeding independent resellers.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    }
+  ],
+  "chapters": [
+    {
+      "key": "c1",
+      "title_en": "The Trillion Dollar Giant",
+      "lines": [
+        {
+          "ur": "Apple پہلی ایسی امریکی کمپنی بنی جس کی قیمت دو ہزار اٹھارہ میں دس کھرب ڈالر سے زیادہ ہو گئی۔",
+          "en": "Apple became the first US company valued at over $1 trillion in 2018.",
+          "hi": "Apple पहली ऐसी अमेरिकी कंपनी बनी जिसकी कीमत 2018 में $1 trillion से ज्यादा हो गई।"
+        },
+        {
+          "ur": "لیکن کیا یہ کامیابی ہمیشہ ایسی ہی رہی؟",
+          "en": "But did this success always remain like this?",
+          "hi": "लेकिन क्या यह कामयाबी हमेशा ऐसी ही रही?"
+        },
+        {
+          "ur": "پھر نومبر دو ہزار پچیس تک اس کی قیمت پچاس کھرب ڈالر سے بھی اوپر چلی گئی۔",
+          "en": "Then by November 2025, its value went above $5 trillion.",
+          "hi": "फिर November 2025 तक इसकी कीमत $5 trillion से भी ऊपर चली गई।"
+        },
+        {
+          "ur": "Apple دو ہزار گیارہ سے زیادہ تر وقت دنیا کی سب سے بڑی کمپنی رہی ہے۔",
+          "en": "Apple has been the world's largest company by market capitalization for the most part since 2011.",
+          "hi": "Apple 2011 से ज्यादातर समय दुनिया की सबसे बड़ी कंपनी रही है।"
+        },
+        {
+          "ur": "اس عظیم سلطنت کا آغاز کیسے ہوا؟",
+          "en": "How did this great empire begin?",
+          "hi": "इस विशाल साम्राज्य की शुरुआत कैसे हुई?"
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "modern_city",
+          "cam": 0,
+          "weight": 1.2,
+          "params": {}
+        },
+        {
+          "scene": "globe",
+          "cam": 0,
+          "weight": 1.0999999999999999,
+          "params": {}
+        },
+        {
+          "scene": "factory",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c2",
+      "title_en": "The Garage Origins",
+      "lines": [
+        {
+          "ur": "یہ کہانی شروع ہوتی ہے انیس سو چھہتر میں۔",
+          "en": "This story begins in 1976.",
+          "hi": "यह कहानी शुरू होती है 1976 में।"
+        },
+        {
+          "ur": "تین لوگ مل کر ایک کمپنی بناتے ہیں۔",
+          "en": "Three people come together to form a company.",
+          "hi": "तीन लोग मिलकर एक कंपनी बनाते हैं।"
+        },
+        {
+          "ur": "ان کے نام Steve Jobs، Steve Wozniak اور Ronald Wayne ہیں۔",
+          "en": "Their names are Steve Jobs, Steve Wozniak and Ronald Wayne.",
+          "hi": "उनके नाम Steve Jobs, Steve Wozniak और Ronald Wayne हैं।"
+        },
+        {
+          "ur": "لیکن اس وقت یہ صرف ایک چھوٹا سا خواب تھا۔",
+          "en": "But at that time it was just a small dream.",
+          "hi": "लेकिन उस वक्त यह सिर्फ एक छोटा सा सपना था।"
+        },
+        {
+          "ur": "کیا انہوں نے اسے Apple Inc. نام دیا؟",
+          "en": "Did they name it Apple Inc.?",
+          "hi": "क्या उन्होंने इसे Apple Inc. नाम दिया?"
+        },
+        {
+          "ur": "نہیں، یہ نام انہوں نے شروع میں نہیں رکھا تھا۔",
+          "en": "No, they did not keep this name at the beginning.",
+          "hi": "नहीं, उन्होंने यह नाम शुरुआत में नहीं रखा था।"
+        },
+        {
+          "ur": "پھر دو ہزار سات میں اس نے اپنا موجودہ نام اپنایا۔",
+          "en": "Then in 2007, it adopted its current name.",
+          "hi": "फिर 2007 में इसने अपना मौजूदा नाम अपनाया।"
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "archive",
+          "cam": 0,
+          "weight": 1.2,
+          "params": {}
+        },
+        {
+          "scene": "modern_city",
+          "cam": 1,
+          "weight": 1.0999999999999999,
+          "params": {}
+        },
+        {
+          "scene": "globe",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c3",
+      "title_en": "Building the Foundation",
+      "lines": [
+        {
+          "ur": "یہ کمپنی انیس سو چھہتر میں وجود میں آئی۔",
+          "en": "This company came into existence in 1976.",
+          "hi": "यह कंपनी 1976 में अस्तित्व में आई।"
+        },
+        {
+          "ur": "لیکن پھر وقت بدلا اور چیزیں بدل گئیں۔",
+          "en": "But then time changed and things changed.",
+          "hi": "लेकिन फिर वक्त बदला और चीजें बदल गईं।"
+        },
+        {
+          "ur": "کیا انہوں نے اپنی پہلی چیز بیچ دی؟",
+          "en": "Did they sell their first item?",
+          "hi": "क्या उन्होंने अपनी पहली चीज़ बेच दी?"
+        },
+        {
+          "ur": "جی ہاں، انہوں نے انیس سو ترانوے میں Apple II کو بند کر دیا۔",
+          "en": "Yes, they discontinued Apple II in 1993.",
+          "hi": "जी हाँ, उन्होंने 1993 में Apple II को बंद कर दिया।"
+        },
+        {
+          "ur": "Apple Inc. کی بنیاد انیس سو چھہتر میں رکھی گئی۔",
+          "en": "Apple Inc. was founded in 1976.",
+          "hi": "Apple Inc. की नींव 1976 में रखी गई।"
+        },
+        {
+          "ur": "پھر ایک نیا سفر شروع ہوا۔",
+          "en": "Then a new journey began.",
+          "hi": "फिर एक नया सफर शुरू हुआ।"
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "archive",
+          "cam": 1,
+          "weight": 1.2,
+          "params": {}
+        },
+        {
+          "scene": "factory",
+          "cam": 1,
+          "weight": 1.0999999999999999,
+          "params": {}
+        },
+        {
+          "scene": "ocean_ship",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c4",
+      "title_en": "Dominating the Market",
+      "lines": [
+        {
+          "ur": "پھر ستائیس جنوری دو ہزار دس کو پہلا iPad پیش کیا گیا۔",
+          "en": "Then the first iPad was introduced on 27 January 2010.",
+          "hi": "फिर 27 January 2010 को पहला iPad पेश किया गया।"
+        },
+        {
+          "ur": "لیکن یہ صرف ایک کہانی نہیں بلکہ ایک بہت بڑی کامیابی ہے۔",
+          "en": "But this is not just a story but a very big success.",
+          "hi": "लेकिन यह सिर्फ एक कहानी नहीं बल्कि एक बहुत बड़ी सफलता है।"
+        },
+        {
+          "ur": "کیا یہ بہت زیادہ بکا؟",
+          "en": "Did it sell a lot?",
+          "hi": "क्या यह बहुत ज़्यादा बिका?"
+        },
+        {
+          "ur": "جی ہاں، ستمبر دو ہزار بیس تک پچاس کروڑ سے زیادہ iPad فروخت ہو چکے تھے۔",
+          "en": "Yes, by September 2020 more than 500 million iPads had been sold.",
+          "hi": "जी हाँ, September 2020 तक 500 million से ज़्यादा iPad बिक चुके थे।"
+        },
+        {
+          "ur": "اس کہانی میں اب ایک بڑی کامیابی نظر آتی ہے۔",
+          "en": "In this story, a big success is now visible.",
+          "hi": "इस कहानी में अब एक बड़ी सफलता नज़र आती है।"
+        },
+        {
+          "ur": "لیکن یہ صرف ایک مالیت کی بات نہیں ہے۔",
+          "en": "But it is not just a matter of valuation.",
+          "hi": "लेकिन यह सिर्फ एक कीमत की बात नहीं है।coucou "
+        },
+        {
+          "ur": "لیکن کیا یہ سب سے بڑی کمپنی ہے؟",
+          "en": "But is it the biggest company?",
+          "hi": "लेकिन क्या यह सबसे बड़ी कंपनी है?"
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "modern_city",
+          "cam": 2,
+          "weight": 1.2,
+          "params": {}
+        },
+        {
+          "scene": "factory",
+          "cam": 2,
+          "weight": 1.0999999999999999,
+          "params": {}
+        },
+        {
+          "scene": "globe",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c5",
+      "title_en": "The Human & Design Element",
+      "lines": [
+        {
+          "ur": "آئیے اب ان چیزوں کو قریب سے دیکھتے ہیں۔",
+          "en": "Let's look at these things closely now.",
+          "hi": "आइए अब इन चीजों को करीब से देखते हैं।"
+        },
+        {
+          "ur": "Apple کے انڈسٹریل ڈیزائن رجسٹریشنز دو ہزار پچیس میں دنیا میں چھ th نمبر پر رہے۔",
+          "en": "Apple's industrial design registrations ranked 6th in the world in 2025.",
+          "hi": "Apple के इंडस्ट्रियल डिजाइन रजिस्ट्रेशन 2025 में दुनिया में 6th नंबर पर रहे।"
+        },
+        {
+          "ur": "لیکن کیا ان کے پاس کوئی خاص طاقت ہے؟",
+          "en": "But do they have any special power?",
+          "hi": "लेकिन क्या उनके पास कोई खास ताकत है?"
+        },
+        {
+          "ur": "جی ہاں، iPad Pro میں وہی M-series چپس استعمال ہوتے ہیں جو Mac میں ہیں۔",
+          "en": "Yes, the iPad Pro uses the same M-series chips as the Mac.",
+          "hi": "जी हाँ, iPad Pro में वही M-series चिप्स इस्तेमाल होते हैं जो Mac में हैं।"
+        },
+        {
+          "ur": "پھر دو ہزار تیرہ میں iPad کی سیلز سب سے زیادہ پہنچ گئیں۔",
+          "en": "Then in 2013, iPad sales peaked.",
+          "hi": "फिर 2013 में iPad की सेल्स सबसे ज्यादा पहुँच गईं।"
+        },
+        {
+          "ur": "اسی لیے لوگ ان پر بھروسہ کرتے تھے۔",
+          "en": "That is why people trusted them.",
+          "hi": "इसीलिए लोग इन पर भरोसा करते थे।"
+        },
+        {
+          "ur": "اب یہ سب کہاں جا رہا ہے؟",
+          "en": "Now where is all this going?",
+          "hi": "अब यह सब कहाँ जा रहा है?"
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "factory",
+          "cam": 3,
+          "weight": 1.2,
+          "params": {}
+        },
+        {
+          "scene": "timeline",
+          "cam": 0,
+          "weight": 1.5,
+          "params": {
+            "events": [
+              {
+                "when": "2010",
+                "label": "iPad Announced"
+              },
+              {
+                "when": "2018",
+                "label": "Trillion Dollar Valuation"
+              },
+              {
+                "when": "2025",
+                "label": "Five Trillion Valuation"
+              }
+            ]
+          }
+        },
+        {
+          "scene": "archive",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c6",
+      "title_en": "Crisis and Evolution",
+      "lines": [
+        {
+          "ur": "انیس سو ترانوے میں John Sculley کو CEO کے عہدے سے ہٹا دیا گیا۔",
+          "en": "In 1993, John Sculley was replaced as CEO.",
+          "hi": "1993 में John Sculley को CEO के पद से हटा दिया गया।"
+        },
+        {
+          "ur": "پھر انیس سو چھیانوے میں Gil Amelio نے Spindler کی جگہ لی۔",
+          "en": "Then in 1996, Gil Amelio replaced Spindler.",
+          "hi": "फिर 1996 में Gil Amelio ने Spindler की जगह ली।"
+        },
+        {
+          "ur": "لیکن انیس سو چورانوے میں Microsoft کے خلاف مقدمہ Microsoft کے حق میں فیصلہ ہوا۔",
+          "en": "But in 1994, the lawsuit against Microsoft was decided in Microsoft's favor.",
+          "hi": "लेकिन 1994 में Microsoft के खिलाफ मुकदमा Microsoft के पक्ष में तय हुआ।"
+        },
+        {
+          "ur": "کیا کمپنی مشکل میں تھی؟",
+          "en": "Was the company in trouble?",
+          "hi": "क्या कंपनी मुश्किल में थी?"
+        },
+        {
+          "ur": "اسی لیے Apple نے دو ہزار بیس میں اپنے سلیکن پر منتقل ہونے کا اعلان کیا۔",
+          "en": "That is why Apple announced the transition to its own silicon in 2020.",
+          "hi": "इसीलिए Apple ने 2020 में अपने सिलिकॉन पर जाने की घोषणा की।"
+        },
+        {
+          "ur": "اس move نے بیرونی سپلائی کرنے والوں پر انحصار کم کر دیا۔",
+          "en": "This move reduced reliance on external suppliers.",
+          "hi": "इस कदम ने बाहरी सप्लायर्स पर निर्भरता कम कर दी।"
+        },
+        {
+          "ur": "لیکن France نے Apple پر ایک ارب دس کروڑ یورو کا جرمانہ عائد کیا۔",
+          "en": "But France fined Apple €1.1 billion.",
+          "hi": "लेकिन France ने Apple पर €1.1 billion का जुर्माना लगाया।"
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "archive",
+          "cam": 3,
+          "weight": 1.2,
+          "params": {}
+        },
+        {
+          "scene": "ocean_ship",
+          "cam": 1,
+          "weight": 1.0999999999999999,
+          "params": {}
+        },
+        {
+          "scene": "modern_city",
+          "cam": 4,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c7",
+      "title_en": "The Future of Innovation",
+      "lines": [
+        {
+          "ur": "اب یہ کمپنی صرف ایک برانڈ نہیں رہی۔",
+          "en": "Now this company is no longer just a brand.",
+          "hi": "अब यह कंपनी सिर्फ एक ब्रांड नहीं रही।"
+        },
+        {
+          "ur": "لیکن اس کی طاقت کیا ہے؟",
+          "en": "But what is its power?",
+          "hi": "लेकिन इसकी ताकत क्या है?"
+        },
+        {
+          "ur": "جون دو ہزار تئیس میں Vision Pro کے آنے سے سب بدل گیا۔",
+          "en": "Everything changed with the arrival of Vision Pro in June 2023.",
+          "hi": "जून 2023 में Vision Pro के आने से सब बदल गया।"
+        },
+        {
+          "ur": "لیکن اس جرمانے کے باوجود Apple اب بھی بہت طاقتور ہے۔",
+          "en": "But despite this fine, Apple is still very powerful.",
+          "hi": "लेकिन इस जुर्माने के बावजूद Apple अब भी बहुत शक्तिशाली है।"
+        },
+        {
+          "ur": "آج یہ کمپنی دنیا کی معیشت پر اثر ڈالتی ہے۔",
+          "en": "Today, this company impacts the world's economy.",
+          "hi": "आज यह कंपनी दुनिया की अर्थव्यवस्था पर असर डालती है।"
+        },
+        {
+          "ur": "لیکن اس کا اصل اثر آج بھی نظر آتا ہے۔",
+          "en": "But its real impact is still visible today.",
+          "hi": "लेकिन इसका असली असर आज भी दिखता है।"
+        },
+        {
+          "ur": "یہ صرف ٹیکنالوجی نہیں، ہماری زندگی کا حصہ بن چکی ہے۔",
+          "en": "It is not just technology, it has become a part of our lives.",
+          "hi": "यह सिर्फ टेक्नोलॉजी नहीं, हमारी जिंदगी का हिस्सा बन चुकी है।"
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "globe",
+          "cam": 3,
+          "weight": 1.2,
+          "params": {}
+        },
+        {
+          "scene": "modern_city",
+          "cam": 5,
+          "weight": 1.0999999999999999,
+          "params": {}
+        },
+        {
+          "scene": "factory",
+          "cam": 4,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    }
+  ],
+  "shorts": [
+    {
+      "slug": "the-insane-growth-of-apple-s-market-value",
+      "title_en": "The Insane Growth of Apple's Market Value",
+      "lines": [
+        {
+          "ur": "رکیں، کیا آپ کو معلوم ہے کہ Apple نے دنیا کو کیسے حیران کر دیا؟",
+          "en": "Stop, do you know how Apple surprised the world?",
+          "hi": "रुकिए, क्या आप जानते हैं कि Apple ने दुनिया को कैसे हैरान कर दिया?"
+        },
+        {
+          "ur": "یہ کمپنی دو ہزار گیارہ سے زیادہ تر وقت دنیا کی سب سے بڑی کمپنی رہی ہے۔",
+          "en": "This company has been the world's largest company for most of the time since 2011.",
+          "hi": "यह कंपनी 2011 से अधिकांश समय दुनिया की सबसे बड़ी कंपनी रही है।"
+        },
+        {
+          "ur": "لیکن اس کی ترقی کی رفتار کو دیکھ کر آپ دنگ رہ جائیں گے۔",
+          "en": "But you will be stunned to see the pace of its growth.",
+          "hi": "लेकिन आप इसकी प्रगति की गति देखकर हैरान रह जाएंगे।"
+        },
+        {
+          "ur": "دو ہزار اٹھارہ میں Apple پہلی ایسی امریکی کمپنی بنی جس کی قیمت دس کھرب $ سے زیادہ ہو گئی۔",
+          "en": "In 2018, Apple became the first US company valued at over 1 trillion $.",
+          "hi": "2018 में Apple पहली ऐसी अमेरिकी कंपनी बनी जिसकी कीमत 1 trillion $ से अधिक हो गई।"
+        },
+        {
+          "ur": "پھر نومبر دو ہزار پچیس تک اس کی قیمت صرف پچاس کھرب $ سے کچھ زیادہ ہو گئی۔",
+          "en": "Then by November 2025, its value became just over 5 trillion $.",
+          "hi": "फिर November 2025 तक इसकी कीमत सिर्फ 5 trillion $ से कुछ अधिक हो गई।"
+        },
+        {
+          "ur": "کیا یہ ترقی ممکن تھی؟",
+          "en": "Was this growth possible?",
+          "hi": "क्या यह प्रगति संभव थी?"
+        },
+        {
+          "ur": "اسی لیے آج یہ نام پوری دنیا میں ایک طاقت بن چکا ہے۔",
+          "en": "That is why this name has become a power all over the world today.",
+          "hi": "इसीलिए आज यह नाम पूरी दुनिया में एक ताकत बन गया है।"
+        },
+        {
+          "ur": "آپ اس اتنی بڑی چھلانگ کے بارے میں کیا سوچتے ہیں؟",
+          "en": "What do you think about such a huge leap?",
+          "hi": "आप इतनी बड़ी छलांग के बारे में क्या सोचते हैं?"
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "modern_city",
+          "cam": 6,
+          "weight": 1.0,
+          "params": {}
+        },
+        {
+          "scene": "globe",
+          "cam": 4,
+          "weight": 1.0,
+          "params": {}
+        },
+        {
+          "scene": "modern_city",
+          "cam": 7,
+          "weight": 1.0,
+          "params": {}
+        },
+        {
+          "scene": "archive",
+          "cam": 4,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "slug": "how-apple-dominated-the-tablet-market",
+      "title_en": "How Apple Dominated the Tablet Market",
+      "lines": [
+        {
+          "ur": "رکیں، کیا آپ کو معلوم ہے Apple نے ٹیبلٹ کی دنیا کیسے بدلی؟",
+          "en": "Stop, do you know how Apple changed the tablet world?",
+          "hi": "रुकिए, क्या आप जानते हैं कि Apple ने टैबलेट की दुनिया कैसे बदली?"
+        },
+        {
+          "ur": "سب کچھ شروع ہوا ستائیس جنوری, دو ہزار دس کو جب پہلا iPad پیش کیا گیا۔",
+          "en": "Everything started on 27 January, 2010 when the first iPad was introduced.",
+          "hi": "सब कुछ 27 जनवरी, 2010 को शुरू हुआ जब पहला iPad पेश किया गया।"
+        },
+        {
+          "ur": "پھر اس نے مارکیٹ پر قبضہ کرنا شروع کر دیا۔",
+          "en": "Then it started to dominate the market.",
+          "hi": "फिर इसने बाजार पर कब्जा करना शुरू कर दिया।"
+        },
+        {
+          "ur": "کیا یہ واقعی اتنا مشہور ہو گیا؟",
+          "en": "Did it really become that popular?",
+          "hi": "क्या यह वाकई इतना मशहूर हो गया?"
+        },
+        {
+          "ur": "جی ہاں، دو ہزار بیس کے دوسرے سہ ماہی تک یہ سب سے زیادہ بکنے والا ٹیبلٹ رہا۔",
+          "en": "Yes, by the second quarter of 2020, it remained the best-selling tablet.",
+          "hi": "हाँ, 2020 की दूसरी तिमाही तक यह सबसे ज्यादा बिकने वाला टैबलेट रहा।"
+        },
+        {
+          "ur": "اسی لیے ستمبر دو ہزار بیس تک Apple نے پچاس کروڑ سے زیادہ iPads فروخت کر دیے۔",
+          "en": "That is why by September 2020, Apple sold more than 500 million iPads.",
+          "hi": "इसीलिए सितंबर 2020 तक Apple ने 500 million से ज्यादा iPads बेच दिए।"
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "modern_city",
+          "cam": 8,
+          "weight": 1.0,
+          "params": {}
+        },
+        {
+          "scene": "factory",
+          "cam": 5,
+          "weight": 1.0,
+          "params": {}
+        },
+        {
+          "scene": "modern_city",
+          "cam": 9,
+          "weight": 1.0,
+          "params": {}
+        },
+        {
+          "scene": "ocean_ship",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    }
+  ],
+  "origin": "local_model",
+  "series_topic_id": "topic-20261226-f0d71e",
+  "episode_id": "topic-20261226-f0d71e-p1",
+  "part_number": 1,
+  "total_parts": 2
+}

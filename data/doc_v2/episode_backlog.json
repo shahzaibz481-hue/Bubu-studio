@@ -262,5 +262,231 @@
         }
       ]
     }
+  },
+  {
+    "series_topic_id": "topic-20261226-f0d71e",
+    "part_number": 2,
+    "total_parts": 2,
+    "title": "Apple Inc. — Part 2 of 2",
+    "category_slug": "business-billionaires",
+    "target_duration_seconds": 240,
+    "scheduled_date": "2027-01-02",
+    "weekday_name": "Saturday",
+    "is_continuation": true,
+    "repeat_full_intro": false,
+    "continuation_hook": null,
+    "previous_part_id": "topic-20261226-f0d71e-p1",
+    "episode_id": "topic-20261226-f0d71e-p2",
+    "status": "scheduled",
+    "material": {
+      "article": {
+        "title": "Apple Inc.",
+        "url": "https://en.wikipedia.org/wiki/Apple_Inc.",
+        "coordinates": null,
+        "wikidata": {
+          "qid": "Q312",
+          "facts": [],
+          "bars": null
+        }
+      },
+      "second": [
+        {
+          "title": "BBC NEWS | Business | Apple enjoys ongoing iPod demand",
+          "url": "https://news.bbc.co.uk/2/hi/business/4625262.stm"
+        }
+      ],
+      "facts": [
+        {
+          "id": 21,
+          "claim": "The regulatory abuses occurred between 2005 and 2017.",
+          "quote": "According to the French regulators, the abuses occurred between 2005 and 2017",
+          "sources": [
+            "wiki"
+          ],
+          "status": "established",
+          "section": "Market power"
+        },
+        {
+          "id": 22,
+          "claim": "Epic Games sued Apple after the company removed Fortnite from its app store.",
+          "quote": "Epic Games, the maker of the popular game Fortnite, sued Apple and Google after Fortnite was removed from Apple's and Google's app stores.",
+          "sources": [
+            "wiki"
+          ],
+          "status": "established",
+          "section": "Market power"
+        },
+        {
+          "id": 23,
+          "claim": "Apple blocked Fortnite because it introduced a direct payment system to bypass fees.",
+          "quote": "The lawsuits came after Apple and Google blocked the game after it introduced a direct payment system that bypassed the fees that Apple and Google had imposed.",
+          "sources": [
+            "wiki"
+          ],
+          "status": "established",
+          "section": "Market power"
+        },
+        {
+          "id": 24,
+          "claim": "Apple faced criticism for its participation in the PRISM surveillance program.",
+          "quote": "The company has been criticized for alleged anti-competitive behavior and its alleged participation in the PRISM surveillance program.",
+          "sources": [
+            "wiki"
+          ],
+          "status": "established",
+          "section": "Criticism and controversies"
+        },
+        {
+          "id": 25,
+          "claim": "The company has faced scrutiny for business operations in nations with restrictive human rights records.",
+          "quote": "Furthermore, Apple has faced scrutiny for its business operations in nations with restrictive human rights records, such as China.",
+          "sources": [
+            "wiki"
+          ],
+          "status": "established",
+          "section": "Criticism and controversies"
+        },
+        {
+          "id": 26,
+          "claim": "Apple settled a shareholder lawsuit for $250 million on May 5, 2026.",
+          "quote": "On May 5, 2026, Apple settled for $250 million a shareholder lawsuit",
+          "sources": [
+            "wiki"
+          ],
+          "status": "established",
+          "section": "Criticism and controversies"
+        },
+        {
+          "id": 27,
+          "claim": "A shareholder lawsuit was filed in 2024 over delays in AI upgrades to Siri.",
+          "quote": "after the lawsuit was filed by Peter Landsheft in US federal court in California in 2024 over delays in AI upgrades to Siri.",
+          "sources": [
+            "wiki"
+          ],
+          "status": "established",
+          "section": "Criticism and controversies"
+        },
+        {
+          "id": 28,
+          "claim": "Apple has faced criticism regarding its market practices and labor conditions.",
+          "quote": "Apple has faced criticism regarding its market practices, labor conditions, and privacy policies.",
+          "sources": [
+            "wiki"
+          ],
+          "status": "established",
+          "section": "Criticism and controversies"
+        },
+        {
+          "id": 29,
+          "claim": "Concerns have been raised about restrictions on the right to repair.",
+          "quote": "Significant concerns have been raised about labor issues in its supply chain, restrictions on the right to repair",
+          "sources": [
+            "wiki"
+          ],
+          "status": "established",
+          "section": "Criticism and controversies"
+        },
+        {
+          "id": 30,
+          "claim": "Apple Energy, LLC is a wholly owned subsidiary of Apple.",
+          "quote": "Apple Energy, LLC is a wholly owned subsidiary of Apple that sells solar energy.",
+          "sources": [
+            "wiki"
+          ],
+          "status": "established",
+          "section": "Apple Energy"
+        },
+        {
+          "id": 31,
+          "claim": "Apple's solar farms in California and Nevada provide 217.9 megawatts of capacity.",
+          "quote": "As of June 6, 2016, Apple's solar farms in California and Nevada have been declared to provide 217.9 megawatts of solar generation capacity.",
+          "sources": [
+            "wiki"
+          ],
+          "status": "established",
+          "section": "Apple Energy"
+        },
+        {
+          "id": 32,
+          "claim": "Apple received approval to build a landfill gas energy plant in North Carolina.",
+          "quote": "Apple has received regulatory approval to construct a landfill gas energy plant in North Carolina to use the methane emissions to generate electricity.",
+          "sources": [
+            "wiki"
+          ],
+          "status": "established",
+          "section": "Apple Energy"
+        },
+        {
+          "id": 33,
+          "claim": "The North Carolina data center is powered entirely by renewable sources.",
+          "quote": "Apple's North Carolina data center is already powered entirely by renewable sources.",
+          "sources": [
+            "wiki"
+          ],
+          "status": "established",
+          "section": "Apple Energy"
+        },
+        {
+          "id": 34,
+          "claim": "Apple sold more than 14 million iPods in the last three months of 2005.",
+          "quote": "Apple sold more than 14 million of its iPod personal music players in the last three months of 2005",
+          "sources": [
+            "src1"
+          ],
+          "status": "established",
+          "section": "BBC NEWS | Business | Apple enjoys ongoing iPod demand"
+        },
+        {
+          "id": 35,
+          "claim": "Apple made a net profit of $565m in its fiscal first quarter.",
+          "quote": "it made a net profit of $565m (�320m), up from $255m a year earlier.",
+          "sources": [
+            "src1"
+          ],
+          "status": "established",
+          "section": "BBC NEWS | Business | Apple enjoys ongoing iPod demand"
+        },
+        {
+          "id": 36,
+          "claim": "Revenues rose 64% to $5.75bn during the quarter.",
+          "quote": "Revenues rose 64% to $5.75bn.",
+          "sources": [
+            "src1"
+          ],
+          "status": "established",
+          "section": "BBC NEWS | Business | Apple enjoys ongoing iPod demand"
+        },
+        {
+          "id": 37,
+          "claim": "Sales of Apple's computers totalled 1.25 million during the quarter.",
+          "quote": "Sales of Apple's computers totalled 1.25 million during the quarter, below market expectations.",
+          "sources": [
+            "src1"
+          ],
+          "status": "established",
+          "section": "BBC NEWS | Business | Apple enjoys ongoing iPod demand"
+        },
+        {
+          "id": 38,
+          "claim": "Apple estimates revenues of $4.3bn for its current second quarter.",
+          "quote": "It estimates it will achieve revenues of $4.3bn, below market expectations of $4.8bn.",
+          "sources": [
+            "src1"
+          ],
+          "status": "estimate",
+          "section": "BBC NEWS | Business | Apple enjoys ongoing iPod demand"
+        },
+        {
+          "id": 39,
+          "claim": "Apple has sold about 42 million iPods since October 2001.",
+          "quote": "The computer and electronics firm has now sold about 42 million iPods since their introduction in October 2001.",
+          "sources": [
+            "src1"
+          ],
+          "status": "established",
+          "section": "BBC NEWS | Business | Apple enjoys ongoing iPod demand"
+        }
+      ]
+    }
   }
 ]
