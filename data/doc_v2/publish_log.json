@@ -1330,7 +1330,7 @@
     "platform": "facebook",
     "mode": "main",
     "route": "api",
-    "status": "scheduled",
+    "status": "published",
     "publish_at": "2026-12-27T13:00:00+05:00",
     "tries": 1,
     "url": "https://facebook.com/1117105078007662",
@@ -1344,7 +1344,7 @@
     "approved_at": "2026-12-27T05:28:50.479839+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-27T03:36:44.157812+00:00",
-    "updated_at": "2026-12-27T06:04:22.041855+00:00",
+    "updated_at": "2026-12-27T09:03:08.559762+00:00",
     "history": [
       {
         "at": "2026-12-27T03:36:45.756198+00:00",
@@ -1398,6 +1398,11 @@
       },
       {
         "at": "2026-12-27T06:04:22.041870+00:00"
+      },
+      {
+        "at": "2026-12-27T09:03:08.559780+00:00",
+        "status": "published",
+        "error": ""
       }
     ],
     "finished": false,
