@@ -1,14 +1,14 @@
 {
- "updated": "2026-12-27T09:40:01Z",
+ "updated": "2026-12-27T10:36:45Z",
  "videos": [
   {
-   "id": "1117105078007662",
+   "id": "1522143479860387",
    "title": "Krakatoa: The Loudest Sound in History",
-   "url": "https://www.facebook.com/reel/1117105078007662/",
-   "created": "2026-12-27T05:29:19+0000",
+   "url": "https://www.facebook.com/reel/1522143479860387/",
+   "created": "2026-12-27T10:09:38+0000",
    "published": true,
    "scheduled": null,
-   "length": 231.75,
+   "length": 231.583,
    "likes": 0,
    "comments": 0,
    "views": null
@@ -869,11 +869,6 @@
  "likes": 1021,
  "total_views": 0,
  "history": [
-  {
-   "t": "2026-12-10T12:00Z",
-   "followers": 1022,
-   "views": 0
-  },
   {
    "t": "2026-12-10T14:00Z",
    "followers": 1022,
@@ -2546,6 +2541,11 @@
   },
   {
    "t": "2026-12-27T09:00Z",
+   "followers": 1021,
+   "views": 0
+  },
+  {
+   "t": "2026-12-27T10:00Z",
    "followers": 1021,
    "views": 0
   }
