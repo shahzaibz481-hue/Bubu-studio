@@ -37,7 +37,7 @@ def rules(data: Path | None = None) -> dict[str, dict[str, int]]:
 
 def settled(rows: list[dict[str, Any]], mode: str) -> list[dict[str, Any]]:
     """Films old enough to be compared, oldest first, with their views two days after they went out."""
-    return sorted((r for r in rows if r.get("mode") == mode and r.get("early_views") is not None), key=lambda r: r["published_at"])[-RECENT:]
+    return sorted((r for r in rows if r.get("platform", "youtube") == "youtube" and r.get("mode") == mode and r.get("early_views") is not None), key=lambda r: r["published_at"])[-RECENT:]
 
 
 def scores(rows: list[dict[str, Any]], mode: str) -> dict[str, dict[str, Any]]:
@@ -71,4 +71,4 @@ def remember(new: list[dict[str, Any]], old: list[dict[str, Any]], now: datetime
     for r in new:
         was = before.get((r["production_id"], r["platform"]), {}); r["early_views"] = was.get("early_views")
         if r["early_views"] is None and timedelta(hours=SETTLED) <= now - datetime.fromisoformat(r["published_at"]) <= timedelta(hours=SETTLED + 48): r["early_views"] = r["views"]
-    return new
+    fresh = {r["platform"] for r in new}; return [r for r in old if r["platform"] not in fresh] + new      # a platform that did not answer today keeps its last numbers

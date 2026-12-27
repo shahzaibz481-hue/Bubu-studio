@@ -95,6 +95,20 @@ class Posting(unittest.TestCase):
         with mock.patch.dict(sys.modules, {"bot.publish": mock.MagicMock(_yt=lambda: yt)}), mock.patch("bot.publish", mock.MagicMock(_yt=lambda: yt), create=True), mock.patch.dict("os.environ", {"YT_REFRESH_TOKEN": "x"}): P.make_public(rows, NOW, saved.append)
         self.assertEqual(yt.videos().list.call_args.kwargs["id"], "aaaaaaaaaaa,bbbbbbbbbbb"); self.assertEqual(yt.videos().update.call_count, 1); self.assertEqual(yt.videos().update.call_args.kwargs["body"], {"id": "aaaaaaaaaaa", "status": {"selfDeclaredMadeForKids": False, "privacyStatus": "public"}}); self.assertEqual(saved, ["late", "open"])
 
+    def test_tiktok_numbers_are_read_and_never_guessed(self):
+        base = "https://www.tiktok.com/@bubutoonss/video/"; rows = [{"production_id": "doc-a", "platform": "tiktok", "mode": "clip", "title": "T", "url": base + n, "status": "published", "publish_at": NOW.isoformat()} for n in ("111", "222")]; old = {"checked_at": "x", "followers": 5, "videos": {"222": {"views": 7, "likes": 0, "comments": 0, "shares": 0}}}
+        page = lambda u: {"followerCount": 162} if "/video/" not in u else {"playCount": 34, "diggCount": 1} if u.endswith("111") else {}
+        c = P.tiktok_counts(rows, old, NOW, page, 0); self.assertEqual((c["followers"], c["videos"]["111"]["views"], c["videos"]["222"]["views"], list(c["days"].values())[0]["views_total"]), (162, 34, 7, 41))
+        self.assertEqual(P.tiktok_counts(rows, old, NOW, lambda u: {}, 0), old); seen = P.tiktok_views(rows, {"doc-a": {"category_slug": "s"}}, c); self.assertEqual([x["views"] for x in seen], [34, 7])
+        kept = P.seo_learning.remember([{"production_id": "a", "platform": "youtube", "published_at": NOW.isoformat(), "views": 1}], seen, NOW); self.assertEqual([x["platform"] for x in kept], ["tiktok", "tiktok", "youtube"])
+
+    def test_facebook_posts_count_only_when_public(self):
+        row = {"key": "k", "platform": "facebook", "status": "scheduled", "url": "https://facebook.com/1", "publish_at": (NOW - timedelta(hours=1)).isoformat()}
+        for answer, want in (({"published": True}, ["k"]), ({"published": False}, []), ({"error": {"message": "no"}}, [])):
+            saved = []; web = mock.MagicMock(); web.get.return_value.json.return_value = answer
+            with mock.patch.dict(sys.modules, {"requests": web, "bot.publish": mock.MagicMock()}), mock.patch("bot.publish", mock.MagicMock(), create=True), mock.patch.dict("os.environ", {"FB_PAGE_TOKEN": "x", "FB_PAGE_ID": "1"}): P.facebook_live([row, {**row, "publish_at": (NOW + timedelta(hours=1)).isoformat()}], NOW, saved.append)
+            self.assertEqual(saved, want)
+
 
 if __name__ == "__main__":
     unittest.main()

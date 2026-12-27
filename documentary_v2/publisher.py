@@ -293,6 +293,48 @@ def views(rows: list[dict[str, Any]], items: dict[str, dict[str, Any]]) -> list[
     return [{"production_id": films[v["id"]]["production_id"], "category_slug": items[films[v["id"]]["production_id"]]["category_slug"], "platform": "youtube", "mode": films[v["id"]]["mode"], "title": films[v["id"]]["title"], "url": films[v["id"]]["url"], "style": films[v["id"]].get("style", "search"), "published_at": films[v["id"]]["publish_at"], "views": int(v["statistics"].get("viewCount", 0)), "likes": int(v["statistics"].get("likeCount", 0)), "comments": int(v["statistics"].get("commentCount", 0)), "checked_at": utc_now_iso()} for v in got]
 
 
+TIKTOK = "https://www.tiktok.com/@bubutoonss"
+
+
+def tiktok_page(url: str) -> dict[str, Any]:
+    """The counters that TikTok shows to everybody on a public page; no login and no key."""
+    with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "BubuStudio-stats/1.0"}), timeout=30) as r: m = re.search(r'"stats":(\{[^{}]*\})', r.read().decode("utf-8", "replace"))
+    return json.loads(m.group(1)) if m else {}
+
+
+def tiktok_counts(rows: list[dict[str, Any]], old: dict[str, Any], now: datetime, page: Callable[[str], dict[str, Any]] = tiktok_page, rest: float = 3) -> dict[str, Any]:
+    """Views, likes and followers of our own TikTok posts. A post that cannot be read keeps its last known numbers; nothing is ever guessed."""
+    out = {"checked_at": old.get("checked_at", ""), "followers": old.get("followers"), "videos": dict(old.get("videos") or {}), "days": dict(old.get("days") or {})}; read = 0
+    for url in [TIKTOK, *[r["url"] for r in rows if r["platform"] == "tiktok" and "/video/" in r["url"] and r["status"] != "withdrawn"][-40:]]:
+        try: st = page(url)
+        except (OSError, ValueError) as exc: print(f"[publish] TikTok page not read: {type(exc).__name__}"); st = {}
+        if "/video/" not in url and "followerCount" in st: out["followers"] = int(st["followerCount"])
+        elif "playCount" in st: read += 1; out["videos"][url.rstrip("/").rsplit("/", 1)[1]] = {"views": int(st["playCount"]), "likes": int(st.get("diggCount", 0)), "comments": int(st.get("commentCount", 0)), "shares": int(st.get("shareCount", 0))}
+        time.sleep(rest)
+    if not read: return old
+    out["checked_at"] = utc_now_iso(); out["days"][now.astimezone(PKT).date().isoformat()] = {"followers": out["followers"], "views_total": sum(v["views"] for v in out["videos"].values())}
+    out["days"] = dict(sorted(out["days"].items())[-120:]); return out
+
+
+def tiktok_views(rows: list[dict[str, Any]], items: dict[str, dict[str, Any]], counts: dict[str, Any]) -> list[dict[str, Any]]:
+    """The same shape as `views`, so that TikTok's posting times are learned from its own viewers."""
+    seen = counts.get("videos") or {}; vid = lambda r: r["url"].rstrip("/").rsplit("/", 1)[-1]
+    return [{"production_id": r["production_id"], "category_slug": items[r["production_id"]]["category_slug"], "platform": "tiktok", "mode": r["mode"], "title": r["title"], "url": r["url"], "published_at": r["publish_at"], **{k: seen[vid(r)][k] for k in ("views", "likes", "comments", "shares")}, "checked_at": counts["checked_at"]} for r in rows if r["platform"] == "tiktok" and r["production_id"] in items and vid(r) in seen]
+
+
+def facebook_live(rows: list[dict[str, Any]], now: datetime, save: Callable[[str], Any]) -> None:
+    """A Facebook post counts as posted only when Facebook itself says that it is public."""
+    late = [r for r in rows if r["platform"] == "facebook" and r["status"] == "scheduled" and r["url"] and datetime.fromisoformat(r["publish_at"]) < now - timedelta(minutes=10)]
+    if not late or not os.environ.get("FB_PAGE_TOKEN"): return
+    import requests
+    from bot import publish
+    token = publish._fb_page_token(os.environ["FB_PAGE_ID"], os.environ["FB_PAGE_TOKEN"])
+    for r in late:
+        a = requests.get(f"https://graph.facebook.com/v21.0/{r['url'].rstrip('/').rsplit('/', 1)[1]}", params={"fields": "published", "access_token": token}, timeout=60).json()
+        if a.get("published") is True: save(r["key"]); print(f"[publish] {r['key']}: Facebook shows it to everybody")
+        else: print(f"::warning::{r['key']}: not public on Facebook yet: {str((a.get('error') or {}).get('message') or a.get('published'))[:160]}")
+
+
 def routes() -> dict[str, str]:
     """YouTube moves to GitHub by itself once Google's audit has passed (checked twice a week on main)."""
     try:
@@ -329,7 +371,11 @@ def cmd_run(owner: str) -> int:
     try: finish_youtube(rows, {i["production_id"]: i for i in load(DATA / "review_queue.json", [])}, lambda k: with_state(lambda: mark(DATA, k, finished=True), f"doc-v2: YouTube details set {k}"))
     except Exception as exc: print(f"::warning::YouTube language and playlist not set: {type(exc).__name__}: {str(exc)[:200]}")          # a bonus: it never stops the posting
     now = datetime.now(timezone.utc)
-    if seen := views(rows, {i["production_id"]: i for i in load(DATA / "review_queue.json", [])}): with_state(lambda: atomic_write_json(DATA / "performance.json", seo_learning.remember([dict(x) for x in seen], load(DATA / "performance.json", []), now)), "doc-v2: views of posted documentaries")
+    try: facebook_live(rows, now, lambda k: with_state(lambda: mark(DATA, k, status="published", error=""), f"doc-v2: public on Facebook {k}"))
+    except Exception as exc: print(f"::warning::Facebook state not checked: {type(exc).__name__}")
+    films = {i["production_id"]: i for i in load(DATA / "review_queue.json", [])}; counts = tiktok_counts(rows, load(DATA / "tiktok_stats.json", {}), now)
+    if counts: with_state(lambda: atomic_write_json(DATA / "tiktok_stats.json", counts), "doc-v2: TikTok views")
+    if seen := views(rows, films) + tiktok_views(rows, films, counts): with_state(lambda: atomic_write_json(DATA / "performance.json", seo_learning.remember([dict(x) for x in seen], load(DATA / "performance.json", []), now)), "doc-v2: views of posted documentaries")
     for name, step in (("titles", lambda: with_state(lambda: retitle(DATA, now), "doc-v2: another title for films few people found")), ("live texts", lambda: edit_live(load(DATA / LOG, []), lambda k, **f: with_state(lambda: mark(DATA, k, **f), f"doc-v2: live text {k}"))), ("channel keywords", channel_keywords)):
         try: step()
         except Exception as exc: print(f"::warning::{name}: {type(exc).__name__}: {str(exc)[:200]}")          # improvements never stop the posting

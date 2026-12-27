@@ -18,15 +18,19 @@ const ytId=u=>(/(?:v=|youtu\.be\/|shorts\/)([\w-]{11})/.exec(u||"")||[])[1]||"",
 const get=async(u,d)=>{try{const r=await fetch(u+(u.includes("?")?"&":"?")+"t="+Date.now(),{cache:"no-store",signal:AbortSignal.timeout(12000)});return r.ok?await r.json():d}catch(e){return d}};
 let cache=null,at=0;
 function load(force){if(cache&&!force&&Date.now()-at<12e4)return cache;at=Date.now();
-  return cache=Promise.all([get(ROOT+"batches.json",{}),get(ROOT+"channel.json",{}),get(ROOT+"channel_audit.json",{}),get(ROOT+"facebook.json",{}),get(ROOT+"daily_stats.json",{}),get(ROOT+"shared/tiktok_links.json",{}),get(RAW+"main/data/stats/history.json",{}),get(V2+"publish_log.json",[]),get(V2+"review_queue.json",[])])
-    .then(([batches,channel,audit,facebook,daily,tt,history,log,queue])=>({batches:batches.batches||[],channel,audit,facebook,daily,tt,days:history.days||{},log,queue}))}
+  return cache=Promise.all([get(ROOT+"batches.json",{}),get(ROOT+"channel.json",{}),get(ROOT+"channel_audit.json",{}),get(ROOT+"facebook.json",{}),get(ROOT+"daily_stats.json",{}),get(ROOT+"shared/tiktok_links.json",{}),get(RAW+"main/data/stats/history.json",{}),get(V2+"publish_log.json",[]),get(V2+"review_queue.json",[]),get(V2+"tiktok_stats.json",{})])
+    .then(([batches,channel,audit,facebook,daily,tt,history,log,queue,pub])=>publicTikTok({batches:batches.batches||[],channel,audit,facebook,daily,tt,days:history.days||{},log,queue},pub))}
+/* Until TikTok is connected, the counters on its public pages are used: the studio reads them itself. */
+function publicTikTok(D,pub){if(((D.daily.platforms||{}).tiktok||{}).available||!pub.checked_at)return D;
+  const days={...D.days},ds=Object.keys(pub.days||{}).sort();ds.forEach((d,i)=>{days[d]={...days[d],tiktok:{available:true,followers:pub.days[d].followers,views_total:pub.days[d].views_total,videos:i===ds.length-1?pub.videos:{}}}});
+  return{...D,days,daily:{...D.daily,platforms:{...D.daily.platforms,tiktok:{available:true,followers:pub.followers,updated:pub.checked_at}}}}}
 
 /* One shape for every post: {title,url,when,state,studio,kind,views,likes,comments,shares} */
 const KIND={main:"Main video",short:"Short",clip:"Part"},key=k=>/^short/.test(k)?"Short":/^tiktok/.test(k)?"TikTok video":k==="main"?"Main video":"Video";
 function posts(D,p){
   const rows=[],newest=Object.keys(D.days).sort().reverse().map(d=>(D.days[d][p]||{})).find(x=>x.available&&Object.keys(x.videos||{}).length)||{videos:{}};
   const docs=(D.log||[]).filter(r=>r.platform===p),kind=r=>r.mode==="clip"?(/Part \d/.exec(r.title)||["Part"])[0]:KIND[r.mode]||"Video";
-  const doc=(r,n={})=>rows.push({title:r.title,url:r.url,when:r.publish_at,studio:"documentary",kind:kind(r),state:r.status==="scheduled"&&ms(r.publish_at)<Date.now()?"posted":r.status==="published"?"posted":r.status,error:r.error,views:n.views,likes:n.likes,comments:n.comments,shares:n.shares});
+  const doc=(r,n={})=>rows.push({title:r.title,url:r.url,when:r.publish_at,studio:"documentary",kind:kind(r),state:r.status==="scheduled"&&ms(r.publish_at)<Date.now()?(r.url?"posted":"unconfirmed"):r.status==="published"?"posted":r.status,error:r.error,views:n.views,likes:n.likes,comments:n.comments,shares:n.shares});
   const items=f=>D.batches.forEach(b=>Object.entries(b[f]||{}).forEach(([k,u])=>rows.push(card(b,k,u))));
   const card=(b,k,u)=>{const i=(b.items||[]).find(x=>x.key===k)||{};return{title:i.title||key(k),url:u,when:b.date+"T12:00:00+05:00",studio:"cartoon",kind:key(k),state:"posted"}};
   if(p==="youtube"){
@@ -66,7 +70,7 @@ function gap(D,p){
   return""}
 
 /* ---------- screen ---------- */
-const STATE={posted:["Posted","ok"],published:["Posted","ok"],scheduled:["Scheduled","wa"],pending:["Waiting for its time","wa"],paused:["Posting is switched off","wa"],posting:["Uploading","wa"],stopped:["Not posted: cartoon posting is frozen","mu"],private:["Private, not posted","mu"],unlisted:["Unlisted","mu"],failed:["Not posted","bad"],check:["Please check","bad"],withdrawn:["Stopped","mu"],unknown:["Status not known","mu"]};
+const STATE={posted:["Posted","ok"],published:["Posted","ok"],scheduled:["Scheduled","wa"],pending:["Waiting for its time","wa"],paused:["Posting is switched off","wa"],posting:["Uploading","wa"],stopped:["Not posted: cartoon posting is frozen","mu"],private:["Private, not posted","mu"],unlisted:["Unlisted","mu"],failed:["Not posted","bad"],check:["Please check","bad"],withdrawn:["Stopped","mu"],unconfirmed:["Time has passed, not confirmed yet","wa"],unknown:["Status not known","mu"]};
 const WAIT=["scheduled","pending","posting","paused"];
 const css=`.bacc{--t:var(--ink,var(--tx));--m:var(--soft,var(--mu));--b:var(--stroke,var(--bd));--p:var(--s2,var(--sf2));color:var(--t);display:grid;gap:16px;min-width:0}.bacc a{color:inherit;text-underline-offset:3px}.bacc h3,.bacc h4,.bacc p{margin:0}.bacc h3{font-size:1.2rem}.bacc h4{font-size:1rem}
 .bacc .top{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}.bacc .mut{color:var(--m);font-size:.875rem;line-height:1.45}.bacc .num{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px}.bacc .num div{background:var(--p);border-radius:12px;padding:12px 14px;font-size:.875rem;color:var(--m)}.bacc .num b{display:block;font-size:1.5rem;line-height:1.25;color:var(--t);font-variant-numeric:tabular-nums}
