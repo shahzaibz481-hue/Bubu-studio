@@ -9,8 +9,15 @@ from documentary_v2.packs import DATA_SCENES
 
 CLOSE = 1.14            # how much closer the second view is
 MIN_VIEW = 2.0          # seconds a view stays at least
-VIVID = "curves=all='0/0 0.2/0.27 0.5/0.62 0.8/0.89 1/1',vibrance=intensity=0.35,"          # brighter middle tones and stronger pale colours; strong colours and white stay as they are
 PUSH = 10               # frames of the quick move at the very start
+
+
+def vivid(size: tuple[int, int], fps: int) -> str:
+    """Bright, many-coloured pictures from any source, black and white photographs too: lighter middle tones, warm light against
+    cool shadows, and a slowly moving wash of orange, pink and turquoise light that leaves black black and white white."""
+    return ("curves=all='0/0 0.2/0.27 0.5/0.62 0.8/0.89 1/1',vibrance=intensity=0.35,colorbalance=rh=.10:gh=.03:bh=-.12:rm=.04:bm=-.05,format=gbrp[vivid];"
+            f"gradients=s=192x108:c0=0xFF7A1A:c1=0x808080:c2=0xFF3D9A:c3=0x18C8E8:nb_colors=4:type=linear:speed=0.012:seed=7:rate={fps}:x0=0:y0=0:x1=191:y1=107,scale={size[0]}:{size[1]}:flags=bicubic,setsar=1,format=gbrp[light];"
+            "[vivid][light]blend=all_mode=softlight:all_opacity=0.7:shortest=1,format=yuv420p,")
 
 
 def dark_frames(shots: list[dict[str, Any]], fps: float, first: int, last: int) -> int:
