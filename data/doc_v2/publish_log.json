@@ -1141,10 +1141,10 @@
     "platform": "tiktok",
     "mode": "short",
     "route": "vidiq",
-    "status": "scheduled",
+    "status": "published",
     "publish_at": "2026-12-26T22:30:00+05:00",
     "tries": 0,
-    "url": "",
+    "url": "https://www.tiktok.com/@bubutoonss/video/7723956242913299732",
     "error": "",
     "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261225-business-bil-65565d7f/short-02_v2.mp4",
     "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261225-business-bil-65565d7f/short-02.jpg",
@@ -1155,7 +1155,7 @@
     "approved_at": "2026-12-26T04:20:11.378366+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-26T04:20:29.875944+00:00",
-    "updated_at": "2026-12-27T07:08:58.678884+00:00",
+    "updated_at": "2026-12-27T12:23:15.257435+00:00",
     "history": [
       {
         "at": "2026-12-26T06:21:48.405975+00:00",
@@ -1179,6 +1179,12 @@
         "at": "2026-12-27T07:08:58.678891+00:00",
         "status": "scheduled",
         "url": "",
+        "error": ""
+      },
+      {
+        "at": "2026-12-27T12:23:15.257444+00:00",
+        "status": "published",
+        "url": "https://www.tiktok.com/@bubutoonss/video/7723956242913299732",
         "error": ""
       }
     ],
@@ -1280,10 +1286,10 @@
     "platform": "youtube",
     "mode": "main",
     "route": "vidiq",
-    "status": "posting",
+    "status": "scheduled",
     "publish_at": "2026-12-27T18:00:00+05:00",
     "tries": 0,
-    "url": "",
+    "url": "https://www.youtube.com/watch?v=_N7a6Svkri0",
     "error": "",
     "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/main_v2.mp4",
     "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/main.jpg",
@@ -1316,7 +1322,7 @@
     "approved_at": "2026-12-27T05:28:50.479839+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-27T03:36:44.157788+00:00",
-    "updated_at": "2026-12-27T12:21:37.602192+00:00",
+    "updated_at": "2026-12-27T12:23:15.246023+00:00",
     "history": [
       {
         "at": "2026-12-27T04:12:37.531450+00:00",
@@ -1333,11 +1339,18 @@
         "status": "posting",
         "url": "",
         "error": ""
+      },
+      {
+        "at": "2026-12-27T12:23:15.246057+00:00",
+        "status": "scheduled",
+        "url": "https://www.youtube.com/watch?v=_N7a6Svkri0",
+        "error": ""
       }
     ],
     "finished": false,
     "audience_checked": false,
-    "seen_public": false
+    "seen_public": false,
+    "post_id": "71c641ce-7d44-482b-9c7b-cc4df1dccfe9"
   },
   {
     "key": "doc2-20261226-hidden-world-f2467d59|facebook",
@@ -1504,10 +1517,10 @@
     "platform": "instagram",
     "mode": "clip",
     "route": "vidiq",
-    "status": "scheduled",
+    "status": "published",
     "publish_at": "2026-12-27T12:15:00+05:00",
     "tries": 0,
-    "url": "",
+    "url": "https://www.instagram.com/reel/DhcXiaXCgI7/",
     "error": "",
     "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/part-01_v2.mp4",
     "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/part-01.jpg",
@@ -1518,7 +1531,7 @@
     "approved_at": "2026-12-27T05:28:50.502769+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-27T03:36:44.157859+00:00",
-    "updated_at": "2026-12-27T07:08:58.638282+00:00",
+    "updated_at": "2026-12-27T12:23:15.260220+00:00",
     "history": [
       {
         "at": "2026-12-27T04:12:37.543506+00:00",
@@ -1541,6 +1554,12 @@
         "status": "scheduled",
         "url": "",
         "error": ""
+      },
+      {
+        "at": "2026-12-27T12:23:15.260228+00:00",
+        "status": "published",
+        "url": "https://www.instagram.com/reel/DhcXiaXCgI7/",
+        "error": ""
       }
     ],
     "finished": false,
@@ -1554,10 +1573,10 @@
     "platform": "tiktok",
     "mode": "clip",
     "route": "vidiq",
-    "status": "scheduled",
+    "status": "published",
     "publish_at": "2026-12-27T13:30:00+05:00",
     "tries": 0,
-    "url": "",
+    "url": "https://www.tiktok.com/@bubutoonss/video/7723898278156225812",
     "error": "",
     "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/part-02_v2.mp4",
     "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/part-02.jpg",
@@ -1568,7 +1587,7 @@
     "approved_at": "2026-12-27T05:28:50.509746+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-27T03:36:44.157884+00:00",
-    "updated_at": "2026-12-27T07:08:58.641081+00:00",
+    "updated_at": "2026-12-27T12:23:15.263090+00:00",
     "history": [
       {
         "at": "2026-12-27T04:12:37.546613+00:00",
@@ -1591,6 +1610,12 @@
         "status": "scheduled",
         "url": "",
         "error": ""
+      },
+      {
+        "at": "2026-12-27T12:23:15.263098+00:00",
+        "status": "published",
+        "url": "https://www.tiktok.com/@bubutoonss/video/7723898278156225812",
+        "error": ""
       }
     ],
     "finished": false,
@@ -1604,10 +1629,10 @@
     "platform": "instagram",
     "mode": "clip",
     "route": "vidiq",
-    "status": "scheduled",
+    "status": "published",
     "publish_at": "2026-12-27T13:45:00+05:00",
     "tries": 0,
-    "url": "",
+    "url": "https://www.instagram.com/reel/Dhch7I1hWxp/",
     "error": "",
     "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/part-02_v2.mp4",
     "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/part-02.jpg",
@@ -1618,7 +1643,7 @@
     "approved_at": "2026-12-27T05:28:50.509746+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-27T03:36:44.157903+00:00",
-    "updated_at": "2026-12-27T07:08:58.643697+00:00",
+    "updated_at": "2026-12-27T12:23:15.265854+00:00",
     "history": [
       {
         "at": "2026-12-27T04:12:37.549820+00:00",
@@ -1641,6 +1666,12 @@
         "status": "scheduled",
         "url": "",
         "error": ""
+      },
+      {
+        "at": "2026-12-27T12:23:15.265861+00:00",
+        "status": "published",
+        "url": "https://www.instagram.com/reel/Dhch7I1hWxp/",
+        "error": ""
       }
     ],
     "finished": false,
@@ -1654,10 +1685,10 @@
     "platform": "tiktok",
     "mode": "clip",
     "route": "vidiq",
-    "status": "scheduled",
+    "status": "published",
     "publish_at": "2026-12-27T15:00:00+05:00",
     "tries": 0,
-    "url": "",
+    "url": "https://www.tiktok.com/@bubutoonss/video/7723922084849650945",
     "error": "",
     "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/part-03_v2.mp4",
     "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/part-03.jpg",
@@ -1668,7 +1699,7 @@
     "approved_at": "2026-12-27T05:28:50.516488+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-27T03:36:44.157930+00:00",
-    "updated_at": "2026-12-27T07:08:58.646263+00:00",
+    "updated_at": "2026-12-27T12:23:15.268682+00:00",
     "history": [
       {
         "at": "2026-12-27T04:12:37.553026+00:00",
@@ -1691,6 +1722,12 @@
         "status": "scheduled",
         "url": "",
         "error": ""
+      },
+      {
+        "at": "2026-12-27T12:23:15.268689+00:00",
+        "status": "published",
+        "url": "https://www.tiktok.com/@bubutoonss/video/7723922084849650945",
+        "error": ""
       }
     ],
     "finished": false,
@@ -1704,10 +1741,10 @@
     "platform": "instagram",
     "mode": "clip",
     "route": "vidiq",
-    "status": "scheduled",
+    "status": "published",
     "publish_at": "2026-12-27T15:15:00+05:00",
     "tries": 0,
-    "url": "",
+    "url": "https://www.instagram.com/reel/DhcsIkQMzSM/",
     "error": "",
     "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/part-03_v2.mp4",
     "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/part-03.jpg",
@@ -1718,7 +1755,7 @@
     "approved_at": "2026-12-27T05:28:50.516488+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-27T03:36:44.157952+00:00",
-    "updated_at": "2026-12-27T07:08:58.648929+00:00",
+    "updated_at": "2026-12-27T12:23:15.271435+00:00",
     "history": [
       {
         "at": "2026-12-27T04:12:37.556394+00:00",
@@ -1741,6 +1778,12 @@
         "status": "scheduled",
         "url": "",
         "error": ""
+      },
+      {
+        "at": "2026-12-27T12:23:15.271442+00:00",
+        "status": "published",
+        "url": "https://www.instagram.com/reel/DhcsIkQMzSM/",
+        "error": ""
       }
     ],
     "finished": false,
@@ -1754,10 +1797,10 @@
     "platform": "tiktok",
     "mode": "clip",
     "route": "vidiq",
-    "status": "scheduled",
+    "status": "published",
     "publish_at": "2026-12-27T16:30:00+05:00",
     "tries": 0,
-    "url": "",
+    "url": "https://www.tiktok.com/@bubutoonss/video/7723944917852015893",
     "error": "",
     "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/part-04_v2.mp4",
     "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/part-04.jpg",
@@ -1768,7 +1811,7 @@
     "approved_at": "2026-12-27T05:28:50.523389+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-27T03:36:44.157985+00:00",
-    "updated_at": "2026-12-27T07:08:58.652310+00:00",
+    "updated_at": "2026-12-27T12:23:15.274241+00:00",
     "history": [
       {
         "at": "2026-12-27T04:12:37.559770+00:00",
@@ -1791,6 +1834,12 @@
         "status": "scheduled",
         "url": "",
         "error": ""
+      },
+      {
+        "at": "2026-12-27T12:23:15.274248+00:00",
+        "status": "published",
+        "url": "https://www.tiktok.com/@bubutoonss/video/7723944917852015893",
+        "error": ""
       }
     ],
     "finished": false,
@@ -1804,10 +1853,10 @@
     "platform": "instagram",
     "mode": "clip",
     "route": "vidiq",
-    "status": "scheduled",
+    "status": "published",
     "publish_at": "2026-12-27T16:45:00+05:00",
     "tries": 0,
-    "url": "",
+    "url": "https://www.instagram.com/reel/Dhc2bq0vHpY/",
     "error": "",
     "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/part-04_v2.mp4",
     "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/part-04.jpg",
@@ -1818,7 +1867,7 @@
     "approved_at": "2026-12-27T05:28:50.523389+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-27T03:36:44.158013+00:00",
-    "updated_at": "2026-12-27T07:08:58.654981+00:00",
+    "updated_at": "2026-12-27T12:23:15.276892+00:00",
     "history": [
       {
         "at": "2026-12-27T04:12:37.563548+00:00",
@@ -1840,6 +1889,12 @@
         "at": "2026-12-27T07:08:58.654988+00:00",
         "status": "scheduled",
         "url": "",
+        "error": ""
+      },
+      {
+        "at": "2026-12-27T12:23:15.276900+00:00",
+        "status": "published",
+        "url": "https://www.instagram.com/reel/Dhc2bq0vHpY/",
         "error": ""
       }
     ],
@@ -2054,10 +2109,10 @@
     "platform": "youtube",
     "mode": "short",
     "route": "vidiq",
-    "status": "posting",
+    "status": "scheduled",
     "publish_at": "2026-12-27T20:30:00+05:00",
     "tries": 0,
-    "url": "",
+    "url": "https://www.youtube.com/watch?v=DSoapj2DU5w",
     "error": "",
     "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/short-01_v2.mp4",
     "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/short-01.jpg",
@@ -2090,7 +2145,7 @@
     "approved_at": "2026-12-27T05:28:50.487874+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-27T03:36:44.158181+00:00",
-    "updated_at": "2026-12-27T12:21:37.605409+00:00",
+    "updated_at": "2026-12-27T12:23:15.251794+00:00",
     "history": [
       {
         "at": "2026-12-27T04:12:37.585998+00:00",
@@ -2107,11 +2162,18 @@
         "status": "posting",
         "url": "",
         "error": ""
+      },
+      {
+        "at": "2026-12-27T12:23:15.251804+00:00",
+        "status": "scheduled",
+        "url": "https://www.youtube.com/watch?v=DSoapj2DU5w",
+        "error": ""
       }
     ],
     "finished": false,
     "audience_checked": false,
-    "seen_public": false
+    "seen_public": false,
+    "post_id": "43fb6126-bc25-48ab-a7bf-91c5caa9cfb0"
   },
   {
     "key": "doc2-20261226-hidden-world-f2467d59-short-01|tiktok",
@@ -2301,10 +2363,10 @@
     "platform": "youtube",
     "mode": "short",
     "route": "vidiq",
-    "status": "posting",
+    "status": "scheduled",
     "publish_at": "2026-12-27T22:00:00+05:00",
     "tries": 0,
-    "url": "",
+    "url": "https://www.youtube.com/watch?v=Ygw9B080h4M",
     "error": "",
     "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/short-02_v2.mp4",
     "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/short-02.jpg",
@@ -2337,7 +2399,7 @@
     "approved_at": "2026-12-27T05:28:50.495703+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-27T03:36:44.158299+00:00",
-    "updated_at": "2026-12-27T12:21:37.608275+00:00",
+    "updated_at": "2026-12-27T12:23:15.254693+00:00",
     "history": [
       {
         "at": "2026-12-27T04:12:37.606814+00:00",
@@ -2354,11 +2416,18 @@
         "status": "posting",
         "url": "",
         "error": ""
+      },
+      {
+        "at": "2026-12-27T12:23:15.254701+00:00",
+        "status": "scheduled",
+        "url": "https://www.youtube.com/watch?v=Ygw9B080h4M",
+        "error": ""
       }
     ],
     "finished": false,
     "audience_checked": false,
-    "seen_public": false
+    "seen_public": false,
+    "post_id": "212f1a66-2671-4ca6-a212-8c3ff81a687b"
   },
   {
     "key": "doc2-20261226-hidden-world-f2467d59-short-02|tiktok",
