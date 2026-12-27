@@ -252,5 +252,26 @@
         "url": "https://en.wikipedia.org/wiki/1883_eruption_of_Krakatoa"
       }
     ]
+  },
+  {
+    "production_id": "doc2-20261227-hidden-world-e326a727",
+    "pack_id": "lake-vostok-hidden-lake",
+    "topic": "Lake Vostok: The Lake Buried Under 4 km of Ice",
+    "category_slug": "hidden-world-geography",
+    "subject": "Lake Vostok",
+    "series_topic_id": null,
+    "status": "in_production",
+    "sources": [
+      {
+        "id": "nasa",
+        "title": "NASA Earthdata: Fathoming Antarctica",
+        "url": "https://www.earthdata.nasa.gov/news/feature-articles/fathoming-antarctica"
+      },
+      {
+        "id": "wiki",
+        "title": "Wikipedia: Lake Vostok",
+        "url": "https://en.wikipedia.org/wiki/Lake_Vostok"
+      }
+    ]
   }
 ]

@@ -357,5 +357,30 @@
     "redo": {
       "13": 2
     }
+  },
+  {
+    "production_id": "doc2-20261227-hidden-world-e326a727",
+    "started_at": "2026-12-27T13:39:36.687475+00:00",
+    "status": "running",
+    "attempts": 1,
+    "stages": {
+      "research": {
+        "status": "done",
+        "at": "2026-12-27T13:39:36.687497+00:00"
+      },
+      "script": {
+        "status": "done",
+        "at": "2026-12-27T13:39:36.689147+00:00"
+      },
+      "fact_check": {
+        "status": "done",
+        "at": "2026-12-27T13:39:36.690227+00:00"
+      }
+    },
+    "log": [],
+    "title": "Lake Vostok: The Lake Buried Under 4 km of Ice",
+    "pack_id": "lake-vostok-hidden-lake",
+    "category_slug": "hidden-world-geography",
+    "updated_at": "2026-12-27T13:39:36.690219+00:00"
   }
 ]
