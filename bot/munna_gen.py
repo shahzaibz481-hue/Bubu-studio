@@ -1004,7 +1004,7 @@ def mp_picnic(s):
           bg="meadow", props=[goat(0.66), fruit(0.5, motion="bounce")], fx=[[2.4, "hearts", 0.6, 0.45]])
     s.add([N("तीनों ने मिल के खाया। उम्म, कितना मीठा!", "تینوں نے مل کے کھایا۔ امم، کتنا میٹھا!", who="munna", act="eat"),
            N("मेमना ख़ुशी से उछलने लगा!", "میمنا خوشی سے اچھلنے لگا!"), ("goat", ANIMALS["goat"][0])],
-          bg="meadow", props=[goat(0.66, motion="bounce")], fx=[[3.0, "stars", 0.6, 0.45]], sfx=[[3.0, "boing"]], boost=True)
+          bg="meadow", props=[goat(0.66, motion="bounce"), tp(s, 0.4, size=0.06, held_by="munna")], fx=[[3.0, "stars", 0.6, 0.45]], sfx=[[3.0, "boing"]], boost=True)
     s.add([N("खाने के बाद, छिलके कहाँ जाएँगे?", "کھانے کے بعد، چھلکے کہاں جائیں گے؟", who="mama", act="nod"),
            M("कूड़ेदान में! पार्क हमेशा साफ़ रखो!", "کوڑے دان میں! پارک ہمیشہ صاف رکھو!", "clap")], bg="park", sfx=[[2.0, "ding"]])
     s.add([N("और मेमना? वो अपनी अम्मी के पास भाग गया!", "اور میمنا؟ وہ اپنی امی کے پاس بھاگ گیا!"), ("goat", ANIMALS["goat"][0]),

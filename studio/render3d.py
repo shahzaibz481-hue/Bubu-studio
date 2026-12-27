@@ -598,7 +598,9 @@ ANIMAL_LOOK = {  # fur, belly, body length / height, leg thickness, head size, s
     "pig": dict(fur="#F4B3BF", belly="#F9CCD4", L=0.65, Hh=0.4, legs=0.085, head=0.22, snout=0.08, ears="point", tail="curl", disc="#EC8FA1", inner="#E88FA0"),
     "bear": dict(fur="#7A5034", belly="#A77A55", L=0.85, Hh=0.62, legs=0.15, head=0.27, snout=0.12, ears="round", tail="stub", muzzle="#C9A17A"),
     "panda": dict(fur="#F6F6F2", belly="#F6F6F2", L=0.8, Hh=0.6, legs=0.15, head=0.28, snout=0.1, ears="round", tail="stub", dark="#262626"),
-    "goat": dict(fur="#D9A868", belly="#FFF1DA", L=0.6, Hh=0.55, legs=0.07, head=0.2, snout=0.14, ears="side", tail="stub", horns="#B8A98F"),
+    # 27 Dec: a white goat with honey patches, a pink muzzle, little horn nubs (also on a kid) and a beard: the tan goat read as a puppy
+    "goat": dict(fur="#F6F1E6", belly="#FFFFFF", L=0.6, Hh=0.55, legs=0.07, head=0.2, snout=0.24, ears="goat", tail="up", horns="#C9B48F",
+                 muzzle="#F7C6C2", nose="#E58A9A", nubs=True, beard="#EDE6D6", earc="#E9B07A"),
 }
 PARTY_WALLS = ("#FFD6E8",)  # 27 Dec: these walls get the confetti-dot wallpaper (Sets.dots_wallpaper)
 ALIASES = {"kitten": "cat", "puppy": "dog", "cub": "lion", "calf": "cow"}
@@ -702,7 +704,7 @@ class Animal:
         elif sn > 0:
             nose_x = R * 1.00 + sn * 0.92
             ball(f"{key}_nose", R * 0.15, (nose_x, 0, -R * 0.15), (0.75, 1.3, 0.85), self.head,
-                 mat("#E58A8A" if kind == "cat" else "#1A1410", 0.25, coat=0.8), seg=14)
+                 mat(A.get("nose", "#E58A8A" if kind == "cat" else "#1A1410"), 0.25, coat=0.8), seg=14)
         # mouth: hidden until the animal makes its sound
         self.mouth = ball(f"{key}_mouth", R * 0.16, (nose_x - R * 0.12, 0, -R * 0.48), (0.6, 1.0, 0.25), self.head, mat("#5A1E24", 0.4), seg=12)
         self.mouth.hide_render = True
@@ -749,6 +751,9 @@ class Animal:
                 ball(f"{key}_ear{sd}", R * 0.3, (-R * 0.05, sd * R * 0.42, -R * 0.55), (0.45, 0.4, 1.45), ep, fur_mat(A.get("earc", "#8A5A35")), seg=14)
             elif ears == "side":
                 ball(f"{key}_ear{sd}", R * 0.22, (-R * 0.1, sd * R * 0.55, -R * 0.35), (0.5, 1.6, 0.6), ep, fur, seg=12)
+            elif ears == "goat":  # 27 Dec: long ears that stick out sideways, honey inside
+                ball(f"{key}_ear{sd}", R * 0.24, (-R * 0.05, sd * R * 0.75, -R * 0.15), (0.45, 1.9, 0.62), ep, fur, seg=14)
+                ball(f"{key}_eari{sd}", R * 0.15, (R * 0.03, sd * R * 0.80, -R * 0.15), (0.25, 1.6, 0.45), ep, mat(A.get("earc", "#E9B8A8"), 0.6), seg=12)
             elif ears == "elephant":
                 ball(f"{key}_ear{sd}", R * 0.85, (-R * 0.25, sd * R * 0.45, -R * 0.6), (0.25, 0.9, 1.15), ep, fur)
         if A.get("whiskers"):
@@ -760,6 +765,11 @@ class Animal:
         if A.get("horns") and not baby:
             for sd in (-1, 1):
                 cone(f"{key}_horn{sd}", R * 0.1, R * 0.45, (-R * 0.05, sd * R * 0.45, R * 1.0), self.head, mat(A["horns"], 0.4), rot=(-sd * 0.5, 0, 0))
+        elif A.get("horns") and A.get("nubs"):  # 27 Dec: a kid's two little horn buds
+            for sd in (-1, 1):
+                cone(f"{key}_horn{sd}", R * 0.11, R * 0.24, (-R * 0.02, sd * R * 0.36, R * 0.92), self.head, mat(A["horns"], 0.4), rot=(-sd * 0.35, -0.3, 0))
+        if A.get("beard") and not baby:
+            cone(f"{key}_beard", R * 0.14, R * 0.42, (nose_x - R * 0.35, 0, -R * 0.62), self.head, mat(A["beard"], 0.8), rot=(math.pi, 0.25, 0))
         self.objs = [o for o in bpy.data.objects if o.name.startswith(key + "_")]
         self.height = hz + R
         self._ph = (sum(map(ord, key)) % 23) * 0.41

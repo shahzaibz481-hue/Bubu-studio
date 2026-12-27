@@ -279,6 +279,9 @@ Known gaps: face lines near the eyelids, pale colours, the dress shape. Not yet 
   little goat eats from the basket, Mama is cross, Munna says it is hungry: one for him, one for us; the peels go in the bin.
   Moral: share, and keep the park clean. Things: apple, banana, watermelon, orange. On the dashboard. Note: a scene shows
   only one model of each kind, so counting is told with the number on screen, not five copies.
+* Goat (`ANIMAL_LOOK["goat"]`, used in the picnic, the lost-animal story and the animal Shorts): white with a pink muzzle and
+  nose, long side ears with honey insides, a longer snout, little horn buds even on a kid, a small beard on a grown goat. The
+  tan goat with a black nose read as a puppy next to the children.
 * Calendar re-planned from 28 Dec (past days kept); the picnic first comes on 17 Jan.
 * New test `test_mama_warm_skin_party_dots_and_picnic_story` (30 tests).
 * Render time (local, 8 frames of the birthday story at the daily size, incl. party frames, two runs each): 84.5 / 83.2 s
