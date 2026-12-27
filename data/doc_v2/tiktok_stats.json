@@ -1,74 +1,114 @@
 {
-  "checked_at": "2026-12-27T14:01:00.776789+00:00",
+  "checked_at": "2026-12-27T14:25:58.099683+00:00",
   "followers": 162,
   "videos": {
     "7723504379327761684": {
+      "region": "SA",
+      "by_age": {
+        "24": 35
+      },
       "views": 35,
       "likes": 1,
       "comments": 0,
       "shares": 1
     },
     "7723527272304512277": {
+      "region": "SA",
+      "by_age": {
+        "24": 27
+      },
       "views": 27,
       "likes": 0,
       "comments": 0,
       "shares": 0
     },
     "7723550955332996373": {
+      "region": "SA",
+      "by_age": {
+        "24": 39
+      },
       "views": 39,
       "likes": 0,
       "comments": 0,
       "shares": 0
     },
     "7723573735877315858": {
-      "views": 216,
+      "region": "SA",
+      "by_age": {
+        "24": 218
+      },
+      "views": 218,
       "likes": 1,
       "comments": 0,
       "shares": 0
     },
     "7723597661747694849": {
-      "views": 108,
+      "region": "SA",
+      "by_age": {
+        "24": 109
+      },
+      "views": 109,
       "likes": 0,
       "comments": 0,
       "shares": 0
     },
     "7723620214440611080": {
-      "views": 202,
+      "region": "SA",
+      "by_age": {},
+      "views": 203,
       "likes": 4,
       "comments": 0,
       "shares": 3
     },
     "7723860761847549205": {
+      "region": "PK",
+      "by_age": {
+        "6": 7
+      },
       "views": 7,
       "likes": 0,
       "comments": 0,
       "shares": 0
     },
     "7723875338643639570": {
+      "region": "PK",
+      "by_age": {
+        "6": 3
+      },
       "views": 3,
       "likes": 0,
       "comments": 0,
       "shares": 0
     },
     "7723956242913299732": {
+      "region": "PK",
+      "by_age": {},
       "views": 2,
       "likes": 1,
       "comments": 0,
       "shares": 0
     },
     "7723898278156225812": {
+      "region": "PK",
+      "by_age": {},
       "views": 3,
       "likes": 0,
       "comments": 0,
       "shares": 0
     },
     "7723922084849650945": {
+      "region": "PK",
+      "by_age": {
+        "3": 3
+      },
       "views": 3,
       "likes": 0,
       "comments": 0,
       "shares": 0
     },
     "7723944917852015893": {
+      "region": "PK",
+      "by_age": {},
       "views": 3,
       "likes": 0,
       "comments": 0,
@@ -78,7 +118,7 @@
   "days": {
     "2026-12-27": {
       "followers": 162,
-      "views_total": 648
+      "views_total": 652
     }
   }
 }
