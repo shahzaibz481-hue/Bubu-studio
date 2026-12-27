@@ -17,8 +17,11 @@ from typing import Any
 from documentary_v2 import spoken
 from documentary_v2.pronounce import for_voice
 
-VOICE = "ur-PK-AsadNeural"
-LISTENER = "ur-PK-UzmaNeural"      # the second voice: a curious listener who asks what everybody is thinking
+# Measured on 100 real lines (27 Dec 2026): a phoneme recogniser wrote down what each free voice said. Reading Devanagari, Brian came
+# closest to the right sounds (.83, Madhur .83, Asad from Urdu script .80), without English r, t or vowels.
+VOICE = "en-US-BrianMultilingualNeural"
+SPARE = {"en-US-BrianMultilingualNeural": "hi-IN-MadhurNeural", "hi-IN-SwaraNeural": "ur-PK-UzmaNeural"}      # when a voice does not answer
+LISTENER = "hi-IN-SwaraNeural"      # the second voice: a curious listener who asks what everybody is thinking
 READS_URDU = re.compile(r"^ur-")      # every other voice is given the same words in Devanagari, where no vowel is missing
 PIPER = "https://huggingface.co/rhasspy/piper-voices/resolve/main/ur/ur_PK/fasih/medium/ur_PK-fasih-medium.onnx"
 
@@ -46,7 +49,8 @@ def say(text: str, wav: Path, *, rate: int = 0, pitch: int = 0, voice: str = "",
     """Speak one sentence to a trimmed 48 kHz mono WAV and return its duration, engine and word marks."""
     raw, engine, marks, errors = wav.with_suffix(".src"), "", [], []; urdu = for_voice(text); voice = voice or VOICE; text = urdu if READS_URDU.match(voice) or not hi else spoken.words(hi)
     if text != urdu and spoken.same_words(urdu, hi) < .6: print(f"[voice] Hindi and Urdu differ: {urdu} | {hi}")
-    for attempt in range(4):
+    for attempt in range(5):
+        if attempt == 3 and voice in SPARE: voice = SPARE[voice]; text = urdu if READS_URDU.match(voice) or not hi else spoken.words(hi)
         try:
             marks = asyncio.run(_edge(text, raw, voice, rate, pitch)); engine = f"edge-tts {voice}"
             if raw.stat().st_size > 800: break
