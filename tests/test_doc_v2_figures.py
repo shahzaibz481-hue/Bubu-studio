@@ -47,5 +47,10 @@ class Figures(unittest.TestCase):
     def test_subtitles_light_up_numbers_only(self):
         self.assertIn("}four{", F.lit("about four kilometres")); self.assertEqual(F.lit("one of them"), "one of them")
 
+    def test_titles_break_evenly_and_an_empty_one_is_allowed(self):
+        from PIL import Image, ImageDraw
+        from documentary_v2 import graphics as G
+        d, f = ImageDraw.Draw(Image.new("L", (8, 8))), G.font(96, text="A"); self.assertEqual(G.even("", f, 900, d), []); self.assertEqual(G.even("Lake Vostok: The Lake Buried Under 4 km of Ice", f, 1500, d), ["Lake Vostok: The Lake", "Buried Under 4 km of Ice"])
+
 
 if __name__ == "__main__": unittest.main()

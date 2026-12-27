@@ -137,6 +137,10 @@ def answers_nothing(line: dict[str, str], previous: dict[str, str] | None) -> bo
     return bool(re.match(r"(yes|no),", line["en"].strip(), re.I)) and not (previous and previous["en"].strip().endswith("?"))
 
 
+def asks(line: dict[str, str]) -> bool:
+    return line["en"].strip().endswith("?")
+
+
 def write_lines(w: Any, task: str, facts: list[dict[str, Any]], lo: int, hi: int, n: tuple[int, int], before: list[dict[str, str]] | None = None) -> list[dict[str, str]]:
     """Narration for one chapter or Short: right length, clean script, every figure and claim sourced.
 
@@ -150,6 +154,7 @@ def write_lines(w: Any, task: str, facts: list[dict[str, Any]], lo: int, hi: int
         for i, x in enumerate(lines, 1):
             if told(x, before + lines[:i - 1]): faults[i] = "a line before it already tells this; " + (f"tell only this instead: {spare.pop(0)['claim']}" if spare else "ask the listener a short question about what was just told instead")      # also for lines that passed: an added line can be a copy
             elif answers_nothing(x, (before + lines[:i - 1] or [None])[-1]): faults[i] = "it answers a question that nobody asked; say it as a plain sentence"
+            elif asks(x) and (sum(map(asks, lines[:i - 1])) >= 3 or asks((before + lines[:i - 1] or [{"en": ""}])[-1])): faults[i] = "one question after another says nothing; tell this as a plain sentence instead: " + (spare.pop(0)["claim"] if spare else "the most surprising part of what was just told, and what it led to")
             elif i == 1 and not before and (hook := everyday.weak_hook(x)): faults[i] = hook
             elif key(x) not in passed and (why := line_faults([x], allowed)): faults[i] = "; ".join(f.split(": ", 1)[1] for f in why)
         fresh = [i for i, x in enumerate(lines, 1) if i not in faults and key(x) not in passed]
@@ -175,7 +180,7 @@ def write_lines(w: Any, task: str, facts: list[dict[str, Any]], lo: int, hi: int
     for x in lines:
         if key(x) in passed and not told(x, before + kept) and not answers_nothing(x, (before + kept or [None])[-1]): kept.append(x)
     good = [{**x, "ur": urdu_numbers.spoken(x["ur"])} for x in kept]
-    if packs.words(good) >= lo * (.8 if lo > 90 else .68): log("written:", " ".join(x["ur"] for x in good)); return good      # `build` makes up for a short chapter
+    if packs.words(good) >= lo * (.9 if lo > 90 else .68): log("written:", " ".join(x["ur"] for x in good)); return good      # `build` makes up for a short chapter
     raise ValueError("no version of this part passed the fact check")
 
 

@@ -56,6 +56,7 @@ def wrap(text: str, f, width: int, d: ImageDraw.ImageDraw) -> list[str]:
 def even(text: str, f, width: int, d: ImageDraw.ImageDraw) -> list[str]:
     """Like `wrap`, with lines of about the same length, so that a title never ends in one lonely word."""
     rows = wrap(text, f, width, d)
+    if not rows: return rows
     for w in range(width - 40, width // 3, -40):
         closer = wrap(text, f, w, d)
         if len(closer) > len(rows) or max(d.textlength(r, font=f, direction=_dir(r)) for r in closer) > w: break
