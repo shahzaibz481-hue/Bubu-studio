@@ -14760,5 +14760,3909 @@
     "approved_at": "2026-12-27T05:28:50.495703+00:00",
     "approved_by": "shahzaibz481-hue",
     "voice_version": 2
+  },
+  {
+    "production_id": "doc2-20261227-hidden-world-e326a727",
+    "main_production_id": "doc2-20261227-hidden-world-e326a727",
+    "pack_id": "lake-vostok-hidden-lake",
+    "mode": "main",
+    "title": "Lake Vostok: The Lake Buried Under 4 km of Ice",
+    "on_screen_language": "English",
+    "summary": "Almost four kilometres beneath the coldest place on Earth lies a lake as large as Lake Ontario. This film follows how it was found, the long drilling to reach it, and why space scientists care about it.",
+    "language": "Urdu",
+    "category": "Hidden World & Geography",
+    "category_slug": "hidden-world-geography",
+    "duration_seconds": 223.92,
+    "size_mb": 90.38,
+    "output_resolution": "1920x1080",
+    "native_resolution": "1920x1080",
+    "fps": 24,
+    "render_engine": "blender_3d",
+    "render_evidence": {
+      "software": "Blender 5.0.1",
+      "frames": 5374,
+      "machine_minutes": 2595
+    },
+    "video_path": "data/doc_v2/runs/doc2-20261227-hidden-world-e326a727/main.mp4",
+    "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261227-hidden-world-e326a727/main.mp4",
+    "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261227-hidden-world-e326a727/main.jpg",
+    "subtitle_urls": {
+      "en_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261227-hidden-world-e326a727/main_subtitles_en.vtt",
+      "ur_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261227-hidden-world-e326a727/main_subtitles_ur.vtt",
+      "hi_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261227-hidden-world-e326a727/main_subtitles_hi.vtt",
+      "ur_srt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261227-hidden-world-e326a727/main_subtitles_ur.srt"
+    },
+    "audio": {
+      "engine": "edge-tts en-US-BrianMultilingualNeural, edge-tts hi-IN-SwaraNeural",
+      "voice_narrated": true
+    },
+    "sources": [
+      {
+        "id": "nasa",
+        "title": "NASA Earthdata: Fathoming Antarctica",
+        "url": "https://www.earthdata.nasa.gov/news/feature-articles/fathoming-antarctica"
+      },
+      {
+        "id": "wiki",
+        "title": "Wikipedia: Lake Vostok",
+        "url": "https://en.wikipedia.org/wiki/Lake_Vostok"
+      }
+    ],
+    "facts": [
+      {
+        "claim": "The lake lies about 4,000 m below the surface of the ice",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "It is about 250 km long and up to 50 km wide",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "It is roughly the size of Lake Ontario",
+        "sources": [
+          "nasa"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "Vostok Station recorded about minus 89 C on 21 July 1983",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "A Russian team reached the lake on 5 February 2012",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The water may have been isolated for about 15 million years",
+        "sources": [
+          "wiki"
+        ],
+        "status": "estimate"
+      },
+      {
+        "claim": "More than 200 lakes had been found beneath Antarctica's ice when the article was written",
+        "sources": [
+          "nasa"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "Reports of life in the lake are disputed because samples may be contaminated",
+        "sources": [
+          "wiki"
+        ],
+        "status": "disputed"
+      },
+      {
+        "claim": "The water is about minus 3 C and stays liquid because of pressure",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      }
+    ],
+    "chapters": [
+      {
+        "start": 0.0,
+        "title": "A Lake Nobody Has Seen"
+      },
+      {
+        "start": 26.7,
+        "title": "The Coldest Place on Earth"
+      },
+      {
+        "start": 56.3,
+        "title": "Found From the Sky"
+      },
+      {
+        "start": 88.2,
+        "title": "Why It Never Freezes"
+      },
+      {
+        "start": 120.4,
+        "title": "The Long Drill"
+      },
+      {
+        "start": 156.5,
+        "title": "Is Anything Alive?"
+      },
+      {
+        "start": 188.6,
+        "title": "A Door to Other Worlds"
+      }
+    ],
+    "seo": {
+      "youtube": {
+        "title": "Lake Vostok: The Lake Buried Under 4 km of Ice | Urdu Hindi Documentary",
+        "titles": {
+          "search": "Lake Vostok: The Lake Buried Under 4 km of Ice | Urdu Hindi Documentary",
+          "plain": "Lake Vostok: The Lake Buried Under 4 km of Ice",
+          "question": "Lake Vostok: The Lake Buried Under 4 km of Ice | Urdu Hindi Documentary"
+        },
+        "description": "You are standing on ice. Beneath your feet are about four kilometres of it, and below that, water.\nLake Vostok documentary in Urdu / Hindi: real facts, sources below.\n\nAlmost four kilometres beneath the coldest place on Earth lies a lake as large as Lake Ontario. This film follows how it was found, the long drilling to reach it, and why space scientists care about it.\n\nآپ برف پر کھڑے ہیں۔ آپ کے پیروں کے نیچے چار کلومیٹر برف ہے، اور اس کے نیچے پانی۔\nआप बर्फ़ पर खड़े हैं। आपके पैरों के नीचे चार किलोमीटर बर्फ़ है, और उसके नीचे पानी।\n\nNarration: Urdu. Subtitles: English.\n\nChapters\n0:00 A Lake Nobody Has Seen\n0:26 The Coldest Place on Earth\n0:56 Found From the Sky\n1:28 Why It Never Freezes\n2:00 The Long Drill\n2:36 Is Anything Alive?\n3:08 A Door to Other Worlds\n\nWhich part surprised you most? Tell us in the comments.\nSubscribe to Bubu Noir for a new documentary every day.\n\nSources\n- NASA Earthdata: Fathoming Antarctica: https://www.earthdata.nasa.gov/news/feature-articles/fathoming-antarctica\n- Wikipedia: Lake Vostok: https://en.wikipedia.org/wiki/Lake_Vostok\n\n#LakeVostok #UrduDocumentary #Documentary #Antarctica #SubglacialLake\n\nPictures (Wikimedia Commons): Todd Sowers, Lamont-Doherty Earth Observatory, public domain; Todd Sowers, LDEO, Columbia University,, public domain; Akulovz, CC BY 4.0; National Museum of the U.S. Navy, public domain; NSF/Josh Landis, employee 1999-2001, public domain; NASA/JPL-Caltech/SwRI/MSSS/Kevin M. Gill, CC BY 2.0; Arctic and Antarctic Research Institute, CC BY 4.0; NASA/Goddard Space Flight Center Scientific, public domain; NASA/STSCI (S.T.A.R.S, public domain; NASA Goddard Photo and Video, CC BY 2.0, flickr",
+        "tags": [
+          "Lake Vostok",
+          "Lake Vostok documentary",
+          "Lake Vostok urdu",
+          "Lake Vostok hindi",
+          "lake vostok video",
+          "lake vostok antarctica documentary",
+          "lake vostok antarctica",
+          "Antarctica",
+          "subglacial lake",
+          "coldest place on Earth",
+          "hidden lake",
+          "Europa ocean",
+          "Antarctica documentary",
+          "Urdu documentary",
+          "documentary in Urdu",
+          "Hidden World & Geography"
+        ],
+        "schedule": {
+          "platform": "youtube",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "youtube_shorts": {
+        "title": "Lake Vostok: The Lake Buried Under 4 km of Ice #Shorts",
+        "titles": {
+          "search": "Lake Vostok: The Lake Buried Under 4 km of Ice #Shorts",
+          "plain": "Lake Vostok: The Lake Buried Under 4 km of Ice",
+          "question": "Lake Vostok: The Lake Buried Under 4 km of Ice #Shorts"
+        },
+        "description": "You are standing on ice. Beneath your feet are about four kilometres of it, and below that, water.\nLake Vostok documentary in Urdu / Hindi: real facts, sources below.\n\nWhich part surprised you most? Tell us in the comments.\n\nآپ برف پر کھڑے ہیں۔ آپ کے پیروں کے نیچے چار کلومیٹر برف ہے، اور اس کے نیچے پانی۔\nआप बर्फ़ पर खड़े हैं। आपके पैरों के नीचे चार किलोमीटर बर्फ़ है, और उसके नीचे पानी।\n\nNarration: Urdu. Subtitles: English.\nSubscribe to Bubu Noir for a new documentary every day.\n\nSources\n- NASA Earthdata: Fathoming Antarctica: https://www.earthdata.nasa.gov/news/feature-articles/fathoming-antarctica\n- Wikipedia: Lake Vostok: https://en.wikipedia.org/wiki/Lake_Vostok\n\n#Shorts #LakeVostok #UrduDocumentary #Antarctica\n\nPictures (Wikimedia Commons): Todd Sowers, Lamont-Doherty Earth Observatory, public domain; Todd Sowers, LDEO, Columbia University,, public domain; Akulovz, CC BY 4.0; National Museum of the U.S. Navy, public domain; NSF/Josh Landis, employee 1999-2001, public domain; NASA/JPL-Caltech/SwRI/MSSS/Kevin M. Gill, CC BY 2.0; Arctic and Antarctic Research Institute, CC BY 4.0; NASA/Goddard Space Flight Center Scientific, public domain; NASA/STSCI (S.T.A.R.S, public domain; NASA Goddard Photo and Video, CC BY 2.0, flickr",
+        "tags": [
+          "Lake Vostok",
+          "Lake Vostok documentary",
+          "Lake Vostok urdu",
+          "Lake Vostok hindi",
+          "lake vostok video",
+          "lake vostok antarctica documentary",
+          "lake vostok antarctica",
+          "Antarctica",
+          "subglacial lake",
+          "coldest place on Earth",
+          "hidden lake",
+          "Europa ocean",
+          "Antarctica documentary",
+          "Urdu documentary",
+          "documentary in Urdu",
+          "Hidden World & Geography"
+        ],
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "youtube_shorts",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "tiktok": {
+        "caption": "Lake Vostok: The Lake Buried Under 4 km of Ice\n\nYou are standing on ice. Beneath your feet are about four kilometres of it, and below that, water.\nLake Vostok documentary in Urdu / Hindi.\n\nWhich part surprised you most? Tell us in the comments.\nFollow for a new documentary every day.\n\n#LakeVostok #documentary #urdu #hindi #Antarctica",
+        "min_spacing_hours": 1.5,
+        "daily_target": 8,
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "tiktok",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "instagram": {
+        "caption": "Lake Vostok: The Lake Buried Under 4 km of Ice\n\nYou are standing on ice. Beneath your feet are about four kilometres of it, and below that, water.\nLake Vostok documentary in Urdu / Hindi.\n\nآپ برف پر کھڑے ہیں۔ آپ کے پیروں کے نیچے چار کلومیٹر برف ہے، اور اس کے نیچے پانی۔\nआप बर्फ़ पर खड़े हैं। आपके पैरों के नीचे चार किलोमीटर बर्फ़ है, और उसके नीचे पानी।\n\nWhich part surprised you most? Tell us in the comments.\nFollow for a new documentary every day.\n\n#LakeVostok #documentary #urdu #hindi #Antarctica",
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "instagram",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "facebook": {
+        "title": "Lake Vostok: The Lake Buried Under 4 km of Ice",
+        "caption": "You are standing on ice. Beneath your feet are about four kilometres of it, and below that, water.\nLake Vostok documentary in Urdu / Hindi: real facts, sources below.\n\nAlmost four kilometres beneath the coldest place on Earth lies a lake as large as Lake Ontario. This film follows how it was found, the long drilling to reach it, and why space scientists care about it.\n\nWhich part surprised you most? Tell us in the comments.\n\nآپ برف پر کھڑے ہیں۔ آپ کے پیروں کے نیچے چار کلومیٹر برف ہے، اور اس کے نیچے پانی۔\nआप बर्फ़ पर खड़े हैं। आपके पैरों के नीचे चार किलोमीटर बर्फ़ है, और उसके नीचे पानी।\n\nNarration: Urdu. Subtitles: English.\n\nSources\n- NASA Earthdata: Fathoming Antarctica: https://www.earthdata.nasa.gov/news/feature-articles/fathoming-antarctica\n- Wikipedia: Lake Vostok: https://en.wikipedia.org/wiki/Lake_Vostok\n\n#LakeVostok #UrduDocumentary",
+        "aspect_ratio": "16:9 / 9:16",
+        "schedule": {
+          "platform": "facebook",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "style": "search",
+      "subject": "Lake Vostok",
+      "searches": [
+        "lake vostok",
+        "lake vostok video",
+        "lake vostok documentary",
+        "lake vostok antarctica documentary",
+        "lake vostok hindi",
+        "lake vostok antarctica"
+      ],
+      "checks": [
+        {
+          "name": "The subject is in the title",
+          "passed": true
+        },
+        {
+          "name": "The title fits (100 characters)",
+          "passed": true
+        },
+        {
+          "name": "The subject is in the first two lines",
+          "passed": true
+        },
+        {
+          "name": "8 or more search tags, within 500 characters",
+          "passed": true
+        },
+        {
+          "name": "3 to 5 hashtags on YouTube",
+          "passed": true
+        },
+        {
+          "name": "No more hashtags than TikTok and Instagram allow",
+          "passed": true
+        },
+        {
+          "name": "The subject is in the first words on TikTok and Instagram",
+          "passed": true
+        },
+        {
+          "name": "A question invites comments",
+          "passed": true
+        },
+        {
+          "name": "Sources are linked",
+          "passed": true
+        },
+        {
+          "name": "Chapters start at 0:00",
+          "passed": true
+        }
+      ]
+    },
+    "qc_passed": true,
+    "qc": {
+      "qc_passed": true,
+      "native_resolution": "1920x1080",
+      "output_resolution": "1920x1080",
+      "duration_seconds": 223.92,
+      "render_engine": "blender_3d",
+      "is_main_production": true,
+      "cinematic_3d_verified": true,
+      "data_graphics_present": true,
+      "checks": [
+        {
+          "name": "mp4_exists",
+          "passed": true,
+          "detail": "MP4 exists: /tmp/docv2/out/main/main.mp4",
+          "severity": "error"
+        },
+        {
+          "name": "file_size_max_100mb",
+          "passed": true,
+          "detail": "Size 90.38 MB; maximum 100 MB.",
+          "severity": "error"
+        },
+        {
+          "name": "duration_3_to_4_min",
+          "passed": true,
+          "detail": "Detected 223.92s; required 180-240s.",
+          "severity": "error"
+        },
+        {
+          "name": "resolution",
+          "passed": true,
+          "detail": "Detected 1920x1080; required 1920x1080.",
+          "severity": "error"
+        },
+        {
+          "name": "fps_24",
+          "passed": true,
+          "detail": "Detected 24.00 FPS.",
+          "severity": "error"
+        },
+        {
+          "name": "audio_stream",
+          "passed": true,
+          "detail": "Audio stream present.",
+          "severity": "error"
+        },
+        {
+          "name": "narration_present",
+          "passed": true,
+          "detail": "Urdu narration present.",
+          "severity": "error"
+        },
+        {
+          "name": "background_music_present",
+          "passed": true,
+          "detail": "Background score present.",
+          "severity": "error"
+        },
+        {
+          "name": "thumbnail_present",
+          "passed": true,
+          "detail": "Thumbnail verified.",
+          "severity": "error"
+        },
+        {
+          "name": "subtitle_ur_srt",
+          "passed": true,
+          "detail": "Present.",
+          "severity": "error"
+        },
+        {
+          "name": "subtitle_ur_vtt",
+          "passed": true,
+          "detail": "Present.",
+          "severity": "error"
+        },
+        {
+          "name": "subtitle_en_vtt",
+          "passed": true,
+          "detail": "Present.",
+          "severity": "error"
+        },
+        {
+          "name": "subtitle_hi_vtt",
+          "passed": true,
+          "detail": "Present.",
+          "severity": "error"
+        },
+        {
+          "name": "translation_complete",
+          "passed": true,
+          "detail": "All requested translations complete.",
+          "severity": "error"
+        },
+        {
+          "name": "credible_sources",
+          "passed": true,
+          "detail": "2 source URLs supplied; 1 from trusted domains. Requires 2+ sources, and 1 trusted for main films.",
+          "severity": "error"
+        },
+        {
+          "name": "seo_metadata",
+          "passed": true,
+          "detail": "YouTube SEO present.",
+          "severity": "error"
+        },
+        {
+          "name": "category_set",
+          "passed": true,
+          "detail": "Category: Hidden World & Geography",
+          "severity": "error"
+        },
+        {
+          "name": "no_duplicate_production_id",
+          "passed": true,
+          "detail": "Production ID unique.",
+          "severity": "error"
+        },
+        {
+          "name": "cinematic_3d_verified",
+          "passed": true,
+          "detail": "Renderer=blender_3d; Blender shots=33/33; explicit verification=True.",
+          "severity": "error"
+        },
+        {
+          "name": "data_graphics_present",
+          "passed": true,
+          "detail": "Data-driven graphics declared present.",
+          "severity": "error"
+        },
+        {
+          "name": "no_corrupted_frames",
+          "passed": true,
+          "detail": "5374 of 5374 frames decode cleanly",
+          "severity": "error"
+        },
+        {
+          "name": "no_black_screens",
+          "passed": true,
+          "detail": "No black screen of half a second or more",
+          "severity": "error"
+        },
+        {
+          "name": "animation_and_movement",
+          "passed": true,
+          "detail": "Picture never stands still for 2.5s",
+          "severity": "error"
+        },
+        {
+          "name": "visual_variety",
+          "passed": true,
+          "detail": "168 clearly different pictures",
+          "severity": "error"
+        },
+        {
+          "name": "audio_video_sync",
+          "passed": true,
+          "detail": "Sound and picture lengths differ by 0.00s",
+          "severity": "error"
+        },
+        {
+          "name": "no_silent_gaps",
+          "passed": true,
+          "detail": "No silent gaps",
+          "severity": "error"
+        },
+        {
+          "name": "loudness",
+          "passed": true,
+          "detail": "-10.1 LUFS",
+          "severity": "error"
+        },
+        {
+          "name": "caption_sync",
+          "passed": true,
+          "detail": "77 captions, 0 without speech, 0.0% of speech uncaptioned",
+          "severity": "error"
+        },
+        {
+          "name": "narration_clarity",
+          "passed": true,
+          "detail": "93% of the script recognised by independent speech recognition",
+          "severity": "error"
+        },
+        {
+          "name": "own_pictures",
+          "passed": true,
+          "detail": "3% of the pictures look like an earlier film (VOC: The Company With Its Own Army)",
+          "severity": "error"
+        }
+      ],
+      "blocking_failure_count": 0
+    },
+    "script_origin": "curated",
+    "pictures": [
+      {
+        "title": "Wostok-Station core32",
+        "credit": "Todd Sowers, Lamont-Doherty Earth Observatory, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Wostok-Station_core32.jpg"
+      },
+      {
+        "title": "GISP2 team photo core37",
+        "credit": "Todd Sowers, LDEO, Columbia University,, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:GISP2_team_photo_core37.jpeg"
+      },
+      {
+        "title": "2017-02-19 13-14-45 water provisioning at vostok base IMG 3103",
+        "credit": "Akulovz, CC BY 4.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:2017-02-19_13-14-45_water_provisioning_at_vostok_base_IMG_3103.jpg"
+      },
+      {
+        "title": "2017-02-19 13-13-58 water provisioning at vostok base IMG 3098",
+        "credit": "Akulovz, CC BY 4.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:2017-02-19_13-13-58_water_provisioning_at_vostok_base_IMG_3098.jpg"
+      },
+      {
+        "title": "2017-02-19 13-14-39 water provisioning at vostok base IMG 3102",
+        "credit": "Akulovz, CC BY 4.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:2017-02-19_13-14-39_water_provisioning_at_vostok_base_IMG_3102.jpg"
+      },
+      {
+        "title": "2017-02-19 13-13-24 water provisioning at vostok base IMG 3096",
+        "credit": "Akulovz, CC BY 4.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:2017-02-19_13-13-24_water_provisioning_at_vostok_base_IMG_3096.jpg"
+      },
+      {
+        "title": "428-GX-K-35382 (24328070296)",
+        "credit": "National Museum of the U.S. Navy, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:428-GX-K-35382_(24328070296).jpg"
+      },
+      {
+        "title": "428-GX-K-102671 (23727431743)",
+        "credit": "National Museum of the U.S. Navy, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:428-GX-K-102671_(23727431743).jpg"
+      },
+      {
+        "title": "Russian station Vostok",
+        "credit": "NSF/Josh Landis, employee 1999-2001, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Russian_station_Vostok.jpg"
+      },
+      {
+        "title": "428-GX-K-43003 (23726080114)",
+        "credit": "National Museum of the U.S. Navy, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:428-GX-K-43003_(23726080114).jpg"
+      },
+      {
+        "title": "Europa - Perijove 45 (cropped)",
+        "credit": "NASA/JPL-Caltech/SwRI/MSSS/Kevin M. Gill, CC BY 2.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Europa_-_Perijove_45_(cropped).png"
+      },
+      {
+        "title": "428-GX-K-102549 (24246019512)",
+        "credit": "National Museum of the U.S. Navy, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:428-GX-K-102549_(24246019512).jpg"
+      },
+      {
+        "title": "428-GX-K-102503 (24058682070)",
+        "credit": "National Museum of the U.S. Navy, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:428-GX-K-102503_(24058682070).jpg"
+      },
+      {
+        "title": "428-GX-K-43408 (23986463179)",
+        "credit": "National Museum of the U.S. Navy, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:428-GX-K-43408_(23986463179).jpg"
+      },
+      {
+        "title": "2017-08-02 08-44-31 water provisioning at vostok base IMG 3374",
+        "credit": "Akulovz, CC BY 4.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:2017-08-02_08-44-31_water_provisioning_at_vostok_base_IMG_3374.jpg"
+      },
+      {
+        "title": "Vostok Station 2024",
+        "credit": "Arctic and Antarctic Research Institute, CC BY 4.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Vostok_Station_2024.png"
+      },
+      {
+        "title": "Lake Vostok NASA",
+        "credit": "NASA/Goddard Space Flight Center Scientific, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Lake_Vostok_NASA.jpg"
+      },
+      {
+        "title": "Jupiter OPAL 2024",
+        "credit": "NASA/STSCI (S.T.A.R.S, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Jupiter_OPAL_2024.png"
+      },
+      {
+        "title": "Balloons on Ice: Launch # 2 takes flight in Antarctica",
+        "credit": "NASA Goddard Photo and Video, CC BY 2.0, flickr",
+        "page": "https://www.flickr.com/photos/24662369@N07/30561119904"
+      },
+      {
+        "title": "Antarctica Melts Under Its Hottest Days on Record",
+        "credit": "NASA Goddard Photo and Video, CC BY 2.0, flickr",
+        "page": "https://www.flickr.com/photos/24662369@N07/49585073856"
+      }
+    ],
+    "series_topic_id": null,
+    "episode_id": null,
+    "part_number": null,
+    "total_parts": null,
+    "is_test_only": false,
+    "status": "ready_for_review",
+    "locked": false,
+    "publishing_enabled": false,
+    "publishing_triggered": false,
+    "submitted_at": "2026-12-27T18:06:06.462236+00:00",
+    "decision_history": []
+  },
+  {
+    "production_id": "doc2-20261227-hidden-world-e326a727-part-01",
+    "main_production_id": "doc2-20261227-hidden-world-e326a727",
+    "pack_id": "lake-vostok-hidden-lake",
+    "mode": "clip",
+    "title": "Lake Vostok: The Lake Buried Under 4 km of Ice | Part 1/6",
+    "part": 1,
+    "parts": 6,
+    "on_screen_language": "English",
+    "summary": "Almost four kilometres beneath the coldest place on Earth lies a lake as large as Lake Ontario. This film follows how it was found, the long drilling to reach it, and why space scientists care about it.",
+    "language": "Urdu",
+    "category": "Hidden World & Geography",
+    "category_slug": "hidden-world-geography",
+    "duration_seconds": 37.21,
+    "size_mb": 27.09,
+    "output_resolution": "1080x1920",
+    "native_resolution": "1080x1920",
+    "fps": 24,
+    "render_engine": "blender_3d",
+    "render_evidence": {
+      "software": "Blender 5.0.1",
+      "frames": 893,
+      "machine_minutes": 2595
+    },
+    "video_path": "data/doc_v2/runs/doc2-20261227-hidden-world-e326a727/part-01.mp4",
+    "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261227-hidden-world-e326a727/part-01.mp4",
+    "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261227-hidden-world-e326a727/part-01.jpg",
+    "subtitle_urls": {
+      "en_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261227-hidden-world-e326a727/part-01_subtitles_en.vtt",
+      "ur_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261227-hidden-world-e326a727/part-01_subtitles_ur.vtt",
+      "hi_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261227-hidden-world-e326a727/part-01_subtitles_hi.vtt",
+      "ur_srt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261227-hidden-world-e326a727/part-01_subtitles_ur.srt"
+    },
+    "audio": {
+      "engine": "edge-tts en-US-BrianMultilingualNeural, edge-tts hi-IN-SwaraNeural",
+      "voice_narrated": true
+    },
+    "sources": [
+      {
+        "id": "nasa",
+        "title": "NASA Earthdata: Fathoming Antarctica",
+        "url": "https://www.earthdata.nasa.gov/news/feature-articles/fathoming-antarctica"
+      },
+      {
+        "id": "wiki",
+        "title": "Wikipedia: Lake Vostok",
+        "url": "https://en.wikipedia.org/wiki/Lake_Vostok"
+      }
+    ],
+    "facts": [
+      {
+        "claim": "The lake lies about 4,000 m below the surface of the ice",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "It is about 250 km long and up to 50 km wide",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "It is roughly the size of Lake Ontario",
+        "sources": [
+          "nasa"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "Vostok Station recorded about minus 89 C on 21 July 1983",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "A Russian team reached the lake on 5 February 2012",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The water may have been isolated for about 15 million years",
+        "sources": [
+          "wiki"
+        ],
+        "status": "estimate"
+      },
+      {
+        "claim": "More than 200 lakes had been found beneath Antarctica's ice when the article was written",
+        "sources": [
+          "nasa"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "Reports of life in the lake are disputed because samples may be contaminated",
+        "sources": [
+          "wiki"
+        ],
+        "status": "disputed"
+      },
+      {
+        "claim": "The water is about minus 3 C and stays liquid because of pressure",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      }
+    ],
+    "chapters": [],
+    "seo": {
+      "youtube": {
+        "title": "Lake Vostok: The Lake Buried Under 4 km of Ice | Urdu Hindi Documentary",
+        "titles": {
+          "search": "Lake Vostok: The Lake Buried Under 4 km of Ice | Urdu Hindi Documentary",
+          "plain": "Lake Vostok: The Lake Buried Under 4 km of Ice",
+          "question": "Lake Vostok: The Lake Buried Under 4 km of Ice | Urdu Hindi Documentary"
+        },
+        "description": "You are standing on ice. Beneath your feet are about four kilometres of it, and below that, water.\nLake Vostok documentary in Urdu / Hindi: real facts, sources below.\n\nAlmost four kilometres beneath the coldest place on Earth lies a lake as large as Lake Ontario. This film follows how it was found, the long drilling to reach it, and why space scientists care about it.\n\nآپ برف پر کھڑے ہیں۔ آپ کے پیروں کے نیچے چار کلومیٹر برف ہے، اور اس کے نیچے پانی۔\nआप बर्फ़ पर खड़े हैं। आपके पैरों के नीचे चार किलोमीटर बर्फ़ है, और उसके नीचे पानी।\n\nNarration: Urdu. Subtitles: English.\n\nWhich part surprised you most? Tell us in the comments.\nSubscribe to Bubu Noir for a new documentary every day.\n\nSources\n- NASA Earthdata: Fathoming Antarctica: https://www.earthdata.nasa.gov/news/feature-articles/fathoming-antarctica\n- Wikipedia: Lake Vostok: https://en.wikipedia.org/wiki/Lake_Vostok\n\n#LakeVostok #UrduDocumentary #Documentary #Antarctica #SubglacialLake\n\nPictures (Wikimedia Commons): Todd Sowers, Lamont-Doherty Earth Observatory, public domain; Todd Sowers, LDEO, Columbia University,, public domain; Akulovz, CC BY 4.0; National Museum of the U.S. Navy, public domain; NSF/Josh Landis, employee 1999-2001, public domain; NASA/JPL-Caltech/SwRI/MSSS/Kevin M. Gill, CC BY 2.0; Arctic and Antarctic Research Institute, CC BY 4.0; NASA/Goddard Space Flight Center Scientific, public domain; NASA/STSCI (S.T.A.R.S, public domain; NASA Goddard Photo and Video, CC BY 2.0, flickr",
+        "tags": [
+          "Lake Vostok",
+          "Lake Vostok documentary",
+          "Lake Vostok urdu",
+          "Lake Vostok hindi",
+          "lake vostok video",
+          "lake vostok antarctica documentary",
+          "lake vostok antarctica",
+          "Antarctica",
+          "subglacial lake",
+          "coldest place on Earth",
+          "hidden lake",
+          "Europa ocean",
+          "Antarctica documentary",
+          "Urdu documentary",
+          "documentary in Urdu",
+          "Hidden World & Geography"
+        ],
+        "schedule": {
+          "platform": "youtube",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "youtube_shorts": {
+        "title": "Lake Vostok: The Lake Buried Under 4 km of Ice #Shorts",
+        "titles": {
+          "search": "Lake Vostok: The Lake Buried Under 4 km of Ice #Shorts",
+          "plain": "Lake Vostok: The Lake Buried Under 4 km of Ice",
+          "question": "Lake Vostok: The Lake Buried Under 4 km of Ice #Shorts"
+        },
+        "description": "You are standing on ice. Beneath your feet are about four kilometres of it, and below that, water.\nLake Vostok documentary in Urdu / Hindi: real facts, sources below.\n\nWhich part surprised you most? Tell us in the comments.\n\nآپ برف پر کھڑے ہیں۔ آپ کے پیروں کے نیچے چار کلومیٹر برف ہے، اور اس کے نیچے پانی۔\nआप बर्फ़ पर खड़े हैं। आपके पैरों के नीचे चार किलोमीटर बर्फ़ है, और उसके नीचे पानी।\n\nNarration: Urdu. Subtitles: English.\nSubscribe to Bubu Noir for a new documentary every day.\n\nSources\n- NASA Earthdata: Fathoming Antarctica: https://www.earthdata.nasa.gov/news/feature-articles/fathoming-antarctica\n- Wikipedia: Lake Vostok: https://en.wikipedia.org/wiki/Lake_Vostok\n\n#Shorts #LakeVostok #UrduDocumentary #Antarctica\n\nPictures (Wikimedia Commons): Todd Sowers, Lamont-Doherty Earth Observatory, public domain; Todd Sowers, LDEO, Columbia University,, public domain; Akulovz, CC BY 4.0; National Museum of the U.S. Navy, public domain; NSF/Josh Landis, employee 1999-2001, public domain; NASA/JPL-Caltech/SwRI/MSSS/Kevin M. Gill, CC BY 2.0; Arctic and Antarctic Research Institute, CC BY 4.0; NASA/Goddard Space Flight Center Scientific, public domain; NASA/STSCI (S.T.A.R.S, public domain; NASA Goddard Photo and Video, CC BY 2.0, flickr",
+        "tags": [
+          "Lake Vostok",
+          "Lake Vostok documentary",
+          "Lake Vostok urdu",
+          "Lake Vostok hindi",
+          "lake vostok video",
+          "lake vostok antarctica documentary",
+          "lake vostok antarctica",
+          "Antarctica",
+          "subglacial lake",
+          "coldest place on Earth",
+          "hidden lake",
+          "Europa ocean",
+          "Antarctica documentary",
+          "Urdu documentary",
+          "documentary in Urdu",
+          "Hidden World & Geography"
+        ],
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "youtube_shorts",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "tiktok": {
+        "caption": "Lake Vostok: A Lake Nobody Has Seen | Part 1/6\n\nYou are standing on ice. Beneath your feet are about four kilometres of it, and below that, water.\nLake Vostok documentary in Urdu / Hindi.\n\nWhich part surprised you most? Tell us in the comments.\nFollow so you do not miss Part 2: The Coldest Place on Earth.\n\n#LakeVostok #documentary #urdu #hindi #Antarctica",
+        "min_spacing_hours": 1.5,
+        "daily_target": 8,
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "tiktok",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "instagram": {
+        "caption": "Lake Vostok: A Lake Nobody Has Seen | Part 1/6\n\nYou are standing on ice. Beneath your feet are about four kilometres of it, and below that, water.\nLake Vostok documentary in Urdu / Hindi.\n\nآپ برف پر کھڑے ہیں۔ آپ کے پیروں کے نیچے چار کلومیٹر برف ہے، اور اس کے نیچے پانی۔\nआप बर्फ़ पर खड़े हैं। आपके पैरों के नीचे चार किलोमीटर बर्फ़ है, और उसके नीचे पानी।\n\nWhich part surprised you most? Tell us in the comments.\nFollow so you do not miss Part 2: The Coldest Place on Earth.\n\n#LakeVostok #documentary #urdu #hindi #Antarctica",
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "instagram",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "facebook": {
+        "title": "Lake Vostok: The Lake Buried Under 4 km of Ice | Part 1/6",
+        "caption": "You are standing on ice. Beneath your feet are about four kilometres of it, and below that, water.\nLake Vostok documentary in Urdu / Hindi: real facts, sources below.\n\nAlmost four kilometres beneath the coldest place on Earth lies a lake as large as Lake Ontario. This film follows how it was found, the long drilling to reach it, and why space scientists care about it.\n\nWhich part surprised you most? Tell us in the comments.\n\nآپ برف پر کھڑے ہیں۔ آپ کے پیروں کے نیچے چار کلومیٹر برف ہے، اور اس کے نیچے پانی۔\nआप बर्फ़ पर खड़े हैं। आपके पैरों के नीचे चार किलोमीटर बर्फ़ है, और उसके नीचे पानी।\n\nNarration: Urdu. Subtitles: English.\n\nSources\n- NASA Earthdata: Fathoming Antarctica: https://www.earthdata.nasa.gov/news/feature-articles/fathoming-antarctica\n- Wikipedia: Lake Vostok: https://en.wikipedia.org/wiki/Lake_Vostok\n\n#LakeVostok #UrduDocumentary",
+        "aspect_ratio": "16:9 / 9:16",
+        "schedule": {
+          "platform": "facebook",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "style": "search",
+      "subject": "Lake Vostok",
+      "searches": [
+        "lake vostok",
+        "lake vostok video",
+        "lake vostok documentary",
+        "lake vostok antarctica documentary",
+        "lake vostok hindi",
+        "lake vostok antarctica"
+      ],
+      "checks": [
+        {
+          "name": "The subject is in the title",
+          "passed": true
+        },
+        {
+          "name": "The title fits (100 characters)",
+          "passed": true
+        },
+        {
+          "name": "The subject is in the first two lines",
+          "passed": true
+        },
+        {
+          "name": "8 or more search tags, within 500 characters",
+          "passed": true
+        },
+        {
+          "name": "3 to 5 hashtags on YouTube",
+          "passed": true
+        },
+        {
+          "name": "No more hashtags than TikTok and Instagram allow",
+          "passed": true
+        },
+        {
+          "name": "The subject is in the first words on TikTok and Instagram",
+          "passed": true
+        },
+        {
+          "name": "A question invites comments",
+          "passed": true
+        },
+        {
+          "name": "Sources are linked",
+          "passed": true
+        }
+      ]
+    },
+    "qc_passed": true,
+    "qc": {
+      "qc_passed": true,
+      "native_resolution": "1080x1920",
+      "output_resolution": "1080x1920",
+      "duration_seconds": 37.21,
+      "render_engine": "blender_3d",
+      "is_main_production": false,
+      "cinematic_3d_verified": true,
+      "data_graphics_present": false,
+      "checks": [
+        {
+          "name": "mp4_exists",
+          "passed": true,
+          "detail": "MP4 exists: /tmp/docv2/out/part-01/part-01.mp4",
+          "severity": "error"
+        },
+        {
+          "name": "file_size_max_100mb",
+          "passed": true,
+          "detail": "Size 27.09 MB; maximum 100 MB.",
+          "severity": "error"
+        },
+        {
+          "name": "duration_part_15_to_60_sec",
+          "passed": true,
+          "detail": "Detected 37.21s; required 15-60s.",
+          "severity": "error"
+        },
+        {
+          "name": "resolution",
+          "passed": true,
+          "detail": "Detected 1080x1920; required 1080x1920.",
+          "severity": "error"
+        },
+        {
+          "name": "fps_24",
+          "passed": true,
+          "detail": "Detected 24.00 FPS.",
+          "severity": "error"
+        },
+        {
+          "name": "audio_stream",
+          "passed": true,
+          "detail": "Audio stream present.",
+          "severity": "error"
+        },
+        {
+          "name": "narration_present",
+          "passed": true,
+          "detail": "Urdu narration present.",
+          "severity": "error"
+        },
+        {
+          "name": "background_music_present",
+          "passed": true,
+          "detail": "Background score present.",
+          "severity": "error"
+        },
+        {
+          "name": "thumbnail_present",
+          "passed": true,
+          "detail": "Thumbnail verified.",
+          "severity": "error"
+        },
+        {
+          "name": "subtitle_ur_vtt",
+          "passed": true,
+          "detail": "Present.",
+          "severity": "error"
+        },
+        {
+          "name": "credible_sources",
+          "passed": true,
+          "detail": "2 source URLs supplied; 1 from trusted domains. Requires 1+ sources, and 1 trusted for main films.",
+          "severity": "error"
+        },
+        {
+          "name": "seo_metadata",
+          "passed": true,
+          "detail": "YouTube SEO present.",
+          "severity": "error"
+        },
+        {
+          "name": "category_set",
+          "passed": true,
+          "detail": "Category: Hidden World & Geography",
+          "severity": "error"
+        },
+        {
+          "name": "no_duplicate_production_id",
+          "passed": true,
+          "detail": "Production ID unique.",
+          "severity": "error"
+        },
+        {
+          "name": "cinematic_3d_verified",
+          "passed": true,
+          "detail": "Renderer=blender_3d; Blender shots=1/1; explicit verification=True.",
+          "severity": "error"
+        },
+        {
+          "name": "data_graphics_present",
+          "passed": true,
+          "detail": "Main documentary data graphics not verified.",
+          "severity": "error"
+        },
+        {
+          "name": "no_corrupted_frames",
+          "passed": true,
+          "detail": "893 of 893 frames decode cleanly",
+          "severity": "error"
+        },
+        {
+          "name": "no_black_screens",
+          "passed": true,
+          "detail": "No black screen of half a second or more",
+          "severity": "error"
+        },
+        {
+          "name": "animation_and_movement",
+          "passed": true,
+          "detail": "Picture never stands still for 2.5s",
+          "severity": "error"
+        },
+        {
+          "name": "visual_variety",
+          "passed": true,
+          "detail": "24 clearly different pictures",
+          "severity": "error"
+        },
+        {
+          "name": "audio_video_sync",
+          "passed": true,
+          "detail": "Sound and picture lengths differ by 0.00s",
+          "severity": "error"
+        },
+        {
+          "name": "no_silent_gaps",
+          "passed": true,
+          "detail": "No silent gaps",
+          "severity": "error"
+        },
+        {
+          "name": "loudness",
+          "passed": true,
+          "detail": "-10.2 LUFS",
+          "severity": "error"
+        },
+        {
+          "name": "caption_sync",
+          "passed": true,
+          "detail": "16 captions, 0 without speech, 0.0% of speech uncaptioned",
+          "severity": "error"
+        },
+        {
+          "name": "narration_clarity",
+          "passed": true,
+          "detail": "Checked on the whole documentary",
+          "severity": "error"
+        }
+      ],
+      "blocking_failure_count": 0
+    },
+    "script_origin": "curated",
+    "pictures": [
+      {
+        "title": "Wostok-Station core32",
+        "credit": "Todd Sowers, Lamont-Doherty Earth Observatory, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Wostok-Station_core32.jpg"
+      },
+      {
+        "title": "GISP2 team photo core37",
+        "credit": "Todd Sowers, LDEO, Columbia University,, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:GISP2_team_photo_core37.jpeg"
+      },
+      {
+        "title": "2017-02-19 13-14-45 water provisioning at vostok base IMG 3103",
+        "credit": "Akulovz, CC BY 4.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:2017-02-19_13-14-45_water_provisioning_at_vostok_base_IMG_3103.jpg"
+      },
+      {
+        "title": "2017-02-19 13-13-58 water provisioning at vostok base IMG 3098",
+        "credit": "Akulovz, CC BY 4.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:2017-02-19_13-13-58_water_provisioning_at_vostok_base_IMG_3098.jpg"
+      },
+      {
+        "title": "2017-02-19 13-14-39 water provisioning at vostok base IMG 3102",
+        "credit": "Akulovz, CC BY 4.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:2017-02-19_13-14-39_water_provisioning_at_vostok_base_IMG_3102.jpg"
+      },
+      {
+        "title": "2017-02-19 13-13-24 water provisioning at vostok base IMG 3096",
+        "credit": "Akulovz, CC BY 4.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:2017-02-19_13-13-24_water_provisioning_at_vostok_base_IMG_3096.jpg"
+      },
+      {
+        "title": "428-GX-K-35382 (24328070296)",
+        "credit": "National Museum of the U.S. Navy, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:428-GX-K-35382_(24328070296).jpg"
+      },
+      {
+        "title": "428-GX-K-102671 (23727431743)",
+        "credit": "National Museum of the U.S. Navy, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:428-GX-K-102671_(23727431743).jpg"
+      },
+      {
+        "title": "Russian station Vostok",
+        "credit": "NSF/Josh Landis, employee 1999-2001, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Russian_station_Vostok.jpg"
+      },
+      {
+        "title": "428-GX-K-43003 (23726080114)",
+        "credit": "National Museum of the U.S. Navy, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:428-GX-K-43003_(23726080114).jpg"
+      },
+      {
+        "title": "Europa - Perijove 45 (cropped)",
+        "credit": "NASA/JPL-Caltech/SwRI/MSSS/Kevin M. Gill, CC BY 2.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Europa_-_Perijove_45_(cropped).png"
+      },
+      {
+        "title": "428-GX-K-102549 (24246019512)",
+        "credit": "National Museum of the U.S. Navy, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:428-GX-K-102549_(24246019512).jpg"
+      },
+      {
+        "title": "428-GX-K-102503 (24058682070)",
+        "credit": "National Museum of the U.S. Navy, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:428-GX-K-102503_(24058682070).jpg"
+      },
+      {
+        "title": "428-GX-K-43408 (23986463179)",
+        "credit": "National Museum of the U.S. Navy, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:428-GX-K-43408_(23986463179).jpg"
+      },
+      {
+        "title": "2017-08-02 08-44-31 water provisioning at vostok base IMG 3374",
+        "credit": "Akulovz, CC BY 4.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:2017-08-02_08-44-31_water_provisioning_at_vostok_base_IMG_3374.jpg"
+      },
+      {
+        "title": "Vostok Station 2024",
+        "credit": "Arctic and Antarctic Research Institute, CC BY 4.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Vostok_Station_2024.png"
+      },
+      {
+        "title": "Lake Vostok NASA",
+        "credit": "NASA/Goddard Space Flight Center Scientific, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Lake_Vostok_NASA.jpg"
+      },
+      {
+        "title": "Jupiter OPAL 2024",
+        "credit": "NASA/STSCI (S.T.A.R.S, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Jupiter_OPAL_2024.png"
+      },
+      {
+        "title": "Balloons on Ice: Launch # 2 takes flight in Antarctica",
+        "credit": "NASA Goddard Photo and Video, CC BY 2.0, flickr",
+        "page": "https://www.flickr.com/photos/24662369@N07/30561119904"
+      },
+      {
+        "title": "Antarctica Melts Under Its Hottest Days on Record",
+        "credit": "NASA Goddard Photo and Video, CC BY 2.0, flickr",
+        "page": "https://www.flickr.com/photos/24662369@N07/49585073856"
+      }
+    ],
+    "series_topic_id": null,
+    "episode_id": null,
+    "part_number": null,
+    "total_parts": null,
+    "is_test_only": false,
+    "status": "ready_for_review",
+    "locked": false,
+    "publishing_enabled": false,
+    "publishing_triggered": false,
+    "submitted_at": "2026-12-27T18:06:06.473580+00:00",
+    "decision_history": []
+  },
+  {
+    "production_id": "doc2-20261227-hidden-world-e326a727-part-02",
+    "main_production_id": "doc2-20261227-hidden-world-e326a727",
+    "pack_id": "lake-vostok-hidden-lake",
+    "mode": "clip",
+    "title": "Lake Vostok: The Lake Buried Under 4 km of Ice | Part 2/6",
+    "part": 2,
+    "parts": 6,
+    "on_screen_language": "English",
+    "summary": "Almost four kilometres beneath the coldest place on Earth lies a lake as large as Lake Ontario. This film follows how it was found, the long drilling to reach it, and why space scientists care about it.",
+    "language": "Urdu",
+    "category": "Hidden World & Geography",
+    "category_slug": "hidden-world-geography",
+    "duration_seconds": 35.71,
+    "size_mb": 25.62,
+    "output_resolution": "1080x1920",
+    "native_resolution": "1080x1920",
+    "fps": 24,
+    "render_engine": "blender_3d",
+    "render_evidence": {
+      "software": "Blender 5.0.1",
+      "frames": 857,
+      "machine_minutes": 2595
+    },
+    "video_path": "data/doc_v2/runs/doc2-20261227-hidden-world-e326a727/part-02.mp4",
+    "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261227-hidden-world-e326a727/part-02.mp4",
+    "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261227-hidden-world-e326a727/part-02.jpg",
+    "subtitle_urls": {
+      "en_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261227-hidden-world-e326a727/part-02_subtitles_en.vtt",
+      "ur_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261227-hidden-world-e326a727/part-02_subtitles_ur.vtt",
+      "hi_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261227-hidden-world-e326a727/part-02_subtitles_hi.vtt",
+      "ur_srt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261227-hidden-world-e326a727/part-02_subtitles_ur.srt"
+    },
+    "audio": {
+      "engine": "edge-tts en-US-BrianMultilingualNeural, edge-tts hi-IN-SwaraNeural",
+      "voice_narrated": true
+    },
+    "sources": [
+      {
+        "id": "nasa",
+        "title": "NASA Earthdata: Fathoming Antarctica",
+        "url": "https://www.earthdata.nasa.gov/news/feature-articles/fathoming-antarctica"
+      },
+      {
+        "id": "wiki",
+        "title": "Wikipedia: Lake Vostok",
+        "url": "https://en.wikipedia.org/wiki/Lake_Vostok"
+      }
+    ],
+    "facts": [
+      {
+        "claim": "The lake lies about 4,000 m below the surface of the ice",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "It is about 250 km long and up to 50 km wide",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "It is roughly the size of Lake Ontario",
+        "sources": [
+          "nasa"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "Vostok Station recorded about minus 89 C on 21 July 1983",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "A Russian team reached the lake on 5 February 2012",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The water may have been isolated for about 15 million years",
+        "sources": [
+          "wiki"
+        ],
+        "status": "estimate"
+      },
+      {
+        "claim": "More than 200 lakes had been found beneath Antarctica's ice when the article was written",
+        "sources": [
+          "nasa"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "Reports of life in the lake are disputed because samples may be contaminated",
+        "sources": [
+          "wiki"
+        ],
+        "status": "disputed"
+      },
+      {
+        "claim": "The water is about minus 3 C and stays liquid because of pressure",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      }
+    ],
+    "chapters": [],
+    "seo": {
+      "youtube": {
+        "title": "Lake Vostok: The Lake Buried Under 4 km of Ice | Urdu Hindi Documentary",
+        "titles": {
+          "search": "Lake Vostok: The Lake Buried Under 4 km of Ice | Urdu Hindi Documentary",
+          "plain": "Lake Vostok: The Lake Buried Under 4 km of Ice",
+          "question": "Lake Vostok: The Lake Buried Under 4 km of Ice | Urdu Hindi Documentary"
+        },
+        "description": "How cold does it get there?\nLake Vostok documentary in Urdu / Hindi: real facts, sources below.\n\nAlmost four kilometres beneath the coldest place on Earth lies a lake as large as Lake Ontario. This film follows how it was found, the long drilling to reach it, and why space scientists care about it.\n\nوہاں کتنی سردی پڑتی ہے؟\nवहाँ कितनी सर्दी पड़ती है?\n\nNarration: Urdu. Subtitles: English.\n\nWhich part surprised you most? Tell us in the comments.\nSubscribe to Bubu Noir for a new documentary every day.\n\nSources\n- NASA Earthdata: Fathoming Antarctica: https://www.earthdata.nasa.gov/news/feature-articles/fathoming-antarctica\n- Wikipedia: Lake Vostok: https://en.wikipedia.org/wiki/Lake_Vostok\n\n#LakeVostok #UrduDocumentary #Documentary #Antarctica #SubglacialLake\n\nPictures (Wikimedia Commons): Todd Sowers, Lamont-Doherty Earth Observatory, public domain; Todd Sowers, LDEO, Columbia University,, public domain; Akulovz, CC BY 4.0; National Museum of the U.S. Navy, public domain; NSF/Josh Landis, employee 1999-2001, public domain; NASA/JPL-Caltech/SwRI/MSSS/Kevin M. Gill, CC BY 2.0; Arctic and Antarctic Research Institute, CC BY 4.0; NASA/Goddard Space Flight Center Scientific, public domain; NASA/STSCI (S.T.A.R.S, public domain; NASA Goddard Photo and Video, CC BY 2.0, flickr",
+        "tags": [
+          "Lake Vostok",
+          "Lake Vostok documentary",
+          "Lake Vostok urdu",
+          "Lake Vostok hindi",
+          "lake vostok video",
+          "lake vostok antarctica documentary",
+          "lake vostok antarctica",
+          "Antarctica",
+          "subglacial lake",
+          "coldest place on Earth",
+          "hidden lake",
+          "Europa ocean",
+          "Antarctica documentary",
+          "Urdu documentary",
+          "documentary in Urdu",
+          "Hidden World & Geography"
+        ],
+        "schedule": {
+          "platform": "youtube",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "youtube_shorts": {
+        "title": "Lake Vostok: The Lake Buried Under 4 km of Ice #Shorts",
+        "titles": {
+          "search": "Lake Vostok: The Lake Buried Under 4 km of Ice #Shorts",
+          "plain": "Lake Vostok: The Lake Buried Under 4 km of Ice",
+          "question": "Lake Vostok: The Lake Buried Under 4 km of Ice #Shorts"
+        },
+        "description": "How cold does it get there?\nLake Vostok documentary in Urdu / Hindi: real facts, sources below.\n\nWhich part surprised you most? Tell us in the comments.\n\nوہاں کتنی سردی پڑتی ہے؟\nवहाँ कितनी सर्दी पड़ती है?\n\nNarration: Urdu. Subtitles: English.\nSubscribe to Bubu Noir for a new documentary every day.\n\nSources\n- NASA Earthdata: Fathoming Antarctica: https://www.earthdata.nasa.gov/news/feature-articles/fathoming-antarctica\n- Wikipedia: Lake Vostok: https://en.wikipedia.org/wiki/Lake_Vostok\n\n#Shorts #LakeVostok #UrduDocumentary #Antarctica\n\nPictures (Wikimedia Commons): Todd Sowers, Lamont-Doherty Earth Observatory, public domain; Todd Sowers, LDEO, Columbia University,, public domain; Akulovz, CC BY 4.0; National Museum of the U.S. Navy, public domain; NSF/Josh Landis, employee 1999-2001, public domain; NASA/JPL-Caltech/SwRI/MSSS/Kevin M. Gill, CC BY 2.0; Arctic and Antarctic Research Institute, CC BY 4.0; NASA/Goddard Space Flight Center Scientific, public domain; NASA/STSCI (S.T.A.R.S, public domain; NASA Goddard Photo and Video, CC BY 2.0, flickr",
+        "tags": [
+          "Lake Vostok",
+          "Lake Vostok documentary",
+          "Lake Vostok urdu",
+          "Lake Vostok hindi",
+          "lake vostok video",
+          "lake vostok antarctica documentary",
+          "lake vostok antarctica",
+          "Antarctica",
+          "subglacial lake",
+          "coldest place on Earth",
+          "hidden lake",
+          "Europa ocean",
+          "Antarctica documentary",
+          "Urdu documentary",
+          "documentary in Urdu",
+          "Hidden World & Geography"
+        ],
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "youtube_shorts",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "tiktok": {
+        "caption": "Lake Vostok: The Coldest Place on Earth | Part 2/6\n\nHow cold does it get there?\nLake Vostok documentary in Urdu / Hindi.\n\nWhich part surprised you most? Tell us in the comments.\nFollow so you do not miss Part 3: Why It Never Freezes.\n\n#LakeVostok #documentary #urdu #hindi #Antarctica",
+        "min_spacing_hours": 1.5,
+        "daily_target": 8,
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "tiktok",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "instagram": {
+        "caption": "Lake Vostok: The Coldest Place on Earth | Part 2/6\n\nHow cold does it get there?\nLake Vostok documentary in Urdu / Hindi.\n\nوہاں کتنی سردی پڑتی ہے؟\nवहाँ कितनी सर्दी पड़ती है?\n\nWhich part surprised you most? Tell us in the comments.\nFollow so you do not miss Part 3: Why It Never Freezes.\n\n#LakeVostok #documentary #urdu #hindi #Antarctica",
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "instagram",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "facebook": {
+        "title": "Lake Vostok: The Lake Buried Under 4 km of Ice | Part 2/6",
+        "caption": "How cold does it get there?\nLake Vostok documentary in Urdu / Hindi: real facts, sources below.\n\nAlmost four kilometres beneath the coldest place on Earth lies a lake as large as Lake Ontario. This film follows how it was found, the long drilling to reach it, and why space scientists care about it.\n\nWhich part surprised you most? Tell us in the comments.\n\nوہاں کتنی سردی پڑتی ہے؟\nवहाँ कितनी सर्दी पड़ती है?\n\nNarration: Urdu. Subtitles: English.\n\nSources\n- NASA Earthdata: Fathoming Antarctica: https://www.earthdata.nasa.gov/news/feature-articles/fathoming-antarctica\n- Wikipedia: Lake Vostok: https://en.wikipedia.org/wiki/Lake_Vostok\n\n#LakeVostok #UrduDocumentary",
+        "aspect_ratio": "16:9 / 9:16",
+        "schedule": {
+          "platform": "facebook",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "style": "search",
+      "subject": "Lake Vostok",
+      "searches": [
+        "lake vostok",
+        "lake vostok video",
+        "lake vostok documentary",
+        "lake vostok antarctica documentary",
+        "lake vostok hindi",
+        "lake vostok antarctica"
+      ],
+      "checks": [
+        {
+          "name": "The subject is in the title",
+          "passed": true
+        },
+        {
+          "name": "The title fits (100 characters)",
+          "passed": true
+        },
+        {
+          "name": "The subject is in the first two lines",
+          "passed": true
+        },
+        {
+          "name": "8 or more search tags, within 500 characters",
+          "passed": true
+        },
+        {
+          "name": "3 to 5 hashtags on YouTube",
+          "passed": true
+        },
+        {
+          "name": "No more hashtags than TikTok and Instagram allow",
+          "passed": true
+        },
+        {
+          "name": "The subject is in the first words on TikTok and Instagram",
+          "passed": true
+        },
+        {
+          "name": "A question invites comments",
+          "passed": true
+        },
+        {
+          "name": "Sources are linked",
+          "passed": true
+        }
+      ]
+    },
+    "qc_passed": true,
+    "qc": {
+      "qc_passed": true,
+      "native_resolution": "1080x1920",
+      "output_resolution": "1080x1920",
+      "duration_seconds": 35.71,
+      "render_engine": "blender_3d",
+      "is_main_production": false,
+      "cinematic_3d_verified": true,
+      "data_graphics_present": false,
+      "checks": [
+        {
+          "name": "mp4_exists",
+          "passed": true,
+          "detail": "MP4 exists: /tmp/docv2/out/part-02/part-02.mp4",
+          "severity": "error"
+        },
+        {
+          "name": "file_size_max_100mb",
+          "passed": true,
+          "detail": "Size 25.62 MB; maximum 100 MB.",
+          "severity": "error"
+        },
+        {
+          "name": "duration_part_15_to_60_sec",
+          "passed": true,
+          "detail": "Detected 35.71s; required 15-60s.",
+          "severity": "error"
+        },
+        {
+          "name": "resolution",
+          "passed": true,
+          "detail": "Detected 1080x1920; required 1080x1920.",
+          "severity": "error"
+        },
+        {
+          "name": "fps_24",
+          "passed": true,
+          "detail": "Detected 24.00 FPS.",
+          "severity": "error"
+        },
+        {
+          "name": "audio_stream",
+          "passed": true,
+          "detail": "Audio stream present.",
+          "severity": "error"
+        },
+        {
+          "name": "narration_present",
+          "passed": true,
+          "detail": "Urdu narration present.",
+          "severity": "error"
+        },
+        {
+          "name": "background_music_present",
+          "passed": true,
+          "detail": "Background score present.",
+          "severity": "error"
+        },
+        {
+          "name": "thumbnail_present",
+          "passed": true,
+          "detail": "Thumbnail verified.",
+          "severity": "error"
+        },
+        {
+          "name": "subtitle_ur_vtt",
+          "passed": true,
+          "detail": "Present.",
+          "severity": "error"
+        },
+        {
+          "name": "credible_sources",
+          "passed": true,
+          "detail": "2 source URLs supplied; 1 from trusted domains. Requires 1+ sources, and 1 trusted for main films.",
+          "severity": "error"
+        },
+        {
+          "name": "seo_metadata",
+          "passed": true,
+          "detail": "YouTube SEO present.",
+          "severity": "error"
+        },
+        {
+          "name": "category_set",
+          "passed": true,
+          "detail": "Category: Hidden World & Geography",
+          "severity": "error"
+        },
+        {
+          "name": "no_duplicate_production_id",
+          "passed": true,
+          "detail": "Production ID unique.",
+          "severity": "error"
+        },
+        {
+          "name": "cinematic_3d_verified",
+          "passed": true,
+          "detail": "Renderer=blender_3d; Blender shots=1/1; explicit verification=True.",
+          "severity": "error"
+        },
+        {
+          "name": "data_graphics_present",
+          "passed": true,
+          "detail": "Main documentary data graphics not verified.",
+          "severity": "error"
+        },
+        {
+          "name": "no_corrupted_frames",
+          "passed": true,
+          "detail": "857 of 857 frames decode cleanly",
+          "severity": "error"
+        },
+        {
+          "name": "no_black_screens",
+          "passed": true,
+          "detail": "No black screen of half a second or more",
+          "severity": "error"
+        },
+        {
+          "name": "animation_and_movement",
+          "passed": true,
+          "detail": "Picture never stands still for 2.5s",
+          "severity": "error"
+        },
+        {
+          "name": "visual_variety",
+          "passed": true,
+          "detail": "19 clearly different pictures",
+          "severity": "error"
+        },
+        {
+          "name": "audio_video_sync",
+          "passed": true,
+          "detail": "Sound and picture lengths differ by 0.00s",
+          "severity": "error"
+        },
+        {
+          "name": "no_silent_gaps",
+          "passed": true,
+          "detail": "No silent gaps",
+          "severity": "error"
+        },
+        {
+          "name": "loudness",
+          "passed": true,
+          "detail": "-10.1 LUFS",
+          "severity": "error"
+        },
+        {
+          "name": "caption_sync",
+          "passed": true,
+          "detail": "14 captions, 0 without speech, 0.0% of speech uncaptioned",
+          "severity": "error"
+        },
+        {
+          "name": "narration_clarity",
+          "passed": true,
+          "detail": "Checked on the whole documentary",
+          "severity": "error"
+        }
+      ],
+      "blocking_failure_count": 0
+    },
+    "script_origin": "curated",
+    "pictures": [
+      {
+        "title": "Wostok-Station core32",
+        "credit": "Todd Sowers, Lamont-Doherty Earth Observatory, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Wostok-Station_core32.jpg"
+      },
+      {
+        "title": "GISP2 team photo core37",
+        "credit": "Todd Sowers, LDEO, Columbia University,, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:GISP2_team_photo_core37.jpeg"
+      },
+      {
+        "title": "2017-02-19 13-14-45 water provisioning at vostok base IMG 3103",
+        "credit": "Akulovz, CC BY 4.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:2017-02-19_13-14-45_water_provisioning_at_vostok_base_IMG_3103.jpg"
+      },
+      {
+        "title": "2017-02-19 13-13-58 water provisioning at vostok base IMG 3098",
+        "credit": "Akulovz, CC BY 4.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:2017-02-19_13-13-58_water_provisioning_at_vostok_base_IMG_3098.jpg"
+      },
+      {
+        "title": "2017-02-19 13-14-39 water provisioning at vostok base IMG 3102",
+        "credit": "Akulovz, CC BY 4.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:2017-02-19_13-14-39_water_provisioning_at_vostok_base_IMG_3102.jpg"
+      },
+      {
+        "title": "2017-02-19 13-13-24 water provisioning at vostok base IMG 3096",
+        "credit": "Akulovz, CC BY 4.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:2017-02-19_13-13-24_water_provisioning_at_vostok_base_IMG_3096.jpg"
+      },
+      {
+        "title": "428-GX-K-35382 (24328070296)",
+        "credit": "National Museum of the U.S. Navy, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:428-GX-K-35382_(24328070296).jpg"
+      },
+      {
+        "title": "428-GX-K-102671 (23727431743)",
+        "credit": "National Museum of the U.S. Navy, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:428-GX-K-102671_(23727431743).jpg"
+      },
+      {
+        "title": "Russian station Vostok",
+        "credit": "NSF/Josh Landis, employee 1999-2001, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Russian_station_Vostok.jpg"
+      },
+      {
+        "title": "428-GX-K-43003 (23726080114)",
+        "credit": "National Museum of the U.S. Navy, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:428-GX-K-43003_(23726080114).jpg"
+      },
+      {
+        "title": "Europa - Perijove 45 (cropped)",
+        "credit": "NASA/JPL-Caltech/SwRI/MSSS/Kevin M. Gill, CC BY 2.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Europa_-_Perijove_45_(cropped).png"
+      },
+      {
+        "title": "428-GX-K-102549 (24246019512)",
+        "credit": "National Museum of the U.S. Navy, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:428-GX-K-102549_(24246019512).jpg"
+      },
+      {
+        "title": "428-GX-K-102503 (24058682070)",
+        "credit": "National Museum of the U.S. Navy, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:428-GX-K-102503_(24058682070).jpg"
+      },
+      {
+        "title": "428-GX-K-43408 (23986463179)",
+        "credit": "National Museum of the U.S. Navy, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:428-GX-K-43408_(23986463179).jpg"
+      },
+      {
+        "title": "2017-08-02 08-44-31 water provisioning at vostok base IMG 3374",
+        "credit": "Akulovz, CC BY 4.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:2017-08-02_08-44-31_water_provisioning_at_vostok_base_IMG_3374.jpg"
+      },
+      {
+        "title": "Vostok Station 2024",
+        "credit": "Arctic and Antarctic Research Institute, CC BY 4.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Vostok_Station_2024.png"
+      },
+      {
+        "title": "Lake Vostok NASA",
+        "credit": "NASA/Goddard Space Flight Center Scientific, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Lake_Vostok_NASA.jpg"
+      },
+      {
+        "title": "Jupiter OPAL 2024",
+        "credit": "NASA/STSCI (S.T.A.R.S, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Jupiter_OPAL_2024.png"
+      },
+      {
+        "title": "Balloons on Ice: Launch # 2 takes flight in Antarctica",
+        "credit": "NASA Goddard Photo and Video, CC BY 2.0, flickr",
+        "page": "https://www.flickr.com/photos/24662369@N07/30561119904"
+      },
+      {
+        "title": "Antarctica Melts Under Its Hottest Days on Record",
+        "credit": "NASA Goddard Photo and Video, CC BY 2.0, flickr",
+        "page": "https://www.flickr.com/photos/24662369@N07/49585073856"
+      }
+    ],
+    "series_topic_id": null,
+    "episode_id": null,
+    "part_number": null,
+    "total_parts": null,
+    "is_test_only": false,
+    "status": "ready_for_review",
+    "locked": false,
+    "publishing_enabled": false,
+    "publishing_triggered": false,
+    "submitted_at": "2026-12-27T18:06:06.484799+00:00",
+    "decision_history": []
+  },
+  {
+    "production_id": "doc2-20261227-hidden-world-e326a727-part-03",
+    "main_production_id": "doc2-20261227-hidden-world-e326a727",
+    "pack_id": "lake-vostok-hidden-lake",
+    "mode": "clip",
+    "title": "Lake Vostok: The Lake Buried Under 4 km of Ice | Part 3/6",
+    "part": 3,
+    "parts": 6,
+    "on_screen_language": "English",
+    "summary": "Almost four kilometres beneath the coldest place on Earth lies a lake as large as Lake Ontario. This film follows how it was found, the long drilling to reach it, and why space scientists care about it.",
+    "language": "Urdu",
+    "category": "Hidden World & Geography",
+    "category_slug": "hidden-world-geography",
+    "duration_seconds": 36.83,
+    "size_mb": 21.65,
+    "output_resolution": "1080x1920",
+    "native_resolution": "1080x1920",
+    "fps": 24,
+    "render_engine": "blender_3d",
+    "render_evidence": {
+      "software": "Blender 5.0.1",
+      "frames": 884,
+      "machine_minutes": 2595
+    },
+    "video_path": "data/doc_v2/runs/doc2-20261227-hidden-world-e326a727/part-03.mp4",
+    "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261227-hidden-world-e326a727/part-03.mp4",
+    "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261227-hidden-world-e326a727/part-03.jpg",
+    "subtitle_urls": {
+      "en_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261227-hidden-world-e326a727/part-03_subtitles_en.vtt",
+      "ur_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261227-hidden-world-e326a727/part-03_subtitles_ur.vtt",
+      "hi_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261227-hidden-world-e326a727/part-03_subtitles_hi.vtt",
+      "ur_srt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261227-hidden-world-e326a727/part-03_subtitles_ur.srt"
+    },
+    "audio": {
+      "engine": "edge-tts en-US-BrianMultilingualNeural, edge-tts hi-IN-SwaraNeural",
+      "voice_narrated": true
+    },
+    "sources": [
+      {
+        "id": "nasa",
+        "title": "NASA Earthdata: Fathoming Antarctica",
+        "url": "https://www.earthdata.nasa.gov/news/feature-articles/fathoming-antarctica"
+      },
+      {
+        "id": "wiki",
+        "title": "Wikipedia: Lake Vostok",
+        "url": "https://en.wikipedia.org/wiki/Lake_Vostok"
+      }
+    ],
+    "facts": [
+      {
+        "claim": "The lake lies about 4,000 m below the surface of the ice",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "It is about 250 km long and up to 50 km wide",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "It is roughly the size of Lake Ontario",
+        "sources": [
+          "nasa"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "Vostok Station recorded about minus 89 C on 21 July 1983",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "A Russian team reached the lake on 5 February 2012",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The water may have been isolated for about 15 million years",
+        "sources": [
+          "wiki"
+        ],
+        "status": "estimate"
+      },
+      {
+        "claim": "More than 200 lakes had been found beneath Antarctica's ice when the article was written",
+        "sources": [
+          "nasa"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "Reports of life in the lake are disputed because samples may be contaminated",
+        "sources": [
+          "wiki"
+        ],
+        "status": "disputed"
+      },
+      {
+        "claim": "The water is about minus 3 C and stays liquid because of pressure",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      }
+    ],
+    "chapters": [],
+    "seo": {
+      "youtube": {
+        "title": "Lake Vostok: The Lake Buried Under 4 km of Ice | Urdu Hindi Documentary",
+        "titles": {
+          "search": "Lake Vostok: The Lake Buried Under 4 km of Ice | Urdu Hindi Documentary",
+          "plain": "Lake Vostok: The Lake Buried Under 4 km of Ice",
+          "question": "What was hidden under the ice? | Lake Vostok Urdu Documentary"
+        },
+        "description": "A whole lake was hidden under the ice, roughly the size of Lake Ontario.\nLake Vostok documentary in Urdu / Hindi: real facts, sources below.\n\nAlmost four kilometres beneath the coldest place on Earth lies a lake as large as Lake Ontario. This film follows how it was found, the long drilling to reach it, and why space scientists care about it.\n\nبرف کے نیچے ایک پوری جھیل چھپی تھی، America کی مشہور Lake Ontario جتنی بڑی۔\nबर्फ़ के नीचे एक पूरी झील छुपी थी, अमेरिका की मशहूर लेक ओंटारियो जितनी बड़ी।\n\nNarration: Urdu. Subtitles: English.\n\nWhich part surprised you most? Tell us in the comments.\nSubscribe to Bubu Noir for a new documentary every day.\n\nSources\n- NASA Earthdata: Fathoming Antarctica: https://www.earthdata.nasa.gov/news/feature-articles/fathoming-antarctica\n- Wikipedia: Lake Vostok: https://en.wikipedia.org/wiki/Lake_Vostok\n\n#LakeVostok #UrduDocumentary #Documentary #Antarctica #SubglacialLake\n\nPictures (Wikimedia Commons): Todd Sowers, Lamont-Doherty Earth Observatory, public domain; Todd Sowers, LDEO, Columbia University,, public domain; Akulovz, CC BY 4.0; National Museum of the U.S. Navy, public domain; NSF/Josh Landis, employee 1999-2001, public domain; NASA/JPL-Caltech/SwRI/MSSS/Kevin M. Gill, CC BY 2.0; Arctic and Antarctic Research Institute, CC BY 4.0; NASA/Goddard Space Flight Center Scientific, public domain; NASA/STSCI (S.T.A.R.S, public domain; NASA Goddard Photo and Video, CC BY 2.0, flickr",
+        "tags": [
+          "Lake Vostok",
+          "Lake Vostok documentary",
+          "Lake Vostok urdu",
+          "Lake Vostok hindi",
+          "lake vostok video",
+          "lake vostok antarctica documentary",
+          "lake vostok antarctica",
+          "Antarctica",
+          "subglacial lake",
+          "coldest place on Earth",
+          "hidden lake",
+          "Europa ocean",
+          "Antarctica documentary",
+          "Urdu documentary",
+          "documentary in Urdu",
+          "Hidden World & Geography"
+        ],
+        "schedule": {
+          "platform": "youtube",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "youtube_shorts": {
+        "title": "Lake Vostok: The Lake Buried Under 4 km of Ice #Shorts",
+        "titles": {
+          "search": "Lake Vostok: The Lake Buried Under 4 km of Ice #Shorts",
+          "plain": "Lake Vostok: The Lake Buried Under 4 km of Ice",
+          "question": "What was hidden under the ice? | Lake Vostok #Shorts"
+        },
+        "description": "A whole lake was hidden under the ice, roughly the size of Lake Ontario.\nLake Vostok documentary in Urdu / Hindi: real facts, sources below.\n\nWhich part surprised you most? Tell us in the comments.\n\nبرف کے نیچے ایک پوری جھیل چھپی تھی، America کی مشہور Lake Ontario جتنی بڑی۔\nबर्फ़ के नीचे एक पूरी झील छुपी थी, अमेरिका की मशहूर लेक ओंटारियो जितनी बड़ी।\n\nNarration: Urdu. Subtitles: English.\nSubscribe to Bubu Noir for a new documentary every day.\n\nSources\n- NASA Earthdata: Fathoming Antarctica: https://www.earthdata.nasa.gov/news/feature-articles/fathoming-antarctica\n- Wikipedia: Lake Vostok: https://en.wikipedia.org/wiki/Lake_Vostok\n\n#Shorts #LakeVostok #UrduDocumentary #Antarctica\n\nPictures (Wikimedia Commons): Todd Sowers, Lamont-Doherty Earth Observatory, public domain; Todd Sowers, LDEO, Columbia University,, public domain; Akulovz, CC BY 4.0; National Museum of the U.S. Navy, public domain; NSF/Josh Landis, employee 1999-2001, public domain; NASA/JPL-Caltech/SwRI/MSSS/Kevin M. Gill, CC BY 2.0; Arctic and Antarctic Research Institute, CC BY 4.0; NASA/Goddard Space Flight Center Scientific, public domain; NASA/STSCI (S.T.A.R.S, public domain; NASA Goddard Photo and Video, CC BY 2.0, flickr",
+        "tags": [
+          "Lake Vostok",
+          "Lake Vostok documentary",
+          "Lake Vostok urdu",
+          "Lake Vostok hindi",
+          "lake vostok video",
+          "lake vostok antarctica documentary",
+          "lake vostok antarctica",
+          "Antarctica",
+          "subglacial lake",
+          "coldest place on Earth",
+          "hidden lake",
+          "Europa ocean",
+          "Antarctica documentary",
+          "Urdu documentary",
+          "documentary in Urdu",
+          "Hidden World & Geography"
+        ],
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "youtube_shorts",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "tiktok": {
+        "caption": "Lake Vostok: Why It Never Freezes | Part 3/6\n\nA whole lake was hidden under the ice, roughly the size of Lake Ontario.\nLake Vostok documentary in Urdu / Hindi.\n\nWhich part surprised you most? Tell us in the comments.\nFollow so you do not miss Part 4: The Long Drill.\n\n#LakeVostok #documentary #urdu #hindi #Antarctica",
+        "min_spacing_hours": 1.5,
+        "daily_target": 8,
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "tiktok",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "instagram": {
+        "caption": "Lake Vostok: Why It Never Freezes | Part 3/6\n\nA whole lake was hidden under the ice, roughly the size of Lake Ontario.\nLake Vostok documentary in Urdu / Hindi.\n\nبرف کے نیچے ایک پوری جھیل چھپی تھی، America کی مشہور Lake Ontario جتنی بڑی۔\nबर्फ़ के नीचे एक पूरी झील छुपी थी, अमेरिका की मशहूर लेक ओंटारियो जितनी बड़ी।\n\nWhich part surprised you most? Tell us in the comments.\nFollow so you do not miss Part 4: The Long Drill.\n\n#LakeVostok #documentary #urdu #hindi #Antarctica",
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "instagram",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "facebook": {
+        "title": "Lake Vostok: The Lake Buried Under 4 km of Ice | Part 3/6",
+        "caption": "A whole lake was hidden under the ice, roughly the size of Lake Ontario.\nLake Vostok documentary in Urdu / Hindi: real facts, sources below.\n\nAlmost four kilometres beneath the coldest place on Earth lies a lake as large as Lake Ontario. This film follows how it was found, the long drilling to reach it, and why space scientists care about it.\n\nWhich part surprised you most? Tell us in the comments.\n\nبرف کے نیچے ایک پوری جھیل چھپی تھی، America کی مشہور Lake Ontario جتنی بڑی۔\nबर्फ़ के नीचे एक पूरी झील छुपी थी, अमेरिका की मशहूर लेक ओंटारियो जितनी बड़ी।\n\nNarration: Urdu. Subtitles: English.\n\nSources\n- NASA Earthdata: Fathoming Antarctica: https://www.earthdata.nasa.gov/news/feature-articles/fathoming-antarctica\n- Wikipedia: Lake Vostok: https://en.wikipedia.org/wiki/Lake_Vostok\n\n#LakeVostok #UrduDocumentary",
+        "aspect_ratio": "16:9 / 9:16",
+        "schedule": {
+          "platform": "facebook",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "style": "search",
+      "subject": "Lake Vostok",
+      "searches": [
+        "lake vostok",
+        "lake vostok video",
+        "lake vostok documentary",
+        "lake vostok antarctica documentary",
+        "lake vostok hindi",
+        "lake vostok antarctica"
+      ],
+      "checks": [
+        {
+          "name": "The subject is in the title",
+          "passed": true
+        },
+        {
+          "name": "The title fits (100 characters)",
+          "passed": true
+        },
+        {
+          "name": "The subject is in the first two lines",
+          "passed": true
+        },
+        {
+          "name": "8 or more search tags, within 500 characters",
+          "passed": true
+        },
+        {
+          "name": "3 to 5 hashtags on YouTube",
+          "passed": true
+        },
+        {
+          "name": "No more hashtags than TikTok and Instagram allow",
+          "passed": true
+        },
+        {
+          "name": "The subject is in the first words on TikTok and Instagram",
+          "passed": true
+        },
+        {
+          "name": "A question invites comments",
+          "passed": true
+        },
+        {
+          "name": "Sources are linked",
+          "passed": true
+        }
+      ]
+    },
+    "qc_passed": true,
+    "qc": {
+      "qc_passed": true,
+      "native_resolution": "1080x1920",
+      "output_resolution": "1080x1920",
+      "duration_seconds": 36.83,
+      "render_engine": "blender_3d",
+      "is_main_production": false,
+      "cinematic_3d_verified": true,
+      "data_graphics_present": false,
+      "checks": [
+        {
+          "name": "mp4_exists",
+          "passed": true,
+          "detail": "MP4 exists: /tmp/docv2/out/part-03/part-03.mp4",
+          "severity": "error"
+        },
+        {
+          "name": "file_size_max_100mb",
+          "passed": true,
+          "detail": "Size 21.65 MB; maximum 100 MB.",
+          "severity": "error"
+        },
+        {
+          "name": "duration_part_15_to_60_sec",
+          "passed": true,
+          "detail": "Detected 36.83s; required 15-60s.",
+          "severity": "error"
+        },
+        {
+          "name": "resolution",
+          "passed": true,
+          "detail": "Detected 1080x1920; required 1080x1920.",
+          "severity": "error"
+        },
+        {
+          "name": "fps_24",
+          "passed": true,
+          "detail": "Detected 24.00 FPS.",
+          "severity": "error"
+        },
+        {
+          "name": "audio_stream",
+          "passed": true,
+          "detail": "Audio stream present.",
+          "severity": "error"
+        },
+        {
+          "name": "narration_present",
+          "passed": true,
+          "detail": "Urdu narration present.",
+          "severity": "error"
+        },
+        {
+          "name": "background_music_present",
+          "passed": true,
+          "detail": "Background score present.",
+          "severity": "error"
+        },
+        {
+          "name": "thumbnail_present",
+          "passed": true,
+          "detail": "Thumbnail verified.",
+          "severity": "error"
+        },
+        {
+          "name": "subtitle_ur_vtt",
+          "passed": true,
+          "detail": "Present.",
+          "severity": "error"
+        },
+        {
+          "name": "credible_sources",
+          "passed": true,
+          "detail": "2 source URLs supplied; 1 from trusted domains. Requires 1+ sources, and 1 trusted for main films.",
+          "severity": "error"
+        },
+        {
+          "name": "seo_metadata",
+          "passed": true,
+          "detail": "YouTube SEO present.",
+          "severity": "error"
+        },
+        {
+          "name": "category_set",
+          "passed": true,
+          "detail": "Category: Hidden World & Geography",
+          "severity": "error"
+        },
+        {
+          "name": "no_duplicate_production_id",
+          "passed": true,
+          "detail": "Production ID unique.",
+          "severity": "error"
+        },
+        {
+          "name": "cinematic_3d_verified",
+          "passed": true,
+          "detail": "Renderer=blender_3d; Blender shots=1/1; explicit verification=True.",
+          "severity": "error"
+        },
+        {
+          "name": "data_graphics_present",
+          "passed": true,
+          "detail": "Main documentary data graphics not verified.",
+          "severity": "error"
+        },
+        {
+          "name": "no_corrupted_frames",
+          "passed": true,
+          "detail": "884 of 884 frames decode cleanly",
+          "severity": "error"
+        },
+        {
+          "name": "no_black_screens",
+          "passed": true,
+          "detail": "No black screen of half a second or more",
+          "severity": "error"
+        },
+        {
+          "name": "animation_and_movement",
+          "passed": true,
+          "detail": "Picture never stands still for 2.5s",
+          "severity": "error"
+        },
+        {
+          "name": "visual_variety",
+          "passed": true,
+          "detail": "15 clearly different pictures",
+          "severity": "error"
+        },
+        {
+          "name": "audio_video_sync",
+          "passed": true,
+          "detail": "Sound and picture lengths differ by 0.00s",
+          "severity": "error"
+        },
+        {
+          "name": "no_silent_gaps",
+          "passed": true,
+          "detail": "No silent gaps",
+          "severity": "error"
+        },
+        {
+          "name": "loudness",
+          "passed": true,
+          "detail": "-10.0 LUFS",
+          "severity": "error"
+        },
+        {
+          "name": "caption_sync",
+          "passed": true,
+          "detail": "15 captions, 0 without speech, 0.0% of speech uncaptioned",
+          "severity": "error"
+        },
+        {
+          "name": "narration_clarity",
+          "passed": true,
+          "detail": "Checked on the whole documentary",
+          "severity": "error"
+        }
+      ],
+      "blocking_failure_count": 0
+    },
+    "script_origin": "curated",
+    "pictures": [
+      {
+        "title": "Wostok-Station core32",
+        "credit": "Todd Sowers, Lamont-Doherty Earth Observatory, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Wostok-Station_core32.jpg"
+      },
+      {
+        "title": "GISP2 team photo core37",
+        "credit": "Todd Sowers, LDEO, Columbia University,, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:GISP2_team_photo_core37.jpeg"
+      },
+      {
+        "title": "2017-02-19 13-14-45 water provisioning at vostok base IMG 3103",
+        "credit": "Akulovz, CC BY 4.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:2017-02-19_13-14-45_water_provisioning_at_vostok_base_IMG_3103.jpg"
+      },
+      {
+        "title": "2017-02-19 13-13-58 water provisioning at vostok base IMG 3098",
+        "credit": "Akulovz, CC BY 4.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:2017-02-19_13-13-58_water_provisioning_at_vostok_base_IMG_3098.jpg"
+      },
+      {
+        "title": "2017-02-19 13-14-39 water provisioning at vostok base IMG 3102",
+        "credit": "Akulovz, CC BY 4.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:2017-02-19_13-14-39_water_provisioning_at_vostok_base_IMG_3102.jpg"
+      },
+      {
+        "title": "2017-02-19 13-13-24 water provisioning at vostok base IMG 3096",
+        "credit": "Akulovz, CC BY 4.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:2017-02-19_13-13-24_water_provisioning_at_vostok_base_IMG_3096.jpg"
+      },
+      {
+        "title": "428-GX-K-35382 (24328070296)",
+        "credit": "National Museum of the U.S. Navy, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:428-GX-K-35382_(24328070296).jpg"
+      },
+      {
+        "title": "428-GX-K-102671 (23727431743)",
+        "credit": "National Museum of the U.S. Navy, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:428-GX-K-102671_(23727431743).jpg"
+      },
+      {
+        "title": "Russian station Vostok",
+        "credit": "NSF/Josh Landis, employee 1999-2001, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Russian_station_Vostok.jpg"
+      },
+      {
+        "title": "428-GX-K-43003 (23726080114)",
+        "credit": "National Museum of the U.S. Navy, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:428-GX-K-43003_(23726080114).jpg"
+      },
+      {
+        "title": "Europa - Perijove 45 (cropped)",
+        "credit": "NASA/JPL-Caltech/SwRI/MSSS/Kevin M. Gill, CC BY 2.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Europa_-_Perijove_45_(cropped).png"
+      },
+      {
+        "title": "428-GX-K-102549 (24246019512)",
+        "credit": "National Museum of the U.S. Navy, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:428-GX-K-102549_(24246019512).jpg"
+      },
+      {
+        "title": "428-GX-K-102503 (24058682070)",
+        "credit": "National Museum of the U.S. Navy, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:428-GX-K-102503_(24058682070).jpg"
+      },
+      {
+        "title": "428-GX-K-43408 (23986463179)",
+        "credit": "National Museum of the U.S. Navy, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:428-GX-K-43408_(23986463179).jpg"
+      },
+      {
+        "title": "2017-08-02 08-44-31 water provisioning at vostok base IMG 3374",
+        "credit": "Akulovz, CC BY 4.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:2017-08-02_08-44-31_water_provisioning_at_vostok_base_IMG_3374.jpg"
+      },
+      {
+        "title": "Vostok Station 2024",
+        "credit": "Arctic and Antarctic Research Institute, CC BY 4.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Vostok_Station_2024.png"
+      },
+      {
+        "title": "Lake Vostok NASA",
+        "credit": "NASA/Goddard Space Flight Center Scientific, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Lake_Vostok_NASA.jpg"
+      },
+      {
+        "title": "Jupiter OPAL 2024",
+        "credit": "NASA/STSCI (S.T.A.R.S, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Jupiter_OPAL_2024.png"
+      },
+      {
+        "title": "Balloons on Ice: Launch # 2 takes flight in Antarctica",
+        "credit": "NASA Goddard Photo and Video, CC BY 2.0, flickr",
+        "page": "https://www.flickr.com/photos/24662369@N07/30561119904"
+      },
+      {
+        "title": "Antarctica Melts Under Its Hottest Days on Record",
+        "credit": "NASA Goddard Photo and Video, CC BY 2.0, flickr",
+        "page": "https://www.flickr.com/photos/24662369@N07/49585073856"
+      }
+    ],
+    "series_topic_id": null,
+    "episode_id": null,
+    "part_number": null,
+    "total_parts": null,
+    "is_test_only": false,
+    "status": "ready_for_review",
+    "locked": false,
+    "publishing_enabled": false,
+    "publishing_triggered": false,
+    "submitted_at": "2026-12-27T18:06:06.495744+00:00",
+    "decision_history": []
+  },
+  {
+    "production_id": "doc2-20261227-hidden-world-e326a727-part-04",
+    "main_production_id": "doc2-20261227-hidden-world-e326a727",
+    "pack_id": "lake-vostok-hidden-lake",
+    "mode": "clip",
+    "title": "Lake Vostok: The Lake Buried Under 4 km of Ice | Part 4/6",
+    "part": 4,
+    "parts": 6,
+    "on_screen_language": "English",
+    "summary": "Almost four kilometres beneath the coldest place on Earth lies a lake as large as Lake Ontario. This film follows how it was found, the long drilling to reach it, and why space scientists care about it.",
+    "language": "Urdu",
+    "category": "Hidden World & Geography",
+    "category_slug": "hidden-world-geography",
+    "duration_seconds": 42.75,
+    "size_mb": 28.52,
+    "output_resolution": "1080x1920",
+    "native_resolution": "1080x1920",
+    "fps": 24,
+    "render_engine": "blender_3d",
+    "render_evidence": {
+      "software": "Blender 5.0.1",
+      "frames": 1026,
+      "machine_minutes": 2595
+    },
+    "video_path": "data/doc_v2/runs/doc2-20261227-hidden-world-e326a727/part-04.mp4",
+    "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261227-hidden-world-e326a727/part-04.mp4",
+    "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261227-hidden-world-e326a727/part-04.jpg",
+    "subtitle_urls": {
+      "en_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261227-hidden-world-e326a727/part-04_subtitles_en.vtt",
+      "ur_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261227-hidden-world-e326a727/part-04_subtitles_ur.vtt",
+      "hi_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261227-hidden-world-e326a727/part-04_subtitles_hi.vtt",
+      "ur_srt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261227-hidden-world-e326a727/part-04_subtitles_ur.srt"
+    },
+    "audio": {
+      "engine": "edge-tts en-US-BrianMultilingualNeural, edge-tts hi-IN-SwaraNeural",
+      "voice_narrated": true
+    },
+    "sources": [
+      {
+        "id": "nasa",
+        "title": "NASA Earthdata: Fathoming Antarctica",
+        "url": "https://www.earthdata.nasa.gov/news/feature-articles/fathoming-antarctica"
+      },
+      {
+        "id": "wiki",
+        "title": "Wikipedia: Lake Vostok",
+        "url": "https://en.wikipedia.org/wiki/Lake_Vostok"
+      }
+    ],
+    "facts": [
+      {
+        "claim": "The lake lies about 4,000 m below the surface of the ice",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "It is about 250 km long and up to 50 km wide",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "It is roughly the size of Lake Ontario",
+        "sources": [
+          "nasa"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "Vostok Station recorded about minus 89 C on 21 July 1983",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "A Russian team reached the lake on 5 February 2012",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The water may have been isolated for about 15 million years",
+        "sources": [
+          "wiki"
+        ],
+        "status": "estimate"
+      },
+      {
+        "claim": "More than 200 lakes had been found beneath Antarctica's ice when the article was written",
+        "sources": [
+          "nasa"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "Reports of life in the lake are disputed because samples may be contaminated",
+        "sources": [
+          "wiki"
+        ],
+        "status": "disputed"
+      },
+      {
+        "claim": "The water is about minus 3 C and stays liquid because of pressure",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      }
+    ],
+    "chapters": [],
+    "seo": {
+      "youtube": {
+        "title": "Lake Vostok: The Lake Buried Under 4 km of Ice | Urdu Hindi Documentary",
+        "titles": {
+          "search": "Lake Vostok: The Lake Buried Under 4 km of Ice | Urdu Hindi Documentary",
+          "plain": "Lake Vostok: The Lake Buried Under 4 km of Ice",
+          "question": "Lake Vostok: The Lake Buried Under 4 km of Ice | Urdu Hindi Documentary"
+        },
+        "description": "Only darkness, and millions of years of silence.\nLake Vostok documentary in Urdu / Hindi: real facts, sources below.\n\nAlmost four kilometres beneath the coldest place on Earth lies a lake as large as Lake Ontario. This film follows how it was found, the long drilling to reach it, and why space scientists care about it.\n\nبس اندھیرا، اور لاکھوں سال کی خاموشی۔\nबस अँधेरा, और लाखों साल की ख़ामोशी।\n\nNarration: Urdu. Subtitles: English.\n\nWhich part surprised you most? Tell us in the comments.\nSubscribe to Bubu Noir for a new documentary every day.\n\nSources\n- NASA Earthdata: Fathoming Antarctica: https://www.earthdata.nasa.gov/news/feature-articles/fathoming-antarctica\n- Wikipedia: Lake Vostok: https://en.wikipedia.org/wiki/Lake_Vostok\n\n#LakeVostok #UrduDocumentary #Documentary #Antarctica #SubglacialLake\n\nPictures (Wikimedia Commons): Todd Sowers, Lamont-Doherty Earth Observatory, public domain; Todd Sowers, LDEO, Columbia University,, public domain; Akulovz, CC BY 4.0; National Museum of the U.S. Navy, public domain; NSF/Josh Landis, employee 1999-2001, public domain; NASA/JPL-Caltech/SwRI/MSSS/Kevin M. Gill, CC BY 2.0; Arctic and Antarctic Research Institute, CC BY 4.0; NASA/Goddard Space Flight Center Scientific, public domain; NASA/STSCI (S.T.A.R.S, public domain; NASA Goddard Photo and Video, CC BY 2.0, flickr",
+        "tags": [
+          "Lake Vostok",
+          "Lake Vostok documentary",
+          "Lake Vostok urdu",
+          "Lake Vostok hindi",
+          "lake vostok video",
+          "lake vostok antarctica documentary",
+          "lake vostok antarctica",
+          "Antarctica",
+          "subglacial lake",
+          "coldest place on Earth",
+          "hidden lake",
+          "Europa ocean",
+          "Antarctica documentary",
+          "Urdu documentary",
+          "documentary in Urdu",
+          "Hidden World & Geography"
+        ],
+        "schedule": {
+          "platform": "youtube",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "youtube_shorts": {
+        "title": "Lake Vostok: The Lake Buried Under 4 km of Ice #Shorts",
+        "titles": {
+          "search": "Lake Vostok: The Lake Buried Under 4 km of Ice #Shorts",
+          "plain": "Lake Vostok: The Lake Buried Under 4 km of Ice",
+          "question": "Lake Vostok: The Lake Buried Under 4 km of Ice #Shorts"
+        },
+        "description": "Only darkness, and millions of years of silence.\nLake Vostok documentary in Urdu / Hindi: real facts, sources below.\n\nWhich part surprised you most? Tell us in the comments.\n\nبس اندھیرا، اور لاکھوں سال کی خاموشی۔\nबस अँधेरा, और लाखों साल की ख़ामोशी।\n\nNarration: Urdu. Subtitles: English.\nSubscribe to Bubu Noir for a new documentary every day.\n\nSources\n- NASA Earthdata: Fathoming Antarctica: https://www.earthdata.nasa.gov/news/feature-articles/fathoming-antarctica\n- Wikipedia: Lake Vostok: https://en.wikipedia.org/wiki/Lake_Vostok\n\n#Shorts #LakeVostok #UrduDocumentary #Antarctica\n\nPictures (Wikimedia Commons): Todd Sowers, Lamont-Doherty Earth Observatory, public domain; Todd Sowers, LDEO, Columbia University,, public domain; Akulovz, CC BY 4.0; National Museum of the U.S. Navy, public domain; NSF/Josh Landis, employee 1999-2001, public domain; NASA/JPL-Caltech/SwRI/MSSS/Kevin M. Gill, CC BY 2.0; Arctic and Antarctic Research Institute, CC BY 4.0; NASA/Goddard Space Flight Center Scientific, public domain; NASA/STSCI (S.T.A.R.S, public domain; NASA Goddard Photo and Video, CC BY 2.0, flickr",
+        "tags": [
+          "Lake Vostok",
+          "Lake Vostok documentary",
+          "Lake Vostok urdu",
+          "Lake Vostok hindi",
+          "lake vostok video",
+          "lake vostok antarctica documentary",
+          "lake vostok antarctica",
+          "Antarctica",
+          "subglacial lake",
+          "coldest place on Earth",
+          "hidden lake",
+          "Europa ocean",
+          "Antarctica documentary",
+          "Urdu documentary",
+          "documentary in Urdu",
+          "Hidden World & Geography"
+        ],
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "youtube_shorts",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "tiktok": {
+        "caption": "Lake Vostok: The Long Drill | Part 4/6\n\nOnly darkness, and millions of years of silence.\nLake Vostok documentary in Urdu / Hindi.\n\nWhich part surprised you most? Tell us in the comments.\nFollow so you do not miss Part 5: Is Anything Alive?.\n\n#LakeVostok #documentary #urdu #hindi #Antarctica",
+        "min_spacing_hours": 1.5,
+        "daily_target": 8,
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "tiktok",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "instagram": {
+        "caption": "Lake Vostok: The Long Drill | Part 4/6\n\nOnly darkness, and millions of years of silence.\nLake Vostok documentary in Urdu / Hindi.\n\nبس اندھیرا، اور لاکھوں سال کی خاموشی۔\nबस अँधेरा, और लाखों साल की ख़ामोशी।\n\nWhich part surprised you most? Tell us in the comments.\nFollow so you do not miss Part 5: Is Anything Alive?.\n\n#LakeVostok #documentary #urdu #hindi #Antarctica",
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "instagram",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "facebook": {
+        "title": "Lake Vostok: The Lake Buried Under 4 km of Ice | Part 4/6",
+        "caption": "Only darkness, and millions of years of silence.\nLake Vostok documentary in Urdu / Hindi: real facts, sources below.\n\nAlmost four kilometres beneath the coldest place on Earth lies a lake as large as Lake Ontario. This film follows how it was found, the long drilling to reach it, and why space scientists care about it.\n\nWhich part surprised you most? Tell us in the comments.\n\nبس اندھیرا، اور لاکھوں سال کی خاموشی۔\nबस अँधेरा, और लाखों साल की ख़ामोशी।\n\nNarration: Urdu. Subtitles: English.\n\nSources\n- NASA Earthdata: Fathoming Antarctica: https://www.earthdata.nasa.gov/news/feature-articles/fathoming-antarctica\n- Wikipedia: Lake Vostok: https://en.wikipedia.org/wiki/Lake_Vostok\n\n#LakeVostok #UrduDocumentary",
+        "aspect_ratio": "16:9 / 9:16",
+        "schedule": {
+          "platform": "facebook",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "style": "search",
+      "subject": "Lake Vostok",
+      "searches": [
+        "lake vostok",
+        "lake vostok video",
+        "lake vostok documentary",
+        "lake vostok antarctica documentary",
+        "lake vostok hindi",
+        "lake vostok antarctica"
+      ],
+      "checks": [
+        {
+          "name": "The subject is in the title",
+          "passed": true
+        },
+        {
+          "name": "The title fits (100 characters)",
+          "passed": true
+        },
+        {
+          "name": "The subject is in the first two lines",
+          "passed": true
+        },
+        {
+          "name": "8 or more search tags, within 500 characters",
+          "passed": true
+        },
+        {
+          "name": "3 to 5 hashtags on YouTube",
+          "passed": true
+        },
+        {
+          "name": "No more hashtags than TikTok and Instagram allow",
+          "passed": true
+        },
+        {
+          "name": "The subject is in the first words on TikTok and Instagram",
+          "passed": true
+        },
+        {
+          "name": "A question invites comments",
+          "passed": true
+        },
+        {
+          "name": "Sources are linked",
+          "passed": true
+        }
+      ]
+    },
+    "qc_passed": true,
+    "qc": {
+      "qc_passed": true,
+      "native_resolution": "1080x1920",
+      "output_resolution": "1080x1920",
+      "duration_seconds": 42.75,
+      "render_engine": "blender_3d",
+      "is_main_production": false,
+      "cinematic_3d_verified": true,
+      "data_graphics_present": false,
+      "checks": [
+        {
+          "name": "mp4_exists",
+          "passed": true,
+          "detail": "MP4 exists: /tmp/docv2/out/part-04/part-04.mp4",
+          "severity": "error"
+        },
+        {
+          "name": "file_size_max_100mb",
+          "passed": true,
+          "detail": "Size 28.52 MB; maximum 100 MB.",
+          "severity": "error"
+        },
+        {
+          "name": "duration_part_15_to_60_sec",
+          "passed": true,
+          "detail": "Detected 42.75s; required 15-60s.",
+          "severity": "error"
+        },
+        {
+          "name": "resolution",
+          "passed": true,
+          "detail": "Detected 1080x1920; required 1080x1920.",
+          "severity": "error"
+        },
+        {
+          "name": "fps_24",
+          "passed": true,
+          "detail": "Detected 24.00 FPS.",
+          "severity": "error"
+        },
+        {
+          "name": "audio_stream",
+          "passed": true,
+          "detail": "Audio stream present.",
+          "severity": "error"
+        },
+        {
+          "name": "narration_present",
+          "passed": true,
+          "detail": "Urdu narration present.",
+          "severity": "error"
+        },
+        {
+          "name": "background_music_present",
+          "passed": true,
+          "detail": "Background score present.",
+          "severity": "error"
+        },
+        {
+          "name": "thumbnail_present",
+          "passed": true,
+          "detail": "Thumbnail verified.",
+          "severity": "error"
+        },
+        {
+          "name": "subtitle_ur_vtt",
+          "passed": true,
+          "detail": "Present.",
+          "severity": "error"
+        },
+        {
+          "name": "credible_sources",
+          "passed": true,
+          "detail": "2 source URLs supplied; 1 from trusted domains. Requires 1+ sources, and 1 trusted for main films.",
+          "severity": "error"
+        },
+        {
+          "name": "seo_metadata",
+          "passed": true,
+          "detail": "YouTube SEO present.",
+          "severity": "error"
+        },
+        {
+          "name": "category_set",
+          "passed": true,
+          "detail": "Category: Hidden World & Geography",
+          "severity": "error"
+        },
+        {
+          "name": "no_duplicate_production_id",
+          "passed": true,
+          "detail": "Production ID unique.",
+          "severity": "error"
+        },
+        {
+          "name": "cinematic_3d_verified",
+          "passed": true,
+          "detail": "Renderer=blender_3d; Blender shots=1/1; explicit verification=True.",
+          "severity": "error"
+        },
+        {
+          "name": "data_graphics_present",
+          "passed": true,
+          "detail": "Main documentary data graphics not verified.",
+          "severity": "error"
+        },
+        {
+          "name": "no_corrupted_frames",
+          "passed": true,
+          "detail": "1026 of 1026 frames decode cleanly",
+          "severity": "error"
+        },
+        {
+          "name": "no_black_screens",
+          "passed": true,
+          "detail": "No black screen of half a second or more",
+          "severity": "error"
+        },
+        {
+          "name": "animation_and_movement",
+          "passed": true,
+          "detail": "Picture never stands still for 2.5s",
+          "severity": "error"
+        },
+        {
+          "name": "visual_variety",
+          "passed": true,
+          "detail": "38 clearly different pictures",
+          "severity": "error"
+        },
+        {
+          "name": "audio_video_sync",
+          "passed": true,
+          "detail": "Sound and picture lengths differ by 0.00s",
+          "severity": "error"
+        },
+        {
+          "name": "no_silent_gaps",
+          "passed": true,
+          "detail": "No silent gaps",
+          "severity": "error"
+        },
+        {
+          "name": "loudness",
+          "passed": true,
+          "detail": "-10.1 LUFS",
+          "severity": "error"
+        },
+        {
+          "name": "caption_sync",
+          "passed": true,
+          "detail": "16 captions, 0 without speech, 0.0% of speech uncaptioned",
+          "severity": "error"
+        },
+        {
+          "name": "narration_clarity",
+          "passed": true,
+          "detail": "Checked on the whole documentary",
+          "severity": "error"
+        }
+      ],
+      "blocking_failure_count": 0
+    },
+    "script_origin": "curated",
+    "pictures": [
+      {
+        "title": "Wostok-Station core32",
+        "credit": "Todd Sowers, Lamont-Doherty Earth Observatory, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Wostok-Station_core32.jpg"
+      },
+      {
+        "title": "GISP2 team photo core37",
+        "credit": "Todd Sowers, LDEO, Columbia University,, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:GISP2_team_photo_core37.jpeg"
+      },
+      {
+        "title": "2017-02-19 13-14-45 water provisioning at vostok base IMG 3103",
+        "credit": "Akulovz, CC BY 4.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:2017-02-19_13-14-45_water_provisioning_at_vostok_base_IMG_3103.jpg"
+      },
+      {
+        "title": "2017-02-19 13-13-58 water provisioning at vostok base IMG 3098",
+        "credit": "Akulovz, CC BY 4.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:2017-02-19_13-13-58_water_provisioning_at_vostok_base_IMG_3098.jpg"
+      },
+      {
+        "title": "2017-02-19 13-14-39 water provisioning at vostok base IMG 3102",
+        "credit": "Akulovz, CC BY 4.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:2017-02-19_13-14-39_water_provisioning_at_vostok_base_IMG_3102.jpg"
+      },
+      {
+        "title": "2017-02-19 13-13-24 water provisioning at vostok base IMG 3096",
+        "credit": "Akulovz, CC BY 4.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:2017-02-19_13-13-24_water_provisioning_at_vostok_base_IMG_3096.jpg"
+      },
+      {
+        "title": "428-GX-K-35382 (24328070296)",
+        "credit": "National Museum of the U.S. Navy, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:428-GX-K-35382_(24328070296).jpg"
+      },
+      {
+        "title": "428-GX-K-102671 (23727431743)",
+        "credit": "National Museum of the U.S. Navy, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:428-GX-K-102671_(23727431743).jpg"
+      },
+      {
+        "title": "Russian station Vostok",
+        "credit": "NSF/Josh Landis, employee 1999-2001, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Russian_station_Vostok.jpg"
+      },
+      {
+        "title": "428-GX-K-43003 (23726080114)",
+        "credit": "National Museum of the U.S. Navy, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:428-GX-K-43003_(23726080114).jpg"
+      },
+      {
+        "title": "Europa - Perijove 45 (cropped)",
+        "credit": "NASA/JPL-Caltech/SwRI/MSSS/Kevin M. Gill, CC BY 2.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Europa_-_Perijove_45_(cropped).png"
+      },
+      {
+        "title": "428-GX-K-102549 (24246019512)",
+        "credit": "National Museum of the U.S. Navy, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:428-GX-K-102549_(24246019512).jpg"
+      },
+      {
+        "title": "428-GX-K-102503 (24058682070)",
+        "credit": "National Museum of the U.S. Navy, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:428-GX-K-102503_(24058682070).jpg"
+      },
+      {
+        "title": "428-GX-K-43408 (23986463179)",
+        "credit": "National Museum of the U.S. Navy, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:428-GX-K-43408_(23986463179).jpg"
+      },
+      {
+        "title": "2017-08-02 08-44-31 water provisioning at vostok base IMG 3374",
+        "credit": "Akulovz, CC BY 4.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:2017-08-02_08-44-31_water_provisioning_at_vostok_base_IMG_3374.jpg"
+      },
+      {
+        "title": "Vostok Station 2024",
+        "credit": "Arctic and Antarctic Research Institute, CC BY 4.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Vostok_Station_2024.png"
+      },
+      {
+        "title": "Lake Vostok NASA",
+        "credit": "NASA/Goddard Space Flight Center Scientific, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Lake_Vostok_NASA.jpg"
+      },
+      {
+        "title": "Jupiter OPAL 2024",
+        "credit": "NASA/STSCI (S.T.A.R.S, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Jupiter_OPAL_2024.png"
+      },
+      {
+        "title": "Balloons on Ice: Launch # 2 takes flight in Antarctica",
+        "credit": "NASA Goddard Photo and Video, CC BY 2.0, flickr",
+        "page": "https://www.flickr.com/photos/24662369@N07/30561119904"
+      },
+      {
+        "title": "Antarctica Melts Under Its Hottest Days on Record",
+        "credit": "NASA Goddard Photo and Video, CC BY 2.0, flickr",
+        "page": "https://www.flickr.com/photos/24662369@N07/49585073856"
+      }
+    ],
+    "series_topic_id": null,
+    "episode_id": null,
+    "part_number": null,
+    "total_parts": null,
+    "is_test_only": false,
+    "status": "ready_for_review",
+    "locked": false,
+    "publishing_enabled": false,
+    "publishing_triggered": false,
+    "submitted_at": "2026-12-27T18:06:06.507431+00:00",
+    "decision_history": []
+  },
+  {
+    "production_id": "doc2-20261227-hidden-world-e326a727-part-05",
+    "main_production_id": "doc2-20261227-hidden-world-e326a727",
+    "pack_id": "lake-vostok-hidden-lake",
+    "mode": "clip",
+    "title": "Lake Vostok: The Lake Buried Under 4 km of Ice | Part 5/6",
+    "part": 5,
+    "parts": 6,
+    "on_screen_language": "English",
+    "summary": "Almost four kilometres beneath the coldest place on Earth lies a lake as large as Lake Ontario. This film follows how it was found, the long drilling to reach it, and why space scientists care about it.",
+    "language": "Urdu",
+    "category": "Hidden World & Geography",
+    "category_slug": "hidden-world-geography",
+    "duration_seconds": 35.92,
+    "size_mb": 29.56,
+    "output_resolution": "1080x1920",
+    "native_resolution": "1080x1920",
+    "fps": 24,
+    "render_engine": "blender_3d",
+    "render_evidence": {
+      "software": "Blender 5.0.1",
+      "frames": 862,
+      "machine_minutes": 2595
+    },
+    "video_path": "data/doc_v2/runs/doc2-20261227-hidden-world-e326a727/part-05.mp4",
+    "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261227-hidden-world-e326a727/part-05.mp4",
+    "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261227-hidden-world-e326a727/part-05.jpg",
+    "subtitle_urls": {
+      "en_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261227-hidden-world-e326a727/part-05_subtitles_en.vtt",
+      "ur_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261227-hidden-world-e326a727/part-05_subtitles_ur.vtt",
+      "hi_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261227-hidden-world-e326a727/part-05_subtitles_hi.vtt",
+      "ur_srt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261227-hidden-world-e326a727/part-05_subtitles_ur.srt"
+    },
+    "audio": {
+      "engine": "edge-tts en-US-BrianMultilingualNeural, edge-tts hi-IN-SwaraNeural",
+      "voice_narrated": true
+    },
+    "sources": [
+      {
+        "id": "nasa",
+        "title": "NASA Earthdata: Fathoming Antarctica",
+        "url": "https://www.earthdata.nasa.gov/news/feature-articles/fathoming-antarctica"
+      },
+      {
+        "id": "wiki",
+        "title": "Wikipedia: Lake Vostok",
+        "url": "https://en.wikipedia.org/wiki/Lake_Vostok"
+      }
+    ],
+    "facts": [
+      {
+        "claim": "The lake lies about 4,000 m below the surface of the ice",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "It is about 250 km long and up to 50 km wide",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "It is roughly the size of Lake Ontario",
+        "sources": [
+          "nasa"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "Vostok Station recorded about minus 89 C on 21 July 1983",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "A Russian team reached the lake on 5 February 2012",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The water may have been isolated for about 15 million years",
+        "sources": [
+          "wiki"
+        ],
+        "status": "estimate"
+      },
+      {
+        "claim": "More than 200 lakes had been found beneath Antarctica's ice when the article was written",
+        "sources": [
+          "nasa"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "Reports of life in the lake are disputed because samples may be contaminated",
+        "sources": [
+          "wiki"
+        ],
+        "status": "disputed"
+      },
+      {
+        "claim": "The water is about minus 3 C and stays liquid because of pressure",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      }
+    ],
+    "chapters": [],
+    "seo": {
+      "youtube": {
+        "title": "Lake Vostok: The Lake Buried Under 4 km of Ice | Urdu Hindi Documentary",
+        "titles": {
+          "search": "Lake Vostok: The Lake Buried Under 4 km of Ice | Urdu Hindi Documentary",
+          "plain": "Lake Vostok: The Lake Buried Under 4 km of Ice",
+          "question": "What was the problem? | Lake Vostok Urdu Documentary"
+        },
+        "description": "Now came the moment they had been waiting for.\nLake Vostok documentary in Urdu / Hindi: real facts, sources below.\n\nAlmost four kilometres beneath the coldest place on Earth lies a lake as large as Lake Ontario. This film follows how it was found, the long drilling to reach it, and why space scientists care about it.\n\nاب وہ لمحہ تھا جس کا سب کو انتظار تھا۔\nअब वो लम्हा था जिसका सब को इंतज़ार था।\n\nNarration: Urdu. Subtitles: English.\n\nWhich part surprised you most? Tell us in the comments.\nSubscribe to Bubu Noir for a new documentary every day.\n\nSources\n- NASA Earthdata: Fathoming Antarctica: https://www.earthdata.nasa.gov/news/feature-articles/fathoming-antarctica\n- Wikipedia: Lake Vostok: https://en.wikipedia.org/wiki/Lake_Vostok\n\n#LakeVostok #UrduDocumentary #Documentary #Antarctica #SubglacialLake\n\nPictures (Wikimedia Commons): Todd Sowers, Lamont-Doherty Earth Observatory, public domain; Todd Sowers, LDEO, Columbia University,, public domain; Akulovz, CC BY 4.0; National Museum of the U.S. Navy, public domain; NSF/Josh Landis, employee 1999-2001, public domain; NASA/JPL-Caltech/SwRI/MSSS/Kevin M. Gill, CC BY 2.0; Arctic and Antarctic Research Institute, CC BY 4.0; NASA/Goddard Space Flight Center Scientific, public domain; NASA/STSCI (S.T.A.R.S, public domain; NASA Goddard Photo and Video, CC BY 2.0, flickr",
+        "tags": [
+          "Lake Vostok",
+          "Lake Vostok documentary",
+          "Lake Vostok urdu",
+          "Lake Vostok hindi",
+          "lake vostok video",
+          "lake vostok antarctica documentary",
+          "lake vostok antarctica",
+          "Antarctica",
+          "subglacial lake",
+          "coldest place on Earth",
+          "hidden lake",
+          "Europa ocean",
+          "Antarctica documentary",
+          "Urdu documentary",
+          "documentary in Urdu",
+          "Hidden World & Geography"
+        ],
+        "schedule": {
+          "platform": "youtube",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "youtube_shorts": {
+        "title": "Lake Vostok: The Lake Buried Under 4 km of Ice #Shorts",
+        "titles": {
+          "search": "Lake Vostok: The Lake Buried Under 4 km of Ice #Shorts",
+          "plain": "Lake Vostok: The Lake Buried Under 4 km of Ice",
+          "question": "What was the problem? | Lake Vostok #Shorts"
+        },
+        "description": "Now came the moment they had been waiting for.\nLake Vostok documentary in Urdu / Hindi: real facts, sources below.\n\nWhich part surprised you most? Tell us in the comments.\n\nاب وہ لمحہ تھا جس کا سب کو انتظار تھا۔\nअब वो लम्हा था जिसका सब को इंतज़ार था।\n\nNarration: Urdu. Subtitles: English.\nSubscribe to Bubu Noir for a new documentary every day.\n\nSources\n- NASA Earthdata: Fathoming Antarctica: https://www.earthdata.nasa.gov/news/feature-articles/fathoming-antarctica\n- Wikipedia: Lake Vostok: https://en.wikipedia.org/wiki/Lake_Vostok\n\n#Shorts #LakeVostok #UrduDocumentary #Antarctica\n\nPictures (Wikimedia Commons): Todd Sowers, Lamont-Doherty Earth Observatory, public domain; Todd Sowers, LDEO, Columbia University,, public domain; Akulovz, CC BY 4.0; National Museum of the U.S. Navy, public domain; NSF/Josh Landis, employee 1999-2001, public domain; NASA/JPL-Caltech/SwRI/MSSS/Kevin M. Gill, CC BY 2.0; Arctic and Antarctic Research Institute, CC BY 4.0; NASA/Goddard Space Flight Center Scientific, public domain; NASA/STSCI (S.T.A.R.S, public domain; NASA Goddard Photo and Video, CC BY 2.0, flickr",
+        "tags": [
+          "Lake Vostok",
+          "Lake Vostok documentary",
+          "Lake Vostok urdu",
+          "Lake Vostok hindi",
+          "lake vostok video",
+          "lake vostok antarctica documentary",
+          "lake vostok antarctica",
+          "Antarctica",
+          "subglacial lake",
+          "coldest place on Earth",
+          "hidden lake",
+          "Europa ocean",
+          "Antarctica documentary",
+          "Urdu documentary",
+          "documentary in Urdu",
+          "Hidden World & Geography"
+        ],
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "youtube_shorts",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "tiktok": {
+        "caption": "Lake Vostok: Is Anything Alive? | Part 5/6\n\nNow came the moment they had been waiting for.\nLake Vostok documentary in Urdu / Hindi.\n\nWhich part surprised you most? Tell us in the comments.\nFollow so you do not miss Part 6: A Door to Other Worlds.\n\n#LakeVostok #documentary #urdu #hindi #Antarctica",
+        "min_spacing_hours": 1.5,
+        "daily_target": 8,
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "tiktok",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "instagram": {
+        "caption": "Lake Vostok: Is Anything Alive? | Part 5/6\n\nNow came the moment they had been waiting for.\nLake Vostok documentary in Urdu / Hindi.\n\nاب وہ لمحہ تھا جس کا سب کو انتظار تھا۔\nअब वो लम्हा था जिसका सब को इंतज़ार था।\n\nWhich part surprised you most? Tell us in the comments.\nFollow so you do not miss Part 6: A Door to Other Worlds.\n\n#LakeVostok #documentary #urdu #hindi #Antarctica",
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "instagram",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "facebook": {
+        "title": "Lake Vostok: The Lake Buried Under 4 km of Ice | Part 5/6",
+        "caption": "Now came the moment they had been waiting for.\nLake Vostok documentary in Urdu / Hindi: real facts, sources below.\n\nAlmost four kilometres beneath the coldest place on Earth lies a lake as large as Lake Ontario. This film follows how it was found, the long drilling to reach it, and why space scientists care about it.\n\nWhich part surprised you most? Tell us in the comments.\n\nاب وہ لمحہ تھا جس کا سب کو انتظار تھا۔\nअब वो लम्हा था जिसका सब को इंतज़ार था।\n\nNarration: Urdu. Subtitles: English.\n\nSources\n- NASA Earthdata: Fathoming Antarctica: https://www.earthdata.nasa.gov/news/feature-articles/fathoming-antarctica\n- Wikipedia: Lake Vostok: https://en.wikipedia.org/wiki/Lake_Vostok\n\n#LakeVostok #UrduDocumentary",
+        "aspect_ratio": "16:9 / 9:16",
+        "schedule": {
+          "platform": "facebook",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "style": "search",
+      "subject": "Lake Vostok",
+      "searches": [
+        "lake vostok",
+        "lake vostok video",
+        "lake vostok documentary",
+        "lake vostok antarctica documentary",
+        "lake vostok hindi",
+        "lake vostok antarctica"
+      ],
+      "checks": [
+        {
+          "name": "The subject is in the title",
+          "passed": true
+        },
+        {
+          "name": "The title fits (100 characters)",
+          "passed": true
+        },
+        {
+          "name": "The subject is in the first two lines",
+          "passed": true
+        },
+        {
+          "name": "8 or more search tags, within 500 characters",
+          "passed": true
+        },
+        {
+          "name": "3 to 5 hashtags on YouTube",
+          "passed": true
+        },
+        {
+          "name": "No more hashtags than TikTok and Instagram allow",
+          "passed": true
+        },
+        {
+          "name": "The subject is in the first words on TikTok and Instagram",
+          "passed": true
+        },
+        {
+          "name": "A question invites comments",
+          "passed": true
+        },
+        {
+          "name": "Sources are linked",
+          "passed": true
+        }
+      ]
+    },
+    "qc_passed": true,
+    "qc": {
+      "qc_passed": true,
+      "native_resolution": "1080x1920",
+      "output_resolution": "1080x1920",
+      "duration_seconds": 35.92,
+      "render_engine": "blender_3d",
+      "is_main_production": false,
+      "cinematic_3d_verified": true,
+      "data_graphics_present": false,
+      "checks": [
+        {
+          "name": "mp4_exists",
+          "passed": true,
+          "detail": "MP4 exists: /tmp/docv2/out/part-05/part-05.mp4",
+          "severity": "error"
+        },
+        {
+          "name": "file_size_max_100mb",
+          "passed": true,
+          "detail": "Size 29.56 MB; maximum 100 MB.",
+          "severity": "error"
+        },
+        {
+          "name": "duration_part_15_to_60_sec",
+          "passed": true,
+          "detail": "Detected 35.92s; required 15-60s.",
+          "severity": "error"
+        },
+        {
+          "name": "resolution",
+          "passed": true,
+          "detail": "Detected 1080x1920; required 1080x1920.",
+          "severity": "error"
+        },
+        {
+          "name": "fps_24",
+          "passed": true,
+          "detail": "Detected 24.00 FPS.",
+          "severity": "error"
+        },
+        {
+          "name": "audio_stream",
+          "passed": true,
+          "detail": "Audio stream present.",
+          "severity": "error"
+        },
+        {
+          "name": "narration_present",
+          "passed": true,
+          "detail": "Urdu narration present.",
+          "severity": "error"
+        },
+        {
+          "name": "background_music_present",
+          "passed": true,
+          "detail": "Background score present.",
+          "severity": "error"
+        },
+        {
+          "name": "thumbnail_present",
+          "passed": true,
+          "detail": "Thumbnail verified.",
+          "severity": "error"
+        },
+        {
+          "name": "subtitle_ur_vtt",
+          "passed": true,
+          "detail": "Present.",
+          "severity": "error"
+        },
+        {
+          "name": "credible_sources",
+          "passed": true,
+          "detail": "2 source URLs supplied; 1 from trusted domains. Requires 1+ sources, and 1 trusted for main films.",
+          "severity": "error"
+        },
+        {
+          "name": "seo_metadata",
+          "passed": true,
+          "detail": "YouTube SEO present.",
+          "severity": "error"
+        },
+        {
+          "name": "category_set",
+          "passed": true,
+          "detail": "Category: Hidden World & Geography",
+          "severity": "error"
+        },
+        {
+          "name": "no_duplicate_production_id",
+          "passed": true,
+          "detail": "Production ID unique.",
+          "severity": "error"
+        },
+        {
+          "name": "cinematic_3d_verified",
+          "passed": true,
+          "detail": "Renderer=blender_3d; Blender shots=1/1; explicit verification=True.",
+          "severity": "error"
+        },
+        {
+          "name": "data_graphics_present",
+          "passed": true,
+          "detail": "Main documentary data graphics not verified.",
+          "severity": "error"
+        },
+        {
+          "name": "no_corrupted_frames",
+          "passed": true,
+          "detail": "862 of 862 frames decode cleanly",
+          "severity": "error"
+        },
+        {
+          "name": "no_black_screens",
+          "passed": true,
+          "detail": "No black screen of half a second or more",
+          "severity": "error"
+        },
+        {
+          "name": "animation_and_movement",
+          "passed": true,
+          "detail": "Picture never stands still for 2.5s",
+          "severity": "error"
+        },
+        {
+          "name": "visual_variety",
+          "passed": true,
+          "detail": "36 clearly different pictures",
+          "severity": "error"
+        },
+        {
+          "name": "audio_video_sync",
+          "passed": true,
+          "detail": "Sound and picture lengths differ by 0.01s",
+          "severity": "error"
+        },
+        {
+          "name": "no_silent_gaps",
+          "passed": true,
+          "detail": "No silent gaps",
+          "severity": "error"
+        },
+        {
+          "name": "loudness",
+          "passed": true,
+          "detail": "-10.1 LUFS",
+          "severity": "error"
+        },
+        {
+          "name": "caption_sync",
+          "passed": true,
+          "detail": "15 captions, 0 without speech, 0.0% of speech uncaptioned",
+          "severity": "error"
+        },
+        {
+          "name": "narration_clarity",
+          "passed": true,
+          "detail": "Checked on the whole documentary",
+          "severity": "error"
+        }
+      ],
+      "blocking_failure_count": 0
+    },
+    "script_origin": "curated",
+    "pictures": [
+      {
+        "title": "Wostok-Station core32",
+        "credit": "Todd Sowers, Lamont-Doherty Earth Observatory, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Wostok-Station_core32.jpg"
+      },
+      {
+        "title": "GISP2 team photo core37",
+        "credit": "Todd Sowers, LDEO, Columbia University,, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:GISP2_team_photo_core37.jpeg"
+      },
+      {
+        "title": "2017-02-19 13-14-45 water provisioning at vostok base IMG 3103",
+        "credit": "Akulovz, CC BY 4.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:2017-02-19_13-14-45_water_provisioning_at_vostok_base_IMG_3103.jpg"
+      },
+      {
+        "title": "2017-02-19 13-13-58 water provisioning at vostok base IMG 3098",
+        "credit": "Akulovz, CC BY 4.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:2017-02-19_13-13-58_water_provisioning_at_vostok_base_IMG_3098.jpg"
+      },
+      {
+        "title": "2017-02-19 13-14-39 water provisioning at vostok base IMG 3102",
+        "credit": "Akulovz, CC BY 4.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:2017-02-19_13-14-39_water_provisioning_at_vostok_base_IMG_3102.jpg"
+      },
+      {
+        "title": "2017-02-19 13-13-24 water provisioning at vostok base IMG 3096",
+        "credit": "Akulovz, CC BY 4.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:2017-02-19_13-13-24_water_provisioning_at_vostok_base_IMG_3096.jpg"
+      },
+      {
+        "title": "428-GX-K-35382 (24328070296)",
+        "credit": "National Museum of the U.S. Navy, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:428-GX-K-35382_(24328070296).jpg"
+      },
+      {
+        "title": "428-GX-K-102671 (23727431743)",
+        "credit": "National Museum of the U.S. Navy, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:428-GX-K-102671_(23727431743).jpg"
+      },
+      {
+        "title": "Russian station Vostok",
+        "credit": "NSF/Josh Landis, employee 1999-2001, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Russian_station_Vostok.jpg"
+      },
+      {
+        "title": "428-GX-K-43003 (23726080114)",
+        "credit": "National Museum of the U.S. Navy, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:428-GX-K-43003_(23726080114).jpg"
+      },
+      {
+        "title": "Europa - Perijove 45 (cropped)",
+        "credit": "NASA/JPL-Caltech/SwRI/MSSS/Kevin M. Gill, CC BY 2.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Europa_-_Perijove_45_(cropped).png"
+      },
+      {
+        "title": "428-GX-K-102549 (24246019512)",
+        "credit": "National Museum of the U.S. Navy, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:428-GX-K-102549_(24246019512).jpg"
+      },
+      {
+        "title": "428-GX-K-102503 (24058682070)",
+        "credit": "National Museum of the U.S. Navy, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:428-GX-K-102503_(24058682070).jpg"
+      },
+      {
+        "title": "428-GX-K-43408 (23986463179)",
+        "credit": "National Museum of the U.S. Navy, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:428-GX-K-43408_(23986463179).jpg"
+      },
+      {
+        "title": "2017-08-02 08-44-31 water provisioning at vostok base IMG 3374",
+        "credit": "Akulovz, CC BY 4.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:2017-08-02_08-44-31_water_provisioning_at_vostok_base_IMG_3374.jpg"
+      },
+      {
+        "title": "Vostok Station 2024",
+        "credit": "Arctic and Antarctic Research Institute, CC BY 4.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Vostok_Station_2024.png"
+      },
+      {
+        "title": "Lake Vostok NASA",
+        "credit": "NASA/Goddard Space Flight Center Scientific, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Lake_Vostok_NASA.jpg"
+      },
+      {
+        "title": "Jupiter OPAL 2024",
+        "credit": "NASA/STSCI (S.T.A.R.S, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Jupiter_OPAL_2024.png"
+      },
+      {
+        "title": "Balloons on Ice: Launch # 2 takes flight in Antarctica",
+        "credit": "NASA Goddard Photo and Video, CC BY 2.0, flickr",
+        "page": "https://www.flickr.com/photos/24662369@N07/30561119904"
+      },
+      {
+        "title": "Antarctica Melts Under Its Hottest Days on Record",
+        "credit": "NASA Goddard Photo and Video, CC BY 2.0, flickr",
+        "page": "https://www.flickr.com/photos/24662369@N07/49585073856"
+      }
+    ],
+    "series_topic_id": null,
+    "episode_id": null,
+    "part_number": null,
+    "total_parts": null,
+    "is_test_only": false,
+    "status": "ready_for_review",
+    "locked": false,
+    "publishing_enabled": false,
+    "publishing_triggered": false,
+    "submitted_at": "2026-12-27T18:06:06.519553+00:00",
+    "decision_history": []
+  },
+  {
+    "production_id": "doc2-20261227-hidden-world-e326a727-part-06",
+    "main_production_id": "doc2-20261227-hidden-world-e326a727",
+    "pack_id": "lake-vostok-hidden-lake",
+    "mode": "clip",
+    "title": "Lake Vostok: The Lake Buried Under 4 km of Ice | Part 6/6",
+    "part": 6,
+    "parts": 6,
+    "on_screen_language": "English",
+    "summary": "Almost four kilometres beneath the coldest place on Earth lies a lake as large as Lake Ontario. This film follows how it was found, the long drilling to reach it, and why space scientists care about it.",
+    "language": "Urdu",
+    "category": "Hidden World & Geography",
+    "category_slug": "hidden-world-geography",
+    "duration_seconds": 35.5,
+    "size_mb": 22.72,
+    "output_resolution": "1080x1920",
+    "native_resolution": "1080x1920",
+    "fps": 24,
+    "render_engine": "blender_3d",
+    "render_evidence": {
+      "software": "Blender 5.0.1",
+      "frames": 852,
+      "machine_minutes": 2595
+    },
+    "video_path": "data/doc_v2/runs/doc2-20261227-hidden-world-e326a727/part-06.mp4",
+    "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261227-hidden-world-e326a727/part-06.mp4",
+    "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261227-hidden-world-e326a727/part-06.jpg",
+    "subtitle_urls": {
+      "en_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261227-hidden-world-e326a727/part-06_subtitles_en.vtt",
+      "ur_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261227-hidden-world-e326a727/part-06_subtitles_ur.vtt",
+      "hi_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261227-hidden-world-e326a727/part-06_subtitles_hi.vtt",
+      "ur_srt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261227-hidden-world-e326a727/part-06_subtitles_ur.srt"
+    },
+    "audio": {
+      "engine": "edge-tts en-US-BrianMultilingualNeural, edge-tts hi-IN-SwaraNeural",
+      "voice_narrated": true
+    },
+    "sources": [
+      {
+        "id": "nasa",
+        "title": "NASA Earthdata: Fathoming Antarctica",
+        "url": "https://www.earthdata.nasa.gov/news/feature-articles/fathoming-antarctica"
+      },
+      {
+        "id": "wiki",
+        "title": "Wikipedia: Lake Vostok",
+        "url": "https://en.wikipedia.org/wiki/Lake_Vostok"
+      }
+    ],
+    "facts": [
+      {
+        "claim": "The lake lies about 4,000 m below the surface of the ice",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "It is about 250 km long and up to 50 km wide",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "It is roughly the size of Lake Ontario",
+        "sources": [
+          "nasa"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "Vostok Station recorded about minus 89 C on 21 July 1983",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "A Russian team reached the lake on 5 February 2012",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The water may have been isolated for about 15 million years",
+        "sources": [
+          "wiki"
+        ],
+        "status": "estimate"
+      },
+      {
+        "claim": "More than 200 lakes had been found beneath Antarctica's ice when the article was written",
+        "sources": [
+          "nasa"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "Reports of life in the lake are disputed because samples may be contaminated",
+        "sources": [
+          "wiki"
+        ],
+        "status": "disputed"
+      },
+      {
+        "claim": "The water is about minus 3 C and stays liquid because of pressure",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      }
+    ],
+    "chapters": [],
+    "seo": {
+      "youtube": {
+        "title": "Lake Vostok: The Lake Buried Under 4 km of Ice | Urdu Hindi Documentary",
+        "titles": {
+          "search": "Lake Vostok: The Lake Buried Under 4 km of Ice | Urdu Hindi Documentary",
+          "plain": "Lake Vostok: The Lake Buried Under 4 km of Ice",
+          "question": "Lake Vostok: The Lake Buried Under 4 km of Ice | Urdu Hindi Documentary"
+        },
+        "description": "Look up at the sky. Jupiter has a moon called Europa, and it too is covered in ice.\nLake Vostok documentary in Urdu / Hindi: real facts, sources below.\n\nAlmost four kilometres beneath the coldest place on Earth lies a lake as large as Lake Ontario. This film follows how it was found, the long drilling to reach it, and why space scientists care about it.\n\nآسمان کی طرف دیکھیں۔ Jupiter کا ایک چاند ہے، Europa۔ وہ بھی برف سے ڈھکا ہوا ہے۔\nआसमान की तरफ़ देखें। जुपिटर का एक चाँद है, यूरोपा। वो भी बर्फ़ से ढका हुआ है।\n\nNarration: Urdu. Subtitles: English.\n\nWhich part surprised you most? Tell us in the comments.\nSubscribe to Bubu Noir for a new documentary every day.\n\nSources\n- NASA Earthdata: Fathoming Antarctica: https://www.earthdata.nasa.gov/news/feature-articles/fathoming-antarctica\n- Wikipedia: Lake Vostok: https://en.wikipedia.org/wiki/Lake_Vostok\n\n#LakeVostok #UrduDocumentary #Documentary #Antarctica #SubglacialLake\n\nPictures (Wikimedia Commons): Todd Sowers, Lamont-Doherty Earth Observatory, public domain; Todd Sowers, LDEO, Columbia University,, public domain; Akulovz, CC BY 4.0; National Museum of the U.S. Navy, public domain; NSF/Josh Landis, employee 1999-2001, public domain; NASA/JPL-Caltech/SwRI/MSSS/Kevin M. Gill, CC BY 2.0; Arctic and Antarctic Research Institute, CC BY 4.0; NASA/Goddard Space Flight Center Scientific, public domain; NASA/STSCI (S.T.A.R.S, public domain; NASA Goddard Photo and Video, CC BY 2.0, flickr",
+        "tags": [
+          "Lake Vostok",
+          "Lake Vostok documentary",
+          "Lake Vostok urdu",
+          "Lake Vostok hindi",
+          "lake vostok video",
+          "lake vostok antarctica documentary",
+          "lake vostok antarctica",
+          "Antarctica",
+          "subglacial lake",
+          "coldest place on Earth",
+          "hidden lake",
+          "Europa ocean",
+          "Antarctica documentary",
+          "Urdu documentary",
+          "documentary in Urdu",
+          "Hidden World & Geography"
+        ],
+        "schedule": {
+          "platform": "youtube",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "youtube_shorts": {
+        "title": "Lake Vostok: The Lake Buried Under 4 km of Ice #Shorts",
+        "titles": {
+          "search": "Lake Vostok: The Lake Buried Under 4 km of Ice #Shorts",
+          "plain": "Lake Vostok: The Lake Buried Under 4 km of Ice",
+          "question": "Lake Vostok: The Lake Buried Under 4 km of Ice #Shorts"
+        },
+        "description": "Look up at the sky. Jupiter has a moon called Europa, and it too is covered in ice.\nLake Vostok documentary in Urdu / Hindi: real facts, sources below.\n\nWhich part surprised you most? Tell us in the comments.\n\nآسمان کی طرف دیکھیں۔ Jupiter کا ایک چاند ہے، Europa۔ وہ بھی برف سے ڈھکا ہوا ہے۔\nआसमान की तरफ़ देखें। जुपिटर का एक चाँद है, यूरोपा। वो भी बर्फ़ से ढका हुआ है।\n\nNarration: Urdu. Subtitles: English.\nSubscribe to Bubu Noir for a new documentary every day.\n\nSources\n- NASA Earthdata: Fathoming Antarctica: https://www.earthdata.nasa.gov/news/feature-articles/fathoming-antarctica\n- Wikipedia: Lake Vostok: https://en.wikipedia.org/wiki/Lake_Vostok\n\n#Shorts #LakeVostok #UrduDocumentary #Antarctica\n\nPictures (Wikimedia Commons): Todd Sowers, Lamont-Doherty Earth Observatory, public domain; Todd Sowers, LDEO, Columbia University,, public domain; Akulovz, CC BY 4.0; National Museum of the U.S. Navy, public domain; NSF/Josh Landis, employee 1999-2001, public domain; NASA/JPL-Caltech/SwRI/MSSS/Kevin M. Gill, CC BY 2.0; Arctic and Antarctic Research Institute, CC BY 4.0; NASA/Goddard Space Flight Center Scientific, public domain; NASA/STSCI (S.T.A.R.S, public domain; NASA Goddard Photo and Video, CC BY 2.0, flickr",
+        "tags": [
+          "Lake Vostok",
+          "Lake Vostok documentary",
+          "Lake Vostok urdu",
+          "Lake Vostok hindi",
+          "lake vostok video",
+          "lake vostok antarctica documentary",
+          "lake vostok antarctica",
+          "Antarctica",
+          "subglacial lake",
+          "coldest place on Earth",
+          "hidden lake",
+          "Europa ocean",
+          "Antarctica documentary",
+          "Urdu documentary",
+          "documentary in Urdu",
+          "Hidden World & Geography"
+        ],
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "youtube_shorts",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "tiktok": {
+        "caption": "Lake Vostok: A Door to Other Worlds | Part 6/6\n\nLook up at the sky. Jupiter has a moon called Europa, and it too is covered in ice.\nLake Vostok documentary in Urdu / Hindi.\n\nWhich part surprised you most? Tell us in the comments.\nFollow for a new documentary every day.\n\n#LakeVostok #documentary #urdu #hindi #Antarctica",
+        "min_spacing_hours": 1.5,
+        "daily_target": 8,
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "tiktok",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "instagram": {
+        "caption": "Lake Vostok: A Door to Other Worlds | Part 6/6\n\nLook up at the sky. Jupiter has a moon called Europa, and it too is covered in ice.\nLake Vostok documentary in Urdu / Hindi.\n\nآسمان کی طرف دیکھیں۔ Jupiter کا ایک چاند ہے، Europa۔ وہ بھی برف سے ڈھکا ہوا ہے۔\nआसमान की तरफ़ देखें। जुपिटर का एक चाँद है, यूरोपा। वो भी बर्फ़ से ढका हुआ है।\n\nWhich part surprised you most? Tell us in the comments.\nFollow for a new documentary every day.\n\n#LakeVostok #documentary #urdu #hindi #Antarctica",
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "instagram",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "facebook": {
+        "title": "Lake Vostok: The Lake Buried Under 4 km of Ice | Part 6/6",
+        "caption": "Look up at the sky. Jupiter has a moon called Europa, and it too is covered in ice.\nLake Vostok documentary in Urdu / Hindi: real facts, sources below.\n\nAlmost four kilometres beneath the coldest place on Earth lies a lake as large as Lake Ontario. This film follows how it was found, the long drilling to reach it, and why space scientists care about it.\n\nWhich part surprised you most? Tell us in the comments.\n\nآسمان کی طرف دیکھیں۔ Jupiter کا ایک چاند ہے، Europa۔ وہ بھی برف سے ڈھکا ہوا ہے۔\nआसमान की तरफ़ देखें। जुपिटर का एक चाँद है, यूरोपा। वो भी बर्फ़ से ढका हुआ है।\n\nNarration: Urdu. Subtitles: English.\n\nSources\n- NASA Earthdata: Fathoming Antarctica: https://www.earthdata.nasa.gov/news/feature-articles/fathoming-antarctica\n- Wikipedia: Lake Vostok: https://en.wikipedia.org/wiki/Lake_Vostok\n\n#LakeVostok #UrduDocumentary",
+        "aspect_ratio": "16:9 / 9:16",
+        "schedule": {
+          "platform": "facebook",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "style": "search",
+      "subject": "Lake Vostok",
+      "searches": [
+        "lake vostok",
+        "lake vostok video",
+        "lake vostok documentary",
+        "lake vostok antarctica documentary",
+        "lake vostok hindi",
+        "lake vostok antarctica"
+      ],
+      "checks": [
+        {
+          "name": "The subject is in the title",
+          "passed": true
+        },
+        {
+          "name": "The title fits (100 characters)",
+          "passed": true
+        },
+        {
+          "name": "The subject is in the first two lines",
+          "passed": true
+        },
+        {
+          "name": "8 or more search tags, within 500 characters",
+          "passed": true
+        },
+        {
+          "name": "3 to 5 hashtags on YouTube",
+          "passed": true
+        },
+        {
+          "name": "No more hashtags than TikTok and Instagram allow",
+          "passed": true
+        },
+        {
+          "name": "The subject is in the first words on TikTok and Instagram",
+          "passed": true
+        },
+        {
+          "name": "A question invites comments",
+          "passed": true
+        },
+        {
+          "name": "Sources are linked",
+          "passed": true
+        }
+      ]
+    },
+    "qc_passed": true,
+    "qc": {
+      "qc_passed": true,
+      "native_resolution": "1080x1920",
+      "output_resolution": "1080x1920",
+      "duration_seconds": 35.5,
+      "render_engine": "blender_3d",
+      "is_main_production": false,
+      "cinematic_3d_verified": true,
+      "data_graphics_present": false,
+      "checks": [
+        {
+          "name": "mp4_exists",
+          "passed": true,
+          "detail": "MP4 exists: /tmp/docv2/out/part-06/part-06.mp4",
+          "severity": "error"
+        },
+        {
+          "name": "file_size_max_100mb",
+          "passed": true,
+          "detail": "Size 22.72 MB; maximum 100 MB.",
+          "severity": "error"
+        },
+        {
+          "name": "duration_part_15_to_60_sec",
+          "passed": true,
+          "detail": "Detected 35.50s; required 15-60s.",
+          "severity": "error"
+        },
+        {
+          "name": "resolution",
+          "passed": true,
+          "detail": "Detected 1080x1920; required 1080x1920.",
+          "severity": "error"
+        },
+        {
+          "name": "fps_24",
+          "passed": true,
+          "detail": "Detected 24.00 FPS.",
+          "severity": "error"
+        },
+        {
+          "name": "audio_stream",
+          "passed": true,
+          "detail": "Audio stream present.",
+          "severity": "error"
+        },
+        {
+          "name": "narration_present",
+          "passed": true,
+          "detail": "Urdu narration present.",
+          "severity": "error"
+        },
+        {
+          "name": "background_music_present",
+          "passed": true,
+          "detail": "Background score present.",
+          "severity": "error"
+        },
+        {
+          "name": "thumbnail_present",
+          "passed": true,
+          "detail": "Thumbnail verified.",
+          "severity": "error"
+        },
+        {
+          "name": "subtitle_ur_vtt",
+          "passed": true,
+          "detail": "Present.",
+          "severity": "error"
+        },
+        {
+          "name": "credible_sources",
+          "passed": true,
+          "detail": "2 source URLs supplied; 1 from trusted domains. Requires 1+ sources, and 1 trusted for main films.",
+          "severity": "error"
+        },
+        {
+          "name": "seo_metadata",
+          "passed": true,
+          "detail": "YouTube SEO present.",
+          "severity": "error"
+        },
+        {
+          "name": "category_set",
+          "passed": true,
+          "detail": "Category: Hidden World & Geography",
+          "severity": "error"
+        },
+        {
+          "name": "no_duplicate_production_id",
+          "passed": true,
+          "detail": "Production ID unique.",
+          "severity": "error"
+        },
+        {
+          "name": "cinematic_3d_verified",
+          "passed": true,
+          "detail": "Renderer=blender_3d; Blender shots=1/1; explicit verification=True.",
+          "severity": "error"
+        },
+        {
+          "name": "data_graphics_present",
+          "passed": true,
+          "detail": "Main documentary data graphics not verified.",
+          "severity": "error"
+        },
+        {
+          "name": "no_corrupted_frames",
+          "passed": true,
+          "detail": "852 of 852 frames decode cleanly",
+          "severity": "error"
+        },
+        {
+          "name": "no_black_screens",
+          "passed": true,
+          "detail": "No black screen of half a second or more",
+          "severity": "error"
+        },
+        {
+          "name": "animation_and_movement",
+          "passed": true,
+          "detail": "Picture never stands still for 2.5s",
+          "severity": "error"
+        },
+        {
+          "name": "visual_variety",
+          "passed": true,
+          "detail": "24 clearly different pictures",
+          "severity": "error"
+        },
+        {
+          "name": "audio_video_sync",
+          "passed": true,
+          "detail": "Sound and picture lengths differ by 0.00s",
+          "severity": "error"
+        },
+        {
+          "name": "no_silent_gaps",
+          "passed": true,
+          "detail": "No silent gaps",
+          "severity": "error"
+        },
+        {
+          "name": "loudness",
+          "passed": true,
+          "detail": "-10.2 LUFS",
+          "severity": "error"
+        },
+        {
+          "name": "caption_sync",
+          "passed": true,
+          "detail": "13 captions, 0 without speech, 0.0% of speech uncaptioned",
+          "severity": "error"
+        },
+        {
+          "name": "narration_clarity",
+          "passed": true,
+          "detail": "Checked on the whole documentary",
+          "severity": "error"
+        }
+      ],
+      "blocking_failure_count": 0
+    },
+    "script_origin": "curated",
+    "pictures": [
+      {
+        "title": "Wostok-Station core32",
+        "credit": "Todd Sowers, Lamont-Doherty Earth Observatory, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Wostok-Station_core32.jpg"
+      },
+      {
+        "title": "GISP2 team photo core37",
+        "credit": "Todd Sowers, LDEO, Columbia University,, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:GISP2_team_photo_core37.jpeg"
+      },
+      {
+        "title": "2017-02-19 13-14-45 water provisioning at vostok base IMG 3103",
+        "credit": "Akulovz, CC BY 4.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:2017-02-19_13-14-45_water_provisioning_at_vostok_base_IMG_3103.jpg"
+      },
+      {
+        "title": "2017-02-19 13-13-58 water provisioning at vostok base IMG 3098",
+        "credit": "Akulovz, CC BY 4.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:2017-02-19_13-13-58_water_provisioning_at_vostok_base_IMG_3098.jpg"
+      },
+      {
+        "title": "2017-02-19 13-14-39 water provisioning at vostok base IMG 3102",
+        "credit": "Akulovz, CC BY 4.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:2017-02-19_13-14-39_water_provisioning_at_vostok_base_IMG_3102.jpg"
+      },
+      {
+        "title": "2017-02-19 13-13-24 water provisioning at vostok base IMG 3096",
+        "credit": "Akulovz, CC BY 4.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:2017-02-19_13-13-24_water_provisioning_at_vostok_base_IMG_3096.jpg"
+      },
+      {
+        "title": "428-GX-K-35382 (24328070296)",
+        "credit": "National Museum of the U.S. Navy, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:428-GX-K-35382_(24328070296).jpg"
+      },
+      {
+        "title": "428-GX-K-102671 (23727431743)",
+        "credit": "National Museum of the U.S. Navy, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:428-GX-K-102671_(23727431743).jpg"
+      },
+      {
+        "title": "Russian station Vostok",
+        "credit": "NSF/Josh Landis, employee 1999-2001, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Russian_station_Vostok.jpg"
+      },
+      {
+        "title": "428-GX-K-43003 (23726080114)",
+        "credit": "National Museum of the U.S. Navy, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:428-GX-K-43003_(23726080114).jpg"
+      },
+      {
+        "title": "Europa - Perijove 45 (cropped)",
+        "credit": "NASA/JPL-Caltech/SwRI/MSSS/Kevin M. Gill, CC BY 2.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Europa_-_Perijove_45_(cropped).png"
+      },
+      {
+        "title": "428-GX-K-102549 (24246019512)",
+        "credit": "National Museum of the U.S. Navy, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:428-GX-K-102549_(24246019512).jpg"
+      },
+      {
+        "title": "428-GX-K-102503 (24058682070)",
+        "credit": "National Museum of the U.S. Navy, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:428-GX-K-102503_(24058682070).jpg"
+      },
+      {
+        "title": "428-GX-K-43408 (23986463179)",
+        "credit": "National Museum of the U.S. Navy, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:428-GX-K-43408_(23986463179).jpg"
+      },
+      {
+        "title": "2017-08-02 08-44-31 water provisioning at vostok base IMG 3374",
+        "credit": "Akulovz, CC BY 4.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:2017-08-02_08-44-31_water_provisioning_at_vostok_base_IMG_3374.jpg"
+      },
+      {
+        "title": "Vostok Station 2024",
+        "credit": "Arctic and Antarctic Research Institute, CC BY 4.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Vostok_Station_2024.png"
+      },
+      {
+        "title": "Lake Vostok NASA",
+        "credit": "NASA/Goddard Space Flight Center Scientific, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Lake_Vostok_NASA.jpg"
+      },
+      {
+        "title": "Jupiter OPAL 2024",
+        "credit": "NASA/STSCI (S.T.A.R.S, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Jupiter_OPAL_2024.png"
+      },
+      {
+        "title": "Balloons on Ice: Launch # 2 takes flight in Antarctica",
+        "credit": "NASA Goddard Photo and Video, CC BY 2.0, flickr",
+        "page": "https://www.flickr.com/photos/24662369@N07/30561119904"
+      },
+      {
+        "title": "Antarctica Melts Under Its Hottest Days on Record",
+        "credit": "NASA Goddard Photo and Video, CC BY 2.0, flickr",
+        "page": "https://www.flickr.com/photos/24662369@N07/49585073856"
+      }
+    ],
+    "series_topic_id": null,
+    "episode_id": null,
+    "part_number": null,
+    "total_parts": null,
+    "is_test_only": false,
+    "status": "ready_for_review",
+    "locked": false,
+    "publishing_enabled": false,
+    "publishing_triggered": false,
+    "submitted_at": "2026-12-27T18:06:06.532320+00:00",
+    "decision_history": []
   }
 ]
