@@ -102,6 +102,9 @@ class Posting(unittest.TestCase):
         self.assertEqual(P.tiktok_counts(rows, old, NOW, lambda u: {}, 0), old); seen = P.tiktok_views(rows, {"doc-a": {"category_slug": "s"}}, c); self.assertEqual([x["views"] for x in seen], [34, 7])
         kept = P.seo_learning.remember([{"production_id": "a", "platform": "youtube", "published_at": NOW.isoformat(), "views": 1}], seen, NOW); self.assertEqual([x["platform"] for x in kept], ["tiktok", "tiktok", "youtube"])
 
+    def test_tiktok_views_are_kept_at_the_same_age(self):
+        v = str(int((NOW - timedelta(hours=7)).timestamp()) << 32); one = P.by_age({}, v, 3, NOW); self.assertEqual(one, {"6": 3}); self.assertEqual(P.by_age({"by_age": one}, v, 90, NOW + timedelta(hours=18)), {"6": 3, "24": 90})
+
     def test_facebook_posts_count_only_when_public(self):
         row = {"key": "k", "platform": "facebook", "status": "scheduled", "url": "https://facebook.com/1", "publish_at": (NOW - timedelta(hours=1)).isoformat()}
         for answer, want in (({"published": True}, ["k"]), ({"published": False}, []), ({"error": {"message": "no"}}, [])):

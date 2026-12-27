@@ -340,8 +340,17 @@ TIKTOK = "https://www.tiktok.com/@bubutoonss"
 
 def tiktok_page(url: str) -> dict[str, Any]:
     """The counters that TikTok shows to everybody on a public page; no login and no key."""
-    with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "BubuStudio-stats/1.0"}), timeout=30) as r: m = re.search(r'"stats":(\{[^{}]*\})', r.read().decode("utf-8", "replace"))
-    return json.loads(m.group(1)) if m else {}
+    with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "BubuStudio-stats/1.0"}), timeout=30) as r: text = r.read().decode("utf-8", "replace")
+    m = re.search(r'"stats":(\{[^{}]*\})', text); region = re.search(r'"locationCreated":"([A-Z]{2})"', text)
+    return {**json.loads(m.group(1)), **({"region": region.group(1)} if region else {})} if m else {}
+
+
+def by_age(old: dict[str, Any], video: str, views: int, now: datetime) -> dict[str, int]:
+    """Views at the first reading after 3, 6, 12, 24 and 48 hours, so that films are compared at the same age. A late reading fills nothing in."""
+    age = (now.timestamp() - (int(video) >> 32)) / 3600; seen = dict(old.get("by_age") or {})          # TikTok's video numbers begin with the time of posting
+    for h in (3, 6, 12, 24, 48):
+        if str(h) not in seen and h <= age < h * 1.5: seen[str(h)] = views
+    return seen
 
 
 def tiktok_counts(rows: list[dict[str, Any]], old: dict[str, Any], now: datetime, page: Callable[[str], dict[str, Any]] = tiktok_page, rest: float = 3) -> dict[str, Any]:
@@ -351,7 +360,7 @@ def tiktok_counts(rows: list[dict[str, Any]], old: dict[str, Any], now: datetime
         try: st = page(url)
         except (OSError, ValueError) as exc: print(f"[publish] TikTok page not read: {type(exc).__name__}"); st = {}
         if "/video/" not in url and "followerCount" in st: out["followers"] = int(st["followerCount"])
-        elif "playCount" in st: read += 1; out["videos"][url.rstrip("/").rsplit("/", 1)[1]] = {"views": int(st["playCount"]), "likes": int(st.get("diggCount", 0)), "comments": int(st.get("commentCount", 0)), "shares": int(st.get("shareCount", 0))}
+        elif "playCount" in st: read += 1; v = url.rstrip("/").rsplit("/", 1)[1]; out["videos"][v] = {**({"region": st["region"]} if st.get("region") else {}), "by_age": by_age(out["videos"].get(v) or {}, v, int(st["playCount"]), now), "views": int(st["playCount"]), "likes": int(st.get("diggCount", 0)), "comments": int(st.get("commentCount", 0)), "shares": int(st.get("shareCount", 0))}
         time.sleep(rest)
     if not read: return old
     out["checked_at"] = utc_now_iso(); out["days"][now.astimezone(PKT).date().isoformat()] = {"followers": out["followers"], "views_total": sum(v["views"] for v in out["videos"].values())}
