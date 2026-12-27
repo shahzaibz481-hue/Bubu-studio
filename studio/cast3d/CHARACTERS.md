@@ -273,8 +273,9 @@ Known gaps: face lines near the eyelids, pale colours, the dress shape. Not yet 
   not too strong, not dark) get their shaded tones lifted and a little more warmth; his hair, the white T-shirt and the blue
   hoodie stay as painted (checked pixel by pixel), and Munna (who already matched) is not touched.
 * Party room: a confetti-dot wallpaper (`Sets.dots_wallpaper`: round dots in white, yellow, blue, green, lilac and coral on the
-  pink wall; Voronoi cells, one dot each). It was pink stripes on pink, so close shots showed one bare pink wall. A first try
-  with small dense dots was too busy behind the faces; now about one dot per 1.6 m.
+  pink wall; Voronoi cells, one dot each). It was pink stripes on pink, so close shots showed one bare pink wall (the palest
+  frames of the 26 Dec test video, colour 0.35). A first try with small dense dots was too busy behind the faces; now about one
+  dot per 1.6 m, on a little deeper pink. Colour of a party close shot 0.499 before, 0.504 now; the wall part 0.405 -> 0.413.
 * New long story `picnic` (Picnic Ki Tokri): count five fruits for the basket (kitchen), a ball game in the meadow, a hungry
   little goat eats from the basket, Mama is cross, Munna says it is hungry: one for him, one for us; the peels go in the bin.
   Moral: share, and keep the park clean. Things: apple, banana, watermelon, orange. On the dashboard. Note: a scene shows

@@ -1788,10 +1788,10 @@ class Sets:
         WALLS = {"#F3E2C7": ("#B9E98A", "#CDF2A2", "#FF7A59"), "#FFF3DC": ("#FFD95E", "#FFCB3D", "#FF8A3D"),  # living (26 Dec: fresh leaf green and a coral lower wall; it was peach like the kitchen, one warm orange room after another), kitchen (25 Dec: sunny yellow; the pale mint was the least colourful room)
                  "#E7F0D9": ("#FFE9A8", "#FFDF8A", "#4FB3A5"),  # school (16 Dec: sunny yellow and teal)
                  "#D8F3FF": ("#86E2EE", "#6FD8E8", "#1E98C6"),  # bathroom (21 Dec: aqua; it was a pale grey-blue. 26 Dec: a deeper aqua, the palest set of all)
-                 "#FFD6E8": ("#FFC0DA", "#FFA9CB", "#E0569A"), "#DCEBFF": ("#C7AEFF", "#B596FF", "#7B52D6")}  # party, bedroom (Dec 10: richer still; Dec 14: bedroom lilac, the pale blue looked grey in the warm room light)
+                 "#FFD6E8": ("#FFB2D3", "#FFA9CB", "#E0569A"), "#DCEBFF": ("#C7AEFF", "#B596FF", "#7B52D6")}  # party (27 Dec: a little deeper pink under the confetti dots), bedroom (Dec 10: richer still; Dec 14: bedroom lilac, the pale blue looked grey in the warm room light)
         base, stripe, dado = WALLS.get(wall, (wall, wall, "#C98B52"))
         bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 3.2, 8), rotation=(math.pi / 2, 0, 0))
-        paper = self.dots_wallpaper(base, ("#FFFFFF", "#FFD43B", "#4AA3FF", "#3EC98A", "#B98CFF", "#FF7A59", "#FFFFFF"), n) if wall in PARTY_WALLS else self.wallpaper(base, stripe, n)
+        paper = self.dots_wallpaper(base, ("#FFFFFF", "#FFD43B", "#4AA3FF", "#3EC98A", "#B98CFF", "#FF7A59"), n) if wall in PARTY_WALLS else self.wallpaper(base, stripe, n)
         o = _new(bpy.context.object, n + "_wall", None, paper); o.scale = (30, 16, 1)  # Dec 9: taller, low angles never see over it
         # a coloured lower wall with a wooden rail, a ceiling lamp glow and a shelf of colourful books: a lived-in home
         box(n + "_dado", (30, 0.04, 1.3), (0, 3.17, 0.65), None, mat(dado, 0.8), bevel=0)
