@@ -113,12 +113,13 @@ def build_platform_seo(topic_title: str, category_title: str, hook: str, summary
     short_titles = {"search": _fit(top, *([] if named else [f"{topic_title} | {subject} #Shorts"]), f"{topic_title} #Shorts", f"{topic_title[:top - 9]} #Shorts"), "plain": _fit(top, about_it, topic_title), "question": _fit(top, *([f"{opening} | {subject} #Shorts", f"{opening} | {subject}"] if opening else []), f"{topic_title} #Shorts", topic_title)}
     style = style if style in long_titles and (opening or style != "question") else "search"; long_title, short_title = long_titles[style], short_titles[style]
     tags = _tags([subject, f"{subject} documentary", f"{subject} urdu", f"{subject} hindi", *found, *kw, "Urdu documentary", "documentary in Urdu", category_title], yl["tags"])
-    body = lambda room, *blocks: _blocks(room, [b for b in blocks if b]); social = lambda x: body(x["caption"], lead, f"{hook}\n{subject} documentary in Urdu / Hindi.", (own, 1), f"{ask}\n{follow}", tag(x["hashtags"], word(subject), "#documentary", "#urdu", "#hindi", word(category_title.split(" ")[0])))
+    body = lambda room, *blocks: _blocks(room, [b for b in blocks if b]); social = lambda x, *letters: body(x["caption"], lead, f"{hook}\n{subject} documentary in Urdu / Hindi.", *letters, f"{ask}\n{follow}", tag(x["hashtags"], word(subject), "#documentary", "#urdu", "#hindi"))
+    # TikTok refused both posts that carried the line in Urdu and Hindi letters (26 Dec 2026) and took the ones without it.
     out = {
         "youtube": {"title": long_title, "titles": long_titles, "description": body(yl["description"] - 80, f"{hook}\n{about}", (summary, 2), (own, 1), note, "Chapters\n" + marks if marks else "", f"{ask}", f"Sources\n{src}", tag(yl["hashtags"], word(subject), "#UrduDocumentary", "#Documentary")), "tags": tags, "schedule": when("youtube")},
         "youtube_shorts": {"title": short_title, "titles": short_titles, "description": body(yl["description"] - 80, f"{hook}\n{about}", ask, (own, 1), note, f"Sources\n{src}", tag(min(4, yl["hashtags"]), "#Shorts", word(subject), "#UrduDocumentary")), "tags": tags, "aspect_ratio": "9:16", "schedule": when("youtube_shorts")},
         "tiktok": {"caption": social(tt), "min_spacing_hours": 1.5, "daily_target": 8, "aspect_ratio": "9:16", "schedule": when("tiktok")},
-        "instagram": {"caption": social(ig), "aspect_ratio": "9:16", "schedule": when("instagram")},
+        "instagram": {"caption": social(ig, (own, 1)), "aspect_ratio": "9:16", "schedule": when("instagram")},
         "facebook": {"title": name[:fb["title"]], "caption": body(fb["caption"], f"{hook}\n{about}", (summary, 2), ask, (own, 1), note, f"Sources\n{src}", tag(fb["hashtags"], word(subject), "#documentary", "#urdu")), "aspect_ratio": "16:9 / 9:16", "schedule": when("facebook")},
     }
     for k in ("youtube", "youtube_shorts"): out[k]["description"] = with_channel(out[k]["description"])
@@ -143,8 +144,23 @@ def opening_question(lines: list[dict[str, Any]]) -> str:
 
 
 def comment_question(lines: list[dict[str, Any]]) -> str:
-    """The last question the narration asks, if it is short enough to answer in a comment."""
-    asked = [q.strip() for x in lines for q in re.findall(r"[^.?!:]+\?", x["en"]) if 3 <= len(q.split()) <= 14]; return asked[-1][:1].upper() + asked[-1][1:] if asked else ""
+    """The last question the narration puts to the viewer. A question about people in the story ("Was nobody afraid?") is not one that a viewer can answer."""
+    asked = [q.strip() for x in lines for q in re.findall(r"[^.?!:]+\?", x["en"]) if 3 <= len(q.split()) <= 14 and {"you", "your", "we", "our", "us"} & set(_words(q))]; return asked[-1][:1].upper() + asked[-1][1:] if asked else ""
+
+
+STRIKING = re.compile(r"\b(\w+est|most|huge|giant|never|nobody|no one|nowhere|died|dead|killed|vanish\w*|disappear\w*|explo\w+|blood|collapsed|washed away|alone|secret|lost|hidden|only|entire|whole|suddenly|thousands?|millions?|billions?|kilomet\w+|met(?:er|re)s)\b", re.I)
+LEANING = re.compile(r"^(and|but|so|then|it|its|this|that|they|he|she|the next|about|near|from|no|nowhere|yes|these|those|there was no)\b", re.I)
+
+
+def striking_line(lines: list[dict[str, Any]], mode: str = "clip") -> dict[str, Any]:
+    """The line that makes somebody stop at the post: a number, an extreme or a loss, and understandable alone.
+    A film and a Short are written to open on their hook, so there the first line stays unless it is weak (a date). A part cut from the film begins anywhere."""
+    from documentary_v2.everyday import weak_hook
+    if mode != "clip" and not weak_hook({"ur": "", **lines[0]}): return lines[0]
+    def score(at: int, x: dict[str, Any]) -> float:
+        en = x["en"]; n = len(en.split()); hits = len({w.lower() for w in STRIKING.findall(en)}) + bool(re.search(r"\b(?!1\d{3}\b|20\d{2}\b)\d[\d,.]*\b", en))
+        return min(hits, 3) - 2 * bool(LEANING.match(en)) - 1.5 * (n < 6) - (n > 22) - en.strip().endswith("?") - at * .1
+    fit = [(score(i, x), -i, x) for i, x in enumerate(lines[:-1] or lines) if x.get("ur") and not weak_hook(x)]; best = max(fit, key=lambda t: t[:2], default=(0, 0, lines[0])); return best[2] if best[0] > 0 or weak_hook({"ur": "", **lines[0]}) else lines[0]
 
 
 def seo_checks(seo: dict[str, Any], subject: str, mode: str, limits: dict[str, dict[str, int]] | None = None) -> list[dict[str, Any]]:

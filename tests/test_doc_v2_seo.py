@@ -30,10 +30,14 @@ class Search(unittest.TestCase):
         self.assertEqual(Q.best_slots(slots, [post(s, v, d) for d in (0, 1) for s, v in (("12:30", 10), ("18:00", 50), ("20:30", 90))]), ("20:30", "18:00", "12:30"))
 
     def test_captions_ask_and_lead_on(self):
-        lines = [{"en": "Then came May. But what was wrong?"}, {"en": "Nobody knew."}]; ask = Q.comment_question(lines); self.assertEqual(ask, "But what was wrong?"); self.assertEqual(Q.comment_question(lines[1:]), "")
+        lines = [{"en": "Was nobody afraid? But what would you do?"}, {"en": "Then who was there?"}]; ask = Q.comment_question(lines); self.assertEqual(ask, "But what would you do?"); self.assertEqual(Q.comment_question(lines[1:]), "")
         p = PACKS[0]; seo = Q.build_platform_seo(p["title_en"], "Science", "A first line.", p["summary_en"], p["keywords"], p["sources"], mode="clip", part=(2, 6), subject=p["subject"], scene="The Warning", question=ask, after="The Night")
         for name in ("tiktok", "instagram"):
-            text = seo[name]["caption"]; self.assertTrue(text.startswith(f"{p['subject']}: The Warning | Part 2/6")); self.assertIn("But what was wrong? Tell us in the comments.", text); self.assertIn("Part 3: The Night.", text)
+            text = seo[name]["caption"]; self.assertTrue(text.startswith(f"{p['subject']}: The Warning | Part 2/6")); self.assertIn("But what would you do? Tell us in the comments.", text); self.assertIn("Part 3: The Night.", text)
+
+    def test_a_post_opens_on_its_most_striking_line(self):
+        line = lambda en: {"en": en, "ur": "ایک", "hi": "एक"}; date, dull, strong, end = line("27 August 1883. It is morning."), line("Ships sailed past the mountain every day."), line("A black cloud of ash climbed twenty-seven kilometres high. The sun disappeared."), line("The most terrible of all.")
+        self.assertIs(Q.striking_line([date, dull, strong, end]), strong); self.assertIs(Q.striking_line([dull, strong, end], "short"), dull); self.assertIs(Q.striking_line([date, dull, strong, end], "main"), strong); self.assertIs(Q.striking_line([dull]), dull)
 
     def test_the_channel_is_named_once_and_only_on_youtube(self):
         p = PACKS[0]; seo = Q.build_platform_seo(p["title_en"], "Science", "A first line.", p["summary_en"], p["keywords"], p["sources"], subject=p["subject"])
