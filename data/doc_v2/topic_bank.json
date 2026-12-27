@@ -9661,7 +9661,8 @@
         "about": "U.S. state",
         "kind": "Peninsulas",
         "readers": 123006,
-        "languages": 213
+        "languages": 213,
+        "refused": "2026-12-27"
       },
       {
         "title": "Alaska",
@@ -9675,7 +9676,8 @@
         "about": "Archipelago in the South Atlantic Ocean",
         "kind": "Extreme points of Earth",
         "readers": 94955,
-        "languages": 165
+        "languages": 165,
+        "refused": "2026-12-27"
       },
       {
         "title": "Easter Island",
@@ -9696,7 +9698,8 @@
         "about": "Digital archive by the Internet Archive",
         "kind": "Peninsulas",
         "readers": 84413,
-        "languages": 119
+        "languages": 119,
+        "refused": "2026-12-27"
       },
       {
         "title": "Jersey",
@@ -9711,7 +9714,8 @@
         "about": "Spanish archipelago off the coast of Northwest Africa",
         "kind": "Volcanic islands",
         "readers": 81055,
-        "languages": 170
+        "languages": 170,
+        "refused": "2026-12-27"
       },
       {
         "title": "Wikimedia Foundation",
@@ -9796,7 +9800,8 @@
         "about": "Ancient city in Tunisia",
         "kind": "Deserts of Africa",
         "readers": 48450,
-        "languages": 107
+        "languages": 107,
+        "refused": "2026-12-27"
       },
       {
         "title": "North Pole",
@@ -9831,7 +9836,8 @@
         "about": "Shipping route across Central America",
         "kind": "Ship canals",
         "readers": 45202,
-        "languages": 154
+        "languages": 154,
+        "refused": "2026-12-27"
       },
       {
         "title": "Borneo",
