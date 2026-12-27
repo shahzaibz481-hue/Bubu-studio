@@ -26,7 +26,7 @@ def spoken_at(srt: str) -> list[tuple[float, float]]:
 def fit(text: str, wav: Path, seconds: float, how: dict[str, Any]) -> dict[str, Any]:
     """Speak a line so that it lasts exactly as long as before: first by the voice's own pace, the rest by a tiny stretch."""
     k = voice.say(text, wav, **how); rate = round((k["duration"] / seconds - 1) * 100)
-    if abs(rate) > 1: k = voice.say(text, wav, rate=max(-14, min(18, rate)), **how)
+    if abs(rate) > 1: k = voice.say(text, wav, rate=max(-14, min(30, rate)), **how)
     pace = k["duration"] / seconds
     if not .85 < pace < 1.18: raise RuntimeError(f"The new voice does not fit the old picture ({pace:.2f}): {text}")
     tmp = wav.with_suffix(".fit.wav"); subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(wav), "-af", f"atempo={pace:.5f},apad", "-t", f"{seconds:.4f}", "-ar", "48000", "-ac", "1", str(tmp)], check=True); tmp.replace(wav)
