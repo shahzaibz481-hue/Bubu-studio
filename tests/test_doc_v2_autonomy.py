@@ -8,12 +8,34 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from unittest.mock import patch
 
-from documentary_v2 import auto_producer as A, caretaker as C, knowledge as K, llm, packs, publisher, script_writer as W, topic_bank as T
+from documentary_v2 import auto_producer as A, caretaker as C, everyday, knowledge as K, llm, packs, publisher, script_writer as W, spoken, topic_bank as T
 
 NOW = datetime(2026, 12, 28, 15, tzinfo=timezone.utc)
 PACKS = packs.load_all(Path("data/doc_v2/packs"))
 topic = lambda t, kind="k", readers=9000, **x: {"title": t, "about": "", "kind": kind, "readers": readers, "languages": 40, **x}
 
+
+
+class EverydayVoiceTest(unittest.TestCase):
+    """The narrator talks like people talk, and every vowel is written down for the voice."""
+    def test_figures_become_words(self):
+        for t, w in (("1883", "अठारह सौ तिरासी"), ("36,000", "छत्तीस हज़ार"), ("2012", "दो हज़ार बारह"), ("3.8", "तीन पॉइंट आठ"), ("100000", "एक लाख")): self.assertEqual(spoken.words(t), w)
+
+    def test_a_hindi_translation_is_not_the_same_words(self):
+        self.assertGreater(spoken.same_words("یہ آواز سنی، اور جہاز غائب تھا۔", "ये आवाज़ सुनी, और जहाज़ ग़ायब था।"), .85); self.assertLess(spoken.same_words("اس عظیم سلطنت کا آغاز کیسے ہوا؟", "इस विशाल साम्राज्य की शुरुआत कैसे हुई?"), .6)
+
+    def test_stiff_words_and_weak_openings_are_refused(self):
+        self.assertIn("شروع", everyday.stiff("اس کا آغاز ہوا۔")); self.assertEqual(everyday.stiff("یہ سب شروع ہوا۔"), "")
+        for t in ("In 1883 a mountain exploded.", "27 August 1883. It is morning.", "This story begins in 1976.", "Stop, do you know how Apple grew?"[6:]): self.assertTrue(everyday.weak_hook({"en": t, "ur": "ایک"}), t)
+        self.assertEqual(everyday.weak_hook({"en": "People heard cannon fire. But there was no cannon.", "ur": "لوگوں نے توپ کی آواز سنی۔"}), "")
+
+    def test_a_voice_for_devanagari_gets_the_same_words_in_devanagari(self):
+        from documentary_v2 import voice as V
+        got = []
+        async def edge(text, raw, voice, rate, pitch): got.append((voice, text)); raw.write_bytes(b"x" * 900); return []
+        with tempfile.TemporaryDirectory() as d, patch.object(V, "_edge", edge), patch.object(V.subprocess, "run"), patch.object(V, "wav_seconds", return_value=1.0):
+            V.say("یہ 1883 تھا۔", Path(d) / "a.wav", voice="hi-IN-MadhurNeural", hi="ये 1883 था।"); V.say("یہ کہانی ہے۔", Path(d) / "a.wav", voice="ur-PK-AsadNeural", hi="ये कहानी है।")
+        self.assertEqual(got, [("hi-IN-MadhurNeural", "ये अठारह सौ तिरासी था।"), ("ur-PK-AsadNeural", "یہ کہانی ہے۔")])
 
 
 class RetoldTest(unittest.TestCase):

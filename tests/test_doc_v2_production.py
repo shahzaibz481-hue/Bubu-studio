@@ -20,7 +20,7 @@ PACKS = packs.load_all(ROOT / "data/doc_v2/packs")
 
 
 def fake_voice(words_per_second):
-    def say(text, wav, rate=0, pitch=0, voice=None): n = len(text.split()); d = n / words_per_second / (1 + rate / 100); return {"duration": d, "engine": "test", "marks": [(.1 + i * d / n, .1 + (i + 1) * d / n) for i in range(n)]}
+    def say(text, wav, rate=0, pitch=0, voice=None, hi=""): n = len(text.split()); d = n / words_per_second / (1 + rate / 100); return {"duration": d, "engine": "test", "marks": [(.1 + i * d / n, .1 + (i + 1) * d / n) for i in range(n)]}
     return say
 
 
@@ -130,6 +130,7 @@ class Autonomy(unittest.TestCase):
 
 class Writer(unittest.TestCase):
     """The writer is replaced by a scripted one, so these tests check the guards around it."""
+    def setUp(self): p = patch.object(W.spoken, "same_words", return_value=1.0); p.start(); self.addCleanup(p.stop); q = patch.object(W.spoken, "foreign", return_value=[]); q.start(); self.addCleanup(q.stop)      # the scripted lines carry a short stand-in for the Devanagari
     def test_facts_need_a_real_quote_and_the_same_figures(self):
         t = "The tower was completed in 1889 and stands 330 metres tall above the river."; self.assertTrue(R.quote_holds("It is 330 metres tall", "completed in 1889 and stands 330 metres tall", t)); self.assertFalse(R.quote_holds("It is 340 metres tall", "completed in 1889 and stands 330 metres tall", t)); self.assertFalse(R.quote_holds("It is old", "it is the oldest tower in the world", t))
 
@@ -162,7 +163,7 @@ class Writer(unittest.TestCase):
         said = [{"ur": "ا", "en": "Google bought YouTube for 1.65 billion dollars in 2006."}]; self.assertTrue(W.told({"ur": "ب", "en": "In 2006 Google purchased YouTube for 1.65 billion dollars."}, said)); self.assertFalse(W.told({"ur": "ج", "en": "Google opened a new office in 2006."}, said))
 
     def test_only_refused_lines_are_written_again_and_a_short_part_grows(self):
-        dice = random.Random(1); ur = lambda k: " ".join("".join(dice.choices("ابتجدرسلمنوہی", k=5)) for _ in range(k * 5)); first = {"ur": ur(4), "en": "The city stood beside a wide river.", "hi": "शहर"}; bad = {"ur": ur(4), "en": "It had 900 walls.", "hi": "दीवार"}; last = {"ur": ur(4), "en": "Nobody knows why people left.", "hi": "लोग"}; asked = []
+        dice = random.Random(1); ur = lambda k: " ".join("".join(dice.choices("ابتجدرسلمنوہی", k=5)) for _ in range(k * 5)); first = {"ur": ur(2) + "۔ " + ur(2), "en": "The city stood beside a wide river.", "hi": "शहर"}; bad = {"ur": ur(4), "en": "It had 900 walls.", "hi": "दीवार"}; last = {"ur": ur(4), "en": "Nobody knows why people left.", "hi": "लोग"}; asked = []
         class Fake:
             def json(self, prompt, schema, **kw):
                 n = schema["properties"]["lines"]["minItems"]
@@ -171,7 +172,7 @@ class Writer(unittest.TestCase):
         out = W.write_lines(Fake(), "t", [{"id": 1, "claim": "a", "quote": "a", "status": "established"}], 80, 90, (3, 5)); self.assertEqual([x["en"] for x in out], [first["en"], "Traders arrived with copper and cloth.", "Every house had its own well.", last["en"]]); self.assertEqual(asked, [3, 1, 1])
 
     def test_a_line_is_never_told_twice_even_when_the_writer_insists(self):
-        dice = random.Random(2); one = lambda en: {"ur": " ".join("".join(dice.choices("ابتجدرسلمنوہی", k=5)) for _ in range(20)), "en": en, "hi": "शहर"}; lines = [one("The city stood beside a wide river."), one("Nobody knows why people left."), one("Traders arrived with copper and cloth.")]
+        dice = random.Random(2); one = lambda en: {"ur": " ".join("".join(dice.choices("ابتجدرسلمنوہی", k=5)) + "۔" * (i == 9) for i in range(20)), "en": en, "hi": "शहर"}; lines = [one("The city stood beside a wide river."), one("Nobody knows why people left."), one("Traders arrived with copper and cloth.")]
         class Stubborn:
             def json(self, prompt, schema, **kw):
                 n = schema["properties"]["lines"]["minItems"]

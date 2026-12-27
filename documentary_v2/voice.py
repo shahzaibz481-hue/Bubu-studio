@@ -6,6 +6,7 @@ an open-source voice that runs locally. If both fail the production stops; there
 from __future__ import annotations
 
 import asyncio
+import re
 import subprocess
 import sys
 import time
@@ -13,10 +14,12 @@ import urllib.request
 from pathlib import Path
 from typing import Any
 
+from documentary_v2 import spoken
 from documentary_v2.pronounce import for_voice
 
 VOICE = "ur-PK-AsadNeural"
-SHORTS_VOICE = "ur-PK-AsadNeural"
+LISTENER = "ur-PK-UzmaNeural"      # the second voice: a curious listener who asks what everybody is thinking
+READS_URDU = re.compile(r"^ur-")      # every other voice is given the same words in Devanagari, where no vowel is missing
 PIPER = "https://huggingface.co/rhasspy/piper-voices/resolve/main/ur/ur_PK/fasih/medium/ur_PK-fasih-medium.onnx"
 
 
@@ -39,9 +42,10 @@ def _piper(text: str, out: Path, rate: int) -> list:
     return []
 
 
-def say(text: str, wav: Path, *, rate: int = 0, pitch: int = 0, voice: str = VOICE) -> dict[str, Any]:
+def say(text: str, wav: Path, *, rate: int = 0, pitch: int = 0, voice: str = "", hi: str = "") -> dict[str, Any]:
     """Speak one sentence to a trimmed 48 kHz mono WAV and return its duration, engine and word marks."""
-    raw, engine, marks, errors = wav.with_suffix(".src"), "", [], []; text = for_voice(text)
+    raw, engine, marks, errors = wav.with_suffix(".src"), "", [], []; urdu = for_voice(text); voice = voice or VOICE; text = urdu if READS_URDU.match(voice) or not hi else spoken.words(hi)
+    if text != urdu and spoken.same_words(urdu, hi) < .6: print(f"[voice] Hindi and Urdu differ: {urdu} | {hi}")
     for attempt in range(4):
         try:
             marks = asyncio.run(_edge(text, raw, voice, rate, pitch)); engine = f"edge-tts {voice}"
@@ -51,13 +55,13 @@ def say(text: str, wav: Path, *, rate: int = 0, pitch: int = 0, voice: str = VOI
             errors.append(repr(exc)); time.sleep(2 * 2 ** attempt)
     if not engine:
         try:
-            _piper(text, raw, rate); engine = "piper ur_PK-fasih"
+            _piper(urdu, raw, rate); engine = "piper ur_PK-fasih"
         except Exception as exc:
             raise RuntimeError(f"Urdu narration failed on every free voice: {errors[-1:]} / {exc!r}") from exc
     trim = "silenceremove=start_periods=1:start_threshold=-48dB:start_silence=0.03"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(raw), "-af", f"areverse,{trim},areverse", "-ar", "48000", "-ac", "1", str(wav)], check=True)
     raw.unlink(missing_ok=True)
-    return {"duration": wav_seconds(wav), "engine": engine, "marks": marks}
+    return {"duration": wav_seconds(wav), "engine": engine, "marks": marks, "said": text}
 
 
 def wav_seconds(path: Path) -> float:
