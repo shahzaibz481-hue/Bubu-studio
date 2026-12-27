@@ -1,11 +1,11 @@
 {
- "made": "2026-12-27 00:24 PKT",
+ "made": "2026-12-27 09:02 PKT",
  "today": "2026-12-27",
  "platforms": {
   "youtube": {
    "available": true,
    "reason": null,
-   "updated": "2026-12-26T18:42:47Z",
+   "updated": "2026-12-27T03:50:16Z",
    "followers": 37,
    "yesterday": {
     "date": "2026-12-26",
@@ -62,12 +62,12 @@
   "views": 19
  },
  "posting": {
-  "date": "2026-12-26",
+  "date": "2026-12-27",
   "batches": [
-   "20261226"
+   "20261227"
   ],
   "waiting_for_approve": [
-   "20261226"
+   "20261227"
   ],
   "youtube": {
    "state": "waiting for your Approve",
