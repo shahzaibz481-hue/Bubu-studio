@@ -489,8 +489,6 @@ def test_full_hair_curtain_and_birthday_story():
     st = story("gen:rainy:boat", "main")
     assert "rainy" in munna.DASH_MAINS and {"rain", "living"} <= {sc.get("background") for sc in st["scenes"]}
 
-TESTS = [v for k, v in list(globals().items()) if k.startswith("test_")]
-
 def test_mood_voices_and_colour_shorts():
     """25 Dec: a line's acting colours the voice a little (never a neutral line); the voice cache key keeps neutral lines as
     they were; the colour Short shows all five colours inside the narrow picture."""
@@ -505,6 +503,37 @@ def test_mood_voices_and_colour_shorts():
     assert {"red", "yellow", "green", "blue", "pink"} <= cols, cols
     assert all(0.3 <= p["x"] <= 0.7 for sc in st["scenes"] for p in sc.get("props", []) if p.get("type") == "balloon")
     story("gen:shadow:ball", "short")
+
+
+def test_mama_hood_green_living_room_and_road_short():
+    """26 Dec: Mama's hood lies round his neck as in the official picture (his neck stood bare like a stalk): a blue roll
+    outside the neck, on the shoulders, open in front; the living room is leaf green (it was peach like the kitchen); the
+    road-safety Short builds in the street, a car goes by, and the moral says to cross with a grown-up."""
+    import numpy as np
+    from cast3d import solid
+    V, parts = solid.build("mama")
+    hood = next(p for p in parts if p["name"] == "hood")
+    v = hood["v"]
+    r = np.hypot(v[:, 0], v[:, 1])
+    assert r.max() > .10 and np.percentile(r, 20) > .035, (r.max(), np.percentile(r, 20))  # round the neck (radius .042), not in it
+    q = 1 - v[:, 2]
+    assert .30 < q.min() and q.max() < .37, (q.min(), q.max())  # at the shoulders, under the jaw
+    assert v[:, 1].min() > -.045  # open in front (the zip and the shirt show)
+    a = solid.hood_picture(V.card)
+    assert a[..., 2].mean() > 1.8 * a[..., 0].mean(), a[..., :3].mean((0, 1))  # blue
+    assert not any(p["name"] == "hood" for p in solid.build("munna")[1])
+    src = open(os.path.join(ROOT, "studio", "render3d.py")).read()
+    assert '"#F3E2C7": ("#B9E98A"' in src
+    from bot import munna_gen as G
+    assert "road" in G.SHORT_PATTERNS
+    st = story("gen:road:ball", "short")
+    assert {sc.get("background") for sc in st["scenes"]} == {"street"}
+    assert any(p.get("type") == "car" for sc in st["scenes"] for p in sc.get("props", []))
+    lines = [e[2].get("hi", "") for sc in st["scenes"] for e in sc.get("say", []) if isinstance(e[2], dict)]
+    assert any("बड़े के साथ" in ln for ln in lines) and sum(float(sc["duration"]) for sc in st["scenes"]) <= 40
+
+
+TESTS = [v for k, v in list(globals().items()) if k.startswith("test_")]
 
 
 if __name__ == "__main__":

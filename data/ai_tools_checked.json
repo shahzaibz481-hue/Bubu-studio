@@ -459,6 +459,33 @@
    "owner_needs": "-",
    "verdict": "nothing new: the results were tools already in this list (Matcha Urdu, Piper Urdu, Orpheus Urdu, Shruti, Audar, XTTS fine-tune, SpeechT5 fine-tunes, Rumik, svara, pocket-tts-hindi)",
    "source": "https://huggingface.co/AhsanTalal/urdu-matcha-tts"
+  },
+  {
+   "name": "Indic-Mio (SPRINGLab, 0.6B, Apache-2.0)",
+   "checked": "2026-12-26",
+   "what": "Open text-to-speech for 22 Indian languages plus English, emotion tags (happy, sad), fine-tuned from MioTTS-0.6B.",
+   "cost": "free (open weights)",
+   "owner_needs": "-",
+   "verdict": "not proposed: Urdu not named, voices come from cloning a real speaker (consent; no ready child voice), examples made for NVIDIA cards (our free GitHub machines have none)",
+   "source": "https://huggingface.co/SPRINGLab/Indic-Mio"
+  },
+  {
+   "name": "Piper Urdu voices Aegis / Fasih (on tts.ai)",
+   "checked": "2026-12-26",
+   "what": "Two Piper Urdu voices (one female, one male) offered on tts.ai.",
+   "cost": "free to try",
+   "owner_needs": "-",
+   "verdict": "rejected: marked 'personal and non-commercial use only' (the channel is meant to earn), adult voices, no download or maker named",
+   "source": "https://tts.ai/voices/piper-aegis-urdu/"
+  },
+  {
+   "name": "Android 3D cartoon apps search (26 Dec)",
+   "checked": "2026-12-26",
+   "what": "Searched again for free Android apps that animate 3D cartoon characters.",
+   "cost": "-",
+   "owner_needs": "-",
+   "verdict": "nothing new: AFK AI, Krikey, Animaker, TweenCraft are already in this list (too few free exports, watermarks or their own characters only)",
+   "source": "https://magiclight.ai/ja/academy/free-3d-animation-apps-for-android/"
   }
  ]
 }

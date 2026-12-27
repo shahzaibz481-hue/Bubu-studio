@@ -15,6 +15,7 @@ saga.FORMS.update({
     "tha": ("था", "थी", "تھا", "تھی"), "tuta": ("टूटा", "टूटी", "ٹوٹا", "ٹوٹی"), "apna": ("अपना", "अपनी", "اپنا", "اپنی"),
     "chamka": ("चमका", "चमकी", "چمکا", "چمکی"), "jadui": ("जादुई", "जादुई", "جادوئی", "جادوئی"),
     "milega": ("मिलेगा", "मिलेगी", "ملے گا", "ملے گی"), "diya": ("दिया", "दी", "دیا", "دی"),
+    "ludhakta": ("लुढ़कता", "लुढ़कती", "لڑھکتا", "لڑھکتی"), "chala": ("चला", "चली", "چلا", "چلی"),
 })
 
 # the things a story can be about (drawable props, sensible for the pattern)
@@ -625,6 +626,26 @@ def sp_shadow(s):
     s.add([N(*s.moral, who="mama", act="clap")], bg=bg, fx=[[0.3, "stars", 0.5, 0.4]])
 
 
+def sp_road(s):
+    """26 Dec: Mama's ball rolls towards the street and he runs after it; Munna: stop! A car goes by (vroom). They look left,
+    right, left, call Ammi, and cross holding her hand. Learning (road safety: stop, look, and never alone)."""
+    s.category = "good-habits"
+    s.title = dict(roman="Ruko, Dekho, Chalo!", hi="रुको, देखो, चलो!", ur="رکو، دیکھو، چلو!", thumb="RUKO MAMA!")
+    s.add([N("मामा {ka} {T} {ludhakta} {ludhakta} सड़क की तरफ़ {chala} {gaya}! मामा पीछे भागा!", "ماما {ka} {T} {ludhakta} {ludhakta} سڑک کی طرف {chala} {gaya}! ماما پیچھے بھاگا!", who="mama", act="walk")],
+          bg="street", props=[tp(s, [[0, 0.42], [3.0, 0.86]], size=0.08, motion="spin")], trans="none", sfx=[[0.3, "boing"]])
+    s.add([N("मुन्ना चिल्लाई, रुको मामा! सड़क पे ऐसे नहीं भागते!", "منا چلائی، رکو ماما! سڑک پہ ایسے نہیں بھاگتے!", who="munna", act="surprised"),
+           N("तभी, व्रूम! एक गाड़ी तेज़ी से निकल गई!", "تبھی، وروم! ایک گاڑی تیزی سے نکل گئی!", who="mama", act="shake")],
+          bg="street", shot="two", props=[s.P("car", [[0, -0.3], [2.7, -0.3], [4.3, 1.3]], size=0.2, color="#FF4D4D")],
+          sfx=[[0.4, "shock"], [2.9, "vroom"]])
+    s.add([N("मामा ने सिर हिलाया। रुको, फिर देखो: बाएँ, दाएँ, फिर बाएँ!", "ماما نے سر ہلایا۔ رکو، پھر دیکھو: بائیں، دائیں، پھر بائیں!", who="mama", act="nod"),
+           N("और सड़क अकेले नहीं, अम्मी का हाथ पकड़ के पार करते हैं!", "اور سڑک اکیلے نہیں، امی کا ہاتھ پکڑ کے پار کرتے ہیں!", who="munna", act="clap")],
+          bg="street", shot="two", sfx=[[0.6, "ding"], [1.6, "ding"], [2.6, "ding"]])
+    s.add([N("अम्मी आईं, और सबने हाथ पकड़ के आराम से सड़क पार की। {T} भी मिल {gaya}!", "امی آئیں، اور سب نے ہاتھ پکڑ کے آرام سے سڑک پار کی۔ {T} بھی مل {gaya}!", who="mama", act="jump")],
+          bg="street", props=[tp(s, 0.6, size=0.08, start=2.2, motion="bounce")], sfx=[[2.3, "tada"]], fx=[[2.4, "stars", 0.5, 0.4]], boost=True)
+    s.moral = ("रुको, देखो, फिर चलो, और हमेशा किसी बड़े के साथ! आप सड़क किसके साथ पार करते हो?", "رکو، دیکھو، پھر چلو، اور ہمیشہ کسی بڑے کے ساتھ! آپ سڑک کس کے ساتھ پار کرتے ہو؟")
+    s.add([N(*s.moral, who="munna", act="proud")], bg="street", fx=[[0.3, "hearts", 0.5, 0.4]])
+
+
 SHORT_PATTERNS = {"lost": (sp_lost, TOYS + ["star"]), "share": (sp_share, TOYS), "count": (sp_count, FOOD + ["star", "flower", "balloon", "ball", "car"]),
                   "broken": (sp_broken, ["car", "train", "boat", "plane", "xylophone", "crown", "truck", "bus"]), "magic": (sp_magic, TOYS + SKY),
                   "stuck": (sp_stuck, ["ball", "kite", "balloon", "yoyo", "crown", "plane"]), "gift": (sp_gift, TOYS + FOOD),
@@ -642,7 +663,8 @@ SHORT_PATTERNS = {"lost": (sp_lost, TOYS + ["star"]), "share": (sp_share, TOYS),
                   "brush": (sp_brush, ["star"]), "shapes": (sp_shapes, ["ball"]),
                   "brave": (sp_brave, ["ball"]), "please": (sp_please, ["ball", "car", "crown", "train", "yoyo", "kite"]),
                   "jhappi": (sp_jhappi, ["balloon", "kite"]), "wash": (sp_wash, ["apple", "banana", "orange_fruit"]),
-                  "colours": (sp_colours, ["balloon", "star", "flower"]), "shadow": (sp_shadow, ["ball"])}
+                  "colours": (sp_colours, ["balloon", "star", "flower"]), "shadow": (sp_shadow, ["ball"]),
+                  "road": (sp_road, ["ball"])}
 ANIMAL_SHORTS = {"animal", "hiccup", "box"}  # Shorts whose key carries an animal: gen:<pattern>:<thing>:<animal>
 MINI_SHORTS = {"box", "kite", "guess"}  # Dec 14: 40-70 s mini stories / games (the others are 20-35 s micro stories)
 
