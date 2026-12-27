@@ -145,7 +145,7 @@ def write_ass(plan: dict[str, Any], title: str, credit: str, out: Path, badge: s
     """Burned-in English subtitles, chapter titles and source credit. `badge` marks a part ("Part 2/6")."""
     from PIL import ImageDraw, Image
     from documentary_v2 import figures
-    from documentary_v2.graphics import font, wrap
+    from documentary_v2.graphics import even, font, wrap
     m, W, H = plan["mode"], plan["width"], plan["height"]; f, d = font(SIZE[m], text="A"), ImageDraw.Draw(Image.new("L", (8, 8))); t = lambda x: f"{int(x // 3600)}:{int(x // 60 % 60):02d}:{x % 60:05.2f}"; join = lambda rows: r"\N".join(rows)
     one = lambda s: join(map(figures.lit, wrap(s, f, WIDTH[m], d))); face = "Poppins"; clip = m == "clip"; short = m == "short" or clip
     st = lambda n, size, col, bord, al, mv, extra="&H00100804", bs=1: f"Style: {n},{face},{size},{col},{col},{extra},&H96000000,-1,0,0,0,100,100,0,0,{bs},{bord},1,{al},90,90,{mv},1"
@@ -156,14 +156,14 @@ def write_ass(plan: dict[str, Any], title: str, credit: str, out: Path, badge: s
         end = c["end"] + .12; nxt = plan["cues"][i + 1]["start"] if i + 1 < len(plan["cues"]) else 1e9
         ev.append(f"Dialogue: 0,{t(c['start'])},{t(min(end, nxt))},Cap,,0,0,0,,{{\\fad(70,50)}}{one(c['text'])}")
     ending = end_card(plan); away = plan["duration"] - 3.0          # the last three seconds ask for the next step, in the place of the title
-    if clip: ev += [f"Dialogue: 1,{t(0)},{t(away)},Title,,0,0,0,,{join(wrap(title, font(66, text='A'), 900, d)[:2])}", f"Dialogue: 1,{t(0)},{t(away)},Badge,,0,0,0,,{badge}", *([f"Dialogue: 1,{t(away)},{t(plan['duration'])},Badge,,0,0,0,,Next"] if plan.get("next") else [])]
-    elif short: ev.append(f"Dialogue: 1,{t(0)},{t(2.6)},Title,,0,0,0,,{{\\fscx112\\fscy112\\t(0,260,\\fscx100\\fscy100)\\fad(0,250)}}" + join(wrap(title, font(84, text="A"), 900, d)))
+    if clip: ev += [f"Dialogue: 1,{t(0)},{t(away)},Title,,0,0,0,,{join(even(title, font(66, text='A'), 900, d)[:2])}", f"Dialogue: 1,{t(0)},{t(away)},Badge,,0,0,0,,{badge}", *([f"Dialogue: 1,{t(away)},{t(plan['duration'])},Badge,,0,0,0,,Next"] if plan.get("next") else [])]
+    elif short: ev.append(f"Dialogue: 1,{t(0)},{t(2.6)},Title,,0,0,0,,{{\\fscx112\\fscy112\\t(0,260,\\fscx100\\fscy100)\\fad(0,250)}}" + join(even(title, font(84, text="A"), 900, d)))
     elif m == "main":
-        ev.append(f"Dialogue: 1,{t(0)},{t(3.2)},Title,,0,0,0,,{{\\fscx112\\fscy112\\t(0,300,\\fscx100\\fscy100)\\fad(0,300)}}" + join(wrap(title, font(96, text="A"), 1500, d)))      # what the film is about, from the very first picture
+        ev.append(f"Dialogue: 1,{t(0)},{t(3.2)},Title,,0,0,0,,{{\\fscx112\\fscy112\\t(0,300,\\fscx100\\fscy100)\\fad(0,300)}}" + join(even(title, font(96, text="A"), 1500, d)))      # what the film is about, from the very first picture
         for i, (a, name) in enumerate(zip(plan["chapter_starts"], plan["chapter_titles"])):
             if i: ev.append(f"Dialogue: 1,{t(a + .35)},{t(a + 4.2)},Chap,,0,0,0,,{{\\fad(350,350)}}{name}")
-        last = plan["lines"][-1]["end"]; ev.append(f"Dialogue: 1,{t(last + .25)},{t(plan['duration'] - .3)},Title,,0,0,0,,{{\\fad(300,400)}}" + join(wrap(title, font(96, text="A"), 1500, d)) + f"\\N{{\\fs54\\c&HFFFFFF&}}{ending[1]}")
-    if m in ("clip", "short"): ev += [f"Dialogue: 2,{t(away)},{t(plan['duration'])},Title,,0,0,0,,{{\\fad(200,0)}}{join(wrap(ending[0], font(66 if clip else 84, text='A'), 900, d)[:2])}\\N{{\\fs46\\c&HFFFFFF&}}{ending[1]}"]
+        last = plan["lines"][-1]["end"]; ev.append(f"Dialogue: 1,{t(last + .25)},{t(plan['duration'] - .3)},Title,,0,0,0,,{{\\fad(300,400)}}" + join(even(title, font(96, text="A"), 1500, d)) + f"\\N{{\\fs54\\c&HFFFFFF&}}{ending[1]}")
+    if m in ("clip", "short"): ev += [f"Dialogue: 2,{t(away)},{t(plan['duration'])},Title,,0,0,0,,{{\\fad(200,0)}}{join(even(ending[0], font(66 if clip else 84, text='A'), 900, d)[:2])}\\N{{\\fs46\\c&HFFFFFF&}}{ending[1]}"]
     ev.append(f"Dialogue: 1,{t(3 if short else 5)},{t(min(9 if short else 12, plan['duration'] - .5))},Src,,0,0,0,,{{\\fad(300,300)}}{credit}")
     if plan.get("lines"): ev += figures.events(plan)          # the tall film has none: its picture already carries them
     out.write_text("\n".join(head + ev) + "\n", encoding="utf-8"); assert ENGLISH.exists(); return out

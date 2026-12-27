@@ -53,6 +53,16 @@ def wrap(text: str, f, width: int, d: ImageDraw.ImageDraw) -> list[str]:
     return lines + ([cur] if cur else [])
 
 
+def even(text: str, f, width: int, d: ImageDraw.ImageDraw) -> list[str]:
+    """Like `wrap`, with lines of about the same length, so that a title never ends in one lonely word."""
+    rows = wrap(text, f, width, d)
+    for w in range(width - 40, width // 3, -40):
+        closer = wrap(text, f, w, d)
+        if len(closer) > len(rows) or max(d.textlength(r, font=f, direction=_dir(r)) for r in closer) > w: break
+        rows = closer
+    return rows
+
+
 def best_moment(picture: Path, v: dict[str, Any], folder: Path, a: float, b: float) -> float:
     """The most striking 3D moment between two times: colour, contrast and detail are measured, not guessed. Maps and charts are not used."""
     from documentary_v2.packs import DATA_SCENES
