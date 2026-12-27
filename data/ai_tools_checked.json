@@ -486,6 +486,42 @@
    "owner_needs": "-",
    "verdict": "nothing new: AFK AI, Krikey, Animaker, TweenCraft are already in this list (too few free exports, watermarks or their own characters only)",
    "source": "https://magiclight.ai/ja/academy/free-3d-animation-apps-for-android/"
+  },
+  {
+   "name": "StepSharp/urdu-tts (0.7B, Qwen3-based)",
+   "checked": "2026-12-27",
+   "what": "An Urdu speech model on Hugging Face with no model card.",
+   "cost": "download is free; licence not stated; 0.7B parameters, about 2.8 GB",
+   "owner_needs": "-",
+   "verdict": "not proposed: no licence, no voices or quality described, no model card",
+   "source": "https://huggingface.co/StepSharp/urdu-tts"
+  },
+  {
+   "name": "muhzarar/urdu-tts (VITS, 145 MB)",
+   "checked": "2026-12-27",
+   "what": "A small Urdu VITS voice, about 2 years old.",
+   "cost": "free download; licence and voice not stated on the page",
+   "owner_needs": "-",
+   "verdict": "not proposed: old, voice not described (likely one adult voice), licence unclear; Edge voices are better",
+   "source": "https://huggingface.co/muhzarar/urdu-tts/tree/main"
+  },
+  {
+   "name": "Abdullah-Habib/urdu_speech_tt (SpeechT5)",
+   "checked": "2026-12-27",
+   "what": "A 2023 SpeechT5 Urdu experiment (1,000 training steps).",
+   "cost": "free download; no licence listed",
+   "owner_needs": "-",
+   "verdict": "not proposed: experiment, no licence, no voices described",
+   "source": "https://huggingface.co/Abdullah-Habib/urdu_speech_tt"
+  },
+  {
+   "name": "Sarvam Bulbul (Indian TTS API)",
+   "checked": "2026-12-27",
+   "what": "Commercial Indian-language TTS with persona voices.",
+   "cost": "paid API (pricing page); free credits not stated in the model docs",
+   "owner_needs": "-",
+   "verdict": "not proposed: no Urdu in its 11 languages, no child voice listed, a paid service",
+   "source": "https://docs.sarvam.ai/api/getting-started/models/bulbul.md"
   }
  ]
 }

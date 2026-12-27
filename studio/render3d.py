@@ -600,6 +600,7 @@ ANIMAL_LOOK = {  # fur, belly, body length / height, leg thickness, head size, s
     "panda": dict(fur="#F6F6F2", belly="#F6F6F2", L=0.8, Hh=0.6, legs=0.15, head=0.28, snout=0.1, ears="round", tail="stub", dark="#262626"),
     "goat": dict(fur="#D9A868", belly="#FFF1DA", L=0.6, Hh=0.55, legs=0.07, head=0.2, snout=0.14, ears="side", tail="stub", horns="#B8A98F"),
 }
+PARTY_WALLS = ("#FFD6E8",)  # 27 Dec: these walls get the confetti-dot wallpaper (Sets.dots_wallpaper)
 ALIASES = {"kitten": "cat", "puppy": "dog", "cub": "lion", "calf": "cow"}
 
 
@@ -1742,6 +1743,36 @@ class Sets:
         m.diffuse_color = hexc(base)
         return m
 
+    @staticmethod
+    def dots_wallpaper(base, cols, key, size=(30.0, 16.0), per_m=0.62, r=0.19):
+        """27 Dec: a party wallpaper of round confetti dots in many colours on the wall's own colour (the party room was pink
+        stripes on pink: close shots showed one bare pink wall). Voronoi cells: one dot in each, its colour from the palette."""
+        name = f"wpd_{key}_{base}"
+        if name in bpy.data.materials:
+            return bpy.data.materials[name]
+        m = bpy.data.materials.new(name); m.use_nodes = True
+        nt = m.node_tree; b = nt.nodes["Principled BSDF"]
+        b.inputs["Roughness"].default_value = 0.85
+        N, K = nt.nodes.new, nt.links.new
+        tc, mp = N("ShaderNodeTexCoord"), N("ShaderNodeMapping")
+        mp.inputs["Scale"].default_value = (size[0] * per_m, size[1] * per_m, 1.0)  # (the plane is scaled: metres, round dots)
+        vo = N("ShaderNodeTexVoronoi"); vo.voronoi_dimensions = "2D"; vo.inputs["Randomness"].default_value = 0.55
+        K(tc.outputs["Object"], mp.inputs["Vector"]); K(mp.outputs["Vector"], vo.inputs["Vector"])
+        pal = N("ShaderNodeValToRGB"); pal.color_ramp.interpolation = "CONSTANT"
+        els = pal.color_ramp.elements
+        while len(els) < len(cols):
+            els.new(0.5)
+        for i, c in enumerate(cols):
+            els[i].position = i / len(cols); els[i].color = hexc(c)
+        sep = N("ShaderNodeSeparateColor"); K(vo.outputs["Color"], sep.inputs[0]); K(sep.outputs[0], pal.inputs["Fac"])
+        dot = N("ShaderNodeMath"); dot.operation = "LESS_THAN"; dot.inputs[1].default_value = r * per_m * 1.25
+        K(vo.outputs["Distance"], dot.inputs[0])
+        mix = N("ShaderNodeMix"); mix.data_type = "RGBA"
+        K(dot.outputs[0], mix.inputs["Factor"]); mix.inputs["A"].default_value = hexc(base); K(pal.outputs["Color"], mix.inputs["B"])
+        K(mix.outputs["Result"], b.inputs["Base Color"])
+        m.diffuse_color = hexc(base)
+        return m
+
     def room(self, n, wall, floor, window=True, sky="#8FD3FF", shelf=True):
         self.ground(n + "_floor", floor, 40, color2=FLOOR2.get(floor), planks=floor in FLOOR2)  # Dec 13: wooden planks
         WALLS = {"#F3E2C7": ("#B9E98A", "#CDF2A2", "#FF7A59"), "#FFF3DC": ("#FFD95E", "#FFCB3D", "#FF8A3D"),  # living (26 Dec: fresh leaf green and a coral lower wall; it was peach like the kitchen, one warm orange room after another), kitchen (25 Dec: sunny yellow; the pale mint was the least colourful room)
@@ -1750,7 +1781,8 @@ class Sets:
                  "#FFD6E8": ("#FFC0DA", "#FFA9CB", "#E0569A"), "#DCEBFF": ("#C7AEFF", "#B596FF", "#7B52D6")}  # party, bedroom (Dec 10: richer still; Dec 14: bedroom lilac, the pale blue looked grey in the warm room light)
         base, stripe, dado = WALLS.get(wall, (wall, wall, "#C98B52"))
         bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 3.2, 8), rotation=(math.pi / 2, 0, 0))
-        o = _new(bpy.context.object, n + "_wall", None, self.wallpaper(base, stripe, n)); o.scale = (30, 16, 1)  # Dec 9: taller, low angles never see over it
+        paper = self.dots_wallpaper(base, ("#FFFFFF", "#FFD43B", "#4AA3FF", "#3EC98A", "#B98CFF", "#FF7A59", "#FFFFFF"), n) if wall in PARTY_WALLS else self.wallpaper(base, stripe, n)
+        o = _new(bpy.context.object, n + "_wall", None, paper); o.scale = (30, 16, 1)  # Dec 9: taller, low angles never see over it
         # a coloured lower wall with a wooden rail, a ceiling lamp glow and a shelf of colourful books: a lived-in home
         box(n + "_dado", (30, 0.04, 1.3), (0, 3.17, 0.65), None, mat(dado, 0.8), bevel=0)
         box(n + "_rail", (30, 0.1, 0.08), (0, 3.13, 1.32), None, mat("#FFFFFF", 0.5), bevel=0.02)

@@ -238,6 +238,8 @@ class SolidActor(C.CardActor):
             p = os.path.join(tmp, f"solid_{key}_{n}.png")
             if not n.startswith(("face_", "locks", "lace", "pearl")) and os.environ.get("BUBU_RICH", "1") != "0":
                 a = solid.richer(a, key)
+            if not n.startswith(("locks", "lace", "pearl", "band")):
+                a = solid.skin_glow(a, key)  # 27 Dec: Mama's skin warm and fair like the official picture (faces too)
             Image.fromarray((np.clip(a, 0, 1) * 255).astype("uint8")).save(p)
             return bpy.data.images.load(p)
         side = picture(solid.bleed(solid.no_eye(key, V.side), solid.hands(V.side, .4) | (solid.gaps(V.side) if key == "mama" else False)), "side")

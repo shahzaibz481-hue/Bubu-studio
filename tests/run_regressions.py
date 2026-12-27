@@ -533,6 +533,29 @@ def test_mama_hood_green_living_room_and_road_short():
     assert any("बड़े के साथ" in ln for ln in lines) and sum(float(sc["duration"]) for sc in st["scenes"]) <= 40
 
 
+def test_mama_warm_skin_party_dots_and_picnic_story():
+    """27 Dec: Mama's skin is warmed and lifted (it rendered a dull grey-beige against the official picture's peach), but only
+    skin: his dark hair, the white T-shirt and the blue hoodie stay as painted, and Munna is not touched; the party room has
+    the confetti-dot wallpaper; the new long story `picnic` builds (kitchen, park, meadow, a little goat)."""
+    import numpy as np
+    from cast3d import solid
+    px = np.array([[[.78, .52, .35, 1], [.95, .76, .63, 1], [.24, .11, .04, 1], [.96, .95, .94, 1], [.06, .31, .78, 1]]], np.float32)
+    out = solid.skin_glow(px, "mama")
+    assert out[0, 0, :3].max() > px[0, 0, :3].max() + .02 and out[0, 0, 2] < out[0, 0, 0]  # shaded skin: lighter, still warm
+    for i in (2, 3, 4):  # hair, white shirt, blue hoodie
+        assert np.abs(out[0, i] - px[0, i]).max() < .01, (i, out[0, i])
+    assert np.abs(solid.skin_glow(px, "munna") - px).max() < 1e-6
+    src = open(os.path.join(ROOT, "studio", "render3d.py")).read()
+    assert "def dots_wallpaper" in src and 'PARTY_WALLS = ("#FFD6E8",)' in src
+    sa = open(os.path.join(ROOT, "studio", "cast3d", "solid_actor.py")).read()
+    assert "solid.skin_glow(a, key)" in sa
+    from bot import munna, munna_gen as G
+    assert "picnic" in G.MAIN_PATTERNS and "picnic" in munna.DASH_MAINS
+    st = story("gen:picnic:apple", "main")
+    assert {"kitchen", "meadow", "park"} <= {sc.get("background") for sc in st["scenes"]}
+    assert any(p.get("type") == "goat" for sc in st["scenes"] for p in sc.get("props", []))
+
+
 TESTS = [v for k, v in list(globals().items()) if k.startswith("test_")]
 
 

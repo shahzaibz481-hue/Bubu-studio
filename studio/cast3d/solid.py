@@ -62,6 +62,37 @@ def richer(a, key):
     return out
 
 
+# 27 Dec: Mama's face, ears, neck and hands came out a dull grey-beige in the renders (cheek about 224/165/135, lightness .70)
+# against the official picture's warm, glowing peach (253/192/163, lightness .82): the picture's own painted shading and the
+# scene's shade fall on top of each other. Skin pixels get their darker tones lifted and a little more warmth; hair (dark),
+# lips and cheeks (red), clothes (other hues) and the white T-shirt are not touched. Munna's skin already matches.
+GLOW = {"mama": (float(os.environ.get("BUBU_GLOW_LIFT", ".35")), float(os.environ.get("BUBU_GLOW_SAT", "1.12"))), "munna": (0.0, 1.0)}
+
+
+def skin_glow(a, key):
+    """Lifts the shaded skin tones (value v -> 1 - (1 - v) * (1 - lift)) and warms them (saturation x), skin hues only."""
+    lift, ks = GLOW.get(key, (0.0, 1.0))
+    if lift <= 0 and ks == 1.0:
+        return a
+    rgb = np.clip(a[..., :3], 0, 1)
+    mx, mn = rgb.max(-1), rgb.min(-1)
+    c = mx - mn
+    r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]
+    safe = np.where(c > 1e-6, c, 1)
+    h = np.where(mx == r, ((g - b) / safe) % 6, np.where(mx == g, (b - r) / safe + 2, (r - g) / safe + 4)) * 60
+    s = np.where(mx > 1e-6, c / np.maximum(mx, 1e-6), 0)
+    # skin: orange hues 14-40 degrees, not too strong a colour (hair is deep brown), bright enough (hair and brows are dark)
+    k = np.clip((h - 8) / 8, 0, 1) * np.clip((46 - h) / 8, 0, 1) * np.clip((.70 - s) / .12, 0, 1) * np.clip((mx - .42) / .14, 0, 1)
+    k *= np.clip((s - .06) / .08, 0, 1)  # (greys and whites stay as they are)
+    v2 = mx + (1 - mx) * lift * k
+    s2 = np.clip(s * (1 + (ks - 1) * k), 0, 1)
+    t = np.where(c[..., None] > 1e-6, (rgb - mn[..., None]) / safe[..., None], 0)
+    mn2 = v2 * (1 - s2)
+    out = a.copy()
+    out[..., :3] = mn2[..., None] + t * (v2 - mn2)[..., None]
+    return out
+
+
 def bleed(a, drop=None, rim=2):
     """Colours carried outward over the transparent part, so the surface never picks up the backdrop at an outline."""
     m = nd.binary_erosion(a[..., 3] > 0.9, iterations=rim)

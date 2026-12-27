@@ -265,3 +265,23 @@ Known gaps: face lines near the eyelids, pale colours, the dress shape. Not yet 
 * Render time (local, 8 frames at the daily size): long story 135.2 s before, 134.9 / 137.3 s after (machine noise);
   a Short 111.5 s before, 111.8 s after.
 * Free AI check: three more looked at, none proposed (`data/ai_tools_checked.json`).
+
+## Daily improvements (27 Dec 2026, branch munna-improve; the 26 Dec work is merged into main)
+
+* Mama's skin (`solid.skin_glow`, used for all his pictures, faces too): in the renders his face, ears and neck were a dull
+  grey-beige (cheek about 224/165/135) against the official picture's warm peach (253/192/163). Skin tones only (orange hues,
+  not too strong, not dark) get their shaded tones lifted and a little more warmth; his hair, the white T-shirt and the blue
+  hoodie stay as painted (checked pixel by pixel), and Munna (who already matched) is not touched.
+* Party room: a confetti-dot wallpaper (`Sets.dots_wallpaper`: round dots in white, yellow, blue, green, lilac and coral on the
+  pink wall; Voronoi cells, one dot each). It was pink stripes on pink, so close shots showed one bare pink wall. A first try
+  with small dense dots was too busy behind the faces; now about one dot per 1.6 m.
+* New long story `picnic` (Picnic Ki Tokri): count five fruits for the basket (kitchen), a ball game in the meadow, a hungry
+  little goat eats from the basket, Mama is cross, Munna says it is hungry: one for him, one for us; the peels go in the bin.
+  Moral: share, and keep the park clean. Things: apple, banana, watermelon, orange. On the dashboard. Note: a scene shows
+  only one model of each kind, so counting is told with the number on screen, not five copies.
+* Calendar re-planned from 28 Dec (past days kept); the picnic first comes on 17 Jan.
+* New test `test_mama_warm_skin_party_dots_and_picnic_story` (30 tests).
+* Render time (local, 8 frames of the birthday story at the daily size, incl. party frames, two runs each): 84.5 / 83.2 s
+  before, 83.0 / 82.6 s after: the same.
+* Free AI check: four more looked at (three small Urdu models without licence or voice details, Sarvam Bulbul: no Urdu,
+  paid), none proposed (`data/ai_tools_checked.json`).

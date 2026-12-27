@@ -963,7 +963,60 @@ def mp_rainy(s):
     s.ending("munna", "आपको बारिश में क्या करना अच्छा लगता है? कमेंट में बताओ!", "آپ کو بارش میں کیا کرنا اچھا لگتا ہے؟ کمنٹ میں بتاؤ!")
 
 
+def mp_picnic(s):
+    """27 Dec 2026: a picnic in the meadow. Count the fruit at home, play ball, and a hungry little goat eats from the basket;
+    Mama is cross, Munna says it is hungry: one for him, one for us; the peels go in the bin. Share, and keep the park clean."""
+    s.category = "picnic"
+    s.title = dict(roman="Picnic Ki Tokri", hi="पिकनिक की टोकरी", ur="پکنک کی ٹوکری", thumb="PICNIC!")
+    fruit = lambda x, y=None, **k: tp(s, x, y, size=0.07, **k)
+    goat = lambda x=0.72, **k: s.P("goat", x, size=0.09, baby=True, **k)
+    ball = s.r.choice(["red", "yellow", "blue"])
+    s.cold([N("पिकनिक की टोकरी आधी ख़ाली थी!", "پکنک کی ٹوکری آدھی خالی تھی!", who="mama", act="surprised"),
+            N("तो सारे {T} कौन खा गया?", "تو سارے {T} کون کھا گیا؟", who="munna", act="surprised")], bg="meadow", props=[fruit(0.5)])
+    s.title_card()
+    s.add([N("आज इतवार था, और धूप भी बहुत प्यारी थी।", "آج اتوار تھا، اور دھوپ بھی بہت پیاری تھی۔", who="munna", act="jump"),
+           M("मामा! चलो आज पिकनिक पे चलें!", "ماما! چلو آج پکنک پہ چلیں!", "clap"),
+           K("हाँ! बहुत मज़ा आएगा!", "ہاں! بہت مزہ آئے گا!", "jump")], bg="garden")
+    s.add([N("अम्मी ने टोकरी के लिए {T} दिए। चलो, गिनें!", "امی نے ٹوکری کے لیے {T} دیے۔ چلو، گنیں!", who="munna", act="nod"),
+           N("एक, दो, तीन, चार, पाँच! आप भी गिनो!", "ایک، دو، تین، چار، پانچ! آپ بھی گنو!")],
+          bg="kitchen", props=[fruit(0.5, y=0.55, start=1.0, motion="bounce")],  # (one model per kind: the count is in the numbers)
+          text=[{"value": "5", "start": 6.0, "end": 30, "color": "#FF4D8B", "y": 0.2, "size": 0.13}])
+    s.add([N("मामा ने खेलने के लिए एक गेंद भी रख ली।", "ماما نے کھیلنے کے لیے ایک گیند بھی رکھ لی۔", who="mama", act="laugh"),
+           M("और पानी की बोतल भी! धूप में पानी ज़रूरी है!", "اور پانی کی بوتل بھی! دھوپ میں پانی ضروری ہے!", "nod")],
+          bg="kitchen", props=[s.P("ball", 0.62, y=0.6, size=0.06, color=ball, motion="bounce")])
+    s.add([N("और दोनों चल पड़े, हरे भरे मैदान की तरफ़!", "اور دونوں چل پڑے، ہرے بھرے میدان کی طرف!", who="munna", act="walk")], bg="park")
+    s.interlude("park")
+    s.add([N("दोनों ने घास पर चादर बिछाई, और टोकरी रख दी।", "دونوں نے گھاس پر چادر بچھائی، اور ٹوکری رکھ دی۔", who="munna", act="nod"),
+           K("पहले खेल, फिर खाना!", "پہلے کھیل، پھر کھانا!", "jump")], bg="meadow", props=[fruit(0.5)])
+    s.add([N("मामा ने गेंद फेंकी, और मुन्ना ने पकड़ ली!", "ماما نے گیند پھینکی، اور منا نے پکڑ لی!", who="munna", act="jump"),
+           N("फिर मुन्ना ने फेंकी, और मामा ने पकड़ ली!", "پھر منا نے پھینکی، اور ماما نے پکڑ لی!", who="mama", act="jump")],
+          bg="meadow", props=[s.P("ball", [[0, 0.65], [1.6, 0.35], [3.4, 0.65]], y=[[0, 0.6], [0.8, 0.38], [1.6, 0.6], [2.5, 0.38], [3.4, 0.6]], size=0.06, color=ball)],
+          sfx=[[1.6, "boing"], [3.4, "boing"]])
+    s.add([N("उधर टोकरी के पास, कोई चुपके से आया।", "ادھر ٹوکری کے پاس، کوئی چپکے سے آیا۔"), ("goat", ANIMALS["goat"][0]),
+           N("एक छोटा सा मेमना! और वो {T} खाने लगा!", "ایک چھوٹا سا میمنا! اور وہ {T} کھانے لگا!", who="munna", act="surprised")],
+          bg="meadow", props=[goat([[0, 1.1], [2.0, 0.62]]), fruit(0.5)])
+    s.add([N("मामा भाग के आया। अरे! हमारे {T}!", "ماما بھاگ کے آیا۔ ارے! ہمارے {T}!", who="mama", act="shake"),
+           K("ये तो सारा खाना खा जाएगा!", "یہ تو سارا کھانا کھا جائے گا!", "shake")], bg="meadow", props=[goat(0.62)])
+    s.add([M("रुको मामा! देखो, ये कितना भूखा है।", "رکو ماما! دیکھو، یہ کتنا بھوکا ہے۔", "nod"),
+           N("मेमना बहुत छोटा था, और बहुत भूखा।", "میمنا بہت چھوٹا تھا، اور بہت بھوکا۔", who="munna", act="sad")], bg="meadow", props=[goat(0.62)])
+    s.add([N("मामा ने थोड़ा सोचा, फिर मुस्कुराया।", "ماما نے تھوڑا سوچا، پھر مسکرایا۔", who="mama", act="nod"),
+           K("ठीक है! एक इसका, और एक हमारा!", "ٹھیک ہے! ایک اس کا، اور ایک ہمارا!", "laugh")],
+          bg="meadow", props=[goat(0.66), fruit(0.5, motion="bounce")], fx=[[2.4, "hearts", 0.6, 0.45]])
+    s.add([N("तीनों ने मिल के खाया। उम्म, कितना मीठा!", "تینوں نے مل کے کھایا۔ امم، کتنا میٹھا!", who="munna", act="eat"),
+           N("मेमना ख़ुशी से उछलने लगा!", "میمنا خوشی سے اچھلنے لگا!"), ("goat", ANIMALS["goat"][0])],
+          bg="meadow", props=[goat(0.66, motion="bounce")], fx=[[3.0, "stars", 0.6, 0.45]], sfx=[[3.0, "boing"]], boost=True)
+    s.add([N("खाने के बाद, छिलके कहाँ जाएँगे?", "کھانے کے بعد، چھلکے کہاں جائیں گے؟", who="mama", act="nod"),
+           M("कूड़ेदान में! पार्क हमेशा साफ़ रखो!", "کوڑے دان میں! پارک ہمیشہ صاف رکھو!", "clap")], bg="park", sfx=[[2.0, "ding"]])
+    s.add([N("और मेमना? वो अपनी अम्मी के पास भाग गया!", "اور میمنا؟ وہ اپنی امی کے پاس بھاگ گیا!"), ("goat", ANIMALS["goat"][0]),
+           N("मुन्ना और मामा ने हाथ हिलाया। बाय बाय!", "منا اور ماما نے ہاتھ ہلایا۔ بائے بائے!", who="munna", act="wave")],
+          bg="meadow", props=[goat([[0, 0.62], [2.5, 1.2]])])
+    s.interlude("meadow")
+    s.moral = ("मिल बाँट के खाओ, और पार्क साफ़ रखो!", "مل بانٹ کے کھاؤ، اور پارک صاف رکھو!")
+    s.ending("mama", "आपको पिकनिक में क्या खाना सबसे अच्छा लगता है? कमेंट में बताओ!", "آپ کو پکنک میں کیا کھانا سب سے اچھا لگتا ہے؟ کمنٹ میں بتاؤ!")
+
+
 MAIN_PATTERNS = {"seaside": (mp_seaside, ["ball", "boat", "crown", "kite", "balloon", "plane"]), "lost_animal": (mp_lost_animal, ["ball", "balloon", "kite"]), "treasure": (mp_treasure, TOYS),
                  "wishes": (mp_wishes, ["star", "flower", "crown", "balloon", "bubble", "kite"]), "race": (mp_race, TOYS + ["cake", "flower"]),
                  "birthday": (mp_birthday, ["kite", "crown", "flower", "star", "car", "boat", "plane"]),
-                 "rainy": (mp_rainy, ["boat"])}
+                 "rainy": (mp_rainy, ["boat"]),
+                 "picnic": (mp_picnic, ["apple", "banana", "watermelon", "orange_fruit"])}
