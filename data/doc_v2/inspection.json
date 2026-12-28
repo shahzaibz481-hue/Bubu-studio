@@ -1,0 +1,107 @@
+{
+  "checked_at": "2026-12-28T19:11:03.972732+00:00",
+  "checks": 604,
+  "passed": 598,
+  "areas": {
+    "Scripts": [
+      123,
+      123
+    ],
+    "Topics": [
+      7,
+      7
+    ],
+    "Films": [
+      166,
+      166
+    ],
+    "Search": [
+      35,
+      35
+    ],
+    "Files": [
+      162,
+      162
+    ],
+    "Production": [
+      6,
+      6
+    ],
+    "Posting": [
+      18,
+      19
+    ],
+    "Numbers": [
+      8,
+      11
+    ],
+    "Growth": [
+      4,
+      5
+    ],
+    "Engagement": [
+      3,
+      4
+    ],
+    "Market": [
+      4,
+      4
+    ],
+    "Records": [
+      33,
+      33
+    ],
+    "Safety": [
+      16,
+      16
+    ],
+    "Accounts": [
+      4,
+      4
+    ],
+    "Dashboard": [
+      9,
+      9
+    ]
+  },
+  "found": [
+    {
+      "area": "Posting",
+      "should": "youtube: at least an hour between two posts",
+      "found": "Lake Vostok: The Lake Buried Under 4 km of Ice | Urdu Hindi Documentary and There Is a Giant Lake Under This Ice, 2026-12-28T20:00:00+05:00"
+    },
+    {
+      "area": "Numbers",
+      "should": "YouTube impressions: gives its numbers",
+      "found": "YouTube needs one more permission from the owner for this (YouTube Analytics reports)"
+    },
+    {
+      "area": "Numbers",
+      "should": "Instagram: gives its numbers",
+      "found": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio"
+    },
+    {
+      "area": "Engagement",
+      "should": "facebook: short videos are watched for more than 8 seconds",
+      "found": "0.8 s"
+    },
+    {
+      "area": "Numbers",
+      "should": "instagram: views of every posted film are known",
+      "found": "0 of 19"
+    },
+    {
+      "area": "Growth",
+      "should": "instagram: followers are known",
+      "found": "not given"
+    }
+  ],
+  "rounds": 1,
+  "history": [
+    [
+      "2026-12-28T19:11:03.972732+00:00",
+      598,
+      604
+    ]
+  ]
+}
