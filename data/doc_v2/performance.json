@@ -11,7 +11,7 @@
     "views": 1,
     "likes": 1,
     "comments": 0,
-    "checked_at": "2026-12-28T06:27:40.897388+00:00",
+    "checked_at": "2026-12-28T08:39:40.659273+00:00",
     "early_views": null
   },
   {
@@ -26,7 +26,7 @@
     "views": 6,
     "likes": 1,
     "comments": 0,
-    "checked_at": "2026-12-28T06:27:40.897398+00:00",
+    "checked_at": "2026-12-28T08:39:40.659298+00:00",
     "early_views": null
   },
   {
@@ -41,7 +41,7 @@
     "views": 10,
     "likes": 0,
     "comments": 0,
-    "checked_at": "2026-12-28T06:27:40.897402+00:00",
+    "checked_at": "2026-12-28T08:39:40.659304+00:00",
     "early_views": null
   },
   {
@@ -53,10 +53,10 @@
     "url": "https://www.youtube.com/watch?v=_N7a6Svkri0",
     "style": "plain",
     "published_at": "2026-12-27T18:00:00+05:00",
-    "views": 3,
+    "views": 5,
     "likes": 0,
     "comments": 0,
-    "checked_at": "2026-12-28T06:27:40.897406+00:00",
+    "checked_at": "2026-12-28T08:39:40.659311+00:00",
     "early_views": null
   },
   {
@@ -71,7 +71,7 @@
     "views": 9,
     "likes": 0,
     "comments": 0,
-    "checked_at": "2026-12-28T06:27:40.897409+00:00",
+    "checked_at": "2026-12-28T08:39:40.659315+00:00",
     "early_views": null
   },
   {
@@ -86,7 +86,7 @@
     "views": 7,
     "likes": 1,
     "comments": 0,
-    "checked_at": "2026-12-28T06:27:40.897411+00:00",
+    "checked_at": "2026-12-28T08:39:40.659320+00:00",
     "early_views": null
   },
   {
@@ -101,8 +101,8 @@
     "likes": 1,
     "comments": 0,
     "shares": 1,
-    "checked_at": "2026-12-28T06:27:38.777097+00:00",
-    "early_views": null
+    "checked_at": "2026-12-28T08:39:38.780230+00:00",
+    "early_views": 36
   },
   {
     "production_id": "doc2-20261225-business-bil-65565d7f-part-02",
@@ -116,8 +116,8 @@
     "likes": 0,
     "comments": 0,
     "shares": 0,
-    "checked_at": "2026-12-28T06:27:38.777097+00:00",
-    "early_views": null
+    "checked_at": "2026-12-28T08:39:38.780230+00:00",
+    "early_views": 28
   },
   {
     "production_id": "doc2-20261225-business-bil-65565d7f-part-03",
@@ -131,7 +131,7 @@
     "likes": 0,
     "comments": 0,
     "shares": 0,
-    "checked_at": "2026-12-28T06:27:38.777097+00:00",
+    "checked_at": "2026-12-28T08:39:38.780230+00:00",
     "early_views": null
   },
   {
@@ -146,7 +146,7 @@
     "likes": 1,
     "comments": 0,
     "shares": 0,
-    "checked_at": "2026-12-28T06:27:38.777097+00:00",
+    "checked_at": "2026-12-28T08:39:38.780230+00:00",
     "early_views": null
   },
   {
@@ -161,7 +161,7 @@
     "likes": 0,
     "comments": 0,
     "shares": 0,
-    "checked_at": "2026-12-28T06:27:38.777097+00:00",
+    "checked_at": "2026-12-28T08:39:38.780230+00:00",
     "early_views": null
   },
   {
@@ -176,7 +176,7 @@
     "likes": 4,
     "comments": 0,
     "shares": 3,
-    "checked_at": "2026-12-28T06:27:38.777097+00:00",
+    "checked_at": "2026-12-28T08:39:38.780230+00:00",
     "early_views": null
   },
   {
@@ -191,7 +191,7 @@
     "likes": 0,
     "comments": 0,
     "shares": 0,
-    "checked_at": "2026-12-28T06:27:38.777097+00:00",
+    "checked_at": "2026-12-28T08:39:38.780230+00:00",
     "early_views": null
   },
   {
@@ -206,7 +206,7 @@
     "likes": 1,
     "comments": 0,
     "shares": 0,
-    "checked_at": "2026-12-28T06:27:38.777097+00:00",
+    "checked_at": "2026-12-28T08:39:38.780230+00:00",
     "early_views": null
   },
   {
@@ -221,7 +221,7 @@
     "likes": 0,
     "comments": 0,
     "shares": 0,
-    "checked_at": "2026-12-28T06:27:38.777097+00:00",
+    "checked_at": "2026-12-28T08:39:38.780230+00:00",
     "early_views": null
   },
   {
@@ -236,7 +236,7 @@
     "likes": 0,
     "comments": 0,
     "shares": 0,
-    "checked_at": "2026-12-28T06:27:38.777097+00:00",
+    "checked_at": "2026-12-28T08:39:38.780230+00:00",
     "early_views": null
   },
   {
@@ -247,11 +247,11 @@
     "title": "Krakatoa: The Loudest Sound in History | Part 3/6",
     "url": "https://www.tiktok.com/@bubutoonss/video/7723922084849650945",
     "published_at": "2026-12-27T15:00:00+05:00",
-    "views": 3,
-    "likes": 0,
+    "views": 4,
+    "likes": 1,
     "comments": 0,
     "shares": 0,
-    "checked_at": "2026-12-28T06:27:38.777097+00:00",
+    "checked_at": "2026-12-28T08:39:38.780230+00:00",
     "early_views": null
   },
   {
@@ -262,11 +262,11 @@
     "title": "Krakatoa: The Loudest Sound in History | Part 4/6",
     "url": "https://www.tiktok.com/@bubutoonss/video/7723944917852015893",
     "published_at": "2026-12-27T16:30:00+05:00",
-    "views": 3,
-    "likes": 0,
+    "views": 5,
+    "likes": 1,
     "comments": 0,
     "shares": 0,
-    "checked_at": "2026-12-28T06:27:38.777097+00:00",
+    "checked_at": "2026-12-28T08:39:38.780230+00:00",
     "early_views": null
   },
   {
@@ -281,7 +281,7 @@
     "likes": 0,
     "comments": 0,
     "shares": 0,
-    "checked_at": "2026-12-28T06:27:38.777097+00:00",
+    "checked_at": "2026-12-28T08:39:38.780230+00:00",
     "early_views": null
   },
   {
@@ -296,7 +296,7 @@
     "likes": 1,
     "comments": 0,
     "shares": 0,
-    "checked_at": "2026-12-28T06:27:38.777097+00:00",
+    "checked_at": "2026-12-28T08:39:38.780230+00:00",
     "early_views": null
   },
   {
@@ -311,7 +311,7 @@
     "likes": 1,
     "comments": 0,
     "shares": 0,
-    "checked_at": "2026-12-28T06:27:38.777097+00:00",
+    "checked_at": "2026-12-28T08:39:38.780230+00:00",
     "early_views": null
   },
   {
@@ -322,11 +322,11 @@
     "title": "Why the Whole World's Sky Turned Red",
     "url": "https://www.tiktok.com/@bubutoonss/video/7724037850852789505",
     "published_at": "2026-12-27T22:30:00+05:00",
-    "views": 8,
+    "views": 9,
     "likes": 1,
     "comments": 0,
     "shares": 0,
-    "checked_at": "2026-12-28T06:27:38.777097+00:00",
+    "checked_at": "2026-12-28T08:39:38.780230+00:00",
     "early_views": null
   }
 ]
