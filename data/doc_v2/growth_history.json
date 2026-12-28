@@ -269,6 +269,44 @@
         "watch_minutes": 1.0,
         "followers": 1021
       }
+    },
+    "2026-12-29": {
+      "youtube": {
+        "videos": 9,
+        "views": 75,
+        "likes": 3,
+        "comments": 0,
+        "shares": null,
+        "watch_minutes": null,
+        "followers": 37
+      },
+      "tiktok": {
+        "videos": 18,
+        "views": 719,
+        "likes": 12,
+        "comments": 0,
+        "shares": 4,
+        "watch_minutes": null,
+        "followers": 162
+      },
+      "instagram": {
+        "videos": 19,
+        "views": null,
+        "likes": null,
+        "comments": null,
+        "shares": null,
+        "watch_minutes": null,
+        "followers": null
+      },
+      "facebook": {
+        "videos": 9,
+        "views": 35,
+        "likes": 0,
+        "comments": 2,
+        "shares": null,
+        "watch_minutes": 1.3,
+        "followers": 1021
+      }
     }
   }
 }
