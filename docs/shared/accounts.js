@@ -6,7 +6,7 @@
 "use strict";
 const REPO="shahzaibz481-hue/Bubu-studio",ROOT=new URL("../",document.currentScript.src).href,RAW=`https://raw.githubusercontent.com/${REPO}/`,V2=RAW+"documentary-studio-v2/data/doc_v2/";
 const NAME={youtube:"YouTube",tiktok:"TikTok",instagram:"Instagram",facebook:"Facebook"};
-const HOME={youtube:["Bubu Noir","https://www.youtube.com/channel/UCRm4t-WrvIHlI-j2H7KZDEA"],tiktok:["@bubutoonss","https://www.tiktok.com/@bubutoonss"],instagram:["@bub_utoons","https://www.instagram.com/bub_utoons/"],facebook:["Bubu Toons","https://www.facebook.com/1277090715692566"]};
+const HOME={youtube:["Bubu Noir","https://www.youtube.com/channel/UCRm4t-WrvIHlI-j2H7KZDEA"],tiktok:["@bubutoonss","https://www.tiktok.com/@bubutoonss"],instagram:["@bubu_noirs","https://www.instagram.com/bubu_noirs/"],facebook:["Bubu Toons","https://www.facebook.com/1277090715692566"]};
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const link=u=>/^https:\/\//.test(u||"")?esc(u):"",num=n=>n==null?"–":Number(n).toLocaleString("en"),ms=d=>d?new Date(d).getTime()||0:0;
 const when=d=>d?new Date(d).toLocaleString("en-GB",{timeZone:"Asia/Karachi",day:"numeric",month:"short",hour:"numeric",minute:"2-digit",hour12:true}):"";

@@ -24,6 +24,7 @@ class Reach(unittest.TestCase):
     def test_feeds_open_with_the_hook_and_tiktok_gets_no_urdu_letters(self):
         seo = seo_scheduler.build_platform_seo("He Saw Dead People Under the Sea", "Science", "The diver came up in fear.", "s", ["Antikythera mechanism", "ancient computer", "shipwreck", "Greek history"], [{"title": "W", "url": "https://x"}], mode="short", subject="Antikythera Mechanism", native=(UR, HI), roman=roman.line(HI, UR))
         for p in ("tiktok", "instagram"): self.assertTrue(seo[p]["caption"].startswith("Diver dara hua")); self.assertIn("Antikythera", seo[p]["caption"].split("\n")[0])
+        self.assertNotIn("The diver came up in fear.", seo["tiktok"]["caption"]); self.assertIn("Comment mein batao", seo["tiktok"]["caption"]); self.assertIn("The diver came up in fear.", seo["instagram"]["caption"])
         self.assertNotRegex(seo["tiktok"]["caption"], r"[\u0600-\u06ff\u0900-\u097f]"); self.assertTrue(seo["facebook"]["caption"].startswith("Diver dara hua")); self.assertTrue(all(c["passed"] for c in seo["checks"]), seo["checks"])
 
     def test_youtube_titles_in_the_viewers_language(self):

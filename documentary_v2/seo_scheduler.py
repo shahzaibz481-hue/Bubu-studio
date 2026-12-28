@@ -116,11 +116,13 @@ def build_platform_seo(topic_title: str, category_title: str, hook: str, summary
     style = style if style in long_titles and (opening or style != "question") else "search"; long_title, short_title = long_titles[style], short_titles[style]
     tags = _tags([subject, f"{subject} documentary", f"{subject} urdu", f"{subject} hindi", *found, *kw, "Urdu documentary", "documentary in Urdu", category_title], yl["tags"])
     body = lambda room, *blocks: _blocks(room, [b for b in blocks if b]); social = lambda x, *letters: body(x["caption"], f"{roman} | {lead}" if roman else lead, f"{hook}\n{subject} documentary in Urdu / Hindi.", *letters, f"{ask}\n{follow}", tag(x["hashtags"], word(subject), "#documentary", "#urdu", "#hindi"))
+    # TikTok had marked all 18 posts as English, although the voice is Urdu, and it recommends by language: its captions are therefore everyday Urdu in English letters.
+    more = f"Part {part[0] + 1} bhi dekho, follow karo." if mode == "clip" and part[0] < part[1] else "Roz ek nayi kahani ke liye follow karo."
     # TikTok refused both posts that carried the line in Urdu and Hindi letters (26 Dec 2026) and took the ones without it.
     out = {
         "youtube": {"title": long_title, "titles": long_titles, "description": body(yl["description"] - 80, f"{hook}\n{about}", (summary, 2), (own, 1), note, "Chapters\n" + marks if marks else "", f"{ask}", f"Sources\n{src}", tag(yl["hashtags"], word(subject), "#UrduDocumentary", "#Documentary")), "tags": tags, "schedule": when("youtube")},
         "youtube_shorts": {"title": short_title, "titles": short_titles, "description": body(yl["description"] - 80, f"{hook}\n{about}", ask, (own, 1), note, f"Sources\n{src}", tag(min(4, yl["hashtags"]), "#Shorts", word(subject), "#UrduDocumentary")), "tags": tags, "aspect_ratio": "9:16", "schedule": when("youtube_shorts")},
-        "tiktok": {"caption": social(tt), "min_spacing_hours": 1.5, "daily_target": 8, "aspect_ratio": "9:16", "schedule": when("tiktok")},
+        "tiktok": {"caption": body(tt["caption"], f"{roman} | {lead}", "Poori kahani Urdu / Hindi mein, sirf asli facts.", f"Aap ko sab se ajeeb baat kaun si lagi? Comment mein batao.\n{more}", tag(tt["hashtags"], word(subject), "#documentary", "#urdu", "#hindi")) if roman else social(tt), "min_spacing_hours": 1.5, "daily_target": 8, "aspect_ratio": "9:16", "schedule": when("tiktok")},
         "instagram": {"caption": social(ig, (own, 1)), "aspect_ratio": "9:16", "schedule": when("instagram")},
         "facebook": {"title": name[:fb["title"]], "caption": body(fb["caption"], roman, f"{hook}\n{about}", (summary, 2), ask, (own, 1), note, f"Sources\n{src}", tag(fb["hashtags"], word(subject), "#UrduDocumentary")), "aspect_ratio": "16:9 / 9:16", "schedule": when("facebook")},
     }
