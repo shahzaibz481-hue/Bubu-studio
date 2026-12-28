@@ -1,0 +1,711 @@
+{
+ "sources": [
+  {
+   "id": "ieee",
+   "title": "IEEE Spectrum: The First Digital Camera",
+   "url": "https://spectrum.ieee.org/first-digital-camera-history"
+  },
+  {
+   "id": "global",
+   "title": "Global News: Key events in the history of Eastman Kodak",
+   "url": "https://globalnews.ca/news/195867/key-events-in-the-history-of-eastman-kodak-co"
+  },
+  {
+   "id": "wiki",
+   "title": "Wikipedia: Kodak",
+   "url": "https://en.wikipedia.org/wiki/Kodak"
+  }
+ ],
+ "facts": [
+  {
+   "claim": "The Kodak camera of 1888 cost 25 dollars and held 100 pictures",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "The Brownie of 1900 cost one dollar",
+   "sources": [
+    "global"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "Steven Sasson built the first digital camera at Kodak in 1975",
+   "sources": [
+    "ieee",
+    "global",
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "It weighed 3.6 kg and needed 23 seconds to store a picture of 0.01 megapixels",
+   "sources": [
+    "ieee",
+    "global"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "Kodak saw no market for it and he was not allowed to show it outside",
+   "sources": [
+    "ieee"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "Kodak had 145,300 workers in 1988",
+   "sources": [
+    "global"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "In 2010 it had 18,800",
+   "sources": [
+    "global"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "Kodak filed for bankruptcy on 19 January 2012",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "Its patents were sold for about 525 million dollars",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "It came out of bankruptcy in September 2013 and still exists",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  }
+ ],
+ "chapters": [
+  {
+   "key": "hook",
+   "sources": [
+    "ieee"
+   ],
+   "lines": [
+    {
+     "ur": "اس نے دنیا کا پہلا digital camera بنایا، اور اس کی اپنی company نے اسے چھپا دیا!",
+     "en": "He built the world's first digital camera, and his own company hid it!",
+     "hi": "उसने दुनिया का पहला डिजिटल कैमरा बनाया, और उसकी अपनी कंपनी ने उसे छुपा दिया!"
+    },
+    {
+     "ur": "نام ہے Steven Sasson، اور company ہے Kodak۔",
+     "en": "His name is Steven Sasson, and the company is Kodak.",
+     "hi": "नाम है स्टीवन सैसन, और कंपनी है कोडैक।"
+    },
+    {
+     "ur": "وہ company جس کے film roll سے پوری دنیا تصویریں کھینچتی تھی۔",
+     "en": "The company whose film the whole world used for its photographs.",
+     "hi": "वो कंपनी जिसके फ़िल्म रोल से पूरी दुनिया तस्वीरें खींचती थी।"
+    },
+    {
+     "ur": "انہیں future سب سے پہلے مل گیا تھا۔",
+     "en": "They had the future before anyone else.",
+     "hi": "उन्हें फ़्यूचर सबसे पहले मिल गया था।"
+    },
+    {
+     "ur": "پھر وہ bankrupt کیسے ہو گئے؟",
+     "en": "Then how did they go bankrupt?",
+     "hi": "फिर वो बैंकरप्ट कैसे हो गए?"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "laboratory",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "modern_city",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "laboratory",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    }
+   ],
+   "title_en": "They Said, Hide It"
+  },
+  {
+   "key": "button",
+   "sources": [
+    "wiki",
+    "global"
+   ],
+   "lines": [
+    {
+     "ur": "کہانی شروع ہوتی ہے George Eastman سے۔",
+     "en": "The story begins with George Eastman.",
+     "hi": "कहानी शुरू होती है जॉर्ज ईस्टमैन से।"
+    },
+    {
+     "ur": "اس زمانے میں تصویر لینا کتنا مشکل تھا؟",
+     "en": "How hard was it to take a picture in those days?",
+     "hi": "उस ज़माने में तस्वीर लेना कितना मुश्किल था?"
+    },
+    {
+     "ur": "بھاری مشین، شیشے کی plates، اور chemicals۔ عام آدمی کے بس کی بات نہیں تھی۔",
+     "en": "Heavy equipment, glass plates and chemicals. It was not for ordinary people.",
+     "hi": "भारी मशीन, शीशे की प्लेट्स, और केमिकल्स। आम आदमी के बस की बात नहीं थी।"
+    },
+    {
+     "ur": "اٹھارہ سو اٹھاسی میں Eastman نے ایک چھوٹا سا camera نکالا اور کہا، آپ button دبائیں، باقی ہم کر لیں گے۔",
+     "en": "In 1888 Eastman brought out a small camera and said, you press the button, we do the rest.",
+     "hi": "अठारह सौ अट्ठासी में ईस्टमैन ने एक छोटा सा कैमरा निकाला और कहा, आप बटन दबाएँ, बाक़ी हम कर लेंगे।"
+    },
+    {
+     "ur": "پھر انیس سو میں ایک camera آیا جس کی قیمت تھی صرف ایک dollar۔",
+     "en": "Then in 1900 came a camera that cost only one dollar.",
+     "hi": "फिर उन्नीस सौ में एक कैमरा आया जिसकी क़ीमत थी सिर्फ़ एक डॉलर।"
+    },
+    {
+     "ur": "اب ہر گھر اپنی یادیں رکھ سکتا تھا۔",
+     "en": "Now every home could keep its memories.",
+     "hi": "अब हर घर अपनी यादें रख सकता था।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "factory",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "timeline",
+     "cam": 0,
+     "weight": 1.3,
+     "params": {
+      "events": [
+       {
+        "when": "1888",
+        "label": "First Kodak camera"
+       },
+       {
+        "when": "1975",
+        "label": "Digital camera"
+       },
+       {
+        "when": "1988",
+        "label": "145,300 workers"
+       },
+       {
+        "when": "2012",
+        "label": "Bankruptcy"
+       }
+      ]
+     }
+    },
+    {
+     "scene": "coins",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ],
+   "title_en": "You Press the Button"
+  },
+  {
+   "key": "film",
+   "sources": [
+    "global",
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "لیکن Kodak کی اصلی کمائی camera سے نہیں تھی۔",
+     "en": "But the camera was only the beginning.",
+     "hi": "लेकिन कोडैक की असली कमाई कैमरे से नहीं थी।"
+    },
+    {
+     "ur": "تو پھر کس چیز سے تھی؟",
+     "en": "So what kept the money coming?",
+     "hi": "तो फिर किस चीज़ से थी?"
+    },
+    {
+     "ur": "film سے۔ roll ختم ہو، تو نیا خریدو۔ تصویر چاہیے، تو اسے دھلواؤ۔",
+     "en": "Film. When the roll is finished, buy a new one. If you want the picture, have it developed.",
+     "hi": "फ़िल्म से। रोल ख़त्म हो, तो नया ख़रीदो। तस्वीर चाहिए, तो उसे धुलवाओ।"
+    },
+    {
+     "ur": "ہر شادی، ہر birthday، ہر سفر۔ ہر بار Kodak کو پیسے ملتے۔",
+     "en": "Every wedding, every birthday, every trip. Every time, Kodak earned.",
+     "hi": "हर शादी, हर बर्थडे, हर सफ़र। हर बार कोडैक को पैसे मिलते।"
+    },
+    {
+     "ur": "انیس سو اٹھاسی میں یہاں ایک لاکھ پینتالیس ہزار لوگ کام کرتے تھے۔",
+     "en": "By 1988 a hundred and forty-five thousand people worked here.",
+     "hi": "उन्नीस सौ अट्ठासी में यहाँ एक लाख पैंतालीस हज़ार लोग काम करते थे।"
+    },
+    {
+     "ur": "اور اسی company کی ایک lab میں، تیرہ سال سے ایک راز بند پڑا تھا۔",
+     "en": "And inside this same company, a secret had been lying for thirteen years.",
+     "hi": "और इसी कंपनी की एक लैब में, तेरह साल से एक राज़ बंद पड़ा था।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "coins",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "factory",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "modern_city",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    }
+   ],
+   "title_en": "The Money Was in the Film"
+  },
+  {
+   "key": "toaster",
+   "sources": [
+    "ieee",
+    "global"
+   ],
+   "lines": [
+    {
+     "ur": "انیس سو پچھتر۔ Steven Sasson نے lab میں پرزے جوڑنے شروع کیے۔",
+     "en": "1975. Steven Sasson was putting parts together in the lab.",
+     "hi": "उन्नीस सौ पचहत्तर। स्टीवन सैसन ने लैब में पुर्ज़े जोड़ने शुरू किए।"
+    },
+    {
+     "ur": "جو چیز بنی وہ toaster جتنی بڑی تھی، اور وزن تھا ساڑھے تین کلو سے زیادہ۔",
+     "en": "The thing he built was as big as a toaster and weighed more than three and a half kilos.",
+     "hi": "जो चीज़ बनी वो टोस्टर जितनी बड़ी थी, और वज़न था साढ़े तीन किलो से ज़्यादा।"
+    },
+    {
+     "ur": "ایک تصویر save ہونے میں کتنا time لگا؟",
+     "en": "How long did it take to store one picture?",
+     "hi": "एक तस्वीर सेव होने में कितना टाइम लगा?"
+    },
+    {
+     "ur": "تیئیس seconds، اور وہ بھی cassette پر!",
+     "en": "Twenty-three seconds, and onto a cassette tape!",
+     "hi": "तेईस सेकंड्स, और वो भी कैसेट पर!"
+    },
+    {
+     "ur": "تصویر black and white تھی، اور بہت دھندلی۔",
+     "en": "The picture was black and white, and very rough.",
+     "hi": "तस्वीर ब्लैक एंड वाइट थी, और बहुत धुँधली।"
+    },
+    {
+     "ur": "لیکن اس میں کوئی film نہیں تھی۔ اور یہی سب سے بڑی بات تھی۔",
+     "en": "But there was no film in it. And that was the whole point.",
+     "hi": "लेकिन उसमें कोई फ़िल्म नहीं थी। और यही सबसे बड़ी बात थी।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "laboratory",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "laboratory",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "laboratory",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    }
+   ],
+   "title_en": "A Camera Like a Toaster"
+  },
+  {
+   "key": "no",
+   "sources": [
+    "ieee"
+   ],
+   "lines": [
+    {
+     "ur": "Sasson نے یہ اپنے bosses کو دکھایا۔",
+     "en": "Sasson showed it to his bosses.",
+     "hi": "सैसन ने ये अपने बॉसेज़ को दिखाया।"
+    },
+    {
+     "ur": "انہوں نے کیا کہا؟",
+     "en": "What did they say?",
+     "hi": "उन्होंने क्या कहा?"
+    },
+    {
+     "ur": "کہ اسے خریدے گا کون؟ اس کا کوئی market نہیں ہے۔",
+     "en": "Who would buy it? There is no market for this.",
+     "hi": "कि इसे ख़रीदेगा कौन? इसका कोई मार्केट नहीं है।"
+    },
+    {
+     "ur": "اسے company کے باہر یہ camera دکھانے کی اجازت بھی نہیں تھی۔",
+     "en": "He was not even allowed to show the camera outside the company.",
+     "hi": "उसे कंपनी के बाहर ये कैमरा दिखाने की इजाज़त भी नहीं थी।"
+    },
+    {
+     "ur": "سوچیں، جو company film بیچتی ہے، وہ بغیر film کا camera کیوں بیچے گی؟",
+     "en": "Think about it. Why would a company that sells film want a camera without film?",
+     "hi": "सोचें, जो कंपनी फ़िल्म बेचती है, वो बग़ैर फ़िल्म का कैमरा क्यों बेचेगी?"
+    },
+    {
+     "ur": "وہ آج کو دیکھ رہے تھے، کل کو نہیں۔",
+     "en": "They were looking at today, not at tomorrow.",
+     "hi": "वो आज को देख रहे थे, कल को नहीं।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "modern_city",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "archive",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "laboratory",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    }
+   ],
+   "title_en": "Nobody Wants This"
+  },
+  {
+   "key": "fall",
+   "sources": [
+    "global",
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "پھر کل آ گیا۔",
+     "en": "Then tomorrow came.",
+     "hi": "फिर कल आ गया।"
+    },
+    {
+     "ur": "دوسری companies نے digital camera بنائے، اور لوگوں نے film خریدنا چھوڑ دیا۔",
+     "en": "Other companies made digital cameras, and people stopped buying film.",
+     "hi": "दूसरी कंपनीज़ ने डिजिटल कैमरे बनाए, और लोगों ने फ़िल्म ख़रीदना छोड़ दिया।"
+    },
+    {
+     "ur": "کیا Kodak نے کوشش نہیں کی؟",
+     "en": "Did Kodak not try?",
+     "hi": "क्या कोडैक ने कोशिश नहीं की?"
+    },
+    {
+     "ur": "کی۔ دو ہزار پانچ میں امریکہ میں وہ digital camera بیچنے میں number one تھی۔",
+     "en": "It did. In 2005 it was number one in digital camera sales in America.",
+     "hi": "की। दो हज़ार पाँच में अमरीका में वो डिजिटल कैमरे बेचने में नंबर वन थी।"
+    },
+    {
+     "ur": "لیکن کچھ ہی سالوں میں وہ بہت پیچھے رہ گئی۔ دو ہزار دس تک صرف اٹھارہ ہزار آٹھ سو لوگ بچے تھے۔",
+     "en": "But within a few years it had fallen far behind. By 2010 only 18,800 workers were left.",
+     "hi": "लेकिन कुछ ही सालों में वो बहुत पीछे रह गई। दो हज़ार दस तक सिर्फ़ अठारह हज़ार आठ सौ लोग बचे थे।"
+    },
+    {
+     "ur": "انیس جنوری دو ہزار بارہ کو Kodak نے کہا، ہم bankrupt ہیں۔",
+     "en": "On 19 January 2012 Kodak filed for bankruptcy.",
+     "hi": "उन्नीस जनवरी दो हज़ार बारह को कोडैक ने कहा, हम बैंकरप्ट हैं।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "coins",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {
+      "crash": true
+     }
+    },
+    {
+     "scene": "bars",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {
+      "title": "Kodak workers",
+      "values": [
+       145300,
+       18800
+      ],
+      "labels": [
+       "1988",
+       "2010"
+      ],
+      "unit": "people"
+     }
+    },
+    {
+     "scene": "modern_city",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ],
+   "title_en": "The Fall"
+  },
+  {
+   "key": "lesson",
+   "sources": [
+    "wiki",
+    "ieee"
+   ],
+   "lines": [
+    {
+     "ur": "Kodak کے ideas پچاس کروڑ dollars سے زیادہ میں بک گئے۔ خریدنے والوں میں Apple بھی تھا۔",
+     "en": "Many of Kodak's patents were sold for more than 500 million dollars. Apple was among the buyers.",
+     "hi": "कोडैक के आइडियाज़ पचास करोड़ डॉलर से ज़्यादा में बिक गए। ख़रीदने वालों में ऐपल भी था।"
+    },
+    {
+     "ur": "کیا Kodak ختم ہو گئی؟",
+     "en": "Is Kodak gone?",
+     "hi": "क्या कोडैक ख़त्म हो गई?"
+    },
+    {
+     "ur": "نہیں۔ وہ دو ہزار تیرہ میں واپس آئی، لیکن بہت چھوٹی ہو کر۔",
+     "en": "No. It came back in 2013, but much smaller.",
+     "hi": "नहीं। वो दो हज़ार तेरह में वापस आई, लेकिन बहुत छोटी हो कर।"
+    },
+    {
+     "ur": "اور Sasson کا وہ پہلا camera؟ وہ اب ایک museum میں رکھا ہے۔",
+     "en": "And Sasson's first camera? It now stands in a museum.",
+     "hi": "और सैसन का वो पहला कैमरा? वो अब एक म्यूज़ियम में रखा है।"
+    },
+    {
+     "ur": "آج ہر جیب میں ایک camera ہے۔ یہ راستہ وہیں سے شروع ہوا تھا، اسی lab سے۔",
+     "en": "Today there is a camera in every pocket. The road to it began there, in that lab.",
+     "hi": "आज हर जेब में एक कैमरा है। ये रास्ता वहीं से शुरू हुआ था, उसी लैब से।"
+    },
+    {
+     "ur": "اگر آپ Kodak کے boss ہوتے، تو کیا آپ اپنا ہی کام بند کر کے نیا شروع کرتے؟",
+     "en": "If you had been the boss of Kodak, would you have ended your own business to start a new one?",
+     "hi": "अगर आप कोडैक के बॉस होते, तो क्या आप अपना ही काम बंद कर के नया शुरू करते?"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "laboratory",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "modern_city",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "hourglass",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ],
+   "title_en": "What Was Left"
+  }
+ ],
+ "shorts": [
+  {
+   "slug": "hidden-invention",
+   "title_en": "Kodak Hid Its Best Invention",
+   "sources": [
+    "ieee",
+    "global"
+   ],
+   "lines": [
+    {
+     "ur": "Kodak نے دنیا کا پہلا digital camera بنایا، اور پھر اسے چھپا دیا!",
+     "en": "Kodak built the world's first digital camera, and then hid it!",
+     "hi": "कोडैक ने दुनिया का पहला डिजिटल कैमरा बनाया, और फिर उसे छुपा दिया!"
+    },
+    {
+     "ur": "انیس سو پچھتر میں Steven Sasson نے یہ مشین بنائی، toaster جتنی بڑی۔",
+     "en": "Steven Sasson built it in 1975, as big as a toaster.",
+     "hi": "उन्नीस सौ पचहत्तर में स्टीवन सैसन ने ये मशीन बनाई, टोस्टर जितनी बड़ी।"
+    },
+    {
+     "ur": "ایک تصویر save ہونے میں تیئیس seconds لگتے تھے۔",
+     "en": "Storing one picture took twenty-three seconds.",
+     "hi": "एक तस्वीर सेव होने में तेईस सेकंड्स लगते थे।"
+    },
+    {
+     "ur": "اس کے bosses نے کیا کہا؟",
+     "en": "What did his bosses say?",
+     "hi": "उसके बॉसेज़ ने क्या कहा?"
+    },
+    {
+     "ur": "کہ اس کا کوئی market نہیں ہے۔ باہر کسی کو مت دکھانا۔",
+     "en": "That there was no market for it. Do not show it outside.",
+     "hi": "कि इसका कोई मार्केट नहीं है। बाहर किसी को मत दिखाना।"
+    },
+    {
+     "ur": "کیونکہ Kodak film بیچتی تھی، اور اس camera میں film تھی ہی نہیں۔",
+     "en": "Kodak sold film, after all, and this camera had none.",
+     "hi": "क्योंकि कोडैक फ़िल्म बेचती थी, और इस कैमरे में फ़िल्म थी ही नहीं।"
+    },
+    {
+     "ur": "سینتیس سال بعد وہی company bankrupt ہو گئی۔",
+     "en": "Thirty-seven years later that same company went bankrupt.",
+     "hi": "सैंतीस साल बाद वही कंपनी बैंकरप्ट हो गई।"
+    },
+    {
+     "ur": "اور آج اس camera کا خیال ہر فون کے اندر ہے۔",
+     "en": "And today the idea of that camera is inside every phone.",
+     "hi": "और आज उस कैमरे का ख़याल हर फ़ोन के अंदर है।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "laboratory",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "modern_city",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "laboratory",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "coins",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "slug": "one-dollar-camera",
+   "title_en": "The Camera That Cost One Dollar",
+   "sources": [
+    "wiki",
+    "global"
+   ],
+   "lines": [
+    {
+     "ur": "کبھی تصویر کھینچنا صرف experts کا کام تھا۔ پھر ایک dollar کا camera آیا!",
+     "en": "Taking pictures was once only for experts. Then came a camera for one dollar!",
+     "hi": "कभी तस्वीर खींचना सिर्फ़ एक्सपर्ट्स का काम था। फिर एक डॉलर का कैमरा आया!"
+    },
+    {
+     "ur": "یہ کام George Eastman نے کیا، Kodak بنانے والے نے۔",
+     "en": "It was the work of George Eastman, the man behind Kodak.",
+     "hi": "ये काम जॉर्ज ईस्टमैन ने किया, कोडैक बनाने वाले ने।"
+    },
+    {
+     "ur": "اٹھارہ سو اٹھاسی میں اس نے کہا، آپ button دبائیں، باقی ہم کر لیں گے۔",
+     "en": "In 1888 he said, you press the button, we do the rest.",
+     "hi": "अठारह सौ अट्ठासी में उसने कहा, आप बटन दबाएँ, बाक़ी हम कर लेंगे।"
+    },
+    {
+     "ur": "وہ پہلا camera پچیس dollars کا تھا۔",
+     "en": "That first camera cost twenty-five dollars.",
+     "hi": "वो पहला कैमरा पच्चीस डॉलर का था।"
+    },
+    {
+     "ur": "اتنا مہنگا کون خریدتا؟",
+     "en": "Who could pay that much?",
+     "hi": "इतना महँगा कौन ख़रीदता?"
+    },
+    {
+     "ur": "تو انیس سو میں Brownie آیا، صرف ایک dollar میں۔",
+     "en": "So in 1900 came the Brownie, for just one dollar.",
+     "hi": "तो उन्नीस सौ में ब्राउनी आया, सिर्फ़ एक डॉलर में।"
+    },
+    {
+     "ur": "اب عام لوگ بھی تصویریں کھینچ سکتے تھے، اور ہر گھر میں یادیں جمع ہونے لگیں۔",
+     "en": "Now ordinary people could take pictures, and homes began to fill with memories.",
+     "hi": "अब आम लोग भी तस्वीरें खींच सकते थे, और हर घर में यादें जमा होने लगीं।"
+    },
+    {
+     "ur": "آپ کے گھر کی سب سے پرانی تصویر کس سال کی ہے؟",
+     "en": "From which year is the oldest photo in your home?",
+     "hi": "आपके घर की सबसे पुरानी तस्वीर किस साल की है?"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "factory",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "coins",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "modern_city",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "factory",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  }
+ ],
+ "id": "kodak-invented-its-own-end",
+ "category_slug": "business-billionaires",
+ "title_en": "Kodak: The Company That Invented Its Own End",
+ "summary_en": "In 1975 a young engineer at Kodak built the first digital camera, and his own company hid it. This film follows Kodak from the camera everyone could use to the day it went bankrupt.",
+ "keywords": [
+  "Kodak",
+  "first digital camera",
+  "Steven Sasson",
+  "George Eastman",
+  "business failure",
+  "bankruptcy story",
+  "rise and fall"
+ ],
+ "origin": "curated",
+ "replaces": "",
+ "subject": "Kodak"
+}
