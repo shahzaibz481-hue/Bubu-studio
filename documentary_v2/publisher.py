@@ -32,11 +32,12 @@ from documentary_v2.seo_scheduler import windows, with_channel
 DATA, LOG, PKT = Path("data/doc_v2"), "publish_log.json", timezone(timedelta(hours=5))
 GO_LIVE = "2026-12-25T17:29:00+00:00"   # the owner asked for publishing at this moment; earlier approvals were only reviews
 PLATFORMS = {"main": ("youtube", "facebook"), "short": ("youtube", "tiktok", "instagram", "facebook"), "clip": ("tiktok", "instagram")}
-SLOTS = {"youtube": ("18:00", "18:30", "19:30", "20:00", "20:30", "21:30", "22:00", "22:30", "23:30"), "facebook": ("13:00", "19:00", "21:00"), "tiktok": ("00:00", "03:00", "06:00", "09:00", "12:00", "15:00", "18:00", "21:00"), "instagram": ("12:15", "13:45", "15:15", "16:45", "18:15", "19:45", "21:15", "22:45")}
-MAIN_TIMES, FILM_DAYS = ("18:00", "20:00", "22:00"), (0, 2, 4)      # YouTube's documentaries: three a week (owner, 28 Dec 2026), Monday, Wednesday and Friday; its other times are for Shorts
-A_DAY = {("youtube", "main"): 1, ("youtube", "short"): 2}          # vidIQ's free plan takes three YouTube uploads a day
-WAIT_DAYS = 2                                                      # a documentary that would wait longer for its YouTube day leaves the place to a newer one
-OPEN, CLOSED, MAX_TRIES = {"pending", "paused"}, {"withdrawn", "failed", "skipped"}, 3   # "paused": the owner switched posting off
+# The owner left the times to the studio (28 Dec 2026). The start values follow Buffer's 2026 study: evenings from 6 to 11 PM first, then
+# late mornings and midday, nothing in the night. They stand two hours or more apart where the day allows it, and real views reorder them.
+SLOTS = {"youtube": ("18:00", "18:30", "19:30", "20:00", "20:30", "21:30", "22:00", "22:30", "23:30"), "facebook": ("09:00", "12:30", "17:30", "19:30", "21:30"), "tiktok": ("08:00", "10:00", "13:00", "15:30", "17:30", "19:30", "21:30", "23:30"), "instagram": ("09:00", "12:00", "14:00", "16:00", "18:00", "20:00", "22:00", "23:45")}
+MAIN_TIMES = ("18:00", "20:00", "22:00")                           # YouTube's documentaries; its other times are for Shorts
+A_DAY = {("youtube", "main"): 1, ("youtube", "short"): 2, ("facebook", "main"): 1, ("facebook", "short"): 2}          # 7 films and 14 Shorts a week (owner, 28 Dec 2026)
+OPEN, CLOSED, MAX_TRIES = {"pending", "paused"}, {"withdrawn", "failed"}, 3   # "paused": the owner switched posting off
 
 
 def load(path: Path, default: Any) -> Any:
@@ -61,7 +62,7 @@ def next_slot(platform: str, rows: list[dict[str, Any]], now: datetime, posts: l
     times = SLOTS[platform] if platform != "youtube" else MAIN_TIMES if kind == "main" else tuple(t for t in SLOTS["youtube"] if t not in MAIN_TIMES); most = A_DAY.get((platform, kind), len(times))
     for d in range(60):
         date = day + timedelta(days=d); same = sum(r["publish_at"][:10] == date.date().isoformat() and (r["mode"] == "main") == (kind == "main") for r in live)
-        if same >= most or (platform, kind) == ("youtube", "main") and date.weekday() not in FILM_DAYS: continue
+        if same >= most: continue
         order, why = (times, "every slot") if platform in ("tiktok", "instagram") else windows(times, [p for p in posts or [] if p.get("platform") == platform and (p.get("mode") == "main") == (kind == "main")], date.toordinal() * most)
         for s in order:
             h, m = map(int, s.split(":")); t = date + timedelta(hours=h, minutes=m)
@@ -100,8 +101,8 @@ def plan(data: Path, owner: str, now: datetime, routes: dict[str, str]) -> list[
         if may_publish(item, owner): continue
         for p in PLATFORMS[item["mode"]]:
             if (key := f"{pid}|{p}") in have: continue
-            at, why = next_slot(p, rows, now, seen, item["mode"]); late = (p, item["mode"]) == ("youtube", "main") and (datetime.fromisoformat(at).date() - now.astimezone(PKT).date()).days > WAIT_DAYS
-            rows.append({"key": key, "production_id": pid, "platform": p, "mode": item["mode"], "route": routes[p], "status": "skipped" if late else wait, "publish_at": at, "slot_reason": why, "tries": 0, "url": "", "error": "YouTube gets three documentaries a week and its next days are taken" if late else "", "video_url": file_for(item, p), "thumbnail_url": item.get("thumbnail_url", ""), "duration_seconds": item["duration_seconds"], **text_for(item, p), "approved_at": item["approved_at"], "approved_by": item["approved_by"], "created_at": utc_now_iso(), "updated_at": utc_now_iso()})
+            at, why = next_slot(p, rows, now, seen, item["mode"])
+            rows.append({"key": key, "production_id": pid, "platform": p, "mode": item["mode"], "route": routes[p], "status": wait, "publish_at": at, "slot_reason": why, "tries": 0, "url": "", "error": "", "video_url": file_for(item, p), "thumbnail_url": item.get("thumbnail_url", ""), "duration_seconds": item["duration_seconds"], **text_for(item, p), "approved_at": item["approved_at"], "approved_by": item["approved_by"], "created_at": utc_now_iso(), "updated_at": utc_now_iso()})
     for r in rows:
         if r["platform"] == "youtube" and r["status"] in OPEN: r["text"] = with_channel(r["text"])
     for r in rows:   # a waiting Short sends its viewers to the full film once that has an address
@@ -268,7 +269,7 @@ def finish_youtube(rows: list[dict[str, Any]], items: dict[str, dict[str, Any]],
     for v in yt.videos().list(part="snippet", id=",".join(list(todo)[:50])).execute().get("items", []):
         row, s = todo[v["id"]], v["snippet"]; name = f"{items[row['production_id']]['category']} | Urdu Hindi Documentaries"
         yt.videos().update(part="snippet", body={"id": v["id"], "snippet": {**{k: s[k] for k in ("title", "description", "tags") if k in s}, "categoryId": "27", "defaultLanguage": "en", "defaultAudioLanguage": "ur"}}).execute()
-        if new := name not in mine: mine[name] = yt.playlists().insert(part="snippet,status", body={"snippet": {"title": name, "description": "New documentaries every week. Narration in Urdu, subtitles in English. Real facts with sources.", "defaultLanguage": "en"}, "status": {"privacyStatus": "public"}}).execute()["id"]
+        if new := name not in mine: mine[name] = yt.playlists().insert(part="snippet,status", body={"snippet": {"title": name, "description": "A new documentary every day. Narration in Urdu, subtitles in English. Real facts with sources.", "defaultLanguage": "en"}, "status": {"privacyStatus": "public"}}).execute()["id"]
         if new: time.sleep(20)          # YouTube needs a moment before a new playlist can be used
         there = [] if new else yt.playlistItems().list(part="id", playlistId=mine[name], videoId=v["id"]).execute().get("items")
         if not there: yt.playlistItems().insert(part="snippet", body={"snippet": {"playlistId": mine[name], "resourceId": {"kind": "youtube#video", "videoId": v["id"]}}}).execute()

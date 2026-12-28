@@ -90,7 +90,7 @@ def _fit(limit: int, *choices: str) -> str: return next((c for c in choices if l
 
 def with_channel(text: str) -> str:
     """A YouTube description with the channel's name in it, once, before the list of sources."""
-    line = f"Subscribe to {YOUTUBE_NAME} for new documentaries every week."
+    line = f"Subscribe to {YOUTUBE_NAME} for a new documentary every day."
     if f"Subscribe to {YOUTUBE_NAME} for" in text: return text
     return text.replace("\n\nSources\n", f"\n{line}\n\nSources\n", 1) if "\n\nSources\n" in text else f"{text.rstrip()}\n\n{line}"
 

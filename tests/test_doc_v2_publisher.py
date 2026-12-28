@@ -39,19 +39,18 @@ class Posting(unittest.TestCase):
         for p in ("youtube", "facebook"): self.assertNotEqual(first[f"doc-a|{p}"]["publish_at"], first[f"doc-a-short-01|{p}"]["publish_at"])
         self.assertTrue(all(datetime.fromisoformat(r["publish_at"]) >= NOW + timedelta(minutes=40) for r in first.values()))
 
-    def test_youtube_gets_three_documentaries_a_week_and_two_shorts_a_day(self):
+    def test_youtube_gets_one_documentary_and_two_shorts_a_day(self):
         at = {}; day = datetime(2027, 1, 4, 5, 0, tzinfo=timezone.utc)          # a Monday, 10 AM in Pakistan
         for d in range(14):
             for n, mode in (("", "main"), ("-short-01", "short"), ("-short-02", "short")):
                 pid = f"film-{d:02d}{n}"; self.m.submit_for_review(video(production_id=pid, **({} if mode == "main" else {"mode": "short", "duration_seconds": 40, "output_resolution": "1080x1920"}))); self.m.approve(pid, "owner")
             at = {r["key"]: r for r in P.plan(self.d, "owner", day + timedelta(days=d), WAY)}
         yt = [r for r in at.values() if r["platform"] == "youtube" and r["status"] == "pending"]; days = lambda mode: [datetime.fromisoformat(r["publish_at"]).date() for r in yt if r["mode"] == mode]
-        mains, shorts = days("main"), days("short"); self.assertEqual({d.weekday() for d in mains}, {0, 2, 4}); self.assertEqual(len(mains), len(set(mains))); self.assertGreaterEqual(len(mains), 6); self.assertEqual(len(shorts), 28); self.assertTrue(all(shorts.count(d) == 2 for d in set(shorts)))
-        skipped = [r for r in at.values() if r["status"] == "skipped"]; self.assertTrue(skipped and all(r["platform"] == "youtube" and r["mode"] == "main" for r in skipped)); self.assertIsNone(P.claim(self.d, skipped[0]["key"], "owner"))
+        mains, shorts = days("main"), days("short"); self.assertEqual((len(mains), len(set(mains))), (14, 14)); self.assertEqual(len(shorts), 28); self.assertTrue(all(shorts.count(d) == 2 for d in set(shorts))); self.assertFalse([k for k, r in at.items() if r["status"] != "pending"])
 
-    def test_tiktok_videos_are_three_hours_apart_and_in_order(self):
+    def test_tiktok_videos_go_out_in_order_and_never_at_night(self):
         for n in range(1, 9): self.m.submit_for_review(video(production_id=f"f-part-{n:02d}", mode="clip", duration_seconds=40, output_resolution="1080x1920")); self.m.approve(f"f-part-{n:02d}", "owner")
-        t = [datetime.fromisoformat(r["publish_at"]) for r in self.plan().values() if r["platform"] == "tiktok"]; self.assertEqual({b - a for a, b in zip(t, t[1:])}, {timedelta(hours=3)}); self.assertEqual(len(t), 8)
+        t = [datetime.fromisoformat(r["publish_at"]) for r in self.plan().values() if r["platform"] == "tiktok"]; self.assertEqual(t, sorted(t)); self.assertEqual(len(t), 8); self.assertTrue(all(b - a >= timedelta(hours=2) for a, b in zip(t, t[1:]))); self.assertTrue(all(8 <= x.hour <= 23 for x in t))
 
     def test_a_row_is_claimed_once_and_a_later_rejection_stops_it(self):
         self.m.approve("doc-a", "owner"); self.m.approve("doc-b", "owner"); self.plan(); self.assertEqual(P.claim(self.d, "doc-a|facebook", "owner")["status"], "posting"); self.assertIsNone(P.claim(self.d, "doc-a|facebook", "owner"))

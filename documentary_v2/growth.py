@@ -116,11 +116,13 @@ def facebook_videos(rows: list[dict[str, Any]], ask: Callable[..., dict[str, Any
         v = video_id(r); a = ask(v, fields="likes.summary(true).limit(0),comments.summary(true).limit(0)")
         if "error" in a: why = why or str(a["error"].get("message"))[:200]; continue
         got = out[v] = {k: a[k]["summary"].get("total_count") for k in ("likes", "comments") if (a.get(k) or {}).get("summary")}
-        b = ask(f"{v}/video_insights", metric="fb_reels_total_plays,blue_reels_play_count,post_impressions_unique,post_video_view_time,post_video_avg_time_watched")
-        seen = {m["name"]: (m.get("values") or [{}])[0].get("value") for m in b.get("data") or []}; num = lambda k: seen[k] if isinstance(seen.get(k), (int, float)) else None
+        b = ask(f"{v}/video_insights")          # without a list Facebook gives every number it has; one retired name in a list would spoil them all
+        seen = {m["name"]: (m.get("values") or [{}])[0].get("value") for m in b.get("data") or []}; num = lambda *names: next((seen[k] for k in names if isinstance(seen.get(k), (int, float))), None)
+        if not out.get("told") and seen: print("[growth] Facebook gives:", ", ".join(sorted(seen))); out["told"] = {}
         if not seen: why = why or str((b.get("error") or {}).get("message") or "The Page key may not read views (permission read_insights)")[:200]; continue
-        got |= {k: v for k, v in {"views": num("fb_reels_total_plays") if num("fb_reels_total_plays") is not None else num("blue_reels_play_count"), "reach": num("post_impressions_unique"), "watch_minutes": num("post_video_view_time") and round(num("post_video_view_time") / 60000, 1), "avg_seconds": num("post_video_avg_time_watched") and round(num("post_video_avg_time_watched") / 1000, 1)}.items() if v is not None}
-    return out, why
+        whole, each = num("post_video_view_time", "total_video_view_total_time"), num("post_video_avg_time_watched", "total_video_avg_time_watched")
+        got |= {k: v for k, v in {"views": num("fb_reels_total_plays", "blue_reels_play_count", "total_video_views", "post_video_views"), "reach": num("post_impressions_unique", "post_total_media_view_unique", "total_video_impressions_unique"), "watch_minutes": None if whole is None else round(whole / 60000, 1), "avg_seconds": None if each is None else round(each / 1000, 1)}.items() if v is not None}
+    out.pop("told", None); return out, why
 
 
 def from_main(name: str) -> dict[str, Any]:
@@ -146,8 +148,8 @@ def rows_of(log: list[dict[str, Any]], items: dict[str, dict[str, Any]], now: da
     out = []
     for r in log:
         if r["status"] not in ("published", "scheduled") or not r.get("url") or datetime.fromisoformat(r["publish_at"]) > now: continue
-        i = items.get(r["production_id"], {}); line = opening(i); at = datetime.fromisoformat(r["publish_at"])
-        out.append({"key": r["key"], "production_id": r["production_id"], "platform": r["platform"], "video_id": video_id(r), "mode": r["mode"], "title": r["title"], "url": r["url"], "published_at": r["publish_at"], "age_hours": round((now - at).total_seconds() / 3600, 1), "duration_seconds": r.get("duration_seconds"), "topic": i.get("category", ""), "part": i.get("part"), "hook": line, "hook_kind": hook_kind(line), "style": r.get("style", ""), "slot": at.astimezone(PKT).strftime("%H:%M"), "slot_reason": r.get("slot_reason", ""), "thumbnail": i.get("thumbnail_url", ""), "numbers": {}, "missing": {}})
+        i = items.get(r["production_id"], {}); line = opening(i); at = datetime.fromtimestamp(int(video_id(r)) >> 32, timezone.utc) if r["platform"] == "tiktok" and video_id(r).isdigit() else datetime.fromisoformat(r["publish_at"])      # TikTok's numbers begin with the real time
+        out.append({"key": r["key"], "production_id": r["production_id"], "platform": r["platform"], "video_id": video_id(r), "mode": r["mode"], "title": r["title"], "url": r["url"], "published_at": at.astimezone(PKT).isoformat(), "age_hours": round((now - at).total_seconds() / 3600, 1), "duration_seconds": r.get("duration_seconds"), "topic": i.get("category", ""), "part": i.get("part"), "hook": line, "hook_kind": hook_kind(line), "style": r.get("style", ""), "slot": at.astimezone(PKT).strftime("%H:%M"), "slot_reason": r.get("slot_reason", ""), "thumbnail": i.get("thumbnail_url", ""), "numbers": {}, "missing": {}})
     return out
 
 

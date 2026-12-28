@@ -2692,7 +2692,7 @@
     "approved_at": "2026-12-28T04:34:57.742581+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-28T04:35:28.001228+00:00",
-    "updated_at": "2026-12-28T04:48:33.609075+00:00",
+    "updated_at": "2026-12-28T04:57:21.621006+00:00",
     "slot_reason": "test"
   },
   {
@@ -2736,7 +2736,7 @@
     "mode": "clip",
     "route": "vidiq",
     "status": "pending",
-    "publish_at": "2026-12-28T12:00:00+05:00",
+    "publish_at": "2026-12-28T13:00:00+05:00",
     "tries": 0,
     "url": "",
     "error": "",
@@ -2749,7 +2749,7 @@
     "approved_at": "2026-12-28T04:34:57.780667+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-28T04:35:28.001531+00:00",
-    "updated_at": "2026-12-28T04:48:33.609117+00:00",
+    "updated_at": "2026-12-28T04:57:21.621071+00:00",
     "slot_reason": "every slot"
   },
   {
@@ -2759,7 +2759,7 @@
     "mode": "clip",
     "route": "vidiq",
     "status": "pending",
-    "publish_at": "2026-12-28T12:15:00+05:00",
+    "publish_at": "2026-12-28T12:00:00+05:00",
     "tries": 0,
     "url": "",
     "error": "",
@@ -2772,7 +2772,8 @@
     "approved_at": "2026-12-28T04:34:57.780667+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-28T04:35:28.001553+00:00",
-    "updated_at": "2026-12-28T04:35:28.001555+00:00"
+    "updated_at": "2026-12-28T04:57:21.621100+00:00",
+    "slot_reason": "every slot"
   },
   {
     "key": "doc2-20261227-hidden-world-e326a727-part-02|tiktok",
@@ -2781,7 +2782,7 @@
     "mode": "clip",
     "route": "vidiq",
     "status": "pending",
-    "publish_at": "2026-12-28T15:00:00+05:00",
+    "publish_at": "2026-12-28T15:30:00+05:00",
     "tries": 0,
     "url": "",
     "error": "",
@@ -2794,7 +2795,7 @@
     "approved_at": "2026-12-28T04:34:57.793842+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-28T04:35:28.001622+00:00",
-    "updated_at": "2026-12-28T04:48:33.609146+00:00",
+    "updated_at": "2026-12-28T04:57:21.621131+00:00",
     "slot_reason": "every slot"
   },
   {
@@ -2804,7 +2805,7 @@
     "mode": "clip",
     "route": "vidiq",
     "status": "pending",
-    "publish_at": "2026-12-28T13:45:00+05:00",
+    "publish_at": "2026-12-28T14:00:00+05:00",
     "tries": 0,
     "url": "",
     "error": "",
@@ -2817,7 +2818,8 @@
     "approved_at": "2026-12-28T04:34:57.793842+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-28T04:35:28.001642+00:00",
-    "updated_at": "2026-12-28T04:35:28.001643+00:00"
+    "updated_at": "2026-12-28T04:57:21.621154+00:00",
+    "slot_reason": "every slot"
   },
   {
     "key": "doc2-20261227-hidden-world-e326a727-part-03|tiktok",
@@ -2826,7 +2828,7 @@
     "mode": "clip",
     "route": "vidiq",
     "status": "pending",
-    "publish_at": "2026-12-28T18:00:00+05:00",
+    "publish_at": "2026-12-28T17:30:00+05:00",
     "tries": 0,
     "url": "",
     "error": "",
@@ -2839,7 +2841,7 @@
     "approved_at": "2026-12-28T04:34:57.807655+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-28T04:35:28.001711+00:00",
-    "updated_at": "2026-12-28T04:48:33.609175+00:00",
+    "updated_at": "2026-12-28T04:57:21.621179+00:00",
     "slot_reason": "every slot"
   },
   {
@@ -2849,7 +2851,7 @@
     "mode": "clip",
     "route": "vidiq",
     "status": "pending",
-    "publish_at": "2026-12-28T15:15:00+05:00",
+    "publish_at": "2026-12-28T16:00:00+05:00",
     "tries": 0,
     "url": "",
     "error": "",
@@ -2862,7 +2864,8 @@
     "approved_at": "2026-12-28T04:34:57.807655+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-28T04:35:28.001732+00:00",
-    "updated_at": "2026-12-28T04:35:28.001733+00:00"
+    "updated_at": "2026-12-28T04:57:21.621209+00:00",
+    "slot_reason": "every slot"
   },
   {
     "key": "doc2-20261227-hidden-world-e326a727-part-04|tiktok",
@@ -2871,7 +2874,7 @@
     "mode": "clip",
     "route": "vidiq",
     "status": "pending",
-    "publish_at": "2026-12-28T21:00:00+05:00",
+    "publish_at": "2026-12-28T19:30:00+05:00",
     "tries": 0,
     "url": "",
     "error": "",
@@ -2884,7 +2887,7 @@
     "approved_at": "2026-12-28T04:34:57.819953+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-28T04:35:28.001820+00:00",
-    "updated_at": "2026-12-28T04:48:33.609206+00:00",
+    "updated_at": "2026-12-28T04:57:21.621244+00:00",
     "slot_reason": "every slot"
   },
   {
@@ -2894,7 +2897,7 @@
     "mode": "clip",
     "route": "vidiq",
     "status": "pending",
-    "publish_at": "2026-12-28T16:45:00+05:00",
+    "publish_at": "2026-12-28T18:00:00+05:00",
     "tries": 0,
     "url": "",
     "error": "",
@@ -2907,7 +2910,8 @@
     "approved_at": "2026-12-28T04:34:57.819953+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-28T04:35:28.001848+00:00",
-    "updated_at": "2026-12-28T04:35:28.001849+00:00"
+    "updated_at": "2026-12-28T04:57:21.621276+00:00",
+    "slot_reason": "every slot"
   },
   {
     "key": "doc2-20261227-hidden-world-e326a727-part-05|tiktok",
@@ -2916,7 +2920,7 @@
     "mode": "clip",
     "route": "vidiq",
     "status": "pending",
-    "publish_at": "2026-12-29T00:00:00+05:00",
+    "publish_at": "2026-12-28T21:30:00+05:00",
     "tries": 0,
     "url": "",
     "error": "",
@@ -2929,7 +2933,7 @@
     "approved_at": "2026-12-28T04:34:57.833220+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-28T04:35:28.001928+00:00",
-    "updated_at": "2026-12-28T04:48:33.609245+00:00",
+    "updated_at": "2026-12-28T04:57:21.621316+00:00",
     "slot_reason": "every slot"
   },
   {
@@ -2939,7 +2943,7 @@
     "mode": "clip",
     "route": "vidiq",
     "status": "pending",
-    "publish_at": "2026-12-28T18:15:00+05:00",
+    "publish_at": "2026-12-28T20:00:00+05:00",
     "tries": 0,
     "url": "",
     "error": "",
@@ -2952,7 +2956,8 @@
     "approved_at": "2026-12-28T04:34:57.833220+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-28T04:35:28.001960+00:00",
-    "updated_at": "2026-12-28T04:35:28.001961+00:00"
+    "updated_at": "2026-12-28T04:57:21.621351+00:00",
+    "slot_reason": "every slot"
   },
   {
     "key": "doc2-20261227-hidden-world-e326a727-part-06|tiktok",
@@ -2961,7 +2966,7 @@
     "mode": "clip",
     "route": "vidiq",
     "status": "pending",
-    "publish_at": "2026-12-29T03:00:00+05:00",
+    "publish_at": "2026-12-28T23:30:00+05:00",
     "tries": 0,
     "url": "",
     "error": "",
@@ -2974,7 +2979,7 @@
     "approved_at": "2026-12-28T04:34:57.848551+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-28T04:35:28.002039+00:00",
-    "updated_at": "2026-12-28T04:48:33.609286+00:00",
+    "updated_at": "2026-12-28T04:57:21.621395+00:00",
     "slot_reason": "every slot"
   },
   {
@@ -2984,7 +2989,7 @@
     "mode": "clip",
     "route": "vidiq",
     "status": "pending",
-    "publish_at": "2026-12-28T19:45:00+05:00",
+    "publish_at": "2026-12-28T22:00:00+05:00",
     "tries": 0,
     "url": "",
     "error": "",
@@ -2997,7 +3002,8 @@
     "approved_at": "2026-12-28T04:34:57.848551+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-28T04:35:28.002073+00:00",
-    "updated_at": "2026-12-28T04:35:28.002074+00:00"
+    "updated_at": "2026-12-28T04:57:21.621433+00:00",
+    "slot_reason": "every slot"
   },
   {
     "key": "doc2-20261227-hidden-world-e326a727-short-01|youtube",
@@ -3037,7 +3043,7 @@
     "approved_at": "2026-12-28T04:34:57.756150+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-28T04:35:28.002119+00:00",
-    "updated_at": "2026-12-28T04:48:33.609322+00:00",
+    "updated_at": "2026-12-28T04:57:21.621481+00:00",
     "slot_reason": "test"
   },
   {
@@ -3047,7 +3053,7 @@
     "mode": "short",
     "route": "vidiq",
     "status": "pending",
-    "publish_at": "2026-12-29T06:00:00+05:00",
+    "publish_at": "2026-12-29T08:00:00+05:00",
     "tries": 0,
     "url": "",
     "error": "",
@@ -3060,7 +3066,7 @@
     "approved_at": "2026-12-28T04:34:57.756150+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-28T04:35:28.002195+00:00",
-    "updated_at": "2026-12-28T04:48:33.609367+00:00",
+    "updated_at": "2026-12-28T04:57:21.621539+00:00",
     "slot_reason": "every slot"
   },
   {
@@ -3070,7 +3076,7 @@
     "mode": "short",
     "route": "vidiq",
     "status": "pending",
-    "publish_at": "2026-12-28T21:15:00+05:00",
+    "publish_at": "2026-12-28T23:45:00+05:00",
     "tries": 0,
     "url": "",
     "error": "",
@@ -3083,7 +3089,8 @@
     "approved_at": "2026-12-28T04:34:57.756150+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-28T04:35:28.002229+00:00",
-    "updated_at": "2026-12-28T04:35:28.002230+00:00"
+    "updated_at": "2026-12-28T04:57:21.621621+00:00",
+    "slot_reason": "every slot"
   },
   {
     "key": "doc2-20261227-hidden-world-e326a727-short-01|facebook",
@@ -3157,7 +3164,7 @@
     "approved_at": "2026-12-28T04:34:57.768160+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-28T04:35:28.002321+00:00",
-    "updated_at": "2026-12-28T04:48:33.609398+00:00",
+    "updated_at": "2026-12-28T04:57:21.621669+00:00",
     "slot_reason": "test"
   },
   {
@@ -3167,7 +3174,7 @@
     "mode": "short",
     "route": "vidiq",
     "status": "pending",
-    "publish_at": "2026-12-29T09:00:00+05:00",
+    "publish_at": "2026-12-29T10:00:00+05:00",
     "tries": 0,
     "url": "",
     "error": "",
@@ -3180,7 +3187,7 @@
     "approved_at": "2026-12-28T04:34:57.768160+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-28T04:35:28.002392+00:00",
-    "updated_at": "2026-12-28T04:48:33.609446+00:00",
+    "updated_at": "2026-12-28T04:57:21.621730+00:00",
     "slot_reason": "every slot"
   },
   {
@@ -3190,7 +3197,7 @@
     "mode": "short",
     "route": "vidiq",
     "status": "pending",
-    "publish_at": "2026-12-28T22:45:00+05:00",
+    "publish_at": "2026-12-29T09:00:00+05:00",
     "tries": 0,
     "url": "",
     "error": "",
@@ -3203,7 +3210,8 @@
     "approved_at": "2026-12-28T04:34:57.768160+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-28T04:35:28.002427+00:00",
-    "updated_at": "2026-12-28T04:35:28.002428+00:00"
+    "updated_at": "2026-12-28T04:57:21.621790+00:00",
+    "slot_reason": "every slot"
   },
   {
     "key": "doc2-20261227-hidden-world-e326a727-short-02|facebook",
