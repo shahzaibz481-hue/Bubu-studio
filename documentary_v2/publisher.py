@@ -34,9 +34,9 @@ GO_LIVE = "2026-12-25T17:29:00+00:00"   # the owner asked for publishing at this
 PLATFORMS = {"main": ("youtube", "facebook"), "short": ("youtube", "tiktok", "instagram", "facebook"), "clip": ("tiktok", "instagram")}
 # The owner left the times to the studio (28 Dec 2026). The start values follow Buffer's 2026 study: evenings from 6 to 11 PM first, then
 # late mornings and midday, nothing in the night. On YouTube, 58 of the 60 films that lifted
-# Hindi and Urdu documentary channels in December 2026 (rivals.json) went up before 9 PM, so ours start at 4, 6 and 8 PM. They stand two hours or more apart where the day allows it, and real views reorder them.
-SLOTS = {"youtube": ("16:00", "17:00", "18:00", "18:45", "19:30", "20:00", "20:30", "21:30"), "facebook": ("09:00", "12:30", "17:30", "19:30", "21:30"), "tiktok": ("08:00", "10:00", "13:00", "15:30", "17:30", "19:30", "21:30", "23:30"), "instagram": ("09:00", "12:00", "14:00", "16:00", "18:00", "20:00", "22:00", "23:45")}
-MAIN_TIMES = ("16:00", "18:00", "20:00")                           # YouTube's documentaries; its other times are for Shorts
+# Hindi and Urdu documentary channels in December 2026 (rivals.json) went up before 9 PM, so ours start between 6 and 8 PM, after the day's upload at 5:20 PM. They stand two hours or more apart where the day allows it, and real views reorder them.
+SLOTS = {"youtube": ("18:00", "18:30", "19:00", "19:30", "20:00", "20:30", "21:00", "21:30"), "facebook": ("09:00", "12:30", "17:30", "19:30", "21:30"), "tiktok": ("08:00", "10:00", "13:00", "15:30", "17:30", "19:30", "21:30", "23:30"), "instagram": ("09:00", "12:00", "14:00", "16:00", "18:00", "20:00", "22:00", "23:45")}
+MAIN_TIMES = ("18:00", "19:00", "20:00")                           # YouTube's documentaries; its other times are for Shorts
 A_DAY = {("youtube", "main"): 1, ("youtube", "short"): 2, ("facebook", "main"): 1, ("facebook", "short"): 2}          # 7 films and 14 Shorts a week (owner, 28 Dec 2026)
 OPEN, CLOSED, MAX_TRIES = {"pending", "paused"}, {"withdrawn", "failed"}, 3   # "paused": the owner switched posting off
 
