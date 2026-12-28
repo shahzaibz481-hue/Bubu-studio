@@ -5,7 +5,7 @@ GitHub itself authenticates the person who opened the issue or made the commit; 
 passes that login and only the repository owner is accepted. An approval lets the separate
 posting workflow post the video; this module holds no credentials and posts nothing itself.
 The dashboard assistant files its commands the same way ({"command": ...}): next topic, topics to avoid,
-posting or production on and off, an early start, and which posts the
+posting (everywhere or on one platform) or production on and off, an early start, and which posts the
 owner has made with ChatGPT.
 """
 from __future__ import annotations
@@ -27,19 +27,22 @@ ACTIONS = {"approve", "reject", "revision"}
 COMMANDS = {"topic", "avoid", "posting", "production", "start", "posted"}
 DAYS = ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")
 SETTINGS = "studio_settings.json"
+PLATFORMS = ("youtube", "tiktok", "instagram", "facebook")
 SITES = {"youtube": r"https://((www|m)\.)?(youtube\.com|youtu\.be)/[\w./?=&%-]+$", "tiktok": r"https://((www|vm|vt)\.)?tiktok\.com/[\w./?=&%@-]+$", "instagram": r"https://(www\.)?instagram\.com/[\w./?=&%-]+$"}
 PID = re.compile(r"^[A-Za-z0-9._-]{3,120}$")
 
 
 def settings(data: Path) -> dict[str, Any]:
     f = data / SETTINGS
-    return {"posting": True, "production": True, **(json.loads(f.read_text(encoding="utf-8")) if f.exists() else {})}
+    return {"posting": True, "production": True, "off": [], **(json.loads(f.read_text(encoding="utf-8")) if f.exists() else {})}
 
 
 def run_command(data: Path, d: dict[str, Any]) -> None:
     planner = WeeklyPlanner(data / "weekly_schedule.json"); c = d["command"]
     if c == "topic": planner.update_day(d["day"], manual_topic=d["topic"], status="locked" if d["topic"] else "ai_research")
     elif c == "avoid": planner.add_avoid_topic(d["topic"])
+    elif c == "posting" and d.get("platform"):      # one platform's agent rests, the others go on
+        now = settings(data); off = set(now["off"]) - {d["platform"]} | (set() if d["on"] else {d["platform"]}); atomic_write_json(data / SETTINGS, {**now, "off": sorted(off)})
     elif c in ("posting", "production"): atomic_write_json(data / SETTINGS, {**settings(data), c: d["on"]})
     elif c == "posted":
         from documentary_v2.publisher import posted_by_owner
@@ -60,6 +63,9 @@ def parse(path: Path) -> dict[str, Any]:
         if d["command"] in ("posting", "production"):
             if not isinstance(d.get("on"), bool): raise ValueError("on must be true or false")
             out["on"] = d["on"]
+            if d["command"] == "posting" and d.get("platform") is not None:
+                if d["platform"] not in PLATFORMS: raise ValueError("unknown platform")
+                out["platform"] = d["platform"]
         if d["command"] == "posted":
             urls = d.get("urls"); video = str(d.get("video", ""))
             if not PID.match(video) or not isinstance(urls, dict) or not urls or not set(urls) <= set(SITES): raise ValueError("not a valid posting note")

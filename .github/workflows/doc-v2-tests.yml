@@ -37,4 +37,5 @@ jobs:
         run: |
           ln -s /tmp/pw/node_modules node_modules
           node tests/chatbot.test.cjs
+          node tests/team.test.cjs
           BROWSER_CHANNEL=chrome node tests/dashboard.test.cjs

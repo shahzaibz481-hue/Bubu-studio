@@ -88,21 +88,21 @@ def text_for(item: dict[str, Any], platform: str) -> dict[str, Any]:
 
 def plan(data: Path, owner: str, now: datetime, routes: dict[str, str]) -> list[dict[str, Any]]:
     """Add one row per approved video and platform; withdraw waiting rows whose video is no longer approved."""
-    rows, items = load(data / LOG, []), {i["production_id"]: i for i in load(data / "review_queue.json", [])}; have = {r["key"] for r in rows}; wait = "pending" if settings(data)["posting"] else "paused"; seen = load(data / "performance.json", []); slot = lambda r: next_slot(r["platform"], rows, now, seen, r["mode"])[0]
+    rows, items = load(data / LOG, []), {i["production_id"]: i for i in load(data / "review_queue.json", [])}; have = {r["key"] for r in rows}; rule = settings(data); hold = lambda p: "pending" if rule["posting"] and p not in rule["off"] else "paused"; seen = load(data / "performance.json", []); slot = lambda r: next_slot(r["platform"], rows, now, seen, r["mode"])[0]
     for r in rows:
-        if r["status"] == "failed" and r["error"] == "daily limit": r.update(status=wait, publish_at=slot(r), updated_at=utc_now_iso())   # nothing was uploaded; YouTube's free uploads start again at 13:00 Pakistan time
+        if r["status"] == "failed" and r["error"] == "daily limit": r.update(status=hold(r["platform"]), publish_at=slot(r), updated_at=utc_now_iso())   # nothing was uploaded; YouTube's free uploads start again at 13:00 Pakistan time
         why = may_publish(items.get(r["production_id"], {}), owner)
-        if r["status"] in OPEN and r["status"] != wait:
+        if r["status"] in OPEN and r["status"] != hold(r["platform"]):
             if r["status"] == "paused": r["publish_at"] = slot(r)
-            r.update(status=wait, updated_at=utc_now_iso())
+            r.update(status=hold(r["platform"]), updated_at=utc_now_iso())
         if r["status"] in OPEN and why: r.update(status="withdrawn", error=why, updated_at=utc_now_iso())
-        elif r["status"] == "withdrawn" and not why: r.update(**text_for(items[r["production_id"]], r["platform"]), url="", tries=0, finished=False, audience_checked=False, seen_public=False, video_url=file_for(items[r["production_id"]], r["platform"]), approved_at=items[r["production_id"]]["approved_at"], status=wait, error="", updated_at=utc_now_iso(), publish_at=slot(r))
+        elif r["status"] == "withdrawn" and not why: r.update(**text_for(items[r["production_id"]], r["platform"]), url="", tries=0, finished=False, audience_checked=False, seen_public=False, video_url=file_for(items[r["production_id"]], r["platform"]), approved_at=items[r["production_id"]]["approved_at"], status=hold(r["platform"]), error="", updated_at=utc_now_iso(), publish_at=slot(r))
     for pid, item in items.items():
         if may_publish(item, owner): continue
         for p in PLATFORMS[item["mode"]]:
             if (key := f"{pid}|{p}") in have: continue
             at, why = next_slot(p, rows, now, seen, item["mode"])
-            rows.append({"key": key, "production_id": pid, "platform": p, "mode": item["mode"], "route": routes[p], "status": wait, "publish_at": at, "slot_reason": why, "tries": 0, "url": "", "error": "", "video_url": file_for(item, p), "thumbnail_url": item.get("thumbnail_url", ""), "duration_seconds": item["duration_seconds"], **text_for(item, p), "approved_at": item["approved_at"], "approved_by": item["approved_by"], "created_at": utc_now_iso(), "updated_at": utc_now_iso()})
+            rows.append({"key": key, "production_id": pid, "platform": p, "mode": item["mode"], "route": routes[p], "status": hold(p), "publish_at": at, "slot_reason": why, "tries": 0, "url": "", "error": "", "video_url": file_for(item, p), "thumbnail_url": item.get("thumbnail_url", ""), "duration_seconds": item["duration_seconds"], **text_for(item, p), "approved_at": item["approved_at"], "approved_by": item["approved_by"], "created_at": utc_now_iso(), "updated_at": utc_now_iso()})
     for r in rows:
         if r["platform"] == "youtube" and r["status"] in OPEN: r["text"] = with_channel(r["text"])
     for r in rows:   # a waiting Short sends its viewers to the full film once that has an address

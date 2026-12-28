@@ -62,6 +62,11 @@ class Posting(unittest.TestCase):
         self.m.reject("doc-a", "owner"); self.assertEqual(self.plan()["doc-a|facebook"]["status"], "withdrawn"); self.change("doc-a", status="ready_for_review"); self.m.approve("doc-a", "owner"); self.assertEqual(self.plan()["doc-a|facebook"]["status"], "paused")
         sw(True); self.assertEqual({r["status"] for r in self.plan().values()}, {"pending"})
 
+    def test_one_platform_rests_and_the_others_go_on(self):
+        self.m.approve("doc-a", "owner"); self.plan(); f = self.d / "studio_settings.json"; f.write_text(json.dumps({"off": ["facebook"]})); rows = self.plan()
+        self.assertEqual({r["platform"]: r["status"] for r in rows.values()}["facebook"], "paused"); self.assertEqual({r["status"] for r in rows.values() if r["platform"] != "facebook"}, {"pending"}); self.assertIsNone(P.claim(self.d, "doc-a|facebook", "owner"))
+        f.write_text("{}"); self.assertEqual({r["status"] for r in self.plan().values()}, {"pending"})
+
     def test_a_post_made_with_chatgpt_is_never_posted_again(self):
         self.m.approve("doc-a", "owner"); self.plan(); P.posted_by_owner(self.d, "doc-a", {"youtube": "https://youtu.be/abcdefghijk"}); rows = self.plan()
         self.assertEqual((rows["doc-a|youtube"]["status"], rows["doc-a|youtube"]["url"]), ("published", "https://youtu.be/abcdefghijk")); self.assertIsNone(P.claim(self.d, "doc-a|youtube", "owner"))

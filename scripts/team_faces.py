@@ -1,4 +1,4 @@
-"""Draws the six workers of the Team page in Blender: `python scripts/team_faces.py OUT [name ...]`.
+"""Draws the nine workers of the Team page in Blender: `python scripts/team_faces.py OUT [name ...]`.
 
 Every worker is one picture with the mouth shut and one with it open; the page swaps them while the worker speaks.
 """
@@ -9,7 +9,7 @@ from pathlib import Path
 import bpy
 
 SIZE, SAMPLES = 384, 40
-COLOURS = {"sheru": "F2A33A", "meenu": "F3E6D3", "rangeela": "2FB36B", "dakiya": "8FA6C4", "professor": "9A6A45", "rani": "E8682F"}
+COLOURS = {"mahesh": "8C9BB5", "pintu": "8A5A36", "gulabo": "F29CB8", "sheru": "F2A33A", "meenu": "F3E6D3", "rangeela": "2FB36B", "dakiya": "8FA6C4", "professor": "9A6A45", "rani": "E8682F"}
 _made = {}
 
 
@@ -112,6 +112,34 @@ def rani(o):      # fox, brand deals: a crown and pearls
     ring((0, 0, .84), .34, .055, "FFD23F", (0, 0, 0), .2)
     for k in range(7): a = k / 7 * math.tau - math.pi / 2; cone((.34 * math.cos(a), .34 * math.sin(a), 1.0), .09, .3, "FFD23F", top=.02); ball((.34 * math.cos(a), .34 * math.sin(a), 1.17), .045, "E0245E", rough=.15)
     for k in range(-6, 7): a = k / 6 * 1.15 - math.pi / 2; ball((.66 * math.cos(a), .6 * math.sin(a) - .06, -.98 - .12 * math.cos(k / 6 * 1.2)), .065, "FFFDF6", rough=.12)
+
+
+def mahesh(o):      # elephant, the manager: suit, tie and glasses
+    c = COLOURS["mahesh"]; body("1F2A44"); ball((0, -.36, -1.42), (.34, .42, .6), "FFFFFF"); ball((0, 0, 0), (.92, .88, .95), c)
+    cone((0, -.80, -1.12), .13, .2, "D7263D", (math.pi, 0, 0), .07); cone((0, -.84, -1.45), .16, .55, "D7263D", top=.07)
+    for s in (-1, 1):
+        ball((s * 1.12, .16, .12), (.52, .14, .66), c, (0, -s * .15, 0)); ball((s * 1.12, .04, .1), (.37, .1, .49), "E7B3B8", (0, -s * .15, 0)); block((s * .36, -.66, -1.2), (.22, .1, .62), "2B3A5E", (.2, 0, s * .5)); cone((s * .3, -.98, -.52), .075, .34, "FFFBEF", (math.pi * .72, 0, s * .25), .02)
+        ring((s * .37, -1.0, .2), .25, .035, "FFD23F", rough=.2)
+    block((0, -1.0, .22), (.16, .04, .04), "FFD23F")
+    for k in range(13): t = k / 12; ball((.16 * math.sin(t * 2.6) * t, -.98 - .16 * math.sin(t * 2.4), -.06 - .62 * t), .185 - .075 * t, c)
+    eyes(.37, .2, .16, -.83, "2A1B12")
+    if o: ball((-.27, -.86, -.5), (.14, .1, .13), "4A1218"); ball((-.27, -.93, -.55), (.08, .05, .05), "E8636B")
+    else: ball((-.26, -.88, -.46), (.13, .06, .03), "4A1218")
+    ball((0, -.12, .93), (.26, .2, .09), "5B6A86")
+
+
+def pintu(o):      # monkey, TikTok: a cap worn backwards and headphones
+    c = COLOURS["pintu"]; body("17B8BE", "FF3B6B"); ball((0, 0, 0), (.94, .88, .93), c); ball((0, -.46, -.32), (.62, .52, .44), "F3CFA2")
+    for s in (-1, 1): ball((s * .3, -.52, .16), (.36, .4, .36), "F3CFA2"); ball((s * 1.0, .06, .0), (.26, .14, .32), "F3CFA2"); ball((s * 1.1, -.02, .05), (.17, .28, .32), "FFD23F", rough=.3); ring((s * 1.24, -.02, .05), .16, .04, "23262F", (0, math.pi / 2, 0)); ball((s * .07, -.98, -.17), (.035, .03, .03), "4A2A18")
+    ball((0, .06, .52), (.88, .84, .48), "23262F"); ring((0, 0, .1), 1.1, .06, "FFD23F", (math.pi / 2, 0, 0), .3); ball((0, -.74, .62), (.42, .2, .1), "FF3B6B", (.5, 0, 0)); eyes(.31, .17, .17, -.87, "3A2010"); mouth(o, y=-.98, z=-.4, w=.21)
+
+
+def gulabo(o):      # rabbit, Instagram: a flower and a camera
+    c = COLOURS["gulabo"]; body("6C4BD8"); ball((0, .02, -.08), (.95, .88, .86), c)
+    for s in (-1, 1): ball((s * .36, .1, .98), (.2, .13, .52), c, (0, s * .2, 0)); ball((s * .36, .0, .98), (.11, .08, .4), "FFDCE6", (0, s * .2, 0)); ball((s * .13, -.86, -.26), (.19, .14, .15), "FFFFFF"); ball((s * .6, -.68, -.2), (.15, .08, .1), "FF7FA3")
+    ball((0, -1.0, -.14), (.08, .06, .055), "D8436B", rough=.3); eyes(.35, .1, .185, -.80, "6A2A7A"); mouth(o, y=-.96, z=-.37, w=.13)
+    for k in range(5): a = k / 5 * math.tau; ball((.6 + .13 * math.cos(a), -.42, .62 + .13 * math.sin(a)), (.1, .06, .1), "FFD23F")
+    ball((.6, -.48, .62), (.075, .06, .075), "FF7A3D"); block((0, -.92, -1.12), (.72, .24, .46), "2A2D38"); block((.2, -.92, -.86), (.2, .16, .1), "2A2D38"); ring((0, -1.07, -1.13), .17, .04, "D9DEE8", rough=.2); ball((0, -1.06, -1.13), (.15, .07, .15), "3E7BE0", rough=.08); ball((-.26, -1.05, -.99), (.05, .03, .04), "FF5A5A", rough=.2)
 
 
 def light(at, size, watts, tint):
