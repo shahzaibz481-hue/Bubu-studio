@@ -1,32 +1,32 @@
 {
-  "checked_at": "2026-12-28T06:26:16.845473+00:00",
+  "checked_at": "2026-12-28T06:27:49.039746+00:00",
   "sources": {
     "YouTube Analytics": {
       "state": "ok",
-      "at": "2026-12-28T06:26:12.665180+00:00"
+      "at": "2026-12-28T06:27:46.079194+00:00"
     },
     "YouTube impressions": {
       "state": "unavailable",
       "reason": "YouTube needs one more permission from the owner for this (YouTube Analytics reports)",
-      "at": "2026-12-28T06:26:13.004107+00:00"
+      "at": "2026-12-28T06:27:46.438520+00:00"
     },
     "Facebook": {
       "state": "partly",
       "reason": "Likes and comments arrive. Views do not: The Facebook Page key may not read views yet (permission read_insights)",
-      "at": "2026-12-28T06:26:16.109658+00:00"
+      "at": "2026-12-28T06:27:48.956914+00:00"
     },
     "Instagram": {
       "state": "unavailable",
       "reason": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
-      "at": "2026-12-28T06:26:16.844274+00:00"
+      "at": "2026-12-28T06:27:49.039195+00:00"
     },
     "TikTok": {
       "state": "ok",
-      "at": "2026-12-28T06:26:04.355927+00:00"
+      "at": "2026-12-28T06:27:38.777097+00:00"
     },
     "YouTube audience": {
       "state": "ok",
-      "at": "2026-12-28T06:26:17.502448+00:00"
+      "at": "2026-12-28T06:27:49.674877+00:00"
     }
   },
   "totals": {
@@ -307,7 +307,7 @@
       "title": "The Sound Heard 4,800 km Away",
       "url": "https://www.tiktok.com/@bubutoonss/video/7724015466250833159",
       "published_at": "2026-12-27T21:04:52+05:00",
-      "age_hours": 14.3,
+      "age_hours": 14.4,
       "duration_seconds": 37.17,
       "topic": "Hidden World & Geography",
       "part": null,
@@ -745,7 +745,7 @@
       "title": "Krakatoa: The Loudest Sound in History",
       "url": "https://facebook.com/1522143479860387",
       "published_at": "2026-12-27T15:34:33+05:00",
-      "age_hours": 19.8,
+      "age_hours": 19.9,
       "duration_seconds": 231.75,
       "topic": "Hidden World & Geography",
       "part": null,
@@ -991,7 +991,7 @@
       "title": "The Company That Could Declare War",
       "url": "https://www.tiktok.com/@bubutoonss/video/7723860761847549205",
       "published_at": "2026-12-27T11:04:32+05:00",
-      "age_hours": 24.3,
+      "age_hours": 24.4,
       "duration_seconds": 34.17,
       "topic": "Business & Billionaires",
       "part": null,
