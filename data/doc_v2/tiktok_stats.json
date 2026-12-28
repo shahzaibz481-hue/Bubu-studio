@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-28T08:39:38.780230+00:00",
+  "checked_at": "2026-12-28T09:17:13.496520+00:00",
   "followers": 162,
   "videos": {
     "7723504379327761684": {
@@ -139,7 +139,7 @@
       "by_age": {
         "12": 8
       },
-      "views": 8,
+      "views": 10,
       "likes": 0,
       "comments": 0,
       "shares": 0
@@ -169,7 +169,7 @@
       "by_age": {
         "12": 8
       },
-      "views": 9,
+      "views": 10,
       "likes": 1,
       "comments": 0,
       "shares": 0
@@ -182,7 +182,7 @@
     },
     "2026-12-28": {
       "followers": 162,
-      "views_total": 706
+      "views_total": 709
     }
   }
 }
