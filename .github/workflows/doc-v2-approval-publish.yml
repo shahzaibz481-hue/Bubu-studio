@@ -20,6 +20,19 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install -q requests google-api-python-client google-auth
+      - env:          # once, 28 December 2026: is the page's older key ended, and is the page number right? Prints no key
+          SAVED_PAGE: ${{ secrets.FB_PAGE_ID }}
+          NEW: ${{ secrets.FB_PAGE_TOKEN }}
+        run: |
+          python - <<'E'
+          import os, re, requests
+          old = re.search(r"EAA\w{60,}", requests.get("https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/975a8a1/docs/facebook.json", timeout=30).text)
+          print("::add-mask::" + old[0]) if old else None
+          ask = lambda k: requests.get("https://graph.facebook.com/v21.0/1277090715692566", params={"fields": "id", "access_token": k}, timeout=30).json()
+          print("page number right:", os.environ["SAVED_PAGE"].strip() == "1277090715692566"); print("key replaced:", bool(old) and old[0] != os.environ["NEW"].strip())
+          for name, k in (("earlier", old[0] if old else ""), ("present", os.environ["NEW"].strip())):
+              a = ask(k); e = a.get("error") or {}; print(name, "answers" if a.get("id") else f"ended ({e.get('code')}/{e.get('error_subcode')})")
+          E
       - env:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
