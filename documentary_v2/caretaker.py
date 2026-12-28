@@ -55,6 +55,8 @@ def look(data: Path, now: datetime, busy: dict[str, int]) -> dict[str, Any]:
         n = sum(r["platform"] == p for r in late); tell.append(f"{p.title()} par {n} approved video{'s' if n > 1 else ''} post nahi hui. Dashboard par video khol kar \"Post with ChatGPT\" dabayen, ya khud post kar ke \"Mark as posted\" dabayen.")
     bad = [r for r in load(data, "publish_log.json") if r["status"] in ("failed", "check") and at(r["updated_at"]) > now - timedelta(days=7)]
     for r in bad[:6]: tell.append(f"{r['platform'].title()} par \"{r['title']}\" post nahi ho saki: {r['error'] or 'wajah maloom nahi'}")
+    until = (P.load(data / "accounts.json", {}).get("facebook") or {}).get("data_until")
+    if until and at(until) < now + timedelta(days=14): tell.append(f"Facebook apne numbers {at(until):%d-%m-%Y} ke baad nahi dega. Facebook page ki key dobara banani hai: GitHub mein FACEBOOK_KEY_URDU.md mein tareeqa likha hai.")
     return {"start": start, "tell": tell, "scripts_ready": ready, "topics_left": sum(topics.values()), "lowest_category": min(topics.values()) if topics else 0}
 
 

@@ -214,6 +214,10 @@ class Again(Folder):
 
 class Caretaker(Folder):
     def look(self, busy=None, now=NOW): return C.look(self.d, now, busy or {})
+
+    def test_the_owner_hears_two_weeks_before_facebook_stops_its_numbers(self):
+        for days, told in ((40, False), (10, True)):
+            (self.d / "accounts.json").write_text(json.dumps({"facebook": {"data_until": (NOW + timedelta(days=days)).isoformat()}})); self.assertEqual(any("FACEBOOK_KEY_URDU" in t for t in self.look()["tell"]), told)
     def test_restarts_what_stopped_and_nothing_twice(self):
         self.put("production_status.json", [{"production_id": "p", "status": "running", "started_at": "2026-12-27T13:00:00+00:00"}]); self.assertIn((C.PIPELINE, {}), self.look()["start"]); self.assertEqual([w for w, _ in self.look({C.PIPELINE: 1})["start"]], [C.WRITER]); self.assertEqual(self.look({C.PIPELINE: 1, C.WRITER: 1})["start"], [])
         self.put("production_status.json", [{"production_id": "p", "status": "completed", "started_at": "2026-12-27T13:00:00+00:00"}]); self.assertIn((C.PIPELINE, {"scheduled": "true"}), self.look()["start"]); self.assertNotIn(C.PIPELINE, [w for w, _ in self.look(now=NOW.replace(hour=8))["start"]])

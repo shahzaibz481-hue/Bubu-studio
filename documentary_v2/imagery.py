@@ -20,7 +20,7 @@ from documentary_v2 import research
 SITES = {"wiki": "https://en.wikipedia.org/w/api.php?", "commons": "https://commons.wikimedia.org/w/api.php?"}
 FREE = re.compile(r"^(public domain|pd\b|cc0|cc[- ]by[- ][\d.]+|cc[- ]by$|no restrictions|attribution$)", re.I)
 NOT_A_PICTURE = re.compile(r"\b(maps?|mapa|karte|carte|locat(?:ion|or)|flags?|logos?|icons?|coats? of arms|seals?|emblem|symbol|diagram|chart|graph|plot|signature|autograph|stamps?|banknote|qr|screenshot|portal|wiki\w*|commons|question book|crystal|padlock|stub|sheet music|title page|book cover|spectrum|seismogram|timeline|schema\w*|cross[- ]section|text page|manuscript page|djvu|pdf|blank|topograph\w*|comparison|collage|montage|infographic|cutaway|bathymet\w*|territor\w*|border|kashmir|siachen|ladakh|jammu|srinagar|gilgit|aksai|census|enumeration district|sheet no|insolation|\d*curves?|evolution of|wallpapers?)\b", re.I)
-OTHER_KIND = re.compile(r"\b(nudibranch\w*|species|genus|slugs?|beetles?|moths?|butterfl\w+|insects?|fungi|herbarium|holotype|inaturalist|asteroid belt|album|football\w*|cosplay|locomotives?|video game)\b", re.I)      # things that only share the name
+OTHER_KIND = re.compile(r"\b(nudibranch\w*|enumeration district|census|species|genus|slugs?|beetles?|moths?|butterfl\w+|insects?|fungi|herbarium|holotype|inaturalist|asteroid belt|album|football\w*|cosplay|locomotives?|video game)\b", re.I)      # things that only share the name
 NOT_FOR_US = re.compile(r"\b(nudes?|naked|nudity|erotic\w*|breasts?|corpses?|cadavers?|dead bod\w+|bodies|beheading|decapitat\w+|execution|hanged|hanging of|massacre|mutilat\w+|torture\w*|gore|swastika|nazi|hitler|muhammad|mohammed|prophets?|dancing girl|alcohol|beer|wine|goddess|gods?|deity|deities|lingam|linga|lajja|yoni|shiva)\b", re.I)
 COMMON = set("about above after again against almost along already also although always among another around because been before began being below between both came century could down during each early even every first from great have here himself into itself just know known large last later like little long made make many more most much must near never next north nothing only other over part people place same several should since small some south still such than that their them then there these they thing this those three through time today under until upon very water were west what when where which while whole will with within without world would year years your east file image picture photo photograph view wikipedia commons called found left right seen shows showing people's".split())
 
@@ -47,6 +47,19 @@ def unwiki(t: str) -> str:
 
 def stems(t: str) -> set[str]:
     return {w[:6] for w in re.findall(r"[a-z]{4,}", t.lower()) if w not in COMMON}
+
+
+# Words that say what kind of story it is, not what it is about. "Unsolved mystery" once brought a telescope in Chile and the ground of Mars into the lists of two films.
+GENRE = re.compile(r"\b(myster\w*|unsolved|true|crime|case|cases|history|historic\w*|story|stories|lost|ancient|secret|hidden|missing|vanished|money|disaster|survival|documentary|facts?|explained|world|biggest|greatest|famous|science|space|discovery|discoveries|adventure|exploration)\b", re.I)
+GIVEN = stems("mary john james william george david robert thomas charles henry peter paul anna elizabeth sarah michael richard joseph")
+
+
+def key_of(subject: str) -> set[str]: whole = stems(subject); return (whole - GIVEN) or whole          # "Mary" alone does not make it the Mary Celeste
+
+
+def belongs(q: str, said: set[str], key: set[str]) -> bool:
+    """Does a picture found with one of the film's other search words belong to the film? A name or a year is enough; words for a kind of story need the subject itself."""
+    named = bool(re.search(r"\b[A-Z][a-z]{3,}|\b1\d{3}\b", q)) and not GENRE.search(q); return bool(stems(q)) and stems(q) <= said and (bool(key & said) or named and len(stems(q)) > 1)
 
 
 def named_after(subject: str, title: str) -> bool:
@@ -105,7 +118,7 @@ INFO = {"prop": "imageinfo", "iiprop": "url|size|mime|extmetadata", "iiurlwidth"
 
 def search(subject: str, pages: list[str], told: list[str], also: tuple[str, ...] = (), want: int = 60) -> list[dict[str, Any]]:
     """Candidates, the closest to the subject first. `told` is what each chapter says, `also` other words to search for."""
-    found: dict[str, dict[str, Any]] = {}; notes: dict[str, str] = {}; rank: dict[str, float] = {}; whole = " ".join(told); key = stems(subject)
+    found: dict[str, dict[str, Any]] = {}; notes: dict[str, str] = {}; rank: dict[str, float] = {}; whole = " ".join(told); key = key_of(subject)
     def take(rows: list[dict[str, Any]], base: float) -> None:
         for r in rows:
             if (p := usable(r)) and p["title"] not in found and not named_after(subject, p["title"]): p["about"] = f"{notes.get(p['title'], '')} {p['about']}"; p["rank"] = rank.get(p["title"], base); found[p["title"]] = p
@@ -129,7 +142,7 @@ def search(subject: str, pages: list[str], told: list[str], also: tuple[str, ...
         if sum(not SPARING[0][0].search(p["kind"]) for p in found.values()) >= want: break
         try: rows = _ask("commons", generator="search", gsrsearch=f"{q} filetype:bitmap", gsrnamespace=6, gsrlimit=50, **INFO)["query"]["pages"]
         except (OSError, ValueError, KeyError): continue
-        take([r for r in sorted(rows, key=lambda r: r.get("index", 99)) if key & (said := stems(json.dumps(r.get("title", "")) + plain(str((r.get("imageinfo") or [{}])[0].get("extmetadata", {}).get("ImageDescription", {}).get("value", "")))[:300])) or (q not in own and len(stems(q)) > 1 and stems(q) <= said)], 1.5 if q in own else 1.2)
+        take([r for r in sorted(rows, key=lambda r: r.get("index", 99)) if key & (said := stems(json.dumps(r.get("title", "")) + plain(str((r.get("imageinfo") or [{}])[0].get("extmetadata", {}).get("ImageDescription", {}).get("value", "")))[:300])) or (q not in own and belongs(q, said, key))], 1.5 if q in own else 1.2)
     value = lambda p: p["rank"] + .35 * min(4, len(stems(p["about"]) & stems(whole))) + .4 * (p["w"] >= p["h"]) + .8 * p["old"] - 1.2 * bool(SPARING[0][0].search(p["kind"]))
     return sorted(found.values(), key=value, reverse=True)[:want]
 
@@ -149,13 +162,13 @@ def museum_picture(row: dict[str, Any]) -> dict[str, Any] | None:
 
 def museums(subject: str, also: tuple[str, ...] = ()) -> list[dict[str, Any]]:
     """The second place to look when Wikipedia and Wikimedia have too little or do not answer: museums and NASA, found through Openverse (free, no key)."""
-    found: dict[str, dict[str, Any]] = {}
+    found: dict[str, dict[str, Any]] = {}; key = key_of(subject)
     for q in dict.fromkeys([subject, *also]):
         try: rows = json.loads(research.fetch(OPENVERSE + urllib.parse.urlencode({"q": q, "license": "cc0,pdm,by", "page_size": 20})))["results"]
         except (OSError, ValueError, KeyError) as exc: print(f"[look] museums: {type(exc).__name__}"); continue
         for r in rows:
             p = museum_picture(r)
-            if p and p["title"] not in found and stems(q) <= stems(p["about"]) and not named_after(subject, p["title"]): found[p["title"]] = p
+            if p and p["title"] not in found and belongs(q, stems(p["about"]), key) and not named_after(subject, p["title"]): found[p["title"]] = p
         time.sleep(1)
     return list(found.values())
 

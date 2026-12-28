@@ -45,7 +45,7 @@ class Collecting(unittest.TestCase):
     def test_facebook_without_permission_gives_the_reason(self):
         self.assertEqual(G.facebook_followers(lambda **p: {"followers_count": 12}), 12); self.assertIsNone(G.facebook_followers(lambda **p: {"error": {"message": "x"}}))
         r = {"platform": "facebook", "url": "https://facebook.com/77"}; got, why = G.facebook_videos([r], lambda path, **p: {"error": {"message": "(#200) read_insights"}} if "insights" in path else {"likes": {"summary": {"total_count": 3}}, "comments": {"summary": {"total_count": 0}}}); self.assertEqual(got, {"77": {"likes": 3, "comments": 0}}); self.assertIn("read_insights", why)
-        got, why = G.facebook_videos([r], lambda path, **p: {"data": [{"name": "fb_reels_total_plays", "values": [{"value": 90}]}, {"name": "post_video_view_time", "values": [{"value": 120000}]}]} if "insights" in path else {}); self.assertEqual((got["77"]["views"], got["77"]["watch_minutes"], why), (90, 2.0, ""))
+        got, why = G.facebook_videos([r], lambda path, **p: {"data": [{"name": "fb_reels_total_plays", "values": [{"value": 90}]}, {"name": "post_video_view_time", "values": [{"value": 120000}]}, {"name": "post_video_retention_graph", "values": [{"value": {"0": 1, "3": .25}}]}]} if "insights" in path else {}); self.assertEqual((got["77"]["views"], got["77"]["watch_minutes"], got["77"]["keep_3s"], why), (90, 2.0, 25.0, ""))
 
     def test_a_missing_number_has_a_reason_and_is_never_0(self):
         r = row(1, "instagram"); G.fill([r], {}, {"instagram": {"*": "not connected"}}); self.assertEqual(r["numbers"], {}); self.assertEqual(set(r["missing"]), set(G.METRICS["instagram"])); self.assertEqual(r["missing"]["views"], "not connected"); self.assertIsNone(G.summary([r])["instagram"]["views"])

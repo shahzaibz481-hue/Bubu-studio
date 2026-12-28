@@ -28,7 +28,7 @@ REPORT = "channel_reach_basic_a1"         # YouTube's bulk report with impressio
 VIDEO = "views,engagedViews,estimatedMinutesWatched,averageViewDuration,averageViewPercentage,likes,comments,shares,subscribersGained,subscribersLost"
 NAMES = {"views": "views", "engagedViews": "engaged_views", "estimatedMinutesWatched": "watch_minutes", "averageViewDuration": "avg_seconds", "averageViewPercentage": "avg_percent", "likes": "likes", "comments": "comments", "shares": "shares", "subscribersGained": "subs_gained", "subscribersLost": "subs_lost"}
 METRICS = {"youtube": ("views", "impressions", "ctr", "avg_seconds", "avg_percent", "keep_3s", "keep_30s", "watch_minutes", "likes", "comments", "shares", "subs_gained", "subs_lost"),
-           "tiktok": ("views", "likes", "comments", "shares", "avg_seconds"), "instagram": ("views", "reach", "likes", "comments", "shares", "saves", "avg_seconds"), "facebook": ("views", "reach", "watch_minutes", "avg_seconds", "likes", "comments", "shares")}
+           "tiktok": ("views", "likes", "comments", "shares", "avg_seconds"), "instagram": ("views", "reach", "likes", "comments", "shares", "saves", "avg_seconds"), "facebook": ("views", "reach", "watch_minutes", "avg_seconds", "keep_3s", "likes", "comments", "shares")}
 WAITING = "YouTube gives this two to three days after posting"
 
 
@@ -135,10 +135,11 @@ def facebook_videos(rows: list[dict[str, Any]], ask: Callable[..., dict[str, Any
         got = out[v] = {k: a[k]["summary"].get("total_count") for k in ("likes", "comments") if (a.get(k) or {}).get("summary")}
         b = ask(f"{v}/video_insights")          # without a list Facebook gives every number it has; one retired name in a list would spoil them all
         seen = {m["name"]: (m.get("values") or [{}])[0].get("value") for m in b.get("data") or []}; num = lambda *names: next((seen[k] for k in names if isinstance(seen.get(k), (int, float))), None)
-        if not out.get("told") and seen: print("[growth] Facebook gives:", ", ".join(sorted(seen)), "| who stays:", str(seen.get("post_video_retention_graph"))[:900]); out["told"] = {}
+        if not out.get("told") and seen: print("[growth] Facebook gives:", ", ".join(sorted(seen))); out["told"] = {}
         if not seen: told = str((b.get("error") or {}).get("message") or "an empty list"); why or print("[growth] Facebook answered:", told[:300]); why = why or clean(told if "error" in b else "read_insights"); continue
         whole, each = num("post_video_view_time", "total_video_view_total_time"), num("post_video_avg_time_watched", "total_video_avg_time_watched")
         got |= {k: v for k, v in {"views": num("fb_reels_total_plays", "blue_reels_play_count", "total_video_views", "post_video_views"), "reach": num("post_impressions_unique", "post_total_media_view_unique", "total_video_impressions_unique"), "watch_minutes": None if whole is None else round(whole / 60000, 1), "avg_seconds": None if each is None else round(each / 1000, 1)}.items() if v is not None}
+        if (stay := seen.get("post_video_retention_graph")) and isinstance(stay, dict) and isinstance(stay.get("3"), (int, float)): got["keep_3s"] = round(100 * stay["3"], 1)          # the share of viewers left at each second, 0 to 40
     out.pop("told", None); return out, why
 
 

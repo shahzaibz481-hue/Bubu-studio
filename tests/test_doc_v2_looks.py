@@ -110,6 +110,11 @@ class LooksTest(unittest.TestCase):
     def test_a_script_with_too_few_pictures_waits(self):
         self.assertTrue(looks.thin("a", {"a": {"pictures": 3}})); self.assertFalse(looks.thin("a", {"a": {"pictures": 30}})); self.assertFalse(looks.thin("new", {}))
 
+    def test_words_for_a_kind_of_story_bring_no_strange_pictures(self):
+        fits = lambda q, about, subject: imagery.belongs(q, imagery.stems(about), imagery.key_of(subject))
+        self.assertFalse(fits("unsolved mystery", "An unsolved mystery of the ground of Mars", "D. B. Cooper")); self.assertFalse(fits("lost city", "The Lost City, film poster of 1920", "Angkor Wat")); self.assertFalse(fits("history mystery", "Yacht Mystery off North", "Mary Celeste"))
+        self.assertTrue(fits("Captain Briggs", "Lap desk of Captain Benjamin Briggs", "Mary Celeste")); self.assertTrue(fits("unsolved mystery", "The Cooper case, an unsolved mystery", "D. B. Cooper")); self.assertEqual(imagery.key_of("Mary Celeste"), {"celest"}); self.assertEqual(imagery.key_of("Angkor Wat"), {"angkor"})
+
     def test_animals_named_after_the_subject_are_left_out(self):
         self.assertTrue(imagery.named_after("Krakatoa", "Hypselodoris krakatoa 2")); self.assertFalse(imagery.named_after("Krakatoa", "Anak Krakatoa erupts")); self.assertFalse(imagery.named_after("Mary Celeste", "The Mary Celeste in 1861"))
 
