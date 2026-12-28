@@ -1,32 +1,32 @@
 {
-  "checked_at": "2026-12-28T11:13:31.607954+00:00",
+  "checked_at": "2026-12-28T11:15:00.649891+00:00",
   "sources": {
     "YouTube Analytics": {
       "state": "ok",
-      "at": "2026-12-28T11:13:28.686106+00:00"
+      "at": "2026-12-28T11:14:58.404058+00:00"
     },
     "YouTube impressions": {
       "state": "unavailable",
       "reason": "YouTube needs one more permission from the owner for this (YouTube Analytics reports)",
-      "at": "2026-12-28T11:13:28.854811+00:00"
+      "at": "2026-12-28T11:14:58.584053+00:00"
     },
     "Facebook": {
       "state": "partly",
       "reason": "Likes and comments arrive. Views do not: The Facebook Page key may not read views yet (permission read_insights)",
-      "at": "2026-12-28T11:13:31.453958+00:00"
+      "at": "2026-12-28T11:15:00.519925+00:00"
     },
     "Instagram": {
       "state": "unavailable",
       "reason": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
-      "at": "2026-12-28T11:13:31.606868+00:00"
+      "at": "2026-12-28T11:15:00.648767+00:00"
     },
     "TikTok": {
       "state": "ok",
-      "at": "2026-12-28T11:13:22.983825+00:00"
+      "at": "2026-12-28T11:14:52.066764+00:00"
     },
     "YouTube audience": {
       "state": "ok",
-      "at": "2026-12-28T11:13:32.082793+00:00"
+      "at": "2026-12-28T11:15:01.194837+00:00"
     }
   },
   "totals": {
@@ -343,7 +343,7 @@
       "title": "The Sound Heard 4,800 km Away",
       "url": "https://www.tiktok.com/@bubutoonss/video/7724015466250833159",
       "published_at": "2026-12-27T21:04:52+05:00",
-      "age_hours": 19.1,
+      "age_hours": 19.2,
       "duration_seconds": 37.17,
       "topic": "Hidden World & Geography",
       "part": null,
@@ -598,7 +598,7 @@
       "title": "Krakatoa: The Loudest Sound in History | Part 5/6",
       "url": "https://www.tiktok.com/@bubutoonss/video/7723968716966317330",
       "published_at": "2026-12-27T18:03:27+05:00",
-      "age_hours": 22.1,
+      "age_hours": 22.2,
       "duration_seconds": 40.75,
       "topic": "Hidden World & Geography",
       "part": 5,
@@ -781,7 +781,7 @@
       "title": "Krakatoa: The Loudest Sound in History",
       "url": "https://facebook.com/1522143479860387",
       "published_at": "2026-12-27T15:34:33+05:00",
-      "age_hours": 24.6,
+      "age_hours": 24.7,
       "duration_seconds": 231.75,
       "topic": "Hidden World & Geography",
       "part": null,
@@ -1027,7 +1027,7 @@
       "title": "The Company That Could Declare War",
       "url": "https://www.tiktok.com/@bubutoonss/video/7723860761847549205",
       "published_at": "2026-12-27T11:04:32+05:00",
-      "age_hours": 29.1,
+      "age_hours": 29.2,
       "duration_seconds": 34.17,
       "topic": "Business & Billionaires",
       "part": null,
@@ -1438,7 +1438,7 @@
       "title": "VOC: The Company With Its Own Army | Part 5/6",
       "url": "https://www.tiktok.com/@bubutoonss/video/7723597661747694849",
       "published_at": "2026-12-26T18:03:34+05:00",
-      "age_hours": 46.1,
+      "age_hours": 46.2,
       "duration_seconds": 29.25,
       "topic": "Business & Billionaires",
       "part": 5,
