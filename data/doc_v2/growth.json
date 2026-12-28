@@ -1,32 +1,32 @@
 {
-  "checked_at": "2026-12-28T04:55:39.023352+00:00",
+  "checked_at": "2026-12-28T04:59:02.088929+00:00",
   "sources": {
     "YouTube Analytics": {
       "state": "ok",
-      "at": "2026-12-28T04:55:36.485691+00:00"
+      "at": "2026-12-28T04:58:56.906648+00:00"
     },
     "YouTube impressions": {
       "state": "unavailable",
       "reason": "HttpError: <HttpError 403 when requesting  returned \"Request had insufficient authentication scopes.\". Details: \"[{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_SCOPE_INSUFFICIENT', 'domain",
-      "at": "2026-12-28T04:55:36.599533+00:00"
+      "at": "2026-12-28T04:58:57.239126+00:00"
     },
     "Facebook": {
       "state": "partly",
-      "reason": "Likes and comments arrive. Views do not: (#100) The value must be a valid insights metric",
-      "at": "2026-12-28T04:55:38.724528+00:00"
+      "reason": "Likes and comments arrive. Views do not: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
+      "at": "2026-12-28T04:59:01.531582+00:00"
     },
     "Instagram": {
       "state": "unavailable",
       "reason": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
-      "at": "2026-12-28T04:55:39.022730+00:00"
+      "at": "2026-12-28T04:59:02.088023+00:00"
     },
     "TikTok": {
       "state": "ok",
-      "at": "2026-12-28T04:55:28.747264+00:00"
+      "at": "2026-12-28T04:58:49.680313+00:00"
     },
     "YouTube audience": {
       "state": "ok",
-      "at": "2026-12-28T04:55:39.418270+00:00"
+      "at": "2026-12-28T04:59:02.667213+00:00"
     }
   },
   "totals": {
@@ -129,7 +129,7 @@
     {
       "by": "owner",
       "text": "Let the Facebook Page key read views (permission read_insights)",
-      "proof": "(#100) The value must be a valid insights metric",
+      "proof": "(#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
       "source": "Facebook"
     },
     {
@@ -153,7 +153,7 @@
       "title": "Why the Whole World's Sky Turned Red | Krakatoa #Shorts",
       "url": "https://www.youtube.com/watch?v=Ygw9B080h4M",
       "published_at": "2026-12-27T22:00:00+05:00",
-      "age_hours": 11.9,
+      "age_hours": 12.0,
       "duration_seconds": 38.58,
       "topic": "Hidden World & Geography",
       "part": null,
@@ -196,7 +196,7 @@
       "title": "Why the Whole World's Sky Turned Red",
       "url": "https://facebook.com/4956907764537678",
       "published_at": "2026-12-27T21:00:00+05:00",
-      "age_hours": 12.9,
+      "age_hours": 13.0,
       "duration_seconds": 38.58,
       "topic": "Hidden World & Geography",
       "part": null,
@@ -211,11 +211,11 @@
         "comments": 0
       },
       "missing": {
-        "views": "(#100) The value must be a valid insights metric",
-        "reach": "(#100) The value must be a valid insights metric",
-        "watch_minutes": "(#100) The value must be a valid insights metric",
-        "avg_seconds": "(#100) The value must be a valid insights metric",
-        "shares": "(#100) The value must be a valid insights metric"
+        "views": "(#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
+        "reach": "(#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
+        "watch_minutes": "(#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
+        "avg_seconds": "(#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
+        "shares": "(#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)"
       },
       "diagnosis": {
         "code": "too_young",
@@ -232,7 +232,7 @@
       "title": "The Sound Heard 4,800 km Away | Krakatoa #Shorts",
       "url": "https://www.youtube.com/watch?v=DSoapj2DU5w",
       "published_at": "2026-12-27T20:30:00+05:00",
-      "age_hours": 13.4,
+      "age_hours": 13.5,
       "duration_seconds": 37.17,
       "topic": "Hidden World & Geography",
       "part": null,
@@ -275,7 +275,7 @@
       "title": "The Sound Heard 4,800 km Away",
       "url": "https://facebook.com/2264741314104819",
       "published_at": "2026-12-27T19:00:00+05:00",
-      "age_hours": 14.9,
+      "age_hours": 15.0,
       "duration_seconds": 37.17,
       "topic": "Hidden World & Geography",
       "part": null,
@@ -290,11 +290,11 @@
         "comments": 0
       },
       "missing": {
-        "views": "(#100) The value must be a valid insights metric",
-        "reach": "(#100) The value must be a valid insights metric",
-        "watch_minutes": "(#100) The value must be a valid insights metric",
-        "avg_seconds": "(#100) The value must be a valid insights metric",
-        "shares": "(#100) The value must be a valid insights metric"
+        "views": "(#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
+        "reach": "(#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
+        "watch_minutes": "(#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
+        "avg_seconds": "(#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
+        "shares": "(#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)"
       },
       "diagnosis": {
         "code": "too_young",
@@ -311,7 +311,7 @@
       "title": "Krakatoa: The Loudest Sound in History",
       "url": "https://www.youtube.com/watch?v=_N7a6Svkri0",
       "published_at": "2026-12-27T18:00:00+05:00",
-      "age_hours": 15.9,
+      "age_hours": 16.0,
       "duration_seconds": 231.75,
       "topic": "Hidden World & Geography",
       "part": null,
@@ -338,6 +338,41 @@
         "shares": "YouTube gives this two to three days after posting",
         "subs_gained": "YouTube gives this two to three days after posting",
         "subs_lost": "YouTube gives this two to three days after posting"
+      },
+      "diagnosis": {
+        "code": "too_young",
+        "text": "Less than two days old: too early to judge.",
+        "fix": "Wait. Numbers of the first two days change a lot."
+      }
+    },
+    {
+      "key": "doc2-20261225-business-bil-65565d7f-short-02|tiktok",
+      "production_id": "doc2-20261225-business-bil-65565d7f-short-02",
+      "platform": "tiktok",
+      "video_id": "7723956242913299732",
+      "mode": "short",
+      "title": "How the Stock Market Was Born",
+      "url": "https://www.tiktok.com/@bubutoonss/video/7723956242913299732",
+      "published_at": "2026-12-27T17:15:03+05:00",
+      "age_hours": 16.7,
+      "duration_seconds": 34.58,
+      "topic": "Business & Billionaires",
+      "part": null,
+      "hook": "The story of the stock market does not begin with a bank, but with pepper and cloves.",
+      "hook_kind": "scene",
+      "style": "",
+      "slot": "17:15",
+      "slot_reason": "",
+      "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261225-business-bil-65565d7f/short-02.jpg",
+      "numbers": {
+        "views": 2,
+        "likes": 1,
+        "comments": 0,
+        "shares": 0,
+        "engagement": 50.0
+      },
+      "missing": {
+        "avg_seconds": "Not on TikTok's public pages"
       },
       "diagnosis": {
         "code": "too_young",
@@ -388,7 +423,7 @@
       "mode": "clip",
       "title": "Krakatoa: The Loudest Sound in History | Part 4/6",
       "url": "https://www.tiktok.com/@bubutoonss/video/7723944917852015893",
-      "published_at": "2026-12-27T16:30:00+05:00",
+      "published_at": "2026-12-27T16:31:06+05:00",
       "age_hours": 17.4,
       "duration_seconds": 33.46,
       "topic": "Hidden World & Geography",
@@ -396,7 +431,7 @@
       "hook": "Imagine it. You are standing on the shore, and a wall of water is coming. Up to forty metres high.",
       "hook_kind": "scene",
       "style": "",
-      "slot": "16:30",
+      "slot": "16:31",
       "slot_reason": "",
       "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/part-04.jpg",
       "numbers": {
@@ -424,7 +459,7 @@
       "title": "Krakatoa: The Loudest Sound in History",
       "url": "https://facebook.com/1522143479860387",
       "published_at": "2026-12-27T15:34:33+05:00",
-      "age_hours": 18.3,
+      "age_hours": 18.4,
       "duration_seconds": 231.75,
       "topic": "Hidden World & Geography",
       "part": null,
@@ -439,11 +474,11 @@
         "comments": 2
       },
       "missing": {
-        "views": "(#100) The value must be a valid insights metric",
-        "reach": "(#100) The value must be a valid insights metric",
-        "watch_minutes": "(#100) The value must be a valid insights metric",
-        "avg_seconds": "(#100) The value must be a valid insights metric",
-        "shares": "(#100) The value must be a valid insights metric"
+        "views": "(#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
+        "reach": "(#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
+        "watch_minutes": "(#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
+        "avg_seconds": "(#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
+        "shares": "(#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)"
       },
       "diagnosis": {
         "code": "too_young",
@@ -494,7 +529,7 @@
       "mode": "clip",
       "title": "Krakatoa: The Loudest Sound in History | Part 3/6",
       "url": "https://www.tiktok.com/@bubutoonss/video/7723922084849650945",
-      "published_at": "2026-12-27T15:00:00+05:00",
+      "published_at": "2026-12-27T15:02:30+05:00",
       "age_hours": 18.9,
       "duration_seconds": 39.92,
       "topic": "Hidden World & Geography",
@@ -502,7 +537,7 @@
       "hook": "A black cloud of ash climbed twenty-seven kilometres high. The sun disappeared.",
       "hook_kind": "number",
       "style": "",
-      "slot": "15:00",
+      "slot": "15:02",
       "slot_reason": "",
       "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/part-03.jpg",
       "numbers": {
@@ -564,8 +599,8 @@
       "mode": "clip",
       "title": "Krakatoa: The Loudest Sound in History | Part 2/6",
       "url": "https://www.tiktok.com/@bubutoonss/video/7723898278156225812",
-      "published_at": "2026-12-27T13:30:00+05:00",
-      "age_hours": 20.4,
+      "published_at": "2026-12-27T13:30:07+05:00",
+      "age_hours": 20.5,
       "duration_seconds": 38.46,
       "topic": "Hidden World & Geography",
       "part": 2,
@@ -634,7 +669,7 @@
       "mode": "clip",
       "title": "Krakatoa: The Loudest Sound in History | Part 1/6",
       "url": "https://www.tiktok.com/@bubutoonss/video/7723875338643639570",
-      "published_at": "2026-12-27T12:00:00+05:00",
+      "published_at": "2026-12-27T12:01:06+05:00",
       "age_hours": 21.9,
       "duration_seconds": 41.54,
       "topic": "Hidden World & Geography",
@@ -642,11 +677,46 @@
       "hook": "The sound has come from almost five thousand kilometres away. From a mountain that has just exploded.",
       "hook_kind": "number",
       "style": "",
-      "slot": "12:00",
+      "slot": "12:01",
       "slot_reason": "",
       "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/part-01.jpg",
       "numbers": {
         "views": 3,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "engagement": 0.0
+      },
+      "missing": {
+        "avg_seconds": "Not on TikTok's public pages"
+      },
+      "diagnosis": {
+        "code": "too_young",
+        "text": "Less than two days old: too early to judge.",
+        "fix": "Wait. Numbers of the first two days change a lot."
+      }
+    },
+    {
+      "key": "doc2-20261225-business-bil-65565d7f-short-01|tiktok",
+      "production_id": "doc2-20261225-business-bil-65565d7f-short-01",
+      "platform": "tiktok",
+      "video_id": "7723860761847549205",
+      "mode": "short",
+      "title": "The Company That Could Declare War",
+      "url": "https://www.tiktok.com/@bubutoonss/video/7723860761847549205",
+      "published_at": "2026-12-27T11:04:32+05:00",
+      "age_hours": 22.9,
+      "duration_seconds": 34.17,
+      "topic": "Business & Billionaires",
+      "part": null,
+      "hook": "Can a company start a war? One company really could.",
+      "hook_kind": "scene",
+      "style": "",
+      "slot": "11:04",
+      "slot_reason": "",
+      "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261225-business-bil-65565d7f/short-01.jpg",
+      "numbers": {
+        "views": 7,
         "likes": 0,
         "comments": 0,
         "shares": 0,
@@ -697,41 +767,6 @@
       }
     },
     {
-      "key": "doc2-20261225-business-bil-65565d7f-short-02|tiktok",
-      "production_id": "doc2-20261225-business-bil-65565d7f-short-02",
-      "platform": "tiktok",
-      "video_id": "7723956242913299732",
-      "mode": "short",
-      "title": "How the Stock Market Was Born",
-      "url": "https://www.tiktok.com/@bubutoonss/video/7723956242913299732",
-      "published_at": "2026-12-26T22:30:00+05:00",
-      "age_hours": 35.4,
-      "duration_seconds": 34.58,
-      "topic": "Business & Billionaires",
-      "part": null,
-      "hook": "The story of the stock market does not begin with a bank, but with pepper and cloves.",
-      "hook_kind": "scene",
-      "style": "",
-      "slot": "22:30",
-      "slot_reason": "",
-      "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261225-business-bil-65565d7f/short-02.jpg",
-      "numbers": {
-        "views": 2,
-        "likes": 1,
-        "comments": 0,
-        "shares": 0,
-        "engagement": 50.0
-      },
-      "missing": {
-        "avg_seconds": "Not on TikTok's public pages"
-      },
-      "diagnosis": {
-        "code": "too_young",
-        "text": "Less than two days old: too early to judge.",
-        "fix": "Wait. Numbers of the first two days change a lot."
-      }
-    },
-    {
       "key": "doc2-20261225-business-bil-65565d7f-short-02|youtube",
       "production_id": "doc2-20261225-business-bil-65565d7f-short-02",
       "platform": "youtube",
@@ -740,7 +775,7 @@
       "title": "How the Stock Market Was Born | Dutch East India Company #Shorts",
       "url": "https://www.youtube.com/watch?v=KaB3vkrvOgg",
       "published_at": "2026-12-26T22:00:00+05:00",
-      "age_hours": 35.9,
+      "age_hours": 36.0,
       "duration_seconds": 34.58,
       "topic": "Business & Billionaires",
       "part": null,
@@ -818,7 +853,7 @@
       "title": "The Company With Its Own Army",
       "url": "https://facebook.com/1877623330053724",
       "published_at": "2026-12-26T21:00:00+05:00",
-      "age_hours": 36.9,
+      "age_hours": 37.0,
       "duration_seconds": 191.04,
       "topic": "Business & Billionaires",
       "part": null,
@@ -833,46 +868,11 @@
         "comments": 0
       },
       "missing": {
-        "views": "(#100) The value must be a valid insights metric",
-        "reach": "(#100) The value must be a valid insights metric",
-        "watch_minutes": "(#100) The value must be a valid insights metric",
-        "avg_seconds": "(#100) The value must be a valid insights metric",
-        "shares": "(#100) The value must be a valid insights metric"
-      },
-      "diagnosis": {
-        "code": "too_young",
-        "text": "Less than two days old: too early to judge.",
-        "fix": "Wait. Numbers of the first two days change a lot."
-      }
-    },
-    {
-      "key": "doc2-20261225-business-bil-65565d7f-short-01|tiktok",
-      "production_id": "doc2-20261225-business-bil-65565d7f-short-01",
-      "platform": "tiktok",
-      "video_id": "7723860761847549205",
-      "mode": "short",
-      "title": "The Company That Could Declare War",
-      "url": "https://www.tiktok.com/@bubutoonss/video/7723860761847549205",
-      "published_at": "2026-12-26T21:00:00+05:00",
-      "age_hours": 36.9,
-      "duration_seconds": 34.17,
-      "topic": "Business & Billionaires",
-      "part": null,
-      "hook": "Can a company start a war? One company really could.",
-      "hook_kind": "scene",
-      "style": "",
-      "slot": "21:00",
-      "slot_reason": "",
-      "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261225-business-bil-65565d7f/short-01.jpg",
-      "numbers": {
-        "views": 7,
-        "likes": 0,
-        "comments": 0,
-        "shares": 0,
-        "engagement": 0.0
-      },
-      "missing": {
-        "avg_seconds": "Not on TikTok's public pages"
+        "views": "(#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
+        "reach": "(#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
+        "watch_minutes": "(#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
+        "avg_seconds": "(#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
+        "shares": "(#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)"
       },
       "diagnosis": {
         "code": "too_young",
@@ -889,7 +889,7 @@
       "title": "The Company That Could Declare War | Dutch East India Company #Shorts",
       "url": "https://www.youtube.com/watch?v=VIfhg12y6uI",
       "published_at": "2026-12-26T20:30:00+05:00",
-      "age_hours": 37.4,
+      "age_hours": 37.5,
       "duration_seconds": 34.17,
       "topic": "Business & Billionaires",
       "part": null,
@@ -966,7 +966,7 @@
       "mode": "clip",
       "title": "VOC: The Company With Its Own Army | Part 6/6",
       "url": "https://www.tiktok.com/@bubutoonss/video/7723620214440611080",
-      "published_at": "2026-12-26T19:30:00+05:00",
+      "published_at": "2026-12-26T19:31:05+05:00",
       "age_hours": 38.4,
       "duration_seconds": 31.96,
       "topic": "Business & Billionaires",
@@ -974,7 +974,7 @@
       "hook": "Finally, in 1799, the company came to an end for good.",
       "hook_kind": "number",
       "style": "",
-      "slot": "19:30",
+      "slot": "19:31",
       "slot_reason": "",
       "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261225-business-bil-65565d7f/part-06.jpg",
       "numbers": {
@@ -1045,7 +1045,7 @@
       "title": "How the Stock Market Was Born",
       "url": "https://facebook.com/4847162758848238",
       "published_at": "2026-12-26T19:00:00+05:00",
-      "age_hours": 38.9,
+      "age_hours": 39.0,
       "duration_seconds": 34.58,
       "topic": "Business & Billionaires",
       "part": null,
@@ -1060,11 +1060,11 @@
         "comments": 0
       },
       "missing": {
-        "views": "(#100) The value must be a valid insights metric",
-        "reach": "(#100) The value must be a valid insights metric",
-        "watch_minutes": "(#100) The value must be a valid insights metric",
-        "avg_seconds": "(#100) The value must be a valid insights metric",
-        "shares": "(#100) The value must be a valid insights metric"
+        "views": "(#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
+        "reach": "(#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
+        "watch_minutes": "(#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
+        "avg_seconds": "(#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
+        "shares": "(#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)"
       },
       "diagnosis": {
         "code": "too_young",
@@ -1115,7 +1115,7 @@
       "mode": "clip",
       "title": "VOC: The Company With Its Own Army | Part 5/6",
       "url": "https://www.tiktok.com/@bubutoonss/video/7723597661747694849",
-      "published_at": "2026-12-26T18:00:00+05:00",
+      "published_at": "2026-12-26T18:03:34+05:00",
       "age_hours": 39.9,
       "duration_seconds": 29.25,
       "topic": "Business & Billionaires",
@@ -1123,7 +1123,7 @@
       "hook": "Other people paid with their lives for the scent that reached Europe's kitchens.",
       "hook_kind": "scene",
       "style": "",
-      "slot": "18:00",
+      "slot": "18:03",
       "slot_reason": "",
       "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261225-business-bil-65565d7f/part-05.jpg",
       "numbers": {
@@ -1185,8 +1185,8 @@
       "mode": "clip",
       "title": "VOC: The Company With Its Own Army | Part 4/6",
       "url": "https://www.tiktok.com/@bubutoonss/video/7723573735877315858",
-      "published_at": "2026-12-26T16:30:00+05:00",
-      "age_hours": 41.4,
+      "published_at": "2026-12-26T16:30:44+05:00",
+      "age_hours": 41.5,
       "duration_seconds": 31.29,
       "topic": "Business & Billionaires",
       "part": 4,
@@ -1255,7 +1255,7 @@
       "mode": "clip",
       "title": "VOC: The Company With Its Own Army | Part 3/6",
       "url": "https://www.tiktok.com/@bubutoonss/video/7723550955332996373",
-      "published_at": "2026-12-26T15:00:00+05:00",
+      "published_at": "2026-12-26T15:02:20+05:00",
       "age_hours": 42.9,
       "duration_seconds": 31.62,
       "topic": "Business & Billionaires",
@@ -1263,7 +1263,7 @@
       "hook": "Then people began selling these shares to each other, and out of that grew the Amsterdam Stock Exchange.",
       "hook_kind": "scene",
       "style": "",
-      "slot": "15:00",
+      "slot": "15:02",
       "slot_reason": "",
       "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261225-business-bil-65565d7f/part-03.jpg",
       "numbers": {
@@ -1325,8 +1325,8 @@
       "mode": "clip",
       "title": "VOC: The Company With Its Own Army | Part 2/6",
       "url": "https://www.tiktok.com/@bubutoonss/video/7723527272304512277",
-      "published_at": "2026-12-26T13:30:00+05:00",
-      "age_hours": 44.4,
+      "published_at": "2026-12-26T13:30:26+05:00",
+      "age_hours": 44.5,
       "duration_seconds": 33.71,
       "topic": "Business & Billionaires",
       "part": 2,
@@ -1361,7 +1361,7 @@
       "title": "The Company That Could Declare War",
       "url": "https://facebook.com/1159878953313328",
       "published_at": "2026-12-26T13:00:00+05:00",
-      "age_hours": 44.9,
+      "age_hours": 45.0,
       "duration_seconds": 34.17,
       "topic": "Business & Billionaires",
       "part": null,
@@ -1376,11 +1376,11 @@
         "comments": 0
       },
       "missing": {
-        "views": "(#100) The value must be a valid insights metric",
-        "reach": "(#100) The value must be a valid insights metric",
-        "watch_minutes": "(#100) The value must be a valid insights metric",
-        "avg_seconds": "(#100) The value must be a valid insights metric",
-        "shares": "(#100) The value must be a valid insights metric"
+        "views": "(#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
+        "reach": "(#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
+        "watch_minutes": "(#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
+        "avg_seconds": "(#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
+        "shares": "(#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)"
       },
       "diagnosis": {
         "code": "too_young",
@@ -1431,7 +1431,7 @@
       "mode": "clip",
       "title": "VOC: The Company With Its Own Army | Part 1/6",
       "url": "https://www.tiktok.com/@bubutoonss/video/7723504379327761684",
-      "published_at": "2026-12-26T12:00:00+05:00",
+      "published_at": "2026-12-26T12:01:35+05:00",
       "age_hours": 45.9,
       "duration_seconds": 33.21,
       "topic": "Business & Billionaires",
@@ -1439,7 +1439,7 @@
       "hook": "Imagine a private company with its own army, its own warships and even its own coins.",
       "hook_kind": "scene",
       "style": "",
-      "slot": "12:00",
+      "slot": "12:01",
       "slot_reason": "",
       "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261225-business-bil-65565d7f/part-01.jpg",
       "numbers": {
