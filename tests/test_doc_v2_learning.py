@@ -64,6 +64,11 @@ class Pace(unittest.TestCase):
         self.assertEqual(len(at), 7); self.assertTrue(all(any(abs(t + .15 - x["start"]) < .01 and x["en"][:3] == "The" and x["en"][:4] != "Then" for x in lines) for t in at[1:-1]), at); self.assertEqual(parts.cut_points(v, pid="doc2-20261227-x-1"), parts.even_points(v))
         self.assertEqual((parts.badge({"subject": "Mohenjo-daro"}, 3, 6, True), parts.badge({"subject": "Mohenjo-daro"}, 3, 6, False), parts.badge({}, 3, 6, True)), ("Mohenjo-daro  |  Part 3/6", "Part 3/6", "Part 3/6"))
 
+    def test_a_part_does_not_begin_on_a_chart(self):
+        from documentary_v2 import parts
+        v = {"fps": 24, "shots": [{"frames": 240, "scene": "great_bath"}, {"frames": 240, "scene": "map3d"}, {"frames": 240, "scene": "great_bath"}]}
+        self.assertEqual([parts.on_paper(v, t) for t in (0, 9.5, 15, 19.5)], [0, 5, 5, 0]); self.assertEqual(parts.on_paper({}, 3), 0)
+
     def test_a_part_shows_its_own_question_first(self):
         from documentary_v2 import storyboard as B
         said = [{"ur": "ذرا سوچیں۔", "hi": "ज़रा सोचें।", "start": .1, "end": 1.0}, {"ur": "یہاں کتنے لوگ رہتے تھے؟", "hi": "यहाँ कितने लोग रहते थे?", "start": 2, "end": 4}]

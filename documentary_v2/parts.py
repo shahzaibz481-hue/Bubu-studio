@@ -26,6 +26,15 @@ def opening_cost(line: dict[str, Any]) -> float:
     said = str(line.get("en", "")); return -4 if SPEAKS.match(said) else 7 if HANGING.match(said) else -3 if said.rstrip().endswith("?") and len(said.split()) > 4 and not re.search(r"\b(it|its|they|them|he|she|him|her|this|that)\b", said, re.I) else 0
 
 
+def on_paper(v: dict[str, Any], t: float) -> float:
+    """What it costs to begin a part on a chart or a map: a new viewer has to read before anything happens, and leaves."""
+    end = 0
+    for s in v.get("shots") or []:
+        end += s["frames"]
+        if end > (t + 1) * v["fps"]: return 5 if s["scene"] in pace.DATA_SCENES else 0
+    return 0
+
+
 def pause_before(a: dict[str, Any], b: dict[str, Any]) -> float:
     """The cut between two sentences: close to the next one, so that a part begins with a voice and not with silence."""
     return max((a["end"] + b["start"]) / 2, b["start"] - .15)
@@ -34,7 +43,7 @@ def pause_before(a: dict[str, Any], b: dict[str, Any]) -> float:
 def cut_points(v: dict[str, Any], n: int = S.CLIPS_PER_MAIN, pid: str = "") -> list[float]:
     """n + 1 times. Chooses the pauses that give even parts which begin with a sentence that makes sense on its own, preferring a new chapter. `pid`: a finished film."""
     if (made := re.search(r"-(\d{8})-", pid)) and made[1] < "20261228": return even_points(v, n)
-    lines, total = v["lines"], v["duration"]; opens = {pause_before(a, b): opening_cost(b) for a, b in zip(lines, lines[1:])}; pauses = list(opens); chapters = set(v["chapter_starts"][1:])
+    lines, total = v["lines"], v["duration"]; opens = {(t := pause_before(a, b)): opening_cost(b) + on_paper(v, t) for a, b in zip(lines, lines[1:])}; pauses = list(opens); chapters = set(v["chapter_starts"][1:])
     near = [sorted(pauses, key=lambda t, w=total * k / n: abs(t - w))[:9] for k in range(1, n)]; best = None
     for pick in itertools.product(*near):
         at = [0.0, *pick, total]; size = [b - a for a, b in zip(at, at[1:])]
@@ -60,7 +69,7 @@ def even_points(v: dict[str, Any], n: int = S.CLIPS_PER_MAIN) -> list[float]:
 
 def long_points(v: dict[str, Any]) -> list[float]:
     """The same for a long film, which needs more parts: one after another, each up to the pause that lies nearest to its share."""
-    lines, total = v["lines"], v["duration"]; opens = {pause_before(a, b): opening_cost(b) for a, b in zip(lines, lines[1:])}; pauses = list(opens); n = round(total / 50); at = [0.0]
+    lines, total = v["lines"], v["duration"]; opens = {(t := pause_before(a, b)): opening_cost(b) + on_paper(v, t) for a, b in zip(lines, lines[1:])}; pauses = list(opens); n = round(total / 50); at = [0.0]
     for k in range(n - 1):
         want = at[-1] + (total - at[-1]) / (n - k); fit = [p for p in pauses if S.CLIP_MIN_SECONDS + 1 <= p - at[-1] <= S.CLIP_MAX_SECONDS - 1]
         if not fit: raise RuntimeError("The long documentary cannot be cut into parts between sentences.")
