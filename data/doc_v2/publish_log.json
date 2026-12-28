@@ -3582,7 +3582,7 @@
     "approved_at": "2026-12-28T04:34:57.768160+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-28T04:35:28.002321+00:00",
-    "updated_at": "2026-12-28T17:10:47.460893+00:00",
+    "updated_at": "2026-12-28T17:11:29.353277+00:00",
     "slot_reason": "test",
     "history": [
       {
@@ -3609,13 +3609,17 @@
       {
         "at": "2026-12-28T17:10:47.460910+00:00",
         "status": "published"
+      },
+      {
+        "at": "2026-12-28T17:11:29.353293+00:00"
       }
     ],
     "post_id": "3a30f6df-8d76-4f07-bb0a-78db2d6dcfbd",
     "audience_checked": true,
     "finished": true,
     "localized": true,
-    "seen_public": true
+    "seen_public": true,
+    "listed": true
   },
   {
     "key": "doc2-20261227-hidden-world-e326a727-short-02|tiktok",
