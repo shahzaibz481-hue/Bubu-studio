@@ -342,7 +342,7 @@
     "looked_at": "2026-12-28T13:20:28.545625+00:00"
   },
   "angkor-city-swallowed-by-jungle": {
-    "pictures": 7,
+    "pictures": 8,
     "seen": [
       "View of the West Entrance of Angkor Wat by Delaporte 1873",
       "Angkor Vat (6931599619)",
@@ -350,10 +350,12 @@
       "Angkor (IV)",
       "Angkor1866",
       "Angkor Wat from Phnom Bakheng",
-      "Angkor Wat Tempel 34"
+      "Angkor Wat Tempel 34",
+      "Angkor Ruins from Space"
     ],
+    "busy": 1,
     "tries": 1,
-    "looked_at": "2026-12-28T19:19:28.441638+00:00"
+    "looked_at": "2026-12-28T21:09:34.849898+00:00"
   },
   "db-cooper-vanished-hijacker": {
     "pictures": 4,
