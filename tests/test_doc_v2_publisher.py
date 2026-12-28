@@ -15,6 +15,16 @@ from test_doc_v2_rules import video
 NOW, WAY = datetime(2027, 1, 4, 4, 0, tzinfo=timezone.utc), {"youtube": "vidiq", "facebook": "api", "tiktok": "vidiq", "instagram": "vidiq"}
 
 
+class FacebookKey(unittest.TestCase):
+    def test_the_log_tells_what_the_key_may_do_and_never_the_key(self):
+        import contextlib, io
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            line = P.facebook_key("12", "SECRET9", {"error": {"message": "bad key SECRET9"}}, lambda path, **p: {"data": {"type": "PAGE", "is_valid": True, "profile_id": "12", "expires_at": 0, "scopes": ["read_insights"]}})
+            P.facebook_key("12", "SECRET9", {}, lambda path, **p: {"error": {"message": "no SECRET9"}})
+        self.assertIn("for this page True", line); self.assertIn("read_insights", line); self.assertNotIn("SECRET9", out.getvalue())
+
+
 class Posting(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory(); self.d = Path(self.tmp.name); self.m = ApprovalManager(self.d / "review_queue.json")

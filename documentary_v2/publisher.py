@@ -491,6 +491,18 @@ def diagnosis(now: datetime) -> None:
     with_state(save, "doc-v2: what the numbers say"); print("[growth]", json.dumps({**out["sources"], "advice": [a["text"] for a in out["advice"]]}, ensure_ascii=False))
 
 
+def facebook_key(page: str, token: str, answer: dict[str, Any], get: Any = None) -> str:
+    """What the Facebook key is allowed to do and until when, for the log. The key itself is never printed."""
+    import requests
+    ask = get or (lambda path, **p: requests.get(f"https://graph.facebook.com/v21.0/{path}", params={"access_token": token, **p}, timeout=60).json())
+    if "error" in answer: print("[facebook] the page answered:", str(answer["error"].get("message")).replace(token, "***")[:300])
+    try: d = ask("debug_token", input_token=token)
+    except Exception as exc: d = {"error": {"message": type(exc).__name__}}          # this is only for the log
+    k = d.get("data") or {}
+    line = f"type {k.get('type')}, valid {k.get('is_valid')}, for this page {str(k.get('profile_id')) == str(page)}, ends {k.get('expires_at')}, data access ends {k.get('data_access_expires_at')}, may {', '.join(k.get('scopes') or [])}" if k else str((d.get("error") or {}).get("message")).replace(token, "***")[:300]
+    print("[facebook] key:", line); return line
+
+
 def cmd_accounts() -> int:
     """Read-only check of the accounts GitHub is linked to."""
     import requests
@@ -500,7 +512,7 @@ def cmd_accounts() -> int:
     try: ch = publish._yt().channels().list(part="snippet,status", mine=True).execute()["items"][0]; out["youtube"] = {"name": ch["snippet"]["title"], "handle": ch["snippet"].get("customUrl", ""), "connected": True, "channel_made_for_kids": ch["status"].get("madeForKids"), "route": way["youtube"], "checked_at": now}
     except Exception as exc: out["youtube"] = {**out.get("youtube", {}), "connected": False, "error": type(exc).__name__, "checked_at": now}
     try:
-        page = os.environ["FB_PAGE_ID"]; j = requests.get(f"https://graph.facebook.com/v21.0/{page}", params={"fields": "name,link", "access_token": publish._fb_page_token(page, os.environ["FB_PAGE_TOKEN"])}, timeout=60).json(); out["facebook"] = {"name": j["name"], "handle": j.get("link", ""), "connected": True, "route": "api", "checked_at": now}
+        page = os.environ["FB_PAGE_ID"]; j = requests.get(f"https://graph.facebook.com/v21.0/{page}", params={"fields": "name,link", "access_token": publish._fb_page_token(page, os.environ["FB_PAGE_TOKEN"])}, timeout=60).json(); facebook_key(page, publish._fb_page_token(page, os.environ["FB_PAGE_TOKEN"]), j); out["facebook"] = {"name": j["name"], "handle": j.get("link", ""), "connected": True, "route": "api", "checked_at": now}
     except Exception as exc: out["facebook"] = {**out.get("facebook", {}), "connected": False, "error": type(exc).__name__, "checked_at": now}
     with_state(lambda: atomic_write_json(DATA / "accounts.json", out), "doc-v2: linked accounts checked"); print(json.dumps(out, ensure_ascii=False, indent=1)); return 0 if all(out[k]["connected"] for k in ("youtube", "facebook")) else 1
 
