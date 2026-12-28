@@ -42,7 +42,7 @@ def look(data: Path, now: datetime, busy: dict[str, int]) -> dict[str, Any]:
     """What to start again and what to tell the owner. `busy`: runs going on or waiting, by workflow."""
     start: list[tuple[str, dict[str, str]]] = []; tell: list[str] = []; on = settings(data)["production"]; rows = load(data, "production_status.json")
     if not busy.get(PIPELINE) and not P.style_gate(data):
-        if any(r["status"] == "running" and not r.get("long") for r in rows): start.append((PIPELINE, {}))                           # its machine died; saved slices are used again
+        if any((r["status"] == "running" or P.second_try(r, now)) and not r.get("long") for r in rows): start.append((PIPELINE, {"resume": "true"}))                           # its machine died; saved slices are used again
         elif on and 14 <= now.hour < 24 and not P.started_today(data, now): start.append((PIPELINE, {"scheduled": "true"}))      # GitHub skipped the 6 PM clock
     if on and not start and not busy.get(PIPELINE) and 2 <= now.hour < 10 and P.long_work(data, now): start.append((PIPELINE, {"long": "true"}))          # by day the machines are free for Sunday's long film
     ready = scripts_ready(data); topics = topic_bank.left(data)
@@ -50,6 +50,8 @@ def look(data: Path, now: datetime, busy: dict[str, int]) -> dict[str, Any]:
     if on and ready == 0: tell.append("Koi script tayyar nahi hai. Studio likhne ki koshish kar raha hai, lekin aaj ki documentary late ho sakti hai.")
     film = last_film(data)
     if on and film and now.replace(tzinfo=None) - film > timedelta(days=3): tell.append(f"{(now.replace(tzinfo=None) - film).days} din se koi nayi documentary poori nahi hui.")
+    for r in rows:
+        if r["status"] == "needs_attention" and not P.second_try(r, now) and now - at(r["updated_at"]) < timedelta(days=3) and not any(x["status"] == "completed" and x.get("title") == r.get("title") for x in rows): tell.append(f"\"{r['title']}\" do koshishon ke baad bhi quality check mein pass nahi hui, is liye approve ke liye nahi aayi.")
     late = [r for r in load(data, "publish_log.json") if r["status"] == "pending" and at(r["publish_at"]) < now - timedelta(hours=30)]
     for p in sorted({r["platform"] for r in late}):
         n = sum(r["platform"] == p for r in late); tell.append(f"{p.title()} par {n} approved video{'s' if n > 1 else ''} post nahi hui. Dashboard par video khol kar \"Post with ChatGPT\" dabayen, ya khud post kar ke \"Mark as posted\" dabayen.")

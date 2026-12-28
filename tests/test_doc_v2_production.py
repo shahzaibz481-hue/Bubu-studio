@@ -117,6 +117,20 @@ class Autonomy(unittest.TestCase):
                 with self.assertRaises(RuntimeError): A.cmd_plan(args)
                 self.assertIn(want, check.call_args[0][1]); self.assertEqual(w.load()["days"]["Monday"]["manual_topic"], topic)
 
+    def test_a_refused_film_gets_a_second_try_and_a_restart_never_begins_another(self):
+        import types
+        now = datetime(2026, 12, 29, 0, 30, tzinfo=timezone.utc); seen = {}; args = types.SimpleNamespace(work=str(self.d / "w"), pack="", scheduled=False, resume=True)
+        class Clock(datetime):
+            @classmethod
+            def now(cls, tz=None): return now
+        row = {"production_id": "doc-x", "pack_id": PACKS[0]["id"], "title": "T", "status": "needs_attention", "attempts": 1, "stages": {}, "log": [], "started_at": "2026-12-28T13:00:00+00:00", "updated_at": "2026-12-28T21:00:00+00:00"}
+        def plan(**kw):
+            (self.d / "production_status.json").write_text(json.dumps([{**row, **kw}])); seen.clear()
+            with patch.object(A, "DATA", self.d), patch.object(A, "datetime", Clock), patch.object(A, "output", lambda **k: seen.update(k) or 0), patch.object(A, "with_state", side_effect=RuntimeError("goes on")), patch.object(A, "generate_production_id", side_effect=AssertionError("another film")): A.cmd_plan(args)
+        for kw in ({}, {"status": "running", "attempts": 3}):
+            with self.assertRaisesRegex(RuntimeError, "goes on"): plan(**kw)
+        for kw in ({"attempts": 2}, {"updated_at": "2026-12-26T21:00:00+00:00"}, {"status": "completed"}): plan(**kw); self.assertEqual(seen["pid"], "")
+
     def test_each_evening_makes_its_own_topic_once(self):
         want = ["hidden-world-geography", None, "history-civilizations", "mystery-unsolved", "science-universe", "real-stories-events", "business-billionaires"]; start = datetime(2026, 12, 26, 13, tzinfo=timezone.utc)
         (self.d / "performance.json").write_text(json.dumps([{"category_slug": "science-universe", "views": 900, "published_at": "2026-12-23T12:00:00+00:00"}, {"category_slug": "mystery-unsolved", "views": 90, "published_at": "2026-12-24T12:00:00+00:00"}]))

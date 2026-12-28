@@ -16,6 +16,10 @@ on:
         description: Go on with Sunday's long film (by day only)
         type: boolean
         default: false
+      resume:
+        description: Only go on with an unfinished film, never begin another
+        type: boolean
+        default: false
   push:
     branches: [documentary-studio-v2]
     paths: [data/doc_v2/production_request.json]
@@ -53,9 +57,10 @@ jobs:
           PACK: ${{ inputs.pack }}
           SCHEDULED: ${{ inputs.scheduled }}
           LONG: ${{ inputs.long }}
+          RESUME: ${{ inputs.resume }}
         run: |
           if [ "${{ github.event_name }}" = push ]; then PACK=$(python -c "import json;print(json.load(open('data/doc_v2/production_request.json')).get('pack',''))"); fi
-          args=(); [ -n "$PACK" ] && args+=(--pack "$PACK"); [ "$SCHEDULED" = true ] && args+=(--scheduled); [ "$LONG" = true ] && args+=(--long)
+          args=(); [ -n "$PACK" ] && args+=(--pack "$PACK"); [ "$SCHEDULED" = true ] && args+=(--scheduled); [ "$LONG" = true ] && args+=(--long); [ "$RESUME" = true ] && args+=(--resume)
           python -m documentary_v2.auto_producer plan "${args[@]}"
 
   render_main:
@@ -176,4 +181,4 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       # The planner stops a production after four attempts, so this cannot loop forever.
-      - run: gh workflow run doc-v2-daily-pipeline.yml --repo "$GITHUB_REPOSITORY" --ref documentary-studio-v2
+      - run: gh workflow run doc-v2-daily-pipeline.yml --repo "$GITHUB_REPOSITORY" --ref documentary-studio-v2 -f resume=true

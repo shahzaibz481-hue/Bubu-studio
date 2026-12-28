@@ -144,6 +144,11 @@ def next_ready_pack(data: Path, plan: dict[str, Any], long: bool = False) -> dic
     stock = load(data / "picture_stock.json", {}); ok.sort(key=lambda p: (p["category_slug"] != plan["category_slug"], looks.thin(p["id"], stock), p.get("priority", 5))); return ok[0] if ok else None
 
 
+def second_try(row: dict[str, Any], now: datetime) -> bool:
+    """A film that the quality check refused is put together once more: its slices are saved, and the reason may have passed (a slice joined wrongly, a model that did not load)."""
+    return row["status"] == "needs_attention" and row["attempts"] < 2 and now - datetime.fromisoformat(row["updated_at"]) < timedelta(days=2)
+
+
 def started_today(data: Path, now: datetime) -> bool:
     """One documentary a day: has today's already been started or finished? On Sunday the finished long film is the day's documentary."""
     rows = load(data / "production_status.json", []); day = studio_day(now)
@@ -235,10 +240,11 @@ def cmd_plan(a: argparse.Namespace) -> int:
     if a.pack.startswith("style-sample"): return cmd_sample(a)
     if reason := style_gate(DATA): print(f"[plan] on hold: {reason}"); return output(chunks_main=[], chunks_shorts=[], pid="")
     now, work = datetime.now(timezone.utc), Path(a.work); pid = pack = wanted = None
-    status = [r for r in load(DATA / "production_status.json", []) if bool(r.get("long")) == long]; live = next((r for r in status if (r["status"] in ("running", "paused") and not a.pack) or (a.pack and a.pack == r.get("pack_id") and r["status"] not in ("completed", "failed"))), None)
+    status = [r for r in load(DATA / "production_status.json", []) if bool(r.get("long")) == long]; live = next((r for r in status if ((r["status"] in ("running", "paused") or second_try(r, now)) and not a.pack) or (a.pack and a.pack == r.get("pack_id") and r["status"] not in ("completed", "failed"))), None)
     if live and live["attempts"] >= MAX_ATTEMPTS * (3 if long else 1):
         with_state(lambda: set_stage(live["production_id"], "review", "failed", status="failed", error=f"stopped after {MAX_ATTEMPTS} attempts"), "doc-v2: stop production after repeated failures"); live = None
     if live: pid = live["production_id"]; pack = load(DATA / "packs" / f"{live['pack_id']}.json", None); print(f"[plan] resuming {pid}")
+    elif getattr(a, "resume", False): print("[plan] nothing is unfinished"); return output(chunks_main=[], chunks_shorts=[], pid="")          # a restart never begins another film
     elif long:
         if not settings(DATA)["production"] or not long_work(DATA, now) or not slices_today(DATA, now): print("[plan] no long film to draw now"); return output(chunks_main=[], chunks_shorts=[], pid="")
         pack = next_ready_pack(DATA, day_plan(DATA, now), long=True)
@@ -614,7 +620,7 @@ def cmd_preview(a: argparse.Namespace) -> int:
 
 
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); ap.add_argument("command", nargs="?", default="plan"); ap.add_argument("--work", default="/tmp/docv2"); ap.add_argument("--pid", default=""); ap.add_argument("--pack", default=""); ap.add_argument("--chunk", type=int, default=0); ap.add_argument("--group", choices=("main", "shorts"), default="main"); ap.add_argument("--minutes", type=float, default=320); ap.add_argument("--piece", type=int, default=0); ap.add_argument("--pieces", type=int, default=1); ap.add_argument("--lane", type=int, default=0); ap.add_argument("--lanes", type=int, default=1); ap.add_argument("--scheduled", action="store_true"); ap.add_argument("--long", action="store_true"); ap.add_argument("--again", action="store_true"); a = ap.parse_args(argv)
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); ap.add_argument("command", nargs="?", default="plan"); ap.add_argument("--work", default="/tmp/docv2"); ap.add_argument("--pid", default=""); ap.add_argument("--pack", default=""); ap.add_argument("--chunk", type=int, default=0); ap.add_argument("--group", choices=("main", "shorts"), default="main"); ap.add_argument("--minutes", type=float, default=320); ap.add_argument("--piece", type=int, default=0); ap.add_argument("--pieces", type=int, default=1); ap.add_argument("--lane", type=int, default=0); ap.add_argument("--lanes", type=int, default=1); ap.add_argument("--scheduled", action="store_true"); ap.add_argument("--long", action="store_true"); ap.add_argument("--resume", action="store_true"); ap.add_argument("--again", action="store_true"); a = ap.parse_args(argv)
     if in_actions() and os.environ.get("GITHUB_REF") != f"refs/heads/{BRANCH}":
         # The old daily job on `main` calls this module without a command. It must stay harmless.
         print("Documentary Studio V2 produces only from its own branch. Nothing was changed."); return 0
