@@ -246,8 +246,20 @@
         "comments": 0
       }
     },
-    "doc2-20261227-hidden-world-e326a727-short-02|youtube": {},
-    "doc2-20261227-hidden-world-e326a727-short-02|facebook": {}
+    "doc2-20261227-hidden-world-e326a727-short-02|youtube": {
+      "6": {
+        "views": 18,
+        "likes": 0,
+        "comments": 0
+      }
+    },
+    "doc2-20261227-hidden-world-e326a727-short-02|facebook": {
+      "6": {
+        "views": 0,
+        "likes": 0,
+        "comments": 0
+      }
+    }
   },
   "days": {
     "2026-12-28": {
@@ -291,7 +303,7 @@
     "2026-12-29": {
       "youtube": {
         "videos": 9,
-        "views": 114,
+        "views": 113,
         "likes": 3,
         "comments": 0,
         "shares": 0,
