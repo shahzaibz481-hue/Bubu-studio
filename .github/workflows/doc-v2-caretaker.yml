@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [documentary-studio-v2]
-    paths: [.github/workflows/doc-v2-caretaker.yml, documentary_v2/caretaker.py]
+    paths: [.github/workflows/doc-v2-caretaker.yml, documentary_v2/caretaker.py, documentary_v2/team.py]
 permissions:
   contents: write
   actions: write
@@ -23,6 +23,13 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.11" }
       - run: python -m documentary_v2.caretaker
+      # The six workers of the My Team page report what happened. Without news they meet once a day.
+      - continue-on-error: true
+        timeout-minutes: 8
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends ffmpeg
+          pip install -q edge-tts
+          python -m documentary_v2.team
       # Makes sure that films whose time has come are really public, and reads their views. Posts only what the owner approved.
       - run: gh workflow run doc-v2-approval-publish.yml --repo "$GITHUB_REPOSITORY" --ref documentary-studio-v2
         if: always()

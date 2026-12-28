@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import Any
 
 from documentary_v2 import standards as S
+from documentary_v2.categories import WEEKLY_CATEGORIES
 from documentary_v2.topic_engine import normalize_title
 
 DATA_SCENES = {"bars", "timeline", "map3d"}
@@ -66,6 +67,7 @@ def validate(pack: dict[str, Any]) -> list[str]:
     bad: list[str] = []
     for key in ("id", "subject", "title_en", "category_slug", "summary_en", "keywords"):
         if not pack.get(key): bad.append(f"missing {key}")
+    if pack.get("category_slug") and pack["category_slug"] not in {c.slug for c in WEEKLY_CATEGORIES.values()}: bad.append(f"unknown category {pack['category_slug']}")      # it would never get its day
     ids = {s.get("id") for s in pack.get("sources", []) if str(s.get("url", "")).startswith("https://")}
     if len(ids) < 2: bad.append("fewer than two sources")
     if len(pack.get("facts", [])) < 5: bad.append("fewer than five sourced facts")
