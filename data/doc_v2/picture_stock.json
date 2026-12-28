@@ -392,5 +392,24 @@
     ],
     "tries": 1,
     "looked_at": "2026-12-28T13:15:50.851231+00:00"
+  },
+  "voyager-1-one-light-day-away": {
+    "pictures": 60,
+    "seen": [
+      "Voyager - Filters - Blue",
+      "Voyager - Filters - Clear",
+      "Voyager - Filters - UV",
+      "Voyager - Filters - Violet",
+      "Voyager - Filters - Green",
+      "Voyager - Filters - Orange",
+      "Voyager - Filters - CH4U",
+      "Voyager - Filters - NaD",
+      "Voyager - Filters - CH4JST",
+      "Voyager spacecraft model",
+      "Jupiter and Europa and Io - Voyager 1 (32932249478)",
+      "Crescent Saturn as seen from Voyager 1"
+    ],
+    "tries": 1,
+    "looked_at": "2026-12-28T13:20:28.545625+00:00"
   }
 }
