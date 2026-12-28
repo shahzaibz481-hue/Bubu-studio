@@ -1,0 +1,93 @@
+"""Which modelled 3D place shows what is being told. Plain word rules, no AI; the places are built in scenes.py and scenes_story.py.
+
+A film consists mostly of modelled, moving 3D shots (`SHARE`); photographs of the subject are the evidence between them.
+"""
+from __future__ import annotations
+
+import re
+from typing import Any
+
+SHARE = .6            # of the shots of every video are modelled 3D, not a picture shown in 3D space
+RECENT = 3            # a place of the last three films comes back only when it fits far better than any other, and never from the same side
+MIRROR = {"black_hole", "infall", "star_orbits", "spacetime", "merger", "radio_dishes", "coins", "laboratory", "hourglass", "mountains", "ocean_ship", "tulip_field", "canal_town", "castle", "jungle_temple", "lighthouse", "ice_ship", "ice_camp", "lifeboat", "airplane", "spacecraft", "excavation", "desert_pyramid", "planet"}      # may also be seen from the other side
+SKIES = ("day", "gold", "dusk", "dawn", "night")
+OLD = r"\bindus\b|mohenjo|harapp|mesopotam|sumer|babylon|pharaoh|bronze age|b\.?c\.?e?\b"
+
+# name: (words that call it, cameras, may change its sky, the film must also speak of, the film must not speak of)
+PLACES: dict[str, tuple[str, int, bool, str, str]] = {
+    "ice_ship": (r"pack ice|(stuck|trapped|frozen|held|caught)[^.]{0,30}\bice\b|\bice\b[^.]{0,30}(ship|hull|crush)|crushed", 3, True, r"\bships?\b|vessel", ""),
+    "ice_camp": (r"\bcamps?\b|\btents?\b|sledges?|ice floe|\bsled|explorers?|blizzard|\bcold\b|minus|freez", 3, True, r"antarc|arctic|polar|\bice\b", ""),
+    "lifeboat": (r"lifeboats?|rowed|rowing|open boat|small boats?|\boars?\b|survivors?", 3, True, r"\bsea\b|ocean|\bships?\b", ""),
+    "ship_deck": (r"\bdeck\b|\bcrew\b|captain|\bcabin\b|on board|abandoned|nobody on|sailors?|below decks?", 3, True, r"\bships?\b|sailing", r"spacecraft|submarine"),
+    "under_ice": (r"\bdrill|under (the|this|that) ice|beneath (the|this|that) ice|ice core|borehole|kilomet\w+ of ice|metres of ice", 3, False, r"\bdrill|ice core|borehole", ""),
+    "deep_sea": (r"submarine|sea ?bed|sea floor|ocean floor|\bwreck|deep sea|underwater|\bsank\b|divers?\b|sunk|\bdepths?\b", 3, False, r"\bsea\b|ocean|\bship", r"antarctic lake"),
+    "lighthouse": (r"light ?house|\bkeepers?\b", 3, True, r"light ?house", ""),
+    "cave": (r"\bcaves?\b|cavern|underground|\btunnels?\b|\bmines?\b", 3, False, r"\bcaves?\b|cavern|\btunnels?\b|\bmines?\b", ""),
+    "tulip_field": (r"tulips?|\bbulbs?\b|flowers?|windmills?|\bfields?\b", 3, True, r"tulip|dutch|holland|netherlands|windmill", ""),
+    "canal_town": (r"amsterdam|dutch|holland|haarlem|merchants?|\bcanals?\b|\bhouses?\b|\btown\b|\bstreets?\b|\bcity\b", 3, True, r"amsterdam|dutch|holland|haarlem|netherlands|venice|bruges", OLD),
+    "auction_room": (r"auctions?|traders?|taverns?|\bbuyers?\b|bidd|\bsold\b|bargain|\bdeals?\b|contracts?", 3, False, r"1[5-8]\d\d", OLD),
+    "coins": (r"guilders?|profits?|\bprices?\b|fortune|dollars|gold coins|bankrupt|\bdebts?\b|\bmoney\b|\brich\b|wealth|\bpaid\b|\bworth\b|shares?\b", 3, False, "", r"black hole|galax|" + OLD),
+    "rocket": (r"rockets?|\blaunch(ed|es)?\b|lift-?off|blasted off", 3, True, r"rocket|nasa|space", ""),
+    "spacecraft": (r"spacecraft|space probe|\bprobes?\b|voyager|satellites?|orbiter|space telescope", 3, False, r"\bspace|nasa|planet|satellite", ""),
+    "train": (r"\btrains?\b|railways?|railroad|locomotives?|\bstation\b", 3, True, r"railway|railroad|locomotive|\btrains?\b", ""),
+    "airplane": (r"air(craft|liners?|planes?)|\bplanes?\b|\bpilots?\b|\bflights?\b|\bflew\b|cockpit", 3, True, r"air(craft|liner|plane)|\bflight\b|\bpilot", r"spacecraft"),
+    "laboratory": (r"laborator|scientists?|bacteria|\bdna\b|\bsamples?\b|microb|virus|chemi(st|cal)|\btest(s|ed)\b|experiment|researchers?", 3, False, "", ""),
+    "jungle_temple": (r"jungle|rain ?forest|\bmayan?\b|aztec|temples?|pyramid", 3, True, r"jungle|rain ?forest|\bmayan?\b|aztec|amazon", ""),
+    "castle": (r"castles?|fortress|\bkings?\b|knights?|siege|\btowers?\b|\bqueen\b|\barmy\b", 3, True, r"castle|fortress|medieval|knight", OLD),
+    "night_village": (r"\bvillages?\b|villagers?|\bnights?\b|\btown\b|\bhomes?\b|disappear", 3, False, r"\bvillage|villagers", OLD + r"|jungle|desert"),
+    "hourglass": (r"years later|centur(y|ies)|decades|\btime\b|waited|forgotten|years ago|for years", 3, False, "", ""),
+    "ocean_ship": (r"\bships?\b|sailed|sailing|voyages?|harbour|\bfleet\b|\bstorms?\b|atlantic|\bat sea\b", 3, True, r"\bships?\b|sailing|sailed", r"spacecraft|pack ice"),
+    "mountains:polar": (r"antarctica?|arctic|\bice\b|glaciers?|\bsnow\b|south pole", 3, True, r"antarc|arctic|polar|glacier", ""),
+    "mountains:volcano": (r"volcano\w*|erupt\w*|lava|\bash\b|crater", 3, True, r"volcan|erupt", ""),
+    "mountains": (r"mountains?|himalaya\w*|\bpeaks?\b|summit|climb\w*|\bvalley\b", 3, True, r"mountain|himalaya|\bsummit", r"volcan|antarc|arctic|himalayan? border"),
+    "modern_city": (r"offices?|\bcompany\b|skyscrapers?|new york|headquarters|wall street|investors?|\btoday\b|founders?|bank\b", 3, True, r"(19|20)\d\d", r"tulip|" + OLD),
+    "factory": (r"factor(y|ies)|machines?|production|industr\w+|\bengines?\b|workers?", 2, False, r"factor(y|ies)|machine|industr", r"tulip|" + OLD),
+    "archive": (r"letters?|documents?|\breports?\b|newspapers?|investigat\w+|\bcourt\b|\bwrote\b|diar(y|ies)|\bbooks?\b|\brecords?\b|\bwritten\b|scholars?|historians?|\bread\b", 2, False, "", ""),
+    "excavation": (r"archaeolog\w+|excavat\w+|\bdug\b|\bburied\b|\bruins?\b|unearth\w*|diggers?|\bdiscover\w+", 3, True, r"archaeolog|excavat|unearth", ""),
+    "desert_pyramid": (r"pyramids?|egypt\w*|pharaohs?|\bnile\b|\btombs?\b", 3, True, r"egypt|pharaoh", ""),
+    "ancient_city": (r"\bcity\b|\bstreets?\b|\bbricks?\b|\bhouses?\b|\bpeople\b|\bmarkets?\b|\bplanned\b|\bwalls?\b", 5, True, OLD, r"egypt"),
+    "radio_dishes": (r"\bradar\b|radio telescope|antennas?|telescopes?|\bsignals?\b|\bradio\b", 3, True, r"\bradar\b|telescope|\bradio\b", ""),
+}
+COMMON = {"ocean_ship", "mountains:polar", "mountains", "modern_city", "ancient_city"}      # shown often: a more exact place goes first
+FILLER = {"hourglass", "archive", "coins", "modern_city", "laboratory"}      # fit many stories, so they only fill up
+
+
+def split(name: str) -> tuple[str, dict[str, Any]]: scene, _, style = name.partition(":"); return scene, {"style": style} if style else {}
+
+
+def name_of(shot: dict[str, Any]) -> str: style = (shot.get("params") or {}).get("style"); return f"{shot['scene']}:{style}" if style and f"{shot['scene']}:{style}" in PLACES else shot["scene"]
+
+
+def cameras(name: str) -> int: return PLACES[name][1] if name in PLACES else 5 if name == "ancient_city" else 3 if name in {"drain", "great_bath", "black_hole"} else 2
+
+
+def has_sky(name: str) -> bool: return PLACES[name][2] if name in PLACES else name in {"drain", "great_bath"}
+
+
+def fitting(section: str, film: str, asked: tuple[str, ...] = ()) -> list[tuple[float, str]]:
+    """Places for one part of a film, best first: what this part says, then what the script asked for, then what the whole film is about."""
+    out = []
+    for name in dict.fromkeys([*PLACES, *asked]):
+        calls, _, _, need, never = PLACES.get(name, ("$^", 0, False, "", "")); here, all_ = len(re.findall(calls, section, re.I)), len(re.findall(calls, film, re.I)); wish = name in asked
+        barred = need and not re.search(need, film, re.I) or never and re.search(never, film, re.I)
+        if barred and (not wish or name in {"modern_city", "factory"}): continue
+        if not wish and not here and all_ < 3: continue
+        points = 2.0 * min(here, 3) + .25 * min(all_, 8) + (3.5 if wish else 0) - (2.5 if name in FILLER and not wish else 0) + (2.0 if here and name not in COMMON | FILLER else 0)
+        if points > 0: out.append((round(points, 2), name))
+    return sorted(out, key=lambda x: (-x[0], x[1]))
+
+
+def extras(name: str, section: str) -> dict[str, Any]:
+    """Details of a place that follow from the words: money that falls, a jet instead of propellers."""
+    if name == "coins": return {"crash": True} if re.search(r"crash|collaps|ruin|worthless|bankrupt|\bfell\b|\blost\b|debt", section, re.I) else {}
+    if name == "airplane": return {"style": "jet"} if re.search(r"(19[6-9]|20)\d\d|\bjet\b", section, re.I) else {}
+    if name == "auction_room": return {"prize": "bulb" if re.search(r"tulip|bulb", section, re.I) else "book"}
+    return {}
+
+
+def modelled(shot: dict[str, Any]) -> bool: return not shot["scene"].startswith("pic_")
+
+
+def share(shots: list[dict[str, Any]]) -> float:
+    """How much of a video's running time is modelled 3D."""
+    length = lambda s: float(s.get("frames") or s.get("weight") or 1); whole = sum(map(length, shots)); return sum(length(s) for s in shots if modelled(s)) / whole if whole else 0.0

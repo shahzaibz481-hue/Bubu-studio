@@ -25,7 +25,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Callable
 
-from documentary_v2 import looks, packs, seo_learning, standards as S
+from documentary_v2 import looks, packs, places, seo_learning, standards as S
 from documentary_v2.approval_manager import ApprovalManager
 from documentary_v2.categories import WEEKLY_CATEGORIES, get_category_for_date, select_sunday_champion_category
 from documentary_v2.checkpoint_manager import atomic_write_json, generate_production_id, utc_now_iso
@@ -395,6 +395,7 @@ def check(prod: dict[str, Any], v: dict[str, Any], r: dict[str, Any], seo: dict[
         ("loudness", -12 <= a["lufs"] <= -7, f"{a['lufs']:.1f} LUFS"), ("caption_sync", *sync), ("narration_clarity", *clear)]
     if v["mode"] != "clip":     # the parts are cut from the documentary, which is checked here
         r["marks"] = looks.frames_of(r["picture"]); share, which = looks.likeness(r["marks"], looks.load(DATA / "looks.json"), prod["production_id"]); measured.append(("own_pictures", share <= looks.LIMIT, f"{share:.0%} of the pictures look like an earlier film" + (f" ({which})" if which else "")))
+    if shots: built = places.share(shots); least = .45 if clip else .5; measured.append(("modelled_3d", built >= least, f"{built:.0%} of the running time is modelled 3D, the rest photographs of the subject shown in 3D space"))      # a slideshow does not pass
     return run_qc_gate(r["video"], r["thumb"], r["subs"], r["sources"], seo, S.RESOLUTION[v["mode"]], S.RESOLUTION[v["mode"]], measured=measured, is_main_production=v["mode"] in ("main", "sample"), is_sample=v["mode"] == "sample", is_clip=clip, voice_narrated=sync[0], music_present=a["lufs"] > -40, translation_status={k: "ok" if all(x.get(k) for x in v["lines"]) else "incomplete" for k in ("ur", "en", "hi")}, category_title=category, production_id=prod["production_id"], render_engine="blender_3d" if len(real) == len(r["render"]) else "unverified", data_graphics_present=bool(shown), cinematic_3d_verified=len(real) == len(r["render"]), blender_chapters_rendered=max(1, len(shots)) if len(real) == len(r["render"]) else 0, total_chapters=max(1, len(shots)))
 
 

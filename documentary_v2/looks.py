@@ -18,7 +18,7 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import unquote
 
-from documentary_v2 import imagery, packs, relief
+from documentary_v2 import imagery, packs, places, relief
 
 REST = 8                 # films before a ready-made scene may come back
 KEEP = 150               # films remembered
@@ -95,11 +95,20 @@ def assign(needs: list[tuple[int, int]], texts: list[str], pics: list[dict[str, 
     return out
 
 
-def sequence(own: list[dict[str, Any]], place: dict[str, Any] | None, n: int, lead: bool) -> list[dict[str, Any] | None]:
-    """Order inside a chapter: pictures (None) around the map, chart or landscape. The film opens on a picture of its subject."""
-    fixed = ([place] if place else []) + own; fixed = fixed[:n - 1]; out: list[dict[str, Any] | None] = [None] * n; at = 1
-    for s in fixed: out[at] = s; at = at + 2 if at + 2 < n else 0 if not lead and out[0] is None else next((i for i, x in enumerate(out) if x is None), at)
+def weave(built: list[dict[str, Any]], fixed: list[dict[str, Any]], n: int, lead: bool) -> list[dict[str, Any] | None]:
+    """Order inside a chapter: modelled places first, then charts, maps and landscapes, with the photographs (None) spread between them."""
+    solid = built[:1] + fixed + built[1:] if lead else fixed + built; solid = solid[:n]; gaps = n - len(solid); out: list[dict[str, Any] | None] = []
+    for i, s in enumerate(solid):
+        if not lead and i == 0 and gaps: out.append(None); gaps -= 1
+        out.append(s)
+        if gaps and (len(solid) - i - 1 < gaps * 1.01 or i % 2 == 0): out.append(None); gaps -= 1
+    out += [None] * gaps
+    for i in range(1, n - 1):      # one place never follows itself when another shot can stand between
+        if out[i] and out[i - 1] and out[i]["scene"] == out[i - 1]["scene"] and (not out[i + 1] or out[i + 1]["scene"] != out[i]["scene"]): out[i], out[i + 1] = out[i + 1], out[i]
     return out
+
+
+def sky_of(shot: dict[str, Any]) -> str: p = shot.get("params") or {}; return f"{p.get('sky') or ''}{'~' * bool(p.get('mirror'))}"
 
 
 def words_for(pack: dict[str, Any]) -> tuple[str, ...]: return tuple(k for k in pack.get("keywords", []) if not re.search(r"documentary|urdu|hindi|history$", k, re.I))[:5]
@@ -125,27 +134,41 @@ def dress(pack: dict[str, Any], bundle: Path, remembered: list[dict[str, Any]], 
         try: pics = max(pics, find(), key=len)
         except (OSError, ValueError, KeyError) as exc: print(f"[look] no pictures: {exc}")
         if len(pics) >= ENOUGH: break
-    lands = ground(pack, folder, everything, None if collect else imagery.coordinates); seen = {s for r in near for s in r.get("scenes", [])}; room = 2 * sum(bool(p["detail"]) for p in pics) + sum(not p["detail"] for p in pics); total = len(out["chapters"]) * SHOTS["main"]; spare = max(2, total - room) if pics else total; counted: dict[str, int] = {}; turns = [rng.randrange(4), rng.randrange(4)]; landed = 0
+    lands = ground(pack, folder, everything, None if collect else imagery.coordinates); seen = {s for r in near for s in r.get("scenes", [])}; counted: dict[str, int] = {}; turns = [rng.randrange(4), rng.randrange(4)]; landed = 0
     print(f"[look] {len(pics)} pictures of {subject}, {len(lands)} landscapes, colours {pal[0]}, shown as {' and '.join(ways)}, air {mood}")
     loud = [bool(re.search(r"tsunami|\bwaves?\b|sound|heard|blast|earthquake|shock", t, re.I)) and mood == "embers" for t in texts]
     def earth(i: int) -> dict[str, Any] | None:
         nonlocal landed
         if not lands: return None
         k = landed % (4 * len(lands)); g = lands[(k + 1) % len(lands)]; cam = (turns[0] + k // len(lands)) % 4; landed += 1; return {"scene": "terrain", "cam": cam, "weight": 1.0, "params": {**g, "sky": (pal[5], "gold", "day", "dusk")[landed % 4 if landed > 1 else 0], "rings": loud[i], "accent": [min(1.0, c * 1.25) for c in mid], **({"label": ""} if landed > 3 else {})}}
-    needs, plans = [], []
+    needs, plans = [], []; film = " ".join(texts); last_shown = {n: k for k, r in enumerate(reversed(near)) for n in reversed(r.get("scenes", []))}; taken: set[tuple[str, int, str]] = {(x["scene"], x.get("cam", 0), sky_of(x)) for r in near for sec in r.get("shots", []) for x in sec if places.modelled(x)}; uses: dict[str, int] = {}; before = ""
+    def place(c: int, name: str, seed_params: dict[str, Any]) -> dict[str, Any] | None:
+        """This place from a side, or under a sky, that the day's videos have not shown."""
+        base, style = places.split(name); n = places.cameras(name); own_sky = seed_params.get("sky") or ""
+        skies = [own_sky, *(k for k in (places.SKIES[(turns[0] + i) % 5] for i in range(5)) if places.has_sky(name) and k != own_sky and not (base == "lighthouse" and k in ("day", "gold")))]
+        for mirror in ((False, True) if base in places.MIRROR else (False,)):
+            for sky in skies[:3]:
+                for i in range(n):
+                    cam = (seed_params.get("cam", turns[1]) + i) % n; key = (base, cam, f"{sky}{'~' * mirror}")
+                    if key not in taken: taken.add(key); uses[name] = uses.get(name, 0) + 1; return {"scene": base, "cam": cam, "weight": 1.0, "params": {**seed_params.get("params", {}), **style, **places.extras(base, texts[c]), **({"sky": sky} if sky else {}), **({"mirror": True} if mirror else {})}}
+        return None
     for c, sec in enumerate(sections):
-        main = c < len(out["chapters"]); n = SHOTS["main" if main else "short"]
-        if not main: counted = {} if c == len(out["chapters"]) else counted
-        own = []
-        for s in sec["shots"]:
-            data = s["scene"] in packs.DATA_SCENES; k = s["scene"] if not data else s["scene"] + json.dumps(s.get("params"), sort_keys=True)[:80]
-            if counted.get(k, 0) >= (1 if pics or lands else 3) or (not data and (s["scene"] in seen or spare <= 0)): continue
-            counted[k] = counted.get(k, 0) + 1; spare -= 0 if data else 1; own.append(s)
-        row = sequence(own[:n - 1], earth(c) if (c in ((1, 3, 4, 6) if len(lands) > 1 else (1, 4)) if main else True) else None, n, c == 0 or not main); plans.append(row); needs += [(c, j) for j, x in enumerate(row) if x is None]
-    core = imagery.stems(" ".join([subject, pack["title_en"], *pack.get("keywords", [])])); best = sorted((p for p in pics if p["strike"] and imagery.stems(subject) & set(p["words"])), key=lambda p: -(1.5 * len(core & imagery.stems(p["title"])) + p["strike"] / 60)) or pics; chapters = len(out["chapters"]); opening = {(c, 0): best[k % len(best)] for k, c in enumerate([0, *range(chapters, len(sections))]) if best}      # the first second decides whether people stay: the strongest picture of the subject, another one for every video
-    given = {(0, 0): (opening[0, 0], False)} if opening else {}; kept = {p["file"] for (c, _), p in opening.items() if c and p is not opening[0, 0]} if len(pics) >= 12 else set(); given |= assign([x for x in needs if x[0] < chapters and x not in given], texts, [p for p in pics if p["file"] not in kept], start=given); shorts = [x for x in needs if x[0] >= len(out["chapters"])]
+        main = c < len(out["chapters"]); n = SHOTS["main" if main else "short"]; goal = n if not pics else -(-n * 3 // 5)
+        data = [s for s in sec["shots"] if s["scene"] in packs.DATA_SCENES and (k := s["scene"] + json.dumps(s.get("params"), sort_keys=True)[:80]) not in counted and not counted.update({k: 1})] if main else [s for s in sec["shots"] if s["scene"] in packs.DATA_SCENES][:1]
+        asked = {places.name_of(s): s for s in reversed(sec["shots"]) if s["scene"] not in packs.DATA_SCENES}; own = list(data); land = earth(c) if main and c in (1, 4) else None; built: list[dict[str, Any]] = []; here: dict[str, int] = {}
+        while len(built) + len(own) + bool(land) < goal:
+            ranked = sorted(places.fitting(texts[c], film, tuple(asked)), key=lambda x: -(x[0] - 2.2 * uses.get(x[1], 0) - 5 * here.get(x[1], 0) - 3 * (places.split(x[1])[0] == before) - (3 if (ago := last_shown.get(places.split(x[1])[0], 99)) < places.RECENT else 1.5 if ago < REST else 0)))
+            for _, name in ranked:
+                if here.get(name, 0) >= 2: continue
+                w = asked.get(name, {}); x = place(c, name, {"cam": w.get("cam", turns[1]), "sky": (w.get("params") or {}).get("sky"), "params": {k: v for k, v in (w.get("params") or {}).items() if k != "sky"}} if w else {})
+                if x: here[name] = here.get(name, 0) + 1; before = x["scene"]; built.append(x); break
+            else: break
+        if not land and len(built) + len(own) < goal: land = earth(c)
+        row = weave(built, own + ([land] if land else []), n, bool(built)); plans.append(row); needs += [(c, j) for j, x in enumerate(row) if x is None]
+    core = imagery.stems(" ".join([subject, pack["title_en"], *pack.get("keywords", [])])); best = sorted((p for p in pics if p["strike"] and imagery.stems(subject) & set(p["words"])), key=lambda p: -(1.5 * len(core & imagery.stems(p["title"])) + p["strike"] / 60)) or pics; chapters = len(out["chapters"]); opening = {c: ((c, plans[c].index(None)), best[k % len(best)]) for k, c in enumerate([0, *range(chapters, len(sections))]) if best and None in plans[c]}      # the first second decides whether people stay: the strongest picture of the subject, another one for every video
+    lead = opening.get(0, (None, None))[1]; given = {opening[0][0]: (lead, False)} if lead else {}; kept = {p["file"] for c, (_, p) in opening.items() if c and p is not lead} if len(pics) >= 12 else set(); given |= assign([x for x in needs if x[0] < chapters and x not in given], texts, [p for p in pics if p["file"] not in kept], start=given); shorts = [x for x in needs if x[0] >= len(out["chapters"])]
     for c in sorted({x[0] for x in shorts}):
-        first = {(c, 0): (opening[c, 0], False)} if opening else {}; given |= first | assign([x for x in shorts if x[0] == c and x not in first], texts, pics, 4, given | first, True)      # what the documentary has not shown comes first
+        first = {opening[c][0]: (opening[c][1], False)} if c in opening else {}; given |= first | assign([x for x in shorts if x[0] == c and x not in first], texts, pics, 4, given | first, True)      # what the documentary has not shown comes first
     shown = rooms = 0; last = ""; as_seen: set[tuple[str, str]] = set()
     for c, (sec, row) in enumerate(zip(sections, plans)):
         shots = []

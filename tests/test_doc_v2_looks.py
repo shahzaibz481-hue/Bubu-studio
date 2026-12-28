@@ -7,7 +7,7 @@ from unittest import mock
 
 import numpy as np
 
-from documentary_v2 import imagery, looks, packs
+from documentary_v2 import imagery, looks, packs, places
 
 PACKS = {p["id"]: p for p in packs.load_all(Path("data/doc_v2/packs"))}
 
@@ -33,23 +33,37 @@ class LooksTest(unittest.TestCase):
 
     def dress(self, pack, past=(), n=24, pid="x"): return looks.dress(PACKS[pack], self.dir, list(past), pid, fake(n))
 
-    def test_a_film_shows_its_own_subject(self):
-        film, seen = self.dress("krakatoa-loudest-sound"); main = [s for c in film["chapters"] for s in c["shots"]]; own = [s for s in main if s["scene"] in packs.OWN_SCENES]
-        self.assertGreater(len(own), .7 * len(main)); self.assertTrue(film["chapters"][0]["shots"][0]["scene"].startswith("pic_")); self.assertFalse(packs.validate(film)); self.assertIn("terrain", {s["scene"] for s in main}); self.assertTrue(seen["pictures"])
+    def test_a_film_is_mostly_modelled_3d_with_photographs_as_evidence(self):
+        for name in PACKS:
+            with self.subTest(name=name):
+                film, seen = self.dress(name)
+                for sec in film["chapters"] + film["shorts"]: self.assertGreaterEqual(places.share(sec["shots"]), .55, sec["title_en"]); self.assertEqual(len(sec["shots"]), 5)
+                self.assertTrue(seen["pictures"]); self.assertTrue(places.modelled(film["chapters"][0]["shots"][0])); self.assertFalse([b for b in packs.validate(film) if "scene" in b])
 
-    def test_the_film_opens_on_its_strongest_picture_and_the_shorts_on_others(self):
-        film, _ = self.dress("krakatoa-loudest-sound"); first = [c["shots"][0]["params"]["file"] for c in [film["chapters"][0], *film["shorts"]]]; self.assertEqual(first[0], "look/p07.jpg"); self.assertEqual(len(set(first)), 3)
+    def test_places_follow_what_is_told(self):
+        names = lambda film: {s["scene"] for c in film["chapters"] + film["shorts"] for s in c["shots"]}
+        self.assertLessEqual({"tulip_field", "canal_town", "auction_room", "coins"}, names(self.dress("tulip-mania-five-houses")[0])); self.assertLessEqual({"ice_ship", "lifeboat"}, names(self.dress("shackleton-endurance-survival")[0])); self.assertLessEqual({"ocean_ship", "ship_deck"}, names(self.dress("mary-celeste-ghost-ship")[0]))
+        self.assertFalse({"canal_town", "castle", "night_village", "modern_city", "train"} & names(self.dress("mohenjo-daro-water-city")[0])); self.assertIn("under_ice", names(self.dress("lake-vostok-hidden-lake")[0]))
+
+    def test_every_place_exists_and_has_the_cameras_it_promises(self):
+        import re
+        code = Path("documentary_v2/scenes_story.py").read_text() + Path("documentary_v2/scenes.py").read_text()
+        for name in places.PLACES:
+            scene = places.split(name)[0]; self.assertIn(scene, packs.SCENE_NAMES); body = code[code.index(f"def {scene}("):]; body = body[:body.find("\ndef ", 5)]; self.assertGreaterEqual(len(re.findall(r"\], \d+\)", body[body.rindex("s.pick("):])), places.cameras(name), name)
+
+    def test_the_strongest_pictures_are_the_first_ones_of_each_video(self):
+        film, _ = self.dress("krakatoa-loudest-sound"); first = [next(s["params"]["file"] for s in c["shots"] if s["scene"].startswith("pic_")) for c in [film["chapters"][0], *film["shorts"]]]; self.assertEqual(first[0], "look/p07.jpg"); self.assertEqual(len(set(first)), 3)
 
     def test_no_picture_twice_in_the_same_form(self):
         film, _ = self.dress("krakatoa-loudest-sound"); files = [s["params"]["file"] for c in film["chapters"] for s in c["shots"] if s["scene"].startswith("pic_")]; self.assertEqual(len(files), len(set(files)))
 
     def test_no_clip_twice_in_a_whole_day_of_videos(self):
         for n in (9, 14, 24):
-            film, _ = self.dress("krakatoa-loudest-sound", n=n); clips = [(s["scene"], s["params"].get("file"), s["cam"] if s["scene"] == "terrain" else 0) for c in film["chapters"] + film["shorts"] for s in c["shots"] if s["scene"] in packs.OWN_SCENES]; self.assertEqual(len(clips), len(set(clips)), n)
+            film, _ = self.dress("krakatoa-loudest-sound", n=n); clips = [(s["scene"], s["params"].get("file"), s["cam"], looks.sky_of(s)) if places.modelled(s) else (s["scene"], s["params"].get("file")) for c in film["chapters"] + film["shorts"] for s in c["shots"] if s["scene"] not in packs.DATA_SCENES]; self.assertEqual(len(clips), len(set(clips)), n)
 
     def test_ready_made_scenes_of_recent_films_do_not_return(self):
         _, first = self.dress("dutch-east-india-company-voc", pid="a"); film, second = self.dress("krakatoa-loudest-sound", [first], pid="b")
-        self.assertFalse(set(first["scenes"]) & set(second["scenes"])); self.assertNotEqual(first["palette"], second["palette"]); self.assertNotEqual(first["ways"], second["ways"]); self.assertFalse(set(first["pictures"]) & set(second["pictures"]))
+        views = lambda seen: {(s["scene"], s["cam"], looks.sky_of(s)) for sec in seen["shots"] for s in sec if places.modelled(s) and s["scene"] not in packs.DATA_SCENES | {"terrain"}}; self.assertFalse(views(first) & views(second)); self.assertNotEqual(first["palette"], second["palette"]); self.assertNotEqual(first["ways"], second["ways"]); self.assertFalse(set(first["pictures"]) & set(second["pictures"]))
 
     def test_every_waiting_script_gets_a_valid_look_even_without_pictures(self):
         for name in PACKS:
@@ -90,6 +104,10 @@ class LooksTest(unittest.TestCase):
         with mock.patch.object(M, "analyse", return_value=fine), mock.patch.object(M, "caption_sync", return_value=(True, "")), mock.patch.object(M, "narration_clarity", return_value=(True, "")), mock.patch.object(M, "scene_changes", return_value=5), mock.patch.object(looks, "frames_of", return_value=["f0" * 32]), mock.patch.object(looks, "load", return_value=[]), mock.patch.object(qc_gate, "run_qc_gate", side_effect=lambda *a, **k: k["measured"]):
             got = {m[0]: m[1] for m in A.check({"production_id": "p"}, v, r, {}, "c")}
         self.assertTrue(got["own_pictures"]); self.assertTrue(got["visual_variety"])
+
+    def test_a_slideshow_does_not_pass(self):
+        self.assertEqual(places.share([{"scene": "pic_depth", "frames": 30}, {"scene": "ice_ship", "frames": 90}]), .75); self.assertEqual(places.share([{"scene": "pic_wall"}]), 0)
+        self.assertIn('("modelled_3d", built >= least', Path("documentary_v2/auto_producer.py").read_text())
 
     def test_captions_are_read_from_the_article(self):
         got = imagery.in_article("{{Infobox\n| image = Ship one.jpg\n| caption = The [[Ship|old ship]]\n}}\n[[File:Crew_two.jpg|thumb|upright|The crew of the [[Mary Celeste|ship]] in 1872]]"); self.assertEqual(got, {"Ship one.jpg": "The old ship", "Crew two.jpg": "The crew of the ship in 1872"})
