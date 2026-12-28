@@ -15,10 +15,11 @@ import sys
 from pathlib import Path
 from typing import Any
 
-from documentary_v2 import standards as S
+from documentary_v2 import parts, standards as S
 
 NAME = "facebook"          # the file is called facebook.mp4, or facebook_v2.mp4 for a corrected voice
 PICTURE = "crop=1080:810:0:540"          # where `parts.look` puts the film's picture
+CLOSE = f"crop=1080:1080:0:{parts.TOP}"          # and the larger one, which carries its subtitles already
 
 
 def cues_of(vtt: str) -> list[dict[str, Any]]:
@@ -31,19 +32,19 @@ def frames_of(video: Path) -> int:
     return int(subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-count_packets", "-show_entries", "stream=nb_read_packets", "-of", "csv=p=0", str(video)], check=True, capture_output=True, text=True).stdout.strip().strip(","))
 
 
-def make(parts: list[tuple[Path, str]], sound: Path, chapters: list[dict[str, Any]], subject: str, credit: str, out: Path, fps: int = 24) -> Path:
-    """`parts`: every part with the text of its English subtitle file. `chapters`: start and title. `sound`: any file with the whole film's sound."""
+def make(films: list[tuple[Path, str]], sound: Path, chapters: list[dict[str, Any]], subject: str, credit: str, out: Path, fps: int = 24) -> Path:
+    """`films`: every part with the text of its English subtitle file. `chapters`: start and title. `sound`: any file with the whole film's sound."""
     from documentary_v2 import graphics, storyboard as B
-    cues, at = [], 0
-    for video, vtt in parts: cues += [{**c, "start": c["start"] + at / fps, "end": c["end"] + at / fps} for c in cues_of(vtt)]; at += frames_of(video)
-    long = at / fps; plan = {"mode": "clip", "width": 1080, "height": 1920, "duration": long, "cues": cues, "next": "", "part": 1, "parts": 1}; ass = B.write_ass(plan, "", credit, out.with_suffix(".ass"), badge=subject[:24])
+    cues, at, close = [], 0, parts.close_up()
+    for video, vtt in films: cues += [{**c, "start": c["start"] + at / fps, "end": c["end"] + at / fps} for c in cues_of(vtt)]; at += frames_of(video)
+    long = at / fps; plan = {"mode": "clip", "width": 1080, "height": 1920, "duration": long, "cues": [] if close else cues, "next": "", "part": 1, "parts": 1}; ass = B.write_ass(plan, "", credit, out.with_suffix(".ass"), badge=subject[:24])
     from PIL import Image, ImageDraw
     d, f = ImageDraw.Draw(Image.new("L", (8, 8))), graphics.font(80, text="A"); two = lambda name: r"\N".join(graphics.wrap(name, f, 900, d)[:2])
     clock = lambda x: f"{int(x // 3600)}:{int(x // 60 % 60):02d}:{x % 60:05.2f}"; names = [c for c in chapters if c.get("title")]; ends = [*(c["start"] for c in names[1:]), long - 3.0]
     ass.write_text(ass.read_text(encoding="utf-8") + "".join(f"Dialogue: 1,{clock(c['start'])},{clock(min(e, long - 3))},Title,,0,0,0,,{two(c['title'])}\n" for c, e in zip(names, ends) if c["start"] < long - 3), encoding="utf-8")
-    n = len(parts); look = f"split[a][b];[a]scale=108:192:force_original_aspect_ratio=increase,crop=108:192,gblur=sigma=6,eq=brightness=-0.04:saturation=1.45,scale=1080:1920:flags=bicubic[bg];[bg][b]overlay=0:540,setsar=1,ass={ass}:fontsdir={graphics.ASSETS}"
-    graph = "".join(f"[{i}:v]{PICTURE},setpts=PTS-STARTPTS[p{i}];" for i in range(n)) + "".join(f"[p{i}]" for i in range(n)) + f"concat=n={n}:v=1:a=0,{look}[v]"
-    subprocess.run(["ffmpeg", "-v", "error", "-y", *[x for v, _ in parts for x in ("-i", str(v))], "-i", str(sound), "-filter_complex", graph, "-map", "[v]", "-map", f"{n}:a", "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-maxrate", "7M", "-bufsize", "12M", "-pix_fmt", "yuv420p", "-r", str(fps), "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-t", f"{long:.4f}", "-movflags", "+faststart", str(out)], check=True)
+    n = len(films); look = f"split[a][b];[a]scale=108:192:force_original_aspect_ratio=increase,crop=108:192,gblur=sigma=6,eq=brightness=-0.04:saturation=1.45,scale=1080:1920:flags=bicubic[bg];[bg][b]overlay=0:{parts.TOP if close else 540},setsar=1,ass={ass}:fontsdir={graphics.ASSETS}"
+    graph = "".join(f"[{i}:v]{CLOSE if close else PICTURE},setpts=PTS-STARTPTS[p{i}];" for i in range(n)) + "".join(f"[p{i}]" for i in range(n)) + f"concat=n={n}:v=1:a=0,{look}[v]"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", *[x for v, _ in films for x in ("-i", str(v))], "-i", str(sound), "-filter_complex", graph, "-map", "[v]", "-map", f"{n}:a", "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-maxrate", "7M", "-bufsize", "12M", "-pix_fmt", "yuv420p", "-r", str(fps), "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-t", f"{long:.4f}", "-movflags", "+faststart", str(out)], check=True)
     return out
 
 

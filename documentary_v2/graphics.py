@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import hashlib
+import json
 import re
 import subprocess
 from pathlib import Path
@@ -84,6 +85,22 @@ def striking(im: Image.Image) -> float:
     colour = float(np.hypot(rg.std(), yb.std()) + .3 * np.hypot(rg.mean(), yb.mean())); return colour + float(light.std()) - .25 * abs(float(light.mean()) - 115)
 
 
+SMALL_WORDS = {"the", "a", "an", "of", "to", "in", "on", "at", "for", "from", "with", "and", "its", "that", "is", "was", "there", "this", "under", "how", "why", "what", "just"}
+
+
+def poster_words(title: str, below: str = "") -> str:
+    """Two to five words that can be read on a phone in the size of a stamp. The whole title stands next to the picture anyway, so the picture does
+    not repeat it. Words written for a title are in posters.json; otherwise a figure with its unit ("4 KM OF ICE") or a short title as it is.
+    A title that would lose its sense when shortened stays whole."""
+    p = Path("data/doc_v2/posters.json"); ready = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}; name = title.split(":")[0] if ":" in title else ""
+    core = title.split(":")[-1].strip(" ?!."); words = core.split()
+    while words and words[0].lower().strip("'") in SMALL_WORDS: words.pop(0)
+    m = re.search(r"\$?\d[\d,.]*", core); rest = core[m.end():].split()[:3] if m else []
+    while rest and rest[-1].lower() in SMALL_WORDS: rest.pop()
+    short = ready.get(title) or (" ".join([m[0], *rest]) if m and rest and len(core[m.end():].split()) <= 3 else " ".join(words) if 1 < len(words) <= 5 else "")
+    return f"{short.upper()}\n{below or name}".strip() if short else f"{title} {below}".strip()
+
+
 def make_thumbnail(frame: Path, title: str, out: Path, *, portrait: bool = False) -> Path:
     """Poster from a genuine rendered frame, a little closer and richer in colour, with a title that can be read on a phone."""
     W, H = (1080, 1920) if portrait else (1280, 720)
@@ -92,11 +109,15 @@ def make_thumbnail(frame: Path, title: str, out: Path, *, portrait: bool = False
     im = ImageEnhance.Contrast(ImageEnhance.Color(im.crop((x, y, x + W, y + H))).enhance(1.45)).enhance(1.18)
     shade = Image.linear_gradient("L").resize((W, H)).point(lambda v: int(max(0, v - 70) * 1.25)); im.paste(Image.new("RGB", (W, H), (4, 8, 16)), mask=shade)
     d = ImageDraw.Draw(im); size = 150 if portrait else 140
+    if "\n" in title: size = 210 if portrait else 200; title, _, small = title.partition("\n")
+    else: small = ""
     while True:
         f = font(size, display=True, text=title); lines = wrap(title, f, int(W * .92), d)
         if (len(lines) <= (4 if portrait else 2) and max(d.textlength(x, font=f, direction=_dir(x)) for x in lines) <= W * .94) or size <= 44: break
         size -= 6
-    lh = int(size * (2.05 if ARABIC.search(title) else 1.02)); y = H - lh * len(lines) - (260 if portrait else 34)
+    lh = int(size * (2.05 if ARABIC.search(title) else 1.02)); y = H - lh * len(lines) - (260 if portrait else 34) - (110 if small else 0)
     for i, ln in enumerate(lines):
         d.text((W / 2, y + lh * (i + .5)), ln, font=f, fill=(255, 214, 120) if i == 0 else (255, 255, 255), anchor="mm", direction=_dir(ln), stroke_width=max(6, size // 13), stroke_fill=(5, 8, 14))
+    if small:
+        f = font(96, text=small); y += lh * len(lines) + 52; wide = d.textlength(small, font=f); d.rounded_rectangle((W / 2 - wide / 2 - 34, y - 56, W / 2 + wide / 2 + 34, y + 56), 26, fill=(214, 32, 32)); d.text((W / 2, y), small, font=f, fill=(255, 255, 255), anchor="mm")
     im.save(out, quality=90); return out

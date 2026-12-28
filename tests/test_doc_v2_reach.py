@@ -1,0 +1,55 @@
+"""What was added for reach: Roman Urdu hooks, titles in Hindi and Urdu, topics near home, and the layout that waits for the owner."""
+import json
+import tempfile
+import unittest
+from pathlib import Path
+from unittest import mock
+from documentary_v2 import graphics, parts, publisher, rivals, roman, seo_scheduler, storyboard
+
+HI, UR = "डाइवर डरा हुआ ऊपर आया। नीचे लाशें ही लाशें हैं!", "diver ڈرا ہوا اوپر آیا۔ نیچے لاشیں ہی لاشیں ہیں!"
+
+
+class Reach(unittest.TestCase):
+    def test_roman_urdu_reads_like_people_write(self):
+        self.assertEqual(roman.line(HI, UR), "Diver dara hua upar aaya. Neeche laashen hi laashen hain!")
+        self.assertEqual(roman.line("शेयर बाज़ार की कहानी लौंग से शुरू होती है।", "Share بازار کی کہانی لونگ سے شروع ہوتی ہے۔"), "Share bazaar ki kahani laung se shuru hoti hai.")
+
+    def test_every_ready_hook_can_be_written_in_english_letters(self):
+        for f in Path("data/doc_v2/packs").glob("*.json"):
+            d = json.loads(f.read_text(encoding="utf-8"))
+            for x in [d["chapters"][0]["lines"][0], *(s["lines"][0] for s in d["shorts"])]:
+                if x.get("hi"): self.assertRegex(roman.line(x["hi"], x["ur"]), r"^[\x20-\x7e’]+$")
+
+    def test_feeds_open_with_the_hook_and_tiktok_gets_no_urdu_letters(self):
+        seo = seo_scheduler.build_platform_seo("He Saw Dead People Under the Sea", "Science", "The diver came up in fear.", "s", ["Antikythera mechanism", "ancient computer", "shipwreck", "Greek history"], [{"title": "W", "url": "https://x"}], mode="short", subject="Antikythera Mechanism", native=(UR, HI), roman=roman.line(HI, UR))
+        for p in ("tiktok", "instagram"): self.assertTrue(seo[p]["caption"].startswith("Diver dara hua")); self.assertIn("Antikythera", seo[p]["caption"].split("\n")[0])
+        self.assertNotRegex(seo["tiktok"]["caption"], r"[\u0600-\u06ff\u0900-\u097f]"); self.assertTrue(seo["facebook"]["caption"].startswith("Diver dara hua")); self.assertTrue(all(c["passed"] for c in seo["checks"]), seo["checks"])
+
+    def test_youtube_titles_in_the_viewers_language(self):
+        out = publisher.in_their_letters(f"The diver came up.\n\n{UR}\n{HI}\n\nSources", "Antikythera Mechanism"); self.assertEqual(set(out), {"hi", "ur"})
+        self.assertEqual(out["hi"]["title"], f"{HI} | Antikythera Mechanism"); self.assertTrue(all(len(x["title"]) <= 100 and "Sources" in x["description"] for x in out.values()))
+        self.assertEqual(publisher.in_their_letters("Only English here.", "X"), {})
+
+    def test_titles_in_other_languages_are_added_once_and_nothing_else_changes(self):
+        sent, saved = [], []; yt = mock.MagicMock(); yt.videos().list().execute.return_value = {"items": [{"id": "abcdefghijk", "snippet": {"description": f"A\n{HI}", "defaultLanguage": "en"}, "localizations": {"en": {"title": "T"}}}]}
+        yt.videos().update.side_effect = lambda **q: sent.append(q) or mock.MagicMock(); row = {"key": "k", "platform": "youtube", "status": "published", "finished": True, "url": "https://youtu.be/abcdefghijk", "production_id": "p", "title": "T"}
+        with mock.patch.dict("os.environ", {"YT_REFRESH_TOKEN": "x"}), mock.patch("bot.publish._yt", return_value=yt): publisher.localise([row, {**row, "localized": True, "key": "done", "url": "https://youtu.be/zzzzzzzzzzz"}], {"p": {"title": "T"}}, saved.append)
+        self.assertEqual((saved, len(sent), sent[0]["part"], set(sent[0]["body"]["localizations"])), (["k"], 1, "localizations", {"en", "hi"}))
+
+    def test_topics_near_home_count_more_only_when_the_numbers_say_so(self):
+        with tempfile.TemporaryDirectory() as t:
+            v = lambda title, s: {"title": title, "strength": s, "views": 50000, "language": "hi"}; save = lambda rows: (Path(t) / rivals.FILE).write_text(json.dumps({"videos": rows}))
+            self.assertEqual(rivals.home_pull(Path(t)), 1.0); save([v("Lahore Fort", 9)] * 20 + [v("Moon", 1)] * 20); self.assertEqual(rivals.home_pull(Path(t)), 1.4)
+            save([v("Lahore Fort", 9)] * 3 + [v("Moon", 1)] * 20); self.assertEqual(rivals.home_pull(Path(t)), 1.0)
+
+    def test_poster_words_are_short_or_the_whole_title(self):
+        self.assertEqual(graphics.poster_words("Lake Vostok: The Lake Buried Under 4 km of Ice"), "4 KM UNDER ICE\nLake Vostok"); self.assertEqual(graphics.poster_words("The Bridge That Fell in a Storm at Night"), "The Bridge That Fell in a Storm at Night")
+
+    def test_the_closer_layout(self):
+        self.assertNotIn("1080:1080", parts.look(Path("a.ass"), "f")); self.assertIn("crop=1080:1080", parts.look(Path("a.ass"), "f", True)); self.assertIn("between(t", parts.look(Path("a.ass"), "f", True, [(1, 2)]))
+        plan = {"mode": "clip", "width": 1080, "height": 1920, "fps": 24, "duration": 12, "cues": [], "charts": [], "next": "", "lines": [{"start": 0, "end": 5, "ur": UR, "en": "x", "hi": HI}]}
+        with tempfile.TemporaryDirectory() as t:
+            old, new = (storyboard.write_ass(plan, "T", "C", Path(t) / f"{c}.ass", badge="Part 1/6", close=c).read_text() for c in (False, True)); self.assertNotIn("Diver", old); self.assertIn("Diver", new)
+
+
+if __name__ == "__main__": unittest.main()

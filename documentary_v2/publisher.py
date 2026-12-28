@@ -33,9 +33,10 @@ DATA, LOG, PKT = Path("data/doc_v2"), "publish_log.json", timezone(timedelta(hou
 GO_LIVE = "2026-12-25T17:29:00+00:00"   # the owner asked for publishing at this moment; earlier approvals were only reviews
 PLATFORMS = {"main": ("youtube", "facebook"), "short": ("youtube", "tiktok", "instagram", "facebook"), "clip": ("tiktok", "instagram")}
 # The owner left the times to the studio (28 Dec 2026). The start values follow Buffer's 2026 study: evenings from 6 to 11 PM first, then
-# late mornings and midday, nothing in the night. They stand two hours or more apart where the day allows it, and real views reorder them.
-SLOTS = {"youtube": ("18:00", "18:30", "19:30", "20:00", "20:30", "21:30", "22:00", "22:30", "23:30"), "facebook": ("09:00", "12:30", "17:30", "19:30", "21:30"), "tiktok": ("08:00", "10:00", "13:00", "15:30", "17:30", "19:30", "21:30", "23:30"), "instagram": ("09:00", "12:00", "14:00", "16:00", "18:00", "20:00", "22:00", "23:45")}
-MAIN_TIMES = ("18:00", "20:00", "22:00")                           # YouTube's documentaries; its other times are for Shorts
+# late mornings and midday, nothing in the night. On YouTube, 58 of the 60 films that lifted
+# Hindi and Urdu documentary channels in December 2026 (rivals.json) went up before 9 PM, so ours start at 4, 6 and 8 PM. They stand two hours or more apart where the day allows it, and real views reorder them.
+SLOTS = {"youtube": ("16:00", "17:00", "18:00", "18:45", "19:30", "20:00", "20:30", "21:30"), "facebook": ("09:00", "12:30", "17:30", "19:30", "21:30"), "tiktok": ("08:00", "10:00", "13:00", "15:30", "17:30", "19:30", "21:30", "23:30"), "instagram": ("09:00", "12:00", "14:00", "16:00", "18:00", "20:00", "22:00", "23:45")}
+MAIN_TIMES = ("16:00", "18:00", "20:00")                           # YouTube's documentaries; its other times are for Shorts
 A_DAY = {("youtube", "main"): 1, ("youtube", "short"): 2, ("facebook", "main"): 1, ("facebook", "short"): 2}          # 7 films and 14 Shorts a week (owner, 28 Dec 2026)
 OPEN, CLOSED, MAX_TRIES = {"pending", "paused"}, {"withdrawn", "failed"}, 3   # "paused": the owner switched posting off
 
@@ -276,6 +277,30 @@ def finish_youtube(rows: list[dict[str, Any]], items: dict[str, dict[str, Any]],
         save(row["key"]); print(f"[publish] {row['key']}: language and playlist set")
 
 
+def in_their_letters(text: str, subject: str) -> dict[str, dict[str, str]]:
+    """The film's opening line as its title for viewers whose YouTube is in Hindi or Urdu. The line stands in the description already, in both scripts."""
+    out = {}
+    for lang, letters in (("hi", r"[\u0900-\u097f]"), ("ur", r"[\u0600-\u06ff]")):
+        if not (said := next((x.strip() for x in text.split("\n") if len(re.findall(letters, x)) > 12), "")): continue
+        whole = f"{said} | {subject}"; title = whole if len(whole) <= 100 else said if len(said) <= 100 else ""
+        for end in re.finditer(r"[।۔?؟!]", said) if not title else ():          # a long line: as many whole sentences as fit
+            if end.end() + len(subject) + 3 <= 100: title = f"{said[:end.end()]} | {subject}"
+        if title: out[lang] = {"title": title, "description": f"{said}\n\n{text}"[:4900]}
+    return out
+
+
+def localise(rows: list[dict[str, Any]], items: dict[str, dict[str, Any]], save: Callable[[str], Any]) -> None:
+    """YouTube shows a title in the viewer's own language when there is one. The English title stays for everybody else."""
+    todo = {video_id(r["url"]): r for r in rows if r["platform"] == "youtube" and r["status"] in ("scheduled", "published") and r.get("finished") and not r.get("localized") and video_id(r["url"]) and r["production_id"] in items}
+    if not todo or not os.environ.get("YT_REFRESH_TOKEN"): return
+    from bot import publish
+    yt = publish._yt()
+    for v in yt.videos().list(part="snippet,localizations", id=",".join(list(todo)[:50])).execute().get("items", []):
+        row = todo[v["id"]]; item = items[row["production_id"]]; subject = (item.get("seo") or {}).get("subject") or item.get("title") or row["title"]; mine = in_their_letters(v["snippet"]["description"], subject)
+        if mine and v["snippet"].get("defaultLanguage"): yt.videos().update(part="localizations", body={"id": v["id"], "localizations": {**(v.get("localizations") or {}), **mine}}).execute(); print(f"[publish] {row['key']}: title in {' and '.join(mine)}")
+        save(row["key"])
+
+
 def edit_live(rows: list[dict[str, Any]], save: Callable[..., Any]) -> None:
     """Give posts that are already out a better title and text, without posting them again. YouTube and Facebook allow it; TikTok and Instagram do not."""
     todo = [r for r in rows if r.get("edit") and r["status"] in ("scheduled", "published") and r["url"] and r["platform"] in ("youtube", "facebook")]
@@ -434,6 +459,9 @@ def cmd_run(owner: str) -> int:
     except Exception as exc: print(f"::warning::YouTube visibility not checked: {type(exc).__name__}: {str(exc)[:200]}")
     try: finish_youtube(rows, {i["production_id"]: i for i in load(DATA / "review_queue.json", [])}, lambda k: with_state(lambda: mark(DATA, k, finished=True), f"doc-v2: YouTube details set {k}"))
     except Exception as exc: print(f"::warning::YouTube language and playlist not set: {type(exc).__name__}: {str(exc)[:200]}")          # a bonus: it never stops the posting
+    films = {i["production_id"]: i for i in load(DATA / "review_queue.json", [])}
+    try: localise(load(DATA / LOG, []), films, lambda k: with_state(lambda: mark(DATA, k, localized=True), f"doc-v2: Hindi and Urdu title on YouTube {k}"))
+    except Exception as exc: print(f"::warning::Hindi and Urdu titles not set: {type(exc).__name__}: {str(exc)[:200]}")
     now = datetime.now(timezone.utc)
     try: facebook_live(rows, now, lambda k: with_state(lambda: mark(DATA, k, status="published", error=""), f"doc-v2: public on Facebook {k}"))
     except Exception as exc: print(f"::warning::Facebook state not checked: {type(exc).__name__}")

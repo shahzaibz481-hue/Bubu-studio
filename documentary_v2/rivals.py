@@ -3,10 +3,12 @@ Read with YouTube's own free search, once a week. Only facts about their videos 
 `strength` compares a video with the usual video of its own channel, so a small channel's hit counts and a big channel's routine does not."""
 from __future__ import annotations
 
+import json
 import re
 import statistics
 from collections import Counter
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 from typing import Any
 
 FILE, PKT, EVERY_DAYS = "rivals.json", timezone(timedelta(hours=5)), 7
@@ -55,6 +57,19 @@ def summary(videos: list[dict[str, Any]]) -> dict[str, Any]:
                      "kinds": Counter(v["kind"] for v in best).most_common(), "title_letters": int(statistics.median(len(t) for t in titles)), "hindi_letters": share(lambda t: re.search(r"[\u0900-\u097f]", t)), "urdu_letters": share(lambda t: re.search(r"[\u0600-\u06ff]", t)),
                      "question": share(lambda t: "?" in t), "number": share(lambda t: re.search(r"\d", t)), "capitals": share(lambda t: re.search(r"\b[A-Z]{4,}\b", t))}
     return out
+
+
+# Our own part of the world, in the letters the titles are written in.
+HOME = re.compile(r"\b(india\w*|pakistan\w*|bharat|hindustan|south asia\w*|mughal|mogul|punjab|sindh|lahore|karachi|peshawar|delhi|kashmir|indus|harappa\w*|mohenjo\S*|taxila|kohinoor|koh-i-noor|partition|british raj|rupee|abdali|akbar|babur|sikh|tipu|bengal|mumbai|gandhi|howrah|maurya\w*|gandhara)\b"
+                  r"|भारत|हिंदुस्तान|पाकिस्तान|मुग़?ल|अकबर|बाबर|दिल्ली|पंजाब|लाहौर|कश्मीर|हड़प्पा|मोहनजोदड़ो|रुपय|मुंबई|काला पानी|प्रयागराज|निहंग|गांधी|किला|हावड़ा|पटना|ہندوستان|پاکستان|مغل|لاہور|پنجاب", re.I)
+
+
+def home_pull(data: Path) -> float:
+    """How much better films about our own part of the world do for channels like ours: 1.0 (no difference) to 1.4. Counted from what small channels
+    posted, half from the share of hits and half from a neutral start, so that a thin week changes little."""
+    p = data / FILE; seen = [v for v in (json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}).get("videos", []) if v.get("strength") and not v.get("language", "").startswith("en")]
+    rate = lambda group: (sum(v["strength"] >= 3 and v["views"] >= 10000 for v in group) + 5) / (len(group) + 10); near = [v for v in seen if HOME.search(v["title"])]; far = [v for v in seen if not HOME.search(v["title"])]
+    return round(max(1.0, min(1.4, rate(near) / rate(far))), 2) if len(near) >= 8 and len(far) >= 8 else 1.0
 
 
 def due(old: dict[str, Any], now: datetime) -> bool:

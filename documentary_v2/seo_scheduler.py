@@ -95,9 +95,10 @@ def with_channel(text: str) -> str:
     return text.replace("\n\nSources\n", f"\n{line}\n\nSources\n", 1) if "\n\nSources\n" in text else f"{text.rstrip()}\n\n{line}"
 
 
-def build_platform_seo(topic_title: str, category_title: str, hook: str, summary: str, keywords: list[str], sources: list[dict[str, str]], historical_posts: list[dict[str, Any]] | None = None, *, chapters: list[tuple[float, str]] | None = None, mode: str = "main", part: tuple[int, int] = (0, 0), subject: str = "", searches: list[str] | None = None, native: tuple[str, ...] = (), scene: str = "", question: str = "", after: str = "", opening: str = "", style: str = "search", limits: dict[str, dict[str, int]] | None = None) -> dict[str, Any]:
+def build_platform_seo(topic_title: str, category_title: str, hook: str, summary: str, keywords: list[str], sources: list[dict[str, str]], historical_posts: list[dict[str, Any]] | None = None, *, chapters: list[tuple[float, str]] | None = None, mode: str = "main", part: tuple[int, int] = (0, 0), subject: str = "", searches: list[str] | None = None, native: tuple[str, ...] = (), scene: str = "", question: str = "", after: str = "", opening: str = "", style: str = "search", limits: dict[str, dict[str, int]] | None = None, roman: str = "") -> dict[str, Any]:
     """English titles, descriptions, hashtags and tags written separately for each platform. The narration is Urdu, which
     Hindi speakers follow as well; `native` is the opening line in Urdu and Hindi script, for people who search in those letters. `scene` names what one part is about, so that no two parts read the same.
+    `roman` is that line in everyday Urdu written with English letters: it opens the posts in the feeds, because the viewer decides there by the first words.
     `question` is a question the film itself asks: answers in the comments carry a post further than anything written about it."""
     hist = historical_posts or []; kw = [k.strip() for k in keywords if k.strip()][:12]; subject = subject or (kw[0] if kw else topic_title); found = searches or []; name = f"{topic_title} | Part {part[0]}/{part[1]}" if mode == "clip" else topic_title
     named = subject.lower() in topic_title.lower() or any(w in _words(topic_title) for w in _words(subject) if len(w) > 3 and w not in STOP)   # the subject must be in the title: that is what people search
@@ -114,14 +115,14 @@ def build_platform_seo(topic_title: str, category_title: str, hook: str, summary
     short_titles = {"search": _fit(top, *([] if named else [f"{topic_title} | {subject} #Shorts"]), f"{topic_title} #Shorts", f"{topic_title[:top - 9]} #Shorts"), "plain": _fit(top, about_it, topic_title), "question": _fit(top, *([f"{opening} | {subject} #Shorts", f"{opening} | {subject}"] if opening else []), f"{topic_title} #Shorts", topic_title)}
     style = style if style in long_titles and (opening or style != "question") else "search"; long_title, short_title = long_titles[style], short_titles[style]
     tags = _tags([subject, f"{subject} documentary", f"{subject} urdu", f"{subject} hindi", *found, *kw, "Urdu documentary", "documentary in Urdu", category_title], yl["tags"])
-    body = lambda room, *blocks: _blocks(room, [b for b in blocks if b]); social = lambda x, *letters: body(x["caption"], lead, f"{hook}\n{subject} documentary in Urdu / Hindi.", *letters, f"{ask}\n{follow}", tag(x["hashtags"], word(subject), "#documentary", "#urdu", "#hindi"))
+    body = lambda room, *blocks: _blocks(room, [b for b in blocks if b]); social = lambda x, *letters: body(x["caption"], f"{roman} | {lead}" if roman else lead, f"{hook}\n{subject} documentary in Urdu / Hindi.", *letters, f"{ask}\n{follow}", tag(x["hashtags"], word(subject), "#documentary", "#urdu", "#hindi"))
     # TikTok refused both posts that carried the line in Urdu and Hindi letters (26 Dec 2026) and took the ones without it.
     out = {
         "youtube": {"title": long_title, "titles": long_titles, "description": body(yl["description"] - 80, f"{hook}\n{about}", (summary, 2), (own, 1), note, "Chapters\n" + marks if marks else "", f"{ask}", f"Sources\n{src}", tag(yl["hashtags"], word(subject), "#UrduDocumentary", "#Documentary")), "tags": tags, "schedule": when("youtube")},
         "youtube_shorts": {"title": short_title, "titles": short_titles, "description": body(yl["description"] - 80, f"{hook}\n{about}", ask, (own, 1), note, f"Sources\n{src}", tag(min(4, yl["hashtags"]), "#Shorts", word(subject), "#UrduDocumentary")), "tags": tags, "aspect_ratio": "9:16", "schedule": when("youtube_shorts")},
         "tiktok": {"caption": social(tt), "min_spacing_hours": 1.5, "daily_target": 8, "aspect_ratio": "9:16", "schedule": when("tiktok")},
         "instagram": {"caption": social(ig, (own, 1)), "aspect_ratio": "9:16", "schedule": when("instagram")},
-        "facebook": {"title": name[:fb["title"]], "caption": body(fb["caption"], f"{hook}\n{about}", (summary, 2), ask, (own, 1), note, f"Sources\n{src}", tag(fb["hashtags"], word(subject), "#UrduDocumentary")), "aspect_ratio": "16:9 / 9:16", "schedule": when("facebook")},
+        "facebook": {"title": name[:fb["title"]], "caption": body(fb["caption"], roman, f"{hook}\n{about}", (summary, 2), ask, (own, 1), note, f"Sources\n{src}", tag(fb["hashtags"], word(subject), "#UrduDocumentary")), "aspect_ratio": "16:9 / 9:16", "schedule": when("facebook")},
     }
     for k in ("youtube", "youtube_shorts"): out[k]["description"] = with_channel(out[k]["description"])
     return {**out, "style": style, "subject": subject, "searches": found, "checks": seo_checks(out, subject, mode, lim)}
