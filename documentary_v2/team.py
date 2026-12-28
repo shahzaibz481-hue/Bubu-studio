@@ -27,7 +27,7 @@ TAG = "doc-v2-team"
 FRESH = timedelta(hours=20)      # without news the meeting is held once a day
 GAP = .28
 # name: (voice, speed in percent, pitch in Hz)
-WORKERS = {"mahesh": ("hi-IN-MadhurNeural", 2, -18), "pintu": ("ko-KR-HyunsuMultilingualNeural", 10, 22), "gulabo": ("en-US-EmmaMultilingualNeural", 6, 22), "sheru": ("hi-IN-MadhurNeural", 10, 10), "meenu": ("hi-IN-SwaraNeural", 6, 12), "rangeela": ("en-US-AndrewMultilingualNeural", 12, 38), "dakiya": ("en-AU-WilliamMultilingualNeural", 8, 6), "professor": ("en-US-BrianMultilingualNeural", -2, -22), "rani": ("en-US-AvaMultilingualNeural", 6, 14)}
+WORKERS = {"rocky": ("hi-IN-MadhurNeural", 2, -18), "pintu": ("ko-KR-HyunsuMultilingualNeural", 10, 22), "gulabo": ("en-US-EmmaMultilingualNeural", 6, 22), "sheru": ("hi-IN-MadhurNeural", 10, 10), "meenu": ("hi-IN-SwaraNeural", 6, 12), "rangeela": ("en-US-AndrewMultilingualNeural", 12, 38), "dakiya": ("en-AU-WilliamMultilingualNeural", 8, 6), "professor": ("en-US-BrianMultilingualNeural", -2, -22), "rani": ("en-US-AvaMultilingualNeural", 6, 14)}
 STAGES = {"research": ("research", "रिसर्च"), "script": ("script", "स्क्रिप्ट"), "fact_check": ("facts ka check", "फ़ैक्ट्स का चेक"), "storyboard": ("storyboard", "स्टोरीबोर्ड"), "voice": ("awaz", "आवाज़"), "render": ("3D render", "थ्री डी रेंडर"), "assembly": ("editing", "एडिटिंग"), "hosting": ("upload", "अपलोड"), "quality_check": ("quality check", "क्वालिटी चेक"), "review": ("aakhri check", "आख़िरी चेक")}
 Line = tuple[str, str, str]
 
@@ -56,7 +56,7 @@ def facts(data: Path, now: datetime) -> dict[str, Any]:
 def script(f: dict[str, Any], day: int) -> list[Line]:
     """The meeting: who says what, in Roman letters for the screen and in Devanagari for the voice."""
     rng = random.Random(day); n = lambda x: f"{x:,}"; w = spoken.number; out: list[Line] = []; say = lambda who, ro, hi: out.append((who, ro, hi)); pick = rng.choice
-    say("mahesh", *pick([("Assalam o alaikum Boss! Team, sab aa gaye?", "अस्सलाम ओ अलैकुम बॉस! टीम, सब आ गए?"), ("Chalo bhai, meeting shuru! Boss aa gaye hain.", "चलो भाई, मीटिंग शुरू! बॉस आ गए हैं।")]))
+    say("rocky", *pick([("Assalam o alaikum Boss! Team, sab aa gaye?", "अस्सलाम ओ अलैकुम बॉस! टीम, सब आ गए?"), ("Chalo bhai, meeting shuru! Boss aa gaye hain.", "चलो भाई, मीटिंग शुरू! बॉस आ गए हैं।")]))
     say(*pick([("rangeela", "Main to kab se baitha hun!", "मैं तो कब से बैठा हूँ!"), ("pintu", "Pintu haazir, Boss!", "पिंटू हाज़िर, बॉस!"), ("dakiya", "Main urta hua pohancha hun!", "मैं उड़ता हुआ पहुँचा हूँ!"), ("meenu", "Main hun, lekin chai kahan hai?", "मैं हूँ, लेकिन चाय कहाँ है?")]))
     if f["running"]:
         ro, hi = STAGES.get(f["stage"] or "", ("kaam", "काम")); say("sheru", f"{f['running']} ki film ban rahi hai. 10 mein se {f['steps_done']} kaam ho gaye.", f"{f['running']} की फ़िल्म बन रही है। दस में से {w(f['steps_done'])} काम हो गए।"); say("sheru", f"Abhi {ro} chal raha hai.", f"अभी {hi} चल रहा है।")
@@ -66,7 +66,7 @@ def script(f: dict[str, Any], day: int) -> list[Line]:
     if f["next_topic"]: ro, hi = ("Aaj shaam ka topic", "आज शाम का टॉपिक") if f["next_is_today"] else ("Agli film ka topic", "अगली फ़िल्म का टॉपिक"); say("meenu", f"{ro}: {f['next_topic']}.", f"{hi}, {f['next_topic']}।")
     if f["scripts_ready"]: say("meenu", f"Mere paas {f['scripts_ready']} scripts tayyar hain." if f["scripts_ready"] > 1 else "Mere paas sirf 1 script tayyar hai.", f"मेरे पास {w(f['scripts_ready'])} स्क्रिप्ट्स तैयार हैं।" if f["scripts_ready"] > 1 else "मेरे पास सिर्फ़ एक स्क्रिप्ट तैयार है।")
     else: say("meenu", "Script abhi koi tayyar nahi. Main likh rahi hun.", "स्क्रिप्ट अभी कोई तैयार नहीं। मैं लिख रही हूँ।")
-    say("mahesh", f"Pichle 24 ghante mein team ne {f['posted_24h']} post pohancha di." if f["posted_24h"] else "Pichle 24 ghante mein koi post nahi gayi.", f"पिछले चौबीस घंटे में टीम ने {w(f['posted_24h'])} पोस्ट पहुँचा दीं।" if f["posted_24h"] else "पिछले चौबीस घंटे में कोई पोस्ट नहीं गई।")
+    say("rocky", f"Pichle 24 ghante mein team ne {f['posted_24h']} post pohancha di." if f["posted_24h"] else "Pichle 24 ghante mein koi post nahi gayi.", f"पिछले चौबीस घंटे में टीम ने {w(f['posted_24h'])} पोस्ट पहुँचा दीं।" if f["posted_24h"] else "पिछले चौबीस घंटे में कोई पोस्ट नहीं गई।")
     if f["next_post"]: ro, hi = clock(datetime.fromisoformat(f["next_post"])); say("dakiya", f"Agli post {ro} jayegi.", f"अगली पोस्ट {hi} जाएगी।")
     v = f["views"]
     if v:
@@ -75,12 +75,12 @@ def script(f: dict[str, Any], day: int) -> list[Line]:
         if sum(v.values()) < 5000: say("professor", "Boss, abhi kam hain. Main jhoot nahi bolunga.", "बॉस, अभी कम हैं। मैं झूठ नहीं बोलूँगा।")
         say(*pick([("gulabo", "Professor, kabhi achi khabar bhi diya karo!", "प्रोफ़ेसर, कभी अच्छी ख़बर भी दिया करो!"), ("rani", "Professor, thora muskura bhi liya karo!", "प्रोफ़ेसर, थोड़ा मुस्कुरा भी लिया करो!")]))
         if f["best"]: say("professor", f"Achi khabar: sab se aage hai \"{f['best']['title']}\", {n(f['best']['views'])} views.", f"अच्छी ख़बर, सबसे आगे है {f['best']['title']}, {w(f['best']['views'])} व्यूज़।")
-    else: say("mahesh", "Views ke number abhi mujhe mile nahi.", "व्यूज़ के नंबर अभी मुझे मिले नहीं।")
+    else: say("rocky", "Views ke number abhi mujhe mile nahi.", "व्यूज़ के नंबर अभी मुझे मिले नहीं।")
     for x in pick([[("rani", "Kisi brand ki email aaye to mujhe de dena. Jawab main likhungi.", "किसी ब्रैंड की ईमेल आए तो मुझे दे देना। जवाब मैं लिखूँगी।"), ("dakiya", "Aur paise?", "और पैसे?"), ("rani", "Pehle views lao, phir paise!", "पहले व्यूज़ लाओ, फिर पैसे!")], [("rani", "Brands ke liye mera jawab tayyar hai. Bas koi email to aaye!", "ब्रैंड्स के लिए मेरा जवाब तैयार है। बस कोई ईमेल तो आए!"), ("rangeela", "Email nahi aati, tum taj pehan kar baithi ho!", "ईमेल नहीं आती, तुम ताज पहनकर बैठी हो!")]]): say(*x)
-    if f["waiting"]: say("mahesh", f"Boss, {f['waiting']} video{'s' if f['waiting'] > 1 else ''} aap ke Approve ka intezar kar rahi {'hain' if f['waiting'] > 1 else 'hai'}.", f"बॉस, {w(f['waiting'])} वीडियो{'ज़' if f['waiting'] > 1 else ''} आपके अप्रूव का इंतज़ार कर रही {'हैं' if f['waiting'] > 1 else 'है'}।")
-    elif f["needs_owner"]: say("mahesh", "Boss, ek kaam aap ka hai. Production Status mein likha hai.", "बॉस, एक काम आपका है। प्रोडक्शन स्टेटस में लिखा है।")
-    else: say("mahesh", "Boss, aap ka koi kaam baqi nahi. Aap chai piyen.", "बॉस, आपका कोई काम बाक़ी नहीं। आप चाय पिएँ।")
-    say("mahesh", *pick([("Theek hai team, sab kaam par! Allah Hafiz Boss!", "ठीक है टीम, सब काम पर! अल्लाह हाफ़िज़ बॉस!"), ("Meeting khatam! Khuda Hafiz Boss!", "मीटिंग ख़त्म! ख़ुदा हाफ़िज़ बॉस!")])); return out
+    if f["waiting"]: say("rocky", f"Boss, {f['waiting']} video{'s' if f['waiting'] > 1 else ''} aap ke Approve ka intezar kar rahi {'hain' if f['waiting'] > 1 else 'hai'}.", f"बॉस, {w(f['waiting'])} वीडियो{'ज़' if f['waiting'] > 1 else ''} आपके अप्रूव का इंतज़ार कर रही {'हैं' if f['waiting'] > 1 else 'है'}।")
+    elif f["needs_owner"]: say("rocky", "Boss, ek kaam aap ka hai. Production Status mein likha hai.", "बॉस, एक काम आपका है। प्रोडक्शन स्टेटस में लिखा है।")
+    else: say("rocky", "Boss, aap ka koi kaam baqi nahi. Aap chai piyen.", "बॉस, आपका कोई काम बाक़ी नहीं। आप चाय पिएँ।")
+    say("rocky", *pick([("Theek hai team, sab kaam par! Allah Hafiz Boss!", "ठीक है टीम, सब काम पर! अल्लाह हाफ़िज़ बॉस!"), ("Meeting khatam! Khuda Hafiz Boss!", "मीटिंग ख़त्म! ख़ुदा हाफ़िज़ बॉस!")])); return out
 
 
 def speak(who: str, text: str, wav: Path) -> None:

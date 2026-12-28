@@ -9,7 +9,7 @@ from pathlib import Path
 import bpy
 
 SIZE, SAMPLES = 384, 40
-COLOURS = {"mahesh": "8C9BB5", "pintu": "8A5A36", "gulabo": "F29CB8", "sheru": "F2A33A", "meenu": "F3E6D3", "rangeela": "2FB36B", "dakiya": "8FA6C4", "professor": "9A6A45", "rani": "E8682F"}
+COLOURS = {"rocky": "8C9BB5", "pintu": "8A5A36", "gulabo": "F29CB8", "sheru": "F2A33A", "meenu": "F3E6D3", "rangeela": "2FB36B", "dakiya": "8FA6C4", "professor": "9A6A45", "rani": "E8682F"}
 _made = {}
 
 
@@ -114,8 +114,8 @@ def rani(o):      # fox, brand deals: a crown and pearls
     for k in range(-6, 7): a = k / 6 * 1.15 - math.pi / 2; ball((.66 * math.cos(a), .6 * math.sin(a) - .06, -.98 - .12 * math.cos(k / 6 * 1.2)), .065, "FFFDF6", rough=.12)
 
 
-def mahesh(o):      # elephant, the manager: suit, tie and glasses
-    c = COLOURS["mahesh"]; body("1F2A44"); ball((0, -.36, -1.42), (.34, .42, .6), "FFFFFF"); ball((0, 0, 0), (.92, .88, .95), c)
+def rocky(o):      # elephant, the manager: suit, tie and glasses
+    c = COLOURS["rocky"]; body("1F2A44"); ball((0, -.36, -1.42), (.34, .42, .6), "FFFFFF"); ball((0, 0, 0), (.92, .88, .95), c)
     cone((0, -.80, -1.12), .13, .2, "D7263D", (math.pi, 0, 0), .07); cone((0, -.84, -1.45), .16, .55, "D7263D", top=.07)
     for s in (-1, 1):
         ball((s * 1.12, .16, .12), (.52, .14, .66), c, (0, -s * .15, 0)); ball((s * 1.12, .04, .1), (.37, .1, .49), "E7B3B8", (0, -s * .15, 0)); block((s * .36, -.66, -1.2), (.22, .1, .62), "2B3A5E", (.2, 0, s * .5)); cone((s * .3, -.98, -.52), .075, .34, "FFFBEF", (math.pi * .72, 0, s * .25), .02)
