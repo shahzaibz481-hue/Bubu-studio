@@ -429,10 +429,10 @@ def cmd_left(a: argparse.Namespace) -> int:
 def cmd_render(a: argparse.Namespace) -> int:
     from documentary_v2 import render_shard as R
     work = Path(a.work); prod = fetch_bundle(a.pid, work); c = prod["chunks"][a.chunk]; name = slice_name(a.pid, c["id"])
-    if in_actions() and {f"{name}.mp4", f"{name}.json"} <= assets(work_tag(a.pid)).keys(): print(f"[render] {name} already finished"); return 0
+    if in_actions() and not a.again and {f"{name}.mp4", f"{name}.json"} <= assets(work_tag(a.pid)).keys(): print(f"[render] {name} already finished"); return 0
     v = next(x for x in prod["videos"] if x["id"] == c["video"]); s, e = R.shard_range(v["frames"], c["shard"], c["shards"]); frames = work / "frames" / name; t0 = time.time()
     from documentary_v2 import scenes_real; scenes_real.ROOT[0] = work / "bundle"
-    if in_actions(): saved_frames(a.pid, name, frames)
+    if in_actions() and saved_frames(a.pid, name, frames) >= e - s and a.pieces == 1: (frames / f"f_{e - 1:06d}.jpg").unlink(missing_ok=True)          # the machine that joins a slice draws at least one frame: the record of the 3D engine comes from a real drawing
     if a.pieces > 1:          # one of several machines on the same slice: it only draws and saves its share
         n = e - s; left = R.render(v, s + n * a.piece // a.pieces, s + n * (a.piece + 1) // a.pieces, frames, t0 + a.minutes * 60)
         if in_actions(): save_frames(a.pid, name, frames, a.piece)

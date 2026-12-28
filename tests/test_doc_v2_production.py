@@ -39,12 +39,12 @@ class Scripts(unittest.TestCase):
             return max(0, len(todo) - 8)
         def fetch(tag, pattern, folder): folder.mkdir(parents=True, exist_ok=True); [(folder / n).write_bytes(b) for n, b in store.items() if n.startswith(pattern.split("*")[0])]
         def run(**kw):
-            with tempfile.TemporaryDirectory() as t: return A.cmd_render(NS(**{"work": t, "pid": pid, "chunk": 1, "minutes": 1, "piece": 0, "pieces": 1, **kw}))
+            with tempfile.TemporaryDirectory() as t: return A.cmd_render(NS(**{"work": t, "pid": pid, "chunk": 1, "minutes": 1, "piece": 0, "pieces": 1, "again": False, **kw}))
         fake = NS(app=NS(version_string="x"), context=NS(scene=NS(render=NS(engine="x"))))
         with mock.patch.multiple(A, in_actions=lambda: True, assets=lambda tag: {n: 1 for n in store}, fetch_bundle=lambda p, w: prod, download=fetch, upload=lambda tag, *fs: store.update({f.name: f.read_bytes() for f in fs})), mock.patch.object(R, "render", draw), mock.patch.object(R, "encode", lambda fr, a, b, fps, out: out.write_bytes(b"film")), mock.patch.dict(sys.modules, {"bpy": fake, "documentary_v2.scenes_real": NS(ROOT=[None])}), mock.patch.object(sys.modules["documentary_v2"], "scenes_real", NS(ROOT=[None]), create=True):
             self.assertEqual([run(), run()], [75, 75]); self.assertNotIn("part_001.mp4", store); self.assertEqual(run(), 0); self.assertIn("part_001.mp4", store); self.assertEqual(drawn, list(range(20, 40)))          # no frame twice, none missing
             with mock.patch.object(A, "output", lambda **k: k): self.assertEqual(A.cmd_left(NS(work="", pid=pid)), {"chunks": [0]})
-            store.clear(); drawn.clear(); self.assertEqual([run(piece=k, pieces=3) for k in range(3)], [0, 0, 0]); self.assertEqual(run(), 0); self.assertEqual(sorted(drawn), list(range(20, 40)))
+            store.clear(); drawn.clear(); self.assertEqual([run(piece=k, pieces=3) for k in range(3)], [0, 0, 0]); self.assertEqual(run(), 0); self.assertEqual(sorted(drawn), [*range(20, 40), 39])          # the joining machine draws one frame itself, as proof of the engine
 
     def test_every_saved_script_is_valid_and_unique(self):
         self.assertGreaterEqual(len(PACKS), 2)

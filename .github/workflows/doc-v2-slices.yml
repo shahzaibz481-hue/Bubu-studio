@@ -1,6 +1,6 @@
 name: Documentary Studio V2 — Many machines on slow slices
 # Several machines share the frames of slices that are too slow for one, then one of them joins each slice.
-# Ask for it in data/doc_v2/slices_request.json: {"pid": "...", "chunks": [6, 12], "pieces": 5}
+# Ask for it in data/doc_v2/slices_request.json: {"pid": "...", "chunks": [6, 12], "pieces": 5} (0 pieces: only join again)
 on:
   workflow_dispatch:
   push:
@@ -32,6 +32,7 @@ jobs:
   draw:
     name: Slice ${{ matrix.chunk }}, piece ${{ matrix.piece }}
     needs: ask
+    if: needs.ask.outputs.each != '[]'
     runs-on: ubuntu-latest
     timeout-minutes: 345
     strategy:
@@ -61,5 +62,5 @@ jobs:
       fail-fast: false
       matrix:
         chunk: ${{ fromJSON(needs.ask.outputs.chunks) }}
-    env: { PID: "${{ needs.ask.outputs.pid }}", SHARE: "" }
+    env: { PID: "${{ needs.ask.outputs.pid }}", SHARE: "--again" }
     steps: *draw

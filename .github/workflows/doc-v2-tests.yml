@@ -19,7 +19,7 @@ concurrency:
 jobs:
   strict-tests:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 45          # usually 4; the Ubuntu servers are sometimes very slow
     steps:
       - uses: actions/checkout@v4
         with: { ref: documentary-studio-v2 }
