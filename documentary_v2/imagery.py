@@ -57,11 +57,17 @@ GENRE = re.compile(r"\b(myster\w*|unsolved|true|crime|case|cases|history|histori
 GIVEN = stems("mary john james william george david robert thomas charles henry peter paul anna elizabeth sarah michael richard joseph")
 
 
-def key_of(subject: str) -> set[str]: whole = stems(subject); return (whole - GIVEN) or whole          # "Mary" alone does not make it the Mary Celeste
+KINDS = stems("lighthouse isles island islands ship ships expedition cave lake army company river mountain building temple mechanism bridge tower castle palace museum airport factory")
+
+
+def key_of(subject: str) -> set[str]:
+    """The words that make a picture one of this subject: "Mary" alone is not the Mary Celeste, and not every lighthouse is that of the Flannan Isles."""
+    whole = stems(subject); return (whole - GIVEN - KINDS) or (whole - GIVEN) or whole
 
 
 def belongs(q: str, said: set[str], key: set[str]) -> bool:
     """Does a picture found with one of the film's other search words belong to the film? A name or a year is enough; words for a kind of story need the subject itself."""
+    if q.startswith("="): return stems(q) <= said          # chosen by hand for this film (`pictures_of` in its script)
     named = bool(re.search(r"\b[A-Z][a-z]{3,}|\b1\d{3}\b", q)) and not GENRE.search(q); return bool(stems(q)) and stems(q) <= said and (bool(key & said) or named and len(stems(q)) > 1)
 
 
@@ -143,7 +149,7 @@ def search(subject: str, pages: list[str], told: list[str], also: tuple[str, ...
     own += [f'deepcat:"{p}"' for p in pages[:2]]
     for q in dict.fromkeys([*own, *(a for a in also if a not in own)]):
         if sum(not SPARING[0][0].search(p["kind"]) for p in found.values()) >= want: break
-        try: rows = _ask("commons", generator="search", gsrsearch=f"{q} filetype:bitmap", gsrnamespace=6, gsrlimit=50, **INFO)["query"]["pages"]
+        try: rows = _ask("commons", generator="search", gsrsearch=f"{q.lstrip('=')} filetype:bitmap", gsrnamespace=6, gsrlimit=50, **INFO)["query"]["pages"]
         except (OSError, ValueError, KeyError): continue
         take([r for r in sorted(rows, key=lambda r: r.get("index", 99)) if key & (said := stems(json.dumps(r.get("title", "")) + plain(str((r.get("imageinfo") or [{}])[0].get("extmetadata", {}).get("ImageDescription", {}).get("value", "")))[:300])) or (q not in own and belongs(q, said, key))], 1.5 if q in own else 1.2)
     value = lambda p: p["rank"] + .35 * min(4, len(stems(p["about"]) & stems(whole))) + .4 * (p["w"] >= p["h"]) + .8 * p["old"] - 1.2 * bool(SPARING[0][0].search(p["kind"]))
@@ -167,7 +173,7 @@ def museums(subject: str, also: tuple[str, ...] = ()) -> list[dict[str, Any]]:
     """The second place to look when Wikipedia and Wikimedia have too little or do not answer: museums and NASA, found through Openverse (free, no key)."""
     found: dict[str, dict[str, Any]] = {}; key = key_of(subject)
     for q in dict.fromkeys([subject, *also]):
-        try: rows = json.loads(research.fetch(OPENVERSE + urllib.parse.urlencode({"q": q, "license": "cc0,pdm,by", "page_size": 20})))["results"]
+        try: rows = json.loads(research.fetch(OPENVERSE + urllib.parse.urlencode({"q": q.lstrip("="), "license": "cc0,pdm,by", "page_size": 20})))["results"]
         except (OSError, ValueError, KeyError) as exc: print(f"[look] museums: {type(exc).__name__}"); continue
         for r in rows:
             p = museum_picture(r)

@@ -99,7 +99,7 @@ def assign(needs: list[tuple[int, int]], texts: list[str], pics: list[dict[str, 
 def sky_of(shot: dict[str, Any]) -> str: p = shot.get("params") or {}; return f"{p.get('sky') or ''}{'~' * bool(p.get('mirror'))}"
 
 
-def words_for(pack: dict[str, Any]) -> tuple[str, ...]: return tuple(k for k in pack.get("keywords", []) if not re.search(r"documentary|urdu|hindi|history$", k, re.I))[:5]
+def words_for(pack: dict[str, Any]) -> tuple[str, ...]: return tuple("=" + x for x in pack.get("pictures_of", [])) + tuple(k for k in pack.get("keywords", []) if not re.search(r"documentary|urdu|hindi|history$", k, re.I))[:5]
 
 
 def scout(pack: dict[str, Any]) -> dict[str, Any]:

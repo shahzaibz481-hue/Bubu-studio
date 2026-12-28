@@ -807,5 +807,10 @@
     }
   ],
   "origin": "curated",
-  "subject": "Mary Celeste"
+  "subject": "Mary Celeste",
+  "pictures_of": [
+    "brigantine sailing",
+    "Gibraltar harbour",
+    "brig painting sea"
+  ]
 }

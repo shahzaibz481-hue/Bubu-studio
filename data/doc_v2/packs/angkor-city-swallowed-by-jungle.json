@@ -704,5 +704,13 @@
  ],
  "origin": "curated",
  "replaces": "",
- "subject": "Angkor Wat"
+ "subject": "Angkor Wat",
+ "pictures_of": [
+  "Angkor Thom",
+  "Bayon temple",
+  "Ta Prohm",
+  "Khmer empire",
+  "Siem Reap temple",
+  "Henri Mouhot"
+ ]
 }

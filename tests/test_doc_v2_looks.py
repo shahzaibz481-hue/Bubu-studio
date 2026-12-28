@@ -31,6 +31,12 @@ class LooksTest(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory(); self.addCleanup(self.tmp.cleanup); self.dir = Path(self.tmp.name); p = mock.patch("documentary_v2.relief.fetch", hills); p.start(); self.addCleanup(p.stop)
 
+    def test_a_plain_word_does_not_make_a_picture_belong_to_the_film(self):
+        from documentary_v2 import imagery as I, looks
+        key = I.key_of("Flannan Isles Lighthouse"); park = I.stems("Every Kid in a Park at the lighthouse"); self.assertFalse(key & park); self.assertFalse(I.belongs("lighthouse mystery", park, key))
+        self.assertTrue(I.belongs("=lighthouse keeper", I.stems("The lighthouse keeper in 1900"), key)); self.assertFalse(I.belongs("=lighthouse keeper", park, key))
+        self.assertTrue(I.key_of("Black hole")); self.assertEqual(looks.words_for({"pictures_of": ["Ta Prohm"], "keywords": ["Khmer Empire"]}), ("=Ta Prohm", "Khmer Empire"))
+
     def test_a_busy_picture_search_is_remembered(self):
         import json as J
         from unittest import mock
