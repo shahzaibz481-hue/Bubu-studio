@@ -17,7 +17,7 @@ function reply(brand,want,fans){const people=Object.keys(PNAME).filter(k=>fans[k
   return`Hello ${brand||"[brand]"} team,\n\nThank you for writing to Bubu Noir. We make 3D documentaries in everyday Urdu, with English titles and subtitles, about history, mysteries, science and real stories.\n\n${WANT[want][1]}\n\nBefore we agree on anything, please send us:\n1. The product or service and its website\n2. The countries you want to reach\n3. The date you have in mind\n4. Your budget and how you pay\n${people.length?`\nOur followers today: ${people.join(", ")}.\n`:""}\nEvery sponsored video is marked as sponsored, and we only say what we can check.\n\nKind regards,\nBubu Noir`}
 
 /* ---------- the voices: the phone or computer reads the lines, each worker in an own pitch ---------- */
-const TONE={mahesh:[.72,.98],professor:[.55,.94],pintu:[1.45,1.12],gulabo:[1.5,1.04],dakiya:[1.05,1.08],meenu:[1.28,1.02],sheru:[.85,1.06],rangeela:[1.65,1.1],rani:[1.4,.97]};
+const TONE={rocky:[.72,.98],professor:[.55,.94],pintu:[1.45,1.12],gulabo:[1.5,1.04],dakiya:[1.05,1.08],meenu:[1.28,1.02],sheru:[.85,1.06],rangeela:[1.65,1.1],rani:[1.4,.97]};
 const synth=window.speechSynthesis,Mic=window.SpeechRecognition||window.webkitSpeechRecognition;
 let mute_=false,turnId=0,lit=0;
 const nap=n=>new Promise(r=>setTimeout(r,n)),hindi=()=>{const v=synth?synth.getVoices():[];return v.find(x=>/^hi/i.test(x.lang)&&/google/i.test(x.name))||v.find(x=>/^hi/i.test(x.lang))};
@@ -47,7 +47,7 @@ function deaf(){if(ear){ear.off=true;const r=ear;ear=null;try{r.abort()}catch(e)
 async function call(){
   if(playing)stop();live=true;mute_=false;last="";pending=null;quiet_=0;ears=!!Mic;box.classList.add("in");q(".talk").replaceChildren();q(".live .note").hidden=true;for(const e of box.querySelectorAll(".live .off"))e.hidden=true;for(const e of box.querySelectorAll(".live .up"))e.hidden=false;
   if(!Mic){q("[data-t=mic]").hidden=true}const id=hush();status("Team aa rahi hai");q(".live").scrollIntoView({block:"start"});[...box.querySelectorAll(".seats li")].forEach((li,i)=>setTimeout(()=>li.classList.add("here"),i*130));
-  if(await talk(B.JOIN,id)){const n=S.waiting?[{who:"mahesh",ro:S.states.mahesh[0],hi:S.states.mahesh[1]}]:[];if(await talk(n,id))ready()}}
+  if(await talk(B.JOIN,id)){const n=S.waiting?[{who:"rocky",ro:S.states.rocky[0],hi:S.states.rocky[1]}]:[];if(await talk(n,id))ready()}}
 function ready(){if(!live)return;if(ears)listen();else status(Mic?"Bolne ke liye Bolein dabayen, ya neeche likh dein":"Is browser mein mic nahi chalta. Neeche likh dein, ya Chrome mein kholein.")}
 function leave(){live=false;hush();deaf();pending=null;box.classList.remove("in");for(const li of box.querySelectorAll(".seats li"))li.classList.remove("here");for(const e of box.querySelectorAll(".live .off"))e.hidden=false;for(const e of box.querySelectorAll(".live .up"))e.hidden=true}
 async function hear(raw){
