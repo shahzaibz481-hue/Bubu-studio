@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#3b2115"><meta name="robots" content="noindex">
+<title>AI Reverse Engineering</title>
+<script>
+/* The one login of Bubu Studio: the main page keeps it, this page only reads it. Not signed in: back to the login. */
+(function(){const H="872823bdba34049ce52c8bc68e5b03addddf2e965a0c62a900ff15721429b9e0";let ok=false;try{ok=localStorage.getItem("bt-auth")===H||sessionStorage.getItem("bt-auth")===H}catch(e){}if(!ok){location.replace("../");return}document.documentElement.classList.add("authok");try{document.documentElement.dataset.look=localStorage.getItem("bt-look")||"chocolate"}catch(e){}})();
+</script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Figtree:wght@400..800&display=swap" rel="stylesheet" crossorigin="anonymous"><link rel="stylesheet" href="../shared/look.css"><link rel="stylesheet" href="reverse.css"><script src="../shared/look.js" defer></script>
+</head>
+<body class="signed">
+<div class="rv">
+<header><h1><i class="mk" aria-hidden="true"></i><span>AI Reverse<span class="wd"> Engineering</span></span></h1><div class="hb"><a class="btn" href="../?studios">Studios</a><button id="lo" class="btn" type="button">Sign Out</button></div></header>
+<nav class="menu" aria-label="Sections"><a class="ico i-new" href="#new">New analysis</a><a class="ico i-film" href="#projects">Projects</a><a class="ico i-people" href="#characters">Characters</a><a class="ico i-set" href="#settings">Settings</a></nav>
+<main id="view" tabindex="-1"></main>
+</div>
+<nav id="appnav" aria-label="Main menu"><button type="button" class="ico i-new" data-v="new">New</button><button type="button" class="ico i-film" data-v="projects">Projects</button><button type="button" class="ico i-people" data-v="characters">Characters</button><button type="button" class="ico i-set" data-v="settings">Settings</button></nav>
+<dialog id="ask"><form method="dialog"><h2></h2><p></p><div class="row end"><button class="btn" value="no">Cancel</button><button class="btn pr" value="yes"></button></div></form></dialog>
+<p id="toast" role="status" hidden></p>
+<script type="module" src="app.js"></script>
+</body></html>

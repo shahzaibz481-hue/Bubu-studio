@@ -44,14 +44,6 @@ section.hero h2{font-size:clamp(1.7rem,4.4vw,2.7rem);line-height:1.08;max-width:
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Figtree:wght@400..800&display=swap" rel="stylesheet"><link rel="stylesheet" href="../shared/look.css"><link rel="stylesheet" href="../shared/studio.css"><script src="../shared/look.js" defer></script>
 </head>
 <body>
-<section id="lv" class="lw"><div class="box lc">
-<h2>Welcome back</h2>
-<p class="mu sm">Sign in at the <a href="../">main studio</a>, or use the studio passphrase here.</p>
-<input id="pw" class="in1" type="password" placeholder="Studio passphrase" aria-label="Studio passphrase" autocomplete="current-password">
-<button id="lb" class="btn pr">Sign In</button>
-<p id="le" class="bad sm" role="alert"></p>
-<p class="mu sm">Preview passphrase: <code>bubu-preview</code> (SHA-256 verified)</p>
-</div></section>
 <main id="av" class="ct" hidden>
 <header><h1><i class="mk" aria-hidden="true"></i><span>Documentary<span class="w-studio"> Studio</span></span></h1><div><a class="btn" href="../?studios">Studios</a><button id="lo" class="btn">Sign Out</button></div></header>
 <div class="rail"><div class="me"><img src="../shared/bubu-noir.webp" alt="" width="96" height="96"><strong>Bubu Noir</strong><span class="mu sm">Your channel</span></div><nav class="tabs" id="tb" role="tablist" aria-label="Sections"></nav><h2>Accounts</h2><nav class="accs" id="ac" aria-label="Accounts"></nav></div>
@@ -67,10 +59,9 @@ section.hero h2{font-size:clamp(1.7rem,4.4vw,2.7rem);line-height:1.08;max-width:
 <script src="../shared/accounts.js"></script><script src="../shared/analytics.js"></script><script src="../shared/chatbot.js"></script>
 <script>
 "use strict";
-/* Login: same two checks as before, unchanged. */
-const BT_AUTH_HASH="872823bdba34049ce52c8bc68e5b03addddf2e965a0c62a900ff15721429b9e0",H="4c5ac5842276feea46acc52f35d06e2155419f32a002a7c0824eba96446538bd";
+/* The one login of Bubu Studio is on the main page. This page only checks it, and goes there when nobody is signed in. */
+const BT_AUTH_HASH="872823bdba34049ce52c8bc68e5b03addddf2e965a0c62a900ff15721429b9e0";
 function isParentAuthenticated(){try{return localStorage.getItem("bt-auth")===BT_AUTH_HASH||sessionStorage.getItem("bt-auth")===BT_AUTH_HASH}catch(e){return false}}
-async function sha(x){return Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(x)))).map(b=>b.toString(16).padStart(2,"0")).join("")}
 
 const OWNER="shahzaibz481-hue",REPO="Bubu-studio",BRANCH="documentary-studio-v2",RAW=`https://raw.githubusercontent.com/${OWNER}/${REPO}/`,DATA="data/doc_v2/";
 /* RULES-START: mirrors documentary_v2/standards.py; the test suite compares both on the same cases. */
@@ -282,10 +273,8 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!$("av").
 /* What the assistant may read and do here. Commands are filed like decisions: only the owner can confirm them on GitHub. */
 function chat(){if(window.StudioChat)StudioChat.start({studio:"documentary",queue:()=>Q,production:()=>P,posts:()=>L,go,stage:k=>STAGES[k]||k,studioTo:()=>{location.href="../?open=cartoon"},ask:(id,a,note)=>{const i=Q.find(x=>x.production_id===id);if(!i)return;const m=i.mode||"main";go(m==="sample"?"tests":{main:"main",short:"shorts",clip:"parts"}[m]);ask(id,a);if(note)$("dn").value=note},command:c=>send("Command: "+c.command,c),
   schedule:async()=>{const r=await getJSON(BRANCH,"weekly_schedule.json").catch(()=>({})),o={};for(const[d,x]of Object.entries(r.days||{}))if(x.manual_topic&&["locked","approved"].includes(x.status))o[d]=x.manual_topic+" (aap ka chuna hua)";return o}})}
-function enter(){$("lv").hidden=true;$("av").hidden=false;draw();load();chat()}
-$("lb").onclick=async()=>{const h=await sha($("pw").value);if(h===H){sessionStorage.setItem("bubu_auth","1");$("le").textContent="";enter()}else $("le").textContent="Invalid passphrase"};
-$("pw").onkeydown=e=>{if(e.key==="Enter")$("lb").click()};
-$("lo").onclick=()=>{for(const x of["sc","sc-open"]){const e=$(x);if(e)e.remove()}sessionStorage.removeItem("bubu_auth");clearTimeout(timer);$("av").hidden=true;$("lv").hidden=false};
-if(isParentAuthenticated()||sessionStorage.getItem("bubu_auth")==="1")enter();
+function enter(){$("av").hidden=false;draw();load();chat()}
+$("lo").onclick=()=>{try{localStorage.removeItem("bt-auth");sessionStorage.removeItem("bt-auth");sessionStorage.removeItem("bubu_auth")}catch(e){}clearTimeout(timer);location.href="../"};
+if(isParentAuthenticated())enter();else location.replace("../");
 </script>
 </body></html>

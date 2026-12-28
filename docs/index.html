@@ -344,8 +344,9 @@ html.mini .side .bdg{position:absolute;margin:0;transform:translate(10px,-16px)}
    if(h===BT_AUTH.hash){try{if(document.getElementById("gR").checked)localStorage.setItem("bt-auth",h);else{localStorage.removeItem("bt-auth");sessionStorage.setItem("bt-auth",h)}}catch(_){}document.documentElement.classList.add("authok")}
    else er.textContent="Wrong email or password."}catch(x){er.textContent="Could not sign in: "+x.message}
   bt.textContent="Login"}})();</script>
+<style>.door{align-content:start}</style>
 <div id="studioChooser" style="display:none;position:fixed;inset:0;z-index:900;place-items:center;padding:24px 20px;color:#fff">
-  <div class="pick">
+  <div class="pick" style="width:min(1180px,100%)">
     <h2>Choose your studio</h2>
     <p>Jis studio par kaam karna hai, us par click karein.</p>
     <div class="doors">
@@ -356,6 +357,10 @@ html.mini .side .bdg{position:absolute;margin:0;transform:translate(10px,-16px)}
       <a class="door" id="pickDocumentary" href="studio-v2/">
         <img src="shared/scene-doc.webp" alt="" width="1120" height="630">
         <strong>Documentary Studio</strong><span>Daily Urdu documentaries, Shorts and all accounts</span>
+      </a>
+      <a class="door" id="pickReverse" href="reverse/">
+        <img src="shared/scene-reverse.webp" alt="" width="1120" height="630">
+        <strong>AI Reverse Engineering</strong><span>Turn a video into scenes, timings and Google Flow prompts</span>
       </a>
     </div>
   </div>
@@ -368,7 +373,7 @@ html.mini .side .bdg{position:absolute;margin:0;transform:translate(10px,-16px)}
   const show=()=>{if(!inside())picked=false;el.style.display=inside()&&!picked?"grid":"none"};
   const look=(card,name,then)=>window.StudioLook?StudioLook.open(card,name,then):then(()=>{});let opening=false;
   document.getElementById("pickCartoon").onclick=e=>{if(opening)return;opening=true;look(e.currentTarget,"Cartoon Studio",done=>{opening=false;picked=true;show();history.replaceState(null,"",location.pathname+(location.hash||"#home"));done();if(window.StudioLook)StudioLook.enter()})};
-  document.getElementById("pickDocumentary").onclick=e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();if(opening)return;opening=true;const to=e.currentTarget.href;look(e.currentTarget,"Documentary Studio",()=>{try{sessionStorage.setItem("bt-opening","1")}catch(x){}location.href=to})};
+  for(const[id,name]of[["pickDocumentary","Documentary Studio"],["pickReverse","AI Reverse Engineering"]])document.getElementById(id).onclick=e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();if(opening)return;opening=true;const to=e.currentTarget.href;look(e.currentTarget,name,()=>{try{sessionStorage.setItem("bt-opening","1")}catch(x){}location.href=to})};
   addEventListener("pageshow",e=>{if(e.persisted){opening=false;document.querySelectorAll(".opener").forEach(x=>x.remove())}});
   window.chooseStudio=()=>{picked=false;show();document.getElementById("pickCartoon").focus()};
   show();new MutationObserver(show).observe(document.documentElement,{attributes:true,attributeFilter:["class"]});
