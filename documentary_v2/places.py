@@ -15,8 +15,8 @@ OLD = r"\bindus\b|mohenjo|harapp|mesopotam|sumer|babylon|pharaoh|bronze age|b\.?
 
 # name: (words that call it, cameras, may change its sky, the film must also speak of, the film must not speak of)
 PLACES: dict[str, tuple[str, int, bool, str, str]] = {
-    "ice_ship": (r"pack ice|(stuck|trapped|frozen|held|caught)[^.]{0,30}\bice\b|\bice\b[^.]{0,30}(ship|hull|crush)|crushed", 3, True, r"\bships?\b|vessel", ""),
-    "ice_camp": (r"\bcamps?\b|\btents?\b|sledges?|ice floe|\bsled|explorers?|blizzard|\bcold\b|minus|freez", 3, True, r"antarc|arctic|polar|\bice\b", ""),
+    "ice_ship": (r"pack ice|(stuck|trapped|frozen|held|caught)[^.]{0,30}\bice\b|\bice\b[^.]{0,30}(ship|hull|crush)|crushed|squeez\w+|gripp?(ed|ing)|abandon ship|stayed aboard", 3, True, r"\bships?\b|vessel", ""),
+    "ice_camp": (r"\bcamps?\b|\btents?\b|sledges?|ice floe|\bsled|explorers?|blizzard|\bcold\b|minus|freez|on (that|the) ice|floating ice|\bslept\b|marched", 3, True, r"antarc|arctic|polar|\bice\b", ""),
     "lifeboat": (r"lifeboats?|rowed|rowing|open boat|small boats?|\boars?\b|survivors?", 3, True, r"\bsea\b|ocean|\bships?\b", r"in space|apollo"),
     "ship_deck": (r"\bdeck\b|\bcrew\b|captain|\bcabin\b|on board|abandoned|nobody on|sailors?|below decks?", 3, True, r"\bships?\b|sailing", r"spacecraft|submarine|in space|apollo"),
     "under_ice": (r"\bdrill|under (the|this|that) ice|beneath (the|this|that) ice|ice core|borehole|kilomet\w+ of ice|metres of ice", 3, False, r"\bdrill|ice core|borehole", ""),
@@ -26,7 +26,7 @@ PLACES: dict[str, tuple[str, int, bool, str, str]] = {
     "cave_jungle": (r"jungle|\btrees?\b|forest|clouds?\b|sunlight|\bsun\b|\broof\b", 3, False, r"\bcaves?\b.{0,3000}(jungle|forest|trees)|(jungle|forest|trees).{0,3000}\bcaves?\b", r"\bspace|temple"),
     "tulip_field": (r"tulips?|\bbulbs?\b|flowers?|windmills?|\bfields?\b", 3, True, r"tulip|dutch|holland|netherlands|windmill", ""),
     "canal_town": (r"amsterdam|dutch|holland|haarlem|merchants?|\bcanals?\b|\bhouses?\b|\btown\b|\bstreets?\b|\bcity\b", 3, True, r"amsterdam|dutch|holland|haarlem|netherlands|venice|bruges", OLD),
-    "auction_room": (r"auctions?|traders?|taverns?|\bbuyers?\b|bidd|\bsold\b|bargain|\bdeals?\b|contracts?", 3, False, r"1[5-8]\d\d", OLD),
+    "auction_room": (r"auctions?|traders?|taverns?|\bbuyers?\b|bidd|\bsold\b|\bsell(s|er|ers)?\b|raises? a hand|\blowers\b|price is cut|bargain|\bdeals?\b|contracts?", 3, False, r"1[5-8]\d\d", r"\b(19[3-9]|20)\d\d\b|" + OLD),
     "coins": (r"guilders?|profits?|\bprices?\b|fortune|dollars|gold coins|bankrupt|\bdebts?\b|\bmoney\b|\brich\b|wealth|\bpaid\b|\bworth\b|shares?\b", 3, False, "", r"black hole|galax|" + OLD),
     "diving_ball": (r"steel ball|bathyscaphe|submersible|\bdiv(ed?|es|ing)\b|kilomet\w+ (down|under)|\bdeeper\b|the bottom\b|pressure|\bdescen", 3, False, r"\bsea\b.{0,200}(deep|bottom)|deep sea|ocean floor|deepest", r"antarctic lake|\bspace"),
     "moon_ship": (r"\bmoon\b|main ship|small ship|astronauts?|oxygen|in space|\bcrew\b|landing", 3, False, r"\bmoon\b.{0,4000}(apollo|astronaut|landing)|(apollo|astronaut|landing).{0,4000}\bmoon\b", ""),
@@ -36,17 +36,17 @@ PLACES: dict[str, tuple[str, int, bool, str, str]] = {
     "train": (r"\btrains?\b|railways?|railroad|locomotives?|\bstation\b", 3, True, r"railway|railroad|locomotive|\btrains?\b", ""),
     "airplane": (r"air(craft|liners?|planes?)|\bplanes?\b|\bpilots?\b|\bflights?\b|\bflew\b|cockpit", 3, True, r"air(craft|liner|plane)|\bflight\b|\bpilot", r"spacecraft"),
     "laboratory": (r"laborator|scientists?|bacteria|\bdna\b|\bsamples?\b|microb|virus|chemi(st|cal)|\btest(s|ed)\b|experiment|researchers?", 3, False, "", ""),
-    "jungle_temple": (r"jungle|rain ?forest|\bmayan?\b|aztec|temples?|pyramid", 3, True, r"\bmayan?\b|aztec|temples?\b|pyramid", r"egypt"),
+    "jungle_temple": (r"jungle|rain ?forest|\bmayan?\b|aztec|temples?|pyramid|angkor|\btowers\b|\bmoat\b|\broots\b", 3, True, r"\bmayan?\b|aztec|temples?\b|pyramid", r"egypt"),
     "clay_army": (r"soldiers?|\barmy\b|\bclay\b|\bfaces?\b|chariots?|horses?|\bpaint(ed)?\b|weapons?|guard", 3, True, r"terra-?cotta|clay soldiers?", ""),
     "gears": (r"\bgears?\b|\bwheels?\b|clockwork|\bclocks?\b|\bmachines?\b|mechanism|\bteeth\b", 3, False, r"\bgears?\b|clockwork|mechanism|\bclocks?\b.{0,3000}\bwheels?\b|\bwheels?\b.{0,3000}\bclocks?\b", r"\bcars?\b|railway|locomotive"),
     "castle": (r"castles?|fortress|\bkings?\b|knights?|siege|\btowers?\b|\bqueen\b|\barmy\b", 3, True, r"castle|fortress|medieval|knight", OLD + r"|terra-?cotta"),
     "night_village": (r"\bvillages?\b|villagers?|\bnights?\b|\btown\b|\bhomes?\b|disappear", 3, False, r"\bvillage|villagers", OLD + r"|jungle|desert"),
     "hourglass": (r"years later|centur(y|ies)|decades|\btime\b|waited|forgotten|years ago|for years", 3, False, "", ""),
     "ocean_ship": (r"\bships?\b|sailed|sailing|voyages?|harbour|\bfleet\b|\bstorms?\b|atlantic|\bat sea\b", 3, True, r"\bships?\b|sailing|sailed", r"spacecraft|pack ice|in space|apollo"),
-    "mountains:polar": (r"antarctica?|arctic|\bice\b|glaciers?|\bsnow\b|south pole", 3, True, r"antarc|arctic|polar|glacier", ""),
+    "mountains:polar": (r"antarctica?|arctic|\bice\b|glaciers?|\bsnow\b|south pole|mountains?|\bicy\b", 3, True, r"antarc|arctic|polar|glacier", ""),
     "mountains:volcano": (r"volcano\w*|erupt\w*|lava|\bash\b|crater", 3, True, r"volcan|erupt", ""),
-    "mountains": (r"mountains?|himalaya\w*|\bpeaks?\b|summit|climb\w*|\bvalley\b", 3, True, r"mountain|himalaya|\bsummit", r"volcan|antarc|arctic|himalayan? border"),
-    "modern_city": (r"offices?|\bcompany\b|skyscrapers?|new york|headquarters|wall street|investors?|\btoday\b|founders?|bank\b", 3, True, r"(19|20)\d\d", r"tulip|terra-?cotta|angkor|" + OLD),
+    "mountains": (r"mountains?|himalaya\w*|\bpeaks?\b|summit|climb\w*|\bvalley\b|\bforests?\b", 3, True, r"mountain|himalaya|\bsummit|\bforests?\b", r"volcan|antarc|arctic|himalayan? border"),
+    "modern_city": (r"offices?|\bcompany\b|skyscrapers?|new york|headquarters|wall street|investors?|\btoday\b|founders?|\bbanks\b|\bbankers?\b", 3, True, r"(19|20)\d\d", r"tulip|terra-?cotta|angkor|" + OLD),
     "factory": (r"factor(y|ies)|machinery|assembly line|production|industr\w+|\bengines?\b|workers?", 2, False, r"factor(y|ies)|machinery|industr", r"tulip|terra-?cotta|angkor|" + OLD),
     "archive": (r"letters?|\blog\b|last entry|documents?|\breports?\b|newspapers?|investigat\w+|\bcourt\b|\bwrote\b|diar(y|ies)|\bbooks?\b|\brecords?\b|\bwritten\b|scholars?|historians?|\bread\b", 2, False, "", ""),
     "excavation": (r"archaeolog\w+|excavat\w+|\bdug\b|\bburied\b|\bruins?\b|unearth\w*|diggers?|\bdiscover\w+|\bsite\b|heritage", 3, True, r"archaeolog|excavat|unearth", ""),
@@ -60,6 +60,7 @@ PLACES: dict[str, tuple[str, int, bool, str, str]] = {
     "radio_dishes": (r"\bradar\b|radio telescope|antennas?|telescopes?|\bsignals?\b|\bradio\b", 3, True, r"\bradar\b|telescope|\bradio\b", ""),
 }
 COMMON = {"ocean_ship", "mountains:polar", "mountains", "modern_city", "ancient_city"}      # shown often: a more exact place goes first
+OLD_LOOK = {"black_hole", "infall", "star_orbits", "spacetime", "merger", "radio_dishes", "globe", "planet", "ocean_ship", "mountains", "modern_city", "factory", "archive", "excavation", "desert_pyramid", "ancient_city", "drain", "great_bath"}      # places the owner had already seen: only these until data/doc_v2/new_look.json says "approved"
 FILLER = {"hourglass", "archive", "coins", "modern_city", "laboratory"}      # fit many stories, so they only fill up
 
 
@@ -92,6 +93,7 @@ def extras(name: str, section: str, film: str = "") -> dict[str, Any]:
     """Details of a place that follow from the words: money that falls, a jet instead of propellers."""
     if name == "coins": return {"crash": True} if re.search(r"crash|collaps|ruin|worthless|bankrupt|\bfell\b|\blost\b|debt", section, re.I) else {}
     if name == "airplane": return {"style": "jet"} if re.search(r"(19[6-9]|20)\d\d|\bjet\b", section, re.I) else {}
+    if name == "moon_ship": return {"leak": True} if re.search(r"oxygen|explo|\bbang\b|streaming|blew|\btank\b", section, re.I) else {}
     if name == "jungle_temple": return {"style": "khmer"} if re.search(r"angkor|khmer|cambodia", film or section, re.I) else {}      # never a Maya pyramid in Cambodia
     if name == "auction_room": return {"prize": "bulb" if re.search(r"tulip|bulb", section, re.I) else "book"}
     return {}

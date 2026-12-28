@@ -249,7 +249,8 @@ def cmd_plan(a: argparse.Namespace) -> int:
     try:
         if in_actions() and "bundle.tar.gz" in assets(tag): fetch_bundle(pid, work); print("[plan] reusing saved narration and storyboard")
         else:
-            pack, look = looks.dress(pack, bundle, looks.load(DATA / "looks.json"), pid, tries=3 if in_actions() else 1); with_state(lambda: looks.remember(DATA / "looks.json", look), f"doc-v2: look of {pid}"); videos = storyboard_all(pack, bundle, voice.say); prod = {"production_id": pid, "pack": pack, "videos": videos, "chunks": make_chunks(videos)}; atomic_write_json(bundle / "production.json", prod)
+            pack, look = looks.dress(pack, bundle, looks.load(DATA / "looks.json"), pid, tries=3 if in_actions() else 1, new_places=load(DATA / "new_look.json", {}).get("approved") is True)      # a new look goes into no film before the owner has said yes
+            with_state(lambda: looks.remember(DATA / "looks.json", look), f"doc-v2: look of {pid}"); videos = storyboard_all(pack, bundle, voice.say); prod = {"production_id": pid, "pack": pack, "videos": videos, "chunks": make_chunks(videos)}; atomic_write_json(bundle / "production.json", prod)
             if in_actions():
                 with tarfile.open(work / "bundle.tar.gz", "w:gz") as t: t.add(bundle, "bundle")
                 ensure_release(tag, f"Work in progress: {pack['title_en']}", "Temporary render checkpoints for Documentary Studio V2. Removed automatically when the videos are finished."); upload(tag, work / "bundle.tar.gz")
@@ -407,7 +408,7 @@ def check(prod: dict[str, Any], v: dict[str, Any], r: dict[str, Any], seo: dict[
         ("loudness", -12 <= a["lufs"] <= -7, f"{a['lufs']:.1f} LUFS"), ("caption_sync", *sync), ("narration_clarity", *clear)]
     if v["mode"] != "clip":     # the parts are cut from the documentary, which is checked here
         r["marks"] = looks.frames_of(r["picture"]); share, which = looks.likeness(r["marks"], looks.load(DATA / "looks.json"), prod["production_id"]); measured.append(("own_pictures", share <= looks.LIMIT, f"{share:.0%} of the pictures look like an earlier film" + (f" ({which})" if which else "")))
-    if shots: built = places.share(shots); least = .45 if clip else .5; measured.append(("modelled_3d", built >= least, f"{built:.0%} of the running time is modelled 3D, the rest photographs of the subject shown in 3D space"))      # a slideshow does not pass
+    if shots and prod["pack"].get("look", {}).get("new_places", True): built = places.share(shots); least = .45 if clip else .5; measured.append(("modelled_3d", built >= least, f"{built:.0%} of the running time is modelled 3D, the rest photographs of the subject shown in 3D space"))      # a slideshow does not pass
     return run_qc_gate(r["video"], r["thumb"], r["subs"], r["sources"], seo, S.RESOLUTION[v["mode"]], S.RESOLUTION[v["mode"]], measured=measured, is_main_production=v["mode"] in ("main", "sample"), is_sample=v["mode"] == "sample", is_clip=clip, voice_narrated=sync[0], music_present=a["lufs"] > -40, translation_status={k: "ok" if all(x.get(k) for x in v["lines"]) else "incomplete" for k in ("ur", "en", "hi")}, category_title=category, production_id=prod["production_id"], render_engine="blender_3d" if len(real) == len(r["render"]) else "unverified", data_graphics_present=bool(shown), cinematic_3d_verified=len(real) == len(r["render"]), blender_chapters_rendered=max(1, len(shots)) if len(real) == len(r["render"]) else 0, total_chapters=max(1, len(shots)))
 
 

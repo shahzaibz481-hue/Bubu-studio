@@ -1,0 +1,5 @@
+{
+  "approved": false,
+  "what": "Modelled 3D places that follow each sentence (places.py, scenes_story.py)",
+  "note": "Set to true only after the owner has said yes to the sample clip."
+}

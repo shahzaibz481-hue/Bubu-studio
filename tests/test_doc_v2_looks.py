@@ -41,6 +41,13 @@ class LooksTest(unittest.TestCase):
         found = [name for _, name in places.fitting(cave, cave)]
         self.assertEqual(found[0], "cave_jungle"); self.assertNotIn("jungle_temple", found)
 
+    def test_new_places_wait_for_the_owners_yes(self):
+        pack = next(p for p in PACKS.values() if "mohenjo" in p["id"])
+        with mock.patch("documentary_v2.relief.fetch", hills): film, _ = looks.dress(pack, Path(tempfile.mkdtemp()), [], "gate", fake(24), new_places=False)
+        shown = {s["scene"] for sec in film["chapters"] + film["shorts"] for s in sec["shots"]}
+        self.assertFalse(shown & packs.STORY_SCENES); self.assertFalse(film["look"]["new_places"]); self.assertTrue(all(len(sec["shots"]) >= 3 for sec in film["chapters"] + film["shorts"]))
+        self.assertIn('"new_look.json", {}).get("approved") is True', Path("documentary_v2/auto_producer.py").read_text())
+
     def test_a_film_is_mostly_modelled_3d_with_photographs_as_evidence(self):
         for name in PACKS:
             with self.subTest(name=name):
