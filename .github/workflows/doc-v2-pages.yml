@@ -24,7 +24,10 @@ jobs:
       - name: The live page is the newest version and the main site is up
         run: |
           curl -fsSL -o /tmp/main.html "$SITE" && grep -q "bt-auth" /tmp/main.html
-          curl -fsSL -o /tmp/live.html "${SITE}studio-v2/?t=$RANDOM"
+          for i in $(seq 20); do          # GitHub needs some minutes to publish a changed page
+            curl -fsSL -o /tmp/live.html "${SITE}studio-v2/?t=$RANDOM" && cmp -s /tmp/live.html docs/studio-v2/index.html && exit 0
+            sleep 30
+          done
           cmp /tmp/live.html docs/studio-v2/index.html
       - name: Use the live page like the owner does (desktop and phone)
         run: |
