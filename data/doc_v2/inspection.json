@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-28T19:11:03.972732+00:00",
-  "checks": 604,
-  "passed": 598,
+  "checked_at": "2026-12-28T20:00:39.762150+00:00",
+  "checks": 611,
+  "passed": 602,
   "areas": {
     "Scripts": [
-      123,
-      123
+      124,
+      127
     ],
     "Topics": [
       7,
@@ -48,12 +48,12 @@
       4
     ],
     "Records": [
-      33,
-      33
+      35,
+      35
     ],
     "Safety": [
-      16,
-      16
+      17,
+      17
     ],
     "Accounts": [
       4,
@@ -65,6 +65,21 @@
     ]
   },
   "found": [
+    {
+      "area": "Scripts",
+      "should": "Angkor Wat: enough pictures of its own",
+      "found": "7 pictures"
+    },
+    {
+      "area": "Scripts",
+      "should": "D. B. Cooper: enough pictures of its own",
+      "found": "4 pictures"
+    },
+    {
+      "area": "Scripts",
+      "should": "Flannan Isles Lighthouse: enough pictures of its own",
+      "found": "1 pictures"
+    },
     {
       "area": "Posting",
       "should": "youtube: at least an hour between two posts",
@@ -96,12 +111,17 @@
       "found": "not given"
     }
   ],
-  "rounds": 1,
+  "rounds": 2,
   "history": [
     [
       "2026-12-28T19:11:03.972732+00:00",
       598,
       604
+    ],
+    [
+      "2026-12-28T20:00:39.762150+00:00",
+      602,
+      611
     ]
   ]
 }
