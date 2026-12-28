@@ -369,12 +369,17 @@
     "looked_at": "2026-12-28T21:13:45.411463+00:00"
   },
   "flannan-isles-three-keepers": {
-    "pictures": 1,
+    "pictures": 5,
     "seen": [
-      "Peter Maxwell Davies"
+      "Peter Maxwell Davies",
+      "Every Kid in a Park (24872407984)",
+      "Every Kid in a Park (25384481242)",
+      "Every Kid in a Park (25135428509)",
+      "Every Kid in a Park (25410152091)"
     ],
+    "busy": 1,
     "tries": 1,
-    "looked_at": "2026-12-28T19:44:24.199837+00:00"
+    "looked_at": "2026-12-28T21:20:04.384368+00:00"
   },
   "mary-celeste-ghost-ship": {
     "pictures": 11,
