@@ -1770,5 +1770,600 @@
       "fc00ff80f7e0777066b666f666867686f176fb62f520f260fc20fd30fb20ff00",
       "fc00ff80e5e0673066b66692658664967072f062e320f260e820fd20bf209d20"
     ]
+  },
+  {
+    "pid": "doc2-20261228-history-civi-11dd5f5d",
+    "pack_id": "mohenjo-daro-water-city",
+    "title": "Mohenjo-daro: The City That Mastered Water",
+    "palette": "moss",
+    "ways": "pic_wall+pic_tiles",
+    "scenes": [
+      "ancient_city",
+      "drain",
+      "excavation",
+      "great_bath",
+      "old_well",
+      "river_city",
+      "signs"
+    ],
+    "pictures": [
+      "Mohenja-daro excavations 1924",
+      "The Great Bath at Mohenjo-daro. Wellcome L0005461",
+      "Man fighting lions. Mohenjo-daro",
+      "Mohenjo-daro-2010",
+      "Mohenjodaro bath",
+      "Etched carnelian bead of the Indus Valley Civilization",
+      "Lower Indus River valley, Pakistan (MODIS 2017-02-14)"
+    ],
+    "shots": [
+      [
+        {
+          "scene": "ancient_city",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {},
+          "at": 0.0
+        },
+        {
+          "scene": "great_bath",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {},
+          "at": 0.5
+        },
+        {
+          "scene": "drain",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {},
+          "at": 1.0
+        },
+        {
+          "scene": "ancient_city",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {},
+          "at": 2.0
+        },
+        {
+          "scene": "pic_depth",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p02.jpg",
+            "credit": "CC BY 4.0, Wikimedia Commons",
+            "tone": [
+              0.427,
+              0.561,
+              0.235
+            ],
+            "mood": "dust"
+          },
+          "at": 4.0
+        }
+      ],
+      [
+        {
+          "scene": "map3d",
+          "cam": 0,
+          "weight": 1.5,
+          "params": {
+            "center": [
+              27.6,
+              70.6
+            ],
+            "span": 21,
+            "highlight": [
+              "Pakistan"
+            ],
+            "rivers": [
+              [
+                [
+                  34.0,
+                  72.3
+                ],
+                [
+                  32.0,
+                  71.2
+                ],
+                [
+                  29.0,
+                  70.6
+                ],
+                [
+                  27.7,
+                  68.7
+                ],
+                [
+                  26.4,
+                  68.0
+                ],
+                [
+                  25.4,
+                  68.3
+                ],
+                [
+                  24.1,
+                  67.6
+                ]
+              ]
+            ],
+            "markers": [
+              {
+                "label": "Mohenjo-daro",
+                "lat": 27.33,
+                "lon": 68.14,
+                "main": true
+              },
+              {
+                "label": "Harappa",
+                "lat": 30.63,
+                "lon": 72.86
+              },
+              {
+                "label": "Dholavira",
+                "lat": 23.89,
+                "lon": 70.21
+              }
+            ]
+          },
+          "at": 0.0
+        },
+        {
+          "scene": "river_city",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {},
+          "at": 1.0
+        },
+        {
+          "scene": "ancient_city",
+          "cam": 3,
+          "weight": 1.0,
+          "params": {},
+          "at": 3.0
+        },
+        {
+          "scene": "ancient_city",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {},
+          "at": 4.0
+        },
+        {
+          "scene": "pic_wall",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p05.jpg",
+            "credit": "Comrogues from San Francisco, California, CC BY 2.0, Wikimedia Commons",
+            "tone": [
+              0.427,
+              0.561,
+              0.235
+            ],
+            "mood": "dust",
+            "more": [
+              "look/p10.jpg",
+              "look/p04.jpg",
+              "look/p06.jpg",
+              "look/p07.jpg"
+            ]
+          },
+          "at": 5.0
+        }
+      ],
+      [
+        {
+          "scene": "old_well",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {},
+          "at": 0.0
+        },
+        {
+          "scene": "old_well",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {},
+          "at": 1.0
+        },
+        {
+          "scene": "ancient_city",
+          "cam": 4,
+          "weight": 1.0,
+          "params": {},
+          "at": 2.625
+        },
+        {
+          "scene": "drain",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {},
+          "at": 3.235
+        },
+        {
+          "scene": "pic_tiles",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p01.jpg",
+            "credit": "public domain, Wikimedia Commons",
+            "tone": [
+              0.427,
+              0.561,
+              0.235
+            ],
+            "mood": "dust"
+          },
+          "at": 4.0
+        }
+      ],
+      [
+        {
+          "scene": "drain",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {},
+          "at": 0.0
+        },
+        {
+          "scene": "ancient_city",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "sky": "day"
+          },
+          "at": 2.0
+        },
+        {
+          "scene": "drain",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "sky": "day"
+          },
+          "at": 3.0
+        },
+        {
+          "scene": "ancient_city",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "sky": "day"
+          },
+          "at": 4.0
+        },
+        {
+          "scene": "pic_wall",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p06.jpg",
+            "credit": "Ernest John Henry Mackay (5 July 1880 – 2, public domain, Wikimedia Commons",
+            "tone": [
+              0.427,
+              0.561,
+              0.235
+            ],
+            "mood": "dust",
+            "more": [
+              "look/p04.jpg",
+              "look/p01.jpg",
+              "look/p02.jpg",
+              "look/p03.jpg"
+            ]
+          },
+          "at": 5.0
+        }
+      ],
+      [
+        {
+          "scene": "great_bath",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {},
+          "at": 0.0
+        },
+        {
+          "scene": "bars",
+          "cam": 0,
+          "weight": 1.1,
+          "params": {
+            "title": "The Great Bath",
+            "values": [
+              12,
+              7,
+              2.4
+            ],
+            "labels": [
+              "Length",
+              "Width",
+              "Depth"
+            ],
+            "unit": "m"
+          },
+          "at": 1.0
+        },
+        {
+          "scene": "great_bath",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {},
+          "at": 2.0
+        },
+        {
+          "scene": "ancient_city",
+          "cam": 3,
+          "weight": 1.0,
+          "params": {
+            "sky": "day"
+          },
+          "at": 3.0
+        },
+        {
+          "scene": "pic_tiles",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p04.jpg",
+            "credit": "Comrogues from San Francisco, California, CC BY 2.0, Wikimedia Commons",
+            "tone": [
+              0.427,
+              0.561,
+              0.235
+            ],
+            "mood": "dust"
+          },
+          "at": 4.6
+        }
+      ],
+      [
+        {
+          "scene": "timeline",
+          "cam": 0,
+          "weight": 1.7,
+          "params": {
+            "events": [
+              {
+                "when": "2500 BCE",
+                "label": "City built"
+              },
+              {
+                "when": "1900 BCE",
+                "label": "Decline begins"
+              },
+              {
+                "when": "1920s",
+                "label": "Excavations"
+              },
+              {
+                "when": "1980",
+                "label": "World Heritage"
+              }
+            ]
+          },
+          "at": 0.0
+        },
+        {
+          "scene": "pic_wall",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p10.jpg",
+            "credit": "Jeff Schmaltz, MODIS Land Rapid Response, public domain, Wikimedia Commons",
+            "tone": [
+              0.427,
+              0.561,
+              0.235
+            ],
+            "mood": "dust",
+            "more": [
+              "look/p01.jpg",
+              "look/p02.jpg",
+              "look/p04.jpg",
+              "look/p03.jpg"
+            ]
+          },
+          "at": 1.0
+        },
+        {
+          "scene": "river_city",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {},
+          "at": 2.588
+        },
+        {
+          "scene": "signs",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {},
+          "at": 4.0
+        },
+        {
+          "scene": "excavation",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {},
+          "at": 5.0
+        }
+      ],
+      [
+        {
+          "scene": "excavation",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {},
+          "at": 0.0
+        },
+        {
+          "scene": "ancient_city",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "sky": "day"
+          },
+          "at": 1.0
+        },
+        {
+          "scene": "drain",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "sky": "day"
+          },
+          "at": 3.0
+        },
+        {
+          "scene": "pic_wall",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p03.jpg",
+            "credit": "Ernest John Henry Mackay (5 July 1880 – 2, public domain, Wikimedia Commons",
+            "tone": [
+              0.427,
+              0.561,
+              0.235
+            ],
+            "mood": "dust",
+            "more": [
+              "look/p04.jpg",
+              "look/p01.jpg",
+              "look/p02.jpg",
+              "look/p05.jpg"
+            ]
+          },
+          "at": 4.0
+        },
+        {
+          "scene": "ancient_city",
+          "cam": 4,
+          "weight": 1.0,
+          "params": {
+            "sky": "day"
+          },
+          "at": 5.0
+        }
+      ],
+      [
+        {
+          "scene": "drain",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "sky": "day"
+          },
+          "at": 0.0
+        },
+        {
+          "scene": "ancient_city",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "sky": "gold"
+          },
+          "at": 1.0
+        },
+        {
+          "scene": "drain",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "sky": "gold"
+          },
+          "at": 2.556
+        },
+        {
+          "scene": "ancient_city",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "sky": "gold"
+          },
+          "at": 4.438
+        },
+        {
+          "scene": "pic_depth",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p06.jpg",
+            "credit": "Ernest John Henry Mackay (5 July 1880 – 2, public domain, Wikimedia Commons",
+            "tone": [
+              0.427,
+              0.561,
+              0.235
+            ],
+            "mood": "dust"
+          },
+          "at": 6.0
+        }
+      ],
+      [
+        {
+          "scene": "great_bath",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "sky": "day"
+          },
+          "at": 0.0
+        },
+        {
+          "scene": "pic_depth",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p03.jpg",
+            "credit": "Ernest John Henry Mackay (5 July 1880 – 2, public domain, Wikimedia Commons",
+            "tone": [
+              0.427,
+              0.561,
+              0.235
+            ],
+            "mood": "dust"
+          },
+          "at": 1.0
+        },
+        {
+          "scene": "bars",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "title": "The Great Bath",
+            "values": [
+              12,
+              7,
+              2.4
+            ],
+            "labels": [
+              "Length",
+              "Width",
+              "Depth"
+            ],
+            "unit": "m"
+          },
+          "at": 2.0
+        },
+        {
+          "scene": "great_bath",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "sky": "day"
+          },
+          "at": 3.6
+        },
+        {
+          "scene": "signs",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {},
+          "at": 5.571
+        }
+      ]
+    ]
   }
 ]
