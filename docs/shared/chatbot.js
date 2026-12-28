@@ -57,13 +57,14 @@ function command(raw,o={}){
   if(act&&!ask){const from=act==="approve"?items.filter(i=>i.status==="ready_for_review"):items.filter(i=>["ready_for_review","approved"].includes(i.status));const c=raw.search(/[:：]/);if(act==="approve"&&from.length>1&&has(t,"all")&&!/part\s*\d|short\s*\d/.test(t))return{do:"decide",act,hits:from,every:true};return{do:"decide",act:act==="revise"?"revision":act,hits:pickVideo(t.split(/[:：]/)[0],from),note:c>=0?raw.slice(c+1).trim():""}}
   if(act&&ask)return{do:"waiting"};
   if(has(t,"avoid")){const x=rest(raw);return x.length>2?{do:"avoid",topic:x}:{do:"unclear",why:"avoid"}}
-  if(has(t,"topic")||(d&&/[:：]/.test(raw))){if(has(t,"auto"))return{do:"topic",day:d||studioDay(now,1),topic:""};const x=rest(raw);if(!ask&&x.length>1&&(/[:：]/.test(raw)||has(t,"change")||d))return{do:"topic",day:d||studioDay(now,1),topic:x,guessed:!d};return{do:"week",day:d}}
+  const soon=studioDay(new Date(now.getTime()+12*36e5),1);      // a new script needs some hours, so never the film of the next few
+  if(has(t,"topic")||(d&&/[:：]/.test(raw))){if(has(t,"auto"))return{do:"topic",day:d||studioDay(now,1),topic:""};const x=rest(raw);if(!ask&&x.length>1&&(/[:：]/.test(raw)||has(t,"change")||d))return{do:"topic",day:d||soon,topic:x,guessed:!d};return{do:"week",day:d}}
   const no=/(^|\s)(mat|na|nahi) (kar|kr|bhej)|(मत|ना|नहीं) (कर|भेज)|مت کر/.test(t);
   if(has(t,"post")&&(has(t,"off")||(no&&!ask)))return{do:"switch",what:"posting",on:false,...(p?{p}:{})};
   if(has(t,"post")&&has(t,"on")&&!ask)return{do:"switch",what:"posting",on:true,...(p?{p}:{})};
   if((has(t,"make")||has(t,"documentary"))&&has(t,"off"))return{do:"switch",what:"production",on:false};
   const on_=/(^|\s)(par|pe|per|pr|pa|پر|पर|पे)(?=\s|$)/.test(t)&&has(t,["banao","bana do","bnao","bna do","likho","likh do","بناؤ","بنا دو","लिखो","लिख दो","बनाओ","बना दो","बनानी","banani"]);
-  if(on_&&!ask){const x=about(rest(raw).replace(/(^|\s)(script|film|likho|likh|abhi|ek|new|nayi|naya|स्क्रिप्ट|लिखो|लिख|बना|अभी|एक|नई|नया|اسکرپٹ|لکھو)(?=\s|$)/gi," "));if(x.length>2)return{do:"topic",day:d||studioDay(now,1),topic:x,guessed:!d}}
+  if(on_&&!ask){const x=about(rest(raw).replace(/(^|\s)(script|film|likho|likh|abhi|ek|new|nayi|naya|स्क्रिप्ट|लिखो|लिख|बना|अभी|एक|नई|नया|اسکرپٹ|لکھو)(?=\s|$)/gi," "));if(x.length>2)return{do:"topic",day:d||soon,topic:x,guessed:!d}}
   if((has(t,"make")||has(t,"documentary"))&&!ask&&has(t,"now"))return{do:"start"};
   if((has(t,"make"))&&!ask&&has(t,"on"))return{do:"switch",what:"production",on:true};
   if(has(t,"best"))return{do:"best",p,by:has(t,"likes")?"likes":"views"};
