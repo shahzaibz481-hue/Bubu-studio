@@ -33,7 +33,7 @@ function themes(){
   b.onclick=()=>{theme(saved());d.showModal()};d.onclick=e=>{const t=e.target.closest("[data-theme-id]");if(t)theme(t.dataset.themeId,true);else if(e.target===d||e.target.closest(".hd button"))d.close()};
   addEventListener("storage",e=>{if(e.key==="bt-look")theme(saved())});theme(saved())}
 /* The menu at the bottom of a phone. It only presses the buttons of the page's own menu, so both always agree. */
-const APPS={documentary:[["overview","Home",["overview","status"]],["pending","Review",["pending"]],["main","Videos",["main","shorts","parts","tests","approved","rejected","revision"]],["analytics","Analytics",["analytics"]],["youtube","Accounts",["youtube","tiktok","instagram","facebook"]]],
+const APPS={documentary:[["overview","Home",["overview","team","status"]],["pending","Review",["pending"]],["main","Videos",["main","shorts","parts","tests","approved","rejected","revision"]],["analytics","Analytics",["analytics"]],["youtube","Accounts",["youtube","tiktok","instagram","facebook"]]],
  cartoon:[["home","Home",["home"]],["approve","Approvals",["approve"]],["youtube","Accounts",["youtube","tiktok","instagram","facebook"]],["stats","Results",["stats"]],["more","More",[]]]};
 function menu(){
   const doc=!!$("tb"),from=doc?$("av"):$("side"),app=doc?$("av"):null,items=doc?APPS.documentary:APPS.cartoon;if(!from)return;
