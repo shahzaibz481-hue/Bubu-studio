@@ -31,6 +31,15 @@ class LooksTest(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory(); self.addCleanup(self.tmp.cleanup); self.dir = Path(self.tmp.name); p = mock.patch("documentary_v2.relief.fetch", hills); p.start(); self.addCleanup(p.stop)
 
+    def test_a_busy_picture_search_is_remembered(self):
+        import json as J
+        from unittest import mock
+        from documentary_v2 import imagery, looks
+        pack = {"id": "x", "title_en": "Angkor Wat", "subject": "Angkor Wat", "keywords": [], "sources": [], "chapters": [], "shorts": []}
+        with mock.patch.object(imagery.research, "fetch", lambda *a, **k: J.dumps({"error": {"code": "too-busy"}})), mock.patch.object(imagery.time, "sleep"): row = looks.scout(pack)
+        self.assertEqual(row["pictures"], 0); self.assertGreater(row["busy"], 0)
+        with mock.patch.object(imagery, "candidates", lambda *a: []): self.assertNotIn("busy", looks.scout(pack))
+
     def test_an_old_city_has_no_skyscrapers(self):
         from documentary_v2 import places
         film = "In 1845 two ships left. In 1850 the officers waited in London. In 2014 the company found one."; names = lambda t: [n for _, n in places.fitting(t, film, ("modern_city",))]

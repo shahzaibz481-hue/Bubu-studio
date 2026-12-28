@@ -40,7 +40,7 @@ RAW = f"https://raw.githubusercontent.com/{S.REPO}/{BRANCH}/"
 SUBS = "data/doc_v2/subtitles"   # small text files; the dashboard player can only load them from here
 DATA = Path("data/doc_v2")
 STAGES = ("research", "script", "fact_check", "storyboard", "voice", "render", "assembly", "quality_check", "hosting", "review")
-CHUNK_FRAMES = 260
+CHUNK_FRAMES = 170          # at 80 seconds a frame under four hours; 260 once needed six, and a machine gets five and a third
 MAX_ATTEMPTS = 4
 LONG_CHUNK, MACHINES, LONG_ENDS = 130, 18, (12, 40)          # Sunday's long film is drawn in short slices by day and rests from 5:40 PM Pakistan time, when the daily film needs the machines
 RESERVE_DAYS = 14      # scripts kept ready
@@ -350,9 +350,9 @@ def cmd_scout(a: argparse.Namespace) -> int:
     """Look on the internet for pictures of every waiting script. One with too few is told last, and the writer writes another in its place."""
     until = time.time() + min(a.minutes, 40) * 60; used = {h.get("pack_id") for h in load_topic_history(DATA / "topics.json") if h.get("status") != "superseded"}; waiting = [p for p in packs.load_all(DATA / "packs") if p["id"] not in used and not p.get("remake_of")]
     for p in waiting:
-        stock = load(DATA / "picture_stock.json", {}); old = stock.get(p["id"], {}); again = not old or old["pictures"] < looks.ENOUGH and old.get("tries", 1) < 3      # a poor answer may only have been a busy site
+        stock = load(DATA / "picture_stock.json", {}); old = stock.get(p["id"], {}); again = not old or old["pictures"] < looks.ENOUGH and (old.get("tries", 1) < 3 or bool(old.get("busy")))      # a poor answer may only have been a busy site
         if not again or time.time() > until: continue
-        row = {**looks.scout(p), "tries": old.get("tries", 0) + 1, "looked_at": utc_now_iso()}; print(f"[scout] {p['title_en']}: {row['pictures']} pictures {row['seen']}")
+        row = looks.scout(p); row.update(tries=old.get("tries", 0) + (not row.get("busy")), looked_at=utc_now_iso()); print(f"[scout] {p['title_en']}: {row['pictures']} pictures {row['seen']}")
         with_state(lambda: atomic_write_json(DATA / "picture_stock.json", {**load(DATA / "picture_stock.json", {}), p["id"]: row}), f"doc-v2: pictures found for {p['id']}")
     return 0
 

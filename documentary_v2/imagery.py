@@ -28,13 +28,16 @@ COMMON = set("about above after again against almost along already also although
 SPARING = ((re.compile(r"\b(landsat|sentinel|copernicus|noaa|viirs|modis|dnb|satellites?|world ?wind|suomi|nasa|from space|esa\d*|himawari)\b", re.I), 4), (re.compile(r"\b(pumice|rock|specimen|mineral|sample|coins?|fragment|sherds?|ash|aske|bottle|jar|vial|plaque|memorial|grave\w*|newspaper|herald|gazette|tribune)\b", re.I), 2))      # kinds that look alike: only a few of each in a film
 
 
+BUSY = [0]          # questions that got no answer since the last look: a low number of pictures then says nothing
+
+
 def _ask(site: str, **q: Any) -> dict[str, Any]:
     """An answer of the site; when its search is busy (an "error" with status 200), the question is asked again."""
     for attempt in range(4):
         got = json.loads(research.fetch(SITES[site] + urllib.parse.urlencode({"format": "json", "formatversion": 2, "action": "query", **q})))
         if "error" not in got: return got
         if attempt < 3: time.sleep(20 * (attempt + 1))
-    print(f"[look] {site}: {got['error'].get('code')} {str(got['error'].get('info'))[:120]}"); raise OSError("no answer")
+    BUSY[0] += 1; print(f"[look] {site}: {got['error'].get('code')} {str(got['error'].get('info'))[:120]}"); raise OSError("no answer")
 
 
 def plain(t: str) -> str:

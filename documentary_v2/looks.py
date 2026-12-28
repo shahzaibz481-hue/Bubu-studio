@@ -104,8 +104,8 @@ def words_for(pack: dict[str, Any]) -> tuple[str, ...]: return tuple(k for k in 
 
 def scout(pack: dict[str, Any]) -> dict[str, Any]:
     """How many usable pictures the internet has for a waiting script, without loading them."""
-    found = imagery.candidates(pack.get("subject") or pack["title_en"], pages_of(pack), told(pack["chapters"] + pack["shorts"]), words_for(pack))
-    return {"pictures": len(found), "seen": [p["title"][:70] for p in found[:12]]}
+    imagery.BUSY[0] = 0; found = imagery.candidates(pack.get("subject") or pack["title_en"], pages_of(pack), told(pack["chapters"] + pack["shorts"]), words_for(pack))
+    return {"pictures": len(found), "seen": [p["title"][:70] for p in found[:12]], **({"busy": imagery.BUSY[0]} if imagery.BUSY[0] else {})}
 
 
 def thin(pack_id: str, stock: dict[str, Any]) -> bool: return stock.get(pack_id, {}).get("pictures", ENOUGH) < ENOUGH
