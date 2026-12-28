@@ -1,102 +1,6 @@
 {
- "updated": "2026-12-28T14:57:45Z",
+ "updated": "2026-12-28T15:51:16Z",
  "videos": [
-  {
-   "id": "1492153816451013",
-   "title": "There Is a Giant Lake Under This Ice",
-   "url": "https://www.facebook.com/reel/1492153816451013/",
-   "created": "2026-12-28T04:36:01+0000",
-   "published": true,
-   "scheduled": null,
-   "length": 38.916,
-   "likes": 0,
-   "comments": 0,
-   "views": 1
-  },
-  {
-   "id": "1514142423566903",
-   "title": "Lake Vostok: The Lake Buried Under 4 km of Ice",
-   "url": "https://www.facebook.com/reel/1514142423566903/",
-   "created": "2026-12-28T04:35:31+0000",
-   "published": true,
-   "scheduled": null,
-   "length": 223.917,
-   "likes": 0,
-   "comments": 0,
-   "views": 1
-  },
-  {
-   "id": "1522143479860387",
-   "title": "Krakatoa: The Loudest Sound in History",
-   "url": "https://www.facebook.com/reel/1522143479860387/",
-   "created": "2026-12-27T10:09:38+0000",
-   "published": true,
-   "scheduled": null,
-   "length": 231.583,
-   "likes": 0,
-   "comments": 2,
-   "views": 5
-  },
-  {
-   "id": "4956907764537678",
-   "title": "Why the Whole World's Sky Turned Red",
-   "url": "https://www.facebook.com/reel/4956907764537678/",
-   "created": "2026-12-27T05:29:39+0000",
-   "published": true,
-   "scheduled": null,
-   "length": 38.583,
-   "likes": 0,
-   "comments": 0,
-   "views": 2
-  },
-  {
-   "id": "2264741314104819",
-   "title": "The Sound Heard 4,800 km Away",
-   "url": "https://www.facebook.com/reel/2264741314104819/",
-   "created": "2026-12-27T05:29:28+0000",
-   "published": true,
-   "scheduled": null,
-   "length": 37.166,
-   "likes": 0,
-   "comments": 0,
-   "views": 3
-  },
-  {
-   "id": "1877623330053724",
-   "title": "VOC: The Company With Its Own Army",
-   "url": "https://www.facebook.com/reel/1877623330053724/",
-   "created": "2026-12-26T12:21:24+0000",
-   "published": true,
-   "scheduled": null,
-   "length": 191.041,
-   "likes": 0,
-   "comments": 0,
-   "views": 5
-  },
-  {
-   "id": "4847162758848238",
-   "title": "How the Stock Market Was Born",
-   "url": "https://www.facebook.com/reel/4847162758848238/",
-   "created": "2026-12-26T04:20:53+0000",
-   "published": true,
-   "scheduled": null,
-   "length": 34.583,
-   "likes": 0,
-   "comments": 0,
-   "views": 4
-  },
-  {
-   "id": "1159878953313328",
-   "title": "The Company That Could Declare War",
-   "url": "https://www.facebook.com/reel/1159878953313328/",
-   "created": "2026-12-26T04:20:42+0000",
-   "published": true,
-   "scheduled": null,
-   "length": 34.166,
-   "likes": 0,
-   "comments": 0,
-   "views": 4
-  },
   {
    "id": "4624446294483028",
    "batch": "20261225",
@@ -910,11 +814,7 @@
    "views": 1
   }
  ],
- "error": null,
- "name": "Bubu Toons",
- "link": "https://www.facebook.com/1277090715692566",
- "followers": 1021,
- "likes": 1021,
+ "error": "page: Unsupported get request. Object with ID 'EAAaBoKmpKb0BTYoLZAwyE1vaTZAReGeJAfBKhIg6B1fJZAoArZAldlREJJZBw9Mf0ZBmgkgFVLq7qJql7S4VeZAaT2PJyy33xZAO60Uru0KRflzOJvZCC15k4ZCkyTX9bOiDGhBlpM5S24ZCYzUjJdeBIMDKkKWEoDoB0TlmoORYznWwGbBqzZA8SV6HpGaw2f5w3P0VmZCjJ' does not exist, cannot be loaded due to missi",
  "total_views": 101,
  "history": [
   {
