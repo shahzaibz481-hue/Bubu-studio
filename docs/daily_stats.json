@@ -1,35 +1,35 @@
 {
- "made": "2026-12-28 19:21 PKT",
- "today": "2026-12-28",
+ "made": "2026-12-29 00:33 PKT",
+ "today": "2026-12-29",
  "platforms": {
   "youtube": {
    "available": true,
    "reason": null,
-   "updated": "2026-12-28T14:06:44Z",
+   "updated": "2026-12-28T18:50:44Z",
    "followers": 37,
    "yesterday": {
-    "date": "2026-12-27",
-    "views": 73,
+    "date": "2026-12-28",
+    "views": 48,
     "new_followers": 0,
     "followers": 37,
-    "shorts_views": 49,
-    "long_views": 42,
+    "shorts_views": 147,
+    "long_views": 14,
     "likes": 1,
     "comments": 0
    },
    "day_before": {
-    "date": "2026-12-26",
-    "views": 44,
+    "date": "2026-12-27",
+    "views": 73,
     "new_followers": 0
    },
-   "views_change_pct": 65.9,
+   "views_change_pct": -34.2,
    "best_video_yesterday": {
-    "id": "Pg0PHLW76XA",
-    "title": "Bhoola Hua Bhaalu Ka Bachcha 🐶 | Mishi Aur Bobo | Hindi Urdu Cartoon",
-    "views": 29
+    "id": "VJFNGexGkcc",
+    "title": "Sorry Bolna Seekho | Munna Aur Mama | سوری بولنا سیکھو #shorts #cartoon",
+    "views": 109
    },
    "last_7_days": {
-    "views": 313,
+    "views": 319,
     "new_followers": 0,
     "views_growth_pct": -91.1,
     "followers_growth_pct": 0.0
@@ -51,15 +51,15 @@
    "note": "no complete day saved yet"
   }
  },
- "total_views_yesterday": 73,
+ "total_views_yesterday": 48,
  "total_counts": [
   "youtube"
  ],
  "best_video_yesterday": {
   "platform": "youtube",
-  "id": "Pg0PHLW76XA",
-  "title": "Bhoola Hua Bhaalu Ka Bachcha 🐶 | Mishi Aur Bobo | Hindi Urdu Cartoon",
-  "views": 29
+  "id": "VJFNGexGkcc",
+  "title": "Sorry Bolna Seekho | Munna Aur Mama | سوری بولنا سیکھو #shorts #cartoon",
+  "views": 109
  },
  "posting": {
   "date": "2026-12-27",
