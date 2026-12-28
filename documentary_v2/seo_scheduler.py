@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import json
 import re
+import statistics
 import urllib.parse
 import urllib.request
 from collections import defaultdict
@@ -89,8 +90,8 @@ def _fit(limit: int, *choices: str) -> str: return next((c for c in choices if l
 
 def with_channel(text: str) -> str:
     """A YouTube description with the channel's name in it, once, before the list of sources."""
-    line = f"Subscribe to {YOUTUBE_NAME} for a new documentary every day."
-    if line in text: return text
+    line = f"Subscribe to {YOUTUBE_NAME} for new documentaries every week."
+    if f"Subscribe to {YOUTUBE_NAME} for" in text: return text
     return text.replace("\n\nSources\n", f"\n{line}\n\nSources\n", 1) if "\n\nSources\n" in text else f"{text.rstrip()}\n\n{line}"
 
 
@@ -173,11 +174,13 @@ def seo_checks(seo: dict[str, Any], subject: str, mode: str, limits: dict[str, d
     return [{"name": n, "passed": bool(ok)} for n, ok in rows]
 
 
-def best_slots(slots: tuple[str, ...], posts: list[dict[str, Any]], offset_hours: int = 5) -> tuple[str, ...]:
-    """The day's posting times, the ones with the most real views first. Unmeasured times keep their place until every time has two posts."""
+def windows(slots: tuple[str, ...], posts: list[dict[str, Any]], turn: int, offset_hours: int = 5) -> tuple[tuple[str, ...], str]:
+    """The day's posting times in the order they should be used. Until every time has three posts that are two days old, the times take turns ("test");
+    after that the ones with the most views lead ("measured"), and one day in four goes on testing."""
     seen: dict[str, list[int]] = {s: [] for s in slots}
     for p in posts:
         t = datetime.fromisoformat(p["published_at"]).astimezone(timezone(timedelta(hours=offset_hours))).strftime("%H:%M")
-        if t in seen: seen[t].append(int(p.get("views") or 0))
-    if any(len(v) < 2 for v in seen.values()): return slots
-    return tuple(sorted(slots, key=lambda s: -sum(seen[s]) / len(seen[s])))
+        if t in seen and p.get("early_views") is not None: seen[t].append(int(p["early_views"]))
+    k = turn % len(slots)
+    if any(len(v) < 3 for v in seen.values()) or turn // len(slots) % 4 == 3: return slots[k:] + slots[:k], "test"
+    return tuple(sorted(slots, key=lambda s: -statistics.median(seen[s]))), "measured"

@@ -138,7 +138,7 @@ def end_card(plan: dict[str, Any]) -> tuple[str, str]:
     """What the viewer is asked to do at the end: a big line and a small one."""
     if plan["mode"] == "clip": return (f"Part {plan['part'] + 1}: {plan['next']}" if plan.get("next") else "A new story every day", "Follow so you do not miss it")
     if plan["mode"] == "short": return ("What do you think?", "Comment and follow for a new story every day")
-    return ("", "Subscribe: a new documentary every day")
+    return ("", "Subscribe: new documentaries every week")
 
 
 def write_ass(plan: dict[str, Any], title: str, credit: str, out: Path, badge: str = "") -> Path:

@@ -45,7 +45,7 @@ def choose(w: Any, slug: str, history: list[dict[str, Any]], avoided: Any, manua
     """Up to three researched subjects, best first. `bank` comes from Wikipedia's categories, already in order of real interest."""
     if manual: names = [manual]
     elif bank:      # Wikipedia's categories wander off now and then, so the model reads the list once before anything is researched
-        fit = set(w.json(f"Category of today's documentary: {WANTED.get(slug, slug)}. Which of these subjects belong to this category and give one concrete, visual, surprising true story that suits all ages? Leave out broad topics, ordinary countries and cities, people, fiction, religion and current politics.\n" + "\n".join(f"{i}. {n}" for i, n in enumerate(bank, 1)), obj(numbers=arr({"type": "integer"}, 0, len(bank))), temperature=0, max_tokens=300)["numbers"])
+        fit = set(w.json(f"Category of today's documentary: {WANTED.get(slug, slug)}. Which of these subjects belong to this category and give one concrete, visual, surprising true story that suits all ages? It must be one event, expedition, discovery, accident, building, animal or strange place that can be told as a story: something happened to somebody, it got worse or stranger, and it ended. Leave out broad topics, countries, states, regions, cities, empires, wars, whole companies without one dramatic turn, lists, people, fiction, religion and current politics.\n" + "\n".join(f"{i}. {n}" for i, n in enumerate(bank, 1)), obj(numbers=arr({"type": "integer"}, 0, len(bank))), temperature=0, max_tokens=300)["numbers"])
         names = [n for i, n in enumerate(bank, 1) if i in fit]; REFUSED.extend(n for i, n in enumerate(bank, 1) if i not in fit); log(f"{len(names)} of {len(bank)} listed subjects fit: {', '.join(names)}")
     else:
         past = [str(h.get("topic", "")) for h in history][-60:]
@@ -88,7 +88,7 @@ def collect_facts(w: Any, art: dict[str, Any], second: list[dict[str, str]]) -> 
     return facts
 
 
-def show(facts: list[dict[str, Any]]) -> str: return "\n".join(f"{f['id']}. {f['claim']}" + ("" if f["status"] == "established" else f" [{f['status']}: say so]") for f in facts)
+def show(facts: list[dict[str, Any]], words: bool = False) -> str: return "\n".join(f"{f['id']}. {f['claim']}" + (f" (the source: \"{f['quote']}\")" if words and f.get("quote") else "") + ("" if f["status"] == "established" else f" [{f['status']}: say so]") for f in facts)
 
 
 # ------------------------------------------------------------------ narration
@@ -110,6 +110,7 @@ def line_faults(lines: list[dict[str, str]], allowed: set[str]) -> list[str]:
         if why := everyday.stiff(x["ur"]): out.append(f"line {i}: {why}")
         if odd := spoken.foreign(x["ur"], x["hi"]): out.append(f"line {i}: {', '.join(odd[:4])} in hi is not a word of ur; write the very same words in Devanagari")
         elif spoken.same_words(x["ur"], x["hi"]) < .66: out.append(f"line {i}: hi must be the same words as ur, only in Devanagari letters, not a Hindi translation")
+        if packs.VAGUE.search(x["en"]): out.append(f"line {i}: it says nothing in particular; name the person, thing, place or number from the facts")
         if EMPTY.search(x["en"]): out.append(f"line {i}: an empty phrase, or words about the film itself; tell what happened instead")
         if len(x["ur"].split()) > 30: out.append(f"line {i}: too long, split it")
     return out
@@ -119,6 +120,12 @@ def checked(w: Any, lines: list[dict[str, str]], facts: list[dict[str, Any]]) ->
     """Second reading by the model as a strict fact checker; returns the unsupported lines and what is wrong with them."""
     r = w.json("You are a strict fact checker. For every script line decide: ok = true only if each factual statement in it is supported by the facts, the Urdu and the English say the same thing, and nothing is exaggerated. Questions, greetings and plain reflections without a new factual claim are ok.\nFACTS:\n" + show(facts) + "\nLINES:\n" + "\n".join(f"{i}. UR: {x['ur']} | EN: {x['en']}" for i, x in enumerate(lines, 1)), obj(lines=arr(obj(line={"type": "integer"}, ok={"type": "boolean"}, why=STR), len(lines), len(lines))), temperature=0, max_tokens=900)["lines"]
     return {x["line"]: str(x["why"]).strip()[:160] for x in r if not x["ok"] and 1 <= x["line"] <= len(lines)}
+
+
+def lost(w: Any, lines: list[dict[str, str]], before: list[dict[str, str]]) -> dict[int, str]:
+    """A third reading as somebody who hears it for the first time: where would this person lose the thread?"""
+    r = w.json("You hear this part of a documentary for the first time and know nothing about its subject. You are honest and quickly bored. List every line where you lose the thread: it is unclear who or what 'he', 'it', 'they' or 'this' is; the line does not follow from the one before; a name or technical word comes without saying who or what it is; it only lists something nobody can picture. why: what is missing, in at most 15 words. An empty list is the best result.\n" + ("What you heard just before: " + " ".join(x["en"] for x in before[-3:]) + "\n" if before else "") + "LINES:\n" + "\n".join(f"{i}. {x['en']}" for i, x in enumerate(lines, 1)), obj(lines=arr(obj(line={"type": "integer"}, why=STR), 0, 3)), temperature=0, max_tokens=300)["lines"]
+    return {x["line"]: str(x["why"]).strip()[:140] for x in r if 1 <= x["line"] <= len(lines)}
 
 
 def told(line: dict[str, str], before: list[dict[str, str]]) -> bool:
@@ -146,9 +153,9 @@ def write_lines(w: Any, task: str, facts: list[dict[str, Any]], lo: int, hi: int
 
     Good lines are kept. Only the refused ones are written again, a short part gets more lines, and a line that stays wrong is left out."""
     allowed = set().union(*(R.numbers(f["claim"] + " " + f["quote"]) for f in facts)); before = before or []
-    base = f"{STYLE}\nUse ONLY these facts, invent nothing, do not add numbers, names or causes that are not here:\n{show(facts)}\n\n{task}\nLength: {lo} to {hi} Urdu words in total, in {n[0]} to {n[1]} lines."
+    base = f"{STYLE}\nUse ONLY these facts, invent nothing, do not add numbers, names or causes that are not here:\n{show(facts, True)}\n\n{task}\nLength: {lo} to {hi} Urdu words in total, in {n[0]} to {n[1]} lines."
     lines = w.json(base, obj(lines=arr(LINE, *n)), temperature=.55, max_tokens=1900)["lines"]; passed: set[str] = set(); tries: dict[int, int] = {}
-    key = lambda x: json.dumps(x, sort_keys=True, ensure_ascii=False); numbered = lambda: "\n".join(f"{i}. {json.dumps(x, ensure_ascii=False)}" for i, x in enumerate(lines, 1))
+    heard = False; key = lambda x: json.dumps(x, sort_keys=True, ensure_ascii=False); numbered = lambda: "\n".join(f"{i}. {json.dumps(x, ensure_ascii=False)}" for i, x in enumerate(lines, 1))
     for attempt in range(8):
         faults: dict[int, str] = {}; spare = untold(facts, before + lines)
         for i, x in enumerate(lines, 1):
@@ -163,6 +170,7 @@ def write_lines(w: Any, task: str, facts: list[dict[str, Any]], lo: int, hi: int
             for k, i in enumerate(fresh, 1):
                 if k in wrong: faults[i] = f"not supported by the facts, or Urdu and English differ ({wrong[k]})"
                 else: passed.add(key(lines[i - 1]))
+        if not faults and not heard and attempt < 6: heard = True; faults = {i: f"a new listener loses the thread here ({y}); say it so that it follows from the line before and names who or what it is about" for i, y in lost(w, lines, before).items()}
         if faults:
             log("rewrite:", "; ".join(f"line {i}: {y}" for i, y in faults.items())[:900]); out = [i for i in faults if tries.get(i, 0) >= 2]
             if out: lines = [x for i, x in enumerate(lines, 1) if i not in out]; tries = {}; continue      # it will not come right: the part does without it

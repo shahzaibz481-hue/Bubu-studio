@@ -140,19 +140,28 @@ def liked(data: Path) -> dict[str, float]:
     return {k: max(.6, min(1.7, (sum(v) + 2 * mean) / (len(v) + 2) / mean)) for k, v in by.items()}      # two average films are mixed in, so one lucky video does not decide
 
 
+BROAD = re.compile(r"\b(u\.s\. state|state (of|in)|countr(y|ies)|sovereign|microstate|empires?|continent|region|province|capital|city|cities|town|(civil|world) wars?|global conflict|conflict|social media|platform|territor(y|ies)|former state|ad state|civili[sz]ation|dynasty|sociopolitical|peninsula|archipelago|sitcom|tv series|television|film|song|album|novel|theme park)\b", re.I)
+A_STORY = re.compile(r"sinking|sank|sunk|disaster|disappear|missing|lost|crash|accident|incident|explosion|expedition|rescue|escape|heist|robbery|fraud|scandal|hoax|mystery|unidentified|unexplained|discover|eruption|collapse|fire\b|flood|shipwreck|survivor|abandoned|ghost|bubble|panic|bankrupt|mission|treasure|curse|deepest|coldest|hottest|cave|crater|sinkhole", re.I)
+
+
+def tells_a_story(t: dict[str, Any]) -> float:
+    """A film needs one thing that happened. Whole countries, empires and wars gave scripts that only listed facts."""
+    both = f"{t['title']} {t.get('about', '')}"; return 0.0 if (BROAD.search(str(t.get("about", ""))) or re.search(r"\b(Empire|Wars|U\.S\. state|Paradise)\b|-Hungary", t["title"])) and not A_STORY.search(both) else 1.35 if A_STORY.search(both) else 1.0
+
+
 def next_subjects(data: Path, slug: str, n: int = 14, avoided: Callable[[str], bool] = lambda _: False) -> list[dict[str, Any]]:
     """Unused subjects, best first, never more than two of one kind in a row of suggestions."""
     used = used_names(data); like = liked(data); out: list[dict[str, Any]] = []; kinds: dict[str, int] = {}
     today = datetime.now(timezone.utc); past = lambda day, n: (today - datetime.fromisoformat(day).replace(tzinfo=timezone.utc)).days >= n
-    pool = [t for t in load(data)["topics"].get(slug, []) if (not t.get("refused") or t.get("new") and past(t["refused"], 180)) and (not t.get("since") or past(t["since"], SETTLE)) and not geography.needs_owner(t["title"] + " " + str(t.get("about", ""))) and not avoided(t["title"]) and not any(packs.same_subject(t["title"], u) for u in used)]
-    for t in sorted(pool, key=lambda t: -(math.log10(t["readers"] + 10) + .012 * min(t["languages"], 100)) * like.get(t["kind"], 1) * (1.15 if t.get("new") else 1)):
+    pool = [t for t in load(data)["topics"].get(slug, []) if tells_a_story(t) and (not t.get("refused") or t.get("new") and past(t["refused"], 180)) and (not t.get("since") or past(t["since"], SETTLE)) and not geography.needs_owner(t["title"] + " " + str(t.get("about", ""))) and not avoided(t["title"]) and not any(packs.same_subject(t["title"], u) for u in used)]
+    for t in sorted(pool, key=lambda t: -(math.log10(t["readers"] + 10) + .012 * min(t["languages"], 100)) * like.get(t["kind"], 1) * tells_a_story(t) * (1.15 if t.get("new") else 1)):
         if kinds.get(t["kind"], 0) < 2: out.append(t); kinds[t["kind"]] = kinds.get(t["kind"], 0) + 1
         if len(out) == n: break
     return out
 
 
 def left(data: Path) -> dict[str, int]:
-    used = used_names(data); return {s: sum(not t.get("refused") and not any(packs.same_subject(t["title"], u) for u in used) for t in load(data)["topics"].get(s, [])) for s in SEEDS}
+    used = used_names(data); return {s: sum(bool(tells_a_story(t)) and not t.get("refused") and not any(packs.same_subject(t["title"], u) for u in used) for t in load(data)["topics"].get(s, [])) for s in SEEDS}
 
 
 def refuse(data: Path, title: str) -> None:

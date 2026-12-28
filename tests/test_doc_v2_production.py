@@ -170,7 +170,7 @@ class Writer(unittest.TestCase):
                 n = schema["properties"]["lines"]["minItems"]
                 if "ok" in schema["properties"]["lines"]["items"]["properties"]: return {"lines": [{"line": i + 1, "ok": True, "why": ""} for i in range(n)]}
                 asked.append(n); return {"lines": [first, bad, last] if len(asked) == 1 else [{"ur": ur(4), "en": "Traders arrived with copper and cloth."  if len(asked) == 2 else "Every house had its own well.", "hi": "घर"}] * n}
-        out = W.write_lines(Fake(), "t", [{"id": 1, "claim": "a", "quote": "a", "status": "established"}], 80, 90, (3, 5)); self.assertEqual([x["en"] for x in out], [first["en"], "Traders arrived with copper and cloth.", "Every house had its own well.", last["en"]]); self.assertEqual(asked, [3, 1, 1])
+        out = W.write_lines(Fake(), "t", [{"id": 1, "claim": "a", "quote": "a", "status": "established"}], 80, 90, (3, 5)); self.assertEqual([x["en"] for x in out], [first["en"], "Traders arrived with copper and cloth.", "Every house had its own well.", last["en"]]); self.assertEqual(asked, [3, 1, 0, 1], "write, repair one line, hear it as a new listener, add one line")
 
     def test_a_line_is_never_told_twice_even_when_the_writer_insists(self):
         dice = random.Random(2); one = lambda en: {"ur": " ".join("".join(dice.choices("ابتجدرسلمنوہی", k=5)) + "۔" * (i == 9) for i in range(20)), "en": en, "hi": "शहर"}; lines = [one("The city stood beside a wide river."), one("Nobody knows why people left."), one("Traders arrived with copper and cloth.")]

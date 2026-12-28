@@ -51,6 +51,25 @@ class RetoldTest(unittest.TestCase):
         for p in packs.load_all(A.DATA / "packs"): self.assertEqual([x for x in packs.validate(p) if x.startswith("told twice")], [], p["id"])
 
 
+class StoryTest(unittest.TestCase):
+    """Scripts that said nothing in particular made viewers leave, so they never become films."""
+    def test_a_script_of_vague_lines_and_rows_of_questions_is_refused(self):
+        good = next(p for p in PACKS if p["id"] == "mary-celeste-ghost-ship"); self.assertEqual(packs.thin_story(good), [])
+        weak = json.loads(json.dumps(good)); lines = [x for c in weak["chapters"] for x in c["lines"]]
+        for x in lines[1:7]: x["en"] = "Then something strange happened."
+        for x in lines[8:20]: x["en"] = "Is there anyone else here?"
+        weak["shorts"][0]["lines"] = weak["shorts"][0]["lines"][:3]; why = " ".join(packs.thin_story(weak)); self.assertIn("nothing in particular", why); self.assertIn("questions", why); self.assertIn("Short 1", why); self.assertTrue(packs.validate({**weak, "origin": "local_model"}))
+
+    def test_subjects_are_things_that_happened(self):
+        self.assertEqual([T.tells_a_story({"title": t, "about": a}) for t, a in (("Alaska", "U.S. state"), ("Roman Empire", "27 BC–476/1453 AD state and civilization"), ("World War I", "Global conflict from 1914 to 1918"))], [0, 0, 0])
+        self.assertGreater(T.tells_a_story({"title": "SS Edmund Fitzgerald", "about": "Great Lakes freighter sunk in Lake Superior"}), T.tells_a_story({"title": "Colosseum", "about": "Ancient amphitheatre"}))
+
+    def test_a_new_listener_reads_every_part_once(self):
+        class Ear:
+            def json(self, prompt, schema, **k): self.prompt = prompt; return {"lines": [{"line": 2, "why": "who is he?"}, {"line": 9, "why": "x"}]}
+        ear = Ear(); self.assertEqual(W.lost(ear, [{"en": "A ship left."}, {"en": "He was afraid."}], [{"en": "It was night."}]), {2: "who is he?"}); self.assertIn("It was night.", ear.prompt)
+
+
 class ComingYearsTest(unittest.TestCase):
     """New happenings become subjects without anybody adding them."""
     ROW = {"title": "Great Quake", "bytes": 30000, "languages": 9, "readers": 9000, "about": "Earthquake in the Pacific", "bad": False}

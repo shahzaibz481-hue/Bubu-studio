@@ -43,6 +43,23 @@ def retold(a: str, b: str) -> bool:
     return small >= 3 and len(x & y) >= .7 * small
 
 
+VAGUE = re.compile(r"something (strange|new|big|happened)|new things|\b(the|this|its) (answer|story|journey|calculation)\b|answer to (this|that)|look at this|a big (decision|market|business)|\bis (now )?very (high|big|large|low|dangerous|different)|\bvery (high|dangerous|different|big)\.|what (is|comes) next|is there anyone|moves? forward|is not (that|so) easy|no easy task|things changed|changed everything|all this|all that\b|these (areas|things)|that is why the (cost|expenses)|this place (is|had)|huge disasters", re.I)
+LEAST = {"film": 470, "short": 84}      # Urdu words; with fewer a fast voice misses three minutes, or thirty seconds
+
+
+def thin_story(pack: dict[str, Any]) -> list[str]:
+    """What made viewers leave: lines that say nothing in particular, rows of questions, and texts too short for their length rule.
+    The limits come from the hand-written films (at most 3 vague lines and 24% questions); the refused ones had 12 and 28%."""
+    film = [x for c in pack.get("chapters", []) for x in c["lines"]]; shorts = [s["lines"] for s in pack.get("shorts", [])]; bad = []; every = [x["en"] for x in film] + [x["en"] for s in shorts for x in s]
+    vague = [t for t in every if VAGUE.search(t)]; asked = sum(x["en"].strip().endswith("?") for x in film) / max(1, len(film))
+    if len(vague) > 4: bad.append(f"{len(vague)} lines that say nothing in particular, such as: {vague[0]}")
+    if asked > .26: bad.append(f"{asked:.0%} of the lines are questions")
+    if words(film) < LEAST["film"]: bad.append(f"only {words(film)} words in the film")
+    for k, s in enumerate(shorts, 1):
+        if words(s) < LEAST["short"]: bad.append(f"Short {k} has only {words(s)} words")
+    return bad
+
+
 def validate(pack: dict[str, Any]) -> list[str]:
     """Return every problem that makes a pack unfit for production."""
     bad: list[str] = []
@@ -56,7 +73,7 @@ def validate(pack: dict[str, Any]) -> list[str]:
         if f.get("status") not in {"established", "estimate", "disputed"}: bad.append(f"fact without a certainty label: {f.get('claim')}")
     ch = pack.get("chapters", [])
     if pack.get("origin") == "local_model":
-        told = [x.get("en", "") for c in ch for x in c.get("lines", [])]; bad += [f"told twice: {b}" for i, b in enumerate(told) if any(retold(a, b) for a in told[:i])]
+        told = [x.get("en", "") for c in ch for x in c.get("lines", [])]; bad += [f"told twice: {b}" for i, b in enumerate(told) if any(retold(a, b) for a in told[:i])] + thin_story(pack)
     if len(pack.get("shorts", [])) != S.SHORTS_PER_MAIN: bad.append(f"{len(pack.get('shorts', []))} Shorts, expected {S.SHORTS_PER_MAIN}")
     if len(ch) != 7: bad.append(f"{len(ch)} chapters, expected 7")
     if not DATA_SCENES & {s["scene"] for c in ch for s in c["shots"]}: bad.append("no map, chart or timeline")
