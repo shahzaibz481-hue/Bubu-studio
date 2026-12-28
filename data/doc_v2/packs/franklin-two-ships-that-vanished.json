@@ -1,0 +1,1486 @@
+{
+ "sources": [
+  {
+   "id": "wiki",
+   "title": "Wikipedia: Franklin's lost expedition",
+   "url": "https://en.wikipedia.org/wiki/Franklin%27s_lost_expedition"
+  },
+  {
+   "id": "tce",
+   "title": "The Canadian Encyclopedia: Franklin Search",
+   "url": "https://www.thecanadianencyclopedia.ca/en/article/franklin-search"
+  },
+  {
+   "id": "rmg",
+   "title": "Royal Museums Greenwich: HMS Terror and Erebus",
+   "url": "https://www.rmg.co.uk/stories/maritime-history/hms-terror-erebus-history-franklin-lost-expedition"
+  },
+  {
+   "id": "smith",
+   "title": "Smithsonian Magazine: The Shipwrecks Were Exactly Where the Inuit Said They Would Be",
+   "url": "https://www.smithsonianmag.com/history/the-shipwrecks-from-john-franklins-doomed-arctic-expedition-were-exactly-where-the-inuit-said-they-would-be-180986627/"
+  },
+  {
+   "id": "mac",
+   "title": "Maclean's: How trust led to HMS Terror",
+   "url": "https://macleans.ca/news/canada/how-trust-led-to-hms-terror/"
+  },
+  {
+   "id": "natgeo",
+   "title": "National Geographic: Inside HMS Terror",
+   "url": "https://www.nationalgeographic.com/culture/article/arctic-shipwreck-frozen-astounds-archaeologists"
+  }
+ ],
+ "facts": [
+  {
+   "claim": "Erebus and Terror left England on 19 May 1845; five sick men were sent home, 129 went on",
+   "sources": [
+    "wiki",
+    "tce"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "The ships had steam engines from old locomotives, heating, more than 1,000 books, 8,000 tins and food for three years",
+   "sources": [
+    "wiki",
+    "smith"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "Whalers saw the ships for the last time in Baffin Bay in late July 1845",
+   "sources": [
+    "wiki",
+    "tce"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "Three men died in the first winter and lie on Beechey Island",
+   "sources": [
+    "tce",
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "The ships were caught in the ice in September 1846; Franklin died on 11 June 1847; 105 men left the ships on 22 April 1848",
+   "sources": [
+    "wiki",
+    "tce"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "In 1854 Inuit told John Rae of 35 to 40 white men who had starved",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "A lifeboat with two skeletons, books, soap and silk handkerchiefs was found in 1859",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "Cold, hunger and illness killed the men; how much the lead in their bodies mattered is argued about",
+   "sources": [
+    "wiki",
+    "tce"
+   ],
+   "status": "disputed"
+  },
+  {
+   "claim": "Cut marks on some bones agree with the Inuit accounts",
+   "sources": [
+    "wiki",
+    "tce"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "Erebus was found in 2014 and Terror in 2016, where Inuit had said",
+   "sources": [
+    "smith",
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "Sammy Kogvik had seen a mast in the ice of Terror Bay about seven years before the ship was found",
+   "sources": [
+    "mac"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "In 2019 cameras saw 20 rooms of Terror; only the captain's sleeping room was closed",
+   "sources": [
+    "natgeo"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "James Fitzjames was identified from DNA in 2024",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  }
+ ],
+ "chapters": [
+  {
+   "key": "hook",
+   "sources": [
+    "mac",
+    "smith"
+   ],
+   "lines": [
+    {
+     "ur": "برف میں سے ایک لکڑی کا کھمبا سیدھا کھڑا تھا، آدمی جتنا اونچا۔",
+     "en": "A wooden pole was standing straight up out of the ice, as tall as a man.",
+     "hi": "बर्फ़ में से एक लकड़ी का खंभा सीधा खड़ा था, आदमी जितना ऊँचा।"
+    },
+    {
+     "ur": "Sammy نے snowmobile روکی، اسے گلے لگایا، اور دوست نے photo کھینچ لی۔",
+     "en": "Sammy stopped his snowmobile and hugged it, and his friend took a photo.",
+     "hi": "सैमी ने स्नोमोबाइल रोकी, उसे गले लगाया, और दोस्त ने फ़ोटो खींच ली।"
+    },
+    {
+     "ur": "پھر وہ camera ہی کھو گیا۔ اس نے یہ بات سالوں تک چھپا کر رکھی۔",
+     "en": "Then the camera got lost. He kept the matter to himself for years.",
+     "hi": "फिर वो कैमरा ही खो गया। उसने ये बात सालों तक छुपा कर रखी।"
+    },
+    {
+     "ur": "اسے ڈر تھا کہ کوئی یقین نہیں کرے گا۔",
+     "en": "He was afraid nobody would believe him.",
+     "hi": "उसे डर था कि कोई यक़ीन नहीं करेगा।"
+    },
+    {
+     "ur": "کیونکہ وہ کھمبا ایک جہاز کا تھا، اور وہ جہاز ایک سو ساٹھ سال سے گم تھا۔",
+     "en": "Because that pole belonged to a ship, and the ship had been missing for a hundred and sixty years.",
+     "hi": "क्योंकि वो खंभा एक जहाज़ का था, और वो जहाज़ एक सौ साठ साल से गुम था।"
+    },
+    {
+     "ur": "اس کے ساتھ ایک اور جہاز تھا، اور دونوں پر ایک سو انتیس آدمی۔",
+     "en": "There was a second ship with it, and on the two of them a hundred and twenty-nine men.",
+     "hi": "उसके साथ एक और जहाज़ था, और दोनों पर एक सौ उनतीस आदमी।"
+    },
+    {
+     "ur": "ان میں سے ایک بھی گھر واپس نہیں آیا۔",
+     "en": "Not one of them came home.",
+     "hi": "उनमें से एक भी घर वापस नहीं आया।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "ice_ship",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "ice_camp",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "deep_sea",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ],
+   "title_en": "The Mast in the Ice"
+  },
+  {
+   "key": "dream",
+   "sources": [
+    "wiki",
+    "tce"
+   ],
+   "lines": [
+    {
+     "ur": "بات شروع ہوتی ہے انگلینڈ سے، اٹھارہ سو پینتالیس میں۔",
+     "en": "It begins in England, in 1845.",
+     "hi": "बात शुरू होती है इंग्लैंड से, अठारह सौ पैंतालीस में।"
+    },
+    {
+     "ur": "اس وقت Asia جانے کا سمندری راستہ بہت لمبا تھا۔",
+     "en": "In those days the sea route to Asia was very long.",
+     "hi": "उस वक़्त एशिया जाने का समंदरी रास्ता बहुत लंबा था।"
+    },
+    {
+     "ur": "لیکن لوگ کہتے تھے کہ ایک shortcut بھی ہے، دنیا کے بالکل اوپر سے۔",
+     "en": "But people said there was a shortcut, right across the top of the world.",
+     "hi": "लेकिन लोग कहते थे कि एक शॉर्टकट भी है, दुनिया के बिल्कुल ऊपर से।"
+    },
+    {
+     "ur": "Canada کے اوپر، برف کے بیچ میں سے۔ نام تھا Northwest Passage۔",
+     "en": "Above Canada, through the middle of the ice. They called it the Northwest Passage.",
+     "hi": "कनाडा के ऊपर, बर्फ़ के बीच में से। नाम था नॉर्थवेस्ट पैसेज।"
+    },
+    {
+     "ur": "بہت سے کپتان گئے، اور برف نے سب کو واپس بھیج دیا۔",
+     "en": "Many captains tried, and the ice sent them all back.",
+     "hi": "बहुत से कप्तान गए, और बर्फ़ ने सब को वापस भेज दिया।"
+    },
+    {
+     "ur": "برطانیہ کی navy نے کہا، اس بار ہم یہ کام پورا کر کے آئیں گے۔",
+     "en": "The British navy said, this time we will finish the job.",
+     "hi": "ब्रिटेन की नेवी ने कहा, इस बार हम ये काम पूरा कर के आएँगे।"
+    },
+    {
+     "ur": "اور یہ کام ملا John Franklin کو، جو پہلے بھی Arctic جا چکا تھا۔",
+     "en": "The job went to John Franklin, who had been to the Arctic before.",
+     "hi": "और ये काम मिला जॉन फ़्रैंकलिन को, जो पहले भी आर्कटिक जा चुका था।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "map3d",
+     "cam": 0,
+     "weight": 1.4,
+     "params": {
+      "center": [
+       66,
+       -75
+      ],
+      "span": 52,
+      "highlight": [
+       "Canada"
+      ],
+      "markers": [
+       {
+        "label": "Greenland",
+        "lat": 69.2,
+        "lon": -51
+       },
+       {
+        "label": "Beechey Island",
+        "lat": 74.7,
+        "lon": -91.8
+       },
+       {
+        "label": "King William Island",
+        "lat": 69.1,
+        "lon": -97.4,
+        "main": true
+       }
+      ]
+     }
+    },
+    {
+     "scene": "ocean_ship",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "archive",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ],
+   "title_en": "The Shortcut Everyone Wanted"
+  },
+  {
+   "key": "ships",
+   "sources": [
+    "wiki",
+    "rmg"
+   ],
+   "lines": [
+    {
+     "ur": "دونوں جہازوں کے نام سن کر ہی ڈر لگتا ہے۔ Erebus اور Terror۔",
+     "en": "Even the names of the two ships are frightening: Erebus and Terror.",
+     "hi": "दोनों जहाज़ों के नाम सुन कर ही डर लगता है। एरेबस और टेरर।"
+    },
+    {
+     "ur": "یہ جنگی جہاز تھے، موٹی لکڑی کے، اور Antarctica کی برف سے بھی لڑ کر آ چکے تھے۔",
+     "en": "They were warships of thick wood, and they had already fought the ice of Antarctica.",
+     "hi": "ये जंगी जहाज़ थे, मोटी लकड़ी के, और अंटार्कटिका की बर्फ़ से भी लड़ कर आ चुके थे।"
+    },
+    {
+     "ur": "اب ان کے اگلے حصے پر لوہے کی چادر چڑھائی گئی، تاکہ برف انہیں توڑ نہ سکے۔",
+     "en": "Now their bows were covered with iron sheets, so the ice could not break them.",
+     "hi": "अब उनके अगले हिस्से पर लोहे की चादर चढ़ाई गई, ताकि बर्फ़ उन्हें तोड़ न सके।"
+    },
+    {
+     "ur": "اور اندر؟ اندر train کا engine لگا دیا گیا!",
+     "en": "And inside? They put in a train engine!",
+     "hi": "और अंदर? अंदर ट्रेन का इंजन लगा दिया गया!"
+    },
+    {
+     "ur": "سچ میں، پرانی railway کے engine، جو اب جہاز کا پنکھا گھماتے تھے۔",
+     "en": "Really: old railway engines, which now turned the ship's propeller.",
+     "hi": "सच में, पुरानी रेलवे के इंजन, जो अब जहाज़ का पंखा घुमाते थे।"
+    },
+    {
+     "ur": "اس زمانے میں Arctic کے لیے اس سے اچھے جہاز کم ہی تھے۔",
+     "en": "Few ships of that time were better prepared for the Arctic.",
+     "hi": "उस ज़माने में आर्कटिक के लिए इससे अच्छे जहाज़ कम ही थे।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "ship_deck",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "ocean_ship",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "gears",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ],
+   "title_en": "Ships With a Train Inside"
+  },
+  {
+   "key": "food",
+   "sources": [
+    "wiki",
+    "smith"
+   ],
+   "lines": [
+    {
+     "ur": "کھانا اتنا تھا کہ تین سال آرام سے گزر جائیں۔",
+     "en": "There was enough food for three comfortable years.",
+     "hi": "खाना इतना था कि तीन साल आराम से गुज़र जाएँ।"
+    },
+    {
+     "ur": "آٹھ ہزار ڈبے، جن میں گوشت، سبزی اور soup بند تھا۔",
+     "en": "Eight thousand tins of meat, vegetables and soup.",
+     "hi": "आठ हज़ार डिब्बे, जिनमें गोश्त, सब्ज़ी और सूप बंद था।"
+    },
+    {
+     "ur": "چار ہزار کلو سے زیادہ تو صرف chocolate تھی!",
+     "en": "There were more than four thousand kilos of chocolate alone!",
+     "hi": "चार हज़ार किलो से ज़्यादा तो सिर्फ़ चॉकलेट थी!"
+    },
+    {
+     "ur": "وقت گزارنے کے لیے ایک ہزار سے زیادہ کتابیں، اور ساتھ میں ایک بندر بھی۔",
+     "en": "To pass the time they had more than a thousand books, and even a monkey.",
+     "hi": "वक़्त गुज़ारने के लिए एक हज़ार से ज़्यादा किताबें, और साथ में एक बंदर भी।"
+    },
+    {
+     "ur": "لیکن ان ڈبوں میں ایک مسئلہ تھا۔",
+     "en": "But there was a problem with those tins.",
+     "hi": "लेकिन उन डिब्बों में एक मसला था।"
+    },
+    {
+     "ur": "انہیں بہت جلدی میں بنایا گیا تھا، اور جوڑ سیسے سے بند کیے گئے تھے۔",
+     "en": "They were made in a great hurry, and the seams were closed with lead.",
+     "hi": "उन्हें बहुत जल्दी में बनाया गया था, और जोड़ सीसे से बंद किए गए थे।"
+    },
+    {
+     "ur": "سیسہ موم کی طرح اندر ٹپک رہا تھا۔ سیسہ، یعنی lead، زہر ہے۔",
+     "en": "The lead had dripped down the inside like candle wax. And lead is a poison.",
+     "hi": "सीसा मोम की तरह अंदर टपक रहा था। सीसा, यानी लेड, ज़हर है।"
+    },
+    {
+     "ur": "یہ بات یاد رکھیے گا، آگے کام آئے گی۔",
+     "en": "Remember this. We will need it later.",
+     "hi": "ये बात याद रखिएगा, आगे काम आएगी।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "factory",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "bars",
+     "cam": 0,
+     "weight": 1.3,
+     "params": {
+      "title": "Food on board (pounds)",
+      "values": [
+       36487,
+       9450,
+       9300
+      ],
+      "labels": [
+       "Biscuits",
+       "Chocolate",
+       "Lemon juice"
+      ],
+      "unit": ""
+     }
+    },
+    {
+     "scene": "ship_deck",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    }
+   ],
+   "title_en": "Eight Thousand Tins"
+  },
+  {
+   "key": "last",
+   "sources": [
+    "wiki",
+    "tce",
+    "rmg"
+   ],
+   "lines": [
+    {
+     "ur": "انیس مئی کو دونوں جہاز نکلے۔ گھر والوں کو لگا کہ بس کچھ سال کی بات ہے۔",
+     "en": "On 19 May the two ships sailed. At home it seemed a matter of a few years.",
+     "hi": "उन्नीस मई को दोनों जहाज़ निकले। घर वालों को लगा कि बस कुछ साल की बात है।"
+    },
+    {
+     "ur": "Greenland پہنچ کر پانچ بیمار آدمیوں کو گھر بھیج دیا گیا۔",
+     "en": "In Greenland five sick men were sent home.",
+     "hi": "ग्रीनलैंड पहुँच कर पाँच बीमार आदमियों को घर भेज दिया गया।"
+    },
+    {
+     "ur": "ان پانچوں کو کیا پتا تھا کہ بیماری نے ان کی جان بچا لی۔",
+     "en": "Those five could not know that being ill had saved their lives.",
+     "hi": "उन पाँचों को क्या पता था कि बीमारी ने उनकी जान बचा ली।"
+    },
+    {
+     "ur": "جولائی کے آخر میں whale پکڑنے والے دو جہازوں نے انہیں دیکھا۔",
+     "en": "At the end of July two whaling ships saw them.",
+     "hi": "जुलाई के आख़िर में व्हेल पकड़ने वाले दो जहाज़ों ने उन्हें देखा।"
+    },
+    {
+     "ur": "جہاز ایک برف کے پہاڑ کے ساتھ بندھے ہوئے تھے، راستہ کھلنے کے انتظار میں۔",
+     "en": "The ships were tied to an iceberg, waiting for the way to open.",
+     "hi": "जहाज़ एक बर्फ़ के पहाड़ के साथ बँधे हुए थे, रास्ता खुलने के इंतज़ार में।"
+    },
+    {
+     "ur": "پھر وہ آگے بڑھے، اور برف کی دنیا میں چلے گئے۔",
+     "en": "Then they moved on, into the world of ice.",
+     "hi": "फिर वो आगे बढ़े, और बर्फ़ की दुनिया में चले गए।"
+    },
+    {
+     "ur": "Europe کے کسی آدمی نے انہیں دوبارہ کبھی زندہ نہیں دیکھا۔",
+     "en": "No European ever saw them alive again.",
+     "hi": "यूरोप के किसी आदमी ने उन्हें दोबारा कभी ज़िंदा नहीं देखा।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "ocean_ship",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "mountains",
+     "cam": 0,
+     "weight": 1,
+     "params": {
+      "style": "polar"
+     }
+    },
+    {
+     "scene": "ocean_ship",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ],
+   "title_en": "The Last People Who Saw Them"
+  },
+  {
+   "key": "graves",
+   "sources": [
+    "wiki",
+    "tce"
+   ],
+   "lines": [
+    {
+     "ur": "پہلی سردی انہوں نے ایک چھوٹے سے island پر گزاری۔ Beechey Island۔",
+     "en": "They spent the first winter at a small island: Beechey Island.",
+     "hi": "पहली सर्दी उन्होंने एक छोटे से आइलैंड पर गुज़ारी। बीची आइलैंड।"
+    },
+    {
+     "ur": "وہاں سردیوں میں مہینوں تک سورج نہیں نکلتا۔",
+     "en": "In winter there the sun does not rise for months.",
+     "hi": "वहाँ सर्दियों में महीनों तक सूरज नहीं निकलता।"
+    },
+    {
+     "ur": "سال کے پہلے دن ایک آدمی مر گیا۔ نام تھا John Torrington۔",
+     "en": "On the first day of the year a man died. His name was John Torrington.",
+     "hi": "साल के पहले दिन एक आदमी मर गया। नाम था जॉन टॉरिंगटन।"
+    },
+    {
+     "ur": "تین دن بعد دوسرا، اور اپریل میں تیسرا۔",
+     "en": "Three days later came the second, and in April the third.",
+     "hi": "तीन दिन बाद दूसरा, और अप्रैल में तीसरा।"
+    },
+    {
+     "ur": "ساتھیوں نے جمی ہوئی زمین کھودی اور انہیں وہیں دفن کر دیا۔",
+     "en": "Their friends dug the frozen ground and buried them right there.",
+     "hi": "साथियों ने जमी हुई ज़मीन खोदी और उन्हें वहीं दफ़न कर दिया।"
+    },
+    {
+     "ur": "برف نے John کو اتنا سنبھال کر رکھا کہ ایک سو اڑتیس سال بعد بھی چہرہ پہچانا جا سکتا تھا۔",
+     "en": "The ice kept John so well that a hundred and thirty-eight years later you could still see his face.",
+     "hi": "बर्फ़ ने जॉन को इतना सँभाल कर रखा कि एक सौ अड़तीस साल बाद भी चेहरा पहचाना जा सकता था।"
+    },
+    {
+     "ur": "گرمی آئی، برف کھلی، اور جہاز آگے نکل گئے۔ سب ٹھیک لگ رہا تھا۔",
+     "en": "Summer came, the ice opened, and the ships moved on. Everything looked fine.",
+     "hi": "गर्मी आई, बर्फ़ खुली, और जहाज़ आगे निकल गए। सब ठीक लग रहा था।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "ice_camp",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "mountains",
+     "cam": 1,
+     "weight": 1,
+     "params": {
+      "style": "polar"
+     }
+    },
+    {
+     "scene": "ice_camp",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {}
+    }
+   ],
+   "title_en": "Three Graves in the Snow"
+  },
+  {
+   "key": "stuck",
+   "sources": [
+    "wiki",
+    "tce"
+   ],
+   "lines": [
+    {
+     "ur": "ستمبر اٹھارہ سو چھیالیس۔ King William Island کے پاس سمندر جم گیا۔",
+     "en": "September 1846. Near King William Island the sea froze.",
+     "hi": "सितंबर अठारह सौ छियालीस। किंग विलियम आइलैंड के पास समंदर जम गया।"
+    },
+    {
+     "ur": "دونوں جہاز برف میں ایسے پھنسے جیسے cement میں کوئی چیز جم جائے۔",
+     "en": "Both ships were stuck, like something set in cement.",
+     "hi": "दोनों जहाज़ बर्फ़ में ऐसे फँसे जैसे सीमेंट में कोई चीज़ जम जाए।"
+    },
+    {
+     "ur": "سردی میں تو یہ ہوتا ہی تھا۔ بس گرمی کا انتظار کرنا تھا، برف پگھل جاتی۔",
+     "en": "This was normal in winter. They only had to wait for summer, and the ice would melt.",
+     "hi": "सर्दी में तो ये होता ही था। बस गर्मी का इंतज़ार करना था, बर्फ़ पिघल जाती।"
+    },
+    {
+     "ur": "گرمی آئی۔ برف نہیں پگھلی۔",
+     "en": "Summer came. The ice did not melt.",
+     "hi": "गर्मी आई। बर्फ़ नहीं पिघली।"
+    },
+    {
+     "ur": "پھر دوسری سردی آ گئی۔ وہی اندھیرا، وہی ڈبوں کا کھانا۔",
+     "en": "Then a second winter came. The same darkness, the same food from tins.",
+     "hi": "फिर दूसरी सर्दी आ गई। वही अँधेरा, वही डिब्बों का खाना।"
+    },
+    {
+     "ur": "آدمی ایک ایک کر کے مرنے لگے۔",
+     "en": "One by one, men began to die.",
+     "hi": "आदमी एक एक कर के मरने लगे।"
+    },
+    {
+     "ur": "وہ ڈیڑھ سال سے زیادہ اسی برف میں کھڑے رہے۔",
+     "en": "They stood in that ice for more than a year and a half.",
+     "hi": "वो डेढ़ साल से ज़्यादा उसी बर्फ़ में खड़े रहे।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "ice_ship",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "hourglass",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "ice_ship",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {}
+    }
+   ],
+   "title_en": "The Summer That Never Came"
+  },
+  {
+   "key": "note",
+   "sources": [
+    "wiki",
+    "tce"
+   ],
+   "lines": [
+    {
+     "ur": "اس پوری کہانی میں ان کا لکھا ہوا صرف ایک بڑا کاغذ ملا ہے۔",
+     "en": "In all this, only one important paper written by them was ever found.",
+     "hi": "इस पूरी कहानी में उनका लिखा हुआ सिर्फ़ एक बड़ा काग़ज़ मिला है।"
+    },
+    {
+     "ur": "وہ پتھروں کے ایک ڈھیر میں، ٹین کے ڈبے کے اندر رکھا تھا۔",
+     "en": "It lay in a pile of stones, inside a tin case.",
+     "hi": "वो पत्थरों के एक ढेर में, टीन के डिब्बे के अंदर रखा था।"
+    },
+    {
+     "ur": "اس پر پہلے لکھا تھا، سب ٹھیک ہے۔ All well۔",
+     "en": "First it said: All well.",
+     "hi": "उस पर पहले लिखा था, सब ठीक है। ऑल वेल।"
+    },
+    {
+     "ur": "تاریخ تھی مئی اٹھارہ سو سینتالیس۔",
+     "en": "The date was May 1847.",
+     "hi": "तारीख़ थी मई अठारह सौ सैंतालीस।"
+    },
+    {
+     "ur": "پھر اسی کاغذ کے کنارے پر، گیارہ مہینے بعد، کسی نے اور لکھا۔",
+     "en": "Then, around the edge of the same paper, eleven months later, somebody wrote more.",
+     "hi": "फिर उसी काग़ज़ के किनारे पर, ग्यारह महीने बाद, किसी ने और लिखा।"
+    },
+    {
+     "ur": "Franklin مر چکے ہیں۔ پہلے پیغام کے صرف دو ہفتے بعد ہی۔",
+     "en": "Franklin is dead. He had died only two weeks after the first message.",
+     "hi": "फ़्रैंकलिन मर चुके हैं। पहले पैग़ाम के सिर्फ़ दो हफ़्ते बाद ही।"
+    },
+    {
+     "ur": "چوبیس آدمی مر گئے ہیں، ایک سو پانچ باقی ہیں، اور ہم نے جہاز چھوڑ دیے ہیں۔",
+     "en": "Twenty-four men are dead, a hundred and five are left, and we have left the ships.",
+     "hi": "चौबीस आदमी मर गए हैं, एक सौ पाँच बाक़ी हैं, और हमने जहाज़ छोड़ दिए हैं।"
+    },
+    {
+     "ur": "آخر میں ایک چھوٹی سی line تھی۔ کل ہم پیدل نکل رہے ہیں۔",
+     "en": "At the end was one short line. Tomorrow we start walking.",
+     "hi": "आख़िर में एक छोटी सी लाइन थी। कल हम पैदल निकल रहे हैं।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "archive",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "timeline",
+     "cam": 0,
+     "weight": 1.4,
+     "params": {
+      "events": [
+       {
+        "when": "May 1845",
+        "label": "They sail"
+       },
+       {
+        "when": "Sep 1846",
+        "label": "Stuck in ice"
+       },
+       {
+        "when": "Jun 1847",
+        "label": "Franklin dies"
+       },
+       {
+        "when": "Apr 1848",
+        "label": "Ships left"
+       }
+      ]
+     }
+    },
+    {
+     "scene": "ice_camp",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ],
+   "title_en": "One Paper, Two Messages"
+  },
+  {
+   "key": "walk",
+   "sources": [
+    "wiki",
+    "smith"
+   ],
+   "lines": [
+    {
+     "ur": "وہ ایک دریا کی طرف جا رہے تھے، Back River، سینکڑوں کلومیٹر دور۔",
+     "en": "They were heading for a river, the Back River, hundreds of kilometres away.",
+     "hi": "वो एक दरिया की तरफ़ जा रहे थे, बैक रिवर, सैकड़ों किलोमीटर दूर।"
+    },
+    {
+     "ur": "کشتیاں انہوں نے برف گاڑی پر رکھیں، اور رسی باندھ کر خود کھینچیں۔",
+     "en": "They put boats on sledges and pulled them with ropes, themselves.",
+     "hi": "कश्तियाँ उन्होंने बर्फ़ गाड़ी पर रखीं, और रस्सी बाँध कर ख़ुद खींचीं।"
+    },
+    {
+     "ur": "بیمار، بھوکے، اور کپڑے اس سردی کے لیے کافی نہیں تھے۔",
+     "en": "They were sick and hungry, and their clothes were not enough for such cold.",
+     "hi": "बीमार, भूखे, और कपड़े उस सर्दी के लिए काफ़ी नहीं थे।"
+    },
+    {
+     "ur": "راستے میں انہیں کچھ لوگوں نے دیکھا۔ یہ Inuit تھے، جو ہمیشہ سے وہیں رہتے ہیں۔",
+     "en": "On the way some people saw them. They were Inuit, whose home this land has always been.",
+     "hi": "रास्ते में उन्हें कुछ लोगों ने देखा। ये इनुइट थे, जो हमेशा से वहीं रहते हैं।"
+    },
+    {
+     "ur": "انہوں نے دیکھا کہ تقریباً چالیس گورے آدمی ایک کشتی کھینچتے ہوئے جا رہے ہیں۔",
+     "en": "They saw about forty white men going by, dragging a boat.",
+     "hi": "उन्होंने देखा कि तक़रीबन चालीस गोरे आदमी एक कश्ती खींचते हुए जा रहे हैं।"
+    },
+    {
+     "ur": "وہ چلتے چلتے گرتے گئے۔ ہڈیاں اسی راستے پر ملتی رہی ہیں۔",
+     "en": "They fell as they walked. Bones have been found all along that way.",
+     "hi": "वो चलते चलते गिरते गए। हड्डियाँ उसी रास्ते पर मिलती रही हैं।"
+    },
+    {
+     "ur": "دریا سے آگے کوئی گھر نہیں پہنچ سکا۔",
+     "en": "Beyond the river, nobody made it home.",
+     "hi": "दरिया से आगे कोई घर नहीं पहुँच सका।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "ice_camp",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "map3d",
+     "cam": 0,
+     "weight": 1.3,
+     "params": {
+      "center": [
+       69,
+       -96.5
+      ],
+      "span": 14,
+      "highlight": [
+       "Canada"
+      ],
+      "markers": [
+       {
+        "label": "Ships left here",
+        "lat": 69.9,
+        "lon": -98.6
+       },
+       {
+        "label": "Back River",
+        "lat": 67.2,
+        "lon": -95.3,
+        "main": true
+       }
+      ],
+      "links": [
+       [
+        0,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "scene": "mountains",
+     "cam": 2,
+     "weight": 1,
+     "params": {
+      "style": "polar"
+     }
+    }
+   ],
+   "title_en": "A March With No End"
+  },
+  {
+   "key": "wife",
+   "sources": [
+    "wiki",
+    "tce",
+    "smith"
+   ],
+   "lines": [
+    {
+     "ur": "ادھر London میں ایک عورت انتظار کر رہی تھی۔ Lady Jane Franklin۔",
+     "en": "Meanwhile in London a woman was waiting: Lady Jane Franklin.",
+     "hi": "उधर लंदन में एक औरत इंतज़ार कर रही थी। लेडी जेन फ़्रैंकलिन।"
+    },
+    {
+     "ur": "تین سال گزر گئے، اور ایک خط بھی نہیں آیا۔",
+     "en": "Three years passed without a single letter.",
+     "hi": "तीन साल गुज़र गए, और एक ख़त भी नहीं आया।"
+    },
+    {
+     "ur": "اس نے navy پر زور ڈالا کہ جاؤ، میرے شوہر کو ڈھونڈو۔",
+     "en": "She pressed the navy: go and look for my husband.",
+     "hi": "उसने नेवी पर ज़ोर डाला कि जाओ, मेरे शौहर को ढूँढो।"
+    },
+    {
+     "ur": "بیس ہزار pound کا انعام رکھا گیا، جو آج کے بیس لاکھ pound سے زیادہ ہیں۔",
+     "en": "A reward of twenty thousand pounds was offered, more than two million in today's money.",
+     "hi": "बीस हज़ार पाउंड का इनाम रखा गया, जो आज के बीस लाख पाउंड से ज़्यादा हैं।"
+    },
+    {
+     "ur": "ایک ہی سال میں تیرہ جہاز انہیں ڈھونڈنے نکلے۔",
+     "en": "In a single year thirteen ships were out there searching.",
+     "hi": "एक ही साल में तेरह जहाज़ उन्हें ढूँढने निकले।"
+    },
+    {
+     "ur": "ایک کپتان تو اپنے پانچ میں سے چار جہاز خود برف میں چھوڑ کر آ گیا۔",
+     "en": "One captain came back after leaving four of his own five ships in the ice.",
+     "hi": "एक कप्तान तो अपने पाँच में से चार जहाज़ ख़ुद बर्फ़ में छोड़ कर आ गया।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "castle",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "archive",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "ocean_ship",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    }
+   ],
+   "title_en": "The Woman Who Would Not Give Up"
+  },
+  {
+   "key": "rae",
+   "sources": [
+    "wiki",
+    "tce"
+   ],
+   "lines": [
+    {
+     "ur": "پھر ایک آدمی نے وہ کام کیا جو باقی سب بھول گئے تھے۔",
+     "en": "Then one man did what the others had forgotten to do.",
+     "hi": "फिर एक आदमी ने वो काम किया जो बाक़ी सब भूल गए थे।"
+    },
+    {
+     "ur": "Doctor John Rae نے وہاں کے لوگوں سے پوچھا۔",
+     "en": "Doctor John Rae asked the people who lived there.",
+     "hi": "डॉक्टर जॉन रे ने वहाँ के लोगों से पूछा।"
+    },
+    {
+     "ur": "Inuit نے بتایا کہ پینتیس چالیس گورے آدمی بھوک سے مر گئے تھے۔",
+     "en": "The Inuit told him that thirty-five or forty white men had starved to death.",
+     "hi": "इनुइट ने बताया कि पैंतीस चालीस गोरे आदमी भूख से मर गए थे।"
+    },
+    {
+     "ur": "ان کے پاس چاندی کے چمچ تھے، جن پر Franklin کے افسروں کے نشان بنے تھے۔",
+     "en": "They had silver spoons with the marks of Franklin's officers on them.",
+     "hi": "उनके पास चाँदी के चम्मच थे, जिन पर फ़्रैंकलिन के अफ़सरों के निशान बने थे।"
+    },
+    {
+     "ur": "اور ایک بات اور بتائی، جو سننا مشکل تھا۔",
+     "en": "And they told him one more thing, which was hard to hear.",
+     "hi": "और एक बात और बताई, जो सुनना मुश्किल था।"
+    },
+    {
+     "ur": "آخری دنوں میں کچھ آدمیوں نے زندہ رہنے کے لیے وہ کھایا جو انسان کبھی نہیں کھاتا۔ اپنے مرے ہوئے ساتھی۔",
+     "en": "In the last days, to stay alive, some had eaten what no human eats: their dead companions.",
+     "hi": "आख़िरी दिनों में कुछ आदमियों ने ज़िंदा रहने के लिए वो खाया जो इंसान कभी नहीं खाता। अपने मरे हुए साथी।"
+    },
+    {
+     "ur": "London میں ہنگامہ مچ گیا۔ مشہور writer Charles Dickens نے کہا، یہ ہو ہی نہیں سکتا۔",
+     "en": "London was in uproar. The famous writer Charles Dickens said there was no reason to believe it.",
+     "hi": "लंदन में हंगामा मच गया। मशहूर राइटर चार्ल्स डिकेंस ने कहा, ये हो ही नहीं सकता।"
+    },
+    {
+     "ur": "اور Inuit کی بات پر یقین کرنے کی جگہ، لوگوں نے Rae کو برا بھلا کہا۔",
+     "en": "And instead of believing the Inuit, people turned against Rae.",
+     "hi": "और इनुइट की बात पर यक़ीन करने की जगह, लोगों ने रे को बुरा भला कहा।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "ice_camp",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "night_village",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "archive",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ],
+   "title_en": "The Man Who Listened"
+  },
+  {
+   "key": "boat",
+   "sources": [
+    "wiki",
+    "tce"
+   ],
+   "lines": [
+    {
+     "ur": "Lady Franklin نے پھر بھی ہار نہیں مانی۔ اس نے خود ایک جہاز کا خرچہ اٹھایا۔",
+     "en": "Still Lady Franklin did not give up. She paid for a ship herself.",
+     "hi": "लेडी फ़्रैंकलिन ने फिर भी हार नहीं मानी। उसने ख़ुद एक जहाज़ का ख़र्चा उठाया।"
+    },
+    {
+     "ur": "اٹھارہ سو انسٹھ میں اس کے آدمیوں کو برف میں ایک کشتی ملی۔",
+     "en": "In 1859 her men found a boat in the snow.",
+     "hi": "अठारह सौ उनसठ में उसके आदमियों को बर्फ़ में एक कश्ती मिली।"
+    },
+    {
+     "ur": "اس میں دو ڈھانچے تھے۔",
+     "en": "In it were two skeletons.",
+     "hi": "उसमें दो ढाँचे थे।"
+    },
+    {
+     "ur": "لیکن حیرت سامان دیکھ کر ہوئی۔ خوشبو والا صابن، silk کے رومال، اور کتابیں!",
+     "en": "But the surprise was the luggage. Scented soap, silk handkerchiefs, and books!",
+     "hi": "लेकिन हैरत सामान देख कर हुई। ख़ुशबू वाला साबुन, सिल्क के रूमाल, और किताबें!"
+    },
+    {
+     "ur": "سوچیں، آپ بھوک سے مر رہے ہیں، اور برف پر صابن کھینچ رہے ہیں۔",
+     "en": "Imagine it: you are starving, and you are dragging soap across the ice.",
+     "hi": "सोचें, आप भूख से मर रहे हैं, और बर्फ़ पर साबुन खींच रहे हैं।"
+    },
+    {
+     "ur": "کیا ان کا دماغ کام کرنا چھوڑ چکا تھا؟",
+     "en": "Had their minds stopped working?",
+     "hi": "क्या उनका दिमाग़ काम करना छोड़ चुका था?"
+    },
+    {
+     "ur": "Lady Franklin کو جواب مل گیا۔ لیکن جہاز کسی کو نہیں ملے۔",
+     "en": "Lady Franklin knew at last. But nobody had found the ships.",
+     "hi": "लेडी फ़्रैंकलिन को जवाब मिल गया। लेकिन जहाज़ किसी को नहीं मिले।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "lifeboat",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "ice_camp",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "archive",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    }
+   ],
+   "title_en": "The Boat Full of Soap"
+  },
+  {
+   "key": "cause",
+   "sources": [
+    "wiki",
+    "tce"
+   ],
+   "lines": [
+    {
+     "ur": "انیس سو اسی کے بعد scientists نے ان تین قبروں کو کھولا۔",
+     "en": "In the 1980s scientists opened the three graves.",
+     "hi": "उन्नीस सौ अस्सी के बाद साइंटिस्ट्स ने उन तीन क़ब्रों को खोला।"
+    },
+    {
+     "ur": "جسم میں lead نکلا، عام لوگوں سے کئی گنا زیادہ۔",
+     "en": "They found lead in the bodies, many times more than in other people.",
+     "hi": "जिस्म में लेड निकला, आम लोगों से कई गुना ज़्यादा।"
+    },
+    {
+     "ur": "سب نے کہا، مل گیا قاتل۔ وہ ڈبے!",
+     "en": "Everyone said, there is the killer. Those tins!",
+     "hi": "सब ने कहा, मिल गया क़ातिल। वो डिब्बे!"
+    },
+    {
+     "ur": "لیکن بات اتنی سیدھی نہیں تھی۔",
+     "en": "But it was not so simple.",
+     "hi": "लेकिन बात इतनी सीधी नहीं थी।"
+    },
+    {
+     "ur": "بعد کے tests سے پتا چلا کہ lead شاید ان کے جسم میں سفر سے پہلے بھی تھا۔",
+     "en": "Later tests suggest the lead was probably in their bodies before the voyage.",
+     "hi": "बाद के टेस्ट से पता चला कि लेड शायद उनके जिस्म में सफ़र से पहले भी था।"
+    },
+    {
+     "ur": "آج کئی experts کہتے ہیں کہ قاتل ایک نہیں تھا۔",
+     "en": "Today many experts say there was no single killer.",
+     "hi": "आज कई एक्सपर्ट्स कहते हैं कि क़ातिल एक नहीं था।"
+    },
+    {
+     "ur": "سردی، بھوک اور بیماری، تینوں ایک ساتھ۔",
+     "en": "It was cold, hunger and illness, all three together.",
+     "hi": "सर्दी, भूख और बीमारी, तीनों एक साथ।"
+    },
+    {
+     "ur": "اور ہڈیوں پر چھری کے نشان بھی ملے۔ Inuit نے سچ کہا تھا۔",
+     "en": "And there were knife marks on bones too. The Inuit had told the truth.",
+     "hi": "और हड्डियों पर छुरी के निशान भी मिले। इनुइट ने सच कहा था।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "laboratory",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "factory",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "laboratory",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    }
+   ],
+   "title_en": "Was It the Tins?"
+  },
+  {
+   "key": "erebus",
+   "sources": [
+    "smith",
+    "tce",
+    "rmg"
+   ],
+   "lines": [
+    {
+     "ur": "اگر وہ اس بات میں سچے تھے، تو کیا جہازوں کے بارے میں بھی سچے تھے؟",
+     "en": "If they were right about that, were they right about the ships too?",
+     "hi": "अगर वो इस बात में सच्चे थे, तो क्या जहाज़ों के बारे में भी सच्चे थे?"
+    },
+    {
+     "ur": "Louie Kamookak ایک Inuit لڑکا تھا۔ وہ اپنے بزرگوں سے پرانی باتیں پوچھتا رہتا تھا۔",
+     "en": "Louie Kamookak was an Inuit boy who kept asking his elders about the old days.",
+     "hi": "लूई कामूकाक एक इनुइट लड़का था। वो अपने बुज़ुर्गों से पुरानी बातें पूछता रहता था।"
+    },
+    {
+     "ur": "وہ کہتے تھے، ایک جہاز گہرے پانی میں ڈوب گیا، اور دوسرا نیچے south کی طرف نکل گیا۔",
+     "en": "Inuit accounts said one ship sank in deep water, and the other drifted south.",
+     "hi": "वो कहते थे, एक जहाज़ गहरे पानी में डूब गया, और दूसरा नीचे साउथ की तरफ़ निकल गया।"
+    },
+    {
+     "ur": "Louie نے یہ سب جمع کیا، اور پرانی کتابوں سے ملا کر دیکھا۔",
+     "en": "Louie collected it all and compared it with the old books.",
+     "hi": "लूई ने ये सब जमा किया, और पुरानी किताबों से मिला कर देखा।"
+    },
+    {
+     "ur": "دو ہزار چودہ میں Canada کی team نے اسی علاقے میں sonar چلایا، یعنی آواز سے پانی کے نیچے دیکھا۔",
+     "en": "In 2014 a Canadian team used sonar in that area, looking under the water with sound.",
+     "hi": "दो हज़ार चौदह में कनाडा की टीम ने उसी इलाक़े में सोनार चलाया, यानी आवाज़ से पानी के नीचे देखा।"
+    },
+    {
+     "ur": "screen پر ایک جہاز کی شکل آ گئی۔",
+     "en": "The shape of a ship appeared on the screen.",
+     "hi": "स्क्रीन पर एक जहाज़ की शक्ल आ गई।"
+    },
+    {
+     "ur": "وہ Erebus تھا، Franklin کا اپنا جہاز، صرف گیارہ میٹر نیچے۔",
+     "en": "It was Erebus, Franklin's own ship, only eleven metres down.",
+     "hi": "वो एरेबस था, फ़्रैंकलिन का अपना जहाज़, सिर्फ़ ग्यारह मीटर नीचे।"
+    },
+    {
+     "ur": "بالکل ادھر، جدھر بزرگوں نے کہا تھا۔",
+     "en": "Right where the elders had said.",
+     "hi": "बिल्कुल उधर, जिधर बुज़ुर्गों ने कहा था।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "night_village",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "map3d",
+     "cam": 0,
+     "weight": 1.3,
+     "params": {
+      "center": [
+       68.6,
+       -98
+      ],
+      "span": 14,
+      "highlight": [
+       "Canada"
+      ],
+      "markers": [
+       {
+        "label": "Gjoa Haven",
+        "lat": 68.63,
+        "lon": -95.87
+       },
+       {
+        "label": "Erebus found 2014",
+        "lat": 68.25,
+        "lon": -98.9,
+        "main": true
+       }
+      ]
+     }
+    },
+    {
+     "scene": "deep_sea",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    }
+   ],
+   "title_en": "The Boy Who Asked His Elders"
+  },
+  {
+   "key": "terror",
+   "sources": [
+    "mac",
+    "natgeo"
+   ],
+   "lines": [
+    {
+     "ur": "اب صرف Terror باقی تھا۔ اور Sammy کے پاس ایک راز تھا۔",
+     "en": "Now only Terror was left. And Sammy had a secret.",
+     "hi": "अब सिर्फ़ टेरर बाक़ी था। और सैमी के पास एक राज़ था।"
+    },
+    {
+     "ur": "دو ہزار سولہ میں وہ ایک search جہاز پر آیا۔",
+     "en": "In 2016 he came aboard a search ship.",
+     "hi": "दो हज़ार सोलह में वो एक सर्च जहाज़ पर आया।"
+    },
+    {
+     "ur": "راستے میں اس نے ہمت کی، اور وہ کھمبے والی بات بتا دی۔",
+     "en": "On the way he found the courage, and told them about the pole.",
+     "hi": "रास्ते में उसने हिम्मत की, और वो खंभे वाली बात बता दी।"
+    },
+    {
+     "ur": "اس بار کسی نے مذاق نہیں اڑایا۔ جہاز کا رخ موڑ دیا گیا۔",
+     "en": "This time nobody laughed. They changed course.",
+     "hi": "इस बार किसी ने मज़ाक़ नहीं उड़ाया। जहाज़ का रुख़ मोड़ दिया गया।"
+    },
+    {
+     "ur": "وہ جس جگہ پہنچے، اس کا نام پہلے سے Terror Bay تھا!",
+     "en": "The place they came to was already called Terror Bay!",
+     "hi": "वो जिस जगह पहुँचे, उसका नाम पहले से टेरर बे था!"
+    },
+    {
+     "ur": "صبح چار بجے سے ڈھونڈا، کچھ نہیں ملا۔ وہ واپس مڑ گئے۔",
+     "en": "They searched from four in the morning and found nothing. They turned back.",
+     "hi": "सुबह चार बजे से ढूँढा, कुछ नहीं मिला। वो वापस मुड़ गए।"
+    },
+    {
+     "ur": "اور جاتے جاتے screen پر ایک پورا جہاز نظر آ گیا۔",
+     "en": "And as they were leaving, a whole ship showed up on the screen.",
+     "hi": "और जाते जाते स्क्रीन पर एक पूरा जहाज़ नज़र आ गया।"
+    },
+    {
+     "ur": "چوبیس میٹر نیچے، اور کھڑکیوں کے شیشے بھی ایک کو چھوڑ کر سارے سلامت۔",
+     "en": "Twenty-four metres down, and all its windows but one still whole.",
+     "hi": "चौबीस मीटर नीचे, और खिड़कियों के शीशे भी एक को छोड़ कर सारे सलामत।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "ship_deck",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "deep_sea",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "ocean_ship",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {}
+    }
+   ],
+   "title_en": "Sammy Tells His Secret"
+  },
+  {
+   "key": "door",
+   "sources": [
+    "natgeo",
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "دو ہزار انیس میں ایک چھوٹا سا robot camera جہاز کے اندر گیا۔",
+     "en": "In 2019 a small robot camera went inside the ship.",
+     "hi": "दो हज़ार उन्नीस में एक छोटा सा रोबोट कैमरा जहाज़ के अंदर गया।"
+    },
+    {
+     "ur": "بیس کمرے دیکھے۔ پلیٹیں shelf پر رکھی تھیں، اور گلاس اپنی جگہ پر۔",
+     "en": "It saw twenty rooms. Plates stood on the shelves, and the glasses were in their places.",
+     "hi": "बीस कमरे देखे। प्लेटें शेल्फ़ पर रखी थीं, और गिलास अपनी जगह पर।"
+    },
+    {
+     "ur": "جیسے لوگ ابھی اٹھ کر گئے ہوں۔",
+     "en": "As if the people had only just left.",
+     "hi": "जैसे लोग अभी उठ कर गए हों।"
+    },
+    {
+     "ur": "سارے دروازے کھلے تھے، صرف ایک بند تھا۔ وہ کپتان کے سونے کا کمرہ تھا۔",
+     "en": "Every door was open except one: the captain's sleeping room.",
+     "hi": "सारे दरवाज़े खुले थे, सिर्फ़ एक बंद था। वो कप्तान के सोने का कमरा था।"
+    },
+    {
+     "ur": "اس کے پیچھے کیا ہے، شاید کوئی diary، کوئی خط؟ اس سفر میں camera وہاں نہیں جا سکا۔",
+     "en": "What is behind it, perhaps a diary, a letter? On those dives the camera could not get in.",
+     "hi": "उसके पीछे क्या है, शायद कोई डायरी, कोई ख़त? उस सफ़र में कैमरा वहाँ नहीं जा सका।"
+    },
+    {
+     "ur": "دو ہزار چوبیس میں DNA سے ایک ہڈی کا نام بھی مل گیا۔ James Fitzjames، Erebus کا کپتان۔",
+     "en": "In 2024 DNA even gave one of the bones a name: James Fitzjames, captain of Erebus.",
+     "hi": "दो हज़ार चौबीस में डीएनए से एक हड्डी का नाम भी मिल गया। जेम्स फ़िट्ज़जेम्स, एरेबस का कप्तान।"
+    },
+    {
+     "ur": "وہی، جس نے کاغذ پر لکھا تھا کہ ہم جہاز چھوڑ رہے ہیں۔",
+     "en": "The same man who wrote on that paper that they were leaving the ships.",
+     "hi": "वही, जिसने काग़ज़ पर लिखा था कि हम जहाज़ छोड़ रहे हैं।"
+    },
+    {
+     "ur": "دنیا نے ان جہازوں کو ایک سو ساٹھ سال ڈھونڈا۔",
+     "en": "The world searched for those ships for a hundred and sixty years.",
+     "hi": "दुनिया ने उन जहाज़ों को एक सौ साठ साल ढूँढा।"
+    },
+    {
+     "ur": "اور جن لوگوں کو پتا تھا، ان کی بات پر کم ہی لوگوں نے یقین کیا۔",
+     "en": "And the people who knew were hardly believed.",
+     "hi": "और जिन लोगों को पता था, उनकी बात पर कम ही लोगों ने यक़ीन किया।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "deep_sea",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "ship_deck",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "deep_sea",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    }
+   ],
+   "title_en": "The Door That Is Still Closed"
+  }
+ ],
+ "shorts": [
+  {
+   "slug": "lost-camera",
+   "title_en": "He Hugged a Lost Ship's Mast",
+   "sources": [
+    "mac"
+   ],
+   "lines": [
+    {
+     "ur": "اس آدمی نے برف میں سے نکلا ہوا ایک کھمبا دیکھا۔ پھر photo کے لیے اسے گلے لگا لیا۔",
+     "en": "This man saw a pole sticking out of the ice. Then he hugged it for a photo.",
+     "hi": "इस आदमी ने बर्फ़ में से निकला हुआ एक खंभा देखा। फिर फ़ोटो के लिए उसे गले लगा लिया।"
+    },
+    {
+     "ur": "دوست نے photo کھینچی۔ پھر camera کھو گیا، اور کوئی ثبوت نہیں بچا۔",
+     "en": "His friend took a photo. Then the camera was lost, and there was no proof left.",
+     "hi": "दोस्त ने फ़ोटो खींची। फिर कैमरा खो गया, और कोई सबूत नहीं बचा।"
+    },
+    {
+     "ur": "Sammy چپ رہا۔ اسے لگا لوگ کہیں گے کہ جھوٹ بول رہا ہے۔",
+     "en": "Sammy stayed silent. He thought people would call him a liar.",
+     "hi": "सैमी चुप रहा। उसे लगा लोग कहेंगे कि झूठ बोल रहा है।"
+    },
+    {
+     "ur": "سات سال بعد وہ ایک search جہاز پر تھا، جو ایک پرانا گمشدہ جہاز ڈھونڈ رہا تھا۔",
+     "en": "About seven years later he was on a ship that was looking for an old lost vessel.",
+     "hi": "सात साल बाद वो एक सर्च जहाज़ पर था, जो एक पुराना गुमशुदा जहाज़ ढूँढ रहा था।"
+    },
+    {
+     "ur": "اس نے ہمت کر کے بات بتا دی۔ وہ اسی جگہ گئے۔",
+     "en": "He found the courage to tell them. They went to that very place.",
+     "hi": "उसने हिम्मत कर के बात बता दी। वो उसी जगह गए।"
+    },
+    {
+     "ur": "نیچے HMS Terror تھا، ایک سو ساٹھ سال سے گم، اور کھڑکیوں کے شیشے تک سلامت!",
+     "en": "Below them was HMS Terror, missing for a hundred and sixty years, with even its window glass still whole!",
+     "hi": "नीचे एच एम एस टेरर था, एक सौ साठ साल से गुम, और खिड़कियों के शीशे तक सलामत!"
+    },
+    {
+     "ur": "کبھی کبھی سب سے بڑا راز وہ ہوتا ہے، جس پر کوئی یقین نہیں کرتا۔",
+     "en": "Sometimes the biggest secret is the one nobody would believe.",
+     "hi": "कभी कभी सबसे बड़ा राज़ वो होता है, जिस पर कोई यक़ीन नहीं करता।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "ice_camp",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "ice_ship",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "ocean_ship",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "deep_sea",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "slug": "one-paper",
+   "title_en": "The Last Note From 129 Lost Men",
+   "sources": [
+    "wiki",
+    "tce"
+   ],
+   "lines": [
+    {
+     "ur": "ایک ہی کاغذ پر پہلے لکھا تھا، سب ٹھیک ہے۔ پھر اسی پر موت کی خبر لکھی گئی۔",
+     "en": "One paper first said that all was well. Then news of death was written on the same sheet.",
+     "hi": "एक ही काग़ज़ पर पहले लिखा था, सब ठीक है। फिर उसी पर मौत की ख़बर लिखी गई।"
+    },
+    {
+     "ur": "یہ کاغذ Arctic میں پتھروں کے ایک ڈھیر سے ملا تھا۔",
+     "en": "It was found in a pile of stones in the Arctic.",
+     "hi": "ये काग़ज़ आर्कटिक में पत्थरों के एक ढेर से मिला था।"
+    },
+    {
+     "ur": "یہ ان دو جہازوں کا تھا جو اٹھارہ سو پینتالیس میں گئے اور واپس نہیں آئے۔",
+     "en": "It came from two ships that left in 1845 and never returned.",
+     "hi": "ये उन दो जहाज़ों का था जो अठारह सौ पैंतालीस में गए और वापस नहीं आए।"
+    },
+    {
+     "ur": "پہلا پیغام مئی کا ہے، All well۔",
+     "en": "The first message is from May: All well.",
+     "hi": "पहला पैग़ाम मई का है, ऑल वेल।"
+    },
+    {
+     "ur": "دو ہفتے بعد ان کا leader مر گیا۔",
+     "en": "Two weeks later their leader was dead.",
+     "hi": "दो हफ़्ते बाद उनका लीडर मर गया।"
+    },
+    {
+     "ur": "گیارہ مہینے بعد کسی نے اسی کاغذ کے کنارے پر لکھا، چوبیس مر گئے، ایک سو پانچ باقی ہیں، کل ہم پیدل نکلیں گے۔",
+     "en": "Eleven months later someone wrote around the edge: twenty-four are dead, a hundred and five are left, and tomorrow we start walking.",
+     "hi": "ग्यारह महीने बाद किसी ने उसी काग़ज़ के किनारे पर लिखा, चौबीस मर गए, एक सौ पाँच बाक़ी हैं, कल हम पैदल निकलेंगे।"
+    },
+    {
+     "ur": "ان ایک سو پانچ میں سے ایک بھی گھر نہیں پہنچا۔",
+     "en": "Not one of those hundred and five ever got home.",
+     "hi": "उन एक सौ पाँच में से एक भी घर नहीं पहुँचा।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "archive",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "ice_ship",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "archive",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "ice_camp",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  }
+ ],
+ "id": "franklin-two-ships-that-vanished",
+ "category_slug": "mystery-unsolved",
+ "title_en": "129 Men Vanished: The Ships the Inuit Never Lost",
+ "summary_en": "In 1845 two of the strongest ships in the world sailed into the Arctic and never came back. For 160 years experts searched for them, while the people who lived there had already told them where to look.",
+ "keywords": [
+  "Franklin expedition",
+  "HMS Terror",
+  "HMS Erebus",
+  "Arctic mystery",
+  "shipwreck",
+  "Inuit history",
+  "Northwest Passage",
+  "history documentary"
+ ],
+ "origin": "curated",
+ "replaces": "",
+ "subject": "Franklin's lost expedition",
+ "long": true
+}

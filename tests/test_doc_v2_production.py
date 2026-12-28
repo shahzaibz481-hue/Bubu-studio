@@ -66,8 +66,8 @@ class Storyboard(unittest.TestCase):
         for speed in (2.7, 3.2):
             for p in PACKS:
                 with tempfile.TemporaryDirectory() as t: v = A.storyboard_all(p, Path(t), fake_voice(speed))[0]
-                v["title"] = p["title_en"]; at = T.cut_points(v); cut = [T.clip_plan(v, a, b, k, 6) for k, (a, b) in enumerate(zip(at, at[1:]), 1)]
-                self.assertEqual((len(cut), sum(c["frames"] for c in cut), sum(len(c["lines"]) for c in cut)), (6, v["frames"], len(v["lines"])))
+                v["title"] = p["title_en"]; long = p.get("long") is True; at = T.long_points(v) if long else T.cut_points(v); n = len(at) - 1; cut = [T.clip_plan(v, a, b, k, n) for k, (a, b) in enumerate(zip(at, at[1:]), 1)]
+                self.assertEqual((len(cut), sum(c["frames"] for c in cut), sum(len(c["lines"]) for c in cut)), (n, v["frames"], len(v["lines"]))); self.assertTrue(n >= 6 if long else n == 6)
                 for c in cut: self.assertTrue(15 <= c["duration"] <= 60, c["duration"]); self.assertTrue(all(x["start"] >= 0 and x["end"] <= c["duration"] for x in c["lines"]))
 
     def test_slices_cover_every_frame_once(self):
