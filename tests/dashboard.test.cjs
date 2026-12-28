@@ -24,6 +24,7 @@ async function session(browser, opts) {
     const shared = /studio\.test\/shared\/([\w.-]+)/.exec(u); if (shared) return r.fulfill({ contentType: { js: "text/javascript", css: "text/css", webp: "image/webp" }[shared[1].split(".").pop()] || "application/json", body: fs.readFileSync(path.join(ROOT, "docs/shared", shared[1])) });
     const site = /studio\.test\/(\w+)\.json/.exec(u); if (site) return r.fulfill({ json: accountData[site[1]] || {} });
     if (u.includes("/data/stats/history.json")) return r.fulfill({ json: accountData.history, headers: { "access-control-allow-origin": "*" } });
+    if (u.startsWith("https://studio.test") && !u.includes("/studio-v2/") && !/\/shared\//.test(u)) return r.fulfill({ contentType: "text/html", body: "<title>Bubu Studio</title>" });      // the main page with the login
     if (u.startsWith("https://studio.test")) return r.fulfill({ contentType: "text/html", body: fs.readFileSync(path.join(ROOT, "docs/studio-v2/index.html")) });
     if (u.includes("review_queue.json")) return r.fulfill({ json: queue, headers: { "access-control-allow-origin": "*" } });
     if (u.includes("test_videos.json")) return r.fulfill({ json: testVideos, headers: { "access-control-allow-origin": "*" } });
@@ -54,11 +55,11 @@ const fits = page => page.evaluate(() => document.documentElement.scrollWidth <=
   if (!LIVE) assert.equal(spawnSync("ffmpeg", ["-v", "error", "-y", "-f", "lavfi", "-i", "testsrc=s=320x180:d=3", "-c:v", "libvpx", `${OUT}/v.webm`]).status, 0);
   const browser = await chromium.launch(LIVE || process.env.BROWSER_CHANNEL ? { channel: "chrome", args: ["--autoplay-policy=no-user-gesture-required"] } : {});
   { // login
-    const { ctx, page, errors } = await session(browser, { viewport: { width: 1280, height: 900 } }); await page.goto(BASE);
-    ok("signed-out visitors see only the login", await page.isVisible("#lv") && !(await page.isVisible("#av")));
-    await page.fill("#pw", "wrong"); await page.click("#lb"); await page.waitForFunction(() => document.getElementById("le").textContent); ok("a wrong passphrase is refused", !(await page.isVisible("#av")));
-    await page.fill("#pw", "bubu-preview"); await page.click("#lb"); await page.waitForSelector("#av:not([hidden])"); ok("the studio passphrase still works", true);
-    await page.click("#lo"); ok("signing out returns to the login", await page.isVisible("#lv")); ok("no script errors at login", !errors.length); await ctx.close(); }
+    const { ctx, page, errors } = await session(browser, { viewport: { width: 1280, height: 900 } }); const out = u => !u.pathname.includes("studio-v2");
+    await page.goto(BASE, { waitUntil: "commit" }).catch(() => {}); await page.waitForURL(out, { waitUntil: "load" }); ok("signed-out visitors are sent to the one login", true);
+    await page.evaluate(h => localStorage.setItem("bt-auth", h + "0"), HASH); await page.goto(BASE, { waitUntil: "commit" }).catch(() => {}); await page.waitForURL(out, { waitUntil: "load" }); ok("a wrong key does not open the dashboard", true);
+    await page.evaluate(h => localStorage.setItem("bt-auth", h), HASH); await page.goto(BASE); await page.waitForSelector("#av:not([hidden])"); ok("there is no second login", !(await page.locator("input[type=password]").count()));
+    await page.click("#lo"); await page.waitForURL(out, { waitUntil: "load" }); ok("signing out returns to the login and forgets the key", (await page.evaluate(() => localStorage.getItem("bt-auth"))) === null); ok("no script errors at login", !errors.length); await ctx.close(); }
   for (const [name, opts] of [["desktop", { viewport: { width: 1280, height: 900 } }], ["android", devices["Pixel 7"]]]) {
     const { ctx, page, errors, opened, posted } = await session(browser, opts); await ctx.addInitScript(h => localStorage.setItem("bt-auth", h), HASH); await page.goto(BASE);
     await page.waitForSelector(".nums").catch(async e => { throw Error(`${name}: list did not load: ${(await page.innerText("body")).slice(0, 300)}`); }); ok(`${name}: the main studio login opens the dashboard`, await page.isVisible("#av"));
