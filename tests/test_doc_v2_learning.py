@@ -1,5 +1,6 @@
 """What improves by itself: title patterns, platform limits, second titles, and the first seconds of a video. No network."""
 import json
+import sys
 import tempfile
 import unittest
 from datetime import datetime, timedelta, timezone
@@ -67,6 +68,24 @@ class Pace(unittest.TestCase):
         from documentary_v2 import storyboard as B
         said = [{"ur": "ذرا سوچیں۔", "hi": "ज़रा सोचें।", "start": .1, "end": 1.0}, {"ur": "یہاں کتنے لوگ رہتے تھے؟", "hi": "यहाँ कितने लोग रहते थे?", "start": 2, "end": 4}]
         self.assertIn("kitne log", B.first_words({"mode": "clip", "quick": True, "lines": said})[0]); self.assertIn("ochen", B.first_words({"mode": "clip", "lines": said})[0]); self.assertIn("ochen", B.first_words({"mode": "short", "quick": True, "lines": said})[0])
+
+
+class RealZ(unittest.TestCase):
+    def test_the_narrator_is_given_a_letter_it_says_as_z(self):
+        from documentary_v2 import spoken
+        self.assertEqual(spoken.real_z("ज़रा"), "\u0632\u064eरा"); self.assertEqual(spoken.real_z("ज़िंदगी राज़"), "\u0632िंदगी रा\u0632"); self.assertEqual(spoken.real_z("\u095bरा जगह"), "\u0632\u064eरा जगह")
+
+    def test_an_older_film_gets_the_right_z_before_it_is_finished(self):
+        from unittest import mock
+        from documentary_v2 import auto_producer as A, revoice
+        said = [{"ur": "ذرا سوچیں۔", "hi": "ज़रा सोचें।"}, {"ur": "یہ شہر ہے۔", "hi": "ये शहर है।"}, {"ur": "ایک راز ہے۔", "hi": "एक राज़ है।"}]
+        with tempfile.TemporaryDirectory() as t:
+            f = Path(t) / "bundle" / "audio" / "main"; f.mkdir(parents=True); v = {"id": "main", "mode": "main", "lines": [{**x, "wav": f"00_{j:02d}.wav", "start": j * 2.0, "end": j * 2 + 1.5} for j, x in enumerate(said)]}; [(f / x["wav"]).write_text("old") for x in v["lines"]]; prod = {"pack": {"chapters": [{"lines": said}]}, "videos": [v]}
+            def fit(text, wav, seconds, how):
+                if "راز" in text: raise RuntimeError("does not fit")
+                self.assertEqual(seconds, 1.5); wav.write_text("new")
+            with mock.patch.object(revoice, "fit", fit), mock.patch.dict(sys.modules, {"edge_tts": mock.MagicMock()}):
+                self.assertEqual(A.correct_voice(prod, Path(t), [v]), 1); self.assertEqual([(f / x["wav"]).read_text() for x in v["lines"]], ["new", "old", "old"]); self.assertEqual(A.correct_voice({**prod, "voice_spelling": 2}, Path(t), [v]), 0)
 
 
 if __name__ == "__main__": unittest.main()

@@ -32,6 +32,12 @@ def words(text: str) -> str:
     return re.sub(r"\d[\d,]*(?:\.\d+)?(?<!,)", say, text)
 
 
+def real_z(text: str) -> str:
+    """For the English multilingual voices: they read ज़ as j ("jara" for "zara"), but say the Urdu letter ز inside the same Devanagari
+    word rightly. Before a letter without a vowel sign the short a is written too. Heard with a phoneme recogniser on 28 December 2026."""
+    text = text.replace("\u095b", "ज\u093c"); return re.sub("ज\u093c(?=[\u0915-\u0939])", "\u0632\u064e", text).replace("ज\u093c", "\u0632")
+
+
 def _ur(text: str) -> str:
     from documentary_v2.pronounce import for_voice
     # A figure in the Urdu line is compared as the words people say for it, just as in the Devanagari line.

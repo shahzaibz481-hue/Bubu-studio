@@ -15,6 +15,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -214,7 +215,7 @@ def cmd_sample(a: argparse.Namespace) -> int:
     """A 12-18 second clip made exactly like the full films, for the owner to approve the style."""
     from documentary_v2 import storyboard as B, voice
     pack = load(DATA / "samples" / f"{a.pack}.json", None); work = Path(a.work); bundle = work / "bundle"; pid = f"{a.pack}-{datetime.now(timezone.utc):%Y%m%d%H%M}"
-    v = B.layout(pack["chapters"], "sample", B.narrate(pack["chapters"], "sample", bundle / "audio" / "sample", voice.say), seed=11); v.update(id="sample", title=pack["title_en"]); prod = {"production_id": pid, "sample": True, "pack": pack, "videos": [v], "chunks": make_chunks([v], 20)}; atomic_write_json(bundle / "production.json", prod); print(f"[sample] {v['duration']:.1f}s, {v['frames']} frames")
+    v = B.layout(pack["chapters"], "sample", B.narrate(pack["chapters"], "sample", bundle / "audio" / "sample", voice.say), seed=11); v.update(id="sample", title=pack["title_en"]); prod = {"production_id": pid, "sample": True, "voice_spelling": SPELLING, "pack": pack, "videos": [v], "chunks": make_chunks([v], 20)}; atomic_write_json(bundle / "production.json", prod); print(f"[sample] {v['duration']:.1f}s, {v['frames']} frames")
     if in_actions():
         with tarfile.open(work / "bundle.tar.gz", "w:gz") as t: t.add(bundle, "bundle")
         ensure_release(work_tag(pid), "Work in progress: style sample", "Temporary render checkpoints. Removed automatically."); upload(work_tag(pid), work / "bundle.tar.gz")
@@ -271,7 +272,7 @@ def cmd_plan(a: argparse.Namespace) -> int:
         if in_actions() and "bundle.tar.gz" in assets(tag): fetch_bundle(pid, work); print("[plan] reusing saved narration and storyboard")
         else:
             pack, look = looks.dress(pack, bundle, looks.load(DATA / "looks.json"), pid, tries=3 if in_actions() else 1, new_places=load(DATA / "new_look.json", {}).get("approved") is True)      # a new look goes into no film before the owner has said yes
-            with_state(lambda: looks.remember(DATA / "looks.json", look), f"doc-v2: look of {pid}"); videos = storyboard_all(pack, bundle, voice.say); prod = {"production_id": pid, "pack": pack, "videos": videos, "chunks": make_chunks(videos, LONG_CHUNK if long else CHUNK_FRAMES)}; atomic_write_json(bundle / "production.json", prod)
+            with_state(lambda: looks.remember(DATA / "looks.json", look), f"doc-v2: look of {pid}"); videos = storyboard_all(pack, bundle, voice.say); prod = {"production_id": pid, "voice_spelling": SPELLING, "pack": pack, "videos": videos, "chunks": make_chunks(videos, LONG_CHUNK if long else CHUNK_FRAMES)}; atomic_write_json(bundle / "production.json", prod)
             if in_actions():
                 with tarfile.open(work / "bundle.tar.gz", "w:gz") as t: t.add(bundle, "bundle")
                 ensure_release(tag, f"Work in progress: {pack['title_en']}", "Temporary render checkpoints for Documentary Studio V2. Removed automatically when the videos are finished."); upload(tag, work / "bundle.tar.gz")
@@ -378,6 +379,29 @@ def fetch_bundle(pid: str, work: Path) -> dict[str, Any]:
     return prod
 
 
+SPELLING = 2          # 2: the narrator says z as z (spoken.real_z)
+
+
+def correct_voice(prod: dict[str, Any], work: Path, videos: list[dict[str, Any]]) -> int:
+    """A film whose voice was made before the last correction of the spelling: say the lines concerned again, each exactly as long as before.
+    The pictures stay. A line that does not fit keeps its old recording."""
+    if prod.get("voice_spelling", 1) >= SPELLING: return 0
+    from documentary_v2 import storyboard as B
+    try: import edge_tts  # noqa: F401
+    except ImportError: subprocess.run([sys.executable, "-m", "pip", "install", "-q", "edge-tts"], check=False)
+    from documentary_v2.revoice import fit
+    done = 0
+    for v in videos:
+        sections = [prod["pack"]["shorts"][int(v["id"][-2:]) - 1]] if v["mode"] == "short" else prod["pack"]["chapters"]; folder = work / "bundle" / "audio" / v["id"]
+        for x in v["lines"]:
+            i, j = map(int, x["wav"][:5].split("_")); lines = sections[i]["lines"]; who = B.speakers(lines)[j]
+            if who != "narrator" or not re.search("\u095b|ज\u093c", x.get("hi", "")): continue
+            new = folder / f"new_{x['wav']}"
+            try: fit(x["ur"], new, x["end"] - x["start"], {k: n for k, n in B.tone(x["ur"], j == 0, j == len(lines) - 1, who).items() if k != "pace"} | {"hi": x["hi"]}); new.replace(folder / x["wav"]); done += 1
+            except Exception as exc: print(f"::warning::{v['id']} {x['wav']} keeps its first recording: {type(exc).__name__}: {str(exc)[:160]}")
+    print(f"[voice] {done} lines said again with the right z"); return done
+
+
 # ------------------------------------------------------------------ stage 6: render one slice
 def cmd_render(a: argparse.Namespace) -> int:
     from documentary_v2 import render_shard as R
@@ -478,7 +502,7 @@ def cmd_finish(a: argparse.Namespace) -> int:
         have = assets(work_tag(pid)) if in_actions() else {}; open_ = [c for c in prod["chunks"] if c["video"] in {v["id"] for v in videos} and f"{slice_name(pid, c['id'])}.mp4" not in have]
         if in_actions() and (open_ or {pid if v["mode"] == "main" else f"{pid}-{v['id']}" for v in videos} <= {x["production_id"] for x in load(DATA / "review_queue.json", [])}): print(f"[finish] {len(open_)} slices of the long film are still to be drawn"); return 0
     try:
-        if in_actions(): download(work_tag(pid), "part_*", work)
+        if in_actions(): download(work_tag(pid), "part_*", work); correct_voice(prod, work, videos)
         if in_actions(): ensure_release(tag, prod["pack"]["title_en"], "Review copy from Documentary Studio V2. Not published on any social platform.")
         jobs: list[tuple[dict[str, Any], dict[str, Any] | None]] = [(v, None) for v in videos]
         subject = prod["pack"].get("subject") or prod["pack"]["title_en"]; [v.update(subject=subject) for v in videos]; searches = search_phrases(subject, prod["pack"]["keywords"]) if in_actions() else []; print(f"[seo] {len(searches)} real searches about {subject}: {', '.join(searches)}")

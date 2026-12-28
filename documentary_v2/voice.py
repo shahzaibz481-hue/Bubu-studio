@@ -47,10 +47,10 @@ def _piper(text: str, out: Path, rate: int) -> list:
 
 def say(text: str, wav: Path, *, rate: int = 0, pitch: int = 0, voice: str = "", hi: str = "") -> dict[str, Any]:
     """Speak one sentence to a trimmed 48 kHz mono WAV and return its duration, engine and word marks."""
-    raw, engine, marks, errors = wav.with_suffix(".src"), "", [], []; urdu = for_voice(text); voice = voice or VOICE; text = urdu if READS_URDU.match(voice) or not hi else spoken.words(hi)
+    raw, engine, marks, errors = wav.with_suffix(".src"), "", [], []; urdu = for_voice(text); voice = voice or VOICE; written = lambda v: urdu if READS_URDU.match(v) or not hi else spoken.real_z(spoken.words(hi)) if v.startswith("en-") else spoken.words(hi); text = written(voice)
     if text != urdu and spoken.same_words(urdu, hi) < .6: print(f"[voice] Hindi and Urdu differ: {urdu} | {hi}")
     for attempt in range(5):
-        if attempt == 3 and voice in SPARE: voice = SPARE[voice]; text = urdu if READS_URDU.match(voice) or not hi else spoken.words(hi)
+        if attempt == 3 and voice in SPARE: voice = SPARE[voice]; text = written(voice)
         try:
             marks = asyncio.run(_edge(text, raw, voice, rate, pitch)); engine = f"edge-tts {voice}"
             if raw.stat().st_size > 800: break
