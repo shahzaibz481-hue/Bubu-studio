@@ -15,8 +15,8 @@ OLD = r"\bindus\b|mohenjo|harapp|mesopotam|sumer|babylon|pharaoh|bronze age|b\.?
 
 # name: (words that call it, cameras, may change its sky, the film must also speak of, the film must not speak of)
 PLACES: dict[str, tuple[str, int, bool, str, str]] = {
-    "ice_ship": (r"pack ice|(stuck|trapped|frozen|held|caught)[^.]{0,30}\bice\b|\bice\b[^.]{0,30}(ship|hull|crush)|crushed|squeez\w+|gripp?(ed|ing)|abandon ship|stayed aboard", 3, True, r"\bships?\b|vessel", ""),
-    "ice_camp": (r"\bcamps?\b|\btents?\b|sledges?|ice floe|\bsled|explorers?|blizzard|\bcold\b|minus|freez|on (that|the) ice|floating ice|\bslept\b|marched", 3, True, r"antarc|arctic|polar|\bice\b", ""),
+    "ice_ship": (r"pack ice|\b(sea|ships?) froze\b|(stuck|trapped|frozen|held|caught)[^.]{0,30}\bice\b|\bice\b[^.]{0,30}(ship|hull|crush)|crushed|squeez\w+|gripp?(ed|ing)|abandon ship|stayed aboard", 3, True, r"\bships?\b|vessel", ""),
+    "ice_camp": (r"\bcamps?\b|snow ?mobile|out of the ice|\btents?\b|sledges?|ice floe|\bsled|explorers?|blizzard|\bcold\b|minus|freez|on (that|the) ice|floating ice|\bslept\b|marched", 3, True, r"antarc|arctic|polar|\bice\b", ""),
     "lifeboat": (r"lifeboats?|rowed|rowing|open boat|small boats?|\boars?\b|survivors?", 3, True, r"\bsea\b|ocean|\bships?\b", r"in space|apollo"),
     "ship_deck": (r"\bdeck\b|\bcrew\b|captain|\bcabin\b|on board|abandoned|nobody on|sailors?|below decks?", 3, True, r"\bships?\b|sailing", r"spacecraft|submarine|in space|apollo"),
     "under_ice": (r"\bdrill|under (the|this|that) ice|beneath (the|this|that) ice|ice core|borehole|kilomet\w+ of ice|metres of ice", 3, False, r"\bdrill|ice core|borehole", ""),
@@ -46,7 +46,7 @@ PLACES: dict[str, tuple[str, int, bool, str, str]] = {
     "mountains:polar": (r"antarctica?|arctic|\bice\b|glaciers?|\bsnow\b|south pole|mountains?|\bicy\b", 3, True, r"antarc|arctic|polar|glacier", ""),
     "mountains:volcano": (r"volcano\w*|erupt\w*|lava|\bash\b|crater", 3, True, r"volcan|erupt", ""),
     "mountains": (r"mountains?|himalaya\w*|\bpeaks?\b|summit|climb\w*|\bvalley\b|\bforests?\b", 3, True, r"mountain|himalaya|\bsummit|\bforests?\b", r"volcan|antarc|arctic|himalayan? border"),
-    "modern_city": (r"offices?|\bcompany\b|skyscrapers?|new york|headquarters|wall street|investors?|\btoday\b|founders?|\bbanks\b|\bbankers?\b", 3, True, r"(19|20)\d\d", r"tulip|terra-?cotta|angkor|" + OLD),
+    "modern_city": (r"\boffices?\b|\bcompany\b|skyscrapers?|new york|headquarters|wall street|investors?|\btoday\b|founders?|\bbanks\b|\bbankers?\b", 3, True, r"(19|20)\d\d", r"tulip|terra-?cotta|angkor|" + OLD),
     "factory": (r"factor(y|ies)|machinery|assembly line|production|industr\w+|\bengines?\b|workers?", 2, False, r"factor(y|ies)|machinery|industr", r"tulip|terra-?cotta|angkor|" + OLD),
     "archive": (r"letters?|\blog\b|last entry|documents?|\breports?\b|newspapers?|investigat\w+|\bcourt\b|\bwrote\b|diar(y|ies)|\bbooks?\b|\brecords?\b|\bwritten\b|scholars?|historians?|\bread\b", 2, False, "", ""),
     "excavation": (r"archaeolog\w+|excavat\w+|\bdug\b|\bburied\b|\bruins?\b|unearth\w*|diggers?|\bdiscover\w+|\bsite\b|heritage", 3, True, r"archaeolog|excavat|unearth", ""),
@@ -83,6 +83,7 @@ def fitting(section: str, film: str, asked: tuple[str, ...] = ()) -> list[tuple[
         calls, _, _, need, never = PLACES.get(name, ("$^", 0, False, "", "")); here, all_ = len(re.findall(calls, section, re.I)), len(re.findall(calls, film, re.I)); wish = name in asked
         barred = need and not re.search(need, film, re.I) or never and re.search(never, film, re.I)
         if barred and (not wish or name in {"modern_city", "factory"}): continue
+        if name == "modern_city" and re.search(r"\b1[0-8]\d\d\b", film) and not re.search(r"\b(19|20)\d\d\b", section): continue      # no skyscrapers in the London of 1850, even when the film ends in our time
         if not wish and not here and all_ < 3: continue
         points = 2.0 * min(here, 3) + .25 * min(all_, 8) + (3.5 if wish else 0) - (2.5 if name in FILLER and not wish else 0) + (2.0 if here and name not in COMMON | FILLER else 0)
         if points > 0: out.append((round(points, 2), name))

@@ -31,6 +31,11 @@ class LooksTest(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory(); self.addCleanup(self.tmp.cleanup); self.dir = Path(self.tmp.name); p = mock.patch("documentary_v2.relief.fetch", hills); p.start(); self.addCleanup(p.stop)
 
+    def test_an_old_city_has_no_skyscrapers(self):
+        from documentary_v2 import places
+        film = "In 1845 two ships left. In 1850 the officers waited in London. In 2014 the company found one."; names = lambda t: [n for _, n in places.fitting(t, film, ("modern_city",))]
+        self.assertNotIn("modern_city", names("The officers waited in London.")); self.assertIn("modern_city", names("In 2014 the company found one."))
+
     def dress(self, pack, past=(), n=24, pid="x"): return looks.dress(PACKS[pack], self.dir, list(past), pid, fake(n))
 
     def test_a_temple_and_a_cave_belong_to_their_own_story(self):
