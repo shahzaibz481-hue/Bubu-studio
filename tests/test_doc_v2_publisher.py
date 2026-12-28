@@ -66,6 +66,19 @@ class Posting(unittest.TestCase):
         self.m.approve("doc-a", "owner"); self.m.approve("doc-b", "owner"); self.plan(); self.assertEqual(P.claim(self.d, "doc-a|facebook", "owner")["status"], "posting"); self.assertIsNone(P.claim(self.d, "doc-a|facebook", "owner"))
         self.m.reject("doc-b", "owner"); self.assertIsNone(P.claim(self.d, "doc-b|facebook", "owner")); rows = self.plan(); self.assertEqual(rows["doc-b|facebook"]["status"], "withdrawn"); self.assertEqual(rows["doc-a|facebook"]["status"], "posting")
 
+    def test_a_row_whose_time_is_almost_up_gets_a_new_time_when_it_is_claimed(self):
+        self.m.approve("doc-a", "owner"); self.plan(); soon = datetime.now(timezone.utc) + timedelta(minutes=5); rows = json.loads((self.d / P.LOG).read_text())
+        for r in rows: r["publish_at"] = soon.isoformat()
+        (self.d / P.LOG).write_text(json.dumps(rows)); got = P.claim(self.d, "doc-a|facebook", "owner"); self.assertEqual(got["status"], "posting"); self.assertGreaterEqual(datetime.fromisoformat(got["publish_at"]), soon + timedelta(minutes=30))
+
+    def test_posts_on_one_platform_stand_an_hour_apart(self):
+        rows = []; day = datetime(2027, 1, 4, 8, 20, tzinfo=timezone.utc)          # 1:20 PM in Pakistan
+        for d in range(14):
+            for platform in ("youtube", "facebook"):
+                for mode in ("main", "short", "short"): rows.append({"platform": platform, "mode": mode, "status": "pending", "publish_at": P.next_slot(platform, rows, day + timedelta(days=d), [], mode)[0]})
+        for platform in ("youtube", "facebook"):
+            t = sorted(datetime.fromisoformat(r["publish_at"]) for r in rows if r["platform"] == platform); self.assertEqual(len(set(t)), 42); self.assertGreaterEqual(min(b - a for a, b in zip(t, t[1:])), timedelta(hours=1))
+
     def test_posting_switch(self):
         sw = lambda on: (self.d / "studio_settings.json").write_text(json.dumps({"posting": on})); self.m.approve("doc-a", "owner"); self.plan(); sw(False); self.m.approve("doc-b", "owner")
         self.assertEqual({r["status"] for r in self.plan().values()}, {"paused"}); self.assertIsNone(P.claim(self.d, "doc-a|facebook", "owner"))

@@ -38,6 +38,7 @@ PLATFORMS = {"main": ("youtube", "facebook"), "short": ("youtube", "tiktok", "in
 SLOTS = {"youtube": ("16:00", "17:00", "18:00", "18:45", "19:30", "20:00", "20:30", "21:30"), "facebook": ("09:00", "12:30", "17:30", "19:30", "21:30"), "tiktok": ("08:00", "10:00", "13:00", "15:30", "17:30", "19:30", "21:30", "23:30"), "instagram": ("09:00", "12:00", "14:00", "16:00", "18:00", "20:00", "22:00", "23:45")}
 MAIN_TIMES = ("16:00", "18:00", "20:00")                           # YouTube's documentaries; its other times are for Shorts
 A_DAY = {("youtube", "main"): 1, ("youtube", "short"): 2, ("facebook", "main"): 1, ("facebook", "short"): 2}          # 7 films and 14 Shorts a week (owner, 28 Dec 2026)
+APART = 3600          # seconds between two posts on one platform, where the day allows it
 OPEN, CLOSED, MAX_TRIES = {"pending", "paused"}, {"withdrawn", "failed"}, 3   # "paused": the owner switched posting off
 
 
@@ -65,9 +66,9 @@ def next_slot(platform: str, rows: list[dict[str, Any]], now: datetime, posts: l
         date = day + timedelta(days=d); same = sum(r["publish_at"][:10] == date.date().isoformat() and (r["mode"] == "main") == (kind == "main") for r in live)
         if same >= most: continue
         order, why = (times, "every slot") if platform in ("tiktok", "instagram") else windows(times, [p for p in posts or [] if p.get("platform") == platform and (p.get("mode") == "main") == (kind == "main")], date.toordinal() * most)
-        for s in order:
-            h, m = map(int, s.split(":")); t = date + timedelta(hours=h, minutes=m)
-            if t >= now + timedelta(minutes=40) and t.isoformat() not in taken: return t.isoformat(), why
+        free = [t for s in order if (t := date + timedelta(hours=int(s[:2]), minutes=int(s[3:]))) >= now + timedelta(minutes=40) and t.isoformat() not in taken]
+        gap = lambda t: min((abs((t - datetime.fromisoformat(x)).total_seconds()) for x in taken), default=APART)      # two posts close together take each other's first viewers
+        if free: return max(free, key=lambda t: min(gap(t), APART)).isoformat(), why      # the first in order that stands an hour from every other post, else the one furthest away
     raise RuntimeError(f"No free posting time for {platform}")
 
 
@@ -143,7 +144,7 @@ def claim(data: Path, key: str, owner: str) -> dict[str, Any] | None:
     row = next((r for r in load(data / LOG, []) if r["key"] == key), None); item = next((i for i in load(data / "review_queue.json", []) if row and i["production_id"] == row["production_id"]), {})
     if not row or row["status"] != "pending" or may_publish(item, owner): return None
     now = datetime.now(timezone.utc); at = row["publish_at"]
-    if datetime.fromisoformat(at) < now + timedelta(minutes=20): at = next_slot(row["platform"], {r["publish_at"] for r in load(data / LOG, []) if r["platform"] == row["platform"]}, now)
+    if datetime.fromisoformat(at) < now + timedelta(minutes=20): at = next_slot(row["platform"], [r for r in load(data / LOG, []) if r["key"] != key], now, load(data / "performance.json", []), row["mode"])[0]
     return mark(data, key, status="posting", tries=row["tries"] + 1, publish_at=at)
 
 
