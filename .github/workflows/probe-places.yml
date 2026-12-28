@@ -1,0 +1,28 @@
+name: Probe — sample of the new 3D places
+on:
+  push:
+    branches: [claude/project-thread-kuaq56]
+    paths: [.github/workflows/probe-places.yml]
+permissions: { contents: read }
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy: { fail-fast: false, max-parallel: 14, matrix: { part: [0,1,2,3,4,5,6,7,8,9,10,11,12,13] } }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: documentary-studio-v2 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg libraqm0 libgl1 libxi6 libxxf86vm1 libxfixes3 libxrender1 libsm6 libxkbcommon0 libegl1
+          pip install -q numpy==1.26.4 pillow shapely bpy==5.0.1 --extra-index-url https://download.blender.org/pypi/
+      - run: |
+          python - <<'P'
+          import json
+          names = [("ice_ship",0,{}),("lifeboat",2,{}),("ancient_city",0,{}),("tulip_field",0,{}),("train",2,{}),("rocket",0,{}),("castle",0,{})]
+          json.dump({"fps":24,"width":1920,"height":1080,"tint":[1,1,1],"shots":[{"id":f"s{i}","scene":n,"cam":c,"seed":7,"samples":12,"frames":52,"params":p} for i,(n,c,p) in enumerate(names)]}, open("plan.json","w"))
+          P
+          python -m documentary_v2.render_shard plan.json --shard ${{ matrix.part }} --shards 14 --out frames
+      - uses: actions/upload-artifact@v4
+        with: { name: "part-${{ matrix.part }}", path: "frames/part_*.mp4", retention-days: 5 }
