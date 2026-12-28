@@ -1,0 +1,699 @@
+{
+ "sources": [
+  {
+   "id": "sciam",
+   "title": "Scientific American: An Ancient Greek Astronomical Calculation Machine Reveals New Secrets",
+   "url": "https://scientificamerican.com/article/an-ancient-greek-astronomical-calculation-machine-reveals-new-secrets"
+  },
+  {
+   "id": "chm",
+   "title": "Computer History Museum: The Antikythera Mechanism",
+   "url": "https://www.computerhistory.org/revolution/calculators/1/42"
+  }
+ ],
+ "facts": [
+  {
+   "claim": "Sponge divers sheltering from a storm found the wreck in 1900",
+   "sources": [
+    "sciam"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "The machine is about 2,000 years old",
+   "sources": [
+    "chm",
+    "sciam"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "It has 82 pieces and 30 surviving gears",
+   "sources": [
+    "sciam"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "Its teeth are about one millimetre long",
+   "sources": [
+    "sciam"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "X-rays were made in the 1970s and detailed scans in 2005",
+   "sources": [
+    "sciam"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "It showed the Moon and predicted eclipses with a cycle of 223 months",
+   "sources": [
+    "sciam"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "It probably showed the five planets known then",
+   "sources": [
+    "sciam"
+   ],
+   "status": "estimate"
+  },
+  {
+   "claim": "The next similar clocks came in the 14th century",
+   "sources": [
+    "sciam"
+   ],
+   "status": "established"
+  }
+ ],
+ "chapters": [
+  {
+   "key": "hook",
+   "sources": [
+    "sciam",
+    "chm"
+   ],
+   "lines": [
+    {
+     "ur": "سمندر کے نیچے سے ایک پتھر جیسی چیز نکلی۔ وہ اصل میں ایک computer تھا!",
+     "en": "Something like a stone came up from under the sea. It was really a computer!",
+     "hi": "समंदर के नीचे से एक पत्थर जैसी चीज़ निकली। वो असल में एक कंप्यूटर था!"
+    },
+    {
+     "ur": "اور وہ دو ہزار سال پرانا ہے۔",
+     "en": "And it is two thousand years old.",
+     "hi": "और वो दो हज़ार साल पुराना है।"
+    },
+    {
+     "ur": "اس وقت نہ بجلی تھی، نہ screen۔",
+     "en": "There was no electricity then, and no screen.",
+     "hi": "उस वक़्त न बिजली थी, न स्क्रीन।"
+    },
+    {
+     "ur": "پھر بھی یہ مشین بتا سکتی تھی کہ گرہن کب لگے گا۔",
+     "en": "Still, this machine could tell when an eclipse was coming.",
+     "hi": "फिर भी ये मशीन बता सकती थी कि ग्रहण कब लगेगा।"
+    },
+    {
+     "ur": "یہ کس نے بنائی، اور یہ علم کہاں کھو گیا؟",
+     "en": "Who made it, and where did this knowledge go?",
+     "hi": "ये किसने बनाई, और ये इल्म कहाँ खो गया?"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "deep_sea",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "gears",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "laboratory",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ],
+   "title_en": "The Lump That Was a Computer"
+  },
+  {
+   "key": "wreck",
+   "sources": [
+    "sciam"
+   ],
+   "lines": [
+    {
+     "ur": "سال ہے انیس سو۔ Greece کے پاس ایک کشتی طوفان میں پھنس گئی۔",
+     "en": "The year is 1900. Near Greece a boat is caught in a storm.",
+     "hi": "साल है उन्नीस सौ। ग्रीस के पास एक कश्ती तूफ़ान में फँस गई।"
+    },
+    {
+     "ur": "اس میں divers تھے، جو سمندر سے sponge نکالتے تھے۔",
+     "en": "On board were divers who collected sponges from the sea.",
+     "hi": "उसमें डाइवर्ज़ थे, जो समंदर से स्पंज निकालते थे।"
+    },
+    {
+     "ur": "طوفان رکا تو ایک نیچے گیا، اور ڈر کر واپس آیا۔ کیوں؟",
+     "en": "When the storm passed, one went down, and came back frightened. Why?",
+     "hi": "तूफ़ान रुका तो एक नीचे गया, और डर कर वापस आया। क्यों?"
+    },
+    {
+     "ur": "اس نے کہا، نیچے لاشوں کا ڈھیر ہے!",
+     "en": "He said there was a heap of dead people down there!",
+     "hi": "उसने कहा, नीचे लाशों का ढेर है!"
+    },
+    {
+     "ur": "لیکن وہ لاشیں نہیں تھیں۔ وہ پتھر کی مورتیاں تھیں۔",
+     "en": "But they were not dead people. They were marble statues.",
+     "hi": "लेकिन वो लाशें नहीं थीं। वो पत्थर की मूर्तियाँ थीं।"
+    },
+    {
+     "ur": "وہ ایک پرانے جہاز کا خزانہ تھا، جو دو ہزار سال پہلے ڈوبا تھا۔",
+     "en": "It was the treasure of an old ship that sank two thousand years ago.",
+     "hi": "वो एक पुराने जहाज़ का ख़ज़ाना था, जो दो हज़ार साल पहले डूबा था।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "ocean_ship",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "map3d",
+     "cam": 0,
+     "weight": 1.3,
+     "params": {
+      "center": [
+       37,
+       23.5
+      ],
+      "span": 12,
+      "highlight": [
+       "Greece"
+      ],
+      "markers": [
+       {
+        "label": "Antikythera",
+        "lat": 35.87,
+        "lon": 23.3,
+        "main": true
+       },
+       {
+        "label": "Athens",
+        "lat": 37.98,
+        "lon": 23.73
+       }
+      ]
+     }
+    },
+    {
+     "scene": "deep_sea",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    }
+   ],
+   "title_en": "The Storm and the Divers"
+  },
+  {
+   "key": "lump",
+   "sources": [
+    "sciam"
+   ],
+   "lines": [
+    {
+     "ur": "سب لوگ مورتیاں دیکھ رہے تھے۔ ایک چھوٹے سے ٹکڑے پر کسی نے دھیان نہیں دیا۔",
+     "en": "Everyone looked at the statues. Nobody paid attention to one small lump.",
+     "hi": "सब लोग मूर्तियाँ देख रहे थे। एक छोटे से टुकड़े पर किसी ने ध्यान नहीं दिया।"
+    },
+    {
+     "ur": "وہ بس ایک موٹی کتاب جتنا تھا۔",
+     "en": "It was only as big as a thick book.",
+     "hi": "वो बस एक मोटी किताब जितना था।"
+    },
+    {
+     "ur": "کچھ مہینے بعد وہ museum میں ٹوٹ گیا۔ اندر کیا تھا؟",
+     "en": "A few months later it broke apart in the museum. What was inside?",
+     "hi": "कुछ महीने बाद वो म्यूज़ियम में टूट गया। अंदर क्या था?"
+    },
+    {
+     "ur": "پہیے۔ کانسی کے چھوٹے چھوٹے پہیے، جن کے دانت تھے۔",
+     "en": "Wheels. Little bronze wheels with teeth.",
+     "hi": "पहिए। काँसी के छोटे छोटे पहिए, जिनके दाँत थे।"
+    },
+    {
+     "ur": "ایسے پہیے گھڑی میں ہوتے ہیں۔ لیکن ایسی گھڑی تو بہت بعد میں بنی تھی!",
+     "en": "You find such wheels in a clock. But clocks like that came much later!",
+     "hi": "ऐसे पहिए घड़ी में होते हैं। लेकिन ऐसी घड़ी तो बहुत बाद में बनी थी!"
+    },
+    {
+     "ur": "ہر دانت صرف ایک millimetre کا تھا۔",
+     "en": "Each tooth was only about one millimetre long.",
+     "hi": "हर दाँत सिर्फ़ एक मिलीमीटर का था।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "archive",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "gears",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "laboratory",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    }
+   ],
+   "title_en": "A Wheel Inside a Stone"
+  },
+  {
+   "key": "xray",
+   "sources": [
+    "sciam"
+   ],
+   "lines": [
+    {
+     "ur": "اسے کھولا نہیں جا سکتا تھا، کیونکہ وہ ٹوٹ جاتا۔",
+     "en": "It could not be opened, because it would break.",
+     "hi": "इसे खोला नहीं जा सकता था, क्योंकि वो टूट जाता।"
+    },
+    {
+     "ur": "پھر اندر کیسے دیکھیں؟",
+     "en": "So how do you look inside?",
+     "hi": "फिर अंदर कैसे देखें?"
+    },
+    {
+     "ur": "scientists نے اس کا X-ray کیا، جیسے ڈاکٹر ہڈی کا کرتا ہے۔",
+     "en": "Scientists took an X-ray of it, like a doctor does with a bone.",
+     "hi": "साइंटिस्ट्स ने इसका एक्स रे किया, जैसे डॉक्टर हड्डी का करता है।"
+    },
+    {
+     "ur": "اندر تیس پہیے نظر آئے، ایک دوسرے سے جڑے ہوئے۔",
+     "en": "Thirty wheels showed up, linked to one another.",
+     "hi": "अंदर तीस पहिए नज़र आए, एक दूसरे से जुड़े हुए।"
+    },
+    {
+     "ur": "دو ہزار پانچ میں اور بھی اچھا scan ہوا، اور اندر چھپے ہوئے الفاظ نظر آئے۔",
+     "en": "In 2005 came an even better scan, and hidden words appeared inside.",
+     "hi": "दो हज़ार पाँच में और भी अच्छा स्कैन हुआ, और अंदर छुपे हुए अल्फ़ाज़ नज़र आए।"
+    },
+    {
+     "ur": "مشین اپنے بارے میں خود بتا رہی تھی۔",
+     "en": "The machine was telling its own story.",
+     "hi": "मशीन अपने बारे में ख़ुद बता रही थी।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "laboratory",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "timeline",
+     "cam": 0,
+     "weight": 1.3,
+     "params": {
+      "events": [
+       {
+        "when": "1900",
+        "label": "Found by divers"
+       },
+       {
+        "when": "1974",
+        "label": "First X-ray study"
+       },
+       {
+        "when": "2005",
+        "label": "Detailed scans"
+       },
+       {
+        "when": "2021",
+        "label": "New model"
+       }
+      ]
+     }
+    },
+    {
+     "scene": "gears",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {}
+    }
+   ],
+   "title_en": "Looking Inside"
+  },
+  {
+   "key": "eclipse",
+   "sources": [
+    "sciam"
+   ],
+   "lines": [
+    {
+     "ur": "تو یہ مشین کرتی کیا تھی؟",
+     "en": "So what did this machine do?",
+     "hi": "तो ये मशीन करती क्या थी?"
+    },
+    {
+     "ur": "آپ پہیہ گھماتے، اور آسمان چلنے لگتا۔",
+     "en": "You turned a wheel, and the sky began to move.",
+     "hi": "आप पहिया घुमाते, और आसमान चलने लगता।"
+    },
+    {
+     "ur": "یہ چاند کی جگہ دکھاتی، اور چاند کی شکل بھی۔",
+     "en": "It showed where the Moon was, and the shape of the Moon too.",
+     "hi": "ये चाँद की जगह दिखाती, और चाँद की शक्ल भी।"
+    },
+    {
+     "ur": "پیچھے ایک گول لائن تھی، جس پر دو سو تئیس مہینے بنے تھے۔",
+     "en": "On the back was a spiral with two hundred and twenty-three months.",
+     "hi": "पीछे एक गोल लाइन थी, जिस पर दो सौ तेईस महीने बने थे।"
+    },
+    {
+     "ur": "دو سو تئیس ہی کیوں؟",
+     "en": "Why exactly two hundred and twenty-three?",
+     "hi": "दो सौ तेईस ही क्यों?"
+    },
+    {
+     "ur": "کیونکہ اتنے مہینوں بعد گرہن پھر سے اسی طرح آتے ہیں۔",
+     "en": "Because after that many months eclipses come round in the same way again.",
+     "hi": "क्योंकि इतने महीनों बाद ग्रहण फिर से उसी तरह आते हैं।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "planet",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "gears",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "planet",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    }
+   ],
+   "title_en": "The Machine That Knew the Sky"
+  },
+  {
+   "key": "lost",
+   "sources": [
+    "sciam"
+   ],
+   "lines": [
+    {
+     "ur": "یہ مشین شاید پانچ planets بھی دکھاتی تھی، وہ سب جو اس وقت معلوم تھے۔",
+     "en": "The machine perhaps showed five planets too, all that were known then.",
+     "hi": "ये मशीन शायद पाँच प्लैनेट्स भी दिखाती थी, वो सब जो उस वक़्त मालूम थे।"
+    },
+    {
+     "ur": "اب سب سے عجیب بات سنیں۔",
+     "en": "Now hear the strangest part.",
+     "hi": "अब सबसे अजीब बात सुनें।"
+    },
+    {
+     "ur": "اس کے بعد ایسی مشین کب بنی؟",
+     "en": "When was a machine like this made again?",
+     "hi": "उसके बाद ऐसी मशीन कब बनी?"
+    },
+    {
+     "ur": "ایک ہزار سال سے بھی زیادہ بعد!",
+     "en": "More than a thousand years later!",
+     "hi": "एक हज़ार साल से भी ज़्यादा बाद!"
+    },
+    {
+     "ur": "تو بیچ میں کیا ہوا؟ یہ علم کس کے پاس تھا؟",
+     "en": "What happened in between? Who had this knowledge?",
+     "hi": "तो बीच में क्या हुआ? ये इल्म किसके पास था?"
+    },
+    {
+     "ur": "کسی کو نہیں پتا۔ شاید ایسی اور مشینیں بھی تھیں، جو بچی نہیں۔",
+     "en": "Nobody knows. Perhaps there were other machines like it that did not survive.",
+     "hi": "किसी को नहीं पता। शायद ऐसी और मशीनें भी थीं, जो बची नहीं।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "gears",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "castle",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "hourglass",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ],
+   "title_en": "A Thousand Years of Silence"
+  },
+  {
+   "key": "maker",
+   "sources": [
+    "sciam",
+    "chm"
+   ],
+   "lines": [
+    {
+     "ur": "بنانے والے کا نام آج تک پکا نہیں پتا۔",
+     "en": "The maker's name is still not known for sure.",
+     "hi": "बनाने वाले का नाम आज तक पक्का नहीं पता।"
+    },
+    {
+     "ur": "ہمارے پاس صرف بیاسی ٹکڑے ہیں، باقی شاید آج بھی سمندر میں ہیں۔",
+     "en": "We have only eighty-two pieces, and the rest may still be in the sea.",
+     "hi": "हमारे पास सिर्फ़ बयासी टुकड़े हैं, बाक़ी शायद आज भी समंदर में हैं।"
+    },
+    {
+     "ur": "دو ہزار اکیس میں scientists نے ایک نیا model بنایا، کہ یہ سامنے سے کیسی لگتی ہو گی۔",
+     "en": "In 2021 scientists made a new model of how the front may have looked.",
+     "hi": "दो हज़ार इक्कीस में साइंटिस्ट्स ने एक नया मॉडल बनाया, कि ये सामने से कैसी लगती होगी।"
+    },
+    {
+     "ur": "سوچیں، اگر وہ جہاز نہ ڈوبتا؟",
+     "en": "Think about it. What if that ship had not sunk?",
+     "hi": "सोचें, अगर वो जहाज़ न डूबता?"
+    },
+    {
+     "ur": "تو شاید ہمیں کبھی پتا ہی نہ چلتا کہ دو ہزار سال پہلے انسان یہ بنا سکتا تھا۔",
+     "en": "Then perhaps we would never have known that people could build this two thousand years ago.",
+     "hi": "तो शायद हमें कभी पता ही न चलता कि दो हज़ार साल पहले इंसान ये बना सकता था।"
+    },
+    {
+     "ur": "سمندر نے اسے چھپایا، اور ایک طوفان نے اسے واپس دیا۔",
+     "en": "The sea hid it, and a storm gave it back.",
+     "hi": "समंदर ने इसे छुपाया, और एक तूफ़ान ने इसे वापस दिया।"
+    },
+    {
+     "ur": "آپ کے خیال میں سمندر کے نیچے اور کیا چھپا ہے؟",
+     "en": "What else do you think is hidden under the sea?",
+     "hi": "आपके ख़याल में समंदर के नीचे और क्या छुपा है?"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "deep_sea",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "gears",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "ocean_ship",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    }
+   ],
+   "title_en": "Who Made It"
+  }
+ ],
+ "shorts": [
+  {
+   "slug": "a-stone-with-gears",
+   "title_en": "This Stone Had Gears Inside",
+   "sources": [
+    "sciam"
+   ],
+   "lines": [
+    {
+     "ur": "museum میں ایک پتھر جیسی چیز ٹوٹی، اور اندر سے گھڑی جیسے پہیے نکلے!",
+     "en": "In a museum a stone-like lump broke, and there were wheels inside, like in a clock!",
+     "hi": "म्यूज़ियम में एक पत्थर जैसी चीज़ टूटी, और अंदर से घड़ी जैसे पहिए निकले!"
+    },
+    {
+     "ur": "یہ چیز دو ہزار سال پرانی تھی۔",
+     "en": "The thing was two thousand years old.",
+     "hi": "ये चीज़ दो हज़ार साल पुरानी थी।"
+    },
+    {
+     "ur": "یہ انیس سو میں divers کو Greece کے پاس ایک ڈوبے ہوئے جہاز میں ملی تھی۔",
+     "en": "Divers had come across it in 1900, in a sunken ship near Greece.",
+     "hi": "ये उन्नीस सौ में डाइवर्ज़ को ग्रीस के पास एक डूबे हुए जहाज़ में मिली थी।"
+    },
+    {
+     "ur": "لیکن اس وقت ایسی مشین کون بنا سکتا تھا؟",
+     "en": "But who could build such a machine back then?",
+     "hi": "लेकिन उस वक़्त ऐसी मशीन कौन बना सकता था?"
+    },
+    {
+     "ur": "X-ray ہوا تو اندر تیس پہیے نظر آئے۔",
+     "en": "An X-ray showed thirty wheels inside.",
+     "hi": "एक्स रे हुआ तो अंदर तीस पहिए नज़र आए।"
+    },
+    {
+     "ur": "یہ چاند کی جگہ بتاتی تھی، اور یہ بھی کہ گرہن کب آئے گا۔",
+     "en": "It showed the place of the Moon, and when an eclipse would come.",
+     "hi": "ये चाँद की जगह बताती थी, और ये भी कि ग्रहण कब आएगा।"
+    },
+    {
+     "ur": "ایسی مشین دوبارہ ایک ہزار سال سے بھی زیادہ بعد بنی۔",
+     "en": "Machines like it came again only more than a thousand years later.",
+     "hi": "ऐसी मशीन दोबारा एक हज़ार साल से भी ज़्यादा बाद बनी।"
+    },
+    {
+     "ur": "اس کا بنانے والا کون تھا؟ آج تک کسی کو پکا نہیں پتا۔",
+     "en": "Who made it? To this day nobody knows for sure.",
+     "hi": "इसका बनाने वाला कौन था? आज तक किसी को पक्का नहीं पता।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "gears",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "deep_sea",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "laboratory",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "gears",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "slug": "the-diver-who-ran",
+   "title_en": "He Saw Dead People Under the Sea",
+   "sources": [
+    "sciam"
+   ],
+   "lines": [
+    {
+     "ur": "diver ڈرا ہوا اوپر آیا۔ نیچے لاشیں ہی لاشیں ہیں!",
+     "en": "The diver came up frightened. There were dead people everywhere down there!",
+     "hi": "डाइवर डरा हुआ ऊपर आया। नीचे लाशें ही लाशें हैं!"
+    },
+    {
+     "ur": "یہ سال انیس سو کی بات ہے، Greece کے پاس۔",
+     "en": "It was the year 1900, near Greece.",
+     "hi": "ये साल उन्नीस सौ की बात है, ग्रीस के पास।"
+    },
+    {
+     "ur": "کشتی والے طوفان سے بچنے کے لیے یہاں رکے تھے۔",
+     "en": "The boat had stopped here to escape a storm.",
+     "hi": "कश्ती वाले तूफ़ान से बचने के लिए यहाँ रुके थे।"
+    },
+    {
+     "ur": "نیچے اصل میں کیا تھا؟",
+     "en": "What was really down there?",
+     "hi": "नीचे असल में क्या था?"
+    },
+    {
+     "ur": "پتھر کی مورتیاں، ایک جہاز میں جو دو ہزار سال پہلے ڈوبا تھا۔",
+     "en": "Marble statues, in a ship that sank two thousand years ago.",
+     "hi": "पत्थर की मूर्तियाँ, एक जहाज़ में जो दो हज़ार साल पहले डूबा था।"
+    },
+    {
+     "ur": "اور انہی کے ساتھ ایک ٹکڑا تھا، کتاب جتنا بڑا۔",
+     "en": "And with them was a lump, as big as a book.",
+     "hi": "और उन्हीं के साथ एक टुकड़ा था, किताब जितना बड़ा।"
+    },
+    {
+     "ur": "اس کے اندر کانسی کے پہیے نکلے، گھڑی کی طرح جڑے ہوئے۔",
+     "en": "Inside it were bronze wheels, linked like in a clock.",
+     "hi": "उसके अंदर काँसी के पहिए निकले, घड़ी की तरह जुड़े हुए।"
+    },
+    {
+     "ur": "آج اسے دنیا کا سب سے پرانا computer کہتے ہیں۔",
+     "en": "Today it is often called the world's oldest computer.",
+     "hi": "आज इसे दुनिया का सबसे पुराना कंप्यूटर कहते हैं।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "deep_sea",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "ocean_ship",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "deep_sea",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "gears",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  }
+ ],
+ "id": "antikythera-computer-from-the-sea",
+ "category_slug": "science-space",
+ "title_en": "Antikythera: The 2,000-Year-Old Computer",
+ "summary_en": "Divers found a green lump in an ancient shipwreck. Inside were bronze gears that could predict eclipses. This film follows the people who needed a hundred years to understand it.",
+ "keywords": [
+  "Antikythera mechanism",
+  "ancient computer",
+  "shipwreck",
+  "ancient Greece",
+  "eclipse",
+  "lost technology",
+  "science documentary"
+ ],
+ "origin": "curated",
+ "replaces": "",
+ "subject": "Antikythera Mechanism"
+}

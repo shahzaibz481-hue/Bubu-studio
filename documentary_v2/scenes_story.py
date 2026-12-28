@@ -483,6 +483,37 @@ def clay_army(s):
     s.pick([([(-1.6, -7.5, 2.0), (1.0, -6.0, 2.1)], [(0, 8, 1.2), (.4, 10, 1.2)], 27), ([(-15, -9, 9.5), (-10, -11, 8.5)], [(0, 14, .5), (1, 16, .5)], 27), ([(.7, -1.7, 1.55), (-.1, -1.45, 1.66)], [(0, .6, 1.62), (.05, .8, 1.64)], 30)])
 
 
+def gears(s):
+    """Bronze wheels with fine teeth turn one another behind a dial, in lamp light."""
+    _studio(s, (.010, .012, .020)); bronze = [s.mat(f"bronze{i}", c, rough=.32, metal=.9, vary=.35, scale=5, bump=.12) for i, c in enumerate(((.62, .36, .12), (.50, .30, .13), (.70, .46, .20)))]; green, dark = s.mat("patina", (.10, .30, .24), rough=.8, metal=.3, vary=.5, scale=4, bump=.4), s.mat("axle", (.16, .10, .05), rough=.4, metal=.8)
+    pitch = .105      # one tooth and its gap, the same on every wheel, or they could not turn one another
+
+    def wheel(x, y, z, teeth, turn, mat, spokes=5, thick=.16):
+        """A wheel facing the viewer (-y); `turn` is its speed and direction."""
+        r = teeth * pitch / TAU; root = s.empty((x, y, z)); V, F = [], []; n = teeth * 4; inner = r * (.80 if teeth > 30 else .45)
+        for d in (-thick / 2, thick / 2):
+            for i in range(n): a = TAU * (i + .5) / n; q = r + (.042 if i % 4 in (0, 1) else -.042); V.append((q * math.cos(a), d, q * math.sin(a)))
+            for i in range(n): a = TAU * (i + .5) / n; V.append((inner * math.cos(a), d, inner * math.sin(a)))
+        for i in range(n): j = (i + 1) % n; F += [(i, j, n + j, n + i), (2 * n + j, 2 * n + i, 3 * n + i, 3 * n + j), (j, i, 2 * n + i, 2 * n + j), (n + i, n + j, 3 * n + j, 3 * n + i)]
+        s.mesh("teeth", V, F, mat, smooth=False).parent = root
+        for k in range(spokes): a = TAU * k / spokes; q = s.box((inner * .52 * math.cos(a), 0, inner * .52 * math.sin(a)), (inner * 1.06, thick * .7, .10 + .03 * r), mat, parent=root); q.rotation_euler.y = -a
+        s.cyl((0, -thick * .9, 0), (0, thick * .9, 0), .10 + .05 * r, mat, parent=root); s.cyl((0, -thick * 1.4, 0), (0, thick * 2.2, 0), .055, dark, parent=root)
+        s.on(lambda t, u: setattr(root.rotation_euler, "y", turn * t)); return r
+
+    drive = .22; big = 127; r0 = big * pitch / TAU; wheel(0, 0, 0, big, drive, bronze[0], 4, .20)
+    for teeth, a, y, mat in ((38, .55, 0, 1), (32, 2.2, 0, 2), (53, 3.9, 0, 1), (24, 5.35, 0, 2)):      # these touch the big wheel, so their speed follows from the number of teeth
+        r = teeth * pitch / TAU; d = r0 + r; x, z = d * math.cos(a), d * math.sin(a); wheel(x, y, z, teeth, -drive * big / teeth, bronze[mat])
+        for more, b in (((60, a + .7),) if teeth == 38 else ((45, a - .6),) if teeth == 53 else ()):
+            q = more * pitch / TAU; wheel(x, y - .28, z, 20, -drive * big / teeth, bronze[2], 0); e = q + 20 * pitch / TAU; wheel(x + e * math.cos(b), y - .28, z + e * math.sin(b), more, drive * big / teeth * 20 / more, bronze[0], 5)
+    wheel(0, -.42, 0, 48, -drive * 1.7, bronze[2], 5, .12); wheel(1.55, .55, -.4, 64, drive * .8, green, 5); wheel(-1.7, .6, .6, 72, -drive * .7, green, 5)
+    s.box((0, 1.25, 0), (15, .12, 11), s.mat("plate", (.075, .15, .125), rough=.75, metal=.4, vary=.6, scale=1.4, bump=.5))
+    for k in range(4): s.path([((3.9 + .22 * k) * math.cos(TAU * i / 72), 1.14, (3.9 + .22 * k) * math.sin(TAU * i / 72)) for i in range(73)], .018, bronze[1])
+    for k in range(76): a = TAU * k / 76; s.box((4.23 * math.cos(a), 1.13, 4.23 * math.sin(a)), (.60, .03, .022), bronze[1]).rotation_euler.y = -a
+    lamp(s, (-4.5, -4.2, 3.2), 900, (1, .66, .34), .5, flicker=.10); area(s, (5, -5, 5), (0, 0, 0), 800, (1, .84, .62), 2.5); area(s, (4, -3, -5), (0, 0, 0), 160, (.25, .55, 1), 3); area(s, (-6, -1.5, -3), (0, 0, 0), 130, (.15, .8, .7), 2)
+    falling(s, 60, (-4, 4, -4, 0, -3, 3), s.glow("mote", (1, .80, .5), 1.0), .05, .08, .008)
+    s.pick([([(-3.4, -7.4, 1.2), (-1.6, -6.8, .8)], [(0, 0, .1), (.2, 0, 0)], 32), ([(3.9, -2.3, 2.6), (3.0, -2.0, 1.4)], [(1.4, 0, .7), (1.2, 0, .3)], 30), ([(-3.0, -3.0, -1.9), (-1.9, -3.4, -1.0)], [(-.7, 0, -.6), (-.2, 0, -.2)], 28)])
+
+
 def castle(s):
     """A walled castle on its hill, banners, torches and riders' road."""
     s.sky(s.p.get("sky", "dusk"), fog=.0045); s.grid(420, 420, 130, 130, s.mat("land", (.13, .18, .06), vary=.4, scale=.2, bump=.5), lambda x, y: 11 * math.exp(-((x / 24) ** 2 + (y / 22) ** 2) ** 2) + (.10 * max(0, y - 60)) * (1.3 + math.sin(x * .04)) + .4 * math.sin(x * .2 + y * .1) * (math.hypot(x, y) > 26)); stone, roof, fire = s.mat("wall", (.40, .36, .31), rough=.95, vary=.25, brick=True), s.mat("slate", (.10, .13, .20), vary=.25, bump=.3), s.glow("torch", (1, .46, .12), 14); ring = [(-13, -11), (13, -11), (15, 4), (8, 13), (-8, 13), (-15, 4)]
@@ -588,4 +619,4 @@ def diving_ball(s):
     s.pick([([(-6.5, -11, 1.0), (-4.5, -11.5, 2.2)], [(0, 0, 1.5), (0, 0, 1.4)], 28), ([(5.5, -8, -3.4), (4.2, -8.6, -2.2)], [(0, 0, 1.3), (0, 0, 1.3)], 27), ([(2.2, -5.2, .7), (1.2, -4.6, .3)], [(0, 0, .6), (0, 0, .3)], 26)])
 
 
-STORY: dict[str, Any] = {f.__name__: f for f in (moon_ship, mission_control, diving_ball, ice_ship, ice_camp, lifeboat, ship_deck, under_ice, deep_sea, lighthouse, cave, cave_jungle, tulip_field, canal_town, auction_room, coins, rocket, spacecraft, train, airplane, laboratory, jungle_temple, clay_army, castle, night_village, hourglass)}
+STORY: dict[str, Any] = {f.__name__: f for f in (moon_ship, mission_control, diving_ball, ice_ship, ice_camp, lifeboat, ship_deck, under_ice, deep_sea, lighthouse, cave, cave_jungle, tulip_field, canal_town, auction_room, coins, rocket, spacecraft, train, airplane, laboratory, jungle_temple, clay_army, gears, castle, night_village, hourglass)}
