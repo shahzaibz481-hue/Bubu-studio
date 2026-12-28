@@ -37,7 +37,7 @@ export function adapt(text,names){
   const all=names.length>1?names.slice(0,-1).join(", ")+" and "+names[names.length-1]:names[0],one=names[0],NP=new RegExp(`(?:\\b(a group of|a couple of|an?|the|one|two|three|four|several|some|many)\\s+|^)((?:[a-z]+(?:-[a-z]+)?\\s+){0,3}?)(${NOUN}|${BEAST})\\b`,"gi");
   const many=/s$|men$|people|children|couple/i;let used=false;
   const out=[];for(let s of t.split(/(?<=[.!?])\s+/)){
-    if(PEOPLE.test(s)||/^(He|She|They|His|Her|Their|It)\b/.test(s)){
+    if(PEOPLE.test(s)||/^(He|She|They|His|Her|Their|It)\b|\b(he|she|him|his|her)\b/.test(s)){
       if(LOOKS.test(s)&&!/\b(walk|run|sit|stand|hold|look|danc|jump|danc|swim|rid|driv|play)/i.test(s))continue;
       if(/\bone of the\b|\bthe other\b/i.test(s)&&used)continue;
       s=s.replace(/,? ?\b(?:who (?:is|are) )?(?:wearing|dressed in) [^.,;]*?(?=(?: (?:is|are|stands?|sits?|walks?|runs?|holds?|looks?|holding|standing|sitting|walking|running|looking|while)\b)|[.,;]|$)/gi,"").replace(/\bwith (?:(?:long|short|dark|brown|black|blonde?|red|curly|grey|gray|white) )+(?:hair|beard)\b/gi,"");
