@@ -79,9 +79,37 @@ jobs:
       - run: python -m documentary_v2.auto_producer render --pid "${{ needs.plan.outputs.pid }}" --chunk ${{ matrix.chunk }} | grep -vE "Saved:|^Time:|^Fra:|^$"
         shell: bash
 
+  left:
+    name: Look for unfinished slices
+    needs: [plan, render_main]
+    if: ${{ !cancelled() && needs.plan.result == 'success' && needs.plan.outputs.pid != '' && needs.render_main.result == 'failure' }}
+    runs-on: ubuntu-latest
+    outputs:
+      chunks: ${{ steps.left.outputs.chunks }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: documentary-studio-v2 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install -q numpy==1.26.4 pillow shapely
+      - id: left
+        run: python -m documentary_v2.auto_producer left --pid "${{ needs.plan.outputs.pid }}"
+
+  render_rest:
+    name: Rest of slice ${{ matrix.chunk }}
+    needs: [plan, left]
+    if: ${{ !cancelled() && needs.left.result == 'success' && needs.left.outputs.chunks != '[]' && needs.left.outputs.chunks != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    strategy:
+      fail-fast: false
+      matrix:
+        chunk: ${{ fromJSON(needs.left.outputs.chunks) }}
+    steps: *render
+
   finish_main:
     name: Assemble and check the documentary
-    needs: [plan, render_main]
+    needs: [plan, render_main, left, render_rest]
     if: ${{ !cancelled() && needs.plan.result == 'success' && needs.plan.outputs.pid != '' }}
     runs-on: ubuntu-latest
     timeout-minutes: 240

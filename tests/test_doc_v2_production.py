@@ -25,6 +25,27 @@ def fake_voice(words_per_second):
 
 
 class Scripts(unittest.TestCase):
+    def test_drawn_frames_survive_a_machine_that_runs_out_of_time(self):
+        import sys
+        import tempfile
+        from types import SimpleNamespace as NS
+        from unittest import mock
+        from documentary_v2 import auto_producer as A, render_shard as R
+        store = {}; pid = "doc-x"; drawn = []
+        prod = {"pack": {}, "chunks": [{"id": 0, "video": "main", "shard": 0, "shards": 2, "group": "main"}, {"id": 1, "video": "main", "shard": 1, "shards": 2, "group": "main"}], "videos": [{"id": "main", "frames": 40, "fps": 24}]}
+        def draw(v, s, e, frames, deadline):          # each machine manages eight frames
+            frames.mkdir(parents=True, exist_ok=True); todo = [f for f in range(s, e) if not (frames / f"f_{f:06d}.jpg").exists()]
+            for f in todo[:8]: (frames / f"f_{f:06d}.jpg").write_bytes(b"x" * 1600 + b"\xff\xd9"); drawn.append(f)
+            return max(0, len(todo) - 8)
+        def fetch(tag, pattern, folder): folder.mkdir(parents=True, exist_ok=True); [(folder / n).write_bytes(b) for n, b in store.items() if n.startswith(pattern.split("*")[0])]
+        def run(**kw):
+            with tempfile.TemporaryDirectory() as t: return A.cmd_render(NS(**{"work": t, "pid": pid, "chunk": 1, "minutes": 1, "piece": 0, "pieces": 1, **kw}))
+        fake = NS(app=NS(version_string="x"), context=NS(scene=NS(render=NS(engine="x"))))
+        with mock.patch.multiple(A, in_actions=lambda: True, assets=lambda tag: {n: 1 for n in store}, fetch_bundle=lambda p, w: prod, download=fetch, upload=lambda tag, *fs: store.update({f.name: f.read_bytes() for f in fs})), mock.patch.object(R, "render", draw), mock.patch.object(R, "encode", lambda fr, a, b, fps, out: out.write_bytes(b"film")), mock.patch.dict(sys.modules, {"bpy": fake, "documentary_v2.scenes_real": NS(ROOT=[None])}), mock.patch.object(sys.modules["documentary_v2"], "scenes_real", NS(ROOT=[None]), create=True):
+            self.assertEqual([run(), run()], [75, 75]); self.assertNotIn("part_001.mp4", store); self.assertEqual(run(), 0); self.assertIn("part_001.mp4", store); self.assertEqual(drawn, list(range(20, 40)))          # no frame twice, none missing
+            with mock.patch.object(A, "output", lambda **k: k): self.assertEqual(A.cmd_left(NS(work="", pid=pid)), {"chunks": [0]})
+            store.clear(); drawn.clear(); self.assertEqual([run(piece=k, pieces=3) for k in range(3)], [0, 0, 0]); self.assertEqual(run(), 0); self.assertEqual(sorted(drawn), list(range(20, 40)))
+
     def test_every_saved_script_is_valid_and_unique(self):
         self.assertGreaterEqual(len(PACKS), 2)
         for p in PACKS: self.assertEqual(packs.validate(p), [], p["id"]); self.assertEqual(len(p["shorts"]), 2); self.assertIsNone(packs.duplicate_reason(p, PACKS, []))

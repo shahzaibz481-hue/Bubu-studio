@@ -1,0 +1,65 @@
+name: Documentary Studio V2 — Many machines on slow slices
+# Several machines share the frames of slices that are too slow for one, then one of them joins each slice.
+# Ask for it in data/doc_v2/slices_request.json: {"pid": "...", "chunks": [6, 12], "pieces": 5}
+on:
+  workflow_dispatch:
+  push:
+    branches: [documentary-studio-v2]
+    paths: [data/doc_v2/slices_request.json]
+permissions:
+  contents: write
+env:
+  GH_TOKEN: ${{ github.token }}
+  PYTHONUNBUFFERED: "1"
+jobs:
+  ask:
+    if: github.ref == 'refs/heads/documentary-studio-v2'
+    runs-on: ubuntu-latest
+    outputs:
+      pid: ${{ steps.ask.outputs.pid }}
+      chunks: ${{ steps.ask.outputs.chunks }}
+      pieces: ${{ steps.ask.outputs.pieces }}
+      each: ${{ steps.ask.outputs.each }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: ask
+        run: |
+          python3 - >> "$GITHUB_OUTPUT" <<'P'
+          import json
+          r = json.load(open("data/doc_v2/slices_request.json"))
+          print("pid=" + r["pid"]); print("chunks=" + json.dumps(r["chunks"])); print(f"pieces={r['pieces']}"); print("each=" + json.dumps(list(range(r["pieces"]))))
+          P
+  draw:
+    name: Slice ${{ matrix.chunk }}, piece ${{ matrix.piece }}
+    needs: ask
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    strategy:
+      fail-fast: false
+      max-parallel: 14
+      matrix:
+        chunk: ${{ fromJSON(needs.ask.outputs.chunks) }}
+        piece: ${{ fromJSON(needs.ask.outputs.each) }}
+    env: { PID: "${{ needs.ask.outputs.pid }}", SHARE: "--piece ${{ matrix.piece }} --pieces ${{ needs.ask.outputs.pieces }}" }
+    steps: &draw
+      - uses: actions/checkout@v4
+        with: { ref: documentary-studio-v2 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11", cache: pip, cache-dependency-path: documentary_v2/requirements.txt }
+      - run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg libraqm0 libxi6 libxrender1 libxxf86vm1 libxfixes3 libxkbcommon0 libsm6 libegl1 libgl1
+          pip install -q -r documentary_v2/requirements.txt
+      - run: python -m documentary_v2.auto_producer render --pid "$PID" --chunk ${{ matrix.chunk }} $SHARE | grep -vE "Saved:|^Time:|^Fra:|^$"
+        shell: bash
+  join:
+    name: Join slice ${{ matrix.chunk }}
+    needs: [ask, draw]
+    if: ${{ !cancelled() && needs.ask.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    strategy:
+      fail-fast: false
+      matrix:
+        chunk: ${{ fromJSON(needs.ask.outputs.chunks) }}
+    env: { PID: "${{ needs.ask.outputs.pid }}", SHARE: "" }
+    steps: *draw

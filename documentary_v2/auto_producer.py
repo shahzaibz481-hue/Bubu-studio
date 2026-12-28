@@ -403,13 +403,43 @@ def correct_voice(prod: dict[str, Any], work: Path, videos: list[dict[str, Any]]
 
 
 # ------------------------------------------------------------------ stage 6: render one slice
+def save_frames(pid: str, name: str, frames: Path, piece: int = 0) -> None:
+    """The frames of an unfinished slice go into the work release, so that the next machine only draws what is missing."""
+    done = sorted(frames.glob("f_??????.jpg")); pack = frames.parent / f"rest_{name}_{piece:02d}.tar"
+    if not done: return
+    with tarfile.open(pack, "w") as t: [t.add(f, f.name) for f in done]
+    upload(work_tag(pid), pack); print(f"[render] {len(done)} drawn frames of {name} saved", flush=True)
+
+
+def saved_frames(pid: str, name: str, frames: Path) -> int:
+    tag = work_tag(pid)
+    if not any(x.startswith(f"rest_{name}_") for x in assets(tag)): return 0
+    frames.mkdir(parents=True, exist_ok=True); box = frames.parent / f"{name}_rest"; download(tag, f"rest_{name}_*.tar", box)
+    for f in sorted(box.glob("*.tar")):
+        with tarfile.open(f) as t: t.extractall(frames, filter="data")
+    n = len(list(frames.glob("f_??????.jpg"))); print(f"[render] {n} frames of {name} were already drawn", flush=True); return n
+
+
+def cmd_left(a: argparse.Namespace) -> int:
+    """The slices of today's documentary that no machine has finished yet (time limit, a machine that died)."""
+    work = Path(a.work); prod = fetch_bundle(a.pid, work); have = assets(work_tag(a.pid)) if in_actions() else {}
+    return output(chunks=[] if prod["pack"].get("long") is True else [c["id"] for c in prod["chunks"] if c["group"] == "main" and f"{slice_name(a.pid, c['id'])}.mp4" not in have])
+
+
 def cmd_render(a: argparse.Namespace) -> int:
     from documentary_v2 import render_shard as R
     work = Path(a.work); prod = fetch_bundle(a.pid, work); c = prod["chunks"][a.chunk]; name = slice_name(a.pid, c["id"])
     if in_actions() and {f"{name}.mp4", f"{name}.json"} <= assets(work_tag(a.pid)).keys(): print(f"[render] {name} already finished"); return 0
     v = next(x for x in prod["videos"] if x["id"] == c["video"]); s, e = R.shard_range(v["frames"], c["shard"], c["shards"]); frames = work / "frames" / name; t0 = time.time()
     from documentary_v2 import scenes_real; scenes_real.ROOT[0] = work / "bundle"
-    if R.render(v, s, e, frames, t0 + a.minutes * 60): print("[render] time limit reached; saved frames continue in the next run"); return 75
+    if in_actions(): saved_frames(a.pid, name, frames)
+    if a.pieces > 1:          # one of several machines on the same slice: it only draws and saves its share
+        n = e - s; left = R.render(v, s + n * a.piece // a.pieces, s + n * (a.piece + 1) // a.pieces, frames, t0 + a.minutes * 60)
+        if in_actions(): save_frames(a.pid, name, frames, a.piece)
+        return 75 if left else 0
+    if R.render(v, s, e, frames, t0 + a.minutes * 60):
+        if in_actions(): save_frames(a.pid, name, frames)
+        print("[render] time limit reached; saved frames continue in the next run"); return 75
     import bpy
     R.encode(frames, s, e, v["fps"], work / f"{name}.mp4"); atomic_write_json(work / f"{name}.json", {**c, "start": s, "end": e, "blender": bpy.app.version_string, "engine": bpy.context.scene.render.engine if s < e else "", "seconds": round(time.time() - t0), "bytes": (work / f"{name}.mp4").stat().st_size})
     if in_actions(): upload(work_tag(a.pid), work / f"{name}.mp4", work / f"{name}.json")
@@ -584,11 +614,11 @@ def cmd_preview(a: argparse.Namespace) -> int:
 
 
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); ap.add_argument("command", nargs="?", default="plan"); ap.add_argument("--work", default="/tmp/docv2"); ap.add_argument("--pid", default=""); ap.add_argument("--pack", default=""); ap.add_argument("--chunk", type=int, default=0); ap.add_argument("--group", choices=("main", "shorts"), default="main"); ap.add_argument("--minutes", type=float, default=320); ap.add_argument("--lane", type=int, default=0); ap.add_argument("--lanes", type=int, default=1); ap.add_argument("--scheduled", action="store_true"); ap.add_argument("--long", action="store_true"); ap.add_argument("--again", action="store_true"); a = ap.parse_args(argv)
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); ap.add_argument("command", nargs="?", default="plan"); ap.add_argument("--work", default="/tmp/docv2"); ap.add_argument("--pid", default=""); ap.add_argument("--pack", default=""); ap.add_argument("--chunk", type=int, default=0); ap.add_argument("--group", choices=("main", "shorts"), default="main"); ap.add_argument("--minutes", type=float, default=320); ap.add_argument("--piece", type=int, default=0); ap.add_argument("--pieces", type=int, default=1); ap.add_argument("--lane", type=int, default=0); ap.add_argument("--lanes", type=int, default=1); ap.add_argument("--scheduled", action="store_true"); ap.add_argument("--long", action="store_true"); ap.add_argument("--again", action="store_true"); a = ap.parse_args(argv)
     if in_actions() and os.environ.get("GITHUB_REF") != f"refs/heads/{BRANCH}":
         # The old daily job on `main` calls this module without a command. It must stay harmless.
         print("Documentary Studio V2 produces only from its own branch. Nothing was changed."); return 0
-    commands = {"plan": cmd_plan, "write": cmd_write, "scout": cmd_scout, "render": cmd_render, "finish": cmd_finish, "preview": cmd_preview}
+    commands = {"plan": cmd_plan, "write": cmd_write, "scout": cmd_scout, "render": cmd_render, "left": cmd_left, "finish": cmd_finish, "preview": cmd_preview}
     if a.command not in commands: ap.error(f"unknown command {a.command!r}")
     return commands[a.command](a)
 
