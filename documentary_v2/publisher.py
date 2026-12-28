@@ -328,7 +328,7 @@ def retitle(data: Path, now: datetime) -> list[str]:
         titles = ((items.get(r["production_id"], {}).get("seo") or {}).get("youtube" if r["mode"] == "main" else "youtube_shorts") or {}).get("titles") or {}; style = seo_learning.next_style(r.get("style", "search"), r["mode"])
         if titles.get(style) in (None, r["title"]): style = seo_learning.next_style(style, r["mode"])
         if titles.get(style) in (None, r["title"]): continue
-        r.setdefault("history", []).append({"at": utc_now_iso(), "old_title": r["title"], "views": p["views"]}); r.update(title=titles[style], style=style, retitled=True, edit=True, updated_at=utc_now_iso()); done.append(r["key"])
+        r.setdefault("history", []).append({"at": utc_now_iso(), "old_title": r["title"], "views": p["views"]}); r.update(title=titles[style], first_style=r.get("style", "search"), style=style, retitled=True, edit=True, updated_at=utc_now_iso()); done.append(r["key"])
     if done: atomic_write_json(data / LOG, rows)
     return done
 
@@ -366,7 +366,7 @@ def views(rows: list[dict[str, Any]], items: dict[str, dict[str, Any]]) -> list[
     if not films or not os.environ.get("YT_REFRESH_TOKEN"): return []
     from bot import publish
     got = publish._yt().videos().list(part="statistics", id=",".join(list(films)[-50:])).execute().get("items", [])          # the latest 50 films
-    return [{"production_id": films[v["id"]]["production_id"], "category_slug": items[films[v["id"]]["production_id"]]["category_slug"], "platform": "youtube", "mode": films[v["id"]]["mode"], "title": films[v["id"]]["title"], "url": films[v["id"]]["url"], "style": films[v["id"]].get("style", "search"), "published_at": films[v["id"]]["publish_at"], "views": int(v["statistics"].get("viewCount", 0)), "likes": int(v["statistics"].get("likeCount", 0)), "comments": int(v["statistics"].get("commentCount", 0)), "checked_at": utc_now_iso()} for v in got]
+    return [{"production_id": films[v["id"]]["production_id"], "category_slug": items[films[v["id"]]["production_id"]]["category_slug"], "platform": "youtube", "mode": films[v["id"]]["mode"], "title": films[v["id"]]["title"], "url": films[v["id"]]["url"], "style": films[v["id"]].get("first_style") or films[v["id"]].get("style", "search"), "published_at": films[v["id"]]["publish_at"], "views": int(v["statistics"].get("viewCount", 0)), "likes": int(v["statistics"].get("likeCount", 0)), "comments": int(v["statistics"].get("commentCount", 0)), "checked_at": utc_now_iso()} for v in got]
 
 
 TIKTOK = "https://www.tiktok.com/@bubutoonss"

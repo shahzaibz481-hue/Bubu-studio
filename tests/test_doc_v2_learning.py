@@ -16,7 +16,8 @@ class Learning(unittest.TestCase):
         self.assertEqual([L.pick_style([], "main", t) for t in range(4)], ["search", "plain", "question", "search"])
         rows = [film(i * 3 + k, s, v + i) for i in range(3) for k, (s, v) in enumerate((("search", 40), ("plain", 10), ("question", 90)))]; picks = [L.pick_style(rows, "main", t) for t in range(9, 25)]
         self.assertGreater(picks.count("question"), 10); self.assertEqual(set(picks), {"search", "plain", "question"})
-        self.assertEqual(L.pick_style([*rows[:-1], {**rows[-1], "early_views": 99999}], "short", 1), "plain", "Shorts and films learn separately")
+        self.assertEqual(L.pick_style([*rows[:-1], {**rows[-1], "early_views": 99999}], "short", 1), "hindi", "Shorts and films learn separately; two weeks of Shorts open in Hindi letters first")
+        after = [{**film(i, "hindi", 5), "mode": "short"} for i in range(L.HINDI_FIRST)] + [{**film(40 + i, s, 50), "mode": "short"} for s in ("search", "plain", "question") for i in range(3)]; self.assertNotEqual(L.pick_style(after, "short", 0), "hindi", "then real views decide")
 
     def test_views_are_compared_after_the_same_time(self):
         row = {"production_id": "a", "platform": "youtube", "published_at": (NOW - timedelta(hours=50)).isoformat(), "views": 12}

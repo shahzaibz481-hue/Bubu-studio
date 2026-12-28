@@ -95,6 +95,11 @@ def with_channel(text: str) -> str:
     return text.replace("\n\nSources\n", f"\n{line}\n\nSources\n", 1) if "\n\nSources\n" in text else f"{text.rstrip()}\n\n{line}"
 
 
+def hindi_hook(said: str, name: str, room: int) -> str:
+    """A Short's title: as many whole sentences of its Hindi opening line as fit, then the English name. Empty when not even the first sentence fits."""
+    ends = [m.end() for m in re.finditer(r"[।?!](?=\s|$)", said)] or ([len(said)] if said else []); fit = [t for e in ends if len(t := f"{said[:e].rstrip(' ।')} | {name}") <= room]; return fit[-1] if fit else ""
+
+
 def build_platform_seo(topic_title: str, category_title: str, hook: str, summary: str, keywords: list[str], sources: list[dict[str, str]], historical_posts: list[dict[str, Any]] | None = None, *, chapters: list[tuple[float, str]] | None = None, mode: str = "main", part: tuple[int, int] = (0, 0), subject: str = "", searches: list[str] | None = None, native: tuple[str, ...] = (), scene: str = "", question: str = "", after: str = "", opening: str = "", style: str = "search", limits: dict[str, dict[str, int]] | None = None, roman: str = "") -> dict[str, Any]:
     """English titles, descriptions, hashtags and tags written separately for each platform. The narration is Urdu, which
     Hindi speakers follow as well; `native` is the opening line in Urdu and Hindi script, for people who search in those letters. `scene` names what one part is about, so that no two parts read the same.
@@ -113,7 +118,8 @@ def build_platform_seo(topic_title: str, category_title: str, hook: str, summary
     about_it = topic_title if named else f"{topic_title} | {subject}"      # the subject is always in the title
     long_titles = {"search": _fit(top, *([] if named else [f"{topic_title} | {subject} Urdu Hindi Documentary", f"{topic_title} | {subject} Urdu Documentary"]), f"{topic_title} | Urdu Hindi Documentary", f"{topic_title} | Urdu Documentary", topic_title), "plain": _fit(top, about_it, topic_title), "question": _fit(top, *([f"{opening} | {subject} Urdu Documentary", f"{opening} | {subject}"] if opening else []), *([opens] if opens else []), f"{topic_title} | Urdu Hindi Documentary", topic_title)}
     short_titles = {"search": _fit(top, *([] if named else [f"{topic_title} | {subject} #Shorts"]), f"{topic_title} #Shorts", f"{topic_title[:top - 9]} #Shorts"), "plain": _fit(top, about_it, topic_title), "question": _fit(top, *([f"{opening} | {subject} #Shorts", f"{opening} | {subject}"] if opening else []), f"{topic_title} #Shorts", topic_title)}
-    style = style if style in long_titles and (opening or style != "question") else "search"; long_title, short_title = long_titles[style], short_titles[style]
+    if mode == "short" and (hindi := hindi_hook(native[1] if len(native) > 1 else "", topic_title if named else subject, top)): short_titles["hindi"] = hindi
+    style = style if style in (short_titles if mode == "short" else long_titles) and (opening or style != "question") else "search"; long_title, short_title = long_titles.get(style, long_titles["search"]), short_titles[style]
     tags = _tags([subject, f"{subject} documentary", f"{subject} urdu", f"{subject} hindi", *found, *kw, "Urdu documentary", "documentary in Urdu", category_title], yl["tags"])
     body = lambda room, *blocks: _blocks(room, [b for b in blocks if b]); social = lambda x, *letters: body(x["caption"], f"{roman} | {lead}" if roman else lead, f"{hook}\n{subject} documentary in Urdu / Hindi.", *letters, f"{ask}\n{follow}", tag(x["hashtags"], word(subject), "#documentary", "#urdu", "#hindi"))
     # TikTok had marked all 18 posts as English, although the voice is Urdu, and it recommends by language: its captions are therefore everyday Urdu in English letters.

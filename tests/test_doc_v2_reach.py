@@ -32,6 +32,14 @@ class Reach(unittest.TestCase):
         self.assertEqual(out["hi"]["title"], f"{HI} | Antikythera Mechanism"); self.assertTrue(all(len(x["title"]) <= 100 and "Sources" in x["description"] for x in out.values()))
         self.assertEqual(publisher.in_their_letters("Only English here.", "X"), {})
 
+    def test_shorts_open_with_the_hindi_hook_and_keep_the_english_name(self):
+        for f in sorted(Path("data/doc_v2/packs").glob("*.json")):
+            p = json.loads(f.read_text(encoding="utf-8"))
+            for sec in p["shorts"]:
+                x = sec["lines"][0]; seo = seo_scheduler.build_platform_seo(sec["title_en"], "History", x["en"], "s", p["keywords"], p["sources"], mode="short", subject=p["subject"], native=(x["ur"], x["hi"]), style="hindi"); y = seo["youtube_shorts"]; self.assertLessEqual(len(y["title"]), 100)
+                if "hindi" in y["titles"]: self.assertRegex(y["title"], r"^[^|]*[\u0900-\u097f][^|]* \| [^|]*[A-Za-z]"); self.assertEqual(seo["style"], "hindi"); self.assertTrue(seo["checks"][0]["passed"], y["title"])
+        film = seo_scheduler.build_platform_seo("A Title of the Film", "History", "h", "s", ["a", "b"], [], mode="main", subject="Film", native=("", "यह एक कहानी है।"), style="hindi"); self.assertNotRegex(film["youtube"]["title"], r"[\u0900-\u097f]")
+
     def test_titles_in_other_languages_are_added_once_and_nothing_else_changes(self):
         sent, saved = [], []; yt = mock.MagicMock(); yt.videos().list().execute.return_value = {"items": [{"id": "abcdefghijk", "snippet": {"description": f"A\n{HI}", "defaultLanguage": "en"}, "localizations": {"en": {"title": "T"}}}]}
         yt.videos().update.side_effect = lambda **q: sent.append(q) or mock.MagicMock(); row = {"key": "k", "platform": "youtube", "status": "published", "finished": True, "url": "https://youtu.be/abcdefghijk", "production_id": "p", "title": "T"}
