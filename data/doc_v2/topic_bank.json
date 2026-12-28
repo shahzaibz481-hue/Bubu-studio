@@ -188,7 +188,8 @@
         "about": "Epic poem from Mesopotamia",
         "kind": "Archaeological sites in Iraq",
         "readers": 64640,
-        "languages": 118
+        "languages": 118,
+        "refused": "2026-12-28"
       },
       {
         "title": "Ancient Egypt",
@@ -244,7 +245,8 @@
         "about": "1667 epic poem by John Milton",
         "kind": "Archaeological sites in Iraq",
         "readers": 55392,
-        "languages": 66
+        "languages": 66,
+        "refused": "2026-12-28"
       },
       {
         "title": "Seven Wonders of the Ancient World",
@@ -335,14 +337,16 @@
         "about": "Major river in northeast Africa",
         "kind": "Bronze Age civilizations",
         "readers": 44284,
-        "languages": 229
+        "languages": 229,
+        "refused": "2026-12-28"
       },
       {
         "title": "Mississippi River",
         "about": "Major river in the United States",
         "kind": "Trade routes",
         "readers": 44267,
-        "languages": 171
+        "languages": 171,
+        "refused": "2026-12-28"
       },
       {
         "title": "Manchukuo",
@@ -839,7 +843,8 @@
         "about": "Buddhist cave monuments in Maharashtra, India",
         "kind": "World Heritage Sites in India",
         "readers": 17408,
-        "languages": 79
+        "languages": 79,
+        "refused": "2026-12-28"
       },
       {
         "title": "Red Fort",
@@ -944,7 +949,8 @@
         "about": "Ancient cave temples in Maharashtra, India",
         "kind": "World Heritage Sites in India",
         "readers": 13462,
-        "languages": 72
+        "languages": 72,
+        "refused": "2026-12-28"
       },
       {
         "title": "Liquor",
@@ -965,7 +971,8 @@
         "about": "Roman town destroyed by eruption of Mount Vesuvius",
         "kind": "World Heritage Sites in Italy",
         "readers": 12962,
-        "languages": 65
+        "languages": 65,
+        "refused": "2026-12-28"
       },
       {
         "title": "Western Ghats",
