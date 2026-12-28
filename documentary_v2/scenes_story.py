@@ -444,6 +444,45 @@ def jungle_temple(s):
     s.pick([([(-7, -44, 3.2), (-3, -36, 3.8)], [(0, 0, 9), (0, 0, 10)], 28), ([(38, -34, 27), (29, -38, 23)], [(0, 0, 8), (0, 0, 9)], 30), ([(2.4, -20, 1.5), (1.2, -17, 1.7)], [(0, 0, 10), (0, 0, 12.5)], 21)])
 
 
+def clay_army(s):
+    """Row upon row of life-size clay soldiers in a pit, horses in front, dust in the light."""
+    s.sky(s.p.get("sky", "gold"), fog=.007); earth, clay = s.mat("pitwall", (.27, .165, .095), rough=.95, vary=.4, scale=.7, bump=.8), [s.mat(f"clay{i}", c, rough=.9, vary=.35, scale=6, bump=.25) for i, c in enumerate(((.27, .195, .14), (.22, .165, .125), (.30, .235, .175)))]
+    s.grid(60, 120, 60, 120, s.mat("pitfloor", (.27, .18, .11), rough=.95, vary=.35, scale=.8, bump=.4), lambda x, y: .03 * math.sin(x * 2.3) * math.cos(y * 1.9), loc=(0, 30, 0))
+    for k in range(-3, 4): s.box((k * 5.2 + 2.6, 34, .75), (1.3, 76, 1.5), earth)
+    for side in (-1, 1): s.box((side * 21, 30, 2.4), (6, 110, 4.8), earth)
+    s.box((0, 76, 2.4), (60, 6, 4.8), earth)
+
+    def parts(mat, kind):      # one soldier; the others share his mesh, so two hundred cost no more than one
+        made = [s.lathe([(.16, 0), (.17, .10), (.11, .16), (.10, .62)], mat, (x, 0, 0), 10) for x in (-.13, .13)]
+        made += [s.lathe([(.29, .50), (.30, .56), (.215, .96), (.235, 1.20), (.21, 1.34), (.12, 1.42), (.075, 1.47), (.065, 1.58)], mat, seg=20), s.lathe([(.125, 1.42), (.135, 1.46), (.10, 1.50)], mat, seg=16), s.lathe([(.225, .95), (.235, .99), (.225, 1.03)], mat, seg=20), s.ball((0, 0, 1.69), .105, mat, 22, squash=1.32), s.ball((0, -.03, 1.62), .075, mat, 16, squash=1.0), s.ball((0, .018, 1.735), .108, mat, 18, squash=1.05), s.cyl((0, -.098, 1.735), (0, -.122, 1.668), .010, mat, .020, 8), *[s.ball((d * .108, .01, 1.685), .024, mat, 8, squash=1.5) for d in (-1, 1)], *[s.ball((d * .042, -.092, 1.712), .017, mat, 10, squash=.55) for d in (-1, 1)], s.ball((.045 if kind else -.03, .045, 1.845), .042, mat, 12, squash=1.2), s.path([(-.030, -.094, 1.634), (0, -.106, 1.638), (.030, -.094, 1.634)], .007, mat), s.path([(-.026, -.096, 1.620), (0, -.105, 1.614), (.026, -.096, 1.620)], .008, mat), *[s.path([(d * .070, -.082, 1.738), (d * .045, -.101, 1.748), (d * .018, -.104, 1.738)], .006, mat) for d in (-1, 1)], *([s.path([(-.05, -.09, 1.640), (0, -.112, 1.650), (.05, -.09, 1.640)], .007, mat)] if kind >= 0 else [])]
+        for d in (-1, 1): made += [s.ball((d * .215, 0, 1.30), .088, mat, 14), s.cyl((d * .22, 0, 1.30), (d * .285, .01, 1.04), .070, mat, .056, 12), s.ball((d * .285, .01, 1.04), .057, mat, 12), s.cyl((d * .285, .01, 1.04), (d * .25, -.22 if kind == d else -.03, .80 if kind != d else 1.02), .057, mat, .046, 12), s.ball((d * .25, -.24 if kind == d else -.03, .77 if kind != d else 1.03), .042, mat, 10)]
+        wide = lambda z: .222 if z > .97 else .222 + (.97 - z) * .19
+        return made + [s.box((wide(z) * math.sin(a), -wide(z) * math.cos(a), z), (.082, .022, .082), mat, rot=a) for z in (.74, .835, .93, 1.07, 1.16) for a in (-.95, -.57, -.19, .19, .57, .95)]      # plates of the armour
+
+    def whole(made, mat):
+        """All parts of a figure as one mesh, so that a full pit stays quick to build."""
+        V, F = [], []; graph = bpy.context.evaluated_depsgraph_get(); graph.update()
+        for o in made: k = len(V); m = o.evaluated_get(graph).to_mesh(); V += [tuple(o.matrix_world @ q.co) for q in m.vertices]; F += [tuple(k + i for i in f.vertices) for f in m.polygons]
+        for o in made: bpy.data.objects.remove(o)
+        one = s.mesh("figure", V, F, mat, smooth=True); return one
+
+    def copy(one, x, y, size, turn): q = s.link(one.copy()); q.location = (x, y, 0); q.rotation_euler.z = turn; q.scale = (size, size, size * s.rng.uniform(.96, 1.05))
+    figures = [whole(parts(clay[i], (0, 1, -1)[i]), clay[i]) for i in range(3)]
+    for lane in range(-3, 4):
+        for row in range(30):
+            for col in range(3):
+                if lane in (-1, 1) and row < 3: continue      # the horses stand here
+                if s.rng.random() < .05: continue
+                copy(figures[s.rng.randrange(3)], lane * 5.2 + (col - 1) * 1.05 + s.rng.uniform(-.05, .05), row * 1.5 + s.rng.uniform(-.06, .06), s.rng.uniform(.96, 1.08), s.rng.uniform(-.10, .10))
+    for lane in (-1, 1):
+        for col in (-1.35, -.45, .45, 1.35):
+            x, y, m = lane * 5.2 + col, 1.0, clay[0]; s.path([(x, y + .95, 1.12), (x, y + .5, 1.10), (x, y - .1, 1.08), (x, y - .6, 1.14)], .27, m); s.path([(x, y - .62, 1.18), (x, y - .92, 1.52), (x, y - 1.05, 1.76)], .13, m); s.path([(x, y - 1.04, 1.78), (x, y - 1.24, 1.68), (x, y - 1.44, 1.56)], .085, m); [s.box((x + d * .05, y - 1.0, 1.92), (.03, .04, .11), m) for d in (-1, 1)]; [s.cyl((x + d * .15, y + q, 0), (x + d * .15, y + q, .95), .055, m, .09, 8) for d in (-1, 1) for q in (-.55, .85)]; s.path([(x, y + 1.18, 1.25), (x, y + 1.32, .95), (x, y + 1.30, .60)], .05, m)
+    for one in figures: one.location.z -= 40      # the patterns themselves are out of sight
+    for i, (x, y) in enumerate(((-17.2, 8), (17.4, 20))): s.person([(x, y, 4.8), (x, y + 6, 4.8)], ((.20, .34, .52), (.72, .66, .50))[i], .2 * i, .35)
+    falling(s, 90, (-9, 9, 3, 28, 0, 6), s.glow("dust", (1, .80, .52), .7), .06, .22, .012); area(s, (-16, -14, 12), (0, 8, 1), 2600, (1, .74, .44), 5); area(s, (14, -8, 7), (0, 4, 1), 700, (.55, .70, 1), 5)
+    s.pick([([(-1.6, -7.5, 2.0), (1.0, -6.0, 2.1)], [(0, 8, 1.2), (.4, 10, 1.2)], 27), ([(-15, -9, 9.5), (-10, -11, 8.5)], [(0, 14, .5), (1, 16, .5)], 27), ([(.7, -1.7, 1.55), (-.1, -1.45, 1.66)], [(0, .6, 1.62), (.05, .8, 1.64)], 30)])
+
+
 def castle(s):
     """A walled castle on its hill, banners, torches and riders' road."""
     s.sky(s.p.get("sky", "dusk"), fog=.0045); s.grid(420, 420, 130, 130, s.mat("land", (.13, .18, .06), vary=.4, scale=.2, bump=.5), lambda x, y: 11 * math.exp(-((x / 24) ** 2 + (y / 22) ** 2) ** 2) + (.10 * max(0, y - 60)) * (1.3 + math.sin(x * .04)) + .4 * math.sin(x * .2 + y * .1) * (math.hypot(x, y) > 26)); stone, roof, fire = s.mat("wall", (.40, .36, .31), rough=.95, vary=.25, brick=True), s.mat("slate", (.10, .13, .20), vary=.25, bump=.3), s.glow("torch", (1, .46, .12), 14); ring = [(-13, -11), (13, -11), (15, 4), (8, 13), (-8, 13), (-15, 4)]
@@ -549,4 +588,4 @@ def diving_ball(s):
     s.pick([([(-6.5, -11, 1.0), (-4.5, -11.5, 2.2)], [(0, 0, 1.5), (0, 0, 1.4)], 28), ([(5.5, -8, -3.4), (4.2, -8.6, -2.2)], [(0, 0, 1.3), (0, 0, 1.3)], 27), ([(2.2, -5.2, .7), (1.2, -4.6, .3)], [(0, 0, .6), (0, 0, .3)], 26)])
 
 
-STORY: dict[str, Any] = {f.__name__: f for f in (moon_ship, mission_control, diving_ball, ice_ship, ice_camp, lifeboat, ship_deck, under_ice, deep_sea, lighthouse, cave, cave_jungle, tulip_field, canal_town, auction_room, coins, rocket, spacecraft, train, airplane, laboratory, jungle_temple, castle, night_village, hourglass)}
+STORY: dict[str, Any] = {f.__name__: f for f in (moon_ship, mission_control, diving_ball, ice_ship, ice_camp, lifeboat, ship_deck, under_ice, deep_sea, lighthouse, cave, cave_jungle, tulip_field, canal_town, auction_room, coins, rocket, spacecraft, train, airplane, laboratory, jungle_temple, clay_army, castle, night_village, hourglass)}

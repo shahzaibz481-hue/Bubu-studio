@@ -1,0 +1,745 @@
+{
+ "sources": [
+  {
+   "id": "wiki",
+   "title": "Wikipedia: Terracotta Army",
+   "url": "https://en.wikipedia.org/wiki/Terracotta_Army"
+  },
+  {
+   "id": "history",
+   "title": "History: 5 Things You May Not Know About the Terra Cotta Army",
+   "url": "https://www.history.com/articles/5-things-you-may-not-know-about-the-terra-cotta-army"
+  }
+ ],
+ "facts": [
+  {
+   "claim": "Farmers digging a well near Xi'an found the army on 29 March 1974",
+   "sources": [
+    "wiki",
+    "history"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "There are more than 8,000 soldiers, 130 chariots and 520 horses for them",
+   "sources": [
+    "wiki"
+   ],
+   "status": "estimate"
+  },
+  {
+   "claim": "The figures were painted, and the paint flakes within about four minutes in dry air",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "About 40,000 bronze weapon pieces were found",
+   "sources": [
+    "wiki",
+    "history"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "Work began in 246 BC when the emperor was 13",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "An ancient writer spoke of 700,000 workers and rivers of mercury",
+   "sources": [
+    "wiki",
+    "history"
+   ],
+   "status": "estimate"
+  },
+  {
+   "claim": "Tests found high mercury in the soil over the tomb",
+   "sources": [
+    "wiki",
+    "history"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "The tomb itself has not been opened",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  }
+ ],
+ "chapters": [
+  {
+   "key": "hook",
+   "sources": [
+    "wiki",
+    "history"
+   ],
+   "lines": [
+    {
+     "ur": "کسان پانی ڈھونڈ رہے تھے۔ زمین سے ایک آدمی نکل آیا!",
+     "en": "The farmers were looking for water. Out of the ground came a man!",
+     "hi": "किसान पानी ढूँढ रहे थे। ज़मीन से एक आदमी निकल आया!"
+    },
+    {
+     "ur": "وہ مٹی کا بنا ہوا تھا، اور اکیلا نہیں تھا۔",
+     "en": "He was made of baked earth, and he was not alone.",
+     "hi": "वो मिट्टी का बना हुआ था, और अकेला नहीं था।"
+    },
+    {
+     "ur": "اس کھیت کے نیچے آٹھ ہزار فوجی کھڑے تھے، دو ہزار سال سے۔",
+     "en": "Under that field stood eight thousand soldiers, for two thousand years.",
+     "hi": "उस खेत के नीचे आठ हज़ार फ़ौजी खड़े थे, दो हज़ार साल से।"
+    },
+    {
+     "ur": "وہ کس کا انتظار کر رہے تھے؟",
+     "en": "Who were they waiting for?",
+     "hi": "वो किसका इंतज़ार कर रहे थे?"
+    },
+    {
+     "ur": "اور جس کی وہ حفاظت کر رہے ہیں، اس کی قبر آج تک کسی نے نہیں کھولی۔",
+     "en": "And the tomb they are guarding has not been opened to this day.",
+     "hi": "और जिसकी वो हिफ़ाज़त कर रहे हैं, उसकी क़ब्र आज तक किसी ने नहीं खोली।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "clay_army",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "excavation",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "clay_army",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    }
+   ],
+   "title_en": "A Head in the Well"
+  },
+  {
+   "key": "farm",
+   "sources": [
+    "wiki",
+    "history"
+   ],
+   "lines": [
+    {
+     "ur": "انتیس مارچ انیس سو چوہتر، China کا شہر Xi'an۔",
+     "en": "29 March 1974, near the city of Xi'an in China.",
+     "hi": "उनतीस मार्च उन्नीस सौ चौहत्तर, चीन का शहर शीआन।"
+    },
+    {
+     "ur": "کچھ کسان کنواں کھود رہے تھے۔",
+     "en": "Some farmers were digging a well.",
+     "hi": "कुछ किसान कुआँ खोद रहे थे।"
+    },
+    {
+     "ur": "نیچے پانی کی جگہ مٹی کے ٹکڑے ملے۔",
+     "en": "Instead of water they found pieces of baked clay.",
+     "hi": "नीचे पानी की जगह मिट्टी के टुकड़े मिले।"
+    },
+    {
+     "ur": "کیا یہ کوئی پرانا مٹکا تھا؟",
+     "en": "Was it an old pot?",
+     "hi": "क्या ये कोई पुराना मटका था?"
+    },
+    {
+     "ur": "نہیں۔ وہ ایک پورے انسان جتنا بڑا فوجی تھا۔",
+     "en": "No. It was a soldier as big as a real man.",
+     "hi": "नहीं। वो एक पूरे इंसान जितना बड़ा फ़ौजी था।"
+    },
+    {
+     "ur": "جب experts آئے اور کھودنا شروع کیا، تو ایک کے پیچھے دوسرا نکلتا گیا۔",
+     "en": "When experts came and began to dig, one appeared behind another.",
+     "hi": "जब एक्सपर्ट्स आए और खोदना शुरू किया, तो एक के पीछे दूसरा निकलता गया।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "map3d",
+     "cam": 0,
+     "weight": 1.3,
+     "params": {
+      "center": [
+       34.4,
+       109
+      ],
+      "span": 26,
+      "highlight": [
+       "China"
+      ],
+      "markers": [
+       {
+        "label": "Terracotta Army",
+        "lat": 34.38,
+        "lon": 109.28,
+        "main": true
+       },
+       {
+        "label": "Beijing",
+        "lat": 39.9,
+        "lon": 116.4
+       }
+      ]
+     }
+    },
+    {
+     "scene": "excavation",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "excavation",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {}
+    }
+   ],
+   "title_en": "The Day of the Well"
+  },
+  {
+   "key": "army",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "چار بڑے گڑھے ملے، اور ان میں سے ایک خالی تھا۔",
+     "en": "Four big pits were found, and one of them was empty.",
+     "hi": "चार बड़े गड्ढे मिले, और उनमें से एक ख़ाली था।"
+    },
+    {
+     "ur": "پہلا گڑھا ہی دو سو تیس میٹر لمبا ہے۔",
+     "en": "The first pit alone is two hundred and thirty metres long.",
+     "hi": "पहला गड्ढा ही दो सौ तीस मीटर लंबा है।"
+    },
+    {
+     "ur": "فوجی lines میں کھڑے ہیں، جیسے ابھی حکم ملے گا۔",
+     "en": "The soldiers stand in lines, as if an order will come any moment.",
+     "hi": "फ़ौजी लाइनों में खड़े हैं, जैसे अभी हुक्म मिलेगा।"
+    },
+    {
+     "ur": "ساتھ میں گھوڑے بھی ہیں، اور ایک سو تیس رتھ۔",
+     "en": "There are horses with them, and a hundred and thirty chariots.",
+     "hi": "साथ में घोड़े भी हैं, और एक सौ तीस रथ।"
+    },
+    {
+     "ur": "اوپر لکڑی کی چھت تھی، جو بہت پہلے جل کر گر گئی۔",
+     "en": "Above them was a wooden roof, which burned and fell in long ago.",
+     "hi": "ऊपर लकड़ी की छत थी, जो बहुत पहले जल कर गिर गई।"
+    },
+    {
+     "ur": "اب ان کے چہرے دیکھیں۔ کیا عجیب ہے؟",
+     "en": "Now look at their faces. What is strange?",
+     "hi": "अब उनके चेहरे देखें। क्या अजीब है?"
+    },
+    {
+     "ur": "کہتے ہیں کہ کوئی دو چہرے ایک جیسے نہیں۔",
+     "en": "It is said that no two faces are the same.",
+     "hi": "कहते हैं कि कोई दो चेहरे एक जैसे नहीं।"
+    },
+    {
+     "ur": "اور جو officer ہے وہ عام طور پر دوسروں سے لمبا ہے۔",
+     "en": "And an officer is usually taller than the others.",
+     "hi": "और जो ऑफ़िसर है वो आम तौर पर दूसरों से लंबा है।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "clay_army",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "bars",
+     "cam": 0,
+     "weight": 1.1,
+     "params": {
+      "title": "Under the ground",
+      "values": [
+       8000,
+       520,
+       130
+      ],
+      "labels": [
+       "Soldiers",
+       "Chariot horses",
+       "Chariots"
+      ],
+      "unit": ""
+     }
+    },
+    {
+     "scene": "clay_army",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ],
+   "title_en": "Every Face Is Different"
+  },
+  {
+   "key": "paint",
+   "sources": [
+    "wiki",
+    "history"
+   ],
+   "lines": [
+    {
+     "ur": "آج یہ سب بھورے نظر آتے ہیں۔ لیکن پہلے ایسے نہیں تھے۔",
+     "en": "Today they all look brown. But they were not always like this.",
+     "hi": "आज ये सब भूरे नज़र आते हैं। लेकिन पहले ऐसे नहीं थे।"
+    },
+    {
+     "ur": "ان پر رنگ تھا۔ لال، ہرا، نیلا، اور چہرے گلابی۔",
+     "en": "They were painted. Red, green, blue, and the faces were pink.",
+     "hi": "उन पर रंग था। लाल, हरा, नीला, और चेहरे गुलाबी।"
+    },
+    {
+     "ur": "تو رنگ کہاں گیا؟",
+     "en": "So where did the colour go?",
+     "hi": "तो रंग कहाँ गया?"
+    },
+    {
+     "ur": "زمین سے نکلتے ہی وہ سوکھ کر گرنے لگا، صرف چار منٹ میں!",
+     "en": "Once out of the ground it dried and began to fall off, within about four minutes!",
+     "hi": "ज़मीन से निकलते ही वो सूख कर गिरने लगा, सिर्फ़ चार मिनट में!"
+    },
+    {
+     "ur": "دو ہزار سال بچا رہا، اور چار منٹ میں ختم۔",
+     "en": "It lasted two thousand years, and was gone in four minutes.",
+     "hi": "दो हज़ार साल बचा रहा, और चार मिनट में ख़त्म।"
+    },
+    {
+     "ur": "ان کے ساتھ اصلی ہتھیار بھی تھے۔ چالیس ہزار ٹکڑے مل چکے ہیں۔",
+     "en": "They had real weapons too. Forty thousand pieces have been found.",
+     "hi": "उनके साथ असली हथियार भी थे। चालीस हज़ार टुकड़े मिल चुके हैं।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "clay_army",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "excavation",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "clay_army",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {}
+    }
+   ],
+   "title_en": "Four Minutes of Colour"
+  },
+  {
+   "key": "emperor",
+   "sources": [
+    "wiki",
+    "history"
+   ],
+   "lines": [
+    {
+     "ur": "یہ سب ایک آدمی کے لیے بنا تھا، Qin Shi Huang۔",
+     "en": "All this was made for one man, Qin Shi Huang.",
+     "hi": "ये सब एक आदमी के लिए बना था, चिन शी हुआंग।"
+    },
+    {
+     "ur": "وہ China کا پہلا emperor تھا۔",
+     "en": "He was the first emperor of China.",
+     "hi": "वो चीन का पहला एम्परर था।"
+    },
+    {
+     "ur": "اس کی قبر کا کام کب شروع ہوا؟",
+     "en": "When did the work on his tomb begin?",
+     "hi": "उसकी क़ब्र का काम कब शुरू हुआ?"
+    },
+    {
+     "ur": "جب وہ صرف تیرہ سال کا تھا!",
+     "en": "When he was only thirteen!",
+     "hi": "जब वो सिर्फ़ तेरह साल का था!"
+    },
+    {
+     "ur": "کام کئی سال چلتا رہا، اور وہ بڑا ہوتا گیا۔",
+     "en": "The work went on for many years, while he grew up.",
+     "hi": "काम कई साल चलता रहा, और वो बड़ा होता गया।"
+    },
+    {
+     "ur": "ایک پرانے writer نے لکھا کہ سات لاکھ لوگوں نے یہاں کام کیا۔",
+     "en": "An ancient writer said that seven hundred thousand people worked here.",
+     "hi": "एक पुराने राइटर ने लिखा कि सात लाख लोगों ने यहाँ काम किया।"
+    },
+    {
+     "ur": "emperor کی فوج کو مرنے کے بعد بھی اس کے ساتھ رہنا تھا۔",
+     "en": "Even after death, the emperor's army was to stay with him.",
+     "hi": "एम्परर की फ़ौज को मरने के बाद भी उसके साथ रहना था।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "clay_army",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "timeline",
+     "cam": 0,
+     "weight": 1.3,
+     "params": {
+      "events": [
+       {
+        "when": "246 BC",
+        "label": "Work on the tomb begins"
+       },
+       {
+        "when": "210 BC",
+        "label": "The army is buried"
+       },
+       {
+        "when": "1974",
+        "label": "Farmers find it"
+       },
+       {
+        "when": "2005",
+        "label": "Mercury test"
+       }
+      ]
+     }
+    },
+    {
+     "scene": "excavation",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {}
+    }
+   ],
+   "title_en": "A Boy Who Feared Death"
+  },
+  {
+   "key": "mercury",
+   "sources": [
+    "wiki",
+    "history"
+   ],
+   "lines": [
+    {
+     "ur": "اب اصلی راز۔ فوج مل گئی، لیکن emperor کہاں ہے؟",
+     "en": "Now the real secret. The army was found, but where is the emperor?",
+     "hi": "अब असली राज़। फ़ौज मिल गई, लेकिन एम्परर कहाँ है?"
+    },
+    {
+     "ur": "وہ پاس ہی ایک پہاڑی کے نیچے ہے۔",
+     "en": "He lies close by, under a hill.",
+     "hi": "वो पास ही एक पहाड़ी के नीचे है।"
+    },
+    {
+     "ur": "پرانی کتاب کہتی ہے کہ اندر mercury کے دریا بہتے ہیں۔",
+     "en": "An old book says that rivers of mercury flow inside.",
+     "hi": "पुरानी किताब कहती है कि अंदर मरकरी के दरिया बहते हैं।"
+    },
+    {
+     "ur": "اور چھت پر ستارے بنے ہیں، جیسے رات کا آسمان۔",
+     "en": "And the roof shows the stars, like the sky at night.",
+     "hi": "और छत पर सितारे बने हैं, जैसे रात का आसमान।"
+    },
+    {
+     "ur": "یہ کہانی ہے یا سچ؟",
+     "en": "Is that a story, or is it true?",
+     "hi": "ये कहानी है या सच?"
+    },
+    {
+     "ur": "scientists نے اوپر کی مٹی test کی، اور اس میں واقعی بہت زیادہ mercury نکلی۔",
+     "en": "Scientists tested the soil above, and there really was a lot of mercury in it.",
+     "hi": "साइंटिस्ट्स ने ऊपर की मिट्टी टेस्ट की, और उसमें वाक़ई बहुत ज़्यादा मरकरी निकली।"
+    },
+    {
+     "ur": "یعنی دو ہزار سال پرانی کتاب شاید سچ کہہ رہی تھی۔",
+     "en": "So the two-thousand-year-old book was perhaps telling the truth.",
+     "hi": "यानी दो हज़ार साल पुरानी किताब शायद सच कह रही थी।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "laboratory",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "excavation",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "mountains",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ],
+   "title_en": "Rivers of Mercury"
+  },
+  {
+   "key": "closed",
+   "sources": [
+    "wiki",
+    "history"
+   ],
+   "lines": [
+    {
+     "ur": "تو قبر کھولتے کیوں نہیں؟",
+     "en": "So why not open the tomb?",
+     "hi": "तो क़ब्र खोलते क्यों नहीं?"
+    },
+    {
+     "ur": "رنگ یاد ہے؟ چار منٹ، اور سب ختم۔",
+     "en": "Remember the paint? Four minutes, and it was gone.",
+     "hi": "रंग याद है? चार मिनट, और सब ख़त्म।"
+    },
+    {
+     "ur": "اندر جو کچھ ہے، ہوا لگتے ہی وہ بھی خراب ہو سکتا ہے۔",
+     "en": "Whatever is inside could also be damaged as soon as air reaches it.",
+     "hi": "अंदर जो कुछ है, हवा लगते ही वो भी ख़राब हो सकता है।"
+    },
+    {
+     "ur": "اس لیے قبر آج بھی بند ہے۔",
+     "en": "That is one reason why the tomb is still closed.",
+     "hi": "इसलिए क़ब्र आज भी बंद है।"
+    },
+    {
+     "ur": "لوگ صرف یہ فوج دیکھ سکتے ہیں، emperor کو کوئی نہیں دیکھ سکتا۔",
+     "en": "People can see the army, but nobody can see the emperor.",
+     "hi": "लोग सिर्फ़ ये फ़ौज देख सकते हैं, एम्परर को कोई नहीं देख सकता।"
+    },
+    {
+     "ur": "آٹھ ہزار فوجی آج بھی اپنی جگہ پر ہیں۔",
+     "en": "The eight thousand soldiers are still at their posts.",
+     "hi": "आठ हज़ार फ़ौजी आज भी अपनी जगह पर हैं।"
+    },
+    {
+     "ur": "اور وہ کسان؟ وہ تو صرف پانی ڈھونڈ رہے تھے۔",
+     "en": "And the farmers? They were only looking for water.",
+     "hi": "और वो किसान? वो तो सिर्फ़ पानी ढूँढ रहे थे।"
+    },
+    {
+     "ur": "اگر فیصلہ آپ کا ہوتا، تو کیا آپ وہ قبر کھولتے؟",
+     "en": "If it were your decision, would you open that tomb?",
+     "hi": "अगर फ़ैसला आपका होता, तो क्या आप वो क़ब्र खोलते?"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "excavation",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "clay_army",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "hourglass",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ],
+   "title_en": "The Door Nobody Opens"
+  }
+ ],
+ "shorts": [
+  {
+   "slug": "four-minutes",
+   "title_en": "The Colour Died in Four Minutes",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "دو ہزار سال پرانا رنگ، صرف چار منٹ میں ختم ہو گیا!",
+     "en": "Paint that lasted two thousand years was gone in four minutes!",
+     "hi": "दो हज़ार साल पुराना रंग, सिर्फ़ चार मिनट में ख़त्म हो गया!"
+    },
+    {
+     "ur": "یہ China کی Terracotta Army ہے، مٹی کے آٹھ ہزار فوجی۔",
+     "en": "This is China's Terracotta Army, eight thousand soldiers of clay.",
+     "hi": "ये चीन की टेराकोटा आर्मी है, मिट्टी के आठ हज़ार फ़ौजी।"
+    },
+    {
+     "ur": "آج یہ بھورے ہیں، لیکن پہلے لال، ہرے اور نیلے تھے۔",
+     "en": "Today they are brown, but once they were red, green and blue.",
+     "hi": "आज ये भूरे हैं, लेकिन पहले लाल, हरे और नीले थे।"
+    },
+    {
+     "ur": "پھر کیا ہوا؟",
+     "en": "Then what happened?",
+     "hi": "फिर क्या हुआ?"
+    },
+    {
+     "ur": "زمین کے اندر رنگ بچا رہا۔ باہر سوکھی ہوا لگی، اور وہ گرنے لگا۔",
+     "en": "Under the ground the paint survived. Outside, dry air touched it, and it began to fall off.",
+     "hi": "ज़मीन के अंदर रंग बचा रहा। बाहर सूखी हवा लगी, और वो गिरने लगा।"
+    },
+    {
+     "ur": "کہتے ہیں کہ ان میں کوئی دو چہرے ایک جیسے نہیں۔",
+     "en": "It is said that no two of their faces are the same.",
+     "hi": "कहते हैं कि उनमें कोई दो चेहरे एक जैसे नहीं।"
+    },
+    {
+     "ur": "اور ان کے emperor کی قبر آج تک بند ہے۔",
+     "en": "And their emperor's tomb is closed to this day.",
+     "hi": "और उनके एम्परर की क़ब्र आज तक बंद है।"
+    },
+    {
+     "ur": "آپ اسے کھولتے، یا بند رہنے دیتے؟",
+     "en": "Would you open it, or leave it closed?",
+     "hi": "आप उसे खोलते, या बंद रहने देते?"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "clay_army",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "excavation",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "clay_army",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "clay_army",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "slug": "unopened-tomb",
+   "title_en": "Why Nobody Opens This Tomb",
+   "sources": [
+    "wiki",
+    "history"
+   ],
+   "lines": [
+    {
+     "ur": "سب کو پتا ہے یہ قبر کہاں ہے۔ پھر بھی کوئی اسے نہیں کھولتا!",
+     "en": "Everyone knows where this tomb is. Still, nobody opens it!",
+     "hi": "सबको पता है ये क़ब्र कहाँ है। फिर भी कोई इसे नहीं खोलता!"
+    },
+    {
+     "ur": "اندر China کا پہلا emperor ہے، Qin Shi Huang۔",
+     "en": "Inside lies the first emperor of China, Qin Shi Huang.",
+     "hi": "अंदर चीन का पहला एम्परर है, चिन शी हुआंग।"
+    },
+    {
+     "ur": "باہر مٹی کے آٹھ ہزار فوجی اس کا پہرہ دے رہے ہیں۔",
+     "en": "Outside, eight thousand clay soldiers stand guard.",
+     "hi": "बाहर मिट्टी के आठ हज़ार फ़ौजी उसका पहरा दे रहे हैं।"
+    },
+    {
+     "ur": "پرانی کتاب کہتی ہے کہ اندر mercury کے دریا ہیں۔",
+     "en": "An old book says there are rivers of mercury inside.",
+     "hi": "पुरानी किताब कहती है कि अंदर मरकरी के दरिया हैं।"
+    },
+    {
+     "ur": "کیا یہ سچ ہو سکتا ہے؟",
+     "en": "Could that be true?",
+     "hi": "क्या ये सच हो सकता है?"
+    },
+    {
+     "ur": "scientists کو اوپر کی مٹی میں واقعی بہت زیادہ mercury ملی۔",
+     "en": "Scientists really did find a lot of mercury in the soil above.",
+     "hi": "साइंटिस्ट्स को ऊपर की मिट्टी में वाक़ई बहुत ज़्यादा मरकरी मिली।"
+    },
+    {
+     "ur": "اور ڈر یہ بھی ہے کہ ہوا لگتے ہی اندر کی چیزیں خراب ہو جائیں گی۔",
+     "en": "And there is a fear that air would ruin the things inside.",
+     "hi": "और डर ये भी है कि हवा लगते ही अंदर की चीज़ें ख़राब हो जाएँगी।"
+    },
+    {
+     "ur": "اس لیے دو ہزار سال بعد بھی وہ بند ہے۔",
+     "en": "So after two thousand years it is still closed.",
+     "hi": "इसलिए दो हज़ार साल बाद भी वो बंद है।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "excavation",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "laboratory",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "clay_army",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "mountains",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  }
+ ],
+ "id": "terracotta-army-under-a-farm",
+ "category_slug": "history-civilizations",
+ "title_en": "Terracotta Army: 8,000 Soldiers Under a Farm",
+ "summary_en": "In 1974 farmers in China were digging a well and found a man made of clay. This film follows them down to thousands of soldiers, and to the emperor's tomb that nobody has opened.",
+ "keywords": [
+  "Terracotta Army",
+  "Qin Shi Huang",
+  "ancient China",
+  "clay soldiers",
+  "unopened tomb",
+  "Xi'an",
+  "history documentary"
+ ],
+ "origin": "curated",
+ "replaces": "",
+ "subject": "Terracotta Army"
+}
