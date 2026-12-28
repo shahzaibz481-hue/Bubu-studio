@@ -1,32 +1,32 @@
 {
-  "checked_at": "2026-12-28T04:59:02.088929+00:00",
+  "checked_at": "2026-12-28T05:01:12.578254+00:00",
   "sources": {
     "YouTube Analytics": {
       "state": "ok",
-      "at": "2026-12-28T04:58:56.906648+00:00"
+      "at": "2026-12-28T05:01:10.518066+00:00"
     },
     "YouTube impressions": {
       "state": "unavailable",
-      "reason": "HttpError: <HttpError 403 when requesting  returned \"Request had insufficient authentication scopes.\". Details: \"[{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_SCOPE_INSUFFICIENT', 'domain",
-      "at": "2026-12-28T04:58:57.239126+00:00"
+      "reason": "YouTube needs one more permission from the owner for this (YouTube Analytics reports)",
+      "at": "2026-12-28T05:01:10.677306+00:00"
     },
     "Facebook": {
       "state": "partly",
-      "reason": "Likes and comments arrive. Views do not: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
-      "at": "2026-12-28T04:59:01.531582+00:00"
+      "reason": "Likes and comments arrive. Views do not: The Facebook Page key may not read views yet (permission read_insights)",
+      "at": "2026-12-28T05:01:12.459027+00:00"
     },
     "Instagram": {
       "state": "unavailable",
       "reason": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
-      "at": "2026-12-28T04:59:02.088023+00:00"
+      "at": "2026-12-28T05:01:12.577616+00:00"
     },
     "TikTok": {
       "state": "ok",
-      "at": "2026-12-28T04:58:49.680313+00:00"
+      "at": "2026-12-28T05:01:03.997192+00:00"
     },
     "YouTube audience": {
       "state": "ok",
-      "at": "2026-12-28T04:59:02.667213+00:00"
+      "at": "2026-12-28T05:01:13.116735+00:00"
     }
   },
   "totals": {
@@ -129,7 +129,7 @@
     {
       "by": "owner",
       "text": "Let the Facebook Page key read views (permission read_insights)",
-      "proof": "(#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
+      "proof": "The Facebook Page key may not read views yet (permission read_insights)",
       "source": "Facebook"
     },
     {
@@ -170,8 +170,8 @@
         "engagement": 14.29
       },
       "missing": {
-        "impressions": "HttpError: <HttpError 403 when requesting  returned \"Request had insufficient authentication scopes.\". Details: \"[{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_SCOPE_INSUFFICIENT', 'domain",
-        "ctr": "HttpError: <HttpError 403 when requesting  returned \"Request had insufficient authentication scopes.\". Details: \"[{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_SCOPE_INSUFFICIENT', 'domain",
+        "impressions": "YouTube needs one more permission from the owner for this (YouTube Analytics reports)",
+        "ctr": "YouTube needs one more permission from the owner for this (YouTube Analytics reports)",
         "avg_seconds": "YouTube gives this two to three days after posting",
         "avg_percent": "YouTube gives this two to three days after posting",
         "keep_3s": "YouTube gives this two to three days after posting",
@@ -211,11 +211,11 @@
         "comments": 0
       },
       "missing": {
-        "views": "(#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
-        "reach": "(#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
-        "watch_minutes": "(#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
-        "avg_seconds": "(#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
-        "shares": "(#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)"
+        "views": "The Facebook Page key may not read views yet (permission read_insights)",
+        "reach": "The Facebook Page key may not read views yet (permission read_insights)",
+        "watch_minutes": "The Facebook Page key may not read views yet (permission read_insights)",
+        "avg_seconds": "The Facebook Page key may not read views yet (permission read_insights)",
+        "shares": "The Facebook Page key may not read views yet (permission read_insights)"
       },
       "diagnosis": {
         "code": "too_young",
@@ -249,8 +249,8 @@
         "engagement": 0.0
       },
       "missing": {
-        "impressions": "HttpError: <HttpError 403 when requesting  returned \"Request had insufficient authentication scopes.\". Details: \"[{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_SCOPE_INSUFFICIENT', 'domain",
-        "ctr": "HttpError: <HttpError 403 when requesting  returned \"Request had insufficient authentication scopes.\". Details: \"[{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_SCOPE_INSUFFICIENT', 'domain",
+        "impressions": "YouTube needs one more permission from the owner for this (YouTube Analytics reports)",
+        "ctr": "YouTube needs one more permission from the owner for this (YouTube Analytics reports)",
         "avg_seconds": "YouTube gives this two to three days after posting",
         "avg_percent": "YouTube gives this two to three days after posting",
         "keep_3s": "YouTube gives this two to three days after posting",
@@ -290,11 +290,11 @@
         "comments": 0
       },
       "missing": {
-        "views": "(#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
-        "reach": "(#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
-        "watch_minutes": "(#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
-        "avg_seconds": "(#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
-        "shares": "(#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)"
+        "views": "The Facebook Page key may not read views yet (permission read_insights)",
+        "reach": "The Facebook Page key may not read views yet (permission read_insights)",
+        "watch_minutes": "The Facebook Page key may not read views yet (permission read_insights)",
+        "avg_seconds": "The Facebook Page key may not read views yet (permission read_insights)",
+        "shares": "The Facebook Page key may not read views yet (permission read_insights)"
       },
       "diagnosis": {
         "code": "too_young",
@@ -328,8 +328,8 @@
         "engagement": 0.0
       },
       "missing": {
-        "impressions": "HttpError: <HttpError 403 when requesting  returned \"Request had insufficient authentication scopes.\". Details: \"[{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_SCOPE_INSUFFICIENT', 'domain",
-        "ctr": "HttpError: <HttpError 403 when requesting  returned \"Request had insufficient authentication scopes.\". Details: \"[{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_SCOPE_INSUFFICIENT', 'domain",
+        "impressions": "YouTube needs one more permission from the owner for this (YouTube Analytics reports)",
+        "ctr": "YouTube needs one more permission from the owner for this (YouTube Analytics reports)",
         "avg_seconds": "YouTube gives this two to three days after posting",
         "avg_percent": "YouTube gives this two to three days after posting",
         "keep_3s": "YouTube gives this two to three days after posting",
@@ -354,7 +354,7 @@
       "title": "How the Stock Market Was Born",
       "url": "https://www.tiktok.com/@bubutoonss/video/7723956242913299732",
       "published_at": "2026-12-27T17:15:03+05:00",
-      "age_hours": 16.7,
+      "age_hours": 16.8,
       "duration_seconds": 34.58,
       "topic": "Business & Billionaires",
       "part": null,
@@ -389,7 +389,7 @@
       "title": "Krakatoa: The Loudest Sound in History | Part 4/6",
       "url": "https://www.instagram.com/reel/Dhc2bq0vHpY/",
       "published_at": "2026-12-27T16:45:00+05:00",
-      "age_hours": 17.2,
+      "age_hours": 17.3,
       "duration_seconds": 33.46,
       "topic": "Hidden World & Geography",
       "part": 4,
@@ -424,7 +424,7 @@
       "title": "Krakatoa: The Loudest Sound in History | Part 4/6",
       "url": "https://www.tiktok.com/@bubutoonss/video/7723944917852015893",
       "published_at": "2026-12-27T16:31:06+05:00",
-      "age_hours": 17.4,
+      "age_hours": 17.5,
       "duration_seconds": 33.46,
       "topic": "Hidden World & Geography",
       "part": 4,
@@ -474,11 +474,11 @@
         "comments": 2
       },
       "missing": {
-        "views": "(#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
-        "reach": "(#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
-        "watch_minutes": "(#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
-        "avg_seconds": "(#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
-        "shares": "(#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)"
+        "views": "The Facebook Page key may not read views yet (permission read_insights)",
+        "reach": "The Facebook Page key may not read views yet (permission read_insights)",
+        "watch_minutes": "The Facebook Page key may not read views yet (permission read_insights)",
+        "avg_seconds": "The Facebook Page key may not read views yet (permission read_insights)",
+        "shares": "The Facebook Page key may not read views yet (permission read_insights)"
       },
       "diagnosis": {
         "code": "too_young",
@@ -495,7 +495,7 @@
       "title": "Krakatoa: The Loudest Sound in History | Part 3/6",
       "url": "https://www.instagram.com/reel/DhcsIkQMzSM/",
       "published_at": "2026-12-27T15:15:00+05:00",
-      "age_hours": 18.7,
+      "age_hours": 18.8,
       "duration_seconds": 39.92,
       "topic": "Hidden World & Geography",
       "part": 3,
@@ -530,7 +530,7 @@
       "title": "Krakatoa: The Loudest Sound in History | Part 3/6",
       "url": "https://www.tiktok.com/@bubutoonss/video/7723922084849650945",
       "published_at": "2026-12-27T15:02:30+05:00",
-      "age_hours": 18.9,
+      "age_hours": 19.0,
       "duration_seconds": 39.92,
       "topic": "Hidden World & Geography",
       "part": 3,
@@ -565,7 +565,7 @@
       "title": "Krakatoa: The Loudest Sound in History | Part 2/6",
       "url": "https://www.instagram.com/reel/Dhch7I1hWxp/",
       "published_at": "2026-12-27T13:45:00+05:00",
-      "age_hours": 20.2,
+      "age_hours": 20.3,
       "duration_seconds": 38.46,
       "topic": "Hidden World & Geography",
       "part": 2,
@@ -635,7 +635,7 @@
       "title": "Krakatoa: The Loudest Sound in History | Part 1/6",
       "url": "https://www.instagram.com/reel/DhcXiaXCgI7/",
       "published_at": "2026-12-27T12:15:00+05:00",
-      "age_hours": 21.7,
+      "age_hours": 21.8,
       "duration_seconds": 41.54,
       "topic": "Hidden World & Geography",
       "part": 1,
@@ -670,7 +670,7 @@
       "title": "Krakatoa: The Loudest Sound in History | Part 1/6",
       "url": "https://www.tiktok.com/@bubutoonss/video/7723875338643639570",
       "published_at": "2026-12-27T12:01:06+05:00",
-      "age_hours": 21.9,
+      "age_hours": 22.0,
       "duration_seconds": 41.54,
       "topic": "Hidden World & Geography",
       "part": 1,
@@ -740,7 +740,7 @@
       "title": "How the Stock Market Was Born",
       "url": "https://www.instagram.com/reel/Dha61oEhwyD/",
       "published_at": "2026-12-26T22:45:00+05:00",
-      "age_hours": 35.2,
+      "age_hours": 35.3,
       "duration_seconds": 34.58,
       "topic": "Business & Billionaires",
       "part": null,
@@ -792,8 +792,8 @@
         "engagement": 0.0
       },
       "missing": {
-        "impressions": "HttpError: <HttpError 403 when requesting  returned \"Request had insufficient authentication scopes.\". Details: \"[{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_SCOPE_INSUFFICIENT', 'domain",
-        "ctr": "HttpError: <HttpError 403 when requesting  returned \"Request had insufficient authentication scopes.\". Details: \"[{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_SCOPE_INSUFFICIENT', 'domain",
+        "impressions": "YouTube needs one more permission from the owner for this (YouTube Analytics reports)",
+        "ctr": "YouTube needs one more permission from the owner for this (YouTube Analytics reports)",
         "avg_seconds": "YouTube gives this two to three days after posting",
         "avg_percent": "YouTube gives this two to three days after posting",
         "keep_3s": "YouTube gives this two to three days after posting",
@@ -818,7 +818,7 @@
       "title": "The Company That Could Declare War",
       "url": "https://www.instagram.com/reel/DhawkeNRgJ_/",
       "published_at": "2026-12-26T21:15:00+05:00",
-      "age_hours": 36.7,
+      "age_hours": 36.8,
       "duration_seconds": 34.17,
       "topic": "Business & Billionaires",
       "part": null,
@@ -868,11 +868,11 @@
         "comments": 0
       },
       "missing": {
-        "views": "(#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
-        "reach": "(#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
-        "watch_minutes": "(#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
-        "avg_seconds": "(#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
-        "shares": "(#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)"
+        "views": "The Facebook Page key may not read views yet (permission read_insights)",
+        "reach": "The Facebook Page key may not read views yet (permission read_insights)",
+        "watch_minutes": "The Facebook Page key may not read views yet (permission read_insights)",
+        "avg_seconds": "The Facebook Page key may not read views yet (permission read_insights)",
+        "shares": "The Facebook Page key may not read views yet (permission read_insights)"
       },
       "diagnosis": {
         "code": "too_young",
@@ -906,8 +906,8 @@
         "engagement": 16.67
       },
       "missing": {
-        "impressions": "HttpError: <HttpError 403 when requesting  returned \"Request had insufficient authentication scopes.\". Details: \"[{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_SCOPE_INSUFFICIENT', 'domain",
-        "ctr": "HttpError: <HttpError 403 when requesting  returned \"Request had insufficient authentication scopes.\". Details: \"[{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_SCOPE_INSUFFICIENT', 'domain",
+        "impressions": "YouTube needs one more permission from the owner for this (YouTube Analytics reports)",
+        "ctr": "YouTube needs one more permission from the owner for this (YouTube Analytics reports)",
         "avg_seconds": "YouTube gives this two to three days after posting",
         "avg_percent": "YouTube gives this two to three days after posting",
         "keep_3s": "YouTube gives this two to three days after posting",
@@ -932,7 +932,7 @@
       "title": "VOC: The Company With Its Own Army | Part 6/6",
       "url": "https://www.instagram.com/reel/DhamPa_yd9V/",
       "published_at": "2026-12-26T19:45:00+05:00",
-      "age_hours": 38.2,
+      "age_hours": 38.3,
       "duration_seconds": 31.96,
       "topic": "Business & Billionaires",
       "part": 6,
@@ -967,7 +967,7 @@
       "title": "VOC: The Company With Its Own Army | Part 6/6",
       "url": "https://www.tiktok.com/@bubutoonss/video/7723620214440611080",
       "published_at": "2026-12-26T19:31:05+05:00",
-      "age_hours": 38.4,
+      "age_hours": 38.5,
       "duration_seconds": 31.96,
       "topic": "Business & Billionaires",
       "part": 6,
@@ -1002,7 +1002,7 @@
       "title": "The Company With Its Own Army | Dutch East India Company Urdu Hindi Documentary",
       "url": "https://www.youtube.com/watch?v=sVqzNPgOsdU",
       "published_at": "2026-12-26T19:02:57+05:00",
-      "age_hours": 38.9,
+      "age_hours": 39.0,
       "duration_seconds": 191.04,
       "topic": "Business & Billionaires",
       "part": null,
@@ -1019,8 +1019,8 @@
         "engagement": 100.0
       },
       "missing": {
-        "impressions": "HttpError: <HttpError 403 when requesting  returned \"Request had insufficient authentication scopes.\". Details: \"[{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_SCOPE_INSUFFICIENT', 'domain",
-        "ctr": "HttpError: <HttpError 403 when requesting  returned \"Request had insufficient authentication scopes.\". Details: \"[{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_SCOPE_INSUFFICIENT', 'domain",
+        "impressions": "YouTube needs one more permission from the owner for this (YouTube Analytics reports)",
+        "ctr": "YouTube needs one more permission from the owner for this (YouTube Analytics reports)",
         "avg_seconds": "YouTube gives this two to three days after posting",
         "avg_percent": "YouTube gives this two to three days after posting",
         "keep_3s": "YouTube gives this two to three days after posting",
@@ -1060,11 +1060,11 @@
         "comments": 0
       },
       "missing": {
-        "views": "(#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
-        "reach": "(#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
-        "watch_minutes": "(#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
-        "avg_seconds": "(#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
-        "shares": "(#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)"
+        "views": "The Facebook Page key may not read views yet (permission read_insights)",
+        "reach": "The Facebook Page key may not read views yet (permission read_insights)",
+        "watch_minutes": "The Facebook Page key may not read views yet (permission read_insights)",
+        "avg_seconds": "The Facebook Page key may not read views yet (permission read_insights)",
+        "shares": "The Facebook Page key may not read views yet (permission read_insights)"
       },
       "diagnosis": {
         "code": "too_young",
@@ -1081,7 +1081,7 @@
       "title": "VOC: The Company With Its Own Army | Part 5/6",
       "url": "https://www.instagram.com/reel/Dhab-8quRhk/",
       "published_at": "2026-12-26T18:15:00+05:00",
-      "age_hours": 39.7,
+      "age_hours": 39.8,
       "duration_seconds": 29.25,
       "topic": "Business & Billionaires",
       "part": 5,
@@ -1151,7 +1151,7 @@
       "title": "VOC: The Company With Its Own Army | Part 4/6",
       "url": "https://www.instagram.com/reel/DhaRotCv_HD/",
       "published_at": "2026-12-26T16:45:00+05:00",
-      "age_hours": 41.2,
+      "age_hours": 41.3,
       "duration_seconds": 31.29,
       "topic": "Business & Billionaires",
       "part": 4,
@@ -1221,7 +1221,7 @@
       "title": "VOC: The Company With Its Own Army | Part 3/6",
       "url": "https://www.instagram.com/reel/DhaHVsLRml8/",
       "published_at": "2026-12-26T15:15:00+05:00",
-      "age_hours": 42.7,
+      "age_hours": 42.8,
       "duration_seconds": 31.62,
       "topic": "Business & Billionaires",
       "part": 3,
@@ -1256,7 +1256,7 @@
       "title": "VOC: The Company With Its Own Army | Part 3/6",
       "url": "https://www.tiktok.com/@bubutoonss/video/7723550955332996373",
       "published_at": "2026-12-26T15:02:20+05:00",
-      "age_hours": 42.9,
+      "age_hours": 43.0,
       "duration_seconds": 31.62,
       "topic": "Business & Billionaires",
       "part": 3,
@@ -1291,7 +1291,7 @@
       "title": "VOC: The Company With Its Own Army | Part 2/6",
       "url": "https://www.instagram.com/reel/DhZ9IqJCA-y/",
       "published_at": "2026-12-26T13:45:00+05:00",
-      "age_hours": 44.2,
+      "age_hours": 44.3,
       "duration_seconds": 33.71,
       "topic": "Business & Billionaires",
       "part": 2,
@@ -1376,11 +1376,11 @@
         "comments": 0
       },
       "missing": {
-        "views": "(#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
-        "reach": "(#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
-        "watch_minutes": "(#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
-        "avg_seconds": "(#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
-        "shares": "(#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)"
+        "views": "The Facebook Page key may not read views yet (permission read_insights)",
+        "reach": "The Facebook Page key may not read views yet (permission read_insights)",
+        "watch_minutes": "The Facebook Page key may not read views yet (permission read_insights)",
+        "avg_seconds": "The Facebook Page key may not read views yet (permission read_insights)",
+        "shares": "The Facebook Page key may not read views yet (permission read_insights)"
       },
       "diagnosis": {
         "code": "too_young",
@@ -1397,7 +1397,7 @@
       "title": "VOC: The Company With Its Own Army | Part 1/6",
       "url": "https://www.instagram.com/reel/DhZywzOhAl2/",
       "published_at": "2026-12-26T12:15:00+05:00",
-      "age_hours": 45.7,
+      "age_hours": 45.8,
       "duration_seconds": 33.21,
       "topic": "Business & Billionaires",
       "part": 1,
@@ -1432,7 +1432,7 @@
       "title": "VOC: The Company With Its Own Army | Part 1/6",
       "url": "https://www.tiktok.com/@bubutoonss/video/7723504379327761684",
       "published_at": "2026-12-26T12:01:35+05:00",
-      "age_hours": 45.9,
+      "age_hours": 46.0,
       "duration_seconds": 33.21,
       "topic": "Business & Billionaires",
       "part": 1,
