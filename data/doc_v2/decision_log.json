@@ -403,5 +403,86 @@
     "timestamp": "2026-12-27T05:28:50.537467+00:00",
     "publishing_enabled": false,
     "publishing_triggered": false
+  },
+  {
+    "production_id": "doc2-20261227-hidden-world-e326a727",
+    "action": "approve",
+    "reviewer": "shahzaibz481-hue",
+    "notes": "",
+    "timestamp": "2026-12-28T04:34:57.742605+00:00",
+    "publishing_enabled": false,
+    "publishing_triggered": false
+  },
+  {
+    "production_id": "doc2-20261227-hidden-world-e326a727-short-01",
+    "action": "approve",
+    "reviewer": "shahzaibz481-hue",
+    "notes": "",
+    "timestamp": "2026-12-28T04:34:57.756159+00:00",
+    "publishing_enabled": false,
+    "publishing_triggered": false
+  },
+  {
+    "production_id": "doc2-20261227-hidden-world-e326a727-short-02",
+    "action": "approve",
+    "reviewer": "shahzaibz481-hue",
+    "notes": "",
+    "timestamp": "2026-12-28T04:34:57.768169+00:00",
+    "publishing_enabled": false,
+    "publishing_triggered": false
+  },
+  {
+    "production_id": "doc2-20261227-hidden-world-e326a727-part-01",
+    "action": "approve",
+    "reviewer": "shahzaibz481-hue",
+    "notes": "",
+    "timestamp": "2026-12-28T04:34:57.780676+00:00",
+    "publishing_enabled": false,
+    "publishing_triggered": false
+  },
+  {
+    "production_id": "doc2-20261227-hidden-world-e326a727-part-02",
+    "action": "approve",
+    "reviewer": "shahzaibz481-hue",
+    "notes": "",
+    "timestamp": "2026-12-28T04:34:57.793850+00:00",
+    "publishing_enabled": false,
+    "publishing_triggered": false
+  },
+  {
+    "production_id": "doc2-20261227-hidden-world-e326a727-part-03",
+    "action": "approve",
+    "reviewer": "shahzaibz481-hue",
+    "notes": "",
+    "timestamp": "2026-12-28T04:34:57.807664+00:00",
+    "publishing_enabled": false,
+    "publishing_triggered": false
+  },
+  {
+    "production_id": "doc2-20261227-hidden-world-e326a727-part-04",
+    "action": "approve",
+    "reviewer": "shahzaibz481-hue",
+    "notes": "",
+    "timestamp": "2026-12-28T04:34:57.819961+00:00",
+    "publishing_enabled": false,
+    "publishing_triggered": false
+  },
+  {
+    "production_id": "doc2-20261227-hidden-world-e326a727-part-05",
+    "action": "approve",
+    "reviewer": "shahzaibz481-hue",
+    "notes": "",
+    "timestamp": "2026-12-28T04:34:57.833228+00:00",
+    "publishing_enabled": false,
+    "publishing_triggered": false
+  },
+  {
+    "production_id": "doc2-20261227-hidden-world-e326a727-part-06",
+    "action": "approve",
+    "reviewer": "shahzaibz481-hue",
+    "notes": "",
+    "timestamp": "2026-12-28T04:34:57.848559+00:00",
+    "publishing_enabled": false,
+    "publishing_triggered": false
   }
 ]
