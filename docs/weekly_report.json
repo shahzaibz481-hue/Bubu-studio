@@ -1,59 +1,94 @@
 {
- "made": "2026-12-21 07:52 PKT",
- "videos_measured": 41,
+ "made": "2026-12-28 07:09 PKT",
+ "videos_measured": 52,
  "own_performance": {
   "by_story_kind": {
    "lost_animal": {
-    "videos": 1,
-    "views_per_day": 183.57,
+    "videos": 2,
+    "views_per_day": 41.28,
     "enough_data": false
    },
    "race": {
-    "videos": 2,
-    "views_per_day": 130.31,
-    "enough_data": false
+    "videos": 4,
+    "views_per_day": 38.02,
+    "enough_data": true
    },
    "treasure": {
-    "videos": 3,
-    "views_per_day": 60.47,
+    "videos": 6,
+    "views_per_day": 17.11,
     "enough_data": true
    },
    "lost": {
     "videos": 2,
-    "views_per_day": 16.59,
+    "views_per_day": 10.26,
     "enough_data": false
    },
    "sorry": {
     "videos": 1,
-    "views_per_day": 8.79,
+    "views_per_day": 5.82,
     "enough_data": false
    },
-   "gift": {
-    "videos": 2,
-    "views_per_day": 0.52,
-    "enough_data": false
-   },
-   "tidy": {
+   "plant": {
     "videos": 1,
-    "views_per_day": 0.48,
+    "views_per_day": 2.64,
+    "enough_data": false
+   },
+   "shapes": {
+    "videos": 1,
+    "views_per_day": 2.41,
+    "enough_data": false
+   },
+   "brush": {
+    "videos": 1,
+    "views_per_day": 1.8,
+    "enough_data": false
+   },
+   "stars": {
+    "videos": 1,
+    "views_per_day": 0.64,
     "enough_data": false
    },
    "box": {
     "videos": 1,
-    "views_per_day": 0.44,
+    "views_per_day": 0.54,
+    "enough_data": false
+   },
+   "gift": {
+    "videos": 4,
+    "views_per_day": 0.35,
+    "enough_data": true
+   },
+   "fair": {
+    "videos": 2,
+    "views_per_day": 0.18,
+    "enough_data": false
+   },
+   "twist": {
+    "videos": 1,
+    "views_per_day": 0.16,
+    "enough_data": false
+   },
+   "count": {
+    "videos": 2,
+    "views_per_day": 0.12,
     "enough_data": false
    },
    "hiccup": {
     "videos": 1,
-    "views_per_day": 0.19,
+    "views_per_day": 0.08,
     "enough_data": false
    },
    "series": {
     "videos": 4,
-    "views_per_day": 0.13,
+    "views_per_day": 0.07,
     "enough_data": true
    },
-   "fair": {
+   "tidy": {
+    "videos": 3,
+    "views_per_day": 0.06,
+    "enough_data": true
+   },
+   "please": {
     "videos": 1,
     "views_per_day": 0.0,
     "enough_data": false
@@ -71,73 +106,78 @@
   },
   "long_vs_short": {
    "long": {
-    "videos": 16,
-    "views_per_day": 64.26,
+    "videos": 18,
+    "views_per_day": 33.59,
     "enough_data": true
    },
    "short": {
-    "videos": 25,
-    "views_per_day": 2.53,
+    "videos": 34,
+    "views_per_day": 1.25,
     "enough_data": true
    }
   },
   "by_posting_hour_pkt": {
-   "10": {
-    "videos": 2,
-    "views_per_day": 182.21,
-    "enough_data": false
-   },
    "12": {
-    "videos": 1,
-    "views_per_day": 157.58,
+    "videos": 2,
+    "views_per_day": 53.5,
     "enough_data": false
    },
    "19": {
-    "videos": 11,
-    "views_per_day": 45.96,
+    "videos": 8,
+    "views_per_day": 38.77,
+    "enough_data": true
+   },
+   "10": {
+    "videos": 8,
+    "views_per_day": 23.94,
     "enough_data": true
    },
    "17": {
     "videos": 1,
-    "views_per_day": 8.79,
+    "views_per_day": 5.82,
     "enough_data": false
    },
    "21": {
     "videos": 6,
-    "views_per_day": 5.99,
-    "enough_data": true
-   },
-   "3": {
-    "videos": 6,
-    "views_per_day": 1.63,
-    "enough_data": true
-   },
-   "22": {
-    "videos": 3,
-    "views_per_day": 1.04,
+    "views_per_day": 3.82,
     "enough_data": true
    },
    "16": {
     "videos": 6,
-    "views_per_day": 0.86,
+    "views_per_day": 0.57,
+    "enough_data": true
+   },
+   "3": {
+    "videos": 9,
+    "views_per_day": 0.49,
+    "enough_data": true
+   },
+   "1": {
+    "videos": 9,
+    "views_per_day": 0.21,
     "enough_data": true
    },
    "13": {
     "videos": 1,
-    "views_per_day": 0.36,
+    "views_per_day": 0.1,
     "enough_data": false
    },
-   "1": {
-    "videos": 4,
-    "views_per_day": 0.17,
-    "enough_data": true
+   "22": {
+    "videos": 1,
+    "views_per_day": 0.08,
+    "enough_data": false
+   },
+   "15": {
+    "videos": 1,
+    "views_per_day": 0.0,
+    "enough_data": false
    }
   }
  },
  "posted_last_7_days": {
-  "youtube": 17,
-  "tiktok": 49,
-  "instagram": 16
+  "youtube": 11,
+  "tiktok": 31,
+  "instagram": 13
  },
  "market": {
   "top_titles": [],
@@ -189,10 +229,12 @@
  ],
  "next_week": {
   "favour": [
-   "treasure",
-   "series"
+   "race",
+   "treasure"
   ],
-  "avoid": [],
+  "avoid": [
+   "tidy"
+  ],
   "why": "enough of our own videos to compare story kinds"
  },
  "limits": [
