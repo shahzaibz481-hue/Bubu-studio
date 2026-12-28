@@ -113,6 +113,15 @@ def youtube_reach(old: dict[str, Any], api: Any = None, get: Callable[[str], str
     out["done"] = out["done"][-200:]; return out
 
 
+def facebook_followers(ask: Callable[..., dict[str, Any]] | None = None) -> int | None:
+    """The page's followers, read with the page's own number. None when Facebook does not tell."""
+    if not ask:
+        import requests
+        from bot import publish
+        page = os.environ["FB_PAGE_ID"]; token = publish._fb_page_token(page, os.environ["FB_PAGE_TOKEN"]); ask = lambda **p: requests.get(f"https://graph.facebook.com/v21.0/{page}", params={"access_token": token, **p}, timeout=60).json()
+    n = ask(fields="followers_count").get("followers_count"); return n if isinstance(n, int) else None
+
+
 def facebook_videos(rows: list[dict[str, Any]], ask: Callable[..., dict[str, Any]] | None = None) -> tuple[dict[str, dict[str, Any]], str]:
     """Likes, comments and, once the Page key may read them, views, reach and watch time."""
     if not ask:
@@ -285,6 +294,8 @@ def run(data: Path, now: datetime, performance: list[dict[str, Any]], tiktok: di
     for k in ("impressions", "ctr"): why["youtube"][k] = state["YouTube impressions"].get("reason") or WAITING
     fb = step("Facebook", lambda: facebook_videos([r for r in rows if r["platform"] == "facebook"])); got["facebook"] = fb[0] if fb else {}; why["facebook"]["*"] = fb[1] if fb else state["Facebook"]["reason"]
     if fb and fb[1]: state["Facebook"] = {"state": "partly", "reason": f"Likes and comments arrive. Views do not: {fb[1]}", "at": utc_now_iso()}
+    try: fans = facebook_followers()
+    except Exception as exc: fans = None; print(f"[growth] Facebook followers not read: {type(exc).__name__}")
     page, days = from_main("docs/facebook.json"), from_main("data/stats/history.json").get("days") or {}; last = lambda p: next(((days[d][p], d) for d in sorted(days, reverse=True) if (days[d].get(p) or {}).get("available")), (None, ""))
     ig, when = last("instagram")
     if ig:
@@ -293,7 +304,7 @@ def run(data: Path, now: datetime, performance: list[dict[str, Any]], tiktok: di
         state["Instagram"] = {"state": "ok", "at": when}; why["instagram"]["*"] = "Instagram did not give it"; why["instagram"].pop("*") if got["instagram"] else None
     else: why["instagram"]["*"] = "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio"; state["Instagram"] = {"state": "unavailable", "reason": why["instagram"]["*"], "at": utc_now_iso()}
     why["tiktok"]["*"] = "Not on TikTok's public pages"; state["TikTok"] = {"state": "ok" if tiktok.get("checked_at") else "unavailable", "at": tiktok.get("checked_at", "")}
-    fill(rows, got, why); counted = channel.get("days") or []; followers = {"tiktok": tiktok.get("followers"), "facebook": page.get("followers"), "youtube": (last("youtube")[0] or {}).get("followers"), "instagram": (ig or {}).get("followers")}
+    fill(rows, got, why); counted = channel.get("days") or []; followers = {"tiktok": tiktok.get("followers"), "facebook": page.get("followers") if fans is None else fans, "youtube": (last("youtube")[0] or {}).get("followers"), "instagram": (ig or {}).get("followers")}
     history = load(data / HISTORY, {})
     for v, x in (tiktok.get("videos") or {}).items():      # TikTok's counts at the same age are already being kept
         if row := next((r for r in rows if r["platform"] == "tiktok" and r["video_id"] == v), None):

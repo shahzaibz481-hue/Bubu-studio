@@ -43,6 +43,7 @@ class Collecting(unittest.TestCase):
         self.assertEqual(G.youtube_reach(got, api, lambda u: self.fail("read twice"))["videos"], got["videos"]); self.assertEqual(G.reach_rows(text.replace("0.05", "5").replace("0.02", "2"))["v1"]["20270101"], [200, 10])
 
     def test_facebook_without_permission_gives_the_reason(self):
+        self.assertEqual(G.facebook_followers(lambda **p: {"followers_count": 12}), 12); self.assertIsNone(G.facebook_followers(lambda **p: {"error": {"message": "x"}}))
         r = {"platform": "facebook", "url": "https://facebook.com/77"}; got, why = G.facebook_videos([r], lambda path, **p: {"error": {"message": "(#200) read_insights"}} if "insights" in path else {"likes": {"summary": {"total_count": 3}}, "comments": {"summary": {"total_count": 0}}}); self.assertEqual(got, {"77": {"likes": 3, "comments": 0}}); self.assertIn("read_insights", why)
         got, why = G.facebook_videos([r], lambda path, **p: {"data": [{"name": "fb_reels_total_plays", "values": [{"value": 90}]}, {"name": "post_video_view_time", "values": [{"value": 120000}]}]} if "insights" in path else {}); self.assertEqual((got["77"]["views"], got["77"]["watch_minutes"], why), (90, 2.0, ""))
 

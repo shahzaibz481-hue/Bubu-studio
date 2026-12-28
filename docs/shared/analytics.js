@@ -32,7 +32,7 @@ function period(F,p,days,who){
   const per=(k,ds,only)=>ds.map(d=>add((only||ps).map(x=>(by[x].get(d)||{})[k]))),views=per("dv",D),prev=per("dv",before),rows=F.rows.filter(r=>ps.includes(r.p)&&(who==="all"||r.studio===who)),inside=rows.filter(r=>r.t>=ms(D[0]+"T00:00:00+05:00")),on=(d,f)=>f(inside.filter(r=>day(r.t)===d));
   const line=p==="all"?null:D.map(d=>(by[p].get(d)||{}).f??null),known=line&&line.filter(x=>x!=null),gain=x=>{const v=D.map(d=>(by[x].get(d)||{}).f).filter(f=>f!=null);return v.length>1?v[v.length-1]-v[0]:null},reacted=r=>add([r.likes,r.comments,r.shares]);
   // a counter that began inside the period misses the views before it: then the counters of the period's own videos say more
-  const whole=x=>{const v=per("dv",D,[x]),n=add(v),own=add(inside.filter(r=>r.p===x).map(r=>r.views));return n!=null&&v[0]==null&&own>n?own:n};
+  const whole=x=>{const v=per("dv",D,[x]),n=add(v),own=add(inside.filter(r=>r.p===x).map(r=>r.views));return n==null||(v[0]==null&&own>n)?own:n};
   return{days:D,rows,inside,views:{all:views,sum:add(ps.map(whole)),before:prev.filter(x=>x!=null).length>=days*.8?add(prev):null,from:D.find((d,i)=>views[i]!=null)},
     people:{all:line,sum:add(ps.map(x=>F.acc[x].followers)),gain:add(ps.map(gain)),known},
     posts:{all:D.map(d=>on(d,x=>x.length)),sum:inside.length},
