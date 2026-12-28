@@ -11,7 +11,7 @@
     "views": 1,
     "likes": 1,
     "comments": 0,
-    "checked_at": "2026-12-28T12:22:44.661928+00:00",
+    "checked_at": "2026-12-28T12:24:45.423883+00:00",
     "early_views": null
   },
   {
@@ -26,7 +26,7 @@
     "views": 6,
     "likes": 1,
     "comments": 0,
-    "checked_at": "2026-12-28T12:22:44.661950+00:00",
+    "checked_at": "2026-12-28T12:24:45.423893+00:00",
     "early_views": null
   },
   {
@@ -41,7 +41,7 @@
     "views": 10,
     "likes": 0,
     "comments": 0,
-    "checked_at": "2026-12-28T12:22:44.661956+00:00",
+    "checked_at": "2026-12-28T12:24:45.423897+00:00",
     "early_views": null
   },
   {
@@ -53,10 +53,10 @@
     "url": "https://www.youtube.com/watch?v=_N7a6Svkri0",
     "style": "plain",
     "published_at": "2026-12-27T18:00:00+05:00",
-    "views": 7,
+    "views": 5,
     "likes": 0,
     "comments": 0,
-    "checked_at": "2026-12-28T12:22:44.661961+00:00",
+    "checked_at": "2026-12-28T12:24:45.423900+00:00",
     "early_views": null
   },
   {
@@ -71,7 +71,7 @@
     "views": 9,
     "likes": 0,
     "comments": 0,
-    "checked_at": "2026-12-28T12:22:44.661969+00:00",
+    "checked_at": "2026-12-28T12:24:45.423902+00:00",
     "early_views": null
   },
   {
@@ -83,10 +83,55 @@
     "url": "https://www.youtube.com/watch?v=Ygw9B080h4M",
     "style": "search",
     "published_at": "2026-12-27T22:00:00+05:00",
-    "views": 7,
+    "views": 10,
     "likes": 1,
     "comments": 0,
-    "checked_at": "2026-12-28T12:22:44.661974+00:00",
+    "checked_at": "2026-12-28T12:24:45.423905+00:00",
+    "early_views": null
+  },
+  {
+    "production_id": "doc2-20261227-hidden-world-e326a727",
+    "category_slug": "hidden-world-geography",
+    "platform": "youtube",
+    "mode": "main",
+    "title": "Lake Vostok: The Lake Buried Under 4 km of Ice | Urdu Hindi Documentary",
+    "url": "https://www.youtube.com/watch?v=Iwa3b7HIT0A",
+    "style": "search",
+    "published_at": "2026-12-28T20:00:00+05:00",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "checked_at": "2026-12-28T12:24:45.423908+00:00",
+    "early_views": null
+  },
+  {
+    "production_id": "doc2-20261227-hidden-world-e326a727-short-01",
+    "category_slug": "hidden-world-geography",
+    "platform": "youtube",
+    "mode": "short",
+    "title": "There Is a Giant Lake Under This Ice",
+    "url": "https://www.youtube.com/watch?v=TKkjILUug1w",
+    "style": "plain",
+    "published_at": "2026-12-28T20:30:00+05:00",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "checked_at": "2026-12-28T12:24:45.423911+00:00",
+    "early_views": null
+  },
+  {
+    "production_id": "doc2-20261227-hidden-world-e326a727-short-02",
+    "category_slug": "hidden-world-geography",
+    "platform": "youtube",
+    "mode": "short",
+    "title": "Looking for life on another world? | Lake Vostok #Shorts",
+    "url": "https://www.youtube.com/watch?v=zq158r09M-8",
+    "style": "question",
+    "published_at": "2026-12-28T21:30:00+05:00",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "checked_at": "2026-12-28T12:24:45.423913+00:00",
     "early_views": null
   },
   {
@@ -101,7 +146,7 @@
     "likes": 1,
     "comments": 0,
     "shares": 1,
-    "checked_at": "2026-12-28T12:22:42.477277+00:00",
+    "checked_at": "2026-12-28T12:24:43.636655+00:00",
     "early_views": 36
   },
   {
@@ -116,7 +161,7 @@
     "likes": 0,
     "comments": 0,
     "shares": 0,
-    "checked_at": "2026-12-28T12:22:42.477277+00:00",
+    "checked_at": "2026-12-28T12:24:43.636655+00:00",
     "early_views": 28
   },
   {
@@ -131,7 +176,7 @@
     "likes": 0,
     "comments": 0,
     "shares": 0,
-    "checked_at": "2026-12-28T12:22:42.477277+00:00",
+    "checked_at": "2026-12-28T12:24:43.636655+00:00",
     "early_views": 41
   },
   {
@@ -146,7 +191,7 @@
     "likes": 1,
     "comments": 0,
     "shares": 0,
-    "checked_at": "2026-12-28T12:22:42.477277+00:00",
+    "checked_at": "2026-12-28T12:24:43.636655+00:00",
     "early_views": 227
   },
   {
@@ -161,7 +206,7 @@
     "likes": 0,
     "comments": 0,
     "shares": 0,
-    "checked_at": "2026-12-28T12:22:42.477277+00:00",
+    "checked_at": "2026-12-28T12:24:43.636655+00:00",
     "early_views": null
   },
   {
@@ -176,7 +221,7 @@
     "likes": 4,
     "comments": 0,
     "shares": 3,
-    "checked_at": "2026-12-28T12:22:42.477277+00:00",
+    "checked_at": "2026-12-28T12:24:43.636655+00:00",
     "early_views": null
   },
   {
@@ -191,7 +236,7 @@
     "likes": 0,
     "comments": 0,
     "shares": 0,
-    "checked_at": "2026-12-28T12:22:42.477277+00:00",
+    "checked_at": "2026-12-28T12:24:43.636655+00:00",
     "early_views": null
   },
   {
@@ -206,7 +251,7 @@
     "likes": 1,
     "comments": 0,
     "shares": 0,
-    "checked_at": "2026-12-28T12:22:42.477277+00:00",
+    "checked_at": "2026-12-28T12:24:43.636655+00:00",
     "early_views": null
   },
   {
@@ -221,7 +266,7 @@
     "likes": 0,
     "comments": 0,
     "shares": 0,
-    "checked_at": "2026-12-28T12:22:42.477277+00:00",
+    "checked_at": "2026-12-28T12:24:43.636655+00:00",
     "early_views": null
   },
   {
@@ -236,7 +281,7 @@
     "likes": 0,
     "comments": 0,
     "shares": 0,
-    "checked_at": "2026-12-28T12:22:42.477277+00:00",
+    "checked_at": "2026-12-28T12:24:43.636655+00:00",
     "early_views": null
   },
   {
@@ -251,7 +296,7 @@
     "likes": 1,
     "comments": 0,
     "shares": 0,
-    "checked_at": "2026-12-28T12:22:42.477277+00:00",
+    "checked_at": "2026-12-28T12:24:43.636655+00:00",
     "early_views": null
   },
   {
@@ -266,7 +311,7 @@
     "likes": 1,
     "comments": 0,
     "shares": 0,
-    "checked_at": "2026-12-28T12:22:42.477277+00:00",
+    "checked_at": "2026-12-28T12:24:43.636655+00:00",
     "early_views": null
   },
   {
@@ -281,7 +326,7 @@
     "likes": 0,
     "comments": 0,
     "shares": 0,
-    "checked_at": "2026-12-28T12:22:42.477277+00:00",
+    "checked_at": "2026-12-28T12:24:43.636655+00:00",
     "early_views": null
   },
   {
@@ -296,7 +341,7 @@
     "likes": 1,
     "comments": 0,
     "shares": 0,
-    "checked_at": "2026-12-28T12:22:42.477277+00:00",
+    "checked_at": "2026-12-28T12:24:43.636655+00:00",
     "early_views": null
   },
   {
@@ -311,7 +356,7 @@
     "likes": 1,
     "comments": 0,
     "shares": 0,
-    "checked_at": "2026-12-28T12:22:42.477277+00:00",
+    "checked_at": "2026-12-28T12:24:43.636655+00:00",
     "early_views": null
   },
   {
@@ -326,7 +371,37 @@
     "likes": 1,
     "comments": 0,
     "shares": 0,
-    "checked_at": "2026-12-28T12:22:42.477277+00:00",
+    "checked_at": "2026-12-28T12:24:43.636655+00:00",
+    "early_views": null
+  },
+  {
+    "production_id": "doc2-20261227-hidden-world-e326a727-part-01",
+    "category_slug": "hidden-world-geography",
+    "platform": "tiktok",
+    "mode": "clip",
+    "title": "Lake Vostok: The Lake Buried Under 4 km of Ice | Part 1/6",
+    "url": "https://www.tiktok.com/@bubutoonss/video/7724262345173716245",
+    "published_at": "2026-12-28T13:00:00+05:00",
+    "views": 4,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "checked_at": "2026-12-28T12:24:43.636655+00:00",
+    "early_views": null
+  },
+  {
+    "production_id": "doc2-20261227-hidden-world-e326a727-part-02",
+    "category_slug": "hidden-world-geography",
+    "platform": "tiktok",
+    "mode": "clip",
+    "title": "Lake Vostok: The Lake Buried Under 4 km of Ice | Part 2/6",
+    "url": "https://www.tiktok.com/@bubutoonss/video/7724300429605080326",
+    "published_at": "2026-12-28T15:30:00+05:00",
+    "views": 2,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "checked_at": "2026-12-28T12:24:43.636655+00:00",
     "early_views": null
   }
 ]
