@@ -1,38 +1,37 @@
 {
-  "checked_at": "2026-12-28T14:29:19.854637+00:00",
+  "checked_at": "2026-12-28T15:03:35.322479+00:00",
   "sources": {
     "YouTube Analytics": {
       "state": "ok",
-      "at": "2026-12-28T14:29:14.681937+00:00"
+      "at": "2026-12-28T15:03:30.534166+00:00"
     },
     "YouTube impressions": {
       "state": "unavailable",
       "reason": "YouTube needs one more permission from the owner for this (YouTube Analytics reports)",
-      "at": "2026-12-28T14:29:14.799417+00:00"
+      "at": "2026-12-28T15:03:30.786642+00:00"
     },
     "Facebook": {
-      "state": "partly",
-      "reason": "Likes and comments arrive. Views do not: The Facebook Page key may not read views yet (permission read_insights)",
-      "at": "2026-12-28T14:29:19.794286+00:00"
+      "state": "ok",
+      "at": "2026-12-28T15:03:34.991464+00:00"
     },
     "Instagram": {
       "state": "unavailable",
       "reason": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
-      "at": "2026-12-28T14:29:19.853369+00:00"
+      "at": "2026-12-28T15:03:35.321370+00:00"
     },
     "TikTok": {
       "state": "ok",
-      "at": "2026-12-28T14:29:07.415801+00:00"
+      "at": "2026-12-28T15:03:23.639914+00:00"
     },
     "YouTube audience": {
       "state": "ok",
-      "at": "2026-12-28T14:29:20.203105+00:00"
+      "at": "2026-12-28T15:03:36.066052+00:00"
     }
   },
   "totals": {
     "youtube": {
-      "videos": 6,
-      "measured": 6,
+      "videos": 7,
+      "measured": 7,
       "views": 44,
       "likes": 3,
       "comments": 0,
@@ -89,18 +88,18 @@
     },
     "facebook": {
       "videos": 8,
-      "measured": 0,
-      "views": null,
+      "measured": 8,
+      "views": 25,
       "likes": 0,
       "comments": 2,
       "shares": null,
-      "watch_minutes": null,
+      "watch_minutes": 1.0,
       "impressions": null,
       "reach": null,
       "saves": null,
       "subs_gained": null,
       "subs_lost": null,
-      "avg_seconds": null,
+      "avg_seconds": 2.49,
       "avg_percent": null,
       "keep_3s": null,
       "keep_30s": null,
@@ -117,7 +116,7 @@
     {
       "by": "studio",
       "text": "Reach is the first problem: most videos were hardly shown to anybody",
-      "proof": "4 of 6 videos older than two days have under 50 views. Before a video is shown, its quality cannot help it. The studio now takes subjects with a real event that many people already read about.",
+      "proof": "6 of 9 videos older than two days have under 50 views. Before a video is shown, its quality cannot help it. The studio now takes subjects with a real event that many people already read about.",
       "source": "growth.json"
     },
     {
@@ -134,12 +133,6 @@
     },
     {
       "by": "owner",
-      "text": "Let the Facebook Page key read views (permission read_insights)",
-      "proof": "The Facebook Page key may not read views yet (permission read_insights)",
-      "source": "ANALYTICS_PERMISSIONS_URDU.md"
-    },
-    {
-      "by": "owner",
       "text": "Let YouTube tell how often each thumbnail is shown and clicked",
       "proof": "YouTube needs one more permission from the owner for this (YouTube Analytics reports)",
       "source": "ANALYTICS_PERMISSIONS_URDU.md"
@@ -151,6 +144,48 @@
   },
   "videos": [
     {
+      "key": "doc2-20261227-hidden-world-e326a727|youtube",
+      "production_id": "doc2-20261227-hidden-world-e326a727",
+      "platform": "youtube",
+      "video_id": "Iwa3b7HIT0A",
+      "mode": "main",
+      "title": "Lake Vostok: The Lake Buried Under 4 km of Ice | Urdu Hindi Documentary",
+      "url": "https://www.youtube.com/watch?v=Iwa3b7HIT0A",
+      "published_at": "2026-12-28T20:00:00+05:00",
+      "age_hours": 0.0,
+      "duration_seconds": 223.92,
+      "topic": "Hidden World & Geography",
+      "part": null,
+      "hook": "You are standing on ice. Beneath your feet are about four kilometres of it, and below that, water.",
+      "hook_kind": "number",
+      "style": "search",
+      "slot": "20:00",
+      "slot_reason": "test",
+      "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261227-hidden-world-e326a727/main.jpg",
+      "numbers": {
+        "views": 0,
+        "likes": 0,
+        "comments": 0
+      },
+      "missing": {
+        "impressions": "YouTube needs one more permission from the owner for this (YouTube Analytics reports)",
+        "ctr": "YouTube needs one more permission from the owner for this (YouTube Analytics reports)",
+        "avg_seconds": "YouTube gives this two to three days after posting",
+        "avg_percent": "YouTube gives this two to three days after posting",
+        "keep_3s": "YouTube gives this two to three days after posting",
+        "keep_30s": "YouTube gives this two to three days after posting",
+        "watch_minutes": "YouTube gives this two to three days after posting",
+        "shares": "YouTube gives this two to three days after posting",
+        "subs_gained": "YouTube gives this two to three days after posting",
+        "subs_lost": "YouTube gives this two to three days after posting"
+      },
+      "diagnosis": {
+        "code": "too_young",
+        "text": "Less than two days old: too early to judge.",
+        "fix": "Wait. Numbers of the first two days change a lot."
+      }
+    },
+    {
       "key": "doc2-20261227-hidden-world-e326a727-short-01|facebook",
       "production_id": "doc2-20261227-hidden-world-e326a727-short-01",
       "platform": "facebook",
@@ -159,7 +194,7 @@
       "title": "There Is a Giant Lake Under This Ice",
       "url": "https://facebook.com/1492153816451013",
       "published_at": "2026-12-28T19:00:00+05:00",
-      "age_hours": 0.5,
+      "age_hours": 1.0,
       "duration_seconds": 38.92,
       "topic": "Hidden World & Geography",
       "part": null,
@@ -171,14 +206,15 @@
       "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261227-hidden-world-e326a727/short-01.jpg",
       "numbers": {
         "likes": 0,
-        "comments": 0
+        "comments": 0,
+        "views": 1,
+        "watch_minutes": 0.0,
+        "avg_seconds": 0.7,
+        "engagement": 0.0
       },
       "missing": {
-        "views": "The Facebook Page key may not read views yet (permission read_insights)",
-        "reach": "The Facebook Page key may not read views yet (permission read_insights)",
-        "watch_minutes": "The Facebook Page key may not read views yet (permission read_insights)",
-        "avg_seconds": "The Facebook Page key may not read views yet (permission read_insights)",
-        "shares": "The Facebook Page key may not read views yet (permission read_insights)"
+        "reach": "The platform did not give it",
+        "shares": "The platform did not give it"
       },
       "diagnosis": {
         "code": "too_young",
@@ -195,7 +231,7 @@
       "title": "Lake Vostok: The Lake Buried Under 4 km of Ice | Part 3/6",
       "url": "https://www.instagram.com/reel/DhfW0hTo41j/",
       "published_at": "2026-12-28T16:00:00+05:00",
-      "age_hours": 3.5,
+      "age_hours": 4.0,
       "duration_seconds": 36.83,
       "topic": "Hidden World & Geography",
       "part": 3,
@@ -230,7 +266,7 @@
       "title": "Lake Vostok: The Lake Buried Under 4 km of Ice | Part 2/6",
       "url": "https://www.tiktok.com/@bubutoonss/video/7724300429605080326",
       "published_at": "2026-12-28T15:30:40+05:00",
-      "age_hours": 4.0,
+      "age_hours": 4.5,
       "duration_seconds": 35.71,
       "topic": "Hidden World & Geography",
       "part": 2,
@@ -265,7 +301,7 @@
       "title": "Lake Vostok: The Lake Buried Under 4 km of Ice | Part 2/6",
       "url": "https://www.instagram.com/reel/DhfIwfUhtY3/",
       "published_at": "2026-12-28T14:00:00+05:00",
-      "age_hours": 5.5,
+      "age_hours": 6.0,
       "duration_seconds": 35.71,
       "topic": "Hidden World & Geography",
       "part": 2,
@@ -300,7 +336,7 @@
       "title": "Lake Vostok: The Lake Buried Under 4 km of Ice | Part 1/6",
       "url": "https://www.tiktok.com/@bubutoonss/video/7724262345173716245",
       "published_at": "2026-12-28T13:02:53+05:00",
-      "age_hours": 6.4,
+      "age_hours": 7.0,
       "duration_seconds": 37.21,
       "topic": "Hidden World & Geography",
       "part": 1,
@@ -335,7 +371,7 @@
       "title": "Lake Vostok: The Lake Buried Under 4 km of Ice",
       "url": "https://facebook.com/1514142423566903",
       "published_at": "2026-12-28T13:00:00+05:00",
-      "age_hours": 6.5,
+      "age_hours": 7.0,
       "duration_seconds": 223.92,
       "topic": "Hidden World & Geography",
       "part": null,
@@ -347,14 +383,15 @@
       "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261227-hidden-world-e326a727/main.jpg",
       "numbers": {
         "likes": 0,
-        "comments": 0
+        "comments": 0,
+        "views": 1,
+        "watch_minutes": 0.0,
+        "avg_seconds": 0.5,
+        "engagement": 0.0
       },
       "missing": {
-        "views": "The Facebook Page key may not read views yet (permission read_insights)",
-        "reach": "The Facebook Page key may not read views yet (permission read_insights)",
-        "watch_minutes": "The Facebook Page key may not read views yet (permission read_insights)",
-        "avg_seconds": "The Facebook Page key may not read views yet (permission read_insights)",
-        "shares": "The Facebook Page key may not read views yet (permission read_insights)"
+        "reach": "The platform did not give it",
+        "shares": "The platform did not give it"
       },
       "diagnosis": {
         "code": "too_young",
@@ -371,7 +408,7 @@
       "title": "Lake Vostok: The Lake Buried Under 4 km of Ice | Part 1/6",
       "url": "https://www.instagram.com/reel/Dhe68fIJvOD/",
       "published_at": "2026-12-28T12:00:00+05:00",
-      "age_hours": 7.5,
+      "age_hours": 8.0,
       "duration_seconds": 37.21,
       "topic": "Hidden World & Geography",
       "part": 1,
@@ -406,7 +443,7 @@
       "title": "Why the Whole World's Sky Turned Red",
       "url": "https://www.instagram.com/reel/DhdfuU0zXUA/",
       "published_at": "2026-12-27T22:45:00+05:00",
-      "age_hours": 20.7,
+      "age_hours": 21.3,
       "duration_seconds": 38.58,
       "topic": "Hidden World & Geography",
       "part": null,
@@ -441,7 +478,7 @@
       "title": "Why the Whole World's Sky Turned Red",
       "url": "https://www.tiktok.com/@bubutoonss/video/7724037850852789505",
       "published_at": "2026-12-27T22:31:44+05:00",
-      "age_hours": 20.9,
+      "age_hours": 21.5,
       "duration_seconds": 38.58,
       "topic": "Hidden World & Geography",
       "part": null,
@@ -476,7 +513,7 @@
       "title": "Why the Whole World's Sky Turned Red | Krakatoa #Shorts",
       "url": "https://www.youtube.com/watch?v=Ygw9B080h4M",
       "published_at": "2026-12-27T22:00:00+05:00",
-      "age_hours": 21.5,
+      "age_hours": 22.0,
       "duration_seconds": 38.58,
       "topic": "Hidden World & Geography",
       "part": null,
@@ -519,7 +556,7 @@
       "title": "The Sound Heard 4,800 km Away",
       "url": "https://www.instagram.com/reel/DhdVVc0tk9q/",
       "published_at": "2026-12-27T21:15:00+05:00",
-      "age_hours": 22.2,
+      "age_hours": 22.8,
       "duration_seconds": 37.17,
       "topic": "Hidden World & Geography",
       "part": null,
@@ -554,7 +591,7 @@
       "title": "The Sound Heard 4,800 km Away",
       "url": "https://www.tiktok.com/@bubutoonss/video/7724015466250833159",
       "published_at": "2026-12-27T21:04:52+05:00",
-      "age_hours": 22.4,
+      "age_hours": 23.0,
       "duration_seconds": 37.17,
       "topic": "Hidden World & Geography",
       "part": null,
@@ -589,7 +626,7 @@
       "title": "Why the Whole World's Sky Turned Red",
       "url": "https://facebook.com/4956907764537678",
       "published_at": "2026-12-27T21:00:00+05:00",
-      "age_hours": 22.5,
+      "age_hours": 23.0,
       "duration_seconds": 38.58,
       "topic": "Hidden World & Geography",
       "part": null,
@@ -601,14 +638,15 @@
       "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/short-02.jpg",
       "numbers": {
         "likes": 0,
-        "comments": 0
+        "comments": 0,
+        "views": 2,
+        "watch_minutes": 0.1,
+        "avg_seconds": 1.6,
+        "engagement": 0.0
       },
       "missing": {
-        "views": "The Facebook Page key may not read views yet (permission read_insights)",
-        "reach": "The Facebook Page key may not read views yet (permission read_insights)",
-        "watch_minutes": "The Facebook Page key may not read views yet (permission read_insights)",
-        "avg_seconds": "The Facebook Page key may not read views yet (permission read_insights)",
-        "shares": "The Facebook Page key may not read views yet (permission read_insights)"
+        "reach": "The platform did not give it",
+        "shares": "The platform did not give it"
       },
       "diagnosis": {
         "code": "too_young",
@@ -625,7 +663,7 @@
       "title": "The Sound Heard 4,800 km Away | Krakatoa #Shorts",
       "url": "https://www.youtube.com/watch?v=DSoapj2DU5w",
       "published_at": "2026-12-27T20:30:00+05:00",
-      "age_hours": 23.0,
+      "age_hours": 23.5,
       "duration_seconds": 37.17,
       "topic": "Hidden World & Geography",
       "part": null,
@@ -668,7 +706,7 @@
       "title": "Krakatoa: The Loudest Sound in History | Part 6/6",
       "url": "https://www.instagram.com/reel/DhdLCDXxiZe/",
       "published_at": "2026-12-27T19:45:00+05:00",
-      "age_hours": 23.7,
+      "age_hours": 24.3,
       "duration_seconds": 37.62,
       "topic": "Hidden World & Geography",
       "part": 6,
@@ -703,7 +741,7 @@
       "title": "Krakatoa: The Loudest Sound in History | Part 6/6",
       "url": "https://www.tiktok.com/@bubutoonss/video/7723991296288771336",
       "published_at": "2026-12-27T19:31:05+05:00",
-      "age_hours": 23.9,
+      "age_hours": 24.5,
       "duration_seconds": 37.62,
       "topic": "Hidden World & Geography",
       "part": 6,
@@ -738,7 +776,7 @@
       "title": "The Sound Heard 4,800 km Away",
       "url": "https://facebook.com/2264741314104819",
       "published_at": "2026-12-27T19:00:00+05:00",
-      "age_hours": 24.5,
+      "age_hours": 25.0,
       "duration_seconds": 37.17,
       "topic": "Hidden World & Geography",
       "part": null,
@@ -750,14 +788,15 @@
       "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/short-01.jpg",
       "numbers": {
         "likes": 0,
-        "comments": 0
+        "comments": 0,
+        "views": 3,
+        "watch_minutes": 0.1,
+        "avg_seconds": 2.8,
+        "engagement": 0.0
       },
       "missing": {
-        "views": "The Facebook Page key may not read views yet (permission read_insights)",
-        "reach": "The Facebook Page key may not read views yet (permission read_insights)",
-        "watch_minutes": "The Facebook Page key may not read views yet (permission read_insights)",
-        "avg_seconds": "The Facebook Page key may not read views yet (permission read_insights)",
-        "shares": "The Facebook Page key may not read views yet (permission read_insights)"
+        "reach": "The platform did not give it",
+        "shares": "The platform did not give it"
       },
       "diagnosis": {
         "code": "too_young",
@@ -774,7 +813,7 @@
       "title": "Krakatoa: The Loudest Sound in History | Part 5/6",
       "url": "https://www.instagram.com/reel/DhdAux4ugBL/",
       "published_at": "2026-12-27T18:15:00+05:00",
-      "age_hours": 25.2,
+      "age_hours": 25.8,
       "duration_seconds": 40.75,
       "topic": "Hidden World & Geography",
       "part": 5,
@@ -809,7 +848,7 @@
       "title": "Krakatoa: The Loudest Sound in History | Part 5/6",
       "url": "https://www.tiktok.com/@bubutoonss/video/7723968716966317330",
       "published_at": "2026-12-27T18:03:27+05:00",
-      "age_hours": 25.4,
+      "age_hours": 26.0,
       "duration_seconds": 40.75,
       "topic": "Hidden World & Geography",
       "part": 5,
@@ -844,7 +883,7 @@
       "title": "Krakatoa: The Loudest Sound in History",
       "url": "https://www.youtube.com/watch?v=_N7a6Svkri0",
       "published_at": "2026-12-27T18:00:00+05:00",
-      "age_hours": 25.5,
+      "age_hours": 26.0,
       "duration_seconds": 231.75,
       "topic": "Hidden World & Geography",
       "part": null,
@@ -887,7 +926,7 @@
       "title": "How the Stock Market Was Born",
       "url": "https://www.tiktok.com/@bubutoonss/video/7723956242913299732",
       "published_at": "2026-12-27T17:15:03+05:00",
-      "age_hours": 26.2,
+      "age_hours": 26.8,
       "duration_seconds": 34.58,
       "topic": "Business & Billionaires",
       "part": null,
@@ -922,7 +961,7 @@
       "title": "Krakatoa: The Loudest Sound in History | Part 4/6",
       "url": "https://www.instagram.com/reel/Dhc2bq0vHpY/",
       "published_at": "2026-12-27T16:45:00+05:00",
-      "age_hours": 26.7,
+      "age_hours": 27.3,
       "duration_seconds": 33.46,
       "topic": "Hidden World & Geography",
       "part": 4,
@@ -957,7 +996,7 @@
       "title": "Krakatoa: The Loudest Sound in History | Part 4/6",
       "url": "https://www.tiktok.com/@bubutoonss/video/7723944917852015893",
       "published_at": "2026-12-27T16:31:06+05:00",
-      "age_hours": 26.9,
+      "age_hours": 27.5,
       "duration_seconds": 33.46,
       "topic": "Hidden World & Geography",
       "part": 4,
@@ -992,7 +1031,7 @@
       "title": "Krakatoa: The Loudest Sound in History",
       "url": "https://facebook.com/1522143479860387",
       "published_at": "2026-12-27T15:34:33+05:00",
-      "age_hours": 27.9,
+      "age_hours": 28.5,
       "duration_seconds": 231.75,
       "topic": "Hidden World & Geography",
       "part": null,
@@ -1004,14 +1043,15 @@
       "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/main.jpg",
       "numbers": {
         "likes": 0,
-        "comments": 2
+        "comments": 2,
+        "views": 5,
+        "watch_minutes": 0.4,
+        "avg_seconds": 6.0,
+        "engagement": 40.0
       },
       "missing": {
-        "views": "The Facebook Page key may not read views yet (permission read_insights)",
-        "reach": "The Facebook Page key may not read views yet (permission read_insights)",
-        "watch_minutes": "The Facebook Page key may not read views yet (permission read_insights)",
-        "avg_seconds": "The Facebook Page key may not read views yet (permission read_insights)",
-        "shares": "The Facebook Page key may not read views yet (permission read_insights)"
+        "reach": "The platform did not give it",
+        "shares": "The platform did not give it"
       },
       "diagnosis": {
         "code": "too_young",
@@ -1028,7 +1068,7 @@
       "title": "Krakatoa: The Loudest Sound in History | Part 3/6",
       "url": "https://www.instagram.com/reel/DhcsIkQMzSM/",
       "published_at": "2026-12-27T15:15:00+05:00",
-      "age_hours": 28.2,
+      "age_hours": 28.8,
       "duration_seconds": 39.92,
       "topic": "Hidden World & Geography",
       "part": 3,
@@ -1063,7 +1103,7 @@
       "title": "Krakatoa: The Loudest Sound in History | Part 3/6",
       "url": "https://www.tiktok.com/@bubutoonss/video/7723922084849650945",
       "published_at": "2026-12-27T15:02:30+05:00",
-      "age_hours": 28.4,
+      "age_hours": 29.0,
       "duration_seconds": 39.92,
       "topic": "Hidden World & Geography",
       "part": 3,
@@ -1098,7 +1138,7 @@
       "title": "Krakatoa: The Loudest Sound in History | Part 2/6",
       "url": "https://www.instagram.com/reel/Dhch7I1hWxp/",
       "published_at": "2026-12-27T13:45:00+05:00",
-      "age_hours": 29.7,
+      "age_hours": 30.3,
       "duration_seconds": 38.46,
       "topic": "Hidden World & Geography",
       "part": 2,
@@ -1133,7 +1173,7 @@
       "title": "Krakatoa: The Loudest Sound in History | Part 2/6",
       "url": "https://www.tiktok.com/@bubutoonss/video/7723898278156225812",
       "published_at": "2026-12-27T13:30:07+05:00",
-      "age_hours": 30.0,
+      "age_hours": 30.5,
       "duration_seconds": 38.46,
       "topic": "Hidden World & Geography",
       "part": 2,
@@ -1168,7 +1208,7 @@
       "title": "Krakatoa: The Loudest Sound in History | Part 1/6",
       "url": "https://www.instagram.com/reel/DhcXiaXCgI7/",
       "published_at": "2026-12-27T12:15:00+05:00",
-      "age_hours": 31.2,
+      "age_hours": 31.8,
       "duration_seconds": 41.54,
       "topic": "Hidden World & Geography",
       "part": 1,
@@ -1203,7 +1243,7 @@
       "title": "Krakatoa: The Loudest Sound in History | Part 1/6",
       "url": "https://www.tiktok.com/@bubutoonss/video/7723875338643639570",
       "published_at": "2026-12-27T12:01:06+05:00",
-      "age_hours": 31.4,
+      "age_hours": 32.0,
       "duration_seconds": 41.54,
       "topic": "Hidden World & Geography",
       "part": 1,
@@ -1238,7 +1278,7 @@
       "title": "The Company That Could Declare War",
       "url": "https://www.tiktok.com/@bubutoonss/video/7723860761847549205",
       "published_at": "2026-12-27T11:04:32+05:00",
-      "age_hours": 32.4,
+      "age_hours": 33.0,
       "duration_seconds": 34.17,
       "topic": "Business & Billionaires",
       "part": null,
@@ -1273,7 +1313,7 @@
       "title": "How the Stock Market Was Born",
       "url": "https://www.instagram.com/reel/Dha61oEhwyD/",
       "published_at": "2026-12-26T22:45:00+05:00",
-      "age_hours": 44.7,
+      "age_hours": 45.3,
       "duration_seconds": 34.58,
       "topic": "Business & Billionaires",
       "part": null,
@@ -1308,7 +1348,7 @@
       "title": "How the Stock Market Was Born | Dutch East India Company #Shorts",
       "url": "https://www.youtube.com/watch?v=KaB3vkrvOgg",
       "published_at": "2026-12-26T22:00:00+05:00",
-      "age_hours": 45.5,
+      "age_hours": 46.0,
       "duration_seconds": 34.58,
       "topic": "Business & Billionaires",
       "part": null,
@@ -1351,7 +1391,7 @@
       "title": "The Company That Could Declare War",
       "url": "https://www.instagram.com/reel/DhawkeNRgJ_/",
       "published_at": "2026-12-26T21:15:00+05:00",
-      "age_hours": 46.2,
+      "age_hours": 46.8,
       "duration_seconds": 34.17,
       "topic": "Business & Billionaires",
       "part": null,
@@ -1386,7 +1426,7 @@
       "title": "The Company With Its Own Army",
       "url": "https://facebook.com/1877623330053724",
       "published_at": "2026-12-26T21:00:00+05:00",
-      "age_hours": 46.5,
+      "age_hours": 47.0,
       "duration_seconds": 191.04,
       "topic": "Business & Billionaires",
       "part": null,
@@ -1398,14 +1438,15 @@
       "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261225-business-bil-65565d7f/main.jpg",
       "numbers": {
         "likes": 0,
-        "comments": 0
+        "comments": 0,
+        "views": 5,
+        "watch_minutes": 0.2,
+        "avg_seconds": 2.6,
+        "engagement": 0.0
       },
       "missing": {
-        "views": "The Facebook Page key may not read views yet (permission read_insights)",
-        "reach": "The Facebook Page key may not read views yet (permission read_insights)",
-        "watch_minutes": "The Facebook Page key may not read views yet (permission read_insights)",
-        "avg_seconds": "The Facebook Page key may not read views yet (permission read_insights)",
-        "shares": "The Facebook Page key may not read views yet (permission read_insights)"
+        "reach": "The platform did not give it",
+        "shares": "The platform did not give it"
       },
       "diagnosis": {
         "code": "too_young",
@@ -1422,7 +1463,7 @@
       "title": "The Company That Could Declare War | Dutch East India Company #Shorts",
       "url": "https://www.youtube.com/watch?v=VIfhg12y6uI",
       "published_at": "2026-12-26T20:30:00+05:00",
-      "age_hours": 47.0,
+      "age_hours": 47.5,
       "duration_seconds": 34.17,
       "topic": "Business & Billionaires",
       "part": null,
@@ -1465,7 +1506,7 @@
       "title": "VOC: The Company With Its Own Army | Part 6/6",
       "url": "https://www.instagram.com/reel/DhamPa_yd9V/",
       "published_at": "2026-12-26T19:45:00+05:00",
-      "age_hours": 47.7,
+      "age_hours": 48.3,
       "duration_seconds": 31.96,
       "topic": "Business & Billionaires",
       "part": 6,
@@ -1486,9 +1527,9 @@
         "avg_seconds": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio"
       },
       "diagnosis": {
-        "code": "too_young",
-        "text": "Less than two days old: too early to judge.",
-        "fix": "Wait. Numbers of the first two days change a lot."
+        "code": "no_numbers",
+        "text": "The platform gives no views for this video.",
+        "fix": "Connect the account's statistics once."
       }
     },
     {
@@ -1500,7 +1541,7 @@
       "title": "VOC: The Company With Its Own Army | Part 6/6",
       "url": "https://www.tiktok.com/@bubutoonss/video/7723620214440611080",
       "published_at": "2026-12-26T19:31:05+05:00",
-      "age_hours": 47.9,
+      "age_hours": 48.5,
       "duration_seconds": 31.96,
       "topic": "Business & Billionaires",
       "part": 6,
@@ -1521,9 +1562,9 @@
         "avg_seconds": "Not on TikTok's public pages"
       },
       "diagnosis": {
-        "code": "too_young",
-        "text": "Less than two days old: too early to judge.",
-        "fix": "Wait. Numbers of the first two days change a lot."
+        "code": "fine",
+        "text": "No weak point stands out.",
+        "fix": "Do more like this."
       }
     },
     {
@@ -1535,7 +1576,7 @@
       "title": "The Company With Its Own Army | Dutch East India Company Urdu Hindi Documentary",
       "url": "https://www.youtube.com/watch?v=sVqzNPgOsdU",
       "published_at": "2026-12-26T19:02:57+05:00",
-      "age_hours": 48.4,
+      "age_hours": 49.0,
       "duration_seconds": 191.04,
       "topic": "Business & Billionaires",
       "part": null,
@@ -1578,7 +1619,7 @@
       "title": "How the Stock Market Was Born",
       "url": "https://facebook.com/4847162758848238",
       "published_at": "2026-12-26T19:00:00+05:00",
-      "age_hours": 48.5,
+      "age_hours": 49.0,
       "duration_seconds": 34.58,
       "topic": "Business & Billionaires",
       "part": null,
@@ -1590,19 +1631,20 @@
       "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261225-business-bil-65565d7f/short-02.jpg",
       "numbers": {
         "likes": 0,
-        "comments": 0
+        "comments": 0,
+        "views": 4,
+        "watch_minutes": 0.1,
+        "avg_seconds": 0.8,
+        "engagement": 0.0
       },
       "missing": {
-        "views": "The Facebook Page key may not read views yet (permission read_insights)",
-        "reach": "The Facebook Page key may not read views yet (permission read_insights)",
-        "watch_minutes": "The Facebook Page key may not read views yet (permission read_insights)",
-        "avg_seconds": "The Facebook Page key may not read views yet (permission read_insights)",
-        "shares": "The Facebook Page key may not read views yet (permission read_insights)"
+        "reach": "The platform did not give it",
+        "shares": "The platform did not give it"
       },
       "diagnosis": {
-        "code": "no_numbers",
-        "text": "The platform gives no views for this video.",
-        "fix": "Connect the account's statistics once."
+        "code": "not_shown",
+        "text": "Only 4 views: the platform hardly showed it, so the film itself is not judged yet.",
+        "fix": "Reach comes first: subject, first second, posting time and the account itself."
       }
     },
     {
@@ -1614,7 +1656,7 @@
       "title": "VOC: The Company With Its Own Army | Part 5/6",
       "url": "https://www.instagram.com/reel/Dhab-8quRhk/",
       "published_at": "2026-12-26T18:15:00+05:00",
-      "age_hours": 49.2,
+      "age_hours": 49.8,
       "duration_seconds": 29.25,
       "topic": "Business & Billionaires",
       "part": 5,
@@ -1649,7 +1691,7 @@
       "title": "VOC: The Company With Its Own Army | Part 5/6",
       "url": "https://www.tiktok.com/@bubutoonss/video/7723597661747694849",
       "published_at": "2026-12-26T18:03:34+05:00",
-      "age_hours": 49.4,
+      "age_hours": 50.0,
       "duration_seconds": 29.25,
       "topic": "Business & Billionaires",
       "part": 5,
@@ -1684,7 +1726,7 @@
       "title": "VOC: The Company With Its Own Army | Part 4/6",
       "url": "https://www.instagram.com/reel/DhaRotCv_HD/",
       "published_at": "2026-12-26T16:45:00+05:00",
-      "age_hours": 50.7,
+      "age_hours": 51.3,
       "duration_seconds": 31.29,
       "topic": "Business & Billionaires",
       "part": 4,
@@ -1719,7 +1761,7 @@
       "title": "VOC: The Company With Its Own Army | Part 4/6",
       "url": "https://www.tiktok.com/@bubutoonss/video/7723573735877315858",
       "published_at": "2026-12-26T16:30:44+05:00",
-      "age_hours": 51.0,
+      "age_hours": 51.5,
       "duration_seconds": 31.29,
       "topic": "Business & Billionaires",
       "part": 4,
@@ -1754,7 +1796,7 @@
       "title": "VOC: The Company With Its Own Army | Part 3/6",
       "url": "https://www.instagram.com/reel/DhaHVsLRml8/",
       "published_at": "2026-12-26T15:15:00+05:00",
-      "age_hours": 52.2,
+      "age_hours": 52.8,
       "duration_seconds": 31.62,
       "topic": "Business & Billionaires",
       "part": 3,
@@ -1789,7 +1831,7 @@
       "title": "VOC: The Company With Its Own Army | Part 3/6",
       "url": "https://www.tiktok.com/@bubutoonss/video/7723550955332996373",
       "published_at": "2026-12-26T15:02:20+05:00",
-      "age_hours": 52.4,
+      "age_hours": 53.0,
       "duration_seconds": 31.62,
       "topic": "Business & Billionaires",
       "part": 3,
@@ -1824,7 +1866,7 @@
       "title": "VOC: The Company With Its Own Army | Part 2/6",
       "url": "https://www.instagram.com/reel/DhZ9IqJCA-y/",
       "published_at": "2026-12-26T13:45:00+05:00",
-      "age_hours": 53.7,
+      "age_hours": 54.3,
       "duration_seconds": 33.71,
       "topic": "Business & Billionaires",
       "part": 2,
@@ -1859,7 +1901,7 @@
       "title": "VOC: The Company With Its Own Army | Part 2/6",
       "url": "https://www.tiktok.com/@bubutoonss/video/7723527272304512277",
       "published_at": "2026-12-26T13:30:26+05:00",
-      "age_hours": 54.0,
+      "age_hours": 54.5,
       "duration_seconds": 33.71,
       "topic": "Business & Billionaires",
       "part": 2,
@@ -1894,7 +1936,7 @@
       "title": "The Company That Could Declare War",
       "url": "https://facebook.com/1159878953313328",
       "published_at": "2026-12-26T13:00:00+05:00",
-      "age_hours": 54.5,
+      "age_hours": 55.0,
       "duration_seconds": 34.17,
       "topic": "Business & Billionaires",
       "part": null,
@@ -1906,19 +1948,20 @@
       "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261225-business-bil-65565d7f/short-01.jpg",
       "numbers": {
         "likes": 0,
-        "comments": 0
+        "comments": 0,
+        "views": 4,
+        "watch_minutes": 0.1,
+        "avg_seconds": 0.8,
+        "engagement": 0.0
       },
       "missing": {
-        "views": "The Facebook Page key may not read views yet (permission read_insights)",
-        "reach": "The Facebook Page key may not read views yet (permission read_insights)",
-        "watch_minutes": "The Facebook Page key may not read views yet (permission read_insights)",
-        "avg_seconds": "The Facebook Page key may not read views yet (permission read_insights)",
-        "shares": "The Facebook Page key may not read views yet (permission read_insights)"
+        "reach": "The platform did not give it",
+        "shares": "The platform did not give it"
       },
       "diagnosis": {
-        "code": "no_numbers",
-        "text": "The platform gives no views for this video.",
-        "fix": "Connect the account's statistics once."
+        "code": "not_shown",
+        "text": "Only 4 views: the platform hardly showed it, so the film itself is not judged yet.",
+        "fix": "Reach comes first: subject, first second, posting time and the account itself."
       }
     },
     {
@@ -1930,7 +1973,7 @@
       "title": "VOC: The Company With Its Own Army | Part 1/6",
       "url": "https://www.instagram.com/reel/DhZywzOhAl2/",
       "published_at": "2026-12-26T12:15:00+05:00",
-      "age_hours": 55.2,
+      "age_hours": 55.8,
       "duration_seconds": 33.21,
       "topic": "Business & Billionaires",
       "part": 1,
@@ -1965,7 +2008,7 @@
       "title": "VOC: The Company With Its Own Army | Part 1/6",
       "url": "https://www.tiktok.com/@bubutoonss/video/7723504379327761684",
       "published_at": "2026-12-26T12:01:35+05:00",
-      "age_hours": 55.4,
+      "age_hours": 56.0,
       "duration_seconds": 33.21,
       "topic": "Business & Billionaires",
       "part": 1,
@@ -2005,8 +2048,8 @@
       "tiktok": [
         {
           "name": "number",
-          "videos": 1,
-          "views": 227,
+          "videos": 2,
+          "views": 220.0,
           "enough": false
         },
         {
@@ -2017,7 +2060,14 @@
         }
       ],
       "instagram": [],
-      "facebook": []
+      "facebook": [
+        {
+          "name": "scene",
+          "videos": 2,
+          "views": 4.0,
+          "enough": false
+        }
+      ]
     },
     "topics": {
       "youtube": [
@@ -2031,13 +2081,20 @@
       "tiktok": [
         {
           "name": "Business & Billionaires",
-          "videos": 5,
-          "views": 41,
+          "videos": 6,
+          "views": 76.0,
           "enough": true
         }
       ],
       "instagram": [],
-      "facebook": []
+      "facebook": [
+        {
+          "name": "Business & Billionaires",
+          "videos": 2,
+          "views": 4.0,
+          "enough": false
+        }
+      ]
     },
     "times": {
       "youtube": [
@@ -2053,6 +2110,12 @@
           "name": "16:30",
           "videos": 1,
           "views": 227,
+          "enough": false
+        },
+        {
+          "name": "19:31",
+          "videos": 1,
+          "views": 213,
           "enough": false
         },
         {
@@ -2081,7 +2144,20 @@
         }
       ],
       "instagram": [],
-      "facebook": []
+      "facebook": [
+        {
+          "name": "13:00",
+          "videos": 1,
+          "views": 4,
+          "enough": false
+        },
+        {
+          "name": "19:00",
+          "videos": 1,
+          "views": 4,
+          "enough": false
+        }
+      ]
     },
     "kinds": {
       "youtube": [
@@ -2095,13 +2171,20 @@
       "tiktok": [
         {
           "name": "clip",
-          "videos": 5,
-          "views": 41,
+          "videos": 6,
+          "views": 76.0,
           "enough": true
         }
       ],
       "instagram": [],
-      "facebook": []
+      "facebook": [
+        {
+          "name": "short",
+          "videos": 2,
+          "views": 4.0,
+          "enough": false
+        }
+      ]
     },
     "titles": {
       "youtube": [
