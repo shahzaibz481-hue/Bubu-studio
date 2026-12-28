@@ -1,6 +1,7 @@
 """What was added for reach: Roman Urdu hooks, titles in Hindi and Urdu, topics near home, and the layout that waits for the owner."""
 import json
 import tempfile
+import types
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -33,7 +34,7 @@ class Reach(unittest.TestCase):
     def test_titles_in_other_languages_are_added_once_and_nothing_else_changes(self):
         sent, saved = [], []; yt = mock.MagicMock(); yt.videos().list().execute.return_value = {"items": [{"id": "abcdefghijk", "snippet": {"description": f"A\n{HI}", "defaultLanguage": "en"}, "localizations": {"en": {"title": "T"}}}]}
         yt.videos().update.side_effect = lambda **q: sent.append(q) or mock.MagicMock(); row = {"key": "k", "platform": "youtube", "status": "published", "finished": True, "url": "https://youtu.be/abcdefghijk", "production_id": "p", "title": "T"}
-        with mock.patch.dict("os.environ", {"YT_REFRESH_TOKEN": "x"}), mock.patch("bot.publish._yt", return_value=yt): publisher.localise([row, {**row, "localized": True, "key": "done", "url": "https://youtu.be/zzzzzzzzzzz"}], {"p": {"title": "T"}}, saved.append)
+        with mock.patch.dict("os.environ", {"YT_REFRESH_TOKEN": "x"}), mock.patch.dict("sys.modules", {"bot": types.SimpleNamespace(publish=types.SimpleNamespace(_yt=lambda: yt))}): publisher.localise([row, {**row, "localized": True, "key": "done", "url": "https://youtu.be/zzzzzzzzzzz"}], {"p": {"title": "T"}}, saved.append)
         self.assertEqual((saved, len(sent), sent[0]["part"], set(sent[0]["body"]["localizations"])), (["k"], 1, "localizations", {"en", "hi"}))
 
     def test_topics_near_home_count_more_only_when_the_numbers_say_so(self):
