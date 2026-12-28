@@ -2732,7 +2732,7 @@
     "platform": "youtube",
     "mode": "main",
     "route": "vidiq",
-    "status": "scheduled",
+    "status": "published",
     "publish_at": "2026-12-28T20:00:00+05:00",
     "tries": 0,
     "url": "https://www.youtube.com/watch?v=Iwa3b7HIT0A",
@@ -2764,7 +2764,7 @@
     "approved_at": "2026-12-28T04:34:57.742581+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-28T04:35:28.001228+00:00",
-    "updated_at": "2026-12-28T12:23:32.906256+00:00",
+    "updated_at": "2026-12-28T15:05:07.472161+00:00",
     "slot_reason": "test",
     "history": [
       {
@@ -2787,12 +2787,17 @@
       },
       {
         "at": "2026-12-28T12:23:32.906267+00:00"
+      },
+      {
+        "at": "2026-12-28T15:05:07.472176+00:00",
+        "status": "published"
       }
     ],
     "post_id": "6ec7e7f2-5be8-4cb5-83cf-4ada9c10d7b5",
     "audience_checked": true,
     "finished": true,
-    "localized": true
+    "localized": true,
+    "seen_public": true
   },
   {
     "key": "doc2-20261227-hidden-world-e326a727|facebook",
