@@ -1,0 +1,708 @@
+{
+ "sources": [
+  {
+   "id": "unesco",
+   "title": "UNESCO World Heritage: Angkor",
+   "url": "https://whc.unesco.org/en/list/668/"
+  },
+  {
+   "id": "wiki",
+   "title": "Wikipedia: Angkor Wat",
+   "url": "https://en.wikipedia.org/wiki/Angkor_Wat"
+  }
+ ],
+ "facts": [
+  {
+   "claim": "Angkor Wat is the largest religious complex in the world, about 1.6 square km",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "It was built in the first half of the 12th century under King Suryavarman II",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "The moat is 190 m wide and more than 5 km around",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "The central tower rises 65 m above the ground",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "The stone came from Mount Kulen, probably along a canal of about 35 km",
+   "sources": [
+    "wiki"
+   ],
+   "status": "estimate"
+  },
+  {
+   "claim": "Enemies sacked Angkor in 1178 and the city fell in 1431",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "The Portuguese friar Antonio da Madalena saw it in 1586, Henri Mouhot in 1860",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "In 2015 researchers reported traces of roads, ponds and homes around the temple",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "The Angkor site covers about 400 square km and joined the World Heritage List in 1992",
+   "sources": [
+    "unesco"
+   ],
+   "status": "established"
+  }
+ ],
+ "chapters": [
+  {
+   "key": "hook",
+   "sources": [
+    "wiki",
+    "unesco"
+   ],
+   "lines": [
+    {
+     "ur": "جنگل کے بیچ میں پتھر کے پہاڑ کھڑے ہیں، اور یہ پہاڑ انسانوں نے بنائے ہیں!",
+     "en": "Mountains of stone stand in the middle of the jungle, and people built them!",
+     "hi": "जंगल के बीच में पत्थर के पहाड़ खड़े हैं, और ये पहाड़ इंसानों ने बनाए हैं!"
+    },
+    {
+     "ur": "درختوں کی جڑیں دیواروں کو پکڑے ہوئے ہیں۔ چاروں طرف خاموشی ہے۔",
+     "en": "Tree roots grip the walls. All around it is silent.",
+     "hi": "दरख़्तों की जड़ें दीवारों को पकड़े हुए हैं। चारों तरफ़ ख़ामोशी है।"
+    },
+    {
+     "ur": "لیکن کبھی یہاں ایک پورا شہر تھا، ایک بہت بڑی empire کا دل۔",
+     "en": "But once there was a whole city here, the heart of a great empire.",
+     "hi": "लेकिन कभी यहाँ एक पूरा शहर था, एक बहुत बड़ी एम्पायर का दिल।"
+    },
+    {
+     "ur": "وہ سب لوگ کہاں گئے؟",
+     "en": "Where did all those people go?",
+     "hi": "वो सब लोग कहाँ गए?"
+    },
+    {
+     "ur": "اور انہوں نے مشینوں کے بغیر یہ سب بنایا کیسے؟",
+     "en": "And how did they build all this without machines?",
+     "hi": "और उन्होंने मशीनों के बग़ैर ये सब बनाया कैसे?"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "jungle_temple",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "jungle_temple",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "mountains",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ],
+   "title_en": "Towers Above the Trees"
+  },
+  {
+   "key": "king",
+   "sources": [
+    "wiki",
+    "unesco"
+   ],
+   "lines": [
+    {
+     "ur": "یہ ہے Angkor Wat، آج کے Cambodia میں۔",
+     "en": "This is Angkor Wat, in today's Cambodia.",
+     "hi": "ये है अंगकोर वाट, आज के कंबोडिया में।"
+    },
+    {
+     "ur": "اسے کس نے بنوایا؟",
+     "en": "Who had it built?",
+     "hi": "इसे किसने बनवाया?"
+    },
+    {
+     "ur": "Khmer بادشاہ Suryavarman نے، آج سے تقریباً نو سو سال پہلے۔",
+     "en": "The Khmer king Suryavarman the Second, about nine hundred years ago.",
+     "hi": "ख्मेर बादशाह सूर्यवर्मन ने, आज से तक़रीबन नौ सौ साल पहले।"
+    },
+    {
+     "ur": "یہ عبادت گاہ ایسے بنی جیسے پوری دنیا کا نقشہ ہو۔ بیچ میں پہاڑ، چاروں طرف سمندر۔",
+     "en": "The temple is laid out like a picture of the whole world as they saw it, a mountain in the middle and an ocean around it.",
+     "hi": "ये इबादतगाह ऐसे बनी जैसे पूरी दुनिया का नक़्शा हो। बीच में पहाड़, चारों तरफ़ समंदर।"
+    },
+    {
+     "ur": "پہاڑ کی جگہ پانچ مینار بنے، اور سمندر کی جگہ پانی سے بھری ایک بہت چوڑی خندق۔",
+     "en": "Five towers became the mountain, and a very wide moat became the ocean.",
+     "hi": "पहाड़ की जगह पाँच मीनार बने, और समंदर की जगह पानी से भरी एक बहुत चौड़ी ख़ंदक़।"
+    },
+    {
+     "ur": "یہ آج بھی دنیا کی سب سے بڑی عبادت گاہ ہے۔",
+     "en": "It is still the largest religious complex in the world.",
+     "hi": "ये आज भी दुनिया की सबसे बड़ी इबादतगाह है।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "map3d",
+     "cam": 0,
+     "weight": 1.3,
+     "params": {
+      "center": [
+       13.5,
+       104
+      ],
+      "span": 22,
+      "highlight": [
+       "Cambodia"
+      ],
+      "markers": [
+       {
+        "label": "Angkor",
+        "lat": 13.41,
+        "lon": 103.87,
+        "main": true
+       }
+      ]
+     }
+    },
+    {
+     "scene": "jungle_temple",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "timeline",
+     "cam": 0,
+     "weight": 1.2,
+     "params": {
+      "events": [
+       {
+        "when": "1122",
+        "label": "Building starts"
+       },
+       {
+        "when": "1431",
+        "label": "The city falls"
+       },
+       {
+        "when": "1860",
+        "label": "Mouhot arrives"
+       },
+       {
+        "when": "1992",
+        "label": "World Heritage"
+       }
+      ]
+     }
+    }
+   ],
+   "title_en": "A King With a Huge Plan"
+  },
+  {
+   "key": "stones",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "اب ذرا آس پاس دیکھیں۔ یہ پتھر یہاں کا نہیں ہے۔",
+     "en": "Now look around. The stone was not cut here.",
+     "hi": "अब ज़रा आस पास देखें। ये पत्थर यहाँ का नहीं है।"
+    },
+    {
+     "ur": "تو اتنا پتھر آیا کہاں سے؟",
+     "en": "So where did all this stone come from?",
+     "hi": "तो इतना पत्थर आया कहाँ से?"
+    },
+    {
+     "ur": "Mount Kulen نام کے ایک پہاڑ سے، جو یہاں سے کئی میل دور ہے۔",
+     "en": "From a mountain called Mount Kulen, many miles away.",
+     "hi": "माउंट कुलेन नाम के एक पहाड़ से, जो यहाँ से कई मील दूर है।"
+    },
+    {
+     "ur": "experts پہلے سمجھتے تھے کہ پتھر نوے کلومیٹر کے لمبے راستے سے آیا۔",
+     "en": "Experts once thought it came by a long route of ninety kilometres.",
+     "hi": "एक्सपर्ट्स पहले समझते थे कि पत्थर नव्वे किलोमीटर के लंबे रास्ते से आया।"
+    },
+    {
+     "ur": "پھر satellite کی تصویروں میں ایک پرانی نہر نظر آئی، صرف پینتیس کلومیٹر لمبی۔",
+     "en": "Then satellite pictures showed an old canal, only thirty-five kilometres long.",
+     "hi": "फिर सैटेलाइट की तस्वीरों में एक पुरानी नहर नज़र आई, सिर्फ़ पैंतीस किलोमीटर लंबी।"
+    },
+    {
+     "ur": "شاید پتھر اسی پانی پر تیرتے ہوئے یہاں پہنچے، ایک کے بعد ایک۔",
+     "en": "Perhaps the blocks came floating along that water, one after another.",
+     "hi": "शायद पत्थर इसी पानी पर तैरते हुए यहाँ पहुँचे, एक के बाद एक।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "jungle_temple",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "mountains",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "jungle_temple",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {}
+    }
+   ],
+   "title_en": "Where Did the Stone Come From?"
+  },
+  {
+   "key": "water",
+   "sources": [
+    "wiki",
+    "unesco"
+   ],
+   "lines": [
+    {
+     "ur": "اور پانی صرف پتھر لانے کے لیے نہیں تھا۔",
+     "en": "And the water was not only for moving stone.",
+     "hi": "और पानी सिर्फ़ पत्थर लाने के लिए नहीं था।"
+    },
+    {
+     "ur": "یہ خندق ایک سو نوے میٹر چوڑی ہے۔ اس کے گرد چلیں تو پانچ کلومیٹر سے زیادہ چلنا پڑے گا۔",
+     "en": "This moat is a hundred and ninety metres wide. Walking around it means more than five kilometres.",
+     "hi": "ये ख़ंदक़ एक सौ नव्वे मीटर चौड़ी है। इसके गिर्द चलें तो पाँच किलोमीटर से ज़्यादा चलना पड़ेगा।"
+    },
+    {
+     "ur": "اتنا پانی کیوں؟",
+     "en": "Why so much water?",
+     "hi": "इतना पानी क्यों?"
+    },
+    {
+     "ur": "یہاں کچھ مہینے بہت بارش ہوتی ہے، اور پھر مہینوں سوکھا۔ خندق پانی بچا کر رکھتی تھی۔",
+     "en": "Here months of heavy rain are followed by dry months. The moat helped to store the water.",
+     "hi": "यहाँ कुछ महीने बहुत बारिश होती है, और फिर महीनों सूखा। ख़ंदक़ पानी बचा कर रखती थी।"
+    },
+    {
+     "ur": "پورے Angkor میں نہریں تھیں، بند تھے، اور بہت بڑے تالاب۔",
+     "en": "All over Angkor there were canals, dykes and huge reservoirs.",
+     "hi": "पूरे अंगकोर में नहरें थीं, बंद थे, और बहुत बड़े तालाब।"
+    },
+    {
+     "ur": "یہ شہر پتھر پر نہیں، پانی پر چلتا تھا۔",
+     "en": "This city did not run on stone. It ran on water.",
+     "hi": "ये शहर पत्थर पर नहीं, पानी पर चलता था।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "jungle_temple",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "bars",
+     "cam": 0,
+     "weight": 1.1,
+     "params": {
+      "title": "Angkor Wat",
+      "values": [
+       65,
+       190
+      ],
+      "labels": [
+       "Tower height",
+       "Moat width"
+      ],
+      "unit": "m"
+     }
+    },
+    {
+     "scene": "jungle_temple",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {}
+    }
+   ],
+   "title_en": "A City Built on Water"
+  },
+  {
+   "key": "fall",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "لیکن اتنی بڑی empire کو بھی دشمن مل گئے۔",
+     "en": "But even so great an empire had enemies.",
+     "hi": "लेकिन इतनी बड़ी एम्पायर को भी दुश्मन मिल गए।"
+    },
+    {
+     "ur": "گیارہ سو اٹھہتر میں Cham لوگوں نے شہر کو لوٹ لیا۔",
+     "en": "In 1178 the Cham people sacked the city.",
+     "hi": "ग्यारह सौ अठहत्तर में चाम लोगों ने शहर को लूट लिया।"
+    },
+    {
+     "ur": "کیا یہ انجام تھا؟",
+     "en": "Was that the end?",
+     "hi": "क्या ये अंजाम था?"
+    },
+    {
+     "ur": "نہیں۔ ایک نئے بادشاہ نے سب کچھ پھر سے کھڑا کیا۔",
+     "en": "No. A new king built it all up again.",
+     "hi": "नहीं। एक नए बादशाह ने सब कुछ फिर से खड़ा किया।"
+    },
+    {
+     "ur": "پھر چودہ سو اکتیس میں ایک اور حملہ ہوا، اور اس بار شہر ہاتھ سے نکل گیا۔",
+     "en": "Then, in 1431, came another attack, and this time the city was lost.",
+     "hi": "फिर चौदह सौ इकतीस में एक और हमला हुआ, और इस बार शहर हाथ से निकल गया।"
+    },
+    {
+     "ur": "لوگ جاتے گئے، گھر خالی ہوتے گئے، اور جنگل آہستہ آہستہ اندر آنے لگا۔",
+     "en": "The city emptied, and slowly the jungle moved in.",
+     "hi": "लोग जाते गए, घर ख़ाली होते गए, और जंगल आहिस्ता आहिस्ता अंदर आने लगा।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "jungle_temple",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "jungle_temple",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "night_village",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ],
+   "title_en": "Why the City Went Quiet"
+  },
+  {
+   "key": "found",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "پندرہ سو چھیاسی میں Portugal کا ایک مسافر یہاں پہنچا، اور حیران رہ گیا۔",
+     "en": "In 1586 a friar from Portugal came here and was amazed.",
+     "hi": "पंद्रह सौ छियासी में पुर्तगाल का एक मुसाफ़िर यहाँ पहुँचा, और हैरान रह गया।"
+    },
+    {
+     "ur": "اس نے کہا، قلم سے اس کا بیان نہیں ہو سکتا۔",
+     "en": "He said it could not be described with a pen.",
+     "hi": "उसने कहा, क़लम से इसका बयान नहीं हो सकता।"
+    },
+    {
+     "ur": "پھر اٹھارہ سو ساٹھ میں Henri Mouhot آیا، اور اس کی کتاب نے پوری دنیا کو یہ جگہ دکھا دی۔",
+     "en": "Then in 1860 came Henri Mouhot, and his book showed this place to the world.",
+     "hi": "फिर अठारह सौ साठ में हेनरी मूओ आया, और उसकी किताब ने पूरी दुनिया को ये जगह दिखा दी।"
+    },
+    {
+     "ur": "تو کیا انہوں نے اسے ڈھونڈا تھا؟",
+     "en": "So did they discover it?",
+     "hi": "तो क्या उन्होंने इसे ढूँढा था?"
+    },
+    {
+     "ur": "سچ یہ ہے کہ یہ کبھی پوری طرح کھویا ہی نہیں تھا۔",
+     "en": "The truth is that it was never completely lost.",
+     "hi": "सच ये है कि ये कभी पूरी तरह खोया ही नहीं था।"
+    },
+    {
+     "ur": "یہاں کے لوگ اسے جانتے تھے، اور یہاں عبادت چلتی رہی۔ کھویا ہوا یہ صرف باہر والوں کے لیے تھا۔",
+     "en": "The local people knew it, and worship went on here. It was lost only to outsiders.",
+     "hi": "यहाँ के लोग इसे जानते थे, और यहाँ इबादत चलती रही। खोया हुआ ये सिर्फ़ बाहर वालों के लिए था।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "jungle_temple",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "archive",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "jungle_temple",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ],
+   "title_en": "Lost, But Not Forgotten"
+  },
+  {
+   "key": "hidden",
+   "sources": [
+    "wiki",
+    "unesco"
+   ],
+   "lines": [
+    {
+     "ur": "لیکن ایک سوال رہ گیا تھا۔ عام لوگوں کے گھر کہاں تھے؟",
+     "en": "But one question was left. Where were the homes of ordinary people?",
+     "hi": "लेकिन एक सवाल रह गया था। आम लोगों के घर कहाँ थे?"
+    },
+    {
+     "ur": "دو ہزار پندرہ میں ایک ٹیم نے زمین کے نیچے جھانکا، نئی مشینوں کی مدد سے۔",
+     "en": "In 2015 a team reported what lies under the ground.",
+     "hi": "दो हज़ार पंद्रह में एक टीम ने ज़मीन के नीचे झाँका, नई मशीनों की मदद से।"
+    },
+    {
+     "ur": "انہیں کیا ملا؟",
+     "en": "What did they find?",
+     "hi": "उन्हें क्या मिला?"
+    },
+    {
+     "ur": "راستوں کے نشان، چھوٹے تالاب، اور وہ جگہیں جہاں کبھی گھر کھڑے تھے۔",
+     "en": "Traces of roads, small ponds, and places where homes once stood.",
+     "hi": "रास्तों के निशान, छोटे तालाब, और वो जगहें जहाँ कभी घर खड़े थे।"
+    },
+    {
+     "ur": "پتھر کی عبادت گاہ بچ گئی۔ آس پاس کے گھر مٹی میں مل گئے۔",
+     "en": "The stone temple survived. The homes around it did not.",
+     "hi": "पत्थर की इबादतगाह बच गई। आस पास के घर मिट्टी में मिल गए।"
+    },
+    {
+     "ur": "وہ لوگ چلے گئے، لیکن ان کا کام آج بھی کھڑا ہے۔ آپ کے خیال میں، ہماری کون سی چیز نو سو سال بعد بھی کھڑی ہو گی؟",
+     "en": "Those people are gone, but their work still stands. What of ours do you think will still be standing in nine hundred years?",
+     "hi": "वो लोग चले गए, लेकिन उनका काम आज भी खड़ा है। आपके ख़याल में, हमारी कौन सी चीज़ नौ सौ साल बाद भी खड़ी होगी?"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "excavation",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "jungle_temple",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "jungle_temple",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ],
+   "title_en": "What the Ground Still Hides"
+  }
+ ],
+ "shorts": [
+  {
+   "slug": "stone-in-the-jungle",
+   "title_en": "A Stone Giant in the Jungle",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "یہ پہاڑ نہیں ہے۔ یہ نو سو سال پہلے انسانوں نے بنایا تھا!",
+     "en": "This is not a mountain. People built it about nine hundred years ago!",
+     "hi": "ये पहाड़ नहीं है। ये नौ सौ साल पहले इंसानों ने बनाया था!"
+    },
+    {
+     "ur": "یہ ہے Angkor Wat، دنیا کی سب سے بڑی عبادت گاہ، Cambodia کے جنگل میں۔",
+     "en": "This is Angkor Wat, the largest religious complex in the world, among the forests of Cambodia.",
+     "hi": "ये है अंगकोर वाट, दुनिया की सबसे बड़ी इबादतगाह, कंबोडिया के जंगल में।"
+    },
+    {
+     "ur": "پتھر یہاں کا نہیں تھا۔ وہ ایک دور کے پہاڑ سے آیا۔",
+     "en": "The stone was not from here. It came from a distant mountain.",
+     "hi": "पत्थर यहाँ का नहीं था। वो एक दूर के पहाड़ से आया।"
+    },
+    {
+     "ur": "مشینوں کے بغیر، کیسے؟",
+     "en": "Without machines, how?",
+     "hi": "मशीनों के बग़ैर, कैसे?"
+    },
+    {
+     "ur": "satellite کی تصویروں نے ایک پرانی نہر دکھائی، پینتیس کلومیٹر لمبی۔",
+     "en": "Satellite pictures showed an old canal, thirty-five kilometres long.",
+     "hi": "सैटेलाइट की तस्वीरों ने एक पुरानी नहर दिखाई, पैंतीस किलोमीटर लंबी।"
+    },
+    {
+     "ur": "شاید پتھر پانی پر تیرتے ہوئے آئے، ایک کے بعد ایک۔",
+     "en": "Perhaps the blocks came floating on water, one after another.",
+     "hi": "शायद पत्थर पानी पर तैरते हुए आए, एक के बाद एक।"
+    },
+    {
+     "ur": "پھر چودہ سو اکتیس میں شہر ہار گیا، اور جنگل اندر آ گیا۔",
+     "en": "Then in 1431 the city fell, and the jungle moved in.",
+     "hi": "फिर चौदह सौ इकतीस में शहर हार गया, और जंगल अंदर आ गया।"
+    },
+    {
+     "ur": "لیکن مینار آج بھی درختوں سے اوپر کھڑے ہیں۔",
+     "en": "But the towers still rise above the trees.",
+     "hi": "लेकिन मीनार आज भी दरख़्तों से ऊपर खड़े हैं।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "jungle_temple",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "mountains",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "jungle_temple",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "jungle_temple",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "slug": "never-lost",
+   "title_en": "The 'Lost' City That Was Never Lost",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "سب کہتے ہیں یہ کھویا ہوا شہر تھا۔ یہ بات پوری سچ نہیں ہے!",
+     "en": "Everyone calls it a lost city. That is not the whole truth!",
+     "hi": "सब कहते हैं ये खोया हुआ शहर था। ये बात पूरी सच नहीं है!"
+    },
+    {
+     "ur": "اٹھارہ سو ساٹھ میں Henri Mouhot جنگل سے گزر کر Angkor Wat پہنچا۔",
+     "en": "In 1860 Henri Mouhot reached Angkor Wat in the forest.",
+     "hi": "अठारह सौ साठ में हेनरी मूओ जंगल से गुज़र कर अंगकोर वाट पहुँचा।"
+    },
+    {
+     "ur": "اس نے لکھا کہ یہ Greece اور Rome کی عمارتوں سے بھی بڑھ کر ہے۔",
+     "en": "He wrote that it was grander than anything left by Greece or Rome.",
+     "hi": "उसने लिखा कि ये ग्रीस और रोम की इमारतों से भी बढ़ कर है।"
+    },
+    {
+     "ur": "اس کی کتاب چھپی، اور دنیا حیران رہ گئی۔",
+     "en": "His travel notes were published, and the West was amazed.",
+     "hi": "उसकी किताब छपी, और दुनिया हैरान रह गई।"
+    },
+    {
+     "ur": "لیکن کیا اس نے اسے ڈھونڈا تھا؟",
+     "en": "But had he discovered it?",
+     "hi": "लेकिन क्या उसने इसे ढूँढा था?"
+    },
+    {
+     "ur": "نہیں۔ ایک اور مسافر تقریباً تین سو سال پہلے یہاں آ چکا تھا۔",
+     "en": "No. Another traveller had been here almost three hundred years earlier.",
+     "hi": "नहीं। एक और मुसाफ़िर तक़रीबन तीन सौ साल पहले यहाँ आ चुका था।"
+    },
+    {
+     "ur": "اور یہاں کے لوگ تو اسے ہمیشہ سے جانتے تھے۔ عبادت کبھی رکی ہی نہیں۔",
+     "en": "And the local people had known it all along. Worship here never stopped.",
+     "hi": "और यहाँ के लोग तो इसे हमेशा से जानते थे। इबादत कभी रुकी ही नहीं।"
+    },
+    {
+     "ur": "کھویا ہوا یہ صرف باہر والوں کے لیے تھا۔",
+     "en": "It was lost only to outsiders.",
+     "hi": "खोया हुआ ये सिर्फ़ बाहर वालों के लिए था।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "jungle_temple",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "night_village",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "jungle_temple",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "archive",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  }
+ ],
+ "id": "angkor-city-swallowed-by-jungle",
+ "category_slug": "history-civilizations",
+ "title_en": "Angkor Wat: The Stone City the Jungle Swallowed",
+ "summary_en": "The largest religious complex in the world stands in Cambodia, once at the heart of a great city. This film follows how it was built, where its stones came from, and why its city went quiet.",
+ "keywords": [
+  "Angkor Wat",
+  "Khmer Empire",
+  "lost city",
+  "Cambodia history",
+  "ancient temple",
+  "jungle ruins",
+  "Suryavarman II"
+ ],
+ "origin": "curated",
+ "replaces": "",
+ "subject": "Angkor Wat"
+}

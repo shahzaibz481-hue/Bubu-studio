@@ -412,4 +412,67 @@ def hourglass(s):
     s.pick([([(-3.0, -5.6 * z, 2.3), (-.8, -5.0 * z, 2.1)], [(0, 0, 1.8), (0, 0, 1.8)], 30), ([(2.8, -4.2 * z, .8), (1.7, -4.4 * z, 1.3)], [(0, 0, 1.6), (0, 0, 1.7)], 28), ([(0, -3.4 * z, 1.9), (.4, -2.8 * z, 1.8)], [(0, 0, 1.8), (0, 0, 1.5)], 30)])
 
 
-STORY: dict[str, Any] = {f.__name__: f for f in (ice_ship, ice_camp, lifeboat, ship_deck, under_ice, deep_sea, lighthouse, cave, tulip_field, canal_town, auction_room, coins, rocket, spacecraft, train, airplane, laboratory, jungle_temple, castle, night_village, hourglass)}
+def moon_ship(s):
+    """Two joined ships fly past the Moon, the Earth small behind them; `leak` lets gas stream out of a torn side."""
+    s.sky("space"); moon = s.ball((9, 30, -13), 17, s.mat("moon", (.34, .33, .31), rough=1, vary=.35, scale=.35, bump=.9), 80); s.on(lambda t, u: setattr(moon.rotation_euler, "z", t * .012)); crater = s.mat("crater", (.20, .195, .19), rough=1, vary=.3, bump=.6)
+    for _ in range(46):
+        a, b = s.rng.uniform(-2.9, -.2), s.rng.uniform(-.1, 1.3); n = Vector((math.cos(a) * math.cos(b), math.sin(a) * math.cos(b), math.sin(b))); r = s.rng.uniform(.25, 1.5); o = s.torus(r, r * .16, crater, tuple(n * 16.98), 30, 6, moon); o.rotation_euler = n.to_track_quat("Z", "Y").to_euler()
+    earth = s.ball((-17, 60, 15), 3.4, s.mat("earth", (.05, .20, .55), rough=.5, vary=.9, scale=.8), 40); s.torus(3.42, .05, s.glow("air", (.35, .65, 1), 1.6), (-17, 60, 15), 60, 6).rotation_euler.x = math.pi / 2; s.on(lambda t, u: setattr(earth.rotation_euler, "z", t * .03))
+    r = s.empty(); white, steel, dark, gold = s.mat("hull", (.80, .81, .83), rough=.35, metal=.4, vary=.06), s.mat("steel", (.55, .57, .62), rough=.22, metal=.9), s.mat("bell", (.07, .07, .08), rough=.4, metal=.6), s.mat("foil", (.86, .52, .12), rough=.3, metal=.9, vary=.25, scale=6, bump=.7)
+    s.lathe([(.02, -3.0), (1.05, -3.0), (1.05, .9), (1.0, .95), (.30, 2.2), (.28, 2.45)], white, seg=40, parent=r).rotation_euler.y = math.pi / 2; s.lathe([(.22, -3.0), (.34, -3.4), (.62, -4.3), (.66, -4.4)], dark, seg=30, parent=r).rotation_euler.y = math.pi / 2; [setattr(s.torus(1.06, .02, steel, (x, 0, 0), 40, 6, r).rotation_euler, "y", math.pi / 2) for x in (-2.9, -1.2, .8)]
+    for k in range(4):
+        a = TAU * k / 4 + .4; s.box((-.6, 1.12 * math.cos(a), 1.12 * math.sin(a)), (.5, .16, .16), steel, parent=r)
+    for k in range(8): a = TAU * k / 8; s.box((-1.9, 1.05 * math.cos(a), 1.05 * math.sin(a)), (1.6, .03, .03), dark, parent=r)
+    [s.lathe([(.02, .10), (.20, .07), (.30, 0), (.31, .01)], white, (-2.8 + .5 * (k % 2), -1.7 - .5 * (k // 2), .4), 14, r) for k in range(4)]; s.cyl((-2.6, -1.0, .2), (-2.6, -2.0, .4), .03, steel, seg=6, parent=r)
+    s.box((3.3, 0, 0), (1.3, 1.5, 1.6), steel, parent=r); s.box((3.2, 0, .9), (.8, 1.0, .5), white, parent=r); s.lathe([(1.25, -.5), (1.25, .5)], gold, (4.6, 0, 0), 8, r).rotation_euler.y = math.pi / 2; s.lathe([(.15, 0), (.42, .55)], dark, (5.1, 0, 0), 20, r).rotation_euler.y = math.pi / 2; [s.box((3.96 - .75, y, .25), (.35, .03, .35), s.glow("pane", (1, .80, .45), 2.2), parent=r) for y in (-.765, .765)]
+    for k in range(4):
+        a = TAU * k / 4 + math.pi / 4; c, d = math.cos(a), math.sin(a); s.cyl((4.4, 1.1 * c, 1.1 * d), (5.9, 2.2 * c, 2.2 * d), .05, gold, seg=8, parent=r); s.cyl((5.0, 1.1 * c, 1.1 * d), (5.5, 1.9 * c, 1.9 * d), .03, gold, seg=6, parent=r); s.lathe([(.02, 0), (.32, .02), (.34, .07)], gold, (5.9, 2.2 * c, 2.2 * d), 16, r).rotation_euler.y = math.pi / 2
+    if s.p.get("leak"):
+        s.box((-1.6, -.98, .35), (1.7, .12, .75), s.mat("torn", (.012, .010, .010), rough=.9), parent=r); gas = s.mat("gas", (.75, .85, .95), rough=1)
+        for i in range(70):
+            o = s.ball((0, 0, 0), 1, gas, 8, r); ph, y, z = i / 70, s.rng.uniform(-.5, .5), s.rng.uniform(-.4, .5); s.on(lambda t, u, o=o, ph=ph, y=y, z=z: (lambda q: (setattr(o, "location", (-1.6 - 1.6 * q + y * q, -1.0 - 5.5 * q, .35 + z * (.3 + 3 * q))), setattr(o, "scale", (.02 + .13 * q * (1 - q),) * 3)))((t * .28 + ph) % 1))
+    s.on(lambda t, u: (setattr(r, "location", (-3.2 + 3.4 * u, 1.5 * u, .12 * math.sin(t * .5))), setattr(r, "rotation_euler", (.25 * t * .35 + .2, .10 + .06 * math.sin(t * .4), .28 + .10 * u)))); area(s, (-14, -16, 12), (0, 0, 0), 1500, (1, .95, .86), 3); area(s, (12, -6, -6), (0, 0, 0), 260, (.45, .60, 1), 6)
+    s.pick([([(-3, -15, 3.6), (1.5, -13.5, 2.8)], [(.5, 0, 0), (1, 1, 0)], 28), ([(11, -8, 2.2), (9, -9, 1.6)], [(1.5, 1, 0), (1.5, 2, 0)], 27), ([(-9, -8, 3.4), (-7, -9, 2.2)], [(0, 1, -.4), (1, 2, -.4)], 26)])
+
+
+def mission_control(s):
+    """Rows of people at glowing desks before a wall of screens with the path of a flight."""
+    _studio(s, (.004, .008, .016)); s.grid(60, 60, 2, 2, s.mat("floor", (.045, .05, .06), rough=.35)); wall, desk, dark = s.mat("wall", (.03, .045, .07)), s.mat("desk", (.16, .20, .21), rough=.45), s.mat("frame", (.02, .022, .026), rough=.4); s.box((0, 13, 4), (32, .3, 9), wall)
+    blue, amber, green, white = s.glow("blue", (.10, .42, 1), 2.2), s.glow("amber", (1, .52, .10), 2.6), s.glow("green", (.15, 1, .45), 2.2), s.glow("white", (.8, .92, 1), 2.6); s.box((0, 12.8, 4.7), (13.4, .1, 6.0), dark); s.box((0, 12.74, 4.7), (13, .05, 5.7), s.glow("map", (.008, .035, .10), 1.0))
+    for d in (-1, 1): s.box((d * 10.6, 12.8, 5.2), (5.4, .1, 3.6), dark); s.box((d * 10.6, 12.74, 5.2), (5.1, .05, 3.3), s.glow("side", (.01, .05, .07), 1)); [s.box((d * 10.6 - 2.0 + 1.0 * (k % 3) * .9 + .2, 12.68, 6.4 - .42 * k), (1.2 + .5 * (k * 7 % 4), .03, .10), (green, amber, white)[k % 3]) for k in range(7)]
+    path = lambda q: (-4.8 + 9.6 * q, 12.66, 4.7 + 1.5 * math.sin(TAU * q) * (1 - .25 * q)); s.path([path(k / 60) for k in range(61)], .035, white); s.torus(.85, .05, blue, (-4.8, 12.66, 4.7), 40, 6).rotation_euler.x = math.pi / 2; s.torus(.5, .05, amber, (4.8, 12.66, 4.7), 40, 6).rotation_euler.x = math.pi / 2; dot = s.ball((0, 0, 0), .15, s.glow("dot", (1, .22, .10), 9), 14); s.on(lambda t, u: setattr(dot, "location", path(.42 + .22 * u)))
+    [s.box((-6 + 2 * k, 12.67, 4.7), (.015, .02, 5.5), s.glow("line", (.05, .20, .42), 1)) for k in range(7)]; [s.box((0, 12.67, 2.3 + 1.2 * k), (12.8, .02, .015), s.glow("line", (.05, .20, .42), 1)) for k in range(5)]; shirts = [s.mat(f"shirt{i}", c, rough=.85) for i, c in enumerate(((.78, .78, .74), (.42, .55, .70), (.70, .62, .42), (.30, .34, .40)))]; skin, hair = s.mat("skin", (.55, .34, .22), rough=.6), s.mat("hair", (.05, .03, .02), rough=.8); tick = []
+    for row in range(3):
+        y, z = 7.4 - row * 4.6, .45 * row; s.box((0, y - .6, z / 2 - .02), (24, 4.4, max(.04, z)), s.mat("step", (.06, .07, .085)))
+        for k in range(7):
+            x = -9.0 + 3 * k; s.box((x, y, z + .5), (2.7, .9, 1.0), desk); s.box((x, y + .15, z + 1.25), (2.6, .5, .62), desk)
+            for q in range(3): m = (blue, green, amber)[(k + q + row) % 3]; b = s.box((x - .85 + .85 * q, y - .12, z + 1.27), (.66, .03, .44), s.glow(f"scr{(k + q + row) % 3}", ((.03, .16, .34), (.03, .26, .14), (.34, .17, .03))[(k + q + row) % 3], 1.4)); [s.box((x - .93 + .85 * q + .06 * (j % 2), y - .15, z + 1.13 + .09 * j), (.22 + .08 * ((j * 5 + k) % 3), .01, .025), m) for j in range(4)]
+            tick += [s.ball((x - 1.0 + .25 * q, y - .47, z + .92), .035, (amber, green, white)[(q + k) % 3], 6) for q in range(8)]
+            if (k * 5 + row * 3) % 7 == 0: continue
+            g = s.empty((x + s.rng.uniform(-.3, .3), y - 1.35, z)); s.box((0, -.32, .75), (.6, .10, 1.0), dark, parent=g); s.lathe([(.05, .5), (.27, .6), (.30, 1.05), (.12, 1.32), (.09, 1.4)], shirts[s.rng.randrange(4)], (0, 0, 0), 14, g); h = s.ball((0, .03, 1.58), .19, skin, 14, g); s.ball((0, -.03, 1.63), .20, hair, 14, g); s.torus(.215, .022, dark, (0, .02, 1.6), 24, 6, g).rotation_euler.x = math.pi / 2; [s.cyl((d * .26, 0, 1.12), (d * .30, .62, .95), .065, shirts[0], .05, parent=g) for d in (-1, 1)]; ph = s.rng.random() * 6; s.on(lambda t, u, g=g, ph=ph: setattr(g, "rotation_euler", (.02 * math.sin(t * .9 + ph), 0, .16 * math.sin(t * .5 + ph))))
+    s.on(lambda t, u: [setattr(o, "scale", (1 if math.sin(t * 5 + i * 1.7) > -.3 else .1,) * 3) for i, o in enumerate(tick)]); s.person([(8.5, -4.6, .9), (4.2, -4.6, .9)], COATS[0], .1, .5); area(s, (0, 12, 5), (0, 0, 1), 900, (.35, .62, 1), 11); area(s, (-8, -7, 8), (0, 4, 1), 900, (1, .74, .48), 5); area(s, (9, 2, 8), (0, 6, 1), 260, (.6, .8, 1), 5)
+    s.pick([([(-3.5, -9.5, 5.0), (-.5, -8.2, 4.6)], [(0, 8, 2.4), (.4, 9, 2.6)], 26), ([(10.5, -5.5, 4.6), (8.2, -4.4, 4.0)], [(-.5, 6, 1.9), (0, 8, 2.5)], 26), ([(2.6, -5.4, 2.5), (1.3, -4.7, 2.6)], [(-.6, 8, 3.0), (0, 10, 3.3)], 24)])
+
+
+def diving_ball(s):
+    """A steel ball with two lamps sinks through dark water; far above, the last daylight."""
+    s.sky("night", fog=.028); s.fog = (.002, .022, .045); s.mats.clear(); _studio(s, (.0015, .014, .032))
+    for o in [o for o in bpy.data.objects if o.type == "LIGHT"]: bpy.data.objects.remove(o)
+    r = s.empty(); steel, red, pale, dark = s.mat("ball", (.52, .55, .58), rough=.35, metal=.7, vary=.15), s.mat("float", (.62, .13, .05), rough=.45, vary=.12, bump=.08), s.mat("stripe", (.85, .84, .80), rough=.5), s.mat("dark", (.04, .05, .06), rough=.5)
+    s.lathe([(.02, -4.6), (.7, -4.4), (1.15, -3.6), (1.25, 0), (1.15, 3.5), (.6, 4.4), (.02, 4.6)], red, (0, 0, 2.6), 32, r).rotation_euler.y = math.pi / 2; [setattr(s.torus(1.255, .045, pale, (x, 0, 2.6), 44, 6, r).rotation_euler, "y", math.pi / 2) for x in (-2.4, -.8, .8, 2.4)]; s.box((.2, 0, 4.1), (1.2, .7, .7), red, parent=r); s.cyl((.2, 0, 4.4), (.2, 0, 5.6), .04, steel, parent=r); s.box((-4.2, 0, 3.3), (1.0, .08, 1.5), red, parent=r)
+    s.ball((0, 0, 0), 1.08, steel, 48, r); s.torus(1.09, .05, dark, (0, 0, 0), 50, 8, r); s.torus(1.09, .035, dark, (0, 0, 0), 50, 8, r).rotation_euler.x = math.pi / 2; s.cyl((0, 0, .9), (0, 0, 1.6), .45, steel, parent=r); [s.cyl((x, y, .5), (x * 1.5, y, 1.7), .05, dark, parent=r) for x in (-.8, .8) for y in (-.5, .5)]; s.ball((.15, -1.02, .05), .24, s.glow("port", (1, .78, .38), 5), 20, r); o = s.torus(.27, .05, dark, (.15, -1.05, .05), 30, 8, r); o.rotation_euler.x = math.pi / 2
+    for x in (-3.0, 2.6): s.lathe([(.34, 0), (.28, -1.1), (.10, -1.4)], dark, (x, 0, 1.5), 16, r)
+    for x in (-1.5, 1.5):
+        s.ball((x, -.55, 1.25), .13, s.glow("lamp", (.85, .96, 1), 24), 12, r); L = bpy.data.lights.new("spot", "SPOT"); L.energy, L.color, L.spot_size, L.spot_blend = 3200, (.72, .92, 1), .7, .6; o = s.link(bpy.data.objects.new("spot", L)); o.parent = r; o.location = (x, -.6, 1.2); o.rotation_euler = (-.35, -.22 * x / 1.5, 0)
+    glow = s.mat("snow", (.62, .74, .80), rough=1); snow = []
+    for _ in range(230): x, y, z = s.rng.uniform(-12, 12), s.rng.uniform(-9, 14), s.rng.uniform(-9, 12); snow.append((s.ball((x, y, z), s.rng.uniform(.012, .04), glow, 6), z))
+    s.on(lambda t, u: [setattr(o.location, "z", -9 + (z + 9 + 1.5 * t) % 21) for o, z in snow]); s.on(lambda t, u: (setattr(r, "location", (.15 * math.sin(t * .5), 0, .5 - .6 * u)), setattr(r, "rotation_euler", (.02 * math.sin(t * .7), .025 * math.sin(t * .5), .12 * math.sin(t * .22) + .15))))
+    for _ in range(26):
+        o = s.ball((0, 0, 0), s.rng.uniform(.03, .09), s.mat("bubble", (.7, .9, 1), rough=.05, metal=.3), 8); ph, x = s.rng.random(), s.rng.uniform(-3, 3); s.on(lambda t, u, o=o, ph=ph, x=x: setattr(o, "location", (x + .15 * math.sin(t * 4 + ph * 9), -.7, 4 + 8 * ((t * .22 + ph) % 1))))
+    for _ in range(5):
+        a, rr, z = s.rng.random() * TAU, s.rng.uniform(3.6, 6.5), s.rng.uniform(-3, 4); m = s.empty(); c = s.glow("jelly", (.25, .65, 1), 1.1); s.lathe([(.36, -.05), (.34, .12), (.20, .30), (.02, .36)], c, seg=18, parent=m); [s.path([(.24 * math.cos(q), .24 * math.sin(q), 0), (.20 * math.cos(q + .3), .20 * math.sin(q + .3), -.6), (.26 * math.cos(q), .26 * math.sin(q), -1.2)], .012, c).__setattr__("parent", m) for q in (0, 1.3, 2.6, 3.9, 5.2)]; s.on(lambda t, u, m=m, a=a, rr=rr, z=z: (setattr(m, "location", (rr * math.cos(a + .05 * t), 2.5 + rr * abs(math.sin(a)) * .8, z + .5 * t * .6)), setattr(m, "scale", (1 + .12 * math.sin(t * 3 + a),) * 2 + (1 - .12 * math.sin(t * 3 + a),))))
+    area(s, (0, 4, 24), (0, 0, 0), 2600, (.10, .45, .80), 14); area(s, (-7, -9, 3), (0, 0, 1.5), 260, (.45, .75, 1), 4)
+    s.pick([([(-6.5, -11, 1.0), (-4.5, -11.5, 2.2)], [(0, 0, 1.5), (0, 0, 1.4)], 28), ([(5.5, -8, -3.4), (4.2, -8.6, -2.2)], [(0, 0, 1.3), (0, 0, 1.3)], 27), ([(2.2, -5.2, .7), (1.2, -4.6, .3)], [(0, 0, .6), (0, 0, .3)], 26)])
+
+
+STORY: dict[str, Any] = {f.__name__: f for f in (moon_ship, mission_control, diving_ball, ice_ship, ice_camp, lifeboat, ship_deck, under_ice, deep_sea, lighthouse, cave, tulip_field, canal_town, auction_room, coins, rocket, spacecraft, train, airplane, laboratory, jungle_temple, castle, night_village, hourglass)}

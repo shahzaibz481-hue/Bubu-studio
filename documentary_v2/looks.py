@@ -141,28 +141,32 @@ def dress(pack: dict[str, Any], bundle: Path, remembered: list[dict[str, Any]], 
         nonlocal landed
         if not lands: return None
         k = landed % (4 * len(lands)); g = lands[(k + 1) % len(lands)]; cam = (turns[0] + k // len(lands)) % 4; landed += 1; return {"scene": "terrain", "cam": cam, "weight": 1.0, "params": {**g, "sky": (pal[5], "gold", "day", "dusk")[landed % 4 if landed > 1 else 0], "rings": loud[i], "accent": [min(1.0, c * 1.25) for c in mid], **({"label": ""} if landed > 3 else {})}}
-    needs, plans = [], []; film = " ".join(texts); last_shown = {n: k for k, r in enumerate(reversed(near)) for n in reversed(r.get("scenes", []))}; taken: set[tuple[str, int, str]] = {(x["scene"], x.get("cam", 0), sky_of(x)) for r in near for sec in r.get("shots", []) for x in sec if places.modelled(x)}; uses: dict[str, int] = {}; before = ""
-    def place(c: int, name: str, seed_params: dict[str, Any]) -> dict[str, Any] | None:
-        """This place from a side, or under a sky, that the day's videos have not shown."""
+    needs, plans = [], []; film = " ".join(texts); last_shown = {n: k for k, r in enumerate(reversed(near)) for n in reversed(r.get("scenes", []))}; taken: set[tuple[str, int, str]] = {(x["scene"], x.get("cam", 0), sky_of(x)) for r in near for sec in r.get("shots", []) for x in sec if places.modelled(x)}; uses: dict[str, int] = {}; before = ""; mine: set[tuple[str, int, str]] = set(); in_video: set[tuple[str, int, str]] = set(); lately: list[tuple[str, int, str]] = []
+    def place(c: int, name: str, seed_params: dict[str, Any], avoid: set[tuple[str, int, str]]) -> dict[str, Any] | None:
+        """This place from a side, or under a sky, that is not in `avoid`."""
         base, style = places.split(name); n = places.cameras(name); own_sky = seed_params.get("sky") or ""
         skies = [own_sky, *(k for k in (places.SKIES[(turns[0] + i) % 5] for i in range(5)) if places.has_sky(name) and k != own_sky and not (base == "lighthouse" and k in ("day", "gold")))]
         for mirror in ((False, True) if base in places.MIRROR else (False,)):
             for sky in skies[:3]:
                 for i in range(n):
                     cam = (seed_params.get("cam", turns[1]) + i) % n; key = (base, cam, f"{sky}{'~' * mirror}")
-                    if key not in taken: taken.add(key); uses[name] = uses.get(name, 0) + 1; return {"scene": base, "cam": cam, "weight": 1.0, "params": {**seed_params.get("params", {}), **style, **places.extras(base, texts[c]), **({"sky": sky} if sky else {}), **({"mirror": True} if mirror else {})}}
+                    if key not in avoid: taken.add(key); mine.add(key); in_video.add(key); lately.append(key); uses[name] = uses.get(name, 0) + 1; return {"scene": base, "cam": cam, "weight": 1.0, "params": {**seed_params.get("params", {}), **style, **places.extras(base, texts[c]), **({"sky": sky} if sky else {}), **({"mirror": True} if mirror else {})}}
         return None
     for c, sec in enumerate(sections):
-        main = c < len(out["chapters"]); n = SHOTS["main" if main else "short"]; goal = n if not pics else -(-n * 3 // 5)
+        main = c < len(out["chapters"]); in_video = in_video if main and c else set(); n = SHOTS["main" if main else "short"]; goal = n if not pics else -(-n * 3 // 5)
         data = [s for s in sec["shots"] if s["scene"] in packs.DATA_SCENES and (k := s["scene"] + json.dumps(s.get("params"), sort_keys=True)[:80]) not in counted and not counted.update({k: 1})] if main else [s for s in sec["shots"] if s["scene"] in packs.DATA_SCENES][:1]
         asked = {places.name_of(s): s for s in reversed(sec["shots"]) if s["scene"] not in packs.DATA_SCENES}; own = list(data); land = earth(c) if main and c in (1, 4) else None; built: list[dict[str, Any]] = []; here: dict[str, int] = {}
         while len(built) + len(own) + bool(land) < goal:
             ranked = sorted(places.fitting(texts[c], film, tuple(asked)), key=lambda x: -(x[0] - 2.2 * uses.get(x[1], 0) - 5 * here.get(x[1], 0) - 3 * (places.split(x[1])[0] == before) - (3 if (ago := last_shown.get(places.split(x[1])[0], 99)) < places.RECENT else 1.5 if ago < REST else 0)))
-            for _, name in ranked:
-                if here.get(name, 0) >= 2: continue
-                w = asked.get(name, {}); x = place(c, name, {"cam": w.get("cam", turns[1]), "sky": (w.get("params") or {}).get("sky"), "params": {k: v for k, v in (w.get("params") or {}).items() if k != "sky"}} if w else {})
-                if x: here[name] = here.get(name, 0) + 1; before = x["scene"]; built.append(x); break
-            else: break
+            # A view that nobody has seen; when a subject has few places, one from an earlier film; for a Short at worst one from the documentary. A photograph never takes its place.
+            x = None
+            for avoid, most in ((taken, 2), (mine, 2), (mine, 3), (in_video, 3), (set(lately[-8:]), 3)):
+                for _, name in ranked:
+                    if here.get(name, 0) >= most: continue
+                    w = asked.get(name, {}); x = place(c, name, {"cam": w.get("cam", turns[1]), "sky": (w.get("params") or {}).get("sky"), "params": {k: v for k, v in (w.get("params") or {}).items() if k != "sky"}} if w else {}, avoid)
+                    if x: here[name] = here.get(name, 0) + 1; before = x["scene"]; built.append(x); break
+                if x: break
+            if not x: break
         if not land and len(built) + len(own) < goal: land = earth(c)
         row = weave(built, own + ([land] if land else []), n, bool(built)); plans.append(row); needs += [(c, j) for j, x in enumerate(row) if x is None]
     core = imagery.stems(" ".join([subject, pack["title_en"], *pack.get("keywords", [])])); best = sorted((p for p in pics if p["strike"] and imagery.stems(subject) & set(p["words"])), key=lambda p: -(1.5 * len(core & imagery.stems(p["title"])) + p["strike"] / 60)) or pics; chapters = len(out["chapters"]); opening = {c: ((c, plans[c].index(None)), best[k % len(best)]) for k, c in enumerate([0, *range(chapters, len(sections))]) if best and None in plans[c]}      # the first second decides whether people stay: the strongest picture of the subject, another one for every video

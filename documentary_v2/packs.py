@@ -13,7 +13,7 @@ from documentary_v2.topic_engine import normalize_title
 
 DATA_SCENES = {"bars", "timeline", "map3d"}
 OWN_SCENES = {"pic_depth", "pic_wall", "pic_table", "pic_hall", "pic_tiles", "terrain"}   # made from the subject itself, see looks.py
-STORY_SCENES = {"ice_ship", "ice_camp", "lifeboat", "ship_deck", "under_ice", "deep_sea", "lighthouse", "cave", "tulip_field", "canal_town", "auction_room", "coins", "rocket", "spacecraft", "train", "airplane", "laboratory", "jungle_temple", "castle", "night_village", "hourglass"}      # scenes_story.py
+STORY_SCENES = {"moon_ship", "mission_control", "diving_ball", "ice_ship", "ice_camp", "lifeboat", "ship_deck", "under_ice", "deep_sea", "lighthouse", "cave", "tulip_field", "canal_town", "auction_room", "coins", "rocket", "spacecraft", "train", "airplane", "laboratory", "jungle_temple", "castle", "night_village", "hourglass"}      # scenes_story.py
 SCENE_NAMES = OWN_SCENES | STORY_SCENES | {"ancient_city", "drain", "great_bath", "excavation", "desert_pyramid", "map3d", "bars", "timeline", "black_hole", "infall", "star_orbits", "spacetime", "merger", "radio_dishes", "globe", "ocean_ship", "mountains", "modern_city", "factory", "archive", "planet"}
 MAX_SIMILARITY = 0.55
 SUBJECT_REST_DAYS = 180   # the same subject may return only after this, and only as a different film

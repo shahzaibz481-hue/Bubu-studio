@@ -1,0 +1,705 @@
+{
+ "sources": [
+  {
+   "id": "jpl",
+   "title": "NASA JPL: Voyager 1 reaches one light-day from Earth",
+   "url": "https://www.jpl.nasa.gov/news/nasas-voyager-1-makes-history-reaching-one-light-day-from-earth/"
+  },
+  {
+   "id": "wiki",
+   "title": "Wikipedia: Voyager 1",
+   "url": "https://en.wikipedia.org/wiki/Voyager_1"
+  }
+ ],
+ "facts": [
+  {
+   "claim": "Voyager 1 was launched on 5 September 1977",
+   "sources": [
+    "jpl",
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "It reached one light-day from Earth, about 25.9 billion km, on 18 November 2026",
+   "sources": [
+    "jpl",
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "It flies at about 61,000 km/h",
+   "sources": [
+    "jpl",
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "It took the Pale Blue Dot picture on 14 February 1990",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "It entered interstellar space in August 2012",
+   "sources": [
+    "jpl",
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "Its computers have about 68 kilobytes of memory",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "In November 2023 it began to send unreadable data; it was repaired from Earth in 2024",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "It carries a Golden Record with sounds and images of Earth",
+   "sources": [
+    "jpl",
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "In about 40,000 years it passes within 1.6 light-years of the star Gliese 445",
+   "sources": [
+    "wiki"
+   ],
+   "status": "estimate"
+  },
+  {
+   "claim": "The probes lose about 4 watts of power a year",
+   "sources": [
+    "jpl"
+   ],
+   "status": "established"
+  }
+ ],
+ "chapters": [
+  {
+   "key": "hook",
+   "sources": [
+    "jpl",
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "آپ اسے hello کہیں، تو جواب دو دن بعد آئے گا!",
+     "en": "Say hello to it, and the answer comes two days later!",
+     "hi": "आप उसे हैलो कहें, तो जवाब दो दिन बाद आएगा!"
+    },
+    {
+     "ur": "یہ انسان کی بنائی ہوئی وہ چیز ہے جو ہم سے سب سے زیادہ دور ہے۔",
+     "en": "It is the most distant thing humans have ever made.",
+     "hi": "ये इंसान की बनाई हुई वो चीज़ है जो हमसे सबसे ज़्यादा दूर है।"
+    },
+    {
+     "ur": "وہاں کوئی planet نہیں، کوئی آواز نہیں، صرف اندھیرا ہے۔",
+     "en": "Out there is no planet and no sound, only darkness.",
+     "hi": "वहाँ कोई प्लैनेट नहीं, कोई आवाज़ नहीं, सिर्फ़ अँधेरा है।"
+    },
+    {
+     "ur": "اور اس اندھیرے میں تقریباً پچاس سال پرانی ایک مشین آج بھی آگے جا رہی ہے۔",
+     "en": "And in that darkness a machine almost fifty years old is still moving on.",
+     "hi": "और इस अँधेरे में तक़रीबन पचास साल पुरानी एक मशीन आज भी आगे जा रही है।"
+    },
+    {
+     "ur": "یہ اتنی دور پہنچی کیسے؟ اور اس کے اندر ہم نے کس کے لیے پیغام رکھا ہے؟",
+     "en": "How did it get so far? And who is the message inside it for?",
+     "hi": "ये इतनी दूर पहुँची कैसे? और इसके अंदर हमने किसके लिए पैग़ाम रखा है?"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "spacecraft",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "spacecraft",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "star_orbits",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ],
+   "title_en": "Hello, and Wait Two Days"
+  },
+  {
+   "key": "launch",
+   "sources": [
+    "wiki",
+    "jpl"
+   ],
+   "lines": [
+    {
+     "ur": "پانچ ستمبر انیس سو ستتر۔ ایک rocket اوپر اٹھا، اور اس کے اندر تھا Voyager 1۔",
+     "en": "5 September 1977. A rocket lifted off, and inside it was Voyager 1.",
+     "hi": "पाँच सितंबर उन्नीस सौ सतहत्तर। एक रॉकेट ऊपर उठा, और उसके अंदर था वॉयजर वन।"
+    },
+    {
+     "ur": "اسے کہاں جانا تھا؟",
+     "en": "Where was it meant to go?",
+     "hi": "उसे कहाँ जाना था?"
+    },
+    {
+     "ur": "صرف دو بڑے planets تک، Jupiter اور Saturn۔",
+     "en": "Only to two giant planets, Jupiter and Saturn.",
+     "hi": "सिर्फ़ दो बड़े प्लैनेट्स तक, जूपिटर और सैटर्न।"
+    },
+    {
+     "ur": "اس نے Jupiter کے بڑے لال طوفان کی قریب سے تصویریں بھیجیں۔",
+     "en": "It sent home close pictures of Jupiter's great red storm.",
+     "hi": "उसने जूपिटर के बड़े लाल तूफ़ान की क़रीब से तस्वीरें भेजीं।"
+    },
+    {
+     "ur": "پھر Saturn کے پاس سے گزرا، اور وہاں کا کام پورا ہو گیا۔",
+     "en": "Then it passed Saturn, and its work there was done.",
+     "hi": "फिर सैटर्न के पास से गुज़रा, और वहाँ का काम पूरा हो गया।"
+    },
+    {
+     "ur": "لیکن کسی نے اسے روکا نہیں۔ وہ چلتا رہا، سیدھا اندھیرے کی طرف۔",
+     "en": "But nobody stopped it. It kept going, straight into the dark.",
+     "hi": "लेकिन किसी ने उसे रोका नहीं। वो चलता रहा, सीधा अँधेरे की तरफ़।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "rocket",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "timeline",
+     "cam": 0,
+     "weight": 1.3,
+     "params": {
+      "events": [
+       {
+        "when": "1977",
+        "label": "Launch"
+       },
+       {
+        "when": "1990",
+        "label": "Last pictures"
+       },
+       {
+        "when": "2012",
+        "label": "Between the stars"
+       },
+       {
+        "when": "2026",
+        "label": "One light-day"
+       }
+      ]
+     }
+    },
+    {
+     "scene": "spacecraft",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {}
+    }
+   ],
+   "title_en": "The Journey Begins"
+  },
+  {
+   "key": "dot",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "چودہ فروری انیس سو نوے کو Voyager نے مڑ کر پیچھے دیکھا۔",
+     "en": "On 14 February 1990 Voyager turned and looked back.",
+     "hi": "चौदह फ़रवरी उन्नीस सौ नब्बे को वॉयजर ने मुड़ कर पीछे देखा।"
+    },
+    {
+     "ur": "اس نے تصویر لی۔ اس تصویر میں روشنی کا ایک چھوٹا سا نقطہ تھا۔",
+     "en": "It took a picture. In that picture was a tiny dot of light.",
+     "hi": "उसने तस्वीर ली। उस तस्वीर में रोशनी का एक छोटा सा नुक़्ता था।"
+    },
+    {
+     "ur": "وہ نقطہ کیا تھا؟",
+     "en": "What was that dot?",
+     "hi": "वो नुक़्ता क्या था?"
+    },
+    {
+     "ur": "وہ ہم تھے۔ ہمارا گھر، ہمارے شہر، ہمارے سارے لوگ، سب اس ایک نقطے میں۔",
+     "en": "It was us. Our homes, our cities, all of our people, in that one dot.",
+     "hi": "वो हम थे। हमारा घर, हमारे शहर, हमारे सारे लोग, सब उस एक नुक़्ते में।"
+    },
+    {
+     "ur": "اس تصویر کا نام ہے Pale Blue Dot۔",
+     "en": "The picture is called the Pale Blue Dot.",
+     "hi": "उस तस्वीर का नाम है पेल ब्लू डॉट।"
+    },
+    {
+     "ur": "اس کے کچھ ہی دیر بعد کیمرے بند کر دیے گئے، تاکہ بجلی بچ سکے۔ Voyager نے پھر کبھی کوئی تصویر نہیں لی۔",
+     "en": "Soon after that the cameras were switched off to save power. Voyager never took a picture again.",
+     "hi": "इसके कुछ ही देर बाद कैमरे बंद कर दिए गए, ताकि बिजली बच सके। वॉयजर ने फिर कभी कोई तस्वीर नहीं ली।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "star_orbits",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "spacecraft",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "globe",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ],
+   "title_en": "The Last Look Back"
+  },
+  {
+   "key": "border",
+   "sources": [
+    "jpl",
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "ہمارا Sun اپنے چاروں طرف ایک بہت بڑا bubble بناتا ہے، ایک طرح کی ہوا سے۔",
+     "en": "Our Sun blows a giant bubble around itself, a kind of wind.",
+     "hi": "हमारा सन अपने चारों तरफ़ एक बहुत बड़ा बबल बनाता है, एक तरह की हवा से।"
+    },
+    {
+     "ur": "اگست دو ہزار بارہ میں Voyager اس bubble سے باہر نکل گیا۔",
+     "en": "In August 2012 Voyager left that bubble.",
+     "hi": "अगस्त दो हज़ार बारह में वॉयजर उस बबल से बाहर निकल गया।"
+    },
+    {
+     "ur": "اس سے پہلے کوئی چیز وہاں پہنچی تھی؟",
+     "en": "Had anything of ours been there before?",
+     "hi": "इससे पहले कोई चीज़ वहाँ पहुँची थी?"
+    },
+    {
+     "ur": "کبھی نہیں۔ اب وہ ستاروں کے بیچ کی خالی جگہ میں تھا۔",
+     "en": "Never. Now it was in the empty space between the stars.",
+     "hi": "कभी नहीं। अब वो सितारों के बीच की ख़ाली जगह में था।"
+    },
+    {
+     "ur": "وہ ایک گھنٹے میں اکسٹھ ہزار کلومیٹر چلتا ہے۔",
+     "en": "It covers about sixty-one thousand kilometres every hour.",
+     "hi": "वो एक घंटे में इकसठ हज़ार किलोमीटर चलता है।"
+    },
+    {
+     "ur": "اور پھر بھی کسی دوسرے ستارے کے قریب پہنچنے میں اسے تقریباً چالیس ہزار سال لگیں گے۔",
+     "en": "And still it will need about forty thousand years to come near another star.",
+     "hi": "और फिर भी किसी दूसरे सितारे के क़रीब पहुँचने में उसे तक़रीबन चालीस हज़ार साल लगेंगे।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "star_orbits",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "spacecraft",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "planet",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ],
+   "title_en": "Out of the Sun's Bubble"
+  },
+  {
+   "key": "repair",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "پھر نومبر دو ہزار تیئیس میں اس نے بے معنی باتیں بھیجنی شروع کر دیں۔",
+     "en": "Then, in November 2023, it began to send nonsense.",
+     "hi": "फिर नवंबर दो हज़ार तेईस में उसने बेमानी बातें भेजनी शुरू कर दीं।"
+    },
+    {
+     "ur": "کیا Voyager مر رہا تھا؟",
+     "en": "Was Voyager dying?",
+     "hi": "क्या वॉयजर मर रहा था?"
+    },
+    {
+     "ur": "engineers نے ڈھونڈا کہ اس کے computer کی memory کا ایک چھوٹا سا حصہ خراب ہو چکا ہے۔",
+     "en": "Engineers found that a small part of its computer memory had failed.",
+     "hi": "इंजीनियर्स ने ढूँढा कि उसके कंप्यूटर की मेमोरी का एक छोटा सा हिस्सा ख़राब हो चुका है।"
+    },
+    {
+     "ur": "یہ computer انیس سو ستر کے زمانے کا ہے۔ اس کی پوری memory اتنی کم ہے کہ آپ کے فون کی ایک تصویر بھی اس میں نہ آئے۔",
+     "en": "This computer is from the 1970s. Its whole memory is too small to hold one photo from your phone.",
+     "hi": "ये कंप्यूटर उन्नीस सौ सत्तर के ज़माने का है। उसकी पूरी मेमोरी इतनी कम है कि आपके फ़ोन की एक तस्वीर भी उसमें न आए।"
+    },
+    {
+     "ur": "انہوں نے پرانا code مٹایا، نیا code بھیجا، اور تقریباً دو دن انتظار کیا۔",
+     "en": "They deleted old code, sent the new, and waited almost two days.",
+     "hi": "उन्होंने पुराना कोड मिटाया, नया कोड भेजा, और तक़रीबन दो दिन इंतज़ार किया।"
+    },
+    {
+     "ur": "اور جواب آ گیا۔ Voyager پھر سے بات کر رہا تھا۔",
+     "en": "And the answer came. Voyager was talking again.",
+     "hi": "और जवाब आ गया। वॉयजर फिर से बात कर रहा था।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "radio_dishes",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "spacecraft",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "mission_control",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ],
+   "title_en": "Repaired From 24 Billion Kilometres"
+  },
+  {
+   "key": "lightday",
+   "sources": [
+    "jpl",
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "اٹھارہ نومبر دو ہزار چھبیس کو Voyager نے ایک ایسا کام کیا جو کسی مشین نے نہیں کیا تھا۔",
+     "en": "On 18 November 2026 Voyager did what no machine had done before.",
+     "hi": "अठारह नवंबर दो हज़ार छब्बीस को वॉयजर ने एक ऐसा काम किया जो किसी मशीन ने नहीं किया था।"
+    },
+    {
+     "ur": "وہ ہم سے ایک light-day دور ہو گیا۔",
+     "en": "It was one light-day away from us.",
+     "hi": "वो हमसे एक लाइट डे दूर हो गया।"
+    },
+    {
+     "ur": "اس کا مطلب کیا ہے؟",
+     "en": "What does that mean?",
+     "hi": "इसका मतलब क्या है?"
+    },
+    {
+     "ur": "روشنی دنیا کی سب سے تیز چیز ہے۔ وہ Moon تک ایک second سے کچھ زیادہ میں پہنچ جاتی ہے۔",
+     "en": "Light is the fastest thing there is. It reaches the Moon in a little over one second.",
+     "hi": "रोशनी दुनिया की सबसे तेज़ चीज़ है। वो मून तक एक सेकंड से कुछ ज़्यादा में पहुँच जाती है।"
+    },
+    {
+     "ur": "لیکن Voyager تک جانے میں اسے پورے چوبیس گھنٹے لگتے ہیں۔",
+     "en": "But to reach Voyager it needs twenty-four full hours.",
+     "hi": "लेकिन वॉयजर तक जाने में उसे पूरे चौबीस घंटे लगते हैं।"
+    },
+    {
+     "ur": "یعنی تقریباً چھبیس ارب کلومیٹر۔",
+     "en": "That is almost twenty-six billion kilometres.",
+     "hi": "यानी तक़रीबन छब्बीस अरब किलोमीटर।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "spacecraft",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "bars",
+     "cam": 0,
+     "weight": 1.1,
+     "params": {
+      "title": "How long light needs from the Sun",
+      "values": [
+       4,
+       24
+      ],
+      "labels": [
+       "To Neptune",
+       "To Voyager 1"
+      ],
+      "unit": "hours"
+     }
+    },
+    {
+     "scene": "radio_dishes",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    }
+   ],
+   "title_en": "One Whole Day of Light"
+  },
+  {
+   "key": "record",
+   "sources": [
+    "jpl",
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "Voyager کی بجلی ہر سال تھوڑی کم ہو جاتی ہے۔ ایک دن وہ بالکل خاموش ہو جائے گا۔",
+     "en": "Voyager's power drops a little every year. One day it will fall completely silent.",
+     "hi": "वॉयजर की बिजली हर साल थोड़ी कम हो जाती है। एक दिन वो बिल्कुल ख़ामोश हो जाएगा।"
+    },
+    {
+     "ur": "لیکن کیا وہ رک جائے گا؟",
+     "en": "But will it stop?",
+     "hi": "लेकिन क्या वो रुक जाएगा?"
+    },
+    {
+     "ur": "نہیں۔ وہ چلتا رہے گا، ہمارے بعد بھی۔",
+     "en": "No. It will just keep drifting, long after us.",
+     "hi": "नहीं। वो चलता रहेगा, हमारे बाद भी।"
+    },
+    {
+     "ur": "اور اس کے ساتھ لگا ہوا ہے ایک سونے جیسا record۔",
+     "en": "And fixed to it is a gold-plated record.",
+     "hi": "और उसके साथ लगा हुआ है एक सोने जैसा रिकॉर्ड।"
+    },
+    {
+     "ur": "اس میں ہماری زمین کی آوازیں ہیں، music ہے، تصویریں ہیں، اور کئی زبانوں میں سلام ہے۔",
+     "en": "It holds sounds of our Earth, music, pictures, and greetings in many languages.",
+     "hi": "उसमें हमारी ज़मीन की आवाज़ें हैं, म्यूज़िक है, तस्वीरें हैं, और कई ज़बानों में सलाम है।"
+    },
+    {
+     "ur": "شاید اسے کبھی کوئی نہ سنے۔ لیکن اگر آپ اس میں ایک بات لکھ سکتے، تو کیا لکھتے؟",
+     "en": "Perhaps nobody will ever hear it. But if you could add one message, what would it be?",
+     "hi": "शायद उसे कभी कोई न सुने। लेकिन अगर आप उसमें एक बात लिख सकते, तो क्या लिखते?"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "planet",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "globe",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "star_orbits",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ],
+   "title_en": "A Message for Someone"
+  }
+ ],
+ "shorts": [
+  {
+   "slug": "one-light-day",
+   "title_en": "Its Answer Takes Two Days",
+   "sources": [
+    "jpl",
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "اس مشین کو hello کہیں، تو جواب دو دن بعد آتا ہے!",
+     "en": "Say hello to this machine and the answer comes two days later!",
+     "hi": "इस मशीन को हैलो कहें, तो जवाब दो दिन बाद आता है!"
+    },
+    {
+     "ur": "یہ ہے Voyager 1، انسان کی بنائی ہوئی سب سے دور چیز۔",
+     "en": "This is Voyager 1, the most distant thing humans ever made.",
+     "hi": "ये है वॉयजर वन, इंसान की बनाई हुई सबसे दूर चीज़।"
+    },
+    {
+     "ur": "یہ انیس سو ستتر میں زمین سے نکلا تھا، اور آج تک رکا نہیں۔",
+     "en": "It left Earth in 1977 and has never stopped.",
+     "hi": "ये उन्नीस सौ सतहत्तर में ज़मीन से निकला था, और आज तक रुका नहीं।"
+    },
+    {
+     "ur": "کتنا دور ہے؟",
+     "en": "How far away is it?",
+     "hi": "कितना दूर है?"
+    },
+    {
+     "ur": "روشنی Moon تک ایک second سے کچھ زیادہ میں پہنچتی ہے۔ Voyager تک اسے پورا ایک دن لگتا ہے۔",
+     "en": "Light reaches the Moon in a little over a second. To reach Voyager it needs a whole day.",
+     "hi": "रोशनी मून तक एक सेकंड से कुछ ज़्यादा में पहुँचती है। वॉयजर तक उसे पूरा एक दिन लगता है।"
+    },
+    {
+     "ur": "نومبر دو ہزار چھبیس میں یہ record بنا، اور اس سے پہلے کوئی مشین وہاں نہیں پہنچی تھی۔",
+     "en": "That record was set in November 2026, and no machine had been that far before.",
+     "hi": "नवंबर दो हज़ार छब्बीस में ये रिकॉर्ड बना, और इससे पहले कोई मशीन वहाँ नहीं पहुँची थी।"
+    },
+    {
+     "ur": "اس کی بجلی کم ہو رہی ہے۔ ایک دن وہ خاموش ہو جائے گا۔",
+     "en": "Its power is running down. One day it will go silent.",
+     "hi": "उसकी बिजली कम हो रही है। एक दिन वो ख़ामोश हो जाएगा।"
+    },
+    {
+     "ur": "لیکن وہ پھر بھی چلتا رہے گا، ہماری آوازیں ساتھ لیے ہوئے۔",
+     "en": "But it will still travel on, carrying our voices with it.",
+     "hi": "लेकिन वो फिर भी चलता रहेगा, हमारी आवाज़ें साथ लिए हुए।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "spacecraft",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "radio_dishes",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "spacecraft",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "star_orbits",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "slug": "pale-blue-dot",
+   "title_en": "You Are in This Dot",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "اس ایک نقطے میں آپ کا گھر ہے، آپ کا شہر ہے، اور پوری دنیا ہے!",
+     "en": "In this one dot are your home, your city and the entire world!",
+     "hi": "इस एक नुक़्ते में आपका घर है, आपका शहर है, और पूरी दुनिया है!"
+    },
+    {
+     "ur": "چودہ فروری انیس سو نوے کو Voyager 1 نے مڑ کر پیچھے دیکھا۔",
+     "en": "On 14 February 1990 Voyager 1 turned and looked back.",
+     "hi": "चौदह फ़रवरी उन्नीस सौ नब्बे को वॉयजर वन ने मुड़ कर पीछे देखा।"
+    },
+    {
+     "ur": "وہ planets سے بہت دور نکل چکا تھا، اور وہ یہاں واپس کبھی نہیں آنے والا تھا۔",
+     "en": "It was already far beyond the planets it had visited, and it was never coming back.",
+     "hi": "वो प्लैनेट्स से बहुत दूर निकल चुका था, और वो यहाँ वापस कभी नहीं आने वाला था।"
+    },
+    {
+     "ur": "اس نے کیا دیکھا؟",
+     "en": "What did it see?",
+     "hi": "उसने क्या देखा?"
+    },
+    {
+     "ur": "اندھیرے میں روشنی کا ایک چھوٹا سا نقطہ۔ وہ زمین تھی۔",
+     "en": "A tiny dot of light in the darkness. That was Earth.",
+     "hi": "अँधेरे में रोशनी का एक छोटा सा नुक़्ता। वो ज़मीन थी।"
+    },
+    {
+     "ur": "اس تصویر کو Pale Blue Dot کہتے ہیں۔",
+     "en": "The picture is called the Pale Blue Dot.",
+     "hi": "उस तस्वीर को पेल ब्लू डॉट कहते हैं।"
+    },
+    {
+     "ur": "پھر اس کے کیمرے ہمیشہ کے لیے بند کر دیے گئے۔",
+     "en": "Then its cameras were switched off for good.",
+     "hi": "फिर उसके कैमरे हमेशा के लिए बंद कर दिए गए।"
+    },
+    {
+     "ur": "یعنی اس نے جاتے جاتے آخری بار جنہیں دیکھا، ان میں ہم بھی تھے۔",
+     "en": "So among the last things it ever looked at was us.",
+     "hi": "यानी उसने जाते जाते आख़िरी बार जिन्हें देखा, उनमें हम भी थे।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "star_orbits",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "spacecraft",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "globe",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "spacecraft",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  }
+ ],
+ "id": "voyager-1-one-light-day-away",
+ "category_slug": "science-universe",
+ "title_en": "Voyager 1: The Farthest Thing We Ever Made",
+ "summary_en": "Voyager 1 left Earth in 1977. In November 2026 it became the first spacecraft one light-day away. This film follows its journey, its last look back, and the old computer that was repaired from 24 billion kilometres.",
+ "keywords": [
+  "Voyager 1",
+  "one light-day",
+  "interstellar space",
+  "NASA Voyager",
+  "Golden Record",
+  "Pale Blue Dot",
+  "space documentary"
+ ],
+ "origin": "curated",
+ "replaces": "",
+ "subject": "Voyager 1"
+}

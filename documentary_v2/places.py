@@ -9,7 +9,7 @@ from typing import Any
 
 SHARE = .6            # of the shots of every video are modelled 3D, not a picture shown in 3D space
 RECENT = 3            # a place of the last three films comes back only when it fits far better than any other, and never from the same side
-MIRROR = {"black_hole", "infall", "star_orbits", "spacetime", "merger", "radio_dishes", "coins", "laboratory", "hourglass", "mountains", "ocean_ship", "tulip_field", "canal_town", "castle", "jungle_temple", "lighthouse", "ice_ship", "ice_camp", "lifeboat", "airplane", "spacecraft", "excavation", "desert_pyramid", "planet"}      # may also be seen from the other side
+MIRROR = {"black_hole", "infall", "star_orbits", "spacetime", "merger", "radio_dishes", "coins", "laboratory", "hourglass", "mountains", "ocean_ship", "deep_sea", "diving_ball", "moon_ship", "mission_control", "tulip_field", "canal_town", "castle", "jungle_temple", "lighthouse", "ice_ship", "ice_camp", "lifeboat", "airplane", "spacecraft", "excavation", "desert_pyramid", "planet"}      # may also be seen from the other side
 SKIES = ("day", "gold", "dusk", "dawn", "night")
 OLD = r"\bindus\b|mohenjo|harapp|mesopotam|sumer|babylon|pharaoh|bronze age|b\.?c\.?e?\b"
 
@@ -17,8 +17,8 @@ OLD = r"\bindus\b|mohenjo|harapp|mesopotam|sumer|babylon|pharaoh|bronze age|b\.?
 PLACES: dict[str, tuple[str, int, bool, str, str]] = {
     "ice_ship": (r"pack ice|(stuck|trapped|frozen|held|caught)[^.]{0,30}\bice\b|\bice\b[^.]{0,30}(ship|hull|crush)|crushed", 3, True, r"\bships?\b|vessel", ""),
     "ice_camp": (r"\bcamps?\b|\btents?\b|sledges?|ice floe|\bsled|explorers?|blizzard|\bcold\b|minus|freez", 3, True, r"antarc|arctic|polar|\bice\b", ""),
-    "lifeboat": (r"lifeboats?|rowed|rowing|open boat|small boats?|\boars?\b|survivors?", 3, True, r"\bsea\b|ocean|\bships?\b", ""),
-    "ship_deck": (r"\bdeck\b|\bcrew\b|captain|\bcabin\b|on board|abandoned|nobody on|sailors?|below decks?", 3, True, r"\bships?\b|sailing", r"spacecraft|submarine"),
+    "lifeboat": (r"lifeboats?|rowed|rowing|open boat|small boats?|\boars?\b|survivors?", 3, True, r"\bsea\b|ocean|\bships?\b", r"in space|apollo"),
+    "ship_deck": (r"\bdeck\b|\bcrew\b|captain|\bcabin\b|on board|abandoned|nobody on|sailors?|below decks?", 3, True, r"\bships?\b|sailing", r"spacecraft|submarine|in space|apollo"),
     "under_ice": (r"\bdrill|under (the|this|that) ice|beneath (the|this|that) ice|ice core|borehole|kilomet\w+ of ice|metres of ice", 3, False, r"\bdrill|ice core|borehole", ""),
     "deep_sea": (r"submarine|sea ?bed|sea floor|ocean floor|\bwreck|deep sea|underwater|\bsank\b|divers?\b|sunk|\bdepths?\b", 3, False, r"\bsea\b|ocean|\bship", r"antarctic lake"),
     "lighthouse": (r"light ?house|\bkeepers?\b", 3, True, r"light ?house", ""),
@@ -27,6 +27,9 @@ PLACES: dict[str, tuple[str, int, bool, str, str]] = {
     "canal_town": (r"amsterdam|dutch|holland|haarlem|merchants?|\bcanals?\b|\bhouses?\b|\btown\b|\bstreets?\b|\bcity\b", 3, True, r"amsterdam|dutch|holland|haarlem|netherlands|venice|bruges", OLD),
     "auction_room": (r"auctions?|traders?|taverns?|\bbuyers?\b|bidd|\bsold\b|bargain|\bdeals?\b|contracts?", 3, False, r"1[5-8]\d\d", OLD),
     "coins": (r"guilders?|profits?|\bprices?\b|fortune|dollars|gold coins|bankrupt|\bdebts?\b|\bmoney\b|\brich\b|wealth|\bpaid\b|\bworth\b|shares?\b", 3, False, "", r"black hole|galax|" + OLD),
+    "diving_ball": (r"steel ball|bathyscaphe|submersible|\bdiv(ed?|es|ing)\b|kilomet\w+ (down|under)|\bdeeper\b|the bottom\b|pressure|\bdescen", 3, False, r"\bsea\b.{0,200}(deep|bottom)|deep sea|ocean floor|deepest", r"antarctic lake|\bspace"),
+    "moon_ship": (r"\bmoon\b|main ship|small ship|astronauts?|oxygen|in space|\bcrew\b|landing", 3, False, r"\bmoon\b.{0,4000}(apollo|astronaut|landing)|(apollo|astronaut|landing).{0,4000}\bmoon\b", ""),
+    "mission_control": (r"mission control|houston|engineers?|\bradio\b|\bnasa\b|\bcommands?\b|\bsignals?\b|on earth", 3, False, r"\bspace|nasa|apollo|voyager", ""),
     "rocket": (r"rockets?|\blaunch(ed|es)?\b|lift-?off|blasted off", 3, True, r"rocket|nasa|space", ""),
     "spacecraft": (r"spacecraft|space probe|\bprobes?\b|voyager|satellites?|orbiter|space telescope", 3, False, r"\bspace|nasa|planet|satellite", ""),
     "train": (r"\btrains?\b|railways?|railroad|locomotives?|\bstation\b", 3, True, r"railway|railroad|locomotive|\btrains?\b", ""),
@@ -36,12 +39,12 @@ PLACES: dict[str, tuple[str, int, bool, str, str]] = {
     "castle": (r"castles?|fortress|\bkings?\b|knights?|siege|\btowers?\b|\bqueen\b|\barmy\b", 3, True, r"castle|fortress|medieval|knight", OLD),
     "night_village": (r"\bvillages?\b|villagers?|\bnights?\b|\btown\b|\bhomes?\b|disappear", 3, False, r"\bvillage|villagers", OLD + r"|jungle|desert"),
     "hourglass": (r"years later|centur(y|ies)|decades|\btime\b|waited|forgotten|years ago|for years", 3, False, "", ""),
-    "ocean_ship": (r"\bships?\b|sailed|sailing|voyages?|harbour|\bfleet\b|\bstorms?\b|atlantic|\bat sea\b", 3, True, r"\bships?\b|sailing|sailed", r"spacecraft|pack ice"),
+    "ocean_ship": (r"\bships?\b|sailed|sailing|voyages?|harbour|\bfleet\b|\bstorms?\b|atlantic|\bat sea\b", 3, True, r"\bships?\b|sailing|sailed", r"spacecraft|pack ice|in space|apollo"),
     "mountains:polar": (r"antarctica?|arctic|\bice\b|glaciers?|\bsnow\b|south pole", 3, True, r"antarc|arctic|polar|glacier", ""),
     "mountains:volcano": (r"volcano\w*|erupt\w*|lava|\bash\b|crater", 3, True, r"volcan|erupt", ""),
     "mountains": (r"mountains?|himalaya\w*|\bpeaks?\b|summit|climb\w*|\bvalley\b", 3, True, r"mountain|himalaya|\bsummit", r"volcan|antarc|arctic|himalayan? border"),
     "modern_city": (r"offices?|\bcompany\b|skyscrapers?|new york|headquarters|wall street|investors?|\btoday\b|founders?|bank\b", 3, True, r"(19|20)\d\d", r"tulip|" + OLD),
-    "factory": (r"factor(y|ies)|machines?|production|industr\w+|\bengines?\b|workers?", 2, False, r"factor(y|ies)|machine|industr", r"tulip|" + OLD),
+    "factory": (r"factor(y|ies)|machinery|assembly line|production|industr\w+|\bengines?\b|workers?", 2, False, r"factor(y|ies)|machinery|industr", r"tulip|" + OLD),
     "archive": (r"letters?|documents?|\breports?\b|newspapers?|investigat\w+|\bcourt\b|\bwrote\b|diar(y|ies)|\bbooks?\b|\brecords?\b|\bwritten\b|scholars?|historians?|\bread\b", 2, False, "", ""),
     "excavation": (r"archaeolog\w+|excavat\w+|\bdug\b|\bburied\b|\bruins?\b|unearth\w*|diggers?|\bdiscover\w+", 3, True, r"archaeolog|excavat|unearth", ""),
     "desert_pyramid": (r"pyramids?|egypt\w*|pharaohs?|\bnile\b|\btombs?\b", 3, True, r"egypt|pharaoh", ""),
