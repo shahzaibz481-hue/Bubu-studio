@@ -60,7 +60,7 @@ def build(pid: str, pack: dict[str, Any], work: Path, version: int) -> list[dict
         if abs(frames - v["frames"]) > 2: raise RuntimeError(f"{name}: {frames} frames, expected {v['frames']}")
         A.soundtrack(pack, v, work, out); script = " ".join(x["ur"] for x in v["lines"]); finish(name, out / "mix.wav", "", script, out / "voice.wav")
         if mode == "main":
-            cuts = parts.cut_points(v)
+            cuts = parts.cut_points(v, pid=pid)
             for n, (a, b) in enumerate(zip(cuts, cuts[1:]), 1): p = parts.clip_plan(v, a, b, n, len(cuts) - 1); s, long = p["first"] / p["fps"], p["duration"]; finish(p["id"], out / "mix.wav", f"atrim={s:.4f}:{s + long:.4f},asetpts=PTS-STARTPTS,afade=t=in:d=0.12,afade=t=out:st={max(0, long - .25):.3f}:d=0.25", script, out / "voice.wav")
     from documentary_v2 import tall
     names = sorted(m["id"] for m in made if m["id"].startswith("part")); subs = Path(A.SUBS) / pid; film = next(i for i in A.load(A.DATA / "review_queue.json", []) if i["production_id"] == pid)

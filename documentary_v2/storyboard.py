@@ -146,14 +146,17 @@ def write_subtitles(plan: dict[str, Any], out: Path) -> dict[str, Path]:
 def end_card(plan: dict[str, Any]) -> tuple[str, str]:
     """What the viewer is asked to do at the end: a big line and a small one."""
     if plan["mode"] == "clip" and plan.get("whole") and not plan.get("next"): return ("The whole film is on YouTube", "Search for Bubu Noir")
-    if plan["mode"] == "clip": return (f"Part {plan['part'] + 1}: {plan['next']}" if plan.get("next") else "A new story every day", "Follow so you do not miss it")
-    if plan["mode"] == "short": return ("What do you think?", "Comment and follow for a new story every day")
+    if plan["mode"] == "clip": return (f"Part {plan['part'] + 1}: {plan['next']}" if plan.get("next") else "A new story every day", "Like, comment, and follow for the next part" if plan.get("next") else "Like, and tell us in the comments")
+    if plan["mode"] == "short": return ("What do you think?", "Tell us in the comments, and like if you did not know this")
     return ("", "Subscribe: a new documentary every day")
 
 
 def first_words(plan: dict[str, Any]) -> tuple[str, float]:
     """What the narrator says first, to be read in the first second by viewers without sound: everyday Urdu in English letters, and when it goes."""
     from documentary_v2 import roman
+    if plan.get("quick") and plan["mode"] == "clip":          # a part begins in the middle of the story: its own question makes a new viewer curious
+        for q in plan.get("lines") or []:
+            if q["ur"].rstrip().endswith("؟") and q.get("hi") and len(q["ur"].split()) > 3 and len(asked := roman.line(q["hi"], q["ur"])) <= 62: return asked, 3.6
     x = next(iter(plan.get("lines") or []), None)
     if not x or not x.get("hi"): return "", 0.0
     said = roman.line(x["hi"], x.get("ur", "")); short = ""

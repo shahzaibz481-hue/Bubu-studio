@@ -68,7 +68,7 @@ def sew(old: Path, folder: Path, todo: list[Span], first: int, frames: int, look
 def finish(pid: str, pack: dict[str, Any], v: dict[str, Any], todo: list[Span], work: Path, now: int, version: int) -> list[str]:
     from documentary_v2 import graphics
     tag = f"doc-v2-{pid}"; suffix = lambda n: f"_v{n}" if n > 1 else ""; fonts = str(graphics.ASSETS).replace(":", r"\:"); done = []
-    credit = "Sources: " + ", ".join(dict.fromkeys(s["title"].split(":")[0] for s in pack["sources"][:3])); at = parts.cut_points(v); n = len(at) - 1; close = parts.close_up(pid); jobs = [("main", None)] + [(p["id"], p) for p in (parts.clip_plan(v, a, b, k, n) for k, (a, b) in enumerate(zip(at, at[1:]), 1))]
+    credit = "Sources: " + ", ".join(dict.fromkeys(s["title"].split(":")[0] for s in pack["sources"][:3])); at = parts.cut_points(v, pid=pid); n = len(at) - 1; close = parts.close_up(pid); jobs = [("main", None)] + [(p["id"], p) for p in (parts.clip_plan(v, a, b, k, n) for k, (a, b) in enumerate(zip(at, at[1:]), 1))]
     for name, p in jobs:
         first, frames = (p["first"], p["frames"]) if p else (0, v["frames"]); here = overlap(todo, first, first + frames)
         if not here: continue
@@ -102,7 +102,7 @@ def main() -> int:
         R.encode(frames, s, e, v["fps"], work / f"new_{s:06d}.mp4")
     elif a.command == "finish": print("[redraw] ready:", finish(pid, pack, v, todo, work, int(want["now"]), version))
     else:
-        at = parts.cut_points(v); names = ["main"] + [f"part-{k:02d}" for k, (x, y) in enumerate(zip(at, at[1:]), 1) if overlap(todo, round(x * v["fps"]), round(y * v["fps"]))]
+        at = parts.cut_points(v, pid=pid); names = ["main"] + [f"part-{k:02d}" for k, (x, y) in enumerate(zip(at, at[1:]), 1) if overlap(todo, round(x * v["fps"]), round(y * v["fps"]))]
         names = still_ours(pid, names, A.load(A.DATA / "publish_log.json", []), datetime.now(timezone.utc)); print("[redraw] for approval:", names); revoice.apply(pid, version, names, want["why"])
     return 0
 

@@ -9,6 +9,7 @@ from documentary_v2.packs import DATA_SCENES
 
 CLOSE = 1.14            # how much closer the second view is
 MIN_VIEW = 2.0          # seconds a view stays at least
+OPEN, OPEN_CLOSE = 6.0, 1.3          # with a quick opening: for so many seconds a new view every MIN_VIEW seconds, and how close it goes
 PUSH = 10               # frames of the quick move at the very start
 
 
@@ -69,12 +70,13 @@ def bright_start(shots: list[dict[str, Any]], fps: float, first: int, last: int)
     return f"trim=start_frame={n},setpts=PTS-STARTPTS,tpad=start={n}:start_mode=clone," if n else ""
 
 
-def views(shots: list[dict[str, Any]], starts: list[float], fps: float, first: int, last: int) -> list[tuple[int, int]]:
-    """Frame ranges shown closer. Maps, charts and timelines always stay whole, so that nothing written on them is cut."""
+def views(shots: list[dict[str, Any]], starts: list[float], fps: float, first: int, last: int, quick: bool = False) -> list[tuple[int, int]]:
+    """Frame ranges shown closer. `quick`: in the first seconds the view also changes in the middle of a sentence. Maps, charts and timelines always stay whole, so that nothing written on them is cut."""
     spans, at = [], 0
     for s in shots: spans.append((at, at + s["frames"], s["scene"] in DATA_SCENES)); at += s["frames"]
     marks = [first]
-    for x in sorted({round(t * fps) for t in starts} | {a for a, _, _ in spans}):
+    beats = {first + round(k * MIN_VIEW * fps) for k in range(1, int(OPEN / MIN_VIEW) + 1)} if quick else set()
+    for x in sorted({round(t * fps) for t in starts} | {a for a, _, _ in spans} | beats):
         if first < x < last and x - marks[-1] >= MIN_VIEW * fps: marks.append(x)
     out = []
     for k, (a, b) in enumerate(zip(marks, [*marks[1:], last])):
@@ -85,12 +87,13 @@ def views(shots: list[dict[str, Any]], starts: list[float], fps: float, first: i
     return out
 
 
-def moves(shots: list[dict[str, Any]], starts: list[float], fps: int, first: int, last: int, size: tuple[int, int]) -> str:
+def moves(shots: list[dict[str, Any]], starts: list[float], fps: int, first: int, last: int, size: tuple[int, int], quick: bool = False) -> str:
     """A zoompan filter for the whole video. Empty when the video is only maps and charts."""
-    close = views(shots, starts, fps, first, last); at, flat = 0, False
+    close = views(shots, starts, fps, first, last, quick); at, flat = 0, False
     for s in shots:
         if at <= first < at + s["frames"]: flat = s["scene"] in DATA_SCENES
         at += s["frames"]
     z = "+".join(f"between(on,{a},{b - 1})" for a, b in close) or "0"; push = "" if flat else f"+{CLOSE - 1:.2f}*max(0,1-on/{PUSH})"
+    if quick and (near := [(a, b) for a, b in close if a < OPEN * fps]): push += f"+{OPEN_CLOSE - CLOSE:.2f}*(" + "+".join(f"between(on,{a},{b - 1})" for a, b in near) + ")"
     if not close and flat: return ""
     return f"zoompan=z='1+{CLOSE - 1:.2f}*min(1,{z}){push}':x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':d=1:s={size[0]}x{size[1]}:fps={fps},setsar=1,"

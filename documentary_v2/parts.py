@@ -17,8 +17,36 @@ from documentary_v2 import figures, pace, standards as S
 TOP = 490          # where the square picture begins on the tall screen; it is 1080 high
 
 
-def cut_points(v: dict[str, Any], n: int = S.CLIPS_PER_MAIN) -> list[float]:
-    """n + 1 times. Chooses the pauses that give the most even parts, preferring a new chapter."""
+HANGING = re.compile(r"^\W*(then|and|but|so|it|its|they|their|he|she|his|her|this|these|those|that|yet|also|perhaps|not|no|yes|other|others|some|there|here|still|because|after that|today (it|they)|the (next|same|other|answer|reason|strange))\b", re.I)
+SPEAKS = re.compile(r"^\W*(imagine|think|look|you|your|picture|what if|suppose|now (look|imagine|lift|think))\b", re.I)
+
+
+def opening_cost(line: dict[str, Any]) -> float:
+    """How badly a part would begin with this sentence, in seconds of uneven length it is worth. A viewer in the feed has not seen the part before it."""
+    said = str(line.get("en", "")); return -4 if SPEAKS.match(said) else 7 if HANGING.match(said) else -3 if said.rstrip().endswith("?") and len(said.split()) > 4 and not re.search(r"\b(it|its|they|them|he|she|him|her|this|that)\b", said, re.I) else 0
+
+
+def pause_before(a: dict[str, Any], b: dict[str, Any]) -> float:
+    """The cut between two sentences: close to the next one, so that a part begins with a voice and not with silence."""
+    return max((a["end"] + b["start"]) / 2, b["start"] - .15)
+
+
+def cut_points(v: dict[str, Any], n: int = S.CLIPS_PER_MAIN, pid: str = "") -> list[float]:
+    """n + 1 times. Chooses the pauses that give even parts which begin with a sentence that makes sense on its own, preferring a new chapter. `pid`: a finished film."""
+    if (made := re.search(r"-(\d{8})-", pid)) and made[1] < "20261228": return even_points(v, n)
+    lines, total = v["lines"], v["duration"]; opens = {pause_before(a, b): opening_cost(b) for a, b in zip(lines, lines[1:])}; pauses = list(opens); chapters = set(v["chapter_starts"][1:])
+    near = [sorted(pauses, key=lambda t, w=total * k / n: abs(t - w))[:9] for k in range(1, n)]; best = None
+    for pick in itertools.product(*near):
+        at = [0.0, *pick, total]; size = [b - a for a, b in zip(at, at[1:])]
+        if min(size) < S.CLIP_MIN_SECONDS + 1 or max(size) > S.CLIP_MAX_SECONDS - 1: continue
+        score = sum(max(0, abs(x - total / n) - 8) ** 2 + .3 * abs(x - total / n) for x in size) + sum(20 * (opens[t] - (3 if any(abs(t - c) < 1.2 for c in chapters) else 0)) for t in pick)          # up to 8 s longer or shorter costs almost nothing, a weak first sentence costs a lot
+        if best is None or score < best[0]: best = (score, at)
+    if best is None: raise RuntimeError("The documentary cannot be cut into six parts between sentences.")
+    return best[1]
+
+
+def even_points(v: dict[str, Any], n: int = S.CLIPS_PER_MAIN) -> list[float]:
+    """How films from before 28 December 2026 were cut. A correction of such a film must cut it in the same places."""
     lines, total = v["lines"], v["duration"]; pauses = [(a["end"] + b["start"]) / 2 for a, b in zip(lines, lines[1:])]; chapters = set(v["chapter_starts"][1:]); cost = lambda t, want: abs(t - want) - (3 if any(abs(t - c) < 1.2 for c in chapters) else 0)
     near = [sorted(pauses, key=lambda t, w=total * k / n: cost(t, w))[:4] for k in range(1, n)]; best = None
     for pick in itertools.product(*near):
@@ -32,11 +60,11 @@ def cut_points(v: dict[str, Any], n: int = S.CLIPS_PER_MAIN) -> list[float]:
 
 def long_points(v: dict[str, Any]) -> list[float]:
     """The same for a long film, which needs more parts: one after another, each up to the pause that lies nearest to its share."""
-    lines, total = v["lines"], v["duration"]; pauses = [(a["end"] + b["start"]) / 2 for a, b in zip(lines, lines[1:])]; n = round(total / 50); at = [0.0]
+    lines, total = v["lines"], v["duration"]; opens = {pause_before(a, b): opening_cost(b) for a, b in zip(lines, lines[1:])}; pauses = list(opens); n = round(total / 50); at = [0.0]
     for k in range(n - 1):
         want = at[-1] + (total - at[-1]) / (n - k); fit = [p for p in pauses if S.CLIP_MIN_SECONDS + 1 <= p - at[-1] <= S.CLIP_MAX_SECONDS - 1]
         if not fit: raise RuntimeError("The long documentary cannot be cut into parts between sentences.")
-        at.append(min(fit, key=lambda p: abs(p - want)))
+        at.append(min(fit, key=lambda p: abs(p - want) + opens[p]))
     if not S.CLIP_MIN_SECONDS <= total - at[-1] <= S.CLIP_MAX_SECONDS - 1: raise RuntimeError("The last part of the long documentary has the wrong length.")
     return [*at, total]
 
@@ -62,6 +90,16 @@ def close_up(pid: str = "") -> bool:
     return look.get("close_up") is True and not (made and made[1] < str(look.get("close_up_since", "")))
 
 
+def quick_open() -> bool:
+    """A new view every two seconds at the start, and the subject written over every part: only once the owner has seen it and said yes."""
+    p = Path("data/doc_v2/new_look.json"); return p.exists() and json.loads(p.read_text(encoding="utf-8")).get("quick_open") is True
+
+
+def badge(v: dict[str, Any], k: int, n: int, quick: bool) -> str:
+    """What stands over a part. With the subject, a viewer who has not seen the part before it knows what this is about."""
+    name = str(v.get("subject") or "").strip(); return f"{name}  |  Part {k}/{n}" if quick and 0 < len(name) <= 24 else f"Part {k}/{n}"
+
+
 def look(captions: Path, fonts: Path | str, close: bool = False, wide: list[tuple[float, float]] | None = None) -> str:
     """The wide picture on a tall screen: a soft copy behind, the film in the middle, title and subtitles above and below.
     `close`: a square picture over the full width; only while a chart, a map or a place name is on it (`wide`) is the wider cut shown."""
@@ -75,11 +113,11 @@ def look(captions: Path, fonts: Path | str, close: bool = False, wide: list[tupl
 def build(v: dict[str, Any], picture: Path, sound: Path, voice: Path, out: Path, credit: str, fonts: Path, long: bool = False) -> list[dict[str, Any]]:
     """Make every part. Returns, for each, its plan and finished files."""
     from documentary_v2 import graphics, storyboard as B
-    at = long_points(v) if long else cut_points(v); n = len(at) - 1; made = []; close = close_up(); names = [scene(v, a, b) for a, b in zip(at, at[1:])]
+    at = long_points(v) if long else cut_points(v); n = len(at) - 1; made = []; close, quick = close_up(), quick_open(); names = [scene(v, a, b) for a, b in zip(at, at[1:])]
     for k, (a, b) in enumerate(zip(at, at[1:]), 1):
-        p = {**clip_plan(v, a, b, k, n), "next": names[k] if k < (S.CLIPS_PER_MAIN if long else n) else ""}; shown = S.CLIPS_PER_MAIN if long else n; p["parts"] = shown; p["whole"] = long; d = out / p["id"]; d.mkdir(parents=True, exist_ok=True); start, long = p["first"] / p["fps"], p["duration"]; video = d / f"{p['id']}.mp4"
-        B.write_ass(p, p["scene"] or v["title"], credit, d / "captions.ass", badge=f"Part {k}/{shown}", close=close); subs = B.write_subtitles(p, d)
-        last = p["first"] + p["frames"]; lively = pace.bright_start(v["shots"], p["fps"], p["first"], last) + pace.moves(v["shots"], [x["start"] for x in v["lines"]], p["fps"], p["first"], last, (v["width"], v["height"])) + pace.rush(v["shots"], p["first"], last, (v["width"], v["height"]))
+        p = {**clip_plan(v, a, b, k, n), "next": names[k] if k < (S.CLIPS_PER_MAIN if long else n) else ""}; shown = S.CLIPS_PER_MAIN if long else n; p["parts"] = shown; p["whole"] = long; p["quick"] = quick; d = out / p["id"]; d.mkdir(parents=True, exist_ok=True); start, long = p["first"] / p["fps"], p["duration"]; video = d / f"{p['id']}.mp4"
+        B.write_ass(p, p["scene"] or v["title"], credit, d / "captions.ass", badge=badge(v, k, shown, quick), close=close); subs = B.write_subtitles(p, d)
+        last = p["first"] + p["frames"]; lively = pace.bright_start(v["shots"], p["fps"], p["first"], last) + pace.moves(v["shots"], [x["start"] for x in v["lines"]], p["fps"], p["first"], last, (v["width"], v["height"]), quick) + pace.rush(v["shots"], p["first"], last, (v["width"], v["height"]))
         graph = f"[0:v]trim=start_frame={p['first']}:end_frame={p['first'] + p['frames']},setpts=PTS-STARTPTS,{pace.vivid((v['width'], v['height']), p['fps'])}{pace.depth((v['width'], v['height']), p['fps'])}{lively}{look(d / 'captions.ass', fonts, close, p['charts'])}[v];[1:a]atrim={start:.4f}:{start + long:.4f},asetpts=PTS-STARTPTS,afade=t=in:d=0.12,afade=t=out:st={max(0, long - .25):.3f}:d=0.25[s]"
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(picture), "-i", str(sound), "-filter_complex", graph, "-map", "[v]", "-map", "[s]", "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-maxrate", "8M", "-bufsize", "12M", "-pix_fmt", "yuv420p", "-r", str(p["fps"]), "-frames:v", str(p["frames"]), "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-t", f"{long:.4f}", "-movflags", "+faststart", str(video)], check=True)
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{start:.4f}", "-t", f"{long:.4f}", "-i", str(voice), str(d / "voice.wav")], check=True)

@@ -26,7 +26,7 @@ class EverydayVoiceTest(unittest.TestCase):
 
     def test_stiff_words_and_weak_openings_are_refused(self):
         self.assertIn("شروع", everyday.stiff("اس کا آغاز ہوا۔")); self.assertEqual(everyday.stiff("یہ سب شروع ہوا۔"), "")
-        for t in ("In 1883 a mountain exploded.", "27 August 1883. It is morning.", "This story begins in 1976.", "Stop, do you know how Apple grew?"[6:]): self.assertTrue(everyday.weak_hook({"en": t, "ur": "ایک"}), t)
+        for t in ("In 1883 a mountain exploded.", "It was evening. The sky turned blood red.", "27 August 1883. It is morning.", "This story begins in 1976.", "Stop, do you know how Apple grew?"[6:]): self.assertTrue(everyday.weak_hook({"en": t, "ur": "ایک"}), t)
         self.assertEqual(everyday.weak_hook({"en": "People heard cannon fire. But there was no cannon.", "ur": "لوگوں نے توپ کی آواز سنی۔"}), "")
 
     def test_a_line_with_a_figure_is_not_taken_for_a_translation(self):
