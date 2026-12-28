@@ -35,6 +35,9 @@
     "doc2-20261225-business-bil-65565d7f-part-05|tiktok": {
       "24": {
         "views": 109
+      },
+      "48": {
+        "views": 111
       }
     },
     "doc2-20261225-business-bil-65565d7f-part-06|tiktok": {
@@ -93,7 +96,13 @@
         "views": 5
       }
     },
-    "doc2-20261225-business-bil-65565d7f|youtube": {},
+    "doc2-20261225-business-bil-65565d7f|youtube": {
+      "48": {
+        "views": 1,
+        "likes": 1,
+        "comments": 0
+      }
+    },
     "doc2-20261225-business-bil-65565d7f-short-01|youtube": {},
     "doc2-20261225-business-bil-65565d7f-short-02|youtube": {
       "24": {
@@ -102,21 +111,35 @@
         "comments": 0
       }
     },
-    "doc2-20261226-hidden-world-f2467d59|youtube": {},
+    "doc2-20261226-hidden-world-f2467d59|youtube": {
+      "24": {
+        "views": 7,
+        "likes": 0,
+        "comments": 0
+      }
+    },
     "doc2-20261226-hidden-world-f2467d59-short-01|youtube": {},
     "doc2-20261226-hidden-world-f2467d59-short-02|youtube": {},
-    "doc2-20261226-hidden-world-f2467d59-part-05|tiktok": {},
+    "doc2-20261226-hidden-world-f2467d59-part-05|tiktok": {
+      "24": {
+        "views": 10
+      }
+    },
     "doc2-20261226-hidden-world-f2467d59-part-06|tiktok": {},
     "doc2-20261226-hidden-world-f2467d59-short-01|tiktok": {},
     "doc2-20261226-hidden-world-f2467d59-short-02|tiktok": {},
-    "doc2-20261227-hidden-world-e326a727-part-01|tiktok": {},
+    "doc2-20261227-hidden-world-e326a727-part-01|tiktok": {
+      "6": {
+        "views": 4
+      }
+    },
     "doc2-20261227-hidden-world-e326a727-part-02|tiktok": {}
   },
   "days": {
     "2026-12-28": {
       "youtube": {
         "videos": 6,
-        "views": 41,
+        "views": 44,
         "likes": 3,
         "comments": 0,
         "shares": null,
@@ -125,7 +148,7 @@
       },
       "tiktok": {
         "videos": 18,
-        "views": 718,
+        "views": 719,
         "likes": 12,
         "comments": 0,
         "shares": 4,
@@ -142,7 +165,7 @@
         "followers": null
       },
       "facebook": {
-        "videos": 7,
+        "videos": 8,
         "views": null,
         "likes": 0,
         "comments": 2,
