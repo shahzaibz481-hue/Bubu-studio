@@ -273,5 +273,36 @@
         "url": "https://en.wikipedia.org/wiki/Lake_Vostok"
       }
     ]
+  },
+  {
+    "production_id": "doc2-20261228-history-civi-11dd5f5d",
+    "pack_id": "mohenjo-daro-water-city",
+    "topic": "Mohenjo-daro: The City That Mastered Water",
+    "category_slug": "history-civilizations",
+    "subject": "Mohenjo-daro",
+    "series_topic_id": null,
+    "status": "in_production",
+    "sources": [
+      {
+        "id": "unesco",
+        "title": "UNESCO World Heritage: Archaeological Ruins at Moenjodaro",
+        "url": "https://whc.unesco.org/en/list/138/"
+      },
+      {
+        "id": "natgeo",
+        "title": "National Geographic: Mohenjo Daro",
+        "url": "https://www.nationalgeographic.com/history/article/mohenjo-daro"
+      },
+      {
+        "id": "wiki",
+        "title": "Wikipedia: Mohenjo-daro",
+        "url": "https://en.wikipedia.org/wiki/Mohenjo-daro"
+      },
+      {
+        "id": "bath",
+        "title": "Wikipedia: Great Bath (citing J. M. Kenoyer)",
+        "url": "https://en.wikipedia.org/wiki/Great_Bath"
+      }
+    ]
   }
 ]

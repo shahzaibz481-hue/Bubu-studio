@@ -411,5 +411,30 @@
     "category_slug": "hidden-world-geography",
     "updated_at": "2026-12-27T21:32:53.773707+00:00",
     "slices": 29
+  },
+  {
+    "production_id": "doc2-20261228-history-civi-11dd5f5d",
+    "started_at": "2026-12-28T13:42:19.249353+00:00",
+    "status": "running",
+    "attempts": 1,
+    "stages": {
+      "research": {
+        "status": "done",
+        "at": "2026-12-28T13:42:19.249374+00:00"
+      },
+      "script": {
+        "status": "done",
+        "at": "2026-12-28T13:42:19.250839+00:00"
+      },
+      "fact_check": {
+        "status": "done",
+        "at": "2026-12-28T13:42:19.251507+00:00"
+      }
+    },
+    "log": [],
+    "title": "Mohenjo-daro: The City That Mastered Water",
+    "pack_id": "mohenjo-daro-water-city",
+    "category_slug": "history-civilizations",
+    "updated_at": "2026-12-28T13:42:19.251502+00:00"
   }
 ]
