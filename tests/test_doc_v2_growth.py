@@ -77,4 +77,15 @@ class Judging(unittest.TestCase):
         self.assertEqual(len(out["videos"]), 1, "a waiting video is no posted video"); v = out["videos"][0]; self.assertEqual((v["numbers"]["views"], v["diagnosis"]["code"]), (7, "not_shown")); self.assertIn("ctr", v["missing"]); self.assertEqual(out["sources"]["YouTube Analytics"]["state"], "unavailable"); self.assertEqual(history["videos"]["a|youtube"]["48"]["views"], 7); json.dumps(out)
 
 
+class PlainReasonsTest(unittest.TestCase):
+    def test_a_refusal_is_told_in_plain_words_without_keys(self):
+        self.assertIn("YouTube Analytics reports", G.clean("HttpError 403 insufficient authentication scopes ACCESS_TOKEN_SCOPE_INSUFFICIENT"))
+        self.assertIn("read_insights", G.clean("(#200) read_insights permission missing (https://x)"))
+        self.assertNotIn("SECRET", G.clean(ValueError("bad https://g/x?access_token=SECRET&b=1 access_token=SECRET")))
+
+    def test_the_next_script_opens_the_way_the_numbers_chose(self):
+        from documentary_v2 import script_writer
+        self.assertIn(script_writer.opening(), ("", *script_writer.OPENINGS.values())); self.assertEqual(set(script_writer.OPENINGS), {"number", "question", "scene"})
+
+
 if __name__ == "__main__": unittest.main()

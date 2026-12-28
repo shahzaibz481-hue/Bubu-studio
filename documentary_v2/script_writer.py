@@ -237,6 +237,16 @@ def scene_plan(w: Any, slug: str, pieces: list[tuple[str, int]]) -> list[list[st
 ARC = ("hook: the most surprising verified fact, then a question the film will answer", "context: where, when and who", "how it began or how it was built", "the central event or achievement, with its biggest numbers", "the human side or the evidence", "the turning point, problem or debate", "what it means today, and a memorable closing thought that answers the opening question")
 
 
+OPENINGS = {"number": "Open on the biggest true number of the facts.", "question": "Open with a question about the strangest fact that nobody can leave unanswered.", "scene": "Open inside one moment: what happens, what is seen or heard, as the facts tell it."}
+
+
+def opening() -> str:
+    """How the next script begins: the kind of first sentence that kept most viewers, or the one whose turn it is to be tested."""
+    try: kind = json.loads((Path(__file__).resolve().parents[1] / "data" / "doc_v2" / "growth.json").read_text())["next_film"]["hook_kind"]
+    except (OSError, ValueError, KeyError, TypeError): return ""
+    return OPENINGS.get(kind, "")
+
+
 def build(w: Any, slug: str, art: dict[str, Any], second: list[dict[str, str]], facts: list[dict[str, Any]], part: tuple[int, int] = (1, 1)) -> dict[str, Any]:
     ids = [f["id"] for f in facts]; by = {f["id"]: f for f in facts}; tail = f" This is part {part[0]} of {part[1]}." if part[1] > 1 else ""
     plan = w.json(f"Plan a 3.5 minute Urdu documentary about {art['title']}.{tail} Its 7 chapters are: " + "; ".join(f"{i + 1}) {a}" for i, a in enumerate(ARC)) + ".\nGive each chapter 2 to 5 fact numbers; use every fact in the chapter where it fits best; a fact may appear twice only if chapter 1 teases it. title_en: a gripping but honest English title of 4 to 9 words that names the subject. chapter titles: 2 to 5 English words. summary_en: two sentences. keywords: 6 English search phrases.\nFACTS:\n" + show(facts), obj(title_en=STR, summary_en=STR, keywords=arr(STR, 6, 6), chapters=arr(obj(title_en=STR, facts=arr({"type": "integer"}, 2, 6)), 7, 7)), temperature=.4, max_tokens=1000)
@@ -246,12 +256,12 @@ def build(w: Any, slug: str, art: dict[str, Any], second: list[dict[str, str]], 
     for k, (c, idx) in enumerate(zip(plan["chapters"], chosen)):
         use = [by[i] for i in idx] or facts[:3]; log(f"chapter {k + 1}: {len(use)} facts")
         owed = min(12, max(0, 70 * k - sum(packs.words(x["lines"]) for x in chapters)))      # words the chapters so far fell short by
-        lines, use = write_part(w, f"Film: {plan['title_en']}. Write chapter {k + 1} of 7: {ARC[k]}." + (f" The previous chapter ended with: {said}" if said else " The very first sentence is the hook: the single most shocking or strange fact of the whole film, best one with a huge or unbelievable number from the facts, in 6 to 14 plain words, or a question about it that nobody can leave unanswered. No date, no greeting, no introduction. The second line makes it bigger, the third one takes us to the place and the time.") + " Do not repeat the previous chapter." + (" The last line is a cliffhanger of at most 10 words that makes the listener need the next chapter, using only the facts." if k < 6 else " End with a thought that stays with the listener."), use, facts, 70 + owed, 82 + owed, (4, 7), [x for c in chapters for x in c["lines"]]); said = lines[-1]["ur"]
+        lines, use = write_part(w, f"Film: {plan['title_en']}. Write chapter {k + 1} of 7: {ARC[k]}." + (f" The previous chapter ended with: {said}" if said else " The very first sentence is the hook: the single most shocking or strange fact of the whole film, best one with a huge or unbelievable number from the facts, in 6 to 14 plain words, or a question about it that nobody can leave unanswered. No date, no greeting, no introduction." + (" " + opening()).rstrip() + " The second line makes it bigger, the third one takes us to the place and the time.") + " Do not repeat the previous chapter." + (" The last line is a cliffhanger of at most 10 words that makes the listener need the next chapter, using only the facts." if k < 6 else " End with a thought that stays with the listener."), use, facts, 70 + owed, 82 + owed, (4, 7), [x for c in chapters for x in c["lines"]]); said = lines[-1]["ur"]
         chapters.append({"key": f"c{k + 1}", "title_en": c["title_en"], "lines": lines, "sources": sorted({s for f in use for s in f["sources"]})})
     ideas = w.json(f"Plan 2 different vertical Shorts from this film. Each has one single idea, its own hook and 2 to 4 fact numbers. title_en: 4 to 9 English words that make people curious and are true.\nFACTS:\n{show(facts)}", obj(shorts=arr(obj(title_en=STR, facts=arr({"type": "integer"}, 2, 4)), 2, 2)), temperature=.5, max_tokens=700)["shorts"]; shorts = []
     for k, s in enumerate(ideas):
         use = [by[i] for i in dict.fromkeys(s["facts"]) if i in by] or facts[k:k + 3]; log(f"short {k + 1}: {s['title_en']}")
-        lines, use = write_part(w, f"Write the narration of a 35 second Short called '{s['title_en']}' about {art['title']}. The very first sentence is the hook: the strangest fact itself, best one with an unbelievable number from the facts, in 5 to 12 plain words, no date and no introduction. Name the subject by the third line. End with a question or a strong last thought.", use, facts, 95, 112, (6, 9))
+        lines, use = write_part(w, f"Write the narration of a 35 second Short called '{s['title_en']}' about {art['title']}. The very first sentence is the hook: the strangest fact itself, best one with an unbelievable number from the facts, in 5 to 12 plain words, no date and no introduction.{(" " + opening()).rstrip()} Name the subject by the third line. End with a question or a strong last thought.", use, facts, 95, 112, (6, 9))
         shorts.append({"slug": re.sub(r"[^a-z0-9]+", "-", s["title_en"].lower()).strip("-")[:50] or f"short-{k + 1}", "title_en": s["title_en"], "lines": lines, "sources": sorted({x for f in use for x in f["sources"]})})
     if (total := sum(packs.words(c["lines"]) for c in chapters)) < 445: raise ValueError(f"only {total} words, too short for three minutes")
     data = data_shots(art, w, facts)

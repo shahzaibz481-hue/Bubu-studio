@@ -34,7 +34,15 @@ WAITING = "YouTube gives this two to three days after posting"
 
 def load(path: Path, default: Any) -> Any: return json.loads(path.read_text(encoding="utf-8")) if path.exists() else default
 def video_id(row: dict[str, Any]) -> str: return (re.search(r"(?:v=|youtu\.be/|shorts/)([\w-]{11})", row["url"]) or [""] * 2)[1] if row["platform"] == "youtube" else row["url"].rstrip("/").rsplit("/", 1)[-1]
-def clean(exc: Exception) -> str: return re.sub(r"access_token=[^&\s]+|https?://\S+", "", f"{type(exc).__name__}: {exc}")[:220].strip()
+# What a platform's refusal means, in words the owner can act on; the full answer stays in the run's log.
+MEANING = (("SCOPE_INSUFFICIENT|insufficient authentication scopes", "YouTube needs one more permission from the owner for this (YouTube Analytics reports)"), ("valid insights metric|read_insights|pages_read_engagement|\\(#10\\)|\\(#200\\)", "The Facebook Page key may not read views yet (permission read_insights)"), ("invalid_grant", "The YouTube sign-in has expired and must be renewed once"), ("timed out|ConnectionError|HttpError 5|Max retries", "The platform did not answer; it is asked again in three hours"))
+
+
+def clean(exc: Exception | str) -> str:
+    text = exc if isinstance(exc, str) else f"{type(exc).__name__}: {exc}"
+    return next((plain for sign, plain in MEANING if re.search(sign, text, re.I)), "") or re.sub(r"access_token=[^&\s]+|https?://\S+", "", text)[:220].strip()
+
+
 
 
 # ------------------------------------------------------------------ the platforms' own interfaces
@@ -114,12 +122,12 @@ def facebook_videos(rows: list[dict[str, Any]], ask: Callable[..., dict[str, Any
     out: dict[str, dict[str, Any]] = {}; why = ""
     for r in rows[-40:]:
         v = video_id(r); a = ask(v, fields="likes.summary(true).limit(0),comments.summary(true).limit(0)")
-        if "error" in a: why = why or str(a["error"].get("message"))[:200]; continue
+        if "error" in a: why = why or clean(str(a["error"].get("message"))); continue
         got = out[v] = {k: a[k]["summary"].get("total_count") for k in ("likes", "comments") if (a.get(k) or {}).get("summary")}
         b = ask(f"{v}/video_insights")          # without a list Facebook gives every number it has; one retired name in a list would spoil them all
         seen = {m["name"]: (m.get("values") or [{}])[0].get("value") for m in b.get("data") or []}; num = lambda *names: next((seen[k] for k in names if isinstance(seen.get(k), (int, float))), None)
         if not out.get("told") and seen: print("[growth] Facebook gives:", ", ".join(sorted(seen))); out["told"] = {}
-        if not seen: why = why or str((b.get("error") or {}).get("message") or "The Page key may not read views (permission read_insights)")[:200]; continue
+        if not seen: told = str((b.get("error") or {}).get("message") or "an empty list"); why or print("[growth] Facebook answered:", told[:300]); why = why or clean(told if "error" in b else "read_insights"); continue
         whole, each = num("post_video_view_time", "total_video_view_total_time"), num("post_video_avg_time_watched", "total_video_avg_time_watched")
         got |= {k: v for k, v in {"views": num("fb_reels_total_plays", "blue_reels_play_count", "total_video_views", "post_video_views"), "reach": num("post_impressions_unique", "post_total_media_view_unique", "total_video_impressions_unique"), "watch_minutes": None if whole is None else round(whole / 60000, 1), "avg_seconds": None if each is None else round(each / 1000, 1)}.items() if v is not None}
     out.pop("told", None); return out, why
@@ -260,7 +268,7 @@ def run(data: Path, now: datetime, performance: list[dict[str, Any]], tiktok: di
     log = load(data / "publish_log.json", []); items = {i["production_id"]: i for i in load(data / "review_queue.json", [])}; rows = rows_of(log, items, now); reach = load(data / "youtube_reach.json", {}); state: dict[str, Any] = {}; why: dict[str, dict[str, str]] = {p: {} for p in METRICS}; got: dict[str, dict[str, dict[str, Any]]] = {p: {} for p in METRICS}
     def step(name: str, do: Callable[[], Any]) -> Any:
         try: x = do(); state[name] = {"state": "ok", "at": utc_now_iso()}; return x
-        except Exception as exc: state[name] = {"state": "unavailable", "reason": clean(exc), "at": utc_now_iso()}; print(f"::warning::{name}: {clean(exc)}"); return None
+        except Exception as exc: print(f"[growth] {name} answered: {type(exc).__name__}"); state[name] = {"state": "unavailable", "reason": clean(exc), "at": utc_now_iso()}; print(f"::warning::{name}: {clean(exc)}"); return None
     films = {r["video_id"]: r for r in rows if r["platform"] == "youtube"}
     for p in performance:      # the public counters, a few minutes old
         r = next((r for r in rows if (r["production_id"], r["platform"]) == (p["production_id"], p["platform"])), None)
