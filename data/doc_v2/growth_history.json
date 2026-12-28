@@ -118,6 +118,11 @@
         "views": 10,
         "likes": 0,
         "comments": 0
+      },
+      "48": {
+        "views": 11,
+        "likes": 0,
+        "comments": 0
       }
     },
     "doc2-20261226-hidden-world-f2467d59|youtube": {
@@ -134,7 +139,13 @@
         "comments": 0
       }
     },
-    "doc2-20261226-hidden-world-f2467d59-short-02|youtube": {},
+    "doc2-20261226-hidden-world-f2467d59-short-02|youtube": {
+      "24": {
+        "views": 10,
+        "likes": 1,
+        "comments": 0
+      }
+    },
     "doc2-20261226-hidden-world-f2467d59-part-05|tiktok": {
       "24": {
         "views": 10
@@ -145,15 +156,29 @@
         "views": 4
       }
     },
-    "doc2-20261226-hidden-world-f2467d59-short-01|tiktok": {},
+    "doc2-20261226-hidden-world-f2467d59-short-01|tiktok": {
+      "24": {
+        "views": 4
+      }
+    },
     "doc2-20261226-hidden-world-f2467d59-short-02|tiktok": {},
     "doc2-20261227-hidden-world-e326a727-part-01|tiktok": {
       "6": {
         "views": 4
       }
     },
-    "doc2-20261227-hidden-world-e326a727-part-02|tiktok": {},
-    "doc2-20261225-business-bil-65565d7f|facebook": {},
+    "doc2-20261227-hidden-world-e326a727-part-02|tiktok": {
+      "6": {
+        "views": 3
+      }
+    },
+    "doc2-20261225-business-bil-65565d7f|facebook": {
+      "48": {
+        "views": 5,
+        "likes": 0,
+        "comments": 0
+      }
+    },
     "doc2-20261225-business-bil-65565d7f-short-01|facebook": {
       "48": {
         "views": 4,
@@ -182,7 +207,13 @@
         "comments": 0
       }
     },
-    "doc2-20261226-hidden-world-f2467d59-short-02|facebook": {},
+    "doc2-20261226-hidden-world-f2467d59-short-02|facebook": {
+      "24": {
+        "views": 2,
+        "likes": 0,
+        "comments": 0
+      }
+    },
     "doc2-20261227-hidden-world-e326a727|youtube": {},
     "doc2-20261227-hidden-world-e326a727|facebook": {
       "6": {
@@ -192,13 +223,15 @@
       }
     },
     "doc2-20261227-hidden-world-e326a727-short-01|facebook": {},
-    "doc2-20261227-hidden-world-e326a727-short-01|youtube": {}
+    "doc2-20261227-hidden-world-e326a727-short-01|youtube": {},
+    "doc2-20261227-hidden-world-e326a727-short-02|youtube": {},
+    "doc2-20261227-hidden-world-e326a727-short-02|facebook": {}
   },
   "days": {
     "2026-12-28": {
       "youtube": {
-        "videos": 8,
-        "views": 44,
+        "videos": 9,
+        "views": 50,
         "likes": 3,
         "comments": 0,
         "shares": null,
@@ -224,13 +257,13 @@
         "followers": null
       },
       "facebook": {
-        "videos": 8,
+        "videos": 9,
         "views": 25,
         "likes": 0,
         "comments": 2,
         "shares": null,
         "watch_minutes": 1.0,
-        "followers": 1021
+        "followers": null
       }
     }
   }
