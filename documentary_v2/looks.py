@@ -150,7 +150,7 @@ def dress(pack: dict[str, Any], bundle: Path, remembered: list[dict[str, Any]], 
             for sky in skies[:3]:
                 for i in range(n):
                     cam = (seed_params.get("cam", turns[1]) + i) % n; key = (base, cam, f"{sky}{'~' * mirror}")
-                    if key not in avoid: taken.add(key); mine.add(key); in_video.add(key); lately.append(key); uses[name] = uses.get(name, 0) + 1; return {"scene": base, "cam": cam, "weight": 1.0, "params": {**seed_params.get("params", {}), **style, **places.extras(base, texts[c]), **({"sky": sky} if sky else {}), **({"mirror": True} if mirror else {})}}
+                    if key not in avoid: taken.add(key); mine.add(key); in_video.add(key); lately.append(key); uses[name] = uses.get(name, 0) + 1; return {"scene": base, "cam": cam, "weight": 1.0, "params": {**seed_params.get("params", {}), **style, **places.extras(base, texts[c], film), **({"sky": sky} if sky else {}), **({"mirror": True} if mirror else {})}}
         return None
     for c, sec in enumerate(sections):
         main = c < len(out["chapters"]); in_video = in_video if main and c else set(); n = SHOTS["main" if main else "short"]; goal = n if not pics else -(-n * 3 // 5)

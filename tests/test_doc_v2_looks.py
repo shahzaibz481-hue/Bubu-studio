@@ -33,6 +33,14 @@ class LooksTest(unittest.TestCase):
 
     def dress(self, pack, past=(), n=24, pid="x"): return looks.dress(PACKS[pack], self.dir, list(past), pid, fake(n))
 
+    def test_a_temple_and_a_cave_belong_to_their_own_story(self):
+        from documentary_v2 import places
+        self.assertEqual(places.extras("jungle_temple", "The jungle grew over it.", "Angkor in Cambodia. The jungle grew over it."), {"style": "khmer"})
+        self.assertEqual(places.extras("jungle_temple", "The jungle grew over it.", "The Maya built temples."), {})
+        cave = "A cave with a jungle inside. Trees grow where the roof fell in."
+        found = [name for _, name in places.fitting(cave, cave)]
+        self.assertEqual(found[0], "cave_jungle"); self.assertNotIn("jungle_temple", found)
+
     def test_a_film_is_mostly_modelled_3d_with_photographs_as_evidence(self):
         for name in PACKS:
             with self.subTest(name=name):

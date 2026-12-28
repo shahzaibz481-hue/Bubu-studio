@@ -9,7 +9,7 @@ from typing import Any
 
 SHARE = .6            # of the shots of every video are modelled 3D, not a picture shown in 3D space
 RECENT = 3            # a place of the last three films comes back only when it fits far better than any other, and never from the same side
-MIRROR = {"black_hole", "infall", "star_orbits", "spacetime", "merger", "radio_dishes", "coins", "laboratory", "hourglass", "mountains", "ocean_ship", "deep_sea", "diving_ball", "moon_ship", "mission_control", "tulip_field", "canal_town", "castle", "jungle_temple", "lighthouse", "ice_ship", "ice_camp", "lifeboat", "airplane", "spacecraft", "excavation", "desert_pyramid", "planet"}      # may also be seen from the other side
+MIRROR = {"black_hole", "infall", "star_orbits", "spacetime", "merger", "radio_dishes", "coins", "laboratory", "hourglass", "mountains", "ocean_ship", "deep_sea", "diving_ball", "moon_ship", "mission_control", "tulip_field", "canal_town", "castle", "jungle_temple", "cave_jungle", "lighthouse", "ice_ship", "ice_camp", "lifeboat", "airplane", "spacecraft", "excavation", "desert_pyramid", "planet"}      # may also be seen from the other side
 SKIES = ("day", "gold", "dusk", "dawn", "night")
 OLD = r"\bindus\b|mohenjo|harapp|mesopotam|sumer|babylon|pharaoh|bronze age|b\.?c\.?e?\b"
 
@@ -23,6 +23,7 @@ PLACES: dict[str, tuple[str, int, bool, str, str]] = {
     "deep_sea": (r"submarine|sea ?bed|sea floor|ocean floor|\bwreck|deep sea|underwater|\bsank\b|divers?\b|sunk|\bdepths?\b", 3, False, r"\bsea\b|ocean|\bship", r"antarctic lake"),
     "lighthouse": (r"light ?house|\bkeepers?\b", 3, True, r"light ?house", ""),
     "cave": (r"\bcaves?\b|cavern|underground|\btunnels?\b|\bmines?\b", 3, False, r"\bcaves?\b|cavern|\btunnels?\b|\bmines?\b", ""),
+    "cave_jungle": (r"jungle|\btrees?\b|forest|clouds?\b|sunlight|\bsun\b|\broof\b", 3, False, r"\bcaves?\b.{0,3000}(jungle|forest|trees)|(jungle|forest|trees).{0,3000}\bcaves?\b", r"\bspace|temple"),
     "tulip_field": (r"tulips?|\bbulbs?\b|flowers?|windmills?|\bfields?\b", 3, True, r"tulip|dutch|holland|netherlands|windmill", ""),
     "canal_town": (r"amsterdam|dutch|holland|haarlem|merchants?|\bcanals?\b|\bhouses?\b|\btown\b|\bstreets?\b|\bcity\b", 3, True, r"amsterdam|dutch|holland|haarlem|netherlands|venice|bruges", OLD),
     "auction_room": (r"auctions?|traders?|taverns?|\bbuyers?\b|bidd|\bsold\b|bargain|\bdeals?\b|contracts?", 3, False, r"1[5-8]\d\d", OLD),
@@ -35,7 +36,7 @@ PLACES: dict[str, tuple[str, int, bool, str, str]] = {
     "train": (r"\btrains?\b|railways?|railroad|locomotives?|\bstation\b", 3, True, r"railway|railroad|locomotive|\btrains?\b", ""),
     "airplane": (r"air(craft|liners?|planes?)|\bplanes?\b|\bpilots?\b|\bflights?\b|\bflew\b|cockpit", 3, True, r"air(craft|liner|plane)|\bflight\b|\bpilot", r"spacecraft"),
     "laboratory": (r"laborator|scientists?|bacteria|\bdna\b|\bsamples?\b|microb|virus|chemi(st|cal)|\btest(s|ed)\b|experiment|researchers?", 3, False, "", ""),
-    "jungle_temple": (r"jungle|rain ?forest|\bmayan?\b|aztec|temples?|pyramid", 3, True, r"jungle|rain ?forest|\bmayan?\b|aztec|amazon", ""),
+    "jungle_temple": (r"jungle|rain ?forest|\bmayan?\b|aztec|temples?|pyramid", 3, True, r"\bmayan?\b|aztec|temples?\b|pyramid", r"egypt"),
     "castle": (r"castles?|fortress|\bkings?\b|knights?|siege|\btowers?\b|\bqueen\b|\barmy\b", 3, True, r"castle|fortress|medieval|knight", OLD),
     "night_village": (r"\bvillages?\b|villagers?|\bnights?\b|\btown\b|\bhomes?\b|disappear", 3, False, r"\bvillage|villagers", OLD + r"|jungle|desert"),
     "hourglass": (r"years later|centur(y|ies)|decades|\btime\b|waited|forgotten|years ago|for years", 3, False, "", ""),
@@ -80,10 +81,11 @@ def fitting(section: str, film: str, asked: tuple[str, ...] = ()) -> list[tuple[
     return sorted(out, key=lambda x: (-x[0], x[1]))
 
 
-def extras(name: str, section: str) -> dict[str, Any]:
+def extras(name: str, section: str, film: str = "") -> dict[str, Any]:
     """Details of a place that follow from the words: money that falls, a jet instead of propellers."""
     if name == "coins": return {"crash": True} if re.search(r"crash|collaps|ruin|worthless|bankrupt|\bfell\b|\blost\b|debt", section, re.I) else {}
     if name == "airplane": return {"style": "jet"} if re.search(r"(19[6-9]|20)\d\d|\bjet\b", section, re.I) else {}
+    if name == "jungle_temple": return {"style": "khmer"} if re.search(r"angkor|khmer|cambodia", film or section, re.I) else {}      # never a Maya pyramid in Cambodia
     if name == "auction_room": return {"prize": "bulb" if re.search(r"tulip|bulb", section, re.I) else "book"}
     return {}
 

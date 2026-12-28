@@ -191,6 +191,68 @@ def cave(s):
     s.pick([([(-1.6, -9.5, .9), (-.6, -6.6, 1.0)], [(1, 6, 1), (.6, 10, 1.4)], 22), ([(4.4, -6, 3.6), (2.6, -4, 2.4)], [(0, 8, .4), (-.4, 10, .6)], 22), ([(-2.4, 2, -.4), (-1.4, 5, -.1)], [(1, 14, 2), (0, 18, 2.2)], 20)])
 
 
+def foliage(s):
+    """Real leaves instead of round crowns: `clump` adds them, `plant` puts them all into the scene as one mesh per green."""
+    parts = [([], []) for _ in range(4)]
+
+    def clump(x, y, z, r, count, size=1.0):
+        V, F = parts[s.rng.randrange(4)]
+        for _ in range(count):      # thickest at the outside of a flat crown
+            d = Vector((s.rng.gauss(0, 1), s.rng.gauss(0, 1), s.rng.gauss(0, 1))).normalized(); c = Vector((x, y, z)) + Vector((d.x, d.y, d.z * .55)) * r * s.rng.uniform(.55, 1.08); a = Vector((s.rng.gauss(0, 1), s.rng.gauss(0, 1), s.rng.gauss(0, .5))).normalized(); b = a.cross(d + Vector((0, 0, .6))).normalized(); k = size * s.rng.uniform(.28, .5); o = len(V)
+            V += [tuple(c - a * k), tuple(c + b * k * .5), tuple(c + a * k), tuple(c - b * k * .5)]; F.append((o, o + 1, o + 2, o + 3))
+
+    def plant(greens): [s.mesh("leaves", V, F, leaf) for (V, F), leaf in zip(parts, greens) if F]
+    return plant, clump
+
+
+def cave_jungle(s):
+    """A forest grows inside a giant cave where the roof has fallen in; daylight and mist come down on it."""
+    _studio(s, (.006, .010, .014)); hole_y, top = 40.0, 40.0
+    rock, soil, moss = s.mat("cavewall", (.27, .22, .17), rough=.85, vary=.5, scale=.3, bump=1.0), s.mat("soil", (.16, .125, .085), rough=.95, vary=.45, scale=.5, bump=.8), s.mat("moss", (.07, .14, .035), rough=.95, vary=.5, scale=.6, bump=.8)
+    trunk = s.mat("trunk", (.14, .09, .055), vary=.3, bump=.4); leaves = [s.mat(f"canopy{i}", c, vary=.4, scale=1.2, bump=.8) for i, c in enumerate(((.05, .20, .035), (.09, .27, .04), (.15, .30, .05), (.035, .14, .05)))]
+    n, m = 200, 150; ground = lambda x, y: 7.5 * math.exp(-((x / 17) ** 2 + ((y - hole_y) / 17) ** 2)) + .5 * math.sin(x * .5) * math.cos(y * .4)
+    v = []
+    for j in range(m + 1):
+        y = -34 + 134 * j / m
+        for i in range(n + 1):
+            a = TAU * i / n; r = 1 + .10 * math.sin(a * 5 + y * .11) + .06 * math.sin(a * 11 - y * .23) + .03 * math.sin(a * 23 + y * .6)
+            v.append((31 * r * math.cos(a) + 5 * math.sin(y * .045), y, (top + 4) * r * math.sin(a) - 4))
+    open_ = lambda x, y: (x / 13) ** 2 + ((y - hole_y) / 15) ** 2 < 1 + .10 * math.sin(5 * math.atan2(y - hole_y, x)) + .05 * math.sin(13 * math.atan2(y - hole_y, x))
+    faces = []
+    for j in range(m):
+        for i in range(n):
+            q = (j * (n + 1) + i, j * (n + 1) + i + 1, (j + 1) * (n + 1) + i + 1, (j + 1) * (n + 1) + i); x, y, z = (sum(v[k][c] for k in q) / 4 for c in range(3))
+            if not (z > top * .3 and open_(x, y)): faces.append(q)
+    s.mesh("walls", v, faces, rock, smooth=True); s.grid(76, 140, 90, 150, soil, lambda x, y: ground(x, y), loc=(0, 30, 0)); s.grid(44, 44, 60, 60, moss, lambda x, y: ground(x, y) + .12 - .012 * max(0, math.hypot(x, y - hole_y) - 13) ** 1.6, loc=(0, hole_y, 0)); s.box((0, 101, 14), (90, 1, 90), rock)
+    s.lathe([(.01, 0), (170, 0)], s.glow("daylight", (.62, .82, 1), 2.6), (0, hole_y, top + 22), 30)
+
+    plant, clump = foliage(s)
+
+    def tree(x, y, h):
+        z = ground(x, y); s.cyl((x, y, z - .5), (x + .05 * h, y, z + h), .035 * h, trunk, .016 * h, 7)
+        for _ in range(6): clump(x + s.rng.gauss(.02, .12) * h, y + s.rng.gauss(0, .12) * h, z + h * s.rng.uniform(.78, 1.06), h * s.rng.uniform(.12, .19), 110)
+    for _ in range(58):
+        a, r = s.rng.random() * TAU, 19 * math.sqrt(s.rng.random()); tree(r * math.cos(a), hole_y + r * math.sin(a), s.rng.uniform(7, 15) * (1.15 - r / 40))
+    for _ in range(9): a, r = s.rng.random() * TAU, s.rng.uniform(12, 20); x, y = r * math.cos(a), hole_y - abs(r * math.sin(a)); s.palm((x, y, ground(x, y)), s.rng.uniform(4, 7))
+    for _ in range(120): a, r = s.rng.random() * TAU, s.rng.uniform(4, 25); x, y = r * math.cos(a), hole_y + r * math.sin(a); clump(x, y, ground(x, y) + .3, s.rng.uniform(.6, 1.6), 40)
+    plant(leaves)
+    for _ in range(46):
+        x, y = s.rng.uniform(-24, 24), s.rng.uniform(-24, 16); r = s.rng.uniform(.3, 1.5)
+        if abs(x) > 5: s.ball((x, y, ground(x, y)), r, rock, 9, squash=.7)
+    ray = bpy.data.materials.new("shaft"); ray.use_nodes = True; nd, ln = ray.node_tree.nodes, ray.node_tree.links; nd.clear(); out, em, clear, mix = nd.new("ShaderNodeOutputMaterial"), nd.new("ShaderNodeEmission"), nd.new("ShaderNodeBsdfTransparent"), nd.new("ShaderNodeMixShader")
+    em.inputs[0].default_value, em.inputs[1].default_value = (.80, .92, 1, 1), 1.0; edge, soft, thin = nd.new("ShaderNodeLayerWeight"), nd.new("ShaderNodeMath"), nd.new("ShaderNodeMath"); soft.operation, thin.operation = "POWER", "MULTIPLY"; edge.inputs[0].default_value = .5; inv = nd.new("ShaderNodeMath"); inv.operation = "SUBTRACT"; inv.inputs[0].default_value, soft.inputs[1].default_value, thin.inputs[1].default_value = 1, 2.2, .13; ln.new(edge.outputs[1], inv.inputs[1]); ln.new(inv.outputs[0], soft.inputs[0]); ln.new(soft.outputs[0], thin.inputs[0]); ln.new(thin.outputs[0], mix.inputs[0])      # thin at the rim, so mist and light have no hard edge
+    ln.new(clear.outputs[0], mix.inputs[1]); ln.new(em.outputs[0], mix.inputs[2]); ln.new(mix.outputs[0], out.inputs[0])
+    for k in range(4): s.lathe([(5 + 2.6 * k, 4), (3.5 + 2.4 * k, top + 6)], ray, (1.2 * k - 2, hole_y, 0), 26)
+    for k in range(22):
+        cloud = s.ball((0, 0, 0), s.rng.uniform(3, 7), ray, 24, squash=.42); x, y, z = s.rng.uniform(-18, 14), hole_y + s.rng.uniform(-14, 10), s.rng.uniform(17, 28); s.on(lambda t, u, o=cloud, x=x, y=y, z=z, k=k: setattr(o, "location", (x + .55 * t, y, z + .3 * math.sin(t * .5 + k))))
+    area(s, (0, hole_y, top + 20), (0, hole_y, 0), 95000, (.86, .94, 1), 22); area(s, (-6, 8, 30), (2, 34, 4), 5200, (.55, .75, 1), 12); area(s, (0, -26, 15), (0, 10, 4), 5200, (1, .66, .38), 9)
+    s.water(9, 60, (-13, 2, .35), color=(.02, .11, .12), amp=.03, n=30, wl=.8)
+    for i, (x, y) in enumerate(((3.0, -7), (4.6, -9.5), (2.2, -12))): s.person([(x, y, .3), (x * .5, y + 15, .3)], COATS[(i * 2 + 2) % 6], .02 * i, .55)
+    for x, y in ((3.8, -6), (5.4, -11)): lamp(s, (x, y, 1.6), 260, (1, .62, .28), .15, flicker=.15)
+    s.birds((0, hole_y - 4, 24), 9, 10); falling(s, 60, (-14, 14, 24, 52, 4, 36), s.glow("mote", (.9, .97, 1), 1.0), .35, .3, .04)
+    s.pick([([(-3, -29, 4.5), (0, -22, 5.5)], [(0, 34, 15), (0, 38, 17)], 24), ([(19, 4, 17), (13, 8, 19)], [(-2, 40, 11), (-1, 41, 12)], 24), ([(6.5, 10, 2.2), (4, 14, 2.8)], [(0, 40, 19), (0, 41, 25)], 20)])
+
+
 def tulip_field(s):
     """Rows of tulips to the horizon and windmills turning."""
     s.sky(s.p.get("sky", "gold"), fog=.0035); s.grid(400, 400, 60, 60, s.mat("grass", (.10, .22, .05), vary=.35, scale=.5, bump=.4)); stem = s.mat("stem", (.07, .24, .05), rough=.7); cols = [s.mat(f"tulip{i}", c, rough=.5) for i, c in enumerate(((.82, .04, .05), (.95, .55, .03), (.86, .16, .38), (.42, .05, .42), (.92, .84, .78)))]
@@ -357,16 +419,28 @@ def laboratory(s):
 def jungle_temple(s):
     """A stepped temple rises out of the forest, birds and morning mist around it."""
     s.sky(s.p.get("sky", "dawn"), fog=.010); stone = s.mat("stone", (.42, .38, .28), rough=.9, vary=.35, scale=.8, bump=.5, brick=True); s.grid(300, 300, 100, 100, s.mat("floor", (.07, .13, .035), vary=.4, scale=.6, bump=.6), lambda x, y: .6 * math.sin(x * .2) * math.cos(y * .17) if math.hypot(x, y) > 18 else 0)
-    for k in range(9): w = 19 - k * 1.85; s.box((0, 0, 1.0 + k * 1.75), (w, w, 1.8), stone); s.box((0, 0, 1.85 + k * 1.75), (w + .3, w + .3, .14), stone)
-    for k in range(46): s.box((0, -9.7 + k * .172 - .2, .18 + k * .36), (3.2, .7, .38), stone)
-    for d in (-1, 1): s.box((0, 0, 0), (.001,) * 3, stone); q = s.box((d * 1.9, -5.9, 8.5), (.5, .7, 18.3), stone); q.rotation_euler.x = -math.atan(.172 / .36)
-    s.box((0, 0, 18.1), (4.4, 3.6, 2.8), stone); s.box((0, -1.82, 17.9), (1.0, .1, 2.0), s.mat("door", (.012, .01, .008))); s.box((0, 0, 19.8), (5.0, 4.1, .6), stone); s.box((0, .4, 21.2), (3.6, .7, 2.4), stone); trunk = s.mat("trunk", (.13, .085, .05), vary=.3, bump=.4); leaves = [s.mat(f"leaf{i}", c, vary=.4, scale=1.6, bump=.8) for i, c in enumerate(((.035, .15, .03), (.06, .20, .035), (.10, .20, .03), (.03, .11, .05)))]
+    if s.p.get("style") == "khmer":      # Angkor: terraces with five towers like lotus buds, a gallery and a causeway
+        def bud(x, y, z, r, h):
+            s.lathe([(r * 1.05, 0), (r * 1.05, h * .30), *[(r * q * k, h * (.30 + .60 * i / 8 + d)) for i, q in enumerate((1.14, 1.12, 1.05, .95, .82, .66, .47, .28)) for k, d in ((1.0, 0), (1.0, .045), (.88, .05))], (.02, h)], stone, (x, y, z), 16, smooth=False); [s.box((x + r * 1.05 * math.cos(q), y + r * 1.05 * math.sin(q), z + h * .15), (r * .8, r * .8, h * .30), stone, rot=q) for q in (0, math.pi / 2, math.pi, -math.pi / 2)]; s.box((x, y - r * 1.47, z + h * .12), (r * .42, .1, h * .2), dark)
+        dark = s.mat("door", (.012, .01, .008))
+        for k, (w, z, h) in enumerate(((34, 0, 2.2), (25, 2.2, 2.6), (17, 4.8, 3.4))): s.box((0, 0, z + h / 2), (w, w * .8, h), stone); s.box((0, 0, z + h), (w + .5, w * .8 + .5, .3), stone); s.box((0, -w * .4 - .7, z + h * .45), (3.0, 2.2, h * .9), stone)
+        for side in (-1, 1):
+            s.box((side * 9.5, -10.6, 4.2), (13, 1.6, .35), stone); s.box((side * 9.5, -10.6, 4.7), (13, 1.0, .7), stone); [s.box((side * (3.4 + k * 1.25), -11.2, 3.2), (.32, .32, 1.9), stone) for k in range(11)]; s.box((side * 9.5, -9.9, 3.2), (13, .2, 1.9), dark)
+        for x, y in ((-7, -5.2), (7, -5.2), (-7, 5.2), (7, 5.2)): bud(x, y, 8.2, 1.9, 8.5)
+        bud(0, 0, 8.2, 2.9, 14.5); s.box((0, -28, .25), (4.2, 30, .5), stone); [s.box((d * 2.2, -28, .7), (.3, 30, .4), stone) for d in (-1, 1)]
+    else:
+        for k in range(9): w = 19 - k * 1.85; s.box((0, 0, 1.0 + k * 1.75), (w, w, 1.8), stone); s.box((0, 0, 1.85 + k * 1.75), (w + .3, w + .3, .14), stone)
+        for k in range(46): s.box((0, -9.7 + k * .172 - .2, .18 + k * .36), (3.2, .7, .38), stone)
+        for d in (-1, 1): s.box((0, 0, 0), (.001,) * 3, stone); q = s.box((d * 1.9, -5.9, 8.5), (.5, .7, 18.3), stone); q.rotation_euler.x = -math.atan(.172 / .36)
+        s.box((0, 0, 18.1), (4.4, 3.6, 2.8), stone); s.box((0, -1.82, 17.9), (1.0, .1, 2.0), s.mat("door", (.012, .01, .008))); s.box((0, 0, 19.8), (5.0, 4.1, .6), stone); s.box((0, .4, 21.2), (3.6, .7, 2.4), stone)
+    trunk = s.mat("trunk", (.13, .085, .05), vary=.3, bump=.4); leaves = [s.mat(f"leaf{i}", c, vary=.4, scale=1.6, bump=.8) for i, c in enumerate(((.035, .15, .03), (.06, .20, .035), (.10, .20, .03), (.03, .11, .05)))]
+    plant, clump = foliage(s)
     for _ in range(150):
-        a, r = s.rng.random() * TAU, s.rng.uniform(16, 80); x, y = r * math.cos(a), r * math.sin(a)
+        a, r = s.rng.random() * TAU, s.rng.uniform(23 if s.p.get("style") == "khmer" else 16, 80); x, y = r * math.cos(a), r * math.sin(a)
         if y < -13 and abs(x) < 7: continue
-        h = s.rng.uniform(5, 11) * (.7 if y < 0 else 1); s.cyl((x, y, -1), (x, y, h), .22, trunk, .12, 7); [s.ball((x + s.rng.uniform(-1.6, 1.6), y + s.rng.uniform(-1.6, 1.6), h + s.rng.uniform(-.9, 1.4)), s.rng.uniform(1.3, 2.5), leaves[s.rng.randrange(4)], 9, squash=.7) for _ in range(4)]
+        h = s.rng.uniform(5, 11) * (.7 if y < 0 else 1); s.cyl((x, y, -1), (x, y, h), .22, trunk, .12, 7); [clump(x + s.rng.uniform(-1.6, 1.6), y + s.rng.uniform(-1.6, 1.6), h + s.rng.uniform(-.9, 1.4), s.rng.uniform(1.3, 2.4), 90) for _ in range(4)]
     for x, y in ((-6, -17), (7, -19), (-9, -14), (10, -14)): s.palm((x, y, 0), s.rng.uniform(5, 7))
-    [s.ball((s.rng.uniform(-9, 9), s.rng.uniform(-14, -10), .1), s.rng.uniform(.3, .8), leaves[k % 4], 8, squash=.6) for k in range(26)]; [s.person([(-1 + k, -34, 0), (-.6 + k * .6, -11, 0)], COATS[(k * 2 + 1) % 6], .1 * k, .5) for k in range(3)]; s.birds((0, -4, 21), 11, 14); area(s, (30, -40, 14), (0, 0, 8), 14000, (1, .62, .36), 9)
+    [clump(s.rng.uniform(-9, 9), s.rng.uniform(-14, -10), .2, s.rng.uniform(.4, .9), 40, .5) for _ in range(26)]; plant(leaves); [s.person([(-1 + k, -34, 0), (-.6 + k * .6, -11, 0)], COATS[(k * 2 + 1) % 6], .1 * k, .5) for k in range(3)]; s.birds((0, -4, 21), 11, 14); area(s, (30, -40, 14), (0, 0, 8), 14000, (1, .62, .36), 9)
     s.pick([([(-7, -44, 3.2), (-3, -36, 3.8)], [(0, 0, 9), (0, 0, 10)], 28), ([(38, -34, 27), (29, -38, 23)], [(0, 0, 8), (0, 0, 9)], 30), ([(2.4, -20, 1.5), (1.2, -17, 1.7)], [(0, 0, 10), (0, 0, 12.5)], 21)])
 
 
@@ -475,4 +549,4 @@ def diving_ball(s):
     s.pick([([(-6.5, -11, 1.0), (-4.5, -11.5, 2.2)], [(0, 0, 1.5), (0, 0, 1.4)], 28), ([(5.5, -8, -3.4), (4.2, -8.6, -2.2)], [(0, 0, 1.3), (0, 0, 1.3)], 27), ([(2.2, -5.2, .7), (1.2, -4.6, .3)], [(0, 0, .6), (0, 0, .3)], 26)])
 
 
-STORY: dict[str, Any] = {f.__name__: f for f in (moon_ship, mission_control, diving_ball, ice_ship, ice_camp, lifeboat, ship_deck, under_ice, deep_sea, lighthouse, cave, tulip_field, canal_town, auction_room, coins, rocket, spacecraft, train, airplane, laboratory, jungle_temple, castle, night_village, hourglass)}
+STORY: dict[str, Any] = {f.__name__: f for f in (moon_ship, mission_control, diving_ball, ice_ship, ice_camp, lifeboat, ship_deck, under_ice, deep_sea, lighthouse, cave, cave_jungle, tulip_field, canal_town, auction_room, coins, rocket, spacecraft, train, airplane, laboratory, jungle_temple, castle, night_village, hourglass)}
