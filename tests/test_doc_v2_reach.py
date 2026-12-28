@@ -45,6 +45,9 @@ class Reach(unittest.TestCase):
     def test_poster_words_are_short_or_the_whole_title(self):
         self.assertEqual(graphics.poster_words("Lake Vostok: The Lake Buried Under 4 km of Ice"), "4 KM UNDER ICE\nLake Vostok"); self.assertEqual(graphics.poster_words("The Bridge That Fell in a Storm at Night"), "The Bridge That Fell in a Storm at Night")
 
+    def test_a_finished_film_keeps_the_layout_it_was_made_with(self):
+        self.assertTrue(parts.close_up()); self.assertTrue(parts.close_up("doc2-20261228-history-x")); self.assertFalse(parts.close_up("doc2-20261227-hidden-world-e326a727"))
+
     def test_the_closer_layout(self):
         self.assertNotIn("1080:1080", parts.look(Path("a.ass"), "f")); self.assertIn("crop=1080:1080", parts.look(Path("a.ass"), "f", True)); self.assertIn("between(t", parts.look(Path("a.ass"), "f", True, [(1, 2)]))
         plan = {"mode": "clip", "width": 1080, "height": 1920, "fps": 24, "duration": 12, "cues": [], "charts": [], "next": "", "lines": [{"start": 0, "end": 5, "ur": UR, "en": "x", "hi": HI}]}

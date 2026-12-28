@@ -98,7 +98,7 @@ def poster_words(title: str, below: str = "") -> str:
     m = re.search(r"\$?\d[\d,.]*", core); rest = core[m.end():].split()[:3] if m else []
     while rest and rest[-1].lower() in SMALL_WORDS: rest.pop()
     short = ready.get(title) or (" ".join([m[0], *rest]) if m and rest and len(core[m.end():].split()) <= 3 else " ".join(words) if 1 < len(words) <= 5 else "")
-    return f"{short.upper()}\n{below or name}".strip() if short else f"{title} {below}".strip()
+    return f"{short.upper()}\n{below or name}".strip() if short else f"{title}\n{below}".strip()
 
 
 def make_thumbnail(frame: Path, title: str, out: Path, *, portrait: bool = False) -> Path:

@@ -32,10 +32,10 @@ def frames_of(video: Path) -> int:
     return int(subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-count_packets", "-show_entries", "stream=nb_read_packets", "-of", "csv=p=0", str(video)], check=True, capture_output=True, text=True).stdout.strip().strip(","))
 
 
-def make(films: list[tuple[Path, str]], sound: Path, chapters: list[dict[str, Any]], subject: str, credit: str, out: Path, fps: int = 24) -> Path:
+def make(films: list[tuple[Path, str]], sound: Path, chapters: list[dict[str, Any]], subject: str, credit: str, out: Path, fps: int = 24, close: bool | None = None) -> Path:
     """`films`: every part with the text of its English subtitle file. `chapters`: start and title. `sound`: any file with the whole film's sound."""
     from documentary_v2 import graphics, storyboard as B
-    cues, at, close = [], 0, parts.close_up()
+    cues, at, close = [], 0, parts.close_up() if close is None else close
     for video, vtt in films: cues += [{**c, "start": c["start"] + at / fps, "end": c["end"] + at / fps} for c in cues_of(vtt)]; at += frames_of(video)
     long = at / fps; plan = {"mode": "clip", "width": 1080, "height": 1920, "duration": long, "cues": [] if close else cues, "next": "", "part": 1, "parts": 1}; ass = B.write_ass(plan, "", credit, out.with_suffix(".ass"), badge=subject[:24])
     from PIL import Image, ImageDraw
@@ -62,7 +62,7 @@ def main() -> int:
     names = [f"part-{k:02d}" for k in range(1, S.CLIPS_PER_MAIN + 1)]
     for n in ("main", *names): A.download(tag, f"{n}{end}.mp4", work)
     subs = Path(A.SUBS) / a.pid; pack = next(p for p in A.packs.load_all(A.DATA / "packs") if p["id"] == item["pack_id"])
-    out = make([(work / f"{n}{end}.mp4", (subs / f"{n}_subtitles_en.vtt").read_text(encoding="utf-8")) for n in names], work / f"main{end}.mp4", item["chapters"], pack["subject"], "", work / f"{NAME}{end}.mp4", item["fps"]); bad = faults(out, item["duration_seconds"]); print(f"[tall] {out.name}: {out.stat().st_size / 1048576:.0f} MB", bad or "passed")
+    out = make([(work / f"{n}{end}.mp4", (subs / f"{n}_subtitles_en.vtt").read_text(encoding="utf-8")) for n in names], work / f"main{end}.mp4", item["chapters"], pack["subject"], "", work / f"{NAME}{end}.mp4", item["fps"], parts.close_up(a.pid)); bad = faults(out, item["duration_seconds"]); print(f"[tall] {out.name}: {out.stat().st_size / 1048576:.0f} MB", bad or "passed")
     if bad: return 1
     A.upload(tag, out); url = f"{S.RELEASE_BASE}{tag}/{out.name}"; A.verify_url(url, out.stat().st_size)
     def keep() -> None:

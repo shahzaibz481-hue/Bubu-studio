@@ -68,7 +68,7 @@ def sew(old: Path, folder: Path, todo: list[Span], first: int, frames: int, look
 def finish(pid: str, pack: dict[str, Any], v: dict[str, Any], todo: list[Span], work: Path, now: int, version: int) -> list[str]:
     from documentary_v2 import graphics
     tag = f"doc-v2-{pid}"; suffix = lambda n: f"_v{n}" if n > 1 else ""; fonts = str(graphics.ASSETS).replace(":", r"\:"); done = []
-    credit = "Sources: " + ", ".join(dict.fromkeys(s["title"].split(":")[0] for s in pack["sources"][:3])); at = parts.cut_points(v); n = len(at) - 1; jobs = [("main", None)] + [(p["id"], p) for p in (parts.clip_plan(v, a, b, k, n) for k, (a, b) in enumerate(zip(at, at[1:]), 1))]
+    credit = "Sources: " + ", ".join(dict.fromkeys(s["title"].split(":")[0] for s in pack["sources"][:3])); at = parts.cut_points(v); n = len(at) - 1; close = parts.close_up(pid); jobs = [("main", None)] + [(p["id"], p) for p in (parts.clip_plan(v, a, b, k, n) for k, (a, b) in enumerate(zip(at, at[1:]), 1))]
     for name, p in jobs:
         first, frames = (p["first"], p["frames"]) if p else (0, v["frames"]); here = overlap(todo, first, first + frames)
         if not here: continue
@@ -76,7 +76,7 @@ def finish(pid: str, pack: dict[str, Any], v: dict[str, Any], todo: list[Span], 
         if abs(had - frames) > 2: raise RuntimeError(f"{name}: {had} frames, expected {frames}")
         frames = had          # a corrected voice may have shortened the end by a frame or two
         if p: p["cues"] = [{**c, "start": c["start"] - first / v["fps"], "end": c["end"] - first / v["fps"]} for c in v["cues"] if first / v["fps"] <= c["start"] < (first + frames) / v["fps"]]
-        B.write_ass(p or v, v["title"], credit, ass, **({"badge": f"Part {p['part']}/{p['parts']}"} if p else {})); look = parts.look(ass, fonts) if p else f"ass={ass}:fontsdir={fonts}"
+        B.write_ass(p or v, v["title"], credit, ass, **({"badge": f"Part {p['part']}/{p['parts']}"} if p else {}), close=close); look = parts.look(ass, fonts, close, p["charts"]) if p else f"ass={ass}:fontsdir={fonts}"
         sew(old, work, todo, first, frames, look, v["fps"], "8M" if p else f"{min(6000, int(92 * 8192 / v['duration'] - 200))}k", new); a = M.analyse(new)
         bad = [x for x, ok in (("damaged", not a["decode_errors"]), ("length", a["frames"] == frames), ("sound length", a["av_gap"] <= .15), ("black", not a["black"]), ("frozen", not a["freeze"]), ("silence", not a["silence"])) if not ok]; print(f"[redraw] {name}: {a['frames']} frames, {a['lufs']} LUFS", bad or "passed", flush=True)
         if bad: raise RuntimeError(f"{name}: {', '.join(bad)}")

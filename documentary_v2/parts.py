@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import itertools
 import json
+import re
 import subprocess
 from pathlib import Path
 from typing import Any
@@ -43,9 +44,11 @@ def clip_plan(v: dict[str, Any], a: float, b: float, k: int, n: int) -> dict[str
     return {"id": f"part-{k:02d}", "mode": "clip", "part": k, "parts": n, "width": w, "height": h, "fps": v["fps"], "first": first, "frames": last - first, "duration": (last - first) / v["fps"], "lines": lines, "cues": cues, "chapter_starts": [0.0], "chapter_titles": [""], "scene": scene(v, a, b), "next": "", "charts": figures.charts(v["shots"], v["fps"], first, last), "voice_engines": v["voice_engines"], "title": v["title"]}
 
 
-def close_up() -> bool:
-    """The larger picture, the first words in big letters and the short poster words: only after the owner has said yes to the sample clip."""
-    p = Path("data/doc_v2/new_look.json"); return p.exists() and json.loads(p.read_text(encoding="utf-8")).get("close_up") is True
+def close_up(pid: str = "") -> bool:
+    """The larger picture, the first words in big letters and the short poster words, which the owner approved. `pid` is a finished film: it keeps
+    the layout it was made with, so films from before `close_up_since` answer no."""
+    p = Path("data/doc_v2/new_look.json"); look = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}; made = re.search(r"-(\d{8})-", pid)
+    return look.get("close_up") is True and not (made and made[1] < str(look.get("close_up_since", "")))
 
 
 def look(captions: Path, fonts: Path | str, close: bool = False, wide: list[tuple[float, float]] | None = None) -> str:
