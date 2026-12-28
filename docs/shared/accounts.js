@@ -18,8 +18,15 @@ const ytId=u=>(/(?:v=|youtu\.be\/|shorts\/)([\w-]{11})/.exec(u||"")||[])[1]||"",
 const get=async(u,d)=>{try{const r=await fetch(u+(u.includes("?")?"&":"?")+"t="+Date.now(),{cache:"no-store",signal:AbortSignal.timeout(12000)});return r.ok?await r.json():d}catch(e){return d}};
 let cache=null,at=0;
 function load(force){if(cache&&!force&&Date.now()-at<12e4)return cache;at=Date.now();
-  return cache=Promise.all([get(ROOT+"batches.json",{}),get(ROOT+"channel.json",{}),get(ROOT+"channel_audit.json",{}),get(ROOT+"facebook.json",{}),get(ROOT+"daily_stats.json",{}),get(ROOT+"shared/tiktok_links.json",{}),get(RAW+"main/data/stats/history.json",{}),get(V2+"publish_log.json",[]),get(V2+"review_queue.json",[]),get(V2+"tiktok_stats.json",{})])
-    .then(([batches,channel,audit,facebook,daily,tt,history,log,queue,pub])=>publicTikTok({batches:batches.batches||[],channel,audit,facebook,daily,tt,days:history.days||{},log,queue},pub))}
+  return cache=Promise.all([get(ROOT+"batches.json",{}),get(ROOT+"channel.json",{}),get(ROOT+"channel_audit.json",{}),get(ROOT+"facebook.json",{}),get(ROOT+"daily_stats.json",{}),get(ROOT+"shared/tiktok_links.json",{}),get(RAW+"main/data/stats/history.json",{}),get(V2+"publish_log.json",[]),get(V2+"review_queue.json",[]),get(V2+"tiktok_stats.json",{}),get(V2+"growth.json",{})])
+    .then(([batches,channel,audit,facebook,daily,tt,history,log,queue,pub,growth])=>publicTikTok({batches:batches.batches||[],channel,audit,facebook:ownFacebook(facebook,growth),daily,tt,days:history.days||{},log,queue},pub))}
+/* The documentaries' Facebook numbers are read by the documentary studio itself. The older counter fills in the cartoons.
+   Its error text can repeat what was sent to Facebook, so it is never shown as it is: a key must not reach the page. */
+function ownFacebook(F,g){
+  const mine=((g||{}).videos||[]).filter(v=>v.platform==="facebook"),by=new Map(mine.map(v=>[String(v.video_id),v])),old=(F.videos||[]).map(v=>{const x=by.get(String(v.id));by.delete(String(v.id));return x?{...v,...given(x.numbers)}:v});
+  const add=[...by.values()].map(v=>({id:String(v.video_id),title:v.title,url:v.url,created:v.published_at,published:true,film:true,...given(v.numbers)})),people=((g||{}).followers||{}).facebook;
+  return{...F,videos:[...old,...add],followers:F.followers??people,updated:mine.length&&!(ms(F.updated)>ms(g.checked_at))?g.checked_at:F.updated,error:F.error?(mine.length?null:String(F.error).replace(/[A-Za-z0-9_-]{40,}/g,"(hidden)")):null}}
+const given=n=>Object.fromEntries(["views","likes","comments"].filter(k=>(n||{})[k]!=null).map(k=>[k,n[k]]));
 /* Until TikTok is connected, the counters on its public pages are used: the studio reads them itself. */
 function publicTikTok(D,pub){if(((D.daily.platforms||{}).tiktok||{}).available||!pub.checked_at)return D;
   const days={...D.days},ds=Object.keys(pub.days||{}).sort();ds.forEach((d,i)=>{days[d]={...days[d],tiktok:{available:true,followers:pub.days[d].followers,views_total:pub.days[d].views_total,videos:i===ds.length-1?pub.videos:{}}}});
@@ -42,7 +49,7 @@ function posts(D,p){
   else if(p==="facebook"){
     const mine=new Map(docs.map(r=>[tail(r.url),r]));
     for(const v of(D.facebook.videos||[])){const n={views:v.views,likes:v.likes,comments:v.comments},r=mine.get(v.id);if(r){mine.delete(v.id);doc(r,n)}
-      else rows.push({title:v.title||"Facebook video",url:v.url,when:v.scheduled?(typeof v.scheduled==="number"?v.scheduled*1e3:v.scheduled):v.created,studio:v.batch?"cartoon":"other",kind:v.key?key(v.key):"Video",state:v.published===false?"scheduled":"posted",...n})}
+      else rows.push({title:v.title||"Facebook video",url:v.url,when:v.scheduled?(typeof v.scheduled==="number"?v.scheduled*1e3:v.scheduled):v.created,studio:v.film?"documentary":v.batch?"cartoon":"other",kind:v.key?key(v.key):"Video",state:v.published===false?"scheduled":"posted",...n})}
     mine.forEach(r=>doc(r))}
   else if(p==="tiktok"){
     items("tt_links");for(const r of rows){const m=/^scheduled:(.+)/.exec(r.url),k=m&&D.tt[m[1]];if(m)Object.assign(r,k&&k!=="stopped"?{url:k}:{url:"",state:k==="stopped"?"stopped":"unknown"});
