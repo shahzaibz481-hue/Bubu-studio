@@ -240,7 +240,8 @@ def advise(rows: list[dict[str, Any]], history: dict[str, Any], channel: dict[st
     sh, ma = ([same_age(r, history, 48) for r in rows if r["platform"] == "youtube" and r["mode"] == m] for m in ("short", "main")); sh, ma = [x for x in sh if x is not None], [x for x in ma if x is not None]
     if min(len(sh), len(ma)) >= ENOUGH and statistics.median(sh) >= 5 * max(1, statistics.median(ma)): say("studio", "Shorts are watched, the full films are not", f"{statistics.median(sh):.0f} views for a Short, {statistics.median(ma):.0f} for a film after two days. Shorts name the full film and link to it.", "growth_history.json")
     if why.get("instagram", {}).get("*"): say("owner", "Connect Instagram once, so that the studio can learn from it", why["instagram"]["*"], "docs/instagram.html")
-    if why.get("facebook", {}).get("*"): say("owner", "Let the Facebook Page key read views (permission read_insights)", why["facebook"]["*"], "Facebook")
+    if why.get("facebook", {}).get("*"): say("owner", "Let the Facebook Page key read views (permission read_insights)", why["facebook"]["*"], "ANALYTICS_PERMISSIONS_URDU.md")
+    if "permission" in why.get("youtube", {}).get("ctr", ""): say("owner", "Let YouTube tell how often each thumbnail is shown and clicked", why["youtube"]["ctr"], "ANALYTICS_PERMISSIONS_URDU.md")
     if not any(a["by"] == "studio" for a in out): say("wait", "Too few videos are two days old to compare hooks, times and topics", f"Each group needs {ENOUGH} videos. Until then the studio tries them in turn.", "growth_history.json")
     return out
 
