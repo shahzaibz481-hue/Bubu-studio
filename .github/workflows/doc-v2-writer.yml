@@ -16,6 +16,7 @@ jobs:
     if: github.ref == 'refs/heads/documentary-studio-v2'
     runs-on: ubuntu-latest
     timeout-minutes: 350
+    strategy: { fail-fast: false, matrix: { lane: [0, 1, 2] } }      # three writers, two categories each; the second and third rest while a film is drawn
     outputs: { more: "${{ steps.write.outputs.more }}" }
     steps:
       - uses: actions/checkout@v4
@@ -24,22 +25,24 @@ jobs:
         with: { python-version: "3.11" }
       - run: pip install -q numpy==1.26.4
       - name: Fill the list of subjects from Wikipedia when it runs low
+        if: matrix.lane == 0
         run: python -m documentary_v2.topic_bank
         continue-on-error: true
         timeout-minutes: 100
       - name: Look for pictures of every waiting script
+        if: matrix.lane == 0
         run: python -m documentary_v2.auto_producer scout --minutes 30
         continue-on-error: true
         timeout-minutes: 35
       # Half-written scripts are kept between runs, answer by answer.
       - uses: actions/cache/restore@v4
-        with: { path: /tmp/docv2-llm/answers, key: "writer-${{ github.run_id }}-${{ github.run_attempt }}", restore-keys: writer- }
+        with: { path: /tmp/docv2-llm/answers, key: "writer-${{ matrix.lane }}-${{ github.run_id }}-${{ github.run_attempt }}", restore-keys: "writer-${{ matrix.lane }}-\nwriter-" }
       - run: find /tmp/docv2-llm/answers -type f -mtime +14 -delete 2>/dev/null || true
       - id: write
-        run: python -m documentary_v2.auto_producer write --minutes 235
+        run: python -m documentary_v2.auto_producer write --minutes 235 --lane ${{ matrix.lane }} --lanes 3
       - if: always()
         uses: actions/cache/save@v4
-        with: { path: /tmp/docv2-llm/answers, key: "writer-${{ github.run_id }}-${{ github.run_attempt }}" }
+        with: { path: /tmp/docv2-llm/answers, key: "writer-${{ matrix.lane }}-${{ github.run_id }}-${{ github.run_attempt }}" }
 
   go_on:
     name: Go on writing until the reserve is full

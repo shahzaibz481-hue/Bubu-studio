@@ -268,11 +268,22 @@ def cmd_write(a: argparse.Namespace) -> int:
 
     Writes one after another until the reserve is full or the time is up; an unfinished script goes on in the next run."""
     from documentary_v2.llm import OutOfTime
-    until = time.time() + a.minutes * 60; more = True
+    lane, lanes = getattr(a, "lane", 0), getattr(a, "lanes", 1); until = lane_until(lane, datetime.now(timezone.utc), a.minutes); more = True
+    if until <= time.time(): print("[write] the machines are drawing tonight's film; this writer rests"); return output(more="")
     try:
-        while more and time.time() < until: more = write_one(until)
+        while more and time.time() < until: more = write_one(until, lane, lanes)
     except OutOfTime: print("[write] time is up; the next run goes on from here"); more = True
-    return output(more="true" if more else "false")
+    return output(more="true" if more else "")      # empty, not "false": with several writers GitHub keeps the last answer that is not empty
+
+
+def lane_until(lane: int, now: datetime, minutes: float) -> float:
+    """When this writer stops. Only the first one goes on while a film is drawn (13:00 to 22:00 UTC): GitHub lends 20 machines and the film uses 18."""
+    end = now + timedelta(minutes=minutes)
+    if lane:
+        stop = now.replace(hour=12, minute=50, second=0, microsecond=0)
+        if now.hour >= 22: stop += timedelta(days=1)
+        end = min(end, stop)
+    return end.timestamp()
 
 
 def store_refused() -> None:
@@ -281,13 +292,14 @@ def store_refused() -> None:
     if names: with_state(lambda: [topic_bank.refuse(DATA, n) for n in names], "doc-v2: subjects without enough sourced facts set aside")
 
 
-def write_one(until: float) -> bool:
-    """Write the next missing script. False when every coming day has one."""
+def write_one(until: float, lane: int = 0, lanes: int = 1) -> bool:
+    """Write the next missing script. False when every coming day has one. Several writers share the categories, so no two take the same subject."""
     from documentary_v2 import script_writer
     now = datetime.now(timezone.utc); history = load_topic_history(DATA / "topics.json"); everything = packs.load_all(DATA / "packs"); used = {h.get("pack_id") for h in history if h.get("status") != "superseded"}
     stock = load(DATA / "picture_stock.json", {}); spare = [p["category_slug"] for p in everything if p["id"] not in used and not looks.thin(p["id"], stock) and not packs.validate(p) and not packs.duplicate_reason(p, [o for o in everything if o["id"] in used], history, now)]; day = None
     for d in range(0 if not started_today(DATA, now) else 1, RESERVE_DAYS + 1):
         want = day_plan(DATA, now + timedelta(days=d)); want = want if d < 7 else {**want, "use_manual_topic": False}
+        if sorted({c.slug for c in WEEKLY_CATEGORIES.values()} | {want["category_slug"]}).index(want["category_slug"]) % lanes != lane: continue
         if want.get("use_manual_topic"):
             if next_ready_pack(DATA, want): continue
             day = want; break
@@ -295,7 +307,7 @@ def write_one(until: float) -> bool:
         else: day = want; break
     if day is None: print("[write] every coming day already has a script"); return False
     chosen = day["manual_topic"] if day.get("use_manual_topic") else ""
-    try: pack = script_writer.write_new_pack(DATA, day, now, None if chosen else consume_due_backlog_episode(DATA / "episode_backlog.json", DATA / "review_queue.json", now.strftime("%Y-%m-%d")), until=until)
+    try: pack = script_writer.write_new_pack(DATA, day, now, None if chosen or lane else consume_due_backlog_episode(DATA / "episode_backlog.json", DATA / "review_queue.json", now.strftime("%Y-%m-%d")), until=until)
     except SystemExit as exc:
         more = bool(script_writer.REFUSED); store_refused()
         if not chosen and more: print(exc); return True      # those subjects are set aside; the next ones get their turn
@@ -522,7 +534,7 @@ def cmd_preview(a: argparse.Namespace) -> int:
 
 
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); ap.add_argument("command", nargs="?", default="plan"); ap.add_argument("--work", default="/tmp/docv2"); ap.add_argument("--pid", default=""); ap.add_argument("--pack", default=""); ap.add_argument("--chunk", type=int, default=0); ap.add_argument("--group", choices=("main", "shorts"), default="main"); ap.add_argument("--minutes", type=float, default=320); ap.add_argument("--scheduled", action="store_true"); ap.add_argument("--again", action="store_true"); a = ap.parse_args(argv)
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); ap.add_argument("command", nargs="?", default="plan"); ap.add_argument("--work", default="/tmp/docv2"); ap.add_argument("--pid", default=""); ap.add_argument("--pack", default=""); ap.add_argument("--chunk", type=int, default=0); ap.add_argument("--group", choices=("main", "shorts"), default="main"); ap.add_argument("--minutes", type=float, default=320); ap.add_argument("--lane", type=int, default=0); ap.add_argument("--lanes", type=int, default=1); ap.add_argument("--scheduled", action="store_true"); ap.add_argument("--again", action="store_true"); a = ap.parse_args(argv)
     if in_actions() and os.environ.get("GITHUB_REF") != f"refs/heads/{BRANCH}":
         # The old daily job on `main` calls this module without a command. It must stay harmless.
         print("Documentary Studio V2 produces only from its own branch. Nothing was changed."); return 0

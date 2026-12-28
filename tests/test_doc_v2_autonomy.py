@@ -177,7 +177,23 @@ class Reserve(Folder):
             made.append(day["category_slug"]); return {**PACKS[0], "id": f"p{len(made)}", "subject": f"Subject {'abcdefghijklmnopqrstuvwxyz'[len(made)] * 4}", "title_en": f"{'abcdefghijklmnopqrstuvwxyz'[len(made)] * 9} title", "category_slug": day["category_slug"]}
         self.bank(x=[topic("Bad Subject")]); out = {}
         with patch.object(A, "DATA", self.d), patch.object(A, "with_state", lambda f, m: f()), patch.object(W, "write_new_pack", new), patch.object(packs, "similarity", return_value=0), patch.object(A, "output", lambda **k: out.update(k) or 0): A.cmd_write(types.SimpleNamespace(minutes=5))
-        self.assertEqual((len(made) - 1, out["more"]), (A.RESERVE_DAYS + 1, "false")); self.assertTrue(self.get(T.BANK)["topics"]["x"][0]["refused"])
+        self.assertEqual((len(made) - 1, out["more"]), (A.RESERVE_DAYS + 1, "")); self.assertTrue(self.get(T.BANK)["topics"]["x"][0]["refused"])
+
+    def test_three_writers_never_take_the_same_category_and_leave_the_machines_to_the_film(self):
+        took = {}
+        for lane in range(3):
+            made = took.setdefault(lane, [])
+            def new(data, day, now, episode=None, until=None): made.append(day["category_slug"]); raise llm.OutOfTime
+            for d in range(7):
+                class Now(datetime):
+                    @classmethod
+                    def now(cls, tz=None): return datetime(2027, 3, 1 + d, 2, tzinfo=timezone.utc)
+                with patch.object(A, "DATA", self.d), patch.object(A, "datetime", Now), patch.object(W, "write_new_pack", new):
+                    try: A.write_one(9e12, lane, 3)
+                    except llm.OutOfTime: pass
+        self.assertTrue(all(took.values())); self.assertFalse(set(took[0]) & set(took[1]) | set(took[1]) & set(took[2]) | set(took[0]) & set(took[2]))
+        at = lambda h: datetime(2027, 3, 1, h, tzinfo=timezone.utc); left = lambda lane, h: (A.lane_until(lane, at(h), 235) - at(h).timestamp()) / 60
+        self.assertEqual((left(0, 14), left(1, 2), left(2, 12), left(1, 23)), (235, 235, 50, 235)); self.assertLess(left(1, 15), 0)
 
     def test_a_half_finished_script_goes_on_in_the_next_run(self):
         out = {}
