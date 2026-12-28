@@ -31,7 +31,7 @@ def at(t: Any) -> datetime: d = datetime.fromisoformat(str(t)); return d if d.tz
 
 def scripts_ready(data: Path) -> int:
     history = load_topic_history(data / "topics.json"); used = {h.get("pack_id") for h in history if h.get("status") != "superseded"}; everything = packs.load_all(data / "packs"); made = [p for p in everything if p["id"] in used]
-    return sum(p["id"] not in used and not packs.validate(p) and not packs.duplicate_reason(p, made, history) for p in everything)
+    return sum(p["id"] not in used and not p.get("long") and not packs.validate(p) and not packs.duplicate_reason(p, made, history) for p in everything)
 
 
 def last_film(data: Path) -> datetime | None:
@@ -42,8 +42,9 @@ def look(data: Path, now: datetime, busy: dict[str, int]) -> dict[str, Any]:
     """What to start again and what to tell the owner. `busy`: runs going on or waiting, by workflow."""
     start: list[tuple[str, dict[str, str]]] = []; tell: list[str] = []; on = settings(data)["production"]; rows = load(data, "production_status.json")
     if not busy.get(PIPELINE) and not P.style_gate(data):
-        if any(r["status"] == "running" for r in rows): start.append((PIPELINE, {}))                           # its machine died; saved slices are used again
+        if any(r["status"] == "running" and not r.get("long") for r in rows): start.append((PIPELINE, {}))                           # its machine died; saved slices are used again
         elif on and 14 <= now.hour < 24 and not P.started_today(data, now): start.append((PIPELINE, {"scheduled": "true"}))      # GitHub skipped the 6 PM clock
+    if on and not start and not busy.get(PIPELINE) and 2 <= now.hour < 10 and P.long_work(data, now): start.append((PIPELINE, {"long": "true"}))          # by day the machines are free for Sunday's long film
     ready = scripts_ready(data); topics = topic_bank.left(data)
     if (ready < P.RESERVE_DAYS or topic_bank.stale(data, now)) and not busy.get(WRITER): start.append((WRITER, {}))
     if on and ready == 0: tell.append("Koi script tayyar nahi hai. Studio likhne ki koshish kar raha hai, lekin aaj ki documentary late ho sakti hai.")

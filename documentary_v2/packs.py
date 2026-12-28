@@ -78,7 +78,9 @@ def validate(pack: dict[str, Any]) -> list[str]:
     if pack.get("origin") == "local_model":
         told = [x.get("en", "") for c in ch for x in c.get("lines", [])]; bad += [f"told twice: {b}" for i, b in enumerate(told) if any(retold(a, b) for a in told[:i])] + thin_story(pack)
     if len(pack.get("shorts", [])) != S.SHORTS_PER_MAIN: bad.append(f"{len(pack.get('shorts', []))} Shorts, expected {S.SHORTS_PER_MAIN}")
-    if len(ch) != 7: bad.append(f"{len(ch)} chapters, expected 7")
+    if pack.get("long"):
+        if not 12 <= len(ch) <= 18: bad.append(f"{len(ch)} chapters, a long film has 12 to 18")
+    elif len(ch) != 7: bad.append(f"{len(ch)} chapters, expected 7")
     if not DATA_SCENES & {s["scene"] for c in ch for s in c["shots"]}: bad.append("no map, chart or timeline")
     if len({s["scene"] for c in ch for s in c["shots"]}) < 4: bad.append("fewer than four different 3D scenes")
     for c in ch + pack.get("shorts", []):

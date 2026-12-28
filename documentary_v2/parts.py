@@ -30,6 +30,17 @@ def cut_points(v: dict[str, Any], n: int = S.CLIPS_PER_MAIN) -> list[float]:
     return best[1]
 
 
+def long_points(v: dict[str, Any]) -> list[float]:
+    """The same for a long film, which needs more parts: one after another, each up to the pause that lies nearest to its share."""
+    lines, total = v["lines"], v["duration"]; pauses = [(a["end"] + b["start"]) / 2 for a, b in zip(lines, lines[1:])]; n = round(total / 50); at = [0.0]
+    for k in range(n - 1):
+        want = at[-1] + (total - at[-1]) / (n - k); fit = [p for p in pauses if S.CLIP_MIN_SECONDS + 1 <= p - at[-1] <= S.CLIP_MAX_SECONDS - 1]
+        if not fit: raise RuntimeError("The long documentary cannot be cut into parts between sentences.")
+        at.append(min(fit, key=lambda p: abs(p - want)))
+    if not S.CLIP_MIN_SECONDS <= total - at[-1] <= S.CLIP_MAX_SECONDS - 1: raise RuntimeError("The last part of the long documentary has the wrong length.")
+    return [*at, total]
+
+
 def scene(v: dict[str, Any], a: float, b: float) -> str:
     """The title of the chapter that fills most of this part."""
     ends = [*v["chapter_starts"][1:], v["duration"]]; shown = [max(0, min(b, e) - max(a, s)) for s, e in zip(v["chapter_starts"], ends)]
@@ -61,17 +72,17 @@ def look(captions: Path, fonts: Path | str, close: bool = False, wide: list[tupl
     return f"split=3[a][b][c];[a]{soft};[b]crop=1080:1080[fg];[c]crop=1440:1080,scale=1080:810:flags=lanczos[whole];[bg][fg]overlay=0:{TOP}:enable='not({when})'[one];[one][whole]overlay=0:{TOP + 135}:enable='{when}',{end}"
 
 
-def build(v: dict[str, Any], picture: Path, sound: Path, voice: Path, out: Path, credit: str, fonts: Path) -> list[dict[str, Any]]:
+def build(v: dict[str, Any], picture: Path, sound: Path, voice: Path, out: Path, credit: str, fonts: Path, long: bool = False) -> list[dict[str, Any]]:
     """Make every part. Returns, for each, its plan and finished files."""
     from documentary_v2 import graphics, storyboard as B
-    at = cut_points(v); n = len(at) - 1; made = []; close = close_up(); names = [scene(v, a, b) for a, b in zip(at, at[1:])]
+    at = long_points(v) if long else cut_points(v); n = len(at) - 1; made = []; close = close_up(); names = [scene(v, a, b) for a, b in zip(at, at[1:])]
     for k, (a, b) in enumerate(zip(at, at[1:]), 1):
-        p = {**clip_plan(v, a, b, k, n), "next": names[k] if k < n else ""}; d = out / p["id"]; d.mkdir(parents=True, exist_ok=True); start, long = p["first"] / p["fps"], p["duration"]; video = d / f"{p['id']}.mp4"
-        B.write_ass(p, p["scene"] or v["title"], credit, d / "captions.ass", badge=f"Part {k}/{n}", close=close); subs = B.write_subtitles(p, d)
+        p = {**clip_plan(v, a, b, k, n), "next": names[k] if k < (S.CLIPS_PER_MAIN if long else n) else ""}; shown = S.CLIPS_PER_MAIN if long else n; p["parts"] = shown; p["whole"] = long; d = out / p["id"]; d.mkdir(parents=True, exist_ok=True); start, long = p["first"] / p["fps"], p["duration"]; video = d / f"{p['id']}.mp4"
+        B.write_ass(p, p["scene"] or v["title"], credit, d / "captions.ass", badge=f"Part {k}/{shown}", close=close); subs = B.write_subtitles(p, d)
         last = p["first"] + p["frames"]; lively = pace.bright_start(v["shots"], p["fps"], p["first"], last) + pace.moves(v["shots"], [x["start"] for x in v["lines"]], p["fps"], p["first"], last, (v["width"], v["height"])) + pace.rush(v["shots"], p["first"], last, (v["width"], v["height"]))
         graph = f"[0:v]trim=start_frame={p['first']}:end_frame={p['first'] + p['frames']},setpts=PTS-STARTPTS,{pace.vivid((v['width'], v['height']), p['fps'])}{pace.depth((v['width'], v['height']), p['fps'])}{lively}{look(d / 'captions.ass', fonts, close, p['charts'])}[v];[1:a]atrim={start:.4f}:{start + long:.4f},asetpts=PTS-STARTPTS,afade=t=in:d=0.12,afade=t=out:st={max(0, long - .25):.3f}:d=0.25[s]"
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(picture), "-i", str(sound), "-filter_complex", graph, "-map", "[v]", "-map", "[s]", "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-maxrate", "8M", "-bufsize", "12M", "-pix_fmt", "yuv420p", "-r", str(p["fps"]), "-frames:v", str(p["frames"]), "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-t", f"{long:.4f}", "-movflags", "+faststart", str(video)], check=True)
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{start:.4f}", "-t", f"{long:.4f}", "-i", str(voice), str(d / "voice.wav")], check=True)
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{graphics.best_moment(picture, v, d, start, start + long):.2f}", "-i", str(picture), "-vf", pace.vivid((v["width"], v["height"]), p["fps"])[:-1], "-frames:v", "1", str(d / "still.png")], check=True)
-        made.append({"plan": p, "video": video, "thumb": graphics.make_thumbnail(d / "still.png", graphics.poster_words(p["scene"] or v["title"], f"Part {k}/{n}") if close else f"{p['scene'] or v['title']} Part {k}/{n}", d / f"{p['id']}.jpg", portrait=True), "subs": subs, "voice": d / "voice.wav"})
+        made.append({"plan": p, "video": video, "thumb": graphics.make_thumbnail(d / "still.png", graphics.poster_words(p["scene"] or v["title"], f"Part {k}/{shown}") if close else f"{p['scene'] or v['title']} Part {k}/{shown}", d / f"{p['id']}.jpg", portrait=True), "subs": subs, "voice": d / "voice.wav"})
     return made

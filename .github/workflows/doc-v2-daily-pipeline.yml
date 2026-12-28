@@ -12,6 +12,10 @@ on:
         description: Stop if today's documentary is already made
         type: boolean
         default: false
+      long:
+        description: Go on with Sunday's long film (by day only)
+        type: boolean
+        default: false
   push:
     branches: [documentary-studio-v2]
     paths: [data/doc_v2/production_request.json]
@@ -34,6 +38,7 @@ jobs:
       pid: ${{ steps.plan.outputs.pid }}
       main: ${{ steps.plan.outputs.chunks_main }}
       shorts: ${{ steps.plan.outputs.chunks_shorts }}
+      long: ${{ steps.plan.outputs.long }}
       behind: ${{ steps.plan.outputs.behind }}
     steps:
       - uses: actions/checkout@v4
@@ -47,9 +52,10 @@ jobs:
         env:
           PACK: ${{ inputs.pack }}
           SCHEDULED: ${{ inputs.scheduled }}
+          LONG: ${{ inputs.long }}
         run: |
           if [ "${{ github.event_name }}" = push ]; then PACK=$(python -c "import json;print(json.load(open('data/doc_v2/production_request.json')).get('pack',''))"); fi
-          args=(); [ -n "$PACK" ] && args+=(--pack "$PACK"); [ "$SCHEDULED" = true ] && args+=(--scheduled)
+          args=(); [ -n "$PACK" ] && args+=(--pack "$PACK"); [ "$SCHEDULED" = true ] && args+=(--scheduled); [ "$LONG" = true ] && args+=(--long)
           python -m documentary_v2.auto_producer plan "${args[@]}"
 
   render_main:
@@ -122,7 +128,7 @@ jobs:
   spare_scripts:
     name: Ask for the next spare script
     needs: plan
-    if: needs.plan.outputs.pid != ''
+    if: needs.plan.outputs.pid != '' && needs.plan.outputs.long != 'true'
     runs-on: ubuntu-latest
     steps:
       - run: gh workflow run doc-v2-writer.yml --repo "$GITHUB_REPOSITORY" --ref documentary-studio-v2
@@ -138,7 +144,7 @@ jobs:
   resume:
     name: Continue after a failure
     needs: [plan, finish_main, finish_shorts]
-    if: ${{ !cancelled() && needs.plan.outputs.pid != '' && !startsWith(needs.plan.outputs.pid, 'style-sample') && (needs.finish_main.result == 'failure' || needs.finish_shorts.result == 'failure') }}
+    if: ${{ !cancelled() && needs.plan.outputs.pid != '' && needs.plan.outputs.long != 'true' && !startsWith(needs.plan.outputs.pid, 'style-sample') && (needs.finish_main.result == 'failure' || needs.finish_shorts.result == 'failure') }}
     runs-on: ubuntu-latest
     steps:
       # The planner stops a production after four attempts, so this cannot loop forever.

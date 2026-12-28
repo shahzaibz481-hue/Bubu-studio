@@ -75,8 +75,8 @@ function blockingReasons(i){
   if((qc.checks||[]).some(c=>!c.passed&&(c.severity||"error")==="error"))out.push("qc_check_failed");
   if(i.render_engine!=="blender_3d")out.push("not_blender_3d");
   if(!String(i.video_url||"").startsWith("https://"))out.push("no_video_url");
-  if(!(mb>0&&mb<=100))out.push("file_size");
-  if(!(s>=LEN[m][0]&&s<=LEN[m][1]))out.push("duration");
+  const big=i.long===true&&m==="main";if(!(mb>0&&mb<=(big?200:100)))out.push("file_size");
+  const len=big?[480,720]:LEN[m];if(!(s>=len[0]&&s<=len[1]))out.push("duration");
   if(i.output_resolution!==RES[m])out.push("resolution");
   if(qc.cinematic_3d_verified!==true)out.push("3d_not_verified");
   if(m==="main"&&qc.data_graphics_present!==true)out.push("no_data_graphics");

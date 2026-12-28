@@ -7,9 +7,10 @@ from __future__ import annotations
 from typing import Any
 
 MAIN_MIN_SECONDS, MAIN_TARGET_SECONDS, MAIN_MAX_SECONDS = 180.0, 210.0, 240.0
+LONG_MIN_SECONDS, LONG_MAX_SECONDS = 480.0, 720.0   # Sunday's long film, for watch time (the owner chose it on 28 Dec 2026)
 SHORT_MIN_SECONDS, SHORT_MAX_SECONDS = 30.0, 60.0
 CLIP_MIN_SECONDS, CLIP_MAX_SECONDS = 15.0, 60.0   # "Part 1" to "Part 6", cut from the main documentary
-MAX_FILE_SIZE_MB = 100.0
+MAX_FILE_SIZE_MB, LONG_FILE_SIZE_MB = 100.0, 200.0
 FPS = 24
 SAMPLE_MIN_SECONDS, SAMPLE_MAX_SECONDS = 12.0, 18.0   # a style clip the owner approves before full production
 RESOLUTION = {"main": "1920x1080", "short": "1080x1920", "clip": "1080x1920", "sample": "1920x1080"}
@@ -20,7 +21,9 @@ REPO = "shahzaibz481-hue/Bubu-studio"
 RELEASE_BASE = f"https://github.com/{REPO}/releases/download/"
 
 
-def duration_ok(mode: str, seconds: float) -> bool:
+def duration_ok(mode: str, seconds: float, long: bool = False) -> bool:
+    if mode == "main" and long:
+        return LONG_MIN_SECONDS <= seconds <= LONG_MAX_SECONDS
     if mode == "main":
         return MAIN_MIN_SECONDS <= seconds <= MAIN_MAX_SECONDS
     if mode == "sample":
@@ -46,8 +49,9 @@ def blocking_reasons(item: dict[str, Any]) -> list[str]:
     if any(not c.get("passed") and c.get("severity", "error") == "error" for c in qc.get("checks") or []): out.append("qc_check_failed")
     if item.get("render_engine") != "blender_3d": out.append("not_blender_3d")
     if not str(item.get("video_url") or "").startswith("https://"): out.append("no_video_url")
-    if not 0 < size <= MAX_FILE_SIZE_MB: out.append("file_size")
-    if not duration_ok(mode, seconds): out.append("duration")
+    long = item.get("long") is True and mode == "main"
+    if not 0 < size <= (LONG_FILE_SIZE_MB if long else MAX_FILE_SIZE_MB): out.append("file_size")
+    if not duration_ok(mode, seconds, long): out.append("duration")
     if item.get("output_resolution") != RESOLUTION[mode]: out.append("resolution")
     if qc.get("cinematic_3d_verified") is not True: out.append("3d_not_verified")
     if mode == "main" and qc.get("data_graphics_present") is not True: out.append("no_data_graphics")

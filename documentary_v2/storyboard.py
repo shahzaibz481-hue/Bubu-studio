@@ -12,6 +12,7 @@ from documentary_v2.graphics import ENGLISH
 CAPTION = "en"   # subtitles on the picture; the narration itself is Urdu
 GAP = {"main": .36, "short": .20, "sample": .36}
 LEAD, CHAPTER_GAP, TAIL = {"main": .7, "short": .12, "sample": .5}, .75, {"main": 2.4, "short": .7, "sample": 1.4}
+LONG = (500.0, 700.0, 600.0)          # the same for Sunday's long film
 SAFE = {"main": (186.0, 234.0, 212.0), "short": (32.0, 57.5, 40.0), "sample": (12.5, 16.0, 14.5)}   # low, high, aim
 WIDTH = {"main": 1500, "short": 880, "clip": 940, "sample": 1500}
 SIZE = {"main": 54, "short": 66, "clip": 58, "sample": 54}
@@ -42,14 +43,14 @@ def tone(text: str, first: bool, last: bool, who: str = "narrator") -> dict[str,
     return {"pace": pace, "pitch": pitch}
 
 
-def narrate(sections: list[dict[str, Any]], mode: str, folder: Path, say: Callable[..., dict[str, Any]]) -> dict[str, Any]:
+def narrate(sections: list[dict[str, Any]], mode: str, folder: Path, say: Callable[..., dict[str, Any]], long: bool = False) -> dict[str, Any]:
     """Speak every line; if the film would miss its length rule, re-speak at a slightly different pace."""
     folder.mkdir(parents=True, exist_ok=True); rate = 0
     rest = [[PAUSE[mode][0] * x["ur"].rstrip().endswith("؟") + PAUSE[mode][1] * (j == len(c["lines"]) - 2) if j < len(c["lines"]) - 1 else 0.0 for j, x in enumerate(c["lines"])] for c in sections]; roles = [speakers(c["lines"]) for c in sections]
     n = sum(len(c["lines"]) for c in sections); pauses = LEAD[mode] + TAIL[mode] + n * GAP[mode] + (len(sections) - 1) * CHAPTER_GAP + sum(map(sum, rest))
     for attempt in range(4):
         clips = [[{**say(x["ur"], folder / f"{i:02d}_{j:02d}.wav", hi=x.get("hi", ""), rate=rate + (k := tone(x["ur"], j == 0, j == len(c["lines"]) - 1, roles[i][j])).pop("pace"), **k), "pause": rest[i][j]} for j, x in enumerate(c["lines"])] for i, c in enumerate(sections)]
-        speech = sum(k["duration"] for c in clips for k in c); total = speech + pauses; lo, hi, aim = SAFE[mode]
+        speech = sum(k["duration"] for c in clips for k in c); total = speech + pauses; lo, hi, aim = LONG if long else SAFE[mode]
         if lo <= total <= hi: return {"clips": clips, "rate": rate, "total": total, "gap": 0.0}
         if rate == -10 and (extra := (lo + .5 - total) / n) <= .35 and total < lo: return {"clips": clips, "rate": rate, "total": lo + .5, "gap": extra}   # breathe a little longer between sentences
         goal = min(max(aim, total * .90), hi - 3) if total > hi else max(lo + 2, min(aim, total * 1.10))
@@ -144,6 +145,7 @@ def write_subtitles(plan: dict[str, Any], out: Path) -> dict[str, Path]:
 
 def end_card(plan: dict[str, Any]) -> tuple[str, str]:
     """What the viewer is asked to do at the end: a big line and a small one."""
+    if plan["mode"] == "clip" and plan.get("whole") and not plan.get("next"): return ("The whole film is on YouTube", "Search for Bubu Noir")
     if plan["mode"] == "clip": return (f"Part {plan['part'] + 1}: {plan['next']}" if plan.get("next") else "A new story every day", "Follow so you do not miss it")
     if plan["mode"] == "short": return ("What do you think?", "Comment and follow for a new story every day")
     return ("", "Subscribe: a new documentary every day")

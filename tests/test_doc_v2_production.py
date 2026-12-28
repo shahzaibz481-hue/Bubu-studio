@@ -48,7 +48,7 @@ class Storyboard(unittest.TestCase):
                 with tempfile.TemporaryDirectory() as t: plans = A.storyboard_all(p, Path(t), fake_voice(speed))
                 self.assertEqual([v["mode"] for v in plans], ["main"] + ["short"] * 2)
                 for v in plans:
-                    self.assertTrue((180 <= v["duration"] <= 240) if v["mode"] == "main" else (30 <= v["duration"] <= 60), (speed, v["id"], v["duration"])); self.assertEqual(sum(s["frames"] for s in v["shots"]), v["frames"]); self.assertTrue(all(s["frames"] >= 48 for s in v["shots"]))
+                    self.assertTrue(((480 if p.get("long") else 180) <= v["duration"] <= (720 if p.get("long") else 240)) if v["mode"] == "main" else (30 <= v["duration"] <= 60), (speed, v["id"], v["duration"])); self.assertEqual(sum(s["frames"] for s in v["shots"]), v["frames"]); self.assertTrue(all(s["frames"] >= 48 for s in v["shots"]))
                     for a, b in zip(v["cues"], v["cues"][1:]): self.assertLessEqual(a["end"], b["start"] + 1e-6)
                     self.assertEqual(" ".join(c["text"] for c in v["cues"]).split(), " ".join(x["en"] for x in v["lines"]).split())
 
