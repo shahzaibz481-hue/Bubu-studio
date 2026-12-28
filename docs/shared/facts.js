@@ -30,6 +30,6 @@ async function find(q){const lang=/[\u0600-\u06ff]/.test(q)?"ur":/[\u0900-\u097f
   if(!p||(p.pageprops||{}).disambiguation!==undefined)return null;
   const id=(p.pageprops||{}).wikibase_item;let facts={numbers:[],series:[],dates:[]};
   if(id)try{const d=await get("www.wikidata.org",{action:"wbgetentities",ids:id,props:"claims"});facts=read(d.entities[id].claims||{})}catch(e){}
-  return{title:p.title,text:(p.extract||"").trim(),url:p.fullurl,image:p.thumbnail&&p.thumbnail.source,id,ur:((p.langlinks||[]).find(l=>l.lang==="ur")||{}).title,...facts}}
-root.StudioFacts={find,shared,shown,nice};
+  return{title:p.title,text:(p.extract||"").trim(),url:p.fullurl,image:p.thumbnail&&p.thumbnail.source,id,ur:((p.langlinks||[]).find(l=>l.lang==="ur")||{}).title,hi:((p.langlinks||[]).find(l=>l.lang==="hi")||{}).title,...facts}}
+root.StudioFacts={find,words:(lang,title)=>page(lang,{titles:title,exsentences:"2"}).then(p=>(p&&p.extract||"").replace(/\([^()]*\)/g,"").replace(/\s+/g," ").trim()),shared,shown,nice};
 })(typeof window!=="undefined"?window:globalThis);
