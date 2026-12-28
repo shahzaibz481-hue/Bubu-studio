@@ -24,7 +24,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Callable
 
-from documentary_v2 import growth, seo_learning, standards as S
+from documentary_v2 import growth, rivals, seo_learning, standards as S
 from documentary_v2.checkpoint_manager import atomic_write_json, utc_now_iso
 from documentary_v2.decisions import settings
 from documentary_v2.seo_scheduler import windows, with_channel
@@ -444,6 +444,11 @@ def cmd_run(owner: str) -> int:
         try: step()
         except Exception as exc: print(f"::warning::{name}: {type(exc).__name__}: {str(exc)[:200]}")          # improvements never stop the posting
     if os.environ.get("YT_REFRESH_TOKEN"): found = insights(now); with_state(lambda: atomic_write_json(DATA / "insights.json", found), "doc-v2: how viewers find the channel"); print("[publish] insights:", found.get("reason") or f"{len(found['sources'])} sources")
+    try:
+        if os.environ.get("YT_REFRESH_TOKEN") and rivals.due(load(DATA / rivals.FILE, {}), now):
+            from bot import publish
+            seen_there = rivals.read(publish._yt(), now); with_state(lambda: atomic_write_json(DATA / rivals.FILE, seen_there), "doc-v2: what works for others in our niche"); print("[publish] rivals:", len(seen_there["videos"]))
+    except Exception as exc: print(f"::warning::other channels not read: {type(exc).__name__}: {str(exc)[:200]}")
     try: diagnosis(now)
     except Exception as exc: print(f"::warning::growth: {type(exc).__name__}: {str(exc)[:200]}")          # numbers never stop the posting
     for r in load(DATA / LOG, []): print(f"{r['key']}: {r['status']} via {r['route']} at {r['publish_at']}")
