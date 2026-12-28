@@ -161,7 +161,11 @@
         "views": 4
       }
     },
-    "doc2-20261226-hidden-world-f2467d59-short-02|tiktok": {},
+    "doc2-20261226-hidden-world-f2467d59-short-02|tiktok": {
+      "24": {
+        "views": 13
+      }
+    },
     "doc2-20261227-hidden-world-e326a727-part-01|tiktok": {
       "6": {
         "views": 4
@@ -231,7 +235,7 @@
     "2026-12-28": {
       "youtube": {
         "videos": 9,
-        "views": 50,
+        "views": 57,
         "likes": 3,
         "comments": 0,
         "shares": null,
@@ -263,7 +267,7 @@
         "comments": 2,
         "shares": null,
         "watch_minutes": 1.0,
-        "followers": null
+        "followers": 1021
       }
     }
   }
