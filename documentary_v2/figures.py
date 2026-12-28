@@ -119,11 +119,11 @@ def _box(w: float, h: float, r: float = 0) -> str:
 
 
 def charts(shots: list[dict[str, Any]], fps: float, first: int = 0, last: int | None = None) -> list[tuple[float, float]]:
-    """When the 3D film itself shows a chart or a time line: nothing is written over those."""
+    """When the 3D film itself shows a chart, a map or a place name: nothing is written over those."""
     out, at = [], 0
     for s in shots:
         a, b = at, at + s["frames"]; at = b
-        if s["scene"] in ("bars", "timeline") and b > first and (last is None or a < last): out.append(((a - first) / fps, (b - first) / fps))
+        if (s["scene"] in ("bars", "timeline", "map3d") or (s.get("params") or {}).get("label") or s["scene"] == "globe" and (s.get("params") or {}).get("markers")) and b > first and (last is None or a < last): out.append(((a - first) / fps, (b - first) / fps))
     return out
 
 

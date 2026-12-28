@@ -39,11 +39,11 @@ def grade(im: Image.Image, fade: float = 1.0, colour: float = 1.52, tint: tuple[
 
 
 def write_credit(im: Image.Image, text: str) -> None:
-    """Small, in a corner on a wide film and under the subtitles on a phone film."""
+    """Small, at the top of a wide film, inside the part that phone versions keep, and under the subtitles on a phone film."""
     from PIL import ImageDraw
     from documentary_v2.graphics import font
     W, H = im.size; d = ImageDraw.Draw(im); f = font(max(9, round(min(W, H) * .024)), text="A"); edge = {"font": f, "fill": (235, 230, 220), "stroke_width": max(1, H // 700), "stroke_fill": (12, 10, 8)}
-    if W > H: d.text((W * .985, H * .025), text, anchor="ra", **edge)
+    if W > H: d.text((min(W * .985, W / 2 + H * .655), H * .025), text, anchor="ra", **edge)
     else: d.text((W / 2, H * .795), text, anchor="ma", **edge)
 
 
@@ -73,7 +73,7 @@ def render(plan: dict[str, Any], a: int, b: int, out: Path, deadline: float | No
                 stage.update(f - start); raw = out / "raw.png"
                 bpy.context.scene.render.filepath = str(raw); bpy.ops.render.render(write_still=True)
                 tmp = out / f"f_{f:06d}.tmp.jpg"
-                grade(Image.open(raw), fade_at(shot, f - start, plan["fps"]), 1.18 if shot["scene"].startswith("pic_") else 1.52, plan.get("tint") or (1, 1, 1), (shot.get("params") or {}).get("credit", "")).save(tmp, quality=96, subsampling=0); tmp.replace(out / f"f_{f:06d}.jpg"); done += 1
+                grade(Image.open(raw), fade_at(shot, f - start, plan["fps"]), 1.0 if shot["scene"].startswith("pic_") else 1.52, plan.get("tint") or (1, 1, 1), (shot.get("params") or {}).get("credit", "")).save(tmp, quality=96, subsampling=0); tmp.replace(out / f"f_{f:06d}.jpg"); done += 1
             print(f"[render] {shot['id']} {shot['scene']}: {done}/{len(todo)} frames, {(time.time() - t0) / max(1, done):.1f}s each", flush=True)
         start += n
     return missing
