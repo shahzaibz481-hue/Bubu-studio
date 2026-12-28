@@ -277,6 +277,32 @@ def finish_youtube(rows: list[dict[str, Any]], items: dict[str, dict[str, Any]],
         save(row["key"]); print(f"[publish] {row['key']}: language and playlist set")
 
 
+OLD_MAP = {"sVqzNPgOsdU"}          # stays public as the owner wishes, but is not recommended: its map is not the official one
+FULL_FILMS = "Full Documentaries in Urdu Hindi | Bubu Noir"
+
+
+def full_films(rows: list[dict[str, Any]], save: Callable[[str], Any]) -> None:
+    """One list with every whole film, and a link to it in the text of each film and Short: a new channel has one film per
+    category, so a category's own list ends after the first film. Whoever finishes a film is led to the next one."""
+    todo = {video_id(r["url"]): r for r in rows if r["platform"] == "youtube" and r["status"] in ("scheduled", "published") and r.get("finished") and not r.get("listed") and r["mode"] in ("main", "short") and video_id(r["url"])}
+    if not todo or not os.environ.get("YT_REFRESH_TOKEN"): return
+    from bot import publish
+    yt = publish._yt(); lists = {p["snippet"]["title"]: p["id"] for p in yt.playlists().list(part="snippet", mine=True, maxResults=50).execute().get("items", [])}; new = FULL_FILMS not in lists
+    if new:
+        lists[FULL_FILMS] = yt.playlists().insert(part="snippet,status", body={"snippet": {"title": FULL_FILMS, "description": "Every full documentary of Bubu Noir. Narration in Urdu, subtitles in English. Real facts with sources.", "defaultLanguage": "en"}, "status": {"privacyStatus": "public"}}).execute()["id"]; time.sleep(20)
+    line = f"All full films: https://www.youtube.com/playlist?list={lists[FULL_FILMS]}"
+    for v in yt.videos().list(part="snippet", id=",".join(list(todo)[:50])).execute().get("items", []):
+        row, s = todo[v["id"]], v["snippet"]; text = s.get("description", "")
+        if row["mode"] == "main" and v["id"] not in OLD_MAP and (new or not yt.playlistItems().list(part="id", playlistId=lists[FULL_FILMS], videoId=v["id"]).execute().get("items")):
+            put = lambda **at: yt.playlistItems().insert(part="snippet", body={"snippet": {"playlistId": lists[FULL_FILMS], "resourceId": {"kind": "youtube#video", "videoId": v["id"]}, **at}}).execute()
+            try: put(position=0)          # the newest film first
+            except Exception: put()          # YouTube allows a place only in lists that are sorted by hand
+        if line not in text and len(text) + len(line) + 2 <= 4900:
+            head, gap, rest = text.partition("\n\n")
+            yt.videos().update(part="snippet", body={"id": v["id"], "snippet": {**{k: s[k] for k in ("title", "tags", "categoryId", "defaultLanguage", "defaultAudioLanguage") if k in s}, "description": f"{head}\n\n{line}{gap}{rest}"}}).execute()
+        save(row["key"]); print(f"[publish] {row['key']}: linked to the list of full films")
+
+
 def in_their_letters(text: str, subject: str) -> dict[str, dict[str, str]]:
     """The film's opening line as its title for viewers whose YouTube is in Hindi or Urdu. The line stands in the description already, in both scripts."""
     out = {}
@@ -315,7 +341,7 @@ def edit_live(rows: list[dict[str, Any]], save: Callable[..., Any]) -> None:
             else:
                 a = requests.post(f"https://graph.facebook.com/v21.0/{r['url'].rstrip('/').rsplit('/', 1)[1]}", data={"description": r["text"] if r["mode"] == "main" else f"{r['title']}\n\n{r['text']}", "access_token": publish._fb_page_token(os.environ["FB_PAGE_ID"], os.environ["FB_PAGE_TOKEN"])}, timeout=60).json()
                 if "error" in a: raise RuntimeError(a["error"].get("message", "refused"))
-            save(r["key"], edit=False, edit_error=""); print(f"[publish] {r['key']}: text improved")
+            save(r["key"], edit=False, edit_error="", listed=False); print(f"[publish] {r['key']}: text improved")
         except Exception as exc: reason = re.sub(r"access_token=[^&\s]+", "access_token=…", f"{type(exc).__name__}: {exc}")[:200]; save(r["key"], edit=False, edit_error=reason); print(f"::warning::{r['key']}: text not changed: {reason}")
 
 
@@ -462,6 +488,8 @@ def cmd_run(owner: str) -> int:
     films = {i["production_id"]: i for i in load(DATA / "review_queue.json", [])}
     try: localise(load(DATA / LOG, []), films, lambda k: with_state(lambda: mark(DATA, k, localized=True), f"doc-v2: Hindi and Urdu title on YouTube {k}"))
     except Exception as exc: print(f"::warning::Hindi and Urdu titles not set: {type(exc).__name__}: {str(exc)[:200]}")
+    try: full_films(load(DATA / LOG, []), lambda k: with_state(lambda: mark(DATA, k, listed=True), f"doc-v2: in the list of full films {k}"))
+    except Exception as exc: print(f"::warning::list of full films: {type(exc).__name__}: {str(exc)[:200]}")
     now = datetime.now(timezone.utc)
     try: facebook_live(rows, now, lambda k: with_state(lambda: mark(DATA, k, status="published", error=""), f"doc-v2: public on Facebook {k}"))
     except Exception as exc: print(f"::warning::Facebook state not checked: {type(exc).__name__}")

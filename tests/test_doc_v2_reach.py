@@ -27,6 +27,31 @@ class Reach(unittest.TestCase):
         self.assertNotIn("The diver came up in fear.", seo["tiktok"]["caption"]); self.assertIn("Comment mein batao", seo["tiktok"]["caption"]); self.assertIn("The diver came up in fear.", seo["instagram"]["caption"])
         self.assertNotRegex(seo["tiktok"]["caption"], r"[\u0600-\u06ff\u0900-\u097f]"); self.assertTrue(seo["facebook"]["caption"].startswith("Diver dara hua")); self.assertTrue(all(c["passed"] for c in seo["checks"]), seo["checks"])
 
+    def test_the_feeds_ask_the_films_own_question_in_everyday_urdu(self):
+        lines = [{"en": "The door was sealed.", "hi": "दरवाज़ा बंद था।", "ur": "دروازہ بند تھا۔"}, {"en": "Would you open it, or leave it closed?", "hi": "आप उसे खोलते, या बंद रहने देते?", "ur": "آپ اسے کھولتے، یا بند رہنے دیتے؟"}]
+        asked = seo_scheduler.comment_question_roman(lines); self.assertEqual(asked, "Aap use kholte, ya band rahne dete?"); self.assertEqual(seo_scheduler.comment_question_roman(lines[:1]), "")
+        make = lambda n, q: seo_scheduler.build_platform_seo("The Sealed Tomb", "History", "The door was sealed.", "s", ["Qin tomb", "emperor", "China", "history"], [{"title": "W", "url": "https://x"}], mode="clip", part=(n, 6), subject="Qin Tomb", roman="Darwaza band tha.", asked=q)
+        for p in ("tiktok", "instagram", "facebook"): self.assertIn(f"{asked} Comment mein batao.", make(1, asked)[p]["caption"])
+        self.assertEqual(len({make(n, "")["tiktok"]["caption"].split("Comment mein")[0].strip().split("\n")[-1] for n in (1, 2, 3)}), 3)          # parts without a question do not all ask the same
+
+    def test_every_film_leads_to_the_list_of_full_films_once(self):
+        calls, saved = [], []
+        class Api:
+            def __init__(self, name=""): self.name = name
+            def __getattr__(self, name): return lambda **k: Api(f"{self.name}.{name}") if not k else Done(f"{self.name}.{name}", k)
+        class Done:
+            def __init__(self, name, k): self.name, self.k = name, k
+            def execute(self):
+                calls.append((self.name, self.k))
+                if self.name == ".playlists.list": return {"items": [{"snippet": {"title": publisher.FULL_FILMS}, "id": "PL1"}]}
+                if self.name == ".videos.list": return {"items": [{"id": i, "snippet": {"title": "T", "description": "Hook\nabout\n\nmore", "categoryId": "27"}} for i in self.k["id"].split(",")]}
+                return {}
+        row = lambda key, vid, mode, **f: {"key": key, "platform": "youtube", "status": "published", "finished": True, "mode": mode, "url": f"https://www.youtube.com/watch?v={vid}", **f}
+        rows = [row("film", "aaaaaaaaaaa", "main"), row("short", "bbbbbbbbbbb", "short"), row("old", "sVqzNPgOsdU", "main"), row("done", "ccccccccccc", "main", listed=True)]
+        with mock.patch.dict("os.environ", {"YT_REFRESH_TOKEN": "x"}), mock.patch.dict("sys.modules", {"bot": types.SimpleNamespace(publish=types.SimpleNamespace(_yt=Api))}): publisher.full_films(rows, saved.append)
+        self.assertEqual(saved, ["film", "short", "old"]); put = [k["body"]["snippet"]["resourceId"]["videoId"] for n, k in calls if n == ".playlistItems.insert"]; self.assertEqual(put, ["aaaaaaaaaaa"])
+        texts = [k["body"]["snippet"]["description"] for n, k in calls if n == ".videos.update"]; self.assertEqual(texts, ["Hook\nabout\n\nAll full films: https://www.youtube.com/playlist?list=PL1\n\nmore"] * 3)
+
     def test_youtube_titles_in_the_viewers_language(self):
         out = publisher.in_their_letters(f"The diver came up.\n\n{UR}\n{HI}\n\nSources", "Antikythera Mechanism"); self.assertEqual(set(out), {"hi", "ur"})
         self.assertEqual(out["hi"]["title"], f"{HI} | Antikythera Mechanism"); self.assertTrue(all(len(x["title"]) <= 100 and "Sources" in x["description"] for x in out.values()))
