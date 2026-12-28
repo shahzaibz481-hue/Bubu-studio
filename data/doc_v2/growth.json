@@ -1,39 +1,39 @@
 {
-  "checked_at": "2026-12-28T12:22:53.206490+00:00",
+  "checked_at": "2026-12-28T12:24:56.788834+00:00",
   "sources": {
     "YouTube Analytics": {
       "state": "ok",
-      "at": "2026-12-28T12:22:49.769430+00:00"
+      "at": "2026-12-28T12:24:49.885533+00:00"
     },
     "YouTube impressions": {
       "state": "unavailable",
       "reason": "YouTube needs one more permission from the owner for this (YouTube Analytics reports)",
-      "at": "2026-12-28T12:22:50.021802+00:00"
+      "at": "2026-12-28T12:24:50.128566+00:00"
     },
     "Facebook": {
       "state": "partly",
       "reason": "Likes and comments arrive. Views do not: The Facebook Page key may not read views yet (permission read_insights)",
-      "at": "2026-12-28T12:22:52.929805+00:00"
+      "at": "2026-12-28T12:24:56.158143+00:00"
     },
     "Instagram": {
       "state": "unavailable",
       "reason": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
-      "at": "2026-12-28T12:22:53.205492+00:00"
+      "at": "2026-12-28T12:24:56.788183+00:00"
     },
     "TikTok": {
       "state": "ok",
-      "at": "2026-12-28T12:22:42.477277+00:00"
+      "at": "2026-12-28T12:24:43.636655+00:00"
     },
     "YouTube audience": {
       "state": "ok",
-      "at": "2026-12-28T12:22:53.840246+00:00"
+      "at": "2026-12-28T12:24:57.359515+00:00"
     }
   },
   "totals": {
     "youtube": {
       "videos": 6,
       "measured": 6,
-      "views": 40,
+      "views": 41,
       "likes": 3,
       "comments": 0,
       "shares": null,
@@ -50,9 +50,9 @@
       "ctr": null
     },
     "tiktok": {
-      "videos": 16,
-      "measured": 16,
-      "views": 712,
+      "videos": 18,
+      "measured": 18,
+      "views": 718,
       "likes": 12,
       "comments": 0,
       "shares": 4,
@@ -69,7 +69,7 @@
       "ctr": null
     },
     "instagram": {
-      "videos": 16,
+      "videos": 19,
       "measured": 0,
       "views": null,
       "likes": null,
@@ -151,6 +151,146 @@
   },
   "videos": [
     {
+      "key": "doc2-20261227-hidden-world-e326a727-part-03|instagram",
+      "production_id": "doc2-20261227-hidden-world-e326a727-part-03",
+      "platform": "instagram",
+      "video_id": "DhfW0hTo41j",
+      "mode": "clip",
+      "title": "Lake Vostok: The Lake Buried Under 4 km of Ice | Part 3/6",
+      "url": "https://www.instagram.com/reel/DhfW0hTo41j/",
+      "published_at": "2026-12-28T16:00:00+05:00",
+      "age_hours": 1.4,
+      "duration_seconds": 36.83,
+      "topic": "Hidden World & Geography",
+      "part": 3,
+      "hook": "A whole lake was hidden under the ice, roughly the size of Lake Ontario.",
+      "hook_kind": "scene",
+      "style": "",
+      "slot": "16:00",
+      "slot_reason": "every slot",
+      "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261227-hidden-world-e326a727/part-03.jpg",
+      "numbers": {},
+      "missing": {
+        "views": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "reach": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "likes": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "comments": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "shares": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "saves": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "avg_seconds": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio"
+      },
+      "diagnosis": {
+        "code": "too_young",
+        "text": "Less than two days old: too early to judge.",
+        "fix": "Wait. Numbers of the first two days change a lot."
+      }
+    },
+    {
+      "key": "doc2-20261227-hidden-world-e326a727-part-02|tiktok",
+      "production_id": "doc2-20261227-hidden-world-e326a727-part-02",
+      "platform": "tiktok",
+      "video_id": "7724300429605080326",
+      "mode": "clip",
+      "title": "Lake Vostok: The Lake Buried Under 4 km of Ice | Part 2/6",
+      "url": "https://www.tiktok.com/@bubutoonss/video/7724300429605080326",
+      "published_at": "2026-12-28T15:30:40+05:00",
+      "age_hours": 1.9,
+      "duration_seconds": 35.71,
+      "topic": "Hidden World & Geography",
+      "part": 2,
+      "hook": "How cold does it get there?",
+      "hook_kind": "question",
+      "style": "",
+      "slot": "15:30",
+      "slot_reason": "every slot",
+      "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261227-hidden-world-e326a727/part-02.jpg",
+      "numbers": {
+        "views": 2,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "engagement": 0.0
+      },
+      "missing": {
+        "avg_seconds": "Not on TikTok's public pages"
+      },
+      "diagnosis": {
+        "code": "too_young",
+        "text": "Less than two days old: too early to judge.",
+        "fix": "Wait. Numbers of the first two days change a lot."
+      }
+    },
+    {
+      "key": "doc2-20261227-hidden-world-e326a727-part-02|instagram",
+      "production_id": "doc2-20261227-hidden-world-e326a727-part-02",
+      "platform": "instagram",
+      "video_id": "DhfIwfUhtY3",
+      "mode": "clip",
+      "title": "Lake Vostok: The Lake Buried Under 4 km of Ice | Part 2/6",
+      "url": "https://www.instagram.com/reel/DhfIwfUhtY3/",
+      "published_at": "2026-12-28T14:00:00+05:00",
+      "age_hours": 3.4,
+      "duration_seconds": 35.71,
+      "topic": "Hidden World & Geography",
+      "part": 2,
+      "hook": "How cold does it get there?",
+      "hook_kind": "question",
+      "style": "",
+      "slot": "14:00",
+      "slot_reason": "every slot",
+      "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261227-hidden-world-e326a727/part-02.jpg",
+      "numbers": {},
+      "missing": {
+        "views": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "reach": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "likes": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "comments": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "shares": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "saves": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "avg_seconds": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio"
+      },
+      "diagnosis": {
+        "code": "too_young",
+        "text": "Less than two days old: too early to judge.",
+        "fix": "Wait. Numbers of the first two days change a lot."
+      }
+    },
+    {
+      "key": "doc2-20261227-hidden-world-e326a727-part-01|tiktok",
+      "production_id": "doc2-20261227-hidden-world-e326a727-part-01",
+      "platform": "tiktok",
+      "video_id": "7724262345173716245",
+      "mode": "clip",
+      "title": "Lake Vostok: The Lake Buried Under 4 km of Ice | Part 1/6",
+      "url": "https://www.tiktok.com/@bubutoonss/video/7724262345173716245",
+      "published_at": "2026-12-28T13:02:53+05:00",
+      "age_hours": 4.3,
+      "duration_seconds": 37.21,
+      "topic": "Hidden World & Geography",
+      "part": 1,
+      "hook": "You are standing on ice. Beneath your feet are about four kilometres of it, and below that, water.",
+      "hook_kind": "number",
+      "style": "",
+      "slot": "13:02",
+      "slot_reason": "every slot",
+      "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261227-hidden-world-e326a727/part-01.jpg",
+      "numbers": {
+        "views": 4,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "engagement": 0.0
+      },
+      "missing": {
+        "avg_seconds": "Not on TikTok's public pages"
+      },
+      "diagnosis": {
+        "code": "too_young",
+        "text": "Less than two days old: too early to judge.",
+        "fix": "Wait. Numbers of the first two days change a lot."
+      }
+    },
+    {
       "key": "doc2-20261227-hidden-world-e326a727|facebook",
       "production_id": "doc2-20261227-hidden-world-e326a727",
       "platform": "facebook",
@@ -179,6 +319,41 @@
         "watch_minutes": "The Facebook Page key may not read views yet (permission read_insights)",
         "avg_seconds": "The Facebook Page key may not read views yet (permission read_insights)",
         "shares": "The Facebook Page key may not read views yet (permission read_insights)"
+      },
+      "diagnosis": {
+        "code": "too_young",
+        "text": "Less than two days old: too early to judge.",
+        "fix": "Wait. Numbers of the first two days change a lot."
+      }
+    },
+    {
+      "key": "doc2-20261227-hidden-world-e326a727-part-01|instagram",
+      "production_id": "doc2-20261227-hidden-world-e326a727-part-01",
+      "platform": "instagram",
+      "video_id": "Dhe68fIJvOD",
+      "mode": "clip",
+      "title": "Lake Vostok: The Lake Buried Under 4 km of Ice | Part 1/6",
+      "url": "https://www.instagram.com/reel/Dhe68fIJvOD/",
+      "published_at": "2026-12-28T12:00:00+05:00",
+      "age_hours": 5.4,
+      "duration_seconds": 37.21,
+      "topic": "Hidden World & Geography",
+      "part": 1,
+      "hook": "You are standing on ice. Beneath your feet are about four kilometres of it, and below that, water.",
+      "hook_kind": "number",
+      "style": "",
+      "slot": "12:00",
+      "slot_reason": "every slot",
+      "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261227-hidden-world-e326a727/part-01.jpg",
+      "numbers": {},
+      "missing": {
+        "views": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "reach": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "likes": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "comments": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "shares": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "saves": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "avg_seconds": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio"
       },
       "diagnosis": {
         "code": "too_young",
@@ -230,7 +405,7 @@
       "title": "Why the Whole World's Sky Turned Red",
       "url": "https://www.tiktok.com/@bubutoonss/video/7724037850852789505",
       "published_at": "2026-12-27T22:31:44+05:00",
-      "age_hours": 18.8,
+      "age_hours": 18.9,
       "duration_seconds": 38.58,
       "topic": "Hidden World & Geography",
       "part": null,
@@ -276,10 +451,10 @@
       "slot_reason": "",
       "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/short-02.jpg",
       "numbers": {
-        "views": 7,
+        "views": 10,
         "likes": 1,
         "comments": 0,
-        "engagement": 14.29
+        "engagement": 10.0
       },
       "missing": {
         "impressions": "YouTube needs one more permission from the owner for this (YouTube Analytics reports)",
@@ -492,7 +667,7 @@
       "title": "Krakatoa: The Loudest Sound in History | Part 6/6",
       "url": "https://www.tiktok.com/@bubutoonss/video/7723991296288771336",
       "published_at": "2026-12-27T19:31:05+05:00",
-      "age_hours": 21.8,
+      "age_hours": 21.9,
       "duration_seconds": 37.62,
       "topic": "Hidden World & Geography",
       "part": 6,
@@ -644,7 +819,7 @@
       "slot_reason": "",
       "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/main.jpg",
       "numbers": {
-        "views": 7,
+        "views": 5,
         "likes": 0,
         "comments": 0,
         "engagement": 0.0
@@ -746,7 +921,7 @@
       "title": "Krakatoa: The Loudest Sound in History | Part 4/6",
       "url": "https://www.tiktok.com/@bubutoonss/video/7723944917852015893",
       "published_at": "2026-12-27T16:31:06+05:00",
-      "age_hours": 24.8,
+      "age_hours": 24.9,
       "duration_seconds": 33.46,
       "topic": "Hidden World & Geography",
       "part": 4,
@@ -852,7 +1027,7 @@
       "title": "Krakatoa: The Loudest Sound in History | Part 3/6",
       "url": "https://www.tiktok.com/@bubutoonss/video/7723922084849650945",
       "published_at": "2026-12-27T15:02:30+05:00",
-      "age_hours": 26.3,
+      "age_hours": 26.4,
       "duration_seconds": 39.92,
       "topic": "Hidden World & Geography",
       "part": 3,
@@ -992,7 +1167,7 @@
       "title": "Krakatoa: The Loudest Sound in History | Part 1/6",
       "url": "https://www.tiktok.com/@bubutoonss/video/7723875338643639570",
       "published_at": "2026-12-27T12:01:06+05:00",
-      "age_hours": 29.3,
+      "age_hours": 29.4,
       "duration_seconds": 41.54,
       "topic": "Hidden World & Geography",
       "part": 1,
@@ -1289,7 +1464,7 @@
       "title": "VOC: The Company With Its Own Army | Part 6/6",
       "url": "https://www.tiktok.com/@bubutoonss/video/7723620214440611080",
       "published_at": "2026-12-26T19:31:05+05:00",
-      "age_hours": 45.8,
+      "age_hours": 45.9,
       "duration_seconds": 31.96,
       "topic": "Business & Billionaires",
       "part": 6,
@@ -1508,7 +1683,7 @@
       "title": "VOC: The Company With Its Own Army | Part 4/6",
       "url": "https://www.tiktok.com/@bubutoonss/video/7723573735877315858",
       "published_at": "2026-12-26T16:30:44+05:00",
-      "age_hours": 48.8,
+      "age_hours": 48.9,
       "duration_seconds": 31.29,
       "topic": "Business & Billionaires",
       "part": 4,
@@ -1578,7 +1753,7 @@
       "title": "VOC: The Company With Its Own Army | Part 3/6",
       "url": "https://www.tiktok.com/@bubutoonss/video/7723550955332996373",
       "published_at": "2026-12-26T15:02:20+05:00",
-      "age_hours": 50.3,
+      "age_hours": 50.4,
       "duration_seconds": 31.62,
       "topic": "Business & Billionaires",
       "part": 3,
@@ -1754,7 +1929,7 @@
       "title": "VOC: The Company With Its Own Army | Part 1/6",
       "url": "https://www.tiktok.com/@bubutoonss/video/7723504379327761684",
       "published_at": "2026-12-26T12:01:35+05:00",
-      "age_hours": 53.3,
+      "age_hours": 53.4,
       "duration_seconds": 33.21,
       "topic": "Business & Billionaires",
       "part": 1,
