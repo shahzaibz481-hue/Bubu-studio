@@ -493,7 +493,7 @@ def diagnosis(now: datetime) -> None:
 
 def facebook_key(page: str, token: str, answer: dict[str, Any], get: Any = None) -> str:
     """What the Facebook key is allowed to do and until when, for the log. The key itself is never printed."""
-    import requests
+    if not get: import requests
     ask = get or (lambda path, **p: requests.get(f"https://graph.facebook.com/v21.0/{path}", params={"access_token": token, **p}, timeout=60).json())
     if "error" in answer: print("[facebook] the page answered:", str(answer["error"].get("message")).replace(token, "***")[:300])
     try: d = ask("debug_token", input_token=token)
