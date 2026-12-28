@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-28T02:19:45.893575+00:00",
+  "checked_at": "2026-12-28T04:37:17.694369+00:00",
   "available": true,
   "days": [
     {
@@ -224,12 +224,12 @@
     },
     {
       "insightTrafficSourceType": "YT_OTHER_PAGE",
-      "views": 330,
+      "views": 329,
       "estimatedMinutesWatched": 147
     },
     {
       "insightTrafficSourceType": "SUBSCRIBER",
-      "views": 114,
+      "views": 115,
       "estimatedMinutesWatched": 36
     },
     {
