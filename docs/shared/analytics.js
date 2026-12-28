@@ -18,7 +18,7 @@ const file=async(n,d)=>{try{const r=await fetch(V2+n+"?t="+Date.now(),{cache:"no
 /* ---------- numbers ---------- */
 let got=null,at=0;
 function load(force){if(got&&!force&&Date.now()-at<12e4)return got;at=Date.now();return got=Promise.all([B.load(force),file("insights.json",{}),file("growth.json",{})]).then(([D,insights,growth])=>({...D,insights,growth}))}
-const STYLE={search:"Search words first",plain:"Plain title",question:"A question"};
+const STYLE={hindi:"Hindi hook first",search:"Search words first",plain:"Plain title",question:"A question"};
 function facts(D){
   const films=new Map((D.queue||[]).map(i=>[i.production_id,i])),made=new Map((D.log||[]).filter(r=>r.url).map(r=>[r.platform==="youtube"?ytId(r.url):r.url,r])),out={rows:[],acc:{},views:{}},deep=new Map(((D.growth||{}).videos||[]).map(v=>[v.platform==="youtube"?v.video_id:v.url,v]));
   for(const p of PL){const a=out.acc[p]=B.account(D,p),posts=B.posts(D,p).filter(r=>r.state==="posted"&&ms(r.when)<=Date.now());out.views[p]=a.rows.some(r=>r.dv!=null);
