@@ -5,6 +5,8 @@ name: Documentary Studio V2 — Daily start
 on:
   schedule:
     - cron: "0 13 * * *"    # 6:00 PM in Pakistan
+    - cron: "7 13 * * *"    # GitHub often runs a timer of the full hour 40 to 60 minutes late; whichever comes first starts the film, the others find it running
+    - cron: "23 13 * * *"
     - cron: "40 14 * * *"   # second chance if GitHub skipped the first; never makes a second documentary
     - cron: "20 1-22/3 * * *"   # every three hours: the caretaker looks for anything that stopped
   issues:
