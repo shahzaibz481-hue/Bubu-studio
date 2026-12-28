@@ -514,6 +514,77 @@ def gears(s):
     s.pick([([(-3.4, -7.4, 1.2), (-1.6, -6.8, .8)], [(0, 0, .1), (.2, 0, 0)], 32), ([(3.9, -2.3, 2.6), (3.0, -2.0, 1.4)], [(1.4, 0, .7), (1.2, 0, .3)], 30), ([(-3.0, -3.0, -1.9), (-1.9, -3.4, -1.0)], [(-.7, 0, -.6), (-.2, 0, -.2)], 28)])
 
 
+DYED = ((.85, .72, .42), (.80, .12, .06), (.03, .34, .52), (.92, .50, .05), (.10, .42, .20), (.62, .08, .32))
+
+
+def old_well(s):
+    """A brick well in a lane of an ancient city: a pot goes down on its rope and comes up full, people carry water home."""
+    s.sky(s.p.get("sky", "gold"), fog=.004); b1, b2 = s.mat("wbrick", (.52, .27, .15), vary=.22, brick=True, scale=1.5), s.mat("wbrick2", (.68, .46, .27), vary=.2, brick=True, scale=1.5); ground = s.mat("lane", (.47, .33, .21), vary=.25, scale=1.0, bump=.4); wood = s.mat("wellwood", (.24, .13, .06), vary=.3, bump=.3); wet = s.mat("wetbrick", (.24, .13, .08), rough=.25, vary=.3, brick=True, scale=1.5)
+    ring = [(math.cos(TAU * i / 48), math.sin(TAU * i / 48)) for i in range(48)]; V = [(1.0 * x, 1.0 * y, 0) for x, y in ring] + [(60 * x, 60 * y, 0) for x, y in ring]; s.mesh("ground", V, [(i, (i + 1) % 48, 48 + (i + 1) % 48, 48 + i) for i in range(48)], ground)      # an open shaft in the ground
+    s.lathe([(.98, -9), (.98, .82), (1.34, .82), (1.34, 0)], b1, seg=40, smooth=False); s.lathe([(2.3, .0), (2.3, .10), (1.3, .10)], wet, seg=40, smooth=False); s.lathe([(1.40, .80), (1.40, .92), (.95, .92), (.95, .80)], b2, seg=40, smooth=False)
+    pool = s.grid(1.96, 1.96, 30, 30, s.mat("wellwater", (.02, .12, .15), rough=.04, bump=.05), loc=(0, 0, -3.2)); s.wave(pool, lambda x, y, t, u: .02 * np.sin(9 * np.hypot(x, y) - t * 6))
+    for x in (-1.15, 1.15): s.cyl((x, 0, 0), (x, 0, 2.7), .075, wood, .06)
+    s.cyl((-1.35, 0, 2.6), (1.35, 0, 2.6), .07, wood); roll = s.cyl((-.28, 0, 2.6), (.28, 0, 2.6), .15, wood); pot = s.empty((0, 0, 0)); s.pot((0, 0, -.1), .30, pot); drip = [s.ball((0, 0, 0), .022, s.mat("drop", (.55, .75, .82), rough=.05, emit=.15), 6) for _ in range(9)]; rope = s.cyl((0, 0, 0), (0, 0, 1), .017, s.mat("wellrope", (.55, .42, .24)))
+    base_scale = rope.scale.copy(); base = rope.location.copy()
+    def haul(t, u):
+        k = .5 - .5 * math.cos(t * .95 + .6); z = -2.9 + 4.4 * k; pot.location = (0, .02 * math.sin(t * 3), z); pot.rotation_euler.z = t * .5; rope.scale = (base_scale.x, base_scale.y, base_scale.z * (2.55 - z - .2)); rope.location = (0, 0, z + .2 + (2.55 - z - .2) * .5 if abs(base.z - .5) < .01 else z + .2); roll.rotation_euler.x = -z * 2.4
+        for i, d in enumerate(drip): f = (t * 1.6 + i / 9) % 1; d.location = (.10 * math.sin(i * 2.4), .10 * math.cos(i * 2.4), z - .1 - 1.6 * f * f)
+    s.on(haul); s.person([(.0, 1.72, 0), (.02, 1.70, 0)], DYED[1], .2, still=True); s.person([(-1.75, -.55, 0), (-1.73, -.5, 0)], DYED[2], .5, still=True)
+    for x, y, w, d, h, m in ((-7.4, -3, 5.4, 7, 3.6, b1), (-7.8, 6, 6, 8, 5.0, b2), (7.6, -2, 5.4, 8, 3.4, b2), (7.8, 8, 6, 8.4, 4.8, b1), (-4.6, 17, 6, 7, 4.0, b1), (5.2, 19, 7, 7, 3.6, b2), (-13, 24, 9, 10, 6, b2), (13, 26, 9, 9, 5.4, b1), (0, 34, 10, 8, 6.4, b1)): s.house(x, y, w, d, h, m)
+    s.palm((-3.7, 9.5, 0), 6.4); s.palm((3.9, 12.5, 0), 5.4); [s.pot((x, y, .25), z) for x, y, z in ((1.9, -1.1, .42), (2.35, -.75, .34), (-1.9, 1.2, .40), (2.1, .9, .32), (1.6, -1.6, .30))]
+    s.person([(3.2, -6, 0), (2.7, 14, 0)], DYED[3], .05, 1.0, carry=True); s.person([(-2.9, 15, 0), (-3.1, -6, 0)], DYED[5], .30, .95, carry=True); s.person([(2.4, 16, 0), (3.6, -5, 0)], DYED[4], .55, .9, .97, carry=True); s.person([(-3.6, 4, 0), (-2.6, 20, 0)], DYED[0], .2, .9); s.birds((0, 24, 15), 7, 10)
+    s.pick([([(-3.6, -6.6, 2.1), (-1.9, -5.8, 1.9)], [(0, 0, 1.1), (.1, 1, 1.2)], 26), ([(1.9, -2.3, 4.2), (1.0, -2.2, 4.4)], [(0, 0, -.2), (0, .1, -.6)], 26), ([(4.3, -4.6, 1.0), (3.2, -5.0, 1.3)], [(-.4, 1.5, 1.4), (-.2, 2.5, 1.5)], 24)])
+
+
+def river_city(s):
+    """A brick city on its mound beside a broad river; boats with patched sails pass, fields and palms along the bank."""
+    s.sky(s.p.get("sky", "dawn"), fog=.0032); bank = s.mat("bank", (.44, .33, .20), vary=.3, scale=.25, bump=.4); green = s.mat("field", (.16, .30, .06), vary=.4, scale=.7, bump=.4); b1, b2 = s.mat("rbrick", (.54, .29, .16), vary=.2, brick=True, scale=1.4), s.mat("rbrick2", (.70, .49, .29), vary=.2, brick=True, scale=1.4)
+    s.water(420, 74, (0, -9, 0), color=(.03, .15, .19), amp=.055, n=150, wl=1.7); mound = lambda x, y: 7.0 * smooth((22 - abs(x + 14)) / 9) * smooth((26 - abs(y - 66)) / 9); s.grid(460, 260, 170, 110, bank, lambda x, y: min(1.6, (y - 26 + 2.2 * math.sin(x * .07)) * .16) + mound(x, y) + .10 * math.sin(x * .4) * math.cos(y * .3), loc=(0, 146, 0)); s.grid(460, 60, 60, 10, bank, lambda x, y: min(1.3, (-42 - y + 1.5 * math.sin(x * .1)) * .16), loc=(0, -72, 0))
+    for k in range(9): s.box((30 + (k % 3) * 13, 42 + (k // 3) * 10, 1.62), (11.5, 8.4, .16), green)
+    for gx in range(-9, 6):
+        for gy in range(5):
+            x, y = -14 + gx * 6.4 + (3 if gy % 2 else 0) + s.rng.uniform(-.4, .4), 40 + gy * 8.6; base = 1.5 + mound(x, y)
+            if gx > 2 and y < 74: continue
+            s.house(x, y, s.rng.uniform(4.6, 5.8), s.rng.uniform(5.2, 6.6), s.rng.uniform(2.8, 5.4), b1 if (gx + gy) % 2 else b2, base=base - .3, detail=gy < 3)
+    s.box((-14, 66, 11), (13, 13, 5.6), b1); s.box((-14, 66, 14), (14, 14, .5), b2); s.box((-14, 62, 15.6), (8, 5, 3.2), b2)
+    for k in range(16): x = -58 + k * 7.6 + s.rng.uniform(-2, 2); s.palm((x, 34.5 + s.rng.uniform(-.8, 1.5), 1.2), s.rng.uniform(5, 8))
+    hull, sail = s.mat("reed", (.42, .27, .11), vary=.35, bump=.5), [s.mat(f"rsail{i}", c, rough=.95, vary=.2, scale=1.2) for i, c in enumerate(((.84, .74, .54), (.72, .20, .08), (.16, .40, .48)))]
+    for i, (x, y, v, k) in enumerate(((-9, 3, .8, 1.0), (10, 13, -.65, 1.0), (30, 21, -.5, .9), (-34, 18, .6, .9))):
+        root = s.empty((x, y, 0)); d = 1 if v > 0 else -1; P, F = [], []
+        for a in range(15):
+            q = a / 14 * 2 - 1; w = 1.05 * (1 - q * q) ** .6 + .03; z = .55 + 1.25 * abs(q) ** 3; P += [(q * 4.6, -w, z), (q * 4.6, -w * .7, z - .75), (q * 4.6, 0, z - 1.0), (q * 4.6, w * .7, z - .75), (q * 4.6, w, z)]
+            if a: F += [((a - 1) * 5 + j, (a - 1) * 5 + j + 1, a * 5 + j + 1, a * 5 + j) for j in range(4)]
+        s.mesh("boat", P, F, hull, smooth=True).parent = root; s.mesh("boatdeck", [(p[0], p[1] * .94, p[2] - .15) for j, p in enumerate(P) if j % 5 in (0, 4)], [(2 * a, 2 * a + 1, 2 * a + 3, 2 * a + 2) for a in range(14)], hull).parent = root; s.cyl((0, 0, .1), (0, 0, 5.8), .08, hull, .05, parent=root); s.cyl((-.1, -1.9, 5.4), (-.1, 1.9, 5.4), .05, hull, parent=root)
+        s.mesh("cloth", [(.75 * math.sin(math.pi * j / 6) * d + .08, (a / 8 - .5) * 3.6, 1.7 + j / 6 * 3.7) for j in range(7) for a in range(9)], [(j * 9 + a, j * 9 + a + 1, (j + 1) * 9 + a + 1, (j + 1) * 9 + a) for j in range(6) for a in range(8)], sail[i % 3], smooth=True).parent = root
+        [s.pot((q, .1, .55), .42, root) for q in (1.4, 2.0, -1.9)]; root.scale = (k,) * 3; ph = s.rng.random() * 6; root.rotation_euler.z = s.rng.uniform(-.12, .12)
+        s.on(lambda t, u, o=root, x=x, v=v, ph=ph: (setattr(o, "location", (x + v * t, o.location.y, .10 + .05 * math.sin(t * 1.4 + ph))), setattr(o.rotation_euler, "x", .035 * math.sin(t * 1.1 + ph))))
+    for i in range(6): x = -26 + i * 8; s.person([(x, 32.4, 1.0), (x + 9, 32.6, 1.0)], DYED[i], .1 * i, .8, carry=i % 2 == 0)
+    s.birds((4, 30, 15), 11, 13); s.pick([([(-22, -17, 3.4), (-14, -16, 4.2)], [(-6, 40, 5.2), (-8, 44, 6)], 30), ([(34, -12, 21), (22, -14, 18)], [(-8, 50, 3), (-10, 52, 4)], 30), ([(3, -8, 1.7), (-3, -8, 1.9)], [(-7, 9, 3.0), (-9, 20, 3.4)], 26)])
+
+
+def signs(s):
+    """Small carved stone seals with writing nobody can read, a lamp passes over them."""
+    _studio(s, (.012, .010, .010)); stone, cut = [s.mat(f"seal{i}", c, rough=.5, vary=.22, scale=2.5, bump=.12) for i, c in enumerate(((.60, .50, .36), (.46, .33, .22), (.66, .58, .46)))], s.mat("cut", (.16, .10, .06), rough=.9, vary=.3); relief = s.mat("relief", (.33, .22, .13), rough=.55, vary=.35, scale=3, bump=.2); table = s.mat("cloth", (.20, .055, .035), rough=.95, vary=.35, scale=3, bump=.5); s.grid(30, 30, 60, 60, table, lambda x, y: .05 * math.sin(x * 1.3) * math.cos(y * 1.7), loc=(0, 0, -.32))
+    strokes = [      # simplified drawings after the kinds of signs on real seals: strokes, a jar, a fish, a comb, a wheel, an arrow, a man with a pole
+        [[(-.10, .3), (-.10, -.3)], [(.10, .3), (.10, -.3)]], [[(-.22, .30), (-.15, .10), (-.20, -.20), (0, -.32), (.20, -.20), (.15, .10), (.22, .30)], [(-.24, .30), (-.10, .30)], [(.10, .30), (.24, .30)]],
+        [[(0, .34), (-.19, .05), (0, -.18), (.19, .05), (0, .34)], [(0, -.18), (-.15, -.34)], [(0, -.18), (.15, -.34)]], [[(-.22, .28), (.22, .28)], *[[(q, .28), (q, -.30)] for q in (-.22, -.07, .08, .22)]],
+        [[(.27 * math.cos(TAU * i / 16), .27 * math.sin(TAU * i / 16)) for i in range(17)], [(-.27, 0), (.27, 0)], [(0, -.27), (0, .27)]], [[(0, -.34), (0, .34)], [(-.17, .12), (0, .34), (.17, .12)]], [[(0, .10), (-.12, -.34)], [(0, .10), (.12, -.34)], [(0, .10), (0, .32)], [(-.24, .18), (.24, .18)], [(.24, .34), (.24, -.30)]]]
+    corners = [(-1.16, .06), (-1.08, .26), (-.86, .36), (-.72, .52), (-.56, .74), (-.42, .56), (-.26, .42), (.30, .36), (.78, .40), (1.0, .26), (1.05, -.04), (.98, -.34), (1.0, -.70), (.86, -.72), (.80, -.36), (.70, -.20), (.60, -.34), (.58, -.72), (.45, -.72), (.42, -.18), (.0, -.24), (-.26, -.20), (-.30, -.40), (-.28, -.72), (-.42, -.72), (-.46, -.36), (-.54, -.26), (-.60, -.42), (-.58, -.72), (-.72, -.72), (-.74, -.30), (-.80, -.02), (-.94, -.06), (-1.10, -.02)]; bull, n = [], len(corners)
+    for i in range(n):      # a soft outline through the corners
+        a, b, c, d = (Vector(corners[(i + k) % n]) for k in (-1, 0, 1, 2)); bull += [tuple(.5 * (2 * b + (c - a) * q + (2 * a - 5 * b + 4 * c - d) * q * q + (3 * b - a - 3 * c + d) * q ** 3)) for q in (0, .25, .5, .75)]
+    def seal(x, y, size, turn, mat, order, animal):
+        root = s.empty((x, y, 0)); root.rotation_euler.z = turn; root.scale = (size,) * 3; b = s.box((0, 0, 0), (3.0, 3.0, .5), mat, parent=root); m = b.modifiers.new("soft", "BEVEL"); m.width, m.segments = .10, 3
+        line = lambda pts, w: setattr(s.path([(px, py, .262) for px, py in pts], w, cut), "parent", root)
+        for k, i in enumerate(order): [line([(-1.12 + k * .56 + px * .82, (.98 if animal else .45) + py * .86) for px, py in part], .030) for part in strokes[i]]
+        if animal:
+            flat = s.mesh("bull", [(px, py - .30, .24) for px, py in bull], [tuple(range(len(bull)))], relief); flat.parent = root; thick = flat.modifiers.new("thick", "SOLIDIFY"); thick.thickness, thick.offset = .09, 1 if flat.data.polygons[0].normal.z > 0 else -1; edge = flat.modifiers.new("edge", "BEVEL"); edge.width, edge.segments, edge.limit_method = .035, 3, "ANGLE"; line([(-.92, .10), (-1.05, .30), (-.86, .52)], .035); line([(-.98, .10), (-1.22, .24), (-1.16, .50)], .035); line([(1.02, -.05), (1.16, -.30), (1.12, -.72)], .025); line([(-1.25, -1.12), (1.2, -1.12)], .02)
+        else: [line([(-1.12 + k * .56 + px * .82, -.55 + py * .86) for px, py in part], .030) for k, i in enumerate(order[::-1]) for part in strokes[i]]
+        return root
+    main = seal(0, 0, 1, .10, stone[0], (2, 1, 4, 0, 5), True); seal(-3.5, 1.6, .85, -.35, stone[1], (6, 3, 0, 1, 2), False); seal(3.4, 1.9, .9, .45, stone[2], (4, 5, 6, 2, 0), True); seal(-2.7, -2.6, .7, .7, stone[2], (1, 0, 3, 5, 4), False); seal(2.9, -2.3, .75, -.5, stone[1], (3, 2, 1, 6, 0), True); seal(.3, 4.1, .8, -.15, stone[1], (0, 4, 2, 3, 1), False)
+    s.on(lambda t, u: setattr(main.rotation_euler, "z", .10 + .10 * math.sin(t * .35))); L = lamp(s, (0, 0, 1.7), 95, (1, .66, .34), .10, flicker=.08); s.on(lambda t, u: setattr(L, "location", (-3.0 + 6.0 * smooth(u), -1.6 + .5 * math.sin(t * .8), 1.35))); area(s, (5, 6, 5), (0, 0, 0), 170, (.40, .58, 1), 3); area(s, (-6, -4, 4), (0, 0, 0), 110, (1, .80, .55), 3); falling(s, 50, (-4, 4, -4, 4, .3, 3), s.glow("mote", (1, .80, .5), .9), .05, .08, .008)
+    s.pick([([(-2.4, -5.6, 4.4), (-.6, -4.6, 3.8)], [(0, 0, 0), (0, .2, 0)], 32), ([(2.0, -2.6, 1.5), (-.6, -2.7, 1.6)], [(.2, .5, .2), (-.3, .6, .2)], 30), ([(.4, -.9, 6.8), (0, -.5, 5.2)], [(0, .1, 0), (0, .15, 0)], 32)])
+
+
 def castle(s):
     """A walled castle on its hill, banners, torches and riders' road."""
     s.sky(s.p.get("sky", "dusk"), fog=.0045); s.grid(420, 420, 130, 130, s.mat("land", (.13, .18, .06), vary=.4, scale=.2, bump=.5), lambda x, y: 11 * math.exp(-((x / 24) ** 2 + (y / 22) ** 2) ** 2) + (.10 * max(0, y - 60)) * (1.3 + math.sin(x * .04)) + .4 * math.sin(x * .2 + y * .1) * (math.hypot(x, y) > 26)); stone, roof, fire = s.mat("wall", (.40, .36, .31), rough=.95, vary=.25, brick=True), s.mat("slate", (.10, .13, .20), vary=.25, bump=.3), s.glow("torch", (1, .46, .12), 14); ring = [(-13, -11), (13, -11), (15, 4), (8, 13), (-8, 13), (-15, 4)]
@@ -619,4 +690,4 @@ def diving_ball(s):
     s.pick([([(-6.5, -11, 1.0), (-4.5, -11.5, 2.2)], [(0, 0, 1.5), (0, 0, 1.4)], 28), ([(5.5, -8, -3.4), (4.2, -8.6, -2.2)], [(0, 0, 1.3), (0, 0, 1.3)], 27), ([(2.2, -5.2, .7), (1.2, -4.6, .3)], [(0, 0, .6), (0, 0, .3)], 26)])
 
 
-STORY: dict[str, Any] = {f.__name__: f for f in (moon_ship, mission_control, diving_ball, ice_ship, ice_camp, lifeboat, ship_deck, under_ice, deep_sea, lighthouse, cave, cave_jungle, tulip_field, canal_town, auction_room, coins, rocket, spacecraft, train, airplane, laboratory, jungle_temple, clay_army, gears, castle, night_village, hourglass)}
+STORY: dict[str, Any] = {f.__name__: f for f in (moon_ship, mission_control, diving_ball, ice_ship, ice_camp, lifeboat, ship_deck, under_ice, deep_sea, lighthouse, cave, cave_jungle, tulip_field, canal_town, auction_room, coins, rocket, spacecraft, train, airplane, laboratory, jungle_temple, clay_army, gears, old_well, river_city, signs, castle, night_village, hourglass)}

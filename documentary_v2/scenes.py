@@ -313,7 +313,7 @@ class Stage:
     # ---------- reusable props
     def person(self, path, color, phase=0.0, speed=1.0, size=1.0, carry=False, still=False):
         skin = self.mat("skin", (.34, .19, .11), rough=.7); cloth = self.mat("cloth" + "_".join(f"{c:.2f}" for c in color), color, rough=.95)
-        clad = self.shot.get("scene") not in {"ancient_city", "drain", "great_bath", "desert_pyramid"}; leg, sleeve = (self.mat("trousers", (.045, .045, .055), rough=.9), cloth) if clad else (skin, skin); root = self.empty(); root.scale = (size,) * 3
+        clad = self.shot.get("scene") not in {"ancient_city", "drain", "great_bath", "desert_pyramid", "old_well", "river_city"}; leg, sleeve = (self.mat("trousers", (.045, .045, .055), rough=.9), cloth) if clad else (skin, skin); root = self.empty(); root.scale = (size,) * 3
         self.lathe([(.17, .62), (.23, .74), (.20, 1.05), (.25, 1.36), (.10, 1.46)], cloth, seg=12, parent=root)
         self.lathe([(.25, .62 if clad else .34), (.20, .92)], cloth, seg=12, parent=root)
         self.ball((0, 0, 1.63), .135, skin, 14, root, 1.18); self.cyl((0, 0, 1.42), (0, 0, 1.54), .055, skin, seg=8, parent=root)

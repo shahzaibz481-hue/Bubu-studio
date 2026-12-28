@@ -83,28 +83,16 @@ def ground(pack: dict[str, Any], folder: Path, text: str, exact: Any = None) -> 
     return out
 
 
-def assign(needs: list[tuple[int, int]], texts: list[str], pics: list[dict[str, Any]], again: int = 2, start: dict[tuple[int, int], tuple[dict[str, Any], bool]] | None = None, whole: bool = False) -> dict[tuple[int, int], tuple[dict[str, Any], bool]]:
+def assign(needs: list[tuple[int, int]], texts: list[str], pics: list[dict[str, Any]], again: int = 2, start: dict[tuple[int, int], tuple[dict[str, Any], bool]] | None = None, whole: bool = False, said: dict[tuple[int, int], str] | None = None) -> dict[tuple[int, int], tuple[dict[str, Any], bool]]:
     """The picture for every shot: the one that belongs to what is said, each new one before any is shown a second time."""
     words = [imagery.stems(t) for t in texts]; rare = {w: 1 / sum(w in p["words"] for p in pics) ** .5 for p in pics for w in p["words"]}; uses = {p["file"]: [] for p in pics}; out: dict[tuple[int, int], tuple[dict[str, Any], bool]] = {}
     for (c, _), (p, _) in (start or {}).items(): uses[p["file"]].append(c)
-    fit = lambda c, k: sum(rare[w] for w in pics[k]["words"] if w in words[c]) + .5 / (1 + k)
+    now = {k: imagery.stems(t) for k, t in (said or {}).items()}      # what is said at that very moment counts most
+    fit = lambda c, j, k: sum(rare[w] * (1 + 2 * (w in now.get((c, j), ()))) for w in pics[k]["words"] if w in words[c]) + .5 / (1 + k)
     for turn in range(again):
         while (free := [n for n in needs if n not in out]) and (left := [k for k, p in enumerate(pics) if len(uses[p["file"]]) == turn and (turn == 0 or whole or p["detail"])]):
-            best = max(((fit(c, k) - (9 if c in uses[pics[k]["file"]] else 0) - (.8 if any(abs(c - x) == 1 for x in uses[pics[k]["file"]]) else 0), (c, j), k) for c, j in free for k in left), key=lambda x: (x[0], -x[1][0], -x[1][1]))
+            best = max(((fit(c, j, k) - (9 if c in uses[pics[k]["file"]] else 0) - (.8 if any(abs(c - x) == 1 for x in uses[pics[k]["file"]]) else 0), (c, j), k) for c, j in free for k in left), key=lambda x: (x[0], -x[1][0], -x[1][1]))
             _, slot, k = best; out[slot] = (pics[k], turn > 0 and bool(pics[k]["detail"])); uses[pics[k]["file"]].append(slot[0])
-    return out
-
-
-def weave(built: list[dict[str, Any]], fixed: list[dict[str, Any]], n: int, lead: bool) -> list[dict[str, Any] | None]:
-    """Order inside a chapter: modelled places first, then charts, maps and landscapes, with the photographs (None) spread between them."""
-    solid = built[:1] + fixed + built[1:] if lead else fixed + built; solid = solid[:n]; gaps = n - len(solid); out: list[dict[str, Any] | None] = []
-    for i, s in enumerate(solid):
-        if not lead and i == 0 and gaps: out.append(None); gaps -= 1
-        out.append(s)
-        if gaps and (len(solid) - i - 1 < gaps * 1.01 or i % 2 == 0): out.append(None); gaps -= 1
-    out += [None] * gaps
-    for i in range(1, n - 1):      # one place never follows itself when another shot can stand between
-        if out[i] and out[i - 1] and out[i]["scene"] == out[i - 1]["scene"] and (not out[i + 1] or out[i + 1]["scene"] != out[i]["scene"]): out[i], out[i + 1] = out[i + 1], out[i]
     return out
 
 
@@ -141,7 +129,7 @@ def dress(pack: dict[str, Any], bundle: Path, remembered: list[dict[str, Any]], 
         nonlocal landed
         if not lands: return None
         k = landed % (4 * len(lands)); g = lands[(k + 1) % len(lands)]; cam = (turns[0] + k // len(lands)) % 4; landed += 1; return {"scene": "terrain", "cam": cam, "weight": 1.0, "params": {**g, "sky": (pal[5], "gold", "day", "dusk")[landed % 4 if landed > 1 else 0], "rings": loud[i], "accent": [min(1.0, c * 1.25) for c in mid], **({"label": ""} if landed > 3 else {})}}
-    needs, plans = [], []; film = " ".join(texts); last_shown = {n: k for k, r in enumerate(reversed(near)) for n in reversed(r.get("scenes", []))}; taken: set[tuple[str, int, str]] = {(x["scene"], x.get("cam", 0), sky_of(x)) for r in near for sec in r.get("shots", []) for x in sec if places.modelled(x)}; uses: dict[str, int] = {}; before = ""; mine: set[tuple[str, int, str]] = set(); in_video: set[tuple[str, int, str]] = set(); lately: list[tuple[str, int, str]] = []
+    needs, plans, said = [], [], {}; film = " ".join(texts); last_shown = {n: k for k, r in enumerate(reversed(near)) for n in reversed(r.get("scenes", []))}; taken: set[tuple[str, int, str]] = {(x["scene"], x.get("cam", 0), sky_of(x)) for r in near for sec in r.get("shots", []) for x in sec if places.modelled(x)}; uses: dict[str, int] = {}; before = ""; mine: set[tuple[str, int, str]] = set(); in_video: set[tuple[str, int, str]] = set(); lately: list[tuple[str, int, str]] = []
     def place(c: int, name: str, seed_params: dict[str, Any], avoid: set[tuple[str, int, str]]) -> dict[str, Any] | None:
         """This place from a side, or under a sky, that is not in `avoid`."""
         base, style = places.split(name); n = places.cameras(name); own_sky = seed_params.get("sky") or ""
@@ -155,24 +143,34 @@ def dress(pack: dict[str, Any], bundle: Path, remembered: list[dict[str, Any]], 
     for c, sec in enumerate(sections):
         main = c < len(out["chapters"]); in_video = in_video if main and c else set(); n = SHOTS["main" if main else "short"]; goal = n if not pics else -(-n * 3 // 5)
         data = [s for s in sec["shots"] if s["scene"] in packs.DATA_SCENES and (k := s["scene"] + json.dumps(s.get("params"), sort_keys=True)[:80]) not in counted and not counted.update({k: 1})] if main else [s for s in sec["shots"] if s["scene"] in packs.DATA_SCENES][:1]
-        asked = {places.name_of(s): s for s in reversed(sec["shots"]) if s["scene"] not in packs.DATA_SCENES}; own = list(data); land = earth(c) if main and c in (1, 4) else None; built: list[dict[str, Any]] = []; here: dict[str, int] = {}
-        while len(built) + len(own) + bool(land) < goal:
-            ranked = sorted(places.fitting(texts[c], film, tuple(asked)), key=lambda x: -(x[0] - 2.2 * uses.get(x[1], 0) - 5 * here.get(x[1], 0) - 3 * (places.split(x[1])[0] == before) - (3 if (ago := last_shown.get(places.split(x[1])[0], 99)) < places.RECENT else 1.5 if ago < REST else 0)))
+        asked = {places.name_of(s): s for s in reversed(sec["shots"]) if s["scene"] not in packs.DATA_SCENES}; own = list(data); here: dict[str, int] = {}
+        parts = places.beats(sec["lines"], n); n = len(parts); row: list[dict[str, Any] | None] = [None] * n; spoken = [t for _, t in parts]; said.update({(c, j): t for j, t in enumerate(spoken)})
+        for k, s in enumerate(own[:n - 1]):      # charts and maps stand where they are spoken about, but never open a video
+            free = [j for j in range(int(not main or not c), n) if row[j] is None]; j = max(free, key=lambda q: (places.shows(s, spoken[q]), -abs(q - (k + 1) * n / (len(own) + 1)))); row[j] = s
+        first = row[0] is None
+        while (solid := sum(x is not None for x in row)) < n - (len(pics) > 0):
+            free = [0] if first else [j for j in range(n) if row[j] is None]; first = False
+            value = {name: points - 2.2 * uses.get(name, 0) - 5 * here.get(name, 0) - 3 * (places.split(name)[0] == before and not here) - (3 if (ago := last_shown.get(places.split(name)[0], 99)) < places.RECENT else 1.5 if ago < REST else 0) for points, name in places.fitting(texts[c], film, tuple(asked))}
+            beside = lambda j: {row[k]["scene"] for k in (j - 1, j + 1) if 0 <= k < n and row[k]}
+            ranked = sorted(((value[name] + 4.5 * min(2, places.hits(name, spoken[j])) - 6 * (places.split(name)[0] in beside(j)), -j, name) for name in value for j in free), reverse=True); told_now = any(places.hits(name, spoken[j]) for name in value for j in free)
+            if not told_now and main and c and landed < 2 and (near_ := [j for j in free if re.search(places.LAND, spoken[j], re.I)]) and (land := earth(c)): row[near_[0]] = land; continue
+            if solid >= goal and not told_now: break      # what no place can show is left to the photographs
             # A view that nobody has seen; when a subject has few places, one from an earlier film; for a Short at worst one from the documentary. A photograph never takes its place.
             x = None
             for avoid, most in ((taken, 2), (mine, 2), (mine, 3), (in_video, 3), (set(lately[-8:]), 3)):
-                for _, name in ranked:
+                for _, j, name in ranked:
+                    if solid >= goal and not places.hits(name, spoken[-j]): continue
                     if here.get(name, 0) >= most: continue
                     w = asked.get(name, {}); x = place(c, name, {"cam": w.get("cam", turns[1]), "sky": (w.get("params") or {}).get("sky"), "params": {k: v for k, v in (w.get("params") or {}).items() if k != "sky"}} if w else {}, avoid)
-                    if x: here[name] = here.get(name, 0) + 1; before = x["scene"]; built.append(x); break
+                    if x: here[name] = here.get(name, 0) + 1; before = x["scene"]; row[-j] = x; break
                 if x: break
             if not x: break
-        if not land and len(built) + len(own) < goal: land = earth(c)
-        row = weave(built, own + ([land] if land else []), n, bool(built)); plans.append(row); needs += [(c, j) for j, x in enumerate(row) if x is None]
+        if sum(x is not None for x in row) < goal and not any(x and x["scene"] == "terrain" for x in row) and (land := earth(c)): free = [j for j in range(n) if row[j] is None]; row[max(free, key=lambda q: places.shows(land, spoken[q]))] = land
+        plans.append(row); needs += [(c, j) for j, x in enumerate(row) if x is None]
     core = imagery.stems(" ".join([subject, pack["title_en"], *pack.get("keywords", [])])); best = sorted((p for p in pics if p["strike"] and imagery.stems(subject) & set(p["words"])), key=lambda p: -(1.5 * len(core & imagery.stems(p["title"])) + p["strike"] / 60)) or pics; chapters = len(out["chapters"]); opening = {c: ((c, plans[c].index(None)), best[k % len(best)]) for k, c in enumerate([0, *range(chapters, len(sections))]) if best and None in plans[c]}      # the first second decides whether people stay: the strongest picture of the subject, another one for every video
-    lead = opening.get(0, (None, None))[1]; given = {opening[0][0]: (lead, False)} if lead else {}; kept = {p["file"] for c, (_, p) in opening.items() if c and p is not lead} if len(pics) >= 12 else set(); given |= assign([x for x in needs if x[0] < chapters and x not in given], texts, [p for p in pics if p["file"] not in kept], start=given); shorts = [x for x in needs if x[0] >= len(out["chapters"])]
+    lead = opening.get(0, (None, None))[1]; given = {opening[0][0]: (lead, False)} if lead else {}; kept = {p["file"] for c, (_, p) in opening.items() if c and p is not lead} if len(pics) >= 12 else set(); given |= assign([x for x in needs if x[0] < chapters and x not in given], texts, [p for p in pics if p["file"] not in kept], start=given, said=said); shorts = [x for x in needs if x[0] >= len(out["chapters"])]
     for c in sorted({x[0] for x in shorts}):
-        first = {opening[c][0]: (opening[c][1], False)} if c in opening else {}; given |= first | assign([x for x in shorts if x[0] == c and x not in first], texts, pics, 4, given | first, True)      # what the documentary has not shown comes first
+        first = {opening[c][0]: (opening[c][1], False)} if c in opening else {}; given |= first | assign([x for x in shorts if x[0] == c and x not in first], texts, pics, 4, given | first, True, said)      # what the documentary has not shown comes first
     shown = rooms = 0; last = ""; as_seen: set[tuple[str, str]] = set()
     for c, (sec, row) in enumerate(zip(sections, plans)):
         shots = []
@@ -181,7 +179,7 @@ def dress(pack: dict[str, Any], bundle: Path, remembered: list[dict[str, Any]], 
                 p, closer = given[c, j]; way = "pic_depth" if j == 0 or shown % 5 in (0, 3) or closer else ways[rooms % 2]; way = "pic_depth" if way == last and way != "pic_depth" else way; upright = c < len(out["chapters"]) and p.get("ratio", 1.5) < 1.15 and not closer; way = next((w for w in ways if w not in (last, "pic_tiles")), "pic_hall") if upright else way; file = p["detail"] if closer else p["file"];      # a wide shot of an upright picture would cut off heads: it is hung up or laid down whole
                 order = [way, *(w for w in ("pic_depth", *ways, "pic_hall", "pic_wall", "pic_table", "pic_tiles") if j or w != "pic_tiles")]; way = next((w for w in order if (w, file) not in as_seen), way); as_seen.add((way, file)); others = [q["file"] for q in sorted(pics, key=lambda q: -len(set(q["words"]) & imagery.stems(texts[c]))) if q is not p and not q.get("thing")][:4]
                 x = {"scene": way, "cam": (turns[1] + shown) % 3, "weight": 1.0, "params": {"file": f"look/{file}", "credit": p["credit"], "tone": [round(v, 3) for v in mid], "mood": mood, **({"hook": True} if j == 0 and (c == 0 or c >= len(out["chapters"])) else {}), **({"blast": True} if loud[c] and shown % 3 == 1 else {}), **({"more": [f"look/{o}" for o in others]} if way in ("pic_wall", "pic_table", "pic_hall") else {})}}; shown += 1; rooms += way != "pic_depth"
-            if x is not None: shots.append(x); last = x["scene"]
+            if x is not None: shots.append({**x, "at": round(places.beats(sec["lines"], SHOTS["main"])[j][0], 3)}); last = x["scene"]
         while len(shots) < 3:            # too few pictures: the landscape from another side, then the scenes the script asked for
             extra = earth(c) if landed < 9 else None; asked = [s for s in sec["shots"] if s["scene"] not in packs.DATA_SCENES and not any(y["scene"] == s["scene"] and y.get("cam") == s.get("cam") for y in shots)]; asked.sort(key=lambda s: (s["scene"] in seen, s["scene"] in [y["scene"] for y in shots]))
             if extra and not any(y["scene"] == "terrain" for y in shots): shots.append(extra)
@@ -190,7 +188,7 @@ def dress(pack: dict[str, Any], bundle: Path, remembered: list[dict[str, Any]], 
         sec["shots"] = shots or sec["shots"]
     out["look"] = {"palette": pal[0], "tint": list(pal[4])}; made = [s for sec in sections for s in sec["shots"]]; from_pics = {s["params"]["file"] for s in made if "file" in (s.get("params") or {})}
     shown_pics = [p for p in pics if {f"look/{p['file']}", f"look/{p['detail']}"} & from_pics]; out["pictures"] = [{k: p[k] for k in ("title", "credit", "page")} for p in shown_pics]
-    return out, {"pid": pid, "pack_id": pack["id"], "title": pack["title_en"], "palette": pal[0], "ways": "+".join(ways), "scenes": sorted({s["scene"] for s in made} - packs.DATA_SCENES - packs.OWN_SCENES), "pictures": [p["title"] for p in shown_pics], "shots": [[{k: s[k] for k in ("scene", "cam", "weight", "params") if k in s} for s in sec["shots"]] for sec in sections]}
+    return out, {"pid": pid, "pack_id": pack["id"], "title": pack["title_en"], "palette": pal[0], "ways": "+".join(ways), "scenes": sorted({s["scene"] for s in made} - packs.DATA_SCENES - packs.OWN_SCENES), "pictures": [p["title"] for p in shown_pics], "shots": [[{k: s[k] for k in ("scene", "cam", "weight", "params", "at") if k in s} for s in sec["shots"]] for sec in sections]}
 
 
 def remember(path: Path, row: dict[str, Any]) -> None:

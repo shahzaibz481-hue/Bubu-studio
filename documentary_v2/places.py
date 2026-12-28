@@ -9,7 +9,7 @@ from typing import Any
 
 SHARE = .6            # of the shots of every video are modelled 3D, not a picture shown in 3D space
 RECENT = 3            # a place of the last three films comes back only when it fits far better than any other, and never from the same side
-MIRROR = {"black_hole", "infall", "star_orbits", "spacetime", "merger", "radio_dishes", "coins", "laboratory", "hourglass", "mountains", "ocean_ship", "deep_sea", "diving_ball", "moon_ship", "mission_control", "tulip_field", "canal_town", "castle", "jungle_temple", "clay_army", "gears", "cave_jungle", "lighthouse", "ice_ship", "ice_camp", "lifeboat", "airplane", "spacecraft", "excavation", "desert_pyramid", "planet"}      # may also be seen from the other side
+MIRROR = {"black_hole", "infall", "star_orbits", "spacetime", "merger", "radio_dishes", "coins", "laboratory", "hourglass", "mountains", "ocean_ship", "deep_sea", "diving_ball", "moon_ship", "mission_control", "tulip_field", "canal_town", "castle", "jungle_temple", "clay_army", "gears", "old_well", "river_city", "signs", "cave_jungle", "lighthouse", "ice_ship", "ice_camp", "lifeboat", "airplane", "spacecraft", "excavation", "desert_pyramid", "planet"}      # may also be seen from the other side
 SKIES = ("day", "gold", "dusk", "dawn", "night")
 OLD = r"\bindus\b|mohenjo|harapp|mesopotam|sumer|babylon|pharaoh|bronze age|b\.?c\.?e?\b"
 
@@ -48,10 +48,15 @@ PLACES: dict[str, tuple[str, int, bool, str, str]] = {
     "mountains": (r"mountains?|himalaya\w*|\bpeaks?\b|summit|climb\w*|\bvalley\b", 3, True, r"mountain|himalaya|\bsummit", r"volcan|antarc|arctic|himalayan? border"),
     "modern_city": (r"offices?|\bcompany\b|skyscrapers?|new york|headquarters|wall street|investors?|\btoday\b|founders?|bank\b", 3, True, r"(19|20)\d\d", r"tulip|terra-?cotta|angkor|" + OLD),
     "factory": (r"factor(y|ies)|machinery|assembly line|production|industr\w+|\bengines?\b|workers?", 2, False, r"factor(y|ies)|machinery|industr", r"tulip|terra-?cotta|angkor|" + OLD),
-    "archive": (r"letters?|documents?|\breports?\b|newspapers?|investigat\w+|\bcourt\b|\bwrote\b|diar(y|ies)|\bbooks?\b|\brecords?\b|\bwritten\b|scholars?|historians?|\bread\b", 2, False, "", ""),
-    "excavation": (r"archaeolog\w+|excavat\w+|\bdug\b|\bburied\b|\bruins?\b|unearth\w*|diggers?|\bdiscover\w+", 3, True, r"archaeolog|excavat|unearth", ""),
+    "archive": (r"letters?|\blog\b|last entry|documents?|\breports?\b|newspapers?|investigat\w+|\bcourt\b|\bwrote\b|diar(y|ies)|\bbooks?\b|\brecords?\b|\bwritten\b|scholars?|historians?|\bread\b", 2, False, "", ""),
+    "excavation": (r"archaeolog\w+|excavat\w+|\bdug\b|\bburied\b|\bruins?\b|unearth\w*|diggers?|\bdiscover\w+|\bsite\b|heritage", 3, True, r"archaeolog|excavat|unearth", ""),
     "desert_pyramid": (r"pyramids?|egypt\w*|pharaohs?|\bnile\b|\btombs?\b", 3, True, r"egypt|pharaoh", ""),
     "ancient_city": (r"\bcity\b|\bstreets?\b|\bbricks?\b|\bhouses?\b|\bpeople\b|\bmarkets?\b|\bplanned\b|\bwalls?\b", 5, True, OLD, r"egypt"),
+    "old_well": (r"\bwells?\b|\bpots?\b|(carry|carried|fetch)[^.]{0,30}water", 3, True, OLD, r"\btulip"),
+    "river_city": (r"\brivers?\b|\bbanks?\b|\bboats?\b|\btrade\b|farming|\bcrops?\b|\bpeople left\b", 3, True, r"\bindus\b|mohenjo|harapp|mesopotam|sumer|babylon", ""),
+    "signs": (r"\bsigns?\b|\bseals?\b|\bscript\b|\bwriting\b|written|\bto read\b|undeciphered", 3, False, r"\bindus\b|mohenjo|harapp", ""),
+    "drain": (r"\bdrains?\b|\bslabs?\b|covered|\bslope\b|waste water|\bbeneath\b", 3, True, r"\bindus\b|mohenjo|harapp", ""),
+    "great_bath": (r"\bbath(s|e|ed|ing)?\b|\bpool\b|\bstairs\b|\bsteps\b|\btanks?\b|bitumen", 3, True, r"great bath", ""),
     "radio_dishes": (r"\bradar\b|radio telescope|antennas?|telescopes?|\bsignals?\b|\bradio\b", 3, True, r"\bradar\b|telescope|\bradio\b", ""),
 }
 COMMON = {"ocean_ship", "mountains:polar", "mountains", "modern_city", "ancient_city"}      # shown often: a more exact place goes first
@@ -98,3 +103,39 @@ def modelled(shot: dict[str, Any]) -> bool: return not shot["scene"].startswith(
 def share(shots: list[dict[str, Any]]) -> float:
     """How much of a video's running time is modelled 3D."""
     length = lambda s: float(s.get("frames") or s.get("weight") or 1); whole = sum(map(length, shots)); return sum(length(s) for s in shots if modelled(s)) / whole if whole else 0.0
+
+
+# ---------------------------------------------------------------- the picture follows the sentence
+LAND = r"\brivers?\b|valley|mountains?|\bhills?\b|mound|\bstood\b|\bnear\b|coast|island|desert|\bbanks?\b|\bsouth|\bnorth|landscape|\bground\b"
+
+
+def hits(name: str, text: str) -> int: return len(re.findall(PLACES[name][0], text, re.I)) if name in PLACES else len(set(re.findall(r"[a-z]{4,}", name.lower())) & set(re.findall(r"[a-z]{4,}", text.lower())))
+
+
+def beats(lines: list[dict[str, Any]], n: int) -> list[tuple[float, str]]:
+    """The section cut into `n` parts of nearly equal length, each starting with a sentence, or with a new clause of a long one: (line and share of it, its words)."""
+    units = [(float(k), x["en"].split()) for k, x in enumerate(lines)]
+
+    def split(i: int, forced: bool) -> bool:
+        at, w = units[i]; whole = len(lines[int(at)]["en"].split()); mid = len(w) / 2; stops = [q for q in range(3, len(w) - 2) if w[q - 1][-1] in ",.;:?!"]
+        q = min(stops, key=lambda q: abs(q - mid)) if stops else (len(w) + 1) // 2 if forced else 0
+        if not q or len(w) < 4: return False
+        units[i:i + 1] = [(at, w[:q]), (at + q / whole, w[q:])]; return True
+    i = 0
+    while i < len(units): i += not (len(units[i][1]) > 12 and split(i, False))
+    while len(units) < n and split(max(range(len(units)), key=lambda q: len(units[q][1])), True): pass
+    n = min(n, len(units)); size = [len(w) for _, w in units]; best: dict[tuple[int, int], tuple[float, int]] = {(0, 0): (0.0, 0)}; mean = sum(size) / n
+    for j in range(1, n + 1):
+        for e in range(j, len(units) + 1): best[j, e] = min((best[j - 1, b][0] + (sum(size[b:e]) - mean) ** 2 + (8 if e < len(units) and units[e][0] % 1 else 0), b) for b in range(j - 1, e) if (j - 1, b) in best)
+    cuts, e = [], len(units)
+    for j in range(n, 0, -1): b = best[j, e][1]; cuts.append((units[b][0], " ".join(" ".join(w) for _, w in units[b:e]))); e = b
+    return cuts[::-1]
+
+
+def shows(shot: dict[str, Any], text: str) -> float:
+    """How well a chart, map or landscape belongs to these words."""
+    p = shot.get("params") or {}; low = text.lower()
+    if shot["scene"] == "terrain": return len(re.findall(LAND, text, re.I))
+    names = [p.get("title", ""), *p.get("labels", []), *(e.get("label", "") + " " + e.get("when", "") for e in p.get("events", [])), *(m.get("label", "") for m in p.get("markers", [])), *p.get("highlight", [])]
+    score = float(sum(w in low for w in set(re.findall(r"[a-z]{4,}|\d{3,4}", " ".join(names).lower()))))
+    return score + (1.5 * len(re.findall(LAND, text, re.I)) if shot["scene"] == "map3d" else 1.5 * len(re.findall(r"\b1?\d{3}\b|\b20\d\d\b|centur|years", text)) if shot["scene"] == "timeline" else 1.0 * len(re.findall(r"\d|metres?|kilomet|thousand|hundred|million|percent|dollars", low)) if shot["scene"] == "bars" else 0)

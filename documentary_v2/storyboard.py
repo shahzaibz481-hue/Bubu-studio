@@ -104,6 +104,14 @@ def cue_times(text: str, start: float, clip: dict[str, Any], mode: str, said: st
     return out
 
 
+def spoken_cuts(section: dict[str, Any], lines: list[dict[str, Any]], a: int, b: int) -> list[int]:
+    """Frames at which the next shot begins, a blink before the sentence it belongs to; empty when the shots do not say which one that is."""
+    marks = [s.get("at") for s in section["shots"]]
+    if len(marks) < 2 or None in marks or marks != sorted(marks) or marks[-1] >= len(section["lines"]): return []
+    cuts = [round((lines[int(m)]["start"] + (m % 1) * (lines[int(m)]["end"] - lines[int(m)]["start"]) - (.12 if m % 1 == 0 else 0)) * S.FPS) for m in marks[1:]]; low = round(1.5 * S.FPS)
+    return cuts if all(y - x >= low for x, y in zip([a, *cuts], [*cuts, b])) else []
+
+
 def layout(sections: list[dict[str, Any]], mode: str, voice: dict[str, Any], seed: int = 1) -> dict[str, Any]:
     """Return timed captions, chapter starts and a frame-exact shot list."""
     t = LEAD[mode]; gap = GAP[mode] + voice.get("gap", 0); lines, cues, starts = [], [], []
@@ -114,9 +122,9 @@ def layout(sections: list[dict[str, Any]], mode: str, voice: dict[str, Any], see
         t += CHAPTER_GAP if i < len(sections) - 1 else 0
     frames = math.ceil((t - gap + TAIL[mode]) * S.FPS); w, h = map(int, S.RESOLUTION[mode].split("x")); shots: list[dict[str, Any]] = []
     for i, c in enumerate(sections):
-        a, b = round(starts[i] * S.FPS), round(starts[i + 1] * S.FPS) if i + 1 < len(sections) else frames; tw = sum(s["weight"] for s in c["shots"]); at = a; acc = 0.0
+        a, b = round(starts[i] * S.FPS), round(starts[i + 1] * S.FPS) if i + 1 < len(sections) else frames; tw = sum(s["weight"] for s in c["shots"]); at = a; acc = 0.0; cuts = spoken_cuts(c, lines[sum(len(q["lines"]) for q in sections[:i]):], a, b)
         for j, s in enumerate(c["shots"]):
-            acc += s["weight"]; end = b if j == len(c["shots"]) - 1 else a + round((b - a) * acc / tw)
+            acc += s["weight"]; end = b if j == len(c["shots"]) - 1 else cuts[j] if cuts else a + round((b - a) * acc / tw)
             shots.append({"id": f"{i + 1}-{j + 1}", "scene": s["scene"], "cam": s.get("cam", 0), "params": s.get("params") or {}, "frames": end - at, "seed": seed + i * 7 + j,
                           **({"fade_in": .25} if j == 0 and i and mode != "short" else {}), **({"fade_out": .25} if j == len(c["shots"]) - 1 and mode == "main" and i < len(sections) - 1 else {}), **({"fade_out": 1.2 if mode == "main" else .6} if mode != "short" and i == len(sections) - 1 and j == len(c["shots"]) - 1 else {})}); at = end
     return {"mode": mode, "width": w, "height": h, "fps": S.FPS, "frames": frames, "duration": frames / S.FPS, "lines": lines, "cues": cues, "chapter_starts": starts, "chapter_titles": [c.get("title_en", "") for c in sections], "shots": shots, "speech_rate": voice["rate"], "voice_engines": sorted({k["engine"] for c in voice["clips"] for k in c})}
