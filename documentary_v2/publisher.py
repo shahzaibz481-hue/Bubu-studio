@@ -24,7 +24,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Callable
 
-from documentary_v2 import seo_learning, standards as S
+from documentary_v2 import growth, seo_learning, standards as S
 from documentary_v2.checkpoint_manager import atomic_write_json, utc_now_iso
 from documentary_v2.decisions import settings
 from documentary_v2.seo_scheduler import windows, with_channel
@@ -443,8 +443,18 @@ def cmd_run(owner: str) -> int:
         try: step()
         except Exception as exc: print(f"::warning::{name}: {type(exc).__name__}: {str(exc)[:200]}")          # improvements never stop the posting
     if os.environ.get("YT_REFRESH_TOKEN"): found = insights(now); with_state(lambda: atomic_write_json(DATA / "insights.json", found), "doc-v2: how viewers find the channel"); print("[publish] insights:", found.get("reason") or f"{len(found['sources'])} sources")
+    try: diagnosis(now)
+    except Exception as exc: print(f"::warning::growth: {type(exc).__name__}: {str(exc)[:200]}")          # numbers never stop the posting
     for r in load(DATA / LOG, []): print(f"{r['key']}: {r['status']} via {r['route']} at {r['publish_at']}")
     return 1 if bad else 0
+
+
+def diagnosis(now: datetime) -> None:
+    """Every number of every posted video, what it means, and what the next film changes."""
+    from documentary_v2.auto_producer import with_state
+    out, history, reach = growth.run(DATA, now, load(DATA / "performance.json", []), load(DATA / "tiktok_stats.json", {}), load(DATA / "insights.json", {}))
+    def save() -> None: atomic_write_json(DATA / growth.FILE, out); atomic_write_json(DATA / growth.HISTORY, history); atomic_write_json(DATA / "youtube_reach.json", reach)
+    with_state(save, "doc-v2: what the numbers say"); print("[growth]", json.dumps({**out["sources"], "advice": [a["text"] for a in out["advice"]]}, ensure_ascii=False))
 
 
 def cmd_accounts() -> int:
