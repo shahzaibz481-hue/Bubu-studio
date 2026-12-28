@@ -500,7 +500,10 @@ def facebook_key(page: str, token: str, answer: dict[str, Any], get: Any = None)
     except Exception as exc: d = {"error": {"message": type(exc).__name__}}          # this is only for the log
     k = d.get("data") or {}
     line = f"type {k.get('type')}, valid {k.get('is_valid')}, for this page {str(k.get('profile_id')) == str(page)}, ends {k.get('expires_at')}, data access ends {k.get('data_access_expires_at')}, may {', '.join(k.get('scopes') or [])}" if k else str((d.get("error") or {}).get("message")).replace(token, "***")[:300]
-    print("[facebook] key:", line); return line
+    print("[facebook] key:", line)
+    try: i = ask(f"{page}/insights", metric="page_views_total", period="day")          # one read of the page's own numbers a day keeps Meta's 30-day test of read_insights alive
+    except Exception as exc: i = {"error": {"message": type(exc).__name__}}
+    print("[facebook] page numbers:", str((i.get("error") or {}).get("message") or f"{len(i.get('data') or [])} rows").replace(token, "***")[:300]); return line
 
 
 def cmd_accounts() -> int:
