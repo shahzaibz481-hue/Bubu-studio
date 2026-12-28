@@ -11,8 +11,8 @@
     "views": 1,
     "likes": 1,
     "comments": 0,
-    "checked_at": "2026-12-28T12:24:45.423883+00:00",
-    "early_views": null
+    "checked_at": "2026-12-28T14:29:09.153910+00:00",
+    "early_views": 1
   },
   {
     "production_id": "doc2-20261225-business-bil-65565d7f-short-01",
@@ -23,10 +23,10 @@
     "url": "https://www.youtube.com/watch?v=VIfhg12y6uI",
     "style": "search",
     "published_at": "2026-12-26T20:30:00+05:00",
-    "views": 6,
+    "views": 7,
     "likes": 1,
     "comments": 0,
-    "checked_at": "2026-12-28T12:24:45.423893+00:00",
+    "checked_at": "2026-12-28T14:29:09.153930+00:00",
     "early_views": null
   },
   {
@@ -41,7 +41,7 @@
     "views": 10,
     "likes": 0,
     "comments": 0,
-    "checked_at": "2026-12-28T12:24:45.423897+00:00",
+    "checked_at": "2026-12-28T14:29:09.153937+00:00",
     "early_views": null
   },
   {
@@ -53,10 +53,10 @@
     "url": "https://www.youtube.com/watch?v=_N7a6Svkri0",
     "style": "plain",
     "published_at": "2026-12-27T18:00:00+05:00",
-    "views": 5,
+    "views": 7,
     "likes": 0,
     "comments": 0,
-    "checked_at": "2026-12-28T12:24:45.423900+00:00",
+    "checked_at": "2026-12-28T14:29:09.153942+00:00",
     "early_views": null
   },
   {
@@ -71,7 +71,7 @@
     "views": 9,
     "likes": 0,
     "comments": 0,
-    "checked_at": "2026-12-28T12:24:45.423902+00:00",
+    "checked_at": "2026-12-28T14:29:09.153947+00:00",
     "early_views": null
   },
   {
@@ -86,7 +86,7 @@
     "views": 10,
     "likes": 1,
     "comments": 0,
-    "checked_at": "2026-12-28T12:24:45.423905+00:00",
+    "checked_at": "2026-12-28T14:29:09.153952+00:00",
     "early_views": null
   },
   {
@@ -101,7 +101,7 @@
     "views": 0,
     "likes": 0,
     "comments": 0,
-    "checked_at": "2026-12-28T12:24:45.423908+00:00",
+    "checked_at": "2026-12-28T14:29:09.153957+00:00",
     "early_views": null
   },
   {
@@ -116,7 +116,7 @@
     "views": 0,
     "likes": 0,
     "comments": 0,
-    "checked_at": "2026-12-28T12:24:45.423911+00:00",
+    "checked_at": "2026-12-28T14:29:09.153962+00:00",
     "early_views": null
   },
   {
@@ -131,7 +131,7 @@
     "views": 0,
     "likes": 0,
     "comments": 0,
-    "checked_at": "2026-12-28T12:24:45.423913+00:00",
+    "checked_at": "2026-12-28T14:29:09.153967+00:00",
     "early_views": null
   },
   {
@@ -146,7 +146,7 @@
     "likes": 1,
     "comments": 0,
     "shares": 1,
-    "checked_at": "2026-12-28T12:24:43.636655+00:00",
+    "checked_at": "2026-12-28T14:29:07.415801+00:00",
     "early_views": 36
   },
   {
@@ -161,7 +161,7 @@
     "likes": 0,
     "comments": 0,
     "shares": 0,
-    "checked_at": "2026-12-28T12:24:43.636655+00:00",
+    "checked_at": "2026-12-28T14:29:07.415801+00:00",
     "early_views": 28
   },
   {
@@ -176,7 +176,7 @@
     "likes": 0,
     "comments": 0,
     "shares": 0,
-    "checked_at": "2026-12-28T12:24:43.636655+00:00",
+    "checked_at": "2026-12-28T14:29:07.415801+00:00",
     "early_views": 41
   },
   {
@@ -191,7 +191,7 @@
     "likes": 1,
     "comments": 0,
     "shares": 0,
-    "checked_at": "2026-12-28T12:24:43.636655+00:00",
+    "checked_at": "2026-12-28T14:29:07.415801+00:00",
     "early_views": 227
   },
   {
@@ -206,8 +206,8 @@
     "likes": 0,
     "comments": 0,
     "shares": 0,
-    "checked_at": "2026-12-28T12:24:43.636655+00:00",
-    "early_views": null
+    "checked_at": "2026-12-28T14:29:07.415801+00:00",
+    "early_views": 111
   },
   {
     "production_id": "doc2-20261225-business-bil-65565d7f-part-06",
@@ -221,7 +221,7 @@
     "likes": 4,
     "comments": 0,
     "shares": 3,
-    "checked_at": "2026-12-28T12:24:43.636655+00:00",
+    "checked_at": "2026-12-28T14:29:07.415801+00:00",
     "early_views": null
   },
   {
@@ -236,7 +236,7 @@
     "likes": 0,
     "comments": 0,
     "shares": 0,
-    "checked_at": "2026-12-28T12:24:43.636655+00:00",
+    "checked_at": "2026-12-28T14:29:07.415801+00:00",
     "early_views": null
   },
   {
@@ -251,7 +251,7 @@
     "likes": 1,
     "comments": 0,
     "shares": 0,
-    "checked_at": "2026-12-28T12:24:43.636655+00:00",
+    "checked_at": "2026-12-28T14:29:07.415801+00:00",
     "early_views": null
   },
   {
@@ -266,7 +266,7 @@
     "likes": 0,
     "comments": 0,
     "shares": 0,
-    "checked_at": "2026-12-28T12:24:43.636655+00:00",
+    "checked_at": "2026-12-28T14:29:07.415801+00:00",
     "early_views": null
   },
   {
@@ -281,7 +281,7 @@
     "likes": 0,
     "comments": 0,
     "shares": 0,
-    "checked_at": "2026-12-28T12:24:43.636655+00:00",
+    "checked_at": "2026-12-28T14:29:07.415801+00:00",
     "early_views": null
   },
   {
@@ -296,7 +296,7 @@
     "likes": 1,
     "comments": 0,
     "shares": 0,
-    "checked_at": "2026-12-28T12:24:43.636655+00:00",
+    "checked_at": "2026-12-28T14:29:07.415801+00:00",
     "early_views": null
   },
   {
@@ -311,7 +311,7 @@
     "likes": 1,
     "comments": 0,
     "shares": 0,
-    "checked_at": "2026-12-28T12:24:43.636655+00:00",
+    "checked_at": "2026-12-28T14:29:07.415801+00:00",
     "early_views": null
   },
   {
@@ -326,7 +326,7 @@
     "likes": 0,
     "comments": 0,
     "shares": 0,
-    "checked_at": "2026-12-28T12:24:43.636655+00:00",
+    "checked_at": "2026-12-28T14:29:07.415801+00:00",
     "early_views": null
   },
   {
@@ -341,7 +341,7 @@
     "likes": 1,
     "comments": 0,
     "shares": 0,
-    "checked_at": "2026-12-28T12:24:43.636655+00:00",
+    "checked_at": "2026-12-28T14:29:07.415801+00:00",
     "early_views": null
   },
   {
@@ -356,7 +356,7 @@
     "likes": 1,
     "comments": 0,
     "shares": 0,
-    "checked_at": "2026-12-28T12:24:43.636655+00:00",
+    "checked_at": "2026-12-28T14:29:07.415801+00:00",
     "early_views": null
   },
   {
@@ -371,7 +371,7 @@
     "likes": 1,
     "comments": 0,
     "shares": 0,
-    "checked_at": "2026-12-28T12:24:43.636655+00:00",
+    "checked_at": "2026-12-28T14:29:07.415801+00:00",
     "early_views": null
   },
   {
@@ -386,7 +386,7 @@
     "likes": 0,
     "comments": 0,
     "shares": 0,
-    "checked_at": "2026-12-28T12:24:43.636655+00:00",
+    "checked_at": "2026-12-28T14:29:07.415801+00:00",
     "early_views": null
   },
   {
@@ -397,11 +397,11 @@
     "title": "Lake Vostok: The Lake Buried Under 4 km of Ice | Part 2/6",
     "url": "https://www.tiktok.com/@bubutoonss/video/7724300429605080326",
     "published_at": "2026-12-28T15:30:00+05:00",
-    "views": 2,
+    "views": 3,
     "likes": 0,
     "comments": 0,
     "shares": 0,
-    "checked_at": "2026-12-28T12:24:43.636655+00:00",
+    "checked_at": "2026-12-28T14:29:07.415801+00:00",
     "early_views": null
   }
 ]
