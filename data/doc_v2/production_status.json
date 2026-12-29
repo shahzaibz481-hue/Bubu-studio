@@ -432,15 +432,15 @@
       },
       "storyboard": {
         "status": "done",
-        "at": "2026-12-28T13:53:07.828752+00:00"
+        "at": "2026-12-29T01:49:07.438127+00:00"
       },
       "voice": {
         "status": "done",
-        "at": "2026-12-28T13:53:07.829660+00:00"
+        "at": "2026-12-29T01:49:07.439384+00:00"
       },
       "render": {
-        "status": "done",
-        "at": "2026-12-29T01:48:03.747768+00:00"
+        "status": "running",
+        "at": "2026-12-29T01:49:07.440293+00:00"
       },
       "assembly": {
         "status": "done",
@@ -474,7 +474,7 @@
     "title": "Mohenjo-daro: The City That Mastered Water",
     "pack_id": "mohenjo-daro-water-city",
     "category_slug": "history-civilizations",
-    "updated_at": "2026-12-29T01:49:03.883153+00:00",
+    "updated_at": "2026-12-29T01:49:07.440289+00:00",
     "slices": 28
   }
 ]
