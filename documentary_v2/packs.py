@@ -68,6 +68,7 @@ def validate(pack: dict[str, Any]) -> list[str]:
     for key in ("id", "subject", "title_en", "category_slug", "summary_en", "keywords"):
         if not pack.get(key): bad.append(f"missing {key}")
     if pack.get("category_slug") and pack["category_slug"] not in {c.slug for c in WEEKLY_CATEGORIES.values()}: bad.append(f"unknown category {pack['category_slug']}")      # it would never get its day
+    if pack.get("title_hi") and not (HINDI.search(pack["title_hi"]) and len(pack["title_hi"]) <= 70): bad.append("the Hindi title is not in Hindi letters or too long")
     ids = {s.get("id") for s in pack.get("sources", []) if str(s.get("url", "")).startswith("https://")}
     if len(ids) < 2: bad.append("fewer than two sources")
     if len(pack.get("facts", [])) < 5: bad.append("fewer than five sourced facts")

@@ -14,11 +14,11 @@ film = lambda n, style, views, mode="main", days=10: {"production_id": f"p{n}", 
 
 class Learning(unittest.TestCase):
     def test_every_pattern_is_tried_then_the_better_one_leads_and_testing_goes_on(self):
-        self.assertEqual([L.pick_style([], "main", t) for t in range(4)], ["search", "plain", "question", "search"])
-        rows = [film(i * 3 + k, s, v + i) for i in range(3) for k, (s, v) in enumerate((("search", 40), ("plain", 10), ("question", 90)))]; picks = [L.pick_style(rows, "main", t) for t in range(9, 25)]
-        self.assertGreater(picks.count("question"), 10); self.assertEqual(set(picks), {"search", "plain", "question"})
+        self.assertEqual({L.pick_style([], "main", t) for t in range(4)}, {"hindi"}, "the owner chose Hindi titles for the films first"); weak = [film(100 + i, "hindi", 1) for i in range(L.HINDI_FIRST["main"])]; self.assertEqual([L.pick_style(weak, "main", t) for t in range(1, 4)], ["search", "plain", "question"])
+        rows = [film(i * 3 + k, s, v + i) for i in range(3) for k, (s, v) in enumerate((("search", 40), ("plain", 10), ("question", 90)))] + weak; picks = [L.pick_style(rows, "main", t) for t in range(9, 25)]
+        self.assertGreater(picks.count("question"), 10); self.assertLess(picks.count("hindi"), 4)
         self.assertEqual(L.pick_style([*rows[:-1], {**rows[-1], "early_views": 99999}], "short", 1), "hindi", "Shorts and films learn separately; two weeks of Shorts open in Hindi letters first")
-        after = [{**film(i, "hindi", 5), "mode": "short"} for i in range(L.HINDI_FIRST)] + [{**film(40 + i, s, 50), "mode": "short"} for s in ("search", "plain", "question") for i in range(3)]; self.assertNotEqual(L.pick_style(after, "short", 0), "hindi", "then real views decide")
+        after = [{**film(i, "hindi", 5), "mode": "short"} for i in range(L.HINDI_FIRST["short"])] + [{**film(40 + i, s, 50), "mode": "short"} for s in ("search", "plain", "question") for i in range(3)]; self.assertNotEqual(L.pick_style(after, "short", 0), "hindi", "then real views decide")
 
     def test_views_are_compared_after_the_same_time(self):
         row = {"production_id": "a", "platform": "youtube", "published_at": (NOW - timedelta(hours=50)).isoformat(), "views": 12}

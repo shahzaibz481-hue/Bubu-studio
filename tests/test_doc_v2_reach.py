@@ -63,7 +63,14 @@ class Reach(unittest.TestCase):
             for sec in p["shorts"]:
                 x = sec["lines"][0]; seo = seo_scheduler.build_platform_seo(sec["title_en"], "History", x["en"], "s", p["keywords"], p["sources"], mode="short", subject=p["subject"], native=(x["ur"], x["hi"]), style="hindi"); y = seo["youtube_shorts"]; self.assertLessEqual(len(y["title"]), 100)
                 if "hindi" in y["titles"]: self.assertRegex(y["title"], r"^[^|]*[\u0900-\u097f][^|]* \| [^|]*[A-Za-z]"); self.assertEqual(seo["style"], "hindi"); self.assertTrue(seo["checks"][0]["passed"], y["title"])
-        film = seo_scheduler.build_platform_seo("A Title of the Film", "History", "h", "s", ["a", "b"], [], mode="main", subject="Film", native=("", "यह एक कहानी है।"), style="hindi"); self.assertNotRegex(film["youtube"]["title"], r"[\u0900-\u097f]")
+
+    def test_films_have_a_hindi_title_with_the_english_name(self):
+        """The owner's choice of 29 Dec 2026."""
+        for f in sorted(Path("data/doc_v2/packs").glob("*.json")):
+            p = json.loads(f.read_text(encoding="utf-8")); y = seo_scheduler.build_platform_seo(p["title_en"], "History", "h", "s", p["keywords"], p["sources"], subject=p["subject"], title_hi=p["title_hi"], style="hindi"); t = y["youtube"]["title"]
+            self.assertTrue(t.startswith(p["title_hi"] + " | ")); self.assertRegex(t, r"\| [A-Z0-9]"); self.assertLessEqual(len(t), 100); self.assertTrue(y["checks"][0]["passed"], t); self.assertNotRegex(y["facebook"]["title"], r"[\u0900-\u097f]")
+        film = seo_scheduler.build_platform_seo("A Title of the Film", "History", "h", "s", ["a", "b"], [], subject="Film", native=("", "यह एक कहानी है।"), style="hindi"); self.assertRegex(film["youtube"]["title"], r"^यह एक कहानी है")          # a script without its own title opens with its first line
+        self.assertEqual(publisher.in_their_letters("अ" * 20, "X", "हिंदी नाम | X")["hi"]["title"], "हिंदी नाम | X")
 
     def test_titles_in_other_languages_are_added_once_and_nothing_else_changes(self):
         sent, saved = [], []; yt = mock.MagicMock(); yt.videos().list().execute.return_value = {"items": [{"id": "abcdefghijk", "snippet": {"description": f"A\n{HI}", "defaultLanguage": "en"}, "localizations": {"en": {"title": "T"}}}]}

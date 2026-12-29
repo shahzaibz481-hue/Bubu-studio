@@ -19,8 +19,8 @@ RULES: dict[str, dict[str, int]] = {
     "facebook": {"title": 250, "caption": 5000, "hashtags": 2},
 }
 BOUNDS = {"title": (40, 500), "description": (500, 20000), "tags": (100, 2000), "hashtags": (1, 30), "caption": (150, 20000)}
-STYLES = {"main": ("search", "plain", "question"), "short": ("hindi", "search", "plain", "question")}      # see `titles` in seo_scheduler
-HINDI_FIRST = 28        # Shorts (two weeks) that all open with the hook in Hindi letters, the owner's trial of 28 Dec 2026; after that real views decide
+STYLES = {"main": ("hindi", "search", "plain", "question"), "short": ("hindi", "search", "plain", "question")}      # see `titles` in seo_scheduler
+HINDI_FIRST = {"main": 28, "short": 28}        # two weeks of Shorts (owner, 28 Dec 2026) and four weeks of films (owner, 29 Dec 2026) open in Hindi letters; after that real views decide
 ENOUGH = 3              # films per pattern before patterns are compared
 SETTLED = 48            # hours after which the views of two films can be compared
 EXPLORE = 4             # one film in four keeps testing the other patterns, because tastes change
@@ -51,7 +51,7 @@ def scores(rows: list[dict[str, Any]], mode: str) -> dict[str, dict[str, Any]]:
 def pick_style(rows: list[dict[str, Any]], mode: str, turn: int) -> str:
     """The title pattern of the next film. `turn` counts the films made so far."""
     styles = STYLES[mode]; found = scores(rows, mode)
-    if "hindi" in found and found["hindi"]["films"] < HINDI_FIRST: return "hindi"
+    if "hindi" in found and found["hindi"]["films"] < HINDI_FIRST[mode]: return "hindi"
     if any(x["films"] < ENOUGH for x in found.values()): return styles[turn % len(styles)]
     ranked = sorted(styles, key=lambda s: -found[s]["typical_views"])
     return ranked[1 + (turn // EXPLORE) % (len(ranked) - 1)] if turn % EXPLORE == EXPLORE - 1 else ranked[0]

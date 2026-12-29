@@ -304,14 +304,15 @@ def full_films(rows: list[dict[str, Any]], save: Callable[[str], Any]) -> None:
         save(row["key"]); print(f"[publish] {row['key']}: linked to the list of full films")
 
 
-def in_their_letters(text: str, subject: str) -> dict[str, dict[str, str]]:
+def in_their_letters(text: str, subject: str, title: str = "") -> dict[str, dict[str, str]]:
     """The film's opening line as its title for viewers whose YouTube is in Hindi or Urdu. The line stands in the description already, in both scripts."""
-    out = {}
+    out = {}; shown = title if re.search(r"[\u0900-\u097f]", title) else ""          # a Hindi title is the same for everybody
     for lang, letters in (("hi", r"[\u0900-\u097f]"), ("ur", r"[\u0600-\u06ff]")):
         if not (said := next((x.strip() for x in text.split("\n") if len(re.findall(letters, x)) > 12), "")): continue
         whole = f"{said} | {subject}"; title = whole if len(whole) <= 100 else said if len(said) <= 100 else ""
         for end in re.finditer(r"[।۔?؟!]", said) if not title else ():          # a long line: as many whole sentences as fit
             if end.end() + len(subject) + 3 <= 100: title = f"{said[:end.end()]} | {subject}"
+        if lang == "hi" and shown: title = shown
         if title: out[lang] = {"title": title, "description": f"{said}\n\n{text}"[:4900]}
     return out
 
@@ -323,7 +324,7 @@ def localise(rows: list[dict[str, Any]], items: dict[str, dict[str, Any]], save:
     from bot import publish
     yt = publish._yt()
     for v in yt.videos().list(part="snippet,localizations", id=",".join(list(todo)[:50])).execute().get("items", []):
-        row = todo[v["id"]]; item = items[row["production_id"]]; subject = (item.get("seo") or {}).get("subject") or item.get("title") or row["title"]; mine = in_their_letters(v["snippet"]["description"], subject)
+        row = todo[v["id"]]; item = items[row["production_id"]]; subject = (item.get("seo") or {}).get("subject") or item.get("title") or row["title"]; mine = in_their_letters(v["snippet"]["description"], subject, v["snippet"].get("title", ""))
         if mine and v["snippet"].get("defaultLanguage"): yt.videos().update(part="localizations", body={"id": v["id"], "localizations": {**(v.get("localizations") or {}), **mine}}).execute(); print(f"[publish] {row['key']}: title in {' and '.join(mine)}")
         save(row["key"])
 
@@ -342,7 +343,7 @@ def edit_live(rows: list[dict[str, Any]], save: Callable[..., Any]) -> None:
             else:
                 a = requests.post(f"https://graph.facebook.com/v21.0/{r['url'].rstrip('/').rsplit('/', 1)[1]}", data={"description": r["text"] if r["mode"] == "main" else f"{r['title']}\n\n{r['text']}", "access_token": publish._fb_page_token(os.environ["FB_PAGE_ID"], os.environ["FB_PAGE_TOKEN"])}, timeout=60).json()
                 if "error" in a: raise RuntimeError(a["error"].get("message", "refused"))
-            save(r["key"], edit=False, edit_error="", listed=False); print(f"[publish] {r['key']}: text improved")
+            save(r["key"], edit=False, edit_error="", listed=False, **({"localized": False} if r["platform"] == "youtube" else {})); print(f"[publish] {r['key']}: text improved")
         except Exception as exc: reason = re.sub(r"access_token=[^&\s]+", "access_token=…", f"{type(exc).__name__}: {exc}")[:200]; save(r["key"], edit=False, edit_error=reason); print(f"::warning::{r['key']}: text not changed: {reason}")
 
 
@@ -351,7 +352,7 @@ def retitle(data: Path, now: datetime) -> list[str]:
     seen = load(data / "performance.json", []); rows = load(data / LOG, []); items = {i["production_id"]: i for i in load(data / "review_queue.json", [])}; done = []
     for r in rows:
         p = next((x for x in seen if x["production_id"] == r["production_id"] and x["platform"] == r["platform"]), None)
-        if r["platform"] != "youtube" or r["status"] != "published" or r.get("retitled") or not p or not seo_learning.needs_new_title(p, seen, now): continue
+        if r["platform"] != "youtube" or r["status"] != "published" or r.get("retitled") or not p or (r["mode"] == "main" and r.get("style") == "hindi") or not seo_learning.needs_new_title(p, seen, now): continue
         titles = ((items.get(r["production_id"], {}).get("seo") or {}).get("youtube" if r["mode"] == "main" else "youtube_shorts") or {}).get("titles") or {}; style = seo_learning.next_style(r.get("style", "search"), r["mode"])
         if titles.get(style) in (None, r["title"]): style = seo_learning.next_style(style, r["mode"])
         if titles.get(style) in (None, r["title"]): continue
