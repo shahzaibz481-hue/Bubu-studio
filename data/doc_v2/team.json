@@ -1,8 +1,8 @@
 {
-  "made_at": "2026-12-29T04:04:10+00:00",
-  "news": "ea908d5d4e79",
-  "audio": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-team/meeting-f51535dc32.mp3",
-  "seconds": 65.38,
+  "made_at": "2026-12-29T06:08:42+00:00",
+  "news": "188b606a0cb2",
+  "audio": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-team/meeting-1f86f5f30b.mp3",
+  "seconds": 66.78,
   "lines": [
     {
       "who": "rocky",
@@ -11,106 +11,112 @@
       "end": 3.75
     },
     {
-      "who": "dakiya",
-      "text": "Main urta hua pohancha hun!",
+      "who": "pintu",
+      "text": "Pintu haazir, Boss!",
       "start": 4.03,
-      "end": 5.69
+      "end": 5.96
     },
     {
       "who": "sheru",
       "text": "129 Men Vanished ki film ban rahi hai. 10 mein se 5 kaam ho gaye.",
-      "start": 5.97,
-      "end": 11.95
+      "start": 6.24,
+      "end": 12.22
     },
     {
       "who": "sheru",
       "text": "Abhi 3D render chal raha hai.",
-      "start": 12.23,
-      "end": 13.97
+      "start": 12.5,
+      "end": 14.24
     },
     {
       "who": "rangeela",
-      "text": "Log pehle mera thumbnail dekhte hain, phir film!",
-      "start": 14.25,
-      "end": 17.37
+      "text": "Main ne rang itne achay lagaye ke khud hairan hun!",
+      "start": 14.52,
+      "end": 17.66
     },
     {
-      "who": "sheru",
-      "text": "Is ko koi chup karwao!",
-      "start": 17.65,
-      "end": 18.93
+      "who": "meenu",
+      "text": "Tum har cheez par hairan ho jate ho.",
+      "start": 17.94,
+      "end": 20.04
     },
     {
       "who": "meenu",
       "text": "Mere paas 14 scripts tayyar hain.",
-      "start": 19.21,
-      "end": 21.55
+      "start": 20.32,
+      "end": 22.66
     },
     {
       "who": "rocky",
       "text": "Pichle 24 ghante mein team ne 11 post pohancha di.",
-      "start": 21.83,
-      "end": 25.4
+      "start": 22.94,
+      "end": 26.51
     },
     {
       "who": "dakiya",
-      "text": "Agli post subah 10 bajay jayegi.",
-      "start": 25.68,
-      "end": 27.72
+      "text": "Agli post dopahar 12 bajay jayegi.",
+      "start": 26.79,
+      "end": 29.05
     },
     {
       "who": "professor",
-      "text": "YouTube par documentaries ke 137 views hain.",
-      "start": 28.0,
-      "end": 31.65
+      "text": "YouTube par documentaries ke 138 views hain.",
+      "start": 29.33,
+      "end": 32.91
     },
     {
       "who": "pintu",
-      "text": "TikTok par documentaries ke 733 views hain.",
-      "start": 31.93,
-      "end": 35.16
+      "text": "TikTok par documentaries ke 742 views hain.",
+      "start": 33.19,
+      "end": 36.33
     },
     {
       "who": "professor",
       "text": "Boss, abhi kam hain. Main jhoot nahi bolunga.",
-      "start": 35.44,
-      "end": 39.64
-    },
-    {
-      "who": "gulabo",
-      "text": "Professor, kabhi achi khabar bhi diya karo!",
-      "start": 39.92,
-      "end": 42.81
-    },
-    {
-      "who": "professor",
-      "text": "Achi khabar: sab se aage hai \"VOC: The Company With Its Own Army\", 230 views.",
-      "start": 43.09,
-      "end": 49.59
+      "start": 36.61,
+      "end": 40.82
     },
     {
       "who": "rani",
-      "text": "Brands ke liye mera jawab tayyar hai. Bas koi email to aaye!",
-      "start": 49.87,
-      "end": 53.74
+      "text": "Professor, thora muskura bhi liya karo!",
+      "start": 41.1,
+      "end": 43.23
     },
     {
-      "who": "rangeela",
-      "text": "Email nahi aati, tum taj pehan kar baithi ho!",
-      "start": 54.02,
-      "end": 56.88
+      "who": "professor",
+      "text": "Achi khabar: sab se aage hai \"VOC: The Company With Its Own Army\", 239 views.",
+      "start": 43.51,
+      "end": 50.35
+    },
+    {
+      "who": "rani",
+      "text": "Kisi brand ki email aaye to mujhe de dena. Jawab main likhungi.",
+      "start": 50.63,
+      "end": 54.7
+    },
+    {
+      "who": "dakiya",
+      "text": "Aur paise?",
+      "start": 54.98,
+      "end": 55.58
+    },
+    {
+      "who": "rani",
+      "text": "Pehle views lao, phir paise!",
+      "start": 55.86,
+      "end": 57.76
     },
     {
       "who": "rocky",
-      "text": "Boss, 9 videos aap ke Approve ka intezar kar rahi hain.",
-      "start": 57.16,
-      "end": 60.88
+      "text": "Boss, aap ka koi kaam baqi nahi. Aap chai piyen.",
+      "start": 58.04,
+      "end": 62.28
     },
     {
       "who": "rocky",
       "text": "Theek hai team, sab kaam par! Allah Hafiz Boss!",
-      "start": 61.16,
-      "end": 65.38
+      "start": 62.56,
+      "end": 66.78
     }
   ],
   "facts": {
@@ -120,17 +126,17 @@
     "next_topic": null,
     "next_is_today": false,
     "scripts_ready": 14,
-    "waiting": 9,
+    "waiting": 0,
     "posted_24h": 11,
-    "next_post": "2026-12-29T10:00:00+05:00",
-    "posts_coming": 1,
+    "next_post": "2026-12-29T12:00:00+05:00",
+    "posts_coming": 22,
     "views": {
-      "youtube": 137,
-      "tiktok": 733
+      "youtube": 138,
+      "tiktok": 742
     },
     "best": {
       "title": "VOC: The Company With Its Own Army",
-      "views": 230,
+      "views": 239,
       "platform": "tiktok"
     },
     "needs_owner": 0
