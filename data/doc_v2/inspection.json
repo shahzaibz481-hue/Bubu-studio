@@ -1,7 +1,7 @@
 {
-  "checked_at": "2026-12-29T06:08:18.312376+00:00",
+  "checked_at": "2026-12-29T08:25:27.191089+00:00",
   "checks": 604,
-  "passed": 598,
+  "passed": 597,
   "areas": {
     "Scripts": [
       119,
@@ -40,7 +40,7 @@
       5
     ],
     "Engagement": [
-      4,
+      3,
       5
     ],
     "Market": [
@@ -86,9 +86,14 @@
       "found": "0.9 s"
     },
     {
+      "area": "Engagement",
+      "should": "tiktok: one reaction or more in fifty views",
+      "found": "22 on 1212 views"
+    },
+    {
       "area": "Numbers",
       "should": "instagram: views of every posted film are known",
-      "found": "0 of 19"
+      "found": "0 of 24"
     },
     {
       "area": "Growth",
@@ -96,7 +101,7 @@
       "found": "not given"
     }
   ],
-  "rounds": 7,
+  "rounds": 8,
   "history": [
     [
       "2026-12-28T19:11:03.972732+00:00",
@@ -131,6 +136,11 @@
     [
       "2026-12-29T06:08:18.312376+00:00",
       598,
+      604
+    ],
+    [
+      "2026-12-29T08:25:27.191089+00:00",
+      597,
       604
     ]
   ]
