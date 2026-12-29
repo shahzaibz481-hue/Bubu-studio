@@ -1,0 +1,6 @@
+{"fps": 24, "width": 1920, "height": 1080, "shots": [
+ {"id": "1", "scene": "night_village", "cam": 0, "seed": 5, "frames": 96, "params": {"fine": true}},
+ {"id": "2", "scene": "canal_town", "cam": 0, "seed": 5, "frames": 84, "params": {"fine": true}},
+ {"id": "3", "scene": "cave", "cam": 0, "seed": 5, "frames": 90, "params": {"fine": true}},
+ {"id": "4", "scene": "laboratory", "cam": 0, "seed": 5, "frames": 90, "params": {"fine": true}},
+ {"id": "5", "scene": "night_village", "cam": 0, "seed": 5, "frames": 36, "params": {}}]}

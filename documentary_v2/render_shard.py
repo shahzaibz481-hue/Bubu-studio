@@ -62,6 +62,7 @@ def render(plan: dict[str, Any], a: int, b: int, out: Path, deadline: float | No
     """Render global frames [a, b); returns how many are still missing."""
     import bpy
     from documentary_v2 import scenes
+    from documentary_v2.finer import finish
     out.mkdir(parents=True, exist_ok=True); start = 0; missing = 0
     for shot in plan["shots"]:
         n = shot["frames"]; todo = [f for f in range(max(a, start), min(b, start + n)) if not valid_frame(out / f"f_{f:06d}.jpg")]
@@ -73,7 +74,7 @@ def render(plan: dict[str, Any], a: int, b: int, out: Path, deadline: float | No
                 stage.update(f - start); raw = out / "raw.png"
                 bpy.context.scene.render.filepath = str(raw); bpy.ops.render.render(write_still=True)
                 tmp = out / f"f_{f:06d}.tmp.jpg"
-                grade(Image.open(raw), fade_at(shot, f - start, plan["fps"]), 1.0 if shot["scene"].startswith("pic_") else 1.52, plan.get("tint") or (1, 1, 1), (shot.get("params") or {}).get("credit", "")).save(tmp, quality=96, subsampling=0); tmp.replace(out / f"f_{f:06d}.jpg"); done += 1
+                fine = bool((shot.get("params") or {}).get("fine")) and not shot["scene"].startswith("pic_"); grade(finish(Image.open(raw)) if fine else Image.open(raw), fade_at(shot, f - start, plan["fps"]), 1.0 if shot["scene"].startswith("pic_") else 1.52, plan.get("tint") or (1, 1, 1), (shot.get("params") or {}).get("credit", "")).save(tmp, quality=96, subsampling=0); tmp.replace(out / f"f_{f:06d}.jpg"); done += 1
             print(f"[render] {shot['id']} {shot['scene']}: {done}/{len(todo)} frames, {(time.time() - t0) / max(1, done):.1f}s each", flush=True)
         start += n
     return missing

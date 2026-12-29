@@ -870,4 +870,5 @@ def build(shot: dict[str, Any], frames: int, fps: int, width: int, height: int, 
     st.cam = None; SCENES[shot["scene"]](st)
     for o in bpy.data.objects:
         for k in o.constraints: k.target = st.cam
+    if (shot.get("params") or {}).get("fine"): from documentary_v2 import finer; finer.apply(st)          # the finer picture: only where a film asks for it
     return st
