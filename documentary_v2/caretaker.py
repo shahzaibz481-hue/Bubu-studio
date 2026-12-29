@@ -14,12 +14,12 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
-from documentary_v2 import auto_producer as P, packs, standards as S, topic_bank
+from documentary_v2 import auto_producer as P, collection, packs, standards as S, topic_bank
 from documentary_v2.checkpoint_manager import atomic_write_json, utc_now_iso
 from documentary_v2.decisions import settings
 from documentary_v2.topic_engine import load_topic_history
 
-PIPELINE, WRITER = "doc-v2-daily-pipeline.yml", "doc-v2-writer.yml"
+PIPELINE, WRITER, COLLECTION = "doc-v2-daily-pipeline.yml", "doc-v2-writer.yml", "doc-v2-collection.yml"
 KEEP_ON = (PIPELINE, WRITER, "doc-v2-approval-publish.yml", "doc-v2-decisions.yml", "doc-v2-caretaker.yml")
 ARCHIVE_DAYS, ISSUE = 60, "Documentary Studio ko aap ki zaroorat hai"
 DONE = {"published", "scheduled", "withdrawn", "failed", "check"}
@@ -45,6 +45,9 @@ def look(data: Path, now: datetime, busy: dict[str, int]) -> dict[str, Any]:
         if any((r["status"] == "running" or P.second_try(r, now)) and not r.get("long") for r in rows): start.append((PIPELINE, {"resume": "true"}))                           # its machine died; saved slices are used again
         elif on and 14 <= now.hour < 24 and not P.started_today(data, now): start.append((PIPELINE, {"scheduled": "true"}))      # GitHub skipped the 6 PM clock
     if on and not start and not busy.get(PIPELINE) and 2 <= now.hour < 10 and P.long_work(data, now): start.append((PIPELINE, {"long": "true"}))          # by day the machines are free for Sunday's long film
+    if on and (five := collection.choose(data, now)):          # five new films are out: the weekly long film for YouTube, one attempt a day
+        if 4 <= now.hour < 7 and not busy.get(COLLECTION): start.append((COLLECTION, {}))
+        if (made := load(data, collection.FILE)) and now - max(at(c["at"]) for c in made) > timedelta(days=11): tell.append(f"Hafte ki lambi film {len(five)} kahaniyon se nahi ban saki. GitHub ke Actions mein \"Weekly long film\" dekhein.")
     ready = scripts_ready(data); topics = topic_bank.left(data)
     if (ready < P.RESERVE_DAYS or topic_bank.stale(data, now)) and not busy.get(WRITER): start.append((WRITER, {}))
     if on and ready == 0: tell.append("Koi script tayyar nahi hai. Studio likhne ki koshish kar raha hai, lekin aaj ki documentary late ho sakti hai.")
@@ -104,7 +107,7 @@ def old_work(data: Path, now: datetime) -> list[str]:
 
 
 def main() -> int:
-    now = datetime.now(timezone.utc); data = P.DATA; r = look(data, now, {w: running(w) for w in (PIPELINE, WRITER)})
+    now = datetime.now(timezone.utc); data = P.DATA; r = look(data, now, {w: running(w) for w in (PIPELINE, WRITER, COLLECTION)})
     for w, inputs in r["start"]: print(f"[care] starting {w} {inputs}"); P.gh("workflow", "run", w, "--repo", S.REPO, "--ref", P.BRANCH, *[x for k, v in inputs.items() for x in ("-f", f"{k}={v}")])
     for w in KEEP_ON: P.gh("api", "-X", "PUT", f"repos/{S.REPO}/actions/workflows/{w}/enable", check=False)       # GitHub switches timers off in quiet repositories
     for t in old_work(data, now): print(f"[care] removing old render checkpoint {t}"); P.gh("release", "delete", t, "--repo", S.REPO, "--yes", "--cleanup-tag", check=False)

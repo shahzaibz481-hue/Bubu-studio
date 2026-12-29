@@ -26,7 +26,7 @@ SITE = f"https://{S.REPO.split('/')[0]}.github.io/{S.REPO.split('/')[1]}/"
 # What a key of one of the platforms looks like. None may ever stand in a public file.
 KEYS = re.compile(r"\bEAA[A-Za-z0-9]{60,}|\bgh[pousr]_[A-Za-z0-9]{30,}|\bgithub_pat_\w{40,}|\bya29\.[\w-]{30,}|\b1//0[\w-]{30,}|\bAIza[\w-]{35}|\bGOCSPX-[\w-]{20,}")
 POSTED, PER_DAY = ("published", "scheduled"), {"youtube": 3, "facebook": 3, "tiktok": 8, "instagram": 8}
-MB = {"main": 20, "short": 3, "clip": 2}          # a smaller file is a broken one
+MB = {"main": 20, "short": 3, "clip": 2, "collection": 100}          # a smaller file is a broken one
 
 Check = tuple[str, str, bool, str]          # part of the studio, what should be true, whether it is, what was found instead
 
@@ -73,8 +73,8 @@ def scripts(now: datetime) -> list[Check]:
 def videos(now: datetime, online: bool) -> list[Check]:
     out: list[Check] = []; queue = load("review_queue.json", []); alive = [i for i in queue if i["status"] in ("approved", "ready_for_review")]; ids = Counter(i["production_id"] for i in queue)
     out.append(("Films", "every video stands in the list once", max(ids.values(), default=1) == 1, ", ".join(k for k, n in ids.items() if n > 1)))
-    days = sorted({i["main_production_id"] for i in alive if i.get("main_production_id")}, key=lambda x: x[5:13])[-3:]          # the last three films with their Shorts and parts
-    for i in [i for i in alive if i.get("main_production_id") in days]:
+    days = sorted({i["main_production_id"] for i in alive if i.get("main_production_id") and i["mode"] != "collection"}, key=lambda x: x[5:13])[-3:]          # the last three films with their Shorts and parts
+    for i in [i for i in alive if i.get("main_production_id") in days and i["mode"] != "collection"]:
         n, m, secs = i["production_id"][5:], i["mode"], i["duration_seconds"]; low, high = {"main": (175, 725), "short": (30, 60), "clip": (S.CLIP_MIN_SECONDS, S.CLIP_MAX_SECONDS)}[m]
         out += [("Films", f"{n}: passed its quality check", bool(i.get("qc_passed")), "not passed"), ("Films", f"{n}: right length", low <= secs <= high, f"{secs:.0f} s"), ("Films", f"{n}: full size", i["output_resolution"] == ("1920x1080" if m == "main" else "1080x1920"), i["output_resolution"]),
                 ("Films", f"{n}: rendered in 3D", i.get("render_engine") == "blender_3d", str(i.get("render_engine"))), ("Films", f"{n}: sources named", len(i.get("sources") or []) >= 1, "none"), ("Films", f"{n}: subtitles", len(i.get("subtitle_urls") or {}) >= 2, "missing")]
