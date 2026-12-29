@@ -131,6 +131,14 @@ class Autonomy(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, "goes on"): plan(**kw)
         for kw in ({"attempts": 2}, {"updated_at": "2026-12-26T21:00:00+00:00"}, {"status": "completed"}): plan(**kw); self.assertEqual(seen["pid"], "")
 
+    def test_a_half_that_is_in_review_is_not_put_together_again(self):
+        import types
+        prod = {"production_id": "doc-x", "pack": {"category_slug": "science-universe", "title_en": "T"}, "videos": [{"id": "main", "mode": "main"}, {"id": "short-01", "mode": "short"}]}; args = types.SimpleNamespace(work=str(self.d / "w"), pid="doc-x", group="shorts", again=False)
+        (self.d / "review_queue.json").write_text(json.dumps([{"production_id": "doc-x-short-01"}]))
+        with patch.object(A, "DATA", self.d), patch.object(A, "in_actions", lambda: True), patch.object(A, "fetch_bundle", lambda p, w: prod), patch.object(A, "download", side_effect=RuntimeError("drawn slices")), patch.object(A, "with_state"):
+            self.assertEqual(A.cmd_finish(args), 0); args.group = "main"
+            with self.assertRaisesRegex(RuntimeError, "drawn slices"): A.cmd_finish(args)
+
     def test_each_evening_makes_its_own_topic_once(self):
         want = ["hidden-world-geography", None, "history-civilizations", "mystery-unsolved", "science-universe", "real-stories-events", "business-billionaires"]; start = datetime(2026, 12, 26, 13, tzinfo=timezone.utc)
         (self.d / "performance.json").write_text(json.dumps([{"category_slug": "science-universe", "views": 900, "published_at": "2026-12-23T12:00:00+00:00"}, {"category_slug": "mystery-unsolved", "views": 90, "published_at": "2026-12-24T12:00:00+00:00"}]))

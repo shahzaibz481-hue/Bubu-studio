@@ -534,9 +534,10 @@ def all_delivered(prod: dict[str, Any]) -> bool:
 def cmd_finish(a: argparse.Namespace) -> int:
     from documentary_v2 import graphics, parts
     work = Path(a.work); pid = a.pid; prod = fetch_bundle(pid, work); group = a.group; videos = [v for v in prod["videos"] if (v["mode"] != "short") == (group == "main")]; category = get_category_title_for_slug(prod["pack"]["category_slug"], "Documentary"); tag = f"doc-v2-{pid}"; base = f"{S.RELEASE_BASE}{tag}/"; stage = "assembly"; records, failures = [], []; marks: list[str] = []
+    if in_actions() and not prod.get("sample") and not a.again and {pid if v["mode"] == "main" else f"{pid}-{v['id']}" for v in videos} <= {x["production_id"] for x in load(DATA / "review_queue.json", [])}: print(f"[finish] {group}: already in review"); return 0          # a restart for the other half of the film
     if long := prod["pack"].get("long") is True:
         have = assets(work_tag(pid)) if in_actions() else {}; open_ = [c for c in prod["chunks"] if c["video"] in {v["id"] for v in videos} and f"{slice_name(pid, c['id'])}.mp4" not in have]
-        if in_actions() and (open_ or {pid if v["mode"] == "main" else f"{pid}-{v['id']}" for v in videos} <= {x["production_id"] for x in load(DATA / "review_queue.json", [])}): print(f"[finish] {len(open_)} slices of the long film are still to be drawn"); return 0
+        if in_actions() and open_: print(f"[finish] {len(open_)} slices of the long film are still to be drawn"); return 0
     try:
         if in_actions(): download(work_tag(pid), "part_*", work); correct_voice(prod, work, videos)
         if in_actions(): ensure_release(tag, prod["pack"]["title_en"], "Review copy from Documentary Studio V2. Not published on any social platform.")
