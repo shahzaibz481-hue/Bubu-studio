@@ -110,7 +110,7 @@ def build_platform_seo(topic_title: str, category_title: str, hook: str, summary
     hist = historical_posts or []; kw = [k.strip() for k in keywords if k.strip()][:12]; subject = subject or (kw[0] if kw else topic_title); found = searches or []; name = f"{topic_title} | Part {part[0]}/{part[1]}" if mode == "clip" else topic_title
     named = subject.lower() in topic_title.lower() or any(w in _words(topic_title) for w in _words(subject) if len(w) > 3 and w not in STOP)   # the subject must be in the title: that is what people search
     word = lambda k: "#" + "".join(w[:1].upper() + w[1:] for w in re.sub(r"[^A-Za-z0-9 ]", "", k).split())
-    tag = lambda n, *extra: " ".join(list(dict.fromkeys(t for t in [*extra, *(word(k) for k in [subject, *kw])] if len(t) <= 31))[:n])
+    tag = lambda n, *extra: " ".join(list(dict.fromkeys(t for t in [*extra, *(word(k) for k in [subject, *kw])] if 2 < len(t) <= 31))[:n])          # a keyword in Urdu letters leaves only the sign
     src = "\n".join(f"- {s['title']}: {s['url']}" for s in sources if s.get("url")); named_at = [(t, n) for t, n in chapters or [] if n]; named_at = [(0.0, "Introduction"), *named_at] if named_at and named_at[0][0] >= 1 else named_at   # YouTube reads chapters only when the list begins at 0:00
     marks = "\n".join(f"{int(t // 60)}:{int(t % 60):02d} {n}" for t, n in named_at)
     follow = f"Follow so you do not miss Part {part[0] + 1}{': ' + after if after else ''}." if mode == "clip" and part[0] < part[1] else "Follow for a new documentary every day."; when = lambda p: recommend_dynamic_posting_time(p, hist); note = "Narration: Urdu. Subtitles: English."
@@ -157,8 +157,8 @@ def opening_question(lines: list[dict[str, Any]]) -> str:
 
 
 def comment_question(lines: list[dict[str, Any]]) -> str:
-    """The last question the narration puts to the viewer. A question about people in the story ("Was nobody afraid?") is not one that a viewer can answer."""
-    asked = [q.strip() for x in lines for q in re.findall(r"[^.?!:]+\?", x["en"]) if 3 <= len(q.split()) <= 14 and {"you", "your", "we", "our", "us"} & set(_words(q))]; return asked[-1][:1].upper() + asked[-1][1:] if asked else ""
+    """The last question the narration puts to the viewer. A question about people in the story ("Was nobody afraid?") is not one that a viewer can answer, and a scrap ("Them, or us?") says nothing outside the film."""
+    asked = [q.strip() for x in lines for q in re.findall(r"[^.?!:]+\?", x["en"]) if 5 <= len(q.split()) <= 14 and {"you", "your", "we", "our", "us"} & set(_words(q))]; return asked[-1][:1].upper() + asked[-1][1:] if asked else ""
 
 
 def comment_question_roman(lines: list[dict[str, Any]]) -> str:

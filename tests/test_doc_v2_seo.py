@@ -32,6 +32,7 @@ class Search(unittest.TestCase):
 
     def test_captions_ask_and_lead_on(self):
         lines = [{"en": "Was nobody afraid? But what would you do?"}, {"en": "Then who was there?"}]; ask = Q.comment_question(lines); self.assertEqual(ask, "But what would you do?"); self.assertEqual(Q.comment_question(lines[1:]), "")
+        self.assertEqual(Q.comment_question([{"en": "Who lived cleaner? Them, or us?"}]), "")          # a scrap of the narration is no question for a post
         p = PACKS[0]; seo = Q.build_platform_seo(p["title_en"], "Science", "A first line.", p["summary_en"], p["keywords"], p["sources"], mode="clip", part=(2, 6), subject=p["subject"], scene="The Warning", question=ask, after="The Night")
         for name in ("tiktok", "instagram"):
             text = seo[name]["caption"]; self.assertTrue(text.startswith(f"{p['subject']}: The Warning | Part 2/6")); self.assertIn("But what would you do? Tell us in the comments.", text); self.assertIn("Part 3: The Night.", text)
