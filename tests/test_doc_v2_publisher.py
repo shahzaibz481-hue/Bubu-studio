@@ -25,6 +25,19 @@ class FacebookKey(unittest.TestCase):
         self.assertIn("for this page True", line); self.assertIn("read_insights", line); self.assertNotIn("SECRET9", out.getvalue())
 
 
+class Covers(unittest.TestCase):
+    def test_a_new_cover_is_set_once_on_the_right_film(self):
+        yt, saved = mock.MagicMock(), []; row = {"key": "a|youtube", "platform": "youtube", "status": "published", "url": "https://youtu.be/abcdefghijk", "cover": "voc.jpg"}
+        rows = [row, {**row, "key": "b", "cover_set": "voc.jpg"}, {**row, "key": "c", "cover": ""}, {**row, "key": "d", "platform": "facebook"}]
+        fake = mock.MagicMock(_yt=lambda: yt); web = mock.MagicMock()
+        with mock.patch.dict(sys.modules, {"bot.publish": fake, "googleapiclient": web, "googleapiclient.http": web.http}), mock.patch("bot.publish", fake, create=True), mock.patch.dict("os.environ", {"YT_REFRESH_TOKEN": "x"}): P.new_covers(rows, lambda k, c: saved.append((k, c)))
+        self.assertEqual(saved, [("a|youtube", "voc.jpg")]); yt.thumbnails().set.assert_called_once(); self.assertEqual(yt.thumbnails().set.call_args.kwargs["videoId"], "abcdefghijk")
+
+    def test_every_cover_named_in_the_log_exists(self):
+        for r in json.loads((ROOT / "data/doc_v2/publish_log.json").read_text(encoding="utf-8")):
+            if r.get("cover"): self.assertTrue((ROOT / "data/doc_v2/covers" / r["cover"]).exists(), r["cover"])
+
+
 class Posting(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory(); self.d = Path(self.tmp.name); self.m = ApprovalManager(self.d / "review_queue.json")

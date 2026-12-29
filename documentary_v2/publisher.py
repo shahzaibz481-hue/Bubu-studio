@@ -323,6 +323,16 @@ def full_films(rows: list[dict[str, Any]], save: Callable[[str], Any]) -> None:
         save(row["key"]); print(f"[publish] {row['key']}: linked to the list of full films")
 
 
+def new_covers(rows: list[dict[str, Any]], save: Callable[[str, str], Any]) -> None:
+    """Another cover for a film that is already out, where the owner approved one: `cover` names a file in data/doc_v2/covers."""
+    todo = [r for r in rows if r["platform"] == "youtube" and r["status"] in ("scheduled", "published") and r.get("cover") and r["cover"] != r.get("cover_set") and video_id(r["url"])]
+    if not todo or not os.environ.get("YT_REFRESH_TOKEN"): return
+    from bot import publish
+    from googleapiclient.http import MediaFileUpload
+    yt = publish._yt()
+    for r in todo: yt.thumbnails().set(videoId=video_id(r["url"]), media_body=MediaFileUpload(str(DATA / "covers" / Path(r["cover"]).name), mimetype="image/jpeg")).execute(); save(r["key"], r["cover"]); print(f"[publish] {r['key']}: new cover {r['cover']}")
+
+
 def in_their_letters(text: str, subject: str, title: str = "") -> dict[str, dict[str, str]]:
     """The film's opening line as its title for viewers whose YouTube is in Hindi or Urdu. The line stands in the description already, in both scripts."""
     out = {}; shown = title if re.search(r"[\u0900-\u097f]", title) else ""          # a Hindi title is the same for everybody
@@ -544,6 +554,8 @@ def cmd_run(owner: str) -> int:
     except Exception as exc: print(f"::warning::Hindi and Urdu titles not set: {type(exc).__name__}: {str(exc)[:200]}")
     try: full_films(load(DATA / LOG, []), lambda k: with_state(lambda: mark(DATA, k, listed=True), f"doc-v2: in the list of full films {k}"))
     except Exception as exc: print(f"::warning::list of full films: {type(exc).__name__}: {str(exc)[:200]}")
+    try: new_covers(load(DATA / LOG, []), lambda k, c: with_state(lambda: mark(DATA, k, cover_set=c), f"doc-v2: new cover on YouTube {k}"))
+    except Exception as exc: print(f"::warning::new covers: {type(exc).__name__}: {str(exc)[:300]}")
     now = datetime.now(timezone.utc)
     try: facebook_live(rows, now, lambda k: with_state(lambda: mark(DATA, k, status="published", error=""), f"doc-v2: public on Facebook {k}"))
     except Exception as exc: print(f"::warning::Facebook state not checked: {type(exc).__name__}")

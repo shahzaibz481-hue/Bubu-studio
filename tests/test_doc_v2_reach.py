@@ -87,6 +87,16 @@ class Reach(unittest.TestCase):
     def test_poster_words_are_short_or_the_whole_title(self):
         self.assertEqual(graphics.poster_words("Lake Vostok: The Lake Buried Under 4 km of Ice"), "4 KM UNDER ICE\nLake Vostok"); self.assertEqual(graphics.poster_words("The Bridge That Fell in a Storm at Night"), "The Bridge That Fell in a Storm at Night")
 
+    def test_every_script_has_a_cover_that_can_be_read_on_a_phone(self):
+        from PIL import Image
+        packs = [json.loads(p.read_text(encoding="utf-8")) for p in Path("data/doc_v2/packs").glob("*.json")]
+        for pack in packs + [{"subject": "A bridge", "title_en": "The Bridge That Fell in a Storm at Night"}]:
+            lines, tag = graphics.cover_words(pack, pack["title_en"]); self.assertTrue(1 <= len(lines) <= 3 and lines[-1].startswith("*") and all(x.strip("*") for x in lines), lines); self.assertLessEqual(len(tag), 24)
+            if pack in packs: self.assertLessEqual(max(len(x.strip("*")) for x in lines), 14)
+        with tempfile.TemporaryDirectory() as t:
+            Image.new("RGB", (1280, 720), (60, 90, 140)).save(Path(t) / "a.png"); im = Image.open(graphics.make_cover(Path(t) / "a.png", ["4 KM", "*NEECHE"], "LAKE", Path(t) / "a.jpg")); self.assertEqual(im.size, (1280, 720))
+            r, g, b = im.crop((1080, 640, 1280, 720)).resize((1, 1)).getpixel((0, 0)); self.assertLess(r, 200)          # nothing under YouTube's time stamp
+
     def test_a_finished_film_keeps_the_layout_it_was_made_with(self):
         self.assertTrue(parts.close_up()); self.assertTrue(parts.close_up("doc2-20261228-history-x")); self.assertFalse(parts.close_up("doc2-20261227-hidden-world-e326a727"))
 

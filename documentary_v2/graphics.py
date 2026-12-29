@@ -65,13 +65,14 @@ def even(text: str, f, width: int, d: ImageDraw.ImageDraw) -> list[str]:
     return rows
 
 
-def best_moment(picture: Path, v: dict[str, Any], folder: Path, a: float, b: float) -> float:
-    """The most striking 3D moment between two times: colour, contrast and detail are measured, not guessed. Maps and charts are not used."""
-    from documentary_v2.packs import DATA_SCENES
+def best_moment(picture: Path, v: dict[str, Any], folder: Path, a: float, b: float, cover: bool = False) -> float:
+    """The most striking 3D moment between two times: colour, contrast and detail are measured, not guessed. Maps and charts are not used.
+    On a cover one big subject counts, so a built scene goes before a photograph."""
+    from documentary_v2.packs import DATA_SCENES, OWN_SCENES
     at, times, lead = 0.0, [], v["shots"][0]["scene"]      # the opening scene was chosen because it fits the subject best
     for s in v["shots"]:
         end = at + s["frames"] / v["fps"]; lo, hi = max(at, a), min(end, b)
-        if s["scene"] not in DATA_SCENES and hi - lo > 1.2: times += [(lo + (hi - lo) * k, 1.35 if s["scene"] == lead else 1.0) for k in (.35, .65)]
+        if s["scene"] not in DATA_SCENES and hi - lo > 1.2: times += [(lo + (hi - lo) * k, (1.35 if s["scene"] == lead else 1.0) * (.6 if cover and s["scene"] in OWN_SCENES else 1.0)) for k in (.35, .65)]
         at = end
     best = (-1.0, a + (b - a) * .4); shot = folder / "try.png"
     for t, fit in times:
@@ -121,3 +122,30 @@ def make_thumbnail(frame: Path, title: str, out: Path, *, portrait: bool = False
     if small:
         f = font(96, text=small); y += lh * len(lines) + 52; wide = d.textlength(small, font=f); d.rounded_rectangle((W / 2 - wide / 2 - 34, y - 56, W / 2 + wide / 2 + 34, y + 56), 26, fill=(214, 32, 32)); d.text((W / 2, y), small, font=f, fill=(255, 255, 255), anchor="mm")
     im.save(out, quality=90); return out
+
+
+def cover_words(pack: dict[str, Any], title: str) -> tuple[list[str], str]:
+    """Three short lines and the subject's name for the cover of a whole film. Written ones are in covers.json; every other script gets them from its title."""
+    p = Path("data/doc_v2/covers.json"); ready = (json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}).get(pack.get("id", ""))
+    if ready: return list(ready["lines"]), ready["tag"]
+    head, _, small = poster_words(title).partition("\n"); words = head.split(":")[-1].split(); n = min(3, len(words)); lines: list[str] = []
+    while words: k = -(-len(words) // n); lines.append(" ".join(words[:k]).upper()); words = words[k:]; n -= 1
+    tag = (small or pack.get("subject") or title.split(":")[0]).upper(); lines[-1] = "*" + lines[-1]; return lines, tag if len(tag) <= 24 else ""
+
+
+def make_cover(frame: Path, lines: list[str], tag: str, out: Path) -> Path:
+    """The cover of a whole film (approved by the owner on 29 Dec 2026): one subject, a few big words beside it, the last ones on yellow, the name on red.
+    The words stand where the picture has less to show, and never under YouTube's own time stamp at the bottom right."""
+    W, H = 1280, 720; im = Image.open(frame).convert("RGB"); k = max(W / im.width, H / im.height) * 1.06; im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
+    x, y = (im.width - W) // 2, (im.height - H) // 2; im = im.crop((x, y, x + W, y + H)); px = np.asarray(im.convert("L").resize((64, 36)), np.float32); busy = np.abs(np.diff(px, axis=1)).mean(0)
+    left = busy[:31].mean() <= busy[32:].mean() * 1.3; im = ImageEnhance.Contrast(ImageEnhance.Color(im).enhance(1.4)).enhance(1.2)
+    shade = Image.linear_gradient("L").rotate(-90 if left else 90, expand=True).resize((W, H)).point(lambda v: int(max(0, v - 95) * 1.0)); im.paste(Image.new("RGB", (W, H), (5, 7, 14)), mask=shade)
+    d = ImageDraw.Draw(im); wide = max(d.textlength(t.strip("*"), font=font(170, display=True, text=t)) for t in lines); size = int(min(178, 170 * 700 / wide)); f = font(size, display=True, text=lines[0]); step = int(size * 1.08)
+    top = (H - step * len(lines) - (92 if tag else 0)) // 2 - (0 if left else 34)
+    at = lambda w: 54 if left else W - 54 - w
+    if tag: t = font(50, text=tag); w = d.textlength(tag, font=t) + 44; d.rounded_rectangle((at(w), top, at(w) + w, top + 72), 12, fill=(216, 28, 28)); d.text((at(w) + 22, top + 36), tag, font=t, fill="white", anchor="lm"); top += 92
+    for i, line in enumerate(lines):
+        text = line.strip("*"); w = d.textlength(text, font=f); mid = top + step * (i + .5)
+        if line.startswith("*"): d.rounded_rectangle((at(w + 40), mid - step * .47, at(w + 40) + w + 40, mid + step * .47), 16, fill=(255, 205, 20)); d.text((at(w + 40) + 20, mid), text, font=f, fill=(12, 12, 16), anchor="lm")
+        else: d.text((at(w), mid), text, font=f, fill="white", anchor="lm", stroke_width=10, stroke_fill=(6, 8, 14))
+    im.save(out, quality=92); return out

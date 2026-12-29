@@ -1,0 +1,202 @@
+{
+ "angkor-city-swallowed-by-jungle": {
+  "tag": "ANGKOR WAT",
+  "lines": [
+   "JUNGLE MEIN",
+   "KHOYA",
+   "*SHEHAR"
+  ]
+ },
+ "antikythera-computer-from-the-sea": {
+  "tag": "ANTIKYTHERA",
+  "lines": [
+   "2,000 SAAL",
+   "PURANA",
+   "*COMPUTER"
+  ]
+ },
+ "apollo-13-explosion-in-space": {
+  "tag": "APOLLO 13",
+  "lines": [
+   "CHAAND KE",
+   "RASTE MEIN",
+   "*DHAMAKA"
+  ]
+ },
+ "area-51-the-secret-base": {
+  "tag": "AREA 51",
+  "lines": [
+   "ASAL MEIN",
+   "KYA",
+   "*CHHUPA THA?"
+  ]
+ },
+ "challenger-deep-bottom-of-the-sea": {
+  "tag": "CHALLENGER DEEP",
+  "lines": [
+   "SAMANDAR KE",
+   "NEECHE",
+   "*11 KM"
+  ]
+ },
+ "db-cooper-vanished-hijacker": {
+  "tag": "D. B. COOPER",
+  "lines": [
+   "JAHAZ SE",
+   "KOODA, PHIR",
+   "*GHAYAB"
+  ]
+ },
+ "dutch-east-india-company-voc": {
+  "tag": "VOC 1602",
+  "lines": [
+   "COMPANY",
+   "KI APNI",
+   "*FAUJ"
+  ]
+ },
+ "flannan-isles-three-keepers": {
+  "tag": "FLANNAN ISLES",
+  "lines": [
+   "3 AADMI",
+   "KAHAN",
+   "*GAYE?"
+  ]
+ },
+ "franklin-two-ships-that-vanished": {
+  "tag": "FRANKLIN 1845",
+  "lines": [
+   "129 AADMI",
+   "2 JAHAZ",
+   "*GHAYAB"
+  ]
+ },
+ "kodak-invented-its-own-end": {
+  "tag": "KODAK",
+  "lines": [
+   "APNI HI",
+   "IJAAD NE",
+   "*DUBO DIYA"
+  ]
+ },
+ "krakatoa-loudest-sound-4": {
+  "tag": "KRAKATOA 1883",
+  "lines": [
+   "SAB SE",
+   "OONCHI",
+   "*AWAAZ"
+  ]
+ },
+ "krakatoa-loudest-sound": {
+  "tag": "KRAKATOA 1883",
+  "lines": [
+   "SAB SE",
+   "OONCHI",
+   "*AWAAZ"
+  ]
+ },
+ "lake-vostok-hidden-lake": {
+  "tag": "LAKE VOSTOK",
+  "lines": [
+   "4 KM",
+   "BARAF KE",
+   "*NEECHE"
+  ]
+ },
+ "mary-celeste-ghost-ship": {
+  "tag": "MARY CELESTE",
+  "lines": [
+   "JAHAZ MILA",
+   "LOG KAHAN",
+   "*GAYE?"
+  ]
+ },
+ "mohenjo-daro-water-city": {
+  "tag": "MOHENJO-DARO",
+  "lines": [
+   "PURA",
+   "SHEHAR",
+   "*KHALI?"
+  ]
+ },
+ "seeing-the-unseeable-black-holes": {
+  "tag": "BLACK HOLE",
+  "lines": [
+   "ANDEKHI",
+   "CHEEZ KI",
+   "*TASVEER"
+  ]
+ },
+ "shackleton-endurance-survival": {
+  "tag": "ENDURANCE",
+  "lines": [
+   "28 AADMI",
+   "BARAF MEIN",
+   "*PHANSE"
+  ]
+ },
+ "son-doong-cave-with-a-jungle": {
+  "tag": "SON DOONG",
+  "lines": [
+   "GUFA KE",
+   "ANDAR",
+   "*JUNGLE"
+  ]
+ },
+ "terracotta-army-under-a-farm": {
+  "tag": "TERRACOTTA ARMY",
+  "lines": [
+   "KHET KE",
+   "NEECHE",
+   "*8,000 FAUJI"
+  ]
+ },
+ "thai-cave-thirteen-lives": {
+  "tag": "THAI CAVE",
+  "lines": [
+   "GUFA MEIN",
+   "PHANSE",
+   "*12 BACHCHE"
+  ]
+ },
+ "the-day-the-dinosaurs-died": {
+  "tag": "DINOSAURS",
+  "lines": [
+   "ZINDAGI KA",
+   "AAKHRI",
+   "*DIN"
+  ]
+ },
+ "the-man-who-stole-tea": {
+  "tag": "CHAI KI CHORI",
+  "lines": [
+   "CHEEN KA",
+   "RAAZ KISNE",
+   "*CHURAYA?"
+  ]
+ },
+ "titanic-the-last-night": {
+  "tag": "TITANIC 1912",
+  "lines": [
+   "WO",
+   "AAKHRI",
+   "*RAAT"
+  ]
+ },
+ "tulip-mania-five-houses": {
+  "tag": "TULIP MANIA",
+  "lines": [
+   "1 PHOOL",
+   "KI QEEMAT",
+   "*5 GHAR"
+  ]
+ },
+ "voyager-1-one-light-day-away": {
+  "tag": "VOYAGER 1",
+  "lines": [
+   "INSAAN KI",
+   "SAB SE DOOR",
+   "*CHEEZ"
+  ]
+ }
+}
