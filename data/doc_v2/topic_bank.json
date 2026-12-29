@@ -9692,7 +9692,8 @@
         "about": "Island in the southeastern Pacific",
         "kind": "Volcanic islands",
         "readers": 88290,
-        "languages": 139
+        "languages": 139,
+        "refused": "2026-12-29"
       },
       {
         "title": "Detroit Lions",
@@ -9730,7 +9731,8 @@
         "about": "American charitable organization",
         "kind": "Peninsulas",
         "readers": 79956,
-        "languages": 185
+        "languages": 185,
+        "refused": "2026-12-29"
       },
       {
         "title": "Curaçao",
@@ -9780,7 +9782,8 @@
         "about": "Largest ocean on Earth",
         "kind": "Extreme points of Earth",
         "readers": 57415,
-        "languages": 249
+        "languages": 249,
+        "refused": "2026-12-29"
       },
       {
         "title": "AMD",
@@ -10391,7 +10394,8 @@
         "about": "Rank in many uniformed organizations",
         "kind": "Islands of the Indian Ocean",
         "readers": 20068,
-        "languages": 63
+        "languages": 63,
+        "refused": "2026-12-29"
       },
       {
         "title": "Nanga Parbat",
@@ -10652,7 +10656,8 @@
         "about": "Natural pit or sinkhole that exposes groundwater underneath",
         "kind": "Caves of Mexico",
         "readers": 14596,
-        "languages": 42
+        "languages": 42,
+        "refused": "2026-12-29"
       },
       {
         "title": "Rainforest",
@@ -10744,7 +10749,8 @@
         "about": "Part of the Indian campaign of Alexander the Great",
         "kind": "Mountains of Pakistan",
         "readers": 12873,
-        "languages": 48
+        "languages": 48,
+        "refused": "2026-12-29"
       },
       {
         "title": "Clipperton Island",
@@ -10779,7 +10785,8 @@
         "about": "Mountain range in Central Asia",
         "kind": "Mountains of Pakistan",
         "readers": 12483,
-        "languages": 88
+        "languages": 88,
+        "refused": "2026-12-29"
       },
       {
         "title": "South China Sea",
@@ -10828,7 +10835,8 @@
         "about": "Sea of the northern Indian Ocean",
         "kind": "Islands of the Indian Ocean",
         "readers": 11650,
-        "languages": 137
+        "languages": 137,
+        "refused": "2026-12-29"
       },
       {
         "title": "Jan Mayen",
@@ -10878,7 +10886,8 @@
         "about": "National park in Kentucky, United States",
         "kind": "Limestone caves",
         "readers": 10949,
-        "languages": 52
+        "languages": 52,
+        "refused": "2026-12-29"
       },
       {
         "title": "Lake Vostok",
