@@ -1,10 +1,13 @@
 name: Documentary Studio V2 — Inspections through the night
-# One machine goes over the whole studio again and again. No AI, no secret; it posts and changes nothing but its own report.
+# One machine goes over the whole studio again and again; the caretaker starts it while data/doc_v2/night.json asks for more. No AI, no secret; it posts and changes nothing but its own report.
 on:
   workflow_dispatch:
     inputs:
-      rounds: { description: How many rounds, default: "50" }
-      minutes: { description: Minutes from one round to the next, default: "6.4" }
+      rounds: { description: How many rounds, default: "17" }
+      minutes: { description: Minutes from one round to the next, default: "1.5" }
+  push:
+    branches: [documentary-studio-v2]
+    paths: [.github/workflows/doc-v2-night.yml, data/doc_v2/night.json]
 permissions:
   contents: write
 concurrency: { group: doc-v2-night, cancel-in-progress: false }
@@ -12,8 +15,8 @@ jobs:
   rounds:
     if: github.ref == 'refs/heads/documentary-studio-v2'
     runs-on: ubuntu-latest
-    timeout-minutes: 355
-    env: { GH_TOKEN: "${{ github.token }}", PYTHONUNBUFFERED: "1", ROUNDS: "${{ inputs.rounds }}", MINUTES: "${{ inputs.minutes }}" }
+    timeout-minutes: 90
+    env: { GH_TOKEN: "${{ github.token }}", PYTHONUNBUFFERED: "1", ROUNDS: "${{ inputs.rounds || '17' }}", MINUTES: "${{ inputs.minutes || '1.5' }}" }
     steps:
       - uses: actions/checkout@v4
         with: { ref: documentary-studio-v2 }

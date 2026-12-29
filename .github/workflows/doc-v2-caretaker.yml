@@ -26,6 +26,8 @@ jobs:
       # Hundreds of small checks from the scripts to the views; the result stands in data/doc_v2/inspection.json.
       - run: python -m documentary_v2.inspection save
         continue-on-error: true
+      - run: if [ "$(python -m documentary_v2.night due)" = yes ]; then gh workflow run doc-v2-night.yml --repo "$GITHUB_REPOSITORY" --ref documentary-studio-v2; fi
+        continue-on-error: true
       # The six workers of the My Team page report what happened. Without news they meet once a day.
       - continue-on-error: true
         timeout-minutes: 8
