@@ -415,7 +415,7 @@
   {
     "production_id": "doc2-20261228-history-civi-11dd5f5d",
     "started_at": "2026-12-28T13:42:19.249353+00:00",
-    "status": "running",
+    "status": "completed",
     "attempts": 2,
     "stages": {
       "research": {
@@ -440,23 +440,23 @@
       },
       "render": {
         "status": "running",
-        "at": "2026-12-29T01:49:07.440293+00:00"
+        "at": "2026-12-29T02:26:13.318128+00:00"
       },
       "assembly": {
         "status": "done",
-        "at": "2026-12-29T01:48:03.750416+00:00"
+        "at": "2026-12-29T02:26:13.319155+00:00"
       },
       "quality_check": {
         "status": "done",
-        "at": "2026-12-29T01:48:03.754041+00:00"
+        "at": "2026-12-29T02:26:13.321122+00:00"
       },
       "review": {
         "status": "done",
-        "at": "2026-12-29T01:48:03.760162+00:00"
+        "at": "2026-12-29T02:26:13.327127+00:00"
       },
       "hosting": {
         "status": "done",
-        "at": "2026-12-29T01:48:03.752330+00:00"
+        "at": "2026-12-29T02:26:13.320176+00:00"
       }
     },
     "log": [
@@ -474,7 +474,7 @@
     "title": "Mohenjo-daro: The City That Mastered Water",
     "pack_id": "mohenjo-daro-water-city",
     "category_slug": "history-civilizations",
-    "updated_at": "2026-12-29T01:49:07.440289+00:00",
+    "updated_at": "2026-12-29T02:26:13.327117+00:00",
     "slices": 28
   }
 ]
