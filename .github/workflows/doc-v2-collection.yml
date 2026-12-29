@@ -2,6 +2,9 @@ name: Documentary Studio V2 — Weekly long film
 # Joins five finished, approved documentaries into one long film for YouTube (documentary_v2/collection.py). Nothing is rendered in 3D
 # and nothing is posted: the film waits on the dashboard for the owner's Approve. The caretaker starts this about once a week.
 on:
+  push:          # a workflow outside main is known to GitHub only after it has run once; when it is not time for a film this ends at once
+    branches: [documentary-studio-v2]
+    paths: [".github/workflows/doc-v2-collection.yml"]
   workflow_dispatch:
 permissions:
   contents: write

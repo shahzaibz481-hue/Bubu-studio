@@ -88,7 +88,7 @@ def archive(data: Path, now: datetime) -> int:
 def running(workflow: str) -> int:
     n = 0
     for s in ("queued", "in_progress", "pending", "waiting", "requested"):
-        r = P.gh("api", f"repos/{S.REPO}/actions/workflows/{workflow}/runs?branch={P.BRANCH}&status={s}", "-q", ".total_count"); n += int(r.stdout.strip() or 0)
+        r = P.gh("api", f"repos/{S.REPO}/actions/workflows/{workflow}/runs?branch={P.BRANCH}&status={s}", "-q", ".total_count", check=workflow != COLLECTION); n += int(r.stdout.strip()) if r.stdout.strip().isdigit() else 0          # the weekly film must never stop the daily one
     return n
 
 
