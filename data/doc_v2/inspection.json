@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-29T14:15:41.246178+00:00",
-  "checks": 607,
-  "passed": 597,
+  "checked_at": "2026-12-29T17:09:14.698050+00:00",
+  "checks": 647,
+  "passed": 635,
   "areas": {
     "Scripts": [
-      118,
-      119
+      155,
+      158
     ],
     "Topics": [
       7,
@@ -36,8 +36,8 @@
       11
     ],
     "Growth": [
-      3,
-      5
+      4,
+      6
     ],
     "Engagement": [
       3,
@@ -71,6 +71,16 @@
       "found": "डिकेंस ने अपनी मैगज़ीन में लिखा कि ये जंगली लोगों की कहानियाँ हैं।"
     },
     {
+      "area": "Scripts",
+      "should": "Chicxulub crater: both scripts say the same words",
+      "found": "नौ साल बाद एक स्टूडेंट, एलन हिल्डेब्रैंड, उसी गड्ढे को ढूँढ रहा था।"
+    },
+    {
+      "area": "Scripts",
+      "should": "Robert Fortune: both scripts say the same words",
+      "found": "ये चीज़ थी ओपियम, यानी अफ़ीम।; नया साथी था सिंग हू, जो कहानियाँ बनाने में माहिर था।"
+    },
+    {
       "area": "Posting",
       "should": "youtube: at least an hour between two posts",
       "found": "4 किलोमीटर बर्फ़ के नीचे छुपी झील में क्या है? | Lake Vostok Urdu Hindi Documentary and There Is a Giant Lake Under This Ice, 2026-12-28T20:00:00+05:00"
@@ -98,12 +108,12 @@
     {
       "area": "Growth",
       "should": "tiktok: newer films are not seen less than older ones",
-      "found": "5 views a film instead of 103"
+      "found": "5 views a film instead of 92"
     },
     {
       "area": "Engagement",
       "should": "tiktok: one reaction or more in fifty views",
-      "found": "23 on 1264 views"
+      "found": "23 on 1278 views"
     },
     {
       "area": "Numbers",
@@ -116,7 +126,7 @@
       "found": "not given"
     }
   ],
-  "rounds": 14,
+  "rounds": 15,
   "history": [
     [
       "2026-12-28T19:11:03.972732+00:00",
@@ -187,6 +197,11 @@
       "2026-12-29T14:15:41.246178+00:00",
       597,
       607
+    ],
+    [
+      "2026-12-29T17:09:14.698050+00:00",
+      635,
+      647
     ]
   ]
 }
