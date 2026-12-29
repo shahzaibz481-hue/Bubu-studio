@@ -4057,7 +4057,7 @@
     "platform": "youtube",
     "mode": "short",
     "route": "vidiq",
-    "status": "scheduled",
+    "status": "published",
     "publish_at": "2026-12-29T21:30:00+05:00",
     "slot_reason": "test",
     "tries": 0,
@@ -4094,7 +4094,7 @@
     "approved_at": "2026-12-29T04:05:33.947455+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-29T04:06:51.058462+00:00",
-    "updated_at": "2026-12-29T08:56:54.037329+00:00",
+    "updated_at": "2026-12-29T17:10:43.419045+00:00",
     "history": [
       {
         "at": "2026-12-29T08:22:56.781234+00:00",
@@ -4119,13 +4119,18 @@
       },
       {
         "at": "2026-12-29T08:56:54.037344+00:00"
+      },
+      {
+        "at": "2026-12-29T17:10:43.419061+00:00",
+        "status": "published"
       }
     ],
     "post_id": "8451e798-1913-400a-bf2c-9f3a1b97ada9",
     "audience_checked": true,
     "finished": true,
     "localized": true,
-    "listed": true
+    "listed": true,
+    "seen_public": true
   },
   {
     "key": "doc2-20261228-history-civi-11dd5f5d-short-02|tiktok",
