@@ -585,7 +585,7 @@
     "2026-12-30": {
       "youtube": {
         "videos": 12,
-        "views": 175,
+        "views": 174,
         "likes": 3,
         "comments": 0,
         "shares": 0,
@@ -612,11 +612,11 @@
       },
       "facebook": {
         "videos": 1,
-        "views": 19,
+        "views": 20,
         "likes": 1,
         "comments": 2,
         "shares": null,
-        "watch_minutes": 0.9,
+        "watch_minutes": 1.1,
         "followers": 1021
       }
     }
