@@ -53,7 +53,7 @@ class Long(unittest.TestCase):
     def views(self, *r): (self.d / "performance.json").write_text(json.dumps([{"production_id": p, "category_slug": c, "mode": m, "views": v, "published_at": w.isoformat()} for p, c, m, v, w in r]))
 
     def test_the_topic_with_the_most_views_of_the_week_gets_sunday(self):
-        self.views(("a", "business-billionaires", "main", 90, at(30, 9)), ("b-short-01", "history-civilizations", "short", 60, at(31, 9)), ("b-part-02", "history-civilizations", "clip", 50, at(31, 9)), ("c", "mystery-unsolved", "main", 900, at(20, 9)), ("d", "true-events-survival", "main", None, at(31, 9)))
+        self.views(("a", "business-billionaires", "main", 90, at(30, 9)), ("b-short-01", "history-civilizations", "short", 60, at(31, 9)), ("b-part-02", "history-civilizations", "clip", 50, at(31, 9)), ("c", "mystery-unsolved", "main", 900, at(20, 9)), ("d", "real-stories-events", "main", None, at(31, 9)))
         self.assertEqual(A.sunday_category(self.d, jan(2, 1)), "history-civilizations", "all posts of a film count together, older weeks and missing numbers do not")
 
     def test_no_topic_is_chosen_before_the_week_is_over(self):

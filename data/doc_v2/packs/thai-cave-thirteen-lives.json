@@ -1,0 +1,2546 @@
+{
+ "id": "thai-cave-thirteen-lives",
+ "category_slug": "real-stories-events",
+ "title_en": "13 Lives in the Dark: The Thai Cave Rescue",
+ "title_hi": "गुफ़ा में फँसे 12 बच्चे कैसे निकाले गए?",
+ "subject": "Tham Luang cave rescue",
+ "summary_en": "In June 2018 twelve boys and their football coach walked into a cave in Thailand, and the rain closed the door behind them. Nobody knew if they were alive. This is the story of the search, and of a plan so dangerous that the doctor who made it work expected it to fail.",
+ "keywords": [
+  "Tham Luang cave",
+  "Thai cave rescue",
+  "cave diving",
+  "Wild Boars team",
+  "Saman Kunan",
+  "Chiang Rai",
+  "Richard Stanton",
+  "rescue story"
+ ],
+ "pictures_of": [
+  "Tham Luang cave rescue",
+  "Tham Luang cave",
+  "Doi Nang Non",
+  "Saman Kunan",
+  "Thai Navy SEALs",
+  "cave diver",
+  "Chiang Rai",
+  "cave rescue pumps"
+ ],
+ "sources": [
+  {
+   "id": "wiki",
+   "title": "Wikipedia: Tham Luang cave rescue",
+   "url": "https://en.wikipedia.org/wiki/Tham_Luang_cave_rescue"
+  },
+  {
+   "id": "natgeo",
+   "title": "National Geographic: Inside the risky cave dive that rescued a Thai soccer team",
+   "url": "https://www.nationalgeographic.com/culture/article/inside-the-risky-cave-dive-that-rescued-a-thai-soccer-team"
+  },
+  {
+   "id": "cnn",
+   "title": "CNN: The full story of Thailand's extraordinary cave rescue",
+   "url": "https://amp.cnn.com/cnn/2018/07/11/asia/thai-cave-rescue-full-story-intl"
+  }
+ ],
+ "facts": [
+  {
+   "claim": "Twelve boys aged 11 to 16 and their coach, 25, were trapped on 23 June 2018",
+   "sources": [
+    "wiki",
+    "cnn"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "John Volanthen and Rick Stanton found all thirteen alive on 2 July",
+   "sources": [
+    "wiki",
+    "cnn"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "Saman Kunan died on 6 July while carrying air tanks",
+   "sources": [
+    "wiki",
+    "cnn"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "The oxygen in the cave fell to 15 percent",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "The boys were made unconscious with medicine for the dive",
+   "sources": [
+    "wiki",
+    "natgeo"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "The doctor, Richard Harris, at first gave the plan no chance",
+   "sources": [
+    "natgeo"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "All thirteen were brought out between 8 and 10 July",
+   "sources": [
+    "wiki",
+    "cnn"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "The main pump failed as the last rescuers were leaving",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "Three of the boys and the coach had no nationality and became citizens in September 2018",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  }
+ ],
+ "origin": "curated",
+ "replaces": "",
+ "long": true,
+ "chapters": [
+  {
+   "key": "hook",
+   "title_en": "Thirteen",
+   "sources": [
+    "wiki",
+    "cnn"
+   ],
+   "lines": [
+    {
+     "ur": "پانی کے اندر سے ایک آدمی کا سر باہر نکلا۔ اس کی torch کی روشنی ایک پتھر پر پڑی۔",
+     "en": "A man's head came up out of the water. The light of his torch fell on a ledge of rock.",
+     "hi": "पानी के अंदर से एक आदमी का सर बाहर निकला। उसकी टॉर्च की रौशनी एक पत्थर पर पड़ी।"
+    },
+    {
+     "ur": "وہاں بچے بیٹھے تھے۔ دبلے، تھکے ہوئے، مگر زندہ!",
+     "en": "Children were sitting there. Thin and tired, but alive!",
+     "hi": "वहाँ बच्चे बैठे थे। दुबले, थके हुए, मगर ज़िंदा!"
+    },
+    {
+     "ur": "اس نے پوچھا، تم کتنے ہو؟ جواب آیا، تیرہ۔",
+     "en": "He asked: how many of you? The answer came: thirteen.",
+     "hi": "उसने पूछा, तुम कितने हो? जवाब आया, तेरह।"
+    },
+    {
+     "ur": "یعنی سب کے سب۔ دس دن اندھیرے میں، اور ایک بھی کم نہیں۔",
+     "en": "That meant all of them. Ten days in the dark, and not one was missing.",
+     "hi": "यानी सब के सब। दस दिन अँधेरे में, और एक भी कम नहीं।"
+    },
+    {
+     "ur": "پوری دنیا خوشی سے رو پڑی۔",
+     "en": "The whole world was overjoyed.",
+     "hi": "पूरी दुनिया ख़ुशी से रो पड़ी।"
+    },
+    {
+     "ur": "لیکن اصل مشکل اب شروع ہوئی تھی۔",
+     "en": "But the real problem was only beginning.",
+     "hi": "लेकिन असल मुश्किल अब शुरू हुई थी।"
+    },
+    {
+     "ur": "کیونکہ انہیں باہر نکالنے کا کوئی راستہ نظر نہیں آتا تھا۔",
+     "en": "Because nobody knew a way to bring them out.",
+     "hi": "क्योंकि उन्हें बाहर निकालने का कोई रास्ता नज़र नहीं आता था।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "cave",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "cave",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "drain",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "place",
+   "title_en": "The Sleeping Lady",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "یہ Thailand کا شمالی علاقہ ہے، Myanmar کی سرحد کے پاس۔",
+     "en": "This is northern Thailand, near the border with Myanmar.",
+     "hi": "ये थाईलैंड का शुमाली इलाक़ा है, म्यांमार की सरहद के पास।"
+    },
+    {
+     "ur": "یہاں پہاڑوں کے نیچے ایک غار ہے، Tham Luang۔",
+     "en": "Under the mountains here is a cave called Tham Luang.",
+     "hi": "यहाँ पहाड़ों के नीचे एक ग़ार है, थाम लुआंग।"
+    },
+    {
+     "ur": "لمبائی تقریباً دس kilometre۔ کہیں بڑا ہال، کہیں اتنا تنگ کہ لیٹ کر نکلنا پڑے۔",
+     "en": "It is about ten kilometres long. In places it is a great hall, in others you must squeeze through.",
+     "hi": "लंबाई तक़रीबन दस किलोमीटर। कहीं बड़ा हॉल, कहीं इतना तंग कि लेट कर निकलना पड़े।"
+    },
+    {
+     "ur": "اس کے دروازے سے اندر جانا آسان ہے۔",
+     "en": "The entrance is easy to walk into.",
+     "hi": "इसके दरवाज़े से अंदर जाना आसान है।"
+    },
+    {
+     "ur": "دروازے پر ایک sign لگا ہے۔ جولائی سے نومبر تک اندر مت جائیں۔",
+     "en": "At the mouth there is a sign: do not enter from July to November.",
+     "hi": "दरवाज़े पर एक साइन लगा है। जुलाई से नवंबर तक अंदर मत जाएँ।"
+    },
+    {
+     "ur": "کیونکہ بارش کے مہینوں میں یہ غار پانی سے بھر جاتا ہے۔",
+     "en": "Because in the rainy months this cave fills with water.",
+     "hi": "क्योंकि बारिश के महीनों में ये ग़ार पानी से भर जाता है।"
+    },
+    {
+     "ur": "اور اس دن تھی تئیس جون۔ ابھی تو وقت باقی تھا۔",
+     "en": "That day was 23 June. There should still have been time.",
+     "hi": "और उस दिन थी तेईस जून। अभी तो वक़्त बाक़ी था।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "map3d",
+     "cam": 0,
+     "weight": 1.4,
+     "params": {
+      "center": [
+       100,
+       17
+      ],
+      "span": 24,
+      "highlight": [
+       "Thailand"
+      ],
+      "markers": [
+       {
+        "label": "Tham Luang cave",
+        "lat": 20.38,
+        "lon": 99.87,
+        "main": true
+       },
+       {
+        "label": "Bangkok",
+        "lat": 13.75,
+        "lon": 100.5
+       }
+      ]
+     }
+    },
+    {
+     "scene": "mountains",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "cave",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "team",
+   "title_en": "After the Football Practice",
+   "sources": [
+    "wiki",
+    "cnn"
+   ],
+   "lines": [
+    {
+     "ur": "سال دو ہزار اٹھارہ، ہفتے کا دن۔ football کی practice ختم ہوئی تھی۔",
+     "en": "It was a Saturday in 2018. Football practice was over.",
+     "hi": "साल दो हज़ार अठारह, हफ़्ते का दिन। फ़ुटबॉल की प्रैक्टिस ख़त्म हुई थी।"
+    },
+    {
+     "ur": "team کا نام تھا Wild Boars، یعنی جنگلی سور۔",
+     "en": "The team was called the Wild Boars.",
+     "hi": "टीम का नाम था वाइल्ड बोर्स, यानी जंगली सुअर।"
+    },
+    {
+     "ur": "بارہ لڑکے، گیارہ سے سولہ سال کے۔ ساتھ پچیس سال کا coach، Ekkaphon۔",
+     "en": "Twelve boys, from eleven to sixteen years old, and their coach Ekkaphon, who was twenty-five.",
+     "hi": "बारह लड़के, ग्यारह से सोलह साल के। साथ पच्चीस साल का कोच, एक्कापोन।"
+    },
+    {
+     "ur": "سب cycle پر غار تک گئے۔",
+     "en": "They went to the cave on their bicycles.",
+     "hi": "सब साइकिल पर ग़ार तक गए।"
+    },
+    {
+     "ur": "cycle باہر کھڑی کیں، bag رکھے، اور اندر چلے گئے۔",
+     "en": "They left the bicycles and bags outside and went in.",
+     "hi": "साइकिल बाहर खड़ी कीं, बैग रखे, और अंदर चले गए।"
+    },
+    {
+     "ur": "بس تھوڑی دیر گھومنا تھا، پھر گھر۔",
+     "en": "It was meant to be a short trip, and then home.",
+     "hi": "बस थोड़ी देर घूमना था, फिर घर।"
+    },
+    {
+     "ur": "تھوڑی دیر بعد باہر بارش شروع ہو گئی، اور بہت تیز۔",
+     "en": "Soon after that it began to rain outside, and very hard.",
+     "hi": "थोड़ी देर बाद बाहर बारिश शुरू हो गई, और बहुत तेज़।"
+    },
+    {
+     "ur": "اندر انہیں پتا ہی نہیں چلا۔",
+     "en": "Deep in the cave they did not know.",
+     "hi": "अंदर उन्हें पता ही नहीं चला।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "mountains",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "cave",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "night_village",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "water",
+   "title_en": "The Door Closes",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "جب وہ واپس مڑے، تو راستے میں پانی کھڑا تھا۔",
+     "en": "When they turned back, there was water in the way.",
+     "hi": "जब वो वापस मुड़े, तो रास्ते में पानी खड़ा था।"
+    },
+    {
+     "ur": "جہاں سے وہ چل کر آئے تھے، وہاں اب پانی بھر رہا تھا۔",
+     "en": "The passages they had walked through were flooding.",
+     "hi": "जहाँ से वो चल कर आए थे, वहाँ अब पानी भर रहा था।"
+    },
+    {
+     "ur": "پانی بڑھتا جا رہا تھا، اور وہ پیچھے ہٹتے جا رہے تھے۔",
+     "en": "The water kept rising, and they kept moving back.",
+     "hi": "पानी बढ़ता जा रहा था, और वो पीछे हटते जा रहे थे।"
+    },
+    {
+     "ur": "بھاگتے ہوئے کچھ کھانا بھی پیچھے رہ گیا۔",
+     "en": "As they fled they even left some food behind.",
+     "hi": "भागते हुए कुछ खाना भी पीछे रह गया।"
+    },
+    {
+     "ur": "آخر انہیں ایک اونچا پتھر ملا، پانی سے کوئی ایک metre اوپر۔",
+     "en": "At last they found a high ledge, about a metre above the water.",
+     "hi": "आख़िर उन्हें एक ऊँचा पत्थर मिला, पानी से कोई एक मीटर ऊपर।"
+    },
+    {
+     "ur": "تیرہ لوگ اس پر بیٹھ گئے۔",
+     "en": "Thirteen people sat down on it.",
+     "hi": "तेरह लोग उस पर बैठ गए।"
+    },
+    {
+     "ur": "باہر کا راستہ کئی kilometre دور تھا، اور بیچ میں پانی۔",
+     "en": "The way out was kilometres away, and between them and it was water.",
+     "hi": "बाहर का रास्ता कई किलोमीटर दूर था, और बीच में पानी।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "cave",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "drain",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "cave",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "phone",
+   "title_en": "Twenty Missed Calls",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "شام کے سات بجے team کے بڑے coach نے اپنا phone دیکھا۔",
+     "en": "At seven that evening the head coach looked at his phone.",
+     "hi": "शाम के सात बजे टीम के बड़े कोच ने अपना फ़ोन देखा।"
+    },
+    {
+     "ur": "بیس missed call! سب بچوں کے گھر سے۔",
+     "en": "Twenty missed calls! All from worried parents.",
+     "hi": "बीस मिस्ड कॉल! सब बच्चों के घर से।"
+    },
+    {
+     "ur": "ایک لڑکا اس دن ساتھ نہیں گیا تھا۔ اس نے بتایا، وہ لوگ غار گئے ہیں۔",
+     "en": "One boy had not gone with them. He said: they went to the cave.",
+     "hi": "एक लड़का उस दिन साथ नहीं गया था। उसने बताया, वो लोग ग़ार गए हैं।"
+    },
+    {
+     "ur": "coach گاڑی لے کر بھاگا۔",
+     "en": "The coach raced there.",
+     "hi": "कोच गाड़ी ले कर भागा।"
+    },
+    {
+     "ur": "باہر cycle کھڑی تھیں۔ bag پڑے تھے۔ بچے نہیں تھے۔",
+     "en": "The bicycles were there. The bags were there. The boys were not.",
+     "hi": "बाहर साइकिल खड़ी थीं। बैग पड़े थे। बच्चे नहीं थे।"
+    },
+    {
+     "ur": "اور راستے کی مٹی سے پانی رس رہا تھا۔",
+     "en": "And water was seeping out of the path.",
+     "hi": "और रास्ते की मिट्टी से पानी रिस रहा था।"
+    },
+    {
+     "ur": "اس نے فوراً خبر دی۔ رات ہو چکی تھی، اور بارش رک نہیں رہی تھی۔",
+     "en": "He raised the alarm at once. It was night, and the rain did not stop.",
+     "hi": "उसने फ़ौरन ख़बर दी। रात हो चुकी थी, और बारिश रुक नहीं रही थी।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "night_village",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "mountains",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "cave",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "hands",
+   "title_en": "Prints in the Mud",
+   "sources": [
+    "wiki",
+    "cnn"
+   ],
+   "lines": [
+    {
+     "ur": "اگلے دن غار میں ہاتھوں کے نشان ملے، اور پاؤں کے۔",
+     "en": "The next day they found handprints in the cave, and footprints.",
+     "hi": "अगले दिन ग़ार में हाथों के निशान मिले, और पाँव के।"
+    },
+    {
+     "ur": "یعنی بچے یہیں سے گزرے تھے۔ لیکن آگے؟",
+     "en": "So the boys had come this way. But where after that?",
+     "hi": "यानी बच्चे यहीं से गुज़रे थे। लेकिन आगे?"
+    },
+    {
+     "ur": "آگے ایک موڑ تھا جہاں راستہ دو حصوں میں بٹتا ہے، اور وہاں پانی بھرا ہوا تھا۔",
+     "en": "Ahead was a junction where the cave divides, and it was under water.",
+     "hi": "आगे एक मोड़ था जहाँ रास्ता दो हिस्सों में बँटता है, और वहाँ पानी भरा हुआ था।"
+    },
+    {
+     "ur": "Thailand کی navy کے سب سے اچھے diver آئے، Navy SEAL۔",
+     "en": "Thailand's best navy divers came, the Navy SEALs.",
+     "hi": "थाईलैंड की नेवी के सब से अच्छे डाइवर आए, नेवी सील।"
+    },
+    {
+     "ur": "انہوں نے پانی میں torch جلائی، اور کچھ نظر نہیں آیا۔",
+     "en": "They switched on their lights in the water, and saw nothing.",
+     "hi": "उन्होंने पानी में टॉर्च जलाई, और कुछ नज़र नहीं आया।"
+    },
+    {
+     "ur": "پانی میں اتنی مٹی تھی، جیسے چائے میں دودھ۔",
+     "en": "It was so full of mud that it was like swimming in milky tea.",
+     "hi": "पानी में इतनी मिट्टी थी, जैसे चाय में दूध।"
+    },
+    {
+     "ur": "وہ آگے بڑھتے، اور پانی انہیں واپس دھکیل دیتا۔",
+     "en": "They pushed forward, and the water pushed them back.",
+     "hi": "वो आगे बढ़ते, और पानी उन्हें वापस धकेल देता।"
+    },
+    {
+     "ur": "باہر گھر والے بیٹھے تھے، غار کے دروازے کے سامنے۔",
+     "en": "Outside, families kept watch at the mouth of the cave.",
+     "hi": "बाहर घर वाले बैठे थे, ग़ार के दरवाज़े के सामने।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "cave",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "mountains",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "cave",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "note",
+   "title_en": "Three Names on a Piece of Paper",
+   "sources": [
+    "natgeo",
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "پاس ہی ایک انگریز رہتا تھا، Vernon Unsworth، جو اس غار کو اچھی طرح جانتا تھا۔",
+     "en": "An Englishman lived nearby, Vernon Unsworth, who knew this cave well.",
+     "hi": "पास ही एक अंग्रेज़ रहता था, वर्नन अन्सवर्थ, जो इस ग़ार को अच्छी तरह जानता था।"
+    },
+    {
+     "ur": "اس نے افسروں کو ایک کاغذ دیا۔ اس پر تین نام لکھے تھے۔",
+     "en": "He gave the officials a piece of paper with three names on it.",
+     "hi": "उसने अफ़सरों को एक काग़ज़ दिया। उस पर तीन नाम लिखे थे।"
+    },
+    {
+     "ur": "اس نے کہا، یہ دنیا کے سب سے اچھے cave diver ہیں۔ انہیں بلاؤ۔",
+     "en": "These, he said, are the best cave divers in the world. Call them.",
+     "hi": "उसने कहा, ये दुनिया के सब से अच्छे केव डाइवर हैं। इन्हें बुलाओ।"
+    },
+    {
+     "ur": "ان میں کوئی فوجی بن کر نہیں آیا تھا۔ Rick Stanton ایک retired fireman تھا، ساٹھ سال کے قریب کا۔",
+     "en": "None of them came as a soldier. Rick Stanton was a retired fireman of about sixty.",
+     "hi": "उनमें कोई फ़ौजी बन कर नहीं आया था। रिक स्टैंटन एक रिटायर्ड फ़ायरमैन था, साठ साल के क़रीब का।"
+    },
+    {
+     "ur": "غار میں تیرنا اس کا شوق تھا، نوکری نہیں۔",
+     "en": "Diving in caves was his hobby, not his job.",
+     "hi": "ग़ार में तैरना उसका शौक़ था, नौकरी नहीं।"
+    },
+    {
+     "ur": "وہ کہتا ہے، نیچے کچھ نہیں دکھتا، صرف اپنے بلبلوں کی آواز آتی ہے۔",
+     "en": "He says that down there your senses are shut off, and you hear only your own bubbles.",
+     "hi": "वो कहता है, नीचे कुछ नहीं दिखता, सिर्फ़ अपने बुलबुलों की आवाज़ आती है।"
+    },
+    {
+     "ur": "ایک دن کے اندر وہ لوگ Thailand میں تھے۔",
+     "en": "Within a day they were in Thailand.",
+     "hi": "एक दिन के अंदर वो लोग थाईलैंड में थे।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "cave",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "archive",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "map3d",
+     "cam": 0,
+     "weight": 1.4,
+     "params": {
+      "center": [
+       70,
+       20
+      ],
+      "span": 110,
+      "markers": [
+       {
+        "label": "The cave",
+        "lat": 20.38,
+        "lon": 99.87,
+        "main": true
+       },
+       {
+        "label": "Britain",
+        "lat": 52.5,
+        "lon": -1.5
+       },
+       {
+        "label": "Australia",
+        "lat": -30,
+        "lon": 140
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "key": "world",
+   "title_en": "The World Arrives",
+   "sources": [
+    "wiki",
+    "cnn",
+    "natgeo"
+   ],
+   "lines": [
+    {
+     "ur": "پھر غار کے باہر ایک چھوٹا سا شہر بس گیا۔",
+     "en": "Then a small town grew up outside the cave.",
+     "hi": "फिर ग़ार के बाहर एक छोटा सा शहर बस गया।"
+    },
+    {
+     "ur": "America سے فوجی آئے۔ China سے، Australia سے، Britain سے لوگ آئے۔",
+     "en": "American soldiers came. People came from China, Australia and Britain.",
+     "hi": "अमेरिका से फ़ौजी आए। चीन से, ऑस्ट्रेलिया से, ब्रिटेन से लोग आए।"
+    },
+    {
+     "ur": "کوئی pump لایا، کوئی drone، کوئی صرف اپنے دو ہاتھ۔",
+     "en": "Some brought pumps, some drones, some only their two hands.",
+     "hi": "कोई पंप लाया, कोई ड्रोन, कोई सिर्फ़ अपने दो हाथ।"
+    },
+    {
+     "ur": "تقریباً دس ہزار لوگ اس کام میں لگ گئے، اور دس helicopter۔",
+     "en": "About ten thousand people joined the effort, with ten helicopters.",
+     "hi": "तक़रीबन दस हज़ार लोग इस काम में लग गए, और दस हेलीकॉप्टर।"
+    },
+    {
+     "ur": "پہاڑ کے اوپر لوگ ایسا سوراخ ڈھونڈ رہے تھے جو نیچے غار تک جاتا ہو۔",
+     "en": "On the mountain above, people searched for any hole that led down into the cave.",
+     "hi": "पहाड़ के ऊपर लोग ऐसा सुराख़ ढूँढ रहे थे जो नीचे ग़ार तक जाता हो।"
+    },
+    {
+     "ur": "لیکن بارش سب کی محنت پر پانی پھیر رہی تھی۔",
+     "en": "But the rain kept undoing everybody's work.",
+     "hi": "लेकिन बारिश सब की मेहनत पर पानी फेर रही थी।"
+    },
+    {
+     "ur": "چار دن، پانچ دن، چھ دن۔ بچوں کی کوئی خبر نہیں۔",
+     "en": "Four days, five days, six days. No news of the boys.",
+     "hi": "चार दिन, पाँच दिन, छह दिन। बच्चों की कोई ख़बर नहीं।"
+    },
+    {
+     "ur": "ملک کے prime minister نے گھر والوں سے کہا، امید مت چھوڑنا۔",
+     "en": "The prime minister told the families not to give up hope.",
+     "hi": "मुल्क के प्राइम मिनिस्टर ने घर वालों से कहा, उम्मीद मत छोड़ना।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "map3d",
+     "cam": 0,
+     "weight": 1.4,
+     "params": {
+      "center": [
+       70,
+       20
+      ],
+      "span": 110,
+      "markers": [
+       {
+        "label": "The cave",
+        "lat": 20.38,
+        "lon": 99.87,
+        "main": true
+       },
+       {
+        "label": "Britain",
+        "lat": 52.5,
+        "lon": -1.5
+       },
+       {
+        "label": "Australia",
+        "lat": -30,
+        "lon": 140
+       }
+      ]
+     }
+    },
+    {
+     "scene": "mountains",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "night_village",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "pumps",
+   "title_en": "Fighting a River",
+   "sources": [
+    "wiki",
+    "cnn"
+   ],
+   "lines": [
+    {
+     "ur": "سب سے پہلا کام تھا پانی نکالنا۔",
+     "en": "The first job was to get the water out.",
+     "hi": "सब से पहला काम था पानी निकालना।"
+    },
+    {
+     "ur": "بڑے بڑے pump دن رات چلنے لگے۔",
+     "en": "Huge pumps ran day and night.",
+     "hi": "बड़े बड़े पंप दिन रात चलने लगे।"
+    },
+    {
+     "ur": "ہر گھنٹے میں سولہ لاکھ litre پانی باہر!",
+     "en": "One million six hundred thousand litres came out every hour!",
+     "hi": "हर घंटे में सोलह लाख लीटर पानी बाहर!"
+    },
+    {
+     "ur": "یہ پانی پاس کے کھیتوں میں جاتا رہا، اور فصل خراب ہو گئی۔",
+     "en": "It ran into the fields nearby and ruined the crops.",
+     "hi": "ये पानी पास के खेतों में जाता रहा, और फ़सल ख़राब हो गई।"
+    },
+    {
+     "ur": "پہاڑ پر ایک چھوٹا سا بند بھی بنایا گیا، تاکہ نیا پانی اندر نہ آئے۔",
+     "en": "A small dam was built higher up to keep new water from getting in.",
+     "hi": "पहाड़ पर एक छोटा सा बंद भी बनाया गया, ताकि नया पानी अंदर न आए।"
+    },
+    {
+     "ur": "اتنی محنت کے بعد پانی کتنا کم ہوا؟ ایک گھنٹے میں ڈیڑھ centimetre۔",
+     "en": "And after all that, how fast did the water fall? One and a half centimetres an hour.",
+     "hi": "इतनी मेहनत के बाद पानी कितना कम हुआ? एक घंटे में डेढ़ सेंटीमीटर।"
+    },
+    {
+     "ur": "مگر اسی ڈیڑھ centimetre نے راستہ کھولنا شروع کیا۔",
+     "en": "But those centimetres began to open the way.",
+     "hi": "मगर उसी डेढ़ सेंटीमीटर ने रास्ता खोलना शुरू किया।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "drain",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "factory",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "mountains",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "everybody",
+   "title_en": "Everybody Wanted to Help",
+   "sources": [
+    "wiki",
+    "cnn"
+   ],
+   "lines": [
+    {
+     "ur": "جب سب مدد کرنا چاہیں، تو کبھی کبھی مدد بھی الٹی پڑ جاتی ہے۔",
+     "en": "When everybody wants to help, sometimes even the help goes wrong.",
+     "hi": "जब सब मदद करना चाहें, तो कभी कभी मदद भी उलटी पड़ जाती है।"
+    },
+    {
+     "ur": "لوگ اپنے pump لے کر آئے، اور جہاں پانی دیکھا، وہیں سے نکالنے لگے۔",
+     "en": "People came with their own pumps and set to work wherever they saw water.",
+     "hi": "लोग अपने पंप ले कर आए, और जहाँ पानी देखा, वहीं से निकालने लगे।"
+    },
+    {
+     "ur": "بعد میں پتا چلا کہ کچھ لوگ غلطی سے پانی واپس زمین کے اندر بھیج رہے تھے!",
+     "en": "Later it turned out that some of them were by mistake sending the water back into the ground!",
+     "hi": "बाद में पता चला कि कुछ लोग ग़लती से पानी वापस ज़मीन के अंदर भेज रहे थे!"
+    },
+    {
+     "ur": "ان کی نیت اچھی تھی۔ بس کام کو ٹھیک سے بانٹنا پڑا۔",
+     "en": "They had meant well. The work simply had to be put in order.",
+     "hi": "उनकी नीयत अच्छी थी। बस काम को ठीक से बाँटना पड़ा।"
+    },
+    {
+     "ur": "سو سے زیادہ Navy SEAL، سیکڑوں فوجی، اور بہت سے عام لوگ، سب کا ایک ہی کام تھا۔",
+     "en": "More than a hundred Navy SEALs, hundreds of soldiers and many volunteers had one job.",
+     "hi": "सौ से ज़्यादा नेवी सील, सैकड़ों फ़ौजी, और बहुत से आम लोग, सब का एक ही काम था।"
+    },
+    {
+     "ur": "اندر ایک بڑے کمرے میں tank اور سامان جمع کیا گیا، جیسے ایک چھوٹا سا گودام۔",
+     "en": "Inside the cave one large chamber was filled with tanks and supplies, like a small store.",
+     "hi": "अंदर एक बड़े कमरे में टैंक और सामान जमा किया गया, जैसे एक छोटा सा गोदाम।"
+    },
+    {
+     "ur": "وہاں سے آگے صرف diver جا سکتے تھے۔",
+     "en": "From there on, only divers could go.",
+     "hi": "वहाँ से आगे सिर्फ़ डाइवर जा सकते थे।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "drain",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "factory",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "mountains",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "line",
+   "title_en": "The End of the Rope",
+   "sources": [
+    "wiki",
+    "cnn"
+   ],
+   "lines": [
+    {
+     "ur": "دو جولائی۔ Rick Stanton اور John Volanthen پھر پانی میں اترے۔",
+     "en": "2 July. Rick Stanton and John Volanthen went into the water again.",
+     "hi": "दो जुलाई। रिक स्टैंटन और जॉन वोलैंथन फिर पानी में उतरे।"
+    },
+    {
+     "ur": "John اپنے پیچھے ایک رسی بچھاتا جا رہا تھا، تاکہ واپسی کا راستہ نہ بھولیں۔",
+     "en": "John was laying a line behind him to mark the way back.",
+     "hi": "जॉन अपने पीछे एक रस्सी बिछाता जा रहा था, ताकि वापसी का रास्ता न भूलें।"
+    },
+    {
+     "ur": "سب کو لگتا تھا بچے ایک اونچی جگہ پر ہوں گے، جس کا نام Pattaya Beach ہے۔",
+     "en": "Everyone thought the boys would be on a high spot called Pattaya Beach.",
+     "hi": "सब को लगता था बच्चे एक ऊँची जगह पर होंगे, जिसका नाम पटाया बीच है।"
+    },
+    {
+     "ur": "وہ وہاں پہنچے۔ وہاں کوئی نہیں تھا۔",
+     "en": "They got there. Nobody was there.",
+     "hi": "वो वहाँ पहुँचे। वहाँ कोई नहीं था।"
+    },
+    {
+     "ur": "وہ آگے بڑھے، چار سو metre اور۔",
+     "en": "They went on, another four hundred metres.",
+     "hi": "वो आगे बढ़े, चार सौ मीटर और।"
+    },
+    {
+     "ur": "پھر John کی رسی ختم ہو گئی۔ وہ پانی سے باہر نکلا۔",
+     "en": "Then John's line ran out. He came up to the surface.",
+     "hi": "फिर जॉन की रस्सी ख़त्म हो गई। वो पानी से बाहर निकला।"
+    },
+    {
+     "ur": "اور اسے ایک بو آئی۔ انسانوں کی بو۔",
+     "en": "And he noticed a smell. The smell of people.",
+     "hi": "और उसे एक बू आई। इंसानों की बू।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "cave",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "drain",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "cave",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "found",
+   "title_en": "Brilliant",
+   "sources": [
+    "wiki",
+    "cnn"
+   ],
+   "lines": [
+    {
+     "ur": "ایک پل کو ڈر لگا۔ بو کا مطلب کچھ بھی ہو سکتا تھا۔",
+     "en": "A smell could have meant anything.",
+     "hi": "एक पल को डर लगा। बू का मतलब कुछ भी हो सकता था।"
+    },
+    {
+     "ur": "پھر اندھیرے میں آوازیں آئیں، اور ایک ایک کر کے چہرے نظر آئے۔",
+     "en": "Then there were voices, and one by one the faces appeared.",
+     "hi": "फिर अँधेरे में आवाज़ें आईं, और एक एक कर के चेहरे नज़र आए।"
+    },
+    {
+     "ur": "پورے تیرہ!",
+     "en": "All thirteen!",
+     "hi": "पूरे तेरह!"
+    },
+    {
+     "ur": "بچوں میں صرف ایک کو English آتی تھی، Adul کو۔",
+     "en": "Only one of the boys could speak English. His name was Adul.",
+     "hi": "बच्चों में सिर्फ़ एक को इंग्लिश आती थी, अदुल को।"
+    },
+    {
+     "ur": "اندھیرے میں دنوں کا حساب ہی کھو گیا تھا۔",
+     "en": "In the dark they had lost count of the days.",
+     "hi": "अँधेरे में दिनों का हिसाब ही खो गया था।"
+    },
+    {
+     "ur": "divers نے انہیں یقین دلایا، بہت سے لوگ آ رہے ہیں۔",
+     "en": "The divers told them that many people were coming.",
+     "hi": "डाइवरों ने उन्हें यक़ीन दिलाया, बहुत से लोग आ रहे हैं।"
+    },
+    {
+     "ur": "یہ video پوری دنیا نے دیکھی۔",
+     "en": "That night the whole world saw the video.",
+     "hi": "ये वीडियो पूरी दुनिया ने देखी।"
+    },
+    {
+     "ur": "باہر گھر والے ایک دوسرے کے گلے لگ گئے۔",
+     "en": "Outside, the families hugged each other.",
+     "hi": "बाहर घर वाले एक दूसरे के गले लग गए।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "cave",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "mission_control",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "cave",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "survive",
+   "title_en": "How Did They Live?",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "دس دن تقریباً بغیر کھانے کے، وہ زندہ کیسے رہے؟",
+     "en": "How had they stayed alive for ten days with almost no food?",
+     "hi": "दस दिन तक़रीबन बग़ैर खाने के, वो ज़िंदा कैसे रहे?"
+    },
+    {
+     "ur": "سب سے بڑی وجہوں میں ایک تھا وہ coach۔",
+     "en": "One big reason was the coach.",
+     "hi": "सब से बड़ी वजहों में एक था वो कोच।"
+    },
+    {
+     "ur": "لوگ بتاتے ہیں کہ اس نے اپنے حصے کا کھانا بھی بچوں کو دے دیا۔",
+     "en": "It is said that he gave the boys his own share of the food.",
+     "hi": "लोग बताते हैं कि उसने अपने हिस्से का खाना भी बच्चों को दे दिया।"
+    },
+    {
+     "ur": "وہ آرام سے بات کرتا، تاکہ کوئی ڈرے نہیں۔",
+     "en": "His calm voice kept them from panicking.",
+     "hi": "वो आराम से बात करता, ताकि कोई डरे नहीं।"
+    },
+    {
+     "ur": "وہ پہلے ایک monk رہ چکا تھا۔ اس نے بچوں کو آنکھیں بند کر کے آرام سے سانس لینا سکھایا۔",
+     "en": "He had once been a monk. He taught the boys to close their eyes and meditate.",
+     "hi": "वो पहले एक मंक रह चुका था। उसने बच्चों को आँखें बंद कर के आराम से साँस लेना सिखाया।"
+    },
+    {
+     "ur": "اور ان کے پاس کام بھی تھا۔ روز پتھر کے ٹکڑوں سے دیوار کھودو!",
+     "en": "And they had work to do. Every day they dug at the wall with bits of rock!",
+     "hi": "और उनके पास काम भी था। रोज़ पत्थर के टुकड़ों से दीवार खोदो!"
+    },
+    {
+     "ur": "وہ پانچ metre گہرا سوراخ بنا چکے تھے۔",
+     "en": "They had made a hole about five metres deep.",
+     "hi": "वो पाँच मीटर गहरा सुराख़ बना चुके थे।"
+    },
+    {
+     "ur": "اس سے راستہ نہیں نکلا۔ لیکن امید زندہ رہی۔",
+     "en": "It led nowhere. But it kept hope alive.",
+     "hi": "इससे रास्ता नहीं निकला। लेकिन उम्मीद ज़िंदा रही।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "cave",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "hourglass",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "cave",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "doctor",
+   "title_en": "Four Who Chose to Stay",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "اگلے دن Navy SEAL کھانا اور دوائی لے کر پہنچے۔",
+     "en": "The next day Navy SEALs arrived with food and medicine.",
+     "hi": "अगले दिन नेवी सील खाना और दवाई ले कर पहुँचे।"
+    },
+    {
+     "ur": "ان میں سے چار نے کہا، ہم یہیں رہیں گے۔",
+     "en": "Four men said: we will stay here with them.",
+     "hi": "उनमें से चार ने कहा, हम यहीं रहेंगे।"
+    },
+    {
+     "ur": "ایک فوج کا doctor تھا، Pak۔",
+     "en": "One of them was an army doctor, Pak.",
+     "hi": "एक फ़ौज का डॉक्टर था, पाक।"
+    },
+    {
+     "ur": "اب وہ بھی بچوں کی طرح پھنسے ہوئے تھے۔ پھر بھی وہ نہیں گئے۔",
+     "en": "They were now as trapped as the boys. They stayed all the same.",
+     "hi": "अब वो भी बच्चों की तरह फँसे हुए थे। फिर भी वो नहीं गए।"
+    },
+    {
+     "ur": "وہ قریب ایک ہفتہ بچوں کے ساتھ اسی پتھر پر رہے۔",
+     "en": "For about a week they lived on that ledge with the boys.",
+     "hi": "वो क़रीब एक हफ़्ता बच्चों के साथ उसी पत्थर पर रहे।"
+    },
+    {
+     "ur": "ان کا خیال رکھا، کھانا دیا، اور ساتھ بیٹھے۔",
+     "en": "They looked after them, fed them, and kept them company.",
+     "hi": "उनका ख़याल रखा, खाना दिया, और साथ बैठे।"
+    },
+    {
+     "ur": "اب باہر سب کے سامنے ایک ہی سوال تھا۔ انہیں نکالیں کیسے؟",
+     "en": "And outside there was only one question. How do we get them out?",
+     "hi": "अब बाहर सब के सामने एक ही सवाल था। इन्हें निकालें कैसे?"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "cave",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "night_village",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "cave",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "letters",
+   "title_en": "Letters From the Dark",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "ایک diver بچوں کے لیے ایسا کاغذ لے گیا جو پانی میں خراب نہیں ہوتا۔",
+     "en": "One diver took them paper that water cannot spoil.",
+     "hi": "एक डाइवर बच्चों के लिए ऐसा काग़ज़ ले गया जो पानी में ख़राब नहीं होता।"
+    },
+    {
+     "ur": "بچوں نے گھر والوں کو خط لکھے۔",
+     "en": "The boys wrote letters to their families.",
+     "hi": "बच्चों ने घर वालों को ख़त लिखे।"
+    },
+    {
+     "ur": "زیادہ تر نے یہی لکھا، ہم ٹھیک ہیں، فکر مت کرو، ہمیں آپ سے پیار ہے۔",
+     "en": "Most of them wrote the same thing: we are fine, do not worry, we love you.",
+     "hi": "ज़्यादातर ने यही लिखा, हम ठीक हैं, फ़िक्र मत करो, हमें आपसे प्यार है।"
+    },
+    {
+     "ur": "coach نے بھی لکھا۔ اس نے ماں باپ سے معافی مانگی۔",
+     "en": "The coach wrote as well. He asked the parents to forgive him.",
+     "hi": "कोच ने भी लिखा। उसने माँ बाप से माफ़ी माँगी।"
+    },
+    {
+     "ur": "اتنے دن اس نے ان کے بچوں کو سنبھالا تھا، اور معافی بھی وہی مانگ رہا تھا۔",
+     "en": "He had cared for their children all those days, and he was the one saying sorry.",
+     "hi": "इतने दिन उसने उनके बच्चों को सँभाला था, और माफ़ी भी वही माँग रहा था।"
+    },
+    {
+     "ur": "یہ خط پانی کے نیچے سے، ایک diver کے ساتھ، باہر آئے۔",
+     "en": "The letters came out under water, carried by a diver.",
+     "hi": "ये ख़त पानी के नीचे से, एक डाइवर के साथ, बाहर आए।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "archive",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "cave",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "night_village",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "options",
+   "title_en": "Three Bad Choices",
+   "sources": [
+    "natgeo",
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "اب راستے تین تھے، اور تینوں برے۔",
+     "en": "There were three choices, and all of them were bad.",
+     "hi": "अब रास्ते तीन थे, और तीनों बुरे।"
+    },
+    {
+     "ur": "پہلا، پہاڑ میں اوپر سے سوراخ کرو۔ سو سے زیادہ جگہ کوشش ہوئی، کام نہیں بنا۔",
+     "en": "One: drill down through the mountain. They tried in more than a hundred places without success.",
+     "hi": "पहला, पहाड़ में ऊपर से सुराख़ करो। सौ से ज़्यादा जगह कोशिश हुई, काम नहीं बना।"
+    },
+    {
+     "ur": "دوسرا، انتظار کرو۔ بارش کا موسم ختم ہوگا، پانی اترے گا۔",
+     "en": "Two: wait. The rains will end and the water will go down.",
+     "hi": "दूसरा, इंतज़ार करो। बारिश का मौसम ख़त्म होगा, पानी उतरेगा।"
+    },
+    {
+     "ur": "لیکن وہ تین چار مہینے ہوتے۔",
+     "en": "But that would take three or four months.",
+     "hi": "लेकिन वो तीन चार महीने होते।"
+    },
+    {
+     "ur": "Stanton نے کہا، انتظار کا مطلب ہے کہ وہ ضرور مریں گے۔",
+     "en": "Stanton said that to wait meant they would certainly die.",
+     "hi": "स्टैंटन ने कहा, इंतज़ार का मतलब है कि वो ज़रूर मरेंगे।"
+    },
+    {
+     "ur": "تیسرا، بچوں کو پانی کے نیچے سے نکالو۔",
+     "en": "Three: bring the boys out under the water.",
+     "hi": "तीसरा, बच्चों को पानी के नीचे से निकालो।"
+    },
+    {
+     "ur": "وہی راستہ جہاں navy کے diver بھی رک گئے تھے۔",
+     "en": "The same way that had beaten even the navy's divers.",
+     "hi": "वही रास्ता जहाँ नेवी के डाइवर भी रुक गए थे।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "mountains",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "cave",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "hourglass",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "saman",
+   "title_en": "Saman",
+   "sources": [
+    "wiki",
+    "cnn"
+   ],
+   "lines": [
+    {
+     "ur": "اور پھر سب کو پتا چلا کہ یہ راستہ کتنا خطرناک ہے۔",
+     "en": "And then everyone learned how dangerous that way was.",
+     "hi": "और फिर सब को पता चला कि ये रास्ता कितना ख़तरनाक है।"
+    },
+    {
+     "ur": "Saman Kunan پہلے navy میں تھا۔ عمر سینتیس سال۔",
+     "en": "Saman Kunan had once been in the navy. He was thirty-seven.",
+     "hi": "समन कुनान पहले नेवी में था। उम्र सैंतीस साल।"
+    },
+    {
+     "ur": "وہ نوکری چھوڑ چکا تھا، لیکن بچوں کے لیے واپس آ گیا۔",
+     "en": "He had left the service, but he came back to help the boys.",
+     "hi": "वो नौकरी छोड़ चुका था, लेकिन बच्चों के लिए वापस आ गया।"
+    },
+    {
+     "ur": "پانچ جولائی کی رات وہ ہوا کے تین tank اندر پہنچانے گیا۔",
+     "en": "On the night of 5 July he went in to deliver three tanks of air.",
+     "hi": "पाँच जुलाई की रात वो हवा के तीन टैंक अंदर पहुँचाने गया।"
+    },
+    {
+     "ur": "واپسی پر وہ پانی کے نیچے بے ہوش ہو گیا۔",
+     "en": "On the way back he lost consciousness under the water.",
+     "hi": "वापसी पर वो पानी के नीचे बेहोश हो गया।"
+    },
+    {
+     "ur": "ساتھی نے بہت کوشش کی، لیکن وہ نہیں بچا۔",
+     "en": "His partner did all he could, but he could not be saved.",
+     "hi": "साथी ने बहुत कोशिश की, लेकिन वो नहीं बचा।"
+    },
+    {
+     "ur": "جو آدمی دوسروں کے لیے ہوا لے کر گیا، اس کی اپنی ہوا ختم ہو گئی۔",
+     "en": "The man who carried air to others had run out of it himself.",
+     "hi": "जो आदमी दूसरों के लिए हवा ले कर गया, उसकी अपनी हवा ख़त्म हो गई।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "cave",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "mountains",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "archive",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "air",
+   "title_en": "The Air Is Running Out",
+   "sources": [
+    "wiki",
+    "natgeo"
+   ],
+   "lines": [
+    {
+     "ur": "اور وقت بھی ختم ہو رہا تھا۔",
+     "en": "And time was running out too.",
+     "hi": "और वक़्त भी ख़त्म हो रहा था।"
+    },
+    {
+     "ur": "ہم جو ہوا لیتے ہیں، اس میں قریب اکیس percent oxygen ہوتی ہے۔",
+     "en": "The air we breathe is about twenty-one percent oxygen.",
+     "hi": "हम जो हवा लेते हैं, उसमें क़रीब इक्कीस परसेंट ऑक्सीजन होती है।"
+    },
+    {
+     "ur": "غار میں وہ پندرہ رہ گئی تھی۔",
+     "en": "In the cave it had dropped to fifteen.",
+     "hi": "ग़ार में वो पंद्रह रह गई थी।"
+    },
+    {
+     "ur": "اگر وہ اور نیچے جاتی، تو لوگ بے ہوش ہونے لگتے۔",
+     "en": "If it fell much lower, people would begin to pass out.",
+     "hi": "अगर वो और नीचे जाती, तो लोग बेहोश होने लगते।"
+    },
+    {
+     "ur": "کچھ بچوں کو سینے کی بیماری بھی ہو رہی تھی۔",
+     "en": "Some of the boys had chest infections as well.",
+     "hi": "कुछ बच्चों को सीने की बीमारी भी हो रही थी।"
+    },
+    {
+     "ur": "اور خبر آئی کہ اتوار سے پھر تیز بارش ہے۔",
+     "en": "And the forecast said heavy rain would return on Sunday.",
+     "hi": "और ख़बर आई कि इतवार से फिर तेज़ बारिश है।"
+    },
+    {
+     "ur": "پانی چڑھتا، تو وہ پتھر بھی ڈوب سکتا تھا۔",
+     "en": "If the water rose, even their ledge might go under.",
+     "hi": "पानी चढ़ता, तो वो पत्थर भी डूब सकता था।"
+    },
+    {
+     "ur": "اب سوچنے کا وقت نہیں رہا تھا۔",
+     "en": "There was no more time to think.",
+     "hi": "अब सोचने का वक़्त नहीं रहा था।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "bars",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {
+      "title": "Oxygen in the air (percent)",
+      "values": [
+       21,
+       15
+      ],
+      "labels": [
+       "Outside",
+       "In the cave"
+      ],
+      "unit": "%"
+     }
+    },
+    {
+     "scene": "cave",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "hourglass",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "problem",
+   "title_en": "Why They Could Not Just Swim",
+   "sources": [
+    "natgeo",
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "آپ کہیں گے، تو بچوں کو diving سکھا دو!",
+     "en": "You might say: then teach the boys to dive!",
+     "hi": "आप कहेंगे, तो बच्चों को डाइविंग सिखा दो!"
+    },
+    {
+     "ur": "سوچیں۔ پانی کالا ہے، ٹھنڈا ہے، اور اوپر چھت ہے۔",
+     "en": "Think about it. The water is black and cold, and there is rock above you.",
+     "hi": "सोचें। पानी काला है, ठंडा है, और ऊपर छत है।"
+    },
+    {
+     "ur": "آپ سر اٹھا کر سانس نہیں لے سکتے۔",
+     "en": "You cannot put your head up and take a breath.",
+     "hi": "आप सर उठा कर साँस नहीं ले सकते।"
+    },
+    {
+     "ur": "اور ایسے ڈھائی گھنٹے۔",
+     "en": "And it goes on like that for two and a half hours.",
+     "hi": "और ऐसे ढाई घंटे।"
+    },
+    {
+     "ur": "ایک بچہ گھبرا کر اپنا mask کھینچ لے، تو وہ بھی مر سکتا ہے، اور بچانے والا بھی۔",
+     "en": "If a child panics and pulls off the mask, he dies, and so may the man who is saving him.",
+     "hi": "एक बच्चा घबरा कर अपना मास्क खींच ले, तो वो भी मर सकता है, और बचाने वाला भी।"
+    },
+    {
+     "ur": "بڑے لوگ بھی وہاں گھبرا گئے تھے۔",
+     "en": "Grown men had already panicked in that water.",
+     "hi": "बड़े लोग भी वहाँ घबरा गए थे।"
+    },
+    {
+     "ur": "Stanton کو ایک ہی حل نظر آیا، اور وہ سننے میں پاگل پن لگتا تھا۔",
+     "en": "Stanton saw only one answer, and it sounded mad.",
+     "hi": "स्टैंटन को एक ही हल नज़र आया, और वो सुनने में पागलपन लगता था।"
+    },
+    {
+     "ur": "بچوں کو سلا دو۔",
+     "en": "Put the boys to sleep.",
+     "hi": "बच्चों को सुला दो।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "cave",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "drain",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "cave",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "harris",
+   "title_en": "The Doctor Who Said No",
+   "sources": [
+    "natgeo",
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "اس کے لیے ایک خاص آدمی چاہیے تھا۔",
+     "en": "For that they needed a very special man.",
+     "hi": "इसके लिए एक ख़ास आदमी चाहिए था।"
+    },
+    {
+     "ur": "ایسا doctor جو بے ہوش کرنا بھی جانتا ہو، اور غار میں تیرنا بھی۔",
+     "en": "A doctor who knew how to put people to sleep, and who could also dive in caves.",
+     "hi": "ऐसा डॉक्टर जो बेहोश करना भी जानता हो, और ग़ार में तैरना भी।"
+    },
+    {
+     "ur": "Australia میں ایک تھا، Richard Harris۔",
+     "en": "In Australia there was one, Richard Harris.",
+     "hi": "ऑस्ट्रेलिया में एक था, रिचर्ड हैरिस।"
+    },
+    {
+     "ur": "اس نے plan سنا اور کہا، یہ کامیاب نہیں ہوگا۔ chance؟ zero۔",
+     "en": "He heard the plan and said it would not work. The chance? Zero.",
+     "hi": "उसने प्लान सुना और कहा, ये कामयाब नहीं होगा। चांस? ज़ीरो।"
+    },
+    {
+     "ur": "سویا ہوا بچہ، پانی کے نیچے، تنگ راستوں میں، گھنٹوں تک؟",
+     "en": "A sleeping child, under water, through narrow passages, for hours?",
+     "hi": "सोया हुआ बच्चा, पानी के नीचे, तंग रास्तों में, घंटों तक?"
+    },
+    {
+     "ur": "لیکن دوسرا کوئی plan تھا ہی نہیں۔",
+     "en": "But there was no other plan.",
+     "hi": "लेकिन दूसरा कोई प्लान था ही नहीं।"
+    },
+    {
+     "ur": "Harris نے ہاں کر دی۔",
+     "en": "Harris said yes.",
+     "hi": "हैरिस ने हाँ कर दी।"
+    },
+    {
+     "ur": "Thailand نے وعدہ کیا کہ کچھ غلط ہوا، تو doctor پر case نہیں ہوگا۔",
+     "en": "Thailand gave him legal protection in case it went wrong.",
+     "hi": "थाईलैंड ने वादा किया कि कुछ ग़लत हुआ, तो डॉक्टर पर केस नहीं होगा।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "archive",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "modern_city",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "cave",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "musk",
+   "title_en": "The Little Submarine",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "اسی بیچ دنیا کے ایک بہت مشہور آدمی نے بھی مدد کا اعلان کیا۔ Elon Musk۔",
+     "en": "Then one of the most famous men in the world offered to help as well: Elon Musk.",
+     "hi": "इसी बीच दुनिया के एक बहुत मशहूर आदमी ने भी मदद का एलान किया। एलन मस्क।"
+    },
+    {
+     "ur": "اس کے engineers نے ایک چھوٹی سی submarine بنائی، بالکل ایک بچے کے size کی۔",
+     "en": "His engineers built a tiny submarine, just big enough for one child.",
+     "hi": "उसके इंजीनियरों ने एक छोटी सी सबमरीन बनाई, बिल्कुल एक बच्चे के साइज़ की।"
+    },
+    {
+     "ur": "سوچ یہ تھی کہ بچہ اندر لیٹ جائے، اور diver اسے باہر لے آئیں۔",
+     "en": "The idea was that a child would lie inside and divers would pull him out.",
+     "hi": "सोच ये थी कि बच्चा अंदर लेट जाए, और डाइवर उसे बाहर ले आएँ।"
+    },
+    {
+     "ur": "سننے میں بہت اچھا لگتا ہے۔",
+     "en": "It sounds wonderful.",
+     "hi": "सुनने में बहुत अच्छा लगता है।"
+    },
+    {
+     "ur": "لیکن غار میں ایسی جگہیں تھیں جہاں سے ایک انسان مشکل سے نکلتا ہے۔",
+     "en": "But the cave had places where even a person can hardly get through.",
+     "hi": "लेकिन ग़ार में ऐसी जगहें थीं जहाँ से एक इंसान मुश्किल से निकलता है।"
+    },
+    {
+     "ur": "rescue کے بڑے افسر نے صاف کہہ دیا، یہ ہمارے کام کی نہیں۔",
+     "en": "The head of the rescue said plainly that it was not practical.",
+     "hi": "रेस्क्यू के बड़े अफ़सर ने साफ़ कह दिया, ये हमारे काम की नहीं।"
+    },
+    {
+     "ur": "وہ submarine کبھی استعمال نہیں ہوئی۔",
+     "en": "It was never used.",
+     "hi": "वो सबमरीन कभी इस्तेमाल नहीं हुई।"
+    },
+    {
+     "ur": "جواب کسی machine کے پاس نہیں تھا۔ جواب انسانوں کے پاس تھا۔",
+     "en": "The answer did not lie in a machine. It lay with people.",
+     "hi": "जवाब किसी मशीन के पास नहीं था। जवाब इंसानों के पास था।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "factory",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "modern_city",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "cave",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "pool",
+   "title_en": "Practice in a Swimming Pool",
+   "sources": [
+    "cnn",
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "جانے سے پہلے ایک practice ہوئی، ایک عام swimming pool میں۔",
+     "en": "First they practised, in an ordinary swimming pool.",
+     "hi": "जाने से पहले एक प्रैक्टिस हुई, एक आम स्विमिंग पूल में।"
+    },
+    {
+     "ur": "پاس کے school کے بچے مدد کے لیے آئے۔",
+     "en": "Children from local schools came to help.",
+     "hi": "पास के स्कूल के बच्चे मदद के लिए आए।"
+    },
+    {
+     "ur": "ان کے منہ پر mask لگایا، belt باندھی، اور پانی میں لے گئے۔",
+     "en": "They wore the masks and harnesses, and were led through the water.",
+     "hi": "उनके मुँह पर मास्क लगाया, बेल्ट बाँधी, और पानी में ले गए।"
+    },
+    {
+     "ur": "چھوٹے چہرے پر mask ٹھیک سے بیٹھتا ہے؟ پانی تو نہیں جاتا؟",
+     "en": "Does the mask fit on a small face? Does any water get in?",
+     "hi": "छोटे चेहरे पर मास्क ठीक से बैठता है? पानी तो नहीं जाता?"
+    },
+    {
+     "ur": "ایک ایک چیز بار بار دیکھی گئی۔",
+     "en": "Everything was checked again and again.",
+     "hi": "एक एक चीज़ बार बार देखी गई।"
+    },
+    {
+     "ur": "کیونکہ غار میں دوسرا موقع نہیں ملنا تھا۔",
+     "en": "Because in the cave there would be no second chance.",
+     "hi": "क्योंकि ग़ार में दूसरा मौक़ा नहीं मिलना था।"
+    },
+    {
+     "ur": "Stanton نے بعد میں کہا، ہمارے پاس plan B تھا ہی نہیں۔",
+     "en": "Stanton said later: there was no plan B.",
+     "hi": "स्टैंटन ने बाद में कहा, हमारे पास प्लान बी था ही नहीं।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "cave",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "timeline",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {
+      "events": [
+       {
+        "when": "23 June",
+        "label": "They go in"
+       },
+       {
+        "when": "2 July",
+        "label": "Found alive"
+       },
+       {
+        "when": "8 July",
+        "label": "First four out"
+       },
+       {
+        "when": "10 July",
+        "label": "All out"
+       }
+      ]
+     }
+    },
+    {
+     "scene": "cave",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "who_first",
+   "title_en": "Who Goes First?",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "اب ایک اور سوال تھا۔ سب سے پہلے کون جائے گا؟",
+     "en": "There was one more question. Who would go first?",
+     "hi": "अब एक और सवाल था। सब से पहले कौन जाएगा?"
+    },
+    {
+     "ur": "سب سے کمزور؟ سب سے طاقتور؟ سب سے چھوٹا؟",
+     "en": "The weakest? The strongest? The youngest?",
+     "hi": "सब से कमज़ोर? सब से ताक़तवर? सब से छोटा?"
+    },
+    {
+     "ur": "coach نے بعد میں بتایا کہ بچوں نے خود فیصلہ کیا۔",
+     "en": "The coach said later that the boys decided it themselves.",
+     "hi": "कोच ने बाद में बताया कि बच्चों ने ख़ुद फ़ैसला किया।"
+    },
+    {
+     "ur": "جس کا گھر سب سے دور ہے، وہ پہلے جائے۔",
+     "en": "Those whose homes were furthest away should go first.",
+     "hi": "जिसका घर सब से दूर है, वो पहले जाए।"
+    },
+    {
+     "ur": "کیوں؟ کیونکہ اس کا گھر کا راستہ سب سے لمبا ہے!",
+     "en": "Because they would have the longest way home!",
+     "hi": "क्यों? क्योंकि उसका घर का रास्ता सब से लंबा है!"
+    },
+    {
+     "ur": "وہ بس گھر کے بارے میں سوچ رہے تھے۔",
+     "en": "They were thinking of home, as children do.",
+     "hi": "वो बस घर के बारे में सोच रहे थे।"
+    },
+    {
+     "ur": "انہیں نہیں پتا تھا کہ باہر پوری دنیا کھڑی ہے۔",
+     "en": "They did not know that the whole world was standing outside.",
+     "hi": "उन्हें नहीं पता था कि बाहर पूरी दुनिया खड़ी है।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "cave",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "night_village",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "hourglass",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "dday",
+   "title_en": "The Eighth of July",
+   "sources": [
+    "wiki",
+    "cnn"
+   ],
+   "lines": [
+    {
+     "ur": "آٹھ جولائی کی صبح۔ تیرہ diver باہر کے ملکوں سے، پانچ Thailand سے۔",
+     "en": "The morning of 8 July. Thirteen foreign divers, and five from Thailand.",
+     "hi": "आठ जुलाई की सुबह। तेरह डाइवर बाहर के मुल्कों से, पाँच थाईलैंड से।"
+    },
+    {
+     "ur": "غار کے باہر سے سب کو ہٹا دیا گیا۔",
+     "en": "The area outside the cave was cleared.",
+     "hi": "ग़ार के बाहर से सब को हटा दिया गया।"
+    },
+    {
+     "ur": "doctor Harris پتھر پر تھا، اور پہلا بچہ اس کے پاس آیا۔",
+     "en": "Doctor Harris was at the ledge, and the first boy came to him.",
+     "hi": "डॉक्टर हैरिस पत्थर पर था, और पहला बच्चा उसके पास आया।"
+    },
+    {
+     "ur": "اسے diving کا suit پہنایا گیا، اور ایسا mask جو پورا چہرہ ڈھانپ لے۔",
+     "en": "He was dressed in a diving suit, with a mask that covered his whole face.",
+     "hi": "उसे डाइविंग का सूट पहनाया गया, और ऐसा मास्क जो पूरा चेहरा ढाँप ले।"
+    },
+    {
+     "ur": "اسے دوائی دی گئی۔ تھوڑی دیر میں وہ گہری نیند میں تھا۔",
+     "en": "He was given the medicine. Soon he was fast asleep.",
+     "hi": "उसे दवाई दी गई। थोड़ी देर में वो गहरी नींद में था।"
+    },
+    {
+     "ur": "منہ پر mask لگایا، اور دیکھا کہ سانس چل رہی ہے۔",
+     "en": "They put the mask on him and checked that he was breathing.",
+     "hi": "मुँह पर मास्क लगाया, और देखा कि साँस चल रही है।"
+    },
+    {
+     "ur": "پھر ایک diver نے اسے پکڑا، اور دونوں کالے پانی میں غائب ہو گئے۔",
+     "en": "Then a diver took hold of him, and both disappeared into the black water.",
+     "hi": "फिर एक डाइवर ने उसे पकड़ा, और दोनों काले पानी में ग़ायब हो गए।"
+    },
+    {
+     "ur": "کوئی نہیں کہہ سکتا تھا کہ وہ زندہ باہر آئے گا یا نہیں۔",
+     "en": "Nobody could say whether he would come out alive.",
+     "hi": "कोई नहीं कह सकता था कि वो ज़िंदा बाहर आएगा या नहीं।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "mountains",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "cave",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "drain",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "underwater",
+   "title_en": "One Hand on the Child",
+   "sources": [
+    "wiki",
+    "cnn",
+    "natgeo"
+   ],
+   "lines": [
+    {
+     "ur": "پہلا kilometre سب سے برا تھا۔",
+     "en": "The first kilometre was the worst.",
+     "hi": "पहला किलोमीटर सब से बुरा था।"
+    },
+    {
+     "ur": "تنگ راستہ، پورا پانی سے بھرا ہوا، اور آنکھوں کے سامنے صرف بھورا رنگ۔",
+     "en": "A narrow channel, full of water, and nothing to see but brown.",
+     "hi": "तंग रास्ता, पूरा पानी से भरा हुआ, और आँखों के सामने सिर्फ़ भूरा रंग।"
+    },
+    {
+     "ur": "سب سے تنگ جگہ صرف اڑتیس centimetre اونچی اور بہتر centimetre چوڑی تھی!",
+     "en": "The tightest gap was only 38 centimetres by 72!",
+     "hi": "सब से तंग जगह सिर्फ़ अड़तीस सेंटीमीटर ऊँची और बहत्तर सेंटीमीटर चौड़ी थी!"
+    },
+    {
+     "ur": "diver ایک ہاتھ سے رسی پکڑتا، دوسرے سے بچے کو۔",
+     "en": "The diver held the line with one hand and the boy with the other.",
+     "hi": "डाइवर एक हाथ से रस्सी पकड़ता, दूसरे से बच्चे को।"
+    },
+    {
+     "ur": "وہ بچے کے بلبلوں پر دھیان رکھتا۔ بلبلے یعنی سانس چل رہی ہے۔",
+     "en": "He listened for the boy's bubbles. Bubbles meant that he was breathing.",
+     "hi": "वो बच्चे के बुलबुलों पर ध्यान रखता। बुलबुले यानी साँस चल रही है।"
+    },
+    {
+     "ur": "راستے میں خشک جگہ آتی، تو دوسرے لوگ بچے کو اٹھا کر آگے لے جاتے۔",
+     "en": "Where the cave was dry, other people carried the boy forward.",
+     "hi": "रास्ते में सूखी जगह आती, तो दूसरे लोग बच्चे को उठा कर आगे ले जाते।"
+    },
+    {
+     "ur": "کہیں stretcher پر، کہیں رسیوں کے سہارے پتھروں کے اوپر سے۔",
+     "en": "In some places on a stretcher, in others along ropes above the rocks.",
+     "hi": "कहीं स्ट्रेचर पर, कहीं रस्सियों के सहारे पत्थरों के ऊपर से।"
+    },
+    {
+     "ur": "پتھر سے سر نہ ٹکرائے، mask نہ ہلے، نیند نہ ٹوٹے۔",
+     "en": "His head must not hit the rock. The mask must not move. He must not wake.",
+     "hi": "पत्थर से सर न टकराए, मास्क न हिले, नींद न टूटे।"
+    },
+    {
+     "ur": "پورا سفر، آنا اور جانا، کوئی گیارہ گھنٹے کا تھا۔",
+     "en": "The whole journey, in and out, took about eleven hours.",
+     "hi": "पूरा सफ़र, आना और जाना, कोई ग्यारह घंटे का था।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "cave",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "drain",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "cave",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "first_out",
+   "title_en": "Twenty to Six",
+   "sources": [
+    "wiki",
+    "cnn"
+   ],
+   "lines": [
+    {
+     "ur": "شام پانچ بج کر چالیس minute۔",
+     "en": "Twenty to six in the evening.",
+     "hi": "शाम पाँच बज कर चालीस मिनट।"
+    },
+    {
+     "ur": "پہلا بچہ باہر تھا۔ اور وہ سانس لے رہا تھا!",
+     "en": "The first boy was out. And he was breathing!",
+     "hi": "पहला बच्चा बाहर था। और वो साँस ले रहा था!"
+    },
+    {
+     "ur": "قریب پینتالیس minute بعد دوسرا۔ پھر تیسرا، پھر چوتھا۔",
+     "en": "About forty-five minutes later came the second. Then the third, then the fourth.",
+     "hi": "क़रीब पैंतालीस मिनट बाद दूसरा। फिर तीसरा, फिर चौथा।"
+    },
+    {
+     "ur": "جس plan کا chance zero تھا، وہ چار بار کامیاب ہو چکا تھا۔",
+     "en": "The plan with zero chance had now worked four times.",
+     "hi": "जिस प्लान का चांस ज़ीरो था, वो चार बार कामयाब हो चुका था।"
+    },
+    {
+     "ur": "بچوں کو سیدھا hospital لے جایا گیا۔",
+     "en": "The boys were taken straight to hospital.",
+     "hi": "बच्चों को सीधा हॉस्पिटल ले जाया गया।"
+    },
+    {
+     "ur": "ان کی آنکھوں پر کالے چشمے تھے، کیونکہ وہ دو ہفتے سے دن کی روشنی بھول چکی تھیں۔",
+     "en": "They wore dark glasses, because for two weeks their eyes had seen no daylight.",
+     "hi": "उनकी आँखों पर काले चश्मे थे, क्योंकि वो दो हफ़्ते से दिन की रोशनी भूल चुकी थीं।"
+    },
+    {
+     "ur": "اگلے دن چار اور۔",
+     "en": "The next day, four more.",
+     "hi": "अगले दिन चार और।"
+    },
+    {
+     "ur": "اب آٹھ باہر تھے، پانچ اندر، اور بارش پھر آنے والی تھی۔",
+     "en": "Now eight were out, five were still in, and the rains were coming back.",
+     "hi": "अब आठ बाहर थे, पाँच अंदर, और बारिश फिर आने वाली थी।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "mountains",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "night_village",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "cave",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "last_day",
+   "title_en": "The Last Five",
+   "sources": [
+    "wiki",
+    "cnn"
+   ],
+   "lines": [
+    {
+     "ur": "دس جولائی۔ آخری دن۔",
+     "en": "10 July. The last day.",
+     "hi": "दस जुलाई। आख़िरी दिन।"
+    },
+    {
+     "ur": "اس بار چار نہیں، پانچ کو لانا تھا۔ چار بچے، اور coach۔",
+     "en": "This time they had to bring five, not four. Four boys and the coach.",
+     "hi": "इस बार चार नहीं, पाँच को लाना था। चार बच्चे, और कोच।"
+    },
+    {
+     "ur": "ایک ایک کر کے سب نکلتے گئے۔",
+     "en": "One by one they came out.",
+     "hi": "एक एक कर के सब निकलते गए।"
+    },
+    {
+     "ur": "نواں، دسواں، گیارہواں، بارہواں۔",
+     "en": "The ninth, the tenth, the eleventh, the twelfth.",
+     "hi": "नौवाँ, दसवाँ, ग्यारहवाँ, बारहवाँ।"
+    },
+    {
+     "ur": "پھر تیرہواں۔ دو ہفتے سے زیادہ کے بعد سب بچے باہر تھے!",
+     "en": "Then the thirteenth. After more than two weeks the boys were all out!",
+     "hi": "फिर तेरहवाँ। दो हफ़्ते से ज़्यादा के बाद सब बच्चे बाहर थे!"
+    },
+    {
+     "ur": "تیرہ اندر گئے تھے، اور تیرہ باہر آ گئے۔",
+     "en": "Thirteen had gone in, and thirteen had come out.",
+     "hi": "तेरह अंदर गए थे, और तेरह बाहर आ गए।"
+    },
+    {
+     "ur": "لیکن اندر ابھی بھی لوگ تھے۔",
+     "en": "But there were still people inside.",
+     "hi": "लेकिन अंदर अभी भी लोग थे।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "cave",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "timeline",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {
+      "events": [
+       {
+        "when": "23 June",
+        "label": "They go in"
+       },
+       {
+        "when": "2 July",
+        "label": "Found alive"
+       },
+       {
+        "when": "8 July",
+        "label": "First four out"
+       },
+       {
+        "when": "10 July",
+        "label": "All out"
+       }
+      ]
+     }
+    },
+    {
+     "scene": "mountains",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "pumpfails",
+   "title_en": "The Pump Stops",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "وہ چار جو بچوں کے ساتھ رہے تھے، سب سے آخر میں نکل رہے تھے۔",
+     "en": "The four men who had stayed with the boys were the last to leave.",
+     "hi": "वो चार जो बच्चों के साथ रहे थे, सब से आख़िर में निकल रहे थे।"
+    },
+    {
+     "ur": "اور ٹھیک اسی وقت بڑا pump بند ہو گیا۔",
+     "en": "And at that very moment the main pump stopped.",
+     "hi": "और ठीक उसी वक़्त बड़ा पंप बंद हो गया।"
+    },
+    {
+     "ur": "پانی چڑھنے لگا، ہر دس minute میں آدھا metre!",
+     "en": "The water began to rise, half a metre every ten minutes!",
+     "hi": "पानी चढ़ने लगा, हर दस मिनट में आधा मीटर!"
+    },
+    {
+     "ur": "سو کے قریب لوگ ابھی اندر تھے، دروازے سے ڈیڑھ kilometre دور۔",
+     "en": "Up to a hundred people were still inside, a kilometre and a half from the entrance.",
+     "hi": "सौ के क़रीब लोग अभी अंदर थे, दरवाज़े से डेढ़ किलोमीटर दूर।"
+    },
+    {
+     "ur": "سب نے سامان وہیں چھوڑا اور بھاگے۔",
+     "en": "They dropped their equipment and ran.",
+     "hi": "सब ने सामान वहीं छोड़ा और भागे।"
+    },
+    {
+     "ur": "آخری diver اس وقت پہنچا جب باقی لوگ نکلنے ہی والے تھے۔",
+     "en": "The last diver came through just as the others were getting ready to leave.",
+     "hi": "आख़िरी डाइवर उस वक़्त पहुँचा जब बाक़ी लोग निकलने ही वाले थे।"
+    },
+    {
+     "ur": "سب بچ گئے۔",
+     "en": "Everyone got out.",
+     "hi": "सब बच गए।"
+    },
+    {
+     "ur": "اگر یہی pump ایک دن پہلے بند ہوتا، تو کہانی کچھ اور ہوتی۔",
+     "en": "If that pump had failed a day earlier, this would be a different story.",
+     "hi": "अगर यही पंप एक दिन पहले बंद होता, तो कहानी कुछ और होती।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "drain",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "cave",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "cave",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "hospital",
+   "title_en": "Soft Rice",
+   "sources": [
+    "wiki",
+    "cnn"
+   ],
+   "lines": [
+    {
+     "ur": "hospital میں بچے پہلے الگ رکھے گئے، تاکہ کوئی بیماری نہ لگے۔",
+     "en": "In hospital the boys were kept apart at first, in case of infection.",
+     "hi": "हॉस्पिटल में बच्चे पहले अलग रखे गए, ताकि कोई बीमारी न लगे।"
+    },
+    {
+     "ur": "ماں باپ کو انہیں گلے لگانے کے لیے انتظار کرنا پڑا۔",
+     "en": "Their parents had to wait before they could hold them.",
+     "hi": "माँ बाप को उन्हें गले लगाने के लिए इंतज़ार करना पड़ा।"
+    },
+    {
+     "ur": "ہر بچے کا وزن تقریباً دو kilo کم ہوا تھا۔",
+     "en": "Each had lost about two kilos.",
+     "hi": "हर बच्चे का वज़न तक़रीबन दो किलो कम हुआ था।"
+    },
+    {
+     "ur": "پہلا کھانا؟ چاول کا نرم دلیہ۔",
+     "en": "Their first food? Soft rice porridge.",
+     "hi": "पहला खाना? चावल का नर्म दलिया।"
+    },
+    {
+     "ur": "پھر انہیں Saman کے بارے میں پتا چلا۔",
+     "en": "And there was one hard thing they had to learn: about Saman.",
+     "hi": "फिर उन्हें समन के बारे में पता चला।"
+    },
+    {
+     "ur": "جسے وہ کبھی ملے بھی نہیں تھے، وہ ان کے لیے جان دے چکا تھا۔",
+     "en": "A man they had never met had given his life for them.",
+     "hi": "जिसे वो कभी मिले भी नहीं थे, वो उनके लिए जान दे चुका था।"
+    },
+    {
+     "ur": "آج غار کے پاس اس کا مجسمہ کھڑا ہے، اور اس کے ساتھ تیرہ جنگلی سور۔",
+     "en": "Today his statue stands by the cave, with thirteen wild boars around him.",
+     "hi": "आज ग़ार के पास उसका मुजस्समा खड़ा है, और उसके साथ तेरह जंगली सुअर।"
+    },
+    {
+     "ur": "تیرہ، کیونکہ وہ تیرہ تھے۔",
+     "en": "Thirteen, because there were thirteen of them.",
+     "hi": "तेरह, क्योंकि वो तेरह थे।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "night_village",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "archive",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "modern_city",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "nocountry",
+   "title_en": "Boys Without a Country",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "ایک بات اور کھلی، جو کم لوگوں کو پتا تھی۔",
+     "en": "Something else came to light that few people had known.",
+     "hi": "एक बात और खुली, जो कम लोगों को पता थी।"
+    },
+    {
+     "ur": "تین بچے اور coach کسی ملک کے شہری تھے ہی نہیں!",
+     "en": "Three of the boys and the coach were citizens of no country at all!",
+     "hi": "तीन बच्चे और कोच किसी मुल्क के शहरी थे ही नहीं!"
+    },
+    {
+     "ur": "وہ سرحد کے پہاڑی قبیلوں سے تھے۔ نہ passport، نہ کاغذ۔",
+     "en": "They came from hill tribes near the border. No passports, no papers.",
+     "hi": "वो सरहद के पहाड़ी क़बीलों से थे। न पासपोर्ट, न काग़ज़।"
+    },
+    {
+     "ur": "پوری دنیا ان کے لیے دعا کر رہی تھی، اور کاغذوں میں وہ کہیں کے نہیں تھے۔",
+     "en": "The whole world was praying for them, and on paper they belonged nowhere.",
+     "hi": "पूरी दुनिया उनके लिए दुआ कर रही थी, और काग़ज़ों में वो कहीं के नहीं थे।"
+    },
+    {
+     "ur": "چھبیس ستمبر کو انہیں Thailand کی شہریت مل گئی۔",
+     "en": "On 26 September they were made citizens of Thailand.",
+     "hi": "छब्बीस सितंबर को उन्हें थाईलैंड की शहरियत मिल गई।"
+    },
+    {
+     "ur": "غار میں وہ football کی team تھے۔ باہر آ کر وہ ایک ملک کے ہو گئے۔",
+     "en": "They went into the cave as a football team. They came out and were given a country.",
+     "hi": "ग़ार में वो फ़ुटबॉल की टीम थे। बाहर आ कर वो एक मुल्क के हो गए।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "map3d",
+     "cam": 0,
+     "weight": 1.4,
+     "params": {
+      "center": [
+       100,
+       17
+      ],
+      "span": 24,
+      "highlight": [
+       "Thailand"
+      ],
+      "markers": [
+       {
+        "label": "Tham Luang cave",
+        "lat": 20.38,
+        "lon": 99.87,
+        "main": true
+       },
+       {
+        "label": "Bangkok",
+        "lat": 13.75,
+        "lon": 100.5
+       }
+      ]
+     }
+    },
+    {
+     "scene": "archive",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "night_village",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "after",
+   "title_en": "What Came After",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "اکتوبر میں بچے England گئے، Manchester United کا match دیکھنے۔",
+     "en": "In October the boys went to England to see Manchester United play.",
+     "hi": "अक्तूबर में बच्चे इंग्लैंड गए, मैनचेस्टर यूनाइटेड का मैच देखने।"
+    },
+    {
+     "ur": "بچانے والوں کو medal ملے، اور ان پر film بھی بنی۔",
+     "en": "The rescuers were given medals, and films were made about them.",
+     "hi": "बचाने वालों को मेडल मिले, और उन पर फ़िल्म भी बनी।"
+    },
+    {
+     "ur": "لیکن ہر کہانی کا ہر حصہ خوشی کا نہیں ہوتا۔",
+     "en": "But not every part of a story is happy.",
+     "hi": "लेकिन हर कहानी का हर हिस्सा ख़ुशी का नहीं होता।"
+    },
+    {
+     "ur": "Navy SEAL کا ایک اور diver اسی غار میں لگی بیماری سے اگلے سال مر گیا۔",
+     "en": "Another of the Navy SEALs died the next year of an infection he had caught in the cave.",
+     "hi": "नेवी सील का एक और डाइवर उसी ग़ार में लगी बीमारी से अगले साल मर गया।"
+    },
+    {
+     "ur": "اور team کا کپتان Duangphet، دو ہزار تئیس میں، صرف سترہ سال کی عمر میں دنیا سے چلا گیا۔",
+     "en": "And Duangphet, the captain of the team, died in 2023 at only seventeen.",
+     "hi": "और टीम का कप्तान दुआंगपेट, दो हज़ार तेईस में, सिर्फ़ सत्रह साल की उम्र में दुनिया से चला गया।"
+    },
+    {
+     "ur": "جنہوں نے اسے کبھی دیکھا بھی نہیں تھا، وہ بھی رو پڑے۔",
+     "en": "People who had never met him grieved for him.",
+     "hi": "जिन्होंने उसे कभी देखा भी नहीं था, वो भी रो पड़े।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "modern_city",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "cave",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "archive",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "end",
+   "title_en": "What Saved Them",
+   "sources": [
+    "wiki",
+    "natgeo",
+    "cnn"
+   ],
+   "lines": [
+    {
+     "ur": "انہیں کس نے بچایا؟",
+     "en": "What saved them?",
+     "hi": "उन्हें किसने बचाया?"
+    },
+    {
+     "ur": "ایک retired fireman نے، ایک doctor نے جسے یقین نہیں تھا، اور ایک coach نے جو گھبرایا نہیں۔",
+     "en": "A retired fireman, a doctor who did not believe it could work, and a coach who stayed calm.",
+     "hi": "एक रिटायर्ड फ़ायरमैन ने, एक डॉक्टर ने जिसे यक़ीन नहीं था, और एक कोच ने जो घबराया नहीं।"
+    },
+    {
+     "ur": "pump چلانے والوں نے، مدد کو آنے والوں نے، اور ان کسانوں نے جن کے کھیت ڈوب گئے۔",
+     "en": "The people at the pumps, the volunteers, and the farmers whose fields were flooded.",
+     "hi": "पंप चलाने वालों ने, मदद को आने वालों ने, और उन किसानों ने जिनके खेत डूब गए।"
+    },
+    {
+     "ur": "اور Saman نے۔",
+     "en": "And Saman.",
+     "hi": "और समन ने।"
+    },
+    {
+     "ur": "الگ زبان، الگ ملک۔ کسی نے نہیں پوچھا کہ یہ کس کے بچے ہیں۔",
+     "en": "Different languages, different countries. Nobody asked whose children they were.",
+     "hi": "अलग ज़बान, अलग मुल्क। किसी ने नहीं पूछा कि ये किसके बच्चे हैं।"
+    },
+    {
+     "ur": "کبھی کبھی دنیا ایسی بھی ہوتی ہے۔",
+     "en": "Sometimes the world can be like that too.",
+     "hi": "कभी कभी दुनिया ऐसी भी होती है।"
+    },
+    {
+     "ur": "آپ وہاں ہوتے، تو کیا بچوں کو سلانے والے plan پر ہاں کہتے؟",
+     "en": "If you had been there, would you have said yes to putting the boys to sleep?",
+     "hi": "आप वहाँ होते, तो क्या बच्चों को सुलाने वाले प्लान पर हाँ कहते?"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "mountains",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "cave",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "night_village",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  }
+ ],
+ "shorts": [
+  {
+   "slug": "sleeping",
+   "title_en": "They Were Asleep the Whole Way",
+   "sources": [
+    "natgeo",
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "ان بچوں کو پانی کے نیچے سے نکالا گیا، اور وہ سو رہے تھے!",
+     "en": "These boys were brought out under water, and they were asleep!",
+     "hi": "इन बच्चों को पानी के नीचे से निकाला गया, और वो सो रहे थे!"
+    },
+    {
+     "ur": "Thailand کا غار، سال دو ہزار اٹھارہ۔ بارہ لڑکے اور ایک coach اندر پھنسے تھے۔",
+     "en": "A cave in Thailand, 2018. Twelve boys and a coach were trapped inside.",
+     "hi": "थाईलैंड का ग़ार, साल दो हज़ार अठारह। बारह लड़के और एक कोच अंदर फँसे थे।"
+    },
+    {
+     "ur": "راستہ پانی سے بھرا تھا، تنگ اور بالکل کالا۔",
+     "en": "The way out was full of water, narrow and completely dark.",
+     "hi": "रास्ता पानी से भरा था, तंग और बिल्कुल काला।"
+    },
+    {
+     "ur": "ایک بچہ بھی گھبرا جاتا، تو دو لوگ مر سکتے تھے۔",
+     "en": "If one child had panicked, two people might have died.",
+     "hi": "एक बच्चा भी घबरा जाता, तो दो लोग मर सकते थे।"
+    },
+    {
+     "ur": "تو doctor Harris نے انہیں دوائی سے سلا دیا۔",
+     "en": "So Doctor Harris put them to sleep with medicine.",
+     "hi": "तो डॉक्टर हैरिस ने उन्हें दवाई से सुला दिया।"
+    },
+    {
+     "ur": "شروع میں اسے خود لگتا تھا کہ یہ کامیاب نہیں ہوگا۔",
+     "en": "At first he himself gave it no chance.",
+     "hi": "शुरू में उसे ख़ुद लगता था कि ये कामयाब नहीं होगा।"
+    },
+    {
+     "ur": "diver ایک ایک بچے کو پکڑ کر گھنٹوں تیرتے رہے۔",
+     "en": "Divers held the boys, one by one, and swam with them for hours.",
+     "hi": "डाइवर एक एक बच्चे को पकड़ कर घंटों तैरते रहे।"
+    },
+    {
+     "ur": "تین دن میں تیرہ کے تیرہ باہر تھے، زندہ!",
+     "en": "Within three days all thirteen were out, and alive!",
+     "hi": "तीन दिन में तेरह के तेरह बाहर थे, ज़िंदा!"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "cave",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "drain",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "cave",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "mountains",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "slug": "pump",
+   "title_en": "The Pump Stopped Just in Time",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "آخری بچہ نکلا، اور تھوڑی دیر بعد pump بند ہو گیا!",
+     "en": "The last boy came out, and soon afterwards the pump stopped!",
+     "hi": "आख़िरी बच्चा निकला, और थोड़ी देर बाद पंप बंद हो गया!"
+    },
+    {
+     "ur": "دس جولائی دو ہزار اٹھارہ، Thailand کا Tham Luang غار۔",
+     "en": "10 July 2018, Tham Luang cave in Thailand.",
+     "hi": "दस जुलाई दो हज़ार अठारह, थाईलैंड का थाम लुआंग ग़ार।"
+    },
+    {
+     "ur": "سو کے قریب لوگ ابھی اندر تھے، دروازے سے ڈیڑھ kilometre دور۔",
+     "en": "Up to a hundred people were still inside, a kilometre and a half from the entrance.",
+     "hi": "सौ के क़रीब लोग अभी अंदर थे, दरवाज़े से डेढ़ किलोमीटर दूर।"
+    },
+    {
+     "ur": "پانی چڑھنے لگا، ہر دس minute میں آدھا metre۔",
+     "en": "The water rose half a metre every ten minutes.",
+     "hi": "पानी चढ़ने लगा, हर दस मिनट में आधा मीटर।"
+    },
+    {
+     "ur": "سب نے سامان وہیں چھوڑا اور بھاگے۔",
+     "en": "They dropped everything and ran.",
+     "hi": "सब ने सामान वहीं छोड़ा और भागे।"
+    },
+    {
+     "ur": "پیچھے صرف اندھیرا تھا، اور پانی کا شور۔",
+     "en": "Behind them there was only darkness, and the water.",
+     "hi": "पीछे सिर्फ़ अँधेरा था, और पानी का शोर।"
+    },
+    {
+     "ur": "آخری diver اس وقت پہنچا جب باقی نکلنے ہی والے تھے۔",
+     "en": "The last diver arrived just as the others were about to leave.",
+     "hi": "आख़िरी डाइवर उस वक़्त पहुँचा जब बाक़ी निकलने ही वाले थे।"
+    },
+    {
+     "ur": "سب بچ گئے۔ یہی pump ایک دن پہلے بند ہوتا تو؟",
+     "en": "Everyone got out. What if that pump had failed a day earlier?",
+     "hi": "सब बच गए। यही पंप एक दिन पहले बंद होता तो?"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "drain",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "cave",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "mountains",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "cave",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  }
+ ]
+}

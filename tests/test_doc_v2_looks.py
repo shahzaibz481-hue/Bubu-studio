@@ -71,9 +71,17 @@ class LooksTest(unittest.TestCase):
     def test_a_film_is_mostly_modelled_3d_with_photographs_as_evidence(self):
         for name in PACKS:
             with self.subTest(name=name):
-                film, seen = self.dress(name)
+                film, seen = self.dress(name, n=60 if PACKS[name].get("long") else 24)      # a long film looks for 66 pictures
                 for sec in film["chapters"] + film["shorts"]: self.assertGreaterEqual(places.share(sec["shots"]), .55, sec["title_en"]); self.assertEqual(len(sec["shots"]), 5)
                 self.assertTrue(seen["pictures"]); self.assertTrue(places.modelled(film["chapters"][0]["shots"][0])); self.assertFalse([b for b in packs.validate(film) if "scene" in b])
+
+    def test_nothing_of_today_in_a_story_of_long_ago(self):
+        for name in ("titanic-the-last-night", "the-day-the-dinosaurs-died", "the-man-who-stole-tea"):
+            film, _ = self.dress(name, n=60)
+            for sec in film["chapters"] + film["shorts"]:
+                if places.count(places.NOWADAYS, " ".join(x["en"] for x in sec["lines"])): continue
+                self.assertFalse({s["scene"] for s in sec["shots"] if places.name_of(s) in places.OF_TODAY}, (name, sec["title_en"]))
+        self.assertNotIn("ice_camp", {s["scene"] for c in self.dress("titanic-the-last-night")[0]["chapters"] for s in c["shots"]}); self.assertFalse(places.long_ago("In 1955 a plane flew. In 1962 it was shown. In 1911 nobody flew.")); self.assertTrue(places.long_ago("It sank in 1912 and was found in 1985. Work began in 1909."))
 
     def test_places_follow_what_is_told(self):
         names = lambda film: {s["scene"] for c in film["chapters"] + film["shorts"] for s in c["shots"]}

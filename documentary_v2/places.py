@@ -4,6 +4,7 @@ A film consists mostly of modelled, moving 3D shots (`SHARE`); photographs of th
 """
 from __future__ import annotations
 
+import functools
 import re
 from typing import Any
 
@@ -16,7 +17,7 @@ OLD = r"\bindus\b|mohenjo|harapp|mesopotam|sumer|babylon|pharaoh|bronze age|b\.?
 # name: (words that call it, cameras, may change its sky, the film must also speak of, the film must not speak of)
 PLACES: dict[str, tuple[str, int, bool, str, str]] = {
     "ice_ship": (r"pack ice|\b(sea|ships?) froze\b|(stuck|trapped|frozen|held|caught)[^.]{0,30}\bice\b|\bice\b[^.]{0,30}(ship|hull|crush)|crushed|squeez\w+|gripp?(ed|ing)|abandon ship|stayed aboard", 3, True, r"\bships?\b|vessel", ""),
-    "ice_camp": (r"\bcamps?\b|snow ?mobile|out of the ice|\btents?\b|sledges?|ice floe|\bsled|explorers?|blizzard|\bcold\b|minus|freez|on (that|the) ice|floating ice|\bslept\b|marched", 3, True, r"antarc|arctic|polar|\bice\b", ""),
+    "ice_camp": (r"\bcamps?\b|snow ?mobile|out of the ice|\btents?\b|sledges?|ice floe|\bsled|explorers?|blizzard|\bcold\b|minus|freez|on (that|the) ice|floating ice|\bslept\b|marched", 3, True, r"antarc|arctic|polar", ""),
     "lifeboat": (r"lifeboats?|rowed|rowing|open boat|small boats?|\boars?\b|survivors?", 3, True, r"\bsea\b|ocean|\bships?\b", r"in space|apollo"),
     "ship_deck": (r"\bdeck\b|\bcrew\b|captain|\bcabin\b|on board|abandoned|nobody on|sailors?|below decks?", 3, True, r"\bships?\b|sailing", r"spacecraft|submarine|in space|apollo"),
     "under_ice": (r"\bdrill|under (the|this|that) ice|beneath (the|this|that) ice|ice core|borehole|kilomet\w+ of ice|metres of ice", 3, False, r"\bdrill|ice core|borehole", ""),
@@ -26,12 +27,12 @@ PLACES: dict[str, tuple[str, int, bool, str, str]] = {
     "cave_jungle": (r"jungle|\btrees?\b|forest|clouds?\b|sunlight|\bsun\b|\broof\b", 3, False, r"\bcaves?\b.{0,3000}(jungle|forest|trees)|(jungle|forest|trees).{0,3000}\bcaves?\b", r"\bspace|temple"),
     "tulip_field": (r"tulips?|\bbulbs?\b|flowers?|windmills?|\bfields?\b", 3, True, r"tulip|dutch|holland|netherlands|windmill", ""),
     "canal_town": (r"amsterdam|dutch|holland|haarlem|merchants?|\bcanals?\b|\bhouses?\b|\btown\b|\bstreets?\b|\bcity\b", 3, True, r"amsterdam|dutch|holland|haarlem|netherlands|venice|bruges", OLD),
-    "auction_room": (r"auctions?|traders?|taverns?|\bbuyers?\b|bidd|\bsold\b|\bsell(s|er|ers)?\b|raises? a hand|\blowers\b|price is cut|bargain|\bdeals?\b|contracts?", 3, False, r"1[5-8]\d\d", r"\b(19[3-9]|20)\d\d\b|" + OLD),
+    "auction_room": (r"auctions?|traders?|taverns?|\bbuyers?\b|bidd|\bsold\b|\bsell(s|er|ers)?\b|raises? a hand|\blowers\b|price is cut|bargain|\bdeals?\b|contracts?", 3, False, r"1[5-8]\d\d", r"\b(19[3-9]\d|20\d\d)\b|" + OLD),
     "coins": (r"guilders?|profits?|\bprices?\b|fortune|dollars|gold coins|bankrupt|\bdebts?\b|\bmoney\b|\brich\b|wealth|\bpaid\b|\bworth\b|shares?\b", 3, False, "", r"black hole|galax|" + OLD),
     "diving_ball": (r"steel ball|bathyscaphe|submersible|\bdiv(ed?|es|ing)\b|kilomet\w+ (down|under)|\bdeeper\b|the bottom\b|pressure|\bdescen", 3, False, r"\bsea\b.{0,200}(deep|bottom)|deep sea|ocean floor|deepest", r"antarctic lake|\bspace"),
     "moon_ship": (r"\bmoon\b|main ship|small ship|astronauts?|oxygen|in space|\bcrew\b|landing", 3, False, r"\bmoon\b.{0,4000}(apollo|astronaut|landing)|(apollo|astronaut|landing).{0,4000}\bmoon\b", ""),
     "mission_control": (r"mission control|houston|engineers?|\bradio\b|\bnasa\b|\bcommands?\b|\bsignals?\b|on earth", 3, False, r"\bspace|nasa|apollo|voyager", ""),
-    "rocket": (r"rockets?|\blaunch(ed|es)?\b|lift-?off|blasted off", 3, True, r"rocket|nasa|space", ""),
+    "rocket": (r"rockets?|\blaunch(ed|es)?\b|lift-?off|blasted off", 3, True, r"nasa|\bspace|missile", ""),
     "spacecraft": (r"spacecraft|space probe|\bprobes?\b|voyager|satellites?|orbiter|space telescope", 3, False, r"\bspace|nasa|planet|satellite", ""),
     "train": (r"\btrains?\b|railways?|railroad|locomotives?|\bstation\b", 3, True, r"railway|railroad|locomotive|\btrains?\b", ""),
     "airplane": (r"air(craft|liners?|planes?)|\bplanes?\b|\bpilots?\b|\bflights?\b|\bflew\b|cockpit", 3, True, r"air(craft|liner|plane)|\bflight\b|\bpilot", r"spacecraft"),
@@ -57,10 +58,11 @@ PLACES: dict[str, tuple[str, int, bool, str, str]] = {
     "signs": (r"\bsigns?\b|\bseals?\b|\bscript\b|\bwriting\b|written|\bto read\b|undeciphered", 3, False, r"\bindus\b|mohenjo|harapp", ""),
     "drain": (r"\bdrains?\b|\bslabs?\b|covered|\bslope\b|waste water|\bbeneath\b", 3, True, r"\bindus\b|mohenjo|harapp", ""),
     "great_bath": (r"\bbath(s|e|ed|ing)?\b|\bpool\b|\bstairs\b|\bsteps\b|\btanks?\b|bitumen", 3, True, r"great bath", ""),
-    "radio_dishes": (r"\bradar\b|radio telescope|antennas?|telescopes?|\bsignals?\b|\bradio\b", 3, True, r"\bradar\b|telescope|\bradio\b", ""),
+    "radio_dishes": (r"\bradar\b|radio telescope|antennas?|telescopes?|\bsignals?\b|\bradio\b", 3, True, r"\bradar\b|telescope|radio (waves?|signals?) from", ""),
 }
 COMMON = {"ocean_ship", "mountains:polar", "mountains", "modern_city", "ancient_city"}      # shown often: a more exact place goes first
 OLD_LOOK = {"black_hole", "infall", "star_orbits", "spacetime", "merger", "radio_dishes", "globe", "planet", "ocean_ship", "mountains", "modern_city", "factory", "archive", "excavation", "desert_pyramid", "ancient_city", "drain", "great_bath"}      # places the owner had already seen: only these until data/doc_v2/new_look.json says "approved"
+OF_TODAY = {"modern_city", "mission_control", "rocket", "radio_dishes", "spacecraft"}      # never in a chapter of a story that happened long before them
 FILLER = {"hourglass", "archive", "coins", "modern_city", "laboratory"}      # fit many stories, so they only fill up
 
 
@@ -76,16 +78,29 @@ def cameras(name: str) -> int: return PLACES[name][1] if name in PLACES else 5 i
 def has_sky(name: str) -> bool: return PLACES[name][2] if name in PLACES else name in {"drain", "great_bath"}
 
 
+@functools.lru_cache(maxsize=4096)
+def count(words: str, text: str) -> int: return len(re.findall(words, text, re.I))      # remembered: a long film asks the same of the same text a hundred times
+
+
+NOWADAYS = r"\b(19[3-9]\d|20\d\d)\b|scientists?|telescopes?"
+
+
+def long_ago(film: str) -> bool:
+    """The story itself lies before about 1930, though its end may tell of our time."""
+    return bool(count(r"million years ago", film)) or count(r"\b(1[0-8]\d\d|19[0-2]\d)\b", film) > count(r"\b(19[3-9]\d|20\d\d)\b", film)
+
+
 def fitting(section: str, film: str, asked: tuple[str, ...] = ()) -> list[tuple[float, str]]:
     """Places for one part of a film, best first: what this part says, then what the script asked for, then what the whole film is about."""
     out = []
     for name in dict.fromkeys([*PLACES, *asked]):
-        calls, _, _, need, never = PLACES.get(name, ("$^", 0, False, "", "")); here, all_ = len(re.findall(calls, section, re.I)), len(re.findall(calls, film, re.I)); wish = name in asked
-        barred = need and not re.search(need, film, re.I) or never and re.search(never, film, re.I)
+        calls, _, _, need, never = PLACES.get(name, ("$^", 0, False, "", "")); here, all_ = count(calls, section), count(calls, film); wish = name in asked
+        barred = need and not count(need, film) or never and count(never, film)
         if barred and (not wish or name in {"modern_city", "factory"}): continue
         if name == "modern_city" and re.search(r"\b1[0-8]\d\d\b", film) and not re.search(r"\b(19|20)\d\d\b", section): continue      # no skyscrapers in the London of 1850, even when the film ends in our time
+        if name in OF_TODAY and long_ago(film) and not count(NOWADAYS, section): continue      # no control room on the Titanic, no office towers among the dinosaurs
         if not wish and not here and all_ < 3: continue
-        if name == "train" and not here and len(re.findall(r"\btrains?\b|railway|railroad", film, re.I)) < 4: continue      # a ship with an old locomotive's engine is no story about trains
+        if name == "train" and not here and count(r"\btrains?\b|railway|railroad", film) < 4: continue      # a ship with an old locomotive's engine is no story about trains
         points = 2.0 * min(here, 3) + .25 * min(all_, 8) + (3.5 if wish else 0) - (2.5 if name in FILLER and not wish else 0) + (2.0 if here and name not in COMMON | FILLER else 0)
         if points > 0: out.append((round(points, 2), name))
     if not re.search(PLACES["laboratory"][0] + r"|\bscien|\binvent|\bengineer|chemi|physic|electr", section, re.I): out = rest if len(rest := [x for x in out if x[1] != "laboratory"]) > 1 else out      # only while science is spoken of (owner's wish, 29 December), unless nothing else fits

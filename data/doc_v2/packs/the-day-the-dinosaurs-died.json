@@ -1,0 +1,2648 @@
+{
+ "id": "the-day-the-dinosaurs-died",
+ "category_slug": "science-universe",
+ "title_en": "The Last Day of the Dinosaurs",
+ "title_hi": "डायनासोर के आख़िरी दिन क्या हुआ था?",
+ "subject": "Chicxulub crater",
+ "summary_en": "Sixty-six million years ago a rock wider than a city fell from the sky, and three out of every four kinds of living things disappeared. This is the story of that day, hour by hour, and of the people who found the hole it left.",
+ "keywords": [
+  "Chicxulub crater",
+  "dinosaur extinction",
+  "asteroid impact",
+  "Luis Alvarez",
+  "iridium layer",
+  "Hell Creek",
+  "fossils",
+  "Cretaceous"
+ ],
+ "pictures_of": [
+  "Chicxulub crater",
+  "dinosaur fossil",
+  "Tyrannosaurus",
+  "Triceratops",
+  "Luis Alvarez",
+  "Hell Creek Formation",
+  "iridium layer",
+  "Yucatan cenote"
+ ],
+ "sources": [
+  {
+   "id": "crater",
+   "title": "Wikipedia: Chicxulub crater",
+   "url": "https://en.wikipedia.org/wiki/Chicxulub_crater"
+  },
+  {
+   "id": "kpg",
+   "title": "Wikipedia: Cretaceous-Paleogene extinction event",
+   "url": "https://en.wikipedia.org/wiki/Cretaceous%E2%80%93Paleogene_extinction_event"
+  },
+  {
+   "id": "natgeo",
+   "title": "National Geographic: Last day of the dinosaurs' reign captured in stunning detail",
+   "url": "https://www.nationalgeographic.com/science/article/last-day-dinosaurs-reign-captured-stunning-detail"
+  },
+  {
+   "id": "ut",
+   "title": "University of Texas: Rocks Record First Day of Dino Extinction Event",
+   "url": "https://www.jsg.utexas.edu/news/2019/11/rocks-record-first-day-of-dino-extinction-event/"
+  },
+  {
+   "id": "tanis",
+   "title": "Wikipedia: Tanis (fossil site)",
+   "url": "https://en.wikipedia.org/wiki/Tanis_(fossil_site)"
+  }
+ ],
+ "facts": [
+  {
+   "claim": "An asteroid about 10 km wide struck near today's Yucatan about 66 million years ago",
+   "sources": [
+    "crater",
+    "natgeo"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "The buried crater is about 180 to 200 km wide",
+   "sources": [
+    "crater",
+    "kpg"
+   ],
+   "status": "estimate"
+  },
+  {
+   "claim": "About 75 percent of plant and animal species died out",
+   "sources": [
+    "crater",
+    "kpg",
+    "natgeo"
+   ],
+   "status": "estimate"
+  },
+  {
+   "claim": "Walter and Luis Alvarez's team published the iridium find in 1980",
+   "sources": [
+    "crater",
+    "kpg"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "Glen Penfield mapped the ring in 1978; it was identified as the impact crater in 1991",
+   "sources": [
+    "crater"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "About 130 metres of rock settled in the crater on the first day",
+   "sources": [
+    "ut",
+    "natgeo"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "The rocks in the crater hold charcoal but almost no sulphur",
+   "sources": [
+    "ut",
+    "natgeo"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "Darkness and cold for years stopped plants from growing",
+   "sources": [
+    "kpg",
+    "crater"
+   ],
+   "status": "estimate"
+  },
+  {
+   "claim": "Whether Tanis records the very day of the impact is still argued about",
+   "sources": [
+    "tanis"
+   ],
+   "status": "disputed"
+  },
+  {
+   "claim": "Almost no four-legged animal heavier than 25 kg survived on land",
+   "sources": [
+    "kpg"
+   ],
+   "status": "established"
+  }
+ ],
+ "origin": "curated",
+ "replaces": "",
+ "long": true,
+ "chapters": [
+  {
+   "key": "hook",
+   "title_en": "A Bright Point in the Sky",
+   "sources": [
+    "crater",
+    "kpg"
+   ],
+   "lines": [
+    {
+     "ur": "آسمان میں ایک نیا تارا ہے۔ اور وہ ہر رات بڑا ہو رہا ہے۔",
+     "en": "There is a new star in the sky. And every night it grows bigger.",
+     "hi": "आसमान में एक नया तारा है। और वो हर रात बड़ा हो रहा है।"
+    },
+    {
+     "ur": "نیچے dinosaur کھا رہے ہیں، بچوں کو پال رہے ہیں۔ انہیں کچھ نہیں پتا۔",
+     "en": "Below, dinosaurs are feeding and raising their young. They know nothing.",
+     "hi": "नीचे डायनासोर खा रहे हैं, बच्चों को पाल रहे हैं। उन्हें कुछ नहीं पता।"
+    },
+    {
+     "ur": "وہ کروڑوں سال سے اس زمین کے مالک ہیں۔",
+     "en": "They have ruled this Earth for more than a hundred million years.",
+     "hi": "वो करोड़ों साल से इस ज़मीन के मालिक हैं।"
+    },
+    {
+     "ur": "لیکن وہ تارا، تارا نہیں ہے۔ وہ ایک پتھر ہے، دس kilometre چوڑا۔",
+     "en": "But that star is not a star. It is a rock, ten kilometres wide.",
+     "hi": "लेकिन वो तारा, तारा नहीं है। वो एक पत्थर है, दस किलोमीटर चौड़ा।"
+    },
+    {
+     "ur": "اور سیدھا یہیں آ رہا ہے۔",
+     "en": "And it is coming straight for them.",
+     "hi": "और सीधा यहीं आ रहा है।"
+    },
+    {
+     "ur": "یہ اس دن کی کہانی ہے جب ایک دنیا ختم ہوئی، اور دوسری شروع ہوئی۔",
+     "en": "This is the story of the day one world ended and another began.",
+     "hi": "ये उस दिन की कहानी है जब एक दुनिया ख़त्म हुई, और दूसरी शुरू हुई।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "planet",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "terrain",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "globe",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "world",
+   "title_en": "The World Before",
+   "sources": [
+    "kpg",
+    "crater"
+   ],
+   "lines": [
+    {
+     "ur": "چھ کروڑ ساٹھ لاکھ سال پیچھے چلتے ہیں۔",
+     "en": "Let us go back sixty-six million years.",
+     "hi": "छह करोड़ साठ लाख साल पीछे चलते हैं।"
+    },
+    {
+     "ur": "نہ کوئی انسان ہے، نہ گھر، نہ راستہ۔",
+     "en": "There are no people, no houses, no roads.",
+     "hi": "न कोई इंसान है, न घर, न रास्ता।"
+    },
+    {
+     "ur": "زمین گرم ہے، اور جنگل دور دور تک پھیلے ہوئے ہیں۔",
+     "en": "The world is warm, and forests reach very far.",
+     "hi": "ज़मीन गर्म है, और जंगल दूर दूर तक फैले हुए हैं।"
+    },
+    {
+     "ur": "America کے بیچ میں ایک سمندر ہے، جہاں آج کھیت ہیں۔",
+     "en": "A sea cuts into the middle of America, where there are fields now.",
+     "hi": "अमेरिका के बीच में एक समंदर है, जहाँ आज खेत हैं।"
+    },
+    {
+     "ur": "پھول کھل چکے ہیں، مگر انہیں توڑنے والا ابھی کوئی انسان نہیں۔",
+     "en": "Flowers are already blooming, but there is no human yet to pick them.",
+     "hi": "फूल खिल चुके हैं, मगर उन्हें तोड़ने वाला अभी कोई इंसान नहीं।"
+    },
+    {
+     "ur": "T. rex یہیں رہتا ہے۔ اور تین سینگ والا Triceratops بھی۔",
+     "en": "T. rex lives here. So does Triceratops, with its three horns.",
+     "hi": "टी रेक्स यहीं रहता है। और तीन सींग वाला ट्राइसेराटॉप्स भी।"
+    },
+    {
+     "ur": "ہمارے پرانے رشتے دار بھی ہیں، mammals۔ مگر چوہے جتنے چھوٹے، اور چھپے ہوئے۔",
+     "en": "Our own distant relatives are here too, the mammals. But most are as small as rats, and they stay hidden.",
+     "hi": "हमारे पुराने रिश्तेदार भी हैं, मैमल्स। मगर चूहे जितने छोटे, और छुपे हुए।"
+    },
+    {
+     "ur": "کوئی نہیں سوچ سکتا تھا کہ جیت آخر ان کی ہوگی۔",
+     "en": "Nobody would have guessed that they would win in the end.",
+     "hi": "कोई नहीं सोच सकता था कि जीत आख़िर उनकी होगी।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "terrain",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "mountains",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "globe",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "clue",
+   "title_en": "One Finger of Clay",
+   "sources": [
+    "crater",
+    "kpg"
+   ],
+   "lines": [
+    {
+     "ur": "اب سیدھے آتے ہیں Italy، انیس سو ستر کی دہائی میں۔",
+     "en": "Now we jump to Italy, in the 1970s.",
+     "hi": "अब सीधे आते हैं इटली, उन्नीस सौ सत्तर की दहाई में।"
+    },
+    {
+     "ur": "Walter Alvarez نام کا ایک scientist پہاڑ کے پتھر دیکھ رہا تھا۔",
+     "en": "A scientist named Walter Alvarez was studying the rocks of a mountain.",
+     "hi": "वॉल्टर अल्वारेज़ नाम का एक साइंटिस्ट पहाड़ के पत्थर देख रहा था।"
+    },
+    {
+     "ur": "پتھر کتاب کے صفحوں جیسے ہوتے ہیں۔ نیچے پرانا، اوپر نیا۔",
+     "en": "Rocks are like the pages of a book. The old lie below, the new above.",
+     "hi": "पत्थर किताब के सफ़हों जैसे होते हैं। नीचे पुराना, ऊपर नया।"
+    },
+    {
+     "ur": "نیچے والے صفحوں میں dinosaur کے زمانے کی چیزیں تھیں۔",
+     "en": "The lower pages held the life of the dinosaur age.",
+     "hi": "नीचे वाले सफ़हों में डायनासोर के ज़माने की चीज़ें थीं।"
+    },
+    {
+     "ur": "اوپر والے صفحوں میں زیادہ تر غائب!",
+     "en": "In the upper pages, most of it was gone!",
+     "hi": "ऊपर वाले सफ़हों में ज़्यादातर ग़ायब!"
+    },
+    {
+     "ur": "اور دونوں کے بیچ میں ایک پتلی سی مٹی کی لکیر، بس۔",
+     "en": "And between the two there was only a thin line of clay.",
+     "hi": "और दोनों के बीच में एक पतली सी मिट्टी की लकीर, बस।"
+    },
+    {
+     "ur": "Walter نے سوچا، اس ایک لکیر میں کیا ہوا تھا؟",
+     "en": "Walter wondered: what happened in that one line?",
+     "hi": "वॉल्टर ने सोचा, इस एक लकीर में क्या हुआ था?"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "mountains",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "excavation",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "archive",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "iridium",
+   "title_en": "The Metal From Space",
+   "sources": [
+    "crater",
+    "kpg"
+   ],
+   "lines": [
+    {
+     "ur": "Walter کے ابو Luis بھی scientist تھے، اور Nobel prize جیت چکے تھے۔",
+     "en": "Walter's father Luis was a scientist too, and had won a Nobel Prize.",
+     "hi": "वॉल्टर के अब्बू लुइस भी साइंटिस्ट थे, और नोबेल प्राइज़ जीत चुके थे।"
+    },
+    {
+     "ur": "بیٹے نے وہ مٹی ابو کو دکھائی، اور پھر اسے lab میں دیکھا گیا۔",
+     "en": "The son showed the clay to his father, and it was tested in the lab.",
+     "hi": "बेटे ने वो मिट्टी अब्बू को दिखाई, और फिर उसे लैब में देखा गया।"
+    },
+    {
+     "ur": "اس میں ایک دھات نکلی، iridium۔",
+     "en": "It held a metal called iridium.",
+     "hi": "उसमें एक धात निकली, इरिडियम।"
+    },
+    {
+     "ur": "یہ زمین کے اوپر تقریباً ملتی ہی نہیں۔ لیکن آسمان سے گرنے والے پتھروں میں خوب ہوتی ہے۔",
+     "en": "There is hardly any of it on the Earth's surface. But rocks from space are rich in it.",
+     "hi": "ये ज़मीन के ऊपर तक़रीबन मिलती ही नहीं। लेकिन आसमान से गिरने वाले पत्थरों में ख़ूब होती है।"
+    },
+    {
+     "ur": "ایک جگہ یہ عام سے ایک سو ساٹھ گنا زیادہ تھی!",
+     "en": "In one place there was a hundred and sixty times more than normal!",
+     "hi": "एक जगह ये आम से एक सौ साठ गुना ज़्यादा थी!"
+    },
+    {
+     "ur": "دوسرے ملکوں میں بھی یہی لکیر، یہی دھات۔",
+     "en": "In other countries they found the same line and the same metal.",
+     "hi": "दूसरे मुल्कों में भी यही लकीर, यही धात।"
+    },
+    {
+     "ur": "مطلب صاف تھا۔ پوری دنیا پر space کی دھول گری تھی۔",
+     "en": "The meaning was clear. Dust from space had fallen on the whole world.",
+     "hi": "मतलब साफ़ था। पूरी दुनिया पर स्पेस की धूल गिरी थी।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "laboratory",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "archive",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "planet",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "laugh",
+   "title_en": "Nobody Believed Them",
+   "sources": [
+    "crater",
+    "kpg"
+   ],
+   "lines": [
+    {
+     "ur": "انیس سو اسی میں انہوں نے دنیا کو بتایا۔ dinosaur کو آسمان سے آئے پتھر نے مارا۔",
+     "en": "In 1980 they told the world: a rock from the sky killed the dinosaurs.",
+     "hi": "उन्नीस सौ अस्सी में उन्होंने दुनिया को बताया। डायनासोर को आसमान से आए पत्थर ने मारा।"
+    },
+    {
+     "ur": "بہت سے scientists نے ماننے سے انکار کر دیا۔",
+     "en": "Many scientists refused to accept it.",
+     "hi": "बहुत से साइंटिस्टों ने मानने से इनकार कर दिया।"
+    },
+    {
+     "ur": "ان کا سوال ٹھیک تھا۔",
+     "en": "They had a fair question.",
+     "hi": "उनका सवाल ठीक था।"
+    },
+    {
+     "ur": "اگر اتنا بڑا پتھر گرا تھا، تو گڑھا کہاں ہے؟",
+     "en": "If such a big rock fell, where is the hole?",
+     "hi": "अगर इतना बड़ा पत्थर गिरा था, तो गड्ढा कहाँ है?"
+    },
+    {
+     "ur": "دو سو kilometre کا گڑھا کوئی سوئی تو نہیں کہ گم ہو جائے!",
+     "en": "A hole two hundred kilometres wide is not a needle that you can lose!",
+     "hi": "दो सौ किलोमीटर का गड्ढा कोई सुई तो नहीं कि गुम हो जाए!"
+    },
+    {
+     "ur": "لوگ ڈھونڈتے رہے۔ تقریباً دس سال تک وہ نہیں ملا۔",
+     "en": "People searched. For about ten years it stayed missing.",
+     "hi": "लोग ढूँढते रहे। तक़रीबन दस साल तक वो नहीं मिला।"
+    },
+    {
+     "ur": "اور حیرانی کی بات یہ ہے کہ وہ پہلے ہی مل چکا تھا۔",
+     "en": "And the strange thing is that it had already been found.",
+     "hi": "और हैरानी की बात ये है कि वो पहले ही मिल चुका था।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "archive",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "modern_city",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "hourglass",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "threemeters",
+   "title_en": "The Three Empty Metres",
+   "sources": [
+    "crater",
+    "kpg"
+   ],
+   "lines": [
+    {
+     "ur": "شک کرنے والے scientists کے پاس ایک اور پکی بات تھی۔",
+     "en": "The scientists who doubted had another strong argument.",
+     "hi": "शक करने वाले साइंटिस्टों के पास एक और पक्की बात थी।"
+    },
+    {
+     "ur": "انہوں نے کہا، مٹی کی لکیر کے ٹھیک نیچے دیکھو۔",
+     "en": "They said: look just below the line of clay.",
+     "hi": "उन्होंने कहा, मिट्टी की लकीर के ठीक नीचे देखो।"
+    },
+    {
+     "ur": "تین metre تک dinosaur کی ہڈی تقریباً ملتی ہی نہیں۔",
+     "en": "For three metres there are hardly any dinosaur bones.",
+     "hi": "तीन मीटर तक डायनासोर की हड्डी तक़रीबन मिलती ही नहीं।"
+    },
+    {
+     "ur": "یعنی وہ تو پتھر گرنے سے پہلے ہی ختم ہو چکے تھے!",
+     "en": "So they had already gone before the rock fell!",
+     "hi": "यानी वो तो पत्थर गिरने से पहले ही ख़त्म हो चुके थे!"
+    },
+    {
+     "ur": "بات میں وزن تھا۔ لیکن ہڈی کا پتھر بننا بہت کم ہوتا ہے۔",
+     "en": "It was a fair point. But it is very rare for a bone to turn into a fossil.",
+     "hi": "बात में वज़न था। लेकिन हड्डी का पत्थर बनना बहुत कम होता है।"
+    },
+    {
+     "ur": "بہت سے جانور مرتے ہیں، تب کہیں کوئی ایک ہمیں ملتا ہے۔",
+     "en": "Of a great many animals, only a very few are ever found.",
+     "hi": "बहुत से जानवर मरते हैं, तब कहीं कोई एक हमें मिलता है।"
+    },
+    {
+     "ur": "تو ہڈی نہ ملنے کا مطلب یہ نہیں کہ جانور تھا ہی نہیں۔",
+     "en": "So finding no bones does not mean that there were no animals.",
+     "hi": "तो हड्डी न मिलने का मतलब ये नहीं कि जानवर था ही नहीं।"
+    },
+    {
+     "ur": "جھگڑا ختم کرنے کے لیے صرف ایک چیز چاہیے تھی۔ وہ گڑھا۔",
+     "en": "Only one thing could settle the quarrel. The crater.",
+     "hi": "झगड़ा ख़त्म करने के लिए सिर्फ़ एक चीज़ चाहिए थी। वो गड्ढा।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "excavation",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "mountains",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "archive",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "penfield",
+   "title_en": "The Ring on the Map",
+   "sources": [
+    "crater"
+   ],
+   "lines": [
+    {
+     "ur": "انیس سو اٹھہتر۔ Mexico کے پاس ایک تیل کی company سمندر کے اوپر جہاز اڑا رہی تھی۔",
+     "en": "1978. Near Mexico an oil company was flying a plane over the sea.",
+     "hi": "उन्नीस सौ अठहत्तर। मेक्सिको के पास एक तेल की कंपनी समंदर के ऊपर जहाज़ उड़ा रही थी।"
+    },
+    {
+     "ur": "جہاز میں ایک آلہ تھا جو زمین کے نیچے کی چیزیں پہچانتا تھا۔",
+     "en": "On board was an instrument that could sense what lies under the ground.",
+     "hi": "जहाज़ में एक आला था जो ज़मीन के नीचे की चीज़ें पहचानता था।"
+    },
+    {
+     "ur": "Glen Penfield نقشہ بنا رہا تھا، اور اس نے کچھ عجیب دیکھا۔",
+     "en": "Glen Penfield was drawing the map, and he noticed something.",
+     "hi": "ग्लेन पेनफ़ील्ड नक़्शा बना रहा था, और उसने कुछ अजीब देखा।"
+    },
+    {
+     "ur": "نقشے پر ایک گول دائرہ تھا۔ ایک سو اسی kilometre چوڑا!",
+     "en": "There was a ring on the map. A hundred and eighty kilometres wide!",
+     "hi": "नक़्शे पर एक गोल दायरा था। एक सौ अस्सी किलोमीटर चौड़ा!"
+    },
+    {
+     "ur": "اس نے کہا، یہ تو کسی بڑی ٹکر کا نشان ہے۔",
+     "en": "He said: this is the mark of a giant impact.",
+     "hi": "उसने कहा, ये तो किसी बड़ी टक्कर का निशान है।"
+    },
+    {
+     "ur": "company نے کہا، نہیں، پرانا volcano ہے۔ اور data باہر نہیں جانے دیا۔",
+     "en": "The company said no, it is an old volcano. And it would not let the data out.",
+     "hi": "कंपनी ने कहा, नहीं, पुराना वॉल्केनो है। और डेटा बाहर नहीं जाने दिया।"
+    },
+    {
+     "ur": "وہ تیل ڈھونڈ رہے تھے، dinosaur کا راز نہیں۔",
+     "en": "They were looking for oil, not for the end of the dinosaurs.",
+     "hi": "वो तेल ढूँढ रहे थे, डायनासोर का राज़ नहीं।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "airplane",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "map3d",
+     "cam": 0,
+     "weight": 1.4,
+     "params": {
+      "center": [
+       -88,
+       24
+      ],
+      "span": 40,
+      "highlight": [
+       "Mexico"
+      ],
+      "markers": [
+       {
+        "label": "The crater",
+        "lat": 21.3,
+        "lon": -89.5,
+        "main": true
+       },
+       {
+        "label": "Texas",
+        "lat": 31,
+        "lon": -98
+       }
+      ]
+     }
+    },
+    {
+     "scene": "archive",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "baltosser",
+   "title_en": "The Man Who Was Told to Keep Quiet",
+   "sources": [
+    "crater"
+   ],
+   "lines": [
+    {
+     "ur": "اور سنیں، Penfield بھی پہلا آدمی نہیں تھا۔",
+     "en": "And listen to this: Penfield was not even the first.",
+     "hi": "और सुनें, पेनफ़ील्ड भी पहला आदमी नहीं था।"
+    },
+    {
+     "ur": "اس سے کوئی دس سال پہلے ایک اور آدمی، Robert Baltosser، یہی نقشہ دیکھ چکا تھا۔",
+     "en": "About ten years before him another man, Robert Baltosser, had looked at the same kind of map.",
+     "hi": "उससे कोई दस साल पहले एक और आदमी, रॉबर्ट बाल्टोसर, यही नक़्शा देख चुका था।"
+    },
+    {
+     "ur": "اس نے بھی یہی سوچا تھا کہ یہاں آسمان سے کچھ گرا ہے۔",
+     "en": "He too had thought that something from the sky had struck here.",
+     "hi": "उसने भी यही सोचा था कि यहाँ आसमान से कुछ गिरा है।"
+    },
+    {
+     "ur": "لیکن company کا اصول تھا کہ یہ باتیں باہر نہیں جاتیں۔",
+     "en": "But the company's rule was that such things stay inside.",
+     "hi": "लेकिन कंपनी का उसूल था कि ये बातें बाहर नहीं जातीं।"
+    },
+    {
+     "ur": "تو وہ اسے چھاپ نہیں سکا، اور file بند ہو گئی۔",
+     "en": "So he could not publish it, and the matter was closed.",
+     "hi": "तो वो इसे छाप नहीं सका, और फ़ाइल बंद हो गई।"
+    },
+    {
+     "ur": "سوچیں، دنیا کے ایک بہت بڑے راز کا جواب ایک الماری میں پڑا تھا۔",
+     "en": "Imagine: the answer to one of the world's greatest riddles was lying in a cupboard.",
+     "hi": "सोचें, दुनिया के एक बहुत बड़े राज़ का जवाब एक अलमारी में पड़ा था।"
+    },
+    {
+     "ur": "اور باہر لوگ اسی کو ڈھونڈنے کے لیے پہاڑ کھود رہے تھے۔",
+     "en": "And outside, people were digging through mountains to find it.",
+     "hi": "और बाहर लोग उसी को ढूँढने के लिए पहाड़ खोद रहे थे।"
+    },
+    {
+     "ur": "کبھی کبھی جواب چھپا ہوا نہیں ہوتا۔ بس کوئی پوچھتا نہیں۔",
+     "en": "Sometimes an answer is not hidden. It is just that nobody asks.",
+     "hi": "कभी कभी जवाब छुपा हुआ नहीं होता। बस कोई पूछता नहीं।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "archive",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "map3d",
+     "cam": 0,
+     "weight": 1.4,
+     "params": {
+      "center": [
+       -88,
+       24
+      ],
+      "span": 40,
+      "highlight": [
+       "Mexico"
+      ],
+      "markers": [
+       {
+        "label": "The crater",
+        "lat": 21.3,
+        "lon": -89.5,
+        "main": true
+       },
+       {
+        "label": "Texas",
+        "lat": 31,
+        "lon": -98
+       }
+      ]
+     }
+    },
+    {
+     "scene": "factory",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "byars",
+   "title_en": "The Reporter Who Remembered",
+   "sources": [
+    "crater"
+   ],
+   "lines": [
+    {
+     "ur": "Penfield نے انیس سو اکیاسی میں ایک meeting میں یہ بات بتائی بھی۔",
+     "en": "Penfield did speak about it at a meeting in 1981.",
+     "hi": "पेनफ़ील्ड ने उन्नीस सौ इक्यासी में एक मीटिंग में ये बात बताई भी।"
+    },
+    {
+     "ur": "کم لوگوں نے دھیان دیا۔ لیکن ایک اخبار والے، Carlos Byars، نے اسے چھاپ دیا۔",
+     "en": "Few paid attention. But a newspaper reporter, Carlos Byars, put it in print.",
+     "hi": "कम लोगों ने ध्यान दिया। लेकिन एक अख़बार वाले, कार्लोस बायर्स, ने इसे छाप दिया।"
+    },
+    {
+     "ur": "پھر سب بھول گئے۔",
+     "en": "Then it was forgotten.",
+     "hi": "फिर सब भूल गए।"
+    },
+    {
+     "ur": "نو سال بعد ایک student، Alan Hildebrand، اسی گڑھے کو ڈھونڈ رہا تھا۔",
+     "en": "Nine years later a student, Alan Hildebrand, was hunting for that very crater.",
+     "hi": "नौ साल बाद एक स्टूडेंट, एलन हिल्डेब्रैंड, उसी गड्ढे को ढूँढ रहा था।"
+    },
+    {
+     "ur": "Byars نے اسے Penfield کے بارے میں بتایا۔",
+     "en": "Byars told him about Penfield.",
+     "hi": "बायर्स ने उसे पेनफ़ील्ड के बारे में बताया।"
+    },
+    {
+     "ur": "دونوں نے مل کر پرانے پتھر ڈھونڈے جو تیل کی company نے کھودے تھے۔",
+     "en": "Together they tracked down old rock samples from the oil wells.",
+     "hi": "दोनों ने मिल कर पुराने पत्थर ढूँढे जो तेल की कंपनी ने खोदे थे।"
+    },
+    {
+     "ur": "ان پتھروں پر ایسی چوٹ کے نشان تھے جو volcano نہیں دے سکتا۔",
+     "en": "The rocks bore the marks of a blow that no volcano can give.",
+     "hi": "उन पत्थरों पर ऐसी चोट के निशान थे जो वॉल्केनो नहीं दे सकता।"
+    },
+    {
+     "ur": "انیس سو اکیانوے میں اعلان ہوا۔ گڑھا مل گیا!",
+     "en": "In 1991 it was announced. The crater was found!",
+     "hi": "उन्नीस सौ इक्यानवे में एलान हुआ। गड्ढा मिल गया!"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "archive",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "map3d",
+     "cam": 0,
+     "weight": 1.4,
+     "params": {
+      "center": [
+       -88,
+       24
+      ],
+      "span": 40,
+      "highlight": [
+       "Mexico"
+      ],
+      "markers": [
+       {
+        "label": "The crater",
+        "lat": 21.3,
+        "lon": -89.5,
+        "main": true
+       },
+       {
+        "label": "Texas",
+        "lat": 31,
+        "lon": -98
+       }
+      ]
+     }
+    },
+    {
+     "scene": "laboratory",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "rock",
+   "title_en": "How Big Was It?",
+   "sources": [
+    "crater",
+    "natgeo"
+   ],
+   "lines": [
+    {
+     "ur": "اب اس پتھر کو قریب سے دیکھتے ہیں۔",
+     "en": "Now let us look at that rock up close.",
+     "hi": "अब उस पत्थर को क़रीब से देखते हैं।"
+    },
+    {
+     "ur": "دس kilometre چوڑا۔ زمین پر رکھ دو، تو Mount Everest سے بھی اونچا!",
+     "en": "Ten kilometres across. Set it on the ground and it would stand taller than Mount Everest!",
+     "hi": "दस किलोमीटर चौड़ा। ज़मीन पर रख दो, तो माउंट एवरेस्ट से भी ऊँचा!"
+    },
+    {
+     "ur": "speed بیس kilometre، ہر second!",
+     "en": "Its speed was twenty kilometres every second!",
+     "hi": "स्पीड बीस किलोमीटर, हर सेकंड!"
+    },
+    {
+     "ur": "اس speed سے Karachi سے Lahore تقریباً ایک minute میں آ جائے۔",
+     "en": "At that speed you could cross from Karachi to Lahore in about a minute.",
+     "hi": "इस स्पीड से कराची से लाहौर तक़रीबन एक मिनट में आ जाए।"
+    },
+    {
+     "ur": "یہ شاید Jupiter سے بھی دور بنا تھا، جب سورج نیا نیا تھا۔",
+     "en": "It probably formed out beyond Jupiter, when the Sun was young.",
+     "hi": "ये शायद जुपिटर से भी दूर बना था, जब सूरज नया नया था।"
+    },
+    {
+     "ur": "کروڑوں نہیں، اربوں سال وہ اندھیرے میں گھومتا رہا۔",
+     "en": "For billions of years it wandered in the dark.",
+     "hi": "करोड़ों नहीं, अरबों साल वो अँधेरे में घूमता रहा।"
+    },
+    {
+     "ur": "اور پھر ایک دن ہماری زمین اس کے راستے میں آ گئی۔",
+     "en": "And then one day our Earth was in its way.",
+     "hi": "और फिर एक दिन हमारी ज़मीन उसके रास्ते में आ गई।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "bars",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {
+      "title": "The rock beside the mountain (metres)",
+      "values": [
+       10000,
+       8849
+      ],
+      "labels": [
+       "The asteroid",
+       "Mount Everest"
+      ],
+      "unit": ""
+     }
+    },
+    {
+     "scene": "planet",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "globe",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "origin",
+   "title_en": "Who Sent the Rock?",
+   "sources": [
+    "crater"
+   ],
+   "lines": [
+    {
+     "ur": "اب ایک سوال جاسوسوں والا۔ یہ پتھر آیا کہاں سے تھا؟",
+     "en": "Now a question for a detective. Where did this rock come from?",
+     "hi": "अब एक सवाल जासूसों वाला। ये पत्थर आया कहाँ से था?"
+    },
+    {
+     "ur": "دو ہزار سات میں scientists نے کہا، ہمیں پتا چل گیا!",
+     "en": "In 2007 scientists said: we have found out!",
+     "hi": "दो हज़ार सात में साइंटिस्टों ने कहा, हमें पता चल गया!"
+    },
+    {
+     "ur": "space میں دو بڑے پتھر ٹکرائے تھے، اور یہ انہی کا ایک ٹکڑا تھا۔",
+     "en": "Long ago two great rocks had crashed together in space, and this was a piece of them.",
+     "hi": "स्पेस में दो बड़े पत्थर टकराए थे, और ये उन्हीं का एक टुकड़ा था।"
+    },
+    {
+     "ur": "کہانی بہت اچھی تھی، اور ایک مشہور جگہ چھپ بھی گئی۔",
+     "en": "It was a fine story, and it was printed in a famous journal.",
+     "hi": "कहानी बहुत अच्छी थी, और एक मशहूर जगह छप भी गई।"
+    },
+    {
+     "ur": "پھر دوسروں نے حساب دوبارہ کیا، اور وقت ملا ہی نہیں۔",
+     "en": "Then others did the sums again, and the dates did not fit.",
+     "hi": "फिर दूसरों ने हिसाब दोबारा किया, और वक़्त मिला ही नहीं।"
+    },
+    {
+     "ur": "دو ہزار اکیس میں کسی نے کہا، یہ پتھر نہیں، comet تھا، یعنی برف کا گولا۔",
+     "en": "In 2021 it was suggested that it was not a rock at all but a comet, a ball of ice.",
+     "hi": "दो हज़ार इक्कीस में किसी ने कहा, ये पत्थर नहीं, कॉमेट था, यानी बर्फ़ का गोला।"
+    },
+    {
+     "ur": "وہ بات بھی نہیں ٹکی۔",
+     "en": "That idea did not last either.",
+     "hi": "वो बात भी नहीं टिकी।"
+    },
+    {
+     "ur": "آج زیادہ تر scientists کہتے ہیں، یہ کوئلے جیسا کالا پتھر تھا، سورج سے بہت دور بنا ہوا۔",
+     "en": "Today most say that it was a dark, carbon-rich rock, made very far from the Sun.",
+     "hi": "आज ज़्यादातर साइंटिस्ट कहते हैं, ये कोयले जैसा काला पत्थर था, सूरज से बहुत दूर बना हुआ।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "planet",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "globe",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "planet",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "season",
+   "title_en": "It Was Spring",
+   "sources": [
+    "crater",
+    "tanis"
+   ],
+   "lines": [
+    {
+     "ur": "کیا آپ جانتے ہیں کہ وہ کون سا موسم تھا؟",
+     "en": "Do you know what season it was?",
+     "hi": "क्या आप जानते हैं कि वो कौन सा मौसम था?"
+    },
+    {
+     "ur": "بہار۔ کم سے کم زمین کے اوپر والے آدھے حصے میں۔",
+     "en": "Spring. At least in the northern half of the world.",
+     "hi": "बहार। कम से कम ज़मीन के ऊपर वाले आधे हिस्से में।"
+    },
+    {
+     "ur": "چھ کروڑ سال پرانا موسم کیسے پتا چلا؟ مچھلیوں سے!",
+     "en": "How can anyone know a season from sixty-six million years ago? From fish!",
+     "hi": "छह करोड़ साल पुराना मौसम कैसे पता चला? मछलियों से!"
+    },
+    {
+     "ur": "مچھلی کی ہڈی درخت کی طرح ہر موسم میں الگ طرح بڑھتی ہے۔",
+     "en": "A fish's bones grow differently in each season, like the rings of a tree.",
+     "hi": "मछली की हड्डी पेड़ की तरह हर मौसम में अलग तरह बढ़ती है।"
+    },
+    {
+     "ur": "جو مچھلیاں شاید اس دن مریں، ان کی ہڈیاں بہار پر رک گئی ہیں۔",
+     "en": "The bones of fish thought to have died that day stop in spring.",
+     "hi": "जो मछलियाँ शायद उस दिन मरीं, उनकी हड्डियाँ बहार पर रुक गई हैं।"
+    },
+    {
+     "ur": "یعنی شاید انڈوں اور چھوٹے بچوں کا وقت تھا۔",
+     "en": "So it may have been the time of eggs and newborn young.",
+     "hi": "यानी शायद अंडों और छोटे बच्चों का वक़्त था।"
+    },
+    {
+     "ur": "اس سے برا وقت مشکل سے ہوتا۔",
+     "en": "There could hardly have been a worse moment.",
+     "hi": "इससे बुरा वक़्त मुश्किल से होता।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "terrain",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "excavation",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "mountains",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "impact",
+   "title_en": "One Second",
+   "sources": [
+    "crater",
+    "natgeo"
+   ],
+   "lines": [
+    {
+     "ur": "وہ پتھر آج کے Mexico کے پاس، کم گہرے سمندر میں گرا۔",
+     "en": "The rock fell in a shallow sea, near what is now Mexico.",
+     "hi": "वो पत्थर आज के मेक्सिको के पास, कम गहरे समंदर में गिरा।"
+    },
+    {
+     "ur": "ہوا کو ہٹنے کا وقت بھی نہیں ملا۔",
+     "en": "Even the air had no time to get out of the way.",
+     "hi": "हवा को हटने का वक़्त भी नहीं मिला।"
+    },
+    {
+     "ur": "طاقت؟ ایک ارب سے زیادہ Hiroshima والے bomb، ایک ساتھ۔",
+     "en": "The force? More than a billion Hiroshima bombs, all at once.",
+     "hi": "ताक़त? एक अरब से ज़्यादा हिरोशिमा वाले बम, एक साथ।"
+    },
+    {
+     "ur": "زمین میں تیس kilometre گہرا گڑھا بن گیا۔",
+     "en": "It punched a hole thirty kilometres deep.",
+     "hi": "ज़मीन में तीस किलोमीटर गहरा गड्ढा बन गया।"
+    },
+    {
+     "ur": "پتھر پانی کی طرح ہلنے لگا۔ وہ اوپر اچھلا، پھر واپس گرا۔",
+     "en": "Rock moved like water. It splashed up, and fell back again.",
+     "hi": "पत्थर पानी की तरह हिलने लगा। वो ऊपर उछला, फिर वापस गिरा।"
+    },
+    {
+     "ur": "جیسے پانی میں کنکر پھینکو تو بیچ سے بوند اوپر آتی ہے۔",
+     "en": "It was like a pebble dropped in water, when a drop jumps up in the middle.",
+     "hi": "जैसे पानी में कंकर फेंको तो बीच से बूँद ऊपर आती है।"
+    },
+    {
+     "ur": "بس یہ بوند پہاڑ جتنی تھی۔",
+     "en": "Only here the drop was as big as a mountain range.",
+     "hi": "बस ये बूँद पहाड़ जितनी थी।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "globe",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "terrain",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "mountains",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {
+      "style": "volcano"
+     }
+    }
+   ]
+  },
+  {
+   "key": "wind",
+   "title_en": "The First Minutes",
+   "sources": [
+    "crater",
+    "natgeo"
+   ],
+   "lines": [
+    {
+     "ur": "جو پاس تھا، وہ کچھ محسوس ہونے سے پہلے ختم ہو چکا تھا۔",
+     "en": "Whatever stood near was gone before it could feel anything.",
+     "hi": "जो पास था, वो कुछ महसूस होने से पहले ख़त्म हो चुका था।"
+    },
+    {
+     "ur": "پھر ہوا چلی، ایک ہزار kilometre فی گھنٹے سے بھی تیز۔",
+     "en": "Then came the wind, faster than a thousand kilometres an hour.",
+     "hi": "फिर हवा चली, एक हज़ार किलोमीटर फ़ी घंटे से भी तेज़।"
+    },
+    {
+     "ur": "زمین ایسے ہلی جیسے انسان نے کبھی نہیں دیکھی۔",
+     "en": "The ground shook as people have never known it to shake.",
+     "hi": "ज़मीन ऐसे हिली जैसे इंसान ने कभी नहीं देखी।"
+    },
+    {
+     "ur": "کھربوں ton پتھر آسمان میں اڑ گیا۔",
+     "en": "Trillions of tons of rock were thrown up into the sky.",
+     "hi": "खरबों टन पत्थर आसमान में उड़ गया।"
+    },
+    {
+     "ur": "اس میں سے کچھ پگھلا ہوا تھا، اور چھوٹے چھوٹے شیشے کے دانوں میں بدل گیا۔",
+     "en": "Some of it was molten, and turned into tiny beads of glass.",
+     "hi": "उसमें से कुछ पिघला हुआ था, और छोटे छोटे शीशे के दानों में बदल गया।"
+    },
+    {
+     "ur": "اور پھر وہ سب واپس گرنے لگا۔",
+     "en": "And then it all began to fall back down.",
+     "hi": "और फिर वो सब वापस गिरने लगा।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "mountains",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {
+      "style": "volcano"
+     }
+    },
+    {
+     "scene": "terrain",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "globe",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "fire",
+   "title_en": "The Sky Turns Red",
+   "sources": [
+    "crater",
+    "natgeo",
+    "ut"
+   ],
+   "lines": [
+    {
+     "ur": "سوچیں، آسمان سے گرم شیشے کے دانے گر رہے ہیں۔",
+     "en": "Imagine a rain of hot glass falling from the sky.",
+     "hi": "सोचें, आसमान से गर्म शीशे के दाने गिर रहे हैं।"
+    },
+    {
+     "ur": "گرمی اتنی کہ ڈیڑھ ہزار kilometre تک آگ لگ سکتی تھی۔",
+     "en": "The heat could start fires as far as one and a half thousand kilometres away.",
+     "hi": "गर्मी इतनी कि डेढ़ हज़ार किलोमीटर तक आग लग सकती थी।"
+    },
+    {
+     "ur": "ایک اندازے کے مطابق دنیا کے تقریباً ستر percent جنگل جلے۔",
+     "en": "By one estimate nearly seventy percent of the world's forests burned.",
+     "hi": "एक अंदाज़े के मुताबिक़ दुनिया के तक़रीबन सत्तर परसेंट जंगल जले।"
+    },
+    {
+     "ur": "اس کا ثبوت؟ گڑھے کے اندر سے جلی ہوئی لکڑی کا کوئلہ ملا ہے۔",
+     "en": "The proof? Charcoal from burned wood was found inside the crater itself.",
+     "hi": "इसका सबूत? गड्ढे के अंदर से जली हुई लकड़ी का कोयला मिला है।"
+    },
+    {
+     "ur": "جو جنگل خشکی پر جلے، ان کا کوئلہ سمندر واپس لے کر آیا۔",
+     "en": "The forests burned on land, and the sea carried the remains back.",
+     "hi": "जो जंगल ख़ुश्की पर जले, उनका कोयला समंदर वापस ले कर आया।"
+    },
+    {
+     "ur": "لیکن سمندر وہاں سے گیا کہاں تھا؟",
+     "en": "But where had the sea been?",
+     "hi": "लेकिन समंदर वहाँ से गया कहाँ था?"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "mountains",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {
+      "style": "volcano"
+     }
+    },
+    {
+     "scene": "mountains",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "terrain",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "wave",
+   "title_en": "The Wall of Water",
+   "sources": [
+    "crater",
+    "ut"
+   ],
+   "lines": [
+    {
+     "ur": "ٹکر نے پانی کو چاروں طرف دھکیل دیا تھا۔",
+     "en": "The blow had pushed the water away on every side.",
+     "hi": "टक्कर ने पानी को चारों तरफ़ धकेल दिया था।"
+    },
+    {
+     "ur": "سمندر کی دیوار بن گئی، سو metre سے بھی اونچی۔",
+     "en": "The sea became a wall, more than a hundred metres high.",
+     "hi": "समंदर की दीवार बन गई, सौ मीटर से भी ऊँची।"
+    },
+    {
+     "ur": "ایک computer model کہتا ہے، شروع میں لہر ڈیڑھ kilometre کی تھی!",
+     "en": "One computer model says the first wave was one and a half kilometres high!",
+     "hi": "एक कंप्यूटर मॉडल कहता है, शुरू में लहर डेढ़ किलोमीटर की थी!"
+    },
+    {
+     "ur": "لہریں سمندر پار کرتی ہوئی خشکی پر چڑھ گئیں۔",
+     "en": "The waves ran out across the sea and onto the land.",
+     "hi": "लहरें समंदर पार करती हुई ख़ुश्की पर चढ़ गईं।"
+    },
+    {
+     "ur": "Louisiana میں زمین کے نیچے آج بھی ان لہروں کے نشان ہیں۔",
+     "en": "Under the ground in Louisiana their marks are still there today.",
+     "hi": "लुइज़ियाना में ज़मीन के नीचे आज भी उन लहरों के निशान हैं।"
+    },
+    {
+     "ur": "ریت کی لہریں، سولہ metre اونچی، جیسے کسی دیو نے انگلی پھیری ہو۔",
+     "en": "Ripples sixteen metres high, as if a giant had run his fingers through the sand.",
+     "hi": "रेत की लहरें, सोलह मीटर ऊँची, जैसे किसी देव ने उँगली फेरी हो।"
+    },
+    {
+     "ur": "پھر پانی واپس لوٹا، اور گڑھے کو بھرنے لگا۔",
+     "en": "Then the water came back, and began to fill the crater.",
+     "hi": "फिर पानी वापस लौटा, और गड्ढे को भरने लगा।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "globe",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "map3d",
+     "cam": 0,
+     "weight": 1.4,
+     "params": {
+      "center": [
+       -88,
+       24
+      ],
+      "span": 40,
+      "highlight": [
+       "Mexico"
+      ],
+      "markers": [
+       {
+        "label": "The crater",
+        "lat": 21.3,
+        "lon": -89.5,
+        "main": true
+       },
+       {
+        "label": "Texas",
+        "lat": 31,
+        "lon": -98
+       }
+      ]
+     }
+    },
+    {
+     "scene": "deep_sea",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "sixminutes",
+   "title_en": "Six Minutes",
+   "sources": [
+    "tanis",
+    "crater"
+   ],
+   "lines": [
+    {
+     "ur": "ٹکر کی آواز ابھی راستے میں تھی، اور زمین پہلے ہل گئی۔",
+     "en": "The sound was still on its way when the ground began to shake.",
+     "hi": "टक्कर की आवाज़ अभी रास्ते में थी, और ज़मीन पहले हिल गई।"
+    },
+    {
+     "ur": "زلزلے کی لہر پتھر کے اندر بہت تیز چلتی ہے۔",
+     "en": "An earthquake's wave travels very fast through rock.",
+     "hi": "ज़लज़ले की लहर पत्थर के अंदर बहुत तेज़ चलती है।"
+    },
+    {
+     "ur": "تین ہزار kilometre دور پہنچنے میں اسے شاید چھ minute لگے۔",
+     "en": "It needed perhaps six minutes to reach a place three thousand kilometres away.",
+     "hi": "तीन हज़ार किलोमीटर दूर पहुँचने में उसे शायद छह मिनट लगे।"
+    },
+    {
+     "ur": "زلزلہ کتنا بڑا تھا؟ دس، یا اس سے بھی اوپر۔",
+     "en": "How strong was it? Magnitude ten, or even more.",
+     "hi": "ज़लज़ला कितना बड़ा था? दस, या उससे भी ऊपर।"
+    },
+    {
+     "ur": "انسان نے جتنے زلزلے ناپے ہیں، ان میں سے ایک بھی دس کا نہیں۔",
+     "en": "No earthquake that people have ever measured has reached ten.",
+     "hi": "इंसान ने जितने ज़लज़ले नापे हैं, उनमें से एक भी दस का नहीं।"
+    },
+    {
+     "ur": "پانی کا ٹب ہلائیں تو پانی کنارے سے باہر اچھلتا ہے۔",
+     "en": "Shake a tub, and the water jumps over the edge.",
+     "hi": "पानी का टब हिलाएँ तो पानी किनारे से बाहर उछलता है।"
+    },
+    {
+     "ur": "دور کے سمندر اور دریا بھی شاید اسی طرح اچھلے ہوں گے۔",
+     "en": "Distant seas and rivers probably leaped in the same way.",
+     "hi": "दूर के समंदर और दरिया भी शायद इसी तरह उछले होंगे।"
+    },
+    {
+     "ur": "دس metre، یا شاید اس سے بہت اونچی لہریں، ایسی جگہ جہاں کوئی طوفان نہیں تھا۔",
+     "en": "Waves of ten metres, perhaps far more, in a place where there was no storm at all.",
+     "hi": "दस मीटर, या शायद उससे बहुत ऊँची लहरें, ऐसी जगह जहाँ कोई तूफ़ान नहीं था।"
+    },
+    {
+     "ur": "اور یہیں سے ہماری اگلی گواہی ملتی ہے۔",
+     "en": "And that is where our next witness comes from.",
+     "hi": "और यहीं से हमारी अगली गवाही मिलती है।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "map3d",
+     "cam": 0,
+     "weight": 1.4,
+     "params": {
+      "center": [
+       -98,
+       36
+      ],
+      "span": 60,
+      "markers": [
+       {
+        "label": "The crater",
+        "lat": 21.3,
+        "lon": -89.5,
+        "main": true
+       },
+       {
+        "label": "Tanis, North Dakota",
+        "lat": 46.0,
+        "lon": -103.8
+       }
+      ]
+     }
+    },
+    {
+     "scene": "globe",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "terrain",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "tanis",
+   "title_en": "The River of Dead Fish",
+   "sources": [
+    "tanis"
+   ],
+   "lines": [
+    {
+     "ur": "تین ہزار kilometre کے قریب دور، North Dakota میں ایک دریا تھا۔",
+     "en": "Some three thousand kilometres away, in North Dakota, there was a river.",
+     "hi": "तीन हज़ार किलोमीटर के क़रीब दूर, नॉर्थ डकोटा में एक दरिया था।"
+    },
+    {
+     "ur": "آج وہاں مٹی اور پتھر ہیں، اور ان کے اندر ایک عجیب ڈھیر۔",
+     "en": "Today there is a hill there, and inside it a strange heap.",
+     "hi": "आज वहाँ मिट्टी और पत्थर हैं, और उनके अंदर एक अजीब ढेर।"
+    },
+    {
+     "ur": "مچھلیاں، پودے، ایک کچھوا، سب ایک دوسرے پر پڑے ہوئے۔",
+     "en": "Fish, plants, a turtle, all thrown on top of one another.",
+     "hi": "मछलियाँ, पौधे, एक कछुआ, सब एक दूसरे पर पड़े हुए।"
+    },
+    {
+     "ur": "اور مچھلیوں کے گلپھڑوں میں؟ شیشے کے چھوٹے چھوٹے دانے!",
+     "en": "And in the gills of the fish? Tiny beads of glass!",
+     "hi": "और मछलियों के गलफड़ों में? शीशे के छोटे छोटे दाने!"
+    },
+    {
+     "ur": "لگتا ہے وہی دانے جو آسمان سے گر رہے تھے۔ مچھلیوں نے انہیں سانس کے ساتھ کھینچ لیا۔",
+     "en": "They seem to be the beads that fell from the sky. The fish had breathed them in.",
+     "hi": "लगता है वही दाने जो आसमान से गिर रहे थे। मछलियों ने उन्हें साँस के साथ खींच लिया।"
+    },
+    {
+     "ur": "Robert DePalma نے یہاں دو ہزار بارہ سے کھدائی کی۔",
+     "en": "Robert DePalma has been digging here since 2012.",
+     "hi": "रॉबर्ट डीपाल्मा ने यहाँ दो हज़ार बारह से खुदाई की।"
+    },
+    {
+     "ur": "اس کا کہنا ہے کہ یہ ٹکر کے دن ہی مرے تھے۔",
+     "en": "He believes they died on the very day of the impact.",
+     "hi": "उसका कहना है कि ये टक्कर के दिन ही मरे थे।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "map3d",
+     "cam": 0,
+     "weight": 1.4,
+     "params": {
+      "center": [
+       -98,
+       36
+      ],
+      "span": 60,
+      "markers": [
+       {
+        "label": "The crater",
+        "lat": 21.3,
+        "lon": -89.5,
+        "main": true
+       },
+       {
+        "label": "Tanis, North Dakota",
+        "lat": 46.0,
+        "lon": -103.8
+       }
+      ]
+     }
+    },
+    {
+     "scene": "excavation",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "laboratory",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "doubt",
+   "title_en": "Careful With a Good Story",
+   "sources": [
+    "tanis",
+    "kpg"
+   ],
+   "lines": [
+    {
+     "ur": "لیکن یہاں ذرا رکیں۔ اچھی کہانی ہمیشہ پوری سچ نہیں ہوتی۔",
+     "en": "But stop here for a moment. A good story is not always the whole truth.",
+     "hi": "लेकिन यहाँ ज़रा रुकें। अच्छी कहानी हमेशा पूरी सच नहीं होती।"
+    },
+    {
+     "ur": "دوسرے scientists نے اس جگہ کے بارے میں سخت سوال پوچھے ہیں۔",
+     "en": "Other scientists have asked hard questions about this site.",
+     "hi": "दूसरे साइंटिस्टों ने इस जगह के बारे में सख़्त सवाल पूछे हैं।"
+    },
+    {
+     "ur": "کچھ numbers پر سوال اٹھے، اور بحث چل رہی ہے۔",
+     "en": "Some of the numbers were questioned, and the argument goes on.",
+     "hi": "कुछ नंबरों पर सवाल उठे, और बहस चल रही है।"
+    },
+    {
+     "ur": "science میں یہی اصول ہے۔ جتنا بڑا دعویٰ، اتنا پکا ثبوت۔",
+     "en": "That is how science works. The bigger the claim, the stronger the proof must be.",
+     "hi": "साइंस में यही उसूल है। जितना बड़ा दावा, उतना पक्का सबूत।"
+    },
+    {
+     "ur": "اس لیے ہم یہ کہیں گے، شاید یہ وہی دن ہے۔",
+     "en": "So we will say this much: perhaps it is that day.",
+     "hi": "इस लिए हम ये कहेंगे, शायद ये वही दिन है।"
+    },
+    {
+     "ur": "لیکن ٹکر ہوئی تھی، اس پر اب تقریباً سب مانتے ہیں۔",
+     "en": "But that the impact happened, nearly everyone now agrees.",
+     "hi": "लेकिन टक्कर हुई थी, इस पर अब तक़रीबन सब मानते हैं।"
+    },
+    {
+     "ur": "اور اس کا سب سے پکا ثبوت خود گڑھے کے اندر تھا۔",
+     "en": "And the best proof of all was inside the crater itself.",
+     "hi": "और इसका सब से पक्का सबूत ख़ुद गड्ढे के अंदर था।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "archive",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "laboratory",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "excavation",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "drill",
+   "title_en": "Drilling Into the Day",
+   "sources": [
+    "natgeo",
+    "ut",
+    "crater"
+   ],
+   "lines": [
+    {
+     "ur": "دو ہزار سولہ میں scientists نے سمندر کے بیچ ایک drill کھڑی کی۔",
+     "en": "In 2016 scientists set up a drill in the sea above the crater.",
+     "hi": "दो हज़ार सोलह में साइंटिस्टों ने समंदर के बीच एक ड्रिल खड़ी की।"
+    },
+    {
+     "ur": "وہ دو مہینے تک نیچے سوراخ کرتے رہے، ایک kilometre سے بھی زیادہ گہرا۔",
+     "en": "For two months they drilled, more than a kilometre down.",
+     "hi": "वो दो महीने तक नीचे सुराख़ करते रहे, एक किलोमीटर से भी ज़्यादा गहरा।"
+    },
+    {
+     "ur": "تین تین metre کے پتھر کے ڈنڈے باہر آتے گئے۔",
+     "en": "Rods of rock came up, about three metres at a time.",
+     "hi": "तीन तीन मीटर के पत्थर के डंडे बाहर आते गए।"
+    },
+    {
+     "ur": "اور ان میں وہ پہلا دن لکھا ہوا تھا!",
+     "en": "And in them that first day was written!",
+     "hi": "और उनमें वो पहला दिन लिखा हुआ था!"
+    },
+    {
+     "ur": "نیچے پگھلا ہوا پتھر اور ٹوٹے ٹکڑے۔ پھر ریت، جو سمندر لایا۔",
+     "en": "Melted rock and broken pieces below, then sand that the sea brought in.",
+     "hi": "नीचे पिघला हुआ पत्थर और टूटे टुकड़े। फिर रेत, जो समंदर लाया।"
+    },
+    {
+     "ur": "ایک ہی دن میں ایک سو تیس metre ملبہ۔",
+     "en": "A hundred and thirty metres of debris, in a single day.",
+     "hi": "एक ही दिन में एक सौ तीस मीटर मलबा।"
+    },
+    {
+     "ur": "پتھروں کی تاریخ میں اتنی تیزی بہت کم دیکھی گئی ہے۔",
+     "en": "It is among the fastest pile-ups known in the history of the rocks.",
+     "hi": "पत्थरों की तारीख़ में इतनी तेज़ी बहुत कम देखी गई है।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "deep_sea",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "laboratory",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "timeline",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {
+      "events": [
+       {
+        "when": "1978",
+        "label": "A ring on a map"
+       },
+       {
+        "when": "1980",
+        "label": "The iridium"
+       },
+       {
+        "when": "1991",
+        "label": "The crater named"
+       },
+       {
+        "when": "2016",
+        "label": "The drill"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "key": "sulfur",
+   "title_en": "What Was Missing",
+   "sources": [
+    "natgeo",
+    "ut",
+    "kpg"
+   ],
+   "lines": [
+    {
+     "ur": "لیکن اصل راز وہ تھا جو وہاں نہیں تھا۔",
+     "en": "But the real secret was what was not there.",
+     "hi": "लेकिन असल राज़ वो था जो वहाँ नहीं था।"
+    },
+    {
+     "ur": "اس علاقے کے پتھروں میں sulphur بہت ہوتی ہے۔",
+     "en": "The rocks of that region are full of sulphur.",
+     "hi": "उस इलाक़े के पत्थरों में सल्फ़र बहुत होती है।"
+    },
+    {
+     "ur": "گڑھے کے پتھر میں وہ تقریباً تھی ہی نہیں۔",
+     "en": "In the rock from the crater there was almost none.",
+     "hi": "गड्ढे के पत्थर में वो तक़रीबन थी ही नहीं।"
+    },
+    {
+     "ur": "تو گئی کہاں؟",
+     "en": "So where did it go?",
+     "hi": "तो गई कहाँ?"
+    },
+    {
+     "ur": "آسمان میں۔ شاید تین سو ارب ton سے بھی زیادہ!",
+     "en": "Into the sky. Perhaps more than three hundred billion tons!",
+     "hi": "आसमान में। शायद तीन सौ अरब टन से भी ज़्यादा!"
+    },
+    {
+     "ur": "وہاں اس نے ایک چادر بنا لی، اور سورج کی روشنی روکنے لگی۔",
+     "en": "There it spread like a sheet and turned the sunlight away.",
+     "hi": "वहाँ उसने एक चादर बना ली, और सूरज की रौशनी रोकने लगी।"
+    },
+    {
+     "ur": "زیادہ تر دنیا کو پتھر نے نہیں مارا۔ اندھیرے نے مارا۔",
+     "en": "For most of the world the killer was not the rock. It was the dark.",
+     "hi": "ज़्यादातर दुनिया को पत्थर ने नहीं मारा। अँधेरे ने मारा।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "laboratory",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "mountains",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {
+      "style": "volcano"
+     }
+    },
+    {
+     "scene": "globe",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "place_luck",
+   "title_en": "A Few Minutes Later",
+   "sources": [
+    "natgeo",
+    "crater",
+    "kpg"
+   ],
+   "lines": [
+    {
+     "ur": "یہاں ایک بات سوچنے والی ہے۔",
+     "en": "Here is something to think about.",
+     "hi": "यहाँ एक बात सोचने वाली है।"
+    },
+    {
+     "ur": "زمین گھوم رہی ہے۔ پتھر ذرا دیر سے آتا، تو کہیں اور گرتا۔",
+     "en": "The Earth is turning. Had the rock come a little later, it would have fallen somewhere else.",
+     "hi": "ज़मीन घूम रही है। पत्थर ज़रा देर से आता, तो कहीं और गिरता।"
+    },
+    {
+     "ur": "شاید گہرے سمندر میں، جہاں یہ sulphur والے پتھر نہیں ہیں۔",
+     "en": "Perhaps in a deep ocean, without all that sulphur in the rocks.",
+     "hi": "शायद गहरे समंदर में, जहाँ ये सल्फ़र वाले पत्थर नहीं हैं।"
+    },
+    {
+     "ur": "لہر آتی، آگ لگتی۔ لیکن شاید اتنا لمبا اندھیرا نہ ہوتا۔",
+     "en": "There would have been waves and fires. But perhaps not so long a darkness.",
+     "hi": "लहर आती, आग लगती। लेकिन शायद इतना लंबा अँधेरा न होता।"
+    },
+    {
+     "ur": "چند minute کا فرق، اور پوری دنیا کی کہانی بدل جاتی۔",
+     "en": "A difference of a few minutes, and the whole story of the world would have changed.",
+     "hi": "चंद मिनट का फ़र्क़, और पूरी दुनिया की कहानी बदल जाती।"
+    },
+    {
+     "ur": "شاید کچھ dinosaur بچ جاتے۔",
+     "en": "Perhaps some dinosaurs would have lived.",
+     "hi": "शायद कुछ डायनासोर बच जाते।"
+    },
+    {
+     "ur": "اور شاید آج یہ video دیکھنے والا کوئی نہ ہوتا۔",
+     "en": "And perhaps nobody would be here today to watch this video.",
+     "hi": "और शायद आज ये वीडियो देखने वाला कोई न होता।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "globe",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "map3d",
+     "cam": 0,
+     "weight": 1.4,
+     "params": {
+      "center": [
+       -88,
+       24
+      ],
+      "span": 40,
+      "highlight": [
+       "Mexico"
+      ],
+      "markers": [
+       {
+        "label": "The crater",
+        "lat": 21.3,
+        "lon": -89.5,
+        "main": true
+       },
+       {
+        "label": "Texas",
+        "lat": 31,
+        "lon": -98
+       }
+      ]
+     }
+    },
+    {
+     "scene": "deep_sea",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "night",
+   "title_en": "The Long Night",
+   "sources": [
+    "kpg",
+    "crater"
+   ],
+   "lines": [
+    {
+     "ur": "اگلے دنوں میں سورج نظر نہیں آیا۔",
+     "en": "In the days that followed, the sun did not come through.",
+     "hi": "अगले दिनों में सूरज नज़र नहीं आया।"
+    },
+    {
+     "ur": "دھول، دھواں اور sulphur نے پورا آسمان ڈھانپ لیا تھا۔",
+     "en": "Dust, soot and sulphur had covered the whole sky.",
+     "hi": "धूल, धुआँ और सल्फ़र ने पूरा आसमान ढाँप लिया था।"
+    },
+    {
+     "ur": "ایک اندازہ ہے کہ یہ اندھیرا دو سال یا اس سے زیادہ رہا۔",
+     "en": "By one estimate the darkness lasted two years or more.",
+     "hi": "एक अंदाज़ा है कि ये अँधेरा दो साल या उससे ज़्यादा रहा।"
+    },
+    {
+     "ur": "گرم دنیا اچانک جمنے لگی، اور کم سے کم تین سال تک ٹھنڈ رہی۔",
+     "en": "The warm world began to freeze, and stayed cold for at least three years.",
+     "hi": "गर्म दुनिया अचानक जमने लगी, और कम से कम तीन साल तक ठंड रही।"
+    },
+    {
+     "ur": "پودوں کو کھانا بنانے کے لیے روشنی چاہیے۔ روشنی نہیں، تو پودے نہیں۔",
+     "en": "Plants need light to make their food. No light, no plants.",
+     "hi": "पौधों को खाना बनाने के लिए रौशनी चाहिए। रौशनी नहीं, तो पौधे नहीं।"
+    },
+    {
+     "ur": "پودے نہیں، تو انہیں کھانے والے نہیں۔",
+     "en": "No plants, then none of those who eat plants.",
+     "hi": "पौधे नहीं, तो उन्हें खाने वाले नहीं।"
+    },
+    {
+     "ur": "وہ مرے، تو T. rex کے پاس بھی کچھ نہیں بچا۔",
+     "en": "When they died, nothing was left for T. rex either.",
+     "hi": "वो मरे, तो टी रेक्स के पास भी कुछ नहीं बचा।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "hourglass",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "mountains",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "terrain",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "sea_dead",
+   "title_en": "The Sea Goes Quiet",
+   "sources": [
+    "kpg",
+    "crater"
+   ],
+   "lines": [
+    {
+     "ur": "سمندر میں بھی یہی ہوا۔",
+     "en": "The same thing happened in the sea.",
+     "hi": "समंदर में भी यही हुआ।"
+    },
+    {
+     "ur": "وہاں ہر چیز کی بنیاد ایک ننھا سا پودا ہے، جو آنکھ سے نظر بھی نہیں آتا۔",
+     "en": "There everything depends on tiny plant-like life that you cannot even see.",
+     "hi": "वहाँ हर चीज़ की बुनियाद एक नन्हा सा पौधा है, जो आँख से नज़र भी नहीं आता।"
+    },
+    {
+     "ur": "روشنی گئی، تو وہ گیا۔ پھر چھوٹی مچھلی، پھر بڑی۔",
+     "en": "The light went, and it went. Then the small fish, then the big ones.",
+     "hi": "रौशनी गई, तो वो गया। फिर छोटी मछली, फिर बड़ी।"
+    },
+    {
+     "ur": "آسمان سے تیزاب والی بارش بھی ہوئی ہوگی۔",
+     "en": "Acid rain may have fallen as well.",
+     "hi": "आसमान से तेज़ाब वाली बारिश भी हुई होगी।"
+    },
+    {
+     "ur": "سمندر کے بڑے بڑے شکاری، جو dinosaur جتنے بڑے تھے، ختم ہو گئے۔",
+     "en": "The great hunters of the sea, as big as dinosaurs, were finished.",
+     "hi": "समंदर के बड़े बड़े शिकारी, जो डायनासोर जितने बड़े थे, ख़त्म हो गए।"
+    },
+    {
+     "ur": "ہر چار قسم کے جانداروں میں سے تین غائب۔",
+     "en": "Three out of every four kinds of living things were gone.",
+     "hi": "हर चार क़िस्म के जानदारों में से तीन ग़ायब।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "deep_sea",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "globe",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "deep_sea",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "rule",
+   "title_en": "The Rule of Twenty-Five Kilos",
+   "sources": [
+    "kpg"
+   ],
+   "lines": [
+    {
+     "ur": "لیکن کچھ بچے بھی۔ اور ان میں ایک عجیب اصول نظر آتا ہے۔",
+     "en": "But some did survive. And there is a curious rule in it.",
+     "hi": "लेकिन कुछ बचे भी। और उनमें एक अजीब उसूल नज़र आता है।"
+    },
+    {
+     "ur": "خشکی پر پچیس kilo سے بھاری تقریباً کوئی نہیں بچا۔",
+     "en": "On land, almost nothing heavier than twenty-five kilos survived.",
+     "hi": "ख़ुश्की पर पच्चीस किलो से भारी तक़रीबन कोई नहीं बचा।"
+    },
+    {
+     "ur": "یعنی تقریباً ایک بڑے کتے جتنا۔",
+     "en": "That is about the size of a dog.",
+     "hi": "यानी तक़रीबन एक बड़े कुत्ते जितना।"
+    },
+    {
+     "ur": "بڑا جسم زیادہ کھانا مانگتا ہے، اور کھانا تھا ہی نہیں۔",
+     "en": "A big body needs a lot of food, and there was no food.",
+     "hi": "बड़ा जिस्म ज़्यादा खाना माँगता है, और खाना था ही नहीं।"
+    },
+    {
+     "ur": "چھوٹے جانور ایک بیج پر، ایک کیڑے پر دن نکال لیتے۔",
+     "en": "A small animal can live through a day on a few seeds or insects.",
+     "hi": "छोटे जानवर एक बीज पर, एक कीड़े पर दिन निकाल लेते।"
+    },
+    {
+     "ur": "کروڑوں سال بڑا ہونا طاقت تھی۔ اس دن کے بعد وہی کمزوری بن گئی۔",
+     "en": "For millions of years, being big was a strength. After that day it was a weakness.",
+     "hi": "करोड़ों साल बड़ा होना ताक़त थी। उस दिन के बाद वही कमज़ोरी बन गई।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "bars",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {
+      "title": "Kinds of living things",
+      "values": [
+       75,
+       25
+      ],
+      "labels": [
+       "Died out",
+       "Survived"
+      ],
+      "unit": "%"
+     }
+    },
+    {
+     "scene": "terrain",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "cave",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "croc",
+   "title_en": "How the Crocodile Made It",
+   "sources": [
+    "kpg"
+   ],
+   "lines": [
+    {
+     "ur": "تو مگرمچھ کیسے بچ گیا؟ وہ تو چھوٹا نہیں!",
+     "en": "Then how did the crocodile make it? It is not small!",
+     "hi": "तो मगरमच्छ कैसे बच गया? वो तो छोटा नहीं!"
+    },
+    {
+     "ur": "اس کا راز ہے، سستی۔",
+     "en": "Its secret is laziness.",
+     "hi": "उसका राज़ है, सुस्ती।"
+    },
+    {
+     "ur": "مگرمچھ مہینوں تک بغیر کھائے رہ سکتا ہے۔",
+     "en": "A crocodile can go for months without eating.",
+     "hi": "मगरमच्छ महीनों तक बग़ैर खाए रह सकता है।"
+    },
+    {
+     "ur": "وہ پانی میں رہا، اور انتظار کرتا رہا۔",
+     "en": "It lived in the water, it dug itself in, and it waited.",
+     "hi": "वो पानी में रहा, और इंतज़ार करता रहा।"
+    },
+    {
+     "ur": "کچھوے بھی بچ گئے۔ سو میں سے اسی سے زیادہ قسمیں!",
+     "en": "Turtles made it as well. More than eighty kinds out of every hundred!",
+     "hi": "कछुए भी बच गए। सौ में से अस्सी से ज़्यादा क़िस्में!"
+    },
+    {
+     "ur": "جو آہستہ جیتا تھا، اس کا موقع زیادہ تھا۔",
+     "en": "Those who lived slowly had the better chance.",
+     "hi": "जो आहिस्ता जीता था, उसका मौक़ा ज़्यादा था।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "terrain",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "cave",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "hourglass",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "birds",
+   "title_en": "The Dinosaur in Your Garden",
+   "sources": [
+    "kpg"
+   ],
+   "lines": [
+    {
+     "ur": "اور اب وہ بات جو بہت لوگوں کو نہیں پتا۔",
+     "en": "And now something that many people do not know.",
+     "hi": "और अब वो बात जो बहुत लोगों को नहीं पता।"
+    },
+    {
+     "ur": "سارے dinosaur نہیں مرے۔",
+     "en": "Not all the dinosaurs died.",
+     "hi": "सारे डायनासोर नहीं मरे।"
+    },
+    {
+     "ur": "ان کی ایک شاخ کے پر تھے۔ وہ چھوٹے تھے۔",
+     "en": "One branch of them had wings. They were small.",
+     "hi": "उनकी एक शाख़ के पर थे। वो छोटे थे।"
+    },
+    {
+     "ur": "شاید کچھ پانی کے پاس چھپ گئے، کچھ بلوں میں۔",
+     "en": "Some may have sheltered near water, some in holes.",
+     "hi": "शायद कुछ पानी के पास छुप गए, कुछ बिलों में।"
+    },
+    {
+     "ur": "وہ بچ گئے۔ آج ہم انہیں پرندے کہتے ہیں۔",
+     "en": "They lived. Today we call them birds.",
+     "hi": "वो बच गए। आज हम उन्हें परिंदे कहते हैं।"
+    },
+    {
+     "ur": "جی ہاں! آپ کی کھڑکی پر بیٹھی چڑیا dinosaur کی اولاد ہے۔",
+     "en": "Yes! The sparrow on your window is a child of the dinosaurs.",
+     "hi": "जी हाँ! आपकी खिड़की पर बैठी चिड़िया डायनासोर की औलाद है।"
+    },
+    {
+     "ur": "اور مرغی بھی۔",
+     "en": "And so is the chicken.",
+     "hi": "और मुर्ग़ी भी।"
+    },
+    {
+     "ur": "یعنی اگلی بار جب آپ chicken کھائیں، تو یاد رکھیں، plate میں T. rex کا دور کا رشتے دار ہے!",
+     "en": "So the next time you eat chicken, remember: a distant relative of T. rex is on your plate!",
+     "hi": "यानी अगली बार जब आप चिकन खाएँ, तो याद रखें, प्लेट में टी रेक्स का दूर का रिश्तेदार है!"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "mountains",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "terrain",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "cave",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "ferns",
+   "title_en": "The First Green",
+   "sources": [
+    "kpg"
+   ],
+   "lines": [
+    {
+     "ur": "پھر آہستہ آہستہ آسمان صاف ہونے لگا۔",
+     "en": "Then, slowly, the sky began to clear.",
+     "hi": "फिर आहिस्ता आहिस्ता आसमान साफ़ होने लगा।"
+    },
+    {
+     "ur": "جلی ہوئی زمین پر سب سے پہلے کیا اگا؟",
+     "en": "What grew first on the burned ground?",
+     "hi": "जली हुई ज़मीन पर सब से पहले क्या उगा?"
+    },
+    {
+     "ur": "fern۔ وہی پتوں والا پودا جو لوگ گملے میں رکھتے ہیں۔",
+     "en": "Ferns. The same leafy plant that people keep in pots.",
+     "hi": "फ़र्न। वही पत्तों वाला पौधा जो लोग गमले में रखते हैं।"
+    },
+    {
+     "ur": "کچھ جگہوں پر سینکڑوں سال تک زیادہ تر بس دو قسم کے fern تھے!",
+     "en": "In some places, for hundreds of years, there were mainly just two kinds of fern!",
+     "hi": "कुछ जगहों पर सैकड़ों साल तक ज़्यादातर बस दो क़िस्म के फ़र्न थे!"
+    },
+    {
+     "ur": "بس خاموش، ہری، خالی زمین۔",
+     "en": "A quiet, green, empty land.",
+     "hi": "बस ख़ामोश, हरी, ख़ाली ज़मीन।"
+    },
+    {
+     "ur": "rain forest کو پہلے جیسا ہونے میں ساٹھ لاکھ سال لگے۔",
+     "en": "The rain forest needed about six million years to recover its variety.",
+     "hi": "रेन फ़ॉरेस्ट को पहले जैसा होने में साठ लाख साल लगे।"
+    },
+    {
+     "ur": "اور زندگی کو ایک گھر وہاں ملا جہاں کوئی سوچ بھی نہیں سکتا، اسی گڑھے کے اندر!",
+     "en": "And life found one home where nobody would think of looking: inside the crater itself!",
+     "hi": "और ज़िंदगी को एक घर वहाँ मिला जहाँ कोई सोच भी नहीं सकता, उसी गड्ढे के अंदर!"
+    },
+    {
+     "ur": "ٹوٹے ہوئے پتھروں کے بیچ گرم پانی لاکھوں سال چلتا رہا۔",
+     "en": "Between the broken rocks hot water kept moving for hundreds of thousands of years.",
+     "hi": "टूटे हुए पत्थरों के बीच गर्म पानी लाखों साल चलता रहा।"
+    },
+    {
+     "ur": "جس جگہ نے سب کو مارا، وہیں چھوٹی چھوٹی زندگی دوبارہ پلنے لگی۔",
+     "en": "The place that had killed so much became a shelter for tiny life.",
+     "hi": "जिस जगह ने सब को मारा, वहीं छोटी छोटी ज़िंदगी दोबारा पलने लगी।"
+    },
+    {
+     "ur": "زندگی رکی نہیں۔ بس اس نے نیا راستہ لے لیا۔",
+     "en": "Life did not stop. It only took a new road.",
+     "hi": "ज़िंदगी रुकी नहीं। बस उसने नया रास्ता ले लिया।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "terrain",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "hourglass",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "mountains",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "us",
+   "title_en": "The Small Ones Come Out",
+   "sources": [
+    "kpg"
+   ],
+   "lines": [
+    {
+     "ur": "اور ان چوہے جتنے mammals کا کیا ہوا؟",
+     "en": "And what became of those rat-sized mammals?",
+     "hi": "और उन चूहे जितने मैमल्स का क्या हुआ?"
+    },
+    {
+     "ur": "وہ بلوں سے باہر آئے۔ اور باہر کوئی بڑا نہیں تھا۔",
+     "en": "They came out of their holes. And nobody was there.",
+     "hi": "वो बिलों से बाहर आए। और बाहर कोई बड़ा नहीं था।"
+    },
+    {
+     "ur": "نہ T. rex، جس سے ڈرنا پڑے۔",
+     "en": "No T. rex to be afraid of.",
+     "hi": "न टी रेक्स, जिससे डरना पड़े।"
+    },
+    {
+     "ur": "سات لاکھ سال میں ان میں سے کچھ پچاس kilo کے ہو گئے۔",
+     "en": "Within seven hundred thousand years some of them weighed fifty kilos.",
+     "hi": "सात लाख साल में उनमें से कुछ पचास किलो के हो गए।"
+    },
+    {
+     "ur": "پھر ان سے ہاتھی بنے، whale بنی، شیر بنے۔",
+     "en": "From them came elephants, whales and lions.",
+     "hi": "फिर उनसे हाथी बने, व्हेल बनी, शेर बने।"
+    },
+    {
+     "ur": "اور بہت بعد میں، ہم۔",
+     "en": "And, much later, us.",
+     "hi": "और बहुत बाद में, हम।"
+    },
+    {
+     "ur": "ہم سب ان چھوٹے سے جانوروں کی اولاد ہیں جو اس دن کے بعد بھی زندہ رہے۔",
+     "en": "All of us come from small creatures that lived through that day.",
+     "hi": "हम सब उन छोटे से जानवरों की औलाद हैं जो उस दिन के बाद भी ज़िंदा रहे।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "cave",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "terrain",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "globe",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "volcanoes",
+   "title_en": "Was It Only the Rock?",
+   "sources": [
+    "kpg",
+    "crater"
+   ],
+   "lines": [
+    {
+     "ur": "ایک سوال ابھی باقی ہے۔ کیا اکیلا پتھر ذمے دار تھا؟",
+     "en": "One question remains. Was the rock alone to blame?",
+     "hi": "एक सवाल अभी बाक़ी है। क्या अकेला पत्थर ज़िम्मेदार था?"
+    },
+    {
+     "ur": "اسی زمانے میں برصغیر میں بہت بڑے volcano پھٹ رہے تھے۔",
+     "en": "In that same age enormous volcanoes were erupting in the subcontinent.",
+     "hi": "उसी ज़माने में बर्र-ए-सग़ीर में बहुत बड़े वॉल्केनो फट रहे थे।"
+    },
+    {
+     "ur": "اس جگہ کو Deccan کہتے ہیں، اور وہاں لاوا لاکھوں سال نکلتا رہا۔",
+     "en": "The place is called the Deccan, and the lava flowed on and off for hundreds of thousands of years.",
+     "hi": "उस जगह को डेक्कन कहते हैं, और वहाँ लावा लाखों साल निकलता रहा।"
+    },
+    {
+     "ur": "کچھ scientists کہتے ہیں، دنیا پہلے ہی کمزور ہو چکی تھی۔",
+     "en": "Some scientists think the world had already been weakened.",
+     "hi": "कुछ साइंटिस्ट कहते हैं, दुनिया पहले ही कमज़ोर हो चुकी थी।"
+    },
+    {
+     "ur": "دو ہزار دس میں اکتالیس scientists نے سارا ثبوت دیکھا۔",
+     "en": "In 2010 forty-one scientists went through all the evidence.",
+     "hi": "दो हज़ार दस में इकतालीस साइंटिस्टों ने सारा सबूत देखा।"
+    },
+    {
+     "ur": "ان کا فیصلہ تھا، اصل وجہ وہی پتھر تھا۔",
+     "en": "Their verdict: the main cause was the rock.",
+     "hi": "उनका फ़ैसला था, असल वजह वही पत्थर था।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "mountains",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {
+      "style": "volcano"
+     }
+    },
+    {
+     "scene": "map3d",
+     "cam": 0,
+     "weight": 1.4,
+     "params": {
+      "center": [
+       76,
+       20
+      ],
+      "span": 36,
+      "markers": [
+       {
+        "label": "Deccan lava",
+        "lat": 18.8,
+        "lon": 75,
+        "main": true
+       }
+      ]
+     }
+    },
+    {
+     "scene": "archive",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "today",
+   "title_en": "The Hole Today",
+   "sources": [
+    "crater"
+   ],
+   "lines": [
+    {
+     "ur": "آج اس جگہ کوئی جائے، تو کیا نظر آئے گا؟",
+     "en": "What would you see if you went there today?",
+     "hi": "आज उस जगह कोई जाए, तो क्या नज़र आएगा?"
+    },
+    {
+     "ur": "کچھ بھی نہیں!",
+     "en": "Nothing at all!",
+     "hi": "कुछ भी नहीं!"
+    },
+    {
+     "ur": "Mexico کا ایک خوبصورت کنارہ، دھوپ، اور لوگ۔",
+     "en": "A beautiful coast in Mexico, sunshine, and people.",
+     "hi": "मेक्सिको का एक ख़ूबसूरत किनारा, धूप, और लोग।"
+    },
+    {
+     "ur": "گڑھا ایک kilometre نیچے دبا ہوا ہے، کچھ زمین کے نیچے، کچھ سمندر کے۔",
+     "en": "The crater lies buried about a kilometre down, partly under land and partly under the sea.",
+     "hi": "गड्ढा एक किलोमीटर नीचे दबा हुआ है, कुछ ज़मीन के नीचे, कुछ समंदर के।"
+    },
+    {
+     "ur": "لیکن ایک نشانی باقی ہے۔ زمین پر پانی کے قدرتی کنوئیں، ایک گول لکیر میں۔",
+     "en": "But one sign remains. Natural wells of water in the ground, set along a curved line.",
+     "hi": "लेकिन एक निशानी बाक़ी है। ज़मीन पर पानी के क़ुदरती कुएँ, एक गोल लकीर में।"
+    },
+    {
+     "ur": "انہیں cenote کہتے ہیں، اور یہ لکیر اسی گڑھے کے کنارے کے ساتھ ساتھ چلتی ہے۔",
+     "en": "They are called cenotes, and the line follows the edge of the crater.",
+     "hi": "उन्हें सेनोटे कहते हैं, और ये लकीर उसी गड्ढे के किनारे के साथ साथ चलती है।"
+    },
+    {
+     "ur": "گڑھے کے بیچ کے پاس ایک چھوٹا سا شہر ہے، Chicxulub۔ وہاں چوک میں اس دن کی یاد کا پتھر لگا ہے۔",
+     "en": "Near the middle of the crater is a small town, Chicxulub. In its square stands a stone in memory of that day.",
+     "hi": "गड्ढे के बीच के पास एक छोटा सा शहर है, चिक्शुलूब। वहाँ चौक में उस दिन की याद का पत्थर लगा है।"
+    },
+    {
+     "ur": "وہاں کے لوگ اس کے اوپر رہتے ہیں، سوتے ہیں، شادیاں کرتے ہیں۔",
+     "en": "People live on top of it, sleep on top of it, and hold their weddings on top of it.",
+     "hi": "वहाँ के लोग इसके ऊपर रहते हैं, सोते हैं, शादियाँ करते हैं।"
+    },
+    {
+     "ur": "اور ان کے پاؤں کے نیچے وہ دن سو رہا ہے۔",
+     "en": "And under their feet that day lies asleep.",
+     "hi": "और उनके पाँव के नीचे वो दिन सो रहा है।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "map3d",
+     "cam": 0,
+     "weight": 1.4,
+     "params": {
+      "center": [
+       -88,
+       24
+      ],
+      "span": 40,
+      "highlight": [
+       "Mexico"
+      ],
+      "markers": [
+       {
+        "label": "The crater",
+        "lat": 21.3,
+        "lon": -89.5,
+        "main": true
+       },
+       {
+        "label": "Texas",
+        "lat": 31,
+        "lon": -98
+       }
+      ]
+     }
+    },
+    {
+     "scene": "excavation",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "modern_city",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "end",
+   "title_en": "Could It Happen Again?",
+   "sources": [
+    "natgeo",
+    "crater",
+    "kpg"
+   ],
+   "lines": [
+    {
+     "ur": "کیا یہ پھر ہو سکتا ہے؟",
+     "en": "Could it happen again?",
+     "hi": "क्या ये फिर हो सकता है?"
+    },
+    {
+     "ur": "ایک scientist کا جواب ہے، سوال یہ نہیں کہ ہوگا یا نہیں۔ سوال ہے، کب۔",
+     "en": "One scientist answers: it is not a question of if. It is a matter of when.",
+     "hi": "एक साइंटिस्ट का जवाब है, सवाल ये नहीं कि होगा या नहीं। सवाल है, कब।"
+    },
+    {
+     "ur": "لیکن ایک فرق ہے۔",
+     "en": "But there is one difference.",
+     "hi": "लेकिन एक फ़र्क़ है।"
+    },
+    {
+     "ur": "dinosaur آسمان کی طرف دیکھ سکتے تھے، سمجھ نہیں سکتے تھے۔",
+     "en": "The dinosaurs could look at the sky, but they could not understand it.",
+     "hi": "डायनासोर आसमान की तरफ़ देख सकते थे, समझ नहीं सकते थे।"
+    },
+    {
+     "ur": "ہم سمجھ سکتے ہیں۔ ہمارے پاس telescope ہیں، اور ہم دیکھ رہے ہیں۔",
+     "en": "We can. We have telescopes, and we are watching.",
+     "hi": "हम समझ सकते हैं। हमारे पास टेलिस्कोप हैं, और हम देख रहे हैं।"
+    },
+    {
+     "ur": "ایک برے دن نے ہمیں یہ دنیا دی۔ اسے سنبھال کر رکھنا اب ہمارا کام ہے۔",
+     "en": "One terrible day gave us this world. Taking care of it is up to us.",
+     "hi": "एक बुरे दिन ने हमें ये दुनिया दी। इसे सँभाल कर रखना अब हमारा काम है।"
+    },
+    {
+     "ur": "آپ بتائیں، اگر وہ پتھر نہ گرتا، تو کیا آج زمین پر dinosaur ہوتے؟",
+     "en": "Tell us: if that rock had missed, would dinosaurs still be here today?",
+     "hi": "आप बताएँ, अगर वो पत्थर न गिरता, तो क्या आज ज़मीन पर डायनासोर होते?"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "planet",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "radio_dishes",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "globe",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  }
+ ],
+ "shorts": [
+  {
+   "slug": "hidden-ring",
+   "title_en": "An Oil Company Found the Dinosaur Killer",
+   "sources": [
+    "crater"
+   ],
+   "lines": [
+    {
+     "ur": "تیل ڈھونڈنے والوں کو وہ جگہ مل گئی جس نے dinosaur کو مارا!",
+     "en": "People looking for oil found the place that killed the dinosaurs!",
+     "hi": "तेल ढूँढने वालों को वो जगह मिल गई जिसने डायनासोर को मारा!"
+    },
+    {
+     "ur": "انیس سو اٹھہتر، Mexico۔ Glen Penfield جہاز سے زمین کا نقشہ بنا رہا تھا۔",
+     "en": "Mexico, 1978. Glen Penfield was working on a map made from a plane.",
+     "hi": "उन्नीस सौ अठहत्तर, मेक्सिको। ग्लेन पेनफ़ील्ड जहाज़ से ज़मीन का नक़्शा बना रहा था।"
+    },
+    {
+     "ur": "نقشے پر ایک گول دائرہ نکلا، ایک سو اسی kilometre چوڑا۔",
+     "en": "A ring appeared on the map, a hundred and eighty kilometres wide.",
+     "hi": "नक़्शे पर एक गोल दायरा निकला, एक सौ अस्सी किलोमीटर चौड़ा।"
+    },
+    {
+     "ur": "اس نے کہا، یہاں کوئی بہت بڑی چیز گری ہے۔",
+     "en": "He said: something very big fell here.",
+     "hi": "उसने कहा, यहाँ कोई बहुत बड़ी चीज़ गिरी है।"
+    },
+    {
+     "ur": "company نے کہا، volcano ہے۔",
+     "en": "The company said: it is a volcano.",
+     "hi": "कंपनी ने कहा, वॉल्केनो है।"
+    },
+    {
+     "ur": "تیرہ سال بعد scientists نے بتایا کہ وہ ٹھیک کہہ رہا تھا۔",
+     "en": "Thirteen years later scientists announced that he had been right.",
+     "hi": "तेरह साल बाद साइंटिस्टों ने बताया कि वो ठीक कह रहा था।"
+    },
+    {
+     "ur": "یہی وہ گڑھا تھا، چھ کروڑ ساٹھ لاکھ سال پرانا!",
+     "en": "This was the crater, sixty-six million years old!",
+     "hi": "यही वो गड्ढा था, छह करोड़ साठ लाख साल पुराना!"
+    },
+    {
+     "ur": "جواب نقشے پر تھا، بس کسی نے مانا نہیں۔",
+     "en": "The answer was on the map. Nobody had believed it.",
+     "hi": "जवाब नक़्शे पर था, बस किसी ने माना नहीं।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "airplane",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "map3d",
+     "cam": 0,
+     "weight": 1.4,
+     "params": {
+      "center": [
+       -88,
+       24
+      ],
+      "span": 40,
+      "highlight": [
+       "Mexico"
+      ],
+      "markers": [
+       {
+        "label": "The crater",
+        "lat": 21.3,
+        "lon": -89.5,
+        "main": true
+       },
+       {
+        "label": "Texas",
+        "lat": 31,
+        "lon": -98
+       }
+      ]
+     }
+    },
+    {
+     "scene": "archive",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "planet",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "slug": "bird",
+   "title_en": "The Dinosaur on Your Window",
+   "sources": [
+    "kpg"
+   ],
+   "lines": [
+    {
+     "ur": "آپ کی کھڑکی پر بیٹھی چڑیا اصل میں ایک dinosaur ہے!",
+     "en": "The sparrow on your window is really a dinosaur!",
+     "hi": "आपकी खिड़की पर बैठी चिड़िया असल में एक डायनासोर है!"
+    },
+    {
+     "ur": "چھ کروڑ ساٹھ لاکھ سال پہلے آسمان سے ایک پتھر گرا، دس kilometre چوڑا۔",
+     "en": "Sixty-six million years ago a rock ten kilometres wide fell from the sky.",
+     "hi": "छह करोड़ साठ लाख साल पहले आसमान से एक पत्थर गिरा, दस किलोमीटर चौड़ा।"
+    },
+    {
+     "ur": "دھول نے سورج کو چھپا لیا، اور پودے مر گئے۔",
+     "en": "Dust hid the sun, and the plants died.",
+     "hi": "धूल ने सूरज को छुपा लिया, और पौधे मर गए।"
+    },
+    {
+     "ur": "خشکی پر پچیس kilo سے بھاری تقریباً کوئی نہیں بچا۔",
+     "en": "On land almost nothing heavier than twenty-five kilos survived.",
+     "hi": "ख़ुश्की पर पच्चीस किलो से भारी तक़रीबन कोई नहीं बचा।"
+    },
+    {
+     "ur": "لیکن dinosaur کی ایک شاخ چھوٹی تھی، اور اس کے پر تھے۔",
+     "en": "But one branch of the dinosaurs was small, and had wings.",
+     "hi": "लेकिन डायनासोर की एक शाख़ छोटी थी, और उसके पर थे।"
+    },
+    {
+     "ur": "وہ بچ گئی۔ آج ہم اسے پرندے کہتے ہیں۔",
+     "en": "That branch lived. Today we call them birds.",
+     "hi": "वो बच गई। आज हम उसे परिंदे कहते हैं।"
+    },
+    {
+     "ur": "یعنی dinosaur ختم نہیں ہوئے۔ وہ آپ کے گھر کے باہر گا رہے ہیں!",
+     "en": "So the dinosaurs never ended. They are singing outside your house!",
+     "hi": "यानी डायनासोर ख़त्म नहीं हुए। वो आपके घर के बाहर गा रहे हैं!"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "terrain",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "globe",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "cave",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "terrain",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  }
+ ]
+}

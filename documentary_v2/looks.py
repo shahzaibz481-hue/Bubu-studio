@@ -115,7 +115,7 @@ def dress(pack: dict[str, Any], bundle: Path, remembered: list[dict[str, Any]], 
     """The same script with a look of its own. Returns the pack for this film and what has to be remembered about it."""
     out = copy.deepcopy(pack); rng = random.Random(int(hashlib.sha1(pid.encode()).hexdigest()[:8], 16)); past = [r for r in remembered if r["pid"] != pid]; near = past[-REST:]; sections = out["chapters"] + out["shorts"]; [sec.update(shots=[s for s in sec['shots'] if s['scene'] in packs.DATA_SCENES | places.OLD_LOOK]) for sec in sections if not new_places]; texts = told(sections); everything = " ".join(texts); subject = pack.get("subject") or pack["title_en"]; folder = bundle / "look"; folder.mkdir(parents=True, exist_ok=True)
     mood = mood_of(everything); suits = [p for p in PALETTES if p[0] in FITTING[mood]]; pal = next((p for p in PALETTES if p[0] == palette), None) or least_used(suits, [p[0] for p in suits], [r.get("palette", "") for r in past], rng); ways = least_used(WAYS, ["+".join(w) for w in WAYS], [r.get("ways", "") for r in past], rng); mid = tuple(int(pal[2][i:i + 2], 16) / 255 for i in (1, 3, 5)); tones = (pal[1], pal[3], "#" + "".join(f"{round((.62 * c + .38 * w) * 255):02x}" for c, w in zip(mid, (.60, .50, .40))))      # old prints: warm, with a touch of the film's colour
-    find = lambda: (collect or imagery.collect)(subject, pages_of(pack), texts, folder, tones, {t for r in past for t in r.get("pictures", [])}, words_for(pack))
+    find = lambda: (collect or imagery.collect)(subject, pages_of(pack), texts, folder, tones, {t for r in past for t in r.get("pictures", [])}, words_for(pack), 34 if len(pack["chapters"]) < 12 else 66)
     pics: list[dict[str, Any]] = []
     for attempt in range(tries):         # a busy Wikimedia is asked again later: a film without its own pictures is the exception
         if attempt: time.sleep(300)
@@ -171,6 +171,10 @@ def dress(pack: dict[str, Any], bundle: Path, remembered: list[dict[str, Any]], 
     lead = opening.get(0, (None, None))[1]; given = {opening[0][0]: (lead, False)} if lead else {}; kept = {p["file"] for c, (_, p) in opening.items() if c and p is not lead} if len(pics) >= 12 else set(); given |= assign([x for x in needs if x[0] < chapters and x not in given], texts, [p for p in pics if p["file"] not in kept], start=given, said=said); shorts = [x for x in needs if x[0] >= len(out["chapters"])]
     for c in sorted({x[0] for x in shorts}):
         first = {opening[c][0]: (opening[c][1], False)} if c in opening else {}; given |= first | assign([x for x in shorts if x[0] == c and x not in first], texts, pics, 4, given | first, True, said)      # what the documentary has not shown comes first
+    for c, row in enumerate(plans):      # a long film can use up its photographs: then one more view of a place that fits what is said
+        for j in [j for j, x in enumerate(row) if x is None and (c, j) not in given]:
+            near_by = {row[k]["scene"] for k in (j - 1, j + 1) if 0 <= k < len(row) and row[k]}; names = sorted((n for _, n in places.fitting(texts[c], film) if new_places or places.split(n)[0] in places.OLD_LOOK), key=lambda n: (places.split(n)[0] in near_by, -places.hits(n, said[c, j]), uses.get(n, 0)))
+            row[j] = next((x for avoid in (taken, mine) for n in names if (x := place(said[c, j], n, {}, avoid))), None)
     shown = rooms = 0; last = ""; as_seen: set[tuple[str, str]] = set()
     for c, (sec, row) in enumerate(zip(sections, plans)):
         shots = []

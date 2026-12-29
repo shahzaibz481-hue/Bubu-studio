@@ -1,0 +1,2661 @@
+{
+ "id": "the-man-who-stole-tea",
+ "category_slug": "business-billionaires",
+ "title_en": "He Stole China's Biggest Secret: Tea",
+ "title_hi": "इस आदमी ने चीन से चाय कैसे चुराई?",
+ "subject": "Robert Fortune",
+ "summary_en": "For two thousand years only China knew how tea was made. In 1848 a British company paid a gardener to put on a disguise, walk in and take the secret away. This is the story of the leaf that started wars, moved millions and ended up in our cup.",
+ "keywords": [
+  "Robert Fortune",
+  "tea plantation",
+  "East India Company",
+  "Wardian case",
+  "Assam tea",
+  "history of tea",
+  "Wuyi mountains",
+  "business history"
+ ],
+ "pictures_of": [
+  "Robert Fortune",
+  "tea plantation",
+  "tea picking",
+  "Wuyi Mountains",
+  "Wardian case",
+  "tea clipper",
+  "Boston Tea Party",
+  "Assam tea garden"
+ ],
+ "sources": [
+  {
+   "id": "smith",
+   "title": "Smithsonian Magazine: The Great British Tea Heist",
+   "url": "https://www.smithsonianmag.com/history/the-great-british-tea-heist-9866709/"
+  },
+  {
+   "id": "wiki",
+   "title": "Wikipedia: Robert Fortune",
+   "url": "https://en.wikipedia.org/wiki/Robert_Fortune"
+  },
+  {
+   "id": "explorers",
+   "title": "ExplorersWeb: How a Scottish Botanist Stole the Secrets of Tea from China",
+   "url": "https://explorersweb.com/how-a-scottish-botanist-stole-the-secrets-of-tea-from-china/"
+  },
+  {
+   "id": "twoc",
+   "title": "The World of Chinese: The British Spy Who Cracked the Secret to Chinese Tea",
+   "url": "https://www.theworldofchinese.com/2022/10/the-british-spy-who-cracked-the-secret-to-chinese-tea/"
+  },
+  {
+   "id": "scmp",
+   "title": "South China Morning Post: The Great Tea Robbery",
+   "url": "https://amp.scmp.com/magazines/post-magazine/long-reads/article/2095707/great-tea-robbery-how-british-stole-chinas"
+  },
+  {
+   "id": "history",
+   "title": "Wikipedia: History of tea",
+   "url": "https://en.wikipedia.org/wiki/History_of_tea"
+  },
+  {
+   "id": "assam",
+   "title": "Wikipedia: Assam tea",
+   "url": "https://en.wikipedia.org/wiki/Assam_tea"
+  },
+  {
+   "id": "maniram",
+   "title": "Wikipedia: Maniram Dewan",
+   "url": "https://en.wikipedia.org/wiki/Maniram_Dewan"
+  },
+  {
+   "id": "boston",
+   "title": "Wikipedia: Boston Tea Party",
+   "url": "https://en.wikipedia.org/wiki/Boston_Tea_Party"
+  },
+  {
+   "id": "opium",
+   "title": "Wikipedia: First Opium War",
+   "url": "https://en.wikipedia.org/wiki/First_Opium_War"
+  },
+  {
+   "id": "chai",
+   "title": "Wikipedia: Masala chai",
+   "url": "https://en.wikipedia.org/wiki/Masala_chai"
+  },
+  {
+   "id": "ward",
+   "title": "Wikipedia: Wardian case",
+   "url": "https://en.wikipedia.org/wiki/Wardian_case"
+  }
+ ],
+ "facts": [
+  {
+   "claim": "In 1848 the East India Company sent Robert Fortune into China to take tea plants and the method of making tea",
+   "sources": [
+    "smith",
+    "scmp"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "He was offered 500 pounds a year, five times his salary",
+   "sources": [
+    "scmp",
+    "explorers"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "He shaved his head, wore a false queue and Chinese clothes",
+   "sources": [
+    "scmp",
+    "explorers"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "Workers coloured export tea with Prussian blue and gypsum",
+   "sources": [
+    "smith",
+    "twoc"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "Green and black tea come from the same plant",
+   "sources": [
+    "smith",
+    "twoc"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "His first shipment to India mostly died because the cases were opened",
+   "sources": [
+    "scmp"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "About 20,000 plants and seedlings reached India",
+   "sources": [
+    "twoc",
+    "ward"
+   ],
+   "status": "estimate"
+  },
+  {
+   "claim": "Most Chinese plants died in India; the local Assam plant suited British taste better",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "Maniram Dewan, the first Indian to grow tea commercially in Assam, was hanged on 26 February 1858",
+   "sources": [
+    "maniram"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "The emperor Shennong found tea when leaves blew into his boiled water",
+   "sources": [
+    "history",
+    "smith"
+   ],
+   "status": "disputed"
+  },
+  {
+   "claim": "Between 1870 and 1900 Chinese tea fell from over 90 to about 10 percent of what Britain drank",
+   "sources": [
+    "chai"
+   ],
+   "status": "established"
+  }
+ ],
+ "origin": "curated",
+ "replaces": "",
+ "long": true,
+ "chapters": [
+  {
+   "key": "hook",
+   "title_en": "The Man With the False Hair",
+   "sources": [
+    "smith",
+    "scmp",
+    "explorers"
+   ],
+   "lines": [
+    {
+     "ur": "اس آدمی کا سر ابھی ابھی مونڈا گیا ہے، اور پیچھے نقلی چوٹی لگا دی گئی ہے۔",
+     "en": "This man's head has just been shaved, and a false plait has been fixed to the back.",
+     "hi": "इस आदमी का सर अभी अभी मूँडा गया है, और पीछे नक़ली चोटी लगा दी गई है।"
+    },
+    {
+     "ur": "کپڑے چینی ہیں، نام بھی چینی ہے۔ مگر یہ آدمی Scotland کا ایک مالی ہے۔",
+     "en": "His clothes are Chinese, and so is his name. But he is a gardener from Scotland.",
+     "hi": "कपड़े चीनी हैं, नाम भी चीनी है। मगर ये आदमी स्कॉटलैंड का एक माली है।"
+    },
+    {
+     "ur": "وہ ایک factory کے اندر جا رہا ہے، جہاں باہر کے کسی آدمی کا آنا منع ہے۔",
+     "en": "He is walking into a factory where no outsider is allowed.",
+     "hi": "वो एक फ़ैक्ट्री के अंदर जा रहा है, जहाँ बाहर के किसी आदमी का आना मना है।"
+    },
+    {
+     "ur": "اسے وہاں سے ایک راز چرانا ہے۔ سونا نہیں، ہیرے نہیں۔",
+     "en": "He is there to steal a secret. Not gold, not diamonds.",
+     "hi": "उसे वहाँ से एक राज़ चुराना है। सोना नहीं, हीरे नहीं।"
+    },
+    {
+     "ur": "بس ایک پتہ۔ وہی پتہ جو آج صبح شاید آپ کے cup میں تھا۔",
+     "en": "Just a leaf. The same leaf that was perhaps in your cup this morning.",
+     "hi": "बस एक पत्ता। वही पत्ता जो आज सुबह शायद आपके कप में था।"
+    },
+    {
+     "ur": "اور اندر جا کر اس نے دیکھا کہ کام کرنے والوں کے ہاتھ نیلے ہیں!",
+     "en": "And inside he saw that the workers' hands were blue!",
+     "hi": "और अंदर जा कर उसने देखा कि काम करने वालों के हाथ नीले हैं!"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "canal_town",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "factory",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "mountains",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "leaf",
+   "title_en": "One Leaf, One Country",
+   "sources": [
+    "history",
+    "scmp",
+    "smith"
+   ],
+   "lines": [
+    {
+     "ur": "آج دنیا میں پانی کے بعد سب سے زیادہ چائے پی جاتی ہے۔",
+     "en": "Today tea is the most popular drink in the world after water.",
+     "hi": "आज दुनिया में पानी के बाद सब से ज़्यादा चाय पी जाती है।"
+    },
+    {
+     "ur": "لیکن دو سو سال پہلے اسے بنانا صرف ایک ملک کو ٹھیک سے آتا تھا۔ China کو۔",
+     "en": "But two hundred years ago only one country really knew how to make it. China.",
+     "hi": "लेकिन दो सौ साल पहले इसे बनाना सिर्फ़ एक मुल्क को ठीक से आता था। चीन को।"
+    },
+    {
+     "ur": "یورپ والے دو سو سال سے چائے پی رہے تھے۔",
+     "en": "People in Europe had been drinking tea for two hundred years.",
+     "hi": "यूरोप वाले दो सौ साल से चाय पी रहे थे।"
+    },
+    {
+     "ur": "پھر بھی انہیں یہ تک نہیں پتا تھا کہ پودا کیسا ہوتا ہے۔",
+     "en": "Even so, they did not know what the plant looked like.",
+     "hi": "फिर भी उन्हें ये तक नहीं पता था कि पौधा कैसा होता है।"
+    },
+    {
+     "ur": "وہ ہر سال جہاز بھر کر پیسے دیتے، اور جہاز بھر کر سوکھے پتے لاتے۔",
+     "en": "Every year they paid shiploads of money and brought back shiploads of dry leaves.",
+     "hi": "वो हर साल जहाज़ भर कर पैसे देते, और जहाज़ भर कर सूखे पत्ते लाते।"
+    },
+    {
+     "ur": "سوچیں، جس کے پاس یہ راز ہو، اسے اور کیا چاہیے؟",
+     "en": "Think about it. Whoever holds that secret, what more do they need?",
+     "hi": "सोचें, जिसके पास ये राज़ हो, उसे और क्या चाहिए?"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "mountains",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "map3d",
+     "cam": 0,
+     "weight": 1.4,
+     "params": {
+      "center": [
+       113,
+       28
+      ],
+      "span": 34,
+      "highlight": [
+       "China"
+      ],
+      "markers": [
+       {
+        "label": "Shanghai",
+        "lat": 31.2,
+        "lon": 121.5
+       },
+       {
+        "label": "Yellow Mountains",
+        "lat": 30.1,
+        "lon": 118.2,
+        "main": true
+       },
+       {
+        "label": "Wuyi Mountains",
+        "lat": 27.7,
+        "lon": 117.7
+       },
+       {
+        "label": "Hong Kong",
+        "lat": 22.3,
+        "lon": 114.2
+       }
+      ]
+     }
+    },
+    {
+     "scene": "archive",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "legend",
+   "title_en": "The Leaf in the Emperor's Cup",
+   "sources": [
+    "history",
+    "smith"
+   ],
+   "lines": [
+    {
+     "ur": "China کی ایک پرانی کہانی ہے، بادشاہ Shennong کی۔",
+     "en": "China has an old story about the emperor Shennong.",
+     "hi": "चीन की एक पुरानी कहानी है, बादशाह शेननोंग की।"
+    },
+    {
+     "ur": "کہتے ہیں وہ ہمیشہ پانی ابال کر پیتا تھا۔",
+     "en": "They say he always boiled his water before he drank it.",
+     "hi": "कहते हैं वो हमेशा पानी उबाल कर पीता था।"
+    },
+    {
+     "ur": "ایک دن ہوا چلی، اور کچھ پتے اس کے گرم پانی میں آ گرے۔",
+     "en": "One day the wind blew, and a few leaves fell into his hot water.",
+     "hi": "एक दिन हवा चली, और कुछ पत्ते उसके गर्म पानी में आ गिरे।"
+    },
+    {
+     "ur": "پانی کا رنگ بدل گیا۔ اس نے پھینکا نہیں، ایک گھونٹ لے لیا۔",
+     "en": "The water changed colour. He did not throw it away. He took a sip.",
+     "hi": "पानी का रंग बदल गया। उसने फेंका नहीं, एक घूँट ले लिया।"
+    },
+    {
+     "ur": "اور اسے مزہ آ گیا! یہ کہانی ہے، سچ کا ثبوت نہیں۔",
+     "en": "And he liked it! This is a legend, not proof.",
+     "hi": "और उसे मज़ा आ गया! ये कहानी है, सच का सबूत नहीं।"
+    },
+    {
+     "ur": "لیکن ثبوت بھی کم پرانا نہیں۔ ایک بادشاہ کی قبر سے چائے کے پتے ملے ہیں، دو ہزار سال سے بھی پرانے۔",
+     "en": "But the proof is hardly young. Tea was found in an emperor's tomb, more than two thousand years old.",
+     "hi": "लेकिन सबूत भी कम पुराना नहीं। एक बादशाह की क़ब्र से चाय के पत्ते मिले हैं, दो हज़ार साल से भी पुराने।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "jungle_temple",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "mountains",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "old_well",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "secret",
+   "title_en": "A Secret of the State",
+   "sources": [
+    "smith",
+    "explorers",
+    "history"
+   ],
+   "lines": [
+    {
+     "ur": "China میں چائے صرف پینے کی چیز نہیں تھی، عزت کی چیز تھی۔",
+     "en": "In China tea was not just a drink. It was a matter of honour.",
+     "hi": "चीन में चाय सिर्फ़ पीने की चीज़ नहीं थी, इज़्ज़त की चीज़ थी।"
+    },
+    {
+     "ur": "ایک پہاڑ پر ہر بہار کے پہلے تین سو ساٹھ پتے سیدھے بادشاہ کے پاس جاتے تھے۔",
+     "en": "On one mountain the first three hundred and sixty leaves of every spring went straight to the emperor.",
+     "hi": "एक पहाड़ पर हर बहार के पहले तीन सौ साठ पत्ते सीधे बादशाह के पास जाते थे।"
+    },
+    {
+     "ur": "چائے پر پوری کتاب لکھی گئی، ایک ہزار سال سے بھی پہلے۔",
+     "en": "A whole book was written about tea, more than a thousand years ago.",
+     "hi": "चाय पर पूरी किताब लिखी गई, एक हज़ार साल से भी पहले।"
+    },
+    {
+     "ur": "اور حکومت کا حکم صاف تھا۔",
+     "en": "And the government's order was clear.",
+     "hi": "और हुकूमत का हुक्म साफ़ था।"
+    },
+    {
+     "ur": "زندہ پودا ملک سے باہر نہیں جائے گا۔ بیج بھی نہیں۔",
+     "en": "No living plant may leave the country. No seeds either.",
+     "hi": "ज़िंदा पौधा मुल्क से बाहर नहीं जाएगा। बीज भी नहीं।"
+    },
+    {
+     "ur": "اور چائے بنتی کیسے ہے، یہ بات کسی باہر والے کو نہیں بتانی۔",
+     "en": "And nobody may tell an outsider how tea is made.",
+     "hi": "और चाय बनती कैसे है, ये बात किसी बाहर वाले को नहीं बतानी।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "mountains",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "archive",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "jungle_temple",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "london",
+   "title_en": "Two Pounds of Leaves for a King",
+   "sources": [
+    "history",
+    "twoc"
+   ],
+   "lines": [
+    {
+     "ur": "سولہ سو ستاون میں London کی ایک دکان پر پہلی بار چائے بکی۔",
+     "en": "In 1657 a shop in London sold tea for the first time.",
+     "hi": "सोलह सौ सत्तावन में लंदन की एक दुकान पर पहली बार चाय बिकी।"
+    },
+    {
+     "ur": "قیمت سن کر لوگ پیچھے ہٹ جاتے۔ یہ صرف امیروں کی چیز تھی۔",
+     "en": "The price made people step back. It was only for the rich.",
+     "hi": "क़ीमत सुन कर लोग पीछे हट जाते। ये सिर्फ़ अमीरों की चीज़ थी।"
+    },
+    {
+     "ur": "پھر بادشاہ Charles کی شادی Portugal کی شہزادی Catherine سے ہوئی۔",
+     "en": "Then King Charles married Catherine, a princess from Portugal.",
+     "hi": "फिर बादशाह चार्ल्स की शादी पुर्तगाल की शहज़ादी कैथरीन से हुई।"
+    },
+    {
+     "ur": "Catherine کو چائے کی عادت تھی۔ وہ محل میں بھی یہی پیتی۔",
+     "en": "Catherine was used to drinking tea. She drank it in the palace too.",
+     "hi": "कैथरीन को चाय की आदत थी। वो महल में भी यही पीती।"
+    },
+    {
+     "ur": "بس، اب جو ملکہ پیئے، وہ سب کو پینا تھا!",
+     "en": "And what the queen drank, everyone wanted to drink!",
+     "hi": "बस, अब जो मलिका पिए, वो सब को पीना था!"
+    },
+    {
+     "ur": "سولہ سو چونسٹھ میں East India Company نے کام شروع کیا، صرف ایک kilo چائے سے۔",
+     "en": "In 1664 the East India Company began its trade with only about one kilo of tea.",
+     "hi": "सोलह सौ चौंसठ में ईस्ट इंडिया कंपनी ने काम शुरू किया, सिर्फ़ एक किलो चाय से।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "river_city",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "auction_room",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "castle",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "habit",
+   "title_en": "A Whole Country Hooked",
+   "sources": [
+    "history"
+   ],
+   "lines": [
+    {
+     "ur": "پھر کیا ہوا؟ وہ ایک kilo بڑھتا گیا، بڑھتا ہی گیا۔",
+     "en": "And then? That one kilo kept growing and growing.",
+     "hi": "फिर क्या हुआ? वो एक किलो बढ़ता गया, बढ़ता ही गया।"
+    },
+    {
+     "ur": "سو سال میں چائے پورے ملک کا قومی drink بن گئی۔",
+     "en": "Within a hundred years tea was the national drink.",
+     "hi": "सौ साल में चाय पूरे मुल्क का क़ौमी ड्रिंक बन गई।"
+    },
+    {
+     "ur": "اٹھارہ سو ایک تک ہر سال ایک کروڑ kilo سے زیادہ چائے آنے لگی۔",
+     "en": "By 1801 more than ten million kilos arrived every year.",
+     "hi": "अठारह सौ एक तक हर साल एक करोड़ किलो से ज़्यादा चाय आने लगी।"
+    },
+    {
+     "ur": "حکومت نے اس پر اتنا بڑا tax لگایا کہ لوگ چائے smuggle کرنے لگے۔",
+     "en": "The government taxed it so heavily that people began to smuggle tea.",
+     "hi": "हुकूमत ने इस पर इतना बड़ा टैक्स लगाया कि लोग चाय स्मगल करने लगे।"
+    },
+    {
+     "ur": "جی ہاں، چائے کے smuggler!",
+     "en": "Yes, tea smugglers!",
+     "hi": "जी हाँ, चाय के स्मगलर!"
+    },
+    {
+     "ur": "اب حکومت کو چائے کے tax کی عادت تھی، اور لوگوں کو چائے کی۔",
+     "en": "Now the government was hooked on the tea tax, and the people on the tea.",
+     "hi": "अब हुकूमत को चाय के टैक्स की आदत थी, और लोगों को चाय की।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "ocean_ship",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {
+      "storm": 0.3
+     }
+    },
+    {
+     "scene": "factory",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "auction_room",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "boston",
+   "title_en": "The Night the Sea Turned to Tea",
+   "sources": [
+    "boston"
+   ],
+   "lines": [
+    {
+     "ur": "اسی چائے نے ایک نیا ملک بھی بنوا دیا۔",
+     "en": "The same tea even helped to make a new country.",
+     "hi": "इसी चाय ने एक नया मुल्क भी बनवा दिया।"
+    },
+    {
+     "ur": "سترہ سو تہتر میں company کے گوداموں میں چائے پڑی رہ گئی تھی، اور company ڈوبنے والی تھی۔",
+     "en": "In 1773 the company's stores were full of unsold tea, and it was close to ruin.",
+     "hi": "सत्रह सौ तिहत्तर में कंपनी के गोदामों में चाय पड़ी रह गई थी, और कंपनी डूबने वाली थी।"
+    },
+    {
+     "ur": "برطانیہ نے کہا، یہ چائے America کو بیچ دو، tax کے ساتھ۔",
+     "en": "Britain said, sell this tea to America, with the tax.",
+     "hi": "ब्रिटेन ने कहा, ये चाय अमेरिका को बेच दो, टैक्स के साथ।"
+    },
+    {
+     "ur": "سولہ دسمبر کی رات Boston میں لوگ کلہاڑیاں لے کر تین جہازوں پر چڑھ گئے۔",
+     "en": "On the night of 16 December, in Boston, men with axes climbed onto three ships.",
+     "hi": "सोलह दिसंबर की रात बोस्टन में लोग कुल्हाड़ियाँ ले कर तीन जहाज़ों पर चढ़ गए।"
+    },
+    {
+     "ur": "انہوں نے تین سو چالیس کے قریب پیٹیاں توڑیں، اور بیالیس ہزار kilo چائے سمندر میں پھینک دی۔",
+     "en": "They broke about three hundred and forty chests and threw forty-two thousand kilos of tea into the sea.",
+     "hi": "उन्होंने तीन सौ चालीस के क़रीब पेटियाँ तोड़ीं, और बयालीस हज़ार किलो चाय समंदर में फेंक दी।"
+    },
+    {
+     "ur": "یہ جھگڑا اتنا بڑھا کہ دو سال میں جنگ شروع ہو گئی، اور America الگ ملک بن گیا۔",
+     "en": "The quarrel grew so big that within two years there was war, and America became its own country.",
+     "hi": "ये झगड़ा इतना बढ़ा कि दो साल में जंग शुरू हो गई, और अमेरिका अलग मुल्क बन गया।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "ship_deck",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "ocean_ship",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {
+      "storm": 0.3
+     }
+    },
+    {
+     "scene": "river_city",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "silver",
+   "title_en": "The Emperor Wants Nothing",
+   "sources": [
+    "history",
+    "opium"
+   ],
+   "lines": [
+    {
+     "ur": "ادھر برطانیہ کا ایک اور مسئلہ تھا۔ China کو ان سے کچھ خریدنا ہی نہیں تھا!",
+     "en": "Meanwhile Britain had another problem. China did not want to buy anything from them!",
+     "hi": "इधर ब्रिटेन का एक और मसला था। चीन को उनसे कुछ ख़रीदना ही नहीं था!"
+    },
+    {
+     "ur": "سترہ سو ترانوے میں ان کے لوگ trade کی بات لے کر China کے بادشاہ کے پاس گئے۔",
+     "en": "In 1793 their envoys went to China's emperor to talk about trade.",
+     "hi": "सत्रह सौ तिरानवे में उनके लोग ट्रेड की बात ले कर चीन के बादशाह के पास गए।"
+    },
+    {
+     "ur": "بادشاہ نے خط لکھ کر صاف انکار کر دیا۔",
+     "en": "The emperor wrote a letter and refused.",
+     "hi": "बादशाह ने ख़त लिख कर साफ़ इनकार कर दिया।"
+    },
+    {
+     "ur": "تو چائے کے بدلے کیا دیں؟ صرف ایک چیز چلتی تھی، چاندی۔",
+     "en": "So what could they pay with? Only one thing worked: silver.",
+     "hi": "तो चाय के बदले क्या दें? सिर्फ़ एक चीज़ चलती थी, चाँदी।"
+    },
+    {
+     "ur": "جہازوں میں بھر بھر کر چاندی China جا رہی تھی۔",
+     "en": "Ships full of silver were sailing to China.",
+     "hi": "जहाज़ों में भर भर कर चाँदी चीन जा रही थी।"
+    },
+    {
+     "ur": "اور company سوچ رہی تھی، کچھ تو ہو جو China والے خریدیں۔",
+     "en": "And the company kept thinking there must be something the Chinese would buy.",
+     "hi": "और कंपनी सोच रही थी, कुछ तो हो जो चीन वाले ख़रीदें।"
+    },
+    {
+     "ur": "پھر انہیں وہ چیز مل گئی، اور وہ زہر تھی۔",
+     "en": "Then they found it, and it was poison.",
+     "hi": "फिर उन्हें वो चीज़ मिल गई, और वो ज़हर थी।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "castle",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "coins",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "archive",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "opium",
+   "title_en": "Poison for Tea",
+   "sources": [
+    "history",
+    "opium",
+    "explorers"
+   ],
+   "lines": [
+    {
+     "ur": "یہ چیز تھی opium، یعنی افیون۔",
+     "en": "It was opium.",
+     "hi": "ये चीज़ थी ओपियम, यानी अफ़ीम।"
+    },
+    {
+     "ur": "East India Company نے برصغیر کے کھیتوں میں افیون اگوائی۔",
+     "en": "The East India Company had it grown in the fields of the subcontinent.",
+     "hi": "ईस्ट इंडिया कंपनी ने बर्र-ए-सग़ीर के खेतों में अफ़ीम उगवाई।"
+    },
+    {
+     "ur": "وہاں سے یہ چوری چھپے China پہنچائی جاتی، کیونکہ وہاں اس پر پابندی تھی۔",
+     "en": "From there it was smuggled into China, where it was banned.",
+     "hi": "वहाँ से ये चोरी छुपे चीन पहुँचाई जाती, क्योंकि वहाँ इस पर पाबंदी थी।"
+    },
+    {
+     "ur": "لوگوں کو نشے کی لت لگتی گئی، اور چاندی واپس آنے لگی۔",
+     "en": "People became addicted, and the silver began to flow back.",
+     "hi": "लोगों को नशे की लत लगती गई, और चाँदी वापस आने लगी।"
+    },
+    {
+     "ur": "اسی چاندی سے پھر چائے خریدی جاتی۔",
+     "en": "With that silver they bought tea.",
+     "hi": "उसी चाँदी से फिर चाय ख़रीदी जाती।"
+    },
+    {
+     "ur": "شروع میں سال کی چار ہزار پیٹیاں جاتی تھیں۔ پھر بیس ہزار۔",
+     "en": "At first four thousand chests went each year. Then twenty thousand.",
+     "hi": "शुरू में साल की चार हज़ार पेटियाँ जाती थीं। फिर बीस हज़ार।"
+    },
+    {
+     "ur": "London میں لوگ آرام سے چائے پی رہے تھے، اور China میں گھر اجڑ رہے تھے۔",
+     "en": "In London people quietly drank their tea, while in China homes were being ruined.",
+     "hi": "लंदन में लोग आराम से चाय पी रहे थे, और चीन में घर उजड़ रहे थे।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "ship_deck",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "bars",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {
+      "title": "Opium into China (chests a year)",
+      "values": [
+       4000,
+       20000
+      ],
+      "labels": [
+       "1800 to 1818",
+       "1831"
+      ],
+      "unit": ""
+     }
+    },
+    {
+     "scene": "night_village",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "lin",
+   "title_en": "Twenty Thousand Chests Into the Sea",
+   "sources": [
+    "opium"
+   ],
+   "lines": [
+    {
+     "ur": "پھر بادشاہ نے ایک ایسا افسر بھیجا جو بکتا نہیں تھا۔ نام تھا Lin Zexu۔",
+     "en": "Then the emperor sent an officer who could not be bought. His name was Lin Zexu.",
+     "hi": "फिर बादशाह ने एक ऐसा अफ़सर भेजा जो बिकता नहीं था। नाम था लिन ज़ेशू।"
+    },
+    {
+     "ur": "اٹھارہ سو انتالیس میں اس نے باہر کے تاجروں سے کہا، ساری افیون نکالو۔",
+     "en": "In 1839 he told the foreign traders to hand over all their opium.",
+     "hi": "अठारह सौ उनतालीस में उसने बाहर के ताजिरों से कहा, सारी अफ़ीम निकालो।"
+    },
+    {
+     "ur": "انہیں بیس ہزار سے زیادہ پیٹیاں دینی پڑیں۔",
+     "en": "They had to give up more than twenty thousand chests.",
+     "hi": "उन्हें बीस हज़ार से ज़्यादा पेटियाँ देनी पड़ीं।"
+    },
+    {
+     "ur": "Lin نے سب کے سامنے سمندر کے کنارے وہ ساری افیون برباد کروا دی۔",
+     "en": "On the seashore, in front of everyone, Lin had all of it destroyed.",
+     "hi": "लिन ने सब के सामने समंदर के किनारे वो सारी अफ़ीम बर्बाद करवा दी।"
+    },
+    {
+     "ur": "اس نے ملکہ Victoria کو خط بھی لکھا، کہ یہ گناہ بند کروائیں۔",
+     "en": "He even wrote to Queen Victoria, asking her to stop this wrong.",
+     "hi": "उसने मलिका विक्टोरिया को ख़त भी लिखा, कि ये गुनाह बंद करवाएँ।"
+    },
+    {
+     "ur": "وہ خط ملکہ تک کبھی پہنچا ہی نہیں۔",
+     "en": "That letter never reached the queen.",
+     "hi": "वो ख़त मलिका तक कभी पहुँचा ही नहीं।"
+    },
+    {
+     "ur": "اس کی جگہ برطانیہ سے جنگی جہاز آ گئے۔",
+     "en": "British warships came instead.",
+     "hi": "उसकी जगह ब्रिटेन से जंगी जहाज़ आ गए।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "river_city",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "archive",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "ocean_ship",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {
+      "storm": 0.3
+     }
+    }
+   ]
+  },
+  {
+   "key": "war",
+   "title_en": "The Iron Ship",
+   "sources": [
+    "opium",
+    "explorers"
+   ],
+   "lines": [
+    {
+     "ur": "ان میں ایک جہاز تھا Nemesis۔ لوہے کا بنا ہوا، اور بھاپ سے چلنے والا۔",
+     "en": "One of them was the Nemesis, built of iron and driven by steam.",
+     "hi": "उनमें एक जहाज़ था नेमेसिस। लोहे का बना हुआ, और भाप से चलने वाला।"
+    },
+    {
+     "ur": "China کی navy کے پاس لکڑی کی کشتیاں تھیں۔",
+     "en": "China's navy had wooden boats.",
+     "hi": "चीन की नेवी के पास लकड़ी की कश्तियाँ थीं।"
+    },
+    {
+     "ur": "مقابلہ برابر کا تھا ہی نہیں۔",
+     "en": "It was never an equal fight.",
+     "hi": "मुक़ाबला बराबर का था ही नहीं।"
+    },
+    {
+     "ur": "اٹھارہ سو بیالیس میں China کو ہار ماننی پڑی۔",
+     "en": "In 1842 China had to give in.",
+     "hi": "अठारह सौ बयालीस में चीन को हार माननी पड़ी।"
+    },
+    {
+     "ur": "اسے پانچ شہر برطانیہ کے تاجروں کے لیے کھولنے پڑے، اور Hong Kong دینا پڑا۔",
+     "en": "It had to open five ports to British traders, and give away Hong Kong.",
+     "hi": "उसे पाँच शहर ब्रिटेन के ताजिरों के लिए खोलने पड़े, और हाँगकाँग देना पड़ा।"
+    },
+    {
+     "ur": "لیکن ایک شرط رہ گئی۔ باہر والے ان شہروں سے آگے نہیں جا سکتے تھے۔",
+     "en": "But one limit stayed. Foreigners could not go far beyond those cities.",
+     "hi": "लेकिन एक शर्त रह गई। बाहर वाले उन शहरों से आगे नहीं जा सकते थे।"
+    },
+    {
+     "ur": "اور چائے کے باغ؟ وہ بہت اندر تھے، پہاڑوں میں۔",
+     "en": "And the tea gardens? They were deep inside, in the mountains.",
+     "hi": "और चाय के बाग़? वो बहुत अंदर थे, पहाड़ों में।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "ocean_ship",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {
+      "storm": 0.3
+     }
+    },
+    {
+     "scene": "ship_deck",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "map3d",
+     "cam": 0,
+     "weight": 1.4,
+     "params": {
+      "center": [
+       113,
+       28
+      ],
+      "span": 34,
+      "highlight": [
+       "China"
+      ],
+      "markers": [
+       {
+        "label": "Shanghai",
+        "lat": 31.2,
+        "lon": 121.5
+       },
+       {
+        "label": "Yellow Mountains",
+        "lat": 30.1,
+        "lon": 118.2,
+        "main": true
+       },
+       {
+        "label": "Wuyi Mountains",
+        "lat": 27.7,
+        "lon": 117.7
+       },
+       {
+        "label": "Hong Kong",
+        "lat": 22.3,
+        "lon": 114.2
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "key": "fear",
+   "title_en": "The Company Gets Scared",
+   "sources": [
+    "scmp",
+    "explorers",
+    "twoc"
+   ],
+   "lines": [
+    {
+     "ur": "اب company کو ایک ڈر کھانے لگا۔",
+     "en": "Now a fear began to eat at the company.",
+     "hi": "अब कंपनी को एक डर खाने लगा।"
+    },
+    {
+     "ur": "اگر China نے اپنی افیون خود اگا لی، تو پھر چائے کے پیسے کہاں سے آئیں گے؟",
+     "en": "If China grew its own opium, where would the money for tea come from?",
+     "hi": "अगर चीन ने अपनी अफ़ीम ख़ुद उगा ली, तो फिर चाय के पैसे कहाँ से आएँगे?"
+    },
+    {
+     "ur": "اس کا ایک ہی پکا علاج تھا۔",
+     "en": "There was only one lasting cure.",
+     "hi": "इसका एक ही पक्का इलाज था।"
+    },
+    {
+     "ur": "چائے اپنی زمین پر اگاؤ، یعنی برصغیر میں، Himalaya کے نیچے۔",
+     "en": "Grow tea on land they ruled, below the Himalayas.",
+     "hi": "चाय अपनी ज़मीन पर उगाओ, यानी बर्र-ए-सग़ीर में, हिमालय के नीचे।"
+    },
+    {
+     "ur": "لیکن اس کے لیے تین چیزیں چاہیے تھیں۔",
+     "en": "But for that they needed three things.",
+     "hi": "लेकिन इसके लिए तीन चीज़ें चाहिए थीं।"
+    },
+    {
+     "ur": "اچھے پودے، بنانے کا طریقہ، اور وہ لوگ جنہیں یہ کام آتا ہو۔",
+     "en": "Good plants, the method, and people who knew the work.",
+     "hi": "अच्छे पौधे, बनाने का तरीक़ा, और वो लोग जिन्हें ये काम आता हो।"
+    },
+    {
+     "ur": "تینوں China کے اندر تھیں، اور تینوں مانگنے سے نہیں ملنی تھیں۔",
+     "en": "All three were inside China, and asking politely would not bring any of them.",
+     "hi": "तीनों चीन के अंदर थीं, और तीनों माँगने से नहीं मिलनी थीं।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "archive",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "map3d",
+     "cam": 0,
+     "weight": 1.4,
+     "params": {
+      "center": [
+       100,
+       24
+      ],
+      "span": 56,
+      "highlight": [
+       "China"
+      ],
+      "markers": [
+       {
+        "label": "Shanghai",
+        "lat": 31.2,
+        "lon": 121.5
+       },
+       {
+        "label": "Hong Kong",
+        "lat": 22.3,
+        "lon": 114.2
+       },
+       {
+        "label": "Calcutta",
+        "lat": 22.6,
+        "lon": 88.4,
+        "main": true
+       }
+      ]
+     }
+    },
+    {
+     "scene": "coins",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "gardener",
+   "title_en": "A Gardener, Not a Spy",
+   "sources": [
+    "wiki",
+    "explorers",
+    "scmp"
+   ],
+   "lines": [
+    {
+     "ur": "ایسے کام کے لیے کسی فوجی کو نہیں چنا گیا۔ چنا گیا ایک مالی کو۔",
+     "en": "They did not choose a soldier for the job. They chose a gardener.",
+     "hi": "ऐसे काम के लिए किसी फ़ौजी को नहीं चुना गया। चुना गया एक माली को।"
+    },
+    {
+     "ur": "نام Robert Fortune۔ Scotland کے ایک چھوٹے سے گاؤں کا لڑکا۔",
+     "en": "Robert Fortune, a boy from a small Scottish village.",
+     "hi": "नाम रॉबर्ट फ़ॉर्च्यून। स्कॉटलैंड के एक छोटे से गाँव का लड़का।"
+    },
+    {
+     "ur": "اس نے باغوں میں کام سیکھا، اور محنت سے London تک پہنچ گیا۔",
+     "en": "He learned his trade in gardens and worked his way up to London.",
+     "hi": "उसने बाग़ों में काम सीखा, और मेहनत से लंदन तक पहुँच गया।"
+    },
+    {
+     "ur": "اٹھارہ سو تینتالیس میں اسے پہلی بار China بھیجا گیا، پھولوں کے پودے ڈھونڈنے۔",
+     "en": "In 1843 he was first sent to China to look for flowers.",
+     "hi": "अठारह सौ तैंतालीस में उसे पहली बार चीन भेजा गया, फूलों के पौधे ढूँढने।"
+    },
+    {
+     "ur": "تین سال وہ وہاں گھومتا رہا۔ طوفان آئے، بخار ہوا، ڈاکو ملے۔",
+     "en": "For three years he wandered there. He met storms, fever and robbers.",
+     "hi": "तीन साल वो वहाँ घूमता रहा। तूफ़ान आए, बुख़ार हुआ, डाकू मिले।"
+    },
+    {
+     "ur": "لیکن وہ ہر بار بچ نکلا، اور ہر بار اس کے ہاتھ میں کوئی نیا پودا ہوتا۔",
+     "en": "But he always got away, and always with some new plant in his hands.",
+     "hi": "लेकिन वो हर बार बच निकला, और हर बार उसके हाथ में कोई नया पौधा होता।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "castle",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "archive",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "mountains",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "pirates",
+   "title_en": "One Gun Against the Pirates",
+   "sources": [
+    "scmp",
+    "explorers",
+    "twoc"
+   ],
+   "lines": [
+    {
+     "ur": "اسی سفر کا ایک دن وہ کبھی نہیں بھولا۔",
+     "en": "There was one day of that journey he never forgot.",
+     "hi": "इसी सफ़र का एक दिन वो कभी नहीं भूला।"
+    },
+    {
+     "ur": "وہ لکڑی کے ایک چینی جہاز پر تھا، اور سامنے سے سمندری ڈاکو آ گئے۔",
+     "en": "He was on a wooden Chinese junk when pirates appeared.",
+     "hi": "वो लकड़ी के एक चीनी जहाज़ पर था, और सामने से समंदरी डाकू आ गए।"
+    },
+    {
+     "ur": "لیکن Fortune خالی ہاتھ نہیں تھا۔ اس کے پاس اپنی بندوق تھی۔",
+     "en": "But Fortune was not empty-handed. He had his own rifle.",
+     "hi": "लेकिन फ़ॉर्च्यून ख़ाली हाथ नहीं था। उसके पास अपनी बंदूक़ थी।"
+    },
+    {
+     "ur": "اس نے بندوق اٹھائی، اور ڈاکوؤں کا مقابلہ کیا۔",
+     "en": "He took up his rifle and fought them off.",
+     "hi": "उसने बंदूक़ उठाई, और डाकुओं का मुक़ाबला किया।"
+    },
+    {
+     "ur": "ڈاکو پیچھے ہٹ گئے۔ ایک مالی نے جہاز بچا لیا!",
+     "en": "The pirates fell back. A gardener had saved the ship!",
+     "hi": "डाकू पीछे हट गए। एक माली ने जहाज़ बचा लिया!"
+    },
+    {
+     "ur": "گھر جا کر اس نے یہ سب ایک کتاب میں لکھا، اور وہ کتاب company والوں کی نظر میں بھی آئی۔",
+     "en": "Back home he wrote it all in a book, and people at the company noticed it.",
+     "hi": "घर जा कर उसने ये सब एक किताब में लिखा, और वो किताब कंपनी वालों की नज़र में भी आई।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "ocean_ship",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {
+      "storm": 0.3
+     }
+    },
+    {
+     "scene": "ship_deck",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "ocean_ship",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {
+      "storm": 0.3
+     }
+    }
+   ]
+  },
+  {
+   "key": "offer",
+   "title_en": "Five Times the Salary",
+   "sources": [
+    "scmp",
+    "explorers",
+    "smith"
+   ],
+   "lines": [
+    {
+     "ur": "مئی اٹھارہ سو اڑتالیس۔ Doctor Royle نام کا ایک آدمی Fortune کے پاس آیا۔",
+     "en": "May 1848. A man named Doctor Royle came to Fortune.",
+     "hi": "मई अठारह सौ अड़तालीस। डॉक्टर रॉयल नाम का एक आदमी फ़ॉर्च्यून के पास आया।"
+    },
+    {
+     "ur": "وہ East India Company کی طرف سے آیا تھا۔",
+     "en": "He came on behalf of the East India Company.",
+     "hi": "वो ईस्ट इंडिया कंपनी की तरफ़ से आया था।"
+    },
+    {
+     "ur": "بات سیدھی تھی۔ سال کے پانچ سو pound، یعنی اس کی تنخواہ سے پانچ گنا زیادہ۔",
+     "en": "The offer was simple. Five hundred pounds a year, five times his salary.",
+     "hi": "बात सीधी थी। साल के पाँच सौ पाउंड, यानी उसकी तनख़्वाह से पाँच गुना ज़्यादा।"
+    },
+    {
+     "ur": "اور راستے میں جو بھی نئے پھول ملیں، ان کی کمائی بھی اسی کی۔",
+     "en": "And any new flowers he found on the way were his to sell.",
+     "hi": "और रास्ते में जो भी नए फूल मिलें, उनकी कमाई भी उसी की।"
+    },
+    {
+     "ur": "بدلے میں؟ China کے سب سے اچھے چائے کے پودے، بیج، اور پورا طریقہ۔",
+     "en": "In return? China's best tea plants, the seeds, and the whole method.",
+     "hi": "बदले में? चीन के सब से अच्छे चाय के पौधे, बीज, और पूरा तरीक़ा।"
+    },
+    {
+     "ur": "پکڑا گیا تو بڑی مشکل ہوگی، کیونکہ وہاں جانا ہی منع تھا۔",
+     "en": "If he was caught he would be in deep trouble, because he was not allowed there at all.",
+     "hi": "पकड़ा गया तो बड़ी मुश्किल होगी, क्योंकि वहाँ जाना ही मना था।"
+    },
+    {
+     "ur": "Fortune نے ہاں کر دی۔",
+     "en": "Fortune said yes.",
+     "hi": "फ़ॉर्च्यून ने हाँ कर दी।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "castle",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "coins",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "archive",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "glass",
+   "title_en": "The Fern in the Bottle",
+   "sources": [
+    "ward",
+    "scmp"
+   ],
+   "lines": [
+    {
+     "ur": "لیکن ایک مسئلہ پیسوں سے بھی حل نہیں ہوتا تھا۔",
+     "en": "But one problem could not be solved with money.",
+     "hi": "लेकिन एक मसला पैसों से भी हल नहीं होता था।"
+    },
+    {
+     "ur": "پودے مہینوں تک سمندر میں رہتے، اور نمکین ہوا انہیں مار دیتی۔",
+     "en": "Plants spent months at sea, and the salty air killed them.",
+     "hi": "पौधे महीनों तक समंदर में रहते, और नमकीन हवा उन्हें मार देती।"
+    },
+    {
+     "ur": "اس کا حل ایک doctor کو غلطی سے ملا تھا۔ نام تھا Ward۔",
+     "en": "A doctor named Ward had found the answer by accident.",
+     "hi": "इसका हल एक डॉक्टर को ग़लती से मिला था। नाम था वार्ड।"
+    },
+    {
+     "ur": "اس نے ایک بند بوتل میں کیڑے کا cocoon رکھا تھا۔",
+     "en": "He had kept a moth's cocoon in a sealed bottle.",
+     "hi": "उसने एक बंद बोतल में कीड़े का ककून रखा था।"
+    },
+    {
+     "ur": "کچھ دن بعد دیکھا تو اندر چھوٹا سا پودا نکل آیا تھا!",
+     "en": "Later he looked, and a tiny plant was growing inside!",
+     "hi": "कुछ दिन बाद देखा तो अंदर छोटा सा पौधा निकल आया था!"
+    },
+    {
+     "ur": "نہ پانی دیا، نہ ہوا۔ بوتل کے اندر پانی خود اوپر جاتا، اور خود بارش بن کر گرتا۔",
+     "en": "No watering, no fresh air. Inside the bottle the water rose by itself and fell again like rain.",
+     "hi": "न पानी दिया, न हवा। बोतल के अंदर पानी ख़ुद ऊपर जाता, और ख़ुद बारिश बन कर गिरता।"
+    },
+    {
+     "ur": "وہ پودا چار سال تک زندہ رہا۔",
+     "en": "The plants lived for nearly four years.",
+     "hi": "वो पौधा चार साल तक ज़िंदा रहा।"
+    },
+    {
+     "ur": "Ward نے شیشے کا بڑا box بنوا لیا۔ یہی box Fortune کا سب سے بڑا ہتھیار بنا۔",
+     "en": "Ward had a large glass box built. That box became Fortune's best weapon.",
+     "hi": "वार्ड ने शीशे का बड़ा बॉक्स बनवा लिया। यही बॉक्स फ़ॉर्च्यून का सब से बड़ा हथियार बना।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "laboratory",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "ship_deck",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "ocean_ship",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {
+      "storm": 0.3
+     }
+    }
+   ]
+  },
+  {
+   "key": "disguise",
+   "title_en": "The Barber on the Boat",
+   "sources": [
+    "explorers",
+    "scmp",
+    "twoc"
+   ],
+   "lines": [
+    {
+     "ur": "ستمبر میں Fortune شہر Shanghai سے نکلا، ایک چھوٹی کشتی پر۔",
+     "en": "In September Fortune left Shanghai on a small boat.",
+     "hi": "सितंबर में फ़ॉर्च्यून शहर शंघाई से निकला, एक छोटी कश्ती पर।"
+    },
+    {
+     "ur": "ساتھ دو چینی نوکر تھے۔ ایک کا نام Wang۔",
+     "en": "With him were two Chinese servants. One was called Wang.",
+     "hi": "साथ दो चीनी नौकर थे। एक का नाम वांग।"
+    },
+    {
+     "ur": "کشتی پر ہی اس کا سر مونڈا گیا۔",
+     "en": "His head was shaved right there on the boat.",
+     "hi": "कश्ती पर ही उसका सर मूँडा गया।"
+    },
+    {
+     "ur": "بعد میں اس نے لکھا کہ بہت درد ہوا۔",
+     "en": "Later he wrote that it was a painful business.",
+     "hi": "बाद में उसने लिखा कि बहुत दर्द हुआ।"
+    },
+    {
+     "ur": "پھر نقلی چوٹی لگائی گئی، اور چینی کپڑے پہنائے گئے۔",
+     "en": "Then came the false plait, and Chinese clothes.",
+     "hi": "फिर नक़ली चोटी लगाई गई, और चीनी कपड़े पहनाए गए।"
+    },
+    {
+     "ur": "اس نے اپنا نام رکھا Sing Wa۔",
+     "en": "He gave himself the name Sing Wa.",
+     "hi": "उसने अपना नाम रखा सिंग वा।"
+    },
+    {
+     "ur": "کوئی پوچھے تو نوکر کہتے، یہ بڑے صاحب ہیں، بہت دور کے صوبے سے آئے ہیں۔",
+     "en": "If anyone asked, the servants said: he is an important man from a province far away.",
+     "hi": "कोई पूछे तो नौकर कहते, ये बड़े साहब हैं, बहुत दूर के सूबे से आए हैं।"
+    },
+    {
+     "ur": "ملک اتنا بڑا تھا کہ لوگ مان لیتے تھے!",
+     "en": "The country was so big that people believed it!",
+     "hi": "मुल्क इतना बड़ा था कि लोग मान लेते थे!"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "canal_town",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "map3d",
+     "cam": 0,
+     "weight": 1.4,
+     "params": {
+      "center": [
+       113,
+       28
+      ],
+      "span": 34,
+      "highlight": [
+       "China"
+      ],
+      "markers": [
+       {
+        "label": "Shanghai",
+        "lat": 31.2,
+        "lon": 121.5
+       },
+       {
+        "label": "Yellow Mountains",
+        "lat": 30.1,
+        "lon": 118.2,
+        "main": true
+       },
+       {
+        "label": "Wuyi Mountains",
+        "lat": 27.7,
+        "lon": 117.7
+       },
+       {
+        "label": "Hong Kong",
+        "lat": 22.3,
+        "lon": 114.2
+       }
+      ]
+     }
+    },
+    {
+     "scene": "river_city",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "lost",
+   "title_en": "Alone in the Wrong City",
+   "sources": [
+    "explorers"
+   ],
+   "lines": [
+    {
+     "ur": "پھر Hangzhou شہر میں وہ ہوا جس کا اسے ڈر تھا۔",
+     "en": "Then, in the city of Hangzhou, the thing he feared happened.",
+     "hi": "फिर हांगझोऊ शहर में वो हुआ जिसका उसे डर था।"
+    },
+    {
+     "ur": "بھیڑ میں اس کے نوکر اس سے الگ ہو گئے۔",
+     "en": "In the crowd he was separated from his servants.",
+     "hi": "भीड़ में उसके नौकर उससे अलग हो गए।"
+    },
+    {
+     "ur": "اب وہ اکیلا تھا، ایک ایسے شہر میں جہاں اس کا ہونا ہی جرم تھا۔",
+     "en": "Now he was alone, in a city where he was not allowed to be.",
+     "hi": "अब वो अकेला था, एक ऐसे शहर में जहाँ उसका होना ही जुर्म था।"
+    },
+    {
+     "ur": "اگر کسی نے پہچان لیا تو؟ پورا ہجوم اس کے پیچھے ہوتا۔",
+     "en": "What if someone recognised him? He was afraid of a mob.",
+     "hi": "अगर किसी ने पहचान लिया तो? पूरा हुजूम उसके पीछे होता।"
+    },
+    {
+     "ur": "وہ چپ چاپ ایک پالکی میں بیٹھ گیا، جسے لوگ کندھوں پر اٹھاتے ہیں۔",
+     "en": "He quietly sat in a chair that men carry on their shoulders.",
+     "hi": "वो चुपचाप एक पालकी में बैठ गया, जिसे लोग कंधों पर उठाते हैं।"
+    },
+    {
+     "ur": "ایک سرائے تک پہنچا، اور وہاں انتظار کیا۔",
+     "en": "It took him to an inn, and there he waited.",
+     "hi": "एक सराय तक पहुँचा, और वहाँ इंतज़ार किया।"
+    },
+    {
+     "ur": "کسی نے اسے نہیں روکا۔ شاید انہوں نے پہلے کبھی انگریز دیکھا ہی نہیں تھا۔",
+     "en": "Nobody stopped him. Perhaps they had simply never seen a European.",
+     "hi": "किसी ने उसे नहीं रोका। शायद उन्होंने पहले कभी अंग्रेज़ देखा ही नहीं था।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "ancient_city",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "river_city",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "canal_town",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "factory",
+   "title_en": "Inside the Factory",
+   "sources": [
+    "smith"
+   ],
+   "lines": [
+    {
+     "ur": "آخر وہ ہرے پہاڑوں تک پہنچ گیا، اور ایک چائے کی factory کے دروازے پر۔",
+     "en": "At last he reached the green hills, and the door of a tea factory.",
+     "hi": "आख़िर वो हरे पहाड़ों तक पहुँच गया, और एक चाय की फ़ैक्ट्री के दरवाज़े पर।"
+    },
+    {
+     "ur": "Wang آگے گیا، جھک کر بولا، ہمارے صاحب دیکھنا چاہتے ہیں کہ اتنی اچھی چائے کیسے بنتی ہے۔",
+     "en": "Wang went ahead and said that his master wished to see how such fine tea was made.",
+     "hi": "वांग आगे गया, झुक कर बोला, हमारे साहब देखना चाहते हैं कि इतनी अच्छी चाय कैसे बनती है।"
+    },
+    {
+     "ur": "manager مان گیا، اور خود اندر لے گیا!",
+     "en": "The manager agreed, and led them in himself!",
+     "hi": "मैनेजर मान गया, और ख़ुद अंदर ले गया!"
+    },
+    {
+     "ur": "پہلے پتے دھوپ میں سوکھ رہے تھے، بڑی بڑی ٹوکریوں پر۔",
+     "en": "First the leaves lay drying in the sun on large woven trays.",
+     "hi": "पहले पत्ते धूप में सूख रहे थे, बड़ी बड़ी टोकरियों पर।"
+    },
+    {
+     "ur": "پھر لوہے کی گرم کڑاہی میں انہیں تیز تیز ہلایا جاتا۔",
+     "en": "Then they were stirred fast in hot iron pans.",
+     "hi": "फिर लोहे की गर्म कड़ाही में उन्हें तेज़ तेज़ हिलाया जाता।"
+    },
+    {
+     "ur": "پھر لوگ ہاتھوں سے انہیں گوندھتے، جیسے روٹی کا آٹا۔",
+     "en": "Then men rolled them by hand, like a baker with his dough.",
+     "hi": "फिर लोग हाथों से उन्हें गूँधते, जैसे रोटी का आटा।"
+    },
+    {
+     "ur": "پھر دوبارہ آگ پر، اور آخر میں ایک ایک پتہ چھانٹا جاتا۔",
+     "en": "Then back over the fire, and at last every leaf was sorted.",
+     "hi": "फिर दोबारा आग पर, और आख़िर में एक एक पत्ता छाँटा जाता।"
+    },
+    {
+     "ur": "سب سے مہنگی چائے؟ صرف اوپر کی کلی، اور اس کے ساتھ کے دو پتے۔",
+     "en": "The finest tea? Only the bud at the top and the two leaves beside it.",
+     "hi": "सब से महँगी चाय? सिर्फ़ ऊपर की कली, और उसके साथ के दो पत्ते।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "factory",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "mountains",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "factory",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "blue",
+   "title_en": "Why Their Hands Were Blue",
+   "sources": [
+    "smith",
+    "twoc",
+    "explorers"
+   ],
+   "lines": [
+    {
+     "ur": "اور پھر اس کی نظر ان کے ہاتھوں پر پڑی۔ انگلیاں بالکل نیلی تھیں۔",
+     "en": "And then he noticed their hands. The fingers were quite blue.",
+     "hi": "और फिर उसकी नज़र उनके हाथों पर पड़ी। उँगलियाँ बिल्कुल नीली थीं।"
+    },
+    {
+     "ur": "ایک آدمی نیلا powder پیس رہا تھا۔ یہ paint والا رنگ تھا، Prussian blue۔",
+     "en": "A man was grinding a blue powder. It was a paint colour, Prussian blue.",
+     "hi": "एक आदमी नीला पाउडर पीस रहा था। ये पेंट वाला रंग था, प्रशियन ब्लू।"
+    },
+    {
+     "ur": "دوسرا آدمی پلستر والا gypsum گرم کر رہا تھا۔",
+     "en": "Another was heating gypsum, the stuff of plaster.",
+     "hi": "दूसरा आदमी पलस्तर वाला जिप्सम गर्म कर रहा था।"
+    },
+    {
+     "ur": "اور یہ دونوں چیزیں چائے میں ڈالی جا رہی تھیں!",
+     "en": "And both were being put into the tea!",
+     "hi": "और ये दोनों चीज़ें चाय में डाली जा रही थीं!"
+    },
+    {
+     "ur": "کیوں؟ وجہ سنیں۔",
+     "en": "Why? Listen to the reason.",
+     "hi": "क्यों? वजह सुनें।"
+    },
+    {
+     "ur": "کیونکہ باہر کے لوگ چاہتے ہیں کہ green tea خوب ہری دکھے۔",
+     "en": "Because foreigners wanted their green tea to look really green.",
+     "hi": "क्योंकि बाहर के लोग चाहते हैं कि ग्रीन टी ख़ूब हरी दिखे।"
+    },
+    {
+     "ur": "چینی لوگ خود تو یہ کبھی نہیں پیتے تھے!",
+     "en": "The Chinese themselves never drank it like that!",
+     "hi": "चीनी लोग ख़ुद तो ये कभी नहीं पीते थे!"
+    },
+    {
+     "ur": "اس کے حساب سے ہر سو kilo چائے میں آدھا kilo رنگ اور پلستر تھا۔",
+     "en": "By his count, every hundred kilos of tea held half a kilo of dye and plaster.",
+     "hi": "उसके हिसाब से हर सौ किलो चाय में आधा किलो रंग और पलस्तर था।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "factory",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "laboratory",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "castle",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "proof",
+   "title_en": "The Powder in London",
+   "sources": [
+    "smith"
+   ],
+   "lines": [
+    {
+     "ur": "Fortune نے چپکے سے وہ نیلا powder تھوڑا سا اٹھا لیا، اور کپڑوں میں چھپا لیا۔",
+     "en": "Fortune secretly took a little of the powder and hid it in his clothes.",
+     "hi": "फ़ॉर्च्यून ने चुपके से वो नीला पाउडर थोड़ा सा उठा लिया, और कपड़ों में छुपा लिया।"
+    },
+    {
+     "ur": "وہ London پہنچا، اٹھارہ سو اکیاون کی سب سے بڑی نمائش میں۔",
+     "en": "It went to London, for the Great Exhibition of 1851.",
+     "hi": "वो लंदन पहुँचा, अठारह सौ इक्यावन की सब से बड़ी नुमाइश में।"
+    },
+    {
+     "ur": "لوگوں نے دیکھا کہ وہ اتنے سالوں سے کیا پی رہے تھے۔",
+     "en": "People saw what they had been drinking all those years.",
+     "hi": "लोगों ने देखा कि वो इतने सालों से क्या पी रहे थे।"
+    },
+    {
+     "ur": "سب کو جھٹکا لگا۔",
+     "en": "It was a shock.",
+     "hi": "सब को झटका लगा।"
+    },
+    {
+     "ur": "اور company کے لیے یہ بہترین اشتہار تھا۔",
+     "en": "And for the company it was the perfect advertisement.",
+     "hi": "और कंपनी के लिए ये बेहतरीन इश्तिहार था।"
+    },
+    {
+     "ur": "اب وہ کہہ سکتے تھے، China کی نہیں، ہماری چائے پیو، یہ صاف ہے۔",
+     "en": "Now they could say: don't drink China's tea, drink ours. It is clean.",
+     "hi": "अब वो कह सकते थे, चीन की नहीं, हमारी चाय पियो, ये साफ़ है।"
+    },
+    {
+     "ur": "بس ایک کمی تھی۔ ان کے پاس ابھی چائے تھی ہی نہیں!",
+     "en": "Only one thing was missing. They hardly had any tea yet!",
+     "hi": "बस एक कमी थी। उनके पास अभी चाय थी ही नहीं!"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "archive",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "castle",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "auction_room",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "same",
+   "title_en": "Green or Black?",
+   "sources": [
+    "smith",
+    "twoc",
+    "scmp"
+   ],
+   "lines": [
+    {
+     "ur": "ایک راز اور تھا جس پر بڑے بڑے scientist غلط نکلے۔",
+     "en": "There was one more secret, and great scientists had it wrong.",
+     "hi": "एक राज़ और था जिस पर बड़े बड़े साइंटिस्ट ग़लत निकले।"
+    },
+    {
+     "ur": "یورپ میں سب مانتے تھے کہ green tea اور black tea دو الگ پودے ہیں۔",
+     "en": "In Europe everyone believed that green tea and black tea were two different plants.",
+     "hi": "यूरोप में सब मानते थे कि ग्रीन टी और ब्लैक टी दो अलग पौधे हैं।"
+    },
+    {
+     "ur": "یہ بات Linnaeus نے لکھی تھی، پودوں کا سب سے بڑا نام۔",
+     "en": "Linnaeus had written it, the greatest name in botany.",
+     "hi": "ये बात लिनियस ने लिखी थी, पौधों का सब से बड़ा नाम।"
+    },
+    {
+     "ur": "لیکن اس نے بھی صرف سوکھے پتے دیکھے تھے۔",
+     "en": "But he too had only seen dried leaves.",
+     "hi": "लेकिन उसने भी सिर्फ़ सूखे पत्ते देखे थे।"
+    },
+    {
+     "ur": "Fortune نے باغ میں کھڑے ہو کر دیکھا۔ پودا ایک ہی ہے!",
+     "en": "Fortune stood in the gardens and saw it. It is one and the same plant!",
+     "hi": "फ़ॉर्च्यून ने बाग़ में खड़े हो कर देखा। पौधा एक ही है!"
+    },
+    {
+     "ur": "پتہ جلدی بھون لو تو green tea۔ ہوا میں پڑا رہنے دو، کالا ہونے دو، تو black tea۔",
+     "en": "Heat the leaf quickly and you get green tea. Leave it in the air to darken, and you get black tea.",
+     "hi": "पत्ता जल्दी भून लो तो ग्रीन टी। हवा में पड़ा रहने दो, काला होने दो, तो ब्लैक टी।"
+    },
+    {
+     "ur": "جیسے کٹا ہوا سیب، جو پڑے پڑے brown ہو جاتا ہے۔",
+     "en": "Like a cut apple that turns brown when you leave it.",
+     "hi": "जैसे कटा हुआ सेब, जो पड़े पड़े ब्राउन हो जाता है।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "laboratory",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "mountains",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "archive",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "disaster",
+   "title_en": "Thirteen Thousand Plants",
+   "sources": [
+    "scmp"
+   ],
+   "lines": [
+    {
+     "ur": "اب پودے بھیجنے کی باری تھی۔",
+     "en": "Now it was time to send the plants.",
+     "hi": "अब पौधे भेजने की बारी थी।"
+    },
+    {
+     "ur": "Fortune نے تیرہ ہزار پودے جمع کیے، اور دس ہزار بیج۔",
+     "en": "Fortune had gathered thirteen thousand plants and ten thousand seeds.",
+     "hi": "फ़ॉर्च्यून ने तेरह हज़ार पौधे जमा किए, और दस हज़ार बीज।"
+    },
+    {
+     "ur": "سب شیشے کے box میں بند، اور جہاز Hong Kong سے Calcutta کی طرف۔",
+     "en": "All sealed in glass boxes, and away from Hong Kong to Calcutta.",
+     "hi": "सब शीशे के बॉक्स में बंद, और जहाज़ हाँगकाँग से कलकत्ता की तरफ़।"
+    },
+    {
+     "ur": "سمندر نے کچھ نہیں بگاڑا۔ بگاڑا ایک افسر نے۔",
+     "en": "It was not the sea that ruined them. It was an official.",
+     "hi": "समंदर ने कुछ नहीं बिगाड़ा। बिगाड़ा एक अफ़सर ने।"
+    },
+    {
+     "ur": "اس نے راستے میں box کھول دیے!",
+     "en": "He opened the boxes on the way!",
+     "hi": "उसने रास्ते में बॉक्स खोल दिए!"
+    },
+    {
+     "ur": "بند box ہی تو پودوں کی جان تھی۔ باہر کی ہوا لگی، اور وہ مرنے لگے۔",
+     "en": "But the closed box was their life. The outside air got in, and they began to die.",
+     "hi": "बंद बॉक्स ही तो पौधों की जान थी। बाहर की हवा लगी, और वो मरने लगे।"
+    },
+    {
+     "ur": "Himalaya پہنچنے تک صرف ایک ہزار کے قریب بچے، اور ان پر بھی پھپھوندی لگ چکی تھی۔",
+     "en": "By the Himalayas only about a thousand were left, and most of those were mouldy.",
+     "hi": "हिमालय पहुँचने तक सिर्फ़ एक हज़ार के क़रीब बचे, और उन पर भी फफूँदी लग चुकी थी।"
+    },
+    {
+     "ur": "مہینوں کی محنت ختم۔",
+     "en": "Months of work were gone.",
+     "hi": "महीनों की मेहनत ख़त्म।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "ship_deck",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "map3d",
+     "cam": 0,
+     "weight": 1.4,
+     "params": {
+      "center": [
+       100,
+       24
+      ],
+      "span": 56,
+      "highlight": [
+       "China"
+      ],
+      "markers": [
+       {
+        "label": "Shanghai",
+        "lat": 31.2,
+        "lon": 121.5
+       },
+       {
+        "label": "Hong Kong",
+        "lat": 22.3,
+        "lon": 114.2
+       },
+       {
+        "label": "Calcutta",
+        "lat": 22.6,
+        "lon": 88.4,
+        "main": true
+       }
+      ]
+     }
+    },
+    {
+     "scene": "bars",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {
+      "title": "The first shipment",
+      "values": [
+       13000,
+       1000
+      ],
+      "labels": [
+       "Plants sent",
+       "Survived"
+      ],
+      "unit": ""
+     }
+    }
+   ]
+  },
+  {
+   "key": "monks",
+   "title_en": "The Temple in the Clouds",
+   "sources": [
+    "explorers",
+    "scmp"
+   ],
+   "lines": [
+    {
+     "ur": "کوئی اور ہوتا تو گھر چلا جاتا۔ Fortune دوبارہ نکل پڑا۔",
+     "en": "Anyone else would have gone home. Fortune set out again.",
+     "hi": "कोई और होता तो घर चला जाता। फ़ॉर्च्यून दोबारा निकल पड़ा।"
+    },
+    {
+     "ur": "اس بار اور آگے، Wuyi کے پہاڑوں میں، جہاں کی black tea مشہور تھی۔",
+     "en": "This time he went further, to the Wuyi Mountains, famous for their black tea.",
+     "hi": "इस बार और आगे, वूयी के पहाड़ों में, जहाँ की ब्लैक टी मशहूर थी।"
+    },
+    {
+     "ur": "نیا ساتھی تھا Sing Hoo، جسے کہانیاں بنانے کا شوق تھا۔",
+     "en": "His new guide was Sing Hoo, who knew how to tell a story.",
+     "hi": "नया साथी था सिंग हू, जो कहानियाँ बनाने में माहिर था।"
+    },
+    {
+     "ur": "وہ سب کو کہتا، یہ کوئی چھوٹے آدمی نہیں، بہت بڑے مہمان ہیں!",
+     "en": "He told everyone that this was no small man but a very great visitor!",
+     "hi": "वो सब को कहता, ये कोई छोटे आदमी नहीं, बहुत बड़े मेहमान हैं!"
+    },
+    {
+     "ur": "پہاڑ کے اوپر ایک مندر تھا۔ وہاں کے لوگوں نے انہیں عزت سے بٹھایا، کھانا کھلایا۔",
+     "en": "High on the mountain was a temple. The monks seated them with respect and gave them food.",
+     "hi": "पहाड़ के ऊपर एक मंदिर था। वहाँ के लोगों ने उन्हें इज़्ज़त से बिठाया, खाना खिलाया।"
+    },
+    {
+     "ur": "انہیں کیا پتا تھا کہ مہمان کے سامان میں کیا جا رہا ہے۔",
+     "en": "They had no idea what their guest was carrying away.",
+     "hi": "उन्हें क्या पता था कि मेहमान के सामान में क्या जा रहा है।"
+    },
+    {
+     "ur": "Fortune وہاں سے چائے کے اور زندہ پودے لے کر نکلا۔",
+     "en": "Fortune left with more living tea plants.",
+     "hi": "फ़ॉर्च्यून वहाँ से चाय के और ज़िंदा पौधे ले कर निकला।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "mountains",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "jungle_temple",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "night_village",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "seeds",
+   "title_en": "The Idea That Worked",
+   "sources": [
+    "scmp",
+    "twoc",
+    "ward"
+   ],
+   "lines": [
+    {
+     "ur": "Shanghai واپس آ کر اس نے سوچا، غلطی کہاں ہوئی؟",
+     "en": "Back in Shanghai he asked himself what had gone wrong.",
+     "hi": "शंघाई वापस आ कर उसने सोचा, ग़लती कहाँ हुई?"
+    },
+    {
+     "ur": "بڑے پودے راستے میں مر جاتے ہیں، اور سوکھے بیج خراب ہو جاتے ہیں۔",
+     "en": "Big plants die on the way, and dry seeds go bad.",
+     "hi": "बड़े पौधे रास्ते में मर जाते हैं, और सूखे बीज ख़राब हो जाते हैं।"
+    },
+    {
+     "ur": "تو کیوں نہ بیج شیشے کے box کی مٹی میں ہی بو دیے جائیں؟",
+     "en": "So why not sow the seeds in the soil inside the glass box?",
+     "hi": "तो क्यों न बीज शीशे के बॉक्स की मिट्टी में ही बो दिए जाएँ?"
+    },
+    {
+     "ur": "جہاز چلتا رہا، اور راستے میں بیج سے پودے نکلتے رہے!",
+     "en": "The ship sailed on, and the seeds sprouted along the way!",
+     "hi": "जहाज़ चलता रहा, और रास्ते में बीज से पौधे निकलते रहे!"
+    },
+    {
+     "ur": "جب box کھلا تو اندر ہرے ہرے چھوٹے پودے کھڑے تھے۔",
+     "en": "When the boxes were opened, small green plants stood inside.",
+     "hi": "जब बॉक्स खुला तो अंदर हरे हरे छोटे पौधे खड़े थे।"
+    },
+    {
+     "ur": "اس طرح بیس ہزار کے قریب پودے Himalaya تک پہنچ گئے۔",
+     "en": "In this way about twenty thousand plants reached the Himalayas.",
+     "hi": "इस तरह बीस हज़ार के क़रीब पौधे हिमालय तक पहुँच गए।"
+    },
+    {
+     "ur": "China کا دو ہزار سال پرانا راز اب باہر تھا۔",
+     "en": "China's two-thousand-year-old secret was out.",
+     "hi": "चीन का दो हज़ार साल पुराना राज़ अब बाहर था।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "canal_town",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "ship_deck",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "map3d",
+     "cam": 0,
+     "weight": 1.4,
+     "params": {
+      "center": [
+       100,
+       24
+      ],
+      "span": 56,
+      "highlight": [
+       "China"
+      ],
+      "markers": [
+       {
+        "label": "Shanghai",
+        "lat": 31.2,
+        "lon": 121.5
+       },
+       {
+        "label": "Hong Kong",
+        "lat": 22.3,
+        "lon": 114.2
+       },
+       {
+        "label": "Calcutta",
+        "lat": 22.6,
+        "lon": 88.4,
+        "main": true
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "key": "makers",
+   "title_en": "The Last Thing He Took",
+   "sources": [
+    "scmp",
+    "wiki",
+    "assam"
+   ],
+   "lines": [
+    {
+     "ur": "لیکن پودا کافی نہیں تھا۔ ہاتھ بھی چاہیے تھے۔",
+     "en": "But the plants were not enough. He needed hands as well.",
+     "hi": "लेकिन पौधा काफ़ी नहीं था। हाथ भी चाहिए थे।"
+    },
+    {
+     "ur": "فروری اٹھارہ سو اکیاون میں Fortune آخری بار Shanghai سے نکلا۔",
+     "en": "In February 1851 Fortune sailed from Shanghai.",
+     "hi": "फ़रवरी अठारह सौ इक्यावन में फ़ॉर्च्यून शंघाई से निकला।"
+    },
+    {
+     "ur": "اس بار جہاز پر چائے بنانے والے کاریگر بھی تھے۔",
+     "en": "This time there were tea makers on board.",
+     "hi": "इस बार जहाज़ पर चाय बनाने वाले कारीगर भी थे।"
+    },
+    {
+     "ur": "انہیں کام کا وعدہ دیا گیا تھا، ایک ایسے ملک میں جو انہوں نے کبھی دیکھا نہیں تھا۔",
+     "en": "They had been promised work in a land they had never seen.",
+     "hi": "उन्हें काम का वादा दिया गया था, एक ऐसे मुल्क में जो उन्होंने कभी देखा नहीं था।"
+    },
+    {
+     "ur": "ان کے ہاتھوں میں وہ ہنر تھا جو کسی کتاب میں نہیں لکھا تھا۔",
+     "en": "In their hands was a skill that no book contained.",
+     "hi": "उनके हाथों में वो हुनर था जो किसी किताब में नहीं लिखा था।"
+    },
+    {
+     "ur": "پودے، طریقہ، کاریگر۔ company کی list پوری ہو گئی۔",
+     "en": "Plants, method, makers. The company's list was complete.",
+     "hi": "पौधे, तरीक़ा, कारीगर। कंपनी की लिस्ट पूरी हो गई।"
+    },
+    {
+     "ur": "کچھ لوگ اسے business کی تاریخ کی سب سے بڑی چوری کہتے ہیں۔",
+     "en": "Some call it the greatest theft in the history of business.",
+     "hi": "कुछ लोग इसे बिज़नेस की तारीख़ की सब से बड़ी चोरी कहते हैं।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "river_city",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "ship_deck",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "ocean_ship",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {
+      "storm": 0.3
+     }
+    }
+   ]
+  },
+  {
+   "key": "twist",
+   "title_en": "It Was There All Along",
+   "sources": [
+    "assam",
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "اور اب سنیں اس کہانی کا سب سے عجیب موڑ۔",
+     "en": "And now the strangest turn in this story.",
+     "hi": "और अब सुनें इस कहानी का सब से अजीब मोड़।"
+    },
+    {
+     "ur": "جو پودا وہ چوری کر کے لائے، وہ وہاں زیادہ تر مر گیا۔",
+     "en": "Most of the plants they had stolen died in India.",
+     "hi": "जो पौधा वो चोरी कर के लाए, वो वहाँ ज़्यादातर मर गया।"
+    },
+    {
+     "ur": "اور چائے کا ایک پودا وہاں پہلے سے موجود تھا!",
+     "en": "And a tea plant had been growing there all along!",
+     "hi": "और चाय का एक पौधा वहाँ पहले से मौजूद था!"
+    },
+    {
+     "ur": "Assam کے جنگلوں میں Singpho قبیلے کے لوگ پتہ نہیں کب سے اس کا پانی پیتے تھے۔",
+     "en": "In the forests of Assam the Singpho people had long been making a drink from it.",
+     "hi": "असम के जंगलों में सिंगफो क़बीले के लोग पता नहीं कब से इसका पानी पीते थे।"
+    },
+    {
+     "ur": "اٹھارہ سو تئیس میں Scotland کے ایک تاجر Robert Bruce کو یہ پودا دکھایا بھی گیا تھا۔",
+     "en": "In 1823 a Scottish trader, Robert Bruce, was even shown this plant.",
+     "hi": "अठारह सौ तेईस में स्कॉटलैंड के एक ताजिर रॉबर्ट ब्रूस को ये पौधा दिखाया भी गया था।"
+    },
+    {
+     "ur": "پتے Calcutta بھیجے گئے، تو بڑے expert نے کہا، نہیں، یہ چائے نہیں ہے۔",
+     "en": "Leaves were sent to Calcutta, and the great expert there said no, this is not tea.",
+     "hi": "पत्ते कलकत्ता भेजे गए, तो बड़े एक्सपर्ट ने कहा, नहीं, ये चाय नहीं है।"
+    },
+    {
+     "ur": "وہ غلط تھا۔ یہ چائے ہی تھی، بس بڑے پتوں والی، اور ذائقے میں تیز۔",
+     "en": "He was wrong. It was tea, only with bigger leaves and a stronger taste.",
+     "hi": "वो ग़लत था। ये चाय ही थी, बस बड़े पत्तों वाली, और ज़ायक़े में तेज़।"
+    },
+    {
+     "ur": "وہی تیز چائے، جو دودھ اور چینی کے ساتھ مزہ دیتی ہے۔",
+     "en": "The very kind that goes so well with milk and sugar.",
+     "hi": "वही तेज़ चाय, जो दूध और चीनी के साथ मज़ा देती है।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "map3d",
+     "cam": 0,
+     "weight": 1.4,
+     "params": {
+      "center": [
+       90,
+       24
+      ],
+      "span": 34,
+      "markers": [
+       {
+        "label": "Assam",
+        "lat": 26.8,
+        "lon": 94.2,
+        "main": true
+       },
+       {
+        "label": "Calcutta",
+        "lat": 22.6,
+        "lon": 88.4
+       }
+      ]
+     }
+    },
+    {
+     "scene": "jungle_temple",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "night_village",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "maniram",
+   "title_en": "The Man Who Showed the Way",
+   "sources": [
+    "maniram",
+    "assam"
+   ],
+   "lines": [
+    {
+     "ur": "Bruce کو اس قبیلے تک پہنچانے والا آدمی تھا Maniram Dewan۔",
+     "en": "The man who had led Bruce to that tribe was Maniram Dewan.",
+     "hi": "ब्रूस को उस क़बीले तक पहुँचाने वाला आदमी था मणिराम दीवान।"
+    },
+    {
+     "ur": "چائے کی company بنی تو وہ اس میں بڑا افسر بنا، دو سو روپے مہینہ پر۔",
+     "en": "When the tea company was formed he became a senior officer there, at two hundred rupees a month.",
+     "hi": "चाय की कंपनी बनी तो वो उसमें बड़ा अफ़सर बना, दो सौ रुपये महीना पर।"
+    },
+    {
+     "ur": "پھر جھگڑا ہوا۔ اس نے نوکری چھوڑی، اور اپنے باغ لگا لیے۔",
+     "en": "Then they quarrelled. He left, and planted gardens of his own.",
+     "hi": "फिर झगड़ा हुआ। उसने नौकरी छोड़ी, और अपने बाग़ लगा लिए।"
+    },
+    {
+     "ur": "Assam میں چائے کا business کرنے والا وہ پہلا مقامی آدمی تھا۔",
+     "en": "He was the first local man in Assam to grow tea as a business.",
+     "hi": "असम में चाय का बिज़नेस करने वाला वो पहला मक़ामी आदमी था।"
+    },
+    {
+     "ur": "لیکن انگریز افسروں نے اس کا کام بند کروا دیا۔ درخواست دی، تو وہ بھی رد۔",
+     "en": "But a British officer seized his works. He asked for justice, and was turned down.",
+     "hi": "लेकिन अंग्रेज़ अफ़सर ने उसका काम ज़ब्त कर लिया। दरख़्वास्त दी, तो वो भी रद्द।"
+    },
+    {
+     "ur": "اٹھارہ سو ستاون کی بغاوت میں وہ بھی شامل ہوا، اور پکڑا گیا۔",
+     "en": "He joined the uprising of 1857, and was arrested.",
+     "hi": "अठारह सौ सत्तावन की बग़ावत में वो भी शामिल हुआ, और पकड़ा गया।"
+    },
+    {
+     "ur": "فروری اٹھارہ سو اٹھاون میں اسے سب کے سامنے پھانسی دے دی گئی۔",
+     "en": "In February 1858 he was hanged in public.",
+     "hi": "फ़रवरी अठारह सौ अट्ठावन में उसे सब के सामने फाँसी दे दी गई।"
+    },
+    {
+     "ur": "اور اس کے چائے کے باغ؟ ایک انگریز کو بیچ دیے گئے۔",
+     "en": "And his tea gardens? They were auctioned to a British man.",
+     "hi": "और उसके चाय के बाग़? एक अंग्रेज़ को बेच दिए गए।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "night_village",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "mountains",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "castle",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "price",
+   "title_en": "What the Gardens Cost",
+   "sources": [
+    "assam"
+   ],
+   "lines": [
+    {
+     "ur": "چائے کے باغوں کے لیے جنگل کاٹے گئے، اور مزدور دور دور سے لائے گئے۔",
+     "en": "Forests were cleared for the gardens, and workers were brought from far away.",
+     "hi": "चाय के बाग़ों के लिए जंगल काटे गए, और मज़दूर दूर दूर से लाए गए।"
+    },
+    {
+     "ur": "ان میں بہت سے وہ لوگ تھے جو قحط اور بھوک سے بھاگ رہے تھے۔",
+     "en": "Many of them were running from famine and hunger.",
+     "hi": "उनमें बहुत से वो लोग थे जो क़हत और भूख से भाग रहे थे।"
+    },
+    {
+     "ur": "گرمی تھی، نمی تھی، اور بیماریاں۔ کتنے ہی مزدور وہیں مر گئے۔",
+     "en": "There was heat, damp and disease. Many workers died there.",
+     "hi": "गर्मी थी, नमी थी, और बीमारियाँ। कितने ही मज़दूर वहीं मर गए।"
+    },
+    {
+     "ur": "اور شروع میں مالکوں کو بھی کچھ نہیں ملا۔",
+     "en": "And at first even the owners gained nothing.",
+     "hi": "और शुरू में मालिकों को भी कुछ नहीं मिला।"
+    },
+    {
+     "ur": "اٹھارہ سو ستر تک ساٹھ میں سے چھپن companies ڈوب چکی تھیں!",
+     "en": "By 1870, fifty-six of the sixty companies had gone bankrupt!",
+     "hi": "अठारह सौ सत्तर तक साठ में से छप्पन कंपनियाँ डूब चुकी थीं!"
+    },
+    {
+     "ur": "پھر machine آئی۔ پتے مروڑنے کا کام اب بھاپ کا engine کرنے لگا۔",
+     "en": "Then came machines. Steam now did the rolling of the leaves.",
+     "hi": "फिर मशीन आई। पत्ते मरोड़ने का काम अब भाप का इंजन करने लगा।"
+    },
+    {
+     "ur": "چائے سے منافع ہونے لگا، اور کھیل پلٹ گیا۔",
+     "en": "Tea became profitable, and the game turned.",
+     "hi": "चाय से मुनाफ़ा होने लगा, और खेल पलट गया।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "mountains",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "night_village",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "train",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "fall",
+   "title_en": "China Loses Its Crown",
+   "sources": [
+    "chai",
+    "scmp",
+    "assam"
+   ],
+   "lines": [
+    {
+     "ur": "اٹھارہ سو ستر میں انگریزوں کے سو میں سے نوے cup چائے China کی تھی۔",
+     "en": "In 1870, ninety of every hundred cups in Britain were Chinese tea.",
+     "hi": "अठारह सौ सत्तर में अंग्रेज़ों के सौ में से नव्वे कप चाय चीन की थी।"
+    },
+    {
+     "ur": "صرف تیس سال بعد؟ سو میں سے دس۔",
+     "en": "Only thirty years later? Ten in a hundred.",
+     "hi": "सिर्फ़ तीस साल बाद? सौ में से दस।"
+    },
+    {
+     "ur": "باقی تقریباً سب ہندوستان اور Ceylon کی چائے تھی۔",
+     "en": "Almost all the rest came from India and Ceylon.",
+     "hi": "बाक़ी सब हिंदुस्तान और सीलोन की चाय थी।"
+    },
+    {
+     "ur": "جس ملک نے دنیا کو چائے دی، وہی بازار سے باہر ہو گیا۔",
+     "en": "The country that gave tea to the world was pushed out of the market.",
+     "hi": "जिस मुल्क ने दुनिया को चाय दी, वही बाज़ार से बाहर हो गया।"
+    },
+    {
+     "ur": "انیس سو انچاس تک وہاں سے صرف نو ہزار ton چائے باہر جاتی تھی۔",
+     "en": "By 1949 it exported only nine thousand tons.",
+     "hi": "उन्नीस सौ उनचास तक वहाँ से सिर्फ़ नौ हज़ार टन चाय बाहर जाती थी।"
+    },
+    {
+     "ur": "کبھی یہ ایک لاکھ تیس ہزار ton سے بھی زیادہ ہوا کرتی تھی۔",
+     "en": "Once it had been more than a hundred and thirty thousand.",
+     "hi": "कभी ये एक लाख तीस हज़ार टन से भी ज़्यादा हुआ करती थी।"
+    },
+    {
+     "ur": "ایک مالی، ایک نقلی چوٹی، اور کچھ شیشے کے box۔",
+     "en": "One gardener, one false plait, and a few glass boxes.",
+     "hi": "एक माली, एक नक़ली चोटी, और कुछ शीशे के बॉक्स।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "bars",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {
+      "title": "Chinese tea in British cups (percent)",
+      "values": [
+       90,
+       10
+      ],
+      "labels": [
+       "1870",
+       "1900"
+      ],
+      "unit": "%"
+     }
+    },
+    {
+     "scene": "auction_room",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "ocean_ship",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {
+      "storm": 0.3
+     }
+    }
+   ]
+  },
+  {
+   "key": "ours",
+   "title_en": "How It Became Our Chai",
+   "sources": [
+    "chai",
+    "history"
+   ],
+   "lines": [
+    {
+     "ur": "اور ہم؟ ہم کب سے چائے کے دیوانے ہیں؟",
+     "en": "And us? Since when are we crazy about tea?",
+     "hi": "और हम? हम कब से चाय के दीवाने हैं?"
+    },
+    {
+     "ur": "یقین کریں، سو سال پہلے ہمارے ہاں چائے کم لوگ پیتے تھے۔",
+     "en": "Believe it or not, a hundred years ago few people here drank it.",
+     "hi": "यक़ीन करें, सौ साल पहले हमारे यहाँ चाय कम लोग पीते थे।"
+    },
+    {
+     "ur": "پھر چائے والی companies نے مہم چلائی، factory میں مزدوروں کو tea break دلوایا۔",
+     "en": "Then the tea companies ran a campaign, and got workers a tea break in the factories.",
+     "hi": "फिर चाय वाली कंपनियों ने मुहिम चलाई, फ़ैक्ट्री में मज़दूरों को टी ब्रेक दिलवाया।"
+    },
+    {
+     "ur": "railway station پر چائے والے کھڑے کیے گئے۔",
+     "en": "They helped tea sellers set up along the railways.",
+     "hi": "रेलवे स्टेशन पर चाय वाले खड़े किए गए।"
+    },
+    {
+     "ur": "companies کو پسند نہیں تھا کہ کوئی مسالہ اور زیادہ دودھ ڈالے۔",
+     "en": "The companies did not like vendors adding spices and extra milk.",
+     "hi": "कंपनियों को पसंद नहीं था कि कोई मसाला और ज़्यादा दूध डाले।"
+    },
+    {
+     "ur": "چائے والوں نے کسی کی نہیں سنی۔ دودھ بھی ڈالا، الائچی بھی!",
+     "en": "The tea sellers listened to nobody. In went the milk, and the spices too!",
+     "hi": "चाय वालों ने किसी की नहीं सुनी। दूध भी डाला, इलायची भी!"
+    },
+    {
+     "ur": "اور یوں وہ چائے بنی جو آج ہر گلی کے کونے پر ملتی ہے۔",
+     "en": "And so the chai was born that you find today on every corner.",
+     "hi": "और यूँ वो चाय बनी जो आज हर गली के कोने पर मिलती है।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "train",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "factory",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "modern_city",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "end",
+   "title_en": "The Thief Nobody Remembers",
+   "sources": [
+    "wiki",
+    "scmp",
+    "explorers"
+   ],
+   "lines": [
+    {
+     "ur": "Robert Fortune اٹھارہ سو اسی میں London میں مرا۔",
+     "en": "Robert Fortune died in London in 1880.",
+     "hi": "रॉबर्ट फ़ॉर्च्यून अठारह सौ अस्सी में लंदन में मरा।"
+    },
+    {
+     "ur": "وہ خود کو چور نہیں سمجھتا تھا۔ اس کے خیال میں پودے ساری دنیا کے ہوتے ہیں۔",
+     "en": "He did not see himself as a thief. To him, plants belonged to the whole world.",
+     "hi": "वो ख़ुद को चोर नहीं समझता था। उसके ख़याल में पौधे सारी दुनिया के होते हैं।"
+    },
+    {
+     "ur": "آج بھی کئی پھولوں کے نام اسی کے نام پر ہیں۔",
+     "en": "Many flowers still carry his name.",
+     "hi": "आज भी कई फूलों के नाम उसी के नाम पर हैं।"
+    },
+    {
+     "ur": "اور China؟ سو سال سے زیادہ لگے، لیکن وہ پھر سے دنیا کا سب سے بڑا چائے والا ملک ہے۔",
+     "en": "And China? It took more than a hundred years, but it is once again the world's biggest tea country.",
+     "hi": "और चीन? सौ साल से ज़्यादा लगे, लेकिन वो फिर से दुनिया का सब से बड़ा चाय वाला मुल्क है।"
+    },
+    {
+     "ur": "تو اگلی بار جب آپ cup اٹھائیں، ایک لمحہ رکیں۔",
+     "en": "So the next time you lift your cup, stop for a moment.",
+     "hi": "तो अगली बार जब आप कप उठाएँ, एक लम्हा रुकें।"
+    },
+    {
+     "ur": "اس میں ایک بادشاہ کا راز ہے، ایک جنگ ہے، اور ایک آدمی کی نقلی چوٹی۔",
+     "en": "In it are an emperor's secret, a war, and one man's false plait.",
+     "hi": "इसमें एक बादशाह का राज़ है, एक जंग है, और एक आदमी की नक़ली चोटी।"
+    },
+    {
+     "ur": "اب بتائیں، یہ چوری تھی یا کاروبار؟",
+     "en": "Now tell us: was it theft, or was it business?",
+     "hi": "अब बताएँ, ये चोरी थी या कारोबार?"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "mountains",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "castle",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "canal_town",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  }
+ ],
+ "shorts": [
+  {
+   "slug": "blue-hands",
+   "title_en": "Why Was the Tea Painted Blue?",
+   "sources": [
+    "smith",
+    "twoc"
+   ],
+   "lines": [
+    {
+     "ur": "اس factory میں کام کرنے والوں کے ہاتھ نیلے تھے، اور وہ چائے بنا رہے تھے!",
+     "en": "In this factory the workers had blue hands, and they were making tea!",
+     "hi": "इस फ़ैक्ट्री में काम करने वालों के हाथ नीले थे, और वो चाय बना रहे थे!"
+    },
+    {
+     "ur": "سال تھا اٹھارہ سو اڑتالیس۔ Robert Fortune بھیس بدل کر اندر گیا تھا۔",
+     "en": "It was 1848. Robert Fortune had gone in wearing a disguise.",
+     "hi": "साल था अठारह सौ अड़तालीस। रॉबर्ट फ़ॉर्च्यून भेस बदल कर अंदर गया था।"
+    },
+    {
+     "ur": "اس نے دیکھا، چائے میں paint والا نیلا رنگ ڈالا جا رہا ہے۔",
+     "en": "He saw a blue paint colour being put into the tea.",
+     "hi": "उसने देखा, चाय में पेंट वाला नीला रंग डाला जा रहा है।"
+    },
+    {
+     "ur": "ساتھ میں پلستر بھی! ہر سو kilo میں آدھا kilo۔",
+     "en": "And plaster too! Half a kilo in every hundred.",
+     "hi": "साथ में पलस्तर भी! हर सौ किलो में आधा किलो।"
+    },
+    {
+     "ur": "وجہ؟ انگریز چاہتے تھے کہ green tea خوب ہری نظر آئے۔",
+     "en": "The reason? The British wanted green tea to look very green.",
+     "hi": "वजह? अंग्रेज़ चाहते थे कि ग्रीन टी ख़ूब हरी नज़र आए।"
+    },
+    {
+     "ur": "China والے خود یہ چائے کبھی نہیں پیتے تھے۔",
+     "en": "The Chinese never drank it themselves.",
+     "hi": "चीन वाले ख़ुद ये चाय कभी नहीं पीते थे।"
+    },
+    {
+     "ur": "Fortune نے وہ powder کپڑوں میں چھپایا، اور London بھیج دیا۔",
+     "en": "Fortune hid the powder in his clothes and sent it to London.",
+     "hi": "फ़ॉर्च्यून ने वो पाउडर कपड़ों में छुपाया, और लंदन भेज दिया।"
+    },
+    {
+     "ur": "لوگوں نے دیکھا کہ وہ اتنے سالوں سے رنگ پی رہے تھے!",
+     "en": "People saw that they had been drinking paint for years!",
+     "hi": "लोगों ने देखा कि वो इतने सालों से रंग पी रहे थे!"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "factory",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "laboratory",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "castle",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "mountains",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "slug": "glass-box",
+   "title_en": "The Glass Box That Changed Tea",
+   "sources": [
+    "ward",
+    "scmp"
+   ],
+   "lines": [
+    {
+     "ur": "ایک بند بوتل میں پودا چار سال زندہ رہا، بغیر کسی کے پانی دیے!",
+     "en": "A plant lived in a sealed bottle for about four years, and nobody watered it!",
+     "hi": "एक बंद बोतल में पौधा चार साल ज़िंदा रहा, बग़ैर किसी के पानी दिए!"
+    },
+    {
+     "ur": "London کے doctor Ward نے یہ غلطی سے دیکھا۔",
+     "en": "A London doctor named Ward saw it by accident.",
+     "hi": "लंदन के डॉक्टर वार्ड ने ये ग़लती से देखा।"
+    },
+    {
+     "ur": "پانی اوپر جاتا، شیشے پر جمتا، اور واپس مٹی میں گر جاتا۔",
+     "en": "The water rose, settled on the glass, and fell back into the soil.",
+     "hi": "पानी ऊपर जाता, शीशे पर जमता, और वापस मिट्टी में गिर जाता।"
+    },
+    {
+     "ur": "اس نے شیشے کا بڑا box بنا لیا۔",
+     "en": "He built a large glass box.",
+     "hi": "उसने शीशे का बड़ा बॉक्स बना लिया।"
+    },
+    {
+     "ur": "پھر ایک جاسوس نے اسی box میں China سے چائے کے پودے نکالے۔",
+     "en": "Then a spy used that box to take tea plants out of China.",
+     "hi": "फिर एक जासूस ने उसी बॉक्स में चीन से चाय के पौधे निकाले।"
+    },
+    {
+     "ur": "پہلی بار کسی نے box کھول دیا، اور ہزاروں پودے مر گئے۔",
+     "en": "The first time, somebody opened the boxes, and thousands of plants died.",
+     "hi": "पहली बार किसी ने बॉक्स खोल दिया, और हज़ारों पौधे मर गए।"
+    },
+    {
+     "ur": "دوسری بار اس نے box کی مٹی میں بیج بو دیے۔",
+     "en": "The second time he sowed seeds in the soil of the box.",
+     "hi": "दूसरी बार उसने बॉक्स की मिट्टी में बीज बो दिए।"
+    },
+    {
+     "ur": "جہاز چلتا رہا، پودے نکلتے رہے، اور چائے کا راز China سے باہر آ گیا!",
+     "en": "The ship sailed, the plants sprouted, and the secret of tea was out of China!",
+     "hi": "जहाज़ चलता रहा, पौधे निकलते रहे, और चाय का राज़ चीन से बाहर आ गया!"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "laboratory",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "ship_deck",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "ocean_ship",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {
+      "storm": 0.3
+     }
+    },
+    {
+     "scene": "mountains",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  }
+ ]
+}
