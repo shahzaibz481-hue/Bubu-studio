@@ -486,9 +486,21 @@
         "views": 8
       }
     },
-    "doc2-20261228-history-civi-11dd5f5d-short-01|youtube": {},
+    "doc2-20261228-history-civi-11dd5f5d-short-01|youtube": {
+      "6": {
+        "views": 20,
+        "likes": 0,
+        "comments": 0
+      }
+    },
     "doc2-20261228-history-civi-11dd5f5d-short-01|facebook": {},
-    "doc2-20261228-history-civi-11dd5f5d-short-02|youtube": {},
+    "doc2-20261228-history-civi-11dd5f5d-short-02|youtube": {
+      "6": {
+        "views": 6,
+        "likes": 1,
+        "comments": 0
+      }
+    },
     "doc2-20261228-history-civi-11dd5f5d-short-02|facebook": {},
     "doc2-20261228-history-civi-11dd5f5d-part-01|tiktok": {
       "6": {
@@ -500,8 +512,16 @@
         "views": 4
       }
     },
-    "doc2-20261228-history-civi-11dd5f5d-part-03|tiktok": {},
-    "doc2-20261228-history-civi-11dd5f5d-part-04|tiktok": {},
+    "doc2-20261228-history-civi-11dd5f5d-part-03|tiktok": {
+      "6": {
+        "views": 3
+      }
+    },
+    "doc2-20261228-history-civi-11dd5f5d-part-04|tiktok": {
+      "6": {
+        "views": 2
+      }
+    },
     "doc2-20261228-history-civi-11dd5f5d-part-05|tiktok": {},
     "doc2-20261228-history-civi-11dd5f5d-part-06|tiktok": {}
   },
@@ -585,8 +605,8 @@
     "2026-12-30": {
       "youtube": {
         "videos": 12,
-        "views": 174,
-        "likes": 3,
+        "views": 172,
+        "likes": 4,
         "comments": 0,
         "shares": 0,
         "watch_minutes": 13,
@@ -594,7 +614,7 @@
       },
       "tiktok": {
         "videos": 31,
-        "views": 1327,
+        "views": 1330,
         "likes": 20,
         "comments": 0,
         "shares": 4,
@@ -612,11 +632,11 @@
       },
       "facebook": {
         "videos": 1,
-        "views": 20,
+        "views": 26,
         "likes": 1,
         "comments": 2,
         "shares": null,
-        "watch_minutes": 1.1,
+        "watch_minutes": 1.2,
         "followers": 1021
       }
     }
