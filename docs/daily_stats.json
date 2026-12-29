@@ -1,38 +1,37 @@
 {
- "made": "2026-12-29 19:12 PKT",
- "today": "2026-12-29",
+ "made": "2026-12-30 00:37 PKT",
+ "today": "2026-12-30",
  "platforms": {
   "youtube": {
    "available": true,
    "reason": null,
-   "updated": "2026-12-29T13:39:21Z",
+   "updated": "2026-12-29T18:52:23Z",
    "followers": 37,
    "yesterday": {
-    "date": "2026-12-28",
-    "views": 48,
+    "date": "2026-12-29",
+    "views": 116,
     "new_followers": 0,
     "followers": 37,
-    "shorts_views": 147,
-    "long_views": 14,
+    "shorts_views": 107,
+    "long_views": 5,
     "likes": 1,
     "comments": 0
    },
    "day_before": {
-    "date": "2026-12-27",
-    "views": 73,
+    "date": "2026-12-28",
+    "views": 48,
     "new_followers": 0
    },
-   "views_change_pct": -34.2,
+   "views_change_pct": 141.7,
    "best_video_yesterday": {
-    "id": "VJFNGexGkcc",
-    "title": "Sorry Bolna Seekho | Munna Aur Mama | سوری بولنا سیکھو #shorts #cartoon",
-    "views": 109
+    "id": "TKkjILUug1w",
+    "title": "There Is a Giant Lake Under This Ice",
+    "views": 50
    },
    "last_7_days": {
-    "views": 319,
+    "views": 391,
     "new_followers": 0,
-    "views_growth_pct": -91.1,
-    "followers_growth_pct": 0.0
+    "note": "no data from 2026-12-15 to compare with yet"
    },
    "last_30_days": null
   },
@@ -51,15 +50,15 @@
    "note": "no complete day saved yet"
   }
  },
- "total_views_yesterday": 48,
+ "total_views_yesterday": 116,
  "total_counts": [
   "youtube"
  ],
  "best_video_yesterday": {
   "platform": "youtube",
-  "id": "VJFNGexGkcc",
-  "title": "Sorry Bolna Seekho | Munna Aur Mama | سوری بولنا سیکھو #shorts #cartoon",
-  "views": 109
+  "id": "TKkjILUug1w",
+  "title": "There Is a Giant Lake Under This Ice",
+  "views": 50
  },
  "posting": {
   "date": "2026-12-27",
