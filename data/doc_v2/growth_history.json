@@ -529,7 +529,7 @@
     "2026-12-29": {
       "youtube": {
         "videos": 12,
-        "views": 144,
+        "views": 143,
         "likes": 3,
         "comments": 0,
         "shares": 0,
@@ -538,7 +538,7 @@
       },
       "tiktok": {
         "videos": 25,
-        "views": 1286,
+        "views": 1287,
         "likes": 19,
         "comments": 0,
         "shares": 4,
@@ -555,12 +555,12 @@
         "followers": null
       },
       "facebook": {
-        "videos": 12,
-        "views": 43,
+        "videos": 11,
+        "views": 34,
         "likes": 0,
-        "comments": 2,
+        "comments": 0,
         "shares": null,
-        "watch_minutes": 1.9,
+        "watch_minutes": 1.3,
         "followers": 1021
       }
     }
