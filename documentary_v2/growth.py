@@ -153,7 +153,7 @@ def from_main(name: str) -> dict[str, Any]:
 # ------------------------------------------------------------------ one row for every video
 def opening(item: dict[str, Any], platform: str = "youtube") -> str:
     """The first sentence that is heard, as it stands in the video's own text."""
-    y = (item.get("seo") or {}).get("youtube" if item.get("mode") in ("main", "collection") else "youtube_shorts") or {}; return str(y.get("description") or "").split("\n")[0][:200]
+    y = (item.get("seo") or {}).get("youtube" if item.get("mode") == "main" else "youtube_shorts") or {}; return str(y.get("description") or "").split("\n")[0][:200]
 
 
 def hook_kind(line: str) -> str:
@@ -197,7 +197,7 @@ def same_age(row: dict[str, Any], history: dict[str, Any], hours: int) -> int | 
 
 def diagnose(r: dict[str, Any], peers: list[int], now_views: int | None) -> dict[str, str]:
     """One main reason, from the first gate a viewer passes: shown, clicked, stayed, reacted, followed. `peers`: views of the same kind of video at the same age."""
-    n = r["numbers"]; views, shown = n.get("views"), n.get("impressions"); main = r["mode"] in ("main", "collection"); say = lambda code, text, fix: {"code": code, "text": text, "fix": fix}
+    n = r["numbers"]; views, shown = n.get("views"), n.get("impressions"); main = r["mode"] == "main"; say = lambda code, text, fix: {"code": code, "text": text, "fix": fix}
     if r["age_hours"] < 48: return say("too_young", "Less than two days old: too early to judge.", "Wait. Numbers of the first two days change a lot.")
     if views is None: return say("no_numbers", "The platform gives no views for this video.", "Connect the account's statistics once.")
     if shown is not None and shown < SHOWN: return say("not_shown", f"{r['platform'].title()} showed it to only {shown:,.0f} people.", "The subject and the channel's position decide this: choose subjects people already look for.")

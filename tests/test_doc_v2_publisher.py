@@ -60,7 +60,7 @@ class Posting(unittest.TestCase):
 
     def test_tiktok_videos_go_out_in_order_and_never_at_night(self):
         for n in range(1, 9): self.m.submit_for_review(video(production_id=f"f-part-{n:02d}", mode="clip", duration_seconds=40, output_resolution="1080x1920")); self.m.approve(f"f-part-{n:02d}", "owner")
-        t = [datetime.fromisoformat(r["publish_at"]) for r in self.plan().values() if r["platform"] == "tiktok"]; self.assertEqual(t, sorted(t)); self.assertEqual(len(t), 8); self.assertTrue(all(b - a >= timedelta(hours=2) for a, b in zip(t, t[1:]))); self.assertTrue(all(8 <= x.hour <= 23 for x in t))
+        t = [datetime.fromisoformat(r["publish_at"]) for r in self.plan().values() if r["platform"] == "tiktok"]; self.assertEqual(t, sorted(t)); self.assertEqual(len(t), 8); self.assertTrue(all(b - a >= timedelta(hours=1) for a, b in zip(t, t[1:]))); self.assertTrue(all(14 <= x.hour <= 23 for x in t))
 
     def test_a_row_is_claimed_once_and_a_later_rejection_stops_it(self):
         self.m.approve("doc-a", "owner"); self.m.approve("doc-b", "owner"); self.plan(); self.assertEqual(P.claim(self.d, "doc-a|facebook", "owner")["status"], "posting"); self.assertIsNone(P.claim(self.d, "doc-a|facebook", "owner"))

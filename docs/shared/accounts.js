@@ -33,7 +33,7 @@ function publicTikTok(D,pub){if(((D.daily.platforms||{}).tiktok||{}).available||
   return{...D,days,daily:{...D.daily,platforms:{...D.daily.platforms,tiktok:{available:true,followers:pub.followers,updated:pub.checked_at}}}}}
 
 /* One shape for every post: {title,url,when,state,studio,kind,views,likes,comments,shares} */
-const KIND={main:"Main video",short:"Short",clip:"Part",collection:"Long film"},key=k=>/^short/.test(k)?"Short":/^tiktok/.test(k)?"TikTok video":k==="main"?"Main video":"Video";
+const KIND={main:"Main video",short:"Short",clip:"Part"},key=k=>/^short/.test(k)?"Short":/^tiktok/.test(k)?"TikTok video":k==="main"?"Main video":"Video";
 function posts(D,p){
   const rows=[],newest=Object.keys(D.days).sort().reverse().map(d=>(D.days[d][p]||{})).find(x=>x.available&&Object.keys(x.videos||{}).length)||{videos:{}};
   const docs=(D.log||[]).filter(r=>r.platform===p),kind=r=>r.mode==="clip"?(/Part \d/.exec(r.title)||["Part"])[0]:KIND[r.mode]||"Video";

@@ -31,14 +31,14 @@ from documentary_v2.seo_scheduler import windows, with_channel
 
 DATA, LOG, PKT = Path("data/doc_v2"), "publish_log.json", timezone(timedelta(hours=5))
 GO_LIVE = "2026-12-25T17:29:00+00:00"   # the owner asked for publishing at this moment; earlier approvals were only reviews
-PLATFORMS = {"main": ("youtube", "facebook"), "short": ("youtube", "tiktok", "instagram", "facebook"), "clip": ("tiktok", "instagram"), "collection": ("youtube",)}
+PLATFORMS = {"main": ("youtube", "facebook"), "short": ("youtube", "tiktok", "instagram", "facebook"), "clip": ("tiktok", "instagram")}
 # The owner left the times to the studio (28 Dec 2026). The start values follow Buffer's 2026 study: evenings from 6 to 11 PM first, then
 # late mornings and midday, nothing in the night. On YouTube, 58 of the 60 films that lifted
 # Hindi and Urdu documentary channels in December 2026 (rivals.json) went up before 9 PM, so ours start at 4, 6 and 8 PM. The day's upload is at 1:20 PM, just after YouTube's free uploads renew; what is approved later goes up with the 5:20 PM run. They stand two hours or more apart where the day allows it, and real views reorder them.
-SLOTS = {"youtube": ("16:00", "17:00", "18:00", "18:45", "19:30", "20:00", "20:30", "21:30"), "facebook": ("09:00", "12:30", "17:30", "19:30", "21:30"), "tiktok": ("08:00", "10:00", "13:00", "15:30", "17:30", "19:30", "21:30", "23:30"), "instagram": ("09:00", "12:00", "14:00", "16:00", "18:00", "20:00", "22:00", "23:45")}
+# TikTok (29 Dec 2026): of 24 posts, the 11 before 4 PM got 2 to 41 views, 5 of the 13 after it more than 100. A hint, not a proof, so mornings are left out.
+SLOTS = {"youtube": ("16:00", "17:00", "18:00", "18:45", "19:30", "20:00", "20:30", "21:30"), "facebook": ("09:00", "12:30", "17:30", "19:30", "21:30"), "tiktok": ("14:00", "15:30", "16:45", "18:00", "19:15", "20:45", "22:15", "23:30"), "instagram": ("09:00", "12:00", "14:00", "16:00", "18:00", "20:00", "22:00", "23:45")}
 MAIN_TIMES = ("16:00", "18:00", "20:00")                           # YouTube's documentaries; its other times are for Shorts
 A_DAY = {("youtube", "main"): 1, ("youtube", "short"): 2, ("facebook", "main"): 1, ("facebook", "short"): 2}          # 7 films and 14 Shorts a week (owner, 28 Dec 2026)
-LATEST = 4             # days a Short waits for a place on YouTube
 APART = 3600          # seconds between two posts on one platform, where the day allows it
 OPEN, CLOSED, MAX_TRIES = {"pending", "paused"}, {"withdrawn", "failed"}, 3   # "paused": the owner switched posting off
 
@@ -84,7 +84,7 @@ def file_for(item: dict[str, Any], platform: str) -> str:
 
 
 def text_for(item: dict[str, Any], platform: str) -> dict[str, Any]:
-    seo = item.get("seo") or {}; short = item["mode"] not in ("main", "collection"); y = seo.get("youtube_shorts" if platform == "youtube" and short else platform) or {}
+    seo = item.get("seo") or {}; short = item["mode"] != "main"; y = seo.get("youtube_shorts" if platform == "youtube" and short else platform) or {}
     text = str(y.get("description") or y.get("caption") or item.get("summary") or item["title"])
     return {"title": str(y.get("title") or item["title"])[:100], "text": without_links(text) if platform == "facebook" else text, "tags": list(y.get("tags") or [])[:20], **({"style": seo.get("style", "search")} if platform == "youtube" else {})}
 
@@ -106,7 +106,6 @@ def plan(data: Path, owner: str, now: datetime, routes: dict[str, str]) -> list[
         for p in PLATFORMS[item["mode"]]:
             if (key := f"{pid}|{p}") in have: continue
             at, why = next_slot(p, rows, now, seen, item["mode"])
-            if p == "youtube" and item["mode"] == "short" and datetime.fromisoformat(at) > now + timedelta(days=LATEST): continue          # YouTube takes three videos a day: the weekly long film has a Short's place, so one Short a week stays off YouTube until a day has room
             rows.append({"key": key, "production_id": pid, "platform": p, "mode": item["mode"], "route": routes[p], "status": hold(p), "publish_at": at, "slot_reason": why, "tries": 0, "url": "", "error": "", "video_url": file_for(item, p), "thumbnail_url": item.get("thumbnail_url", ""), "duration_seconds": item["duration_seconds"], **text_for(item, p), "approved_at": item["approved_at"], "approved_by": item["approved_by"], "created_at": utc_now_iso(), "updated_at": utc_now_iso()})
     for r in rows:
         if r["platform"] == "youtube" and r["status"] in OPEN: r["text"] = with_channel(r["text"])
@@ -304,7 +303,7 @@ FULL_FILMS = "Full Documentaries in Urdu Hindi | Bubu Noir"
 def full_films(rows: list[dict[str, Any]], save: Callable[[str], Any]) -> None:
     """One list with every whole film, and a link to it in the text of each film and Short: a new channel has one film per
     category, so a category's own list ends after the first film. Whoever finishes a film is led to the next one."""
-    todo = {video_id(r["url"]): r for r in rows if r["platform"] == "youtube" and r["status"] in ("scheduled", "published") and r.get("finished") and not r.get("listed") and r["mode"] in ("main", "short", "collection") and video_id(r["url"])}
+    todo = {video_id(r["url"]): r for r in rows if r["platform"] == "youtube" and r["status"] in ("scheduled", "published") and r.get("finished") and not r.get("listed") and r["mode"] in ("main", "short") and video_id(r["url"])}
     if not todo or not os.environ.get("YT_REFRESH_TOKEN"): return
     from bot import publish
     yt = publish._yt(); lists = {p["snippet"]["title"]: p["id"] for p in yt.playlists().list(part="snippet", mine=True, maxResults=50).execute().get("items", [])}; new = FULL_FILMS not in lists
@@ -313,7 +312,7 @@ def full_films(rows: list[dict[str, Any]], save: Callable[[str], Any]) -> None:
     line = f"All full films: https://www.youtube.com/playlist?list={lists[FULL_FILMS]}"
     for v in yt.videos().list(part="snippet", id=",".join(list(todo)[:50])).execute().get("items", []):
         row, s = todo[v["id"]], v["snippet"]; text = s.get("description", "")
-        if row["mode"] in ("main", "collection") and v["id"] not in OLD_MAP and (new or not yt.playlistItems().list(part="id", playlistId=lists[FULL_FILMS], videoId=v["id"]).execute().get("items")):
+        if row["mode"] == "main" and v["id"] not in OLD_MAP and (new or not yt.playlistItems().list(part="id", playlistId=lists[FULL_FILMS], videoId=v["id"]).execute().get("items")):
             put = lambda **at: yt.playlistItems().insert(part="snippet", body={"snippet": {"playlistId": lists[FULL_FILMS], "resourceId": {"kind": "youtube#video", "videoId": v["id"]}, **at}}).execute()
             try: put(position=0)          # the newest film first
             except Exception: put()          # YouTube allows a place only in lists that are sorted by hand
@@ -371,7 +370,7 @@ def retitle(data: Path, now: datetime) -> list[str]:
     seen = load(data / "performance.json", []); rows = load(data / LOG, []); items = {i["production_id"]: i for i in load(data / "review_queue.json", [])}; done = []
     for r in rows:
         p = next((x for x in seen if x["production_id"] == r["production_id"] and x["platform"] == r["platform"]), None)
-        if r["platform"] != "youtube" or r["status"] != "published" or r.get("retitled") or not p or r["mode"] == "collection" or (r["mode"] == "main" and r.get("style") == "hindi") or not seo_learning.needs_new_title(p, seen, now): continue
+        if r["platform"] != "youtube" or r["status"] != "published" or r.get("retitled") or not p or (r["mode"] == "main" and r.get("style") == "hindi") or not seo_learning.needs_new_title(p, seen, now): continue
         titles = ((items.get(r["production_id"], {}).get("seo") or {}).get("youtube" if r["mode"] == "main" else "youtube_shorts") or {}).get("titles") or {}; style = seo_learning.next_style(r.get("style", "search"), r["mode"])
         if titles.get(style) in (None, r["title"]): style = seo_learning.next_style(style, r["mode"])
         if titles.get(style) in (None, r["title"]): continue
