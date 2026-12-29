@@ -26,7 +26,7 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Callable
 
-from documentary_v2 import longer, looks, packs, places, roman, seo_learning, standards as S
+from documentary_v2 import looks, packs, places, roman, seo_learning, standards as S
 from documentary_v2.approval_manager import ApprovalManager
 from documentary_v2.categories import WEEKLY_CATEGORIES, get_category_for_date, select_sunday_champion_category
 from documentary_v2.checkpoint_manager import atomic_write_json, generate_production_id, utc_now_iso
@@ -243,7 +243,7 @@ def style_gate(data: Path) -> str:
 
 def lengthen(pid: str, prod: dict[str, Any], pack: dict[str, Any], work: Path) -> None:
     """The script of the long film got more chapters while it was drawn. If they do not fit, the film goes on as it was planned."""
-    from documentary_v2 import voice
+    from documentary_v2 import longer, voice
     tag, bundle, trial = work_tag(pid), work / "bundle", work / "longer"; shutil.rmtree(trial, ignore_errors=True); shutil.copytree(bundle, trial / "bundle"); drawn = {c["id"] for c in prod["chunks"] if f"{slice_name(pid, c['id'])}.mp4" in assets(tag)}
     new, look = longer.grow(prod, pack, trial / "bundle", voice.say, drawn, LONG_CHUNK, looks.load(DATA / "looks.json"), tries=3); atomic_write_json(trial / "bundle" / "production.json", new); v = new["videos"][0]; print(f"[plan] longer: {v['duration']:.0f}s, {v['frames']} frames, {len(drawn)} drawn slices kept, {len(new['chunks'])} in all")
     with tarfile.open(work / "bundle.tar.gz", "w:gz") as t: t.add(trial / "bundle", "bundle")
@@ -251,7 +251,7 @@ def lengthen(pid: str, prod: dict[str, Any], pack: dict[str, Any], work: Path) -
 
 
 def cmd_plan(a: argparse.Namespace) -> int:
-    from documentary_v2 import voice
+    from documentary_v2 import longer, voice
     long = getattr(a, "long", False)
     if a.pack.startswith("style-sample"): return cmd_sample(a)
     if reason := style_gate(DATA): print(f"[plan] on hold: {reason}"); return output(chunks_main=[], chunks_shorts=[], pid="")

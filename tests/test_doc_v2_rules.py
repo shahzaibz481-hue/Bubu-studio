@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -122,6 +123,12 @@ class Decisions(unittest.TestCase):
         self.m.reject("doc-a"); self.m.request_revision("doc-b", feedback="x"); rows = self.read("review_queue.json"); rows[2]["qc_passed"] = False; (self.d / "review_queue.json").write_text(json.dumps(rows))
         for i in "abc":
             with self.assertRaises(ValueError): self.m.approve(f"doc-{i}")
+
+    def test_the_small_machines_can_load_what_they_run(self) -> None:
+        """Posting and the caretaker run where numpy and Blender are not installed: an import too many stopped them on 29 December."""
+        code = ("import sys\nclass B:\n    def find_spec(self, n, p=None, t=None):\n        if n.split('.')[0] in ('numpy', 'PIL', 'bpy', 'edge_tts'): raise ModuleNotFoundError(n)\n"
+                "sys.meta_path.insert(0, B())\nimport documentary_v2.publisher, documentary_v2.auto_producer, documentary_v2.inspection, documentary_v2.caretaker, documentary_v2.team, documentary_v2.growth")
+        done = subprocess.run([sys.executable, "-c", code], cwd=ROOT, capture_output=True, text=True); self.assertEqual(done.returncode, 0, done.stderr[-600:])
 
     def test_incomplete_videos_never_enter_the_queue(self):
         for bad in (dict(is_test_only=True), dict(size_mb=105), dict(duration_seconds=24), dict(video_url=""), dict(sources=[]), dict(render_engine="unverified"), dict(qc_passed=False), dict(output_resolution="1280x720")):
