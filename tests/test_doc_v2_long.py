@@ -58,20 +58,35 @@ class Long(unittest.TestCase):
 
     def test_no_topic_is_chosen_before_the_week_is_over(self):
         self.views(("a", LONG["category_slug"], "main", 90, at(31, 9)))
-        for now in (at(29, 5), at(30, 5), at(31, 5), jan(1, 5), jan(1, 22), jan(2, 14), jan(3, 9), jan(4, 5)): self.assertFalse(A.long_work(self.d, now), now)
-        for now in (jan(1, 23), jan(2, 5), jan(2, 21), jan(3, 3)): self.assertTrue(A.long_work(self.d, now), now)
-        self.views(("a", next(c for c in ("history-civilizations", "mystery-unsolved") if c != LONG["category_slug"]), "main", 90, at(31, 9))); self.assertFalse(A.long_work(self.d, jan(2, 5)), "a script of another topic never takes the winner's place")
+        for now in (at(29, 5), at(30, 5), at(31, 5), jan(1, 5), jan(1, 23), jan(2, 5), jan(2, 12), jan(3, 9), jan(4, 5)): self.assertFalse(A.long_work(self.d, now), now)
+        for now in (jan(2, 13), jan(2, 21), jan(3, 3)): self.assertTrue(A.long_work(self.d, now), now)
+        self.views(("a", next(c for c in ("history-civilizations", "mystery-unsolved") if c != LONG["category_slug"]), "main", 90, at(31, 9))); self.assertFalse(A.long_work(self.d, jan(2, 14)), "a script of another topic never takes the winner's place")
 
     def test_one_long_film_a_week_and_it_is_sundays_film(self):
-        self.views(("a", LONG["category_slug"], "main", 90, jan(8, 9))); self.rows(self.row("running", jan(2, 5))); self.assertTrue(A.long_work(self.d, jan(3, 15))); self.assertTrue(A.long_work(self.d, jan(5, 5)), "a late one goes on by day"); self.assertFalse(A.long_work(self.d, jan(5, 14)))
-        self.assertTrue(A.started_today(self.d, jan(3, 14))); self.assertFalse(A.started_today(self.d, jan(2, 14))); self.assertFalse(A.started_today(self.d, jan(4, 14)))
-        self.rows(self.row("completed", jan(3, 5))); self.assertFalse(A.long_work(self.d, jan(3, 5))); self.assertTrue(A.started_today(self.d, jan(3, 14))); self.assertFalse(A.started_today(self.d, jan(10, 14))); self.assertTrue(A.long_work(self.d, jan(9, 5)))
+        self.views(("a", LONG["category_slug"], "main", 90, jan(8, 9))); self.rows(self.row("running", jan(2, 13))); self.assertTrue(A.long_work(self.d, jan(3, 15))); self.assertTrue(A.long_work(self.d, jan(5, 5)), "a late one goes on by day"); self.assertFalse(A.long_work(self.d, jan(5, 14)))
+        self.assertTrue(A.started_today(self.d, jan(2, 14))); self.assertTrue(A.started_today(self.d, jan(3, 14)), "the daily film waits for it"); self.assertFalse(A.started_today(self.d, jan(4, 14)))
+        self.rows(self.row("completed", jan(3, 5))); self.assertFalse(A.long_work(self.d, jan(3, 5))); self.assertTrue(A.started_today(self.d, jan(3, 5))); self.assertFalse(A.started_today(self.d, jan(3, 14)), "then Sunday evening has its own film"); self.assertFalse(A.started_today(self.d, jan(9, 14))); self.assertTrue(A.long_work(self.d, jan(9, 14)))
 
-    def test_it_leaves_the_machines_to_the_daily_film(self):
-        self.assertGreater(A.slices_today(self.d, jan(2, 3)), 0); self.assertEqual(A.slices_today(self.d, jan(2, 14)), 0); self.assertEqual(A.slices_today(self.d, jan(2, 3)) % 18, 0); self.assertGreater(A.slices_today(self.d, jan(3, 5)), A.slices_today(self.d, jan(2, 3)))
+    def test_it_has_the_weekend_and_leaves_weekday_evenings_to_the_daily_film(self):
+        self.assertGreaterEqual(A.slices_today(self.d, jan(2, 13)), 220, "one start is enough for the whole film"); self.assertEqual(A.slices_today(self.d, jan(2, 5)) and 1, 1); self.assertEqual(A.slices_today(self.d, jan(4, 14)), 0); self.assertEqual(A.slices_today(self.d, jan(2, 13)) % 18, 0)
         look = lambda now, busy=None: [i for w, i in C.look(self.d, now, busy or {})["start"] if w == C.PIPELINE]; self.views(("a", LONG["category_slug"], "main", 90, at(31, 9)))
-        self.assertIn({"long": "true"}, look(jan(2, 4))); self.assertNotIn({"long": "true"}, look(at(30, 4))); self.assertEqual(look(jan(2, 4), {C.PIPELINE: 1}), [])
-        self.rows(self.row("running", jan(2, 4))); self.assertEqual(look(jan(2, 15)), [{"scheduled": "true"}], "a waiting long film must not start in place of the daily one"); self.assertEqual(look(jan(3, 15)), [{"long": "true"}])
+        self.assertEqual(look(jan(2, 14)), [{"scheduled": "true"}]); self.assertNotIn({"long": "true"}, look(jan(2, 4))); self.assertEqual(look(jan(2, 14), {C.PIPELINE: 1}), [])
+        self.rows(self.row("running", jan(2, 13))); self.assertEqual(look(jan(2, 15)), [{"long": "true"}]); self.assertEqual(look(jan(3, 15)), [{"long": "true"}]); self.assertEqual(look(jan(4, 15)), [{"scheduled": "true"}], "a late long film must not start in place of the daily one")
+
+    def test_the_six_o_clock_start_on_saturday_makes_the_long_film(self):
+        self.views(("a", LONG["category_slug"], "main", 90, at(31, 9))); seen = []
+        for when, rows, long in ((jan(2, 13), [], True), (jan(1, 13), [], False), (jan(2, 13), [self.row("running", jan(1, 13), long=False)], False)):
+            class Now(datetime):
+                @classmethod
+                def now(cls, tz=None): return when
+            self.rows(*rows)
+            with patch.object(A, "DATA", self.d), patch.object(A, "datetime", Now), patch.object(A, "style_gate", lambda d: ""), patch.object(A, "with_state", lambda f, m: None), patch.object(A.packs, "validate", side_effect=lambda p: []), patch.object(A, "generate_production_id", side_effect=lambda c, t: seen.append(t) or (_ for _ in ()).throw(KeyError("stop"))), patch.object(A, "in_actions", side_effect=KeyError("stop")), self.assertRaises(KeyError): A.cmd_plan(types.SimpleNamespace(work=str(self.d / "w"), pack="", scheduled=True, long=False))
+            if not rows: self.assertEqual(seen[-1] == LONG["title_en"], long, when)
+        self.assertEqual(len(seen), 2, "Friday's unfinished film goes on first")
+
+    def test_each_topic_is_posted_on_its_own_day(self):
+        self.views(("a", "history-civilizations", "main", 90, at(31, 9))); slug = lambda now: A.day_plan(self.d, now)["category_slug"]
+        self.assertEqual((slug(jan(1, 13)), slug(jan(2, 13)), slug(jan(3, 13)), slug(jan(4, 13))), ("hidden-world-geography", "history-civilizations", "history-civilizations", "mystery-unsolved"), "Friday evening makes Saturday's film, Saturday evening Sunday's")
 
     def test_the_plan_keeps_the_two_apart(self):
         self.rows(self.row("running", at(29, 4))); out = {}

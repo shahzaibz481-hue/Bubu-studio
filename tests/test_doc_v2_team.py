@@ -23,7 +23,7 @@ class TeamTest(unittest.TestCase):
 
     def test_the_team_names_the_film_that_will_really_be_made(self):
         f = team.facts(self.files(), NOW)
-        self.assertEqual(f["next_topic"], "Mohenjo-daro"); self.assertTrue(f["next_is_today"]); self.assertIsNone(f["running"])
+        self.assertEqual(f["next_topic"], "D. B. Cooper", "Monday evening makes the film for Tuesday, the day of mysteries"); self.assertTrue(f["next_is_today"]); self.assertIsNone(f["running"])
 
     def test_only_posts_that_went_out_are_counted(self):
         row = lambda status, hours: {"status": status, "platform": "tiktok", "publish_at": (NOW + timedelta(hours=hours)).isoformat()}

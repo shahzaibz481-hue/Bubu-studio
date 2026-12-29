@@ -43,7 +43,7 @@ DATA = Path("data/doc_v2")
 STAGES = ("research", "script", "fact_check", "storyboard", "voice", "render", "assembly", "quality_check", "hosting", "review")
 CHUNK_FRAMES = 170          # at 80 seconds a frame under four hours; 260 once needed six, and a machine gets five and a third
 MAX_ATTEMPTS = 4
-LONG_CHUNK, MACHINES, LONG_ENDS = 130, 18, (12, 40)          # Sunday's long film rests from 5:40 PM on Saturday, when the daily film needs the machines
+LONG_CHUNK, MACHINES, LONG_ENDS = 130, 18, (12, 40)          # a late long film rests from 5:40 PM on weekdays, when the daily film needs the machines
 RESERVE_DAYS = 14      # scripts kept ready
 
 
@@ -131,8 +131,8 @@ def sunday_category(data: Path, now: datetime) -> str:
 
 
 def day_plan(data: Path, now: datetime) -> dict[str, Any]:
-    """Today's category or the owner's locked topic."""
-    day = studio_day(now); plan = WeeklyPlanner(data / "weekly_schedule.json").resolve_day_plan(day.strftime("%A")); slug = plan.get("category_slug") or get_category_for_date(day).slug
+    """The category of the film begun now, or the owner's locked topic. Every topic is posted on its own day, so the film of tomorrow's topic is made this evening (owner, 29 December)."""
+    day = studio_day(now) + timedelta(days=1); plan = WeeklyPlanner(data / "weekly_schedule.json").resolve_day_plan(day.strftime("%A")); slug = plan.get("category_slug") or get_category_for_date(day).slug
     if slug == "weekly-champion": slug = sunday_category(data, now)
     return {**plan, "category_slug": slug}
 
@@ -154,19 +154,17 @@ def second_try(row: dict[str, Any], now: datetime) -> bool:
 
 
 def started_today(data: Path, now: datetime) -> bool:
-    """One documentary a day: has today's already been started or finished? On Sunday the finished long film is the day's documentary."""
-    rows = load(data / "production_status.json", []); day = studio_day(now)
-    if day.weekday() == 6 and any(r.get("long") and (r["status"] in ("running", "paused") or r["status"] == "completed" and now - datetime.fromisoformat(r["updated_at"]) < timedelta(days=4)) for r in rows): return True
+    """One documentary a day: has today's already been started or finished? On Saturday the long film is the day's documentary; on Sunday the daily one waits until it is drawn."""
+    rows = load(data / "production_status.json", []); day = studio_day(now).weekday(); long = [r for r in rows if r.get("long")]
+    if day in (5, 6) and any(r["status"] in ("running", "paused") for r in long) or day == 5 and any(r["status"] == "completed" and now - datetime.fromisoformat(r["updated_at"]) < timedelta(days=1) for r in long): return True
     return any(not r.get("long") and r["status"] not in ("cancelled", "failed") and studio_day(datetime.fromisoformat(r["started_at"])).date() == studio_day(now).date() for r in rows)
 
 
 def long_window(now: datetime, begun: bool = True) -> datetime | None:
-    """Until when the long film may be drawn at this moment, or None. Its topic is what viewers liked most this week, so none begins before Saturday, 4 AM in Pakistan (owner's rule, 29 December).
-    It rests while a daily film needs the machines; on Sunday evening it is itself the day's film. One already begun that became late goes on by day."""
+    """Until when the long film may be drawn at this moment, or None. It begins on Saturday at 6 PM in Pakistan, when the week's views are in, and is posted on Sunday (owner's rule, 29 December).
+    Until Monday evening it has the machines for itself; if it is still not ready then, it goes on by day and leaves the evenings to the daily films."""
     day, hour = now.weekday(), now.hour + now.minute / 60; evening = LONG_ENDS[0] + LONG_ENDS[1] / 60; end = lambda days: (now + timedelta(days=days)).replace(hour=LONG_ENDS[0], minute=LONG_ENDS[1], second=0, microsecond=0)
-    if day == 4 and hour >= 23: return end(1)
-    if day == 5 and hour < evening: return end(0)
-    if day == 5 and hour >= 20: return end(2)
+    if day == 5 and hour >= 13: return end(2)
     if day == 6 and (begun or hour < 6): return end(1)
     return end(0) if begun and (hour < evening if day == 0 else 2 <= hour < evening) else None
 
@@ -175,7 +173,7 @@ def long_work(data: Path, now: datetime) -> bool:
     """Is there a long film to go on with, or this week's to begin?"""
     rows = [r for r in load(data / "production_status.json", []) if r.get("long")]
     if any(r["status"] in ("running", "paused") for r in rows): return long_window(now) is not None
-    if not long_window(now, begun=False) or any(r["status"] == "completed" and now - datetime.fromisoformat(r["updated_at"]) < timedelta(days=4) for r in rows): return False          # one a week
+    if not long_window(now, begun=False) or any(r["status"] == "completed" and now - datetime.fromisoformat(r["updated_at"]) < timedelta(days=2) for r in rows): return False          # one a week
     slug = sunday_category(data, now); pack = next_ready_pack(data, {"category_slug": slug}, long=True); return pack is not None and pack["category_slug"] == slug
 
 
@@ -270,6 +268,7 @@ def cmd_plan(a: argparse.Namespace) -> int:
     if a.pack.startswith("style-sample"): return cmd_sample(a)
     if reason := style_gate(DATA): print(f"[plan] on hold: {reason}"); return output(chunks_main=[], chunks_shorts=[], pid="")
     now, work = datetime.now(timezone.utc), Path(a.work); pid = pack = wanted = None
+    if a.scheduled and not a.pack and settings(DATA)["production"] and long_work(DATA, now) and not any(not r.get("long") and (r["status"] in ("running", "paused") or second_try(r, now)) for r in load(DATA / "production_status.json", [])): long = True; print("[plan] this evening belongs to Sunday's long film")
     status = [r for r in load(DATA / "production_status.json", []) if bool(r.get("long")) == long]; live = next((r for r in status if ((r["status"] in ("running", "paused") or second_try(r, now)) and not a.pack) or (a.pack and a.pack == r.get("pack_id") and r["status"] not in ("completed", "failed"))), None)
     if live and live["attempts"] >= MAX_ATTEMPTS * (3 if long else 1):
         with_state(lambda: set_stage(live["production_id"], "review", "failed", status="failed", error=f"stopped after {MAX_ATTEMPTS} attempts"), "doc-v2: stop production after repeated failures"); live = None

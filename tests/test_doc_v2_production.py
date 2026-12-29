@@ -101,7 +101,7 @@ class Autonomy(unittest.TestCase):
     def tearDown(self): self.tmp.cleanup()
 
     def test_owner_choice_and_avoid_list(self):
-        w = WeeklyPlanner(self.d / "weekly_schedule.json"); w.update_day("Friday", manual_topic="Black Holes", status="locked"); day = A.day_plan(self.d, datetime(2026, 12, 25, 13, tzinfo=timezone.utc)); self.assertIn("Black Holes", A.next_ready_pack(self.d, day)["title_en"])
+        w = WeeklyPlanner(self.d / "weekly_schedule.json"); w.update_day("Friday", manual_topic="Black Holes", status="locked"); day = A.day_plan(self.d, datetime(2026, 12, 24, 13, tzinfo=timezone.utc)); self.assertIn("Black Holes", A.next_ready_pack(self.d, day)["title_en"])
         w.add_avoid_topic("Mohenjo-daro"); self.assertNotIn("Mohenjo", A.next_ready_pack(self.d, {"category_slug": "history-civilizations"})["title_en"])
 
     def test_production_switch_and_a_chosen_topic_is_used_once(self):
@@ -113,9 +113,9 @@ class Autonomy(unittest.TestCase):
         with patch.object(A, "DATA", self.d), patch.object(A, "datetime", Clock), patch.object(A, "output", lambda **k: seen.update(k) or 0), patch.object(A, "with_state", lambda f, m: f()), patch.object(A, "generate_production_id", side_effect=RuntimeError("chosen")) as check:
             (self.d / "studio_settings.json").write_text('{"production": false}'); A.cmd_plan(args); self.assertEqual(seen["pid"], ""); check.assert_not_called(); (self.d / "studio_settings.json").unlink()
             for topic, want in (("Black Holes", "Black Hole"), ("Taj Mahal", "")):   # not written yet: the day's own script is made and the choice stays
-                w.update_day("Monday", manual_topic=topic, status="locked")
+                w.update_day("Tuesday", manual_topic=topic, status="locked")      # Monday evening makes Tuesday's film
                 with self.assertRaises(RuntimeError): A.cmd_plan(args)
-                self.assertIn(want, check.call_args[0][1]); self.assertEqual(w.load()["days"]["Monday"]["manual_topic"], topic)
+                self.assertIn(want, check.call_args[0][1]); self.assertEqual(w.load()["days"]["Tuesday"]["manual_topic"], topic)
 
     def test_a_refused_film_gets_a_second_try_and_a_restart_never_begins_another(self):
         import types
@@ -140,7 +140,7 @@ class Autonomy(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, "drawn slices"): A.cmd_finish(args)
 
     def test_each_evening_makes_its_own_topic_once(self):
-        want = ["hidden-world-geography", None, "history-civilizations", "mystery-unsolved", "science-universe", "real-stories-events", "business-billionaires"]; start = datetime(2026, 12, 26, 13, tzinfo=timezone.utc)
+        want = [None, "history-civilizations", "mystery-unsolved", "science-universe", "real-stories-events", "business-billionaires", "hidden-world-geography"]; start = datetime(2026, 12, 26, 13, tzinfo=timezone.utc)
         (self.d / "performance.json").write_text(json.dumps([{"category_slug": "science-universe", "views": 900, "published_at": "2026-12-23T12:00:00+00:00"}, {"category_slug": "mystery-unsolved", "views": 90, "published_at": "2026-12-24T12:00:00+00:00"}]))
         for i, slug in enumerate(want): self.assertEqual(A.day_plan(self.d, start + timedelta(days=i))["category_slug"], slug or "science-universe")
         row = lambda s: (self.d / "production_status.json").write_text(json.dumps([{"status": s, "started_at": "2026-12-26T13:05:00+00:00"}])); row("completed"); self.assertTrue(A.started_today(self.d, datetime(2026, 12, 27, 3, tzinfo=timezone.utc))); self.assertFalse(A.started_today(self.d, datetime(2026, 12, 27, 13, tzinfo=timezone.utc))); row("cancelled"); self.assertFalse(A.started_today(self.d, start))
