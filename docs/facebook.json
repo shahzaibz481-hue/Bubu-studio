@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T13:39:23Z",
+ "updated": "2026-12-29T14:51:28Z",
  "videos": [
   {
    "id": "1336035885367664",
@@ -9,6 +9,18 @@
    "published": true,
    "scheduled": null,
    "length": 221.042,
+   "likes": 0,
+   "comments": 0,
+   "views": 0
+  },
+  {
+   "id": "28508387242170977",
+   "title": "What Lay Under This 4,500-Year-Old Street?",
+   "url": "https://www.facebook.com/reel/28508387242170977/",
+   "created": "2026-12-29T04:06:54+0000",
+   "published": true,
+   "scheduled": null,
+   "length": 39.5,
    "likes": 0,
    "comments": 0,
    "views": 0
@@ -941,11 +953,6 @@
  "likes": 1021,
  "total_views": 102,
  "history": [
-  {
-   "t": "2026-12-13T08:00Z",
-   "followers": 1022,
-   "views": 0
-  },
   {
    "t": "2026-12-13T10:00Z",
    "followers": 1022,
@@ -2618,6 +2625,11 @@
   },
   {
    "t": "2026-12-29T13:00Z",
+   "followers": 1021,
+   "views": 102
+  },
+  {
+   "t": "2026-12-29T14:00Z",
    "followers": 1021,
    "views": 102
   }
