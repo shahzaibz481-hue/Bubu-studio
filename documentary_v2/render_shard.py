@@ -58,6 +58,14 @@ def fade_at(shot: dict[str, Any], f: int, fps: int) -> float:
 
 SMALL = 75          # per cent. The finer scenes are drawn smaller and enlarged with care: side by side no difference is seen (castle, 29 December), and a frame takes 37 seconds instead of 65
 
+SMALL_LONG = (60, 75)      # the same for a film of 18 to 20 minutes, which has to be drawn in one night: finer scenes, and pictures and charts. Compared side by side on 29 December: 33 seconds a frame became 21, 17 became 11, and no difference is seen
+
+
+def size_of(plan: dict[str, Any], fine: bool) -> int:
+    """Per cent of the full size at which a frame of this video is drawn."""
+    if min(plan["width"], plan["height"]) < 1080: return 100
+    return SMALL_LONG[not fine] if sum(x["frames"] for x in plan["shots"]) > 900 * plan["fps"] else SMALL if fine else 100
+
 
 def full_size(im: Image.Image, w: int, h: int) -> Image.Image:
     im = im.convert("RGB"); return im if im.size == (w, h) else im.resize((w, h), Image.LANCZOS).filter(ImageFilter.UnsharpMask(1.2, 70, 2))
@@ -74,14 +82,14 @@ def render(plan: dict[str, Any], a: int, b: int, out: Path, deadline: float | No
         if todo:
             fine = bool((shot.get("params") or {}).get("fine")) and not shot["scene"].startswith("pic_")
             stage = scenes.build(shot, n, plan["fps"], plan["width"], plan["height"], out / "cache")
-            if fine and min(plan["width"], plan["height"]) >= 1080: bpy.context.scene.render.resolution_percentage = SMALL
+            bpy.context.scene.render.resolution_percentage = size_of(plan, fine)
             t0, done = time.time(), 0
             for f in todo:
                 if deadline and time.time() > deadline: missing += len(todo) - done; break
                 stage.update(f - start); raw = out / "raw.png"
                 bpy.context.scene.render.filepath = str(raw); bpy.ops.render.render(write_still=True)
-                tmp = out / f"f_{f:06d}.tmp.jpg"
-                grade(finish(full_size(Image.open(raw), plan["width"], plan["height"])) if fine else Image.open(raw), fade_at(shot, f - start, plan["fps"]), 1.0 if shot["scene"].startswith("pic_") else 1.52, plan.get("tint") or (1, 1, 1), (shot.get("params") or {}).get("credit", "")).save(tmp, quality=96, subsampling=0); tmp.replace(out / f"f_{f:06d}.jpg"); done += 1
+                tmp = out / f"f_{f:06d}.tmp.jpg"; big = full_size(Image.open(raw), plan["width"], plan["height"])
+                grade(finish(big) if fine else big, fade_at(shot, f - start, plan["fps"]), 1.0 if shot["scene"].startswith("pic_") else 1.52, plan.get("tint") or (1, 1, 1), (shot.get("params") or {}).get("credit", "")).save(tmp, quality=96, subsampling=0); tmp.replace(out / f"f_{f:06d}.jpg"); done += 1
             print(f"[render] {shot['id']} {shot['scene']}: {done}/{len(todo)} frames, {(time.time() - t0) / max(1, done):.1f}s each", flush=True)
         start += n
     return missing

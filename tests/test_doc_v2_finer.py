@@ -32,5 +32,10 @@ class FinerTest(unittest.TestCase):
         film = "scientists tested samples in a laboratory experiment. " * 3
         self.assertNotIn("laboratory", [n for _, n in places.fitting("The king lost his fortune and his debts grew for years.", film)]); self.assertIn("laboratory", [n for _, n in places.fitting("Scientists tested the samples.", film)])
 
+    def test_only_a_long_film_is_drawn_smaller_to_be_ready_in_one_night(self):
+        from documentary_v2 import render_shard as R
+        plan = lambda seconds, w=1920, h=1080: {"width": w, "height": h, "fps": 24, "shots": [{"frames": seconds * 12}] * 2}
+        self.assertEqual([R.size_of(plan(230), True), R.size_of(plan(230), False), R.size_of(plan(1140), True), R.size_of(plan(1140), False), R.size_of(plan(40, 1080, 1920), True), R.size_of(plan(1140, 640, 360), True)], [75, 100, 60, 75, 75, 100])
+
 
 if __name__ == "__main__": unittest.main()
