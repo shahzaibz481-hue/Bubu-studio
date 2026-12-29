@@ -19879,5 +19879,955 @@
     ],
     "approved_at": "2026-12-28T04:34:57.768160+00:00",
     "approved_by": "shahzaibz481-hue"
+  },
+  {
+    "production_id": "doc2-20261228-history-civi-11dd5f5d-short-01",
+    "main_production_id": "doc2-20261228-history-civi-11dd5f5d",
+    "pack_id": "mohenjo-daro-water-city",
+    "mode": "short",
+    "title": "What Lay Under This 4,500-Year-Old Street?",
+    "on_screen_language": "English",
+    "summary": "Around 2500 BCE the Indus city of Mohenjo-daro gave its homes wells, bathing areas and covered street drains. This film follows the water through the city, and asks why it was abandoned.",
+    "language": "Urdu",
+    "category": "History & Civilizations",
+    "category_slug": "history-civilizations",
+    "duration_seconds": 39.5,
+    "size_mb": 28.45,
+    "output_resolution": "1080x1920",
+    "native_resolution": "1080x1920",
+    "fps": 24,
+    "render_engine": "blender_3d",
+    "render_evidence": {
+      "software": "Blender 5.0.1",
+      "frames": 948,
+      "machine_minutes": 802
+    },
+    "video_path": "data/doc_v2/runs/doc2-20261228-history-civi-11dd5f5d/short-01.mp4",
+    "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261228-history-civi-11dd5f5d/short-01.mp4",
+    "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261228-history-civi-11dd5f5d/short-01.jpg",
+    "subtitle_urls": {
+      "en_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261228-history-civi-11dd5f5d/short-01_subtitles_en.vtt",
+      "ur_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261228-history-civi-11dd5f5d/short-01_subtitles_ur.vtt",
+      "hi_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261228-history-civi-11dd5f5d/short-01_subtitles_hi.vtt",
+      "ur_srt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261228-history-civi-11dd5f5d/short-01_subtitles_ur.srt"
+    },
+    "audio": {
+      "engine": "edge-tts en-US-BrianMultilingualNeural, edge-tts hi-IN-SwaraNeural",
+      "voice_narrated": true
+    },
+    "sources": [
+      {
+        "id": "natgeo",
+        "title": "National Geographic: Mohenjo Daro",
+        "url": "https://www.nationalgeographic.com/history/article/mohenjo-daro"
+      },
+      {
+        "id": "wiki",
+        "title": "Wikipedia: Mohenjo-daro",
+        "url": "https://en.wikipedia.org/wiki/Mohenjo-daro"
+      }
+    ],
+    "facts": [
+      {
+        "claim": "Built around 2500 BCE",
+        "sources": [
+          "wiki",
+          "natgeo"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "At least 40,000 residents",
+        "sources": [
+          "wiki"
+        ],
+        "status": "estimate"
+      },
+      {
+        "claim": "More than 700 wells, about one for every three houses",
+        "sources": [
+          "wiki"
+        ],
+        "status": "estimate"
+      },
+      {
+        "claim": "Nearly every house had a bathing area and drainage",
+        "sources": [
+          "natgeo"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "No evidence of kings or queens",
+        "sources": [
+          "natgeo"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The Indus River changed course and hurt farming and trade",
+        "sources": [
+          "natgeo"
+        ],
+        "status": "disputed"
+      },
+      {
+        "claim": "UNESCO World Heritage Site since 1980",
+        "sources": [
+          "wiki",
+          "unesco"
+        ],
+        "status": "established"
+      }
+    ],
+    "chapters": [],
+    "seo": {
+      "youtube": {
+        "title": "What Lay Under This 4,500-Year-Old Street? | Mohenjo-daro Urdu Hindi Documentary",
+        "titles": {
+          "search": "What Lay Under This 4,500-Year-Old Street? | Mohenjo-daro Urdu Hindi Documentary",
+          "plain": "What Lay Under This 4,500-Year-Old Street? | Mohenjo-daro",
+          "question": "Where did the water go? | Mohenjo-daro Urdu Documentary"
+        },
+        "description": "Under this street is a secret four and a half thousand years old.\nMohenjo-daro documentary in Urdu / Hindi: real facts, sources below.\n\nLift the cover, and there is a drain of fired bricks. This is Mohenjo-daro. Nearly every house had a bathing area, and its water fell straight into this drain.\n\nاس گلی کے نیچے ساڑھے چار ہزار سال پرانا ایک راز ہے۔\nइस गली के नीचे साढ़े चार हज़ार साल पुराना एक राज़ है।\n\nNarration: Urdu. Subtitles: English.\n\nThem, or us? Tell us in the comments.\nSubscribe to Bubu Noir for a new documentary every day.\n\nSources\n- National Geographic: Mohenjo Daro: https://www.nationalgeographic.com/history/article/mohenjo-daro\n- Wikipedia: Mohenjo-daro: https://en.wikipedia.org/wiki/Mohenjo-daro\n\n#Mohenjodaro #UrduDocumentary #Documentary # #IndusValley\n\nPictures (Wikimedia Commons): CC BY 4.0; Ernest John Henry Mackay (5 July 1880 – 2, public domain; Comrogues from San Francisco, California, CC BY 2.0; Jeff Schmaltz, MODIS Land Rapid Response, public domain",
+        "tags": [
+          "Mohenjo-daro",
+          "Mohenjo-daro documentary",
+          "Mohenjo-daro urdu",
+          "Mohenjo-daro hindi",
+          "mohenjo-daro history",
+          "mohenjo-daro film",
+          "mohenjo daro documentary in hindi",
+          "mohenjo daro documentary in urdu",
+          "mohenjo daro urdu",
+          "mohenjo daro pakistan history in urdu",
+          "mohenjo daro story hindi",
+          "mohenjo daro documentary hindi",
+          "mohenjo daro hindi",
+          "موہن جو دڑو",
+          "Indus Valley",
+          "وادی سندھ",
+          "Great Bath",
+          "Pakistan History",
+          "Ancient Engineering",
+          "Urdu documentary"
+        ],
+        "schedule": {
+          "platform": "youtube",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "youtube_shorts": {
+        "title": "इस गली के नीचे साढ़े चार हज़ार साल पुराना एक राज़ है | Mohenjo-daro",
+        "titles": {
+          "search": "What Lay Under This 4,500-Year-Old Street? | Mohenjo-daro #Shorts",
+          "plain": "What Lay Under This 4,500-Year-Old Street? | Mohenjo-daro",
+          "question": "Where did the water go? | Mohenjo-daro #Shorts",
+          "hindi": "इस गली के नीचे साढ़े चार हज़ार साल पुराना एक राज़ है | Mohenjo-daro"
+        },
+        "description": "Under this street is a secret four and a half thousand years old.\nMohenjo-daro documentary in Urdu / Hindi: real facts, sources below.\n\nThem, or us? Tell us in the comments.\n\nاس گلی کے نیچے ساڑھے چار ہزار سال پرانا ایک راز ہے۔\nइस गली के नीचे साढ़े चार हज़ार साल पुराना एक राज़ है।\n\nNarration: Urdu. Subtitles: English.\nSubscribe to Bubu Noir for a new documentary every day.\n\nSources\n- National Geographic: Mohenjo Daro: https://www.nationalgeographic.com/history/article/mohenjo-daro\n- Wikipedia: Mohenjo-daro: https://en.wikipedia.org/wiki/Mohenjo-daro\n\n#Shorts #Mohenjodaro #UrduDocumentary #\n\nPictures (Wikimedia Commons): CC BY 4.0; Ernest John Henry Mackay (5 July 1880 – 2, public domain; Comrogues from San Francisco, California, CC BY 2.0; Jeff Schmaltz, MODIS Land Rapid Response, public domain",
+        "tags": [
+          "Mohenjo-daro",
+          "Mohenjo-daro documentary",
+          "Mohenjo-daro urdu",
+          "Mohenjo-daro hindi",
+          "mohenjo-daro history",
+          "mohenjo-daro film",
+          "mohenjo daro documentary in hindi",
+          "mohenjo daro documentary in urdu",
+          "mohenjo daro urdu",
+          "mohenjo daro pakistan history in urdu",
+          "mohenjo daro story hindi",
+          "mohenjo daro documentary hindi",
+          "mohenjo daro hindi",
+          "موہن جو دڑو",
+          "Indus Valley",
+          "وادی سندھ",
+          "Great Bath",
+          "Pakistan History",
+          "Ancient Engineering",
+          "Urdu documentary"
+        ],
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "youtube_shorts",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "tiktok": {
+        "caption": "Is gali ke neeche saadhe chaar hazaar saal purana ek raaz hai. | Mohenjo-daro: What Lay Under This 4,500-Year-Old Street?\n\nPoori kahani Urdu / Hindi mein, sirf asli facts.\n\nWoh log, ya hum? Comment mein batao.\nRoz ek nayi kahani ke liye follow karo.\n\n#Mohenjodaro #documentary #urdu #hindi #",
+        "min_spacing_hours": 1.5,
+        "daily_target": 8,
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "tiktok",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "instagram": {
+        "caption": "Is gali ke neeche saadhe chaar hazaar saal purana ek raaz hai. | Mohenjo-daro: What Lay Under This 4,500-Year-Old Street?\n\nUnder this street is a secret four and a half thousand years old.\nMohenjo-daro documentary in Urdu / Hindi.\n\nاس گلی کے نیچے ساڑھے چار ہزار سال پرانا ایک راز ہے۔\nइस गली के नीचे साढ़े चार हज़ार साल पुराना एक राज़ है।\n\nWoh log, ya hum? Comment mein batao.\nFollow for a new documentary every day.\n\n#Mohenjodaro #documentary #urdu #hindi #",
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "instagram",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "facebook": {
+        "title": "What Lay Under This 4,500-Year-Old Street?",
+        "caption": "Is gali ke neeche saadhe chaar hazaar saal purana ek raaz hai.\n\nUnder this street is a secret four and a half thousand years old.\nMohenjo-daro documentary in Urdu / Hindi: real facts, sources below.\n\nLift the cover, and there is a drain of fired bricks. This is Mohenjo-daro. Nearly every house had a bathing area, and its water fell straight into this drain.\n\nWoh log, ya hum? Comment mein batao.\n\nاس گلی کے نیچے ساڑھے چار ہزار سال پرانا ایک راز ہے۔\nइस गली के नीचे साढ़े चार हज़ार साल पुराना एक राज़ है।\n\nNarration: Urdu. Subtitles: English.\n\nSources\n- National Geographic: Mohenjo Daro: https://www.nationalgeographic.com/history/article/mohenjo-daro\n- Wikipedia: Mohenjo-daro: https://en.wikipedia.org/wiki/Mohenjo-daro\n\n#Mohenjodaro #UrduDocumentary",
+        "aspect_ratio": "16:9 / 9:16",
+        "schedule": {
+          "platform": "facebook",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "style": "hindi",
+      "subject": "Mohenjo-daro",
+      "searches": [
+        "mohenjo-daro",
+        "mohenjo-daro history",
+        "mohenjo-daro film",
+        "mohenjo-daro documentary",
+        "mohenjo daro documentary in hindi",
+        "mohenjo daro documentary in urdu",
+        "mohenjo daro urdu",
+        "mohenjo daro pakistan history in urdu",
+        "mohenjo daro story hindi",
+        "mohenjo daro documentary hindi",
+        "mohenjo daro hindi"
+      ],
+      "checks": [
+        {
+          "name": "The subject is in the title",
+          "passed": true
+        },
+        {
+          "name": "The title fits (100 characters)",
+          "passed": true
+        },
+        {
+          "name": "The subject is in the first two lines",
+          "passed": true
+        },
+        {
+          "name": "8 or more search tags, within 500 characters",
+          "passed": true
+        },
+        {
+          "name": "3 to 5 hashtags on YouTube",
+          "passed": true
+        },
+        {
+          "name": "No more hashtags than TikTok and Instagram allow",
+          "passed": true
+        },
+        {
+          "name": "The subject is in the first words on TikTok and Instagram",
+          "passed": true
+        },
+        {
+          "name": "A question invites comments",
+          "passed": true
+        },
+        {
+          "name": "Sources are linked",
+          "passed": true
+        }
+      ]
+    },
+    "qc_passed": true,
+    "qc": {
+      "qc_passed": true,
+      "native_resolution": "1080x1920",
+      "output_resolution": "1080x1920",
+      "duration_seconds": 39.5,
+      "render_engine": "blender_3d",
+      "is_main_production": false,
+      "cinematic_3d_verified": true,
+      "data_graphics_present": false,
+      "checks": [
+        {
+          "name": "mp4_exists",
+          "passed": true,
+          "detail": "MP4 exists: /tmp/docv2/out/short-01/short-01.mp4",
+          "severity": "error"
+        },
+        {
+          "name": "file_size_max_100mb",
+          "passed": true,
+          "detail": "Size 28.45 MB; maximum 100 MB.",
+          "severity": "error"
+        },
+        {
+          "name": "duration_short_30_to_60_sec",
+          "passed": true,
+          "detail": "Detected 39.50s; required 30-60s.",
+          "severity": "error"
+        },
+        {
+          "name": "resolution",
+          "passed": true,
+          "detail": "Detected 1080x1920; required 1080x1920.",
+          "severity": "error"
+        },
+        {
+          "name": "fps_24",
+          "passed": true,
+          "detail": "Detected 24.00 FPS.",
+          "severity": "error"
+        },
+        {
+          "name": "audio_stream",
+          "passed": true,
+          "detail": "Audio stream present.",
+          "severity": "error"
+        },
+        {
+          "name": "narration_present",
+          "passed": true,
+          "detail": "Urdu narration present.",
+          "severity": "error"
+        },
+        {
+          "name": "background_music_present",
+          "passed": true,
+          "detail": "Background score present.",
+          "severity": "error"
+        },
+        {
+          "name": "thumbnail_present",
+          "passed": true,
+          "detail": "Thumbnail verified.",
+          "severity": "error"
+        },
+        {
+          "name": "subtitle_ur_vtt",
+          "passed": true,
+          "detail": "Present.",
+          "severity": "error"
+        },
+        {
+          "name": "credible_sources",
+          "passed": true,
+          "detail": "2 source URLs supplied; 1 from trusted domains. Requires 1+ sources, and 1 trusted for main films.",
+          "severity": "error"
+        },
+        {
+          "name": "seo_metadata",
+          "passed": true,
+          "detail": "YouTube SEO present.",
+          "severity": "error"
+        },
+        {
+          "name": "category_set",
+          "passed": true,
+          "detail": "Category: History & Civilizations",
+          "severity": "error"
+        },
+        {
+          "name": "no_duplicate_production_id",
+          "passed": true,
+          "detail": "Production ID unique.",
+          "severity": "error"
+        },
+        {
+          "name": "cinematic_3d_verified",
+          "passed": true,
+          "detail": "Renderer=blender_3d; Blender shots=5/5; explicit verification=True.",
+          "severity": "error"
+        },
+        {
+          "name": "data_graphics_present",
+          "passed": true,
+          "detail": "Main documentary data graphics not verified.",
+          "severity": "error"
+        },
+        {
+          "name": "no_corrupted_frames",
+          "passed": true,
+          "detail": "948 of 948 frames decode cleanly",
+          "severity": "error"
+        },
+        {
+          "name": "no_black_screens",
+          "passed": true,
+          "detail": "No black screen of half a second or more",
+          "severity": "error"
+        },
+        {
+          "name": "animation_and_movement",
+          "passed": true,
+          "detail": "Picture never stands still for 2.5s",
+          "severity": "error"
+        },
+        {
+          "name": "visual_variety",
+          "passed": true,
+          "detail": "39 clearly different pictures",
+          "severity": "error"
+        },
+        {
+          "name": "audio_video_sync",
+          "passed": true,
+          "detail": "Sound and picture lengths differ by 0.00s",
+          "severity": "error"
+        },
+        {
+          "name": "no_silent_gaps",
+          "passed": true,
+          "detail": "No silent gaps",
+          "severity": "error"
+        },
+        {
+          "name": "loudness",
+          "passed": true,
+          "detail": "-10.2 LUFS",
+          "severity": "error"
+        },
+        {
+          "name": "caption_sync",
+          "passed": true,
+          "detail": "15 captions, 0 without speech, 0.0% of speech uncaptioned",
+          "severity": "error"
+        },
+        {
+          "name": "narration_clarity",
+          "passed": true,
+          "detail": "94% of the script recognised by independent speech recognition",
+          "severity": "error"
+        },
+        {
+          "name": "own_pictures",
+          "passed": true,
+          "detail": "0% of the pictures look like an earlier film",
+          "severity": "error"
+        },
+        {
+          "name": "modelled_3d",
+          "passed": true,
+          "detail": "76% of the running time is modelled 3D, the rest photographs of the subject shown in 3D space",
+          "severity": "error"
+        }
+      ],
+      "blocking_failure_count": 0
+    },
+    "script_origin": "curated",
+    "pictures": [
+      {
+        "title": "Mohenja-daro excavations 1924",
+        "credit": "public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Mohenja-daro_excavations_1924.jpg"
+      },
+      {
+        "title": "The Great Bath at Mohenjo-daro. Wellcome L0005461",
+        "credit": "CC BY 4.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:The_Great_Bath_at_Mohenjo-daro._Wellcome_L0005461.jpg"
+      },
+      {
+        "title": "Man fighting lions. Mohenjo-daro",
+        "credit": "Ernest John Henry Mackay (5 July 1880 – 2, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Man_fighting_lions._Mohenjo-daro.jpg"
+      },
+      {
+        "title": "Mohenjo-daro-2010",
+        "credit": "Comrogues from San Francisco, California, CC BY 2.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Mohenjo-daro-2010.jpg"
+      },
+      {
+        "title": "Mohenjodaro bath",
+        "credit": "Comrogues from San Francisco, California, CC BY 2.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Mohenjodaro_bath.jpg"
+      },
+      {
+        "title": "Etched carnelian bead of the Indus Valley Civilization",
+        "credit": "Ernest John Henry Mackay (5 July 1880 – 2, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Etched_carnelian_bead_of_the_Indus_Valley_Civilization.jpg"
+      },
+      {
+        "title": "Lower Indus River valley, Pakistan (MODIS 2017-02-14)",
+        "credit": "Jeff Schmaltz, MODIS Land Rapid Response, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Lower_Indus_River_valley,_Pakistan_(MODIS_2017-02-14).jpg"
+      }
+    ],
+    "series_topic_id": null,
+    "episode_id": null,
+    "part_number": null,
+    "total_parts": null,
+    "is_test_only": false,
+    "status": "ready_for_review",
+    "locked": false,
+    "publishing_enabled": false,
+    "publishing_triggered": false,
+    "submitted_at": "2026-12-29T01:48:03.683960+00:00",
+    "decision_history": []
+  },
+  {
+    "production_id": "doc2-20261228-history-civi-11dd5f5d-short-02",
+    "main_production_id": "doc2-20261228-history-civi-11dd5f5d",
+    "pack_id": "mohenjo-daro-water-city",
+    "mode": "short",
+    "title": "The 4,500-Year-Old Pool That Still Puzzles Experts",
+    "on_screen_language": "English",
+    "summary": "Around 2500 BCE the Indus city of Mohenjo-daro gave its homes wells, bathing areas and covered street drains. This film follows the water through the city, and asks why it was abandoned.",
+    "language": "Urdu",
+    "category": "History & Civilizations",
+    "category_slug": "history-civilizations",
+    "duration_seconds": 41.79,
+    "size_mb": 30.85,
+    "output_resolution": "1080x1920",
+    "native_resolution": "1080x1920",
+    "fps": 24,
+    "render_engine": "blender_3d",
+    "render_evidence": {
+      "software": "Blender 5.0.1",
+      "frames": 1003,
+      "machine_minutes": 723
+    },
+    "video_path": "data/doc_v2/runs/doc2-20261228-history-civi-11dd5f5d/short-02.mp4",
+    "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261228-history-civi-11dd5f5d/short-02.mp4",
+    "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261228-history-civi-11dd5f5d/short-02.jpg",
+    "subtitle_urls": {
+      "en_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261228-history-civi-11dd5f5d/short-02_subtitles_en.vtt",
+      "ur_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261228-history-civi-11dd5f5d/short-02_subtitles_ur.vtt",
+      "hi_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261228-history-civi-11dd5f5d/short-02_subtitles_hi.vtt",
+      "ur_srt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261228-history-civi-11dd5f5d/short-02_subtitles_ur.srt"
+    },
+    "audio": {
+      "engine": "edge-tts en-US-BrianMultilingualNeural, edge-tts hi-IN-SwaraNeural",
+      "voice_narrated": true
+    },
+    "sources": [
+      {
+        "id": "bath",
+        "title": "Wikipedia: Great Bath (citing J. M. Kenoyer)",
+        "url": "https://en.wikipedia.org/wiki/Great_Bath"
+      }
+    ],
+    "facts": [
+      {
+        "claim": "Great Bath about 12 m x 7 m, up to 2.4 m deep, sealed with bitumen",
+        "sources": [
+          "bath"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "Great Bath used for religious bathing",
+        "sources": [
+          "bath"
+        ],
+        "status": "disputed"
+      }
+    ],
+    "chapters": [],
+    "seo": {
+      "youtube": {
+        "title": "The 4,500-Year-Old Pool That Still Puzzles Experts | Mohenjo-daro Urdu Hindi Documentary",
+        "titles": {
+          "search": "The 4,500-Year-Old Pool That Still Puzzles Experts | Mohenjo-daro Urdu Hindi Documentary",
+          "plain": "The 4,500-Year-Old Pool That Still Puzzles Experts | Mohenjo-daro",
+          "question": "The 4,500-Year-Old Pool That Still Puzzles Experts | Urdu Hindi Documentary"
+        },
+        "description": "Four and a half thousand years ago, someone walked down these steps into the water. Who was it?\nMohenjo-daro documentary in Urdu / Hindi: real facts, sources below.\n\nThis is the Great Bath of Mohenjo-daro, regarded as one of the oldest public water tanks in the world. Twelve metres long, seven metres wide, and more than two metres deep.\n\nساڑھے چار ہزار سال پہلے کسی نے یہ سیڑھیاں اتر کر پانی میں قدم رکھا تھا۔ وہ کون تھا؟\nसाढ़े चार हज़ार साल पहले किसी ने ये सीढ़ियाँ उतर कर पानी में क़दम रखा था। वो कौन था?\n\nNarration: Urdu. Subtitles: English.\n\nWhich part surprised you most? Tell us in the comments.\nSubscribe to Bubu Noir for a new documentary every day.\n\nSources\n- Wikipedia: Great Bath (citing J. M. Kenoyer): https://en.wikipedia.org/wiki/Great_Bath\n\n#Mohenjodaro #UrduDocumentary #Documentary # #IndusValley\n\nPictures (Wikimedia Commons): CC BY 4.0; Ernest John Henry Mackay (5 July 1880 – 2, public domain; Comrogues from San Francisco, California, CC BY 2.0; Jeff Schmaltz, MODIS Land Rapid Response, public domain",
+        "tags": [
+          "Mohenjo-daro",
+          "Mohenjo-daro documentary",
+          "Mohenjo-daro urdu",
+          "Mohenjo-daro hindi",
+          "mohenjo-daro history",
+          "mohenjo-daro film",
+          "mohenjo daro documentary in hindi",
+          "mohenjo daro documentary in urdu",
+          "mohenjo daro urdu",
+          "mohenjo daro pakistan history in urdu",
+          "mohenjo daro story hindi",
+          "mohenjo daro documentary hindi",
+          "mohenjo daro hindi",
+          "موہن جو دڑو",
+          "Indus Valley",
+          "وادی سندھ",
+          "Great Bath",
+          "Pakistan History",
+          "Ancient Engineering",
+          "Urdu documentary"
+        ],
+        "schedule": {
+          "platform": "youtube",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "youtube_shorts": {
+        "title": "साढ़े चार हज़ार साल पहले किसी ने ये सीढ़ियाँ उतर कर पानी में क़दम रखा था। वो कौन था? | Mohenjo-daro",
+        "titles": {
+          "search": "The 4,500-Year-Old Pool That Still Puzzles Experts | Mohenjo-daro #Shorts",
+          "plain": "The 4,500-Year-Old Pool That Still Puzzles Experts | Mohenjo-daro",
+          "question": "The 4,500-Year-Old Pool That Still Puzzles Experts #Shorts",
+          "hindi": "साढ़े चार हज़ार साल पहले किसी ने ये सीढ़ियाँ उतर कर पानी में क़दम रखा था। वो कौन था? | Mohenjo-daro"
+        },
+        "description": "Four and a half thousand years ago, someone walked down these steps into the water. Who was it?\nMohenjo-daro documentary in Urdu / Hindi: real facts, sources below.\n\nWhich part surprised you most? Tell us in the comments.\n\nساڑھے چار ہزار سال پہلے کسی نے یہ سیڑھیاں اتر کر پانی میں قدم رکھا تھا۔ وہ کون تھا؟\nसाढ़े चार हज़ार साल पहले किसी ने ये सीढ़ियाँ उतर कर पानी में क़दम रखा था। वो कौन था?\n\nNarration: Urdu. Subtitles: English.\nSubscribe to Bubu Noir for a new documentary every day.\n\nSources\n- Wikipedia: Great Bath (citing J. M. Kenoyer): https://en.wikipedia.org/wiki/Great_Bath\n\n#Shorts #Mohenjodaro #UrduDocumentary #\n\nPictures (Wikimedia Commons): CC BY 4.0; Ernest John Henry Mackay (5 July 1880 – 2, public domain; Comrogues from San Francisco, California, CC BY 2.0; Jeff Schmaltz, MODIS Land Rapid Response, public domain",
+        "tags": [
+          "Mohenjo-daro",
+          "Mohenjo-daro documentary",
+          "Mohenjo-daro urdu",
+          "Mohenjo-daro hindi",
+          "mohenjo-daro history",
+          "mohenjo-daro film",
+          "mohenjo daro documentary in hindi",
+          "mohenjo daro documentary in urdu",
+          "mohenjo daro urdu",
+          "mohenjo daro pakistan history in urdu",
+          "mohenjo daro story hindi",
+          "mohenjo daro documentary hindi",
+          "mohenjo daro hindi",
+          "موہن جو دڑو",
+          "Indus Valley",
+          "وادی سندھ",
+          "Great Bath",
+          "Pakistan History",
+          "Ancient Engineering",
+          "Urdu documentary"
+        ],
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "youtube_shorts",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "tiktok": {
+        "caption": "Saadhe chaar hazaar saal pehle kisi ne yeh seerhiyan utar kar paani mein qadam rakha tha. Woh kaun tha? | Mohenjo-daro: The 4,500-Year-Old Pool That Still Puzzles Experts\n\nPoori kahani Urdu / Hindi mein, sirf asli facts.\n\nAap yeh kis shehar se dekh rahe hain? Comment mein batao.\nRoz ek nayi kahani ke liye follow karo.\n\n#Mohenjodaro #documentary #urdu #hindi #",
+        "min_spacing_hours": 1.5,
+        "daily_target": 8,
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "tiktok",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "instagram": {
+        "caption": "Saadhe chaar hazaar saal pehle kisi ne yeh seerhiyan utar kar paani mein qadam rakha tha. Woh kaun tha? | Mohenjo-daro: The 4,500-Year-Old Pool That Still Puzzles Experts\n\nFour and a half thousand years ago, someone walked down these steps into the water. Who was it?\nMohenjo-daro documentary in Urdu / Hindi.\n\nساڑھے چار ہزار سال پہلے کسی نے یہ سیڑھیاں اتر کر پانی میں قدم رکھا تھا۔ وہ کون تھا؟\nसाढ़े चार हज़ार साल पहले किसी ने ये सीढ़ियाँ उतर कर पानी में क़दम रखा था। वो कौन था?\n\nAap yeh kis shehar se dekh rahe hain? Comment mein batao.\nFollow for a new documentary every day.\n\n#Mohenjodaro #documentary #urdu #hindi #",
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "instagram",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "facebook": {
+        "title": "The 4,500-Year-Old Pool That Still Puzzles Experts",
+        "caption": "Saadhe chaar hazaar saal pehle kisi ne yeh seerhiyan utar kar paani mein qadam rakha tha. Woh kaun tha?\n\nFour and a half thousand years ago, someone walked down these steps into the water. Who was it?\nMohenjo-daro documentary in Urdu / Hindi: real facts, sources below.\n\nThis is the Great Bath of Mohenjo-daro, regarded as one of the oldest public water tanks in the world. Twelve metres long, seven metres wide, and more than two metres deep.\n\nAap yeh kis shehar se dekh rahe hain? Comment mein batao.\n\nساڑھے چار ہزار سال پہلے کسی نے یہ سیڑھیاں اتر کر پانی میں قدم رکھا تھا۔ وہ کون تھا؟\nसाढ़े चार हज़ार साल पहले किसी ने ये सीढ़ियाँ उतर कर पानी में क़दम रखा था। वो कौन था?\n\nNarration: Urdu. Subtitles: English.\n\nSources\n- Wikipedia: Great Bath (citing J. M. Kenoyer): https://en.wikipedia.org/wiki/Great_Bath\n\n#Mohenjodaro #UrduDocumentary",
+        "aspect_ratio": "16:9 / 9:16",
+        "schedule": {
+          "platform": "facebook",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "style": "hindi",
+      "subject": "Mohenjo-daro",
+      "searches": [
+        "mohenjo-daro",
+        "mohenjo-daro history",
+        "mohenjo-daro film",
+        "mohenjo-daro documentary",
+        "mohenjo daro documentary in hindi",
+        "mohenjo daro documentary in urdu",
+        "mohenjo daro urdu",
+        "mohenjo daro pakistan history in urdu",
+        "mohenjo daro story hindi",
+        "mohenjo daro documentary hindi",
+        "mohenjo daro hindi"
+      ],
+      "checks": [
+        {
+          "name": "The subject is in the title",
+          "passed": true
+        },
+        {
+          "name": "The title fits (100 characters)",
+          "passed": true
+        },
+        {
+          "name": "The subject is in the first two lines",
+          "passed": true
+        },
+        {
+          "name": "8 or more search tags, within 500 characters",
+          "passed": true
+        },
+        {
+          "name": "3 to 5 hashtags on YouTube",
+          "passed": true
+        },
+        {
+          "name": "No more hashtags than TikTok and Instagram allow",
+          "passed": true
+        },
+        {
+          "name": "The subject is in the first words on TikTok and Instagram",
+          "passed": true
+        },
+        {
+          "name": "A question invites comments",
+          "passed": true
+        },
+        {
+          "name": "Sources are linked",
+          "passed": true
+        }
+      ]
+    },
+    "qc_passed": true,
+    "qc": {
+      "qc_passed": true,
+      "native_resolution": "1080x1920",
+      "output_resolution": "1080x1920",
+      "duration_seconds": 41.79,
+      "render_engine": "blender_3d",
+      "is_main_production": false,
+      "cinematic_3d_verified": true,
+      "data_graphics_present": true,
+      "checks": [
+        {
+          "name": "mp4_exists",
+          "passed": true,
+          "detail": "MP4 exists: /tmp/docv2/out/short-02/short-02.mp4",
+          "severity": "error"
+        },
+        {
+          "name": "file_size_max_100mb",
+          "passed": true,
+          "detail": "Size 30.85 MB; maximum 100 MB.",
+          "severity": "error"
+        },
+        {
+          "name": "duration_short_30_to_60_sec",
+          "passed": true,
+          "detail": "Detected 41.79s; required 30-60s.",
+          "severity": "error"
+        },
+        {
+          "name": "resolution",
+          "passed": true,
+          "detail": "Detected 1080x1920; required 1080x1920.",
+          "severity": "error"
+        },
+        {
+          "name": "fps_24",
+          "passed": true,
+          "detail": "Detected 24.00 FPS.",
+          "severity": "error"
+        },
+        {
+          "name": "audio_stream",
+          "passed": true,
+          "detail": "Audio stream present.",
+          "severity": "error"
+        },
+        {
+          "name": "narration_present",
+          "passed": true,
+          "detail": "Urdu narration present.",
+          "severity": "error"
+        },
+        {
+          "name": "background_music_present",
+          "passed": true,
+          "detail": "Background score present.",
+          "severity": "error"
+        },
+        {
+          "name": "thumbnail_present",
+          "passed": true,
+          "detail": "Thumbnail verified.",
+          "severity": "error"
+        },
+        {
+          "name": "subtitle_ur_vtt",
+          "passed": true,
+          "detail": "Present.",
+          "severity": "error"
+        },
+        {
+          "name": "credible_sources",
+          "passed": true,
+          "detail": "1 source URLs supplied; 0 from trusted domains. Requires 1+ sources, and 1 trusted for main films.",
+          "severity": "error"
+        },
+        {
+          "name": "seo_metadata",
+          "passed": true,
+          "detail": "YouTube SEO present.",
+          "severity": "error"
+        },
+        {
+          "name": "category_set",
+          "passed": true,
+          "detail": "Category: History & Civilizations",
+          "severity": "error"
+        },
+        {
+          "name": "no_duplicate_production_id",
+          "passed": true,
+          "detail": "Production ID unique.",
+          "severity": "error"
+        },
+        {
+          "name": "cinematic_3d_verified",
+          "passed": true,
+          "detail": "Renderer=blender_3d; Blender shots=5/5; explicit verification=True.",
+          "severity": "error"
+        },
+        {
+          "name": "data_graphics_present",
+          "passed": true,
+          "detail": "Data-driven graphics declared present.",
+          "severity": "error"
+        },
+        {
+          "name": "no_corrupted_frames",
+          "passed": true,
+          "detail": "1003 of 1003 frames decode cleanly",
+          "severity": "error"
+        },
+        {
+          "name": "no_black_screens",
+          "passed": true,
+          "detail": "No black screen of half a second or more",
+          "severity": "error"
+        },
+        {
+          "name": "animation_and_movement",
+          "passed": true,
+          "detail": "Picture never stands still for 2.5s",
+          "severity": "error"
+        },
+        {
+          "name": "visual_variety",
+          "passed": true,
+          "detail": "27 clearly different pictures",
+          "severity": "error"
+        },
+        {
+          "name": "audio_video_sync",
+          "passed": true,
+          "detail": "Sound and picture lengths differ by 0.00s",
+          "severity": "error"
+        },
+        {
+          "name": "no_silent_gaps",
+          "passed": true,
+          "detail": "No silent gaps",
+          "severity": "error"
+        },
+        {
+          "name": "loudness",
+          "passed": true,
+          "detail": "-10.0 LUFS",
+          "severity": "error"
+        },
+        {
+          "name": "caption_sync",
+          "passed": true,
+          "detail": "16 captions, 0 without speech, 0.0% of speech uncaptioned",
+          "severity": "error"
+        },
+        {
+          "name": "narration_clarity",
+          "passed": true,
+          "detail": "94% of the script recognised by independent speech recognition",
+          "severity": "error"
+        },
+        {
+          "name": "own_pictures",
+          "passed": true,
+          "detail": "0% of the pictures look like an earlier film",
+          "severity": "error"
+        },
+        {
+          "name": "modelled_3d",
+          "passed": true,
+          "detail": "85% of the running time is modelled 3D, the rest photographs of the subject shown in 3D space",
+          "severity": "error"
+        }
+      ],
+      "blocking_failure_count": 0
+    },
+    "script_origin": "curated",
+    "pictures": [
+      {
+        "title": "Mohenja-daro excavations 1924",
+        "credit": "public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Mohenja-daro_excavations_1924.jpg"
+      },
+      {
+        "title": "The Great Bath at Mohenjo-daro. Wellcome L0005461",
+        "credit": "CC BY 4.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:The_Great_Bath_at_Mohenjo-daro._Wellcome_L0005461.jpg"
+      },
+      {
+        "title": "Man fighting lions. Mohenjo-daro",
+        "credit": "Ernest John Henry Mackay (5 July 1880 – 2, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Man_fighting_lions._Mohenjo-daro.jpg"
+      },
+      {
+        "title": "Mohenjo-daro-2010",
+        "credit": "Comrogues from San Francisco, California, CC BY 2.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Mohenjo-daro-2010.jpg"
+      },
+      {
+        "title": "Mohenjodaro bath",
+        "credit": "Comrogues from San Francisco, California, CC BY 2.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Mohenjodaro_bath.jpg"
+      },
+      {
+        "title": "Etched carnelian bead of the Indus Valley Civilization",
+        "credit": "Ernest John Henry Mackay (5 July 1880 – 2, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Etched_carnelian_bead_of_the_Indus_Valley_Civilization.jpg"
+      },
+      {
+        "title": "Lower Indus River valley, Pakistan (MODIS 2017-02-14)",
+        "credit": "Jeff Schmaltz, MODIS Land Rapid Response, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Lower_Indus_River_valley,_Pakistan_(MODIS_2017-02-14).jpg"
+      }
+    ],
+    "series_topic_id": null,
+    "episode_id": null,
+    "part_number": null,
+    "total_parts": null,
+    "is_test_only": false,
+    "status": "ready_for_review",
+    "locked": false,
+    "publishing_enabled": false,
+    "publishing_triggered": false,
+    "submitted_at": "2026-12-29T01:48:03.705991+00:00",
+    "decision_history": []
   }
 ]

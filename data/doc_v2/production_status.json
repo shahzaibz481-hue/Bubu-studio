@@ -439,21 +439,24 @@
         "at": "2026-12-28T13:53:07.829660+00:00"
       },
       "render": {
-        "status": "running",
-        "at": "2026-12-28T21:02:12.434361+00:00"
+        "status": "done",
+        "at": "2026-12-29T01:48:03.747768+00:00"
       },
       "assembly": {
         "status": "done",
-        "at": "2026-12-28T21:02:12.435190+00:00"
+        "at": "2026-12-29T01:48:03.750416+00:00"
       },
       "quality_check": {
-        "status": "failed",
-        "at": "2026-12-28T21:02:12.436031+00:00",
-        "error": "main: cinematic_3d_verified: Renderer=unverified; Blender shots=0/35; explicit verification=False."
+        "status": "done",
+        "at": "2026-12-29T01:48:03.754041+00:00"
       },
       "review": {
-        "status": "failed",
-        "at": "2026-12-28T21:02:12.436852+00:00"
+        "status": "done",
+        "at": "2026-12-29T01:48:03.760162+00:00"
+      },
+      "hosting": {
+        "status": "done",
+        "at": "2026-12-29T01:48:03.752330+00:00"
       }
     },
     "log": [
@@ -471,7 +474,7 @@
     "title": "Mohenjo-daro: The City That Mastered Water",
     "pack_id": "mohenjo-daro-water-city",
     "category_slug": "history-civilizations",
-    "updated_at": "2026-12-28T21:02:12.436847+00:00",
+    "updated_at": "2026-12-29T01:48:03.760139+00:00",
     "slices": 28
   }
 ]
