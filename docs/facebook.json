@@ -1,149 +1,17 @@
 {
- "updated": "2026-12-29T17:45:30Z",
+ "updated": "2026-12-29T18:52:24Z",
  "videos": [
   {
-   "id": "1336035885367664",
-   "title": "Mohenjo-daro: The City That Mastered Water",
-   "url": "https://www.facebook.com/reel/1336035885367664/",
-   "created": "2026-12-29T04:07:20+0000",
-   "published": true,
-   "scheduled": null,
-   "length": 221.042,
-   "likes": 0,
-   "comments": 0,
-   "views": 0
-  },
-  {
-   "id": "1379261760921447",
-   "title": "The 4,500-Year-Old Pool That Still Puzzles Experts",
-   "url": "https://www.facebook.com/reel/1379261760921447/",
-   "created": "2026-12-29T04:07:05+0000",
-   "published": true,
-   "scheduled": null,
-   "length": 41.791,
-   "likes": 0,
-   "comments": 0,
-   "views": 0
-  },
-  {
-   "id": "28508387242170977",
-   "title": "What Lay Under This 4,500-Year-Old Street?",
-   "url": "https://www.facebook.com/reel/28508387242170977/",
-   "created": "2026-12-29T04:06:54+0000",
-   "published": true,
-   "scheduled": null,
-   "length": 39.5,
-   "likes": 0,
-   "comments": 0,
-   "views": 0
-  },
-  {
-   "id": "1162376963101127",
-   "title": "The Lake That Could Help Find Alien Life",
-   "url": "https://www.facebook.com/reel/1162376963101127/",
-   "created": "2026-12-28T04:36:16+0000",
-   "published": true,
-   "scheduled": null,
-   "length": 44.375,
-   "likes": 0,
-   "comments": 0,
-   "views": 1
-  },
-  {
-   "id": "1492153816451013",
-   "title": "There Is a Giant Lake Under This Ice",
-   "url": "https://www.facebook.com/reel/1492153816451013/",
-   "created": "2026-12-28T04:36:01+0000",
-   "published": true,
-   "scheduled": null,
-   "length": 38.916,
-   "likes": 0,
-   "comments": 0,
-   "views": 3
-  },
-  {
-   "id": "1514142423566903",
-   "title": "Lake Vostok: The Lake Buried Under 4 km of Ice",
-   "url": "https://www.facebook.com/reel/1514142423566903/",
-   "created": "2026-12-28T04:35:31+0000",
-   "published": true,
-   "scheduled": null,
-   "length": 223.917,
-   "likes": 0,
-   "comments": 0,
-   "views": 4
-  },
-  {
-   "id": "1522143479860387",
+   "id": "1754349139694171",
    "title": "Krakatoa: The Loudest Sound in History",
-   "url": "https://www.facebook.com/reel/1522143479860387/",
-   "created": "2026-12-27T10:09:38+0000",
+   "url": "https://www.facebook.com/reel/1754349139694171/",
+   "created": "2026-12-29T17:51:55+0000",
    "published": true,
    "scheduled": null,
    "length": 231.583,
-   "likes": 0,
-   "comments": 2,
-   "views": 9
-  },
-  {
-   "id": "4956907764537678",
-   "title": "Why the Whole World's Sky Turned Red",
-   "url": "https://www.facebook.com/reel/4956907764537678/",
-   "created": "2026-12-27T05:29:39+0000",
-   "published": true,
-   "scheduled": null,
-   "length": 38.583,
-   "likes": 0,
+   "likes": 1,
    "comments": 0,
-   "views": 4
-  },
-  {
-   "id": "2264741314104819",
-   "title": "The Sound Heard 4,800 km Away",
-   "url": "https://www.facebook.com/reel/2264741314104819/",
-   "created": "2026-12-27T05:29:28+0000",
-   "published": true,
-   "scheduled": null,
-   "length": 37.166,
-   "likes": 0,
-   "comments": 0,
-   "views": 5
-  },
-  {
-   "id": "1877623330053724",
-   "title": "VOC: The Company With Its Own Army",
-   "url": "https://www.facebook.com/reel/1877623330053724/",
-   "created": "2026-12-26T12:21:24+0000",
-   "published": true,
-   "scheduled": null,
-   "length": 191.041,
-   "likes": 0,
-   "comments": 0,
-   "views": 7
-  },
-  {
-   "id": "4847162758848238",
-   "title": "How the Stock Market Was Born",
-   "url": "https://www.facebook.com/reel/4847162758848238/",
-   "created": "2026-12-26T04:20:53+0000",
-   "published": true,
-   "scheduled": null,
-   "length": 34.583,
-   "likes": 0,
-   "comments": 0,
-   "views": 5
-  },
-  {
-   "id": "1159878953313328",
-   "title": "The Company That Could Declare War",
-   "url": "https://www.facebook.com/reel/1159878953313328/",
-   "created": "2026-12-26T04:20:42+0000",
-   "published": true,
-   "scheduled": null,
-   "length": 34.166,
-   "likes": 0,
-   "comments": 0,
-   "views": 5
+   "views": 2
   },
   {
    "id": "4624446294483028",
@@ -965,11 +833,6 @@
  "likes": 1021,
  "total_views": 102,
  "history": [
-  {
-   "t": "2026-12-13T14:00Z",
-   "followers": 1022,
-   "views": 0
-  },
   {
    "t": "2026-12-13T16:00Z",
    "followers": 1022,
@@ -2642,6 +2505,11 @@
   },
   {
    "t": "2026-12-29T17:00Z",
+   "followers": 1021,
+   "views": 102
+  },
+  {
+   "t": "2026-12-29T18:00Z",
    "followers": 1021,
    "views": 102
   }
