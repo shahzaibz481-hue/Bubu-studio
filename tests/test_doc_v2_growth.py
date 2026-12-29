@@ -70,6 +70,7 @@ class Judging(unittest.TestCase):
 
     def test_the_region_of_an_account_is_compared(self):
         rows = [row(i, "tiktok", "clip", views=v) for i, v in enumerate((100, 200, 150, 3, 4, 2))]; place = {f"v{i}": "SA" if i < 3 else "PK" for i in range(6)}; G.study(rows, {}, {}, {}, place, {}, NOW); a = G.advise(rows, {}, {}, {}, place); self.assertIn("PK", a[0]["text"]); self.assertEqual(a[0]["by"], "owner"); self.assertFalse([x for x in G.advise(rows[1:], {}, {}, {}, place) if "region" in x["text"]])
+        rows.append(row(6, "tiktok", "clip", views=208)); self.assertFalse([x for x in G.advise(rows, {}, {}, {}, {**place, "v6": "PK"}) if "region" in x["text"]])          # Lake Vostok, 28 Dec 2026
 
     def test_a_whole_run_goes_on_when_every_platform_is_silent(self):
         with tempfile.TemporaryDirectory() as t:

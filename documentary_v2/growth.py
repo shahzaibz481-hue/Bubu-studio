@@ -236,7 +236,7 @@ def advise(rows: list[dict[str, Any]], history: dict[str, Any], channel: dict[st
     tt = [r for r in rows if r["platform"] == "tiktok" and "views" in r["numbers"]]; where: dict[str, list[int]] = {}
     for r in tt:
         if r["age_hours"] >= 12 and regions.get(r["video_id"]): where.setdefault(regions[r["video_id"]], []).append(r["numbers"]["views"])
-    if len(ok := sorted(((statistics.median(v), k, len(v)) for k, v in where.items() if len(v) >= ENOUGH), reverse=True)) > 1 and ok[0][0] >= 4 * max(1, ok[-1][0]):
+    if len(ok := sorted(((statistics.median(v), k, len(v)) for k, v in where.items() if len(v) >= ENOUGH), reverse=True)) > 1 and ok[0][0] >= 4 * max(1, ok[-1][0]) and max(where[ok[-1][1]]) < ok[0][0]:          # one video that did as well from there shows that the region is not the reason
         a, b = ok[0], ok[-1]; say("owner", f"TikTok shows posts made from region {b[1]} to far fewer people than posts from {a[1]}", f"Usual views: {a[0]:.0f} from {a[1]} ({a[2]} videos), {b[0]:.0f} from {b[1]} ({b[2]} videos), same account and the same kind of video.", "tiktok_stats.json")
     old = [r for r in rows if r["age_hours"] >= 48 and "views" in r["numbers"]]
     if len(old) >= ENOUGH and sum(r["diagnosis"]["code"] == "not_shown" for r in old) > len(old) / 2: say("studio", "Reach is the first problem: most videos were hardly shown to anybody", f"{sum(r['diagnosis']['code'] == 'not_shown' for r in old)} of {len(old)} videos older than two days have under {REACHED} views. Before a video is shown, its quality cannot help it. The studio now takes subjects with a real event that many people already read about.", "growth.json")
