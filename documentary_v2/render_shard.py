@@ -76,7 +76,7 @@ def render(plan: dict[str, Any], a: int, b: int, out: Path, deadline: float | No
     """Render global frames [a, b); returns how many are still missing."""
     import bpy
     from documentary_v2 import cinema, scenes
-    from documentary_v2.finer import finish
+    from documentary_v2.finer import finish, needs
     out.mkdir(parents=True, exist_ok=True); start = 0; missing = 0
     for shot in plan["shots"]:
         n = shot["frames"]; todo = [f for f in range(max(a, start), min(b, start + n)) if not valid_frame(out / f"f_{f:06d}.jpg")]
@@ -84,7 +84,7 @@ def render(plan: dict[str, Any], a: int, b: int, out: Path, deadline: float | No
             fine = bool((shot.get("params") or {}).get("fine")) and not shot["scene"].startswith("pic_")
             stage = scenes.build(shot, n, plan["fps"], plan["width"], plan["height"], out / "cache")
             bpy.context.scene.render.resolution_percentage = size_of(plan, fine)
-            t0, done, blurred = time.time(), 0, bool((shot.get("params") or {}).get("blur"))
+            t0, done, blurred = time.time(), 0, bool((shot.get("params") or {}).get("blur") or fine and needs(shot).get("cinema"))
             for f in todo:
                 if deadline and time.time() > deadline: missing += len(todo) - done; break
                 stage.update(f - start) if not blurred else cinema.motion(stage, f - start); raw = out / "raw.png"

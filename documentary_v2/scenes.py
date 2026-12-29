@@ -41,6 +41,7 @@ class Stage:
         self.mats: dict[str, Any] = {}
         self.fog, self.fog_density = (0, 0, 0), 0.0
         self.scene = bpy.context.scene
+        self.sky_name = ""
 
     # ---------- basics
     def on(self, fn: Callable[[float, float], None]) -> None:
@@ -65,6 +66,7 @@ class Stage:
     def sky(self, name: str, fog: float = 0.0, stars: bool = False) -> None:
         sun_c, sun_s, el, az, zen, hor, gnd, strength = SKIES[name]
         self.fog, self.fog_density = tuple(c * strength for c in (gnd if name not in {"day"} else hor)), fog
+        self.sky_name = name
         w = bpy.data.worlds.new("Sky")
         self.scene.world = w
         w.use_nodes = True

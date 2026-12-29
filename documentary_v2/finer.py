@@ -24,8 +24,22 @@ FOG = re.compile(r"\bfogs?\b|\bfoggy\b|\bmists?\b|\bmisty\b|\bhazy?e?\b|\bsmok(?
 WET = re.compile(r"\bfloods?(?:ed|ing)?\b|\bwet\b|\bdamp\b|\bpuddles?\b|\bmud(?:dy)?\b|\bmoist\w*", re.I)
 
 
+DUST = re.compile(r"\bdust(?:y|s)?\b|\bsand(?:y|s|storms?)?\b|\bdeserts?\b|\bdug\b|\bdigging\b|\bwinds?\b|\bwindy\b|\bgallop\w*|\bmarch(?:ed|ing)\b", re.I)
+DUSTY = {"clay_army", "ancient_city", "excavation", "desert_pyramid", "old_well", "river_city", "train"}      # dry ground that the wind can lift
+HOURS = {"dusk": re.compile(r"\bdusk\b|\btwilight\b", re.I), "gold": re.compile(r"\bevening\b|\bsunset\b|\bsun (?:went|goes|was going|is going|sank) down\b", re.I), "dawn": re.compile(r"\bdawn\b|\bsunrise\b|\bdaybreak\b|\bmorning\b", re.I), "day": re.compile(r"\bnoon\b|\bmidday\b|\bafternoon\b|\bbroad daylight\b", re.I)}
+
+
+def hour(words: str) -> str:
+    """The sky of the hour that the words name first, or nothing."""
+    found = [(m.start(), name) for name, p in HOURS.items() if (m := p.search(words))]; return min(found)[1] if found else ""
+
+
 def told(scene: str, words: str) -> dict[str, float]:
-    """The weather that these words speak of, for this place."""
+    """The weather that these words speak of, for this place. `cinema`: moving things streak, and the open sky has real clouds (owner, 29 December: in all films)."""
+    out = weather(scene, words); return {**out, "cinema": 1, **({"dust": 1} if scene in DUSTY and not out["rain"] and any(not re.search(NOT + "$", words[:m.start()], re.I) for m in DUST.finditer(words)) else {})}
+
+
+def weather(scene: str, words: str) -> dict[str, float]:
     said = lambda p: any(not re.search(NOT + "$", words[:m.start()], re.I) for m in p.finditer(words)); out: dict[str, float] = {"stones": 0} if scene in SEA else {}
     if scene in OPEN and said(RAIN): out |= {"rain": .9, "fog": .005} | ({} if scene in SEA else {"wet": .55})
     if scene in AIRY and said(FOG): out["fog"] = .012
@@ -240,6 +254,7 @@ def apply(s: Any) -> None:
     if clock: s.on(lambda t, u: [setattr(w, "default_value", t * 5.0) for w in clock])
     if k["rain"]: rain(s, k["rain"], rng)
     s.scene.view_settings.exposure += .30 if k["rain"] else .75 if k["trees"] and s.p.get("sky") == "night" else 0 if s.p.get("sky") in ("day", "gold") else .10
+    if k.get("cinema"): from documentary_v2 import cinema; cinema.clouds(s, 1.0 if k["rain"] else 0.0); cinema.blown(s, k["dust"], rng) if k.get("dust") else None
     if k["fog"]: air(s, k["fog"] / (4 if s.shot["scene"] in WIDE else 1)); s.scene.cycles.volume_bounces = 0
 
 

@@ -22,6 +22,17 @@ class FinerTest(unittest.TestCase):
         for name in places.PLACES:
             k = finer.needs({"scene": places.split(name)[0], "params": {"fine": {"rain": 0}}}); self.assertFalse(k and (k["rain"] or k["fog"]), name)
 
+    def test_cinema_means_follow_the_words(self) -> None:
+        self.assertTrue(all(finer.told(x, "He slept.")["cinema"] for x in ("castle", "archive", "ocean_ship"))); self.assertTrue(finer.told("excavation", "They dug in the dust.")["dust"])
+        for scene, words in (("excavation", "The king slept."), ("ocean_ship", "The wind was strong."), ("castle", "Dust and wind."), ("old_well", "Rain fell on the dust."), ("old_well", "There was no wind.")):
+            with self.subTest(words=words): self.assertNotIn("dust", finer.told(scene, words))
+        self.assertEqual([finer.hour(x) for x in ("One evening in May", "At sunrise they left, by evening they were back", "At noon", "In 1883")], ["gold", "dawn", "day", ""])
+        self.assertFalse(finer.needs({"scene": "timeline", "params": {"fine": {"cinema": 1}}})); self.assertNotIn("cinema", finer.needs({"scene": "castle", "params": {"fine": {"rain": 0}}}))          # a film planned before keeps its look to the end
+
+    def test_a_car_crosses_the_desert_only_in_our_time(self) -> None:
+        names = lambda film: [n for _, n in places.fitting("Two trucks drove across the desert.", film)]
+        self.assertIn("desert_drive", names("In 1995 trucks drove across the Sahara desert.")); self.assertNotIn("desert_drive", names("In 1850 a camel crossed the desert.")); self.assertNotIn("desert_drive", names("In 1995 trucks drove to Paris."))
+
     def test_forest_and_smoke(self) -> None:
         self.assertTrue(finer.told("mountains", "Below him there is forest, cold and cloud.")["trees"]); self.assertNotIn("trees", finer.told("mountains", "A wooden boat in the hills.")); self.assertTrue(finer.told("mountains", "The mountain went on smoking.")["fog"]); self.assertTrue(finer.DARK.search("It is dark, the plane is in the air")); self.assertFalse(finer.DARK.search("Every night-watch needs coffee"))
 

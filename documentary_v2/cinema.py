@@ -87,6 +87,52 @@ def sky(s: Any) -> None:
     o.rotation_euler = Vector(to).to_track_quat("Z", "Y").to_euler()
 
 
+def clouds(s: Any, cover: float = 0.0) -> None:
+    """Clouds as a camera sees them, for any place under the open sky: heaps with a side that the sun lights and a side in shade, and light around
+    the sun. The hour, its colours and the sun itself stay those of the scene. `cover`: 0 broken clouds, 1 a closed sky for rain."""
+    from documentary_v2.scenes import SKIES
+    name = s.sky_name
+    if name not in ("dawn", "day", "gold", "dusk") or not s.scene.world: return
+    sun_c, _, el, az, zen, hor, *_ = SKIES[name]; el, az = math.radians(el), math.radians(az); to = (math.cos(el) * math.cos(az), math.cos(el) * math.sin(az), math.sin(el)); T = s.scene.world.node_tree
+    ramp = next(x for x in T.nodes if x.type == "VALTORGB").outputs[0]; bg = next(x for x in T.nodes if x.type == "BACKGROUND"); at = _node(T, "VectorMath", {0: _node(T, "TexCoord").outputs["Generated"]}, operation="NORMALIZE").outputs[0]; sep = _node(T, "SeparateXYZ", {0: at}); z = sep.outputs[2]
+    near = _node(T, "VectorMath", {0: at, 1: to}, operation="DOT_PRODUCT").outputs["Value"]; flat = _maths(T, "ADD", _maths(T, "MAXIMUM", z, 0.0), .13); px, py = _maths(T, "DIVIDE", sep.outputs[0], flat), _maths(T, "DIVIDE", sep.outputs[1], flat); n = []
+    for shift in (0.0, .16):
+        v = _node(T, "CombineXYZ", {0: _maths(T, "ADD", px, shift * to[0]), 1: _maths(T, "ADD", _maths(T, "MULTIPLY", py, .55), shift * to[1]), 2: float(s.shot.get("seed", 7) % 97)}); move = _node(T, "Mapping", {0: v.outputs[0]}); s.on(lambda t, u, m=move: setattr(m.inputs["Location"], "default_value", (t * .012, t * .004, 0)))
+        n.append(_node(T, "TexNoise", {"Vector": move.outputs[0], "Scale": .85, "Detail": 7, "Roughness": .58, "Distortion": .55}).outputs[0])
+    grey = lambda c: tuple(v + (sum(c) / 3 * .8 - v) * .75 * cover for v in c) + (1,); light = grey((1.0, .98, .95) if name == "day" else tuple(min(1.25, .55 * a + .62 * b) for a, b in zip(hor, sun_c))); shade = grey(tuple(.42 * a + .40 * b + .05 for a, b in zip(hor, zen)))
+    lit = _between(T, _maths(T, "SUBTRACT", n[0], n[1]), -.05, .07); far = _mix(T, .35, light, shade); cloud = _mix(T, lit, shade, _mix(T, _between(T, near, -.5, .9), far, light)); thick = _between(T, n[0], .50 - .22 * cover, .72 - .24 * cover)
+    col = _mix(T, _maths(T, "MULTIPLY", thick, _between(T, z, .01, .16, 0, .88)), ramp, cloud); halo = _maths(T, "MULTIPLY", _maths(T, "POWER", _maths(T, "MAXIMUM", near, 0.0), 26.0), .55 * (1 - cover)); col = _node(T, "MixRGB", {0: 1.0, 1: col, 2: _mix(T, halo, (0, 0, 0, 1), (*sun_c, 1))}, blend_type="ADD").outputs[0]
+    T.links.new(col, bg.inputs[0])
+    for o in s.scene.objects:
+        if o.type == "LIGHT" and o.data.type == "SUN" and o.name.startswith("Sun"): o.data.angle = math.radians(2.2 + 10 * cover)          # softer edges of the shadows; hardly any under a closed sky
+
+
+def _puffs(s: Any, light: tuple[float, float, float], through: tuple[float, float, float]) -> Any:
+    """A square that shows a soft heap of dust; its own number gives every one another shape, its alpha how thick it is."""
+    import bpy
+    m = bpy.data.materials.new("dust"); _nodes(m); T = m.node_tree; uv = _node(T, "TexCoord"); info = _node(T, "ObjectInfo"); r = _node(T, "VectorMath", {0: uv.outputs["Object"]}, operation="LENGTH").outputs["Value"]
+    tex = _node(T, "TexNoise", {"Vector": _node(T, "VectorMath", {0: uv.outputs["Object"], 1: _node(T, "CombineXYZ", {0: _maths(T, "MULTIPLY", info.outputs["Random"], 40.0)}).outputs[0]}, operation="ADD").outputs[0], "Scale": 1.7, "Detail": 5, "Roughness": .62}).outputs[0]
+    a = _maths(T, "MULTIPLY", _maths(T, "MULTIPLY", _between(T, r, 1.0, .05), _between(T, tex, .30, .72)), info.outputs["Alpha"]); lit = _node(T, "MixShader", {0: .55, 1: _node(T, "BsdfDiffuse", {0: (*light, 1)}).outputs[0], 2: _node(T, "BsdfTranslucent", {0: (*through, 1)}).outputs[0]}).outputs[0]
+    T.links.new(_node(T, "MixShader", {0: a, 1: T.nodes.new("ShaderNodeBsdfTransparent").outputs[0], 2: lit}).outputs[0], T.nodes.new("ShaderNodeOutputMaterial").inputs[0])
+    me = bpy.data.meshes.new("puff"); me.from_pydata([(-1, -1, 0), (1, -1, 0), (1, 1, 0), (-1, 1, 0)], [], [(0, 1, 2, 3)]); me.materials.append(m); return me
+
+
+def blown(s: Any, amount: float, rng: Any) -> None:
+    """Dust that the wind carries over the ground: only where the words speak of dust, sand, wind or digging."""
+    import bpy
+    from mathutils import Vector
+    from documentary_v2.finer import ground_at
+    me = _puffs(s, (.62, .50, .38), (.76, .60, .44)); cam = s.cam.location.copy(); look = s.cam.rotation_quaternion @ Vector((0, 0, -1)); side = Vector((look.y, -look.x, 0)).normalized(); s.scene.cycles.transparent_max_bounces = max(48, s.scene.cycles.transparent_max_bounces)
+    down = -look.z / max(.05, math.hypot(look.x, look.y)); reach = min(90.0, max(9.0, (cam.z - (g[0].z if (g := ground_at(s, cam.x, cam.y, cam.z + .5)) else 0)) / max(.04, down)))          # where the middle of the picture meets the ground
+    for i in range(26):
+        d = reach * (.45 + 1.5 * rng.random()); start = cam + Vector((look.x, look.y, 0)) * d + side * rng.uniform(-.8, .8) * d; g = ground_at(s, start.x, start.y, max(8.0, cam.z + .5))
+        if not g or g[0].z > cam.z: continue
+        o = s.link(bpy.data.objects.new("puff", me)); c = o.constraints.new("COPY_ROTATION"); c.target = s.cam; o.visible_shadow = False; size, life, phase, speed, low = rng.uniform(.8, 2.0) * max(1.0, (d / 13) ** .8), rng.uniform(3.5, 6), rng.random(), rng.uniform(.9, 1.8), g[0].z
+        def step(t: float, u: float, o=o, start=start, size=size, life=life, phase=phase, speed=speed, low=low) -> None:
+            k = (t / life + phase) % 1; p = start + side * speed * life * (k - .5); r = size * (.6 + .9 * k); o.location = (p.x, p.y, low + r * .30 + .5 * k); o.scale = (r * 1.5, r * .8, r); o.color = (1, 1, 1, .42 * amount * math.sin(math.pi * k))
+        s.on(step)
+
+
 def _haze(T: Any, shader: Any, far: float = 650.0) -> None:
     """The further away, the more of the air's colour."""
     k = _node(T, "CameraData").outputs["View Distance"]; k = _maths(T, "SUBTRACT", 1.0, _maths(T, "EXPONENT", _maths(T, "DIVIDE", k, -far))); em = _node(T, "Emission", {0: HAZE, 1: .85})
@@ -276,11 +322,12 @@ def motion(s: Any, frame: int) -> None:
     import bpy
     r = s.scene.render; r.use_motion_blur, r.motion_blur_shutter = True, 1.0; r.motion_blur_position = "START"; objs = [o for o in bpy.data.objects if o.type in ("MESH", "EMPTY", "CAMERA", "LIGHT", "CURVE")]
     for o in objs: o.animation_data_clear()
-    look = lambda: {o: (o.location.copy(), o.rotation_euler.copy(), o.scale.copy()) for o in objs}; s.update(frame - SHUTTER / 2); a = look(); s.update(frame + SHUTTER / 2); b = look(); s.update(frame); s.scene.frame_set(1); jumped = 6.0
+    turn = {o: "rotation_quaternion" if o.rotation_mode == "QUATERNION" else "rotation_euler" for o in objs}; look = lambda: {o: (o.location.copy(), getattr(o, turn[o]).copy(), o.scale.copy()) for o in objs}; s.update(frame - SHUTTER / 2); a = look(); s.update(frame + SHUTTER / 2); b = look(); s.update(frame); s.scene.frame_set(1); jumped = 6.0
     for o in objs:
         if a[o] == b[o] or (a[o][0] - b[o][0]).length > jumped: continue          # what stands still, or a cloud that has just begun again somewhere else
-        for i, name in enumerate(("location", "rotation_euler", "scale")):
+        for i, name in enumerate(("location", turn[o], "scale")):
             if a[o][i] == b[o][i]: continue
+            if name == "rotation_quaternion": b[o][i].make_compatible(a[o][i])
             for f, v in ((1, a[o][i]), (2, b[o][i])): setattr(o, name, v); o.keyframe_insert(name, frame=f)
     try: curves = [c for o in objs if o.animation_data and o.animation_data.action for c in _curves(o)]
     except Exception: curves = []
@@ -298,7 +345,7 @@ def _curves(o: Any) -> list[Any]:
 def desert_drive(s: Any) -> None:
     """A four-wheel drive crosses the dunes at evening. `cam`: 0 behind and low, 1 beside the wheels, 2 from the front, 3 from above."""
     import bpy
-    cam = s.shot.get("cam", 0); speed = 13.5; ride = Ride(s.p.get("start", 20.0), speed, s.frames / s.fps); s.fog, s.fog_density = HAZE[:3], .002; sky(s); sands(s, ride); body, wheels, flag = car(s); fort(s, ride.start + 210, -62); dust(s, ride, s.p.get("dust", 1.0))
+    cam = s.shot.get("cam", 0); speed = 13.5; ride = Ride(s.p.get("start", 20.0 + 70 * cam), speed, s.frames / s.fps); s.fog, s.fog_density = HAZE[:3], .002; sky(s); sands(s, ride); body, wheels, flag = car(s); fort(s, ride.start + 210, -62) if s.p.get("fort", True) else None; dust(s, ride, s.p.get("dust", 1.0))
     slope = lambda y: float(way(y + .5) - way(y - .5)); wave = np.array([v.co[:] for v in flag.data.vertices], dtype="f4")
     def drive(t: float, u: float) -> None:
         y = ride.start + speed * t; x = float(way(y)); yaw = -math.atan(slope(y)); z, p, r = ride.at(ride.z, t), ride.at(ride.pitch, t), ride.at(ride.roll, t); body.location = (x, y, z + .02); body.rotation_euler = (math.atan(p) * 1.15, math.atan(r) * 1.2, yaw)
@@ -309,7 +356,7 @@ def desert_drive(s: Any) -> None:
     def film(t: float, u: float) -> None:
         y = ride.start + speed * t; x = float(way(y)); wob = lambda k: .5 * float(noise(t * 2.1 + k, k * 3.7)); e = u * u * (3 - 2 * u)
         eye, to = (((x + 3.4 - 2.4 * e, y - 9.6 + 1.2 * e, 2.0 + .7 * e), (x - .4, y + 2.2, .85)), ((x + 7.0, y - 2.2 + 2.6 * e, .85), (x, y + .1 + .3 * e, .95)), ((x + 3.6 - 1.8 * e, y + 7.4 - 1.3 * e, .95), (x + .1, y + .6, .95)), ((x + 7 - 3 * e, y - 13 - 3 * e, 4.2 + 3.4 * e), (x - 2.5, y + 9, 1.5)))[cam]
-        base = ride.at(ride.z, t) * .75 + .25 * float(ground(x, y)); eye, to = Vector(eye), Vector(to); eye.z += base; to.z += base; eye.z = max(eye.z, float(ground(eye.x, eye.y)) + .38); eye += Vector((wob(1), wob(2), wob(3))) * .07; o.location = eye; o.rotation_euler = (to - eye).to_track_quat("-Z", "Y").to_euler()
+        back = 1.55 if s.portrait else 1.0; eye = tuple(b + (a - b) * back for a, b in zip(eye, to)); base = ride.at(ride.z, t) * .75 + .25 * float(ground(x, y)); eye, to = Vector(eye), Vector(to); eye.z += base; to.z += base; eye.z = max(eye.z, float(ground(eye.x, eye.y)) + .38); eye += Vector((wob(1), wob(2), wob(3))) * .07; o.location = eye; o.rotation_euler = (to - eye).to_track_quat("-Z", "Y").to_euler()
         c.dof.focus_distance = (Vector((x, y, eye.z)) - eye).length
     s.late.append(film); c.dof.use_dof, c.dof.aperture_fstop = True, (2.8, 2.8, 2.4, 5.6)[cam]; film(0, 0); s.scene.cycles.transparent_max_bounces = 128; s.scene.view_settings.exposure = float(s.p.get("exposure", .15))
     if cam == 2:          # headlights in the flying sand: a thin haze that light can be seen in

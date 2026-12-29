@@ -58,11 +58,12 @@ PLACES: dict[str, tuple[str, int, bool, str, str]] = {
     "signs": (r"\bsigns?\b|\bseals?\b|\bscript\b|\bwriting\b|written|\bto read\b|undeciphered", 3, False, r"\bindus\b|mohenjo|harapp", ""),
     "drain": (r"\bdrains?\b|\bslabs?\b|covered|\bslope\b|waste water|\bbeneath\b", 3, True, r"\bindus\b|mohenjo|harapp", ""),
     "great_bath": (r"\bbath(s|e|ed|ing)?\b|\bpool\b|\bstairs\b|\bsteps\b|\btanks?\b|bitumen", 3, True, r"great bath", ""),
+    "desert_drive": (r"\bjeeps?\b|four-wheel|off-road|\btrucks?\b|\bconvoys?\b|\bpatrols?\b|\bvehicles?\b|\bdr(?:ove|ive|iving) (?:across|through|into|over)\b", 4, False, r"\bdesert\b|sahara|sand dunes", ""),
     "radio_dishes": (r"\bradar\b|radio telescope|antennas?|telescopes?|\bsignals?\b|\bradio\b", 3, True, r"\bradar\b|telescope|radio (waves?|signals?) from", ""),
 }
 COMMON = {"ocean_ship", "mountains:polar", "mountains", "modern_city", "ancient_city"}      # shown often: a more exact place goes first
 OLD_LOOK = {"black_hole", "infall", "star_orbits", "spacetime", "merger", "radio_dishes", "globe", "planet", "ocean_ship", "mountains", "modern_city", "factory", "archive", "excavation", "desert_pyramid", "ancient_city", "drain", "great_bath"}      # places the owner had already seen: only these until data/doc_v2/new_look.json says "approved"
-OF_TODAY = {"modern_city", "mission_control", "rocket", "radio_dishes", "spacecraft"}      # never in a chapter of a story that happened long before them
+OF_TODAY = {"modern_city", "mission_control", "rocket", "radio_dishes", "spacecraft", "desert_drive"}      # never in a chapter of a story that happened long before them
 FILLER = {"hourglass", "archive", "coins", "modern_city", "laboratory"}      # fit many stories, so they only fill up
 
 
@@ -109,6 +110,7 @@ def fitting(section: str, film: str, asked: tuple[str, ...] = ()) -> list[tuple[
 
 def extras(name: str, section: str, film: str = "") -> dict[str, Any]:
     """Details of a place that follow from the words: money that falls, a jet instead of propellers."""
+    if name == "desert_drive": return {"fort": False}          # the fort stands in Cholistan, not in every desert
     if name == "coins": return {"crash": True} if re.search(r"crash|collaps|ruin|worthless|bankrupt|\bfell\b|\blost\b|debt", section, re.I) else {}
     if name == "airplane": return {"style": "jet"} if re.search(r"(19[6-9]|20)\d\d|\bjet\b", section, re.I) or min(re.findall(r"\b(?:1[5-9]|20)\d\d\b", film), default="0") >= "1960" else {}      # a story of 1971 has no propellers in any chapter
     if name == "moon_ship": return {"leak": True} if re.search(r"oxygen|explo|\bbang\b|streaming|blew|\btank\b", section, re.I) else {}
