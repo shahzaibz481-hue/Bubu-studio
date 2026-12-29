@@ -1,7 +1,7 @@
 {
-  "checked_at": "2026-12-29T21:23:17.458247+00:00",
-  "checks": 803,
-  "passed": 793,
+  "checked_at": "2026-12-29T22:55:10.370746+00:00",
+  "checks": 650,
+  "passed": 641,
   "areas": {
     "Scripts": [
       159,
@@ -62,14 +62,6 @@
     "Dashboard": [
       9,
       9
-    ],
-    "Rehearsal": [
-      51,
-      51
-    ],
-    "Video": [
-      101,
-      102
     ]
   },
   "found": [
@@ -117,14 +109,9 @@
       "area": "Growth",
       "should": "instagram: followers are known",
       "found": "not given"
-    },
-    {
-      "area": "Video",
-      "should": "-sample-1-202612251432: right loudness",
-      "found": "-15.1 LUFS"
     }
   ],
-  "rounds": 52,
+  "rounds": 53,
   "history": [
     [
       "2026-12-28T19:11:03.972732+00:00",
@@ -385,6 +372,11 @@
       "2026-12-29T21:23:17.458247+00:00",
       793,
       803
+    ],
+    [
+      "2026-12-29T22:55:10.370746+00:00",
+      641,
+      650
     ]
   ]
 }
