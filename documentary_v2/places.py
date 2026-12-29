@@ -35,7 +35,7 @@ PLACES: dict[str, tuple[str, int, bool, str, str]] = {
     "spacecraft": (r"spacecraft|space probe|\bprobes?\b|voyager|satellites?|orbiter|space telescope", 3, False, r"\bspace|nasa|planet|satellite", ""),
     "train": (r"\btrains?\b|railways?|railroad|locomotives?|\bstation\b", 3, True, r"railway|railroad|locomotive|\btrains?\b", ""),
     "airplane": (r"air(craft|liners?|planes?)|\bplanes?\b|\bpilots?\b|\bflights?\b|\bflew\b|cockpit", 3, True, r"air(craft|liner|plane)|\bflight\b|\bpilot", r"spacecraft"),
-    "laboratory": (r"laborator|scientists?|bacteria|\bdna\b|\bsamples?\b|microb|virus|chemi(st|cal)|\btest(s|ed)\b|experiment|researchers?", 3, False, "", ""),
+    "laboratory": (r"laborator|\blabs?\b|scientists?|bacteria|\bdna\b|\bsamples?\b|microb|virus|chemi(st|cal)|\btest(s|ed)\b|experiment|researchers?", 3, False, "", ""),
     "jungle_temple": (r"jungle|rain ?forest|\bmayan?\b|aztec|temples?|pyramid|angkor|\btowers\b|\bmoat\b|\broots\b", 3, True, r"\bmayan?\b|aztec|temples?\b|pyramid", r"egypt"),
     "clay_army": (r"soldiers?|\barmy\b|\bclay\b|\bfaces?\b|chariots?|horses?|\bpaint(ed)?\b|weapons?|guard", 3, True, r"terra-?cotta|clay soldiers?", ""),
     "gears": (r"\bgears?\b|\bwheels?\b|clockwork|\bclocks?\b|\bmachines?\b|mechanism|\bteeth\b", 3, False, r"\bgears?\b|clockwork|mechanism|\bclocks?\b.{0,3000}\bwheels?\b|\bwheels?\b.{0,3000}\bclocks?\b", r"\bcars?\b|railway|locomotive"),
@@ -87,6 +87,7 @@ def fitting(section: str, film: str, asked: tuple[str, ...] = ()) -> list[tuple[
         if not wish and not here and all_ < 3: continue
         points = 2.0 * min(here, 3) + .25 * min(all_, 8) + (3.5 if wish else 0) - (2.5 if name in FILLER and not wish else 0) + (2.0 if here and name not in COMMON | FILLER else 0)
         if points > 0: out.append((round(points, 2), name))
+    if not re.search(PLACES["laboratory"][0] + r"|\bscien|\binvent|\bengineer|chemi|physic|electr", section, re.I): out = rest if len(rest := [x for x in out if x[1] != "laboratory"]) > 1 else out      # only while science is spoken of (owner's wish, 29 December), unless nothing else fits
     return sorted(out, key=lambda x: (-x[0], x[1]))
 
 

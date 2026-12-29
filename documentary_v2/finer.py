@@ -239,7 +239,7 @@ def apply(s: Any) -> None:
         if m.use_nodes: surface(m, k["wet"], clock)
     if clock: s.on(lambda t, u: [setattr(w, "default_value", t * 5.0) for w in clock])
     if k["rain"]: rain(s, k["rain"], rng)
-    s.scene.view_settings.exposure += .30 if k["rain"] else .75 if k["trees"] and s.p.get("sky") == "night" else .10
+    s.scene.view_settings.exposure += .30 if k["rain"] else .75 if k["trees"] and s.p.get("sky") == "night" else 0 if s.p.get("sky") in ("day", "gold") else .10
     if k["fog"]: air(s, k["fog"] / (4 if s.shot["scene"] in WIDE else 1)); s.scene.cycles.volume_bounces = 0
 
 
@@ -249,4 +249,5 @@ def finish(im: Any) -> Any:
     from PIL import Image, ImageFilter
     w, h = im.size; a = np.asarray(im.convert("RGB"), dtype=np.float32) / 255; lum = a @ np.array([.2126, .7152, .0722], dtype=np.float32); hot = a * np.clip((lum - .62) / .30, 0, 1)[..., None]; small = Image.fromarray((np.clip(hot, 0, 1) * 255).astype("uint8")).resize((w // 4, h // 4), Image.BOX); glow = np.zeros_like(a)
     for r, k in ((h / 260, .55), (h / 90, .42), (h / 30, .34)): glow += k * np.asarray(small.filter(ImageFilter.GaussianBlur(r)).resize((w, h), Image.BILINEAR), dtype=np.float32) / 255
+    glow *= max(0.0, 1 - 4.5 * float(np.clip((lum - .62) / .30, 0, 1).mean()))      # lamps glow; a bright sky or a sea of clouds stays clear
     return Image.fromarray(((1 - (1 - a) * (1 - np.clip(glow, 0, 1))) * 255 + .5).astype("uint8"))
