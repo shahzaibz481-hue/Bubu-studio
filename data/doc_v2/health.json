@@ -1,9 +1,7 @@
 {
-  "checked_at": "2026-12-29T02:54:58.974073+00:00",
+  "checked_at": "2026-12-29T04:03:33.096694+00:00",
   "scripts_ready": 14,
   "topics_left": 1390,
-  "restarted": [
-    "doc-v2-daily-pipeline.yml"
-  ],
+  "restarted": [],
   "needs_owner": []
 }
