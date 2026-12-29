@@ -213,6 +213,9 @@
     "doc2-20261227-hidden-world-e326a727-part-02|tiktok": {
       "6": {
         "views": 3
+      },
+      "24": {
+        "views": 5
       }
     },
     "doc2-20261225-business-bil-65565d7f|facebook": {
@@ -244,6 +247,11 @@
     "doc2-20261226-hidden-world-f2467d59|facebook": {
       "24": {
         "views": 5,
+        "likes": 0,
+        "comments": 2
+      },
+      "48": {
+        "views": 9,
         "likes": 0,
         "comments": 2
       }
@@ -318,8 +326,13 @@
         "views": 4
       }
     },
-    "doc2-20261227-hidden-world-e326a727-short-02|tiktok": {},
-    "doc2-20261228-history-civi-11dd5f5d|facebook": {}
+    "doc2-20261227-hidden-world-e326a727-short-02|tiktok": {
+      "6": {
+        "views": 0
+      }
+    },
+    "doc2-20261228-history-civi-11dd5f5d|facebook": {},
+    "doc2-20261228-history-civi-11dd5f5d|youtube": {}
   },
   "days": {
     "2026-12-28": {
@@ -362,7 +375,7 @@
     },
     "2026-12-29": {
       "youtube": {
-        "videos": 9,
+        "videos": 10,
         "views": 140,
         "likes": 3,
         "comments": 0,
@@ -372,7 +385,7 @@
       },
       "tiktok": {
         "videos": 24,
-        "views": 1221,
+        "views": 1226,
         "likes": 18,
         "comments": 0,
         "shares": 4,
