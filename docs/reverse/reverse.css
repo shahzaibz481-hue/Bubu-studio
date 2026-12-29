@@ -33,3 +33,7 @@ dialog#ask{border:0;border-radius:20px;color:var(--ink);padding:24px;width:min(9
 @media (max-width:999px){.rv{padding:0 16px calc(var(--nav,64px) + 40px)}.menu{display:none}#appnav{grid-template-columns:repeat(4,1fr)!important}.two,.sc{grid-template-columns:minmax(0,1fr)}.rv>header{margin-bottom:8px}}
 @media (max-width:520px){.wd{display:none}.rv h1{font-size:1.1rem}.hb{gap:6px}.hb .btn{padding:8px 12px;font-size:.9rem}.box{padding:16px}h2,.name{font-size:1.4rem!important}.linkrow{grid-template-columns:1fr}.line{height:58px}.info{grid-template-columns:92px minmax(0,1fr)}}
 summary::-webkit-details-marker{display:none}summary:after{content:"";width:8px;height:8px;margin:-4px 0 0 10px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}details[open]>summary:after{transform:rotate(225deg);margin-top:4px}
+.how{margin:0;padding-left:1.4em;display:grid;gap:6px}
+.big .ck{margin:0}
+details.box>summary{cursor:pointer;font-weight:650}
+.ones{margin-top:14px}
