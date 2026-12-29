@@ -444,13 +444,27 @@ def by_age(old: dict[str, Any], video: str, views: int, now: datetime) -> dict[s
     return seen
 
 
+def tiktok_list() -> list[str]:
+    """The numbers of the newest videos on our public page, from the small page TikTok offers for showing a profile elsewhere."""
+    with urllib.request.urlopen(urllib.request.Request(TIKTOK.replace("tiktok.com/@", "tiktok.com/embed/@"), headers={"User-Agent": "BubuStudio-stats/1.0"}), timeout=30) as r: return list(dict.fromkeys(re.findall(r'"id":"(\d{19})"', r.read().decode("utf-8", "replace"))))
+
+
+def tiktok_links(rows: list[dict[str, Any]], ids: list[str], now: datetime) -> dict[str, str]:
+    """The address of each TikTok post that went out by itself. A video's number begins with the second it was made; it belongs to the one post whose time came within the quarter of an hour before."""
+    known = {r["url"].rstrip("/").rsplit("/", 1)[-1] for r in rows if r.get("url")}; made = {v: datetime.fromtimestamp(int(v) >> 32, timezone.utc) for v in ids if v not in known}; out: dict[str, str] = {}
+    for r in rows:
+        if r["platform"] != "tiktok" or r["status"] != "scheduled" or r.get("url") or (due := datetime.fromisoformat(r["publish_at"])) > now: continue
+        if len(near := [v for v, t in made.items() if -60 <= (t - due).total_seconds() < 900]) == 1: out[r["key"]] = f"{TIKTOK}/video/{near[0]}"
+    return out if len(set(out.values())) == len(out) else {}
+
+
 def tiktok_counts(rows: list[dict[str, Any]], old: dict[str, Any], now: datetime, page: Callable[[str], dict[str, Any]] = tiktok_page, rest: float = 3) -> dict[str, Any]:
     """Views, likes and followers of our own TikTok posts. A post that cannot be read keeps its last known numbers; nothing is ever guessed."""
     out = {"checked_at": old.get("checked_at", ""), "followers": old.get("followers"), "videos": dict(old.get("videos") or {}), "days": dict(old.get("days") or {})}; read = 0
     for url in [TIKTOK, *[r["url"] for r in rows if r["platform"] == "tiktok" and "/video/" in r["url"] and r["status"] != "withdrawn"][-40:]]:
         try: st = page(url)
         except (OSError, ValueError) as exc: print(f"[publish] TikTok page not read: {type(exc).__name__}"); st = {}
-        if "/video/" not in url and "followerCount" in st: out["followers"] = int(st["followerCount"])
+        if "/video/" not in url and "followerCount" in st: out["followers"] = int(st["followerCount"]) or out["followers"]          # TikTok now and then answers 0 for everything: that is no number
         elif "playCount" in st: read += 1; v = url.rstrip("/").rsplit("/", 1)[1]; out["videos"][v] = {**({"region": st["region"]} if st.get("region") else {}), "by_age": by_age(out["videos"].get(v) or {}, v, int(st["playCount"]), now), "views": int(st["playCount"]), "likes": int(st.get("diggCount", 0)), "comments": int(st.get("commentCount", 0)), "shares": int(st.get("shareCount", 0))}
         time.sleep(rest)
     if not read: return old
@@ -559,6 +573,11 @@ def cmd_run(owner: str) -> int:
     now = datetime.now(timezone.utc)
     try: facebook_live(rows, now, lambda k: with_state(lambda: mark(DATA, k, status="published", error=""), f"doc-v2: public on Facebook {k}"))
     except Exception as exc: print(f"::warning::Facebook state not checked: {type(exc).__name__}")
+    try:
+        if any(r["platform"] == "tiktok" and r["status"] == "scheduled" and not r.get("url") and datetime.fromisoformat(r["publish_at"]) < now for r in load(DATA / LOG, [])):
+            found = tiktok_links(load(DATA / LOG, []), seen_ids := tiktok_list(), now); print(f"[publish] TikTok's own list: {len(seen_ids)} videos, {len(found)} new links")
+            if found: with_state(lambda: [mark(DATA, k, status="published", url=u, error="") for k, u in found.items()], "doc-v2: links of the TikTok posts"); rows = load(DATA / LOG, [])
+    except (OSError, ValueError) as exc: print(f"[publish] TikTok's own list not read: {type(exc).__name__} {getattr(exc, 'code', '')}")
     films = {i["production_id"]: i for i in load(DATA / "review_queue.json", [])}; counts = tiktok_counts(rows, load(DATA / "tiktok_stats.json", {}), now)
     if counts: with_state(lambda: atomic_write_json(DATA / "tiktok_stats.json", counts), "doc-v2: TikTok views")
     if seen := views(rows, films) + tiktok_views(rows, films, counts): with_state(lambda: atomic_write_json(DATA / "performance.json", seo_learning.remember([dict(x) for x in seen], load(DATA / "performance.json", []), now)), "doc-v2: views of posted documentaries")

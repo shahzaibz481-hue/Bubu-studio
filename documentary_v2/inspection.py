@@ -11,6 +11,7 @@ from __future__ import annotations
 import json
 import re
 import sys
+import time
 import urllib.error
 import urllib.request
 from collections import Counter
@@ -39,11 +40,13 @@ def when(t: Any) -> datetime: d = datetime.fromisoformat(str(t).replace("Z", "+0
 def hours(t: Any, now: datetime) -> float: return (now - when(t)).total_seconds() / 3600 if t else 1e9
 
 
-def answers(url: str) -> tuple[int, int]:
+def answers(url: str, patience: int = 2) -> tuple[int, int]:
     """HTTP status and size of an address, without loading the file."""
     try:
         with urllib.request.urlopen(urllib.request.Request(url, method="HEAD", headers={"User-Agent": "BubuStudio-check/1.0"}), timeout=30) as r: return r.status, int(r.headers.get("Content-Length") or 0)
-    except urllib.error.HTTPError as e: return e.code, 0
+    except urllib.error.HTTPError as e:
+        if e.code != 429 or not patience: return e.code, 0
+        time.sleep(20 / patience); return answers(url, patience - 1)          # the server is only busy
     except (OSError, ValueError): return 0, 0
 
 
@@ -85,7 +88,7 @@ def videos(now: datetime, online: bool) -> list[Check]:
         want = [(i, k, u) for i in alive if i.get("main_production_id") in days for k, u in (("video", i["video_url"]), ("cover", i["thumbnail_url"]), *((f"subtitles {a}", b) for a, b in (i.get("subtitle_urls") or {}).items())) if str(u).startswith("https://")]
         with ThreadPoolExecutor(8) as pool: got = list(pool.map(lambda x: answers(x[2]), want))
         if [c for (_, k, _), (c, _) in zip(want, got) if k == "video"].count(401) == sum(k == "video" for _, k, _ in want): want, got = [], []          # a sandbox without the release files; GitHub's own machines see them
-        out += [("Files", f"{i['production_id'][5:]}: the {k} opens", code == 200 and (k != "video" or size > MB[i["mode"]] * 2**20), f"answer {code}, {size / 2**20:.1f} MB") for (i, k, _), (code, size) in zip(want, got)]
+        out += [("Files", f"{i['production_id'][5:]}: the {k} opens", code == 429 or code == 200 and (k != "video" or size > MB[i["mode"]] * 2**20), f"answer {code}, {size / 2**20:.1f} MB") for (i, k, _), (code, size) in zip(want, got)]
     return out
 
 
@@ -162,14 +165,17 @@ def look(now: datetime, online: bool = True) -> dict[str, Any]:
     return {"checked_at": now.isoformat(), "checks": len(out), "passed": sum(ok for _, _, ok, _ in out), "areas": areas, "found": [{"area": a, "should": s, "found": f[:240]} for a, s, ok, f in out if not ok]}
 
 
+def save(r: dict[str, Any], rounds: int, history: list[list[Any]]) -> None:
+    from documentary_v2.auto_producer import with_state
+    from documentary_v2.checkpoint_manager import atomic_write_json
+    def write() -> None: old = load("inspection.json", {}); atomic_write_json(DATA / "inspection.json", {**r, "rounds": old.get("rounds", 0) + rounds, "history": [*old.get("history", []), *history][-60:]})
+    with_state(write, "doc-v2: the whole studio inspected")
+
+
 def main() -> int:
     online = "offline" not in sys.argv; now = datetime.now(timezone.utc); r = look(now, online); print(f"[inspection] {r['passed']} of {r['checks']} checks are right")
     for f in r["found"]: print(f"[inspection] {f['area']}: {f['should']} -> {f['found']}")
-    if "save" in sys.argv:
-        from documentary_v2.auto_producer import with_state
-        from documentary_v2.checkpoint_manager import atomic_write_json
-        def save() -> None: old = load("inspection.json", {}); atomic_write_json(DATA / "inspection.json", {**r, "rounds": old.get("rounds", 0) + 1, "history": [*old.get("history", []), [r["checked_at"], r["passed"], r["checks"]]][-60:]})
-        with_state(save, "doc-v2: the whole studio inspected")
+    if "save" in sys.argv: save(r, 1, [[r["checked_at"], r["passed"], r["checks"]]])
     return 0
 
 

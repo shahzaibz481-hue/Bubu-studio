@@ -1,5 +1,6 @@
 """The inspection of the whole studio."""
 import unittest
+import unittest.mock
 from datetime import datetime, timezone
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -14,6 +15,15 @@ class Inspection(unittest.TestCase):
     def test_every_part_of_the_studio_can_be_checked(self):
         r = I.look(datetime.now(timezone.utc), online=False); self.assertNotIn("Inspection", r["areas"], r["found"]); self.assertGreaterEqual(r["checks"], 150); self.assertEqual(r["checks"] - r["passed"], len(r["found"]))
         self.assertLessEqual({"Scripts", "Topics", "Films", "Search", "Posting", "Numbers", "Growth", "Market", "Records", "Safety", "Accounts"}, set(r["areas"]))
+
+    def test_the_night_rehearses_a_film_and_adds_to_the_inspection(self):
+        from documentary_v2 import night, packs
+        found = night.plan(packs.load_all(I.DATA / "packs")[0], 2.9); self.assertTrue(all(c[2] for c in found), found)
+        r = night.join({"checks": 2, "passed": 2, "areas": {"Files": [2, 2]}, "found": []}, [*found[:1], ("Video", "x: never black", False, "[1.0]")]); self.assertEqual((r["checks"], r["passed"], r["areas"]["Video"], r["found"][0]["found"]), (4, 3, [0, 1], "[1.0]"))
+
+    def test_a_busy_server_is_asked_again(self):
+        busy = I.urllib.error.HTTPError("u", 429, "busy", {}, None); good = unittest.mock.MagicMock(); good.__enter__.return_value.status = 200; good.__enter__.return_value.headers = {"Content-Length": "9"}
+        with unittest.mock.patch.object(I.time, "sleep"), unittest.mock.patch.object(I.urllib.request, "urlopen", side_effect=[busy, good]): self.assertEqual(I.answers("https://x"), (200, 9))
 
     def test_a_key_in_a_public_file_is_found(self):
         self.assertTrue(I.KEYS.search("Object with ID 'EAA" + "x9" * 60 + "' does not exist")); self.assertFalse(I.KEYS.search("The EAA is a union of states. ghp_short"))

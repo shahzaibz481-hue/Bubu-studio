@@ -173,6 +173,17 @@ class Posting(unittest.TestCase):
         self.assertEqual(P.tiktok_counts(rows, old, NOW, lambda u: {}, 0), old); seen = P.tiktok_views(rows, {"doc-a": {"category_slug": "s"}}, c); self.assertEqual([x["views"] for x in seen], [34, 7])
         kept = P.seo_learning.remember([{"production_id": "a", "platform": "youtube", "published_at": NOW.isoformat(), "views": 1}], seen, NOW); self.assertEqual([x["platform"] for x in kept], ["tiktok", "tiktok", "youtube"])
 
+    def test_zero_followers_from_tiktok_are_no_number(self):
+        rows = [{"platform": "tiktok", "url": "https://www.tiktok.com/@bubutoonss/video/111", "status": "published"}]
+        self.assertEqual(P.tiktok_counts(rows, {"followers": 168}, NOW, lambda u: {"playCount": 3} if "/video/" in u else {"followerCount": 0}, 0)["followers"], 168)
+
+    def test_a_tiktok_post_finds_its_own_link(self):
+        vid = lambda t: str((int(t.timestamp()) << 32) + 7); base = NOW - timedelta(hours=5); row = lambda k, t, **x: {"key": k, "platform": "tiktok", "status": "scheduled", "url": "", "publish_at": t.isoformat(), **x}
+        rows = [row("a", base), row("b", base + timedelta(hours=1)), row("c", NOW + timedelta(hours=1)), row("d", base - timedelta(hours=3), url=f"{P.TIKTOK}/video/{vid(base - timedelta(hours=3))}")]
+        ids = [vid(base + timedelta(seconds=110)), vid(base + timedelta(hours=1, minutes=8)), vid(base - timedelta(hours=3)), vid(base + timedelta(hours=3))]
+        self.assertEqual(P.tiktok_links(rows, ids, NOW), {"a": f"{P.TIKTOK}/video/{ids[0]}", "b": f"{P.TIKTOK}/video/{ids[1]}"})
+        self.assertEqual(P.tiktok_links(rows[:1], [ids[0], vid(base + timedelta(seconds=300))], NOW), {})          # two could be it: nothing is guessed
+
     def test_tiktok_views_are_kept_at_the_same_age(self):
         v = str(int((NOW - timedelta(hours=7)).timestamp()) << 32); one = P.by_age({}, v, 3, NOW); self.assertEqual(one, {"6": 3}); self.assertEqual(P.by_age({"by_age": one}, v, 90, NOW + timedelta(hours=18)), {"6": 3, "24": 90})
 

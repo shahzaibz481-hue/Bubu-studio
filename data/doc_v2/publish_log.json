@@ -4575,11 +4575,11 @@
     "platform": "tiktok",
     "mode": "clip",
     "route": "vidiq",
-    "status": "scheduled",
+    "status": "published",
     "publish_at": "2026-12-29T17:30:00+05:00",
     "slot_reason": "every slot",
     "tries": 0,
-    "url": "",
+    "url": "https://www.tiktok.com/@bubutoonss/video/7724702747575995669",
     "error": "",
     "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261228-history-civi-11dd5f5d/part-01.mp4",
     "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261228-history-civi-11dd5f5d/part-01.jpg",
@@ -4590,7 +4590,7 @@
     "approved_at": "2026-12-29T04:05:33.961593+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-29T04:06:51.059472+00:00",
-    "updated_at": "2026-12-29T09:30:47.177329+00:00",
+    "updated_at": "2026-12-29T20:21:46.126703+00:00",
     "history": [
       {
         "at": "2026-12-29T06:33:53.792899+00:00",
@@ -4602,6 +4602,12 @@
         "at": "2026-12-29T09:30:47.177338+00:00",
         "status": "scheduled",
         "url": "",
+        "error": ""
+      },
+      {
+        "at": "2026-12-29T20:21:46.126733+00:00",
+        "status": "published",
+        "url": "https://www.tiktok.com/@bubutoonss/video/7724702747575995669",
         "error": ""
       }
     ],
@@ -4657,11 +4663,11 @@
     "platform": "tiktok",
     "mode": "clip",
     "route": "vidiq",
-    "status": "scheduled",
+    "status": "published",
     "publish_at": "2026-12-29T18:45:00+05:00",
     "slot_reason": "every slot",
     "tries": 0,
-    "url": "",
+    "url": "https://www.tiktok.com/@bubutoonss/video/7724721548505959688",
     "error": "",
     "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261228-history-civi-11dd5f5d/part-02.mp4",
     "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261228-history-civi-11dd5f5d/part-02.jpg",
@@ -4672,7 +4678,7 @@
     "approved_at": "2026-12-29T04:05:33.991956+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-29T04:06:51.059826+00:00",
-    "updated_at": "2026-12-29T09:30:47.180774+00:00",
+    "updated_at": "2026-12-29T20:21:46.134059+00:00",
     "history": [
       {
         "at": "2026-12-29T06:33:53.800080+00:00",
@@ -4685,6 +4691,12 @@
         "status": "scheduled",
         "url": "",
         "error": ""
+      },
+      {
+        "at": "2026-12-29T20:21:46.134076+00:00",
+        "status": "published",
+        "url": "https://www.tiktok.com/@bubutoonss/video/7724721548505959688",
+        "error": ""
       }
     ],
     "post_id": "08c73f1a-bff2-40e7-92a5-1ddd0a483e37"
@@ -4695,11 +4707,11 @@
     "platform": "instagram",
     "mode": "clip",
     "route": "vidiq",
-    "status": "scheduled",
+    "status": "published",
     "publish_at": "2026-12-29T18:00:00+05:00",
     "slot_reason": "every slot",
     "tries": 0,
-    "url": "",
+    "url": "https://www.instagram.com/reel/DhiJLlKifKT/",
     "error": "",
     "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261228-history-civi-11dd5f5d/part-02.mp4",
     "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261228-history-civi-11dd5f5d/part-02.jpg",
@@ -4710,7 +4722,7 @@
     "approved_at": "2026-12-29T04:05:33.991956+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-29T04:06:51.059992+00:00",
-    "updated_at": "2026-12-29T06:33:53.891269+00:00",
+    "updated_at": "2026-12-29T20:21:46.181366+00:00",
     "history": [
       {
         "at": "2026-12-29T06:33:53.803767+00:00",
@@ -4723,6 +4735,12 @@
         "status": "scheduled",
         "url": "",
         "error": ""
+      },
+      {
+        "at": "2026-12-29T20:21:46.181381+00:00",
+        "status": "published",
+        "url": "https://www.instagram.com/reel/DhiJLlKifKT/",
+        "error": ""
       }
     ],
     "post_id": "dc96464f-c3cd-42fa-b807-5f6446941834"
@@ -4733,11 +4751,11 @@
     "platform": "tiktok",
     "mode": "clip",
     "route": "vidiq",
-    "status": "scheduled",
+    "status": "published",
     "publish_at": "2026-12-29T20:00:00+05:00",
     "slot_reason": "every slot",
     "tries": 0,
-    "url": "",
+    "url": "https://www.tiktok.com/@bubutoonss/video/7724743141097475334",
     "error": "",
     "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261228-history-civi-11dd5f5d/part-03.mp4",
     "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261228-history-civi-11dd5f5d/part-03.jpg",
@@ -4748,7 +4766,7 @@
     "approved_at": "2026-12-29T04:05:34.007441+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-29T04:06:51.060119+00:00",
-    "updated_at": "2026-12-29T09:30:47.184292+00:00",
+    "updated_at": "2026-12-29T20:21:46.143311+00:00",
     "history": [
       {
         "at": "2026-12-29T06:33:53.807432+00:00",
@@ -4761,6 +4779,12 @@
         "status": "scheduled",
         "url": "",
         "error": ""
+      },
+      {
+        "at": "2026-12-29T20:21:46.143325+00:00",
+        "status": "published",
+        "url": "https://www.tiktok.com/@bubutoonss/video/7724743141097475334",
+        "error": ""
       }
     ],
     "post_id": "7f6b0dd6-0204-493c-b4e9-55754a27e0ab"
@@ -4771,11 +4795,11 @@
     "platform": "instagram",
     "mode": "clip",
     "route": "vidiq",
-    "status": "scheduled",
+    "status": "published",
     "publish_at": "2026-12-29T20:00:00+05:00",
     "slot_reason": "every slot",
     "tries": 0,
-    "url": "",
+    "url": "https://www.instagram.com/reel/DhiXLaFSJqX/",
     "error": "",
     "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261228-history-civi-11dd5f5d/part-03.mp4",
     "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261228-history-civi-11dd5f5d/part-03.jpg",
@@ -4786,7 +4810,7 @@
     "approved_at": "2026-12-29T04:05:34.007441+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-29T04:06:51.060262+00:00",
-    "updated_at": "2026-12-29T06:33:53.894818+00:00",
+    "updated_at": "2026-12-29T20:21:46.189486+00:00",
     "history": [
       {
         "at": "2026-12-29T06:33:53.811067+00:00",
@@ -4799,6 +4823,12 @@
         "status": "scheduled",
         "url": "",
         "error": ""
+      },
+      {
+        "at": "2026-12-29T20:21:46.189501+00:00",
+        "status": "published",
+        "url": "https://www.instagram.com/reel/DhiXLaFSJqX/",
+        "error": ""
       }
     ],
     "post_id": "ac262733-299f-47e9-ab52-495d1b56e4eb"
@@ -4809,11 +4839,11 @@
     "platform": "tiktok",
     "mode": "clip",
     "route": "vidiq",
-    "status": "scheduled",
+    "status": "published",
     "publish_at": "2026-12-29T21:15:00+05:00",
     "slot_reason": "every slot",
     "tries": 0,
-    "url": "",
+    "url": "https://www.tiktok.com/@bubutoonss/video/7724760213294763285",
     "error": "",
     "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261228-history-civi-11dd5f5d/part-04.mp4",
     "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261228-history-civi-11dd5f5d/part-04.jpg",
@@ -4824,7 +4854,7 @@
     "approved_at": "2026-12-29T04:05:34.023797+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-29T04:06:51.060362+00:00",
-    "updated_at": "2026-12-29T09:30:47.187588+00:00",
+    "updated_at": "2026-12-29T20:21:46.155441+00:00",
     "history": [
       {
         "at": "2026-12-29T06:33:53.814710+00:00",
@@ -4837,6 +4867,12 @@
         "status": "scheduled",
         "url": "",
         "error": ""
+      },
+      {
+        "at": "2026-12-29T20:21:46.155460+00:00",
+        "status": "published",
+        "url": "https://www.tiktok.com/@bubutoonss/video/7724760213294763285",
+        "error": ""
       }
     ],
     "post_id": "95705de2-8312-440a-921f-0dcbb918f78c"
@@ -4847,11 +4883,11 @@
     "platform": "instagram",
     "mode": "clip",
     "route": "vidiq",
-    "status": "scheduled",
+    "status": "published",
     "publish_at": "2026-12-29T22:00:00+05:00",
     "slot_reason": "every slot",
     "tries": 0,
-    "url": "",
+    "url": "https://www.instagram.com/reel/DhilRxmhEWq/",
     "error": "",
     "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261228-history-civi-11dd5f5d/part-04.mp4",
     "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261228-history-civi-11dd5f5d/part-04.jpg",
@@ -4862,7 +4898,7 @@
     "approved_at": "2026-12-29T04:05:34.023797+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-29T04:06:51.060496+00:00",
-    "updated_at": "2026-12-29T06:33:53.898509+00:00",
+    "updated_at": "2026-12-29T20:21:46.200948+00:00",
     "history": [
       {
         "at": "2026-12-29T06:33:53.818303+00:00",
@@ -4875,6 +4911,12 @@
         "status": "scheduled",
         "url": "",
         "error": ""
+      },
+      {
+        "at": "2026-12-29T20:21:46.200963+00:00",
+        "status": "published",
+        "url": "https://www.instagram.com/reel/DhilRxmhEWq/",
+        "error": ""
       }
     ],
     "post_id": "919cec3f-e77f-40f2-a43d-53860d7d6945"
@@ -4885,11 +4927,11 @@
     "platform": "tiktok",
     "mode": "clip",
     "route": "vidiq",
-    "status": "scheduled",
+    "status": "published",
     "publish_at": "2026-12-29T22:30:00+05:00",
     "slot_reason": "every slot",
     "tries": 0,
-    "url": "",
+    "url": "https://www.tiktok.com/@bubutoonss/video/7724780334549585159",
     "error": "",
     "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261228-history-civi-11dd5f5d/part-05.mp4",
     "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261228-history-civi-11dd5f5d/part-05.jpg",
@@ -4900,7 +4942,7 @@
     "approved_at": "2026-12-29T04:05:34.037429+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-29T04:06:51.060814+00:00",
-    "updated_at": "2026-12-29T09:30:47.190931+00:00",
+    "updated_at": "2026-12-29T20:21:46.165459+00:00",
     "history": [
       {
         "at": "2026-12-29T06:33:53.821784+00:00",
@@ -4913,6 +4955,12 @@
         "status": "scheduled",
         "url": "",
         "error": ""
+      },
+      {
+        "at": "2026-12-29T20:21:46.165475+00:00",
+        "status": "published",
+        "url": "https://www.tiktok.com/@bubutoonss/video/7724780334549585159",
+        "error": ""
       }
     ],
     "post_id": "66a4ad8d-d5e2-4d70-8b40-11f631b47ed0"
@@ -4923,11 +4971,11 @@
     "platform": "instagram",
     "mode": "clip",
     "route": "vidiq",
-    "status": "scheduled",
+    "status": "published",
     "publish_at": "2026-12-29T23:45:00+05:00",
     "slot_reason": "every slot",
     "tries": 0,
-    "url": "",
+    "url": "https://www.instagram.com/reel/DhiwFsCsxf0/",
     "error": "",
     "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261228-history-civi-11dd5f5d/part-05.mp4",
     "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261228-history-civi-11dd5f5d/part-05.jpg",
@@ -4938,7 +4986,7 @@
     "approved_at": "2026-12-29T04:05:34.037429+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-29T04:06:51.060913+00:00",
-    "updated_at": "2026-12-29T06:33:53.902202+00:00",
+    "updated_at": "2026-12-29T20:21:46.207542+00:00",
     "history": [
       {
         "at": "2026-12-29T06:33:53.825410+00:00",
@@ -4951,6 +4999,12 @@
         "status": "scheduled",
         "url": "",
         "error": ""
+      },
+      {
+        "at": "2026-12-29T20:21:46.207556+00:00",
+        "status": "published",
+        "url": "https://www.instagram.com/reel/DhiwFsCsxf0/",
+        "error": ""
       }
     ],
     "post_id": "94e49ccb-02b5-4392-bf3e-b198d724def6"
@@ -4961,11 +5015,11 @@
     "platform": "tiktok",
     "mode": "clip",
     "route": "vidiq",
-    "status": "scheduled",
+    "status": "published",
     "publish_at": "2026-12-29T23:45:00+05:00",
     "slot_reason": "every slot",
     "tries": 0,
-    "url": "",
+    "url": "https://www.tiktok.com/@bubutoonss/video/7724798920290782472",
     "error": "",
     "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261228-history-civi-11dd5f5d/part-06.mp4",
     "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261228-history-civi-11dd5f5d/part-06.jpg",
@@ -4976,7 +5030,7 @@
     "approved_at": "2026-12-29T04:05:34.053325+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-29T04:06:51.061211+00:00",
-    "updated_at": "2026-12-29T09:30:47.194416+00:00",
+    "updated_at": "2026-12-29T20:21:46.174080+00:00",
     "history": [
       {
         "at": "2026-12-29T06:33:53.829115+00:00",
@@ -4988,6 +5042,12 @@
         "at": "2026-12-29T09:30:47.194424+00:00",
         "status": "scheduled",
         "url": "",
+        "error": ""
+      },
+      {
+        "at": "2026-12-29T20:21:46.174125+00:00",
+        "status": "published",
+        "url": "https://www.tiktok.com/@bubutoonss/video/7724798920290782472",
         "error": ""
       }
     ],

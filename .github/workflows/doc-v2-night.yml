@@ -1,0 +1,25 @@
+name: Documentary Studio V2 — Inspections through the night
+# One machine goes over the whole studio again and again. No AI, no secret; it posts and changes nothing but its own report.
+on:
+  workflow_dispatch:
+    inputs:
+      rounds: { description: How many rounds, default: "50" }
+      minutes: { description: Minutes from one round to the next, default: "6.4" }
+permissions:
+  contents: write
+concurrency: { group: doc-v2-night, cancel-in-progress: false }
+jobs:
+  rounds:
+    if: github.ref == 'refs/heads/documentary-studio-v2'
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env: { GH_TOKEN: "${{ github.token }}", PYTHONUNBUFFERED: "1", ROUNDS: "${{ inputs.rounds }}", MINUTES: "${{ inputs.minutes }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: documentary-studio-v2 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: |
+          sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends ffmpeg
+          pip install -q numpy==1.26.4 pillow shapely
+      - run: python -m documentary_v2.night "$ROUNDS" "$MINUTES"
