@@ -494,6 +494,18 @@
       "fact_check": {
         "status": "done",
         "at": "2026-12-29T02:56:00.572428+00:00"
+      },
+      "storyboard": {
+        "status": "done",
+        "at": "2026-12-29T03:10:05.461380+00:00"
+      },
+      "voice": {
+        "status": "done",
+        "at": "2026-12-29T03:10:05.462380+00:00"
+      },
+      "render": {
+        "status": "running",
+        "at": "2026-12-29T03:10:05.463064+00:00"
       }
     },
     "log": [],
@@ -501,6 +513,7 @@
     "pack_id": "franklin-two-ships-that-vanished",
     "category_slug": "mystery-unsolved",
     "long": true,
-    "updated_at": "2026-12-29T02:56:00.572423+00:00"
+    "updated_at": "2026-12-29T03:10:05.463057+00:00",
+    "slices": 133
   }
 ]
