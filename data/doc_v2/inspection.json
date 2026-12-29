@@ -1,7 +1,7 @@
 {
-  "checked_at": "2026-12-29T20:22:39.823223+00:00",
-  "checks": 649,
-  "passed": 640,
+  "checked_at": "2026-12-29T20:32:58.537209+00:00",
+  "checks": 650,
+  "passed": 641,
   "areas": {
     "Scripts": [
       159,
@@ -48,8 +48,8 @@
       4
     ],
     "Records": [
-      38,
-      38
+      39,
+      39
     ],
     "Safety": [
       19,
@@ -88,7 +88,7 @@
     {
       "area": "Engagement",
       "should": "youtube: one reaction or more in fifty views",
-      "found": "3 on 165 views"
+      "found": "3 on 175 views"
     },
     {
       "area": "Growth",
@@ -98,12 +98,12 @@
     {
       "area": "Engagement",
       "should": "tiktok: one reaction or more in fifty views",
-      "found": "23 on 1309 views"
+      "found": "24 on 1327 views"
     },
     {
       "area": "Numbers",
       "should": "instagram: views of every posted film are known",
-      "found": "0 of 27"
+      "found": "0 of 31"
     },
     {
       "area": "Growth",
@@ -111,7 +111,7 @@
       "found": "not given"
     }
   ],
-  "rounds": 17,
+  "rounds": 18,
   "history": [
     [
       "2026-12-28T19:11:03.972732+00:00",
@@ -197,6 +197,11 @@
       "2026-12-29T20:22:39.823223+00:00",
       640,
       649
+    ],
+    [
+      "2026-12-29T20:32:58.537209+00:00",
+      641,
+      650
     ]
   ]
 }
