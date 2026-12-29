@@ -480,7 +480,7 @@
   {
     "production_id": "doc2-20261229-mystery-unso-892932bb",
     "started_at": "2026-12-29T02:56:00.570312+00:00",
-    "status": "running",
+    "status": "cancelled",
     "attempts": 1,
     "stages": {
       "research": {
@@ -508,7 +508,11 @@
         "at": "2026-12-29T03:10:05.463064+00:00"
       }
     },
-    "log": [],
+    "log": [
+      {
+        "note": "Owner, 29 December: Sunday belongs to the topic with the most views of the week; it begins on Saturday"
+      }
+    ],
     "title": "129 Men Vanished: The Ships the Inuit Never Lost",
     "pack_id": "franklin-two-ships-that-vanished",
     "category_slug": "mystery-unsolved",

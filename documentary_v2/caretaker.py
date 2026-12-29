@@ -44,7 +44,7 @@ def look(data: Path, now: datetime, busy: dict[str, int]) -> dict[str, Any]:
     if not busy.get(PIPELINE) and not P.style_gate(data):
         if any((r["status"] == "running" or P.second_try(r, now)) and not r.get("long") for r in rows): start.append((PIPELINE, {"resume": "true"}))                           # its machine died; saved slices are used again
         elif on and 14 <= now.hour < 24 and not P.started_today(data, now): start.append((PIPELINE, {"scheduled": "true"}))      # GitHub skipped the 6 PM clock
-    if on and not start and not busy.get(PIPELINE) and 2 <= now.hour < 10 and P.long_work(data, now): start.append((PIPELINE, {"long": "true"}))          # by day the machines are free for Sunday's long film
+    if on and not start and not busy.get(PIPELINE) and P.long_work(data, now): start.append((PIPELINE, {"long": "true"}))          # Sunday's long film, about the topic with the most views of the week
     ready = scripts_ready(data); topics = topic_bank.left(data)
     if (ready < P.RESERVE_DAYS or topic_bank.stale(data, now)) and not busy.get(WRITER): start.append((WRITER, {}))
     if on and ready == 0: tell.append("Koi script tayyar nahi hai. Studio likhne ki koshish kar raha hai, lekin aaj ki documentary late ho sakti hai.")

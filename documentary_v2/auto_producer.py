@@ -22,7 +22,7 @@ import sys
 import tarfile
 import time
 import urllib.request
-from datetime import date, datetime, timedelta, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Callable
 
@@ -43,7 +43,7 @@ DATA = Path("data/doc_v2")
 STAGES = ("research", "script", "fact_check", "storyboard", "voice", "render", "assembly", "quality_check", "hosting", "review")
 CHUNK_FRAMES = 170          # at 80 seconds a frame under four hours; 260 once needed six, and a machine gets five and a third
 MAX_ATTEMPTS = 4
-LONG_CHUNK, MACHINES, LONG_ENDS = 130, 18, (12, 40)          # Sunday's long film is drawn in short slices by day and rests from 5:40 PM Pakistan time, when the daily film needs the machines
+LONG_CHUNK, MACHINES, LONG_ENDS = 130, 18, (12, 40)          # Sunday's long film rests from 5:40 PM on Saturday, when the daily film needs the machines
 RESERVE_DAYS = 14      # scripts kept ready
 
 
@@ -114,9 +114,12 @@ def studio_day(now: datetime) -> datetime:
 
 
 def sunday_category(data: Path, now: datetime) -> str:
-    """Category of this week's most viewed film; before posts have views, of its most read subject on Wikipedia."""
-    since = now - timedelta(days=7); week = [r for r in load(data / "performance.json", []) if r.get("views") and r.get("mode", "main") == "main" and datetime.fromisoformat(r["published_at"]) >= since]
-    if week: return max(week, key=lambda r: r["views"])["category_slug"]
+    """Category of the film that got the most views in the last seven days, all its posts on all platforms together; before posts have views, of the most read subject on Wikipedia."""
+    since = now - timedelta(days=7); films: dict[str, dict[str, Any]] = {}; six = {WEEKLY_CATEGORIES[d].slug for d in range(6)}
+    for r in load(data / "performance.json", []):
+        if not r.get("views") or r.get("category_slug") not in six or datetime.fromisoformat(r["published_at"]) < since: continue
+        x = films.setdefault(re.sub(r"-(short|part)-\d+$", "", r.get("production_id") or r["category_slug"]), {"views": 0, "category_slug": r["category_slug"]}); x["views"] += r["views"]
+    if films: best = max(films, key=lambda k: films[k]["views"]); print(f"[sunday] views of the last seven days: { {k: v['views'] for k, v in films.items()} }, so Sunday belongs to {films[best]['category_slug']}"); return films[best]["category_slug"]
     made = [h for h in load_topic_history(data / "topics.json") if h.get("subject") and h.get("status") in ("produced", "in_production") and (d := packs.made_on(h)) and d >= since.replace(tzinfo=None) - timedelta(days=1)]
     if made:
         from documentary_v2 import research
@@ -132,11 +135,6 @@ def day_plan(data: Path, now: datetime) -> dict[str, Any]:
     day = studio_day(now); plan = WeeklyPlanner(data / "weekly_schedule.json").resolve_day_plan(day.strftime("%A")); slug = plan.get("category_slug") or get_category_for_date(day).slug
     if slug == "weekly-champion": slug = sunday_category(data, now)
     return {**plan, "category_slug": slug}
-
-
-def story_sunday(done: str) -> date:
-    """The Sunday (Pakistan) that a finished long film belongs to: the first one from the day it was finished."""
-    d = datetime.fromisoformat(done).astimezone(timezone(timedelta(hours=5))).date(); return d + timedelta(days=(6 - d.weekday()) % 7)
 
 
 def next_ready_pack(data: Path, plan: dict[str, Any], long: bool = False) -> dict[str, Any] | None:
@@ -158,22 +156,33 @@ def second_try(row: dict[str, Any], now: datetime) -> bool:
 def started_today(data: Path, now: datetime) -> bool:
     """One documentary a day: has today's already been started or finished? On Sunday the finished long film is the day's documentary."""
     rows = load(data / "production_status.json", []); day = studio_day(now)
-    if day.weekday() == 6 and any(r.get("long") and r["status"] == "completed" and now - datetime.fromisoformat(r["updated_at"]) < timedelta(days=6, hours=12) for r in rows): return True
+    if day.weekday() == 6 and any(r.get("long") and (r["status"] in ("running", "paused") or r["status"] == "completed" and now - datetime.fromisoformat(r["updated_at"]) < timedelta(days=4)) for r in rows): return True
     return any(not r.get("long") and r["status"] not in ("cancelled", "failed") and studio_day(datetime.fromisoformat(r["started_at"])).date() == studio_day(now).date() for r in rows)
 
 
+def long_window(now: datetime, begun: bool = True) -> datetime | None:
+    """Until when the long film may be drawn at this moment, or None. Its topic is what viewers liked most this week, so none begins before Saturday, 4 AM in Pakistan (owner's rule, 29 December).
+    It rests while a daily film needs the machines; on Sunday evening it is itself the day's film. One already begun that became late goes on by day."""
+    day, hour = now.weekday(), now.hour + now.minute / 60; evening = LONG_ENDS[0] + LONG_ENDS[1] / 60; end = lambda days: (now + timedelta(days=days)).replace(hour=LONG_ENDS[0], minute=LONG_ENDS[1], second=0, microsecond=0)
+    if day == 4 and hour >= 23: return end(1)
+    if day == 5 and hour < evening: return end(0)
+    if day == 5 and hour >= 20: return end(2)
+    if day == 6 and (begun or hour < 6): return end(1)
+    return end(0) if begun and (hour < evening if day == 0 else 2 <= hour < evening) else None
+
+
 def long_work(data: Path, now: datetime) -> bool:
-    """Is there a long film to go on with, or a new one to begin for the coming Sunday?"""
+    """Is there a long film to go on with, or this week's to begin?"""
     rows = [r for r in load(data / "production_status.json", []) if r.get("long")]
-    if any(r["status"] in ("running", "paused") for r in rows): return True
-    if any(r["status"] == "completed" and now.astimezone(timezone(timedelta(hours=5))).date() <= story_sunday(r["updated_at"]) for r in rows): return False          # the next story begins on the Monday after
-    return next_ready_pack(data, day_plan(data, now), long=True) is not None
+    if any(r["status"] in ("running", "paused") for r in rows): return long_window(now) is not None
+    if not long_window(now, begun=False) or any(r["status"] == "completed" and now - datetime.fromisoformat(r["updated_at"]) < timedelta(days=4) for r in rows): return False          # one a week
+    slug = sunday_category(data, now); pack = next_ready_pack(data, {"category_slug": slug}, long=True); return pack is not None and pack["category_slug"] == slug
 
 
 def slices_today(data: Path, now: datetime) -> int:
-    """How many slices of the long film can be finished before the daily film begins, by the time the last films really took."""
+    """How many slices of the long film can be finished in the time it has now, by the time the last films really took."""
     pace = [60 * i["render_evidence"]["machine_minutes"] / i["render_evidence"]["frames"] for i in load(data / "review_queue.json", []) if i.get("mode") == "main" and (i.get("render_evidence") or {}).get("machine_minutes")][-3:]
-    one = max(pace, default=60.0) * LONG_CHUNK * 1.25 + 900; end = now.replace(hour=LONG_ENDS[0], minute=LONG_ENDS[1], second=0, microsecond=0); return MACHINES * int(max(0, (end - now).total_seconds()) // one)
+    one = max(pace, default=60.0) * LONG_CHUNK * 1.25 + 900; end = long_window(now); return MACHINES * int(max(0, (end - now).total_seconds()) // one) if end else 0
 
 
 # ------------------------------------------------------------------ GitHub pre-release used as checkpoint storage
@@ -268,7 +277,7 @@ def cmd_plan(a: argparse.Namespace) -> int:
     elif getattr(a, "resume", False): print("[plan] nothing is unfinished"); return output(chunks_main=[], chunks_shorts=[], pid="")          # a restart never begins another film
     elif long:
         if not settings(DATA)["production"] or not long_work(DATA, now) or not slices_today(DATA, now): print("[plan] no long film to draw now"); return output(chunks_main=[], chunks_shorts=[], pid="")
-        pack = next_ready_pack(DATA, day_plan(DATA, now), long=True)
+        pack = next_ready_pack(DATA, {"category_slug": sunday_category(DATA, now)}, long=True)          # the story follows the week's views
     elif a.pack: pack = load(DATA / "packs" / f"{a.pack}.json", None)
     else:
         if a.scheduled and started_today(DATA, now): print("[plan] today's documentary is already made"); return output(chunks_main=[], chunks_shorts=[], pid="")

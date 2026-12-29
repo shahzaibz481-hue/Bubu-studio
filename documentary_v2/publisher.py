@@ -62,7 +62,7 @@ def next_slot(platform: str, rows: list[dict[str, Any]], now: datetime, posts: l
     """The next free posting time (Pakistan) at least 40 minutes ahead, and why it was chosen: "every slot", "test" or "measured".
     TikTok and Instagram fill all their times, so there the order of the parts counts; elsewhere the times are tested in turn until real views name the best one."""
     day = now.astimezone(PKT).replace(hour=0, minute=0, second=0, microsecond=0); kind = "main" if mode == "main" else "short"; live = [r for r in rows if r["platform"] == platform and r["status"] not in CLOSED]; taken = {r["publish_at"] for r in live}
-    if long and day.weekday() != 6: day += timedelta(days=6 - day.weekday())          # Sunday's long film waits for its Sunday
+    if long and day.weekday() in (4, 5): day += timedelta(days=6 - day.weekday())          # Sunday's long film waits for its Sunday; one that became late does not wait a week
     times = SLOTS[platform] if platform != "youtube" else MAIN_TIMES if kind == "main" else tuple(t for t in SLOTS["youtube"] if t not in MAIN_TIMES); most = A_DAY.get((platform, kind), len(times))
     for d in range(60):
         date = day + timedelta(days=d); same = sum(r["publish_at"][:10] == date.date().isoformat() and (r["mode"] == "main") == (kind == "main") for r in live)

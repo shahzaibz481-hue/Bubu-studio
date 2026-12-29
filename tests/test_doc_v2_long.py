@@ -11,7 +11,7 @@ from documentary_v2 import auto_producer as A, caretaker as C, longer, packs, pa
 from documentary_v2.slicing import span
 from tests.test_doc_v2_production import PACKS, fake_voice
 
-DAY = [p for p in PACKS if not p.get("long")]; at = lambda d, h: datetime(2026, 12, d, h, tzinfo=timezone.utc)
+DAY = [p for p in PACKS if not p.get("long")]; jan = lambda d, h: datetime(2027, 1, d, h, tzinfo=timezone.utc); at = lambda d, h: datetime(2026, 12, d, h, tzinfo=timezone.utc)
 LONG = {**DAY[0], "id": "long-test", "long": True, "subject": "A Long Test", "title_en": "A Long Test Film", "chapters": [c for p in DAY[:4] for c in p["chapters"]], "sources": [s for p in DAY[:4] for s in p["sources"]], "facts": DAY[0]["facts"]}
 
 
@@ -44,22 +44,34 @@ class Long(unittest.TestCase):
 
     def test_it_is_posted_on_sunday(self):
         from documentary_v2 import publisher as P
-        for day in (30, 31): self.assertTrue(P.next_slot("youtube", [], at(day, 5), [], "main", True)[0].startswith("2027-01-03"))
+        self.assertTrue(P.next_slot("youtube", [], jan(2, 5), [], "main", True)[0].startswith("2027-01-03")); self.assertTrue(P.next_slot("youtube", [], jan(4, 5), [], "main", True)[0].startswith("2027-01-04"), "a late one does not wait a week")
         self.assertTrue(P.next_slot("youtube", [], at(30, 5), [], "main")[0].startswith("2026-12-30"))
 
     def test_the_daily_film_never_takes_the_long_script(self):
         day = {"category_slug": LONG["category_slug"]}; self.assertFalse(A.next_ready_pack(self.d, day).get("long")); self.assertEqual(A.next_ready_pack(self.d, day, long=True)["id"], "long-test")
 
-    def test_one_long_film_a_week_and_it_is_sundays_film(self):
-        self.assertTrue(A.long_work(self.d, at(29, 5))); self.rows(self.row("running", at(29, 5))); self.assertTrue(A.long_work(self.d, at(30, 5))); self.assertFalse(A.started_today(self.d, at(29, 14)))
-        self.rows(self.row("completed", at(31, 5))); self.assertFalse(A.long_work(self.d, at(31, 9))); self.assertFalse(A.long_work(self.d, datetime(2027, 1, 3, 9, tzinfo=timezone.utc))); self.assertTrue(A.long_work(self.d, datetime(2027, 1, 4, 3, tzinfo=timezone.utc)), "the next story begins on Monday, with six days to draw it"); sunday = datetime(2027, 1, 3, 14, tzinfo=timezone.utc)
-        self.assertTrue(A.started_today(self.d, sunday)); self.assertFalse(A.started_today(self.d, sunday - timedelta(days=1)))
+    def views(self, *r): (self.d / "performance.json").write_text(json.dumps([{"production_id": p, "category_slug": c, "mode": m, "views": v, "published_at": w.isoformat()} for p, c, m, v, w in r]))
 
-    def test_it_is_drawn_by_day_only(self):
-        self.assertGreater(A.slices_today(self.d, at(29, 3)), 0); self.assertEqual(A.slices_today(self.d, at(29, 12)), 0); self.assertEqual(A.slices_today(self.d, at(29, 3)) % 18, 0)
-        look = lambda h, busy=None: [i for w, i in C.look(self.d, at(29, h), busy or {})["start"] if w == C.PIPELINE]
-        self.assertIn({"long": "true"}, look(4)); self.assertNotIn({"long": "true"}, look(12)); self.assertEqual(look(4, {C.PIPELINE: 1}), [])
-        self.rows(self.row("running", at(29, 4))); self.assertEqual(look(15), [{"scheduled": "true"}], "a waiting long film must not start in place of the daily one")
+    def test_the_topic_with_the_most_views_of_the_week_gets_sunday(self):
+        self.views(("a", "business-billionaires", "main", 90, at(30, 9)), ("b-short-01", "history-civilizations", "short", 60, at(31, 9)), ("b-part-02", "history-civilizations", "clip", 50, at(31, 9)), ("c", "mystery-unsolved", "main", 900, at(20, 9)), ("d", "true-events-survival", "main", None, at(31, 9)))
+        self.assertEqual(A.sunday_category(self.d, jan(2, 1)), "history-civilizations", "all posts of a film count together, older weeks and missing numbers do not")
+
+    def test_no_topic_is_chosen_before_the_week_is_over(self):
+        self.views(("a", LONG["category_slug"], "main", 90, at(31, 9)))
+        for now in (at(29, 5), at(30, 5), at(31, 5), jan(1, 5), jan(1, 22), jan(2, 14), jan(3, 9), jan(4, 5)): self.assertFalse(A.long_work(self.d, now), now)
+        for now in (jan(1, 23), jan(2, 5), jan(2, 21), jan(3, 3)): self.assertTrue(A.long_work(self.d, now), now)
+        self.views(("a", next(c for c in ("history-civilizations", "mystery-unsolved") if c != LONG["category_slug"]), "main", 90, at(31, 9))); self.assertFalse(A.long_work(self.d, jan(2, 5)), "a script of another topic never takes the winner's place")
+
+    def test_one_long_film_a_week_and_it_is_sundays_film(self):
+        self.views(("a", LONG["category_slug"], "main", 90, jan(8, 9))); self.rows(self.row("running", jan(2, 5))); self.assertTrue(A.long_work(self.d, jan(3, 15))); self.assertTrue(A.long_work(self.d, jan(5, 5)), "a late one goes on by day"); self.assertFalse(A.long_work(self.d, jan(5, 14)))
+        self.assertTrue(A.started_today(self.d, jan(3, 14))); self.assertFalse(A.started_today(self.d, jan(2, 14))); self.assertFalse(A.started_today(self.d, jan(4, 14)))
+        self.rows(self.row("completed", jan(3, 5))); self.assertFalse(A.long_work(self.d, jan(3, 5))); self.assertTrue(A.started_today(self.d, jan(3, 14))); self.assertFalse(A.started_today(self.d, jan(10, 14))); self.assertTrue(A.long_work(self.d, jan(9, 5)))
+
+    def test_it_leaves_the_machines_to_the_daily_film(self):
+        self.assertGreater(A.slices_today(self.d, jan(2, 3)), 0); self.assertEqual(A.slices_today(self.d, jan(2, 14)), 0); self.assertEqual(A.slices_today(self.d, jan(2, 3)) % 18, 0); self.assertGreater(A.slices_today(self.d, jan(3, 5)), A.slices_today(self.d, jan(2, 3)))
+        look = lambda now, busy=None: [i for w, i in C.look(self.d, now, busy or {})["start"] if w == C.PIPELINE]; self.views(("a", LONG["category_slug"], "main", 90, at(31, 9)))
+        self.assertIn({"long": "true"}, look(jan(2, 4))); self.assertNotIn({"long": "true"}, look(at(30, 4))); self.assertEqual(look(jan(2, 4), {C.PIPELINE: 1}), [])
+        self.rows(self.row("running", jan(2, 4))); self.assertEqual(look(jan(2, 15)), [{"scheduled": "true"}], "a waiting long film must not start in place of the daily one"); self.assertEqual(look(jan(3, 15)), [{"long": "true"}])
 
     def test_the_plan_keeps_the_two_apart(self):
         self.rows(self.row("running", at(29, 4))); out = {}
