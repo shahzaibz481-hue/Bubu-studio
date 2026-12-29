@@ -1,10 +1,10 @@
 {
-  "checked_at": "2026-12-29T11:35:38.437237+00:00",
-  "checks": 604,
-  "passed": 595,
+  "checked_at": "2026-12-29T14:10:50.906311+00:00",
+  "checks": 607,
+  "passed": 597,
   "areas": {
     "Scripts": [
-      119,
+      118,
       119
     ],
     "Topics": [
@@ -48,12 +48,12 @@
       4
     ],
     "Records": [
-      35,
-      35
+      37,
+      37
     ],
     "Safety": [
-      17,
-      17
+      18,
+      18
     ],
     "Accounts": [
       4,
@@ -65,6 +65,11 @@
     ]
   },
   "found": [
+    {
+      "area": "Scripts",
+      "should": "Franklin's lost expedition: both scripts say the same words",
+      "found": "डिकेंस ने अपनी मैगज़ीन में लिखा कि ये जंगली लोगों की कहानियाँ हैं।"
+    },
     {
       "area": "Posting",
       "should": "youtube: at least an hour between two posts",
@@ -93,17 +98,17 @@
     {
       "area": "Growth",
       "should": "tiktok: newer films are not seen less than older ones",
-      "found": "48 views a film instead of 93"
+      "found": "5 views a film instead of 102"
     },
     {
       "area": "Engagement",
       "should": "tiktok: one reaction or more in fifty views",
-      "found": "22 on 1226 views"
+      "found": "23 on 1257 views"
     },
     {
       "area": "Numbers",
       "should": "instagram: views of every posted film are known",
-      "found": "0 of 25"
+      "found": "0 of 27"
     },
     {
       "area": "Growth",
@@ -111,7 +116,7 @@
       "found": "not given"
     }
   ],
-  "rounds": 12,
+  "rounds": 13,
   "history": [
     [
       "2026-12-28T19:11:03.972732+00:00",
@@ -172,6 +177,11 @@
       "2026-12-29T11:35:38.437237+00:00",
       595,
       604
+    ],
+    [
+      "2026-12-29T14:10:50.906311+00:00",
+      597,
+      607
     ]
   ]
 }
