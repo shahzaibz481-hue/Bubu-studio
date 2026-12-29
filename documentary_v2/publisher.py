@@ -574,9 +574,8 @@ def cmd_run(owner: str) -> int:
     try: facebook_live(rows, now, lambda k: with_state(lambda: mark(DATA, k, status="published", error=""), f"doc-v2: public on Facebook {k}"))
     except Exception as exc: print(f"::warning::Facebook state not checked: {type(exc).__name__}")
     try:
-        if any(r["platform"] == "tiktok" and r["status"] == "scheduled" and not r.get("url") and datetime.fromisoformat(r["publish_at"]) < now for r in load(DATA / LOG, [])):
-            found = tiktok_links(load(DATA / LOG, []), seen_ids := tiktok_list(), now); print(f"[publish] TikTok's own list: {len(seen_ids)} videos, {len(found)} new links")
-            if found: with_state(lambda: [mark(DATA, k, status="published", url=u, error="") for k, u in found.items()], "doc-v2: links of the TikTok posts"); rows = load(DATA / LOG, [])
+        found = tiktok_links(load(DATA / LOG, []), seen_ids := tiktok_list(), now); print(f"[publish] TikTok's own list: {len(seen_ids)} videos, {len(found)} new links")
+        if found: with_state(lambda: [mark(DATA, k, status="published", url=u, error="") for k, u in found.items()], "doc-v2: links of the TikTok posts"); rows = load(DATA / LOG, [])
     except (OSError, ValueError) as exc: print(f"[publish] TikTok's own list not read: {type(exc).__name__} {getattr(exc, 'code', '')}")
     films = {i["production_id"]: i for i in load(DATA / "review_queue.json", [])}; counts = tiktok_counts(rows, load(DATA / "tiktok_stats.json", {}), now)
     if counts: with_state(lambda: atomic_write_json(DATA / "tiktok_stats.json", counts), "doc-v2: TikTok views")
