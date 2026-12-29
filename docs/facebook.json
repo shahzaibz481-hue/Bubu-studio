@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T18:52:24Z",
+ "updated": "2026-12-29T19:51:59Z",
  "videos": [
   {
    "id": "1754349139694171",
@@ -10,8 +10,8 @@
    "scheduled": null,
    "length": 231.583,
    "likes": 1,
-   "comments": 0,
-   "views": 2
+   "comments": 2,
+   "views": 14
   },
   {
    "id": "4624446294483028",
@@ -25,7 +25,7 @@
    "length": 17.833,
    "likes": 0,
    "comments": 0,
-   "views": 5
+   "views": 6
   },
   {
    "id": "1931108038239403",
@@ -39,7 +39,7 @@
    "length": 32.9,
    "likes": 0,
    "comments": 0,
-   "views": 4
+   "views": 5
   },
   {
    "id": "1556476509640009",
@@ -831,13 +831,8 @@
  "link": "https://www.facebook.com/1277090715692566",
  "followers": 1021,
  "likes": 1021,
- "total_views": 102,
+ "total_views": 104,
  "history": [
-  {
-   "t": "2026-12-13T16:00Z",
-   "followers": 1022,
-   "views": 0
-  },
   {
    "t": "2026-12-13T17:00Z",
    "followers": 1022,
@@ -2512,6 +2507,11 @@
    "t": "2026-12-29T18:00Z",
    "followers": 1021,
    "views": 102
+  },
+  {
+   "t": "2026-12-29T19:00Z",
+   "followers": 1021,
+   "views": 104
   }
  ]
 }
