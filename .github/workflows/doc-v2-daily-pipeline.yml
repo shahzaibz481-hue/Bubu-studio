@@ -71,7 +71,7 @@ jobs:
     timeout-minutes: 345
     strategy:
       fail-fast: false
-      max-parallel: 18
+      max-parallel: 14
       matrix:
         chunk: ${{ fromJSON(needs.plan.outputs.main) }}
     steps: &render
@@ -138,13 +138,13 @@ jobs:
 
   render_shorts:
     name: 3D Shorts slice ${{ matrix.chunk }}
-    needs: [plan, render_main]
+    needs: plan          # beside the documentary: together they keep 19 of the 20 machines at work to the end
     if: ${{ !cancelled() && needs.plan.result == 'success' && needs.plan.outputs.shorts != '[]' && needs.plan.outputs.shorts != '' }}
     runs-on: ubuntu-latest
     timeout-minutes: 345
     strategy:
       fail-fast: false
-      max-parallel: 18
+      max-parallel: 5
       matrix:
         chunk: ${{ fromJSON(needs.plan.outputs.shorts) }}
     steps: *render

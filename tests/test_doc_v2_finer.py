@@ -33,6 +33,21 @@ class FinerTest(unittest.TestCase):
         names = lambda film: [n for _, n in places.fitting("Two trucks drove across the desert.", film)]
         self.assertIn("desert_drive", names("In 1995 trucks drove across the Sahara desert.")); self.assertNotIn("desert_drive", names("In 1850 a camel crossed the desert.")); self.assertNotIn("desert_drive", names("In 1995 trucks drove to Paris."))
 
+    def test_a_half_drawn_film_gets_the_new_look_and_keeps_its_unchanged_pictures(self) -> None:
+        import subprocess, tempfile
+        from pathlib import Path
+        from unittest import mock
+        from documentary_v2 import auto_producer as A
+        shots = [{"id": "1-1", "scene": "excavation", "frames": 12, "params": {"fine": {"rain": 0}, "sky": "day"}}, {"id": "1-2", "scene": "pic_wall", "frames": 12, "params": {"file": "a"}}, {"id": "1-3", "scene": "castle", "frames": 12, "params": {"fine": {"rain": 0}, "sky": "night"}}]
+        v = {"id": "main", "mode": "main", "fps": 12, "frames": 36, "shots": shots, "lines": [{"start": 0, "end": .9, "en": "One evening they dug in the dust."}, {"start": 2, "end": 3, "en": "At noon he slept."}]}; c = {"id": 0, "video": "main", "shard": 0, "shards": 1}
+        new = A.restyle({"production_id": "old", "videos": [v], "chunks": [c]}, "new"); a, b, d = new["videos"][0]["shots"]; self.assertEqual((new["production_id"], new["before"]), ("new", "old"))
+        self.assertEqual((a["params"]["sky"], a["params"]["fine"]["dust"], a["params"]["fine"]["cinema"]), ("gold", 1, 1)); self.assertEqual(b["params"], {"file": "a"}); self.assertEqual((d["params"]["sky"], d["params"]["fine"]["cinema"]), ("night", 1))
+        with tempfile.TemporaryDirectory() as t:
+            t = Path(t); store = t / "store"; store.mkdir(); subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "testsrc=size=128x72:rate=12:duration=3", "-pix_fmt", "yuv420p", str(store / "part_000.mp4")], check=True); (store / "part_000.json").write_text('{"start": 0, "end": 36}')
+            get = lambda tag, pattern, folder: (folder.mkdir(parents=True, exist_ok=True), [(folder / f.name).write_bytes(f.read_bytes()) for f in store.iterdir()])
+            with mock.patch.object(A, "assets", lambda tag: {"part_000.mp4": 1, "part_000.json": 1}), mock.patch.object(A, "download", get): n = A.drawn_before(new, new["videos"][0], c, t / "f", t / "w")
+            self.assertEqual(n, 12); self.assertEqual([f.name for f in sorted((t / "f").iterdir())], [f"f_{i:06d}.jpg" for i in range(12, 24)])
+
     def test_forest_and_smoke(self) -> None:
         self.assertTrue(finer.told("mountains", "Below him there is forest, cold and cloud.")["trees"]); self.assertNotIn("trees", finer.told("mountains", "A wooden boat in the hills.")); self.assertTrue(finer.told("mountains", "The mountain went on smoking.")["fog"]); self.assertTrue(finer.DARK.search("It is dark, the plane is in the air")); self.assertFalse(finer.DARK.search("Every night-watch needs coffee"))
 

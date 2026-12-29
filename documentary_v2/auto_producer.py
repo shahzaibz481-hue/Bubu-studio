@@ -257,6 +257,35 @@ def lengthen(pid: str, prod: dict[str, Any], pack: dict[str, Any], work: Path) -
     upload(tag, work / "bundle.tar.gz"); shutil.rmtree(bundle); (trial / "bundle").rename(bundle); with_state(lambda: looks.remember(DATA / "looks.json", look), f"doc-v2: longer script of {pid}")
 
 
+def restyle(prod: dict[str, Any], pid: str) -> dict[str, Any]:
+    """A planned film in the newest look. Shots whose picture does not change keep the drawing they have: `before` names the film that holds it."""
+    from documentary_v2 import finer, places
+    for v in prod["videos"]:
+        at, fps = 0, v["fps"]
+        for s in v["shots"]:
+            a, b = at / fps, (at + s["frames"]) / fps; at += s["frames"]; p = s.get("params") or {}
+            if not isinstance(p.get("fine"), dict): continue
+            words = " ".join(x["en"] for x in v["lines"] if x["start"] < b - .3 and x["end"] > a + .3); h = finer.hour(words) if s["scene"] in finer.OPEN and p.get("sky") != "night" and places.has_sky(places.name_of(s)) else ""
+            s["params"] = {**p, "fine": {**finer.told(s["scene"], words), **p["fine"], "cinema": 1}, **({"sky": h} if h else {})}
+    return {**prod, "before": prod["production_id"], "production_id": pid}
+
+
+def drawn_before(prod: dict[str, Any], v: dict[str, Any], c: dict[str, Any], frames: Path, work: Path) -> int:
+    """Take the frames of unchanged shots (pictures, charts, maps) out of the slice that the earlier version of this film has."""
+    if not prod.get("before"): return 0
+    name = f"part_{c['id']:03d}"; s, e = span(v, c); same, at = [], 0
+    for x in v["shots"]:
+        if not isinstance((x.get("params") or {}).get("fine"), dict): same += range(max(s, at), min(e, at + x["frames"]))
+        at += x["frames"]
+    if not same or not {f"{name}.mp4", f"{name}.json"} <= assets(work_tag(prod["before"])).keys(): return 0
+    old = work / "before"; download(work_tag(prod["before"]), f"{name}.*", old); row = load(old / f"{name}.json", {})
+    if (row.get("start"), row.get("end")) != (s, e): return 0
+    box = work / f"{name}_before"; box.mkdir(parents=True, exist_ok=True); frames.mkdir(parents=True, exist_ok=True); subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(old / f"{name}.mp4"), "-q:v", "1", "-qmin", "1", "-start_number", str(s), str(box / "f_%06d.jpg")], check=True)
+    if len(list(box.glob("f_*.jpg"))) != e - s: return 0
+    for f in same: (box / f"f_{f:06d}.jpg").replace(frames / f"f_{f:06d}.jpg")
+    print(f"[render] {len(same)} of {e - s} frames of {name} are unchanged", flush=True); return len(same)
+
+
 def old_look(prod: dict[str, Any]) -> bool:
     """Was a long film planned before the owner approved the finer look (29 December: "sab new look kr do")? Nothing of it has been shown or posted yet."""
     return load(DATA / "finer_look.json", {}).get("approved") is True and not (prod["pack"].get("look") or {}).get("fine")
@@ -269,7 +298,7 @@ def cmd_plan(a: argparse.Namespace) -> int:
     if reason := style_gate(DATA): print(f"[plan] on hold: {reason}"); return output(chunks_main=[], chunks_shorts=[], pid="")
     now, work = datetime.now(timezone.utc), Path(a.work); pid = pack = wanted = None
     if a.scheduled and not a.pack and settings(DATA)["production"] and long_work(DATA, now) and not any(not r.get("long") and (r["status"] in ("running", "paused") or second_try(r, now)) for r in load(DATA / "production_status.json", [])): long = True; print("[plan] this evening belongs to Sunday's long film")
-    status = [r for r in load(DATA / "production_status.json", []) if bool(r.get("long")) == long]; live = next((r for r in status if ((r["status"] in ("running", "paused") or second_try(r, now)) and not a.pack) or (a.pack and a.pack == r.get("pack_id") and r["status"] not in ("completed", "failed"))), None)
+    status = [r for r in load(DATA / "production_status.json", []) if bool(r.get("long")) == long]; live = next((r for r in status if ((r["status"] in ("running", "paused") or second_try(r, now)) and not a.pack) or (a.pack and a.pack == r.get("pack_id") and r["status"] not in ("completed", "failed", "superseded"))), None)
     if live and live["attempts"] >= MAX_ATTEMPTS * (3 if long else 1):
         with_state(lambda: set_stage(live["production_id"], "review", "failed", status="failed", error=f"stopped after {MAX_ATTEMPTS} attempts"), "doc-v2: stop production after repeated failures"); live = None
     if live: pid = live["production_id"]; pack = load(DATA / "packs" / f"{live['pack_id']}.json", None); print(f"[plan] resuming {pid}")
@@ -302,10 +331,15 @@ def cmd_plan(a: argparse.Namespace) -> int:
             if ep["episode_id"] == pack.get("episode_id"): ep["status"] = "in_progress"
         if backlog: atomic_write_json(DATA / "episode_backlog.json", backlog)
     with_state(begin, f"doc-v2: start {pid}")
-    bundle = work / "bundle"; bundle.mkdir(parents=True, exist_ok=True); tag = work_tag(pid)
+    bundle = work / "bundle"; bundle.mkdir(parents=True, exist_ok=True); tag = work_tag(pid); before = next((r["production_id"] for r in reversed(load(DATA / "production_status.json", [])) if a.pack and r.get("status") == "superseded" and r.get("new_look") and r.get("pack_id") == a.pack), "")
     try:
         if in_actions() and long and "bundle.tar.gz" in assets(tag) and old_look(fetch_bundle(pid, work)): print("[plan] the owner wants this film in the finer look: it is planned and drawn anew"); gh("release", "delete", tag, "--repo", S.REPO, "--yes", "--cleanup-tag"); shutil.rmtree(bundle); bundle.mkdir(parents=True); (work / "bundle.tar.gz").unlink(missing_ok=True)
         if in_actions() and "bundle.tar.gz" in assets(tag): prod = fetch_bundle(pid, work); print("[plan] reusing saved narration and storyboard"); longer.grown(prod, pack) and lengthen(pid, prod, pack, work)
+        elif before and "bundle.tar.gz" in assets(work_tag(before)):          # the owner wants a film that is half drawn in the newest look: same script, voice and pictures
+            prod = restyle(fetch_bundle(before, work), pid); atomic_write_json(bundle / "production.json", prod); print(f"[plan] {before} again in the newest look")
+            with tarfile.open(work / "bundle.tar.gz", "w:gz") as t: t.add(bundle, "bundle")
+            ensure_release(tag, f"Work in progress: {pack['title_en']}", "Temporary render checkpoints for Documentary Studio V2. Removed automatically when the videos are finished."); upload(tag, work / "bundle.tar.gz")
+            with_state(lambda: atomic_write_json(DATA / "looks.json", [{**r, "pid": pid} if r["pid"] == before else r for r in load(DATA / "looks.json", [])]), f"doc-v2: look of {pid}")
         else:
             pack, look = looks.dress(pack, bundle, looks.load(DATA / "looks.json"), pid, tries=3 if in_actions() else 1, new_places=load(DATA / "new_look.json", {}).get("approved") is True, fine=load(DATA / "finer_look.json", {}).get("approved") is True)      # a new look goes into no film before the owner has said yes
             with_state(lambda: looks.remember(DATA / "looks.json", look), f"doc-v2: look of {pid}"); videos = storyboard_all(pack, bundle, voice.say); prod = {"production_id": pid, "voice_spelling": SPELLING, "pack": pack, "videos": videos, "chunks": make_chunks(videos, LONG_CHUNK if long else CHUNK_FRAMES)}; atomic_write_json(bundle / "production.json", prod)
@@ -468,7 +502,8 @@ def cmd_render(a: argparse.Namespace) -> int:
     if in_actions() and not a.again and {f"{name}.mp4", f"{name}.json"} <= assets(work_tag(a.pid)).keys(): print(f"[render] {name} already finished"); return 0
     v = next(x for x in prod["videos"] if x["id"] == c["video"]); s, e = span(v, c); frames = work / "frames" / name; t0 = time.time()
     from documentary_v2 import scenes_real; scenes_real.ROOT[0] = work / "bundle"
-    if in_actions() and saved_frames(a.pid, name, frames) >= e - s and a.pieces == 1: (frames / f"f_{e - 1:06d}.jpg").unlink(missing_ok=True)          # the machine that joins a slice draws at least one frame: the record of the 3D engine comes from a real drawing
+    kept = drawn_before(prod, v, c, frames, work) if in_actions() else 0
+    if in_actions() and max(kept, saved_frames(a.pid, name, frames)) >= e - s and a.pieces == 1: (frames / f"f_{e - 1:06d}.jpg").unlink(missing_ok=True)          # the machine that joins a slice draws at least one frame: the record of the 3D engine comes from a real drawing
     if a.pieces > 1:          # one of several machines on the same slice: it only draws and saves its share
         n = e - s; left = R.render(v, s + n * a.piece // a.pieces, s + n * (a.piece + 1) // a.pieces, frames, t0 + a.minutes * 60)
         if in_actions(): save_frames(a.pid, name, frames, a.piece)

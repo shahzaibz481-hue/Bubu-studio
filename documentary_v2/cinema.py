@@ -92,16 +92,18 @@ def clouds(s: Any, cover: float = 0.0) -> None:
     the sun. The hour, its colours and the sun itself stay those of the scene. `cover`: 0 broken clouds, 1 a closed sky for rain."""
     from documentary_v2.scenes import SKIES
     name = s.sky_name
-    if name not in ("dawn", "day", "gold", "dusk") or not s.scene.world: return
+    if name not in ("dawn", "day", "gold", "dusk", "night") or not s.scene.world: return
     sun_c, _, el, az, zen, hor, *_ = SKIES[name]; el, az = math.radians(el), math.radians(az); to = (math.cos(el) * math.cos(az), math.cos(el) * math.sin(az), math.sin(el)); T = s.scene.world.node_tree
-    ramp = next(x for x in T.nodes if x.type == "VALTORGB").outputs[0]; bg = next(x for x in T.nodes if x.type == "BACKGROUND"); at = _node(T, "VectorMath", {0: _node(T, "TexCoord").outputs["Generated"]}, operation="NORMALIZE").outputs[0]; sep = _node(T, "SeparateXYZ", {0: at}); z = sep.outputs[2]
+    bg = next(x for x in T.nodes if x.type == "BACKGROUND"); ramp = bg.inputs[0].links[0].from_socket if name == "night" else next(x for x in T.nodes if x.type == "VALTORGB").outputs[0];          # at night the stars stay behind the clouds
+    at = _node(T, "VectorMath", {0: _node(T, "TexCoord").outputs["Generated"]}, operation="NORMALIZE").outputs[0]; sep = _node(T, "SeparateXYZ", {0: at}); z = sep.outputs[2]
     near = _node(T, "VectorMath", {0: at, 1: to}, operation="DOT_PRODUCT").outputs["Value"]; flat = _maths(T, "ADD", _maths(T, "MAXIMUM", z, 0.0), .13); px, py = _maths(T, "DIVIDE", sep.outputs[0], flat), _maths(T, "DIVIDE", sep.outputs[1], flat); n = []
     for shift in (0.0, .16):
         v = _node(T, "CombineXYZ", {0: _maths(T, "ADD", px, shift * to[0]), 1: _maths(T, "ADD", _maths(T, "MULTIPLY", py, .55), shift * to[1]), 2: float(s.shot.get("seed", 7) % 97)}); move = _node(T, "Mapping", {0: v.outputs[0]}); s.on(lambda t, u, m=move: setattr(m.inputs["Location"], "default_value", (t * .012, t * .004, 0)))
         n.append(_node(T, "TexNoise", {"Vector": move.outputs[0], "Scale": .85, "Detail": 7, "Roughness": .58, "Distortion": .55}).outputs[0])
     grey = lambda c: tuple(v + (sum(c) / 3 * .8 - v) * .75 * cover for v in c) + (1,); light = grey((1.0, .98, .95) if name == "day" else tuple(min(1.25, .55 * a + .62 * b) for a, b in zip(hor, sun_c))); shade = grey(tuple(.42 * a + .40 * b + .05 for a, b in zip(hor, zen)))
+    if name == "night": light, shade = (.085, .115, .19, 1), (.012, .018, .036, 1)          # under the moon
     lit = _between(T, _maths(T, "SUBTRACT", n[0], n[1]), -.05, .07); far = _mix(T, .35, light, shade); cloud = _mix(T, lit, shade, _mix(T, _between(T, near, -.5, .9), far, light)); thick = _between(T, n[0], .50 - .22 * cover, .72 - .24 * cover)
-    col = _mix(T, _maths(T, "MULTIPLY", thick, _between(T, z, .01, .16, 0, .88)), ramp, cloud); halo = _maths(T, "MULTIPLY", _maths(T, "POWER", _maths(T, "MAXIMUM", near, 0.0), 26.0), .55 * (1 - cover)); col = _node(T, "MixRGB", {0: 1.0, 1: col, 2: _mix(T, halo, (0, 0, 0, 1), (*sun_c, 1))}, blend_type="ADD").outputs[0]
+    col = _mix(T, _maths(T, "MULTIPLY", thick, _between(T, z, .01, .16, 0, .88)), ramp, cloud); halo = _maths(T, "MULTIPLY", _maths(T, "POWER", _maths(T, "MAXIMUM", near, 0.0), 26.0), (.10 if name == "night" else .55) * (1 - cover)); col = _node(T, "MixRGB", {0: 1.0, 1: col, 2: _mix(T, halo, (0, 0, 0, 1), (*sun_c, 1))}, blend_type="ADD").outputs[0]
     T.links.new(col, bg.inputs[0])
     for o in s.scene.objects:
         if o.type == "LIGHT" and o.data.type == "SUN" and o.name.startswith("Sun"): o.data.angle = math.radians(2.2 + 10 * cover)          # softer edges of the shadows; hardly any under a closed sky
