@@ -1,6 +1,6 @@
 {
-  "checked_at": "2026-12-29T11:12:25.367939+00:00",
-  "followers": 162,
+  "checked_at": "2026-12-29T11:37:54.591791+00:00",
+  "followers": 167,
   "videos": {
     "7723504379327761684": {
       "region": "SA",
@@ -63,7 +63,7 @@
         "24": 210,
         "48": 213
       },
-      "views": 224,
+      "views": 228,
       "likes": 4,
       "comments": 0,
       "shares": 3
@@ -138,7 +138,8 @@
       "by_age": {
         "6": 3,
         "12": 3,
-        "24": 5
+        "24": 5,
+        "48": 5
       },
       "views": 5,
       "likes": 1,
@@ -218,7 +219,7 @@
     "7724331863036284168": {
       "region": "PK",
       "by_age": {},
-      "views": 7,
+      "views": 8,
       "likes": 0,
       "comments": 0,
       "shares": 0
@@ -228,7 +229,7 @@
       "by_age": {
         "12": 40
       },
-      "views": 40,
+      "views": 41,
       "likes": 1,
       "comments": 0,
       "shares": 0
@@ -238,7 +239,7 @@
       "by_age": {
         "12": 202
       },
-      "views": 203,
+      "views": 204,
       "likes": 2,
       "comments": 0,
       "shares": 0
@@ -248,7 +249,7 @@
       "by_age": {
         "12": 207
       },
-      "views": 214,
+      "views": 216,
       "likes": 3,
       "comments": 0,
       "shares": 0
@@ -270,7 +271,7 @@
         "3": 0,
         "6": 0
       },
-      "views": 0,
+      "views": 2,
       "likes": 0,
       "comments": 0,
       "shares": 0
@@ -286,8 +287,8 @@
       "views_total": 719
     },
     "2026-12-29": {
-      "followers": 162,
-      "views_total": 1226
+      "followers": 167,
+      "views_total": 1237
     }
   }
 }
