@@ -1,7 +1,7 @@
 {
-  "checked_at": "2026-12-29T22:55:10.370746+00:00",
-  "checks": 650,
-  "passed": 641,
+  "checked_at": "2026-12-29T23:57:58.634786+00:00",
+  "checks": 695,
+  "passed": 687,
   "areas": {
     "Scripts": [
       159,
@@ -40,7 +40,7 @@
       6
     ],
     "Engagement": [
-      2,
+      3,
       4
     ],
     "Market": [
@@ -62,6 +62,14 @@
     "Dashboard": [
       9,
       9
+    ],
+    "Rehearsal": [
+      15,
+      15
+    ],
+    "Video": [
+      30,
+      30
     ]
   },
   "found": [
@@ -86,19 +94,14 @@
       "found": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio"
     },
     {
-      "area": "Engagement",
-      "should": "youtube: one reaction or more in fifty views",
-      "found": "3 on 174 views"
-    },
-    {
       "area": "Growth",
       "should": "tiktok: newer films are not seen less than older ones",
-      "found": "6 views a film instead of 95"
+      "found": "6 views a film instead of 96"
     },
     {
       "area": "Engagement",
       "should": "tiktok: one reaction or more in fifty views",
-      "found": "24 on 1327 views"
+      "found": "24 on 1330 views"
     },
     {
       "area": "Numbers",
@@ -111,7 +114,7 @@
       "found": "not given"
     }
   ],
-  "rounds": 53,
+  "rounds": 58,
   "history": [
     [
       "2026-12-28T19:11:03.972732+00:00",
@@ -377,6 +380,31 @@
       "2026-12-29T22:55:10.370746+00:00",
       641,
       650
+    ],
+    [
+      "2026-12-29T23:51:58.391133+00:00",
+      651,
+      659
+    ],
+    [
+      "2026-12-29T23:53:28.837631+00:00",
+      660,
+      668
+    ],
+    [
+      "2026-12-29T23:54:58.651690+00:00",
+      669,
+      677
+    ],
+    [
+      "2026-12-29T23:56:28.651615+00:00",
+      678,
+      686
+    ],
+    [
+      "2026-12-29T23:57:58.634786+00:00",
+      687,
+      695
     ]
   ]
 }
