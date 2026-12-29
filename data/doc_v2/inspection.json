@@ -1,10 +1,10 @@
 {
-  "checked_at": "2026-12-29T20:06:54.835884+00:00",
-  "checks": 648,
-  "passed": 636,
+  "checked_at": "2026-12-29T20:22:39.823223+00:00",
+  "checks": 649,
+  "passed": 640,
   "areas": {
     "Scripts": [
-      156,
+      159,
       159
     ],
     "Topics": [
@@ -20,7 +20,7 @@
       35
     ],
     "Files": [
-      161,
+      162,
       162
     ],
     "Production": [
@@ -40,7 +40,7 @@
       6
     ],
     "Engagement": [
-      3,
+      2,
       4
     ],
     "Market": [
@@ -52,8 +52,8 @@
       38
     ],
     "Safety": [
-      18,
-      18
+      19,
+      19
     ],
     "Accounts": [
       4,
@@ -65,26 +65,6 @@
     ]
   },
   "found": [
-    {
-      "area": "Scripts",
-      "should": "Franklin's lost expedition: both scripts say the same words",
-      "found": "डिकेंस ने अपनी मैगज़ीन में लिखा कि ये जंगली लोगों की कहानियाँ हैं।"
-    },
-    {
-      "area": "Scripts",
-      "should": "Chicxulub crater: both scripts say the same words",
-      "found": "नौ साल बाद एक स्टूडेंट, एलन हिल्डेब्रैंड, उसी गड्ढे को ढूँढ रहा था।"
-    },
-    {
-      "area": "Scripts",
-      "should": "Robert Fortune: both scripts say the same words",
-      "found": "ये चीज़ थी ओपियम, यानी अफ़ीम।; नया साथी था सिंग हू, जो कहानियाँ बनाने में माहिर था।"
-    },
-    {
-      "area": "Files",
-      "should": "20261228-history-civi-11dd5f5d-part-06: the subtitles en_vtt opens",
-      "found": "answer 429, 0.0 MB"
-    },
     {
       "area": "Posting",
       "should": "youtube: at least an hour between two posts",
@@ -106,14 +86,19 @@
       "found": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio"
     },
     {
+      "area": "Engagement",
+      "should": "youtube: one reaction or more in fifty views",
+      "found": "3 on 165 views"
+    },
+    {
       "area": "Growth",
       "should": "tiktok: newer films are not seen less than older ones",
-      "found": "6 views a film instead of 94"
+      "found": "6 views a film instead of 95"
     },
     {
       "area": "Engagement",
       "should": "tiktok: one reaction or more in fifty views",
-      "found": "23 on 1297 views"
+      "found": "23 on 1309 views"
     },
     {
       "area": "Numbers",
@@ -126,7 +111,7 @@
       "found": "not given"
     }
   ],
-  "rounds": 16,
+  "rounds": 17,
   "history": [
     [
       "2026-12-28T19:11:03.972732+00:00",
@@ -207,6 +192,11 @@
       "2026-12-29T20:06:54.835884+00:00",
       636,
       648
+    ],
+    [
+      "2026-12-29T20:22:39.823223+00:00",
+      640,
+      649
     ]
   ]
 }
