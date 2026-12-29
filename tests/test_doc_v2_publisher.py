@@ -179,6 +179,9 @@ class Posting(unittest.TestCase):
                 now = dict(row); go = lambda: P.swap_facebook(row, self.d, lambda **f: now.update(f), NOW)
                 if refuses: self.assertRaises(RuntimeError, go); self.assertEqual((now["url"], now["swap"], steps), ("https://facebook.com/1", "", []))
                 else: go(); self.assertEqual((now["url"], now["video_url"], now["swap"], steps), ("https://facebook.com/2", "tall.mp4", "", ["upload tall.mp4", "delete 1"]))
+                if not refuses:
+                    self.assertEqual(datetime.fromisoformat(now["publish_at"]), NOW.replace(microsecond=0) + timedelta(minutes=25)); steps.clear(); row["swap_at"] = (NOW + timedelta(days=2)).isoformat(); go(); del row["swap_at"]
+                    self.assertEqual(datetime.fromisoformat(now["publish_at"]), NOW.replace(microsecond=0) + timedelta(days=2))
 
     def test_a_big_film_goes_to_facebook_in_pieces(self):
         f = self.d / "film.mp4"; f.write_bytes(bytes(range(250))); got, last = [], {}

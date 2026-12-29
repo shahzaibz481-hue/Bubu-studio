@@ -205,7 +205,9 @@
       }
     ],
     "edit": false,
-    "edit_error": ""
+    "edit_error": "",
+    "swap": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261225-business-bil-65565d7f/main_v3.mp4",
+    "swap_at": "2027-01-01T10:00:00+05:00"
   },
   {
     "key": "doc2-20261225-business-bil-65565d7f-part-01|tiktok",
@@ -1077,7 +1079,9 @@
       }
     ],
     "edit": false,
-    "edit_error": ""
+    "edit_error": "",
+    "swap": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261225-business-bil-65565d7f/short-01_v2.mp4",
+    "swap_at": "2026-12-30T17:30:00+05:00"
   },
   {
     "key": "doc2-20261225-business-bil-65565d7f-short-02|youtube",
@@ -1316,7 +1320,9 @@
       }
     ],
     "edit": false,
-    "edit_error": ""
+    "edit_error": "",
+    "swap": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261225-business-bil-65565d7f/short-02_v2.mp4",
+    "swap_at": "2027-01-02T15:30:00+05:00"
   },
   {
     "key": "doc2-20261226-hidden-world-f2467d59|youtube",
@@ -2495,7 +2501,9 @@
     "audience_checked": false,
     "seen_public": false,
     "edit": false,
-    "edit_error": ""
+    "edit_error": "",
+    "swap": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/short-01_v2.mp4",
+    "swap_at": "2026-12-31T15:30:00+05:00"
   },
   {
     "key": "doc2-20261226-hidden-world-f2467d59-short-02|youtube",
@@ -2787,7 +2795,9 @@
     "audience_checked": false,
     "seen_public": false,
     "edit": false,
-    "edit_error": ""
+    "edit_error": "",
+    "swap": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/short-02_v2.mp4",
+    "swap_at": "2027-01-01T17:30:00+05:00"
   },
   {
     "key": "doc2-20261227-hidden-world-e326a727|youtube",
@@ -2919,7 +2929,9 @@
         "status": "published",
         "error": ""
       }
-    ]
+    ],
+    "swap": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261227-hidden-world-e326a727/facebook.mp4",
+    "swap_at": "2026-12-30T10:00:00+05:00"
   },
   {
     "key": "doc2-20261227-hidden-world-e326a727-part-01|tiktok",
@@ -3651,7 +3663,9 @@
         "status": "published",
         "error": ""
       }
-    ]
+    ],
+    "swap": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261227-hidden-world-e326a727/short-01.mp4",
+    "swap_at": "2026-12-31T17:30:00+05:00"
   },
   {
     "key": "doc2-20261227-hidden-world-e326a727-short-02|youtube",
@@ -3855,7 +3869,9 @@
         "status": "published",
         "error": ""
       }
-    ]
+    ],
+    "swap": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261227-hidden-world-e326a727/short-02.mp4",
+    "swap_at": "2027-01-02T10:00:00+05:00"
   },
   {
     "key": "doc2-20261228-history-civi-11dd5f5d-short-01|youtube",
@@ -4058,7 +4074,9 @@
         "status": "published",
         "error": ""
       }
-    ]
+    ],
+    "swap": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261228-history-civi-11dd5f5d/short-01.mp4",
+    "swap_at": "2026-12-30T15:30:00+05:00"
   },
   {
     "key": "doc2-20261228-history-civi-11dd5f5d-short-02|youtube",
@@ -4267,7 +4285,9 @@
         "status": "published",
         "error": ""
       }
-    ]
+    ],
+    "swap": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261228-history-civi-11dd5f5d/short-02.mp4",
+    "swap_at": "2027-01-01T15:30:00+05:00"
   },
   {
     "key": "doc2-20261228-history-civi-11dd5f5d|youtube",
@@ -4404,7 +4424,9 @@
         "status": "published",
         "error": ""
       }
-    ]
+    ],
+    "swap": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261228-history-civi-11dd5f5d/facebook.mp4",
+    "swap_at": "2026-12-31T10:00:00+05:00"
   },
   {
     "key": "doc2-20261228-history-civi-11dd5f5d-part-01|tiktok",

@@ -238,10 +238,10 @@ def cancel_facebook(row: dict[str, Any]) -> None:
 
 def swap_facebook(row: dict[str, Any], folder: Path, save: Callable[..., Any], now: datetime) -> None:
     """Put a better file of the same film on Facebook in place of a post that is out, when the owner asked for it ("swap" is
-    the new file's address). The new post is made first, so a refused upload leaves the old one standing."""
+    the new file's address, "swap_at" the hour if it is to come later). The new post is made first, so a refused upload leaves the old one standing."""
     import requests
     from bot import publish
-    old = row["url"]; at = (now + timedelta(minutes=25)).astimezone(timezone(timedelta(hours=5))).isoformat(timespec="seconds"); save(swap="", swapped_from=old)      # noted first: a broken run never posts it twice
+    old = row["url"]; at = max(now + timedelta(minutes=25), datetime.fromisoformat(row.get("swap_at") or now.isoformat())).astimezone(timezone(timedelta(hours=5))).isoformat(timespec="seconds"); save(swap="", swapped_from=old)      # noted first: a broken run never posts it twice
     new = upload({**row, "video_url": row["swap"], "publish_at": at}, folder); save(status="scheduled", url=new, video_url=row["swap"], publish_at=at, error="", edit=False)
     r = requests.delete(f"https://graph.facebook.com/v21.0/{old.rstrip('/').rsplit('/', 1)[1]}", params={"access_token": publish._fb_page_token(os.environ["FB_PAGE_ID"], os.environ["FB_PAGE_TOKEN"])}, timeout=60)
     if not (r.ok and r.json().get("success")): save(error=f"The old post is still there: {old}"); raise RuntimeError(f"Facebook refused to delete the old post: HTTP {r.status_code}")
