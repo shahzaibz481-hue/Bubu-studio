@@ -1030,10 +1030,10 @@
     "platform": "facebook",
     "mode": "short",
     "route": "api",
-    "status": "published",
-    "publish_at": "2026-12-26T13:00:00+05:00",
+    "status": "scheduled",
+    "publish_at": "2026-12-30T17:30:00+05:00",
     "tries": 2,
-    "url": "https://facebook.com/1159878953313328",
+    "url": "https://facebook.com/3006394863087490",
     "error": "",
     "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261225-business-bil-65565d7f/short-01_v2.mp4",
     "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261225-business-bil-65565d7f/short-01.jpg",
@@ -1044,7 +1044,7 @@
     "approved_at": "2026-12-26T04:20:11.364199+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-26T03:29:44.084596+00:00",
-    "updated_at": "2026-12-29T18:28:04.265623+00:00",
+    "updated_at": "2026-12-29T18:28:13.954364+00:00",
     "history": [
       {
         "at": "2026-12-26T03:29:45.742619+00:00",
@@ -1089,6 +1089,12 @@
       },
       {
         "at": "2026-12-29T18:28:04.265636+00:00"
+      },
+      {
+        "at": "2026-12-29T18:28:13.954380+00:00",
+        "status": "scheduled",
+        "url": "https://facebook.com/3006394863087490",
+        "error": ""
       }
     ],
     "edit": false,
