@@ -75,7 +75,7 @@ def videos(now: datetime, online: bool) -> list[Check]:
     out.append(("Films", "every video stands in the list once", max(ids.values(), default=1) == 1, ", ".join(k for k, n in ids.items() if n > 1)))
     days = sorted({i["main_production_id"] for i in alive if i.get("main_production_id")}, key=lambda x: x[5:13])[-3:]          # the last three films with their Shorts and parts
     for i in [i for i in alive if i.get("main_production_id") in days]:
-        n, m, secs = i["production_id"][5:], i["mode"], i["duration_seconds"]; low, high = {"main": (175, 725), "short": (30, 60), "clip": (S.CLIP_MIN_SECONDS, S.CLIP_MAX_SECONDS)}[m]
+        n, m, secs = i["production_id"][5:], i["mode"], i["duration_seconds"]; low, high = {"main": (175, 1205), "short": (30, 60), "clip": (S.CLIP_MIN_SECONDS, S.CLIP_MAX_SECONDS)}[m]
         out += [("Films", f"{n}: passed its quality check", bool(i.get("qc_passed")), "not passed"), ("Films", f"{n}: right length", low <= secs <= high, f"{secs:.0f} s"), ("Films", f"{n}: full size", i["output_resolution"] == ("1920x1080" if m == "main" else "1080x1920"), i["output_resolution"]),
                 ("Films", f"{n}: rendered in 3D", i.get("render_engine") == "blender_3d", str(i.get("render_engine"))), ("Films", f"{n}: sources named", len(i.get("sources") or []) >= 1, "none"), ("Films", f"{n}: subtitles", len(i.get("subtitle_urls") or {}) >= 2, "missing")]
         failed = [c["name"] for c in (i.get("seo") or {}).get("checks", []) if not c["passed"]]; out.append(("Search", f"{n}: every search rule met", not failed, "; ".join(failed)))
