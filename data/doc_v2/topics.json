@@ -345,5 +345,26 @@
         "url": "https://www.nationalgeographic.com/culture/article/arctic-shipwreck-frozen-astounds-archaeologists"
       }
     ]
+  },
+  {
+    "production_id": "doc2-20261229-mystery-unso-b7f24b61",
+    "pack_id": "db-cooper-vanished-hijacker",
+    "topic": "D. B. Cooper: The Man Who Jumped and Vanished",
+    "category_slug": "mystery-unsolved",
+    "subject": "D. B. Cooper",
+    "series_topic_id": null,
+    "status": "in_production",
+    "sources": [
+      {
+        "id": "fbi",
+        "title": "FBI: A Byte Out of History, D.B. Cooper",
+        "url": "https://archives.fbi.gov/archives/news/stories/2006/november/dbcooper_112406"
+      },
+      {
+        "id": "wiki",
+        "title": "Wikipedia: D. B. Cooper",
+        "url": "https://en.wikipedia.org/wiki/D._B._Cooper"
+      }
+    ]
   }
 ]
