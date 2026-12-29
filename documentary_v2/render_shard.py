@@ -63,6 +63,7 @@ SMALL_LONG = (60, 75)      # the same for a film of 18 to 20 minutes, which has 
 
 def size_of(plan: dict[str, Any], fine: bool) -> int:
     """Per cent of the full size at which a frame of this video is drawn."""
+    if plan.get("percent"): return int(plan["percent"])          # a clip for judging a look
     if min(plan["width"], plan["height"]) < 1080: return 100
     return SMALL_LONG[not fine] if sum(x["frames"] for x in plan["shots"]) > 900 * plan["fps"] else SMALL if fine else 100
 
@@ -74,7 +75,7 @@ def full_size(im: Image.Image, w: int, h: int) -> Image.Image:
 def render(plan: dict[str, Any], a: int, b: int, out: Path, deadline: float | None = None) -> int:
     """Render global frames [a, b); returns how many are still missing."""
     import bpy
-    from documentary_v2 import scenes
+    from documentary_v2 import cinema, scenes
     from documentary_v2.finer import finish
     out.mkdir(parents=True, exist_ok=True); start = 0; missing = 0
     for shot in plan["shots"]:
@@ -83,13 +84,13 @@ def render(plan: dict[str, Any], a: int, b: int, out: Path, deadline: float | No
             fine = bool((shot.get("params") or {}).get("fine")) and not shot["scene"].startswith("pic_")
             stage = scenes.build(shot, n, plan["fps"], plan["width"], plan["height"], out / "cache")
             bpy.context.scene.render.resolution_percentage = size_of(plan, fine)
-            t0, done = time.time(), 0
+            t0, done, blurred = time.time(), 0, bool((shot.get("params") or {}).get("blur"))
             for f in todo:
                 if deadline and time.time() > deadline: missing += len(todo) - done; break
-                stage.update(f - start); raw = out / "raw.png"
+                stage.update(f - start) if not blurred else cinema.motion(stage, f - start); raw = out / "raw.png"
                 bpy.context.scene.render.filepath = str(raw); bpy.ops.render.render(write_still=True)
                 tmp = out / f"f_{f:06d}.tmp.jpg"; big = full_size(Image.open(raw), plan["width"], plan["height"])
-                grade(finish(big) if fine else big, fade_at(shot, f - start, plan["fps"]), 1.0 if shot["scene"].startswith("pic_") else 1.52, plan.get("tint") or (1, 1, 1), (shot.get("params") or {}).get("credit", "")).save(tmp, quality=96, subsampling=0); tmp.replace(out / f"f_{f:06d}.jpg"); done += 1
+                grade(finish(big) if fine or blurred else big, fade_at(shot, f - start, plan["fps"]), 1.0 if shot["scene"].startswith("pic_") else 1.52, plan.get("tint") or (1, 1, 1), (shot.get("params") or {}).get("credit", "")).save(tmp, quality=96, subsampling=0); tmp.replace(out / f"f_{f:06d}.jpg"); done += 1
             print(f"[render] {shot['id']} {shot['scene']}: {done}/{len(todo)} frames, {(time.time() - t0) / max(1, done):.1f}s each", flush=True)
         start += n
     return missing

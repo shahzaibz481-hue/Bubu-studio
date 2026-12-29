@@ -857,6 +857,8 @@ from documentary_v2 import scenes_real      # noqa: E402  (needs Blender, like t
 SCENES.update(scenes_real.REAL)
 from documentary_v2 import scenes_story      # noqa: E402
 SCENES.update(scenes_story.STORY)
+from documentary_v2 import cinema      # noqa: E402
+SCENES["desert_drive"] = cinema.desert_drive
 
 
 def build(shot: dict[str, Any], frames: int, fps: int, width: int, height: int, cache: Path | None = None) -> Stage:

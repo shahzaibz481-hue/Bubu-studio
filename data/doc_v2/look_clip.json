@@ -2,70 +2,83 @@
  "fps": 24,
  "width": 1280,
  "height": 720,
+ "percent": 70,
  "tint": [
-  1.06,
-  0.96,
-  1.0
+  1,
+  1,
+  1
  ],
  "shots": [
   {
    "id": "1-1",
-   "scene": "airplane",
+   "scene": "desert_drive",
    "cam": 0,
    "params": {
-    "style": "jet",
-    "fine": {
-     "rain": 0,
-     "stones": 0
-    },
-    "sky": "night"
+    "start": 20,
+    "dust": 1.35,
+    "blur": true
    },
-   "frames": 139,
-   "seed": 11
+   "frames": 96,
+   "seed": 7,
+   "samples": 16,
+   "fade_in": 0.3
   },
   {
    "id": "1-2",
-   "scene": "coins",
+   "scene": "desert_drive",
    "cam": 1,
    "params": {
-    "fine": {
-     "rain": 0
-    }
+    "start": 90,
+    "dust": 1.35,
+    "blur": true
    },
-   "frames": 141,
-   "seed": 12
+   "frames": 66,
+   "seed": 7,
+   "samples": 16
   },
   {
    "id": "1-3",
-   "scene": "mountains",
-   "cam": 1,
+   "scene": "desert_drive",
+   "cam": 2,
    "params": {
-    "mirror": true,
-    "fine": {
-     "rain": 0,
-     "stones": 0,
-     "fog": 0.01,
-     "trees": 1
-    },
-    "sky": "night"
+    "start": 160,
+    "dust": 1.35,
+    "blur": true
    },
-   "frames": 64,
-   "seed": 13
+   "frames": 66,
+   "seed": 7,
+   "samples": 16
   },
   {
    "id": "1-4",
-   "scene": "airplane",
-   "cam": 1,
+   "scene": "desert_drive",
+   "cam": 3,
    "params": {
-    "style": "jet",
+    "start": 235,
+    "dust": 1.35,
+    "blur": true
+   },
+   "frames": 48,
+   "seed": 7,
+   "samples": 16
+  },
+  {
+   "id": "1-5",
+   "scene": "lighthouse",
+   "cam": 0,
+   "params": {
     "fine": {
-     "rain": 0,
-     "stones": 0
+     "rain": 1,
+     "stones": 60,
+     "fog": 0.02,
+     "wet": 1
     },
-    "sky": "night"
+    "sky": "night",
+    "blur": true
    },
    "frames": 84,
-   "seed": 14,
+   "seed": 21,
+   "samples": 14,
    "fade_out": 0.6
   }
  ]
