@@ -1,6 +1,6 @@
 {
-  "checked_at": "2026-12-29T08:25:27.191089+00:00",
-  "checks": 604,
+  "checked_at": "2026-12-29T10:00:09.274379+00:00",
+  "checks": 605,
   "passed": 597,
   "areas": {
     "Scripts": [
@@ -36,7 +36,7 @@
       11
     ],
     "Growth": [
-      4,
+      3,
       5
     ],
     "Engagement": [
@@ -52,8 +52,8 @@
       35
     ],
     "Safety": [
-      17,
-      17
+      18,
+      18
     ],
     "Accounts": [
       4,
@@ -68,7 +68,7 @@
     {
       "area": "Posting",
       "should": "youtube: at least an hour between two posts",
-      "found": "Lake Vostok: The Lake Buried Under 4 km of Ice | Urdu Hindi Documentary and There Is a Giant Lake Under This Ice, 2026-12-28T20:00:00+05:00"
+      "found": "4 किलोमीटर बर्फ़ के नीचे छुपी झील में क्या है? | Lake Vostok Urdu Hindi Documentary and There Is a Giant Lake Under This Ice, 2026-12-28T20:00:00+05:00"
     },
     {
       "area": "Numbers",
@@ -86,14 +86,19 @@
       "found": "0.9 s"
     },
     {
+      "area": "Growth",
+      "should": "tiktok: newer films are not seen less than older ones",
+      "found": "58 views a film instead of 93"
+    },
+    {
       "area": "Engagement",
       "should": "tiktok: one reaction or more in fifty views",
-      "found": "22 on 1212 views"
+      "found": "22 on 1217 views"
     },
     {
       "area": "Numbers",
       "should": "instagram: views of every posted film are known",
-      "found": "0 of 24"
+      "found": "0 of 25"
     },
     {
       "area": "Growth",
@@ -101,7 +106,7 @@
       "found": "not given"
     }
   ],
-  "rounds": 8,
+  "rounds": 9,
   "history": [
     [
       "2026-12-28T19:11:03.972732+00:00",
@@ -142,6 +147,11 @@
       "2026-12-29T08:25:27.191089+00:00",
       597,
       604
+    ],
+    [
+      "2026-12-29T10:00:09.274379+00:00",
+      597,
+      605
     ]
   ]
 }
