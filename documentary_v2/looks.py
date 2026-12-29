@@ -18,7 +18,7 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import unquote
 
-from documentary_v2 import imagery, packs, places, relief
+from documentary_v2 import finer, imagery, packs, places, relief
 
 REST = 8                 # films before a ready-made scene may come back
 KEEP = 150               # films remembered
@@ -111,7 +111,7 @@ def scout(pack: dict[str, Any]) -> dict[str, Any]:
 def thin(pack_id: str, stock: dict[str, Any]) -> bool: return stock.get(pack_id, {}).get("pictures", ENOUGH) < ENOUGH
 
 
-def dress(pack: dict[str, Any], bundle: Path, remembered: list[dict[str, Any]], pid: str, collect: Any = None, tries: int = 1, new_places: bool = True, palette: str = "") -> tuple[dict[str, Any], dict[str, Any]]:
+def dress(pack: dict[str, Any], bundle: Path, remembered: list[dict[str, Any]], pid: str, collect: Any = None, tries: int = 1, new_places: bool = True, palette: str = "", fine: bool = False) -> tuple[dict[str, Any], dict[str, Any]]:
     """The same script with a look of its own. Returns the pack for this film and what has to be remembered about it."""
     out = copy.deepcopy(pack); rng = random.Random(int(hashlib.sha1(pid.encode()).hexdigest()[:8], 16)); past = [r for r in remembered if r["pid"] != pid]; near = past[-REST:]; sections = out["chapters"] + out["shorts"]; [sec.update(shots=[s for s in sec['shots'] if s['scene'] in packs.DATA_SCENES | places.OLD_LOOK]) for sec in sections if not new_places]; texts = told(sections); everything = " ".join(texts); subject = pack.get("subject") or pack["title_en"]; folder = bundle / "look"; folder.mkdir(parents=True, exist_ok=True)
     mood = mood_of(everything); suits = [p for p in PALETTES if p[0] in FITTING[mood]]; pal = next((p for p in PALETTES if p[0] == palette), None) or least_used(suits, [p[0] for p in suits], [r.get("palette", "") for r in past], rng); ways = least_used(WAYS, ["+".join(w) for w in WAYS], [r.get("ways", "") for r in past], rng); mid = tuple(int(pal[2][i:i + 2], 16) / 255 for i in (1, 3, 5)); tones = (pal[1], pal[3], "#" + "".join(f"{round((.62 * c + .38 * w) * 255):02x}" for c, w in zip(mid, (.60, .50, .40))))      # old prints: warm, with a touch of the film's colour
@@ -179,6 +179,7 @@ def dress(pack: dict[str, Any], bundle: Path, remembered: list[dict[str, Any]], 
                 p, closer = given[c, j]; way = "pic_depth" if j == 0 or shown % 5 in (0, 3) or closer else ways[rooms % 2]; way = "pic_depth" if way == last and way != "pic_depth" else way; upright = c < len(out["chapters"]) and p.get("ratio", 1.5) < 1.15 and not closer; way = next((w for w in ways if w not in (last, "pic_tiles")), "pic_hall") if upright else way; file = p["detail"] if closer else p["file"];      # a wide shot of an upright picture would cut off heads: it is hung up or laid down whole
                 order = [way, *(w for w in ("pic_depth", *ways, "pic_hall", "pic_wall", "pic_table", "pic_tiles") if j or w != "pic_tiles")]; way = next((w for w in order if (w, file) not in as_seen), way); as_seen.add((way, file)); others = [q["file"] for q in sorted(pics, key=lambda q: -len(set(q["words"]) & imagery.stems(texts[c]))) if q is not p and not q.get("thing")][:4]
                 x = {"scene": way, "cam": (turns[1] + shown) % 3, "weight": 1.0, "params": {"file": f"look/{file}", "credit": p["credit"], "tone": [round(v, 3) for v in mid], "mood": mood, **({"hook": True} if j == 0 and (c == 0 or c >= len(out["chapters"])) else {}), **({"blast": True} if loud[c] and shown % 3 == 1 else {}), **({"more": [f"look/{o}" for o in others]} if way in ("pic_wall", "pic_table", "pic_hall") else {})}}; shown += 1; rooms += way != "pic_depth"
+            if x is not None and fine and places.modelled(x) and x["scene"] not in packs.DATA_SCENES: x = {**x, "params": {**(x.get("params") or {}), "fine": (w := finer.told(x["scene"], said[c, j])), **({"sky": "night"} if finer.DARK.search(texts[c]) and x["scene"] in finer.OPEN and places.has_sky(places.name_of(x)) else {})}}      # weather only while it is spoken of; night for a whole chapter that plays at night
             if x is not None: shots.append({**x, "at": round(places.beats(sec["lines"], SHOTS["main"])[j][0], 3)}); last = x["scene"]
         while len(shots) < 3:            # too few pictures: the landscape from another side, then the scenes the script asked for
             extra = earth(c) if landed < 9 else None; asked = [s for s in sec["shots"] if s["scene"] not in packs.DATA_SCENES and not any(y["scene"] == s["scene"] and y.get("cam") == s.get("cam") for y in shots)]; asked.sort(key=lambda s: (s["scene"] in seen, s["scene"] in [y["scene"] for y in shots]))

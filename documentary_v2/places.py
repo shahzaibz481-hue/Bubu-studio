@@ -93,7 +93,7 @@ def fitting(section: str, film: str, asked: tuple[str, ...] = ()) -> list[tuple[
 def extras(name: str, section: str, film: str = "") -> dict[str, Any]:
     """Details of a place that follow from the words: money that falls, a jet instead of propellers."""
     if name == "coins": return {"crash": True} if re.search(r"crash|collaps|ruin|worthless|bankrupt|\bfell\b|\blost\b|debt", section, re.I) else {}
-    if name == "airplane": return {"style": "jet"} if re.search(r"(19[6-9]|20)\d\d|\bjet\b", section, re.I) else {}
+    if name == "airplane": return {"style": "jet"} if re.search(r"(19[6-9]|20)\d\d|\bjet\b", section, re.I) or min(re.findall(r"\b(?:1[5-9]|20)\d\d\b", film), default="0") >= "1960" else {}      # a story of 1971 has no propellers in any chapter
     if name == "moon_ship": return {"leak": True} if re.search(r"oxygen|explo|\bbang\b|streaming|blew|\btank\b", section, re.I) else {}
     if name == "jungle_temple": return {"style": "khmer"} if re.search(r"angkor|khmer|cambodia", film or section, re.I) else {}      # never a Maya pyramid in Cambodia
     if name == "auction_room": return {"prize": "bulb" if re.search(r"tulip|bulb", section, re.I) else "book"}

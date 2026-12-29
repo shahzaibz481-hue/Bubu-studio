@@ -1,6 +1,72 @@
-{"fps": 24, "width": 1920, "height": 1080, "shots": [
- {"id": "1", "scene": "night_village", "cam": 0, "seed": 5, "frames": 96, "params": {"fine": true}},
- {"id": "2", "scene": "canal_town", "cam": 0, "seed": 5, "frames": 84, "params": {"fine": true}},
- {"id": "3", "scene": "cave", "cam": 0, "seed": 5, "frames": 90, "params": {"fine": true}},
- {"id": "4", "scene": "laboratory", "cam": 0, "seed": 5, "frames": 90, "params": {"fine": true}},
- {"id": "5", "scene": "night_village", "cam": 0, "seed": 5, "frames": 36, "params": {}}]}
+{
+ "fps": 24,
+ "width": 1280,
+ "height": 720,
+ "tint": [
+  1.06,
+  0.96,
+  1.0
+ ],
+ "shots": [
+  {
+   "id": "1-1",
+   "scene": "airplane",
+   "cam": 0,
+   "params": {
+    "style": "jet",
+    "fine": {
+     "rain": 0,
+     "stones": 0
+    },
+    "sky": "night"
+   },
+   "frames": 139,
+   "seed": 11
+  },
+  {
+   "id": "1-2",
+   "scene": "coins",
+   "cam": 1,
+   "params": {
+    "fine": {
+     "rain": 0
+    }
+   },
+   "frames": 141,
+   "seed": 12
+  },
+  {
+   "id": "1-3",
+   "scene": "mountains",
+   "cam": 1,
+   "params": {
+    "mirror": true,
+    "fine": {
+     "rain": 0,
+     "stones": 0,
+     "fog": 0.01,
+     "trees": 1
+    },
+    "sky": "night"
+   },
+   "frames": 64,
+   "seed": 13
+  },
+  {
+   "id": "1-4",
+   "scene": "airplane",
+   "cam": 1,
+   "params": {
+    "style": "jet",
+    "fine": {
+     "rain": 0,
+     "stones": 0
+    },
+    "sky": "night"
+   },
+   "frames": 84,
+   "seed": 14,
+   "fade_out": 0.6
+  }
+ ]
+}

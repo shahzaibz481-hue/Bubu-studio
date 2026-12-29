@@ -1,26 +1,54 @@
 """A finer picture for the 3D scenes: real depth in the surfaces, bevelled edges, small things on the ground, mirrors of standing
-water, fog that light falls through, glow around lights, rain where the scene has it, and a film's colours at the end.
+water, fog that light falls through, glow around lights, rain when the story has it.
 
-`apply` works on a scene that is already built, so every place in the library gets it. What a scene needs is in PLACES."""
+`apply` works on a scene that is already built, so every place in the library gets it. PLACES says what always belongs to a place;
+rain, fog and wet ground come from `told`: only when the words spoken at that moment mention them (owner's wish, 29 December)."""
 from __future__ import annotations
 
 import math
 import random
+import re
 from typing import Any
 
-# rain: how much; wet: how much of the ground is standing water; fog: density of the air; stones: small things on the ground
+# What belongs to a place at any time. wet: how much of the ground is standing water; stones: small things on the ground.
 PLACES: dict[str, dict[str, float]] = {
-    "night_village": {"rain": 1.0, "wet": .62, "fog": .008, "stones": 260}, "ship_deck": {"rain": .9, "wet": .55, "fog": .008}, "castle": {"rain": .8, "wet": .5, "fog": .006, "stones": 260},
-    "canal_town": {"rain": .7, "wet": .5, "fog": .004}, "lighthouse": {"wet": .4, "fog": .006}, "ice_camp": {"fog": .006, "stones": 120}, "ice_ship": {"fog": .006}, "clay_army": {"fog": .006, "stones": 240}, "cave": {"wet": .55, "fog": .020, "stones": 160},
-    "cave_jungle": {"wet": .4, "fog": .012}, "jungle_temple": {"wet": .35, "fog": .010, "stones": 200}, "laboratory": {"wet": 0, "fog": .010}, "factory": {"wet": .35, "fog": .012}, "great_bath": {"wet": .30, "fog": .003, "stones": 120}, "train": {"fog": .003, "stones": 200},
+    "night_village": {"grass": 700, "stones": 220}, "castle": {"grass": 700, "stones": 220}, "clay_army": {"stones": 200}, "cave": {"wet": .5, "stones": 140}, "jungle_temple": {"stones": 180}, "great_bath": {"stones": 100}, "train": {"grass": 700, "stones": 200},
+    "ancient_city": {"stones": 200}, "excavation": {"stones": 240}, "desert_pyramid": {"stones": 200}, "old_well": {"stones": 180}, "river_city": {"stones": 160}, "drain": {"stones": 120}, "ice_camp": {"stones": 60}, "lighthouse": {"grass": 500, "stones": 120}, "tulip_field": {"grass": 300}, "canal_town": {}, "modern_city": {},
 }
+# Weather comes only from the words that are spoken while the shot is seen, and only where there is a sky, never as rain on polar ice or in space.
+OPEN = {"night_village", "ship_deck", "castle", "canal_town", "lighthouse", "clay_army", "jungle_temple", "great_bath", "train", "ancient_city", "excavation", "desert_pyramid", "old_well", "river_city", "drain", "lifeboat", "ocean_ship", "tulip_field", "airplane", "modern_city", "mountains", "terrain"}
+AIRY = OPEN | {"cave", "cave_jungle", "factory", "ice_ship", "ice_camp"}
+NOT = r"(?:\bno|\bnot|\bwithout|\bnever|n't|\bpassed|\bafter)\b[^.,;]{0,18}"
+RAIN = re.compile(r"\brain(?!bow)(?:s|y|ed|ing|fall|storms?)?\b|monsoons?|thunder\w*|downpour|hurricanes?|cyclones?|typhoons?|(?<!dust )(?<!sand )(?<!snow )(?<!red )(?<!solar )\bstorm(?:s|y)?\b(?! (?:had )?(?:passed|was over|ended))", re.I)
+FOG = re.compile(r"\bfogs?\b|\bfoggy\b|\bmists?\b|\bmisty\b|\bhazy?e?\b|\bsmok(?:e|ed|y|ing)\b|\bsteam\b|dust storm|sand ?storm|\bclouds of (?:dust|ash)\b", re.I)
+WET = re.compile(r"\bfloods?(?:ed|ing)?\b|\bwet\b|\bdamp\b|\bpuddles?\b|\bmud(?:dy)?\b|\bmoist\w*", re.I)
+
+
+def told(scene: str, words: str) -> dict[str, float]:
+    """The weather that these words speak of, for this place."""
+    said = lambda p: any(not re.search(NOT + "$", words[:m.start()], re.I) for m in p.finditer(words)); out: dict[str, float] = {"stones": 0} if scene in SEA else {}
+    if scene in OPEN and said(RAIN): out |= {"rain": .9, "fog": .005} | ({} if scene in SEA else {"wet": .55})
+    if scene in AIRY and said(FOG): out["fog"] = .012
+    if scene == "mountains" and said(CLOUDS): out["fog"] = max(out.get("fog", 0), .010)
+    if scene in {"mountains", "castle", "night_village"} and said(TREES): out["trees"] = 1
+    if scene in AIRY - SEA and said(WET): out["wet"] = max(out.get("wet", 0), .5)
+    return {"rain": 0, **out}
+
+
+SEA = {"lifeboat", "ocean_ship", "airplane", "terrain", "mountains"}      # nothing here to stand water on
+SPACE = {"black_hole", "infall", "star_orbits", "spacetime", "merger", "planet", "globe"}      # light and gas, drawn exactly as they are
+WIDE = {"mountains", "terrain", "airplane", "ocean_ship", "modern_city", "ancient_city", "desert_pyramid", "river_city"}      # seen over hundreds of metres: the same fog has to be thinner
+TREES = re.compile(r"\bforests?\b|\bwoods?\b(?!en)|\btrees?\b|\bpines?\b|jungle", re.I)
+CLOUDS = re.compile(r"\bclouds?\b(?! of)|\bcloudy\b", re.I)
+DARK = re.compile(r"\bdark(?:ness)?\b|\bat night\b|\bthat night\b|\bmidnight\b|\bno moon\b|o'clock at night|\bin the night\b", re.I)
+SMOOTH = ("alu", "tail", "body", "car", "engine", "enamel", "steel", "white", "gold", "silver", "brass", "nacelle", "tower")      # painted or polished: clean, with fine scratches instead of dirt
 QUIET = {"map3d", "bars", "timeline"}          # charts and maps have to be read, not admired
 PLAIN = ("water", "sea", "glass", "bulb", "label", "sand", "flame", "coat", "skin", "sail")
 
 
 def needs(shot: dict[str, Any]) -> dict[str, float]:
-    if shot["scene"] in QUIET or shot["scene"].startswith("pic_"): return {}
-    own = (shot.get("params") or {}).get("fine"); return {"rain": 0, "wet": 0, "fog": .003, "stones": 0, **PLACES.get(shot["scene"], {}), **(own if isinstance(own, dict) else {})}
+    if shot["scene"] in QUIET | SPACE or shot["scene"].startswith("pic_"): return {}
+    own = (shot.get("params") or {}).get("fine"); return {"rain": 0, "wet": 0, "fog": 0, "stones": 0, "grass": 0, "trees": 0, **PLACES.get(shot["scene"], {}), **(own if isinstance(own, dict) else {})}
 
 
 def surface(m: Any, wet: float, clock: list[Any]) -> None:
@@ -39,15 +67,17 @@ def surface(m: Any, wet: float, clock: list[Any]) -> None:
         x = n.new("ShaderNodeMapRange"); x.interpolation_type = "SMOOTHSTEP"; l.new(v, x.inputs["Value"])
         for k, w in zip(("From Min", "From Max", "To Min", "To Max"), (a, b, c, d)): x.inputs[k].default_value = w
         return x.outputs[0]
+    clean = m.name.lower().startswith(SMOOTH) or bs.inputs["Metallic"].default_value > .5
+    if m.name.lower().startswith("cloud"): return billow(m, bs)
     geo = n.new("ShaderNodeNewGeometry"); at = geo.outputs["Position"] if wet else n.new("ShaderNodeTexCoord").outputs["Object"]
-    grain, blot, cells = node("ShaderNodeTexNoise", Scale=24, Detail=7, Roughness=.68), node("ShaderNodeTexNoise", Scale=2.6, Detail=6, Roughness=.62), node("ShaderNodeTexVoronoi", Scale=9)
+    grain, blot, cells = node("ShaderNodeTexNoise", Scale=24, Detail=4, Roughness=.68), node("ShaderNodeTexNoise", Scale=2.6, Detail=4, Roughness=.62), node("ShaderNodeTexVoronoi", Scale=9)
     for x in (grain, blot, cells): l.new(at, x.inputs["Vector"])
-    rough, metal = bs.inputs["Roughness"].default_value, bs.inputs["Metallic"].default_value; r = ranged(blot.outputs[0], .3, .7, max(.05, rough - .22), min(1, rough + .12))
-    col = bs.inputs["Base Color"]; src = col.links[0].from_socket if col.links else None; shade = n.new("ShaderNodeMixRGB"); shade.blend_type = "MULTIPLY"; shade.inputs[0].default_value = .55 if metal < .5 else .25
+    rough, metal = bs.inputs["Roughness"].default_value, bs.inputs["Metallic"].default_value; r = ranged(blot.outputs[0], .3, .7, max(.05, rough - (.05 if clean else .22)), min(1, rough + (.06 if clean else .12)))
+    col = bs.inputs["Base Color"]; src = col.links[0].from_socket if col.links else None; shade = n.new("ShaderNodeMixRGB"); shade.blend_type = "MULTIPLY"; shade.inputs[0].default_value = .10 if clean else .55
     if src: l.new(src, shade.inputs[1])
     else: shade.inputs[1].default_value = col.default_value
     dirt = n.new("ShaderNodeValToRGB"); dirt.color_ramp.elements[0].position, dirt.color_ramp.elements[0].color = .30, (.52, .47, .43, 1); dirt.color_ramp.elements[1].position, dirt.color_ramp.elements[1].color = .66, (1.0, 1.0, 1.0, 1); l.new(math_("ADD", math_("MULTIPLY", blot.outputs[0], .62), math_("MULTIPLY", grain.outputs[0], .38)), dirt.inputs[0]); l.new(dirt.outputs[0], shade.inputs[2]); colour = shade.outputs[0]
-    soft = node("ShaderNodeTexNoise", Scale=14, Detail=4, Roughness=.45); l.new(at, soft.inputs["Vector"]); relief = math_("ADD", math_("MULTIPLY", soft.outputs[0], .7), math_("MULTIPLY", cells.outputs["Distance"], .3)); bump = n.new("ShaderNodeBump"); bump.inputs["Distance"].default_value = .010; bump.inputs["Strength"].default_value = .45 if metal < .5 else .12; old = bs.inputs["Normal"]
+    soft = node("ShaderNodeTexNoise", Scale=14, Detail=2, Roughness=.45); l.new(at, soft.inputs["Vector"]); relief = math_("ADD", math_("MULTIPLY", soft.outputs[0], .7), math_("MULTIPLY", cells.outputs["Distance"], .3)); bump = n.new("ShaderNodeBump"); bump.inputs["Distance"].default_value = .0012 if clean else .010; bump.inputs["Strength"].default_value = .45 if metal < .5 else .12; old = bs.inputs["Normal"]
     if old.links: l.new(old.links[0].from_socket, bump.inputs["Normal"])
     l.new(relief, bump.inputs["Height"]); normal = bump.outputs[0]
     if wet:
@@ -58,6 +88,37 @@ def surface(m: Any, wet: float, clock: list[Any]) -> None:
         ring = n.new("ShaderNodeBump"); ring.inputs["Distance"].default_value = .006; ring.inputs["Strength"].default_value = .35; l.new(drops.outputs[0], ring.inputs["Height"]); up = n.new("ShaderNodeCombineXYZ"); up.inputs[2].default_value = 1; l.new(up.outputs[0], ring.inputs["Normal"])
         mix = n.new("ShaderNodeMix"); mix.data_type = "VECTOR"; l.new(pool, mix.inputs[0]); v = [next(i for i in mix.inputs if i.identifier == k) for k in ("A_Vector", "B_Vector")]; l.new(normal, v[0]); l.new(ring.outputs[0], v[1]); normal = next(o for o in mix.outputs if o.type == "VECTOR"); bs.inputs["Specular IOR Level"].default_value = .75
     l.new(colour, col); l.new(r, bs.inputs["Roughness"]); l.new(normal, old)
+
+
+def billow(m: Any, bs: Any) -> None:
+    """A sea of clouds: soft heaps in three sizes instead of a smooth sheet."""
+    n, l = m.node_tree.nodes, m.node_tree.links; geo = n.new("ShaderNodeNewGeometry"); last = None
+    for scale, deep, power in ((.07, 6.0, .5), (.22, 1.6, .28), (.7, .3, .10)):
+        x = n.new("ShaderNodeTexNoise"); x.inputs["Scale"].default_value, x.inputs["Detail"].default_value = scale, 3; l.new(geo.outputs["Position"], x.inputs["Vector"]); b = n.new("ShaderNodeBump"); b.inputs["Distance"].default_value, b.inputs["Strength"].default_value = deep, power; l.new(x.outputs[0], b.inputs["Height"])
+        if last: l.new(last.outputs[0], b.inputs["Normal"])
+        last = b
+    l.new(last.outputs[0], bs.inputs["Normal"]); bs.inputs["Specular IOR Level"].default_value = 0
+
+
+def soften(o: Any) -> None:
+    """A round cloud gets an edge that fades away."""
+    m = o.data.materials[0].copy(); m.name = "cloud soft"; o.data.materials[0] = m; n, l = m.node_tree.nodes, m.node_tree.links; out = next(x for x in n if x.type == "OUTPUT_MATERIAL"); was = out.inputs["Surface"].links[0].from_socket
+    side, ramp, clear, mix = n.new("ShaderNodeLayerWeight"), n.new("ShaderNodeMapRange"), n.new("ShaderNodeBsdfTransparent"), n.new("ShaderNodeMixShader"); side.inputs[0].default_value = .5; ramp.interpolation_type = "SMOOTHSTEP"; ramp.inputs["From Min"].default_value, ramp.inputs["From Max"].default_value = .02, .62
+    l.new(side.outputs["Facing"], ramp.inputs["Value"]); l.new(ramp.outputs[0], mix.inputs[0]); l.new(was, mix.inputs[1]); l.new(clear.outputs[0], mix.inputs[2]); l.new(mix.outputs[0], out.inputs["Surface"]); o.visible_shadow = False
+
+
+def panels(o: Any) -> None:
+    """The skin of an aircraft: sheets with fine seams, around the body and across the wings."""
+    m = o.data.materials[0].copy(); m.name = "alu sheets"; o.data.materials[0] = m; n, l = m.node_tree.nodes, m.node_tree.links; bs = n["Principled BSDF"]; at, cut = n.new("ShaderNodeTexCoord"), n.new("ShaderNodeSeparateXYZ"); l.new(at.outputs["Object"], cut.inputs[0]); way = n.new("ShaderNodeCombineXYZ")
+    if o.name.startswith("lathe"):
+        turn = n.new("ShaderNodeMath"); turn.operation = "ARCTAN2"; l.new(cut.outputs[1], turn.inputs[0]); l.new(cut.outputs[0], turn.inputs[1]); l.new(cut.outputs[2], way.inputs[0]); l.new(turn.outputs[0], way.inputs[1])
+    else: l.new(cut.outputs[1], way.inputs[0]); l.new(cut.outputs[0], way.inputs[1])
+    b = n.new("ShaderNodeTexBrick"); b.offset = 0; l.new(way.outputs[0], b.inputs["Vector"])
+    for k, v in {"Scale": 1.0, "Mortar Size": .008, "Mortar Smooth": .3, "Brick Width": .95, "Row Height": .42}.items(): b.inputs[k].default_value = v
+    b.inputs["Color1"].default_value, b.inputs["Color2"].default_value, b.inputs["Mortar"].default_value = (1, 1, 1, 1), (.90, .92, .94, 1), (.45, .46, .48, 1); col = bs.inputs["Base Color"]; mix = n.new("ShaderNodeMixRGB"); mix.blend_type = "MULTIPLY"; mix.inputs[0].default_value = .8
+    if col.links: l.new(col.links[0].from_socket, mix.inputs[1])
+    else: mix.inputs[1].default_value = col.default_value
+    l.new(b.outputs["Color"], mix.inputs[2]); l.new(mix.outputs[0], col)
 
 
 def edges(o: Any) -> None:
@@ -103,6 +164,37 @@ def stones(s: Any, n: int, rng: random.Random, clear: float = 0.0) -> None:
             r = .02 + .085 * rng.random() ** 3; o = s.link(bpy.data.objects.new("pebble", shapes[rng.randrange(5)])); o.location = (x, y, g[0].z + r * .2); o.scale = (r * rng.uniform(.8, 1.5), r, r); o.rotation_euler.z = rng.uniform(0, 6.3)
 
 
+def grass(s: Any, n: int, rng: random.Random) -> None:
+    """Tufts along the way, each a few bent blades."""
+    import bpy
+    cam = s.cam.location; look = s.cam.rotation_quaternion @ __import__("mathutils").Vector((0, 0, -1)); mats = [s.mat(f"grass{i}", c, rough=.8, vary=.4) for i, c in enumerate(((.10, .16, .05), (.17, .18, .07)))]; shapes = []
+    for k in range(6):
+        v, f = [], []
+        for _ in range(13):
+            a, h, w, x, y = rng.uniform(0, 6.3), rng.uniform(.5, 1), rng.uniform(.018, .034), rng.uniform(-.22, .22), rng.uniform(-.22, .22); dx, dy = math.cos(a), math.sin(a); i = len(v); v += [(x - dy * w, y + dx * w, 0), (x + dy * w, y - dx * w, 0), (x + dx * .12 * h + dy * w * .7, y + dy * .12 * h - dx * w * .7, h * .6), (x + dx * .12 * h - dy * w * .7, y + dy * .12 * h + dx * w * .7, h * .6), (x + dx * .42 * h, y + dy * .42 * h, h)]; f += [(i, i + 1, i + 2, i + 3), (i + 3, i + 2, i + 4)]
+        o = s.mesh("tuft", v, f, mats[k % 2]); o.location.z = -500; shapes.append(o.data)
+    for _ in range(n):
+        d, side = 2.2 + 34 * rng.random() ** 1.4, rng.uniform(-.85, .85); x, y = cam.x + look.x * d - look.y * side * d, cam.y + look.y * d + look.x * side * d
+        if math.sin(x * .55 + 1.3) + math.sin(y * .48) + rng.uniform(-.8, .8) < .25: continue      # it grows in patches
+        if (g := ground_at(s, x, y, max(8.0, cam.z + .5))) and g[0].z < min(cam.z - .4, .9) and not any(k in str(g[1].data.materials[:1]).lower() for k in ("water", "road", "pav", "stone", "brick")): o = s.link(bpy.data.objects.new("tuft", shapes[rng.randrange(6)])); o.location = g[0]; o.scale = (r := rng.uniform(.12, .30), r, r * rng.uniform(.8, 1.3)); o.rotation_euler.z = rng.uniform(0, 6.3)
+
+
+def trees(s: Any, rng: random.Random) -> None:
+    """A real forest of single conifers, wherever the slope would hold one."""
+    import bpy
+    wide = s.shot["scene"] == "mountains"; cam = s.cam.location; look = s.cam.rotation_quaternion @ __import__("mathutils").Vector((0, 0, -1)); green = [s.mat(f"needles{i}", c, rough=.9, vary=.5, scale=3) for i, c in enumerate(((.030, .075, .035), (.045, .095, .040), (.025, .060, .040)))]; shapes = []
+    for k in range(6):
+        v, f, seg = [], [], 11
+        for q in range(7):
+            low, top, r = .10 + q * .125, .10 + q * .125 + .24, .23 * (1 - q / 7.6); c = len(v); v.append((0, 0, min(1, top)))
+            for i in range(seg * 2): a = math.pi * i / seg + q; e = r * (1 if i % 2 else .62) * rng.uniform(.82, 1.12); v.append((e * math.cos(a), e * math.sin(a), low - (.035 if i % 2 else 0)))
+            f += [(c, c + 1 + i, c + 1 + (i + 1) % (seg * 2)) for i in range(seg * 2)]
+        o = s.mesh("conifer", v, f, green[k % 3]); o.location.z = -500; shapes.append(o.data)
+    for _ in range(5200 if wide else 260):
+        d, side = (8 + 210 * rng.random() ** .8, rng.uniform(-.8, .8)) if wide else (14 + 50 * rng.random(), rng.uniform(-.9, .9)); x, y = cam.x + look.x * d - look.y * side * d, cam.y + look.y * d + look.x * side * d
+        if (g := ground_at(s, x, y, 200.0)) and (g[1].name.startswith("terrain") and g[0].z < 24 + rng.uniform(-6, 6) if wide else g[0].z < 1): h = rng.uniform(2.6, 5.4) if wide else rng.uniform(4, 9); o = s.link(bpy.data.objects.new("conifer", shapes[rng.randrange(6)])); o.location = (g[0].x, g[0].y, g[0].z - .1); o.scale = (h * rng.uniform(.8, 1.15), h, h); o.rotation_euler.z = rng.uniform(0, 6.3)
+
+
 def rain(s: Any, amount: float, rng: random.Random) -> None:
     """Streaks around the camera, drops that break on the ground. One mesh for all streaks, so a downpour costs little."""
     import bpy
@@ -132,7 +224,14 @@ def apply(s: Any) -> None:
     k = needs(s.shot); clock: list[Any] = []; rng = random.Random(int(s.shot.get("seed", 7)) + 977)
     if not k: return
     s.update(0); bpy.context.view_layer.update()
+    if k["trees"]: trees(s, rng)
+    if k["grass"]: grass(s, int(k["grass"]), rng)
     if k["stones"]: stones(s, int(k["stones"]), rng)
+    for o in [x for x in bpy.data.objects if x.type == "MESH" and x.data.materials and x.data.materials[0]]:
+        name = o.data.materials[0].name.lower()
+        if name == "cloud" and not o.name.startswith("grid"): soften(o)
+        elif name == "alu" and o.name.startswith(("lathe", "wing", "stab")): panels(o)
+        if s.shot["scene"] == "airplane" and not o.name.startswith("grid"): o.visible_shadow = False      # so far above the clouds there is no sharp shadow on them
     for o in list(bpy.data.objects):
         if o.type == "MESH" and o.name.startswith("box"): edges(o)
     for o in [x for x in bpy.data.objects if x.type == "MESH" and x.name.startswith("roof") and len(x.data.polygons) <= 6]: tiles(s, o, rng)
@@ -140,15 +239,14 @@ def apply(s: Any) -> None:
         if m.use_nodes: surface(m, k["wet"], clock)
     if clock: s.on(lambda t, u: [setattr(w, "default_value", t * 5.0) for w in clock])
     if k["rain"]: rain(s, k["rain"], rng)
-    s.scene.view_settings.exposure += .30 if k["rain"] else .10
-    if k["fog"]: air(s, k["fog"]); s.scene.cycles.volume_bounces = 0
+    s.scene.view_settings.exposure += .30 if k["rain"] else .75 if k["trees"] and s.p.get("sky") == "night" else .10
+    if k["fog"]: air(s, k["fog"] / (4 if s.shot["scene"] in WIDE else 1)); s.scene.cycles.volume_bounces = 0
 
 
-def finish(im: Any, night: bool = False) -> Any:
-    """Glow around what shines, then a film's colours: cool shadows, warm lights, soft ends."""
+def finish(im: Any) -> Any:
+    """Glow around what shines. The colours stay those of every film (`pace.vivid`): the owner wants them as they are."""
     import numpy as np
     from PIL import Image, ImageFilter
     w, h = im.size; a = np.asarray(im.convert("RGB"), dtype=np.float32) / 255; lum = a @ np.array([.2126, .7152, .0722], dtype=np.float32); hot = a * np.clip((lum - .62) / .30, 0, 1)[..., None]; small = Image.fromarray((np.clip(hot, 0, 1) * 255).astype("uint8")).resize((w // 4, h // 4), Image.BOX); glow = np.zeros_like(a)
     for r, k in ((h / 260, .55), (h / 90, .42), (h / 30, .34)): glow += k * np.asarray(small.filter(ImageFilter.GaussianBlur(r)).resize((w, h), Image.BILINEAR), dtype=np.float32) / 255
-    a = 1 - (1 - a) * (1 - np.clip(glow, 0, 1)); lum = (a @ np.array([.2126, .7152, .0722], dtype=np.float32))[..., None]; low, high = np.clip(1 - lum * 2.4, 0, 1), np.clip(lum * 1.7 - .55, 0, 1)
-    a = a + low * np.array([-.012, .004, .020], dtype=np.float32) + high * np.array([.030, .008, -.030], dtype=np.float32); return Image.fromarray((np.clip(a, 0, 1) * 255 + .5).astype("uint8"))
+    return Image.fromarray(((1 - (1 - a) * (1 - np.clip(glow, 0, 1))) * 255 + .5).astype("uint8"))

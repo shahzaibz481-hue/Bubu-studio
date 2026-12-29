@@ -293,7 +293,7 @@ def cmd_plan(a: argparse.Namespace) -> int:
     try:
         if in_actions() and "bundle.tar.gz" in assets(tag): prod = fetch_bundle(pid, work); print("[plan] reusing saved narration and storyboard"); longer.grown(prod, pack) and lengthen(pid, prod, pack, work)
         else:
-            pack, look = looks.dress(pack, bundle, looks.load(DATA / "looks.json"), pid, tries=3 if in_actions() else 1, new_places=load(DATA / "new_look.json", {}).get("approved") is True)      # a new look goes into no film before the owner has said yes
+            pack, look = looks.dress(pack, bundle, looks.load(DATA / "looks.json"), pid, tries=3 if in_actions() else 1, new_places=load(DATA / "new_look.json", {}).get("approved") is True, fine=load(DATA / "finer_look.json", {}).get("approved") is True and not long)      # a new look goes into no film before the owner has said yes
             with_state(lambda: looks.remember(DATA / "looks.json", look), f"doc-v2: look of {pid}"); videos = storyboard_all(pack, bundle, voice.say); prod = {"production_id": pid, "voice_spelling": SPELLING, "pack": pack, "videos": videos, "chunks": make_chunks(videos, LONG_CHUNK if long else CHUNK_FRAMES)}; atomic_write_json(bundle / "production.json", prod)
             if in_actions():
                 with tarfile.open(work / "bundle.tar.gz", "w:gz") as t: t.add(bundle, "bundle")
