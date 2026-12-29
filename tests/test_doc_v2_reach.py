@@ -83,6 +83,13 @@ class Reach(unittest.TestCase):
             v = lambda title, s: {"title": title, "strength": s, "views": 50000, "language": "hi"}; save = lambda rows: (Path(t) / rivals.FILE).write_text(json.dumps({"videos": rows}))
             self.assertEqual(rivals.home_pull(Path(t)), 1.0); save([v("Lahore Fort", 9)] * 20 + [v("Moon", 1)] * 20); self.assertEqual(rivals.home_pull(Path(t)), 1.4)
             save([v("Lahore Fort", 9)] * 3 + [v("Moon", 1)] * 20); self.assertEqual(rivals.home_pull(Path(t)), 1.0)
+            save([v("11 days, a true survival story", 9)] * 20 + [v("Unsolved mystery", 1)] * 20); pull = rivals.story_pull(Path(t)); self.assertEqual((pull["survival"], pull["unsolved"]), (1.25, .8)); from documentary_v2 import topic_bank as T
+            self.assertEqual([T.story_factor({"title": x, "about": "", "kind": "k"}, pull) for x in ("Rescue in the Andes", "Missing aircraft", "K2")], [1.25, .8, 1.0])
+
+    def test_only_stories_about_people_are_called_true_stories(self):
+        from documentary_v2.seo_scheduler import build_platform_seo as seo
+        make = lambda category, mode: seo("Endurance: 28 Men Against Antarctica", category, "A ship.", "S.", ["Endurance"], [], mode=mode, subject="Endurance", native=("x", "28 आदमी बर्फ़ में फँस गए।"), title_hi="28 आदमी कैसे बचे?", style="hindi")
+        self.assertIn("True Story", make("Real Stories & Events", "main")["youtube"]["title"]); self.assertTrue(make("Real Stories & Events", "short")["youtube_shorts"]["title"].endswith("| True Story")); self.assertNotIn("True Story", make("Science & Universe", "main")["youtube"]["title"])
 
     def test_poster_words_are_short_or_the_whole_title(self):
         self.assertEqual(graphics.poster_words("Lake Vostok: The Lake Buried Under 4 km of Ice"), "4 KM UNDER ICE\nLake Vostok"); self.assertEqual(graphics.poster_words("The Bridge That Fell in a Storm at Night"), "The Bridge That Fell in a Storm at Night")

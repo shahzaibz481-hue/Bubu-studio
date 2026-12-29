@@ -72,6 +72,24 @@ def home_pull(data: Path) -> float:
     return round(max(1.0, min(1.4, rate(near) / rate(far))), 2) if len(near) >= 8 and len(far) >= 8 else 1.0
 
 
+# Kinds of stories, as they show in the titles of channels like ours and in the names of our own topics.
+STORIES = {
+    "survival": re.compile(r"surviv|rescue|trapped|stranded|castaway|air disaster|\bflight \d|plane crash|shipwreck|expedition|ज़िंदा|जिंदा|फँस|फंस|अकेल|बच(े|ा|ी|कर)\b|zinda|akel", re.I),
+    "unsolved": re.compile(r"myster|unsolved|unexplained|disappear|vanish|missing|रहस्य|राज़|राज\b|ग़ायब|गायब|rahas|\braaz", re.I),
+    "war": re.compile(r"\bwar\b|battle|siege|military|army|युद्ध|जंग\b|\bjung\b", re.I),
+    "business": re.compile(r"compan(y|ies)|business|billionaire|bankrupt|कंपनी|बिज़नेस|crore|\btata\b", re.I)}
+
+
+def story_pull(data: Path) -> dict[str, float]:
+    """How much better or worse each kind of story does for channels like ours: .8 to 1.25. Read again every week, so the choice of topics follows what people watch now."""
+    p = data / FILE; seen = [v for v in (json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}).get("videos", []) if v.get("strength")]
+    rate = lambda group: (sum(v["strength"] >= 3 and v["views"] >= 10000 for v in group) + 5) / (len(group) + 10); out = {}
+    for kind, words in STORIES.items():
+        of, rest = [v for v in seen if words.search(v["title"])], [v for v in seen if not words.search(v["title"])]
+        if len(of) >= 8 and len(rest) >= 8: out[kind] = round(max(.8, min(1.25, rate(of) / rate(rest))), 2)
+    return out
+
+
 def due(old: dict[str, Any], now: datetime) -> bool:
     return not old.get("checked_at") or now - datetime.fromisoformat(old["checked_at"]) >= timedelta(days=EVERY_DAYS)
 
