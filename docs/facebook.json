@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T15:50:22Z",
+ "updated": "2026-12-29T16:50:29Z",
  "videos": [
   {
    "id": "1336035885367664",
@@ -9,6 +9,18 @@
    "published": true,
    "scheduled": null,
    "length": 221.042,
+   "likes": 0,
+   "comments": 0,
+   "views": 0
+  },
+  {
+   "id": "1379261760921447",
+   "title": "The 4,500-Year-Old Pool That Still Puzzles Experts",
+   "url": "https://www.facebook.com/reel/1379261760921447/",
+   "created": "2026-12-29T04:07:05+0000",
+   "published": true,
+   "scheduled": null,
+   "length": 41.791,
    "likes": 0,
    "comments": 0,
    "views": 0
@@ -953,11 +965,6 @@
  "likes": 1021,
  "total_views": 102,
  "history": [
-  {
-   "t": "2026-12-13T11:00Z",
-   "followers": 1022,
-   "views": 0
-  },
   {
    "t": "2026-12-13T13:00Z",
    "followers": 1022,
@@ -2630,6 +2637,11 @@
   },
   {
    "t": "2026-12-29T15:00Z",
+   "followers": 1021,
+   "views": 102
+  },
+  {
+   "t": "2026-12-29T16:00Z",
    "followers": 1021,
    "views": 102
   }
