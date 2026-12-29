@@ -3653,5 +3653,759 @@
         }
       ]
     ]
+  },
+  {
+    "pid": "doc2-20261229-mystery-unso-b7f24b61",
+    "pack_id": "db-cooper-vanished-hijacker",
+    "title": "D. B. Cooper: The Man Who Jumped and Vanished",
+    "palette": "saffron",
+    "ways": "pic_hall+pic_wall",
+    "scenes": [
+      "airplane",
+      "coins",
+      "mountains",
+      "night_village"
+    ],
+    "pictures": [
+      "July 2016 D.B. Cooper Plane Ticket (28379315406)",
+      "Money stolen by D. B. Cooper",
+      "Crew of Northwest Airlines Flight 305 after D. B. Cooper hijacking",
+      "Columbia river temple",
+      "View of Stevenson, Washington facing south toward the Columbia River, the Oregon Cascades, May 2022",
+      "Drano Lake fishing Columbia River background",
+      "Spring Creek NFH Columbia River",
+      "Little White Salmon NFH Little White Salmon River Drano Lake Columbia River",
+      "Db Cooper Vane",
+      "View of Stevenson, Washington facing south toward the Columbia River and the Oregon Cascades, May 2022",
+      "Columbia River Washington Temple"
+    ],
+    "shots": [
+      [
+        {
+          "scene": "airplane",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "style": "jet",
+            "fine": {
+              "rain": 0,
+              "stones": 0
+            },
+            "sky": "night"
+          },
+          "at": 0.0
+        },
+        {
+          "scene": "coins",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "fine": {
+              "rain": 0
+            }
+          },
+          "at": 1.0
+        },
+        {
+          "scene": "mountains",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "sky": "night",
+            "fine": {
+              "rain": 0,
+              "stones": 0,
+              "fog": 0.01,
+              "trees": 1
+            }
+          },
+          "at": 2.0
+        },
+        {
+          "scene": "pic_depth",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p03.jpg",
+            "credit": "Marilyn Newton, public domain, Wikimedia Commons",
+            "tone": [
+              0.847,
+              0.573,
+              0.169
+            ],
+            "mood": "dust"
+          },
+          "at": 3.0
+        },
+        {
+          "scene": "pic_hall",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p05.jpg",
+            "credit": "LegalTech, CC BY 4.0, Wikimedia Commons",
+            "tone": [
+              0.847,
+              0.573,
+              0.169
+            ],
+            "mood": "dust",
+            "more": [
+              "look/p01.jpg",
+              "look/p02.jpg",
+              "look/p03.jpg",
+              "look/p04.jpg"
+            ]
+          },
+          "at": 4.471
+        }
+      ],
+      [
+        {
+          "scene": "airplane",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "style": "jet",
+            "fine": {
+              "rain": 0,
+              "stones": 0
+            }
+          },
+          "at": 0.0
+        },
+        {
+          "scene": "pic_wall",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p02.jpg",
+            "credit": "FBI, public domain, Wikimedia Commons",
+            "tone": [
+              0.847,
+              0.573,
+              0.169
+            ],
+            "mood": "dust",
+            "more": [
+              "look/p01.jpg",
+              "look/p03.jpg",
+              "look/p09.jpg",
+              "look/p04.jpg"
+            ]
+          },
+          "at": 1.0
+        },
+        {
+          "scene": "map3d",
+          "cam": 0,
+          "weight": 1.3,
+          "params": {
+            "center": [
+              45.5,
+              -121
+            ],
+            "span": 16,
+            "highlight": [
+              "United States of America"
+            ],
+            "markers": [
+              {
+                "label": "Portland",
+                "lat": 45.52,
+                "lon": -122.68,
+                "main": true
+              },
+              {
+                "label": "Seattle",
+                "lat": 47.6,
+                "lon": -122.33
+              },
+              {
+                "label": "Reno",
+                "lat": 39.53,
+                "lon": -119.81
+              }
+            ]
+          },
+          "at": 3.0
+        },
+        {
+          "scene": "airplane",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "style": "jet",
+            "fine": {
+              "rain": 0,
+              "stones": 0
+            }
+          },
+          "at": 4.0
+        },
+        {
+          "scene": "pic_depth",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p01.jpg",
+            "credit": "Federal Bureau of Investigation (FBI, public domain, Wikimedia Commons",
+            "tone": [
+              0.847,
+              0.573,
+              0.169
+            ],
+            "mood": "dust"
+          },
+          "at": 5.0
+        }
+      ],
+      [
+        {
+          "scene": "coins",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "fine": {
+              "rain": 0
+            }
+          },
+          "at": 0.0
+        },
+        {
+          "scene": "bars",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "title": "What he asked for",
+            "values": [
+              200000
+            ],
+            "labels": [
+              "Ransom"
+            ],
+            "unit": "dollars"
+          },
+          "at": 1.0
+        },
+        {
+          "scene": "coins",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "fine": {
+              "rain": 0
+            }
+          },
+          "at": 4.0
+        },
+        {
+          "scene": "pic_hall",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p06.jpg",
+            "credit": "Uncredited; U.S. Fish and Wildlife Service, public domain, Wikimedia Commons",
+            "tone": [
+              0.847,
+              0.573,
+              0.169
+            ],
+            "mood": "dust",
+            "more": [
+              "look/p01.jpg",
+              "look/p02.jpg",
+              "look/p03.jpg",
+              "look/p04.jpg"
+            ]
+          },
+          "at": 4.462
+        },
+        {
+          "scene": "pic_depth",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p07.jpg",
+            "credit": "Cheri Anderson/USFWS, public domain, Wikimedia Commons",
+            "tone": [
+              0.847,
+              0.573,
+              0.169
+            ],
+            "mood": "dust"
+          },
+          "at": 5.0
+        }
+      ],
+      [
+        {
+          "scene": "airplane",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "style": "jet",
+            "sky": "dusk",
+            "fine": {
+              "rain": 0,
+              "stones": 0
+            }
+          },
+          "at": 0.0
+        },
+        {
+          "scene": "coins",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "mirror": true,
+            "fine": {
+              "rain": 0
+            }
+          },
+          "at": 0.5
+        },
+        {
+          "scene": "night_village",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "fine": {
+              "rain": 0
+            }
+          },
+          "at": 2.0
+        },
+        {
+          "scene": "pic_wall",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p08.jpg",
+            "credit": "Uncredited; U.S. Fish and Wildlife Service, public domain, Wikimedia Commons",
+            "tone": [
+              0.847,
+              0.573,
+              0.169
+            ],
+            "mood": "dust",
+            "more": [
+              "look/p01.jpg",
+              "look/p02.jpg",
+              "look/p03.jpg",
+              "look/p09.jpg"
+            ]
+          },
+          "at": 3.0
+        },
+        {
+          "scene": "pic_hall",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p10.jpg",
+            "credit": "LegalTech, CC BY 4.0, Wikimedia Commons",
+            "tone": [
+              0.847,
+              0.573,
+              0.169
+            ],
+            "mood": "dust",
+            "more": [
+              "look/p01.jpg",
+              "look/p02.jpg",
+              "look/p03.jpg",
+              "look/p09.jpg"
+            ]
+          },
+          "at": 4.429
+        }
+      ],
+      [
+        {
+          "scene": "airplane",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "style": "jet",
+            "sky": "night",
+            "fine": {
+              "rain": 0,
+              "stones": 0
+            }
+          },
+          "at": 0.0
+        },
+        {
+          "scene": "mountains",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "sky": "night",
+            "fine": {
+              "rain": 0,
+              "stones": 0
+            }
+          },
+          "at": 1.0
+        },
+        {
+          "scene": "pic_hall",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p11.jpg",
+            "credit": "Rick Willoughby, CC BY 2.0, Wikimedia Commons",
+            "tone": [
+              0.847,
+              0.573,
+              0.169
+            ],
+            "mood": "dust",
+            "more": [
+              "look/p01.jpg",
+              "look/p02.jpg",
+              "look/p03.jpg",
+              "look/p04.jpg"
+            ]
+          },
+          "at": 3.0
+        },
+        {
+          "scene": "airplane",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "style": "jet",
+            "sky": "night",
+            "fine": {
+              "rain": 0,
+              "stones": 0
+            }
+          },
+          "at": 4.0
+        },
+        {
+          "scene": "coins",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "mirror": true,
+            "fine": {
+              "rain": 0
+            }
+          },
+          "at": 5.0
+        }
+      ],
+      [
+        {
+          "scene": "mountains",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "sky": "dusk",
+            "fine": {
+              "rain": 0,
+              "stones": 0,
+              "trees": 1
+            }
+          },
+          "at": 0.0
+        },
+        {
+          "scene": "pic_hall",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p04.jpg",
+            "credit": "w:en:, public domain, Wikimedia Commons",
+            "tone": [
+              0.847,
+              0.573,
+              0.169
+            ],
+            "mood": "dust",
+            "more": [
+              "look/p01.jpg",
+              "look/p02.jpg",
+              "look/p03.jpg",
+              "look/p05.jpg"
+            ]
+          },
+          "at": 1.333
+        },
+        {
+          "scene": "coins",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "mirror": true,
+            "fine": {
+              "rain": 0
+            }
+          },
+          "at": 3.0
+        },
+        {
+          "scene": "timeline",
+          "cam": 0,
+          "weight": 1.3,
+          "params": {
+            "events": [
+              {
+                "when": "1971",
+                "label": "The jump"
+              },
+              {
+                "when": "1980",
+                "label": "Money found"
+              },
+              {
+                "when": "2016",
+                "label": "FBI stops"
+              }
+            ]
+          },
+          "at": 4.0
+        },
+        {
+          "scene": "coins",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "fine": {
+              "rain": 0
+            }
+          },
+          "at": 5.389
+        }
+      ],
+      [
+        {
+          "scene": "airplane",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "style": "jet",
+            "sky": "night",
+            "fine": {
+              "rain": 0,
+              "stones": 0
+            }
+          },
+          "at": 0.0
+        },
+        {
+          "scene": "pic_depth",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p09.jpg",
+            "credit": "Tank67, public domain, Wikimedia Commons",
+            "tone": [
+              0.847,
+              0.573,
+              0.169
+            ],
+            "mood": "dust"
+          },
+          "at": 1.0
+        },
+        {
+          "scene": "airplane",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "style": "jet",
+            "sky": "night",
+            "fine": {
+              "rain": 0,
+              "stones": 0
+            }
+          },
+          "at": 2.0
+        },
+        {
+          "scene": "night_village",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "fine": {
+              "rain": 0
+            }
+          },
+          "at": 4.0
+        },
+        {
+          "scene": "pic_depth",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p01d.jpg",
+            "credit": "Federal Bureau of Investigation (FBI, public domain, Wikimedia Commons",
+            "tone": [
+              0.847,
+              0.573,
+              0.169
+            ],
+            "mood": "dust"
+          },
+          "at": 5.0
+        }
+      ],
+      [
+        {
+          "scene": "airplane",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "style": "jet",
+            "sky": "night",
+            "fine": {
+              "rain": 0,
+              "stones": 0
+            }
+          },
+          "at": 0.0
+        },
+        {
+          "scene": "mountains",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "sky": "night",
+            "fine": {
+              "rain": 0,
+              "stones": 0
+            }
+          },
+          "at": 1.0
+        },
+        {
+          "scene": "coins",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "fine": {
+              "rain": 0
+            }
+          },
+          "at": 3.0
+        },
+        {
+          "scene": "airplane",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "style": "jet",
+            "mirror": true,
+            "fine": {
+              "rain": 0,
+              "stones": 0
+            },
+            "sky": "night"
+          },
+          "at": 4.0
+        },
+        {
+          "scene": "pic_depth",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p02.jpg",
+            "credit": "FBI, public domain, Wikimedia Commons",
+            "tone": [
+              0.847,
+              0.573,
+              0.169
+            ],
+            "mood": "dust"
+          },
+          "at": 6.0
+        }
+      ],
+      [
+        {
+          "scene": "airplane",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "style": "jet",
+            "mirror": true,
+            "fine": {
+              "rain": 0,
+              "stones": 0
+            }
+          },
+          "at": 0.0
+        },
+        {
+          "scene": "mountains",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "sky": "dawn",
+            "fine": {
+              "rain": 0,
+              "stones": 0
+            }
+          },
+          "at": 1.0
+        },
+        {
+          "scene": "airplane",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "style": "jet",
+            "mirror": true,
+            "fine": {
+              "rain": 0,
+              "stones": 0
+            }
+          },
+          "at": 3.0
+        },
+        {
+          "scene": "pic_hall",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p01.jpg",
+            "credit": "Federal Bureau of Investigation (FBI, public domain, Wikimedia Commons",
+            "tone": [
+              0.847,
+              0.573,
+              0.169
+            ],
+            "mood": "dust",
+            "more": [
+              "look/p02.jpg",
+              "look/p05.jpg",
+              "look/p10.jpg",
+              "look/p04.jpg"
+            ]
+          },
+          "at": 5.0
+        },
+        {
+          "scene": "pic_depth",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p03d.jpg",
+            "credit": "Marilyn Newton, public domain, Wikimedia Commons",
+            "tone": [
+              0.847,
+              0.573,
+              0.169
+            ],
+            "mood": "dust"
+          },
+          "at": 6.0
+        }
+      ]
+    ]
   }
 ]
