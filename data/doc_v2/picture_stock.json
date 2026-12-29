@@ -400,5 +400,25 @@
     "busy": 3,
     "tries": 0,
     "looked_at": "2026-12-29T00:58:17.001485+00:00"
+  },
+  "mary-celeste-ghost-ship": {
+    "pictures": 16,
+    "seen": [
+      "Mary Celeste NYTimes 1873February26",
+      "Mary Celeste as Amazon in 1861 (cropped)",
+      "Lap desk of Captain Benjamin Briggs from the Mary Celeste (PEM M6557) ",
+      "Arthur Conan Doyle by Herbert Rose Barraud 1893",
+      "Sir James Cochrane 1841-1877",
+      "Christoffer Wilhelm Eckersberg - En lodsbåd, en brig og en jagt ud for",
+      "Gonave",
+      "Mary Celeste as Amazon in 1861",
+      "Mary Celeste engraving",
+      "Lap desk of Captain Benjamin Briggs from the Mary Celeste (PEM M6557) ",
+      "Piazza de Ferrari, Genoa",
+      "George Chambers - A Brig Leaving Dover"
+    ],
+    "busy": 3,
+    "tries": 0,
+    "looked_at": "2026-12-29T01:08:52.913466+00:00"
   }
 }
