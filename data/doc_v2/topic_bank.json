@@ -9645,7 +9645,8 @@
         "about": "Earth's highest mountain",
         "kind": "Eight-thousanders",
         "readers": 144279,
-        "languages": 216
+        "languages": 216,
+        "refused": "2026-12-29"
       },
       {
         "title": "Korean War",
@@ -9764,7 +9765,8 @@
         "about": "Deepest oceanic trench on Earth",
         "kind": "Oceanic trenches",
         "readers": 62181,
-        "languages": 102
+        "languages": 102,
+        "refused": "2026-12-29"
       },
       {
         "title": "Battle of Iwo Jima",
@@ -9886,7 +9888,8 @@
         "about": "Mountain range in Asia",
         "kind": "Mountains of Pakistan",
         "readers": 41976,
-        "languages": 192
+        "languages": 192,
+        "refused": "2026-12-29"
       },
       {
         "title": "Sakha Republic",
@@ -9907,7 +9910,8 @@
         "about": "Tectonic belt of earthquakes and volcanoes",
         "kind": "Extreme points of Earth",
         "readers": 40909,
-        "languages": 78
+        "languages": 78,
+        "refused": "2026-12-29"
       },
       {
         "title": "Christmas Eve",
@@ -9984,7 +9988,8 @@
         "about": "Tiger population on the Indian subcontinent",
         "kind": "Rainforests",
         "readers": 33593,
-        "languages": 89
+        "languages": 89,
+        "refused": "2026-12-29"
       },
       {
         "title": "Niagara Falls",
@@ -10110,14 +10115,16 @@
         "about": "Death of eight climbers",
         "kind": "Eight-thousanders",
         "readers": 30448,
-        "languages": 19
+        "languages": 19,
+        "refused": "2026-12-29"
       },
       {
         "title": "Cinnamon",
         "about": "Spice from Cinnamomum trees",
         "kind": "Islands of the Indian Ocean",
         "readers": 29993,
-        "languages": 115
+        "languages": 115,
+        "refused": "2026-12-29"
       },
       {
         "title": "Detroit Red Wings",
@@ -10138,7 +10145,8 @@
         "about": "Oceanic division",
         "kind": "Extreme points of Earth",
         "readers": 28954,
-        "languages": 236
+        "languages": 236,
+        "refused": "2026-12-29"
       },
       {
         "title": "Channel Islands",
@@ -10460,7 +10468,8 @@
         "about": "Abandoned settlement with intact features",
         "kind": "Ghost towns",
         "readers": 17311,
-        "languages": 55
+        "languages": 55,
+        "refused": "2026-12-29"
       },
       {
         "title": "Euphrates",
@@ -10544,7 +10553,8 @@
         "about": "Mountain range spanning the borders between Pakistan, India and China",
         "kind": "Mountains of Pakistan",
         "readers": 15659,
-        "languages": 95
+        "languages": 95,
+        "refused": "2026-12-29"
       },
       {
         "title": "Yellowstone Caldera",
@@ -10677,7 +10687,8 @@
         "about": "Northeastern part of the Indian Ocean",
         "kind": "Islands of the Indian Ocean",
         "readers": 13846,
-        "languages": 126
+        "languages": 126,
+        "refused": "2026-12-29"
       },
       {
         "title": "Mekong",
@@ -10845,7 +10856,8 @@
         "about": "Antelope native to India and Nepal",
         "kind": "Deserts of Asia",
         "readers": 11280,
-        "languages": 71
+        "languages": 71,
+        "refused": "2026-12-29"
       },
       {
         "title": "Lake Champlain",
@@ -11223,7 +11235,8 @@
         "about": "Natural explosive eruption of hot water",
         "kind": "Hot springs",
         "readers": 6305,
-        "languages": 93
+        "languages": 93,
+        "refused": "2026-12-29"
       },
       {
         "title": "Ischia",
