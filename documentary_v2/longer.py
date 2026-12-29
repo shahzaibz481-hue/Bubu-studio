@@ -30,7 +30,7 @@ def dress_new(old: dict[str, Any], pack: dict[str, Any], bundle: Path, remembere
     """The new script with the pictures the film has; only new chapters look for their own."""
     have = {told(c): c for c in old["chapters"]}; new = [c for c in pack["chapters"] if told(c) not in have]; out = copy.deepcopy(pack); own = {s for c in new for s in c["sources"]}; was = {s["id"] for s in old["sources"]}
     mine = next((r for r in remembered if r["pid"] == pid), {"pid": pid, "pictures": [], "scenes": []}); part = {**copy.deepcopy(pack), "chapters": copy.deepcopy(new), "shorts": [], "sources": sorted((s for s in pack["sources"] if s["id"] in own), key=lambda s: s["id"] in was)}
-    box = bundle.parent / "more"; dressed, row = looks.dress(part, box, [r for r in remembered if r["pid"] != pid] + [{**mine, "pid": "earlier"}], pid, collect, tries, palette=(old.get("look") or {}).get("palette", ""))
+    box = bundle.parent / "more"; dressed, row = looks.dress(part, box, [r for r in remembered if r["pid"] != pid] + [{**mine, "pid": "earlier"}], pid, collect, tries, palette=(old.get("look") or {}).get("palette", ""), fine=bool((old.get("look") or {}).get("fine")))
     named = lambda f: f"look/n_{Path(f).name}"; (bundle / "look").mkdir(parents=True, exist_ok=True)
     for f in (box / "look").glob("*"):
         if f.is_file(): shutil.copy(f, bundle / named(f.name))

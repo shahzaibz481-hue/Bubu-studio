@@ -27,6 +27,11 @@ class Long(unittest.TestCase):
         self.assertTrue(1080 <= v["duration"] <= 1200, v["duration"]); cut = parts.long_points(v); self.assertTrue(all(16 <= b - a <= 59 for a, b in zip(cut, cut[1:])), cut); self.assertEqual(cut[-1], v["duration"])
         self.assertIn("YouTube", B.end_card({"mode": "clip", "part": 6, "parts": 6, "whole": True, "next": ""})[0])
 
+    def test_a_long_film_in_the_old_look_is_planned_anew_once(self):
+        with patch.object(A, "load", lambda p, d: {"approved": True}):
+            self.assertTrue(A.old_look({"pack": {"look": {"palette": "silver"}}})); self.assertFalse(A.old_look({"pack": {"look": {"palette": "silver", "fine": True}}}))
+        with patch.object(A, "load", lambda p, d: d): self.assertFalse(A.old_look({"pack": {"look": {}}}))
+
     def test_a_film_in_work_gets_longer_and_keeps_what_is_drawn(self):
         def say(text, wav, **k): wav.parent.mkdir(parents=True, exist_ok=True); wav.write_bytes(b"x"); return fake_voice(3.0)(text, wav, **k)
         less = {**LONG, "chapters": LONG["chapters"][:14] + LONG["chapters"][-2:]}

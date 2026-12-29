@@ -250,6 +250,11 @@ def lengthen(pid: str, prod: dict[str, Any], pack: dict[str, Any], work: Path) -
     upload(tag, work / "bundle.tar.gz"); shutil.rmtree(bundle); (trial / "bundle").rename(bundle); with_state(lambda: looks.remember(DATA / "looks.json", look), f"doc-v2: longer script of {pid}")
 
 
+def old_look(prod: dict[str, Any]) -> bool:
+    """Was a long film planned before the owner approved the finer look (29 December: "sab new look kr do")? Nothing of it has been shown or posted yet."""
+    return load(DATA / "finer_look.json", {}).get("approved") is True and not (prod["pack"].get("look") or {}).get("fine")
+
+
 def cmd_plan(a: argparse.Namespace) -> int:
     from documentary_v2 import longer, voice
     long = getattr(a, "long", False)
@@ -291,9 +296,10 @@ def cmd_plan(a: argparse.Namespace) -> int:
     with_state(begin, f"doc-v2: start {pid}")
     bundle = work / "bundle"; bundle.mkdir(parents=True, exist_ok=True); tag = work_tag(pid)
     try:
+        if in_actions() and long and "bundle.tar.gz" in assets(tag) and old_look(fetch_bundle(pid, work)): print("[plan] the owner wants this film in the finer look: it is planned and drawn anew"); gh("release", "delete", tag, "--repo", S.REPO, "--yes", "--cleanup-tag"); shutil.rmtree(bundle); bundle.mkdir(parents=True); (work / "bundle.tar.gz").unlink(missing_ok=True)
         if in_actions() and "bundle.tar.gz" in assets(tag): prod = fetch_bundle(pid, work); print("[plan] reusing saved narration and storyboard"); longer.grown(prod, pack) and lengthen(pid, prod, pack, work)
         else:
-            pack, look = looks.dress(pack, bundle, looks.load(DATA / "looks.json"), pid, tries=3 if in_actions() else 1, new_places=load(DATA / "new_look.json", {}).get("approved") is True, fine=load(DATA / "finer_look.json", {}).get("approved") is True and not long)      # a new look goes into no film before the owner has said yes
+            pack, look = looks.dress(pack, bundle, looks.load(DATA / "looks.json"), pid, tries=3 if in_actions() else 1, new_places=load(DATA / "new_look.json", {}).get("approved") is True, fine=load(DATA / "finer_look.json", {}).get("approved") is True)      # a new look goes into no film before the owner has said yes
             with_state(lambda: looks.remember(DATA / "looks.json", look), f"doc-v2: look of {pid}"); videos = storyboard_all(pack, bundle, voice.say); prod = {"production_id": pid, "voice_spelling": SPELLING, "pack": pack, "videos": videos, "chunks": make_chunks(videos, LONG_CHUNK if long else CHUNK_FRAMES)}; atomic_write_json(bundle / "production.json", prod)
             if in_actions():
                 with tarfile.open(work / "bundle.tar.gz", "w:gz") as t: t.add(bundle, "bundle")

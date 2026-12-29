@@ -85,6 +85,7 @@ def fitting(section: str, film: str, asked: tuple[str, ...] = ()) -> list[tuple[
         if barred and (not wish or name in {"modern_city", "factory"}): continue
         if name == "modern_city" and re.search(r"\b1[0-8]\d\d\b", film) and not re.search(r"\b(19|20)\d\d\b", section): continue      # no skyscrapers in the London of 1850, even when the film ends in our time
         if not wish and not here and all_ < 3: continue
+        if name == "train" and not here and len(re.findall(r"\btrains?\b|railway|railroad", film, re.I)) < 4: continue      # a ship with an old locomotive's engine is no story about trains
         points = 2.0 * min(here, 3) + .25 * min(all_, 8) + (3.5 if wish else 0) - (2.5 if name in FILLER and not wish else 0) + (2.0 if here and name not in COMMON | FILLER else 0)
         if points > 0: out.append((round(points, 2), name))
     if not re.search(PLACES["laboratory"][0] + r"|\bscien|\binvent|\bengineer|chemi|physic|electr", section, re.I): out = rest if len(rest := [x for x in out if x[1] != "laboratory"]) > 1 else out      # only while science is spoken of (owner's wish, 29 December), unless nothing else fits
