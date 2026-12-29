@@ -500,5 +500,25 @@
     "busy": 7,
     "tries": 0,
     "looked_at": "2026-12-29T15:40:56.384811+00:00"
+  },
+  "titanic-the-last-night": {
+    "pictures": 60,
+    "seen": [
+      "Stöwer Titanic",
+      "RMS-Carpathia",
+      "Titanic Marconi Wireless Radio Room",
+      "Olympic First Class Staircase",
+      "Gym",
+      "Scheepvaart, scheepsrampen, SFA022806852",
+      "1stClassLounge",
+      "Carpathia-54",
+      "Titanic's Turkish Baths",
+      "Molly brown rescue award titanic",
+      "Rms carpathia passengers on deck 1914 blasius zeiser osa group of 1914",
+      "RMS Titanic ready for launch, 1911"
+    ],
+    "busy": 1,
+    "tries": 0,
+    "looked_at": "2026-12-29T17:14:21.753122+00:00"
   }
 }
