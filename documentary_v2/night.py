@@ -56,7 +56,7 @@ def decode(item: dict[str, Any]) -> list[I.Check]:
 def deep(n: int, now: datetime) -> list[I.Check]:
     """What round n takes apart."""
     out: list[I.Check] = []; used = {h.get("pack_id") for h in I.load("topics.json", []) if h.get("status") != "superseded"}; waiting = [p for p in packs.load_all(I.DATA / "packs") if p["id"] not in used]
-    films = [i for i in reversed(I.load("review_queue.json", [])) if i["mode"] != "sample" and i["status"] in ("approved", "ready_for_review") and str(i.get("video_url")).startswith("https://")]
+    films = [i for i in reversed(I.load("review_queue.json", [])) if i.get("mode") != "sample" and i["status"] in ("approved", "ready_for_review") and str(i.get("video_url")).startswith("https://")]
     try:
         if waiting: out += plan(waiting[n % len(waiting)], 2.7 + .5 * (n * .618 % 1))
     except Exception as exc: out.append(("Rehearsal", f"{waiting[n % len(waiting)]['subject']}: can be planned", False, f"{type(exc).__name__}: {str(exc)[:200]}"))
