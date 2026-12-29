@@ -452,7 +452,11 @@
         "views": 204
       }
     },
-    "doc2-20261227-hidden-world-e326a727-part-06|tiktok": {},
+    "doc2-20261227-hidden-world-e326a727-part-06|tiktok": {
+      "24": {
+        "views": 216
+      }
+    },
     "doc2-20261227-hidden-world-e326a727-short-01|tiktok": {
       "6": {
         "views": 4
@@ -529,7 +533,7 @@
     "2026-12-29": {
       "youtube": {
         "videos": 12,
-        "views": 143,
+        "views": 165,
         "likes": 3,
         "comments": 0,
         "shares": 0,
@@ -538,7 +542,7 @@
       },
       "tiktok": {
         "videos": 25,
-        "views": 1287,
+        "views": 1297,
         "likes": 19,
         "comments": 0,
         "shares": 4,
@@ -555,12 +559,12 @@
         "followers": null
       },
       "facebook": {
-        "videos": 11,
-        "views": 34,
-        "likes": 0,
+        "videos": 1,
+        "views": 1,
+        "likes": 1,
         "comments": 0,
         "shares": null,
-        "watch_minutes": 1.3,
+        "watch_minutes": 0,
         "followers": 1021
       }
     }
