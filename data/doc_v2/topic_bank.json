@@ -66,7 +66,8 @@
         "about": "Marble mausoleum in Agra, India",
         "kind": "World Heritage Sites in India",
         "readers": 100932,
-        "languages": 176
+        "languages": 176,
+        "refused": "2026-12-29"
       },
       {
         "title": "French Revolution",
@@ -675,7 +676,8 @@
         "about": "Arm of the Indian Ocean between Asia and Africa",
         "kind": "Archaeological sites in Egypt",
         "readers": 23940,
-        "languages": 181
+        "languages": 181,
+        "refused": "2026-12-29"
       },
       {
         "title": "Mumtaz Mahal",
@@ -724,7 +726,8 @@
         "about": "Pseudoscientific alternative medicine originating from India",
         "kind": "Bronze Age civilizations",
         "readers": 21215,
-        "languages": 87
+        "languages": 87,
+        "refused": "2026-12-29"
       },
       {
         "title": "Rhodes",
@@ -815,7 +818,8 @@
         "about": "Semi-legendary adviser of Chandragupta Maurya",
         "kind": "Archaeological cultures of South Asia",
         "readers": 17912,
-        "languages": 129
+        "languages": 129,
+        "refused": "2026-12-29"
       },
       {
         "title": "Mohenjo-daro",
@@ -879,7 +883,8 @@
         "about": "River in Asia",
         "kind": "Archaeological cultures of South Asia",
         "readers": 16068,
-        "languages": 154
+        "languages": 154,
+        "refused": "2026-12-29"
       },
       {
         "title": "Wheel",
@@ -1231,7 +1236,8 @@
         "about": "Archaeological site in Punjab, Pakistan",
         "kind": "Archaeological sites in Pakistan",
         "readers": 8368,
-        "languages": 73
+        "languages": 73,
+        "refused": "2026-12-29"
       },
       {
         "title": "Sabbath",
@@ -1294,7 +1300,8 @@
         "about": "Collection of cave temples in Maharashtra, India",
         "kind": "World Heritage Sites in India",
         "readers": 7676,
-        "languages": 54
+        "languages": 54,
+        "refused": "2026-12-29"
       },
       {
         "title": "Armillary sphere",
@@ -1371,7 +1378,8 @@
         "about": "Caves near Dunhuang City, Gansu, China",
         "kind": "World Heritage Sites in China",
         "readers": 6876,
-        "languages": 64
+        "languages": 64,
+        "refused": "2026-12-29"
       },
       {
         "title": "Sardis",
