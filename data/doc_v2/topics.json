@@ -304,5 +304,46 @@
         "url": "https://en.wikipedia.org/wiki/Great_Bath"
       }
     ]
+  },
+  {
+    "production_id": "doc2-20261229-mystery-unso-892932bb",
+    "pack_id": "franklin-two-ships-that-vanished",
+    "topic": "129 Men Vanished: The Ships the Inuit Never Lost",
+    "category_slug": "mystery-unsolved",
+    "subject": "Franklin's lost expedition",
+    "series_topic_id": null,
+    "status": "in_production",
+    "sources": [
+      {
+        "id": "wiki",
+        "title": "Wikipedia: Franklin's lost expedition",
+        "url": "https://en.wikipedia.org/wiki/Franklin%27s_lost_expedition"
+      },
+      {
+        "id": "tce",
+        "title": "The Canadian Encyclopedia: Franklin Search",
+        "url": "https://www.thecanadianencyclopedia.ca/en/article/franklin-search"
+      },
+      {
+        "id": "rmg",
+        "title": "Royal Museums Greenwich: HMS Terror and Erebus",
+        "url": "https://www.rmg.co.uk/stories/maritime-history/hms-terror-erebus-history-franklin-lost-expedition"
+      },
+      {
+        "id": "smith",
+        "title": "Smithsonian Magazine: The Shipwrecks Were Exactly Where the Inuit Said They Would Be",
+        "url": "https://www.smithsonianmag.com/history/the-shipwrecks-from-john-franklins-doomed-arctic-expedition-were-exactly-where-the-inuit-said-they-would-be-180986627/"
+      },
+      {
+        "id": "mac",
+        "title": "Maclean's: How trust led to HMS Terror",
+        "url": "https://macleans.ca/news/canada/how-trust-led-to-hms-terror/"
+      },
+      {
+        "id": "natgeo",
+        "title": "National Geographic: Inside HMS Terror",
+        "url": "https://www.nationalgeographic.com/culture/article/arctic-shipwreck-frozen-astounds-archaeologists"
+      }
+    ]
   }
 ]

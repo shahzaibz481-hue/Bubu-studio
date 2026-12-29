@@ -476,5 +476,31 @@
     "category_slug": "history-civilizations",
     "updated_at": "2026-12-29T02:26:13.327117+00:00",
     "slices": 28
+  },
+  {
+    "production_id": "doc2-20261229-mystery-unso-892932bb",
+    "started_at": "2026-12-29T02:56:00.570312+00:00",
+    "status": "running",
+    "attempts": 1,
+    "stages": {
+      "research": {
+        "status": "done",
+        "at": "2026-12-29T02:56:00.570333+00:00"
+      },
+      "script": {
+        "status": "done",
+        "at": "2026-12-29T02:56:00.571738+00:00"
+      },
+      "fact_check": {
+        "status": "done",
+        "at": "2026-12-29T02:56:00.572428+00:00"
+      }
+    },
+    "log": [],
+    "title": "129 Men Vanished: The Ships the Inuit Never Lost",
+    "pack_id": "franklin-two-ships-that-vanished",
+    "category_slug": "mystery-unsolved",
+    "long": true,
+    "updated_at": "2026-12-29T02:56:00.572423+00:00"
   }
 ]
