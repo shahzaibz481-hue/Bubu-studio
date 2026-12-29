@@ -235,6 +235,7 @@ def cmd_sample(a: argparse.Namespace) -> int:
 
 def style_gate(data: Path) -> str:
     """Full production waits while the newest style sample is not approved. Returns the reason, or ''."""
+    if (wait := load(data / "finer_look.json", {}).get("wait_until")) and datetime.now(timezone.utc) < datetime.fromisoformat(wait): return "the owner is looking at a clip of the new look"      # ends by itself, so that no day goes without a film
     if (hold := load(data / "production_hold.json", {})).get("hold") is not True: return ""
     last = next((r for r in reversed(load(data / "review_queue.json", [])) if r.get("mode") == "sample"), None)
     return "" if last and last["status"] == "approved" else hold.get("reason", "waiting for the owner to approve the style sample")
