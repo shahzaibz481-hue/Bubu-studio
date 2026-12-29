@@ -9,6 +9,7 @@ on:
     - cron: "23 13 * * *"
     - cron: "40 14 * * *"   # second chance if GitHub skipped the first; never makes a second documentary
     - cron: "20 1-22/3 * * *"   # every three hours: the caretaker looks for anything that stopped
+    - cron: "3 4-19 * * *"      # every hour from 9 AM to midnight in Pakistan: approved Instagram posts whose time has come (only once Instagram is connected)
   issues:
     types: [opened]
   workflow_dispatch:
@@ -22,6 +23,7 @@ concurrency:
   cancel-in-progress: false
 permissions:
   actions: write
+  contents: read
 jobs:
   decision:
     if: github.event_name == 'issues' && startsWith(github.event.issue.title, '[Documentary]') && github.event.issue.author_association == 'OWNER'
@@ -37,8 +39,16 @@ jobs:
     steps:
       - run: gh workflow run doc-v2-caretaker.yml --repo "$GITHUB_REPOSITORY" --ref documentary-studio-v2
         env: { GH_TOKEN: "${{ github.token }}" }
+  post:
+    if: github.event.schedule == '3 4-19 * * *'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: |
+          if gh api "repos/$GITHUB_REPOSITORY/contents/data/instagram_token.enc" --silent 2>/dev/null; then gh workflow run doc-v2-approval-publish.yml --repo "$GITHUB_REPOSITORY" --ref documentary-studio-v2; else echo "Instagram is not connected yet: the posting service does it."; fi
+        env: { GH_TOKEN: "${{ github.token }}" }
   start:
-    if: github.event_name != 'issues' && github.event.schedule != '20 1-22/3 * * *'
+    if: github.event_name != 'issues' && github.event.schedule != '20 1-22/3 * * *' && github.event.schedule != '3 4-19 * * *'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     env:
