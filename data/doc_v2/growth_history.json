@@ -48,6 +48,12 @@
       },
       "48": {
         "views": 227
+      },
+      "72": {
+        "views": 242,
+        "likes": 1,
+        "comments": 0,
+        "shares": 0
       }
     },
     "doc2-20261225-business-bil-65565d7f-part-05|tiktok": {
@@ -132,6 +138,9 @@
         "views": 3
       },
       "24": {
+        "views": 5
+      },
+      "48": {
         "views": 5
       }
     },
@@ -385,12 +394,12 @@
       },
       "tiktok": {
         "videos": 24,
-        "views": 1226,
+        "views": 1237,
         "likes": 18,
         "comments": 0,
         "shares": 4,
         "watch_minutes": null,
-        "followers": 162
+        "followers": 167
       },
       "instagram": {
         "videos": 25,
