@@ -106,6 +106,9 @@
         "likes": 1,
         "comments": 0,
         "shares": 0
+      },
+      "48": {
+        "views": 2
       }
     },
     "doc2-20261226-hidden-world-f2467d59-part-02|tiktok": {
@@ -341,7 +344,8 @@
       }
     },
     "doc2-20261228-history-civi-11dd5f5d|facebook": {},
-    "doc2-20261228-history-civi-11dd5f5d|youtube": {}
+    "doc2-20261228-history-civi-11dd5f5d|youtube": {},
+    "doc2-20261228-history-civi-11dd5f5d-short-02|tiktok": {}
   },
   "days": {
     "2026-12-28": {
@@ -385,7 +389,7 @@
     "2026-12-29": {
       "youtube": {
         "videos": 10,
-        "views": 140,
+        "views": 141,
         "likes": 3,
         "comments": 0,
         "shares": 0,
@@ -393,16 +397,16 @@
         "followers": 37
       },
       "tiktok": {
-        "videos": 24,
-        "views": 1237,
-        "likes": 18,
+        "videos": 25,
+        "views": 1246,
+        "likes": 19,
         "comments": 0,
         "shares": 4,
         "watch_minutes": null,
-        "followers": 167
+        "followers": 168
       },
       "instagram": {
-        "videos": 25,
+        "videos": 27,
         "views": null,
         "likes": null,
         "comments": null,
