@@ -4027,7 +4027,7 @@
     "approved_at": "2026-12-29T04:05:33.947455+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-29T04:06:51.058462+00:00",
-    "updated_at": "2026-12-29T08:56:42.301554+00:00",
+    "updated_at": "2026-12-29T08:56:48.408744+00:00",
     "history": [
       {
         "at": "2026-12-29T08:22:56.781234+00:00",
@@ -4046,11 +4046,15 @@
       },
       {
         "at": "2026-12-29T08:56:42.301569+00:00"
+      },
+      {
+        "at": "2026-12-29T08:56:48.408760+00:00"
       }
     ],
     "post_id": "8451e798-1913-400a-bf2c-9f3a1b97ada9",
     "audience_checked": true,
-    "finished": true
+    "finished": true,
+    "localized": true
   },
   {
     "key": "doc2-20261228-history-civi-11dd5f5d-short-02|tiktok",
