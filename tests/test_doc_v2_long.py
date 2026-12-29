@@ -7,11 +7,12 @@ import unittest
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from unittest.mock import patch
-from documentary_v2 import auto_producer as A, caretaker as C, packs, parts, storyboard as B
+from documentary_v2 import auto_producer as A, caretaker as C, longer, packs, parts, storyboard as B
+from documentary_v2.slicing import span
 from tests.test_doc_v2_production import PACKS, fake_voice
 
 DAY = [p for p in PACKS if not p.get("long")]; at = lambda d, h: datetime(2026, 12, d, h, tzinfo=timezone.utc)
-LONG = {**DAY[0], "id": "long-test", "long": True, "subject": "A Long Test", "title_en": "A Long Test Film", "chapters": [c for p in DAY[:2] for c in p["chapters"]] + DAY[2]["chapters"][:4], "sources": [s for p in DAY[:3] for s in p["sources"]], "facts": DAY[0]["facts"]}
+LONG = {**DAY[0], "id": "long-test", "long": True, "subject": "A Long Test", "title_en": "A Long Test Film", "chapters": [c for p in DAY[:4] for c in p["chapters"]], "sources": [s for p in DAY[:4] for s in p["sources"]], "facts": DAY[0]["facts"]}
 
 
 class Long(unittest.TestCase):
@@ -21,17 +22,32 @@ class Long(unittest.TestCase):
     def rows(self, *r): (self.d / "production_status.json").write_text(json.dumps(list(r)))
     row = staticmethod(lambda status, when, long=True: {"production_id": "x", "pack_id": "long-test", "status": status, "started_at": when.isoformat(), "updated_at": when.isoformat(), "attempts": 1, "stages": {}, "log": [], **({"long": True} if long else {})})
 
-    def test_ten_minutes_and_parts_of_a_natural_length(self):
-        with tempfile.TemporaryDirectory() as t: v = A.storyboard_all(LONG, Path(t), fake_voice(3.0))[0]
-        self.assertTrue(480 <= v["duration"] <= 720, v["duration"]); cut = parts.long_points(v); self.assertTrue(all(16 <= b - a <= 59 for a, b in zip(cut, cut[1:])), cut); self.assertEqual(cut[-1], v["duration"])
+    def test_eighteen_to_twenty_minutes_and_parts_of_a_natural_length(self):
+        with tempfile.TemporaryDirectory() as t: v = A.storyboard_all(LONG, Path(t), fake_voice(2.2))[0]
+        self.assertTrue(1080 <= v["duration"] <= 1200, v["duration"]); cut = parts.long_points(v); self.assertTrue(all(16 <= b - a <= 59 for a, b in zip(cut, cut[1:])), cut); self.assertEqual(cut[-1], v["duration"])
         self.assertIn("YouTube", B.end_card({"mode": "clip", "part": 6, "parts": 6, "whole": True, "next": ""})[0])
+
+    def test_a_film_in_work_gets_longer_and_keeps_what_is_drawn(self):
+        def say(text, wav, **k): wav.parent.mkdir(parents=True, exist_ok=True); wav.write_bytes(b"x"); return fake_voice(3.0)(text, wav, **k)
+        less = {**LONG, "chapters": LONG["chapters"][:14] + LONG["chapters"][-2:]}
+        with tempfile.TemporaryDirectory() as t, patch.object(B, "LONG", (400.0, 1300.0, 900.0)):
+            b = Path(t) / "bundle"; v = A.storyboard_all(less, b, say); prod = {"production_id": "x", "pack": {**less, "look": {"palette": "silver"}, "pictures": []}, "videos": v, "chunks": A.make_chunks(v, 130)}; drawn = set(range(20)); self.assertTrue(longer.grown(prod, LONG)); self.assertFalse(longer.grown(prod, less))
+            new, row = longer.grow(prod, LONG, b, say, drawn, 130, [], collect=lambda *a: []); w = new["videos"][0]; self.assertGreater(w["duration"], v[0]["duration"] + 200); self.assertEqual(w["lines"][:60], v[0]["lines"][:60]); self.assertTrue(all((b / "audio" / "main" / x["wav"]).exists() for x in w["lines"]))
+            old = [span(v[0], c) for c in prod["chunks"] if c["group"] == "main"][:20]; now = [span(w, c) for c in new["chunks"] if c["group"] == "main"]; self.assertEqual(now[:20], old); self.assertTrue(all(a[1] == c[0] for a, c in zip(now, now[1:]))); self.assertEqual(now[-1][1], w["frames"]); self.assertEqual([c["id"] for c in new["chunks"]], list(range(len(new["chunks"])))); self.assertEqual(sum(s["frames"] for s in w["shots"]), w["frames"])
+            self.assertEqual([x["title_en"] for x in new["pack"]["chapters"]], [x["title_en"] for x in LONG["chapters"]]); self.assertEqual(row["pid"], "x")
+            with self.assertRaises(RuntimeError): longer.grow(prod, LONG, b, say, {len(prod["chunks"]) - 1}, 130, [], collect=lambda *a: [])
+
+    def test_it_is_posted_on_sunday(self):
+        from documentary_v2 import publisher as P
+        for day in (30, 31): self.assertTrue(P.next_slot("youtube", [], at(day, 5), [], "main", True)[0].startswith("2027-01-03"))
+        self.assertTrue(P.next_slot("youtube", [], at(30, 5), [], "main")[0].startswith("2026-12-30"))
 
     def test_the_daily_film_never_takes_the_long_script(self):
         day = {"category_slug": LONG["category_slug"]}; self.assertFalse(A.next_ready_pack(self.d, day).get("long")); self.assertEqual(A.next_ready_pack(self.d, day, long=True)["id"], "long-test")
 
     def test_one_long_film_a_week_and_it_is_sundays_film(self):
         self.assertTrue(A.long_work(self.d, at(29, 5))); self.rows(self.row("running", at(29, 5))); self.assertTrue(A.long_work(self.d, at(30, 5))); self.assertFalse(A.started_today(self.d, at(29, 14)))
-        self.rows(self.row("completed", at(31, 5))); self.assertFalse(A.long_work(self.d, at(31, 9))); sunday = datetime(2027, 1, 3, 14, tzinfo=timezone.utc)
+        self.rows(self.row("completed", at(31, 5))); self.assertFalse(A.long_work(self.d, at(31, 9))); self.assertFalse(A.long_work(self.d, datetime(2027, 1, 3, 9, tzinfo=timezone.utc))); self.assertTrue(A.long_work(self.d, datetime(2027, 1, 4, 3, tzinfo=timezone.utc)), "the next story begins on Monday, with six days to draw it"); sunday = datetime(2027, 1, 3, 14, tzinfo=timezone.utc)
         self.assertTrue(A.started_today(self.d, sunday)); self.assertFalse(A.started_today(self.d, sunday - timedelta(days=1)))
 
     def test_it_is_drawn_by_day_only(self):

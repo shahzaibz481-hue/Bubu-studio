@@ -58,10 +58,11 @@ def may_publish(item: dict[str, Any], owner: str) -> str:
     return ", ".join(S.blocking_reasons({**item, "status": "ready_for_review"}))
 
 
-def next_slot(platform: str, rows: list[dict[str, Any]], now: datetime, posts: list[dict[str, Any]] | None = None, mode: str = "short") -> tuple[str, str]:
+def next_slot(platform: str, rows: list[dict[str, Any]], now: datetime, posts: list[dict[str, Any]] | None = None, mode: str = "short", long: bool = False) -> tuple[str, str]:
     """The next free posting time (Pakistan) at least 40 minutes ahead, and why it was chosen: "every slot", "test" or "measured".
     TikTok and Instagram fill all their times, so there the order of the parts counts; elsewhere the times are tested in turn until real views name the best one."""
     day = now.astimezone(PKT).replace(hour=0, minute=0, second=0, microsecond=0); kind = "main" if mode == "main" else "short"; live = [r for r in rows if r["platform"] == platform and r["status"] not in CLOSED]; taken = {r["publish_at"] for r in live}
+    if long and day.weekday() != 6: day += timedelta(days=6 - day.weekday())          # Sunday's long film waits for its Sunday
     times = SLOTS[platform] if platform != "youtube" else MAIN_TIMES if kind == "main" else tuple(t for t in SLOTS["youtube"] if t not in MAIN_TIMES); most = A_DAY.get((platform, kind), len(times))
     for d in range(60):
         date = day + timedelta(days=d); same = sum(r["publish_at"][:10] == date.date().isoformat() and (r["mode"] == "main") == (kind == "main") for r in live)
@@ -91,7 +92,7 @@ def text_for(item: dict[str, Any], platform: str) -> dict[str, Any]:
 
 def plan(data: Path, owner: str, now: datetime, routes: dict[str, str]) -> list[dict[str, Any]]:
     """Add one row per approved video and platform; withdraw waiting rows whose video is no longer approved."""
-    rows, items = load(data / LOG, []), {i["production_id"]: i for i in load(data / "review_queue.json", [])}; have = {r["key"] for r in rows}; rule = settings(data); hold = lambda p: "pending" if rule["posting"] and p not in rule["off"] else "paused"; seen = load(data / "performance.json", []); slot = lambda r: next_slot(r["platform"], rows, now, seen, r["mode"])[0]
+    rows, items = load(data / LOG, []), {i["production_id"]: i for i in load(data / "review_queue.json", [])}; have = {r["key"] for r in rows}; rule = settings(data); hold = lambda p: "pending" if rule["posting"] and p not in rule["off"] else "paused"; seen = load(data / "performance.json", []); slot = lambda r: next_slot(r["platform"], rows, now, seen, r["mode"], items.get(r["production_id"], {}).get("long") is True)[0]
     for r in rows:
         if r["status"] in OPEN: r["route"] = routes[r["platform"]]          # the owner connected an account meanwhile: GitHub posts what is still waiting
         if r["status"] == "failed" and r["error"] == "daily limit": r.update(status=hold(r["platform"]), publish_at=slot(r), updated_at=utc_now_iso())   # nothing was uploaded; YouTube's free uploads start again at 13:00 Pakistan time
@@ -105,7 +106,7 @@ def plan(data: Path, owner: str, now: datetime, routes: dict[str, str]) -> list[
         if may_publish(item, owner): continue
         for p in PLATFORMS[item["mode"]]:
             if (key := f"{pid}|{p}") in have: continue
-            at, why = next_slot(p, rows, now, seen, item["mode"])
+            at, why = next_slot(p, rows, now, seen, item["mode"], item.get("long") is True)
             rows.append({"key": key, "production_id": pid, "platform": p, "mode": item["mode"], "route": routes[p], "status": hold(p), "publish_at": at, "slot_reason": why, "tries": 0, "url": "", "error": "", "video_url": file_for(item, p), "thumbnail_url": item.get("thumbnail_url", ""), "duration_seconds": item["duration_seconds"], **text_for(item, p), "approved_at": item["approved_at"], "approved_by": item["approved_by"], "created_at": utc_now_iso(), "updated_at": utc_now_iso()})
     for r in rows:
         if r["platform"] == "youtube" and r["status"] in OPEN: r["text"] = with_channel(r["text"])

@@ -50,7 +50,7 @@ def run_qc_gate(mp4_path: Path, thumbnail_path: Path | None, subtitles: dict[str
     exists = mp4_path.exists() and mp4_path.is_file() and mp4_path.stat().st_size > 1024
     size_mb = mp4_path.stat().st_size / (1024 * 1024) if exists else 0.0
     checks.append(QCCheck("mp4_exists", exists, f"MP4 {'exists' if exists else 'missing/empty'}: {mp4_path}"))
-    checks.append(QCCheck("file_size_max_200mb" if is_long else "file_size_max_100mb", exists and size_mb <= most,
+    checks.append(QCCheck("file_size_max_285mb" if is_long else "file_size_max_100mb", exists and size_mb <= most,
         f"Size {size_mb:.2f} MB; maximum {most:.0f} MB."))
     probe = probe_media(mp4_path) if exists else {"_error": "missing_or_empty"}
     duration = 0.0
@@ -66,7 +66,7 @@ def run_qc_gate(mp4_path: Path, thumbnail_path: Path | None, subtitles: dict[str
             checks.append(QCCheck("duration_part_15_to_60_sec", duration_ok("clip", duration), f"Detected {duration:.2f}s; required 15-60s."))
         elif is_main_production:
             low, high = (LONG_MIN_SECONDS, LONG_MAX_SECONDS) if is_long else (MIN_MAIN_DURATION_SEC, MAX_MAIN_DURATION_SEC); ok = low <= duration <= high
-            checks.append(QCCheck("duration_8_to_12_min" if is_long else "duration_3_to_4_min", ok,
+            checks.append(QCCheck("duration_18_to_20_min" if is_long else "duration_3_to_4_min", ok,
                 f"Detected {duration:.2f}s; required {low:.0f}-{high:.0f}s."))
         else:
             ok = MIN_SHORT_DURATION_SEC <= duration <= MAX_SHORT_DURATION_SEC

@@ -18,6 +18,8 @@ from typing import Any
 
 from PIL import Image, ImageChops, ImageEnhance, ImageFilter
 
+from documentary_v2.slicing import shard_range
+
 
 @functools.lru_cache(maxsize=4)
 def _vignette(size: tuple[int, int]) -> Image.Image:
@@ -45,10 +47,6 @@ def write_credit(im: Image.Image, text: str) -> None:
     W, H = im.size; d = ImageDraw.Draw(im); f = font(max(9, round(min(W, H) * .024)), text="A"); edge = {"font": f, "fill": (235, 230, 220), "stroke_width": max(1, H // 700), "stroke_fill": (12, 10, 8)}
     if W > H: d.text((min(W * .985, W / 2 + H * .655), H * .025), text, anchor="ra", **edge)
     else: d.text((W / 2, H * .795), text, anchor="ma", **edge)
-
-
-def shard_range(total: int, shard: int, shards: int) -> tuple[int, int]:
-    return total * shard // shards, total * (shard + 1) // shards
 
 
 def fade_at(shot: dict[str, Any], f: int, fps: int) -> float:

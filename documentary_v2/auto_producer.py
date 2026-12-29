@@ -22,16 +22,17 @@ import sys
 import tarfile
 import time
 import urllib.request
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Callable
 
-from documentary_v2 import looks, packs, places, roman, seo_learning, standards as S
+from documentary_v2 import longer, looks, packs, places, roman, seo_learning, standards as S
 from documentary_v2.approval_manager import ApprovalManager
 from documentary_v2.categories import WEEKLY_CATEGORIES, get_category_for_date, select_sunday_champion_category
 from documentary_v2.checkpoint_manager import atomic_write_json, generate_production_id, utc_now_iso
 from documentary_v2.decisions import settings
 from documentary_v2.seo_scheduler import build_platform_seo, comment_question, comment_question_roman, opening_question, search_phrases, striking_line
+from documentary_v2.slicing import span
 from documentary_v2.topic_engine import load_topic_history, record_topic_history
 from documentary_v2.weekly_planner import WeeklyPlanner
 
@@ -133,6 +134,11 @@ def day_plan(data: Path, now: datetime) -> dict[str, Any]:
     return {**plan, "category_slug": slug}
 
 
+def story_sunday(done: str) -> date:
+    """The Sunday (Pakistan) that a finished long film belongs to: the first one from the day it was finished."""
+    d = datetime.fromisoformat(done).astimezone(timezone(timedelta(hours=5))).date(); return d + timedelta(days=(6 - d.weekday()) % 7)
+
+
 def next_ready_pack(data: Path, plan: dict[str, Any], long: bool = False) -> dict[str, Any] | None:
     """A validated, not yet produced script: the owner's choice, then today's category, then any other one."""
     everything = packs.load_all(data / "packs"); history = load_topic_history(data / "topics.json"); used = {h.get("pack_id") for h in history if h.get("status") != "superseded"}; planner = WeeklyPlanner(data / "weekly_schedule.json"); ok = []
@@ -160,7 +166,7 @@ def long_work(data: Path, now: datetime) -> bool:
     """Is there a long film to go on with, or a new one to begin for the coming Sunday?"""
     rows = [r for r in load(data / "production_status.json", []) if r.get("long")]
     if any(r["status"] in ("running", "paused") for r in rows): return True
-    if any(r["status"] == "completed" and now - datetime.fromisoformat(r["updated_at"]) < timedelta(days=6, hours=12) for r in rows): return False
+    if any(r["status"] == "completed" and now.astimezone(timezone(timedelta(hours=5))).date() <= story_sunday(r["updated_at"]) for r in rows): return False          # the next story begins on the Monday after
     return next_ready_pack(data, day_plan(data, now), long=True) is not None
 
 
@@ -234,6 +240,15 @@ def style_gate(data: Path) -> str:
     return "" if last and last["status"] == "approved" else hold.get("reason", "waiting for the owner to approve the style sample")
 
 
+def lengthen(pid: str, prod: dict[str, Any], pack: dict[str, Any], work: Path) -> None:
+    """The script of the long film got more chapters while it was drawn. If they do not fit, the film goes on as it was planned."""
+    from documentary_v2 import voice
+    tag, bundle, trial = work_tag(pid), work / "bundle", work / "longer"; shutil.rmtree(trial, ignore_errors=True); shutil.copytree(bundle, trial / "bundle"); drawn = {c["id"] for c in prod["chunks"] if f"{slice_name(pid, c['id'])}.mp4" in assets(tag)}
+    new, look = longer.grow(prod, pack, trial / "bundle", voice.say, drawn, LONG_CHUNK, looks.load(DATA / "looks.json"), tries=3); atomic_write_json(trial / "bundle" / "production.json", new); v = new["videos"][0]; print(f"[plan] longer: {v['duration']:.0f}s, {v['frames']} frames, {len(drawn)} drawn slices kept, {len(new['chunks'])} in all")
+    with tarfile.open(work / "bundle.tar.gz", "w:gz") as t: t.add(trial / "bundle", "bundle")
+    upload(tag, work / "bundle.tar.gz"); shutil.rmtree(bundle); (trial / "bundle").rename(bundle); with_state(lambda: looks.remember(DATA / "looks.json", look), f"doc-v2: longer script of {pid}")
+
+
 def cmd_plan(a: argparse.Namespace) -> int:
     from documentary_v2 import voice
     long = getattr(a, "long", False)
@@ -275,7 +290,7 @@ def cmd_plan(a: argparse.Namespace) -> int:
     with_state(begin, f"doc-v2: start {pid}")
     bundle = work / "bundle"; bundle.mkdir(parents=True, exist_ok=True); tag = work_tag(pid)
     try:
-        if in_actions() and "bundle.tar.gz" in assets(tag): fetch_bundle(pid, work); print("[plan] reusing saved narration and storyboard")
+        if in_actions() and "bundle.tar.gz" in assets(tag): prod = fetch_bundle(pid, work); print("[plan] reusing saved narration and storyboard"); longer.grown(prod, pack) and lengthen(pid, prod, pack, work)
         else:
             pack, look = looks.dress(pack, bundle, looks.load(DATA / "looks.json"), pid, tries=3 if in_actions() else 1, new_places=load(DATA / "new_look.json", {}).get("approved") is True)      # a new look goes into no film before the owner has said yes
             with_state(lambda: looks.remember(DATA / "looks.json", look), f"doc-v2: look of {pid}"); videos = storyboard_all(pack, bundle, voice.say); prod = {"production_id": pid, "voice_spelling": SPELLING, "pack": pack, "videos": videos, "chunks": make_chunks(videos, LONG_CHUNK if long else CHUNK_FRAMES)}; atomic_write_json(bundle / "production.json", prod)
@@ -436,7 +451,7 @@ def cmd_render(a: argparse.Namespace) -> int:
     from documentary_v2 import render_shard as R
     work = Path(a.work); prod = fetch_bundle(a.pid, work); c = prod["chunks"][a.chunk]; name = slice_name(a.pid, c["id"])
     if in_actions() and not a.again and {f"{name}.mp4", f"{name}.json"} <= assets(work_tag(a.pid)).keys(): print(f"[render] {name} already finished"); return 0
-    v = next(x for x in prod["videos"] if x["id"] == c["video"]); s, e = R.shard_range(v["frames"], c["shard"], c["shards"]); frames = work / "frames" / name; t0 = time.time()
+    v = next(x for x in prod["videos"] if x["id"] == c["video"]); s, e = span(v, c); frames = work / "frames" / name; t0 = time.time()
     from documentary_v2 import scenes_real; scenes_real.ROOT[0] = work / "bundle"
     if in_actions() and saved_frames(a.pid, name, frames) >= e - s and a.pieces == 1: (frames / f"f_{e - 1:06d}.jpg").unlink(missing_ok=True)          # the machine that joins a slice draws at least one frame: the record of the 3D engine comes from a real drawing
     if a.pieces > 1:          # one of several machines on the same slice: it only draws and saves its share
@@ -472,7 +487,7 @@ def assemble(prod: dict[str, Any], v: dict[str, Any], work: Path, out: Path) -> 
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(out / "list.txt"), "-c", "copy", str(picture)], check=True)
     cuts = soundtrack(pack, v, work, out)
     sec = pack["shorts"][int(v["id"][-2:]) - 1] if v["mode"] == "short" else None; used = [s for s in pack["sources"] if sec is None or s["id"] in sec["sources"]]
-    credit = "Sources: " + ", ".join(dict.fromkeys(s["title"].split(":")[0] for s in used[:3])); close = parts_module.close_up(); storyboard.write_ass(v, v["title"], credit, out / "captions.ass", close=close); subs = storyboard.write_subtitles(v, out); video = out / f"{v['id']}.mp4"; rate = f"{min(6000, int((185 if pack.get('long') and v['mode'] == 'main' else 92) * 8192 / v['duration'] - 200))}k"   # always below the 100 MB limit
+    credit = "Sources: " + ", ".join(dict.fromkeys(s["title"].split(":")[0] for s in used[:3])); close = parts_module.close_up(); storyboard.write_ass(v, v["title"], credit, out / "captions.ass", close=close); subs = storyboard.write_subtitles(v, out); video = out / f"{v['id']}.mp4"; rate = f"{min(6000, int((268 if pack.get('long') and v['mode'] == 'main' else 92) * 8192 / v['duration'] - 200))}k"   # always below the 100 MB limit
     moves = pace.moves(v["shots"], [x["start"] for x in v["lines"]], v["fps"], 0, v["frames"], (v["width"], v["height"]), parts_module.quick_open()) if v["mode"] == "short" else ""
     fonts = str(graphics.ASSETS).replace(":", r"\:"); subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(picture), "-i", str(out / "mix.wav"), "-vf", f"{pace.vivid((v['width'], v['height']), v['fps'])}{pace.depth((v['width'], v['height']), v['fps'])}{pace.bright_start(v['shots'], v['fps'], 0, v['frames'])}{moves}{pace.rush(v['shots'], 0, v['frames'], (v['width'], v['height']))}ass={out / 'captions.ass'}:fontsdir={fonts}", "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-maxrate", rate, "-bufsize", "8M", "-pix_fmt", "yuv420p", "-r", str(v["fps"]), "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-t", f"{v['duration']:.3f}", "-movflags", "+faststart", str(video)], check=True)
     when = graphics.best_moment(picture, v, out, 0, v["duration"])

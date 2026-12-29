@@ -7,10 +7,10 @@ from __future__ import annotations
 from typing import Any
 
 MAIN_MIN_SECONDS, MAIN_TARGET_SECONDS, MAIN_MAX_SECONDS = 180.0, 210.0, 240.0
-LONG_MIN_SECONDS, LONG_MAX_SECONDS = 480.0, 720.0   # Sunday's long film, for watch time (the owner chose it on 28 Dec 2026)
+LONG_MIN_SECONDS, LONG_MAX_SECONDS = 1080.0, 1200.0   # Sunday's long film: one story, 18 to 20 minutes (the owner, 29 Dec 2026)
 SHORT_MIN_SECONDS, SHORT_MAX_SECONDS = 30.0, 60.0
 CLIP_MIN_SECONDS, CLIP_MAX_SECONDS = 15.0, 60.0   # "Part 1" to "Part 6", cut from the main documentary
-MAX_FILE_SIZE_MB, LONG_FILE_SIZE_MB = 100.0, 200.0
+MAX_FILE_SIZE_MB, LONG_FILE_SIZE_MB = 100.0, 285.0   # the free upload to YouTube takes files up to 299 MB
 FPS = 24
 SAMPLE_MIN_SECONDS, SAMPLE_MAX_SECONDS = 12.0, 18.0   # a style clip the owner approves before full production
 RESOLUTION = {"main": "1920x1080", "short": "1080x1920", "clip": "1080x1920", "sample": "1920x1080"}

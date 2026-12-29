@@ -12,7 +12,7 @@ from documentary_v2.graphics import ENGLISH
 CAPTION = "en"   # subtitles on the picture; the narration itself is Urdu
 GAP = {"main": .36, "short": .20, "sample": .36}
 LEAD, CHAPTER_GAP, TAIL = {"main": .7, "short": .12, "sample": .5}, .75, {"main": 2.4, "short": .7, "sample": 1.4}
-LONG = (500.0, 700.0, 600.0)          # the same for Sunday's long film
+LONG = (1084.0, 1196.0, 1140.0)          # the same for Sunday's long film
 SAFE = {"main": (186.0, 234.0, 212.0), "short": (32.0, 57.5, 40.0), "sample": (12.5, 16.0, 14.5)}   # low, high, aim
 WIDTH = {"main": 1500, "short": 880, "clip": 940, "sample": 1500}
 SIZE = {"main": 54, "short": 66, "clip": 58, "sample": 54}
