@@ -112,6 +112,23 @@ class Posting(unittest.TestCase):
             with self.subTest(want), mock.patch.object(P, "DATA", self.d), mock.patch.object(P, "routes", lambda: WAY), mock.patch.object(P, "channel_videos", lambda: []), mock.patch.object(P, "upload", side_effect=exc):
                 self.setUp(); P.DATA = self.d; self.m.approve("doc-a", "owner"); self.assertEqual(P.cmd_run("owner"), 1); r = next(r for r in json.loads((self.d / P.LOG).read_text()) if r["key"] == "doc-a|facebook"); self.assertEqual(r["status"], want); self.assertNotIn("abc", r["error"])
 
+    def test_instagram_is_posted_by_github_once_the_owner_has_connected_it(self):
+        self.m.approve("doc-a-short-01", "owner"); rows = self.plan(); self.assertEqual(rows["doc-a-short-01|instagram"]["route"], "vidiq"); P.mark(self.d, "doc-a-short-01|instagram", status="pending")
+        P.plan(self.d, "owner", NOW, {**WAY, "instagram": "api"}); r = next(x for x in json.loads((self.d / P.LOG).read_text()) if x["key"] == "doc-a-short-01|instagram"); self.assertEqual(r["route"], "api"); at = datetime.fromisoformat(r["publish_at"])
+        self.assertNotIn(r["key"], [x["key"] for x in P.to_post_now([r], at - timedelta(minutes=1))], "Instagram cannot take a future time"); self.assertEqual(P.to_post_now([r, {**r, "key": "later", "publish_at": (at + timedelta(minutes=1)).isoformat()}], at + timedelta(hours=3)), [r], "one in each run")
+        P.mark(self.d, r["key"], publish_at="2020-01-01T09:00:00+05:00"); got = P.claim(self.d, r["key"], "owner"); self.assertEqual((got["status"], got["publish_at"][:4]), ("posting", "2020"), "it goes out now, not at the next free time"); self.assertIsNone(P.claim(self.d, r["key"], "owner"), "never twice")
+
+    def test_the_newest_instagram_key_is_used_and_nothing_happens_without_one(self):
+        import io, os
+        from cryptography.fernet import Fernet
+        from bot import instagram as ig
+        with mock.patch.dict(os.environ, {"IG_APP_ID": "", "IG_APP_SECRET": ""}): self.assertFalse(P.instagram_ready())
+        with mock.patch.dict(os.environ, {"IG_APP_ID": "1", "IG_APP_SECRET": "s"}), mock.patch.object(P, "DATA", self.d), mock.patch.object(ig, "TOKEN_FILE", ig.TOKEN_FILE):
+            key = lambda n: ig._fernet().encrypt(json.dumps({"access_token": f"t{n}", "saved": n}).encode()); (self.d / "instagram_token.enc").write_bytes(key(1))
+            with mock.patch.object(P.urllib.request, "urlopen", return_value=io.BytesIO(key(2))): self.assertTrue(P.instagram_ready()); self.assertEqual(ig._load()["access_token"], "t2")
+            P.keep_instagram_key(); self.assertEqual(json.loads(ig._fernet().decrypt((self.d / "instagram_token.enc").read_bytes()))["saved"], 2); (self.d / "instagram_token.enc").write_bytes(Fernet(Fernet.generate_key()).encrypt(b"{}"))
+            with mock.patch.object(P.urllib.request, "urlopen", side_effect=OSError): self.assertFalse(P.instagram_ready(), "a key of another app is no key")
+
     def test_only_this_repositorys_files_are_fetched(self):
         with self.assertRaises(ValueError): P.fetch("https://example.com/x.mp4", self.d / "x")
 

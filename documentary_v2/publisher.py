@@ -92,6 +92,7 @@ def plan(data: Path, owner: str, now: datetime, routes: dict[str, str]) -> list[
     """Add one row per approved video and platform; withdraw waiting rows whose video is no longer approved."""
     rows, items = load(data / LOG, []), {i["production_id"]: i for i in load(data / "review_queue.json", [])}; have = {r["key"] for r in rows}; rule = settings(data); hold = lambda p: "pending" if rule["posting"] and p not in rule["off"] else "paused"; seen = load(data / "performance.json", []); slot = lambda r: next_slot(r["platform"], rows, now, seen, r["mode"])[0]
     for r in rows:
+        if r["status"] in OPEN: r["route"] = routes[r["platform"]]          # the owner connected an account meanwhile: GitHub posts what is still waiting
         if r["status"] == "failed" and r["error"] == "daily limit": r.update(status=hold(r["platform"]), publish_at=slot(r), updated_at=utc_now_iso())   # nothing was uploaded; YouTube's free uploads start again at 13:00 Pakistan time
         why = may_publish(items.get(r["production_id"], {}), owner)
         if r["status"] in OPEN and r["status"] != hold(r["platform"]):
@@ -144,7 +145,7 @@ def claim(data: Path, key: str, owner: str) -> dict[str, Any] | None:
     row = next((r for r in load(data / LOG, []) if r["key"] == key), None); item = next((i for i in load(data / "review_queue.json", []) if row and i["production_id"] == row["production_id"]), {})
     if not row or row["status"] != "pending" or may_publish(item, owner): return None
     now = datetime.now(timezone.utc); at = row["publish_at"]
-    if datetime.fromisoformat(at) < now + timedelta(minutes=20): at = next_slot(row["platform"], [r for r in load(data / LOG, []) if r["key"] != key], now, load(data / "performance.json", []), row["mode"])[0]
+    if datetime.fromisoformat(at) < now + timedelta(minutes=20) and not (row["platform"] == "instagram" and row["route"] == "api"): at = next_slot(row["platform"], [r for r in load(data / LOG, []) if r["key"] != key], now, load(data / "performance.json", []), row["mode"])[0]
     return mark(data, key, status="posting", tries=row["tries"] + 1, publish_at=at)
 
 
@@ -192,13 +193,29 @@ def facebook_film(path: Path, title: str, text: str, at: datetime) -> str:
     return f"https://facebook.com/{s['video_id']}"
 
 
+def requests_final(url: str) -> str:
+    """Instagram fetches the file itself and does not follow GitHub's forwarding, so it gets the final address."""
+    import requests
+    return requests.head(url, allow_redirects=False, timeout=60).headers.get("Location") or url
+
+
+def with_key() -> None:
+    from documentary_v2.auto_producer import with_state
+    try: with_state(keep_instagram_key, "doc-v2: Instagram key renewed (encrypted)")
+    except Exception as exc: print(f"::warning::Instagram key not kept: {type(exc).__name__}")          # the key on main still works; a post that is out is never lost for this
+
+
 def upload(row: dict[str, Any], folder: Path) -> str:
     """Post one video with the repository's existing upload code. Returns its public link."""
     from bot import publish
-    at = datetime.fromisoformat(row["publish_at"]); video = fetch(row["video_url"], folder / "video.mp4")
+    at = datetime.fromisoformat(row["publish_at"]); video = fetch(row["video_url"], folder / "video.mp4") if row["platform"] != "instagram" else folder
     if row["platform"] == "facebook":
         if row["mode"] == "main": return facebook_film(video, row["title"], row["text"], at)
         return publish.facebook_reel_upload(str(video), f"{row['title']}\n\n{row['text']}", at, row["title"])
+    if row["platform"] == "instagram":
+        from bot import instagram as ig
+        try: return ig.post(requests_final(row["video_url"]), row["text"])
+        finally: with_key()
     from googleapiclient.http import MediaFileUpload
     yt = publish._yt(); body = {"snippet": {"title": publish.clean(row["title"])[:100], "description": publish.clean(row["text"])[:4900], "tags": row["tags"], "categoryId": "27", "defaultLanguage": "en", "defaultAudioLanguage": "ur"}, "status": {"privacyStatus": "private", "publishAt": at.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z"), "selfDeclaredMadeForKids": False}}
     req, res = yt.videos().insert(part="snippet,status", body=body, media_body=MediaFileUpload(str(video), chunksize=8 << 20, resumable=True)), None
@@ -448,12 +465,45 @@ def facebook_live(rows: list[dict[str, Any]], now: datetime, save: Callable[[str
         else: print(f"::warning::{r['key']}: not public on Facebook yet: {str((a.get('error') or {}).get('message') or a.get('published'))[:160]}")
 
 
+IG_TOKEN = "data/instagram_token.enc"          # written on main when the owner connects the account once (docs/instagram.html); encrypted with the app's secret
+
+
+def instagram_ready() -> bool:
+    """The owner's own free Instagram app, once connected: its key is fetched from main, unless ours, renewed by the last post, is newer."""
+    if not (os.environ.get("IG_APP_ID") and os.environ.get("IG_APP_SECRET")): return False
+    from bot import instagram as ig
+    ours = DATA / "instagram_token.enc"; found = [ours.read_bytes()] if ours.exists() else []
+    try:
+        with urllib.request.urlopen(f"https://raw.githubusercontent.com/{S.REPO}/main/{IG_TOKEN}", timeout=30) as r: found.append(r.read())
+    except OSError: pass
+    best = None
+    for raw in found:
+        try: t = json.loads(ig._fernet().decrypt(raw))
+        except Exception: continue          # made with another app secret
+        if best is None or t.get("saved", 0) > best[0]: best = (t.get("saved", 0), raw)
+    if not best: return False
+    ig.TOKEN_FILE = str(Path(tempfile.gettempdir()) / "instagram_token.enc"); Path(ig.TOKEN_FILE).write_bytes(best[1]); return True
+
+
+def keep_instagram_key() -> None:
+    """The key lasts 60 days; every use renews it, and the renewed one is kept, still encrypted."""
+    from bot import instagram as ig
+    if Path(ig.TOKEN_FILE).exists() and str(ig.TOKEN_FILE).startswith(tempfile.gettempdir()): raw = Path(ig.TOKEN_FILE).read_bytes(); (DATA / "instagram_token.enc").write_bytes(raw)
+
+
+def to_post_now(rows: list[dict[str, Any]], now: datetime) -> list[dict[str, Any]]:
+    """What GitHub itself posts in this run. YouTube and Facebook take a post with its future time; Instagram cannot, so there the
+    one that has waited longest goes out when its time has come, one in each hourly run and never several at once."""
+    mine = [r for r in rows if r["route"] == "api" and r["status"] == "pending"]; due = sorted((r for r in mine if r["platform"] == "instagram" and datetime.fromisoformat(r["publish_at"]) <= now), key=lambda r: r["publish_at"])
+    return [r for r in mine if r["platform"] != "instagram"] + due[:1]
+
+
 def routes() -> dict[str, str]:
     """YouTube moves to GitHub by itself once Google's audit has passed (checked twice a week on main)."""
     try:
         with urllib.request.urlopen(f"https://raw.githubusercontent.com/{S.REPO}/main/config.json", timeout=30) as r: api = json.load(r).get("youtube_upload") == "api"
     except (OSError, ValueError): api = False
-    return {"youtube": "api" if api else "vidiq", "facebook": "api", "tiktok": "vidiq", "instagram": "vidiq"}
+    return {"youtube": "api" if api else "vidiq", "facebook": "api", "tiktok": "vidiq", "instagram": "api" if instagram_ready() else "vidiq"}
 
 
 def cmd_run(owner: str) -> int:
@@ -472,12 +522,12 @@ def cmd_run(owner: str) -> int:
         try:
             with tempfile.TemporaryDirectory() as t: swap_facebook(r, Path(t), lambda k=r["key"], **f: with_state(lambda: mark(DATA, k, **f), f"doc-v2: new file on Facebook {k}"), datetime.now(timezone.utc)); print(f"[publish] {r['key']}: new file on Facebook, old post deleted")
         except Exception as exc: bad += 1; why = re.sub(r"access_token=[^&\s]+", "access_token=…", str(exc))[:200]; print(f"::warning::{r['key']}: not replaced: {why}")
-    for r in [r for r in rows if r["route"] == "api" and r["status"] == "pending"]:
+    for r in to_post_now(rows, datetime.now(timezone.utc)):
         row = with_state(lambda k=r["key"]: claim(DATA, k, owner), f"doc-v2: posting {r['key']}")
         if not row: continue
         try:
             with tempfile.TemporaryDirectory() as t: url = upload(row, Path(t))
-            done = {"status": "scheduled", "url": url, "error": ""}
+            done = {"status": "published" if row["platform"] == "instagram" else "scheduled", "url": url, "error": ""}
         except Exception as exc:
             # Only a clear refusal by the platform is tried again; after a lost connection the post may exist.
             refused = isinstance(exc, (RuntimeError, ValueError)) and not isinstance(exc, (OSError, json.JSONDecodeError)); done = {"status": "pending" if refused and row["tries"] < MAX_TRIES else "failed" if refused else "check", "error": re.sub(r"access_token=[^&\s]+", "access_token=…", f"{type(exc).__name__}: {exc}")[:300]}; bad += 1

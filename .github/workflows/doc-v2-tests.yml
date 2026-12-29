@@ -27,7 +27,7 @@ jobs:
         with: { python-version: "3.11" }
       - run: |
           sudo apt-get update -q && sudo apt-get install -y -q ffmpeg fluidsynth fluid-soundfont-gm
-          pip install -q numpy==1.26.4 pillow shapely edge-tts
+          pip install -q numpy==1.26.4 pillow shapely edge-tts cryptography requests
           mkdir /tmp/pw && npm install --silent --prefix /tmp/pw playwright
       - name: Compile every Documentary Studio module
         run: python -m compileall -q documentary_v2 tests
