@@ -76,6 +76,12 @@
       },
       "48": {
         "views": 213
+      },
+      "72": {
+        "views": 255,
+        "likes": 4,
+        "comments": 0,
+        "shares": 3
       }
     },
     "doc2-20261225-business-bil-65565d7f-short-01|tiktok": {
@@ -172,6 +178,13 @@
         "views": 7,
         "likes": 1,
         "comments": 0
+      },
+      "72": {
+        "views": 7,
+        "likes": 1,
+        "comments": 0,
+        "shares": 0,
+        "avg_percent": 46.56
       }
     },
     "doc2-20261225-business-bil-65565d7f-short-02|youtube": {
@@ -203,6 +216,11 @@
         "views": 9,
         "likes": 0,
         "comments": 0
+      },
+      "48": {
+        "views": 24,
+        "likes": 0,
+        "comments": 0
       }
     },
     "doc2-20261226-hidden-world-f2467d59-short-02|youtube": {
@@ -223,10 +241,16 @@
     "doc2-20261226-hidden-world-f2467d59-part-06|tiktok": {
       "24": {
         "views": 4
+      },
+      "48": {
+        "views": 4
       }
     },
     "doc2-20261226-hidden-world-f2467d59-short-01|tiktok": {
       "24": {
+        "views": 4
+      },
+      "48": {
         "views": 4
       }
     },
@@ -254,6 +278,11 @@
     "doc2-20261225-business-bil-65565d7f|facebook": {
       "48": {
         "views": 5,
+        "likes": 0,
+        "comments": 0
+      },
+      "72": {
+        "views": 7,
         "likes": 0,
         "comments": 0
       }
@@ -311,10 +340,20 @@
         "views": 2,
         "likes": 0,
         "comments": 0
+      },
+      "48": {
+        "views": 4,
+        "likes": 0,
+        "comments": 0
       }
     },
     "doc2-20261227-hidden-world-e326a727|youtube": {
       "6": {
+        "views": 1,
+        "likes": 0,
+        "comments": 0
+      },
+      "24": {
         "views": 1,
         "likes": 0,
         "comments": 0
@@ -349,11 +388,21 @@
         "views": 32,
         "likes": 0,
         "comments": 0
+      },
+      "24": {
+        "views": 51,
+        "likes": 0,
+        "comments": 0
       }
     },
     "doc2-20261227-hidden-world-e326a727-short-02|youtube": {
       "6": {
         "views": 18,
+        "likes": 0,
+        "comments": 0
+      },
+      "24": {
+        "views": 22,
         "likes": 0,
         "comments": 0
       }
@@ -363,6 +412,11 @@
         "views": 0,
         "likes": 0,
         "comments": 0
+      },
+      "24": {
+        "views": 1,
+        "likes": 0,
+        "comments": 0
       }
     },
     "doc2-20261227-hidden-world-e326a727-part-03|tiktok": {
@@ -370,8 +424,16 @@
         "views": 8
       }
     },
-    "doc2-20261227-hidden-world-e326a727-part-04|tiktok": {},
-    "doc2-20261227-hidden-world-e326a727-part-05|tiktok": {},
+    "doc2-20261227-hidden-world-e326a727-part-04|tiktok": {
+      "24": {
+        "views": 41
+      }
+    },
+    "doc2-20261227-hidden-world-e326a727-part-05|tiktok": {
+      "24": {
+        "views": 204
+      }
+    },
     "doc2-20261227-hidden-world-e326a727-part-06|tiktok": {},
     "doc2-20261227-hidden-world-e326a727-short-01|tiktok": {
       "6": {
@@ -391,7 +453,15 @@
       }
     },
     "doc2-20261228-history-civi-11dd5f5d|youtube": {},
-    "doc2-20261228-history-civi-11dd5f5d-short-02|tiktok": {}
+    "doc2-20261228-history-civi-11dd5f5d-short-02|tiktok": {
+      "6": {
+        "views": 8
+      }
+    },
+    "doc2-20261228-history-civi-11dd5f5d-short-01|youtube": {},
+    "doc2-20261228-history-civi-11dd5f5d-short-01|facebook": {},
+    "doc2-20261228-history-civi-11dd5f5d-short-02|youtube": {},
+    "doc2-20261228-history-civi-11dd5f5d-short-02|facebook": {}
   },
   "days": {
     "2026-12-28": {
@@ -434,7 +504,7 @@
     },
     "2026-12-29": {
       "youtube": {
-        "videos": 10,
+        "videos": 12,
         "views": 142,
         "likes": 3,
         "comments": 0,
@@ -444,7 +514,7 @@
       },
       "tiktok": {
         "videos": 25,
-        "views": 1264,
+        "views": 1278,
         "likes": 19,
         "comments": 0,
         "shares": 4,
@@ -461,7 +531,7 @@
         "followers": null
       },
       "facebook": {
-        "videos": 10,
+        "videos": 12,
         "views": 43,
         "likes": 0,
         "comments": 2,
