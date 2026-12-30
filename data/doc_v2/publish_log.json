@@ -5327,7 +5327,7 @@
     "approved_at": "2026-12-30T03:06:59.588055+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-30T03:07:32.067483+00:00",
-    "updated_at": "2026-12-30T08:29:27.428110+00:00",
+    "updated_at": "2026-12-30T08:29:35.742803+00:00",
     "history": [
       {
         "at": "2026-12-30T08:21:46.202293+00:00",
@@ -5346,11 +5346,15 @@
       },
       {
         "at": "2026-12-30T08:29:27.428123+00:00"
+      },
+      {
+        "at": "2026-12-30T08:29:35.742816+00:00"
       }
     ],
     "post_id": "2d6757da-4d87-4b00-aeb9-55575375a69e",
     "audience_checked": true,
-    "finished": true
+    "finished": true,
+    "localized": true
   },
   {
     "key": "doc2-20261229-mystery-unso-a46eef17-short-02|tiktok",
