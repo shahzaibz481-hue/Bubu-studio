@@ -164,6 +164,12 @@
         "likes": 1,
         "comments": 0,
         "shares": 0
+      },
+      "72": {
+        "views": 4,
+        "likes": 1,
+        "comments": 0,
+        "shares": 0
       }
     },
     "doc2-20261226-hidden-world-f2467d59-part-04|tiktok": {
@@ -311,6 +317,9 @@
         "views": 3
       },
       "24": {
+        "views": 5
+      },
+      "48": {
         "views": 5
       }
     },
@@ -511,11 +520,19 @@
         "views": 0,
         "likes": 0,
         "comments": 0
+      },
+      "24": {
+        "views": 3,
+        "likes": 0,
+        "comments": 0
       }
     },
     "doc2-20261228-history-civi-11dd5f5d-short-02|tiktok": {
       "6": {
         "views": 8
+      },
+      "24": {
+        "views": 10
       }
     },
     "doc2-20261228-history-civi-11dd5f5d-short-01|youtube": {
@@ -564,8 +581,15 @@
         "views": 1
       }
     },
-    "doc2-20261229-mystery-unso-a46eef17-short-01|facebook": {},
-    "doc2-20261229-mystery-unso-a46eef17-short-02|facebook": {}
+    "doc2-20261229-mystery-unso-a46eef17-short-01|facebook": {
+      "6": {
+        "views": 33,
+        "likes": 0,
+        "comments": 0
+      }
+    },
+    "doc2-20261229-mystery-unso-a46eef17-short-02|facebook": {},
+    "doc2-20261229-mystery-unso-a46eef17|youtube": {}
   },
   "days": {
     "2026-12-28": {
@@ -646,8 +670,8 @@
     },
     "2026-12-30": {
       "youtube": {
-        "videos": 12,
-        "views": 192,
+        "videos": 13,
+        "views": 193,
         "likes": 4,
         "comments": 0,
         "shares": 0,
@@ -656,12 +680,12 @@
       },
       "tiktok": {
         "videos": 31,
-        "views": 1361,
+        "views": 1362,
         "likes": 21,
         "comments": 0,
         "shares": 4,
         "watch_minutes": null,
-        "followers": 167
+        "followers": 166
       },
       "instagram": {
         "videos": 33,
@@ -673,12 +697,12 @@
         "followers": null
       },
       "facebook": {
-        "videos": 4,
-        "views": 104,
+        "videos": 5,
+        "views": 173,
         "likes": 1,
         "comments": 2,
         "shares": null,
-        "watch_minutes": 7.5,
+        "watch_minutes": 10.9,
         "followers": 1021
       }
     }
