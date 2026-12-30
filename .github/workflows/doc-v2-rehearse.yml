@@ -20,4 +20,4 @@ jobs:
       - run: |
           sudo apt-get update -q && sudo apt-get install -y -q ffmpeg libraqm0 fluidsynth fluid-soundfont-gm
           pip install -q numpy==1.26.4 pillow shapely faster-whisper edge-tts piper-tts
-      - run: python -m documentary_v2.rehearse thai-cave-thirteen-lives https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261229-mystery-unso-a46eef17/main.mp4
+      - run: python -m documentary_v2.rehearse thai-cave-thirteen-lives https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261229-mystery-unso-a46eef17/main.mp4 shorts
