@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-29T05:39Z",
+ "updated": "2026-12-30T04:39Z",
  "generic": [
   "urdu cartoon",
-  "urdu cartoon story",
   "urdu cartoon for kids",
+  "urdu cartoon story",
   "urdu cartoon kahani",
   "urdu cartoon kahaniyan",
   "urdu cartoon poems",
@@ -14,20 +14,21 @@
   "hindi cartoon",
   "hindi cartoon story",
   "hindi cartoon video",
-  "hindi cartoon kahani",
-  "hindi cartoon for kids",
+  "hindi cartoon story new",
+  "hindi cartoon song",
   "hindi cartoons",
   "हिंदी कार्टून",
   "hindi cartoon story koo koo tv",
-  "हिंदी कार्टून नेटवर्क",
   "हिंदी कार्टून वीडियो",
+  "हिंदी कार्टून डोरेमोन",
+  "हिंदी कार्टून फिल्म",
   "bachon ki kahaniyan",
-  "bachon ki kahaniyan in urdu written",
   "bachon ki kahaniyan in urdu",
+  "bachon ki kahaniyan in urdu written",
   "bachon ki kahani urdu",
   "bachon ki kahaniyan in urdu pakistan",
   "bachon ki kahani pashto",
-  "bachon ki kahani pakistani",
+  "bachon ki kahaniyan in urdu new",
   "bachon ki kahaniyan in pashto",
   "bachon ki kahani",
   "बच्चों की कहानी बच्चों की कहानी",
@@ -39,8 +40,7 @@
   "kids songs hindi",
   "kids songs hindi bollywood",
   "hindi rhymes",
-  "hindi rhymes for kids",
-  "hindi rhymes for babies"
+  "hindi rhymes for kids"
  ],
  "topics": {
   "rain": [
@@ -56,6 +56,7 @@
    "children songs",
    "kids entertainment",
    "toddler",
+   "cartoon",
    "kids stories",
    "kids story",
    "hindi stories for kids",
@@ -99,8 +100,7 @@
   "birthday": [
    "birthday song",
    "birthday song for kids",
-   "janamdin song",
-   "nursery rhymes"
+   "janamdin song"
   ],
   "animals": [
    "animal sound hindi rhymes",
@@ -109,10 +109,9 @@
    "animal songs for kids",
    "janwar song",
    "hindi rhymes",
-   "baby songs",
    "hindi rhymes for kids",
    "hindi baby songs",
-   "animal sounds for kids",
+   "baby songs",
    "hindi nursery rhymes",
    "nursery rhymes",
    "baby rhymes",
@@ -126,10 +125,9 @@
   ],
   "colors": [
    "colors song for kids",
-   "colors song for kids dance",
    "colors song for kids english",
+   "colors song for kids dance",
    "colors song for kids sing along",
-   "colors song for children",
    "colors hindi",
    "colors urdu",
    "colour urdu",
@@ -149,14 +147,16 @@
    "nursery rhymes",
    "kids videos",
    "children",
-   "kids"
+   "kids",
+   "songs for kids"
   ],
   "snow": [
    "first snow of winter cartoon",
    "cartoon",
    "cartoons",
-   "winter cartoon",
-   "cartoons for kids"
+   "first snow cartoon",
+   "cartoons for kids",
+   "funny cartoon for kids"
   ],
   "machli": [
    "machli song",
@@ -174,21 +174,21 @@
    "abc phonics ke sath",
    "abc sound hindi mein",
    "abc phonics sound ke sath",
-   "abc phonics word",
    "abc song phonics in urdu",
    "phonics urdu",
    "abc song",
    "abc song for kids",
    "abc song shorts",
    "abc song cartoon",
-   "abc song with phonics",
+   "abc song phonics",
    "abc song ke sath",
    "abc songs for children",
+   "abc song dave and ava",
    "abc song with sounds",
-   "abc song poem",
    "a for apple song nursery rhymes",
-   "a for apple song alphabet",
-   "alphabet song"
+   "alphabet song",
+   "nursery rhymes",
+   "kids songs"
   ],
   "zoo": [
    "zoo song for kids",
@@ -228,8 +228,7 @@
    "pal song"
   ],
   "butterflies": [
-   "butterfly friends",
-   "butterfly tales"
+   "butterfly friends"
   ],
   "gajar": [
    "aloo kachaloo song cartoon",
@@ -238,7 +237,7 @@
   "cars": [
    "vroom cars",
    "vroom vroom car cartoon",
-   "vroom vroom poem",
+   "vroom vroom cartoon",
    "vroom vroom cartoon song"
   ],
   "t_bird": [
@@ -246,32 +245,36 @@
   ],
   "abc": [
    "abc blocks video",
-   "abc abc blocks"
+   "abc abc blocks",
+   "abc blocks cartoon"
   ],
   "habits": [
    "good habits hindi cartoon",
    "good habits hindi rhymes",
    "good habits cartoon in urdu",
    "good habits song for toddlers",
+   "good habits song rhymes",
    "good manners song for kids",
    "good manners song nursery rhyme",
-   "good manners song for toddlers"
+   "good manners song for preschoolers"
   ],
   "battakh": [
    "paanch chote",
-   "panch chhote"
+   "panch chhote",
+   "paanch chuhe poem"
   ],
   "brushing": [
+   "brush brush teeth poem",
    "brush song",
-   "brush song baby",
    "brush song bacha box",
-   "teeth song"
+   "brush song baby",
+   "teeth song",
+   "teeth song cartoon"
   ],
   "haathi": [
    "hathi dada hindi rhymes",
-   "hathi dada rhymes",
-   "haathi raja rhyme",
    "haathi poems",
+   "hathi dada rhymes",
    "hathi song",
    "hathi song cartoon"
   ],
@@ -308,20 +311,19 @@
    "pop the balloon"
   ],
   "numbers": [
-   "counting in words urdu",
    "counting song",
    "counting songs for kids",
    "counting songs for preschool",
-   "counting song in english",
    "counting songs for toddlers",
+   "counting song in english",
    "number song",
-   "number songs for kids"
+   "number songs for kids",
+   "number song poem"
   ],
   "zebra": [
    "zebra ride",
    "zebra rider",
    "zebra road",
-   "zebra lady",
    "lakdi ki kathi song poem"
   ],
   "shapes": [
@@ -331,11 +333,10 @@
    "shapes song for kids dance",
    "shapes hindi",
    "shapes urdu",
-   "shapes information",
-   "shapes karachi",
+   "shapes kg",
    "shape song",
-   "shape songs for preschool",
    "shape songs for kids",
+   "shape songs for preschool",
    "shape song babytv",
    "shape song poem",
    "circle song",
@@ -350,10 +351,8 @@
    "vehicals. name",
    "vehicles picture",
    "vehicles means",
-   "vehicles world",
    "vehicle song",
    "vehicle song for toddlers",
-   "vehicle song cartoon",
    "garmi song",
    "gaadi songs"
   ],
@@ -370,10 +369,11 @@
   "sharing": [
    "sharing is caring song for kids",
    "sharing is caring song for toddlers",
+   "sharing is caring poem",
    "sharing song",
    "sharing song for kids",
    "sharing songs for toddlers",
-   "sharing song for preschool",
+   "sharing song for preschoolers",
    "share song",
    "share song baby"
   ],
@@ -394,7 +394,8 @@
    "garden information",
    "garden day",
    "garden hindi",
-   "garden madrasa"
+   "garden madrasa",
+   "garden description"
   ],
   "t_fish": [],
   "t_bus": [
@@ -403,7 +404,7 @@
   "t_truck": [
    "go truck",
    "gogo truck",
-   "go trunk"
+   "go go car cartoon"
   ],
   "bus": [
    "bubu bus"

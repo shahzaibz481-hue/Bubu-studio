@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-29T05:41Z",
+ "updated": "2026-12-30T04:40Z",
  "generic": [
   "urdu cartoon",
-  "urdu cartoon story",
   "urdu cartoon for kids",
+  "urdu cartoon story",
   "urdu cartoon kahani",
   "urdu cartoon kahaniyan",
   "urdu cartoon poems",
@@ -14,13 +14,13 @@
   "hindi cartoon",
   "hindi cartoon story",
   "hindi cartoon video",
-  "hindi cartoon kahani",
-  "hindi cartoon for kids",
+  "hindi cartoon story new",
+  "hindi cartoon song",
   "hindi cartoons",
   "हिंदी कार्टून",
   "hindi cartoon story koo koo tv",
-  "हिंदी कार्टून नेटवर्क",
-  "हिंदी कार्टून वीडियो"
+  "हिंदी कार्टून वीडियो",
+  "हिंदी कार्टून डोरेमोन"
  ],
  "today": {
   "main": [],
@@ -32,6 +32,10 @@
   "tiktok4": []
  },
  "log": [
+  {
+   "t": "2026-12-30T04:40Z",
+   "text": "Research: 280 search phrases found for 44 topics (top now: urdu cartoon, urdu cartoon for kids, urdu cartoon story)"
+  },
   {
    "t": "2026-12-29T05:41Z",
    "text": "Facebook comment not posted: the Page token needs the permissions pages_manage_engagement and pages_read_user_content"
@@ -127,10 +131,6 @@
   {
    "t": "2026-12-10T05:27Z",
    "text": "YouTube: new search tags on a weak video (8 views): birthday song, birthday song for kids, janamdin song"
-  },
-  {
-   "t": "2026-12-10T05:27Z",
-   "text": "Research: 271 search phrases found for 44 topics (top now: urdu cartoon, urdu cartoon story, urdu cartoon for kids)"
   }
  ]
 }
