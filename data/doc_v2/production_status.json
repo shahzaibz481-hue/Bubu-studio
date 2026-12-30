@@ -666,7 +666,7 @@
   {
     "production_id": "doc2-20261230-real-stories-b97c291d",
     "started_at": "2026-12-30T16:14:40.108552+00:00",
-    "status": "running",
+    "status": "completed",
     "attempts": 1,
     "stages": {
       "research": {
@@ -690,31 +690,31 @@
         "at": "2026-12-30T16:15:06.576618+00:00"
       },
       "render": {
-        "status": "running",
-        "at": "2026-12-30T20:28:37.756727+00:00"
+        "status": "done",
+        "at": "2026-12-30T20:35:18.216083+00:00"
       },
       "assembly": {
         "status": "done",
-        "at": "2026-12-30T20:28:37.758526+00:00"
+        "at": "2026-12-30T20:35:18.217385+00:00"
       },
       "hosting": {
         "status": "done",
-        "at": "2026-12-30T20:28:37.759880+00:00"
+        "at": "2026-12-30T20:35:18.218780+00:00"
       },
       "quality_check": {
         "status": "done",
-        "at": "2026-12-30T20:28:37.761152+00:00"
+        "at": "2026-12-30T20:35:18.220136+00:00"
       },
       "review": {
         "status": "done",
-        "at": "2026-12-30T20:28:37.770267+00:00"
+        "at": "2026-12-30T20:35:18.229208+00:00"
       }
     },
     "log": [],
     "title": "Apollo 13: The Explosion 330,000 km From Home",
     "pack_id": "apollo-13-explosion-in-space",
     "category_slug": "real-stories-events",
-    "updated_at": "2026-12-30T20:28:37.770259+00:00",
+    "updated_at": "2026-12-30T20:35:18.229200+00:00",
     "slices": 41
   }
 ]
