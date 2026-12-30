@@ -5891,11 +5891,11 @@
     "platform": "tiktok",
     "mode": "clip",
     "route": "vidiq",
-    "status": "scheduled",
+    "status": "published",
     "publish_at": "2026-12-30T19:54:00+05:00",
     "slot_reason": "posted by the owner by hand (test against the tool)",
     "tries": 0,
-    "url": "",
+    "url": "https://www.tiktok.com/@bubutoonss/video/7725110898557340949",
     "error": "",
     "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261229-mystery-unso-a46eef17/part-04.mp4",
     "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261229-mystery-unso-a46eef17/part-04.jpg",
@@ -5906,7 +5906,7 @@
     "approved_at": "2026-12-30T03:06:59.725270+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-30T03:07:32.069547+00:00",
-    "updated_at": "2026-12-30T14:57:24.889244+00:00",
+    "updated_at": "2026-12-30T14:59:51.017934+00:00",
     "history": [
       {
         "at": "2026-12-30T06:22:01.935294+00:00",
@@ -5925,6 +5925,12 @@
         "status": "scheduled",
         "url": "",
         "error": "The owner uploaded it in TikTok; the tool's own post was cancelled"
+      },
+      {
+        "at": "2026-12-30T14:59:51.017953+00:00",
+        "status": "published",
+        "url": "https://www.tiktok.com/@bubutoonss/video/7725110898557340949",
+        "error": ""
       }
     ],
     "post_id": "24ec5499-d71c-4ceb-88a0-0b5918d5adbb"
