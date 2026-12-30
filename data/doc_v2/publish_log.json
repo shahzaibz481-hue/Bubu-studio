@@ -5182,11 +5182,11 @@
     "platform": "facebook",
     "mode": "short",
     "route": "api",
-    "status": "posting",
+    "status": "scheduled",
     "publish_at": "2026-12-30T09:00:00+05:00",
     "slot_reason": "test",
     "tries": 1,
-    "url": "",
+    "url": "https://facebook.com/2405930703577332",
     "error": "",
     "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261229-mystery-unso-a46eef17/short-01.mp4",
     "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261229-mystery-unso-a46eef17/short-01.jpg",
@@ -5197,11 +5197,17 @@
     "approved_at": "2026-12-30T03:06:59.559951+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-30T03:07:32.067310+00:00",
-    "updated_at": "2026-12-30T03:07:33.675484+00:00",
+    "updated_at": "2026-12-30T03:07:44.910983+00:00",
     "history": [
       {
         "at": "2026-12-30T03:07:33.675497+00:00",
         "status": "posting"
+      },
+      {
+        "at": "2026-12-30T03:07:44.911027+00:00",
+        "status": "scheduled",
+        "url": "https://facebook.com/2405930703577332",
+        "error": ""
       }
     ]
   },
