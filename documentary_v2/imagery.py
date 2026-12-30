@@ -71,6 +71,14 @@ def belongs(q: str, said: set[str], key: set[str]) -> bool:
     named = bool(re.search(r"\b[A-Z][a-z]{3,}|\b1\d{3}\b", q)) and not GENRE.search(q); return bool(stems(q)) and stems(q) <= said and (bool(key & said) or named and len(stems(q)) > 1)
 
 
+WORSHIP = re.compile(r"\b(temple|church|cathedral|chapel|mosque|masjid|shrine|synagogue|gurdwara|monastery|abbey|pagoda)s?\b", re.I)
+
+
+def out_of_place(title: str, story: str) -> bool:
+    """A place of worship in a film that never speaks of one: a temple by the river came into the story of a hijacker because the river was named."""
+    return bool(WORSHIP.search(re.sub(r"[_\-]", " ", title))) and not WORSHIP.search(story)
+
+
 def named_after(subject: str, title: str) -> bool:
     """Something that only carries the name: an animal such as "Hypselodoris krakatoa", a painting of the "Google Art Project"."""
     if re.search(r"google", subject, re.I) and re.search(r"google (art project|earth|maps|street view)|art project", title, re.I): return True      # a painting scanned by Google says nothing about Google
@@ -231,6 +239,7 @@ def collect(subject: str, pages: list[str], told: list[str], folder: Path, tones
     for p in candidates(subject, pages, told, also):
         if len(out) >= want: break
         kind = next((k for k, (rx, _) in enumerate(SPARING) if rx.search(re.sub(r"[_\-]", " ", p["title"] if k else p["kind"]))), None)
+        if out_of_place(p["title"], " ".join([subject, *told, *also])): continue
         if p["title"] in used or kind is not None and kinds[kind] >= SPARING[kind][1]: continue
         try: im = clean(research.fetch_bytes(p["url"]), tones)
         except (OSError, ValueError, SyntaxError) as exc: print(f"[look] left out {p['title'][:60]}: {type(exc).__name__}"); continue

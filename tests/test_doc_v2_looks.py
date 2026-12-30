@@ -144,6 +144,7 @@ class LooksTest(unittest.TestCase):
         self.assertTrue(imagery.named_after("Krakatoa", "Hypselodoris krakatoa 2")); self.assertFalse(imagery.named_after("Krakatoa", "Anak Krakatoa erupts")); self.assertFalse(imagery.named_after("Mary Celeste", "The Mary Celeste in 1861"))
 
     def test_pictures_the_check_of_the_waiting_scripts_brought_up_stay_out(self):
+        self.assertTrue(imagery.out_of_place("Columbia_River_Washington_Temple", "D. B. Cooper jumped over the Columbia River")); self.assertFalse(imagery.out_of_place("Angkor Wat temple", "The temple in the jungle"))
         self.assertTrue(imagery.named_after("Google", "The Ambassadors - Google Art Project")); self.assertFalse(imagery.named_after("Google", "Google Headquarters in Ireland"))
         for t in ("New York, Enumeration District 23, Sheet No. 7B", "Vostok 420ky 4curves insolation to 2004", "Indus Valley, Ladakh, India"): self.assertTrue(imagery.NOT_A_PICTURE.search(t), t)
         self.assertTrue(imagery.NOT_FOR_US.search("Lingam Mohenjo Daro")); self.assertFalse(imagery.NOT_A_PICTURE.search("Mary Celeste engraving"))
