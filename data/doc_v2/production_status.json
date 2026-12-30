@@ -579,15 +579,15 @@
       },
       "storyboard": {
         "status": "done",
-        "at": "2026-12-29T19:47:51.877431+00:00"
+        "at": "2026-12-30T00:35:36.808316+00:00"
       },
       "voice": {
         "status": "done",
-        "at": "2026-12-29T19:47:51.879465+00:00"
+        "at": "2026-12-30T00:35:36.811825+00:00"
       },
       "render": {
-        "status": "done",
-        "at": "2026-12-30T00:34:39.335878+00:00"
+        "status": "running",
+        "at": "2026-12-30T00:35:36.813376+00:00"
       },
       "assembly": {
         "status": "done",
@@ -621,7 +621,7 @@
     "title": "D. B. Cooper: The Man Who Jumped and Vanished",
     "pack_id": "db-cooper-vanished-hijacker",
     "category_slug": "mystery-unsolved",
-    "updated_at": "2026-12-30T00:35:32.984501+00:00",
+    "updated_at": "2026-12-30T00:35:36.813367+00:00",
     "slices": 42
   }
 ]
