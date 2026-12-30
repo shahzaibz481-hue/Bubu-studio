@@ -271,6 +271,13 @@
         "views": 24,
         "likes": 0,
         "comments": 0
+      },
+      "72": {
+        "views": 24,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "avg_percent": 33.77
       }
     },
     "doc2-20261226-hidden-world-f2467d59-short-02|youtube": {
@@ -283,6 +290,13 @@
         "views": 18,
         "likes": 1,
         "comments": 0
+      },
+      "72": {
+        "views": 18,
+        "likes": 1,
+        "comments": 0,
+        "shares": 0,
+        "avg_percent": 11.79
       }
     },
     "doc2-20261226-hidden-world-f2467d59-part-05|tiktok": {
@@ -319,6 +333,12 @@
       },
       "48": {
         "views": 4
+      },
+      "72": {
+        "views": 4,
+        "likes": 1,
+        "comments": 0,
+        "shares": 0
       }
     },
     "doc2-20261226-hidden-world-f2467d59-short-02|tiktok": {
@@ -482,6 +502,11 @@
         "views": 51,
         "likes": 0,
         "comments": 0
+      },
+      "48": {
+        "views": 57,
+        "likes": 0,
+        "comments": 0
       }
     },
     "doc2-20261227-hidden-world-e326a727-short-02|youtube": {
@@ -491,6 +516,11 @@
         "comments": 0
       },
       "24": {
+        "views": 22,
+        "likes": 0,
+        "comments": 0
+      },
+      "48": {
         "views": 22,
         "likes": 0,
         "comments": 0
@@ -527,6 +557,9 @@
     "doc2-20261227-hidden-world-e326a727-part-05|tiktok": {
       "24": {
         "views": 204
+      },
+      "48": {
+        "views": 206
       }
     },
     "doc2-20261227-hidden-world-e326a727-part-06|tiktok": {
@@ -582,12 +615,28 @@
         "views": 20,
         "likes": 0,
         "comments": 0
+      },
+      "24": {
+        "views": 32,
+        "likes": 0,
+        "comments": 0
       }
     },
-    "doc2-20261228-history-civi-11dd5f5d-short-01|facebook": {},
+    "doc2-20261228-history-civi-11dd5f5d-short-01|facebook": {
+      "6": {
+        "views": 29,
+        "likes": 0,
+        "comments": 0
+      }
+    },
     "doc2-20261228-history-civi-11dd5f5d-short-02|youtube": {
       "6": {
         "views": 6,
+        "likes": 1,
+        "comments": 0
+      },
+      "24": {
+        "views": 9,
         "likes": 1,
         "comments": 0
       }
@@ -612,11 +661,17 @@
     "doc2-20261228-history-civi-11dd5f5d-part-03|tiktok": {
       "6": {
         "views": 3
+      },
+      "24": {
+        "views": 3
       }
     },
     "doc2-20261228-history-civi-11dd5f5d-part-04|tiktok": {
       "6": {
         "views": 2
+      },
+      "24": {
+        "views": 4
       }
     },
     "doc2-20261228-history-civi-11dd5f5d-part-05|tiktok": {
@@ -643,7 +698,13 @@
         "comments": 0
       }
     },
-    "doc2-20261229-mystery-unso-a46eef17|youtube": {},
+    "doc2-20261229-mystery-unso-a46eef17|youtube": {
+      "6": {
+        "views": 2,
+        "likes": 2,
+        "comments": 0
+      }
+    },
     "doc2-20261228-history-civi-11dd5f5d-short-01|tiktok": {
       "6": {
         "views": 2,
@@ -653,13 +714,18 @@
       }
     },
     "doc2-20261229-mystery-unso-a46eef17-short-01|youtube": {},
-    "doc2-20261229-mystery-unso-a46eef17-short-01|tiktok": {},
+    "doc2-20261229-mystery-unso-a46eef17-short-01|tiktok": {
+      "6": {
+        "views": 2
+      }
+    },
     "doc2-20261229-mystery-unso-a46eef17-short-02|tiktok": {},
     "doc2-20261229-mystery-unso-a46eef17-short-02|youtube": {},
     "doc2-20261229-mystery-unso-a46eef17-part-01|tiktok": {},
     "doc2-20261229-mystery-unso-a46eef17-part-02|tiktok": {},
     "doc2-20261229-mystery-unso-a46eef17|facebook": {},
-    "doc2-20261229-mystery-unso-a46eef17-part-04|tiktok": {}
+    "doc2-20261229-mystery-unso-a46eef17-part-04|tiktok": {},
+    "doc2-20261229-mystery-unso-a46eef17-part-03|tiktok": {}
   },
   "days": {
     "2026-12-28": {
@@ -741,7 +807,7 @@
     "2026-12-30": {
       "youtube": {
         "videos": 15,
-        "views": 201,
+        "views": 203,
         "likes": 6,
         "comments": 0,
         "shares": 0,
@@ -749,8 +815,8 @@
         "followers": 37
       },
       "tiktok": {
-        "videos": 37,
-        "views": 1370,
+        "videos": 38,
+        "views": 1374,
         "likes": 22,
         "comments": 0,
         "shares": 4,
@@ -768,11 +834,11 @@
       },
       "facebook": {
         "videos": 7,
-        "views": 225,
+        "views": 230,
         "likes": 1,
         "comments": 2,
         "shares": null,
-        "watch_minutes": 13.7,
+        "watch_minutes": 14.0,
         "followers": 1021
       }
     }
