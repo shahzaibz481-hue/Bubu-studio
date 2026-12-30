@@ -134,7 +134,8 @@
         "about": "15th-century Inca citadel in Peru",
         "kind": "Archaeological sites in Peru",
         "readers": 77057,
-        "languages": 132
+        "languages": 132,
+        "refused": "2026-12-30"
       },
       {
         "title": "Troy",
@@ -148,7 +149,8 @@
         "about": "Ancient Roman amphitheater in Rome",
         "kind": "Ancient Roman buildings and structures",
         "readers": 74163,
-        "languages": 141
+        "languages": 141,
+        "refused": "2026-12-30"
       },
       {
         "title": "War of 1812",
@@ -176,14 +178,16 @@
         "about": "Largest pyramid in the Giza Necropolis, Egypt",
         "kind": "Archaeological sites in Egypt",
         "readers": 69593,
-        "languages": 122
+        "languages": 122,
+        "refused": "2026-12-30"
       },
       {
         "title": "Neuschwanstein Castle",
         "about": "Palace in Bavaria, Germany",
         "kind": "Castles in Germany",
         "readers": 65638,
-        "languages": 89
+        "languages": 89,
+        "refused": "2026-12-30"
       },
       {
         "title": "Epic of Gilgamesh",
@@ -470,7 +474,8 @@
         "about": "Hostility, prejudice, or discrimination against Jews",
         "kind": "Trade routes",
         "readers": 36590,
-        "languages": 101
+        "languages": 101,
+        "refused": "2026-12-30"
       },
       {
         "title": "St. Peter's Basilica",
@@ -869,7 +874,8 @@
         "about": "Warrior in the epic Mahabharata",
         "kind": "Archaeological cultures of South Asia",
         "readers": 17208,
-        "languages": 40
+        "languages": 40,
+        "refused": "2026-12-30"
       },
       {
         "title": "Vyasa",
@@ -992,7 +998,8 @@
         "about": "Mountain range along the western coast of India",
         "kind": "World Heritage Sites in India",
         "readers": 12916,
-        "languages": 80
+        "languages": 80,
+        "refused": "2026-12-30"
       },
       {
         "title": "Taklamakan Desert",
@@ -1006,7 +1013,8 @@
         "about": "Bengali mangrove forest",
         "kind": "World Heritage Sites in India",
         "readers": 12535,
-        "languages": 72
+        "languages": 72,
+        "refused": "2026-12-30"
       },
       {
         "title": "Mausoleum",
@@ -1034,7 +1042,8 @@
         "about": "Ancient South Asian historical period",
         "kind": "Archaeological cultures of South Asia",
         "readers": 11850,
-        "languages": 64
+        "languages": 64,
+        "refused": "2026-12-30"
       },
       {
         "title": "2004 Summer Olympics",
