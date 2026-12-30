@@ -350,6 +350,12 @@
         "likes": 1,
         "comments": 0,
         "shares": 0
+      },
+      "72": {
+        "views": 15,
+        "likes": 1,
+        "comments": 0,
+        "shares": 0
       }
     },
     "doc2-20261227-hidden-world-e326a727-part-01|tiktok": {
@@ -394,6 +400,11 @@
       },
       "72": {
         "views": 5,
+        "likes": 0,
+        "comments": 0
+      },
+      "6": {
+        "views": 2,
         "likes": 0,
         "comments": 0
       }
@@ -565,6 +576,9 @@
     "doc2-20261227-hidden-world-e326a727-part-06|tiktok": {
       "24": {
         "views": 216
+      },
+      "48": {
+        "views": 217
       }
     },
     "doc2-20261227-hidden-world-e326a727-short-01|tiktok": {
@@ -677,11 +691,17 @@
     "doc2-20261228-history-civi-11dd5f5d-part-05|tiktok": {
       "6": {
         "views": 4
+      },
+      "24": {
+        "views": 5
       }
     },
     "doc2-20261228-history-civi-11dd5f5d-part-06|tiktok": {
       "6": {
         "views": 1
+      },
+      "24": {
+        "views": 5
       }
     },
     "doc2-20261229-mystery-unso-a46eef17-short-01|facebook": {
@@ -713,15 +733,35 @@
         "shares": 0
       }
     },
-    "doc2-20261229-mystery-unso-a46eef17-short-01|youtube": {},
+    "doc2-20261229-mystery-unso-a46eef17-short-01|youtube": {
+      "6": {
+        "views": 5,
+        "likes": 0,
+        "comments": 0
+      }
+    },
     "doc2-20261229-mystery-unso-a46eef17-short-01|tiktok": {
       "6": {
         "views": 2
       }
     },
-    "doc2-20261229-mystery-unso-a46eef17-short-02|tiktok": {},
-    "doc2-20261229-mystery-unso-a46eef17-short-02|youtube": {},
-    "doc2-20261229-mystery-unso-a46eef17-part-01|tiktok": {},
+    "doc2-20261229-mystery-unso-a46eef17-short-02|tiktok": {
+      "6": {
+        "views": 1
+      }
+    },
+    "doc2-20261229-mystery-unso-a46eef17-short-02|youtube": {
+      "6": {
+        "views": 1,
+        "likes": 0,
+        "comments": 0
+      }
+    },
+    "doc2-20261229-mystery-unso-a46eef17-part-01|tiktok": {
+      "6": {
+        "views": 2
+      }
+    },
     "doc2-20261229-mystery-unso-a46eef17-part-02|tiktok": {},
     "doc2-20261229-mystery-unso-a46eef17|facebook": {},
     "doc2-20261229-mystery-unso-a46eef17-part-04|tiktok": {},
@@ -839,6 +879,44 @@
         "comments": 2,
         "shares": null,
         "watch_minutes": 14.0,
+        "followers": 1021
+      }
+    },
+    "2026-12-31": {
+      "youtube": {
+        "videos": 15,
+        "views": 207,
+        "likes": 6,
+        "comments": 0,
+        "shares": 0,
+        "watch_minutes": 28,
+        "followers": 37
+      },
+      "tiktok": {
+        "videos": 38,
+        "views": 1383,
+        "likes": 22,
+        "comments": 0,
+        "shares": 4,
+        "watch_minutes": null,
+        "followers": 166
+      },
+      "instagram": {
+        "videos": 35,
+        "views": null,
+        "likes": null,
+        "comments": null,
+        "shares": null,
+        "watch_minutes": null,
+        "followers": null
+      },
+      "facebook": {
+        "videos": 7,
+        "views": 234,
+        "likes": 1,
+        "comments": 2,
+        "shares": null,
+        "watch_minutes": 14.1,
         "followers": 1021
       }
     }
