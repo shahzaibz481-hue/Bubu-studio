@@ -149,6 +149,43 @@ def raised(s: Any, wet: float) -> None:
     if o.data.polygons[0].normal.z < 0: o.data.flip_normals()
 
 
+def craters(s: Any) -> None:
+    """The Moon was a smooth ball with rings laid on it: now every crater is a real bowl with a raised rim, from wide ones to hundreds of small ones."""
+    import bpy
+    import numpy as np
+    from documentary_v2.cinema import noise
+    ball = next((o for o in bpy.data.objects if o.type == "MESH" and o.name.startswith("lathe") and o.data.materials and kind(o.data.materials[0].name) == "moon" and o.dimensions.x > 10), None)
+    if not ball: return
+    R = ball.dimensions.x / 2; n, m = 820, 410; a, b = np.meshgrid(np.linspace(0, 2 * np.pi, n, endpoint=False), np.linspace(-np.pi / 2 + .004, np.pi / 2 - .004, m)); P = np.stack([np.cos(b) * np.cos(a), np.cos(b) * np.sin(a), np.sin(b)], -1).reshape(-1, 3).astype(np.float32); rng = np.random.default_rng(int(s.shot.get("seed", 7)) + 5)
+    h = .05 * noise(P[:, 0] * 5 + 9, P[:, 1] * 5 + P[:, 2] * 3) + .025 * noise(P[:, 0] * 17, P[:, 2] * 17 + P[:, 1] * 9) + .010 * noise(P[:, 0] * 60 + P[:, 1] * 31, P[:, 2] * 60)
+    old = [o for o in bpy.data.objects if o.parent == ball and o.data and o.data.materials and kind(o.data.materials[0].name) == "crater"]; spots = [(np.array(o.location) / R, float(o.dimensions.x) / 2.3 * .95) for o in old][:16]          # the big ones stay where they were
+    for _ in range(620): v = rng.normal(size=3); spots.append((v / np.linalg.norm(v), min(1.3, .10 * (1 - rng.random()) ** -.55)))
+    for c, size in sorted(spots, key=lambda q: -q[1]):
+        c = np.asarray(c, np.float32); c /= np.linalg.norm(c); near = np.flatnonzero(P @ c > math.cos(min(1.5, 2.2 * size / R))); d = np.linalg.norm(P[near] - c, axis=1) * R / size; d = d * (1 + .10 * noise(P[near, 0] * 40 / max(.4, size), P[near, 1] * 40 / max(.4, size) + P[near, 2] * 23)); bowl = np.where(d < 1, -.26 * size * (1 - d ** 2.4), 0); h[near] = h[near] * np.where(d < 1, .35 + .65 * d ** 4, 1) + bowl + .085 * size * np.exp(-((d - 1.04) / np.where(d < 1.04, .13, .34)) ** 2) + (.05 * size * np.exp(-(d / .16) ** 2) if size > .8 else 0)
+    q = np.arange((m - 1) * n).reshape(m - 1, n); right = np.roll(q, -1, 1); o = s.mesh("moon ground", (P * (R + h)[:, None]).tolist(), np.stack([q.ravel(), right.ravel(), (right + n).ravel(), (q + n).ravel()], 1).tolist(), ball.data.materials[0], smooth=True); o.parent = ball; ball.data = bpy.data.meshes.new("empty")
+    for x in old: x.hide_render = x.hide_viewport = True
+
+
+def foil(m: Any) -> None:
+    """The gold foil of a spacecraft is creased: hundreds of small flat faces, each with its own flash."""
+    n, l = m.node_tree.nodes, m.node_tree.links; bs = next((x for x in n if x.type == "BSDF_PRINCIPLED"), None)
+    if not bs or kind(m.name) != "foil" or bs.inputs["Metallic"].default_value < .5: return
+    at = n.new("ShaderNodeTexCoord"); old = bs.inputs["Normal"]; last = old.links[0].from_socket if old.links else None
+    for scale, deep in ((5.5, .10), (15, .03)):
+        v = n.new("ShaderNodeTexVoronoi"); v.feature = "F2"; v.inputs["Scale"].default_value = scale; l.new(at.outputs["Object"], v.inputs["Vector"]); b = n.new("ShaderNodeBump"); b.inputs["Distance"].default_value, b.inputs["Strength"].default_value = deep, .8; l.new(v.outputs["Distance"], b.inputs["Height"])
+        if last: l.new(last, b.inputs["Normal"])
+        last = b.outputs[0]
+    l.new(last, old); bs.inputs["Roughness"].default_value = .22
+
+
+def mirror(s: Any) -> None:
+    """A polished floor under lit screens shows them again, upside down."""
+    import bpy
+    if s.shot["scene"] not in ("mission_control", "laboratory", "auction_room"): return
+    for m in bpy.data.materials:
+        if m.use_nodes and kind(m.name) in ("floor", "step") and (bs := next((x for x in m.node_tree.nodes if x.type == "BSDF_PRINCIPLED"), None)): bs.inputs["Roughness"].default_value, bs.inputs["Specular IOR Level"].default_value = .08, .8; m.name = "glass floor"
+
+
 def soak(m: Any) -> None:
     """Light goes into the material, spreads there and comes out again with its colour."""
     name = kind(m.name); bs = next((x for x in m.node_tree.nodes if x.type == "BSDF_PRINCIPLED"), None)
@@ -170,8 +207,8 @@ def ripples(m: Any, clock: list[Any]) -> None:
 def apply(s: Any, wet: float, rng: random.Random) -> None:
     import bpy
     s.scene.cycles.transparent_max_bounces = 24; clock: list[Any] = []; pictures = leaf_pictures(s.cache)
-    raised(s, wet); bpy.context.view_layer.update(); crowns(s, pictures); dressed(s, pictures, rng)
+    craters(s); mirror(s); raised(s, wet); bpy.context.view_layer.update(); crowns(s, pictures); dressed(s, pictures, rng)
     if count := GREEN.get(s.shot["scene"]): plants(s, count, pictures, rng)
     for m in list(bpy.data.materials):
-        if m.use_nodes: soak(m); ripples(m, clock)
+        if m.use_nodes: soak(m); foil(m); ripples(m, clock)
     if clock: s.on(lambda t, u: [setattr(w, "default_value", t * v) for w, v in clock])
