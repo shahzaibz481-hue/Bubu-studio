@@ -1,6 +1,18 @@
 {
- "updated": "2026-12-30T03:53:36Z",
+ "updated": "2026-12-30T04:56:53Z",
  "videos": [
+  {
+   "id": "2405930703577332",
+   "title": "He Jumped With $200,000 and Vanished",
+   "url": "https://www.facebook.com/reel/2405930703577332/",
+   "created": "2026-12-30T03:07:36+0000",
+   "published": true,
+   "scheduled": null,
+   "length": 37.375,
+   "likes": 0,
+   "comments": 0,
+   "views": 1
+  },
   {
    "id": "1754349139694171",
    "title": "Krakatoa: The Loudest Sound in History",
@@ -11,7 +23,7 @@
    "length": 231.583,
    "likes": 1,
    "comments": 2,
-   "views": 28
+   "views": 29
   },
   {
    "id": "4624446294483028",
@@ -833,11 +845,6 @@
  "likes": 1021,
  "total_views": 104,
  "history": [
-  {
-   "t": "2026-12-14T06:00Z",
-   "followers": 1022,
-   "views": 0
-  },
   {
    "t": "2026-12-14T09:00Z",
    "followers": 1022,
@@ -2510,6 +2517,11 @@
   },
   {
    "t": "2026-12-30T03:00Z",
+   "followers": 1021,
+   "views": 104
+  },
+  {
+   "t": "2026-12-30T04:00Z",
    "followers": 1021,
    "views": 104
   }
