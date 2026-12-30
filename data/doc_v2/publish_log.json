@@ -5108,7 +5108,7 @@
     "platform": "youtube",
     "mode": "short",
     "route": "vidiq",
-    "status": "pending",
+    "status": "posting",
     "publish_at": "2026-12-30T17:00:00+05:00",
     "slot_reason": "test",
     "tries": 0,
@@ -5139,7 +5139,15 @@
     "approved_at": "2026-12-30T03:06:59.559951+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-30T03:07:32.066351+00:00",
-    "updated_at": "2026-12-30T03:07:32.066355+00:00"
+    "updated_at": "2026-12-30T08:21:46.195033+00:00",
+    "history": [
+      {
+        "at": "2026-12-30T08:21:46.195051+00:00",
+        "status": "posting",
+        "url": "",
+        "error": ""
+      }
+    ]
   },
   {
     "key": "doc2-20261229-mystery-unso-a46eef17-short-01|tiktok",
@@ -5263,7 +5271,7 @@
     "platform": "youtube",
     "mode": "short",
     "route": "vidiq",
-    "status": "pending",
+    "status": "posting",
     "publish_at": "2026-12-30T18:45:00+05:00",
     "slot_reason": "test",
     "tries": 0,
@@ -5294,7 +5302,15 @@
     "approved_at": "2026-12-30T03:06:59.588055+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-30T03:07:32.067483+00:00",
-    "updated_at": "2026-12-30T03:07:32.067485+00:00"
+    "updated_at": "2026-12-30T08:21:46.202279+00:00",
+    "history": [
+      {
+        "at": "2026-12-30T08:21:46.202293+00:00",
+        "status": "posting",
+        "url": "",
+        "error": ""
+      }
+    ]
   },
   {
     "key": "doc2-20261229-mystery-unso-a46eef17-short-02|tiktok",
@@ -5413,7 +5429,7 @@
     "platform": "youtube",
     "mode": "main",
     "route": "vidiq",
-    "status": "pending",
+    "status": "posting",
     "publish_at": "2026-12-30T16:00:00+05:00",
     "slot_reason": "test",
     "tries": 0,
@@ -5444,7 +5460,15 @@
     "approved_at": "2026-12-30T03:06:59.615629+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-30T03:07:32.068204+00:00",
-    "updated_at": "2026-12-30T03:07:32.068206+00:00"
+    "updated_at": "2026-12-30T08:21:46.186234+00:00",
+    "history": [
+      {
+        "at": "2026-12-30T08:21:46.186255+00:00",
+        "status": "posting",
+        "url": "",
+        "error": ""
+      }
+    ]
   },
   {
     "key": "doc2-20261229-mystery-unso-a46eef17|facebook",
