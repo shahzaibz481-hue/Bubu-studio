@@ -57,6 +57,19 @@ def pick_style(rows: list[dict[str, Any]], mode: str, turn: int) -> str:
     return ranked[1 + (turn // EXPLORE) % (len(ranked) - 1)] if turn % EXPLORE == EXPLORE - 1 else ranked[0]
 
 
+def tiktok_opening(rows: list[dict[str, Any]], stats: dict[str, Any], turn: int) -> str:
+    """"english" or "roman" (everyday Urdu in English letters): the first words of a TikTok caption. Inside one film the parts take turns, so both kinds get the same subject on the same day;
+    only such films are compared, by their views after a day. The clearly better one (half as many views more) then gets three posts in four."""
+    films: dict[str, dict[str, list[int]]] = {}
+    for r in rows:
+        x = (stats.get("videos") or {}).get(str(r.get("url") or "").rstrip("/").rsplit("/", 1)[-1])
+        if r.get("platform") != "tiktok" or r.get("mode") != "clip" or not x or (n := (x.get("by_age") or {}).get("24")) is None: continue
+        films.setdefault(r["production_id"].rsplit("-part-", 1)[0], {}).setdefault("roman" if "Poori kahani" in r.get("text", "") else "english", []).append(n)
+    both = [f for f in films.values() if len(f) == 2][-10:]; mean = {k: statistics.mean(n for f in both for n in f[k]) for k in ("english", "roman")} if len(both) >= ENOUGH else {}
+    best = max(mean, key=mean.get) if mean and max(mean.values()) >= 1.5 * max(1, min(mean.values())) else ""; other = {"english": "roman", "roman": "english"}
+    return (other[best] if turn % 4 == 0 else best) if best else ("english" if turn % 2 else "roman")
+
+
 def next_style(style: str, mode: str) -> str:
     styles = STYLES[mode]; return styles[(styles.index(style) + 1) % len(styles)] if style in styles else styles[0]
 
