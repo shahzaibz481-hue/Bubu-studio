@@ -8,10 +8,12 @@ Routes: `api` rows are posted by GitHub itself. `vidiq` rows are posted through 
 account, whose worker leaves its results in `publish_results/`; tokens never enter this repository.
 
     python -m documentary_v2.publisher run        # plan, post what GitHub can post, record results
+    python -m documentary_v2.publisher next --platform tiktok --mode clip   # the next free posting time, nothing else
     python -m documentary_v2.publisher accounts   # check the linked accounts, post nothing
 """
 from __future__ import annotations
 
+import hashlib
 import argparse
 import json
 import os
@@ -36,11 +38,18 @@ PLATFORMS = {"main": ("youtube", "facebook"), "short": ("youtube", "tiktok", "in
 # late mornings and midday, nothing in the night. On YouTube, 58 of the 60 films that lifted
 # Hindi and Urdu documentary channels in December 2026 (rivals.json) went up before 9 PM, so ours start at 4, 6 and 8 PM. The day's upload is at 1:20 PM, just after YouTube's free uploads renew; what is approved later goes up with the 5:20 PM run. They stand two hours or more apart where the day allows it, and real views reorder them.
 # TikTok (29 Dec 2026): of 24 posts, the 11 before 4 PM got 2 to 41 views, 5 of the 13 after it more than 100. A hint, not a proof, so mornings are left out.
-SLOTS = {"youtube": ("16:00", "17:00", "18:00", "18:45", "19:30", "20:00", "20:30", "21:30"), "facebook": ("09:00", "12:30", "17:30", "19:30", "21:30"), "tiktok": ("14:00", "15:30", "16:45", "18:00", "19:15", "20:45", "22:15", "23:30"), "instagram": ("09:00", "12:00", "14:00", "16:00", "18:00", "20:00", "22:00", "23:45")}
+SLOTS = {"youtube": ("16:00", "17:00", "18:00", "18:45", "19:30", "20:00", "20:30", "21:30"), "facebook": ("09:00", "12:30", "17:30", "19:30", "21:30"), "tiktok": ("14:35", "15:50", "17:05", "18:20", "19:35", "20:50", "22:05", "23:15"), "instagram": ("14:50", "16:05", "17:20", "18:35", "19:50", "21:05", "22:15", "23:20")}
 MAIN_TIMES = ("16:00", "18:00", "20:00")                           # YouTube's documentaries; its other times are for Shorts
 A_DAY = {("youtube", "main"): 1, ("youtube", "short"): 2, ("facebook", "main"): 1, ("facebook", "short"): 2}          # 7 films and 14 Shorts a week (owner, 28 Dec 2026)
 APART = 3600          # seconds between two posts on one platform, where the day allows it
 OPEN, CLOSED, MAX_TRIES = {"pending", "paused"}, {"withdrawn", "failed"}, 3   # "paused": the owner switched posting off
+
+
+def moment(platform: str, date: datetime, slot: str) -> datetime:
+    """The minute of one posting time on one day. The owner, 30 December 2026: another time every day on every platform, but still the good hours.
+    So the whole day of a platform moves by up to 20 minutes and every post by up to 9 more; the same day always gives the same answer, and no post lands on a round minute."""
+    dice = lambda key, span: int.from_bytes(hashlib.sha256(f"{platform}|{date:%Y-%m-%d}|{key}".encode()).digest()[:4], "big") % (2 * span + 1) - span
+    m = int(slot[:2]) * 60 + int(slot[3:]) + dice("day", 20) + dice(slot, 9); return date + timedelta(minutes=m + (m % 5 == 0))
 
 
 def load(path: Path, default: Any) -> Any:
@@ -68,8 +77,10 @@ def next_slot(platform: str, rows: list[dict[str, Any]], now: datetime, posts: l
         date = day + timedelta(days=d); same = sum(r["publish_at"][:10] == date.date().isoformat() and (r["mode"] == "main") == (kind == "main") and not r.get("swapped_from") for r in live)          # an old film shown again never pushes the film of the day to a later day
         if same >= most: continue
         order, why = (times, "every slot") if platform in ("tiktok", "instagram") else windows(times, [p for p in posts or [] if p.get("platform") == platform and (p.get("mode") == "main") == (kind == "main")], date.toordinal() * most)
-        free = [t for s in order if (t := date + timedelta(hours=int(s[:2]), minutes=int(s[3:]))) >= now + timedelta(minutes=40) and t.isoformat() not in taken]
+        free = [t for s in order if (t := moment(platform, date, s)) >= now + timedelta(minutes=40)]
         gap = lambda t: min((abs((t - datetime.fromisoformat(x)).total_seconds()) for x in taken), default=APART)      # two posts close together take each other's first viewers
+        free = [t for t in free if gap(t) >= 1800]
+        if free and why == "every slot": return free[0].isoformat(), why      # the parts of a film stay in their order
         if free: return max(free, key=lambda t: min(gap(t), APART)).isoformat(), why      # the first in order that stands an hour from every other post, else the one furthest away
     raise RuntimeError(f"No free posting time for {platform}")
 
@@ -161,7 +172,7 @@ def apply_results(data: Path) -> int:
         for x in rows:
             r = known.get(x.get("key")); u = str(x.get("url") or "")
             if not r or r["route"] != "vidiq" or x.get("status") not in {"posting", "scheduled", "published", "failed"} or r["status"] == "published" or (u and not u.startswith("https://")): print(f"[publish] ignored result for {x.get('key')}"); continue
-            mark(data, x["key"], status=x["status"], url=u or r["url"], error=str(x.get("error") or "")[:300], **({"post_id": str(x["post_id"])[:80]} if x.get("post_id") else {})); n += 1
+            mark(data, x["key"], status=x["status"], url=u or r["url"], error=str(x.get("error") or "")[:300], **({"post_id": str(x["post_id"])[:80]} if x.get("post_id") else {}), **({"publish_at": x["publish_at"]} if re.fullmatch(r"20\d\d-\d\d-\d\dT\d\d:\d\d:\d\d\+05:00", str(x.get("publish_at") or "")) else {})); n += 1
         f.unlink()
     return n
 
@@ -633,5 +644,6 @@ def cmd_accounts() -> int:
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("command", choices=("run", "accounts")); ap.add_argument("--owner", default=S.REPO.split("/")[0]); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument("command", choices=("run", "accounts", "next")); ap.add_argument("--platform", default="tiktok", choices=tuple(SLOTS)); ap.add_argument("--mode", default="short"); ap.add_argument("--owner", default=S.REPO.split("/")[0]); a = ap.parse_args()
+    if a.command == "next": print(next_slot(a.platform, load(DATA / LOG, []), datetime.now(timezone.utc), load(DATA / "performance.json", []), a.mode)[0]); sys.exit(0)
     sys.exit(cmd_accounts() if a.command == "accounts" else cmd_run(a.owner))

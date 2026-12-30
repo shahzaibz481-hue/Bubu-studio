@@ -73,7 +73,7 @@ class Posting(unittest.TestCase):
 
     def test_tiktok_videos_go_out_in_order_and_never_at_night(self):
         for n in range(1, 9): self.m.submit_for_review(video(production_id=f"f-part-{n:02d}", mode="clip", duration_seconds=40, output_resolution="1080x1920")); self.m.approve(f"f-part-{n:02d}", "owner")
-        t = [datetime.fromisoformat(r["publish_at"]) for r in self.plan().values() if r["platform"] == "tiktok"]; self.assertEqual(t, sorted(t)); self.assertEqual(len(t), 8); self.assertTrue(all(b - a >= timedelta(hours=1) for a, b in zip(t, t[1:]))); self.assertTrue(all(14 <= x.hour <= 23 for x in t))
+        t = [datetime.fromisoformat(r["publish_at"]) for r in self.plan().values() if r["platform"] == "tiktok"]; self.assertEqual(t, sorted(t)); self.assertEqual(len(t), 8); self.assertTrue(all(b - a >= timedelta(minutes=50) for a, b in zip(t, t[1:]))); self.assertTrue(all(14 <= x.hour <= 23 for x in t))
 
     def test_a_row_is_claimed_once_and_a_later_rejection_stops_it(self):
         self.m.approve("doc-a", "owner"); self.m.approve("doc-b", "owner"); self.plan(); self.assertEqual(P.claim(self.d, "doc-a|facebook", "owner")["status"], "posting"); self.assertIsNone(P.claim(self.d, "doc-a|facebook", "owner"))
@@ -84,13 +84,30 @@ class Posting(unittest.TestCase):
         for r in rows: r["publish_at"] = soon.isoformat()
         (self.d / P.LOG).write_text(json.dumps(rows)); got = P.claim(self.d, "doc-a|facebook", "owner"); self.assertEqual(got["status"], "posting"); self.assertGreaterEqual(datetime.fromisoformat(got["publish_at"]), soon + timedelta(minutes=30))
 
-    def test_posts_on_one_platform_stand_an_hour_apart(self):
+    def test_posts_on_one_platform_stand_apart(self):
         rows = []; day = datetime(2027, 1, 4, 8, 20, tzinfo=timezone.utc)          # 1:20 PM in Pakistan
         for d in range(14):
             for platform in ("youtube", "facebook"):
                 for mode in ("main", "short", "short"): rows.append({"platform": platform, "mode": mode, "status": "pending", "publish_at": P.next_slot(platform, rows, day + timedelta(days=d), [], mode)[0]})
         for platform in ("youtube", "facebook"):
-            t = sorted(datetime.fromisoformat(r["publish_at"]) for r in rows if r["platform"] == platform); self.assertEqual(len(set(t)), 42); self.assertGreaterEqual(min(b - a for a, b in zip(t, t[1:])), timedelta(hours=1))
+            t = sorted(datetime.fromisoformat(r["publish_at"]) for r in rows if r["platform"] == platform); self.assertEqual(len(set(t)), 42); self.assertGreaterEqual(min(b - a for a, b in zip(t, t[1:])), timedelta(minutes=50))
+
+    def test_every_day_has_its_own_times_inside_the_good_hours(self):
+        day = datetime(2027, 1, 4, tzinfo=P.PKT)
+        for p, slots in P.SLOTS.items():
+            days = [[P.moment(p, day + timedelta(days=d), s) for s in slots] for d in range(120)]
+            self.assertGreater(len({x[0].strftime("%H:%M") for x in days}), 20); self.assertEqual(days[0], [P.moment(p, day, s) for s in slots])      # it changes, but asking twice gives the same answer
+            for d, x in enumerate(days):
+                self.assertEqual(x, sorted(x)); self.assertTrue(all(t.minute % 5 for t in x)); self.assertTrue(all(abs(t - (day + timedelta(days=d, hours=int(s[:2]), minutes=int(s[3:])))) <= timedelta(minutes=30) for t, s in zip(x, slots)))
+        rows = []; run = datetime(2027, 1, 4, 8, 20, tzinfo=timezone.utc)      # the one run of the day, 1:20 PM: everything approved gets a time on the same day
+        for p, n in (("tiktok", 8), ("instagram", 8), ("facebook", 3), ("youtube", 3)):
+            for k in range(n): mode = "main" if k == 0 and n == 3 else "short"; rows.append({"platform": p, "mode": mode, "status": "pending", "publish_at": P.next_slot(p, rows, run, [], mode)[0]})
+        self.assertEqual({r["publish_at"][:10] for r in rows}, {"2027-01-04"}); self.assertEqual(len({(r["platform"], r["publish_at"]) for r in rows}), 22)
+
+    def test_views_count_for_the_nearest_time_of_day(self):
+        from documentary_v2.seo_scheduler import windows
+        post = lambda t, v: {"published_at": f"2027-01-0{1 + v % 5}T{t}:00+05:00", "early_views": v}
+        got = windows(("17:30", "21:30"), [post("17:18", 5), post("17:44", 6), post("17:31", 7), post("21:12", 50), post("21:39", 60), post("21:28", 70)], 0); self.assertEqual(got, (("21:30", "17:30"), "measured"))
 
     def test_posting_switch(self):
         sw = lambda on: (self.d / "studio_settings.json").write_text(json.dumps({"posting": on})); self.m.approve("doc-a", "owner"); self.plan(); sw(False); self.m.approve("doc-b", "owner")

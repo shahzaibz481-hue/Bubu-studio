@@ -207,8 +207,9 @@ def windows(slots: tuple[str, ...], posts: list[dict[str, Any]], turn: int, offs
     after that the ones with the most views lead ("measured"), and one day in four goes on testing."""
     seen: dict[str, list[int]] = {s: [] for s in slots}
     for p in posts:
-        t = datetime.fromisoformat(p["published_at"]).astimezone(timezone(timedelta(hours=offset_hours))).strftime("%H:%M")
-        if t in seen and p.get("early_views") is not None: seen[t].append(int(p["early_views"]))
+        clock = t = datetime.fromisoformat(p["published_at"]).astimezone(timezone(timedelta(hours=offset_hours)))
+        t = min(slots, key=lambda s: abs(int(s[:2]) * 60 + int(s[3:]) - t.hour * 60 - t.minute)); far = abs(int(t[:2]) * 60 + int(t[3:]) - clock.hour * 60 - clock.minute)      # the minute changes every day; the views count for the nearest time
+        if far <= 35 and p.get("early_views") is not None: seen[t].append(int(p["early_views"]))
     k = turn % len(slots)
     if any(len(v) < 3 for v in seen.values()) or turn // len(slots) % 4 == 3: return slots[k:] + slots[:k], "test"
     return tuple(sorted(slots, key=lambda s: -statistics.median(seen[s]))), "measured"

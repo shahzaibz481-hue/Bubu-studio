@@ -52,6 +52,9 @@ class EverydayVoiceTest(unittest.TestCase):
             out = Path(d); v = {"id": "main", "mode": "main", "fps": 24, "duration": 3.0, "lines": [], "chapter_starts": [0.0, 1.5], "shots": [{"frames": 36, "scene": "terrain"}, {"frames": 36, "scene": "ocean_ship"}]}
             A.soundtrack({"id": "x", "category_slug": "history-civilizations"}, v, out, out); self.assertEqual(np.abs(sound_mix.read_wav(out / "effects.wav")).max(), 0)      # no wind, no waves, no whoosh
 
+    def test_words_the_narrator_says_rightly_only_in_another_spelling(self):
+        self.assertEqual(spoken.real_z("एक ज़ोर का ख़त्म"), "एक زور का ختم"); self.assertEqual(spoken.real_z("डेढ़ मिनट, ज़ोरदार"), "डेड़ मिनट, زोरदार")
+
     def test_scripts_use_the_english_words_people_say(self):
         a = everyday.mixed({"ur": "ایک کاغذ، اور مسافر جہاز کے مسافر۔", "hi": "एक काग़ज़, और मुसाफ़िर जहाज़ के मुसाफ़िर।", "en": "x"})
         self.assertEqual(a["ur"], "ایک paper، اور passenger جہاز کے passengers۔"); self.assertEqual(a["hi"], "एक पेपर, और पैसेंजर जहाज़ के पैसेंजर्स।"); self.assertEqual(everyday.mixed(a), a)

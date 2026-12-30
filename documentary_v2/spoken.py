@@ -32,9 +32,15 @@ def words(text: str) -> str:
     return re.sub(r"\d[\d,]*(?:\.\d+)?(?<!,)", say, text)
 
 
+# Words this voice says rightly only in another spelling; each one heard with two recognisers in whole sentences on 30 December 2026.
+SAID = {re.compile(rf"(?<![\u0900-\u0963]){a}(?![\u0900-\u0963])"): b for a, b in (("ख\u093cत्म", "ختم"), ("डेढ\u093c", "डेड\u093c"), ("एक ज\u093cोर", "एक زور"))}
+
+
 def real_z(text: str) -> str:
     """For the English multilingual voices: they read ज़ as j ("jara" for "zara"), but say the Urdu letter ز inside the same Devanagari
     word rightly. Before a letter without a vowel sign the short a is written too. Heard with a phoneme recogniser on 28 December 2026."""
+    text = re.sub("[\u0958-\u095e]", lambda m: "कखगजडढफ"[ord(m[0]) - 0x958] + "\u093c", text)
+    for word, better in SAID.items(): text = word.sub(better, text)
     text = text.replace("\u095b", "ज\u093c"); return re.sub("ज\u093c(?=[\u0915-\u0939])", "\u0632\u064e", text).replace("ज\u093c", "\u0632")
 
 
