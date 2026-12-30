@@ -36,17 +36,8 @@ def breath(lines: list[dict[str, Any]], mode: str) -> list[float]:
 def is_question(text: str) -> bool: return all(x.rstrip().endswith("؟") for x in sentences(text)) and len(text.split()) <= 14
 
 
-def speakers(lines: list[dict[str, Any]]) -> list[str]:
-    """Who says each line. Like a radio play: once in a chapter the listener asks and the narrator answers. Nobody's words are made up."""
-    who = ["narrator"] * len(lines)
-    for j in range(1, len(lines) - 1):
-        if is_question(lines[j]["ur"]): who[j] = "listener"; break
-    return who
-
-
-def tone(text: str, first: bool, last: bool, who: str = "narrator") -> dict[str, Any]:
+def tone(text: str, first: bool, last: bool) -> dict[str, Any]:
     """How a storyteller would say this line: deep and unhurried; short lines and endings slower still, questions a little higher."""
-    if who == "listener": return {"pace": 0, "pitch": 0, "voice": voice.LISTENER}
     pace, pitch = -3, -8
     if text.rstrip().endswith("؟"): pitch = -4
     elif last: pace, pitch = -7, -11
@@ -57,15 +48,14 @@ def tone(text: str, first: bool, last: bool, who: str = "narrator") -> dict[str,
 
 def narrate(sections: list[dict[str, Any]], mode: str, folder: Path, say: Callable[..., dict[str, Any]], long: bool = False) -> dict[str, Any]:
     """Speak every line; if the film would miss its length rule, re-speak at a slightly different pace."""
-    folder.mkdir(parents=True, exist_ok=True); rate = 0; roles = [speakers(c["lines"]) for c in sections]; one_breath = getattr(say, "together", None)
+    folder.mkdir(parents=True, exist_ok=True); rate = 0; one_breath = getattr(say, "together", None)
     rest = [breath(c["lines"], mode) if one_breath else [PAUSE[mode][0] * x["ur"].rstrip().endswith("؟") + PAUSE[mode][1] * (j == len(c["lines"]) - 2) if j < len(c["lines"]) - 1 else 0.0 for j, x in enumerate(c["lines"])] for c in sections]
     n = sum(len(c["lines"]) for c in sections); pauses = LEAD[mode] + TAIL[mode] + n * GAP[mode] + (len(sections) - 1) * CHAPTER_GAP + sum(map(sum, rest))
 
     def chapter(i: int, lines: list[dict[str, Any]]) -> list[dict[str, Any]]:
-        wavs = [folder / f"{i:02d}_{j:02d}.wav" for j in range(len(lines))]; own = [j for j, who in enumerate(roles[i]) if who == "narrator"]
-        said = dict(zip(own, one_breath([lines[j] for j in own], [wavs[j] for j in own], rate=rate - 2, pitch=-8))) if one_breath else {}
+        wavs = [folder / f"{i:02d}_{j:02d}.wav" for j in range(len(lines))]; said = dict(enumerate(one_breath(lines, wavs, rate=rate + voice.PACE, pitch=voice.PITCH))) if one_breath else {}      # one narrator for the whole film (the owner, 30 December 2026)
         for j, x in enumerate(lines):
-            if j not in said: k = tone(x["ur"], j == 0, j == len(lines) - 1, roles[i][j]); said[j] = say(x["ur"], wavs[j], hi=x.get("hi", ""), rate=rate + k.pop("pace"), **k)
+            if j not in said: k = tone(x["ur"], j == 0, j == len(lines) - 1); said[j] = say(x["ur"], wavs[j], hi=x.get("hi", ""), rate=rate + k.pop("pace"), **k)
         return [{**said[j], "pause": rest[i][j]} for j in range(len(lines))]
 
     for attempt in range(4):

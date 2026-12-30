@@ -455,8 +455,8 @@ SPELLING = 2          # 2: the narrator says z as z (spoken.real_z)
 def correct_voice(prod: dict[str, Any], work: Path, videos: list[dict[str, Any]]) -> int:
     """A film whose voice was made before the last correction of the spelling: say the lines concerned again, each exactly as long as before.
     The pictures stay. A line that does not fit keeps its old recording."""
-    if prod.get("voice_spelling", 1) >= SPELLING: return 0
-    from documentary_v2 import storyboard as B
+    from documentary_v2 import storyboard as B, voice
+    if prod.get("voice_spelling", 1) >= SPELLING or not voice.VOICE.startswith("en-"): return 0      # only that narrator had the wrong z, and no film changes its narrator half way
     try: import edge_tts  # noqa: F401
     except ImportError: subprocess.run([sys.executable, "-m", "pip", "install", "-q", "edge-tts"], check=False)
     from documentary_v2.revoice import fit
@@ -464,10 +464,10 @@ def correct_voice(prod: dict[str, Any], work: Path, videos: list[dict[str, Any]]
     for v in videos:
         sections = [prod["pack"]["shorts"][int(v["id"][-2:]) - 1]] if v["mode"] == "short" else prod["pack"]["chapters"]; folder = work / "bundle" / "audio" / v["id"]
         for x in v["lines"]:
-            i, j = map(int, x["wav"][:5].split("_")); lines = sections[i]["lines"]; who = B.speakers(lines)[j]
-            if who != "narrator" or not re.search("\u095b|ज\u093c", x.get("hi", "")): continue
+            i, j = map(int, x["wav"][:5].split("_")); lines = sections[i]["lines"]
+            if not re.search("\u095b|ज\u093c", x.get("hi", "")): continue
             new = folder / f"new_{x['wav']}"
-            try: fit(x["ur"], new, x["end"] - x["start"], {k: n for k, n in B.tone(x["ur"], j == 0, j == len(lines) - 1, who).items() if k != "pace"} | {"hi": x["hi"]}); new.replace(folder / x["wav"]); done += 1
+            try: fit(x["ur"], new, x["end"] - x["start"], {k: n for k, n in B.tone(x["ur"], j == 0, j == len(lines) - 1).items() if k != "pace"} | {"hi": x["hi"]}); new.replace(folder / x["wav"]); done += 1
             except Exception as exc: print(f"::warning::{v['id']} {x['wav']} keeps its first recording: {type(exc).__name__}: {str(exc)[:160]}")
     print(f"[voice] {done} lines said again with the right z"); return done
 
@@ -524,7 +524,8 @@ def soundtrack(pack: dict[str, Any], v: dict[str, Any], work: Path, out: Path) -
     audio = work / "bundle" / "audio" / v["id"]; sound_mix.voice_track([(x["start"], audio / x["wav"]) for x in v["lines"]], v["duration"], out / "voice.wav"); at, cuts, amb = 0, [], []
     for s in v["shots"]: cuts.append(at / v["fps"]); amb.append((at / v["fps"], (at + s["frames"]) / v["fps"], s["scene"])); at += s["frames"]
     short = v["mode"] == "short"; played = composer.play(v["duration"], pack["category_slug"], v["chapter_starts"][1:], f"{pack['id']}:{v['id']}", short, out)
-    sound_mix.write_wav(out / "effects.wav", sound_mix.score(v["duration"], pack["category_slug"], cuts[1:], v["chapter_starts"][1:], amb, 2.0 if short else 1.0, notes=played is None)); sound_mix.mix(out / "voice.wav", out / "effects.wav", out / "mix.wav", played)
+    alone = load(DATA / "new_look.json", {}).get("music_only") is True      # the owner, 30 December 2026: one voice and the background music, nothing else
+    sound_mix.write_wav(out / "effects.wav", sound_mix.score(v["duration"], pack["category_slug"], [] if alone else cuts[1:], [] if alone else v["chapter_starts"][1:], [] if alone else amb, 2.0 if short else 1.0, notes=played is None)); sound_mix.mix(out / "voice.wav", out / "effects.wav", out / "mix.wav", played)
     return cuts
 
 

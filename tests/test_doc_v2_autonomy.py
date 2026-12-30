@@ -39,10 +39,18 @@ class EverydayVoiceTest(unittest.TestCase):
         def together(lines, wavs, **k): asked.append(len(lines)); return [{"duration": 5.0, "engine": "x", "marks": []} for _ in lines]
         say.together = together
         with tempfile.TemporaryDirectory() as d: r = B.narrate([{"lines": L}] * 8, "main", Path(d), say)
-        self.assertEqual(asked[:2], [4, "تیسرا کون تھا؟"]); self.assertEqual([len(c) for c in r["clips"]], [5] * 8)
+        self.assertEqual(asked[:8], [5] * 8)      # one narrator, no second voice; self.assertEqual([len(c) for c in r["clips"]], [5] * 8)
         say.together = lambda *a, **k: []; asked.clear()      # the voice could not: every line is said by itself
         with tempfile.TemporaryDirectory() as d: B.narrate([{"lines": L}] * 8, "main", Path(d), say)
         self.assertEqual(len(asked), 40)
+
+    def test_a_film_has_one_voice_and_only_music(self):
+        import numpy as np
+        from documentary_v2 import sound_mix, voice as V
+        self.assertTrue(all(v.startswith(("en-US-", "ur-PK-")) and v in V.SPARE for v, _, _ in V.NARRATORS.values())); self.assertFalse(hasattr(V, "LISTENER"))
+        with tempfile.TemporaryDirectory() as d, patch("documentary_v2.composer.play", return_value=np.zeros((48000 * 3, 2), np.float32)), patch.object(sound_mix, "voice_track"), patch.object(sound_mix, "mix"):
+            out = Path(d); v = {"id": "main", "mode": "main", "fps": 24, "duration": 3.0, "lines": [], "chapter_starts": [0.0, 1.5], "shots": [{"frames": 36, "scene": "terrain"}, {"frames": 36, "scene": "ocean_ship"}]}
+            A.soundtrack({"id": "x", "category_slug": "history-civilizations"}, v, out, out); self.assertEqual(np.abs(sound_mix.read_wav(out / "effects.wav")).max(), 0)      # no wind, no waves, no whoosh
 
     def test_scripts_use_the_english_words_people_say(self):
         a = everyday.mixed({"ur": "ایک کاغذ، اور مسافر جہاز کے مسافر۔", "hi": "एक काग़ज़, और मुसाफ़िर जहाज़ के मुसाफ़िर।", "en": "x"})

@@ -8,5 +8,9 @@
   "quick_open": true,
   "quick_open_what": "A new view every two seconds for the first six, the subject and its own question over every part. The owner said yes to the sample on 2026-12-28 at 16:54 UTC.",
   "lively_open": true,
-  "lively_open_what": "A new view every 1.4 seconds for the first six, the camera always moving in. The owner said yes to the sample on 2026-12-30 at 08:50 UTC."
+  "lively_open_what": "A new view every 1.4 seconds for the first six, the camera always moving in. The owner said yes to the sample on 2026-12-30 at 08:50 UTC.",
+  "music_only": true,
+  "music_only_what": "One narrator and the background music, no wind, water or whoosh sounds and no second voice. The owner asked for it on 2026-12-30 at 10:30 UTC.",
+  "narrator": "brian",
+  "narrator_what": "brian or asad (voice.NARRATORS). Two clips and a card went to the owner on 2026-12-30 at 10:34 UTC."
 }

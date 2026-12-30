@@ -6,6 +6,7 @@ an open-source voice that runs locally. If both fail the production stops; there
 from __future__ import annotations
 
 import asyncio
+import json
 import re
 import subprocess
 import sys
@@ -20,9 +21,15 @@ from documentary_v2.pronounce import for_voice
 
 # Measured on 100 real lines (27 Dec 2026): a phoneme recogniser wrote down what each free voice said. Reading Devanagari, Brian came
 # closest to the right sounds (.83, Madhur .83, Asad from Urdu script .80), without English r, t or vowels.
-VOICE = "en-US-BrianMultilingualNeural"
-SPARE = {"en-US-BrianMultilingualNeural": "hi-IN-MadhurNeural", "hi-IN-SwaraNeural": "ur-PK-UzmaNeural"}      # when a voice does not answer
-LISTENER = "hi-IN-SwaraNeural"      # the second voice: a curious listener who asks what everybody is thinking
+NARRATORS = {"brian": ("en-US-BrianMultilingualNeural", -2, -8), "asad": ("ur-PK-AsadNeural", -9, -6)}      # name, pace and pitch of a storyteller; the owner chooses by ear, "narrator" in data/doc_v2/new_look.json
+
+
+def narrator() -> tuple[str, int, int]:
+    p = Path("data/doc_v2/new_look.json"); return NARRATORS.get(json.loads(p.read_text(encoding="utf-8")).get("narrator", "") if p.exists() else "", NARRATORS["brian"])
+
+
+VOICE, PACE, PITCH = narrator()
+SPARE = {"ur-PK-AsadNeural": "ur-IN-SalmanNeural", "en-US-BrianMultilingualNeural": "hi-IN-MadhurNeural", "hi-IN-SwaraNeural": "ur-PK-UzmaNeural"}      # when a voice does not answer
 READS_URDU = re.compile(r"^ur-")      # every other voice is given the same words in Devanagari, where no vowel is missing
 PIPER = "https://huggingface.co/rhasspy/piper-voices/resolve/main/ur/ur_PK/fasih/medium/ur_PK-fasih-medium.onnx"
 
@@ -84,8 +91,8 @@ def together(lines: list[dict[str, str]], wavs: list[Path], *, rate: int = 0, pi
     """Speak neighbouring lines in one breath, the way a storyteller does, and cut them apart in the pauses. Said one by one, every line starts and falls like the last line of a story.
     Empty when that is not possible; the caller then says the lines one by one."""
     import numpy as np
-    text = [spoken.real_z(spoken.words(x["hi"])) if x.get("hi") else "" for x in lines]
-    if len(lines) < 2 or not all(text) or not VOICE.startswith("en-"): return []
+    text = [for_voice(x["ur"]) if READS_URDU.match(VOICE) else (spoken.real_z if VOICE.startswith("en-") else str)(spoken.words(x["hi"])) if x.get("hi") else "" for x in lines]
+    if len(lines) < 2 or not all(text): return []
     raw = wavs[0].with_suffix(".all"); heard: list[str] = []; marks: list[tuple[float, float]] = []
     for attempt in range(3):
         heard.clear()
