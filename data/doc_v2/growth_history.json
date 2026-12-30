@@ -93,6 +93,12 @@
       },
       "48": {
         "views": 7
+      },
+      "72": {
+        "views": 7,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
       }
     },
     "doc2-20261226-hidden-world-f2467d59-part-01|tiktok": {
@@ -634,7 +640,7 @@
       },
       "tiktok": {
         "videos": 31,
-        "views": 1351,
+        "views": 1358,
         "likes": 21,
         "comments": 0,
         "shares": 4,
@@ -652,11 +658,11 @@
       },
       "facebook": {
         "videos": 3,
-        "views": 40,
+        "views": 63,
         "likes": 1,
         "comments": 2,
         "shares": null,
-        "watch_minutes": 2.1,
+        "watch_minutes": 6.300000000000001,
         "followers": 1021
       }
     }
