@@ -5064,11 +5064,11 @@
     "platform": "instagram",
     "mode": "clip",
     "route": "vidiq",
-    "status": "scheduled",
+    "status": "published",
     "publish_at": "2026-12-30T09:00:00+05:00",
     "slot_reason": "every slot",
     "tries": 0,
-    "url": "",
+    "url": "https://www.instagram.com/reel/DhjvmzjKhG_/",
     "error": "",
     "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261228-history-civi-11dd5f5d/part-06.mp4",
     "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261228-history-civi-11dd5f5d/part-06.jpg",
@@ -5079,7 +5079,7 @@
     "approved_at": "2026-12-29T04:05:34.053325+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-29T04:06:51.061542+00:00",
-    "updated_at": "2026-12-29T06:33:53.905981+00:00",
+    "updated_at": "2026-12-30T06:24:36.814772+00:00",
     "history": [
       {
         "at": "2026-12-29T06:33:53.832789+00:00",
@@ -5091,6 +5091,12 @@
         "at": "2026-12-29T06:33:53.905991+00:00",
         "status": "scheduled",
         "url": "",
+        "error": ""
+      },
+      {
+        "at": "2026-12-30T06:24:36.814783+00:00",
+        "status": "published",
+        "url": "https://www.instagram.com/reel/DhjvmzjKhG_/",
         "error": ""
       }
     ],
@@ -5141,7 +5147,7 @@
     "platform": "tiktok",
     "mode": "short",
     "route": "vidiq",
-    "status": "posting",
+    "status": "scheduled",
     "publish_at": "2026-12-30T15:30:00+05:00",
     "slot_reason": "every slot",
     "tries": 0,
@@ -5156,15 +5162,22 @@
     "approved_at": "2026-12-30T03:06:59.559951+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-30T03:07:32.066649+00:00",
-    "updated_at": "2026-12-30T06:22:01.865786+00:00",
+    "updated_at": "2026-12-30T06:24:36.705434+00:00",
     "history": [
       {
         "at": "2026-12-30T06:22:01.865803+00:00",
         "status": "posting",
         "url": "",
         "error": ""
+      },
+      {
+        "at": "2026-12-30T06:24:36.705450+00:00",
+        "status": "scheduled",
+        "url": "",
+        "error": ""
       }
-    ]
+    ],
+    "post_id": "b057244f-f123-4a04-aded-b8a314d44090"
   },
   {
     "key": "doc2-20261229-mystery-unso-a46eef17-short-01|instagram",
@@ -5172,7 +5185,7 @@
     "platform": "instagram",
     "mode": "short",
     "route": "vidiq",
-    "status": "posting",
+    "status": "scheduled",
     "publish_at": "2026-12-30T12:00:00+05:00",
     "slot_reason": "every slot",
     "tries": 0,
@@ -5187,15 +5200,22 @@
     "approved_at": "2026-12-30T03:06:59.559951+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-30T03:07:32.066918+00:00",
-    "updated_at": "2026-12-30T06:22:01.873209+00:00",
+    "updated_at": "2026-12-30T06:24:36.713550+00:00",
     "history": [
       {
         "at": "2026-12-30T06:22:01.873219+00:00",
         "status": "posting",
         "url": "",
         "error": ""
+      },
+      {
+        "at": "2026-12-30T06:24:36.713560+00:00",
+        "status": "scheduled",
+        "url": "",
+        "error": ""
       }
-    ]
+    ],
+    "post_id": "e7450e08-3736-46f5-84f6-b648af85e2a1"
   },
   {
     "key": "doc2-20261229-mystery-unso-a46eef17-short-01|facebook",
@@ -5282,7 +5302,7 @@
     "platform": "tiktok",
     "mode": "short",
     "route": "vidiq",
-    "status": "posting",
+    "status": "scheduled",
     "publish_at": "2026-12-30T16:45:00+05:00",
     "slot_reason": "every slot",
     "tries": 0,
@@ -5297,15 +5317,22 @@
     "approved_at": "2026-12-30T03:06:59.588055+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-30T03:07:32.067714+00:00",
-    "updated_at": "2026-12-30T06:22:01.879974+00:00",
+    "updated_at": "2026-12-30T06:24:36.721388+00:00",
     "history": [
       {
         "at": "2026-12-30T06:22:01.879983+00:00",
         "status": "posting",
         "url": "",
         "error": ""
+      },
+      {
+        "at": "2026-12-30T06:24:36.721399+00:00",
+        "status": "scheduled",
+        "url": "",
+        "error": ""
       }
-    ]
+    ],
+    "post_id": "f04a630b-b0fa-43dc-a1b3-9f8d34e028fa"
   },
   {
     "key": "doc2-20261229-mystery-unso-a46eef17-short-02|instagram",
@@ -5313,7 +5340,7 @@
     "platform": "instagram",
     "mode": "short",
     "route": "vidiq",
-    "status": "posting",
+    "status": "scheduled",
     "publish_at": "2026-12-30T14:00:00+05:00",
     "slot_reason": "every slot",
     "tries": 0,
@@ -5328,15 +5355,22 @@
     "approved_at": "2026-12-30T03:06:59.588055+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-30T03:07:32.067937+00:00",
-    "updated_at": "2026-12-30T06:22:01.886900+00:00",
+    "updated_at": "2026-12-30T06:24:36.728005+00:00",
     "history": [
       {
         "at": "2026-12-30T06:22:01.886909+00:00",
         "status": "posting",
         "url": "",
         "error": ""
+      },
+      {
+        "at": "2026-12-30T06:24:36.728014+00:00",
+        "status": "scheduled",
+        "url": "",
+        "error": ""
       }
-    ]
+    ],
+    "post_id": "9e157f63-0249-4cec-8820-688aa65cff58"
   },
   {
     "key": "doc2-20261229-mystery-unso-a46eef17-short-02|facebook",
@@ -5453,7 +5487,7 @@
     "platform": "tiktok",
     "mode": "clip",
     "route": "vidiq",
-    "status": "posting",
+    "status": "scheduled",
     "publish_at": "2026-12-30T18:00:00+05:00",
     "slot_reason": "every slot",
     "tries": 0,
@@ -5468,15 +5502,22 @@
     "approved_at": "2026-12-30T03:06:59.643240+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-30T03:07:32.068537+00:00",
-    "updated_at": "2026-12-30T06:22:01.893388+00:00",
+    "updated_at": "2026-12-30T06:24:36.734538+00:00",
     "history": [
       {
         "at": "2026-12-30T06:22:01.893398+00:00",
         "status": "posting",
         "url": "",
         "error": ""
+      },
+      {
+        "at": "2026-12-30T06:24:36.734548+00:00",
+        "status": "scheduled",
+        "url": "",
+        "error": ""
       }
-    ]
+    ],
+    "post_id": "968ceada-4597-4d70-83cd-590b7f7245da"
   },
   {
     "key": "doc2-20261229-mystery-unso-a46eef17-part-01|instagram",
@@ -5484,7 +5525,7 @@
     "platform": "instagram",
     "mode": "clip",
     "route": "vidiq",
-    "status": "posting",
+    "status": "scheduled",
     "publish_at": "2026-12-30T16:00:00+05:00",
     "slot_reason": "every slot",
     "tries": 0,
@@ -5499,15 +5540,22 @@
     "approved_at": "2026-12-30T03:06:59.643240+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-30T03:07:32.068735+00:00",
-    "updated_at": "2026-12-30T06:22:01.901685+00:00",
+    "updated_at": "2026-12-30T06:24:36.741222+00:00",
     "history": [
       {
         "at": "2026-12-30T06:22:01.901694+00:00",
         "status": "posting",
         "url": "",
         "error": ""
+      },
+      {
+        "at": "2026-12-30T06:24:36.741232+00:00",
+        "status": "scheduled",
+        "url": "",
+        "error": ""
       }
-    ]
+    ],
+    "post_id": "71f8f3af-5a85-4fd1-9a05-bbb0ae362d4f"
   },
   {
     "key": "doc2-20261229-mystery-unso-a46eef17-part-02|tiktok",
@@ -5515,7 +5563,7 @@
     "platform": "tiktok",
     "mode": "clip",
     "route": "vidiq",
-    "status": "posting",
+    "status": "scheduled",
     "publish_at": "2026-12-30T19:15:00+05:00",
     "slot_reason": "every slot",
     "tries": 0,
@@ -5530,15 +5578,22 @@
     "approved_at": "2026-12-30T03:06:59.670315+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-30T03:07:32.068916+00:00",
-    "updated_at": "2026-12-30T06:22:01.908213+00:00",
+    "updated_at": "2026-12-30T06:24:36.747972+00:00",
     "history": [
       {
         "at": "2026-12-30T06:22:01.908222+00:00",
         "status": "posting",
         "url": "",
         "error": ""
+      },
+      {
+        "at": "2026-12-30T06:24:36.747980+00:00",
+        "status": "scheduled",
+        "url": "",
+        "error": ""
       }
-    ]
+    ],
+    "post_id": "3d6c401d-d1cf-4203-af0c-e8b8f8c1b32f"
   },
   {
     "key": "doc2-20261229-mystery-unso-a46eef17-part-02|instagram",
@@ -5546,7 +5601,7 @@
     "platform": "instagram",
     "mode": "clip",
     "route": "vidiq",
-    "status": "posting",
+    "status": "scheduled",
     "publish_at": "2026-12-30T18:00:00+05:00",
     "slot_reason": "every slot",
     "tries": 0,
@@ -5561,15 +5616,22 @@
     "approved_at": "2026-12-30T03:06:59.670315+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-30T03:07:32.069099+00:00",
-    "updated_at": "2026-12-30T06:22:01.914745+00:00",
+    "updated_at": "2026-12-30T06:24:36.754509+00:00",
     "history": [
       {
         "at": "2026-12-30T06:22:01.914754+00:00",
         "status": "posting",
         "url": "",
         "error": ""
+      },
+      {
+        "at": "2026-12-30T06:24:36.754518+00:00",
+        "status": "scheduled",
+        "url": "",
+        "error": ""
       }
-    ]
+    ],
+    "post_id": "b7c545e9-25f5-4c87-ae18-1e452debe172"
   },
   {
     "key": "doc2-20261229-mystery-unso-a46eef17-part-03|tiktok",
@@ -5577,7 +5639,7 @@
     "platform": "tiktok",
     "mode": "clip",
     "route": "vidiq",
-    "status": "posting",
+    "status": "scheduled",
     "publish_at": "2026-12-30T20:45:00+05:00",
     "slot_reason": "every slot",
     "tries": 0,
@@ -5592,15 +5654,22 @@
     "approved_at": "2026-12-30T03:06:59.697883+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-30T03:07:32.069257+00:00",
-    "updated_at": "2026-12-30T06:22:01.921337+00:00",
+    "updated_at": "2026-12-30T06:24:36.761110+00:00",
     "history": [
       {
         "at": "2026-12-30T06:22:01.921346+00:00",
         "status": "posting",
         "url": "",
         "error": ""
+      },
+      {
+        "at": "2026-12-30T06:24:36.761119+00:00",
+        "status": "scheduled",
+        "url": "",
+        "error": ""
       }
-    ]
+    ],
+    "post_id": "1db45a94-f025-4ece-8d87-9b0401bac860"
   },
   {
     "key": "doc2-20261229-mystery-unso-a46eef17-part-03|instagram",
@@ -5608,7 +5677,7 @@
     "platform": "instagram",
     "mode": "clip",
     "route": "vidiq",
-    "status": "posting",
+    "status": "scheduled",
     "publish_at": "2026-12-30T20:00:00+05:00",
     "slot_reason": "every slot",
     "tries": 0,
@@ -5623,15 +5692,22 @@
     "approved_at": "2026-12-30T03:06:59.697883+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-30T03:07:32.069418+00:00",
-    "updated_at": "2026-12-30T06:22:01.927727+00:00",
+    "updated_at": "2026-12-30T06:24:36.767698+00:00",
     "history": [
       {
         "at": "2026-12-30T06:22:01.927736+00:00",
         "status": "posting",
         "url": "",
         "error": ""
+      },
+      {
+        "at": "2026-12-30T06:24:36.767707+00:00",
+        "status": "scheduled",
+        "url": "",
+        "error": ""
       }
-    ]
+    ],
+    "post_id": "9fa95f1b-a306-4f42-a255-053d0a54842d"
   },
   {
     "key": "doc2-20261229-mystery-unso-a46eef17-part-04|tiktok",
@@ -5639,7 +5715,7 @@
     "platform": "tiktok",
     "mode": "clip",
     "route": "vidiq",
-    "status": "posting",
+    "status": "scheduled",
     "publish_at": "2026-12-30T22:15:00+05:00",
     "slot_reason": "every slot",
     "tries": 0,
@@ -5654,15 +5730,22 @@
     "approved_at": "2026-12-30T03:06:59.725270+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-30T03:07:32.069547+00:00",
-    "updated_at": "2026-12-30T06:22:01.935284+00:00",
+    "updated_at": "2026-12-30T06:24:36.774434+00:00",
     "history": [
       {
         "at": "2026-12-30T06:22:01.935294+00:00",
         "status": "posting",
         "url": "",
         "error": ""
+      },
+      {
+        "at": "2026-12-30T06:24:36.774444+00:00",
+        "status": "scheduled",
+        "url": "",
+        "error": ""
       }
-    ]
+    ],
+    "post_id": "24ec5499-d71c-4ceb-88a0-0b5918d5adbb"
   },
   {
     "key": "doc2-20261229-mystery-unso-a46eef17-part-04|instagram",
@@ -5670,7 +5753,7 @@
     "platform": "instagram",
     "mode": "clip",
     "route": "vidiq",
-    "status": "posting",
+    "status": "scheduled",
     "publish_at": "2026-12-30T22:00:00+05:00",
     "slot_reason": "every slot",
     "tries": 0,
@@ -5685,15 +5768,22 @@
     "approved_at": "2026-12-30T03:06:59.725270+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-30T03:07:32.069667+00:00",
-    "updated_at": "2026-12-30T06:22:01.942030+00:00",
+    "updated_at": "2026-12-30T06:24:36.781013+00:00",
     "history": [
       {
         "at": "2026-12-30T06:22:01.942039+00:00",
         "status": "posting",
         "url": "",
         "error": ""
+      },
+      {
+        "at": "2026-12-30T06:24:36.781022+00:00",
+        "status": "scheduled",
+        "url": "",
+        "error": ""
       }
-    ]
+    ],
+    "post_id": "9bdd92b6-3303-4d87-80b0-28e6ba5a0447"
   },
   {
     "key": "doc2-20261229-mystery-unso-a46eef17-part-05|tiktok",
@@ -5701,7 +5791,7 @@
     "platform": "tiktok",
     "mode": "clip",
     "route": "vidiq",
-    "status": "posting",
+    "status": "scheduled",
     "publish_at": "2026-12-30T23:30:00+05:00",
     "slot_reason": "every slot",
     "tries": 0,
@@ -5716,15 +5806,22 @@
     "approved_at": "2026-12-30T03:06:59.752617+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-30T03:07:32.069767+00:00",
-    "updated_at": "2026-12-30T06:22:01.948473+00:00",
+    "updated_at": "2026-12-30T06:24:36.787583+00:00",
     "history": [
       {
         "at": "2026-12-30T06:22:01.948482+00:00",
         "status": "posting",
         "url": "",
         "error": ""
+      },
+      {
+        "at": "2026-12-30T06:24:36.787594+00:00",
+        "status": "scheduled",
+        "url": "",
+        "error": ""
       }
-    ]
+    ],
+    "post_id": "cb19fb31-a38c-40cb-bd73-a6f2df498ae1"
   },
   {
     "key": "doc2-20261229-mystery-unso-a46eef17-part-05|instagram",
@@ -5732,7 +5829,7 @@
     "platform": "instagram",
     "mode": "clip",
     "route": "vidiq",
-    "status": "posting",
+    "status": "scheduled",
     "publish_at": "2026-12-30T23:45:00+05:00",
     "slot_reason": "every slot",
     "tries": 0,
@@ -5747,15 +5844,22 @@
     "approved_at": "2026-12-30T03:06:59.752617+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-30T03:07:32.069860+00:00",
-    "updated_at": "2026-12-30T06:22:01.955223+00:00",
+    "updated_at": "2026-12-30T06:24:36.794307+00:00",
     "history": [
       {
         "at": "2026-12-30T06:22:01.955232+00:00",
         "status": "posting",
         "url": "",
         "error": ""
+      },
+      {
+        "at": "2026-12-30T06:24:36.794321+00:00",
+        "status": "scheduled",
+        "url": "",
+        "error": ""
       }
-    ]
+    ],
+    "post_id": "85efbeac-39b3-4855-8c85-37821c9f691a"
   },
   {
     "key": "doc2-20261229-mystery-unso-a46eef17-part-06|tiktok",
@@ -5763,7 +5867,7 @@
     "platform": "tiktok",
     "mode": "clip",
     "route": "vidiq",
-    "status": "posting",
+    "status": "scheduled",
     "publish_at": "2026-12-31T14:00:00+05:00",
     "slot_reason": "every slot",
     "tries": 0,
@@ -5778,15 +5882,22 @@
     "approved_at": "2026-12-30T03:06:59.781052+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-30T03:07:32.070207+00:00",
-    "updated_at": "2026-12-30T06:22:01.961889+00:00",
+    "updated_at": "2026-12-30T06:24:36.801145+00:00",
     "history": [
       {
         "at": "2026-12-30T06:22:01.961898+00:00",
         "status": "posting",
         "url": "",
         "error": ""
+      },
+      {
+        "at": "2026-12-30T06:24:36.801157+00:00",
+        "status": "scheduled",
+        "url": "",
+        "error": ""
       }
-    ]
+    ],
+    "post_id": "7c1bca1f-9594-411f-803d-65c79df0c771"
   },
   {
     "key": "doc2-20261229-mystery-unso-a46eef17-part-06|instagram",
@@ -5794,7 +5905,7 @@
     "platform": "instagram",
     "mode": "clip",
     "route": "vidiq",
-    "status": "posting",
+    "status": "scheduled",
     "publish_at": "2026-12-31T09:00:00+05:00",
     "slot_reason": "every slot",
     "tries": 0,
@@ -5809,14 +5920,21 @@
     "approved_at": "2026-12-30T03:06:59.781052+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-30T03:07:32.070537+00:00",
-    "updated_at": "2026-12-30T06:22:01.968740+00:00",
+    "updated_at": "2026-12-30T06:24:36.808046+00:00",
     "history": [
       {
         "at": "2026-12-30T06:22:01.968749+00:00",
         "status": "posting",
         "url": "",
         "error": ""
+      },
+      {
+        "at": "2026-12-30T06:24:36.808059+00:00",
+        "status": "scheduled",
+        "url": "",
+        "error": ""
       }
-    ]
+    ],
+    "post_id": "636254c7-16c5-4206-b31e-eecfd1f85be0"
   }
 ]
