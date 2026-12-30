@@ -9,6 +9,16 @@
    "id": "history",
    "title": "History: 5 Things You May Not Know About the Terra Cotta Army",
    "url": "https://www.history.com/articles/5-things-you-may-not-know-about-the-terra-cotta-army"
+  },
+  {
+   "id": "yang",
+   "title": "Wikipedia: Yang Zhifa",
+   "url": "https://en.wikipedia.org/wiki/Yang_Zhifa"
+  },
+  {
+   "id": "zhao",
+   "title": "Wikipedia: Zhao Kangmin",
+   "url": "https://en.wikipedia.org/wiki/Zhao_Kangmin"
   }
  ],
  "facts": [
@@ -71,6 +81,34 @@
     "wiki"
    ],
    "status": "established"
+  },
+  {
+   "claim": "Yang Zhifa, a farmer, decided to dig a well in the middle of a drought; he brought up a terracotta head and a bronze arrowhead",
+   "sources": [
+    "yang"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "Zhao Kangmin of the Lintong Museum collected pieces as small as a fingernail and rebuilt the first warriors",
+   "sources": [
+    "zhao"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "Zhao did not report the find because he feared the statues would be smashed; a reporter published it although he asked him not to",
+   "sources": [
+    "zhao"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "Yang lost his land there and later signed books in the museum's shop",
+   "sources": [
+    "yang"
+   ],
+   "status": "established"
   }
  ],
  "chapters": [
@@ -78,33 +116,28 @@
    "key": "hook",
    "sources": [
     "wiki",
-    "history"
+    "yang"
    ],
    "lines": [
     {
-     "ur": "کسان پانی ڈھونڈ رہے تھے۔ زمین سے ایک آدمی نکل آیا!",
-     "en": "The farmers were looking for water. Out of the ground came a man!",
-     "hi": "किसान पानी ढूँढ रहे थे। ज़मीन से एक आदमी निकल आया!"
+     "ur": "کسان پانی ڈھونڈ رہا تھا، اور کنویں سے ایک آدمی کا سر نکل آیا!",
+     "en": "A farmer was looking for water, and out of the well came a man's head!",
+     "hi": "किसान पानी ढूँढ रहा था, और कुएँ से एक आदमी का सर निकल आया!"
     },
     {
-     "ur": "وہ مٹی کا بنا ہوا تھا، اور اکیلا نہیں تھا۔",
-     "en": "He was made of baked earth, and he was not alone.",
-     "hi": "वो मिट्टी का बना हुआ था, और अकेला नहीं था।"
+     "ur": "وہ سر مٹی کا تھا۔ آنکھیں، ناک، ہونٹ، سب بنے ہوئے۔",
+     "en": "The head was made of clay, with its eyes, nose and lips all there.",
+     "hi": "वो सर मिट्टी का था। आँखें, नाक, होंठ, सब बने हुए।"
     },
     {
-     "ur": "اس کھیت کے نیچے آٹھ ہزار فوجی کھڑے تھے، دو ہزار سال سے۔",
-     "en": "Under that field stood eight thousand soldiers, for two thousand years.",
-     "hi": "उस खेत के नीचे आठ हज़ार फ़ौजी खड़े थे, दो हज़ार साल से।"
+     "ur": "کسان کا نام تھا Yang Zhifa۔ اسے نہیں پتا تھا کہ اس کے کھیت کے نیچے کون کھڑا ہے۔",
+     "en": "The farmer was Yang Zhifa. He did not know who was standing under his field.",
+     "hi": "किसान का नाम था यांग ज़ीफ़ा। उसे नहीं पता था कि उसके खेत के नीचे कौन खड़ा है।"
     },
     {
-     "ur": "وہ کس کا انتظار کر رہے تھے؟",
-     "en": "Who were they waiting for?",
-     "hi": "वो किसका इंतज़ार कर रहे थे?"
-    },
-    {
-     "ur": "اور جس کی وہ حفاظت کر رہے ہیں، اس کی قبر آج تک کسی نے نہیں کھولی۔",
-     "en": "And the tomb they are guarding has not been opened to this day.",
-     "hi": "और जिसकी वो हिफ़ाज़त कर रहे हैं, उसकी क़ब्र आज तक किसी ने नहीं खोली।"
+     "ur": "آٹھ ہزار سپاہی۔ دو ہزار سال سے، اندھیرے میں، ایک order کے انتظار میں۔",
+     "en": "Eight thousand soldiers. For two thousand years, in the dark, as if waiting for an order.",
+     "hi": "आठ हज़ार सिपाही। दो हज़ार साल से, अँधेरे में, एक ऑर्डर के इंतज़ार में।"
     }
    ],
    "shots": [
@@ -133,38 +166,33 @@
    "key": "farm",
    "sources": [
     "wiki",
-    "history"
+    "yang"
    ],
    "lines": [
     {
-     "ur": "انتیس مارچ انیس سو چوہتر، China کا شہر Xi'an۔",
-     "en": "29 March 1974, near the city of Xi'an in China.",
-     "hi": "उनतीस मार्च उन्नीस सौ चौहत्तर, चीन का शहर शीआन।"
+     "ur": "بارش نہیں ہو رہی تھی، اور فصل سوکھ رہی تھی۔",
+     "en": "No rain was falling, and the crops were drying up.",
+     "hi": "बारिश नहीं हो रही थी, और फ़सल सूख रही थी।"
     },
     {
-     "ur": "کچھ کسان کنواں کھود رہے تھے۔",
-     "en": "Some farmers were digging a well.",
-     "hi": "कुछ किसान कुआँ खोद रहे थे।"
+     "ur": "March انیس سو چوہتر۔ China کے شہر Xi'an کے پاس Yang اور اس کے بھائیوں نے کنواں کھودنا شروع کیا۔",
+     "en": "March 1974. Near the city of Xi'an in China, Yang and his brothers began to dig a well.",
+     "hi": "मार्च उन्नीस सौ चौहत्तर। चीन के शहर शीआन के पास यांग और उसके भाइयों ने कुआँ खोदना शुरू किया।"
     },
     {
-     "ur": "نیچے پانی کی جگہ مٹی کے ٹکڑے ملے۔",
-     "en": "Instead of water they found pieces of baked clay.",
-     "hi": "नीचे पानी की जगह मिट्टी के टुकड़े मिले।"
+     "ur": "ایک دن، دو دن، پانچ دن۔ وہ پندرہ میٹر نیچے پہنچ گئے، اور پانی کا پتا نہیں۔",
+     "en": "One day, two days, five days. They were fifteen metres down, and there was no sign of water.",
+     "hi": "एक दिन, दो दिन, पाँच दिन। वो पंद्रह मीटर नीचे पहुँच गए, और पानी का पता नहीं।"
     },
     {
-     "ur": "کیا یہ کوئی پرانا مٹکا تھا؟",
-     "en": "Was it an old pot?",
-     "hi": "क्या ये कोई पुराना मटका था?"
+     "ur": "پھر Yang نے مٹی کی ٹوکری اوپر لائی، اور اس میں وہ سر پڑا تھا۔ ساتھ ایک پرانا تیر بھی۔",
+     "en": "Then Yang brought up a load of earth, and in it lay that head. With it was the point of an old arrow.",
+     "hi": "फिर यांग ने मिट्टी की टोकरी ऊपर लाई, और उसमें वो सर पड़ा था। साथ एक पुराना तीर भी।"
     },
     {
-     "ur": "نہیں۔ وہ ایک پورے انسان جتنا بڑا فوجی تھا۔",
-     "en": "No. It was a soldier as big as a real man.",
-     "hi": "नहीं। वो एक पूरे इंसान जितना बड़ा फ़ौजी था।"
-    },
-    {
-     "ur": "جب experts آئے اور کھودنا شروع کیا، تو ایک کے پیچھے دوسرا نکلتا گیا۔",
-     "en": "When experts came and began to dig, one appeared behind another.",
-     "hi": "जब एक्सपर्ट्स आए और खोदना शुरू किया, तो एक के पीछे दूसरा निकलता गया।"
+     "ur": "Yang نے افسروں کو بتا دیا۔ اور کنواں وہیں رک گیا۔",
+     "en": "Yang told the officials. And there the well stopped.",
+     "hi": "यांग ने अफ़सरों को बता दिया। और कुआँ वहीं रुक गया।"
     }
    ],
    "shots": [
@@ -209,53 +237,44 @@
      "params": {}
     }
    ],
-   "title_en": "The Day of the Well"
+   "title_en": "Fifteen Metres Down"
   },
   {
    "key": "army",
    "sources": [
+    "zhao",
     "wiki"
    ],
    "lines": [
     {
-     "ur": "چار بڑے گڑھے ملے، اور ان میں سے ایک خالی تھا۔",
-     "en": "Four big pits were found, and one of them was empty.",
-     "hi": "चार बड़े गड्ढे मिले, और उनमें से एक ख़ाली था।"
+     "ur": "ایک museum والے نے وہ ٹکڑے دیکھے، اور ڈر گیا۔ نام تھا Zhao Kangmin۔",
+     "en": "A museum man saw the pieces, and was afraid. His name was Zhao Kangmin.",
+     "hi": "एक म्यूज़ियम वाले ने वो टुकड़े देखे, और डर गया। नाम था ज़ाओ कांगमिन।"
     },
     {
-     "ur": "پہلا گڑھا ہی دو سو تیس میٹر لمبا ہے۔",
-     "en": "The first pit alone is two hundred and thirty metres long.",
-     "hi": "पहला गड्ढा ही दो सौ तीस मीटर लंबा है।"
+     "ur": "وہ ناخن جتنے چھوٹے ٹکڑے بھی museum لے گیا، اور انہیں جوڑنے بیٹھ گیا۔",
+     "en": "He carried off even pieces as small as a fingernail to his museum, and sat down to join them.",
+     "hi": "वो नाख़ुन जितने छोटे टुकड़े भी म्यूज़ियम ले गया, और उन्हें जोड़ने बैठ गया।"
     },
     {
-     "ur": "فوجی lines میں کھڑے ہیں، جیسے ابھی حکم ملے گا۔",
-     "en": "The soldiers stand in lines, as if an order will come any moment.",
-     "hi": "फ़ौजी लाइनों में खड़े हैं, जैसे अभी हुक्म मिलेगा।"
+     "ur": "آہستہ آہستہ اس کے سامنے ایک پورا سپاہی کھڑا ہو گیا، اصلی آدمی جتنا بڑا۔",
+     "en": "Slowly a whole soldier stood up before him, as big as a real man.",
+     "hi": "आहिस्ता आहिस्ता उसके सामने एक पूरा सिपाही खड़ा हो गया, असली आदमी जितना बड़ा।"
     },
     {
-     "ur": "ساتھ میں گھوڑے بھی ہیں، اور ایک سو تیس رتھ۔",
-     "en": "There are horses with them, and a hundred and thirty chariots.",
-     "hi": "साथ में घोड़े भी हैं, और एक सौ तीस रथ।"
+     "ur": "لیکن Zhao نے یہ بات چھپا لی۔ ان دنوں پرانی چیزیں توڑی جا رہی تھیں۔",
+     "en": "But Zhao kept it secret. In those days old things were being smashed.",
+     "hi": "लेकिन ज़ाओ ने ये बात छुपा ली। उन दिनों पुरानी चीज़ें तोड़ी जा रही थीं।"
     },
     {
-     "ur": "اوپر لکڑی کی چھت تھی، جو بہت پہلے جل کر گر گئی۔",
-     "en": "Above them was a wooden roof, which burned and fell in long ago.",
-     "hi": "ऊपर लकड़ी की छत थी, जो बहुत पहले जल कर गिर गई।"
+     "ur": "پھر ایک reporter نے وہ سپاہی دیکھ لیا۔ Zhao نے کہا، مت لکھنا۔",
+     "en": "Then a reporter saw the soldier. Zhao said, do not write about it.",
+     "hi": "फिर एक रिपोर्टर ने वो सिपाही देख लिया। ज़ाओ ने कहा, मत लिखना।"
     },
     {
-     "ur": "اب ان کے چہرے دیکھیں۔ کیا عجیب ہے؟",
-     "en": "Now look at their faces. What is strange?",
-     "hi": "अब उनके चेहरे देखें। क्या अजीब है?"
-    },
-    {
-     "ur": "کہتے ہیں کہ کوئی دو چہرے ایک جیسے نہیں۔",
-     "en": "It is said that no two faces are the same.",
-     "hi": "कहते हैं कि कोई दो चेहरे एक जैसे नहीं।"
-    },
-    {
-     "ur": "اور جو officer ہے وہ عام طور پر دوسروں سے لمبا ہے۔",
-     "en": "And an officer is usually taller than the others.",
-     "hi": "और जो ऑफ़िसर है वो आम तौर पर दूसरों से लंबा है।"
+     "ur": "اس نے لکھ دیا۔ اور جس بات کا ڈر تھا، اس کا الٹ ہوا۔ بڑی کھدائی شروع ہو گئی۔",
+     "en": "He wrote it. And the opposite of what Zhao feared took place. A great dig began.",
+     "hi": "उसने लिख दिया। और जिस बात का डर था, उसका उल्टा हुआ। बड़ी खुदाई शुरू हो गई।"
     }
    ],
    "shots": [
@@ -291,44 +310,43 @@
      "params": {}
     }
    ],
-   "title_en": "Every Face Is Different"
+   "title_en": "The Man Who Kept Quiet"
   },
   {
    "key": "paint",
    "sources": [
-    "wiki",
-    "history"
+    "wiki"
    ],
    "lines": [
     {
-     "ur": "آج یہ سب بھورے نظر آتے ہیں۔ لیکن پہلے ایسے نہیں تھے۔",
-     "en": "Today they all look brown. But they were not always like this.",
-     "hi": "आज ये सब भूरे नज़र आते हैं। लेकिन पहले ऐसे नहीं थे।"
+     "ur": "زمین کھلی، تو سپاہی رنگین تھے۔ لال، ہرے، نیلے، اور چہرے گلابی!",
+     "en": "The earth was opened, and the soldiers had colours. Red, green, blue, and pink faces!",
+     "hi": "ज़मीन खुली, तो सिपाही रंगीन थे। लाल, हरे, नीले, और चेहरे गुलाबी!"
     },
     {
-     "ur": "ان پر رنگ تھا۔ لال، ہرا، نیلا، اور چہرے گلابی۔",
-     "en": "They were painted. Red, green, blue, and the faces were pink.",
-     "hi": "उन पर रंग था। लाल, हरा, नीला, और चेहरे गुलाबी।"
+     "ur": "لیکن باہر کی سوکھی ہوا لگتے ہی رنگ اترنے لگا۔",
+     "en": "But as soon as the dry air outside touched them, the paint began to come off.",
+     "hi": "लेकिन बाहर की सूखी हवा लगते ही रंग उतरने लगा।"
     },
     {
-     "ur": "تو رنگ کہاں گیا؟",
-     "en": "So where did the colour go?",
-     "hi": "तो रंग कहाँ गया?"
+     "ur": "صرف چار منٹ میں! جو دو ہزار سال بچا رہا، وہ آنکھوں کے سامنے گر رہا تھا۔",
+     "en": "In only four minutes! What had lasted two thousand years was falling before their eyes.",
+     "hi": "सिर्फ़ चार मिनट में! जो दो हज़ार साल बचा रहा, वो आँखों के सामने गिर रहा था।"
     },
     {
-     "ur": "زمین سے نکلتے ہی وہ سوکھ کر گرنے لگا، صرف چار منٹ میں!",
-     "en": "Once out of the ground it dried and began to fall off, within about four minutes!",
-     "hi": "ज़मीन से निकलते ही वो सूख कर गिरने लगा, सिर्फ़ चार मिनट में!"
+     "ur": "اسی لیے آج وہ سب بھورے لگتے ہیں۔",
+     "en": "That is why they all look brown today.",
+     "hi": "इसी लिए आज वो सब भूरे लगते हैं।"
     },
     {
-     "ur": "دو ہزار سال بچا رہا، اور چار منٹ میں ختم۔",
-     "en": "It lasted two thousand years, and was gone in four minutes.",
-     "hi": "दो हज़ार साल बचा रहा, और चार मिनट में ख़त्म।"
+     "ur": "ان کے ہاتھوں میں اصلی ہتھیار تھے۔ چالیس ہزار ٹکڑے مل چکے ہیں۔",
+     "en": "In their hands were real weapons. Forty thousand pieces have been found.",
+     "hi": "उनके हाथों में असली हथियार थे। चालीस हज़ार टुकड़े मिल चुके हैं।"
     },
     {
-     "ur": "ان کے ساتھ اصلی ہتھیار بھی تھے۔ چالیس ہزار ٹکڑے مل چکے ہیں۔",
-     "en": "They had real weapons too. Forty thousand pieces have been found.",
-     "hi": "उनके साथ असली हथियार भी थे। चालीस हज़ार टुकड़े मिल चुके हैं।"
+     "ur": "مٹی کے سپاہی، اور ہتھیار اصلی۔ آخر یہ کس کی حفاظت کر رہے تھے؟",
+     "en": "Soldiers of clay, but weapons that were real. Whom were they guarding?",
+     "hi": "मिट्टी के सिपाही, और हथियार असली। आख़िर ये किसकी हिफ़ाज़त कर रहे थे?"
     }
    ],
    "shots": [
@@ -361,39 +379,29 @@
    ],
    "lines": [
     {
-     "ur": "یہ سب ایک آدمی کے لیے بنا تھا، Qin Shi Huang۔",
-     "en": "All this was made for one man, Qin Shi Huang.",
-     "hi": "ये सब एक आदमी के लिए बना था, चिन शी हुआंग।"
+     "ur": "ایک لڑکے کی، جو تیرہ سال کی عمر میں بادشاہ بنا۔",
+     "en": "A boy who became king at the age of thirteen.",
+     "hi": "एक लड़के की, जो तेरह साल की उम्र में बादशाह बना।"
     },
     {
-     "ur": "وہ China کا پہلا emperor تھا۔",
-     "en": "He was the first emperor of China.",
-     "hi": "वो चीन का पहला एम्परर था।"
+     "ur": "نام تھا Qin Shi Huang۔ اسی سال اس کی قبر پر کام شروع ہو گیا۔",
+     "en": "His name was Qin Shi Huang. In that same year work began on his grave.",
+     "hi": "नाम था चिन शी हुआंग। उसी साल उसकी क़ब्र पर काम शुरू हो गया।"
     },
     {
-     "ur": "اس کی قبر کا کام کب شروع ہوا؟",
-     "en": "When did the work on his tomb begin?",
-     "hi": "उसकी क़ब्र का काम कब शुरू हुआ?"
+     "ur": "لڑکا بڑا ہوا، جنگیں جیتیں، اور China کا پہلا emperor بن گیا۔ قبر بنتی رہی۔",
+     "en": "The boy grew up, won his wars, and became the first emperor of China. The grave was still being built.",
+     "hi": "लड़का बड़ा हुआ, जंगें जीतीं, और चीन का पहला एम्परर बन गया। क़ब्र बनती रही।"
     },
     {
-     "ur": "جب وہ صرف تیرہ سال کا تھا!",
-     "en": "When he was only thirteen!",
-     "hi": "जब वो सिर्फ़ तेरह साल का था!"
+     "ur": "ایک پرانے writer نے لکھا کہ یہاں سات لاکھ لوگ لگے تھے۔",
+     "en": "An ancient writer said that seven hundred thousand people were put to work here.",
+     "hi": "एक पुराने राइटर ने लिखा कि यहाँ सात लाख लोग लगे थे।"
     },
     {
-     "ur": "کام کئی سال چلتا رہا، اور وہ بڑا ہوتا گیا۔",
-     "en": "The work went on for many years, while he grew up.",
-     "hi": "काम कई साल चलता रहा, और वो बड़ा होता गया।"
-    },
-    {
-     "ur": "ایک پرانے writer نے لکھا کہ سات لاکھ لوگوں نے یہاں کام کیا۔",
-     "en": "An ancient writer said that seven hundred thousand people worked here.",
-     "hi": "एक पुराने राइटर ने लिखा कि सात लाख लोगों ने यहाँ काम किया।"
-    },
-    {
-     "ur": "emperor کی فوج کو مرنے کے بعد بھی اس کے ساتھ رہنا تھا۔",
-     "en": "Even after death, the emperor's army was to stay with him.",
-     "hi": "एम्परर की फ़ौज को मरने के बाद भी उसके साथ रहना था।"
+     "ur": "اس نے اپنے لیے پوری فوج بنوائی، گھوڑوں کے ساتھ، تاکہ مرنے کے بعد بھی وہ اکیلا نہ ہو۔",
+     "en": "He had a whole army made for himself, with horses, so that even in death he would have his guards.",
+     "hi": "उसने अपने लिए पूरी फ़ौज बनवाई, घोड़ों के साथ, ताकि मरने के बाद भी वो अकेला न हो।"
     }
    ],
    "shots": [
@@ -435,7 +443,7 @@
      "params": {}
     }
    ],
-   "title_en": "A Boy Who Feared Death"
+   "title_en": "A Boy Builds His Grave"
   },
   {
    "key": "mercury",
@@ -445,39 +453,29 @@
    ],
    "lines": [
     {
-     "ur": "اب اصلی راز۔ فوج مل گئی، لیکن emperor کہاں ہے؟",
-     "en": "Now the real secret. The army was found, but where is the emperor?",
-     "hi": "अब असली राज़। फ़ौज मिल गई, लेकिन एम्परर कहाँ है?"
+     "ur": "فوج مل گئی، لیکن emperor اب بھی اندر ہے۔ پاس ہی، ایک پہاڑی کے نیچے۔",
+     "en": "The army was found, but the emperor is still inside. Close by, under a hill.",
+     "hi": "फ़ौज मिल गई, लेकिन एम्परर अब भी अंदर है। पास ही, एक पहाड़ी के नीचे।"
     },
     {
-     "ur": "وہ پاس ہی ایک پہاڑی کے نیچے ہے۔",
-     "en": "He lies close by, under a hill.",
-     "hi": "वो पास ही एक पहाड़ी के नीचे है।"
-    },
-    {
-     "ur": "پرانی کتاب کہتی ہے کہ اندر mercury کے دریا بہتے ہیں۔",
-     "en": "An old book says that rivers of mercury flow inside.",
-     "hi": "पुरानी किताब कहती है कि अंदर मरकरी के दरिया बहते हैं।"
+     "ur": "پرانی book کہتی ہے کہ اس کے گرد mercury کے river بہتے ہیں۔",
+     "en": "An old book says that rivers of mercury flow around him.",
+     "hi": "पुरानी बुक कहती है कि उसके गिर्द मरकरी के रिवर बहते हैं।"
     },
     {
      "ur": "اور چھت پر ستارے بنے ہیں، جیسے رات کا آسمان۔",
-     "en": "And the roof shows the stars, like the sky at night.",
+     "en": "And on the ceiling there are stars, like the sky at night.",
      "hi": "और छत पर सितारे बने हैं, जैसे रात का आसमान।"
     },
     {
-     "ur": "یہ کہانی ہے یا سچ؟",
-     "en": "Is that a story, or is it true?",
-     "hi": "ये कहानी है या सच?"
+     "ur": "سب اسے کہانی سمجھتے رہے۔ پھر scientists نے اوپر کی مٹی test کی۔",
+     "en": "It sounded like a tale. Then scientists tested the soil above.",
+     "hi": "सब इसे कहानी समझते रहे। फिर साइंटिस्ट्स ने ऊपर की मिट्टी टेस्ट की।"
     },
     {
-     "ur": "scientists نے اوپر کی مٹی test کی، اور اس میں واقعی بہت زیادہ mercury نکلی۔",
-     "en": "Scientists tested the soil above, and there really was a lot of mercury in it.",
-     "hi": "साइंटिस्ट्स ने ऊपर की मिट्टी टेस्ट की, और उसमें वाक़ई बहुत ज़्यादा मरकरी निकली।"
-    },
-    {
-     "ur": "یعنی دو ہزار سال پرانی کتاب شاید سچ کہہ رہی تھی۔",
-     "en": "So the two-thousand-year-old book was perhaps telling the truth.",
-     "hi": "यानी दो हज़ार साल पुरानी किताब शायद सच कह रही थी।"
+     "ur": "اس میں سچ مچ بہت زیادہ mercury نکلی!",
+     "en": "There really was a great deal of mercury in it!",
+     "hi": "उसमें सचमुच बहुत ज़्यादा मरकरी निकली!"
     }
    ],
    "shots": [
@@ -506,48 +504,38 @@
    "key": "closed",
    "sources": [
     "wiki",
-    "history"
+    "yang"
    ],
    "lines": [
     {
-     "ur": "تو قبر کھولتے کیوں نہیں؟",
-     "en": "So why not open the tomb?",
-     "hi": "तो क़ब्र खोलते क्यों नहीं?"
+     "ur": "اس قبر کا دروازہ آج تک کسی نے نہیں کھولا۔",
+     "en": "To this day nobody has opened the door of that tomb.",
+     "hi": "इस क़ब्र का दरवाज़ा आज तक किसी ने नहीं खोला।"
     },
     {
-     "ur": "رنگ یاد ہے؟ چار منٹ، اور سب ختم۔",
-     "en": "Remember the paint? Four minutes, and it was gone.",
-     "hi": "रंग याद है? चार मिनट, और सब ख़त्म।"
+     "ur": "وجہ وہی چار منٹ ہیں۔ ہوا لگی، تو اندر کی چیزیں بھی خراب ہو سکتی ہیں۔",
+     "en": "One reason is those four minutes. If air gets in, the things inside could be ruined too.",
+     "hi": "वजह वही चार मिनट हैं। हवा लगी, तो अंदर की चीज़ें भी ख़राब हो सकती हैं।"
     },
     {
-     "ur": "اندر جو کچھ ہے، ہوا لگتے ہی وہ بھی خراب ہو سکتا ہے۔",
-     "en": "Whatever is inside could also be damaged as soon as air reaches it.",
-     "hi": "अंदर जो कुछ है, हवा लगते ही वो भी ख़राब हो सकता है।"
+     "ur": "اور Yang، وہ کسان؟ اس کی زمین museum کے لیے لے لی گئی۔",
+     "en": "And Yang, the farmer? His land was taken for the site.",
+     "hi": "और यांग, वो किसान? उसकी ज़मीन म्यूज़ियम के लिए ले ली गई।"
     },
     {
-     "ur": "اس لیے قبر آج بھی بند ہے۔",
-     "en": "That is one reason why the tomb is still closed.",
-     "hi": "इसलिए क़ब्र आज भी बंद है।"
+     "ur": "پھر اسی museum کی دکان میں وہ books پر sign کرنے بیٹھا، ہفتے میں چھ دن۔",
+     "en": "Then he sat in that museum's shop signing books, six days a week.",
+     "hi": "फिर उसी म्यूज़ियम की दुकान में वो बुक्स पर साइन करने बैठा, हफ़्ते में छह दिन।"
     },
     {
-     "ur": "لوگ صرف یہ فوج دیکھ سکتے ہیں، emperor کو کوئی نہیں دیکھ سکتا۔",
-     "en": "People can see the army, but nobody can see the emperor.",
-     "hi": "लोग सिर्फ़ ये फ़ौज देख सकते हैं, एम्परर को कोई नहीं देख सकता।"
+     "ur": "لوگ دور دور سے وہ فوج دیکھنے آتے رہے، جو اسے پانی ڈھونڈتے ہوئے ملی تھی۔",
+     "en": "People kept coming from far away to see the army he had found while looking for water.",
+     "hi": "लोग दूर दूर से वो फ़ौज देखने आते रहे, जो उसे पानी ढूँढते हुए मिली थी।"
     },
     {
-     "ur": "آٹھ ہزار فوجی آج بھی اپنی جگہ پر ہیں۔",
-     "en": "The eight thousand soldiers are still at their posts.",
-     "hi": "आठ हज़ार फ़ौजी आज भी अपनी जगह पर हैं।"
-    },
-    {
-     "ur": "اور وہ کسان؟ وہ تو صرف پانی ڈھونڈ رہے تھے۔",
-     "en": "And the farmers? They were only looking for water.",
-     "hi": "और वो किसान? वो तो सिर्फ़ पानी ढूँढ रहे थे।"
-    },
-    {
-     "ur": "اگر فیصلہ آپ کا ہوتا، تو کیا آپ وہ قبر کھولتے؟",
+     "ur": "فیصلہ آپ کا ہوتا، تو آپ وہ قبر کھولتے؟",
      "en": "If it were your decision, would you open that tomb?",
-     "hi": "अगर फ़ैसला आपका होता, तो क्या आप वो क़ब्र खोलते?"
+     "hi": "फ़ैसला आपका होता, तो आप वो क़ब्र खोलते?"
     }
    ],
    "shots": [
@@ -570,7 +558,7 @@
      "params": {}
     }
    ],
-   "title_en": "The Door Nobody Opens"
+   "title_en": "The Farmer and the Emperor"
   }
  ],
  "shorts": [
@@ -578,43 +566,39 @@
    "slug": "four-minutes",
    "title_en": "The Colour Died in Four Minutes",
    "sources": [
-    "wiki"
+    "wiki",
+    "yang"
    ],
    "lines": [
     {
-     "ur": "دو ہزار سال پرانا رنگ، صرف چار منٹ میں ختم ہو گیا!",
-     "en": "Paint that lasted two thousand years was gone in four minutes!",
-     "hi": "दो हज़ार साल पुराना रंग, सिर्फ़ चार मिनट में ख़त्म हो गया!"
+     "ur": "دو ہزار سال پرانا رنگ صرف چار منٹ میں مر گیا!",
+     "en": "Colour that was two thousand years old died in only four minutes!",
+     "hi": "दो हज़ार साल पुराना रंग सिर्फ़ चार मिनट में मर गया!"
     },
     {
-     "ur": "یہ China کی Terracotta Army ہے، مٹی کے آٹھ ہزار فوجی۔",
-     "en": "This is China's Terracotta Army, eight thousand soldiers of clay.",
-     "hi": "ये चीन की टेराकोटा आर्मी है, मिट्टी के आठ हज़ार फ़ौजी।"
+     "ur": "China میں ایک کسان کنواں کھود رہا تھا۔ اندر سے مٹی کا ایک سر نکلا۔",
+     "en": "A farmer in China was digging a well. Out of it came a head of clay.",
+     "hi": "चीन में एक किसान कुआँ खोद रहा था। अंदर से मिट्टी का एक सर निकला।"
     },
     {
-     "ur": "آج یہ بھورے ہیں، لیکن پہلے لال، ہرے اور نیلے تھے۔",
-     "en": "Today they are brown, but once they were red, green and blue.",
-     "hi": "आज ये भूरे हैं, लेकिन पहले लाल, हरे और नीले थे।"
+     "ur": "نیچے آٹھ ہزار سپاہی کھڑے تھے، لال، ہرے اور نیلے رنگ میں۔",
+     "en": "Below stood eight thousand soldiers, in red, green and blue.",
+     "hi": "नीचे आठ हज़ार सिपाही खड़े थे, लाल, हरे और नीले रंग में।"
     },
     {
-     "ur": "پھر کیا ہوا؟",
-     "en": "Then what happened?",
-     "hi": "फिर क्या हुआ?"
+     "ur": "زمین کے اندر رنگ بچا رہا۔ باہر آتے ہی سوکھی ہوا لگی، اور وہ گرنے لگا۔",
+     "en": "Under the ground the paint survived. Outside, dry air touched it, and it began to fall.",
+     "hi": "ज़मीन के अंदर रंग बचा रहा। बाहर आते ही सूखी हवा लगी, और वो गिरने लगा।"
     },
     {
-     "ur": "زمین کے اندر رنگ بچا رہا۔ باہر سوکھی ہوا لگی، اور وہ گرنے لگا۔",
-     "en": "Under the ground the paint survived. Outside, dry air touched it, and it began to fall off.",
-     "hi": "ज़मीन के अंदर रंग बचा रहा। बाहर सूखी हवा लगी, और वो गिरने लगा।"
+     "ur": "اسی لیے آج وہ سب بھورے ہیں۔",
+     "en": "That is why they are all brown today.",
+     "hi": "इसी लिए आज वो सब भूरे हैं।"
     },
     {
-     "ur": "کہتے ہیں کہ ان میں کوئی دو چہرے ایک جیسے نہیں۔",
-     "en": "It is said that no two of their faces are the same.",
-     "hi": "कहते हैं कि उनमें कोई दो चेहरे एक जैसे नहीं।"
-    },
-    {
-     "ur": "اور ان کے emperor کی قبر آج تک بند ہے۔",
-     "en": "And their emperor's tomb is closed to this day.",
-     "hi": "और उनके एम्परर की क़ब्र आज तक बंद है।"
+     "ur": "اور ان کے emperor کی قبر آج تک بند ہے، کہ کہیں اندر بھی یہی نہ ہو جائے۔",
+     "en": "And their emperor's tomb is still closed, for fear that the same could happen inside.",
+     "hi": "और उनके एम्परर की क़ब्र आज तक बंद है, कि कहीं अंदर भी यही न हो जाए।"
     },
     {
      "ur": "آپ اسے کھولتے، یا بند رہنے دیتے؟",
@@ -742,5 +726,6 @@
  ],
  "origin": "curated",
  "replaces": "",
- "subject": "Terracotta Army"
+ "subject": "Terracotta Army",
+ "priority": 3
 }

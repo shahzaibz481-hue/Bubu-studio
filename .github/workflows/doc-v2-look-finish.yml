@@ -1,0 +1,26 @@
+name: Documentary Studio V2 — Clip into Test videos
+# Joins the drawn frames of data/doc_v2/look_clip.json with their sound and shows the clip in the dashboard's Test videos tab.
+# No review queue, publishing or production file is touched.
+on:
+  push:
+    branches: [documentary-studio-v2]
+    paths: [data/doc_v2/look_finish.json]
+permissions:
+  contents: write
+concurrency:
+  group: doc-v2-look-finish
+jobs:
+  join:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+      - run: python3 -m documentary_v2.look_finish
+      - run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/doc_v2/test_videos.json; git diff --cached --quiet && exit 0
+          git commit -q -m "doc-v2: a clip for the owner in Test videos"
+          for i in 1 2 3 4 5; do git pull -q --rebase origin documentary-studio-v2 && git push -q origin HEAD:documentary-studio-v2 && exit 0; sleep 5; done; exit 1

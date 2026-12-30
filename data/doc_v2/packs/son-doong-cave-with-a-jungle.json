@@ -14,6 +14,11 @@
    "id": "natgeo",
    "title": "National Geographic: Conquering an Infinite Cave",
    "url": "https://www.nationalgeographic.com/magazine/article/vietnam-cave"
+  },
+  {
+   "id": "cbs",
+   "title": "CBS News, 60 Minutes: Son Doong cave exploration",
+   "url": "https://www.cbsnews.com/news/son-doong-vietnam-cave-exploration-60-minutes"
   }
  ],
  "facts": [
@@ -85,40 +90,61 @@
     "wiki"
    ],
    "status": "established"
+  },
+  {
+   "claim": "Ho Khanh was collecting wood and sheltering from a storm when he found the entrance; he remembers wind blowing out of the ground",
+   "sources": [
+    "cbs"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "British cavers asked him to look for the cave again",
+   "sources": [
+    "cbs"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "Writing on the wall outside the cave names the miracle of Ho Khanh",
+   "sources": [
+    "cbs"
+   ],
+   "status": "established"
   }
  ],
  "chapters": [
   {
    "key": "hook",
    "sources": [
-    "live",
-    "natgeo"
+    "wiki",
+    "cbs"
    ],
    "lines": [
     {
-     "ur": "اس cave کے اندر ایک جنگل ہے۔ اصلی جنگل، اور اوپر بادل!",
-     "en": "There is a jungle inside this cave. A real jungle, with clouds above it!",
-     "hi": "इस केव के अंदर एक जंगल है। असली जंगल, और ऊपर बादल!"
+     "ur": "اس آدمی نے دنیا کی سب سے بڑی غار ڈھونڈی، اور پھر اسے کھو دیا!",
+     "en": "This man found the biggest cave in the world, and then he lost it!",
+     "hi": "इस आदमी ने दुनिया की सबसे बड़ी ग़ार ढूँढी, और फिर उसे खो दिया!"
     },
     {
-     "ur": "یہ اتنا بڑا ہے کہ اندر کھڑے ہو کر چھت مشکل سے نظر آتی ہے۔",
-     "en": "It is so big that from the floor you can hardly see the roof.",
-     "hi": "ये इतना बड़ा है कि अंदर खड़े हो कर छत मुश्किल से नज़र आती है।"
+     "ur": "نام تھا Ho Khanh۔ Vietnam کے جنگل میں لکڑی جمع کرتا تھا۔",
+     "en": "His name was Ho Khanh. He collected wood in the forests of Vietnam.",
+     "hi": "नाम था हो ख़ान। वियतनाम के जंगल में लकड़ी जमा करता था।"
     },
     {
-     "ur": "اور یہ ایک آدمی کو اتفاق سے ملا تھا۔",
-     "en": "And one man found it by pure chance.",
-     "hi": "और ये एक आदमी को इत्तेफ़ाक़ से मिला था।"
+     "ur": "اس غار کے اندر ایک پورا جنگل ہے، اور اس کے اوپر بادل!",
+     "en": "Inside that cave there is a whole jungle, with clouds above it!",
+     "hi": "इस ग़ार के अंदर एक पूरा जंगल है, और उसके ऊपर बादल!"
     },
     {
-     "ur": "پھر اس نے راستہ کھو دیا، اور اٹھارہ سال تک وہ یہاں واپس نہیں پہنچا۔",
-     "en": "Then he lost the way, and for eighteen years he could not get back.",
-     "hi": "फिर उसने रास्ता खो दिया, और अठारह साल तक वो यहाँ वापस नहीं पहुँचा।"
+     "ur": "اٹھارہ سال تک لوگ اس غار کا راستہ نہیں جان سکے۔",
+     "en": "For eighteen years nobody could learn the way to it.",
+     "hi": "अठारह साल तक लोग इस ग़ार का रास्ता नहीं जान सके।"
     },
     {
-     "ur": "اندر کیا چھپا ہوا تھا؟",
-     "en": "What was hidden inside?",
-     "hi": "अंदर क्या छुपा हुआ था?"
+     "ur": "راستہ صرف ایک آدمی نے دیکھا تھا، اور وہ بھول چکا تھا۔",
+     "en": "Only one man had seen the way, and he had forgotten it.",
+     "hi": "रास्ता सिर्फ़ एक आदमी ने देखा था, और वो भूल चुका था।"
     }
    ],
    "shots": [
@@ -141,44 +167,45 @@
      "params": {}
     }
    ],
-   "title_en": "A Hole That Breathes"
+   "title_en": "The Man Who Lost a Giant"
   },
   {
    "key": "found",
    "sources": [
     "wiki",
-    "live"
+    "live",
+    "cbs"
    ],
    "lines": [
     {
-     "ur": "دسمبر انیس سو نوے، Vietnam کا ایک گھنا جنگل۔",
-     "en": "December 1990, a thick forest in Vietnam.",
-     "hi": "दिसंबर उन्नीस सौ नब्बे, वियतनाम का एक घना जंगल।"
+     "ur": "طوفان نے Khanh کو جنگل میں پکڑ لیا تھا۔ December انیس سو نوے۔",
+     "en": "The storm had caught Khanh in the forest. December 1990.",
+     "hi": "तूफ़ान ने ख़ान को जंगल में पकड़ लिया था। दिसंबर उन्नीस सौ नव्वे।"
     },
     {
-     "ur": "Ho Khanh نام کا ایک آدمی اکیلا گھوم رہا ہے۔",
-     "en": "A man named Ho Khanh is walking alone.",
-     "hi": "हो ख़ान नाम का एक आदमी अकेला घूम रहा है।"
+     "ur": "وہ اکیلا تھا، اور بارش سے بچنے کی جگہ ڈھونڈ رہا تھا۔",
+     "en": "He was alone, looking for shelter from the rain.",
+     "hi": "वो अकेला था, और बारिश से बचने की जगह ढूँढ रहा था।"
     },
     {
-     "ur": "اچانک اسے زمین کے ایک hole سے تیز ہوا آتی feel ہوئی۔",
-     "en": "Suddenly he felt strong wind coming out of a hole in the ground.",
-     "hi": "अचानक उसे ज़मीन के एक होल से तेज़ हवा आती फ़ील हुई।"
+     "ur": "ایک چٹان کے پاس وہ رک گیا۔ زمین کے اندر سے تیز ہوا آ رہی تھی!",
+     "en": "By a cliff he stopped. A strong wind was coming out of the ground!",
+     "hi": "एक चट्टान के पास वो रुक गया। ज़मीन के अंदर से तेज़ हवा आ रही थी!"
     },
     {
-     "ur": "اور نیچے سے ایک آواز بھی آ رہی تھی۔ کس کی؟",
-     "en": "And there was a sound from below. What was it?",
-     "hi": "और नीचे से एक आवाज़ भी आ रही थी। किसकी?"
+     "ur": "اور نیچے، بہت نیچے، پانی کا شور تھا۔",
+     "en": "And below, far below, was the roar of water.",
+     "hi": "और नीचे, बहुत नीचे, पानी का शोर था।"
     },
     {
-     "ur": "پانی کی۔ زمین کے نیچے ایک پورا دریا بہہ رہا تھا۔",
-     "en": "Water. A whole river was running under the ground.",
-     "hi": "पानी की। ज़मीन के नीचे एक पूरा दरिया बह रहा था।"
+     "ur": "وہ اندر نہیں گیا۔ طوفان رکا، تو Khanh گھر چلا گیا۔",
+     "en": "He did not go in. When the storm passed, Khanh went home.",
+     "hi": "वो अंदर नहीं गया। तूफ़ान रुका, तो ख़ान घर चला गया।"
     },
     {
-     "ur": "وہ گھر چلا گیا۔ بعد میں ڈھونڈا، تو وہ جگہ ملی ہی نہیں۔",
-     "en": "He went home. Later he looked for the place, and it was simply not there.",
-     "hi": "वो घर चला गया। बाद में ढूँढा, तो वो जगह मिली ही नहीं।"
+     "ur": "بعد میں وہ اسی جگہ واپس گیا۔ درخت تھے، پتھر تھے، لیکن وہ سوراخ کہیں نہیں تھا۔",
+     "en": "Later he went back. There were trees, there were rocks, but the hole was nowhere.",
+     "hi": "बाद में वो उसी जगह वापस गया। दरख़्त थे, पत्थर थे, लेकिन वो सूराख़ कहीं नहीं था।"
     }
    ],
    "shots": [
@@ -223,44 +250,45 @@
      "params": {}
     }
    ],
-   "title_en": "Wind From the Ground"
+   "title_en": "A Storm in the Forest"
   },
   {
    "key": "back",
    "sources": [
     "wiki",
-    "natgeo"
+    "live",
+    "cbs"
    ],
    "lines": [
     {
-     "ur": "جنگل نے وہ راستہ جیسے نگل لیا تھا۔",
-     "en": "It was as if the forest had swallowed the way.",
-     "hi": "जंगल ने वो रास्ता जैसे निगल लिया था।"
+     "ur": "کئی سال بعد Khanh کے دروازے پر British لوگوں کی ایک team آئی۔",
+     "en": "Years later a team of British people came to Khanh.",
+     "hi": "कई साल बाद ख़ान के दरवाज़े पर ब्रिटिश लोगों की एक टीम आई।"
     },
     {
-     "ur": "پھر British cavers کی ایک team آئی، جو نئے cave ڈھونڈ رہی تھی۔",
-     "en": "Then came a team of British cavers looking for new caves.",
-     "hi": "फिर ब्रिटिश केवर्ज़ की एक टीम आई, जो नए केव ढूँढ रही थी।"
+     "ur": "وہ Vietnam میں نئی غاریں ڈھونڈ رہے تھے۔ Khanh نے انہیں ہوا والے سوراخ کا بتایا۔",
+     "en": "They were looking for new caves in Vietnam. Khanh told them of the hole with the wind.",
+     "hi": "वो वियतनाम में नई ग़ारें ढूँढ रहे थे। ख़ान ने उन्हें हवा वाले सूराख़ का बताया।"
     },
     {
-     "ur": "کیا Ho Khanh کو وہ جگہ یاد تھی؟",
-     "en": "Did Ho Khanh remember the place?",
-     "hi": "क्या हो ख़ान को वो जगह याद थी?"
+     "ur": "وہ سب سمجھ گئے۔ جتنی تیز ہوا، اتنی بڑی غار!",
+     "en": "They all understood. The stronger the wind, the bigger the cave!",
+     "hi": "वो सब समझ गए। जितनी तेज़ हवा, उतनी बड़ी ग़ार!"
     },
     {
-     "ur": "اس نے پھر تلاش کیا، اور دو ہزار آٹھ میں آخر وہ hole مل گیا۔",
-     "en": "He searched again, and in 2008 he finally found the hole.",
-     "hi": "उसने फिर तलाश किया, और दो हज़ार आठ में आख़िर वो होल मिल गया।"
+     "ur": "لیکن راستہ صرف Khanh کی یاد میں تھا، اور یاد دھندلی ہو چکی تھی۔ سال گزرتے گئے۔",
+     "en": "But the way existed only in Khanh's memory, and the memory had faded. Years went by.",
+     "hi": "लेकिन रास्ता सिर्फ़ ख़ान की याद में था, और याद धुँधली हो चुकी थी। साल गुज़रते गए।"
     },
     {
-     "ur": "اگلے سال وہ team کو وہاں لے گیا۔",
-     "en": "The next year he took the team there.",
-     "hi": "अगले साल वो टीम को वहाँ ले गया।"
+     "ur": "پھر دو ہزار آٹھ میں، اسے وہی سوراخ آخر مل گیا!",
+     "en": "Then in 2008 he found that same hole at last!",
+     "hi": "फिर दो हज़ार आठ में, उसे वही सूराख़ आख़िर मिल गया!"
     },
     {
-     "ur": "سب رسی پکڑ کر اندھیرے میں اترے۔ اندر کا راستہ ان کی سوچ سے کہیں بڑا تھا۔",
-     "en": "They went down on ropes into the dark. The passage inside was far bigger than they had imagined.",
-     "hi": "सब रस्सी पकड़ कर अँधेरे में उतरे। अंदर का रास्ता उनकी सोच से कहीं बड़ा था।"
+     "ur": "اگلے سال وہ team کو وہاں لے گیا، اور وہ rope پکڑ کر اندھیرے میں اترے۔",
+     "en": "The next year he took the team there, and they went down on ropes into the dark.",
+     "hi": "अगले साल वो टीम को वहाँ ले गया, और वो रोप पकड़ कर अँधेरे में उतरे।"
     }
    ],
    "shots": [
@@ -302,43 +330,44 @@
      "params": {}
     }
    ],
-   "title_en": "Eighteen Years Later"
+   "title_en": "Eighteen Years of Searching"
   },
   {
    "key": "size",
    "sources": [
-    "wiki"
+    "wiki",
+    "live"
    ],
    "lines": [
     {
-     "ur": "تو یہ کتنا بڑا ہے؟",
-     "en": "So how big is it?",
-     "hi": "तो ये कितना बड़ा है?"
+     "ur": "نیچے پہنچ کر انہوں نے lights اوپر کیں، اور چھت بہت دور نکلی!",
+     "en": "At the bottom they turned their lights up, and the roof was far, far away!",
+     "hi": "नीचे पहुँच कर उन्होंने लाइट्स ऊपर कीं, और छत बहुत दूर निकली!"
     },
     {
-     "ur": "اس کا بڑا راستہ پانچ kilometre سے بھی لمبا ہے۔",
-     "en": "Its main passage is more than five kilometres long.",
-     "hi": "इसका बड़ा रास्ता पाँच किलोमीटर से भी लंबा है।"
+     "ur": "دو سو میٹر اوپر۔ یہاں ساٹھ منزل کی building کھڑی ہو جائے۔",
+     "en": "Two hundred metres up. A sixty-storey building could stand here.",
+     "hi": "दो सौ मीटर ऊपर। यहाँ साठ मंज़िल की बिल्डिंग खड़ी हो जाए।"
     },
     {
-     "ur": "چھت تقریباً دو سو میٹر اوپر، اور چوڑائی ڈیڑھ سو میٹر۔",
-     "en": "The roof is about two hundred metres up, and it is a hundred and fifty metres wide.",
-     "hi": "छत तक़रीबन दो सौ मीटर ऊपर, और चौड़ाई डेढ़ सौ मीटर।"
+     "ur": "چوڑائی ڈیڑھ سو میٹر، اور راستہ پانچ kilometre سے بھی لمبا۔",
+     "en": "A hundred and fifty metres wide, and a passage of more than five kilometres.",
+     "hi": "चौड़ाई डेढ़ सौ मीटर, और रास्ता पाँच किलोमीटर से भी लंबा।"
     },
     {
-     "ur": "یعنی ساٹھ منزل کی building اس کے اندر کھڑی ہو سکتی ہے۔",
-     "en": "So a sixty-storey building could stand inside it.",
-     "hi": "यानी साठ मंज़िल की बिल्डिंग इसके अंदर खड़ी हो सकती है।"
+     "ur": "یہ سب اس پانی نے بنایا تھا جس کا شور Khanh نے سنا تھا۔",
+     "en": "All of it was made by the water whose roar Khanh had heard.",
+     "hi": "ये सब उस पानी ने बनाया था जिसका शोर ख़ान ने सुना था।"
     },
     {
-     "ur": "اور یہ سب بنایا کس نے؟ صرف پانی نے۔",
-     "en": "And who made all this? Only water.",
-     "hi": "और ये सब बनाया किसने? सिर्फ़ पानी ने।"
-    },
-    {
-     "ur": "دریا بیس لاکھ سال سے زیادہ تک پتھر کو کاٹتا رہا، آہستہ آہستہ۔",
+     "ur": "بیس لاکھ سال سے زیادہ، وہ river پتھر کو تھوڑا تھوڑا کاٹتا رہا۔",
      "en": "For more than two million years the river kept cutting the rock, little by little.",
-     "hi": "दरिया बीस लाख साल से ज़्यादा तक पत्थर को काटता रहा, आहिस्ता आहिस्ता।"
+     "hi": "बीस लाख साल से ज़्यादा, वो रिवर पत्थर को थोड़ा थोड़ा काटता रहा।"
+    },
+    {
+     "ur": "team آگے بڑھی، اور سامنے کچھ ایسا دکھا جو زمین کے نیچے ہونا ہی نہیں چاہیے۔",
+     "en": "The team went on, and ahead they saw what should never be under the ground.",
+     "hi": "टीम आगे बढ़ी, और सामने कुछ ऐसा दिखा जो ज़मीन के नीचे होना ही नहीं चाहिए।"
     }
    ],
    "shots": [
@@ -372,45 +401,40 @@
      "params": {}
     }
    ],
-   "title_en": "How Big Is It"
+   "title_en": "Lights That Found No Roof"
   },
   {
    "key": "jungle",
    "sources": [
-    "natgeo",
     "wiki",
-    "live"
+    "live",
+    "natgeo"
    ],
    "lines": [
     {
-     "ur": "چلتے چلتے انہیں دور روشنی نظر آئی۔ زمین کے نیچے روشنی؟",
-     "en": "As they walked they saw light far ahead. Light, under the ground?",
-     "hi": "चलते चलते उन्हें दूर रोशनी नज़र आई। ज़मीन के नीचे रोशनी?"
+     "ur": "دھوپ! زمین کے اندر دھوپ، اور اس میں ہرے درخت!",
+     "en": "Sunlight! Sunlight inside the earth, and green trees standing in it!",
+     "hi": "धूप! ज़मीन के अंदर धूप, और उसमें हरे दरख़्त!"
     },
     {
-     "ur": "بہت پہلے cave کی چھت دو جگہ سے گر گئی تھی، اور وہاں سے سورج اندر آنے لگا۔",
-     "en": "Long ago the roof had fallen in at two places, and the sun began to come in.",
-     "hi": "बहुत पहले केव की छत दो जगह से गिर गई थी, और वहाँ से सूरज अंदर आने लगा।"
+     "ur": "بہت پہلے غار کی چھت دو جگہ سے گر گئی تھی۔",
+     "en": "Long ago the roof of the cave had fallen in at two places.",
+     "hi": "बहुत पहले ग़ार की छत दो जगह से गिर गई थी।"
     },
     {
-     "ur": "پھر وہاں درخت اگ آئے۔ کچھ تیس میٹر تک اونچے!",
-     "en": "Then trees grew there. Some are up to thirty metres tall!",
-     "hi": "फिर वहाँ दरख़्त उग आए। कुछ तीस मीटर तक ऊँचे!"
+     "ur": "وہاں سے روشنی آئی، اور پھر جنگل اگ آیا۔ کچھ درخت تیس میٹر تک اونچے ہیں۔",
+     "en": "Light came in there, and then a jungle grew. Some trees are up to thirty metres tall.",
+     "hi": "वहाँ से रोशनी आई, और फिर जंगल उग आया। कुछ दरख़्त तीस मीटर तक ऊँचे हैं।"
     },
     {
-     "ur": "اور اوپر بادل کیسے؟",
-     "en": "And why are there clouds?",
-     "hi": "और ऊपर बादल कैसे?"
+     "ur": "گیلی ہوا اوپر اٹھتی ہے، ٹھنڈی ہوتی ہے، اور غار کے اندر ہی بادل بن جاتے ہیں۔",
+     "en": "Damp air rises, cools, and turns into clouds right inside the cave.",
+     "hi": "गीली हवा ऊपर उठती है, ठंडी होती है, और ग़ार के अंदर ही बादल बन जाते हैं।"
     },
     {
-     "ur": "گیلی ہوا اوپر اٹھتی ہے، ٹھنڈی ہوا سے ملتی ہے، اور cave کے اندر ہی بادل بن جاتا ہے۔",
-     "en": "Damp air rises, meets cool air, and a cloud forms right inside the cave.",
-     "hi": "गीली हवा ऊपर उठती है, ठंडी हवा से मिलती है, और केव के अंदर ही बादल बन जाता है।"
-    },
-    {
-     "ur": "اندھیرے حصے میں سفید مچھلیاں ملیں، جنہوں نے شاید کبھی سورج نہیں دیکھا۔",
-     "en": "In the dark part they found white fish, which have perhaps never seen the sun.",
-     "hi": "अँधेरे हिस्से में सफ़ेद मछलियाँ मिलीं, जिन्होंने शायद कभी सूरज नहीं देखा।"
+     "ur": "اور اندھیرے والے حصے میں سفید مچھلیاں تھیں، جنہوں نے شاید کبھی سورج نہیں دیکھا۔",
+     "en": "And in the dark part there were white fish, which have perhaps never seen the sun.",
+     "hi": "और अँधेरे वाले हिस्से में सफ़ेद मछलियाँ थीं, जिन्होंने शायद कभी सूरज नहीं देखा।"
     }
    ],
    "shots": [
@@ -433,44 +457,45 @@
      "params": {}
     }
    ],
-   "title_en": "The Jungle Underground"
+   "title_en": "Daylight Under the Ground"
   },
   {
    "key": "wall",
    "sources": [
     "wiki",
-    "natgeo"
+    "natgeo",
+    "cbs"
    ],
    "lines": [
     {
-     "ur": "پھر راستہ بند ہو گیا۔",
-     "en": "Then the way was blocked.",
-     "hi": "फिर रास्ता बंद हो गया।"
+     "ur": "پھر سب کچھ رک گیا۔ سامنے کیچڑ کی ایک دیوار تھی، ساٹھ میٹر اونچی!",
+     "en": "Then everything stopped. Ahead stood a wall of mud, sixty metres high!",
+     "hi": "फिर सब कुछ रुक गया। सामने कीचड़ की एक दीवार थी, साठ मीटर ऊँची!"
     },
     {
-     "ur": "سامنے ایک دیوار تھی، کیچڑ سے بھری، ساٹھ میٹر اونچی۔",
-     "en": "In front stood a muddy wall, sixty metres high.",
-     "hi": "सामने एक दीवार थी, कीचड़ से भरी, साठ मीटर ऊँची।"
+     "ur": "ہاتھ رکھو، تو پھسل جائے۔ پاؤں رکھنے کی جگہ نہیں۔ اور اوپر سے پانی گر رہا تھا۔",
+     "en": "Hands slipped on it. There was no place for a foot. And water was falling from above.",
+     "hi": "हाथ रखो, तो फिसल जाए। पाँव रखने की जगह नहीं। और ऊपर से पानी गिर रहा था।"
     },
     {
-     "ur": "team کو واپس جانا پڑا۔ لیکن سوال ان کے ساتھ گیا، اوپر کیا ہے؟",
-     "en": "The team had to turn back. But a question went with them. What is up there?",
-     "hi": "टीम को वापस जाना पड़ा। लेकिन सवाल उनके साथ गया, ऊपर क्या है?"
+     "ur": "time ختم ہو چکا تھا۔ team کو واپس آنا پڑا۔",
+     "en": "Their time had run out. The team had to go back.",
+     "hi": "टाइम ख़त्म हो चुका था। टीम को वापस आना पड़ा।"
     },
     {
-     "ur": "اگلے سال وہ پھر آئے، اور بیس گھنٹے کی محنت کے بعد اوپر پہنچ گئے۔",
-     "en": "The next year they came back, and after twenty hours of work they reached the top.",
-     "hi": "अगले साल वो फिर आए, और बीस घंटे की मेहनत के बाद ऊपर पहुँच गए।"
+     "ur": "لیکن اگلے سال وہ پھر اسی دیوار کے نیچے کھڑے تھے۔",
+     "en": "But the next year they stood under that same wall again.",
+     "hi": "लेकिन अगले साल वो फिर उसी दीवार के नीचे खड़े थे।"
     },
     {
-     "ur": "وہاں کیا تھا؟",
-     "en": "What was there?",
-     "hi": "वहाँ क्या था?"
+     "ur": "بیس گھنٹے کی محنت، ایک ایک قدم۔ اور پھر اوپر سے روشنی آئی۔",
+     "en": "Twenty hours of work, one step at a time. And then came light from above.",
+     "hi": "बीस घंटे की मेहनत, एक एक क़दम। और फिर ऊपर से रोशनी आई।"
     },
     {
-     "ur": "باہر جانے کا راستہ۔ یہ cave کا دوسرا سرا تھا۔",
-     "en": "A way out. It was the other end of the cave.",
-     "hi": "बाहर जाने का रास्ता। ये केव का दूसरा सिरा था।"
+     "ur": "وہ غار کے دوسرے سرے سے باہر نکل آئے تھے۔",
+     "en": "They had come out at the other end of the cave.",
+     "hi": "वो ग़ार के दूसरे सिरे से बाहर निकल आए थे।"
     }
    ],
    "shots": [
@@ -493,49 +518,45 @@
      "params": {}
     }
    ],
-   "title_en": "The Wall"
+   "title_en": "Sixty Metres of Mud"
   },
   {
    "key": "today",
    "sources": [
     "wiki",
-    "live"
+    "live",
+    "cbs"
    ],
    "lines": [
     {
-     "ur": "دو ہزار انیس میں پتا چلا کہ نیچے کا دریا ایک اور cave سے ملتا ہے۔",
-     "en": "In 2019 it turned out that the river below joins another cave.",
-     "hi": "दो हज़ार उन्नीस में पता चला कि नीचे का दरिया एक और केव से मिलता है।"
+     "ur": "آج اس غار کے باہر دیوار پر Khanh کا نام لکھا ہے۔ اسے معجزہ کہا گیا ہے۔",
+     "en": "Today Khanh's name is written on the wall outside the cave. It is called a miracle.",
+     "hi": "आज इस ग़ार के बाहर दीवार पर ख़ान का नाम लिखा है। उसे मोजिज़ा कहा गया है।"
     },
     {
-     "ur": "یعنی یہ سوچ سے بھی بڑا ہے۔",
-     "en": "So it is even bigger than people thought.",
-     "hi": "यानी ये सोच से भी बड़ा है।"
+     "ur": "لیکن یہ غار اب بھی پوری نہیں کھلی۔",
+     "en": "But the cave has still not shown everything.",
+     "hi": "लेकिन ये ग़ार अब भी पूरी नहीं खुली।"
     },
     {
-     "ur": "پھر یہاں cable car بنانے کا plan آیا۔ کیا ہوا؟",
-     "en": "Then came a plan to build a cable car here. What happened?",
-     "hi": "फिर यहाँ केबल कार बनाने का प्लान आया। क्या हुआ?"
+     "ur": "دو ہزار انیس میں پتا چلا کہ نیچے بہنے والا پانی ایک دوسری غار سے جڑا ہے۔ یعنی یہ اور بھی بڑی ہے۔",
+     "en": "In 2019 it turned out that the water below joins another cave. So it is even bigger.",
+     "hi": "दो हज़ार उन्नीस में पता चला कि नीचे बहने वाला पानी एक दूसरी ग़ार से जुड़ा है। यानी ये और भी बड़ी है।"
     },
     {
-     "ur": "لوگوں نے کہا، نہیں، اور وہ plan روک دیا گیا۔",
-     "en": "People said no, and the plan was dropped.",
-     "hi": "लोगों ने कहा, नहीं, और वो प्लान रोक दिया गया।"
+     "ur": "ایک بار یہاں cable car لگانے کی بات ہوئی۔ لوگوں نے منع کیا، اور وہ plan بند ہو گیا۔",
+     "en": "Once there was a plan for a cable car here. People said no, and the plan was dropped.",
+     "hi": "एक बार यहाँ केबल कार लगाने की बात हुई। लोगों ने मना किया, और वो प्लान बंद हो गया।"
     },
     {
-     "ur": "آج بھی یہاں صرف permit لے کر جا سکتے ہیں۔",
-     "en": "Even today you can enter only with a permit.",
-     "hi": "आज भी यहाँ सिर्फ़ परमिट ले कर जा सकते हैं।"
+     "ur": "اور یہ سب اس لیے ملا کہ ایک لکڑی والا بارش سے بچنے کو رکا تھا۔",
+     "en": "And all of it was found because a man collecting wood had stopped to get out of the rain.",
+     "hi": "और ये सब इस लिए मिला कि एक लकड़ी वाला बारिश से बचने को रुका था।"
     },
     {
-     "ur": "اور یہ سب ایک آدمی سے شروع ہوا، جس نے زمین سے آتی ہوا feel کی تھی۔",
-     "en": "And it all began with one man who felt wind coming out of the ground.",
-     "hi": "और ये सब एक आदमी से शुरू हुआ, जिसने ज़मीन से आती हवा फ़ील की थी।"
-    },
-    {
-     "ur": "آپ کے خیال میں زمین کے نیچے ایسی اور کتنی جگہیں ہوں گی؟",
-     "en": "How many more places like this do you think lie under our feet?",
-     "hi": "आपके ख़याल में ज़मीन के नीचे ऐसी और कितनी जगहें होंगी?"
+     "ur": "آپ اس سوراخ کے سامنے اکیلے ہوتے، تو اندر جاتے؟",
+     "en": "If you had stood alone before that hole, would you have gone in?",
+     "hi": "आप उस सूराख़ के सामने अकेले होते, तो अंदर जाते?"
     }
    ],
    "shots": [
@@ -558,7 +579,7 @@
      "params": {}
     }
    ],
-   "title_en": "What Is Still Hidden"
+   "title_en": "The Miracle of Ho Khanh"
   }
  ],
  "shorts": [
@@ -566,49 +587,44 @@
    "slug": "clouds-in-a-cave",
    "title_en": "This Cave Has Its Own Clouds",
    "sources": [
-    "natgeo",
-    "wiki"
+    "wiki",
+    "natgeo"
    ],
    "lines": [
     {
-     "ur": "زمین کے نیچے بادل؟ ہاں، اس cave کے اندر بادل بنتے ہیں!",
-     "en": "Clouds under the ground? Yes, clouds form inside this cave!",
-     "hi": "ज़मीन के नीचे बादल? हाँ, इस केव के अंदर बादल बनते हैं!"
+     "ur": "زمین کے نیچے بادل! اس غار کے اندر اپنا موسم ہے۔",
+     "en": "Clouds under the ground! This cave has its own weather inside.",
+     "hi": "ज़मीन के नीचे बादल! इस ग़ार के अंदर अपना मौसम है।"
     },
     {
-     "ur": "یہ ہے Vietnam کا Son Doong، دنیا کا سب سے بڑا cave۔",
-     "en": "This is Son Doong in Vietnam, the biggest cave known in the world.",
-     "hi": "ये है वियतनाम का सोन दूंग, दुनिया का सबसे बड़ा केव।"
+     "ur": "یہ Vietnam کی Son Doong ہے، دنیا کی سب سے بڑی غار۔",
+     "en": "This is Son Doong in Vietnam, the biggest cave in the world.",
+     "hi": "ये वियतनाम की सोन डूंग है, दुनिया की सबसे बड़ी ग़ार।"
     },
     {
-     "ur": "اس کی چھت تقریباً دو سو میٹر اوپر ہے۔",
-     "en": "Its roof is about two hundred metres up.",
-     "hi": "इसकी छत तक़रीबन दो सौ मीटर ऊपर है।"
+     "ur": "اس کی چھت دو سو میٹر اوپر ہے۔ یہاں ساٹھ منزل کی building کھڑی ہو جائے۔",
+     "en": "Its roof is two hundred metres up. A sixty-storey building could stand here.",
+     "hi": "इसकी छत दो सौ मीटर ऊपर है। यहाँ साठ मंज़िल की बिल्डिंग खड़ी हो जाए।"
     },
     {
-     "ur": "لیکن اندر جنگل کیسے آ گیا؟",
-     "en": "But how did a jungle get inside?",
-     "hi": "लेकिन अंदर जंगल कैसे आ गया?"
+     "ur": "بہت پہلے وہ چھت دو جگہ سے گر گئی، اور اندر دھوپ آنے لگی۔",
+     "en": "Long ago that roof fell in at two places, and sunlight began to come in.",
+     "hi": "बहुत पहले वो छत दो जगह से गिर गई, और अंदर धूप आने लगी।"
     },
     {
-     "ur": "چھت دو جگہ سے گر گئی، سورج کی روشنی اندر آئی، اور درخت اگنے لگے۔",
-     "en": "The roof fell in at two places, sunlight came in, and trees began to grow.",
-     "hi": "छत दो जगह से गिर गई, सूरज की रोशनी अंदर आई, और दरख़्त उगने लगे।"
+     "ur": "پھر وہاں ایک جنگل اگ آیا۔ کچھ درخت تیس میٹر تک اونچے ہیں!",
+     "en": "Then a jungle grew there. Some trees are up to thirty metres tall!",
+     "hi": "फिर वहाँ एक जंगल उग आया। कुछ दरख़्त तीस मीटर तक ऊँचे हैं!"
     },
     {
-     "ur": "کچھ درخت تیس میٹر تک اونچے ہیں۔",
-     "en": "Some of the trees are up to thirty metres tall.",
-     "hi": "कुछ दरख़्त तीस मीटर तक ऊँचे हैं।"
+     "ur": "گیلی ہوا اوپر اٹھتی ہے، ٹھنڈی ہوتی ہے، اور بادل بن جاتی ہے۔",
+     "en": "Damp air rises, cools, and turns into cloud.",
+     "hi": "गीली हवा ऊपर उठती है, ठंडी होती है, और बादल बन जाती है।"
     },
     {
-     "ur": "گیلی ہوا اوپر جا کر ٹھنڈی ہوتی ہے، اور بادل بن جاتی ہے۔",
-     "en": "Damp air rises, cools down, and turns into cloud.",
-     "hi": "गीली हवा ऊपर जा कर ठंडी होती है, और बादल बन जाती है।"
-    },
-    {
-     "ur": "کیا آپ یہاں ایک رات رہنا چاہیں گے؟",
-     "en": "Would you like to spend one night here?",
-     "hi": "क्या आप यहाँ एक रात रहना चाहेंगे?"
+     "ur": "کیا آپ ایک رات یہاں گزاریں گے؟",
+     "en": "Would you spend one night here?",
+     "hi": "क्या आप एक रात यहाँ गुज़ारेंगे?"
     }
    ],
    "shots": [
@@ -643,48 +659,49 @@
    "title_en": "He Lost the World's Biggest Cave",
    "sources": [
     "wiki",
-    "live"
+    "live",
+    "cbs"
    ],
    "lines": [
     {
-     "ur": "اس آدمی نے دنیا کا سب سے بڑا cave ڈھونڈا، اور پھر اسے کھو دیا!",
+     "ur": "اس آدمی نے دنیا کی سب سے بڑی غار ڈھونڈی، اور پھر اسے کھو دیا!",
      "en": "This man found the world's biggest cave, and then he lost it!",
-     "hi": "इस आदमी ने दुनिया का सबसे बड़ा केव ढूँढा, और फिर उसे खो दिया!"
+     "hi": "इस आदमी ने दुनिया की सबसे बड़ी ग़ार ढूँढी, और फिर उसे खो दिया!"
     },
     {
-     "ur": "اس کا نام ہے Ho Khanh، اور یہ کہانی Vietnam کی ہے۔",
-     "en": "His name is Ho Khanh, and this happened in Vietnam.",
-     "hi": "उसका नाम है हो ख़ान, और ये कहानी वियतनाम की है।"
+     "ur": "Ho Khanh جنگل میں لکڑی جمع کر رہا تھا کہ طوفان آ گیا۔",
+     "en": "Ho Khanh was collecting wood in the forest when a storm came.",
+     "hi": "हो ख़ान जंगल में लकड़ी जमा कर रहा था कि तूफ़ान आ गया।"
     },
     {
-     "ur": "انیس سو نوے میں اسے جنگل میں ایک hole ملا، جس سے تیز ہوا آ رہی تھی۔",
-     "en": "In 1990 he found a hole in the forest with strong wind coming out of it.",
-     "hi": "उन्नीस सौ नब्बे में उसे जंगल में एक होल मिला, जिससे तेज़ हवा आ रही थी।"
+     "ur": "وہ ایک چٹان کے پاس رکا، اور زمین کے اندر سے تیز ہوا آئی!",
+     "en": "He stopped by a cliff, and a strong wind came out of the ground!",
+     "hi": "वो एक चट्टान के पास रुका, और ज़मीन के अंदर से तेज़ हवा आई!"
     },
     {
-     "ur": "نیچے سے دریا کی آواز بھی آ رہی تھی۔",
-     "en": "From below came the sound of a river.",
-     "hi": "नीचे से दरिया की आवाज़ भी आ रही थी।"
+     "ur": "نیچے سے پانی کا شور آ رہا تھا۔ وہ گھر چلا گیا۔",
+     "en": "From below came the roar of water. He went home.",
+     "hi": "नीचे से पानी का शोर आ रहा था। वो घर चला गया।"
     },
     {
-     "ur": "وہ گھر گیا، اور پھر وہ جگہ دوبارہ نہیں ملی۔",
-     "en": "He went home, and then he could not find the place again.",
-     "hi": "वो घर गया, और फिर वो जगह दोबारा नहीं मिली।"
+     "ur": "پھر واپس آیا، تو سوراخ غائب تھا۔ وہ اسے سالوں ڈھونڈتا رہا۔",
+     "en": "When he came back, the hole was gone. He searched for it for years.",
+     "hi": "फिर वापस आया, तो सूराख़ ग़ायब था। वो उसे सालों ढूँढता रहा।"
     },
     {
-     "ur": "کتنے سال؟ پورے اٹھارہ سال!",
-     "en": "For how long? Eighteen whole years!",
-     "hi": "कितने साल? पूरे अठारह साल!"
+     "ur": "اٹھارہ سال بعد، دو ہزار آٹھ میں، وہی سوراخ آخر مل گیا۔",
+     "en": "Eighteen years later, in 2008, he found that same hole at last.",
+     "hi": "अठारह साल बाद, दो हज़ार आठ में, वही सूराख़ आख़िर मिल गया।"
     },
     {
-     "ur": "دو ہزار آٹھ میں وہ hole آخر مل گیا، اور اگلے سال وہ cavers کو اندر لے گیا۔",
-     "en": "In 2008 the hole was found at last, and the next year he led cavers to it.",
-     "hi": "दो हज़ार आठ में वो होल आख़िर मिल गया, और अगले साल वो केवर्ज़ को अंदर ले गया।"
+     "ur": "اندر پانچ kilometre سے لمبا راستہ تھا، اور ایک پورا جنگل، اپنے بادلوں کے ساتھ۔",
+     "en": "Inside was a passage of more than five kilometres, and a whole jungle with its own clouds.",
+     "hi": "अंदर पाँच किलोमीटर से लंबा रास्ता था, और एक पूरा जंगल, अपने बादलों के साथ।"
     },
     {
-     "ur": "اندر پانچ kilometre سے بھی لمبا راستہ ان کا انتظار کر رہا تھا۔",
-     "en": "Inside, a passage more than five kilometres long was waiting for them.",
-     "hi": "अंदर पाँच किलोमीटर से भी लंबा रास्ता उनका इंतज़ार कर रहा था।"
+     "ur": "یہ Vietnam کی Son Doong ہے۔ آپ اکیلے ہوتے، تو اندر جاتے؟",
+     "en": "This is Son Doong in Vietnam. If you had been alone, would you have gone in?",
+     "hi": "ये वियतनाम की सोन डूंग है। आप अकेले होते, तो अंदर जाते?"
     }
    ],
    "shots": [
@@ -731,5 +748,6 @@
  ],
  "origin": "curated",
  "replaces": "",
- "subject": "Son Doong Cave"
+ "subject": "Son Doong Cave",
+ "priority": 3
 }
