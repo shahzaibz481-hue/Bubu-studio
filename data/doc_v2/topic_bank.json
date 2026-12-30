@@ -96,7 +96,8 @@
         "about": "Series of fortifications in northern China",
         "kind": "World Heritage Sites in China",
         "readers": 89280,
-        "languages": 176
+        "languages": 176,
+        "refused": "2026-12-30"
       },
       {
         "title": "Mongol Empire",
@@ -289,7 +290,8 @@
         "about": "Historical network of Eurasian trade routes",
         "kind": "World Heritage Sites in China",
         "readers": 51625,
-        "languages": 126
+        "languages": 126,
+        "refused": "2026-12-30"
       },
       {
         "title": "Phoenicia",
@@ -368,7 +370,8 @@
         "about": "Last book of the New Testament",
         "kind": "Archaeological sites in Turkey",
         "readers": 43416,
-        "languages": 104
+        "languages": 104,
+        "refused": "2026-12-30"
       },
       {
         "title": "Rosetta Stone",
@@ -389,7 +392,8 @@
         "about": "Single Territorial Collectivity within France",
         "kind": "World Heritage Sites in Italy",
         "readers": 40710,
-        "languages": 158
+        "languages": 158,
+        "refused": "2026-12-30"
       },
       {
         "title": "Ancient Carthage",
@@ -762,14 +766,16 @@
         "about": "Minaret in the Mehrauli area of Delhi, India",
         "kind": "World Heritage Sites in India",
         "readers": 19866,
-        "languages": 71
+        "languages": 71,
+        "refused": "2026-12-30"
       },
       {
         "title": "Arjuna",
         "about": "Hero of the Indian epic Mahabharata",
         "kind": "Archaeological cultures of South Asia",
         "readers": 19832,
-        "languages": 76
+        "languages": 76,
+        "refused": "2026-12-30"
       },
       {
         "title": "Memphis, Egypt",
@@ -855,7 +861,8 @@
         "about": "Historical Mughal fort in Delhi, India",
         "kind": "World Heritage Sites in India",
         "readers": 17339,
-        "languages": 74
+        "languages": 74,
+        "refused": "2026-12-30"
       },
       {
         "title": "Karna",
@@ -869,7 +876,8 @@
         "about": "Ancient Indian Sage",
         "kind": "Archaeological cultures of South Asia",
         "readers": 17075,
-        "languages": 69
+        "languages": 69,
+        "refused": "2026-12-30"
       },
       {
         "title": "Valley of the Kings",
