@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-30T11:03:42.246671+00:00",
-  "checks": 652,
-  "passed": 644,
+  "checked_at": "2026-12-30T14:17:13.488862+00:00",
+  "checks": 644,
+  "passed": 635,
   "areas": {
     "Scripts": [
-      159,
-      159
+      151,
+      151
     ],
     "Topics": [
       7,
@@ -40,7 +40,7 @@
       6
     ],
     "Engagement": [
-      3,
+      2,
       4
     ],
     "Market": [
@@ -73,7 +73,7 @@
     {
       "area": "Posting",
       "should": "tiktok: not more than 8 a day",
-      "found": "{'2026-12-26': 5, '2026-12-27': 8, '2026-12-28': 6, '2026-12-29': 9, '2026-12-30': 8, '2026-12-31': 1}"
+      "found": "{'2026-12-26': 3, '2026-12-27': 8, '2026-12-28': 6, '2026-12-29': 9, '2026-12-30': 8, '2026-12-31': 1}"
     },
     {
       "area": "Numbers",
@@ -86,6 +86,11 @@
       "found": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio"
     },
     {
+      "area": "Engagement",
+      "should": "facebook: one reaction or more in fifty views",
+      "found": "3 on 208 views"
+    },
+    {
       "area": "Growth",
       "should": "tiktok: newer films are not seen less than older ones",
       "found": "6 views a film instead of 88"
@@ -93,12 +98,12 @@
     {
       "area": "Engagement",
       "should": "tiktok: one reaction or more in fifty views",
-      "found": "25 on 1361 views"
+      "found": "25 on 1366 views"
     },
     {
       "area": "Numbers",
       "should": "instagram: views of every posted film are known",
-      "found": "0 of 33"
+      "found": "0 of 35"
     },
     {
       "area": "Growth",
@@ -106,13 +111,8 @@
       "found": "not given"
     }
   ],
-  "rounds": 76,
+  "rounds": 77,
   "history": [
-    [
-      "2026-12-29T20:22:39.823223+00:00",
-      640,
-      649
-    ],
     [
       "2026-12-29T20:32:58.537209+00:00",
       641,
@@ -407,6 +407,11 @@
       "2026-12-30T11:03:42.246671+00:00",
       644,
       652
+    ],
+    [
+      "2026-12-30T14:17:13.488862+00:00",
+      635,
+      644
     ]
   ]
 }
