@@ -11,7 +11,7 @@
     "views": 1,
     "likes": 1,
     "comments": 0,
-    "checked_at": "2026-12-30T14:22:36.843866+00:00",
+    "checked_at": "2026-12-30T14:59:09.619681+00:00",
     "early_views": 1
   },
   {
@@ -26,7 +26,7 @@
     "views": 7,
     "likes": 1,
     "comments": 0,
-    "checked_at": "2026-12-30T14:22:36.843886+00:00",
+    "checked_at": "2026-12-30T14:59:09.619703+00:00",
     "early_views": 7
   },
   {
@@ -41,7 +41,7 @@
     "views": 11,
     "likes": 0,
     "comments": 0,
-    "checked_at": "2026-12-30T14:22:36.843892+00:00",
+    "checked_at": "2026-12-30T14:59:09.619709+00:00",
     "early_views": 11
   },
   {
@@ -56,7 +56,7 @@
     "views": 9,
     "likes": 0,
     "comments": 0,
-    "checked_at": "2026-12-30T14:22:36.843898+00:00",
+    "checked_at": "2026-12-30T14:59:09.619714+00:00",
     "early_views": 7
   },
   {
@@ -71,7 +71,7 @@
     "views": 24,
     "likes": 0,
     "comments": 0,
-    "checked_at": "2026-12-30T14:22:36.843902+00:00",
+    "checked_at": "2026-12-30T14:59:09.619719+00:00",
     "early_views": 24
   },
   {
@@ -86,7 +86,7 @@
     "views": 18,
     "likes": 1,
     "comments": 0,
-    "checked_at": "2026-12-30T14:22:36.843907+00:00",
+    "checked_at": "2026-12-30T14:59:09.619723+00:00",
     "early_views": 18
   },
   {
@@ -101,7 +101,7 @@
     "views": 2,
     "likes": 0,
     "comments": 0,
-    "checked_at": "2026-12-30T14:22:36.843912+00:00",
+    "checked_at": "2026-12-30T14:59:09.619727+00:00",
     "early_views": null
   },
   {
@@ -116,7 +116,7 @@
     "views": 57,
     "likes": 0,
     "comments": 0,
-    "checked_at": "2026-12-30T14:22:36.843917+00:00",
+    "checked_at": "2026-12-30T14:59:09.619731+00:00",
     "early_views": null
   },
   {
@@ -131,7 +131,7 @@
     "views": 22,
     "likes": 0,
     "comments": 0,
-    "checked_at": "2026-12-30T14:22:36.843922+00:00",
+    "checked_at": "2026-12-30T14:59:09.619736+00:00",
     "early_views": null
   },
   {
@@ -146,7 +146,7 @@
     "views": 32,
     "likes": 0,
     "comments": 0,
-    "checked_at": "2026-12-30T14:22:36.843927+00:00",
+    "checked_at": "2026-12-30T14:59:09.619740+00:00",
     "early_views": null
   },
   {
@@ -161,7 +161,7 @@
     "views": 9,
     "likes": 1,
     "comments": 0,
-    "checked_at": "2026-12-30T14:22:36.843932+00:00",
+    "checked_at": "2026-12-30T14:59:09.619745+00:00",
     "early_views": null
   },
   {
@@ -176,7 +176,7 @@
     "views": 3,
     "likes": 0,
     "comments": 0,
-    "checked_at": "2026-12-30T14:22:36.843936+00:00",
+    "checked_at": "2026-12-30T14:59:09.619749+00:00",
     "early_views": null
   },
   {
@@ -188,10 +188,10 @@
     "url": "https://www.youtube.com/watch?v=fE2PRBxAlMA",
     "style": "hindi",
     "published_at": "2026-12-30T17:00:00+05:00",
-    "views": 4,
+    "views": 1,
     "likes": 0,
     "comments": 0,
-    "checked_at": "2026-12-30T14:22:36.843941+00:00",
+    "checked_at": "2026-12-30T14:59:09.619754+00:00",
     "early_views": null
   },
   {
@@ -206,7 +206,7 @@
     "views": 0,
     "likes": 0,
     "comments": 0,
-    "checked_at": "2026-12-30T14:22:36.843945+00:00",
+    "checked_at": "2026-12-30T14:59:09.619758+00:00",
     "early_views": null
   },
   {
@@ -218,10 +218,10 @@
     "url": "https://www.youtube.com/watch?v=m5WXcxXcbQ0",
     "style": "hindi",
     "published_at": "2026-12-30T16:00:00+05:00",
-    "views": 0,
-    "likes": 0,
+    "views": 2,
+    "likes": 2,
     "comments": 0,
-    "checked_at": "2026-12-30T14:22:36.843950+00:00",
+    "checked_at": "2026-12-30T14:59:09.619762+00:00",
     "early_views": null
   },
   {
@@ -236,7 +236,7 @@
     "likes": 1,
     "comments": 0,
     "shares": 1,
-    "checked_at": "2026-12-30T14:22:35.269966+00:00",
+    "checked_at": "2026-12-30T14:59:07.716523+00:00",
     "early_views": 36
   },
   {
@@ -251,7 +251,7 @@
     "likes": 0,
     "comments": 0,
     "shares": 0,
-    "checked_at": "2026-12-30T14:22:35.269966+00:00",
+    "checked_at": "2026-12-30T14:59:07.716523+00:00",
     "early_views": 28
   },
   {
@@ -266,7 +266,7 @@
     "likes": 0,
     "comments": 0,
     "shares": 0,
-    "checked_at": "2026-12-30T14:22:35.269966+00:00",
+    "checked_at": "2026-12-30T14:59:07.716523+00:00",
     "early_views": 41
   },
   {
@@ -281,7 +281,7 @@
     "likes": 1,
     "comments": 0,
     "shares": 0,
-    "checked_at": "2026-12-30T14:22:35.269966+00:00",
+    "checked_at": "2026-12-30T14:59:07.716523+00:00",
     "early_views": 227
   },
   {
@@ -296,7 +296,7 @@
     "likes": 0,
     "comments": 0,
     "shares": 0,
-    "checked_at": "2026-12-30T14:22:35.269966+00:00",
+    "checked_at": "2026-12-30T14:59:07.716523+00:00",
     "early_views": 111
   },
   {
@@ -308,10 +308,10 @@
     "url": "https://www.tiktok.com/@bubutoonss/video/7723620214440611080",
     "published_at": "2026-12-26T19:30:00+05:00",
     "views": 304,
-    "likes": 4,
+    "likes": 5,
     "comments": 0,
     "shares": 3,
-    "checked_at": "2026-12-30T14:22:35.269966+00:00",
+    "checked_at": "2026-12-30T14:59:07.716523+00:00",
     "early_views": 213
   },
   {
@@ -326,7 +326,7 @@
     "likes": 0,
     "comments": 0,
     "shares": 0,
-    "checked_at": "2026-12-30T14:22:35.269966+00:00",
+    "checked_at": "2026-12-30T14:59:07.716523+00:00",
     "early_views": 7
   },
   {
@@ -341,7 +341,7 @@
     "likes": 1,
     "comments": 0,
     "shares": 0,
-    "checked_at": "2026-12-30T14:22:35.269966+00:00",
+    "checked_at": "2026-12-30T14:59:07.716523+00:00",
     "early_views": 2
   },
   {
@@ -356,7 +356,7 @@
     "likes": 0,
     "comments": 0,
     "shares": 0,
-    "checked_at": "2026-12-30T14:22:35.269966+00:00",
+    "checked_at": "2026-12-30T14:59:07.716523+00:00",
     "early_views": 3
   },
   {
@@ -371,7 +371,7 @@
     "likes": 0,
     "comments": 0,
     "shares": 0,
-    "checked_at": "2026-12-30T14:22:35.269966+00:00",
+    "checked_at": "2026-12-30T14:59:07.716523+00:00",
     "early_views": 4
   },
   {
@@ -386,7 +386,7 @@
     "likes": 1,
     "comments": 0,
     "shares": 0,
-    "checked_at": "2026-12-30T14:22:35.269966+00:00",
+    "checked_at": "2026-12-30T14:59:07.716523+00:00",
     "early_views": 4
   },
   {
@@ -401,7 +401,7 @@
     "likes": 1,
     "comments": 0,
     "shares": 0,
-    "checked_at": "2026-12-30T14:22:35.269966+00:00",
+    "checked_at": "2026-12-30T14:59:07.716523+00:00",
     "early_views": 5
   },
   {
@@ -416,7 +416,7 @@
     "likes": 0,
     "comments": 0,
     "shares": 0,
-    "checked_at": "2026-12-30T14:22:35.269966+00:00",
+    "checked_at": "2026-12-30T14:59:07.716523+00:00",
     "early_views": 10
   },
   {
@@ -431,7 +431,7 @@
     "likes": 1,
     "comments": 0,
     "shares": 0,
-    "checked_at": "2026-12-30T14:22:35.269966+00:00",
+    "checked_at": "2026-12-30T14:59:07.716523+00:00",
     "early_views": 4
   },
   {
@@ -446,7 +446,7 @@
     "likes": 1,
     "comments": 0,
     "shares": 0,
-    "checked_at": "2026-12-30T14:22:35.269966+00:00",
+    "checked_at": "2026-12-30T14:59:07.716523+00:00",
     "early_views": 4
   },
   {
@@ -461,7 +461,7 @@
     "likes": 1,
     "comments": 0,
     "shares": 0,
-    "checked_at": "2026-12-30T14:22:35.269966+00:00",
+    "checked_at": "2026-12-30T14:59:07.716523+00:00",
     "early_views": 15
   },
   {
@@ -476,7 +476,7 @@
     "likes": 0,
     "comments": 0,
     "shares": 0,
-    "checked_at": "2026-12-30T14:22:35.269966+00:00",
+    "checked_at": "2026-12-30T14:59:07.716523+00:00",
     "early_views": 6
   },
   {
@@ -491,7 +491,7 @@
     "likes": 0,
     "comments": 0,
     "shares": 0,
-    "checked_at": "2026-12-30T14:22:35.269966+00:00",
+    "checked_at": "2026-12-30T14:59:07.716523+00:00",
     "early_views": 5
   },
   {
@@ -506,7 +506,7 @@
     "likes": 0,
     "comments": 0,
     "shares": 0,
-    "checked_at": "2026-12-30T14:22:35.269966+00:00",
+    "checked_at": "2026-12-30T14:59:07.716523+00:00",
     "early_views": 8
   },
   {
@@ -521,8 +521,8 @@
     "likes": 1,
     "comments": 0,
     "shares": 0,
-    "checked_at": "2026-12-30T14:22:35.269966+00:00",
-    "early_views": null
+    "checked_at": "2026-12-30T14:59:07.716523+00:00",
+    "early_views": 41
   },
   {
     "production_id": "doc2-20261227-hidden-world-e326a727-part-05",
@@ -536,7 +536,7 @@
     "likes": 2,
     "comments": 0,
     "shares": 0,
-    "checked_at": "2026-12-30T14:22:35.269966+00:00",
+    "checked_at": "2026-12-30T14:59:07.716523+00:00",
     "early_views": null
   },
   {
@@ -551,7 +551,7 @@
     "likes": 3,
     "comments": 0,
     "shares": 0,
-    "checked_at": "2026-12-30T14:22:35.269966+00:00",
+    "checked_at": "2026-12-30T14:59:07.716523+00:00",
     "early_views": null
   },
   {
@@ -566,7 +566,7 @@
     "likes": 0,
     "comments": 0,
     "shares": 0,
-    "checked_at": "2026-12-30T14:22:35.269966+00:00",
+    "checked_at": "2026-12-30T14:59:07.716523+00:00",
     "early_views": null
   },
   {
@@ -581,7 +581,7 @@
     "likes": 0,
     "comments": 0,
     "shares": 0,
-    "checked_at": "2026-12-30T14:22:35.269966+00:00",
+    "checked_at": "2026-12-30T14:59:07.716523+00:00",
     "early_views": null
   },
   {
@@ -596,7 +596,7 @@
     "likes": 0,
     "comments": 0,
     "shares": 0,
-    "checked_at": "2026-12-30T14:22:35.269966+00:00",
+    "checked_at": "2026-12-30T14:59:07.716523+00:00",
     "early_views": null
   },
   {
@@ -611,7 +611,7 @@
     "likes": 1,
     "comments": 0,
     "shares": 0,
-    "checked_at": "2026-12-30T14:22:35.269966+00:00",
+    "checked_at": "2026-12-30T14:59:07.716523+00:00",
     "early_views": null
   },
   {
@@ -626,7 +626,7 @@
     "likes": 1,
     "comments": 0,
     "shares": 0,
-    "checked_at": "2026-12-30T14:22:35.269966+00:00",
+    "checked_at": "2026-12-30T14:59:07.716523+00:00",
     "early_views": null
   },
   {
@@ -641,7 +641,7 @@
     "likes": 0,
     "comments": 0,
     "shares": 0,
-    "checked_at": "2026-12-30T14:22:35.269966+00:00",
+    "checked_at": "2026-12-30T14:59:07.716523+00:00",
     "early_views": null
   },
   {
@@ -656,7 +656,7 @@
     "likes": 0,
     "comments": 0,
     "shares": 0,
-    "checked_at": "2026-12-30T14:22:35.269966+00:00",
+    "checked_at": "2026-12-30T14:59:07.716523+00:00",
     "early_views": null
   },
   {
@@ -671,7 +671,7 @@
     "likes": 0,
     "comments": 0,
     "shares": 0,
-    "checked_at": "2026-12-30T14:22:35.269966+00:00",
+    "checked_at": "2026-12-30T14:59:07.716523+00:00",
     "early_views": null
   },
   {
@@ -686,7 +686,7 @@
     "likes": 1,
     "comments": 0,
     "shares": 0,
-    "checked_at": "2026-12-30T14:22:35.269966+00:00",
+    "checked_at": "2026-12-30T14:59:07.716523+00:00",
     "early_views": null
   },
   {
@@ -701,7 +701,7 @@
     "likes": 0,
     "comments": 0,
     "shares": 0,
-    "checked_at": "2026-12-30T14:22:35.269966+00:00",
+    "checked_at": "2026-12-30T14:59:07.716523+00:00",
     "early_views": null
   },
   {
@@ -716,7 +716,7 @@
     "likes": 0,
     "comments": 0,
     "shares": 0,
-    "checked_at": "2026-12-30T14:22:35.269966+00:00",
+    "checked_at": "2026-12-30T14:59:07.716523+00:00",
     "early_views": null
   },
   {
@@ -731,7 +731,7 @@
     "likes": 0,
     "comments": 0,
     "shares": 0,
-    "checked_at": "2026-12-30T14:22:35.269966+00:00",
+    "checked_at": "2026-12-30T14:59:07.716523+00:00",
     "early_views": null
   },
   {
@@ -742,11 +742,11 @@
     "title": "D. B. Cooper: The Man Who Jumped and Vanished | Part 1/6",
     "url": "https://www.tiktok.com/@bubutoonss/video/7725081353779465479",
     "published_at": "2026-12-30T18:00:00+05:00",
-    "views": 1,
+    "views": 2,
     "likes": 0,
     "comments": 0,
     "shares": 0,
-    "checked_at": "2026-12-30T14:22:35.269966+00:00",
+    "checked_at": "2026-12-30T14:59:07.716523+00:00",
     "early_views": null
   },
   {
@@ -761,7 +761,7 @@
     "likes": 0,
     "comments": 0,
     "shares": 0,
-    "checked_at": "2026-12-30T14:22:35.269966+00:00",
+    "checked_at": "2026-12-30T14:59:07.716523+00:00",
     "early_views": null
   }
 ]
