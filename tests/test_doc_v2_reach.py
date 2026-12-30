@@ -51,10 +51,10 @@ class Reach(unittest.TestCase):
     def test_tiktok_captions_take_turns_until_the_views_decide(self):
         make = lambda k: seo_scheduler.build_platform_seo("The Sealed Tomb", "History", "The door was sealed.", "s", ["Qin tomb", "emperor", "China", "history"], [{"title": "W", "url": "https://x"}], mode="clip", part=(1, 6), subject="Qin Tomb", roman="Darwaza band tha.", tiktok=k)
         self.assertTrue(make("english")["tiktok"]["caption"].startswith("Qin Tomb: ")); self.assertTrue(make("roman")["tiktok"]["caption"].startswith("Darwaza band tha.")); self.assertTrue(make("english")["instagram"]["caption"].startswith("Darwaza")); self.assertTrue(all(c["passed"] for c in make("english")["checks"]))
-        L = seo_learning; self.assertEqual([L.tiktok_opening([], {}, n) for n in (1, 2, 3, 4)], ["english", "roman", "english", "roman"])
+        L = seo_learning; self.assertEqual([L.tiktok_opening([], {}, n) for n in (1, 2, 3, 4)], ["english", "english", "english", "roman"])
         def seen(films, e, r): return [{"platform": "tiktok", "mode": "clip", "production_id": f"f{f}-part-0{n}", "url": f"https://t/video/{f}{n}", "text": "Poori kahani" if n % 2 == 0 else "Qin"} for f in range(films) for n in range(1, 7)], {"videos": {f"{f}{n}": {"by_age": {"24": e if n % 2 else r}} for f in range(films) for n in range(1, 7)}}
         self.assertEqual([L.tiktok_opening(*seen(3, 200, 5), n) for n in (1, 2, 3, 4)], ["english"] * 3 + ["roman"]); self.assertEqual(L.tiktok_opening(*seen(3, 5, 200), 1), "roman")
-        self.assertEqual(L.tiktok_opening(*seen(2, 200, 5), 2), "roman"); self.assertEqual(L.tiktok_opening(*seen(3, 6, 5), 2), "roman")          # too few films, or no clear difference
+        self.assertEqual(L.tiktok_opening(*seen(2, 5, 200), 1), "english"); self.assertEqual(L.tiktok_opening(*seen(3, 5, 6), 1), "english")          # too few films, or no clear difference
 
     def test_every_film_leads_to_the_list_of_full_films_once(self):
         calls, saved = [], []

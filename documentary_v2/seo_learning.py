@@ -67,7 +67,7 @@ def tiktok_opening(rows: list[dict[str, Any]], stats: dict[str, Any], turn: int)
         films.setdefault(r["production_id"].rsplit("-part-", 1)[0], {}).setdefault("roman" if "Poori kahani" in r.get("text", "") else "english", []).append(n)
     both = [f for f in films.values() if len(f) == 2][-10:]; mean = {k: statistics.mean(n for f in both for n in f[k]) for k in ("english", "roman")} if len(both) >= ENOUGH else {}
     best = max(mean, key=mean.get) if mean and max(mean.values()) >= 1.5 * max(1, min(mean.values())) else ""; other = {"english": "roman", "roman": "english"}
-    return (other[best] if turn % 4 == 0 else best) if best else ("english" if turn % 2 else "roman")
+    best = best or "english"; return other[best] if turn % 4 == 0 else best      # before there is a comparison: all 12 posts that opened in Roman Urdu stayed at 10 views or less, 8 of 22 English ones passed 28 (30 December 2026)
 
 
 def next_style(style: str, mode: str) -> str:

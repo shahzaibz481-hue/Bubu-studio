@@ -132,7 +132,7 @@ def build_platform_seo(topic_title: str, category_title: str, hook: str, summary
     tags = _tags([subject, f"{subject} documentary", f"{subject} urdu", f"{subject} hindi", *found, *kw, "Urdu documentary", "documentary in Urdu", category_title], yl["tags"])
     body = lambda room, *blocks: _blocks(room, [b for b in blocks if b]); social = lambda x, *letters: body(x["caption"], f"{roman} | {lead}" if roman else lead, f"{hook}\n{subject} documentary in Urdu / Hindi.", *letters, f"{easy if roman else ask}\n{follow}", tag(x["hashtags"], word(subject), "#documentary", "#urdu", "#hindi"))
     # TikTok had marked all 18 posts as English, although the voice is Urdu, and it recommends by language: its captions became everyday Urdu in English letters. Of the first seven none
-    # passed 10 views and TikTok filed four of them under games and cartoons; so half the posts of a film open in English again and the views decide (`seo_learning.tiktok_opening`).
+    # passed 10 views and TikTok filed four of them under games and cartoons; so most posts of a film open in English again and the views decide (`seo_learning.tiktok_opening`).
     more = f"Part {part[0] + 1} bhi dekho, follow karo." if mode == "clip" and part[0] < part[1] else "Roz ek nayi kahani ke liye follow karo."
     # TikTok refused both posts that carried the line in Urdu and Hindi letters (26 Dec 2026) and took the ones without it.
     out = {
