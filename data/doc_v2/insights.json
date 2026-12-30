@@ -1,15 +1,7 @@
 {
-  "checked_at": "2026-12-29T22:57:58.003485+00:00",
+  "checked_at": "2026-12-30T02:19:08.626859+00:00",
   "available": true,
   "days": [
-    {
-      "day": "2026-12-01",
-      "views": 0,
-      "estimatedMinutesWatched": 0,
-      "averageViewPercentage": 0,
-      "subscribersGained": 0,
-      "subscribersLost": 0
-    },
     {
       "day": "2026-12-02",
       "views": 8,
