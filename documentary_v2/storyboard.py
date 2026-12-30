@@ -21,6 +21,18 @@ SIZE = {"main": 54, "short": 66, "clip": 58, "sample": 54}
 PAUSE = {"main": (.40, .30), "sample": (.40, .30), "short": (.16, .12)}   # silence added after a question, and before the last line of a chapter
 
 
+BREATH = {"main": (.30, .48, .72, .66), "sample": (.30, .48, .72, .66), "short": (.18, .28, .42, .36)}   # lines said in one breath: silence before "and", "but", "then"; between other lines; after a question; before the last line of a chapter
+LINKED = re.compile(r"(?:اور|لیکن|مگر|پھر|تو|کیونکہ|یعنی|بلکہ|جبکہ)(?![\u0620-\u065f\u066e-\u06d3])")
+
+
+def breath(lines: list[dict[str, Any]], mode: str) -> list[float]:
+    """The silence after each line, as a storyteller leaves it: short where the next line carries on, long where the listener should think."""
+    on, plain, think, last = BREATH[mode]; out = []
+    for j, x in enumerate(lines[:-1]):
+        out.append((think if x["ur"].rstrip().endswith("؟") else last if j == len(lines) - 2 else on if LINKED.match(lines[j + 1]["ur"].strip()) else plain) - GAP[mode])
+    return [*out, 0.0]
+
+
 def is_question(text: str) -> bool: return all(x.rstrip().endswith("؟") for x in sentences(text)) and len(text.split()) <= 14
 
 
@@ -45,11 +57,19 @@ def tone(text: str, first: bool, last: bool, who: str = "narrator") -> dict[str,
 
 def narrate(sections: list[dict[str, Any]], mode: str, folder: Path, say: Callable[..., dict[str, Any]], long: bool = False) -> dict[str, Any]:
     """Speak every line; if the film would miss its length rule, re-speak at a slightly different pace."""
-    folder.mkdir(parents=True, exist_ok=True); rate = 0
-    rest = [[PAUSE[mode][0] * x["ur"].rstrip().endswith("؟") + PAUSE[mode][1] * (j == len(c["lines"]) - 2) if j < len(c["lines"]) - 1 else 0.0 for j, x in enumerate(c["lines"])] for c in sections]; roles = [speakers(c["lines"]) for c in sections]
+    folder.mkdir(parents=True, exist_ok=True); rate = 0; roles = [speakers(c["lines"]) for c in sections]; one_breath = getattr(say, "together", None)
+    rest = [breath(c["lines"], mode) if one_breath else [PAUSE[mode][0] * x["ur"].rstrip().endswith("؟") + PAUSE[mode][1] * (j == len(c["lines"]) - 2) if j < len(c["lines"]) - 1 else 0.0 for j, x in enumerate(c["lines"])] for c in sections]
     n = sum(len(c["lines"]) for c in sections); pauses = LEAD[mode] + TAIL[mode] + n * GAP[mode] + (len(sections) - 1) * CHAPTER_GAP + sum(map(sum, rest))
+
+    def chapter(i: int, lines: list[dict[str, Any]]) -> list[dict[str, Any]]:
+        wavs = [folder / f"{i:02d}_{j:02d}.wav" for j in range(len(lines))]; own = [j for j, who in enumerate(roles[i]) if who == "narrator"]
+        said = dict(zip(own, one_breath([lines[j] for j in own], [wavs[j] for j in own], rate=rate - 2, pitch=-8))) if one_breath else {}
+        for j, x in enumerate(lines):
+            if j not in said: k = tone(x["ur"], j == 0, j == len(lines) - 1, roles[i][j]); said[j] = say(x["ur"], wavs[j], hi=x.get("hi", ""), rate=rate + k.pop("pace"), **k)
+        return [{**said[j], "pause": rest[i][j]} for j in range(len(lines))]
+
     for attempt in range(4):
-        clips = [[{**say(x["ur"], folder / f"{i:02d}_{j:02d}.wav", hi=x.get("hi", ""), rate=rate + (k := tone(x["ur"], j == 0, j == len(c["lines"]) - 1, roles[i][j])).pop("pace"), **k), "pause": rest[i][j]} for j, x in enumerate(c["lines"])] for i, c in enumerate(sections)]
+        clips = [chapter(i, c["lines"]) for i, c in enumerate(sections)]
         speech = sum(k["duration"] for c in clips for k in c); total = speech + pauses; lo, hi, aim = LONG if long else SAFE[mode]
         if lo <= total <= hi: return {"clips": clips, "rate": rate, "total": total, "gap": 0.0}
         if rate == -10 and (extra := (lo + .5 - total) / n) <= .35 and total < lo: return {"clips": clips, "rate": rate, "total": lo + .5, "gap": extra}   # breathe a little longer between sentences

@@ -29,6 +29,21 @@ class EverydayVoiceTest(unittest.TestCase):
         for t in ("In 1883 a mountain exploded.", "It was evening. The sky turned blood red.", "27 August 1883. It is morning.", "This story begins in 1976.", "Stop, do you know how Apple grew?"[6:]): self.assertTrue(everyday.weak_hook({"en": t, "ur": "ایک"}), t)
         self.assertEqual(everyday.weak_hook({"en": "People heard cannon fire. But there was no cannon.", "ur": "لوگوں نے توپ کی آواز سنی۔"}), "")
 
+    def test_a_chapter_is_spoken_in_one_breath(self):
+        from documentary_v2 import storyboard as B, voice as V
+        self.assertEqual(V.shares(["एक दो।", "तीन, चार।"], ["एक", "दो", "ती", "न", "चार"]), [0, 2]); self.assertEqual(V.shares(["एक दो।", "तीन।"], ["एक", "बहुतसारे", "तीन"]), [])
+        L = [{"ur": u, "hi": "एक"} for u in ("ایک تھا۔", "اور دوسرا۔", "تیسرا کون تھا؟", "پتا نہیں۔", "ختم۔")]; wait = [round(x + B.GAP["main"], 2) for x in B.breath(L, "main")]
+        self.assertEqual(wait[:4], [.3, .48, .72, .66])      # carries on, new thought, time to think, before the end
+        asked = []
+        def say(text, wav, **k): asked.append(text); return {"duration": 5.0, "engine": "x", "marks": []}
+        def together(lines, wavs, **k): asked.append(len(lines)); return [{"duration": 5.0, "engine": "x", "marks": []} for _ in lines]
+        say.together = together
+        with tempfile.TemporaryDirectory() as d: r = B.narrate([{"lines": L}] * 8, "main", Path(d), say)
+        self.assertEqual(asked[:2], [4, "تیسرا کون تھا؟"]); self.assertEqual([len(c) for c in r["clips"]], [5] * 8)
+        say.together = lambda *a, **k: []; asked.clear()      # the voice could not: every line is said by itself
+        with tempfile.TemporaryDirectory() as d: B.narrate([{"lines": L}] * 8, "main", Path(d), say)
+        self.assertEqual(len(asked), 40)
+
     def test_scripts_use_the_english_words_people_say(self):
         a = everyday.mixed({"ur": "ایک کاغذ، اور مسافر جہاز کے مسافر۔", "hi": "एक काग़ज़, और मुसाफ़िर जहाज़ के मुसाफ़िर।", "en": "x"})
         self.assertEqual(a["ur"], "ایک paper، اور passenger جہاز کے passengers۔"); self.assertEqual(a["hi"], "एक पेपर, और पैसेंजर जहाज़ के पैसेंजर्स।"); self.assertEqual(everyday.mixed(a), a)
