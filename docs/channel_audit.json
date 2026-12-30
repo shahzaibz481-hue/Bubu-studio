@@ -5,7 +5,7 @@
  "country": "PK",
  "created": "2016-05-20T01:03:49Z",
  "stats": {
-  "viewCount": "10963",
+  "viewCount": "10972",
   "subscriberCount": "37",
   "hiddenSubscriberCount": false,
   "videoCount": "79"
@@ -45,7 +45,7 @@
    "reject": null,
    "publishAt": null,
    "kids": false,
-   "views": 1,
+   "views": 0,
    "likes": 0,
    "comments": 0,
    "tags": 14,
@@ -61,8 +61,8 @@
    "reject": null,
    "publishAt": null,
    "kids": false,
-   "views": 0,
-   "likes": 0,
+   "views": 2,
+   "likes": 2,
    "comments": 0,
    "tags": 14,
    "desc_len": 1477
@@ -77,7 +77,7 @@
    "reject": null,
    "publishAt": null,
    "kids": false,
-   "views": 9,
+   "views": 8,
    "likes": 1,
    "comments": 0,
    "tags": 20,
@@ -93,7 +93,7 @@
    "reject": null,
    "publishAt": null,
    "kids": false,
-   "views": 32,
+   "views": 31,
    "likes": 0,
    "comments": 0,
    "tags": 20,
@@ -1316,5 +1316,5 @@
    "desc_len": 1222
   }
  ],
- "checked": "2026-12-30T14:28:27Z"
+ "checked": "2026-12-30T15:23:05Z"
 }

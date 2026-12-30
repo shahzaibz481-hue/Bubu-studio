@@ -1,6 +1,18 @@
 {
- "updated": "2026-12-30T14:28:27Z",
+ "updated": "2026-12-30T15:23:06Z",
  "videos": [
+  {
+   "id": "1158489077057295",
+   "title": "D. B. Cooper: The Man Who Jumped and Vanished",
+   "url": "https://www.facebook.com/reel/1158489077057295/",
+   "created": "2026-12-30T03:08:04+0000",
+   "published": true,
+   "scheduled": null,
+   "length": 228.958,
+   "likes": 0,
+   "comments": 0,
+   "views": 1
+  },
   {
    "id": "41104671072512116",
    "title": "An 8-Year-Old Found the Stolen Money",
@@ -47,7 +59,7 @@
    "length": 223.917,
    "likes": 0,
    "comments": 0,
-   "views": 116
+   "views": 119
   },
   {
    "id": "3006394863087490",
@@ -893,11 +905,6 @@
  "likes": 1021,
  "total_views": 104,
  "history": [
-  {
-   "t": "2026-12-15T00:00Z",
-   "followers": 1022,
-   "views": 0
-  },
   {
    "t": "2026-12-15T03:00Z",
    "followers": 1022,
@@ -2570,6 +2577,11 @@
   },
   {
    "t": "2026-12-30T14:00Z",
+   "followers": 1021,
+   "views": 104
+  },
+  {
+   "t": "2026-12-30T15:00Z",
    "followers": 1021,
    "views": 104
   }
