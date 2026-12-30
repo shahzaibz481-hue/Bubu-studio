@@ -4,11 +4,16 @@ from __future__ import annotations
 import subprocess
 import wave
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 
 SR = 48000
-AMBIENCE = {"terrain": "wind", "drain": "water", "great_bath": "water", "ocean_ship": "sea", "mountains": "wind", "excavation": "wind", "desert_pyramid": "wind", "ancient_city": "wind", "radio_dishes": "night", "modern_city": "hum", "factory": "hum"}
+AMBIENCE = {"terrain": "wind", "drain": "water", "great_bath": "water", "ocean_ship": "sea", "mountains": "wind", "excavation": "wind", "desert_pyramid": "wind", "ancient_city": "wind", "radio_dishes": "night", "modern_city": "hum", "factory": "hum",
+    "lighthouse": "sea", "ship_deck": "sea", "lifeboat": "sea", "ice_ship": "wind", "ice_camp": "wind", "castle": "wind", "clay_army": "wind", "desert_drive": "wind", "tulip_field": "wind", "canal_town": "water", "river_city": "water", "cave": "water",
+    "deep_sea": "deep", "under_ice": "deep", "diving_ball": "deep", "cave_jungle": "night", "jungle_temple": "night", "night_village": "night", "airplane": "hum", "train": "hum", "rocket": "hum", "mission_control": "hum"}      # space, maps, charts and photographs have no sound of their own
+AIR = -25.0      # the surroundings against the narrator, in dB: heard, never in the way (the music lies at -17 while he speaks)
+BEDS = {"water": (350, 2600, 2.6, -1), "sea": (120, 900, .22, 1), "wind": (180, 700, .13, 0), "night": (2500, 5200, 5, -8), "hum": (70, 260, .4, 1), "deep": (45, 170, .1, 3), "rain": (1100, 7000, .3, -3)}      # band in Hz, swell, dB
 SCALES = {  # root Hz and mode, chosen per category mood
     "history-civilizations": (146.83, (0, 1, 4, 5, 7, 8, 10)), "mystery-unsolved": (130.81, (0, 2, 3, 5, 7, 8, 11)), "science-universe": (110.0, (0, 2, 4, 6, 7, 9, 11)),
     "real-stories-events": (146.83, (0, 2, 3, 5, 7, 8, 10)), "business-billionaires": (130.81, (0, 2, 4, 5, 7, 9, 10)), "hidden-world-geography": (123.47, (0, 2, 3, 5, 7, 9, 10))}
@@ -58,6 +63,22 @@ def score(seconds: float, category: str, cuts: list[float], chapters: list[float
     f = min(n, SR * 2); ramp = np.linspace(1, 0, f, dtype=np.float32); L[-f:] *= ramp; R[-f:] *= ramp; st = np.stack([L, R], 1); return st / max(1e-6, np.abs(st).max()) * .8 if notes else st
 
 
+def air(seconds: float, ambience: list[tuple[float, float, str]], seed: int = 11) -> np.ndarray:
+    """The sound of the place itself, softly, only where the scene has one: wind, sea, water, rain, crickets. Loudness 1 is the narrator's; neighbouring scenes with the same sound run through without a gap."""
+    n = int(seconds * SR); out = np.zeros((n, 2), np.float32); rng = np.random.default_rng(seed); runs: list[list[Any]] = []
+    for a, z, scene in ambience:
+        kind = scene if scene in BEDS else AMBIENCE.get(scene)
+        if not kind: continue
+        if runs and runs[-1][2] == kind and a - runs[-1][1] < .1: runs[-1][1] = z
+        else: runs.append([a, z, kind])
+    for a, z, kind in runs:
+        lo, hi, swell, db = BEDS[kind]; s, e = int(a * SR), min(n, int(z * SR)); m = e - s
+        if m < SR: continue
+        x = np.arange(m, dtype=np.float32) / SR; soft = np.clip(np.minimum(x, m / SR - x) / .8, 0, 1) * (.8 + .2 * np.sin(2 * np.pi * swell * x))
+        for c in (0, 1): b = _band(m, lo, hi, rng); out[s:e, c] = b / (np.sqrt((b ** 2).mean()) + 1e-9) * soft * 10 ** ((AIR + db) / 20)
+    return out
+
+
 def write_wav(path: Path, x: np.ndarray) -> None:
     with wave.open(str(path), "wb") as w: w.setnchannels(x.shape[1] if x.ndim > 1 else 1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(x, -1, 1) * 32767).astype("<i2").tobytes())
 
@@ -105,12 +126,14 @@ def follow(voice: np.ndarray, music: np.ndarray) -> np.ndarray:
     return out * g[:, None]
 
 
-def mix(voice: Path, effects: Path, out: Path, music: np.ndarray | None = None) -> None:
+def mix(voice: Path, effects: Path, out: Path, music: np.ndarray | None = None, place: np.ndarray | None = None) -> None:
     """Narration on top; the music follows it; then +6 dB (twice the level), as the owner asked."""
     clean, bed = out.with_name("narration.wav"), out.with_name("bed.wav")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(voice), "-af", "highpass=f=75,acompressor=threshold=-20dB:ratio=2.6:attack=8:release=140,volume=3dB", str(clean)], check=True)
     v, x = read_wav(clean)[:, 0], read_wav(effects); n = min(len(v), len(x))
     write_wav(bed, follow(v, x) if music is None else follow(v, music)[:n] + x[:n] * .4)
+    if place is not None and place.any():
+        count = n // STEP; w = _loudness(v[:n], count); talk = w > 10 ** (-42 / 20); level = float(np.sqrt((w[talk] ** 2).mean())) if talk.any() else .1; m = min(n, len(place)); b = read_wav(bed); b[:m] += place[:m] * level; write_wav(bed, b)
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(clean), "-i", str(bed), "-filter_complex",
         "[0:a]aformat=channel_layouts=stereo[v];[v][1:a]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-15:TP=-1.5:LRA=9,volume=6dB,alimiter=limit=0.84:attack=4:release=60:level=0,aresample=48000[a]",
         "-map", "[a]", "-ac", "2", str(out)], check=True)

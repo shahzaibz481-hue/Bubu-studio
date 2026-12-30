@@ -522,10 +522,10 @@ def soundtrack(pack: dict[str, Any], v: dict[str, Any], work: Path, out: Path) -
     """Write voice.wav and mix.wav for the whole video. Returns the start time of every shot."""
     from documentary_v2 import composer, sound_mix
     audio = work / "bundle" / "audio" / v["id"]; sound_mix.voice_track([(x["start"], audio / x["wav"]) for x in v["lines"]], v["duration"], out / "voice.wav"); at, cuts, amb = 0, [], []
-    for s in v["shots"]: cuts.append(at / v["fps"]); amb.append((at / v["fps"], (at + s["frames"]) / v["fps"], s["scene"])); at += s["frames"]
+    for s in v["shots"]: cuts.append(at / v["fps"]); amb.append((at / v["fps"], (at + s["frames"]) / v["fps"], "rain" if ((s.get("params") or {}).get("fine") or {}).get("rain") else s["scene"])); at += s["frames"]
     short = v["mode"] == "short"; played = composer.play(v["duration"], pack["category_slug"], v["chapter_starts"][1:], f"{pack['id']}:{v['id']}", short, out)
-    alone = load(DATA / "new_look.json", {}).get("music_only") is True      # the owner, 30 December 2026: one voice and the background music, nothing else
-    sound_mix.write_wav(out / "effects.wav", sound_mix.score(v["duration"], pack["category_slug"], [] if alone else cuts[1:], [] if alone else v["chapter_starts"][1:], [] if alone else amb, 2.0 if short else 1.0, notes=played is None)); sound_mix.mix(out / "voice.wav", out / "effects.wav", out / "mix.wav", played)
+    alone = load(DATA / "new_look.json", {}).get("music_only") is True      # the owner, 30 December 2026: one voice, the background music, and softly the sound of the place where a scene has one; no whooshes
+    sound_mix.write_wav(out / "effects.wav", sound_mix.score(v["duration"], pack["category_slug"], [] if alone else cuts[1:], [] if alone else v["chapter_starts"][1:], [] if alone else amb, 2.0 if short else 1.0, notes=played is None)); sound_mix.mix(out / "voice.wav", out / "effects.wav", out / "mix.wav", played, sound_mix.air(v["duration"], amb) if alone else None)
     return cuts
 
 

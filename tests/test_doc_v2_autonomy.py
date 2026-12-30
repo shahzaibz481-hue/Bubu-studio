@@ -50,7 +50,9 @@ class EverydayVoiceTest(unittest.TestCase):
         self.assertTrue(all(v.startswith(("en-US-", "ur-PK-")) and v in V.SPARE for v, _, _ in V.NARRATORS.values())); self.assertFalse(hasattr(V, "LISTENER"))
         with tempfile.TemporaryDirectory() as d, patch("documentary_v2.composer.play", return_value=np.zeros((48000 * 3, 2), np.float32)), patch.object(sound_mix, "voice_track"), patch.object(sound_mix, "mix"):
             out = Path(d); v = {"id": "main", "mode": "main", "fps": 24, "duration": 3.0, "lines": [], "chapter_starts": [0.0, 1.5], "shots": [{"frames": 36, "scene": "terrain"}, {"frames": 36, "scene": "ocean_ship"}]}
-            A.soundtrack({"id": "x", "category_slug": "history-civilizations"}, v, out, out); self.assertEqual(np.abs(sound_mix.read_wav(out / "effects.wav")).max(), 0)      # no wind, no waves, no whoosh
+            A.soundtrack({"id": "x", "category_slug": "history-civilizations"}, v, out, out); self.assertEqual(np.abs(sound_mix.read_wav(out / "effects.wav")).max(), 0)      # no whoosh
+        x = sound_mix.air(9.0, [(0, 3, "ocean_ship"), (3, 6, "ocean_ship"), (6, 9, "map3d")]); loud = lambda a, b: 20 * np.log10(np.sqrt((x[int(a * 48000):int(b * 48000)] ** 2).mean()) + 1e-9)
+        self.assertTrue(-30 < loud(1, 5) < -20 and -30 < loud(2.7, 3.3) < -20); self.assertLess(loud(6.1, 9), -100); self.assertTrue(sound_mix.air(3.0, [(0, 3, "rain")]).any()); self.assertFalse(sound_mix.air(3.0, [(0, 3, "planet")]).any())      # the sea softly and without a gap, silence over a map and in space
 
     def test_words_the_narrator_says_rightly_only_in_another_spelling(self):
         self.assertEqual(spoken.real_z("एक ज़ोर का ख़त्म"), "एक زور का ختم"); self.assertEqual(spoken.real_z("डेढ़ मिनट, ज़ोरदार"), "डेड़ मिनट, زोरदार")
