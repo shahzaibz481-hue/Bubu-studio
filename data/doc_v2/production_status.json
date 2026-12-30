@@ -662,5 +662,30 @@
     "updated_at": "2026-12-30T16:13:07.402658+00:00",
     "slices": 41,
     "new_look": true
+  },
+  {
+    "production_id": "doc2-20261230-real-stories-b97c291d",
+    "started_at": "2026-12-30T16:14:40.108552+00:00",
+    "status": "running",
+    "attempts": 1,
+    "stages": {
+      "research": {
+        "status": "done",
+        "at": "2026-12-30T16:14:40.108576+00:00"
+      },
+      "script": {
+        "status": "done",
+        "at": "2026-12-30T16:14:40.110881+00:00"
+      },
+      "fact_check": {
+        "status": "done",
+        "at": "2026-12-30T16:14:40.112867+00:00"
+      }
+    },
+    "log": [],
+    "title": "Apollo 13: The Explosion 330,000 km From Home",
+    "pack_id": "apollo-13-explosion-in-space",
+    "category_slug": "real-stories-events",
+    "updated_at": "2026-12-30T16:14:40.112856+00:00"
   }
 ]
