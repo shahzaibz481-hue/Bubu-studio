@@ -1,37 +1,38 @@
 {
- "made": "2026-12-30 19:12 PKT",
- "today": "2026-12-30",
+ "made": "2026-12-31 00:37 PKT",
+ "today": "2026-12-31",
  "platforms": {
   "youtube": {
    "available": true,
    "reason": null,
-   "updated": "2026-12-30T13:35:17Z",
+   "updated": "2026-12-30T19:29:20Z",
    "followers": 37,
    "yesterday": {
-    "date": "2026-12-29",
-    "views": 116,
+    "date": "2026-12-30",
+    "views": 65,
     "new_followers": 0,
     "followers": 37,
-    "shorts_views": 107,
-    "long_views": 5,
+    "shorts_views": 60,
+    "long_views": 7,
     "likes": 1,
     "comments": 0
    },
    "day_before": {
-    "date": "2026-12-28",
-    "views": 48,
+    "date": "2026-12-29",
+    "views": 116,
     "new_followers": 0
    },
-   "views_change_pct": 141.7,
+   "views_change_pct": -44.0,
    "best_video_yesterday": {
-    "id": "TKkjILUug1w",
-    "title": "There Is a Giant Lake Under This Ice",
-    "views": 50
+    "id": "24E5nAM7y3Y",
+    "title": "इस गली के नीचे साढ़े चार हज़ार साल पुराना एक राज़ है | Mohenjo-daro",
+    "views": 32
    },
    "last_7_days": {
-    "views": 391,
+    "views": 418,
     "new_followers": 0,
-    "note": "no data from 2026-12-15 to compare with yet"
+    "views_growth_pct": -70.2,
+    "followers_growth_pct": 0.0
    },
    "last_30_days": null
   },
@@ -50,15 +51,15 @@
    "note": "no complete day saved yet"
   }
  },
- "total_views_yesterday": 116,
+ "total_views_yesterday": 65,
  "total_counts": [
   "youtube"
  ],
  "best_video_yesterday": {
   "platform": "youtube",
-  "id": "TKkjILUug1w",
-  "title": "There Is a Giant Lake Under This Ice",
-  "views": 50
+  "id": "24E5nAM7y3Y",
+  "title": "इस गली के नीचे साढ़े चार हज़ार साल पुराना एक राज़ है | Mohenjo-daro",
+  "views": 32
  },
  "posting": {
   "date": "2026-12-27",
