@@ -562,20 +562,20 @@
   {
     "production_id": "doc2-20261229-mystery-unso-a46eef17",
     "started_at": "2026-12-29T19:47:26.819454+00:00",
-    "status": "needs_attention",
-    "attempts": 1,
+    "status": "running",
+    "attempts": 2,
     "stages": {
       "research": {
         "status": "done",
-        "at": "2026-12-29T19:47:26.819481+00:00"
+        "at": "2026-12-30T00:35:32.979765+00:00"
       },
       "script": {
         "status": "done",
-        "at": "2026-12-29T19:47:26.821723+00:00"
+        "at": "2026-12-30T00:35:32.983157+00:00"
       },
       "fact_check": {
         "status": "done",
-        "at": "2026-12-29T19:47:26.822998+00:00"
+        "at": "2026-12-30T00:35:32.984509+00:00"
       },
       "storyboard": {
         "status": "done",
@@ -621,7 +621,7 @@
     "title": "D. B. Cooper: The Man Who Jumped and Vanished",
     "pack_id": "db-cooper-vanished-hijacker",
     "category_slug": "mystery-unsolved",
-    "updated_at": "2026-12-30T00:34:39.346218+00:00",
+    "updated_at": "2026-12-30T00:35:32.984501+00:00",
     "slices": 42
   }
 ]
