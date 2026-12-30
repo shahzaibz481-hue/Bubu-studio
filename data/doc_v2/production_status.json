@@ -562,7 +562,7 @@
   {
     "production_id": "doc2-20261229-mystery-unso-a46eef17",
     "started_at": "2026-12-29T19:47:26.819454+00:00",
-    "status": "running",
+    "status": "needs_attention",
     "attempts": 1,
     "stages": {
       "research": {
@@ -587,14 +587,38 @@
       },
       "render": {
         "status": "running",
-        "at": "2026-12-29T19:47:51.880814+00:00"
+        "at": "2026-12-30T00:27:20.781891+00:00"
+      },
+      "assembly": {
+        "status": "done",
+        "at": "2026-12-30T00:27:20.783329+00:00"
+      },
+      "quality_check": {
+        "status": "failed",
+        "at": "2026-12-30T00:27:20.784667+00:00",
+        "error": "main: credible_sources: 2 source URLs supplied; 0 from trusted domains. Requires 2+ sources, and 1 trusted for main films."
+      },
+      "review": {
+        "status": "failed",
+        "at": "2026-12-30T00:27:20.786103+00:00"
       }
     },
-    "log": [],
+    "log": [
+      {
+        "at": "2026-12-30T00:27:20.784671+00:00",
+        "stage": "quality_check",
+        "error": "main: credible_sources: 2 source URLs supplied; 0 from trusted domains. Requires 2+ sources, and 1 trusted for main films."
+      },
+      {
+        "at": "2026-12-30T00:27:20.786107+00:00",
+        "stage": "review",
+        "error": ""
+      }
+    ],
     "title": "D. B. Cooper: The Man Who Jumped and Vanished",
     "pack_id": "db-cooper-vanished-hijacker",
     "category_slug": "mystery-unsolved",
-    "updated_at": "2026-12-29T19:47:51.880806+00:00",
+    "updated_at": "2026-12-30T00:27:20.786094+00:00",
     "slices": 42
   }
 ]
