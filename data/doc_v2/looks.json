@@ -4485,5 +4485,725 @@
       "fe70e7c0fd009cc09dc0bce0b8d0fd907498f910f910fd90f760fd00fd42fd42",
       "ef60ff00bd80bd81f8e0b8a0f9907c98fab0fa90f9b0f540fa04f880fa40f980"
     ]
+  },
+  {
+    "pid": "doc2-20261230-real-stories-06ea85b4",
+    "pack_id": "apollo-13-explosion-in-space",
+    "title": "Apollo 13: The Explosion 330,000 km From Home",
+    "palette": "lagoon",
+    "ways": "pic_hall+pic_table",
+    "scenes": [
+      "globe",
+      "mission_control",
+      "moon_ship",
+      "planet",
+      "rocket"
+    ],
+    "pictures": [
+      "Apollo13 CommandModule Kansas",
+      "Apollo 13 Crew before launch - S70-34767",
+      "1970 Mission Control Apollo 13",
+      "Apollo13 apparatus",
+      "Jim Lovell newspaper",
+      "APOLLO 13 LITHIUM HYDROXIDE CANISTER",
+      "Control Display from Apollo 13 (4521400865)",
+      "Duct Tape to the Rescue for Apollo 13 (53505472911)",
+      "Apollo 15 Moon Mission Command Module Endeavour 1",
+      "Apollo 15 Moon Mission Command Module Endeavour 3",
+      "Apollo 15 Moon Mission Command Module Endeavour 2",
+      "Apollo 15 Moon Mission Command Module Endeavour 4"
+    ],
+    "shots": [
+      [
+        {
+          "scene": "moon_ship",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "leak": true,
+            "fine": {
+              "rain": 0,
+              "cinema": 1
+            }
+          },
+          "at": 0.0
+        },
+        {
+          "scene": "planet",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "fine": {
+              "rain": 0,
+              "cinema": 1
+            }
+          },
+          "at": 1.0
+        },
+        {
+          "scene": "pic_depth",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p09.jpg",
+            "credit": "James St. John, CC BY 2.0, Wikimedia Commons",
+            "tone": [
+              0.165,
+              0.541,
+              0.576
+            ],
+            "mood": "spray"
+          },
+          "at": 2.0
+        },
+        {
+          "scene": "moon_ship",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "leak": true,
+            "fine": {
+              "rain": 0,
+              "cinema": 1
+            }
+          },
+          "at": 3.0
+        },
+        {
+          "scene": "pic_hall",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p07.jpg",
+            "credit": "Steve Jurvetson from Los Altos, USA, CC BY 2.0, Wikimedia Commons",
+            "tone": [
+              0.165,
+              0.541,
+              0.576
+            ],
+            "mood": "spray",
+            "more": [
+              "look/p05.jpg",
+              "look/p03.jpg",
+              "look/p04.jpg",
+              "look/p09.jpg"
+            ]
+          },
+          "at": 4.412
+        }
+      ],
+      [
+        {
+          "scene": "timeline",
+          "cam": 0,
+          "weight": 1.2,
+          "params": {
+            "events": [
+              {
+                "when": "11 April",
+                "label": "Launch"
+              },
+              {
+                "when": "13 April",
+                "label": "Explosion"
+              },
+              {
+                "when": "17 April",
+                "label": "Home"
+              }
+            ]
+          },
+          "at": 0.0
+        },
+        {
+          "scene": "rocket",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "fine": {
+              "rain": 0,
+              "cinema": 1
+            }
+          },
+          "at": 1.0
+        },
+        {
+          "scene": "pic_hall",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p04.jpg",
+            "credit": "Kim Dismukes, public domain, Wikimedia Commons",
+            "tone": [
+              0.165,
+              0.541,
+              0.576
+            ],
+            "mood": "spray",
+            "more": [
+              "look/p05.jpg",
+              "look/p08.jpg",
+              "look/p02.jpg",
+              "look/p03.jpg"
+            ]
+          },
+          "at": 3.0
+        },
+        {
+          "scene": "mission_control",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "fine": {
+              "rain": 0,
+              "cinema": 1
+            }
+          },
+          "at": 4.0
+        },
+        {
+          "scene": "pic_depth",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p02.jpg",
+            "credit": "NASA, public domain, Wikimedia Commons",
+            "tone": [
+              0.165,
+              0.541,
+              0.576
+            ],
+            "mood": "spray"
+          },
+          "at": 5.0
+        }
+      ],
+      [
+        {
+          "scene": "moon_ship",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "leak": true,
+            "fine": {
+              "rain": 0,
+              "cinema": 1
+            }
+          },
+          "at": 0.0
+        },
+        {
+          "scene": "pic_hall",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p05.jpg",
+            "credit": "NASA, public domain, Wikimedia Commons",
+            "tone": [
+              0.165,
+              0.541,
+              0.576
+            ],
+            "mood": "spray",
+            "more": [
+              "look/p04.jpg",
+              "look/p02.jpg",
+              "look/p06.jpg",
+              "look/p07.jpg"
+            ]
+          },
+          "at": 1.0
+        },
+        {
+          "scene": "pic_depth",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p06.jpg",
+            "credit": "Vybr8, public domain, Wikimedia Commons",
+            "tone": [
+              0.165,
+              0.541,
+              0.576
+            ],
+            "mood": "spray"
+          },
+          "at": 2.0
+        },
+        {
+          "scene": "mission_control",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "fine": {
+              "rain": 0,
+              "cinema": 1
+            }
+          },
+          "at": 3.5
+        },
+        {
+          "scene": "moon_ship",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "leak": true,
+            "mirror": true,
+            "fine": {
+              "rain": 0,
+              "cinema": 1
+            }
+          },
+          "at": 5.0
+        }
+      ],
+      [
+        {
+          "scene": "moon_ship",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "mirror": true,
+            "fine": {
+              "rain": 0,
+              "cinema": 1
+            }
+          },
+          "at": 0.0
+        },
+        {
+          "scene": "bars",
+          "cam": 0,
+          "weight": 1.1,
+          "params": {
+            "title": "The Moon ship",
+            "values": [
+              2,
+              4
+            ],
+            "labels": [
+              "Built for (days)",
+              "Needed (days)"
+            ],
+            "unit": "days"
+          },
+          "at": 1.0
+        },
+        {
+          "scene": "pic_table",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p10.jpg",
+            "credit": "James St. John, CC BY 2.0, Wikimedia Commons",
+            "tone": [
+              0.165,
+              0.541,
+              0.576
+            ],
+            "mood": "spray",
+            "more": [
+              "look/p03.jpg",
+              "look/p04.jpg",
+              "look/p05.jpg",
+              "look/p06.jpg"
+            ]
+          },
+          "at": 3.474
+        },
+        {
+          "scene": "moon_ship",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "fine": {
+              "rain": 0,
+              "cinema": 1
+            }
+          },
+          "at": 4.0
+        },
+        {
+          "scene": "moon_ship",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "mirror": true,
+            "fine": {
+              "rain": 0,
+              "cinema": 1
+            }
+          },
+          "at": 5.0
+        }
+      ],
+      [
+        {
+          "scene": "mission_control",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "fine": {
+              "rain": 0,
+              "cinema": 1
+            }
+          },
+          "at": 0.0
+        },
+        {
+          "scene": "pic_hall",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p01.jpg",
+            "credit": "HrAtsuo, CC0, Wikimedia Commons",
+            "tone": [
+              0.165,
+              0.541,
+              0.576
+            ],
+            "mood": "spray",
+            "more": [
+              "look/p05.jpg",
+              "look/p06.jpg",
+              "look/p02.jpg",
+              "look/p03.jpg"
+            ]
+          },
+          "at": 1.0
+        },
+        {
+          "scene": "mission_control",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "mirror": true,
+            "fine": {
+              "rain": 0,
+              "cinema": 1
+            }
+          },
+          "at": 2.0
+        },
+        {
+          "scene": "pic_depth",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p06d.jpg",
+            "credit": "Vybr8, public domain, Wikimedia Commons",
+            "tone": [
+              0.165,
+              0.541,
+              0.576
+            ],
+            "mood": "spray"
+          },
+          "at": 3.471
+        },
+        {
+          "scene": "mission_control",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "mirror": true,
+            "fine": {
+              "rain": 0,
+              "cinema": 1
+            }
+          },
+          "at": 4.0
+        }
+      ],
+      [
+        {
+          "scene": "mission_control",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "mirror": true,
+            "fine": {
+              "rain": 0,
+              "cinema": 1
+            }
+          },
+          "at": 0.0
+        },
+        {
+          "scene": "pic_table",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p08.jpg",
+            "credit": "jurvetson, CC BY 2.0, Wikimedia Commons",
+            "tone": [
+              0.165,
+              0.541,
+              0.576
+            ],
+            "mood": "spray",
+            "more": [
+              "look/p05.jpg",
+              "look/p02.jpg",
+              "look/p04.jpg",
+              "look/p09.jpg"
+            ]
+          },
+          "at": 1.0
+        },
+        {
+          "scene": "mission_control",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "fine": {
+              "rain": 0,
+              "cinema": 1
+            }
+          },
+          "at": 3.0
+        },
+        {
+          "scene": "moon_ship",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "fine": {
+              "rain": 0,
+              "cinema": 1
+            }
+          },
+          "at": 3.8
+        },
+        {
+          "scene": "pic_depth",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p11.jpg",
+            "credit": "James St. John, CC BY 2.0, Wikimedia Commons",
+            "tone": [
+              0.165,
+              0.541,
+              0.576
+            ],
+            "mood": "spray"
+          },
+          "at": 5.0
+        }
+      ],
+      [
+        {
+          "scene": "globe",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "fine": {
+              "rain": 0,
+              "cinema": 1
+            }
+          },
+          "at": 0.0
+        },
+        {
+          "scene": "planet",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "mirror": true,
+            "fine": {
+              "rain": 0,
+              "cinema": 1
+            }
+          },
+          "at": 1.158
+        },
+        {
+          "scene": "globe",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "fine": {
+              "rain": 0,
+              "cinema": 1
+            }
+          },
+          "at": 2.0
+        },
+        {
+          "scene": "moon_ship",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "fine": {
+              "rain": 0,
+              "cinema": 1
+            }
+          },
+          "at": 4.0
+        },
+        {
+          "scene": "pic_depth",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p05d.jpg",
+            "credit": "NASA, public domain, Wikimedia Commons",
+            "tone": [
+              0.165,
+              0.541,
+              0.576
+            ],
+            "mood": "spray"
+          },
+          "at": 5.0
+        }
+      ],
+      [
+        {
+          "scene": "moon_ship",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "fine": {
+              "rain": 0,
+              "cinema": 1
+            }
+          },
+          "at": 0.0
+        },
+        {
+          "scene": "moon_ship",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "leak": true,
+            "fine": {
+              "rain": 0,
+              "cinema": 1
+            }
+          },
+          "at": 1.429
+        },
+        {
+          "scene": "pic_hall",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p12.jpg",
+            "credit": "James St. John, CC BY 2.0, Wikimedia Commons",
+            "tone": [
+              0.165,
+              0.541,
+              0.576
+            ],
+            "mood": "spray",
+            "more": [
+              "look/p05.jpg",
+              "look/p04.jpg",
+              "look/p06.jpg",
+              "look/p08.jpg"
+            ]
+          },
+          "at": 3.0
+        },
+        {
+          "scene": "mission_control",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "fine": {
+              "rain": 0,
+              "cinema": 1
+            }
+          },
+          "at": 5.0
+        },
+        {
+          "scene": "moon_ship",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "fine": {
+              "rain": 0,
+              "cinema": 1
+            }
+          },
+          "at": 6.0
+        }
+      ],
+      [
+        {
+          "scene": "pic_depth",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p03.jpg",
+            "credit": "NASA, public domain, Wikimedia Commons",
+            "tone": [
+              0.165,
+              0.541,
+              0.576
+            ],
+            "mood": "spray",
+            "hook": true
+          },
+          "at": 0.0
+        },
+        {
+          "scene": "mission_control",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "fine": {
+              "rain": 0,
+              "cinema": 1
+            }
+          },
+          "at": 1.0
+        },
+        {
+          "scene": "moon_ship",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "leak": true,
+            "fine": {
+              "rain": 0,
+              "cinema": 1
+            }
+          },
+          "at": 2.0
+        },
+        {
+          "scene": "pic_depth",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p04d.jpg",
+            "credit": "Kim Dismukes, public domain, Wikimedia Commons",
+            "tone": [
+              0.165,
+              0.541,
+              0.576
+            ],
+            "mood": "spray"
+          },
+          "at": 4.0
+        },
+        {
+          "scene": "moon_ship",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "fine": {
+              "rain": 0,
+              "cinema": 1
+            }
+          },
+          "at": 6.0
+        }
+      ]
+    ]
   }
 ]
