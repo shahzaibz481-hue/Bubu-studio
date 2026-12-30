@@ -762,10 +762,29 @@
         "views": 2
       }
     },
-    "doc2-20261229-mystery-unso-a46eef17-part-02|tiktok": {},
-    "doc2-20261229-mystery-unso-a46eef17|facebook": {},
-    "doc2-20261229-mystery-unso-a46eef17-part-04|tiktok": {},
-    "doc2-20261229-mystery-unso-a46eef17-part-03|tiktok": {}
+    "doc2-20261229-mystery-unso-a46eef17-part-02|tiktok": {
+      "6": {
+        "views": 1
+      }
+    },
+    "doc2-20261229-mystery-unso-a46eef17|facebook": {
+      "6": {
+        "views": 1,
+        "likes": 0,
+        "comments": 0
+      }
+    },
+    "doc2-20261229-mystery-unso-a46eef17-part-04|tiktok": {
+      "6": {
+        "views": 4
+      }
+    },
+    "doc2-20261229-mystery-unso-a46eef17-part-03|tiktok": {
+      "6": {
+        "views": 2
+      }
+    },
+    "doc2-20261229-mystery-unso-a46eef17-part-05|tiktok": {}
   },
   "days": {
     "2026-12-28": {
@@ -885,7 +904,7 @@
     "2026-12-31": {
       "youtube": {
         "videos": 15,
-        "views": 207,
+        "views": 211,
         "likes": 6,
         "comments": 0,
         "shares": 0,
@@ -893,8 +912,8 @@
         "followers": 37
       },
       "tiktok": {
-        "videos": 38,
-        "views": 1383,
+        "videos": 39,
+        "views": 1385,
         "likes": 22,
         "comments": 0,
         "shares": 4,
