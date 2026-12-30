@@ -130,6 +130,16 @@ class Decisions(unittest.TestCase):
                 "sys.meta_path.insert(0, B())\nimport documentary_v2.publisher, documentary_v2.auto_producer, documentary_v2.inspection, documentary_v2.caretaker, documentary_v2.team, documentary_v2.growth")
         done = subprocess.run([sys.executable, "-c", code], cwd=ROOT, capture_output=True, text=True); self.assertEqual(done.returncode, 0, done.stderr[-600:])
 
+    def test_every_look_the_owner_approved_is_on_and_needs_no_ai(self):
+        """He asked on 30 December whether all of it goes on by itself. A switch that is turned off by mistake, or a film machine that asks an AI, stops here."""
+        from documentary_v2 import finer, parts
+        look, fine = (json.loads((ROOT / f"data/doc_v2/{n}.json").read_text(encoding="utf-8")) for n in ("new_look", "finer_look")); self.assertTrue(look["approved"] is True and fine["approved"] is True)
+        self.assertTrue(parts.close_up() and parts.quick_open() and parts.lively_open())
+        told = {n: finer.told(s, t) for n, s, t in (("rain", "ocean_ship", "The rain fell hard on the ship."), ("fog", "mountains", "Thick fog covered the hills."), ("dust", "desert_pyramid", "Trucks drove through the desert dust."), ("cinema", "moon_ship", "The ship flew on."))}
+        for name, seen in told.items(): self.assertTrue(seen.get(name), (name, seen))
+        self.assertFalse(finer.told("mountains", "The hills were quiet.").get("fog")); self.assertEqual(finer.hour("At sunset the light went out."), "gold")
+        work = (ROOT / ".github/workflows/doc-v2-daily-pipeline.yml").read_text(encoding="utf-8"); self.assertNotRegex(work, r"(?i)anthropic|openai|gemini|claude|vidiq|secrets\.")
+
     def test_incomplete_videos_never_enter_the_queue(self):
         for bad in (dict(is_test_only=True), dict(size_mb=105), dict(duration_seconds=24), dict(video_url=""), dict(sources=[]), dict(render_engine="unverified"), dict(qc_passed=False), dict(output_resolution="1280x720")):
             with self.subTest(bad), self.assertRaises(ValueError): self.m.submit_for_review(video(production_id="new", **bad))
