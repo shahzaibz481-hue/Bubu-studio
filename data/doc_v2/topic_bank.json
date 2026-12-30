@@ -9768,7 +9768,8 @@
         "about": "Second highest mountain on Earth",
         "kind": "Eight-thousanders",
         "readers": 63672,
-        "languages": 106
+        "languages": 106,
+        "refused": "2026-12-30"
       },
       {
         "title": "Mariana Trench",
@@ -9805,7 +9806,8 @@
         "about": "Freshwater rift lake in Russia",
         "kind": "Lakes of Russia",
         "readers": 51312,
-        "languages": 169
+        "languages": 169,
+        "refused": "2026-12-30"
       },
       {
         "title": "Mount Fuji",
@@ -9842,7 +9844,8 @@
         "about": "Oceanic division",
         "kind": "Extreme points of Earth",
         "readers": 46926,
-        "languages": 251
+        "languages": 251,
+        "refused": "2026-12-30"
       },
       {
         "title": "Galápagos Islands",
@@ -9878,7 +9881,8 @@
         "about": "Lake in Eurasia",
         "kind": "Lakes of Russia",
         "readers": 43250,
-        "languages": 196
+        "languages": 196,
+        "refused": "2026-12-30"
       },
       {
         "title": "Amazon rainforest",
@@ -10007,7 +10011,8 @@
         "about": "Waterfalls between the United States and Canada",
         "kind": "Ship canals",
         "readers": 33447,
-        "languages": 122
+        "languages": 122,
+        "refused": "2026-12-30"
       },
       {
         "title": "British Hong Kong",
@@ -10028,7 +10033,8 @@
         "about": "Easternmost of Great Lakes in North America",
         "kind": "Ship canals",
         "readers": 32492,
-        "languages": 105
+        "languages": 105,
+        "refused": "2026-12-30"
       },
       {
         "title": "Grunge",
@@ -11014,7 +11020,8 @@
         "about": "Administrative subdivision of India from 1652 to 1950",
         "kind": "Coral reefs",
         "readers": 9061,
-        "languages": 32
+        "languages": 32,
+        "refused": "2026-12-30"
       },
       {
         "title": "Auckland Islands",
@@ -11281,7 +11288,8 @@
         "about": "National park in New Mexico, United States",
         "kind": "Limestone caves",
         "readers": 6093,
-        "languages": 48
+        "languages": 48,
+        "refused": "2026-12-30"
       },
       {
         "title": "Fort McMurray",
