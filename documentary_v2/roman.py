@@ -39,8 +39,22 @@ def word(w: str) -> str:
     return re.sub(r"(?<=[aeiou])w(?=$)", "o", out) if n > 1 else out
 
 
-def line(hi: str, ur: str = "") -> str:
-    """The whole line. `ur` is the same line in Urdu letters; its English words keep their English spelling."""
+def bones(w: str) -> str:
+    """The consonants as they sound: "Cooper" and "koopar" are both kpr."""
+    w = re.sub(r"ch", "C", w.lower()); w = re.sub(r"ph", "f", re.sub(r"ck|c|q", "k", w)); return re.sub(r"(.)\1+", r"\1", re.sub(r"[^a-zC]|[aeiouhwy]", "", w))
+
+
+def names(said: str, en: str) -> str:
+    """Names as English writes them. "Koi ek bhi koopar nikla?" stood in big letters over a film about D. B. Cooper."""
+    known = {m[1] for m in re.finditer(r"(?<![.?!\u201d\"] )(?<!^)\b([A-Z][a-z]{3,})\b", en)}
+    known |= {w for w in re.findall(r"(?:^|[.?!] )([A-Z][a-z]{3,})\b", en) if len(bones(w)) > 2}          # the first word of a sentence may be a name as well
+    for name in sorted(known):
+        said = re.sub(r"(?<![\w])([a-z]{4,})(?![\w])", lambda m: name if len(bones(name)) > 1 and bones(m[1]) == bones(name) and SequenceMatcher(None, re.sub("c", "k", name.lower()), m[1], autojunk=False).ratio() >= (.7 if len(bones(name)) > 2 else .75) and m[1].lower() != name.lower() else m[1], said, flags=re.I)
+    return said
+
+
+def line(hi: str, ur: str = "", en: str = "") -> str:
+    """The whole line. `ur` is the same line in Urdu letters; its English words keep their English spelling. `en` gives the spelling of names."""
     from documentary_v2.pronounce import for_voice
     text = re.sub(r"([कखगजडढफ])़", r"\1़", hi).replace("क़", "क़").replace("ख़", "ख़").replace("ग़", "ग़").replace("ज़", "ज़").replace("ड़", "ड़").replace("ढ़", "ढ़").replace("फ़", "फ़"); near = lambda a, b: SequenceMatcher(None, a, b, autojunk=False).ratio(); known = {k.replace("क़", "क़"): v for k, v in KNOWN.items()}
     tokens = re.findall(r"[\u0900-\u0963\u0966-\u097f]+|[^\u0900-\u0963\u0966-\u097f]+", text); at = [i for i, t in enumerate(tokens) if FULL.match(t)]; made: dict[int, str] = {}; start = 0
@@ -51,4 +65,4 @@ def line(hi: str, ur: str = "") -> str:
             for extra, i in zip(want[1:], at[start:]):
                 if near(extra, tokens[i]) >= .7: made[i] = ""; start += 1
     out = "".join(made[i] if i in made else known.get(t) or word(t) if i in set(at) else t for i, t in enumerate(tokens)); out = re.sub(r"\s+([।,!?.])", r"\1", re.sub(r"\s+", " ", out.replace("।", "."))).strip()
-    return re.sub(r"(^|[.!?]\s+)([a-z])", lambda m: m[1] + m[2].upper(), out)
+    return re.sub(r"(^|[.!?]\s+)([a-z])", lambda m: m[1] + m[2].upper(), names(out, en) if en else out)

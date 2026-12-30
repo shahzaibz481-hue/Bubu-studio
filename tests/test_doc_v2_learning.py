@@ -55,11 +55,13 @@ class Pace(unittest.TestCase):
 
     def test_a_quick_opening_changes_the_view_inside_the_first_sentence(self):
         one = [{"frames": 480, "scene": "great_bath"}]; self.assertEqual(pace.views(one, [0, 7], 24, 0, 480), [(168, 480)]); self.assertEqual(pace.views(one, [0, 7], 24, 0, 480, True)[:2], [(48, 96), (144, 480)])
+        two = [{"frames": 100, "scene": "airplane"}, {"frames": 300, "scene": "coins"}]; self.assertEqual([pace.dark_frames(two, 24, f, 400) for f in (0, 80, 95, 99, 100)], [0, 0, 5, 1, 0]); self.assertIn("trim=start_frame=5", pace.bright_start(two, 24, 95, 400)); self.assertEqual(pace.sweeps(two, 95, 400), []); self.assertEqual(len(pace.sweeps(two, 0, 400)), 1)
+        fast = pace.views(one, [0, 7], 24, 0, 480, True, True); self.assertEqual([b - a for a, b in fast[:2]], [33, 33]); self.assertIn("0.10*lt(on,144)*mod(on,33.6)", pace.moves(one, [0, 7], 24, 0, 480, (1080, 1920), True, True)); self.assertNotIn("0.10*", pace.moves(one, [0, 7], 24, 0, 480, (1080, 1920), True))
         size = (1080, 1920); self.assertIn("0.16*(between(on,48,95)", pace.moves(one, [0, 7], 24, 0, 480, size, True)); self.assertNotIn("0.16*", pace.moves(one, [0, 7], 24, 0, 480, size)); self.assertEqual(pace.moves([{"frames": 240, "scene": "map3d"}], [0], 24, 0, 240, size, True), "")
 
     def test_a_part_begins_with_a_sentence_that_stands_alone(self):
         from documentary_v2 import parts
-        cost = lambda en: parts.opening_cost({"en": en}); self.assertGreater(cost("Then satellites said the same."), cost("The city stood near the river.")); self.assertLess(cost("Imagine standing on the shore."), cost("How many people lived here?")); self.assertEqual(cost("What was it built for?"), 0)
+        cost = lambda en: parts.opening_cost({"en": en}); self.assertGreater(cost("Then satellites said the same."), cost("The city stood near the river.")); self.assertLess(cost("Imagine standing on the shore."), cost("How many people lived here?")); self.assertEqual(cost("What was it built for?"), 4)
         lines = [{"start": k * 5 + .5, "end": k * 5 + 4.5, "en": "Then it went on." if k % 2 else "The city had seven hundred wells."} for k in range(44)]; v = {"lines": lines, "duration": 220.0, "chapter_starts": [0.0]}; at = parts.cut_points(v)
         self.assertEqual(len(at), 7); self.assertTrue(all(any(abs(t + .15 - x["start"]) < .01 and x["en"][:3] == "The" and x["en"][:4] != "Then" for x in lines) for t in at[1:-1]), at); self.assertEqual(parts.cut_points(v, pid="doc2-20261227-x-1"), parts.even_points(v))
         self.assertEqual((parts.badge({"subject": "Mohenjo-daro"}, 3, 6, True), parts.badge({"subject": "Mohenjo-daro"}, 3, 6, False), parts.badge({}, 3, 6, True)), ("Mohenjo-daro  |  Part 3/6", "Part 3/6", "Part 3/6"))

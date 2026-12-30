@@ -61,6 +61,11 @@ class LooksTest(unittest.TestCase):
         found = [name for _, name in places.fitting(cave, cave)]
         self.assertEqual(found[0], "cave_jungle"); self.assertNotIn("jungle_temple", found)
 
+    def test_the_shorts_of_a_day_open_on_different_pictures(self):
+        for name in [k for k in PACKS if any(w in PACKS[k]["id"] for w in ("cooper", "vostok", "kodak"))]:
+            with mock.patch("documentary_v2.relief.fetch", hills): film, _ = looks.dress(PACKS[name], Path(tempfile.mkdtemp()), [], "x", fake(24))
+            first = [(s["scene"], (s.get("params") or {}).get("file")) for s in (sec["shots"][0] for sec in film["shorts"])]; self.assertEqual(len(set(first)), len(first), (name, first))
+
     def test_new_places_wait_for_the_owners_yes(self):
         pack = next(p for p in PACKS.values() if "mohenjo" in p["id"])
         with mock.patch("documentary_v2.relief.fetch", hills): film, _ = looks.dress(pack, Path(tempfile.mkdtemp()), [], "gate", fake(24), new_places=False)

@@ -129,7 +129,7 @@ def dress(pack: dict[str, Any], bundle: Path, remembered: list[dict[str, Any]], 
         nonlocal landed
         if not lands: return None
         k = landed % (4 * len(lands)); g = lands[(k + 1) % len(lands)]; cam = (turns[0] + k // len(lands)) % 4; landed += 1; return {"scene": "terrain", "cam": cam, "weight": 1.0, "params": {**g, "sky": (pal[5], "gold", "day", "dusk")[landed % 4 if landed > 1 else 0], "rings": loud[i], "accent": [min(1.0, c * 1.25) for c in mid], **({"label": ""} if landed > 3 else {})}}
-    needs, plans, said = [], [], {}; film = " ".join(texts); last_shown = {n: k for k, r in enumerate(reversed(near)) for n in reversed(r.get("scenes", []))}; taken: set[tuple[str, int, str]] = {(x["scene"], x.get("cam", 0), sky_of(x)) for r in near for sec in r.get("shots", []) for x in sec if places.modelled(x)}; uses: dict[str, int] = {}; before = ""; mine: set[tuple[str, int, str]] = set(); in_video: set[tuple[str, int, str]] = set(); lately: list[tuple[str, int, str]] = []
+    needs, plans, said = [], [], {}; film = " ".join(texts); last_shown = {n: k for k, r in enumerate(reversed(near)) for n in reversed(r.get("scenes", []))}; taken: set[tuple[str, int, str]] = {(x["scene"], x.get("cam", 0), sky_of(x)) for r in near for sec in r.get("shots", []) for x in sec if places.modelled(x)}; uses: dict[str, int] = {}; before = ""; mine: set[tuple[str, int, str]] = set(); openers: set[str] = set(); short_openers: set[str] = set(); in_video: set[tuple[str, int, str]] = set(); lately: list[tuple[str, int, str]] = []
     def place(now: str, name: str, seed_params: dict[str, Any], avoid: set[tuple[str, int, str]]) -> dict[str, Any] | None:
         """This place from a side, or under a sky, that is not in `avoid`."""
         base, style = places.split(name); n = places.cameras(name); own_sky = seed_params.get("sky") or ""
@@ -147,12 +147,13 @@ def dress(pack: dict[str, Any], bundle: Path, remembered: list[dict[str, Any]], 
         parts = places.beats(sec["lines"], n); n = len(parts); row: list[dict[str, Any] | None] = [None] * n; spoken = [t for _, t in parts]; said.update({(c, j): t for j, t in enumerate(spoken)})
         for k, s in enumerate(own[:n - 1]):      # charts and maps stand where they are spoken about, but never open a video
             free = [j for j in range(int(not main or not c), n) if row[j] is None]; j = max(free, key=lambda q: (places.shows(s, spoken[q]), -abs(q - (k + 1) * n / (len(own) + 1)))); row[j] = s
-        first = row[0] is None
+        first = row[0] is None; by_photo = first and not main and len(pics) >= ENOUGH and not any(places.hits(name, sec["lines"][0]["en"]) for _, name in places.fitting(texts[c], film, tuple(asked)))          # a boy digs in the sand while an aeroplane is shown: when no place fits a Short's first sentence, the photograph that fits it best opens
         while (solid := sum(x is not None for x in row)) < n - (len(pics) > 0):
-            free = [0] if first else [j for j in range(n) if row[j] is None]; first = False
+            free = [0] if first and not by_photo else [j for j in range(int(by_photo), n) if row[j] is None]; first = False
+            if not free: break
             value = {name: points - 2.2 * min(3, uses.get(name, 0)) - 5 * here.get(name, 0) - 3 * (places.split(name)[0] == before and not here) - (3 if (ago := last_shown.get(places.split(name)[0], 99)) < places.RECENT else 1.5 if ago < REST else 0) for points, name in places.fitting(texts[c], film, tuple(asked)) if new_places or places.split(name)[0] in places.OLD_LOOK}; theme = {name for name in value if name in asked or places.hits(name, film) >= 4}
             beside = lambda j: {row[k]["scene"] for k in (j - 1, j + 1) if 0 <= k < n and row[k]}
-            ranked = sorted(((value[name] + 4.5 * min(2, h := places.hits(name, spoken[j])) + 2.5 * (h > 0 and name not in places.COMMON | places.FILLER) - 4 * (not h and name not in theme) - 6 * (places.split(name)[0] in beside(j)), -j, name) for name in value for j in free), reverse=True); told_now = any(places.hits(name, spoken[j]) for name in value for j in free)
+            ranked = sorted(((value[name] + 4.5 * min(2, h := places.hits(name, spoken[j])) + 2.5 * (h > 0 and name not in places.COMMON | places.FILLER) - 4 * (not h and name not in theme) - 6 * (places.split(name)[0] in beside(j)) - 14 * (j == 0 and not main and places.split(name)[0] in openers) - 8 * (j == 0 and not main and not places.hits(name, sec["lines"][0]["en"])), -j, name) for name in value for j in free), reverse=True); told_now = any(places.hits(name, spoken[j]) for name in value for j in free)
             if not told_now and main and c and landed < 2 and (near_ := [j for j in free if re.search(places.LAND, spoken[j], re.I)]) and (land := earth(c)): row[near_[0]] = land; continue
             if solid >= goal and not told_now: break      # what no place can show is left to the photographs
             # A view that nobody has seen; when a subject has few places, one from an earlier film; for a Short at worst one from the documentary. A photograph never takes its place.
@@ -160,14 +161,19 @@ def dress(pack: dict[str, Any], bundle: Path, remembered: list[dict[str, Any]], 
             for avoid, most in ((taken, 2), (mine, 2), (mine, 3), (in_video, 3), (set(lately[-8:]), 3)):
                 for _, j, name in ranked:
                     if solid >= goal and not places.hits(name, spoken[-j]): continue
-                    if here.get(name, 0) >= most: continue
+                    if here.get(name, 0) >= most or j == 0 and not main and len(pics) >= ENOUGH and (places.split(name)[0] in short_openers or not places.hits(name, sec["lines"][0]["en"])): continue
                     w = asked.get(name, {}); x = place(spoken[-j], name, {"cam": w.get("cam", turns[1]), "sky": (w.get("params") or {}).get("sky"), "params": {k: v for k, v in (w.get("params") or {}).items() if k != "sky"}} if w else {}, avoid)
                     if x: here[name] = here.get(name, 0) + 1; before = x["scene"]; row[-j] = x; break
                 if x: break
+            if not x and free == [0] and not by_photo and not main and n > 1: by_photo = True; continue
             if not x: break
         if sum(x is not None for x in row) < goal and not any(x and x["scene"] == "terrain" for x in row) and (land := earth(c)): free = [j for j in range(n) if row[j] is None]; row[max(free, key=lambda q: places.shows(land, spoken[q]))] = land
+        openers |= {row[0]["scene"]} if row[0] and (not c or not main) else set()
+        short_openers |= {row[0]["scene"]} if row[0] and not main else set()
         plans.append(row); needs += [(c, j) for j, x in enumerate(row) if x is None]
     core = imagery.stems(" ".join([subject, pack["title_en"], *pack.get("keywords", [])])); best = sorted((p for p in pics if p["strike"] and imagery.stems(subject) & set(p["words"])), key=lambda p: -(1.5 * len(core & imagery.stems(p["title"])) + p["strike"] / 60)) or pics; chapters = len(out["chapters"]); opening = {c: ((c, plans[c].index(None)), best[k % len(best)]) for k, c in enumerate([0, *range(chapters, len(sections))]) if best and None in plans[c]}      # the first second decides whether people stay: the strongest picture of the subject, another one for every video
+    for c in [c for c in opening if c >= chapters and plans[c][0] is None]:          # a Short that opens on a photograph: the one that belongs to its first sentence
+        spoke = imagery.stems(said[c, 0]); gone = {p["file"] for x, (_, p) in opening.items() if x != c}; opening[c] = ((c, 0), max((p for p in pics if p["file"] not in gone), key=lambda p: (2 * len(spoke & set(p["words"])) + p["strike"] / 60), default=opening[c][1]))
     lead = opening.get(0, (None, None))[1]; given = {opening[0][0]: (lead, False)} if lead else {}; kept = {p["file"] for c, (_, p) in opening.items() if c and p is not lead} if len(pics) >= 12 else set(); given |= assign([x for x in needs if x[0] < chapters and x not in given], texts, [p for p in pics if p["file"] not in kept], start=given, said=said); shorts = [x for x in needs if x[0] >= len(out["chapters"])]
     for c in sorted({x[0] for x in shorts}):
         first = {opening[c][0]: (opening[c][1], False)} if c in opening else {}; given |= first | assign([x for x in shorts if x[0] == c and x not in first], texts, pics, 4, given | first, True, said)      # what the documentary has not shown comes first

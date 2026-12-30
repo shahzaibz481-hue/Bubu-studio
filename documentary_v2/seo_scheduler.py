@@ -173,7 +173,7 @@ def comment_question_roman(lines: list[dict[str, Any]]) -> str:
     from documentary_v2 import roman
     asked = comment_question(lines).lower()
     for x in reversed(lines) if asked else ():
-        if asked in x["en"].lower() and (said := re.findall(r"[^।?!]+\?", x.get("hi", ""))): return roman.line(said[-1].strip(), x.get("ur", ""))
+        if asked in x["en"].lower() and (said := re.findall(r"[^।?!]+\?", x.get("hi", ""))): return roman.line(said[-1].strip(), x.get("ur", ""), x["en"])
     return ""
 
 

@@ -13,6 +13,7 @@ from pathlib import Path
 from typing import Any
 
 from documentary_v2 import figures, pace, standards as S
+from documentary_v2.everyday import WEAK_START
 
 TOP = 490          # where the square picture begins on the tall screen; it is 1080 high
 
@@ -21,18 +22,26 @@ HANGING = re.compile(r"^\W*(then|and|but|so|it|its|they|their|he|she|his|her|thi
 SPEAKS = re.compile(r"^\W*(imagine|think|look|you|your|picture|what if|suppose|now (look|imagine|lift|think))\b", re.I)
 
 
+STRIKES = re.compile(r"\b(never|nobody|no one|died|dead|killed|vanish\w*|disappear\w*|explo\w+|bomb|gold|secret|alone|suddenly|(ten |hundred |two hundred )?thousands?|millions?|billions?)\b|\b(?!1\d{3}\b|20\d{2}\b)\d{2,}", re.I)
+
+
 def opening_cost(line: dict[str, Any]) -> float:
     """How badly a part would begin with this sentence, in seconds of uneven length it is worth. A viewer in the feed has not seen the part before it."""
-    said = str(line.get("en", "")); return -4 if SPEAKS.match(said) else 7 if HANGING.match(said) else -3 if said.rstrip().endswith("?") and len(said.split()) > 4 and not re.search(r"\b(it|its|they|them|he|she|him|her|this|that)\b", said, re.I) else 0
+    said = str(line.get("en", "")); return 4 if (WEAK_START.match(said) or said.split("?")[0] != said and len(said.split()) < 7) and not HANGING.match(said) else -4 if SPEAKS.match(said) else 7 if HANGING.match(said) else -3 if said.rstrip().endswith("?") and len(said.split()) > 6 and not re.search(r"\b(it|its|they|them|he|she|him|her|this|that)\b", said, re.I) else -2 if STRIKES.search(said) else 0
+
+
+def scene_at(v: dict[str, Any], t: float) -> str:
+    """What is seen in the second after `t`."""
+    end = 0
+    for s in v.get("shots") or []:
+        end += s["frames"]
+        if end > (t + 1) * v["fps"]: return s["scene"]
+    return ""
 
 
 def on_paper(v: dict[str, Any], t: float) -> float:
     """What it costs to begin a part on a chart or a map: a new viewer has to read before anything happens, and leaves."""
-    end = 0
-    for s in v.get("shots") or []:
-        end += s["frames"]
-        if end > (t + 1) * v["fps"]: return 5 if s["scene"] in pace.DATA_SCENES else 0
-    return 0
+    return 5 if scene_at(v, t) in pace.DATA_SCENES else 0
 
 
 def pause_before(a: dict[str, Any], b: dict[str, Any]) -> float:
@@ -44,14 +53,23 @@ def cut_points(v: dict[str, Any], n: int = S.CLIPS_PER_MAIN, pid: str = "") -> l
     """n + 1 times. Chooses the pauses that give even parts which begin with a sentence that makes sense on its own, preferring a new chapter. `pid`: a finished film."""
     if (made := re.search(r"-(\d{8})-", pid)) and made[1] < "20261228": return even_points(v, n)
     lines, total = v["lines"], v["duration"]; opens = {(t := pause_before(a, b)): opening_cost(b) + on_paper(v, t) for a, b in zip(lines, lines[1:])}; pauses = list(opens); chapters = set(v["chapter_starts"][1:])
-    near = [sorted(pauses, key=lambda t, w=total * k / n: abs(t - w))[:9] for k in range(1, n)]; best = None
-    for pick in itertools.product(*near):
-        at = [0.0, *pick, total]; size = [b - a for a, b in zip(at, at[1:])]
-        if min(size) < S.CLIP_MIN_SECONDS + 1 or max(size) > S.CLIP_MAX_SECONDS - 1: continue
-        score = sum(max(0, abs(x - total / n) - 8) ** 2 + .3 * abs(x - total / n) for x in size) + sum(20 * (opens[t] - (3 if any(abs(t - c) < 1.2 for c in chapters) else 0)) for t in pick)          # up to 8 s longer or shorter costs almost nothing, a weak first sentence costs a lot
-        if best is None or score < best[0]: best = (score, at)
+    share = total / n; seen = {t: scene_at(v, t) for t in (0.0, *pauses)}; cost = {t: 20 * (opens[t] - (3 if any(abs(t - c) < 1.2 for c in chapters) else 0)) for t in pauses}; spare = 20 * -7.0; best: tuple[float, list[float]] | None = None
+    even = lambda x: max(0, abs(x - share) - 12) ** 2 + .3 * abs(x - share)          # up to 12 s longer or shorter costs almost nothing, a weak first sentence costs a lot
+    def go(at: list[float], score: float) -> None:
+        """Every way to cut, left as soon as it cannot become the best one."""
+        nonlocal best
+        left = n - len(at)
+        if best and score + spare * left >= best[0]: return
+        if not left:
+            last = total - at[-1]
+            if S.CLIP_MIN_SECONDS + 1 <= last <= S.CLIP_MAX_SECONDS - 1 and (best is None or score + even(last) < best[0]): best = (score + even(last), at)
+            return
+        for t in sorted((t for t in pauses if abs(t - share * len(at)) < 26 and S.CLIP_MIN_SECONDS + 1 <= t - at[-1] <= S.CLIP_MAX_SECONDS - 1), key=lambda t: cost[t]):
+            again = 170 * bool(seen[t] and seen[t] in {seen[x] for x in at})          # four of the six parts of D. B. Cooper began with the same aeroplane: in a feed they look like one video posted again and again
+            go([*at, t], score + cost[t] + again + even(t - at[-1]))
+    go([0.0], 0.0)
     if best is None: raise RuntimeError("The documentary cannot be cut into six parts between sentences.")
-    return best[1]
+    return [*best[1], total]
 
 
 def even_points(v: dict[str, Any], n: int = S.CLIPS_PER_MAIN) -> list[float]:
@@ -104,6 +122,11 @@ def quick_open() -> bool:
     p = Path("data/doc_v2/new_look.json"); return p.exists() and json.loads(p.read_text(encoding="utf-8")).get("quick_open") is True
 
 
+def lively_open() -> bool:
+    """Every 1.4 instead of 2 seconds a new view, and the camera always moving in, for the first six seconds: only once the owner has seen it and said yes."""
+    p = Path("data/doc_v2/new_look.json"); return p.exists() and json.loads(p.read_text(encoding="utf-8")).get("lively_open") is True
+
+
 def badge(v: dict[str, Any], k: int, n: int, quick: bool) -> str:
     """What stands over a part. With the subject, a viewer who has not seen the part before it knows what this is about."""
     name = str(v.get("subject") or "").strip(); return f"{name}  |  Part {k}/{n}" if quick and 0 < len(name) <= 24 else f"Part {k}/{n}"
@@ -126,7 +149,7 @@ def build(v: dict[str, Any], picture: Path, sound: Path, voice: Path, out: Path,
     for k, (a, b) in enumerate(zip(at, at[1:]), 1):
         p = {**clip_plan(v, a, b, k, n), "next": names[k] if k < (S.CLIPS_PER_MAIN if long else n) else ""}; shown = S.CLIPS_PER_MAIN if long else n; p["parts"] = shown; p["whole"] = long; p["quick"] = quick; d = out / p["id"]; d.mkdir(parents=True, exist_ok=True); start, long = p["first"] / p["fps"], p["duration"]; video = d / f"{p['id']}.mp4"
         B.write_ass(p, p["scene"] or v["title"], credit, d / "captions.ass", badge=badge(v, k, shown, quick), close=close); subs = B.write_subtitles(p, d)
-        last = p["first"] + p["frames"]; lively = pace.bright_start(v["shots"], p["fps"], p["first"], last) + pace.moves(v["shots"], [x["start"] for x in v["lines"]], p["fps"], p["first"], last, (v["width"], v["height"]), quick) + pace.rush(v["shots"], p["first"], last, (v["width"], v["height"]))
+        last = p["first"] + p["frames"]; lively = pace.bright_start(v["shots"], p["fps"], p["first"], last) + pace.moves(v["shots"], [x["start"] for x in v["lines"]], p["fps"], p["first"], last, (v["width"], v["height"]), quick, lively_open()) + pace.rush(v["shots"], p["first"], last, (v["width"], v["height"]))
         graph = f"[0:v]trim=start_frame={p['first']}:end_frame={p['first'] + p['frames']},setpts=PTS-STARTPTS,{pace.vivid((v['width'], v['height']), p['fps'])}{pace.depth((v['width'], v['height']), p['fps'])}{lively}{look(d / 'captions.ass', fonts, close, p['charts'])}[v];[1:a]atrim={start:.4f}:{start + long:.4f},asetpts=PTS-STARTPTS,afade=t=in:d=0.12,afade=t=out:st={max(0, long - .25):.3f}:d=0.25[s]"
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(picture), "-i", str(sound), "-filter_complex", graph, "-map", "[v]", "-map", "[s]", "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-maxrate", "8M", "-bufsize", "12M", "-pix_fmt", "yuv420p", "-r", str(p["fps"]), "-frames:v", str(p["frames"]), "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-t", f"{long:.4f}", "-movflags", "+faststart", str(video)], check=True)
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{start:.4f}", "-t", f"{long:.4f}", "-i", str(voice), str(d / "voice.wav")], check=True)

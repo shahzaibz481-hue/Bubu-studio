@@ -154,12 +154,13 @@ def end_card(plan: dict[str, Any]) -> tuple[str, str]:
 def first_words(plan: dict[str, Any]) -> tuple[str, float]:
     """What the narrator says first, to be read in the first second by viewers without sound: everyday Urdu in English letters, and when it goes."""
     from documentary_v2 import roman
-    if plan.get("quick") and plan["mode"] == "clip":          # a part begins in the middle of the story: its own question makes a new viewer curious
+    from documentary_v2.parts import opening_cost
+    if plan.get("quick") and plan["mode"] == "clip" and not (plan.get("lines") and opening_cost(plan["lines"][0]) <= -2):          # a strong first sentence is its own hook, and the big words then say what the voice says; otherwise a part begins in the middle of the story: its own question makes a new viewer curious
         for q in plan.get("lines") or []:
-            if q["ur"].rstrip().endswith("؟") and q.get("hi") and len(q["ur"].split()) > 3 and len(asked := roman.line(q["hi"], q["ur"])) <= 62: return asked, 3.6
+            if q["ur"].rstrip().endswith("؟") and q.get("hi") and len(q["ur"].split()) > 3 and len(asked := roman.line(q["hi"], q["ur"], q.get("en", ""))) <= 62: return asked, 3.6
     x = next(iter(plan.get("lines") or []), None)
     if not x or not x.get("hi"): return "", 0.0
-    said = roman.line(x["hi"], x.get("ur", "")); short = ""
+    said = roman.line(x["hi"], x.get("ur", ""), x.get("en", "")); short = ""
     for piece in re.findall(r"[^.!?,]+[.!?,]*", said):          # whole sentences or clauses, as many as can be read at a glance
         if short and len(short) + len(piece) > 62: break
         short += piece

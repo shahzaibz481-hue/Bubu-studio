@@ -34,6 +34,14 @@ class Reach(unittest.TestCase):
         for p in ("tiktok", "instagram", "facebook"): self.assertIn(f"{asked} Comment mein batao.", make(1, asked)[p]["caption"])
         self.assertEqual(len({make(n, "")["tiktok"]["caption"].split("Comment mein")[0].strip().split("\n")[-1] for n in (1, 2, 3)}), 3)          # parts without a question do not all ask the same
 
+    def test_parts_begin_with_different_pictures_and_strong_sentences(self):
+        fps, plain, strong = 24, "The people walked along the road.", "A bomb killed two thousand people."; lines = [{"start": k * 5 + .5, "end": k * 5 + 4.5, "en": strong if k % 4 == 1 else plain} for k in range(48)]; scenes = ["airplane", "coins", "airplane", "mountains", "airplane", "harbour", "airplane", "cave", "airplane", "desert", "airplane", "river"]
+        v = {"lines": lines, "duration": 240.0, "fps": fps, "chapter_starts": [0.0], "shots": [{"frames": 20 * fps, "scene": s} for s in scenes]}; at = parts.cut_points(v); first = [parts.scene_at(v, t) for t in at[:-1]]
+        self.assertEqual(len(set(first)), 6, first); self.assertTrue(all(parts.S.CLIP_MIN_SECONDS < b - a < parts.S.CLIP_MAX_SECONDS for a, b in zip(at, at[1:]))); self.assertLess(parts.opening_cost({"en": strong}), parts.opening_cost({"en": plain})); self.assertGreater(parts.opening_cost({"en": "How long was the trip?"}), 0)
+
+    def test_names_keep_their_english_spelling(self):
+        self.assertEqual(roman.line("क्या कोई एक भी कूपर निकला?", "", "Did any one of them turn out to be Cooper?"), "Kya koi ek bhi Cooper nikla?"); self.assertEqual(roman.line("कूपर ने कहा", "", "Cooper said it."), "Cooper ne kaha"); self.assertEqual(roman.names("Kahani khatam", "The boy Khanh came back."), "Kahani khatam")
+
     def test_tiktok_captions_take_turns_until_the_views_decide(self):
         make = lambda k: seo_scheduler.build_platform_seo("The Sealed Tomb", "History", "The door was sealed.", "s", ["Qin tomb", "emperor", "China", "history"], [{"title": "W", "url": "https://x"}], mode="clip", part=(1, 6), subject="Qin Tomb", roman="Darwaza band tha.", tiktok=k)
         self.assertTrue(make("english")["tiktok"]["caption"].startswith("Qin Tomb: ")); self.assertTrue(make("roman")["tiktok"]["caption"].startswith("Darwaza band tha.")); self.assertTrue(make("english")["instagram"]["caption"].startswith("Darwaza")); self.assertTrue(all(c["passed"] for c in make("english")["checks"]))
