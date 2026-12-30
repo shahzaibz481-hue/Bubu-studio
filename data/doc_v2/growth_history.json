@@ -305,6 +305,12 @@
       },
       "48": {
         "views": 4
+      },
+      "72": {
+        "views": 4,
+        "likes": 1,
+        "comments": 0,
+        "shares": 0
       }
     },
     "doc2-20261226-hidden-world-f2467d59-short-01|tiktok": {
@@ -508,6 +514,9 @@
     "doc2-20261227-hidden-world-e326a727-part-04|tiktok": {
       "24": {
         "views": 41
+      },
+      "48": {
+        "views": 41
       }
     },
     "doc2-20261227-hidden-world-e326a727-part-05|tiktok": {
@@ -636,7 +645,8 @@
     "doc2-20261229-mystery-unso-a46eef17-short-02|tiktok": {},
     "doc2-20261229-mystery-unso-a46eef17-short-02|youtube": {},
     "doc2-20261229-mystery-unso-a46eef17-part-01|tiktok": {},
-    "doc2-20261229-mystery-unso-a46eef17-part-02|tiktok": {}
+    "doc2-20261229-mystery-unso-a46eef17-part-02|tiktok": {},
+    "doc2-20261229-mystery-unso-a46eef17|facebook": {}
   },
   "days": {
     "2026-12-28": {
@@ -718,8 +728,8 @@
     "2026-12-30": {
       "youtube": {
         "videos": 15,
-        "views": 199,
-        "likes": 4,
+        "views": 198,
+        "likes": 6,
         "comments": 0,
         "shares": 0,
         "watch_minutes": 13,
@@ -727,8 +737,8 @@
       },
       "tiktok": {
         "videos": 36,
-        "views": 1369,
-        "likes": 21,
+        "views": 1370,
+        "likes": 22,
         "comments": 0,
         "shares": 4,
         "watch_minutes": null,
@@ -744,12 +754,12 @@
         "followers": null
       },
       "facebook": {
-        "videos": 6,
-        "views": 223,
+        "videos": 7,
+        "views": 225,
         "likes": 1,
         "comments": 2,
         "shares": null,
-        "watch_minutes": 12.9,
+        "watch_minutes": 13.7,
         "followers": 1021
       }
     }
