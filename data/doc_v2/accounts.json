@@ -19,14 +19,14 @@
     "connected": true,
     "channel_made_for_kids": null,
     "route": "vidiq",
-    "checked_at": "2026-12-30T06:21:57.973660+00:00"
+    "checked_at": "2026-12-30T06:24:32.334686+00:00"
   },
   "facebook": {
     "name": "Bubu Toons",
     "handle": "https://www.facebook.com/1277090715692566",
     "connected": true,
     "route": "api",
-    "checked_at": "2026-12-30T06:21:57.973660+00:00",
+    "checked_at": "2026-12-30T06:24:32.334686+00:00",
     "data_until": "2027-03-29T17:23:39+00:00"
   }
 }
