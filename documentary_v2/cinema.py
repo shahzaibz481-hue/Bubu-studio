@@ -119,6 +119,17 @@ def _puffs(s: Any, light: tuple[float, float, float], through: tuple[float, floa
     me = bpy.data.meshes.new("puff"); me.from_pydata([(-1, -1, 0), (1, -1, 0), (1, 1, 0), (-1, 1, 0)], [], [(0, 1, 2, 3)]); me.materials.append(m); return me
 
 
+def smoke(s: Any) -> None:
+    """Rocket, chimney and volcano smoke was made of smooth balls that looked like boulders: each ball becomes a soft puff that faces the camera and moves as the ball did."""
+    import bpy
+    heaps: dict[str, Any] = {}
+    for o in [x for x in bpy.data.objects if x.type == "MESH" and x.data.materials and x.data.materials[0] and x.data.materials[0].name.split(".")[0] in ("puff", "smoke", "steam") and len(x.data.polygons) > 4]:
+        m = o.data.materials[0]; c = tuple(m.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value)[:3]
+        if m.name not in heaps: heaps[m.name] = _puffs(s, c, tuple(min(1.0, x * 1.15) for x in c))
+        o.data = heaps[m.name]; o.delta_scale = (2.1,) * 3; o.color = (1, 1, 1, .95); o.visible_shadow = False; k = o.constraints.new("COPY_ROTATION"); k.target = s.cam
+    if heaps: s.scene.cycles.transparent_max_bounces = max(20, s.scene.cycles.transparent_max_bounces)
+
+
 def blown(s: Any, amount: float, rng: Any) -> None:
     """Dust that the wind carries over the ground: only where the words speak of dust, sand, wind or digging."""
     import bpy

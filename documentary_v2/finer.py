@@ -254,7 +254,7 @@ def apply(s: Any) -> None:
     if clock: s.on(lambda t, u: [setattr(w, "default_value", t * 5.0) for w in clock])
     if k["rain"]: rain(s, k["rain"], rng)
     s.scene.view_settings.exposure += .30 if k["rain"] else .75 if k["trees"] and s.p.get("sky") == "night" else 0 if s.p.get("sky") in ("day", "gold") else .10
-    if k.get("cinema"): from documentary_v2 import cinema; cinema.clouds(s, 1.0 if k["rain"] else 0.0); cinema.blown(s, k["dust"], rng) if k.get("dust") else None
+    if k.get("cinema"): from documentary_v2 import cinema; cinema.clouds(s, 1.0 if k["rain"] else 0.0); cinema.smoke(s); cinema.blown(s, k["dust"], rng) if k.get("dust") else None
     if k["fog"]: air(s, k["fog"] / (4 if s.shot["scene"] in WIDE else 1)); s.scene.cycles.volume_bounces = 0
 
 
