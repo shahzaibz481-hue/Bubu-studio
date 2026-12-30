@@ -24573,5 +24573,1011 @@
     ],
     "approved_at": "2026-12-29T04:05:34.053325+00:00",
     "approved_by": "shahzaibz481-hue"
+  },
+  {
+    "production_id": "doc2-20261229-mystery-unso-a46eef17-short-01",
+    "main_production_id": "doc2-20261229-mystery-unso-a46eef17",
+    "pack_id": "db-cooper-vanished-hijacker",
+    "mode": "short",
+    "title": "He Jumped With $200,000 and Vanished",
+    "on_screen_language": "English",
+    "summary": "In 1971 a man in a suit took over a plane, collected 200,000 dollars and jumped into the night. This film follows the hours on board, the search, and the only trace that was ever found.",
+    "language": "Urdu",
+    "category": "Mystery & Unsolved",
+    "category_slug": "mystery-unsolved",
+    "duration_seconds": 37.38,
+    "size_mb": 27.53,
+    "output_resolution": "1080x1920",
+    "native_resolution": "1080x1920",
+    "fps": 24,
+    "render_engine": "blender_3d",
+    "render_evidence": {
+      "software": "Blender 5.0.1",
+      "frames": 897,
+      "machine_minutes": 421
+    },
+    "video_path": "data/doc_v2/runs/doc2-20261229-mystery-unso-a46eef17/short-01.mp4",
+    "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261229-mystery-unso-a46eef17/short-01.mp4",
+    "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261229-mystery-unso-a46eef17/short-01.jpg",
+    "subtitle_urls": {
+      "en_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261229-mystery-unso-a46eef17/short-01_subtitles_en.vtt",
+      "ur_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261229-mystery-unso-a46eef17/short-01_subtitles_ur.vtt",
+      "hi_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261229-mystery-unso-a46eef17/short-01_subtitles_hi.vtt",
+      "ur_srt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261229-mystery-unso-a46eef17/short-01_subtitles_ur.srt"
+    },
+    "audio": {
+      "engine": "edge-tts en-US-BrianMultilingualNeural, edge-tts hi-IN-SwaraNeural",
+      "voice_narrated": true
+    },
+    "sources": [
+      {
+        "id": "fbi",
+        "title": "FBI: A Byte Out of History, D.B. Cooper",
+        "url": "https://archives.fbi.gov/archives/news/stories/2006/november/dbcooper_112406"
+      },
+      {
+        "id": "wiki",
+        "title": "Wikipedia: D. B. Cooper",
+        "url": "https://en.wikipedia.org/wiki/D._B._Cooper"
+      }
+    ],
+    "facts": [
+      {
+        "claim": "A man using the name Dan Cooper bought a one-way ticket from Portland to Seattle on 24 November 1971",
+        "sources": [
+          "fbi",
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "He asked for 200,000 dollars and four parachutes",
+        "sources": [
+          "fbi",
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The passengers were let go in Seattle",
+        "sources": [
+          "fbi",
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "He probably left the plane at about 8:13 pm",
+        "sources": [
+          "wiki"
+        ],
+        "status": "estimate"
+      },
+      {
+        "claim": "The wind chill was about minus nine degrees Celsius",
+        "sources": [
+          "wiki"
+        ],
+        "status": "estimate"
+      },
+      {
+        "claim": "An eight-year-old boy found about 6,000 dollars of the ransom in 1980",
+        "sources": [
+          "fbi",
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The FBI looked at more than a thousand suspects",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The FBI stopped active work on the case in July 2016",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      }
+    ],
+    "chapters": [],
+    "seo": {
+      "youtube": {
+        "title": "He Jumped With $200,000 and Vanished | D. B. Cooper Urdu Hindi Documentary",
+        "titles": {
+          "search": "He Jumped With $200,000 and Vanished | D. B. Cooper Urdu Hindi Documentary",
+          "plain": "He Jumped With $200,000 and Vanished | D. B. Cooper",
+          "question": "He Jumped With $200,000 and Vanished | Urdu Hindi Documentary"
+        },
+        "description": "He jumped from a flying plane with two hundred thousand dollars and was never seen again!\nD. B. Cooper documentary in Urdu / Hindi: real facts, sources below.\n\nThe year was 1971. The name on the ticket was Dan Cooper. He handed over a note saying he had a bomb.\n\nوہ دو لاکھ dollars لے کر اڑتے جہاز سے کودا، اور ہمیشہ کے لیے غائب ہو گیا!\nवो दो लाख डॉलर ले कर उड़ते जहाज़ से कूदा, और हमेशा के लिए ग़ायब हो गया!\n\nNarration: Urdu. Subtitles: English.\n\nWhich part surprised you most? Tell us in the comments.\nSubscribe to Bubu Noir for a new documentary every day.\n\nSources\n- FBI: A Byte Out of History, D.B. Cooper: https://archives.fbi.gov/archives/news/stories/2006/november/dbcooper_112406\n- Wikipedia: D. B. Cooper: https://en.wikipedia.org/wiki/D._B._Cooper\n\n#DBCooper #UrduDocumentary #Documentary #UnsolvedMystery #PlaneHijacking1971\n\nPictures (Wikimedia Commons): Federal Bureau of Investigation (FBI, public domain; FBI, public domain; Marilyn Newton, public domain; w:en:, public domain; LegalTech, CC BY 4.0; Uncredited; U.S. Fish and Wildlife Service, public domain; Cheri Anderson/USFWS, public domain; Tank67, public domain; Rick Willoughby, CC BY 2.0",
+        "tags": [
+          "D. B. Cooper",
+          "D. B. Cooper documentary",
+          "D. B. Cooper urdu",
+          "D. B. Cooper hindi",
+          "d b cooper mystery hindi",
+          "unsolved mystery",
+          "plane hijacking 1971",
+          "FBI case",
+          "Northwest Flight 305",
+          "missing money",
+          "true crime",
+          "Urdu documentary",
+          "documentary in Urdu",
+          "Mystery & Unsolved"
+        ],
+        "schedule": {
+          "platform": "youtube",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "youtube_shorts": {
+        "title": "वो दो लाख डॉलर ले कर उड़ते जहाज़ से कूदा, और हमेशा के लिए ग़ायब हो गया! | D. B. Cooper | True Story",
+        "titles": {
+          "search": "He Jumped With $200,000 and Vanished | D. B. Cooper #Shorts",
+          "plain": "He Jumped With $200,000 and Vanished | D. B. Cooper",
+          "question": "He Jumped With $200,000 and Vanished #Shorts",
+          "hindi": "वो दो लाख डॉलर ले कर उड़ते जहाज़ से कूदा, और हमेशा के लिए ग़ायब हो गया! | D. B. Cooper | True Story"
+        },
+        "description": "He jumped from a flying plane with two hundred thousand dollars and was never seen again!\nD. B. Cooper documentary in Urdu / Hindi: real facts, sources below.\n\nWhich part surprised you most? Tell us in the comments.\n\nوہ دو لاکھ dollars لے کر اڑتے جہاز سے کودا، اور ہمیشہ کے لیے غائب ہو گیا!\nवो दो लाख डॉलर ले कर उड़ते जहाज़ से कूदा, और हमेशा के लिए ग़ायब हो गया!\n\nNarration: Urdu. Subtitles: English.\nSubscribe to Bubu Noir for a new documentary every day.\n\nSources\n- FBI: A Byte Out of History, D.B. Cooper: https://archives.fbi.gov/archives/news/stories/2006/november/dbcooper_112406\n- Wikipedia: D. B. Cooper: https://en.wikipedia.org/wiki/D._B._Cooper\n\n#Shorts #DBCooper #UrduDocumentary #UnsolvedMystery\n\nPictures (Wikimedia Commons): Federal Bureau of Investigation (FBI, public domain; FBI, public domain; Marilyn Newton, public domain; w:en:, public domain; LegalTech, CC BY 4.0; Uncredited; U.S. Fish and Wildlife Service, public domain; Cheri Anderson/USFWS, public domain; Tank67, public domain; Rick Willoughby, CC BY 2.0",
+        "tags": [
+          "D. B. Cooper",
+          "D. B. Cooper documentary",
+          "D. B. Cooper urdu",
+          "D. B. Cooper hindi",
+          "d b cooper mystery hindi",
+          "unsolved mystery",
+          "plane hijacking 1971",
+          "FBI case",
+          "Northwest Flight 305",
+          "missing money",
+          "true crime",
+          "Urdu documentary",
+          "documentary in Urdu",
+          "Mystery & Unsolved"
+        ],
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "youtube_shorts",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "tiktok": {
+        "caption": "Woh do laakh dollars le kar urte jahaz se kooda, aur hamesha ke liye ghayab ho gaya! | D. B. Cooper: He Jumped With $200,000 and Vanished\n\nPoori kahani Urdu / Hindi mein, sirf asli facts.\n\nKya aap ko yeh pehle se pata tha? Comment mein batao.\nRoz ek nayi kahani ke liye follow karo.\n\n#DBCooper #documentary #urdu #hindi #UnsolvedMystery",
+        "min_spacing_hours": 1.5,
+        "daily_target": 8,
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "tiktok",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "instagram": {
+        "caption": "Woh do laakh dollars le kar urte jahaz se kooda, aur hamesha ke liye ghayab ho gaya! | D. B. Cooper: He Jumped With $200,000 and Vanished\n\nHe jumped from a flying plane with two hundred thousand dollars and was never seen again!\nD. B. Cooper documentary in Urdu / Hindi.\n\nوہ دو لاکھ dollars لے کر اڑتے جہاز سے کودا، اور ہمیشہ کے لیے غائب ہو گیا!\nवो दो लाख डॉलर ले कर उड़ते जहाज़ से कूदा, और हमेशा के लिए ग़ायब हो गया!\n\nKya aap ko yeh pehle se pata tha? Comment mein batao.\nFollow for a new documentary every day.\n\n#DBCooper #documentary #urdu #hindi #UnsolvedMystery",
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "instagram",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "facebook": {
+        "title": "He Jumped With $200,000 and Vanished",
+        "caption": "Woh do laakh dollars le kar urte jahaz se kooda, aur hamesha ke liye ghayab ho gaya!\n\nHe jumped from a flying plane with two hundred thousand dollars and was never seen again!\nD. B. Cooper documentary in Urdu / Hindi: real facts, sources below.\n\nThe year was 1971. The name on the ticket was Dan Cooper. He handed over a note saying he had a bomb.\n\nKya aap ko yeh pehle se pata tha? Comment mein batao.\n\nوہ دو لاکھ dollars لے کر اڑتے جہاز سے کودا، اور ہمیشہ کے لیے غائب ہو گیا!\nवो दो लाख डॉलर ले कर उड़ते जहाज़ से कूदा, और हमेशा के लिए ग़ायब हो गया!\n\nNarration: Urdu. Subtitles: English.\n\nSources\n- FBI: A Byte Out of History, D.B. Cooper: https://archives.fbi.gov/archives/news/stories/2006/november/dbcooper_112406\n- Wikipedia: D. B. Cooper: https://en.wikipedia.org/wiki/D._B._Cooper\n\n#DBCooper #UrduDocumentary",
+        "aspect_ratio": "16:9 / 9:16",
+        "schedule": {
+          "platform": "facebook",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "style": "hindi",
+      "subject": "D. B. Cooper",
+      "searches": [
+        "d b cooper mystery hindi"
+      ],
+      "checks": [
+        {
+          "name": "The subject is in the title",
+          "passed": true
+        },
+        {
+          "name": "The title fits (100 characters)",
+          "passed": true
+        },
+        {
+          "name": "The subject is in the first two lines",
+          "passed": true
+        },
+        {
+          "name": "8 or more search tags, within 500 characters",
+          "passed": true
+        },
+        {
+          "name": "3 to 5 hashtags on YouTube",
+          "passed": true
+        },
+        {
+          "name": "No more hashtags than TikTok and Instagram allow",
+          "passed": true
+        },
+        {
+          "name": "The subject is in the first words on TikTok and Instagram",
+          "passed": true
+        },
+        {
+          "name": "A question invites comments",
+          "passed": true
+        },
+        {
+          "name": "Sources are linked",
+          "passed": true
+        }
+      ]
+    },
+    "qc_passed": true,
+    "qc": {
+      "qc_passed": true,
+      "native_resolution": "1080x1920",
+      "output_resolution": "1080x1920",
+      "duration_seconds": 37.38,
+      "render_engine": "blender_3d",
+      "is_main_production": false,
+      "cinematic_3d_verified": true,
+      "data_graphics_present": false,
+      "checks": [
+        {
+          "name": "mp4_exists",
+          "passed": true,
+          "detail": "MP4 exists: /tmp/docv2/out/short-01/short-01.mp4",
+          "severity": "error"
+        },
+        {
+          "name": "file_size_max_100mb",
+          "passed": true,
+          "detail": "Size 27.53 MB; maximum 100 MB.",
+          "severity": "error"
+        },
+        {
+          "name": "duration_short_30_to_60_sec",
+          "passed": true,
+          "detail": "Detected 37.38s; required 30-60s.",
+          "severity": "error"
+        },
+        {
+          "name": "resolution",
+          "passed": true,
+          "detail": "Detected 1080x1920; required 1080x1920.",
+          "severity": "error"
+        },
+        {
+          "name": "fps_24",
+          "passed": true,
+          "detail": "Detected 24.00 FPS.",
+          "severity": "error"
+        },
+        {
+          "name": "audio_stream",
+          "passed": true,
+          "detail": "Audio stream present.",
+          "severity": "error"
+        },
+        {
+          "name": "narration_present",
+          "passed": true,
+          "detail": "Urdu narration present.",
+          "severity": "error"
+        },
+        {
+          "name": "background_music_present",
+          "passed": true,
+          "detail": "Background score present.",
+          "severity": "error"
+        },
+        {
+          "name": "thumbnail_present",
+          "passed": true,
+          "detail": "Thumbnail verified.",
+          "severity": "error"
+        },
+        {
+          "name": "subtitle_ur_vtt",
+          "passed": true,
+          "detail": "Present.",
+          "severity": "error"
+        },
+        {
+          "name": "credible_sources",
+          "passed": true,
+          "detail": "2 source URLs supplied; 0 from trusted domains. Requires 1+ sources, and 1 trusted for main films.",
+          "severity": "error"
+        },
+        {
+          "name": "seo_metadata",
+          "passed": true,
+          "detail": "YouTube SEO present.",
+          "severity": "error"
+        },
+        {
+          "name": "category_set",
+          "passed": true,
+          "detail": "Category: Mystery & Unsolved",
+          "severity": "error"
+        },
+        {
+          "name": "no_duplicate_production_id",
+          "passed": true,
+          "detail": "Production ID unique.",
+          "severity": "error"
+        },
+        {
+          "name": "cinematic_3d_verified",
+          "passed": true,
+          "detail": "Renderer=blender_3d; Blender shots=5/5; explicit verification=True.",
+          "severity": "error"
+        },
+        {
+          "name": "data_graphics_present",
+          "passed": true,
+          "detail": "Main documentary data graphics not verified.",
+          "severity": "error"
+        },
+        {
+          "name": "no_corrupted_frames",
+          "passed": true,
+          "detail": "897 of 897 frames decode cleanly",
+          "severity": "error"
+        },
+        {
+          "name": "no_black_screens",
+          "passed": true,
+          "detail": "No black screen of half a second or more",
+          "severity": "error"
+        },
+        {
+          "name": "animation_and_movement",
+          "passed": true,
+          "detail": "Picture never stands still for 2.5s",
+          "severity": "error"
+        },
+        {
+          "name": "visual_variety",
+          "passed": true,
+          "detail": "24 clearly different pictures",
+          "severity": "error"
+        },
+        {
+          "name": "audio_video_sync",
+          "passed": true,
+          "detail": "Sound and picture lengths differ by 0.00s",
+          "severity": "error"
+        },
+        {
+          "name": "no_silent_gaps",
+          "passed": true,
+          "detail": "No silent gaps",
+          "severity": "error"
+        },
+        {
+          "name": "loudness",
+          "passed": true,
+          "detail": "-10.1 LUFS",
+          "severity": "error"
+        },
+        {
+          "name": "caption_sync",
+          "passed": true,
+          "detail": "15 captions, 0 without speech, 0.0% of speech uncaptioned",
+          "severity": "error"
+        },
+        {
+          "name": "narration_clarity",
+          "passed": true,
+          "detail": "92% of the script recognised by independent speech recognition",
+          "severity": "error"
+        },
+        {
+          "name": "own_pictures",
+          "passed": true,
+          "detail": "0% of the pictures look like an earlier film",
+          "severity": "error"
+        },
+        {
+          "name": "modelled_3d",
+          "passed": true,
+          "detail": "75% of the running time is modelled 3D, the rest photographs of the subject shown in 3D space",
+          "severity": "error"
+        }
+      ],
+      "blocking_failure_count": 0
+    },
+    "script_origin": "curated",
+    "pictures": [
+      {
+        "title": "July 2016 D.B. Cooper Plane Ticket (28379315406)",
+        "credit": "Federal Bureau of Investigation (FBI, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:July_2016_D.B._Cooper_Plane_Ticket_(28379315406).jpg"
+      },
+      {
+        "title": "Money stolen by D. B. Cooper",
+        "credit": "FBI, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Money_stolen_by_D._B._Cooper.jpg"
+      },
+      {
+        "title": "Crew of Northwest Airlines Flight 305 after D. B. Cooper hijacking",
+        "credit": "Marilyn Newton, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Crew_of_Northwest_Airlines_Flight_305_after_D._B._Cooper_hijacking.jpg"
+      },
+      {
+        "title": "Columbia river temple",
+        "credit": "w:en:, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Columbia_river_temple.jpg"
+      },
+      {
+        "title": "View of Stevenson, Washington facing south toward the Columbia River, the Oregon Cascades, May 2022",
+        "credit": "LegalTech, CC BY 4.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:View_of_Stevenson,_Washington_facing_south_toward_the_Columbia_River,_the_Oregon_Cascades,_May_2022.jpg"
+      },
+      {
+        "title": "Drano Lake fishing Columbia River background",
+        "credit": "Uncredited; U.S. Fish and Wildlife Service, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Drano_Lake_fishing_Columbia_River_background.png"
+      },
+      {
+        "title": "Spring Creek NFH Columbia River",
+        "credit": "Cheri Anderson/USFWS, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Spring_Creek_NFH_Columbia_River.png"
+      },
+      {
+        "title": "Little White Salmon NFH Little White Salmon River Drano Lake Columbia River",
+        "credit": "Uncredited; U.S. Fish and Wildlife Service, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Little_White_Salmon_NFH_Little_White_Salmon_River_Drano_Lake_Columbia_River.png"
+      },
+      {
+        "title": "Db Cooper Vane",
+        "credit": "Tank67, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Db_Cooper_Vane.JPG"
+      },
+      {
+        "title": "View of Stevenson, Washington facing south toward the Columbia River and the Oregon Cascades, May 2022",
+        "credit": "LegalTech, CC BY 4.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:View_of_Stevenson,_Washington_facing_south_toward_the_Columbia_River_and_the_Oregon_Cascades,_May_2022.jpg"
+      },
+      {
+        "title": "Columbia River Washington Temple",
+        "credit": "Rick Willoughby, CC BY 2.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Columbia_River_Washington_Temple.jpg"
+      }
+    ],
+    "series_topic_id": null,
+    "episode_id": null,
+    "part_number": null,
+    "total_parts": null,
+    "is_test_only": false,
+    "status": "ready_for_review",
+    "locked": false,
+    "publishing_enabled": false,
+    "publishing_triggered": false,
+    "submitted_at": "2026-12-30T00:34:39.254035+00:00",
+    "decision_history": []
+  },
+  {
+    "production_id": "doc2-20261229-mystery-unso-a46eef17-short-02",
+    "main_production_id": "doc2-20261229-mystery-unso-a46eef17",
+    "pack_id": "db-cooper-vanished-hijacker",
+    "mode": "short",
+    "title": "An 8-Year-Old Found the Stolen Money",
+    "on_screen_language": "English",
+    "summary": "In 1971 a man in a suit took over a plane, collected 200,000 dollars and jumped into the night. This film follows the hours on board, the search, and the only trace that was ever found.",
+    "language": "Urdu",
+    "category": "Mystery & Unsolved",
+    "category_slug": "mystery-unsolved",
+    "duration_seconds": 37.42,
+    "size_mb": 27.68,
+    "output_resolution": "1080x1920",
+    "native_resolution": "1080x1920",
+    "fps": 24,
+    "render_engine": "blender_3d",
+    "render_evidence": {
+      "software": "Blender 5.0.1",
+      "frames": 898,
+      "machine_minutes": 474
+    },
+    "video_path": "data/doc_v2/runs/doc2-20261229-mystery-unso-a46eef17/short-02.mp4",
+    "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261229-mystery-unso-a46eef17/short-02.mp4",
+    "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261229-mystery-unso-a46eef17/short-02.jpg",
+    "subtitle_urls": {
+      "en_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261229-mystery-unso-a46eef17/short-02_subtitles_en.vtt",
+      "ur_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261229-mystery-unso-a46eef17/short-02_subtitles_ur.vtt",
+      "hi_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261229-mystery-unso-a46eef17/short-02_subtitles_hi.vtt",
+      "ur_srt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261229-mystery-unso-a46eef17/short-02_subtitles_ur.srt"
+    },
+    "audio": {
+      "engine": "edge-tts en-US-BrianMultilingualNeural, edge-tts hi-IN-SwaraNeural",
+      "voice_narrated": true
+    },
+    "sources": [
+      {
+        "id": "fbi",
+        "title": "FBI: A Byte Out of History, D.B. Cooper",
+        "url": "https://archives.fbi.gov/archives/news/stories/2006/november/dbcooper_112406"
+      },
+      {
+        "id": "wiki",
+        "title": "Wikipedia: D. B. Cooper",
+        "url": "https://en.wikipedia.org/wiki/D._B._Cooper"
+      }
+    ],
+    "facts": [
+      {
+        "claim": "A man using the name Dan Cooper bought a one-way ticket from Portland to Seattle on 24 November 1971",
+        "sources": [
+          "fbi",
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "He asked for 200,000 dollars and four parachutes",
+        "sources": [
+          "fbi",
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The passengers were let go in Seattle",
+        "sources": [
+          "fbi",
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "He probably left the plane at about 8:13 pm",
+        "sources": [
+          "wiki"
+        ],
+        "status": "estimate"
+      },
+      {
+        "claim": "The wind chill was about minus nine degrees Celsius",
+        "sources": [
+          "wiki"
+        ],
+        "status": "estimate"
+      },
+      {
+        "claim": "An eight-year-old boy found about 6,000 dollars of the ransom in 1980",
+        "sources": [
+          "fbi",
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The FBI looked at more than a thousand suspects",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The FBI stopped active work on the case in July 2016",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      }
+    ],
+    "chapters": [],
+    "seo": {
+      "youtube": {
+        "title": "An 8-Year-Old Found the Stolen Money | D. B. Cooper Urdu Hindi Documentary",
+        "titles": {
+          "search": "An 8-Year-Old Found the Stolen Money | D. B. Cooper Urdu Hindi Documentary",
+          "plain": "An 8-Year-Old Found the Stolen Money | D. B. Cooper",
+          "question": "An 8-Year-Old Found the Stolen Money | Urdu Hindi Documentary"
+        },
+        "description": "An eight-year-old boy moved some sand, and under it lay thousands of stolen dollars!\nD. B. Cooper documentary in Urdu / Hindi: real facts, sources below.\n\nIt was 1980, on the bank of the Columbia River in America. The notes were rotting, but their numbers could still be read.\n\nایک آٹھ سال کے بچے نے ریت ہٹائی، اور نیچے چوری کے ہزاروں dollars نکلے!\nएक आठ साल के बच्चे ने रेत हटाई, और नीचे चोरी के हज़ारों डॉलर निकले!\n\nNarration: Urdu. Subtitles: English.\n\nWhich part surprised you most? Tell us in the comments.\nSubscribe to Bubu Noir for a new documentary every day.\n\nSources\n- FBI: A Byte Out of History, D.B. Cooper: https://archives.fbi.gov/archives/news/stories/2006/november/dbcooper_112406\n- Wikipedia: D. B. Cooper: https://en.wikipedia.org/wiki/D._B._Cooper\n\n#DBCooper #UrduDocumentary #Documentary #UnsolvedMystery #PlaneHijacking1971\n\nPictures (Wikimedia Commons): Federal Bureau of Investigation (FBI, public domain; FBI, public domain; Marilyn Newton, public domain; w:en:, public domain; LegalTech, CC BY 4.0; Uncredited; U.S. Fish and Wildlife Service, public domain; Cheri Anderson/USFWS, public domain; Tank67, public domain; Rick Willoughby, CC BY 2.0",
+        "tags": [
+          "D. B. Cooper",
+          "D. B. Cooper documentary",
+          "D. B. Cooper urdu",
+          "D. B. Cooper hindi",
+          "d b cooper mystery hindi",
+          "unsolved mystery",
+          "plane hijacking 1971",
+          "FBI case",
+          "Northwest Flight 305",
+          "missing money",
+          "true crime",
+          "Urdu documentary",
+          "documentary in Urdu",
+          "Mystery & Unsolved"
+        ],
+        "schedule": {
+          "platform": "youtube",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "youtube_shorts": {
+        "title": "एक आठ साल के बच्चे ने रेत हटाई, और नीचे चोरी के हज़ारों डॉलर निकले! | D. B. Cooper | True Story",
+        "titles": {
+          "search": "An 8-Year-Old Found the Stolen Money | D. B. Cooper #Shorts",
+          "plain": "An 8-Year-Old Found the Stolen Money | D. B. Cooper",
+          "question": "An 8-Year-Old Found the Stolen Money #Shorts",
+          "hindi": "एक आठ साल के बच्चे ने रेत हटाई, और नीचे चोरी के हज़ारों डॉलर निकले! | D. B. Cooper | True Story"
+        },
+        "description": "An eight-year-old boy moved some sand, and under it lay thousands of stolen dollars!\nD. B. Cooper documentary in Urdu / Hindi: real facts, sources below.\n\nWhich part surprised you most? Tell us in the comments.\n\nایک آٹھ سال کے بچے نے ریت ہٹائی، اور نیچے چوری کے ہزاروں dollars نکلے!\nएक आठ साल के बच्चे ने रेत हटाई, और नीचे चोरी के हज़ारों डॉलर निकले!\n\nNarration: Urdu. Subtitles: English.\nSubscribe to Bubu Noir for a new documentary every day.\n\nSources\n- FBI: A Byte Out of History, D.B. Cooper: https://archives.fbi.gov/archives/news/stories/2006/november/dbcooper_112406\n- Wikipedia: D. B. Cooper: https://en.wikipedia.org/wiki/D._B._Cooper\n\n#Shorts #DBCooper #UrduDocumentary #UnsolvedMystery\n\nPictures (Wikimedia Commons): Federal Bureau of Investigation (FBI, public domain; FBI, public domain; Marilyn Newton, public domain; w:en:, public domain; LegalTech, CC BY 4.0; Uncredited; U.S. Fish and Wildlife Service, public domain; Cheri Anderson/USFWS, public domain; Tank67, public domain; Rick Willoughby, CC BY 2.0",
+        "tags": [
+          "D. B. Cooper",
+          "D. B. Cooper documentary",
+          "D. B. Cooper urdu",
+          "D. B. Cooper hindi",
+          "d b cooper mystery hindi",
+          "unsolved mystery",
+          "plane hijacking 1971",
+          "FBI case",
+          "Northwest Flight 305",
+          "missing money",
+          "true crime",
+          "Urdu documentary",
+          "documentary in Urdu",
+          "Mystery & Unsolved"
+        ],
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "youtube_shorts",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "tiktok": {
+        "caption": "Ek aath saal ke bachche ne ret hatayi, aur neeche chori ke hazaaron dollars nikle! | D. B. Cooper: An 8-Year-Old Found the Stolen Money\n\nPoori kahani Urdu / Hindi mein, sirf asli facts.\n\nKya aap ko yeh pehle se pata tha? Comment mein batao.\nRoz ek nayi kahani ke liye follow karo.\n\n#DBCooper #documentary #urdu #hindi #UnsolvedMystery",
+        "min_spacing_hours": 1.5,
+        "daily_target": 8,
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "tiktok",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "instagram": {
+        "caption": "Ek aath saal ke bachche ne ret hatayi, aur neeche chori ke hazaaron dollars nikle! | D. B. Cooper: An 8-Year-Old Found the Stolen Money\n\nAn eight-year-old boy moved some sand, and under it lay thousands of stolen dollars!\nD. B. Cooper documentary in Urdu / Hindi.\n\nایک آٹھ سال کے بچے نے ریت ہٹائی، اور نیچے چوری کے ہزاروں dollars نکلے!\nएक आठ साल के बच्चे ने रेत हटाई, और नीचे चोरी के हज़ारों डॉलर निकले!\n\nKya aap ko yeh pehle se pata tha? Comment mein batao.\nFollow for a new documentary every day.\n\n#DBCooper #documentary #urdu #hindi #UnsolvedMystery",
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "instagram",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "facebook": {
+        "title": "An 8-Year-Old Found the Stolen Money",
+        "caption": "Ek aath saal ke bachche ne ret hatayi, aur neeche chori ke hazaaron dollars nikle!\n\nAn eight-year-old boy moved some sand, and under it lay thousands of stolen dollars!\nD. B. Cooper documentary in Urdu / Hindi: real facts, sources below.\n\nIt was 1980, on the bank of the Columbia River in America. The notes were rotting, but their numbers could still be read.\n\nKya aap ko yeh pehle se pata tha? Comment mein batao.\n\nایک آٹھ سال کے بچے نے ریت ہٹائی، اور نیچے چوری کے ہزاروں dollars نکلے!\nएक आठ साल के बच्चे ने रेत हटाई, और नीचे चोरी के हज़ारों डॉलर निकले!\n\nNarration: Urdu. Subtitles: English.\n\nSources\n- FBI: A Byte Out of History, D.B. Cooper: https://archives.fbi.gov/archives/news/stories/2006/november/dbcooper_112406\n- Wikipedia: D. B. Cooper: https://en.wikipedia.org/wiki/D._B._Cooper\n\n#DBCooper #UrduDocumentary",
+        "aspect_ratio": "16:9 / 9:16",
+        "schedule": {
+          "platform": "facebook",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "style": "hindi",
+      "subject": "D. B. Cooper",
+      "searches": [
+        "d b cooper mystery hindi"
+      ],
+      "checks": [
+        {
+          "name": "The subject is in the title",
+          "passed": true
+        },
+        {
+          "name": "The title fits (100 characters)",
+          "passed": true
+        },
+        {
+          "name": "The subject is in the first two lines",
+          "passed": true
+        },
+        {
+          "name": "8 or more search tags, within 500 characters",
+          "passed": true
+        },
+        {
+          "name": "3 to 5 hashtags on YouTube",
+          "passed": true
+        },
+        {
+          "name": "No more hashtags than TikTok and Instagram allow",
+          "passed": true
+        },
+        {
+          "name": "The subject is in the first words on TikTok and Instagram",
+          "passed": true
+        },
+        {
+          "name": "A question invites comments",
+          "passed": true
+        },
+        {
+          "name": "Sources are linked",
+          "passed": true
+        }
+      ]
+    },
+    "qc_passed": true,
+    "qc": {
+      "qc_passed": true,
+      "native_resolution": "1080x1920",
+      "output_resolution": "1080x1920",
+      "duration_seconds": 37.42,
+      "render_engine": "blender_3d",
+      "is_main_production": false,
+      "cinematic_3d_verified": true,
+      "data_graphics_present": false,
+      "checks": [
+        {
+          "name": "mp4_exists",
+          "passed": true,
+          "detail": "MP4 exists: /tmp/docv2/out/short-02/short-02.mp4",
+          "severity": "error"
+        },
+        {
+          "name": "file_size_max_100mb",
+          "passed": true,
+          "detail": "Size 27.68 MB; maximum 100 MB.",
+          "severity": "error"
+        },
+        {
+          "name": "duration_short_30_to_60_sec",
+          "passed": true,
+          "detail": "Detected 37.42s; required 30-60s.",
+          "severity": "error"
+        },
+        {
+          "name": "resolution",
+          "passed": true,
+          "detail": "Detected 1080x1920; required 1080x1920.",
+          "severity": "error"
+        },
+        {
+          "name": "fps_24",
+          "passed": true,
+          "detail": "Detected 24.00 FPS.",
+          "severity": "error"
+        },
+        {
+          "name": "audio_stream",
+          "passed": true,
+          "detail": "Audio stream present.",
+          "severity": "error"
+        },
+        {
+          "name": "narration_present",
+          "passed": true,
+          "detail": "Urdu narration present.",
+          "severity": "error"
+        },
+        {
+          "name": "background_music_present",
+          "passed": true,
+          "detail": "Background score present.",
+          "severity": "error"
+        },
+        {
+          "name": "thumbnail_present",
+          "passed": true,
+          "detail": "Thumbnail verified.",
+          "severity": "error"
+        },
+        {
+          "name": "subtitle_ur_vtt",
+          "passed": true,
+          "detail": "Present.",
+          "severity": "error"
+        },
+        {
+          "name": "credible_sources",
+          "passed": true,
+          "detail": "2 source URLs supplied; 0 from trusted domains. Requires 1+ sources, and 1 trusted for main films.",
+          "severity": "error"
+        },
+        {
+          "name": "seo_metadata",
+          "passed": true,
+          "detail": "YouTube SEO present.",
+          "severity": "error"
+        },
+        {
+          "name": "category_set",
+          "passed": true,
+          "detail": "Category: Mystery & Unsolved",
+          "severity": "error"
+        },
+        {
+          "name": "no_duplicate_production_id",
+          "passed": true,
+          "detail": "Production ID unique.",
+          "severity": "error"
+        },
+        {
+          "name": "cinematic_3d_verified",
+          "passed": true,
+          "detail": "Renderer=blender_3d; Blender shots=5/5; explicit verification=True.",
+          "severity": "error"
+        },
+        {
+          "name": "data_graphics_present",
+          "passed": true,
+          "detail": "Main documentary data graphics not verified.",
+          "severity": "error"
+        },
+        {
+          "name": "no_corrupted_frames",
+          "passed": true,
+          "detail": "898 of 898 frames decode cleanly",
+          "severity": "error"
+        },
+        {
+          "name": "no_black_screens",
+          "passed": true,
+          "detail": "No black screen of half a second or more",
+          "severity": "error"
+        },
+        {
+          "name": "animation_and_movement",
+          "passed": true,
+          "detail": "Picture never stands still for 2.5s",
+          "severity": "error"
+        },
+        {
+          "name": "visual_variety",
+          "passed": true,
+          "detail": "24 clearly different pictures",
+          "severity": "error"
+        },
+        {
+          "name": "audio_video_sync",
+          "passed": true,
+          "detail": "Sound and picture lengths differ by 0.00s",
+          "severity": "error"
+        },
+        {
+          "name": "no_silent_gaps",
+          "passed": true,
+          "detail": "No silent gaps",
+          "severity": "error"
+        },
+        {
+          "name": "loudness",
+          "passed": true,
+          "detail": "-10.1 LUFS",
+          "severity": "error"
+        },
+        {
+          "name": "caption_sync",
+          "passed": true,
+          "detail": "16 captions, 0 without speech, 0.0% of speech uncaptioned",
+          "severity": "error"
+        },
+        {
+          "name": "narration_clarity",
+          "passed": true,
+          "detail": "92% of the script recognised by independent speech recognition",
+          "severity": "error"
+        },
+        {
+          "name": "own_pictures",
+          "passed": true,
+          "detail": "0% of the pictures look like an earlier film",
+          "severity": "error"
+        },
+        {
+          "name": "modelled_3d",
+          "passed": true,
+          "detail": "63% of the running time is modelled 3D, the rest photographs of the subject shown in 3D space",
+          "severity": "error"
+        }
+      ],
+      "blocking_failure_count": 0
+    },
+    "script_origin": "curated",
+    "pictures": [
+      {
+        "title": "July 2016 D.B. Cooper Plane Ticket (28379315406)",
+        "credit": "Federal Bureau of Investigation (FBI, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:July_2016_D.B._Cooper_Plane_Ticket_(28379315406).jpg"
+      },
+      {
+        "title": "Money stolen by D. B. Cooper",
+        "credit": "FBI, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Money_stolen_by_D._B._Cooper.jpg"
+      },
+      {
+        "title": "Crew of Northwest Airlines Flight 305 after D. B. Cooper hijacking",
+        "credit": "Marilyn Newton, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Crew_of_Northwest_Airlines_Flight_305_after_D._B._Cooper_hijacking.jpg"
+      },
+      {
+        "title": "Columbia river temple",
+        "credit": "w:en:, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Columbia_river_temple.jpg"
+      },
+      {
+        "title": "View of Stevenson, Washington facing south toward the Columbia River, the Oregon Cascades, May 2022",
+        "credit": "LegalTech, CC BY 4.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:View_of_Stevenson,_Washington_facing_south_toward_the_Columbia_River,_the_Oregon_Cascades,_May_2022.jpg"
+      },
+      {
+        "title": "Drano Lake fishing Columbia River background",
+        "credit": "Uncredited; U.S. Fish and Wildlife Service, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Drano_Lake_fishing_Columbia_River_background.png"
+      },
+      {
+        "title": "Spring Creek NFH Columbia River",
+        "credit": "Cheri Anderson/USFWS, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Spring_Creek_NFH_Columbia_River.png"
+      },
+      {
+        "title": "Little White Salmon NFH Little White Salmon River Drano Lake Columbia River",
+        "credit": "Uncredited; U.S. Fish and Wildlife Service, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Little_White_Salmon_NFH_Little_White_Salmon_River_Drano_Lake_Columbia_River.png"
+      },
+      {
+        "title": "Db Cooper Vane",
+        "credit": "Tank67, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Db_Cooper_Vane.JPG"
+      },
+      {
+        "title": "View of Stevenson, Washington facing south toward the Columbia River and the Oregon Cascades, May 2022",
+        "credit": "LegalTech, CC BY 4.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:View_of_Stevenson,_Washington_facing_south_toward_the_Columbia_River_and_the_Oregon_Cascades,_May_2022.jpg"
+      },
+      {
+        "title": "Columbia River Washington Temple",
+        "credit": "Rick Willoughby, CC BY 2.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Columbia_River_Washington_Temple.jpg"
+      }
+    ],
+    "series_topic_id": null,
+    "episode_id": null,
+    "part_number": null,
+    "total_parts": null,
+    "is_test_only": false,
+    "status": "ready_for_review",
+    "locked": false,
+    "publishing_enabled": false,
+    "publishing_triggered": false,
+    "submitted_at": "2026-12-30T00:34:39.283228+00:00",
+    "decision_history": []
   }
 ]
