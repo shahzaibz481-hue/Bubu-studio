@@ -1,0 +1,101 @@
+[
+  {
+    "file": "issue-000089-000.json",
+    "actor": "shahzaibz481-hue",
+    "timestamp": "2026-12-30T03:11:33.804964+00:00",
+    "decision": "approve",
+    "video": "doc2-20261229-mystery-unso-a46eef17",
+    "note": "",
+    "alone": true,
+    "result": "refused",
+    "reason": "Approval blocked: not_awaiting_review"
+  },
+  {
+    "file": "issue-000089-001.json",
+    "actor": "shahzaibz481-hue",
+    "timestamp": "2026-12-30T03:11:33.812745+00:00",
+    "decision": "approve",
+    "video": "doc2-20261229-mystery-unso-a46eef17-short-01",
+    "note": "",
+    "alone": true,
+    "result": "refused",
+    "reason": "Approval blocked: not_awaiting_review"
+  },
+  {
+    "file": "issue-000089-002.json",
+    "actor": "shahzaibz481-hue",
+    "timestamp": "2026-12-30T03:11:33.820815+00:00",
+    "decision": "approve",
+    "video": "doc2-20261229-mystery-unso-a46eef17-short-02",
+    "note": "",
+    "alone": true,
+    "result": "refused",
+    "reason": "Approval blocked: not_awaiting_review"
+  },
+  {
+    "file": "issue-000089-003.json",
+    "actor": "shahzaibz481-hue",
+    "timestamp": "2026-12-30T03:11:33.827133+00:00",
+    "decision": "approve",
+    "video": "doc2-20261229-mystery-unso-a46eef17-part-01",
+    "note": "",
+    "alone": true,
+    "result": "refused",
+    "reason": "Approval blocked: not_awaiting_review"
+  },
+  {
+    "file": "issue-000089-004.json",
+    "actor": "shahzaibz481-hue",
+    "timestamp": "2026-12-30T03:11:33.833437+00:00",
+    "decision": "approve",
+    "video": "doc2-20261229-mystery-unso-a46eef17-part-02",
+    "note": "",
+    "alone": true,
+    "result": "refused",
+    "reason": "Approval blocked: not_awaiting_review"
+  },
+  {
+    "file": "issue-000089-005.json",
+    "actor": "shahzaibz481-hue",
+    "timestamp": "2026-12-30T03:11:33.839642+00:00",
+    "decision": "approve",
+    "video": "doc2-20261229-mystery-unso-a46eef17-part-03",
+    "note": "",
+    "alone": true,
+    "result": "refused",
+    "reason": "Approval blocked: not_awaiting_review"
+  },
+  {
+    "file": "issue-000089-006.json",
+    "actor": "shahzaibz481-hue",
+    "timestamp": "2026-12-30T03:11:33.845984+00:00",
+    "decision": "approve",
+    "video": "doc2-20261229-mystery-unso-a46eef17-part-04",
+    "note": "",
+    "alone": true,
+    "result": "refused",
+    "reason": "Approval blocked: not_awaiting_review"
+  },
+  {
+    "file": "issue-000089-007.json",
+    "actor": "shahzaibz481-hue",
+    "timestamp": "2026-12-30T03:11:33.852370+00:00",
+    "decision": "approve",
+    "video": "doc2-20261229-mystery-unso-a46eef17-part-05",
+    "note": "",
+    "alone": true,
+    "result": "refused",
+    "reason": "Approval blocked: not_awaiting_review"
+  },
+  {
+    "file": "issue-000089-008.json",
+    "actor": "shahzaibz481-hue",
+    "timestamp": "2026-12-30T03:11:33.858385+00:00",
+    "decision": "approve",
+    "video": "doc2-20261229-mystery-unso-a46eef17-part-06",
+    "note": "",
+    "alone": true,
+    "result": "refused",
+    "reason": "Approval blocked: not_awaiting_review"
+  }
+]
