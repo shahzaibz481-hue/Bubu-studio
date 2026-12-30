@@ -134,6 +134,8 @@ class Decisions(unittest.TestCase):
         for bad in (dict(is_test_only=True), dict(size_mb=105), dict(duration_seconds=24), dict(video_url=""), dict(sources=[]), dict(render_engine="unverified"), dict(qc_passed=False), dict(output_resolution="1280x720")):
             with self.subTest(bad), self.assertRaises(ValueError): self.m.submit_for_review(video(production_id="new", **bad))
         with self.assertRaises(ValueError): self.m.submit_for_review(video(production_id="doc-a"))
+        sunday = {"duration_seconds": 1130.2, "size_mb": 270.0}; self.assertEqual(self.m.submit_for_review(video(production_id="doc-sunday", long=True, **sunday))["status"], "ready_for_review"); self.assertEqual(self.m.approve("doc-sunday")["status"], "approved")          # Sunday's film of 19 minutes was refused here in the rehearsal of 30 December, after every other step had passed
+        with self.assertRaises(ValueError): self.m.submit_for_review(video(production_id="doc-too-long", **sunday))
 
     def test_only_the_posting_workflow_holds_credentials(self):
         self.assertFalse(hasattr(self.m, "publish"))
