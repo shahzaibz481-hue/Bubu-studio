@@ -133,6 +133,12 @@
       },
       "48": {
         "views": 2
+      },
+      "72": {
+        "views": 2,
+        "likes": 1,
+        "comments": 0,
+        "shares": 0
       }
     },
     "doc2-20261226-hidden-world-f2467d59-part-02|tiktok": {
@@ -181,6 +187,12 @@
       },
       "48": {
         "views": 5
+      },
+      "72": {
+        "views": 5,
+        "likes": 1,
+        "comments": 0,
+        "shares": 0
       }
     },
     "doc2-20261225-business-bil-65565d7f|youtube": {
@@ -589,7 +601,11 @@
       }
     },
     "doc2-20261229-mystery-unso-a46eef17-short-02|facebook": {},
-    "doc2-20261229-mystery-unso-a46eef17|youtube": {}
+    "doc2-20261229-mystery-unso-a46eef17|youtube": {},
+    "doc2-20261228-history-civi-11dd5f5d-short-01|tiktok": {},
+    "doc2-20261229-mystery-unso-a46eef17-short-01|youtube": {},
+    "doc2-20261229-mystery-unso-a46eef17-short-01|tiktok": {},
+    "doc2-20261229-mystery-unso-a46eef17-short-02|tiktok": {}
   },
   "days": {
     "2026-12-28": {
@@ -670,7 +686,7 @@
     },
     "2026-12-30": {
       "youtube": {
-        "videos": 13,
+        "videos": 14,
         "views": 193,
         "likes": 4,
         "comments": 0,
@@ -679,8 +695,8 @@
         "followers": 37
       },
       "tiktok": {
-        "videos": 31,
-        "views": 1362,
+        "videos": 34,
+        "views": 1366,
         "likes": 21,
         "comments": 0,
         "shares": 4,
@@ -688,7 +704,7 @@
         "followers": 166
       },
       "instagram": {
-        "videos": 33,
+        "videos": 35,
         "views": null,
         "likes": null,
         "comments": null,
@@ -698,11 +714,11 @@
       },
       "facebook": {
         "videos": 5,
-        "views": 173,
+        "views": 208,
         "likes": 1,
         "comments": 2,
         "shares": null,
-        "watch_minutes": 10.9,
+        "watch_minutes": 12.2,
         "followers": 1021
       }
     }
