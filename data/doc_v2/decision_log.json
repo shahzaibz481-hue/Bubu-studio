@@ -565,5 +565,86 @@
     "timestamp": "2026-12-29T04:05:34.053333+00:00",
     "publishing_enabled": false,
     "publishing_triggered": false
+  },
+  {
+    "production_id": "doc2-20261229-mystery-unso-a46eef17-short-01",
+    "action": "approve",
+    "reviewer": "shahzaibz481-hue",
+    "notes": "Approved by the owner on a decision card in the project chat on 2026-12-30 03:06 UTC (cmsg_01XxhiA7xixTGwewFnFSjnf2Hq1nfvj9WWExUebiNEjH4n), recorded by Claude, not through the dashboard.",
+    "timestamp": "2026-12-30T03:06:59.559976+00:00",
+    "publishing_enabled": false,
+    "publishing_triggered": false
+  },
+  {
+    "production_id": "doc2-20261229-mystery-unso-a46eef17-short-02",
+    "action": "approve",
+    "reviewer": "shahzaibz481-hue",
+    "notes": "Approved by the owner on a decision card in the project chat on 2026-12-30 03:06 UTC (cmsg_01XxhiA7xixTGwewFnFSjnf2Hq1nfvj9WWExUebiNEjH4n), recorded by Claude, not through the dashboard.",
+    "timestamp": "2026-12-30T03:06:59.588075+00:00",
+    "publishing_enabled": false,
+    "publishing_triggered": false
+  },
+  {
+    "production_id": "doc2-20261229-mystery-unso-a46eef17",
+    "action": "approve",
+    "reviewer": "shahzaibz481-hue",
+    "notes": "Approved by the owner on a decision card in the project chat on 2026-12-30 03:06 UTC (cmsg_01XxhiA7xixTGwewFnFSjnf2Hq1nfvj9WWExUebiNEjH4n), recorded by Claude, not through the dashboard.",
+    "timestamp": "2026-12-30T03:06:59.615650+00:00",
+    "publishing_enabled": false,
+    "publishing_triggered": false
+  },
+  {
+    "production_id": "doc2-20261229-mystery-unso-a46eef17-part-01",
+    "action": "approve",
+    "reviewer": "shahzaibz481-hue",
+    "notes": "Approved by the owner on a decision card in the project chat on 2026-12-30 03:06 UTC (cmsg_01XxhiA7xixTGwewFnFSjnf2Hq1nfvj9WWExUebiNEjH4n), recorded by Claude, not through the dashboard.",
+    "timestamp": "2026-12-30T03:06:59.643262+00:00",
+    "publishing_enabled": false,
+    "publishing_triggered": false
+  },
+  {
+    "production_id": "doc2-20261229-mystery-unso-a46eef17-part-02",
+    "action": "approve",
+    "reviewer": "shahzaibz481-hue",
+    "notes": "Approved by the owner on a decision card in the project chat on 2026-12-30 03:06 UTC (cmsg_01XxhiA7xixTGwewFnFSjnf2Hq1nfvj9WWExUebiNEjH4n), recorded by Claude, not through the dashboard.",
+    "timestamp": "2026-12-30T03:06:59.670335+00:00",
+    "publishing_enabled": false,
+    "publishing_triggered": false
+  },
+  {
+    "production_id": "doc2-20261229-mystery-unso-a46eef17-part-03",
+    "action": "approve",
+    "reviewer": "shahzaibz481-hue",
+    "notes": "Approved by the owner on a decision card in the project chat on 2026-12-30 03:06 UTC (cmsg_01XxhiA7xixTGwewFnFSjnf2Hq1nfvj9WWExUebiNEjH4n), recorded by Claude, not through the dashboard.",
+    "timestamp": "2026-12-30T03:06:59.697902+00:00",
+    "publishing_enabled": false,
+    "publishing_triggered": false
+  },
+  {
+    "production_id": "doc2-20261229-mystery-unso-a46eef17-part-04",
+    "action": "approve",
+    "reviewer": "shahzaibz481-hue",
+    "notes": "Approved by the owner on a decision card in the project chat on 2026-12-30 03:06 UTC (cmsg_01XxhiA7xixTGwewFnFSjnf2Hq1nfvj9WWExUebiNEjH4n), recorded by Claude, not through the dashboard.",
+    "timestamp": "2026-12-30T03:06:59.725290+00:00",
+    "publishing_enabled": false,
+    "publishing_triggered": false
+  },
+  {
+    "production_id": "doc2-20261229-mystery-unso-a46eef17-part-05",
+    "action": "approve",
+    "reviewer": "shahzaibz481-hue",
+    "notes": "Approved by the owner on a decision card in the project chat on 2026-12-30 03:06 UTC (cmsg_01XxhiA7xixTGwewFnFSjnf2Hq1nfvj9WWExUebiNEjH4n), recorded by Claude, not through the dashboard.",
+    "timestamp": "2026-12-30T03:06:59.752637+00:00",
+    "publishing_enabled": false,
+    "publishing_triggered": false
+  },
+  {
+    "production_id": "doc2-20261229-mystery-unso-a46eef17-part-06",
+    "action": "approve",
+    "reviewer": "shahzaibz481-hue",
+    "notes": "Approved by the owner on a decision card in the project chat on 2026-12-30 03:06 UTC (cmsg_01XxhiA7xixTGwewFnFSjnf2Hq1nfvj9WWExUebiNEjH4n), recorded by Claude, not through the dashboard.",
+    "timestamp": "2026-12-30T03:06:59.781073+00:00",
+    "publishing_enabled": false,
+    "publishing_triggered": false
   }
 ]

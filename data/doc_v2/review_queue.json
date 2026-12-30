@@ -25070,12 +25070,24 @@
     "part_number": null,
     "total_parts": null,
     "is_test_only": false,
-    "status": "ready_for_review",
-    "locked": false,
+    "status": "approved",
+    "locked": true,
     "publishing_enabled": false,
     "publishing_triggered": false,
     "submitted_at": "2026-12-30T00:34:39.254035+00:00",
-    "decision_history": []
+    "decision_history": [
+      {
+        "production_id": "doc2-20261229-mystery-unso-a46eef17-short-01",
+        "action": "approve",
+        "reviewer": "shahzaibz481-hue",
+        "notes": "Approved by the owner on a decision card in the project chat on 2026-12-30 03:06 UTC (cmsg_01XxhiA7xixTGwewFnFSjnf2Hq1nfvj9WWExUebiNEjH4n), recorded by Claude, not through the dashboard.",
+        "timestamp": "2026-12-30T03:06:59.559976+00:00",
+        "publishing_enabled": false,
+        "publishing_triggered": false
+      }
+    ],
+    "approved_at": "2026-12-30T03:06:59.559951+00:00",
+    "approved_by": "shahzaibz481-hue"
   },
   {
     "production_id": "doc2-20261229-mystery-unso-a46eef17-short-02",
@@ -25573,12 +25585,24 @@
     "part_number": null,
     "total_parts": null,
     "is_test_only": false,
-    "status": "ready_for_review",
-    "locked": false,
+    "status": "approved",
+    "locked": true,
     "publishing_enabled": false,
     "publishing_triggered": false,
     "submitted_at": "2026-12-30T00:34:39.283228+00:00",
-    "decision_history": []
+    "decision_history": [
+      {
+        "production_id": "doc2-20261229-mystery-unso-a46eef17-short-02",
+        "action": "approve",
+        "reviewer": "shahzaibz481-hue",
+        "notes": "Approved by the owner on a decision card in the project chat on 2026-12-30 03:06 UTC (cmsg_01XxhiA7xixTGwewFnFSjnf2Hq1nfvj9WWExUebiNEjH4n), recorded by Claude, not through the dashboard.",
+        "timestamp": "2026-12-30T03:06:59.588075+00:00",
+        "publishing_enabled": false,
+        "publishing_triggered": false
+      }
+    ],
+    "approved_at": "2026-12-30T03:06:59.588055+00:00",
+    "approved_by": "shahzaibz481-hue"
   },
   {
     "production_id": "doc2-20261229-mystery-unso-a46eef17",
@@ -26134,12 +26158,24 @@
     "total_parts": null,
     "tall_video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261229-mystery-unso-a46eef17/facebook.mp4",
     "is_test_only": false,
-    "status": "ready_for_review",
-    "locked": false,
+    "status": "approved",
+    "locked": true,
     "publishing_enabled": false,
     "publishing_triggered": false,
     "submitted_at": "2026-12-30T01:07:40.983573+00:00",
-    "decision_history": []
+    "decision_history": [
+      {
+        "production_id": "doc2-20261229-mystery-unso-a46eef17",
+        "action": "approve",
+        "reviewer": "shahzaibz481-hue",
+        "notes": "Approved by the owner on a decision card in the project chat on 2026-12-30 03:06 UTC (cmsg_01XxhiA7xixTGwewFnFSjnf2Hq1nfvj9WWExUebiNEjH4n), recorded by Claude, not through the dashboard.",
+        "timestamp": "2026-12-30T03:06:59.615650+00:00",
+        "publishing_enabled": false,
+        "publishing_triggered": false
+      }
+    ],
+    "approved_at": "2026-12-30T03:06:59.615629+00:00",
+    "approved_by": "shahzaibz481-hue"
   },
   {
     "production_id": "doc2-20261229-mystery-unso-a46eef17-part-01",
@@ -26626,12 +26662,24 @@
     "part_number": null,
     "total_parts": null,
     "is_test_only": false,
-    "status": "ready_for_review",
-    "locked": false,
+    "status": "approved",
+    "locked": true,
     "publishing_enabled": false,
     "publishing_triggered": false,
     "submitted_at": "2026-12-30T01:07:41.014781+00:00",
-    "decision_history": []
+    "decision_history": [
+      {
+        "production_id": "doc2-20261229-mystery-unso-a46eef17-part-01",
+        "action": "approve",
+        "reviewer": "shahzaibz481-hue",
+        "notes": "Approved by the owner on a decision card in the project chat on 2026-12-30 03:06 UTC (cmsg_01XxhiA7xixTGwewFnFSjnf2Hq1nfvj9WWExUebiNEjH4n), recorded by Claude, not through the dashboard.",
+        "timestamp": "2026-12-30T03:06:59.643262+00:00",
+        "publishing_enabled": false,
+        "publishing_triggered": false
+      }
+    ],
+    "approved_at": "2026-12-30T03:06:59.643240+00:00",
+    "approved_by": "shahzaibz481-hue"
   },
   {
     "production_id": "doc2-20261229-mystery-unso-a46eef17-part-02",
@@ -27118,12 +27166,24 @@
     "part_number": null,
     "total_parts": null,
     "is_test_only": false,
-    "status": "ready_for_review",
-    "locked": false,
+    "status": "approved",
+    "locked": true,
     "publishing_enabled": false,
     "publishing_triggered": false,
     "submitted_at": "2026-12-30T01:07:41.060838+00:00",
-    "decision_history": []
+    "decision_history": [
+      {
+        "production_id": "doc2-20261229-mystery-unso-a46eef17-part-02",
+        "action": "approve",
+        "reviewer": "shahzaibz481-hue",
+        "notes": "Approved by the owner on a decision card in the project chat on 2026-12-30 03:06 UTC (cmsg_01XxhiA7xixTGwewFnFSjnf2Hq1nfvj9WWExUebiNEjH4n), recorded by Claude, not through the dashboard.",
+        "timestamp": "2026-12-30T03:06:59.670335+00:00",
+        "publishing_enabled": false,
+        "publishing_triggered": false
+      }
+    ],
+    "approved_at": "2026-12-30T03:06:59.670315+00:00",
+    "approved_by": "shahzaibz481-hue"
   },
   {
     "production_id": "doc2-20261229-mystery-unso-a46eef17-part-03",
@@ -27610,12 +27670,24 @@
     "part_number": null,
     "total_parts": null,
     "is_test_only": false,
-    "status": "ready_for_review",
-    "locked": false,
+    "status": "approved",
+    "locked": true,
     "publishing_enabled": false,
     "publishing_triggered": false,
     "submitted_at": "2026-12-30T01:07:41.096685+00:00",
-    "decision_history": []
+    "decision_history": [
+      {
+        "production_id": "doc2-20261229-mystery-unso-a46eef17-part-03",
+        "action": "approve",
+        "reviewer": "shahzaibz481-hue",
+        "notes": "Approved by the owner on a decision card in the project chat on 2026-12-30 03:06 UTC (cmsg_01XxhiA7xixTGwewFnFSjnf2Hq1nfvj9WWExUebiNEjH4n), recorded by Claude, not through the dashboard.",
+        "timestamp": "2026-12-30T03:06:59.697902+00:00",
+        "publishing_enabled": false,
+        "publishing_triggered": false
+      }
+    ],
+    "approved_at": "2026-12-30T03:06:59.697883+00:00",
+    "approved_by": "shahzaibz481-hue"
   },
   {
     "production_id": "doc2-20261229-mystery-unso-a46eef17-part-04",
@@ -28102,12 +28174,24 @@
     "part_number": null,
     "total_parts": null,
     "is_test_only": false,
-    "status": "ready_for_review",
-    "locked": false,
+    "status": "approved",
+    "locked": true,
     "publishing_enabled": false,
     "publishing_triggered": false,
     "submitted_at": "2026-12-30T01:07:41.132327+00:00",
-    "decision_history": []
+    "decision_history": [
+      {
+        "production_id": "doc2-20261229-mystery-unso-a46eef17-part-04",
+        "action": "approve",
+        "reviewer": "shahzaibz481-hue",
+        "notes": "Approved by the owner on a decision card in the project chat on 2026-12-30 03:06 UTC (cmsg_01XxhiA7xixTGwewFnFSjnf2Hq1nfvj9WWExUebiNEjH4n), recorded by Claude, not through the dashboard.",
+        "timestamp": "2026-12-30T03:06:59.725290+00:00",
+        "publishing_enabled": false,
+        "publishing_triggered": false
+      }
+    ],
+    "approved_at": "2026-12-30T03:06:59.725270+00:00",
+    "approved_by": "shahzaibz481-hue"
   },
   {
     "production_id": "doc2-20261229-mystery-unso-a46eef17-part-05",
@@ -28594,12 +28678,24 @@
     "part_number": null,
     "total_parts": null,
     "is_test_only": false,
-    "status": "ready_for_review",
-    "locked": false,
+    "status": "approved",
+    "locked": true,
     "publishing_enabled": false,
     "publishing_triggered": false,
     "submitted_at": "2026-12-30T01:07:41.157654+00:00",
-    "decision_history": []
+    "decision_history": [
+      {
+        "production_id": "doc2-20261229-mystery-unso-a46eef17-part-05",
+        "action": "approve",
+        "reviewer": "shahzaibz481-hue",
+        "notes": "Approved by the owner on a decision card in the project chat on 2026-12-30 03:06 UTC (cmsg_01XxhiA7xixTGwewFnFSjnf2Hq1nfvj9WWExUebiNEjH4n), recorded by Claude, not through the dashboard.",
+        "timestamp": "2026-12-30T03:06:59.752637+00:00",
+        "publishing_enabled": false,
+        "publishing_triggered": false
+      }
+    ],
+    "approved_at": "2026-12-30T03:06:59.752617+00:00",
+    "approved_by": "shahzaibz481-hue"
   },
   {
     "production_id": "doc2-20261229-mystery-unso-a46eef17-part-06",
@@ -29086,11 +29182,23 @@
     "part_number": null,
     "total_parts": null,
     "is_test_only": false,
-    "status": "ready_for_review",
-    "locked": false,
+    "status": "approved",
+    "locked": true,
     "publishing_enabled": false,
     "publishing_triggered": false,
     "submitted_at": "2026-12-30T01:07:41.191328+00:00",
-    "decision_history": []
+    "decision_history": [
+      {
+        "production_id": "doc2-20261229-mystery-unso-a46eef17-part-06",
+        "action": "approve",
+        "reviewer": "shahzaibz481-hue",
+        "notes": "Approved by the owner on a decision card in the project chat on 2026-12-30 03:06 UTC (cmsg_01XxhiA7xixTGwewFnFSjnf2Hq1nfvj9WWExUebiNEjH4n), recorded by Claude, not through the dashboard.",
+        "timestamp": "2026-12-30T03:06:59.781073+00:00",
+        "publishing_enabled": false,
+        "publishing_triggered": false
+      }
+    ],
+    "approved_at": "2026-12-30T03:06:59.781052+00:00",
+    "approved_by": "shahzaibz481-hue"
   }
 ]
