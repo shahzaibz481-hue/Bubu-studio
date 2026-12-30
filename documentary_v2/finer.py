@@ -34,9 +34,16 @@ def hour(words: str) -> str:
     found = [(m.start(), name) for name, p in HOURS.items() if (m := p.search(words))]; return min(found)[1] if found else ""
 
 
+def matter_on() -> bool:
+    """`matter` in finer_look.json: leaves cut by alpha, raised ground, light inside snow and leaves, moving water (`matter.py`). Only after the owner has seen it."""
+    import json
+    from pathlib import Path
+    p = Path(__file__).resolve().parents[1] / "data/doc_v2/finer_look.json"; return p.is_file() and json.loads(p.read_text(encoding="utf-8")).get("matter") is True
+
+
 def told(scene: str, words: str) -> dict[str, float]:
     """The weather that these words speak of, for this place. `cinema`: moving things streak, and the open sky has real clouds (owner, 29 December: in all films)."""
-    out = weather(scene, words); return {**out, "cinema": 1, **({"dust": 1} if scene in DUSTY and not out["rain"] and any(not re.search(NOT + "$", words[:m.start()], re.I) for m in DUST.finditer(words)) else {})}
+    out = weather(scene, words); return {**out, "cinema": 1, **({"matter": 1} if matter_on() else {}), **({"dust": 1} if scene in DUSTY and not out["rain"] and any(not re.search(NOT + "$", words[:m.start()], re.I) for m in DUST.finditer(words)) else {})}
 
 
 def weather(scene: str, words: str) -> dict[str, float]:
@@ -57,7 +64,7 @@ CLOUDS = re.compile(r"\bclouds?\b(?! of)|\bcloudy\b", re.I)
 DARK = re.compile(r"\bdark(?:ness)?\b|\bat night\b|\bthat night\b|\bmidnight\b|\bno moon\b|o'clock at night|\bin the night\b", re.I)
 SMOOTH = ("alu", "tail", "body", "car", "engine", "enamel", "steel", "white", "gold", "silver", "brass", "nacelle", "tower")      # painted or polished: clean, with fine scratches instead of dirt
 QUIET = {"map3d", "bars", "timeline"}          # charts and maps have to be read, not admired
-PLAIN = ("water", "sea", "glass", "bulb", "label", "sand", "flame", "coat", "skin", "sail")
+PLAIN = ("crown", "plant", "water", "sea", "glass", "bulb", "label", "sand", "flame", "coat", "skin", "sail")
 
 
 def needs(shot: dict[str, Any]) -> dict[str, float]:
@@ -238,6 +245,7 @@ def apply(s: Any) -> None:
     k = needs(s.shot); clock: list[Any] = []; rng = random.Random(int(s.shot.get("seed", 7)) + 977)
     if not k: return
     s.update(0); bpy.context.view_layer.update()
+    if k.get("matter"): from documentary_v2 import matter; matter.apply(s, k["wet"], random.Random(int(s.shot.get("seed", 7)) + 311)); bpy.context.view_layer.update()
     if k["trees"]: trees(s, rng)
     if k["grass"]: grass(s, int(k["grass"]), rng)
     if k["stones"]: stones(s, int(k["stones"]), rng)

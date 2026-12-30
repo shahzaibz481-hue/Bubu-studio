@@ -64,4 +64,19 @@ class FinerTest(unittest.TestCase):
         self.assertEqual([R.size_of(plan(230), True), R.size_of(plan(230), False), R.size_of(plan(1140), True), R.size_of(plan(1140), False), R.size_of(plan(40, 1080, 1920), True), R.size_of(plan(1140, 640, 360), True)], [75, 100, 60, 75, 75, 100])
 
 
+    def test_leaves_ground_and_light_inside_wait_for_the_switch(self):
+        import tempfile
+        from pathlib import Path
+        from unittest import mock
+        import numpy as np
+        from PIL import Image
+        from documentary_v2 import matter
+        with mock.patch.object(finer, "matter_on", lambda: False): self.assertNotIn("matter", finer.told("castle", "He slept."))
+        with mock.patch.object(finer, "matter_on", lambda: True): self.assertEqual(finer.told("castle", "He slept.")["matter"], 1)
+        with tempfile.TemporaryDirectory() as d:
+            for p in matter.leaf_pictures(Path(d)): a = np.asarray(Image.open(p).getchannel("A")) / 255; self.assertTrue(.08 < a.mean() < .8, p.name); self.assertEqual(a[0, 0], 0)
+        x, y = np.meshgrid(np.linspace(-9, 9, 60), np.linspace(-9, 9, 60))
+        for how in ("snow", "sand", "soil"): h = matter.height(x, y, how); self.assertTrue(h.min() >= 0 and h.max() <= 1 and h.std() > .05, how)
+
+
 if __name__ == "__main__": unittest.main()
