@@ -160,11 +160,31 @@ def first_words(plan: dict[str, Any]) -> tuple[str, float]:
             if q["ur"].rstrip().endswith("؟") and q.get("hi") and len(q["ur"].split()) > 3 and len(asked := roman.line(q["hi"], q["ur"], q.get("en", ""))) <= 62: return asked, 3.6
     x = next(iter(plan.get("lines") or []), None)
     if not x or not x.get("hi"): return "", 0.0
-    said = roman.line(x["hi"], x.get("ur", ""), x.get("en", "")); short = ""
-    for piece in re.findall(r"[^.!?,]+[.!?,]*", said):          # whole sentences or clauses, as many as can be read at a glance
-        if short and len(short) + len(piece) > 62: break
-        short += piece
-    return (short.strip().rstrip(","), min(3.6, max(2.4, x["end"]))) if len(short) <= 80 else ("", 0.0)
+    short = glances(roman.line(x["hi"], x.get("ur", ""), x.get("en", "")))[0]
+    return (short, min(3.6, max(2.4, x["end"]))) if len(short) <= 80 else ("", 0.0)
+
+
+def glances(said: str) -> list[str]:
+    """The sentence in pieces that can each be read at a glance: whole sentences or clauses, up to 62 letters, and no lonely word at an edge."""
+    out = [""]
+    for piece in re.findall(r"[^.!?,]+[.!?,]*", said):
+        if out[-1].strip() and len(out[-1]) + len(piece) > 62: out.append("")
+        out[-1] += piece
+    for k in range(len(out) - 1):          # "Zameen ke neeche baadal? Haan," : the last word belongs to what follows
+        if m := re.search(r"[.!?,]\s*(\w+,)\s*$", out[k]): out[k], out[k + 1] = out[k][:m.start(1)], " " + m[1] + out[k + 1]
+    if len(out) > 1 and len(out[0].split()) < 2: out = out[1:]          # "Socho," alone says nothing
+    out = [x.strip().rstrip(",") for x in out if x.strip()] or [""]; return [out[0][:1].upper() + out[0][1:], *out[1:]]
+
+
+def second_words(plan: dict[str, Any]) -> tuple[str, float, float]:
+    """The rest of a first sentence that is too long for one glance, shown when the voice comes to it: "Four minutes of silence was normal" is no hook without the six minutes that follow. Text, from, to."""
+    from documentary_v2 import roman
+    x = next(iter(plan.get("lines") or []), None)
+    if not x or not x.get("hi"): return "", 0.0, 0.0
+    said = glances(roman.line(x["hi"], x.get("ur", ""), x.get("en", ""))); first = first_words(plan)[0]
+    if len(said) < 2 or said[0] != first or len(said[1]) > 80: return "", 0.0, 0.0
+    whole = sum(map(len, said)); at = x["start"] + (x["end"] - x["start"]) * len(said[0]) / whole; end = x["start"] + (x["end"] - x["start"]) * (len(said[0]) + len(said[1])) / whole
+    return (said[1], max(1.2, at), max(at + 1.4, end)) if at < 6 else ("", 0.0, 0.0)
 
 
 def write_ass(plan: dict[str, Any], title: str, credit: str, out: Path, badge: str = "", close: bool = False) -> Path:
@@ -182,12 +202,14 @@ def write_ass(plan: dict[str, Any], title: str, credit: str, out: Path, badge: s
     for i, c in enumerate(plan["cues"]):
         end = c["end"] + .12; nxt = plan["cues"][i + 1]["start"] if i + 1 < len(plan["cues"]) else 1e9
         ev.append(f"Dialogue: 0,{t(c['start'])},{t(min(end, nxt))},Cap,,0,0,0,,{{\\fad(70,50)}}{one(c['text'])}")
-    hook, gone = first_words(plan) if close and short else ("", 0.0); punch = f"{{\\fscx116\\fscy116\\t(0,220,\\fscx100\\fscy100)\\fad(0,200)\\c&H0000E5FF&}}" + join(even(hook, font(92, text="A"), 900, d)[:4])
+    hook, gone = first_words(plan) if close and short else ("", 0.0); big = lambda text: f"{{\\fscx116\\fscy116\\t(0,220,\\fscx100\\fscy100)\\fad(0,200)\\c&H0000E5FF&}}" + join(even(text, font(92, text="A"), 900, d)[:4]); punch = big(hook)
+    then, since, until = second_words(plan) if hook else ("", 0.0, 0.0); gone = since if then else gone
     ending = end_card(plan); away = plan["duration"] - 3.0          # the last three seconds ask for the next step, in the place of the title
     if clip: ev += [f"Dialogue: 1,{t(0)},{t(away)},Title,,0,0,0,,{join(even(title, font(66, text='A'), 900, d)[:2])}", f"Dialogue: 1,{t(0)},{t(away)},Badge,,0,0,0,,{badge}", *([f"Dialogue: 1,{t(away)},{t(plan['duration'])},Badge,,0,0,0,,Next"] if plan.get("next") else [])]
     elif hook: ev.append(f"Dialogue: 3,{t(0)},{t(gone)},Title,,0,0,0,,{punch}")
     elif short: ev.append(f"Dialogue: 1,{t(0)},{t(2.6)},Title,,0,0,0,,{{\\fscx112\\fscy112\\t(0,260,\\fscx100\\fscy100)\\fad(0,250)}}" + join(even(title, font(84, text="A"), 900, d)))
     if clip and hook: ev.append(f"Dialogue: 3,{t(0)},{t(gone)},Title,,0,0,560,,{punch}")
+    if then: ev.append(f"Dialogue: 3,{t(since)},{t(until)},Title,,0,0,{560 if clip else 0},,{big(then)}"); gone = until
     if m == "main":
         ev.append(f"Dialogue: 1,{t(0)},{t(3.2)},Title,,0,0,0,,{{\\fscx112\\fscy112\\t(0,300,\\fscx100\\fscy100)\\fad(0,300)}}" + join(even(title, font(96, text="A"), 1500, d)))      # what the film is about, from the very first picture
         for i, (a, name) in enumerate(zip(plan["chapter_starts"], plan["chapter_titles"])):

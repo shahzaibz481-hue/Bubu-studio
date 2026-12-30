@@ -39,6 +39,12 @@ class Reach(unittest.TestCase):
         v = {"lines": lines, "duration": 240.0, "fps": fps, "chapter_starts": [0.0], "shots": [{"frames": 20 * fps, "scene": s} for s in scenes]}; at = parts.cut_points(v); first = [parts.scene_at(v, t) for t in at[:-1]]
         self.assertEqual(len(set(first)), 6, first); self.assertTrue(all(parts.S.CLIP_MIN_SECONDS < b - a < parts.S.CLIP_MAX_SECONDS for a, b in zip(at, at[1:]))); self.assertLess(parts.opening_cost({"en": strong}), parts.opening_cost({"en": plain})); self.assertGreater(parts.opening_cost({"en": "How long was the trip?"}), 0)
 
+    def test_the_whole_hook_is_read_in_two_glances(self):
+        B = storyboard; self.assertEqual(B.glances("Chaar minute ki khamoshi aam baat thi. Lekin chhay minute ho gaye, aur koi awaz nahi!"), ["Chaar minute ki khamoshi aam baat thi.", "Lekin chhay minute ho gaye, aur koi awaz nahi!"])
+        self.assertEqual(B.glances("Zameen ke neeche baadal? Haan, is ghaar ke andar baadal bante hain!")[0], "Zameen ke neeche baadal?"); self.assertEqual(len(B.glances("Teen aadmi ghayab hue, lekin coat sirf do ghayab the!")), 1)
+        plan = {"mode": "short", "quick": True, "lines": [{"hi": HI, "ur": UR, "start": .1, "end": 6.0}]}; self.assertEqual(B.second_words(plan), ("", 0.0, 0.0))
+        plan["lines"][0].update(hi="चार मिनट की ख़ामोशी आम बात थी। लेकिन छह मिनट हो गए, और कोई आवाज़ नहीं!", ur=""); text, since, until = B.second_words(plan); self.assertTrue(text.startswith("Lekin")); self.assertTrue(1.2 < since < until <= 6.0)
+
     def test_names_keep_their_english_spelling(self):
         self.assertEqual(roman.line("क्या कोई एक भी कूपर निकला?", "", "Did any one of them turn out to be Cooper?"), "Kya koi ek bhi Cooper nikla?"); self.assertEqual(roman.line("कूपर ने कहा", "", "Cooper said it."), "Cooper ne kaha"); self.assertEqual(roman.names("Kahani khatam", "The boy Khanh came back."), "Kahani khatam")
 
