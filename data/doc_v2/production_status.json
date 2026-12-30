@@ -691,14 +691,30 @@
       },
       "render": {
         "status": "running",
-        "at": "2026-12-30T16:15:06.577969+00:00"
+        "at": "2026-12-30T20:28:37.756727+00:00"
+      },
+      "assembly": {
+        "status": "done",
+        "at": "2026-12-30T20:28:37.758526+00:00"
+      },
+      "hosting": {
+        "status": "done",
+        "at": "2026-12-30T20:28:37.759880+00:00"
+      },
+      "quality_check": {
+        "status": "done",
+        "at": "2026-12-30T20:28:37.761152+00:00"
+      },
+      "review": {
+        "status": "done",
+        "at": "2026-12-30T20:28:37.770267+00:00"
       }
     },
     "log": [],
     "title": "Apollo 13: The Explosion 330,000 km From Home",
     "pack_id": "apollo-13-explosion-in-space",
     "category_slug": "real-stories-events",
-    "updated_at": "2026-12-30T16:15:06.577961+00:00",
+    "updated_at": "2026-12-30T20:28:37.770259+00:00",
     "slices": 41
   }
 ]

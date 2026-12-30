@@ -29200,5 +29200,3693 @@
     ],
     "approved_at": "2026-12-30T03:06:59.781052+00:00",
     "approved_by": "shahzaibz481-hue"
+  },
+  {
+    "production_id": "doc2-20261230-real-stories-b97c291d",
+    "main_production_id": "doc2-20261230-real-stories-b97c291d",
+    "pack_id": "apollo-13-explosion-in-space",
+    "mode": "main",
+    "title": "Apollo 13: The Explosion 330,000 km From Home",
+    "on_screen_language": "English",
+    "summary": "In April 1970 an oxygen tank blew up on the way to the Moon. This film follows three men in a freezing ship, the box built from plastic bags and tape, and the six silent minutes at the end.",
+    "language": "Urdu",
+    "category": "Real Stories & Events",
+    "category_slug": "real-stories-events",
+    "duration_seconds": 215.38,
+    "size_mb": 90.37,
+    "output_resolution": "1920x1080",
+    "native_resolution": "1920x1080",
+    "fps": 24,
+    "render_engine": "blender_3d",
+    "render_evidence": {
+      "software": "Blender 5.0.1",
+      "frames": 5169,
+      "machine_minutes": 2115
+    },
+    "video_path": "data/doc_v2/runs/doc2-20261230-real-stories-b97c291d/main.mp4",
+    "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261230-real-stories-b97c291d/main.mp4",
+    "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261230-real-stories-b97c291d/main.jpg",
+    "subtitle_urls": {
+      "en_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261230-real-stories-b97c291d/main_subtitles_en.vtt",
+      "ur_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261230-real-stories-b97c291d/main_subtitles_ur.vtt",
+      "hi_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261230-real-stories-b97c291d/main_subtitles_hi.vtt",
+      "ur_srt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261230-real-stories-b97c291d/main_subtitles_ur.srt"
+    },
+    "audio": {
+      "engine": "edge-tts en-US-BrianMultilingualNeural",
+      "voice_narrated": true
+    },
+    "sources": [
+      {
+        "id": "nasa",
+        "title": "NASA: Apollo 13 Mission Details",
+        "url": "https://www.nasa.gov/history/apollo-13-mission-details/"
+      },
+      {
+        "id": "wiki",
+        "title": "Wikipedia: Apollo 13",
+        "url": "https://en.wikipedia.org/wiki/Apollo_13"
+      }
+    ],
+    "facts": [
+      {
+        "claim": "Apollo 13 was launched on 11 April 1970 with Lovell, Haise and Swigert",
+        "sources": [
+          "nasa",
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "An oxygen tank exploded on 13 April about 330,000 km from Earth",
+        "sources": [
+          "nasa",
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The Moon ship was built for two men for two days and carried three for about four",
+        "sources": [
+          "nasa"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "Water was cut to about six ounces a day each",
+        "sources": [
+          "nasa"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The temperature fell to about 3 degrees Celsius",
+        "sources": [
+          "nasa",
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "An air filter was adapted with plastic, cardboard and tape",
+        "sources": [
+          "nasa",
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "Damaged wire insulation in the tank started the explosion",
+        "sources": [
+          "wiki",
+          "nasa"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The radio blackout lasted about six minutes instead of four",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "They splashed down on 17 April 1970; the crew had lost 31.5 pounds in all",
+        "sources": [
+          "nasa"
+        ],
+        "status": "established"
+      }
+    ],
+    "chapters": [
+      {
+        "start": 0.0,
+        "title": "A Bang in the Dark"
+      },
+      {
+        "start": 26.4,
+        "title": "Three Men, One Late Change"
+      },
+      {
+        "start": 57.1,
+        "title": "Houston, We've Had a Problem"
+      },
+      {
+        "start": 88.2,
+        "title": "The Moon Ship Becomes a Lifeboat"
+      },
+      {
+        "start": 119.1,
+        "title": "Cold, Thirst and Bad Air"
+      },
+      {
+        "start": 148.5,
+        "title": "Plastic, Cardboard and Tape"
+      },
+      {
+        "start": 175.0,
+        "title": "Six Minutes of Silence"
+      }
+    ],
+    "seo": {
+      "youtube": {
+        "title": "चाँद के रास्ते में धमाका! 3 लोग ज़िंदा कैसे लौटे? | Apollo 13 True Story | Urdu Hindi Documentary",
+        "titles": {
+          "search": "Apollo 13: The Explosion 330,000 km From Home | Urdu Hindi Documentary",
+          "plain": "Apollo 13: The Explosion 330,000 km From Home",
+          "question": "Apollo 13: The Explosion 330,000 km From Home | Urdu Hindi Documentary",
+          "hindi": "चाँद के रास्ते में धमाका! 3 लोग ज़िंदा कैसे लौटे? | Apollo 13 True Story | Urdu Hindi Documentary"
+        },
+        "description": "More than three hundred thousand kilometres from Earth, a loud bang!\nApollo 13 documentary in Urdu / Hindi: real facts, sources below.\n\nIn April 1970 an oxygen tank blew up on the way to the Moon. This film follows three men in a freezing ship, the box built from plastic bags and tape, and the six silent minutes at the end.\n\nزمین سے تین لاکھ کلومیٹر دور، ایک زور کا دھماکا!\nज़मीन से तीन लाख किलोमीटर दूर, एक ज़ोर का धमाका!\n\nNarration: Urdu. Subtitles: English.\n\nChapters\n0:00 A Bang in the Dark\n0:26 Three Men, One Late Change\n0:57 Houston, We've Had a Problem\n1:28 The Moon Ship Becomes a Lifeboat\n1:59 Cold, Thirst and Bad Air\n2:28 Plastic, Cardboard and Tape\n2:54 Six Minutes of Silence\n\nIf all you had was tape and cardboard, would you keep your nerve? Tell us in the comments.\nSubscribe to Bubu Noir for a new documentary every day.\n\nSources\n- NASA: Apollo 13 Mission Details: https://www.nasa.gov/history/apollo-13-mission-details/\n- Wikipedia: Apollo 13: https://en.wikipedia.org/wiki/Apollo_13\n\n#Apollo13 #UrduDocumentary #Documentary #JimLovell #NASA\n\nPictures (Wikimedia Commons): HrAtsuo, CC0; NASA, public domain; Kim Dismukes, public domain; Vybr8, public domain; Steve Jurvetson from Los Altos, USA, CC BY 2.0; jurvetson, CC BY 2.0; James St. John, CC BY 2.0",
+        "tags": [
+          "Apollo 13",
+          "Apollo 13 documentary",
+          "Apollo 13 urdu",
+          "Apollo 13 hindi",
+          "apollo 13 mission",
+          "apollo 13 documentary hindi",
+          "apollo 13 mission hindi",
+          "jim lovell apollo 13",
+          "Jim Lovell",
+          "NASA",
+          "space survival",
+          "Moon mission",
+          "Houston we've had a problem",
+          "true survival story",
+          "Urdu documentary",
+          "documentary in Urdu",
+          "Real Stories & Events"
+        ],
+        "schedule": {
+          "platform": "youtube",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "youtube_shorts": {
+        "title": "Apollo 13: The Explosion 330,000 km From Home #Shorts",
+        "titles": {
+          "search": "Apollo 13: The Explosion 330,000 km From Home #Shorts",
+          "plain": "Apollo 13: The Explosion 330,000 km From Home",
+          "question": "Apollo 13: The Explosion 330,000 km From Home #Shorts"
+        },
+        "description": "More than three hundred thousand kilometres from Earth, a loud bang!\nApollo 13 documentary in Urdu / Hindi: real facts, sources below.\n\nIf all you had was tape and cardboard, would you keep your nerve? Tell us in the comments.\n\nزمین سے تین لاکھ کلومیٹر دور، ایک زور کا دھماکا!\nज़मीन से तीन लाख किलोमीटर दूर, एक ज़ोर का धमाका!\n\nNarration: Urdu. Subtitles: English.\nSubscribe to Bubu Noir for a new documentary every day.\n\nSources\n- NASA: Apollo 13 Mission Details: https://www.nasa.gov/history/apollo-13-mission-details/\n- Wikipedia: Apollo 13: https://en.wikipedia.org/wiki/Apollo_13\n\n#Shorts #Apollo13 #UrduDocumentary #JimLovell\n\nPictures (Wikimedia Commons): HrAtsuo, CC0; NASA, public domain; Kim Dismukes, public domain; Vybr8, public domain; Steve Jurvetson from Los Altos, USA, CC BY 2.0; jurvetson, CC BY 2.0; James St. John, CC BY 2.0",
+        "tags": [
+          "Apollo 13",
+          "Apollo 13 documentary",
+          "Apollo 13 urdu",
+          "Apollo 13 hindi",
+          "apollo 13 mission",
+          "apollo 13 documentary hindi",
+          "apollo 13 mission hindi",
+          "jim lovell apollo 13",
+          "Jim Lovell",
+          "NASA",
+          "space survival",
+          "Moon mission",
+          "Houston we've had a problem",
+          "true survival story",
+          "Urdu documentary",
+          "documentary in Urdu",
+          "Real Stories & Events"
+        ],
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "youtube_shorts",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "tiktok": {
+        "caption": "Zameen se teen laakh kilometer door, ek zor ka dhamaaka! | Apollo 13: The Explosion 330,000 km From Home\n\nPoori kahani Urdu / Hindi mein, sirf asli facts.\n\nAapke paas sirf tape aur gatta ho, to kya aap himmat rakhte? Comment mein batao.\nRoz ek nayi kahani ke liye follow karo.\n\n#Apollo13 #documentary #urdu #hindi #JimLovell",
+        "min_spacing_hours": 1.5,
+        "daily_target": 8,
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "tiktok",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "instagram": {
+        "caption": "Zameen se teen laakh kilometer door, ek zor ka dhamaaka! | Apollo 13: The Explosion 330,000 km From Home\n\nMore than three hundred thousand kilometres from Earth, a loud bang!\nApollo 13 documentary in Urdu / Hindi.\n\nزمین سے تین لاکھ کلومیٹر دور، ایک زور کا دھماکا!\nज़मीन से तीन लाख किलोमीटर दूर, एक ज़ोर का धमाका!\n\nAapke paas sirf tape aur gatta ho, to kya aap himmat rakhte? Comment mein batao.\nFollow for a new documentary every day.\n\n#Apollo13 #documentary #urdu #hindi #JimLovell",
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "instagram",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "facebook": {
+        "title": "Apollo 13: The Explosion 330,000 km From Home",
+        "caption": "Zameen se teen laakh kilometer door, ek zor ka dhamaaka!\n\nMore than three hundred thousand kilometres from Earth, a loud bang!\nApollo 13 documentary in Urdu / Hindi: real facts, sources below.\n\nIn April 1970 an oxygen tank blew up on the way to the Moon. This film follows three men in a freezing ship, the box built from plastic bags and tape, and the six silent minutes at the end.\n\nAapke paas sirf tape aur gatta ho, to kya aap himmat rakhte? Comment mein batao.\n\nزمین سے تین لاکھ کلومیٹر دور، ایک زور کا دھماکا!\nज़मीन से तीन लाख किलोमीटर दूर, एक ज़ोर का धमाका!\n\nNarration: Urdu. Subtitles: English.\n\nSources\n- NASA: Apollo 13 Mission Details: https://www.nasa.gov/history/apollo-13-mission-details/\n- Wikipedia: Apollo 13: https://en.wikipedia.org/wiki/Apollo_13\n\n#Apollo13 #UrduDocumentary",
+        "aspect_ratio": "16:9 / 9:16",
+        "schedule": {
+          "platform": "facebook",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "style": "hindi",
+      "subject": "Apollo 13",
+      "searches": [
+        "apollo 13",
+        "apollo 13 mission",
+        "apollo 13 documentary",
+        "apollo 13 documentary hindi",
+        "apollo 13 hindi",
+        "apollo 13 mission hindi",
+        "jim lovell apollo 13"
+      ],
+      "checks": [
+        {
+          "name": "The subject is in the title",
+          "passed": true
+        },
+        {
+          "name": "The title fits (100 characters)",
+          "passed": true
+        },
+        {
+          "name": "The subject is in the first two lines",
+          "passed": true
+        },
+        {
+          "name": "8 or more search tags, within 500 characters",
+          "passed": true
+        },
+        {
+          "name": "3 to 5 hashtags on YouTube",
+          "passed": true
+        },
+        {
+          "name": "No more hashtags than TikTok and Instagram allow",
+          "passed": true
+        },
+        {
+          "name": "The subject is in the first words on TikTok and Instagram",
+          "passed": true
+        },
+        {
+          "name": "A question invites comments",
+          "passed": true
+        },
+        {
+          "name": "Sources are linked",
+          "passed": true
+        },
+        {
+          "name": "Chapters start at 0:00",
+          "passed": true
+        }
+      ]
+    },
+    "qc_passed": true,
+    "qc": {
+      "qc_passed": true,
+      "native_resolution": "1920x1080",
+      "output_resolution": "1920x1080",
+      "duration_seconds": 215.38,
+      "render_engine": "blender_3d",
+      "is_main_production": true,
+      "cinematic_3d_verified": true,
+      "data_graphics_present": true,
+      "checks": [
+        {
+          "name": "mp4_exists",
+          "passed": true,
+          "detail": "MP4 exists: /tmp/docv2/out/main/main.mp4",
+          "severity": "error"
+        },
+        {
+          "name": "file_size_max_100mb",
+          "passed": true,
+          "detail": "Size 90.37 MB; maximum 100 MB.",
+          "severity": "error"
+        },
+        {
+          "name": "duration_3_to_4_min",
+          "passed": true,
+          "detail": "Detected 215.38s; required 180-240s.",
+          "severity": "error"
+        },
+        {
+          "name": "resolution",
+          "passed": true,
+          "detail": "Detected 1920x1080; required 1920x1080.",
+          "severity": "error"
+        },
+        {
+          "name": "fps_24",
+          "passed": true,
+          "detail": "Detected 24.00 FPS.",
+          "severity": "error"
+        },
+        {
+          "name": "audio_stream",
+          "passed": true,
+          "detail": "Audio stream present.",
+          "severity": "error"
+        },
+        {
+          "name": "narration_present",
+          "passed": true,
+          "detail": "Urdu narration present.",
+          "severity": "error"
+        },
+        {
+          "name": "background_music_present",
+          "passed": true,
+          "detail": "Background score present.",
+          "severity": "error"
+        },
+        {
+          "name": "thumbnail_present",
+          "passed": true,
+          "detail": "Thumbnail verified.",
+          "severity": "error"
+        },
+        {
+          "name": "subtitle_ur_srt",
+          "passed": true,
+          "detail": "Present.",
+          "severity": "error"
+        },
+        {
+          "name": "subtitle_ur_vtt",
+          "passed": true,
+          "detail": "Present.",
+          "severity": "error"
+        },
+        {
+          "name": "subtitle_en_vtt",
+          "passed": true,
+          "detail": "Present.",
+          "severity": "error"
+        },
+        {
+          "name": "subtitle_hi_vtt",
+          "passed": true,
+          "detail": "Present.",
+          "severity": "error"
+        },
+        {
+          "name": "translation_complete",
+          "passed": true,
+          "detail": "All requested translations complete.",
+          "severity": "error"
+        },
+        {
+          "name": "credible_sources",
+          "passed": true,
+          "detail": "2 source URLs supplied; 1 from trusted domains. Requires 2+ sources, and 1 trusted for main films.",
+          "severity": "error"
+        },
+        {
+          "name": "seo_metadata",
+          "passed": true,
+          "detail": "YouTube SEO present.",
+          "severity": "error"
+        },
+        {
+          "name": "category_set",
+          "passed": true,
+          "detail": "Category: Real Stories & Events",
+          "severity": "error"
+        },
+        {
+          "name": "no_duplicate_production_id",
+          "passed": true,
+          "detail": "Production ID unique.",
+          "severity": "error"
+        },
+        {
+          "name": "cinematic_3d_verified",
+          "passed": true,
+          "detail": "Renderer=blender_3d; Blender shots=35/35; explicit verification=True.",
+          "severity": "error"
+        },
+        {
+          "name": "data_graphics_present",
+          "passed": true,
+          "detail": "Data-driven graphics declared present.",
+          "severity": "error"
+        },
+        {
+          "name": "no_corrupted_frames",
+          "passed": true,
+          "detail": "5169 of 5169 frames decode cleanly",
+          "severity": "error"
+        },
+        {
+          "name": "no_black_screens",
+          "passed": true,
+          "detail": "No black screen of half a second or more",
+          "severity": "error"
+        },
+        {
+          "name": "animation_and_movement",
+          "passed": true,
+          "detail": "Picture never stands still for 2.5s",
+          "severity": "error"
+        },
+        {
+          "name": "visual_variety",
+          "passed": true,
+          "detail": "173 clearly different pictures",
+          "severity": "error"
+        },
+        {
+          "name": "audio_video_sync",
+          "passed": true,
+          "detail": "Sound and picture lengths differ by 0.00s",
+          "severity": "error"
+        },
+        {
+          "name": "no_silent_gaps",
+          "passed": true,
+          "detail": "No silent gaps",
+          "severity": "error"
+        },
+        {
+          "name": "loudness",
+          "passed": true,
+          "detail": "-10.1 LUFS",
+          "severity": "error"
+        },
+        {
+          "name": "caption_sync",
+          "passed": true,
+          "detail": "73 captions, 0 without speech, 0.0% of speech uncaptioned",
+          "severity": "error"
+        },
+        {
+          "name": "narration_clarity",
+          "passed": true,
+          "detail": "91% of the script recognised by independent speech recognition",
+          "severity": "error"
+        },
+        {
+          "name": "own_pictures",
+          "passed": true,
+          "detail": "6% of the pictures look like an earlier film (Krakatoa: The Loudest Sound in History)",
+          "severity": "error"
+        },
+        {
+          "name": "modelled_3d",
+          "passed": true,
+          "detail": "71% of the running time is modelled 3D, the rest photographs of the subject shown in 3D space",
+          "severity": "error"
+        }
+      ],
+      "blocking_failure_count": 0
+    },
+    "script_origin": "curated",
+    "pictures": [
+      {
+        "title": "Apollo13 CommandModule Kansas",
+        "credit": "HrAtsuo, CC0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Apollo13_CommandModule_Kansas.JPG"
+      },
+      {
+        "title": "Apollo 13 Crew before launch - S70-34767",
+        "credit": "NASA, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Apollo_13_Crew_before_launch_-_S70-34767.jpg"
+      },
+      {
+        "title": "1970 Mission Control Apollo 13",
+        "credit": "NASA, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:1970_Mission_Control_Apollo_13.jpg"
+      },
+      {
+        "title": "Apollo13 apparatus",
+        "credit": "Kim Dismukes, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Apollo13_apparatus.jpg"
+      },
+      {
+        "title": "Jim Lovell newspaper",
+        "credit": "NASA, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Jim_Lovell_newspaper.jpg"
+      },
+      {
+        "title": "APOLLO 13 LITHIUM HYDROXIDE CANISTER",
+        "credit": "Vybr8, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:APOLLO_13_LITHIUM_HYDROXIDE_CANISTER.jpg"
+      },
+      {
+        "title": "Control Display from Apollo 13 (4521400865)",
+        "credit": "Steve Jurvetson from Los Altos, USA, CC BY 2.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Control_Display_from_Apollo_13_(4521400865).jpg"
+      },
+      {
+        "title": "Duct Tape to the Rescue for Apollo 13 (53505472911)",
+        "credit": "jurvetson, CC BY 2.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Duct_Tape_to_the_Rescue_for_Apollo_13_(53505472911).jpg"
+      },
+      {
+        "title": "Apollo 15 Moon Mission Command Module Endeavour 1",
+        "credit": "James St. John, CC BY 2.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Apollo_15_Moon_Mission_Command_Module_Endeavour_1.jpg"
+      },
+      {
+        "title": "Apollo 15 Moon Mission Command Module Endeavour 3",
+        "credit": "James St. John, CC BY 2.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Apollo_15_Moon_Mission_Command_Module_Endeavour_3.jpg"
+      },
+      {
+        "title": "Apollo 15 Moon Mission Command Module Endeavour 2",
+        "credit": "James St. John, CC BY 2.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Apollo_15_Moon_Mission_Command_Module_Endeavour_2.jpg"
+      },
+      {
+        "title": "Apollo 15 Moon Mission Command Module Endeavour 4",
+        "credit": "James St. John, CC BY 2.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Apollo_15_Moon_Mission_Command_Module_Endeavour_4.jpg"
+      }
+    ],
+    "series_topic_id": null,
+    "episode_id": null,
+    "part_number": null,
+    "total_parts": null,
+    "tall_video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261230-real-stories-b97c291d/facebook.mp4",
+    "is_test_only": false,
+    "status": "ready_for_review",
+    "locked": false,
+    "publishing_enabled": false,
+    "publishing_triggered": false,
+    "submitted_at": "2026-12-30T20:28:37.485004+00:00",
+    "decision_history": []
+  },
+  {
+    "production_id": "doc2-20261230-real-stories-b97c291d-part-01",
+    "main_production_id": "doc2-20261230-real-stories-b97c291d",
+    "pack_id": "apollo-13-explosion-in-space",
+    "mode": "clip",
+    "title": "Apollo 13: The Explosion 330,000 km From Home | Part 1/6",
+    "part": 1,
+    "parts": 6,
+    "on_screen_language": "English",
+    "summary": "In April 1970 an oxygen tank blew up on the way to the Moon. This film follows three men in a freezing ship, the box built from plastic bags and tape, and the six silent minutes at the end.",
+    "language": "Urdu",
+    "category": "Real Stories & Events",
+    "category_slug": "real-stories-events",
+    "duration_seconds": 35.17,
+    "size_mb": 30.45,
+    "output_resolution": "1080x1920",
+    "native_resolution": "1080x1920",
+    "fps": 24,
+    "render_engine": "blender_3d",
+    "render_evidence": {
+      "software": "Blender 5.0.1",
+      "frames": 844,
+      "machine_minutes": 2115
+    },
+    "video_path": "data/doc_v2/runs/doc2-20261230-real-stories-b97c291d/part-01.mp4",
+    "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261230-real-stories-b97c291d/part-01.mp4",
+    "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261230-real-stories-b97c291d/part-01.jpg",
+    "subtitle_urls": {
+      "en_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261230-real-stories-b97c291d/part-01_subtitles_en.vtt",
+      "ur_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261230-real-stories-b97c291d/part-01_subtitles_ur.vtt",
+      "hi_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261230-real-stories-b97c291d/part-01_subtitles_hi.vtt",
+      "ur_srt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261230-real-stories-b97c291d/part-01_subtitles_ur.srt"
+    },
+    "audio": {
+      "engine": "edge-tts en-US-BrianMultilingualNeural",
+      "voice_narrated": true
+    },
+    "sources": [
+      {
+        "id": "nasa",
+        "title": "NASA: Apollo 13 Mission Details",
+        "url": "https://www.nasa.gov/history/apollo-13-mission-details/"
+      },
+      {
+        "id": "wiki",
+        "title": "Wikipedia: Apollo 13",
+        "url": "https://en.wikipedia.org/wiki/Apollo_13"
+      }
+    ],
+    "facts": [
+      {
+        "claim": "Apollo 13 was launched on 11 April 1970 with Lovell, Haise and Swigert",
+        "sources": [
+          "nasa",
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "An oxygen tank exploded on 13 April about 330,000 km from Earth",
+        "sources": [
+          "nasa",
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The Moon ship was built for two men for two days and carried three for about four",
+        "sources": [
+          "nasa"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "Water was cut to about six ounces a day each",
+        "sources": [
+          "nasa"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The temperature fell to about 3 degrees Celsius",
+        "sources": [
+          "nasa",
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "An air filter was adapted with plastic, cardboard and tape",
+        "sources": [
+          "nasa",
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "Damaged wire insulation in the tank started the explosion",
+        "sources": [
+          "wiki",
+          "nasa"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The radio blackout lasted about six minutes instead of four",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "They splashed down on 17 April 1970; the crew had lost 31.5 pounds in all",
+        "sources": [
+          "nasa"
+        ],
+        "status": "established"
+      }
+    ],
+    "chapters": [],
+    "seo": {
+      "youtube": {
+        "title": "Apollo 13: The Explosion 330,000 km From Home | Urdu Hindi Documentary",
+        "titles": {
+          "search": "Apollo 13: The Explosion 330,000 km From Home | Urdu Hindi Documentary",
+          "plain": "Apollo 13: The Explosion 330,000 km From Home",
+          "question": "Apollo 13: The Explosion 330,000 km From Home | Urdu Hindi Documentary"
+        },
+        "description": "More than three hundred thousand kilometres from Earth, a loud bang!\nApollo 13 documentary in Urdu / Hindi: real facts, sources below.\n\nIn April 1970 an oxygen tank blew up on the way to the Moon. This film follows three men in a freezing ship, the box built from plastic bags and tape, and the six silent minutes at the end.\n\nزمین سے تین لاکھ کلومیٹر دور، ایک زور کا دھماکا!\nज़मीन से तीन लाख किलोमीटर दूर, एक ज़ोर का धमाका!\n\nNarration: Urdu. Subtitles: English.\n\nWhich part surprised you most? Tell us in the comments.\nSubscribe to Bubu Noir for a new documentary every day.\n\nSources\n- NASA: Apollo 13 Mission Details: https://www.nasa.gov/history/apollo-13-mission-details/\n- Wikipedia: Apollo 13: https://en.wikipedia.org/wiki/Apollo_13\n\n#Apollo13 #UrduDocumentary #Documentary #JimLovell #NASA\n\nPictures (Wikimedia Commons): HrAtsuo, CC0; NASA, public domain; Kim Dismukes, public domain; Vybr8, public domain; Steve Jurvetson from Los Altos, USA, CC BY 2.0; jurvetson, CC BY 2.0; James St. John, CC BY 2.0",
+        "tags": [
+          "Apollo 13",
+          "Apollo 13 documentary",
+          "Apollo 13 urdu",
+          "Apollo 13 hindi",
+          "apollo 13 mission",
+          "apollo 13 documentary hindi",
+          "apollo 13 mission hindi",
+          "jim lovell apollo 13",
+          "Jim Lovell",
+          "NASA",
+          "space survival",
+          "Moon mission",
+          "Houston we've had a problem",
+          "true survival story",
+          "Urdu documentary",
+          "documentary in Urdu",
+          "Real Stories & Events"
+        ],
+        "schedule": {
+          "platform": "youtube",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "youtube_shorts": {
+        "title": "Apollo 13: The Explosion 330,000 km From Home #Shorts",
+        "titles": {
+          "search": "Apollo 13: The Explosion 330,000 km From Home #Shorts",
+          "plain": "Apollo 13: The Explosion 330,000 km From Home",
+          "question": "Apollo 13: The Explosion 330,000 km From Home #Shorts"
+        },
+        "description": "More than three hundred thousand kilometres from Earth, a loud bang!\nApollo 13 documentary in Urdu / Hindi: real facts, sources below.\n\nWhich part surprised you most? Tell us in the comments.\n\nزمین سے تین لاکھ کلومیٹر دور، ایک زور کا دھماکا!\nज़मीन से तीन लाख किलोमीटर दूर, एक ज़ोर का धमाका!\n\nNarration: Urdu. Subtitles: English.\nSubscribe to Bubu Noir for a new documentary every day.\n\nSources\n- NASA: Apollo 13 Mission Details: https://www.nasa.gov/history/apollo-13-mission-details/\n- Wikipedia: Apollo 13: https://en.wikipedia.org/wiki/Apollo_13\n\n#Shorts #Apollo13 #UrduDocumentary #JimLovell\n\nPictures (Wikimedia Commons): HrAtsuo, CC0; NASA, public domain; Kim Dismukes, public domain; Vybr8, public domain; Steve Jurvetson from Los Altos, USA, CC BY 2.0; jurvetson, CC BY 2.0; James St. John, CC BY 2.0",
+        "tags": [
+          "Apollo 13",
+          "Apollo 13 documentary",
+          "Apollo 13 urdu",
+          "Apollo 13 hindi",
+          "apollo 13 mission",
+          "apollo 13 documentary hindi",
+          "apollo 13 mission hindi",
+          "jim lovell apollo 13",
+          "Jim Lovell",
+          "NASA",
+          "space survival",
+          "Moon mission",
+          "Houston we've had a problem",
+          "true survival story",
+          "Urdu documentary",
+          "documentary in Urdu",
+          "Real Stories & Events"
+        ],
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "youtube_shorts",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "tiktok": {
+        "caption": "Apollo 13: A Bang in the Dark | Part 1/6\n\nMore than three hundred thousand kilometres from Earth, a loud bang!\nApollo 13 documentary in Urdu / Hindi.\n\nWhich part surprised you most? Tell us in the comments.\nFollow so you do not miss Part 2: Three Men, One Late Change.\n\n#Apollo13 #documentary #urdu #hindi #JimLovell",
+        "min_spacing_hours": 1.5,
+        "daily_target": 8,
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "tiktok",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "instagram": {
+        "caption": "Zameen se teen laakh kilometer door, ek zor ka dhamaaka! | Apollo 13: A Bang in the Dark | Part 1/6\n\nMore than three hundred thousand kilometres from Earth, a loud bang!\nApollo 13 documentary in Urdu / Hindi.\n\nزمین سے تین لاکھ کلومیٹر دور، ایک زور کا دھماکا!\nज़मीन से तीन लाख किलोमीटर दूर, एक ज़ोर का धमाका!\n\nIs kahani ka kaun sa hissa sab se ajeeb laga? Comment mein batao.\nFollow so you do not miss Part 2: Three Men, One Late Change.\n\n#Apollo13 #documentary #urdu #hindi #JimLovell",
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "instagram",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "facebook": {
+        "title": "Apollo 13: The Explosion 330,000 km From Home | Part 1/6",
+        "caption": "Zameen se teen laakh kilometer door, ek zor ka dhamaaka!\n\nMore than three hundred thousand kilometres from Earth, a loud bang!\nApollo 13 documentary in Urdu / Hindi: real facts, sources below.\n\nIn April 1970 an oxygen tank blew up on the way to the Moon. This film follows three men in a freezing ship, the box built from plastic bags and tape, and the six silent minutes at the end.\n\nIs kahani ka kaun sa hissa sab se ajeeb laga? Comment mein batao.\n\nزمین سے تین لاکھ کلومیٹر دور، ایک زور کا دھماکا!\nज़मीन से तीन लाख किलोमीटर दूर, एक ज़ोर का धमाका!\n\nNarration: Urdu. Subtitles: English.\n\nSources\n- NASA: Apollo 13 Mission Details: https://www.nasa.gov/history/apollo-13-mission-details/\n- Wikipedia: Apollo 13: https://en.wikipedia.org/wiki/Apollo_13\n\n#Apollo13 #UrduDocumentary",
+        "aspect_ratio": "16:9 / 9:16",
+        "schedule": {
+          "platform": "facebook",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "style": "search",
+      "subject": "Apollo 13",
+      "searches": [
+        "apollo 13",
+        "apollo 13 mission",
+        "apollo 13 documentary",
+        "apollo 13 documentary hindi",
+        "apollo 13 hindi",
+        "apollo 13 mission hindi",
+        "jim lovell apollo 13"
+      ],
+      "checks": [
+        {
+          "name": "The subject is in the title",
+          "passed": true
+        },
+        {
+          "name": "The title fits (100 characters)",
+          "passed": true
+        },
+        {
+          "name": "The subject is in the first two lines",
+          "passed": true
+        },
+        {
+          "name": "8 or more search tags, within 500 characters",
+          "passed": true
+        },
+        {
+          "name": "3 to 5 hashtags on YouTube",
+          "passed": true
+        },
+        {
+          "name": "No more hashtags than TikTok and Instagram allow",
+          "passed": true
+        },
+        {
+          "name": "The subject is in the first words on TikTok and Instagram",
+          "passed": true
+        },
+        {
+          "name": "A question invites comments",
+          "passed": true
+        },
+        {
+          "name": "Sources are linked",
+          "passed": true
+        }
+      ]
+    },
+    "qc_passed": true,
+    "qc": {
+      "qc_passed": true,
+      "native_resolution": "1080x1920",
+      "output_resolution": "1080x1920",
+      "duration_seconds": 35.17,
+      "render_engine": "blender_3d",
+      "is_main_production": false,
+      "cinematic_3d_verified": true,
+      "data_graphics_present": false,
+      "checks": [
+        {
+          "name": "mp4_exists",
+          "passed": true,
+          "detail": "MP4 exists: /tmp/docv2/out/part-01/part-01.mp4",
+          "severity": "error"
+        },
+        {
+          "name": "file_size_max_100mb",
+          "passed": true,
+          "detail": "Size 30.45 MB; maximum 100 MB.",
+          "severity": "error"
+        },
+        {
+          "name": "duration_part_15_to_60_sec",
+          "passed": true,
+          "detail": "Detected 35.17s; required 15-60s.",
+          "severity": "error"
+        },
+        {
+          "name": "resolution",
+          "passed": true,
+          "detail": "Detected 1080x1920; required 1080x1920.",
+          "severity": "error"
+        },
+        {
+          "name": "fps_24",
+          "passed": true,
+          "detail": "Detected 24.00 FPS.",
+          "severity": "error"
+        },
+        {
+          "name": "audio_stream",
+          "passed": true,
+          "detail": "Audio stream present.",
+          "severity": "error"
+        },
+        {
+          "name": "narration_present",
+          "passed": true,
+          "detail": "Urdu narration present.",
+          "severity": "error"
+        },
+        {
+          "name": "background_music_present",
+          "passed": true,
+          "detail": "Background score present.",
+          "severity": "error"
+        },
+        {
+          "name": "thumbnail_present",
+          "passed": true,
+          "detail": "Thumbnail verified.",
+          "severity": "error"
+        },
+        {
+          "name": "subtitle_ur_vtt",
+          "passed": true,
+          "detail": "Present.",
+          "severity": "error"
+        },
+        {
+          "name": "credible_sources",
+          "passed": true,
+          "detail": "2 source URLs supplied; 1 from trusted domains. Requires 1+ sources, and 1 trusted for main films.",
+          "severity": "error"
+        },
+        {
+          "name": "seo_metadata",
+          "passed": true,
+          "detail": "YouTube SEO present.",
+          "severity": "error"
+        },
+        {
+          "name": "category_set",
+          "passed": true,
+          "detail": "Category: Real Stories & Events",
+          "severity": "error"
+        },
+        {
+          "name": "no_duplicate_production_id",
+          "passed": true,
+          "detail": "Production ID unique.",
+          "severity": "error"
+        },
+        {
+          "name": "cinematic_3d_verified",
+          "passed": true,
+          "detail": "Renderer=blender_3d; Blender shots=1/1; explicit verification=True.",
+          "severity": "error"
+        },
+        {
+          "name": "data_graphics_present",
+          "passed": true,
+          "detail": "Main documentary data graphics not verified.",
+          "severity": "error"
+        },
+        {
+          "name": "no_corrupted_frames",
+          "passed": true,
+          "detail": "844 of 844 frames decode cleanly",
+          "severity": "error"
+        },
+        {
+          "name": "no_black_screens",
+          "passed": true,
+          "detail": "No black screen of half a second or more",
+          "severity": "error"
+        },
+        {
+          "name": "animation_and_movement",
+          "passed": true,
+          "detail": "Picture never stands still for 2.5s",
+          "severity": "error"
+        },
+        {
+          "name": "visual_variety",
+          "passed": true,
+          "detail": "34 clearly different pictures",
+          "severity": "error"
+        },
+        {
+          "name": "audio_video_sync",
+          "passed": true,
+          "detail": "Sound and picture lengths differ by 0.01s",
+          "severity": "error"
+        },
+        {
+          "name": "no_silent_gaps",
+          "passed": true,
+          "detail": "No silent gaps",
+          "severity": "error"
+        },
+        {
+          "name": "loudness",
+          "passed": true,
+          "detail": "-10.2 LUFS",
+          "severity": "error"
+        },
+        {
+          "name": "caption_sync",
+          "passed": true,
+          "detail": "13 captions, 0 without speech, 0.0% of speech uncaptioned",
+          "severity": "error"
+        },
+        {
+          "name": "narration_clarity",
+          "passed": true,
+          "detail": "Checked on the whole documentary",
+          "severity": "error"
+        }
+      ],
+      "blocking_failure_count": 0
+    },
+    "script_origin": "curated",
+    "pictures": [
+      {
+        "title": "Apollo13 CommandModule Kansas",
+        "credit": "HrAtsuo, CC0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Apollo13_CommandModule_Kansas.JPG"
+      },
+      {
+        "title": "Apollo 13 Crew before launch - S70-34767",
+        "credit": "NASA, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Apollo_13_Crew_before_launch_-_S70-34767.jpg"
+      },
+      {
+        "title": "1970 Mission Control Apollo 13",
+        "credit": "NASA, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:1970_Mission_Control_Apollo_13.jpg"
+      },
+      {
+        "title": "Apollo13 apparatus",
+        "credit": "Kim Dismukes, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Apollo13_apparatus.jpg"
+      },
+      {
+        "title": "Jim Lovell newspaper",
+        "credit": "NASA, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Jim_Lovell_newspaper.jpg"
+      },
+      {
+        "title": "APOLLO 13 LITHIUM HYDROXIDE CANISTER",
+        "credit": "Vybr8, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:APOLLO_13_LITHIUM_HYDROXIDE_CANISTER.jpg"
+      },
+      {
+        "title": "Control Display from Apollo 13 (4521400865)",
+        "credit": "Steve Jurvetson from Los Altos, USA, CC BY 2.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Control_Display_from_Apollo_13_(4521400865).jpg"
+      },
+      {
+        "title": "Duct Tape to the Rescue for Apollo 13 (53505472911)",
+        "credit": "jurvetson, CC BY 2.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Duct_Tape_to_the_Rescue_for_Apollo_13_(53505472911).jpg"
+      },
+      {
+        "title": "Apollo 15 Moon Mission Command Module Endeavour 1",
+        "credit": "James St. John, CC BY 2.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Apollo_15_Moon_Mission_Command_Module_Endeavour_1.jpg"
+      },
+      {
+        "title": "Apollo 15 Moon Mission Command Module Endeavour 3",
+        "credit": "James St. John, CC BY 2.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Apollo_15_Moon_Mission_Command_Module_Endeavour_3.jpg"
+      },
+      {
+        "title": "Apollo 15 Moon Mission Command Module Endeavour 2",
+        "credit": "James St. John, CC BY 2.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Apollo_15_Moon_Mission_Command_Module_Endeavour_2.jpg"
+      },
+      {
+        "title": "Apollo 15 Moon Mission Command Module Endeavour 4",
+        "credit": "James St. John, CC BY 2.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Apollo_15_Moon_Mission_Command_Module_Endeavour_4.jpg"
+      }
+    ],
+    "series_topic_id": null,
+    "episode_id": null,
+    "part_number": null,
+    "total_parts": null,
+    "is_test_only": false,
+    "status": "ready_for_review",
+    "locked": false,
+    "publishing_enabled": false,
+    "publishing_triggered": false,
+    "submitted_at": "2026-12-30T20:28:37.517720+00:00",
+    "decision_history": []
+  },
+  {
+    "production_id": "doc2-20261230-real-stories-b97c291d-part-02",
+    "main_production_id": "doc2-20261230-real-stories-b97c291d",
+    "pack_id": "apollo-13-explosion-in-space",
+    "mode": "clip",
+    "title": "Apollo 13: The Explosion 330,000 km From Home | Part 2/6",
+    "part": 2,
+    "parts": 6,
+    "on_screen_language": "English",
+    "summary": "In April 1970 an oxygen tank blew up on the way to the Moon. This film follows three men in a freezing ship, the box built from plastic bags and tape, and the six silent minutes at the end.",
+    "language": "Urdu",
+    "category": "Real Stories & Events",
+    "category_slug": "real-stories-events",
+    "duration_seconds": 34.79,
+    "size_mb": 33.74,
+    "output_resolution": "1080x1920",
+    "native_resolution": "1080x1920",
+    "fps": 24,
+    "render_engine": "blender_3d",
+    "render_evidence": {
+      "software": "Blender 5.0.1",
+      "frames": 835,
+      "machine_minutes": 2115
+    },
+    "video_path": "data/doc_v2/runs/doc2-20261230-real-stories-b97c291d/part-02.mp4",
+    "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261230-real-stories-b97c291d/part-02.mp4",
+    "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261230-real-stories-b97c291d/part-02.jpg",
+    "subtitle_urls": {
+      "en_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261230-real-stories-b97c291d/part-02_subtitles_en.vtt",
+      "ur_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261230-real-stories-b97c291d/part-02_subtitles_ur.vtt",
+      "hi_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261230-real-stories-b97c291d/part-02_subtitles_hi.vtt",
+      "ur_srt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261230-real-stories-b97c291d/part-02_subtitles_ur.srt"
+    },
+    "audio": {
+      "engine": "edge-tts en-US-BrianMultilingualNeural",
+      "voice_narrated": true
+    },
+    "sources": [
+      {
+        "id": "nasa",
+        "title": "NASA: Apollo 13 Mission Details",
+        "url": "https://www.nasa.gov/history/apollo-13-mission-details/"
+      },
+      {
+        "id": "wiki",
+        "title": "Wikipedia: Apollo 13",
+        "url": "https://en.wikipedia.org/wiki/Apollo_13"
+      }
+    ],
+    "facts": [
+      {
+        "claim": "Apollo 13 was launched on 11 April 1970 with Lovell, Haise and Swigert",
+        "sources": [
+          "nasa",
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "An oxygen tank exploded on 13 April about 330,000 km from Earth",
+        "sources": [
+          "nasa",
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The Moon ship was built for two men for two days and carried three for about four",
+        "sources": [
+          "nasa"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "Water was cut to about six ounces a day each",
+        "sources": [
+          "nasa"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The temperature fell to about 3 degrees Celsius",
+        "sources": [
+          "nasa",
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "An air filter was adapted with plastic, cardboard and tape",
+        "sources": [
+          "nasa",
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "Damaged wire insulation in the tank started the explosion",
+        "sources": [
+          "wiki",
+          "nasa"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The radio blackout lasted about six minutes instead of four",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "They splashed down on 17 April 1970; the crew had lost 31.5 pounds in all",
+        "sources": [
+          "nasa"
+        ],
+        "status": "established"
+      }
+    ],
+    "chapters": [],
+    "seo": {
+      "youtube": {
+        "title": "Apollo 13: The Explosion 330,000 km From Home | Urdu Hindi Documentary",
+        "titles": {
+          "search": "Apollo 13: The Explosion 330,000 km From Home | Urdu Hindi Documentary",
+          "plain": "Apollo 13: The Explosion 330,000 km From Home",
+          "question": "Apollo 13: The Explosion 330,000 km From Home | Urdu Hindi Documentary"
+        },
+        "description": "Jim Lovell, Fred Haise and Jack Swigert.\nApollo 13 documentary in Urdu / Hindi: real facts, sources below.\n\nIn April 1970 an oxygen tank blew up on the way to the Moon. This film follows three men in a freezing ship, the box built from plastic bags and tape, and the six silent minutes at the end.\n\nJim Lovell، Fred Haise، اور Jack Swigert۔\nजिम लवेल, फ़्रेड हेज़, और जैक स्विगर्ट।\n\nNarration: Urdu. Subtitles: English.\n\nWhich part surprised you most? Tell us in the comments.\nSubscribe to Bubu Noir for a new documentary every day.\n\nSources\n- NASA: Apollo 13 Mission Details: https://www.nasa.gov/history/apollo-13-mission-details/\n- Wikipedia: Apollo 13: https://en.wikipedia.org/wiki/Apollo_13\n\n#Apollo13 #UrduDocumentary #Documentary #JimLovell #NASA\n\nPictures (Wikimedia Commons): HrAtsuo, CC0; NASA, public domain; Kim Dismukes, public domain; Vybr8, public domain; Steve Jurvetson from Los Altos, USA, CC BY 2.0; jurvetson, CC BY 2.0; James St. John, CC BY 2.0",
+        "tags": [
+          "Apollo 13",
+          "Apollo 13 documentary",
+          "Apollo 13 urdu",
+          "Apollo 13 hindi",
+          "apollo 13 mission",
+          "apollo 13 documentary hindi",
+          "apollo 13 mission hindi",
+          "jim lovell apollo 13",
+          "Jim Lovell",
+          "NASA",
+          "space survival",
+          "Moon mission",
+          "Houston we've had a problem",
+          "true survival story",
+          "Urdu documentary",
+          "documentary in Urdu",
+          "Real Stories & Events"
+        ],
+        "schedule": {
+          "platform": "youtube",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "youtube_shorts": {
+        "title": "Apollo 13: The Explosion 330,000 km From Home #Shorts",
+        "titles": {
+          "search": "Apollo 13: The Explosion 330,000 km From Home #Shorts",
+          "plain": "Apollo 13: The Explosion 330,000 km From Home",
+          "question": "Apollo 13: The Explosion 330,000 km From Home #Shorts"
+        },
+        "description": "Jim Lovell, Fred Haise and Jack Swigert.\nApollo 13 documentary in Urdu / Hindi: real facts, sources below.\n\nWhich part surprised you most? Tell us in the comments.\n\nJim Lovell، Fred Haise، اور Jack Swigert۔\nजिम लवेल, फ़्रेड हेज़, और जैक स्विगर्ट।\n\nNarration: Urdu. Subtitles: English.\nSubscribe to Bubu Noir for a new documentary every day.\n\nSources\n- NASA: Apollo 13 Mission Details: https://www.nasa.gov/history/apollo-13-mission-details/\n- Wikipedia: Apollo 13: https://en.wikipedia.org/wiki/Apollo_13\n\n#Shorts #Apollo13 #UrduDocumentary #JimLovell\n\nPictures (Wikimedia Commons): HrAtsuo, CC0; NASA, public domain; Kim Dismukes, public domain; Vybr8, public domain; Steve Jurvetson from Los Altos, USA, CC BY 2.0; jurvetson, CC BY 2.0; James St. John, CC BY 2.0",
+        "tags": [
+          "Apollo 13",
+          "Apollo 13 documentary",
+          "Apollo 13 urdu",
+          "Apollo 13 hindi",
+          "apollo 13 mission",
+          "apollo 13 documentary hindi",
+          "apollo 13 mission hindi",
+          "jim lovell apollo 13",
+          "Jim Lovell",
+          "NASA",
+          "space survival",
+          "Moon mission",
+          "Houston we've had a problem",
+          "true survival story",
+          "Urdu documentary",
+          "documentary in Urdu",
+          "Real Stories & Events"
+        ],
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "youtube_shorts",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "tiktok": {
+        "caption": "Apollo 13: Three Men, One Late Change | Part 2/6\n\nJim Lovell, Fred Haise and Jack Swigert.\nApollo 13 documentary in Urdu / Hindi.\n\nWhich part surprised you most? Tell us in the comments.\nFollow so you do not miss Part 3: The Moon Ship Becomes a Lifeboat.\n\n#Apollo13 #documentary #urdu #hindi #JimLovell",
+        "min_spacing_hours": 1.5,
+        "daily_target": 8,
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "tiktok",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "instagram": {
+        "caption": "Jim Lovell, Fred Haise, aur Jack Swigert. | Apollo 13: Three Men, One Late Change | Part 2/6\n\nJim Lovell, Fred Haise and Jack Swigert.\nApollo 13 documentary in Urdu / Hindi.\n\nJim Lovell، Fred Haise، اور Jack Swigert۔\nजिम लवेल, फ़्रेड हेज़, और जैक स्विगर्ट।\n\nAap yeh kis shehar se dekh rahe hain? Comment mein batao.\nFollow so you do not miss Part 3: The Moon Ship Becomes a Lifeboat.\n\n#Apollo13 #documentary #urdu #hindi #JimLovell",
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "instagram",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "facebook": {
+        "title": "Apollo 13: The Explosion 330,000 km From Home | Part 2/6",
+        "caption": "Jim Lovell, Fred Haise, aur Jack Swigert.\n\nJim Lovell, Fred Haise and Jack Swigert.\nApollo 13 documentary in Urdu / Hindi: real facts, sources below.\n\nIn April 1970 an oxygen tank blew up on the way to the Moon. This film follows three men in a freezing ship, the box built from plastic bags and tape, and the six silent minutes at the end.\n\nAap yeh kis shehar se dekh rahe hain? Comment mein batao.\n\nJim Lovell، Fred Haise، اور Jack Swigert۔\nजिम लवेल, फ़्रेड हेज़, और जैक स्विगर्ट।\n\nNarration: Urdu. Subtitles: English.\n\nSources\n- NASA: Apollo 13 Mission Details: https://www.nasa.gov/history/apollo-13-mission-details/\n- Wikipedia: Apollo 13: https://en.wikipedia.org/wiki/Apollo_13\n\n#Apollo13 #UrduDocumentary",
+        "aspect_ratio": "16:9 / 9:16",
+        "schedule": {
+          "platform": "facebook",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "style": "search",
+      "subject": "Apollo 13",
+      "searches": [
+        "apollo 13",
+        "apollo 13 mission",
+        "apollo 13 documentary",
+        "apollo 13 documentary hindi",
+        "apollo 13 hindi",
+        "apollo 13 mission hindi",
+        "jim lovell apollo 13"
+      ],
+      "checks": [
+        {
+          "name": "The subject is in the title",
+          "passed": true
+        },
+        {
+          "name": "The title fits (100 characters)",
+          "passed": true
+        },
+        {
+          "name": "The subject is in the first two lines",
+          "passed": true
+        },
+        {
+          "name": "8 or more search tags, within 500 characters",
+          "passed": true
+        },
+        {
+          "name": "3 to 5 hashtags on YouTube",
+          "passed": true
+        },
+        {
+          "name": "No more hashtags than TikTok and Instagram allow",
+          "passed": true
+        },
+        {
+          "name": "The subject is in the first words on TikTok and Instagram",
+          "passed": true
+        },
+        {
+          "name": "A question invites comments",
+          "passed": true
+        },
+        {
+          "name": "Sources are linked",
+          "passed": true
+        }
+      ]
+    },
+    "qc_passed": true,
+    "qc": {
+      "qc_passed": true,
+      "native_resolution": "1080x1920",
+      "output_resolution": "1080x1920",
+      "duration_seconds": 34.79,
+      "render_engine": "blender_3d",
+      "is_main_production": false,
+      "cinematic_3d_verified": true,
+      "data_graphics_present": false,
+      "checks": [
+        {
+          "name": "mp4_exists",
+          "passed": true,
+          "detail": "MP4 exists: /tmp/docv2/out/part-02/part-02.mp4",
+          "severity": "error"
+        },
+        {
+          "name": "file_size_max_100mb",
+          "passed": true,
+          "detail": "Size 33.74 MB; maximum 100 MB.",
+          "severity": "error"
+        },
+        {
+          "name": "duration_part_15_to_60_sec",
+          "passed": true,
+          "detail": "Detected 34.79s; required 15-60s.",
+          "severity": "error"
+        },
+        {
+          "name": "resolution",
+          "passed": true,
+          "detail": "Detected 1080x1920; required 1080x1920.",
+          "severity": "error"
+        },
+        {
+          "name": "fps_24",
+          "passed": true,
+          "detail": "Detected 24.00 FPS.",
+          "severity": "error"
+        },
+        {
+          "name": "audio_stream",
+          "passed": true,
+          "detail": "Audio stream present.",
+          "severity": "error"
+        },
+        {
+          "name": "narration_present",
+          "passed": true,
+          "detail": "Urdu narration present.",
+          "severity": "error"
+        },
+        {
+          "name": "background_music_present",
+          "passed": true,
+          "detail": "Background score present.",
+          "severity": "error"
+        },
+        {
+          "name": "thumbnail_present",
+          "passed": true,
+          "detail": "Thumbnail verified.",
+          "severity": "error"
+        },
+        {
+          "name": "subtitle_ur_vtt",
+          "passed": true,
+          "detail": "Present.",
+          "severity": "error"
+        },
+        {
+          "name": "credible_sources",
+          "passed": true,
+          "detail": "2 source URLs supplied; 1 from trusted domains. Requires 1+ sources, and 1 trusted for main films.",
+          "severity": "error"
+        },
+        {
+          "name": "seo_metadata",
+          "passed": true,
+          "detail": "YouTube SEO present.",
+          "severity": "error"
+        },
+        {
+          "name": "category_set",
+          "passed": true,
+          "detail": "Category: Real Stories & Events",
+          "severity": "error"
+        },
+        {
+          "name": "no_duplicate_production_id",
+          "passed": true,
+          "detail": "Production ID unique.",
+          "severity": "error"
+        },
+        {
+          "name": "cinematic_3d_verified",
+          "passed": true,
+          "detail": "Renderer=blender_3d; Blender shots=1/1; explicit verification=True.",
+          "severity": "error"
+        },
+        {
+          "name": "data_graphics_present",
+          "passed": true,
+          "detail": "Main documentary data graphics not verified.",
+          "severity": "error"
+        },
+        {
+          "name": "no_corrupted_frames",
+          "passed": true,
+          "detail": "835 of 835 frames decode cleanly",
+          "severity": "error"
+        },
+        {
+          "name": "no_black_screens",
+          "passed": true,
+          "detail": "No black screen of half a second or more",
+          "severity": "error"
+        },
+        {
+          "name": "animation_and_movement",
+          "passed": true,
+          "detail": "Picture never stands still for 2.5s",
+          "severity": "error"
+        },
+        {
+          "name": "visual_variety",
+          "passed": true,
+          "detail": "35 clearly different pictures",
+          "severity": "error"
+        },
+        {
+          "name": "audio_video_sync",
+          "passed": true,
+          "detail": "Sound and picture lengths differ by 0.00s",
+          "severity": "error"
+        },
+        {
+          "name": "no_silent_gaps",
+          "passed": true,
+          "detail": "No silent gaps",
+          "severity": "error"
+        },
+        {
+          "name": "loudness",
+          "passed": true,
+          "detail": "-10.0 LUFS",
+          "severity": "error"
+        },
+        {
+          "name": "caption_sync",
+          "passed": true,
+          "detail": "12 captions, 0 without speech, 0.0% of speech uncaptioned",
+          "severity": "error"
+        },
+        {
+          "name": "narration_clarity",
+          "passed": true,
+          "detail": "Checked on the whole documentary",
+          "severity": "error"
+        }
+      ],
+      "blocking_failure_count": 0
+    },
+    "script_origin": "curated",
+    "pictures": [
+      {
+        "title": "Apollo13 CommandModule Kansas",
+        "credit": "HrAtsuo, CC0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Apollo13_CommandModule_Kansas.JPG"
+      },
+      {
+        "title": "Apollo 13 Crew before launch - S70-34767",
+        "credit": "NASA, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Apollo_13_Crew_before_launch_-_S70-34767.jpg"
+      },
+      {
+        "title": "1970 Mission Control Apollo 13",
+        "credit": "NASA, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:1970_Mission_Control_Apollo_13.jpg"
+      },
+      {
+        "title": "Apollo13 apparatus",
+        "credit": "Kim Dismukes, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Apollo13_apparatus.jpg"
+      },
+      {
+        "title": "Jim Lovell newspaper",
+        "credit": "NASA, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Jim_Lovell_newspaper.jpg"
+      },
+      {
+        "title": "APOLLO 13 LITHIUM HYDROXIDE CANISTER",
+        "credit": "Vybr8, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:APOLLO_13_LITHIUM_HYDROXIDE_CANISTER.jpg"
+      },
+      {
+        "title": "Control Display from Apollo 13 (4521400865)",
+        "credit": "Steve Jurvetson from Los Altos, USA, CC BY 2.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Control_Display_from_Apollo_13_(4521400865).jpg"
+      },
+      {
+        "title": "Duct Tape to the Rescue for Apollo 13 (53505472911)",
+        "credit": "jurvetson, CC BY 2.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Duct_Tape_to_the_Rescue_for_Apollo_13_(53505472911).jpg"
+      },
+      {
+        "title": "Apollo 15 Moon Mission Command Module Endeavour 1",
+        "credit": "James St. John, CC BY 2.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Apollo_15_Moon_Mission_Command_Module_Endeavour_1.jpg"
+      },
+      {
+        "title": "Apollo 15 Moon Mission Command Module Endeavour 3",
+        "credit": "James St. John, CC BY 2.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Apollo_15_Moon_Mission_Command_Module_Endeavour_3.jpg"
+      },
+      {
+        "title": "Apollo 15 Moon Mission Command Module Endeavour 2",
+        "credit": "James St. John, CC BY 2.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Apollo_15_Moon_Mission_Command_Module_Endeavour_2.jpg"
+      },
+      {
+        "title": "Apollo 15 Moon Mission Command Module Endeavour 4",
+        "credit": "James St. John, CC BY 2.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Apollo_15_Moon_Mission_Command_Module_Endeavour_4.jpg"
+      }
+    ],
+    "series_topic_id": null,
+    "episode_id": null,
+    "part_number": null,
+    "total_parts": null,
+    "is_test_only": false,
+    "status": "ready_for_review",
+    "locked": false,
+    "publishing_enabled": false,
+    "publishing_triggered": false,
+    "submitted_at": "2026-12-30T20:28:37.551354+00:00",
+    "decision_history": []
+  },
+  {
+    "production_id": "doc2-20261230-real-stories-b97c291d-part-03",
+    "main_production_id": "doc2-20261230-real-stories-b97c291d",
+    "pack_id": "apollo-13-explosion-in-space",
+    "mode": "clip",
+    "title": "Apollo 13: The Explosion 330,000 km From Home | Part 3/6",
+    "part": 3,
+    "parts": 6,
+    "on_screen_language": "English",
+    "summary": "In April 1970 an oxygen tank blew up on the way to the Moon. This film follows three men in a freezing ship, the box built from plastic bags and tape, and the six silent minutes at the end.",
+    "language": "Urdu",
+    "category": "Real Stories & Events",
+    "category_slug": "real-stories-events",
+    "duration_seconds": 49.38,
+    "size_mb": 45.89,
+    "output_resolution": "1080x1920",
+    "native_resolution": "1080x1920",
+    "fps": 24,
+    "render_engine": "blender_3d",
+    "render_evidence": {
+      "software": "Blender 5.0.1",
+      "frames": 1185,
+      "machine_minutes": 2115
+    },
+    "video_path": "data/doc_v2/runs/doc2-20261230-real-stories-b97c291d/part-03.mp4",
+    "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261230-real-stories-b97c291d/part-03.mp4",
+    "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261230-real-stories-b97c291d/part-03.jpg",
+    "subtitle_urls": {
+      "en_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261230-real-stories-b97c291d/part-03_subtitles_en.vtt",
+      "ur_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261230-real-stories-b97c291d/part-03_subtitles_ur.vtt",
+      "hi_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261230-real-stories-b97c291d/part-03_subtitles_hi.vtt",
+      "ur_srt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261230-real-stories-b97c291d/part-03_subtitles_ur.srt"
+    },
+    "audio": {
+      "engine": "edge-tts en-US-BrianMultilingualNeural",
+      "voice_narrated": true
+    },
+    "sources": [
+      {
+        "id": "nasa",
+        "title": "NASA: Apollo 13 Mission Details",
+        "url": "https://www.nasa.gov/history/apollo-13-mission-details/"
+      },
+      {
+        "id": "wiki",
+        "title": "Wikipedia: Apollo 13",
+        "url": "https://en.wikipedia.org/wiki/Apollo_13"
+      }
+    ],
+    "facts": [
+      {
+        "claim": "Apollo 13 was launched on 11 April 1970 with Lovell, Haise and Swigert",
+        "sources": [
+          "nasa",
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "An oxygen tank exploded on 13 April about 330,000 km from Earth",
+        "sources": [
+          "nasa",
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The Moon ship was built for two men for two days and carried three for about four",
+        "sources": [
+          "nasa"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "Water was cut to about six ounces a day each",
+        "sources": [
+          "nasa"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The temperature fell to about 3 degrees Celsius",
+        "sources": [
+          "nasa",
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "An air filter was adapted with plastic, cardboard and tape",
+        "sources": [
+          "nasa",
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "Damaged wire insulation in the tank started the explosion",
+        "sources": [
+          "wiki",
+          "nasa"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The radio blackout lasted about six minutes instead of four",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "They splashed down on 17 April 1970; the crew had lost 31.5 pounds in all",
+        "sources": [
+          "nasa"
+        ],
+        "status": "established"
+      }
+    ],
+    "chapters": [],
+    "seo": {
+      "youtube": {
+        "title": "Apollo 13: The Explosion 330,000 km From Home | Urdu Hindi Documentary",
+        "titles": {
+          "search": "Apollo 13: The Explosion 330,000 km From Home | Urdu Hindi Documentary",
+          "plain": "Apollo 13: The Explosion 330,000 km From Home",
+          "question": "Apollo 13: The Explosion 330,000 km From Home | Urdu Hindi Documentary"
+        },
+        "description": "The main ship had only minutes of power left.\nApollo 13 documentary in Urdu / Hindi: real facts, sources below.\n\nIn April 1970 an oxygen tank blew up on the way to the Moon. This film follows three men in a freezing ship, the box built from plastic bags and tape, and the six silent minutes at the end.\n\nبڑے جہاز میں اب صرف کچھ منٹ کی بجلی بچی تھی۔\nबड़े जहाज़ में अब सिर्फ़ कुछ मिनट की बिजली बची थी।\n\nNarration: Urdu. Subtitles: English.\n\nWhich part surprised you most? Tell us in the comments.\nSubscribe to Bubu Noir for a new documentary every day.\n\nSources\n- NASA: Apollo 13 Mission Details: https://www.nasa.gov/history/apollo-13-mission-details/\n- Wikipedia: Apollo 13: https://en.wikipedia.org/wiki/Apollo_13\n\n#Apollo13 #UrduDocumentary #Documentary #JimLovell #NASA\n\nPictures (Wikimedia Commons): HrAtsuo, CC0; NASA, public domain; Kim Dismukes, public domain; Vybr8, public domain; Steve Jurvetson from Los Altos, USA, CC BY 2.0; jurvetson, CC BY 2.0; James St. John, CC BY 2.0",
+        "tags": [
+          "Apollo 13",
+          "Apollo 13 documentary",
+          "Apollo 13 urdu",
+          "Apollo 13 hindi",
+          "apollo 13 mission",
+          "apollo 13 documentary hindi",
+          "apollo 13 mission hindi",
+          "jim lovell apollo 13",
+          "Jim Lovell",
+          "NASA",
+          "space survival",
+          "Moon mission",
+          "Houston we've had a problem",
+          "true survival story",
+          "Urdu documentary",
+          "documentary in Urdu",
+          "Real Stories & Events"
+        ],
+        "schedule": {
+          "platform": "youtube",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "youtube_shorts": {
+        "title": "Apollo 13: The Explosion 330,000 km From Home #Shorts",
+        "titles": {
+          "search": "Apollo 13: The Explosion 330,000 km From Home #Shorts",
+          "plain": "Apollo 13: The Explosion 330,000 km From Home",
+          "question": "Apollo 13: The Explosion 330,000 km From Home #Shorts"
+        },
+        "description": "The main ship had only minutes of power left.\nApollo 13 documentary in Urdu / Hindi: real facts, sources below.\n\nWhich part surprised you most? Tell us in the comments.\n\nبڑے جہاز میں اب صرف کچھ منٹ کی بجلی بچی تھی۔\nबड़े जहाज़ में अब सिर्फ़ कुछ मिनट की बिजली बची थी।\n\nNarration: Urdu. Subtitles: English.\nSubscribe to Bubu Noir for a new documentary every day.\n\nSources\n- NASA: Apollo 13 Mission Details: https://www.nasa.gov/history/apollo-13-mission-details/\n- Wikipedia: Apollo 13: https://en.wikipedia.org/wiki/Apollo_13\n\n#Shorts #Apollo13 #UrduDocumentary #JimLovell\n\nPictures (Wikimedia Commons): HrAtsuo, CC0; NASA, public domain; Kim Dismukes, public domain; Vybr8, public domain; Steve Jurvetson from Los Altos, USA, CC BY 2.0; jurvetson, CC BY 2.0; James St. John, CC BY 2.0",
+        "tags": [
+          "Apollo 13",
+          "Apollo 13 documentary",
+          "Apollo 13 urdu",
+          "Apollo 13 hindi",
+          "apollo 13 mission",
+          "apollo 13 documentary hindi",
+          "apollo 13 mission hindi",
+          "jim lovell apollo 13",
+          "Jim Lovell",
+          "NASA",
+          "space survival",
+          "Moon mission",
+          "Houston we've had a problem",
+          "true survival story",
+          "Urdu documentary",
+          "documentary in Urdu",
+          "Real Stories & Events"
+        ],
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "youtube_shorts",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "tiktok": {
+        "caption": "Apollo 13: The Moon Ship Becomes a Lifeboat | Part 3/6\n\nThe main ship had only minutes of power left.\nApollo 13 documentary in Urdu / Hindi.\n\nWhich part surprised you most? Tell us in the comments.\nFollow so you do not miss Part 4: Cold, Thirst and Bad Air.\n\n#Apollo13 #documentary #urdu #hindi #JimLovell",
+        "min_spacing_hours": 1.5,
+        "daily_target": 8,
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "tiktok",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "instagram": {
+        "caption": "Bare jahaz mein ab sirf kuch minute ki bijli bachi thi. | Apollo 13: The Moon Ship Becomes a Lifeboat | Part 3/6\n\nThe main ship had only minutes of power left.\nApollo 13 documentary in Urdu / Hindi.\n\nبڑے جہاز میں اب صرف کچھ منٹ کی بجلی بچی تھی۔\nबड़े जहाज़ में अब सिर्फ़ कुछ मिनट की बिजली बची थी।\n\nKya aap ko yeh pehle se pata tha? Comment mein batao.\nFollow so you do not miss Part 4: Cold, Thirst and Bad Air.\n\n#Apollo13 #documentary #urdu #hindi #JimLovell",
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "instagram",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "facebook": {
+        "title": "Apollo 13: The Explosion 330,000 km From Home | Part 3/6",
+        "caption": "Bare jahaz mein ab sirf kuch minute ki bijli bachi thi.\n\nThe main ship had only minutes of power left.\nApollo 13 documentary in Urdu / Hindi: real facts, sources below.\n\nIn April 1970 an oxygen tank blew up on the way to the Moon. This film follows three men in a freezing ship, the box built from plastic bags and tape, and the six silent minutes at the end.\n\nKya aap ko yeh pehle se pata tha? Comment mein batao.\n\nبڑے جہاز میں اب صرف کچھ منٹ کی بجلی بچی تھی۔\nबड़े जहाज़ में अब सिर्फ़ कुछ मिनट की बिजली बची थी।\n\nNarration: Urdu. Subtitles: English.\n\nSources\n- NASA: Apollo 13 Mission Details: https://www.nasa.gov/history/apollo-13-mission-details/\n- Wikipedia: Apollo 13: https://en.wikipedia.org/wiki/Apollo_13\n\n#Apollo13 #UrduDocumentary",
+        "aspect_ratio": "16:9 / 9:16",
+        "schedule": {
+          "platform": "facebook",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "style": "search",
+      "subject": "Apollo 13",
+      "searches": [
+        "apollo 13",
+        "apollo 13 mission",
+        "apollo 13 documentary",
+        "apollo 13 documentary hindi",
+        "apollo 13 hindi",
+        "apollo 13 mission hindi",
+        "jim lovell apollo 13"
+      ],
+      "checks": [
+        {
+          "name": "The subject is in the title",
+          "passed": true
+        },
+        {
+          "name": "The title fits (100 characters)",
+          "passed": true
+        },
+        {
+          "name": "The subject is in the first two lines",
+          "passed": true
+        },
+        {
+          "name": "8 or more search tags, within 500 characters",
+          "passed": true
+        },
+        {
+          "name": "3 to 5 hashtags on YouTube",
+          "passed": true
+        },
+        {
+          "name": "No more hashtags than TikTok and Instagram allow",
+          "passed": true
+        },
+        {
+          "name": "The subject is in the first words on TikTok and Instagram",
+          "passed": true
+        },
+        {
+          "name": "A question invites comments",
+          "passed": true
+        },
+        {
+          "name": "Sources are linked",
+          "passed": true
+        }
+      ]
+    },
+    "qc_passed": true,
+    "qc": {
+      "qc_passed": true,
+      "native_resolution": "1080x1920",
+      "output_resolution": "1080x1920",
+      "duration_seconds": 49.38,
+      "render_engine": "blender_3d",
+      "is_main_production": false,
+      "cinematic_3d_verified": true,
+      "data_graphics_present": false,
+      "checks": [
+        {
+          "name": "mp4_exists",
+          "passed": true,
+          "detail": "MP4 exists: /tmp/docv2/out/part-03/part-03.mp4",
+          "severity": "error"
+        },
+        {
+          "name": "file_size_max_100mb",
+          "passed": true,
+          "detail": "Size 45.89 MB; maximum 100 MB.",
+          "severity": "error"
+        },
+        {
+          "name": "duration_part_15_to_60_sec",
+          "passed": true,
+          "detail": "Detected 49.38s; required 15-60s.",
+          "severity": "error"
+        },
+        {
+          "name": "resolution",
+          "passed": true,
+          "detail": "Detected 1080x1920; required 1080x1920.",
+          "severity": "error"
+        },
+        {
+          "name": "fps_24",
+          "passed": true,
+          "detail": "Detected 24.00 FPS.",
+          "severity": "error"
+        },
+        {
+          "name": "audio_stream",
+          "passed": true,
+          "detail": "Audio stream present.",
+          "severity": "error"
+        },
+        {
+          "name": "narration_present",
+          "passed": true,
+          "detail": "Urdu narration present.",
+          "severity": "error"
+        },
+        {
+          "name": "background_music_present",
+          "passed": true,
+          "detail": "Background score present.",
+          "severity": "error"
+        },
+        {
+          "name": "thumbnail_present",
+          "passed": true,
+          "detail": "Thumbnail verified.",
+          "severity": "error"
+        },
+        {
+          "name": "subtitle_ur_vtt",
+          "passed": true,
+          "detail": "Present.",
+          "severity": "error"
+        },
+        {
+          "name": "credible_sources",
+          "passed": true,
+          "detail": "2 source URLs supplied; 1 from trusted domains. Requires 1+ sources, and 1 trusted for main films.",
+          "severity": "error"
+        },
+        {
+          "name": "seo_metadata",
+          "passed": true,
+          "detail": "YouTube SEO present.",
+          "severity": "error"
+        },
+        {
+          "name": "category_set",
+          "passed": true,
+          "detail": "Category: Real Stories & Events",
+          "severity": "error"
+        },
+        {
+          "name": "no_duplicate_production_id",
+          "passed": true,
+          "detail": "Production ID unique.",
+          "severity": "error"
+        },
+        {
+          "name": "cinematic_3d_verified",
+          "passed": true,
+          "detail": "Renderer=blender_3d; Blender shots=1/1; explicit verification=True.",
+          "severity": "error"
+        },
+        {
+          "name": "data_graphics_present",
+          "passed": true,
+          "detail": "Main documentary data graphics not verified.",
+          "severity": "error"
+        },
+        {
+          "name": "no_corrupted_frames",
+          "passed": true,
+          "detail": "1185 of 1185 frames decode cleanly",
+          "severity": "error"
+        },
+        {
+          "name": "no_black_screens",
+          "passed": true,
+          "detail": "No black screen of half a second or more",
+          "severity": "error"
+        },
+        {
+          "name": "animation_and_movement",
+          "passed": true,
+          "detail": "Picture never stands still for 2.5s",
+          "severity": "error"
+        },
+        {
+          "name": "visual_variety",
+          "passed": true,
+          "detail": "38 clearly different pictures",
+          "severity": "error"
+        },
+        {
+          "name": "audio_video_sync",
+          "passed": true,
+          "detail": "Sound and picture lengths differ by 0.00s",
+          "severity": "error"
+        },
+        {
+          "name": "no_silent_gaps",
+          "passed": true,
+          "detail": "No silent gaps",
+          "severity": "error"
+        },
+        {
+          "name": "loudness",
+          "passed": true,
+          "detail": "-9.7 LUFS",
+          "severity": "error"
+        },
+        {
+          "name": "caption_sync",
+          "passed": true,
+          "detail": "16 captions, 0 without speech, 0.0% of speech uncaptioned",
+          "severity": "error"
+        },
+        {
+          "name": "narration_clarity",
+          "passed": true,
+          "detail": "Checked on the whole documentary",
+          "severity": "error"
+        }
+      ],
+      "blocking_failure_count": 0
+    },
+    "script_origin": "curated",
+    "pictures": [
+      {
+        "title": "Apollo13 CommandModule Kansas",
+        "credit": "HrAtsuo, CC0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Apollo13_CommandModule_Kansas.JPG"
+      },
+      {
+        "title": "Apollo 13 Crew before launch - S70-34767",
+        "credit": "NASA, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Apollo_13_Crew_before_launch_-_S70-34767.jpg"
+      },
+      {
+        "title": "1970 Mission Control Apollo 13",
+        "credit": "NASA, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:1970_Mission_Control_Apollo_13.jpg"
+      },
+      {
+        "title": "Apollo13 apparatus",
+        "credit": "Kim Dismukes, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Apollo13_apparatus.jpg"
+      },
+      {
+        "title": "Jim Lovell newspaper",
+        "credit": "NASA, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Jim_Lovell_newspaper.jpg"
+      },
+      {
+        "title": "APOLLO 13 LITHIUM HYDROXIDE CANISTER",
+        "credit": "Vybr8, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:APOLLO_13_LITHIUM_HYDROXIDE_CANISTER.jpg"
+      },
+      {
+        "title": "Control Display from Apollo 13 (4521400865)",
+        "credit": "Steve Jurvetson from Los Altos, USA, CC BY 2.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Control_Display_from_Apollo_13_(4521400865).jpg"
+      },
+      {
+        "title": "Duct Tape to the Rescue for Apollo 13 (53505472911)",
+        "credit": "jurvetson, CC BY 2.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Duct_Tape_to_the_Rescue_for_Apollo_13_(53505472911).jpg"
+      },
+      {
+        "title": "Apollo 15 Moon Mission Command Module Endeavour 1",
+        "credit": "James St. John, CC BY 2.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Apollo_15_Moon_Mission_Command_Module_Endeavour_1.jpg"
+      },
+      {
+        "title": "Apollo 15 Moon Mission Command Module Endeavour 3",
+        "credit": "James St. John, CC BY 2.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Apollo_15_Moon_Mission_Command_Module_Endeavour_3.jpg"
+      },
+      {
+        "title": "Apollo 15 Moon Mission Command Module Endeavour 2",
+        "credit": "James St. John, CC BY 2.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Apollo_15_Moon_Mission_Command_Module_Endeavour_2.jpg"
+      },
+      {
+        "title": "Apollo 15 Moon Mission Command Module Endeavour 4",
+        "credit": "James St. John, CC BY 2.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Apollo_15_Moon_Mission_Command_Module_Endeavour_4.jpg"
+      }
+    ],
+    "series_topic_id": null,
+    "episode_id": null,
+    "part_number": null,
+    "total_parts": null,
+    "is_test_only": false,
+    "status": "ready_for_review",
+    "locked": false,
+    "publishing_enabled": false,
+    "publishing_triggered": false,
+    "submitted_at": "2026-12-30T20:28:37.585768+00:00",
+    "decision_history": []
+  },
+  {
+    "production_id": "doc2-20261230-real-stories-b97c291d-part-04",
+    "main_production_id": "doc2-20261230-real-stories-b97c291d",
+    "pack_id": "apollo-13-explosion-in-space",
+    "mode": "clip",
+    "title": "Apollo 13: The Explosion 330,000 km From Home | Part 4/6",
+    "part": 4,
+    "parts": 6,
+    "on_screen_language": "English",
+    "summary": "In April 1970 an oxygen tank blew up on the way to the Moon. This film follows three men in a freezing ship, the box built from plastic bags and tape, and the six silent minutes at the end.",
+    "language": "Urdu",
+    "category": "Real Stories & Events",
+    "category_slug": "real-stories-events",
+    "duration_seconds": 37.08,
+    "size_mb": 35.57,
+    "output_resolution": "1080x1920",
+    "native_resolution": "1080x1920",
+    "fps": 24,
+    "render_engine": "blender_3d",
+    "render_evidence": {
+      "software": "Blender 5.0.1",
+      "frames": 890,
+      "machine_minutes": 2115
+    },
+    "video_path": "data/doc_v2/runs/doc2-20261230-real-stories-b97c291d/part-04.mp4",
+    "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261230-real-stories-b97c291d/part-04.mp4",
+    "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261230-real-stories-b97c291d/part-04.jpg",
+    "subtitle_urls": {
+      "en_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261230-real-stories-b97c291d/part-04_subtitles_en.vtt",
+      "ur_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261230-real-stories-b97c291d/part-04_subtitles_ur.vtt",
+      "hi_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261230-real-stories-b97c291d/part-04_subtitles_hi.vtt",
+      "ur_srt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261230-real-stories-b97c291d/part-04_subtitles_ur.srt"
+    },
+    "audio": {
+      "engine": "edge-tts en-US-BrianMultilingualNeural",
+      "voice_narrated": true
+    },
+    "sources": [
+      {
+        "id": "nasa",
+        "title": "NASA: Apollo 13 Mission Details",
+        "url": "https://www.nasa.gov/history/apollo-13-mission-details/"
+      },
+      {
+        "id": "wiki",
+        "title": "Wikipedia: Apollo 13",
+        "url": "https://en.wikipedia.org/wiki/Apollo_13"
+      }
+    ],
+    "facts": [
+      {
+        "claim": "Apollo 13 was launched on 11 April 1970 with Lovell, Haise and Swigert",
+        "sources": [
+          "nasa",
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "An oxygen tank exploded on 13 April about 330,000 km from Earth",
+        "sources": [
+          "nasa",
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The Moon ship was built for two men for two days and carried three for about four",
+        "sources": [
+          "nasa"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "Water was cut to about six ounces a day each",
+        "sources": [
+          "nasa"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The temperature fell to about 3 degrees Celsius",
+        "sources": [
+          "nasa",
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "An air filter was adapted with plastic, cardboard and tape",
+        "sources": [
+          "nasa",
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "Damaged wire insulation in the tank started the explosion",
+        "sources": [
+          "wiki",
+          "nasa"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The radio blackout lasted about six minutes instead of four",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "They splashed down on 17 April 1970; the crew had lost 31.5 pounds in all",
+        "sources": [
+          "nasa"
+        ],
+        "status": "established"
+      }
+    ],
+    "chapters": [],
+    "seo": {
+      "youtube": {
+        "title": "Apollo 13: The Explosion 330,000 km From Home | Urdu Hindi Documentary",
+        "titles": {
+          "search": "Apollo 13: The Explosion 330,000 km From Home | Urdu Hindi Documentary",
+          "plain": "Apollo 13: The Explosion 330,000 km From Home",
+          "question": "Apollo 13: The Explosion 330,000 km From Home | Urdu Hindi Documentary"
+        },
+        "description": "On Earth, engineers worked only with things that were on the ship.\nApollo 13 documentary in Urdu / Hindi: real facts, sources below.\n\nIn April 1970 an oxygen tank blew up on the way to the Moon. This film follows three men in a freezing ship, the box built from plastic bags and tape, and the six silent minutes at the end.\n\nزمین پر engineers نے وہی چیزیں table پر رکھیں جو جہاز میں موجود تھیں۔\nज़मीन पर इंजीनियर्स ने वही चीज़ें टेबल पर रखीं जो जहाज़ में मौजूद थीं।\n\nNarration: Urdu. Subtitles: English.\n\nWhich part surprised you most? Tell us in the comments.\nSubscribe to Bubu Noir for a new documentary every day.\n\nSources\n- NASA: Apollo 13 Mission Details: https://www.nasa.gov/history/apollo-13-mission-details/\n- Wikipedia: Apollo 13: https://en.wikipedia.org/wiki/Apollo_13\n\n#Apollo13 #UrduDocumentary #Documentary #JimLovell #NASA\n\nPictures (Wikimedia Commons): HrAtsuo, CC0; NASA, public domain; Kim Dismukes, public domain; Vybr8, public domain; Steve Jurvetson from Los Altos, USA, CC BY 2.0; jurvetson, CC BY 2.0; James St. John, CC BY 2.0",
+        "tags": [
+          "Apollo 13",
+          "Apollo 13 documentary",
+          "Apollo 13 urdu",
+          "Apollo 13 hindi",
+          "apollo 13 mission",
+          "apollo 13 documentary hindi",
+          "apollo 13 mission hindi",
+          "jim lovell apollo 13",
+          "Jim Lovell",
+          "NASA",
+          "space survival",
+          "Moon mission",
+          "Houston we've had a problem",
+          "true survival story",
+          "Urdu documentary",
+          "documentary in Urdu",
+          "Real Stories & Events"
+        ],
+        "schedule": {
+          "platform": "youtube",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "youtube_shorts": {
+        "title": "Apollo 13: The Explosion 330,000 km From Home #Shorts",
+        "titles": {
+          "search": "Apollo 13: The Explosion 330,000 km From Home #Shorts",
+          "plain": "Apollo 13: The Explosion 330,000 km From Home",
+          "question": "Apollo 13: The Explosion 330,000 km From Home #Shorts"
+        },
+        "description": "On Earth, engineers worked only with things that were on the ship.\nApollo 13 documentary in Urdu / Hindi: real facts, sources below.\n\nWhich part surprised you most? Tell us in the comments.\n\nزمین پر engineers نے وہی چیزیں table پر رکھیں جو جہاز میں موجود تھیں۔\nज़मीन पर इंजीनियर्स ने वही चीज़ें टेबल पर रखीं जो जहाज़ में मौजूद थीं।\n\nNarration: Urdu. Subtitles: English.\nSubscribe to Bubu Noir for a new documentary every day.\n\nSources\n- NASA: Apollo 13 Mission Details: https://www.nasa.gov/history/apollo-13-mission-details/\n- Wikipedia: Apollo 13: https://en.wikipedia.org/wiki/Apollo_13\n\n#Shorts #Apollo13 #UrduDocumentary #JimLovell\n\nPictures (Wikimedia Commons): HrAtsuo, CC0; NASA, public domain; Kim Dismukes, public domain; Vybr8, public domain; Steve Jurvetson from Los Altos, USA, CC BY 2.0; jurvetson, CC BY 2.0; James St. John, CC BY 2.0",
+        "tags": [
+          "Apollo 13",
+          "Apollo 13 documentary",
+          "Apollo 13 urdu",
+          "Apollo 13 hindi",
+          "apollo 13 mission",
+          "apollo 13 documentary hindi",
+          "apollo 13 mission hindi",
+          "jim lovell apollo 13",
+          "Jim Lovell",
+          "NASA",
+          "space survival",
+          "Moon mission",
+          "Houston we've had a problem",
+          "true survival story",
+          "Urdu documentary",
+          "documentary in Urdu",
+          "Real Stories & Events"
+        ],
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "youtube_shorts",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "tiktok": {
+        "caption": "Zameen par engineers ne wahi cheezen table par rakhin jo jahaz mein maujood thin. | Apollo 13: Cold, Thirst and Bad Air | Part 4/6\n\nPoori kahani Urdu / Hindi mein, sirf asli facts.\n\nIs kahani ka kaun sa hissa sab se ajeeb laga? Comment mein batao.\nPart 5 bhi dekho, follow karo.\n\n#Apollo13 #documentary #urdu #hindi #JimLovell",
+        "min_spacing_hours": 1.5,
+        "daily_target": 8,
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "tiktok",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "instagram": {
+        "caption": "Zameen par engineers ne wahi cheezen table par rakhin jo jahaz mein maujood thin. | Apollo 13: Cold, Thirst and Bad Air | Part 4/6\n\nOn Earth, engineers worked only with things that were on the ship.\nApollo 13 documentary in Urdu / Hindi.\n\nزمین پر engineers نے وہی چیزیں table پر رکھیں جو جہاز میں موجود تھیں۔\nज़मीन पर इंजीनियर्स ने वही चीज़ें टेबल पर रखीं जो जहाज़ में मौजूद थीं।\n\nIs kahani ka kaun sa hissa sab se ajeeb laga? Comment mein batao.\nFollow so you do not miss Part 5: Plastic, Cardboard and Tape.\n\n#Apollo13 #documentary #urdu #hindi #JimLovell",
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "instagram",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "facebook": {
+        "title": "Apollo 13: The Explosion 330,000 km From Home | Part 4/6",
+        "caption": "Zameen par engineers ne wahi cheezen table par rakhin jo jahaz mein maujood thin.\n\nOn Earth, engineers worked only with things that were on the ship.\nApollo 13 documentary in Urdu / Hindi: real facts, sources below.\n\nIn April 1970 an oxygen tank blew up on the way to the Moon. This film follows three men in a freezing ship, the box built from plastic bags and tape, and the six silent minutes at the end.\n\nIs kahani ka kaun sa hissa sab se ajeeb laga? Comment mein batao.\n\nزمین پر engineers نے وہی چیزیں table پر رکھیں جو جہاز میں موجود تھیں۔\nज़मीन पर इंजीनियर्स ने वही चीज़ें टेबल पर रखीं जो जहाज़ में मौजूद थीं।\n\nNarration: Urdu. Subtitles: English.\n\nSources\n- NASA: Apollo 13 Mission Details: https://www.nasa.gov/history/apollo-13-mission-details/\n- Wikipedia: Apollo 13: https://en.wikipedia.org/wiki/Apollo_13\n\n#Apollo13 #UrduDocumentary",
+        "aspect_ratio": "16:9 / 9:16",
+        "schedule": {
+          "platform": "facebook",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "style": "search",
+      "subject": "Apollo 13",
+      "searches": [
+        "apollo 13",
+        "apollo 13 mission",
+        "apollo 13 documentary",
+        "apollo 13 documentary hindi",
+        "apollo 13 hindi",
+        "apollo 13 mission hindi",
+        "jim lovell apollo 13"
+      ],
+      "checks": [
+        {
+          "name": "The subject is in the title",
+          "passed": true
+        },
+        {
+          "name": "The title fits (100 characters)",
+          "passed": true
+        },
+        {
+          "name": "The subject is in the first two lines",
+          "passed": true
+        },
+        {
+          "name": "8 or more search tags, within 500 characters",
+          "passed": true
+        },
+        {
+          "name": "3 to 5 hashtags on YouTube",
+          "passed": true
+        },
+        {
+          "name": "No more hashtags than TikTok and Instagram allow",
+          "passed": true
+        },
+        {
+          "name": "The subject is in the first words on TikTok and Instagram",
+          "passed": true
+        },
+        {
+          "name": "A question invites comments",
+          "passed": true
+        },
+        {
+          "name": "Sources are linked",
+          "passed": true
+        }
+      ]
+    },
+    "qc_passed": true,
+    "qc": {
+      "qc_passed": true,
+      "native_resolution": "1080x1920",
+      "output_resolution": "1080x1920",
+      "duration_seconds": 37.08,
+      "render_engine": "blender_3d",
+      "is_main_production": false,
+      "cinematic_3d_verified": true,
+      "data_graphics_present": false,
+      "checks": [
+        {
+          "name": "mp4_exists",
+          "passed": true,
+          "detail": "MP4 exists: /tmp/docv2/out/part-04/part-04.mp4",
+          "severity": "error"
+        },
+        {
+          "name": "file_size_max_100mb",
+          "passed": true,
+          "detail": "Size 35.57 MB; maximum 100 MB.",
+          "severity": "error"
+        },
+        {
+          "name": "duration_part_15_to_60_sec",
+          "passed": true,
+          "detail": "Detected 37.08s; required 15-60s.",
+          "severity": "error"
+        },
+        {
+          "name": "resolution",
+          "passed": true,
+          "detail": "Detected 1080x1920; required 1080x1920.",
+          "severity": "error"
+        },
+        {
+          "name": "fps_24",
+          "passed": true,
+          "detail": "Detected 24.00 FPS.",
+          "severity": "error"
+        },
+        {
+          "name": "audio_stream",
+          "passed": true,
+          "detail": "Audio stream present.",
+          "severity": "error"
+        },
+        {
+          "name": "narration_present",
+          "passed": true,
+          "detail": "Urdu narration present.",
+          "severity": "error"
+        },
+        {
+          "name": "background_music_present",
+          "passed": true,
+          "detail": "Background score present.",
+          "severity": "error"
+        },
+        {
+          "name": "thumbnail_present",
+          "passed": true,
+          "detail": "Thumbnail verified.",
+          "severity": "error"
+        },
+        {
+          "name": "subtitle_ur_vtt",
+          "passed": true,
+          "detail": "Present.",
+          "severity": "error"
+        },
+        {
+          "name": "credible_sources",
+          "passed": true,
+          "detail": "2 source URLs supplied; 1 from trusted domains. Requires 1+ sources, and 1 trusted for main films.",
+          "severity": "error"
+        },
+        {
+          "name": "seo_metadata",
+          "passed": true,
+          "detail": "YouTube SEO present.",
+          "severity": "error"
+        },
+        {
+          "name": "category_set",
+          "passed": true,
+          "detail": "Category: Real Stories & Events",
+          "severity": "error"
+        },
+        {
+          "name": "no_duplicate_production_id",
+          "passed": true,
+          "detail": "Production ID unique.",
+          "severity": "error"
+        },
+        {
+          "name": "cinematic_3d_verified",
+          "passed": true,
+          "detail": "Renderer=blender_3d; Blender shots=1/1; explicit verification=True.",
+          "severity": "error"
+        },
+        {
+          "name": "data_graphics_present",
+          "passed": true,
+          "detail": "Main documentary data graphics not verified.",
+          "severity": "error"
+        },
+        {
+          "name": "no_corrupted_frames",
+          "passed": true,
+          "detail": "890 of 890 frames decode cleanly",
+          "severity": "error"
+        },
+        {
+          "name": "no_black_screens",
+          "passed": true,
+          "detail": "No black screen of half a second or more",
+          "severity": "error"
+        },
+        {
+          "name": "animation_and_movement",
+          "passed": true,
+          "detail": "Picture never stands still for 2.5s",
+          "severity": "error"
+        },
+        {
+          "name": "visual_variety",
+          "passed": true,
+          "detail": "37 clearly different pictures",
+          "severity": "error"
+        },
+        {
+          "name": "audio_video_sync",
+          "passed": true,
+          "detail": "Sound and picture lengths differ by 0.00s",
+          "severity": "error"
+        },
+        {
+          "name": "no_silent_gaps",
+          "passed": true,
+          "detail": "No silent gaps",
+          "severity": "error"
+        },
+        {
+          "name": "loudness",
+          "passed": true,
+          "detail": "-9.9 LUFS",
+          "severity": "error"
+        },
+        {
+          "name": "caption_sync",
+          "passed": true,
+          "detail": "14 captions, 0 without speech, 0.0% of speech uncaptioned",
+          "severity": "error"
+        },
+        {
+          "name": "narration_clarity",
+          "passed": true,
+          "detail": "Checked on the whole documentary",
+          "severity": "error"
+        }
+      ],
+      "blocking_failure_count": 0
+    },
+    "script_origin": "curated",
+    "pictures": [
+      {
+        "title": "Apollo13 CommandModule Kansas",
+        "credit": "HrAtsuo, CC0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Apollo13_CommandModule_Kansas.JPG"
+      },
+      {
+        "title": "Apollo 13 Crew before launch - S70-34767",
+        "credit": "NASA, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Apollo_13_Crew_before_launch_-_S70-34767.jpg"
+      },
+      {
+        "title": "1970 Mission Control Apollo 13",
+        "credit": "NASA, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:1970_Mission_Control_Apollo_13.jpg"
+      },
+      {
+        "title": "Apollo13 apparatus",
+        "credit": "Kim Dismukes, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Apollo13_apparatus.jpg"
+      },
+      {
+        "title": "Jim Lovell newspaper",
+        "credit": "NASA, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Jim_Lovell_newspaper.jpg"
+      },
+      {
+        "title": "APOLLO 13 LITHIUM HYDROXIDE CANISTER",
+        "credit": "Vybr8, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:APOLLO_13_LITHIUM_HYDROXIDE_CANISTER.jpg"
+      },
+      {
+        "title": "Control Display from Apollo 13 (4521400865)",
+        "credit": "Steve Jurvetson from Los Altos, USA, CC BY 2.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Control_Display_from_Apollo_13_(4521400865).jpg"
+      },
+      {
+        "title": "Duct Tape to the Rescue for Apollo 13 (53505472911)",
+        "credit": "jurvetson, CC BY 2.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Duct_Tape_to_the_Rescue_for_Apollo_13_(53505472911).jpg"
+      },
+      {
+        "title": "Apollo 15 Moon Mission Command Module Endeavour 1",
+        "credit": "James St. John, CC BY 2.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Apollo_15_Moon_Mission_Command_Module_Endeavour_1.jpg"
+      },
+      {
+        "title": "Apollo 15 Moon Mission Command Module Endeavour 3",
+        "credit": "James St. John, CC BY 2.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Apollo_15_Moon_Mission_Command_Module_Endeavour_3.jpg"
+      },
+      {
+        "title": "Apollo 15 Moon Mission Command Module Endeavour 2",
+        "credit": "James St. John, CC BY 2.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Apollo_15_Moon_Mission_Command_Module_Endeavour_2.jpg"
+      },
+      {
+        "title": "Apollo 15 Moon Mission Command Module Endeavour 4",
+        "credit": "James St. John, CC BY 2.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Apollo_15_Moon_Mission_Command_Module_Endeavour_4.jpg"
+      }
+    ],
+    "series_topic_id": null,
+    "episode_id": null,
+    "part_number": null,
+    "total_parts": null,
+    "is_test_only": false,
+    "status": "ready_for_review",
+    "locked": false,
+    "publishing_enabled": false,
+    "publishing_triggered": false,
+    "submitted_at": "2026-12-30T20:28:37.619873+00:00",
+    "decision_history": []
+  },
+  {
+    "production_id": "doc2-20261230-real-stories-b97c291d-part-05",
+    "main_production_id": "doc2-20261230-real-stories-b97c291d",
+    "pack_id": "apollo-13-explosion-in-space",
+    "mode": "clip",
+    "title": "Apollo 13: The Explosion 330,000 km From Home | Part 5/6",
+    "part": 5,
+    "parts": 6,
+    "on_screen_language": "English",
+    "summary": "In April 1970 an oxygen tank blew up on the way to the Moon. This film follows three men in a freezing ship, the box built from plastic bags and tape, and the six silent minutes at the end.",
+    "language": "Urdu",
+    "category": "Real Stories & Events",
+    "category_slug": "real-stories-events",
+    "duration_seconds": 24.88,
+    "size_mb": 24.75,
+    "output_resolution": "1080x1920",
+    "native_resolution": "1080x1920",
+    "fps": 24,
+    "render_engine": "blender_3d",
+    "render_evidence": {
+      "software": "Blender 5.0.1",
+      "frames": 597,
+      "machine_minutes": 2115
+    },
+    "video_path": "data/doc_v2/runs/doc2-20261230-real-stories-b97c291d/part-05.mp4",
+    "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261230-real-stories-b97c291d/part-05.mp4",
+    "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261230-real-stories-b97c291d/part-05.jpg",
+    "subtitle_urls": {
+      "en_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261230-real-stories-b97c291d/part-05_subtitles_en.vtt",
+      "ur_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261230-real-stories-b97c291d/part-05_subtitles_ur.vtt",
+      "hi_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261230-real-stories-b97c291d/part-05_subtitles_hi.vtt",
+      "ur_srt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261230-real-stories-b97c291d/part-05_subtitles_ur.srt"
+    },
+    "audio": {
+      "engine": "edge-tts en-US-BrianMultilingualNeural",
+      "voice_narrated": true
+    },
+    "sources": [
+      {
+        "id": "nasa",
+        "title": "NASA: Apollo 13 Mission Details",
+        "url": "https://www.nasa.gov/history/apollo-13-mission-details/"
+      },
+      {
+        "id": "wiki",
+        "title": "Wikipedia: Apollo 13",
+        "url": "https://en.wikipedia.org/wiki/Apollo_13"
+      }
+    ],
+    "facts": [
+      {
+        "claim": "Apollo 13 was launched on 11 April 1970 with Lovell, Haise and Swigert",
+        "sources": [
+          "nasa",
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "An oxygen tank exploded on 13 April about 330,000 km from Earth",
+        "sources": [
+          "nasa",
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The Moon ship was built for two men for two days and carried three for about four",
+        "sources": [
+          "nasa"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "Water was cut to about six ounces a day each",
+        "sources": [
+          "nasa"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The temperature fell to about 3 degrees Celsius",
+        "sources": [
+          "nasa",
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "An air filter was adapted with plastic, cardboard and tape",
+        "sources": [
+          "nasa",
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "Damaged wire insulation in the tank started the explosion",
+        "sources": [
+          "wiki",
+          "nasa"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The radio blackout lasted about six minutes instead of four",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "They splashed down on 17 April 1970; the crew had lost 31.5 pounds in all",
+        "sources": [
+          "nasa"
+        ],
+        "status": "established"
+      }
+    ],
+    "chapters": [],
+    "seo": {
+      "youtube": {
+        "title": "Apollo 13: The Explosion 330,000 km From Home | Urdu Hindi Documentary",
+        "titles": {
+          "search": "Apollo 13: The Explosion 330,000 km From Home | Urdu Hindi Documentary",
+          "plain": "Apollo 13: The Explosion 330,000 km From Home",
+          "question": "Apollo 13: The Explosion 330,000 km From Home | Urdu Hindi Documentary"
+        },
+        "description": "Plastic bags, cardboard and tape.\nApollo 13 documentary in Urdu / Hindi: real facts, sources below.\n\nIn April 1970 an oxygen tank blew up on the way to the Moon. This film follows three men in a freezing ship, the box built from plastic bags and tape, and the six silent minutes at the end.\n\nplastic کے bags، گتا، اور tape۔\nप्लास्टिक के बैग्स, गत्ता, और टेप।\n\nNarration: Urdu. Subtitles: English.\n\nWhich part surprised you most? Tell us in the comments.\nSubscribe to Bubu Noir for a new documentary every day.\n\nSources\n- NASA: Apollo 13 Mission Details: https://www.nasa.gov/history/apollo-13-mission-details/\n- Wikipedia: Apollo 13: https://en.wikipedia.org/wiki/Apollo_13\n\n#Apollo13 #UrduDocumentary #Documentary #JimLovell #NASA\n\nPictures (Wikimedia Commons): HrAtsuo, CC0; NASA, public domain; Kim Dismukes, public domain; Vybr8, public domain; Steve Jurvetson from Los Altos, USA, CC BY 2.0; jurvetson, CC BY 2.0; James St. John, CC BY 2.0",
+        "tags": [
+          "Apollo 13",
+          "Apollo 13 documentary",
+          "Apollo 13 urdu",
+          "Apollo 13 hindi",
+          "apollo 13 mission",
+          "apollo 13 documentary hindi",
+          "apollo 13 mission hindi",
+          "jim lovell apollo 13",
+          "Jim Lovell",
+          "NASA",
+          "space survival",
+          "Moon mission",
+          "Houston we've had a problem",
+          "true survival story",
+          "Urdu documentary",
+          "documentary in Urdu",
+          "Real Stories & Events"
+        ],
+        "schedule": {
+          "platform": "youtube",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "youtube_shorts": {
+        "title": "Apollo 13: The Explosion 330,000 km From Home #Shorts",
+        "titles": {
+          "search": "Apollo 13: The Explosion 330,000 km From Home #Shorts",
+          "plain": "Apollo 13: The Explosion 330,000 km From Home",
+          "question": "Apollo 13: The Explosion 330,000 km From Home #Shorts"
+        },
+        "description": "Plastic bags, cardboard and tape.\nApollo 13 documentary in Urdu / Hindi: real facts, sources below.\n\nWhich part surprised you most? Tell us in the comments.\n\nplastic کے bags، گتا، اور tape۔\nप्लास्टिक के बैग्स, गत्ता, और टेप।\n\nNarration: Urdu. Subtitles: English.\nSubscribe to Bubu Noir for a new documentary every day.\n\nSources\n- NASA: Apollo 13 Mission Details: https://www.nasa.gov/history/apollo-13-mission-details/\n- Wikipedia: Apollo 13: https://en.wikipedia.org/wiki/Apollo_13\n\n#Shorts #Apollo13 #UrduDocumentary #JimLovell\n\nPictures (Wikimedia Commons): HrAtsuo, CC0; NASA, public domain; Kim Dismukes, public domain; Vybr8, public domain; Steve Jurvetson from Los Altos, USA, CC BY 2.0; jurvetson, CC BY 2.0; James St. John, CC BY 2.0",
+        "tags": [
+          "Apollo 13",
+          "Apollo 13 documentary",
+          "Apollo 13 urdu",
+          "Apollo 13 hindi",
+          "apollo 13 mission",
+          "apollo 13 documentary hindi",
+          "apollo 13 mission hindi",
+          "jim lovell apollo 13",
+          "Jim Lovell",
+          "NASA",
+          "space survival",
+          "Moon mission",
+          "Houston we've had a problem",
+          "true survival story",
+          "Urdu documentary",
+          "documentary in Urdu",
+          "Real Stories & Events"
+        ],
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "youtube_shorts",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "tiktok": {
+        "caption": "Apollo 13: Plastic, Cardboard and Tape | Part 5/6\n\nPlastic bags, cardboard and tape.\nApollo 13 documentary in Urdu / Hindi.\n\nWhich part surprised you most? Tell us in the comments.\nFollow so you do not miss Part 6: Six Minutes of Silence.\n\n#Apollo13 #documentary #urdu #hindi #JimLovell",
+        "min_spacing_hours": 1.5,
+        "daily_target": 8,
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "tiktok",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "instagram": {
+        "caption": "Plastic ke bags, gatta, aur tape. | Apollo 13: Plastic, Cardboard and Tape | Part 5/6\n\nPlastic bags, cardboard and tape.\nApollo 13 documentary in Urdu / Hindi.\n\nplastic کے bags، گتا، اور tape۔\nप्लास्टिक के बैग्स, गत्ता, और टेप।\n\nAap yeh kis shehar se dekh rahe hain? Comment mein batao.\nFollow so you do not miss Part 6: Six Minutes of Silence.\n\n#Apollo13 #documentary #urdu #hindi #JimLovell",
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "instagram",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "facebook": {
+        "title": "Apollo 13: The Explosion 330,000 km From Home | Part 5/6",
+        "caption": "Plastic ke bags, gatta, aur tape.\n\nPlastic bags, cardboard and tape.\nApollo 13 documentary in Urdu / Hindi: real facts, sources below.\n\nIn April 1970 an oxygen tank blew up on the way to the Moon. This film follows three men in a freezing ship, the box built from plastic bags and tape, and the six silent minutes at the end.\n\nAap yeh kis shehar se dekh rahe hain? Comment mein batao.\n\nplastic کے bags، گتا، اور tape۔\nप्लास्टिक के बैग्स, गत्ता, और टेप।\n\nNarration: Urdu. Subtitles: English.\n\nSources\n- NASA: Apollo 13 Mission Details: https://www.nasa.gov/history/apollo-13-mission-details/\n- Wikipedia: Apollo 13: https://en.wikipedia.org/wiki/Apollo_13\n\n#Apollo13 #UrduDocumentary",
+        "aspect_ratio": "16:9 / 9:16",
+        "schedule": {
+          "platform": "facebook",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "style": "search",
+      "subject": "Apollo 13",
+      "searches": [
+        "apollo 13",
+        "apollo 13 mission",
+        "apollo 13 documentary",
+        "apollo 13 documentary hindi",
+        "apollo 13 hindi",
+        "apollo 13 mission hindi",
+        "jim lovell apollo 13"
+      ],
+      "checks": [
+        {
+          "name": "The subject is in the title",
+          "passed": true
+        },
+        {
+          "name": "The title fits (100 characters)",
+          "passed": true
+        },
+        {
+          "name": "The subject is in the first two lines",
+          "passed": true
+        },
+        {
+          "name": "8 or more search tags, within 500 characters",
+          "passed": true
+        },
+        {
+          "name": "3 to 5 hashtags on YouTube",
+          "passed": true
+        },
+        {
+          "name": "No more hashtags than TikTok and Instagram allow",
+          "passed": true
+        },
+        {
+          "name": "The subject is in the first words on TikTok and Instagram",
+          "passed": true
+        },
+        {
+          "name": "A question invites comments",
+          "passed": true
+        },
+        {
+          "name": "Sources are linked",
+          "passed": true
+        }
+      ]
+    },
+    "qc_passed": true,
+    "qc": {
+      "qc_passed": true,
+      "native_resolution": "1080x1920",
+      "output_resolution": "1080x1920",
+      "duration_seconds": 24.88,
+      "render_engine": "blender_3d",
+      "is_main_production": false,
+      "cinematic_3d_verified": true,
+      "data_graphics_present": false,
+      "checks": [
+        {
+          "name": "mp4_exists",
+          "passed": true,
+          "detail": "MP4 exists: /tmp/docv2/out/part-05/part-05.mp4",
+          "severity": "error"
+        },
+        {
+          "name": "file_size_max_100mb",
+          "passed": true,
+          "detail": "Size 24.75 MB; maximum 100 MB.",
+          "severity": "error"
+        },
+        {
+          "name": "duration_part_15_to_60_sec",
+          "passed": true,
+          "detail": "Detected 24.88s; required 15-60s.",
+          "severity": "error"
+        },
+        {
+          "name": "resolution",
+          "passed": true,
+          "detail": "Detected 1080x1920; required 1080x1920.",
+          "severity": "error"
+        },
+        {
+          "name": "fps_24",
+          "passed": true,
+          "detail": "Detected 24.00 FPS.",
+          "severity": "error"
+        },
+        {
+          "name": "audio_stream",
+          "passed": true,
+          "detail": "Audio stream present.",
+          "severity": "error"
+        },
+        {
+          "name": "narration_present",
+          "passed": true,
+          "detail": "Urdu narration present.",
+          "severity": "error"
+        },
+        {
+          "name": "background_music_present",
+          "passed": true,
+          "detail": "Background score present.",
+          "severity": "error"
+        },
+        {
+          "name": "thumbnail_present",
+          "passed": true,
+          "detail": "Thumbnail verified.",
+          "severity": "error"
+        },
+        {
+          "name": "subtitle_ur_vtt",
+          "passed": true,
+          "detail": "Present.",
+          "severity": "error"
+        },
+        {
+          "name": "credible_sources",
+          "passed": true,
+          "detail": "2 source URLs supplied; 1 from trusted domains. Requires 1+ sources, and 1 trusted for main films.",
+          "severity": "error"
+        },
+        {
+          "name": "seo_metadata",
+          "passed": true,
+          "detail": "YouTube SEO present.",
+          "severity": "error"
+        },
+        {
+          "name": "category_set",
+          "passed": true,
+          "detail": "Category: Real Stories & Events",
+          "severity": "error"
+        },
+        {
+          "name": "no_duplicate_production_id",
+          "passed": true,
+          "detail": "Production ID unique.",
+          "severity": "error"
+        },
+        {
+          "name": "cinematic_3d_verified",
+          "passed": true,
+          "detail": "Renderer=blender_3d; Blender shots=1/1; explicit verification=True.",
+          "severity": "error"
+        },
+        {
+          "name": "data_graphics_present",
+          "passed": true,
+          "detail": "Main documentary data graphics not verified.",
+          "severity": "error"
+        },
+        {
+          "name": "no_corrupted_frames",
+          "passed": true,
+          "detail": "597 of 597 frames decode cleanly",
+          "severity": "error"
+        },
+        {
+          "name": "no_black_screens",
+          "passed": true,
+          "detail": "No black screen of half a second or more",
+          "severity": "error"
+        },
+        {
+          "name": "animation_and_movement",
+          "passed": true,
+          "detail": "Picture never stands still for 2.5s",
+          "severity": "error"
+        },
+        {
+          "name": "visual_variety",
+          "passed": true,
+          "detail": "20 clearly different pictures",
+          "severity": "error"
+        },
+        {
+          "name": "audio_video_sync",
+          "passed": true,
+          "detail": "Sound and picture lengths differ by 0.00s",
+          "severity": "error"
+        },
+        {
+          "name": "no_silent_gaps",
+          "passed": true,
+          "detail": "No silent gaps",
+          "severity": "error"
+        },
+        {
+          "name": "loudness",
+          "passed": true,
+          "detail": "-10.0 LUFS",
+          "severity": "error"
+        },
+        {
+          "name": "caption_sync",
+          "passed": true,
+          "detail": "11 captions, 0 without speech, 0.0% of speech uncaptioned",
+          "severity": "error"
+        },
+        {
+          "name": "narration_clarity",
+          "passed": true,
+          "detail": "Checked on the whole documentary",
+          "severity": "error"
+        }
+      ],
+      "blocking_failure_count": 0
+    },
+    "script_origin": "curated",
+    "pictures": [
+      {
+        "title": "Apollo13 CommandModule Kansas",
+        "credit": "HrAtsuo, CC0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Apollo13_CommandModule_Kansas.JPG"
+      },
+      {
+        "title": "Apollo 13 Crew before launch - S70-34767",
+        "credit": "NASA, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Apollo_13_Crew_before_launch_-_S70-34767.jpg"
+      },
+      {
+        "title": "1970 Mission Control Apollo 13",
+        "credit": "NASA, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:1970_Mission_Control_Apollo_13.jpg"
+      },
+      {
+        "title": "Apollo13 apparatus",
+        "credit": "Kim Dismukes, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Apollo13_apparatus.jpg"
+      },
+      {
+        "title": "Jim Lovell newspaper",
+        "credit": "NASA, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Jim_Lovell_newspaper.jpg"
+      },
+      {
+        "title": "APOLLO 13 LITHIUM HYDROXIDE CANISTER",
+        "credit": "Vybr8, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:APOLLO_13_LITHIUM_HYDROXIDE_CANISTER.jpg"
+      },
+      {
+        "title": "Control Display from Apollo 13 (4521400865)",
+        "credit": "Steve Jurvetson from Los Altos, USA, CC BY 2.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Control_Display_from_Apollo_13_(4521400865).jpg"
+      },
+      {
+        "title": "Duct Tape to the Rescue for Apollo 13 (53505472911)",
+        "credit": "jurvetson, CC BY 2.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Duct_Tape_to_the_Rescue_for_Apollo_13_(53505472911).jpg"
+      },
+      {
+        "title": "Apollo 15 Moon Mission Command Module Endeavour 1",
+        "credit": "James St. John, CC BY 2.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Apollo_15_Moon_Mission_Command_Module_Endeavour_1.jpg"
+      },
+      {
+        "title": "Apollo 15 Moon Mission Command Module Endeavour 3",
+        "credit": "James St. John, CC BY 2.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Apollo_15_Moon_Mission_Command_Module_Endeavour_3.jpg"
+      },
+      {
+        "title": "Apollo 15 Moon Mission Command Module Endeavour 2",
+        "credit": "James St. John, CC BY 2.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Apollo_15_Moon_Mission_Command_Module_Endeavour_2.jpg"
+      },
+      {
+        "title": "Apollo 15 Moon Mission Command Module Endeavour 4",
+        "credit": "James St. John, CC BY 2.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Apollo_15_Moon_Mission_Command_Module_Endeavour_4.jpg"
+      }
+    ],
+    "series_topic_id": null,
+    "episode_id": null,
+    "part_number": null,
+    "total_parts": null,
+    "is_test_only": false,
+    "status": "ready_for_review",
+    "locked": false,
+    "publishing_enabled": false,
+    "publishing_triggered": false,
+    "submitted_at": "2026-12-30T20:28:37.655051+00:00",
+    "decision_history": []
+  },
+  {
+    "production_id": "doc2-20261230-real-stories-b97c291d-part-06",
+    "main_production_id": "doc2-20261230-real-stories-b97c291d",
+    "pack_id": "apollo-13-explosion-in-space",
+    "mode": "clip",
+    "title": "Apollo 13: The Explosion 330,000 km From Home | Part 6/6",
+    "part": 6,
+    "parts": 6,
+    "on_screen_language": "English",
+    "summary": "In April 1970 an oxygen tank blew up on the way to the Moon. This film follows three men in a freezing ship, the box built from plastic bags and tape, and the six silent minutes at the end.",
+    "language": "Urdu",
+    "category": "Real Stories & Events",
+    "category_slug": "real-stories-events",
+    "duration_seconds": 34.08,
+    "size_mb": 30.92,
+    "output_resolution": "1080x1920",
+    "native_resolution": "1080x1920",
+    "fps": 24,
+    "render_engine": "blender_3d",
+    "render_evidence": {
+      "software": "Blender 5.0.1",
+      "frames": 818,
+      "machine_minutes": 2115
+    },
+    "video_path": "data/doc_v2/runs/doc2-20261230-real-stories-b97c291d/part-06.mp4",
+    "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261230-real-stories-b97c291d/part-06.mp4",
+    "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261230-real-stories-b97c291d/part-06.jpg",
+    "subtitle_urls": {
+      "en_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261230-real-stories-b97c291d/part-06_subtitles_en.vtt",
+      "ur_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261230-real-stories-b97c291d/part-06_subtitles_ur.vtt",
+      "hi_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261230-real-stories-b97c291d/part-06_subtitles_hi.vtt",
+      "ur_srt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261230-real-stories-b97c291d/part-06_subtitles_ur.srt"
+    },
+    "audio": {
+      "engine": "edge-tts en-US-BrianMultilingualNeural",
+      "voice_narrated": true
+    },
+    "sources": [
+      {
+        "id": "nasa",
+        "title": "NASA: Apollo 13 Mission Details",
+        "url": "https://www.nasa.gov/history/apollo-13-mission-details/"
+      },
+      {
+        "id": "wiki",
+        "title": "Wikipedia: Apollo 13",
+        "url": "https://en.wikipedia.org/wiki/Apollo_13"
+      }
+    ],
+    "facts": [
+      {
+        "claim": "Apollo 13 was launched on 11 April 1970 with Lovell, Haise and Swigert",
+        "sources": [
+          "nasa",
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "An oxygen tank exploded on 13 April about 330,000 km from Earth",
+        "sources": [
+          "nasa",
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The Moon ship was built for two men for two days and carried three for about four",
+        "sources": [
+          "nasa"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "Water was cut to about six ounces a day each",
+        "sources": [
+          "nasa"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The temperature fell to about 3 degrees Celsius",
+        "sources": [
+          "nasa",
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "An air filter was adapted with plastic, cardboard and tape",
+        "sources": [
+          "nasa",
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "Damaged wire insulation in the tank started the explosion",
+        "sources": [
+          "wiki",
+          "nasa"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The radio blackout lasted about six minutes instead of four",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "They splashed down on 17 April 1970; the crew had lost 31.5 pounds in all",
+        "sources": [
+          "nasa"
+        ],
+        "status": "established"
+      }
+    ],
+    "chapters": [],
+    "seo": {
+      "youtube": {
+        "title": "Apollo 13: The Explosion 330,000 km From Home | Urdu Hindi Documentary",
+        "titles": {
+          "search": "Apollo 13: The Explosion 330,000 km From Home | Urdu Hindi Documentary",
+          "plain": "Apollo 13: The Explosion 330,000 km From Home",
+          "question": "Apollo 13: The Explosion 330,000 km From Home | Urdu Hindi Documentary"
+        },
+        "description": "Four minutes passed. No voice. Had they burned up?\nApollo 13 documentary in Urdu / Hindi: real facts, sources below.\n\nIn April 1970 an oxygen tank blew up on the way to the Moon. This film follows three men in a freezing ship, the box built from plastic bags and tape, and the six silent minutes at the end.\n\nچار منٹ گزر گئے۔ کوئی آواز نہیں۔ کیا وہ جل گئے؟\nचार मिनट गुज़र गए। कोई आवाज़ नहीं। क्या वो जल गए?\n\nNarration: Urdu. Subtitles: English.\n\nIf all you had was tape and cardboard, would you keep your nerve? Tell us in the comments.\nSubscribe to Bubu Noir for a new documentary every day.\n\nSources\n- NASA: Apollo 13 Mission Details: https://www.nasa.gov/history/apollo-13-mission-details/\n- Wikipedia: Apollo 13: https://en.wikipedia.org/wiki/Apollo_13\n\n#Apollo13 #UrduDocumentary #Documentary #JimLovell #NASA\n\nPictures (Wikimedia Commons): HrAtsuo, CC0; NASA, public domain; Kim Dismukes, public domain; Vybr8, public domain; Steve Jurvetson from Los Altos, USA, CC BY 2.0; jurvetson, CC BY 2.0; James St. John, CC BY 2.0",
+        "tags": [
+          "Apollo 13",
+          "Apollo 13 documentary",
+          "Apollo 13 urdu",
+          "Apollo 13 hindi",
+          "apollo 13 mission",
+          "apollo 13 documentary hindi",
+          "apollo 13 mission hindi",
+          "jim lovell apollo 13",
+          "Jim Lovell",
+          "NASA",
+          "space survival",
+          "Moon mission",
+          "Houston we've had a problem",
+          "true survival story",
+          "Urdu documentary",
+          "documentary in Urdu",
+          "Real Stories & Events"
+        ],
+        "schedule": {
+          "platform": "youtube",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "youtube_shorts": {
+        "title": "Apollo 13: The Explosion 330,000 km From Home #Shorts",
+        "titles": {
+          "search": "Apollo 13: The Explosion 330,000 km From Home #Shorts",
+          "plain": "Apollo 13: The Explosion 330,000 km From Home",
+          "question": "Apollo 13: The Explosion 330,000 km From Home #Shorts"
+        },
+        "description": "Four minutes passed. No voice. Had they burned up?\nApollo 13 documentary in Urdu / Hindi: real facts, sources below.\n\nIf all you had was tape and cardboard, would you keep your nerve? Tell us in the comments.\n\nچار منٹ گزر گئے۔ کوئی آواز نہیں۔ کیا وہ جل گئے؟\nचार मिनट गुज़र गए। कोई आवाज़ नहीं। क्या वो जल गए?\n\nNarration: Urdu. Subtitles: English.\nSubscribe to Bubu Noir for a new documentary every day.\n\nSources\n- NASA: Apollo 13 Mission Details: https://www.nasa.gov/history/apollo-13-mission-details/\n- Wikipedia: Apollo 13: https://en.wikipedia.org/wiki/Apollo_13\n\n#Shorts #Apollo13 #UrduDocumentary #JimLovell\n\nPictures (Wikimedia Commons): HrAtsuo, CC0; NASA, public domain; Kim Dismukes, public domain; Vybr8, public domain; Steve Jurvetson from Los Altos, USA, CC BY 2.0; jurvetson, CC BY 2.0; James St. John, CC BY 2.0",
+        "tags": [
+          "Apollo 13",
+          "Apollo 13 documentary",
+          "Apollo 13 urdu",
+          "Apollo 13 hindi",
+          "apollo 13 mission",
+          "apollo 13 documentary hindi",
+          "apollo 13 mission hindi",
+          "jim lovell apollo 13",
+          "Jim Lovell",
+          "NASA",
+          "space survival",
+          "Moon mission",
+          "Houston we've had a problem",
+          "true survival story",
+          "Urdu documentary",
+          "documentary in Urdu",
+          "Real Stories & Events"
+        ],
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "youtube_shorts",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "tiktok": {
+        "caption": "Apollo 13: Six Minutes of Silence | Part 6/6\n\nFour minutes passed. No voice. Had they burned up?\nApollo 13 documentary in Urdu / Hindi.\n\nIf all you had was tape and cardboard, would you keep your nerve? Tell us in the comments.\nFollow for a new documentary every day.\n\n#Apollo13 #documentary #urdu #hindi #JimLovell",
+        "min_spacing_hours": 1.5,
+        "daily_target": 8,
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "tiktok",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "instagram": {
+        "caption": "Chaar minute guzar gaye. Koi awaz nahi. Kya woh jal gaye? | Apollo 13: Six Minutes of Silence | Part 6/6\n\nFour minutes passed. No voice. Had they burned up?\nApollo 13 documentary in Urdu / Hindi.\n\nچار منٹ گزر گئے۔ کوئی آواز نہیں۔ کیا وہ جل گئے؟\nचार मिनट गुज़र गए। कोई आवाज़ नहीं। क्या वो जल गए?\n\nAapke paas sirf tape aur gatta ho, to kya aap himmat rakhte? Comment mein batao.\nFollow for a new documentary every day.\n\n#Apollo13 #documentary #urdu #hindi #JimLovell",
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "instagram",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "facebook": {
+        "title": "Apollo 13: The Explosion 330,000 km From Home | Part 6/6",
+        "caption": "Chaar minute guzar gaye. Koi awaz nahi. Kya woh jal gaye?\n\nFour minutes passed. No voice. Had they burned up?\nApollo 13 documentary in Urdu / Hindi: real facts, sources below.\n\nIn April 1970 an oxygen tank blew up on the way to the Moon. This film follows three men in a freezing ship, the box built from plastic bags and tape, and the six silent minutes at the end.\n\nAapke paas sirf tape aur gatta ho, to kya aap himmat rakhte? Comment mein batao.\n\nچار منٹ گزر گئے۔ کوئی آواز نہیں۔ کیا وہ جل گئے؟\nचार मिनट गुज़र गए। कोई आवाज़ नहीं। क्या वो जल गए?\n\nNarration: Urdu. Subtitles: English.\n\nSources\n- NASA: Apollo 13 Mission Details: https://www.nasa.gov/history/apollo-13-mission-details/\n- Wikipedia: Apollo 13: https://en.wikipedia.org/wiki/Apollo_13\n\n#Apollo13 #UrduDocumentary",
+        "aspect_ratio": "16:9 / 9:16",
+        "schedule": {
+          "platform": "facebook",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "style": "search",
+      "subject": "Apollo 13",
+      "searches": [
+        "apollo 13",
+        "apollo 13 mission",
+        "apollo 13 documentary",
+        "apollo 13 documentary hindi",
+        "apollo 13 hindi",
+        "apollo 13 mission hindi",
+        "jim lovell apollo 13"
+      ],
+      "checks": [
+        {
+          "name": "The subject is in the title",
+          "passed": true
+        },
+        {
+          "name": "The title fits (100 characters)",
+          "passed": true
+        },
+        {
+          "name": "The subject is in the first two lines",
+          "passed": true
+        },
+        {
+          "name": "8 or more search tags, within 500 characters",
+          "passed": true
+        },
+        {
+          "name": "3 to 5 hashtags on YouTube",
+          "passed": true
+        },
+        {
+          "name": "No more hashtags than TikTok and Instagram allow",
+          "passed": true
+        },
+        {
+          "name": "The subject is in the first words on TikTok and Instagram",
+          "passed": true
+        },
+        {
+          "name": "A question invites comments",
+          "passed": true
+        },
+        {
+          "name": "Sources are linked",
+          "passed": true
+        }
+      ]
+    },
+    "qc_passed": true,
+    "qc": {
+      "qc_passed": true,
+      "native_resolution": "1080x1920",
+      "output_resolution": "1080x1920",
+      "duration_seconds": 34.08,
+      "render_engine": "blender_3d",
+      "is_main_production": false,
+      "cinematic_3d_verified": true,
+      "data_graphics_present": false,
+      "checks": [
+        {
+          "name": "mp4_exists",
+          "passed": true,
+          "detail": "MP4 exists: /tmp/docv2/out/part-06/part-06.mp4",
+          "severity": "error"
+        },
+        {
+          "name": "file_size_max_100mb",
+          "passed": true,
+          "detail": "Size 30.92 MB; maximum 100 MB.",
+          "severity": "error"
+        },
+        {
+          "name": "duration_part_15_to_60_sec",
+          "passed": true,
+          "detail": "Detected 34.08s; required 15-60s.",
+          "severity": "error"
+        },
+        {
+          "name": "resolution",
+          "passed": true,
+          "detail": "Detected 1080x1920; required 1080x1920.",
+          "severity": "error"
+        },
+        {
+          "name": "fps_24",
+          "passed": true,
+          "detail": "Detected 24.00 FPS.",
+          "severity": "error"
+        },
+        {
+          "name": "audio_stream",
+          "passed": true,
+          "detail": "Audio stream present.",
+          "severity": "error"
+        },
+        {
+          "name": "narration_present",
+          "passed": true,
+          "detail": "Urdu narration present.",
+          "severity": "error"
+        },
+        {
+          "name": "background_music_present",
+          "passed": true,
+          "detail": "Background score present.",
+          "severity": "error"
+        },
+        {
+          "name": "thumbnail_present",
+          "passed": true,
+          "detail": "Thumbnail verified.",
+          "severity": "error"
+        },
+        {
+          "name": "subtitle_ur_vtt",
+          "passed": true,
+          "detail": "Present.",
+          "severity": "error"
+        },
+        {
+          "name": "credible_sources",
+          "passed": true,
+          "detail": "2 source URLs supplied; 1 from trusted domains. Requires 1+ sources, and 1 trusted for main films.",
+          "severity": "error"
+        },
+        {
+          "name": "seo_metadata",
+          "passed": true,
+          "detail": "YouTube SEO present.",
+          "severity": "error"
+        },
+        {
+          "name": "category_set",
+          "passed": true,
+          "detail": "Category: Real Stories & Events",
+          "severity": "error"
+        },
+        {
+          "name": "no_duplicate_production_id",
+          "passed": true,
+          "detail": "Production ID unique.",
+          "severity": "error"
+        },
+        {
+          "name": "cinematic_3d_verified",
+          "passed": true,
+          "detail": "Renderer=blender_3d; Blender shots=1/1; explicit verification=True.",
+          "severity": "error"
+        },
+        {
+          "name": "data_graphics_present",
+          "passed": true,
+          "detail": "Main documentary data graphics not verified.",
+          "severity": "error"
+        },
+        {
+          "name": "no_corrupted_frames",
+          "passed": true,
+          "detail": "818 of 818 frames decode cleanly",
+          "severity": "error"
+        },
+        {
+          "name": "no_black_screens",
+          "passed": true,
+          "detail": "No black screen of half a second or more",
+          "severity": "error"
+        },
+        {
+          "name": "animation_and_movement",
+          "passed": true,
+          "detail": "Picture never stands still for 2.5s",
+          "severity": "error"
+        },
+        {
+          "name": "visual_variety",
+          "passed": true,
+          "detail": "23 clearly different pictures",
+          "severity": "error"
+        },
+        {
+          "name": "audio_video_sync",
+          "passed": true,
+          "detail": "Sound and picture lengths differ by 0.00s",
+          "severity": "error"
+        },
+        {
+          "name": "no_silent_gaps",
+          "passed": true,
+          "detail": "No silent gaps",
+          "severity": "error"
+        },
+        {
+          "name": "loudness",
+          "passed": true,
+          "detail": "-10.5 LUFS",
+          "severity": "error"
+        },
+        {
+          "name": "caption_sync",
+          "passed": true,
+          "detail": "12 captions, 0 without speech, 0.0% of speech uncaptioned",
+          "severity": "error"
+        },
+        {
+          "name": "narration_clarity",
+          "passed": true,
+          "detail": "Checked on the whole documentary",
+          "severity": "error"
+        }
+      ],
+      "blocking_failure_count": 0
+    },
+    "script_origin": "curated",
+    "pictures": [
+      {
+        "title": "Apollo13 CommandModule Kansas",
+        "credit": "HrAtsuo, CC0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Apollo13_CommandModule_Kansas.JPG"
+      },
+      {
+        "title": "Apollo 13 Crew before launch - S70-34767",
+        "credit": "NASA, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Apollo_13_Crew_before_launch_-_S70-34767.jpg"
+      },
+      {
+        "title": "1970 Mission Control Apollo 13",
+        "credit": "NASA, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:1970_Mission_Control_Apollo_13.jpg"
+      },
+      {
+        "title": "Apollo13 apparatus",
+        "credit": "Kim Dismukes, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Apollo13_apparatus.jpg"
+      },
+      {
+        "title": "Jim Lovell newspaper",
+        "credit": "NASA, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Jim_Lovell_newspaper.jpg"
+      },
+      {
+        "title": "APOLLO 13 LITHIUM HYDROXIDE CANISTER",
+        "credit": "Vybr8, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:APOLLO_13_LITHIUM_HYDROXIDE_CANISTER.jpg"
+      },
+      {
+        "title": "Control Display from Apollo 13 (4521400865)",
+        "credit": "Steve Jurvetson from Los Altos, USA, CC BY 2.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Control_Display_from_Apollo_13_(4521400865).jpg"
+      },
+      {
+        "title": "Duct Tape to the Rescue for Apollo 13 (53505472911)",
+        "credit": "jurvetson, CC BY 2.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Duct_Tape_to_the_Rescue_for_Apollo_13_(53505472911).jpg"
+      },
+      {
+        "title": "Apollo 15 Moon Mission Command Module Endeavour 1",
+        "credit": "James St. John, CC BY 2.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Apollo_15_Moon_Mission_Command_Module_Endeavour_1.jpg"
+      },
+      {
+        "title": "Apollo 15 Moon Mission Command Module Endeavour 3",
+        "credit": "James St. John, CC BY 2.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Apollo_15_Moon_Mission_Command_Module_Endeavour_3.jpg"
+      },
+      {
+        "title": "Apollo 15 Moon Mission Command Module Endeavour 2",
+        "credit": "James St. John, CC BY 2.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Apollo_15_Moon_Mission_Command_Module_Endeavour_2.jpg"
+      },
+      {
+        "title": "Apollo 15 Moon Mission Command Module Endeavour 4",
+        "credit": "James St. John, CC BY 2.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Apollo_15_Moon_Mission_Command_Module_Endeavour_4.jpg"
+      }
+    ],
+    "series_topic_id": null,
+    "episode_id": null,
+    "part_number": null,
+    "total_parts": null,
+    "is_test_only": false,
+    "status": "ready_for_review",
+    "locked": false,
+    "publishing_enabled": false,
+    "publishing_triggered": false,
+    "submitted_at": "2026-12-30T20:28:37.690313+00:00",
+    "decision_history": []
   }
 ]
