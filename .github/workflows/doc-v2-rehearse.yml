@@ -1,0 +1,23 @@
+name: Documentary Studio V2 — Rehearse a long film
+# Puts a whole film together with borrowed pictures, to see that it fits into its time. Reads the repository, writes nothing back.
+on:
+  workflow_dispatch:
+  push:
+    branches: [documentary-studio-v2]
+    paths: [.github/workflows/doc-v2-rehearse.yml, documentary_v2/rehearse.py]
+permissions:
+  contents: read
+jobs:
+  rehearse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    env: { PYTHONUNBUFFERED: "1" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: documentary-studio-v2, persist-credentials: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg libraqm0 fluidsynth fluid-soundfont-gm
+          pip install -q numpy==1.26.4 pillow shapely faster-whisper edge-tts piper-tts
+      - run: python -m documentary_v2.rehearse thai-cave-thirteen-lives https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261229-mystery-unso-a46eef17/main.mp4
