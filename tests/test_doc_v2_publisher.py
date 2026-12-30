@@ -173,6 +173,10 @@ class Posting(unittest.TestCase):
         self.assertEqual(P.tiktok_counts(rows, old, NOW, lambda u: {}, 0), old); seen = P.tiktok_views(rows, {"doc-a": {"category_slug": "s"}}, c); self.assertEqual([x["views"] for x in seen], [34, 7])
         kept = P.seo_learning.remember([{"production_id": "a", "platform": "youtube", "published_at": NOW.isoformat(), "views": 1}], seen, NOW); self.assertEqual([x["platform"] for x in kept], ["tiktok", "tiktok", "youtube"])
 
+    def test_an_old_film_shown_again_does_not_delay_the_film_of_the_day(self):
+        now = datetime(2026, 12, 30, 8, 10, tzinfo=P.PKT); again = {"platform": "facebook", "mode": "main", "status": "scheduled", "publish_at": "2026-12-30T10:00:00+05:00"}
+        self.assertTrue(P.next_slot("facebook", [again | {"swapped_from": "x"}], now, [], "main")[0].startswith("2026-12-30")); self.assertTrue(P.next_slot("facebook", [again], now, [], "main")[0].startswith("2026-12-31"))
+
     def test_zero_followers_from_tiktok_are_no_number(self):
         rows = [{"platform": "tiktok", "url": "https://www.tiktok.com/@bubutoonss/video/111", "status": "published"}]
         self.assertEqual(P.tiktok_counts(rows, {"followers": 168}, NOW, lambda u: {"playCount": 3} if "/video/" in u else {"followerCount": 0}, 0)["followers"], 168)

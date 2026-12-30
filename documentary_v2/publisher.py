@@ -65,7 +65,7 @@ def next_slot(platform: str, rows: list[dict[str, Any]], now: datetime, posts: l
     if long and day.weekday() in (4, 5): day += timedelta(days=6 - day.weekday())          # Sunday's long film waits for its Sunday; one that became late does not wait a week
     times = SLOTS[platform] if platform != "youtube" else MAIN_TIMES if kind == "main" else tuple(t for t in SLOTS["youtube"] if t not in MAIN_TIMES); most = A_DAY.get((platform, kind), len(times))
     for d in range(60):
-        date = day + timedelta(days=d); same = sum(r["publish_at"][:10] == date.date().isoformat() and (r["mode"] == "main") == (kind == "main") for r in live)
+        date = day + timedelta(days=d); same = sum(r["publish_at"][:10] == date.date().isoformat() and (r["mode"] == "main") == (kind == "main") and not r.get("swapped_from") for r in live)          # an old film shown again never pushes the film of the day to a later day
         if same >= most: continue
         order, why = (times, "every slot") if platform in ("tiktok", "instagram") else windows(times, [p for p in posts or [] if p.get("platform") == platform and (p.get("mode") == "main") == (kind == "main")], date.toordinal() * most)
         free = [t for s in order if (t := date + timedelta(hours=int(s[:2]), minutes=int(s[3:]))) >= now + timedelta(minutes=40) and t.isoformat() not in taken]
