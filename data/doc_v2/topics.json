@@ -387,5 +387,26 @@
         "url": "https://en.wikipedia.org/wiki/D._B._Cooper"
       }
     ]
+  },
+  {
+    "production_id": "doc2-20261230-real-stories-06ea85b4",
+    "pack_id": "apollo-13-explosion-in-space",
+    "topic": "Apollo 13: The Explosion 330,000 km From Home",
+    "category_slug": "real-stories-events",
+    "subject": "Apollo 13",
+    "series_topic_id": null,
+    "status": "in_production",
+    "sources": [
+      {
+        "id": "nasa",
+        "title": "NASA: Apollo 13 Mission Details",
+        "url": "https://www.nasa.gov/history/apollo-13-mission-details/"
+      },
+      {
+        "id": "wiki",
+        "title": "Wikipedia: Apollo 13",
+        "url": "https://en.wikipedia.org/wiki/Apollo_13"
+      }
+    ]
   }
 ]

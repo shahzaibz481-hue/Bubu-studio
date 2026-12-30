@@ -623,5 +623,30 @@
     "category_slug": "mystery-unsolved",
     "updated_at": "2026-12-30T01:07:41.249869+00:00",
     "slices": 42
+  },
+  {
+    "production_id": "doc2-20261230-real-stories-06ea85b4",
+    "started_at": "2026-12-30T13:39:02.070989+00:00",
+    "status": "running",
+    "attempts": 1,
+    "stages": {
+      "research": {
+        "status": "done",
+        "at": "2026-12-30T13:39:02.071016+00:00"
+      },
+      "script": {
+        "status": "done",
+        "at": "2026-12-30T13:39:02.072831+00:00"
+      },
+      "fact_check": {
+        "status": "done",
+        "at": "2026-12-30T13:39:02.073914+00:00"
+      }
+    },
+    "log": [],
+    "title": "Apollo 13: The Explosion 330,000 km From Home",
+    "pack_id": "apollo-13-explosion-in-space",
+    "category_slug": "real-stories-events",
+    "updated_at": "2026-12-30T13:39:02.073908+00:00"
   }
 ]
