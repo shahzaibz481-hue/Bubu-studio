@@ -113,6 +113,12 @@
         "likes": 0,
         "comments": 0,
         "shares": 0
+      },
+      "72": {
+        "views": 3,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
       }
     },
     "doc2-20261225-business-bil-65565d7f-short-02|tiktok": {
@@ -288,6 +294,9 @@
         "views": 4
       },
       "24": {
+        "views": 6
+      },
+      "48": {
         "views": 6
       }
     },
@@ -549,7 +558,8 @@
         "views": 1
       }
     },
-    "doc2-20261229-mystery-unso-a46eef17-short-01|facebook": {}
+    "doc2-20261229-mystery-unso-a46eef17-short-01|facebook": {},
+    "doc2-20261229-mystery-unso-a46eef17-short-02|facebook": {}
   },
   "days": {
     "2026-12-28": {
@@ -640,7 +650,7 @@
       },
       "tiktok": {
         "videos": 31,
-        "views": 1358,
+        "views": 1361,
         "likes": 21,
         "comments": 0,
         "shares": 4,
@@ -657,12 +667,12 @@
         "followers": null
       },
       "facebook": {
-        "videos": 3,
-        "views": 63,
+        "videos": 4,
+        "views": 101,
         "likes": 1,
         "comments": 2,
         "shares": null,
-        "watch_minutes": 6.300000000000001,
+        "watch_minutes": 7.4,
         "followers": 1021
       }
     }
