@@ -298,7 +298,7 @@ def write_new_pack(data: Path, day: dict[str, Any], now: datetime, episode: dict
                     if len(facts) < 12: raise ValueError(f"only {len(facts)} verified facts")
                     n = math.ceil(len(facts) / PARTS_AT); eps = plan_documentary_episodes(art["title"], slug, 210 if n == 1 else 240 * n, now); n = len(eps); size = math.ceil(len(facts) / n); groups = [facts[i * size:(i + 1) * size] for i in range(n)]; meta = {k: eps[0][k] for k in ("series_topic_id", "episode_id", "part_number", "total_parts")}; part, facts = (1, n), groups[0]
                     small = {k: art[k] for k in ("title", "url", "coordinates", "wikidata")}; backlog = [{**e, "status": "scheduled", "material": {"article": small, "second": [{"title": s["title"], "url": s["url"]} for s in second], "facts": g}} for e, g in zip(eps[1:], groups[1:])]
-                pack = {**build(w, slug, art, second, facts, part), **meta}; used = {s for c in pack["chapters"] + pack["shorts"] for s in c["sources"]} | {s for f in pack["facts"] for s in f["sources"]}
+                pack = {**everyday.mixed_pack(build(w, slug, art, second, facts, part)), **meta}; used = {s for c in pack["chapters"] + pack["shorts"] for s in c["sources"]} | {s for f in pack["facts"] for s in f["sources"]}
                 pack["sources"] = [s for s in pack["sources"] if s["id"] in used or s["id"] == "src1"]; bad = packs.validate(pack) or [x for x in [packs.duplicate_reason(pack, everything, history)] if x]
                 if bad: raise ValueError("; ".join(bad))
                 return {**pack, **({"backlog": backlog} if backlog else {})}

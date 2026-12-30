@@ -29,6 +29,13 @@ class EverydayVoiceTest(unittest.TestCase):
         for t in ("In 1883 a mountain exploded.", "It was evening. The sky turned blood red.", "27 August 1883. It is morning.", "This story begins in 1976.", "Stop, do you know how Apple grew?"[6:]): self.assertTrue(everyday.weak_hook({"en": t, "ur": "ایک"}), t)
         self.assertEqual(everyday.weak_hook({"en": "People heard cannon fire. But there was no cannon.", "ur": "لوگوں نے توپ کی آواز سنی۔"}), "")
 
+    def test_scripts_use_the_english_words_people_say(self):
+        a = everyday.mixed({"ur": "ایک کاغذ، اور مسافر جہاز کے مسافر۔", "hi": "एक काग़ज़, और मुसाफ़िर जहाज़ के मुसाफ़िर।", "en": "x"})
+        self.assertEqual(a["ur"], "ایک paper، اور passenger جہاز کے passengers۔"); self.assertEqual(a["hi"], "एक पेपर, और पैसेंजर जहाज़ के पैसेंजर्स।"); self.assertEqual(everyday.mixed(a), a)
+        self.assertEqual(everyday.mixed({"ur": "نہ passport، نہ کاغذ؟", "hi": "न पासपोर्ट, न काग़ज़?"})["ur"], "نہ passport، نہ paper؟")
+        apart = {"ur": "یہ کاغذ ہے۔", "hi": "ये किताब है।"}; self.assertIs(everyday.mixed(apart), apart)      # voice and caption never say different words
+        ready = json.loads((Path(__file__).parents[1] / "data/doc_v2/packs/thai-cave-thirteen-lives.json").read_text(encoding="utf-8")); self.assertEqual(everyday.mixed_pack(ready)["chapters"], ready["chapters"])
+
     def test_a_line_with_a_figure_is_not_taken_for_a_translation(self):
         for ur, hi in (("یہ بات 1981 کی ہے۔", "ये बात 1981 की है।"), ("یہ بات 1981 کی ہے۔", "ये बात उन्नीस सौ इक्यासी की है।"), ("3,110 لوگ آئے۔", "3,110 लोग आए।")): self.assertEqual(spoken.foreign(ur, hi), []); self.assertGreater(spoken.same_words(ur, hi), .95)
         self.assertTrue(spoken.foreign("یہ بات 1981 کی ہے۔", "ये बात 1975 की है।"))
