@@ -1,0 +1,9 @@
+{
+ "name": "sample-apollo-13-actors",
+ "title": "Sample (17 s): Apollo 13 with actors, explosion and film camera",
+ "sound": "clips/apollo-13-lovell.m4a",
+ "fps": 24,
+ "frames": 418,
+ "shards": 18,
+ "cover_at": 1.5
+}
