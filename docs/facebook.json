@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T10:20:33Z",
+ "updated": "2026-12-30T11:16:31Z",
  "videos": [
   {
    "id": "41104671072512116",
@@ -26,6 +26,18 @@
    "views": 33
   },
   {
+   "id": "1875102267062242",
+   "title": "What Lay Under This 4,500-Year-Old Street?",
+   "url": "https://www.facebook.com/reel/1875102267062242/",
+   "created": "2026-12-29T18:30:31+0000",
+   "published": true,
+   "scheduled": null,
+   "length": 39.5,
+   "likes": 0,
+   "comments": 0,
+   "views": 9
+  },
+  {
    "id": "1884385682882576",
    "title": "Lake Vostok: The Lake Buried Under 4 km of Ice",
    "url": "https://www.facebook.com/reel/1884385682882576/",
@@ -35,7 +47,7 @@
    "length": 223.917,
    "likes": 0,
    "comments": 0,
-   "views": 83
+   "views": 94
   },
   {
    "id": "1754349139694171",
@@ -869,11 +881,6 @@
  "likes": 1021,
  "total_views": 104,
  "history": [
-  {
-   "t": "2026-12-14T19:00Z",
-   "followers": 1022,
-   "views": 0
-  },
   {
    "t": "2026-12-14T20:00Z",
    "followers": 1022,
@@ -2546,6 +2553,11 @@
   },
   {
    "t": "2026-12-30T10:00Z",
+   "followers": 1021,
+   "views": 104
+  },
+  {
+   "t": "2026-12-30T11:00Z",
    "followers": 1021,
    "views": 104
   }
