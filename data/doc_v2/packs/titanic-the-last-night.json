@@ -45,6 +45,11 @@
    "id": "carpathia",
    "title": "Wikipedia: RMS Carpathia",
    "url": "https://en.wikipedia.org/wiki/RMS_Carpathia"
+  },
+  {
+   "id": "history",
+   "title": "HISTORY: How Long Did the Titanic Take to Sink?",
+   "url": "https://www.history.com/articles/how-long-titanic-took-to-sink-hours"
   }
  ],
  "facts": [
@@ -82,7 +87,7 @@
    "claim": "She sank at 2:20 am, 2 hours 40 minutes after the collision",
    "sources": [
     "wiki",
-    "sinking"
+    "sinking", "history"
    ],
    "status": "established"
   },

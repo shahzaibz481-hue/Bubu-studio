@@ -8,7 +8,7 @@ from difflib import SequenceMatcher
 from pathlib import Path
 from typing import Any
 
-from documentary_v2 import standards as S
+from documentary_v2 import research, standards as S
 from documentary_v2.categories import WEEKLY_CATEGORIES
 from documentary_v2.topic_engine import normalize_title
 
@@ -71,6 +71,7 @@ def validate(pack: dict[str, Any]) -> list[str]:
     if pack.get("title_hi") and not (HINDI.search(pack["title_hi"]) and len(pack["title_hi"]) <= 70): bad.append("the Hindi title is not in Hindi letters or too long")
     ids = {s.get("id") for s in pack.get("sources", []) if str(s.get("url", "")).startswith("https://")}
     if len(ids) < 2: bad.append("fewer than two sources")
+    if not any(research.trusted(str(s.get("url", ""))) for s in pack.get("sources", [])): bad.append("no source from a trusted house: the finished film would be refused")          # asked before a night of drawing, not after it
     if len(pack.get("facts", [])) < 5: bad.append("fewer than five sourced facts")
     for f in pack.get("facts", []):
         if not set(f.get("sources", [])) <= ids or not f.get("sources"): bad.append(f"fact without a listed source: {f.get('claim')}")

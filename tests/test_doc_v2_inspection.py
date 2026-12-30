@@ -21,6 +21,10 @@ class Inspection(unittest.TestCase):
         found = night.plan(packs.load_all(I.DATA / "packs")[0], 2.9); self.assertTrue(all(c[2] for c in found), found)
         r = night.join({"checks": 2, "passed": 2, "areas": {"Files": [2, 2]}, "found": []}, [*found[:1], ("Video", "x: never black", False, "[1.0]")]); self.assertEqual((r["checks"], r["passed"], r["areas"]["Video"], r["found"][0]["found"]), (4, 3, [0, 1], "[1.0]"))
 
+    def test_a_script_without_a_trusted_source_is_refused_before_it_is_drawn(self):
+        from documentary_v2 import packs
+        p = packs.load_all(I.DATA / "packs")[0]; self.assertEqual(packs.validate(p), []); poor = {**p, "sources": [{**s, "url": f"https://en.wikipedia.org/wiki/{n}"} for n, s in enumerate(p["sources"])]}; self.assertTrue(any("trusted" in x for x in packs.validate(poor)))
+
     def test_a_busy_server_is_asked_again(self):
         busy = I.urllib.error.HTTPError("u", 429, "busy", {}, None); good = unittest.mock.MagicMock(); good.__enter__.return_value.status = 200; good.__enter__.return_value.headers = {"Content-Length": "9"}
         with unittest.mock.patch.object(I.time, "sleep"), unittest.mock.patch.object(I.urllib.request, "urlopen", side_effect=[busy, good]): self.assertEqual(I.answers("https://x"), (200, 9))

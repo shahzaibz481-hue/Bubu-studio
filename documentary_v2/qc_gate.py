@@ -17,7 +17,8 @@ MAX_FILE_SIZE_MB = 100.0
 TRUSTED_SOURCE_DOMAINS = ("nasa.gov", "unesco.org", "britannica.com", "smithsonianmag.com",
     "si.edu", "nature.com", "science.org", "noaa.gov", "history.com", "loc.gov",
     "archives.gov", "worldbank.org", "un.org", "who.int", "nationalgeographic.com",
-    "jstor.org", "doi.org", "gov.uk", "edu", "nobelprize.org", "eso.org", "esa.int", "nsf.gov", "imf.org", "bis.org", "oecd.org", "europa.eu", "federalreserve.gov", "treasury.gov", "bbc.co.uk", "bbc.com", "metmuseum.org", "britishmuseum.org", "usgs.gov")
+    "jstor.org", "doi.org", "gov.uk", "edu", "nobelprize.org", "eso.org", "esa.int", "nsf.gov", "imf.org", "bis.org", "oecd.org", "europa.eu", "federalreserve.gov", "treasury.gov", "bbc.co.uk", "bbc.com", "metmuseum.org", "britishmuseum.org", "usgs.gov",
+    "fbi.gov", "scientificamerican.com", "rmg.co.uk", "ieee.org")          # the investigating police itself, a science magazine since 1845, the Royal Museums Greenwich, the engineers' own society
 MIN_MAIN_DURATION_SEC, MAX_MAIN_DURATION_SEC = MAIN_MIN_SECONDS, MAIN_MAX_SECONDS
 MIN_SHORT_DURATION_SEC, MAX_SHORT_DURATION_SEC = SHORT_MIN_SECONDS, SHORT_MAX_SECONDS
 
