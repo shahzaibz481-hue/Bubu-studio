@@ -1,116 +1,116 @@
 {
-  "made_at": "2026-12-30T02:16:24+00:00",
-  "news": "1cc8808baf77",
-  "audio": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-team/meeting-d6fe26697f.mp3",
-  "seconds": 66.0,
+  "made_at": "2026-12-30T03:08:02+00:00",
+  "news": "97fcebf5954c",
+  "audio": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-team/meeting-fd691f3e82.mp3",
+  "seconds": 64.93,
   "lines": [
     {
       "who": "rocky",
-      "text": "Assalam o alaikum Boss! Team, sab aa gaye?",
+      "text": "Chalo bhai, meeting shuru! Boss aa gaye hain.",
       "start": 0.0,
-      "end": 3.75
+      "end": 3.73
     },
     {
-      "who": "pintu",
-      "text": "Pintu haazir, Boss!",
-      "start": 4.03,
-      "end": 5.96
+      "who": "rangeela",
+      "text": "Main to kab se baitha hun!",
+      "start": 4.01,
+      "end": 5.46
     },
     {
       "who": "sheru",
-      "text": "Film tayyar hai Boss. Main ne raat bhar kaam kiya hai.",
-      "start": 6.24,
-      "end": 10.1
+      "text": "Abhi koi film nahi ban rahi. Machinein aaram kar rahi hain.",
+      "start": 5.74,
+      "end": 10.09
     },
     {
       "who": "rangeela",
       "text": "Main ne rang itne achay lagaye ke khud hairan hun!",
-      "start": 10.38,
-      "end": 13.52
+      "start": 10.37,
+      "end": 13.51
     },
     {
       "who": "meenu",
       "text": "Tum har cheez par hairan ho jate ho.",
-      "start": 13.8,
-      "end": 15.9
+      "start": 13.79,
+      "end": 15.89
     },
     {
       "who": "meenu",
       "text": "Agli film ka topic: Apollo 13.",
-      "start": 16.18,
-      "end": 18.93
+      "start": 16.17,
+      "end": 18.91
     },
     {
       "who": "meenu",
       "text": "Mere paas 13 scripts tayyar hain.",
-      "start": 19.21,
-      "end": 21.39
+      "start": 19.19,
+      "end": 21.38
     },
     {
       "who": "rocky",
-      "text": "Pichle 24 ghante mein team ne 21 post pohancha di.",
-      "start": 21.67,
-      "end": 25.38
+      "text": "Pichle 24 ghante mein team ne 20 post pohancha di.",
+      "start": 21.66,
+      "end": 25.14
     },
     {
       "who": "dakiya",
       "text": "Agli post subah 9 bajay jayegi.",
-      "start": 25.66,
-      "end": 27.64
+      "start": 25.42,
+      "end": 27.41
     },
     {
       "who": "professor",
-      "text": "YouTube par documentaries ke 172 views hain.",
-      "start": 27.92,
-      "end": 31.57
+      "text": "YouTube par documentaries ke 190 views hain.",
+      "start": 27.69,
+      "end": 31.13
     },
     {
       "who": "pintu",
-      "text": "TikTok par documentaries ke 1,330 views hain.",
-      "start": 31.85,
-      "end": 35.49
+      "text": "TikTok par documentaries ke 1,336 views hain.",
+      "start": 31.41,
+      "end": 35.14
     },
     {
       "who": "professor",
       "text": "Boss, abhi kam hain. Main jhoot nahi bolunga.",
-      "start": 35.77,
-      "end": 39.97
+      "start": 35.42,
+      "end": 39.62
     },
     {
       "who": "gulabo",
       "text": "Professor, kabhi achi khabar bhi diya karo!",
-      "start": 40.25,
-      "end": 43.14
+      "start": 39.9,
+      "end": 42.79
     },
     {
       "who": "professor",
-      "text": "Achi khabar: sab se aage hai \"VOC: The Company With Its Own Army\", 285 views.",
-      "start": 43.42,
-      "end": 50.21
+      "text": "Achi khabar: sab se aage hai \"VOC: The Company With Its Own Army\", 288 views.",
+      "start": 43.07,
+      "end": 49.91
     },
     {
       "who": "rani",
       "text": "Brands ke liye mera jawab tayyar hai. Bas koi email to aaye!",
-      "start": 50.49,
-      "end": 54.36
+      "start": 50.19,
+      "end": 54.06
     },
     {
       "who": "rangeela",
       "text": "Email nahi aati, tum taj pehan kar baithi ho!",
-      "start": 54.64,
-      "end": 57.5
+      "start": 54.34,
+      "end": 57.2
     },
     {
       "who": "rocky",
-      "text": "Boss, 9 videos aap ke Approve ka intezar kar rahi hain.",
-      "start": 57.78,
-      "end": 61.5
+      "text": "Boss, aap ka koi kaam baqi nahi. Aap chai piyen.",
+      "start": 57.48,
+      "end": 61.72
     },
     {
       "who": "rocky",
-      "text": "Theek hai team, sab kaam par! Allah Hafiz Boss!",
-      "start": 61.78,
-      "end": 66.0
+      "text": "Meeting khatam! Khuda Hafiz Boss!",
+      "start": 62.0,
+      "end": 64.93
     }
   ],
   "facts": {
@@ -120,17 +120,17 @@
     "next_topic": "Apollo 13",
     "next_is_today": false,
     "scripts_ready": 13,
-    "waiting": 9,
-    "posted_24h": 21,
+    "waiting": 0,
+    "posted_24h": 20,
     "next_post": "2026-12-30T09:00:00+05:00",
-    "posts_coming": 13,
+    "posts_coming": 34,
     "views": {
-      "youtube": 172,
-      "tiktok": 1330
+      "youtube": 190,
+      "tiktok": 1336
     },
     "best": {
       "title": "VOC: The Company With Its Own Army",
-      "views": 285,
+      "views": 288,
       "platform": "tiktok"
     },
     "needs_owner": 0
