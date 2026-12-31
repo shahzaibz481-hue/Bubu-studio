@@ -1,37 +1,37 @@
 {
- "made": "2026-12-31 19:16 PKT",
- "today": "2026-12-31",
+ "made": "2027-01-01 00:29 PKT",
+ "today": "2027-01-01",
  "platforms": {
   "youtube": {
    "available": true,
    "reason": null,
-   "updated": "2026-12-31T12:17:21Z",
+   "updated": "2026-12-31T14:49:34Z",
    "followers": 37,
    "yesterday": {
-    "date": "2026-12-30",
-    "views": 65,
+    "date": "2026-12-31",
+    "views": 32,
     "new_followers": 0,
     "followers": 37,
-    "shorts_views": 60,
-    "long_views": 7,
-    "likes": 1,
+    "shorts_views": 14,
+    "long_views": 11,
+    "likes": 2,
     "comments": 0
    },
    "day_before": {
-    "date": "2026-12-29",
-    "views": 116,
+    "date": "2026-12-30",
+    "views": 65,
     "new_followers": 0
    },
-   "views_change_pct": -44.0,
+   "views_change_pct": -50.8,
    "best_video_yesterday": {
-    "id": "24E5nAM7y3Y",
-    "title": "इस गली के नीचे साढ़े चार हज़ार साल पुराना एक राज़ है | Mohenjo-daro",
-    "views": 32
+    "id": "fE2PRBxAlMA",
+    "title": "वो दो लाख डॉलर ले कर उड़ते जहाज़ से कूदा, और हमेशा के लिए ग़ायब हो गया! | D. B. Cooper | True Story",
+    "views": 4
    },
    "last_7_days": {
-    "views": 418,
+    "views": 430,
     "new_followers": 0,
-    "views_growth_pct": -70.2,
+    "views_growth_pct": -53.5,
     "followers_growth_pct": 0.0
    },
    "last_30_days": null
@@ -51,15 +51,15 @@
    "note": "no complete day saved yet"
   }
  },
- "total_views_yesterday": 65,
+ "total_views_yesterday": 32,
  "total_counts": [
   "youtube"
  ],
  "best_video_yesterday": {
   "platform": "youtube",
-  "id": "24E5nAM7y3Y",
-  "title": "इस गली के नीचे साढ़े चार हज़ार साल पुराना एक राज़ है | Mohenjo-daro",
-  "views": 32
+  "id": "fE2PRBxAlMA",
+  "title": "वो दो लाख डॉलर ले कर उड़ते जहाज़ से कूदा, और हमेशा के लिए ग़ायब हो गया! | D. B. Cooper | True Story",
+  "views": 4
  },
  "posting": {
   "date": "2026-12-27",
