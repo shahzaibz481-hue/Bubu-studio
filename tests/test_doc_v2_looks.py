@@ -93,9 +93,16 @@ class LooksTest(unittest.TestCase):
         self.assertLessEqual({"tulip_field", "canal_town", "auction_room", "coins"}, names(self.dress("tulip-mania-five-houses")[0])); self.assertLessEqual({"ice_ship", "lifeboat"}, names(self.dress("shackleton-endurance-survival")[0])); self.assertLessEqual({"ocean_ship", "ship_deck"}, names(self.dress("mary-celeste-ghost-ship")[0]))
         self.assertFalse({"canal_town", "castle", "night_village", "modern_city", "train"} & names(self.dress("mohenjo-daro-water-city")[0])); self.assertIn("under_ice", names(self.dress("lake-vostok-hidden-lake")[0]))
 
+    def test_stories_from_home_are_shown_in_their_own_places(self):
+        names = lambda film: {s["scene"] for c in film["chapters"] + film["shorts"] for s in c["shots"]}
+        mine, fort, lake = (names(self.dress(x)[0]) for x in ("khewra-salt-mine-secret", "koh-i-noor-boy-king", "roopkund-lake-of-skeletons"))
+        self.assertIn("salt_mine", mine); self.assertFalse({"mountains", "ancient_city", "old_well", "train", "castle"} & mine, "no snow peaks, brick city or steam railway in a salt mine")
+        self.assertTrue({"lahore_fort", "diamond"} <= fort); self.assertFalse({"castle", "mountains", "bone_lake"} & fort, "no European castle for the king of Lahore"); self.assertIn("bone_lake", lake); self.assertFalse({"lahore_fort", "diamond", "salt_mine"} & lake)
+        self.assertEqual(places.extras("diamond", "It came down to about 105 carats."), {"cut": "new"}); self.assertEqual(places.extras("diamond", "It was tied to his arm."), {}); self.assertEqual(places.extras("bone_lake", "Balls of ice fall."), {"hail": True})
+
     def test_every_place_exists_and_has_the_cameras_it_promises(self):
         import re
-        code = Path("documentary_v2/scenes_story.py").read_text() + Path("documentary_v2/scenes.py").read_text() + Path("documentary_v2/drama.py").read_text()
+        code = Path("documentary_v2/scenes_story.py").read_text() + Path("documentary_v2/scenes.py").read_text() + Path("documentary_v2/drama.py").read_text() + Path("documentary_v2/homeland.py").read_text()
         for name in places.PLACES:
             scene = places.split(name)[0]; self.assertIn(scene, packs.SCENE_NAMES)
             if scene == "desert_drive": continue          # its four cameras ride along, see cinema.py

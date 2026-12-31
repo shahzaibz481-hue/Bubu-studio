@@ -16,7 +16,7 @@ PLACES: dict[str, dict[str, float]] = {
     "ancient_city": {"stones": 200}, "excavation": {"stones": 240}, "desert_pyramid": {"stones": 200}, "old_well": {"stones": 180}, "river_city": {"stones": 160}, "drain": {"stones": 120}, "ice_camp": {"stones": 60}, "lighthouse": {"grass": 500, "stones": 120}, "tulip_field": {"grass": 300}, "canal_town": {}, "modern_city": {},
 }
 # Weather comes only from the words that are spoken while the shot is seen, and only where there is a sky, never as rain on polar ice or in space.
-OPEN = {"night_village", "ship_deck", "castle", "canal_town", "lighthouse", "clay_army", "jungle_temple", "great_bath", "train", "ancient_city", "excavation", "desert_pyramid", "old_well", "river_city", "drain", "lifeboat", "ocean_ship", "tulip_field", "airplane", "modern_city", "mountains", "terrain"}
+OPEN = {"lahore_fort", "bone_lake", "night_village", "ship_deck", "castle", "canal_town", "lighthouse", "clay_army", "jungle_temple", "great_bath", "train", "ancient_city", "excavation", "desert_pyramid", "old_well", "river_city", "drain", "lifeboat", "ocean_ship", "tulip_field", "airplane", "modern_city", "mountains", "terrain"}
 AIRY = OPEN | {"cave", "cave_jungle", "factory", "ice_ship", "ice_camp"}
 NOT = r"(?:\bno|\bnot|\bwithout|\bnever|n't|\bpassed|\bafter)\b[^.,;]{0,18}"
 RAIN = re.compile(r"\brain(?!bow)(?:s|y|ed|ing|fall|storms?)?\b|monsoons?|thunder\w*|downpour|hurricanes?|cyclones?|typhoons?|(?<!dust )(?<!sand )(?<!snow )(?<!red )(?<!solar )\bstorm(?:s|y)?\b(?! (?:had )?(?:passed|was over|ended))", re.I)
@@ -25,7 +25,7 @@ WET = re.compile(r"\bfloods?(?:ed|ing)?\b|\bwet\b|\bdamp\b|\bpuddles?\b|\bmud(?:
 
 
 DUST = re.compile(r"\bdust(?:y|s)?\b|\bsand(?:y|s|storms?)?\b|\bdeserts?\b|\bdug\b|\bdigging\b|\bwinds?\b|\bwindy\b|\bgallop\w*|\bmarch(?:ed|ing)\b", re.I)
-DUSTY = {"clay_army", "ancient_city", "excavation", "desert_pyramid", "old_well", "river_city", "train"}      # dry ground that the wind can lift
+DUSTY = {"lahore_fort", "clay_army", "ancient_city", "excavation", "desert_pyramid", "old_well", "river_city", "train"}      # dry ground that the wind can lift
 HOURS = {"dusk": re.compile(r"\bdusk\b|\btwilight\b", re.I), "gold": re.compile(r"\bevening\b|\bsunset\b|\bsun (?:went|goes|was going|is going|sank) down\b", re.I), "dawn": re.compile(r"\bdawn\b|\bsunrise\b|\bdaybreak\b|\bmorning\b", re.I), "day": re.compile(r"\bnoon\b|\bmidday\b|\bafternoon\b|\bbroad daylight\b", re.I)}
 
 
@@ -58,7 +58,7 @@ def weather(scene: str, words: str) -> dict[str, float]:
 
 SEA = {"lifeboat", "ocean_ship", "airplane", "terrain", "mountains"}      # nothing here to stand water on
 SPACE = {"black_hole", "infall", "star_orbits", "spacetime", "merger", "planet", "globe"}      # light and gas, drawn exactly as they are
-WIDE = {"mountains", "terrain", "airplane", "ocean_ship", "modern_city", "ancient_city", "desert_pyramid", "river_city"}      # seen over hundreds of metres: the same fog has to be thinner
+WIDE = {"lahore_fort", "mountains", "terrain", "airplane", "ocean_ship", "modern_city", "ancient_city", "desert_pyramid", "river_city"}      # seen over hundreds of metres: the same fog has to be thinner
 TREES = re.compile(r"\bforests?\b|\bwoods?\b(?!en)|\btrees?\b|\bpines?\b|jungle", re.I)
 CLOUDS = re.compile(r"\bclouds?\b(?! of)|\bcloudy\b", re.I)
 DARK = re.compile(r"\bdark(?:ness)?\b|\bat night\b|\bthat night\b|\bmidnight\b|\bno moon\b|o'clock at night|\bin the night\b", re.I)

@@ -864,6 +864,8 @@ SCENES["desert_drive"] = cinema.desert_drive
 from documentary_v2 import drama  # noqa: E402  acted moments
 
 SCENES.update(drama.SCENES)
+from documentary_v2 import homeland  # noqa: E402  places for stories from home
+SCENES.update(homeland.SCENES)
 
 
 def build(shot: dict[str, Any], frames: int, fps: int, width: int, height: int, cache: Path | None = None) -> Stage:

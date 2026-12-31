@@ -46,6 +46,7 @@ def pages_of(pack: dict[str, Any]) -> list[str]:
 
 
 def mood_of(text: str) -> str:
+    if re.search(r"\bsalt mine", text, re.I): return "dust"          # "Himalayan" salt brings no snow into a mine
     n = {name: len(re.findall(rx, text, re.I)) for name, rx in MOODS}; best = max(n, key=n.get); return best if n[best] >= 3 else "dust"
 
 

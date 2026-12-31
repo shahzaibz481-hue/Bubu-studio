@@ -1,0 +1,740 @@
+{
+ "id": "koh-i-noor-boy-king",
+ "priority": 1,
+ "subject": "Koh-i-Noor",
+ "category_slug": "history-civilizations",
+ "title_en": "Koh-i-Noor: The Diamond Taken From a Child",
+ "title_hi": "10 साल के बच्चे से छीना गया कोहिनूर!",
+ "summary_en": "Kings ruined one another for the Koh-i-Noor. In 1849 it was taken from Duleep Singh, the ten-year-old king of Lahore, and years later he stood speechless before it once more.",
+ "keywords": [
+  "Koh-i-Noor",
+  "Kohinoor diamond",
+  "Duleep Singh",
+  "Ranjit Singh",
+  "Kohinoor history",
+  "Lahore"
+ ],
+ "sources": [
+  {
+   "id": "wiki",
+   "title": "Wikipedia: Koh-i-Noor",
+   "url": "https://en.wikipedia.org/wiki/Koh-i-Noor"
+  },
+  {
+   "id": "duleep",
+   "title": "Wikipedia: Duleep Singh",
+   "url": "https://en.wikipedia.org/wiki/Duleep_Singh"
+  },
+  {
+   "id": "smith",
+   "title": "Smithsonian Magazine: The True Story of the Koh-i-Noor Diamond",
+   "url": "https://www.smithsonianmag.com/history/true-story-koh-i-noor-diamondand-why-british-wont-give-it-back-180964660/"
+  }
+ ],
+ "facts": [
+  {
+   "claim": "Duleep Singh was ten when Punjab was annexed on 29 March 1849 and the treaty gave the diamond to Queen Victoria",
+   "sources": [
+    "wiki",
+    "duleep",
+    "smith"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "Nader Shah took the diamond with the Peacock Throne from Delhi",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "The story of the exchanged turbans is probably a legend",
+   "sources": [
+    "wiki"
+   ],
+   "status": "disputed"
+  },
+  {
+   "claim": "Ranjit Singh got the diamond from Shah Shuja in 1813",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "Forty camels carried identical boxes and only the treasurer knew which held the diamond",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "Duleep Singh became king at five and wore the diamond on his arm",
+   "sources": [
+    "wiki",
+    "duleep"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "Recutting in 1852 took 38 days and brought it from 191 to 105.6 carats",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "Shown the new stone, Duleep Singh could not speak for several minutes",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "India, Iran, Pakistan and Afghanistan have all claimed it",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "Duleep Singh met his mother again in 1861 and died in Paris in 1893",
+   "sources": [
+    "duleep"
+   ],
+   "status": "established"
+  }
+ ],
+ "origin": "curated",
+ "chapters": [
+  {
+   "key": "boy",
+   "title_en": "A Ten-Year-Old Signs",
+   "sources": [
+    "wiki",
+    "duleep",
+    "smith"
+   ],
+   "lines": [
+    {
+     "ur": "دس سال کے ایک بچے سے دنیا کا سب سے famous ہیرا لے لیا گیا!",
+     "en": "The most famous diamond in the world was taken from a boy of ten!",
+     "hi": "दस साल के एक बच्चे से दुनिया का सबसे फ़ेमस हीरा ले लिया गया!"
+    },
+    {
+     "ur": "وہ لاہور کا بادشاہ تھا۔ نام تھا دلیپ سنگھ۔",
+     "en": "He was the king of Lahore. His name was Duleep Singh.",
+     "hi": "वो लाहौर का बादशाह था। नाम था दलीप सिंह।"
+    },
+    {
+     "ur": "ہیرا تھا کوہ نور، جس کے لیے بادشاہ ایک دوسرے کو برباد کر چکے تھے۔",
+     "en": "The diamond was the Koh-i-Noor, for which kings had ruined one another.",
+     "hi": "हीरा था कोहिनूर, जिसके लिए बादशाह एक दूसरे को बर्बाद कर चुके थे।"
+    },
+    {
+     "ur": "آج وہ London میں ہے۔ اور چار ملک کہتے ہیں، یہ ہمارا ہے۔",
+     "en": "Today it is in London. And four countries say, it is ours.",
+     "hi": "आज वो लंदन में है। और चार मुल्क कहते हैं, ये हमारा है।"
+    },
+    {
+     "ur": "کہتے ہیں جو مرد اسے پہنے، اس پر مصیبت آتی ہے۔",
+     "en": "They say that bad luck comes to any man who wears it.",
+     "hi": "कहते हैं जो मर्द इसे पहने, उस पर मुसीबत आती है।"
+    },
+    {
+     "ur": "لیکن ایک بات کم لوگ جانتے ہیں۔ وہ بچہ یہ ہیرا ایک بار پھر دیکھنے والا تھا۔",
+     "en": "But few people know this. That boy was going to see the diamond once more.",
+     "hi": "लेकिन एक बात कम लोग जानते हैं। वो बच्चा ये हीरा एक बार फिर देखने वाला था।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "diamond",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "lahore_fort",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "diamond",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "throne",
+   "title_en": "The Throne of Birds",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "یہ ہیرا آیا کہاں سے؟ پکی خبر دلی سے ملتی ہے، مغلوں کے محل سے۔",
+     "en": "Where did the diamond come from? The first sure news is from Delhi, from the palace of the Mughals.",
+     "hi": "ये हीरा आया कहाँ से? पक्की ख़बर दिल्ली से मिलती है, मुग़लों के महल से।"
+    },
+    {
+     "ur": "وہ شاہ جہاں کے تخت طاؤس میں لگا ہوا تھا۔",
+     "en": "It was set in Shah Jahan's Peacock Throne.",
+     "hi": "वो शाहजहाँ के तख़्त-ए-ताऊस में लगा हुआ था।"
+    },
+    {
+     "ur": "پھر ایران سے نادر شاہ آیا، اور دلی لوٹ لی۔",
+     "en": "Then Nader Shah came from Iran and looted Delhi.",
+     "hi": "फिर ईरान से नादिर शाह आया, और दिल्ली लूट ली।"
+    },
+    {
+     "ur": "ایک famous کہانی ہے کہ مغل بادشاہ نے ہیرا اپنی پگڑی میں چھپا لیا تھا۔",
+     "en": "A famous story says the Mughal emperor had hidden the diamond in his turban.",
+     "hi": "एक फ़ेमस कहानी है कि मुग़ल बादशाह ने हीरा अपनी पगड़ी में छुपा लिया था।"
+    },
+    {
+     "ur": "نادر شاہ نے کہا، آؤ دوستی میں پگڑی بدل لیں!",
+     "en": "Nader Shah said, come, let us exchange turbans as friends!",
+     "hi": "नादिर शाह ने कहा, आओ दोस्ती में पगड़ी बदल लें!"
+    },
+    {
+     "ur": "historians کہتے ہیں یہ کہانی شاید سچ نہیں۔ لیکن ہیرا سچ میں ایران چلا گیا۔",
+     "en": "Historians say this story is probably not true. But the diamond really did go to Iran.",
+     "hi": "हिस्टोरियंस कहते हैं ये कहानी शायद सच नहीं। लेकिन हीरा सच में ईरान चला गया।"
+    },
+    {
+     "ur": "اور کچھ ہی سال میں نادر شاہ کو قتل کر دیا گیا۔",
+     "en": "And within a few years Nader Shah was murdered.",
+     "hi": "और कुछ ही साल में नादिर शाह को क़त्ल कर दिया गया।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "lahore_fort",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "map3d",
+     "cam": 0,
+     "weight": 1.4,
+     "params": {
+      "center": [
+       31,
+       64
+      ],
+      "span": 36,
+      "highlight": [
+       "Pakistan",
+       "India",
+       "Iran",
+       "Afghanistan"
+      ],
+      "markers": [
+       {
+        "label": "Lahore",
+        "lat": 31.55,
+        "lon": 74.34,
+        "main": true
+       },
+       {
+        "label": "Delhi",
+        "lat": 28.61,
+        "lon": 77.21
+       }
+      ]
+     }
+    },
+    {
+     "scene": "coins",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "camels",
+   "title_en": "Forty Camels, One Diamond",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "اب ہیرا افغان بادشاہوں کے پاس تھا۔ آخر میں شاہ شجاع اسے لے کر لاہور بھاگا۔",
+     "en": "Now Afghan kings had the diamond. In the end Shah Shuja fled with it to Lahore.",
+     "hi": "अब हीरा अफ़ग़ान बादशाहों के पास था। आख़िर में शाह शुजा उसे लेकर लाहौर भागा।"
+    },
+    {
+     "ur": "وہاں رنجیت سنگھ کی government تھی۔ اٹھارہ سو تیرہ میں ہیرا اس کے ہاتھ آ گیا۔",
+     "en": "There Ranjit Singh ruled. In 1813 the diamond came into his hands.",
+     "hi": "वहाँ रणजीत सिंह की गवर्नमेंट थी। अठारह सौ तेरह में हीरा उसके हाथ आ गया।"
+    },
+    {
+     "ur": "اس نے جوہریوں سے پوچھا، اس کی قیمت کیا ہے؟ جواب آیا، حساب سے باہر!",
+     "en": "He asked the jewellers what it was worth. The answer came: beyond all counting!",
+     "hi": "उसने जौहरियों से पूछा, इसकी क़ीमत क्या है? जवाब आया, हिसाब से बाहर!"
+    },
+    {
+     "ur": "اب اسے ایک ہی ڈر تھا۔ کوئی اسے چرا نہ لے۔",
+     "en": "Now he had just one fear. That somebody would steal it.",
+     "hi": "अब उसे एक ही डर था। कोई इसे चुरा न ले।"
+    },
+    {
+     "ur": "سفر میں چالیس اونٹ چلتے تھے، سب پر ایک جیسے box۔ ہیرا صرف ایک پر ہوتا تھا۔",
+     "en": "On a journey forty camels walked, all with the same box. The diamond was on only one.",
+     "hi": "सफ़र में चालीस ऊँट चलते थे, सब पर एक जैसे बॉक्स। हीरा सिर्फ़ एक पर होता था।"
+    },
+    {
+     "ur": "کس پر؟ یہ پوری government میں صرف ایک آدمی جانتا تھا، اس کا خزانچی۔",
+     "en": "On which one? In the whole kingdom only one man knew, his treasurer.",
+     "hi": "किस पर? ये पूरी गवर्नमेंट में सिर्फ़ एक आदमी जानता था, उसका ख़ज़ानची।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "lahore_fort",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "diamond",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "lahore_fort",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "crown",
+   "title_en": "Five Years Old, and King",
+   "sources": [
+    "wiki",
+    "duleep"
+   ],
+   "lines": [
+    {
+     "ur": "رنجیت سنگھ کے مرتے ہی لاہور میں قتل شروع ہو گئے! یہ اٹھارہ سو انتالیس تھا۔",
+     "en": "As soon as Ranjit Singh died, the killings began in Lahore! This was 1839.",
+     "hi": "रणजीत सिंह के मरते ही लाहौर में क़त्ल शुरू हो गए! ये अठारह सौ उनतालीस था।"
+    },
+    {
+     "ur": "چار سال میں ایک کے بعد ایک، تین بادشاہ چلے گئے۔",
+     "en": "In four years three kings were gone, one after another.",
+     "hi": "चार साल में एक के बाद एक, तीन बादशाह चले गए।"
+    },
+    {
+     "ur": "پھر تخت پر ایک بچہ بٹھایا گیا۔ دلیپ سنگھ، صرف پانچ سال کا!",
+     "en": "Then a child was put on the throne. Duleep Singh, only five years old!",
+     "hi": "फिर तख़्त पर एक बच्चा बिठाया गया। दलीप सिंह, सिर्फ़ पाँच साल का!"
+    },
+    {
+     "ur": "کوہ نور اس کے چھوٹے سے بازو پر باندھ دیا گیا۔",
+     "en": "The Koh-i-Noor was tied to his small arm.",
+     "hi": "कोहिनूर उसके छोटे से बाज़ू पर बाँध दिया गया।"
+    },
+    {
+     "ur": "government اس کی ماں رانی جنداں چلاتی تھی۔",
+     "en": "His mother, Rani Jindan, ran the government.",
+     "hi": "गवर्नमेंट उसकी माँ रानी जिंदाँ चलाती थी।"
+    },
+    {
+     "ur": "لیکن East India Company کی فوج اب پنجاب کے دروازے پر تھی۔",
+     "en": "But the army of the East India Company was now at the door of Punjab.",
+     "hi": "लेकिन ईस्ट इंडिया कंपनी की फ़ौज अब पंजाब के दरवाज़े पर थी।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "lahore_fort",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "timeline",
+     "cam": 0,
+     "weight": 1.4,
+     "params": {
+      "events": [
+       {
+        "when": "1739",
+        "label": "Taken from Delhi"
+       },
+       {
+        "when": "1813",
+        "label": "Ranjit Singh"
+       },
+       {
+        "when": "1849",
+        "label": "Queen Victoria"
+       },
+       {
+        "when": "1852",
+        "label": "Cut down"
+       }
+      ]
+     }
+    },
+    {
+     "scene": "diamond",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "treaty",
+   "title_en": "Everything on One Paper",
+   "sources": [
+    "wiki",
+    "duleep",
+    "smith"
+   ],
+   "lines": [
+    {
+     "ur": "سکھ دو جنگیں ہار گئے۔ اور پہلی ہی جنگ کے بعد ماں کو بچے سے الگ کر دیا گیا۔",
+     "en": "The Sikhs lost two wars. And after the first one the mother was taken away from her child.",
+     "hi": "सिख दो जंगें हार गए। और पहली ही जंग के बाद माँ को बच्चे से अलग कर दिया गया।"
+    },
+    {
+     "ur": "March اٹھارہ سو انچاس۔ دلیپ دس سال کا تھا، اور اس کے سامنے ایک paper رکھا گیا۔",
+     "en": "March 1849. Duleep was ten years old, and a paper was put before him.",
+     "hi": "मार्च अठारह सौ उनचास। दलीप दस साल का था, और उसके सामने एक पेपर रखा गया।"
+    },
+    {
+     "ur": "اس پر لکھا تھا، پنجاب company کا۔ اور کوہ نور، Queen Victoria کا۔",
+     "en": "It said: Punjab goes to the Company. And the Koh-i-Noor goes to Queen Victoria.",
+     "hi": "उस पर लिखा था, पंजाब कंपनी का। और कोहिनूर, क्वीन विक्टोरिया का।"
+    },
+    {
+     "ur": "ایک دستخط، اور government ختم!",
+     "en": "One signature, and the kingdom was over!",
+     "hi": "एक दस्तख़त, और गवर्नमेंट ख़त्म!"
+    },
+    {
+     "ur": "ہیرا لوہے کے box میں بند ہو کر جہاز پر چڑھا۔ راستے میں ہیضہ پھیلا، پھر طوفان آیا۔",
+     "en": "The diamond went aboard a ship, locked in an iron box. On the way came cholera, and then a storm.",
+     "hi": "हीरा लोहे के बॉक्स में बंद होकर जहाज़ पर चढ़ा। रास्ते में हैज़ा फैला, फिर तूफ़ान आया।"
+    },
+    {
+     "ur": "جہاز پھر بھی پہنچ گیا۔ لیکن London میں کسی کو یہ ہیرا پسند نہیں آیا!",
+     "en": "The ship still got there. But in London nobody liked the diamond!",
+     "hi": "जहाज़ फिर भी पहुँच गया। लेकिन लंदन में किसी को ये हीरा पसंद नहीं आया!"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "archive",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "diamond",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "ocean_ship",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "cut",
+   "title_en": "They Cut It Almost in Half",
+   "sources": [
+    "wiki",
+    "smith"
+   ],
+   "lines": [
+    {
+     "ur": "دنیا کا سب سے famous ہیرا، اور لوگ اسے دیکھ کر مایوس ہو گئے! یہ اٹھارہ سو اکاون تھا۔",
+     "en": "The most famous diamond in the world, and people were disappointed to see it! This was 1851.",
+     "hi": "दुनिया का सब से फ़ेमस हीरा, और लोग उसे देखकर मायूस हो गए! ये अठारह सौ इक्यावन था।"
+    },
+    {
+     "ur": "ہیرا چمکتا ہی نہیں تھا۔ ایک magazine نے اسے اندھیرے کا پہاڑ کہا۔",
+     "en": "The diamond did not sparkle. One magazine called it the Mountain of Darkness.",
+     "hi": "हीरा चमकता ही नहीं था। एक मैगज़ीन ने इसे अँधेरे का पहाड़ कहा।"
+    },
+    {
+     "ur": "تو ملکہ کے شوہر نے فیصلہ کیا۔ اسے کاٹ دو!",
+     "en": "So the queen's husband decided. Cut it!",
+     "hi": "तो मलिका के शौहर ने फ़ैसला किया। इसे काट दो!"
+    },
+    {
+     "ur": "اڑتیس دن تک steam کی machine چلتی رہی۔",
+     "en": "For thirty-eight days a steam-powered mill kept running.",
+     "hi": "अड़तीस दिन तक स्टीम की मशीन चलती रही।"
+    },
+    {
+     "ur": "ایک سو اکانوے carat کا ہیرا کٹ کر صرف ایک سو پانچ کا رہ گیا۔",
+     "en": "A diamond of 191 carats was cut down to about 105.",
+     "hi": "एक सौ इक्यानवे कैरेट का हीरा कटकर सिर्फ़ एक सौ पाँच का रह गया।"
+    },
+    {
+     "ur": "اب وہ چمکتا تھا۔ لیکن وہ ہیرا جو لاہور سے آیا تھا، اب کہیں نہیں تھا۔",
+     "en": "Now it sparkled. But the diamond that had come from Lahore no longer existed.",
+     "hi": "अब वो चमकता था। लेकिन वो हीरा जो लाहौर से आया था, अब कहीं नहीं था।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "diamond",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "factory",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "bars",
+     "cam": 0,
+     "weight": 1.4,
+     "params": {
+      "title": "Weight of the Koh-i-Noor",
+      "values": [
+       191,
+       105.6
+      ],
+      "labels": [
+       "Before 1852",
+       "After the cut"
+      ],
+      "unit": "carat"
+     }
+    }
+   ]
+  },
+  {
+   "key": "again",
+   "title_en": "In His Hand Once More",
+   "sources": [
+    "wiki",
+    "duleep"
+   ],
+   "lines": [
+    {
+     "ur": "دلیپ سنگھ اب London میں تھا۔ پندرہ سال کا، گھر سے دور، ملکہ کا مہمان۔",
+     "en": "Duleep Singh was now in London. Fifteen, far from home, a guest of the queen.",
+     "hi": "दलीप सिंह अब लंदन में था। पंद्रह साल का, घर से दूर, मलिका का मेहमान।"
+    },
+    {
+     "ur": "ایک دن ملکہ نے کوہ نور اس کے سامنے رکھ دیا۔",
+     "en": "One day the queen showed him the Koh-i-Noor.",
+     "hi": "एक दिन मलिका ने कोहिनूर उसके सामने रख दिया।"
+    },
+    {
+     "ur": "وہی ہیرا جو کبھی اس کے بازو پر بندھا تھا۔ اب چھوٹا، اور بدلا ہوا۔",
+     "en": "The same diamond that was once tied to his arm. Smaller now, and changed.",
+     "hi": "वही हीरा जो कभी उसके बाज़ू पर बँधा था। अब छोटा, और बदला हुआ।"
+    },
+    {
+     "ur": "کئی minute تک اس کے منہ سے ایک لفظ نہیں نکلا۔",
+     "en": "For several minutes he could not say a word.",
+     "hi": "कई मिनट तक उसके मुँह से एक लफ़्ज़ नहीं निकला।"
+    },
+    {
+     "ur": "ماں اسے تیرہ سال بعد ملی۔ اور وہ خود Paris میں مرا، اپنے ملک سے بہت دور۔",
+     "en": "He met his mother again after thirteen years. And he himself died in Paris, far from his own land.",
+     "hi": "माँ उसे तेरह साल बाद मिली। और वो ख़ुद पेरिस में मरा, अपने मुल्क से बहुत दूर।"
+    },
+    {
+     "ur": "کوہ نور آج بھی Tower of London میں ہے۔ پاکستان، India، Iran اور Afghanistan، چاروں اسے مانگتے ہیں۔",
+     "en": "The Koh-i-Noor is still in the Tower of London. Pakistan, India, Iran and Afghanistan all ask for it.",
+     "hi": "कोहिनूर आज भी टावर ऑफ़ लंदन में है। पाकिस्तान, इंडिया, ईरान और अफ़ग़ानिस्तान, चारों इसे माँगते हैं।"
+    },
+    {
+     "ur": "آپ کے خیال میں یہ کس کو واپس ملنا چاہیے؟",
+     "en": "Who do you think should get it back?",
+     "hi": "आपके ख़याल में ये किसको वापस मिलना चाहिए?"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "diamond",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "archive",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "lahore_fort",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  }
+ ],
+ "shorts": [
+  {
+   "slug": "forty-camels",
+   "title_en": "40 Camels Hid One Diamond",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "چالیس اونٹ، اور صرف ایک پر دنیا کا سب سے famous ہیرا!",
+     "en": "Forty camels, and on only one the most famous diamond in the world!",
+     "hi": "चालीस ऊँट, और सिर्फ़ एक पर दुनिया का सबसे फ़ेमस हीरा!"
+    },
+    {
+     "ur": "یہ لاہور کے بادشاہ رنجیت سنگھ کی چال تھی۔",
+     "en": "This was the trick of Ranjit Singh, the king of Lahore.",
+     "hi": "ये लाहौर के बादशाह रणजीत सिंह की चाल थी।"
+    },
+    {
+     "ur": "ہیرا تھا کوہ نور، اور اسے ڈر تھا کہ کوئی اسے چرا لے گا۔",
+     "en": "The diamond was the Koh-i-Noor, and he feared that somebody would steal it.",
+     "hi": "हीरा था कोहिनूर, और उसे डर था कि कोई इसे चुरा लेगा।"
+    },
+    {
+     "ur": "ہر اونٹ پر ایک جیسا box تھا۔ کس میں ہیرا ہے، یہ صرف ایک آدمی جانتا تھا۔",
+     "en": "Every camel had the same box. Which one held the diamond, only one man knew.",
+     "hi": "हर ऊँट पर एक जैसा बॉक्स था। किसमें हीरा है, ये सिर्फ़ एक आदमी जानता था।"
+    },
+    {
+     "ur": "چور کبھی کامیاب نہیں ہوئے۔ لیکن آخر میں ایک paper پر ہیرا چلا گیا۔",
+     "en": "No thief ever got it. In the end the diamond was lost on one sheet of paper.",
+     "hi": "चोर कभी कामयाब नहीं हुए। लेकिन आख़िर में एक पेपर पर हीरा चला गया।"
+    },
+    {
+     "ur": "اس کے دس سال کے بیٹے سے وہ Queen Victoria کے لیے لے لیا گیا!",
+     "en": "It was taken from his ten-year-old son for Queen Victoria!",
+     "hi": "उसके दस साल के बेटे से वो क्वीन विक्टोरिया के लिए ले लिया गया!"
+    },
+    {
+     "ur": "کیا یہ لاہور کو واپس ملنا چاہیے؟",
+     "en": "Should it come back to Lahore?",
+     "hi": "क्या ये लाहौर को वापस मिलना चाहिए?"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "lahore_fort",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "diamond",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "lahore_fort",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "archive",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "slug": "diamond-cut",
+   "title_en": "They Cut the Koh-i-Noor Nearly in Half",
+   "sources": [
+    "wiki",
+    "smith"
+   ],
+   "lines": [
+    {
+     "ur": "دنیا کا سب سے famous ہیرا، اور لوگ اسے دیکھ کر مایوس ہو گئے!",
+     "en": "The most famous diamond in the world, and people were disappointed to see it!",
+     "hi": "दुनिया का सबसे फ़ेमस हीरा, और लोग इसे देखकर मायूस हो गए!"
+    },
+    {
+     "ur": "کوہ نور لاہور سے London لایا گیا تھا۔ لیکن وہ چمکتا ہی نہیں تھا۔",
+     "en": "The Koh-i-Noor had been brought from Lahore to London. But it did not sparkle.",
+     "hi": "कोहिनूर लाहौर से लंदन लाया गया था। लेकिन वो चमकता ही नहीं था।"
+    },
+    {
+     "ur": "ایک magazine نے مذاق اڑایا۔ نور کا نہیں، اندھیرے کا پہاڑ!",
+     "en": "One magazine made fun of it. Not a mountain of light, a mountain of darkness!",
+     "hi": "एक मैगज़ीन ने मज़ाक़ उड़ाया। नूर का नहीं, अँधेरे का पहाड़!"
+    },
+    {
+     "ur": "تو ملکہ کے شوہر نے اسے کٹوا دیا۔ اڑتیس دن تک machine چلی۔",
+     "en": "So the queen's husband had it cut. The machine ran for thirty-eight days.",
+     "hi": "तो मलिका के शौहर ने इसे कटवा दिया। अड़तीस दिन तक मशीन चली।"
+    },
+    {
+     "ur": "ایک سو اکانوے carat سے وہ ایک سو پانچ کا رہ گیا!",
+     "en": "From 191 carats it came down to about 105!",
+     "hi": "एक सौ इक्यानवे कैरेट से वो एक सौ पाँच का रह गया!"
+    },
+    {
+     "ur": "پھر ملکہ نے اسے اس لڑکے کو دکھایا جس سے وہ لیا گیا تھا۔ وہ کئی minute تک بول نہیں سکا۔",
+     "en": "Then the queen showed it to the boy it had been taken from. For several minutes he could not speak.",
+     "hi": "फिर मलिका ने इसे उस लड़के को दिखाया जिससे वो लिया गया था। वो कई मिनट तक बोल नहीं सका।"
+    },
+    {
+     "ur": "آپ ہوتے تو کیا کہتے؟",
+     "en": "What would you have said?",
+     "hi": "आप होते तो क्या कहते?"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "diamond",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "factory",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "diamond",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "lahore_fort",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  }
+ ]
+}
