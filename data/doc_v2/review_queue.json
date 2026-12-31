@@ -29780,12 +29780,24 @@
     "total_parts": null,
     "tall_video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261230-real-stories-b97c291d/facebook.mp4",
     "is_test_only": false,
-    "status": "ready_for_review",
-    "locked": false,
+    "status": "approved",
+    "locked": true,
     "publishing_enabled": false,
     "publishing_triggered": false,
     "submitted_at": "2026-12-30T20:28:37.485004+00:00",
-    "decision_history": []
+    "decision_history": [
+      {
+        "production_id": "doc2-20261230-real-stories-b97c291d",
+        "action": "approve",
+        "reviewer": "shahzaibz481-hue",
+        "notes": "",
+        "timestamp": "2026-12-31T04:31:15.380187+00:00",
+        "publishing_enabled": false,
+        "publishing_triggered": false
+      }
+    ],
+    "approved_at": "2026-12-31T04:31:15.380176+00:00",
+    "approved_by": "shahzaibz481-hue"
   },
   {
     "production_id": "doc2-20261230-real-stories-b97c291d-part-01",
@@ -30297,12 +30309,24 @@
     "part_number": null,
     "total_parts": null,
     "is_test_only": false,
-    "status": "ready_for_review",
-    "locked": false,
+    "status": "approved",
+    "locked": true,
     "publishing_enabled": false,
     "publishing_triggered": false,
     "submitted_at": "2026-12-30T20:28:37.517720+00:00",
-    "decision_history": []
+    "decision_history": [
+      {
+        "production_id": "doc2-20261230-real-stories-b97c291d-part-01",
+        "action": "approve",
+        "reviewer": "shahzaibz481-hue",
+        "notes": "",
+        "timestamp": "2026-12-31T04:31:15.443978+00:00",
+        "publishing_enabled": false,
+        "publishing_triggered": false
+      }
+    ],
+    "approved_at": "2026-12-31T04:31:15.443969+00:00",
+    "approved_by": "shahzaibz481-hue"
   },
   {
     "production_id": "doc2-20261230-real-stories-b97c291d-part-02",
@@ -30814,12 +30838,24 @@
     "part_number": null,
     "total_parts": null,
     "is_test_only": false,
-    "status": "ready_for_review",
-    "locked": false,
+    "status": "approved",
+    "locked": true,
     "publishing_enabled": false,
     "publishing_triggered": false,
     "submitted_at": "2026-12-30T20:28:37.551354+00:00",
-    "decision_history": []
+    "decision_history": [
+      {
+        "production_id": "doc2-20261230-real-stories-b97c291d-part-02",
+        "action": "approve",
+        "reviewer": "shahzaibz481-hue",
+        "notes": "",
+        "timestamp": "2026-12-31T04:31:15.463331+00:00",
+        "publishing_enabled": false,
+        "publishing_triggered": false
+      }
+    ],
+    "approved_at": "2026-12-31T04:31:15.463303+00:00",
+    "approved_by": "shahzaibz481-hue"
   },
   {
     "production_id": "doc2-20261230-real-stories-b97c291d-part-03",
@@ -31331,12 +31367,24 @@
     "part_number": null,
     "total_parts": null,
     "is_test_only": false,
-    "status": "ready_for_review",
-    "locked": false,
+    "status": "approved",
+    "locked": true,
     "publishing_enabled": false,
     "publishing_triggered": false,
     "submitted_at": "2026-12-30T20:28:37.585768+00:00",
-    "decision_history": []
+    "decision_history": [
+      {
+        "production_id": "doc2-20261230-real-stories-b97c291d-part-03",
+        "action": "approve",
+        "reviewer": "shahzaibz481-hue",
+        "notes": "",
+        "timestamp": "2026-12-31T04:31:15.482915+00:00",
+        "publishing_enabled": false,
+        "publishing_triggered": false
+      }
+    ],
+    "approved_at": "2026-12-31T04:31:15.482906+00:00",
+    "approved_by": "shahzaibz481-hue"
   },
   {
     "production_id": "doc2-20261230-real-stories-b97c291d-part-04",
@@ -31848,12 +31896,24 @@
     "part_number": null,
     "total_parts": null,
     "is_test_only": false,
-    "status": "ready_for_review",
-    "locked": false,
+    "status": "approved",
+    "locked": true,
     "publishing_enabled": false,
     "publishing_triggered": false,
     "submitted_at": "2026-12-30T20:28:37.619873+00:00",
-    "decision_history": []
+    "decision_history": [
+      {
+        "production_id": "doc2-20261230-real-stories-b97c291d-part-04",
+        "action": "approve",
+        "reviewer": "shahzaibz481-hue",
+        "notes": "",
+        "timestamp": "2026-12-31T04:31:15.502570+00:00",
+        "publishing_enabled": false,
+        "publishing_triggered": false
+      }
+    ],
+    "approved_at": "2026-12-31T04:31:15.502561+00:00",
+    "approved_by": "shahzaibz481-hue"
   },
   {
     "production_id": "doc2-20261230-real-stories-b97c291d-part-05",
@@ -32365,12 +32425,24 @@
     "part_number": null,
     "total_parts": null,
     "is_test_only": false,
-    "status": "ready_for_review",
-    "locked": false,
+    "status": "approved",
+    "locked": true,
     "publishing_enabled": false,
     "publishing_triggered": false,
     "submitted_at": "2026-12-30T20:28:37.655051+00:00",
-    "decision_history": []
+    "decision_history": [
+      {
+        "production_id": "doc2-20261230-real-stories-b97c291d-part-05",
+        "action": "approve",
+        "reviewer": "shahzaibz481-hue",
+        "notes": "",
+        "timestamp": "2026-12-31T04:31:15.521932+00:00",
+        "publishing_enabled": false,
+        "publishing_triggered": false
+      }
+    ],
+    "approved_at": "2026-12-31T04:31:15.521922+00:00",
+    "approved_by": "shahzaibz481-hue"
   },
   {
     "production_id": "doc2-20261230-real-stories-b97c291d-part-06",
@@ -32882,12 +32954,24 @@
     "part_number": null,
     "total_parts": null,
     "is_test_only": false,
-    "status": "ready_for_review",
-    "locked": false,
+    "status": "approved",
+    "locked": true,
     "publishing_enabled": false,
     "publishing_triggered": false,
     "submitted_at": "2026-12-30T20:28:37.690313+00:00",
-    "decision_history": []
+    "decision_history": [
+      {
+        "production_id": "doc2-20261230-real-stories-b97c291d-part-06",
+        "action": "approve",
+        "reviewer": "shahzaibz481-hue",
+        "notes": "",
+        "timestamp": "2026-12-31T04:31:15.543250+00:00",
+        "publishing_enabled": false,
+        "publishing_triggered": false
+      }
+    ],
+    "approved_at": "2026-12-31T04:31:15.543240+00:00",
+    "approved_by": "shahzaibz481-hue"
   },
   {
     "production_id": "doc2-20261230-real-stories-b97c291d-short-01",
@@ -33410,12 +33494,24 @@
     "part_number": null,
     "total_parts": null,
     "is_test_only": false,
-    "status": "ready_for_review",
-    "locked": false,
+    "status": "approved",
+    "locked": true,
     "publishing_enabled": false,
     "publishing_triggered": false,
     "submitted_at": "2026-12-30T20:35:18.110731+00:00",
-    "decision_history": []
+    "decision_history": [
+      {
+        "production_id": "doc2-20261230-real-stories-b97c291d-short-01",
+        "action": "approve",
+        "reviewer": "shahzaibz481-hue",
+        "notes": "",
+        "timestamp": "2026-12-31T04:31:15.403836+00:00",
+        "publishing_enabled": false,
+        "publishing_triggered": false
+      }
+    ],
+    "approved_at": "2026-12-31T04:31:15.403826+00:00",
+    "approved_by": "shahzaibz481-hue"
   },
   {
     "production_id": "doc2-20261230-real-stories-b97c291d-short-02",
@@ -33938,11 +34034,23 @@
     "part_number": null,
     "total_parts": null,
     "is_test_only": false,
-    "status": "ready_for_review",
-    "locked": false,
+    "status": "approved",
+    "locked": true,
     "publishing_enabled": false,
     "publishing_triggered": false,
     "submitted_at": "2026-12-30T20:35:18.148417+00:00",
-    "decision_history": []
+    "decision_history": [
+      {
+        "production_id": "doc2-20261230-real-stories-b97c291d-short-02",
+        "action": "approve",
+        "reviewer": "shahzaibz481-hue",
+        "notes": "",
+        "timestamp": "2026-12-31T04:31:15.423637+00:00",
+        "publishing_enabled": false,
+        "publishing_triggered": false
+      }
+    ],
+    "approved_at": "2026-12-31T04:31:15.423628+00:00",
+    "approved_by": "shahzaibz481-hue"
   }
 ]
