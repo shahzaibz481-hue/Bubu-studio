@@ -6214,7 +6214,7 @@
     "platform": "facebook",
     "mode": "main",
     "route": "api",
-    "status": "scheduled",
+    "status": "published",
     "publish_at": "2026-12-31T12:07:00+05:00",
     "slot_reason": "test",
     "tries": 1,
@@ -6229,7 +6229,7 @@
     "approved_at": "2026-12-31T04:31:15.380176+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-31T04:31:46.289005+00:00",
-    "updated_at": "2026-12-31T04:32:52.657039+00:00",
+    "updated_at": "2026-12-31T08:21:59.758874+00:00",
     "history": [
       {
         "at": "2026-12-31T04:31:47.769411+00:00",
@@ -6239,6 +6239,11 @@
         "at": "2026-12-31T04:32:52.657053+00:00",
         "status": "scheduled",
         "url": "https://facebook.com/3116348952068724",
+        "error": ""
+      },
+      {
+        "at": "2026-12-31T08:21:59.758891+00:00",
+        "status": "published",
         "error": ""
       }
     ]
