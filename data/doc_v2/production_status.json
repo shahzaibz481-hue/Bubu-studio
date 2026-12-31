@@ -720,7 +720,7 @@
   {
     "production_id": "doc2-20261231-business-bil-170d9266",
     "started_at": "2026-12-31T13:02:15.560397+00:00",
-    "status": "running",
+    "status": "completed",
     "attempts": 1,
     "stages": {
       "research": {
@@ -744,31 +744,31 @@
         "at": "2026-12-31T13:10:33.385845+00:00"
       },
       "render": {
-        "status": "running",
-        "at": "2026-12-31T19:21:34.494913+00:00"
+        "status": "done",
+        "at": "2026-12-31T19:36:03.075993+00:00"
       },
       "assembly": {
         "status": "done",
-        "at": "2026-12-31T19:21:34.496348+00:00"
+        "at": "2026-12-31T19:36:03.077661+00:00"
       },
       "hosting": {
         "status": "done",
-        "at": "2026-12-31T19:21:34.497587+00:00"
+        "at": "2026-12-31T19:36:03.079088+00:00"
       },
       "quality_check": {
         "status": "done",
-        "at": "2026-12-31T19:21:34.498453+00:00"
+        "at": "2026-12-31T19:36:03.080461+00:00"
       },
       "review": {
         "status": "done",
-        "at": "2026-12-31T19:21:34.505964+00:00"
+        "at": "2026-12-31T19:36:03.090756+00:00"
       }
     },
     "log": [],
     "title": "Kodak: The Company That Invented Its Own End",
     "pack_id": "kodak-invented-its-own-end",
     "category_slug": "business-billionaires",
-    "updated_at": "2026-12-31T19:21:34.505954+00:00",
+    "updated_at": "2026-12-31T19:36:03.090729+00:00",
     "slices": 43
   }
 ]
