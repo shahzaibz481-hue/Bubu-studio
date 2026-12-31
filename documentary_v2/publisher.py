@@ -40,7 +40,9 @@ PLATFORMS = {"main": ("youtube", "facebook"), "short": ("youtube", "tiktok", "in
 # TikTok (29 Dec 2026): of 24 posts, the 11 before 4 PM got 2 to 41 views, 5 of the 13 after it more than 100. A hint, not a proof, so mornings are left out.
 SLOTS = {"youtube": ("16:00", "17:00", "18:00", "18:45", "19:30", "20:00", "20:30", "21:30"), "facebook": ("09:00", "12:30", "17:30", "19:30", "21:30"), "tiktok": ("14:35", "15:50", "17:05", "18:20", "19:35", "20:50", "22:05", "23:15"), "instagram": ("14:50", "16:05", "17:20", "18:35", "19:50", "21:05", "22:15", "23:20")}
 MAIN_TIMES = ("16:00", "18:00", "20:00")                           # YouTube's documentaries; its other times are for Shorts
-A_DAY = {("youtube", "main"): 1, ("youtube", "short"): 2, ("facebook", "main"): 1, ("facebook", "short"): 2}          # 7 films and 14 Shorts a week (owner, 28 Dec 2026)
+A_DAY = {("youtube", "main"): 1, ("youtube", "short"): 2, ("facebook", "main"): 1, ("facebook", "short"): 2}          # at most one main film and two Shorts per day
+A_WEEK = {("youtube", "main"): 3}          # owner target: three main documentaries and fourteen Shorts per week
+MIN_SPACING = {"youtube": 3600, "facebook": 3600, "tiktok": 3600, "instagram": 3600}
 APART = 3600          # seconds between two posts on one platform, where the day allows it
 OPEN, CLOSED, MAX_TRIES = {"pending", "paused"}, {"withdrawn", "failed"}, 3   # "paused": the owner switched posting off
 
@@ -76,10 +78,21 @@ def next_slot(platform: str, rows: list[dict[str, Any]], now: datetime, posts: l
     for d in range(60):
         date = day + timedelta(days=d); same = sum(r["publish_at"][:10] == date.date().isoformat() and (r["mode"] == "main") == (kind == "main") and not r.get("swapped_from") for r in live)          # an old film shown again never pushes the film of the day to a later day
         if same >= most: continue
+        week_start = date.date() - timedelta(days=date.weekday())
+        week_end = week_start + timedelta(days=7)
+        weekly_cap = A_WEEK.get((platform, kind))
+        if weekly_cap is not None:
+            weekly = 0
+            for row in live:
+                if row.get("platform") != platform or (row.get("mode") == "main") != (kind == "main") or row.get("swapped_from"): continue
+                try: posted_day = datetime.fromisoformat(row["publish_at"]).astimezone(PKT).date()
+                except (KeyError, TypeError, ValueError): continue
+                weekly += week_start <= posted_day < week_end
+            if weekly >= weekly_cap: continue
         order, why = (times, "every slot") if platform in ("tiktok", "instagram") else windows(times, [p for p in posts or [] if p.get("platform") == platform and (p.get("mode") == "main") == (kind == "main")], date.toordinal() * most)
         free = [t for s in order if (t := moment(platform, date, s)) >= now + timedelta(minutes=40)]
         gap = lambda t: min((abs((t - datetime.fromisoformat(x)).total_seconds()) for x in taken), default=APART)      # two posts close together take each other's first viewers
-        free = [t for t in free if gap(t) >= 1800]
+        free = [t for t in free if gap(t) >= MIN_SPACING.get(platform, APART)]
         if free and why == "every slot": return free[0].isoformat(), why      # the parts of a film stay in their order
         if free: return max(free, key=lambda t: min(gap(t), APART)).isoformat(), why      # the first in order that stands an hour from every other post, else the one furthest away
     raise RuntimeError(f"No free posting time for {platform}")
