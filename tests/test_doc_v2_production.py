@@ -234,13 +234,13 @@ class Writer(unittest.TestCase):
             def json(self, prompt, schema, **kw):
                 if "wrong" in schema["properties"]: return {"wrong": []}
                 n = schema["properties"]["lines"]["minItems"]; asked.append(n); return {"lines": [line("Traders arrived there with copper and with cloth.") if len(asked) == 1 else line("Every single house in it had its own deep well.")] * n}
-        out = W.mend(Fake(), [first, bad, last], facts, [], "The City", 42); self.assertEqual([x["en"] for x in out], [first["en"], "Traders arrived there with copper and with cloth.", "Every single house in it had its own deep well.", last["en"]]); self.assertEqual(asked, [1, 1], "repair one line, add one line")
+        out = W.mend(Fake(), [first, bad, last], facts, [], "The City", 42); self.assertEqual([x["en"] for x in out], [first["en"], "Traders arrived there with copper and with cloth.", "The city had wells.", last["en"]]); self.assertEqual(asked, [1], "one line is repaired, and a verified fact fills the rest")
 
     def test_a_line_is_never_told_twice_even_when_the_writer_insists(self):
         lines = [{"en": x, "facts": []} for x in ("The city stood beside a wide river.", "Nobody knows why people left.", "Traders arrived with copper and cloth.")]
         class Stubborn:
             def json(self, prompt, schema, **kw): return {"wrong": []} if "wrong" in schema["properties"] else {"lines": [lines[0]] * schema["properties"]["lines"]["minItems"]}
-        out = [x["en"] for x in W.mend(Stubborn(), [*lines, lines[0]], [{"id": 1, "claim": "a", "quote": "a", "status": "established"}], [], "The City", 80)]; self.assertEqual(out, [x["en"] for x in lines])
+        out = [x["en"] for x in W.mend(Stubborn(), [*lines, lines[0]], [{"id": 1, "claim": "The city stood beside a wide river", "quote": "a", "status": "established"}], [], "The City", 80)]; self.assertEqual(out, [x["en"] for x in lines])
         self.assertTrue(W.answers_nothing({"en": "No, their goal was to grow."}, {"en": "It began in 2015."})); self.assertFalse(W.answers_nothing({"en": "No, it was not."}, {"en": "Was it over?"}))
 
     def test_a_line_the_checker_refuses_never_reaches_the_film(self):
@@ -260,7 +260,7 @@ class Writer(unittest.TestCase):
                 k = set(schema["properties"]); new = lambda m: [line(Fake.n + i) for i in range(m)]; Fake.n += 20
                 if k == {"wrong"}: return {"wrong": []}
                 if "secret" in k: return {"lead": "the city", "lead_name": "", "lead_who": "none", "secret": 3, "title_en": "The Old City", "summary_en": "A city.", "keywords": ["a"] * 6}
-                if k == {"chapters"}: return {"chapters": [{"title_en": "Chapter", "lines": [line(Fake.n + 40 * c + i) for i in range(6)]} for c in range(7)]}
+                if k == {"chapters"}: return {"chapters": [{"title_en": "Chapter", "facts": [2 * c + 1, 2 * c + 2, 1], "ends_on": "more"} for c in range(7)]}
                 if k == {"shorts"}: Fake.n += 400; return {"shorts": [{"title_en": f"Secret {c}", "lines": [line(Fake.n + 40 * c + i) for i in range(8)]} for c in range(2)]}
                 if k == {"title"}: return {"title": "पुराना शहर"}
                 if k == {"lines"}: return {"lines": ["ये " + " ".join(dice(Fake.n + i, j, "कगचजतदनपबमरलस") for j in range(13)) + "।" if schema["properties"]["lines"]["items"] == {"type": "string"} else line(Fake.n + i) for i in range(schema["properties"]["lines"]["minItems"])]}
@@ -269,7 +269,7 @@ class Writer(unittest.TestCase):
                 return {"possible": True, "title": "Length", "unit": "m", "items": [{"label": "One", "value": 999, "fact": 1}, {"label": "Two", "value": 5, "fact": 2}]}
         art = {"title": "Old City", "url": "https://en.wikipedia.org/wiki/Old_City", "coordinates": (10.0, 20.0), "sections": [], "description": "", "links": []}; second = [{"title": "Old City", "url": "https://whc.unesco.org/en/list/1", "text": ""}]
         facts = [{"id": i, "claim": f"Wall {i} was built in {1900 + i}", "quote": f"wall {i} was built in {1900 + i}", "sources": ["wiki"], "status": "established", "section": ""} for i in range(1, 31)]
-        with tempfile.TemporaryDirectory() as t, patch.object(W, "choose", return_value=[(art, second)]), patch.object(W, "collect_facts", return_value=facts), patch.object(W.knowledge, "look_up", return_value={"qid": "Q1", "facts": [], "bars": {"title": "Height", "values": [9.0, 7.0, 5.0], "labels": ["Old City", "B", "C"], "unit": "m"}}): p = W.write_new_pack(Path(t), {"category_slug": "history-civilizations"}, datetime(2026, 12, 25), None, Fake())
+        with tempfile.TemporaryDirectory() as t, patch.object(W, "PARTS_AT", 27), patch.object(W, "choose", return_value=[(art, second)]), patch.object(W, "collect_facts", return_value=facts), patch.object(W.knowledge, "look_up", return_value={"qid": "Q1", "facts": [], "bars": {"title": "Height", "values": [9.0, 7.0, 5.0], "labels": ["Old City", "B", "C"], "unit": "m"}}): p = W.write_new_pack(Path(t), {"category_slug": "history-civilizations"}, datetime(2026, 12, 25), None, Fake())
         self.assertEqual([len(p["backlog"]), p["total_parts"], p["backlog"][0]["previous_part_id"]], [1, 2, p["episode_id"]]); self.assertEqual(len(p["facts"]) + len(p["backlog"][0]["material"]["facts"]), 30, "no verified fact is dropped"); shown = {s["scene"] for c in p["chapters"] for s in c["shots"]}; self.assertIn("map3d", shown); self.assertIn("timeline", shown); self.assertEqual([s["params"]["title"] for c in p["chapters"] for s in c["shots"] if s["scene"] == "bars"], ["Height"], "a chart with a figure that is not in the source is refused"); self.assertEqual(packs.validate(p), []); self.assertEqual(p["title_hi"], "पुराना शहर", "the title and the cover open in Hindi")
 
 
