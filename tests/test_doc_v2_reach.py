@@ -124,7 +124,7 @@ class Reach(unittest.TestCase):
         pack = {"id": "new-one", "subject": "Dalda", "title_hi": "डालडा कैसे हर घर पहुँचा?", "title_en": "Dalda: How It Won"}; real = Path.read_text
         for on in (True, False):
             with mock.patch.object(Path, "read_text", lambda s, *a, **k: json.dumps({"cover_hindi": on}) if s.name == "new_look.json" else real(s, *a, **k)):
-                got = [graphics.cover_words({"id": "kodak-invented-its-own-end"}, "x")[0], graphics.cover_words(pack, pack["title_en"])[0]]; self.assertEqual([any("\u0900" <= c <= "\u097f" for c in "".join(g)) for g in got], [on, on])
+                got = [graphics.cover_words({"id": "kodak-invented-its-own-end"}, "x")[0], graphics.cover_words(pack, pack["title_en"])[0]]; self.assertEqual(graphics.cover_under({"id": "kodak-invented-its-own-end"}), "APNI HI INVENTION NE DUBO DIYA" if on else ""); self.assertEqual(bool(graphics.cover_under(pack)), on); self.assertFalse(any(ord(c) > 0x24f for c in graphics.cover_under(pack)), "only Latin letters"); self.assertEqual([any("\u0900" <= c <= "\u097f" for c in "".join(g)) for g in got], [on, on])
         shots = [{"scene": "workshop", "frames": 72, "params": {}}, {"scene": "workshop", "frames": 72, "params": {"person": {"who": "engineer", "how": "front"}}}]
         with tempfile.TemporaryDirectory() as d, mock.patch.object(graphics.subprocess, "run"), mock.patch.object(graphics.Image, "open"), mock.patch.object(graphics, "striking", return_value=50.0): self.assertGreater(graphics.best_moment(Path("x"), {"shots": shots, "fps": 24}, Path(d), 0, 6, cover=True), 3)
 

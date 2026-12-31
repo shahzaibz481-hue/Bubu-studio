@@ -136,15 +136,24 @@ def cover_words(pack: dict[str, Any], title: str) -> tuple[list[str], str]:
     tag = (small or pack.get("subject") or title.split(":")[0]).upper(); lines[-1] = "*" + lines[-1]; return lines, tag if len(tag) <= 24 else ""
 
 
-def make_cover(frame: Path, lines: list[str], tag: str, out: Path) -> Path:
+def cover_under(pack: dict[str, Any]) -> str:
+    """The Roman Urdu of a cover in Hindi letters, so that viewers in Pakistan and in India both can read it (owner, 31 Dec 2026)."""
+    p = Path("data/doc_v2/covers.json"); ready = (json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}).get(pack.get("id", ""))
+    if ready: return " ".join(x.strip("*") for x in ready["lines"]) if cover_words(pack, "")[0] != ready["lines"] else ""
+    lines, _ = cover_words(pack, pack.get("title_en") or "x"); from documentary_v2 import roman
+    return "" if not re.search(r"[\u0900-\u097f]", "".join(lines)) else roman.line(" ".join(lines).replace("*", "")).strip().upper()
+
+
+def make_cover(frame: Path, lines: list[str], tag: str, out: Path, under: str = "") -> Path:
     """The cover of a whole film (approved by the owner on 29 Dec 2026): one subject, a few big words beside it, the last ones on yellow, the name on red.
-    The words stand where the picture has less to show, and never under YouTube's own time stamp at the bottom right."""
+    The words stand where the picture has less to show, and never under YouTube's own time stamp at the bottom right.
+    `under` is the same sentence in other letters, small below the big words, for those who cannot read the first ones."""
     W, H = 1280, 720; im = Image.open(frame).convert("RGB"); k = max(W / im.width, H / im.height) * 1.06; im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
     x, y = (im.width - W) // 2, (im.height - H) // 2; im = im.crop((x, y, x + W, y + H)); px = np.asarray(im.convert("L").resize((64, 36)), np.float32); busy = np.abs(np.diff(px, axis=1)).mean(0)
     left = busy[:31].mean() <= busy[32:].mean() * 1.3; im = ImageEnhance.Contrast(ImageEnhance.Color(im).enhance(1.4)).enhance(1.2)
     shade = Image.linear_gradient("L").rotate(-90 if left else 90, expand=True).resize((W, H)).point(lambda v: int(max(0, v - 95) * 1.0)); im.paste(Image.new("RGB", (W, H), (5, 7, 14)), mask=shade)
-    d = ImageDraw.Draw(im); wide = max(d.textlength(t.strip("*"), font=font(170, display=True, text=t)) for t in lines); size = int(min(178, 170 * 700 / wide)); f = font(size, display=True, text=lines[0]); step = int(size * 1.08)
-    top = (H - step * len(lines) - (92 if tag else 0)) // 2 - (0 if left else 34)
+    d = ImageDraw.Draw(im); wide = max(d.textlength(t.strip("*"), font=font(170, display=True, text=t)) for t in lines); size = int(min(150 if under else 178, 170 * 700 / wide)); f = font(size, display=True, text=lines[0]); step = int(size * (1.0 if under else 1.08))
+    top = (H - step * len(lines) - (92 if tag else 0) - (84 if under else 0)) // 2 - (0 if left or under else 34)
     at = lambda w: 54 if left else W - 54 - w
     if tag: t = font(50, text=tag); w = d.textlength(tag, font=t) + 44; d.rounded_rectangle((at(w), top, at(w) + w, top + 72), 12, fill=(216, 28, 28)); d.text((at(w) + 22, top + 36), tag, font=t, fill="white", anchor="lm"); top += 92
     deep = any("\u0900" <= ch <= "\u097f" for ch in "".join(lines))          # Hindi letters reach further down
@@ -152,4 +161,6 @@ def make_cover(frame: Path, lines: list[str], tag: str, out: Path) -> Path:
         text = line.strip("*"); w = d.textlength(text, font=f); mid = top + step * (i + .5)
         if line.startswith("*"): d.rounded_rectangle((at(w + 40), mid - step * .47, at(w + 40) + w + 40, mid + step * (.58 if deep else .47)), 16, fill=(255, 205, 20)); d.text((at(w + 40) + 20, mid), text, font=f, fill=(12, 12, 16), anchor="lm")
         else: d.text((at(w), mid), text, font=f, fill="white", anchor="lm", stroke_width=10, stroke_fill=(6, 8, 14))
+    if under:
+        s = min(54, int(54 * 760 / d.textlength(under, font=font(54, text=under)))); t = font(s, text=under); d.text((at(d.textlength(under, font=t)), top + step * len(lines) + 48), under, font=t, fill="white", anchor="lm", stroke_width=7, stroke_fill=(6, 8, 14))
     im.save(out, quality=92); return out
