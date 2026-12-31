@@ -7407,7 +7407,8 @@
         "about": "American multinational technology company",
         "kind": "Multinational companies headquartered in the United States",
         "readers": 582758,
-        "languages": 187
+        "languages": 187,
+        "refused": "2026-12-31"
       },
       {
         "title": "Berkshire Hathaway",
@@ -7421,7 +7422,8 @@
         "about": "American multinational technology conglomerate",
         "kind": "Companies based in Seattle",
         "readers": 154142,
-        "languages": 116
+        "languages": 116,
+        "refused": "2026-12-31"
       },
       {
         "title": "Lockheed Martin F-35 Lightning II",
@@ -7442,7 +7444,8 @@
         "about": "Bankrupt Bahamian cryptocurrency exchange (2019–2022)",
         "kind": "Corporate scandals",
         "readers": 143826,
-        "languages": 25
+        "languages": 25,
+        "refused": "2026-12-31"
       },
       {
         "title": "J. Paul Getty",
@@ -7631,7 +7634,8 @@
         "about": "2001 accounting scandal",
         "kind": "Accounting scandals",
         "readers": 59549,
-        "languages": 26
+        "languages": 26,
+        "refused": "2026-12-31"
       },
       {
         "title": "Toyota",
@@ -7673,7 +7677,8 @@
         "about": "American media mogul (1938–2026)",
         "kind": "Companies based in Seattle",
         "readers": 56606,
-        "languages": 64
+        "languages": 64,
+        "refused": "2026-12-31"
       },
       {
         "title": "Rocky Marciano",
@@ -7897,7 +7902,8 @@
         "about": "1996 aviation accident in the Atlantic Ocean",
         "kind": "Defunct airlines of the United States",
         "readers": 40972,
-        "languages": 29
+        "languages": 29,
+        "refused": "2026-12-31"
       },
       {
         "title": "KFC",
@@ -7925,7 +7931,8 @@
         "about": "Former American mass media company",
         "kind": "Multinational companies headquartered in the United States",
         "readers": 40030,
-        "languages": 57
+        "languages": 57,
+        "refused": "2026-12-31"
       },
       {
         "title": "Boeing B-29 Superfortress",
@@ -8051,7 +8058,8 @@
         "about": "Flag carrier of India",
         "kind": "Conglomerate companies of India",
         "readers": 37933,
-        "languages": 63
+        "languages": 63,
+        "refused": "2026-12-31"
       },
       {
         "title": "Chick-fil-A",
@@ -8100,14 +8108,16 @@
         "about": "Tech stock speculative craze, c. 1995–2003",
         "kind": "Economic bubbles",
         "readers": 36359,
-        "languages": 47
+        "languages": 47,
+        "refused": "2026-12-31"
       },
       {
         "title": "Wall Street crash of 1929",
         "about": "Major stock market crash in the United States",
         "kind": "Economic bubbles",
         "readers": 35398,
-        "languages": 62
+        "languages": 62,
+        "refused": "2026-12-31"
       },
       {
         "title": "HSBC",
@@ -8170,7 +8180,8 @@
         "about": "Indian multinational conglomerate",
         "kind": "Multinational companies headquartered in India",
         "readers": 33185,
-        "languages": 41
+        "languages": 41,
+        "refused": "2026-12-31"
       },
       {
         "title": "Motorola",
@@ -8247,7 +8258,8 @@
         "about": "Indian public sector bank",
         "kind": "Multinational companies headquartered in India",
         "readers": 30683,
-        "languages": 42
+        "languages": 42,
+        "refused": "2026-12-31"
       },
       {
         "title": "Game Boy Advance",
@@ -8282,7 +8294,8 @@
         "about": "British automotive brand",
         "kind": "Conglomerate companies of India",
         "readers": 29793,
-        "languages": 67
+        "languages": 67,
+        "refused": "2026-12-31"
       },
       {
         "title": "AT&T",
@@ -8415,7 +8428,8 @@
         "about": "Currency of India",
         "kind": "Currencies of Asia",
         "readers": 26842,
-        "languages": 91
+        "languages": 91,
+        "refused": "2026-12-31"
       },
       {
         "title": "Morgan Stanley",
