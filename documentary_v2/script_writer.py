@@ -48,7 +48,7 @@ def choose(w: Any, slug: str, history: list[dict[str, Any]], avoided: Any, manua
     """Up to three researched subjects, best first. `bank` comes from Wikipedia's categories, already in order of real interest."""
     if manual: names = [manual]
     elif bank:      # Wikipedia's categories wander off now and then, so the model reads the list once before anything is researched
-        got = w.json(f"Category of today's documentary: {WANTED.get(slug, slug)}.\n" + "\n".join(f"{i}. {n}" for i, n in enumerate(bank, 1)) + "\n\nbest: the numbers of the 5 subjects that make the best film for this category, the best first. A good one is a single event, expedition, discovery, accident, building, animal or strange place with a true story for all ages: something happened to somebody, it got worse or stranger, and it ended.\nunfit: the numbers of broad or general subjects (such as volcano or natural disaster), countries, states, regions, cities, empires, wars, whole companies without one dramatic turn, lists, people without one adventure, fiction, religion, current politics, and of tragedies whose court cases still go on.", obj(best=arr({"type": "integer"}, 1, 5), unfit=arr({"type": "integer"}, 0, len(bank))), temperature=0, max_tokens=300)
+        got = w.json(f"Category of today's documentary: {WANTED.get(slug, slug)}.\n" + "\n".join(f"{i}. {n}" for i, n in enumerate(bank, 1)) + "\n\nbest: the numbers of the 5 subjects that make the best film for this category, the best first. A good one is a single event, expedition, discovery, accident, building, animal or strange place with a true story for all ages: something happened to somebody, it got worse or stranger, and it ended.\nunfit: the numbers of broad or general subjects (such as volcano or natural disaster), countries, states, regions, cities, empires, wars, whole companies without one dramatic turn, lists, people without one adventure, affairs that consist of numbers, laws, courts and accounts (such as a stock market crash or an accounting scandal), fiction, religion, current politics, and of tragedies whose court cases still go on.", obj(best=arr({"type": "integer"}, 1, 5), unfit=arr({"type": "integer"}, 0, len(bank))), temperature=0, max_tokens=300)
         best = [i for i in dict.fromkeys(got["best"]) if 1 <= i <= len(bank)]; unfit = {i for i in got["unfit"]} - set(best); names = [bank[i - 1] for i in best]; names += [n for i, n in enumerate(bank, 1) if i not in unfit and n not in names]; REFUSED.extend(n for i, n in enumerate(bank, 1) if i in unfit); log(f"best of {len(bank)} listed subjects: {', '.join(names)}")
     else:
         past = [str(h.get("topic", "")) for h in history][-60:]
@@ -267,6 +267,7 @@ def write_shorts(w: Any, art: dict[str, Any], chapters: list[dict[str, Any]]) ->
     ideas = w.json(ground(story) + f"Write 2 different vertical Shorts of 35 seconds about {art['title']}, each one single idea told from beginning to end, 8 lines, 95 to 105 words. The first line is the hook." + "".join(f" Short {k} begins with: {x['en']}" for k, x in enumerate(ready[:2], 1)) + (" The hook is the strangest fact itself in 7 to 12 plain words, no date, no introduction." if len(ready) < 2 else "") + " The subject is named by the third line. A number that grows or a time that runs out may carry the tension. How it ends is told only in the last two lines. The last line is a strong thought or a question people want to answer. quote: empty. title_en: 4 to 9 English words that make people curious and are true.", obj(shorts=arr(obj(title_en=STR, lines=arr(LINE, 7, 9)), 2, 2)), temperature=.6, max_tokens=1500)["shorts"]
     for k, s in enumerate(ideas):
         lines = mend(w, s["lines"], story, [], art["title"], 92, start=True, names=names); log(f"short {k + 1}, {count(lines)} words: {s['title_en']}:", " ".join(x["en"] for x in lines))
+        lines = longer(lines, chapters)
         if count(lines) < 70: raise ValueError(f"Short {k + 1} has only {count(lines)} words that the source supports")
         shorts.append({"slug": re.sub(r"[^a-z0-9]+", "-", s["title_en"].lower()).strip("-")[:50] or f"short-{k + 1}", "title_en": s["title_en"], "lines": lines, "text": names})
     return shorts
@@ -296,8 +297,11 @@ def data_shots(art: dict[str, Any], w: Any, facts: list[dict[str, Any]]) -> dict
     if art["coordinates"]:
         name = art["title"].split("(")[0].split(",")[0].strip()[:28]; lat, lon = art["coordinates"]; out["map3d"] = {"center": [lat, lon], "span": 26, "markers": [{"label": name, "lat": lat, "lon": lon, "main": True}]}
     dated = [f for f in facts if re.search(r"\b(1[0-9]{3}|20[0-2][0-9]|[1-9][0-9]{2,3} BCE?)\b", f["claim"])]
+    if len(dated) < 3:          # the story has few years: the article has more
+        lines = [s.strip() for _, x in art["sections"] for s in re.split(r"(?<=[.!?])\s+(?=[A-Z])", x) if re.search(r"\b(1[0-9]{3}|20[0-2][0-9])\b", s) and 30 < len(s) < 260][:24]
+        dated = [*dated, *({"id": 1000 + i, "claim": s, "quote": s, "status": "established"} for i, s in enumerate(lines))]; by |= {f["id"]: f for f in dated}
     if len(dated) >= 3:
-        ev = w.json(f"Choose 3 or 4 key dated events for a timeline. year: digits only as in the fact. label: 2 to 4 English words. fact: the fact number.\n{show(dated)}", obj(events=arr(obj(year=STR, label=STR, bce={"type": "boolean"}, fact={"type": "integer"}), 3, 4)), temperature=.1, max_tokens=500)["events"]
+        ev = w.json(f"Choose 3 or 4 key dated events for a timeline. year: digits only as in the fact. label: 2 to 4 English words. fact: the fact number.\nEach event has another year.\n{show(dated)}", obj(events=arr(obj(year=STR, label=STR, bce={"type": "boolean"}, fact={"type": "integer"}), 3, 4)), temperature=.1, max_tokens=500)["events"]
         ok = {e["year"]: e for e in ev if e["fact"] in by and e["year"].isdigit() and e["year"] in R.numbers(by[e["fact"]]["quote"]) and e["bce"] == bool(re.search(rf"{e['year']} ?B\.?C", by[e["fact"]]["claim"] + by[e["fact"]]["quote"])) and packs.LATIN.search(e["label"])}
         if len(ok) >= 3: out["timeline"] = {"events": [{"when": e["year"] + (" BCE" if e["bce"] else ""), "label": e["label"][:32]} for e in sorted(ok.values(), key=lambda e: -int(e["year"]) if e["bce"] else int(e["year"]))]}
     figured = [f for f in facts if len(R.numbers(f["quote"])) >= 1]
@@ -332,6 +336,25 @@ def opening() -> str:
     return OPENINGS.get(kind, "")
 
 
+def fill(w: Any, art: dict[str, Any], chapters: list[dict[str, Any]], least: int = 520) -> None:
+    """A story that came out too short grows where it is shortest, from the same passage, instead of being thrown away after hours of work."""
+    for _ in range(4):
+        if sum(count(c["lines"]) for c in chapters) >= least: return
+        c = min(chapters[1:], key=lambda c: (c.get("grown", 0), count(c["lines"]))); k = chapters.index(c); c["grown"] = 1; others = [x for i, o in enumerate(chapters) if 0 < i < k for x in o["lines"]]; after = [x for o in chapters[k + 1:] for x in o["lines"]]
+        c["lines"] = mend(w, c["lines"], c["text"], others, art["title"], count(c["lines"]) + 38, names=" ".join(o["text"] for o in chapters), later=tuple(after)) or c["lines"]
+    for c in chapters: c.pop("grown", None)
+
+
+def longer(lines: list[dict[str, Any]], chapters: list[dict[str, Any]], least: int = 92) -> list[dict[str, Any]]:
+    """A Short with too few words takes the next true lines of the chapter that it is closest to, before its last line."""
+    mine = stems(" ".join(x["en"] for x in lines))
+    for c in sorted(chapters[1:], key=lambda c: -len(mine & stems(" ".join(x["en"] for x in c["lines"])))):
+        for x in c["lines"]:
+            if count(lines) >= least: return lines
+            if not asks(x) and not told(x, lines) and not retold(x, lines): lines = [*lines[:-1], dict(x), lines[-1]]
+    return lines
+
+
 def tidy(chapters: list[dict[str, Any]]) -> None:
     """Take out the single lines for which the whole story would be refused in the end: told twice, or saying nothing. The first line of the film stays, and what repeats it goes."""
     told_so_far: list[str] = []
@@ -347,7 +370,7 @@ def tidy(chapters: list[dict[str, Any]]) -> None:
 def build(w: Any, slug: str, art: dict[str, Any], second: list[dict[str, str]]) -> dict[str, Any]:
     """The story in English first, passage by passage as the source tells it and checked line by line; then the way people say it here (`hindustani`).
     Writing three spellings at once from a list of loose facts was more than a free model can do: from 27 to 31 December 2026 it finished nothing."""
-    chapters = write_story(w, art, passages(w, art)); tidy(chapters); shorts = write_shorts(w, art, chapters); story = " ".join(x["en"] for c in chapters for x in c["lines"])
+    chapters = write_story(w, art, passages(w, art)); tidy(chapters); fill(w, art, chapters); tidy(chapters); shorts = write_shorts(w, art, chapters); story = " ".join(x["en"] for c in chapters for x in c["lines"])
     plan = w.json(f"A documentary about {art['title']} tells this:\n{story}\n\ntitle_en: a gripping but honest English title of 4 to 9 words that names the subject. summary_en: two sentences. keywords: 6 English search phrases. lead_name: the one man whom the film follows most, by the word with which the text calls him, or empty. lead_who: engineer for a man in working or office life, commander for an older man who leads, villager for a man of the countryside, none for a woman, a group, a child, a thing, or anybody who lived before 1900.", obj(title_en=STR, summary_en=STR, keywords=arr(STR, 6, 6), lead_name=STR, lead_who={"type": "string", "enum": ["engineer", "commander", "villager", "none"]}), temperature=.4, max_tokens=500)
     facts = sourced(chapters + shorts, second)
     if len(facts) < 8: raise ValueError(f"only {len(facts)} lines with a word for word source")

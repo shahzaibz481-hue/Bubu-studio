@@ -11,9 +11,6 @@ jobs:
       matrix:
         include:
           - { slug: real-stories-events, topic: "Gimli Glider" }
-          - { slug: mystery-unsolved, topic: "" }
-          - { slug: history-civilizations, topic: "" }
-          - { slug: business-billionaires, topic: "" }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

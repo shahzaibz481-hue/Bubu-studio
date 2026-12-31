@@ -266,6 +266,15 @@ class Writer(unittest.TestCase):
         self.assertTrue({"220", "28", "1500"} <= H.spelt("Two hundred and twenty knots, twenty-eight men, one thousand five hundred miles.")); self.assertEqual(H.fault("Captain ने जहाज़ को 220 knots की speed पर उड़ाया।", "The captain flew the jet at two hundred and twenty knots."), "")
         self.assertTrue(H.fault("Captain Pearson ने dripstick से fuel tanks check करवाए।", "Captain Pearson had the fuel tanks measured with a dripstick."))
 
+    def test_a_short_story_grows_instead_of_being_thrown_away(self):
+        line = lambda *t: [{"en": x} for x in t]; film = [{"lines": line("One jet glided.")}, {"lines": line("The engines stopped above the frozen lakes near Winnipeg.", "Is anybody afraid?", "Pearson remembered his old glider and pulled the nose up.", "Quintal counted the miles on a sheet of paper.")}]
+        out = W.longer(line("The engines of a jet stopped above the lakes.", "Would you have stayed calm?"), film, 30); self.assertEqual([x["en"] for x in out], ["The engines of a jet stopped above the lakes.", "Pearson remembered his old glider and pulled the nose up.", "Quintal counted the miles on a sheet of paper.", "Would you have stayed calm?"])
+        asked = []
+        class Years:
+            def json(self, prompt, schema, **k): asked.append(prompt); return {"events": [{"year": y, "label": f"Year {y}", "bce": False, "fact": 1000 + i} for i, y in enumerate(("1901", "1911", "1921"))]}
+        art = {"title": "X", "coordinates": None, "sections": [("A", "The bank opened its first office in 1901. The bank moved to the river in 1911. The bank burned to the ground in 1921.")]}; self.assertEqual([e["when"] for e in W.data_shots(art, Years(), [])["timeline"]["events"]], ["1901", "1911", "1921"])
+        self.assertEqual(L.urdu("मिलेंगे"), "ملیں گے")
+
     def test_no_first_line_gives_the_ending_away(self):
         from documentary_v2 import everyday
         self.assertIn("ending", everyday.weak_hook({"en": "Tape and cardboard saved three men in space!", "ur": ""})); self.assertEqual(everyday.weak_hook({"en": "A ship for two men, and three are inside. Will they come home?", "ur": ""}), "")
