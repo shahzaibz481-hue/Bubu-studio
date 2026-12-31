@@ -716,5 +716,30 @@
     "category_slug": "real-stories-events",
     "updated_at": "2026-12-30T20:35:18.229200+00:00",
     "slices": 41
+  },
+  {
+    "production_id": "doc2-20261231-business-bil-170d9266",
+    "started_at": "2026-12-31T13:02:15.560397+00:00",
+    "status": "running",
+    "attempts": 1,
+    "stages": {
+      "research": {
+        "status": "done",
+        "at": "2026-12-31T13:02:15.560426+00:00"
+      },
+      "script": {
+        "status": "done",
+        "at": "2026-12-31T13:02:15.563415+00:00"
+      },
+      "fact_check": {
+        "status": "done",
+        "at": "2026-12-31T13:02:15.565247+00:00"
+      }
+    },
+    "log": [],
+    "title": "Kodak: The Company That Invented Its Own End",
+    "pack_id": "kodak-invented-its-own-end",
+    "category_slug": "business-billionaires",
+    "updated_at": "2026-12-31T13:02:15.565238+00:00"
   }
 ]

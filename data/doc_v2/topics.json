@@ -429,5 +429,41 @@
         "url": "https://en.wikipedia.org/wiki/Apollo_13"
       }
     ]
+  },
+  {
+    "production_id": "doc2-20261231-business-bil-170d9266",
+    "pack_id": "kodak-invented-its-own-end",
+    "topic": "Kodak: The Company That Invented Its Own End",
+    "category_slug": "business-billionaires",
+    "subject": "Kodak",
+    "series_topic_id": null,
+    "status": "in_production",
+    "sources": [
+      {
+        "id": "ieee",
+        "title": "IEEE Spectrum: The First Digital Camera",
+        "url": "https://spectrum.ieee.org/first-digital-camera-history"
+      },
+      {
+        "id": "global",
+        "title": "Global News: Key events in the history of Eastman Kodak",
+        "url": "https://globalnews.ca/news/195867/key-events-in-the-history-of-eastman-kodak-co"
+      },
+      {
+        "id": "wiki",
+        "title": "Wikipedia: Kodak",
+        "url": "https://en.wikipedia.org/wiki/Kodak"
+      },
+      {
+        "id": "peta",
+        "title": "PetaPixel: How Steve Sasson Invented the Digital Camera",
+        "url": "https://petapixel.com/how-steve-sasson-invented-the-digital-camera/"
+      },
+      {
+        "id": "sasson",
+        "title": "Wikipedia: Steven Sasson",
+        "url": "https://en.wikipedia.org/wiki/Steven_Sasson"
+      }
+    ]
   }
 ]
