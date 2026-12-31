@@ -40,7 +40,7 @@ class Search(unittest.TestCase):
     def test_generated_hashtags_are_unique_without_case_sensitivity(self):
         p = PACKS[0]; seo = Q.build_platform_seo(p["title_en"], "Science", "A first line.", p["summary_en"], [p["subject"], p["subject"].lower(), "Science"], p["sources"], subject=p["subject"])
         for text in [seo["youtube"]["description"], seo["tiktok"]["caption"], seo["instagram"]["caption"], seo["facebook"]["caption"]]:
-            tags = [x.casefold() for x in __import__("re").findall(r"#\\w+", text)]
+            tags = [x.casefold() for x in __import__("re").findall(r"#\w+", text)]
             self.assertEqual(len(tags), len(set(tags)))
 
     def test_a_post_opens_on_its_most_striking_line(self):
