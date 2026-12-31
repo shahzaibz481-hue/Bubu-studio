@@ -62,10 +62,20 @@ SMALL = {w: i for i, w in enumerate("zero one two three four five six seven eigh
 
 
 def spelt(en: str) -> set[str]:
-    """Numbers that the English line has in words: they may be said in digits."""
-    w = re.findall(r"[a-z]+", en.lower()); n = [SMALL.get(x) for x in w]; out = {i for i in n if i is not None}
-    out |= {a + b for a, b in zip(n, n[1:]) if a and b and a >= 20 and b < 10}; out |= {i * k for i, x in zip(n, w[1:]) for word, k in (("hundred", 100), ("thousand", 1000)) if i and x == word} | ({100} if "hundred" in w else set()) | ({1000} if "thousand" in w else set()) | ({2} if "couple" in w or "both" in w or "pair" in w else set())
-    return {str(i) for i in out}
+    """Numbers that the English line has in words ("two hundred and twenty"): they may be said in digits."""
+    out: set[int] = set(); total = part = 0; open_ = False
+    for w in [*re.findall(r"[a-z]+", en.lower()), "."]:
+        if w in SMALL: part += SMALL[w]; open_ = True; out |= {SMALL[w], part}
+        elif w in ("hundred", "thousand"):
+            size = 100 if w == "hundred" else 1000; out.add(size); part = (part or 1) * size; open_ = True; out |= {part, total + part}
+            if size == 1000: total += part; part = 0
+        elif w == "and" and open_: continue
+        else:
+            if open_: out.add(total + part)
+            total = part = 0; open_ = False
+        if w in ("couple", "both", "pair", "twice"): out.add(2)
+        if w == "half": out.add(50)
+    return {str(n) for n in out}
 
 
 def fault(text: str, en: str) -> str:
@@ -76,9 +86,11 @@ def fault(text: str, en: str) -> str:
         if bool(re.search(size, en, re.I)) != bool(re.search(size, text, re.I)): return f"keep the size word as in the English line ({size})"
     if m := WRITTEN.search(text): return f"{m[0]} is written Hindi" + (f"; say {SAY[m[0]]}" if m[0] in SAY else "; say it with an Urdu or English word")
     if home := [m for m in re.findall(r"(?<![A-Za-z] )\b[a-z]+\b(?! [A-Z])", text) if m in HOME]: return "say " + ", ".join(f"{HOME[m]}, not {m}" for m in home)
+    if said := re.findall(rf"(?<![A-Za-z])(?:{'|'.join([*SMALL, 'hundred', 'thousand'])})(?![A-Za-z])", text): return f"write numbers in digits, not {said[0]}"
     words = [x for x in text.split() if re.search(r"\w", x)]; latin = sum(bool(re.match(r"[a-z]", x)) for x in words)          # names have capitals and may stay
     if latin > max(2, .34 * len(words)): return "too much English; only names and words everybody uses in talk"
     if len(words) > 2.1 * len(en.split()) + 5: return "too long; say only what the English line says"
+    if not packs.spoken_urdu(letters.urdu(text)): return "mostly English; say the sentence in Urdu, only the names stay"
     return everyday.stiff(letters.urdu(text))
 
 
@@ -138,7 +150,7 @@ def speak(w: Any, parts: list[dict[str, Any]], title: str, subject: str) -> str:
         head = ""
     table = english_words(w, [t for ts in texts for t in ts])
     for p, ts in zip(parts, texts):
-        good = [(x, t) for i, (x, t) in enumerate(zip(p["lines"], ts)) if not (why := fault(t, x["en"])) or not why.startswith(("keep",) if i == 0 else ("too long", "keep")) and "numbers" not in why and "Devanagari" not in why]
+        good = [(x, t) for i, (x, t) in enumerate(zip(p["lines"], ts)) if not (why := fault(t, x["en"])) or not why.startswith(("keep",) if i == 0 else ("too long", "keep")) and "numbers" not in why and "Devanagari" not in why and packs.spoken_urdu(letters.urdu(t))]
         p["lines"] = [{**spell(t, table), "en": x["en"].strip()} for x, t in good]
         print("[writer] said:", " ".join(x["ur"] for x in p["lines"]), flush=True)
     return head

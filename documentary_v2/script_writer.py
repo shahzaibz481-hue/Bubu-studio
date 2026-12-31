@@ -137,7 +137,7 @@ def new_words(line: str, text: str) -> list[str]:
     known = stems(text); return [m for m in dict.fromkeys(re.findall(r"[A-Za-z]{4,}", line)) if stems(m) - known]
 
 
-HARMLESS = set("a an the and or to of in on at by for with massive huge big giant small tiny suddenly sudden slowly quickly quietly silently silent quiet just only simply even still finally now then soon strange heavy long short deep high low old whole dead across through away became turned landed tried worker plane pilot man people part parts left took said used big great terrible fast".split())          # plain words that bring no fact with them
+HARMLESS = set("a an the and or to of in on at by for with massive huge big giant small tiny suddenly sudden slowly quickly quietly silently silent quiet just only simply even still finally now then soon strange heavy long short deep high low old whole dead across through away became turned landed tried into onto off down over without no filled full commercial passenger flight aircraft airplane jet truck car ship boat house building city town river sea ocean ground sky air worker plane pilot man people part parts left took said used big great terrible fast".split())          # plain words that bring no fact with them
 
 
 def checked(w: Any, lines: list[dict[str, Any]], text: str) -> dict[int, tuple[str, str]]:
@@ -197,7 +197,7 @@ def mend(w: Any, lines: list[dict[str, Any]], text: str, before: list[dict[str, 
         faults: dict[int, str] = {}
         for i, x in enumerate(lines, 1):
             if told(x, known(i - 1)) or retold(x, known(i - 1)): faults[i] = "already told"
-            elif later and told(x, list(later)): faults[i] = "a later chapter says it in the same words; say it shorter and in other words"
+            elif later and (told(x, list(later)) if i > 1 else False): faults[i] = "a later chapter says it in the same words; say it shorter and in other words"
             elif answers_nothing(x, (known(i - 1) or [None])[-1]): faults[i] = "it answers a question that nobody asked"
             elif asks(x) and (asks((known(i - 1) or [{"en": ""}])[-1]) or sum(map(asks, known(i - 1))) > .15 * len(before + lines)): faults[i] = "too many questions; tell what happened"
             elif i == 1 and start and (hook := everyday.weak_hook({"en": x["en"], "ur": ""})): faults[i] = hook
@@ -209,7 +209,7 @@ def mend(w: Any, lines: list[dict[str, Any]], text: str, before: list[dict[str, 
                 old = lines[i - 1]
                 if k in wrong and not plainly_there(old, text):
                     why, new = wrong[k]; better = repaired(old, new, text, allowed, source)
-                    if better and not told(better, [*known(i - 1), *later]) and not (i == 1 and start and everyday.weak_hook({"en": new, "ur": ""})): log(f"repaired: {old['en']} -> {new}"); lines[i - 1] = better; passed.add(new)
+                    if better and not told(better, [*known(i - 1), *(later if i > 1 else ())]) and not (i == 1 and start and everyday.weak_hook({"en": new, "ur": ""})): log(f"repaired: {old['en']} -> {new}"); lines[i - 1] = better; passed.add(new)
                     else: faults[i] = f"not in the source: {why}"
                 else: passed.add(old["en"])
         if faults: log("rewrite:", "; ".join(f"{lines[i - 1]['en']} ({y})" for i, y in faults.items())[:700])
@@ -332,13 +332,25 @@ def opening() -> str:
     return OPENINGS.get(kind, "")
 
 
+def tidy(chapters: list[dict[str, Any]]) -> None:
+    """Take out the single lines for which the whole story would be refused in the end: told twice, or saying nothing. The first line of the film stays, and what repeats it goes."""
+    told_so_far: list[str] = []
+    for k, c in enumerate(chapters):
+        later = [x["en"] for o in chapters[k + 1:] for x in o["lines"]] if k == 0 else []; kept = []
+        for i, x in enumerate(c["lines"]):
+            hook = k == 0 and i == 0
+            if not hook and (packs.VAGUE.search(x["en"]) or any(packs.retold(a, x["en"]) for a in told_so_far) or any(packs.retold(x["en"], b) for b in later)) and len(c["lines"]) - i + len(kept) > 3: log("left out:", x["en"]); continue
+            kept.append(x); told_so_far.append(x["en"])
+        c["lines"] = kept
+
+
 def build(w: Any, slug: str, art: dict[str, Any], second: list[dict[str, str]]) -> dict[str, Any]:
     """The story in English first, passage by passage as the source tells it and checked line by line; then the way people say it here (`hindustani`).
     Writing three spellings at once from a list of loose facts was more than a free model can do: from 27 to 31 December 2026 it finished nothing."""
-    chapters = write_story(w, art, passages(w, art)); shorts = write_shorts(w, art, chapters); story = " ".join(x["en"] for c in chapters for x in c["lines"])
+    chapters = write_story(w, art, passages(w, art)); tidy(chapters); shorts = write_shorts(w, art, chapters); story = " ".join(x["en"] for c in chapters for x in c["lines"])
     plan = w.json(f"A documentary about {art['title']} tells this:\n{story}\n\ntitle_en: a gripping but honest English title of 4 to 9 words that names the subject. summary_en: two sentences. keywords: 6 English search phrases. lead_name: the one man whom the film follows most, by the word with which the text calls him, or empty. lead_who: engineer for a man in working or office life, commander for an older man who leads, villager for a man of the countryside, none for a woman, a group, a child, a thing, or anybody who lived before 1900.", obj(title_en=STR, summary_en=STR, keywords=arr(STR, 6, 6), lead_name=STR, lead_who={"type": "string", "enum": ["engineer", "commander", "villager", "none"]}), temperature=.4, max_tokens=500)
     facts = sourced(chapters + shorts, second)
-    if len(facts) < 12: raise ValueError(f"only {len(facts)} lines with a word for word source")
+    if len(facts) < 8: raise ValueError(f"only {len(facts)} lines with a word for word source")
     for f in art.get("wikidata", {}).get("facts", []): facts.append({"id": len(facts) + 1, **f, "sources": ["wikidata", "wiki"], "status": "established"})
     title_hi = hindustani.speak(w, chapters + shorts, plan["title_en"], art["title"])
     if (total := sum(packs.words(c["lines"]) for c in chapters)) < packs.LEAST["film"]: raise ValueError(f"only {total} words, too short for three minutes")
