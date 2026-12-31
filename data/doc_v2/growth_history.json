@@ -787,6 +787,11 @@
         "views": 5,
         "likes": 0,
         "comments": 0
+      },
+      "24": {
+        "views": 8,
+        "likes": 0,
+        "comments": 0
       }
     },
     "doc2-20261229-mystery-unso-a46eef17-short-01|tiktok": {
@@ -799,6 +804,9 @@
     },
     "doc2-20261229-mystery-unso-a46eef17-short-02|tiktok": {
       "6": {
+        "views": 1
+      },
+      "24": {
         "views": 1
       }
     },
@@ -843,7 +851,8 @@
     },
     "doc2-20261230-real-stories-b97c291d|facebook": {},
     "doc2-20261229-mystery-unso-a46eef17-part-06|tiktok": {},
-    "doc2-20261230-real-stories-b97c291d-part-01|tiktok": {}
+    "doc2-20261230-real-stories-b97c291d-part-01|tiktok": {},
+    "doc2-20261230-real-stories-b97c291d-part-02|tiktok": {}
   },
   "days": {
     "2026-12-28": {
@@ -971,8 +980,8 @@
         "followers": 37
       },
       "tiktok": {
-        "videos": 41,
-        "views": 1395,
+        "videos": 42,
+        "views": 1397,
         "likes": 22,
         "comments": 0,
         "shares": 4,
@@ -980,7 +989,7 @@
         "followers": 166
       },
       "instagram": {
-        "videos": 40,
+        "videos": 43,
         "views": null,
         "likes": null,
         "comments": null,
@@ -990,11 +999,11 @@
       },
       "facebook": {
         "videos": 10,
-        "views": 379,
+        "views": 402,
         "likes": 1,
         "comments": 5,
         "shares": null,
-        "watch_minutes": 23.2,
+        "watch_minutes": 24.5,
         "followers": 1020
       }
     }
