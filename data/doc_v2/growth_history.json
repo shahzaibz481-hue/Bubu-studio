@@ -598,6 +598,9 @@
       },
       "24": {
         "views": 4
+      },
+      "48": {
+        "views": 4
       }
     },
     "doc2-20261228-history-civi-11dd5f5d|facebook": {
@@ -925,7 +928,7 @@
       },
       "tiktok": {
         "videos": 39,
-        "views": 1388,
+        "views": 1386,
         "likes": 22,
         "comments": 0,
         "shares": 4,
@@ -942,12 +945,12 @@
         "followers": null
       },
       "facebook": {
-        "videos": 7,
-        "views": 244,
+        "videos": 8,
+        "views": 247,
         "likes": 1,
-        "comments": 2,
+        "comments": 4,
         "shares": null,
-        "watch_minutes": 14.5,
+        "watch_minutes": 14.6,
         "followers": 1021
       }
     }
