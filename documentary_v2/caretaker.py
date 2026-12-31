@@ -31,7 +31,7 @@ def at(t: Any) -> datetime: d = datetime.fromisoformat(str(t)); return d if d.tz
 
 def scripts_ready(data: Path) -> int:
     history = load_topic_history(data / "topics.json"); used = {h.get("pack_id") for h in history if h.get("status") != "superseded"}; everything = packs.load_all(data / "packs"); made = [p for p in everything if p["id"] in used]
-    return sum(p["id"] not in used and not packs.validate(p) and not packs.duplicate_reason(p, made, history) for p in everything)
+    return sum(p["id"] not in used and not p.get("long") and not packs.validate(p) and not packs.duplicate_reason(p, made, history) for p in everything)
 
 
 def last_film(data: Path) -> datetime | None:
@@ -42,18 +42,23 @@ def look(data: Path, now: datetime, busy: dict[str, int]) -> dict[str, Any]:
     """What to start again and what to tell the owner. `busy`: runs going on or waiting, by workflow."""
     start: list[tuple[str, dict[str, str]]] = []; tell: list[str] = []; on = settings(data)["production"]; rows = load(data, "production_status.json")
     if not busy.get(PIPELINE) and not P.style_gate(data):
-        if any(r["status"] == "running" for r in rows): start.append((PIPELINE, {}))                           # its machine died; saved slices are used again
+        if any((r["status"] == "running" or P.second_try(r, now)) and not r.get("long") for r in rows): start.append((PIPELINE, {"resume": "true"}))                           # its machine died; saved slices are used again
         elif on and 14 <= now.hour < 24 and not P.started_today(data, now): start.append((PIPELINE, {"scheduled": "true"}))      # GitHub skipped the 6 PM clock
+    if on and not start and not busy.get(PIPELINE) and P.long_work(data, now): start.append((PIPELINE, {"long": "true"}))          # Sunday's long film, about the topic with the most views of the week
     ready = scripts_ready(data); topics = topic_bank.left(data)
     if (ready < P.RESERVE_DAYS or topic_bank.stale(data, now)) and not busy.get(WRITER): start.append((WRITER, {}))
     if on and ready == 0: tell.append("Koi script tayyar nahi hai. Studio likhne ki koshish kar raha hai, lekin aaj ki documentary late ho sakti hai.")
     film = last_film(data)
     if on and film and now.replace(tzinfo=None) - film > timedelta(days=3): tell.append(f"{(now.replace(tzinfo=None) - film).days} din se koi nayi documentary poori nahi hui.")
+    for r in rows:
+        if r["status"] == "needs_attention" and not P.second_try(r, now) and now - at(r["updated_at"]) < timedelta(days=3) and not any(x["status"] == "completed" and x.get("title") == r.get("title") for x in rows): tell.append(f"\"{r['title']}\" do koshishon ke baad bhi quality check mein pass nahi hui, is liye approve ke liye nahi aayi.")
     late = [r for r in load(data, "publish_log.json") if r["status"] == "pending" and at(r["publish_at"]) < now - timedelta(hours=30)]
     for p in sorted({r["platform"] for r in late}):
-        n = sum(r["platform"] == p for r in late); tell.append(f"{p.title()} par {n} approved video{'s' if n > 1 else ''} post nahi hui. Dashboard par video khol kar \"Copy for ChatGPT\" dabayen, ya khud post kar ke \"Mark as posted\" dabayen.")
+        n = sum(r["platform"] == p for r in late); tell.append(f"{p.title()} par {n} approved video{'s' if n > 1 else ''} post nahi hui. Dashboard par video khol kar \"Post with ChatGPT\" dabayen, ya khud post kar ke \"Mark as posted\" dabayen.")
     bad = [r for r in load(data, "publish_log.json") if r["status"] in ("failed", "check") and at(r["updated_at"]) > now - timedelta(days=7)]
     for r in bad[:6]: tell.append(f"{r['platform'].title()} par \"{r['title']}\" post nahi ho saki: {r['error'] or 'wajah maloom nahi'}")
+    until = (P.load(data / "accounts.json", {}).get("facebook") or {}).get("data_until")
+    if until and at(until) < now + timedelta(days=14): tell.append(f"Facebook apne numbers {at(until):%d-%m-%Y} ke baad nahi dega. Facebook page ki key dobara banani hai: GitHub mein FACEBOOK_KEY_URDU.md mein tareeqa likha hai.")
     return {"start": start, "tell": tell, "scripts_ready": ready, "topics_left": sum(topics.values()), "lowest_category": min(topics.values()) if topics else 0}
 
 

@@ -1,0 +1,742 @@
+{
+ "sources": [
+  {
+   "id": "sciam",
+   "title": "Scientific American: An Ancient Greek Astronomical Calculation Machine Reveals New Secrets",
+   "url": "https://scientificamerican.com/article/an-ancient-greek-astronomical-calculation-machine-reveals-new-secrets"
+  },
+  {
+   "id": "chm",
+   "title": "Computer History Museum: The Antikythera Mechanism",
+   "url": "https://www.computerhistory.org/revolution/calculators/1/42"
+  },
+  {
+   "id": "wreck",
+   "title": "Wikipedia: Antikythera wreck",
+   "url": "https://en.wikipedia.org/wiki/Antikythera_wreck"
+  },
+  {
+   "id": "mech",
+   "title": "Wikipedia: Antikythera mechanism",
+   "url": "https://en.wikipedia.org/wiki/Antikythera_mechanism"
+  }
+ ],
+ "facts": [
+  {
+   "claim": "Sponge divers sheltering from a storm found the wreck in 1900",
+   "sources": [
+    "sciam"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "The machine is about 2,000 years old",
+   "sources": [
+    "chm",
+    "sciam"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "It has 82 pieces and 30 surviving gears",
+   "sources": [
+    "sciam"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "Its teeth are about one millimetre long",
+   "sources": [
+    "sciam"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "X-rays were made in the 1970s and detailed scans in 2005",
+   "sources": [
+    "sciam"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "It showed the Moon and predicted eclipses with a cycle of 223 months",
+   "sources": [
+    "sciam"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "It probably showed the five planets known then",
+   "sources": [
+    "sciam"
+   ],
+   "status": "estimate"
+  },
+  {
+   "claim": "The next similar clocks came in the 14th century",
+   "sources": [
+    "sciam"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "The diver Elias Stadiatis went down 45 metres and described a heap of rotting corpses and horses; the captain thought he was drunk from the depth, dived himself and brought up the arm of a bronze statue",
+   "sources": [
+    "wreck"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "One diver died and two were paralysed; the work ended in the summer of 1901",
+   "sources": [
+    "wreck"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "On 17 May 1902 Valerios Stais noticed a gear wheel in a corroded lump; most scholars thought it too complex for its time",
+   "sources": [
+    "wreck",
+    "mech"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "Derek de Solla Price took it up in 1951 and had X-ray images made in 1971",
+   "sources": [
+    "mech"
+   ],
+   "status": "established"
+  }
+ ],
+ "chapters": [
+  {
+   "key": "hook",
+   "sources": [
+    "wreck",
+    "sciam"
+   ],
+   "lines": [
+    {
+     "ur": "سمندر سے غوطہ خور ڈرا ہوا اوپر آیا۔ اس نے کہا، نیچے لاشوں کا ڈھیر ہے!",
+     "en": "The diver came up from the sea in fear. He said, there is a heap of dead bodies down there!",
+     "hi": "समुंदर से ग़ोताख़ोर डरा हुआ ऊपर आया। उसने कहा, नीचे लाशों का ढेर है!"
+    },
+    {
+     "ur": "نام تھا Elias۔ Greece کے پاس، پینتالیس میٹر کی گہرائی سے وہ ابھی واپس آیا تھا۔",
+     "en": "His name was Elias. He had just come back from forty-five metres down, near Greece.",
+     "hi": "नाम था इलियास। ग्रीस के पास, पैंतालीस मीटर की गहराई से वो अभी वापस आया था।"
+    },
+    {
+     "ur": "captain نے سوچا، گہرائی نے اس کا دماغ گھما دیا ہے۔ وہ خود نیچے کودا۔",
+     "en": "The captain thought the depth had turned his head. He went down himself.",
+     "hi": "कैप्टन ने सोचा, गहराई ने उसका दिमाग़ घुमा दिया है। वो ख़ुद नीचे कूदा।"
+    },
+    {
+     "ur": "اور جب وہ اوپر آیا، تو اس کے ہاتھ میں ایک اور ہاتھ تھا۔ bronze کا۔",
+     "en": "And when he came up, in his hand was another arm. It was made of bronze.",
+     "hi": "और जब वो ऊपर आया, तो उसके हाथ में एक और हाथ था। ब्रॉन्ज़ का।"
+    },
+    {
+     "ur": "لیکن اس جہاز کی سب سے بڑی چیز وہ نہیں تھی۔ وہ ایک گندا سا پتھر تھا، جس میں کچھ ایسا تھا جو وہاں ہونا ہی نہیں چاہیے تھا۔",
+     "en": "But that was not the greatest thing on that ship. It was a dirty lump, and in it was something that should not have been there at all.",
+     "hi": "लेकिन उस जहाज़ की सबसे बड़ी चीज़ वो नहीं थी। वो एक गंदा सा पत्थर था, जिसमें कुछ ऐसा था जो वहाँ होना ही नहीं चाहिए था।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "deep_sea",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "gears",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "laboratory",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ],
+   "title_en": "Dead Men on the Seabed"
+  },
+  {
+   "key": "wreck",
+   "sources": [
+    "wreck",
+    "sciam"
+   ],
+   "lines": [
+    {
+     "ur": "وہ لاشیں نہیں تھیں، statues تھے۔ دو ہزار سال پرانے جہاز کا خزانہ۔",
+     "en": "They were not bodies, they were statues. The treasure of a ship two thousand years old.",
+     "hi": "वो लाशें नहीं थीं, स्टैचूज़ थे। दो हज़ार साल पुराने जहाज़ का ख़ज़ाना।"
+    },
+    {
+     "ur": "Elias اور اس کے ساتھی یہاں صرف ہوا بدلنے کا انتظار کر رہے تھے۔ سال تھا انیس سو۔",
+     "en": "Elias and his friends had stopped here only to wait for a better wind. The year was 1900.",
+     "hi": "इलियास और उसके साथी यहाँ सिर्फ़ हवा बदलने का इंतज़ार कर रहे थे। साल था उन्नीस सौ।"
+    },
+    {
+     "ur": "اب navy کا جہاز آ گیا، اور وہ روز اسی گہرائی میں اترنے لگے۔",
+     "en": "Now a navy ship came, and they kept going down into those depths.",
+     "hi": "अब नेवी का जहाज़ आ गया, और वो रोज़ उसी गहराई में उतरने लगे।"
+    },
+    {
+     "ur": "لیکن سمندر نے قیمت لی۔ ایک غوطہ خور مر گیا، اور دو کے جسم سن ہو گئے۔",
+     "en": "But the sea took its price. One diver died, and two were left paralysed.",
+     "hi": "लेकिन समुंदर ने क़ीमत ली। एक ग़ोताख़ोर मर गया, और दो के जिस्म सुन हो गए।"
+    },
+    {
+     "ur": "کام روک دیا گیا۔ خزانہ museum پہنچا، اور اس کے ساتھ ایک گندا سا پتھر بھی۔",
+     "en": "The work was stopped. The treasure went to a museum, and with it went a dirty lump like a stone.",
+     "hi": "काम रोक दिया गया। ख़ज़ाना म्यूज़ियम पहुँचा, और उसके साथ एक गंदा सा पत्थर भी।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "ocean_ship",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "map3d",
+     "cam": 0,
+     "weight": 1.3,
+     "params": {
+      "center": [
+       37,
+       23.5
+      ],
+      "span": 12,
+      "highlight": [
+       "Greece"
+      ],
+      "markers": [
+       {
+        "label": "Antikythera",
+        "lat": 35.87,
+        "lon": 23.3,
+        "main": true
+       },
+       {
+        "label": "Athens",
+        "lat": 37.98,
+        "lon": 23.73
+       }
+      ]
+     }
+    },
+    {
+     "scene": "deep_sea",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    }
+   ],
+   "title_en": "The Price of the Treasure"
+  },
+  {
+   "key": "lump",
+   "sources": [
+    "mech",
+    "wreck",
+    "sciam"
+   ],
+   "lines": [
+    {
+     "ur": "مہینوں وہ پتھر وہیں پڑا رہا۔ سب statues دیکھ رہے تھے۔",
+     "en": "For months that lump just lay there. Everyone was looking at the statues.",
+     "hi": "महीनों वो पत्थर वहीं पड़ा रहा। सब स्टैचूज़ देख रहे थे।"
+    },
+    {
+     "ur": "پھر May انیس سو دو میں Valerios Stais اس کے سامنے رک گیا۔",
+     "en": "Then in May 1902 Valerios Stais stopped in front of it.",
+     "hi": "फिर मई उन्नीस सौ दो में वलेरियोस स्टाइस उसके सामने रुक गया।"
+    },
+    {
+     "ur": "پتھر ٹوٹ چکا تھا، اور اندر سے ایک پہیہ جھانک رہا تھا۔ دانتوں والا، گھڑی کے پہیے جیسا!",
+     "en": "The lump had broken, and out of it looked a wheel. A wheel with teeth, like one in a clock!",
+     "hi": "पत्थर टूट चुका था, और अंदर से एक पहिया झाँक रहा था। दाँतों वाला, घड़ी के पहिये जैसा!"
+    },
+    {
+     "ur": "Stais نے کہا، یہ آسمان کی گھڑی ہے۔",
+     "en": "Stais said, this is a clock of the sky.",
+     "hi": "स्टाइस ने कहा, ये आसमान की घड़ी है।"
+    },
+    {
+     "ur": "بڑے experts نہیں مانے۔ اتنی پرانی چیز میں اتنی باریک مشین؟ ہو ہی نہیں سکتا!",
+     "en": "Great experts did not agree. So fine a machine in a thing so old? Impossible!",
+     "hi": "बड़े एक्सपर्ट्स नहीं माने। इतनी पुरानी चीज़ में इतनी बारीक मशीन? हो ही नहीं सकता!"
+    },
+    {
+     "ur": "اور وہ پتھر پھر museum میں پڑا رہ گیا۔ تقریباً پچاس سال۔",
+     "en": "And the lump was left lying in the museum again. For about fifty years.",
+     "hi": "और वो पत्थर फिर म्यूज़ियम में पड़ा रह गया। तक़रीबन पचास साल।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "archive",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "gears",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "laboratory",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    }
+   ],
+   "title_en": "A Wheel Inside a Stone"
+  },
+  {
+   "key": "xray",
+   "sources": [
+    "mech",
+    "sciam"
+   ],
+   "lines": [
+    {
+     "ur": "پھر ایک scientist نے اسے دیکھا، اور چھوڑ نہیں سکا۔ Derek Price، انیس سو اکیاون۔",
+     "en": "Then a scientist looked at it, and could not let it go. Derek Price, 1951.",
+     "hi": "फिर एक साइंटिस्ट ने उसे देखा, और छोड़ नहीं सका। डेरेक प्राइस, उन्नीस सौ इक्यावन।"
+    },
+    {
+     "ur": "وہ اسے کھول نہیں سکتا تھا۔ ہاتھ لگاؤ، تو ٹوٹ جائے۔",
+     "en": "He could not open it. One touch, and it might break.",
+     "hi": "वो उसे खोल नहीं सकता था। हाथ लगाओ, तो टूट जाए।"
+    },
+    {
+     "ur": "بیس سال بعد اس نے اس کا X-ray کروایا، جیسے doctor ہڈی کا کرتا ہے۔",
+     "en": "Twenty years later he had it X-rayed, as a doctor does with a bone.",
+     "hi": "बीस साल बाद उसने उसका एक्स-रे करवाया, जैसे डॉक्टर हड्डी का करता है।"
+    },
+    {
+     "ur": "اور اندھیرے سے پہیے نکل آئے۔ ایک کے پیچھے ایک، سب آپس میں جڑے ہوئے۔",
+     "en": "And out of the darkness came wheels. One behind another, all joined together.",
+     "hi": "और अँधेरे से पहिये निकल आए। एक के पीछे एक, सब आपस में जुड़े हुए।"
+    },
+    {
+     "ur": "دو ہزار پانچ کے scan میں تیس پہیے گنے گئے، اور اندر لکھے ہوئے words بھی ملے۔",
+     "en": "In a scan of 2005 thirty wheels were counted, and written words were found inside as well.",
+     "hi": "दो हज़ार पाँच के स्कैन में तीस पहिये गिने गए, और अंदर लिखे हुए वर्ड्स भी मिले।"
+    },
+    {
+     "ur": "مشین خود بتا رہی تھی کہ وہ کیا کرتی ہے۔",
+     "en": "The machine itself was telling what it could do.",
+     "hi": "मशीन ख़ुद बता रही थी कि वो क्या करती है।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "laboratory",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "timeline",
+     "cam": 0,
+     "weight": 1.3,
+     "params": {
+      "events": [
+       {
+        "when": "1900",
+        "label": "Found by divers"
+       },
+       {
+        "when": "1974",
+        "label": "First X-ray study"
+       },
+       {
+        "when": "2005",
+        "label": "Detailed scans"
+       },
+       {
+        "when": "2021",
+        "label": "New model"
+       }
+      ]
+     }
+    },
+    {
+     "scene": "gears",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {}
+    }
+   ],
+   "title_en": "The Man Who Would Not Let Go"
+  },
+  {
+   "key": "eclipse",
+   "sources": [
+    "sciam",
+    "mech"
+   ],
+   "lines": [
+    {
+     "ur": "آپ ایک handle گھماتے، اور آسمان چلنے لگتا!",
+     "en": "You turned a handle, and the sky began to move!",
+     "hi": "आप एक हैंडल घुमाते, और आसमान चलने लगता!"
+    },
+    {
+     "ur": "چاند کہاں ہے، آدھا ہے یا پورا، سب سامنے آ جاتا۔",
+     "en": "Where the Moon was, half or full, it all came up before you.",
+     "hi": "चाँद कहाँ है, आधा है या पूरा, सब सामने आ जाता।"
+    },
+    {
+     "ur": "پیچھے ایک گول راستہ تھا، دو سو تیئیس مہینوں کا۔",
+     "en": "On the back was a winding track of two hundred and twenty-three months.",
+     "hi": "पीछे एक गोल रास्ता था, दो सौ तेईस महीनों का।"
+    },
+    {
+     "ur": "کیونکہ اتنے مہینوں بعد سورج اور چاند کے گرہن پھر اسی طرح آتے ہیں۔",
+     "en": "Because after that many months the eclipses of the Sun and the Moon come round in the same way again.",
+     "hi": "क्योंकि इतने महीनों बाद सूरज और चाँद के ग्रहण फिर उसी तरह आते हैं।"
+    },
+    {
+     "ur": "یعنی جس کے پاس یہ box تھا، اسے پہلے سے پتا تھا کہ سورج کب چھپے گا۔",
+     "en": "So whoever had this box knew beforehand when the Sun would go dark.",
+     "hi": "यानी जिसके पास ये बॉक्स था, उसे पहले से पता था कि सूरज कब छुपेगा।"
+    },
+    {
+     "ur": "دو ہزار سال پہلے۔ نہ بجلی، نہ screen۔",
+     "en": "Two thousand years ago. No electricity, no screen.",
+     "hi": "दो हज़ार साल पहले। न बिजली, न स्क्रीन।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "planet",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "gears",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "planet",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    }
+   ],
+   "title_en": "The Sky in a Box"
+  },
+  {
+   "key": "lost",
+   "sources": [
+    "sciam",
+    "mech"
+   ],
+   "lines": [
+    {
+     "ur": "اور پھر یہ علم غائب ہو گیا۔",
+     "en": "And then this knowledge disappeared.",
+     "hi": "और फिर ये इल्म ग़ायब हो गया।"
+    },
+    {
+     "ur": "Europe میں ایسی باریک گھڑیاں دوبارہ بنیں تو ہزار سال سے بھی زیادہ گزر چکے تھے۔",
+     "en": "When clocks this fine were made again in Europe, more than a thousand years had passed.",
+     "hi": "यूरोप में ऐसी बारीक घड़ियाँ दोबारा बनीं तो हज़ार साल से भी ज़्यादा गुज़र चुके थे।"
+    },
+    {
+     "ur": "سوچیں، کسی نے یہ سب سیکھا، ایک ایک دانت ہاتھ سے کاٹا، ایک millimetre کا۔",
+     "en": "Think of it, somebody learned all this and cut each tooth by hand, one millimetre long.",
+     "hi": "सोचें, किसी ने ये सब सीखा, एक एक दाँत हाथ से काटा, एक मिलीमीटर का।"
+    },
+    {
+     "ur": "پھر وہ مشین ایک جہاز پر رکھی گئی، اور جہاز ڈوب گیا۔",
+     "en": "Then the machine was put on a ship, and the ship went down.",
+     "hi": "फिर वो मशीन एक जहाज़ पर रखी गई, और जहाज़ डूब गया।"
+    },
+    {
+     "ur": "شاید ایسی اور بھی مشینیں تھیں۔ لیکن ہمیں آج تک صرف یہی ایک ملی ہے۔",
+     "en": "Perhaps there were others like it. But to this day we have found only this one.",
+     "hi": "शायद ऐसी और भी मशीनें थीं। लेकिन हमें आज तक सिर्फ़ यही एक मिली है।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "gears",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "castle",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "hourglass",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ],
+   "title_en": "A Thousand Years of Silence"
+  },
+  {
+   "key": "maker",
+   "sources": [
+    "sciam",
+    "mech",
+    "wreck"
+   ],
+   "lines": [
+    {
+     "ur": "بنانے والے کا نام آج تک کسی کو نہیں پتا۔",
+     "en": "To this day nobody knows the maker's name.",
+     "hi": "बनाने वाले का नाम आज तक किसी को नहीं पता।"
+    },
+    {
+     "ur": "ہمارے پاس بیاسی ٹکڑے ہیں۔ باقی شاید اب بھی سمندر میں ہوں۔",
+     "en": "We have eighty-two pieces. The rest may still be in the sea.",
+     "hi": "हमारे पास बयासी टुकड़े हैं। बाक़ी शायद अब भी समुंदर में हों।"
+    },
+    {
+     "ur": "Stais نے جو کہا تھا، وہ سچ نکلا۔ لیکن اسے سب نے مانا بہت دیر سے۔",
+     "en": "What Stais had said turned out to be true. But it took the world a long time to accept it.",
+     "hi": "स्टाइस ने जो कहा था, वो सच निकला। लेकिन उसे सब ने माना बहुत देर से।"
+    },
+    {
+     "ur": "اور Elias؟ وہ تو sponge نکالنے گیا تھا۔ اسے لگا اس نے لاشیں دیکھی ہیں۔",
+     "en": "And Elias? He had gone down for sponges. He thought he had seen dead men.",
+     "hi": "और इलियास? वो तो स्पंज निकालने गया था। उसे लगा उसने लाशें देखी हैं।"
+    },
+    {
+     "ur": "اصل میں اس نے دنیا کا سب سے پرانا computer ڈھونڈ لیا تھا۔",
+     "en": "In truth he had found what is often called the oldest computer in the world.",
+     "hi": "असल में उसने दुनिया का सबसे पुराना कंप्यूटर ढूँढ लिया था।"
+    },
+    {
+     "ur": "آپ کے خیال میں سمندر کے نیچے اور کیا چھپا ہے؟",
+     "en": "What else do you think is hidden under the sea?",
+     "hi": "आपके ख़याल में समुंदर के नीचे और क्या छुपा है?"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "deep_sea",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "gears",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "ocean_ship",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    }
+   ],
+   "title_en": "The Name We Do Not Have"
+  }
+ ],
+ "shorts": [
+  {
+   "slug": "a-stone-with-gears",
+   "title_en": "This Stone Had Gears Inside",
+   "sources": [
+    "sciam"
+   ],
+   "lines": [
+    {
+     "ur": "ایک پتھر جیسی چیز ٹوٹی، اور اندر سے گھڑی جیسے پہیے نکل آئے!",
+     "en": "A lump like a stone broke, and out came wheels like those in a clock!",
+     "hi": "एक पत्थर जैसी चीज़ टूटी, और अंदर से घड़ी जैसे पहिये निकल आए!"
+    },
+    {
+     "ur": "یہ چیز دو ہزار سال پرانی تھی۔",
+     "en": "The thing was two thousand years old.",
+     "hi": "ये चीज़ दो हज़ार साल पुरानी थी।"
+    },
+    {
+     "ur": "یہ انیس سو میں divers کو Greece کے پاس ایک ڈوبے ہوئے جہاز میں ملی تھی۔",
+     "en": "Divers had come across it in 1900, in a sunken ship near Greece.",
+     "hi": "ये उन्नीस सौ में डाइवर्ज़ को ग्रीस के पास एक डूबे हुए जहाज़ में मिली थी।"
+    },
+    {
+     "ur": "لیکن اس وقت ایسی مشین کون بنا سکتا تھا؟",
+     "en": "But who could build such a machine back then?",
+     "hi": "लेकिन उस वक़्त ऐसी मशीन कौन बना सकता था?"
+    },
+    {
+     "ur": "X-ray ہوا تو اندر تیس پہیے نظر آئے۔",
+     "en": "An X-ray showed thirty wheels inside.",
+     "hi": "एक्स रे हुआ तो अंदर तीस पहिए नज़र आए।"
+    },
+    {
+     "ur": "یہ چاند کی جگہ بتاتی تھی، اور یہ بھی کہ گرہن کب آئے گا۔",
+     "en": "It showed the place of the Moon, and when an eclipse would come.",
+     "hi": "ये चाँद की जगह बताती थी, और ये भी कि ग्रहण कब आएगा।"
+    },
+    {
+     "ur": "ایسی مشین دوبارہ ایک ہزار سال سے بھی زیادہ بعد بنی۔",
+     "en": "Machines like it came again only more than a thousand years later.",
+     "hi": "ऐसी मशीन दोबारा एक हज़ार साल से भी ज़्यादा बाद बनी।"
+    },
+    {
+     "ur": "اس کا بنانے والا کون تھا؟ آج تک کسی کو پکا نہیں پتا۔",
+     "en": "Who made it? To this day nobody knows for sure.",
+     "hi": "इसका बनाने वाला कौन था? आज तक किसी को पक्का नहीं पता।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "gears",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "deep_sea",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "laboratory",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "gears",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "slug": "the-diver-who-ran",
+   "title_en": "He Saw Dead People Under the Sea",
+   "sources": [
+    "wreck",
+    "mech",
+    "sciam"
+   ],
+   "lines": [
+    {
+     "ur": "غوطہ خور ڈرا ہوا اوپر آیا۔ نیچے لاشوں کا ڈھیر ہے!",
+     "en": "The diver came up in fear. There is a heap of dead bodies down there!",
+     "hi": "ग़ोताख़ोर डरा हुआ ऊपर आया। नीचे लाशों का ढेर है!"
+    },
+    {
+     "ur": "نام تھا Elias، اور یہ Greece کے پاس کا سمندر تھا، انیس سو میں۔",
+     "en": "His name was Elias, and this was the sea near Greece, in 1900.",
+     "hi": "नाम था इलियास, और ये ग्रीस के पास का समुंदर था, उन्नीस सौ में।"
+    },
+    {
+     "ur": "captain کو یقین نہیں آیا۔ وہ خود کودا، اور bronze کا ایک ہاتھ لے کر واپس آیا۔",
+     "en": "The captain did not believe him. He dived himself, and came back with an arm of bronze.",
+     "hi": "कैप्टन को यक़ीन नहीं आया। वो ख़ुद कूदा, और ब्रॉन्ज़ का एक हाथ ले कर वापस आया।"
+    },
+    {
+     "ur": "وہ لاشیں نہیں، statues تھے، دو ہزار سال پرانے جہاز کے ساتھ ڈوبے ہوئے۔",
+     "en": "They were not bodies but statues, sunk with a ship two thousand years ago.",
+     "hi": "वो लाशें नहीं, स्टैचूज़ थे, दो हज़ार साल पुराने जहाज़ के साथ डूबे हुए।"
+    },
+    {
+     "ur": "اور ان کے ساتھ ایک گندا سا پتھر۔ museum میں وہ ٹوٹا، تو اندر سے گھڑی جیسا پہیہ نکلا۔",
+     "en": "And with them was a dirty lump. In the museum it broke, and inside was a wheel like one in a clock.",
+     "hi": "और उनके साथ एक गंदा सा पत्थर। म्यूज़ियम में वो टूटा, तो अंदर से घड़ी जैसा पहिया निकला।"
+    },
+    {
+     "ur": "آج لوگ اسے دنیا کا سب سے پرانا computer کہتے ہیں۔",
+     "en": "Today people call it the oldest computer in the world.",
+     "hi": "आज लोग इसे दुनिया का सबसे पुराना कंप्यूटर कहते हैं।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "deep_sea",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "ocean_ship",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "deep_sea",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "gears",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  }
+ ],
+ "id": "antikythera-computer-from-the-sea",
+ "category_slug": "science-universe",
+ "title_en": "Antikythera: The 2,000-Year-Old Computer",
+ "title_hi": "समंदर से निकला 2,000 साल पुराना कंप्यूटर!",
+ "summary_en": "Divers found a green lump in an ancient shipwreck. Inside were bronze gears that could predict eclipses. This film follows the people who needed a hundred years to understand it.",
+ "keywords": [
+  "Antikythera mechanism",
+  "ancient computer",
+  "shipwreck",
+  "ancient Greece",
+  "eclipse",
+  "lost technology",
+  "science documentary"
+ ],
+ "origin": "curated",
+ "replaces": "",
+ "subject": "Antikythera Mechanism",
+ "priority": 3,
+ "cast": [
+  {
+   "name": "Price",
+   "who": "commander"
+  },
+  {
+   "name": "Elias",
+   "who": ""
+  },
+  {
+   "name": "Stais",
+   "who": ""
+  },
+  {
+   "name": "captain",
+   "who": ""
+  }
+ ]
+}

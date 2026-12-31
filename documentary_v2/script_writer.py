@@ -14,7 +14,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
-from documentary_v2 import knowledge, packs, research as R
+from documentary_v2 import everyday, geography, hindustani, knowledge, letters, packs, research as R
 from documentary_v2.episode_planner import plan_documentary_episodes
 from documentary_v2.topic_engine import TopicCandidate, evaluate_candidate, load_topic_history, normalize_title
 
@@ -25,13 +25,13 @@ SCENES = {
 FIT = {"history-civilizations": ("ancient_city", "excavation", "desert_pyramid", "archive", "ocean_ship", "mountains", "globe", "great_bath"), "mystery-unsolved": ("archive", "ocean_ship", "mountains", "mountains:polar", "globe", "excavation", "desert_pyramid", "radio_dishes"), "science-universe": ("planet", "globe", "radio_dishes", "star_orbits", "spacetime", "black_hole", "merger", "archive"),
        "real-stories-events": ("archive", "ocean_ship", "modern_city", "mountains", "mountains:polar", "mountains:volcano", "globe", "factory"), "business-billionaires": ("modern_city", "factory", "archive", "ocean_ship", "globe"), "hidden-world-geography": ("mountains", "mountains:volcano", "mountains:polar", "ocean_ship", "globe", "desert_pyramid", "excavation", "archive")}
 WANTED = {"history-civilizations": "ancient cities, empires, monuments, inventions of the past", "mystery-unsolved": "real unsolved historical mysteries, lost ships, unexplained places (no conspiracy theories)", "science-universe": "planets, space missions, physics and astronomy discoveries", "real-stories-events": "famous real expeditions, disasters, rescues and engineering events that ended before 2010", "business-billionaires": "histories of famous companies, trade routes and industries (not the private lives of living people)", "hidden-world-geography": "extreme, remote or strange real places on Earth"}
-STYLE = "ur is narration in the everyday Urdu people speak in Pakistan, never formal or literary: warm, clear, short sentences, no headings. Write Urdu words in Urdu script. Write common English words (such as discovery, system, pressure, scientists, record) and foreign names in English letters inside the sentence, about 1 word in 5. Example: ذرا imagine کریں، ایک شہر جہاں ہر گھر میں اپنا water system تھا۔ Write every number in Urdu words in Urdu script. hi is the same in simple Hindi, only Devanagari. en is plain English with digits. en and hi must say exactly what ur says."
+STYLE = "You write the narration of a true documentary that people cannot stop listening to. It is spoken by one voice to one listener. Tell a story, never list facts: somebody wants something, something stands in the way, it gets worse, it ends. Short spoken lines of 5 to 20 words, very short ones beside longer ones, words a twelve year old knows. Every line follows from the one before (but, so, then, because of that) and tells something new and concrete that one can picture. A name or a technical word comes with who or what it is. The listener is spoken to now and then ('Now think: ...'). A question only where the next line answers it, at most one in a chapter. Never: greetings, words about the film or the story itself, empty lines such as 'everything changed', a feeling, motive, person, sentence, cause or number that the facts do not give, an unnamed 'explorer', 'traveller' or 'man' made up as a hero, or the words I, my, our. If no person is named in the facts, the story follows the thing itself."
 PARTS_AT = 27      # verified facts one 180-240 second film can carry without dropping anything
 
 
 def arr(item: dict[str, Any], lo: int, hi: int) -> dict[str, Any]: return {"type": "array", "items": item, "minItems": lo, "maxItems": hi}
 def obj(**p: Any) -> dict[str, Any]: return {"type": "object", "properties": p, "required": list(p), "additionalProperties": False}
-LINE = obj(ur=STR, en=STR, hi=STR)
+LINE = obj(en=STR, facts=arr({"type": "integer"}, 0, 4))
 
 
 def log(*a: Any) -> None: print(f"[writer {time.strftime('%H:%M:%S')}]", *a, flush=True)
@@ -45,7 +45,7 @@ def choose(w: Any, slug: str, history: list[dict[str, Any]], avoided: Any, manua
     """Up to three researched subjects, best first. `bank` comes from Wikipedia's categories, already in order of real interest."""
     if manual: names = [manual]
     elif bank:      # Wikipedia's categories wander off now and then, so the model reads the list once before anything is researched
-        fit = set(w.json(f"Category of today's documentary: {WANTED.get(slug, slug)}. Which of these subjects belong to this category and give one concrete, visual, surprising true story that suits all ages? Leave out broad topics, ordinary countries and cities, people, fiction, religion and current politics.\n" + "\n".join(f"{i}. {n}" for i, n in enumerate(bank, 1)), obj(numbers=arr({"type": "integer"}, 0, len(bank))), temperature=0, max_tokens=300)["numbers"])
+        fit = set(w.json(f"Category of today's documentary: {WANTED.get(slug, slug)}. Which of these subjects belong to this category and give one concrete, visual, surprising true story that suits all ages? It must be one event, expedition, discovery, accident, building, animal or strange place that can be told as a story: something happened to somebody, it got worse or stranger, and it ended. Leave out broad topics, countries, states, regions, cities, empires, wars, whole companies without one dramatic turn, lists, people, fiction, religion and current politics.\n" + "\n".join(f"{i}. {n}" for i, n in enumerate(bank, 1)), obj(numbers=arr({"type": "integer"}, 0, len(bank))), temperature=0, max_tokens=300)["numbers"])
         names = [n for i, n in enumerate(bank, 1) if i in fit]; REFUSED.extend(n for i, n in enumerate(bank, 1) if i not in fit); log(f"{len(names)} of {len(bank)} listed subjects fit: {', '.join(names)}")
     else:
         past = [str(h.get("topic", "")) for h in history][-60:]
@@ -88,42 +88,98 @@ def collect_facts(w: Any, art: dict[str, Any], second: list[dict[str, str]]) -> 
     return facts
 
 
-def show(facts: list[dict[str, Any]]) -> str: return "\n".join(f"{f['id']}. {f['claim']}" + ("" if f["status"] == "established" else f" [{f['status']}: say so]") for f in facts)
+def show(facts: list[dict[str, Any]], words: bool = False) -> str: return "\n".join(f"{f['id']}. {f['claim']}" + (f" (the source: \"{f['quote']}\")" if words and f.get("quote") else "") + ("" if f["status"] == "established" else f" [{f['status']}: say so]") for f in facts)
 
 
 # ------------------------------------------------------------------ narration
-def line_faults(lines: list[dict[str, str]], allowed: set[str]) -> list[str]:
-    out = []
-    for i, x in enumerate(lines, 1):
-        if not packs.spoken_urdu(x["ur"]): out.append(f"line {i}: ur must be Urdu in Urdu script with only some English words")
-        if re.search(r"\d", x["ur"]): out.append(f"line {i}: write numbers in Urdu words in ur")
-        if not packs.HINDI.search(x["hi"]) or packs.URDU.search(x["hi"]): out.append(f"line {i}: hi must be only Devanagari")
-        extra = {n for n in R.numbers(x["en"]) if n not in allowed}
-        if extra: out.append(f"line {i}: the number {', '.join(sorted(extra))} is not in the facts")
-        if len(x["ur"].split()) > 30: out.append(f"line {i}: too long, split it")
-    return out
+EMPTY = re.compile(r"\b(this|the|our) film\b|next (part|chapter|step)|already said|said (this )?already|just think|think about it|story behind|only the beginning|just the beginning|surprising fact|is an estimate|what happened next|something new|(is|became|become|got|grew) (very |so )?(big|huge|large)\.?$|moving on new paths|answers itself|game of money|where will (all )?this go|a huge secret|now before you|did all this happen|a new journey (began|started)|time changed and|just a small dream|not just .{3,40} but a (very )?(big|great)|look at these things|where is all this going|part of (our|everyone.s) (daily )?lives|this story (begins|starts|started)|do you know how|everything changed|stunned to see|based on (true |real )?facts", re.I)
 
 
-def checked(w: Any, lines: list[dict[str, str]], facts: list[dict[str, Any]]) -> list[int]:
-    """Second reading by the model as a strict fact checker; returns the numbers of unsupported lines."""
-    r = w.json("You are a strict fact checker. For every script line decide: ok = true only if each factual statement in it is supported by the facts, the Urdu and the English say the same thing, and nothing is exaggerated. Questions, greetings and plain reflections without a new factual claim are ok.\nFACTS:\n" + show(facts) + "\nLINES:\n" + "\n".join(f"{i}. UR: {x['ur']} | EN: {x['en']}" for i, x in enumerate(lines, 1)), obj(lines=arr(obj(line={"type": "integer"}, ok={"type": "boolean"}, why=STR), len(lines), len(lines))), temperature=0, max_tokens=900)["lines"]
-    return [x["line"] for x in r if not x["ok"] and 1 <= x["line"] <= len(lines)]
+HOLLOW = re.compile(r"(?:(?:and|so|then|but|now)[, ]+)*what (?:was|is|were) (?:it|that|this|there|strange|inside|hidden inside)\?$|(?:(?:and|so|then|but)[, ]+)*what (?:happened|did (?:he|she|they) (?:say|find|see|do))\?$", re.I)      # Zaib, 30 December 2026: the storytelling was not right; the same question stood in every chapter
 
 
-def write_lines(w: Any, task: str, facts: list[dict[str, Any]], lo: int, hi: int, n: tuple[int, int]) -> list[dict[str, str]]:
-    """Narration for one chapter or Short: right length, clean script, every figure and claim sourced."""
-    allowed = set().union(*(R.numbers(f["claim"] + " " + f["quote"]) for f in facts)); base = f"{STYLE}\nUse ONLY these facts, invent nothing, do not add numbers, names or causes that are not here:\n{show(facts)}\n\n{task}\nLength: {lo} to {hi} Urdu words in total, in {n[0]} to {n[1]} lines."; note = ""; best: list[dict[str, str]] = []
-    for attempt in range(4):
-        got = w.json(base + note, obj(lines=arr(LINE, *n)), temperature=.55 + .1 * attempt, max_tokens=1900)["lines"]; faults = line_faults(got, allowed)
-        if not faults and (wrong := checked(w, got, facts)): faults = [f"line {i}: not supported by the facts, or Urdu and English differ" for i in wrong]
-        bad = {int(re.search(r"\d+", f).group()) for f in faults}; good = [x for i, x in enumerate(got, 1) if i not in bad]
-        if packs.words(good) > packs.words(best): best = good
-        count = packs.words(got)
-        if not faults and lo * .92 <= count <= hi * 1.12: return got
-        if not lo * .92 <= count <= hi * 1.12: faults.append(f"it had {count} Urdu words, it must have {lo} to {hi}")
-        log("rewrite:", "; ".join(faults)[:240]); note = "\n\nYour last version was refused: " + "; ".join(faults) + "\nLast version:\n" + json.dumps(got, ensure_ascii=False)[:2600]
-    if packs.words(best) >= lo * .8: return best
-    raise ValueError("no version of this part passed the fact check")
+WE = re.compile(r"\b(I|[Mm]y|[Mm]e|[Oo]urs?|[Mm]yself)\b")
+CAPITAL = re.compile(r"(?<![.!?:] )(?<!^)(?<!\")\b[A-Z][a-z]{2,}")
+KNOWN = set("January February March April May June July August September October November December Monday Tuesday Wednesday Thursday Friday Saturday Sunday Earth Moon Sun God English American British French German Russian Chinese Indian Pakistani European Asian African Dutch Spanish Italian Japanese Roman Greek Now Then But And So".split())
+
+
+def line_faults(line: dict[str, Any], allowed: set[str], source: str) -> str:
+    """What is wrong with one English line, found without asking anybody."""
+    en = line["en"].strip()
+    if extra := {n for n in R.numbers(en) if n not in allowed}: return f"the number {', '.join(sorted(extra))} is not in the facts"
+    if new := [n for n in dict.fromkeys(CAPITAL.findall(en)) if n not in KNOWN and n.lower() not in source]: return f"the name {', '.join(new)} is not in the facts"
+    if geography.needs_owner(en): return "leave this place out; the owner decides about it"
+    if WE.search(re.sub(r"[\"'“].*?[\"'”](?!\w)", "", en)): return "nobody tells this about himself; say who it was, from the facts"
+    if packs.VAGUE.search(en): return "it says nothing in particular; name the person, thing, place or number from the facts"
+    if EMPTY.search(en): return "an empty phrase, or words about the film itself; tell what happened instead"
+    if HOLLOW.match(en): return "every film asks this; say what was seen, done or feared instead"
+    return "too long, say it in at most 20 words" if len(en.split()) > 28 else ""
+
+
+def ground(facts: list[dict[str, Any]]) -> str:
+    """Every question about one film begins with the same words, so the machine reads them once and not twenty times."""
+    return f"{STYLE}\n\nFACTS, the only things that may be told:\n{show(facts, True)}\n\n"
+
+
+def checked(w: Any, lines: list[dict[str, Any]], facts: list[dict[str, Any]]) -> dict[int, str]:
+    """Second reading by the model as a strict fact checker; returns only the unsupported lines and what is wrong with them."""
+    r = w.json(ground(facts) + "Now you are a strict fact checker. List every script line that tells something the facts do not support: a person, a motive, a feeling, words somebody said, a cause, a size, a time or an event that is not there, or an exaggeration. Questions and plain reflections that claim nothing new are fine. why: what is not in the facts, in at most 15 words. An empty list means that all is right.\nLINES:\n" + "\n".join(f"{i}. {x['en']}" for i, x in enumerate(lines, 1)), obj(wrong=arr(obj(line={"type": "integer"}, why=STR), 0, len(lines))), temperature=0, max_tokens=700)["wrong"]
+    return {x["line"]: str(x["why"]).strip()[:160] for x in r if 1 <= x["line"] <= len(lines)}
+
+
+def told(line: dict[str, Any], before: list[dict[str, Any]]) -> bool:
+    """Has the film said this already? The same wording, or the same figures about the same thing."""
+    plain = lambda t: re.sub(r"[^a-z0-9 ]", "", t.lower()); a = plain(line["en"]); names = {x for x in a.split() if len(x) > 4}
+    return any(packs.retold(line["en"], o["en"]) or packs.SequenceMatcher(None, a, plain(o["en"])).ratio() > .68 or ((n := R.numbers(line["en"])) and n <= R.numbers(o["en"]) and len(names & set(plain(o["en"]).split())) >= .6 * max(1, len(names))) for o in before)
+
+
+def untold(facts: list[dict[str, Any]], lines: list[dict[str, str]]) -> list[dict[str, Any]]:
+    """Facts that no line has told yet. Naming one is what gets a small model off the fact it keeps repeating."""
+    return [f for f in facts if not told({"en": f["claim"]}, lines)]
+
+
+def answers_nothing(line: dict[str, str], previous: dict[str, str] | None) -> bool:
+    """"No, ..." and "Yes, ..." make sense only straight after a question."""
+    return bool(re.match(r"(yes|no),", line["en"].strip(), re.I)) and not (previous and previous["en"].strip().endswith("?"))
+
+
+def asks(line: dict[str, str]) -> bool:
+    return line["en"].strip().endswith("?")
+
+
+def count(lines: list[dict[str, Any]]) -> int: return sum(len(x["en"].split()) for x in lines)
+
+
+def mend(w: Any, lines: list[dict[str, Any]], facts: list[dict[str, Any]], before: list[dict[str, Any]], title: str, lo: int, start: bool = False, hold: str = "") -> list[dict[str, Any]]:
+    """One chapter or Short, in English, until every line is sourced and says something new. Good lines stay; a line that stays wrong goes."""
+    allowed = set().union(*(R.numbers(f["claim"] + " " + f.get("quote", "")) for f in facts)); source = " ".join(f["claim"] + " " + f.get("quote", "") for f in facts).lower() + " " + title.lower(); passed: set[str] = set(); grown = 0
+    for attempt in range(5):
+        faults: dict[int, str] = {}
+        for i, x in enumerate(lines, 1):
+            if told(x, before + lines[:i - 1]): faults[i] = "already told"
+            elif answers_nothing(x, (before + lines[:i - 1] or [None])[-1]): faults[i] = "it answers a question that nobody asked"
+            elif asks(x) and (asks((before + lines[:i - 1] or [{"en": ""}])[-1]) or sum(map(asks, before + lines[:i - 1])) > .2 * len(before + lines)): faults[i] = "too many questions; tell what happened"
+            elif i == 1 and start and (hook := everyday.weak_hook({"en": x["en"], "ur": ""})): faults[i] = hook
+            elif x["en"] not in passed and (why := line_faults(x, allowed, source)): faults[i] = why
+        fresh = [i for i, x in enumerate(lines, 1) if i not in faults and x["en"] not in passed]
+        if fresh:
+            wrong = checked(w, [lines[i - 1] for i in fresh], facts)
+            for k, i in enumerate(fresh, 1):
+                if k in wrong: faults[i] = f"not in the facts: {wrong[k]}"
+                else: passed.add(lines[i - 1]["en"])
+        if faults: log("rewrite:", "; ".join(f"{lines[i - 1]['en']} ({y})" for i, y in faults.items())[:700])
+        short = lo - count([x for i, x in enumerate(lines, 1) if i not in faults]) > 12
+        if attempt == 4 or not faults and (not short or grown > 1): break
+        spare = [f for f in untold(facts, before + lines) if f["claim"] not in hold]; wish = "\nNot told yet, use these:\n" + show(spare[:5], True) if spare else ""; numbered = "\n".join(f"{i}. {x['en']}" for i, x in enumerate(lines, 1))
+        if faults and attempt < 3:
+            bad = sorted(faults); got = w.json(ground(facts) + f"{hold}\nWhat the listener heard before: {' '.join(x['en'] for x in before[-3:]) or 'nothing'}\nThis part of '{title}':\n{numbered}\n\nWrite only these lines again, in this order, so that each one fits between its neighbours and is true:\n" + "\n".join(f"line {i}: {faults[i]}" for i in bad) + wish, obj(lines=arr(LINE, len(bad), len(bad))), temperature=.5 + .1 * attempt, max_tokens=900)["lines"]
+            for i, x in zip(bad, got): lines[i - 1] = x
+            continue
+        lines = [x for i, x in enumerate(lines, 1) if i not in faults]
+        if lo - count(lines) > 12:
+            grown += 1; more = max(1, min(4, round((lo - count(lines)) / 13))); numbered = "\n".join(f"{i}. {x['en']}" for i, x in enumerate(lines, 1))
+            got = w.json(ground(facts) + f"{hold}\nThis part of '{title}' is too short:\n{numbered or '(nothing yet)'}\n\nWrite {more} more line(s) of 10 to 18 words that stand just before its last line and follow from what is there." + wish, obj(lines=arr(LINE, more, more)), temperature=.6, max_tokens=700)["lines"]; at = max(0, len(lines) - 1); lines[at:at] = got
+    return [x for i, x in enumerate(lines, 1) if x["en"] in passed and i not in faults]
 
 
 # ------------------------------------------------------------------ 3D scene plan
@@ -159,24 +215,58 @@ def scene_plan(w: Any, slug: str, pieces: list[tuple[str, int]]) -> list[list[st
 
 
 # ------------------------------------------------------------------ whole pack
-ARC = ("hook: the most surprising verified fact, then a question the film will answer", "context: where, when and who", "how it began or how it was built", "the central event or achievement", "the human side or the evidence", "the turning point, problem or debate", "what it means today, and a memorable closing thought that answers the opening question")
+ARC = ("hook: inside the strangest moment, with the person it happens to", "how this person came there, what they wanted and what stood against them", "the first step: what they did, built or found", "the moment everything turns, with its biggest numbers", "the price: what went wrong, or who did not believe them", "how it ended for this person and for the others", "what is left of it today, back to the person or thing of the first moment, and a closing thought that answers the opening")
+
+
+OPENINGS = {"number": "Open on the biggest true number of the facts.", "question": "Open with a question about the strangest fact that nobody can leave unanswered.", "scene": "Open inside one moment: what happens, what is seen or heard, as the facts tell it."}
+
+
+def opening() -> str:
+    """How the next script begins: the kind of first sentence that kept most viewers, or the one whose turn it is to be tested."""
+    try: kind = json.loads((Path(__file__).resolve().parents[1] / "data" / "doc_v2" / "growth.json").read_text())["next_film"]["hook_kind"]
+    except (OSError, ValueError, KeyError, TypeError): return ""
+    return OPENINGS.get(kind, "")
+
+
+def example() -> str:
+    """The first chapters of a script written by hand: a small model learns the tone from hearing it, not from rules."""
+    p = json.loads((letters.PACKS / "kodak-invented-its-own-end.json").read_text(encoding="utf-8")) if (letters.PACKS / "kodak-invented-its-own-end.json").exists() else {"chapters": []}
+    return "\n".join(" ".join(x["en"] for x in c["lines"]) for c in p["chapters"][:3])
+
+
+def write_story(w: Any, art: dict[str, Any], facts: list[dict[str, Any]], plan: dict[str, Any], secret: dict[str, Any] | None, tail: str) -> list[dict[str, Any]]:
+    """The whole film in one breath, so that it is one story; then every chapter is checked and mended."""
+    by = {f["id"]: f for f in facts}; hold = f"Kept for chapter 7, never told before it: {secret['claim']}" if secret else ""
+    raw = w.json(ground(facts) + f"The tone, from another film (its facts are not yours):\n{example()}\n\nWrite the film '{plan['title_en']}' about {art['title']}.{tail} It follows {plan['lead']}. 7 chapters of 5 to 7 lines, 75 to 85 words each, 550 words together:\n" + "\n".join(f"{i}) {a}" for i, a in enumerate(ARC, 1)) + "\nThe first line of the film is the hook: the single strangest true thing of all, in 6 to 14 plain words, no date, no greeting." + (" " + opening()).rstrip() + " The second line is another true thing that makes it stranger. The third takes us to the place and the time. Every later chapter opens on a turn, a danger or an odd detail, and every chapter before the last ends on something unfinished that makes one need the next." + (f" Secret: fact {secret['id']} is hinted at in chapter 1 without telling it, and told only near the end of chapter 7." if secret else "") + " title_en of a chapter: 2 to 5 words. facts: the numbers of the facts a line tells, empty for a line that tells none.", obj(chapters=arr(obj(title_en=STR, lines=arr(LINE, 5, 8)), 7, 7)), temperature=.6, max_tokens=3000)["chapters"]
+    chapters: list[dict[str, Any]] = []; before: list[dict[str, Any]] = []
+    for k, c in enumerate(raw):
+        log(f"chapter {k + 1}: {count(c['lines'])} words"); owed = max(0, 74 * k - count(before))      # words the chapters so far fell short by
+        lines = mend(w, c["lines"], facts, before, plan["title_en"], 74 + min(16, owed), start=not k, hold=hold if k < 6 else "")
+        if len(lines) < 3: raise ValueError(f"chapter {k + 1} has only {len(lines)} lines that the facts support")
+        told_here = [by[i] for x in lines for i in x["facts"] if i in by] or use[:2]; before += lines
+        chapters.append({"key": f"c{k + 1}", "title_en": c["title_en"], "lines": lines, "sources": sorted({s for f in told_here for s in f["sources"]})}); log("written:", " ".join(x["en"] for x in lines))
+    return chapters
+
+
+def write_shorts(w: Any, art: dict[str, Any], facts: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    by = {f["id"]: f for f in facts}; shorts = []; begin = (" " + opening()).rstrip()
+    ideas = w.json(ground(facts) + f"Write 2 different vertical Shorts of 35 seconds about {art['title']}: each one single idea, 7 to 9 lines, 90 to 105 words. The first line is the hook: the strangest fact itself in 5 to 12 plain words, no date, no introduction.{begin} The subject is named by the third line. The last line is a strong thought or a question people want to answer. title_en: 4 to 9 English words that make people curious and are true.", obj(shorts=arr(obj(title_en=STR, lines=arr(LINE, 7, 9)), 2, 2)), temperature=.6, max_tokens=1500)["shorts"]
+    for k, s in enumerate(ideas):
+        log(f"short {k + 1}: {s['title_en']}"); lines = mend(w, s["lines"], facts, [], art["title"], 92, start=True)
+        if count(lines) < 70: raise ValueError(f"Short {k + 1} has only {count(lines)} words that the facts support")
+        use = [by[i] for x in lines for i in x["facts"] if i in by] or facts[:2]; shorts.append({"slug": re.sub(r"[^a-z0-9]+", "-", s["title_en"].lower()).strip("-")[:50] or f"short-{k + 1}", "title_en": s["title_en"], "lines": lines, "sources": sorted({x for f in use for x in f["sources"]})})
+    return shorts
 
 
 def build(w: Any, slug: str, art: dict[str, Any], second: list[dict[str, str]], facts: list[dict[str, Any]], part: tuple[int, int] = (1, 1)) -> dict[str, Any]:
-    ids = [f["id"] for f in facts]; by = {f["id"]: f for f in facts}; tail = f" This is part {part[0]} of {part[1]}." if part[1] > 1 else ""
-    plan = w.json(f"Plan a 3.5 minute Urdu documentary about {art['title']}.{tail} Its 7 chapters are: " + "; ".join(f"{i + 1}) {a}" for i, a in enumerate(ARC)) + ".\nGive each chapter 2 to 5 fact numbers; use every fact in the chapter where it fits best; a fact may appear twice only if chapter 1 teases it. title_en: a gripping but honest English title of 4 to 9 words that names the subject. chapter titles: 2 to 5 English words. summary_en: two sentences. keywords: 6 English search phrases.\nFACTS:\n" + show(facts), obj(title_en=STR, summary_en=STR, keywords=arr(STR, 6, 6), chapters=arr(obj(title_en=STR, facts=arr({"type": "integer"}, 2, 6)), 7, 7)), temperature=.4, max_tokens=1000)
-    chosen = [[i for i in dict.fromkeys(c["facts"]) if i in by] for c in plan["chapters"]]; missing = [i for i in ids if not any(i in c for c in chosen)]
-    for i in missing: min(chosen[1:], key=lambda c: (len(c), abs((c[0] if c else i) - i))).append(i)     # nothing verified is dropped
-    chapters = []; said = ""
-    for k, (c, idx) in enumerate(zip(plan["chapters"], chosen)):
-        use = [by[i] for i in idx] or facts[:3]; log(f"chapter {k + 1}: {len(use)} facts")
-        lines = write_lines(w, f"Film: {plan['title_en']}. Write chapter {k + 1} of 7: {ARC[k]}." + (f" The previous chapter ended with: {said}" if said else " Start with a strong first sentence; no greeting.") + " Do not repeat the previous chapter.", use, 70, 82, (4, 7)); said = lines[-1]["ur"]
-        chapters.append({"key": f"c{k + 1}", "title_en": c["title_en"], "lines": lines, "sources": sorted({s for f in use for s in f["sources"]})})
-    ideas = w.json(f"Plan 2 different vertical Shorts from this film. Each has one single idea, its own hook and 2 to 4 fact numbers. title_en: 4 to 9 English words that make people curious and are true.\nFACTS:\n{show(facts)}", obj(shorts=arr(obj(title_en=STR, facts=arr({"type": "integer"}, 2, 4)), 2, 2)), temperature=.5, max_tokens=700)["shorts"]; shorts = []
-    for k, s in enumerate(ideas):
-        use = [by[i] for i in dict.fromkeys(s["facts"]) if i in by] or facts[k:k + 3]; log(f"short {k + 1}: {s['title_en']}")
-        lines = write_lines(w, f"Write the narration of a 35 second Short called '{s['title_en']}' about {art['title']}. The first sentence must stop people from scrolling. Name the subject early. End with a question or a strong last thought.", use, 95, 112, (6, 9))
-        shorts.append({"slug": re.sub(r"[^a-z0-9]+", "-", s["title_en"].lower()).strip("-")[:50] or f"short-{k + 1}", "title_en": s["title_en"], "lines": lines, "sources": sorted({x for f in use for x in f["sources"]})})
+    """First the whole story in English, checked line by line; then the way people say it here (`hindustani`). Writing three spellings at once
+    was more than a free model can do: from 27 to 31 December 2026 it finished nothing."""
+    tail = f" This is part {part[0]} of {part[1]}." if part[1] > 1 else ""
+    plan = w.json(f"A 3.5 minute documentary about {art['title']} is planned.{tail}\nlead: the one person (or small group) named in the facts whom the listener follows from the first line to the last, with a few words on who they are; if the facts name nobody, the ship, animal, city or thing it all happens to. Never invent anybody.\nlead_name: the word by which the narration calls that person, as written in the facts, or empty. lead_who: engineer for a man in working or office life, commander for an older man who leads, villager for a man of the countryside, none for a woman, a group, a child, a thing, or anybody who lived before 1900.\nsecret: the number of the one true fact that surprises most and can wait until the end.\ntitle_en: a gripping but honest English title of 4 to 9 words that names the subject. summary_en: two sentences. keywords: 6 English search phrases.\nFACTS:\n" + show(facts), obj(lead=STR, lead_name=STR, lead_who={"type": "string", "enum": ["engineer", "commander", "villager", "none"]}, secret={"type": "integer"}, title_en=STR, summary_en=STR, keywords=arr(STR, 6, 6)), temperature=.4, max_tokens=600)
+    secret = next((f for f in facts if f["id"] == plan.get("secret")), None) if len(facts) > 14 else None
+    chapters = write_story(w, art, facts, plan, secret, tail); shorts = write_shorts(w, art, facts)
+    title_hi = hindustani.speak(w, chapters + shorts, plan["title_en"], art["title"])
+    if (total := sum(packs.words(c["lines"]) for c in chapters)) < packs.LEAST["film"]: raise ValueError(f"only {total} words, too short for three minutes")
     data = data_shots(art, w, facts)
     if not data: raise ValueError("no map, timeline or chart can be built from verified data")
     looks = scene_plan(w, slug, [(" ".join(x["en"] for x in c["lines"]), 3) for c in chapters + shorts]); used: dict[str, int] = {}; menu = list(FIT.get(slug, tuple(SCENES)))
@@ -190,7 +280,7 @@ def build(w: Any, slug: str, art: dict[str, Any], second: list[dict[str, str]], 
         names = looks[7 + k] + [m for m in menu if m not in looks[7 + k]]; s["shots"] = [shot(n, used, 1.0) for n in (names[0], names[1], names[0], names[2])]
         if k == 0 and "map3d" in data: s["shots"][1] = shot("map3d", {}, 1.0, data["map3d"])
     host = lambda u: R.urlparse(u).netloc.removeprefix("www."); sources = [{"id": "wiki", "title": f"Wikipedia: {art['title']}", "url": art["url"]}] + [{"id": f"src{i + 1}", "title": f"{host(s['url'])}: {s['title']}"[:120], "url": s["url"]} for i, s in enumerate(second)] + ([{"id": "wikidata", "title": f"Wikidata: {art['title']}", "url": f"https://www.wikidata.org/wiki/{art['wikidata']['qid']}"}] if art.get("wikidata", {}).get("qid") else []); suffix = f"-part-{part[0]}" if part[1] > 1 else ""
-    return {"id": re.sub(r"[^a-z0-9]+", "-", plan["title_en"].lower()).strip("-")[:60] + suffix, "subject": art["title"], "category_slug": slug, "title_en": plan["title_en"] + (f" (Part {part[0]} of {part[1]})" if part[1] > 1 else ""), "summary_en": plan["summary_en"], "keywords": [art["title"], *plan["keywords"]], "sources": sources, "facts": [{k: f[k] for k in ("claim", "quote", "sources", "status")} for f in facts], "chapters": chapters, "shorts": shorts, "origin": "local_model"}
+    return {"id": re.sub(r"[^a-z0-9]+", "-", plan["title_en"].lower()).strip("-")[:60] + suffix, "subject": art["title"], "category_slug": slug, "title_en": plan["title_en"] + (f" (Part {part[0]} of {part[1]})" if part[1] > 1 else ""), **({"title_hi": title_hi} if title_hi else {}), "summary_en": plan["summary_en"], "keywords": [art["title"], *plan["keywords"]], "sources": sources, "facts": [{k: f[k] for k in ("claim", "quote", "sources", "status")} for f in facts], "chapters": chapters, "shorts": shorts, "origin": "local_model", **({"cast": [{"name": plan["lead_name"].strip(), "who": plan["lead_who"]}]} if plan.get("lead_who") in ("engineer", "commander", "villager") and plan.get("lead_name", "").strip() and any(plan["lead_name"].strip() in f["claim"] for f in facts) else {})}
 
 
 def write_new_pack(data: Path, day: dict[str, Any], now: datetime, episode: dict[str, Any] | None = None, writer: Any = None, until: float | None = None) -> dict[str, Any]:
@@ -210,7 +300,7 @@ def write_new_pack(data: Path, day: dict[str, Any], now: datetime, episode: dict
                     if len(facts) < 12: raise ValueError(f"only {len(facts)} verified facts")
                     n = math.ceil(len(facts) / PARTS_AT); eps = plan_documentary_episodes(art["title"], slug, 210 if n == 1 else 240 * n, now); n = len(eps); size = math.ceil(len(facts) / n); groups = [facts[i * size:(i + 1) * size] for i in range(n)]; meta = {k: eps[0][k] for k in ("series_topic_id", "episode_id", "part_number", "total_parts")}; part, facts = (1, n), groups[0]
                     small = {k: art[k] for k in ("title", "url", "coordinates", "wikidata")}; backlog = [{**e, "status": "scheduled", "material": {"article": small, "second": [{"title": s["title"], "url": s["url"]} for s in second], "facts": g}} for e, g in zip(eps[1:], groups[1:])]
-                pack = {**build(w, slug, art, second, facts, part), **meta}; used = {s for c in pack["chapters"] + pack["shorts"] for s in c["sources"]} | {s for f in pack["facts"] for s in f["sources"]}
+                pack = {**everyday.mixed_pack(build(w, slug, art, second, facts, part)), **meta}; used = {s for c in pack["chapters"] + pack["shorts"] for s in c["sources"]} | {s for f in pack["facts"] for s in f["sources"]}
                 pack["sources"] = [s for s in pack["sources"] if s["id"] in used or s["id"] == "src1"]; bad = packs.validate(pack) or [x for x in [packs.duplicate_reason(pack, everything, history)] if x]
                 if bad: raise ValueError("; ".join(bad))
                 return {**pack, **({"backlog": backlog} if backlog else {})}

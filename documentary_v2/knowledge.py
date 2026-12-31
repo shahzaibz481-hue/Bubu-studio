@@ -18,7 +18,7 @@ METRE, SQM = "Q11573", "Q25343"
 UNITS = {METRE: (METRE, 1), "Q828224": (METRE, 1000), "Q3710": (METRE, .3048), "Q253276": (METRE, 1609.344), SQM: (SQM, 1), "Q712226": (SQM, 1e6), "Q35852": (SQM, 1e4), "Q232291": (SQM, 2589988.11), "1": ("", 1), "Q199": ("", 1)}
 # property: (chart title, sentence, unit of the normalised value, True when only a dated figure makes sense)
 MEASURES: dict[str, tuple[str, str, str, bool]] = {
-    "P2044": ("Height above sea level", "{s} stands {v} above sea level.", METRE, False),
+    "P2044": ("Elevation", "The elevation of {s} is {v}.", METRE, False),
     "P2048": ("Height", "The height of {s} is {v}.", METRE, False),
     "P4511": ("Depth", "{s} reaches a depth of {v}.", METRE, False),
     "P2043": ("Length", "The length of {s} is {v}.", METRE, False),

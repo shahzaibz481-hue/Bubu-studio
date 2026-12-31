@@ -25,8 +25,11 @@ PAUSE = 6.3            # Wikimedia answers clients without contact details ten t
 _last = [0.0]
 
 
-def fetch(url: str, timeout: int = 25, limit: int = 3_000_000) -> str:
-    """One page. Wikimedia's sites are asked slowly, and again after a "too many requests"."""
+def fetch(url: str, timeout: int = 25, limit: int = 3_000_000) -> str: return fetch_bytes(url, timeout, limit).decode("utf-8", "replace")
+
+
+def fetch_bytes(url: str, timeout: int = 40, limit: int = 40_000_000) -> bytes:
+    """One page or picture. Wikimedia's sites are asked slowly, and again after a "too many requests"."""
     if not WIKIMEDIA.match(url): return _open(url, timeout, limit)
     for attempt in range(6):
         time.sleep(max(0.0, _last[0] + PAUSE - time.monotonic())); _last[0] = time.monotonic()
@@ -37,8 +40,8 @@ def fetch(url: str, timeout: int = 25, limit: int = 3_000_000) -> str:
     raise OSError("unreachable")
 
 
-def _open(url: str, timeout: int, limit: int) -> str:
-    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout) as r: return r.read(limit).decode("utf-8", "replace")
+def _open(url: str, timeout: int, limit: int) -> bytes:
+    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout) as r: return r.read(limit)
 
 
 def api(**q: Any) -> dict[str, Any]:

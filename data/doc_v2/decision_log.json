@@ -1,0 +1,731 @@
+[
+  {
+    "production_id": "style-sample-1-202612251432",
+    "action": "approve",
+    "reviewer": "Zaib (repository owner)",
+    "notes": "Approved in the project chat on 2026-12-25: volume 2x, more colourful, the rest is fine.",
+    "timestamp": "2026-12-25T15:38:45.373767+00:00",
+    "publishing_enabled": false,
+    "publishing_triggered": false
+  },
+  {
+    "production_id": "doc2-20261225-business-bil-65565d7f",
+    "action": "approve",
+    "reviewer": "shahzaibz481-hue",
+    "notes": "",
+    "timestamp": "2026-12-25T22:29:06.313470+00:00",
+    "publishing_enabled": false,
+    "publishing_triggered": false
+  },
+  {
+    "production_id": "doc2-20261225-business-bil-65565d7f-part-01",
+    "action": "approve",
+    "reviewer": "shahzaibz481-hue",
+    "notes": "Decided together with the main documentary",
+    "timestamp": "2026-12-25T22:29:06.318603+00:00",
+    "publishing_enabled": false,
+    "publishing_triggered": false
+  },
+  {
+    "production_id": "doc2-20261225-business-bil-65565d7f-part-02",
+    "action": "approve",
+    "reviewer": "shahzaibz481-hue",
+    "notes": "Decided together with the main documentary",
+    "timestamp": "2026-12-25T22:29:06.322410+00:00",
+    "publishing_enabled": false,
+    "publishing_triggered": false
+  },
+  {
+    "production_id": "doc2-20261225-business-bil-65565d7f-part-03",
+    "action": "approve",
+    "reviewer": "shahzaibz481-hue",
+    "notes": "Decided together with the main documentary",
+    "timestamp": "2026-12-25T22:29:06.326075+00:00",
+    "publishing_enabled": false,
+    "publishing_triggered": false
+  },
+  {
+    "production_id": "doc2-20261225-business-bil-65565d7f-part-04",
+    "action": "approve",
+    "reviewer": "shahzaibz481-hue",
+    "notes": "Decided together with the main documentary",
+    "timestamp": "2026-12-25T22:29:06.342790+00:00",
+    "publishing_enabled": false,
+    "publishing_triggered": false
+  },
+  {
+    "production_id": "doc2-20261225-business-bil-65565d7f-part-05",
+    "action": "approve",
+    "reviewer": "shahzaibz481-hue",
+    "notes": "Decided together with the main documentary",
+    "timestamp": "2026-12-25T22:29:06.346373+00:00",
+    "publishing_enabled": false,
+    "publishing_triggered": false
+  },
+  {
+    "production_id": "doc2-20261225-business-bil-65565d7f-part-06",
+    "action": "approve",
+    "reviewer": "shahzaibz481-hue",
+    "notes": "Decided together with the main documentary",
+    "timestamp": "2026-12-25T22:29:06.349926+00:00",
+    "publishing_enabled": false,
+    "publishing_triggered": false
+  },
+  {
+    "production_id": "doc2-20261225-business-bil-65565d7f-short-01",
+    "action": "approve",
+    "reviewer": "shahzaibz481-hue",
+    "notes": "",
+    "timestamp": "2026-12-26T03:29:25.058792+00:00",
+    "publishing_enabled": false,
+    "publishing_triggered": false
+  },
+  {
+    "production_id": "doc2-20261225-business-bil-65565d7f",
+    "action": "approve",
+    "reviewer": "shahzaibz481-hue",
+    "notes": "",
+    "timestamp": "2026-12-26T04:20:11.355123+00:00",
+    "publishing_enabled": false,
+    "publishing_triggered": false
+  },
+  {
+    "production_id": "doc2-20261225-business-bil-65565d7f-short-01",
+    "action": "approve",
+    "reviewer": "shahzaibz481-hue",
+    "notes": "",
+    "timestamp": "2026-12-26T04:20:11.364206+00:00",
+    "publishing_enabled": false,
+    "publishing_triggered": false
+  },
+  {
+    "production_id": "doc2-20261225-business-bil-65565d7f-short-02",
+    "action": "approve",
+    "reviewer": "shahzaibz481-hue",
+    "notes": "",
+    "timestamp": "2026-12-26T04:20:11.378390+00:00",
+    "publishing_enabled": false,
+    "publishing_triggered": false
+  },
+  {
+    "production_id": "doc2-20261225-business-bil-65565d7f-part-01",
+    "action": "approve",
+    "reviewer": "shahzaibz481-hue",
+    "notes": "",
+    "timestamp": "2026-12-26T04:20:11.390694+00:00",
+    "publishing_enabled": false,
+    "publishing_triggered": false
+  },
+  {
+    "production_id": "doc2-20261225-business-bil-65565d7f-part-02",
+    "action": "approve",
+    "reviewer": "shahzaibz481-hue",
+    "notes": "",
+    "timestamp": "2026-12-26T04:20:11.400555+00:00",
+    "publishing_enabled": false,
+    "publishing_triggered": false
+  },
+  {
+    "production_id": "doc2-20261225-business-bil-65565d7f-part-03",
+    "action": "approve",
+    "reviewer": "shahzaibz481-hue",
+    "notes": "",
+    "timestamp": "2026-12-26T04:20:11.426689+00:00",
+    "publishing_enabled": false,
+    "publishing_triggered": false
+  },
+  {
+    "production_id": "doc2-20261225-business-bil-65565d7f-part-04",
+    "action": "approve",
+    "reviewer": "shahzaibz481-hue",
+    "notes": "",
+    "timestamp": "2026-12-26T04:20:11.434390+00:00",
+    "publishing_enabled": false,
+    "publishing_triggered": false
+  },
+  {
+    "production_id": "doc2-20261225-business-bil-65565d7f-part-05",
+    "action": "approve",
+    "reviewer": "shahzaibz481-hue",
+    "notes": "",
+    "timestamp": "2026-12-26T04:20:11.446509+00:00",
+    "publishing_enabled": false,
+    "publishing_triggered": false
+  },
+  {
+    "production_id": "doc2-20261225-business-bil-65565d7f-part-06",
+    "action": "approve",
+    "reviewer": "shahzaibz481-hue",
+    "notes": "",
+    "timestamp": "2026-12-26T04:20:11.462643+00:00",
+    "publishing_enabled": false,
+    "publishing_triggered": false
+  },
+  {
+    "production_id": "doc2-20261225-business-bil-65565d7f",
+    "action": "approve",
+    "reviewer": "shahzaibz481-hue",
+    "notes": "Approved by the owner in the project thread on 2026-12-26 12:10 UTC (message cmsg_01XxhiA7xixTGwewFnFSjnf2HjJk51UZPwwtQJyn1CCR29), recorded by Claude, not through the dashboard.",
+    "timestamp": "2026-12-26T12:20:52.390717+00:00",
+    "publishing_enabled": false,
+    "publishing_triggered": false
+  },
+  {
+    "production_id": "doc2-20261225-business-bil-65565d7f-part-06",
+    "action": "approve",
+    "reviewer": "shahzaibz481-hue",
+    "notes": "",
+    "timestamp": "2026-12-26T12:23:59.357793+00:00",
+    "publishing_enabled": false,
+    "publishing_triggered": false
+  },
+  {
+    "production_id": "doc2-20261226-hidden-world-711a4be7",
+    "action": "reject",
+    "reviewer": "shahzaibz481-hue",
+    "notes": "Rejected by the owner in the project thread on 2026-12-26 15:58 UTC (message cmsg_01XxhiA7xixTGwewFnFSjnf2FtbwX79ax2W8Gv1qWmDNKU), recorded by Claude, not through the dashboard: the pictures are the same as in the film before.",
+    "timestamp": "2026-12-26T15:59:53.015395+00:00",
+    "publishing_enabled": false,
+    "publishing_triggered": false
+  },
+  {
+    "production_id": "doc2-20261226-hidden-world-711a4be7-part-01",
+    "action": "reject",
+    "reviewer": "shahzaibz481-hue",
+    "notes": "Rejected by the owner in the project thread on 2026-12-26 15:58 UTC (message cmsg_01XxhiA7xixTGwewFnFSjnf2FtbwX79ax2W8Gv1qWmDNKU), recorded by Claude, not through the dashboard: the pictures are the same as in the film before.",
+    "timestamp": "2026-12-26T15:59:53.033915+00:00",
+    "publishing_enabled": false,
+    "publishing_triggered": false
+  },
+  {
+    "production_id": "doc2-20261226-hidden-world-711a4be7-part-02",
+    "action": "reject",
+    "reviewer": "shahzaibz481-hue",
+    "notes": "Rejected by the owner in the project thread on 2026-12-26 15:58 UTC (message cmsg_01XxhiA7xixTGwewFnFSjnf2FtbwX79ax2W8Gv1qWmDNKU), recorded by Claude, not through the dashboard: the pictures are the same as in the film before.",
+    "timestamp": "2026-12-26T15:59:53.047096+00:00",
+    "publishing_enabled": false,
+    "publishing_triggered": false
+  },
+  {
+    "production_id": "doc2-20261226-hidden-world-711a4be7-part-03",
+    "action": "reject",
+    "reviewer": "shahzaibz481-hue",
+    "notes": "Rejected by the owner in the project thread on 2026-12-26 15:58 UTC (message cmsg_01XxhiA7xixTGwewFnFSjnf2FtbwX79ax2W8Gv1qWmDNKU), recorded by Claude, not through the dashboard: the pictures are the same as in the film before.",
+    "timestamp": "2026-12-26T15:59:53.059796+00:00",
+    "publishing_enabled": false,
+    "publishing_triggered": false
+  },
+  {
+    "production_id": "doc2-20261226-hidden-world-711a4be7-part-04",
+    "action": "reject",
+    "reviewer": "shahzaibz481-hue",
+    "notes": "Rejected by the owner in the project thread on 2026-12-26 15:58 UTC (message cmsg_01XxhiA7xixTGwewFnFSjnf2FtbwX79ax2W8Gv1qWmDNKU), recorded by Claude, not through the dashboard: the pictures are the same as in the film before.",
+    "timestamp": "2026-12-26T15:59:53.073141+00:00",
+    "publishing_enabled": false,
+    "publishing_triggered": false
+  },
+  {
+    "production_id": "doc2-20261226-hidden-world-711a4be7-part-05",
+    "action": "reject",
+    "reviewer": "shahzaibz481-hue",
+    "notes": "Rejected by the owner in the project thread on 2026-12-26 15:58 UTC (message cmsg_01XxhiA7xixTGwewFnFSjnf2FtbwX79ax2W8Gv1qWmDNKU), recorded by Claude, not through the dashboard: the pictures are the same as in the film before.",
+    "timestamp": "2026-12-26T15:59:53.088713+00:00",
+    "publishing_enabled": false,
+    "publishing_triggered": false
+  },
+  {
+    "production_id": "doc2-20261226-hidden-world-711a4be7-part-06",
+    "action": "reject",
+    "reviewer": "shahzaibz481-hue",
+    "notes": "Rejected by the owner in the project thread on 2026-12-26 15:58 UTC (message cmsg_01XxhiA7xixTGwewFnFSjnf2FtbwX79ax2W8Gv1qWmDNKU), recorded by Claude, not through the dashboard: the pictures are the same as in the film before.",
+    "timestamp": "2026-12-26T15:59:53.105104+00:00",
+    "publishing_enabled": false,
+    "publishing_triggered": false
+  },
+  {
+    "production_id": "doc2-20261226-hidden-world-f2467d59",
+    "action": "approve",
+    "reviewer": "shahzaibz481-hue",
+    "notes": "",
+    "timestamp": "2026-12-27T03:36:21.273783+00:00",
+    "publishing_enabled": false,
+    "publishing_triggered": false
+  },
+  {
+    "production_id": "doc2-20261226-hidden-world-f2467d59-short-01",
+    "action": "approve",
+    "reviewer": "shahzaibz481-hue",
+    "notes": "",
+    "timestamp": "2026-12-27T03:36:21.283815+00:00",
+    "publishing_enabled": false,
+    "publishing_triggered": false
+  },
+  {
+    "production_id": "doc2-20261226-hidden-world-f2467d59-short-02",
+    "action": "approve",
+    "reviewer": "shahzaibz481-hue",
+    "notes": "",
+    "timestamp": "2026-12-27T03:36:21.296111+00:00",
+    "publishing_enabled": false,
+    "publishing_triggered": false
+  },
+  {
+    "production_id": "doc2-20261226-hidden-world-f2467d59-part-01",
+    "action": "approve",
+    "reviewer": "shahzaibz481-hue",
+    "notes": "",
+    "timestamp": "2026-12-27T03:36:21.305110+00:00",
+    "publishing_enabled": false,
+    "publishing_triggered": false
+  },
+  {
+    "production_id": "doc2-20261226-hidden-world-f2467d59-part-02",
+    "action": "approve",
+    "reviewer": "shahzaibz481-hue",
+    "notes": "",
+    "timestamp": "2026-12-27T03:36:21.314080+00:00",
+    "publishing_enabled": false,
+    "publishing_triggered": false
+  },
+  {
+    "production_id": "doc2-20261226-hidden-world-f2467d59-part-03",
+    "action": "approve",
+    "reviewer": "shahzaibz481-hue",
+    "notes": "",
+    "timestamp": "2026-12-27T03:36:21.322360+00:00",
+    "publishing_enabled": false,
+    "publishing_triggered": false
+  },
+  {
+    "production_id": "doc2-20261226-hidden-world-f2467d59-part-04",
+    "action": "approve",
+    "reviewer": "shahzaibz481-hue",
+    "notes": "",
+    "timestamp": "2026-12-27T03:36:21.330509+00:00",
+    "publishing_enabled": false,
+    "publishing_triggered": false
+  },
+  {
+    "production_id": "doc2-20261226-hidden-world-f2467d59-part-05",
+    "action": "approve",
+    "reviewer": "shahzaibz481-hue",
+    "notes": "",
+    "timestamp": "2026-12-27T03:36:21.338746+00:00",
+    "publishing_enabled": false,
+    "publishing_triggered": false
+  },
+  {
+    "production_id": "doc2-20261226-hidden-world-f2467d59-part-06",
+    "action": "approve",
+    "reviewer": "shahzaibz481-hue",
+    "notes": "",
+    "timestamp": "2026-12-27T03:36:21.347504+00:00",
+    "publishing_enabled": false,
+    "publishing_triggered": false
+  },
+  {
+    "production_id": "doc2-20261226-hidden-world-f2467d59",
+    "action": "approve",
+    "reviewer": "shahzaibz481-hue",
+    "notes": "",
+    "timestamp": "2026-12-27T05:28:50.479849+00:00",
+    "publishing_enabled": false,
+    "publishing_triggered": false
+  },
+  {
+    "production_id": "doc2-20261226-hidden-world-f2467d59-short-01",
+    "action": "approve",
+    "reviewer": "shahzaibz481-hue",
+    "notes": "",
+    "timestamp": "2026-12-27T05:28:50.487883+00:00",
+    "publishing_enabled": false,
+    "publishing_triggered": false
+  },
+  {
+    "production_id": "doc2-20261226-hidden-world-f2467d59-short-02",
+    "action": "approve",
+    "reviewer": "shahzaibz481-hue",
+    "notes": "",
+    "timestamp": "2026-12-27T05:28:50.495713+00:00",
+    "publishing_enabled": false,
+    "publishing_triggered": false
+  },
+  {
+    "production_id": "doc2-20261226-hidden-world-f2467d59-part-01",
+    "action": "approve",
+    "reviewer": "shahzaibz481-hue",
+    "notes": "",
+    "timestamp": "2026-12-27T05:28:50.502778+00:00",
+    "publishing_enabled": false,
+    "publishing_triggered": false
+  },
+  {
+    "production_id": "doc2-20261226-hidden-world-f2467d59-part-02",
+    "action": "approve",
+    "reviewer": "shahzaibz481-hue",
+    "notes": "",
+    "timestamp": "2026-12-27T05:28:50.509755+00:00",
+    "publishing_enabled": false,
+    "publishing_triggered": false
+  },
+  {
+    "production_id": "doc2-20261226-hidden-world-f2467d59-part-03",
+    "action": "approve",
+    "reviewer": "shahzaibz481-hue",
+    "notes": "",
+    "timestamp": "2026-12-27T05:28:50.516497+00:00",
+    "publishing_enabled": false,
+    "publishing_triggered": false
+  },
+  {
+    "production_id": "doc2-20261226-hidden-world-f2467d59-part-04",
+    "action": "approve",
+    "reviewer": "shahzaibz481-hue",
+    "notes": "",
+    "timestamp": "2026-12-27T05:28:50.523397+00:00",
+    "publishing_enabled": false,
+    "publishing_triggered": false
+  },
+  {
+    "production_id": "doc2-20261226-hidden-world-f2467d59-part-05",
+    "action": "approve",
+    "reviewer": "shahzaibz481-hue",
+    "notes": "",
+    "timestamp": "2026-12-27T05:28:50.530488+00:00",
+    "publishing_enabled": false,
+    "publishing_triggered": false
+  },
+  {
+    "production_id": "doc2-20261226-hidden-world-f2467d59-part-06",
+    "action": "approve",
+    "reviewer": "shahzaibz481-hue",
+    "notes": "",
+    "timestamp": "2026-12-27T05:28:50.537467+00:00",
+    "publishing_enabled": false,
+    "publishing_triggered": false
+  },
+  {
+    "production_id": "doc2-20261227-hidden-world-e326a727",
+    "action": "approve",
+    "reviewer": "shahzaibz481-hue",
+    "notes": "",
+    "timestamp": "2026-12-28T04:34:57.742605+00:00",
+    "publishing_enabled": false,
+    "publishing_triggered": false
+  },
+  {
+    "production_id": "doc2-20261227-hidden-world-e326a727-short-01",
+    "action": "approve",
+    "reviewer": "shahzaibz481-hue",
+    "notes": "",
+    "timestamp": "2026-12-28T04:34:57.756159+00:00",
+    "publishing_enabled": false,
+    "publishing_triggered": false
+  },
+  {
+    "production_id": "doc2-20261227-hidden-world-e326a727-short-02",
+    "action": "approve",
+    "reviewer": "shahzaibz481-hue",
+    "notes": "",
+    "timestamp": "2026-12-28T04:34:57.768169+00:00",
+    "publishing_enabled": false,
+    "publishing_triggered": false
+  },
+  {
+    "production_id": "doc2-20261227-hidden-world-e326a727-part-01",
+    "action": "approve",
+    "reviewer": "shahzaibz481-hue",
+    "notes": "",
+    "timestamp": "2026-12-28T04:34:57.780676+00:00",
+    "publishing_enabled": false,
+    "publishing_triggered": false
+  },
+  {
+    "production_id": "doc2-20261227-hidden-world-e326a727-part-02",
+    "action": "approve",
+    "reviewer": "shahzaibz481-hue",
+    "notes": "",
+    "timestamp": "2026-12-28T04:34:57.793850+00:00",
+    "publishing_enabled": false,
+    "publishing_triggered": false
+  },
+  {
+    "production_id": "doc2-20261227-hidden-world-e326a727-part-03",
+    "action": "approve",
+    "reviewer": "shahzaibz481-hue",
+    "notes": "",
+    "timestamp": "2026-12-28T04:34:57.807664+00:00",
+    "publishing_enabled": false,
+    "publishing_triggered": false
+  },
+  {
+    "production_id": "doc2-20261227-hidden-world-e326a727-part-04",
+    "action": "approve",
+    "reviewer": "shahzaibz481-hue",
+    "notes": "",
+    "timestamp": "2026-12-28T04:34:57.819961+00:00",
+    "publishing_enabled": false,
+    "publishing_triggered": false
+  },
+  {
+    "production_id": "doc2-20261227-hidden-world-e326a727-part-05",
+    "action": "approve",
+    "reviewer": "shahzaibz481-hue",
+    "notes": "",
+    "timestamp": "2026-12-28T04:34:57.833228+00:00",
+    "publishing_enabled": false,
+    "publishing_triggered": false
+  },
+  {
+    "production_id": "doc2-20261227-hidden-world-e326a727-part-06",
+    "action": "approve",
+    "reviewer": "shahzaibz481-hue",
+    "notes": "",
+    "timestamp": "2026-12-28T04:34:57.848559+00:00",
+    "publishing_enabled": false,
+    "publishing_triggered": false
+  },
+  {
+    "production_id": "doc2-20261228-history-civi-11dd5f5d",
+    "action": "approve",
+    "reviewer": "shahzaibz481-hue",
+    "notes": "",
+    "timestamp": "2026-12-29T04:05:33.915319+00:00",
+    "publishing_enabled": false,
+    "publishing_triggered": false
+  },
+  {
+    "production_id": "doc2-20261228-history-civi-11dd5f5d-short-01",
+    "action": "approve",
+    "reviewer": "shahzaibz481-hue",
+    "notes": "",
+    "timestamp": "2026-12-29T04:05:33.932101+00:00",
+    "publishing_enabled": false,
+    "publishing_triggered": false
+  },
+  {
+    "production_id": "doc2-20261228-history-civi-11dd5f5d-short-02",
+    "action": "approve",
+    "reviewer": "shahzaibz481-hue",
+    "notes": "",
+    "timestamp": "2026-12-29T04:05:33.947463+00:00",
+    "publishing_enabled": false,
+    "publishing_triggered": false
+  },
+  {
+    "production_id": "doc2-20261228-history-civi-11dd5f5d-part-01",
+    "action": "approve",
+    "reviewer": "shahzaibz481-hue",
+    "notes": "",
+    "timestamp": "2026-12-29T04:05:33.961602+00:00",
+    "publishing_enabled": false,
+    "publishing_triggered": false
+  },
+  {
+    "production_id": "doc2-20261228-history-civi-11dd5f5d-part-02",
+    "action": "approve",
+    "reviewer": "shahzaibz481-hue",
+    "notes": "",
+    "timestamp": "2026-12-29T04:05:33.991963+00:00",
+    "publishing_enabled": false,
+    "publishing_triggered": false
+  },
+  {
+    "production_id": "doc2-20261228-history-civi-11dd5f5d-part-03",
+    "action": "approve",
+    "reviewer": "shahzaibz481-hue",
+    "notes": "",
+    "timestamp": "2026-12-29T04:05:34.007449+00:00",
+    "publishing_enabled": false,
+    "publishing_triggered": false
+  },
+  {
+    "production_id": "doc2-20261228-history-civi-11dd5f5d-part-04",
+    "action": "approve",
+    "reviewer": "shahzaibz481-hue",
+    "notes": "",
+    "timestamp": "2026-12-29T04:05:34.023805+00:00",
+    "publishing_enabled": false,
+    "publishing_triggered": false
+  },
+  {
+    "production_id": "doc2-20261228-history-civi-11dd5f5d-part-05",
+    "action": "approve",
+    "reviewer": "shahzaibz481-hue",
+    "notes": "",
+    "timestamp": "2026-12-29T04:05:34.037437+00:00",
+    "publishing_enabled": false,
+    "publishing_triggered": false
+  },
+  {
+    "production_id": "doc2-20261228-history-civi-11dd5f5d-part-06",
+    "action": "approve",
+    "reviewer": "shahzaibz481-hue",
+    "notes": "",
+    "timestamp": "2026-12-29T04:05:34.053333+00:00",
+    "publishing_enabled": false,
+    "publishing_triggered": false
+  },
+  {
+    "production_id": "doc2-20261229-mystery-unso-a46eef17-short-01",
+    "action": "approve",
+    "reviewer": "shahzaibz481-hue",
+    "notes": "Approved by the owner on a decision card in the project chat on 2026-12-30 03:06 UTC (cmsg_01XxhiA7xixTGwewFnFSjnf2Hq1nfvj9WWExUebiNEjH4n), recorded by Claude, not through the dashboard.",
+    "timestamp": "2026-12-30T03:06:59.559976+00:00",
+    "publishing_enabled": false,
+    "publishing_triggered": false
+  },
+  {
+    "production_id": "doc2-20261229-mystery-unso-a46eef17-short-02",
+    "action": "approve",
+    "reviewer": "shahzaibz481-hue",
+    "notes": "Approved by the owner on a decision card in the project chat on 2026-12-30 03:06 UTC (cmsg_01XxhiA7xixTGwewFnFSjnf2Hq1nfvj9WWExUebiNEjH4n), recorded by Claude, not through the dashboard.",
+    "timestamp": "2026-12-30T03:06:59.588075+00:00",
+    "publishing_enabled": false,
+    "publishing_triggered": false
+  },
+  {
+    "production_id": "doc2-20261229-mystery-unso-a46eef17",
+    "action": "approve",
+    "reviewer": "shahzaibz481-hue",
+    "notes": "Approved by the owner on a decision card in the project chat on 2026-12-30 03:06 UTC (cmsg_01XxhiA7xixTGwewFnFSjnf2Hq1nfvj9WWExUebiNEjH4n), recorded by Claude, not through the dashboard.",
+    "timestamp": "2026-12-30T03:06:59.615650+00:00",
+    "publishing_enabled": false,
+    "publishing_triggered": false
+  },
+  {
+    "production_id": "doc2-20261229-mystery-unso-a46eef17-part-01",
+    "action": "approve",
+    "reviewer": "shahzaibz481-hue",
+    "notes": "Approved by the owner on a decision card in the project chat on 2026-12-30 03:06 UTC (cmsg_01XxhiA7xixTGwewFnFSjnf2Hq1nfvj9WWExUebiNEjH4n), recorded by Claude, not through the dashboard.",
+    "timestamp": "2026-12-30T03:06:59.643262+00:00",
+    "publishing_enabled": false,
+    "publishing_triggered": false
+  },
+  {
+    "production_id": "doc2-20261229-mystery-unso-a46eef17-part-02",
+    "action": "approve",
+    "reviewer": "shahzaibz481-hue",
+    "notes": "Approved by the owner on a decision card in the project chat on 2026-12-30 03:06 UTC (cmsg_01XxhiA7xixTGwewFnFSjnf2Hq1nfvj9WWExUebiNEjH4n), recorded by Claude, not through the dashboard.",
+    "timestamp": "2026-12-30T03:06:59.670335+00:00",
+    "publishing_enabled": false,
+    "publishing_triggered": false
+  },
+  {
+    "production_id": "doc2-20261229-mystery-unso-a46eef17-part-03",
+    "action": "approve",
+    "reviewer": "shahzaibz481-hue",
+    "notes": "Approved by the owner on a decision card in the project chat on 2026-12-30 03:06 UTC (cmsg_01XxhiA7xixTGwewFnFSjnf2Hq1nfvj9WWExUebiNEjH4n), recorded by Claude, not through the dashboard.",
+    "timestamp": "2026-12-30T03:06:59.697902+00:00",
+    "publishing_enabled": false,
+    "publishing_triggered": false
+  },
+  {
+    "production_id": "doc2-20261229-mystery-unso-a46eef17-part-04",
+    "action": "approve",
+    "reviewer": "shahzaibz481-hue",
+    "notes": "Approved by the owner on a decision card in the project chat on 2026-12-30 03:06 UTC (cmsg_01XxhiA7xixTGwewFnFSjnf2Hq1nfvj9WWExUebiNEjH4n), recorded by Claude, not through the dashboard.",
+    "timestamp": "2026-12-30T03:06:59.725290+00:00",
+    "publishing_enabled": false,
+    "publishing_triggered": false
+  },
+  {
+    "production_id": "doc2-20261229-mystery-unso-a46eef17-part-05",
+    "action": "approve",
+    "reviewer": "shahzaibz481-hue",
+    "notes": "Approved by the owner on a decision card in the project chat on 2026-12-30 03:06 UTC (cmsg_01XxhiA7xixTGwewFnFSjnf2Hq1nfvj9WWExUebiNEjH4n), recorded by Claude, not through the dashboard.",
+    "timestamp": "2026-12-30T03:06:59.752637+00:00",
+    "publishing_enabled": false,
+    "publishing_triggered": false
+  },
+  {
+    "production_id": "doc2-20261229-mystery-unso-a46eef17-part-06",
+    "action": "approve",
+    "reviewer": "shahzaibz481-hue",
+    "notes": "Approved by the owner on a decision card in the project chat on 2026-12-30 03:06 UTC (cmsg_01XxhiA7xixTGwewFnFSjnf2Hq1nfvj9WWExUebiNEjH4n), recorded by Claude, not through the dashboard.",
+    "timestamp": "2026-12-30T03:06:59.781073+00:00",
+    "publishing_enabled": false,
+    "publishing_triggered": false
+  },
+  {
+    "production_id": "doc2-20261230-real-stories-b97c291d",
+    "action": "approve",
+    "reviewer": "shahzaibz481-hue",
+    "notes": "",
+    "timestamp": "2026-12-31T04:31:15.380187+00:00",
+    "publishing_enabled": false,
+    "publishing_triggered": false
+  },
+  {
+    "production_id": "doc2-20261230-real-stories-b97c291d-short-01",
+    "action": "approve",
+    "reviewer": "shahzaibz481-hue",
+    "notes": "",
+    "timestamp": "2026-12-31T04:31:15.403836+00:00",
+    "publishing_enabled": false,
+    "publishing_triggered": false
+  },
+  {
+    "production_id": "doc2-20261230-real-stories-b97c291d-short-02",
+    "action": "approve",
+    "reviewer": "shahzaibz481-hue",
+    "notes": "",
+    "timestamp": "2026-12-31T04:31:15.423637+00:00",
+    "publishing_enabled": false,
+    "publishing_triggered": false
+  },
+  {
+    "production_id": "doc2-20261230-real-stories-b97c291d-part-01",
+    "action": "approve",
+    "reviewer": "shahzaibz481-hue",
+    "notes": "",
+    "timestamp": "2026-12-31T04:31:15.443978+00:00",
+    "publishing_enabled": false,
+    "publishing_triggered": false
+  },
+  {
+    "production_id": "doc2-20261230-real-stories-b97c291d-part-02",
+    "action": "approve",
+    "reviewer": "shahzaibz481-hue",
+    "notes": "",
+    "timestamp": "2026-12-31T04:31:15.463331+00:00",
+    "publishing_enabled": false,
+    "publishing_triggered": false
+  },
+  {
+    "production_id": "doc2-20261230-real-stories-b97c291d-part-03",
+    "action": "approve",
+    "reviewer": "shahzaibz481-hue",
+    "notes": "",
+    "timestamp": "2026-12-31T04:31:15.482915+00:00",
+    "publishing_enabled": false,
+    "publishing_triggered": false
+  },
+  {
+    "production_id": "doc2-20261230-real-stories-b97c291d-part-04",
+    "action": "approve",
+    "reviewer": "shahzaibz481-hue",
+    "notes": "",
+    "timestamp": "2026-12-31T04:31:15.502570+00:00",
+    "publishing_enabled": false,
+    "publishing_triggered": false
+  },
+  {
+    "production_id": "doc2-20261230-real-stories-b97c291d-part-05",
+    "action": "approve",
+    "reviewer": "shahzaibz481-hue",
+    "notes": "",
+    "timestamp": "2026-12-31T04:31:15.521932+00:00",
+    "publishing_enabled": false,
+    "publishing_triggered": false
+  },
+  {
+    "production_id": "doc2-20261230-real-stories-b97c291d-part-06",
+    "action": "approve",
+    "reviewer": "shahzaibz481-hue",
+    "notes": "",
+    "timestamp": "2026-12-31T04:31:15.543250+00:00",
+    "publishing_enabled": false,
+    "publishing_triggered": false
+  }
+]

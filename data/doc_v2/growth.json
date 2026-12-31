@@ -1,0 +1,4121 @@
+{
+  "checked_at": "2026-12-31T05:22:11.601688+00:00",
+  "sources": {
+    "YouTube Analytics": {
+      "state": "ok",
+      "at": "2026-12-31T05:22:06.463515+00:00"
+    },
+    "YouTube impressions": {
+      "state": "unavailable",
+      "reason": "YouTube needs one more permission from the owner for this (YouTube Analytics reports)",
+      "at": "2026-12-31T05:22:06.726750+00:00"
+    },
+    "Facebook": {
+      "state": "ok",
+      "at": "2026-12-31T05:22:11.193349+00:00"
+    },
+    "Instagram": {
+      "state": "unavailable",
+      "reason": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+      "at": "2026-12-31T05:22:11.598408+00:00"
+    },
+    "TikTok": {
+      "state": "ok",
+      "at": "2026-12-31T05:21:57.728906+00:00"
+    },
+    "YouTube audience": {
+      "state": "ok",
+      "at": "2026-12-31T05:22:12.431512+00:00"
+    }
+  },
+  "totals": {
+    "youtube": {
+      "videos": 15,
+      "measured": 15,
+      "views": 211,
+      "likes": 6,
+      "comments": 0,
+      "shares": 0,
+      "watch_minutes": 28,
+      "impressions": null,
+      "reach": null,
+      "saves": null,
+      "subs_gained": 0,
+      "subs_lost": 0,
+      "avg_seconds": 20.53,
+      "avg_percent": 40.38,
+      "keep_3s": 111.59,
+      "keep_30s": 15.48,
+      "ctr": null
+    },
+    "tiktok": {
+      "videos": 39,
+      "measured": 39,
+      "views": 1386,
+      "likes": 22,
+      "comments": 0,
+      "shares": 4,
+      "watch_minutes": null,
+      "impressions": null,
+      "reach": null,
+      "saves": null,
+      "subs_gained": null,
+      "subs_lost": null,
+      "avg_seconds": null,
+      "avg_percent": null,
+      "keep_3s": null,
+      "keep_30s": null,
+      "ctr": null
+    },
+    "instagram": {
+      "videos": 35,
+      "measured": 0,
+      "views": null,
+      "likes": null,
+      "comments": null,
+      "shares": null,
+      "watch_minutes": null,
+      "impressions": null,
+      "reach": null,
+      "saves": null,
+      "subs_gained": null,
+      "subs_lost": null,
+      "avg_seconds": null,
+      "avg_percent": null,
+      "keep_3s": null,
+      "keep_30s": null,
+      "ctr": null
+    },
+    "facebook": {
+      "videos": 8,
+      "measured": 8,
+      "views": 247,
+      "likes": 1,
+      "comments": 4,
+      "shares": null,
+      "watch_minutes": 14.6,
+      "impressions": null,
+      "reach": null,
+      "saves": null,
+      "subs_gained": null,
+      "subs_lost": null,
+      "avg_seconds": 3.86,
+      "avg_percent": null,
+      "keep_3s": 31.84,
+      "keep_30s": null,
+      "ctr": null
+    }
+  },
+  "advice": [
+    {
+      "by": "studio",
+      "text": "Reach is the first problem: most videos were hardly shown to anybody",
+      "proof": "27 of 33 videos older than two days have under 50 views. Before a video is shown, its quality cannot help it. The studio now takes subjects with a real event that many people already read about.",
+      "source": "growth.json"
+    },
+    {
+      "by": "wait",
+      "text": "YouTube had stopped spreading the channel before the documentaries began",
+      "proof": "From 651 views a day to 60. Until then most viewers came to children's cartoons beside other cartoons; YouTube has to learn a new audience for documentaries.",
+      "source": "insights.json"
+    },
+    {
+      "by": "studio",
+      "text": "First sentence: \"scene\" works best on Youtube",
+      "proof": "14 views after two days for the usual video (6 videos).",
+      "source": "growth_history.json"
+    },
+    {
+      "by": "studio",
+      "text": "First sentence: \"scene\" works best on TikTok",
+      "proof": "10 views after two days for the usual video (17 videos).",
+      "source": "growth_history.json"
+    },
+    {
+      "by": "studio",
+      "text": "Topic: \"Hidden World & Geography\" works best on Youtube",
+      "proof": "20 views after two days for the usual video (6 videos).",
+      "source": "growth_history.json"
+    },
+    {
+      "by": "studio",
+      "text": "Topic: \"Business & Billionaires\" works best on TikTok",
+      "proof": "38 views after two days for the usual video (8 videos).",
+      "source": "growth_history.json"
+    },
+    {
+      "by": "studio",
+      "text": "Shorts are watched, the full films are not",
+      "proof": "20 views for a Short, 2 for a film after two days. Shorts name the full film and link to it.",
+      "source": "growth_history.json"
+    },
+    {
+      "by": "owner",
+      "text": "Connect Instagram once, so that the studio can learn from it",
+      "proof": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+      "source": "docs/instagram.html"
+    },
+    {
+      "by": "owner",
+      "text": "Let YouTube tell how often each thumbnail is shown and clicked",
+      "proof": "YouTube needs one more permission from the owner for this (YouTube Analytics reports)",
+      "source": "ANALYTICS_PERMISSIONS_URDU.md"
+    }
+  ],
+  "next_film": {
+    "hook_kind": "scene",
+    "chosen_by": "test"
+  },
+  "videos": [
+    {
+      "key": "doc2-20261228-history-civi-11dd5f5d|facebook",
+      "production_id": "doc2-20261228-history-civi-11dd5f5d",
+      "platform": "facebook",
+      "video_id": "1217688010622180",
+      "mode": "main",
+      "title": "Mohenjo-daro: The City That Mastered Water",
+      "url": "https://facebook.com/1217688010622180",
+      "published_at": "2026-12-31T10:00:00+05:00",
+      "age_hours": 0.3,
+      "duration_seconds": 221.04,
+      "topic": "History & Civilizations",
+      "part": null,
+      "hook": "A city four and a half thousand years old, and nearly every house has a place to bathe!",
+      "hook_kind": "number",
+      "style": "",
+      "slot": "10:00",
+      "slot_reason": "test",
+      "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261228-history-civi-11dd5f5d/main.jpg",
+      "numbers": {
+        "likes": 0,
+        "comments": 1,
+        "views": 2,
+        "watch_minutes": 0.0,
+        "avg_seconds": 0.0,
+        "engagement": 50.0
+      },
+      "missing": {
+        "reach": "The platform did not give it",
+        "keep_3s": "The platform did not give it",
+        "shares": "The platform did not give it"
+      },
+      "diagnosis": {
+        "code": "too_young",
+        "text": "Less than two days old: too early to judge.",
+        "fix": "Wait. Numbers of the first two days change a lot."
+      }
+    },
+    {
+      "key": "doc2-20261229-mystery-unso-a46eef17-part-05|tiktok",
+      "production_id": "doc2-20261229-mystery-unso-a46eef17-part-05",
+      "platform": "tiktok",
+      "video_id": "7725166146764180754",
+      "mode": "clip",
+      "title": "D. B. Cooper: The Man Who Jumped and Vanished | Part 5/6",
+      "url": "https://www.tiktok.com/@bubutoonss/video/7725166146764180754",
+      "published_at": "2026-12-30T23:30:06+05:00",
+      "age_hours": 10.8,
+      "duration_seconds": 35.0,
+      "topic": "Mystery & Unsolved",
+      "part": 5,
+      "hook": "The rest of the money has never been found.",
+      "hook_kind": "scene",
+      "style": "",
+      "slot": "23:30",
+      "slot_reason": "every slot",
+      "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261229-mystery-unso-a46eef17/part-05.jpg",
+      "numbers": {
+        "views": 1,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "engagement": 0.0
+      },
+      "missing": {
+        "avg_seconds": "Not on TikTok's public pages"
+      },
+      "diagnosis": {
+        "code": "too_young",
+        "text": "Less than two days old: too early to judge.",
+        "fix": "Wait. Numbers of the first two days change a lot."
+      }
+    },
+    {
+      "key": "doc2-20261229-mystery-unso-a46eef17-part-03|tiktok",
+      "production_id": "doc2-20261229-mystery-unso-a46eef17-part-03",
+      "platform": "tiktok",
+      "video_id": "7725123647165222196",
+      "mode": "clip",
+      "title": "D. B. Cooper: The Man Who Jumped and Vanished | Part 3/6",
+      "url": "https://www.tiktok.com/@bubutoonss/video/7725123647165222196",
+      "published_at": "2026-12-30T20:45:11+05:00",
+      "age_hours": 13.6,
+      "duration_seconds": 31.12,
+      "topic": "Mystery & Unsolved",
+      "part": 3,
+      "hook": "In the evening the plane landed in Seattle. The money came, and so did the parachutes.",
+      "hook_kind": "scene",
+      "style": "",
+      "slot": "20:45",
+      "slot_reason": "every slot",
+      "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261229-mystery-unso-a46eef17/part-03.jpg",
+      "numbers": {
+        "views": 2,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "engagement": 0.0
+      },
+      "missing": {
+        "avg_seconds": "Not on TikTok's public pages"
+      },
+      "diagnosis": {
+        "code": "too_young",
+        "text": "Less than two days old: too early to judge.",
+        "fix": "Wait. Numbers of the first two days change a lot."
+      }
+    },
+    {
+      "key": "doc2-20261229-mystery-unso-a46eef17-part-04|tiktok",
+      "production_id": "doc2-20261229-mystery-unso-a46eef17-part-04",
+      "platform": "tiktok",
+      "video_id": "7725110898557340949",
+      "mode": "clip",
+      "title": "D. B. Cooper: The Man Who Jumped and Vanished | Part 4/6",
+      "url": "https://www.tiktok.com/@bubutoonss/video/7725110898557340949",
+      "published_at": "2026-12-30T19:55:42+05:00",
+      "age_hours": 14.4,
+      "duration_seconds": 33.75,
+      "topic": "Mystery & Unsolved",
+      "part": 4,
+      "hook": "Around eight o'clock Cooper was alone at the back of the plane.",
+      "hook_kind": "number",
+      "style": "",
+      "slot": "19:55",
+      "slot_reason": "posted by the owner by hand (test against the tool)",
+      "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261229-mystery-unso-a46eef17/part-04.jpg",
+      "numbers": {
+        "views": 8,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "engagement": 0.0
+      },
+      "missing": {
+        "avg_seconds": "Not on TikTok's public pages"
+      },
+      "diagnosis": {
+        "code": "too_young",
+        "text": "Less than two days old: too early to judge.",
+        "fix": "Wait. Numbers of the first two days change a lot."
+      }
+    },
+    {
+      "key": "doc2-20261229-mystery-unso-a46eef17|facebook",
+      "production_id": "doc2-20261229-mystery-unso-a46eef17",
+      "platform": "facebook",
+      "video_id": "1158489077057295",
+      "mode": "main",
+      "title": "D. B. Cooper: The Man Who Jumped and Vanished",
+      "url": "https://facebook.com/1158489077057295",
+      "published_at": "2026-12-30T19:30:00+05:00",
+      "age_hours": 14.8,
+      "duration_seconds": 228.96,
+      "topic": "Mystery & Unsolved",
+      "part": null,
+      "hook": "It is dark, the plane is in the air, and the back door is open.",
+      "hook_kind": "scene",
+      "style": "",
+      "slot": "19:30",
+      "slot_reason": "test",
+      "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261229-mystery-unso-a46eef17/main.jpg",
+      "numbers": {
+        "likes": 0,
+        "comments": 1,
+        "views": 5,
+        "watch_minutes": 0.1,
+        "avg_seconds": 1.9,
+        "keep_3s": 0,
+        "engagement": 20.0
+      },
+      "missing": {
+        "reach": "The platform did not give it",
+        "shares": "The platform did not give it"
+      },
+      "diagnosis": {
+        "code": "too_young",
+        "text": "Less than two days old: too early to judge.",
+        "fix": "Wait. Numbers of the first two days change a lot."
+      }
+    },
+    {
+      "key": "doc2-20261229-mystery-unso-a46eef17-part-02|tiktok",
+      "production_id": "doc2-20261229-mystery-unso-a46eef17-part-02",
+      "platform": "tiktok",
+      "video_id": "7725100451959557397",
+      "mode": "clip",
+      "title": "D. B. Cooper: The Man Who Jumped and Vanished | Part 2/6",
+      "url": "https://www.tiktok.com/@bubutoonss/video/7725100451959557397",
+      "published_at": "2026-12-30T19:15:10+05:00",
+      "age_hours": 15.1,
+      "duration_seconds": 51.46,
+      "topic": "Mystery & Unsolved",
+      "part": 2,
+      "hook": "Very short, only to Seattle. He sat in the last row and ordered a drink.",
+      "hook_kind": "scene",
+      "style": "",
+      "slot": "19:15",
+      "slot_reason": "every slot",
+      "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261229-mystery-unso-a46eef17/part-02.jpg",
+      "numbers": {
+        "views": 1,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "engagement": 0.0
+      },
+      "missing": {
+        "avg_seconds": "Not on TikTok's public pages"
+      },
+      "diagnosis": {
+        "code": "too_young",
+        "text": "Less than two days old: too early to judge.",
+        "fix": "Wait. Numbers of the first two days change a lot."
+      }
+    },
+    {
+      "key": "doc2-20261229-mystery-unso-a46eef17-short-02|youtube",
+      "production_id": "doc2-20261229-mystery-unso-a46eef17-short-02",
+      "platform": "youtube",
+      "video_id": "P31_02k4LPI",
+      "mode": "short",
+      "title": "एक आठ साल के बच्चे ने रेत हटाई, और नीचे चोरी के हज़ारों डॉलर निकले! | D. B. Cooper | True Story",
+      "url": "https://www.youtube.com/watch?v=P31_02k4LPI",
+      "published_at": "2026-12-30T18:45:00+05:00",
+      "age_hours": 15.6,
+      "duration_seconds": 37.42,
+      "topic": "Mystery & Unsolved",
+      "part": null,
+      "hook": "An eight-year-old boy moved some sand, and under it lay thousands of stolen dollars!",
+      "hook_kind": "number",
+      "style": "hindi",
+      "slot": "18:45",
+      "slot_reason": "test",
+      "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261229-mystery-unso-a46eef17/short-02.jpg",
+      "numbers": {
+        "views": 1,
+        "likes": 0,
+        "comments": 0,
+        "engagement": 0.0
+      },
+      "missing": {
+        "impressions": "YouTube needs one more permission from the owner for this (YouTube Analytics reports)",
+        "ctr": "YouTube needs one more permission from the owner for this (YouTube Analytics reports)",
+        "avg_seconds": "YouTube gives this two to three days after posting",
+        "avg_percent": "YouTube gives this two to three days after posting",
+        "keep_3s": "YouTube gives this two to three days after posting",
+        "keep_30s": "YouTube gives this two to three days after posting",
+        "watch_minutes": "YouTube gives this two to three days after posting",
+        "shares": "YouTube gives this two to three days after posting",
+        "subs_gained": "YouTube gives this two to three days after posting",
+        "subs_lost": "YouTube gives this two to three days after posting"
+      },
+      "diagnosis": {
+        "code": "too_young",
+        "text": "Less than two days old: too early to judge.",
+        "fix": "Wait. Numbers of the first two days change a lot."
+      }
+    },
+    {
+      "key": "doc2-20261229-mystery-unso-a46eef17-part-01|tiktok",
+      "production_id": "doc2-20261229-mystery-unso-a46eef17-part-01",
+      "platform": "tiktok",
+      "video_id": "7725081353779465479",
+      "mode": "clip",
+      "title": "D. B. Cooper: The Man Who Jumped and Vanished | Part 1/6",
+      "url": "https://www.tiktok.com/@bubutoonss/video/7725081353779465479",
+      "published_at": "2026-12-30T18:01:03+05:00",
+      "age_hours": 16.3,
+      "duration_seconds": 41.75,
+      "topic": "Mystery & Unsolved",
+      "part": 1,
+      "hook": "A man in a suit ties two hundred thousand dollars to himself and jumps.",
+      "hook_kind": "number",
+      "style": "",
+      "slot": "18:01",
+      "slot_reason": "every slot",
+      "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261229-mystery-unso-a46eef17/part-01.jpg",
+      "numbers": {
+        "views": 2,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "engagement": 0.0
+      },
+      "missing": {
+        "avg_seconds": "Not on TikTok's public pages"
+      },
+      "diagnosis": {
+        "code": "too_young",
+        "text": "Less than two days old: too early to judge.",
+        "fix": "Wait. Numbers of the first two days change a lot."
+      }
+    },
+    {
+      "key": "doc2-20261225-business-bil-65565d7f-short-01|facebook",
+      "production_id": "doc2-20261225-business-bil-65565d7f-short-01",
+      "platform": "facebook",
+      "video_id": "3006394863087490",
+      "mode": "short",
+      "title": "The Company That Could Declare War",
+      "url": "https://facebook.com/3006394863087490",
+      "published_at": "2026-12-30T17:30:00+05:00",
+      "age_hours": 16.8,
+      "duration_seconds": 34.17,
+      "topic": "Business & Billionaires",
+      "part": null,
+      "hook": "Can a company start a war? One company really could.",
+      "hook_kind": "scene",
+      "style": "",
+      "slot": "17:30",
+      "slot_reason": "",
+      "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261225-business-bil-65565d7f/short-01.jpg",
+      "numbers": {
+        "likes": 0,
+        "comments": 0,
+        "views": 3,
+        "watch_minutes": 0.3,
+        "avg_seconds": 5.2,
+        "keep_3s": 100,
+        "engagement": 0.0
+      },
+      "missing": {
+        "reach": "The platform did not give it",
+        "shares": "The platform did not give it"
+      },
+      "diagnosis": {
+        "code": "too_young",
+        "text": "Less than two days old: too early to judge.",
+        "fix": "Wait. Numbers of the first two days change a lot."
+      }
+    },
+    {
+      "key": "doc2-20261229-mystery-unso-a46eef17-short-01|youtube",
+      "production_id": "doc2-20261229-mystery-unso-a46eef17-short-01",
+      "platform": "youtube",
+      "video_id": "fE2PRBxAlMA",
+      "mode": "short",
+      "title": "वो दो लाख डॉलर ले कर उड़ते जहाज़ से कूदा, और हमेशा के लिए ग़ायब हो गया! | D. B. Cooper | True Story",
+      "url": "https://www.youtube.com/watch?v=fE2PRBxAlMA",
+      "published_at": "2026-12-30T17:00:00+05:00",
+      "age_hours": 17.3,
+      "duration_seconds": 37.38,
+      "topic": "Mystery & Unsolved",
+      "part": null,
+      "hook": "He jumped from a flying plane with two hundred thousand dollars and was never seen again!",
+      "hook_kind": "number",
+      "style": "hindi",
+      "slot": "17:00",
+      "slot_reason": "test",
+      "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261229-mystery-unso-a46eef17/short-01.jpg",
+      "numbers": {
+        "views": 8,
+        "likes": 0,
+        "comments": 0,
+        "engagement": 0.0
+      },
+      "missing": {
+        "impressions": "YouTube needs one more permission from the owner for this (YouTube Analytics reports)",
+        "ctr": "YouTube needs one more permission from the owner for this (YouTube Analytics reports)",
+        "avg_seconds": "YouTube gives this two to three days after posting",
+        "avg_percent": "YouTube gives this two to three days after posting",
+        "keep_3s": "YouTube gives this two to three days after posting",
+        "keep_30s": "YouTube gives this two to three days after posting",
+        "watch_minutes": "YouTube gives this two to three days after posting",
+        "shares": "YouTube gives this two to three days after posting",
+        "subs_gained": "YouTube gives this two to three days after posting",
+        "subs_lost": "YouTube gives this two to three days after posting"
+      },
+      "diagnosis": {
+        "code": "too_young",
+        "text": "Less than two days old: too early to judge.",
+        "fix": "Wait. Numbers of the first two days change a lot."
+      }
+    },
+    {
+      "key": "doc2-20261229-mystery-unso-a46eef17-short-02|tiktok",
+      "production_id": "doc2-20261229-mystery-unso-a46eef17-short-02",
+      "platform": "tiktok",
+      "video_id": "7725061785773968641",
+      "mode": "short",
+      "title": "An 8-Year-Old Found the Stolen Money",
+      "url": "https://www.tiktok.com/@bubutoonss/video/7725061785773968641",
+      "published_at": "2026-12-30T16:45:07+05:00",
+      "age_hours": 17.6,
+      "duration_seconds": 37.42,
+      "topic": "Mystery & Unsolved",
+      "part": null,
+      "hook": "An eight-year-old boy moved some sand, and under it lay thousands of stolen dollars!",
+      "hook_kind": "number",
+      "style": "",
+      "slot": "16:45",
+      "slot_reason": "every slot",
+      "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261229-mystery-unso-a46eef17/short-02.jpg",
+      "numbers": {
+        "views": 1,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "engagement": 0.0
+      },
+      "missing": {
+        "avg_seconds": "Not on TikTok's public pages"
+      },
+      "diagnosis": {
+        "code": "too_young",
+        "text": "Less than two days old: too early to judge.",
+        "fix": "Wait. Numbers of the first two days change a lot."
+      }
+    },
+    {
+      "key": "doc2-20261229-mystery-unso-a46eef17|youtube",
+      "production_id": "doc2-20261229-mystery-unso-a46eef17",
+      "platform": "youtube",
+      "video_id": "m5WXcxXcbQ0",
+      "mode": "main",
+      "title": "जहाज़ से कूदा और ग़ायब हो गया! कौन था वो आदमी? | D. B. Cooper True Story | Urdu Hindi Documentary",
+      "url": "https://www.youtube.com/watch?v=m5WXcxXcbQ0",
+      "published_at": "2026-12-30T16:00:00+05:00",
+      "age_hours": 18.3,
+      "duration_seconds": 228.96,
+      "topic": "Mystery & Unsolved",
+      "part": null,
+      "hook": "It is dark, the plane is in the air, and the back door is open.",
+      "hook_kind": "scene",
+      "style": "hindi",
+      "slot": "16:00",
+      "slot_reason": "test",
+      "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261229-mystery-unso-a46eef17/main.jpg",
+      "numbers": {
+        "views": 2,
+        "likes": 2,
+        "comments": 0,
+        "engagement": 100.0
+      },
+      "missing": {
+        "impressions": "YouTube needs one more permission from the owner for this (YouTube Analytics reports)",
+        "ctr": "YouTube needs one more permission from the owner for this (YouTube Analytics reports)",
+        "avg_seconds": "YouTube gives this two to three days after posting",
+        "avg_percent": "YouTube gives this two to three days after posting",
+        "keep_3s": "YouTube gives this two to three days after posting",
+        "keep_30s": "YouTube gives this two to three days after posting",
+        "watch_minutes": "YouTube gives this two to three days after posting",
+        "shares": "YouTube gives this two to three days after posting",
+        "subs_gained": "YouTube gives this two to three days after posting",
+        "subs_lost": "YouTube gives this two to three days after posting"
+      },
+      "diagnosis": {
+        "code": "too_young",
+        "text": "Less than two days old: too early to judge.",
+        "fix": "Wait. Numbers of the first two days change a lot."
+      }
+    },
+    {
+      "key": "doc2-20261229-mystery-unso-a46eef17-part-01|instagram",
+      "production_id": "doc2-20261229-mystery-unso-a46eef17-part-01",
+      "platform": "instagram",
+      "video_id": "Dhkf3DwBs-B",
+      "mode": "clip",
+      "title": "D. B. Cooper: The Man Who Jumped and Vanished | Part 1/6",
+      "url": "https://www.instagram.com/reel/Dhkf3DwBs-B/",
+      "published_at": "2026-12-30T16:00:00+05:00",
+      "age_hours": 18.3,
+      "duration_seconds": 41.75,
+      "topic": "Mystery & Unsolved",
+      "part": 1,
+      "hook": "A man in a suit ties two hundred thousand dollars to himself and jumps.",
+      "hook_kind": "number",
+      "style": "",
+      "slot": "16:00",
+      "slot_reason": "every slot",
+      "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261229-mystery-unso-a46eef17/part-01.jpg",
+      "numbers": {},
+      "missing": {
+        "views": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "reach": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "likes": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "comments": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "shares": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "saves": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "avg_seconds": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio"
+      },
+      "diagnosis": {
+        "code": "too_young",
+        "text": "Less than two days old: too early to judge.",
+        "fix": "Wait. Numbers of the first two days change a lot."
+      }
+    },
+    {
+      "key": "doc2-20261229-mystery-unso-a46eef17-short-01|tiktok",
+      "production_id": "doc2-20261229-mystery-unso-a46eef17-short-01",
+      "platform": "tiktok",
+      "video_id": "7725042450317741364",
+      "mode": "short",
+      "title": "He Jumped With $200,000 and Vanished",
+      "url": "https://www.tiktok.com/@bubutoonss/video/7725042450317741364",
+      "published_at": "2026-12-30T15:30:05+05:00",
+      "age_hours": 18.8,
+      "duration_seconds": 37.38,
+      "topic": "Mystery & Unsolved",
+      "part": null,
+      "hook": "He jumped from a flying plane with two hundred thousand dollars and was never seen again!",
+      "hook_kind": "number",
+      "style": "",
+      "slot": "15:30",
+      "slot_reason": "every slot",
+      "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261229-mystery-unso-a46eef17/short-01.jpg",
+      "numbers": {
+        "views": 2,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "engagement": 0.0
+      },
+      "missing": {
+        "avg_seconds": "Not on TikTok's public pages"
+      },
+      "diagnosis": {
+        "code": "too_young",
+        "text": "Less than two days old: too early to judge.",
+        "fix": "Wait. Numbers of the first two days change a lot."
+      }
+    },
+    {
+      "key": "doc2-20261228-history-civi-11dd5f5d-short-01|facebook",
+      "production_id": "doc2-20261228-history-civi-11dd5f5d-short-01",
+      "platform": "facebook",
+      "video_id": "1875102267062242",
+      "mode": "short",
+      "title": "What Lay Under This 4,500-Year-Old Street?",
+      "url": "https://facebook.com/1875102267062242",
+      "published_at": "2026-12-30T15:30:00+05:00",
+      "age_hours": 18.8,
+      "duration_seconds": 39.5,
+      "topic": "History & Civilizations",
+      "part": null,
+      "hook": "Under this street is a secret four and a half thousand years old.",
+      "hook_kind": "number",
+      "style": "",
+      "slot": "15:30",
+      "slot_reason": "test",
+      "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261228-history-civi-11dd5f5d/short-01.jpg",
+      "numbers": {
+        "likes": 0,
+        "comments": 0,
+        "views": 31,
+        "watch_minutes": 1.1,
+        "avg_seconds": 2.1,
+        "keep_3s": 100,
+        "engagement": 0.0
+      },
+      "missing": {
+        "reach": "The platform did not give it",
+        "shares": "The platform did not give it"
+      },
+      "diagnosis": {
+        "code": "too_young",
+        "text": "Less than two days old: too early to judge.",
+        "fix": "Wait. Numbers of the first two days change a lot."
+      }
+    },
+    {
+      "key": "doc2-20261228-history-civi-11dd5f5d-short-01|tiktok",
+      "production_id": "doc2-20261228-history-civi-11dd5f5d-short-01",
+      "platform": "tiktok",
+      "video_id": "7725019480832757013",
+      "mode": "short",
+      "title": "What Lay Under This 4,500-Year-Old Street?",
+      "url": "https://www.tiktok.com/@bubutoonss/video/7725019480832757013",
+      "published_at": "2026-12-30T14:00:57+05:00",
+      "age_hours": 20.3,
+      "duration_seconds": 39.5,
+      "topic": "History & Civilizations",
+      "part": null,
+      "hook": "Under this street is a secret four and a half thousand years old.",
+      "hook_kind": "number",
+      "style": "",
+      "slot": "14:00",
+      "slot_reason": "every slot",
+      "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261228-history-civi-11dd5f5d/short-01.jpg",
+      "numbers": {
+        "views": 2,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "engagement": 0.0
+      },
+      "missing": {
+        "avg_seconds": "Not on TikTok's public pages"
+      },
+      "diagnosis": {
+        "code": "too_young",
+        "text": "Less than two days old: too early to judge.",
+        "fix": "Wait. Numbers of the first two days change a lot."
+      }
+    },
+    {
+      "key": "doc2-20261229-mystery-unso-a46eef17-short-02|instagram",
+      "production_id": "doc2-20261229-mystery-unso-a46eef17-short-02",
+      "platform": "instagram",
+      "video_id": "DhkSHX7P8PW",
+      "mode": "short",
+      "title": "An 8-Year-Old Found the Stolen Money",
+      "url": "https://www.instagram.com/reel/DhkSHX7P8PW/",
+      "published_at": "2026-12-30T14:00:00+05:00",
+      "age_hours": 20.3,
+      "duration_seconds": 37.42,
+      "topic": "Mystery & Unsolved",
+      "part": null,
+      "hook": "An eight-year-old boy moved some sand, and under it lay thousands of stolen dollars!",
+      "hook_kind": "number",
+      "style": "",
+      "slot": "14:00",
+      "slot_reason": "every slot",
+      "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261229-mystery-unso-a46eef17/short-02.jpg",
+      "numbers": {},
+      "missing": {
+        "views": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "reach": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "likes": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "comments": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "shares": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "saves": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "avg_seconds": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio"
+      },
+      "diagnosis": {
+        "code": "too_young",
+        "text": "Less than two days old: too early to judge.",
+        "fix": "Wait. Numbers of the first two days change a lot."
+      }
+    },
+    {
+      "key": "doc2-20261229-mystery-unso-a46eef17-short-02|facebook",
+      "production_id": "doc2-20261229-mystery-unso-a46eef17-short-02",
+      "platform": "facebook",
+      "video_id": "41104671072512116",
+      "mode": "short",
+      "title": "An 8-Year-Old Found the Stolen Money",
+      "url": "https://facebook.com/41104671072512116",
+      "published_at": "2026-12-30T12:30:00+05:00",
+      "age_hours": 21.8,
+      "duration_seconds": 37.42,
+      "topic": "Mystery & Unsolved",
+      "part": null,
+      "hook": "An eight-year-old boy moved some sand, and under it lay thousands of stolen dollars!",
+      "hook_kind": "number",
+      "style": "",
+      "slot": "12:30",
+      "slot_reason": "test",
+      "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261229-mystery-unso-a46eef17/short-02.jpg",
+      "numbers": {
+        "likes": 0,
+        "comments": 0,
+        "views": 9,
+        "watch_minutes": 0.6,
+        "avg_seconds": 3.7,
+        "keep_3s": 100,
+        "engagement": 0.0
+      },
+      "missing": {
+        "reach": "The platform did not give it",
+        "shares": "The platform did not give it"
+      },
+      "diagnosis": {
+        "code": "too_young",
+        "text": "Less than two days old: too early to judge.",
+        "fix": "Wait. Numbers of the first two days change a lot."
+      }
+    },
+    {
+      "key": "doc2-20261229-mystery-unso-a46eef17-short-01|instagram",
+      "production_id": "doc2-20261229-mystery-unso-a46eef17-short-01",
+      "platform": "instagram",
+      "video_id": "DhkEV8hi4Hb",
+      "mode": "short",
+      "title": "He Jumped With $200,000 and Vanished",
+      "url": "https://www.instagram.com/reel/DhkEV8hi4Hb/",
+      "published_at": "2026-12-30T12:00:00+05:00",
+      "age_hours": 22.3,
+      "duration_seconds": 37.38,
+      "topic": "Mystery & Unsolved",
+      "part": null,
+      "hook": "He jumped from a flying plane with two hundred thousand dollars and was never seen again!",
+      "hook_kind": "number",
+      "style": "",
+      "slot": "12:00",
+      "slot_reason": "every slot",
+      "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261229-mystery-unso-a46eef17/short-01.jpg",
+      "numbers": {},
+      "missing": {
+        "views": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "reach": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "likes": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "comments": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "shares": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "saves": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "avg_seconds": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio"
+      },
+      "diagnosis": {
+        "code": "too_young",
+        "text": "Less than two days old: too early to judge.",
+        "fix": "Wait. Numbers of the first two days change a lot."
+      }
+    },
+    {
+      "key": "doc2-20261227-hidden-world-e326a727|facebook",
+      "production_id": "doc2-20261227-hidden-world-e326a727",
+      "platform": "facebook",
+      "video_id": "1884385682882576",
+      "mode": "main",
+      "title": "Lake Vostok: The Lake Buried Under 4 km of Ice",
+      "url": "https://facebook.com/1884385682882576",
+      "published_at": "2026-12-30T10:00:00+05:00",
+      "age_hours": 24.3,
+      "duration_seconds": 223.92,
+      "topic": "Hidden World & Geography",
+      "part": null,
+      "hook": "You are standing on ice. Beneath your feet are about four kilometres of it, and below that, water.",
+      "hook_kind": "number",
+      "style": "",
+      "slot": "10:00",
+      "slot_reason": "",
+      "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261227-hidden-world-e326a727/main.jpg",
+      "numbers": {
+        "likes": 0,
+        "comments": 0,
+        "views": 125,
+        "watch_minutes": 5.4,
+        "avg_seconds": 2.7,
+        "keep_3s": 0,
+        "engagement": 0.0
+      },
+      "missing": {
+        "reach": "The platform did not give it",
+        "shares": "The platform did not give it"
+      },
+      "diagnosis": {
+        "code": "too_young",
+        "text": "Less than two days old: too early to judge.",
+        "fix": "Wait. Numbers of the first two days change a lot."
+      }
+    },
+    {
+      "key": "doc2-20261228-history-civi-11dd5f5d-part-06|instagram",
+      "production_id": "doc2-20261228-history-civi-11dd5f5d-part-06",
+      "platform": "instagram",
+      "video_id": "DhjvmzjKhG_",
+      "mode": "clip",
+      "title": "Mohenjo-daro: The City That Mastered Water | Part 6/6",
+      "url": "https://www.instagram.com/reel/DhjvmzjKhG_/",
+      "published_at": "2026-12-30T09:00:00+05:00",
+      "age_hours": 25.3,
+      "duration_seconds": 34.33,
+      "topic": "History & Civilizations",
+      "part": 6,
+      "hook": "Today it is a World Heritage Site, listed by UNESCO in 1980.",
+      "hook_kind": "number",
+      "style": "",
+      "slot": "09:00",
+      "slot_reason": "every slot",
+      "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261228-history-civi-11dd5f5d/part-06.jpg",
+      "numbers": {},
+      "missing": {
+        "views": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "reach": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "likes": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "comments": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "shares": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "saves": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "avg_seconds": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio"
+      },
+      "diagnosis": {
+        "code": "too_young",
+        "text": "Less than two days old: too early to judge.",
+        "fix": "Wait. Numbers of the first two days change a lot."
+      }
+    },
+    {
+      "key": "doc2-20261229-mystery-unso-a46eef17-short-01|facebook",
+      "production_id": "doc2-20261229-mystery-unso-a46eef17-short-01",
+      "platform": "facebook",
+      "video_id": "2405930703577332",
+      "mode": "short",
+      "title": "He Jumped With $200,000 and Vanished",
+      "url": "https://facebook.com/2405930703577332",
+      "published_at": "2026-12-30T09:00:00+05:00",
+      "age_hours": 25.3,
+      "duration_seconds": 37.38,
+      "topic": "Mystery & Unsolved",
+      "part": null,
+      "hook": "He jumped from a flying plane with two hundred thousand dollars and was never seen again!",
+      "hook_kind": "number",
+      "style": "",
+      "slot": "09:00",
+      "slot_reason": "test",
+      "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261229-mystery-unso-a46eef17/short-01.jpg",
+      "numbers": {
+        "likes": 0,
+        "comments": 0,
+        "views": 35,
+        "watch_minutes": 4.7,
+        "avg_seconds": 9.1,
+        "keep_3s": 100,
+        "engagement": 0.0
+      },
+      "missing": {
+        "reach": "The platform did not give it",
+        "shares": "The platform did not give it"
+      },
+      "diagnosis": {
+        "code": "too_young",
+        "text": "Less than two days old: too early to judge.",
+        "fix": "Wait. Numbers of the first two days change a lot."
+      }
+    },
+    {
+      "key": "doc2-20261228-history-civi-11dd5f5d-part-06|tiktok",
+      "production_id": "doc2-20261228-history-civi-11dd5f5d-part-06",
+      "platform": "tiktok",
+      "video_id": "7724798920290782472",
+      "mode": "clip",
+      "title": "Mohenjo-daro: The City That Mastered Water | Part 6/6",
+      "url": "https://www.tiktok.com/@bubutoonss/video/7724798920290782472",
+      "published_at": "2026-12-29T23:45:04+05:00",
+      "age_hours": 34.6,
+      "duration_seconds": 34.33,
+      "topic": "History & Civilizations",
+      "part": 6,
+      "hook": "Today it is a World Heritage Site, listed by UNESCO in 1980.",
+      "hook_kind": "number",
+      "style": "",
+      "slot": "23:45",
+      "slot_reason": "every slot",
+      "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261228-history-civi-11dd5f5d/part-06.jpg",
+      "numbers": {
+        "views": 5,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "engagement": 0.0
+      },
+      "missing": {
+        "avg_seconds": "Not on TikTok's public pages"
+      },
+      "diagnosis": {
+        "code": "too_young",
+        "text": "Less than two days old: too early to judge.",
+        "fix": "Wait. Numbers of the first two days change a lot."
+      }
+    },
+    {
+      "key": "doc2-20261228-history-civi-11dd5f5d-part-05|instagram",
+      "production_id": "doc2-20261228-history-civi-11dd5f5d-part-05",
+      "platform": "instagram",
+      "video_id": "DhiwFsCsxf0",
+      "mode": "clip",
+      "title": "Mohenjo-daro: The City That Mastered Water | Part 5/6",
+      "url": "https://www.instagram.com/reel/DhiwFsCsxf0/",
+      "published_at": "2026-12-29T23:45:00+05:00",
+      "age_hours": 34.6,
+      "duration_seconds": 49.33,
+      "topic": "History & Civilizations",
+      "part": 5,
+      "hook": "The city never told anyone this secret.",
+      "hook_kind": "scene",
+      "style": "",
+      "slot": "23:45",
+      "slot_reason": "every slot",
+      "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261228-history-civi-11dd5f5d/part-05.jpg",
+      "numbers": {},
+      "missing": {
+        "views": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "reach": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "likes": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "comments": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "shares": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "saves": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "avg_seconds": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio"
+      },
+      "diagnosis": {
+        "code": "too_young",
+        "text": "Less than two days old: too early to judge.",
+        "fix": "Wait. Numbers of the first two days change a lot."
+      }
+    },
+    {
+      "key": "doc2-20261226-hidden-world-f2467d59|facebook",
+      "production_id": "doc2-20261226-hidden-world-f2467d59",
+      "platform": "facebook",
+      "video_id": "1754349139694171",
+      "mode": "main",
+      "title": "Krakatoa: The Loudest Sound in History",
+      "url": "https://facebook.com/1754349139694171",
+      "published_at": "2026-12-29T23:16:50+05:00",
+      "age_hours": 35.0,
+      "duration_seconds": 231.75,
+      "topic": "Hidden World & Geography",
+      "part": null,
+      "hook": "The sound has come from almost five thousand kilometres away. From a mountain that has just exploded.",
+      "hook_kind": "number",
+      "style": "",
+      "slot": "23:16",
+      "slot_reason": "",
+      "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/main.jpg",
+      "numbers": {
+        "likes": 1,
+        "comments": 2,
+        "views": 37,
+        "watch_minutes": 2.4,
+        "avg_seconds": 4.7,
+        "keep_3s": 0,
+        "engagement": 8.11
+      },
+      "missing": {
+        "reach": "The platform did not give it",
+        "shares": "The platform did not give it"
+      },
+      "diagnosis": {
+        "code": "too_young",
+        "text": "Less than two days old: too early to judge.",
+        "fix": "Wait. Numbers of the first two days change a lot."
+      }
+    },
+    {
+      "key": "doc2-20261228-history-civi-11dd5f5d-part-05|tiktok",
+      "production_id": "doc2-20261228-history-civi-11dd5f5d-part-05",
+      "platform": "tiktok",
+      "video_id": "7724780334549585159",
+      "mode": "clip",
+      "title": "Mohenjo-daro: The City That Mastered Water | Part 5/6",
+      "url": "https://www.tiktok.com/@bubutoonss/video/7724780334549585159",
+      "published_at": "2026-12-29T22:32:57+05:00",
+      "age_hours": 35.8,
+      "duration_seconds": 49.33,
+      "topic": "History & Civilizations",
+      "part": 5,
+      "hook": "The city never told anyone this secret.",
+      "hook_kind": "scene",
+      "style": "",
+      "slot": "22:32",
+      "slot_reason": "every slot",
+      "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261228-history-civi-11dd5f5d/part-05.jpg",
+      "numbers": {
+        "views": 5,
+        "likes": 1,
+        "comments": 0,
+        "shares": 0,
+        "engagement": 20.0
+      },
+      "missing": {
+        "avg_seconds": "Not on TikTok's public pages"
+      },
+      "diagnosis": {
+        "code": "too_young",
+        "text": "Less than two days old: too early to judge.",
+        "fix": "Wait. Numbers of the first two days change a lot."
+      }
+    },
+    {
+      "key": "doc2-20261228-history-civi-11dd5f5d-part-04|instagram",
+      "production_id": "doc2-20261228-history-civi-11dd5f5d-part-04",
+      "platform": "instagram",
+      "video_id": "DhilRxmhEWq",
+      "mode": "clip",
+      "title": "Mohenjo-daro: The City That Mastered Water | Part 4/6",
+      "url": "https://www.instagram.com/reel/DhilRxmhEWq/",
+      "published_at": "2026-12-29T22:00:00+05:00",
+      "age_hours": 36.3,
+      "duration_seconds": 49.96,
+      "topic": "History & Civilizations",
+      "part": 4,
+      "hook": "Now lift one slab in the street and look beneath.",
+      "hook_kind": "scene",
+      "style": "",
+      "slot": "22:00",
+      "slot_reason": "every slot",
+      "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261228-history-civi-11dd5f5d/part-04.jpg",
+      "numbers": {},
+      "missing": {
+        "views": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "reach": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "likes": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "comments": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "shares": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "saves": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "avg_seconds": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio"
+      },
+      "diagnosis": {
+        "code": "too_young",
+        "text": "Less than two days old: too early to judge.",
+        "fix": "Wait. Numbers of the first two days change a lot."
+      }
+    },
+    {
+      "key": "doc2-20261228-history-civi-11dd5f5d-short-02|youtube",
+      "production_id": "doc2-20261228-history-civi-11dd5f5d-short-02",
+      "platform": "youtube",
+      "video_id": "nk9f8mm6LLc",
+      "mode": "short",
+      "title": "साढ़े चार हज़ार साल पहले किसी ने ये सीढ़ियाँ उतर कर पानी में क़दम रखा था। वो कौन था? | Mohenjo-daro",
+      "url": "https://www.youtube.com/watch?v=nk9f8mm6LLc",
+      "published_at": "2026-12-29T21:30:00+05:00",
+      "age_hours": 36.8,
+      "duration_seconds": 41.79,
+      "topic": "History & Civilizations",
+      "part": null,
+      "hook": "Four and a half thousand years ago, someone walked down these steps into the water. Who was it?",
+      "hook_kind": "question",
+      "style": "hindi",
+      "slot": "21:30",
+      "slot_reason": "test",
+      "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261228-history-civi-11dd5f5d/short-02.jpg",
+      "numbers": {
+        "views": 11,
+        "likes": 1,
+        "comments": 0,
+        "engagement": 9.09
+      },
+      "missing": {
+        "impressions": "YouTube needs one more permission from the owner for this (YouTube Analytics reports)",
+        "ctr": "YouTube needs one more permission from the owner for this (YouTube Analytics reports)",
+        "avg_seconds": "YouTube gives this two to three days after posting",
+        "avg_percent": "YouTube gives this two to three days after posting",
+        "keep_3s": "YouTube gives this two to three days after posting",
+        "keep_30s": "YouTube gives this two to three days after posting",
+        "watch_minutes": "YouTube gives this two to three days after posting",
+        "shares": "YouTube gives this two to three days after posting",
+        "subs_gained": "YouTube gives this two to three days after posting",
+        "subs_lost": "YouTube gives this two to three days after posting"
+      },
+      "diagnosis": {
+        "code": "too_young",
+        "text": "Less than two days old: too early to judge.",
+        "fix": "Wait. Numbers of the first two days change a lot."
+      }
+    },
+    {
+      "key": "doc2-20261228-history-civi-11dd5f5d-part-04|tiktok",
+      "production_id": "doc2-20261228-history-civi-11dd5f5d-part-04",
+      "platform": "tiktok",
+      "video_id": "7724760213294763285",
+      "mode": "clip",
+      "title": "Mohenjo-daro: The City That Mastered Water | Part 4/6",
+      "url": "https://www.tiktok.com/@bubutoonss/video/7724760213294763285",
+      "published_at": "2026-12-29T21:14:52+05:00",
+      "age_hours": 37.1,
+      "duration_seconds": 49.96,
+      "topic": "History & Civilizations",
+      "part": 4,
+      "hook": "Now lift one slab in the street and look beneath.",
+      "hook_kind": "scene",
+      "style": "",
+      "slot": "21:14",
+      "slot_reason": "every slot",
+      "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261228-history-civi-11dd5f5d/part-04.jpg",
+      "numbers": {
+        "views": 5,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "engagement": 0.0
+      },
+      "missing": {
+        "avg_seconds": "Not on TikTok's public pages"
+      },
+      "diagnosis": {
+        "code": "too_young",
+        "text": "Less than two days old: too early to judge.",
+        "fix": "Wait. Numbers of the first two days change a lot."
+      }
+    },
+    {
+      "key": "doc2-20261228-history-civi-11dd5f5d-short-01|youtube",
+      "production_id": "doc2-20261228-history-civi-11dd5f5d-short-01",
+      "platform": "youtube",
+      "video_id": "24E5nAM7y3Y",
+      "mode": "short",
+      "title": "इस गली के नीचे साढ़े चार हज़ार साल पुराना एक राज़ है | Mohenjo-daro",
+      "url": "https://www.youtube.com/watch?v=24E5nAM7y3Y",
+      "published_at": "2026-12-29T20:30:00+05:00",
+      "age_hours": 37.8,
+      "duration_seconds": 39.5,
+      "topic": "History & Civilizations",
+      "part": null,
+      "hook": "Under this street is a secret four and a half thousand years old.",
+      "hook_kind": "number",
+      "style": "hindi",
+      "slot": "20:30",
+      "slot_reason": "test",
+      "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261228-history-civi-11dd5f5d/short-01.jpg",
+      "numbers": {
+        "views": 33,
+        "likes": 0,
+        "comments": 0,
+        "engagement": 0.0
+      },
+      "missing": {
+        "impressions": "YouTube needs one more permission from the owner for this (YouTube Analytics reports)",
+        "ctr": "YouTube needs one more permission from the owner for this (YouTube Analytics reports)",
+        "avg_seconds": "YouTube gives this two to three days after posting",
+        "avg_percent": "YouTube gives this two to three days after posting",
+        "keep_3s": "YouTube gives this two to three days after posting",
+        "keep_30s": "YouTube gives this two to three days after posting",
+        "watch_minutes": "YouTube gives this two to three days after posting",
+        "shares": "YouTube gives this two to three days after posting",
+        "subs_gained": "YouTube gives this two to three days after posting",
+        "subs_lost": "YouTube gives this two to three days after posting"
+      },
+      "diagnosis": {
+        "code": "too_young",
+        "text": "Less than two days old: too early to judge.",
+        "fix": "Wait. Numbers of the first two days change a lot."
+      }
+    },
+    {
+      "key": "doc2-20261228-history-civi-11dd5f5d-part-03|tiktok",
+      "production_id": "doc2-20261228-history-civi-11dd5f5d-part-03",
+      "platform": "tiktok",
+      "video_id": "7724743141097475334",
+      "mode": "clip",
+      "title": "Mohenjo-daro: The City That Mastered Water | Part 3/6",
+      "url": "https://www.tiktok.com/@bubutoonss/video/7724743141097475334",
+      "published_at": "2026-12-29T20:08:37+05:00",
+      "age_hours": 38.2,
+      "duration_seconds": 29.38,
+      "topic": "History & Civilizations",
+      "part": 3,
+      "hook": "People bathed at home, and the waste water passed through the wall straight into the street drain.",
+      "hook_kind": "scene",
+      "style": "",
+      "slot": "20:08",
+      "slot_reason": "every slot",
+      "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261228-history-civi-11dd5f5d/part-03.jpg",
+      "numbers": {
+        "views": 3,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "engagement": 0.0
+      },
+      "missing": {
+        "avg_seconds": "Not on TikTok's public pages"
+      },
+      "diagnosis": {
+        "code": "too_young",
+        "text": "Less than two days old: too early to judge.",
+        "fix": "Wait. Numbers of the first two days change a lot."
+      }
+    },
+    {
+      "key": "doc2-20261228-history-civi-11dd5f5d-part-03|instagram",
+      "production_id": "doc2-20261228-history-civi-11dd5f5d-part-03",
+      "platform": "instagram",
+      "video_id": "DhiXLaFSJqX",
+      "mode": "clip",
+      "title": "Mohenjo-daro: The City That Mastered Water | Part 3/6",
+      "url": "https://www.instagram.com/reel/DhiXLaFSJqX/",
+      "published_at": "2026-12-29T20:00:00+05:00",
+      "age_hours": 38.3,
+      "duration_seconds": 29.38,
+      "topic": "History & Civilizations",
+      "part": 3,
+      "hook": "People bathed at home, and the waste water passed through the wall straight into the street drain.",
+      "hook_kind": "scene",
+      "style": "",
+      "slot": "20:00",
+      "slot_reason": "every slot",
+      "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261228-history-civi-11dd5f5d/part-03.jpg",
+      "numbers": {},
+      "missing": {
+        "views": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "reach": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "likes": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "comments": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "shares": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "saves": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "avg_seconds": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio"
+      },
+      "diagnosis": {
+        "code": "too_young",
+        "text": "Less than two days old: too early to judge.",
+        "fix": "Wait. Numbers of the first two days change a lot."
+      }
+    },
+    {
+      "key": "doc2-20261228-history-civi-11dd5f5d-part-02|tiktok",
+      "production_id": "doc2-20261228-history-civi-11dd5f5d-part-02",
+      "platform": "tiktok",
+      "video_id": "7724721548505959688",
+      "mode": "clip",
+      "title": "Mohenjo-daro: The City That Mastered Water | Part 2/6",
+      "url": "https://www.tiktok.com/@bubutoonss/video/7724721548505959688",
+      "published_at": "2026-12-29T18:44:50+05:00",
+      "age_hours": 39.6,
+      "duration_seconds": 25.0,
+      "topic": "History & Civilizations",
+      "part": 2,
+      "hook": "Experts date it to around 2500 BCE.",
+      "hook_kind": "number",
+      "style": "",
+      "slot": "18:44",
+      "slot_reason": "every slot",
+      "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261228-history-civi-11dd5f5d/part-02.jpg",
+      "numbers": {
+        "views": 4,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "engagement": 0.0
+      },
+      "missing": {
+        "avg_seconds": "Not on TikTok's public pages"
+      },
+      "diagnosis": {
+        "code": "too_young",
+        "text": "Less than two days old: too early to judge.",
+        "fix": "Wait. Numbers of the first two days change a lot."
+      }
+    },
+    {
+      "key": "doc2-20261228-history-civi-11dd5f5d-part-02|instagram",
+      "production_id": "doc2-20261228-history-civi-11dd5f5d-part-02",
+      "platform": "instagram",
+      "video_id": "DhiJLlKifKT",
+      "mode": "clip",
+      "title": "Mohenjo-daro: The City That Mastered Water | Part 2/6",
+      "url": "https://www.instagram.com/reel/DhiJLlKifKT/",
+      "published_at": "2026-12-29T18:00:00+05:00",
+      "age_hours": 40.3,
+      "duration_seconds": 25.0,
+      "topic": "History & Civilizations",
+      "part": 2,
+      "hook": "Experts date it to around 2500 BCE.",
+      "hook_kind": "number",
+      "style": "",
+      "slot": "18:00",
+      "slot_reason": "every slot",
+      "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261228-history-civi-11dd5f5d/part-02.jpg",
+      "numbers": {},
+      "missing": {
+        "views": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "reach": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "likes": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "comments": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "shares": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "saves": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "avg_seconds": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio"
+      },
+      "diagnosis": {
+        "code": "too_young",
+        "text": "Less than two days old: too early to judge.",
+        "fix": "Wait. Numbers of the first two days change a lot."
+      }
+    },
+    {
+      "key": "doc2-20261228-history-civi-11dd5f5d-part-01|tiktok",
+      "production_id": "doc2-20261228-history-civi-11dd5f5d-part-01",
+      "platform": "tiktok",
+      "video_id": "7724702747575995669",
+      "mode": "clip",
+      "title": "Mohenjo-daro: The City That Mastered Water | Part 1/6",
+      "url": "https://www.tiktok.com/@bubutoonss/video/7724702747575995669",
+      "published_at": "2026-12-29T17:31:52+05:00",
+      "age_hours": 40.8,
+      "duration_seconds": 33.04,
+      "topic": "History & Civilizations",
+      "part": 1,
+      "hook": "A city four and a half thousand years old, and nearly every house has a place to bathe!",
+      "hook_kind": "number",
+      "style": "",
+      "slot": "17:31",
+      "slot_reason": "every slot",
+      "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261228-history-civi-11dd5f5d/part-01.jpg",
+      "numbers": {
+        "views": 4,
+        "likes": 1,
+        "comments": 0,
+        "shares": 0,
+        "engagement": 25.0
+      },
+      "missing": {
+        "avg_seconds": "Not on TikTok's public pages"
+      },
+      "diagnosis": {
+        "code": "too_young",
+        "text": "Less than two days old: too early to judge.",
+        "fix": "Wait. Numbers of the first two days change a lot."
+      }
+    },
+    {
+      "key": "doc2-20261228-history-civi-11dd5f5d|youtube",
+      "production_id": "doc2-20261228-history-civi-11dd5f5d",
+      "platform": "youtube",
+      "video_id": "ayelCll51vI",
+      "mode": "main",
+      "title": "4,500 साल पुराना शहर ख़ाली क्यों हो गया? | Mohenjo-daro Urdu Hindi Documentary",
+      "url": "https://www.youtube.com/watch?v=ayelCll51vI",
+      "published_at": "2026-12-29T16:00:00+05:00",
+      "age_hours": 42.3,
+      "duration_seconds": 221.04,
+      "topic": "History & Civilizations",
+      "part": null,
+      "hook": "A city four and a half thousand years old, and nearly every house has a place to bathe!",
+      "hook_kind": "number",
+      "style": "hindi",
+      "slot": "16:00",
+      "slot_reason": "test",
+      "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261228-history-civi-11dd5f5d/main.jpg",
+      "numbers": {
+        "views": 4,
+        "likes": 0,
+        "comments": 0,
+        "engagement": 0.0
+      },
+      "missing": {
+        "impressions": "YouTube needs one more permission from the owner for this (YouTube Analytics reports)",
+        "ctr": "YouTube needs one more permission from the owner for this (YouTube Analytics reports)",
+        "avg_seconds": "YouTube gives this two to three days after posting",
+        "avg_percent": "YouTube gives this two to three days after posting",
+        "keep_3s": "YouTube gives this two to three days after posting",
+        "keep_30s": "YouTube gives this two to three days after posting",
+        "watch_minutes": "YouTube gives this two to three days after posting",
+        "shares": "YouTube gives this two to three days after posting",
+        "subs_gained": "YouTube gives this two to three days after posting",
+        "subs_lost": "YouTube gives this two to three days after posting"
+      },
+      "diagnosis": {
+        "code": "too_young",
+        "text": "Less than two days old: too early to judge.",
+        "fix": "Wait. Numbers of the first two days change a lot."
+      }
+    },
+    {
+      "key": "doc2-20261228-history-civi-11dd5f5d-part-01|instagram",
+      "production_id": "doc2-20261228-history-civi-11dd5f5d-part-01",
+      "platform": "instagram",
+      "video_id": "Dhh7ffjB2ad",
+      "mode": "clip",
+      "title": "Mohenjo-daro: The City That Mastered Water | Part 1/6",
+      "url": "https://www.instagram.com/reel/Dhh7ffjB2ad/",
+      "published_at": "2026-12-29T16:00:00+05:00",
+      "age_hours": 42.3,
+      "duration_seconds": 33.04,
+      "topic": "History & Civilizations",
+      "part": 1,
+      "hook": "A city four and a half thousand years old, and nearly every house has a place to bathe!",
+      "hook_kind": "number",
+      "style": "",
+      "slot": "16:00",
+      "slot_reason": "every slot",
+      "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261228-history-civi-11dd5f5d/part-01.jpg",
+      "numbers": {},
+      "missing": {
+        "views": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "reach": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "likes": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "comments": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "shares": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "saves": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "avg_seconds": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio"
+      },
+      "diagnosis": {
+        "code": "too_young",
+        "text": "Less than two days old: too early to judge.",
+        "fix": "Wait. Numbers of the first two days change a lot."
+      }
+    },
+    {
+      "key": "doc2-20261228-history-civi-11dd5f5d-short-02|tiktok",
+      "production_id": "doc2-20261228-history-civi-11dd5f5d-short-02",
+      "platform": "tiktok",
+      "video_id": "7724671531066101013",
+      "mode": "short",
+      "title": "The 4,500-Year-Old Pool That Still Puzzles Experts",
+      "url": "https://www.tiktok.com/@bubutoonss/video/7724671531066101013",
+      "published_at": "2026-12-29T15:30:44+05:00",
+      "age_hours": 42.8,
+      "duration_seconds": 41.79,
+      "topic": "History & Civilizations",
+      "part": null,
+      "hook": "Four and a half thousand years ago, someone walked down these steps into the water. Who was it?",
+      "hook_kind": "question",
+      "style": "",
+      "slot": "15:30",
+      "slot_reason": "every slot",
+      "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261228-history-civi-11dd5f5d/short-02.jpg",
+      "numbers": {
+        "views": 10,
+        "likes": 1,
+        "comments": 0,
+        "shares": 0,
+        "engagement": 10.0
+      },
+      "missing": {
+        "avg_seconds": "Not on TikTok's public pages"
+      },
+      "diagnosis": {
+        "code": "too_young",
+        "text": "Less than two days old: too early to judge.",
+        "fix": "Wait. Numbers of the first two days change a lot."
+      }
+    },
+    {
+      "key": "doc2-20261228-history-civi-11dd5f5d-short-02|instagram",
+      "production_id": "doc2-20261228-history-civi-11dd5f5d-short-02",
+      "platform": "instagram",
+      "video_id": "DhhtgDhCxY4",
+      "mode": "short",
+      "title": "The 4,500-Year-Old Pool That Still Puzzles Experts",
+      "url": "https://www.instagram.com/reel/DhhtgDhCxY4/",
+      "published_at": "2026-12-29T14:00:00+05:00",
+      "age_hours": 44.3,
+      "duration_seconds": 41.79,
+      "topic": "History & Civilizations",
+      "part": null,
+      "hook": "Four and a half thousand years ago, someone walked down these steps into the water. Who was it?",
+      "hook_kind": "question",
+      "style": "",
+      "slot": "14:00",
+      "slot_reason": "every slot",
+      "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261228-history-civi-11dd5f5d/short-02.jpg",
+      "numbers": {},
+      "missing": {
+        "views": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "reach": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "likes": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "comments": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "shares": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "saves": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "avg_seconds": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio"
+      },
+      "diagnosis": {
+        "code": "too_young",
+        "text": "Less than two days old: too early to judge.",
+        "fix": "Wait. Numbers of the first two days change a lot."
+      }
+    },
+    {
+      "key": "doc2-20261228-history-civi-11dd5f5d-short-01|instagram",
+      "production_id": "doc2-20261228-history-civi-11dd5f5d-short-01",
+      "platform": "instagram",
+      "video_id": "DhhfuGtv6R0",
+      "mode": "short",
+      "title": "What Lay Under This 4,500-Year-Old Street?",
+      "url": "https://www.instagram.com/reel/DhhfuGtv6R0/",
+      "published_at": "2026-12-29T12:00:00+05:00",
+      "age_hours": 46.3,
+      "duration_seconds": 39.5,
+      "topic": "History & Civilizations",
+      "part": null,
+      "hook": "Under this street is a secret four and a half thousand years old.",
+      "hook_kind": "number",
+      "style": "",
+      "slot": "12:00",
+      "slot_reason": "every slot",
+      "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261228-history-civi-11dd5f5d/short-01.jpg",
+      "numbers": {},
+      "missing": {
+        "views": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "reach": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "likes": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "comments": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "shares": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "saves": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "avg_seconds": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio"
+      },
+      "diagnosis": {
+        "code": "too_young",
+        "text": "Less than two days old: too early to judge.",
+        "fix": "Wait. Numbers of the first two days change a lot."
+      }
+    },
+    {
+      "key": "doc2-20261227-hidden-world-e326a727-short-02|tiktok",
+      "production_id": "doc2-20261227-hidden-world-e326a727-short-02",
+      "platform": "tiktok",
+      "video_id": "7724586471549668616",
+      "mode": "short",
+      "title": "The Lake That Could Help Find Alien Life",
+      "url": "https://www.tiktok.com/@bubutoonss/video/7724586471549668616",
+      "published_at": "2026-12-29T10:00:40+05:00",
+      "age_hours": 48.3,
+      "duration_seconds": 44.38,
+      "topic": "Hidden World & Geography",
+      "part": null,
+      "hook": "Looking for life on another world? You may have to look into this lake on Earth first.",
+      "hook_kind": "scene",
+      "style": "",
+      "slot": "10:00",
+      "slot_reason": "every slot",
+      "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261227-hidden-world-e326a727/short-02.jpg",
+      "numbers": {
+        "views": 4,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "engagement": 0.0
+      },
+      "missing": {
+        "avg_seconds": "Not on TikTok's public pages"
+      },
+      "diagnosis": {
+        "code": "not_shown",
+        "text": "Only 4 views: the platform hardly showed it, so the film itself is not judged yet.",
+        "fix": "Reach comes first: subject, first second, posting time and the account itself."
+      }
+    },
+    {
+      "key": "doc2-20261227-hidden-world-e326a727-short-02|instagram",
+      "production_id": "doc2-20261227-hidden-world-e326a727-short-02",
+      "platform": "instagram",
+      "video_id": "DhhK36aiHZp",
+      "mode": "short",
+      "title": "The Lake That Could Help Find Alien Life",
+      "url": "https://www.instagram.com/reel/DhhK36aiHZp/",
+      "published_at": "2026-12-29T09:00:00+05:00",
+      "age_hours": 49.3,
+      "duration_seconds": 44.38,
+      "topic": "Hidden World & Geography",
+      "part": null,
+      "hook": "Looking for life on another world? You may have to look into this lake on Earth first.",
+      "hook_kind": "scene",
+      "style": "",
+      "slot": "09:00",
+      "slot_reason": "every slot",
+      "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261227-hidden-world-e326a727/short-02.jpg",
+      "numbers": {},
+      "missing": {
+        "views": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "reach": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "likes": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "comments": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "shares": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "saves": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "avg_seconds": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio"
+      },
+      "diagnosis": {
+        "code": "no_numbers",
+        "text": "The platform gives no views for this video.",
+        "fix": "Connect the account's statistics once."
+      }
+    },
+    {
+      "key": "doc2-20261227-hidden-world-e326a727-short-01|tiktok",
+      "production_id": "doc2-20261227-hidden-world-e326a727-short-01",
+      "platform": "tiktok",
+      "video_id": "7724555569163554055",
+      "mode": "short",
+      "title": "There Is a Giant Lake Under This Ice",
+      "url": "https://www.tiktok.com/@bubutoonss/video/7724555569163554055",
+      "published_at": "2026-12-29T08:00:45+05:00",
+      "age_hours": 50.3,
+      "duration_seconds": 38.92,
+      "topic": "Hidden World & Geography",
+      "part": null,
+      "hook": "Beneath this ice is a secret two hundred and fifty kilometres long.",
+      "hook_kind": "number",
+      "style": "",
+      "slot": "08:00",
+      "slot_reason": "every slot",
+      "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261227-hidden-world-e326a727/short-01.jpg",
+      "numbers": {
+        "views": 5,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "engagement": 0.0
+      },
+      "missing": {
+        "avg_seconds": "Not on TikTok's public pages"
+      },
+      "diagnosis": {
+        "code": "not_shown",
+        "text": "Only 5 views: the platform hardly showed it, so the film itself is not judged yet.",
+        "fix": "Reach comes first: subject, first second, posting time and the account itself."
+      }
+    },
+    {
+      "key": "doc2-20261227-hidden-world-e326a727-short-01|instagram",
+      "production_id": "doc2-20261227-hidden-world-e326a727-short-01",
+      "platform": "instagram",
+      "video_id": "DhgLV4YPfV1",
+      "mode": "short",
+      "title": "There Is a Giant Lake Under This Ice",
+      "url": "https://www.instagram.com/reel/DhgLV4YPfV1/",
+      "published_at": "2026-12-28T23:45:00+05:00",
+      "age_hours": 58.6,
+      "duration_seconds": 38.92,
+      "topic": "Hidden World & Geography",
+      "part": null,
+      "hook": "Beneath this ice is a secret two hundred and fifty kilometres long.",
+      "hook_kind": "number",
+      "style": "",
+      "slot": "23:45",
+      "slot_reason": "every slot",
+      "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261227-hidden-world-e326a727/short-01.jpg",
+      "numbers": {},
+      "missing": {
+        "views": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "reach": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "likes": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "comments": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "shares": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "saves": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "avg_seconds": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio"
+      },
+      "diagnosis": {
+        "code": "no_numbers",
+        "text": "The platform gives no views for this video.",
+        "fix": "Connect the account's statistics once."
+      }
+    },
+    {
+      "key": "doc2-20261227-hidden-world-e326a727-part-06|tiktok",
+      "production_id": "doc2-20261227-hidden-world-e326a727-part-06",
+      "platform": "tiktok",
+      "video_id": "7724424308679904533",
+      "mode": "clip",
+      "title": "Lake Vostok: The Lake Buried Under 4 km of Ice | Part 6/6",
+      "url": "https://www.tiktok.com/@bubutoonss/video/7724424308679904533",
+      "published_at": "2026-12-28T23:31:23+05:00",
+      "age_hours": 58.8,
+      "duration_seconds": 35.5,
+      "topic": "Hidden World & Geography",
+      "part": 6,
+      "hook": "Look up at the sky. Jupiter has a moon called Europa, and it too is covered in ice.",
+      "hook_kind": "scene",
+      "style": "",
+      "slot": "23:31",
+      "slot_reason": "every slot",
+      "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261227-hidden-world-e326a727/part-06.jpg",
+      "numbers": {
+        "views": 217,
+        "likes": 3,
+        "comments": 0,
+        "shares": 0,
+        "engagement": 1.38
+      },
+      "missing": {
+        "avg_seconds": "Not on TikTok's public pages"
+      },
+      "diagnosis": {
+        "code": "fine",
+        "text": "No weak point stands out.",
+        "fix": "Do more like this."
+      }
+    },
+    {
+      "key": "doc2-20261227-hidden-world-e326a727-part-06|instagram",
+      "production_id": "doc2-20261227-hidden-world-e326a727-part-06",
+      "platform": "instagram",
+      "video_id": "Dhf_7NLBFiw",
+      "mode": "clip",
+      "title": "Lake Vostok: The Lake Buried Under 4 km of Ice | Part 6/6",
+      "url": "https://www.instagram.com/reel/Dhf_7NLBFiw/",
+      "published_at": "2026-12-28T22:00:00+05:00",
+      "age_hours": 60.3,
+      "duration_seconds": 35.5,
+      "topic": "Hidden World & Geography",
+      "part": 6,
+      "hook": "Look up at the sky. Jupiter has a moon called Europa, and it too is covered in ice.",
+      "hook_kind": "scene",
+      "style": "",
+      "slot": "22:00",
+      "slot_reason": "every slot",
+      "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261227-hidden-world-e326a727/part-06.jpg",
+      "numbers": {},
+      "missing": {
+        "views": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "reach": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "likes": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "comments": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "shares": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "saves": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "avg_seconds": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio"
+      },
+      "diagnosis": {
+        "code": "no_numbers",
+        "text": "The platform gives no views for this video.",
+        "fix": "Connect the account's statistics once."
+      }
+    },
+    {
+      "key": "doc2-20261227-hidden-world-e326a727-part-05|tiktok",
+      "production_id": "doc2-20261227-hidden-world-e326a727-part-05",
+      "platform": "tiktok",
+      "video_id": "7724393250798210310",
+      "mode": "clip",
+      "title": "Lake Vostok: The Lake Buried Under 4 km of Ice | Part 5/6",
+      "url": "https://www.tiktok.com/@bubutoonss/video/7724393250798210310",
+      "published_at": "2026-12-28T21:30:52+05:00",
+      "age_hours": 60.8,
+      "duration_seconds": 35.92,
+      "topic": "Hidden World & Geography",
+      "part": 5,
+      "hook": "Now came the moment they had been waiting for.",
+      "hook_kind": "scene",
+      "style": "",
+      "slot": "21:30",
+      "slot_reason": "every slot",
+      "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261227-hidden-world-e326a727/part-05.jpg",
+      "numbers": {
+        "views": 206,
+        "likes": 2,
+        "comments": 0,
+        "shares": 0,
+        "engagement": 0.97
+      },
+      "missing": {
+        "avg_seconds": "Not on TikTok's public pages"
+      },
+      "diagnosis": {
+        "code": "no_reaction",
+        "text": "1.0 of 100 viewers liked, commented or shared.",
+        "fix": "A clearer ending and one question that people want to answer."
+      }
+    },
+    {
+      "key": "doc2-20261227-hidden-world-e326a727-short-02|youtube",
+      "production_id": "doc2-20261227-hidden-world-e326a727-short-02",
+      "platform": "youtube",
+      "video_id": "zq158r09M-8",
+      "mode": "short",
+      "title": "Looking for life on another world? | Lake Vostok #Shorts",
+      "url": "https://www.youtube.com/watch?v=zq158r09M-8",
+      "published_at": "2026-12-28T21:30:00+05:00",
+      "age_hours": 60.8,
+      "duration_seconds": 44.38,
+      "topic": "Hidden World & Geography",
+      "part": null,
+      "hook": "Looking for life on another world? You may have to look into this lake on Earth first.",
+      "hook_kind": "scene",
+      "style": "question",
+      "slot": "21:30",
+      "slot_reason": "test",
+      "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261227-hidden-world-e326a727/short-02.jpg",
+      "numbers": {
+        "views": 22,
+        "engaged_views": 11,
+        "watch_minutes": 3,
+        "avg_seconds": 18,
+        "avg_percent": 41.52,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "subs_gained": 0,
+        "subs_lost": 0,
+        "keep_3s": 109.1,
+        "keep_30s": 27.3,
+        "curve": [
+          118,
+          109,
+          91,
+          82,
+          73,
+          55,
+          45,
+          45,
+          45,
+          36,
+          36,
+          27,
+          27,
+          27,
+          27,
+          27,
+          27,
+          18,
+          18,
+          9
+        ],
+        "engagement": 0.0
+      },
+      "missing": {
+        "impressions": "YouTube needs one more permission from the owner for this (YouTube Analytics reports)",
+        "ctr": "YouTube needs one more permission from the owner for this (YouTube Analytics reports)"
+      },
+      "diagnosis": {
+        "code": "not_shown",
+        "text": "Only 22 views: the platform hardly showed it, so the film itself is not judged yet.",
+        "fix": "Reach comes first: subject, first second, posting time and the account itself."
+      }
+    },
+    {
+      "key": "doc2-20261227-hidden-world-e326a727-short-01|youtube",
+      "production_id": "doc2-20261227-hidden-world-e326a727-short-01",
+      "platform": "youtube",
+      "video_id": "TKkjILUug1w",
+      "mode": "short",
+      "title": "There Is a Giant Lake Under This Ice",
+      "url": "https://www.youtube.com/watch?v=TKkjILUug1w",
+      "published_at": "2026-12-28T20:30:00+05:00",
+      "age_hours": 61.8,
+      "duration_seconds": 38.92,
+      "topic": "Hidden World & Geography",
+      "part": null,
+      "hook": "Beneath this ice is a secret two hundred and fifty kilometres long.",
+      "hook_kind": "number",
+      "style": "plain",
+      "slot": "20:30",
+      "slot_reason": "test",
+      "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261227-hidden-world-e326a727/short-01.jpg",
+      "numbers": {
+        "views": 57,
+        "engaged_views": 22,
+        "watch_minutes": 6,
+        "avg_seconds": 14,
+        "avg_percent": 37.22,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "subs_gained": 0,
+        "subs_lost": 0,
+        "keep_3s": 113.6,
+        "keep_30s": 13.6,
+        "curve": [
+          114,
+          114,
+          109,
+          86,
+          68,
+          55,
+          41,
+          27,
+          27,
+          23,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "engagement": 0.0
+      },
+      "missing": {
+        "impressions": "YouTube needs one more permission from the owner for this (YouTube Analytics reports)",
+        "ctr": "YouTube needs one more permission from the owner for this (YouTube Analytics reports)"
+      },
+      "diagnosis": {
+        "code": "left_early",
+        "text": "Viewers saw 37% on average. After 3 seconds 114 of 100 were still there.",
+        "fix": "Stronger first sentence and faster start; nothing that repeats."
+      }
+    },
+    {
+      "key": "doc2-20261227-hidden-world-e326a727|youtube",
+      "production_id": "doc2-20261227-hidden-world-e326a727",
+      "platform": "youtube",
+      "video_id": "Iwa3b7HIT0A",
+      "mode": "main",
+      "title": "4 किलोमीटर बर्फ़ के नीचे छुपी झील में क्या है? | Lake Vostok Urdu Hindi Documentary",
+      "url": "https://www.youtube.com/watch?v=Iwa3b7HIT0A",
+      "published_at": "2026-12-28T20:00:00+05:00",
+      "age_hours": 62.3,
+      "duration_seconds": 223.92,
+      "topic": "Hidden World & Geography",
+      "part": null,
+      "hook": "You are standing on ice. Beneath your feet are about four kilometres of it, and below that, water.",
+      "hook_kind": "number",
+      "style": "hindi",
+      "slot": "20:00",
+      "slot_reason": "test",
+      "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261227-hidden-world-e326a727/main.jpg",
+      "numbers": {
+        "views": 3,
+        "engaged_views": 1,
+        "watch_minutes": 0,
+        "avg_seconds": 45,
+        "avg_percent": 20.4,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "subs_gained": 0,
+        "subs_lost": 0,
+        "engagement": 0.0
+      },
+      "missing": {
+        "impressions": "YouTube needs one more permission from the owner for this (YouTube Analytics reports)",
+        "ctr": "YouTube needs one more permission from the owner for this (YouTube Analytics reports)",
+        "keep_3s": "YouTube gives this two to three days after posting",
+        "keep_30s": "YouTube gives this two to three days after posting"
+      },
+      "diagnosis": {
+        "code": "not_shown",
+        "text": "Only 3 views: the platform hardly showed it, so the film itself is not judged yet.",
+        "fix": "Reach comes first: subject, first second, posting time and the account itself."
+      }
+    },
+    {
+      "key": "doc2-20261227-hidden-world-e326a727-part-05|instagram",
+      "production_id": "doc2-20261227-hidden-world-e326a727-part-05",
+      "platform": "instagram",
+      "video_id": "DhfyWVaoVWv",
+      "mode": "clip",
+      "title": "Lake Vostok: The Lake Buried Under 4 km of Ice | Part 5/6",
+      "url": "https://www.instagram.com/reel/DhfyWVaoVWv/",
+      "published_at": "2026-12-28T20:00:00+05:00",
+      "age_hours": 62.3,
+      "duration_seconds": 35.92,
+      "topic": "Hidden World & Geography",
+      "part": 5,
+      "hook": "Now came the moment they had been waiting for.",
+      "hook_kind": "scene",
+      "style": "",
+      "slot": "20:00",
+      "slot_reason": "every slot",
+      "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261227-hidden-world-e326a727/part-05.jpg",
+      "numbers": {},
+      "missing": {
+        "views": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "reach": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "likes": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "comments": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "shares": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "saves": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "avg_seconds": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio"
+      },
+      "diagnosis": {
+        "code": "no_numbers",
+        "text": "The platform gives no views for this video.",
+        "fix": "Connect the account's statistics once."
+      }
+    },
+    {
+      "key": "doc2-20261227-hidden-world-e326a727-part-04|tiktok",
+      "production_id": "doc2-20261227-hidden-world-e326a727-part-04",
+      "platform": "tiktok",
+      "video_id": "7724362352589622549",
+      "mode": "clip",
+      "title": "Lake Vostok: The Lake Buried Under 4 km of Ice | Part 4/6",
+      "url": "https://www.tiktok.com/@bubutoonss/video/7724362352589622549",
+      "published_at": "2026-12-28T19:30:58+05:00",
+      "age_hours": 62.8,
+      "duration_seconds": 42.75,
+      "topic": "Hidden World & Geography",
+      "part": 4,
+      "hook": "Only darkness, and millions of years of silence.",
+      "hook_kind": "scene",
+      "style": "",
+      "slot": "19:30",
+      "slot_reason": "every slot",
+      "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261227-hidden-world-e326a727/part-04.jpg",
+      "numbers": {
+        "views": 41,
+        "likes": 1,
+        "comments": 0,
+        "shares": 0,
+        "engagement": 2.44
+      },
+      "missing": {
+        "avg_seconds": "Not on TikTok's public pages"
+      },
+      "diagnosis": {
+        "code": "not_shown",
+        "text": "Only 41 views: the platform hardly showed it, so the film itself is not judged yet.",
+        "fix": "Reach comes first: subject, first second, posting time and the account itself."
+      }
+    },
+    {
+      "key": "doc2-20261227-hidden-world-e326a727-part-04|instagram",
+      "production_id": "doc2-20261227-hidden-world-e326a727-part-04",
+      "platform": "instagram",
+      "video_id": "DhfkWVBusPK",
+      "mode": "clip",
+      "title": "Lake Vostok: The Lake Buried Under 4 km of Ice | Part 4/6",
+      "url": "https://www.instagram.com/reel/DhfkWVBusPK/",
+      "published_at": "2026-12-28T18:00:00+05:00",
+      "age_hours": 64.3,
+      "duration_seconds": 42.75,
+      "topic": "Hidden World & Geography",
+      "part": 4,
+      "hook": "Only darkness, and millions of years of silence.",
+      "hook_kind": "scene",
+      "style": "",
+      "slot": "18:00",
+      "slot_reason": "every slot",
+      "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261227-hidden-world-e326a727/part-04.jpg",
+      "numbers": {},
+      "missing": {
+        "views": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "reach": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "likes": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "comments": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "shares": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "saves": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "avg_seconds": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio"
+      },
+      "diagnosis": {
+        "code": "no_numbers",
+        "text": "The platform gives no views for this video.",
+        "fix": "Connect the account's statistics once."
+      }
+    },
+    {
+      "key": "doc2-20261227-hidden-world-e326a727-part-03|tiktok",
+      "production_id": "doc2-20261227-hidden-world-e326a727-part-03",
+      "platform": "tiktok",
+      "video_id": "7724331863036284168",
+      "mode": "clip",
+      "title": "Lake Vostok: The Lake Buried Under 4 km of Ice | Part 3/6",
+      "url": "https://www.tiktok.com/@bubutoonss/video/7724331863036284168",
+      "published_at": "2026-12-28T17:32:39+05:00",
+      "age_hours": 64.8,
+      "duration_seconds": 36.83,
+      "topic": "Hidden World & Geography",
+      "part": 3,
+      "hook": "A whole lake was hidden under the ice, roughly the size of Lake Ontario.",
+      "hook_kind": "scene",
+      "style": "",
+      "slot": "17:32",
+      "slot_reason": "every slot",
+      "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261227-hidden-world-e326a727/part-03.jpg",
+      "numbers": {
+        "views": 8,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "engagement": 0.0
+      },
+      "missing": {
+        "avg_seconds": "Not on TikTok's public pages"
+      },
+      "diagnosis": {
+        "code": "not_shown",
+        "text": "Only 8 views: the platform hardly showed it, so the film itself is not judged yet.",
+        "fix": "Reach comes first: subject, first second, posting time and the account itself."
+      }
+    },
+    {
+      "key": "doc2-20261227-hidden-world-e326a727-part-03|instagram",
+      "production_id": "doc2-20261227-hidden-world-e326a727-part-03",
+      "platform": "instagram",
+      "video_id": "DhfW0hTo41j",
+      "mode": "clip",
+      "title": "Lake Vostok: The Lake Buried Under 4 km of Ice | Part 3/6",
+      "url": "https://www.instagram.com/reel/DhfW0hTo41j/",
+      "published_at": "2026-12-28T16:00:00+05:00",
+      "age_hours": 66.3,
+      "duration_seconds": 36.83,
+      "topic": "Hidden World & Geography",
+      "part": 3,
+      "hook": "A whole lake was hidden under the ice, roughly the size of Lake Ontario.",
+      "hook_kind": "scene",
+      "style": "",
+      "slot": "16:00",
+      "slot_reason": "every slot",
+      "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261227-hidden-world-e326a727/part-03.jpg",
+      "numbers": {},
+      "missing": {
+        "views": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "reach": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "likes": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "comments": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "shares": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "saves": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "avg_seconds": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio"
+      },
+      "diagnosis": {
+        "code": "no_numbers",
+        "text": "The platform gives no views for this video.",
+        "fix": "Connect the account's statistics once."
+      }
+    },
+    {
+      "key": "doc2-20261227-hidden-world-e326a727-part-02|tiktok",
+      "production_id": "doc2-20261227-hidden-world-e326a727-part-02",
+      "platform": "tiktok",
+      "video_id": "7724300429605080326",
+      "mode": "clip",
+      "title": "Lake Vostok: The Lake Buried Under 4 km of Ice | Part 2/6",
+      "url": "https://www.tiktok.com/@bubutoonss/video/7724300429605080326",
+      "published_at": "2026-12-28T15:30:40+05:00",
+      "age_hours": 66.8,
+      "duration_seconds": 35.71,
+      "topic": "Hidden World & Geography",
+      "part": 2,
+      "hook": "How cold does it get there?",
+      "hook_kind": "question",
+      "style": "",
+      "slot": "15:30",
+      "slot_reason": "every slot",
+      "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261227-hidden-world-e326a727/part-02.jpg",
+      "numbers": {
+        "views": 5,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "engagement": 0.0
+      },
+      "missing": {
+        "avg_seconds": "Not on TikTok's public pages"
+      },
+      "diagnosis": {
+        "code": "not_shown",
+        "text": "Only 5 views: the platform hardly showed it, so the film itself is not judged yet.",
+        "fix": "Reach comes first: subject, first second, posting time and the account itself."
+      }
+    },
+    {
+      "key": "doc2-20261227-hidden-world-e326a727-part-02|instagram",
+      "production_id": "doc2-20261227-hidden-world-e326a727-part-02",
+      "platform": "instagram",
+      "video_id": "DhfIwfUhtY3",
+      "mode": "clip",
+      "title": "Lake Vostok: The Lake Buried Under 4 km of Ice | Part 2/6",
+      "url": "https://www.instagram.com/reel/DhfIwfUhtY3/",
+      "published_at": "2026-12-28T14:00:00+05:00",
+      "age_hours": 68.3,
+      "duration_seconds": 35.71,
+      "topic": "Hidden World & Geography",
+      "part": 2,
+      "hook": "How cold does it get there?",
+      "hook_kind": "question",
+      "style": "",
+      "slot": "14:00",
+      "slot_reason": "every slot",
+      "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261227-hidden-world-e326a727/part-02.jpg",
+      "numbers": {},
+      "missing": {
+        "views": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "reach": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "likes": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "comments": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "shares": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "saves": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "avg_seconds": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio"
+      },
+      "diagnosis": {
+        "code": "no_numbers",
+        "text": "The platform gives no views for this video.",
+        "fix": "Connect the account's statistics once."
+      }
+    },
+    {
+      "key": "doc2-20261227-hidden-world-e326a727-part-01|tiktok",
+      "production_id": "doc2-20261227-hidden-world-e326a727-part-01",
+      "platform": "tiktok",
+      "video_id": "7724262345173716245",
+      "mode": "clip",
+      "title": "Lake Vostok: The Lake Buried Under 4 km of Ice | Part 1/6",
+      "url": "https://www.tiktok.com/@bubutoonss/video/7724262345173716245",
+      "published_at": "2026-12-28T13:02:53+05:00",
+      "age_hours": 69.3,
+      "duration_seconds": 37.21,
+      "topic": "Hidden World & Geography",
+      "part": 1,
+      "hook": "You are standing on ice. Beneath your feet are about four kilometres of it, and below that, water.",
+      "hook_kind": "number",
+      "style": "",
+      "slot": "13:02",
+      "slot_reason": "every slot",
+      "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261227-hidden-world-e326a727/part-01.jpg",
+      "numbers": {
+        "views": 6,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "engagement": 0.0
+      },
+      "missing": {
+        "avg_seconds": "Not on TikTok's public pages"
+      },
+      "diagnosis": {
+        "code": "not_shown",
+        "text": "Only 6 views: the platform hardly showed it, so the film itself is not judged yet.",
+        "fix": "Reach comes first: subject, first second, posting time and the account itself."
+      }
+    },
+    {
+      "key": "doc2-20261227-hidden-world-e326a727-part-01|instagram",
+      "production_id": "doc2-20261227-hidden-world-e326a727-part-01",
+      "platform": "instagram",
+      "video_id": "Dhe68fIJvOD",
+      "mode": "clip",
+      "title": "Lake Vostok: The Lake Buried Under 4 km of Ice | Part 1/6",
+      "url": "https://www.instagram.com/reel/Dhe68fIJvOD/",
+      "published_at": "2026-12-28T12:00:00+05:00",
+      "age_hours": 70.3,
+      "duration_seconds": 37.21,
+      "topic": "Hidden World & Geography",
+      "part": 1,
+      "hook": "You are standing on ice. Beneath your feet are about four kilometres of it, and below that, water.",
+      "hook_kind": "number",
+      "style": "",
+      "slot": "12:00",
+      "slot_reason": "every slot",
+      "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261227-hidden-world-e326a727/part-01.jpg",
+      "numbers": {},
+      "missing": {
+        "views": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "reach": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "likes": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "comments": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "shares": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "saves": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "avg_seconds": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio"
+      },
+      "diagnosis": {
+        "code": "no_numbers",
+        "text": "The platform gives no views for this video.",
+        "fix": "Connect the account's statistics once."
+      }
+    },
+    {
+      "key": "doc2-20261226-hidden-world-f2467d59-short-02|instagram",
+      "production_id": "doc2-20261226-hidden-world-f2467d59-short-02",
+      "platform": "instagram",
+      "video_id": "DhdfuU0zXUA",
+      "mode": "short",
+      "title": "Why the Whole World's Sky Turned Red",
+      "url": "https://www.instagram.com/reel/DhdfuU0zXUA/",
+      "published_at": "2026-12-27T22:45:00+05:00",
+      "age_hours": 83.6,
+      "duration_seconds": 38.58,
+      "topic": "Hidden World & Geography",
+      "part": null,
+      "hook": "It was evening. The sky turned blood red. Frightened people called the fire brigade.",
+      "hook_kind": "scene",
+      "style": "",
+      "slot": "22:45",
+      "slot_reason": "",
+      "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/short-02.jpg",
+      "numbers": {},
+      "missing": {
+        "views": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "reach": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "likes": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "comments": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "shares": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "saves": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "avg_seconds": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio"
+      },
+      "diagnosis": {
+        "code": "no_numbers",
+        "text": "The platform gives no views for this video.",
+        "fix": "Connect the account's statistics once."
+      }
+    },
+    {
+      "key": "doc2-20261226-hidden-world-f2467d59-short-02|tiktok",
+      "production_id": "doc2-20261226-hidden-world-f2467d59-short-02",
+      "platform": "tiktok",
+      "video_id": "7724037850852789505",
+      "mode": "short",
+      "title": "Why the Whole World's Sky Turned Red",
+      "url": "https://www.tiktok.com/@bubutoonss/video/7724037850852789505",
+      "published_at": "2026-12-27T22:31:44+05:00",
+      "age_hours": 83.8,
+      "duration_seconds": 38.58,
+      "topic": "Hidden World & Geography",
+      "part": null,
+      "hook": "It was evening. The sky turned blood red. Frightened people called the fire brigade.",
+      "hook_kind": "scene",
+      "style": "",
+      "slot": "22:31",
+      "slot_reason": "",
+      "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/short-02.jpg",
+      "numbers": {
+        "views": 15,
+        "likes": 1,
+        "comments": 0,
+        "shares": 0,
+        "engagement": 6.67
+      },
+      "missing": {
+        "avg_seconds": "Not on TikTok's public pages"
+      },
+      "diagnosis": {
+        "code": "not_shown",
+        "text": "Only 15 views: the platform hardly showed it, so the film itself is not judged yet.",
+        "fix": "Reach comes first: subject, first second, posting time and the account itself."
+      }
+    },
+    {
+      "key": "doc2-20261226-hidden-world-f2467d59-short-02|youtube",
+      "production_id": "doc2-20261226-hidden-world-f2467d59-short-02",
+      "platform": "youtube",
+      "video_id": "Ygw9B080h4M",
+      "mode": "short",
+      "title": "Why the Whole World's Sky Turned Red | Krakatoa #Shorts",
+      "url": "https://www.youtube.com/watch?v=Ygw9B080h4M",
+      "published_at": "2026-12-27T22:00:00+05:00",
+      "age_hours": 84.3,
+      "duration_seconds": 38.58,
+      "topic": "Hidden World & Geography",
+      "part": null,
+      "hook": "It was evening. The sky turned blood red. Frightened people called the fire brigade.",
+      "hook_kind": "scene",
+      "style": "search",
+      "slot": "22:00",
+      "slot_reason": "",
+      "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/short-02.jpg",
+      "numbers": {
+        "views": 18,
+        "engaged_views": 4,
+        "watch_minutes": 1,
+        "avg_seconds": 16,
+        "avg_percent": 43.08,
+        "likes": 1,
+        "comments": 0,
+        "shares": 0,
+        "subs_gained": 0,
+        "subs_lost": 0,
+        "engagement": 5.56
+      },
+      "missing": {
+        "impressions": "YouTube needs one more permission from the owner for this (YouTube Analytics reports)",
+        "ctr": "YouTube needs one more permission from the owner for this (YouTube Analytics reports)",
+        "keep_3s": "YouTube gives this two to three days after posting",
+        "keep_30s": "YouTube gives this two to three days after posting"
+      },
+      "diagnosis": {
+        "code": "not_shown",
+        "text": "Only 18 views: the platform hardly showed it, so the film itself is not judged yet.",
+        "fix": "Reach comes first: subject, first second, posting time and the account itself."
+      }
+    },
+    {
+      "key": "doc2-20261226-hidden-world-f2467d59-short-01|instagram",
+      "production_id": "doc2-20261226-hidden-world-f2467d59-short-01",
+      "platform": "instagram",
+      "video_id": "DhdVVc0tk9q",
+      "mode": "short",
+      "title": "The Sound Heard 4,800 km Away",
+      "url": "https://www.instagram.com/reel/DhdVVc0tk9q/",
+      "published_at": "2026-12-27T21:15:00+05:00",
+      "age_hours": 85.1,
+      "duration_seconds": 37.17,
+      "topic": "Hidden World & Geography",
+      "part": null,
+      "hook": "People heard cannon fire. But there was no cannon.",
+      "hook_kind": "scene",
+      "style": "",
+      "slot": "21:15",
+      "slot_reason": "",
+      "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/short-01.jpg",
+      "numbers": {},
+      "missing": {
+        "views": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "reach": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "likes": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "comments": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "shares": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "saves": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "avg_seconds": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio"
+      },
+      "diagnosis": {
+        "code": "no_numbers",
+        "text": "The platform gives no views for this video.",
+        "fix": "Connect the account's statistics once."
+      }
+    },
+    {
+      "key": "doc2-20261226-hidden-world-f2467d59-short-01|tiktok",
+      "production_id": "doc2-20261226-hidden-world-f2467d59-short-01",
+      "platform": "tiktok",
+      "video_id": "7724015466250833159",
+      "mode": "short",
+      "title": "The Sound Heard 4,800 km Away",
+      "url": "https://www.tiktok.com/@bubutoonss/video/7724015466250833159",
+      "published_at": "2026-12-27T21:04:52+05:00",
+      "age_hours": 85.2,
+      "duration_seconds": 37.17,
+      "topic": "Hidden World & Geography",
+      "part": null,
+      "hook": "People heard cannon fire. But there was no cannon.",
+      "hook_kind": "scene",
+      "style": "",
+      "slot": "21:04",
+      "slot_reason": "",
+      "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/short-01.jpg",
+      "numbers": {
+        "views": 4,
+        "likes": 1,
+        "comments": 0,
+        "shares": 0,
+        "engagement": 25.0
+      },
+      "missing": {
+        "avg_seconds": "Not on TikTok's public pages"
+      },
+      "diagnosis": {
+        "code": "not_shown",
+        "text": "Only 4 views: the platform hardly showed it, so the film itself is not judged yet.",
+        "fix": "Reach comes first: subject, first second, posting time and the account itself."
+      }
+    },
+    {
+      "key": "doc2-20261226-hidden-world-f2467d59-short-01|youtube",
+      "production_id": "doc2-20261226-hidden-world-f2467d59-short-01",
+      "platform": "youtube",
+      "video_id": "DSoapj2DU5w",
+      "mode": "short",
+      "title": "The Sound Heard 4,800 km Away | Krakatoa #Shorts",
+      "url": "https://www.youtube.com/watch?v=DSoapj2DU5w",
+      "published_at": "2026-12-27T20:30:00+05:00",
+      "age_hours": 85.8,
+      "duration_seconds": 37.17,
+      "topic": "Hidden World & Geography",
+      "part": null,
+      "hook": "People heard cannon fire. But there was no cannon.",
+      "hook_kind": "scene",
+      "style": "search",
+      "slot": "20:30",
+      "slot_reason": "",
+      "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/short-01.jpg",
+      "numbers": {
+        "views": 24,
+        "engaged_views": 11,
+        "watch_minutes": 2,
+        "avg_seconds": 13,
+        "avg_percent": 36.17,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "subs_gained": 0,
+        "subs_lost": 0,
+        "keep_3s": 109.1,
+        "keep_30s": 9.1,
+        "curve": [
+          109,
+          109,
+          109,
+          82,
+          55,
+          36,
+          36,
+          27,
+          27,
+          27,
+          27,
+          27,
+          27,
+          27,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9
+        ],
+        "engagement": 0.0
+      },
+      "missing": {
+        "impressions": "YouTube needs one more permission from the owner for this (YouTube Analytics reports)",
+        "ctr": "YouTube needs one more permission from the owner for this (YouTube Analytics reports)"
+      },
+      "diagnosis": {
+        "code": "not_shown",
+        "text": "Only 24 views: the platform hardly showed it, so the film itself is not judged yet.",
+        "fix": "Reach comes first: subject, first second, posting time and the account itself."
+      }
+    },
+    {
+      "key": "doc2-20261226-hidden-world-f2467d59-part-06|instagram",
+      "production_id": "doc2-20261226-hidden-world-f2467d59-part-06",
+      "platform": "instagram",
+      "video_id": "DhdLCDXxiZe",
+      "mode": "clip",
+      "title": "Krakatoa: The Loudest Sound in History | Part 6/6",
+      "url": "https://www.instagram.com/reel/DhdLCDXxiZe/",
+      "published_at": "2026-12-27T19:45:00+05:00",
+      "age_hours": 86.6,
+      "duration_seconds": 37.62,
+      "topic": "Hidden World & Geography",
+      "part": 6,
+      "hook": "About forty years passed. Then, in that very place, something began to rise from under the water.",
+      "hook_kind": "scene",
+      "style": "",
+      "slot": "19:45",
+      "slot_reason": "",
+      "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/part-06.jpg",
+      "numbers": {},
+      "missing": {
+        "views": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "reach": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "likes": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "comments": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "shares": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "saves": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "avg_seconds": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio"
+      },
+      "diagnosis": {
+        "code": "no_numbers",
+        "text": "The platform gives no views for this video.",
+        "fix": "Connect the account's statistics once."
+      }
+    },
+    {
+      "key": "doc2-20261226-hidden-world-f2467d59-part-06|tiktok",
+      "production_id": "doc2-20261226-hidden-world-f2467d59-part-06",
+      "platform": "tiktok",
+      "video_id": "7723991296288771336",
+      "mode": "clip",
+      "title": "Krakatoa: The Loudest Sound in History | Part 6/6",
+      "url": "https://www.tiktok.com/@bubutoonss/video/7723991296288771336",
+      "published_at": "2026-12-27T19:31:05+05:00",
+      "age_hours": 86.8,
+      "duration_seconds": 37.62,
+      "topic": "Hidden World & Geography",
+      "part": 6,
+      "hook": "About forty years passed. Then, in that very place, something began to rise from under the water.",
+      "hook_kind": "scene",
+      "style": "",
+      "slot": "19:31",
+      "slot_reason": "",
+      "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/part-06.jpg",
+      "numbers": {
+        "views": 4,
+        "likes": 1,
+        "comments": 0,
+        "shares": 0,
+        "engagement": 25.0
+      },
+      "missing": {
+        "avg_seconds": "Not on TikTok's public pages"
+      },
+      "diagnosis": {
+        "code": "not_shown",
+        "text": "Only 4 views: the platform hardly showed it, so the film itself is not judged yet.",
+        "fix": "Reach comes first: subject, first second, posting time and the account itself."
+      }
+    },
+    {
+      "key": "doc2-20261226-hidden-world-f2467d59-part-05|instagram",
+      "production_id": "doc2-20261226-hidden-world-f2467d59-part-05",
+      "platform": "instagram",
+      "video_id": "DhdAux4ugBL",
+      "mode": "clip",
+      "title": "Krakatoa: The Loudest Sound in History | Part 5/6",
+      "url": "https://www.instagram.com/reel/DhdAux4ugBL/",
+      "published_at": "2026-12-27T18:15:00+05:00",
+      "age_hours": 88.1,
+      "duration_seconds": 40.75,
+      "topic": "Hidden World & Geography",
+      "part": 5,
+      "hook": "Thousands of kilometres away, in America, one evening the sky turned blood red. People called the fire brigade.",
+      "hook_kind": "scene",
+      "style": "",
+      "slot": "18:15",
+      "slot_reason": "",
+      "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/part-05.jpg",
+      "numbers": {},
+      "missing": {
+        "views": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "reach": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "likes": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "comments": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "shares": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "saves": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "avg_seconds": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio"
+      },
+      "diagnosis": {
+        "code": "no_numbers",
+        "text": "The platform gives no views for this video.",
+        "fix": "Connect the account's statistics once."
+      }
+    },
+    {
+      "key": "doc2-20261226-hidden-world-f2467d59-part-05|tiktok",
+      "production_id": "doc2-20261226-hidden-world-f2467d59-part-05",
+      "platform": "tiktok",
+      "video_id": "7723968716966317330",
+      "mode": "clip",
+      "title": "Krakatoa: The Loudest Sound in History | Part 5/6",
+      "url": "https://www.tiktok.com/@bubutoonss/video/7723968716966317330",
+      "published_at": "2026-12-27T18:03:27+05:00",
+      "age_hours": 88.3,
+      "duration_seconds": 40.75,
+      "topic": "Hidden World & Geography",
+      "part": 5,
+      "hook": "Thousands of kilometres away, in America, one evening the sky turned blood red. People called the fire brigade.",
+      "hook_kind": "scene",
+      "style": "",
+      "slot": "18:03",
+      "slot_reason": "",
+      "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/part-05.jpg",
+      "numbers": {
+        "views": 10,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "engagement": 0.0
+      },
+      "missing": {
+        "avg_seconds": "Not on TikTok's public pages"
+      },
+      "diagnosis": {
+        "code": "not_shown",
+        "text": "Only 10 views: the platform hardly showed it, so the film itself is not judged yet.",
+        "fix": "Reach comes first: subject, first second, posting time and the account itself."
+      }
+    },
+    {
+      "key": "doc2-20261226-hidden-world-f2467d59|youtube",
+      "production_id": "doc2-20261226-hidden-world-f2467d59",
+      "platform": "youtube",
+      "video_id": "_N7a6Svkri0",
+      "mode": "main",
+      "title": "इतिहास की सबसे तेज़ आवाज़ 4,800 किलोमीटर दूर तक सुनी गई! | Krakatoa Urdu Hindi Documentary",
+      "url": "https://www.youtube.com/watch?v=_N7a6Svkri0",
+      "published_at": "2026-12-27T18:00:00+05:00",
+      "age_hours": 88.3,
+      "duration_seconds": 231.75,
+      "topic": "Hidden World & Geography",
+      "part": null,
+      "hook": "The sound has come from almost five thousand kilometres away. From a mountain that has just exploded.",
+      "hook_kind": "number",
+      "style": "hindi",
+      "slot": "18:00",
+      "slot_reason": "",
+      "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/main.jpg",
+      "numbers": {
+        "views": 9,
+        "engaged_views": 6,
+        "watch_minutes": 11,
+        "avg_seconds": 73,
+        "avg_percent": 31.76,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "subs_gained": 0,
+        "subs_lost": 0,
+        "engagement": 0.0
+      },
+      "missing": {
+        "impressions": "YouTube needs one more permission from the owner for this (YouTube Analytics reports)",
+        "ctr": "YouTube needs one more permission from the owner for this (YouTube Analytics reports)",
+        "keep_3s": "YouTube gives this two to three days after posting",
+        "keep_30s": "YouTube gives this two to three days after posting"
+      },
+      "diagnosis": {
+        "code": "not_shown",
+        "text": "Only 9 views: the platform hardly showed it, so the film itself is not judged yet.",
+        "fix": "Reach comes first: subject, first second, posting time and the account itself."
+      }
+    },
+    {
+      "key": "doc2-20261225-business-bil-65565d7f-short-02|tiktok",
+      "production_id": "doc2-20261225-business-bil-65565d7f-short-02",
+      "platform": "tiktok",
+      "video_id": "7723956242913299732",
+      "mode": "short",
+      "title": "How the Stock Market Was Born",
+      "url": "https://www.tiktok.com/@bubutoonss/video/7723956242913299732",
+      "published_at": "2026-12-27T17:15:03+05:00",
+      "age_hours": 89.1,
+      "duration_seconds": 34.58,
+      "topic": "Business & Billionaires",
+      "part": null,
+      "hook": "The story of the stock market does not begin with a bank, but with pepper and cloves.",
+      "hook_kind": "scene",
+      "style": "",
+      "slot": "17:15",
+      "slot_reason": "",
+      "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261225-business-bil-65565d7f/short-02.jpg",
+      "numbers": {
+        "views": 2,
+        "likes": 1,
+        "comments": 0,
+        "shares": 0,
+        "engagement": 50.0
+      },
+      "missing": {
+        "avg_seconds": "Not on TikTok's public pages"
+      },
+      "diagnosis": {
+        "code": "not_shown",
+        "text": "Only 2 views: the platform hardly showed it, so the film itself is not judged yet.",
+        "fix": "Reach comes first: subject, first second, posting time and the account itself."
+      }
+    },
+    {
+      "key": "doc2-20261226-hidden-world-f2467d59-part-04|instagram",
+      "production_id": "doc2-20261226-hidden-world-f2467d59-part-04",
+      "platform": "instagram",
+      "video_id": "Dhc2bq0vHpY",
+      "mode": "clip",
+      "title": "Krakatoa: The Loudest Sound in History | Part 4/6",
+      "url": "https://www.instagram.com/reel/Dhc2bq0vHpY/",
+      "published_at": "2026-12-27T16:45:00+05:00",
+      "age_hours": 89.6,
+      "duration_seconds": 33.46,
+      "topic": "Hidden World & Geography",
+      "part": 4,
+      "hook": "Imagine it. You are standing on the shore, and a wall of water is coming. Up to forty metres high.",
+      "hook_kind": "scene",
+      "style": "",
+      "slot": "16:45",
+      "slot_reason": "",
+      "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/part-04.jpg",
+      "numbers": {},
+      "missing": {
+        "views": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "reach": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "likes": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "comments": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "shares": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "saves": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "avg_seconds": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio"
+      },
+      "diagnosis": {
+        "code": "no_numbers",
+        "text": "The platform gives no views for this video.",
+        "fix": "Connect the account's statistics once."
+      }
+    },
+    {
+      "key": "doc2-20261226-hidden-world-f2467d59-part-04|tiktok",
+      "production_id": "doc2-20261226-hidden-world-f2467d59-part-04",
+      "platform": "tiktok",
+      "video_id": "7723944917852015893",
+      "mode": "clip",
+      "title": "Krakatoa: The Loudest Sound in History | Part 4/6",
+      "url": "https://www.tiktok.com/@bubutoonss/video/7723944917852015893",
+      "published_at": "2026-12-27T16:31:06+05:00",
+      "age_hours": 89.8,
+      "duration_seconds": 33.46,
+      "topic": "Hidden World & Geography",
+      "part": 4,
+      "hook": "Imagine it. You are standing on the shore, and a wall of water is coming. Up to forty metres high.",
+      "hook_kind": "scene",
+      "style": "",
+      "slot": "16:31",
+      "slot_reason": "",
+      "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/part-04.jpg",
+      "numbers": {
+        "views": 5,
+        "likes": 1,
+        "comments": 0,
+        "shares": 0,
+        "engagement": 20.0
+      },
+      "missing": {
+        "avg_seconds": "Not on TikTok's public pages"
+      },
+      "diagnosis": {
+        "code": "not_shown",
+        "text": "Only 5 views: the platform hardly showed it, so the film itself is not judged yet.",
+        "fix": "Reach comes first: subject, first second, posting time and the account itself."
+      }
+    },
+    {
+      "key": "doc2-20261226-hidden-world-f2467d59-part-03|instagram",
+      "production_id": "doc2-20261226-hidden-world-f2467d59-part-03",
+      "platform": "instagram",
+      "video_id": "DhcsIkQMzSM",
+      "mode": "clip",
+      "title": "Krakatoa: The Loudest Sound in History | Part 3/6",
+      "url": "https://www.instagram.com/reel/DhcsIkQMzSM/",
+      "published_at": "2026-12-27T15:15:00+05:00",
+      "age_hours": 91.1,
+      "duration_seconds": 39.92,
+      "topic": "Hidden World & Geography",
+      "part": 3,
+      "hook": "A black cloud of ash climbed twenty-seven kilometres high. The sun disappeared.",
+      "hook_kind": "number",
+      "style": "",
+      "slot": "15:15",
+      "slot_reason": "",
+      "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/part-03.jpg",
+      "numbers": {},
+      "missing": {
+        "views": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "reach": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "likes": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "comments": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "shares": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "saves": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "avg_seconds": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio"
+      },
+      "diagnosis": {
+        "code": "no_numbers",
+        "text": "The platform gives no views for this video.",
+        "fix": "Connect the account's statistics once."
+      }
+    },
+    {
+      "key": "doc2-20261226-hidden-world-f2467d59-part-03|tiktok",
+      "production_id": "doc2-20261226-hidden-world-f2467d59-part-03",
+      "platform": "tiktok",
+      "video_id": "7723922084849650945",
+      "mode": "clip",
+      "title": "Krakatoa: The Loudest Sound in History | Part 3/6",
+      "url": "https://www.tiktok.com/@bubutoonss/video/7723922084849650945",
+      "published_at": "2026-12-27T15:02:30+05:00",
+      "age_hours": 91.3,
+      "duration_seconds": 39.92,
+      "topic": "Hidden World & Geography",
+      "part": 3,
+      "hook": "A black cloud of ash climbed twenty-seven kilometres high. The sun disappeared.",
+      "hook_kind": "number",
+      "style": "",
+      "slot": "15:02",
+      "slot_reason": "",
+      "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/part-03.jpg",
+      "numbers": {
+        "views": 4,
+        "likes": 1,
+        "comments": 0,
+        "shares": 0,
+        "engagement": 25.0
+      },
+      "missing": {
+        "avg_seconds": "Not on TikTok's public pages"
+      },
+      "diagnosis": {
+        "code": "not_shown",
+        "text": "Only 4 views: the platform hardly showed it, so the film itself is not judged yet.",
+        "fix": "Reach comes first: subject, first second, posting time and the account itself."
+      }
+    },
+    {
+      "key": "doc2-20261226-hidden-world-f2467d59-part-02|instagram",
+      "production_id": "doc2-20261226-hidden-world-f2467d59-part-02",
+      "platform": "instagram",
+      "video_id": "Dhch7I1hWxp",
+      "mode": "clip",
+      "title": "Krakatoa: The Loudest Sound in History | Part 2/6",
+      "url": "https://www.instagram.com/reel/Dhch7I1hWxp/",
+      "published_at": "2026-12-27T13:45:00+05:00",
+      "age_hours": 92.6,
+      "duration_seconds": 38.46,
+      "topic": "Hidden World & Geography",
+      "part": 2,
+      "hook": "The captain looked up. A huge cloud of ash was standing above the mountain.",
+      "hook_kind": "scene",
+      "style": "",
+      "slot": "13:45",
+      "slot_reason": "",
+      "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/part-02.jpg",
+      "numbers": {},
+      "missing": {
+        "views": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "reach": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "likes": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "comments": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "shares": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "saves": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "avg_seconds": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio"
+      },
+      "diagnosis": {
+        "code": "no_numbers",
+        "text": "The platform gives no views for this video.",
+        "fix": "Connect the account's statistics once."
+      }
+    },
+    {
+      "key": "doc2-20261226-hidden-world-f2467d59-part-02|tiktok",
+      "production_id": "doc2-20261226-hidden-world-f2467d59-part-02",
+      "platform": "tiktok",
+      "video_id": "7723898278156225812",
+      "mode": "clip",
+      "title": "Krakatoa: The Loudest Sound in History | Part 2/6",
+      "url": "https://www.tiktok.com/@bubutoonss/video/7723898278156225812",
+      "published_at": "2026-12-27T13:30:07+05:00",
+      "age_hours": 92.8,
+      "duration_seconds": 38.46,
+      "topic": "Hidden World & Geography",
+      "part": 2,
+      "hook": "The captain looked up. A huge cloud of ash was standing above the mountain.",
+      "hook_kind": "scene",
+      "style": "",
+      "slot": "13:30",
+      "slot_reason": "",
+      "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/part-02.jpg",
+      "numbers": {
+        "views": 0,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      },
+      "missing": {
+        "avg_seconds": "Not on TikTok's public pages"
+      },
+      "diagnosis": {
+        "code": "not_shown",
+        "text": "Only 0 views: the platform hardly showed it, so the film itself is not judged yet.",
+        "fix": "Reach comes first: subject, first second, posting time and the account itself."
+      }
+    },
+    {
+      "key": "doc2-20261226-hidden-world-f2467d59-part-01|instagram",
+      "production_id": "doc2-20261226-hidden-world-f2467d59-part-01",
+      "platform": "instagram",
+      "video_id": "DhcXiaXCgI7",
+      "mode": "clip",
+      "title": "Krakatoa: The Loudest Sound in History | Part 1/6",
+      "url": "https://www.instagram.com/reel/DhcXiaXCgI7/",
+      "published_at": "2026-12-27T12:15:00+05:00",
+      "age_hours": 94.1,
+      "duration_seconds": 41.54,
+      "topic": "Hidden World & Geography",
+      "part": 1,
+      "hook": "The sound has come from almost five thousand kilometres away. From a mountain that has just exploded.",
+      "hook_kind": "number",
+      "style": "",
+      "slot": "12:15",
+      "slot_reason": "",
+      "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/part-01.jpg",
+      "numbers": {},
+      "missing": {
+        "views": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "reach": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "likes": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "comments": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "shares": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "saves": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "avg_seconds": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio"
+      },
+      "diagnosis": {
+        "code": "no_numbers",
+        "text": "The platform gives no views for this video.",
+        "fix": "Connect the account's statistics once."
+      }
+    },
+    {
+      "key": "doc2-20261226-hidden-world-f2467d59-part-01|tiktok",
+      "production_id": "doc2-20261226-hidden-world-f2467d59-part-01",
+      "platform": "tiktok",
+      "video_id": "7723875338643639570",
+      "mode": "clip",
+      "title": "Krakatoa: The Loudest Sound in History | Part 1/6",
+      "url": "https://www.tiktok.com/@bubutoonss/video/7723875338643639570",
+      "published_at": "2026-12-27T12:01:06+05:00",
+      "age_hours": 94.3,
+      "duration_seconds": 41.54,
+      "topic": "Hidden World & Geography",
+      "part": 1,
+      "hook": "The sound has come from almost five thousand kilometres away. From a mountain that has just exploded.",
+      "hook_kind": "number",
+      "style": "",
+      "slot": "12:01",
+      "slot_reason": "",
+      "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/part-01.jpg",
+      "numbers": {
+        "views": 3,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "engagement": 0.0
+      },
+      "missing": {
+        "avg_seconds": "Not on TikTok's public pages"
+      },
+      "diagnosis": {
+        "code": "not_shown",
+        "text": "Only 3 views: the platform hardly showed it, so the film itself is not judged yet.",
+        "fix": "Reach comes first: subject, first second, posting time and the account itself."
+      }
+    },
+    {
+      "key": "doc2-20261225-business-bil-65565d7f-short-01|tiktok",
+      "production_id": "doc2-20261225-business-bil-65565d7f-short-01",
+      "platform": "tiktok",
+      "video_id": "7723860761847549205",
+      "mode": "short",
+      "title": "The Company That Could Declare War",
+      "url": "https://www.tiktok.com/@bubutoonss/video/7723860761847549205",
+      "published_at": "2026-12-27T11:04:32+05:00",
+      "age_hours": 95.2,
+      "duration_seconds": 34.17,
+      "topic": "Business & Billionaires",
+      "part": null,
+      "hook": "Can a company start a war? One company really could.",
+      "hook_kind": "scene",
+      "style": "",
+      "slot": "11:04",
+      "slot_reason": "",
+      "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261225-business-bil-65565d7f/short-01.jpg",
+      "numbers": {
+        "views": 7,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "engagement": 0.0
+      },
+      "missing": {
+        "avg_seconds": "Not on TikTok's public pages"
+      },
+      "diagnosis": {
+        "code": "not_shown",
+        "text": "Only 7 views: the platform hardly showed it, so the film itself is not judged yet.",
+        "fix": "Reach comes first: subject, first second, posting time and the account itself."
+      }
+    },
+    {
+      "key": "doc2-20261225-business-bil-65565d7f-short-02|instagram",
+      "production_id": "doc2-20261225-business-bil-65565d7f-short-02",
+      "platform": "instagram",
+      "video_id": "Dha61oEhwyD",
+      "mode": "short",
+      "title": "How the Stock Market Was Born",
+      "url": "https://www.instagram.com/reel/Dha61oEhwyD/",
+      "published_at": "2026-12-26T22:45:00+05:00",
+      "age_hours": 107.6,
+      "duration_seconds": 34.58,
+      "topic": "Business & Billionaires",
+      "part": null,
+      "hook": "The story of the stock market does not begin with a bank, but with pepper and cloves.",
+      "hook_kind": "scene",
+      "style": "",
+      "slot": "22:45",
+      "slot_reason": "",
+      "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261225-business-bil-65565d7f/short-02.jpg",
+      "numbers": {},
+      "missing": {
+        "views": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "reach": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "likes": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "comments": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "shares": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "saves": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "avg_seconds": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio"
+      },
+      "diagnosis": {
+        "code": "no_numbers",
+        "text": "The platform gives no views for this video.",
+        "fix": "Connect the account's statistics once."
+      }
+    },
+    {
+      "key": "doc2-20261225-business-bil-65565d7f-short-02|youtube",
+      "production_id": "doc2-20261225-business-bil-65565d7f-short-02",
+      "platform": "youtube",
+      "video_id": "KaB3vkrvOgg",
+      "mode": "short",
+      "title": "How the Stock Market Was Born | Dutch East India Company #Shorts",
+      "url": "https://www.youtube.com/watch?v=KaB3vkrvOgg",
+      "published_at": "2026-12-26T22:00:00+05:00",
+      "age_hours": 108.3,
+      "duration_seconds": 34.58,
+      "topic": "Business & Billionaires",
+      "part": null,
+      "hook": "The story of the stock market does not begin with a bank, but with pepper and cloves.",
+      "hook_kind": "scene",
+      "style": "search",
+      "slot": "22:00",
+      "slot_reason": "",
+      "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261225-business-bil-65565d7f/short-02.jpg",
+      "numbers": {
+        "views": 11,
+        "engaged_views": 4,
+        "watch_minutes": 1,
+        "avg_seconds": 21,
+        "avg_percent": 62.43,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "subs_gained": 0,
+        "subs_lost": 0,
+        "engagement": 0.0
+      },
+      "missing": {
+        "impressions": "YouTube needs one more permission from the owner for this (YouTube Analytics reports)",
+        "ctr": "YouTube needs one more permission from the owner for this (YouTube Analytics reports)",
+        "keep_3s": "YouTube gives this two to three days after posting",
+        "keep_30s": "YouTube gives this two to three days after posting"
+      },
+      "diagnosis": {
+        "code": "not_shown",
+        "text": "Only 11 views: the platform hardly showed it, so the film itself is not judged yet.",
+        "fix": "Reach comes first: subject, first second, posting time and the account itself."
+      }
+    },
+    {
+      "key": "doc2-20261225-business-bil-65565d7f-short-01|instagram",
+      "production_id": "doc2-20261225-business-bil-65565d7f-short-01",
+      "platform": "instagram",
+      "video_id": "DhawkeNRgJ_",
+      "mode": "short",
+      "title": "The Company That Could Declare War",
+      "url": "https://www.instagram.com/reel/DhawkeNRgJ_/",
+      "published_at": "2026-12-26T21:15:00+05:00",
+      "age_hours": 109.1,
+      "duration_seconds": 34.17,
+      "topic": "Business & Billionaires",
+      "part": null,
+      "hook": "Can a company start a war? One company really could.",
+      "hook_kind": "scene",
+      "style": "",
+      "slot": "21:15",
+      "slot_reason": "",
+      "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261225-business-bil-65565d7f/short-01.jpg",
+      "numbers": {},
+      "missing": {
+        "views": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "reach": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "likes": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "comments": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "shares": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "saves": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "avg_seconds": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio"
+      },
+      "diagnosis": {
+        "code": "no_numbers",
+        "text": "The platform gives no views for this video.",
+        "fix": "Connect the account's statistics once."
+      }
+    },
+    {
+      "key": "doc2-20261225-business-bil-65565d7f-short-01|youtube",
+      "production_id": "doc2-20261225-business-bil-65565d7f-short-01",
+      "platform": "youtube",
+      "video_id": "VIfhg12y6uI",
+      "mode": "short",
+      "title": "The Company That Could Declare War | Dutch East India Company",
+      "url": "https://www.youtube.com/watch?v=VIfhg12y6uI",
+      "published_at": "2026-12-26T20:30:00+05:00",
+      "age_hours": 109.8,
+      "duration_seconds": 34.17,
+      "topic": "Business & Billionaires",
+      "part": null,
+      "hook": "Can a company start a war? One company really could.",
+      "hook_kind": "scene",
+      "style": "plain",
+      "slot": "20:30",
+      "slot_reason": "",
+      "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261225-business-bil-65565d7f/short-01.jpg",
+      "numbers": {
+        "views": 7,
+        "engaged_views": 4,
+        "watch_minutes": 1,
+        "avg_seconds": 16,
+        "avg_percent": 46.56,
+        "likes": 1,
+        "comments": 0,
+        "shares": 0,
+        "subs_gained": 0,
+        "subs_lost": 0,
+        "engagement": 14.29
+      },
+      "missing": {
+        "impressions": "YouTube needs one more permission from the owner for this (YouTube Analytics reports)",
+        "ctr": "YouTube needs one more permission from the owner for this (YouTube Analytics reports)",
+        "keep_3s": "YouTube gives this two to three days after posting",
+        "keep_30s": "YouTube gives this two to three days after posting"
+      },
+      "diagnosis": {
+        "code": "not_shown",
+        "text": "Only 7 views: the platform hardly showed it, so the film itself is not judged yet.",
+        "fix": "Reach comes first: subject, first second, posting time and the account itself."
+      }
+    },
+    {
+      "key": "doc2-20261225-business-bil-65565d7f-part-06|instagram",
+      "production_id": "doc2-20261225-business-bil-65565d7f-part-06",
+      "platform": "instagram",
+      "video_id": "DhamPa_yd9V",
+      "mode": "clip",
+      "title": "VOC: The Company With Its Own Army | Part 6/6",
+      "url": "https://www.instagram.com/reel/DhamPa_yd9V/",
+      "published_at": "2026-12-26T19:45:00+05:00",
+      "age_hours": 110.6,
+      "duration_seconds": 31.96,
+      "topic": "Business & Billionaires",
+      "part": 6,
+      "hook": "Finally, in 1799, the company came to an end for good.",
+      "hook_kind": "number",
+      "style": "",
+      "slot": "19:45",
+      "slot_reason": "",
+      "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261225-business-bil-65565d7f/part-06.jpg",
+      "numbers": {},
+      "missing": {
+        "views": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "reach": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "likes": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "comments": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "shares": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "saves": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "avg_seconds": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio"
+      },
+      "diagnosis": {
+        "code": "no_numbers",
+        "text": "The platform gives no views for this video.",
+        "fix": "Connect the account's statistics once."
+      }
+    },
+    {
+      "key": "doc2-20261225-business-bil-65565d7f-part-06|tiktok",
+      "production_id": "doc2-20261225-business-bil-65565d7f-part-06",
+      "platform": "tiktok",
+      "video_id": "7723620214440611080",
+      "mode": "clip",
+      "title": "VOC: The Company With Its Own Army | Part 6/6",
+      "url": "https://www.tiktok.com/@bubutoonss/video/7723620214440611080",
+      "published_at": "2026-12-26T19:31:05+05:00",
+      "age_hours": 110.8,
+      "duration_seconds": 31.96,
+      "topic": "Business & Billionaires",
+      "part": 6,
+      "hook": "Finally, in 1799, the company came to an end for good.",
+      "hook_kind": "number",
+      "style": "",
+      "slot": "19:31",
+      "slot_reason": "",
+      "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261225-business-bil-65565d7f/part-06.jpg",
+      "numbers": {
+        "views": 304,
+        "likes": 5,
+        "comments": 0,
+        "shares": 3,
+        "engagement": 2.63
+      },
+      "missing": {
+        "avg_seconds": "Not on TikTok's public pages"
+      },
+      "diagnosis": {
+        "code": "fine",
+        "text": "No weak point stands out.",
+        "fix": "Do more like this."
+      }
+    },
+    {
+      "key": "doc2-20261225-business-bil-65565d7f|youtube",
+      "production_id": "doc2-20261225-business-bil-65565d7f",
+      "platform": "youtube",
+      "video_id": "sVqzNPgOsdU",
+      "mode": "main",
+      "title": "वो कंपनी जिसके पास अपनी फ़ौज थी! | Dutch East India Company Urdu Hindi Documentary",
+      "url": "https://www.youtube.com/watch?v=sVqzNPgOsdU",
+      "published_at": "2026-12-26T19:02:57+05:00",
+      "age_hours": 111.3,
+      "duration_seconds": 191.04,
+      "topic": "Business & Billionaires",
+      "part": null,
+      "hook": "Imagine a private company with its own army, its own warships and even its own coins.",
+      "hook_kind": "scene",
+      "style": "hindi",
+      "slot": "19:02",
+      "slot_reason": "",
+      "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261225-business-bil-65565d7f/main.jpg",
+      "numbers": {
+        "views": 1,
+        "engaged_views": 1,
+        "watch_minutes": 3,
+        "avg_seconds": 191,
+        "avg_percent": 99.58,
+        "likes": 1,
+        "comments": 0,
+        "shares": 0,
+        "subs_gained": 0,
+        "subs_lost": 0,
+        "engagement": 100.0
+      },
+      "missing": {
+        "impressions": "YouTube needs one more permission from the owner for this (YouTube Analytics reports)",
+        "ctr": "YouTube needs one more permission from the owner for this (YouTube Analytics reports)",
+        "keep_3s": "YouTube gives this two to three days after posting",
+        "keep_30s": "YouTube gives this two to three days after posting"
+      },
+      "diagnosis": {
+        "code": "not_shown",
+        "text": "Only 1 views: the platform hardly showed it, so the film itself is not judged yet.",
+        "fix": "Reach comes first: subject, first second, posting time and the account itself."
+      }
+    },
+    {
+      "key": "doc2-20261225-business-bil-65565d7f-part-05|instagram",
+      "production_id": "doc2-20261225-business-bil-65565d7f-part-05",
+      "platform": "instagram",
+      "video_id": "Dhab-8quRhk",
+      "mode": "clip",
+      "title": "VOC: The Company With Its Own Army | Part 5/6",
+      "url": "https://www.instagram.com/reel/Dhab-8quRhk/",
+      "published_at": "2026-12-26T18:15:00+05:00",
+      "age_hours": 112.1,
+      "duration_seconds": 29.25,
+      "topic": "Business & Billionaires",
+      "part": 5,
+      "hook": "Other people paid with their lives for the scent that reached Europe's kitchens.",
+      "hook_kind": "scene",
+      "style": "",
+      "slot": "18:15",
+      "slot_reason": "",
+      "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261225-business-bil-65565d7f/part-05.jpg",
+      "numbers": {},
+      "missing": {
+        "views": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "reach": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "likes": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "comments": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "shares": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "saves": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "avg_seconds": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio"
+      },
+      "diagnosis": {
+        "code": "no_numbers",
+        "text": "The platform gives no views for this video.",
+        "fix": "Connect the account's statistics once."
+      }
+    },
+    {
+      "key": "doc2-20261225-business-bil-65565d7f-part-05|tiktok",
+      "production_id": "doc2-20261225-business-bil-65565d7f-part-05",
+      "platform": "tiktok",
+      "video_id": "7723597661747694849",
+      "mode": "clip",
+      "title": "VOC: The Company With Its Own Army | Part 5/6",
+      "url": "https://www.tiktok.com/@bubutoonss/video/7723597661747694849",
+      "published_at": "2026-12-26T18:03:34+05:00",
+      "age_hours": 112.3,
+      "duration_seconds": 29.25,
+      "topic": "Business & Billionaires",
+      "part": 5,
+      "hook": "Other people paid with their lives for the scent that reached Europe's kitchens.",
+      "hook_kind": "scene",
+      "style": "",
+      "slot": "18:03",
+      "slot_reason": "",
+      "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261225-business-bil-65565d7f/part-05.jpg",
+      "numbers": {
+        "views": 133,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "engagement": 0.0
+      },
+      "missing": {
+        "avg_seconds": "Not on TikTok's public pages"
+      },
+      "diagnosis": {
+        "code": "no_reaction",
+        "text": "0.0 of 100 viewers liked, commented or shared.",
+        "fix": "A clearer ending and one question that people want to answer."
+      }
+    },
+    {
+      "key": "doc2-20261225-business-bil-65565d7f-part-04|instagram",
+      "production_id": "doc2-20261225-business-bil-65565d7f-part-04",
+      "platform": "instagram",
+      "video_id": "DhaRotCv_HD",
+      "mode": "clip",
+      "title": "VOC: The Company With Its Own Army | Part 4/6",
+      "url": "https://www.instagram.com/reel/DhaRotCv_HD/",
+      "published_at": "2026-12-26T16:45:00+05:00",
+      "age_hours": 113.6,
+      "duration_seconds": 31.29,
+      "topic": "Business & Billionaires",
+      "part": 4,
+      "hook": "Nearly a million people sailed on them, and most of them never returned.",
+      "hook_kind": "number",
+      "style": "",
+      "slot": "16:45",
+      "slot_reason": "",
+      "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261225-business-bil-65565d7f/part-04.jpg",
+      "numbers": {},
+      "missing": {
+        "views": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "reach": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "likes": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "comments": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "shares": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "saves": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "avg_seconds": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio"
+      },
+      "diagnosis": {
+        "code": "no_numbers",
+        "text": "The platform gives no views for this video.",
+        "fix": "Connect the account's statistics once."
+      }
+    },
+    {
+      "key": "doc2-20261225-business-bil-65565d7f-part-04|tiktok",
+      "production_id": "doc2-20261225-business-bil-65565d7f-part-04",
+      "platform": "tiktok",
+      "video_id": "7723573735877315858",
+      "mode": "clip",
+      "title": "VOC: The Company With Its Own Army | Part 4/6",
+      "url": "https://www.tiktok.com/@bubutoonss/video/7723573735877315858",
+      "published_at": "2026-12-26T16:30:44+05:00",
+      "age_hours": 113.8,
+      "duration_seconds": 31.29,
+      "topic": "Business & Billionaires",
+      "part": 4,
+      "hook": "Nearly a million people sailed on them, and most of them never returned.",
+      "hook_kind": "number",
+      "style": "",
+      "slot": "16:30",
+      "slot_reason": "",
+      "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261225-business-bil-65565d7f/part-04.jpg",
+      "numbers": {
+        "views": 242,
+        "likes": 1,
+        "comments": 0,
+        "shares": 0,
+        "engagement": 0.41
+      },
+      "missing": {
+        "avg_seconds": "Not on TikTok's public pages"
+      },
+      "diagnosis": {
+        "code": "no_reaction",
+        "text": "0.4 of 100 viewers liked, commented or shared.",
+        "fix": "A clearer ending and one question that people want to answer."
+      }
+    },
+    {
+      "key": "doc2-20261225-business-bil-65565d7f-part-03|instagram",
+      "production_id": "doc2-20261225-business-bil-65565d7f-part-03",
+      "platform": "instagram",
+      "video_id": "DhaHVsLRml8",
+      "mode": "clip",
+      "title": "VOC: The Company With Its Own Army | Part 3/6",
+      "url": "https://www.instagram.com/reel/DhaHVsLRml8/",
+      "published_at": "2026-12-26T15:15:00+05:00",
+      "age_hours": 115.1,
+      "duration_seconds": 31.62,
+      "topic": "Business & Billionaires",
+      "part": 3,
+      "hook": "Then people began selling these shares to each other, and out of that grew the Amsterdam Stock Exchange.",
+      "hook_kind": "scene",
+      "style": "",
+      "slot": "15:15",
+      "slot_reason": "",
+      "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261225-business-bil-65565d7f/part-03.jpg",
+      "numbers": {},
+      "missing": {
+        "views": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "reach": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "likes": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "comments": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "shares": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "saves": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "avg_seconds": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio"
+      },
+      "diagnosis": {
+        "code": "no_numbers",
+        "text": "The platform gives no views for this video.",
+        "fix": "Connect the account's statistics once."
+      }
+    },
+    {
+      "key": "doc2-20261225-business-bil-65565d7f-part-03|tiktok",
+      "production_id": "doc2-20261225-business-bil-65565d7f-part-03",
+      "platform": "tiktok",
+      "video_id": "7723550955332996373",
+      "mode": "clip",
+      "title": "VOC: The Company With Its Own Army | Part 3/6",
+      "url": "https://www.tiktok.com/@bubutoonss/video/7723550955332996373",
+      "published_at": "2026-12-26T15:02:20+05:00",
+      "age_hours": 115.3,
+      "duration_seconds": 31.62,
+      "topic": "Business & Billionaires",
+      "part": 3,
+      "hook": "Then people began selling these shares to each other, and out of that grew the Amsterdam Stock Exchange.",
+      "hook_kind": "scene",
+      "style": "",
+      "slot": "15:02",
+      "slot_reason": "",
+      "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261225-business-bil-65565d7f/part-03.jpg",
+      "numbers": {
+        "views": 41,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "engagement": 0.0
+      },
+      "missing": {
+        "avg_seconds": "Not on TikTok's public pages"
+      },
+      "diagnosis": {
+        "code": "not_shown",
+        "text": "Only 41 views: the platform hardly showed it, so the film itself is not judged yet.",
+        "fix": "Reach comes first: subject, first second, posting time and the account itself."
+      }
+    },
+    {
+      "key": "doc2-20261225-business-bil-65565d7f-part-02|instagram",
+      "production_id": "doc2-20261225-business-bil-65565d7f-part-02",
+      "platform": "instagram",
+      "video_id": "DhZ9IqJCA-y",
+      "mode": "clip",
+      "title": "VOC: The Company With Its Own Army | Part 2/6",
+      "url": "https://www.instagram.com/reel/DhZ9IqJCA-y/",
+      "published_at": "2026-12-26T13:45:00+05:00",
+      "age_hours": 116.6,
+      "duration_seconds": 33.71,
+      "topic": "Business & Billionaires",
+      "part": 2,
+      "hook": "A single voyage took months, and many ships never came back.",
+      "hook_kind": "scene",
+      "style": "",
+      "slot": "13:45",
+      "slot_reason": "",
+      "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261225-business-bil-65565d7f/part-02.jpg",
+      "numbers": {},
+      "missing": {
+        "views": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "reach": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "likes": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "comments": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "shares": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "saves": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "avg_seconds": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio"
+      },
+      "diagnosis": {
+        "code": "no_numbers",
+        "text": "The platform gives no views for this video.",
+        "fix": "Connect the account's statistics once."
+      }
+    },
+    {
+      "key": "doc2-20261225-business-bil-65565d7f-part-02|tiktok",
+      "production_id": "doc2-20261225-business-bil-65565d7f-part-02",
+      "platform": "tiktok",
+      "video_id": "7723527272304512277",
+      "mode": "clip",
+      "title": "VOC: The Company With Its Own Army | Part 2/6",
+      "url": "https://www.tiktok.com/@bubutoonss/video/7723527272304512277",
+      "published_at": "2026-12-26T13:30:26+05:00",
+      "age_hours": 116.8,
+      "duration_seconds": 33.71,
+      "topic": "Business & Billionaires",
+      "part": 2,
+      "hook": "A single voyage took months, and many ships never came back.",
+      "hook_kind": "scene",
+      "style": "",
+      "slot": "13:30",
+      "slot_reason": "",
+      "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261225-business-bil-65565d7f/part-02.jpg",
+      "numbers": {
+        "views": 29,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "engagement": 0.0
+      },
+      "missing": {
+        "avg_seconds": "Not on TikTok's public pages"
+      },
+      "diagnosis": {
+        "code": "not_shown",
+        "text": "Only 29 views: the platform hardly showed it, so the film itself is not judged yet.",
+        "fix": "Reach comes first: subject, first second, posting time and the account itself."
+      }
+    },
+    {
+      "key": "doc2-20261225-business-bil-65565d7f-part-01|instagram",
+      "production_id": "doc2-20261225-business-bil-65565d7f-part-01",
+      "platform": "instagram",
+      "video_id": "DhZywzOhAl2",
+      "mode": "clip",
+      "title": "VOC: The Company With Its Own Army | Part 1/6",
+      "url": "https://www.instagram.com/reel/DhZywzOhAl2/",
+      "published_at": "2026-12-26T12:15:00+05:00",
+      "age_hours": 118.1,
+      "duration_seconds": 33.21,
+      "topic": "Business & Billionaires",
+      "part": 1,
+      "hook": "Imagine a private company with its own army, its own warships and even its own coins.",
+      "hook_kind": "scene",
+      "style": "",
+      "slot": "12:15",
+      "slot_reason": "",
+      "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261225-business-bil-65565d7f/part-01.jpg",
+      "numbers": {},
+      "missing": {
+        "views": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "reach": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "likes": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "comments": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "shares": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "saves": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
+        "avg_seconds": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio"
+      },
+      "diagnosis": {
+        "code": "no_numbers",
+        "text": "The platform gives no views for this video.",
+        "fix": "Connect the account's statistics once."
+      }
+    },
+    {
+      "key": "doc2-20261225-business-bil-65565d7f-part-01|tiktok",
+      "production_id": "doc2-20261225-business-bil-65565d7f-part-01",
+      "platform": "tiktok",
+      "video_id": "7723504379327761684",
+      "mode": "clip",
+      "title": "VOC: The Company With Its Own Army | Part 1/6",
+      "url": "https://www.tiktok.com/@bubutoonss/video/7723504379327761684",
+      "published_at": "2026-12-26T12:01:35+05:00",
+      "age_hours": 118.3,
+      "duration_seconds": 33.21,
+      "topic": "Business & Billionaires",
+      "part": 1,
+      "hook": "Imagine a private company with its own army, its own warships and even its own coins.",
+      "hook_kind": "scene",
+      "style": "",
+      "slot": "12:01",
+      "slot_reason": "",
+      "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261225-business-bil-65565d7f/part-01.jpg",
+      "numbers": {
+        "views": 36,
+        "likes": 1,
+        "comments": 0,
+        "shares": 1,
+        "engagement": 5.56
+      },
+      "missing": {
+        "avg_seconds": "Not on TikTok's public pages"
+      },
+      "diagnosis": {
+        "code": "not_shown",
+        "text": "Only 36 views: the platform hardly showed it, so the film itself is not judged yet.",
+        "fix": "Reach comes first: subject, first second, posting time and the account itself."
+      }
+    }
+  ],
+  "best": {
+    "hooks": {
+      "youtube": [
+        {
+          "name": "scene",
+          "videos": 6,
+          "views": 14.5,
+          "enough": true
+        },
+        {
+          "name": "number",
+          "videos": 3,
+          "views": 7,
+          "enough": true
+        }
+      ],
+      "tiktok": [
+        {
+          "name": "scene",
+          "videos": 17,
+          "views": 10,
+          "enough": true
+        },
+        {
+          "name": "number",
+          "videos": 6,
+          "views": 5.5,
+          "enough": true
+        },
+        {
+          "name": "question",
+          "videos": 1,
+          "views": 5,
+          "enough": false
+        }
+      ],
+      "instagram": [],
+      "facebook": [
+        {
+          "name": "number",
+          "videos": 1,
+          "views": 9,
+          "enough": false
+        },
+        {
+          "name": "scene",
+          "videos": 1,
+          "views": 4,
+          "enough": false
+        }
+      ]
+    },
+    "topics": {
+      "youtube": [
+        {
+          "name": "Hidden World & Geography",
+          "videos": 6,
+          "views": 20.0,
+          "enough": true
+        },
+        {
+          "name": "Business & Billionaires",
+          "videos": 3,
+          "views": 7,
+          "enough": true
+        }
+      ],
+      "tiktok": [
+        {
+          "name": "Business & Billionaires",
+          "videos": 8,
+          "views": 38.5,
+          "enough": true
+        },
+        {
+          "name": "Hidden World & Geography",
+          "videos": 16,
+          "views": 5.0,
+          "enough": true
+        }
+      ],
+      "instagram": [],
+      "facebook": [
+        {
+          "name": "Hidden World & Geography",
+          "videos": 1,
+          "views": 9,
+          "enough": false
+        },
+        {
+          "name": "Business & Billionaires",
+          "videos": 1,
+          "views": 4,
+          "enough": false
+        }
+      ]
+    },
+    "times": {
+      "youtube": [
+        {
+          "name": "20:30",
+          "videos": 3,
+          "views": 24,
+          "enough": true
+        },
+        {
+          "name": "21:30",
+          "videos": 1,
+          "views": 22,
+          "enough": false
+        },
+        {
+          "name": "22:00",
+          "videos": 2,
+          "views": 14.5,
+          "enough": false
+        },
+        {
+          "name": "18:00",
+          "videos": 1,
+          "views": 7,
+          "enough": false
+        },
+        {
+          "name": "20:00",
+          "videos": 1,
+          "views": 2,
+          "enough": false
+        },
+        {
+          "name": "19:02",
+          "videos": 1,
+          "views": 1,
+          "enough": false
+        }
+      ],
+      "tiktok": [
+        {
+          "name": "16:30",
+          "videos": 1,
+          "views": 227,
+          "enough": false
+        },
+        {
+          "name": "23:31",
+          "videos": 1,
+          "views": 217,
+          "enough": false
+        },
+        {
+          "name": "21:30",
+          "videos": 1,
+          "views": 206,
+          "enough": false
+        },
+        {
+          "name": "19:31",
+          "videos": 2,
+          "views": 108.5,
+          "enough": false
+        },
+        {
+          "name": "18:03",
+          "videos": 2,
+          "views": 60.5,
+          "enough": false
+        },
+        {
+          "name": "19:30",
+          "videos": 1,
+          "views": 41,
+          "enough": false
+        },
+        {
+          "name": "15:02",
+          "videos": 2,
+          "views": 22.5,
+          "enough": false
+        },
+        {
+          "name": "12:01",
+          "videos": 2,
+          "views": 19.5,
+          "enough": false
+        }
+      ],
+      "instagram": [],
+      "facebook": [
+        {
+          "name": "23:16",
+          "videos": 1,
+          "views": 9,
+          "enough": false
+        },
+        {
+          "name": "17:30",
+          "videos": 1,
+          "views": 4,
+          "enough": false
+        }
+      ]
+    },
+    "kinds": {
+      "youtube": [
+        {
+          "name": "short",
+          "videos": 6,
+          "views": 20.0,
+          "enough": true
+        },
+        {
+          "name": "main",
+          "videos": 3,
+          "views": 2,
+          "enough": true
+        }
+      ],
+      "tiktok": [
+        {
+          "name": "clip",
+          "videos": 18,
+          "views": 19.0,
+          "enough": true
+        },
+        {
+          "name": "short",
+          "videos": 6,
+          "views": 4.5,
+          "enough": true
+        }
+      ],
+      "instagram": [],
+      "facebook": [
+        {
+          "name": "main",
+          "videos": 1,
+          "views": 9,
+          "enough": false
+        },
+        {
+          "name": "short",
+          "videos": 1,
+          "views": 4,
+          "enough": false
+        }
+      ]
+    },
+    "titles": {
+      "youtube": [
+        {
+          "name": "plain",
+          "videos": 2,
+          "views": 32.0,
+          "enough": false
+        },
+        {
+          "name": "question",
+          "videos": 1,
+          "views": 22,
+          "enough": false
+        },
+        {
+          "name": "search",
+          "videos": 3,
+          "views": 18,
+          "enough": true
+        },
+        {
+          "name": "hindi",
+          "videos": 3,
+          "views": 2,
+          "enough": true
+        }
+      ],
+      "tiktok": [],
+      "instagram": [],
+      "facebook": []
+    }
+  },
+  "unavailable": {
+    "returning_viewers": "YouTube shows returning viewers only inside YouTube Studio; its free interface has no such number.",
+    "tiktok_retention": "TikTok gives watch time only to connected business tools."
+  },
+  "followers": {
+    "tiktok": 166,
+    "facebook": 1021,
+    "youtube": 37,
+    "instagram": null
+  },
+  "audience": {
+    "ages": [
+      [
+        "age13-17",
+        0.6
+      ],
+      [
+        "age18-24",
+        11.5
+      ],
+      [
+        "age25-34",
+        60.8
+      ],
+      [
+        "age35-44",
+        23.8
+      ],
+      [
+        "age45-54",
+        2.3
+      ],
+      [
+        "age55-64",
+        1
+      ]
+    ],
+    "genders": [
+      [
+        "female",
+        39.7
+      ],
+      [
+        "male",
+        60.3
+      ]
+    ],
+    "subscribed": [
+      [
+        "UNSUBSCRIBED",
+        10863
+      ],
+      [
+        "SUBSCRIBED",
+        37
+      ]
+    ]
+  }
+}

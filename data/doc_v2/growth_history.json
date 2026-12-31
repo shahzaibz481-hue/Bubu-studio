@@ -1,0 +1,958 @@
+{
+  "videos": {
+    "doc2-20261225-business-bil-65565d7f-part-01|tiktok": {
+      "24": {
+        "views": 35
+      },
+      "48": {
+        "views": 36
+      },
+      "72": {
+        "views": 36,
+        "likes": 1,
+        "comments": 0,
+        "shares": 1
+      }
+    },
+    "doc2-20261225-business-bil-65565d7f-part-02|tiktok": {
+      "24": {
+        "views": 27
+      },
+      "48": {
+        "views": 28
+      },
+      "72": {
+        "views": 29,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      }
+    },
+    "doc2-20261225-business-bil-65565d7f-part-03|tiktok": {
+      "24": {
+        "views": 39
+      },
+      "48": {
+        "views": 41
+      },
+      "72": {
+        "views": 41,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      }
+    },
+    "doc2-20261225-business-bil-65565d7f-part-04|tiktok": {
+      "24": {
+        "views": 218
+      },
+      "48": {
+        "views": 227
+      },
+      "72": {
+        "views": 242,
+        "likes": 1,
+        "comments": 0,
+        "shares": 0
+      }
+    },
+    "doc2-20261225-business-bil-65565d7f-part-05|tiktok": {
+      "24": {
+        "views": 109
+      },
+      "48": {
+        "views": 111
+      },
+      "72": {
+        "views": 118,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      }
+    },
+    "doc2-20261225-business-bil-65565d7f-part-06|tiktok": {
+      "24": {
+        "views": 210
+      },
+      "48": {
+        "views": 213
+      },
+      "72": {
+        "views": 255,
+        "likes": 4,
+        "comments": 0,
+        "shares": 3
+      }
+    },
+    "doc2-20261225-business-bil-65565d7f-short-01|tiktok": {
+      "6": {
+        "views": 7
+      },
+      "24": {
+        "views": 7
+      },
+      "48": {
+        "views": 7
+      },
+      "72": {
+        "views": 7,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      }
+    },
+    "doc2-20261226-hidden-world-f2467d59-part-01|tiktok": {
+      "6": {
+        "views": 3
+      },
+      "24": {
+        "views": 3
+      },
+      "48": {
+        "views": 3,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      },
+      "72": {
+        "views": 3,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      }
+    },
+    "doc2-20261225-business-bil-65565d7f-short-02|tiktok": {
+      "6": {
+        "views": 2
+      },
+      "24": {
+        "views": 2,
+        "likes": 1,
+        "comments": 0,
+        "shares": 0
+      },
+      "48": {
+        "views": 2
+      },
+      "72": {
+        "views": 2,
+        "likes": 1,
+        "comments": 0,
+        "shares": 0
+      }
+    },
+    "doc2-20261226-hidden-world-f2467d59-part-02|tiktok": {
+      "6": {
+        "views": 3
+      },
+      "24": {
+        "views": 4
+      },
+      "48": {
+        "views": 4
+      },
+      "72": {
+        "views": 4,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      }
+    },
+    "doc2-20261226-hidden-world-f2467d59-part-03|tiktok": {
+      "6": {
+        "views": 3
+      },
+      "24": {
+        "views": 4
+      },
+      "48": {
+        "views": 4,
+        "likes": 1,
+        "comments": 0,
+        "shares": 0
+      },
+      "72": {
+        "views": 4,
+        "likes": 1,
+        "comments": 0,
+        "shares": 0
+      }
+    },
+    "doc2-20261226-hidden-world-f2467d59-part-04|tiktok": {
+      "6": {
+        "views": 3
+      },
+      "24": {
+        "views": 5
+      },
+      "48": {
+        "views": 5
+      },
+      "72": {
+        "views": 5,
+        "likes": 1,
+        "comments": 0,
+        "shares": 0
+      }
+    },
+    "doc2-20261225-business-bil-65565d7f|youtube": {
+      "48": {
+        "views": 1,
+        "likes": 1,
+        "comments": 0
+      },
+      "72": {
+        "views": 1,
+        "likes": 1,
+        "comments": 0,
+        "shares": 0,
+        "avg_percent": 99.58
+      }
+    },
+    "doc2-20261225-business-bil-65565d7f-short-01|youtube": {
+      "48": {
+        "views": 7,
+        "likes": 1,
+        "comments": 0
+      },
+      "72": {
+        "views": 7,
+        "likes": 1,
+        "comments": 0,
+        "shares": 0,
+        "avg_percent": 46.56
+      }
+    },
+    "doc2-20261225-business-bil-65565d7f-short-02|youtube": {
+      "24": {
+        "views": 10,
+        "likes": 0,
+        "comments": 0
+      },
+      "48": {
+        "views": 11,
+        "likes": 0,
+        "comments": 0
+      },
+      "72": {
+        "views": 11,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "avg_percent": 62.43
+      }
+    },
+    "doc2-20261226-hidden-world-f2467d59|youtube": {
+      "24": {
+        "views": 7,
+        "likes": 0,
+        "comments": 0
+      },
+      "48": {
+        "views": 7,
+        "likes": 0,
+        "comments": 0
+      },
+      "72": {
+        "views": 9,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "avg_percent": 30.98
+      }
+    },
+    "doc2-20261226-hidden-world-f2467d59-short-01|youtube": {
+      "24": {
+        "views": 9,
+        "likes": 0,
+        "comments": 0
+      },
+      "48": {
+        "views": 24,
+        "likes": 0,
+        "comments": 0
+      },
+      "72": {
+        "views": 24,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "avg_percent": 33.77
+      }
+    },
+    "doc2-20261226-hidden-world-f2467d59-short-02|youtube": {
+      "24": {
+        "views": 10,
+        "likes": 1,
+        "comments": 0
+      },
+      "48": {
+        "views": 18,
+        "likes": 1,
+        "comments": 0
+      },
+      "72": {
+        "views": 18,
+        "likes": 1,
+        "comments": 0,
+        "shares": 0,
+        "avg_percent": 11.79
+      }
+    },
+    "doc2-20261226-hidden-world-f2467d59-part-05|tiktok": {
+      "24": {
+        "views": 10
+      },
+      "48": {
+        "views": 10
+      },
+      "72": {
+        "views": 10,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      }
+    },
+    "doc2-20261226-hidden-world-f2467d59-part-06|tiktok": {
+      "24": {
+        "views": 4
+      },
+      "48": {
+        "views": 4
+      },
+      "72": {
+        "views": 4,
+        "likes": 1,
+        "comments": 0,
+        "shares": 0
+      }
+    },
+    "doc2-20261226-hidden-world-f2467d59-short-01|tiktok": {
+      "24": {
+        "views": 4
+      },
+      "48": {
+        "views": 4
+      },
+      "72": {
+        "views": 4,
+        "likes": 1,
+        "comments": 0,
+        "shares": 0
+      }
+    },
+    "doc2-20261226-hidden-world-f2467d59-short-02|tiktok": {
+      "24": {
+        "views": 13
+      },
+      "48": {
+        "views": 15,
+        "likes": 1,
+        "comments": 0,
+        "shares": 0
+      },
+      "72": {
+        "views": 15,
+        "likes": 1,
+        "comments": 0,
+        "shares": 0
+      }
+    },
+    "doc2-20261227-hidden-world-e326a727-part-01|tiktok": {
+      "6": {
+        "views": 4
+      },
+      "24": {
+        "views": 6
+      },
+      "48": {
+        "views": 6
+      }
+    },
+    "doc2-20261227-hidden-world-e326a727-part-02|tiktok": {
+      "6": {
+        "views": 3
+      },
+      "24": {
+        "views": 5
+      },
+      "48": {
+        "views": 5
+      }
+    },
+    "doc2-20261225-business-bil-65565d7f|facebook": {
+      "48": {
+        "views": 5,
+        "likes": 0,
+        "comments": 0
+      },
+      "72": {
+        "views": 7,
+        "likes": 0,
+        "comments": 0
+      }
+    },
+    "doc2-20261225-business-bil-65565d7f-short-01|facebook": {
+      "48": {
+        "views": 4,
+        "likes": 0,
+        "comments": 0
+      },
+      "72": {
+        "views": 5,
+        "likes": 0,
+        "comments": 0
+      },
+      "6": {
+        "views": 2,
+        "likes": 0,
+        "comments": 0
+      }
+    },
+    "doc2-20261225-business-bil-65565d7f-short-02|facebook": {
+      "48": {
+        "views": 4,
+        "likes": 0,
+        "comments": 0
+      },
+      "72": {
+        "views": 5,
+        "likes": 0,
+        "comments": 0
+      }
+    },
+    "doc2-20261226-hidden-world-f2467d59|facebook": {
+      "24": {
+        "views": 5,
+        "likes": 0,
+        "comments": 2
+      },
+      "48": {
+        "views": 9,
+        "likes": 0,
+        "comments": 2
+      },
+      "6": {
+        "views": 27,
+        "likes": 1,
+        "comments": 2
+      }
+    },
+    "doc2-20261226-hidden-world-f2467d59-short-01|facebook": {
+      "24": {
+        "views": 3,
+        "likes": 0,
+        "comments": 0
+      },
+      "48": {
+        "views": 5,
+        "likes": 0,
+        "comments": 0
+      }
+    },
+    "doc2-20261226-hidden-world-f2467d59-short-02|facebook": {
+      "24": {
+        "views": 2,
+        "likes": 0,
+        "comments": 0
+      },
+      "48": {
+        "views": 4,
+        "likes": 0,
+        "comments": 0
+      }
+    },
+    "doc2-20261227-hidden-world-e326a727|youtube": {
+      "6": {
+        "views": 1,
+        "likes": 0,
+        "comments": 0
+      },
+      "24": {
+        "views": 1,
+        "likes": 0,
+        "comments": 0
+      },
+      "48": {
+        "views": 2,
+        "likes": 0,
+        "comments": 0
+      }
+    },
+    "doc2-20261227-hidden-world-e326a727|facebook": {
+      "6": {
+        "views": 1,
+        "likes": 0,
+        "comments": 0
+      },
+      "24": {
+        "views": 4,
+        "likes": 0,
+        "comments": 0
+      }
+    },
+    "doc2-20261227-hidden-world-e326a727-short-01|facebook": {
+      "6": {
+        "views": 2,
+        "likes": 0,
+        "comments": 0
+      },
+      "24": {
+        "views": 3,
+        "likes": 0,
+        "comments": 0
+      }
+    },
+    "doc2-20261227-hidden-world-e326a727-short-01|youtube": {
+      "6": {
+        "views": 32,
+        "likes": 0,
+        "comments": 0
+      },
+      "24": {
+        "views": 51,
+        "likes": 0,
+        "comments": 0
+      },
+      "48": {
+        "views": 57,
+        "likes": 0,
+        "comments": 0
+      }
+    },
+    "doc2-20261227-hidden-world-e326a727-short-02|youtube": {
+      "6": {
+        "views": 18,
+        "likes": 0,
+        "comments": 0
+      },
+      "24": {
+        "views": 22,
+        "likes": 0,
+        "comments": 0
+      },
+      "48": {
+        "views": 22,
+        "likes": 0,
+        "comments": 0
+      }
+    },
+    "doc2-20261227-hidden-world-e326a727-short-02|facebook": {
+      "6": {
+        "views": 0,
+        "likes": 0,
+        "comments": 0
+      },
+      "24": {
+        "views": 1,
+        "likes": 0,
+        "comments": 0
+      }
+    },
+    "doc2-20261227-hidden-world-e326a727-part-03|tiktok": {
+      "24": {
+        "views": 8
+      },
+      "48": {
+        "views": 8
+      }
+    },
+    "doc2-20261227-hidden-world-e326a727-part-04|tiktok": {
+      "24": {
+        "views": 41
+      },
+      "48": {
+        "views": 41
+      }
+    },
+    "doc2-20261227-hidden-world-e326a727-part-05|tiktok": {
+      "24": {
+        "views": 204
+      },
+      "48": {
+        "views": 206
+      }
+    },
+    "doc2-20261227-hidden-world-e326a727-part-06|tiktok": {
+      "24": {
+        "views": 216
+      },
+      "48": {
+        "views": 217
+      }
+    },
+    "doc2-20261227-hidden-world-e326a727-short-01|tiktok": {
+      "6": {
+        "views": 4
+      },
+      "24": {
+        "views": 5
+      },
+      "48": {
+        "views": 5
+      }
+    },
+    "doc2-20261227-hidden-world-e326a727-short-02|tiktok": {
+      "6": {
+        "views": 0
+      },
+      "24": {
+        "views": 4
+      },
+      "48": {
+        "views": 4
+      }
+    },
+    "doc2-20261228-history-civi-11dd5f5d|facebook": {
+      "6": {
+        "views": 0,
+        "likes": 0,
+        "comments": 0
+      }
+    },
+    "doc2-20261228-history-civi-11dd5f5d|youtube": {
+      "6": {
+        "views": 0,
+        "likes": 0,
+        "comments": 0
+      },
+      "24": {
+        "views": 3,
+        "likes": 0,
+        "comments": 0
+      }
+    },
+    "doc2-20261228-history-civi-11dd5f5d-short-02|tiktok": {
+      "6": {
+        "views": 8
+      },
+      "24": {
+        "views": 10
+      }
+    },
+    "doc2-20261228-history-civi-11dd5f5d-short-01|youtube": {
+      "6": {
+        "views": 20,
+        "likes": 0,
+        "comments": 0
+      },
+      "24": {
+        "views": 32,
+        "likes": 0,
+        "comments": 0
+      }
+    },
+    "doc2-20261228-history-civi-11dd5f5d-short-01|facebook": {
+      "6": {
+        "views": 29,
+        "likes": 0,
+        "comments": 0
+      }
+    },
+    "doc2-20261228-history-civi-11dd5f5d-short-02|youtube": {
+      "6": {
+        "views": 6,
+        "likes": 1,
+        "comments": 0
+      },
+      "24": {
+        "views": 9,
+        "likes": 1,
+        "comments": 0
+      }
+    },
+    "doc2-20261228-history-civi-11dd5f5d-short-02|facebook": {},
+    "doc2-20261228-history-civi-11dd5f5d-part-01|tiktok": {
+      "6": {
+        "views": 4
+      },
+      "24": {
+        "views": 4
+      }
+    },
+    "doc2-20261228-history-civi-11dd5f5d-part-02|tiktok": {
+      "6": {
+        "views": 4
+      },
+      "24": {
+        "views": 4
+      }
+    },
+    "doc2-20261228-history-civi-11dd5f5d-part-03|tiktok": {
+      "6": {
+        "views": 3
+      },
+      "24": {
+        "views": 3
+      }
+    },
+    "doc2-20261228-history-civi-11dd5f5d-part-04|tiktok": {
+      "6": {
+        "views": 2
+      },
+      "24": {
+        "views": 4
+      }
+    },
+    "doc2-20261228-history-civi-11dd5f5d-part-05|tiktok": {
+      "6": {
+        "views": 4
+      },
+      "24": {
+        "views": 5
+      }
+    },
+    "doc2-20261228-history-civi-11dd5f5d-part-06|tiktok": {
+      "6": {
+        "views": 1
+      },
+      "24": {
+        "views": 5
+      }
+    },
+    "doc2-20261229-mystery-unso-a46eef17-short-01|facebook": {
+      "6": {
+        "views": 33,
+        "likes": 0,
+        "comments": 0
+      },
+      "24": {
+        "views": 35,
+        "likes": 0,
+        "comments": 0
+      }
+    },
+    "doc2-20261229-mystery-unso-a46eef17-short-02|facebook": {
+      "6": {
+        "views": 8,
+        "likes": 0,
+        "comments": 0
+      }
+    },
+    "doc2-20261229-mystery-unso-a46eef17|youtube": {
+      "6": {
+        "views": 2,
+        "likes": 2,
+        "comments": 0
+      }
+    },
+    "doc2-20261228-history-civi-11dd5f5d-short-01|tiktok": {
+      "6": {
+        "views": 2,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      }
+    },
+    "doc2-20261229-mystery-unso-a46eef17-short-01|youtube": {
+      "6": {
+        "views": 5,
+        "likes": 0,
+        "comments": 0
+      }
+    },
+    "doc2-20261229-mystery-unso-a46eef17-short-01|tiktok": {
+      "6": {
+        "views": 2
+      }
+    },
+    "doc2-20261229-mystery-unso-a46eef17-short-02|tiktok": {
+      "6": {
+        "views": 1
+      }
+    },
+    "doc2-20261229-mystery-unso-a46eef17-short-02|youtube": {
+      "6": {
+        "views": 1,
+        "likes": 0,
+        "comments": 0
+      }
+    },
+    "doc2-20261229-mystery-unso-a46eef17-part-01|tiktok": {
+      "6": {
+        "views": 2
+      }
+    },
+    "doc2-20261229-mystery-unso-a46eef17-part-02|tiktok": {
+      "6": {
+        "views": 1
+      }
+    },
+    "doc2-20261229-mystery-unso-a46eef17|facebook": {
+      "6": {
+        "views": 1,
+        "likes": 0,
+        "comments": 0
+      }
+    },
+    "doc2-20261229-mystery-unso-a46eef17-part-04|tiktok": {
+      "6": {
+        "views": 4
+      }
+    },
+    "doc2-20261229-mystery-unso-a46eef17-part-03|tiktok": {
+      "6": {
+        "views": 2
+      }
+    },
+    "doc2-20261229-mystery-unso-a46eef17-part-05|tiktok": {
+      "6": {
+        "views": 1
+      }
+    }
+  },
+  "days": {
+    "2026-12-28": {
+      "youtube": {
+        "videos": 9,
+        "views": 54,
+        "likes": 3,
+        "comments": 0,
+        "shares": null,
+        "watch_minutes": null,
+        "followers": 37
+      },
+      "tiktok": {
+        "videos": 18,
+        "views": 719,
+        "likes": 12,
+        "comments": 0,
+        "shares": 4,
+        "watch_minutes": null,
+        "followers": 162
+      },
+      "instagram": {
+        "videos": 19,
+        "views": null,
+        "likes": null,
+        "comments": null,
+        "shares": null,
+        "watch_minutes": null,
+        "followers": null
+      },
+      "facebook": {
+        "videos": 9,
+        "views": 35,
+        "likes": 0,
+        "comments": 2,
+        "shares": null,
+        "watch_minutes": 1.0,
+        "followers": 1021
+      }
+    },
+    "2026-12-29": {
+      "youtube": {
+        "videos": 12,
+        "views": 145,
+        "likes": 3,
+        "comments": 0,
+        "shares": 0,
+        "watch_minutes": 5,
+        "followers": 37
+      },
+      "tiktok": {
+        "videos": 25,
+        "views": 1297,
+        "likes": 19,
+        "comments": 0,
+        "shares": 4,
+        "watch_minutes": null,
+        "followers": 168
+      },
+      "instagram": {
+        "videos": 27,
+        "views": null,
+        "likes": null,
+        "comments": null,
+        "shares": null,
+        "watch_minutes": null,
+        "followers": null
+      },
+      "facebook": {
+        "videos": 1,
+        "views": 1,
+        "likes": 1,
+        "comments": 0,
+        "shares": null,
+        "watch_minutes": 0,
+        "followers": 1021
+      }
+    },
+    "2026-12-30": {
+      "youtube": {
+        "videos": 15,
+        "views": 203,
+        "likes": 6,
+        "comments": 0,
+        "shares": 0,
+        "watch_minutes": 13,
+        "followers": 37
+      },
+      "tiktok": {
+        "videos": 38,
+        "views": 1374,
+        "likes": 22,
+        "comments": 0,
+        "shares": 4,
+        "watch_minutes": null,
+        "followers": 166
+      },
+      "instagram": {
+        "videos": 35,
+        "views": null,
+        "likes": null,
+        "comments": null,
+        "shares": null,
+        "watch_minutes": null,
+        "followers": null
+      },
+      "facebook": {
+        "videos": 7,
+        "views": 230,
+        "likes": 1,
+        "comments": 2,
+        "shares": null,
+        "watch_minutes": 14.0,
+        "followers": 1021
+      }
+    },
+    "2026-12-31": {
+      "youtube": {
+        "videos": 15,
+        "views": 211,
+        "likes": 6,
+        "comments": 0,
+        "shares": 0,
+        "watch_minutes": 28,
+        "followers": 37
+      },
+      "tiktok": {
+        "videos": 39,
+        "views": 1386,
+        "likes": 22,
+        "comments": 0,
+        "shares": 4,
+        "watch_minutes": null,
+        "followers": 166
+      },
+      "instagram": {
+        "videos": 35,
+        "views": null,
+        "likes": null,
+        "comments": null,
+        "shares": null,
+        "watch_minutes": null,
+        "followers": null
+      },
+      "facebook": {
+        "videos": 8,
+        "views": 247,
+        "likes": 1,
+        "comments": 4,
+        "shares": null,
+        "watch_minutes": 14.6,
+        "followers": 1021
+      }
+    }
+  }
+}

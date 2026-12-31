@@ -1,0 +1,126 @@
+"""From a checked English script to the narration: the free model says each line the way people talk here, code writes both spellings.
+
+The model gives one text per line: everyday Hindustani in Devanagari with the common English words in Latin letters and every number in digits.
+Urdu letters come from `letters.urdu`, numbers from `urdu_numbers`, English words in Devanagari from the hand-written scripts or from one small
+table asked once for a film. So the two spellings can never say different things.
+"""
+from __future__ import annotations
+
+import functools
+import json
+import re
+from typing import Any
+
+from documentary_v2 import everyday, letters, packs, research as R, urdu_numbers as N
+
+HINDI = ("शून्य एक दो तीन चार पाँच छह सात आठ नौ दस ग्यारह बारह तेरह चौदह पंद्रह सोलह सत्रह अठारह उन्नीस बीस इक्कीस बाईस तेईस चौबीस पच्चीस छब्बीस सत्ताईस अट्ठाईस उनतीस तीस इकतीस बत्तीस तैंतीस चौंतीस पैंतीस छत्तीस सैंतीस अड़तीस उनतालीस "
+         "चालीस इकतालीस बयालीस तैंतालीस चवालीस पैंतालीस छियालीस सैंतालीस अड़तालीस उनचास पचास इक्यावन बावन तिरपन चौवन पचपन छप्पन सत्तावन अट्ठावन उनसठ साठ इकसठ बासठ तिरसठ चौंसठ पैंसठ छियासठ सड़सठ अड़सठ उनहत्तर सत्तर इकहत्तर बहत्तर तिहत्तर चौहत्तर पचहत्तर छिहत्तर सतहत्तर अठहत्तर उन्नासी "
+         "अस्सी इक्यासी बयासी तिरासी चौरासी पचासी छियासी सत्तासी अट्ठासी नवासी नब्बे इक्यानवे बानवे तिरानवे चौरानवे पचानवे छियानवे सत्तानवे अट्ठानवे निन्यानवे").split()
+MORE = dict(zip("کھرب ارب کروڑ لاکھ ہزار سو ڈالر یورو پاؤنڈ فیصد پوائنٹ سے ویں صدی".split(), "खरब अरब करोड़ लाख हज़ार सौ डॉलर यूरो पाउंड फ़ीसद पॉइंट से वीं सदी".split())) | dict(zip("جنوری فروری مارچ اپریل مئی جون جولائی اگست ستمبر اکتوبر نومبر دسمبر".split(), "जनवरी फ़रवरी मार्च अप्रैल मई जून जुलाई अगस्त सितंबर अक्टूबर नवंबर दिसंबर".split()))
+TO_HINDI = dict(zip(N.WORDS, HINDI)) | MORE
+LATIN = re.compile(r"[A-Za-zÀ-ÿ]+(?:'s)?")
+# Written Hindi that nobody says in Karachi or Lahore, with what they do say. Only pairs of one gender, so the sentence around them stays right.
+PLAIN = dict(x.split("=") for x in "किंतु=लेकिन परंतु=लेकिन किन्तु=लेकिन परन्तु=लेकिन यद्यपि=हालाँकि तथा=और एवं=और समय=वक़्त विश्व=दुनिया मृत्यु=मौत वैज्ञानिक=scientist वैज्ञानिकों=scientists पश्चात=बाद केवल=सिर्फ़ अत्यंत=बहुत अत्यधिक=बहुत विशाल=बहुत-बड़ा प्रथम=पहला अंतिम=आख़िरी आरंभ=शुरू प्रारंभ=शुरू प्राचीन=पुराना प्रयास=कोशिश वर्ष=साल वर्षों=सालों शीघ्र=जल्दी कारण=वजह संसार=दुनिया पृथ्वी=ज़मीन जल=पानी अधिक=ज़्यादा शब्द=लफ़्ज़ किताबें=किताबें चित्र=picture चित्रों=pictures यात्री=passenger यात्रियों=passengers दूरबीन=telescope विमान=जहाज़ द्वारा=के-हाथों सहायता=मदद संभव=मुमकिन असंभव=नामुमकिन कठिन=मुश्किल प्रसिद्ध=मशहूर आश्चर्य=हैरत शक्तिशाली=ताक़तवर शक्ति=ताक़त रक्त=ख़ून हृदय=दिल मार्ग=रास्ता निर्माण=तामीर देश=मुल्क देशों=मुल्कों रहस्य=राज़ रहस्यमयी=पुरअसरार ख़ोज=खोज स्थान=जगह सुरक्षित=महफ़ूज़ उपयोग=इस्तेमाल प्रयोग=इस्तेमाल".split())
+PLAIN = {k: v.replace("-", " ") for k, v in PLAIN.items() if k != v and k not in ("कारण", "प्राचीन", "जल")}
+WRITTEN = re.compile(r"(?<![\u0900-\u097f])(जीवन|इतिहासकार|प्राचीन|वातावरण|अनुसंधान|पर्वत|महाद्वीप|अस्तित्व|परिवर्तन|प्राप्त|उत्पन्न|स्थित|निरंतर|तत्पश्चात|उपलब्ध|अनुसार|घटना|सम्राट|साम्राज्य|नागरिक|भयानक|भयावह|प्रमाण|कल्पना|यात्रा|सैनिक|युद्ध|जहाँ तक|विफल|सफल|सफलता|निर्णय|आवश्यक|विचित्र|अद्भुत|प्रकृति|पर्यटक|विशेषज्ञ|नेतृत्व|अभियान)(?![\u0900-\u097f])")
+SAY = {"जीवन": "ज़िंदगी", "इतिहासकार": "historian", "वातावरण": "माहौल", "अनुसंधान": "research", "पर्वत": "पहाड़", "महाद्वीप": "continent", "घटना": "वाक़िया", "सम्राट": "बादशाह", "साम्राज्य": "सल्तनत", "यात्रा": "सफ़र", "सैनिक": "फ़ौजी", "युद्ध": "जंग", "सफल": "कामयाब", "सफलता": "कामयाबी", "विफल": "नाकाम", "निर्णय": "फ़ैसला", "आवश्यक": "ज़रूरी", "विशेषज्ञ": "expert", "अभियान": "mission", "प्रमाण": "सबूत", "पर्यटक": "tourist", "प्राचीन": "पुराना / पुराने", "भयानक": "ख़ौफ़नाक", "विचित्र": "अजीब", "अद्भुत": "कमाल का"}
+STYLE = ("You turn English narration into the Hindustani that an educated young person in Karachi or Lahore really speaks when telling friends a story. Write it in Devanagari; common English words that everybody uses in such talk (camera, company, team, experts, passengers, paper, record, temperature, ship names) and all names stay in English, in Latin letters. "
+         "Do not translate word by word: say the same thing the natural way, with the order, the particles (ही, भी, तो, ना) and the short forms of speech. Correct gender, number and tense. Urdu words, never Sanskrit ones: दुनिया, वक़्त, ज़िंदगी, सफ़र, जंग, मुल्क, मशहूर, सिर्फ़, कोशिश, लेकिन. Write the dots (ज़ ख़ ग़ फ़ क़). Every number in digits exactly as in the English line, with the same size word (million, billion). Nothing added, nothing left out. End with । ? or !")
+
+
+def _obj(**p: Any) -> dict[str, Any]: return {"type": "object", "properties": p, "required": list(p), "additionalProperties": False}
+
+
+@functools.lru_cache(maxsize=1)
+def examples(many: int = 26) -> str:
+    """Lines written by hand, as the model has to give them."""
+    out = []
+    for f in sorted(letters.PACKS.glob("*.json")):
+        p = json.loads(f.read_text(encoding="utf-8"))
+        if p.get("origin") != "curated" or p.get("long"): continue
+        good = []
+        for x in (x for c in p["chapters"] for x in c["lines"]):
+            q = letters.pairs(x["ur"], x["hi"])
+            if not q or not 8 <= len(x["en"].split()) <= 20 or R.numbers(x["en"]) or re.search(r"twenty|hundred|thousand", x["en"]): continue
+            text = x["hi"]
+            for h, u in q:
+                if re.fullmatch(r"[A-Za-z]+", u): text = re.sub(rf"(?<![\u0900-\u097f]){re.escape(h)}(?![\u0900-\u097f])", u, text)
+            if re.search("[A-Za-z]", text): good.append(f"EN: {x['en']}\nSAY: {text}")
+        out += good[1:3]
+    return "\n".join(out[:many] + ["EN: In 1912 it cost 7.5 million dollars.\nSAY: 1912 में इसकी क़ीमत 7.5 million डॉलर थी।", "EN: It is 330 metres tall and weighs 10,000 tonnes.\nSAY: ये 330 मीटर ऊँचा है, और इसका वज़न 10,000 टन है।"])
+
+
+def simple(text: str) -> str:
+    """Written words out, spoken ones in; the dots back; numbers left as digits."""
+    text = letters.WORD.sub(lambda m: PLAIN.get(m[0], m[0]), text.strip()); text = re.sub(r"(?<=[\u0900-\u097f])\.(?=\s|$)", "।", text)
+    text = letters.dotted(text); return re.sub(r"(?<![\u0900-\u097f])यह(?![\u0900-\u097f])", "ये", re.sub(r"(?<![\u0900-\u097f])वह(?![\u0900-\u097f])", "वो", text))
+
+
+def fault(text: str, en: str) -> str:
+    if not packs.HINDI.search(text) or packs.URDU.search(text): return "write it in Devanagari, English words in Latin letters"
+    found = lambda t: {n.replace(",", "") for n in re.findall(N.NUMBER, t)}
+    if found(text) != found(en): return f"the numbers must be {', '.join(sorted(found(en))) or 'none, in digits'}, as in the English line"
+    for size in ("million", "billion", "trillion"):
+        if bool(re.search(size, en, re.I)) != bool(re.search(size, text, re.I)): return f"keep the size word as in the English line ({size})"
+    if m := WRITTEN.search(text): return f"{m[0]} is written Hindi" + (f"; say {SAY[m[0]]}" if m[0] in SAY else "; say it with an Urdu or English word")
+    words = [x for x in text.split() if re.search(r"\w", x)]; latin = sum(bool(re.match(r"[A-Za-z]", x)) for x in words)
+    if latin > max(2, .45 * len(words)): return "too much English; only names and words everybody uses in talk"
+    if len(words) > 2.1 * len(en.split()) + 5: return "too long; say only what the English line says"
+    return everyday.stiff(letters.urdu(text))
+
+
+def in_words(text: str) -> str:
+    """Numbers as they are said, in Devanagari."""
+    return re.sub(r"[\u0620-\u06ff]+", lambda m: TO_HINDI.get(m[0]) or (TO_HINDI.get(m[0][:-3], m[0][:-3]) + "वीं" if m[0].endswith("ویں") else m[0]), N.spoken(text)).replace(" वीं", "वीं")
+
+
+def spell(text: str, table: dict[str, str]) -> dict[str, str]:
+    """One said line in both spellings."""
+    text = in_words(text); hi = LATIN.sub(lambda m: table.get(m[0].lower(), m[0]), text)
+    known = {**letters.learn(), **{letters.plain(h): u for u, h in zip(N.WORDS, HINDI)}, **{letters.plain(h): u for u, h in MORE.items()}}
+    return {"ur": letters.urdu(text, known), "hi": hi}
+
+
+def english_words(w: Any, texts: list[str]) -> dict[str, str]:
+    """How every English word and name of this film is written in Devanagari."""
+    known = letters.names(); new = sorted({m.lower() for t in texts for m in LATIN.findall(t)} - set(known)); shape = {m.lower(): m for t in texts for m in LATIN.findall(t)}
+    for i in range(0, len(new), 40):
+        part = new[i:i + 40]
+        for _ in range(3):
+            got = w.json("Write each word or name in Devanagari exactly as it is pronounced in English talk in Pakistan (camera = कैमरा, engineer = इंजीनियर, Steven = स्टीवन, Kodak = कोडैक).\n" + "\n".join(f"{k}. {shape[x]}" for k, x in enumerate(part, 1)), _obj(words={"type": "array", "items": _obj(word={"type": "string"}, hi={"type": "string"}), "minItems": len(part), "maxItems": len(part)}), temperature=.1, max_tokens=1600)["words"]
+            for x in got:
+                if re.fullmatch(r"[\u0900-\u097f][\u0900-\u097f \-]*", h := str(x["hi"]).strip()) and str(x["word"]).strip().lower() in part: known[str(x["word"]).strip().lower()] = h
+            part = [x for x in part if x not in known]
+            if not part: break
+        if part: raise ValueError(f"no Devanagari spelling for {', '.join(part)}")
+    return known
+
+
+def say(w: Any, lines: list[dict[str, Any]], film: str) -> list[str]:
+    """What the narrator says for each English line of one chapter."""
+    n = len(lines); ask = f"{STYLE}\n\n{examples()}\n\nThe film: {film}. Say these lines, one for one; they follow each other.\n" + "\n".join(f"{i}. {x['en']}" for i, x in enumerate(lines, 1)); shape = lambda k: _obj(lines={"type": "array", "items": {"type": "string"}, "minItems": k, "maxItems": k})
+    said = [simple(t) for t in w.json(ask, shape(n), temperature=.3, max_tokens=1400)["lines"]]
+    for attempt in range(3):
+        bad = {i: why for i, (t, x) in enumerate(zip(said, lines)) if (why := fault(t, x["en"]))}
+        if not bad: break
+        print("[writer] say again:", "; ".join(f"{said[i]} ({y})" for i, y in bad.items())[:500], flush=True)
+        got = w.json(ask + "\n\nSo far:\n" + "\n".join(f"{i}. {t}" for i, t in enumerate(said, 1)) + "\n\nSay only these again, better:\n" + "\n".join(f"line {i + 1}: {y}" for i, y in bad.items()), shape(len(bad)), temperature=.4 + .15 * attempt, max_tokens=900)["lines"]
+        for i, t in zip(bad, got):
+            if not fault(new := simple(t), lines[i]["en"]) or attempt < 2: said[i] = new
+    return said
+
+
+def speak(w: Any, parts: list[dict[str, Any]], title: str, subject: str) -> str:
+    """Give every line of every part its `ur` and `hi`; returns the Hindi title. A line that cannot be said right is left out."""
+    texts = [say(w, p["lines"], title) for p in parts]; ready = [(p["title_en"], p["title_hi"]) for p in packs.load_all(letters.PACKS) if p.get("title_hi") and p.get("origin") == "curated"][:8]
+    head = ""
+    for attempt in range(3):
+        head = simple(w.json(f"{STYLE}\n\nWrite a YouTube title in Devanagari for the film '{title}' about {subject}: the most surprising true thing of the film, 5 to 10 words, at most 60 letters, no Latin letters.\nWhat it tells: " + " ".join(x["en"] for x in parts[0]["lines"]) + "\nTitles of other films:\n" + "\n".join(f"{a} = {b}" for a, b in ready), _obj(title={"type": "string"}), temperature=.4 + .2 * attempt, max_tokens=120)["title"]).rstrip("।")
+        if packs.HINDI.search(head) and not re.search("[A-Za-z]", head) and len(head) <= 70 and not WRITTEN.search(head) and R.numbers(head) <= set().union(*(R.numbers(x["en"]) for x in parts[0]["lines"])): break
+        head = ""
+    table = english_words(w, [t for ts in texts for t in ts])
+    for p, ts in zip(parts, texts):
+        good = [(x, t) for x, t in zip(p["lines"], ts) if not (why := fault(t, x["en"])) or why.startswith(("too", "keep")) is False and "numbers" not in why and "Devanagari" not in why]
+        p["lines"] = [{**spell(t, table), "en": x["en"].strip()} for x, t in good]
+        print("[writer] said:", " ".join(x["ur"] for x in p["lines"]), flush=True)
+    return head

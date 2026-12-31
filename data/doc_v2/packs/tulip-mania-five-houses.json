@@ -1,0 +1,787 @@
+{
+ "id": "tulip-mania-five-houses",
+ "category_slug": "business-billionaires",
+ "title_en": "Tulip Mania: The Flower That Cost Five Houses",
+ "title_hi": "एक फूल की क़ीमत 5 घर! फिर क्या हुआ?",
+ "subject": "Tulip mania",
+ "summary_en": "In the winter of 1636 some tulip bulbs in Holland cost more than a worker earned in ten years. Then, one February morning, nobody wanted to buy. This film follows the first famous bubble in history, and shows what the old papers really say about it.",
+ "keywords": [
+  "Tulip mania",
+  "tulip bubble",
+  "first financial bubble",
+  "Holland history",
+  "Semper Augustus",
+  "stock market bubble",
+  "business documentary"
+ ],
+ "origin": "curated",
+ "sources": [
+  {
+   "id": "wiki",
+   "title": "Wikipedia: Tulip mania",
+   "url": "https://en.wikipedia.org/wiki/Tulip_mania"
+  },
+  {
+   "id": "oxford",
+   "title": "University of Oxford, Faculty of History: Tulipmania",
+   "url": "https://www.history.ox.ac.uk/node/124116"
+  },
+  {
+   "id": "chicago",
+   "title": "Encyclopaedia Romana, University of Chicago: Tulipomania",
+   "url": "https://penelope.uchicago.edu/encyclopaedia_Romana/aconite/tulipomania.html"
+  }
+ ],
+ "facts": [
+  {
+   "claim": "At the peak in February 1637 certain tulip bulbs sold for more than 10 times the annual income of a skilled artisan",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "A Viceroy tulip was worth upwards of five times the cost of an average house at the time",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "The first tulip bulbs and seeds were sent to Vienna in 1554 from the Ottoman Empire",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "Clusius planted tulips at Leiden in 1593; over two raids in 1596 and 1598 more than one hundred bulbs were stolen",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "The flame-like streaks are caused by a tulip-specific mosaic virus, which also weakens the plant's production of daughter bulbs",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "Semper Augustus rose from 1,000 guilders per bulb in 1623 to 3,000 guilders in 1625",
+   "sources": [
+    "oxford"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "The Semper Augustus at its peak sold for 10,000 guilders",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "Speculators entered the market by 1634; traders met in taverns, no bulbs changed hands, and the Dutch called it windhandel, wind trade",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "In the winter of 1636-37 some contracts changed hands five times",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "A tun (930 kg) of butter cost around 100 guilders; a skilled labourer might earn 150 to 350 guilders a year",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "Switsers bulbs went from 125 guilders per pound on 31 December 1636 to 1,500 on 1 February 1637",
+   "sources": [
+    "chicago"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "On 3 February 1637 a sale of tulips at Haarlem failed to attract buyers although the asking price was lowered several times",
+   "sources": [
+    "wiki",
+    "chicago"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "In May 1637 Haarlem ruled that buyers could cancel contracts for 3.5% of the price",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "Mackay's book of 1841 claimed that many investors were ruined; modern scholars contest this",
+   "sources": [
+    "wiki"
+   ],
+   "status": "disputed"
+  },
+  {
+   "claim": "There were no discernible bankruptcies amongst the participants and little or no effect on the wider economy",
+   "sources": [
+    "oxford"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "Goldgar identifies only thirty-seven people who spent more than 400 guilders on bulbs",
+   "sources": [
+    "chicago"
+   ],
+   "status": "established"
+  }
+ ],
+ "chapters": [
+  {
+   "key": "flower",
+   "title_en": "One Flower, One Fortune",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "ایک پھول کی قیمت، پانچ گھروں کے برابر!",
+     "en": "One flower, worth as much as five houses!",
+     "hi": "एक फूल की क़ीमत, पाँच घरों के बराबर!"
+    },
+    {
+     "ur": "پھول بھی کہاں، ابھی تو زمین کے اندر دبا ہوا ایک پیاز جیسا بیج ہے۔",
+     "en": "It is not even a flower yet, only a bulb like an onion, still buried in the ground.",
+     "hi": "फूल भी कहाँ, अभी तो ज़मीन के अंदर दबा हुआ एक प्याज़ जैसा बीज है।"
+    },
+    {
+     "ur": "پھر بھی لوگ اسے خریدنے کے لیے لائن لگا رہے ہیں۔",
+     "en": "And yet people are queueing up to buy it.",
+     "hi": "फिर भी लोग इसे ख़रीदने के लिए लाइन लगा रहे हैं।"
+    },
+    {
+     "ur": "آخر اس میں ایسا کیا تھا؟",
+     "en": "What was so special about it?",
+     "hi": "आख़िर इसमें ऐसा क्या था?"
+    },
+    {
+     "ur": "یہ Holland ہے، تقریباً چار سو سال پہلے۔ یہاں کچھ بیج ایک کاریگر کی دس سال کی کمائی سے بھی مہنگے بک رہے ہیں۔",
+     "en": "This is Holland, about four hundred years ago. Some bulbs here cost more than a skilled worker earns in ten years.",
+     "hi": "ये हॉलैंड है, तक़रीबन चार सौ साल पहले। यहाँ कुछ बीज एक कारीगर की दस साल की कमाई से भी महंगे बिक रहे हैं।"
+    },
+    {
+     "ur": "اور پھر ایک صبح، سب خریدار غائب ہو گئے۔",
+     "en": "And then one morning, every buyer was gone.",
+     "hi": "और फिर एक सुबह, सब ख़रीदार ग़ायब हो गए।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "archive",
+     "cam": 0,
+     "weight": 1.1,
+     "params": {}
+    },
+    {
+     "scene": "modern_city",
+     "cam": 0,
+     "weight": 0.9,
+     "params": {}
+    },
+    {
+     "scene": "archive",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "arrival",
+   "title_en": "A Stranger From the East",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "یہ پھول ہے tulip، اور یہ Europe کا تھا ہی نہیں۔",
+     "en": "The flower is the tulip, and it did not come from Europe at all.",
+     "hi": "ये फूल है ट्यूलिप, और ये यूरोप का था ही नहीं।"
+    },
+    {
+     "ur": "پندرہ سو چون میں اس کے پہلے بیج ترکوں کی Ottoman Empire سے Vienna بھیجے گئے۔",
+     "en": "In 1554 the first bulbs were sent to Vienna from the Ottoman Empire of the Turks.",
+     "hi": "पंद्रह सौ चौवन में इसके पहले बीज तुर्कों की ऑटोमन एम्पायर से वियना भेजे गए।"
+    },
+    {
+     "ur": "پھر Clusius نام کا ایک آدمی انہیں Holland لایا، اور Leiden شہر کے ایک باغ میں لگا دیا۔",
+     "en": "Then a man named Clusius brought them to Holland and planted them in a garden in the city of Leiden.",
+     "hi": "फिर क्लूसियस नाम का एक आदमी उन्हें हॉलैंड लाया, और लाइडन शहर के एक बाग़ में लगा दिया।"
+    },
+    {
+     "ur": "کیا لوگ انہیں دیکھ کر خوش ہوئے؟",
+     "en": "Were people happy to look at them?",
+     "hi": "क्या लोग उन्हें देख कर ख़ुश हुए?"
+    },
+    {
+     "ur": "صرف خوش نہیں، پاگل ہو گئے۔ دو بار اس کے باغ میں چوری ہوئی، اور سو سے زیادہ بیج غائب ہو گئے۔",
+     "en": "Not only happy, they went mad for them. His garden was robbed twice, and more than one hundred bulbs disappeared.",
+     "hi": "सिर्फ़ ख़ुश नहीं, पागल हो गए। दो बार उसके बाग़ में चोरी हुई, और सौ से ज़्यादा बीज ग़ायब हो गए।"
+    },
+    {
+     "ur": "ایسے تیز رنگ Europe نے کسی پھول میں نہیں دیکھے تھے۔",
+     "en": "Europe had never seen such strong colours in a flower.",
+     "hi": "ऐसे तेज़ रंग यूरोप ने किसी फूल में नहीं देखे थे।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "map3d",
+     "cam": 0,
+     "weight": 1.5,
+     "params": {
+      "center": [
+       48,
+       17
+      ],
+      "span": 34,
+      "markers": [
+       {
+        "label": "Leiden",
+        "lat": 52.16,
+        "lon": 4.49,
+        "main": true
+       },
+       {
+        "label": "Vienna",
+        "lat": 48.21,
+        "lon": 16.37
+       },
+       {
+        "label": "Istanbul",
+        "lat": 41.01,
+        "lon": 28.98
+       }
+      ]
+     }
+    },
+    {
+     "scene": "archive",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "ocean_ship",
+     "cam": 0,
+     "weight": 0.9,
+     "params": {
+      "storm": 0.2
+     }
+    }
+   ]
+  },
+  {
+   "key": "virus",
+   "title_en": "The Beautiful Disease",
+   "sources": [
+    "wiki",
+    "oxford"
+   ],
+   "lines": [
+    {
+     "ur": "سب سے مہنگے وہ پھول تھے جن پر آگ جیسی lines بنی ہوتی تھیں۔",
+     "en": "The most expensive flowers were the ones with stripes like flames.",
+     "hi": "सब से महंगे वो फूल थे जिन पर आग जैसी लाइन्स बनी होती थीं।"
+    },
+    {
+     "ur": "ان کا بادشاہ تھا Semper Augustus۔ سفید پھول، اور اس پر لال شعلے۔",
+     "en": "Their king was the Semper Augustus. A white flower with red flames on it.",
+     "hi": "उनका बादशाह था सेम्पर ऑगस्टस। सफ़ेद फूल, और उस पर लाल शोले।"
+    },
+    {
+     "ur": "سولہ سو تئیس میں اس کا ایک بیج ایک ہزار guilder کا تھا۔ دو سال بعد، تین ہزار کا۔",
+     "en": "In 1623 one of its bulbs cost 1,000 guilders. Two years later, 3,000.",
+     "hi": "सोलह सौ तेईस में इसका एक बीज एक हज़ार गिल्डर का था। दो साल बाद, तीन हज़ार का।"
+    },
+    {
+     "ur": "لیکن یہ lines آتی کہاں سے تھیں؟",
+     "en": "But where did those stripes come from?",
+     "hi": "लेकिन ये लाइन्स आती कहाँ से थीं?"
+    },
+    {
+     "ur": "اس وقت کسی کو نہیں پتا تھا۔ آج ہم جانتے ہیں، وہ ایک بیماری تھی، ایک virus۔",
+     "en": "Nobody knew at the time. Today we know it was a disease, a virus.",
+     "hi": "उस वक़्त किसी को नहीं पता था। आज हम जानते हैं, वो एक बीमारी थी, एक वायरस।"
+    },
+    {
+     "ur": "یعنی لوگ اپنا پیسہ ایک بیمار پھول پر لگا رہے تھے۔",
+     "en": "In other words, people were putting their money into a sick flower.",
+     "hi": "यानी लोग अपना पैसा एक बीमार फूल पर लगा रहे थे।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "archive",
+     "cam": 1,
+     "weight": 1.1,
+     "params": {}
+    },
+    {
+     "scene": "factory",
+     "cam": 0,
+     "weight": 0.8,
+     "params": {}
+    },
+    {
+     "scene": "archive",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "wind",
+   "title_en": "Selling the Wind",
+   "sources": [
+    "wiki",
+    "chicago"
+   ],
+   "lines": [
+    {
+     "ur": "اب کہانی میں وہ لوگ آئے جنہیں پھولوں سے کوئی مطلب نہیں تھا۔",
+     "en": "Now people entered the story who did not care about flowers at all.",
+     "hi": "अब कहानी में वो लोग आए जिन्हें फूलों से कोई मतलब नहीं था।"
+    },
+    {
+     "ur": "سولہ سو چونتیس سے یہ لوگ صرف ایک کام کرتے تھے۔ آج خریدو، کل مہنگا بیچ دو۔",
+     "en": "From 1634 they did only one thing. Buy today, sell for more tomorrow.",
+     "hi": "सोलह सौ चौंतीस से ये लोग सिर्फ़ एक काम करते थे। आज ख़रीदो, कल महंगा बेच दो।"
+    },
+    {
+     "ur": "سودا بازار میں نہیں، شہر کے ہوٹلوں میں ہوتا تھا۔ اور بیچنے والے کے پاس بیج ہوتا ہی نہیں تھا۔",
+     "en": "The deals were made not in a market but in the inns of the town. And the seller did not even have the bulb with him.",
+     "hi": "सौदा बाज़ार में नहीं, शहर के होटलों में होता था। और बेचने वाले के पास बीज होता ही नहीं था।"
+    },
+    {
+     "ur": "تو پھر وہ بیچتے کیا تھے؟",
+     "en": "So what were they selling?",
+     "hi": "तो फिर वो बेचते क्या थे?"
+    },
+    {
+     "ur": "صرف ایک paper، ایک وعدہ۔ لوگ خود اسے ہوا کا business کہتے تھے۔",
+     "en": "Only a piece of paper, a promise. People themselves called it the wind trade.",
+     "hi": "सिर्फ़ एक पेपर, एक वादा। लोग ख़ुद इसे हवा का बिज़नेस कहते थे।"
+    },
+    {
+     "ur": "سردیوں میں کچھ papers پانچ پانچ بار بک گئے، جبکہ پھول ابھی زمین کے نیچے سو رہا تھا۔",
+     "en": "That winter some papers changed hands five times, while the flower was still asleep under the ground.",
+     "hi": "सर्दियों में कुछ पेपर्स पाँच पाँच बार बिक गए, जबकि फूल अभी ज़मीन के नीचे सो रहा था।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "archive",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "ocean_ship",
+     "cam": 1,
+     "weight": 0.9,
+     "params": {
+      "storm": 0.3
+     }
+    },
+    {
+     "scene": "archive",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "price",
+   "title_en": "The Price of Madness",
+   "sources": [
+    "wiki",
+    "chicago"
+   ],
+   "lines": [
+    {
+     "ur": "اب ذرا قیمتیں سنیں۔ نو سو تیس کلو مکھن، ایک سو guilder کا۔",
+     "en": "Now listen to the prices. 930 kilograms of butter cost about 100 guilders.",
+     "hi": "अब ज़रा क़ीमतें सुनें। नौ सौ तीस किलो मक्खन, एक सौ गिल्डर का।"
+    },
+    {
+     "ur": "ایک کاریگر کی پورے سال کی کمائی، زیادہ سے زیادہ ساڑھے تین سو۔",
+     "en": "A skilled worker earned at most 350 in a whole year.",
+     "hi": "एक कारीगर की पूरे साल की कमाई, ज़्यादा से ज़्यादा साढ़े तीन सौ।"
+    },
+    {
+     "ur": "اور Semper Augustus کا ایک بیج، دس ہزار guilder کا!",
+     "en": "And a single Semper Augustus bulb, 10,000 guilders!",
+     "hi": "और सेम्पर ऑगस्टस का एक बीज, दस हज़ार गिल्डर का!"
+    },
+    {
+     "ur": "کیا سب بیج اتنے مہنگے تھے؟",
+     "en": "Were all the bulbs that expensive?",
+     "hi": "क्या सब बीज इतने महंगे थे?"
+    },
+    {
+     "ur": "نہیں، لیکن عام بیجوں کی قیمت بھی آسمان پر جا رہی تھی۔",
+     "en": "No, but the price of ordinary bulbs was going through the roof too.",
+     "hi": "नहीं, लेकिन आम बीजों की क़ीमत भी आसमान पर जा रही थी।"
+    },
+    {
+     "ur": "ایک عام قسم کے ایک pound بیج دسمبر کے آخر میں ایک سو پچیس کے تھے، اور ایک مہینے بعد پندرہ سو کے۔",
+     "en": "A pound of one common kind cost 125 at the end of December, and 1,500 a month later.",
+     "hi": "एक आम क़िस्म के एक पाउंड बीज दिसंबर के आख़िर में एक सौ पच्चीस के थे, और एक महीने बाद पंद्रह सौ के।"
+    },
+    {
+     "ur": "سب کو لگا کہ قیمت بس اوپر ہی جاتی ہے۔",
+     "en": "It looked as if prices could only go up.",
+     "hi": "सब को लगा कि क़ीमत बस ऊपर ही जाती है।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "bars",
+     "cam": 0,
+     "weight": 1.6,
+     "params": {
+      "title": "What 1 bulb could buy (guilders)",
+      "values": [
+       100,
+       350,
+       10000
+      ],
+      "labels": [
+       "930 kg of butter",
+       "A year's pay",
+       "1 rare bulb"
+      ],
+      "unit": ""
+     }
+    },
+    {
+     "scene": "archive",
+     "cam": 1,
+     "weight": 0.9,
+     "params": {}
+    },
+    {
+     "scene": "factory",
+     "cam": 1,
+     "weight": 0.9,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "crash",
+   "title_en": "The Morning Nobody Came",
+   "sources": [
+    "wiki",
+    "chicago"
+   ],
+   "lines": [
+    {
+     "ur": "تین فروری سولہ سو سینتیس، Haarlem شہر۔ بیجوں کی بولی لگ رہی ہے۔",
+     "en": "3 February 1637, the city of Haarlem. Bulbs are being auctioned.",
+     "hi": "तीन फ़रवरी सोलह सौ सैंतीस, हार्लेम शहर। बीजों की बोली लग रही है।"
+    },
+    {
+     "ur": "بیچنے والا قیمت بولتا ہے۔ کوئی ہاتھ نہیں اٹھتا۔",
+     "en": "The seller calls out a price. Nobody raises a hand.",
+     "hi": "बेचने वाला क़ीमत बोलता है। कोई हाथ नहीं उठता।"
+    },
+    {
+     "ur": "وہ قیمت کم کرتا ہے۔ پھر اور کم کرتا ہے۔ پھر بھی خاموشی۔",
+     "en": "He lowers it. Then he lowers it again. Still silence.",
+     "hi": "वो क़ीमत कम करता है। फिर और कम करता है। फिर भी ख़ामोशी।"
+    },
+    {
+     "ur": "اب کیا ہوگا؟",
+     "en": "What happens now?",
+     "hi": "अब क्या होगा?"
+    },
+    {
+     "ur": "خبر آگ کی طرح پھیل گئی۔ چند دنوں میں پورا business رک گیا۔",
+     "en": "The news spread like fire. Within days the whole trade had stopped.",
+     "hi": "ख़बर आग की तरह फैल गई। चंद दिनों में पूरा बिज़नेस रुक गया।"
+    },
+    {
+     "ur": "جنہوں نے papers خریدے تھے، انہوں نے پیسے دینے سے انکار کر دیا۔ آخر میں Haarlem نے کہا کہ ساڑھے تین فیصد دو، اور جان چھڑا لو۔",
+     "en": "Those who had bought the papers refused to pay. In the end Haarlem said: pay 3.5 percent and you are free.",
+     "hi": "जिन्होंने पेपर्स ख़रीदे थे, उन्होंने पैसे देने से इनकार कर दिया। आख़िर में हार्लेम ने कहा कि साढ़े तीन फ़ीसद दो, और जान छुड़ा लो।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "archive",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "timeline",
+     "cam": 0,
+     "weight": 1.5,
+     "params": {
+      "events": [
+       {
+        "when": "1554",
+        "label": "Tulips reach Vienna"
+       },
+       {
+        "when": "1634",
+        "label": "Speculators arrive"
+       },
+       {
+        "when": "Dec 1636",
+        "label": "Prices explode"
+       },
+       {
+        "when": "Feb 1637",
+        "label": "Nobody buys"
+       }
+      ]
+     }
+    },
+    {
+     "scene": "ocean_ship",
+     "cam": 2,
+     "weight": 0.9,
+     "params": {
+      "storm": 0.8
+     }
+    }
+   ]
+  },
+  {
+   "key": "truth",
+   "title_en": "The Lie That Lived On",
+   "sources": [
+    "wiki",
+    "oxford",
+    "chicago"
+   ],
+   "lines": [
+    {
+     "ur": "دو سو سال بعد ایک famous کتاب نے لکھا کہ اس پھول نے پورا ملک برباد کر دیا۔",
+     "en": "Two hundred years later a famous book wrote that this flower had ruined the whole country.",
+     "hi": "दो सौ साल बाद एक फ़ेमस किताब ने लिखा कि इस फूल ने पूरा मुल्क बर्बाद कर दिया।"
+    },
+    {
+     "ur": "کیا یہ سچ تھا؟",
+     "en": "Was it true?",
+     "hi": "क्या ये सच था?"
+    },
+    {
+     "ur": "نہیں۔ experts نے پرانے papers کھول کر دیکھے، تو کسی کے دیوالیہ ہونے کا پکا ثبوت نہیں ملا۔",
+     "en": "No. When experts opened the old papers, they found no clear proof that anyone had gone bankrupt.",
+     "hi": "नहीं। एक्सपर्ट्स ने पुराने पेपर्स खोल कर देखे, तो किसी के दिवालिया होने का पक्का सबूत नहीं मिला।"
+    },
+    {
+     "ur": "چار سو guilder سے زیادہ لگانے والے صرف سینتیس لوگ ملے۔",
+     "en": "They found only 37 people who had spent more than 400 guilders.",
+     "hi": "चार सौ गिल्डर से ज़्यादा लगाने वाले सिर्फ़ सैंतीस लोग मिले।"
+    },
+    {
+     "ur": "ملک بچ گیا، لیکن لوگوں کا یقین ٹوٹ گیا۔ آج بھی جب کسی چیز کی قیمت پاگلوں کی طرح بڑھتی ہے، لوگ tulip کو یاد کرتے ہیں۔",
+     "en": "The country survived, but people's trust was broken. Even today, when a price climbs like mad, people remember the tulip.",
+     "hi": "मुल्क बच गया, लेकिन लोगों का यक़ीन टूट गया। आज भी जब किसी चीज़ की क़ीमत पागलों की तरह बढ़ती है, लोग ट्यूलिप को याद करते हैं।"
+    },
+    {
+     "ur": "سوچیں، آج ہمارا tulip کیا ہے؟",
+     "en": "So think about it: what is our tulip today?",
+     "hi": "सोचें, आज हमारा ट्यूलिप क्या है?"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "archive",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "modern_city",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "globe",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {
+      "lat": 52,
+      "lon": 5
+     }
+    }
+   ]
+  }
+ ],
+ "shorts": [
+  {
+   "slug": "five-houses",
+   "title_en": "The Flower That Cost Five Houses",
+   "sources": [
+    "wiki",
+    "oxford"
+   ],
+   "lines": [
+    {
+     "ur": "ایک پھول، اور اس کی قیمت پانچ گھروں سے بھی زیادہ!",
+     "en": "One flower, and it cost more than five houses!",
+     "hi": "एक फूल, और उसकी क़ीमत पाँच घरों से भी ज़्यादा!"
+    },
+    {
+     "ur": "یہ مذاق نہیں ہے۔ تقریباً چار سو سال پہلے Holland میں لوگ tulip کے پیچھے پاگل ہو گئے تھے۔",
+     "en": "This is no joke. About four hundred years ago, people in Holland went mad for tulips.",
+     "hi": "ये मज़ाक़ नहीं है। तक़रीबन चार सौ साल पहले हॉलैंड में लोग ट्यूलिप के पीछे पागल हो गए थे।"
+    },
+    {
+     "ur": "سب سے مہنگے پھول کا نام تھا Semper Augustus۔ سفید رنگ، اور اس پر آگ جیسی لال lines۔",
+     "en": "The most expensive one was called Semper Augustus. White, with red stripes like fire.",
+     "hi": "सब से महंगे फूल का नाम था सेम्पर ऑगस्टस। सफ़ेद रंग, और उस पर आग जैसी लाल लाइन्स।"
+    },
+    {
+     "ur": "اس کا ایک بیج دس ہزار guilder کا بکا۔ ایک کاریگر پورے سال میں ساڑھے تین سو بھی مشکل سے کماتا تھا۔",
+     "en": "One of its bulbs sold for 10,000 guilders. A skilled worker earned no more than 350 in a year.",
+     "hi": "इसका एक बीज दस हज़ार गिल्डर का बिका। एक कारीगर पूरे साल में साढ़े तीन सौ भी मुश्किल से कमाता था।"
+    },
+    {
+     "ur": "لیکن اس خوبصورتی کے پیچھے ایک راز تھا۔",
+     "en": "But there was a secret behind that beauty.",
+     "hi": "लेकिन इस ख़ूबसूरती के पीछे एक राज़ था।"
+    },
+    {
+     "ur": "وہ لال lines اصل میں ایک بیماری تھیں، ایک virus، جو پھول کو آہستہ آہستہ کمزور کر رہا تھا۔",
+     "en": "Those red stripes were really a disease, a virus that was slowly making the flower weaker.",
+     "hi": "वो लाल लाइन्स असल में एक बीमारी थीं, एक वायरस, जो फूल को आहिस्ता आहिस्ता कमज़ोर कर रहा था।"
+    },
+    {
+     "ur": "آپ ایک پھول کے لیے زیادہ سے زیادہ کتنے پیسے دیں گے؟",
+     "en": "What is the most you would ever pay for a flower?",
+     "hi": "आप एक फूल के लिए ज़्यादा से ज़्यादा कितने पैसे देंगे?"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "archive",
+     "cam": 0,
+     "weight": 1.1,
+     "params": {}
+    },
+    {
+     "scene": "modern_city",
+     "cam": 0,
+     "weight": 0.9,
+     "params": {}
+    },
+    {
+     "scene": "archive",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "factory",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "slug": "nobody-came",
+   "title_en": "The Day Nobody Raised a Hand",
+   "sources": [
+    "wiki",
+    "chicago"
+   ],
+   "lines": [
+    {
+     "ur": "کل تک جس paper پر لوگ لڑ رہے تھے، آج اسے کوئی نہیں لے رہا۔",
+     "en": "The paper people were fighting over yesterday, nobody wants today.",
+     "hi": "कल तक जिस पेपर पर लोग लड़ रहे थे, आज उसे कोई नहीं ले रहा।"
+    },
+    {
+     "ur": "یہ Haarlem ہے، فروری سولہ سو سینتیس۔ یہاں tulip کے بیج بک رہے ہیں، جو ابھی زمین سے نکلے بھی نہیں۔",
+     "en": "This is Haarlem in February 1637. Tulip bulbs are for sale here that have not even left the ground.",
+     "hi": "ये हार्लेम है, फ़रवरी सोलह सौ सैंतीस। यहाँ ट्यूलिप के बीज बिक रहे हैं, जो अभी ज़मीन से निकले भी नहीं।"
+    },
+    {
+     "ur": "ایک مہینے میں کچھ بیجوں کی قیمت بارہ گنا بڑھ چکی ہے۔ سب کو لگتا ہے کہ کل اور بڑھے گی۔",
+     "en": "In one month the price of some bulbs has grown twelve times. Everyone thinks it will grow again tomorrow.",
+     "hi": "एक महीने में कुछ बीजों की क़ीमत बारह गुना बढ़ चुकी है। सब को लगता है कि कल और बढ़ेगी।"
+    },
+    {
+     "ur": "پھر بولی لگتی ہے، اور کوئی ہاتھ نہیں اٹھاتا۔ قیمت کم ہوئی، پھر اور کم ہوئی۔ خاموشی۔",
+     "en": "Then the auction begins, and nobody raises a hand. The price is cut, then cut again. Silence.",
+     "hi": "फिर बोली लगती है, और कोई हाथ नहीं उठाता। क़ीमत कम हुई, फिर और कम हुई। ख़ामोशी।"
+    },
+    {
+     "ur": "چند دنوں میں پورا business ختم۔",
+     "en": "Within days the whole trade is over.",
+     "hi": "चंद दिनों में पूरा बिज़नेस ख़त्म।"
+    },
+    {
+     "ur": "آج لوگ اسے تاریخ کا پہلا bubble کہتے ہیں، یعنی وہ قیمت جو صرف امید پر کھڑی ہوتی ہے۔",
+     "en": "Today people call it the first bubble in history: a price that stands on nothing but hope.",
+     "hi": "आज लोग इसे तारीख़ का पहला बबल कहते हैं, यानी वो क़ीमत जो सिर्फ़ उम्मीद पर खड़ी होती है।"
+    },
+    {
+     "ur": "کیا آج بھی کوئی چیز ایسے ہی بک رہی ہے؟",
+     "en": "Is anything being sold like that today?",
+     "hi": "क्या आज भी कोई चीज़ ऐसे ही बिक रही है?"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "archive",
+     "cam": 2,
+     "weight": 1.1,
+     "params": {}
+    },
+    {
+     "scene": "ocean_ship",
+     "cam": 0,
+     "weight": 0.9,
+     "params": {
+      "storm": 0.6
+     }
+    },
+    {
+     "scene": "archive",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "modern_city",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  }
+ ]
+}

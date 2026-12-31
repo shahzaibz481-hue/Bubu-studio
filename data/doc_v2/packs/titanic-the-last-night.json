@@ -1,0 +1,2427 @@
+{
+ "id": "titanic-the-last-night",
+ "category_slug": "history-civilizations",
+ "title_en": "Titanic: The Last Night, Minute by Minute",
+ "title_hi": "टाइटैनिक की आख़िरी रात में क्या हुआ था?",
+ "subject": "Titanic",
+ "summary_en": "More than two thousand people were on the biggest ship in the world, and there were boats for only half of them. This is the night of 14 April 1912, minute by minute, and the long search for the ship that followed.",
+ "keywords": [
+  "Titanic",
+  "Titanic sinking",
+  "RMS Carpathia",
+  "iceberg",
+  "Titanic wreck",
+  "Belfast shipyard",
+  "Robert Ballard",
+  "ship history"
+ ],
+ "pictures_of": [
+  "RMS Titanic",
+  "Titanic wreck",
+  "Captain Edward Smith",
+  "RMS Carpathia",
+  "Titanic lifeboat",
+  "iceberg",
+  "Harland and Wolff",
+  "Titanic grand staircase"
+ ],
+ "sources": [
+  {
+   "id": "wiki",
+   "title": "Wikipedia: Titanic",
+   "url": "https://en.wikipedia.org/wiki/Titanic"
+  },
+  {
+   "id": "sinking",
+   "title": "Wikipedia: Sinking of the Titanic",
+   "url": "https://en.wikipedia.org/wiki/Sinking_of_the_Titanic"
+  },
+  {
+   "id": "wreck",
+   "title": "Wikipedia: Wreck of the Titanic",
+   "url": "https://en.wikipedia.org/wiki/Wreck_of_the_Titanic"
+  },
+  {
+   "id": "carpathia",
+   "title": "Wikipedia: RMS Carpathia",
+   "url": "https://en.wikipedia.org/wiki/RMS_Carpathia"
+  },
+  {
+   "id": "history",
+   "title": "HISTORY: How Long Did the Titanic Take to Sink?",
+   "url": "https://www.history.com/articles/how-long-titanic-took-to-sink-hours"
+  }
+ ],
+ "facts": [
+  {
+   "claim": "Titanic was 269 metres long and was launched in Belfast on 31 May 1911",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "Her 20 lifeboats had room for 1,178 people; about 2,200 were on board",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "The lookout Frederick Fleet saw the iceberg at about 11:40 pm on 14 April 1912; there were no binoculars in the crow's nest",
+   "sources": [
+    "wiki",
+    "sinking"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "Six of sixteen watertight compartments were opened; she could float with four flooded",
+   "sources": [
+    "wiki",
+    "sinking"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "She sank at 2:20 am, 2 hours 40 minutes after the collision",
+   "sources": [
+    "wiki",
+    "sinking",
+    "history"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "About 1,500 people died and about 712 lived",
+   "sources": [
+    "wiki",
+    "sinking"
+   ],
+   "status": "estimate"
+  },
+  {
+   "claim": "Whether the band played to the very end is disputed",
+   "sources": [
+    "sinking"
+   ],
+   "status": "disputed"
+  },
+  {
+   "claim": "Carpathia arrived about 4 am and saved all the survivors",
+   "sources": [
+    "carpathia",
+    "sinking"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "The wreck was found on 1 September 1985 at 3,800 metres",
+   "sources": [
+    "wreck"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "Bacteria are eating the hull",
+   "sources": [
+    "wreck"
+   ],
+   "status": "established"
+  }
+ ],
+ "origin": "curated",
+ "replaces": "",
+ "long": true,
+ "chapters": [
+  {
+   "key": "hook",
+   "title_en": "The Boat That Left Half Empty",
+   "sources": [
+    "sinking",
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "اس boat میں پینسٹھ لوگ آ سکتے تھے۔ اسے صرف اٹھائیس لے کر اتار دیا گیا۔",
+     "en": "This boat had room for sixty-five people. It was lowered with only twenty-eight.",
+     "hi": "इस बोट में पैंसठ लोग आ सकते थे। इसे सिर्फ़ अट्ठाईस ले कर उतार दिया गया।"
+    },
+    {
+     "ur": "پیچھے دو ہزار لوگ کھڑے تھے، اور کسی کو یقین نہیں تھا کہ جہاز ڈوب رہا ہے۔",
+     "en": "Behind it stood two thousand people, and hardly anyone believed the ship was sinking.",
+     "hi": "पीछे दो हज़ार लोग खड़े थे, और किसी को यक़ीन नहीं था कि जहाज़ डूब रहा है।"
+    },
+    {
+     "ur": "اوپر lights جل رہی تھیں، اور band گانے بجا رہا تھا۔",
+     "en": "The lights were burning, and the band was playing.",
+     "hi": "ऊपर लाइट्स जल रही थीं, और बैंड गाने बजा रहा था।"
+    },
+    {
+     "ur": "ڈیڑھ گھنٹے بعد وہ جہاز سمندر پر نہیں تھا۔",
+     "en": "About an hour and a half later the ship was gone.",
+     "hi": "डेढ़ घंटे बाद वो जहाज़ समंदर पर नहीं था।"
+    },
+    {
+     "ur": "یہ Titanic کی آخری رات ہے، ایک ایک minute کے ساتھ۔",
+     "en": "This is the last night of the Titanic, minute by minute.",
+     "hi": "ये टाइटैनिक की आख़िरी रात है, एक एक मिनट के साथ।"
+    },
+    {
+     "ur": "اور اس میں film سے آگے کی باتیں بھی ہیں۔",
+     "en": "And there is more to it than the film you may have seen.",
+     "hi": "और इसमें फ़िल्म से आगे की बातें भी हैं।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "lifeboat",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "ocean_ship",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "ship_deck",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "dream",
+   "title_en": "Bigger Than Anything Before",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "کہانی شروع ہوتی ہے Ireland کے شہر Belfast سے۔",
+     "en": "The story begins in the city of Belfast, in Ireland.",
+     "hi": "कहानी शुरू होती है आयरलैंड के शहर बेलफ़ास्ट से।"
+    },
+    {
+     "ur": "انیس سو نو میں وہاں ایک جہاز بننا شروع ہوا، اتنا بڑا کہ پہلے اس کے لیے نئی جگہ بنانی پڑی۔",
+     "en": "In 1909 work began on a ship so big that a new place had to be built for it first.",
+     "hi": "उन्नीस सौ नौ में वहाँ एक जहाज़ बनना शुरू हुआ, इतना बड़ा कि पहले उसके लिए नई जगह बनानी पड़ी।"
+    },
+    {
+     "ur": "اس کارخانے میں پندرہ ہزار لوگ کام کرتے تھے۔",
+     "en": "Fifteen thousand people worked at that yard.",
+     "hi": "उस कारख़ाने में पंद्रह हज़ार लोग काम करते थे।"
+    },
+    {
+     "ur": "لمبائی دو سو انہتر metre، یعنی football کے ڈھائی میدان!",
+     "en": "It was two hundred and sixty-nine metres long: about two and a half football pitches!",
+     "hi": "लंबाई दो सौ उनहत्तर मीटर, यानी फ़ुटबॉल के ढाई मैदान!"
+    },
+    {
+     "ur": "آٹھ لوگ اسے بناتے ہوئے ہی مر گئے۔",
+     "en": "Eight people died while it was being built.",
+     "hi": "आठ लोग इसे बनाते हुए ही मर गए।"
+    },
+    {
+     "ur": "مئی انیس سو گیارہ میں جہاز پانی میں اتارا گیا، اور ایک لاکھ لوگ دیکھنے آئے۔",
+     "en": "In May 1911 it slid into the water, and a hundred thousand people came to watch.",
+     "hi": "मई उन्नीस सौ ग्यारह में जहाज़ पानी में उतारा गया, और एक लाख लोग देखने आए।"
+    },
+    {
+     "ur": "راستہ چکنا کرنے کے لیے بائیس ton صابن اور چربی لگائی گئی تھی!",
+     "en": "Twenty-two tonnes of soap and fat had been spread to make it slide!",
+     "hi": "रास्ता चिकना करने के लिए बाईस टन साबुन और चर्बी लगाई गई थी!"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "factory",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "castle",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "ocean_ship",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "champagne",
+   "title_en": "No Champagne",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "جہاز بنانا آسان کام نہیں تھا۔ دو سو چھیالیس لوگ زخمی ہوئے، کچھ بہت بری طرح۔",
+     "en": "Building her was hard. Two hundred and forty-six people were hurt, some of them badly.",
+     "hi": "जहाज़ बनाना आसान काम नहीं था। दो सौ छियालीस लोग ज़ख़्मी हुए, कुछ बहुत बुरी तरह।"
+    },
+    {
+     "ur": "جس دن جہاز پانی میں اترنا تھا، اس سے ذرا پہلے ایک worker پر لکڑی گر گئی، اور وہ مر گیا۔",
+     "en": "Just before the launch a piece of wood fell on a worker and killed him.",
+     "hi": "जिस दिन जहाज़ पानी में उतरना था, उससे ज़रा पहले एक वर्कर पर लकड़ी गिर गई, और वो मर गया।"
+    },
+    {
+     "ur": "پھر بھی پروگرام نہیں رکا۔",
+     "en": "The launch went ahead.",
+     "hi": "फिर भी प्रोग्राम नहीं रुका।"
+    },
+    {
+     "ur": "اس زمانے میں نئے جہاز پر champagne کی بوتل توڑی جاتی تھی، اچھی قسمت کے لیے۔",
+     "en": "New ships usually had a bottle of champagne broken on them for good luck.",
+     "hi": "उस ज़माने में नए जहाज़ पर शैंपेन की बोतल तोड़ी जाती थी, अच्छी क़िस्मत के लिए।"
+    },
+    {
+     "ur": "Titanic پر کوئی بوتل نہیں ٹوٹی!",
+     "en": "No bottle was broken on the Titanic!",
+     "hi": "टाइटैनिक पर कोई बोतल नहीं टूटी!"
+    },
+    {
+     "ur": "اس میں کوئی راز نہیں تھا۔ یہ company کسی جہاز پر یہ رسم کرتی ہی نہیں تھی۔",
+     "en": "There was no mystery in it. This company never did that with its ships.",
+     "hi": "इसमें कोई राज़ नहीं था। ये कंपनी किसी जहाज़ पर ये रस्म करती ही नहीं थी।"
+    },
+    {
+     "ur": "لیکن بعد میں لوگوں نے یہ بات بہت یاد رکھی۔",
+     "en": "But afterwards it was a detail that people remembered.",
+     "hi": "लेकिन बाद में लोगों ने ये बात बहुत याद रखी।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "factory",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "ocean_ship",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "castle",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "palace",
+   "title_en": "A Palace on the Water",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "اندر جا کر لوگ بھول جاتے کہ وہ جہاز پر ہیں۔",
+     "en": "Inside, people forgot that they were on a ship.",
+     "hi": "अंदर जा कर लोग भूल जाते कि वो जहाज़ पर हैं।"
+    },
+    {
+     "ur": "لکڑی کی بڑی سی سیڑھی، اور اس کے اوپر شیشے کی چھت۔",
+     "en": "There was a grand wooden staircase under a dome of glass.",
+     "hi": "लकड़ी की बड़ी सी सीढ़ी, और उसके ऊपर शीशे की छत।"
+    },
+    {
+     "ur": "اندر swimming pool بھی تھا، gym بھی، اور ترکی حمام بھی۔",
+     "en": "There was a swimming pool, a gym and a Turkish bath.",
+     "hi": "अंदर स्विमिंग पूल भी था, जिम भी, और तुर्की हम्माम भी।"
+    },
+    {
+     "ur": "ایک کھانے کا کمرہ اتنا بڑا تھا کہ چھ سو لوگ ایک ساتھ بیٹھ جاتے۔",
+     "en": "One dining room could seat almost six hundred people.",
+     "hi": "एक खाने का कमरा इतना बड़ा था कि छह सौ लोग एक साथ बैठ जाते।"
+    },
+    {
+     "ur": "سب سے مہنگا ticket آٹھ سو ستر pound کا تھا۔",
+     "en": "The most expensive ticket could cost eight hundred and seventy pounds.",
+     "hi": "सब से महँगा टिकट आठ सौ सत्तर पाउंड का था।"
+    },
+    {
+     "ur": "اور سب سے سستا؟ سات pound سے کچھ اوپر۔",
+     "en": "And the cheapest? A little over seven.",
+     "hi": "और सब से सस्ता? सात पाउंड से कुछ ऊपर।"
+    },
+    {
+     "ur": "سستے ticket والے نیچے رہتے تھے، boats سے سب سے دور۔ یہ بات یاد رکھیں۔",
+     "en": "The people with cheap tickets lived below, furthest from the boats. Remember that.",
+     "hi": "सस्ते टिकट वाले नीचे रहते थे, बोट्स से सब से दूर। ये बात याद रखें।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "castle",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "ship_deck",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "auction_room",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "boats",
+   "title_en": "The Law That Was Too Old",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "اب سب سے بڑا سوال۔ اتنے بڑے جہاز پر boats کتنی تھیں؟",
+     "en": "Now the biggest question. How many boats did this giant carry?",
+     "hi": "अब सब से बड़ा सवाल। इतने बड़े जहाज़ पर बोट्स कितनी थीं?"
+    },
+    {
+     "ur": "بیس۔ اور ان میں جگہ تھی ایک ہزار ایک سو اٹھہتر لوگوں کی۔",
+     "en": "Twenty, with room for 1,178 people.",
+     "hi": "बीस। और उनमें जगह थी एक हज़ार एक सौ अठहत्तर लोगों की।"
+    },
+    {
+     "ur": "جہاز پر تھے دو ہزار دو سو سے زیادہ۔",
+     "en": "On board were more than two thousand two hundred.",
+     "hi": "जहाज़ पर थे दो हज़ार दो सौ से ज़्यादा।"
+    },
+    {
+     "ur": "یعنی حساب پہلے دن سے ہی پورا نہیں تھا۔ سب کے لیے جگہ نہیں تھی۔",
+     "en": "So the numbers never added up. There were not enough places for everyone.",
+     "hi": "यानी हिसाब पहले दिन से ही पूरा नहीं था। सब के लिए जगह नहीं थी।"
+    },
+    {
+     "ur": "حیرانی کی بات، یہ قانون کے خلاف نہیں تھا!",
+     "en": "And here is the strange part: it was perfectly legal!",
+     "hi": "हैरानी की बात, ये क़ानून के ख़िलाफ़ नहीं था!"
+    },
+    {
+     "ur": "قانون چھوٹے جہازوں کے حساب کا تھا۔ اس حساب سے تو Titanic پر ضرورت سے زیادہ boats تھیں۔",
+     "en": "The law was made for much smaller ships. By that rule the Titanic carried more boats than it had to.",
+     "hi": "क़ानून छोटे जहाज़ों के हिसाब का था। उस हिसाब से तो टाइटैनिक पर ज़रूरत से ज़्यादा बोट्स थीं।"
+    },
+    {
+     "ur": "سوچ یہ تھی کہ کوئی دوسرا جہاز مدد کو آ جائے گا، اور boats لوگوں کو وہاں پہنچا دیں گی۔",
+     "en": "The idea was that boats would only ferry people across to another ship that came to help.",
+     "hi": "सोच ये थी कि कोई दूसरा जहाज़ मदद को आ जाएगा, और बोट्स लोगों को वहाँ पहुँचा देंगी।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "bars",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {
+      "title": "Places in the boats",
+      "values": [
+       2207,
+       1178
+      ],
+      "labels": [
+       "People on board",
+       "Places in boats"
+      ],
+      "unit": ""
+     }
+    },
+    {
+     "scene": "lifeboat",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "ship_deck",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "sail",
+   "title_en": "The First Journey",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "اپریل انیس سو بارہ۔ Titanic کا پہلا سفر، England سے New York۔",
+     "en": "April 1912. The Titanic's first voyage, from England to New York.",
+     "hi": "अप्रैल उन्नीस सौ बारह। टाइटैनिक का पहला सफ़र, इंग्लैंड से न्यूयॉर्क।"
+    },
+    {
+     "ur": "راستے میں وہ France رکا، پھر Ireland۔",
+     "en": "On the way it stopped in France, and then in Ireland.",
+     "hi": "रास्ते में वो फ़्रांस रुका, फिर आयरलैंड।"
+    },
+    {
+     "ur": "کچھ لوگ دنیا کے سب سے امیر لوگوں میں سے تھے۔",
+     "en": "Some of the passengers were among the richest people in the world.",
+     "hi": "कुछ लोग दुनिया के सब से अमीर लोगों में से थे।"
+    },
+    {
+     "ur": "اور نیچے وہ لوگ تھے جو نئی زندگی کے لیے America جا رہے تھے۔",
+     "en": "And below were people going to America for a new life.",
+     "hi": "और नीचे वो लोग थे जो नई ज़िंदगी के लिए अमेरिका जा रहे थे।"
+    },
+    {
+     "ur": "جہاز پر ایک سو سات بچے بھی تھے۔",
+     "en": "There were a hundred and seven children on board.",
+     "hi": "जहाज़ पर एक सौ सात बच्चे भी थे।"
+    },
+    {
+     "ur": "captain تھے Edward Smith، جنہیں سمندر کا برسوں کا تجربہ تھا۔",
+     "en": "The captain was Edward Smith, a man with long years at sea.",
+     "hi": "कैप्टन थे एडवर्ड स्मिथ, जिन्हें समंदर का बरसों का तजुर्बा था।"
+    },
+    {
+     "ur": "سب کچھ ٹھیک چل رہا تھا۔ چار دن تک۔",
+     "en": "Everything went well. For four days.",
+     "hi": "सब कुछ ठीक चल रहा था। चार दिन तक।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "map3d",
+     "cam": 0,
+     "weight": 1.4,
+     "params": {
+      "center": [
+       -35,
+       46
+      ],
+      "span": 70,
+      "markers": [
+       {
+        "label": "Southampton",
+        "lat": 50.9,
+        "lon": -1.4
+       },
+       {
+        "label": "New York",
+        "lat": 40.7,
+        "lon": -74.0
+       },
+       {
+        "label": "Titanic sank here",
+        "lat": 41.7,
+        "lon": -49.9,
+        "main": true
+       }
+      ]
+     }
+    },
+    {
+     "scene": "ocean_ship",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "ship_deck",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "warnings",
+   "title_en": "A Day of Warnings",
+   "sources": [
+    "sinking",
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "چودہ اپریل، اتوار کا دن۔ صبح ہی radio پر پہلا message آیا۔ آگے برف ہے۔",
+     "en": "Sunday, 14 April. In the morning the first message came by radio. Ice ahead.",
+     "hi": "चौदह अप्रैल, इतवार का दिन। सुबह ही रेडियो पर पहला मैसेज आया। आगे बर्फ़ है।"
+    },
+    {
+     "ur": "پھر دوسرا، پھر تیسرا۔ دن بھر الگ الگ جہاز یہی کہتے رہے۔",
+     "en": "Then a second, then a third. All day long other ships said the same.",
+     "hi": "फिर दूसरा, फिर तीसरा। दिन भर अलग अलग जहाज़ यही कहते रहे।"
+    },
+    {
+     "ur": "captain نے راستہ تھوڑا نیچے کر لیا۔ مگر speed کم نہیں کی۔",
+     "en": "The captain turned a little further south. But he did not slow down.",
+     "hi": "कैप्टन ने रास्ता थोड़ा नीचे कर लिया। मगर स्पीड कम नहीं की।"
+    },
+    {
+     "ur": "آج یہ پاگل پن لگتا ہے، لیکن اس وقت یہ عام بات تھی۔",
+     "en": "Today it sounds mad, but in those days it was normal.",
+     "hi": "आज ये पागलपन लगता है, लेकिन उस वक़्त ये आम बात थी।"
+    },
+    {
+     "ur": "رات کو پاس کے ایک جہاز Californian نے بتایا، ہم برف میں رکے ہوئے ہیں۔",
+     "en": "At night a nearby ship, the Californian, reported that it had stopped, surrounded by ice.",
+     "hi": "रात को पास के एक जहाज़ कैलिफ़ोर्नियन ने बताया, हम बर्फ़ में रुके हुए हैं।"
+    },
+    {
+     "ur": "Titanic کا radio والا مصروف تھا، message بھیج رہا تھا۔",
+     "en": "The Titanic's radio man was busy sending messages.",
+     "hi": "टाइटैनिक का रेडियो वाला मसरूफ़ था, मैसेज भेज रहा था।"
+    },
+    {
+     "ur": "اس نے کہہ دیا، ابھی message بھیجنا بند کرو۔",
+     "en": "He told the other ship to stop sending.",
+     "hi": "उसने कह दिया, अभी मैसेज भेजना बंद करो।"
+    },
+    {
+     "ur": "وہ آخری warning ٹھیک سے آگے پہنچی ہی نہیں۔",
+     "en": "That last warning was never properly passed on.",
+     "hi": "वो आख़िरी वार्निंग ठीक से आगे पहुँची ही नहीं।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "ocean_ship",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "archive",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "mission_control",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "lookout",
+   "title_en": "No Binoculars",
+   "sources": [
+    "sinking",
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "جہاز کے اونچے کھمبے پر نظر رکھنے والے کھڑے تھے۔ ایک کا نام Frederick Fleet۔",
+     "en": "High on the mast stood the lookouts. One of them was Frederick Fleet.",
+     "hi": "जहाज़ के ऊँचे खंभे पर नज़र रखने वाले खड़े थे। एक का नाम फ़्रेडरिक फ़्लीट।"
+    },
+    {
+     "ur": "ان کا کام تھا سامنے دیکھتے رہنا، لیکن ان کے پاس telescope نہیں تھی!",
+     "en": "Their job was to watch the sea ahead, but they had no binoculars!",
+     "hi": "उनका काम था सामने देखते रहना, लेकिन उनके पास टेलीस्कोप नहीं थी!"
+    },
+    {
+     "ur": "سمندر بالکل ٹھہرا ہوا تھا، شیشے جیسا۔ یہ اچھی بات لگتی ہے، ہے نا؟",
+     "en": "The sea was dead calm, like glass. That sounds good, does it not?",
+     "hi": "समंदर बिल्कुल ठहरा हुआ था, शीशे जैसा। ये अच्छी बात लगती है, है ना?"
+    },
+    {
+     "ur": "نہیں۔ لہر ہو تو برف سے ٹکرا کر سفید جھاگ بناتی ہے، اور دور سے نظر آ جاتی ہے۔",
+     "en": "It is not. Waves break against ice and make white foam that you can see from far away.",
+     "hi": "नहीं। लहर हो तो बर्फ़ से टकरा कर सफ़ेद झाग बनाती है, और दूर से नज़र आ जाती है।"
+    },
+    {
+     "ur": "اس رات کوئی جھاگ نہیں تھی، کوئی چاند نہیں تھا۔",
+     "en": "That night there was no foam, and no moon.",
+     "hi": "उस रात कोई झाग नहीं थी, कोई चाँद नहीं था।"
+    },
+    {
+     "ur": "رات کے گیارہ بج کر انتالیس minute۔ Fleet نے اندھیرے میں کچھ کالا دیکھا۔",
+     "en": "11:39 at night. Fleet saw something dark in the darkness.",
+     "hi": "रात के ग्यारह बज कर उनतालीस मिनट। फ़्लीट ने अँधेरे में कुछ काला देखा।"
+    },
+    {
+     "ur": "اس نے گھنٹی بجائی، اور نیچے خبر دی، سامنے برف کا پہاڑ ہے!",
+     "en": "He rang the bell and called down: iceberg, right ahead!",
+     "hi": "उसने घंटी बजाई, और नीचे ख़बर दी, सामने बर्फ़ का पहाड़ है!"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "ocean_ship",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "hourglass",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "ship_deck",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "hit",
+   "title_en": "The Turn That Came Too Late",
+   "sources": [
+    "sinking",
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "officer Murdoch نے حکم دیا، جہاز موڑو، engine بند کرو!",
+     "en": "Officer Murdoch gave the order: turn the ship, stop the engines!",
+     "hi": "ऑफ़िसर मर्डक ने हुक्म दिया, जहाज़ मोड़ो, इंजन बंद करो!"
+    },
+    {
+     "ur": "اتنا بڑا جہاز ایک دم نہیں مڑتا۔",
+     "en": "A ship that size does not turn at once.",
+     "hi": "इतना बड़ा जहाज़ एक दम नहीं मुड़ता।"
+    },
+    {
+     "ur": "آہستہ آہستہ اگلا حصہ مڑا، اور لگا کہ بچ گئے۔",
+     "en": "Slowly the bow swung round, and it almost looked as if they would miss it.",
+     "hi": "आहिस्ता आहिस्ता अगला हिस्सा मुड़ा, और लगा कि बच गए।"
+    },
+    {
+     "ur": "پھر برف جہاز کے ایک طرف رگڑ کھاتی ہوئی گزر گئی۔",
+     "en": "Then the ice scraped along the side of the ship.",
+     "hi": "फिर बर्फ़ जहाज़ के एक तरफ़ रगड़ खाती हुई गुज़र गई।"
+    },
+    {
+     "ur": "کوئی بڑا دھماکا نہیں ہوا۔ کئی لوگ سوتے رہ گئے۔",
+     "en": "There was no great crash. Many people slept through it.",
+     "hi": "कोई बड़ा धमाका नहीं हुआ। कई लोग सोते रह गए।"
+    },
+    {
+     "ur": "deck پر برف کے ٹکڑے پڑے تھے۔",
+     "en": "Pieces of ice lay on the deck.",
+     "hi": "डेक पर बर्फ़ के टुकड़े पड़े थे।"
+    },
+    {
+     "ur": "لیکن نیچے، پانی کے اندر، لوہے کی چادریں کھل چکی تھیں۔",
+     "en": "But below, under the water, the iron plates had come apart.",
+     "hi": "लेकिन नीचे, पानी के अंदर, लोहे की चादरें खुल चुकी थीं।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "ocean_ship",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "mountains",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "ship_deck",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "andrews",
+   "title_en": "The Man Who Knew First",
+   "sources": [
+    "sinking",
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "جہاز پر وہ آدمی بھی تھا جس نے اسے design کیا تھا۔ Thomas Andrews۔",
+     "en": "On board was a man who had helped to design her, Thomas Andrews.",
+     "hi": "जहाज़ पर वो आदमी भी था जिसने इसे डिज़ाइन किया था। थॉमस एंड्रयूज़।"
+    },
+    {
+     "ur": "captain اسے لے کر نیچے گیا، اور دونوں نے نقصان دیکھا۔",
+     "en": "The captain took him below to see the damage.",
+     "hi": "कैप्टन उसे ले कर नीचे गया, और दोनों ने नुक़सान देखा।"
+    },
+    {
+     "ur": "Titanic کے نیچے سولہ الگ الگ حصے تھے، بند دروازوں والے۔",
+     "en": "The Titanic had sixteen separate sections below, with doors that could be shut.",
+     "hi": "टाइटैनिक के नीचे सोलह अलग अलग हिस्से थे, बंद दरवाज़ों वाले।"
+    },
+    {
+     "ur": "چار بھر جائیں، تب بھی جہاز تیرتا رہتا۔",
+     "en": "Even with four of them flooded, she would stay afloat.",
+     "hi": "चार भर जाएँ, तब भी जहाज़ तैरता रहता।"
+    },
+    {
+     "ur": "پانی چھ میں آ چکا تھا۔",
+     "en": "Water had got into six.",
+     "hi": "पानी छह में आ चुका था।"
+    },
+    {
+     "ur": "Andrews نے حساب لگایا اور کہا، جہاز ڈوبے گا۔ دو گھنٹے ہیں، بس۔",
+     "en": "Andrews worked it out. The ship would sink. They had about two hours.",
+     "hi": "एंड्रयूज़ ने हिसाब लगाया और कहा, जहाज़ डूबेगा। दो घंटे हैं, बस।"
+    },
+    {
+     "ur": "اور boats صرف آدھے لوگوں کی تھیں۔",
+     "en": "And there were boats for only half the people.",
+     "hi": "और बोट्स सिर्फ़ आधे लोगों की थीं।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "ship_deck",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "archive",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "hourglass",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "icetray",
+   "title_en": "The Ice Tray",
+   "sources": [
+    "wiki",
+    "sinking"
+   ],
+   "lines": [
+    {
+     "ur": "سوال یہ ہے کہ چھ حصے بھرنے سے پورا جہاز کیسے ڈوب گیا؟",
+     "en": "So how can six flooded sections sink a whole ship?",
+     "hi": "सवाल ये है कि छह हिस्से भरने से पूरा जहाज़ कैसे डूब गया?"
+    },
+    {
+     "ur": "اپنے freezer کی برف والی tray سوچیں، جس میں چھوٹے چھوٹے خانے ہوتے ہیں۔",
+     "en": "Think of the ice tray in your freezer, with its little boxes.",
+     "hi": "अपने फ़्रीज़र की बर्फ़ वाली ट्रे सोचें, जिसमें छोटे छोटे ख़ाने होते हैं।"
+    },
+    {
+     "ur": "ایک کونے سے پانی ڈالیں۔ پہلا خانہ بھرے گا، پھر پانی دوسرے میں گرے گا۔",
+     "en": "Pour water in at one corner. The first box fills, then the water runs over into the second.",
+     "hi": "एक कोने से पानी डालें। पहला ख़ाना भरेगा, फिर पानी दूसरे में गिरेगा।"
+    },
+    {
+     "ur": "Titanic میں بالکل یہی ہوا۔ دیواریں اوپر تک بند نہیں تھیں۔",
+     "en": "That is just what happened. The walls between the sections did not go all the way up.",
+     "hi": "टाइटैनिक में बिल्कुल यही हुआ। दीवारें ऊपर तक बंद नहीं थीं।"
+    },
+    {
+     "ur": "اگلا حصہ بھاری ہو کر نیچے جھکا، اور پانی ایک دیوار سے دوسری دیوار پھلانگتا گیا۔",
+     "en": "The front grew heavy and tipped down, and the water climbed over one wall after another.",
+     "hi": "अगला हिस्सा भारी हो कर नीचे झुका, और पानी एक दीवार से दूसरी दीवार फलाँगता गया।"
+    },
+    {
+     "ur": "جتنا جھکتا، اتنا بھرتا۔ جتنا بھرتا، اتنا جھکتا۔",
+     "en": "The more she tipped, the more she filled. The more she filled, the more she tipped.",
+     "hi": "जितना झुकता, उतना भरता। जितना भरता, उतना झुकता।"
+    },
+    {
+     "ur": "اسی لیے Andrews کو اتنا یقین تھا۔ یہ رائے نہیں تھی، حساب تھا۔",
+     "en": "That is why Andrews was so sure. It was not an opinion. It was arithmetic.",
+     "hi": "इसी लिए एंड्रयूज़ को इतना यक़ीन था। ये राय नहीं थी, हिसाब था।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "ship_deck",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "gears",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "ocean_ship",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "radio",
+   "title_en": "Come at Once",
+   "sources": [
+    "sinking",
+    "carpathia",
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "آدھی رات کے کچھ بعد radio سے پہلی آواز نکلی۔ مدد کرو، ہم برف سے ٹکرا گئے ہیں۔",
+     "en": "Soon after midnight the first call went out by radio: help us, we have hit an iceberg.",
+     "hi": "आधी रात के कुछ बाद रेडियो से पहली आवाज़ निकली। मदद करो, हम बर्फ़ से टकरा गए हैं।"
+    },
+    {
+     "ur": "radio پر دو نوجوان بیٹھے تھے، Jack Phillips اور Harold Bride۔",
+     "en": "Two young men sat at the radio, Jack Phillips and Harold Bride.",
+     "hi": "रेडियो पर दो नौजवान बैठे थे, जैक फ़िलिप्स और हैरल्ड ब्राइड।"
+    },
+    {
+     "ur": "سب سے پاس والا جہاز شاید Californian تھا، وہی جسے چپ کرایا گیا تھا۔",
+     "en": "The nearest ship was probably the Californian, the same one that had been told to be quiet.",
+     "hi": "सब से पास वाला जहाज़ शायद कैलिफ़ोर्नियन था, वही जिसे चुप कराया गया था।"
+    },
+    {
+     "ur": "اس نے کوئی جواب نہیں دیا۔",
+     "en": "She never answered the calls.",
+     "hi": "उसने कोई जवाब नहीं दिया।"
+    },
+    {
+     "ur": "پھر Titanic نے آسمان میں روشنی کے گولے چھوڑے، آٹھ بار۔",
+     "en": "Then the Titanic fired rockets into the sky, eight of them.",
+     "hi": "फिर टाइटैनिक ने आसमान में रौशनी के गोले छोड़े, आठ बार।"
+    },
+    {
+     "ur": "Californian پر لوگوں نے وہ روشنی دیکھی بھی۔ اور کوئی نہیں آیا۔",
+     "en": "On the Californian they saw them. And nobody came.",
+     "hi": "कैलिफ़ोर्नियन पर लोगों ने वो रौशनी देखी भी। और कोई नहीं आया।"
+    },
+    {
+     "ur": "مدد کی آواز سنی ایک اور چھوٹے جہاز نے، جو سو kilometre سے بھی دور تھا۔",
+     "en": "The call was heard by another, smaller ship, more than a hundred kilometres away.",
+     "hi": "मदद की आवाज़ सुनी एक और छोटे जहाज़ ने, जो सौ किलोमीटर से भी दूर था।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "mission_control",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "archive",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "ocean_ship",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "rostron",
+   "title_en": "The Captain Who Did Not Wait",
+   "sources": [
+    "carpathia"
+   ],
+   "lines": [
+    {
+     "ur": "اس جہاز کا نام تھا Carpathia۔",
+     "en": "That ship was the Carpathia.",
+     "hi": "उस जहाज़ का नाम था कार्पेथिया।"
+    },
+    {
+     "ur": "اس کے radio والے کی duty ختم ہو چکی تھی۔ وہ بس ایک آخری message بھیجنے بیٹھا تھا۔",
+     "en": "Her radio man had finished work for the day. He only wanted to pass on one last message.",
+     "hi": "उसके रेडियो वाले की ड्यूटी ख़त्म हो चुकी थी। वो बस एक आख़िरी मैसेज भेजने बैठा था।"
+    },
+    {
+     "ur": "جواب میں مدد کی پکار آ گئی!",
+     "en": "The reply was a cry for help!",
+     "hi": "जवाब में मदद की पुकार आ गई!"
+    },
+    {
+     "ur": "وہ بھاگا اور captain Rostron کو نیند سے جگا دیا۔",
+     "en": "He hurried to wake Captain Rostron.",
+     "hi": "वो भागा और कैप्टन रोस्ट्रन को नींद से जगा दिया।"
+    },
+    {
+     "ur": "Rostron نے پہلے جہاز موڑنے کا حکم دیا، اور پھر پوچھا، تمہیں پکا پتا ہے؟",
+     "en": "Rostron first ordered the ship to turn, and only then asked: are you certain?",
+     "hi": "रोस्ट्रन ने पहले जहाज़ मोड़ने का हुक्म दिया, और फिर पूछा, तुम्हें पक्का पता है?"
+    },
+    {
+     "ur": "اس نے پورے جہاز کی heating بند کروا دی، تاکہ ساری بھاپ engine کو ملے۔",
+     "en": "He had the heating turned off across the ship so that all the steam went to the engines.",
+     "hi": "उसने पूरे जहाज़ की हीटिंग बंद करवा दी, ताकि सारी भाप इंजन को मिले।"
+    },
+    {
+     "ur": "کمبل، doctor، گرم coffee، سب تیار۔ اور پھر اندھیرے میں، برف کے بیچ سے، پوری speed۔",
+     "en": "Blankets, doctors, hot coffee, everything ready. Then full speed, in the dark, among icebergs.",
+     "hi": "कंबल, डॉक्टर, गर्म कॉफ़ी, सब तैयार। और फिर अँधेरे में, बर्फ़ के बीच से, पूरी स्पीड।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "ocean_ship",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "mission_control",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "ship_deck",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "firstboats",
+   "title_en": "Why Would I Leave?",
+   "sources": [
+    "sinking",
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "ادھر Titanic پر boats کھولی جا رہی تھیں۔",
+     "en": "On the Titanic the boats were being made ready.",
+     "hi": "इधर टाइटैनिक पर बोट्स खोली जा रही थीं।"
+    },
+    {
+     "ur": "لیکن لوگ بیٹھنا ہی نہیں چاہتے تھے!",
+     "en": "But people did not want to get in!",
+     "hi": "लेकिन लोग बैठना ही नहीं चाहते थे!"
+    },
+    {
+     "ur": "اوپر روشنی تھی، گرمی تھی۔ نیچے کالا، ٹھنڈا سمندر۔",
+     "en": "On the ship there was light and warmth. Below was a black, freezing sea.",
+     "hi": "ऊपर रौशनी थी, गर्मी थी। नीचे काला, ठंडा समंदर।"
+    },
+    {
+     "ur": "لوگ سمجھتے تھے، ایسا جہاز ڈوب ہی نہیں سکتا۔",
+     "en": "Most people thought such a ship could hardly sink.",
+     "hi": "लोग समझते थे, ऐसा जहाज़ डूब ही नहीं सकता।"
+    },
+    {
+     "ur": "پہلی boat پونے ایک بجے اتری، کوئی اٹھائیس لوگوں کے ساتھ۔",
+     "en": "The first boat went down at a quarter to one, with about twenty-eight people.",
+     "hi": "पहली बोट पौने एक बजे उतरी, कोई अट्ठाईस लोगों के साथ।"
+    },
+    {
+     "ur": "ایک اور میں بھی اتنے ہی۔ آدھی سے زیادہ جگہ خالی۔",
+     "en": "Another left with about the same. More than half the seats were empty.",
+     "hi": "एक और में भी इतने ही। आधी से ज़्यादा जगह ख़ाली।"
+    },
+    {
+     "ur": "اس رات boats میں سیکڑوں لوگ اور آ سکتے تھے۔",
+     "en": "Hundreds more could have been saved in the boats that night.",
+     "hi": "उस रात बोट्स में सैकड़ों लोग और आ सकते थे।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "lifeboat",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "ship_deck",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "castle",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "order",
+   "title_en": "Women and Children",
+   "sources": [
+    "sinking",
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "حکم تھا، پہلے عورتیں اور بچے۔",
+     "en": "The order was: women and children first.",
+     "hi": "हुक्म था, पहले औरतें और बच्चे।"
+    },
+    {
+     "ur": "جہاز کی ایک طرف مردوں کو روک دیا گیا، چاہے جگہ خالی ہو۔",
+     "en": "On one side of the ship men were kept out even when there were empty seats.",
+     "hi": "जहाज़ की एक तरफ़ मर्दों को रोक दिया गया, चाहे जगह ख़ाली हो।"
+    },
+    {
+     "ur": "دنیا کے امیر ترین لوگوں میں سے ایک، John Astor، نے پوچھا، میں بیوی کے ساتھ بیٹھ جاؤں؟",
+     "en": "John Astor, one of the richest men in the world, asked if he could go with his wife.",
+     "hi": "दुनिया के अमीर तरीन लोगों में से एक, जॉन ऐस्टर, ने पूछा, मैं बीवी के साथ बैठ जाऊँ?"
+    },
+    {
+     "ur": "جواب ملا، نہیں۔ بیوی چلی گئی، اور وہ پیچھے رہ گیا۔",
+     "en": "The answer was no. His wife went, and he stayed behind.",
+     "hi": "जवाब मिला, नहीं। बीवी चली गई, और वो पीछे रह गया।"
+    },
+    {
+     "ur": "بوڑھی Ida Straus کو جگہ مل رہی تھی۔ وہ نہیں بیٹھیں۔",
+     "en": "An older woman, Ida Straus, could have had a seat. She refused it.",
+     "hi": "बुज़ुर्ग आइडा स्ट्रॉस को जगह मिल रही थी। वो नहीं बैठीं।"
+    },
+    {
+     "ur": "انہوں نے اپنے شوہر سے کہا، جہاں تم، وہاں میں۔",
+     "en": "She told her husband: where you go, I go.",
+     "hi": "उन्होंने अपने शौहर से कहा, जहाँ तुम, वहाँ मैं।"
+    },
+    {
+     "ur": "دونوں deck پر دو کرسیوں پر بیٹھ گئے، اور انتظار کرنے لگے۔",
+     "en": "They sat down together in two deck chairs, and waited.",
+     "hi": "दोनों डेक पर दो कुर्सियों पर बैठ गए, और इंतज़ार करने लगे।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "ship_deck",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "lifeboat",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "castle",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "below",
+   "title_en": "The People Downstairs",
+   "sources": [
+    "wiki",
+    "sinking"
+   ],
+   "lines": [
+    {
+     "ur": "اور وہ لوگ جن کا ticket سستا تھا؟",
+     "en": "And the people with the cheap tickets?",
+     "hi": "और वो लोग जिनका टिकट सस्ता था?"
+    },
+    {
+     "ur": "وہ سب سے نیچے تھے، اور راستہ لمبا اور الجھا ہوا تھا۔",
+     "en": "They were far below, and the way up was long and confusing.",
+     "hi": "वो सब से नीचे थे, और रास्ता लंबा और उलझा हुआ था।"
+    },
+    {
+     "ur": "کئی لوگ ایسے ملکوں سے تھے جہاں انگریزی نہیں بولی جاتی۔",
+     "en": "Many of them came from countries where English was not spoken.",
+     "hi": "कई लोग ऐसे मुल्कों से थे जहाँ अंग्रेज़ी नहीं बोली जाती।"
+    },
+    {
+     "ur": "جب تک ان میں سے بہت سے اوپر پہنچے، زیادہ تر boats جا چکی تھیں۔",
+     "en": "By the time many of them reached the deck, most of the boats had gone.",
+     "hi": "जब तक उनमें से बहुत से ऊपर पहुँचे, ज़्यादातर बोट्स जा चुकी थीं।"
+    },
+    {
+     "ur": "اس رات بچنا اس بات پر بھی تھا کہ آپ کا کمرہ کون سی منزل پر ہے۔",
+     "en": "That night, whether you lived also depended on which floor your cabin was.",
+     "hi": "उस रात बचना इस बात पर भी था कि आपका कमरा कौन सी मंज़िल पर है।"
+    },
+    {
+     "ur": "سات سو نو لوگ تھے third class میں۔ زیادہ تر کبھی America نہیں پہنچے۔",
+     "en": "There were seven hundred and nine people in third class. Most of them never reached America.",
+     "hi": "सात सौ नौ लोग थे थर्ड क्लास में। ज़्यादातर कभी अमेरिका नहीं पहुँचे।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "ship_deck",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "archive",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "hourglass",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "heroes",
+   "title_en": "The Men Who Kept the Lights On",
+   "sources": [
+    "sinking"
+   ],
+   "lines": [
+    {
+     "ur": "آپ نے سوچا، جہاز ڈوب رہا تھا تو lights کیسے جل رہی تھیں؟",
+     "en": "Have you wondered how the lights stayed on while the ship was sinking?",
+     "hi": "आपने सोचा, जहाज़ डूब रहा था तो लाइट्स कैसे जल रही थीं?"
+    },
+    {
+     "ur": "نیچے engineer کام کر رہے تھے۔ پانی چڑھتا رہا، اور وہ لگے رہے۔",
+     "en": "The engineers were working below. The water rose, and they stayed.",
+     "hi": "नीचे इंजीनियर काम कर रहे थे। पानी चढ़ता रहा, और वो लगे रहे।"
+    },
+    {
+     "ur": "انہی کی وجہ سے radio چلتا رہا، اور لوگوں کو راستہ نظر آتا رہا۔",
+     "en": "Because of them the radio kept working and people could see their way.",
+     "hi": "उन्हीं की वजह से रेडियो चलता रहा, और लोगों को रास्ता नज़र आता रहा।"
+    },
+    {
+     "ur": "وہ پینتیس تھے۔ ان میں سے ایک بھی نہیں بچا۔",
+     "en": "There were thirty-five of them. Not one survived.",
+     "hi": "वो पैंतीस थे। उनमें से एक भी नहीं बचा।"
+    },
+    {
+     "ur": "radio والے Phillips اور Bride بھی آخر تک message بھیجتے رہے۔",
+     "en": "The radio men, Phillips and Bride, also kept calling almost to the end.",
+     "hi": "रेडियो वाले फ़िलिप्स और ब्राइड भी आख़िर तक मैसेज भेजते रहे।"
+    },
+    {
+     "ur": "پونے دو بجے کا message تھا، engine room میں پانی بھر گیا ہے۔",
+     "en": "At a quarter to two they sent: engine room full up.",
+     "hi": "पौने दो बजे का मैसेज था, इंजन रूम में पानी भर गया है।"
+    },
+    {
+     "ur": "اس کے بعد صاف آواز پھر نہیں آئی۔",
+     "en": "After that no clear message was heard again.",
+     "hi": "उसके बाद साफ़ आवाज़ फिर नहीं आई।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "gears",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "ship_deck",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "mission_control",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "band",
+   "title_en": "The Band",
+   "sources": [
+    "sinking"
+   ],
+   "lines": [
+    {
+     "ur": "اور band؟ ہاں، وہ سچ میں بجا رہا تھا۔",
+     "en": "And the band? Yes, it really was playing.",
+     "hi": "और बैंड? हाँ, वो सच में बजा रहा था।"
+    },
+    {
+     "ur": "ٹکر کے آدھے گھنٹے بعد انہیں کہا گیا کہ کچھ بجاؤ، تاکہ لوگ گھبرائیں نہیں۔",
+     "en": "About half an hour after the collision they were asked to play, to keep people calm.",
+     "hi": "टक्कर के आधे घंटे बाद उन्हें कहा गया कि कुछ बजाओ, ताकि लोग घबराएँ नहीं।"
+    },
+    {
+     "ur": "وہ آخر تک بجاتے رہے یا نہیں، اس پر بچنے والوں کی بات الگ الگ ہے۔",
+     "en": "Whether they played to the very end, the survivors do not agree.",
+     "hi": "वो आख़िर तक बजाते रहे या नहीं, इस पर बचने वालों की बात अलग अलग है।"
+    },
+    {
+     "ur": "ایک نے کہا، آخری لمحے تک۔ دوسرے نے کہا، آدھا گھنٹہ پہلے رک گئے تھے۔",
+     "en": "One said, until the last moment. Another said they stopped at least half an hour before.",
+     "hi": "एक ने कहा, आख़िरी लम्हे तक। दूसरे ने कहा, आधा घंटा पहले रुक गए थे।"
+    },
+    {
+     "ur": "آخری گانا کون سا تھا، یہ بھی کوئی پکا نہیں بتا سکتا۔",
+     "en": "Nobody can say for certain which song was the last.",
+     "hi": "आख़िरी गाना कौन सा था, ये भी कोई पक्का नहीं बता सकता।"
+    },
+    {
+     "ur": "لیکن اس رات انہوں نے اپنی جان سے پہلے دوسروں کا ڈر دیکھا۔",
+     "en": "But that night they thought of other people's fear before themselves.",
+     "hi": "लेकिन उस रात उन्होंने अपनी जान से पहले दूसरों का डर देखा।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "ship_deck",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "castle",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "ocean_ship",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "last",
+   "title_en": "The Last Twenty Minutes",
+   "sources": [
+    "sinking",
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "دو بج کر پانچ minute۔ آخری boat اتری، پچیس لوگوں کے ساتھ۔",
+     "en": "Five past two. The last boat was lowered, with about twenty-five people.",
+     "hi": "दो बज कर पाँच मिनट। आख़िरी बोट उतरी, पच्चीस लोगों के साथ।"
+    },
+    {
+     "ur": "جہاز پر اب بھی پندرہ سو لوگ تھے۔",
+     "en": "There were still about fifteen hundred people on the ship.",
+     "hi": "जहाज़ पर अब भी पंद्रह सौ लोग थे।"
+    },
+    {
+     "ur": "اگلا حصہ پانی میں جا چکا تھا، اور پچھلا اوپر اٹھ رہا تھا۔",
+     "en": "The front was under water, and the back was rising into the air.",
+     "hi": "अगला हिस्सा पानी में जा चुका था, और पिछला ऊपर उठ रहा था।"
+    },
+    {
+     "ur": "لوگ پیچھے کی طرف بھاگے، جہاں ابھی پاؤں کے نیچے کچھ تھا۔",
+     "en": "People ran towards the back, where there was still something under their feet.",
+     "hi": "लोग पीछे की तरफ़ भागे, जहाँ अभी पाँव के नीचे कुछ था।"
+    },
+    {
+     "ur": "وہاں ایک پادری لوگوں کے ساتھ دعا کر رہا تھا۔",
+     "en": "A priest was there with them, praying.",
+     "hi": "वहाँ एक पादरी लोगों के साथ दुआ कर रहा था।"
+    },
+    {
+     "ur": "پھر lights بجھیں، اور ایک زور کی آواز آئی۔ جہاز بیچ سے ٹوٹ گیا!",
+     "en": "Then the lights went out, and with a terrible noise the ship broke in two!",
+     "hi": "फिर लाइट्स बुझीं, और एक ज़ोर की आवाज़ आई। जहाज़ बीच से टूट गया!"
+    },
+    {
+     "ur": "دو بج کر بیس minute۔ سمندر پر جہاز نہیں تھا۔",
+     "en": "Twenty past two. There was nothing on the sea.",
+     "hi": "दो बज कर बीस मिनट। समंदर पर जहाज़ नहीं था।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "ocean_ship",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "timeline",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {
+      "events": [
+       {
+        "when": "11:40 pm",
+        "label": "The iceberg"
+       },
+       {
+        "when": "12:45 am",
+        "label": "First boat"
+       },
+       {
+        "when": "2:20 am",
+        "label": "She sinks"
+       },
+       {
+        "when": "4:00 am",
+        "label": "Help arrives"
+       }
+      ]
+     }
+    },
+    {
+     "scene": "ship_deck",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "water",
+   "title_en": "Minus Two Degrees",
+   "sources": [
+    "sinking",
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "جو لوگ پانی میں تھے، ان میں سے زیادہ تر کو ڈوبنے نے نہیں، ٹھنڈ نے مارا۔",
+     "en": "Most of the people in the water did not drown. The cold killed them.",
+     "hi": "जो लोग पानी में थे, उनमें से ज़्यादातर को डूबने ने नहीं, ठंड ने मारा।"
+    },
+    {
+     "ur": "پانی منفی دو degree کا تھا۔ نمک کی وجہ سے جما نہیں تھا۔",
+     "en": "The water was minus two degrees. Only the salt kept it from freezing.",
+     "hi": "पानी माइनस दो डिग्री का था। नमक की वजह से जमा नहीं था।"
+    },
+    {
+     "ur": "زیادہ تر لوگ پندرہ سے تیس minute میں مر گئے۔",
+     "en": "Most were dead within fifteen to thirty minutes.",
+     "hi": "ज़्यादातर लोग पंद्रह से तीस मिनट में मर गए।"
+    },
+    {
+     "ur": "boats پاس ہی تھیں۔ لوگ ان کی چیخیں سن رہے تھے۔",
+     "en": "The boats were not far away. The people in them could hear the cries.",
+     "hi": "बोट्स पास ही थीं। लोग उनकी चीख़ें सुन रहे थे।"
+    },
+    {
+     "ur": "لیکن ڈر تھا کہ سب چڑھے تو boat الٹ جائے گی۔",
+     "en": "But they were afraid that their boats would be swamped.",
+     "hi": "लेकिन डर था कि सब चढ़े तो बोट उलट जाएगी।"
+    },
+    {
+     "ur": "ایک officer Lowe واپس گیا۔ وہ بھی تب، جب آوازیں کم ہو گئیں۔",
+     "en": "One officer, Lowe, did go back, but only when the cries had grown fewer.",
+     "hi": "एक ऑफ़िसर लो वापस गया। वो भी तब, जब आवाज़ें कम हो गईं।"
+    },
+    {
+     "ur": "اسے صرف چار لوگ زندہ ملے۔",
+     "en": "He found only four people alive.",
+     "hi": "उसे सिर्फ़ चार लोग ज़िंदा मिले।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "ocean_ship",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "lifeboat",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "mountains",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "upside",
+   "title_en": "The Upside-Down Boat",
+   "sources": [
+    "sinking"
+   ],
+   "lines": [
+    {
+     "ur": "ایک boat الٹی ہی پانی میں گر گئی تھی۔ وہی کچھ لوگوں کی زندگی بن گئی۔",
+     "en": "One boat had been washed into the sea upside down. For some it meant life.",
+     "hi": "एक बोट उलटी ही पानी में गिर गई थी। वही कुछ लोगों की ज़िंदगी बन गई।"
+    },
+    {
+     "ur": "تقریباً پینتیس مرد اس کی پیٹھ پر چڑھے ہوئے تھے۔",
+     "en": "About thirty-five men were clinging to its bottom.",
+     "hi": "तक़रीबन पैंतीस मर्द उसकी पीठ पर चढ़े हुए थे।"
+    },
+    {
+     "ur": "ان میں radio والا Bride بھی تھا۔",
+     "en": "One of them was Bride, the radio man.",
+     "hi": "उनमें रेडियो वाला ब्राइड भी था।"
+    },
+    {
+     "ur": "جگہ ختم ہو چکی تھی۔ اور کوئی چڑھتا تو سب ڈوب جاتے۔",
+     "en": "There was no more room. One more person might have sunk them all.",
+     "hi": "जगह ख़त्म हो चुकी थी। और कोई चढ़ता तो सब डूब जाते।"
+    },
+    {
+     "ur": "انہیں تیرتے ہوئے لوگوں سے دور جانا پڑا۔",
+     "en": "They had to paddle away from people who were still swimming.",
+     "hi": "उन्हें तैरते हुए लोगों से दूर जाना पड़ा।"
+    },
+    {
+     "ur": "officer Lightoller بھی ان کے ساتھ تھا، اور وہ سب رات بھر balance بنائے رہے۔",
+     "en": "Officer Lightoller was among them, and they balanced there through the night.",
+     "hi": "ऑफ़िसर लाइटोलर भी उनके साथ था, और वो सब रात भर बैलेंस बनाए रहे।"
+    },
+    {
+     "ur": "وہ صبح تک اسی طرح ڈٹے رہے۔",
+     "en": "They held on until morning.",
+     "hi": "वो सुबह तक इसी तरह डटे रहे।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "lifeboat",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "ocean_ship",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "hourglass",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "dawn",
+   "title_en": "A Light in the Dark",
+   "sources": [
+    "carpathia",
+    "sinking"
+   ],
+   "lines": [
+    {
+     "ur": "چار بجے کے قریب اندھیرے میں ایک روشنی نظر آئی۔",
+     "en": "Around four o'clock a light appeared in the dark.",
+     "hi": "चार बजे के क़रीब अँधेरे में एक रौशनी नज़र आई।"
+    },
+    {
+     "ur": "Carpathia پہنچ گیا تھا، برف کے پہاڑوں سے بچتا بچاتا۔",
+     "en": "The Carpathia had arrived, after dodging icebergs all the way.",
+     "hi": "कार्पेथिया पहुँच गया था, बर्फ़ के पहाड़ों से बचता बचाता।"
+    },
+    {
+     "ur": "سورج نکلا تو چاروں طرف برف تھی۔",
+     "en": "When the sun rose, there was ice all around them.",
+     "hi": "सूरज निकला तो चारों तरफ़ बर्फ़ थी।"
+    },
+    {
+     "ur": "ایک ایک کر کے boats آئیں۔ اور لوگوں کو اوپر لیا گیا۔",
+     "en": "One by one the boats came alongside, and people were helped on board.",
+     "hi": "एक एक कर के बोट्स आईं, और लोगों को ऊपर लिया गया।"
+    },
+    {
+     "ur": "بہت سے لوگ ہر boat میں اپنوں کو ڈھونڈتے رہے۔",
+     "en": "Many looked into every boat for the ones they had lost.",
+     "hi": "बहुत से लोग हर बोट में अपनों को ढूँढते रहे।"
+    },
+    {
+     "ur": "آخری boat کے بعد کوئی اور نہیں آیا۔",
+     "en": "After the last boat, nobody else came.",
+     "hi": "आख़िरी बोट के बाद कोई और नहीं आया।"
+    },
+    {
+     "ur": "سات سو بارہ لوگ بچے تھے۔",
+     "en": "Seven hundred and twelve people had been saved.",
+     "hi": "सात सौ बारह लोग बचे थे।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "ocean_ship",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "lifeboat",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "ship_deck",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "numbers",
+   "title_en": "Who Lived and Who Did Not",
+   "sources": [
+    "wiki",
+    "sinking"
+   ],
+   "lines": [
+    {
+     "ur": "مرنے والے تقریباً پندرہ سو تھے۔",
+     "en": "About fifteen hundred had died.",
+     "hi": "मरने वाले तक़रीबन पंद्रह सौ थे।"
+    },
+    {
+     "ur": "سو میں سے پچھتر عورتیں بچ گئیں۔ بچے، سو میں سے پچاس۔",
+     "en": "Seventy-five of every hundred women lived. Of the children, about half.",
+     "hi": "सौ में से पचहत्तर औरतें बच गईं। बच्चे, सौ में से पचास।"
+    },
+    {
+     "ur": "مرد، سو میں سے صرف بیس۔",
+     "en": "Of the men, only twenty in a hundred.",
+     "hi": "मर्द, सौ में से सिर्फ़ बीस।"
+    },
+    {
+     "ur": "captain Smith جہاز کے ساتھ گیا۔ Andrews بھی۔",
+     "en": "Captain Smith went down with his ship. So did Andrews.",
+     "hi": "कैप्टन स्मिथ जहाज़ के साथ गया। एंड्रयूज़ भी।"
+    },
+    {
+     "ur": "لیکن جہاز کی company کا مالک Ismay ایک boat میں بیٹھ کر بچ گیا۔",
+     "en": "But Ismay, the head of the company that owned the ship, left in one of the boats.",
+     "hi": "लेकिन जहाज़ की कंपनी का मालिक इस्मे एक बोट में बैठ कर बच गया।"
+    },
+    {
+     "ur": "بہت سے لوگوں نے اسے کبھی معاف نہیں کیا۔",
+     "en": "Many people never forgave him.",
+     "hi": "बहुत से लोगों ने उसे कभी माफ़ नहीं किया।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "bars",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {
+      "title": "Who lived (percent)",
+      "values": [
+       75,
+       50,
+       20
+      ],
+      "labels": [
+       "Women",
+       "Children",
+       "Men"
+      ],
+      "unit": "%"
+     }
+    },
+    {
+     "scene": "archive",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "ocean_ship",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "newyork",
+   "title_en": "Forty Thousand People at the Harbour",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "تین دن بعد Carpathia شہر New York پہنچا۔",
+     "en": "Three days later the Carpathia reached New York.",
+     "hi": "तीन दिन बाद कार्पेथिया शहर न्यूयॉर्क पहुँचा।"
+    },
+    {
+     "ur": "چالیس ہزار لوگ کنارے پر کھڑے تھے۔",
+     "en": "Forty thousand people were waiting at the harbour.",
+     "hi": "चालीस हज़ार लोग किनारे पर खड़े थे।"
+    },
+    {
+     "ur": "ہر کوئی ایک ہی چیز ڈھونڈ رہا تھا۔ کوئی جانا پہچانا چہرہ۔",
+     "en": "They were all looking for one thing: a face they knew.",
+     "hi": "हर कोई एक ही चीज़ ढूँढ रहा था। कोई जाना पहचाना चेहरा।"
+    },
+    {
+     "ur": "اگلے ہی دن America میں سوال جواب شروع ہو گئے۔",
+     "en": "The very next day the questions began in America.",
+     "hi": "अगले ही दिन अमेरिका में सवाल जवाब शुरू हो गए।"
+    },
+    {
+     "ur": "speed کم کیوں نہیں کی؟ boats کم کیوں تھیں؟ Californian کیوں نہیں آیا؟",
+     "en": "Why did they not slow down? Why so few boats? Why did the Californian not come?",
+     "hi": "स्पीड कम क्यों नहीं की? बोट्स कम क्यों थीं? कैलिफ़ोर्नियन क्यों नहीं आया?"
+    },
+    {
+     "ur": "برطانیہ میں جانچ اسی office نے کی جس نے جہاز کو pass کیا تھا!",
+     "en": "In Britain the inquiry was run by the very office that had approved the ship!",
+     "hi": "ब्रिटेन में जाँच उसी ऑफ़िस ने की जिसने जहाज़ को पास किया था!"
+    },
+    {
+     "ur": "پھر بھی قانون بدلے، اور جہازوں پر سب کے لیے boat لازمی ہوئی۔",
+     "en": "Still, the sea was made safer. After this, ships had to have a place in the boats for everyone.",
+     "hi": "फिर भी क़ानून बदले, और जहाज़ों पर सब के लिए बोट लाज़मी हुई।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "modern_city",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "river_city",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "archive",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "carpathiaend",
+   "title_en": "What Happened to the Rescuer",
+   "sources": [
+    "carpathia"
+   ],
+   "lines": [
+    {
+     "ur": "آپ نے سوچا ہے کہ بچانے والے جہاز کا کیا ہوا؟",
+     "en": "Have you ever wondered what became of the ship that saved them?",
+     "hi": "आपने सोचा है कि बचाने वाले जहाज़ का क्या हुआ?"
+    },
+    {
+     "ur": "Carpathia چھ سال اور چلتا رہا۔ پھر پہلی بڑی جنگ کا زمانہ تھا۔",
+     "en": "The Carpathia sailed on for six more years. Then the First World War was raging.",
+     "hi": "कार्पेथिया छह साल और चलता रहा। फिर पहली बड़ी जंग का ज़माना था।"
+    },
+    {
+     "ur": "سترہ جولائی انیس سو اٹھارہ کو Ireland کے پاس ایک جرمن submarine نے اسے نشانہ بنایا۔",
+     "en": "On 17 July 1918, off Ireland, a German submarine hit her.",
+     "hi": "सत्रह जुलाई उन्नीस सौ अठारह को आयरलैंड के पास एक जर्मन सबमरीन ने उसे निशाना बनाया।"
+    },
+    {
+     "ur": "پانچ لوگ مر گئے۔ باقی دو سو اٹھارہ بچ گئے۔",
+     "en": "Five people died. The other two hundred and eighteen got away.",
+     "hi": "पाँच लोग मर गए। बाक़ी दो सौ अठारह बच गए।"
+    },
+    {
+     "ur": "دو سو تئیس میں سے دو سو اٹھارہ۔",
+     "en": "Two hundred and eighteen out of two hundred and twenty-three.",
+     "hi": "दो सौ तेईस में से दो सौ अठारह।"
+    },
+    {
+     "ur": "جس جہاز نے سات سو بارہ لوگوں کو سمندر سے نکالا، وہ خود سمندر میں چلا گیا۔",
+     "en": "The ship that had taken seven hundred and twelve people out of the sea went into the sea herself.",
+     "hi": "जिस जहाज़ ने सात सौ बारह लोगों को समंदर से निकाला, वो ख़ुद समंदर में चला गया।"
+    },
+    {
+     "ur": "اس کا ملبہ سال دو ہزار میں جا کر ملا۔",
+     "en": "Her wreck was only found in the year 2000.",
+     "hi": "उसका मलबा साल दो हज़ार में जा कर मिला।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "ocean_ship",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "deep_sea",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "ocean_ship",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "schemes",
+   "title_en": "Ping-Pong Balls and Vaseline",
+   "sources": [
+    "wreck"
+   ],
+   "lines": [
+    {
+     "ur": "جہاز اب کہاں تھا؟ کوئی ٹھیک سے نہیں جانتا تھا۔",
+     "en": "Where was the ship now? Nobody knew exactly.",
+     "hi": "जहाज़ अब कहाँ था? कोई ठीक से नहीं जानता था।"
+    },
+    {
+     "ur": "لیکن اسے نکالنے کے plan بننے لگے، ایک سے ایک عجیب۔",
+     "en": "But plans to raise her began, each stranger than the last.",
+     "hi": "लेकिन उसे निकालने के प्लान बनने लगे, एक से एक अजीब।"
+    },
+    {
+     "ur": "ایک نے کہا، اسے ping-pong کی گیندوں سے بھر دو، خود اوپر آ جائے گا!",
+     "en": "One idea was to fill her with ping-pong balls so that she would float up!",
+     "hi": "एक ने कहा, इसे पिंग पोंग की गेंदों से भर दो, ख़ुद ऊपर आ जाएगा!"
+    },
+    {
+     "ur": "دوسرے نے کہا، ایک لاکھ اسی ہزار ton موم یا Vaseline ڈال دو!",
+     "en": "Another was to pump in a hundred and eighty thousand tons of wax or Vaseline!",
+     "hi": "दूसरे ने कहा, एक लाख अस्सी हज़ार टन मोम या वैसलीन डाल दो!"
+    },
+    {
+     "ur": "تیسرے نے کہا، اس کے گرد پانی جما دو۔ برف تیرتی ہے، جہاز بھی تیر جائے گا۔",
+     "en": "A third was to freeze her inside a block of ice, because ice floats.",
+     "hi": "तीसरे ने कहा, इसके गिर्द पानी जमा दो। बर्फ़ तैरती है, जहाज़ भी तैर जाएगा।"
+    },
+    {
+     "ur": "جس برف نے ڈبویا، وہی نکالے گی!",
+     "en": "The ice that sank her would bring her back!",
+     "hi": "जिस बर्फ़ ने डुबोया, वही निकालेगी!"
+    },
+    {
+     "ur": "ہوا کچھ بھی نہیں۔ تہتر سال تک جہاز اندھیرے میں اکیلا پڑا رہا۔",
+     "en": "None of it happened. For seventy-three years the ship lay alone in the dark.",
+     "hi": "हुआ कुछ भी नहीं। तिहत्तर साल तक जहाज़ अँधेरे में अकेला पड़ा रहा।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "deep_sea",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "factory",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "archive",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "ballard",
+   "title_en": "The Secret Behind the Search",
+   "sources": [
+    "wreck"
+   ],
+   "lines": [
+    {
+     "ur": "پھر ایک scientist آیا، Robert Ballard۔",
+     "en": "Then came a scientist, Robert Ballard.",
+     "hi": "फिर एक साइंटिस्ट आया, रॉबर्ट बैलर्ड।"
+    },
+    {
+     "ur": "اس کے پاس نئی machine تھی جو سمندر کے نیچے سے pictures بھیج سکتی تھی۔",
+     "en": "He had a new machine that could send pictures from the bottom of the sea.",
+     "hi": "उसके पास नई मशीन थी जो समंदर के नीचे से पिक्चर्स भेज सकती थी।"
+    },
+    {
+     "ur": "لیکن پیسے America کی navy نے دیے تھے، اپنے کام کے لیے۔",
+     "en": "But the American navy had paid for it, for purposes of its own.",
+     "hi": "लेकिन पैसे अमेरिका की नेवी ने दिए थे, अपने काम के लिए।"
+    },
+    {
+     "ur": "اسے اپنی دو ڈوبی ہوئی submarines دیکھنی تھیں، Thresher اور Scorpion۔",
+     "en": "It wanted to look at two of its lost submarines, the Thresher and the Scorpion.",
+     "hi": "उसे अपनी दो डूबी हुई सबमरीन देखनी थीं, थ्रेशर और स्कॉर्पियन।"
+    },
+    {
+     "ur": "دونوں nuclear تھیں۔",
+     "en": "Both were nuclear submarines.",
+     "hi": "दोनों न्यूक्लियर थीं।"
+    },
+    {
+     "ur": "Ballard نے وہ کام کیا، اور بچا ہوا وقت Titanic ڈھونڈنے کے لیے مل گیا۔",
+     "en": "Ballard did the navy's work, and was given spare time to look for the Titanic.",
+     "hi": "बैलर्ड ने वो काम किया, और बचा हुआ वक़्त टाइटैनिक ढूँढने के लिए मिल गया।"
+    },
+    {
+     "ur": "اس نے جہاز نہیں ڈھونڈا، بکھرے ہوئے سامان کی line ڈھونڈی۔",
+     "en": "He did not look for the ship itself. He looked for the trail of scattered things.",
+     "hi": "उसने जहाज़ नहीं ढूँढा, बिखरे हुए सामान की लाइन ढूँढी।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "deep_sea",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "mission_control",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "ocean_ship",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "found",
+   "title_en": "Twelve Forty-Eight at Night",
+   "sources": [
+    "wreck"
+   ],
+   "lines": [
+    {
+     "ur": "یکم ستمبر انیس سو پچاسی، رات کے بارہ بج کر اڑتالیس minute۔",
+     "en": "1 September 1985, twelve forty-eight at night.",
+     "hi": "पहली सितंबर उन्नीस सौ पचासी, रात के बारह बज कर अड़तालीस मिनट।"
+    },
+    {
+     "ur": "screen پر صرف مٹی تھی۔ پھر اچانک لوہے کے ٹکڑے نظر آنے لگے۔",
+     "en": "The screen had shown only mud. Then pieces of metal began to appear.",
+     "hi": "स्क्रीन पर सिर्फ़ मिट्टी थी। फिर अचानक लोहे के टुकड़े नज़र आने लगे।"
+    },
+    {
+     "ur": "اور پھر ایک گول چیز۔ boiler!",
+     "en": "And then something round. A boiler!",
+     "hi": "और फिर एक गोल चीज़। बॉयलर!"
+    },
+    {
+     "ur": "انہوں نے پرانی photo سے ملایا۔ بالکل وہی تھا۔",
+     "en": "They compared it with an old photo. It was the same.",
+     "hi": "उन्होंने पुरानी फ़ोटो से मिलाया। बिल्कुल वही था।"
+    },
+    {
+     "ur": "Titanic مل گیا تھا۔",
+     "en": "The Titanic had been found.",
+     "hi": "टाइटैनिक मिल गया था।"
+    },
+    {
+     "ur": "آدھی رات کا وقت تھا، بالکل اس رات کی طرح۔",
+     "en": "It was the middle of the night, just as on that night in 1912.",
+     "hi": "आधी रात का वक़्त था, बिल्कुल उस रात की तरह।"
+    },
+    {
+     "ur": "وہ تین ہزار آٹھ سو metre نیچے پڑا تھا، دو ٹکڑوں میں۔",
+     "en": "She lay three thousand eight hundred metres down, in two pieces.",
+     "hi": "वो तीन हज़ार आठ सौ मीटर नीचे पड़ा था, दो टुकड़ों में।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "deep_sea",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "mission_control",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "deep_sea",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "split",
+   "title_en": "Nobody Was Sure",
+   "sources": [
+    "wreck",
+    "wiki",
+    "sinking"
+   ],
+   "lines": [
+    {
+     "ur": "اور جہاز ملنے سے ایک پرانا سوال بھی حل ہو گیا۔",
+     "en": "And finding the ship settled an old question.",
+     "hi": "और जहाज़ मिलने से एक पुराना सवाल भी हल हो गया।"
+    },
+    {
+     "ur": "کیا Titanic ڈوبتے وقت ٹوٹا تھا؟ یا پورا کا پورا نیچے گیا تھا؟",
+     "en": "Did the Titanic break apart as she sank? Or did she go down in one piece?",
+     "hi": "क्या टाइटैनिक डूबते वक़्त टूटा था? या पूरा का पूरा नीचे गया था?"
+    },
+    {
+     "ur": "رات اندھیری تھی، اور جو دیکھ رہے تھے، وہ ڈرے ہوئے تھے۔",
+     "en": "The night was dark, and those who were watching were terrified.",
+     "hi": "रात अँधेरी थी, और जो देख रहे थे, वो डरे हुए थे।"
+    },
+    {
+     "ur": "سالوں تک اس پر بحث چلتی رہی۔",
+     "en": "For years people argued about it.",
+     "hi": "सालों तक इस पर बहस चलती रही।"
+    },
+    {
+     "ur": "Ballard کی pictures نے جواب دے دیا۔ جہاز سچ میں دو حصوں میں ٹوٹا تھا۔",
+     "en": "Ballard's pictures gave the answer. She really had broken in two.",
+     "hi": "बैलर्ड की पिक्चर्स ने जवाब दे दिया। जहाज़ सच में दो हिस्सों में टूटा था।"
+    },
+    {
+     "ur": "اگلا حصہ آج بھی جہاز لگتا ہے۔ پچھلا مڑے ہوئے لوہے کا ڈھیر ہے۔",
+     "en": "The front still looks like a ship. The back is a heap of twisted steel.",
+     "hi": "अगला हिस्सा आज भी जहाज़ लगता है। पिछला मुड़े हुए लोहे का ढेर है।"
+    },
+    {
+     "ur": "جنہوں نے اس رات کہا تھا کہ ہم نے اسے ٹوٹتے دیکھا، وہ ٹھیک کہہ رہے تھے۔",
+     "en": "Those who had said that night that they saw her break were right.",
+     "hi": "जिन्होंने उस रात कहा था कि हमने उसे टूटते देखा, वो ठीक कह रहे थे।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "deep_sea",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "archive",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "timeline",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {
+      "events": [
+       {
+        "when": "11:40 pm",
+        "label": "The iceberg"
+       },
+       {
+        "when": "12:45 am",
+        "label": "First boat"
+       },
+       {
+        "when": "2:20 am",
+        "label": "She sinks"
+       },
+       {
+        "when": "4:00 am",
+        "label": "Help arrives"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "key": "shoes",
+   "title_en": "Pairs of Shoes",
+   "sources": [
+    "wreck",
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "دونوں ٹکڑوں کے بیچ چھ سو metre کا فاصلہ ہے، اور آس پاس لوگوں کا سامان۔",
+     "en": "Six hundred metres lie between the two pieces, and people's belongings lie around them.",
+     "hi": "दोनों टुकड़ों के बीच छह सौ मीटर का फ़ासला है, और आस पास लोगों का सामान।"
+    },
+    {
+     "ur": "پلیٹیں، بوتلیں، bags۔",
+     "en": "Plates, bottles, bags.",
+     "hi": "प्लेटें, बोतलें, बैग।"
+    },
+    {
+     "ur": "اور جوتے۔ جوڑے میں، ساتھ ساتھ پڑے ہوئے۔",
+     "en": "And shoes. Pairs of them, lying side by side.",
+     "hi": "और जूते। जोड़े में, साथ साथ पड़े हुए।"
+    },
+    {
+     "ur": "کبھی وہاں ایک انسان تھا۔ جسم ختم ہو گیا، جوتے رہ گئے۔",
+     "en": "Once there was a person there. The body is gone. The shoes remain.",
+     "hi": "कभी वहाँ एक इंसान था। जिस्म ख़त्म हो गया, जूते रह गए।"
+    },
+    {
+     "ur": "چمڑے کو جس طرح پکایا گیا تھا، bacteria اسے نہیں کھا سکے۔",
+     "en": "The way the leather was treated kept the bacteria away.",
+     "hi": "चमड़े को जिस तरह पकाया गया था, बैक्टीरिया उसे नहीं खा सके।"
+    },
+    {
+     "ur": "اسی لیے بہت سے لوگ کہتے ہیں، یہ ملبہ نہیں، قبرستان ہے۔",
+     "en": "That is why many people say this is not a wreck but a graveyard.",
+     "hi": "इसी लिए बहुत से लोग कहते हैं, ये मलबा नहीं, क़ब्रिस्तान है।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "deep_sea",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "archive",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "deep_sea",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "eaten",
+   "title_en": "The Ship Is Being Eaten",
+   "sources": [
+    "wreck"
+   ],
+   "lines": [
+    {
+     "ur": "اور یہ قبرستان بھی ہمیشہ نہیں رہے گا۔",
+     "en": "And even this graveyard will not last for ever.",
+     "hi": "और ये क़ब्रिस्तान भी हमेशा नहीं रहेगा।"
+    },
+    {
+     "ur": "چھوٹے چھوٹے bacteria اس کا لوہا کھا رہے ہیں۔ ایک کا نام بھی Titanic پر رکھا گیا ہے!",
+     "en": "Tiny bacteria are eating its iron. One kind is even named after the Titanic!",
+     "hi": "छोटे छोटे बैक्टीरिया इसका लोहा खा रहे हैं। एक का नाम भी टाइटैनिक पर रखा गया है!"
+    },
+    {
+     "ur": "اندازہ ہے کہ ہر روز تقریباً ایک سو اسی kilo لوہا ختم ہو جاتا ہے۔",
+     "en": "It is estimated that about a hundred and eighty kilos of steel disappear every day.",
+     "hi": "अंदाज़ा है कि हर रोज़ तक़रीबन एक सौ अस्सी किलो लोहा ख़त्म हो जाता है।"
+    },
+    {
+     "ur": "کچھ scientist کہتے ہیں، کچھ دہائیوں میں بہت کم بچے گا۔",
+     "en": "Some scientists think little will be left within a few decades.",
+     "hi": "कुछ साइंटिस्ट कहते हैं, कुछ दहाइयों में बहुत कम बचेगा।"
+    },
+    {
+     "ur": "پھر بھی لوگ اسے دیکھنے نیچے جاتے رہے۔",
+     "en": "Still people kept going down to see it.",
+     "hi": "फिर भी लोग इसे देखने नीचे जाते रहे।"
+    },
+    {
+     "ur": "جون دو ہزار تئیس میں Titan نام کی چھوٹی submarine ملبے کے پاس دب کر ٹوٹ گئی۔",
+     "en": "In June 2023 a small submersible called Titan was crushed near the wreck.",
+     "hi": "जून दो हज़ार तेईस में टाइटन नाम की छोटी सबमरीन मलबे के पास दब कर टूट गई।"
+    },
+    {
+     "ur": "اس کے پانچوں لوگ مر گئے۔",
+     "en": "All five people inside died.",
+     "hi": "उसके पाँचों लोग मर गए।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "deep_sea",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "laboratory",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "deep_sea",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "end",
+   "title_en": "What It Leaves Us",
+   "sources": [
+    "wiki",
+    "sinking",
+    "carpathia"
+   ],
+   "lines": [
+    {
+     "ur": "Titanic کو صرف برف نے نہیں ڈبویا۔",
+     "en": "It was not only ice that sank the Titanic.",
+     "hi": "टाइटैनिक को सिर्फ़ बर्फ़ ने नहीं डुबोया।"
+    },
+    {
+     "ur": "اسے اس یقین نے بھی ڈبویا کہ ہمیں کچھ نہیں ہو سکتا۔",
+     "en": "It was also the belief that nothing could happen to them.",
+     "hi": "उसे इस यक़ीन ने भी डुबोया कि हमें कुछ नहीं हो सकता।"
+    },
+    {
+     "ur": "warning آئی تھیں، speed کم نہیں ہوئی۔ روشنی دکھائی گئی، کوئی نہیں آیا۔",
+     "en": "The warnings came, and they did not slow down. The rockets were seen, and nobody came.",
+     "hi": "वार्निंग आई थीं, स्पीड कम नहीं हुई। रौशनी दिखाई गई, कोई नहीं आया।"
+    },
+    {
+     "ur": "اور ایک چھوٹا سا جہاز تھا جس کے captain نے سوچنے میں وقت ضائع نہیں کیا۔",
+     "en": "And there was one small ship whose captain did not waste a moment thinking about it.",
+     "hi": "और एक छोटा सा जहाज़ था जिसके कैप्टन ने सोचने में वक़्त ज़ाया नहीं किया।"
+    },
+    {
+     "ur": "سات سو بارہ لوگ اسی کی وجہ سے گھر گئے۔",
+     "en": "Seven hundred and twelve people went home because of him.",
+     "hi": "सात सौ बारह लोग उसी की वजह से घर गए।"
+    },
+    {
+     "ur": "اگر آپ اس رات boat کے پاس کھڑے ہوتے، اور جگہ صرف ایک ہوتی، تو کیا کرتے؟",
+     "en": "If you had been standing by a boat that night, and there was only one place, what would you have done?",
+     "hi": "अगर आप उस रात बोट के पास खड़े होते, और जगह सिर्फ़ एक होती, तो क्या करते?"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "ocean_ship",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "lifeboat",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "deep_sea",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  }
+ ],
+ "shorts": [
+  {
+   "slug": "carpathia",
+   "title_en": "The Captain Who Turned First and Asked Later",
+   "sources": [
+    "carpathia",
+    "sinking"
+   ],
+   "lines": [
+    {
+     "ur": "Titanic ڈوب رہا تھا، اور ایک جہاز مدد کو بھاگا۔",
+     "en": "The Titanic was sinking, and one ship raced to help.",
+     "hi": "टाइटैनिक डूब रहा था, और एक जहाज़ मदद को भागा।"
+    },
+    {
+     "ur": "نام تھا Carpathia، اور captain Rostron سو رہا تھا۔",
+     "en": "She was the Carpathia, and Captain Rostron was asleep.",
+     "hi": "नाम था कार्पेथिया, और कैप्टन रोस्ट्रन सो रहा था।"
+    },
+    {
+     "ur": "اسے جگایا گیا۔ اس نے پہلے جہاز موڑا، پھر پوچھا، خبر پکی ہے؟",
+     "en": "He was woken. First he ordered the ship to turn, then he asked: are you certain?",
+     "hi": "उसे जगाया गया। उसने पहले जहाज़ मोड़ा, फिर पूछा, ख़बर पक्की है?"
+    },
+    {
+     "ur": "اس نے heating بند کر دی، تاکہ ساری بھاپ engine کو ملے۔",
+     "en": "He cut the heating so that all the steam went to the engines.",
+     "hi": "उसने हीटिंग बंद कर दी, ताकि सारी भाप इंजन को मिले।"
+    },
+    {
+     "ur": "سو kilometre سے زیادہ دور، رات کا اندھیرا، اور سامنے برف کے پہاڑ۔",
+     "en": "More than a hundred kilometres to go, in the dark, with icebergs ahead.",
+     "hi": "सौ किलोमीटर से ज़्यादा दूर, रात का अँधेरा, और सामने बर्फ़ के पहाड़।"
+    },
+    {
+     "ur": "وہ نہیں رکا۔ چار بجے پہنچ گیا۔",
+     "en": "He did not stop. He was there by four in the morning.",
+     "hi": "वो नहीं रुका। चार बजे पहुँच गया।"
+    },
+    {
+     "ur": "Titanic جا چکا تھا، لیکن boats میں سات سو بارہ لوگ زندہ تھے۔",
+     "en": "The Titanic was gone, but seven hundred and twelve people were alive in the boats.",
+     "hi": "टाइटैनिक जा चुका था, लेकिन बोट्स में सात सौ बारह लोग ज़िंदा थे।"
+    },
+    {
+     "ur": "وہ سب اسی ایک captain کی وجہ سے گھر پہنچے!",
+     "en": "They all got home because of that one captain!",
+     "hi": "वो सब उसी एक कैप्टन की वजह से घर पहुँचे!"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "ocean_ship",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "mission_control",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "ship_deck",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "lifeboat",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "slug": "half-empty",
+   "title_en": "Why Titanic's Boats Left Half Empty",
+   "sources": [
+    "sinking",
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "Titanic کی پہلی boat میں پینسٹھ کی جگہ تھی۔ بیٹھے صرف اٹھائیس!",
+     "en": "The Titanic's first boat had room for sixty-five. Only about twenty-eight got in!",
+     "hi": "टाइटैनिक की पहली बोट में पैंसठ की जगह थी। बैठे सिर्फ़ अट्ठाईस!"
+    },
+    {
+     "ur": "کیوں؟ کیونکہ لوگ جانا ہی نہیں چاہتے تھے۔",
+     "en": "Why? Because people did not want to go.",
+     "hi": "क्यों? क्योंकि लोग जाना ही नहीं चाहते थे।"
+    },
+    {
+     "ur": "جہاز پر روشنی تھی، گرمی تھی، band بج رہا تھا۔",
+     "en": "On the ship there was light, warmth and music.",
+     "hi": "जहाज़ पर रौशनी थी, गर्मी थी, बैंड बज रहा था।"
+    },
+    {
+     "ur": "نیچے کالا سمندر تھا، منفی دو degree۔",
+     "en": "Below was a black sea at minus two degrees.",
+     "hi": "नीचे काला समंदर था, माइनस दो डिग्री।"
+    },
+    {
+     "ur": "کسی کو لگا ہی نہیں کہ اتنا بڑا جہاز ڈوب سکتا ہے۔",
+     "en": "Hardly anyone believed that such a ship could sink.",
+     "hi": "किसी को लगा ही नहीं कि इतना बड़ा जहाज़ डूब सकता है।"
+    },
+    {
+     "ur": "ایک گھنٹے بعد سب کو سمجھ آ گئی۔ تب boats ختم ہو چکی تھیں۔",
+     "en": "An hour later everyone understood. By then the boats were gone.",
+     "hi": "एक घंटे बाद सब को समझ आ गई। तब बोट्स ख़त्म हो चुकी थीं।"
+    },
+    {
+     "ur": "بائیس سو لوگ تھے، جگہ بارہ سو سے بھی کم کی، اور بچے صرف سات سو بارہ۔",
+     "en": "There were 2,200 people, places for fewer than 1,200, and only 712 were saved.",
+     "hi": "बाईस सौ लोग थे, जगह बारह सौ से भी कम की, और बचे सिर्फ़ सात सौ बारह।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "lifeboat",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "bars",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {
+      "title": "Places in the boats",
+      "values": [
+       2207,
+       1178
+      ],
+      "labels": [
+       "People on board",
+       "Places in boats"
+      ],
+      "unit": ""
+     }
+    },
+    {
+     "scene": "ship_deck",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "ocean_ship",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,696 @@
+{
+ "sources": [
+  {
+   "id": "nasa",
+   "title": "NASA: Apollo 13 Mission Details",
+   "url": "https://www.nasa.gov/history/apollo-13-mission-details/"
+  },
+  {
+   "id": "wiki",
+   "title": "Wikipedia: Apollo 13",
+   "url": "https://en.wikipedia.org/wiki/Apollo_13"
+  }
+ ],
+ "facts": [
+  {
+   "claim": "Apollo 13 was launched on 11 April 1970 with Lovell, Haise and Swigert",
+   "sources": [
+    "nasa",
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "An oxygen tank exploded on 13 April about 330,000 km from Earth",
+   "sources": [
+    "nasa",
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "The Moon ship was built for two men for two days and carried three for about four",
+   "sources": [
+    "nasa"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "Water was cut to about six ounces a day each",
+   "sources": [
+    "nasa"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "The temperature fell to about 3 degrees Celsius",
+   "sources": [
+    "nasa",
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "An air filter was adapted with plastic, cardboard and tape",
+   "sources": [
+    "nasa",
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "Damaged wire insulation in the tank started the explosion",
+   "sources": [
+    "wiki",
+    "nasa"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "The radio blackout lasted about six minutes instead of four",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "They splashed down on 17 April 1970; the crew had lost 31.5 pounds in all",
+   "sources": [
+    "nasa"
+   ],
+   "status": "established"
+  }
+ ],
+ "chapters": [
+  {
+   "key": "hook",
+   "sources": [
+    "nasa",
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "زمین سے تین لاکھ کلومیٹر دور، ایک زور کا دھماکا!",
+     "en": "More than three hundred thousand kilometres from Earth, a loud bang!",
+     "hi": "ज़मीन से तीन लाख किलोमीटर दूर, एक ज़ोर का धमाका!"
+    },
+    {
+     "ur": "تین آدمی ایک چھوٹے سے جہاز میں ہیں۔ بتیاں جھپک رہی ہیں۔",
+     "en": "Three men are in a small ship. Its power is failing.",
+     "hi": "तीन आदमी एक छोटे से जहाज़ में हैं। बत्तियाँ झपक रही हैं।"
+    },
+    {
+     "ur": "کھڑکی سے باہر کچھ نکلتا ہوا نظر آتا ہے۔ وہ کیا ہے؟",
+     "en": "Through the window they see something streaming out. What is it?",
+     "hi": "खिड़की से बाहर कुछ निकलता हुआ नज़र आता है। वो क्या है?"
+    },
+    {
+     "ur": "وہ ان کی oxygen ہے۔",
+     "en": "It is their oxygen.",
+     "hi": "वो उनकी ऑक्सीजन है।"
+    },
+    {
+     "ur": "وہ Moon پر جانے نکلے تھے۔ اب سوال صرف ایک ہے، کیا وہ گھر واپس آ سکیں گے؟",
+     "en": "They had set out for the Moon. Now there is only one question. Can they get home?",
+     "hi": "वो मून पर जाने निकले थे। अब सवाल सिर्फ़ एक है, क्या वो घर वापस आ सकेंगे?"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "moon_ship",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "moon_ship",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "planet",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ],
+   "title_en": "A Bang in the Dark"
+  },
+  {
+   "key": "launch",
+   "sources": [
+    "nasa",
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "گیارہ اپریل انیس سو ستر۔ Apollo 13 کا بہت بڑا rocket اوپر اٹھا۔",
+     "en": "11 April 1970. The giant rocket of Apollo 13 lifted off.",
+     "hi": "ग्यारह अप्रैल उन्नीस सौ सत्तर। अपोलो थर्टीन का बहुत बड़ा रॉकेट ऊपर उठा।"
+    },
+    {
+     "ur": "اندر کون تھا؟",
+     "en": "Who was inside?",
+     "hi": "अंदर कौन था?"
+    },
+    {
+     "ur": "Jim Lovell، Fred Haise، اور Jack Swigert۔",
+     "en": "Jim Lovell, Fred Haise and Jack Swigert.",
+     "hi": "जिम लवेल, फ़्रेड हेज़, और जैक स्विगर्ट।"
+    },
+    {
+     "ur": "Swigert کو صرف کچھ دن پہلے team میں ڈالا گیا تھا، کیونکہ دوسرے آدمی کے بیمار ہونے کا ڈر تھا۔",
+     "en": "Swigert had joined only days before, because another man might fall ill.",
+     "hi": "स्विगर्ट को सिर्फ़ कुछ दिन पहले टीम में डाला गया था, क्योंकि दूसरे आदमी के बीमार होने का डर था।"
+    },
+    {
+     "ur": "دو دن سب ٹھیک رہا۔ انہوں نے زمین والوں کے لیے ایک TV show بھی کیا۔",
+     "en": "For two days all went well. They even made a TV broadcast for people on Earth.",
+     "hi": "दो दिन सब ठीक रहा। उन्होंने ज़मीन वालों के लिए एक टीवी शो भी किया।"
+    },
+    {
+     "ur": "اور اس کے کچھ منٹ بعد، سب کچھ بدل گیا۔",
+     "en": "And a few minutes after it, everything changed.",
+     "hi": "और उसके कुछ मिनट बाद, सब कुछ बदल गया।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "rocket",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "rocket",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "timeline",
+     "cam": 0,
+     "weight": 1.2,
+     "params": {
+      "events": [
+       {
+        "when": "11 April",
+        "label": "Launch"
+       },
+       {
+        "when": "13 April",
+        "label": "Explosion"
+       },
+       {
+        "when": "17 April",
+        "label": "Home"
+       }
+      ]
+     }
+    }
+   ],
+   "title_en": "Three Men, One Late Change"
+  },
+  {
+   "key": "tank",
+   "sources": [
+    "nasa",
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "زمین سے ایک عام سا کام کہا گیا، oxygen کے tank کو ذرا ہلا دو۔",
+     "en": "Earth gave a routine order: stir the oxygen tanks.",
+     "hi": "ज़मीन से एक आम सा काम कहा गया, ऑक्सीजन के टैंक को ज़रा हिला दो।"
+    },
+    {
+     "ur": "Swigert نے button دبایا۔ ڈیڑھ منٹ بعد دھماکا ہوا۔",
+     "en": "Swigert pressed the switch. A minute and a half later came the bang.",
+     "hi": "स्विगर्ट ने बटन दबाया। डेढ़ मिनट बाद धमाका हुआ।"
+    },
+    {
+     "ur": "ہوا کیا تھا؟",
+     "en": "What had happened?",
+     "hi": "हुआ क्या था?"
+    },
+    {
+     "ur": "tank کے اندر ایک تار پہلے سے جلی ہوئی تھی۔ ایک چنگاری نکلی، اور پورا tank پھٹ گیا۔",
+     "en": "A wire inside the tank was already damaged. It caught fire, and the tank blew open.",
+     "hi": "टैंक के अंदर एक तार पहले से जली हुई थी। एक चिंगारी निकली, और पूरा टैंक फट गया।"
+    },
+    {
+     "ur": "Lovell نے زمین کو بتایا، Houston، ہمارے ساتھ ایک problem ہو گئی ہے۔",
+     "en": "Lovell told Earth, Houston, we've had a problem.",
+     "hi": "लवेल ने ज़मीन को बताया, ह्यूस्टन, हमारे साथ एक प्रॉब्लम हो गई है।"
+    },
+    {
+     "ur": "بڑے جہاز میں اب صرف کچھ منٹ کی بجلی بچی تھی۔",
+     "en": "The main ship had only minutes of power left.",
+     "hi": "बड़े जहाज़ में अब सिर्फ़ कुछ मिनट की बिजली बची थी।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "moon_ship",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {
+      "leak": true
+     }
+    },
+    {
+     "scene": "mission_control",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "moon_ship",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {
+      "leak": true
+     }
+    }
+   ],
+   "title_en": "Houston, We've Had a Problem"
+  },
+  {
+   "key": "lifeboat",
+   "sources": [
+    "nasa"
+   ],
+   "lines": [
+    {
+     "ur": "ان کے پاس ایک چھوٹا جہاز اور تھا، وہ جس سے Moon پر اترنا تھا۔",
+     "en": "They had one more small ship, the one meant to land on the Moon.",
+     "hi": "उनके पास एक छोटा जहाज़ और था, वो जिससे मून पर उतरना था।"
+    },
+    {
+     "ur": "تینوں اس میں گھس گئے۔",
+     "en": "All three squeezed into it.",
+     "hi": "तीनों उसमें घुस गए।"
+    },
+    {
+     "ur": "مشکل کیا تھی؟",
+     "en": "What was the trouble?",
+     "hi": "मुश्किल क्या थी?"
+    },
+    {
+     "ur": "وہ دو آدمیوں کے لیے بنا تھا، دو دن کے لیے۔ یہ تین تھے، اور گھر چار دن دور تھا۔",
+     "en": "It was built for two men for two days. They were three, and home was about four days away.",
+     "hi": "वो दो आदमियों के लिए बना था, दो दिन के लिए। ये तीन थे, और घर चार दिन दूर था।"
+    },
+    {
+     "ur": "اور وہ سیدھے واپس بھی نہیں مڑ سکتے تھے۔ پہلے انہیں Moon کے پیچھے سے گھوم کر آنا تھا۔",
+     "en": "And they could not simply turn around. First they had to swing behind the Moon.",
+     "hi": "और वो सीधे वापस भी नहीं मुड़ सकते थे। पहले उन्हें मून के पीछे से घूम कर आना था।"
+    },
+    {
+     "ur": "جس Moon پر اترنے کا dream دیکھا تھا، وہ کھڑکی کے باہر سے گزر گیا۔",
+     "en": "The Moon they had dreamed of landing on went by outside the window.",
+     "hi": "जिस मून पर उतरने का ड्रीम देखा था, वो खिड़की के बाहर से गुज़र गया।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "moon_ship",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "planet",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "bars",
+     "cam": 0,
+     "weight": 1.1,
+     "params": {
+      "title": "The Moon ship",
+      "values": [
+       2,
+       4
+      ],
+      "labels": [
+       "Built for (days)",
+       "Needed (days)"
+      ],
+      "unit": "days"
+     }
+    }
+   ],
+   "title_en": "The Moon Ship Becomes a Lifeboat"
+  },
+  {
+   "key": "cold",
+   "sources": [
+    "nasa",
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "بجلی بچانے کے لیے تقریباً سب کچھ بند کر دیا گیا۔ اندر fridge جیسی ٹھنڈ ہو گئی۔",
+     "en": "To save power almost everything was switched off. Inside it grew as cold as a fridge.",
+     "hi": "बिजली बचाने के लिए तक़रीबन सब कुछ बंद कर दिया गया। अंदर फ़्रिज जैसी ठंड हो गई।"
+    },
+    {
+     "ur": "پانی اتنا کم تھا کہ ہر آدمی کو دن میں ایک کپ سے بھی کم ملتا۔",
+     "en": "There was so little water that each man got less than one cup a day.",
+     "hi": "पानी इतना कम था कि हर आदमी को दिन में एक कप से भी कम मिलता।"
+    },
+    {
+     "ur": "لیکن سب سے بڑا خطرہ کیا تھا؟",
+     "en": "But what was the biggest danger?",
+     "hi": "लेकिन सबसे बड़ा ख़तरा क्या था?"
+    },
+    {
+     "ur": "ان کی اپنی سانس۔ ہوا گندی ہو رہی تھی، اور اسے صاف کرنے والے filter کم پڑ گئے۔",
+     "en": "Their own breath. The air was turning bad, and the filters that clean it were running out.",
+     "hi": "उनकी अपनी साँस। हवा गंदी हो रही थी, और उसे साफ़ करने वाले फ़िल्टर कम पड़ गए।"
+    },
+    {
+     "ur": "بڑے جہاز میں filter تھے، لیکن وہ square تھے، اور یہاں جگہ گول تھی!",
+     "en": "The main ship had filters, but they were square, and the holes here were round!",
+     "hi": "बड़े जहाज़ में फ़िल्टर थे, लेकिन वो स्क्वेयर थे, और यहाँ जगह गोल थी!"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "moon_ship",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "mission_control",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "moon_ship",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ],
+   "title_en": "Cold, Thirst and Bad Air"
+  },
+  {
+   "key": "tape",
+   "sources": [
+    "nasa",
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "زمین پر engineers نے وہی چیزیں table پر رکھیں جو جہاز میں موجود تھیں۔",
+     "en": "On Earth, engineers worked only with things that were on the ship.",
+     "hi": "ज़मीन पर इंजीनियर्स ने वही चीज़ें टेबल पर रखीं जो जहाज़ में मौजूद थीं।"
+    },
+    {
+     "ur": "وہ کیا تھیں؟",
+     "en": "What were they?",
+     "hi": "वो क्या थीं?"
+    },
+    {
+     "ur": "plastic کے bags، گتا، اور tape۔",
+     "en": "Plastic bags, cardboard and tape.",
+     "hi": "प्लास्टिक के बैग्स, गत्ता, और टेप।"
+    },
+    {
+     "ur": "انہوں نے اس سے ایک جوڑ بنایا، اور radio پر ایک ایک step سمجھایا۔",
+     "en": "They built an adapter from it and explained it over the radio, step by step.",
+     "hi": "उन्होंने उससे एक जोड़ बनाया, और रेडियो पर एक एक स्टेप समझाया।"
+    },
+    {
+     "ur": "اوپر تینوں نے ٹھنڈے ہاتھوں سے وہی چیز بنائی۔",
+     "en": "Up in the cold, the crew built the same thing.",
+     "hi": "ऊपर तीनों ने ठंडे हाथों से वही चीज़ बनाई।"
+    },
+    {
+     "ur": "اور ہوا صاف ہونے لگی۔ وہ پھر سے سانس لے سکتے تھے۔",
+     "en": "And the air began to clear. They could breathe again.",
+     "hi": "और हवा साफ़ होने लगी। वो फिर से साँस ले सकते थे।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "mission_control",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "mission_control",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "moon_ship",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    }
+   ],
+   "title_en": "Plastic, Cardboard and Tape"
+  },
+  {
+   "key": "blackout",
+   "sources": [
+    "nasa",
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "سترہ اپریل۔ اب زمین سامنے تھی، لیکن آخری test باقی تھا۔",
+     "en": "17 April. Earth was in front of them, but one last test remained.",
+     "hi": "सत्रह अप्रैल। अब ज़मीन सामने थी, लेकिन आख़िरी टेस्ट बाक़ी था।"
+    },
+    {
+     "ur": "زمین کی ہوا میں آتے ہی جہاز آگ کا گولا بن جاتا ہے، اور radio بند ہو جاتا ہے۔ عام طور پر چار منٹ کے لیے۔",
+     "en": "Entering the air, the ship becomes a ball of fire and the radio goes dead. Usually for four minutes.",
+     "hi": "ज़मीन की हवा में आते ही जहाज़ आग का गोला बन जाता है, और रेडियो बंद हो जाता है। आम तौर पर चार मिनट के लिए।"
+    },
+    {
+     "ur": "چار منٹ گزر گئے۔ کوئی آواز نہیں۔ کیا وہ جل گئے؟",
+     "en": "Four minutes passed. No voice. Had they burned up?",
+     "hi": "चार मिनट गुज़र गए। कोई आवाज़ नहीं। क्या वो जल गए?"
+    },
+    {
+     "ur": "پھر، چھ منٹ بعد، آواز آئی! اور آسمان میں parachutes کھلے۔",
+     "en": "Then, after six minutes, a voice! And parachutes opened in the sky.",
+     "hi": "फिर, छह मिनट बाद, आवाज़ आई! और आसमान में पैराशूट खुले।"
+    },
+    {
+     "ur": "وہ Moon پر کبھی نہیں اترے۔ لیکن تینوں زندہ گھر آ گئے۔",
+     "en": "They never landed on the Moon. But all three came home alive.",
+     "hi": "वो मून पर कभी नहीं उतरे। लेकिन तीनों ज़िंदा घर आ गए।"
+    },
+    {
+     "ur": "آپ کے پاس صرف tape اور گتا ہو، تو کیا آپ ہمت رکھتے؟",
+     "en": "If all you had was tape and cardboard, would you keep your nerve?",
+     "hi": "आपके पास सिर्फ़ टेप और गत्ता हो, तो क्या आप हिम्मत रखते?"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "moon_ship",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "globe",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "planet",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ],
+   "title_en": "Six Minutes of Silence"
+  }
+ ],
+ "shorts": [
+  {
+   "slug": "tape-saved-them",
+   "title_en": "Tape and Cardboard Saved Three Lives",
+   "sources": [
+    "nasa",
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "تین آدمیوں کی جان tape اور گتے نے بچائی، وہ بھی space میں!",
+     "en": "Tape and cardboard saved three men, and it happened in space!",
+     "hi": "तीन आदमियों की जान टेप और गत्ते ने बचाई, वो भी स्पेस में!"
+    },
+    {
+     "ur": "یہ Apollo 13 ہے، اپریل انیس سو ستر۔ راستے میں oxygen کا tank پھٹ گیا۔",
+     "en": "This is Apollo 13, April 1970. On the way, an oxygen tank blew up.",
+     "hi": "ये अपोलो थर्टीन है, अप्रैल उन्नीस सौ सत्तर। रास्ते में ऑक्सीजन का टैंक फट गया।"
+    },
+    {
+     "ur": "وہ ایک چھوٹے جہاز میں چھپ گئے، جو صرف دو آدمیوں کے لیے بنا تھا۔",
+     "en": "They took shelter in a small ship that was built for only two men.",
+     "hi": "वो एक छोटे जहाज़ में छुप गए, जो सिर्फ़ दो आदमियों के लिए बना था।"
+    },
+    {
+     "ur": "پھر ہوا گندی ہونے لگی۔",
+     "en": "Then the air began to turn bad.",
+     "hi": "फिर हवा गंदी होने लगी।"
+    },
+    {
+     "ur": "filter تھے، لیکن square۔ اور جگہ گول تھی۔ اب کیا کرتے؟",
+     "en": "There were filters, but square ones. And the holes were round. What now?",
+     "hi": "फ़िल्टर थे, लेकिन स्क्वेयर। और जगह गोल थी। अब क्या करते?"
+    },
+    {
+     "ur": "زمین پر engineers نے plastic، گتے اور tape سے ایک جوڑ بنایا، اور radio پر سمجھایا۔",
+     "en": "On Earth engineers made an adapter from plastic, cardboard and tape, and explained it by radio.",
+     "hi": "ज़मीन पर इंजीनियर्स ने प्लास्टिक, गत्ते और टेप से एक जोड़ बनाया, और रेडियो पर समझाया।"
+    },
+    {
+     "ur": "اوپر انہوں نے وہی بنایا، اور ہوا صاف ہو گئی۔",
+     "en": "The crew built the same thing, and the air cleared.",
+     "hi": "ऊपर उन्होंने वही बनाया, और हवा साफ़ हो गई।"
+    },
+    {
+     "ur": "تینوں زندہ گھر واپس آئے۔",
+     "en": "All three came home alive.",
+     "hi": "तीनों ज़िंदा घर वापस आए।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "moon_ship",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "mission_control",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "moon_ship",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "mission_control",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "slug": "six-minutes",
+   "title_en": "Six Minutes Without a Voice",
+   "sources": [
+    "nasa",
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "چار منٹ کی خاموشی عام بات تھی۔ لیکن چھ منٹ ہو گئے، اور کوئی آواز نہیں!",
+     "en": "Four minutes of silence was normal. But six minutes went by, and still no voice!",
+     "hi": "चार मिनट की ख़ामोशी आम बात थी। लेकिन छह मिनट हो गए, और कोई आवाज़ नहीं!"
+    },
+    {
+     "ur": "سترہ اپریل انیس سو ستر۔ Apollo 13 کے تین آدمی زمین پر واپس آ رہے تھے۔",
+     "en": "17 April 1970. The three men of Apollo 13 were coming back to Earth.",
+     "hi": "सत्रह अप्रैल उन्नीस सौ सत्तर। अपोलो थर्टीन के तीन आदमी ज़मीन पर वापस आ रहे थे।"
+    },
+    {
+     "ur": "چار دن پہلے ان کے جہاز میں دھماکا ہوا تھا۔",
+     "en": "Four days earlier there had been an explosion on their ship.",
+     "hi": "चार दिन पहले उनके जहाज़ में धमाका हुआ था।"
+    },
+    {
+     "ur": "کیا آگ سے بچانے والی دیوار بھی ٹوٹ چکی تھی؟",
+     "en": "Was the wall that protects them from the heat broken too?",
+     "hi": "क्या आग से बचाने वाली दीवार भी टूट चुकी थी?"
+    },
+    {
+     "ur": "کسی کو نہیں پتا تھا۔ کروڑوں لوگ TV کے سامنے بیٹھے تھے۔",
+     "en": "Nobody knew. Millions of people sat in front of their televisions.",
+     "hi": "किसी को नहीं पता था। करोड़ों लोग टीवी के सामने बैठे थे।"
+    },
+    {
+     "ur": "پھر آواز آئی۔",
+     "en": "Then came a voice.",
+     "hi": "फिर आवाज़ आई।"
+    },
+    {
+     "ur": "وہ زندہ تھے، اور سمندر میں ٹھیک اتر گئے۔",
+     "en": "They were alive, and they came down safely in the sea.",
+     "hi": "वो ज़िंदा थे, और समंदर में ठीक उतर गए।"
+    },
+    {
+     "ur": "وہ Moon پر نہیں پہنچے، لیکن وہ گھر پہنچ گئے۔",
+     "en": "They never reached the Moon, but they reached home.",
+     "hi": "वो मून पर नहीं पहुँचे, लेकिन वो घर पहुँच गए।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "moon_ship",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "mission_control",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "globe",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "moon_ship",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  }
+ ],
+ "id": "apollo-13-explosion-in-space",
+ "category_slug": "real-stories-events",
+ "title_en": "Apollo 13: The Explosion 330,000 km From Home",
+ "title_hi": "चाँद के रास्ते में धमाका! 3 लोग ज़िंदा कैसे लौटे?",
+ "summary_en": "In April 1970 an oxygen tank blew up on the way to the Moon. This film follows three men in a freezing ship, the box built from plastic bags and tape, and the six silent minutes at the end.",
+ "keywords": [
+  "Apollo 13",
+  "Jim Lovell",
+  "NASA",
+  "space survival",
+  "Moon mission",
+  "Houston we've had a problem",
+  "true survival story"
+ ],
+ "origin": "curated",
+ "replaces": "",
+ "subject": "Apollo 13"
+}

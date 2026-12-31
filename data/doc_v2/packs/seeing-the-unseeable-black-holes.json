@@ -1,0 +1,777 @@
+{
+  "sources": [
+    {
+      "id": "nasa",
+      "title": "NASA Science: Black Holes",
+      "url": "https://science.nasa.gov/universe/black-holes/"
+    },
+    {
+      "id": "nobel",
+      "title": "Nobel Prize in Physics 2020: Popular information",
+      "url": "https://www.nobelprize.org/prizes/physics/2020/popular-information/"
+    },
+    {
+      "id": "eso",
+      "title": "ESO: First image of a black hole (eso1907)",
+      "url": "https://www.eso.org/public/news/eso1907/"
+    },
+    {
+      "id": "nsf",
+      "title": "U.S. National Science Foundation: Sagittarius A* image",
+      "url": "https://www.nsf.gov/news/we-got-it-astronomers-reveal-first-image-black-hole-heart"
+    },
+    {
+      "id": "gw",
+      "title": "Wikipedia: First observation of gravitational waves",
+      "url": "https://en.wikipedia.org/wiki/First_observation_of_gravitational_waves"
+    },
+    {
+      "id": "m87",
+      "title": "Wikipedia: Messier 87",
+      "url": "https://en.wikipedia.org/wiki/Messier_87"
+    },
+    {
+      "id": "s2",
+      "title": "Wikipedia: S2 (star)",
+      "url": "https://en.wikipedia.org/wiki/S2_(star)"
+    }
+  ],
+  "facts": [
+    {
+      "claim": "Nothing, not even light, can escape from inside the event horizon",
+      "sources": [
+        "nasa"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Black holes are not cosmic vacuum cleaners",
+      "sources": [
+        "nasa"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Star S2 orbits the galactic centre in under 16 years",
+      "sources": [
+        "nobel"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Sagittarius A* has about 4 million solar masses, 27,000 light-years away",
+      "sources": [
+        "nobel",
+        "nsf"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "GW150914 on 14 September 2015: about 36 and 29 solar masses merged into about 62",
+      "sources": [
+        "gw"
+      ],
+      "status": "estimate"
+    },
+    {
+      "claim": "M87* is 55 million light-years away with 6.5 billion solar masses",
+      "sources": [
+        "eso"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Eight radio observatories formed an Earth-sized array",
+      "sources": [
+        "eso",
+        "nsf"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The two LIGO detectors are about 3,000 km apart",
+      "sources": [
+        "gw"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The ring around M87* is brighter where gas moves towards Earth",
+      "sources": [
+        "m87"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "S2 moves at more than 7,000 km/s at its closest approach",
+      "sources": [
+        "s2"
+      ],
+      "status": "established"
+    }
+  ],
+  "chapters": [
+    {
+      "key": "hook",
+      "sources": [
+        "nasa",
+        "eso"
+      ],
+      "lines": [
+        {
+          "ur": "کائنات میں ایک جگہ ایسی ہے جہاں جانے کا راستہ ہے، واپسی کا نہیں۔",
+          "en": "There is a place in the universe with a way in and no way out.",
+          "hi": "कायनात में एक जगह ऐसी है जहाँ जाने का रास्ता है, वापसी का नहीं।"
+        },
+        {
+          "ur": "وہاں سے روشنی بھی باہر نہیں آ سکتی، جو دنیا کی سب سے تیز چیز ہے۔",
+          "en": "Not even light can escape from it, and nothing is faster than light.",
+          "hi": "वहाँ से रोशनी भी बाहर नहीं आ सकती, जो दुनिया की सबसे तेज़ चीज़ है।"
+        },
+        {
+          "ur": "وہ کون سی جگہ ہے؟",
+          "en": "What place is that?",
+          "hi": "वो कौन सी जगह है?"
+        },
+        {
+          "ur": "اس کا نام ہے black hole، اور اسے سیدھا دیکھنا ممکن ہی نہیں۔",
+          "en": "It is called a black hole, and it cannot be seen directly.",
+          "hi": "इसका नाम है ब्लैक होल, और इसे सीधा देखना मुमकिन ही नहीं।"
+        },
+        {
+          "ur": "پھر بھی دو ہزار انیس میں دنیا نے اس کی picture دیکھی۔",
+          "en": "And yet in 2019 the world saw its picture.",
+          "hi": "फिर भी दो हज़ार उन्नीस में दुनिया ने इसकी पिक्चर देखी।"
+        },
+        {
+          "ur": "تو جو چیز نظر ہی نہیں آتی، اس کی picture کس نے اور کیسے لے لی؟",
+          "en": "So how do you photograph something that cannot be seen?",
+          "hi": "तो जो चीज़ नज़र ही नहीं आती, उसकी पिक्चर किसने और कैसे ले ली?"
+        }
+      ],
+      "shots": [
+        {
+          "scene": "black_hole",
+          "cam": 0,
+          "weight": 1.2,
+          "params": {}
+        },
+        {
+          "scene": "black_hole",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {}
+        }
+      ],
+      "title_en": "A Clue in the Dark"
+    },
+    {
+      "key": "context",
+      "sources": [
+        "nasa",
+        "nobel"
+      ],
+      "lines": [
+        {
+          "ur": "کہانی ایک paper سے شروع ہوتی ہے۔ نومبر انیس سو پندرہ میں Einstein نے gravity کی ایک نئی theory پیش کی۔",
+          "en": "The story begins on paper. In November 1915 Einstein presented a new theory of gravity.",
+          "hi": "कहानी एक पेपर से शुरू होती है। नवंबर उन्नीस सौ पंद्रह में आइंस्टाइन ने ग्रैविटी की एक नई थ्योरी पेश की।"
+        },
+        {
+          "ur": "اس میں نیا کیا تھا؟",
+          "en": "What was new about it?",
+          "hi": "उसमें नया क्या था?"
+        },
+        {
+          "ur": "اس نے کہا کہ بھاری چیزیں اپنے آس پاس کی جگہ اور وقت، دونوں کو موڑ دیتی ہیں۔",
+          "en": "It said that matter bends both space and time around it.",
+          "hi": "उसने कहा कि भारी चीज़ें अपने आस पास की जगह और वक़्त, दोनों को मोड़ देती हैं।"
+        },
+        {
+          "ur": "اب سوچیں، ایک بہت بڑا ستارہ ہے، اور اس کا ایندھن ختم ہو جاتا ہے۔",
+          "en": "Now imagine a massive star that runs out of fuel.",
+          "hi": "अब सोचें, एक बहुत बड़ा सितारा है, और उसका ईंधन ख़त्म हो जाता है।"
+        },
+        {
+          "ur": "وہ اپنے ہی weight کے نیچے گر سکتا ہے، اور ایک ایسی حد بن جاتی ہے جسے پار کرنے والا واپس نہیں آتا۔",
+          "en": "Its core can collapse under its own weight, creating a boundary. Whatever crosses it does not come back.",
+          "hi": "वो अपने ही वेट के नीचे गिर सकता है, और एक ऐसी हद बन जाती है जिसे पार करने वाला वापस नहीं आता।"
+        },
+        {
+          "ur": "یہ سب حساب کی باتیں تھیں۔ لیکن کیا یہ چیز سچ میں کہیں تھی؟",
+          "en": "So far it was mathematics. But did such a thing really exist?",
+          "hi": "ये सब हिसाब की बातें थीं। लेकिन क्या ये चीज़ सच में कहीं थी?"
+        }
+      ],
+      "shots": [
+        {
+          "scene": "archive",
+          "cam": 0,
+          "weight": 0.8,
+          "params": {}
+        },
+        {
+          "scene": "spacetime",
+          "cam": 0,
+          "weight": 1.5,
+          "params": {}
+        },
+        {
+          "scene": "spacetime",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {}
+        }
+      ],
+      "title_en": "No Way Back"
+    },
+    {
+      "key": "stars",
+      "sources": [
+        "nobel"
+      ],
+      "lines": [
+        {
+          "ur": "پہلا clue ہماری اپنی galaxy کے بیچ سے ملا۔",
+          "en": "The first clue came from the centre of our own galaxy.",
+          "hi": "पहला क्लू हमारी अपनी गैलेक्सी के बीच से मिला।"
+        },
+        {
+          "ur": "وہاں کچھ ستارے گول گول گھوم رہے تھے، لیکن جس چیز کے گرد گھوم رہے تھے، وہ خالی جگہ تھی۔",
+          "en": "Stars there were circling something, but where that something should be, nothing could be seen.",
+          "hi": "वहाँ कुछ सितारे गोल गोल घूम रहे थे, लेकिन जिस चीज़ के गिर्द घूम रहे थे, वो ख़ाली जगह थी।"
+        },
+        {
+          "ur": "ان میں ایک ستارہ سولہ سال سے بھی کم میں اپنا پورا چکر لگا لیتا ہے۔",
+          "en": "One of them completes its whole orbit in less than sixteen years.",
+          "hi": "उनमें एक सितारा सोलह साल से भी कम में अपना पूरा चक्कर लगा लेता है।"
+        },
+        {
+          "ur": "وہاں ایسا کیا چھپا تھا؟",
+          "en": "What was hidden there?",
+          "hi": "वहाँ ऐसा क्या छुपा था?"
+        },
+        {
+          "ur": "حساب لگایا گیا، تو پتا چلا کہ وہاں چالیس لاکھ سورجوں جتنا weight چھپا ہوا ہے۔",
+          "en": "The sums showed that about four million Suns' worth of matter was hidden there.",
+          "hi": "हिसाब लगाया गया, तो पता चला कि वहाँ चालीस लाख सूरजों जितना वेट छुपा हुआ है।"
+        },
+        {
+          "ur": "اس کام پر Andrea Ghez اور Reinhard Genzel کو دو ہزار بیس کے Nobel Prize میں حصہ ملا۔",
+          "en": "The work earned Andrea Ghez and Reinhard Genzel a share of the 2020 Nobel Prize.",
+          "hi": "इस काम पर एंड्रिया गेज़ और राइनहार्ड गेंज़ेल को दो हज़ार बीस के नोबेल प्राइज़ में हिस्सा मिला।"
+        }
+      ],
+      "shots": [
+        {
+          "scene": "star_orbits",
+          "cam": 0,
+          "weight": 1.4,
+          "params": {}
+        },
+        {
+          "scene": "star_orbits",
+          "cam": 1,
+          "weight": 1.2,
+          "params": {
+            "label": "Sagittarius A*"
+          }
+        }
+      ],
+      "title_en": "Clue One: The Racing Stars"
+    },
+    {
+      "key": "gas",
+      "sources": [
+        "nasa"
+      ],
+      "lines": [
+        {
+          "ur": "دوسرا clue روشنی نے دیا۔ عجیب بات ہے نا؟",
+          "en": "The second clue came from light. Strange, isn't it?",
+          "hi": "दूसरा क्लू रोशनी ने दिया। अजीब बात है ना?"
+        },
+        {
+          "ur": "اندھیرے سے روشنی کیسے آ سکتی ہے؟",
+          "en": "How can light come from darkness?",
+          "hi": "अँधेरे से रोशनी कैसे आ सकती है?"
+        },
+        {
+          "ur": "Black hole خود نہیں چمکتا، لیکن اس کے گرد گھومتی گرم gas چمکتی ہے، اور بہت تیز چمکتی ہے۔",
+          "en": "A black hole does not shine, but the hot gas spinning around it does, very brightly.",
+          "hi": "ब्लैक होल ख़ुद नहीं चमकता, लेकिन उसके गिर्द घूमती गर्म गैस चमकती है, और बहुत तेज़ चमकती है।"
+        },
+        {
+          "ur": "تو کیا یہ ہر چیز کو کھینچ کر نگل جاتا ہے، جیسے فلموں میں دکھاتے ہیں؟ نہیں۔",
+          "en": "So does it suck in everything, the way films show it? No.",
+          "hi": "तो क्या ये हर चीज़ को खींच कर निगल जाता है, जैसे फ़िल्मों में दिखाते हैं? नहीं।"
+        },
+        {
+          "ur": "اگر سورج کی جگہ اتنے ہی weight کا black hole آ جائے، تو زمین اسی راستے پر گھومتی رہے گی۔",
+          "en": "If a black hole of equal mass took the Sun's place, Earth would keep circling on the same path.",
+          "hi": "अगर सूरज की जगह इतने ही वेट का ब्लैक होल आ जाए, तो ज़मीन उसी रास्ते पर घूमती रहेगी।"
+        },
+        {
+          "ur": "خطرہ صرف پاس جانے میں ہے۔",
+          "en": "The danger lies only in going close.",
+          "hi": "ख़तरा सिर्फ़ पास जाने में है।"
+        }
+      ],
+      "shots": [
+        {
+          "scene": "infall",
+          "cam": 0,
+          "weight": 1.2,
+          "params": {}
+        },
+        {
+          "scene": "infall",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {}
+        },
+        {
+          "scene": "black_hole",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {}
+        }
+      ],
+      "title_en": "Clue Two: The Glowing Gas"
+    },
+    {
+      "key": "waves",
+      "sources": [
+        "gw"
+      ],
+      "lines": [
+        {
+          "ur": "پھر چودہ ستمبر دو ہزار پندرہ کو وہ ہوا جس کا سو سال سے انتظار تھا۔",
+          "en": "Then, on 14 September 2015, came something a century in the making.",
+          "hi": "फिर चौदह सितंबर दो हज़ार पंद्रह को वो हुआ जिसका सौ साल से इंतज़ार था।"
+        },
+        {
+          "ur": "خود خلا کانپ اٹھا۔",
+          "en": "Space itself trembled.",
+          "hi": "ख़ुद ख़ला काँप उठा।"
+        },
+        {
+          "ur": "یہ جھٹکا آیا کہاں سے؟",
+          "en": "Where did that jolt come from?",
+          "hi": "ये झटका आया कहाँ से?"
+        },
+        {
+          "ur": "ایک ارب سال سے بھی پہلے، دو black holes آپس میں ٹکرائے تھے، اور اس ٹکر کی لہر اب زمین تک پہنچی تھی۔",
+          "en": "More than a billion years ago two black holes had collided, and the ripple from that crash had only now reached Earth.",
+          "hi": "एक अरब साल से भी पहले, दो ब्लैक होल आपस में टकराए थे, और उस टक्कर की लहर अब ज़मीन तक पहुँची थी।"
+        },
+        {
+          "ur": "America میں تین ہزار کلومیٹر دور لگی دو مشینوں نے اسے پکڑ لیا۔",
+          "en": "Two detectors in the United States, three thousand kilometres apart, caught it.",
+          "hi": "अमेरिका में तीन हज़ार किलोमीटर दूर लगी दो मशीनों ने इसे पकड़ लिया।"
+        },
+        {
+          "ur": "دونوں مل کر ایک ہوئے، اور تین سورجوں جتنا weight لہروں کی طاقت بن کر اڑ گیا۔",
+          "en": "The two became one, and three Suns' worth of mass flew off as the energy of the waves.",
+          "hi": "दोनों मिल कर एक हुए, और तीन सूरजों जितना वेट लहरों की ताक़त बन कर उड़ गया।"
+        }
+      ],
+      "shots": [
+        {
+          "scene": "merger",
+          "cam": 0,
+          "weight": 1.5,
+          "params": {}
+        },
+        {
+          "scene": "bars",
+          "cam": 0,
+          "weight": 1.4,
+          "params": {
+            "title": "Mass in Suns",
+            "values": [
+              36,
+              29,
+              62
+            ],
+            "labels": [
+              "Black hole 1",
+              "Black hole 2",
+              "After merging"
+            ],
+            "unit": ""
+          }
+        }
+      ],
+      "title_en": "Clue Three: Space Trembles"
+    },
+    {
+      "key": "image",
+      "sources": [
+        "eso",
+        "nsf"
+      ],
+      "lines": [
+        {
+          "ur": "اب ثبوت بہت تھے۔ صرف ایک چیز باقی تھی، picture۔",
+          "en": "There was plenty of evidence now. Only one thing was missing: a picture.",
+          "hi": "अब सबूत बहुत थे। सिर्फ़ एक चीज़ बाक़ी थी, पिक्चर।"
+        },
+        {
+          "ur": "لیکن اس کے لیے زمین جتنی بڑی telescope چاہیے تھی۔ تو experts نے پوری زمین کو ہی telescope بنا دیا۔",
+          "en": "But that needed a telescope as big as the Earth. So scientists turned the Earth into one.",
+          "hi": "लेकिन उसके लिए ज़मीन जितनी बड़ी टेलीस्कोप चाहिए थी। तो एक्सपर्ट्स ने पूरी ज़मीन को ही टेलीस्कोप बना दिया।"
+        },
+        {
+          "ur": "Hawaii سے South Pole تک، آٹھ telescopes نے مل کر ایک آنکھ کی طرح دیکھا۔",
+          "en": "From Hawaii to the South Pole, eight observatories looked together, like a single eye.",
+          "hi": "हवाई से दक्षिणी ध्रुव तक, आठ टेलीस्कोप्स ने मिल कर एक आँख की तरह देखा।"
+        },
+        {
+          "ur": "picture میں کیا نظر آیا؟",
+          "en": "What did the picture show?",
+          "hi": "पिक्चर में क्या नज़र आया?"
+        },
+        {
+          "ur": "دس اپریل دو ہزار انیس کو picture سامنے آئی۔ آگ جیسا ایک گول حلقہ، اور بیچ میں اندھیرا۔",
+          "en": "On 10 April 2019 the picture came out: a ring like fire, with darkness in the middle.",
+          "hi": "दस अप्रैल दो हज़ार उन्नीस को पिक्चर सामने आई। आग जैसा एक गोल हल्क़ा, और बीच में अँधेरा।"
+        },
+        {
+          "ur": "وہ اندھیرا ہی black hole کا سایہ تھا، ساڑھے پانچ کروڑ light-years دور۔",
+          "en": "That darkness was the shadow of a black hole, 55 million light-years away.",
+          "hi": "वो अँधेरा ही ब्लैक होल का साया था, साढ़े पाँच करोड़ लाइट ईयर्स दूर।"
+        }
+      ],
+      "shots": [
+        {
+          "scene": "radio_dishes",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {}
+        },
+        {
+          "scene": "globe",
+          "cam": 0,
+          "weight": 1.4,
+          "params": {
+            "links": true,
+            "lon": -75,
+            "lat": 5,
+            "markers": [
+              {
+                "label": "Hawaii",
+                "lat": 19.8,
+                "lon": -155.5
+              },
+              {
+                "label": "Chile",
+                "lat": -23.0,
+                "lon": -67.7
+              },
+              {
+                "label": "Spain",
+                "lat": 37.1,
+                "lon": -3.4
+              },
+              {
+                "label": "Arizona",
+                "lat": 32.7,
+                "lon": -109.9
+              },
+              {
+                "label": "Mexico",
+                "lat": 19.0,
+                "lon": -97.3
+              }
+            ]
+          }
+        },
+        {
+          "scene": "radio_dishes",
+          "cam": 2,
+          "weight": 0.9,
+          "params": {}
+        },
+        {
+          "scene": "black_hole",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {}
+        }
+      ],
+      "title_en": "A Telescope the Size of Earth"
+    },
+    {
+      "key": "closing",
+      "sources": [
+        "nsf",
+        "nobel"
+      ],
+      "lines": [
+        {
+          "ur": "دو ہزار بائیس میں ہماری اپنی galaxy کے black hole کی picture بھی آ گئی، ستائیس ہزار light-years دور سے۔",
+          "en": "In 2022 came the picture of our own galaxy's black hole, 27,000 light-years away.",
+          "hi": "दो हज़ार बाईस में हमारी अपनी गैलेक्सी के ब्लैक होल की पिक्चर भी आ गई, सत्ताईस हज़ार लाइट ईयर्स दूर से।"
+        },
+        {
+          "ur": "سو سال پہلے یہ paper پر لکھا ایک حساب تھا۔ آج وہ آسمان میں نظر آتا ہے۔",
+          "en": "A hundred years ago it was a calculation on paper. Today we can see it in the sky.",
+          "hi": "सौ साल पहले ये पेपर पर लिखा एक हिसाब था। आज वो आसमान में नज़र आता है।"
+        },
+        {
+          "ur": "تو کیا ہم نے اندھیرے کو دیکھ لیا؟",
+          "en": "So have we seen the darkness?",
+          "hi": "तो क्या हमने अँधेरे को देख लिया?"
+        },
+        {
+          "ur": "سچ یہ ہے کہ ہم نے اندھیرے کو نہیں دیکھا۔ ہم نے دیکھا کہ اندھیرا روشنی کے ساتھ کیا کرتا ہے۔",
+          "en": "The truth is, we never saw the darkness. We saw what the darkness does to light.",
+          "hi": "सच ये है कि हमने अँधेरे को नहीं देखा। हमने देखा कि अँधेरा रोशनी के साथ क्या करता है।"
+        },
+        {
+          "ur": "اور شاید science یہی ہے۔ جو نظر نہ آئے، اس کے پیچھے چلتے رہنا۔",
+          "en": "And perhaps that is what science is: following the trail of what cannot be seen.",
+          "hi": "और शायद साइंस यही है। जो नज़र न आए, उसके पीछे चलते रहना।"
+        }
+      ],
+      "shots": [
+        {
+          "scene": "timeline",
+          "cam": 0,
+          "weight": 1.4,
+          "params": {
+            "events": [
+              {
+                "when": "1915",
+                "label": "Einstein's theory"
+              },
+              {
+                "when": "2015",
+                "label": "Gravitational waves"
+              },
+              {
+                "when": "2019",
+                "label": "First image"
+              },
+              {
+                "when": "2022",
+                "label": "Our galaxy's centre"
+              }
+            ]
+          }
+        },
+        {
+          "scene": "black_hole",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {}
+        }
+      ],
+      "title_en": "Our Own Black Hole"
+    }
+  ],
+  "shorts": [
+    {
+      "slug": "shadow-photo",
+      "title_en": "How Do You Photograph Something Invisible?",
+      "sources": [
+        "eso",
+        "m87"
+      ],
+      "lines": [
+        {
+          "ur": "یہ picture لینا ناممکن ہونا چاہیے تھا۔",
+          "en": "This picture should have been impossible.",
+          "hi": "ये पिक्चर लेना नामुमकिन होना चाहिए था।"
+        },
+        {
+          "ur": "کیونکہ black hole سے روشنی باہر نہیں آتی۔ تو camera دیکھے گا کیا؟",
+          "en": "No light comes out of a black hole. So what is there for a camera to see?",
+          "hi": "क्योंकि ब्लैक होल से रोशनी बाहर नहीं आती। तो कैमरा देखेगा क्या?"
+        },
+        {
+          "ur": "جواب ہے، اس کا سایہ۔ اس کے گرد گرم gas چمکتی ہے، اور بیچ میں اندھیرا رہ جاتا ہے۔",
+          "en": "The answer: its shadow. Hot gas glows around it, leaving darkness in the middle.",
+          "hi": "जवाब है, उसका साया। उसके गिर्द गर्म गैस चमकती है, और बीच में अँधेरा रह जाता है।"
+        },
+        {
+          "ur": "لیکن یہ سایہ اتنا دور تھا کہ دیکھنے کے لیے زمین جتنی بڑی telescope چاہیے تھی۔",
+          "en": "But it was so far away that seeing it took a telescope the size of the Earth.",
+          "hi": "लेकिन ये साया इतना दूर था कि देखने के लिए ज़मीन जितनी बड़ी टेलीस्कोप चाहिए थी।"
+        },
+        {
+          "ur": "تو دنیا بھر کی آٹھ telescopes نے ایک ساتھ آسمان کی طرف دیکھا۔",
+          "en": "So eight observatories around the world looked at the sky together.",
+          "hi": "तो दुनिया भर की आठ टेलीस्कोप्स ने एक साथ आसमान की तरफ़ देखा।"
+        },
+        {
+          "ur": "اور دو ہزار انیس میں ساڑھے پانچ کروڑ light-years دور کا وہ اندھیرا سب کے سامنے تھا۔",
+          "en": "And in 2019 that darkness, 55 million light-years away, was there for everyone to see.",
+          "hi": "और दो हज़ार उन्नीस में साढ़े पाँच करोड़ लाइट ईयर्स दूर का वो अँधेरा सब के सामने था।"
+        },
+        {
+          "ur": "وہ کتنا بڑا تھا؟",
+          "en": "How big was it?",
+          "hi": "वो कितना बड़ा था?"
+        },
+        {
+          "ur": "اس کا weight؟ ساڑھے چھ ارب سورجوں جتنا۔",
+          "en": "And its mass? Six and a half billion Suns.",
+          "hi": "उसका वेट? साढ़े छह अरब सूरजों जितना।"
+        }
+      ],
+      "shots": [
+        {
+          "scene": "black_hole",
+          "cam": 0,
+          "weight": 1.2,
+          "params": {}
+        },
+        {
+          "scene": "infall",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {}
+        },
+        {
+          "scene": "globe",
+          "cam": 0,
+          "weight": 1.1,
+          "params": {
+            "links": true,
+            "lon": -75,
+            "lat": 5,
+            "markers": [
+              {
+                "label": "Hawaii",
+                "lat": 19.8,
+                "lon": -155.5
+              },
+              {
+                "label": "Chile",
+                "lat": -23.0,
+                "lon": -67.7
+              },
+              {
+                "label": "Spain",
+                "lat": 37.1,
+                "lon": -3.4
+              },
+              {
+                "label": "Arizona",
+                "lat": 32.7,
+                "lon": -109.9
+              }
+            ]
+          }
+        },
+        {
+          "scene": "black_hole",
+          "cam": 1,
+          "weight": 0.8,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "slug": "vacuum-myth",
+      "title_en": "Black Holes Do Not Suck Everything In",
+      "sources": [
+        "nasa",
+        "nobel"
+      ],
+      "lines": [
+        {
+          "ur": "سوچیں، ابھی اسی وقت سورج کی جگہ اتنے ہی weight کا ایک black hole آ جائے۔ کیا زمین اس میں گر جائے گی؟",
+          "en": "Imagine that right now a black hole of the same mass replaced the Sun. Would Earth fall in?",
+          "hi": "सोचें, अभी इसी वक़्त सूरज की जगह इतने ही वेट का एक ब्लैक होल आ जाए। क्या ज़मीन उसमें गिर जाएगी?"
+        },
+        {
+          "ur": "زیادہ تر لوگ کہیں گے، ہاں۔ لیکن جواب ہے، نہیں۔",
+          "en": "Many people would say yes. But the answer is no.",
+          "hi": "ज़्यादातर लोग कहेंगे, हाँ। लेकिन जवाब है, नहीं।"
+        },
+        {
+          "ur": "NASA کہتا ہے کہ black hole کوئی vacuum cleaner نہیں ہے جو ہر چیز کھینچ لے۔",
+          "en": "NASA says a black hole is not a vacuum cleaner that sucks everything in.",
+          "hi": "नासा कहता है कि ब्लैक होल कोई वैक्यूम क्लीनर नहीं है जो हर चीज़ खींच ले।"
+        },
+        {
+          "ur": "دور سے وہ اتنا ہی کھینچتا ہے جتنا اسی weight کا کوئی ستارہ۔",
+          "en": "From far away it pulls only as much as a star of the same mass.",
+          "hi": "दूर से वो उतना ही खींचता है जितना उसी वेट का कोई सितारा।"
+        },
+        {
+          "ur": "پھر زمین کا کیا ہوگا؟",
+          "en": "Then what would happen to Earth?",
+          "hi": "फिर ज़मीन का क्या होगा?"
+        },
+        {
+          "ur": "تو زمین چپ چاپ اپنے راستے پر گھومتی رہے گی۔ بس اندھیرا ہوگا، اور بہت سردی۔",
+          "en": "So Earth would quietly keep circling. It would just be dark, and very cold.",
+          "hi": "तो ज़मीन चुप चाप अपने रास्ते पर घूमती रहेगी। बस अँधेरा होगा, और बहुत सर्दी।"
+        },
+        {
+          "ur": "خطرہ تب ہے جب آپ بہت پاس چلے جائیں۔",
+          "en": "The danger comes only if you go too close.",
+          "hi": "ख़तरा तब है जब आप बहुत पास चले जाएँ।"
+        },
+        {
+          "ur": "کیونکہ ایک حد کے بعد، روشنی بھی واپس نہیں آتی۔",
+          "en": "Because past a certain boundary, even light does not come back.",
+          "hi": "क्योंकि एक हद के बाद, रोशनी भी वापस नहीं आती।"
+        }
+      ],
+      "shots": [
+        {
+          "scene": "black_hole",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {}
+        },
+        {
+          "scene": "globe",
+          "cam": 0,
+          "weight": 0.8,
+          "params": {
+            "lon": 70,
+            "lat": 15,
+            "markers": []
+          }
+        },
+        {
+          "scene": "spacetime",
+          "cam": 0,
+          "weight": 1.1,
+          "params": {}
+        },
+        {
+          "scene": "black_hole",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    }
+  ],
+  "id": "seeing-the-unseeable-black-holes",
+  "category_slug": "science-universe",
+  "title_en": "Black Holes: How We Saw the Unseeable",
+  "title_hi": "जिसे देखा नहीं जा सकता, उसकी तस्वीर कैसे बनी?",
+  "summary_en": "A black hole gives off no light at all. This film shows the four clues that gave black holes away: orbiting stars, glowing gas, ripples in space, and finally a picture of a shadow.",
+  "keywords": [
+    "Black Hole",
+    "بلیک ہول",
+    "Event Horizon Telescope",
+    "Sagittarius A*",
+    "M87",
+    "Space Science",
+    "Urdu Documentary"
+  ],
+  "origin": "curated",
+  "replaces": [
+    "doc2-20261224-science-univ-e0aff8b7"
+  ],
+  "subject": "Black hole"
+}

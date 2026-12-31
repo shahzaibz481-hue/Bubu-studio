@@ -18,6 +18,8 @@ from typing import Any
 
 from PIL import Image, ImageChops, ImageEnhance, ImageFilter
 
+from documentary_v2.slicing import shard_range
+
 
 @functools.lru_cache(maxsize=4)
 def _vignette(size: tuple[int, int]) -> Image.Image:
@@ -28,16 +30,23 @@ def _vignette(size: tuple[int, int]) -> Image.Image:
 CURVE = [min(255, max(0, int(255 * ((x / 255) + .16 * ((x / 255) - .42) * 4 * (x / 255) * (1 - x / 255))))) for x in range(256)] * 3
 
 
-def grade(im: Image.Image, fade: float = 1.0) -> Image.Image:
-    """Filmic finishing: contrast curve, colour, soft highlight bloom, vignette and fades."""
-    im = ImageEnhance.Color(im.convert("RGB").point(CURVE)).enhance(1.52)
+def grade(im: Image.Image, fade: float = 1.0, colour: float = 1.52, tint: tuple[float, ...] = (1, 1, 1), credit: str = "") -> Image.Image:
+    """Filmic finishing: contrast curve, colour, soft highlight bloom, vignette and fades. `tint` is the film's own colour, `credit` names who made a picture."""
+    im = ImageEnhance.Color(im.convert("RGB").point(CURVE)).enhance(colour)
+    if tuple(tint) != (1, 1, 1): im = im.point([min(255, round(v * k)) for k in tint for v in range(256)])
     small = im.resize((im.width // 4, im.height // 4), Image.BILINEAR).point(lambda v: int(max(0, v - 178) * .62)).filter(ImageFilter.GaussianBlur(im.height / 130))
     im = ImageChops.multiply(ImageChops.screen(im, small.resize(im.size, Image.BILINEAR)), _vignette(im.size))
+    if credit: write_credit(im, credit)
     return im if fade >= .999 else ImageEnhance.Brightness(im).enhance(max(0.0, fade))
 
 
-def shard_range(total: int, shard: int, shards: int) -> tuple[int, int]:
-    return total * shard // shards, total * (shard + 1) // shards
+def write_credit(im: Image.Image, text: str) -> None:
+    """Small, at the top of a wide film, inside the part that phone versions keep, and under the subtitles on a phone film."""
+    from PIL import ImageDraw
+    from documentary_v2.graphics import font
+    W, H = im.size; d = ImageDraw.Draw(im); f = font(max(9, round(min(W, H) * .024)), text="A"); edge = {"font": f, "fill": (235, 230, 220), "stroke_width": max(1, H // 700), "stroke_fill": (12, 10, 8)}
+    if W > H: d.text((min(W * .985, W / 2 + H * .655), H * .025), text, anchor="ra", **edge)
+    else: d.text((W / 2, H * .795), text, anchor="ma", **edge)
 
 
 def fade_at(shot: dict[str, Any], f: int, fps: int) -> float:
@@ -47,22 +56,43 @@ def fade_at(shot: dict[str, Any], f: int, fps: int) -> float:
     return min(1.0, k)
 
 
+ACTED = ("cabin", "control_face")          # skin is not made more colourful than it is
+
+SMALL = 75          # per cent. The finer scenes are drawn smaller and enlarged with care: side by side no difference is seen (castle, 29 December), and a frame takes 37 seconds instead of 65
+
+SMALL_LONG = (60, 75)      # the same for a film of 18 to 20 minutes, which has to be drawn in one night: finer scenes, and pictures and charts. Compared side by side on 29 December: 33 seconds a frame became 21, 17 became 11, and no difference is seen
+
+
+def size_of(plan: dict[str, Any], fine: bool) -> int:
+    """Per cent of the full size at which a frame of this video is drawn."""
+    if plan.get("percent"): return int(plan["percent"])          # a clip for judging a look
+    if min(plan["width"], plan["height"]) < 1080: return 100
+    return SMALL_LONG[not fine] if sum(x["frames"] for x in plan["shots"]) > 900 * plan["fps"] else SMALL if fine else 100
+
+
+def full_size(im: Image.Image, w: int, h: int) -> Image.Image:
+    im = im.convert("RGB"); return im if im.size == (w, h) else im.resize((w, h), Image.LANCZOS).filter(ImageFilter.UnsharpMask(1.2, 70, 2))
+
+
 def render(plan: dict[str, Any], a: int, b: int, out: Path, deadline: float | None = None) -> int:
     """Render global frames [a, b); returns how many are still missing."""
     import bpy
-    from documentary_v2 import scenes
+    from documentary_v2 import cinema, scenes
+    from documentary_v2.finer import finish, needs
     out.mkdir(parents=True, exist_ok=True); start = 0; missing = 0
     for shot in plan["shots"]:
         n = shot["frames"]; todo = [f for f in range(max(a, start), min(b, start + n)) if not valid_frame(out / f"f_{f:06d}.jpg")]
         if todo:
+            fine = bool((shot.get("params") or {}).get("fine")) and not shot["scene"].startswith("pic_")
             stage = scenes.build(shot, n, plan["fps"], plan["width"], plan["height"], out / "cache")
-            t0, done = time.time(), 0
+            bpy.context.scene.render.resolution_percentage = size_of(plan, fine)
+            t0, done, blurred = time.time(), 0, bool((shot.get("params") or {}).get("blur") or fine and needs(shot).get("cinema"))
             for f in todo:
                 if deadline and time.time() > deadline: missing += len(todo) - done; break
-                stage.update(f - start); raw = out / "raw.png"
+                stage.update(f - start) if not blurred else cinema.motion(stage, f - start); raw = out / "raw.png"
                 bpy.context.scene.render.filepath = str(raw); bpy.ops.render.render(write_still=True)
-                tmp = out / f"f_{f:06d}.tmp.jpg"
-                grade(Image.open(raw), fade_at(shot, f - start, plan["fps"])).save(tmp, quality=96, subsampling=0); tmp.replace(out / f"f_{f:06d}.jpg"); done += 1
+                tmp = out / f"f_{f:06d}.tmp.jpg"; big = full_size(Image.open(raw), plan["width"], plan["height"])
+                grade(finish(big) if fine or blurred else big, fade_at(shot, f - start, plan["fps"]), 1.0 if shot["scene"].startswith("pic_") else 1.18 if shot["scene"] in ACTED else 1.26 if (shot.get("params") or {}).get("person") else 1.52, plan.get("tint") or (1, 1, 1), (shot.get("params") or {}).get("credit", "")).save(tmp, quality=96, subsampling=0); tmp.replace(out / f"f_{f:06d}.jpg"); done += 1
             print(f"[render] {shot['id']} {shot['scene']}: {done}/{len(todo)} frames, {(time.time() - t0) / max(1, done):.1f}s each", flush=True)
         start += n
     return missing

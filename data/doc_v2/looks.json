@@ -1,0 +1,5283 @@
+[
+  {
+    "pid": "doc2-20261225-business-bil-65565d7f",
+    "pack_id": "dutch-east-india-company-voc",
+    "title": "VOC: The Company With Its Own Army",
+    "palette": "",
+    "ways": "",
+    "scenes": [
+      "archive",
+      "factory",
+      "globe",
+      "modern_city",
+      "mountains",
+      "ocean_ship"
+    ],
+    "pictures": [],
+    "marks": [
+      "e640e302f102f980fdc0f140f2c0f0c0f160f240e660e260e060e17384612644",
+      "c900cd80cc88e4e8f4a0f320f2e0f0a0f1a0f320e730e730e230e434c5b0c030",
+      "74803ea03ca0b4d0f290f2b0f2b0f2d0f290e2b0c6a0e698e318e018c41cc61b",
+      "cd818d898d05ad60bf109311ef0c7302b3304732af35aa3aae32d724d4c184e3",
+      "1da23f8137381f0b1f110f203f21df08d318db18db182b4e3a993e903aa01ab0",
+      "88c30be37843a243a84fa06387e31f84bf403fe03aa01ac03b007b18da60ccc0",
+      "bcb059305930583100310ff03fd83fc13f423760372077b0b780b600300c3060",
+      "c64cc60dca09834900080008184c3e04376277606f606d70fd70df10f9f00ff8",
+      "a40065003900ca00e980ecc0ec66e066f063f023e012c003c801800d80328027",
+      "ed00ed0079005a00c980c840e866e067e027f031e213c40dc80c800e800c801b",
+      "db00cb00fb00b200d3c0d8e6d866c863e025f031f215e00cc81e881f903e803d",
+      "9a00da80f200b30092c094e3d863d125e036f01bf22ee03ec43fc83f903f903e",
+      "f0f0c8f878d0f8c0f8c0f8e1f860f860f960f8e0f4c0fcc034c03cc234c336c3",
+      "c8e14861f861fc61fc63f8e0f868f970f170e870f0e0fcc0fcc0bc60dc607042",
+      "d834d83cf838fc38f9f8f038f098f0d8b038f0f0f0c0f9b0f930f930d8309830",
+      "a6a6e6a3e401a141a761e739d1d9c0f90e1d7f036ee179f13dc11f835f224f50",
+      "928194859c419e718371a1f1043b0c077b00f720ee78fcf87df13ee15f604dc4",
+      "b058da30ca10cf40df40ee16ef34ef4c9f4ca754e7347734475447544654d334",
+      "6c99ee99ae99aa99ab99f699ee906e90af908f808b18af186b984b984b984c98",
+      "bac0b2c0b2c03ec13ac37ac25ac65e4c9b8cdb989798bb18b7183f1837982498",
+      "f4e0d6e0d6e0d4e0a6e0ee20f700e680f700cf00ed00f700df00c520f7604760",
+      "05e1b66162216325606141f10fb133c43f403f603ba03b803b00db08da2018e0",
+      "bb9131913190b01000340ff83fc83fe13f6337603770f7a0b788b6203004701c",
+      "cce9cc69cc699029b008388a6ccc6eccef606f6077616d70e770f350ddc0fd0c",
+      "fc60f350c25064589649d440625133553141752736711093aa53ce918ca18cc1",
+      "fe60f260f358ce58a4593541d379a159b90434b03234aa5d8919e54ce654e644",
+      "fc40f260f250cad0c47369633131a5a9a8101a1095348e59c0b4f9d0f352a371",
+      "b040b6005600a0006c00fe802600265026400650064046404640260026906680",
+      "004006004600a600e600f6007600564036801690069006808680269026906680",
+      "004006804600a6006e00dc00ec00440024902490069046808690468046904690",
+      "000006008600c6005600ee40d600a64056c026800680068046808680c680c690",
+      "fd00e740e70afa88798c9900bb14fb07f903dc203c406260e270726260c061c4",
+      "f100f900f760cd40edc579088b08ad40ed502db4e02b3320c228606020602158",
+      "c980e530f720f4a0fca09da09da1dd228c8af630c23080303032b030c0f6c073",
+      "53355925496d455d455557955695561d551575b1b4b09924b330617162b1e698",
+      "73355925492d454d555557155695561557157590c4988411e73367336713671b",
+      "e240e2ccf8c8fc80fc80bcc0f8c0f870c0666037b01ca00060004000c000c000",
+      "f250e642f2c8fcc8fc809cc0f8e0f870e070e033b01eb0046000e00080008000",
+      "f268f249f243fa4cfc80fcc0d8e0f860f070e033a01ba0065000c00080008000",
+      "f980c3004320fb08ad848d849d157f01f900fd209cb43c702271326e724060e1",
+      "f100ff40be409a89f98919183b589b184914f8be3820e230f270606060600660",
+      "b920ff20f720f4606d803928cd213d462d4ab33070286039303eb02361cc0366",
+      "53ec136e53ebf22bd09b72c272c661c600763e0e7f827de23d821f221e440d30",
+      "9f0e9f0a9f009f18df06df05df05df3d1f0f7f017c6179f17de13ec35f826f08",
+      "90839a309b24db8c838ca1cc243e1c067b00f700ee78fcf079f13ee15f404fc4",
+      "c000f0001f0c00c701e20ce08ce082e288e288e288e09b2098648cc006c206c2",
+      "8000860063f0600c600c60cc60cc600c608c608c608c21a4298460ec406c4060",
+      "0c00d2c0f8782d018c058c198c192c110c018c118c19642844304c350c2c280c",
+      "0180c018fa0c018031803183398321802180218011847c867886318431863501",
+      "80002d000c18d018d318d398d398d258d2189218921833189398831881388120",
+      "8f60ac206c204e22402201f01ff03fc23f44376037b037807700db0cd8205860",
+      "d310d71257105110001033dc31d837c4376177616f6073306e6067006084601c",
+      "f81ce4f8bce0fcc0fcc0f8c0f8e0f8e0f860f960f8c0fcc0c0f2cece8cf3c1f8",
+      "c8e028e0f8e0f8c0f8c1f8e0f960f960f960f0e0f0c0fcc0fcc074e746e002c3",
+      "ec64fc7cfc78fc78f838f838f078f030b1d8f1f8f8b8f998f9d0f9e039383838",
+      "a38fc35a4a1a2b082b696b488d54b35437107750265c269d6ed44ac54cc46ce1",
+      "b582db425b62d3229d609f445f241f641d251b251b659e45346a246a246a1862",
+      "fd70fb3ab32a9d849d249f249d34f724fd2cf730f770f730fc98f8a474a8cc48",
+      "338033c009c00fc20fc00fc02fc12fc06dc07de06ec04ec0dcc09dc01cd20dd2",
+      "938c8ec88f448f848f849fc61fc61de41ec05ec09a409ac19cc8ccc38cd30dcd",
+      "7a836f032d822fc326c337c33ec31ec33b433b433ac33cc33ec3cc93cc89cd83",
+      "fcc0e4d0e450f218ca2918ac90d4e4d0e6c43e12e4a57074f852f8516cd54c95",
+      "fd00f8c0e4d8c450a150d8355850e26ce664be58ea54e07aed69e86de664b664",
+      "fc00f8c0e8d0ec10611091321858f640e652df105b12e8306831e8307232d231"
+    ]
+  },
+  {
+    "pid": "doc2-20261226-hidden-world-711a4be7",
+    "pack_id": "krakatoa-loudest-sound",
+    "title": "Krakatoa: The Loudest Sound in History",
+    "palette": "",
+    "ways": "",
+    "scenes": [
+      "archive",
+      "globe",
+      "mountains",
+      "ocean_ship"
+    ],
+    "pictures": [],
+    "marks": [
+      "e6c0f6c0f8c0fc80fc80fcc0f9c0f9f0e3e0c3e0c7f013e02b407640de007400",
+      "e240e6c0fac0fcc0fc80fcc0f8c0f9e0f3f0e3f0c7f093f03ba07e00ec005c00",
+      "f240f2c0fec0fac0fc80fcc0f8e0f9e0f1f0e3f087f093f032a07e40bc80dc00",
+      "f660f240f2c0fec0fc80fcc0fce0f9e0f1f0e3f0e7f08bf0156076006c80b800",
+      "fd00e3004700fb086d8c1d047d04fb03fd00bc001c60606c6266724660c160cc",
+      "f100f340f7408d50ed8939198b119d406d585cbce8203320f220e060204340c3",
+      "9da0ff20f720f4a0ec806da19da1ec051c87b230f330202c3030306cb16f8cf1",
+      "e32ee30ef70cd60cc68c8c8e0d860d840f850f8707870cc70587078f138f1b8e",
+      "e30ee38ef70ec70ccd048ec60ec60ac60fc50fc70fc7064706c707c703cf13ce",
+      "e78ce78ee58eee84ce84cf448b460bc60fc40fc70fc30f070f0705e707e706c7",
+      "2d044d063401b409b89858f8dcc89cc18c620c73069b8207830381c08070801c",
+      "b906e90da40bb498b8b8f8f8f8c1dc61cc638cbb86898625830181e28071800e",
+      "db0fd9096d09649870b9f8e8f8c1b8619c71cc398c4c9646932a81e38071801f",
+      "b20bb20bd9186939e0f8f0e1f8c1f861b8713c3c8c469c4f072f032301f1023f",
+      "360b3218d919c938e8e8f0c070e17860f834381f5c676c6f9735839311b10233",
+      "7c20f3a0f520fe60fe70f870fcd8f8dcf1cce277466308a03880f800ec00b400",
+      "fc20e7a0e520fe60fe70f870fcf8f8dcf1ccf3f6c673886118207880fa80dc00",
+      "62e0e202e1067988bdc0b1407340f0c0f160e240e6926262c070a45be44c8646",
+      "894089808dcce1f8f560f160f1e0f5e0f160c760e730c7328272cc27c670c068",
+      "3008000800e0004000c000c000e000600060006010c000c0c0e0c0c084c0c060",
+      "f0f0c8f0f8f0f8c0fcc0f8e0f860f960f960f8e0f4c0f4c038c030f222c13ed2",
+      "cc614861fce1fc61f863f860f870f930f170e930f0f0fcc0fcc0f061e6603a44",
+      "6836f83cf87cfc6cf0fcf038f038f030d130f1f0f8e0f960f960f960d9305c30",
+      "fac0fe80fcc0e4c089c1998293c487c0878107e12fc1b3e07f40fe00fd00bd00",
+      "fa42fe80fcc0ecc08dc099c093c287e087a00fe03f607bc0ffe0fe40fe007c00",
+      "fac0f880fcc0fcc0c9e091c033e027e007e01fc01fe05be07fe0bf00fe40ff40",
+      "fec0fe80f8c4fcc0f9e089e033e137e107f00fd01fe03f60bfe0ffc07f805f00",
+      "0760ac60e8616c27686101f11fb13fc43f403f6037a03b807b00db08d820d8e0",
+      "6d51dd51dd50d410041424f03ed83fc03361376073e073b073e06f8060846834",
+      "004040c020c00880008000c080c00060c062d008400000000000000000000000",
+      "e250e6c4f8c8fc80fcc0bcc0f8c0f870e073f035e00cb004a000900040000400",
+      "f258e240f240f8c8fc80fcc0d8e0f860f070f031f004e0043001a00000004000",
+      "f668f268f241fac4fc80fcc0d8e0f860f070f031f012e0046001400000008000",
+      "00000c002c00e0007800f800500030003000100010001000102009c889488900",
+      "20208c008d00b000f400f00050009080310013201320132013000b4089609920",
+      "00202c408c00a060b0607860b0603360336023601360136413600b6019601964",
+      "00000d404d0060607060f860f06093603360536013601b6013601b6019605964",
+      "00100d000d00206068606860f0605360536093201364036023640b6089641964",
+      "8fc0cfc0cfc44cc40ec00f2017c316c10cc10dc00de00fe00fe00fe04fc46fc0",
+      "e7d0e7c0e6c9eec1cf81d780d6c096c096c096c09fc09fc48fc00fc40feccfe0",
+      "efccf6ccfec67e867786f2c4f6c666c266c267c34fc34fc32fc31fe31ff37796",
+      "38c0c300c335ab082d888d849d063f0bf900ec819cb03452316c324e3278b0e0",
+      "fd00f74063400a92cd906d11cd103b10cd14ecb03c20f918f370b040f0c00660",
+      "f180f320f320b4cacd803d842d8cc4ce1c127038f9b97038100f1040d166b362",
+      "be60fc40fc90f990d2a2c6a426809e80668166493a4c198a9900f83c62388610",
+      "cc40edd0fdd0ff10fb405a504f5123541ce09ca0cc187c1d181410d28001c100",
+      "0c30e1a0e5a0fc20fa30f830fc18f81ca80e2007600180000000000000001000",
+      "1ca0e3a0e500fc20fe30f030fc18f81cf80c28076003c0010000000000000000",
+      "7060e20371067988bd80b1c0f340f0c0f1e0f36076c1e271c84cc44ee4c2c541",
+      "ccc0c190c18cf1d0f5607160f1e0f560f160f3607529c669c030613844e83464",
+      "30831e801ee086f0fad0fa90f2b0f2f0f2d0e2b0c6b08629339c70342c1c6656",
+      "a30683060704070f0f070f870f870c870e8f0f8e0786978617c613867b86cb87",
+      "8306079607850f870f070f870d870e870ec70b868f86978617c613c663c64bc7",
+      "070607860f840f870f870d870e870f870f470f460fc68f868786078667e647c7",
+      "07860f860fc40f871f871d871fc71f8715870d860d868fc68fc607c667a6c7e7",
+      "000030000f8441e74061c9204d20c460c060c46084614c624c624e620e628a61",
+      "0400f2407c600c1f4c03642d64349c1b0c038c034c29a431a431cc2d0c2c280d",
+      "000018004fc34071a170a9906e90e270e43064302170af112e31266103610340",
+      "080080c0f0f01d234d074c33ac319d331d2399239811c8704861d82948296809",
+      "004030060e034060cc60cc60ce60c961c860c86144605c271e23446104e10480",
+      "1800e0c020c018031803183398331821182398211823c8d0c8e4d83158397019",
+      "7802fe18e063766372f063b2f7bcf7bca7b7a372e372c531cd34cf26c692c71d",
+      "78067e18f769f660e6f2e7b2c7bae7baa7bba330cb31cb31cd34c51686b69691",
+      "f906780c7e39e769e6e1e7b9c7b9a7bfa7bf479b4b28cb309b389d3295128523",
+      "fe00f206f00cec68e661e7b987b9efb54fbd4f9dc799932a9b301b380b322d10",
+      "1c30f9a0f4a0fe60fe70f870fcf8f8dcf1cc9366866000a03880ec00bc00d800",
+      "7e30f5a0f3a0ff20fe70f870fcf8f8dcf9cc9376826080203880f880ec80b400",
+      "7d20e720ed20fe60fe70f870fcf8f9dcf1ccb3760460002018807880ec00ac00",
+      "fd20efa0ef00fe60fe70f870fcf8f8dcf1ccb3f624720860182078807a80dc00",
+      "fda0ef20fb20fe60fe70fcf0fcf8f9d8f1cc33d627720a6018003c80bc80f480",
+      "f0f0c8f0f8d0f8c0f8c0f8e0f860f860f960f8c0f4c0fcc034c038f21ac10ecc",
+      "cc616c61fce1fc61f863f860f870f970f170e970f0f0fcc0fcc0d461ec659a46",
+      "7876e87cf86cfe6cf0fcf03cf038f130d130f0f0f8e0f960f960f960e8601c70",
+      "8f808f888f800f401f411da31de31ee316e316e016e046c04de04fa047a046b0",
+      "c790c792ef028f809f801d821cc016c016c0164117c01ec00e800fa08f920b52",
+      "f398f788e708eb88cc80dc80da409a40934097409fc49ec41e841f94cf54cf44",
+      "fb8cf7867f867b867c84fe066b425b425b434bc34fc31f831f831f574f0646a6"
+    ]
+  },
+  {
+    "pid": "doc2-20261226-hidden-world-f2467d59",
+    "pack_id": "krakatoa-loudest-sound-4",
+    "title": "Krakatoa: The Loudest Sound in History",
+    "palette": "ember",
+    "ways": "pic_wall+pic_table",
+    "scenes": [],
+    "pictures": [
+      "John Webber Plate XV View in the Island of Cracatoa",
+      "Rhyodacite pumice (late August 1883 eruption of Krakatoa Volcano, Indonesia; collected at Takwa Beach, coastal Kenya, eastern Africa) 1",
+      "Krakatoa eruption lithograph",
+      "The Scream",
+      "Houghton 71-1250 - Krakatoa, twilight and afterglow",
+      "AMH-8034-KB View of Gunung Api",
+      "The island and volcano of Krakatoa, Strait of Sunda, submerged during the late eruption LCCN2002714721",
+      "Rhyodacite pumice (late August 1883 eruption of Krakatoa Volcano, Indonesia; collected floating in the ocean)",
+      "Explosion du (volcan) Krakatoa (Pacific) - btv1b53197665p",
+      "Explosion du (volcan) Krakatoa (Pacific) - btv1b531976647",
+      "Le Krakatoa en éruption (CNews) - btv1b532112022",
+      "Houghton 71-1250 - Krakatoa, 1883 eruption",
+      "Herald-krakatoa",
+      "Krakatoa eruption 2008",
+      "Krakatoa, Indonesia Tanah Airku, p12",
+      "Anak Krakatau (Anak Krakatoa), Indonesia - 12 May 2023 (52891922902)",
+      "New eruption at Krakatoa Volcano ESA23939618",
+      "Anak Krakatau with some activity visible, Indonesia - April 13th, 2020 (49771127913)",
+      "Anak Krakatau eruption by Sentinel-3 ESA525525"
+    ],
+    "shots": [
+      [
+        {
+          "scene": "pic_depth",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p07.jpg",
+            "credit": "Miscellaneous Items in High Demand, PPOC,, public domain, Wikimedia Commons",
+            "tone": [
+              0.761,
+              0.318,
+              0.169
+            ],
+            "mood": "embers"
+          }
+        },
+        {
+          "scene": "pic_wall",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p02.jpg",
+            "credit": "James St. John, CC BY 2.0, Wikimedia Commons",
+            "tone": [
+              0.761,
+              0.318,
+              0.169
+            ],
+            "mood": "embers",
+            "more": [
+              "look/p01.jpg",
+              "look/p07.jpg",
+              "look/p16.jpg",
+              "look/p17.jpg"
+            ]
+          }
+        },
+        {
+          "scene": "pic_table",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p08.jpg",
+            "credit": "James St. John, CC BY 2.0, Wikimedia Commons",
+            "tone": [
+              0.761,
+              0.318,
+              0.169
+            ],
+            "mood": "embers",
+            "more": [
+              "look/p01.jpg",
+              "look/p07.jpg",
+              "look/p16.jpg",
+              "look/p17.jpg"
+            ]
+          }
+        },
+        {
+          "scene": "pic_depth",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p06.jpg",
+            "credit": "Pieter de Hondt / Jakob van der Schley, public domain, Wikimedia Commons",
+            "tone": [
+              0.761,
+              0.318,
+              0.169
+            ],
+            "mood": "embers"
+          }
+        }
+      ],
+      [
+        {
+          "scene": "pic_depth",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p01.jpg",
+            "credit": "John Webber (1751-1793, public domain, Wikimedia Commons",
+            "tone": [
+              0.761,
+              0.318,
+              0.169
+            ],
+            "mood": "embers"
+          }
+        },
+        {
+          "scene": "terrain",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "file": "look/ground120.npz",
+            "land": "tropic",
+            "label": "Krakatoa",
+            "credit": "Terrain Tiles (Mapzen, SRTM, GMTED2010, ETOPO1)",
+            "plume": false,
+            "sky": "dusk",
+            "rings": false,
+            "accent": [
+              0.9509803921568627,
+              0.39705882352941174,
+              0.21078431372549022
+            ]
+          }
+        },
+        {
+          "scene": "pic_depth",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p19.jpg",
+            "credit": "European Space Agency, Attribution, Wikimedia Commons",
+            "tone": [
+              0.761,
+              0.318,
+              0.169
+            ],
+            "mood": "embers"
+          }
+        },
+        {
+          "scene": "map3d",
+          "cam": 0,
+          "weight": 1.6,
+          "params": {
+            "center": [
+              -3.5,
+              107
+            ],
+            "span": 26,
+            "highlight": [
+              "Indonesia"
+            ],
+            "markers": [
+              {
+                "label": "Krakatoa",
+                "lat": -6.1,
+                "lon": 105.4,
+                "main": true
+              },
+              {
+                "label": "Jakarta",
+                "lat": -6.2,
+                "lon": 106.8,
+                "offset": [
+                  4.5,
+                  -1.5
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      [
+        {
+          "scene": "pic_depth",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p12.jpg",
+            "credit": "Krakatoa Committee of the Royal Society, G., public domain, Wikimedia Commons",
+            "tone": [
+              0.761,
+              0.318,
+              0.169
+            ],
+            "mood": "embers"
+          }
+        },
+        {
+          "scene": "pic_wall",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p13.jpg",
+            "credit": "Los Angeles Herald, public domain, Wikimedia Commons",
+            "tone": [
+              0.761,
+              0.318,
+              0.169
+            ],
+            "mood": "embers",
+            "more": [
+              "look/p01.jpg",
+              "look/p03.jpg",
+              "look/p04.jpg",
+              "look/p05.jpg"
+            ]
+          }
+        },
+        {
+          "scene": "pic_depth",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p14.jpg",
+            "credit": "Thomas.Schiet, public domain, Wikimedia Commons",
+            "tone": [
+              0.761,
+              0.318,
+              0.169
+            ],
+            "mood": "embers"
+          }
+        },
+        {
+          "scene": "pic_depth",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p04d.jpg",
+            "credit": "Edvard Munch, public domain, Wikimedia Commons",
+            "tone": [
+              0.761,
+              0.318,
+              0.169
+            ],
+            "mood": "embers"
+          }
+        }
+      ],
+      [
+        {
+          "scene": "pic_depth",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p09.jpg",
+            "credit": "Pacific and Atlantic (Agence photographique)., public domain, Wikimedia Commons",
+            "tone": [
+              0.761,
+              0.318,
+              0.169
+            ],
+            "mood": "embers"
+          }
+        },
+        {
+          "scene": "terrain",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "file": "look/ground28.npz",
+            "land": "tropic",
+            "label": "Krakatoa",
+            "credit": "Terrain Tiles (Mapzen, SRTM, GMTED2010, ETOPO1)",
+            "plume": true,
+            "sky": "day",
+            "rings": true,
+            "accent": [
+              0.9509803921568627,
+              0.39705882352941174,
+              0.21078431372549022
+            ]
+          }
+        },
+        {
+          "scene": "pic_table",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p10.jpg",
+            "credit": "Pacific and Atlantic (Agence photographique)., public domain, Wikimedia Commons",
+            "tone": [
+              0.761,
+              0.318,
+              0.169
+            ],
+            "mood": "embers",
+            "more": [
+              "look/p09.jpg",
+              "look/p11.jpg",
+              "look/p16.jpg",
+              "look/p18.jpg"
+            ]
+          }
+        },
+        {
+          "scene": "bars",
+          "cam": 0,
+          "weight": 1.4,
+          "params": {
+            "title": "How far the blast was heard",
+            "values": [
+              160,
+              3110,
+              4800
+            ],
+            "labels": [
+              "Jakarta",
+              "Perth",
+              "Rodrigues"
+            ],
+            "unit": "km"
+          }
+        }
+      ],
+      [
+        {
+          "scene": "pic_depth",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p19d.jpg",
+            "credit": "European Space Agency, Attribution, Wikimedia Commons",
+            "tone": [
+              0.761,
+              0.318,
+              0.169
+            ],
+            "mood": "embers"
+          }
+        },
+        {
+          "scene": "terrain",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "file": "look/ground120.npz",
+            "land": "tropic",
+            "label": "Krakatoa",
+            "credit": "Terrain Tiles (Mapzen, SRTM, GMTED2010, ETOPO1)",
+            "plume": false,
+            "sky": "dusk",
+            "rings": true,
+            "accent": [
+              0.9509803921568627,
+              0.39705882352941174,
+              0.21078431372549022
+            ]
+          }
+        },
+        {
+          "scene": "pic_depth",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p11d.jpg",
+            "credit": "Central News (Agence photographique). Agence, public domain, Wikimedia Commons",
+            "tone": [
+              0.761,
+              0.318,
+              0.169
+            ],
+            "mood": "embers"
+          }
+        },
+        {
+          "scene": "pic_depth",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p13d.jpg",
+            "credit": "Los Angeles Herald, public domain, Wikimedia Commons",
+            "tone": [
+              0.761,
+              0.318,
+              0.169
+            ],
+            "mood": "embers"
+          }
+        }
+      ],
+      [
+        {
+          "scene": "pic_depth",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p17.jpg",
+            "credit": "European Space Agency, Attribution, Wikimedia Commons",
+            "tone": [
+              0.761,
+              0.318,
+              0.169
+            ],
+            "mood": "embers"
+          }
+        },
+        {
+          "scene": "timeline",
+          "cam": 0,
+          "weight": 1.4,
+          "params": {
+            "events": [
+              {
+                "when": "May 1883",
+                "label": "First ash cloud"
+              },
+              {
+                "when": "27 Aug 1883",
+                "label": "The great blast"
+              },
+              {
+                "when": "1920s",
+                "label": "New island rises"
+              },
+              {
+                "when": "2018",
+                "label": "Collapse and tsunami"
+              }
+            ]
+          }
+        },
+        {
+          "scene": "pic_wall",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p04.jpg",
+            "credit": "Edvard Munch, public domain, Wikimedia Commons",
+            "tone": [
+              0.761,
+              0.318,
+              0.169
+            ],
+            "mood": "embers",
+            "more": [
+              "look/p01.jpg",
+              "look/p16.jpg",
+              "look/p17.jpg",
+              "look/p18.jpg"
+            ]
+          }
+        },
+        {
+          "scene": "pic_table",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p16.jpg",
+            "credit": "Pierre Markuse, CC BY 2.0, Wikimedia Commons",
+            "tone": [
+              0.761,
+              0.318,
+              0.169
+            ],
+            "mood": "embers",
+            "more": [
+              "look/p01.jpg",
+              "look/p17.jpg",
+              "look/p18.jpg",
+              "look/p03.jpg"
+            ]
+          }
+        }
+      ],
+      [
+        {
+          "scene": "pic_depth",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p18.jpg",
+            "credit": "Pierre Markuse from Hamm, Germany, CC BY 2.0, Wikimedia Commons",
+            "tone": [
+              0.761,
+              0.318,
+              0.169
+            ],
+            "mood": "embers"
+          }
+        },
+        {
+          "scene": "terrain",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "file": "look/ground28.npz",
+            "land": "tropic",
+            "label": "",
+            "credit": "Terrain Tiles (Mapzen, SRTM, GMTED2010, ETOPO1)",
+            "plume": true,
+            "sky": "dusk",
+            "rings": true,
+            "accent": [
+              0.9509803921568627,
+              0.39705882352941174,
+              0.21078431372549022
+            ]
+          }
+        },
+        {
+          "scene": "pic_wall",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p05.jpg",
+            "credit": "Krakatoa Committee of the Royal Society, G., public domain, Wikimedia Commons",
+            "tone": [
+              0.761,
+              0.318,
+              0.169
+            ],
+            "mood": "embers",
+            "more": [
+              "look/p16.jpg",
+              "look/p17.jpg",
+              "look/p18.jpg",
+              "look/p19.jpg"
+            ]
+          }
+        },
+        {
+          "scene": "pic_depth",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p11.jpg",
+            "credit": "Central News (Agence photographique). Agence, public domain, Wikimedia Commons",
+            "tone": [
+              0.761,
+              0.318,
+              0.169
+            ],
+            "mood": "embers"
+          }
+        }
+      ],
+      [
+        {
+          "scene": "pic_depth",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p15.jpg",
+            "credit": "Uncredited, public domain, Wikimedia Commons",
+            "tone": [
+              0.761,
+              0.318,
+              0.169
+            ],
+            "mood": "embers"
+          }
+        },
+        {
+          "scene": "terrain",
+          "cam": 3,
+          "weight": 1.0,
+          "params": {
+            "file": "look/ground120.npz",
+            "land": "tropic",
+            "label": "",
+            "credit": "Terrain Tiles (Mapzen, SRTM, GMTED2010, ETOPO1)",
+            "plume": false,
+            "sky": "gold",
+            "rings": true,
+            "accent": [
+              0.9509803921568627,
+              0.39705882352941174,
+              0.21078431372549022
+            ]
+          }
+        },
+        {
+          "scene": "pic_table",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p03.jpg",
+            "credit": "Lithograph: Parker & Coward, Britain, public domain, Wikimedia Commons",
+            "tone": [
+              0.761,
+              0.318,
+              0.169
+            ],
+            "mood": "embers",
+            "more": [
+              "look/p01.jpg",
+              "look/p16.jpg",
+              "look/p17.jpg",
+              "look/p18.jpg"
+            ]
+          }
+        },
+        {
+          "scene": "pic_depth",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p02.jpg",
+            "credit": "James St. John, CC BY 2.0, Wikimedia Commons",
+            "tone": [
+              0.761,
+              0.318,
+              0.169
+            ],
+            "mood": "embers"
+          }
+        }
+      ],
+      [
+        {
+          "scene": "pic_depth",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p03.jpg",
+            "credit": "Lithograph: Parker & Coward, Britain, public domain, Wikimedia Commons",
+            "tone": [
+              0.761,
+              0.318,
+              0.169
+            ],
+            "mood": "embers"
+          }
+        },
+        {
+          "scene": "terrain",
+          "cam": 3,
+          "weight": 1.0,
+          "params": {
+            "file": "look/ground28.npz",
+            "land": "tropic",
+            "label": "",
+            "credit": "Terrain Tiles (Mapzen, SRTM, GMTED2010, ETOPO1)",
+            "plume": true,
+            "sky": "day",
+            "rings": false,
+            "accent": [
+              0.9509803921568627,
+              0.39705882352941174,
+              0.21078431372549022
+            ]
+          }
+        },
+        {
+          "scene": "pic_depth",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p16d.jpg",
+            "credit": "Pierre Markuse, CC BY 2.0, Wikimedia Commons",
+            "tone": [
+              0.761,
+              0.318,
+              0.169
+            ],
+            "mood": "embers"
+          }
+        },
+        {
+          "scene": "pic_depth",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p18d.jpg",
+            "credit": "Pierre Markuse from Hamm, Germany, CC BY 2.0, Wikimedia Commons",
+            "tone": [
+              0.761,
+              0.318,
+              0.169
+            ],
+            "mood": "embers"
+          }
+        }
+      ]
+    ],
+    "marks": [
+      "010f014f832f132f7137e927c43e48320833313d2319049f04cf041f261b0c3e",
+      "634f737fca6e047e586208372239409b048d012f0c1f0e3e206d040f441b4613",
+      "807e1062107f22b9423b019f082f0c174c7d009f1c1f4a7741b362eb62eb662b",
+      "c70cc38cc70cc70ce708e708770c379c37867744a64ca601a7211920f130e270",
+      "870e8f0e8e06ce04ce2cce2cce0ec78fc703e747ce46cec6cc00cd303632f618",
+      "f000f400ac00ce00ff00fe06fa467b257f20bc09bc08dc42ec6af4ae68ae6c4b",
+      "f000ec006c00fe02fe06fa02f920fb20f88178c4b949bb41db656927b093a895",
+      "e000d802dc06f706fe00fa20f320f580f584f485f6c5f3633a239921dc02666a",
+      "f898f888f49ce418e40ce49cf330f230e034e464e466e126c92ccc38cc328e12",
+      "e230f270e070e4ece064e124cb3c982898b28c129d0695061f031e020e062e06",
+      "ff005c005e007600d7009f01b9a36591e4d3c76362f166b8dcb8e9dcd2c4d3c4",
+      "ee00ae00bb023b036d83cdd39dc3d7e3e57addb8d29ca794f7c8c7ccd6d4c6d4",
+      "ff80fdc0ff80ff00ff0cf90e6307c307c14c9166796439e21964190401040100",
+      "f800f040e460f2706338ee1cfd106d34c4150715171113041c243d0039181108",
+      "070207200720332253335709c708de08dec1e683e933da535272d216bb33eb43",
+      "07230720272233219331a78da704de04fe414e914919d851d279d212ab13b921",
+      "2f146906b54bb48bb898f8f9f8c9dcc18c62cc73849bc227830381c48072801c",
+      "db07c909ac09b49870b9b8e8b8c1b8619c71ccb994899635830281e38071800e",
+      "920b9a0b49186939f0f870e1f8c1f861b8711c3cac42164f872f03a385f1823f",
+      "6c80ec5864187118f000f200e292e150e0a8a320a330e334a530e49060c0f8c1",
+      "e6a0e152c1904628c720c320e720e4a0648068c9f9e9f26378b2f136f82cf066",
+      "cb604da0c981f1c9f24bf262f122f236f04ce0667266f0f4d0f0f0f0f2c0e1c0",
+      "f918fb18fb18fb18fb18e710e718e318e38ce388f309e303a7839ec0fa00f830",
+      "f30cf61cf608f6087e18ce18ce9cce0ec72ec78ee68cc68cc6001e003f80f580",
+      "64006000cd008202080c00400c84030844000608064400000000000003001380",
+      "28811908520030006180c84ccc00988000860c100c8102011801100000000000",
+      "1fc01fc01fe01cc02d0019081a01328164006080cd84c0200023004114011400",
+      "4fd05fe03cf03a501e858fe06c60f1407d60f730c140dcc0bcc8fc90bc113f06",
+      "6d64fb40dc60f720d440d8883998d9102e23733eb8708e4450c04142262e328c",
+      "4200640064006400640040006000618060006000400044004c004c1040180118",
+      "cc00ed80e580ce00ec00dc00cc00d810f818f338e338e1b0e9f0f2f0f270f0b8",
+      "8800ba00f830f238e338e178f1f0f2f0e070f170f0e0f0e0f0e0f0e0e0e0f0e0",
+      "fe60fe60fc60f8607c407a407ac07ac062c03e423718370c39321b295b044f12",
+      "fe30fe20f260f260fe60fe60bc60be40b271be0c19339730892889018b108308",
+      "fe30fe20fe20fe20fe60f260f840e258fc427471e76cf246b90279093909bb18",
+      "d000d000b200e600fe00fc00fcc1f8c978cb3c93b8d2f116fa36fa27e9236d23",
+      "a000a2006600e600fe00fc41fc41f8c1f8c9facb72cbb24bb902d913fd11eb10",
+      "00000c000c004000f000f800480030105000100010001000182013c88d488d00",
+      "40200c000c00a000f000f80090003080530013201320132013300b4819401960",
+      "00200d400d002060d860f860f0603360336013601360136013601b6419601960",
+      "00104d400d009060d060f860f0609360536053605360136023601b601b601964",
+      "69b83bf8f36cca6cd8c7b8c6f342594c59a4312a534836c864426d8658a6944c",
+      "79f873f8b26cda6cd8c7b8c2f342510c59a43022524872c86c4a698a59a694ae",
+      "71f873e8b24cda64d8c7b8c26340f10c31a431485648a6d86c524986d9a694ae",
+      "c7048d4699229222301334133311633163392739261923192519251374137013",
+      "c61e0d46713323196b09cf04dd068962ab223b233b211aa519a569a16d6144c1",
+      "ae60becadec8fec87ec81cc89cc8d8d8d9d8d1aad2b29e309c701cb03ca43ca4",
+      "b498d198d3d0935092a69e309cf03cb07da45d207d2c79387538b130b3f226d0",
+      "bcf0396079247940db48f9786a38236033f26cf07e70b9f2cfe10ff03bfc19e1",
+      "dc70c80cc30cc90c8e0cce16cb904b38c538c47ccc7cc6bcc6fcc9fc987494f4",
+      "f986d982c9a0c9e0ccf0c830ca30cc46c58ec99ccd06ce22ca1869586518c4bc",
+      "60b0c130d330c39083108b109130890819201920352027200b200f20cf308330",
+      "8192899091b099201d303d3111a231b4618401b0a3901b009b80cf808780c302",
+      "1c80099001913590159051901390878097c137888b808b8003420302c302c700",
+      "020060001f0c00cf84c0b640924088c090c090c080c23244b8448cc40cc40cc2",
+      "00002600c7e1c81cc81ccb64dba4d8dce91cd118c04853c44988c9c8c1c88048",
+      "0800c0c0f8f01c034c036431ac319d235d211c215811c8604861d839482d700d",
+      "0100c018fc18018027803187318711a421a4218433807099719c398421042400",
+      "80100d000c08d018d318d318d318d258d218a218a0988ca08e00831881308120",
+      "c798c608c708c6c8c7886f18ef3ccf3c0ecc7fcceec9ee41c6413ee0e6c0e630",
+      "0e0c870c87cc868cd708dd2c562e162e146675c6d5c4dcc4d4488ce07ee0f260",
+      "0e0e0fce0d8c8f0c6f2caa2eae2fae6fb943f9476b47794638c008c03ce07ce0",
+      "f400fc003800f400ed00f883d062d018b82d582828081028c8696428e21ae15b",
+      "f800f0007800f601ed83e842d832d08cd894b82458256045316c4cbc861da30d",
+      "e000d802f802e602ecc6e070e20cc894e914e98486c4b244c86530059c444604",
+      "264066486700e710c7018f0a96069e0bbf193f121f109b131b321d140d440c46",
+      "9320b32433807388c781c705cb07df049f880f890f880d880d888ea286a3c633",
+      "d9925980718473c463c0638367834f860fcc07c426c406ccc6c547514311271a",
+      "3033249b63096e894dc949cd598d5b0c530c5324d324cb24484c4c4c44cd4f2d",
+      "c70c8cce98861197319333ab23a93329332963296709670963096b09e309a332",
+      "39806699d794a9aa1391298a431dc54c8b2e93263327632143254b25cb249b2c",
+      "f308f318f288e308f398af909d80af09b704b719a733af94e7813e80fa80fa30",
+      "e60ce58cf72cc78c73985b9029b45b106b926a1c4b1849334b908f04fd80f580",
+      "c9cece2ecf8ee78877987292b234b61596919296969cb238b69aa6803e02fb20",
+      "5e348cb44e2cc63cc230c330c270c770e32cf368f468e468ec4aa95cda64dc6c",
+      "1d901f9036b02d904c108e5084146534e63ce330c330e370e330e3a4e32cf2a8",
+      "1b703ef1b6f0967816981c901fd036903590ed588e5a86526716e73ce318e338"
+    ]
+  },
+  {
+    "pid": "doc2-20261227-hidden-world-e326a727",
+    "pack_id": "lake-vostok-hidden-lake",
+    "title": "Lake Vostok: The Lake Buried Under 4 km of Ice",
+    "palette": "cobalt",
+    "ways": "pic_tiles+pic_hall",
+    "scenes": [
+      "planet",
+      "radio_dishes"
+    ],
+    "pictures": [
+      "Wostok-Station core32",
+      "GISP2 team photo core37",
+      "2017-02-19 13-14-45 water provisioning at vostok base IMG 3103",
+      "2017-02-19 13-13-58 water provisioning at vostok base IMG 3098",
+      "2017-02-19 13-14-39 water provisioning at vostok base IMG 3102",
+      "2017-02-19 13-13-24 water provisioning at vostok base IMG 3096",
+      "428-GX-K-35382 (24328070296)",
+      "428-GX-K-102671 (23727431743)",
+      "Russian station Vostok",
+      "428-GX-K-43003 (23726080114)",
+      "Europa - Perijove 45 (cropped)",
+      "428-GX-K-102549 (24246019512)",
+      "428-GX-K-102503 (24058682070)",
+      "428-GX-K-43408 (23986463179)",
+      "2017-08-02 08-44-31 water provisioning at vostok base IMG 3374",
+      "Vostok Station 2024",
+      "Lake Vostok NASA",
+      "Jupiter OPAL 2024",
+      "Balloons on Ice: Launch # 2 takes flight in Antarctica",
+      "Antarctica Melts Under Its Hottest Days on Record"
+    ],
+    "shots": [
+      [
+        {
+          "scene": "pic_depth",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p15.jpg",
+            "credit": "Akulovz, CC BY 4.0, Wikimedia Commons",
+            "tone": [
+              0.243,
+              0.435,
+              0.769
+            ],
+            "mood": "snow",
+            "hook": true
+          }
+        },
+        {
+          "scene": "pic_tiles",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p06.jpg",
+            "credit": "Akulovz, CC BY 4.0, Wikimedia Commons",
+            "tone": [
+              0.243,
+              0.435,
+              0.769
+            ],
+            "mood": "snow"
+          }
+        },
+        {
+          "scene": "pic_hall",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p10.jpg",
+            "credit": "National Museum of the U.S. Navy, public domain, Wikimedia Commons",
+            "tone": [
+              0.243,
+              0.435,
+              0.769
+            ],
+            "mood": "snow",
+            "more": [
+              "look/p09.jpg",
+              "look/p17.jpg",
+              "look/p01.jpg",
+              "look/p02.jpg"
+            ]
+          }
+        },
+        {
+          "scene": "pic_depth",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p12.jpg",
+            "credit": "National Museum of the U.S. Navy, public domain, Wikimedia Commons",
+            "tone": [
+              0.243,
+              0.435,
+              0.769
+            ],
+            "mood": "snow"
+          }
+        },
+        {
+          "scene": "pic_tiles",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p13.jpg",
+            "credit": "National Museum of the U.S. Navy, public domain, Wikimedia Commons",
+            "tone": [
+              0.243,
+              0.435,
+              0.769
+            ],
+            "mood": "snow"
+          }
+        }
+      ],
+      [
+        {
+          "scene": "pic_depth",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p01.jpg",
+            "credit": "Todd Sowers, Lamont-Doherty Earth Observatory, public domain, Wikimedia Commons",
+            "tone": [
+              0.243,
+              0.435,
+              0.769
+            ],
+            "mood": "snow"
+          }
+        },
+        {
+          "scene": "terrain",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "file": "look/ground120.npz",
+            "land": "ice",
+            "label": "Lake Vostok",
+            "credit": "Terrain Tiles (Mapzen, SRTM, GMTED2010, ETOPO1)",
+            "plume": false,
+            "sky": "dawn",
+            "rings": false,
+            "accent": [
+              0.30392156862745096,
+              0.5441176470588236,
+              0.9607843137254902
+            ]
+          }
+        },
+        {
+          "scene": "pic_hall",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p07.jpg",
+            "credit": "National Museum of the U.S. Navy, public domain, Wikimedia Commons",
+            "tone": [
+              0.243,
+              0.435,
+              0.769
+            ],
+            "mood": "snow",
+            "more": [
+              "look/p09.jpg",
+              "look/p01.jpg",
+              "look/p14.jpg",
+              "look/p17.jpg"
+            ]
+          }
+        },
+        {
+          "scene": "map3d",
+          "cam": 0,
+          "weight": 1.5,
+          "params": {
+            "center": [
+              -60,
+              100
+            ],
+            "span": 60,
+            "highlight": [
+              "Antarctica"
+            ],
+            "markers": [
+              {
+                "label": "Lake Vostok",
+                "lat": -77.5,
+                "lon": 106,
+                "main": true
+              }
+            ]
+          }
+        },
+        {
+          "scene": "pic_tiles",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p17.jpg",
+            "credit": "NASA/Goddard Space Flight Center Scientific, public domain, Wikimedia Commons",
+            "tone": [
+              0.243,
+              0.435,
+              0.769
+            ],
+            "mood": "snow"
+          }
+        }
+      ],
+      [
+        {
+          "scene": "pic_depth",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p19.jpg",
+            "credit": "NASA Goddard Photo and Video, CC BY 2.0, flickr",
+            "tone": [
+              0.243,
+              0.435,
+              0.769
+            ],
+            "mood": "snow"
+          }
+        },
+        {
+          "scene": "radio_dishes",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {}
+        },
+        {
+          "scene": "pic_depth",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p03d.jpg",
+            "credit": "Akulovz, CC BY 4.0, Wikimedia Commons",
+            "tone": [
+              0.243,
+              0.435,
+              0.769
+            ],
+            "mood": "snow"
+          }
+        },
+        {
+          "scene": "pic_depth",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p04d.jpg",
+            "credit": "Akulovz, CC BY 4.0, Wikimedia Commons",
+            "tone": [
+              0.243,
+              0.435,
+              0.769
+            ],
+            "mood": "snow"
+          }
+        },
+        {
+          "scene": "pic_depth",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p05d.jpg",
+            "credit": "Akulovz, CC BY 4.0, Wikimedia Commons",
+            "tone": [
+              0.243,
+              0.435,
+              0.769
+            ],
+            "mood": "snow"
+          }
+        }
+      ],
+      [
+        {
+          "scene": "pic_depth",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p17d.jpg",
+            "credit": "NASA/Goddard Space Flight Center Scientific, public domain, Wikimedia Commons",
+            "tone": [
+              0.243,
+              0.435,
+              0.769
+            ],
+            "mood": "snow"
+          }
+        },
+        {
+          "scene": "bars",
+          "cam": 0,
+          "weight": 1.5,
+          "params": {
+            "title": "Lake Vostok in numbers",
+            "values": [
+              4000,
+              900
+            ],
+            "labels": [
+              "Ice above",
+              "Deepest water"
+            ],
+            "unit": "m"
+          }
+        },
+        {
+          "scene": "pic_depth",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p06d.jpg",
+            "credit": "Akulovz, CC BY 4.0, Wikimedia Commons",
+            "tone": [
+              0.243,
+              0.435,
+              0.769
+            ],
+            "mood": "snow"
+          }
+        },
+        {
+          "scene": "planet",
+          "cam": 0,
+          "weight": 0.8,
+          "params": {
+            "color": [
+              0.45,
+              0.62,
+              0.78
+            ]
+          }
+        },
+        {
+          "scene": "pic_depth",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p12d.jpg",
+            "credit": "National Museum of the U.S. Navy, public domain, Wikimedia Commons",
+            "tone": [
+              0.243,
+              0.435,
+              0.769
+            ],
+            "mood": "snow"
+          }
+        }
+      ],
+      [
+        {
+          "scene": "pic_depth",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p02.jpg",
+            "credit": "Todd Sowers, LDEO, Columbia University,, public domain, Wikimedia Commons",
+            "tone": [
+              0.243,
+              0.435,
+              0.769
+            ],
+            "mood": "snow"
+          }
+        },
+        {
+          "scene": "terrain",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "file": "look/ground120.npz",
+            "land": "ice",
+            "label": "Lake Vostok",
+            "credit": "Terrain Tiles (Mapzen, SRTM, GMTED2010, ETOPO1)",
+            "plume": false,
+            "sky": "day",
+            "rings": false,
+            "accent": [
+              0.30392156862745096,
+              0.5441176470588236,
+              0.9607843137254902
+            ]
+          }
+        },
+        {
+          "scene": "pic_hall",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p08.jpg",
+            "credit": "National Museum of the U.S. Navy, public domain, Wikimedia Commons",
+            "tone": [
+              0.243,
+              0.435,
+              0.769
+            ],
+            "mood": "snow",
+            "more": [
+              "look/p09.jpg",
+              "look/p02.jpg",
+              "look/p03.jpg",
+              "look/p04.jpg"
+            ]
+          }
+        },
+        {
+          "scene": "timeline",
+          "cam": 0,
+          "weight": 1.5,
+          "params": {
+            "events": [
+              {
+                "when": "1970s",
+                "label": "Radar finds a clue"
+              },
+              {
+                "when": "1996",
+                "label": "Lake announced"
+              },
+              {
+                "when": "2012",
+                "label": "Drill reaches water"
+              },
+              {
+                "when": "2017",
+                "label": "Samples doubted"
+              }
+            ]
+          }
+        },
+        {
+          "scene": "pic_tiles",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p20.jpg",
+            "credit": "NASA Goddard Photo and Video, CC BY 2.0, flickr",
+            "tone": [
+              0.243,
+              0.435,
+              0.769
+            ],
+            "mood": "snow"
+          }
+        }
+      ],
+      [
+        {
+          "scene": "pic_depth",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p14.jpg",
+            "credit": "National Museum of the U.S. Navy, public domain, Wikimedia Commons",
+            "tone": [
+              0.243,
+              0.435,
+              0.769
+            ],
+            "mood": "snow"
+          }
+        },
+        {
+          "scene": "pic_depth",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p13d.jpg",
+            "credit": "National Museum of the U.S. Navy, public domain, Wikimedia Commons",
+            "tone": [
+              0.243,
+              0.435,
+              0.769
+            ],
+            "mood": "snow"
+          }
+        },
+        {
+          "scene": "pic_depth",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p08d.jpg",
+            "credit": "National Museum of the U.S. Navy, public domain, Wikimedia Commons",
+            "tone": [
+              0.243,
+              0.435,
+              0.769
+            ],
+            "mood": "snow"
+          }
+        }
+      ],
+      [
+        {
+          "scene": "pic_depth",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p11.jpg",
+            "credit": "NASA/JPL-Caltech/SwRI/MSSS/Kevin M. Gill, CC BY 2.0, Wikimedia Commons",
+            "tone": [
+              0.243,
+              0.435,
+              0.769
+            ],
+            "mood": "snow"
+          }
+        },
+        {
+          "scene": "pic_hall",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p18.jpg",
+            "credit": "NASA/STSCI (S.T.A.R.S, public domain, Wikimedia Commons",
+            "tone": [
+              0.243,
+              0.435,
+              0.769
+            ],
+            "mood": "snow",
+            "more": [
+              "look/p01.jpg",
+              "look/p03.jpg",
+              "look/p04.jpg",
+              "look/p05.jpg"
+            ]
+          }
+        },
+        {
+          "scene": "pic_depth",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p03.jpg",
+            "credit": "Akulovz, CC BY 4.0, Wikimedia Commons",
+            "tone": [
+              0.243,
+              0.435,
+              0.769
+            ],
+            "mood": "snow"
+          }
+        },
+        {
+          "scene": "pic_tiles",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p04.jpg",
+            "credit": "Akulovz, CC BY 4.0, Wikimedia Commons",
+            "tone": [
+              0.243,
+              0.435,
+              0.769
+            ],
+            "mood": "snow"
+          }
+        },
+        {
+          "scene": "pic_depth",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p05.jpg",
+            "credit": "Akulovz, CC BY 4.0, Wikimedia Commons",
+            "tone": [
+              0.243,
+              0.435,
+              0.769
+            ],
+            "mood": "snow"
+          }
+        }
+      ],
+      [
+        {
+          "scene": "pic_depth",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p09.jpg",
+            "credit": "NSF/Josh Landis, employee 1999-2001, public domain, Wikimedia Commons",
+            "tone": [
+              0.243,
+              0.435,
+              0.769
+            ],
+            "mood": "snow",
+            "hook": true
+          }
+        },
+        {
+          "scene": "terrain",
+          "cam": 3,
+          "weight": 1.0,
+          "params": {
+            "file": "look/ground120.npz",
+            "land": "ice",
+            "label": "Lake Vostok",
+            "credit": "Terrain Tiles (Mapzen, SRTM, GMTED2010, ETOPO1)",
+            "plume": false,
+            "sky": "dusk",
+            "rings": false,
+            "accent": [
+              0.30392156862745096,
+              0.5441176470588236,
+              0.9607843137254902
+            ]
+          }
+        },
+        {
+          "scene": "pic_hall",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p16.jpg",
+            "credit": "Arctic and Antarctic Research Institute, CC BY 4.0, Wikimedia Commons",
+            "tone": [
+              0.243,
+              0.435,
+              0.769
+            ],
+            "mood": "snow",
+            "more": [
+              "look/p17.jpg",
+              "look/p07.jpg",
+              "look/p03.jpg",
+              "look/p04.jpg"
+            ]
+          }
+        },
+        {
+          "scene": "radio_dishes",
+          "cam": 0,
+          "weight": 0.8,
+          "params": {}
+        },
+        {
+          "scene": "pic_depth",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p07.jpg",
+            "credit": "National Museum of the U.S. Navy, public domain, Wikimedia Commons",
+            "tone": [
+              0.243,
+              0.435,
+              0.769
+            ],
+            "mood": "snow"
+          }
+        }
+      ],
+      [
+        {
+          "scene": "pic_depth",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p16.jpg",
+            "credit": "Arctic and Antarctic Research Institute, CC BY 4.0, Wikimedia Commons",
+            "tone": [
+              0.243,
+              0.435,
+              0.769
+            ],
+            "mood": "snow",
+            "hook": true
+          }
+        },
+        {
+          "scene": "terrain",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "file": "look/ground120.npz",
+            "land": "ice",
+            "label": "",
+            "credit": "Terrain Tiles (Mapzen, SRTM, GMTED2010, ETOPO1)",
+            "plume": false,
+            "sky": "dawn",
+            "rings": false,
+            "accent": [
+              0.30392156862745096,
+              0.5441176470588236,
+              0.9607843137254902
+            ]
+          }
+        },
+        {
+          "scene": "pic_tiles",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p11.jpg",
+            "credit": "NASA/JPL-Caltech/SwRI/MSSS/Kevin M. Gill, CC BY 2.0, Wikimedia Commons",
+            "tone": [
+              0.243,
+              0.435,
+              0.769
+            ],
+            "mood": "snow"
+          }
+        },
+        {
+          "scene": "planet",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "color": [
+              0.72,
+              0.66,
+              0.56
+            ]
+          }
+        },
+        {
+          "scene": "pic_hall",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p01.jpg",
+            "credit": "Todd Sowers, Lamont-Doherty Earth Observatory, public domain, Wikimedia Commons",
+            "tone": [
+              0.243,
+              0.435,
+              0.769
+            ],
+            "mood": "snow",
+            "more": [
+              "look/p17.jpg",
+              "look/p03.jpg",
+              "look/p04.jpg",
+              "look/p05.jpg"
+            ]
+          }
+        }
+      ]
+    ],
+    "marks": [
+      "fe00ff01ff01ff00fe80fe60f640f640fb20fb20fb00f300cf40c904fa04f800",
+      "ff00ff00fe00fe00fc80fc60fc60fc00fa40fb00f210f210f200d2009f409b21",
+      "fe00d600f900f980f9b0f98cf084f484f284f280f980f980fba0f380f388f288",
+      "fe00fd80fd80f980f9c8f8c0f2c2f2c2f2c1f2c1f8c0f980f980bac0bac0fac0",
+      "600e600c380c840d810cc10ce08cf08cf08cf1cc298e296ee04cc0ccc0cc004c",
+      "1f3f1f2b1e233f267f23fb22fb20fb20fb22fcb0fca0fc80f880faa0b190b1c5",
+      "7e60ff00ff40ff00fe40fd40fd40fd40f510f56071a0218af6c0f6523b18de90",
+      "4f814f8163816381e3a1e1e1e1e1f0f1f071f871f859f8197039f019fe097e09",
+      "fe00fd00fd00fd00fd00fd80fc80f880f880f8c0faccd90cd52cf122f802df00",
+      "ff00ff00ff00ff00fe00fc00fc00fe00fa00fe00fe00f708f18cf0c3f883398a",
+      "fe00ff00fe00fe00fc00fc00fc00fc00fc00fe10e188e18cf8a373163b48ff41",
+      "fc00fc00f80038008a00cb2017203720e30083008320892089009d001d00090c",
+      "2000a6003a0004200307061c069841b081f028f09860b1717371f170f178b0e3",
+      "2000a0009f073f0f0c8f0e8f8a8ecb8c61d8e358e0fc61fc60fe60be4c5e0c1f",
+      "c062cc60a078e019f009f809e001e000d000d0018000cc10c803d000f000f000",
+      "9860885960196009f009f001e000c002b0016001b0078f1bcd18d8009000f080",
+      "30d110d98009800dc406f007e007c007d01fa03fa03fe11f279c0e00d8009000",
+      "3830381034103c003a0830003040300030003610781038803c103c0034003c00",
+      "fcc1b6607e607a207a5076117030742070086648710878087c0834097c017401",
+      "7c847d0cf718f7d879d8f9d8d4c8d04cf04cb0587030f010f810fe14fe04d60f",
+      "025840584258c65a68486858e018f030f030f030f421f401ac4ff90efc1efe1e",
+      "100410041908190809803b80cb80cb88cf409700b56424622a508c509db02000",
+      "24012c000c000480048003009700c780c340c780def032d128d824408d249930",
+      "3e637f637f333f033f033c433a63f323f121f330f130f830f870f860f860fc60",
+      "7f635f337e132f032c032c433a23fb21f131f130f130f930f930e930f830fc30",
+      "f506fe0eee0fdc0dd81dd81dd99df911f009f208f00ef01af81af81efc16fc06",
+      "e00cdc0cbd0eba4efc0ab80bb819fa1bf20bf113b131f909380cbc8cbc0eba96",
+      "d8c0fc62ee63ef33ee13ee03ee03fe63f963f983f1a1f9a0fce4f8c4e2c0e0c0",
+      "df60fd63fe63fe337e13ff03fe93f273f163f181f1a1f4c0f4c4f8c0f0c0e0c0",
+      "9f103b60b7a8f3285a649a9865186e689a70f1407368b2c872eb59894b34ad54",
+      "cc6834d472c8b25870d874ca9a2ada6448ec264ce164ac96b626db82c9e8c6a1",
+      "00004c004e80a000e80068002800301050002000100008002840018006902600",
+      "00204e804c806600e600f6005640364056402640264006002690069016804680",
+      "00202e402c004600e600f600e600260026001640260006000680069026908690",
+      "ed00ed00ed00ed00ec00cc209d205d605d205d205930cdb0cd80cd80cd00cd00",
+      "ce00ce00e500e500e400e420e4a0e4a0cd000c206c206d804d004d10cd80cd00",
+      "c30463042794278c67c427cc6fc447c447c4c72046e00fc407c003c003c00390",
+      "3b8033c017c50fe587e10fe20fe21ff21fc2171a963095f08ff0c7e087a087e4",
+      "99a099899989b555364d560ce7a453a0f3a169307934e830c7a0f9a0f8a1e193",
+      "28d036d92608e720f621ea60da207128dd20d720f920f8a1e610f320f880f2e2",
+      "f4602e602a60226072747256da5e3a4e2b5e2a5e225c631c3b1c3b1c2b1c2b1c",
+      "66c466e464f4d4d492d4525c525c569c469c461c171c521c531c521c561c469c",
+      "7c187818f8b8f918f918f999f109f181f100f300f000f002f800fc007c005c00",
+      "7038f038f818fc18f808f840f300f300f320f300f300f900f800fa00fe00f700",
+      "bbe0f270f238f638f230f330f118f308b330b118730071007900ff00de00de00",
+      "2000a0009000cf0f0f0f0b30f130f2b7f0b529592bb1cba5cb25c921e925f125",
+      "e0001f808702e702e782e500e682e68222c226b227322392a6c2c6c2e6028682",
+      "0000cb0071e0b41e341630663066b00630063006300690a290c630d620f42030",
+      "10000180e1e03803380b38633a63ba633a4338433043d0e998e1b0639052b012",
+      "1801e0c0008018011831983398315821192118219821a06cc860d83158397019",
+      "5824192419241c2418641864186418241c64586458641b6412641e645e641e64",
+      "b192b1d234923cb23c3234723492389238d338f232b231323332b672b6723660",
+      "80cd0748337872f876f8366cd32ce31ce31cf35cb31ceb0cf74ca74c3f734b7d",
+      "7b787b6cff2efd0c7b1c1b0e3b0c712cd32cb32c3d3b239c19d9481a8a1ac2e9",
+      "392e11a635a651a6d1a691bf31b919ccc858c218c209c343c322cc30fa30f1a2",
+      "51a651bfa09db86ec949c909d9094313e40fcc47d993f1f3f193e187d04af0da",
+      "6138ee32df129b149aa49a861c641c6438643854f3c4e320b300b3003f003f00",
+      "d78cd304533a4e32df021734132410a418641c65b861b861bccce780e700b300",
+      "ff0afd08fd0cd78cd3384a321e023e30372435e435a43864386938617c18f99c",
+      "93189b188808ce82a68cae04eb84e388e380f190f1c0e490a4c82ac061d3fd83",
+      "8d20ce80e684be0cfb82e1c0f380f190f1c0e2d0e6c8a3e071dafdc3fb937309",
+      "e284ff04f182f1c0f1c0f1d2f0e0f2d0e4c0a16030d8ffc1fb11fb8ddc846c08",
+      "f5c2f1c0f1c078c2f0e0f248f460956030c97fd1f9c9f9c4dcc46e0cecd8b4da",
+      "f044fc04fc62b848f848fc68f673f423f5e9f5a9ffb1fd73f4dbfc66fe66fc52",
+      "f331f6b1f6b5feb5ff71f6c9fe35fe67fe73fe7bff387d3cff7c7ffcf59cb9bc",
+      "2000a000a080a3204b2067001f001be08738831cc31783378172817083fc87dc",
+      "2400a120b330b711179f0730b7b0f798f78ff703f710f710f330f338f36de32c",
+      "471ccf8c0f8c0f049f849f049f809f809f809f809f009f009e049f448f848f0c",
+      "f900fe003e803d78dec9dcedf8e1d8e1fc65fec4f844f8c4fdc4ff44ffc4fb84",
+      "fc007e00fea0fdf8dcc9d8edf8e1d8e1dce5fe44f804f9c4f9c4ff44ffc4fb84",
+      "d018f118f9b8d9b8d9b8f898f9b8f998f9b8f9b8f93cf93cf93cf93cf93cf33c",
+      "e140f9c0f980f980f1c0f9e0f9e0f9e0f1f0f1f0f9f0f970f940f960fb40f3c8",
+      "fe00fe00ffc0f7e076a4f6f6f686f286f976f962f920f260fc20ff30ff20ee80",
+      "fc00ff80f7e0777066b666f666867686f176fb62f520f260fc20fd30fb20ff00",
+      "fc00ff80e5e0673066b66692658664967072f062e320f260e820fd20bf209d20"
+    ]
+  },
+  {
+    "pid": "doc2-20261228-history-civi-11dd5f5d",
+    "pack_id": "mohenjo-daro-water-city",
+    "title": "Mohenjo-daro: The City That Mastered Water",
+    "palette": "moss",
+    "ways": "pic_wall+pic_tiles",
+    "scenes": [
+      "ancient_city",
+      "drain",
+      "excavation",
+      "great_bath",
+      "old_well",
+      "river_city",
+      "signs"
+    ],
+    "pictures": [
+      "Mohenja-daro excavations 1924",
+      "The Great Bath at Mohenjo-daro. Wellcome L0005461",
+      "Man fighting lions. Mohenjo-daro",
+      "Mohenjo-daro-2010",
+      "Mohenjodaro bath",
+      "Etched carnelian bead of the Indus Valley Civilization",
+      "Lower Indus River valley, Pakistan (MODIS 2017-02-14)"
+    ],
+    "shots": [
+      [
+        {
+          "scene": "ancient_city",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {},
+          "at": 0.0
+        },
+        {
+          "scene": "great_bath",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {},
+          "at": 0.5
+        },
+        {
+          "scene": "drain",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {},
+          "at": 1.0
+        },
+        {
+          "scene": "ancient_city",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {},
+          "at": 2.0
+        },
+        {
+          "scene": "pic_depth",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p02.jpg",
+            "credit": "CC BY 4.0, Wikimedia Commons",
+            "tone": [
+              0.427,
+              0.561,
+              0.235
+            ],
+            "mood": "dust"
+          },
+          "at": 4.0
+        }
+      ],
+      [
+        {
+          "scene": "map3d",
+          "cam": 0,
+          "weight": 1.5,
+          "params": {
+            "center": [
+              27.6,
+              70.6
+            ],
+            "span": 21,
+            "highlight": [
+              "Pakistan"
+            ],
+            "rivers": [
+              [
+                [
+                  34.0,
+                  72.3
+                ],
+                [
+                  32.0,
+                  71.2
+                ],
+                [
+                  29.0,
+                  70.6
+                ],
+                [
+                  27.7,
+                  68.7
+                ],
+                [
+                  26.4,
+                  68.0
+                ],
+                [
+                  25.4,
+                  68.3
+                ],
+                [
+                  24.1,
+                  67.6
+                ]
+              ]
+            ],
+            "markers": [
+              {
+                "label": "Mohenjo-daro",
+                "lat": 27.33,
+                "lon": 68.14,
+                "main": true
+              },
+              {
+                "label": "Harappa",
+                "lat": 30.63,
+                "lon": 72.86
+              },
+              {
+                "label": "Dholavira",
+                "lat": 23.89,
+                "lon": 70.21
+              }
+            ]
+          },
+          "at": 0.0
+        },
+        {
+          "scene": "river_city",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {},
+          "at": 1.0
+        },
+        {
+          "scene": "ancient_city",
+          "cam": 3,
+          "weight": 1.0,
+          "params": {},
+          "at": 3.0
+        },
+        {
+          "scene": "ancient_city",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {},
+          "at": 4.0
+        },
+        {
+          "scene": "pic_wall",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p05.jpg",
+            "credit": "Comrogues from San Francisco, California, CC BY 2.0, Wikimedia Commons",
+            "tone": [
+              0.427,
+              0.561,
+              0.235
+            ],
+            "mood": "dust",
+            "more": [
+              "look/p10.jpg",
+              "look/p04.jpg",
+              "look/p06.jpg",
+              "look/p07.jpg"
+            ]
+          },
+          "at": 5.0
+        }
+      ],
+      [
+        {
+          "scene": "old_well",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {},
+          "at": 0.0
+        },
+        {
+          "scene": "old_well",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {},
+          "at": 1.0
+        },
+        {
+          "scene": "ancient_city",
+          "cam": 4,
+          "weight": 1.0,
+          "params": {},
+          "at": 2.625
+        },
+        {
+          "scene": "drain",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {},
+          "at": 3.235
+        },
+        {
+          "scene": "pic_tiles",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p01.jpg",
+            "credit": "public domain, Wikimedia Commons",
+            "tone": [
+              0.427,
+              0.561,
+              0.235
+            ],
+            "mood": "dust"
+          },
+          "at": 4.0
+        }
+      ],
+      [
+        {
+          "scene": "drain",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {},
+          "at": 0.0
+        },
+        {
+          "scene": "ancient_city",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "sky": "day"
+          },
+          "at": 2.0
+        },
+        {
+          "scene": "drain",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "sky": "day"
+          },
+          "at": 3.0
+        },
+        {
+          "scene": "ancient_city",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "sky": "day"
+          },
+          "at": 4.0
+        },
+        {
+          "scene": "pic_wall",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p06.jpg",
+            "credit": "Ernest John Henry Mackay (5 July 1880 – 2, public domain, Wikimedia Commons",
+            "tone": [
+              0.427,
+              0.561,
+              0.235
+            ],
+            "mood": "dust",
+            "more": [
+              "look/p04.jpg",
+              "look/p01.jpg",
+              "look/p02.jpg",
+              "look/p03.jpg"
+            ]
+          },
+          "at": 5.0
+        }
+      ],
+      [
+        {
+          "scene": "great_bath",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {},
+          "at": 0.0
+        },
+        {
+          "scene": "bars",
+          "cam": 0,
+          "weight": 1.1,
+          "params": {
+            "title": "The Great Bath",
+            "values": [
+              12,
+              7,
+              2.4
+            ],
+            "labels": [
+              "Length",
+              "Width",
+              "Depth"
+            ],
+            "unit": "m"
+          },
+          "at": 1.0
+        },
+        {
+          "scene": "great_bath",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {},
+          "at": 2.0
+        },
+        {
+          "scene": "ancient_city",
+          "cam": 3,
+          "weight": 1.0,
+          "params": {
+            "sky": "day"
+          },
+          "at": 3.0
+        },
+        {
+          "scene": "pic_tiles",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p04.jpg",
+            "credit": "Comrogues from San Francisco, California, CC BY 2.0, Wikimedia Commons",
+            "tone": [
+              0.427,
+              0.561,
+              0.235
+            ],
+            "mood": "dust"
+          },
+          "at": 4.6
+        }
+      ],
+      [
+        {
+          "scene": "timeline",
+          "cam": 0,
+          "weight": 1.7,
+          "params": {
+            "events": [
+              {
+                "when": "2500 BCE",
+                "label": "City built"
+              },
+              {
+                "when": "1900 BCE",
+                "label": "Decline begins"
+              },
+              {
+                "when": "1920s",
+                "label": "Excavations"
+              },
+              {
+                "when": "1980",
+                "label": "World Heritage"
+              }
+            ]
+          },
+          "at": 0.0
+        },
+        {
+          "scene": "pic_wall",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p10.jpg",
+            "credit": "Jeff Schmaltz, MODIS Land Rapid Response, public domain, Wikimedia Commons",
+            "tone": [
+              0.427,
+              0.561,
+              0.235
+            ],
+            "mood": "dust",
+            "more": [
+              "look/p01.jpg",
+              "look/p02.jpg",
+              "look/p04.jpg",
+              "look/p03.jpg"
+            ]
+          },
+          "at": 1.0
+        },
+        {
+          "scene": "river_city",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {},
+          "at": 2.588
+        },
+        {
+          "scene": "signs",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {},
+          "at": 4.0
+        },
+        {
+          "scene": "excavation",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {},
+          "at": 5.0
+        }
+      ],
+      [
+        {
+          "scene": "excavation",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {},
+          "at": 0.0
+        },
+        {
+          "scene": "ancient_city",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "sky": "day"
+          },
+          "at": 1.0
+        },
+        {
+          "scene": "drain",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "sky": "day"
+          },
+          "at": 3.0
+        },
+        {
+          "scene": "pic_wall",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p03.jpg",
+            "credit": "Ernest John Henry Mackay (5 July 1880 – 2, public domain, Wikimedia Commons",
+            "tone": [
+              0.427,
+              0.561,
+              0.235
+            ],
+            "mood": "dust",
+            "more": [
+              "look/p04.jpg",
+              "look/p01.jpg",
+              "look/p02.jpg",
+              "look/p05.jpg"
+            ]
+          },
+          "at": 4.0
+        },
+        {
+          "scene": "ancient_city",
+          "cam": 4,
+          "weight": 1.0,
+          "params": {
+            "sky": "day"
+          },
+          "at": 5.0
+        }
+      ],
+      [
+        {
+          "scene": "drain",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "sky": "day"
+          },
+          "at": 0.0
+        },
+        {
+          "scene": "ancient_city",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "sky": "gold"
+          },
+          "at": 1.0
+        },
+        {
+          "scene": "drain",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "sky": "gold"
+          },
+          "at": 2.556
+        },
+        {
+          "scene": "ancient_city",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "sky": "gold"
+          },
+          "at": 4.438
+        },
+        {
+          "scene": "pic_depth",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p06.jpg",
+            "credit": "Ernest John Henry Mackay (5 July 1880 – 2, public domain, Wikimedia Commons",
+            "tone": [
+              0.427,
+              0.561,
+              0.235
+            ],
+            "mood": "dust"
+          },
+          "at": 6.0
+        }
+      ],
+      [
+        {
+          "scene": "great_bath",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "sky": "day"
+          },
+          "at": 0.0
+        },
+        {
+          "scene": "pic_depth",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p03.jpg",
+            "credit": "Ernest John Henry Mackay (5 July 1880 – 2, public domain, Wikimedia Commons",
+            "tone": [
+              0.427,
+              0.561,
+              0.235
+            ],
+            "mood": "dust"
+          },
+          "at": 1.0
+        },
+        {
+          "scene": "bars",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "title": "The Great Bath",
+            "values": [
+              12,
+              7,
+              2.4
+            ],
+            "labels": [
+              "Length",
+              "Width",
+              "Depth"
+            ],
+            "unit": "m"
+          },
+          "at": 2.0
+        },
+        {
+          "scene": "great_bath",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "sky": "day"
+          },
+          "at": 3.6
+        },
+        {
+          "scene": "signs",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {},
+          "at": 5.571
+        }
+      ]
+    ],
+    "marks": [
+      "ff00fe00fe00fd00f8c0f3b0f1a5cec58a648c63982738659ce498a599c539a9",
+      "cda6cdb6ccb46da56d944d80ffc4f800f811f04080002420e4a0a0f025e00584",
+      "f986dbc63b867b063a461a812c81f881f08b7883f983f183f303e302e302c302",
+      "ed20ec20ee20ae20ae20e720c7202720632067206620662064606c20ff80fe40",
+      "6c886788f988fe08de08ce08cf084f08cf08cf08c608c608cc08cc08d808f808",
+      "ec90ed942f962c94ec90ed30ed30ef32ef32ef30ee30ee30ec30ec30ee30fc91",
+      "ff00fe007f00cf89a2e5b3e61a61736066d2c782dbc3c6c1cf619622b6486911",
+      "ff00ff0077006f00cfa4b264bba293347371634143c94945c761c621d632926c",
+      "ff00ff00ff007f006f84e3e4b17299b093347350f34943c1c561c760c730d711",
+      "fd00f400f8c0f180f380ff80ec80f400f000f480f400fc000c008d8086008700",
+      "fc40f8c0f980fd80f700ff80fd00f500f000f040f400e0008c000d008d000700",
+      "fe00ff80ff80ff00fe20f520f5e0e460f568f584e98079007c004e006740ad88",
+      "fe00ff00ff00fe80fe20f4a0e5a0e460d568d5c0659161807800ce0047007588",
+      "d2609840bcc0dcc0d880d240d220f220f620b43095208620b0e0f8e0fc38fe08",
+      "ee22ee009e109e10cc10cc10cc10cc10ac10bc90b4d2bcd0b8d0b050f850f830",
+      "f800fc00fc00fe00fe00f880b4e01f043f245f24370c333898645cc06e10fe52",
+      "ff00fe00fa00ff00fe00f880e6a0358435247522db041b9859b09c60af503790",
+      "fe00ff00ff00ff00fe00f9a0c6e0e58575846d84858897dae650e63446c6cfc7",
+      "8f1c8f1887188b48ce48ce6c8dec09ce4b4e472c87064f065f42bfc1c758c038",
+      "e79cc5d9c9c7c96699669b6798679967996798c49ccd9c87cc1ece3e8e66cc26",
+      "9796c4c6c966c967d967916798679865996598e79cc79c0ebe9eee36ce26cc25",
+      "359c2dc6c966d9679b66936712651865996698e69cce8e4e8c969e35b6236e47",
+      "e410e658e659e49965986ed8d8ec986a9c689d6d996d186518ead8e298e89ae8",
+      "cd04ccc4cec0edc3cde4d3b0b4b3b4f33471353937383a383878d8f898b81839",
+      "6a96fa36fe86fee5fe44f8726231e631b0a590f69cc6c2d37643b643b452f25a",
+      "74316c206ca07c807c80fc41f841f900f9c0f0c2f0c2f180718031808781e301",
+      "c6019700f300f301f280f8c0f0c0f0e0f0b0f4b8f438f83cf93cfc1cfe9cfe8f",
+      "cf30ce30cc30cc90fd90fc90dc14dce8fd94f724f664f8a4f8a4d804f8a8e2a8",
+      "9e10dc30cd38bd88ad10fc90fc0abca8f992f712e622f926b082ba02f882d9a4",
+      "3a60392039a016a037203c20286039e0b160b960f8e0f8e0e860506060606c60",
+      "1e829f80de807e809e80ef027b04fb10f910f840c850b8486804d80028214824",
+      "b212b712b712a630a630b630b733b731b7312731aa31ae312c31ac31bc31bf11",
+      "b000b380b720f620f620fe20f320b360f3607360726072307610741070806100",
+      "2dc4e9c499849d0c9f06dd87dd85d985f986f986f187f1c1f141e383e3216221",
+      "e980a58065806580770ab280fc00f000f0067902c102f106f102e102e301c381",
+      "f800fc00fc00fe00fc00f86064e06700e724de60cb09531858725cd09c309e61",
+      "cc99c99fc998d999c998c898c89cc89cc89cc998cc9a8998989b7c989998fc87",
+      "99c899cf99cc99ccd8ccdaccc8cd88cfc8cf89cc9c8c1b4c18cefccd3accd8c7",
+      "98e419671966d8e69866996659661966996718e618471a87d8e73866fe4639e6",
+      "13c467f0cfd89fccdf234d112388b3c491e4c9f1ecf0667072343338b9989ccc",
+      "6730c7dc9f273e693e209b0acb9667e131f098f8cc70e630f31af9867cc37c63",
+      "df0e9ea12f8a3e2a7e547a4533c387f1e1f870791c1ace07e3c3f8e0fe30eb1c",
+      "20000700470068007800d900d900590059005920192019201960196019605960",
+      "fb32f622fe22fd00e5d8e458e518e558e5f8e418e419e018e418e618e018fc00",
+      "f404f624e705e781ece0eef0cf78cbaccaecd86cd0bdda58e058f10cf80e3c0b",
+      "ec16ee02ef00edc0cb60cf309f1c93ce90e6b0763136315e894ce44c32067927",
+      "b800fc00fe00f920f910b810ac10b810b910b810b810b810b810b8103c10fe00",
+      "fe20fe00f608f408fc08fc08f608d6085408740874087408790878487848f809",
+      "6300630063006300730073006300735073f063f073f073f073f273f273f273f2",
+      "e380f100ec80f4c875c868186918713858a9686979217ca97cc97cc976217721",
+      "e980d8c0e4cce7c4d854d918d928f13890d4d864f120f9a4fc84fcc4fc86f622",
+      "4080600c1f0c80c390c0b0c3bcc380c390c290c288c2344634c698c609c20901",
+      "2002c3008b003006b406306630663006308630066046318230d2a066a0666024",
+      "c718c608c708c608c648e6c8e2dcc6c8c64cc74c0b4859c8d1c11dc4f9c0c580",
+      "8f0e0f8c0eac8c6cccc8cecacece8ece0ece2c4e8e4c324c33c823c03bc2f1c0",
+      "c800d802d8009300d910f890f81af81bd8d3d885d293631036109c959bc62492",
+      "600064007e007e00ba20f220f23462242e0ca61ca425f121d1619dcc2f890f25",
+      "8a30fc30fc32fe10fb10f250c878d2e8531c0b181a62f637da621b9411f819f6",
+      "00000000c0c0c198b389c1c2a8e228a35623c3338019800995a8142c2c2c2c2c",
+      "0004010003601320878563e542e7a8ab2ab96b1d69fcc8facdddc6cbe3cbe3ed",
+      "f4c0fc44fe00fe00fe00f8c0f8c0f860f56055205bb04b400a601cb07562f552",
+      "fc00f6c0f8c0fe00de00de40f8c0f0c0f060f030cb30ceb0cf60d7647b403fc0",
+      "e7c0fc00fe00fe00fc00fe60f860f120f230be1846b057906390a6113e313b33",
+      "ff80ff80df00fe80fc40f840f840f040f060f6307c30a5c0ef986398a7086d88",
+      "fc00fe00fe00fe00f8a0f180e9acfb01d1d0dd88eb485cc85c9859901b849eb0",
+      "ff00fe00fd00fe00f920f1a0f1a4d229f351b5c0dd26d366d6529e8598a5b9e1",
+      "fc00fe00fe00ff00fc40f300e305e5a1a651e1616dd15d91b315b725b7211f29",
+      "72026784a680ee802e10de01f6003f10f600f608d601b2106210b22826344432",
+      "b601f7827680b680de91ff02bb00f320fb00f620d630b22cea22b229a6304614",
+      "8f899b4f9e4c9e4cde4edd4ecd4d8d4fcd4d8d4e194e194e194ef94c384ed8c3",
+      "1f0417a71f67df239d2395a395a31da39da315a31da319a399a359b3d9a378a3",
+      "7e2c7e2cfe34da32f232a364e8e5487562643ae47ae47924aab1a2316371aa54",
+      "ec57fe56fe56fe56fe52d812e3516751c172d1769872e2727272f252b2525352",
+      "da53dad3dad3da53fa53ba53f253f25b70583a58ca18cb69cb6b82533253705b"
+    ]
+  },
+  {
+    "pid": "doc2-20261229-mystery-unso-892932bb",
+    "pack_id": "franklin-two-ships-that-vanished",
+    "title": "129 Men Vanished: The Ships the Inuit Never Lost",
+    "palette": "silver",
+    "ways": "pic_table+pic_tiles",
+    "scenes": [
+      "archive",
+      "castle",
+      "deep_sea",
+      "hourglass",
+      "ice_camp",
+      "ice_ship",
+      "laboratory",
+      "lifeboat",
+      "mountains",
+      "night_village",
+      "ocean_ship",
+      "ship_deck",
+      "train"
+    ],
+    "pictures": [
+      "The Arctic Council planning a search for Sir John Franklin by Stephen Pearce",
+      "Franklin Expedition 1845 - HMS Terror - Erebus",
+      "LadyJaneFranklin",
+      "John Irving (Royal Navy)",
+      "John Franklin 1845",
+      "Franklin exp",
+      "Sir John Franklin by Thomas Phillips",
+      "HMS Plover, sent in search of Sir John Franklin's Arctic Expedition - ILN 1848-0122-0009",
+      "Discovery of John Franklin's cairn",
+      "The Arctic regions- being an account of the American expedition in search of Sir John Franklin (1854) (14747584566)",
+      "SEEMANN(1858) - PLOVER UND HERALD IM NÖRDLICHEN EISMEERE",
+      "Model of the HMS Erebus (1826) trapped in the ice, Nattilik Heritage Centre, Gjoa Haven, September 2019",
+      "Franklinexpeditionnote",
+      "Our lost explorers - the narrative of the Jeannette Arctic Expedition as related by the survivors, and in the records and last journals of Lieutenant De Long (1888) (14803658863)",
+      "Back River (July 2006)",
+      "John Franklin-Expedition- 1845- auf der Suche nach der Nordwestpassage 14.5.2010",
+      "Daguerreotypes of the officers of the Franklin expedition, 1845 - 06",
+      "Daguerreotypes of the officers of the Franklin expedition, 1845 - 02",
+      "Daguerreotypes of the officers of the Franklin expedition, 1845 - 01",
+      "Daguerreotypes of the officers of the Franklin expedition, 1845 - 11",
+      "Daguerreotypes of the officers of the Franklin expedition, 1845 - 05",
+      "HMSTerrorThrownUpByIce",
+      "Members of the Lady Franklin Bay Expedition LCCN2006676070",
+      "Ship's bell recovered from the HMS Erebus from Frankin's lost expedition, Nattilik Heritage Centre, Gjoa Haven, September 2019"
+    ],
+    "shots": [
+      [
+        {
+          "scene": "ice_camp",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {},
+          "at": 0.0
+        },
+        {
+          "scene": "ice_camp",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {},
+          "at": 1.0
+        },
+        {
+          "scene": "hourglass",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {},
+          "at": 2.385
+        },
+        {
+          "scene": "ocean_ship",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {},
+          "at": 4.368
+        },
+        {
+          "scene": "pic_depth",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p02.jpg",
+            "credit": "Illustrated London News - Getty, public domain, Wikimedia Commons",
+            "tone": [
+              0.49,
+              0.576,
+              0.639
+            ],
+            "mood": "spray"
+          },
+          "at": 5.389
+        }
+      ],
+      [
+        {
+          "scene": "mountains",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "style": "polar"
+          },
+          "at": 0.0
+        },
+        {
+          "scene": "pic_table",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p08.jpg",
+            "credit": "After Nicholas Matthews Condy, public domain, Wikimedia Commons",
+            "tone": [
+              0.49,
+              0.576,
+              0.639
+            ],
+            "mood": "spray",
+            "more": [
+              "look/p01.jpg",
+              "look/p04.jpg",
+              "look/p09.jpg",
+              "look/p10.jpg"
+            ]
+          },
+          "at": 2.0
+        },
+        {
+          "scene": "map3d",
+          "cam": 0,
+          "weight": 1.4,
+          "params": {
+            "center": [
+              66,
+              -75
+            ],
+            "span": 52,
+            "highlight": [
+              "Canada"
+            ],
+            "markers": [
+              {
+                "label": "Greenland",
+                "lat": 69.2,
+                "lon": -51
+              },
+              {
+                "label": "Beechey Island",
+                "lat": 74.7,
+                "lon": -91.8
+              },
+              {
+                "label": "King William Island",
+                "lat": 69.1,
+                "lon": -97.4,
+                "main": true
+              }
+            ]
+          },
+          "at": 3.0
+        },
+        {
+          "scene": "ship_deck",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {},
+          "at": 4.0
+        },
+        {
+          "scene": "mountains",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "style": "polar"
+          },
+          "at": 6.0
+        }
+      ],
+      [
+        {
+          "scene": "ocean_ship",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {},
+          "at": 0.0
+        },
+        {
+          "scene": "mountains",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "style": "polar"
+          },
+          "at": 1.0
+        },
+        {
+          "scene": "pic_tiles",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p30.jpg",
+            "credit": "After George Back, public domain, Wikimedia Commons",
+            "tone": [
+              0.49,
+              0.576,
+              0.639
+            ],
+            "mood": "spray"
+          },
+          "at": 2.0
+        },
+        {
+          "scene": "train",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {},
+          "at": 3.0
+        },
+        {
+          "scene": "ocean_ship",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {},
+          "at": 5.0
+        }
+      ],
+      [
+        {
+          "scene": "ship_deck",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {},
+          "at": 0.0
+        },
+        {
+          "scene": "bars",
+          "cam": 0,
+          "weight": 1.3,
+          "params": {
+            "title": "Food on board (pounds)",
+            "values": [
+              36487,
+              9450,
+              9300
+            ],
+            "labels": [
+              "Biscuits",
+              "Chocolate",
+              "Lemon juice"
+            ],
+            "unit": ""
+          },
+          "at": 2.0
+        },
+        {
+          "scene": "archive",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {},
+          "at": 3.733
+        },
+        {
+          "scene": "pic_table",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p05.jpg",
+            "credit": "public domain, Wikimedia Commons",
+            "tone": [
+              0.49,
+              0.576,
+              0.639
+            ],
+            "mood": "spray",
+            "more": [
+              "look/p09.jpg",
+              "look/p01.jpg",
+              "look/p02.jpg",
+              "look/p03.jpg"
+            ]
+          },
+          "at": 5.5
+        },
+        {
+          "scene": "pic_tiles",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p16.jpg",
+            "credit": "public domain, Wikimedia Commons",
+            "tone": [
+              0.49,
+              0.576,
+              0.639
+            ],
+            "mood": "spray"
+          },
+          "at": 6.667
+        }
+      ],
+      [
+        {
+          "scene": "ocean_ship",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "sky": "day"
+          },
+          "at": 0.0
+        },
+        {
+          "scene": "pic_depth",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p11.jpg",
+            "credit": "public domain, Wikimedia Commons",
+            "tone": [
+              0.49,
+              0.576,
+              0.639
+            ],
+            "mood": "spray"
+          },
+          "at": 1.0
+        },
+        {
+          "scene": "ocean_ship",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "sky": "day"
+          },
+          "at": 3.0
+        },
+        {
+          "scene": "ocean_ship",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "sky": "day"
+          },
+          "at": 4.0
+        },
+        {
+          "scene": "mountains",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "style": "polar",
+            "sky": "day"
+          },
+          "at": 5.0
+        }
+      ],
+      [
+        {
+          "scene": "mountains",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "style": "polar",
+            "sky": "day"
+          },
+          "at": 0.0
+        },
+        {
+          "scene": "pic_table",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p01.jpg",
+            "credit": "Stephen Pearce, public domain, Wikimedia Commons",
+            "tone": [
+              0.49,
+              0.576,
+              0.639
+            ],
+            "mood": "spray",
+            "more": [
+              "look/p04.jpg",
+              "look/p07.jpg",
+              "look/p09.jpg",
+              "look/p17.jpg"
+            ]
+          },
+          "at": 2.0
+        },
+        {
+          "scene": "pic_hall",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p09.jpg",
+            "credit": "Internet Archive Book Images, public domain, Wikimedia Commons",
+            "tone": [
+              0.49,
+              0.576,
+              0.639
+            ],
+            "mood": "spray",
+            "more": [
+              "look/p01.jpg",
+              "look/p04.jpg",
+              "look/p07.jpg",
+              "look/p17.jpg"
+            ]
+          },
+          "at": 3.0
+        },
+        {
+          "scene": "hourglass",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {},
+          "at": 5.0
+        },
+        {
+          "scene": "ice_ship",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {},
+          "at": 6.0
+        }
+      ],
+      [
+        {
+          "scene": "ice_ship",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {},
+          "at": 0.0
+        },
+        {
+          "scene": "mountains",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "style": "polar",
+            "sky": "day"
+          },
+          "at": 2.0
+        },
+        {
+          "scene": "hourglass",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {},
+          "at": 3.0
+        },
+        {
+          "scene": "pic_depth",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p12.jpg",
+            "credit": "Kerry Raymond, CC BY 4.0, Wikimedia Commons",
+            "tone": [
+              0.49,
+              0.576,
+              0.639
+            ],
+            "mood": "spray"
+          },
+          "at": 4.385
+        },
+        {
+          "scene": "mountains",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "style": "polar",
+            "sky": "gold"
+          },
+          "at": 6.0
+        }
+      ],
+      [
+        {
+          "scene": "archive",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {},
+          "at": 0.0
+        },
+        {
+          "scene": "timeline",
+          "cam": 0,
+          "weight": 1.4,
+          "params": {
+            "events": [
+              {
+                "when": "May 1845",
+                "label": "They sail"
+              },
+              {
+                "when": "Sep 1846",
+                "label": "Stuck in ice"
+              },
+              {
+                "when": "Jun 1847",
+                "label": "Franklin dies"
+              },
+              {
+                "when": "Apr 1848",
+                "label": "Ships left"
+              }
+            ]
+          },
+          "at": 1.0
+        },
+        {
+          "scene": "ice_camp",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {},
+          "at": 4.0
+        },
+        {
+          "scene": "pic_table",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p13.jpg",
+            "credit": "public domain, Wikimedia Commons",
+            "tone": [
+              0.49,
+              0.576,
+              0.639
+            ],
+            "mood": "spray",
+            "more": [
+              "look/p07.jpg",
+              "look/p01.jpg",
+              "look/p02.jpg",
+              "look/p03.jpg"
+            ]
+          },
+          "at": 5.231
+        },
+        {
+          "scene": "ocean_ship",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "sky": "gold"
+          },
+          "at": 6.625
+        }
+      ],
+      [
+        {
+          "scene": "map3d",
+          "cam": 0,
+          "weight": 1.3,
+          "params": {
+            "center": [
+              69,
+              -96.5
+            ],
+            "span": 14,
+            "highlight": [
+              "Canada"
+            ],
+            "markers": [
+              {
+                "label": "Ships left here",
+                "lat": 69.9,
+                "lon": -98.6
+              },
+              {
+                "label": "Back River",
+                "lat": 67.2,
+                "lon": -95.3,
+                "main": true
+              }
+            ],
+            "links": [
+              [
+                0,
+                1
+              ]
+            ]
+          },
+          "at": 0.0
+        },
+        {
+          "scene": "ice_camp",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "sky": "day"
+          },
+          "at": 1.0
+        },
+        {
+          "scene": "ice_camp",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "sky": "day"
+          },
+          "at": 2.357
+        },
+        {
+          "scene": "pic_table",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p17.jpg",
+            "credit": "Studio of Richard Beard, public domain, Wikimedia Commons",
+            "tone": [
+              0.49,
+              0.576,
+              0.639
+            ],
+            "mood": "spray",
+            "more": [
+              "look/p15.jpg",
+              "look/p01.jpg",
+              "look/p02.jpg",
+              "look/p03.jpg"
+            ]
+          },
+          "at": 3.412
+        },
+        {
+          "scene": "pic_depth",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p15.jpg",
+            "credit": "NicolasPerrault, CC0, Wikimedia Commons",
+            "tone": [
+              0.49,
+              0.576,
+              0.639
+            ],
+            "mood": "spray"
+          },
+          "at": 5.0
+        }
+      ],
+      [
+        {
+          "scene": "castle",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {},
+          "at": 0.0
+        },
+        {
+          "scene": "archive",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {},
+          "at": 1.0
+        },
+        {
+          "scene": "pic_table",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p03.jpg",
+            "credit": "Amelie Romilly (1788-1875), Joseph Mathias, public domain, Wikimedia Commons",
+            "tone": [
+              0.49,
+              0.576,
+              0.639
+            ],
+            "mood": "spray",
+            "more": [
+              "look/p01.jpg",
+              "look/p08.jpg",
+              "look/p17.jpg",
+              "look/p24.jpg"
+            ]
+          },
+          "at": 3.0
+        },
+        {
+          "scene": "ocean_ship",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "sky": "gold"
+          },
+          "at": 4.0
+        },
+        {
+          "scene": "ship_deck",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {},
+          "at": 5.0
+        }
+      ],
+      [
+        {
+          "scene": "night_village",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {},
+          "at": 0.0
+        },
+        {
+          "scene": "ice_camp",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "sky": "day"
+          },
+          "at": 2.0
+        },
+        {
+          "scene": "night_village",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {},
+          "at": 3.0
+        },
+        {
+          "scene": "pic_table",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p07.jpg",
+            "credit": "Thomas Phillips, public domain, Wikimedia Commons",
+            "tone": [
+              0.49,
+              0.576,
+              0.639
+            ],
+            "mood": "spray",
+            "more": [
+              "look/p08.jpg",
+              "look/p09.jpg",
+              "look/p17.jpg",
+              "look/p18.jpg"
+            ]
+          },
+          "at": 5.0
+        },
+        {
+          "scene": "pic_hall",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p18.jpg",
+            "credit": "Studio of Richard Beard, public domain, Wikimedia Commons",
+            "tone": [
+              0.49,
+              0.576,
+              0.639
+            ],
+            "mood": "spray",
+            "more": [
+              "look/p07.jpg",
+              "look/p08.jpg",
+              "look/p09.jpg",
+              "look/p17.jpg"
+            ]
+          },
+          "at": 6.235
+        }
+      ],
+      [
+        {
+          "scene": "lifeboat",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {},
+          "at": 0.0
+        },
+        {
+          "scene": "mountains",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "style": "polar",
+            "sky": "gold"
+          },
+          "at": 1.0
+        },
+        {
+          "scene": "pic_depth",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p31.jpg",
+            "credit": "Miscellaneous Items in High Demand, PPOC,, public domain, Wikimedia Commons",
+            "tone": [
+              0.49,
+              0.576,
+              0.639
+            ],
+            "mood": "spray"
+          },
+          "at": 3.0
+        },
+        {
+          "scene": "mountains",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "style": "polar",
+            "sky": "gold"
+          },
+          "at": 4.0
+        },
+        {
+          "scene": "ocean_ship",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "sky": "gold"
+          },
+          "at": 5.0
+        }
+      ],
+      [
+        {
+          "scene": "laboratory",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {},
+          "at": 0.0
+        },
+        {
+          "scene": "pic_table",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p19.jpg",
+            "credit": "Studio of Richard Beard, public domain, Wikimedia Commons",
+            "tone": [
+              0.49,
+              0.576,
+              0.639
+            ],
+            "mood": "spray",
+            "more": [
+              "look/p05.jpg",
+              "look/p09.jpg",
+              "look/p01.jpg",
+              "look/p02.jpg"
+            ]
+          },
+          "at": 1.462
+        },
+        {
+          "scene": "laboratory",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {},
+          "at": 3.0
+        },
+        {
+          "scene": "ice_camp",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "sky": "gold"
+          },
+          "at": 5.0
+        },
+        {
+          "scene": "pic_table",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p20.jpg",
+            "credit": "Studio of Richard Beard, public domain, Wikimedia Commons",
+            "tone": [
+              0.49,
+              0.576,
+              0.639
+            ],
+            "mood": "spray",
+            "more": [
+              "look/p05.jpg",
+              "look/p09.jpg",
+              "look/p01.jpg",
+              "look/p02.jpg"
+            ]
+          },
+          "at": 7.0
+        }
+      ],
+      [
+        {
+          "scene": "deep_sea",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {},
+          "at": 0.0
+        },
+        {
+          "scene": "deep_sea",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {},
+          "at": 1.0
+        },
+        {
+          "scene": "map3d",
+          "cam": 0,
+          "weight": 1.3,
+          "params": {
+            "center": [
+              68.6,
+              -98
+            ],
+            "span": 14,
+            "highlight": [
+              "Canada"
+            ],
+            "markers": [
+              {
+                "label": "Gjoa Haven",
+                "lat": 68.63,
+                "lon": -95.87
+              },
+              {
+                "label": "Erebus found 2014",
+                "lat": 68.25,
+                "lon": -98.9,
+                "main": true
+              }
+            ]
+          },
+          "at": 2.643
+        },
+        {
+          "scene": "pic_table",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p06.jpg",
+            "credit": "public domain, Wikimedia Commons",
+            "tone": [
+              0.49,
+              0.576,
+              0.639
+            ],
+            "mood": "spray",
+            "more": [
+              "look/p02.jpg",
+              "look/p10.jpg",
+              "look/p17.jpg",
+              "look/p18.jpg"
+            ]
+          },
+          "at": 4.0
+        },
+        {
+          "scene": "ocean_ship",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "mirror": true
+          },
+          "at": 5.0
+        }
+      ],
+      [
+        {
+          "scene": "ocean_ship",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "mirror": true
+          },
+          "at": 0.0
+        },
+        {
+          "scene": "pic_table",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p04.jpg",
+            "credit": "Unknown (Likely Hill & Adamson, public domain, Wikimedia Commons",
+            "tone": [
+              0.49,
+              0.576,
+              0.639
+            ],
+            "mood": "spray",
+            "more": [
+              "look/p01.jpg",
+              "look/p02.jpg",
+              "look/p06.jpg",
+              "look/p08.jpg"
+            ]
+          },
+          "at": 2.0
+        },
+        {
+          "scene": "hourglass",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "mirror": true
+          },
+          "at": 3.0
+        },
+        {
+          "scene": "pic_depth",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p10.jpg",
+            "credit": "Internet Archive Book Images, public domain, Wikimedia Commons",
+            "tone": [
+              0.49,
+              0.576,
+              0.639
+            ],
+            "mood": "spray"
+          },
+          "at": 5.0
+        },
+        {
+          "scene": "ocean_ship",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "mirror": true
+          },
+          "at": 6.385
+        }
+      ],
+      [
+        {
+          "scene": "ocean_ship",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "sky": "day",
+            "mirror": true
+          },
+          "at": 0.0
+        },
+        {
+          "scene": "ship_deck",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "sky": "day"
+          },
+          "at": 2.0
+        },
+        {
+          "scene": "laboratory",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {},
+          "at": 4.5
+        },
+        {
+          "scene": "ship_deck",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "sky": "day"
+          },
+          "at": 5.688
+        },
+        {
+          "scene": "pic_table",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p21.jpg",
+            "credit": "Studio of Richard Beard, public domain, Wikimedia Commons",
+            "tone": [
+              0.49,
+              0.576,
+              0.639
+            ],
+            "mood": "spray",
+            "more": [
+              "look/p17.jpg",
+              "look/p26.jpg",
+              "look/p28.jpg",
+              "look/p01.jpg"
+            ]
+          },
+          "at": 7.0
+        }
+      ],
+      [
+        {
+          "scene": "ice_camp",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "sky": "gold"
+          },
+          "at": 0.0
+        },
+        {
+          "scene": "ice_ship",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {},
+          "at": 1.0
+        },
+        {
+          "scene": "ocean_ship",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "sky": "day",
+            "mirror": true
+          },
+          "at": 3.0
+        },
+        {
+          "scene": "pic_table",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p34.jpg",
+            "credit": "Kerry Raymond, CC BY 4.0, Wikimedia Commons",
+            "tone": [
+              0.49,
+              0.576,
+              0.639
+            ],
+            "mood": "spray",
+            "more": [
+              "look/p14.jpg",
+              "look/p02.jpg",
+              "look/p04.jpg",
+              "look/p06.jpg"
+            ]
+          },
+          "at": 4.538
+        },
+        {
+          "scene": "pic_depth",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p14.jpg",
+            "credit": "Internet Archive Book Images, public domain, Wikimedia Commons",
+            "tone": [
+              0.49,
+              0.576,
+              0.639
+            ],
+            "mood": "spray"
+          },
+          "at": 5.632
+        }
+      ],
+      [
+        {
+          "scene": "ice_camp",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "sky": "gold"
+          },
+          "at": 0.0
+        },
+        {
+          "scene": "mountains",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "style": "polar",
+            "mirror": true
+          },
+          "at": 1.0
+        },
+        {
+          "scene": "ocean_ship",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "sky": "day",
+            "mirror": true
+          },
+          "at": 2.0
+        },
+        {
+          "scene": "archive",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {},
+          "at": 4.0
+        },
+        {
+          "scene": "pic_tiles",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p14.jpg",
+            "credit": "Internet Archive Book Images, public domain, Wikimedia Commons",
+            "tone": [
+              0.49,
+              0.576,
+              0.639
+            ],
+            "mood": "spray"
+          },
+          "at": 5.5
+        }
+      ]
+    ]
+  },
+  {
+    "pid": "doc2-20261229-mystery-unso-a46eef17",
+    "pack_id": "db-cooper-vanished-hijacker",
+    "title": "D. B. Cooper: The Man Who Jumped and Vanished",
+    "palette": "saffron",
+    "ways": "pic_hall+pic_wall",
+    "scenes": [
+      "airplane",
+      "coins",
+      "mountains",
+      "night_village"
+    ],
+    "pictures": [
+      "July 2016 D.B. Cooper Plane Ticket (28379315406)",
+      "Money stolen by D. B. Cooper",
+      "Crew of Northwest Airlines Flight 305 after D. B. Cooper hijacking",
+      "Columbia river temple",
+      "View of Stevenson, Washington facing south toward the Columbia River, the Oregon Cascades, May 2022",
+      "Drano Lake fishing Columbia River background",
+      "Spring Creek NFH Columbia River",
+      "Little White Salmon NFH Little White Salmon River Drano Lake Columbia River",
+      "Db Cooper Vane",
+      "View of Stevenson, Washington facing south toward the Columbia River and the Oregon Cascades, May 2022",
+      "Columbia River Washington Temple"
+    ],
+    "shots": [
+      [
+        {
+          "scene": "airplane",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "style": "jet",
+            "fine": {
+              "rain": 0,
+              "stones": 0
+            },
+            "sky": "night"
+          },
+          "at": 0.0
+        },
+        {
+          "scene": "coins",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "fine": {
+              "rain": 0
+            }
+          },
+          "at": 1.0
+        },
+        {
+          "scene": "mountains",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "sky": "night",
+            "fine": {
+              "rain": 0,
+              "stones": 0,
+              "fog": 0.01,
+              "trees": 1
+            }
+          },
+          "at": 2.0
+        },
+        {
+          "scene": "pic_depth",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p03.jpg",
+            "credit": "Marilyn Newton, public domain, Wikimedia Commons",
+            "tone": [
+              0.847,
+              0.573,
+              0.169
+            ],
+            "mood": "dust"
+          },
+          "at": 3.0
+        },
+        {
+          "scene": "pic_hall",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p05.jpg",
+            "credit": "LegalTech, CC BY 4.0, Wikimedia Commons",
+            "tone": [
+              0.847,
+              0.573,
+              0.169
+            ],
+            "mood": "dust",
+            "more": [
+              "look/p01.jpg",
+              "look/p02.jpg",
+              "look/p03.jpg",
+              "look/p04.jpg"
+            ]
+          },
+          "at": 4.471
+        }
+      ],
+      [
+        {
+          "scene": "airplane",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "style": "jet",
+            "fine": {
+              "rain": 0,
+              "stones": 0
+            }
+          },
+          "at": 0.0
+        },
+        {
+          "scene": "pic_wall",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p02.jpg",
+            "credit": "FBI, public domain, Wikimedia Commons",
+            "tone": [
+              0.847,
+              0.573,
+              0.169
+            ],
+            "mood": "dust",
+            "more": [
+              "look/p01.jpg",
+              "look/p03.jpg",
+              "look/p09.jpg",
+              "look/p04.jpg"
+            ]
+          },
+          "at": 1.0
+        },
+        {
+          "scene": "map3d",
+          "cam": 0,
+          "weight": 1.3,
+          "params": {
+            "center": [
+              45.5,
+              -121
+            ],
+            "span": 16,
+            "highlight": [
+              "United States of America"
+            ],
+            "markers": [
+              {
+                "label": "Portland",
+                "lat": 45.52,
+                "lon": -122.68,
+                "main": true
+              },
+              {
+                "label": "Seattle",
+                "lat": 47.6,
+                "lon": -122.33
+              },
+              {
+                "label": "Reno",
+                "lat": 39.53,
+                "lon": -119.81
+              }
+            ]
+          },
+          "at": 3.0
+        },
+        {
+          "scene": "airplane",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "style": "jet",
+            "fine": {
+              "rain": 0,
+              "stones": 0
+            }
+          },
+          "at": 4.0
+        },
+        {
+          "scene": "pic_depth",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p01.jpg",
+            "credit": "Federal Bureau of Investigation (FBI, public domain, Wikimedia Commons",
+            "tone": [
+              0.847,
+              0.573,
+              0.169
+            ],
+            "mood": "dust"
+          },
+          "at": 5.0
+        }
+      ],
+      [
+        {
+          "scene": "coins",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "fine": {
+              "rain": 0
+            }
+          },
+          "at": 0.0
+        },
+        {
+          "scene": "bars",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "title": "What he asked for",
+            "values": [
+              200000
+            ],
+            "labels": [
+              "Ransom"
+            ],
+            "unit": "dollars"
+          },
+          "at": 1.0
+        },
+        {
+          "scene": "coins",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "fine": {
+              "rain": 0
+            }
+          },
+          "at": 4.0
+        },
+        {
+          "scene": "pic_hall",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p06.jpg",
+            "credit": "Uncredited; U.S. Fish and Wildlife Service, public domain, Wikimedia Commons",
+            "tone": [
+              0.847,
+              0.573,
+              0.169
+            ],
+            "mood": "dust",
+            "more": [
+              "look/p01.jpg",
+              "look/p02.jpg",
+              "look/p03.jpg",
+              "look/p04.jpg"
+            ]
+          },
+          "at": 4.462
+        },
+        {
+          "scene": "pic_depth",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p07.jpg",
+            "credit": "Cheri Anderson/USFWS, public domain, Wikimedia Commons",
+            "tone": [
+              0.847,
+              0.573,
+              0.169
+            ],
+            "mood": "dust"
+          },
+          "at": 5.0
+        }
+      ],
+      [
+        {
+          "scene": "airplane",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "style": "jet",
+            "sky": "dusk",
+            "fine": {
+              "rain": 0,
+              "stones": 0
+            }
+          },
+          "at": 0.0
+        },
+        {
+          "scene": "coins",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "mirror": true,
+            "fine": {
+              "rain": 0
+            }
+          },
+          "at": 0.5
+        },
+        {
+          "scene": "night_village",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "fine": {
+              "rain": 0
+            }
+          },
+          "at": 2.0
+        },
+        {
+          "scene": "pic_wall",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p08.jpg",
+            "credit": "Uncredited; U.S. Fish and Wildlife Service, public domain, Wikimedia Commons",
+            "tone": [
+              0.847,
+              0.573,
+              0.169
+            ],
+            "mood": "dust",
+            "more": [
+              "look/p01.jpg",
+              "look/p02.jpg",
+              "look/p03.jpg",
+              "look/p09.jpg"
+            ]
+          },
+          "at": 3.0
+        },
+        {
+          "scene": "pic_hall",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p10.jpg",
+            "credit": "LegalTech, CC BY 4.0, Wikimedia Commons",
+            "tone": [
+              0.847,
+              0.573,
+              0.169
+            ],
+            "mood": "dust",
+            "more": [
+              "look/p01.jpg",
+              "look/p02.jpg",
+              "look/p03.jpg",
+              "look/p09.jpg"
+            ]
+          },
+          "at": 4.429
+        }
+      ],
+      [
+        {
+          "scene": "airplane",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "style": "jet",
+            "sky": "night",
+            "fine": {
+              "rain": 0,
+              "stones": 0
+            }
+          },
+          "at": 0.0
+        },
+        {
+          "scene": "mountains",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "sky": "night",
+            "fine": {
+              "rain": 0,
+              "stones": 0
+            }
+          },
+          "at": 1.0
+        },
+        {
+          "scene": "pic_hall",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p11.jpg",
+            "credit": "Rick Willoughby, CC BY 2.0, Wikimedia Commons",
+            "tone": [
+              0.847,
+              0.573,
+              0.169
+            ],
+            "mood": "dust",
+            "more": [
+              "look/p01.jpg",
+              "look/p02.jpg",
+              "look/p03.jpg",
+              "look/p04.jpg"
+            ]
+          },
+          "at": 3.0
+        },
+        {
+          "scene": "airplane",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "style": "jet",
+            "sky": "night",
+            "fine": {
+              "rain": 0,
+              "stones": 0
+            }
+          },
+          "at": 4.0
+        },
+        {
+          "scene": "coins",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "mirror": true,
+            "fine": {
+              "rain": 0
+            }
+          },
+          "at": 5.0
+        }
+      ],
+      [
+        {
+          "scene": "mountains",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "sky": "dusk",
+            "fine": {
+              "rain": 0,
+              "stones": 0,
+              "trees": 1
+            }
+          },
+          "at": 0.0
+        },
+        {
+          "scene": "pic_hall",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p04.jpg",
+            "credit": "w:en:, public domain, Wikimedia Commons",
+            "tone": [
+              0.847,
+              0.573,
+              0.169
+            ],
+            "mood": "dust",
+            "more": [
+              "look/p01.jpg",
+              "look/p02.jpg",
+              "look/p03.jpg",
+              "look/p05.jpg"
+            ]
+          },
+          "at": 1.333
+        },
+        {
+          "scene": "coins",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "mirror": true,
+            "fine": {
+              "rain": 0
+            }
+          },
+          "at": 3.0
+        },
+        {
+          "scene": "timeline",
+          "cam": 0,
+          "weight": 1.3,
+          "params": {
+            "events": [
+              {
+                "when": "1971",
+                "label": "The jump"
+              },
+              {
+                "when": "1980",
+                "label": "Money found"
+              },
+              {
+                "when": "2016",
+                "label": "FBI stops"
+              }
+            ]
+          },
+          "at": 4.0
+        },
+        {
+          "scene": "coins",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "fine": {
+              "rain": 0
+            }
+          },
+          "at": 5.389
+        }
+      ],
+      [
+        {
+          "scene": "airplane",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "style": "jet",
+            "sky": "night",
+            "fine": {
+              "rain": 0,
+              "stones": 0
+            }
+          },
+          "at": 0.0
+        },
+        {
+          "scene": "pic_depth",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p09.jpg",
+            "credit": "Tank67, public domain, Wikimedia Commons",
+            "tone": [
+              0.847,
+              0.573,
+              0.169
+            ],
+            "mood": "dust"
+          },
+          "at": 1.0
+        },
+        {
+          "scene": "airplane",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "style": "jet",
+            "sky": "night",
+            "fine": {
+              "rain": 0,
+              "stones": 0
+            }
+          },
+          "at": 2.0
+        },
+        {
+          "scene": "night_village",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "fine": {
+              "rain": 0
+            }
+          },
+          "at": 4.0
+        },
+        {
+          "scene": "pic_depth",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p01d.jpg",
+            "credit": "Federal Bureau of Investigation (FBI, public domain, Wikimedia Commons",
+            "tone": [
+              0.847,
+              0.573,
+              0.169
+            ],
+            "mood": "dust"
+          },
+          "at": 5.0
+        }
+      ],
+      [
+        {
+          "scene": "airplane",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "style": "jet",
+            "sky": "night",
+            "fine": {
+              "rain": 0,
+              "stones": 0
+            }
+          },
+          "at": 0.0
+        },
+        {
+          "scene": "mountains",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "sky": "night",
+            "fine": {
+              "rain": 0,
+              "stones": 0
+            }
+          },
+          "at": 1.0
+        },
+        {
+          "scene": "coins",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "fine": {
+              "rain": 0
+            }
+          },
+          "at": 3.0
+        },
+        {
+          "scene": "airplane",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "style": "jet",
+            "mirror": true,
+            "fine": {
+              "rain": 0,
+              "stones": 0
+            },
+            "sky": "night"
+          },
+          "at": 4.0
+        },
+        {
+          "scene": "pic_depth",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p02.jpg",
+            "credit": "FBI, public domain, Wikimedia Commons",
+            "tone": [
+              0.847,
+              0.573,
+              0.169
+            ],
+            "mood": "dust"
+          },
+          "at": 6.0
+        }
+      ],
+      [
+        {
+          "scene": "airplane",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "style": "jet",
+            "mirror": true,
+            "fine": {
+              "rain": 0,
+              "stones": 0
+            }
+          },
+          "at": 0.0
+        },
+        {
+          "scene": "mountains",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "sky": "dawn",
+            "fine": {
+              "rain": 0,
+              "stones": 0
+            }
+          },
+          "at": 1.0
+        },
+        {
+          "scene": "airplane",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "style": "jet",
+            "mirror": true,
+            "fine": {
+              "rain": 0,
+              "stones": 0
+            }
+          },
+          "at": 3.0
+        },
+        {
+          "scene": "pic_hall",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p01.jpg",
+            "credit": "Federal Bureau of Investigation (FBI, public domain, Wikimedia Commons",
+            "tone": [
+              0.847,
+              0.573,
+              0.169
+            ],
+            "mood": "dust",
+            "more": [
+              "look/p02.jpg",
+              "look/p05.jpg",
+              "look/p10.jpg",
+              "look/p04.jpg"
+            ]
+          },
+          "at": 5.0
+        },
+        {
+          "scene": "pic_depth",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p03d.jpg",
+            "credit": "Marilyn Newton, public domain, Wikimedia Commons",
+            "tone": [
+              0.847,
+              0.573,
+              0.169
+            ],
+            "mood": "dust"
+          },
+          "at": 6.0
+        }
+      ]
+    ],
+    "marks": [
+      "525055286924dbb2f390e304e348e66cf708f78c410e558642874e017e017e01",
+      "9600dc40d4c0249044c4e6e3a671a6302f18df08da4e74cc4bc7f917bd033681",
+      "00000000000000000000000020003000200031709de095f884698078c0f0d0d4",
+      "00b900e800c800c902f001e80928012805280d2935283568352ad53ad593d531",
+      "16600240184098409c4078281878b2e017e2c5c212c6d822c613369850c8c364",
+      "832083208120cc204c20cc04983cb860b2f0d7710246d023d6192615719c908c",
+      "cc0e802f2c272c378db38da08f221e721873997918f998f498f808f8467a467a",
+      "840e904e98ee1a661a471e433cc730c730e133f333f832a932a98ca10ce402e4",
+      "09bc619c74dc64ce2c8e7a8e618e618f63e767e76753c7534d539141b1c9a1c9",
+      "c001e00f59ec9d8cddadfe6d6eea68cbe8cbbbcbbb4b9a6b9f2fcf0fcf898f89",
+      "000000001800180834003c913590f7000710da18da98da18e4409c92f9c4878c",
+      "000014003000691064003c10f4c8f588ff10c330cb18cb1858453168a3983b18",
+      "40006400f020d000fc00fc00fc00fc103c98c708cb18db80739be71112217660",
+      "0f0e0f0e1f061e06dcc4dc66dc665c667c663e4ebb8e3e9e1e965c80dc80c018",
+      "1f033f033f133c43bc73b873b8f3b8f3bc33bd23feabfaab7a8b3a8bfa88fc80",
+      "3800ac00cc00de00ef00f700e600c600d600d6008e00cc008c008c008c008c00",
+      "5900d8009800da00cf00ef00e600d6009600360046008e008c008c008c000c00",
+      "fc00fe00fe00fe00e680c820ec50ccb2cfa0ce2cce0cd654f018d26492b8f3b0",
+      "fc00fe00fe00de005c40cba0cf24cdc60f008e2cc42cb8447f98d718cf198e78",
+      "f73079b0fc80ff006d80edc0fa70f268f320f130fc70f930eb00fd80fc80fea0",
+      "7cc0fe80ff80ec80eec0fb60fb64fbb0f0b0f470ed98eea0fea0fe80fe10ff00",
+      "020002d002c002c00cc08c404c4054403540dd49df57264ca61586030c011840",
+      "00280038003a00ea00e808ca16ca96ca8efa3ad23ed21ed24af16ef12cf008d8",
+      "000006008700a000a800e8002000901030101010000010800320032043209320",
+      "08000680160053006b00eb20a320132023205320032003200320032003204320",
+      "0020168006808300ab00eb20f320532093201320432003200320430043200320",
+      "0390038002800600068007000b000301070313001300f2407440684a6d0a7b06",
+      "a000e0006800b020ef80df80e700e762ec62e5e2c562c3e2c3f9c1f18164c365",
+      "c000e0107f8f9d8cdfc8dc8aaf1a6b1ce23ed99e1956db1ecb1ccb5ac65ac3da",
+      "fcc0fc40ff00ff00bc0019e09dbc3a9e18f838f839e0f800f800f800e600c260",
+      "fd00fe001de0cffc0fcf1cee18781870f800f000f010e014e0286028c32c429e",
+      "fc20fc20fe20fe20f900f8c0fbc0fb80f300da10db18da10fc40fb40e7889f10",
+      "0680069006800380198033c031c0b240d6c4b6c025c02ac59ac0aac22ac2b2d2",
+      "0039003800f800d800d80ce859e86fa86db0deb89eb23ab21ab6ba926b926ab2",
+      "ab436a034d47494f48a6cc96c492c61ec21e869e86b6849e801f8d079ca39ca9",
+      "0b010909090b190b1929192819ae198e199e3db639963936393b390f39033920",
+      "c70cc78cc70cc70cc60c6608672c239ca58cc96cc96c41ec4160f940e038e3e0",
+      "870e8f0e8f068e06cc84cc0cce2ecb9e499c916e936e916681e41360f360c618",
+      "3f073f071e039e869c069c37961797171396636666676367036606e666e1ef60",
+      "c000e000e780f690f68007b0ceb0cfb2486a4d72c5b247225272127440698368",
+      "c820e6806681cc8fd78cd68ceecd6fc96b0ae21bbb1b915b9bcb9e9bce9fce19",
+      "aba83ea86d92c992f398f798e31ce64cd62cf7868b06950727036e013e01be01",
+      "2600b680bd406da4c588c4c486e226314f0aff0c78bc74982b8e7906bc073c02",
+      "1720160116808f806a001820d3e8e389e9c9c908a5a4e4a466a434501e1004e2",
+      "3f603e021d809f005e003a20aa68ebc9cb89d95905242de46ca4eeb0a8482c54",
+      "38000c00c203f10ff97cf167f367f367f162f330f370e370c164c16c0960fb64",
+      "e400e403241ea638a731a735a731ab39ad30a73a673a82329232833a03328230",
+      "a006ee07ef86cf06dd06ef066f066f066b023a8232073b039a939c03cc028f82",
+      "c000c000c6007500f200cb20cd04cc84a70086202634f25ce098a48025987300",
+      "700070003000ec00dc40cb508e20cec0cf90ce28e638f678fe1c5e3a9e489884",
+      "600000000000000010001040120012001200720072d8639a889b980f58ac1892",
+      "012c00c240f200c900ca02e4026c0a6c0e6c2c647a646a6d6a692a6c8a6c8c61",
+      "00090009000900790061006109b1012105b915392d396d396d33ad3b2d3b2939",
+      "fa007a04fb21b9a1fd28fe1cde1ebb0a670d7d073e079707c701c30064cc2583",
+      "f800fa00f314f9b1f9a5fc14fe1ebb4baf056f065d073f013f0197410740ca04",
+      "fc00f200f202f3b079b47d14fc0ebe4d7745cf06ed063e43ea026f226f401f40",
+      "e200e001e00fa23c623083309138d138c538c538c738933a22b2c23a013ac332",
+      "c0009800b400930c910c910cd12cf12c712c730c378c37842da020ac204c3c00",
+      "02c004c00448064003400b400b400340064807c01750a648a4c98a698a095241",
+      "0064006600c680d600c60344034403560656065686568656a656a25686568556",
+      "000030000f8441e7816186604660c060c0604061046046628662066207620360",
+      "0020180307c32030263067306730e4b0e430a430453046902611033103300300",
+      "80100f200c00c018d218d318d318f218d218a018a218a3188398811881308120",
+      "0380038003d083800b800b800f000700070032033200f2045414560447ca5362",
+      "1330c224e224f608c306834363c04380c300de00d200d2187180dc82b984c7ca",
+      "8c10c8904c0006084e0c8e6427c30781b324cf08cb18cb80b388e5912f313e31",
+      "fc80f400f400f880f881f902f304f2a8f8d0f850f8e07cc0f080fd40fb80f590",
+      "521075286924d932f738e318e31cc62cd70cc78c650e458642834e017e017701",
+      "cb206ea4dee0b6d86662c661d6719660a6186f88774cb58cc287d303ab03ea11",
+      "0c006c80ba904960c9b08dd464c654e446705e18ae0cc998f19e7b0e7c077c02",
+      "1325413460bce08cf098f828f07af168f069f4e9f5eaf2a8e39be781e580f900",
+      "9196d0964096e08ce04cf028f029e169e069e463e573e2a1e399e399c780c980",
+      "2196b09690d6c0ccc84ccc18c428c56884608c6a8d6a8b2a83bc879887888700",
+      "dab16f707780fcc0dcc0fc50bcf0fdd0be98fec8f958f958ff10ff20fd40fd62",
+      "fe70e7c0fd009cc09dc0bce0b8d0fd907498f910f910fd90f760fd00fd42fd42",
+      "ef60ff00bd80bd81f8e0b8a0f9907c98fab0fa90f9b0f540fa04f880fa40f980"
+    ]
+  },
+  {
+    "pid": "doc2-20261230-real-stories-b97c291d",
+    "pack_id": "apollo-13-explosion-in-space",
+    "title": "Apollo 13: The Explosion 330,000 km From Home",
+    "palette": "lagoon",
+    "ways": "pic_hall+pic_table",
+    "scenes": [
+      "globe",
+      "mission_control",
+      "moon_ship",
+      "planet",
+      "rocket"
+    ],
+    "pictures": [
+      "Apollo13 CommandModule Kansas",
+      "Apollo 13 Crew before launch - S70-34767",
+      "1970 Mission Control Apollo 13",
+      "Apollo13 apparatus",
+      "Jim Lovell newspaper",
+      "APOLLO 13 LITHIUM HYDROXIDE CANISTER",
+      "Control Display from Apollo 13 (4521400865)",
+      "Duct Tape to the Rescue for Apollo 13 (53505472911)",
+      "Apollo 15 Moon Mission Command Module Endeavour 1",
+      "Apollo 15 Moon Mission Command Module Endeavour 3",
+      "Apollo 15 Moon Mission Command Module Endeavour 2",
+      "Apollo 15 Moon Mission Command Module Endeavour 4"
+    ],
+    "shots": [
+      [
+        {
+          "scene": "moon_ship",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "leak": true,
+            "fine": {
+              "rain": 0,
+              "cinema": 1
+            }
+          },
+          "at": 0.0
+        },
+        {
+          "scene": "planet",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "fine": {
+              "rain": 0,
+              "cinema": 1
+            }
+          },
+          "at": 1.0
+        },
+        {
+          "scene": "pic_depth",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p09.jpg",
+            "credit": "James St. John, CC BY 2.0, Wikimedia Commons",
+            "tone": [
+              0.165,
+              0.541,
+              0.576
+            ],
+            "mood": "spray"
+          },
+          "at": 2.0
+        },
+        {
+          "scene": "moon_ship",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "leak": true,
+            "fine": {
+              "rain": 0,
+              "cinema": 1
+            }
+          },
+          "at": 3.0
+        },
+        {
+          "scene": "pic_hall",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p07.jpg",
+            "credit": "Steve Jurvetson from Los Altos, USA, CC BY 2.0, Wikimedia Commons",
+            "tone": [
+              0.165,
+              0.541,
+              0.576
+            ],
+            "mood": "spray",
+            "more": [
+              "look/p05.jpg",
+              "look/p03.jpg",
+              "look/p04.jpg",
+              "look/p09.jpg"
+            ]
+          },
+          "at": 4.412
+        }
+      ],
+      [
+        {
+          "scene": "timeline",
+          "cam": 0,
+          "weight": 1.2,
+          "params": {
+            "events": [
+              {
+                "when": "11 April",
+                "label": "Launch"
+              },
+              {
+                "when": "13 April",
+                "label": "Explosion"
+              },
+              {
+                "when": "17 April",
+                "label": "Home"
+              }
+            ]
+          },
+          "at": 0.0
+        },
+        {
+          "scene": "rocket",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "fine": {
+              "rain": 0,
+              "cinema": 1
+            }
+          },
+          "at": 1.0
+        },
+        {
+          "scene": "pic_hall",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p04.jpg",
+            "credit": "Kim Dismukes, public domain, Wikimedia Commons",
+            "tone": [
+              0.165,
+              0.541,
+              0.576
+            ],
+            "mood": "spray",
+            "more": [
+              "look/p05.jpg",
+              "look/p08.jpg",
+              "look/p02.jpg",
+              "look/p03.jpg"
+            ]
+          },
+          "at": 3.0
+        },
+        {
+          "scene": "mission_control",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "fine": {
+              "rain": 0,
+              "cinema": 1
+            }
+          },
+          "at": 4.0
+        },
+        {
+          "scene": "pic_depth",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p02.jpg",
+            "credit": "NASA, public domain, Wikimedia Commons",
+            "tone": [
+              0.165,
+              0.541,
+              0.576
+            ],
+            "mood": "spray"
+          },
+          "at": 5.0
+        }
+      ],
+      [
+        {
+          "scene": "moon_ship",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "leak": true,
+            "fine": {
+              "rain": 0,
+              "cinema": 1
+            }
+          },
+          "at": 0.0
+        },
+        {
+          "scene": "pic_hall",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p05.jpg",
+            "credit": "NASA, public domain, Wikimedia Commons",
+            "tone": [
+              0.165,
+              0.541,
+              0.576
+            ],
+            "mood": "spray",
+            "more": [
+              "look/p04.jpg",
+              "look/p02.jpg",
+              "look/p06.jpg",
+              "look/p07.jpg"
+            ]
+          },
+          "at": 1.0
+        },
+        {
+          "scene": "pic_depth",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p06.jpg",
+            "credit": "Vybr8, public domain, Wikimedia Commons",
+            "tone": [
+              0.165,
+              0.541,
+              0.576
+            ],
+            "mood": "spray"
+          },
+          "at": 2.0
+        },
+        {
+          "scene": "mission_control",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "fine": {
+              "rain": 0,
+              "cinema": 1
+            }
+          },
+          "at": 3.5
+        },
+        {
+          "scene": "moon_ship",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "leak": true,
+            "mirror": true,
+            "fine": {
+              "rain": 0,
+              "cinema": 1
+            }
+          },
+          "at": 5.0
+        }
+      ],
+      [
+        {
+          "scene": "moon_ship",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "mirror": true,
+            "fine": {
+              "rain": 0,
+              "cinema": 1
+            }
+          },
+          "at": 0.0
+        },
+        {
+          "scene": "bars",
+          "cam": 0,
+          "weight": 1.1,
+          "params": {
+            "title": "The Moon ship",
+            "values": [
+              2,
+              4
+            ],
+            "labels": [
+              "Built for (days)",
+              "Needed (days)"
+            ],
+            "unit": "days"
+          },
+          "at": 1.0
+        },
+        {
+          "scene": "pic_table",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p10.jpg",
+            "credit": "James St. John, CC BY 2.0, Wikimedia Commons",
+            "tone": [
+              0.165,
+              0.541,
+              0.576
+            ],
+            "mood": "spray",
+            "more": [
+              "look/p03.jpg",
+              "look/p04.jpg",
+              "look/p05.jpg",
+              "look/p06.jpg"
+            ]
+          },
+          "at": 3.474
+        },
+        {
+          "scene": "moon_ship",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "fine": {
+              "rain": 0,
+              "cinema": 1
+            }
+          },
+          "at": 4.0
+        },
+        {
+          "scene": "moon_ship",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "mirror": true,
+            "fine": {
+              "rain": 0,
+              "cinema": 1
+            }
+          },
+          "at": 5.0
+        }
+      ],
+      [
+        {
+          "scene": "mission_control",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "fine": {
+              "rain": 0,
+              "cinema": 1
+            }
+          },
+          "at": 0.0
+        },
+        {
+          "scene": "pic_hall",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p01.jpg",
+            "credit": "HrAtsuo, CC0, Wikimedia Commons",
+            "tone": [
+              0.165,
+              0.541,
+              0.576
+            ],
+            "mood": "spray",
+            "more": [
+              "look/p05.jpg",
+              "look/p06.jpg",
+              "look/p02.jpg",
+              "look/p03.jpg"
+            ]
+          },
+          "at": 1.0
+        },
+        {
+          "scene": "mission_control",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "mirror": true,
+            "fine": {
+              "rain": 0,
+              "cinema": 1
+            }
+          },
+          "at": 2.0
+        },
+        {
+          "scene": "pic_depth",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p06d.jpg",
+            "credit": "Vybr8, public domain, Wikimedia Commons",
+            "tone": [
+              0.165,
+              0.541,
+              0.576
+            ],
+            "mood": "spray"
+          },
+          "at": 3.471
+        },
+        {
+          "scene": "mission_control",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "mirror": true,
+            "fine": {
+              "rain": 0,
+              "cinema": 1
+            }
+          },
+          "at": 4.0
+        }
+      ],
+      [
+        {
+          "scene": "mission_control",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "mirror": true,
+            "fine": {
+              "rain": 0,
+              "cinema": 1
+            }
+          },
+          "at": 0.0
+        },
+        {
+          "scene": "pic_table",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p08.jpg",
+            "credit": "jurvetson, CC BY 2.0, Wikimedia Commons",
+            "tone": [
+              0.165,
+              0.541,
+              0.576
+            ],
+            "mood": "spray",
+            "more": [
+              "look/p05.jpg",
+              "look/p02.jpg",
+              "look/p04.jpg",
+              "look/p09.jpg"
+            ]
+          },
+          "at": 1.0
+        },
+        {
+          "scene": "mission_control",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "fine": {
+              "rain": 0,
+              "cinema": 1
+            }
+          },
+          "at": 3.0
+        },
+        {
+          "scene": "moon_ship",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "fine": {
+              "rain": 0,
+              "cinema": 1
+            }
+          },
+          "at": 3.8
+        },
+        {
+          "scene": "pic_depth",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p11.jpg",
+            "credit": "James St. John, CC BY 2.0, Wikimedia Commons",
+            "tone": [
+              0.165,
+              0.541,
+              0.576
+            ],
+            "mood": "spray"
+          },
+          "at": 5.0
+        }
+      ],
+      [
+        {
+          "scene": "globe",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "fine": {
+              "rain": 0,
+              "cinema": 1
+            }
+          },
+          "at": 0.0
+        },
+        {
+          "scene": "planet",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "mirror": true,
+            "fine": {
+              "rain": 0,
+              "cinema": 1
+            }
+          },
+          "at": 1.158
+        },
+        {
+          "scene": "globe",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "fine": {
+              "rain": 0,
+              "cinema": 1
+            }
+          },
+          "at": 2.0
+        },
+        {
+          "scene": "moon_ship",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "fine": {
+              "rain": 0,
+              "cinema": 1
+            }
+          },
+          "at": 4.0
+        },
+        {
+          "scene": "pic_depth",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p05d.jpg",
+            "credit": "NASA, public domain, Wikimedia Commons",
+            "tone": [
+              0.165,
+              0.541,
+              0.576
+            ],
+            "mood": "spray"
+          },
+          "at": 5.0
+        }
+      ],
+      [
+        {
+          "scene": "moon_ship",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "fine": {
+              "rain": 0,
+              "cinema": 1
+            }
+          },
+          "at": 0.0
+        },
+        {
+          "scene": "moon_ship",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "leak": true,
+            "fine": {
+              "rain": 0,
+              "cinema": 1
+            }
+          },
+          "at": 1.429
+        },
+        {
+          "scene": "pic_hall",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p12.jpg",
+            "credit": "James St. John, CC BY 2.0, Wikimedia Commons",
+            "tone": [
+              0.165,
+              0.541,
+              0.576
+            ],
+            "mood": "spray",
+            "more": [
+              "look/p05.jpg",
+              "look/p04.jpg",
+              "look/p06.jpg",
+              "look/p08.jpg"
+            ]
+          },
+          "at": 3.0
+        },
+        {
+          "scene": "mission_control",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "fine": {
+              "rain": 0,
+              "cinema": 1
+            }
+          },
+          "at": 5.0
+        },
+        {
+          "scene": "moon_ship",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "fine": {
+              "rain": 0,
+              "cinema": 1
+            }
+          },
+          "at": 6.0
+        }
+      ],
+      [
+        {
+          "scene": "pic_depth",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p03.jpg",
+            "credit": "NASA, public domain, Wikimedia Commons",
+            "tone": [
+              0.165,
+              0.541,
+              0.576
+            ],
+            "mood": "spray",
+            "hook": true
+          },
+          "at": 0.0
+        },
+        {
+          "scene": "mission_control",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "fine": {
+              "rain": 0,
+              "cinema": 1
+            }
+          },
+          "at": 1.0
+        },
+        {
+          "scene": "moon_ship",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "leak": true,
+            "fine": {
+              "rain": 0,
+              "cinema": 1
+            }
+          },
+          "at": 2.0
+        },
+        {
+          "scene": "pic_depth",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p04d.jpg",
+            "credit": "Kim Dismukes, public domain, Wikimedia Commons",
+            "tone": [
+              0.165,
+              0.541,
+              0.576
+            ],
+            "mood": "spray"
+          },
+          "at": 4.0
+        },
+        {
+          "scene": "moon_ship",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "fine": {
+              "rain": 0,
+              "cinema": 1
+            }
+          },
+          "at": 6.0
+        }
+      ]
+    ],
+    "marks": [
+      "0c300c300f8007c007e007e02770b170fc70ecf074f8767177b167f167f867f8",
+      "d30cc38c83e481e201f003d919d83878be581b3c1b381bb8cbd8dbdc5bb85bfc",
+      "c390c780c784e780ef88ef808fc08fc08fc08fc08f809fe01fe01fe00fe00fe0",
+      "c1f0c3d8c3f0e3f8e3f803f883f883f807f832783238327836fc13ec1bfc1ff8",
+      "7043e41266026702ecb8cdb8cc99cc98e11cf104f010e130e092a040a240e010",
+      "92b090b09430d809f003cc02ce82ce02cd30d9309838c938c939e345e218a034",
+      "e0f8f070f0f070e178c3f0e7f0effd0fec1fcc1ecd9ec19e80de84fe0cfe0e7e",
+      "1800800092009a088809e01be00ab10c5e8e369d3699b6187230a2102610f690",
+      "4800480048004c0048014a84d8a498e458e458a458a45a275aa2d88398039a82",
+      "0000e48078f0181f580318631873183318231803582398731863986b98791019",
+      "0400d060f0600c002c82a418c49c4c182c100c101c12cc18c4186410a414a806",
+      "f300f300fb00f900fb00fb00fb00f340f100f180fb20fb30fb00fb00f980f980",
+      "8310d300f300fb00fb00fb20f300f300f700f700ff00ff00ff00ff00ff80ff80",
+      "6000700008008400345c36202e88ce98e638e6307271b2b9b230703832b8223c",
+      "500050804c462d0c8e4ce64ce64dd44dd64c760cf60cb66ee64fe64fe64d664f",
+      "01f0038006c0068406ac06b401908be06c7c3a849da0c5246365f175ec744c2c",
+      "01f007c00d800d0c0d4c0d680f30278091f8d81c710039600b65c361e8726a76",
+      "00fc07c10f011b091a091a591a610f618f0023f8b004e940db5013751661827b",
+      "d966d966d86bd863986b183b192219363b763b1e935a935cb35cb35cf1d8e490",
+      "32877087f8c1fcc1fe03fe17fe2afc8ade12ba11ba13bf07be0daf0fff0ff717",
+      "1801180138437c617e40fe40f601ce01df05cd0dc70df610ff11ff93ff83fb83",
+      "2400204125076c3e6635e171713a453356bb56937b177b17cf97cd1d871fcf1c",
+      "18008400240063006b2069203900bac07ce4cc24e664e764d3641b443b44eb04",
+      "9c279c27992d9b29930332a15c895d817d842f0e1ece0ece060e070e068e16c8",
+      "19019b4129444d843b8577878f478f47030707a7074723656370ebc0d3c1dba0",
+      "0000700358011c199a599a59199119819801d000ffd4bd25ab244c8edaa45285",
+      "0000f84058411c1898489b4899581980d841d800fd54b914a524a926b90e2d28",
+      "0000f80158001c0898481a4899481988d800d800dd54a994da545b64930ca2dc",
+      "78f078607863f863f047f84ffc9ff68f6e0f4e0fc6cfc6cfc67e835e03bc039c",
+      "6407640660067186f887fc93fc83f607e706cf06cf14cf15ef23e327ff2fff0d",
+      "39013101300138033c437c40f308f300f381f381f98dfd8dff8dff80ff91ff83",
+      "400026002600a0006800d800900028105010200048000800080009804690a680",
+      "000006008600a080ec80f980d180219045904690069006902690069026908680",
+      "0040470003004080688069807180518021901680069006800680468046900690",
+      "f400ec008c00d900f841f823f80bf80bdc8b78c33941b90dc864e13650976895",
+      "783c783838783c703c717473f067f027f82d782feb1fe71f611e433e473e433e",
+      "e0f8f070f0f078e178e3f0e7f0effc0efc0dec1ecd9ec19ec19e84fe8cfe8e7e",
+      "c1f0c1f0e1e0e1c3e1c7e18ef89efc9efe5a9e1eb66ea6fe21fc05fc09fc1978",
+      "f0c3e0c3e0f1e0fcc0f4c9fcc8fc7c507e1e1a3c1b3c67b4e7fec5ce5dfe53fe",
+      "d30cc38c836601f001f801e407f40f0c0f9c078e0e8e1ecc1be49be41bdc5bfc",
+      "0000000004303f024e06ce13cd32ccb7ccc05c42acc0acd8add8add98cdaa1ce",
+      "000000000010bf30ee06ce06cd36cda6c8869cc0dc40a466a466a466a4662466",
+      "080084009203901c8879e1616160b1681179392b3919314c290f61004178390f",
+      "e00730070906c736e766a7362737a71be61be71be742e74ac716c766c706c706",
+      "c000f030f090ca90ca90ce90c410f812c0ec87803a53eb4e5b38727895e293ea",
+      "c000e808d10869406d4865686648d208f009c0f20f4afd2959237106313ea56c",
+      "e309f81bf019c499b23ca67e869eac9facb7a4b2a422a462a46bd8449c02a593",
+      "00000000e00030033801341136d122d1a71165010eca0e6a26ea264a34648664",
+      "00000000b00030011c0838183248334831987280718069da695ac9da49ca488b",
+      "000100000000100214001c0c1a2c116c198c1080100113002192259221926392",
+      "00007c304c04ce04cd24cd24cdac4cc47c202a20d5005942db6c8e4cca42ca5a",
+      "00006c30fc00ce04cc26cd24cda4ccc4dc007c00d400d542d8a6daa69626c4b2",
+      "d800d800f000f102f042f412fc19f81c78b078b3b972b951d964e932389318d1",
+      "0000700350411c119a591a511911198198019800ffd19d05ab246c8648c4c845",
+      "0000b84158001c089a481a4899481980d840d800fd54ad54d4acd324db0cdacc",
+      "300370c378c0fcc0fe01fe13ee23ec0b9e1abe189e119e13e716ff16ff17ff07",
+      "1800180018213c617e607e60f700e600ef00e704e304ff84fd80ff90ff91ff83",
+      "ec54f854f803f82af8443800300878007200a220e254e2046226f262e152f116",
+      "000403070797079707870f870e8f0f8e0f8e9f8697861786738643c747c709c7",
+      "0304078707870fc70fc70fc70fc70f860dc689c68bc60bc667c647e745e70fc7",
+      "0784078f0fc70fc70f871f871d871dc61ec69cc69dc61dc66dc669c74bc709a7",
+      "0f0c0f040f960f800ecc1ec61ec41ec5ef016f001f001f04df04ef807f803f80",
+      "1f381f181f981f481f481f403f403f03ff03e703ef853f843f849f849f80df80",
+      "7f21ff81ff017f017f017f857f817f84758469856f857fc77fe37fc57fc57fc1",
+      "0f800fc00fc00fe00fc01fe01f601fc11bc019c439e03be04be4dba097a007e4",
+      "87988fc88fc01fc41f449f449b041bc41bc41de4d9a15ba11ba1cba083e387f7",
+      "e78ce7cccf84cfc4cf46cf865b867bc63dc63da67986db865b865be6c3f687c7",
+      "7b8377c377833f072f833b833b813dc33c833d9339833983b9d33bd3e393e383",
+      "0630061807c803e007c007b037f0f070fcb834783470377037b037b037f877f8",
+      "e986e18ec1e681e281f181e88de89c18bf188f1c0b340998cbd8cfdc8bfc0bdc",
+      "59889f2c8e288c720dd04731166012780378433041d641ee41ac60b960d061e4",
+      "9e708c600db20f30066806d006f083b0c394435c41fcc1bac2f04ec84cd84862"
+    ]
+  }
+]

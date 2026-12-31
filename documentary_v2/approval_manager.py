@@ -48,7 +48,7 @@ class ApprovalManager:
         if not item.get("qc_passed"): raise ValueError("QC must pass before review.")
         mode, duration = item.get("mode", "main"), float(item.get("duration_seconds") or 0)
         if mode not in RESOLUTION: raise ValueError(f"Unsupported mode: {mode}.")
-        if not duration_ok(mode, duration):
+        if not duration_ok(mode, duration, item.get("long") is True):
             raise ValueError(f"Duration {duration:.2f}s is outside the length rule for {mode}. Split long topics into numbered parts.")
         reasons = blocking_reasons({**item, "status": "ready_for_review"})
         if reasons: raise ValueError(f"Video may not enter review: {', '.join(reasons)}")

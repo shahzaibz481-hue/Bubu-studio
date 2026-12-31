@@ -6,7 +6,6 @@ calls `stage.update(frame)` before each frame. Labels are Urdu/Latin images shap
 """
 from __future__ import annotations
 
-import json
 import math
 import random
 import tempfile
@@ -16,7 +15,8 @@ from typing import Any, Callable
 import bpy
 from mathutils import Vector
 
-ASSETS = Path(__file__).resolve().parent / "assets"
+from documentary_v2.geography import topology
+
 TAU = math.tau
 
 # name: (sun colour, sun strength, elevation, azimuth, zenith, horizon, ground/fog, sky strength)
@@ -41,6 +41,7 @@ class Stage:
         self.mats: dict[str, Any] = {}
         self.fog, self.fog_density = (0, 0, 0), 0.0
         self.scene = bpy.context.scene
+        self.sky_name = ""
 
     # ---------- basics
     def on(self, fn: Callable[[float, float], None]) -> None:
@@ -65,6 +66,7 @@ class Stage:
     def sky(self, name: str, fog: float = 0.0, stars: bool = False) -> None:
         sun_c, sun_s, el, az, zen, hor, gnd, strength = SKIES[name]
         self.fog, self.fog_density = tuple(c * strength for c in (gnd if name not in {"day"} else hor)), fog
+        self.sky_name = name
         w = bpy.data.worlds.new("Sky")
         self.scene.world = w
         w.use_nodes = True
@@ -307,20 +309,23 @@ class Stage:
     def pick(self, options):
         """Choose one camera preset: (positions, look targets, lens)."""
         k, l, lens = options[int(self.shot.get("cam", 0)) % len(options)]
+        if self.p.get("mirror"): k, l = [[(-x, y, z) for x, y, z in q] for q in (k, l)]
         self.camera(k, l, lens)
 
     # ---------- reusable props
     def person(self, path, color, phase=0.0, speed=1.0, size=1.0, carry=False, still=False):
         skin = self.mat("skin", (.34, .19, .11), rough=.7); cloth = self.mat("cloth" + "_".join(f"{c:.2f}" for c in color), color, rough=.95)
-        root = self.empty(); root.scale = (size,) * 3
+        clad = self.shot.get("scene") not in {"ancient_city", "drain", "great_bath", "desert_pyramid", "old_well", "river_city"}; leg, sleeve = (self.mat("trousers", (.045, .045, .055), rough=.9), cloth) if clad else (skin, skin); root = self.empty(); root.scale = (size,) * 3
         self.lathe([(.17, .62), (.23, .74), (.20, 1.05), (.25, 1.36), (.10, 1.46)], cloth, seg=12, parent=root)
-        self.lathe([(.25, .34), (.20, .92)], cloth, seg=12, parent=root)
+        self.lathe([(.25, .62 if clad else .34), (.20, .92)], cloth, seg=12, parent=root)
         self.ball((0, 0, 1.63), .135, skin, 14, root, 1.18); self.cyl((0, 0, 1.42), (0, 0, 1.54), .055, skin, seg=8, parent=root)
         self.ball((-.02, 0, 1.68), .145, self.mat("hair", (.02, .015, .012)), 12, root, .95)
+        for y in (-.05, .05): self.ball((.118, y, 1.655), .017, self.mat("eye", (.012, .010, .010), rough=.2), 6, root)
+        self.ball((.138, 0, 1.612), .022, skin, 6, root, 1.3)
         legs, arms = [], []
         for s in (-1, 1):
-            j = self.empty((0, s * .10, .82)); j.parent = root; self.lathe([(.055, -.80), (.075, 0)], skin, seg=8, parent=j); self.box((.05, 0, -.79), (.24, .09, .06), skin, parent=j); legs.append((j, s))
-            j = self.empty((0, s * .27, 1.36)); j.parent = root; self.lathe([(.04, -.60), (.055, 0)], skin, seg=8, parent=j); arms.append((j, s))
+            j = self.empty((0, s * .10, .82)); j.parent = root; self.lathe([(.075 if clad else .055, -.80), (.095 if clad else .075, 0)], leg, seg=8, parent=j); self.box((.05, 0, -.79), (.24, .10 if clad else .09, .10 if clad else .06), leg, parent=j); legs.append((j, s))
+            j = self.empty((0, s * .27, 1.36)); j.parent = root; self.lathe([(.055 if clad else .04, -.56 if clad else -.60), (.07 if clad else .055, 0)], sleeve, seg=8, parent=j); clad and self.ball((0, 0, -.60), .05, skin, 8, j); arms.append((j, s))
         if carry: self.pot((0, 0, 1.80), .24, root)
         pts = [Vector(p) for p in path]; total = sum((b - a).length for a, b in zip(pts, pts[1:])) or 1.0
         def step(t, u):
@@ -556,23 +561,6 @@ def desert_pyramid(s: Stage):
 
 
 # ---------------------------------------------------------------- maps, charts, timeline
-def _topology():
-    d = json.loads((ASSETS / "countries-50m.json").read_text()); sx, sy = d["transform"]["scale"]; tx, ty = d["transform"]["translate"]; arcs = []
-    for a in d["arcs"]:
-        x = y = 0; pts = []
-        for dx, dy in a: x += dx; y += dy; pts.append((x * sx + tx, y * sy + ty))
-        arcs.append(pts)
-    def ring(ids):
-        out = []
-        for i in ids: seg = arcs[i] if i >= 0 else arcs[~i][::-1]; out += seg if not out else seg[1:]
-        return out
-    res = []
-    for g in d["objects"]["countries"]["geometries"]:
-        polys = [g["arcs"]] if g["type"] == "Polygon" else g["arcs"] if g["type"] == "MultiPolygon" else []
-        res.append((g["properties"]["name"], [[ring(r) for r in p] for p in polys]))
-    return res
-
-
 def map3d(s: Stage):
     """Real Natural Earth geography, extruded, with pins at true coordinates."""
     from shapely.geometry import Polygon, box as sbox
@@ -582,7 +570,7 @@ def map3d(s: Stage):
     X, Y = lambda lon: (lon - lon0) * cl * k, lambda lat: (lat - lat0) * k
     land, high, line = s.mat("land", (.19, .22, .20), rough=.85, vary=.25, scale=.35, bump=.35), s.mat("high", (.56, .33, .13), rough=.75, vary=.25, scale=.35, bump=.35), s.glow("border", (.55, .68, .78), .55)
     win = sbox(lon0 - span * 1.7 / cl, lat0 - span * 1.4, lon0 + span * 1.7 / cl, lat0 + span * 1.7)
-    for name, polys in _topology():
+    for name, polys in topology():
         H = .85 if name in hi else .5
         for rings in polys:
             if len(rings[0]) < 4: continue
@@ -758,7 +746,7 @@ def globe(s: Stage):
     """Earth from real coastlines, with markers and links at true coordinates."""
     from PIL import Image, ImageDraw
     s.sky("space"); W, H = 4096, 2048; im = Image.new("RGB", (W, H), (7, 26, 54)); d = ImageDraw.Draw(im); P = lambda r: [((a + 180) / 360 * W, (90 - b) / 180 * H) for a, b in r]
-    for name, polys in _topology():
+    for name, polys in topology():
         for rings in polys:
             if len(rings[0]) > 3: lat = sum(q[1] for q in rings[0]) / len(rings[0]); d.polygon(P(rings[0]), fill=(222, 230, 238) if abs(lat) > 66 else (104, 96, 62) if 12 < abs(lat) < 33 else (46, 82, 50), outline=(130, 150, 130))
     f = s.cache / "earth.png"; im.save(f); m = bpy.data.materials.new("earth"); m.use_nodes = True; n, l = m.node_tree.nodes, m.node_tree.links; tex = n.new("ShaderNodeTexImage"); tex.image = bpy.data.images.load(str(f)); l.new(tex.outputs[0], n["Principled BSDF"].inputs["Base Color"]); n["Principled BSDF"].inputs["Roughness"].default_value = .55
@@ -851,7 +839,8 @@ def archive(s: Stage):
         while x < 7.8: w, h = s.rng.uniform(.10, .26), s.rng.uniform(.8, 1.25); s.box((x + w / 2, 4.8, r * 1.5 - .05 + h / 2), (w * .92, .75, h), s.rng.choice(le)); x += w
     for side in (-1, 1): s.box((side * .78, 0, .09), (1.5, 2.1, .16), pa); [s.box((side * .78, .72 - i * .19, .175), (1.12 * s.rng.uniform(.75, 1), .035, .004), s.mat("ink", (.05, .035, .03))) for i in range(9)]
     for i in range(4):
-        hinge = s.empty((0, 0, .18)); o = s.box((.74, 0, 0), (1.46, 2.04, .008), pa, parent=hinge); [s.box((.74, .74 - q * .17, 0), (1.12 * s.rng.uniform(.7, 1), .032, .014), s.mat("ink", (.05, .035, .03)), parent=hinge) for q in range(10)]; s.on(lambda t, u, h=hinge, i=i: setattr(h.rotation_euler, "y", -math.pi * smooth((u - .10 - i * .22) / .16)))
+        hinge, z = s.empty((0, 0, .235)), (3 - i) * .012; s.box((.74, 0, z), (1.46, 2.04, .008), pa, parent=hinge)      # each leaf has its own height: leaves in one plane render as black triangles
+        [s.box((.74, .74 - q * .17, z), (1.12 * s.rng.uniform(.7, 1), .032, .014), s.mat("ink", (.05, .035, .03)), parent=hinge) for q in range(10)]; s.on(lambda t, u, h=hinge, i=i: setattr(h.rotation_euler, "y", -math.pi * smooth((u - .10 - i * .22) / .16)))
     for i, (x, y) in enumerate(((-3, .8), (-3.05, .85), (2.9, 1.0))): s.box((x, y, .16 + (i == 1) * .30), (1.5, 1.05, .28), le[i], rot=.2 * i)
     s.lathe([(.42, 0), (.38, .06), (.05, .12), (.04, 1.7)], s.mat("brass", (.55, .36, .10), rough=.25, metal=.9), (2.1, 1.2, 0), 24); s.lathe([(.62, 1.55), (.30, 2.1)], s.glow("shade", (1, .62, .24), 3.4), (2.1, 1.2, 0), 28); L = bpy.data.lights.new("lamp", "POINT"); L.energy, L.color, L.shadow_soft_size = 210, (1, .70, .38), .3; s.link(bpy.data.objects.new("lamp", L)).location = (1.7, .6, 1.75); L2 = bpy.data.lights.new("rim", "AREA"); L2.energy, L2.color, L2.size = 160, (.45, .62, 1), 5; q = s.link(bpy.data.objects.new("rim", L2)); q.location = (-6, -3, 5); q.rotation_euler = (Vector((0, 1, 0)) - q.location).to_track_quat("-Z", "Y").to_euler()
     s.pick([([(-2.4, -4.3, 2.7), (.6, -3.7, 2.1)], [(.2, .3, .3), (.2, .2, .2)], 28), ([(3.6, -2.4, 1.2), (1.9, -2.7, 1.5)], [(-.2, .6, .4), (0, .3, .2)], 28)])
@@ -866,17 +855,33 @@ def planet(s: Stage):
 
 
 SCENES: dict[str, Callable[[Stage], None]] = {f.__name__: f for f in (ancient_city, drain, great_bath, excavation, desert_pyramid, map3d, bars, timeline, black_hole, infall, star_orbits, spacetime, merger, radio_dishes, globe, ocean_ship, mountains, modern_city, factory, archive, planet)}
+from documentary_v2 import scenes_real      # noqa: E402  (needs Blender, like this file)
+SCENES.update(scenes_real.REAL)
+from documentary_v2 import scenes_story      # noqa: E402
+SCENES.update(scenes_story.STORY)
+from documentary_v2 import cinema      # noqa: E402
+SCENES["desert_drive"] = cinema.desert_drive
+from documentary_v2 import drama  # noqa: E402  acted moments
+
+SCENES.update(drama.SCENES)
+from documentary_v2 import homeland  # noqa: E402  places for stories from home
+SCENES.update(homeland.SCENES)
 
 
 def build(shot: dict[str, Any], frames: int, fps: int, width: int, height: int, cache: Path | None = None) -> Stage:
     """Reset Blender, configure Cycles for free 4-core CPU runners and construct one shot."""
     bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene; r, c = sc.render, sc.cycles if hasattr(sc, "cycles") else None
-    r.engine = "CYCLES"; c = sc.cycles; c.device, c.samples, c.use_adaptive_sampling = "CPU", int(shot.get("samples", 5)), False
-    c.use_denoising, c.denoiser, c.denoising_quality, c.denoising_prefilter = True, "OPENIMAGEDENOISE", "FAST", "FAST"; c.max_bounces, c.diffuse_bounces, c.glossy_bounces, c.transparent_max_bounces, c.sample_clamp_indirect, c.caustics_reflective, c.caustics_refractive = 3, 2, 2, 12, 4.0, False, False
+    r.engine = "CYCLES"; c = sc.cycles; c.device, c.samples, c.use_adaptive_sampling = "CPU", int(shot.get("samples", 12)), False
+    c.use_denoising, c.denoiser, c.denoising_quality, c.denoising_prefilter = True, "OPENIMAGEDENOISE", "HIGH", "ACCURATE"; c.max_bounces, c.diffuse_bounces, c.glossy_bounces, c.transparent_max_bounces, c.sample_clamp_indirect, c.caustics_reflective, c.caustics_refractive = 3, 2, 2, 12, 4.0, False, False
     r.use_persistent_data = True; r.resolution_x, r.resolution_y, r.resolution_percentage, r.fps = width, height, 100, fps; r.image_settings.file_format = "PNG"; r.image_settings.color_mode = "RGB"; r.image_settings.compression = 5; sc.view_settings.view_transform = "AgX"; sc.view_settings.look = "AgX - Medium High Contrast"; sc.view_settings.exposure = float((shot.get("params") or {}).get("exposure", .1))
     cache = cache or Path(tempfile.mkdtemp(prefix="docv2_")); cache.mkdir(parents=True, exist_ok=True); st = Stage(shot, frames, fps, height > width, cache)
     # Labels copy the camera's rotation, so the camera must exist first: scenes create it last, labels resolve it here.
     st.cam = None; SCENES[shot["scene"]](st)
     for o in bpy.data.objects:
         for k in o.constraints: k.target = st.cam
+    if (shot.get("params") or {}).get("fine"): from documentary_v2 import finer; finer.apply(st)          # the finer picture: only where a film asks for it
+    if st.p.get("person") or st.p.get("strike"):
+        from documentary_v2 import drama
+        if st.p.get("strike"): drama.strike(st)
+        if st.p.get("person"): drama.person(st)          # last: the actor stands in the finished place
     return st

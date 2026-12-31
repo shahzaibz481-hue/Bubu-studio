@@ -1,0 +1,740 @@
+{
+ "sources": [
+  {
+   "id": "rmg",
+   "title": "Royal Museums Greenwich: Challenger Deep",
+   "url": "https://www.rmg.co.uk/stories/ocean/challenger-deep-deepest-point-ocean"
+  },
+  {
+   "id": "sciam",
+   "title": "Scientific American: Diving Deeper Than Any Human Ever Dove",
+   "url": "https://www.scientificamerican.com/article/diving-deeper-than-any-human-ever-dove/"
+  }
+ ],
+ "facts": [
+  {
+   "claim": "Challenger Deep is about 10,935 m deep",
+   "sources": [
+    "rmg"
+   ],
+   "status": "estimate"
+  },
+  {
+   "claim": "Pressure is over 1,000 times that at sea level",
+   "sources": [
+    "rmg"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "HMS Challenger measured 8,183 m on 23 March 1875",
+   "sources": [
+    "rmg"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "Walsh and Piccard reached the bottom on 23 January 1960",
+   "sources": [
+    "rmg",
+    "sciam"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "A muted bang shook the Trieste at 31,000 feet; a window of the entrance tube had cracked",
+   "sources": [
+    "sciam"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "They stayed about 20 minutes and saw only stirred-up sediment",
+   "sources": [
+    "sciam"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "They reported a flatfish; the deepest fish on film was at 8,178 m",
+   "sources": [
+    "sciam",
+    "rmg"
+   ],
+   "status": "disputed"
+  },
+  {
+   "claim": "James Cameron dived alone in 2012",
+   "sources": [
+    "rmg"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "Victor Vescovo saw plastic on the floor in 2019",
+   "sources": [
+    "rmg"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "27 people had visited by 2022",
+   "sources": [
+    "rmg"
+   ],
+   "status": "established"
+  }
+ ],
+ "chapters": [
+  {
+   "key": "hook",
+   "sources": [
+    "sciam",
+    "rmg"
+   ],
+   "lines": [
+    {
+     "ur": "دو آدمی، سمندر کے نو کلومیٹر نیچے، اور اچانک ایک دھماکے کی آواز!",
+     "en": "Two men, nine kilometres under the sea, and suddenly a bang!",
+     "hi": "दो आदमी, समंदर के नौ किलोमीटर नीचे, और अचानक एक धमाके की आवाज़!"
+    },
+    {
+     "ur": "باہر مکمل اندھیرا ہے۔ اوپر جانے میں کئی گھنٹے لگیں گے، اور مدد کو کوئی نہیں آ سکتا۔",
+     "en": "Outside it is completely dark. Going back up will take hours, and nobody can come to help.",
+     "hi": "बाहर मुकम्मल अँधेरा है। ऊपर जाने में कई घंटे लगेंगे, और मदद को कोई नहीं आ सकता।"
+    },
+    {
+     "ur": "کیا کچھ ٹوٹ گیا ہے؟",
+     "en": "Has something broken?",
+     "hi": "क्या कुछ टूट गया है?"
+    },
+    {
+     "ur": "وہ ایک دوسرے کو دیکھتے ہیں۔ واپس چلیں، یا اور نیچے؟",
+     "en": "They have to decide. Go back, or go deeper?",
+     "hi": "वो एक दूसरे को देखते हैं। वापस चलें, या और नीचे?"
+    },
+    {
+     "ur": "وہ نیچے جاتے ہیں۔ اس جگہ کی طرف جہاں آج تک کوئی انسان نہیں پہنچا تھا۔",
+     "en": "They go deeper, towards a place no human had ever reached.",
+     "hi": "वो नीचे जाते हैं। उस जगह की तरफ़ जहाँ आज तक कोई इंसान नहीं पहुँचा था।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "deep_sea",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "diving_ball",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "ocean_ship",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ],
+   "title_en": "The Sound at 9 Kilometres"
+  },
+  {
+   "key": "place",
+   "sources": [
+    "rmg"
+   ],
+   "lines": [
+    {
+     "ur": "اس جگہ کا نام ہے Challenger Deep۔ یہ Pacific Ocean میں ہے، Mariana Trench کے اندر۔",
+     "en": "The place is called Challenger Deep. It lies in the Pacific Ocean, inside the Mariana Trench.",
+     "hi": "इस जगह का नाम है चैलेंजर डीप। ये पैसिफ़िक ओशन में है, मारियाना ट्रेंच के अंदर।"
+    },
+    {
+     "ur": "یہ کتنی گہری ہے؟",
+     "en": "How deep is it?",
+     "hi": "ये कितनी गहरी है?"
+    },
+    {
+     "ur": "تقریباً گیارہ کلومیٹر۔ اگر Mount Everest کو اٹھا کر یہاں رکھ دیں، تو اس کی چوٹی بھی پانی کے نیچے ڈوب جائے گی۔",
+     "en": "About eleven kilometres. If you put Mount Everest here, even its peak would be under water.",
+     "hi": "तक़रीबन ग्यारह किलोमीटर। अगर माउंट एवरेस्ट को उठा कर यहाँ रख दें, तो उसकी चोटी भी पानी के नीचे डूब जाएगी।"
+    },
+    {
+     "ur": "اور اوپر سے پانی کا weight؟",
+     "en": "And the weight of the water above?",
+     "hi": "और ऊपर से पानी का वेट?"
+    },
+    {
+     "ur": "نیچے pressure ہزار گنا سے بھی زیادہ ہے۔ جس چیز میں ذرا سی کمزوری ہو، وہ ایک لمحے میں پچک جائے۔",
+     "en": "At the bottom the pressure is more than a thousand times normal. Anything with a weak spot would be crushed.",
+     "hi": "नीचे प्रेशर हज़ार गुना से भी ज़्यादा है। जिस चीज़ में ज़रा सी कमज़ोरी हो, वो एक लम्हे में पिचक जाए।"
+    },
+    {
+     "ur": "تو پھر کسی کو پتا کیسے چلا کہ یہ جگہ ہے بھی؟",
+     "en": "So how did anyone find out that this place exists?",
+     "hi": "तो फिर किसी को पता कैसे चला कि ये जगह है भी?"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "map3d",
+     "cam": 0,
+     "weight": 1.4,
+     "params": {
+      "center": [
+       13,
+       143
+      ],
+      "span": 34,
+      "highlight": [
+       "Guam"
+      ],
+      "markers": [
+       {
+        "label": "Challenger Deep",
+        "lat": 11.37,
+        "lon": 142.59,
+        "main": true
+       },
+       {
+        "label": "Guam",
+        "lat": 13.44,
+        "lon": 144.79
+       }
+      ]
+     }
+    },
+    {
+     "scene": "bars",
+     "cam": 0,
+     "weight": 1.1,
+     "params": {
+      "title": "How deep is it?",
+      "values": [
+       3700,
+       8849,
+       10935
+      ],
+      "labels": [
+       "Average sea",
+       "Mount Everest",
+       "Challenger Deep"
+      ],
+      "unit": "m"
+     }
+    },
+    {
+     "scene": "diving_ball",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {}
+    }
+   ],
+   "title_en": "Deeper Than Everest Is High"
+  },
+  {
+   "key": "rope",
+   "sources": [
+    "rmg"
+   ],
+   "lines": [
+    {
+     "ur": "ایک رسی سے۔ جی ہاں، صرف ایک لمبی رسی اور اس کے نیچے بندھا ہوا weight۔",
+     "en": "With a rope. Yes, just a long line with a weight tied to the end.",
+     "hi": "एक रस्सी से। जी हाँ, सिर्फ़ एक लंबी रस्सी और उसके नीचे बँधा हुआ वेट।"
+    },
+    {
+     "ur": "تیئیس مارچ اٹھارہ سو پچھتر کو HMS Challenger نام کا جہاز یہاں رکا۔ ملاحوں نے رسی پانی میں ڈالنی شروع کی۔",
+     "en": "On 23 March 1875 a ship called HMS Challenger stopped here. The sailors began to lower the line.",
+     "hi": "तेईस मार्च अठारह सौ पचहत्तर को एचएमएस चैलेंजर नाम का जहाज़ यहाँ रुका। मल्लाहों ने रस्सी पानी में डालनी शुरू की।"
+    },
+    {
+     "ur": "رسی جاتی رہی، جاتی رہی، اور ختم ہونے کا نام نہیں لے رہی تھی۔",
+     "en": "The line kept going down, and there seemed to be no end.",
+     "hi": "रस्सी जाती रही, जाती रही, और ख़त्म होने का नाम नहीं ले रही थी।"
+    },
+    {
+     "ur": "کتنی نیچے گئی؟",
+     "en": "How far did it go?",
+     "hi": "कितनी नीचे गई?"
+    },
+    {
+     "ur": "آٹھ کلومیٹر سے بھی زیادہ۔ انہوں نے دوبارہ ناپا، اور جواب وہی آیا۔",
+     "en": "More than eight kilometres. They measured again and the answer held.",
+     "hi": "आठ किलोमीटर से भी ज़्यादा। उन्होंने दोबारा नापा, और जवाब वही आया।"
+    },
+    {
+     "ur": "اس جہاز کے نام پر ہی اس جگہ کا نام پڑا۔ لیکن وہاں جانے کی ہمت کرنے میں پچاسی سال لگ گئے۔",
+     "en": "The place was named after that ship. But it took another eighty-five years before anyone dared to go there.",
+     "hi": "उस जहाज़ के नाम पर ही इस जगह का नाम पड़ा। लेकिन वहाँ जाने की हिम्मत करने में पचासी साल लग गए।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "ocean_ship",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "ship_deck",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "ocean_ship",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {}
+    }
+   ],
+   "title_en": "Found With a Rope"
+  },
+  {
+   "key": "dive",
+   "sources": [
+    "sciam",
+    "rmg"
+   ],
+   "lines": [
+    {
+     "ur": "تیئیس جنوری انیس سو ساٹھ۔ Don Walsh اور Jacques Piccard ایک steel کے گولے میں بیٹھ گئے۔",
+     "en": "23 January 1960. Don Walsh and Jacques Piccard climbed into a steel ball.",
+     "hi": "तेईस जनवरी उन्नीस सौ साठ। डॉन वॉल्श और ज़ाक पिकार एक स्टील के गोले में बैठ गए।"
+    },
+    {
+     "ur": "اس کی دیواریں پانچ سے سات انچ موٹی تھیں۔ مشین کا نام تھا Trieste۔",
+     "en": "Its walls were five to seven inches thick. The machine was called Trieste.",
+     "hi": "इसकी दीवारें पाँच से सात इंच मोटी थीं। मशीन का नाम था त्रिएस्ते।"
+    },
+    {
+     "ur": "وہ نیچے جاتے گئے، اور روشنی ختم ہوتی گئی۔",
+     "en": "Down they went, and the light faded away.",
+     "hi": "वो नीचे जाते गए, और रोशनी ख़त्म होती गई।"
+    },
+    {
+     "ur": "پھر دیواروں سے پانی کے قطرے ٹپکنے لگے۔ کیا آپ وہاں رکتے؟",
+     "en": "Then drops of water began to seep in. Would you have stayed?",
+     "hi": "फिर दीवारों से पानी के क़तरे टपकने लगे। क्या आप वहाँ रुकते?"
+    },
+    {
+     "ur": "کچھ دیر بعد قطرے کم ہو گئے، اور انہوں نے سفر جاری رکھا۔",
+     "en": "After a while the drops grew fewer, and they carried on.",
+     "hi": "कुछ देर बाद क़तरे कम हो गए, और उन्होंने सफ़र जारी रखा।"
+    },
+    {
+     "ur": "اور پھر، اکتیس ہزار feet پر، وہ دھماکا ہوا۔",
+     "en": "And then, at thirty-one thousand feet, came that bang.",
+     "hi": "और फिर, इकतीस हज़ार फ़ीट पर, वो धमाका हुआ।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "diving_ball",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "timeline",
+     "cam": 0,
+     "weight": 1.3,
+     "params": {
+      "events": [
+       {
+        "when": "1875",
+        "label": "Measured by rope"
+       },
+       {
+        "when": "1960",
+        "label": "First two men"
+       },
+       {
+        "when": "2012",
+        "label": "Cameron alone"
+       },
+       {
+        "when": "2019",
+        "label": "Plastic seen"
+       }
+      ]
+     }
+    },
+    {
+     "scene": "deep_sea",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ],
+   "title_en": "Two Men in a Steel Ball"
+  },
+  {
+   "key": "bottom",
+   "sources": [
+    "sciam"
+   ],
+   "lines": [
+    {
+     "ur": "ٹوٹا کیا تھا؟",
+     "en": "What had broken?",
+     "hi": "टूटा क्या था?"
+    },
+    {
+     "ur": "داخل ہونے والے راستے کی ایک کھڑکی میں بڑی سی دراڑ پڑ گئی تھی۔ خوش قسمتی سے وہ گولا، جس میں وہ بیٹھے تھے، بالکل ٹھیک تھا۔",
+     "en": "A big crack ran across a window of the entrance tube. Luckily the ball they sat in was fine.",
+     "hi": "दाख़िल होने वाले रास्ते की एक खिड़की में बड़ी सी दराड़ पड़ गई थी। ख़ुशक़िस्मती से वो गोला, जिसमें वो बैठे थे, बिल्कुल ठीक था।"
+    },
+    {
+     "ur": "وہ سب سے نیچے پہنچ گئے۔ اور جیسے ہی مشین زمین سے لگی، مٹی کا بادل اٹھ گیا۔",
+     "en": "They reached the bottom. And as the machine touched down, a cloud of mud rose.",
+     "hi": "वो सबसे नीचे पहुँच गए। और जैसे ही मशीन ज़मीन से लगी, मिट्टी का बादल उठ गया।"
+    },
+    {
+     "ur": "باہر کیا نظر آیا؟",
+     "en": "What did they see outside?",
+     "hi": "बाहर क्या नज़र आया?"
+    },
+    {
+     "ur": "کچھ بھی نہیں۔ Walsh نے کہا، جیسے ہم دودھ کے پیالے میں بیٹھے ہوں۔",
+     "en": "Nothing. It was, they said, like being in a bowl of milk.",
+     "hi": "कुछ भी नहीं। वॉल्श ने कहा, जैसे हम दूध के प्याले में बैठे हों।"
+    },
+    {
+     "ur": "بیس منٹ بعد وہ ایک بھی picture لیے بغیر واپس اوپر چل پڑے۔",
+     "en": "After twenty minutes they started back up, without a single photograph.",
+     "hi": "बीस मिनट बाद वो एक भी पिक्चर लिए बग़ैर वापस ऊपर चल पड़े।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "diving_ball",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "deep_sea",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "diving_ball",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ],
+   "title_en": "Twenty Minutes at the Bottom"
+  },
+  {
+   "key": "life",
+   "sources": [
+    "sciam",
+    "rmg"
+   ],
+   "lines": [
+    {
+     "ur": "لیکن انہوں نے ایک عجیب بات بتائی۔ اترنے سے ذرا پہلے انہیں ایک سفید سی مچھلی نظر آئی تھی۔",
+     "en": "But they reported something strange. Just before landing they had seen a whitish fish.",
+     "hi": "लेकिन उन्होंने एक अजीब बात बताई। उतरने से ज़रा पहले उन्हें एक सफ़ेद सी मछली नज़र आई थी।"
+    },
+    {
+     "ur": "کیا وہاں مچھلی زندہ رہ سکتی ہے؟",
+     "en": "Can a fish live down there?",
+     "hi": "क्या वहाँ मछली ज़िंदा रह सकती है?"
+    },
+    {
+     "ur": "اس پر آج بھی بحث ہے، کیونکہ کیمرے نے جو مچھلی دیکھی، وہ آٹھ کلومیٹر سے کچھ ہی نیچے تھی۔",
+     "en": "It is still debated, because the fish filmed in 2017 was only a little below eight kilometres.",
+     "hi": "इस पर आज भी बहस है, क्योंकि कैमरे ने जो मछली देखी, वो आठ किलोमीटर से कुछ ही नीचे थी।"
+    },
+    {
+     "ur": "لیکن زندگی وہاں ضرور ہے۔",
+     "en": "But there certainly is life.",
+     "hi": "लेकिन ज़िंदगी वहाँ ज़रूर है।"
+    },
+    {
+     "ur": "دس کلومیٹر سے بھی نیچے ایسی مخلوق ملی ہے جس کا پورا جسم صرف ایک cell کا ہوتا ہے، اور وہ آپ کے ہاتھ سے بھی بڑی ہو سکتی ہے۔",
+     "en": "More than ten kilometres down, creatures have been filmed that are one single cell, and they can be bigger than your hand.",
+     "hi": "दस किलोमीटर से भी नीचे ऐसी मख़लूक़ मिली है जिसका पूरा जिस्म सिर्फ़ एक सेल का होता है, और वो आपके हाथ से भी बड़ी हो सकती है।"
+    },
+    {
+     "ur": "جس جگہ کو لوگ خالی سمجھتے تھے، وہ خالی نہیں تھی۔",
+     "en": "The place people thought was empty was not empty at all.",
+     "hi": "जिस जगह को लोग ख़ाली समझते थे, वो ख़ाली नहीं थी।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "deep_sea",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "laboratory",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "diving_ball",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {}
+    }
+   ],
+   "title_en": "Did They See a Fish?"
+  },
+  {
+   "key": "plastic",
+   "sources": [
+    "rmg"
+   ],
+   "lines": [
+    {
+     "ur": "دو ہزار بارہ میں James Cameron وہاں اکیلے گئے۔ وہی، جنہوں نے Titanic فلم بنائی تھی۔",
+     "en": "In 2012 James Cameron went there alone. The same man who made the film Titanic.",
+     "hi": "दो हज़ार बारह में जेम्स कैमरन वहाँ अकेले गए। वही, जिन्होंने टाइटैनिक फ़िल्म बनाई थी।"
+    },
+    {
+     "ur": "پھر دو ہزار انیس میں Victor Vescovo نیچے پہنچے، اور انہیں وہاں ایک ایسی چیز نظر آئی جو سمندر کی نہیں تھی۔",
+     "en": "Then in 2019 Victor Vescovo went down, and there he saw something that did not belong to the sea.",
+     "hi": "फिर दो हज़ार उन्नीस में विक्टर वेस्कोवो नीचे पहुँचे, और उन्हें वहाँ एक ऐसी चीज़ नज़र आई जो समंदर की नहीं थी।"
+    },
+    {
+     "ur": "وہ کیا تھی؟",
+     "en": "What was it?",
+     "hi": "वो क्या थी?"
+    },
+    {
+     "ur": "Plastic۔ ہمارا کچرا۔",
+     "en": "Plastic. Our rubbish.",
+     "hi": "प्लास्टिक। हमारा कचरा।"
+    },
+    {
+     "ur": "دو ہزار بائیس تک صرف ستائیس لوگ اس جگہ تک پہنچے تھے۔",
+     "en": "By 2022 only twenty-seven people had ever been there.",
+     "hi": "दो हज़ार बाईस तक सिर्फ़ सत्ताईस लोग इस जगह तक पहुँचे थे।"
+    },
+    {
+     "ur": "لیکن ہمارا کچرا ہم سے پہلے وہاں پہنچ چکا ہے۔ آپ بتائیں، کیا آپ اس گولے میں بیٹھ کر نیچے جاتے؟",
+     "en": "But our rubbish has got there before most of us. Tell us, would you climb into that ball and go down?",
+     "hi": "लेकिन हमारा कचरा हमसे पहले वहाँ पहुँच चुका है। आप बताएँ, क्या आप उस गोले में बैठ कर नीचे जाते?"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "diving_ball",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "globe",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {
+      "markers": [
+       {
+        "label": "Challenger Deep",
+        "lat": 11.37,
+        "lon": 142.59
+       }
+      ],
+      "lat": 11,
+      "lon": 142
+     }
+    },
+    {
+     "scene": "ocean_ship",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ],
+   "title_en": "What Was Waiting There"
+  }
+ ],
+ "shorts": [
+  {
+   "slug": "cracked-window",
+   "title_en": "A Window Cracked 9 km Under the Sea",
+   "sources": [
+    "sciam",
+    "rmg"
+   ],
+   "lines": [
+    {
+     "ur": "سمندر کے نو کلومیٹر نیچے کھڑکی میں دراڑ پڑ گئی، اور وہ پھر بھی نیچے گئے!",
+     "en": "A window cracked nine kilometres under the sea, and they still went on down!",
+     "hi": "समंदर के नौ किलोमीटर नीचे खिड़की में दराड़ पड़ गई, और वो फिर भी नीचे गए!"
+    },
+    {
+     "ur": "یہ انیس سو ساٹھ کی بات ہے۔ Don Walsh اور Jacques Piccard ایک steel کے گولے میں بند تھے۔",
+     "en": "It was 1960. Don Walsh and Jacques Piccard were shut inside a steel ball.",
+     "hi": "ये उन्नीस सौ साठ की बात है। डॉन वॉल्श और ज़ाक पिकार एक स्टील के गोले में बंद थे।"
+    },
+    {
+     "ur": "ان کی منزل تھی Challenger Deep، دنیا کی سب سے گہری جگہ۔",
+     "en": "They were heading for Challenger Deep, the deepest known place on Earth.",
+     "hi": "उनकी मंज़िल थी चैलेंजर डीप, दुनिया की सबसे गहरी जगह।"
+    },
+    {
+     "ur": "اچانک ایک دھماکا ہوا، اور پوری مشین ہل گئی۔",
+     "en": "Suddenly there was a bang, and the whole machine shook.",
+     "hi": "अचानक एक धमाका हुआ, और पूरी मशीन हिल गई।"
+    },
+    {
+     "ur": "کیا وہ واپس مڑ گئے؟",
+     "en": "Did they turn back?",
+     "hi": "क्या वो वापस मुड़ गए?"
+    },
+    {
+     "ur": "نہیں۔ جس گولے میں وہ بیٹھے تھے، وہ ٹھیک تھا۔ وہ نیچے جاتے رہے۔",
+     "en": "No. The ball they sat in was still sound. They kept going down.",
+     "hi": "नहीं। जिस गोले में वो बैठे थे, वो ठीक था। वो नीचे जाते रहे।"
+    },
+    {
+     "ur": "اور پھر وہ زمین کی سب سے نیچی جگہ پر تھے۔ لیکن مٹی کا بادل اٹھا، اور کچھ نظر نہیں آیا۔",
+     "en": "And then they were at the lowest place on Earth. But a cloud of mud rose, and they could see nothing.",
+     "hi": "और फिर वो ज़मीन की सबसे नीची जगह पर थे। लेकिन मिट्टी का बादल उठा, और कुछ नज़र नहीं आया।"
+    },
+    {
+     "ur": "وہ وہاں صرف بیس منٹ رکے۔ آپ ہوتے تو واپس مڑ جاتے؟",
+     "en": "They stayed only twenty minutes. Would you have turned back?",
+     "hi": "वो वहाँ सिर्फ़ बीस मिनट रुके। आप होते तो वापस मुड़ जाते?"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "deep_sea",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "diving_ball",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "diving_ball",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "slug": "everest-under-water",
+   "title_en": "Everest Would Drown Here",
+   "sources": [
+    "rmg"
+   ],
+   "lines": [
+    {
+     "ur": "ایک جگہ اتنی گہری ہے کہ Mount Everest بھی اس میں ڈوب جائے!",
+     "en": "One place is so deep that even Mount Everest would drown in it!",
+     "hi": "एक जगह इतनी गहरी है कि माउंट एवरेस्ट भी इसमें डूब जाए!"
+    },
+    {
+     "ur": "یہ ہے Challenger Deep، تقریباً گیارہ کلومیٹر نیچے۔",
+     "en": "This is Challenger Deep, almost eleven kilometres down.",
+     "hi": "ये है चैलेंजर डीप, तक़रीबन ग्यारह किलोमीटर नीचे।"
+    },
+    {
+     "ur": "یہاں سورج کی روشنی کبھی نہیں پہنچتی، اور پانی بہت ٹھنڈا ہے۔",
+     "en": "Sunlight never gets here, and the water is very cold.",
+     "hi": "यहाँ सूरज की रोशनी कभी नहीं पहुँचती, और पानी बहुत ठंडा है।"
+    },
+    {
+     "ur": "اور pressure؟ ہزار گنا سے بھی زیادہ۔",
+     "en": "And the pressure? More than a thousand times normal.",
+     "hi": "और प्रेशर? हज़ार गुना से भी ज़्यादा।"
+    },
+    {
+     "ur": "کیا یہاں کچھ زندہ رہ سکتا ہے؟",
+     "en": "Can anything live here?",
+     "hi": "क्या यहाँ कुछ ज़िंदा रह सकता है?"
+    },
+    {
+     "ur": "ہاں۔ دس کلومیٹر سے نیچے بھی زندگی ملی ہے۔",
+     "en": "Yes. Life has been filmed more than ten kilometres down.",
+     "hi": "हाँ। दस किलोमीटर से नीचे भी ज़िंदगी मिली है।"
+    },
+    {
+     "ur": "لیکن دو ہزار انیس میں وہاں جانے والے آدمی کو ایک اور چیز ملی۔",
+     "en": "But a man who went there in 2019 found something else.",
+     "hi": "लेकिन दो हज़ार उन्नीस में वहाँ जाने वाले आदमी को एक और चीज़ मिली।"
+    },
+    {
+     "ur": "Plastic۔ جہاں بہت کم انسان پہنچے، وہاں ہمارا کچرا پہلے سے موجود تھا۔",
+     "en": "Plastic. Where very few humans have been, our rubbish was already there.",
+     "hi": "प्लास्टिक। जहाँ बहुत कम इंसान पहुँचे, वहाँ हमारा कचरा पहले से मौजूद था।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "diving_ball",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "bars",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {
+      "title": "How deep is it?",
+      "values": [
+       8849,
+       10935
+      ],
+      "labels": [
+       "Mount Everest",
+       "Challenger Deep"
+      ],
+      "unit": "m"
+     }
+    },
+    {
+     "scene": "deep_sea",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "ocean_ship",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  }
+ ],
+ "id": "challenger-deep-bottom-of-the-sea",
+ "category_slug": "hidden-world-geography",
+ "title_en": "Challenger Deep: 11 km Down in Total Darkness",
+ "title_hi": "समंदर के 11 किलोमीटर नीचे क्या है?",
+ "summary_en": "The deepest known place on Earth lies almost eleven kilometres under the Pacific. This film follows how it was found, the first two men who went down in 1960, and what was waiting at the bottom.",
+ "keywords": [
+  "Challenger Deep",
+  "Mariana Trench",
+  "deepest place on Earth",
+  "Trieste 1960",
+  "deep sea",
+  "James Cameron dive",
+  "ocean mystery"
+ ],
+ "origin": "curated",
+ "replaces": "",
+ "subject": "Challenger Deep"
+}

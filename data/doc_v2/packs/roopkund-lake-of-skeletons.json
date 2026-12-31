@@ -1,0 +1,722 @@
+{
+ "id": "roopkund-lake-of-skeletons",
+ "priority": 1,
+ "subject": "Roopkund",
+ "category_slug": "mystery-unsolved",
+ "title_en": "Roopkund: The Lake of Skeletons",
+ "title_hi": "इस झील में 300 इंसानों की हड्डियाँ! कौन थे वो?",
+ "summary_en": "A small lake five thousand metres up in the Himalayas holds the bones of more than three hundred people. Their DNA told a story that nobody expected.",
+ "keywords": [
+  "Roopkund",
+  "Skeleton Lake",
+  "Roopkund lake mystery",
+  "Himalayas mystery",
+  "kankal jheel",
+  "Roopkund DNA"
+ ],
+ "cast": [
+  {
+   "name": "Madhwal",
+   "who": "villager"
+  }
+ ],
+ "sources": [
+  {
+   "id": "wiki",
+   "title": "Wikipedia: Roopkund",
+   "url": "https://en.wikipedia.org/wiki/Roopkund"
+  },
+  {
+   "id": "dna",
+   "title": "Nature Communications 2019: Ancient DNA from the skeletons of Roopkund Lake",
+   "url": "https://doi.org/10.1038/s41467-019-11357-9"
+  }
+ ],
+ "facts": [
+  {
+   "claim": "Bones of more than 300 people were found at the lake, about 5,020 m up",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "The forest ranger Hari Kishan Madhwal found the skeletons again in 1942",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "The British first feared they were hidden Japanese soldiers",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "Rings, leather slippers and iron spearheads lay with the bones",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "A local legend tells of a king's party killed by hail",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "Head injuries were found that came from round objects from above",
+   "sources": [
+    "wiki"
+   ],
+   "status": "disputed"
+  },
+  {
+   "claim": "Radiocarbon dating at Oxford gave about 850 CE",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "DNA of 38 people: 23 South Asian from about 800 CE, 14 like people of Greece and Crete and one Southeast Asian from about 1800",
+   "sources": [
+    "wiki",
+    "dna"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "Visitors take bones away and the number is falling",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  }
+ ],
+ "origin": "curated",
+ "chapters": [
+  {
+   "key": "lake",
+   "title_en": "The Lake of Bones",
+   "sources": [
+    "wiki",
+    "dna"
+   ],
+   "lines": [
+    {
+     "ur": "برف پگھلی، اور جھیل کے اندر سے انسانوں کی ہڈیاں نکل آئیں!",
+     "en": "The ice melted, and human bones came out of the lake!",
+     "hi": "बर्फ़ पिघली, और झील के अंदर से इंसानों की हड्डियाँ निकल आईं!"
+    },
+    {
+     "ur": "ایک دو نہیں۔ تین سو سے زیادہ لوگ۔",
+     "en": "Not one or two. More than three hundred people.",
+     "hi": "एक दो नहीं। तीन सौ से ज़्यादा लोग।"
+    },
+    {
+     "ur": "یہ جھیل پانچ ہزار میٹر کی height پر ہے، جہاں کوئی گاؤں نہیں۔",
+     "en": "The lake lies five thousand metres up, where there is no village.",
+     "hi": "ये झील पाँच हज़ार मीटर की हाइट पर है, जहाँ कोई गाँव नहीं।"
+    },
+    {
+     "ur": "انیس سو بیالیس۔ forest ranger مدھوال اس کے کنارے کھڑا تھا، اور سمجھ نہیں پا رہا تھا۔",
+     "en": "1942. The forest ranger Madhwal stood at its edge and could not make sense of it.",
+     "hi": "उन्नीस सौ बयालीस। फ़ॉरेस्ट रेंजर मधवाल इसके किनारे खड़ा था, और समझ नहीं पा रहा था।"
+    },
+    {
+     "ur": "اتنے لوگ یہاں کیوں آئے، اور ایک ساتھ کیسے مر گئے؟",
+     "en": "Why did so many people come here, and how did they die together?",
+     "hi": "इतने लोग यहाँ क्यों आए, और एक साथ कैसे मर गए?"
+    },
+    {
+     "ur": "جواب ملنے میں ستتر سال لگے۔ اور اس جواب نے سب کو چپ کرا دیا۔",
+     "en": "The answer took seventy-seven years. And that answer silenced everybody.",
+     "hi": "जवाब मिलने में सतहत्तर साल लगे। और उस जवाब ने सबको चुप करा दिया।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "bone_lake",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "mountains",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "bone_lake",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "army",
+   "title_en": "A Hidden Army?",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "مدھوال نے نیچے جا کر خبر دی، اور انگریز officer ڈر گئے۔",
+     "en": "Madhwal went down with the news, and the British officers were afraid.",
+     "hi": "मधवाल ने नीचे जाकर ख़बर दी, और अंग्रेज़ ऑफ़िसर डर गए।"
+    },
+    {
+     "ur": "دوسری world war چل رہی تھی۔ کہیں یہ Japan کے فوجی تو نہیں؟",
+     "en": "The Second World War was on. Could these be soldiers from Japan?",
+     "hi": "दूसरी वर्ल्ड वॉर चल रही थी। कहीं ये जापान के फ़ौजी तो नहीं?"
+    },
+    {
+     "ur": "لیکن ہڈیوں کو دیکھا گیا، تو وہ بہت پرانی نکلیں۔ یہ کوئی نئی جنگ نہیں تھی۔",
+     "en": "But when the bones were examined they were very old. This was no recent war.",
+     "hi": "लेकिन हड्डियों को देखा गया, तो वो बहुत पुरानी निकलीं। ये कोई नई जंग नहीं थी।"
+    },
+    {
+     "ur": "ساتھ میں انگوٹھیاں ملیں، چمڑے کے جوتے ملے، اور لوہے کے نیزے۔",
+     "en": "With them were rings, leather slippers and iron spearheads.",
+     "hi": "साथ में अँगूठियाँ मिलीं, चमड़े के जूते मिले, और लोहे के नेज़े।"
+    },
+    {
+     "ur": "لوگ جوتے پہن کر آئے تھے، انگوٹھیاں پہن کر آئے تھے۔ اور واپس کوئی نہیں گیا۔",
+     "en": "They had come in their shoes, with their rings on. And nobody went back.",
+     "hi": "लोग जूते पहनकर आए थे, अँगूठियाँ पहनकर आए थे। और वापस कोई नहीं गया।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "map3d",
+     "cam": 0,
+     "weight": 1.4,
+     "params": {
+      "center": [
+       29,
+       79
+      ],
+      "span": 16,
+      "highlight": [
+       "India"
+      ],
+      "markers": [
+       {
+        "label": "Roopkund",
+        "lat": 30.26,
+        "lon": 79.73,
+        "main": true
+       },
+       {
+        "label": "Delhi",
+        "lat": 28.61,
+        "lon": 77.21
+       }
+      ]
+     }
+    },
+    {
+     "scene": "mountains",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "bone_lake",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "song",
+   "title_en": "What the Villagers Sang",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "نیچے کے گاؤں والوں کے پاس اس جھیل کا ایک پرانا گیت تھا۔",
+     "en": "The villagers below had an old song about this lake.",
+     "hi": "नीचे के गाँव वालों के पास इस झील का एक पुराना गीत था।"
+    },
+    {
+     "ur": "گیت میں ایک راجا ہے، جو اپنی بیوی اور نوکروں کے ساتھ پہاڑ پر جاتا ہے۔",
+     "en": "In the song a king goes up the mountain with his wife and servants.",
+     "hi": "गीत में एक राजा है, जो अपनी बीवी और नौकरों के साथ पहाड़ पर जाता है।"
+    },
+    {
+     "ur": "ساتھ میں ناچنے والے بھی ہیں۔ پورا قافلہ ہنستا گاتا اوپر جا رہا ہے۔",
+     "en": "There are dancers with him too. The whole party goes up with music.",
+     "hi": "साथ में नाचने वाले भी हैं। पूरा क़ाफ़िला हँसता गाता ऊपर जा रहा है।"
+    },
+    {
+     "ur": "پھر آسمان کالا ہو جاتا ہے۔ اور اوپر سے برف کے گولے گرتے ہیں!",
+     "en": "Then the sky turns black. And balls of ice fall from above!",
+     "hi": "फिर आसमान काला हो जाता है। और ऊपर से बर्फ़ के गोले गिरते हैं!"
+    },
+    {
+     "ur": "گیت کہتا ہے، سب وہیں مر گئے، جھیل کے پاس۔",
+     "en": "The song says they all died right there, by the lake.",
+     "hi": "गीत कहता है, सब वहीं मर गए, झील के पास।"
+    },
+    {
+     "ur": "یہ صرف کہانی لگتی ہے۔ پھر scientists نے کھوپڑیاں اٹھا کر دیکھیں۔",
+     "en": "It sounds like only a story. Then scientists picked up the skulls.",
+     "hi": "ये सिर्फ़ कहानी लगती है। फिर साइंटिस्ट्स ने खोपड़ियाँ उठाकर देखीं।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "night_village",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "mountains",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "bone_lake",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "skulls",
+   "title_en": "Hit From Above",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "کھوپڑیوں پر چوٹ کے نشان تھے، اور چوٹ اوپر سے لگی تھی!",
+     "en": "There were wounds on the skulls, and the blows had come from above!",
+     "hi": "खोपड़ियों पर चोट के निशान थे, और चोट ऊपर से लगी थी!"
+    },
+    {
+     "ur": "تلوار کے نہیں، نیزے کے نہیں۔ کسی گول چیز کے نشان۔",
+     "en": "Not from a sword, not from a spear. From something round.",
+     "hi": "तलवार के नहीं, नेज़े के नहीं। किसी गोल चीज़ के निशान।"
+    },
+    {
+     "ur": "بالکل ویسے، جیسے گیت میں تھا۔ بڑے بڑے اولے۔",
+     "en": "Just as it was in the song. Huge hailstones.",
+     "hi": "बिल्कुल वैसे, जैसे गीत में था। बड़े बड़े ओले।"
+    },
+    {
+     "ur": "سوچیں، کھلا پہاڑ ہے، چھپنے کی کوئی جگہ نہیں، اور آسمان سے پتھر جیسی برف گر رہی ہے۔",
+     "en": "Imagine an open mountain, nowhere to hide, and ice like stones falling from the sky.",
+     "hi": "सोचें, खुला पहाड़ है, छुपने की कोई जगह नहीं, और आसमान से पत्थर जैसी बर्फ़ गिर रही है।"
+    },
+    {
+     "ur": "Oxford نے ہڈیوں کی عمر بتائی۔ تقریباً آٹھ سو پچاس عیسوی۔",
+     "en": "Oxford worked out the age of the bones. About the year 850.",
+     "hi": "ऑक्सफ़ोर्ड ने हड्डियों की उम्र बताई। तक़रीबन आठ सौ पचास ईसवी।"
+    },
+    {
+     "ur": "سب کو لگا کہ راز کھل گیا۔ لیکن ہڈیوں نے ابھی آدھی بات بتائی تھی۔",
+     "en": "Everyone thought the mystery was solved. But the bones had told only half of it.",
+     "hi": "सबको लगा कि राज़ खुल गया। लेकिन हड्डियों ने अभी आधी बात बताई थी।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "bone_lake",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "laboratory",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "timeline",
+     "cam": 0,
+     "weight": 1.4,
+     "params": {
+      "events": [
+       {
+        "when": "850",
+        "label": "First deaths"
+       },
+       {
+        "when": "1800",
+        "label": "Second group"
+       },
+       {
+        "when": "1942",
+        "label": "Madhwal finds the bones"
+       },
+       {
+        "when": "2019",
+        "label": "DNA results"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "key": "dna",
+   "title_en": "The Bones Speak",
+   "sources": [
+    "wiki",
+    "dna"
+   ],
+   "lines": [
+    {
+     "ur": "پھر ایک team نے اڑتیس لوگوں کا DNA پڑھا، اور ساری کہانی الٹ گئی!",
+     "en": "Then a team read the DNA of thirty-eight people, and the whole story turned over!",
+     "hi": "फिर एक टीम ने अड़तीस लोगों का डीएनए पढ़ा, और सारी कहानी उलट गई!"
+    },
+    {
+     "ur": "یہ سب ایک دن نہیں مرے تھے۔ ایک سال میں بھی نہیں۔",
+     "en": "They had not all died on one day. Not even in one year.",
+     "hi": "ये सब एक दिन नहीं मरे थे। एक साल में भी नहीं।"
+    },
+    {
+     "ur": "تیئیس لوگ بارہ سو سال پہلے کے تھے۔ وہ South Asia کے تھے۔",
+     "en": "Twenty-three people were from twelve hundred years ago. They were South Asian.",
+     "hi": "तेईस लोग बारह सौ साल पहले के थे। वो साउथ एशिया के थे।"
+    },
+    {
+     "ur": "اور وہ بھی ایک ساتھ نہیں آئے۔ شاید الگ الگ قافلے تھے۔",
+     "en": "And even they did not come together. Perhaps they were separate groups.",
+     "hi": "और वो भी एक साथ नहीं आए। शायद अलग अलग क़ाफ़िले थे।"
+    },
+    {
+     "ur": "لیکن باقی پندرہ لوگ؟ وہ تو صرف دو سو سال پہلے مرے تھے۔",
+     "en": "But the other fifteen? They had died only about two hundred years ago.",
+     "hi": "लेकिन बाक़ी पंद्रह लोग? वो तो सिर्फ़ दो सौ साल पहले मरे थे।"
+    },
+    {
+     "ur": "یعنی ہزار سال بعد کوئی اور لوگ اسی جھیل پر آئے، اور وہیں رہ گئے۔",
+     "en": "So a thousand years later other people came to the same lake, and stayed there.",
+     "hi": "यानी हज़ार साल बाद कोई और लोग उसी झील पर आए, और वहीं रह गए।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "laboratory",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "bars",
+     "cam": 0,
+     "weight": 1.4,
+     "params": {
+      "title": "Whose bones? 38 people tested",
+      "values": [
+       23,
+       14,
+       1
+      ],
+      "labels": [
+       "South Asia",
+       "Greece",
+       "Southeast Asia"
+      ],
+      "unit": "people"
+     }
+    },
+    {
+     "scene": "bone_lake",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "stolen",
+   "title_en": "The Lake Is Being Emptied",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "اس سے پہلے کہ ان کا پتا چلے، ایک اور مسئلہ ہے۔ ہڈیاں غائب ہو رہی ہیں!",
+     "en": "Before we learn who they were, there is another problem. The bones are disappearing!",
+     "hi": "इससे पहले कि उनका पता चले, एक और मसला है। हड्डियाँ ग़ायब हो रही हैं!"
+    },
+    {
+     "ur": "لوگ یہاں گھومنے آتے ہیں، اور یادگار سمجھ کر ہڈی اٹھا لے جاتے ہیں۔",
+     "en": "People come here on holiday and take a bone home as a souvenir.",
+     "hi": "लोग यहाँ घूमने आते हैं, और यादगार समझकर हड्डी उठा ले जाते हैं।"
+    },
+    {
+     "ur": "officer کہتے ہیں، کچھ لوگ خچروں پر لاد کر لے گئے۔",
+     "en": "Officials say some people carried them off on mules.",
+     "hi": "ऑफ़िसर कहते हैं, कुछ लोग ख़च्चरों पर लादकर ले गए।"
+    },
+    {
+     "ur": "سال میں تقریباً ایک مہینہ برف پگھلتی ہے، تب پانی کے نیچے سب نظر آتا ہے۔",
+     "en": "For about one month a year the ice melts, and then everything can be seen under the water.",
+     "hi": "साल में तक़रीबन एक महीना बर्फ़ पिघलती है, तब पानी के नीचे सब नज़र आता है।"
+    },
+    {
+     "ur": "جھیل صرف تین میٹر گہری ہے۔ اور ہر سال تھوڑی اور خالی۔",
+     "en": "The lake is only three metres deep. And every year a little emptier.",
+     "hi": "झील सिर्फ़ तीन मीटर गहरी है। और हर साल थोड़ी और ख़ाली।"
+    },
+    {
+     "ur": "ہو سکتا ہے جس ہڈی میں آخری جواب تھا، وہ کسی کے گھر میں رکھی ہو۔",
+     "en": "The bone that held the last answer may be lying in somebody's house.",
+     "hi": "हो सकता है जिस हड्डी में आख़िरी जवाब था, वो किसी के घर में रखी हो।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "bone_lake",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "mountains",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "excavation",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "greece",
+   "title_en": "From the Other Side of the World",
+   "sources": [
+    "wiki",
+    "dna"
+   ],
+   "lines": [
+    {
+     "ur": "اب وہ جواب، جس نے سب کو چپ کرا دیا۔",
+     "en": "Now the answer that silenced everybody.",
+     "hi": "अब वो जवाब, जिसने सबको चुप करा दिया।"
+    },
+    {
+     "ur": "ان پندرہ میں سے چودہ لوگوں کا DNA Greece کے لوگوں جیسا تھا!",
+     "en": "Of those fifteen, fourteen had DNA like the people of Greece!",
+     "hi": "उन पंद्रह में से चौदह लोगों का डीएनए ग्रीस के लोगों जैसा था!"
+    },
+    {
+     "ur": "Greece! یہاں سے ہزاروں کلومیٹر دور۔",
+     "en": "Greece! Thousands of kilometres from here.",
+     "hi": "ग्रीस! यहाँ से हज़ारों किलोमीटर दूर।"
+    },
+    {
+     "ur": "اور پندرہواں آدمی Southeast Asia کا تھا۔",
+     "en": "And the fifteenth person was from Southeast Asia.",
+     "hi": "और पंद्रहवाँ आदमी साउथ ईस्ट एशिया का था।"
+    },
+    {
+     "ur": "وہ ہندوستان کے ایک برفیلے پہاڑ پر کیا کر رہے تھے؟ کسی کتاب میں ان کا نام نہیں ملا۔",
+     "en": "What were they doing on an icy mountain in India? No book has been found that names them.",
+     "hi": "वो हिंदुस्तान के एक बर्फ़ीले पहाड़ पर क्या कर रहे थे? किसी किताब में उनका नाम नहीं मिला।"
+    },
+    {
+     "ur": "مدھوال نے انیس سو بیالیس میں جو سوال پوچھا تھا، وہ آج بھی آدھا کھلا ہے۔",
+     "en": "The question Madhwal asked in 1942 is still half open today.",
+     "hi": "मधवाल ने उन्नीस सौ बयालीस में जो सवाल पूछा था, वो आज भी आधा खुला है।"
+    },
+    {
+     "ur": "آپ کے خیال میں وہ لوگ وہاں کیوں گئے تھے؟",
+     "en": "Why do you think those people went there?",
+     "hi": "आपके ख़याल में वो लोग वहाँ क्यों गए थे?"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "bone_lake",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "ocean_ship",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "mountains",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  }
+ ],
+ "shorts": [
+  {
+   "slug": "lake-of-skeletons",
+   "title_en": "This Lake Is Full of Skeletons",
+   "sources": [
+    "wiki",
+    "dna"
+   ],
+   "lines": [
+    {
+     "ur": "اس جھیل میں تین سو سے زیادہ لوگوں کی ہڈیاں ہیں!",
+     "en": "This lake holds the bones of more than three hundred people!",
+     "hi": "इस झील में तीन सौ से ज़्यादा लोगों की हड्डियाँ हैं!"
+    },
+    {
+     "ur": "یہ روپ کنڈ ہے۔ پانچ ہزار میٹر اونچی، اور سال میں گیارہ مہینے برف میں بند۔",
+     "en": "This is Roopkund. Five thousand metres up, and locked in ice for eleven months of the year.",
+     "hi": "ये रूपकुंड है। पाँच हज़ार मीटर ऊँची, और साल में ग्यारह महीने बर्फ़ में बंद।"
+    },
+    {
+     "ur": "گاؤں والے کہتے تھے، ایک راجا کا قافلہ یہاں اولوں سے مارا گیا۔",
+     "en": "The villagers said a king's party was killed here by hail.",
+     "hi": "गाँव वाले कहते थे, एक राजा का क़ाफ़िला यहाँ ओलों से मारा गया।"
+    },
+    {
+     "ur": "کھوپڑیوں پر واقعی اوپر سے لگی چوٹیں ملیں!",
+     "en": "And the skulls really did show blows from above!",
+     "hi": "खोपड़ियों पर वाक़ई ऊपर से लगी चोटें मिलीं!"
+    },
+    {
+     "ur": "لیکن پھر DNA پڑھا گیا۔ کچھ لوگ بارہ سو سال پہلے مرے تھے، کچھ دو سو سال پہلے۔",
+     "en": "But then their DNA was read. Some had died twelve hundred years ago, some two hundred.",
+     "hi": "लेकिन फिर डीएनए पढ़ा गया। कुछ लोग बारह सौ साल पहले मरे थे, कुछ दो सौ साल पहले।"
+    },
+    {
+     "ur": "اور ان میں سے چودہ لوگ Greece کے لوگوں جیسے تھے!",
+     "en": "And fourteen of them were like the people of Greece!",
+     "hi": "और उनमें से चौदह लोग ग्रीस के लोगों जैसे थे!"
+    },
+    {
+     "ur": "وہ یہاں تک کیسے پہنچے؟ یہ آج تک کوئی نہیں جانتا۔",
+     "en": "How did they get here? To this day nobody knows.",
+     "hi": "वो यहाँ तक कैसे पहुँचे? ये आज तक कोई नहीं जानता।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "bone_lake",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "bone_lake",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "laboratory",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "mountains",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "slug": "taking-the-bones",
+   "title_en": "Tourists Are Stealing a Mystery",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "لوگ اس جھیل سے انسانوں کی ہڈیاں گھر لے جا رہے ہیں!",
+     "en": "People are taking human bones home from this lake!",
+     "hi": "लोग इस झील से इंसानों की हड्डियाँ घर ले जा रहे हैं!"
+    },
+    {
+     "ur": "روپ کنڈ، ہندوستان کے پہاڑوں میں۔ انیس سو بیالیس میں ایک ranger نے یہاں سینکڑوں ہڈیاں دیکھیں۔",
+     "en": "Roopkund, in the mountains of India. In 1942 a ranger saw hundreds of bones here.",
+     "hi": "रूपकुंड, हिंदुस्तान के पहाड़ों में। उन्नीस सौ बयालीस में एक रेंजर ने यहाँ सैकड़ों हड्डियाँ देखीं।"
+    },
+    {
+     "ur": "پہلے لگا کہ یہ Japan کی چھپی ہوئی فوج ہے۔",
+     "en": "At first it looked like a hidden army from Japan.",
+     "hi": "पहले लगा कि ये जापान की छुपी हुई फ़ौज है।"
+    },
+    {
+     "ur": "پھر پتا چلا کہ ہڈیاں سینکڑوں سال پرانی ہیں۔",
+     "en": "Then it turned out that the bones were hundreds of years old.",
+     "hi": "फिर पता चला कि हड्डियाँ सैकड़ों साल पुरानी हैं।"
+    },
+    {
+     "ur": "ساتھ میں چمڑے کے جوتے تھے، اور انگوٹھیاں بھی۔",
+     "en": "With them were leather slippers, and rings too.",
+     "hi": "साथ में चमड़े के जूते थे, और अँगूठियाँ भी।"
+    },
+    {
+     "ur": "کچھ لوگ انہیں یادگار بنا کر لے جاتے ہیں، کچھ خچروں پر لاد کر۔",
+     "en": "Some take them as a souvenir, some load them on mules.",
+     "hi": "कुछ लोग इन्हें यादगार बनाकर ले जाते हैं, कुछ ख़च्चरों पर लादकर।"
+    },
+    {
+     "ur": "ہر سال برف پگھلتی ہے، اور ہر سال ہڈیاں کم ملتی ہیں۔",
+     "en": "Every year the ice melts, and every year there are fewer bones.",
+     "hi": "हर साल बर्फ़ पिघलती है, और हर साल हड्डियाँ कम मिलती हैं।"
+    },
+    {
+     "ur": "ان کو روکنا چاہیے یا نہیں؟",
+     "en": "Should they be stopped or not?",
+     "hi": "उनको रोकना चाहिए या नहीं?"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "bone_lake",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "mountains",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "bone_lake",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "excavation",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,711 @@
+{
+ "sources": [
+  {
+   "id": "nrs",
+   "title": "National Records of Scotland: The Flannan Islands Lighthouse",
+   "url": "https://nrscotland.gov.uk/learning-and-events/for-the-safety-of-all-scotlands-lighthouses/the-flannan-islands-lighthouse-a-disappearance/"
+  },
+  {
+   "id": "wiki",
+   "title": "Wikipedia: Flannan Isles Lighthouse",
+   "url": "https://en.wikipedia.org/wiki/Flannan_Isles_Lighthouse"
+  }
+ ],
+ "facts": [
+  {
+   "claim": "James Ducat, Thomas Marshall and Donald McArthur disappeared in December 1900",
+   "sources": [
+    "nrs",
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "A passing steamer saw no light on the night of 15 December",
+   "sources": [
+    "nrs",
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "The relief ship Hesperus arrived on 26 December",
+   "sources": [
+    "nrs",
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "The lamps were cleaned and ready and the kitchen was tidy",
+   "sources": [
+    "nrs",
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "One set of outdoor clothes was left behind",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "Iron railings were bent and a stone of over a ton was moved",
+   "sources": [
+    "nrs",
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "The investigation concluded that a huge wave swept the men away",
+   "sources": [
+    "nrs",
+    "wiki"
+   ],
+   "status": "estimate"
+  },
+  {
+   "claim": "The famous strange logbook entries were invented later",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "No bodies were ever found",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  }
+ ],
+ "chapters": [
+  {
+   "key": "hook",
+   "sources": [
+    "wiki",
+    "nrs"
+   ],
+   "lines": [
+    {
+     "ur": "سمندر کے بیچ میں ایک light house ہے، اور اس کی روشنی بجھی ہوئی ہے۔",
+     "en": "In the middle of the sea stands a lighthouse, and its light is out.",
+     "hi": "समंदर के बीच में एक लाइट हाउस है, और उसकी रोशनी बुझी हुई है।"
+    },
+    {
+     "ur": "ایک جہاز پاس آتا ہے۔ سیٹی بجتی ہے، لیکن کوئی باہر نہیں آتا۔",
+     "en": "A ship comes near. It sounds its whistle, but nobody comes out.",
+     "hi": "एक जहाज़ पास आता है। सीटी बजती है, लेकिन कोई बाहर नहीं आता।"
+    },
+    {
+     "ur": "اندر kitchen صاف ہے، lamp تیار ہے، بستر خالی ہیں۔",
+     "en": "Inside, the kitchen is clean, the lamp is ready, the beds are empty.",
+     "hi": "अंदर किचन साफ़ है, लैंप तैयार है, बिस्तर ख़ाली हैं।"
+    },
+    {
+     "ur": "یہاں تین آدمی رہتے تھے۔ وہ کہاں گئے؟",
+     "en": "Three men lived here. Where did they go?",
+     "hi": "यहाँ तीन आदमी रहते थे। वो कहाँ गए?"
+    },
+    {
+     "ur": "سو سال سے زیادہ گزر گئے، اور ان میں سے ایک بھی کبھی نہیں ملا۔",
+     "en": "More than a hundred years have passed, and not one of them was ever found.",
+     "hi": "सौ साल से ज़्यादा गुज़र गए, और उनमें से एक भी कभी नहीं मिला।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "lighthouse",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "lighthouse",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "ocean_ship",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ],
+   "title_en": "Nobody Opened the Door"
+  },
+  {
+   "key": "island",
+   "sources": [
+    "wiki",
+    "nrs"
+   ],
+   "lines": [
+    {
+     "ur": "یہ ہے Eilean Mor، Scotland سے دور ایک چھوٹا سا island۔",
+     "en": "This is Eilean Mor, a tiny island off the coast of Scotland.",
+     "hi": "ये है आइलन मोर, स्कॉटलैंड से दूर एक छोटा सा आइलैंड।"
+    },
+    {
+     "ur": "یہاں نہ کوئی گاؤں ہے، نہ کوئی دکان۔ صرف چٹانیں، گھاس اور ہوا۔",
+     "en": "There is no town and no shop here. Only cliffs, grass and wind.",
+     "hi": "यहाँ न कोई गाँव है, न कोई दुकान। सिर्फ़ चट्टानें, घास और हवा।"
+    },
+    {
+     "ur": "تو یہاں کوئی رہتا کیوں تھا؟",
+     "en": "So why did anyone live here?",
+     "hi": "तो यहाँ कोई रहता क्यों था?"
+    },
+    {
+     "ur": "جہازوں کے لیے۔ light house کی روشنی انہیں چٹانوں سے بچاتی تھی۔",
+     "en": "For the ships. The light kept them away from the rocks.",
+     "hi": "जहाज़ों के लिए। लाइट हाउस की रोशनी उन्हें चट्टानों से बचाती थी।"
+    },
+    {
+     "ur": "دسمبر انیس سو میں یہاں تین آدمی تھے، James Ducat، Thomas Marshall اور Donald McArthur۔",
+     "en": "In December 1900 three men were here, James Ducat, Thomas Marshall and Donald McArthur.",
+     "hi": "दिसंबर उन्नीस सौ में यहाँ तीन आदमी थे, जेम्स डकेट, थॉमस मार्शल और डॉनल्ड मकआर्थर।"
+    },
+    {
+     "ur": "ان کا کام صرف ایک تھا۔ روشنی کبھی بجھنی نہیں چاہیے۔",
+     "en": "They had one duty. The light must never go out.",
+     "hi": "उनका काम सिर्फ़ एक था। रोशनी कभी बुझनी नहीं चाहिए।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "map3d",
+     "cam": 0,
+     "weight": 1.3,
+     "params": {
+      "center": [
+       57.6,
+       -6
+      ],
+      "span": 12,
+      "highlight": [
+       "United Kingdom"
+      ],
+      "markers": [
+       {
+        "label": "Flannan Isles",
+        "lat": 58.29,
+        "lon": -7.59,
+        "main": true
+       },
+       {
+        "label": "Lewis",
+        "lat": 58.21,
+        "lon": -6.39
+       }
+      ]
+     }
+    },
+    {
+     "scene": "lighthouse",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "ocean_ship",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    }
+   ],
+   "title_en": "A Rock at the Edge of the World"
+  },
+  {
+   "key": "dark",
+   "sources": [
+    "nrs",
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "پندرہ دسمبر کی رات ایک جہاز وہاں سے گزرا، اور اسے کوئی روشنی نظر نہیں آئی۔",
+     "en": "On the night of 15 December a ship passed by and saw no light.",
+     "hi": "पंद्रह दिसंबर की रात एक जहाज़ वहाँ से गुज़रा, और उसे कोई रोशनी नज़र नहीं आई।"
+    },
+    {
+     "ur": "کیا کسی نے فوراً جا کر دیکھا؟",
+     "en": "Did anyone go at once to look?",
+     "hi": "क्या किसी ने फ़ौरन जा कर देखा?"
+    },
+    {
+     "ur": "نہیں۔ بات آگے پہنچتے پہنچتے دیر ہو گئی، اور پھر موسم خراب ہو گیا۔",
+     "en": "No. The news was slow to travel, and then the weather turned bad.",
+     "hi": "नहीं। बात आगे पहुँचते पहुँचते देर हो गई, और फिर मौसम ख़राब हो गया।"
+    },
+    {
+     "ur": "مدد کا جہاز Hesperus چھبیس دسمبر کو پہنچا، گیارہ دن بعد۔",
+     "en": "The relief ship Hesperus arrived on 26 December, eleven days later.",
+     "hi": "मदद का जहाज़ हेस्पेरस छब्बीस दिसंबर को पहुँचा, ग्यारह दिन बाद।"
+    },
+    {
+     "ur": "Joseph Moore اکیلا اوپر گیا۔ gate بند تھا، دروازہ بند تھا، اور گھڑی رکی ہوئی تھی۔",
+     "en": "Joseph Moore went up alone. The gate was closed, the door was closed, and the clock had stopped.",
+     "hi": "जोसेफ़ मूर अकेला ऊपर गया। गेट बंद था, दरवाज़ा बंद था, और घड़ी रुकी हुई थी।"
+    },
+    {
+     "ur": "اس نے پورا گھر دیکھا۔ کوئی نہیں تھا۔",
+     "en": "He looked through the whole house. There was nobody.",
+     "hi": "उसने पूरा घर देखा। कोई नहीं था।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "ocean_ship",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "timeline",
+     "cam": 0,
+     "weight": 1.3,
+     "params": {
+      "events": [
+       {
+        "when": "15 December",
+        "label": "No light"
+       },
+       {
+        "when": "26 December",
+        "label": "Relief ship arrives"
+       },
+       {
+        "when": "29 December",
+        "label": "Investigation starts"
+       }
+      ]
+     }
+    },
+    {
+     "scene": "lighthouse",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ],
+   "title_en": "The Night the Light Went Out"
+  },
+  {
+   "key": "clue",
+   "sources": [
+    "wiki",
+    "nrs"
+   ],
+   "lines": [
+    {
+     "ur": "پھر ایک عجیب چیز نظر آئی۔",
+     "en": "Then something strange was noticed.",
+     "hi": "फिर एक अजीब चीज़ नज़र आई।"
+    },
+    {
+     "ur": "باہر جانے کے دو coat غائب تھے۔ لیکن تیسرا وہیں تھا۔",
+     "en": "Two sets of outdoor clothes were gone. But the third was still there.",
+     "hi": "बाहर जाने के दो कोट ग़ायब थे। लेकिन तीसरा वहीं था।"
+    },
+    {
+     "ur": "یعنی ایک آدمی دسمبر کی ٹھنڈ میں coat کے بغیر باہر بھاگا تھا۔ کیوں؟",
+     "en": "So one man had gone out into the December cold without his coat. Why?",
+     "hi": "यानी एक आदमी दिसंबर की ठंड में कोट के बग़ैर बाहर भागा था। क्यों?"
+    },
+    {
+     "ur": "اور rule یہ تھا کہ ایک آدمی ہمیشہ اندر رہے گا۔",
+     "en": "And the rule was that one man always stays inside.",
+     "hi": "और रूल ये था कि एक आदमी हमेशा अंदर रहेगा।"
+    },
+    {
+     "ur": "باہر کیا ہوا تھا کہ اس نے اپنا سب سے ضروری rule توڑ دیا؟",
+     "en": "What had happened outside to make him break that rule?",
+     "hi": "बाहर क्या हुआ था कि उसने अपना सबसे ज़रूरी रूल तोड़ दिया?"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "lighthouse",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "lighthouse",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "archive",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ],
+   "title_en": "One Coat Too Many"
+  },
+  {
+   "key": "wave",
+   "sources": [
+    "nrs",
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "west کی طرف، جہاں boats رکتی تھیں، سب کچھ ٹوٹا ہوا تھا۔",
+     "en": "On the west side, where boats landed, everything was broken.",
+     "hi": "वेस्ट की तरफ़, जहाँ बोट्स रुकती थीं, सब कुछ टूटा हुआ था।"
+    },
+    {
+     "ur": "لوہے کی railing مڑی ہوئی تھی، اور ایک ton سے بھاری پتھر اپنی جگہ سے ہل چکا تھا۔",
+     "en": "Iron railings were bent, and a stone of more than a ton had been moved.",
+     "hi": "लोहे की रेलिंग मुड़ी हुई थी, और एक टन से भारी पत्थर अपनी जगह से हिल चुका था।"
+    },
+    {
+     "ur": "پانی کتنا اوپر آیا تھا؟",
+     "en": "How high had the water come?",
+     "hi": "पानी कितना ऊपर आया था?"
+    },
+    {
+     "ur": "تینتیس میٹر اوپر رکھا ہوا ایک box بھی ٹوٹ چکا تھا۔ یعنی دس منزل کی building جتنا اوپر!",
+     "en": "Even a box kept thirty-three metres up had been smashed. That is as high as a ten-storey building!",
+     "hi": "तैंतीस मीटर ऊपर रखा हुआ एक बॉक्स भी टूट चुका था। यानी दस मंज़िल की बिल्डिंग जितना ऊपर!"
+    },
+    {
+     "ur": "investigation کرنے والے نے لکھا، یہ دیکھے بغیر یقین کرنا مشکل ہے۔",
+     "en": "The investigator wrote that it was hard to believe unless you saw it.",
+     "hi": "इन्वेस्टिगेशन करने वाले ने लिखा, ये देखे बग़ैर यक़ीन करना मुश्किल है।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "ocean_ship",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "bars",
+     "cam": 0,
+     "weight": 1.1,
+     "params": {
+      "title": "Damage above the sea",
+      "values": [
+       33,
+       60
+      ],
+      "labels": [
+       "Broken box",
+       "Torn grass"
+      ],
+      "unit": "m"
+     }
+    },
+    {
+     "scene": "lighthouse",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ],
+   "title_en": "Something Bent the Iron"
+  },
+  {
+   "key": "myth",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "آپ نے شاید یہ کہانی سنی ہو کہ ان کی diary میں ڈراؤنی باتیں لکھی تھیں۔",
+     "en": "You may have heard that their logbook held frightening words.",
+     "hi": "आपने शायद ये कहानी सुनी हो कि उनकी डायरी में डरावनी बातें लिखी थीं।"
+    },
+    {
+     "ur": "کہ وہ رو رہے تھے، دعا مانگ رہے تھے، اور طوفان رکتا ہی نہیں تھا۔",
+     "en": "That they were crying and praying, and the storm would not end.",
+     "hi": "कि वो रो रहे थे, दुआ माँग रहे थे, और तूफ़ान रुकता ही नहीं था।"
+    },
+    {
+     "ur": "کیا یہ سچ ہے؟",
+     "en": "Is it true?",
+     "hi": "क्या ये सच है?"
+    },
+    {
+     "ur": "نہیں۔ یہ باتیں بعد میں کسی نے خود بنا کر جوڑ دیں۔",
+     "en": "No. Someone made those lines up and added them later.",
+     "hi": "नहीं। ये बातें बाद में किसी ने ख़ुद बना कर जोड़ दीं।"
+    },
+    {
+     "ur": "کسی نے سمندری سانپ کی بات کی، کسی نے جاسوسوں کی، کسی نے بھوتوں کی۔",
+     "en": "Some blamed a sea serpent, some spies, some ghosts.",
+     "hi": "किसी ने समंदरी साँप की बात की, किसी ने जासूसों की, किसी ने भूतों की।"
+    },
+    {
+     "ur": "لیکن سچ کو کسی بھوت کی ضرورت نہیں تھی۔",
+     "en": "But the truth did not need a ghost.",
+     "hi": "लेकिन सच को किसी भूत की ज़रूरत नहीं थी।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "archive",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "lighthouse",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "ocean_ship",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    }
+   ],
+   "title_en": "The Logbook That Was Made Up"
+  },
+  {
+   "key": "answer",
+   "sources": [
+    "nrs",
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "investigation نے یہ کہا۔ وہ نیچے گئے، تاکہ رسیوں کا box بچا سکیں۔",
+     "en": "The investigation said this. The men went down to save a box of ropes.",
+     "hi": "इन्वेस्टिगेशन ने ये कहा। वो नीचे गए, ताकि रस्सियों का बॉक्स बचा सकें।"
+    },
+    {
+     "ur": "پھر سمندر سے ایک بہت بڑی لہر اٹھی، ان کے سر سے بھی اوپر۔",
+     "en": "Then a huge wave rose from the sea, higher than their heads.",
+     "hi": "फिर समंदर से एक बहुत बड़ी लहर उठी, उनके सर से भी ऊपर।"
+    },
+    {
+     "ur": "اور تیسرا؟",
+     "en": "And the third man?",
+     "hi": "और तीसरा?"
+    },
+    {
+     "ur": "شاید اس نے اوپر سے دیکھا، اور coat پہنے بغیر انہیں بچانے بھاگا۔ یہ کوئی ثابت نہیں کر سکتا۔",
+     "en": "Perhaps he saw it from above and ran to save them without his coat. Nobody can prove it.",
+     "hi": "शायद उसने ऊपर से देखा, और कोट पहने बग़ैर उन्हें बचाने भागा। ये कोई साबित नहीं कर सकता।"
+    },
+    {
+     "ur": "سمندر نے کبھی ان میں سے کسی کو واپس نہیں کیا۔",
+     "en": "The sea never gave any of them back.",
+     "hi": "समंदर ने कभी उनमें से किसी को वापस नहीं किया।"
+    },
+    {
+     "ur": "light house آج بھی چمکتا ہے، لیکن اب وہاں کوئی نہیں رہتا۔ آپ ہوتے تو coat کے بغیر بھاگ پڑتے؟",
+     "en": "The lighthouse still shines, but nobody lives there now. Would you have run out without your coat?",
+     "hi": "लाइट हाउस आज भी चमकता है, लेकिन अब वहाँ कोई नहीं रहता। आप होते तो कोट के बग़ैर भाग पड़ते?"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "ocean_ship",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "lighthouse",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "lighthouse",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ],
+   "title_en": "The Most Likely Answer"
+  }
+ ],
+ "shorts": [
+  {
+   "slug": "the-third-coat",
+   "title_en": "The Third Coat Was Still There",
+   "sources": [
+    "wiki",
+    "nrs"
+   ],
+   "lines": [
+    {
+     "ur": "تین آدمی غائب ہوئے، لیکن coat صرف دو غائب تھے!",
+     "en": "Three men vanished, but only two coats were missing!",
+     "hi": "तीन आदमी ग़ायब हुए, लेकिन कोट सिर्फ़ दो ग़ायब थे!"
+    },
+    {
+     "ur": "یہ دسمبر انیس سو کی بات ہے، Scotland کے ایک light house کی۔",
+     "en": "It was December 1900, at a lighthouse in Scotland.",
+     "hi": "ये दिसंबर उन्नीस सौ की बात है, स्कॉटलैंड के एक लाइट हाउस की।"
+    },
+    {
+     "ur": "مدد کا جہاز پہنچا تو kitchen صاف تھا، lamp تیار تھا، اور اندر کوئی نہیں تھا۔",
+     "en": "When the relief ship came, the kitchen was clean, the lamp was ready, and nobody was inside.",
+     "hi": "मदद का जहाज़ पहुँचा तो किचन साफ़ था, लैंप तैयार था, और अंदर कोई नहीं था।"
+    },
+    {
+     "ur": "تیسرا آدمی اتنی ٹھنڈ میں coat کے بغیر کیوں نکلا؟",
+     "en": "Why did the third man go out in such cold without his coat?",
+     "hi": "तीसरा आदमी इतनी ठंड में कोट के बग़ैर क्यों निकला?"
+    },
+    {
+     "ur": "نیچے لوہے کی railing مڑی ہوئی ملی، اور ایک ton سے بھاری پتھر ہلا ہوا۔",
+     "en": "Below, iron railings were found bent, and a stone of over a ton had moved.",
+     "hi": "नीचे लोहे की रेलिंग मुड़ी हुई मिली, और एक टन से भारी पत्थर हिला हुआ।"
+    },
+    {
+     "ur": "شاید ایک بہت بڑی لہر دو کو لے گئی، اور تیسرا انہیں بچانے بھاگا۔",
+     "en": "Perhaps a giant wave took two of them, and the third ran to save them.",
+     "hi": "शायद एक बहुत बड़ी लहर दो को ले गई, और तीसरा उन्हें बचाने भागा।"
+    },
+    {
+     "ur": "لیکن یہ آج تک ثابت نہیں ہوا، کیونکہ تینوں کبھی نہیں ملے۔",
+     "en": "But it was never proved, because the three were never found.",
+     "hi": "लेकिन ये आज तक साबित नहीं हुआ, क्योंकि तीनों कभी नहीं मिले।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "lighthouse",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "ocean_ship",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "lighthouse",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "lighthouse",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "slug": "fake-diary",
+   "title_en": "This Famous Diary Is a Lie",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "یہ diary آپ نے Internet پر دیکھی ہو گی۔ یہ جھوٹی ہے!",
+     "en": "You may have seen this diary online. It is a fake!",
+     "hi": "ये डायरी आपने इंटरनेट पर देखी होगी। ये झूठी है!"
+    },
+    {
+     "ur": "کہتے ہیں کہ Flannan Isles کے light house میں تین آدمی رو رہے تھے اور دعا مانگ رہے تھے۔",
+     "en": "It says that three men at the Flannan Isles lighthouse were crying and praying.",
+     "hi": "कहते हैं कि फ़्लैनन आइल्ज़ के लाइट हाउस में तीन आदमी रो रहे थे और दुआ माँग रहे थे।"
+    },
+    {
+     "ur": "پھر وہ تینوں غائب ہو گئے۔",
+     "en": "Then all three vanished.",
+     "hi": "फिर वो तीनों ग़ायब हो गए।"
+    },
+    {
+     "ur": "کتنا سچ ہے اس میں؟",
+     "en": "How much of that is true?",
+     "hi": "कितना सच है इसमें?"
+    },
+    {
+     "ur": "غائب ہونا سچ ہے، دسمبر انیس سو میں۔ لیکن diary کی وہ باتیں بعد میں بنائی گئیں۔",
+     "en": "The vanishing is true, in December 1900. But those diary lines were invented later.",
+     "hi": "ग़ायब होना सच है, दिसंबर उन्नीस सौ में। लेकिन डायरी की वो बातें बाद में बनाई गईं।"
+    },
+    {
+     "ur": "اصل میں ایک تختی ملی تھی، جس پر پندرہ دسمبر کی صبح تک کا موسم لکھا تھا۔",
+     "en": "What was really found was a slate with weather notes up to the morning of 15 December.",
+     "hi": "असल में एक तख़्ती मिली थी, जिस पर पंद्रह दिसंबर की सुबह तक का मौसम लिखा था।"
+    },
+    {
+     "ur": "اس کے بعد؟ کچھ بھی نہیں۔",
+     "en": "And after that? Nothing.",
+     "hi": "उसके बाद? कुछ भी नहीं।"
+    },
+    {
+     "ur": "کبھی کبھی خالی جگہ، بنائی ہوئی کہانی سے زیادہ ڈراتی ہے۔",
+     "en": "Sometimes a blank space is scarier than any made-up story.",
+     "hi": "कभी कभी ख़ाली जगह, बनाई हुई कहानी से ज़्यादा डराती है।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "archive",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "lighthouse",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "ocean_ship",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "lighthouse",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  }
+ ],
+ "id": "flannan-isles-three-keepers",
+ "category_slug": "mystery-unsolved",
+ "title_en": "Flannan Isles: Three Lighthouse Keepers Vanished",
+ "title_hi": "समंदर के बीच से 3 आदमी कहाँ ग़ायब हो गए?",
+ "summary_en": "In December 1900 a ship found a lighthouse with a clean kitchen, lamps ready to light and nobody there. This film follows the clues, the invented logbook and the most likely answer.",
+ "keywords": [
+  "Flannan Isles",
+  "lighthouse mystery",
+  "Eilean Mor",
+  "unsolved mystery",
+  "vanished keepers",
+  "Scotland mystery",
+  "true mystery"
+ ],
+ "origin": "curated",
+ "replaces": "",
+ "subject": "Flannan Isles Lighthouse",
+ "pictures_of": [
+  "Eilean Mor",
+  "Isle Lewis coast",
+  "Outer Hebrides",
+  "Stornoway harbour",
+  "lighthouse Fresnel lens"
+ ]
+}

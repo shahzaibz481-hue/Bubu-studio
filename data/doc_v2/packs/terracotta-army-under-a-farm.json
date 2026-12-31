@@ -1,0 +1,762 @@
+{
+ "sources": [
+  {
+   "id": "wiki",
+   "title": "Wikipedia: Terracotta Army",
+   "url": "https://en.wikipedia.org/wiki/Terracotta_Army"
+  },
+  {
+   "id": "history",
+   "title": "History: 5 Things You May Not Know About the Terra Cotta Army",
+   "url": "https://www.history.com/articles/5-things-you-may-not-know-about-the-terra-cotta-army"
+  },
+  {
+   "id": "yang",
+   "title": "Wikipedia: Yang Zhifa",
+   "url": "https://en.wikipedia.org/wiki/Yang_Zhifa"
+  },
+  {
+   "id": "zhao",
+   "title": "Wikipedia: Zhao Kangmin",
+   "url": "https://en.wikipedia.org/wiki/Zhao_Kangmin"
+  }
+ ],
+ "facts": [
+  {
+   "claim": "Farmers digging a well near Xi'an found the army on 29 March 1974",
+   "sources": [
+    "wiki",
+    "history"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "There are more than 8,000 soldiers, 130 chariots and 520 horses for them",
+   "sources": [
+    "wiki"
+   ],
+   "status": "estimate"
+  },
+  {
+   "claim": "The figures were painted, and the paint flakes within about four minutes in dry air",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "About 40,000 bronze weapon pieces were found",
+   "sources": [
+    "wiki",
+    "history"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "Work began in 246 BC when the emperor was 13",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "An ancient writer spoke of 700,000 workers and rivers of mercury",
+   "sources": [
+    "wiki",
+    "history"
+   ],
+   "status": "estimate"
+  },
+  {
+   "claim": "Tests found high mercury in the soil over the tomb",
+   "sources": [
+    "wiki",
+    "history"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "The tomb itself has not been opened",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "Yang Zhifa, a farmer, decided to dig a well in the middle of a drought; he brought up a terracotta head and a bronze arrowhead",
+   "sources": [
+    "yang"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "Zhao Kangmin of the Lintong Museum collected pieces as small as a fingernail and rebuilt the first warriors",
+   "sources": [
+    "zhao"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "Zhao did not report the find because he feared the statues would be smashed; a reporter published it although he asked him not to",
+   "sources": [
+    "zhao"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "Yang lost his land there and later signed books in the museum's shop",
+   "sources": [
+    "yang"
+   ],
+   "status": "established"
+  }
+ ],
+ "chapters": [
+  {
+   "key": "hook",
+   "sources": [
+    "wiki",
+    "yang"
+   ],
+   "lines": [
+    {
+     "ur": "کسان پانی ڈھونڈ رہا تھا، اور کنویں سے ایک آدمی کا سر نکل آیا!",
+     "en": "A farmer was looking for water, and out of the well came a man's head!",
+     "hi": "किसान पानी ढूँढ रहा था, और कुएँ से एक आदमी का सर निकल आया!"
+    },
+    {
+     "ur": "وہ سر مٹی کا تھا۔ آنکھیں، ناک، ہونٹ، سب بنے ہوئے۔",
+     "en": "The head was made of clay, with its eyes, nose and lips all there.",
+     "hi": "वो सर मिट्टी का था। आँखें, नाक, होंठ, सब बने हुए।"
+    },
+    {
+     "ur": "کسان کا نام تھا Yang Zhifa۔ اسے نہیں پتا تھا کہ اس کے کھیت کے نیچے کون کھڑا ہے۔",
+     "en": "The farmer was Yang Zhifa. He did not know who was standing under his field.",
+     "hi": "किसान का नाम था यांग ज़ीफ़ा। उसे नहीं पता था कि उसके खेत के नीचे कौन खड़ा है।"
+    },
+    {
+     "ur": "آٹھ ہزار سپاہی۔ دو ہزار سال سے، اندھیرے میں، ایک order کے انتظار میں۔",
+     "en": "Eight thousand soldiers. For two thousand years, in the dark, as if waiting for an order.",
+     "hi": "आठ हज़ार सिपाही। दो हज़ार साल से, अँधेरे में, एक ऑर्डर के इंतज़ार में।"
+    },
+    {
+     "ur": "اور ان کے پیچھے ایک دروازہ ہے جسے آج تک کسی نے نہیں کھولا۔ ڈر صرف چار منٹ کا ہے۔",
+     "en": "And behind them is a door that nobody has opened to this day. The fear is of just four minutes.",
+     "hi": "और उनके पीछे एक दरवाज़ा है जिसे आज तक किसी ने नहीं खोला। डर सिर्फ़ चार मिनट का है।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "clay_army",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "excavation",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "clay_army",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    }
+   ],
+   "title_en": "A Head in the Well"
+  },
+  {
+   "key": "farm",
+   "sources": [
+    "wiki",
+    "yang"
+   ],
+   "lines": [
+    {
+     "ur": "بارش نہیں ہو رہی تھی، اور فصل سوکھ رہی تھی۔",
+     "en": "No rain was falling, and the crops were drying up.",
+     "hi": "बारिश नहीं हो रही थी, और फ़सल सूख रही थी।"
+    },
+    {
+     "ur": "March انیس سو چوہتر۔ China کے شہر Xi'an کے پاس Yang اور اس کے بھائیوں نے کنواں کھودنا شروع کیا۔",
+     "en": "March 1974. Near the city of Xi'an in China, Yang and his brothers began to dig a well.",
+     "hi": "मार्च उन्नीस सौ चौहत्तर। चीन के शहर शीआन के पास यांग और उसके भाइयों ने कुआँ खोदना शुरू किया।"
+    },
+    {
+     "ur": "ایک دن، دو دن، پانچ دن۔ وہ پندرہ میٹر نیچے پہنچ گئے، اور پانی کا پتا نہیں۔",
+     "en": "One day, two days, five days. They were fifteen metres down, and there was no sign of water.",
+     "hi": "एक दिन, दो दिन, पाँच दिन। वो पंद्रह मीटर नीचे पहुँच गए, और पानी का पता नहीं।"
+    },
+    {
+     "ur": "پھر Yang نے مٹی کی ٹوکری اوپر لائی، اور اس میں وہ سر پڑا تھا۔ ساتھ ایک پرانا تیر بھی۔",
+     "en": "Then Yang brought up a load of earth, and in it lay that head. With it was the point of an old arrow.",
+     "hi": "फिर यांग ने मिट्टी की टोकरी ऊपर लाई, और उसमें वो सर पड़ा था। साथ एक पुराना तीर भी।"
+    },
+    {
+     "ur": "Yang نے افسروں کو بتا دیا۔ اور کنواں وہیں رک گیا۔",
+     "en": "Yang told the officials. And there the well stopped.",
+     "hi": "यांग ने अफ़सरों को बता दिया। और कुआँ वहीं रुक गया।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "map3d",
+     "cam": 0,
+     "weight": 1.3,
+     "params": {
+      "center": [
+       34.4,
+       109
+      ],
+      "span": 26,
+      "highlight": [
+       "China"
+      ],
+      "markers": [
+       {
+        "label": "Terracotta Army",
+        "lat": 34.38,
+        "lon": 109.28,
+        "main": true
+       },
+       {
+        "label": "Beijing",
+        "lat": 39.9,
+        "lon": 116.4
+       }
+      ]
+     }
+    },
+    {
+     "scene": "excavation",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "excavation",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {}
+    }
+   ],
+   "title_en": "Fifteen Metres Down"
+  },
+  {
+   "key": "army",
+   "sources": [
+    "zhao",
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "ایک museum والے نے وہ ٹکڑے دیکھے، اور ڈر گیا۔ نام تھا Zhao Kangmin۔",
+     "en": "A museum man saw the pieces, and was afraid. His name was Zhao Kangmin.",
+     "hi": "एक म्यूज़ियम वाले ने वो टुकड़े देखे, और डर गया। नाम था ज़ाओ कांगमिन।"
+    },
+    {
+     "ur": "وہ ناخن جتنے چھوٹے ٹکڑے بھی museum لے گیا، اور انہیں جوڑنے بیٹھ گیا۔",
+     "en": "He carried off even pieces as small as a fingernail to his museum, and sat down to join them.",
+     "hi": "वो नाख़ुन जितने छोटे टुकड़े भी म्यूज़ियम ले गया, और उन्हें जोड़ने बैठ गया।"
+    },
+    {
+     "ur": "آہستہ آہستہ اس کے سامنے ایک پورا سپاہی کھڑا ہو گیا، اصلی آدمی جتنا بڑا۔",
+     "en": "Slowly a whole soldier stood up before him, as big as a real man.",
+     "hi": "आहिस्ता आहिस्ता उसके सामने एक पूरा सिपाही खड़ा हो गया, असली आदमी जितना बड़ा।"
+    },
+    {
+     "ur": "لیکن Zhao نے یہ بات چھپا لی۔ ان دنوں پرانی چیزیں توڑی جا رہی تھیں۔",
+     "en": "But Zhao kept it secret. In those days old things were being smashed.",
+     "hi": "लेकिन ज़ाओ ने ये बात छुपा ली। उन दिनों पुरानी चीज़ें तोड़ी जा रही थीं।"
+    },
+    {
+     "ur": "پھر ایک reporter نے وہ سپاہی دیکھ لیا۔ Zhao نے کہا، مت لکھنا۔",
+     "en": "Then a reporter saw the soldier. Zhao said, do not write about it.",
+     "hi": "फिर एक रिपोर्टर ने वो सिपाही देख लिया। ज़ाओ ने कहा, मत लिखना।"
+    },
+    {
+     "ur": "اس نے لکھ دیا۔ اور جس بات کا ڈر تھا، اس کا الٹ ہوا۔ بڑی کھدائی شروع ہو گئی۔",
+     "en": "He wrote it. And the opposite of what Zhao feared took place. A great dig began.",
+     "hi": "उसने लिख दिया। और जिस बात का डर था, उसका उल्टा हुआ। बड़ी खुदाई शुरू हो गई।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "clay_army",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "bars",
+     "cam": 0,
+     "weight": 1.1,
+     "params": {
+      "title": "Under the ground",
+      "values": [
+       8000,
+       520,
+       130
+      ],
+      "labels": [
+       "Soldiers",
+       "Chariot horses",
+       "Chariots"
+      ],
+      "unit": ""
+     }
+    },
+    {
+     "scene": "clay_army",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ],
+   "title_en": "The Man Who Kept Quiet"
+  },
+  {
+   "key": "paint",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "زمین کھلی، تو سپاہی رنگین تھے۔ لال، ہرے، نیلے، اور چہرے گلابی!",
+     "en": "The earth was opened, and the soldiers had colours. Red, green, blue, and pink faces!",
+     "hi": "ज़मीन खुली, तो सिपाही रंगीन थे। लाल, हरे, नीले, और चेहरे गुलाबी!"
+    },
+    {
+     "ur": "لیکن باہر کی سوکھی ہوا لگتے ہی رنگ اترنے لگا۔",
+     "en": "But as soon as the dry air outside touched them, the paint began to come off.",
+     "hi": "लेकिन बाहर की सूखी हवा लगते ही रंग उतरने लगा।"
+    },
+    {
+     "ur": "صرف چار منٹ میں! جو دو ہزار سال بچا رہا، وہ آنکھوں کے سامنے گر رہا تھا۔",
+     "en": "In only four minutes! What had lasted two thousand years was falling before their eyes.",
+     "hi": "सिर्फ़ चार मिनट में! जो दो हज़ार साल बचा रहा, वो आँखों के सामने गिर रहा था।"
+    },
+    {
+     "ur": "اسی لیے آج وہ سب بھورے لگتے ہیں۔",
+     "en": "That is why they all look brown today.",
+     "hi": "इसी लिए आज वो सब भूरे लगते हैं।"
+    },
+    {
+     "ur": "ان کے ہاتھوں میں اصلی ہتھیار تھے۔ چالیس ہزار ٹکڑے مل چکے ہیں۔",
+     "en": "In their hands were real weapons. Forty thousand pieces have been found.",
+     "hi": "उनके हाथों में असली हथियार थे। चालीस हज़ार टुकड़े मिल चुके हैं।"
+    },
+    {
+     "ur": "مٹی کے سپاہی، اور ہتھیار اصلی۔ آخر یہ کس کی حفاظت کر رہے تھے؟",
+     "en": "Soldiers of clay, but weapons that were real. Whom were they guarding?",
+     "hi": "मिट्टी के सिपाही, और हथियार असली। आख़िर ये किसकी हिफ़ाज़त कर रहे थे?"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "clay_army",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "excavation",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "clay_army",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {}
+    }
+   ],
+   "title_en": "Four Minutes of Colour"
+  },
+  {
+   "key": "emperor",
+   "sources": [
+    "wiki",
+    "history"
+   ],
+   "lines": [
+    {
+     "ur": "ایک لڑکے کی، جو تیرہ سال کی عمر میں بادشاہ بنا۔",
+     "en": "A boy who became king at the age of thirteen.",
+     "hi": "एक लड़के की, जो तेरह साल की उम्र में बादशाह बना।"
+    },
+    {
+     "ur": "نام تھا Qin Shi Huang۔ اسی سال اس کی قبر پر کام شروع ہو گیا۔",
+     "en": "His name was Qin Shi Huang. In that same year work began on his grave.",
+     "hi": "नाम था चिन शी हुआंग। उसी साल उसकी क़ब्र पर काम शुरू हो गया।"
+    },
+    {
+     "ur": "لڑکا بڑا ہوا، جنگیں جیتیں، اور China کا پہلا emperor بن گیا۔ قبر بنتی رہی۔",
+     "en": "The boy grew up, won his wars, and became the first emperor of China. The grave was still being built.",
+     "hi": "लड़का बड़ा हुआ, जंगें जीतीं, और चीन का पहला एम्परर बन गया। क़ब्र बनती रही।"
+    },
+    {
+     "ur": "ایک پرانے writer نے لکھا کہ یہاں سات لاکھ لوگ لگے تھے۔",
+     "en": "An ancient writer said that seven hundred thousand people were put to work here.",
+     "hi": "एक पुराने राइटर ने लिखा कि यहाँ सात लाख लोग लगे थे।"
+    },
+    {
+     "ur": "اس نے اپنے لیے پوری فوج بنوائی، گھوڑوں کے ساتھ، تاکہ مرنے کے بعد بھی وہ اکیلا نہ ہو۔",
+     "en": "He had a whole army made for himself, with horses, so that even in death he would have his guards.",
+     "hi": "उसने अपने लिए पूरी फ़ौज बनवाई, घोड़ों के साथ, ताकि मरने के बाद भी वो अकेला न हो।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "clay_army",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "timeline",
+     "cam": 0,
+     "weight": 1.3,
+     "params": {
+      "events": [
+       {
+        "when": "246 BC",
+        "label": "Work on the tomb begins"
+       },
+       {
+        "when": "210 BC",
+        "label": "The army is buried"
+       },
+       {
+        "when": "1974",
+        "label": "Farmers find it"
+       },
+       {
+        "when": "2005",
+        "label": "Mercury test"
+       }
+      ]
+     }
+    },
+    {
+     "scene": "excavation",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {}
+    }
+   ],
+   "title_en": "A Boy Builds His Grave"
+  },
+  {
+   "key": "mercury",
+   "sources": [
+    "wiki",
+    "history"
+   ],
+   "lines": [
+    {
+     "ur": "فوج مل گئی، لیکن emperor اب بھی اندر ہے۔ پاس ہی، ایک پہاڑی کے نیچے۔",
+     "en": "The army was found, but the emperor is still inside. Close by, under a hill.",
+     "hi": "फ़ौज मिल गई, लेकिन एम्परर अब भी अंदर है। पास ही, एक पहाड़ी के नीचे।"
+    },
+    {
+     "ur": "پرانی book کہتی ہے کہ اس کے گرد mercury کے river بہتے ہیں۔",
+     "en": "An old book says that rivers of mercury flow around him.",
+     "hi": "पुरानी बुक कहती है कि उसके गिर्द मरकरी के रिवर बहते हैं।"
+    },
+    {
+     "ur": "اور چھت پر ستارے بنے ہیں، جیسے رات کا آسمان۔",
+     "en": "And on the ceiling there are stars, like the sky at night.",
+     "hi": "और छत पर सितारे बने हैं, जैसे रात का आसमान।"
+    },
+    {
+     "ur": "سب اسے کہانی سمجھتے رہے۔ پھر scientists نے اوپر کی مٹی test کی۔",
+     "en": "It sounded like a tale. Then scientists tested the soil above.",
+     "hi": "सब इसे कहानी समझते रहे। फिर साइंटिस्ट्स ने ऊपर की मिट्टी टेस्ट की।"
+    },
+    {
+     "ur": "اس میں سچ مچ بہت زیادہ mercury نکلی!",
+     "en": "There really was a great deal of mercury in it!",
+     "hi": "उसमें सचमुच बहुत ज़्यादा मरकरी निकली!"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "laboratory",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "excavation",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "mountains",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ],
+   "title_en": "Rivers of Mercury"
+  },
+  {
+   "key": "closed",
+   "sources": [
+    "wiki",
+    "yang"
+   ],
+   "lines": [
+    {
+     "ur": "اس قبر کا دروازہ آج تک کسی نے نہیں کھولا۔",
+     "en": "To this day nobody has opened the door of that tomb.",
+     "hi": "इस क़ब्र का दरवाज़ा आज तक किसी ने नहीं खोला।"
+    },
+    {
+     "ur": "وجہ وہی چار منٹ ہیں۔ ہوا لگی، تو اندر کی چیزیں بھی خراب ہو سکتی ہیں۔",
+     "en": "One reason is those four minutes. If air gets in, the things inside could be ruined too.",
+     "hi": "वजह वही चार मिनट हैं। हवा लगी, तो अंदर की चीज़ें भी ख़राब हो सकती हैं।"
+    },
+    {
+     "ur": "اور Yang، وہ کسان؟ اس کی زمین museum کے لیے لے لی گئی۔",
+     "en": "And Yang, the farmer? His land was taken for the site.",
+     "hi": "और यांग, वो किसान? उसकी ज़मीन म्यूज़ियम के लिए ले ली गई।"
+    },
+    {
+     "ur": "پھر اسی museum کی دکان میں وہ books پر sign کرنے بیٹھا، ہفتے میں چھ دن۔",
+     "en": "Then he sat in that museum's shop signing books, six days a week.",
+     "hi": "फिर उसी म्यूज़ियम की दुकान में वो बुक्स पर साइन करने बैठा, हफ़्ते में छह दिन।"
+    },
+    {
+     "ur": "لوگ دور دور سے وہ فوج دیکھنے آتے رہے، جو اسے پانی ڈھونڈتے ہوئے ملی تھی۔",
+     "en": "People kept coming from far away to see the army he had found while looking for water.",
+     "hi": "लोग दूर दूर से वो फ़ौज देखने आते रहे, जो उसे पानी ढूँढते हुए मिली थी।"
+    },
+    {
+     "ur": "فیصلہ آپ کا ہوتا، تو آپ وہ قبر کھولتے؟",
+     "en": "If it were your decision, would you open that tomb?",
+     "hi": "फ़ैसला आपका होता, तो आप वो क़ब्र खोलते?"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "excavation",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "clay_army",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "hourglass",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ],
+   "title_en": "The Farmer and the Emperor"
+  }
+ ],
+ "shorts": [
+  {
+   "slug": "four-minutes",
+   "title_en": "The Colour Died in Four Minutes",
+   "sources": [
+    "wiki",
+    "yang"
+   ],
+   "lines": [
+    {
+     "ur": "دو ہزار سال پرانا رنگ صرف چار منٹ میں مر گیا!",
+     "en": "Colour that was two thousand years old died in only four minutes!",
+     "hi": "दो हज़ार साल पुराना रंग सिर्फ़ चार मिनट में मर गया!"
+    },
+    {
+     "ur": "China میں ایک کسان کنواں کھود رہا تھا۔ اندر سے مٹی کا ایک سر نکلا۔",
+     "en": "A farmer in China was digging a well. Out of it came a head of clay.",
+     "hi": "चीन में एक किसान कुआँ खोद रहा था। अंदर से मिट्टी का एक सर निकला।"
+    },
+    {
+     "ur": "نیچے آٹھ ہزار سپاہی کھڑے تھے، لال، ہرے اور نیلے رنگ میں۔",
+     "en": "Below stood eight thousand soldiers, in red, green and blue.",
+     "hi": "नीचे आठ हज़ार सिपाही खड़े थे, लाल, हरे और नीले रंग में।"
+    },
+    {
+     "ur": "زمین کے اندر رنگ بچا رہا۔ باہر آتے ہی سوکھی ہوا لگی، اور وہ گرنے لگا۔",
+     "en": "Under the ground the paint survived. Outside, dry air touched it, and it began to fall.",
+     "hi": "ज़मीन के अंदर रंग बचा रहा। बाहर आते ही सूखी हवा लगी, और वो गिरने लगा।"
+    },
+    {
+     "ur": "اسی لیے آج وہ سب بھورے ہیں۔",
+     "en": "That is why they are all brown today.",
+     "hi": "इसी लिए आज वो सब भूरे हैं।"
+    },
+    {
+     "ur": "اور ان کے emperor کی قبر آج تک بند ہے، کہ کہیں اندر بھی یہی نہ ہو جائے۔",
+     "en": "And their emperor's tomb is still closed, for fear that the same could happen inside.",
+     "hi": "और उनके एम्परर की क़ब्र आज तक बंद है, कि कहीं अंदर भी यही न हो जाए।"
+    },
+    {
+     "ur": "آپ اسے کھولتے، یا بند رہنے دیتے؟",
+     "en": "Would you open it, or leave it closed?",
+     "hi": "आप उसे खोलते, या बंद रहने देते?"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "clay_army",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "excavation",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "clay_army",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "clay_army",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "slug": "unopened-tomb",
+   "title_en": "Why Nobody Opens This Tomb",
+   "sources": [
+    "wiki",
+    "history"
+   ],
+   "lines": [
+    {
+     "ur": "سب کو پتا ہے یہ قبر کہاں ہے۔ پھر بھی کوئی اسے نہیں کھولتا!",
+     "en": "Everyone knows where this tomb is. Still, nobody opens it!",
+     "hi": "सबको पता है ये क़ब्र कहाँ है। फिर भी कोई इसे नहीं खोलता!"
+    },
+    {
+     "ur": "اندر China کا پہلا emperor ہے، Qin Shi Huang۔",
+     "en": "Inside lies the first emperor of China, Qin Shi Huang.",
+     "hi": "अंदर चीन का पहला एम्परर है, चिन शी हुआंग।"
+    },
+    {
+     "ur": "باہر مٹی کے آٹھ ہزار فوجی اس کا پہرہ دے رہے ہیں۔",
+     "en": "Outside, eight thousand clay soldiers stand guard.",
+     "hi": "बाहर मिट्टी के आठ हज़ार फ़ौजी उसका पहरा दे रहे हैं।"
+    },
+    {
+     "ur": "پرانی کتاب کہتی ہے کہ اندر mercury کے دریا ہیں۔",
+     "en": "An old book says there are rivers of mercury inside.",
+     "hi": "पुरानी किताब कहती है कि अंदर मरकरी के दरिया हैं।"
+    },
+    {
+     "ur": "کیا یہ سچ ہو سکتا ہے؟",
+     "en": "Could that be true?",
+     "hi": "क्या ये सच हो सकता है?"
+    },
+    {
+     "ur": "scientists کو اوپر کی مٹی میں واقعی بہت زیادہ mercury ملی۔",
+     "en": "Scientists really did find a lot of mercury in the soil above.",
+     "hi": "साइंटिस्ट्स को ऊपर की मिट्टी में वाक़ई बहुत ज़्यादा मरकरी मिली।"
+    },
+    {
+     "ur": "اور ڈر یہ بھی ہے کہ ہوا لگتے ہی اندر کی چیزیں خراب ہو جائیں گی۔",
+     "en": "And there is a fear that air would ruin the things inside.",
+     "hi": "और डर ये भी है कि हवा लगते ही अंदर की चीज़ें ख़राब हो जाएँगी।"
+    },
+    {
+     "ur": "اس لیے دو ہزار سال بعد بھی وہ بند ہے۔",
+     "en": "So after two thousand years it is still closed.",
+     "hi": "इसलिए दो हज़ार साल बाद भी वो बंद है।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "excavation",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "laboratory",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "clay_army",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "mountains",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  }
+ ],
+ "id": "terracotta-army-under-a-farm",
+ "category_slug": "history-civilizations",
+ "title_en": "Terracotta Army: 8,000 Soldiers Under a Farm",
+ "title_hi": "खेत के नीचे से निकली 8,000 सिपाहियों की फ़ौज!",
+ "summary_en": "In 1974 farmers in China were digging a well and found a man made of clay. This film follows them down to thousands of soldiers, and to the emperor's tomb that nobody has opened.",
+ "keywords": [
+  "Terracotta Army",
+  "Qin Shi Huang",
+  "ancient China",
+  "clay soldiers",
+  "unopened tomb",
+  "Xi'an",
+  "history documentary"
+ ],
+ "origin": "curated",
+ "replaces": "",
+ "subject": "Terracotta Army",
+ "priority": 3,
+ "cast": [
+  {
+   "name": "Yang",
+   "who": "villager"
+  },
+  {
+   "name": "Zhao",
+   "who": "commander"
+  },
+  {
+   "name": "reporter",
+   "who": ""
+  },
+  {
+   "name": "emperor",
+   "who": ""
+  },
+  {
+   "name": "Huang",
+   "who": ""
+  },
+  {
+   "name": "boy",
+   "who": ""
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+name: Trial of the free writer
+on: { push: { branches: [claude/project-thread-kuaq56] } }
+permissions: { contents: read }
+env: { GH_TOKEN: "${{ github.token }}", PYTHONUNBUFFERED: "1", PYTHONIOENCODING: utf-8 }
+jobs:
+  trial:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { slug: real-stories-events, topic: "Gimli Glider" }
+          - { slug: real-stories-events, topic: "" }
+          - { slug: science-universe, topic: "" }
+          - { slug: business-billionaires, topic: "" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install -q numpy==1.26.4
+      - run: python tools_trial.py "${{ matrix.slug }}" "${{ matrix.topic }}"

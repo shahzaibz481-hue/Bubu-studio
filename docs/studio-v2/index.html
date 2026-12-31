@@ -1,99 +1,283 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Bubu Studio 2.0 — Dual-Studio Dashboard</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#3b2115">
+<title>Documentary Studio</title>
+<script>try{document.documentElement.dataset.look=localStorage.getItem("bt-look")||"chocolate"}catch(e){}</script>
 <style>
-:root{--bg:#070c18;--sf:#0f172a;--sf2:#16223d;--bd:#243558;--tx:#eef2ff;--mu:#94a3b8;--ac:#38bdf8;--ok:#34d399;--wa:#fbbf24;--ba:#f87171}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:radial-gradient(circle at top right,#162547,var(--bg) 55%);color:var(--tx);min-height:100vh}
-a{color:var(--ac);text-decoration:none}.hi{display:none!important}.ct{max-width:1120px;margin:0 auto;padding:14px}
-header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;background:var(--sf);border:1px solid var(--bd);border-radius:14px;margin-bottom:14px;flex-wrap:wrap}
-.card{background:var(--sf);border:1px solid var(--bd);border-radius:14px;padding:16px}.sub{background:var(--sf2);border:1px solid var(--bd);border-radius:12px;padding:14px}
-.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
-.btn{border:1px solid var(--bd);background:var(--sf2);color:var(--tx);padding:8px 13px;border-radius:10px;font-weight:600;cursor:pointer;font-size:.84rem}
-.btn.pr{background:linear-gradient(135deg,#0284c7,#4f46e5);border:0}.btn.ok{color:var(--ok);border-color:var(--ok)}.btn.wa{color:var(--wa);border-color:var(--wa)}.btn.ba{color:var(--ba);border-color:var(--ba)}
-.in{width:100%;padding:10px;border-radius:10px;border:1px solid var(--bd);background:#0a1122;color:var(--tx);margin:6px 0}
-.bdg{display:inline-block;padding:3px 9px;border-radius:99px;font-size:.72rem;font-weight:600;border:1px solid var(--bd);background:var(--sf2);color:var(--mu)}
-.bdg.ok{color:var(--ok);border-color:var(--ok)}.bdg.wa{color:var(--wa);border-color:var(--wa)}.bdg.ac{color:var(--ac);border-color:var(--ac)}
-.tabs{display:flex;gap:7px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px}.tab{white-space:nowrap;padding:7px 12px;border-radius:99px;border:1px solid var(--bd);background:var(--sf);color:var(--mu);cursor:pointer;font-weight:600;font-size:.82rem}
-.tab.on{background:var(--sf2);color:var(--tx);border-color:var(--ac)}.lw{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px}.lc{width:100%;max-width:400px}
-table{width:100%;border-collapse:collapse;font-size:.84rem}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--bd)}th{color:var(--mu)}
-.mu{color:var(--mu);font-size:.85rem;line-height:1.5}pre{background:#080d1a;border:1px solid var(--bd);border-radius:10px;padding:10px;overflow-x:auto;font-size:.76rem}
+:root{--bg:#101418;--sf:#181e24;--sf2:#212931;--bd:#313b45;--tx:#eef1f3;--mu:#a3afb9;--ac:#f0b95a;--on:#231803;--ok:#6ed3a0;--wa:#f0b95a;--ba:#ff9b8e}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--tx);min-height:100vh}
+[hidden]{display:none!important}a{color:var(--ac)}h1,h2,h3,p{margin:0}button,a.btn{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.ct{max-width:1180px;margin:0 auto;padding:0 16px 104px}header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 0}header h1{font-size:1.15rem}header div{display:flex;gap:8px}header .btn{white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--bd);background:var(--sf2);color:var(--tx);font-weight:600;text-decoration:none}.btn.pr{background:var(--ac);border-color:var(--ac);color:var(--on)}.btn.ba{color:var(--ba)}.btn[disabled]{opacity:.45;cursor:not-allowed}
+.tabs{display:flex;gap:4px;overflow-x:auto;position:sticky;top:0;background:var(--bg);z-index:5;padding:8px 0;border-bottom:1px solid var(--bd);margin-bottom:20px;scrollbar-width:thin}.tab{white-space:nowrap;min-height:44px;padding:8px 12px;border:0;border-radius:10px;background:none;color:var(--mu);font-weight:600}.tab[aria-selected=true]{background:var(--sf2);color:var(--tx)}.tab b{margin-left:6px;color:var(--ac);font-variant-numeric:tabular-nums}
+.accs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding-bottom:8px}.accs .btn{padding:8px 4px;font-size:.92rem;min-width:0}.accs [aria-current]{background:var(--ac);border-color:var(--ac);color:var(--on)}
+.box{background:var(--sf);border:1px solid var(--bd);border-radius:14px;padding:18px}.mu{color:var(--mu)}.sm{font-size:.9rem}.st{display:grid;gap:18px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.nums button{text-align:left;color:inherit}.nums strong{display:block;font-size:2rem;line-height:1.1;font-variant-numeric:tabular-nums}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px;align-items:start}.card{padding:0;overflow:hidden}.card .in{padding:16px;display:grid;gap:12px}
+.fr{position:relative;background:#000;aspect-ratio:16/9}.fr.v{aspect-ratio:9/12}.fr video,.fr img{width:100%;height:100%;object-fit:contain;display:block}.play{position:absolute;inset:0;width:100%;border:0;background:rgba(0,0,0,.18);display:grid;place-items:center}.play span{background:var(--ac);color:var(--on);border-radius:99px;padding:12px 22px;font-weight:700}
+.ur{font-family:"Noto Nastaliq Urdu","Jameel Noori Nastaleeq","Noto Naskh Arabic",serif;font-size:1.2rem;line-height:2;direction:rtl;text-align:right}.card h3{font-size:1.05rem;line-height:1.35}
+dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0;font-size:.92rem}dt{color:var(--mu)}dd{margin:0;overflow-wrap:anywhere}.ok{color:var(--ok)}.wa{color:var(--wa)}.bad{color:var(--ba)}
+details{border-top:1px solid var(--bd);padding-top:10px}summary{cursor:pointer;min-height:32px;font-weight:600}details ul{margin:8px 0;padding-left:20px;font-size:.92rem}details li{margin:4px 0;overflow-wrap:anywhere}.seo{font-size:.92rem;white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0 12px}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}.acts .pr{grid-column:1/-1}.wait{border:1px solid var(--ac);border-radius:10px;padding:12px}
+.fl{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}.fl input,.fl select,.in1,textarea{font:inherit;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--bd);background:var(--sf);color:var(--tx)}.fl input{flex:1 1 220px;min-width:0}textarea,.in1{width:100%}
+.steps{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:6px}.steps li{display:grid;grid-template-columns:1.6em 1fr;gap:4px}
+dialog{border:1px solid var(--bd);border-radius:16px;background:var(--sf);color:var(--tx);padding:22px;width:min(92vw,480px)}dialog::backdrop{background:rgba(0,0,0,.65)}dialog form{display:grid;gap:14px}.abar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:0 0 16px;padding:14px 16px;border:1px solid var(--bd);border-radius:16px;background:var(--sf)}.abar p{margin:0}.abar .btn{min-width:150px}#al{max-height:46vh;overflow:auto}
+.lw{min-height:100vh;display:grid;place-items:center;padding:16px}.lc{width:100%;max-width:400px;display:grid;gap:12px}
+.rail h2{display:none}
+@media (min-width:1000px){.ct{max-width:1440px;padding:0 28px 60px;display:grid;grid-template-columns:232px minmax(0,1fr);gap:0 32px;align-items:start}header{grid-column:1/-1}.rail{position:sticky;top:16px;display:grid;gap:4px}.rail h2{display:block;font-size:.9rem;color:var(--mu);margin:16px 12px 4px}.tabs,.accs{display:grid;grid-template-columns:1fr;gap:2px;position:static;padding:0;margin:0;border:0;overflow:visible;background:none}.tab,.rail .accs .btn{display:flex;align-items:center;justify-content:flex-start;gap:12px;min-height:42px;padding:8px 12px;border:0;border-radius:12px;background:none;box-shadow:none;color:var(--mu);font-size:.95rem;font-weight:600}.tab:hover,.rail .accs .btn:hover{background:rgba(var(--w),.08);color:var(--ink)}.rail .tab[aria-selected=true],.rail .accs [aria-current],.rail .accs [aria-current]:hover{background:var(--pri);color:var(--on)}.tab b{margin-left:auto}.tab[aria-selected=true] b{color:inherit}.tab:before,.rail .btn:before{width:20px;height:20px}}
+@media (max-width:999px){.tabs .tab:before{display:none}header h1{white-space:nowrap}header .btn{padding:8px 10px;font-size:.88rem}header{gap:8px}header h1{font-size:1.04rem!important}header div{gap:6px}.rail .accs .btn{flex-direction:column;gap:4px;border:0;font-size:.85rem;box-shadow:none}.rail .accs [aria-current]{background:var(--pri)}.tabs{margin:0 -16px 16px;padding:8px 16px;scrollbar-width:none;border:0}.tab{background:rgba(var(--w),.1);border-radius:99px;padding:8px 16px}.tab[aria-selected=true],.tab[aria-selected=true] b{background:var(--pri);color:var(--on)}
+body:not([data-view=videos]) .tabs{display:none}body:not([data-view=accounts]) .accs{display:none}.accs{padding-bottom:16px}}
+section.hero{position:relative;overflow:hidden;border-radius:26px;min-height:300px;display:grid;align-content:end;gap:10px;padding:26px;background:rgb(var(--deep)) center 30%/cover;isolation:isolate;box-shadow:inset 0 0 0 1px rgba(var(--w),.14),0 3px 0 var(--side),0 30px 50px -20px rgba(var(--sh),.7)}section.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(var(--deep),.96) 12%,rgba(var(--deep),.72) 55%,rgba(var(--deep),.12))}
+section.hero h2{font-size:clamp(1.7rem,4.4vw,2.7rem);line-height:1.08;max-width:22ch;text-wrap:balance}section.hero p{max-width:60ch}section.hero .btn{justify-self:start;min-height:50px;padding:10px 24px;margin-top:4px}
+.go10{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;max-width:640px;margin-top:6px}.go10 i{height:8px;border-radius:4px;background:rgba(var(--w),.22)}.go10 .d{background:var(--pri)}.go10 .r{background:linear-gradient(90deg,var(--pri) 50%,rgba(var(--w),.3) 50%) 0/200% 100%}
+@media (prefers-reduced-motion:no-preference){@keyframes run{from{background-position:100% 0}to{background-position:0 0}}.go10 .r{animation:run 1.8s ease-in-out infinite alternate}@keyframes draw{from{stroke-dashoffset:var(--c)}}.ring .v{animation:draw 1s cubic-bezier(.2,.8,.2,1)}}
+.sec{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}.sec h2,.box>h2{font-size:1.25rem}
+.today{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.ring{display:grid;justify-items:center;gap:8px;text-align:center;font-size:.92rem;border:0;background:none;color:inherit;padding:4px;cursor:pointer}.ring div{position:relative;width:min(100%,104px)}.ring svg{display:block;width:100%;transform:rotate(-90deg)}.ring circle{fill:none;stroke-width:9;stroke:rgba(var(--w),.16)}.ring .v{stroke:var(--pri);stroke-linecap:round}.ring strong{position:absolute;inset:0;display:grid;place-items:center;font:700 1.45rem var(--display);font-variant-numeric:tabular-nums}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:18px}.two>*{min-width:0}
+.acs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.acs button{display:grid;gap:2px;text-align:left;padding:14px;border:0;border-radius:16px;background:rgba(var(--w),.08);color:inherit;cursor:pointer;min-width:0;font-size:.9rem}.acs button:hover{background:rgba(var(--w),.15)}.acs .n{font:700 1.6rem/1.2 var(--display);font-variant-numeric:tabular-nums}.acs .h{display:flex;align-items:center;gap:8px;font-weight:650}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;list-style:none;margin:0;padding:0}.week li{border-radius:14px;background:rgba(var(--w),.08);padding:12px;font-size:.88rem;line-height:1.35;overflow-wrap:break-word}.week li strong{display:block;margin-bottom:4px}.week .on{background:var(--pri);color:var(--on)}@media (max-width:1100px){.week{grid-template-columns:1fr}.week li{display:grid;grid-template-columns:7em 1fr;gap:8px}.week li strong{margin:0}}
+.nums{grid-template-columns:repeat(4,1fr)!important}.nums button{border:0;font-size:.92rem;cursor:pointer;min-width:0;overflow-wrap:break-word}@media (max-width:640px){.nums{grid-template-columns:1fr 1fr!important}.box{padding:16px}section.hero{padding:20px;min-height:330px;border-radius:24px}header h1{font-size:1.3rem}}
+.hand{border-radius:14px;background:rgba(var(--w),.08);padding:14px;display:grid;gap:10px}.hand .btn{padding:8px 12px}.pick1{display:grid;gap:12px}.pick1 label{display:flex;gap:10px;align-items:center;min-height:32px;font-weight:600}.pick1 input[type=checkbox]{width:22px;height:22px;accent-color:var(--pri)}
+#toast{position:fixed;left:50%;bottom:calc(var(--nav,0px) + 24px);transform:translateX(-50%);z-index:80;background:var(--pri);color:var(--on);border-radius:14px;padding:14px 20px;font-weight:600;width:max-content;max-width:calc(100vw - 32px);box-shadow:0 20px 40px rgba(0,0,0,.45)}
 </style>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Figtree:wght@400..800&display=swap" rel="stylesheet"><link rel="stylesheet" href="../shared/look.css"><link rel="stylesheet" href="../shared/studio.css"><link rel="stylesheet" href="../shared/team.css"><script src="../shared/look.js" defer></script>
 </head>
 <body>
-<section id="lv" class="lw"><div class="card lc">
-<h2 style="margin:0 0 6px">Bubu Studio 2.0</h2>
-<p class="mu">Dual-Studio Login. No API keys or secrets stored in browser JS.</p>
-<input id="pw" class="in" type="password" placeholder="Studio passphrase">
-<button id="lb" class="btn pr" style="width:100%">Sign In</button>
-<p id="le" class="mu" style="color:var(--ba)"></p>
-<p class="mu" style="font-size:.76rem">Preview passphrase: <code>bubu-preview</code> (SHA-256 verified)</p>
-</div></section>
-<main id="av" class="ct hi">
-<header><strong>Bubu Studio 2.0 <span class="bdg ok">Zero Budget</span> <span class="bdg ac">Approval-First</span></strong>
-<div style="display:flex;gap:8px"><button id="sw" class="btn">Switch Studio</button><button id="lo" class="btn">Sign Out</button></div></header>
-<section id="sv" class="g2">
-<div class="card"><span class="bdg ok">Preserved • Untouched</span><h3>Cartoon Studio</h3>
-<p class="mu">Opens your existing live Cartoon Studio on branch <code>main</code>. All characters, workflows, and schedules remain untouched.</p>
-<a class="btn pr" href="https://shahzaibz481-hue.github.io/Bubu-studio/" target="_blank" rel="noopener">Open Cartoon Studio ↗</a></div>
-<div class="card"><span class="bdg ac">New v2 • Isolated</span><h3>Documentary Studio 2.0</h3>
-<p class="mu">7 weekly categories, weighted topic scoring, free hybrid render workers, atomic checkpoints, QC gate, Urdu/EN/HI subtitles, and approval-locked publishing.</p>
-<button id="od" class="btn pr">Open Documentary Studio 2.0</button></div>
-</section>
-<section id="dv" class="hi">
-<div class="tabs" id="tb">
-<button class="tab on" data-t="ov">Overview</button><button class="tab" data-t="rq">Review Queue</button>
-<button class="tab" data-t="cat">Categories</button><button class="tab" data-t="sc">Topic Scorer</button>
-<button class="tab" data-t="rw">Render Workers</button><button class="tab" data-t="cl">Cleanup &amp; Security</button>
-</div>
-<div class="pn" data-p="ov"><div class="g3">
-<div class="card"><div class="mu">Branch</div><strong>documentary-studio-v2</strong></div>
-<div class="card"><div class="mu">Publishing Gate</div><strong>100% Approval-Locked</strong></div>
-<div class="card"><div class="mu">Old Run #47</div><strong>Cancelled (Backup Kept)</strong></div>
-</div><div class="card" style="margin-top:12px"><h3>Target Quotas</h3><table><tr><th>Platform</th><th>Quota</th><th>Format</th></tr>
-<tr><td>YouTube Long</td><td>3 / week</td><td>16:9 • 1920x1080 • 24 FPS</td></tr>
-<tr><td>YouTube Shorts</td><td>14 / week</td><td>9:16 • 1080x1920</td></tr>
-<tr><td>TikTok</td><td>8 / day (56 / week)</td><td>~3h spacing • 9:16</td></tr>
-<tr><td>Instagram &amp; Facebook</td><td>Existing preserved</td><td>Platform-adapted</td></tr></table></div></div>
-<div class="pn hi" data-p="rq"><div class="card"><h3>Approval-First Review Queue</h3>
-<input id="qs" class="in" placeholder="Search topic or category...">
-<div id="ql" style="display:grid;gap:10px;margin-top:10px"></div>
-<pre id="dp" class="hi"></pre></div></div>
-<div class="pn hi" data-p="cat"><div class="card"><h3>Weekly Master Categories</h3><table>
-<tr><th>Day</th><th>Category</th></tr>
-<tr><td>Monday</td><td>History &amp; Civilizations</td></tr><tr><td>Tuesday</td><td>Mystery &amp; Unsolved</td></tr>
-<tr><td>Wednesday</td><td>Science &amp; Universe</td></tr><tr><td>Thursday</td><td>Real Stories &amp; Events</td></tr>
-<tr><td>Friday</td><td>Business &amp; Billionaires</td></tr><tr><td>Saturday</td><td>Hidden World &amp; Geography</td></tr>
-<tr><td>Sunday</td><td>Weekly Champion (28-day: Views 35%, Watch 30%, Completion 20%, Engagement 15%)</td></tr></table></div></div>
-<div class="pn hi" data-p="sc"><div class="card"><h3>Topic Score Calculator</h3>
-<div class="g3"><input id="s1" class="in" type="number" value="85" title="Audience 25%"><input id="s2" class="in" type="number" value="80" title="Viral 20%"><input id="s3" class="in" type="number" value="88" title="Story 20%"><input id="s4" class="in" type="number" value="90" title="Sources 15%"><input id="s5" class="in" type="number" value="82" title="Visual 10%"><input id="s6" class="in" type="number" value="75" title="Gap 10%"></div>
-<button id="cb" class="btn pr">Calculate</button> <span id="so" class="bdg ac">—</span></div></div>
-<div class="pn hi" data-p="rw"><div class="card"><h3>Zero-Budget Hybrid Render Workers</h3><table>
-<tr><th>Worker</th><th>Use</th><th>Verified Limits</th></tr>
-<tr><td>GitHub Actions CPU</td><td>2D charts, FFmpeg, subtitles, QC</td><td>CPU-only, 6h job limit</td></tr>
-<tr><td>SheepIt Farm</td><td>Blender 3D scenes</td><td>Free points, ~2GB cap, no fixed deadline</td></tr>
-<tr><td>Google Colab Free T4</td><td>Manual GPU bursts</td><td>12h max, no guaranteed GPU, no scheduled notebooks</td></tr></table></div></div>
-<div class="pn hi" data-p="cl"><div class="card"><h3>Status &amp; Cleanup Gate</h3>
-<p class="mu">Cartoon Studio (<code>main</code>) is protected. Old documentary Run #47 is cancelled. 10 old workflows &amp; 3 old branches are held pending explicit owner approval (<code>OLD_DOCUMENTARY_CLEANUP_REPORT.md</code>).</p>
-<p class="mu">vidIQ &amp; Facebook API credentials remain strictly in GitHub Secrets.</p></div></div>
-</section></main>
+<main id="av" class="ct" hidden>
+<header><h1><i class="mk" aria-hidden="true"></i><span>Documentary<span class="w-studio"> Studio</span></span></h1><div><a class="btn" href="../?studios">Studios</a><button id="lo" class="btn">Sign Out</button></div></header>
+<div class="rail"><div class="me"><img src="../shared/bubu-noir.webp" alt="" width="96" height="96"><strong>Bubu Noir</strong><span class="mu sm">Your channel</span></div><nav class="tabs" id="tb" role="tablist" aria-label="Sections"></nav><h2>Accounts</h2><nav class="accs" id="ac" aria-label="Accounts"></nav></div>
+<div><p id="err" class="box bad" role="alert" hidden></p>
+<div id="pn" aria-live="polite"></div></div>
+</main>
+<dialog id="dg"><form method="dialog"><h2 id="dt"></h2><p id="dx"></p><label id="dnl" class="st" style="gap:6px"><span id="dnt"></span><textarea id="dn" rows="3" maxlength="1200"></textarea></label><p class="mu sm" data-gh>GitHub opens once to confirm that it is you. Tap <strong>Create</strong> there, then return to this page.</p><div class="acts"><button class="btn" value="no">Cancel</button><button id="dy" class="btn" type="button"></button></div></form></dialog>
+<dialog id="gd"><form method="dialog"><h2 id="gt"></h2><ol class="sm" style="padding-left:18px;margin:0"><li>Tap Open ChatGPT.</li><li>Press long in its message box, choose Paste, then send.</li><li>If it asks to use vidIQ, allow it.</li></ol><div class="acts"><button class="btn">Close</button><a id="gl" class="btn pr" style="grid-column:auto" href="https://chatgpt.com/" target="_blank" rel="noopener">Open ChatGPT</a></div></form></dialog>
+<dialog id="gpt-d"><form method="dialog"><h2>Paste ChatGPT's answer</h2><p class="sm mu">Copy the last box ChatGPT wrote and paste it here. Every post in it is marked at once.</p><textarea id="gpt-x" rows="6" aria-label="ChatGPT's answer"></textarea><p id="gpt-e" class="bad sm" role="alert"></p><p class="mu sm" data-gh>GitHub opens once to confirm that it is you. Tap <strong>Create</strong> there, and the studio never posts these again.</p><div class="acts"><button class="btn" value="no">Cancel</button><button id="gpt-y" class="btn pr" style="grid-column:auto" type="button">Save</button></div></form></dialog>
+<dialog id="pd"><form method="dialog"><h2>Which ones are posted?</h2><p id="px"></p><div id="pl" class="pick1"></div><p id="pe" class="bad sm" role="alert"></p><p class="mu sm" data-gh>GitHub opens once to confirm that it is you. Tap <strong>Create</strong> there, and the studio never posts these again.</p><div class="acts"><button class="btn" value="no">Cancel</button><button id="py" class="btn pr" style="grid-column:auto" type="button">Save</button></div></form></dialog>
+<dialog id="ad"><form method="dialog"><h2 id="at"></h2><p class="mu sm">Untick a video to leave it out. Ticked videos are posted on your linked accounts at their own times.</p><div id="al" class="pick1"></div><p class="mu sm" data-gh>GitHub opens once to confirm that it is you. Tap <strong>Create</strong> there, then return to this page.</p><div class="acts"><button class="btn" value="no">Cancel</button><button id="ay" class="btn pr" style="grid-column:auto" type="button"></button></div></form></dialog>
+<p id="toast" role="status" hidden></p>
+<script src="../shared/accounts.js"></script><script src="../shared/analytics.js"></script><script src="../shared/team_brain.js"></script><script src="../shared/team.js"></script><script src="../shared/chatbot.js"></script>
 <script>
-const BT_AUTH_HASH = "872823bdba34049ce52c8bc68e5b03addddf2e965a0c62a900ff15721429b9e0"; function isParentAuthenticated() { try { return localStorage.getItem("bt-auth") === BT_AUTH_HASH || sessionStorage.getItem("bt-auth") === BT_AUTH_HASH; } catch (e) { return false; } }
-  const H="4c5ac5842276feea46acc52f35d06e2155419f32a002a7c0824eba96446538bd",K="bubu_v2_dec";
-let Q=[];async function loadQ(){try{const r=await fetch("./review_queue.json",{cache:"no-store"});if(r.ok){const d=await r.json();Q=Array.isArray(d)?d:(d.items||d.queue||[]);rq();}}catch(e){}}
-async function sha(x){return Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(x)))).map(b=>b.toString(16).padStart(2,"0")).join("")}
-const gd=()=>{try{return JSON.parse(localStorage.getItem(K)||"{}")}catch{return{}}};
-const sd=(i,a)=>{const m=gd();m[i]={a,at:new Date().toISOString()};localStorage.setItem(K,JSON.stringify(m))};
-const lv=document.getElementById("lv"),av=document.getElementById("av"),sv=document.getElementById("sv"),dv=document.getElementById("dv");
-if(isParentAuthenticated()||sessionStorage.getItem("bubu_auth")==="1"){lv.classList.add("hi");av.classList.remove("hi");sv.classList.add("hi");dv.classList.remove("hi");document.querySelectorAll("#tb .tab").forEach(x=>x.classList.toggle("on",x.dataset.t==="rq"));document.querySelectorAll(".pn").forEach(x=>x.classList.toggle("hi",x.dataset.p!=="rq"));rq()}loadQ();
-document.getElementById("lb").onclick=async()=>{const h=await sha(document.getElementById("pw").value);if(h===H){sessionStorage.setItem("bubu_auth","1");lv.classList.add("hi");av.classList.remove("hi")}else document.getElementById("le").textContent="Invalid passphrase"};
-document.getElementById("lo").onclick=()=>{sessionStorage.removeItem("bubu_auth");av.classList.add("hi");lv.classList.remove("hi")};
-document.getElementById("od").onclick=()=>{sv.classList.add("hi");dv.classList.remove("hi");rq()};
-document.getElementById("sw").onclick=()=>{dv.classList.add("hi");sv.classList.remove("hi")};
-document.querySelectorAll("#tb .tab").forEach(b=>b.onclick=()=>{document.querySelectorAll("#tb .tab").forEach(x=>x.classList.remove("on"));document.querySelectorAll(".pn").forEach(x=>x.classList.add("hi"));b.classList.add("on");document.querySelector(`[data-p="${b.dataset.t}"]`).classList.remove("hi")});
-function rq(){const q=(document.getElementById("qs").value||"").toLowerCase(),l=document.getElementById("ql");l.innerHTML="";const d=gd();Q.filter(i=>((i.title||i.t||"")+(i.category||i.c||"")).toLowerCase().includes(q)).forEach(i=>{const id=i.id||i.slug||"item",t=i.title||i.t||id,c=i.category||i.c||"",src=i.source||i.src||"",st=d[id]?d[id].a:(i.status||i.s||"ready_for_review"),vu=i.video_url||i.playable_url||i.release_mp4_url||"",meta=[i.duration_seconds?i.duration_seconds+"s":"",i.size_mb?i.size_mb+" MB":""].filter(Boolean).join(" • "),e=document.createElement("div");e.className="sub";e.innerHTML=`<strong>${t}</strong> <span class="bdg ac">${st}</span><p class="mu">${c}${meta?" • "+meta:""}${src?` • <a href="${src}" target="_blank">Source ↗</a>`:""}</p>${vu?`<video controls preload="metadata" src="${vu}" style="width:100%;max-height:360px;border-radius:10px;margin:6px 0;background:#000"></video>`:""}<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ok" data-a="approved">Approve</button><button class="btn wa" data-a="revision_requested">Revision</button><button class="btn ba" data-a="rejected">Reject</button>${i.vtt?`<button class="btn" data-dl="1">Download VTT</button>`:""}</div>`;e.querySelectorAll("[data-a]").forEach(x=>x.onclick=()=>{sd(id,x.dataset.a);const p=document.getElementById("dp");p.classList.remove("hi");p.textContent=JSON.stringify({workflow:"doc-v2-approval-publish.yml",id,status:x.dataset.a,locked:x.dataset.a==="approved"},null,2);rq()});const dl=e.querySelector("[data-dl]");if(dl)dl.onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([i.vtt||""],{type:"text/plain"}));a.download=id+".vtt";a.click()};l.appendChild(e)})}
-document.getElementById("qs").oninput=rq;
-document.getElementById("cb").onclick=()=>{const n=id=>+document.getElementById(id).value||0,v=n("s1")*.25+n("s2")*.2+n("s3")*.2+n("s4")*.15+n("s5")*.1+n("s6")*.1;document.getElementById("so").textContent="Score: "+v.toFixed(1)+"/100"};
+"use strict";
+/* The one login of Bubu Studio is on the main page. This page only checks it, and goes there when nobody is signed in. */
+const BT_AUTH_HASH="872823bdba34049ce52c8bc68e5b03addddf2e965a0c62a900ff15721429b9e0";
+function isParentAuthenticated(){try{return localStorage.getItem("bt-auth")===BT_AUTH_HASH||sessionStorage.getItem("bt-auth")===BT_AUTH_HASH}catch(e){return false}}
+
+const OWNER="shahzaibz481-hue",REPO="Bubu-studio",BRANCH="documentary-studio-v2",RAW=`https://raw.githubusercontent.com/${OWNER}/${REPO}/`,DATA="data/doc_v2/";
+/* RULES-START: mirrors documentary_v2/standards.py; the test suite compares both on the same cases. */
+const RES={main:"1920x1080",short:"1080x1920",clip:"1080x1920",sample:"1920x1080"},LEN={main:[180,240],short:[30,60],clip:[15,60],sample:[12,18]};
+function blockingReasons(i){
+  const qc=i.qc||{},m=i.mode||"main",out=[],s=Number(i.duration_seconds)||0,mb=Number(i.size_mb)||0;
+  if(!RES[m])return["unknown_type"];
+  if(i.status!=="ready_for_review")out.push("not_awaiting_review");
+  if(i.is_test_only)out.push("test_only");
+  if(i.qc_passed!==true||qc.qc_passed!==true)out.push("qc_failed");
+  if((qc.checks||[]).some(c=>!c.passed&&(c.severity||"error")==="error"))out.push("qc_check_failed");
+  if(i.render_engine!=="blender_3d")out.push("not_blender_3d");
+  if(!String(i.video_url||"").startsWith("https://"))out.push("no_video_url");
+  const big=i.long===true&&m==="main";if(!(mb>0&&mb<=(big?285:100)))out.push("file_size");
+  const len=big?[1080,1200]:LEN[m];if(!(s>=len[0]&&s<=len[1]))out.push("duration");
+  if(i.output_resolution!==RES[m])out.push("resolution");
+  if(qc.cinematic_3d_verified!==true)out.push("3d_not_verified");
+  if(m==="main"&&qc.data_graphics_present!==true)out.push("no_data_graphics");
+  if((i.sources||[]).filter(x=>String(x.url||"").startsWith("https://")).length<(m==="main"?2:1))out.push("sources_missing");
+  return out}
+/* RULES-END */
+const WHY={unknown_type:"Unknown video type",not_awaiting_review:"Not waiting for review",test_only:"Test video",qc_failed:"Quality check failed",qc_check_failed:"One quality check failed",not_blender_3d:"Not made in Blender 3D",no_video_url:"Video file is missing",file_size:"File size is outside the limit",duration:"Length is outside the rule",resolution:"Wrong picture size","3d_not_verified":"3D rendering not verified",no_data_graphics:"No map, chart or timeline",sources_missing:"Sources are missing"};
+const TABS=[["overview","Dashboard"],["analytics","Analytics"],["team","My Team"],["main","Main Documentaries"],["shorts","Shorts"],["parts","TikTok Parts"],["tests","Test Videos"],["pending","Pending Review"],["approved","Approved"],["rejected","Rejected"],["revision","Revision Required"],["status","Production Status"]];
+const STAGES={research:"Research",script:"Script",fact_check:"Fact check",storyboard:"Storyboard",voice:"Urdu voice",render:"3D rendering",assembly:"Assembly",quality_check:"Quality check",hosting:"Hosting",review:"Ready for you"};
+const ST={ready_for_review:["Pending review","wa"],approved:["Approved","ok"],rejected:["Rejected","bad"],revision_requested:["Revision required","wa"],qc_failed:["Failed quality check","bad"],superseded:["Cancelled or replaced","mu"],published:["Published","ok"]};
+const $=x=>document.getElementById(x);
+const PNAME={youtube:"YouTube",facebook:"Facebook",tiktok:"TikTok",instagram:"Instagram"},PLATFORMS={main:["youtube","facebook"],short:["youtube","tiktok","instagram","facebook"],clip:["tiktok","instagram"]};
+const POST={pending:["Waiting for its time","wa"],paused:["Posting is switched off","wa"],posting:["Uploading","wa"],scheduled:["Scheduled","ok"],published:["Posted","ok"],failed:["Not posted","bad"],check:["Please check: the upload stopped half way","bad"],withdrawn:["Stopped","mu"]};
+const WEEK=["Sunday: the week's most viewed topic","Monday: History & Civilizations","Tuesday: Mystery & Unsolved","Wednesday: Science & Universe","Thursday: Real Stories & Events","Friday: Business & Billionaires","Saturday: Hidden World & Geography"];
+let Q=[],P=[],T=[],L=[],A={},tab=location.hash.slice(1)||"overview",find="",cat="",sort="new",loaded=false,timer=0;
+if(!TABS.some(t=>t[0]===tab)&&!PNAME[tab])tab="overview";
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const url=u=>/^https:\/\//.test(u||"")?esc(u):"";
+const len=s=>`${Math.floor(s/60)}:${String(Math.round(s%60)).padStart(2,"0")}`;
+const day=d=>d?new Date(d).toLocaleString([],{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"}):"Unknown";
+const kept={get(){try{return JSON.parse(localStorage.getItem("doc-v2-waiting")||"{}")}catch(e){return{}}},set(v){try{localStorage.setItem("doc-v2-waiting",JSON.stringify(v))}catch(e){}}};
+const real=i=>i.render_engine==="blender_3d"&&i.status!=="qc_failed"&&i.status!=="superseded";
+const PICK={tests:i=>i.mode==="sample",main:i=>real(i)&&(i.mode||"main")==="main",shorts:i=>real(i)&&i.mode==="short",parts:i=>real(i)&&i.mode==="clip",pending:i=>i.status==="ready_for_review",approved:i=>i.status==="approved"||i.status==="published",rejected:i=>i.status==="rejected",revision:i=>i.status==="revision_requested"};
+
+/* Newest state first; each source has a time limit and the next one is tried when it fails. */
+async function getJSON(ref,name){let last;for(const u of[`${RAW}${ref}/${DATA}${name}?t=${Date.now()}`,`${RAW}${BRANCH}/${DATA}${name}`,`https://api.github.com/repos/${OWNER}/${REPO}/contents/${DATA}${name}?ref=${BRANCH}`])try{const r=await fetch(u,{cache:"no-store",headers:u.includes("api.github")?{Accept:"application/vnd.github.raw"}:{},signal:AbortSignal.timeout(9000)});if(r.status===404)return[];if(r.ok)return await r.json();last=r.status}catch(e){last=e.name}throw Error(last)}
+async function load(){
+  let ref=BRANCH;
+  try{const r=await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/commits/${BRANCH}`,{headers:{Accept:"application/vnd.github.sha"},cache:"no-store",signal:AbortSignal.timeout(5000)});if(r.ok){const t=(await r.text()).trim();if(/^[0-9a-f]{40}$/.test(t))ref=t}}catch(e){}
+  try{const[q,p,x,l,a,he,tm,...mo]=await Promise.all([getJSON(ref,"review_queue.json"),getJSON(ref,"production_status.json"),getJSON(ref,"test_videos.json").catch(()=>T),getJSON(ref,"publish_log.json").catch(()=>L),getJSON(ref,"accounts.json").catch(()=>A),getJSON(ref,"health.json").catch(()=>HE),getJSON(ref,"team.json").catch(()=>TM),...["command_log","studio_settings","growth","inspection"].map((n,i)=>getJSON(ref,n+".json").catch(()=>MO[i]))]);const same=loaded&&JSON.stringify([q,p,x,l,a,he,tm&&tm.lines?tm:null,mo])===JSON.stringify([Q,P,T,L,A,HE,TM,MO]);MO=mo;Q=q;HE=he&&he.checked_at?he:null;TM=tm&&tm.lines?tm:null;P=p;T=x;L=l;A=a;loaded=true;$("err").hidden=true;settle();if(!same)draw()}
+  catch(e){$("err").textContent=`The video list could not be loaded (${e.message}). This page keeps trying.`;$("err").hidden=false;if(!loaded)$("pn").innerHTML=""}
+  clearTimeout(timer);timer=setTimeout(load,!$("err").hidden?8000:Object.keys(kept.get()).length||(window.BubuTeam&&BubuTeam.busy())?20000:120000)}
+function settle(){const w=kept.get();let ch=false;for(const id in w){if(w[id].posted){if(w[id].posted.every(k=>L.some(r=>r.key===k&&r.status==="published"))||Date.now()-w[id].at>36e5){delete w[id];ch=true}continue}const i=Q.find(x=>x.production_id===id);if(!i||(i.decision_history||[]).length>w[id].seen||Date.now()-w[id].at>36e5){delete w[id];ch=true}}if(ch){kept.set(w);draw()}}
+
+/* Where an approved video goes, and what happened there. */
+function posts(i){const rows=L.filter(r=>r.production_id===i.production_id);if(!rows.length)return i.status==="approved"&&PLATFORMS[i.mode]&&i.approved_at>="2026-12-25T17:29"?`<p class="sm mu">Posting is being prepared for ${PLATFORMS[i.mode].map(p=>PNAME[p]).join(", ")}.</p>`:"";
+  return`<ul class="sm" style="margin:0;padding-left:18px">${rows.map(r=>{const w=r.status==="scheduled"&&new Date(r.publish_at)<new Date?(r.url?["Posted","ok"]:["Time has passed, not confirmed yet","wa"]):POST[r.status]||[r.status,"mu"];return`<li>${PNAME[r.platform]}: <span class="${w[1]}">${url(r.url)?`<a href="${url(r.url)}" target="_blank" rel="noopener">${w[0]}</a>`:w[0]}</span>${["pending","scheduled","posting"].includes(r.status)&&new Date(r.publish_at)>new Date?`, ${day(r.publish_at)}`:""}${r.error&&r.status!=="withdrawn"?`<br><span class="mu">${esc(r.error)}</span>`:""}</li>`}).join("")}</ul>${hand(i)}`}
+
+/* Posting without Claude: the owner copies one text into ChatGPT, whose vidIQ app posts it. The text tells ChatGPT to
+   look for the same posts first, and "Mark as posted" tells the studio, so neither side posts a video twice. */
+const SELF=["pending","paused","failed"],byHand=i=>L.filter(r=>r.production_id===i.production_id&&r.platform!=="facebook"&&SELF.includes(r.status));
+function hand(i){const rows=byHand(i),w=kept.get()[i.production_id+"|posted"],id=esc(i.production_id);if(w)return`<div class="wait sm" role="status"><strong>Waiting for your confirmation on GitHub.</strong><br>After you tap Create there, this updates by itself. <button class="btn" data-undo="${id}|posted">I did not confirm it</button></div>`;
+  return rows.length?`<div class="hand"><p class="sm"><strong>Claude not available?</strong> ChatGPT opens with the text already copied: paste it and send. It posts to ${rows.map(r=>PNAME[r.platform]).join(", ")}. Then copy its last box and tap Paste ChatGPT's answer.</p><div class="acts"><button class="btn pr ico i-copy" style="gap:8px" data-gpt="${id}">Post with ChatGPT</button><button class="btn" style="grid-column:1/-1" data-answer>Paste ChatGPT's answer</button><button class="btn" style="grid-column:1/-1" data-posted="${id}">Mark as posted by hand</button></div></div>`:""}
+function gptText(rows){const V=rows.map(r=>({key:r.key,platform:r.platform,title:r.title,text:r.text,...(r.platform==="youtube"?{tags:r.tags}:{}),video_url:r.video_url,...(r.platform==="youtube"&&r.mode==="main"?{thumbnail_url:r.thumbnail_url}:{}),publish_at:r.publish_at}));
+return`Post my documentary videos with the vidIQ app. I am the owner and I approved every video in the list below on my dashboard. Talk to me in simple Roman Urdu. Use only vidIQ tools that cost 0 credits. Post nothing that is not in the list.
+
+STEP 1: NO DOUBLE POSTS. Do this before anything else.
+a) Open ${RAW}${BRANCH}/${DATA}publish_log.json and find each "key" of the list. If its status is "posting", "scheduled" or "published", or it has a url, it is done already: skip it. If you cannot open the page, tell me and go on with b.
+b) Call vidiq_social_post_list from 10 days ago to 14 days from now, every page. If the same platform already has a post with the same title or the same text (scheduled, submitted, in progress or completed), skip it.
+c) Tell me in one line what you will post and what you skip, and why.
+
+STEP 2: ACCOUNTS. Check with vidiq_social_account_list. If one is missing, skip that platform and tell me to connect it in vidIQ again.
+YouTube: channel UCRm4t-WrvIHlI-j2H7KZDEA. TikTok: Bubu Noir (@bubutoonss). Instagram: bubu_noirs (41107225255557466).
+
+STEP 3: POST, one entry at a time.
+- Upload each video_url once with vidiq_video_upload and use the same upload for its other platforms.
+- Use title, text and tags exactly as they are in the list. Do not rewrite anything.
+- Publish at publish_at. If that time has passed or is less than 30 minutes away, post it now.
+- YouTube: public, category 27 (Education), NOT made for kids, with thumbnail_url if the entry has one. At most 3 YouTube uploads a day: leave the rest and tell me.
+- TikTok: PUBLIC_TO_EVERYONE, comments on, music usage confirmed.
+- Instagram: a Reel. Schedule it as a vidIQ post if vidIQ offers that, otherwise publish the Reel directly.
+- If something is refused, correct the same draft. If a call times out, check its status first. Never start the same post a second time.
+
+STEP 4: When you finish, tell me what failed and why. Then end with one code block that has one line for every post you really made or scheduled, in exactly this form, with - where there is no link yet:
+DONE <key from the list> <public link or ->
+Write no DONE line for anything that was skipped or failed. Then tell me: "Yeh box copy karein aur dashboard par Paste ChatGPT's answer dabayein."
+
+LIST:
+${JSON.stringify(V,null,1)}`}
+/* The trial finds out if ChatGPT can do the job at all (its plan, the vidIQ app, the linked accounts). It posts nothing. */
+const TRIAL=`This is a trial. Post NOTHING, schedule NOTHING, upload NOTHING and create no draft, even if it looks useful. Talk to me in simple Roman Urdu. Use only vidIQ tools that cost 0 credits.
+
+1. Can you use the vidIQ app in this chat? If not, stop and tell me how to turn it on, or that my ChatGPT plan does not have it.
+2. Open ${RAW}${BRANCH}/${DATA}publish_log.json and tell me how many entries have the status "pending".
+3. Call vidiq_social_account_list. Are these three linked: YouTube channel UCRm4t-WrvIHlI-j2H7KZDEA, TikTok @bubutoonss, Instagram bubu_noirs?
+4. Call vidiq_social_post_list for the last 3 days and tell me how many posts you see.
+5. Look at your vidIQ tools, without calling them: do you have vidiq_video_upload, vidiq_social_post_draft_create and vidiq_social_post_publish?
+
+End with exactly these five lines, with yes or no:
+TRIAL app: 
+TRIAL log: 
+TRIAL accounts: 
+TRIAL list: 
+TRIAL posting tools: `;
+const waiting=()=>L.filter(r=>r.platform!=="facebook"&&SELF.includes(r.status)&&PICK.approved(Q.find(i=>i.production_id===r.production_id)||{}));
+/* ChatGPT gets the next three videos at a time: a longer list is where it starts to skip things. */
+function nextThree(){const rows=waiting().sort((a,b)=>a.publish_at<b.publish_at?-1:1),ids=[...new Set(rows.map(r=>r.production_id))].slice(0,3);return rows.filter(r=>ids.includes(r.production_id))}
+async function copyGpt(id){const rows=id==="all"?nextThree():id==="trial"?[]:byHand({production_id:id});if(!rows.length&&id!=="trial")return;const t=id==="trial"?TRIAL:gptText(rows);
+  try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement("textarea");a.value=t;document.body.append(a);a.select();document.execCommand("copy");a.remove()}
+  $("gt").textContent=id==="trial"?"The trial text is copied":"The text is copied";$("gd").showModal()}
+/* What ChatGPT wrote, read back: only posts that are still waiting count, and a wrong link is never kept. */
+function readAnswer(t){const open=new Set(L.filter(r=>r.platform!=="facebook"&&SELF.includes(r.status)).map(r=>r.key)),out={};let bad=0;
+  for(const m of t.matchAll(/DONE\s+([\w.-]+)\s*\\?\|\s*(youtube|tiktok|instagram)\b[ \t|]*(\S+)?/g)){if(!open.has(m[1]+"|"+m[2])){bad++;continue}const u=((m[3]||"").match(/https:\/\/[^\s)\]>|]+/)||[""])[0];(out[m[1]]=out[m[1]]||{})[m[2]]=LINK[m[2]].test(u)?u:""}return{out,bad}}
+function answer(){$("gpt-x").value="";$("gpt-e").textContent="";
+  $("gpt-y").onclick=()=>{const {out,bad}=readAnswer($("gpt-x").value),ids=Object.keys(out);if(!ids.length){$("gpt-e").textContent=bad?"These posts are marked already.":"There is no DONE line in this text. Copy ChatGPT's last box.";return}
+    const drop=()=>{const w=kept.get();for(const id of ids)delete w[id+"|posted"];kept.set(w)},w=kept.get();for(const id of ids)w[id+"|posted"]={at:Date.now(),posted:Object.keys(out[id]).map(p=>id+"|"+p)};kept.set(w);$("gpt-d").close();send("Mark as posted",{posted:out},drop)};
+  noGh();$("gpt-d").showModal()}
+function say(t){$("toast").textContent=t;$("toast").hidden=false;clearTimeout(say.t);say.t=setTimeout(()=>{$("toast").hidden=true},4500)}
+const LINK={youtube:/^https:\/\/((www|m)\.)?(youtube\.com|youtu\.be)\/[\w.\/?=&%-]+$/,tiktok:/^https:\/\/((www|vm|vt)\.)?tiktok\.com\/[\w.\/?=&%@-]+$/,instagram:/^https:\/\/(www\.)?instagram\.com\/[\w.\/?=&%-]+$/};
+function markPosted(id){const i=Q.find(x=>x.production_id===id),rows=byHand(i);$("px").textContent=i.title;$("pe").textContent="";
+  $("pl").innerHTML=rows.map(r=>`<div><label><input type="checkbox" data-k="${r.platform}"> ${PNAME[r.platform]}</label><input class="in1" type="url" data-u="${r.platform}" placeholder="Paste its link (optional)" aria-label="${PNAME[r.platform]} link"></div>`).join("");
+  $("pl").oninput=e=>{const k=e.target.dataset.u;if(k&&e.target.value.trim())$("pl").querySelector(`[data-k=${k}]`).checked=true};
+  $("py").onclick=()=>{const urls={};for(const c of $("pl").querySelectorAll("[data-k]:checked")){const k=c.dataset.k,u=$("pl").querySelector(`[data-u=${k}]`).value.trim();if(u&&!LINK[k].test(u)){$("pe").textContent=`This is not a ${PNAME[k]} link.`;return}urls[k]=u}
+    if(!Object.keys(urls).length){$("pe").textContent="Tick the platforms where it is posted.";return}
+    const w=kept.get();w[id+"|posted"]={at:Date.now(),posted:Object.keys(urls).map(p=>id+"|"+p)};kept.set(w);$("pd").close();send("Mark as posted",{command:"posted",video:id,urls},()=>{const w=kept.get();delete w[id+"|posted"];kept.set(w)})};
+  noGh();$("pd").showModal()}
+function card(i){
+  const v=i.mode==="short"||i.mode==="clip",r=blockingReasons(i),s=ST[i.status]||[i.status,"mu"],w=kept.get()[i.production_id],id=esc(i.production_id),open=["ready_for_review","approved","rejected","revision_requested"].includes(i.status)&&!(i.mode==="clip"&&i.status!=="ready_for_review"&&L.some(r=>r.production_id===i.production_id&&r.status!=="pending"&&r.status!=="withdrawn")),y=(i.seo||{})[v?"youtube_shorts":"youtube"]||{},subs=i.subtitle_urls||{},checks=(i.qc||{}).checks||[],last=(i.decision_history||[]).slice(-1)[0];
+  const act=w?`<div class="wait sm" role="status"><strong>Waiting for your confirmation on GitHub.</strong><br>After you tap Create there, this card updates by itself within about a minute. <button class="btn" data-undo="${id}">I did not confirm it</button></div>`
+   :open?`<div class="acts">${i.status==="revision_requested"?"":`<button class="btn" data-act="revision" data-id="${id}">Request Revision</button>`}${i.status==="rejected"?"":`<button class="btn ba" data-act="reject" data-id="${id}">Reject</button>`}</div>`:"";
+  const info=`<dl><dt>Status</dt><dd class="${s[1]}">${esc(s[0])}</dd><dt>Quality check</dt><dd class="${i.qc_passed?"ok":"bad"}">${i.qc_passed?`Passed${checks.length?` (${checks.filter(c=>c.passed).length} of ${checks.length} checks)`:""}`:"Failed"}</dd><dt>Type</dt><dd>${i.mode==="clip"?`Part ${Number(i.part)} of ${Number(i.parts)}`:v?"Short":i.mode==="sample"?"Sample clip":"Main documentary"}, ${len(i.duration_seconds)}, ${esc(i.output_resolution||"")}</dd><dt>Language</dt><dd>${esc(i.language||"Urdu")}</dd><dt>Subtitles</dt><dd>${Object.keys(subs).length?i.on_screen_language==="English"?"English (on screen), Urdu, Hindi":"Urdu (on screen), English, Hindi":"Missing"}</dd><dt>Created</dt><dd>${day(i.submitted_at)}</dd></dl>`;
+  return`<article class="box card${i.status==="ready_for_review"?"":" line"}" data-card="${id}"><div class="fr ${v?"v":""}">${url(i.video_url)?`<img src="${url(i.thumbnail_url)}" alt="" loading="lazy"><button class="play" data-play="${id}" aria-label="Play ${esc(i.title)}"><span>▶ Play ${len(i.duration_seconds)}</span></button>`:`<p class="in mu">No video file</p>`}</div><div class="in">
+<div>${i.title_ur?`<p class="ur" lang="ur">${esc(i.title_ur)}</p>`:""}<h3>${esc(i.title)}</h3>${i.mode==="sample"?`<p class="sm mu">Approve this to restart the full documentaries in this style. If something is wrong, tap Request Revision and write what to change.</p>`:""}${i.status==="ready_for_review"?"":`<p class="sm ${s[1]}">${esc(s[0])}</p><p class="sm mu">${kind(i)}, ${day(i.approved_at||i.submitted_at)}</p>`}</div>
+${i.status==="ready_for_review"?info:""}
+${last?`<p class="sm mu">Last decision: ${esc(({approve:"Approved",reject:"Rejected",request_revision:"Revision requested",voice_corrected:"Voice corrected"})[last.action]||last.action)}, ${day(last.timestamp)}${last.notes?`. “${esc(last.notes)}”`:""}</p>`:""}
+${i.status==="ready_for_review"&&r.length?`<p class="bad sm">Cannot be approved: ${r.map(x=>WHY[x]||x).join(", ")}.</p>`:""}${posts(i)}${act}
+${url(i.tall_video_url)?`<p class="sm"><a href="${url(i.tall_video_url)}" target="_blank" rel="noopener">Watch the tall version for Facebook</a></p>`:""}${i.status==="ready_for_review"?"":`<details><summary>Details</summary>${info}</details>`}<details><summary>Sources and facts (${(i.sources||[]).length})</summary><ul>${(i.sources||[]).map(x=>`<li><a href="${url(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a></li>`).join("")}</ul>${(i.facts||[]).length?`<ul>${i.facts.map(f=>`<li>${esc(f.claim)} <span class="${f.status==="established"?"ok":"wa"}">(${esc(f.status)})</span></li>`).join("")}</ul>`:""}</details>
+<details><summary>Search (SEO)${((i.seo||{}).checks||[]).length?`: ${i.seo.checks.filter(c=>c.passed).length} of ${i.seo.checks.length} rules met`:""}</summary>${((i.seo||{}).checks||[]).length?`<ul>${i.seo.checks.map(c=>`<li class="${c.passed?"":"wa"}">${c.passed?"✓":"!"} ${esc(c.name)}</li>`).join("")}</ul>`:""}${((i.seo||{}).searches||[]).length?`<p class="sm mu">Real YouTube searches used: ${i.seo.searches.map(esc).join(", ")}</p>`:""}<p class="seo"><strong>${esc(y.title||"")}</strong>\n\n${esc(y.description||y.caption||"")}</p>${(y.tags||[]).length?`<p class="sm mu">Tags: ${y.tags.map(esc).join(", ")}</p>`:""}</details>
+<details><summary>Quality checks and subtitle files</summary><ul>${checks.map(c=>`<li class="${c.passed?"":c.severity==="error"?"bad":"wa"}">${c.passed?"✓":c.severity==="error"?"✕":"!"} ${esc(c.name.replace(/_/g," "))}: <span class="mu">${esc(c.detail)}</span></li>`).join("")}</ul><p class="row sm">${Object.entries(subs).map(([k,u])=>`<a href="${url(u)}" target="_blank" rel="noopener">${esc(k.replace("_"," ").toUpperCase())}</a>`).join("")}</p></details></div></article>`}
+
+/* Test videos are only for watching: they are not in the review queue and have no decision buttons. */
+function testCard(i){const id=esc(i.id);return`<article class="box card" data-card="${id}"><div class="fr"><img src="${url(i.thumbnail_url)}" alt="" loading="lazy"><button class="play" data-play="${id}" aria-label="Play ${esc(i.title)}"><span>▶ Play ${len(i.duration_seconds)}</span></button></div><div class="in"><div><p class="ur" lang="ur">${esc(i.title_ur)}</p><h3>${esc(i.title)}</h3></div>
+<dl><dt>Status</dt><dd class="wa">${i.parts_done<i.parts_total?"Unfinished test video":"Sample of a new look"}</dd>${i.parts_done<i.parts_total?`<dt>Finished parts</dt><dd>${Number(i.parts_done)} of ${Number(i.parts_total)}</dd>`:""}<dt>Created</dt><dd>${day(i.created_at)}</dd></dl>
+<p class="sm mu">${i.parts_done<i.parts_total?"The missing parts are still being made, so the story jumps in places. The complete film comes to Pending Review.":"Only to look at. It is not a film and is never posted."}</p></div></article>`}
+function tests(){const own=Q.filter(PICK.tests).reverse();return`<div class="st"><p class="mu">For watching only. Unfinished test videos cannot be approved and are never posted.</p><div class="grid">${T.slice().reverse().map(testCard).join("")+own.map(card).join("")||`<p class="mu">No test videos yet.</p>`}</div></div>`}
+const mark={done:"✓",running:"◐",failed:"✕"};
+function production(p,full){const n=Object.keys(STAGES),now=n.find(k=>(p.stages[k]||{}).status==="running"),bad=n.find(k=>(p.stages[k]||{}).status==="failed"),words={completed:["Finished","ok"],failed:["Stopped after repeated failures","bad"],cancelled:["Cancelled","mu"],needs_attention:["Partly finished: some videos failed their checks","bad"],paused:["Paused until you approve the sample clip","wa"],running:[bad&&!now?`Will retry: ${STAGES[bad]}`:`In progress${now?`: ${STAGES[now]}`:""}`,"wa"]}[p.status]||[p.status,"mu"];
+  return`<article class="box"><div class="row" style="justify-content:space-between"><h3>${esc(p.title)}</h3><span class="${words[1]}">${esc(words[0])}</span></div>${p.title_ur?`<p class="ur" lang="ur">${esc(p.title_ur)}</p>`:""}<p class="sm mu">Started ${day(p.started_at)}. Last change ${day(p.updated_at)}.</p>${full?`<ol class="steps">${n.map(k=>{const s=p.stages[k]||{};return`<li><span class="${s.status==="done"?"ok":s.status==="failed"?"bad":s.status?"wa":"mu"}">${mark[s.status]||"○"}</span><span>${STAGES[k]}${s.error?`<br><span class="sm bad">${esc(s.error)}</span>`:""}</span></li>`}).join("")}</ol>`:""}</article>`}
+let AC=null,BR=null;   // followers and views per account, read once for the home screen
+function numbers(){if(AC||!window.BubuAccounts)return;AC={};BubuAccounts.load().then(D=>{for(const p in PNAME)AC[p]=BubuAccounts.account(D,p);if(tab==="overview"||tab==="team")draw()}).catch(()=>{});if(window.BubuAnalytics)BubuAnalytics.brief().then(x=>{BR=x;if(tab==="overview")draw()}).catch(()=>{})}
+const ring=(k,n,of,t)=>{const c=2*Math.PI*44,x=Math.min(1,n/of);return`<button class="ring" data-go="${k}"><div><svg viewBox="0 0 104 104" aria-hidden="true"><circle cx="52" cy="52" r="44"/>${x?`<circle class="v" cx="52" cy="52" r="44" style="--c:${c}" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-x)}"/>`:""}</svg><strong>${n}/${of}</strong></div>${t}</button>`};
+function hero(n,run){const wait=Q.filter(PICK.pending),p=run[0],k=Object.keys(STAGES),h=new Date().getHours(),hi=h<5?"Good night":h<12?"Good morning":h<17?"Good afternoon":"Good evening",pic=u=>`style="background-image:url('${url(u)||"../shared/scene-doc.webp"}')"`;
+  if(n){const f=wait.find(i=>i.mode==="main")||wait[0];return`<section class="hero" ${pic(f.thumbnail_url)}><p>${hi}</p><h2>${n===1?"1 video is":`${n} videos are`} ready for you</h2><p class="mu">${esc(f.title)}${n>1?` and ${n-1} more`:""}. Nothing is posted until you approve it.</p><div class="row">${ready().length?`<button class="btn pr" data-approve="all">Approve</button>`:""}<button class="btn" data-go="pending">Watch ${n===1?"the video":`${n} videos`}</button></div></section>`}
+  if(p){const done=k.filter(x=>(p.stages[x]||{}).status==="done").length,now=k.find(x=>(p.stages[x]||{}).status==="running");return`<section class="hero" ${pic()}><p>${hi}. Being made now</p><h2>${esc(p.title)}</h2><div class="go10" role="img" aria-label="${done} of ${k.length} steps finished">${k.map(x=>{const s=(p.stages[x]||{}).status;return`<i class="${s==="done"?"d":s==="running"?"r":""}"></i>`}).join("")}</div><p class="mu">${done} of ${k.length} steps finished${now?`. Now: ${STAGES[now]}`:""}. It should be here by 9 AM.</p><button class="btn" data-go="status">See every step</button></section>`}
+  return`<section class="hero" ${pic()}><p>${hi}</p><h2>You are all caught up</h2><p class="mu">Work on the next documentary starts at 6 PM, Pakistan time.</p><button class="btn" data-go="main">Watch your documentaries</button></section>`}
+const n0=n=>n==null?"–":Number(n).toLocaleString("en");
+/* The channel in short, and how the newest video is doing; the whole story is on the Analytics page. */
+function channel(){const b=BR;return`<section class="box ch"><h2>Channel analytics</h2>${b?`<p class="mu sm">Subscribers now</p><p class="huge">${n0(b.people)}</p><p class="sm">${b.gain==null?"":`${b.gain>0?"+":""}${n0(b.gain)} in the last 28 days`}</p><hr><h3>Last 28 days</h3><dl><dt>YouTube views</dt><dd>${b.views==null?"Not connected":n0(b.views)}</dd><dt>Videos posted</dt><dd>${n0(b.posts)}</dd></dl><hr><h3>YouTube views per day</h3>${AC&&AC.youtube?BubuAccounts.chart(AC.youtube.rows):""}<hr><h3>Most watched</h3><ol class="tops">${b.best.map(v=>`<li><a href="${url(v.url)}" target="_blank" rel="noopener">${esc(v.title)}</a><span>${n0(v.views)}</span></li>`).join("")||`<li class="mu">No views yet</li>`}</ol>`:`<p class="mu">Loading…</p>`}<button class="lk" data-go="analytics">Go to channel analytics</button></section>`}
+function latest(){const v=BR&&BR.last;if(!v)return"";const u=url(v.url),row=(t,x)=>`<dt>${t}</dt><dd>${x==null?"Not connected":n0(x)}</dd>`;return`<section class="box lt"><h2>Latest video</h2><div class="pic">${url(v.pic)?`<img src="${url(v.pic)}" alt="" onerror="this.remove()">`:""}<strong>${esc(v.title)}</strong></div><p class="mu sm">${PNAME[v.p]}, ${day(v.t)}</p><dl>${row("Views",v.views)}${row("Likes",v.likes)}${row("Comments",v.comments)}</dl><p class="mu sm">${BR.usual!=null&&v.p==="youtube"?`A usual video of this channel has ${n0(BR.usual)} views after two days or more.`:""}</p>${u?`<a class="lk" href="${u}" target="_blank" rel="noopener">Open on ${PNAME[v.p]}</a>`:""}</section>`}
+function overview(){numbers();const c=k=>Q.filter(PICK[k]).length,start=new Date;if(start.getUTCHours()<13)start.setUTCDate(start.getUTCDate()-1);start.setUTCHours(13,0,0,0);const today=start.getUTCDay(),dy=k=>Q.filter(i=>PICK[k](i)&&new Date(i.submitted_at)>=start).length,run=P.filter(p=>p.status==="running"||p.status==="paused"),n=c("pending"),open=Q.filter(PICK.approved).filter(i=>byHand(i).length).length;
+  return`<div class="home"><div class="me wide"><img src="../shared/bubu-noir.webp" alt="" width="96" height="96"><div><strong>${esc(((A.youtube||{}).name||"Bubu Noir").replace(/\b([A-Z])([A-Z]+)\b/g,(m,a,b)=>a+b.toLowerCase()))}</strong><span class="mu sm">${BR&&BR.people!=null?`${n0(BR.people)} subscribers on YouTube`:"YouTube, TikTok, Instagram and Facebook"}</span></div></div>
+<div class="col">${hero(n,run)}
+${window.BubuTeam?`<section class="box crew">${BubuTeam.faces()}<div><h2>Your team</h2><p class="mu sm">A manager and eight employees, ready day and night. Ask them anything, or give them work.</p></div><button class="btn" data-go="team">Call a meeting</button></section>`:""}
+<section class="nums">${[["pending","Waiting for you"],["approved","Approved"],["revision","Revision required"],["rejected","Rejected"]].map(([k,t])=>`<button class="box" data-go="${k}"><strong>${c(k)}</strong>${t}</button>`).join("")}</section>
+${open?`<section class="box st" style="gap:12px"><h2>${open} approved video${open>1?"s are":" is"} waiting to be posted</h2><p class="mu sm">One run at 1:20 PM schedules them all, at other minutes every day on every platform. What you approve later goes with the 5:20 PM run. If Claude is not available, ChatGPT can post them, the next three videos at a time.</p><p class="row"><button class="btn ico i-copy" style="gap:8px" data-gpt="all">Post with ChatGPT</button><button class="btn" data-answer>Paste ChatGPT's answer</button><button class="btn" data-go="approved">Open approved videos</button></p></section>`:""}
+<section class="box"><div class="sec"><h2>Today</h2><span class="mu sm">Ready by 9 AM</span></div><div class="today">${ring("main",dy("main"),1,"Documentary")}${ring("shorts",dy("shorts"),2,"Shorts")}${ring("parts",dy("parts"),6,"Parts")}</div><button class="lk" style="margin-top:14px" data-go="status">Production status</button></section></div>
+<div class="col">${channel()}</div>
+<div class="col">${latest()}<section class="box"><div class="sec"><h2>Linked accounts</h2></div><div class="acs">${Object.keys(PNAME).map(k=>{const x=A[k],f=AC&&AC[k]&&AC[k].followers;return`<button class="lean" data-go="${k}"><span class="h ico" data-go="${k}">${PNAME[k]}</span><span class="n${f==null?" off":""}">${f==null?"Not connected":n0(f)}</span><span class="mu">${f==null?"Followers":k==="youtube"?"subscribers":"followers"}</span><span class="${x&&!x.connected?"bad":""}">${x?x.connected?`Linked${x.name?": "+esc(x.name):""}`:"Needs to be linked again":"Not checked yet"}</span></button>`}).join("")}</div><p class="mu sm" style="margin-top:14px">For the days without Claude: test once if your ChatGPT can post. The test posts nothing.</p><button class="btn" data-gpt="trial">Test ChatGPT</button></section></div>
+<section class="box all"><div class="sec"><h2>Weekly topics</h2><span class="mu sm">Posted on its own day, made the evening before from 6 PM</span></div><ul class="week">${[1,2,3,4,5,6,0].map(d=>{const[a,b]=WEEK[d].split(": ");return`<li ${d===today?'class="on"':""}><strong>${d===today?"Today":a}</strong>${esc(b[0].toUpperCase()+b.slice(1))}</li>`}).join("")}</ul></section></div>`}
+const ready=()=>Q.filter(i=>i.status==="ready_for_review"&&!blockingReasons(i).length&&!kept.get()[i.production_id]);
+function bar(){const n=ready().length;return n&&tab!=="rejected"&&tab!=="revision"?`<div class="abar"><p><strong>${n} video${n>1?"s":""} ready.</strong> One button for all of them.</p><button class="btn pr" data-approve="all">Approve</button></div>`:""}
+function list(){const t=TABS.find(x=>x[0]===tab)[1],all=Q.filter(PICK[tab]),cats=[...new Set(all.map(i=>i.category))].sort(),f=find.toLowerCase(),rows=all.filter(i=>(!cat||i.category===cat)&&`${i.title} ${i.title_ur||""} ${i.category}`.toLowerCase().includes(f)).sort((a,b)=>sort==="long"?b.duration_seconds-a.duration_seconds:(sort==="old"?1:-1)*String(a.submitted_at).localeCompare(String(b.submitted_at)));
+  return`<div class="fl"><input id="fq" type="search" placeholder="Search by title" aria-label="Search by title" value="${esc(find)}"><select id="fc" aria-label="Category"><option value="">All categories</option>${cats.map(c=>`<option ${c===cat?"selected":""}>${esc(c)}</option>`).join("")}</select><select id="fs" aria-label="Order"><option value="new">Newest first</option><option value="old" ${sort==="old"?"selected":""}>Oldest first</option><option value="long" ${sort==="long"?"selected":""}>Longest first</option></select></div><div class="grid">${rows.map(card).join("")||`<p class="mu">${all.length?"No video matches this search.":`No videos in ${t} yet.`}</p>`}</div>`}
+let HE=null,TM=null,MO=[[],{},{},{}];   // given commands, switches and growth numbers, for the team
+function care(){if(!HE)return"";const t=HE.needs_owner||[];return`<section class="box" id="care"><h2>Studio check</h2><p class="${t.length?"":"ok"}">${t.length?"Some things need you:":"Everything is running by itself."}</p>${t.length?`<ul>${t.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}<p class="mu sm">${esc(HE.scripts_ready)} scripts ready, ${Number(HE.topics_left||0).toLocaleString("en")} unused topics. Last checked ${new Date(HE.checked_at).toLocaleString("en-GB",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit",hour12:true})}.</p>${seen(MO[3]||{})}</section>`}
+function seen(x){if(!x.checks)return"";const f=x.found||[];return`<p><strong>${esc(x.passed)} of ${esc(x.checks)}</strong> checks are right, from the scripts to the views. The studio has looked itself over ${esc(x.rounds)} time${x.rounds===1?"":"s"}.</p>${f.length?`<details><summary>What is not right yet (${f.length})</summary><ul>${f.slice(0,40).map(y=>`<li>${esc(y.area)}: ${esc(y.should)}<br><span class="mu sm">${esc(y.found)}</span></li>`).join("")}</ul></details>`:""}`}
+function status(){const old=Q.filter(i=>i.status==="qc_failed"||i.status==="superseded").reverse();return`<div class="st">${care()}${P.slice().reverse().map(p=>production(p,true)).join("")||`<p class="mu">No production has started yet.</p>`}${old.length?`<section class="box"><h2>Earlier versions that failed the quality check</h2><p class="mu sm">These cannot be approved.</p><ul>${old.map(i=>`<li>${esc(i.title)}: <span class="${(ST[i.status]||[])[1]}">${ST[i.status][0]}</span></li>`).join("")}</ul></section>`:""}</div>`}
+function draw(){
+  if($("pn").querySelector("video:not([data-ended])")&&draw.tab===tab&&draw.keep){draw.late=true;tabs();return}
+  tabs();draw.tab=tab;const a=document.activeElement&&document.activeElement.id,p=document.activeElement&&document.activeElement.selectionStart;
+  if(PNAME[tab]){let b=$("acc");if(!b||b.dataset.p!==tab){$("pn").innerHTML=`<div id="acc" class="box" data-p="${tab}"></div>`;b=$("acc")}if(window.BubuAccounts)BubuAccounts.open(b,tab,"documentary");else b.textContent="The account page could not be loaded. Please refresh.";return}
+  if(tab==="analytics"){let b=$("ana");if(!b){$("pn").innerHTML=`<div id="ana"></div>`;b=$("ana");if(window.BubuAnalytics)BubuAnalytics.open(b);else b.textContent="The numbers could not be loaded. Please refresh."}return}
+  if(tab==="team"&&loaded){numbers();let b=$("team");if(!b){$("pn").innerHTML=`<div id="team"></div>`;b=$("team")}if(window.BubuTeam)BubuTeam.open(b,{videos:Q,films:P,log:L,health:HE,team:TM,done:Array.isArray(MO[0])?MO[0]:[],rules:MO[1]||{},advice:(MO[2]||{}).advice||[],views:Object.fromEntries(Object.entries((MO[2]||{}).totals||{}).filter(([,v])=>v.views!=null).map(([k,v])=>[k,v.views])),fans:Object.fromEntries(Object.keys(PNAME).map(k=>[k,AC&&AC[k]?AC[k].followers:null]))});else b.textContent="The team could not be loaded. Please refresh.";return}
+  $("pn").innerHTML=!loaded?`<p class="mu">Loading videos…</p>`:tab==="overview"?overview():tab==="status"?status():tab==="tests"?tests():bar()+list();
+  if(a==="fq"){$("fq").focus();try{$("fq").setSelectionRange(p,p)}catch(e){}}}
+function tabs(){const at=$("tb").scrollLeft;$("ac").innerHTML=Object.keys(PNAME).map(k=>`<button class="btn ico" data-go="${k}" ${k===tab?'aria-current="page"':""}>${PNAME[k]}</button>`).join("");$("tb").innerHTML=TABS.map(([k,t])=>`<button class="tab ico" role="tab" aria-selected="${k===tab}" data-go="${k}">${t}${PICK[k]&&loaded?`<b>${Q.filter(PICK[k]).length+(k==="tests"?T.length:0)}</b>`:""}</button>`).join("");$("tb").scrollLeft=at}
+function go(t){tab=t;find=cat="";draw.keep=false;history.replaceState(null,"","#"+t);draw();const s=$("tb").querySelector("[aria-selected=true]");if(s)s.scrollIntoView({block:"nearest",inline:"center"});scrollTo(0,0)}
+async function play(id){const i=Q.find(x=>x.production_id===id)||T.find(x=>x.id===id),b=document.querySelector(`[data-play="${CSS.escape(id)}"]`).parentElement,v=document.createElement("video");v.controls=v.playsInline=true;v.src=i.video_url;v.poster=i.thumbnail_url||"";v.setAttribute("aria-label",i.title);draw.keep=true;
+  v.onerror=()=>{b.insertAdjacentHTML("afterend",`<p class="in bad sm">The video did not load. <a href="${url(i.video_url)}">Open the file</a></p>`)};b.replaceChildren(v);v.play().catch(()=>{});
+  for(const[k,l]of i.on_screen_language==="English"?[["ur","Urdu"],["hi","Hindi"]]:[["en","English"],["hi","Hindi"]]){const u=(i.subtitle_urls||{})[k+"_vtt"];if(!u)continue;try{const r=await fetch(u);if(!r.ok)continue;const t=document.createElement("track");t.kind="subtitles";t.label=l;t.srclang=k;t.src=URL.createObjectURL(new Blob([await r.text()],{type:"text/vtt"}));v.append(t)}catch(e){}}}
+/* Every decision becomes one GitHub issue: GitHub signs the owner in, so only the owner can decide. With the key saved in
+   Cartoon Studio's settings nothing opens at all; without it GitHub shows one page with one button, Create. */
+const key=()=>{try{return localStorage.getItem("bt-gh")||""}catch(e){return""}};
+function decisionUrl(title,value){return`https://github.com/${OWNER}/${REPO}/issues/new?title=${encodeURIComponent("[Documentary] "+title)}&body=${encodeURIComponent("Sent from the dashboard. Please do not change it, just tap Create.\n\n```json\n"+JSON.stringify(value)+"\n```")}`}
+function send(title,value,undo){
+  draw.keep=false;draw();clearTimeout(timer);timer=setTimeout(load,20000);const u=decisionUrl(title,value);
+  if(!key()){window.open(u,"_blank","noopener");return}
+  const q=new URL(u).searchParams;fetch(`https://api.github.com/repos/${OWNER}/${REPO}/issues`,{method:"POST",headers:{Authorization:"Bearer "+key(),Accept:"application/vnd.github+json","Content-Type":"application/json"},body:JSON.stringify({title:q.get("title"),body:q.get("body")})}).then(r=>{if(!r.ok)throw r.status;say("Done. The dashboard updates in about a minute.")}).catch(e=>{if(e===401)try{localStorage.removeItem("bt-gh")}catch(x){}if(undo)undo();draw();say(e===401?"The saved key has expired. Please tap the button again.":"It was not sent. Please try again.")})}
+const wait=(ids,a)=>{const w=kept.get();for(const id of ids)w[id]={decision:a,at:Date.now(),seen:((Q.find(x=>x.production_id===id)||{}).decision_history||[]).length};kept.set(w)};
+const unwait=ids=>()=>{const w=kept.get();for(const id of ids)delete w[id];kept.set(w)};
+const noGh=()=>document.querySelectorAll("[data-gh]").forEach(e=>{e.hidden=!!key()});
+const kind=i=>i.mode==="clip"?`Part ${Number(i.part)}`:i.mode==="short"?"Short":i.mode==="sample"?"Sample clip":"Main documentary";
+function approve(only){
+  const all=ready(),rank={main:0,sample:0,short:1,clip:2};if(!all.length)return say("No video is waiting for approval.");noGh();
+  $("al").innerHTML=all.sort((a,b)=>String(b.main_production_id||b.production_id).localeCompare(String(a.main_production_id||a.production_id))||rank[a.mode||"main"]-rank[b.mode||"main"]||(a.part||0)-(b.part||0)).map(i=>`<label><input type="checkbox" value="${esc(i.production_id)}" ${!only||only===i.production_id||(i.mode==="clip"&&i.main_production_id===only)?"checked":""}><span>${esc(i.title)}<br><small class="mu">${kind(i)}, ${len(i.duration_seconds)}</small></span></label>`).join("");
+  const on=()=>[...$("al").querySelectorAll("input:checked")].map(x=>x.value),count=()=>{const n=on().length;$("at").textContent=n===1?"Approve 1 video?":`Approve ${n} videos?`;$("ay").textContent=n?`Yes, approve ${n}`:"Nothing ticked";$("ay").disabled=!n};
+  $("al").onchange=count;count();
+  $("ay").onclick=()=>{const ids=on();wait(ids,"approve");$("ad").close();send(`Approve ${ids.length} video${ids.length>1?"s":""}`,{approve:ids},unwait(ids))};
+  $("ad").showModal()}
+function ask(id,a){if(a==="approve")return approve(id);const i=Q.find(x=>x.production_id===id),T={reject:["Reject this video?","It moves to Rejected and will not be posted. A video that is already posted has to be removed on the platform itself.","Reason (optional)","Yes, reject"],revision:["Request a revision?","It moves to Revision Required with your note.","What should change?","Send request"]}[a];
+  $("dt").textContent=T[0];$("dx").textContent=`${i.title}. ${T[1]}`;$("dnt").textContent=T[2];$("dn").value="";$("dy").textContent=T[3];$("dy").className="btn "+(a==="reject"?"ba":"pr");$("dy").style.gridColumn="auto";
+  $("dy").onclick=()=>{const note=$("dn").value.trim();if(a==="revision"&&!note){$("dnt").textContent="Please write what should change";$("dn").focus();return}wait([id],a);$("dg").close();send(`${a==="reject"?"Reject":"Revision"}: ${i.title}`.slice(0,120),{video:id,decision:a,note},unwait([id]))};
+  noGh();$("dg").showModal()}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-go],[data-play],[data-act],[data-undo],[data-gpt],[data-answer],[data-posted],[data-approve]");if(!b)return;const d=b.dataset;if(d.go)go(d.go);else if(d.play)play(d.play);else if(d.act)ask(d.id,d.act);else if(d.approve)approve();else if(d.gpt)copyGpt(d.gpt);else if("answer" in d)answer();else if(d.posted)markPosted(d.posted);else{const w=kept.get();delete w[d.undo];kept.set(w);draw()}});
+document.addEventListener("input",e=>{if(e.target.id==="fq")find=e.target.value;else if(e.target.id==="fc")cat=e.target.value;else if(e.target.id==="fs")sort=e.target.value;else return;draw.keep=false;draw()});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!$("av").hidden)load()});
+/* What the assistant may read and do here. Commands are filed like decisions: only the owner can confirm them on GitHub. */
+function chat(){if(window.StudioChat)StudioChat.start({studio:"documentary",queue:()=>Q,production:()=>P,posts:()=>L,go,stage:k=>STAGES[k]||k,studioTo:()=>{location.href="../?open=cartoon"},saved:()=>!!key(),all:()=>approve(),ask:(id,a,note)=>{const i=Q.find(x=>x.production_id===id);if(!i)return;const m=i.mode||"main";if(tab!=="team")go(m==="sample"?"tests":{main:"main",short:"shorts",clip:"parts"}[m]);ask(id,a);if(note)$("dn").value=note},command:c=>send("Command: "+c.command,c),
+  schedule:async()=>{const r=await getJSON(BRANCH,"weekly_schedule.json").catch(()=>({})),o={};for(const[d,x]of Object.entries(r.days||{}))if(x.manual_topic&&["locked","approved"].includes(x.status))o[d]=x.manual_topic+" (aap ka chuna hua)";return o}})}
+function enter(){$("av").hidden=false;draw();load();chat()}
+$("lo").onclick=()=>{try{localStorage.removeItem("bt-auth");sessionStorage.removeItem("bt-auth");sessionStorage.removeItem("bubu_auth")}catch(e){}clearTimeout(timer);location.href="../"};
+if(isParentAuthenticated())enter();else location.replace("../");
 </script>
 </body></html>

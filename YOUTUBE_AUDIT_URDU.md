@@ -1,42 +1,18 @@
-# YouTube API audit: Claude ke baghair posting kaise chalu ho
+# YouTube: Claude ke baghair posting chalu karna (ek dafa ka form)
 
-## Abhi kya ho raha hai
-- **Research, story, videos banana aur approval** pehle se GitHub par chalte hain. Claude bhi band ho jaye to yeh chalte rahenge.
-- **Sirf YouTube par upload** ke liye abhi Claude (vidIQ ke zariye) chahiye. Wajah: Google naye, bina audit wale API projects ki upload ki hui videos ko **private lock** kar deta hai. Isi liye 2 Dec ko upload vidIQ par shift ki gayi thi.
-- vidIQ ko seedha GitHub mein nahi joda ja sakta: vidIQ ki **API key sirf parhne ke liye hai**, us se post ya publish nahi hota (vidIQ ka apna support page yehi kehta hai).
+Google bina audit wale tool ki upload ki hui videos ko private lock kar deta hai. Audit pass hote hi studio khud pehchan leta hai
+(hafte mein do dafa check hota hai) aur Approve ke baad GitHub seedha YouTube par video lagata hai. Aap ko koi code nahi badalna.
+Faisla Google ka hai, pass hone ki guarantee nahi. Tab tak YouTube ki videos vidIQ ke zariye lagti rahengi.
 
-## Hal: Google se audit pass karwana (free, ek dafa)
-Audit pass hote hi GitHub khud YouTube par upload karega. Phir na Claude chahiye, na vidIQ.
+1. Us Gmail se login karein jis par Bubu Noir channel hai.
+2. Form kholein: https://support.google.com/youtube/contact/yt_api_form
+3. API audit / quota wali request chunein aur neeche ke jawab copy karein.
 
-1. Wohi Gmail kholein jis par Bubu Toons channel aur `bubu-studio` Google Cloud project hai.
-2. Yeh form kholein: **https://support.google.com/youtube/contact/yt_api_form**
-3. "I would like to" mein **"Request a quota extension / audit"** (API Services audit) chunein.
-4. Neeche diye gaye English jawab copy paste kar dein.
-5. Submit karein. Google aam tor par 1 se 3 hafte mein email karta hai. Koi sawal poochein to Claude se jawab likhwa lein.
-
-### Form ke jawab (copy paste)
-- **Project number:** Google Cloud console mein `bubu-studio` project ke Dashboard par "Project number" likha hai, woh daalein.
+- **Project number:** Google Cloud console mein `bubu-studio` project ke Dashboard par likha hai.
 - **API client name:** Bubu Studio
-- **Website / privacy policy:** https://shahzaibz481-hue.github.io/Bubu-studio/privacy.html
-- **Who uses the client:** Only me, the owner of the YouTube channel BUBU TOONS (channel ID UCRm4t-WrvIHlI-j2H7KZDEA). It is a private internal tool, not offered to other users.
-- **What does the client do:** It is my own publishing tool for my kids' cartoon channel. A GitHub Actions workflow renders original animated videos (our own drawings, synthesized music and voices). I review every video on a private dashboard and approve it. Only after my approval does the tool upload the video to my own channel with videos.insert, set it as Made for Kids, schedule it with publishAt, and set the thumbnail. It also reads my own channel statistics for a dashboard, adds my videos to my own playlists, updates my channel branding, and searches public kids videos to pick topics.
-- **API methods used:** videos.insert, videos.update, videos.list, thumbnails.set, channels.list, channels.update, channelBanners.insert, playlists.insert, playlistItems.insert, playlistItems.list, search.list
-- **Expected uploads:** about 3 to 4 videos per day to one channel.
-- **Data storage:** No data from other users is stored. Only my own video links and view counts are saved in my GitHub repository.
-
-## Audit pass hone ke baad (ek line ki tabdeeli)
-`config.json` mein yeh line:
-
-```
-"youtube_upload": "vidiq",
-```
-
-badal kar yeh kar dein:
-
-```
-"youtube_upload": "api",
-```
-
-Bas. Is ke baad dashboard par **Approve** dabate hi GitHub khud videos YouTube par schedule karega, links dashboard par aa jayenge, aur Claude wali scheduled task band ki ja sakti hai.
-
-Jab tak audit pass nahi hota, Claude wali scheduled task ko **band na karein**, warna approve ki hui videos post nahi hongi.
+- **Privacy policy:** https://shahzaibz481-hue.github.io/Bubu-studio/privacy.html
+- **Who uses the client:** Only me, the owner of the YouTube channel Bubu Noir (channel ID UCRm4t-WrvIHlI-j2H7KZDEA). It is an internal tool, not offered to other users.
+- **What does the client do:** It is my own publishing tool for my documentary channel. GitHub Actions renders original 3D documentaries with Urdu narration, English subtitles and named sources. I watch every video on a dashboard and approve it. Only after my approval does the tool upload it to my own channel with videos.insert, schedule it with publishAt and set its thumbnail. The videos are for a general audience, not made for kids. It also reads my own channel statistics, adds my videos to my own playlists, and once a week searches public documentaries to see which subjects interest people.
+- **API methods used:** videos.insert, videos.update, videos.list, thumbnails.set, channels.list, channels.update, playlists.list, playlists.insert, playlistItems.list, playlistItems.insert, search.list, and YouTube Analytics reports.query
+- **Expected uploads:** 3 videos a day to one channel.
+- **Data storage:** No data of other users is stored. Links and view counts of my own videos and public view counts of other documentaries are kept in my GitHub repository.

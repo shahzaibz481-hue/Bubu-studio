@@ -1,0 +1,720 @@
+[
+  {
+    "production_id": "doc2-20261225-history-civi-8196644c",
+    "started_at": "2026-12-25T13:52:35.039321+00:00",
+    "status": "cancelled",
+    "attempts": 1,
+    "stages": {
+      "research": {
+        "status": "done",
+        "at": "2026-12-25T15:39:29.699185+00:00"
+      },
+      "script": {
+        "status": "done",
+        "at": "2026-12-25T15:39:29.700540+00:00"
+      },
+      "fact_check": {
+        "status": "done",
+        "at": "2026-12-25T15:39:29.702132+00:00"
+      },
+      "voice": {
+        "status": "done",
+        "at": "2026-12-25T15:39:32.493784+00:00"
+      },
+      "storyboard": {
+        "status": "done",
+        "at": "2026-12-25T15:39:32.491597+00:00"
+      },
+      "render": {
+        "status": "running",
+        "at": "2026-12-25T15:39:32.494967+00:00"
+      }
+    },
+    "log": [
+      {
+        "at": "2026-12-25T13:55:41.367178+00:00",
+        "stage": "voice",
+        "error": "Narration is 30s; the script itself is too short."
+      }
+    ],
+    "title": "Mohenjo-daro: The City That Mastered Water",
+    "title_ur": "موہن جو دڑو: پانی کو قابو کرنے والا شہر",
+    "pack_id": "mohenjo-daro-water-city",
+    "category_slug": "history-civilizations",
+    "updated_at": "2026-12-25T17:45:00+00:00",
+    "slices": 33
+  },
+  {
+    "production_id": "doc2-20261225-science-univ-b2f5ee36",
+    "started_at": "2026-12-25T13:56:18.072682+00:00",
+    "status": "cancelled",
+    "attempts": 0,
+    "stages": {
+      "research": {
+        "status": "done",
+        "at": "2026-12-25T13:56:18.072701+00:00"
+      },
+      "script": {
+        "status": "done",
+        "at": "2026-12-25T13:56:18.073969+00:00"
+      },
+      "fact_check": {
+        "status": "done",
+        "at": "2026-12-25T13:56:18.074796+00:00"
+      }
+    },
+    "log": [],
+    "title": "Black Holes: How We Saw the Unseeable",
+    "title_ur": "بلیک ہول: جو نظر نہیں آتا، اسے کیسے دیکھا گیا؟",
+    "pack_id": "seeing-the-unseeable-black-holes",
+    "category_slug": "science-universe",
+    "updated_at": "2026-12-25T17:45:00+00:00"
+  },
+  {
+    "production_id": "doc2-20261225-business-bil-65565d7f",
+    "started_at": "2026-12-25T18:08:13.677623+00:00",
+    "status": "completed",
+    "attempts": 2,
+    "stages": {
+      "research": {
+        "status": "done",
+        "at": "2026-12-25T20:48:30.501756+00:00"
+      },
+      "script": {
+        "status": "done",
+        "at": "2026-12-25T20:48:30.503600+00:00"
+      },
+      "fact_check": {
+        "status": "done",
+        "at": "2026-12-25T20:48:30.504614+00:00"
+      },
+      "storyboard": {
+        "status": "done",
+        "at": "2026-12-25T20:48:35.483280+00:00"
+      },
+      "voice": {
+        "status": "done",
+        "at": "2026-12-25T20:48:35.484358+00:00"
+      },
+      "render": {
+        "status": "done",
+        "at": "2026-12-25T23:57:30.197195+00:00"
+      },
+      "assembly": {
+        "status": "done",
+        "at": "2026-12-25T23:57:30.197937+00:00"
+      },
+      "hosting": {
+        "status": "done",
+        "at": "2026-12-25T23:57:30.198640+00:00"
+      },
+      "quality_check": {
+        "status": "done",
+        "at": "2026-12-25T23:57:30.199349+00:00"
+      },
+      "review": {
+        "status": "done",
+        "at": "2026-12-25T23:57:30.200837+00:00"
+      }
+    },
+    "log": [],
+    "title": "VOC: The Company With Its Own Army",
+    "pack_id": "dutch-east-india-company-voc",
+    "category_slug": "business-billionaires",
+    "updated_at": "2026-12-25T23:57:30.200830+00:00",
+    "slices": 24,
+    "redo": {
+      "1": 2,
+      "2": 2,
+      "4": 2,
+      "5": 2,
+      "6": 2,
+      "11": 2,
+      "12": 2,
+      "14": 2
+    }
+  },
+  {
+    "production_id": "doc2-20261226-hidden-world-711a4be7",
+    "started_at": "2026-12-26T13:27:17.026804+00:00",
+    "status": "cancelled",
+    "attempts": 1,
+    "stages": {
+      "research": {
+        "status": "done",
+        "at": "2026-12-26T13:27:17.026823+00:00"
+      },
+      "script": {
+        "status": "done",
+        "at": "2026-12-26T13:27:17.027785+00:00"
+      },
+      "fact_check": {
+        "status": "done",
+        "at": "2026-12-26T13:27:17.028218+00:00"
+      },
+      "storyboard": {
+        "status": "done",
+        "at": "2026-12-26T13:28:24.183130+00:00"
+      },
+      "voice": {
+        "status": "done",
+        "at": "2026-12-26T13:28:24.183867+00:00"
+      },
+      "render": {
+        "status": "running",
+        "at": "2026-12-26T15:47:31.705206+00:00"
+      },
+      "assembly": {
+        "status": "done",
+        "at": "2026-12-26T15:47:31.706241+00:00"
+      },
+      "hosting": {
+        "status": "done",
+        "at": "2026-12-26T15:47:31.707200+00:00"
+      },
+      "quality_check": {
+        "status": "done",
+        "at": "2026-12-26T15:47:31.708224+00:00"
+      },
+      "review": {
+        "status": "done",
+        "at": "2026-12-26T15:47:31.711157+00:00"
+      }
+    },
+    "log": [],
+    "title": "Krakatoa: The Loudest Sound in History",
+    "pack_id": "krakatoa-loudest-sound",
+    "category_slug": "hidden-world-geography",
+    "updated_at": "2026-12-26T15:59:53.116964+00:00",
+    "slices": 28
+  },
+  {
+    "production_id": "doc2-20261226-hidden-world-f399597d",
+    "started_at": "2026-12-26T16:32:06.491155+00:00",
+    "status": "cancelled",
+    "attempts": 3,
+    "stages": {
+      "research": {
+        "status": "done",
+        "at": "2026-12-26T16:57:02.294151+00:00"
+      },
+      "script": {
+        "status": "done",
+        "at": "2026-12-26T16:57:02.295206+00:00"
+      },
+      "fact_check": {
+        "status": "done",
+        "at": "2026-12-26T16:57:02.295654+00:00"
+      },
+      "storyboard": {
+        "status": "done",
+        "at": "2026-12-26T16:57:06.344596+00:00"
+      },
+      "voice": {
+        "status": "done",
+        "at": "2026-12-26T16:57:06.345558+00:00"
+      },
+      "render": {
+        "status": "running",
+        "at": "2026-12-26T16:57:06.346167+00:00"
+      }
+    },
+    "log": [],
+    "title": "Krakatoa: The Loudest Sound in History",
+    "pack_id": "krakatoa-loudest-sound-2",
+    "category_slug": "hidden-world-geography",
+    "updated_at": "2026-12-26T16:57:06.346161+00:00",
+    "slices": 28
+  },
+  {
+    "production_id": "doc2-20261226-hidden-world-1ceaadc1",
+    "started_at": "2026-12-26T17:14:11.120393+00:00",
+    "status": "cancelled",
+    "attempts": 1,
+    "stages": {
+      "research": {
+        "status": "done",
+        "at": "2026-12-26T17:14:11.120414+00:00"
+      },
+      "script": {
+        "status": "done",
+        "at": "2026-12-26T17:14:11.122403+00:00"
+      },
+      "fact_check": {
+        "status": "done",
+        "at": "2026-12-26T17:14:11.123626+00:00"
+      },
+      "storyboard": {
+        "status": "done",
+        "at": "2026-12-26T17:25:42.159411+00:00"
+      },
+      "voice": {
+        "status": "done",
+        "at": "2026-12-26T17:25:42.160987+00:00"
+      },
+      "render": {
+        "status": "running",
+        "at": "2026-12-26T17:25:42.162163+00:00"
+      }
+    },
+    "log": [],
+    "title": "Krakatoa: The Loudest Sound in History",
+    "pack_id": "krakatoa-loudest-sound-3",
+    "category_slug": "hidden-world-geography",
+    "updated_at": "2026-12-26T17:25:42.162150+00:00",
+    "slices": 28
+  },
+  {
+    "production_id": "doc2-20261226-hidden-world-f2467d59",
+    "started_at": "2026-12-26T17:29:40.525036+00:00",
+    "status": "completed",
+    "attempts": 2,
+    "stages": {
+      "research": {
+        "status": "done",
+        "at": "2026-12-26T20:48:57.985841+00:00"
+      },
+      "script": {
+        "status": "done",
+        "at": "2026-12-26T20:48:57.987048+00:00"
+      },
+      "fact_check": {
+        "status": "done",
+        "at": "2026-12-26T20:48:57.987976+00:00"
+      },
+      "storyboard": {
+        "status": "done",
+        "at": "2026-12-26T20:49:02.251805+00:00"
+      },
+      "voice": {
+        "status": "done",
+        "at": "2026-12-26T20:49:02.254516+00:00"
+      },
+      "render": {
+        "status": "done",
+        "at": "2026-12-26T21:10:00.219722+00:00"
+      },
+      "assembly": {
+        "status": "done",
+        "at": "2026-12-26T21:10:00.220678+00:00"
+      },
+      "quality_check": {
+        "status": "done",
+        "at": "2026-12-26T21:10:00.222807+00:00"
+      },
+      "hosting": {
+        "status": "done",
+        "at": "2026-12-26T21:10:00.221666+00:00"
+      },
+      "review": {
+        "status": "done",
+        "at": "2026-12-26T21:10:00.227111+00:00"
+      }
+    },
+    "log": [
+      {
+        "at": "2026-12-26T19:06:12.080043+00:00",
+        "stage": "assembly",
+        "error": "main: rendered slices are incomplete"
+      },
+      {
+        "at": "2026-12-26T20:06:13.868282+00:00",
+        "stage": "quality_check",
+        "error": "'int' object has no attribute 'frames_of'"
+      },
+      {
+        "at": "2026-12-26T20:28:14.417648+00:00",
+        "stage": "quality_check",
+        "error": "'int' object has no attribute 'frames_of'"
+      },
+      {
+        "at": "2026-12-26T20:30:53.700154+00:00",
+        "stage": "quality_check",
+        "error": "'int' object has no attribute 'frames_of'"
+      },
+      {
+        "at": "2026-12-26T20:38:32.456128+00:00",
+        "stage": "quality_check",
+        "error": "'int' object has no attribute 'frames_of'"
+      },
+      {
+        "at": "2026-12-26T20:41:21.118784+00:00",
+        "stage": "quality_check",
+        "error": "'int' object has no attribute 'frames_of'"
+      }
+    ],
+    "title": "Krakatoa: The Loudest Sound in History",
+    "pack_id": "krakatoa-loudest-sound-4",
+    "category_slug": "hidden-world-geography",
+    "updated_at": "2026-12-26T21:10:00.227097+00:00",
+    "slices": 28,
+    "swap": {
+      "main:5-4": {
+        "file": "look/p03d.jpg",
+        "credit": "Lithograph: Parker & Coward, Britain, public domain, Wikimedia Commons"
+      }
+    },
+    "redo": {
+      "13": 2
+    }
+  },
+  {
+    "production_id": "doc2-20261227-hidden-world-e326a727",
+    "started_at": "2026-12-27T13:39:36.687475+00:00",
+    "status": "completed",
+    "attempts": 1,
+    "stages": {
+      "research": {
+        "status": "done",
+        "at": "2026-12-27T13:39:36.687497+00:00"
+      },
+      "script": {
+        "status": "done",
+        "at": "2026-12-27T13:39:36.689147+00:00"
+      },
+      "fact_check": {
+        "status": "done",
+        "at": "2026-12-27T13:39:36.690227+00:00"
+      },
+      "storyboard": {
+        "status": "done",
+        "at": "2026-12-27T13:56:12.144814+00:00"
+      },
+      "voice": {
+        "status": "done",
+        "at": "2026-12-27T13:56:12.146122+00:00"
+      },
+      "render": {
+        "status": "done",
+        "at": "2026-12-27T21:32:53.768412+00:00"
+      },
+      "assembly": {
+        "status": "done",
+        "at": "2026-12-27T21:32:53.769191+00:00"
+      },
+      "hosting": {
+        "status": "done",
+        "at": "2026-12-27T21:32:53.769959+00:00"
+      },
+      "quality_check": {
+        "status": "done",
+        "at": "2026-12-27T21:32:53.770762+00:00"
+      },
+      "review": {
+        "status": "done",
+        "at": "2026-12-27T21:32:53.773712+00:00"
+      }
+    },
+    "log": [],
+    "title": "Lake Vostok: The Lake Buried Under 4 km of Ice",
+    "pack_id": "lake-vostok-hidden-lake",
+    "category_slug": "hidden-world-geography",
+    "updated_at": "2026-12-27T21:32:53.773707+00:00",
+    "slices": 29
+  },
+  {
+    "production_id": "doc2-20261228-history-civi-11dd5f5d",
+    "started_at": "2026-12-28T13:42:19.249353+00:00",
+    "status": "completed",
+    "attempts": 2,
+    "stages": {
+      "research": {
+        "status": "done",
+        "at": "2026-12-29T01:49:03.874719+00:00"
+      },
+      "script": {
+        "status": "done",
+        "at": "2026-12-29T01:49:03.882280+00:00"
+      },
+      "fact_check": {
+        "status": "done",
+        "at": "2026-12-29T01:49:03.883159+00:00"
+      },
+      "storyboard": {
+        "status": "done",
+        "at": "2026-12-29T01:49:07.438127+00:00"
+      },
+      "voice": {
+        "status": "done",
+        "at": "2026-12-29T01:49:07.439384+00:00"
+      },
+      "render": {
+        "status": "running",
+        "at": "2026-12-29T02:26:13.318128+00:00"
+      },
+      "assembly": {
+        "status": "done",
+        "at": "2026-12-29T02:26:13.319155+00:00"
+      },
+      "quality_check": {
+        "status": "done",
+        "at": "2026-12-29T02:26:13.321122+00:00"
+      },
+      "review": {
+        "status": "done",
+        "at": "2026-12-29T02:26:13.327127+00:00"
+      },
+      "hosting": {
+        "status": "done",
+        "at": "2026-12-29T02:26:13.320176+00:00"
+      }
+    },
+    "log": [
+      {
+        "at": "2026-12-28T21:02:12.436035+00:00",
+        "stage": "quality_check",
+        "error": "main: cinematic_3d_verified: Renderer=unverified; Blender shots=0/35; explicit verification=False."
+      },
+      {
+        "at": "2026-12-28T21:02:12.436854+00:00",
+        "stage": "review",
+        "error": ""
+      }
+    ],
+    "title": "Mohenjo-daro: The City That Mastered Water",
+    "pack_id": "mohenjo-daro-water-city",
+    "category_slug": "history-civilizations",
+    "updated_at": "2026-12-29T02:26:13.327117+00:00",
+    "slices": 28
+  },
+  {
+    "production_id": "doc2-20261229-mystery-unso-892932bb",
+    "started_at": "2026-12-29T02:56:00.570312+00:00",
+    "status": "cancelled",
+    "attempts": 1,
+    "stages": {
+      "research": {
+        "status": "done",
+        "at": "2026-12-29T02:56:00.570333+00:00"
+      },
+      "script": {
+        "status": "done",
+        "at": "2026-12-29T02:56:00.571738+00:00"
+      },
+      "fact_check": {
+        "status": "done",
+        "at": "2026-12-29T02:56:00.572428+00:00"
+      },
+      "storyboard": {
+        "status": "done",
+        "at": "2026-12-29T03:10:05.461380+00:00"
+      },
+      "voice": {
+        "status": "done",
+        "at": "2026-12-29T03:10:05.462380+00:00"
+      },
+      "render": {
+        "status": "running",
+        "at": "2026-12-29T03:10:05.463064+00:00"
+      }
+    },
+    "log": [
+      {
+        "note": "Owner, 29 December: Sunday belongs to the topic with the most views of the week; it begins on Saturday"
+      }
+    ],
+    "title": "129 Men Vanished: The Ships the Inuit Never Lost",
+    "pack_id": "franklin-two-ships-that-vanished",
+    "category_slug": "mystery-unsolved",
+    "long": true,
+    "updated_at": "2026-12-29T03:10:05.463057+00:00",
+    "slices": 133
+  },
+  {
+    "production_id": "doc2-20261229-mystery-unso-b7f24b61",
+    "started_at": "2026-12-29T13:52:09.322277+00:00",
+    "status": "superseded",
+    "attempts": 1,
+    "stages": {
+      "research": {
+        "status": "done",
+        "at": "2026-12-29T13:52:09.322300+00:00"
+      },
+      "script": {
+        "status": "done",
+        "at": "2026-12-29T13:52:09.324667+00:00"
+      },
+      "fact_check": {
+        "status": "done",
+        "at": "2026-12-29T13:52:09.326011+00:00"
+      },
+      "storyboard": {
+        "status": "done",
+        "at": "2026-12-29T14:15:29.982857+00:00"
+      },
+      "voice": {
+        "status": "done",
+        "at": "2026-12-29T14:15:29.984557+00:00"
+      },
+      "render": {
+        "status": "running",
+        "at": "2026-12-29T14:15:29.985752+00:00"
+      }
+    },
+    "log": [],
+    "title": "D. B. Cooper: The Man Who Jumped and Vanished",
+    "pack_id": "db-cooper-vanished-hijacker",
+    "category_slug": "mystery-unsolved",
+    "updated_at": "2026-12-29T14:15:29.985744+00:00",
+    "slices": 42,
+    "new_look": true
+  },
+  {
+    "production_id": "doc2-20261229-mystery-unso-a46eef17",
+    "started_at": "2026-12-29T19:47:26.819454+00:00",
+    "status": "completed",
+    "attempts": 2,
+    "stages": {
+      "research": {
+        "status": "done",
+        "at": "2026-12-30T00:35:32.979765+00:00"
+      },
+      "script": {
+        "status": "done",
+        "at": "2026-12-30T00:35:32.983157+00:00"
+      },
+      "fact_check": {
+        "status": "done",
+        "at": "2026-12-30T00:35:32.984509+00:00"
+      },
+      "storyboard": {
+        "status": "done",
+        "at": "2026-12-30T00:35:36.808316+00:00"
+      },
+      "voice": {
+        "status": "done",
+        "at": "2026-12-30T00:35:36.811825+00:00"
+      },
+      "render": {
+        "status": "running",
+        "at": "2026-12-30T01:07:41.240552+00:00"
+      },
+      "assembly": {
+        "status": "done",
+        "at": "2026-12-30T01:07:41.241626+00:00"
+      },
+      "quality_check": {
+        "status": "done",
+        "at": "2026-12-30T01:07:41.243761+00:00"
+      },
+      "review": {
+        "status": "done",
+        "at": "2026-12-30T01:07:41.249900+00:00"
+      },
+      "hosting": {
+        "status": "done",
+        "at": "2026-12-30T01:07:41.242680+00:00"
+      }
+    },
+    "log": [
+      {
+        "at": "2026-12-30T00:27:20.784671+00:00",
+        "stage": "quality_check",
+        "error": "main: credible_sources: 2 source URLs supplied; 0 from trusted domains. Requires 2+ sources, and 1 trusted for main films."
+      },
+      {
+        "at": "2026-12-30T00:27:20.786107+00:00",
+        "stage": "review",
+        "error": ""
+      }
+    ],
+    "title": "D. B. Cooper: The Man Who Jumped and Vanished",
+    "pack_id": "db-cooper-vanished-hijacker",
+    "category_slug": "mystery-unsolved",
+    "updated_at": "2026-12-30T01:07:41.249869+00:00",
+    "slices": 42
+  },
+  {
+    "production_id": "doc2-20261230-real-stories-06ea85b4",
+    "started_at": "2026-12-30T13:39:02.070989+00:00",
+    "status": "superseded",
+    "attempts": 1,
+    "stages": {
+      "research": {
+        "status": "done",
+        "at": "2026-12-30T13:39:02.071016+00:00"
+      },
+      "script": {
+        "status": "done",
+        "at": "2026-12-30T13:39:02.072831+00:00"
+      },
+      "fact_check": {
+        "status": "done",
+        "at": "2026-12-30T13:39:02.073914+00:00"
+      },
+      "storyboard": {
+        "status": "done",
+        "at": "2026-12-30T13:46:10.716978+00:00"
+      },
+      "voice": {
+        "status": "done",
+        "at": "2026-12-30T13:46:10.718225+00:00"
+      },
+      "render": {
+        "status": "running",
+        "at": "2026-12-30T13:46:10.719243+00:00"
+      }
+    },
+    "log": [],
+    "title": "Apollo 13: The Explosion 330,000 km From Home",
+    "pack_id": "apollo-13-explosion-in-space",
+    "category_slug": "real-stories-events",
+    "updated_at": "2026-12-30T16:13:07.402658+00:00",
+    "slices": 41,
+    "new_look": true
+  },
+  {
+    "production_id": "doc2-20261230-real-stories-b97c291d",
+    "started_at": "2026-12-30T16:14:40.108552+00:00",
+    "status": "completed",
+    "attempts": 1,
+    "stages": {
+      "research": {
+        "status": "done",
+        "at": "2026-12-30T16:14:40.108576+00:00"
+      },
+      "script": {
+        "status": "done",
+        "at": "2026-12-30T16:14:40.110881+00:00"
+      },
+      "fact_check": {
+        "status": "done",
+        "at": "2026-12-30T16:14:40.112867+00:00"
+      },
+      "storyboard": {
+        "status": "done",
+        "at": "2026-12-30T16:15:06.574974+00:00"
+      },
+      "voice": {
+        "status": "done",
+        "at": "2026-12-30T16:15:06.576618+00:00"
+      },
+      "render": {
+        "status": "done",
+        "at": "2026-12-30T20:35:18.216083+00:00"
+      },
+      "assembly": {
+        "status": "done",
+        "at": "2026-12-30T20:35:18.217385+00:00"
+      },
+      "hosting": {
+        "status": "done",
+        "at": "2026-12-30T20:35:18.218780+00:00"
+      },
+      "quality_check": {
+        "status": "done",
+        "at": "2026-12-30T20:35:18.220136+00:00"
+      },
+      "review": {
+        "status": "done",
+        "at": "2026-12-30T20:35:18.229208+00:00"
+      }
+    },
+    "log": [],
+    "title": "Apollo 13: The Explosion 330,000 km From Home",
+    "pack_id": "apollo-13-explosion-in-space",
+    "category_slug": "real-stories-events",
+    "updated_at": "2026-12-30T20:35:18.229200+00:00",
+    "slices": 41
+  }
+]

@@ -1,0 +1,433 @@
+[
+  {
+    "production_id": "doc2-20261224-history-civi-b9e10a0c",
+    "topic": "How Mohenjo-daro Engineered Urban Drainage 4,500 Years Ago",
+    "status": "superseded"
+  },
+  {
+    "production_id": "doc2-20261224-science-univ-e0aff8b7",
+    "topic": "Why Black Holes Cannot Be Seen Directly",
+    "status": "failed_qc"
+  },
+  {
+    "production_id": "doc2-20261224-history-civi-9dd8ca0c",
+    "topic": "How Ancient Builders Aligned the Great Pyramid of Giza",
+    "category_slug": "history-civilizations",
+    "score": 87.8,
+    "status": "failed_qc",
+    "sources": [
+      {
+        "title": "Encyclopaedia Britannica — Pyramids of Giza",
+        "url": "https://www.britannica.com/topic/Pyramids-of-Giza"
+      },
+      {
+        "title": "Smithsonian Magazine — Great Pyramid Alignment",
+        "url": "https://www.smithsonianmag.com/smart-news/"
+      }
+    ],
+    "series_topic_id": "topic-20261224-729224"
+  },
+  {
+    "production_id": "doc2-20261224-real-stories-f2d1ec97",
+    "topic": "Antarctica",
+    "category_slug": "real-stories-events",
+    "score": 83.8,
+    "status": "failed_qc",
+    "sources": [
+      {
+        "title": "Wikipedia — Antarctica",
+        "url": "https://en.wikipedia.org/wiki/Antarctica"
+      },
+      {
+        "title": "Encyclopaedia Britannica Search — Antarctica",
+        "url": "https://www.britannica.com/search?query=Antarctica"
+      }
+    ],
+    "series_topic_id": "topic-20261224-094b24"
+  },
+  {
+    "production_id": "doc2-20261225-business-bil-5bce12dc",
+    "topic": "Semiconductor industry",
+    "category_slug": "business-billionaires",
+    "score": 83.8,
+    "status": "failed_qc",
+    "sources": [
+      {
+        "title": "Wikipedia — Semiconductor industry",
+        "url": "https://en.wikipedia.org/wiki/Semiconductor_industry"
+      },
+      {
+        "title": "Encyclopaedia Britannica Search — Semiconductor industry",
+        "url": "https://www.britannica.com/search?query=Semiconductor%20industry"
+      }
+    ],
+    "series_topic_id": "topic-20261225-d61029"
+  },
+  {
+    "production_id": "doc2-20261225-business-bil-0b3249ca",
+    "topic": "Teledyne Technologies",
+    "category_slug": "business-billionaires",
+    "score": 83.8,
+    "render_engine": "matplotlib_2d_fallback",
+    "status": "failed_qc",
+    "sources": [
+      {
+        "title": "Wikipedia — Teledyne Technologies",
+        "url": "https://en.wikipedia.org/wiki/Teledyne_Technologies"
+      },
+      {
+        "title": "Encyclopaedia Britannica Search — Teledyne Technologies",
+        "url": "https://www.britannica.com/search?query=Teledyne%20Technologies"
+      }
+    ],
+    "series_topic_id": "topic-20261225-444cff"
+  },
+  {
+    "production_id": "doc2-20261225-history-civi-8196644c",
+    "pack_id": "mohenjo-daro-water-city",
+    "topic": "Mohenjo-daro: The City That Mastered Water",
+    "title_ur": "موہن جو دڑو: پانی کو قابو کرنے والا شہر",
+    "category_slug": "history-civilizations",
+    "subject": "",
+    "status": "superseded",
+    "sources": [
+      {
+        "id": "unesco",
+        "title": "UNESCO World Heritage: Archaeological Ruins at Moenjodaro",
+        "url": "https://whc.unesco.org/en/list/138/"
+      },
+      {
+        "id": "natgeo",
+        "title": "National Geographic: Mohenjo Daro",
+        "url": "https://www.nationalgeographic.com/history/article/mohenjo-daro"
+      },
+      {
+        "id": "wiki",
+        "title": "Wikipedia: Mohenjo-daro",
+        "url": "https://en.wikipedia.org/wiki/Mohenjo-daro"
+      },
+      {
+        "id": "bath",
+        "title": "Wikipedia: Great Bath (citing J. M. Kenoyer)",
+        "url": "https://en.wikipedia.org/wiki/Great_Bath"
+      }
+    ]
+  },
+  {
+    "production_id": "doc2-20261225-science-univ-b2f5ee36",
+    "pack_id": "seeing-the-unseeable-black-holes",
+    "topic": "Black Holes: How We Saw the Unseeable",
+    "title_ur": "بلیک ہول: جو نظر نہیں آتا، اسے کیسے دیکھا گیا؟",
+    "category_slug": "science-universe",
+    "status": "superseded",
+    "sources": [
+      {
+        "id": "nasa",
+        "title": "NASA Science: Black Holes",
+        "url": "https://science.nasa.gov/universe/black-holes/"
+      },
+      {
+        "id": "nobel",
+        "title": "Nobel Prize in Physics 2020: Popular information",
+        "url": "https://www.nobelprize.org/prizes/physics/2020/popular-information/"
+      },
+      {
+        "id": "eso",
+        "title": "ESO: First image of a black hole (eso1907)",
+        "url": "https://www.eso.org/public/news/eso1907/"
+      },
+      {
+        "id": "nsf",
+        "title": "U.S. National Science Foundation: Sagittarius A* image",
+        "url": "https://www.nsf.gov/news/we-got-it-astronomers-reveal-first-image-black-hole-heart"
+      },
+      {
+        "id": "gw",
+        "title": "Wikipedia: First observation of gravitational waves",
+        "url": "https://en.wikipedia.org/wiki/First_observation_of_gravitational_waves"
+      }
+    ]
+  },
+  {
+    "production_id": "doc2-20261225-business-bil-65565d7f",
+    "pack_id": "dutch-east-india-company-voc",
+    "topic": "VOC: The Company With Its Own Army",
+    "category_slug": "business-billionaires",
+    "subject": "Dutch East India Company",
+    "series_topic_id": null,
+    "status": "produced",
+    "sources": [
+      {
+        "id": "umass",
+        "title": "University of Massachusetts Dartmouth: The VOC",
+        "url": "https://euro.sites.umassd.edu/files/2017/02/thevoc.pdf"
+      },
+      {
+        "id": "wiki",
+        "title": "Wikipedia: Dutch East India Company",
+        "url": "https://en.wikipedia.org/wiki/Dutch_East_India_Company"
+      }
+    ]
+  },
+  {
+    "production_id": "doc2-20261226-hidden-world-711a4be7",
+    "pack_id": "krakatoa-loudest-sound",
+    "topic": "Krakatoa: The Loudest Sound in History",
+    "category_slug": "hidden-world-geography",
+    "subject": "Krakatoa",
+    "series_topic_id": null,
+    "status": "produced",
+    "sources": [
+      {
+        "id": "noaa",
+        "title": "NOAA: Day of the historic Krakatau eruption, 1883",
+        "url": "https://www.ncei.noaa.gov/news/day-historic-krakatau-eruption-1883"
+      },
+      {
+        "id": "wiki",
+        "title": "Wikipedia: 1883 eruption of Krakatoa",
+        "url": "https://en.wikipedia.org/wiki/1883_eruption_of_Krakatoa"
+      }
+    ]
+  },
+  {
+    "production_id": "doc2-20261226-hidden-world-f399597d",
+    "pack_id": "krakatoa-loudest-sound-2",
+    "topic": "Krakatoa: The Loudest Sound in History",
+    "category_slug": "hidden-world-geography",
+    "subject": "Krakatoa",
+    "series_topic_id": null,
+    "status": "superseded",
+    "sources": [
+      {
+        "id": "noaa",
+        "title": "NOAA: Day of the historic Krakatau eruption, 1883",
+        "url": "https://www.ncei.noaa.gov/news/day-historic-krakatau-eruption-1883"
+      },
+      {
+        "id": "wiki",
+        "title": "Wikipedia: 1883 eruption of Krakatoa",
+        "url": "https://en.wikipedia.org/wiki/1883_eruption_of_Krakatoa"
+      }
+    ]
+  },
+  {
+    "production_id": "doc2-20261226-hidden-world-1ceaadc1",
+    "pack_id": "krakatoa-loudest-sound-3",
+    "topic": "Krakatoa: The Loudest Sound in History",
+    "category_slug": "hidden-world-geography",
+    "subject": "Krakatoa",
+    "series_topic_id": null,
+    "status": "superseded",
+    "sources": [
+      {
+        "id": "noaa",
+        "title": "NOAA: Day of the historic Krakatau eruption, 1883",
+        "url": "https://www.ncei.noaa.gov/news/day-historic-krakatau-eruption-1883"
+      },
+      {
+        "id": "wiki",
+        "title": "Wikipedia: 1883 eruption of Krakatoa",
+        "url": "https://en.wikipedia.org/wiki/1883_eruption_of_Krakatoa"
+      }
+    ]
+  },
+  {
+    "production_id": "doc2-20261226-hidden-world-f2467d59",
+    "pack_id": "krakatoa-loudest-sound-4",
+    "topic": "Krakatoa: The Loudest Sound in History",
+    "category_slug": "hidden-world-geography",
+    "subject": "Krakatoa",
+    "series_topic_id": null,
+    "status": "produced",
+    "sources": [
+      {
+        "id": "noaa",
+        "title": "NOAA: Day of the historic Krakatau eruption, 1883",
+        "url": "https://www.ncei.noaa.gov/news/day-historic-krakatau-eruption-1883"
+      },
+      {
+        "id": "wiki",
+        "title": "Wikipedia: 1883 eruption of Krakatoa",
+        "url": "https://en.wikipedia.org/wiki/1883_eruption_of_Krakatoa"
+      }
+    ]
+  },
+  {
+    "production_id": "doc2-20261227-hidden-world-e326a727",
+    "pack_id": "lake-vostok-hidden-lake",
+    "topic": "Lake Vostok: The Lake Buried Under 4 km of Ice",
+    "category_slug": "hidden-world-geography",
+    "subject": "Lake Vostok",
+    "series_topic_id": null,
+    "status": "produced",
+    "sources": [
+      {
+        "id": "nasa",
+        "title": "NASA Earthdata: Fathoming Antarctica",
+        "url": "https://www.earthdata.nasa.gov/news/feature-articles/fathoming-antarctica"
+      },
+      {
+        "id": "wiki",
+        "title": "Wikipedia: Lake Vostok",
+        "url": "https://en.wikipedia.org/wiki/Lake_Vostok"
+      }
+    ]
+  },
+  {
+    "production_id": "doc2-20261228-history-civi-11dd5f5d",
+    "pack_id": "mohenjo-daro-water-city",
+    "topic": "Mohenjo-daro: The City That Mastered Water",
+    "category_slug": "history-civilizations",
+    "subject": "Mohenjo-daro",
+    "series_topic_id": null,
+    "status": "produced",
+    "sources": [
+      {
+        "id": "unesco",
+        "title": "UNESCO World Heritage: Archaeological Ruins at Moenjodaro",
+        "url": "https://whc.unesco.org/en/list/138/"
+      },
+      {
+        "id": "natgeo",
+        "title": "National Geographic: Mohenjo Daro",
+        "url": "https://www.nationalgeographic.com/history/article/mohenjo-daro"
+      },
+      {
+        "id": "wiki",
+        "title": "Wikipedia: Mohenjo-daro",
+        "url": "https://en.wikipedia.org/wiki/Mohenjo-daro"
+      },
+      {
+        "id": "bath",
+        "title": "Wikipedia: Great Bath (citing J. M. Kenoyer)",
+        "url": "https://en.wikipedia.org/wiki/Great_Bath"
+      }
+    ]
+  },
+  {
+    "production_id": "doc2-20261229-mystery-unso-892932bb",
+    "pack_id": "franklin-two-ships-that-vanished",
+    "topic": "129 Men Vanished: The Ships the Inuit Never Lost",
+    "category_slug": "mystery-unsolved",
+    "subject": "Franklin's lost expedition",
+    "series_topic_id": null,
+    "status": "superseded",
+    "sources": [
+      {
+        "id": "wiki",
+        "title": "Wikipedia: Franklin's lost expedition",
+        "url": "https://en.wikipedia.org/wiki/Franklin%27s_lost_expedition"
+      },
+      {
+        "id": "tce",
+        "title": "The Canadian Encyclopedia: Franklin Search",
+        "url": "https://www.thecanadianencyclopedia.ca/en/article/franklin-search"
+      },
+      {
+        "id": "rmg",
+        "title": "Royal Museums Greenwich: HMS Terror and Erebus",
+        "url": "https://www.rmg.co.uk/stories/maritime-history/hms-terror-erebus-history-franklin-lost-expedition"
+      },
+      {
+        "id": "smith",
+        "title": "Smithsonian Magazine: The Shipwrecks Were Exactly Where the Inuit Said They Would Be",
+        "url": "https://www.smithsonianmag.com/history/the-shipwrecks-from-john-franklins-doomed-arctic-expedition-were-exactly-where-the-inuit-said-they-would-be-180986627/"
+      },
+      {
+        "id": "mac",
+        "title": "Maclean's: How trust led to HMS Terror",
+        "url": "https://macleans.ca/news/canada/how-trust-led-to-hms-terror/"
+      },
+      {
+        "id": "natgeo",
+        "title": "National Geographic: Inside HMS Terror",
+        "url": "https://www.nationalgeographic.com/culture/article/arctic-shipwreck-frozen-astounds-archaeologists"
+      }
+    ]
+  },
+  {
+    "production_id": "doc2-20261229-mystery-unso-b7f24b61",
+    "pack_id": "db-cooper-vanished-hijacker",
+    "topic": "D. B. Cooper: The Man Who Jumped and Vanished",
+    "category_slug": "mystery-unsolved",
+    "subject": "D. B. Cooper",
+    "series_topic_id": null,
+    "status": "superseded",
+    "sources": [
+      {
+        "id": "fbi",
+        "title": "FBI: A Byte Out of History, D.B. Cooper",
+        "url": "https://archives.fbi.gov/archives/news/stories/2006/november/dbcooper_112406"
+      },
+      {
+        "id": "wiki",
+        "title": "Wikipedia: D. B. Cooper",
+        "url": "https://en.wikipedia.org/wiki/D._B._Cooper"
+      }
+    ]
+  },
+  {
+    "production_id": "doc2-20261229-mystery-unso-a46eef17",
+    "pack_id": "db-cooper-vanished-hijacker",
+    "topic": "D. B. Cooper: The Man Who Jumped and Vanished",
+    "category_slug": "mystery-unsolved",
+    "subject": "D. B. Cooper",
+    "series_topic_id": null,
+    "status": "produced",
+    "sources": [
+      {
+        "id": "fbi",
+        "title": "FBI: A Byte Out of History, D.B. Cooper",
+        "url": "https://archives.fbi.gov/archives/news/stories/2006/november/dbcooper_112406"
+      },
+      {
+        "id": "wiki",
+        "title": "Wikipedia: D. B. Cooper",
+        "url": "https://en.wikipedia.org/wiki/D._B._Cooper"
+      }
+    ]
+  },
+  {
+    "production_id": "doc2-20261230-real-stories-06ea85b4",
+    "pack_id": "apollo-13-explosion-in-space",
+    "topic": "Apollo 13: The Explosion 330,000 km From Home",
+    "category_slug": "real-stories-events",
+    "subject": "Apollo 13",
+    "series_topic_id": null,
+    "status": "in_production",
+    "sources": [
+      {
+        "id": "nasa",
+        "title": "NASA: Apollo 13 Mission Details",
+        "url": "https://www.nasa.gov/history/apollo-13-mission-details/"
+      },
+      {
+        "id": "wiki",
+        "title": "Wikipedia: Apollo 13",
+        "url": "https://en.wikipedia.org/wiki/Apollo_13"
+      }
+    ]
+  },
+  {
+    "production_id": "doc2-20261230-real-stories-b97c291d",
+    "pack_id": "apollo-13-explosion-in-space",
+    "topic": "Apollo 13: The Explosion 330,000 km From Home",
+    "category_slug": "real-stories-events",
+    "subject": "Apollo 13",
+    "series_topic_id": null,
+    "status": "produced",
+    "sources": [
+      {
+        "id": "nasa",
+        "title": "NASA: Apollo 13 Mission Details",
+        "url": "https://www.nasa.gov/history/apollo-13-mission-details/"
+      },
+      {
+        "id": "wiki",
+        "title": "Wikipedia: Apollo 13",
+        "url": "https://en.wikipedia.org/wiki/Apollo_13"
+      }
+    ]
+  }
+]

@@ -1,7 +1,7 @@
 {
  "engine": "munna",
  "variety_mains": 68,
- "variety_shorts": 208,
+ "variety_shorts": 196,
  "cast": [
   {
    "emoji": "👧",
@@ -115,47 +115,21 @@
  ],
  "recent": [
   {
-   "date": "2026-12-25",
+   "date": "2026-12-23",
    "status": "waiting",
    "titles": [
-    "Bhoola Hua Panda 🐶",
-    "Pehle Haath Dho! 🧹",
-    "Chalo Ginein Malta 🔢",
-    "Jadui Patang ✨",
-    "Bhooka Bhaalu Ka Bachcha 🐶",
-    "Kaun Bola? Pehchano: Gend 🎮",
-    "Taqat Wala Tarbooz 🥕"
-   ]
-  },
-  {
-   "date": "2026-12-24",
-   "status": "approved",
-   "titles": [
-    "Samandar Aur Kashti 😂",
-    "Jadoo Ka Lafz! 😢",
-    "Jadui Taaj ✨",
-    "Jadui Gaari ✨",
-    "Chalo Ginein Phool 🔢",
-    "Ped Pe Atka Patang 😱",
-    "Bus Kahan Gayi? 😱"
-   ]
-  },
-  {
-   "date": "2026-12-23",
-   "status": "approved",
-   "titles": [
-    "Bhoola Hua Bhaalu Ka Bachcha 🐶",
-    "Daant Chamkao! 🧹",
+    "Samandar Aur Gubbara 😂",
     "Shape Pehchano! 🎮",
-    "Mishi Ki Jadu Chhari ✨",
-    "Rail Gaari Kahan Gayi? 😱",
-    "Pehle Main! Kashti Ki Baari 🤝",
-    "Shukriya Bobo: Tarbooz 🤗"
+    "Daant Chamkao! 🧹",
+    "Pehle Main! Block Ki Baari 🤝",
+    "Bobo Ke Liye Surprise 💖",
+    "Safai Ki Race! 🧹",
+    "Ek Chhatri Do Dost 💖"
    ]
   },
   {
    "date": "2026-12-22",
-   "status": "published",
+   "status": "approved",
    "titles": [
     "Hawai Jahaz Ka Khazana 🗺️",
     "Chalo Ginein Taara 🔢",
@@ -168,7 +142,7 @@
   },
   {
    "date": "2026-12-21",
-   "status": "published",
+   "status": "approved",
    "titles": [
     "Bari Daud: Phool Tak 🏁",
     "Safai Ki Race! 🧹",
@@ -288,11 +262,29 @@
     "Cake Kisne Khaya? Part 3 🕵️",
     "Cake Kisne Khaya? Part 4 🕵️"
    ]
+  },
+  {
+   "date": "2026-12-11",
+   "status": "published",
+   "titles": [
+    "Bari Daud: Xylophone Tak 🏁",
+    "Raat Ko School Mein Bhoot! Part 3 👻",
+    "Raat Ko School Mein Bhoot! Part 4 👻"
+   ]
+  },
+  {
+   "date": "2026-12-10",
+   "status": "manual",
+   "titles": [
+    "Bhoola Hua Billi Ka Bachcha 🐶",
+    "Raat Ko School Mein Bhoot! Part 1 👻",
+    "Raat Ko School Mein Bhoot! Part 2 👻"
+   ]
   }
  ],
- "updated": "2026-12-25T03:39+00:00",
+ "updated": "2026-12-23T03:55+00:00",
  "today": {
-  "title": "Bhoola Hua Panda",
-  "why": "Mishi & Bobo: animal-adventure"
+  "title": "Samandar Aur Gubbara",
+  "why": "Mishi & Bobo: seaside-adventure"
  }
 }

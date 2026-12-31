@@ -1,0 +1,366 @@
+{
+ "angkor-city-swallowed-by-jungle": {
+  "tag": "ANGKOR WAT",
+  "lines": [
+   "JUNGLE MEIN",
+   "KHOYA",
+   "*SHEHAR"
+  ],
+  "hi": [
+   "जंगल में",
+   "खोया",
+   "*शहर"
+  ]
+ },
+ "antikythera-computer-from-the-sea": {
+  "tag": "ANTIKYTHERA",
+  "lines": [
+   "2,000 SAAL",
+   "PURANA",
+   "*COMPUTER"
+  ],
+  "hi": [
+   "2,000 साल",
+   "पुराना",
+   "*कंप्यूटर"
+  ]
+ },
+ "apollo-13-explosion-in-space": {
+  "tag": "APOLLO 13",
+  "lines": [
+   "CHAAND KE",
+   "RASTE MEIN",
+   "*DHAMAKA"
+  ],
+  "hi": [
+   "चाँद के",
+   "रास्ते में",
+   "*धमाका"
+  ]
+ },
+ "area-51-the-secret-base": {
+  "tag": "AREA 51",
+  "lines": [
+   "ASAL MEIN",
+   "KYA",
+   "*CHHUPA THA?"
+  ],
+  "hi": [
+   "असल में",
+   "क्या",
+   "*छुपा था?"
+  ]
+ },
+ "challenger-deep-bottom-of-the-sea": {
+  "tag": "CHALLENGER DEEP",
+  "lines": [
+   "SAMANDAR KE",
+   "NEECHE",
+   "*11 KM"
+  ],
+  "hi": [
+   "समंदर के",
+   "नीचे",
+   "*11 KM"
+  ]
+ },
+ "db-cooper-vanished-hijacker": {
+  "tag": "D. B. COOPER",
+  "lines": [
+   "JAHAZ SE",
+   "KOODA, PHIR",
+   "*GHAYAB"
+  ],
+  "hi": [
+   "जहाज़ से",
+   "कूदा, फिर",
+   "*ग़ायब"
+  ]
+ },
+ "dutch-east-india-company-voc": {
+  "tag": "VOC 1602",
+  "lines": [
+   "COMPANY",
+   "KI APNI",
+   "*FAUJ"
+  ],
+  "hi": [
+   "कंपनी",
+   "की अपनी",
+   "*फ़ौज"
+  ]
+ },
+ "flannan-isles-three-keepers": {
+  "tag": "FLANNAN ISLES",
+  "lines": [
+   "3 AADMI",
+   "KAHAN",
+   "*GAYE?"
+  ],
+  "hi": [
+   "3 आदमी",
+   "कहाँ",
+   "*गए?"
+  ]
+ },
+ "franklin-two-ships-that-vanished": {
+  "tag": "FRANKLIN 1845",
+  "lines": [
+   "129 AADMI",
+   "2 JAHAZ",
+   "*GHAYAB"
+  ],
+  "hi": [
+   "129 आदमी",
+   "2 जहाज़",
+   "*ग़ायब"
+  ]
+ },
+ "khewra-salt-mine-secret": {
+  "tag": "KHEWRA",
+  "lines": [
+   "PAHAAR MEIN",
+   "NAMAK KA",
+   "*SHEHAR"
+  ],
+  "hi": [
+   "पहाड़ में",
+   "नमक का",
+   "*शहर"
+  ]
+ },
+ "kodak-invented-its-own-end": {
+  "tag": "KODAK",
+  "lines": [
+   "APNI HI",
+   "INVENTION NE",
+   "*DUBO DIYA"
+  ],
+  "hi": [
+   "अपनी ही",
+   "इन्वेंशन ने",
+   "*डुबो दिया"
+  ]
+ },
+ "koh-i-noor-boy-king": {
+  "tag": "KOH-I-NOOR",
+  "lines": [
+   "10 SAAL KE",
+   "BACHE SE",
+   "*CHHEENA GAYA"
+  ],
+  "hi": [
+   "10 साल के",
+   "बच्चे से",
+   "*छीना गया"
+  ]
+ },
+ "krakatoa-loudest-sound": {
+  "tag": "KRAKATOA 1883",
+  "lines": [
+   "SAB SE",
+   "OONCHI",
+   "*AWAAZ"
+  ],
+  "hi": [
+   "सब से",
+   "ऊँची",
+   "*आवाज़"
+  ]
+ },
+ "krakatoa-loudest-sound-4": {
+  "tag": "KRAKATOA 1883",
+  "lines": [
+   "SAB SE",
+   "OONCHI",
+   "*AWAAZ"
+  ],
+  "hi": [
+   "सब से",
+   "ऊँची",
+   "*आवाज़"
+  ]
+ },
+ "lake-vostok-hidden-lake": {
+  "tag": "LAKE VOSTOK",
+  "lines": [
+   "4 KM",
+   "BARAF KE",
+   "*NEECHE"
+  ],
+  "hi": [
+   "4 KM",
+   "बर्फ़ के",
+   "*नीचे"
+  ]
+ },
+ "mary-celeste-ghost-ship": {
+  "tag": "MARY CELESTE",
+  "lines": [
+   "JAHAZ MILA",
+   "LOG KAHAN",
+   "*GAYE?"
+  ],
+  "hi": [
+   "जहाज़ मिला",
+   "लोग कहाँ",
+   "*गए?"
+  ]
+ },
+ "mohenjo-daro-water-city": {
+  "tag": "MOHENJO-DARO",
+  "lines": [
+   "PURA",
+   "SHEHAR",
+   "*KHALI?"
+  ],
+  "hi": [
+   "पूरा",
+   "शहर",
+   "*ख़ाली?"
+  ]
+ },
+ "roopkund-lake-of-skeletons": {
+  "tag": "ROOPKUND",
+  "lines": [
+   "JHEEL MEIN",
+   "300 LOGON KI",
+   "*HADDIYAN"
+  ],
+  "hi": [
+   "झील में",
+   "300 लोगों की",
+   "*हड्डियाँ"
+  ]
+ },
+ "seeing-the-unseeable-black-holes": {
+  "tag": "BLACK HOLE",
+  "lines": [
+   "ANDEKHI",
+   "CHEEZ KI",
+   "*TASVEER"
+  ],
+  "hi": [
+   "अनदेखी",
+   "चीज़ की",
+   "*तस्वीर"
+  ]
+ },
+ "shackleton-endurance-survival": {
+  "tag": "ENDURANCE",
+  "lines": [
+   "28 AADMI",
+   "BARAF MEIN",
+   "*PHANSE"
+  ],
+  "hi": [
+   "28 आदमी",
+   "बर्फ़ में",
+   "*फँसे"
+  ]
+ },
+ "son-doong-cave-with-a-jungle": {
+  "tag": "SON DOONG",
+  "lines": [
+   "GUFA KE",
+   "ANDAR",
+   "*JUNGLE"
+  ],
+  "hi": [
+   "गुफ़ा के",
+   "अंदर",
+   "*जंगल"
+  ]
+ },
+ "terracotta-army-under-a-farm": {
+  "tag": "TERRACOTTA ARMY",
+  "lines": [
+   "KHET KE",
+   "NEECHE",
+   "*8,000 FAUJI"
+  ],
+  "hi": [
+   "खेत के",
+   "नीचे",
+   "*8,000 फ़ौजी"
+  ]
+ },
+ "thai-cave-thirteen-lives": {
+  "tag": "THAI CAVE",
+  "lines": [
+   "GUFA MEIN",
+   "PHANSE",
+   "*12 BACHCHE"
+  ],
+  "hi": [
+   "गुफ़ा में",
+   "फँसे",
+   "*12 बच्चे"
+  ]
+ },
+ "the-day-the-dinosaurs-died": {
+  "tag": "DINOSAURS",
+  "lines": [
+   "ZINDAGI KA",
+   "AAKHRI",
+   "*DIN"
+  ],
+  "hi": [
+   "ज़िंदगी का",
+   "आख़िरी",
+   "*दिन"
+  ]
+ },
+ "the-man-who-stole-tea": {
+  "tag": "CHAI KI CHORI",
+  "lines": [
+   "CHEEN KA",
+   "RAAZ KISNE",
+   "*CHURAYA?"
+  ],
+  "hi": [
+   "चीन का",
+   "राज़ किसने",
+   "*चुराया?"
+  ]
+ },
+ "titanic-the-last-night": {
+  "tag": "TITANIC 1912",
+  "lines": [
+   "WO",
+   "AAKHRI",
+   "*RAAT"
+  ],
+  "hi": [
+   "वो",
+   "आख़िरी",
+   "*रात"
+  ]
+ },
+ "tulip-mania-five-houses": {
+  "tag": "TULIP MANIA",
+  "lines": [
+   "1 PHOOL",
+   "KI QEEMAT",
+   "*5 GHAR"
+  ],
+  "hi": [
+   "1 फूल",
+   "की क़ीमत",
+   "*5 घर"
+  ]
+ },
+ "voyager-1-one-light-day-away": {
+  "tag": "VOYAGER 1",
+  "lines": [
+   "INSAAN KI",
+   "SAB SE DOOR",
+   "*CHEEZ"
+  ],
+  "hi": [
+   "इंसान की",
+   "सब से दूर",
+   "*चीज़"
+  ]
+ }
+}

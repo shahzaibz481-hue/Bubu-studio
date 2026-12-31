@@ -10,7 +10,7 @@ Your job: post ONLY the videos I approved, to YouTube, TikTok and Instagram, thr
 Accounts (check with vidiq_social_account_list first):
 - YouTube: channel UCRm4t-WrvIHlI-j2H7KZDEA
 - TikTok: the account "Bubu Toons" (@bubutoonss), must show it can publish
-- Instagram: bub_utoons (platformAccountId 41107225255557466), must show it can publish
+- Instagram: bubu_noirs (platformAccountId 41107225255557466), must show it can publish
 If one is missing, skip that platform and tell me to reconnect it in vidIQ.
 
 1. Open https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/main/docs/batches.json . Work on batches with "status": "approved" (oldest first). If there are none, say "Koi approved batch nahi" and stop.

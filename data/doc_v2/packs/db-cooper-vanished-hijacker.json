@@ -1,0 +1,722 @@
+{
+ "sources": [
+  {
+   "id": "fbi",
+   "title": "FBI: A Byte Out of History, D.B. Cooper",
+   "url": "https://archives.fbi.gov/archives/news/stories/2006/november/dbcooper_112406"
+  },
+  {
+   "id": "wiki",
+   "title": "Wikipedia: D. B. Cooper",
+   "url": "https://en.wikipedia.org/wiki/D._B._Cooper"
+  }
+ ],
+ "facts": [
+  {
+   "claim": "A man using the name Dan Cooper bought a one-way ticket from Portland to Seattle on 24 November 1971",
+   "sources": [
+    "fbi",
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "He asked for 200,000 dollars and four parachutes",
+   "sources": [
+    "fbi",
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "The passengers were let go in Seattle",
+   "sources": [
+    "fbi",
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "He probably left the plane at about 8:13 pm",
+   "sources": [
+    "wiki"
+   ],
+   "status": "estimate"
+  },
+  {
+   "claim": "The wind chill was about minus nine degrees Celsius",
+   "sources": [
+    "wiki"
+   ],
+   "status": "estimate"
+  },
+  {
+   "claim": "An eight-year-old boy found about 6,000 dollars of the ransom in 1980",
+   "sources": [
+    "fbi",
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "The FBI looked at more than a thousand suspects",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "The FBI stopped active work on the case in July 2016",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  }
+ ],
+ "chapters": [
+  {
+   "key": "hook",
+   "sources": [
+    "fbi",
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "رات کا اندھیرا ہے، جہاز ہوا میں ہے، اور پچھلا دروازہ کھلا ہوا ہے۔",
+     "en": "It is dark, the plane is in the air, and the back door is open.",
+     "hi": "रात का अँधेरा है, जहाज़ हवा में है, और पिछला दरवाज़ा खुला हुआ है।"
+    },
+    {
+     "ur": "ایک آدمی suit پہنے، دو لاکھ dollars اپنے ساتھ باندھ کر، نیچے کود جاتا ہے۔",
+     "en": "A man in a suit ties two hundred thousand dollars to himself and jumps.",
+     "hi": "एक आदमी सूट पहने, दो लाख डॉलर अपने साथ बाँध कर, नीचे कूद जाता है।"
+    },
+    {
+     "ur": "نیچے جنگل ہے، ٹھنڈ ہے، بادل ہیں۔ کیا وہ بچ گیا؟",
+     "en": "Below him there is forest, cold and cloud. Did he survive?",
+     "hi": "नीचे जंगल है, ठंड है, बादल हैं। क्या वो बच गया?"
+    },
+    {
+     "ur": "آج تک کسی کو نہیں پتا۔",
+     "en": "To this day nobody knows.",
+     "hi": "आज तक किसी को नहीं पता।"
+    },
+    {
+     "ur": "پینتالیس سال تک FBI نے اسے ڈھونڈا۔ نہ وہ ملا، نہ اس کا اصلی نام۔",
+     "en": "The FBI looked for him for forty-five years. They found neither the man nor his real name.",
+     "hi": "पैंतालीस साल तक एफ़बीआई ने उसे ढूँढा। न वो मिला, न उसका असली नाम।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "airplane",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "airplane",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "night_village",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ],
+   "title_en": "Empty Seat 18E"
+  },
+  {
+   "key": "ticket",
+   "sources": [
+    "fbi",
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "چوبیس نومبر انیس سو اکہتر۔ Portland کے airport پر ایک آدمی cash دے کر ticket خریدتا ہے۔",
+     "en": "24 November 1971. At Portland airport a man buys a ticket with cash.",
+     "hi": "चौबीस नवंबर उन्नीस सौ इकहत्तर। पोर्टलैंड के एयरपोर्ट पर एक आदमी कैश दे कर टिकट ख़रीदता है।"
+    },
+    {
+     "ur": "وہ اپنا نام Dan Cooper بتاتا ہے۔",
+     "en": "He gives his name as Dan Cooper.",
+     "hi": "वो अपना नाम डैन कूपर बताता है।"
+    },
+    {
+     "ur": "سفر کتنا لمبا تھا؟",
+     "en": "How long was the trip?",
+     "hi": "सफ़र कितना लंबा था?"
+    },
+    {
+     "ur": "بہت چھوٹا، صرف Seattle تک۔ وہ سب سے پیچھے بیٹھا، اور پینے کے لیے کچھ منگوایا۔",
+     "en": "Very short, only to Seattle. He sat in the last row and ordered a drink.",
+     "hi": "बहुत छोटा, सिर्फ़ सिएटल तक। वो सबसे पीछे बैठा, और पीने के लिए कुछ मँगवाया।"
+    },
+    {
+     "ur": "پھر اس نے flight attendant کو ایک کاغذ دیا۔",
+     "en": "Then he handed the flight attendant a note.",
+     "hi": "फिर उसने फ़्लाइट अटेंडेंट को एक काग़ज़ दिया।"
+    },
+    {
+     "ur": "کاغذ پر لکھا تھا، میرے bag میں bomb ہے۔ میرے پاس بیٹھ جاؤ۔",
+     "en": "The note said he had a bomb in his briefcase and wanted her to sit by him.",
+     "hi": "काग़ज़ पर लिखा था, मेरे बैग में बम है। मेरे पास बैठ जाओ।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "airplane",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "map3d",
+     "cam": 0,
+     "weight": 1.3,
+     "params": {
+      "center": [
+       45.5,
+       -121
+      ],
+      "span": 16,
+      "highlight": [
+       "United States of America"
+      ],
+      "markers": [
+       {
+        "label": "Portland",
+        "lat": 45.52,
+        "lon": -122.68,
+        "main": true
+       },
+       {
+        "label": "Seattle",
+        "lat": 47.6,
+        "lon": -122.33
+       },
+       {
+        "label": "Reno",
+        "lat": 39.53,
+        "lon": -119.81
+       }
+      ]
+     }
+    },
+    {
+     "scene": "airplane",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ],
+   "title_en": "A Quiet Man in a Suit"
+  },
+  {
+   "key": "demand",
+   "sources": [
+    "fbi",
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "اس نے bag ذرا سا کھولا۔ اندر لال رنگ کی چیزیں تھیں، اور ان سے نکلتی ہوئی تاریں۔",
+     "en": "He opened the case a little. Inside were red cylinders with wires.",
+     "hi": "उसने बैग ज़रा सा खोला। अंदर लाल रंग की चीज़ें थीं, और उनसे निकलती हुई तारें।"
+    },
+    {
+     "ur": "وہ چاہتا کیا تھا؟",
+     "en": "What did he want?",
+     "hi": "वो चाहता क्या था?"
+    },
+    {
+     "ur": "دو لاکھ dollars، اور چار parachutes۔",
+     "en": "Two hundred thousand dollars, and four parachutes.",
+     "hi": "दो लाख डॉलर, और चार पैराशूट।"
+    },
+    {
+     "ur": "چار کیوں؟",
+     "en": "Why four?",
+     "hi": "चार क्यों?"
+    },
+    {
+     "ur": "شاید اس لیے کہ police سمجھے وہ کسی اور کو بھی ساتھ لے کر کودے گا، اور خراب parachute دینے کی ہمت نہ کرے۔ یہ صرف ایک اندازہ ہے۔",
+     "en": "Perhaps so that police would think he might take a hostage along, and would not dare to hand over bad ones. That is only a guess.",
+     "hi": "शायद इसलिए कि पुलिस समझे वो किसी और को भी साथ ले कर कूदेगा, और ख़राब पैराशूट देने की हिम्मत न करे। ये सिर्फ़ एक अंदाज़ा है।"
+    },
+    {
+     "ur": "باقی مسافروں کو پتا ہی نہیں تھا کہ پیچھے کیا ہو رہا ہے۔",
+     "en": "The other passengers had no idea what was happening at the back.",
+     "hi": "बाक़ी मुसाफ़िरों को पता ही नहीं था कि पीछे क्या हो रहा है।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "coins",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "airplane",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "bars",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {
+      "title": "What he asked for",
+      "values": [
+       200000
+      ],
+      "labels": [
+       "Ransom"
+      ],
+      "unit": "dollars"
+     }
+    }
+   ],
+   "title_en": "Money and Four Parachutes"
+  },
+  {
+   "key": "seattle",
+   "sources": [
+    "fbi",
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "شام کو جہاز Seattle میں اترا۔ پیسے آ گئے، parachutes آ گئے۔",
+     "en": "In the evening the plane landed in Seattle. The money came, and so did the parachutes.",
+     "hi": "शाम को जहाज़ सिएटल में उतरा। पैसे आ गए, पैराशूट आ गए।"
+    },
+    {
+     "ur": "اور مسافر؟",
+     "en": "And the passengers?",
+     "hi": "और मुसाफ़िर?"
+    },
+    {
+     "ur": "Cooper نے سب مسافروں کو جانے دیا۔ لیکن کچھ crew کو اس نے جہاز پر ہی رکھا۔",
+     "en": "Cooper let all the passengers go. But he kept some of the crew on board.",
+     "hi": "कूपर ने सब मुसाफ़िरों को जाने दिया। लेकिन कुछ क्रू को उसने जहाज़ पर ही रखा।"
+    },
+    {
+     "ur": "اس نے کہا، Mexico چلو۔ لیکن نیچے نیچے اڑنا، اور آہستہ۔",
+     "en": "He said, fly to Mexico. But fly low, and fly slowly.",
+     "hi": "उसने कहा, मेक्सिको चलो। लेकिन नीचे नीचे उड़ना, और आहिस्ता।"
+    },
+    {
+     "ur": "دس ہزار feet سے اوپر نہیں۔ کوئی اتنا نیچے کیوں اڑنا چاہے گا؟",
+     "en": "No higher than ten thousand feet. Why would anyone want to fly so low?",
+     "hi": "दस हज़ार फ़ीट से ऊपर नहीं। कोई इतना नीचे क्यों उड़ना चाहेगा?"
+    },
+    {
+     "ur": "جواب کچھ ہی دیر میں ملنے والا تھا۔",
+     "en": "The answer was only minutes away.",
+     "hi": "जवाब कुछ ही देर में मिलने वाला था।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "airplane",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "night_village",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "coins",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    }
+   ],
+   "title_en": "The Doors Close Again"
+  },
+  {
+   "key": "jump",
+   "sources": [
+    "wiki",
+    "fbi"
+   ],
+   "lines": [
+    {
+     "ur": "آٹھ بجے کے قریب Cooper جہاز کے پیچھے اکیلا تھا۔",
+     "en": "Around eight o'clock Cooper was alone at the back of the plane.",
+     "hi": "आठ बजे के क़रीब कूपर जहाज़ के पीछे अकेला था।"
+    },
+    {
+     "ur": "آٹھ بج کر تیرہ منٹ پر جہاز کی دم کو ایک جھٹکا لگا۔",
+     "en": "At thirteen minutes past eight the tail of the plane jerked.",
+     "hi": "आठ बज कर तेरह मिनट पर जहाज़ की दुम को एक झटका लगा।"
+    },
+    {
+     "ur": "کیا وہ کود گیا تھا؟",
+     "en": "Had he jumped?",
+     "hi": "क्या वो कूद गया था?"
+    },
+    {
+     "ur": "شاید یہی وہ لمحہ تھا۔ باہر چاند نہیں تھا، ہوا برف جیسی ٹھنڈی تھی، اور اس نے صرف suit پہنا ہوا تھا۔",
+     "en": "That was probably the moment. There was no moon, the wind was icy, and he wore only a suit.",
+     "hi": "शायद यही वो लम्हा था। बाहर चाँद नहीं था, हवा बर्फ़ जैसी ठंडी थी, और उसने सिर्फ़ सूट पहना हुआ था।"
+    },
+    {
+     "ur": "رات گیارہ بجے جہاز Reno میں اترا۔ police نے پورا جہاز دیکھا۔",
+     "en": "At eleven that night the plane landed in Reno. Police searched all of it.",
+     "hi": "रात ग्यारह बजे जहाज़ रीनो में उतरा। पुलिस ने पूरा जहाज़ देखा।"
+    },
+    {
+     "ur": "Cooper نہیں تھا۔ پیسے نہیں تھے۔ سیٹ پر صرف اس کی کالی tie پڑی تھی۔",
+     "en": "No Cooper. No money. Only his black tie was left at his seat.",
+     "hi": "कूपर नहीं था। पैसे नहीं थे। सीट पर सिर्फ़ उसकी काली टाई पड़ी थी।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "airplane",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "mountains",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "airplane",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    }
+   ],
+   "title_en": "13 Minutes Past Eight"
+  },
+  {
+   "key": "money",
+   "sources": [
+    "fbi",
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "لوگوں نے جنگل چھان مارے۔ کوئی parachute نہیں، کوئی لاش نہیں، کچھ بھی نہیں۔",
+     "en": "People combed the forests. No parachute of his, no body, nothing.",
+     "hi": "लोगों ने जंगल छान मारे। कोई पैराशूट नहीं, कोई लाश नहीं, कुछ भी नहीं।"
+    },
+    {
+     "ur": "پھر نو سال بعد، ایک آٹھ سال کا بچہ دریا کے کنارے ریت ہٹا رہا تھا۔",
+     "en": "Then, about nine years later, an eight-year-old boy was clearing sand on a river bank.",
+     "hi": "फिर नौ साल बाद, एक आठ साल का बच्चा दरिया के किनारे रेत हटा रहा था।"
+    },
+    {
+     "ur": "اسے کیا ملا؟",
+     "en": "What did he find?",
+     "hi": "उसे क्या मिला?"
+    },
+    {
+     "ur": "گلے ہوئے notes کی تین گڈیاں، تقریباً چھ ہزار dollars۔ اور ان کے number Cooper کے پیسوں سے ملتے تھے!",
+     "en": "Three bundles of rotting notes, about six thousand dollars. And their numbers matched Cooper's money!",
+     "hi": "गले हुए नोट्स की तीन गड्डियाँ, तक़रीबन छह हज़ार डॉलर। और उनके नंबर कूपर के पैसों से मिलते थे!"
+    },
+    {
+     "ur": "باقی پیسے آج تک نہیں ملے۔",
+     "en": "The rest of the money has never been found.",
+     "hi": "बाक़ी पैसे आज तक नहीं मिले।"
+    },
+    {
+     "ur": "تو کیا وہ دریا میں گرا تھا، یا پیسے پانی کے ساتھ بہہ کر آئے؟ یہ بھی کسی کو نہیں پتا۔",
+     "en": "So did he fall into the river, or did water carry the money there? Nobody knows that either.",
+     "hi": "तो क्या वो दरिया में गिरा था, या पैसे पानी के साथ बह कर आए? ये भी किसी को नहीं पता।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "mountains",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "coins",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "timeline",
+     "cam": 0,
+     "weight": 1.3,
+     "params": {
+      "events": [
+       {
+        "when": "1971",
+        "label": "The jump"
+       },
+       {
+        "when": "1980",
+        "label": "Money found"
+       },
+       {
+        "when": "2016",
+        "label": "FBI stops"
+       }
+      ]
+     }
+    }
+   ],
+   "title_en": "A Boy Digs in the Sand"
+  },
+  {
+   "key": "open",
+   "sources": [
+    "fbi",
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "FBI نے ایک ہزار سے زیادہ لوگوں پر شک کیا۔",
+     "en": "The FBI looked at more than a thousand suspects.",
+     "hi": "एफ़बीआई ने एक हज़ार से ज़्यादा लोगों पर शक किया।"
+    },
+    {
+     "ur": "کیا کوئی ایک بھی Cooper نکلا؟",
+     "en": "Did any one of them turn out to be Cooper?",
+     "hi": "क्या कोई एक भी कूपर निकला?"
+    },
+    {
+     "ur": "نہیں۔ کسی پر بھی بات ثابت نہیں ہوئی۔",
+     "en": "No. Nothing was ever proved against anyone.",
+     "hi": "नहीं। किसी पर भी बात साबित नहीं हुई।"
+    },
+    {
+     "ur": "دو ہزار سولہ میں FBI نے یہ case بند کر کے ایک طرف رکھ دیا۔",
+     "en": "In 2016 the FBI stopped working on the case.",
+     "hi": "दो हज़ार सोलह में एफ़बीआई ने ये केस बंद कर के एक तरफ़ रख दिया।"
+    },
+    {
+     "ur": "بہت سے لوگ سمجھتے ہیں کہ وہ اس رات مر گیا تھا۔ کچھ کو یقین ہے کہ وہ بچ کر نکل گیا۔",
+     "en": "Many people think he died that night. Some are sure he got away.",
+     "hi": "बहुत से लोग समझते हैं कि वो उस रात मर गया था। कुछ को यक़ीन है कि वो बच कर निकल गया।"
+    },
+    {
+     "ur": "ایک ticket، ایک tie، اور ایک نام جو شاید اس کا تھا ہی نہیں۔ آپ کو کیا لگتا ہے، وہ بچ گیا؟",
+     "en": "One ticket, one tie, and a name that was probably never his. What do you think, did he survive?",
+     "hi": "एक टिकट, एक टाई, और एक नाम जो शायद उसका था ही नहीं। आपको क्या लगता है, वो बच गया?"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "archive",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "airplane",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "night_village",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {}
+    }
+   ],
+   "title_en": "The Case Without an End"
+  }
+ ],
+ "shorts": [
+  {
+   "slug": "the-jump",
+   "title_en": "He Jumped With $200,000 and Vanished",
+   "sources": [
+    "fbi",
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "وہ دو لاکھ dollars لے کر اڑتے جہاز سے کودا، اور ہمیشہ کے لیے غائب ہو گیا!",
+     "en": "He jumped from a flying plane with two hundred thousand dollars and was never seen again!",
+     "hi": "वो दो लाख डॉलर ले कर उड़ते जहाज़ से कूदा, और हमेशा के लिए ग़ायब हो गया!"
+    },
+    {
+     "ur": "سال تھا انیس سو اکہتر۔ ticket پر نام تھا Dan Cooper۔",
+     "en": "The year was 1971. The name on the ticket was Dan Cooper.",
+     "hi": "साल था उन्नीस सौ इकहत्तर। टिकट पर नाम था डैन कूपर।"
+    },
+    {
+     "ur": "اس نے ایک کاغذ دیا، کہ میرے پاس bomb ہے۔",
+     "en": "He handed over a note saying he had a bomb.",
+     "hi": "उसने एक काग़ज़ दिया, कि मेरे पास बम है।"
+    },
+    {
+     "ur": "اسے پیسے ملے، چار parachutes ملے، اور اس نے سب مسافروں کو جانے دیا۔",
+     "en": "He got the money and four parachutes, and he let all the passengers go.",
+     "hi": "उसे पैसे मिले, चार पैराशूट मिले, और उसने सब मुसाफ़िरों को जाने दिया।"
+    },
+    {
+     "ur": "پھر جہاز دوبارہ اڑا۔",
+     "en": "Then the plane took off again.",
+     "hi": "फिर जहाज़ दोबारा उड़ा।"
+    },
+    {
+     "ur": "رات آٹھ بجے کے بعد پچھلا دروازہ کھلا، اور وہ اندھیرے میں کود گیا۔",
+     "en": "Soon after eight at night, the back stairs open, he jumped into the dark.",
+     "hi": "रात आठ बजे के बाद पिछला दरवाज़ा खुला, और वो अँधेरे में कूद गया।"
+    },
+    {
+     "ur": "کیا وہ زندہ بچا؟",
+     "en": "Did he live?",
+     "hi": "क्या वो ज़िंदा बचा?"
+    },
+    {
+     "ur": "FBI نے پینتالیس سال ڈھونڈا، اور آج بھی اس کا اصلی نام کسی کو نہیں پتا۔",
+     "en": "The FBI searched for forty-five years, and even today nobody knows his real name.",
+     "hi": "एफ़बीआई ने पैंतालीस साल ढूँढा, और आज भी उसका असली नाम किसी को नहीं पता।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "airplane",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "coins",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "airplane",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "mountains",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "slug": "boy-and-money",
+   "title_en": "An 8-Year-Old Found the Stolen Money",
+   "sources": [
+    "fbi",
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "ایک آٹھ سال کے بچے نے ریت ہٹائی، اور نیچے چوری کے ہزاروں dollars نکلے!",
+     "en": "An eight-year-old boy moved some sand, and under it lay thousands of stolen dollars!",
+     "hi": "एक आठ साल के बच्चे ने रेत हटाई, और नीचे चोरी के हज़ारों डॉलर निकले!"
+    },
+    {
+     "ur": "یہ انیس سو اسی کی بات ہے، امریکہ میں Columbia River کے کنارے۔",
+     "en": "It was 1980, on the bank of the Columbia River in America.",
+     "hi": "ये उन्नीस सौ अस्सी की बात है, अमरीका में कोलंबिया रिवर के किनारे।"
+    },
+    {
+     "ur": "notes گل چکے تھے، لیکن ان کے number پڑھے جا سکتے تھے۔",
+     "en": "The notes were rotting, but their numbers could still be read.",
+     "hi": "नोट्स गल चुके थे, लेकिन उनके नंबर पढ़े जा सकते थे।"
+    },
+    {
+     "ur": "یہ پیسے کس کے تھے؟",
+     "en": "Whose money was it?",
+     "hi": "ये पैसे किसके थे?"
+    },
+    {
+     "ur": "یہ D. B. Cooper کے تھے، وہ آدمی جو نو سال پہلے جہاز سے کود کر غائب ہوا تھا۔",
+     "en": "It was the money of D. B. Cooper, the man who had jumped from a plane about nine years before.",
+     "hi": "ये डी बी कूपर के थे, वो आदमी जो नौ साल पहले जहाज़ से कूद कर ग़ायब हुआ था।"
+    },
+    {
+     "ur": "وہ دو لاکھ لے کر گیا تھا، اور یہاں ملے صرف چھ ہزار۔",
+     "en": "He had taken two hundred thousand, and only about six thousand turned up here.",
+     "hi": "वो दो लाख ले कर गया था, और यहाँ मिले सिर्फ़ छह हज़ार।"
+    },
+    {
+     "ur": "باقی کہاں ہیں؟ اور Cooper کہاں گیا؟",
+     "en": "Where is the rest? And where did Cooper go?",
+     "hi": "बाक़ी कहाँ हैं? और कूपर कहाँ गया?"
+    },
+    {
+     "ur": "دونوں سوالوں کا جواب آج بھی کسی کے پاس نہیں ہے۔",
+     "en": "To this day nobody has the answer to either question.",
+     "hi": "दोनों सवालों का जवाब आज भी किसी के पास नहीं है।"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "coins",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "mountains",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "airplane",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "night_village",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  }
+ ],
+ "id": "db-cooper-vanished-hijacker",
+ "category_slug": "mystery-unsolved",
+ "title_en": "D. B. Cooper: The Man Who Jumped and Vanished",
+ "title_hi": "जहाज़ से कूदा और ग़ायब हो गया! कौन था वो आदमी?",
+ "summary_en": "In 1971 a man in a suit took over a plane, collected 200,000 dollars and jumped into the night. This film follows the hours on board, the search, and the only trace that was ever found.",
+ "keywords": [
+  "D. B. Cooper",
+  "unsolved mystery",
+  "plane hijacking 1971",
+  "FBI case",
+  "Northwest Flight 305",
+  "missing money",
+  "true crime"
+ ],
+ "origin": "curated",
+ "replaces": "",
+ "subject": "D. B. Cooper",
+ "pictures_of": [
+  "Boeing 727 airstair",
+  "Northwest Boeing 727",
+  "Columbia River Washington",
+  "Portland International Airport",
+  "Mount St. Helens forest"
+ ]
+}
