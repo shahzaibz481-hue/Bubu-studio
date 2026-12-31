@@ -138,7 +138,7 @@ def speak(w: Any, parts: list[dict[str, Any]], title: str, subject: str) -> str:
         head = ""
     table = english_words(w, [t for ts in texts for t in ts])
     for p, ts in zip(parts, texts):
-        good = [(x, t) for x, t in zip(p["lines"], ts) if not (why := fault(t, x["en"])) or not why.startswith(("too long", "keep")) and "numbers" not in why and "Devanagari" not in why]
+        good = [(x, t) for i, (x, t) in enumerate(zip(p["lines"], ts)) if not (why := fault(t, x["en"])) or not why.startswith(("keep",) if i == 0 else ("too long", "keep")) and "numbers" not in why and "Devanagari" not in why]
         p["lines"] = [{**spell(t, table), "en": x["en"].strip()} for x, t in good]
         print("[writer] said:", " ".join(x["ur"] for x in p["lines"]), flush=True)
     return head

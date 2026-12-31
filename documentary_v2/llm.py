@@ -83,7 +83,7 @@ class Writer:
         if kept.exists(): kept.touch(); return json.loads(kept.read_text(encoding="utf-8"))
         if self.until and time.time() > self.until: raise OutOfTime
         for attempt in range(3):
-            body["seed"] = 7 + attempt
+            body["seed"] = 7 + attempt; body["max_tokens"] = int(max_tokens * (1 + .5 * attempt))          # an answer that was cut off needs more room
             try:
                 with urllib.request.urlopen(urllib.request.Request(URL + "/v1/chat/completions", json.dumps(body).encode(), {"Content-Type": "application/json"}), timeout=2400) as r: answer = json.loads(json.load(r)["choices"][0]["message"]["content"])
                 ANSWERS.mkdir(parents=True, exist_ok=True); kept.write_text(json.dumps(answer, ensure_ascii=False), encoding="utf-8"); return answer
