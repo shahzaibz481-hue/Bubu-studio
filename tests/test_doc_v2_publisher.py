@@ -69,11 +69,11 @@ class Posting(unittest.TestCase):
                 pid = f"film-{d:02d}{n}"; self.m.submit_for_review(video(production_id=pid, **({} if mode == "main" else {"mode": "short", "duration_seconds": 40, "output_resolution": "1080x1920"}))); self.m.approve(pid, "owner")
             at = {r["key"]: r for r in P.plan(self.d, "owner", day + timedelta(days=d), WAY)}
         yt = [r for r in at.values() if r["platform"] == "youtube" and r["status"] == "pending"]; days = lambda mode: [datetime.fromisoformat(r["publish_at"]).date() for r in yt if r["mode"] == mode]
-        mains, shorts = days("main"), days("short"); self.assertEqual((len(mains), len(set(mains))), (14, 14)); self.assertEqual(len(shorts), 28); self.assertTrue(all(shorts.count(d) == 2 for d in set(shorts))); self.assertFalse([k for k, r in at.items() if r["status"] != "pending"])
+        mains, shorts = days("main"), days("short"); self.assertEqual((len(mains), len(set(mains))), (6, 6)); self.assertEqual(len(shorts), 28); self.assertTrue(all(shorts.count(d) == 2 for d in set(shorts))); self.assertFalse([k for k, r in at.items() if r["status"] != "pending"])
 
     def test_tiktok_videos_go_out_in_order_and_never_at_night(self):
         for n in range(1, 9): self.m.submit_for_review(video(production_id=f"f-part-{n:02d}", mode="clip", duration_seconds=40, output_resolution="1080x1920")); self.m.approve(f"f-part-{n:02d}", "owner")
-        t = [datetime.fromisoformat(r["publish_at"]) for r in self.plan().values() if r["platform"] == "tiktok"]; self.assertEqual(t, sorted(t)); self.assertEqual(len(t), 8); self.assertTrue(all(b - a >= timedelta(minutes=50) for a, b in zip(t, t[1:]))); self.assertTrue(all(14 <= x.hour <= 23 for x in t))
+        t = [datetime.fromisoformat(r["publish_at"]) for r in self.plan().values() if r["platform"] == "tiktok"]; self.assertEqual(t, sorted(t)); self.assertEqual(len(t), 8); self.assertTrue(all(b - a >= timedelta(minutes=60) for a, b in zip(t, t[1:]))); self.assertTrue(all(14 <= x.hour <= 23 for x in t))
 
     def test_a_row_is_claimed_once_and_a_later_rejection_stops_it(self):
         self.m.approve("doc-a", "owner"); self.m.approve("doc-b", "owner"); self.plan(); self.assertEqual(P.claim(self.d, "doc-a|facebook", "owner")["status"], "posting"); self.assertIsNone(P.claim(self.d, "doc-a|facebook", "owner"))
@@ -90,7 +90,7 @@ class Posting(unittest.TestCase):
             for platform in ("youtube", "facebook"):
                 for mode in ("main", "short", "short"): rows.append({"platform": platform, "mode": mode, "status": "pending", "publish_at": P.next_slot(platform, rows, day + timedelta(days=d), [], mode)[0]})
         for platform in ("youtube", "facebook"):
-            t = sorted(datetime.fromisoformat(r["publish_at"]) for r in rows if r["platform"] == platform); self.assertEqual(len(set(t)), 42); self.assertGreaterEqual(min(b - a for a, b in zip(t, t[1:])), timedelta(minutes=50))
+            t = sorted(datetime.fromisoformat(r["publish_at"]) for r in rows if r["platform"] == platform); self.assertEqual(len(set(t)), 42); self.assertGreaterEqual(min(b - a for a, b in zip(t, t[1:])), timedelta(minutes=60))
 
     def test_every_day_has_its_own_times_inside_the_good_hours(self):
         day = datetime(2027, 1, 4, tzinfo=P.PKT)
