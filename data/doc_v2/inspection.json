@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-31T02:15:39.642809+00:00",
+  "checked_at": "2026-12-31T05:17:58.119772+00:00",
   "checks": 646,
   "passed": 636,
   "areas": {
@@ -28,7 +28,7 @@
       6
     ],
     "Posting": [
-      16,
+      15,
       19
     ],
     "Numbers": [
@@ -36,7 +36,7 @@
       11
     ],
     "Growth": [
-      4,
+      5,
       6
     ],
     "Engagement": [
@@ -73,12 +73,17 @@
     {
       "area": "Posting",
       "should": "tiktok: not more than 8 a day",
-      "found": "{'2026-12-27': 8, '2026-12-28': 6, '2026-12-29': 9, '2026-12-30': 8, '2026-12-31': 1}"
+      "found": "{'2026-12-27': 8, '2026-12-28': 6, '2026-12-29': 9, '2026-12-30': 8, '2026-12-31': 8, '2027-01-01': 1}"
     },
     {
       "area": "Posting",
       "should": "tiktok: at least an hour between two posts",
       "found": "D. B. Cooper: The Man Who Jumped and Vanished | Part 2/6 and D. B. Cooper: The Man Who Jumped and Vanished | Part 4/6, 2026-12-30T19:15:00+05:00"
+    },
+    {
+      "area": "Posting",
+      "should": "instagram: at least an hour between two posts",
+      "found": "Apollo 13: The Explosion 330,000 km From Home | Part 1/6 and Apollo 13: The Explosion 330,000 km From Home | Part 2/6, 2026-12-31T14:57:00+05:00"
     },
     {
       "area": "Numbers",
@@ -93,17 +98,12 @@
     {
       "area": "Engagement",
       "should": "facebook: one reaction or more in fifty views",
-      "found": "3 on 234 views"
-    },
-    {
-      "area": "Growth",
-      "should": "tiktok: newer films are not seen less than older ones",
-      "found": "47 views a film instead of 73"
+      "found": "3 on 244 views"
     },
     {
       "area": "Engagement",
       "should": "tiktok: one reaction or more in fifty views",
-      "found": "26 on 1385 views"
+      "found": "26 on 1388 views"
     },
     {
       "area": "Numbers",
@@ -116,13 +116,8 @@
       "found": "not given"
     }
   ],
-  "rounds": 81,
+  "rounds": 82,
   "history": [
-    [
-      "2026-12-29T20:38:39.458831+00:00",
-      677,
-      686
-    ],
     [
       "2026-12-29T20:40:09.539692+00:00",
       686,
@@ -415,6 +410,11 @@
     ],
     [
       "2026-12-31T02:15:39.642809+00:00",
+      636,
+      646
+    ],
+    [
+      "2026-12-31T05:17:58.119772+00:00",
       636,
       646
     ]
