@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-31T14:59:13.914187+00:00",
+  "checked_at": "2026-12-31T18:48:51.272196+00:00",
   "checks": 662,
   "passed": 651,
   "areas": {
@@ -73,7 +73,7 @@
     {
       "area": "Posting",
       "should": "tiktok: not more than 8 a day",
-      "found": "{'2026-12-27': 2, '2026-12-28': 6, '2026-12-29': 9, '2026-12-30': 8, '2026-12-31': 8, '2027-01-01': 1}"
+      "found": "{'2026-12-28': 6, '2026-12-29': 9, '2026-12-30': 8, '2026-12-31': 8, '2027-01-01': 1}"
     },
     {
       "area": "Posting",
@@ -98,17 +98,17 @@
     {
       "area": "Engagement",
       "should": "facebook: one reaction or more in fifty views",
-      "found": "6 on 402 views"
+      "found": "6 on 461 views"
     },
     {
       "area": "Growth",
       "should": "tiktok: newer films are not seen less than older ones",
-      "found": "44 views a film instead of 63"
+      "found": "41 views a film instead of 59"
     },
     {
       "area": "Engagement",
       "should": "tiktok: one reaction or more in fifty views",
-      "found": "26 on 1397 views"
+      "found": "26 on 1400 views"
     },
     {
       "area": "Numbers",
@@ -121,13 +121,8 @@
       "found": "not given"
     }
   ],
-  "rounds": 85,
+  "rounds": 86,
   "history": [
-    [
-      "2026-12-29T20:44:39.486903+00:00",
-      713,
-      722
-    ],
     [
       "2026-12-29T20:46:09.488599+00:00",
       722,
@@ -420,6 +415,11 @@
     ],
     [
       "2026-12-31T14:59:13.914187+00:00",
+      651,
+      662
+    ],
+    [
+      "2026-12-31T18:48:51.272196+00:00",
       651,
       662
     ]
