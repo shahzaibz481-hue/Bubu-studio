@@ -25,6 +25,10 @@ def fake_voice(words_per_second):
     return say
 
 
+def judged(schema): return "proof" in str(schema.get("properties", {}).get("line1"))
+def verdicts(prompt, bad="\0"): return {f"line{i}": {"proof": "", "adds": "nobody of that kind" if bad in x else "none", "right": bad not in x, "fixed": ""} for i, x in enumerate(prompt.split("LINES:\n")[1].split("\n"), 1)}
+
+
 class Scripts(unittest.TestCase):
     def test_drawn_frames_survive_a_machine_that_runs_out_of_time(self):
         import sys
@@ -231,23 +235,30 @@ class Writer(unittest.TestCase):
         line = lambda en: {"en": en, "quote": ""}; asked = []; first, bad, last = line("The city stood right beside a very wide and dangerous river."), line("It had 900 walls."), line("Nobody knows why the people left it in the end.")
         class Fake:
             def json(self, prompt, schema, **kw):
-                if "wrong" in schema["properties"]: return {"wrong": []}
+                if judged(schema): return verdicts(prompt)
                 n = schema["properties"]["lines"]["minItems"]; asked.append(n); return {"lines": [{**line("Traders arrived there with copper and with cloth.") } if len(asked) == 1 else {**line("Every single house in it had its own deep well."), "after": 2}] * n}
         out = W.mend(Fake(), [first, bad, last], "The city had wells.", [], "The City", 42); self.assertEqual([x["en"] for x in out], [first["en"], "Traders arrived there with copper and with cloth.", "Every single house in it had its own deep well.", last["en"]]); self.assertEqual(asked, [1, 1], "repair one line, add one line")
 
     def test_a_line_is_never_told_twice_even_when_the_writer_insists(self):
         lines = [{"en": x, "facts": []} for x in ("The city stood beside a wide river.", "Nobody knows why people left.", "Traders arrived with copper and cloth.")]
         class Stubborn:
-            def json(self, prompt, schema, **kw): return {"wrong": []} if "wrong" in schema["properties"] else {"lines": [{**lines[0], "after": 1}] * schema["properties"]["lines"]["minItems"]}
+            def json(self, prompt, schema, **kw): return verdicts(prompt) if judged(schema) else {"lines": [{**lines[0], "after": 1}] * schema["properties"]["lines"]["minItems"]}
         out = [x["en"] for x in W.mend(Stubborn(), [*lines, lines[0]], "The city stood beside a wide river.", [], "The City", 80)]; self.assertEqual(out, [x["en"] for x in lines])
         self.assertTrue(W.answers_nothing({"en": "No, their goal was to grow."}, {"en": "It began in 2015."})); self.assertFalse(W.answers_nothing({"en": "No, it was not."}, {"en": "Was it over?"}))
 
     def test_a_line_the_checker_refuses_never_reaches_the_film(self):
         class Strict:
             def json(self, prompt, schema, **kw):
-                if "wrong" in schema["properties"]: return {"wrong": [{"line": i, "why": "nobody of that kind"} for i, x in enumerate(prompt.split("LINES:\n")[1].split("\n"), 1) if "explorer" in x]}
+                if judged(schema): return verdicts(prompt, "explorer")
                 return {"lines": [{"en": "A lone explorer walked in again with a lamp.", "facts": []}] * schema["properties"]["lines"]["minItems"]}
         out = W.mend(Strict(), [{"en": "The cave is wide and very deep.", "facts": []}, {"en": "A lone explorer walked in.", "facts": []}], "The cave is wide.", [], "The Cave", 10); self.assertEqual([x["en"] for x in out], ["The cave is wide and very deep."])
+
+    def test_the_checker_takes_an_invented_word_out_itself(self):
+        class Fake:
+            def json(self, prompt, schema, **kw):
+                self.asked = prompt; r = verdicts(prompt, "frozen"); r["line1"]["fixed"] = "The big plane touched down on the ground in Gimli."; return r if judged(schema) else self.fail()
+        w = Fake(); out = W.mend(w, [{"en": "The big plane touched down on the frozen ground in Gimli.", "quote": ""}], "The jet landed on a racetrack in Gimli and touched down hard.", [], "Gimli Glider", 9)
+        self.assertEqual([x["en"] for x in out], ["The big plane touched down on the ground in Gimli."]); self.assertIn("frozen", w.asked.split("not words of the source:")[1])
 
     def test_only_lines_with_a_real_quote_become_facts(self):
         parts = [{"text": "The jet glided for 17 minutes without engine power. About 60 people were on board.", "lines": [{"en": "The jet glided for 17 minutes.", "quote": "The jet glided for 17 minutes without engine power"}, {"en": "Nearly 60 people sat inside.", "quote": "About 60 people were on board"}, {"en": "It was the longest glide ever.", "quote": "the longest glide in history"}, {"en": "Now think.", "quote": ""}]}]
@@ -262,7 +273,9 @@ class Writer(unittest.TestCase):
             def __exit__(self, *a): pass
             def json(_, prompt, schema, **kw):
                 k = set(schema["properties"]); new = lambda m: [line(Fake.n + i) for i in range(m)]; Fake.n += 20
-                if k == {"wrong"}: return {"wrong": []}
+                if judged(schema): return verdicts(prompt)
+                if k == {"order"}: return {"order": [1]}
+                if k == {"lines"} and "first sentences" in prompt: return {"lines": [{"en": "Many people built the walls beside the river.", "quote": ""}] * 6}
                 if "lead_who" in k: return {"lead_name": "", "lead_who": "none", "title_en": "The Old City", "summary_en": "A city.", "keywords": ["a"] * 6}
                 if k == {"passages"}: return {"passages": [1, 2, 3, 4, 5, 6]}
                 if k == {"title_en", "lines"}: return {"title_en": "Chapter", "lines": [{**line(Fake.n + i), "quote": f"wall {Fake.n % 40 + i} was built"} for i in range(6)]}

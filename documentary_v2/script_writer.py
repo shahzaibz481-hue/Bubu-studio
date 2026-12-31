@@ -89,7 +89,7 @@ def passages(w: Any, art: dict[str, Any]) -> list[str]:
     every = [(h, x) for h, t in art["sections"] if h != "Introduction" for x in pieces(t) if len(x) > 500]
     if len(every) < PARTS: raise ValueError(f"only {len(every)} passages, too little for a film")
     if len(every) > PARTS:
-        got = w.json(f"A film of six chapters will tell the true story of {art['title']}. Below are the passages of an article, each with its first words. Choose the {PARTS} that together tell the story: how it began and who took part, what went wrong or was found, the worst or strangest moments, how it ended for the people, what came after. Leave out technical descriptions, theories, lists, legal matters, films and books about it.\n" + "\n".join(f"{i}. {h}: {x[:220]!r}" for i, (h, x) in enumerate(every, 1)), obj(passages=arr({"type": "integer"}, PARTS, PARTS)), temperature=0, max_tokens=120)["passages"]
+        got = w.json(f"A film of six chapters will tell the true story of {art['title']}. Below are the passages of an article, each with its first words. Choose the {PARTS} that together tell the story: how it began and who took part, what went wrong or was found, the worst or strangest moments, how it ended for the people, what came after. Always take the moment of the greatest danger or discovery. Leave out passages that explain a machine, a system or a method, theories, lists, legal matters, films and books about it.\n" + "\n".join(f"{i}. {h}: {x[:300]!r}" for i, (h, x) in enumerate(every, 1)), obj(passages=arr({"type": "integer"}, PARTS, PARTS)), temperature=0, max_tokens=120)["passages"]
         keep = {i for i in got if 1 <= i <= len(every)}; keep |= set([i for i in range(1, len(every) + 1) if i not in keep][:max(0, PARTS - len(keep))]); every = [x for i, x in enumerate(every, 1) if i in keep]
     log("passages: " + "; ".join(h for h, _ in every)); return [x for _, x in every]
 
@@ -127,13 +127,19 @@ def ground(text: str) -> str:
     return f"{STYLE}\n\nThe tone, from another film (its facts are not yours):\n{example()}\n\nSOURCE, the only thing that may be told:\n{text}\n\n"
 
 
-PICKY = re.compile(r"['\"](a )?(massive|huge|big|giant|small|tiny|suddenly|sudden|slowly|quickly|quietly|silently|silent|quiet|just|only|simply|even|still|finally|now|then|soon|strange|heavy|long|short|cold|dark|deep|high|low|new|old|empty|broken|simple)['\"]", re.I)          # an ordinary word is no invented fact, though the model calls it one
 
 
-def checked(w: Any, lines: list[dict[str, Any]], text: str) -> dict[int, str]:
-    """Second reading by the model as a strict fact checker; returns only the unsupported lines and what is wrong with them."""
-    r = w.json(ground(text) + "Now you are a fact checker. The lines retell the source in plain words for listeners. List only the lines that report something invented or wrong: a person, a deed, spoken words, a cause, a number, a time, a place or an event that the source does not have or tells differently. Right are: a plainer or more general word for a thing of the source (a rod for a dipstick, a distant city for a named one), ordinary adjectives and adverbs, comparisons, questions, thoughts and simple conclusions. invented: the words of the line that are wrong. An empty list means that all is right.\nLINES:\n" + "\n".join(f"{i}. {x['en']}" for i, x in enumerate(lines, 1)), obj(wrong=arr(obj(line={"type": "integer"}, invented=STR, why=STR), 0, len(lines))), temperature=0, max_tokens=700)["wrong"]
-    return {x["line"]: str(x["why"]).strip()[:160] for x in r if 1 <= x["line"] <= len(lines) and not PICKY.search(str(x["why"]))}
+def new_words(line: str, text: str) -> list[str]:
+    """Words of the line that do not stand in the source in any form: most are only plainer words, but an invented detail is always among them."""
+    known = stems(text); return [m for m in dict.fromkeys(re.findall(r"[A-Za-z]{4,}", line)) if stems(m) - known]
+
+
+def checked(w: Any, lines: list[dict[str, Any]], text: str) -> dict[int, tuple[str, str]]:
+    """Second reading: for every line the model first copies the sentence that carries it, then says what the line adds to it, and takes that out.
+    Asked only for a list of wrong lines, it either refused plain words or let "frozen ground" in July pass (trial of 31 December 2026). Returns the wrong lines: what is invented, and the line without it."""
+    form = obj(**{f"line{i}": obj(proof=STR, adds=STR, right={"type": "boolean"}, fixed=STR) for i in range(1, len(lines) + 1)}); listed = "\n".join(f"{i}. {x['en']}" + (f"  [not words of the source: {', '.join(n)}]" if (n := new_words(x["en"], text)) else "") for i, x in enumerate(lines, 1))
+    r = w.json(ground(text) + "Now you are a fact checker. For every line of the script: proof: copy the words of the source that it retells, at most 30, or write none. adds: whatever the line tells that the source does not: a reason or an aim, a feeling, a state of things or weather, a person, spoken words, an event, another order or another doer; write none if it only says the same in plainer words. right: false when the line adds something of that kind or tells it differently; true when it is the source in plainer or more general words (a metal rod for a dipstick, a distant city for a named one), a question, or a thought that claims nothing new. fixed: empty if right; otherwise the same line, a whole and natural sentence in plain words, changed as little as possible so that it tells only what the source says, without abbreviations, codes or long official names. Look above all at the words marked as not from the source.\n\nLINES:\n" + listed, form, temperature=0, max_tokens=200 * len(lines) + 100)
+    return {i: ((str(x["adds"]).strip() or "nothing in the source says it")[:160], re.sub(r" *\[not words.*", "", str(x["fixed"])).strip()) for i in range(1, len(lines) + 1) if not (x := r[f"line{i}"])["right"]}
 
 
 def told(line: dict[str, Any], before: list[dict[str, Any]]) -> bool:
@@ -183,8 +189,12 @@ def mend(w: Any, lines: list[dict[str, Any]], text: str, before: list[dict[str, 
         if fresh:
             wrong = checked(w, [lines[i - 1] for i in fresh], text)
             for k, i in enumerate(fresh, 1):
-                if k in wrong and not plainly_there(lines[i - 1], text): faults[i] = f"not in the source: {wrong[k]}"
-                else: passed.add(lines[i - 1]["en"])
+                old = lines[i - 1]
+                if k in wrong and not plainly_there(old, text):
+                    why, new = wrong[k]; repaired = {**old, "en": new}          # the checker's own small repair is taken when it brings no new words
+                    if len(new.split()) > 3 and new != old["en"] and set(new_words(new, text)) <= set(new_words(old["en"], text)) and not re.search(r"\b[A-Z]{3,}", new) and not line_faults(repaired, allowed, source) and not told(repaired, known(i - 1)) and not (i == 1 and start and everyday.weak_hook({"en": new, "ur": ""})): log(f"repaired: {old['en']} -> {new}"); lines[i - 1] = repaired; passed.add(new)
+                    else: faults[i] = f"not in the source: {why}"
+                else: passed.add(old["en"])
         if faults: log("rewrite:", "; ".join(f"{lines[i - 1]['en']} ({y})" for i, y in faults.items())[:700])
         good = [x for i, x in enumerate(lines, 1) if i not in faults]; short = lo - count(good)
         if attempt == 4 or not faults and (short <= 10 or grown > 1): lines = good; break
@@ -208,25 +218,35 @@ def example() -> str:
     return "\n".join(" ".join(x["en"] for x in c["lines"]) for c in p["chapters"][1:3])
 
 
+def hooks(w: Any, art: dict[str, Any], story: str, names: str) -> list[dict[str, Any]]:
+    """First sentences for the film and its Shorts, best first. Asked for a whole opening at once, the model began with "A technician found a broken sensor"."""
+    got = w.json(ground(story) + f"Write 6 different first sentences for a video about {art['title']}, each about another thing, that make a stranger stop scrolling. Each tells one true thing of the source that sounds impossible, terrible or absurd, whole and clear for somebody who knows nothing: 7 to 14 plain words, a doer and a deed, no date, no name except a world-famous one, no technical word, no question." + (" " + opening()).rstrip() + " In the manner of: Survivors on a frozen mountain had to eat their dead friends. A man sold the Eiffel Tower, twice. quote: the exact words of the source, at most 20, that prove it.", obj(lines=arr(LINE, 6, 6)), temperature=.8, max_tokens=600)["lines"]
+    allowed, source = R.numbers(story), f"{story} {art['title']} {names}".lower(); good = [x for x in got if not everyday.weak_hook({"en": x["en"], "ur": ""}) and not line_faults(x, allowed, source) and not asks(x)]
+    wrong = checked(w, good, story) if good else {}; good = [x for i, x in enumerate(good, 1) if i not in wrong or plainly_there(x, story)]
+    if not good: raise ValueError("no first sentence that the source supports")
+    order = w.json("Which of these first sentences makes most people stop scrolling, because it is the hardest to believe? Order all numbers, the strongest first.\n" + "\n".join(f"{i}. {x['en']}" for i, x in enumerate(good, 1)), obj(order=arr({"type": "integer"}, len(good), len(good))), temperature=0, max_tokens=60)["order"] if len(good) > 1 else [1]
+    best = [good[i - 1] for i in dict.fromkeys([*order, *range(1, len(good) + 1)]) if 1 <= i <= len(good)]; log("first sentences:", " | ".join(x["en"] for x in best)); return best
+
+
 def write_story(w: Any, art: dict[str, Any], texts: list[str]) -> list[dict[str, Any]]:
     """Chapters 2 to 7 retell one passage each, in the order of events; the opening is written last, when the strangest moment is known."""
     chapters: list[dict[str, Any]] = []; before: list[dict[str, Any]] = []; intro = art["sections"][0][1][:1500]; names = intro + " " + " ".join(texts)
     for k, text in enumerate(texts, 2):
         owed = max(0, 78 * (k - 2) - count(before)); place = "the beginning: who these people are and what they wanted" if k == 2 else "the end: how it ended for the people of the story and what is left of it, with a quiet last thought" if k == 7 else "the middle: it gets worse, stranger or bigger"
-        got = w.json(ground(text) + f"Told so far: {' '.join(x['en'] for x in before[-12:]) or 'nothing yet'}\n\nRetell the source as chapter {k} of 7 of a film about {art['title']}, {place}. 7 lines, 85 to 95 words together, in the order in which things happened. Take what one can picture: what people did, saw and said, the danger, the numbers that surprise. Leave out exact clock times, codes, abbreviations, model names, organisations and everything told so far. The first line is a turn or an odd true detail that follows from what was told; every line follows from the one before, and people are named with who they are." + (" The last line leaves something open that makes one need the next chapter." if k < 7 else "") + " quote: the exact words of the source, at most 20, that prove the line; empty for a thought or a question. title_en: 2 to 5 words.", obj(title_en=STR, lines=arr(LINE, 6, 8)), temperature=.6, max_tokens=1100)
+        got = w.json(ground(text) + f"Told so far: {' '.join(x['en'] for x in before[-12:]) or 'nothing yet'}\n\nRetell the source as chapter {k} of 7 of a film about {art['title']}, {place}. 7 lines, 85 to 95 words together, in the order in which things happened. Take what one can picture: what people did, saw and said, the danger, the numbers that surprise. Leave out exact clock times, codes, abbreviations, model names, organisations and everything told so far. If this part goes back in time, the first line says so (\"To understand it, go back to the evening before.\"); otherwise the first line is a turn or an odd true detail that follows from what was told; every line follows from the one before, and people are named with who they are." + (" The last line leaves something open that makes one need the next chapter." if k < 7 else "") + " quote: the exact words of the source, at most 20, that prove the line; empty for a thought or a question. title_en: 2 to 5 words.", obj(title_en=STR, lines=arr(LINE, 6, 8)), temperature=.6, max_tokens=1100)
         lines = mend(w, got["lines"], text + "\n(About it: " + intro[:500] + ")", before, art["title"], 78 + min(14, owed), names=names)
         if len(lines) < 3: raise ValueError(f"chapter {k} has only {len(lines)} lines that the source supports")
         before += lines; chapters.append({"key": f"c{k}", "title_en": got["title_en"], "lines": lines, "text": text}); log(f"chapter {k}, {count(lines)} words:", " ".join(x["en"] for x in lines))
-    story = intro + "\n" + " ".join(x["en"] for x in before)
-    got = w.json(ground(story) + f"This is the whole film about {art['title']}. Now write its opening, chapter 1 of 7: 6 or 7 lines, 75 to 85 words. The first line is the hook: the single strangest true thing of all, in 6 to 14 plain words, no date, no greeting." + (" " + opening()).rstrip() + " The second line is another true thing that makes it stranger. Then the moment of the greatest danger or surprise, seen from inside, but not how it ends. The last line but one hints at something odd that comes only at the end of the film. The last line takes us back to where it all began. quote: the exact words of the source, at most 20, that prove the line. title_en: 2 to 5 words.", obj(title_en=STR, lines=arr(LINE, 6, 7)), temperature=.7, max_tokens=1000)
-    first = mend(w, got["lines"], story, [], art["title"], 72, start=True, names=names); log(f"chapter 1, {count(first)} words:", " ".join(x["en"] for x in first))
+    story = intro + "\n" + " ".join(x["en"] for x in before); first_lines = hooks(w, art, story, names)
+    got = w.json(ground(story) + f"This is the whole film about {art['title']}. Now write its opening, chapter 1 of 7: 6 or 7 lines, 75 to 85 words. The first line is: {first_lines[0]['en']} The second line is another true thing that makes it stranger. Then the moment of the greatest danger or surprise, seen from inside, but not how it ends. The last line but one hints at something odd that comes only at the end of the film. The last line takes us back to where it all began. quote: the exact words of the source, at most 20, that prove the line. title_en: 2 to 5 words.", obj(title_en=STR, lines=arr(LINE, 6, 7)), temperature=.7, max_tokens=1000)
+    first = mend(w, [first_lines[0], *(got["lines"] if not told(got["lines"][0], first_lines[:1]) else got["lines"][1:])], story, [], art["title"], 72, start=True, names=names); log(f"chapter 1, {count(first)} words:", " ".join(x["en"] for x in first))
     if len(first) < 3: raise ValueError("no opening that the source supports")
-    return [{"key": "c1", "title_en": got["title_en"], "lines": first, "text": story}, *chapters]
+    return [{"key": "c1", "title_en": got["title_en"], "lines": first, "text": story, "hooks": first_lines[1:]}, *chapters]
 
 
 def write_shorts(w: Any, art: dict[str, Any], chapters: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    story = " ".join(x["en"] for c in chapters for x in c["lines"]); begin = (" " + opening()).rstrip(); shorts = []; names = " ".join(c["text"] for c in chapters)
-    ideas = w.json(ground(story) + f"Write 2 different vertical Shorts of 35 seconds about {art['title']}, each one single idea told from beginning to end, 8 lines, 95 to 105 words. The first line is the hook: the strangest fact itself in 5 to 12 plain words, no date, no introduction.{begin} The subject is named by the third line. The last line is a strong thought or a question people want to answer. quote: empty. title_en: 4 to 9 English words that make people curious and are true.", obj(shorts=arr(obj(title_en=STR, lines=arr(LINE, 7, 9)), 2, 2)), temperature=.6, max_tokens=1500)["shorts"]
+    story = " ".join(x["en"] for c in chapters for x in c["lines"]); ready = chapters[0].pop("hooks", []); shorts = []; names = " ".join(c["text"] for c in chapters)
+    ideas = w.json(ground(story) + f"Write 2 different vertical Shorts of 35 seconds about {art['title']}, each one single idea told from beginning to end, 8 lines, 95 to 105 words. The first line is the hook." + "".join(f" Short {k} begins with: {x['en']}" for k, x in enumerate(ready[:2], 1)) + (" The hook is the strangest fact itself in 7 to 12 plain words, no date, no introduction." if len(ready) < 2 else "") + " The subject is named by the third line. The last line is a strong thought or a question people want to answer. quote: empty. title_en: 4 to 9 English words that make people curious and are true.", obj(shorts=arr(obj(title_en=STR, lines=arr(LINE, 7, 9)), 2, 2)), temperature=.6, max_tokens=1500)["shorts"]
     for k, s in enumerate(ideas):
         lines = mend(w, s["lines"], story, [], art["title"], 92, start=True, names=names); log(f"short {k + 1}, {count(lines)} words: {s['title_en']}:", " ".join(x["en"] for x in lines))
         if count(lines) < 70: raise ValueError(f"Short {k + 1} has only {count(lines)} words that the source supports")
