@@ -34052,5 +34052,4302 @@
     ],
     "approved_at": "2026-12-31T04:31:15.423628+00:00",
     "approved_by": "shahzaibz481-hue"
+  },
+  {
+    "production_id": "doc2-20261231-business-bil-170d9266",
+    "main_production_id": "doc2-20261231-business-bil-170d9266",
+    "pack_id": "kodak-invented-its-own-end",
+    "mode": "main",
+    "title": "Kodak: The Company That Invented Its Own End",
+    "on_screen_language": "English",
+    "summary": "In 1975 a 25-year-old engineer at Kodak built the first digital camera, though nobody had asked him to, and his own company hid it. This film follows Steven Sasson from that first blurred picture to the day Kodak went bankrupt.",
+    "language": "Urdu",
+    "category": "Business & Billionaires",
+    "category_slug": "business-billionaires",
+    "duration_seconds": 229.71,
+    "size_mb": 90.38,
+    "output_resolution": "1920x1080",
+    "native_resolution": "1920x1080",
+    "fps": 24,
+    "render_engine": "blender_3d",
+    "render_evidence": {
+      "software": "Blender 5.0.1",
+      "frames": 5513,
+      "machine_minutes": 3438
+    },
+    "video_path": "data/doc_v2/runs/doc2-20261231-business-bil-170d9266/main.mp4",
+    "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261231-business-bil-170d9266/main.mp4",
+    "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261231-business-bil-170d9266/main.jpg",
+    "subtitle_urls": {
+      "en_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261231-business-bil-170d9266/main_subtitles_en.vtt",
+      "ur_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261231-business-bil-170d9266/main_subtitles_ur.vtt",
+      "hi_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261231-business-bil-170d9266/main_subtitles_hi.vtt",
+      "ur_srt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261231-business-bil-170d9266/main_subtitles_ur.srt"
+    },
+    "audio": {
+      "engine": "edge-tts en-US-BrianMultilingualNeural",
+      "voice_narrated": true
+    },
+    "sources": [
+      {
+        "id": "ieee",
+        "title": "IEEE Spectrum: The First Digital Camera",
+        "url": "https://spectrum.ieee.org/first-digital-camera-history"
+      },
+      {
+        "id": "global",
+        "title": "Global News: Key events in the history of Eastman Kodak",
+        "url": "https://globalnews.ca/news/195867/key-events-in-the-history-of-eastman-kodak-co"
+      },
+      {
+        "id": "wiki",
+        "title": "Wikipedia: Kodak",
+        "url": "https://en.wikipedia.org/wiki/Kodak"
+      },
+      {
+        "id": "peta",
+        "title": "PetaPixel: How Steve Sasson Invented the Digital Camera",
+        "url": "https://petapixel.com/how-steve-sasson-invented-the-digital-camera/"
+      },
+      {
+        "id": "sasson",
+        "title": "Wikipedia: Steven Sasson",
+        "url": "https://en.wikipedia.org/wiki/Steven_Sasson"
+      }
+    ],
+    "facts": [
+      {
+        "claim": "The Kodak camera of 1888 cost 25 dollars and held 100 pictures",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The Brownie of 1900 cost one dollar",
+        "sources": [
+          "global"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "Steven Sasson built the first digital camera at Kodak in 1975",
+        "sources": [
+          "ieee",
+          "global",
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "It weighed 3.6 kg and needed 23 seconds to store a picture of 0.01 megapixels",
+        "sources": [
+          "ieee",
+          "global"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "Kodak saw no market for it and he was not allowed to show it outside",
+        "sources": [
+          "ieee"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "Kodak had 145,300 workers in 1988",
+        "sources": [
+          "global"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "In 2010 it had 18,800",
+        "sources": [
+          "global"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "Kodak filed for bankruptcy on 19 January 2012",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "Its patents were sold for about 525 million dollars",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "It came out of bankruptcy in September 2013 and still exists",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "Steven Sasson was born in 1950 and was 25 in December 1975",
+        "sources": [
+          "sasson",
+          "peta"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The first person he photographed was lab technician Joy Marshall in December 1975; her face came out as static and she said: Needs work",
+        "sources": [
+          "ieee",
+          "peta"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "His boss gave him the choice between exposure control for movie cameras and the new charge-coupled device; nobody had asked him to build a camera",
+        "sources": [
+          "peta"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The lens came from a used parts bin of Kodak movie cameras; it had 16 AA batteries and a cassette recorder",
+        "sources": [
+          "ieee",
+          "peta"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "Managers asked why anybody would want to take a picture this way",
+        "sources": [
+          "peta"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The US patent was granted in 1978",
+        "sources": [
+          "ieee",
+          "peta"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "President Obama gave Sasson the National Medal of Technology and Innovation",
+        "sources": [
+          "sasson",
+          "peta"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The first portrait was not kept; the tape in the camera is blank",
+        "sources": [
+          "peta"
+        ],
+        "status": "established"
+      }
+    ],
+    "chapters": [
+      {
+        "start": 0.0,
+        "title": "Needs Work"
+      },
+      {
+        "start": 45.1,
+        "title": "Nobody Asked Him"
+      },
+      {
+        "start": 77.3,
+        "title": "The Money Was in the Film"
+      },
+      {
+        "start": 106.1,
+        "title": "Who Would Want This?"
+      },
+      {
+        "start": 134.1,
+        "title": "Do Not Show It Outside"
+      },
+      {
+        "start": 162.6,
+        "title": "The Fall"
+      },
+      {
+        "start": 199.2,
+        "title": "The Empty Tape"
+      }
+    ],
+    "seo": {
+      "youtube": {
+        "title": "जिस कंपनी ने डिजिटल कैमरा बनाया, वही डूब गई! | Kodak True Story | Urdu Hindi Documentary",
+        "titles": {
+          "search": "Kodak: The Company That Invented Its Own End | Urdu Hindi Documentary",
+          "plain": "Kodak: The Company That Invented Its Own End",
+          "question": "Kodak: The Company That Invented Its Own End | Urdu Hindi Documentary",
+          "hindi": "जिस कंपनी ने डिजिटल कैमरा बनाया, वही डूब गई! | Kodak True Story | Urdu Hindi Documentary"
+        },
+        "description": "He built the world's first digital camera, and his own company hid it!\nKodak documentary in Urdu / Hindi: real facts, sources below.\n\nIn 1975 a 25-year-old engineer at Kodak built the first digital camera, though nobody had asked him to, and his own company hid it. This film follows Steven Sasson from that first blurred picture to the day Kodak went bankrupt.\n\nاس نے دنیا کا پہلا digital camera بنایا، اور اس کی اپنی company نے اسے چھپا دیا!\nउसने दुनिया का पहला डिजिटल कैमरा बनाया, और उसकी अपनी कंपनी ने उसे छुपा दिया!\n\nNarration: Urdu. Subtitles: English.\n\nChapters\n0:00 Needs Work\n0:45 Nobody Asked Him\n1:17 The Money Was in the Film\n1:46 Who Would Want This?\n2:14 Do Not Show It Outside\n2:42 The Fall\n3:19 The Empty Tape\n\nWhich part surprised you most? Tell us in the comments.\nSubscribe to Bubu Noir for a new documentary every day.\n\nSources\n- IEEE Spectrum: The First Digital Camera: https://spectrum.ieee.org/first-digital-camera-history\n- Global News: Key events in the history of Eastman Kodak: https://globalnews.ca/news/195867/key-events-in-the-history-of-eastman-kodak-co\n- Wikipedia: Kodak: https://en.wikipedia.org/wiki/Kodak\n- PetaPixel: How Steve Sasson Invented the Digital Camera: https://petapixel.com/how-steve-sasson-invented-the-digital-camera/\n- Wikipedia: Steven Sasson: https://en.wikipedia.org/wiki/Steven_Sasson\n\n#Kodak #UrduDocumentary #Documentary #FirstDigitalCamera #StevenSasson\n\nPictures (Wikimedia Commons): Detroit Publishing Company, public domain; Ashburton Art Gallery and Museum, public domain; Aljawad, CC BY 3.0; Kodak, public domain; Boston Public Library, public domain; Unknown of the Eastman Kodak company, public domain; Paul Nadar, public domain; Panamitsu, CC BY 4.0; 多多123, CC BY 4.0; Wiley.andrew.r, CC0; lesanimaux_, CC BY 2.0",
+        "tags": [
+          "Kodak",
+          "Kodak documentary",
+          "Kodak urdu",
+          "Kodak hindi",
+          "kodak camera",
+          "kodak camera hindi",
+          "kodak story hindi",
+          "kodak first digital camera",
+          "first digital camera",
+          "Steven Sasson",
+          "George Eastman",
+          "business failure",
+          "bankruptcy story",
+          "rise and fall",
+          "Urdu documentary",
+          "documentary in Urdu",
+          "Business & Billionaires"
+        ],
+        "schedule": {
+          "platform": "youtube",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "youtube_shorts": {
+        "title": "Kodak: The Company That Invented Its Own End #Shorts",
+        "titles": {
+          "search": "Kodak: The Company That Invented Its Own End #Shorts",
+          "plain": "Kodak: The Company That Invented Its Own End",
+          "question": "Kodak: The Company That Invented Its Own End #Shorts"
+        },
+        "description": "He built the world's first digital camera, and his own company hid it!\nKodak documentary in Urdu / Hindi: real facts, sources below.\n\nWhich part surprised you most? Tell us in the comments.\n\nاس نے دنیا کا پہلا digital camera بنایا، اور اس کی اپنی company نے اسے چھپا دیا!\nउसने दुनिया का पहला डिजिटल कैमरा बनाया, और उसकी अपनी कंपनी ने उसे छुपा दिया!\n\nNarration: Urdu. Subtitles: English.\nSubscribe to Bubu Noir for a new documentary every day.\n\nSources\n- IEEE Spectrum: The First Digital Camera: https://spectrum.ieee.org/first-digital-camera-history\n- Global News: Key events in the history of Eastman Kodak: https://globalnews.ca/news/195867/key-events-in-the-history-of-eastman-kodak-co\n- Wikipedia: Kodak: https://en.wikipedia.org/wiki/Kodak\n- PetaPixel: How Steve Sasson Invented the Digital Camera: https://petapixel.com/how-steve-sasson-invented-the-digital-camera/\n- Wikipedia: Steven Sasson: https://en.wikipedia.org/wiki/Steven_Sasson\n\n#Shorts #Kodak #UrduDocumentary #FirstDigitalCamera\n\nPictures (Wikimedia Commons): Detroit Publishing Company, public domain; Ashburton Art Gallery and Museum, public domain; Aljawad, CC BY 3.0; Kodak, public domain; Boston Public Library, public domain; Unknown of the Eastman Kodak company, public domain; Paul Nadar, public domain; Panamitsu, CC BY 4.0; 多多123, CC BY 4.0; Wiley.andrew.r, CC0; lesanimaux_, CC BY 2.0",
+        "tags": [
+          "Kodak",
+          "Kodak documentary",
+          "Kodak urdu",
+          "Kodak hindi",
+          "kodak camera",
+          "kodak camera hindi",
+          "kodak story hindi",
+          "kodak first digital camera",
+          "first digital camera",
+          "Steven Sasson",
+          "George Eastman",
+          "business failure",
+          "bankruptcy story",
+          "rise and fall",
+          "Urdu documentary",
+          "documentary in Urdu",
+          "Business & Billionaires"
+        ],
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "youtube_shorts",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "tiktok": {
+        "caption": "Usne duniya ka pehla digital camera banaya, aur uski apni company ne use chhupa diya! | Kodak: The Company That Invented Its Own End\n\nPoori kahani Urdu / Hindi mein, sirf asli facts.\n\nAap yeh kis shehar se dekh rahe hain? Comment mein batao.\nRoz ek nayi kahani ke liye follow karo.\n\n#Kodak #documentary #urdu #hindi #FirstDigitalCamera",
+        "min_spacing_hours": 1.5,
+        "daily_target": 8,
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "tiktok",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "instagram": {
+        "caption": "Usne duniya ka pehla digital camera banaya, aur uski apni company ne use chhupa diya! | Kodak: The Company That Invented Its Own End\n\nHe built the world's first digital camera, and his own company hid it!\nKodak documentary in Urdu / Hindi.\n\nاس نے دنیا کا پہلا digital camera بنایا، اور اس کی اپنی company نے اسے چھپا دیا!\nउसने दुनिया का पहला डिजिटल कैमरा बनाया, और उसकी अपनी कंपनी ने उसे छुपा दिया!\n\nAap yeh kis shehar se dekh rahe hain? Comment mein batao.\nFollow for a new documentary every day.\n\n#Kodak #documentary #urdu #hindi #FirstDigitalCamera",
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "instagram",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "facebook": {
+        "title": "Kodak: The Company That Invented Its Own End",
+        "caption": "Usne duniya ka pehla digital camera banaya, aur uski apni company ne use chhupa diya!\n\nHe built the world's first digital camera, and his own company hid it!\nKodak documentary in Urdu / Hindi: real facts, sources below.\n\nIn 1975 a 25-year-old engineer at Kodak built the first digital camera, though nobody had asked him to, and his own company hid it. This film follows Steven Sasson from that first blurred picture to the day Kodak went bankrupt.\n\nAap yeh kis shehar se dekh rahe hain? Comment mein batao.\n\nاس نے دنیا کا پہلا digital camera بنایا، اور اس کی اپنی company نے اسے چھپا دیا!\nउसने दुनिया का पहला डिजिटल कैमरा बनाया, और उसकी अपनी कंपनी ने उसे छुपा दिया!\n\nNarration: Urdu. Subtitles: English.\n\nSources\n- IEEE Spectrum: The First Digital Camera: https://spectrum.ieee.org/first-digital-camera-history\n- Global News: Key events in the history of Eastman Kodak: https://globalnews.ca/news/195867/key-events-in-the-history-of-eastman-kodak-co\n- Wikipedia: Kodak: https://en.wikipedia.org/wiki/Kodak\n- PetaPixel: How Steve Sasson Invented the Digital Camera: https://petapixel.com/how-steve-sasson-invented-the-digital-camera/\n- Wikipedia: Steven Sasson: https://en.wikipedia.org/wiki/Steven_Sasson\n\n#Kodak #UrduDocumentary",
+        "aspect_ratio": "16:9 / 9:16",
+        "schedule": {
+          "platform": "facebook",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "style": "hindi",
+      "subject": "Kodak",
+      "searches": [
+        "kodak camera",
+        "kodak camera hindi",
+        "kodak story hindi",
+        "kodak first digital camera"
+      ],
+      "checks": [
+        {
+          "name": "The subject is in the title",
+          "passed": true
+        },
+        {
+          "name": "The title fits (100 characters)",
+          "passed": true
+        },
+        {
+          "name": "The subject is in the first two lines",
+          "passed": true
+        },
+        {
+          "name": "8 or more search tags, within 500 characters",
+          "passed": true
+        },
+        {
+          "name": "3 to 5 hashtags on YouTube",
+          "passed": true
+        },
+        {
+          "name": "No more hashtags than TikTok and Instagram allow",
+          "passed": true
+        },
+        {
+          "name": "No duplicate hashtags",
+          "passed": true
+        },
+        {
+          "name": "The subject is in the first words on TikTok and Instagram",
+          "passed": true
+        },
+        {
+          "name": "A question invites comments",
+          "passed": true
+        },
+        {
+          "name": "Sources are linked",
+          "passed": true
+        },
+        {
+          "name": "Chapters start at 0:00",
+          "passed": true
+        }
+      ]
+    },
+    "qc_passed": true,
+    "qc": {
+      "qc_passed": true,
+      "native_resolution": "1920x1080",
+      "output_resolution": "1920x1080",
+      "duration_seconds": 229.71,
+      "render_engine": "blender_3d",
+      "is_main_production": true,
+      "cinematic_3d_verified": true,
+      "data_graphics_present": true,
+      "checks": [
+        {
+          "name": "mp4_exists",
+          "passed": true,
+          "detail": "MP4 exists: /tmp/docv2/out/main/main.mp4",
+          "severity": "error"
+        },
+        {
+          "name": "file_size_max_100mb",
+          "passed": true,
+          "detail": "Size 90.38 MB; maximum 100 MB.",
+          "severity": "error"
+        },
+        {
+          "name": "duration_3_to_4_min",
+          "passed": true,
+          "detail": "Detected 229.71s; required 180-240s.",
+          "severity": "error"
+        },
+        {
+          "name": "resolution",
+          "passed": true,
+          "detail": "Detected 1920x1080; required 1920x1080.",
+          "severity": "error"
+        },
+        {
+          "name": "fps_24",
+          "passed": true,
+          "detail": "Detected 24.00 FPS.",
+          "severity": "error"
+        },
+        {
+          "name": "audio_stream",
+          "passed": true,
+          "detail": "Audio stream present.",
+          "severity": "error"
+        },
+        {
+          "name": "narration_present",
+          "passed": true,
+          "detail": "Urdu narration present.",
+          "severity": "error"
+        },
+        {
+          "name": "background_music_present",
+          "passed": true,
+          "detail": "Background score present.",
+          "severity": "error"
+        },
+        {
+          "name": "thumbnail_present",
+          "passed": true,
+          "detail": "Thumbnail verified.",
+          "severity": "error"
+        },
+        {
+          "name": "subtitle_ur_srt",
+          "passed": true,
+          "detail": "Present.",
+          "severity": "error"
+        },
+        {
+          "name": "subtitle_ur_vtt",
+          "passed": true,
+          "detail": "Present.",
+          "severity": "error"
+        },
+        {
+          "name": "subtitle_en_vtt",
+          "passed": true,
+          "detail": "Present.",
+          "severity": "error"
+        },
+        {
+          "name": "subtitle_hi_vtt",
+          "passed": true,
+          "detail": "Present.",
+          "severity": "error"
+        },
+        {
+          "name": "translation_complete",
+          "passed": true,
+          "detail": "All requested translations complete.",
+          "severity": "error"
+        },
+        {
+          "name": "credible_sources",
+          "passed": true,
+          "detail": "5 source URLs supplied; 1 from trusted domains. Requires 2+ sources, and 1 trusted for main films.",
+          "severity": "error"
+        },
+        {
+          "name": "seo_metadata",
+          "passed": true,
+          "detail": "YouTube SEO present.",
+          "severity": "error"
+        },
+        {
+          "name": "category_set",
+          "passed": true,
+          "detail": "Category: Business & Billionaires",
+          "severity": "error"
+        },
+        {
+          "name": "no_duplicate_production_id",
+          "passed": true,
+          "detail": "Production ID unique.",
+          "severity": "error"
+        },
+        {
+          "name": "cinematic_3d_verified",
+          "passed": true,
+          "detail": "Renderer=blender_3d; Blender shots=35/35; explicit verification=True.",
+          "severity": "error"
+        },
+        {
+          "name": "data_graphics_present",
+          "passed": true,
+          "detail": "Data-driven graphics declared present.",
+          "severity": "error"
+        },
+        {
+          "name": "no_corrupted_frames",
+          "passed": true,
+          "detail": "5513 of 5513 frames decode cleanly",
+          "severity": "error"
+        },
+        {
+          "name": "no_black_screens",
+          "passed": true,
+          "detail": "No black screen of half a second or more",
+          "severity": "error"
+        },
+        {
+          "name": "animation_and_movement",
+          "passed": true,
+          "detail": "Picture never stands still for 2.5s",
+          "severity": "error"
+        },
+        {
+          "name": "visual_variety",
+          "passed": true,
+          "detail": "168 clearly different pictures",
+          "severity": "error"
+        },
+        {
+          "name": "audio_video_sync",
+          "passed": true,
+          "detail": "Sound and picture lengths differ by 0.00s",
+          "severity": "error"
+        },
+        {
+          "name": "no_silent_gaps",
+          "passed": true,
+          "detail": "No silent gaps",
+          "severity": "error"
+        },
+        {
+          "name": "loudness",
+          "passed": true,
+          "detail": "-10.1 LUFS",
+          "severity": "error"
+        },
+        {
+          "name": "caption_sync",
+          "passed": true,
+          "detail": "79 captions, 0 without speech, 0.0% of speech uncaptioned",
+          "severity": "error"
+        },
+        {
+          "name": "narration_clarity",
+          "passed": true,
+          "detail": "83% of the script recognised by independent speech recognition",
+          "severity": "error"
+        },
+        {
+          "name": "own_pictures",
+          "passed": true,
+          "detail": "6% of the pictures look like an earlier film (VOC: The Company With Its Own Army)",
+          "severity": "error"
+        },
+        {
+          "name": "modelled_3d",
+          "passed": true,
+          "detail": "74% of the running time is modelled 3D, the rest photographs of the subject shown in 3D space",
+          "severity": "error"
+        }
+      ],
+      "blocking_failure_count": 0
+    },
+    "script_origin": "curated",
+    "pictures": [
+      {
+        "title": "Eastman Kodak HQ 1900",
+        "credit": "Detroit Publishing Company, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Eastman_Kodak_HQ_1900.jpg"
+      },
+      {
+        "title": "Bobbie Barwell’s KODAK No.3 Autographic Camera, exhibition shot (cropped)",
+        "credit": "Ashburton Art Gallery and Museum, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Bobbie_Barwell%E2%80%99s_KODAK_No.3_Autographic_Camera,_exhibition_shot_(cropped).jpg"
+      },
+      {
+        "title": "Steve sasson",
+        "credit": "Aljawad, CC BY 3.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Steve_sasson.jpg"
+      },
+      {
+        "title": "Kodak Photography (1911) (ADVERT 123)",
+        "credit": "Kodak, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Kodak_Photography_(1911)_(ADVERT_123).jpeg"
+      },
+      {
+        "title": "Kodak Camera Center, Gatlinburg, Tenn, Highway 71",
+        "credit": "Boston Public Library, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Kodak_Camera_Center,_Gatlinburg,_Tenn,_Highway_71.jpg"
+      },
+      {
+        "title": "George Eastman filming Thomas Edison with a hand-held motion picture camera during the introduction of Kodacolor film at Eastman (f3baab2ae6624e3e8507e38e995ac8e5)",
+        "credit": "public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:George_Eastman_filming_Thomas_Edison_with_a_hand-held_motion_picture_camera_during_the_introduction_of_Kodacolor_film_at_Eastman_(f3baab2ae6624e3e8507e38e995ac8e5).jpg"
+      },
+      {
+        "title": "George Eastman showing Thomas Edison a hand-held motion picture camera during the introduction of Kodacolor film at Eastman's (d1245c7a985a4ee9b77c03142385b9ee)",
+        "credit": "public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:George_Eastman_showing_Thomas_Edison_a_hand-held_motion_picture_camera_during_the_introduction_of_Kodacolor_film_at_Eastman%27s_(d1245c7a985a4ee9b77c03142385b9ee).jpg"
+      },
+      {
+        "title": "No.3A Panoram Kodak",
+        "credit": "Unknown of the Eastman Kodak company, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:No.3A_Panoram_Kodak.png"
+      },
+      {
+        "title": "George Eastman founder of Eastman Kodak Company",
+        "credit": "Paul Nadar, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:George_Eastman_founder_of_Eastman_Kodak_Company.jpg"
+      },
+      {
+        "title": "Kodak battery",
+        "credit": "Panamitsu, CC BY 4.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Kodak_battery.jpg"
+      },
+      {
+        "title": "Kodak Brownie 127",
+        "credit": "多多123, CC BY 4.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Kodak_Brownie_127.jpg"
+      },
+      {
+        "title": "KodakUltramax400GrainScan01",
+        "credit": "Wiley.andrew.r, CC0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:KodakUltramax400GrainScan01.jpg"
+      },
+      {
+        "title": "Kodak castle - sign by Rock of Cashel",
+        "credit": "lesanimaux_, CC BY 2.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Kodak_castle_-_sign_by_Rock_of_Cashel.jpg"
+      }
+    ],
+    "series_topic_id": null,
+    "episode_id": null,
+    "part_number": null,
+    "total_parts": null,
+    "tall_video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261231-business-bil-170d9266/facebook.mp4",
+    "is_test_only": false,
+    "status": "ready_for_review",
+    "locked": false,
+    "publishing_enabled": false,
+    "publishing_triggered": false,
+    "submitted_at": "2026-12-31T19:21:34.237403+00:00",
+    "decision_history": []
+  },
+  {
+    "production_id": "doc2-20261231-business-bil-170d9266-part-01",
+    "main_production_id": "doc2-20261231-business-bil-170d9266",
+    "pack_id": "kodak-invented-its-own-end",
+    "mode": "clip",
+    "title": "Kodak: The Company That Invented Its Own End | Part 1/6",
+    "part": 1,
+    "parts": 6,
+    "on_screen_language": "English",
+    "summary": "In 1975 a 25-year-old engineer at Kodak built the first digital camera, though nobody had asked him to, and his own company hid it. This film follows Steven Sasson from that first blurred picture to the day Kodak went bankrupt.",
+    "language": "Urdu",
+    "category": "Business & Billionaires",
+    "category_slug": "business-billionaires",
+    "duration_seconds": 45.42,
+    "size_mb": 38.2,
+    "output_resolution": "1080x1920",
+    "native_resolution": "1080x1920",
+    "fps": 24,
+    "render_engine": "blender_3d",
+    "render_evidence": {
+      "software": "Blender 5.0.1",
+      "frames": 1090,
+      "machine_minutes": 3438
+    },
+    "video_path": "data/doc_v2/runs/doc2-20261231-business-bil-170d9266/part-01.mp4",
+    "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261231-business-bil-170d9266/part-01.mp4",
+    "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261231-business-bil-170d9266/part-01.jpg",
+    "subtitle_urls": {
+      "en_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261231-business-bil-170d9266/part-01_subtitles_en.vtt",
+      "ur_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261231-business-bil-170d9266/part-01_subtitles_ur.vtt",
+      "hi_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261231-business-bil-170d9266/part-01_subtitles_hi.vtt",
+      "ur_srt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261231-business-bil-170d9266/part-01_subtitles_ur.srt"
+    },
+    "audio": {
+      "engine": "edge-tts en-US-BrianMultilingualNeural",
+      "voice_narrated": true
+    },
+    "sources": [
+      {
+        "id": "ieee",
+        "title": "IEEE Spectrum: The First Digital Camera",
+        "url": "https://spectrum.ieee.org/first-digital-camera-history"
+      },
+      {
+        "id": "global",
+        "title": "Global News: Key events in the history of Eastman Kodak",
+        "url": "https://globalnews.ca/news/195867/key-events-in-the-history-of-eastman-kodak-co"
+      },
+      {
+        "id": "wiki",
+        "title": "Wikipedia: Kodak",
+        "url": "https://en.wikipedia.org/wiki/Kodak"
+      },
+      {
+        "id": "peta",
+        "title": "PetaPixel: How Steve Sasson Invented the Digital Camera",
+        "url": "https://petapixel.com/how-steve-sasson-invented-the-digital-camera/"
+      },
+      {
+        "id": "sasson",
+        "title": "Wikipedia: Steven Sasson",
+        "url": "https://en.wikipedia.org/wiki/Steven_Sasson"
+      }
+    ],
+    "facts": [
+      {
+        "claim": "The Kodak camera of 1888 cost 25 dollars and held 100 pictures",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The Brownie of 1900 cost one dollar",
+        "sources": [
+          "global"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "Steven Sasson built the first digital camera at Kodak in 1975",
+        "sources": [
+          "ieee",
+          "global",
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "It weighed 3.6 kg and needed 23 seconds to store a picture of 0.01 megapixels",
+        "sources": [
+          "ieee",
+          "global"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "Kodak saw no market for it and he was not allowed to show it outside",
+        "sources": [
+          "ieee"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "Kodak had 145,300 workers in 1988",
+        "sources": [
+          "global"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "In 2010 it had 18,800",
+        "sources": [
+          "global"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "Kodak filed for bankruptcy on 19 January 2012",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "Its patents were sold for about 525 million dollars",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "It came out of bankruptcy in September 2013 and still exists",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "Steven Sasson was born in 1950 and was 25 in December 1975",
+        "sources": [
+          "sasson",
+          "peta"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The first person he photographed was lab technician Joy Marshall in December 1975; her face came out as static and she said: Needs work",
+        "sources": [
+          "ieee",
+          "peta"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "His boss gave him the choice between exposure control for movie cameras and the new charge-coupled device; nobody had asked him to build a camera",
+        "sources": [
+          "peta"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The lens came from a used parts bin of Kodak movie cameras; it had 16 AA batteries and a cassette recorder",
+        "sources": [
+          "ieee",
+          "peta"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "Managers asked why anybody would want to take a picture this way",
+        "sources": [
+          "peta"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The US patent was granted in 1978",
+        "sources": [
+          "ieee",
+          "peta"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "President Obama gave Sasson the National Medal of Technology and Innovation",
+        "sources": [
+          "sasson",
+          "peta"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The first portrait was not kept; the tape in the camera is blank",
+        "sources": [
+          "peta"
+        ],
+        "status": "established"
+      }
+    ],
+    "chapters": [],
+    "seo": {
+      "youtube": {
+        "title": "Kodak: The Company That Invented Its Own End | Urdu Hindi Documentary",
+        "titles": {
+          "search": "Kodak: The Company That Invented Its Own End | Urdu Hindi Documentary",
+          "plain": "Kodak: The Company That Invented Its Own End",
+          "question": "Kodak: The Company That Invented Its Own End | Urdu Hindi Documentary"
+        },
+        "description": "He built the world's first digital camera, and his own company hid it!\nKodak documentary in Urdu / Hindi: real facts, sources below.\n\nIn 1975 a 25-year-old engineer at Kodak built the first digital camera, though nobody had asked him to, and his own company hid it. This film follows Steven Sasson from that first blurred picture to the day Kodak went bankrupt.\n\nاس نے دنیا کا پہلا digital camera بنایا، اور اس کی اپنی company نے اسے چھپا دیا!\nउसने दुनिया का पहला डिजिटल कैमरा बनाया, और उसकी अपनी कंपनी ने उसे छुपा दिया!\n\nNarration: Urdu. Subtitles: English.\n\nWhich part surprised you most? Tell us in the comments.\nSubscribe to Bubu Noir for a new documentary every day.\n\nSources\n- IEEE Spectrum: The First Digital Camera: https://spectrum.ieee.org/first-digital-camera-history\n- Global News: Key events in the history of Eastman Kodak: https://globalnews.ca/news/195867/key-events-in-the-history-of-eastman-kodak-co\n- Wikipedia: Kodak: https://en.wikipedia.org/wiki/Kodak\n- PetaPixel: How Steve Sasson Invented the Digital Camera: https://petapixel.com/how-steve-sasson-invented-the-digital-camera/\n- Wikipedia: Steven Sasson: https://en.wikipedia.org/wiki/Steven_Sasson\n\n#Kodak #UrduDocumentary #Documentary #FirstDigitalCamera #StevenSasson\n\nPictures (Wikimedia Commons): Detroit Publishing Company, public domain; Ashburton Art Gallery and Museum, public domain; Aljawad, CC BY 3.0; Kodak, public domain; Boston Public Library, public domain; Unknown of the Eastman Kodak company, public domain; Paul Nadar, public domain; Panamitsu, CC BY 4.0; 多多123, CC BY 4.0; Wiley.andrew.r, CC0; lesanimaux_, CC BY 2.0",
+        "tags": [
+          "Kodak",
+          "Kodak documentary",
+          "Kodak urdu",
+          "Kodak hindi",
+          "kodak camera",
+          "kodak camera hindi",
+          "kodak story hindi",
+          "kodak first digital camera",
+          "first digital camera",
+          "Steven Sasson",
+          "George Eastman",
+          "business failure",
+          "bankruptcy story",
+          "rise and fall",
+          "Urdu documentary",
+          "documentary in Urdu",
+          "Business & Billionaires"
+        ],
+        "schedule": {
+          "platform": "youtube",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "youtube_shorts": {
+        "title": "Kodak: The Company That Invented Its Own End #Shorts",
+        "titles": {
+          "search": "Kodak: The Company That Invented Its Own End #Shorts",
+          "plain": "Kodak: The Company That Invented Its Own End",
+          "question": "Kodak: The Company That Invented Its Own End #Shorts"
+        },
+        "description": "He built the world's first digital camera, and his own company hid it!\nKodak documentary in Urdu / Hindi: real facts, sources below.\n\nWhich part surprised you most? Tell us in the comments.\n\nاس نے دنیا کا پہلا digital camera بنایا، اور اس کی اپنی company نے اسے چھپا دیا!\nउसने दुनिया का पहला डिजिटल कैमरा बनाया, और उसकी अपनी कंपनी ने उसे छुपा दिया!\n\nNarration: Urdu. Subtitles: English.\nSubscribe to Bubu Noir for a new documentary every day.\n\nSources\n- IEEE Spectrum: The First Digital Camera: https://spectrum.ieee.org/first-digital-camera-history\n- Global News: Key events in the history of Eastman Kodak: https://globalnews.ca/news/195867/key-events-in-the-history-of-eastman-kodak-co\n- Wikipedia: Kodak: https://en.wikipedia.org/wiki/Kodak\n- PetaPixel: How Steve Sasson Invented the Digital Camera: https://petapixel.com/how-steve-sasson-invented-the-digital-camera/\n- Wikipedia: Steven Sasson: https://en.wikipedia.org/wiki/Steven_Sasson\n\n#Shorts #Kodak #UrduDocumentary #FirstDigitalCamera\n\nPictures (Wikimedia Commons): Detroit Publishing Company, public domain; Ashburton Art Gallery and Museum, public domain; Aljawad, CC BY 3.0; Kodak, public domain; Boston Public Library, public domain; Unknown of the Eastman Kodak company, public domain; Paul Nadar, public domain; Panamitsu, CC BY 4.0; 多多123, CC BY 4.0; Wiley.andrew.r, CC0; lesanimaux_, CC BY 2.0",
+        "tags": [
+          "Kodak",
+          "Kodak documentary",
+          "Kodak urdu",
+          "Kodak hindi",
+          "kodak camera",
+          "kodak camera hindi",
+          "kodak story hindi",
+          "kodak first digital camera",
+          "first digital camera",
+          "Steven Sasson",
+          "George Eastman",
+          "business failure",
+          "bankruptcy story",
+          "rise and fall",
+          "Urdu documentary",
+          "documentary in Urdu",
+          "Business & Billionaires"
+        ],
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "youtube_shorts",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "tiktok": {
+        "caption": "Kodak: Needs Work | Part 1/6\n\nHe built the world's first digital camera, and his own company hid it!\nKodak documentary in Urdu / Hindi.\n\nWhich part surprised you most? Tell us in the comments.\nFollow so you do not miss Part 2: Nobody Asked Him.\n\n#Kodak #documentary #urdu #hindi #FirstDigitalCamera",
+        "min_spacing_hours": 1.5,
+        "daily_target": 8,
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "tiktok",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "instagram": {
+        "caption": "Usne duniya ka pehla digital camera banaya, aur uski apni company ne use chhupa diya! | Kodak: Needs Work | Part 1/6\n\nHe built the world's first digital camera, and his own company hid it!\nKodak documentary in Urdu / Hindi.\n\nاس نے دنیا کا پہلا digital camera بنایا، اور اس کی اپنی company نے اسے چھپا دیا!\nउसने दुनिया का पहला डिजिटल कैमरा बनाया, और उसकी अपनी कंपनी ने उसे छुपा दिया!\n\nIs kahani ka kaun sa hissa sab se ajeeb laga? Comment mein batao.\nFollow so you do not miss Part 2: Nobody Asked Him.\n\n#Kodak #documentary #urdu #hindi #FirstDigitalCamera",
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "instagram",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "facebook": {
+        "title": "Kodak: The Company That Invented Its Own End | Part 1/6",
+        "caption": "Usne duniya ka pehla digital camera banaya, aur uski apni company ne use chhupa diya!\n\nHe built the world's first digital camera, and his own company hid it!\nKodak documentary in Urdu / Hindi: real facts, sources below.\n\nIn 1975 a 25-year-old engineer at Kodak built the first digital camera, though nobody had asked him to, and his own company hid it. This film follows Steven Sasson from that first blurred picture to the day Kodak went bankrupt.\n\nIs kahani ka kaun sa hissa sab se ajeeb laga? Comment mein batao.\n\nاس نے دنیا کا پہلا digital camera بنایا، اور اس کی اپنی company نے اسے چھپا دیا!\nउसने दुनिया का पहला डिजिटल कैमरा बनाया, और उसकी अपनी कंपनी ने उसे छुपा दिया!\n\nNarration: Urdu. Subtitles: English.\n\nSources\n- IEEE Spectrum: The First Digital Camera: https://spectrum.ieee.org/first-digital-camera-history\n- Global News: Key events in the history of Eastman Kodak: https://globalnews.ca/news/195867/key-events-in-the-history-of-eastman-kodak-co\n- Wikipedia: Kodak: https://en.wikipedia.org/wiki/Kodak\n- PetaPixel: How Steve Sasson Invented the Digital Camera: https://petapixel.com/how-steve-sasson-invented-the-digital-camera/\n- Wikipedia: Steven Sasson: https://en.wikipedia.org/wiki/Steven_Sasson\n\n#Kodak #UrduDocumentary",
+        "aspect_ratio": "16:9 / 9:16",
+        "schedule": {
+          "platform": "facebook",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "style": "search",
+      "subject": "Kodak",
+      "searches": [
+        "kodak camera",
+        "kodak camera hindi",
+        "kodak story hindi",
+        "kodak first digital camera"
+      ],
+      "checks": [
+        {
+          "name": "The subject is in the title",
+          "passed": true
+        },
+        {
+          "name": "The title fits (100 characters)",
+          "passed": true
+        },
+        {
+          "name": "The subject is in the first two lines",
+          "passed": true
+        },
+        {
+          "name": "8 or more search tags, within 500 characters",
+          "passed": true
+        },
+        {
+          "name": "3 to 5 hashtags on YouTube",
+          "passed": true
+        },
+        {
+          "name": "No more hashtags than TikTok and Instagram allow",
+          "passed": true
+        },
+        {
+          "name": "No duplicate hashtags",
+          "passed": true
+        },
+        {
+          "name": "The subject is in the first words on TikTok and Instagram",
+          "passed": true
+        },
+        {
+          "name": "A question invites comments",
+          "passed": true
+        },
+        {
+          "name": "Sources are linked",
+          "passed": true
+        }
+      ]
+    },
+    "qc_passed": true,
+    "qc": {
+      "qc_passed": true,
+      "native_resolution": "1080x1920",
+      "output_resolution": "1080x1920",
+      "duration_seconds": 45.42,
+      "render_engine": "blender_3d",
+      "is_main_production": false,
+      "cinematic_3d_verified": true,
+      "data_graphics_present": false,
+      "checks": [
+        {
+          "name": "mp4_exists",
+          "passed": true,
+          "detail": "MP4 exists: /tmp/docv2/out/part-01/part-01.mp4",
+          "severity": "error"
+        },
+        {
+          "name": "file_size_max_100mb",
+          "passed": true,
+          "detail": "Size 38.20 MB; maximum 100 MB.",
+          "severity": "error"
+        },
+        {
+          "name": "duration_part_15_to_60_sec",
+          "passed": true,
+          "detail": "Detected 45.42s; required 15-60s.",
+          "severity": "error"
+        },
+        {
+          "name": "resolution",
+          "passed": true,
+          "detail": "Detected 1080x1920; required 1080x1920.",
+          "severity": "error"
+        },
+        {
+          "name": "fps_24",
+          "passed": true,
+          "detail": "Detected 24.00 FPS.",
+          "severity": "error"
+        },
+        {
+          "name": "audio_stream",
+          "passed": true,
+          "detail": "Audio stream present.",
+          "severity": "error"
+        },
+        {
+          "name": "narration_present",
+          "passed": true,
+          "detail": "Urdu narration present.",
+          "severity": "error"
+        },
+        {
+          "name": "background_music_present",
+          "passed": true,
+          "detail": "Background score present.",
+          "severity": "error"
+        },
+        {
+          "name": "thumbnail_present",
+          "passed": true,
+          "detail": "Thumbnail verified.",
+          "severity": "error"
+        },
+        {
+          "name": "subtitle_ur_vtt",
+          "passed": true,
+          "detail": "Present.",
+          "severity": "error"
+        },
+        {
+          "name": "credible_sources",
+          "passed": true,
+          "detail": "5 source URLs supplied; 1 from trusted domains. Requires 1+ sources, and 1 trusted for main films.",
+          "severity": "error"
+        },
+        {
+          "name": "seo_metadata",
+          "passed": true,
+          "detail": "YouTube SEO present.",
+          "severity": "error"
+        },
+        {
+          "name": "category_set",
+          "passed": true,
+          "detail": "Category: Business & Billionaires",
+          "severity": "error"
+        },
+        {
+          "name": "no_duplicate_production_id",
+          "passed": true,
+          "detail": "Production ID unique.",
+          "severity": "error"
+        },
+        {
+          "name": "cinematic_3d_verified",
+          "passed": true,
+          "detail": "Renderer=blender_3d; Blender shots=1/1; explicit verification=True.",
+          "severity": "error"
+        },
+        {
+          "name": "data_graphics_present",
+          "passed": true,
+          "detail": "Main documentary data graphics not verified.",
+          "severity": "error"
+        },
+        {
+          "name": "no_corrupted_frames",
+          "passed": true,
+          "detail": "1090 of 1090 frames decode cleanly",
+          "severity": "error"
+        },
+        {
+          "name": "no_black_screens",
+          "passed": true,
+          "detail": "No black screen of half a second or more",
+          "severity": "error"
+        },
+        {
+          "name": "animation_and_movement",
+          "passed": true,
+          "detail": "Picture never stands still for 2.5s",
+          "severity": "error"
+        },
+        {
+          "name": "visual_variety",
+          "passed": true,
+          "detail": "29 clearly different pictures",
+          "severity": "error"
+        },
+        {
+          "name": "audio_video_sync",
+          "passed": true,
+          "detail": "Sound and picture lengths differ by 0.02s",
+          "severity": "error"
+        },
+        {
+          "name": "no_silent_gaps",
+          "passed": true,
+          "detail": "No silent gaps",
+          "severity": "error"
+        },
+        {
+          "name": "loudness",
+          "passed": true,
+          "detail": "-10.2 LUFS",
+          "severity": "error"
+        },
+        {
+          "name": "caption_sync",
+          "passed": true,
+          "detail": "19 captions, 0 without speech, 0.0% of speech uncaptioned",
+          "severity": "error"
+        },
+        {
+          "name": "narration_clarity",
+          "passed": true,
+          "detail": "Checked on the whole documentary",
+          "severity": "error"
+        }
+      ],
+      "blocking_failure_count": 0
+    },
+    "script_origin": "curated",
+    "pictures": [
+      {
+        "title": "Eastman Kodak HQ 1900",
+        "credit": "Detroit Publishing Company, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Eastman_Kodak_HQ_1900.jpg"
+      },
+      {
+        "title": "Bobbie Barwell’s KODAK No.3 Autographic Camera, exhibition shot (cropped)",
+        "credit": "Ashburton Art Gallery and Museum, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Bobbie_Barwell%E2%80%99s_KODAK_No.3_Autographic_Camera,_exhibition_shot_(cropped).jpg"
+      },
+      {
+        "title": "Steve sasson",
+        "credit": "Aljawad, CC BY 3.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Steve_sasson.jpg"
+      },
+      {
+        "title": "Kodak Photography (1911) (ADVERT 123)",
+        "credit": "Kodak, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Kodak_Photography_(1911)_(ADVERT_123).jpeg"
+      },
+      {
+        "title": "Kodak Camera Center, Gatlinburg, Tenn, Highway 71",
+        "credit": "Boston Public Library, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Kodak_Camera_Center,_Gatlinburg,_Tenn,_Highway_71.jpg"
+      },
+      {
+        "title": "George Eastman filming Thomas Edison with a hand-held motion picture camera during the introduction of Kodacolor film at Eastman (f3baab2ae6624e3e8507e38e995ac8e5)",
+        "credit": "public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:George_Eastman_filming_Thomas_Edison_with_a_hand-held_motion_picture_camera_during_the_introduction_of_Kodacolor_film_at_Eastman_(f3baab2ae6624e3e8507e38e995ac8e5).jpg"
+      },
+      {
+        "title": "George Eastman showing Thomas Edison a hand-held motion picture camera during the introduction of Kodacolor film at Eastman's (d1245c7a985a4ee9b77c03142385b9ee)",
+        "credit": "public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:George_Eastman_showing_Thomas_Edison_a_hand-held_motion_picture_camera_during_the_introduction_of_Kodacolor_film_at_Eastman%27s_(d1245c7a985a4ee9b77c03142385b9ee).jpg"
+      },
+      {
+        "title": "No.3A Panoram Kodak",
+        "credit": "Unknown of the Eastman Kodak company, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:No.3A_Panoram_Kodak.png"
+      },
+      {
+        "title": "George Eastman founder of Eastman Kodak Company",
+        "credit": "Paul Nadar, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:George_Eastman_founder_of_Eastman_Kodak_Company.jpg"
+      },
+      {
+        "title": "Kodak battery",
+        "credit": "Panamitsu, CC BY 4.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Kodak_battery.jpg"
+      },
+      {
+        "title": "Kodak Brownie 127",
+        "credit": "多多123, CC BY 4.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Kodak_Brownie_127.jpg"
+      },
+      {
+        "title": "KodakUltramax400GrainScan01",
+        "credit": "Wiley.andrew.r, CC0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:KodakUltramax400GrainScan01.jpg"
+      },
+      {
+        "title": "Kodak castle - sign by Rock of Cashel",
+        "credit": "lesanimaux_, CC BY 2.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Kodak_castle_-_sign_by_Rock_of_Cashel.jpg"
+      }
+    ],
+    "series_topic_id": null,
+    "episode_id": null,
+    "part_number": null,
+    "total_parts": null,
+    "is_test_only": false,
+    "status": "ready_for_review",
+    "locked": false,
+    "publishing_enabled": false,
+    "publishing_triggered": false,
+    "submitted_at": "2026-12-31T19:21:34.267312+00:00",
+    "decision_history": []
+  },
+  {
+    "production_id": "doc2-20261231-business-bil-170d9266-part-02",
+    "main_production_id": "doc2-20261231-business-bil-170d9266",
+    "pack_id": "kodak-invented-its-own-end",
+    "mode": "clip",
+    "title": "Kodak: The Company That Invented Its Own End | Part 2/6",
+    "part": 2,
+    "parts": 6,
+    "on_screen_language": "English",
+    "summary": "In 1975 a 25-year-old engineer at Kodak built the first digital camera, though nobody had asked him to, and his own company hid it. This film follows Steven Sasson from that first blurred picture to the day Kodak went bankrupt.",
+    "language": "Urdu",
+    "category": "Business & Billionaires",
+    "category_slug": "business-billionaires",
+    "duration_seconds": 48.88,
+    "size_mb": 38.83,
+    "output_resolution": "1080x1920",
+    "native_resolution": "1080x1920",
+    "fps": 24,
+    "render_engine": "blender_3d",
+    "render_evidence": {
+      "software": "Blender 5.0.1",
+      "frames": 1173,
+      "machine_minutes": 3438
+    },
+    "video_path": "data/doc_v2/runs/doc2-20261231-business-bil-170d9266/part-02.mp4",
+    "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261231-business-bil-170d9266/part-02.mp4",
+    "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261231-business-bil-170d9266/part-02.jpg",
+    "subtitle_urls": {
+      "en_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261231-business-bil-170d9266/part-02_subtitles_en.vtt",
+      "ur_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261231-business-bil-170d9266/part-02_subtitles_ur.vtt",
+      "hi_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261231-business-bil-170d9266/part-02_subtitles_hi.vtt",
+      "ur_srt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261231-business-bil-170d9266/part-02_subtitles_ur.srt"
+    },
+    "audio": {
+      "engine": "edge-tts en-US-BrianMultilingualNeural",
+      "voice_narrated": true
+    },
+    "sources": [
+      {
+        "id": "ieee",
+        "title": "IEEE Spectrum: The First Digital Camera",
+        "url": "https://spectrum.ieee.org/first-digital-camera-history"
+      },
+      {
+        "id": "global",
+        "title": "Global News: Key events in the history of Eastman Kodak",
+        "url": "https://globalnews.ca/news/195867/key-events-in-the-history-of-eastman-kodak-co"
+      },
+      {
+        "id": "wiki",
+        "title": "Wikipedia: Kodak",
+        "url": "https://en.wikipedia.org/wiki/Kodak"
+      },
+      {
+        "id": "peta",
+        "title": "PetaPixel: How Steve Sasson Invented the Digital Camera",
+        "url": "https://petapixel.com/how-steve-sasson-invented-the-digital-camera/"
+      },
+      {
+        "id": "sasson",
+        "title": "Wikipedia: Steven Sasson",
+        "url": "https://en.wikipedia.org/wiki/Steven_Sasson"
+      }
+    ],
+    "facts": [
+      {
+        "claim": "The Kodak camera of 1888 cost 25 dollars and held 100 pictures",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The Brownie of 1900 cost one dollar",
+        "sources": [
+          "global"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "Steven Sasson built the first digital camera at Kodak in 1975",
+        "sources": [
+          "ieee",
+          "global",
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "It weighed 3.6 kg and needed 23 seconds to store a picture of 0.01 megapixels",
+        "sources": [
+          "ieee",
+          "global"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "Kodak saw no market for it and he was not allowed to show it outside",
+        "sources": [
+          "ieee"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "Kodak had 145,300 workers in 1988",
+        "sources": [
+          "global"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "In 2010 it had 18,800",
+        "sources": [
+          "global"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "Kodak filed for bankruptcy on 19 January 2012",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "Its patents were sold for about 525 million dollars",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "It came out of bankruptcy in September 2013 and still exists",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "Steven Sasson was born in 1950 and was 25 in December 1975",
+        "sources": [
+          "sasson",
+          "peta"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The first person he photographed was lab technician Joy Marshall in December 1975; her face came out as static and she said: Needs work",
+        "sources": [
+          "ieee",
+          "peta"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "His boss gave him the choice between exposure control for movie cameras and the new charge-coupled device; nobody had asked him to build a camera",
+        "sources": [
+          "peta"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The lens came from a used parts bin of Kodak movie cameras; it had 16 AA batteries and a cassette recorder",
+        "sources": [
+          "ieee",
+          "peta"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "Managers asked why anybody would want to take a picture this way",
+        "sources": [
+          "peta"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The US patent was granted in 1978",
+        "sources": [
+          "ieee",
+          "peta"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "President Obama gave Sasson the National Medal of Technology and Innovation",
+        "sources": [
+          "sasson",
+          "peta"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The first portrait was not kept; the tape in the camera is blank",
+        "sources": [
+          "peta"
+        ],
+        "status": "established"
+      }
+    ],
+    "chapters": [],
+    "seo": {
+      "youtube": {
+        "title": "Kodak: The Company That Invented Its Own End | Urdu Hindi Documentary",
+        "titles": {
+          "search": "Kodak: The Company That Invented Its Own End | Urdu Hindi Documentary",
+          "plain": "Kodak: The Company That Invented Its Own End",
+          "question": "Kodak: The Company That Invented Its Own End | Urdu Hindi Documentary"
+        },
+        "description": "Nobody had even asked Sasson to build this camera.\nKodak documentary in Urdu / Hindi: real facts, sources below.\n\nIn 1975 a 25-year-old engineer at Kodak built the first digital camera, though nobody had asked him to, and his own company hid it. This film follows Steven Sasson from that first blurred picture to the day Kodak went bankrupt.\n\nیہ camera بنانے کو Sasson سے کسی نے کہا ہی نہیں تھا۔\nये कैमरा बनाने को सैसन से किसी ने कहा ही नहीं था।\n\nNarration: Urdu. Subtitles: English.\n\nWhich part surprised you most? Tell us in the comments.\nSubscribe to Bubu Noir for a new documentary every day.\n\nSources\n- IEEE Spectrum: The First Digital Camera: https://spectrum.ieee.org/first-digital-camera-history\n- Global News: Key events in the history of Eastman Kodak: https://globalnews.ca/news/195867/key-events-in-the-history-of-eastman-kodak-co\n- Wikipedia: Kodak: https://en.wikipedia.org/wiki/Kodak\n- PetaPixel: How Steve Sasson Invented the Digital Camera: https://petapixel.com/how-steve-sasson-invented-the-digital-camera/\n- Wikipedia: Steven Sasson: https://en.wikipedia.org/wiki/Steven_Sasson\n\n#Kodak #UrduDocumentary #Documentary #FirstDigitalCamera #StevenSasson\n\nPictures (Wikimedia Commons): Detroit Publishing Company, public domain; Ashburton Art Gallery and Museum, public domain; Aljawad, CC BY 3.0; Kodak, public domain; Boston Public Library, public domain; Unknown of the Eastman Kodak company, public domain; Paul Nadar, public domain; Panamitsu, CC BY 4.0; 多多123, CC BY 4.0; Wiley.andrew.r, CC0; lesanimaux_, CC BY 2.0",
+        "tags": [
+          "Kodak",
+          "Kodak documentary",
+          "Kodak urdu",
+          "Kodak hindi",
+          "kodak camera",
+          "kodak camera hindi",
+          "kodak story hindi",
+          "kodak first digital camera",
+          "first digital camera",
+          "Steven Sasson",
+          "George Eastman",
+          "business failure",
+          "bankruptcy story",
+          "rise and fall",
+          "Urdu documentary",
+          "documentary in Urdu",
+          "Business & Billionaires"
+        ],
+        "schedule": {
+          "platform": "youtube",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "youtube_shorts": {
+        "title": "Kodak: The Company That Invented Its Own End #Shorts",
+        "titles": {
+          "search": "Kodak: The Company That Invented Its Own End #Shorts",
+          "plain": "Kodak: The Company That Invented Its Own End",
+          "question": "Kodak: The Company That Invented Its Own End #Shorts"
+        },
+        "description": "Nobody had even asked Sasson to build this camera.\nKodak documentary in Urdu / Hindi: real facts, sources below.\n\nWhich part surprised you most? Tell us in the comments.\n\nیہ camera بنانے کو Sasson سے کسی نے کہا ہی نہیں تھا۔\nये कैमरा बनाने को सैसन से किसी ने कहा ही नहीं था।\n\nNarration: Urdu. Subtitles: English.\nSubscribe to Bubu Noir for a new documentary every day.\n\nSources\n- IEEE Spectrum: The First Digital Camera: https://spectrum.ieee.org/first-digital-camera-history\n- Global News: Key events in the history of Eastman Kodak: https://globalnews.ca/news/195867/key-events-in-the-history-of-eastman-kodak-co\n- Wikipedia: Kodak: https://en.wikipedia.org/wiki/Kodak\n- PetaPixel: How Steve Sasson Invented the Digital Camera: https://petapixel.com/how-steve-sasson-invented-the-digital-camera/\n- Wikipedia: Steven Sasson: https://en.wikipedia.org/wiki/Steven_Sasson\n\n#Shorts #Kodak #UrduDocumentary #FirstDigitalCamera\n\nPictures (Wikimedia Commons): Detroit Publishing Company, public domain; Ashburton Art Gallery and Museum, public domain; Aljawad, CC BY 3.0; Kodak, public domain; Boston Public Library, public domain; Unknown of the Eastman Kodak company, public domain; Paul Nadar, public domain; Panamitsu, CC BY 4.0; 多多123, CC BY 4.0; Wiley.andrew.r, CC0; lesanimaux_, CC BY 2.0",
+        "tags": [
+          "Kodak",
+          "Kodak documentary",
+          "Kodak urdu",
+          "Kodak hindi",
+          "kodak camera",
+          "kodak camera hindi",
+          "kodak story hindi",
+          "kodak first digital camera",
+          "first digital camera",
+          "Steven Sasson",
+          "George Eastman",
+          "business failure",
+          "bankruptcy story",
+          "rise and fall",
+          "Urdu documentary",
+          "documentary in Urdu",
+          "Business & Billionaires"
+        ],
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "youtube_shorts",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "tiktok": {
+        "caption": "Kodak: Nobody Asked Him | Part 2/6\n\nNobody had even asked Sasson to build this camera.\nKodak documentary in Urdu / Hindi.\n\nWhich part surprised you most? Tell us in the comments.\nFollow so you do not miss Part 3: The Money Was in the Film.\n\n#Kodak #documentary #urdu #hindi #FirstDigitalCamera",
+        "min_spacing_hours": 1.5,
+        "daily_target": 8,
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "tiktok",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "instagram": {
+        "caption": "Yeh camera banaane ko Sasson se kisi ne kaha hi nahi tha. | Kodak: Nobody Asked Him | Part 2/6\n\nNobody had even asked Sasson to build this camera.\nKodak documentary in Urdu / Hindi.\n\nیہ camera بنانے کو Sasson سے کسی نے کہا ہی نہیں تھا۔\nये कैमरा बनाने को सैसन से किसी ने कहा ही नहीं था।\n\nAap yeh kis shehar se dekh rahe hain? Comment mein batao.\nFollow so you do not miss Part 3: The Money Was in the Film.\n\n#Kodak #documentary #urdu #hindi #FirstDigitalCamera",
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "instagram",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "facebook": {
+        "title": "Kodak: The Company That Invented Its Own End | Part 2/6",
+        "caption": "Yeh camera banaane ko Sasson se kisi ne kaha hi nahi tha.\n\nNobody had even asked Sasson to build this camera.\nKodak documentary in Urdu / Hindi: real facts, sources below.\n\nIn 1975 a 25-year-old engineer at Kodak built the first digital camera, though nobody had asked him to, and his own company hid it. This film follows Steven Sasson from that first blurred picture to the day Kodak went bankrupt.\n\nAap yeh kis shehar se dekh rahe hain? Comment mein batao.\n\nیہ camera بنانے کو Sasson سے کسی نے کہا ہی نہیں تھا۔\nये कैमरा बनाने को सैसन से किसी ने कहा ही नहीं था।\n\nNarration: Urdu. Subtitles: English.\n\nSources\n- IEEE Spectrum: The First Digital Camera: https://spectrum.ieee.org/first-digital-camera-history\n- Global News: Key events in the history of Eastman Kodak: https://globalnews.ca/news/195867/key-events-in-the-history-of-eastman-kodak-co\n- Wikipedia: Kodak: https://en.wikipedia.org/wiki/Kodak\n- PetaPixel: How Steve Sasson Invented the Digital Camera: https://petapixel.com/how-steve-sasson-invented-the-digital-camera/\n- Wikipedia: Steven Sasson: https://en.wikipedia.org/wiki/Steven_Sasson\n\n#Kodak #UrduDocumentary",
+        "aspect_ratio": "16:9 / 9:16",
+        "schedule": {
+          "platform": "facebook",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "style": "search",
+      "subject": "Kodak",
+      "searches": [
+        "kodak camera",
+        "kodak camera hindi",
+        "kodak story hindi",
+        "kodak first digital camera"
+      ],
+      "checks": [
+        {
+          "name": "The subject is in the title",
+          "passed": true
+        },
+        {
+          "name": "The title fits (100 characters)",
+          "passed": true
+        },
+        {
+          "name": "The subject is in the first two lines",
+          "passed": true
+        },
+        {
+          "name": "8 or more search tags, within 500 characters",
+          "passed": true
+        },
+        {
+          "name": "3 to 5 hashtags on YouTube",
+          "passed": true
+        },
+        {
+          "name": "No more hashtags than TikTok and Instagram allow",
+          "passed": true
+        },
+        {
+          "name": "No duplicate hashtags",
+          "passed": true
+        },
+        {
+          "name": "The subject is in the first words on TikTok and Instagram",
+          "passed": true
+        },
+        {
+          "name": "A question invites comments",
+          "passed": true
+        },
+        {
+          "name": "Sources are linked",
+          "passed": true
+        }
+      ]
+    },
+    "qc_passed": true,
+    "qc": {
+      "qc_passed": true,
+      "native_resolution": "1080x1920",
+      "output_resolution": "1080x1920",
+      "duration_seconds": 48.88,
+      "render_engine": "blender_3d",
+      "is_main_production": false,
+      "cinematic_3d_verified": true,
+      "data_graphics_present": false,
+      "checks": [
+        {
+          "name": "mp4_exists",
+          "passed": true,
+          "detail": "MP4 exists: /tmp/docv2/out/part-02/part-02.mp4",
+          "severity": "error"
+        },
+        {
+          "name": "file_size_max_100mb",
+          "passed": true,
+          "detail": "Size 38.83 MB; maximum 100 MB.",
+          "severity": "error"
+        },
+        {
+          "name": "duration_part_15_to_60_sec",
+          "passed": true,
+          "detail": "Detected 48.88s; required 15-60s.",
+          "severity": "error"
+        },
+        {
+          "name": "resolution",
+          "passed": true,
+          "detail": "Detected 1080x1920; required 1080x1920.",
+          "severity": "error"
+        },
+        {
+          "name": "fps_24",
+          "passed": true,
+          "detail": "Detected 24.00 FPS.",
+          "severity": "error"
+        },
+        {
+          "name": "audio_stream",
+          "passed": true,
+          "detail": "Audio stream present.",
+          "severity": "error"
+        },
+        {
+          "name": "narration_present",
+          "passed": true,
+          "detail": "Urdu narration present.",
+          "severity": "error"
+        },
+        {
+          "name": "background_music_present",
+          "passed": true,
+          "detail": "Background score present.",
+          "severity": "error"
+        },
+        {
+          "name": "thumbnail_present",
+          "passed": true,
+          "detail": "Thumbnail verified.",
+          "severity": "error"
+        },
+        {
+          "name": "subtitle_ur_vtt",
+          "passed": true,
+          "detail": "Present.",
+          "severity": "error"
+        },
+        {
+          "name": "credible_sources",
+          "passed": true,
+          "detail": "5 source URLs supplied; 1 from trusted domains. Requires 1+ sources, and 1 trusted for main films.",
+          "severity": "error"
+        },
+        {
+          "name": "seo_metadata",
+          "passed": true,
+          "detail": "YouTube SEO present.",
+          "severity": "error"
+        },
+        {
+          "name": "category_set",
+          "passed": true,
+          "detail": "Category: Business & Billionaires",
+          "severity": "error"
+        },
+        {
+          "name": "no_duplicate_production_id",
+          "passed": true,
+          "detail": "Production ID unique.",
+          "severity": "error"
+        },
+        {
+          "name": "cinematic_3d_verified",
+          "passed": true,
+          "detail": "Renderer=blender_3d; Blender shots=1/1; explicit verification=True.",
+          "severity": "error"
+        },
+        {
+          "name": "data_graphics_present",
+          "passed": true,
+          "detail": "Main documentary data graphics not verified.",
+          "severity": "error"
+        },
+        {
+          "name": "no_corrupted_frames",
+          "passed": true,
+          "detail": "1173 of 1173 frames decode cleanly",
+          "severity": "error"
+        },
+        {
+          "name": "no_black_screens",
+          "passed": true,
+          "detail": "No black screen of half a second or more",
+          "severity": "error"
+        },
+        {
+          "name": "animation_and_movement",
+          "passed": true,
+          "detail": "Picture never stands still for 2.5s",
+          "severity": "error"
+        },
+        {
+          "name": "visual_variety",
+          "passed": true,
+          "detail": "40 clearly different pictures",
+          "severity": "error"
+        },
+        {
+          "name": "audio_video_sync",
+          "passed": true,
+          "detail": "Sound and picture lengths differ by 0.00s",
+          "severity": "error"
+        },
+        {
+          "name": "no_silent_gaps",
+          "passed": true,
+          "detail": "No silent gaps",
+          "severity": "error"
+        },
+        {
+          "name": "loudness",
+          "passed": true,
+          "detail": "-10.1 LUFS",
+          "severity": "error"
+        },
+        {
+          "name": "caption_sync",
+          "passed": true,
+          "detail": "22 captions, 0 without speech, 0.0% of speech uncaptioned",
+          "severity": "error"
+        },
+        {
+          "name": "narration_clarity",
+          "passed": true,
+          "detail": "Checked on the whole documentary",
+          "severity": "error"
+        }
+      ],
+      "blocking_failure_count": 0
+    },
+    "script_origin": "curated",
+    "pictures": [
+      {
+        "title": "Eastman Kodak HQ 1900",
+        "credit": "Detroit Publishing Company, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Eastman_Kodak_HQ_1900.jpg"
+      },
+      {
+        "title": "Bobbie Barwell’s KODAK No.3 Autographic Camera, exhibition shot (cropped)",
+        "credit": "Ashburton Art Gallery and Museum, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Bobbie_Barwell%E2%80%99s_KODAK_No.3_Autographic_Camera,_exhibition_shot_(cropped).jpg"
+      },
+      {
+        "title": "Steve sasson",
+        "credit": "Aljawad, CC BY 3.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Steve_sasson.jpg"
+      },
+      {
+        "title": "Kodak Photography (1911) (ADVERT 123)",
+        "credit": "Kodak, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Kodak_Photography_(1911)_(ADVERT_123).jpeg"
+      },
+      {
+        "title": "Kodak Camera Center, Gatlinburg, Tenn, Highway 71",
+        "credit": "Boston Public Library, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Kodak_Camera_Center,_Gatlinburg,_Tenn,_Highway_71.jpg"
+      },
+      {
+        "title": "George Eastman filming Thomas Edison with a hand-held motion picture camera during the introduction of Kodacolor film at Eastman (f3baab2ae6624e3e8507e38e995ac8e5)",
+        "credit": "public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:George_Eastman_filming_Thomas_Edison_with_a_hand-held_motion_picture_camera_during_the_introduction_of_Kodacolor_film_at_Eastman_(f3baab2ae6624e3e8507e38e995ac8e5).jpg"
+      },
+      {
+        "title": "George Eastman showing Thomas Edison a hand-held motion picture camera during the introduction of Kodacolor film at Eastman's (d1245c7a985a4ee9b77c03142385b9ee)",
+        "credit": "public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:George_Eastman_showing_Thomas_Edison_a_hand-held_motion_picture_camera_during_the_introduction_of_Kodacolor_film_at_Eastman%27s_(d1245c7a985a4ee9b77c03142385b9ee).jpg"
+      },
+      {
+        "title": "No.3A Panoram Kodak",
+        "credit": "Unknown of the Eastman Kodak company, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:No.3A_Panoram_Kodak.png"
+      },
+      {
+        "title": "George Eastman founder of Eastman Kodak Company",
+        "credit": "Paul Nadar, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:George_Eastman_founder_of_Eastman_Kodak_Company.jpg"
+      },
+      {
+        "title": "Kodak battery",
+        "credit": "Panamitsu, CC BY 4.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Kodak_battery.jpg"
+      },
+      {
+        "title": "Kodak Brownie 127",
+        "credit": "多多123, CC BY 4.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Kodak_Brownie_127.jpg"
+      },
+      {
+        "title": "KodakUltramax400GrainScan01",
+        "credit": "Wiley.andrew.r, CC0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:KodakUltramax400GrainScan01.jpg"
+      },
+      {
+        "title": "Kodak castle - sign by Rock of Cashel",
+        "credit": "lesanimaux_, CC BY 2.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Kodak_castle_-_sign_by_Rock_of_Cashel.jpg"
+      }
+    ],
+    "series_topic_id": null,
+    "episode_id": null,
+    "part_number": null,
+    "total_parts": null,
+    "is_test_only": false,
+    "status": "ready_for_review",
+    "locked": false,
+    "publishing_enabled": false,
+    "publishing_triggered": false,
+    "submitted_at": "2026-12-31T19:21:34.297424+00:00",
+    "decision_history": []
+  },
+  {
+    "production_id": "doc2-20261231-business-bil-170d9266-part-03",
+    "main_production_id": "doc2-20261231-business-bil-170d9266",
+    "pack_id": "kodak-invented-its-own-end",
+    "mode": "clip",
+    "title": "Kodak: The Company That Invented Its Own End | Part 3/6",
+    "part": 3,
+    "parts": 6,
+    "on_screen_language": "English",
+    "summary": "In 1975 a 25-year-old engineer at Kodak built the first digital camera, though nobody had asked him to, and his own company hid it. This film follows Steven Sasson from that first blurred picture to the day Kodak went bankrupt.",
+    "language": "Urdu",
+    "category": "Business & Billionaires",
+    "category_slug": "business-billionaires",
+    "duration_seconds": 22.5,
+    "size_mb": 20.43,
+    "output_resolution": "1080x1920",
+    "native_resolution": "1080x1920",
+    "fps": 24,
+    "render_engine": "blender_3d",
+    "render_evidence": {
+      "software": "Blender 5.0.1",
+      "frames": 540,
+      "machine_minutes": 3438
+    },
+    "video_path": "data/doc_v2/runs/doc2-20261231-business-bil-170d9266/part-03.mp4",
+    "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261231-business-bil-170d9266/part-03.mp4",
+    "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261231-business-bil-170d9266/part-03.jpg",
+    "subtitle_urls": {
+      "en_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261231-business-bil-170d9266/part-03_subtitles_en.vtt",
+      "ur_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261231-business-bil-170d9266/part-03_subtitles_ur.vtt",
+      "hi_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261231-business-bil-170d9266/part-03_subtitles_hi.vtt",
+      "ur_srt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261231-business-bil-170d9266/part-03_subtitles_ur.srt"
+    },
+    "audio": {
+      "engine": "edge-tts en-US-BrianMultilingualNeural",
+      "voice_narrated": true
+    },
+    "sources": [
+      {
+        "id": "ieee",
+        "title": "IEEE Spectrum: The First Digital Camera",
+        "url": "https://spectrum.ieee.org/first-digital-camera-history"
+      },
+      {
+        "id": "global",
+        "title": "Global News: Key events in the history of Eastman Kodak",
+        "url": "https://globalnews.ca/news/195867/key-events-in-the-history-of-eastman-kodak-co"
+      },
+      {
+        "id": "wiki",
+        "title": "Wikipedia: Kodak",
+        "url": "https://en.wikipedia.org/wiki/Kodak"
+      },
+      {
+        "id": "peta",
+        "title": "PetaPixel: How Steve Sasson Invented the Digital Camera",
+        "url": "https://petapixel.com/how-steve-sasson-invented-the-digital-camera/"
+      },
+      {
+        "id": "sasson",
+        "title": "Wikipedia: Steven Sasson",
+        "url": "https://en.wikipedia.org/wiki/Steven_Sasson"
+      }
+    ],
+    "facts": [
+      {
+        "claim": "The Kodak camera of 1888 cost 25 dollars and held 100 pictures",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The Brownie of 1900 cost one dollar",
+        "sources": [
+          "global"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "Steven Sasson built the first digital camera at Kodak in 1975",
+        "sources": [
+          "ieee",
+          "global",
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "It weighed 3.6 kg and needed 23 seconds to store a picture of 0.01 megapixels",
+        "sources": [
+          "ieee",
+          "global"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "Kodak saw no market for it and he was not allowed to show it outside",
+        "sources": [
+          "ieee"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "Kodak had 145,300 workers in 1988",
+        "sources": [
+          "global"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "In 2010 it had 18,800",
+        "sources": [
+          "global"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "Kodak filed for bankruptcy on 19 January 2012",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "Its patents were sold for about 525 million dollars",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "It came out of bankruptcy in September 2013 and still exists",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "Steven Sasson was born in 1950 and was 25 in December 1975",
+        "sources": [
+          "sasson",
+          "peta"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The first person he photographed was lab technician Joy Marshall in December 1975; her face came out as static and she said: Needs work",
+        "sources": [
+          "ieee",
+          "peta"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "His boss gave him the choice between exposure control for movie cameras and the new charge-coupled device; nobody had asked him to build a camera",
+        "sources": [
+          "peta"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The lens came from a used parts bin of Kodak movie cameras; it had 16 AA batteries and a cassette recorder",
+        "sources": [
+          "ieee",
+          "peta"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "Managers asked why anybody would want to take a picture this way",
+        "sources": [
+          "peta"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The US patent was granted in 1978",
+        "sources": [
+          "ieee",
+          "peta"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "President Obama gave Sasson the National Medal of Technology and Innovation",
+        "sources": [
+          "sasson",
+          "peta"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The first portrait was not kept; the tape in the camera is blank",
+        "sources": [
+          "peta"
+        ],
+        "status": "established"
+      }
+    ],
+    "chapters": [],
+    "seo": {
+      "youtube": {
+        "title": "Kodak: The Company That Invented Its Own End | Urdu Hindi Documentary",
+        "titles": {
+          "search": "Kodak: The Company That Invented Its Own End | Urdu Hindi Documentary",
+          "plain": "Kodak: The Company That Invented Its Own End",
+          "question": "Kodak: The Company That Invented Its Own End | Urdu Hindi Documentary"
+        },
+        "description": "Every wedding, every birthday, every trip put money in Kodak's pocket.\nKodak documentary in Urdu / Hindi: real facts, sources below.\n\nIn 1975 a 25-year-old engineer at Kodak built the first digital camera, though nobody had asked him to, and his own company hid it. This film follows Steven Sasson from that first blurred picture to the day Kodak went bankrupt.\n\nہر شادی، ہر birthday، ہر سفر پر پیسے Kodak کی جیب میں جاتے۔\nहर शादी, हर बर्थडे, हर सफ़र पर पैसे कोडैक की जेब में जाते।\n\nNarration: Urdu. Subtitles: English.\n\nWhich part surprised you most? Tell us in the comments.\nSubscribe to Bubu Noir for a new documentary every day.\n\nSources\n- IEEE Spectrum: The First Digital Camera: https://spectrum.ieee.org/first-digital-camera-history\n- Global News: Key events in the history of Eastman Kodak: https://globalnews.ca/news/195867/key-events-in-the-history-of-eastman-kodak-co\n- Wikipedia: Kodak: https://en.wikipedia.org/wiki/Kodak\n- PetaPixel: How Steve Sasson Invented the Digital Camera: https://petapixel.com/how-steve-sasson-invented-the-digital-camera/\n- Wikipedia: Steven Sasson: https://en.wikipedia.org/wiki/Steven_Sasson\n\n#Kodak #UrduDocumentary #Documentary #FirstDigitalCamera #StevenSasson\n\nPictures (Wikimedia Commons): Detroit Publishing Company, public domain; Ashburton Art Gallery and Museum, public domain; Aljawad, CC BY 3.0; Kodak, public domain; Boston Public Library, public domain; Unknown of the Eastman Kodak company, public domain; Paul Nadar, public domain; Panamitsu, CC BY 4.0; 多多123, CC BY 4.0; Wiley.andrew.r, CC0; lesanimaux_, CC BY 2.0",
+        "tags": [
+          "Kodak",
+          "Kodak documentary",
+          "Kodak urdu",
+          "Kodak hindi",
+          "kodak camera",
+          "kodak camera hindi",
+          "kodak story hindi",
+          "kodak first digital camera",
+          "first digital camera",
+          "Steven Sasson",
+          "George Eastman",
+          "business failure",
+          "bankruptcy story",
+          "rise and fall",
+          "Urdu documentary",
+          "documentary in Urdu",
+          "Business & Billionaires"
+        ],
+        "schedule": {
+          "platform": "youtube",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "youtube_shorts": {
+        "title": "Kodak: The Company That Invented Its Own End #Shorts",
+        "titles": {
+          "search": "Kodak: The Company That Invented Its Own End #Shorts",
+          "plain": "Kodak: The Company That Invented Its Own End",
+          "question": "Kodak: The Company That Invented Its Own End #Shorts"
+        },
+        "description": "Every wedding, every birthday, every trip put money in Kodak's pocket.\nKodak documentary in Urdu / Hindi: real facts, sources below.\n\nWhich part surprised you most? Tell us in the comments.\n\nہر شادی، ہر birthday، ہر سفر پر پیسے Kodak کی جیب میں جاتے۔\nहर शादी, हर बर्थडे, हर सफ़र पर पैसे कोडैक की जेब में जाते।\n\nNarration: Urdu. Subtitles: English.\nSubscribe to Bubu Noir for a new documentary every day.\n\nSources\n- IEEE Spectrum: The First Digital Camera: https://spectrum.ieee.org/first-digital-camera-history\n- Global News: Key events in the history of Eastman Kodak: https://globalnews.ca/news/195867/key-events-in-the-history-of-eastman-kodak-co\n- Wikipedia: Kodak: https://en.wikipedia.org/wiki/Kodak\n- PetaPixel: How Steve Sasson Invented the Digital Camera: https://petapixel.com/how-steve-sasson-invented-the-digital-camera/\n- Wikipedia: Steven Sasson: https://en.wikipedia.org/wiki/Steven_Sasson\n\n#Shorts #Kodak #UrduDocumentary #FirstDigitalCamera\n\nPictures (Wikimedia Commons): Detroit Publishing Company, public domain; Ashburton Art Gallery and Museum, public domain; Aljawad, CC BY 3.0; Kodak, public domain; Boston Public Library, public domain; Unknown of the Eastman Kodak company, public domain; Paul Nadar, public domain; Panamitsu, CC BY 4.0; 多多123, CC BY 4.0; Wiley.andrew.r, CC0; lesanimaux_, CC BY 2.0",
+        "tags": [
+          "Kodak",
+          "Kodak documentary",
+          "Kodak urdu",
+          "Kodak hindi",
+          "kodak camera",
+          "kodak camera hindi",
+          "kodak story hindi",
+          "kodak first digital camera",
+          "first digital camera",
+          "Steven Sasson",
+          "George Eastman",
+          "business failure",
+          "bankruptcy story",
+          "rise and fall",
+          "Urdu documentary",
+          "documentary in Urdu",
+          "Business & Billionaires"
+        ],
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "youtube_shorts",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "tiktok": {
+        "caption": "Kodak: The Money Was in the Film | Part 3/6\n\nEvery wedding, every birthday, every trip put money in Kodak's pocket.\nKodak documentary in Urdu / Hindi.\n\nWhich part surprised you most? Tell us in the comments.\nFollow so you do not miss Part 4: Who Would Want This?.\n\n#Kodak #documentary #urdu #hindi #FirstDigitalCamera",
+        "min_spacing_hours": 1.5,
+        "daily_target": 8,
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "tiktok",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "instagram": {
+        "caption": "Har shaadi, har birthday, har safar par paise Kodak ki jeb mein jaate. | Kodak: The Money Was in the Film | Part 3/6\n\nEvery wedding, every birthday, every trip put money in Kodak's pocket.\nKodak documentary in Urdu / Hindi.\n\nہر شادی، ہر birthday، ہر سفر پر پیسے Kodak کی جیب میں جاتے۔\nहर शादी, हर बर्थडे, हर सफ़र पर पैसे कोडैक की जेब में जाते।\n\nKya aap ko yeh pehle se pata tha? Comment mein batao.\nFollow so you do not miss Part 4: Who Would Want This?.\n\n#Kodak #documentary #urdu #hindi #FirstDigitalCamera",
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "instagram",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "facebook": {
+        "title": "Kodak: The Company That Invented Its Own End | Part 3/6",
+        "caption": "Har shaadi, har birthday, har safar par paise Kodak ki jeb mein jaate.\n\nEvery wedding, every birthday, every trip put money in Kodak's pocket.\nKodak documentary in Urdu / Hindi: real facts, sources below.\n\nIn 1975 a 25-year-old engineer at Kodak built the first digital camera, though nobody had asked him to, and his own company hid it. This film follows Steven Sasson from that first blurred picture to the day Kodak went bankrupt.\n\nKya aap ko yeh pehle se pata tha? Comment mein batao.\n\nہر شادی، ہر birthday، ہر سفر پر پیسے Kodak کی جیب میں جاتے۔\nहर शादी, हर बर्थडे, हर सफ़र पर पैसे कोडैक की जेब में जाते।\n\nNarration: Urdu. Subtitles: English.\n\nSources\n- IEEE Spectrum: The First Digital Camera: https://spectrum.ieee.org/first-digital-camera-history\n- Global News: Key events in the history of Eastman Kodak: https://globalnews.ca/news/195867/key-events-in-the-history-of-eastman-kodak-co\n- Wikipedia: Kodak: https://en.wikipedia.org/wiki/Kodak\n- PetaPixel: How Steve Sasson Invented the Digital Camera: https://petapixel.com/how-steve-sasson-invented-the-digital-camera/\n- Wikipedia: Steven Sasson: https://en.wikipedia.org/wiki/Steven_Sasson\n\n#Kodak #UrduDocumentary",
+        "aspect_ratio": "16:9 / 9:16",
+        "schedule": {
+          "platform": "facebook",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "style": "search",
+      "subject": "Kodak",
+      "searches": [
+        "kodak camera",
+        "kodak camera hindi",
+        "kodak story hindi",
+        "kodak first digital camera"
+      ],
+      "checks": [
+        {
+          "name": "The subject is in the title",
+          "passed": true
+        },
+        {
+          "name": "The title fits (100 characters)",
+          "passed": true
+        },
+        {
+          "name": "The subject is in the first two lines",
+          "passed": true
+        },
+        {
+          "name": "8 or more search tags, within 500 characters",
+          "passed": true
+        },
+        {
+          "name": "3 to 5 hashtags on YouTube",
+          "passed": true
+        },
+        {
+          "name": "No more hashtags than TikTok and Instagram allow",
+          "passed": true
+        },
+        {
+          "name": "No duplicate hashtags",
+          "passed": true
+        },
+        {
+          "name": "The subject is in the first words on TikTok and Instagram",
+          "passed": true
+        },
+        {
+          "name": "A question invites comments",
+          "passed": true
+        },
+        {
+          "name": "Sources are linked",
+          "passed": true
+        }
+      ]
+    },
+    "qc_passed": true,
+    "qc": {
+      "qc_passed": true,
+      "native_resolution": "1080x1920",
+      "output_resolution": "1080x1920",
+      "duration_seconds": 22.5,
+      "render_engine": "blender_3d",
+      "is_main_production": false,
+      "cinematic_3d_verified": true,
+      "data_graphics_present": false,
+      "checks": [
+        {
+          "name": "mp4_exists",
+          "passed": true,
+          "detail": "MP4 exists: /tmp/docv2/out/part-03/part-03.mp4",
+          "severity": "error"
+        },
+        {
+          "name": "file_size_max_100mb",
+          "passed": true,
+          "detail": "Size 20.43 MB; maximum 100 MB.",
+          "severity": "error"
+        },
+        {
+          "name": "duration_part_15_to_60_sec",
+          "passed": true,
+          "detail": "Detected 22.50s; required 15-60s.",
+          "severity": "error"
+        },
+        {
+          "name": "resolution",
+          "passed": true,
+          "detail": "Detected 1080x1920; required 1080x1920.",
+          "severity": "error"
+        },
+        {
+          "name": "fps_24",
+          "passed": true,
+          "detail": "Detected 24.00 FPS.",
+          "severity": "error"
+        },
+        {
+          "name": "audio_stream",
+          "passed": true,
+          "detail": "Audio stream present.",
+          "severity": "error"
+        },
+        {
+          "name": "narration_present",
+          "passed": true,
+          "detail": "Urdu narration present.",
+          "severity": "error"
+        },
+        {
+          "name": "background_music_present",
+          "passed": true,
+          "detail": "Background score present.",
+          "severity": "error"
+        },
+        {
+          "name": "thumbnail_present",
+          "passed": true,
+          "detail": "Thumbnail verified.",
+          "severity": "error"
+        },
+        {
+          "name": "subtitle_ur_vtt",
+          "passed": true,
+          "detail": "Present.",
+          "severity": "error"
+        },
+        {
+          "name": "credible_sources",
+          "passed": true,
+          "detail": "5 source URLs supplied; 1 from trusted domains. Requires 1+ sources, and 1 trusted for main films.",
+          "severity": "error"
+        },
+        {
+          "name": "seo_metadata",
+          "passed": true,
+          "detail": "YouTube SEO present.",
+          "severity": "error"
+        },
+        {
+          "name": "category_set",
+          "passed": true,
+          "detail": "Category: Business & Billionaires",
+          "severity": "error"
+        },
+        {
+          "name": "no_duplicate_production_id",
+          "passed": true,
+          "detail": "Production ID unique.",
+          "severity": "error"
+        },
+        {
+          "name": "cinematic_3d_verified",
+          "passed": true,
+          "detail": "Renderer=blender_3d; Blender shots=1/1; explicit verification=True.",
+          "severity": "error"
+        },
+        {
+          "name": "data_graphics_present",
+          "passed": true,
+          "detail": "Main documentary data graphics not verified.",
+          "severity": "error"
+        },
+        {
+          "name": "no_corrupted_frames",
+          "passed": true,
+          "detail": "540 of 540 frames decode cleanly",
+          "severity": "error"
+        },
+        {
+          "name": "no_black_screens",
+          "passed": true,
+          "detail": "No black screen of half a second or more",
+          "severity": "error"
+        },
+        {
+          "name": "animation_and_movement",
+          "passed": true,
+          "detail": "Picture never stands still for 2.5s",
+          "severity": "error"
+        },
+        {
+          "name": "visual_variety",
+          "passed": true,
+          "detail": "19 clearly different pictures",
+          "severity": "error"
+        },
+        {
+          "name": "audio_video_sync",
+          "passed": true,
+          "detail": "Sound and picture lengths differ by 0.00s",
+          "severity": "error"
+        },
+        {
+          "name": "no_silent_gaps",
+          "passed": true,
+          "detail": "No silent gaps",
+          "severity": "error"
+        },
+        {
+          "name": "loudness",
+          "passed": true,
+          "detail": "-10.2 LUFS",
+          "severity": "error"
+        },
+        {
+          "name": "caption_sync",
+          "passed": true,
+          "detail": "9 captions, 0 without speech, 0.0% of speech uncaptioned",
+          "severity": "error"
+        },
+        {
+          "name": "narration_clarity",
+          "passed": true,
+          "detail": "Checked on the whole documentary",
+          "severity": "error"
+        }
+      ],
+      "blocking_failure_count": 0
+    },
+    "script_origin": "curated",
+    "pictures": [
+      {
+        "title": "Eastman Kodak HQ 1900",
+        "credit": "Detroit Publishing Company, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Eastman_Kodak_HQ_1900.jpg"
+      },
+      {
+        "title": "Bobbie Barwell’s KODAK No.3 Autographic Camera, exhibition shot (cropped)",
+        "credit": "Ashburton Art Gallery and Museum, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Bobbie_Barwell%E2%80%99s_KODAK_No.3_Autographic_Camera,_exhibition_shot_(cropped).jpg"
+      },
+      {
+        "title": "Steve sasson",
+        "credit": "Aljawad, CC BY 3.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Steve_sasson.jpg"
+      },
+      {
+        "title": "Kodak Photography (1911) (ADVERT 123)",
+        "credit": "Kodak, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Kodak_Photography_(1911)_(ADVERT_123).jpeg"
+      },
+      {
+        "title": "Kodak Camera Center, Gatlinburg, Tenn, Highway 71",
+        "credit": "Boston Public Library, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Kodak_Camera_Center,_Gatlinburg,_Tenn,_Highway_71.jpg"
+      },
+      {
+        "title": "George Eastman filming Thomas Edison with a hand-held motion picture camera during the introduction of Kodacolor film at Eastman (f3baab2ae6624e3e8507e38e995ac8e5)",
+        "credit": "public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:George_Eastman_filming_Thomas_Edison_with_a_hand-held_motion_picture_camera_during_the_introduction_of_Kodacolor_film_at_Eastman_(f3baab2ae6624e3e8507e38e995ac8e5).jpg"
+      },
+      {
+        "title": "George Eastman showing Thomas Edison a hand-held motion picture camera during the introduction of Kodacolor film at Eastman's (d1245c7a985a4ee9b77c03142385b9ee)",
+        "credit": "public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:George_Eastman_showing_Thomas_Edison_a_hand-held_motion_picture_camera_during_the_introduction_of_Kodacolor_film_at_Eastman%27s_(d1245c7a985a4ee9b77c03142385b9ee).jpg"
+      },
+      {
+        "title": "No.3A Panoram Kodak",
+        "credit": "Unknown of the Eastman Kodak company, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:No.3A_Panoram_Kodak.png"
+      },
+      {
+        "title": "George Eastman founder of Eastman Kodak Company",
+        "credit": "Paul Nadar, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:George_Eastman_founder_of_Eastman_Kodak_Company.jpg"
+      },
+      {
+        "title": "Kodak battery",
+        "credit": "Panamitsu, CC BY 4.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Kodak_battery.jpg"
+      },
+      {
+        "title": "Kodak Brownie 127",
+        "credit": "多多123, CC BY 4.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Kodak_Brownie_127.jpg"
+      },
+      {
+        "title": "KodakUltramax400GrainScan01",
+        "credit": "Wiley.andrew.r, CC0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:KodakUltramax400GrainScan01.jpg"
+      },
+      {
+        "title": "Kodak castle - sign by Rock of Cashel",
+        "credit": "lesanimaux_, CC BY 2.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Kodak_castle_-_sign_by_Rock_of_Cashel.jpg"
+      }
+    ],
+    "series_topic_id": null,
+    "episode_id": null,
+    "part_number": null,
+    "total_parts": null,
+    "is_test_only": false,
+    "status": "ready_for_review",
+    "locked": false,
+    "publishing_enabled": false,
+    "publishing_triggered": false,
+    "submitted_at": "2026-12-31T19:21:34.327512+00:00",
+    "decision_history": []
+  },
+  {
+    "production_id": "doc2-20261231-business-bil-170d9266-part-04",
+    "main_production_id": "doc2-20261231-business-bil-170d9266",
+    "pack_id": "kodak-invented-its-own-end",
+    "mode": "clip",
+    "title": "Kodak: The Company That Invented Its Own End | Part 4/6",
+    "part": 4,
+    "parts": 6,
+    "on_screen_language": "English",
+    "summary": "In 1975 a 25-year-old engineer at Kodak built the first digital camera, though nobody had asked him to, and his own company hid it. This film follows Steven Sasson from that first blurred picture to the day Kodak went bankrupt.",
+    "language": "Urdu",
+    "category": "Business & Billionaires",
+    "category_slug": "business-billionaires",
+    "duration_seconds": 32.17,
+    "size_mb": 30.78,
+    "output_resolution": "1080x1920",
+    "native_resolution": "1080x1920",
+    "fps": 24,
+    "render_engine": "blender_3d",
+    "render_evidence": {
+      "software": "Blender 5.0.1",
+      "frames": 772,
+      "machine_minutes": 3438
+    },
+    "video_path": "data/doc_v2/runs/doc2-20261231-business-bil-170d9266/part-04.mp4",
+    "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261231-business-bil-170d9266/part-04.mp4",
+    "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261231-business-bil-170d9266/part-04.jpg",
+    "subtitle_urls": {
+      "en_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261231-business-bil-170d9266/part-04_subtitles_en.vtt",
+      "ur_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261231-business-bil-170d9266/part-04_subtitles_ur.vtt",
+      "hi_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261231-business-bil-170d9266/part-04_subtitles_hi.vtt",
+      "ur_srt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261231-business-bil-170d9266/part-04_subtitles_ur.srt"
+    },
+    "audio": {
+      "engine": "edge-tts en-US-BrianMultilingualNeural",
+      "voice_narrated": true
+    },
+    "sources": [
+      {
+        "id": "ieee",
+        "title": "IEEE Spectrum: The First Digital Camera",
+        "url": "https://spectrum.ieee.org/first-digital-camera-history"
+      },
+      {
+        "id": "global",
+        "title": "Global News: Key events in the history of Eastman Kodak",
+        "url": "https://globalnews.ca/news/195867/key-events-in-the-history-of-eastman-kodak-co"
+      },
+      {
+        "id": "wiki",
+        "title": "Wikipedia: Kodak",
+        "url": "https://en.wikipedia.org/wiki/Kodak"
+      },
+      {
+        "id": "peta",
+        "title": "PetaPixel: How Steve Sasson Invented the Digital Camera",
+        "url": "https://petapixel.com/how-steve-sasson-invented-the-digital-camera/"
+      },
+      {
+        "id": "sasson",
+        "title": "Wikipedia: Steven Sasson",
+        "url": "https://en.wikipedia.org/wiki/Steven_Sasson"
+      }
+    ],
+    "facts": [
+      {
+        "claim": "The Kodak camera of 1888 cost 25 dollars and held 100 pictures",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The Brownie of 1900 cost one dollar",
+        "sources": [
+          "global"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "Steven Sasson built the first digital camera at Kodak in 1975",
+        "sources": [
+          "ieee",
+          "global",
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "It weighed 3.6 kg and needed 23 seconds to store a picture of 0.01 megapixels",
+        "sources": [
+          "ieee",
+          "global"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "Kodak saw no market for it and he was not allowed to show it outside",
+        "sources": [
+          "ieee"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "Kodak had 145,300 workers in 1988",
+        "sources": [
+          "global"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "In 2010 it had 18,800",
+        "sources": [
+          "global"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "Kodak filed for bankruptcy on 19 January 2012",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "Its patents were sold for about 525 million dollars",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "It came out of bankruptcy in September 2013 and still exists",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "Steven Sasson was born in 1950 and was 25 in December 1975",
+        "sources": [
+          "sasson",
+          "peta"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The first person he photographed was lab technician Joy Marshall in December 1975; her face came out as static and she said: Needs work",
+        "sources": [
+          "ieee",
+          "peta"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "His boss gave him the choice between exposure control for movie cameras and the new charge-coupled device; nobody had asked him to build a camera",
+        "sources": [
+          "peta"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The lens came from a used parts bin of Kodak movie cameras; it had 16 AA batteries and a cassette recorder",
+        "sources": [
+          "ieee",
+          "peta"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "Managers asked why anybody would want to take a picture this way",
+        "sources": [
+          "peta"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The US patent was granted in 1978",
+        "sources": [
+          "ieee",
+          "peta"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "President Obama gave Sasson the National Medal of Technology and Innovation",
+        "sources": [
+          "sasson",
+          "peta"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The first portrait was not kept; the tape in the camera is blank",
+        "sources": [
+          "peta"
+        ],
+        "status": "established"
+      }
+    ],
+    "chapters": [],
+    "seo": {
+      "youtube": {
+        "title": "Kodak: The Company That Invented Its Own End | Urdu Hindi Documentary",
+        "titles": {
+          "search": "Kodak: The Company That Invented Its Own End | Urdu Hindi Documentary",
+          "plain": "Kodak: The Company That Invented Its Own End",
+          "question": "Kodak: The Company That Invented Its Own End | Urdu Hindi Documentary"
+        },
+        "description": "Sasson was ready with answers. But nobody asked how it worked.\nKodak documentary in Urdu / Hindi: real facts, sources below.\n\nIn 1975 a 25-year-old engineer at Kodak built the first digital camera, though nobody had asked him to, and his own company hid it. This film follows Steven Sasson from that first blurred picture to the day Kodak went bankrupt.\n\nSasson ہر سوال کے لیے تیار تھا۔ لیکن یہ کسی نے پوچھا ہی نہیں کہ یہ چلتا کیسے ہے۔\nसैसन हर सवाल के लिए तैयार था। लेकिन ये किसी ने पूछा ही नहीं कि ये चलता कैसे है।\n\nNarration: Urdu. Subtitles: English.\n\nWhich part surprised you most? Tell us in the comments.\nSubscribe to Bubu Noir for a new documentary every day.\n\nSources\n- IEEE Spectrum: The First Digital Camera: https://spectrum.ieee.org/first-digital-camera-history\n- Global News: Key events in the history of Eastman Kodak: https://globalnews.ca/news/195867/key-events-in-the-history-of-eastman-kodak-co\n- Wikipedia: Kodak: https://en.wikipedia.org/wiki/Kodak\n- PetaPixel: How Steve Sasson Invented the Digital Camera: https://petapixel.com/how-steve-sasson-invented-the-digital-camera/\n- Wikipedia: Steven Sasson: https://en.wikipedia.org/wiki/Steven_Sasson\n\n#Kodak #UrduDocumentary #Documentary #FirstDigitalCamera #StevenSasson\n\nPictures (Wikimedia Commons): Detroit Publishing Company, public domain; Ashburton Art Gallery and Museum, public domain; Aljawad, CC BY 3.0; Kodak, public domain; Boston Public Library, public domain; Unknown of the Eastman Kodak company, public domain; Paul Nadar, public domain; Panamitsu, CC BY 4.0; 多多123, CC BY 4.0; Wiley.andrew.r, CC0; lesanimaux_, CC BY 2.0",
+        "tags": [
+          "Kodak",
+          "Kodak documentary",
+          "Kodak urdu",
+          "Kodak hindi",
+          "kodak camera",
+          "kodak camera hindi",
+          "kodak story hindi",
+          "kodak first digital camera",
+          "first digital camera",
+          "Steven Sasson",
+          "George Eastman",
+          "business failure",
+          "bankruptcy story",
+          "rise and fall",
+          "Urdu documentary",
+          "documentary in Urdu",
+          "Business & Billionaires"
+        ],
+        "schedule": {
+          "platform": "youtube",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "youtube_shorts": {
+        "title": "Kodak: The Company That Invented Its Own End #Shorts",
+        "titles": {
+          "search": "Kodak: The Company That Invented Its Own End #Shorts",
+          "plain": "Kodak: The Company That Invented Its Own End",
+          "question": "Kodak: The Company That Invented Its Own End #Shorts"
+        },
+        "description": "Sasson was ready with answers. But nobody asked how it worked.\nKodak documentary in Urdu / Hindi: real facts, sources below.\n\nWhich part surprised you most? Tell us in the comments.\n\nSasson ہر سوال کے لیے تیار تھا۔ لیکن یہ کسی نے پوچھا ہی نہیں کہ یہ چلتا کیسے ہے۔\nसैसन हर सवाल के लिए तैयार था। लेकिन ये किसी ने पूछा ही नहीं कि ये चलता कैसे है।\n\nNarration: Urdu. Subtitles: English.\nSubscribe to Bubu Noir for a new documentary every day.\n\nSources\n- IEEE Spectrum: The First Digital Camera: https://spectrum.ieee.org/first-digital-camera-history\n- Global News: Key events in the history of Eastman Kodak: https://globalnews.ca/news/195867/key-events-in-the-history-of-eastman-kodak-co\n- Wikipedia: Kodak: https://en.wikipedia.org/wiki/Kodak\n- PetaPixel: How Steve Sasson Invented the Digital Camera: https://petapixel.com/how-steve-sasson-invented-the-digital-camera/\n- Wikipedia: Steven Sasson: https://en.wikipedia.org/wiki/Steven_Sasson\n\n#Shorts #Kodak #UrduDocumentary #FirstDigitalCamera\n\nPictures (Wikimedia Commons): Detroit Publishing Company, public domain; Ashburton Art Gallery and Museum, public domain; Aljawad, CC BY 3.0; Kodak, public domain; Boston Public Library, public domain; Unknown of the Eastman Kodak company, public domain; Paul Nadar, public domain; Panamitsu, CC BY 4.0; 多多123, CC BY 4.0; Wiley.andrew.r, CC0; lesanimaux_, CC BY 2.0",
+        "tags": [
+          "Kodak",
+          "Kodak documentary",
+          "Kodak urdu",
+          "Kodak hindi",
+          "kodak camera",
+          "kodak camera hindi",
+          "kodak story hindi",
+          "kodak first digital camera",
+          "first digital camera",
+          "Steven Sasson",
+          "George Eastman",
+          "business failure",
+          "bankruptcy story",
+          "rise and fall",
+          "Urdu documentary",
+          "documentary in Urdu",
+          "Business & Billionaires"
+        ],
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "youtube_shorts",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "tiktok": {
+        "caption": "Sasson har sawaal ke liye taiyaar tha. Lekin yeh kisi ne poochha hi nahi ke yeh chalta kaise hai. | Kodak: Who Would Want This? | Part 4/6\n\nPoori kahani Urdu / Hindi mein, sirf asli facts.\n\nIs kahani ka kaun sa hissa sab se ajeeb laga? Comment mein batao.\nPart 5 bhi dekho, follow karo.\n\n#Kodak #documentary #urdu #hindi #FirstDigitalCamera",
+        "min_spacing_hours": 1.5,
+        "daily_target": 8,
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "tiktok",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "instagram": {
+        "caption": "Sasson har sawaal ke liye taiyaar tha. Lekin yeh kisi ne poochha hi nahi ke yeh chalta kaise hai. | Kodak: Who Would Want This? | Part 4/6\n\nSasson was ready with answers. But nobody asked how it worked.\nKodak documentary in Urdu / Hindi.\n\nSasson ہر سوال کے لیے تیار تھا۔ لیکن یہ کسی نے پوچھا ہی نہیں کہ یہ چلتا کیسے ہے۔\nसैसन हर सवाल के लिए तैयार था। लेकिन ये किसी ने पूछा ही नहीं कि ये चलता कैसे है।\n\nIs kahani ka kaun sa hissa sab se ajeeb laga? Comment mein batao.\nFollow so you do not miss Part 5: The Fall.\n\n#Kodak #documentary #urdu #hindi #FirstDigitalCamera",
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "instagram",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "facebook": {
+        "title": "Kodak: The Company That Invented Its Own End | Part 4/6",
+        "caption": "Sasson har sawaal ke liye taiyaar tha. Lekin yeh kisi ne poochha hi nahi ke yeh chalta kaise hai.\n\nSasson was ready with answers. But nobody asked how it worked.\nKodak documentary in Urdu / Hindi: real facts, sources below.\n\nIn 1975 a 25-year-old engineer at Kodak built the first digital camera, though nobody had asked him to, and his own company hid it. This film follows Steven Sasson from that first blurred picture to the day Kodak went bankrupt.\n\nIs kahani ka kaun sa hissa sab se ajeeb laga? Comment mein batao.\n\nSasson ہر سوال کے لیے تیار تھا۔ لیکن یہ کسی نے پوچھا ہی نہیں کہ یہ چلتا کیسے ہے۔\nसैसन हर सवाल के लिए तैयार था। लेकिन ये किसी ने पूछा ही नहीं कि ये चलता कैसे है।\n\nNarration: Urdu. Subtitles: English.\n\nSources\n- IEEE Spectrum: The First Digital Camera: https://spectrum.ieee.org/first-digital-camera-history\n- Global News: Key events in the history of Eastman Kodak: https://globalnews.ca/news/195867/key-events-in-the-history-of-eastman-kodak-co\n- Wikipedia: Kodak: https://en.wikipedia.org/wiki/Kodak\n- PetaPixel: How Steve Sasson Invented the Digital Camera: https://petapixel.com/how-steve-sasson-invented-the-digital-camera/\n- Wikipedia: Steven Sasson: https://en.wikipedia.org/wiki/Steven_Sasson\n\n#Kodak #UrduDocumentary",
+        "aspect_ratio": "16:9 / 9:16",
+        "schedule": {
+          "platform": "facebook",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "style": "search",
+      "subject": "Kodak",
+      "searches": [
+        "kodak camera",
+        "kodak camera hindi",
+        "kodak story hindi",
+        "kodak first digital camera"
+      ],
+      "checks": [
+        {
+          "name": "The subject is in the title",
+          "passed": true
+        },
+        {
+          "name": "The title fits (100 characters)",
+          "passed": true
+        },
+        {
+          "name": "The subject is in the first two lines",
+          "passed": true
+        },
+        {
+          "name": "8 or more search tags, within 500 characters",
+          "passed": true
+        },
+        {
+          "name": "3 to 5 hashtags on YouTube",
+          "passed": true
+        },
+        {
+          "name": "No more hashtags than TikTok and Instagram allow",
+          "passed": true
+        },
+        {
+          "name": "No duplicate hashtags",
+          "passed": true
+        },
+        {
+          "name": "The subject is in the first words on TikTok and Instagram",
+          "passed": true
+        },
+        {
+          "name": "A question invites comments",
+          "passed": true
+        },
+        {
+          "name": "Sources are linked",
+          "passed": true
+        }
+      ]
+    },
+    "qc_passed": true,
+    "qc": {
+      "qc_passed": true,
+      "native_resolution": "1080x1920",
+      "output_resolution": "1080x1920",
+      "duration_seconds": 32.17,
+      "render_engine": "blender_3d",
+      "is_main_production": false,
+      "cinematic_3d_verified": true,
+      "data_graphics_present": false,
+      "checks": [
+        {
+          "name": "mp4_exists",
+          "passed": true,
+          "detail": "MP4 exists: /tmp/docv2/out/part-04/part-04.mp4",
+          "severity": "error"
+        },
+        {
+          "name": "file_size_max_100mb",
+          "passed": true,
+          "detail": "Size 30.78 MB; maximum 100 MB.",
+          "severity": "error"
+        },
+        {
+          "name": "duration_part_15_to_60_sec",
+          "passed": true,
+          "detail": "Detected 32.17s; required 15-60s.",
+          "severity": "error"
+        },
+        {
+          "name": "resolution",
+          "passed": true,
+          "detail": "Detected 1080x1920; required 1080x1920.",
+          "severity": "error"
+        },
+        {
+          "name": "fps_24",
+          "passed": true,
+          "detail": "Detected 24.00 FPS.",
+          "severity": "error"
+        },
+        {
+          "name": "audio_stream",
+          "passed": true,
+          "detail": "Audio stream present.",
+          "severity": "error"
+        },
+        {
+          "name": "narration_present",
+          "passed": true,
+          "detail": "Urdu narration present.",
+          "severity": "error"
+        },
+        {
+          "name": "background_music_present",
+          "passed": true,
+          "detail": "Background score present.",
+          "severity": "error"
+        },
+        {
+          "name": "thumbnail_present",
+          "passed": true,
+          "detail": "Thumbnail verified.",
+          "severity": "error"
+        },
+        {
+          "name": "subtitle_ur_vtt",
+          "passed": true,
+          "detail": "Present.",
+          "severity": "error"
+        },
+        {
+          "name": "credible_sources",
+          "passed": true,
+          "detail": "5 source URLs supplied; 1 from trusted domains. Requires 1+ sources, and 1 trusted for main films.",
+          "severity": "error"
+        },
+        {
+          "name": "seo_metadata",
+          "passed": true,
+          "detail": "YouTube SEO present.",
+          "severity": "error"
+        },
+        {
+          "name": "category_set",
+          "passed": true,
+          "detail": "Category: Business & Billionaires",
+          "severity": "error"
+        },
+        {
+          "name": "no_duplicate_production_id",
+          "passed": true,
+          "detail": "Production ID unique.",
+          "severity": "error"
+        },
+        {
+          "name": "cinematic_3d_verified",
+          "passed": true,
+          "detail": "Renderer=blender_3d; Blender shots=1/1; explicit verification=True.",
+          "severity": "error"
+        },
+        {
+          "name": "data_graphics_present",
+          "passed": true,
+          "detail": "Main documentary data graphics not verified.",
+          "severity": "error"
+        },
+        {
+          "name": "no_corrupted_frames",
+          "passed": true,
+          "detail": "772 of 772 frames decode cleanly",
+          "severity": "error"
+        },
+        {
+          "name": "no_black_screens",
+          "passed": true,
+          "detail": "No black screen of half a second or more",
+          "severity": "error"
+        },
+        {
+          "name": "animation_and_movement",
+          "passed": true,
+          "detail": "Picture never stands still for 2.5s",
+          "severity": "error"
+        },
+        {
+          "name": "visual_variety",
+          "passed": true,
+          "detail": "26 clearly different pictures",
+          "severity": "error"
+        },
+        {
+          "name": "audio_video_sync",
+          "passed": true,
+          "detail": "Sound and picture lengths differ by 0.00s",
+          "severity": "error"
+        },
+        {
+          "name": "no_silent_gaps",
+          "passed": true,
+          "detail": "No silent gaps",
+          "severity": "error"
+        },
+        {
+          "name": "loudness",
+          "passed": true,
+          "detail": "-9.9 LUFS",
+          "severity": "error"
+        },
+        {
+          "name": "caption_sync",
+          "passed": true,
+          "detail": "12 captions, 0 without speech, 0.0% of speech uncaptioned",
+          "severity": "error"
+        },
+        {
+          "name": "narration_clarity",
+          "passed": true,
+          "detail": "Checked on the whole documentary",
+          "severity": "error"
+        }
+      ],
+      "blocking_failure_count": 0
+    },
+    "script_origin": "curated",
+    "pictures": [
+      {
+        "title": "Eastman Kodak HQ 1900",
+        "credit": "Detroit Publishing Company, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Eastman_Kodak_HQ_1900.jpg"
+      },
+      {
+        "title": "Bobbie Barwell’s KODAK No.3 Autographic Camera, exhibition shot (cropped)",
+        "credit": "Ashburton Art Gallery and Museum, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Bobbie_Barwell%E2%80%99s_KODAK_No.3_Autographic_Camera,_exhibition_shot_(cropped).jpg"
+      },
+      {
+        "title": "Steve sasson",
+        "credit": "Aljawad, CC BY 3.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Steve_sasson.jpg"
+      },
+      {
+        "title": "Kodak Photography (1911) (ADVERT 123)",
+        "credit": "Kodak, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Kodak_Photography_(1911)_(ADVERT_123).jpeg"
+      },
+      {
+        "title": "Kodak Camera Center, Gatlinburg, Tenn, Highway 71",
+        "credit": "Boston Public Library, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Kodak_Camera_Center,_Gatlinburg,_Tenn,_Highway_71.jpg"
+      },
+      {
+        "title": "George Eastman filming Thomas Edison with a hand-held motion picture camera during the introduction of Kodacolor film at Eastman (f3baab2ae6624e3e8507e38e995ac8e5)",
+        "credit": "public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:George_Eastman_filming_Thomas_Edison_with_a_hand-held_motion_picture_camera_during_the_introduction_of_Kodacolor_film_at_Eastman_(f3baab2ae6624e3e8507e38e995ac8e5).jpg"
+      },
+      {
+        "title": "George Eastman showing Thomas Edison a hand-held motion picture camera during the introduction of Kodacolor film at Eastman's (d1245c7a985a4ee9b77c03142385b9ee)",
+        "credit": "public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:George_Eastman_showing_Thomas_Edison_a_hand-held_motion_picture_camera_during_the_introduction_of_Kodacolor_film_at_Eastman%27s_(d1245c7a985a4ee9b77c03142385b9ee).jpg"
+      },
+      {
+        "title": "No.3A Panoram Kodak",
+        "credit": "Unknown of the Eastman Kodak company, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:No.3A_Panoram_Kodak.png"
+      },
+      {
+        "title": "George Eastman founder of Eastman Kodak Company",
+        "credit": "Paul Nadar, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:George_Eastman_founder_of_Eastman_Kodak_Company.jpg"
+      },
+      {
+        "title": "Kodak battery",
+        "credit": "Panamitsu, CC BY 4.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Kodak_battery.jpg"
+      },
+      {
+        "title": "Kodak Brownie 127",
+        "credit": "多多123, CC BY 4.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Kodak_Brownie_127.jpg"
+      },
+      {
+        "title": "KodakUltramax400GrainScan01",
+        "credit": "Wiley.andrew.r, CC0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:KodakUltramax400GrainScan01.jpg"
+      },
+      {
+        "title": "Kodak castle - sign by Rock of Cashel",
+        "credit": "lesanimaux_, CC BY 2.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Kodak_castle_-_sign_by_Rock_of_Cashel.jpg"
+      }
+    ],
+    "series_topic_id": null,
+    "episode_id": null,
+    "part_number": null,
+    "total_parts": null,
+    "is_test_only": false,
+    "status": "ready_for_review",
+    "locked": false,
+    "publishing_enabled": false,
+    "publishing_triggered": false,
+    "submitted_at": "2026-12-31T19:21:34.357773+00:00",
+    "decision_history": []
+  },
+  {
+    "production_id": "doc2-20261231-business-bil-170d9266-part-05",
+    "main_production_id": "doc2-20261231-business-bil-170d9266",
+    "pack_id": "kodak-invented-its-own-end",
+    "mode": "clip",
+    "title": "Kodak: The Company That Invented Its Own End | Part 5/6",
+    "part": 5,
+    "parts": 6,
+    "on_screen_language": "English",
+    "summary": "In 1975 a 25-year-old engineer at Kodak built the first digital camera, though nobody had asked him to, and his own company hid it. This film follows Steven Sasson from that first blurred picture to the day Kodak went bankrupt.",
+    "language": "Urdu",
+    "category": "Business & Billionaires",
+    "category_slug": "business-billionaires",
+    "duration_seconds": 50.5,
+    "size_mb": 43.55,
+    "output_resolution": "1080x1920",
+    "native_resolution": "1080x1920",
+    "fps": 24,
+    "render_engine": "blender_3d",
+    "render_evidence": {
+      "software": "Blender 5.0.1",
+      "frames": 1212,
+      "machine_minutes": 3438
+    },
+    "video_path": "data/doc_v2/runs/doc2-20261231-business-bil-170d9266/part-05.mp4",
+    "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261231-business-bil-170d9266/part-05.mp4",
+    "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261231-business-bil-170d9266/part-05.jpg",
+    "subtitle_urls": {
+      "en_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261231-business-bil-170d9266/part-05_subtitles_en.vtt",
+      "ur_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261231-business-bil-170d9266/part-05_subtitles_ur.vtt",
+      "hi_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261231-business-bil-170d9266/part-05_subtitles_hi.vtt",
+      "ur_srt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261231-business-bil-170d9266/part-05_subtitles_ur.srt"
+    },
+    "audio": {
+      "engine": "edge-tts en-US-BrianMultilingualNeural",
+      "voice_narrated": true
+    },
+    "sources": [
+      {
+        "id": "ieee",
+        "title": "IEEE Spectrum: The First Digital Camera",
+        "url": "https://spectrum.ieee.org/first-digital-camera-history"
+      },
+      {
+        "id": "global",
+        "title": "Global News: Key events in the history of Eastman Kodak",
+        "url": "https://globalnews.ca/news/195867/key-events-in-the-history-of-eastman-kodak-co"
+      },
+      {
+        "id": "wiki",
+        "title": "Wikipedia: Kodak",
+        "url": "https://en.wikipedia.org/wiki/Kodak"
+      },
+      {
+        "id": "peta",
+        "title": "PetaPixel: How Steve Sasson Invented the Digital Camera",
+        "url": "https://petapixel.com/how-steve-sasson-invented-the-digital-camera/"
+      },
+      {
+        "id": "sasson",
+        "title": "Wikipedia: Steven Sasson",
+        "url": "https://en.wikipedia.org/wiki/Steven_Sasson"
+      }
+    ],
+    "facts": [
+      {
+        "claim": "The Kodak camera of 1888 cost 25 dollars and held 100 pictures",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The Brownie of 1900 cost one dollar",
+        "sources": [
+          "global"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "Steven Sasson built the first digital camera at Kodak in 1975",
+        "sources": [
+          "ieee",
+          "global",
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "It weighed 3.6 kg and needed 23 seconds to store a picture of 0.01 megapixels",
+        "sources": [
+          "ieee",
+          "global"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "Kodak saw no market for it and he was not allowed to show it outside",
+        "sources": [
+          "ieee"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "Kodak had 145,300 workers in 1988",
+        "sources": [
+          "global"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "In 2010 it had 18,800",
+        "sources": [
+          "global"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "Kodak filed for bankruptcy on 19 January 2012",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "Its patents were sold for about 525 million dollars",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "It came out of bankruptcy in September 2013 and still exists",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "Steven Sasson was born in 1950 and was 25 in December 1975",
+        "sources": [
+          "sasson",
+          "peta"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The first person he photographed was lab technician Joy Marshall in December 1975; her face came out as static and she said: Needs work",
+        "sources": [
+          "ieee",
+          "peta"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "His boss gave him the choice between exposure control for movie cameras and the new charge-coupled device; nobody had asked him to build a camera",
+        "sources": [
+          "peta"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The lens came from a used parts bin of Kodak movie cameras; it had 16 AA batteries and a cassette recorder",
+        "sources": [
+          "ieee",
+          "peta"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "Managers asked why anybody would want to take a picture this way",
+        "sources": [
+          "peta"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The US patent was granted in 1978",
+        "sources": [
+          "ieee",
+          "peta"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "President Obama gave Sasson the National Medal of Technology and Innovation",
+        "sources": [
+          "sasson",
+          "peta"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The first portrait was not kept; the tape in the camera is blank",
+        "sources": [
+          "peta"
+        ],
+        "status": "established"
+      }
+    ],
+    "chapters": [],
+    "seo": {
+      "youtube": {
+        "title": "Kodak: The Company That Invented Its Own End | Urdu Hindi Documentary",
+        "titles": {
+          "search": "Kodak: The Company That Invented Its Own End | Urdu Hindi Documentary",
+          "plain": "Kodak: The Company That Invented Its Own End",
+          "question": "People asked, why buy film? | Kodak Urdu Documentary"
+        },
+        "description": "Outside, film went on selling. In 1988 Kodak had 145,000 workers.\nKodak documentary in Urdu / Hindi: real facts, sources below.\n\nIn 1975 a 25-year-old engineer at Kodak built the first digital camera, though nobody had asked him to, and his own company hid it. This film follows Steven Sasson from that first blurred picture to the day Kodak went bankrupt.\n\nباہر film بکتی رہی۔ انیس سو اٹھاسی میں Kodak میں ایک لاکھ پینتالیس ہزار لوگ کام کرتے تھے۔\nबाहर फ़िल्म बिकती रही। उन्नीस सौ अट्ठासी में कोडैक में एक लाख पैंतालीस हज़ार लोग काम करते थे।\n\nNarration: Urdu. Subtitles: English.\n\nWhich part surprised you most? Tell us in the comments.\nSubscribe to Bubu Noir for a new documentary every day.\n\nSources\n- IEEE Spectrum: The First Digital Camera: https://spectrum.ieee.org/first-digital-camera-history\n- Global News: Key events in the history of Eastman Kodak: https://globalnews.ca/news/195867/key-events-in-the-history-of-eastman-kodak-co\n- Wikipedia: Kodak: https://en.wikipedia.org/wiki/Kodak\n- PetaPixel: How Steve Sasson Invented the Digital Camera: https://petapixel.com/how-steve-sasson-invented-the-digital-camera/\n- Wikipedia: Steven Sasson: https://en.wikipedia.org/wiki/Steven_Sasson\n\n#Kodak #UrduDocumentary #Documentary #FirstDigitalCamera #StevenSasson\n\nPictures (Wikimedia Commons): Detroit Publishing Company, public domain; Ashburton Art Gallery and Museum, public domain; Aljawad, CC BY 3.0; Kodak, public domain; Boston Public Library, public domain; Unknown of the Eastman Kodak company, public domain; Paul Nadar, public domain; Panamitsu, CC BY 4.0; 多多123, CC BY 4.0; Wiley.andrew.r, CC0; lesanimaux_, CC BY 2.0",
+        "tags": [
+          "Kodak",
+          "Kodak documentary",
+          "Kodak urdu",
+          "Kodak hindi",
+          "kodak camera",
+          "kodak camera hindi",
+          "kodak story hindi",
+          "kodak first digital camera",
+          "first digital camera",
+          "Steven Sasson",
+          "George Eastman",
+          "business failure",
+          "bankruptcy story",
+          "rise and fall",
+          "Urdu documentary",
+          "documentary in Urdu",
+          "Business & Billionaires"
+        ],
+        "schedule": {
+          "platform": "youtube",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "youtube_shorts": {
+        "title": "Kodak: The Company That Invented Its Own End #Shorts",
+        "titles": {
+          "search": "Kodak: The Company That Invented Its Own End #Shorts",
+          "plain": "Kodak: The Company That Invented Its Own End",
+          "question": "People asked, why buy film? | Kodak #Shorts"
+        },
+        "description": "Outside, film went on selling. In 1988 Kodak had 145,000 workers.\nKodak documentary in Urdu / Hindi: real facts, sources below.\n\nWhich part surprised you most? Tell us in the comments.\n\nباہر film بکتی رہی۔ انیس سو اٹھاسی میں Kodak میں ایک لاکھ پینتالیس ہزار لوگ کام کرتے تھے۔\nबाहर फ़िल्म बिकती रही। उन्नीस सौ अट्ठासी में कोडैक में एक लाख पैंतालीस हज़ार लोग काम करते थे।\n\nNarration: Urdu. Subtitles: English.\nSubscribe to Bubu Noir for a new documentary every day.\n\nSources\n- IEEE Spectrum: The First Digital Camera: https://spectrum.ieee.org/first-digital-camera-history\n- Global News: Key events in the history of Eastman Kodak: https://globalnews.ca/news/195867/key-events-in-the-history-of-eastman-kodak-co\n- Wikipedia: Kodak: https://en.wikipedia.org/wiki/Kodak\n- PetaPixel: How Steve Sasson Invented the Digital Camera: https://petapixel.com/how-steve-sasson-invented-the-digital-camera/\n- Wikipedia: Steven Sasson: https://en.wikipedia.org/wiki/Steven_Sasson\n\n#Shorts #Kodak #UrduDocumentary #FirstDigitalCamera\n\nPictures (Wikimedia Commons): Detroit Publishing Company, public domain; Ashburton Art Gallery and Museum, public domain; Aljawad, CC BY 3.0; Kodak, public domain; Boston Public Library, public domain; Unknown of the Eastman Kodak company, public domain; Paul Nadar, public domain; Panamitsu, CC BY 4.0; 多多123, CC BY 4.0; Wiley.andrew.r, CC0; lesanimaux_, CC BY 2.0",
+        "tags": [
+          "Kodak",
+          "Kodak documentary",
+          "Kodak urdu",
+          "Kodak hindi",
+          "kodak camera",
+          "kodak camera hindi",
+          "kodak story hindi",
+          "kodak first digital camera",
+          "first digital camera",
+          "Steven Sasson",
+          "George Eastman",
+          "business failure",
+          "bankruptcy story",
+          "rise and fall",
+          "Urdu documentary",
+          "documentary in Urdu",
+          "Business & Billionaires"
+        ],
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "youtube_shorts",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "tiktok": {
+        "caption": "Kodak: The Fall | Part 5/6\n\nOutside, film went on selling. In 1988 Kodak had 145,000 workers.\nKodak documentary in Urdu / Hindi.\n\nWhich part surprised you most? Tell us in the comments.\nFollow so you do not miss Part 6: The Empty Tape.\n\n#Kodak #documentary #urdu #hindi #FirstDigitalCamera",
+        "min_spacing_hours": 1.5,
+        "daily_target": 8,
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "tiktok",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "instagram": {
+        "caption": "Bahar film bikti rahi. Unnees sau atthaasi mein Kodak mein ek laakh paintaalees hazaar log kaam karte the. | Kodak: The Fall | Part 5/6\n\nOutside, film went on selling. In 1988 Kodak had 145,000 workers.\nKodak documentary in Urdu / Hindi.\n\nباہر film بکتی رہی۔ انیس سو اٹھاسی میں Kodak میں ایک لاکھ پینتالیس ہزار لوگ کام کرتے تھے۔\nबाहर फ़िल्म बिकती रही। उन्नीस सौ अट्ठासी में कोडैक में एक लाख पैंतालीस हज़ार लोग काम करते थे।\n\nAap yeh kis shehar se dekh rahe hain? Comment mein batao.\nFollow so you do not miss Part 6: The Empty Tape.\n\n#Kodak #documentary #urdu #hindi #FirstDigitalCamera",
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "instagram",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "facebook": {
+        "title": "Kodak: The Company That Invented Its Own End | Part 5/6",
+        "caption": "Bahar film bikti rahi. Unnees sau atthaasi mein Kodak mein ek laakh paintaalees hazaar log kaam karte the.\n\nOutside, film went on selling. In 1988 Kodak had 145,000 workers.\nKodak documentary in Urdu / Hindi: real facts, sources below.\n\nIn 1975 a 25-year-old engineer at Kodak built the first digital camera, though nobody had asked him to, and his own company hid it. This film follows Steven Sasson from that first blurred picture to the day Kodak went bankrupt.\n\nAap yeh kis shehar se dekh rahe hain? Comment mein batao.\n\nباہر film بکتی رہی۔ انیس سو اٹھاسی میں Kodak میں ایک لاکھ پینتالیس ہزار لوگ کام کرتے تھے۔\nबाहर फ़िल्म बिकती रही। उन्नीस सौ अट्ठासी में कोडैक में एक लाख पैंतालीस हज़ार लोग काम करते थे।\n\nNarration: Urdu. Subtitles: English.\n\nSources\n- IEEE Spectrum: The First Digital Camera: https://spectrum.ieee.org/first-digital-camera-history\n- Global News: Key events in the history of Eastman Kodak: https://globalnews.ca/news/195867/key-events-in-the-history-of-eastman-kodak-co\n- Wikipedia: Kodak: https://en.wikipedia.org/wiki/Kodak\n- PetaPixel: How Steve Sasson Invented the Digital Camera: https://petapixel.com/how-steve-sasson-invented-the-digital-camera/\n- Wikipedia: Steven Sasson: https://en.wikipedia.org/wiki/Steven_Sasson\n\n#Kodak #UrduDocumentary",
+        "aspect_ratio": "16:9 / 9:16",
+        "schedule": {
+          "platform": "facebook",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "style": "search",
+      "subject": "Kodak",
+      "searches": [
+        "kodak camera",
+        "kodak camera hindi",
+        "kodak story hindi",
+        "kodak first digital camera"
+      ],
+      "checks": [
+        {
+          "name": "The subject is in the title",
+          "passed": true
+        },
+        {
+          "name": "The title fits (100 characters)",
+          "passed": true
+        },
+        {
+          "name": "The subject is in the first two lines",
+          "passed": true
+        },
+        {
+          "name": "8 or more search tags, within 500 characters",
+          "passed": true
+        },
+        {
+          "name": "3 to 5 hashtags on YouTube",
+          "passed": true
+        },
+        {
+          "name": "No more hashtags than TikTok and Instagram allow",
+          "passed": true
+        },
+        {
+          "name": "No duplicate hashtags",
+          "passed": true
+        },
+        {
+          "name": "The subject is in the first words on TikTok and Instagram",
+          "passed": true
+        },
+        {
+          "name": "A question invites comments",
+          "passed": true
+        },
+        {
+          "name": "Sources are linked",
+          "passed": true
+        }
+      ]
+    },
+    "qc_passed": true,
+    "qc": {
+      "qc_passed": true,
+      "native_resolution": "1080x1920",
+      "output_resolution": "1080x1920",
+      "duration_seconds": 50.5,
+      "render_engine": "blender_3d",
+      "is_main_production": false,
+      "cinematic_3d_verified": true,
+      "data_graphics_present": false,
+      "checks": [
+        {
+          "name": "mp4_exists",
+          "passed": true,
+          "detail": "MP4 exists: /tmp/docv2/out/part-05/part-05.mp4",
+          "severity": "error"
+        },
+        {
+          "name": "file_size_max_100mb",
+          "passed": true,
+          "detail": "Size 43.55 MB; maximum 100 MB.",
+          "severity": "error"
+        },
+        {
+          "name": "duration_part_15_to_60_sec",
+          "passed": true,
+          "detail": "Detected 50.50s; required 15-60s.",
+          "severity": "error"
+        },
+        {
+          "name": "resolution",
+          "passed": true,
+          "detail": "Detected 1080x1920; required 1080x1920.",
+          "severity": "error"
+        },
+        {
+          "name": "fps_24",
+          "passed": true,
+          "detail": "Detected 24.00 FPS.",
+          "severity": "error"
+        },
+        {
+          "name": "audio_stream",
+          "passed": true,
+          "detail": "Audio stream present.",
+          "severity": "error"
+        },
+        {
+          "name": "narration_present",
+          "passed": true,
+          "detail": "Urdu narration present.",
+          "severity": "error"
+        },
+        {
+          "name": "background_music_present",
+          "passed": true,
+          "detail": "Background score present.",
+          "severity": "error"
+        },
+        {
+          "name": "thumbnail_present",
+          "passed": true,
+          "detail": "Thumbnail verified.",
+          "severity": "error"
+        },
+        {
+          "name": "subtitle_ur_vtt",
+          "passed": true,
+          "detail": "Present.",
+          "severity": "error"
+        },
+        {
+          "name": "credible_sources",
+          "passed": true,
+          "detail": "5 source URLs supplied; 1 from trusted domains. Requires 1+ sources, and 1 trusted for main films.",
+          "severity": "error"
+        },
+        {
+          "name": "seo_metadata",
+          "passed": true,
+          "detail": "YouTube SEO present.",
+          "severity": "error"
+        },
+        {
+          "name": "category_set",
+          "passed": true,
+          "detail": "Category: Business & Billionaires",
+          "severity": "error"
+        },
+        {
+          "name": "no_duplicate_production_id",
+          "passed": true,
+          "detail": "Production ID unique.",
+          "severity": "error"
+        },
+        {
+          "name": "cinematic_3d_verified",
+          "passed": true,
+          "detail": "Renderer=blender_3d; Blender shots=1/1; explicit verification=True.",
+          "severity": "error"
+        },
+        {
+          "name": "data_graphics_present",
+          "passed": true,
+          "detail": "Main documentary data graphics not verified.",
+          "severity": "error"
+        },
+        {
+          "name": "no_corrupted_frames",
+          "passed": true,
+          "detail": "1212 of 1212 frames decode cleanly",
+          "severity": "error"
+        },
+        {
+          "name": "no_black_screens",
+          "passed": true,
+          "detail": "No black screen of half a second or more",
+          "severity": "error"
+        },
+        {
+          "name": "animation_and_movement",
+          "passed": true,
+          "detail": "Picture never stands still for 2.5s",
+          "severity": "error"
+        },
+        {
+          "name": "visual_variety",
+          "passed": true,
+          "detail": "42 clearly different pictures",
+          "severity": "error"
+        },
+        {
+          "name": "audio_video_sync",
+          "passed": true,
+          "detail": "Sound and picture lengths differ by 0.00s",
+          "severity": "error"
+        },
+        {
+          "name": "no_silent_gaps",
+          "passed": true,
+          "detail": "No silent gaps",
+          "severity": "error"
+        },
+        {
+          "name": "loudness",
+          "passed": true,
+          "detail": "-10.2 LUFS",
+          "severity": "error"
+        },
+        {
+          "name": "caption_sync",
+          "passed": true,
+          "detail": "18 captions, 0 without speech, 0.0% of speech uncaptioned",
+          "severity": "error"
+        },
+        {
+          "name": "narration_clarity",
+          "passed": true,
+          "detail": "Checked on the whole documentary",
+          "severity": "error"
+        }
+      ],
+      "blocking_failure_count": 0
+    },
+    "script_origin": "curated",
+    "pictures": [
+      {
+        "title": "Eastman Kodak HQ 1900",
+        "credit": "Detroit Publishing Company, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Eastman_Kodak_HQ_1900.jpg"
+      },
+      {
+        "title": "Bobbie Barwell’s KODAK No.3 Autographic Camera, exhibition shot (cropped)",
+        "credit": "Ashburton Art Gallery and Museum, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Bobbie_Barwell%E2%80%99s_KODAK_No.3_Autographic_Camera,_exhibition_shot_(cropped).jpg"
+      },
+      {
+        "title": "Steve sasson",
+        "credit": "Aljawad, CC BY 3.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Steve_sasson.jpg"
+      },
+      {
+        "title": "Kodak Photography (1911) (ADVERT 123)",
+        "credit": "Kodak, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Kodak_Photography_(1911)_(ADVERT_123).jpeg"
+      },
+      {
+        "title": "Kodak Camera Center, Gatlinburg, Tenn, Highway 71",
+        "credit": "Boston Public Library, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Kodak_Camera_Center,_Gatlinburg,_Tenn,_Highway_71.jpg"
+      },
+      {
+        "title": "George Eastman filming Thomas Edison with a hand-held motion picture camera during the introduction of Kodacolor film at Eastman (f3baab2ae6624e3e8507e38e995ac8e5)",
+        "credit": "public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:George_Eastman_filming_Thomas_Edison_with_a_hand-held_motion_picture_camera_during_the_introduction_of_Kodacolor_film_at_Eastman_(f3baab2ae6624e3e8507e38e995ac8e5).jpg"
+      },
+      {
+        "title": "George Eastman showing Thomas Edison a hand-held motion picture camera during the introduction of Kodacolor film at Eastman's (d1245c7a985a4ee9b77c03142385b9ee)",
+        "credit": "public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:George_Eastman_showing_Thomas_Edison_a_hand-held_motion_picture_camera_during_the_introduction_of_Kodacolor_film_at_Eastman%27s_(d1245c7a985a4ee9b77c03142385b9ee).jpg"
+      },
+      {
+        "title": "No.3A Panoram Kodak",
+        "credit": "Unknown of the Eastman Kodak company, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:No.3A_Panoram_Kodak.png"
+      },
+      {
+        "title": "George Eastman founder of Eastman Kodak Company",
+        "credit": "Paul Nadar, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:George_Eastman_founder_of_Eastman_Kodak_Company.jpg"
+      },
+      {
+        "title": "Kodak battery",
+        "credit": "Panamitsu, CC BY 4.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Kodak_battery.jpg"
+      },
+      {
+        "title": "Kodak Brownie 127",
+        "credit": "多多123, CC BY 4.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Kodak_Brownie_127.jpg"
+      },
+      {
+        "title": "KodakUltramax400GrainScan01",
+        "credit": "Wiley.andrew.r, CC0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:KodakUltramax400GrainScan01.jpg"
+      },
+      {
+        "title": "Kodak castle - sign by Rock of Cashel",
+        "credit": "lesanimaux_, CC BY 2.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Kodak_castle_-_sign_by_Rock_of_Cashel.jpg"
+      }
+    ],
+    "series_topic_id": null,
+    "episode_id": null,
+    "part_number": null,
+    "total_parts": null,
+    "is_test_only": false,
+    "status": "ready_for_review",
+    "locked": false,
+    "publishing_enabled": false,
+    "publishing_triggered": false,
+    "submitted_at": "2026-12-31T19:21:34.388635+00:00",
+    "decision_history": []
+  },
+  {
+    "production_id": "doc2-20261231-business-bil-170d9266-part-06",
+    "main_production_id": "doc2-20261231-business-bil-170d9266",
+    "pack_id": "kodak-invented-its-own-end",
+    "mode": "clip",
+    "title": "Kodak: The Company That Invented Its Own End | Part 6/6",
+    "part": 6,
+    "parts": 6,
+    "on_screen_language": "English",
+    "summary": "In 1975 a 25-year-old engineer at Kodak built the first digital camera, though nobody had asked him to, and his own company hid it. This film follows Steven Sasson from that first blurred picture to the day Kodak went bankrupt.",
+    "language": "Urdu",
+    "category": "Business & Billionaires",
+    "category_slug": "business-billionaires",
+    "duration_seconds": 30.25,
+    "size_mb": 29.22,
+    "output_resolution": "1080x1920",
+    "native_resolution": "1080x1920",
+    "fps": 24,
+    "render_engine": "blender_3d",
+    "render_evidence": {
+      "software": "Blender 5.0.1",
+      "frames": 726,
+      "machine_minutes": 3438
+    },
+    "video_path": "data/doc_v2/runs/doc2-20261231-business-bil-170d9266/part-06.mp4",
+    "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261231-business-bil-170d9266/part-06.mp4",
+    "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261231-business-bil-170d9266/part-06.jpg",
+    "subtitle_urls": {
+      "en_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261231-business-bil-170d9266/part-06_subtitles_en.vtt",
+      "ur_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261231-business-bil-170d9266/part-06_subtitles_ur.vtt",
+      "hi_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261231-business-bil-170d9266/part-06_subtitles_hi.vtt",
+      "ur_srt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20261231-business-bil-170d9266/part-06_subtitles_ur.srt"
+    },
+    "audio": {
+      "engine": "edge-tts en-US-BrianMultilingualNeural",
+      "voice_narrated": true
+    },
+    "sources": [
+      {
+        "id": "ieee",
+        "title": "IEEE Spectrum: The First Digital Camera",
+        "url": "https://spectrum.ieee.org/first-digital-camera-history"
+      },
+      {
+        "id": "global",
+        "title": "Global News: Key events in the history of Eastman Kodak",
+        "url": "https://globalnews.ca/news/195867/key-events-in-the-history-of-eastman-kodak-co"
+      },
+      {
+        "id": "wiki",
+        "title": "Wikipedia: Kodak",
+        "url": "https://en.wikipedia.org/wiki/Kodak"
+      },
+      {
+        "id": "peta",
+        "title": "PetaPixel: How Steve Sasson Invented the Digital Camera",
+        "url": "https://petapixel.com/how-steve-sasson-invented-the-digital-camera/"
+      },
+      {
+        "id": "sasson",
+        "title": "Wikipedia: Steven Sasson",
+        "url": "https://en.wikipedia.org/wiki/Steven_Sasson"
+      }
+    ],
+    "facts": [
+      {
+        "claim": "The Kodak camera of 1888 cost 25 dollars and held 100 pictures",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The Brownie of 1900 cost one dollar",
+        "sources": [
+          "global"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "Steven Sasson built the first digital camera at Kodak in 1975",
+        "sources": [
+          "ieee",
+          "global",
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "It weighed 3.6 kg and needed 23 seconds to store a picture of 0.01 megapixels",
+        "sources": [
+          "ieee",
+          "global"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "Kodak saw no market for it and he was not allowed to show it outside",
+        "sources": [
+          "ieee"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "Kodak had 145,300 workers in 1988",
+        "sources": [
+          "global"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "In 2010 it had 18,800",
+        "sources": [
+          "global"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "Kodak filed for bankruptcy on 19 January 2012",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "Its patents were sold for about 525 million dollars",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "It came out of bankruptcy in September 2013 and still exists",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "Steven Sasson was born in 1950 and was 25 in December 1975",
+        "sources": [
+          "sasson",
+          "peta"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The first person he photographed was lab technician Joy Marshall in December 1975; her face came out as static and she said: Needs work",
+        "sources": [
+          "ieee",
+          "peta"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "His boss gave him the choice between exposure control for movie cameras and the new charge-coupled device; nobody had asked him to build a camera",
+        "sources": [
+          "peta"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The lens came from a used parts bin of Kodak movie cameras; it had 16 AA batteries and a cassette recorder",
+        "sources": [
+          "ieee",
+          "peta"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "Managers asked why anybody would want to take a picture this way",
+        "sources": [
+          "peta"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The US patent was granted in 1978",
+        "sources": [
+          "ieee",
+          "peta"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "President Obama gave Sasson the National Medal of Technology and Innovation",
+        "sources": [
+          "sasson",
+          "peta"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The first portrait was not kept; the tape in the camera is blank",
+        "sources": [
+          "peta"
+        ],
+        "status": "established"
+      }
+    ],
+    "chapters": [],
+    "seo": {
+      "youtube": {
+        "title": "Kodak: The Company That Invented Its Own End | Urdu Hindi Documentary",
+        "titles": {
+          "search": "Kodak: The Company That Invented Its Own End | Urdu Hindi Documentary",
+          "plain": "Kodak: The Company That Invented Its Own End",
+          "question": "Kodak: The Company That Invented Its Own End | Urdu Hindi Documentary"
+        },
+        "description": "Kodak lived on, but much smaller. Its patents sold for more than 500 million dollars.\nKodak documentary in Urdu / Hindi: real facts, sources below.\n\nIn 1975 a 25-year-old engineer at Kodak built the first digital camera, though nobody had asked him to, and his own company hid it. This film follows Steven Sasson from that first blurred picture to the day Kodak went bankrupt.\n\nKodak بچی، لیکن بہت چھوٹی ہو کر۔ اس کے patents پچاس کروڑ dollars سے زیادہ میں بک گئے۔\nकोडैक बची, लेकिन बहुत छोटी हो कर। उसके पेटेंट्स पचास करोड़ डॉलर से ज़्यादा में बिक गए।\n\nNarration: Urdu. Subtitles: English.\n\nWhich part surprised you most? Tell us in the comments.\nSubscribe to Bubu Noir for a new documentary every day.\n\nSources\n- IEEE Spectrum: The First Digital Camera: https://spectrum.ieee.org/first-digital-camera-history\n- Global News: Key events in the history of Eastman Kodak: https://globalnews.ca/news/195867/key-events-in-the-history-of-eastman-kodak-co\n- Wikipedia: Kodak: https://en.wikipedia.org/wiki/Kodak\n- PetaPixel: How Steve Sasson Invented the Digital Camera: https://petapixel.com/how-steve-sasson-invented-the-digital-camera/\n- Wikipedia: Steven Sasson: https://en.wikipedia.org/wiki/Steven_Sasson\n\n#Kodak #UrduDocumentary #Documentary #FirstDigitalCamera #StevenSasson\n\nPictures (Wikimedia Commons): Detroit Publishing Company, public domain; Ashburton Art Gallery and Museum, public domain; Aljawad, CC BY 3.0; Kodak, public domain; Boston Public Library, public domain; Unknown of the Eastman Kodak company, public domain; Paul Nadar, public domain; Panamitsu, CC BY 4.0; 多多123, CC BY 4.0; Wiley.andrew.r, CC0; lesanimaux_, CC BY 2.0",
+        "tags": [
+          "Kodak",
+          "Kodak documentary",
+          "Kodak urdu",
+          "Kodak hindi",
+          "kodak camera",
+          "kodak camera hindi",
+          "kodak story hindi",
+          "kodak first digital camera",
+          "first digital camera",
+          "Steven Sasson",
+          "George Eastman",
+          "business failure",
+          "bankruptcy story",
+          "rise and fall",
+          "Urdu documentary",
+          "documentary in Urdu",
+          "Business & Billionaires"
+        ],
+        "schedule": {
+          "platform": "youtube",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "youtube_shorts": {
+        "title": "Kodak: The Company That Invented Its Own End #Shorts",
+        "titles": {
+          "search": "Kodak: The Company That Invented Its Own End #Shorts",
+          "plain": "Kodak: The Company That Invented Its Own End",
+          "question": "Kodak: The Company That Invented Its Own End #Shorts"
+        },
+        "description": "Kodak lived on, but much smaller. Its patents sold for more than 500 million dollars.\nKodak documentary in Urdu / Hindi: real facts, sources below.\n\nWhich part surprised you most? Tell us in the comments.\n\nKodak بچی، لیکن بہت چھوٹی ہو کر۔ اس کے patents پچاس کروڑ dollars سے زیادہ میں بک گئے۔\nकोडैक बची, लेकिन बहुत छोटी हो कर। उसके पेटेंट्स पचास करोड़ डॉलर से ज़्यादा में बिक गए।\n\nNarration: Urdu. Subtitles: English.\nSubscribe to Bubu Noir for a new documentary every day.\n\nSources\n- IEEE Spectrum: The First Digital Camera: https://spectrum.ieee.org/first-digital-camera-history\n- Global News: Key events in the history of Eastman Kodak: https://globalnews.ca/news/195867/key-events-in-the-history-of-eastman-kodak-co\n- Wikipedia: Kodak: https://en.wikipedia.org/wiki/Kodak\n- PetaPixel: How Steve Sasson Invented the Digital Camera: https://petapixel.com/how-steve-sasson-invented-the-digital-camera/\n- Wikipedia: Steven Sasson: https://en.wikipedia.org/wiki/Steven_Sasson\n\n#Shorts #Kodak #UrduDocumentary #FirstDigitalCamera\n\nPictures (Wikimedia Commons): Detroit Publishing Company, public domain; Ashburton Art Gallery and Museum, public domain; Aljawad, CC BY 3.0; Kodak, public domain; Boston Public Library, public domain; Unknown of the Eastman Kodak company, public domain; Paul Nadar, public domain; Panamitsu, CC BY 4.0; 多多123, CC BY 4.0; Wiley.andrew.r, CC0; lesanimaux_, CC BY 2.0",
+        "tags": [
+          "Kodak",
+          "Kodak documentary",
+          "Kodak urdu",
+          "Kodak hindi",
+          "kodak camera",
+          "kodak camera hindi",
+          "kodak story hindi",
+          "kodak first digital camera",
+          "first digital camera",
+          "Steven Sasson",
+          "George Eastman",
+          "business failure",
+          "bankruptcy story",
+          "rise and fall",
+          "Urdu documentary",
+          "documentary in Urdu",
+          "Business & Billionaires"
+        ],
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "youtube_shorts",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "tiktok": {
+        "caption": "Kodak: The Empty Tape | Part 6/6\n\nKodak lived on, but much smaller. Its patents sold for more than 500 million dollars.\nKodak documentary in Urdu / Hindi.\n\nWhich part surprised you most? Tell us in the comments.\nFollow for a new documentary every day.\n\n#Kodak #documentary #urdu #hindi #FirstDigitalCamera",
+        "min_spacing_hours": 1.5,
+        "daily_target": 8,
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "tiktok",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "instagram": {
+        "caption": "Kodak bachi, lekin bohat chhoti ho kar. Uske patents pachaas crore dollars se zyada mein bik gaye. | Kodak: The Empty Tape | Part 6/6\n\nKodak lived on, but much smaller. Its patents sold for more than 500 million dollars.\nKodak documentary in Urdu / Hindi.\n\nKodak بچی، لیکن بہت چھوٹی ہو کر۔ اس کے patents پچاس کروڑ dollars سے زیادہ میں بک گئے۔\nकोडैक बची, लेकिन बहुत छोटी हो कर। उसके पेटेंट्स पचास करोड़ डॉलर से ज़्यादा में बिक गए।\n\nKya aap ko yeh pehle se pata tha? Comment mein batao.\nFollow for a new documentary every day.\n\n#Kodak #documentary #urdu #hindi #FirstDigitalCamera",
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "instagram",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "facebook": {
+        "title": "Kodak: The Company That Invented Its Own End | Part 6/6",
+        "caption": "Kodak bachi, lekin bohat chhoti ho kar. Uske patents pachaas crore dollars se zyada mein bik gaye.\n\nKodak lived on, but much smaller. Its patents sold for more than 500 million dollars.\nKodak documentary in Urdu / Hindi: real facts, sources below.\n\nIn 1975 a 25-year-old engineer at Kodak built the first digital camera, though nobody had asked him to, and his own company hid it. This film follows Steven Sasson from that first blurred picture to the day Kodak went bankrupt.\n\nKya aap ko yeh pehle se pata tha? Comment mein batao.\n\nKodak بچی، لیکن بہت چھوٹی ہو کر۔ اس کے patents پچاس کروڑ dollars سے زیادہ میں بک گئے۔\nकोडैक बची, लेकिन बहुत छोटी हो कर। उसके पेटेंट्स पचास करोड़ डॉलर से ज़्यादा में बिक गए।\n\nNarration: Urdu. Subtitles: English.\n\nSources\n- IEEE Spectrum: The First Digital Camera: https://spectrum.ieee.org/first-digital-camera-history\n- Global News: Key events in the history of Eastman Kodak: https://globalnews.ca/news/195867/key-events-in-the-history-of-eastman-kodak-co\n- Wikipedia: Kodak: https://en.wikipedia.org/wiki/Kodak\n- PetaPixel: How Steve Sasson Invented the Digital Camera: https://petapixel.com/how-steve-sasson-invented-the-digital-camera/\n- Wikipedia: Steven Sasson: https://en.wikipedia.org/wiki/Steven_Sasson\n\n#Kodak #UrduDocumentary",
+        "aspect_ratio": "16:9 / 9:16",
+        "schedule": {
+          "platform": "facebook",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "style": "search",
+      "subject": "Kodak",
+      "searches": [
+        "kodak camera",
+        "kodak camera hindi",
+        "kodak story hindi",
+        "kodak first digital camera"
+      ],
+      "checks": [
+        {
+          "name": "The subject is in the title",
+          "passed": true
+        },
+        {
+          "name": "The title fits (100 characters)",
+          "passed": true
+        },
+        {
+          "name": "The subject is in the first two lines",
+          "passed": true
+        },
+        {
+          "name": "8 or more search tags, within 500 characters",
+          "passed": true
+        },
+        {
+          "name": "3 to 5 hashtags on YouTube",
+          "passed": true
+        },
+        {
+          "name": "No more hashtags than TikTok and Instagram allow",
+          "passed": true
+        },
+        {
+          "name": "No duplicate hashtags",
+          "passed": true
+        },
+        {
+          "name": "The subject is in the first words on TikTok and Instagram",
+          "passed": true
+        },
+        {
+          "name": "A question invites comments",
+          "passed": true
+        },
+        {
+          "name": "Sources are linked",
+          "passed": true
+        }
+      ]
+    },
+    "qc_passed": true,
+    "qc": {
+      "qc_passed": true,
+      "native_resolution": "1080x1920",
+      "output_resolution": "1080x1920",
+      "duration_seconds": 30.25,
+      "render_engine": "blender_3d",
+      "is_main_production": false,
+      "cinematic_3d_verified": true,
+      "data_graphics_present": false,
+      "checks": [
+        {
+          "name": "mp4_exists",
+          "passed": true,
+          "detail": "MP4 exists: /tmp/docv2/out/part-06/part-06.mp4",
+          "severity": "error"
+        },
+        {
+          "name": "file_size_max_100mb",
+          "passed": true,
+          "detail": "Size 29.22 MB; maximum 100 MB.",
+          "severity": "error"
+        },
+        {
+          "name": "duration_part_15_to_60_sec",
+          "passed": true,
+          "detail": "Detected 30.25s; required 15-60s.",
+          "severity": "error"
+        },
+        {
+          "name": "resolution",
+          "passed": true,
+          "detail": "Detected 1080x1920; required 1080x1920.",
+          "severity": "error"
+        },
+        {
+          "name": "fps_24",
+          "passed": true,
+          "detail": "Detected 24.00 FPS.",
+          "severity": "error"
+        },
+        {
+          "name": "audio_stream",
+          "passed": true,
+          "detail": "Audio stream present.",
+          "severity": "error"
+        },
+        {
+          "name": "narration_present",
+          "passed": true,
+          "detail": "Urdu narration present.",
+          "severity": "error"
+        },
+        {
+          "name": "background_music_present",
+          "passed": true,
+          "detail": "Background score present.",
+          "severity": "error"
+        },
+        {
+          "name": "thumbnail_present",
+          "passed": true,
+          "detail": "Thumbnail verified.",
+          "severity": "error"
+        },
+        {
+          "name": "subtitle_ur_vtt",
+          "passed": true,
+          "detail": "Present.",
+          "severity": "error"
+        },
+        {
+          "name": "credible_sources",
+          "passed": true,
+          "detail": "5 source URLs supplied; 1 from trusted domains. Requires 1+ sources, and 1 trusted for main films.",
+          "severity": "error"
+        },
+        {
+          "name": "seo_metadata",
+          "passed": true,
+          "detail": "YouTube SEO present.",
+          "severity": "error"
+        },
+        {
+          "name": "category_set",
+          "passed": true,
+          "detail": "Category: Business & Billionaires",
+          "severity": "error"
+        },
+        {
+          "name": "no_duplicate_production_id",
+          "passed": true,
+          "detail": "Production ID unique.",
+          "severity": "error"
+        },
+        {
+          "name": "cinematic_3d_verified",
+          "passed": true,
+          "detail": "Renderer=blender_3d; Blender shots=1/1; explicit verification=True.",
+          "severity": "error"
+        },
+        {
+          "name": "data_graphics_present",
+          "passed": true,
+          "detail": "Main documentary data graphics not verified.",
+          "severity": "error"
+        },
+        {
+          "name": "no_corrupted_frames",
+          "passed": true,
+          "detail": "726 of 726 frames decode cleanly",
+          "severity": "error"
+        },
+        {
+          "name": "no_black_screens",
+          "passed": true,
+          "detail": "No black screen of half a second or more",
+          "severity": "error"
+        },
+        {
+          "name": "animation_and_movement",
+          "passed": true,
+          "detail": "Picture never stands still for 2.5s",
+          "severity": "error"
+        },
+        {
+          "name": "visual_variety",
+          "passed": true,
+          "detail": "29 clearly different pictures",
+          "severity": "error"
+        },
+        {
+          "name": "audio_video_sync",
+          "passed": true,
+          "detail": "Sound and picture lengths differ by 0.00s",
+          "severity": "error"
+        },
+        {
+          "name": "no_silent_gaps",
+          "passed": true,
+          "detail": "No silent gaps",
+          "severity": "error"
+        },
+        {
+          "name": "loudness",
+          "passed": true,
+          "detail": "-10.1 LUFS",
+          "severity": "error"
+        },
+        {
+          "name": "caption_sync",
+          "passed": true,
+          "detail": "10 captions, 0 without speech, 0.0% of speech uncaptioned",
+          "severity": "error"
+        },
+        {
+          "name": "narration_clarity",
+          "passed": true,
+          "detail": "Checked on the whole documentary",
+          "severity": "error"
+        }
+      ],
+      "blocking_failure_count": 0
+    },
+    "script_origin": "curated",
+    "pictures": [
+      {
+        "title": "Eastman Kodak HQ 1900",
+        "credit": "Detroit Publishing Company, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Eastman_Kodak_HQ_1900.jpg"
+      },
+      {
+        "title": "Bobbie Barwell’s KODAK No.3 Autographic Camera, exhibition shot (cropped)",
+        "credit": "Ashburton Art Gallery and Museum, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Bobbie_Barwell%E2%80%99s_KODAK_No.3_Autographic_Camera,_exhibition_shot_(cropped).jpg"
+      },
+      {
+        "title": "Steve sasson",
+        "credit": "Aljawad, CC BY 3.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Steve_sasson.jpg"
+      },
+      {
+        "title": "Kodak Photography (1911) (ADVERT 123)",
+        "credit": "Kodak, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Kodak_Photography_(1911)_(ADVERT_123).jpeg"
+      },
+      {
+        "title": "Kodak Camera Center, Gatlinburg, Tenn, Highway 71",
+        "credit": "Boston Public Library, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Kodak_Camera_Center,_Gatlinburg,_Tenn,_Highway_71.jpg"
+      },
+      {
+        "title": "George Eastman filming Thomas Edison with a hand-held motion picture camera during the introduction of Kodacolor film at Eastman (f3baab2ae6624e3e8507e38e995ac8e5)",
+        "credit": "public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:George_Eastman_filming_Thomas_Edison_with_a_hand-held_motion_picture_camera_during_the_introduction_of_Kodacolor_film_at_Eastman_(f3baab2ae6624e3e8507e38e995ac8e5).jpg"
+      },
+      {
+        "title": "George Eastman showing Thomas Edison a hand-held motion picture camera during the introduction of Kodacolor film at Eastman's (d1245c7a985a4ee9b77c03142385b9ee)",
+        "credit": "public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:George_Eastman_showing_Thomas_Edison_a_hand-held_motion_picture_camera_during_the_introduction_of_Kodacolor_film_at_Eastman%27s_(d1245c7a985a4ee9b77c03142385b9ee).jpg"
+      },
+      {
+        "title": "No.3A Panoram Kodak",
+        "credit": "Unknown of the Eastman Kodak company, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:No.3A_Panoram_Kodak.png"
+      },
+      {
+        "title": "George Eastman founder of Eastman Kodak Company",
+        "credit": "Paul Nadar, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:George_Eastman_founder_of_Eastman_Kodak_Company.jpg"
+      },
+      {
+        "title": "Kodak battery",
+        "credit": "Panamitsu, CC BY 4.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Kodak_battery.jpg"
+      },
+      {
+        "title": "Kodak Brownie 127",
+        "credit": "多多123, CC BY 4.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Kodak_Brownie_127.jpg"
+      },
+      {
+        "title": "KodakUltramax400GrainScan01",
+        "credit": "Wiley.andrew.r, CC0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:KodakUltramax400GrainScan01.jpg"
+      },
+      {
+        "title": "Kodak castle - sign by Rock of Cashel",
+        "credit": "lesanimaux_, CC BY 2.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Kodak_castle_-_sign_by_Rock_of_Cashel.jpg"
+      }
+    ],
+    "series_topic_id": null,
+    "episode_id": null,
+    "part_number": null,
+    "total_parts": null,
+    "is_test_only": false,
+    "status": "ready_for_review",
+    "locked": false,
+    "publishing_enabled": false,
+    "publishing_triggered": false,
+    "submitted_at": "2026-12-31T19:21:34.420320+00:00",
+    "decision_history": []
   }
 ]
