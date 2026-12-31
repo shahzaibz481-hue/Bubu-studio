@@ -1,6 +1,18 @@
 {
- "updated": "2026-12-31T12:17:23Z",
+ "updated": "2026-12-31T14:15:40Z",
  "videos": [
+  {
+   "id": "1863754211442410",
+   "title": "Tape and Cardboard Saved Three Lives",
+   "url": "https://www.facebook.com/reel/1863754211442410/",
+   "created": "2026-12-31T04:32:57+0000",
+   "published": true,
+   "scheduled": null,
+   "length": 40.25,
+   "likes": 0,
+   "comments": 0,
+   "views": 1
+  },
   {
    "id": "3116348952068724",
    "title": "Apollo 13: The Explosion 330,000 km From Home",
@@ -11,7 +23,7 @@
    "length": 215.375,
    "likes": 0,
    "comments": 1,
-   "views": 141
+   "views": 159
   },
   {
    "id": "1158489077057295",
@@ -23,7 +35,7 @@
    "length": 228.958,
    "likes": 0,
    "comments": 1,
-   "views": 9
+   "views": 10
   },
   {
    "id": "41104671072512116",
@@ -74,6 +86,18 @@
    "views": 31
   },
   {
+   "id": "1887487132677988",
+   "title": "There Is a Giant Lake Under This Ice",
+   "url": "https://www.facebook.com/reel/1887487132677988/",
+   "created": "2026-12-29T18:29:58+0000",
+   "published": true,
+   "scheduled": null,
+   "length": 38.916,
+   "likes": 0,
+   "comments": 0,
+   "views": 9
+  },
+  {
    "id": "1884385682882576",
    "title": "Lake Vostok: The Lake Buried Under 4 km of Ice",
    "url": "https://www.facebook.com/reel/1884385682882576/",
@@ -95,7 +119,7 @@
    "length": 37.166,
    "likes": 0,
    "comments": 0,
-   "views": 2
+   "views": 6
   },
   {
    "id": "3006394863087490",
@@ -941,11 +965,6 @@
  "likes": 1020,
  "total_views": 104,
  "history": [
-  {
-   "t": "2026-12-16T08:00Z",
-   "followers": 1022,
-   "views": 0
-  },
   {
    "t": "2026-12-16T09:00Z",
    "followers": 1022,
@@ -2618,6 +2637,11 @@
   },
   {
    "t": "2026-12-31T12:00Z",
+   "followers": 1020,
+   "views": 104
+  },
+  {
+   "t": "2026-12-31T14:00Z",
    "followers": 1020,
    "views": 104
   }
