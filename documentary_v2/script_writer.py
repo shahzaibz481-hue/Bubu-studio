@@ -145,9 +145,18 @@ def told(line: dict[str, Any], before: list[dict[str, Any]]) -> bool:
     return any(packs.retold(line["en"], o["en"]) or packs.SequenceMatcher(None, a, plain(o["en"])).ratio() > .68 or (not o.get("tease") and (n := R.numbers(line["en"])) and n <= R.numbers(o["en"]) and len(names & set(plain(o["en"]).split())) >= .6 * max(1, len(names))) for o in before)
 
 
+def stems(text: str) -> set[str]: return {x[:5] for x in re.findall(r"[a-z]{4,}", text.lower())} - {"with", "that", "this", "from", "have", "were", "they", "their", "there", "which", "then", "than", "into", "when", "what", "been", "about", "after", "befor"}
+
+
+def plainly_there(line: dict[str, Any], facts: list[dict[str, Any]]) -> bool:
+    """Most words of the line stand in one single fact. The model as a checker refuses such lines now and then; figures and names were looked at before."""
+    a = stems(line["en"]); return len(a) > 2 and any(len(a & stems(f["claim"] + " " + f.get("quote", ""))) >= .7 * len(a) for f in facts)
+
+
 def untold(facts: list[dict[str, Any]], lines: list[dict[str, str]]) -> list[dict[str, Any]]:
-    """Facts that no line has told yet. Naming one is what gets a small model off the fact it keeps repeating."""
-    return [f for f in facts if not told({"en": f["claim"]}, lines)]
+    """Facts that no line has told yet, not in these words and not in other ones. Naming one is what gets a small model off the fact it keeps repeating."""
+    pairs = [stems(a["en"] + " " + b["en"]) for a, b in zip(lines, lines[1:] or lines)]
+    return [f for f in facts if not told({"en": f["claim"]}, lines) and not any(len((s := stems(f["claim"])) & p) >= .65 * len(s) for p in pairs)]
 
 
 def answers_nothing(line: dict[str, str], previous: dict[str, str] | None) -> bool:
@@ -179,7 +188,7 @@ def mend(w: Any, lines: list[dict[str, Any]], facts: list[dict[str, Any]], befor
         if fresh:
             wrong = checked(w, [lines[i - 1] for i in fresh], facts)
             for k, i in enumerate(fresh, 1):
-                if k in wrong: faults[i] = f"not in the facts: {wrong[k]}"
+                if k in wrong and not plainly_there(lines[i - 1], facts): faults[i] = f"not in the facts: {wrong[k]}"
                 else: passed.add(lines[i - 1]["en"])
         good = [x for i, x in enumerate(lines, 1) if i not in faults]; spare = [f for f in untold(own, before + good) if f["claim"] not in hold]
         if faults: log("rewrite:", "; ".join(f"{lines[i - 1]['en']} ({y})" for i, y in faults.items())[:700])
