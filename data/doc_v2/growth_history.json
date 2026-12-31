@@ -979,15 +979,51 @@
         "views": 1
       }
     },
-    "doc2-20261230-real-stories-b97c291d|youtube": {},
-    "doc2-20261230-real-stories-b97c291d-part-03|tiktok": {},
-    "doc2-20261230-real-stories-b97c291d-part-04|tiktok": {},
-    "doc2-20261230-real-stories-b97c291d-short-01|youtube": {},
-    "doc2-20261230-real-stories-b97c291d-short-01|facebook": {},
-    "doc2-20261230-real-stories-b97c291d-part-05|tiktok": {},
+    "doc2-20261230-real-stories-b97c291d|youtube": {
+      "6": {
+        "views": 0,
+        "likes": 0,
+        "comments": 0
+      }
+    },
+    "doc2-20261230-real-stories-b97c291d-part-03|tiktok": {
+      "6": {
+        "views": 1
+      }
+    },
+    "doc2-20261230-real-stories-b97c291d-part-04|tiktok": {
+      "6": {
+        "views": 2
+      }
+    },
+    "doc2-20261230-real-stories-b97c291d-short-01|youtube": {
+      "6": {
+        "views": 19,
+        "likes": 0,
+        "comments": 0
+      }
+    },
+    "doc2-20261230-real-stories-b97c291d-short-01|facebook": {
+      "6": {
+        "views": 120,
+        "likes": 0,
+        "comments": 0
+      }
+    },
+    "doc2-20261230-real-stories-b97c291d-part-05|tiktok": {
+      "6": {
+        "views": 1
+      }
+    },
     "doc2-20261230-real-stories-b97c291d-part-06|tiktok": {},
     "doc2-20261230-real-stories-b97c291d-short-01|tiktok": {},
-    "doc2-20261230-real-stories-b97c291d-short-02|youtube": {},
+    "doc2-20261230-real-stories-b97c291d-short-02|youtube": {
+      "6": {
+        "views": 11,
+        "likes": 0,
+        "comments": 0
+      }
+    },
     "doc2-20261230-real-stories-b97c291d-short-02|facebook": {}
   },
   "days": {
@@ -1140,6 +1176,44 @@
         "comments": 6,
         "shares": null,
         "watch_minutes": 33.9,
+        "followers": 1020
+      }
+    },
+    "2027-01-01": {
+      "youtube": {
+        "videos": 18,
+        "views": 246,
+        "likes": 6,
+        "comments": 0,
+        "shares": 0,
+        "watch_minutes": 36,
+        "followers": 37
+      },
+      "tiktok": {
+        "videos": 47,
+        "views": 1409,
+        "likes": 23,
+        "comments": 0,
+        "shares": 4,
+        "watch_minutes": null,
+        "followers": 170
+      },
+      "instagram": {
+        "videos": 43,
+        "views": null,
+        "likes": null,
+        "comments": null,
+        "shares": null,
+        "watch_minutes": null,
+        "followers": null
+      },
+      "facebook": {
+        "videos": 13,
+        "views": 614,
+        "likes": 1,
+        "comments": 6,
+        "shares": null,
+        "watch_minutes": 36.9,
         "followers": 1020
       }
     }
