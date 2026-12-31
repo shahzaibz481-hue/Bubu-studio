@@ -27,6 +27,7 @@ def main() -> int:
     def lap(name: str) -> None: print(f"[rehearse] {name}: {(time.time() - clock[0]) / 60:.1f} minutes", flush=True); clock[0] = time.time()
     pack = next(p for p in packs.load_all(A.DATA / "packs") if p["id"] == sys.argv[1]); long = pack.get("long") is True
     pack, _ = looks.dress(pack, bundle, looks.load(A.DATA / "looks.json"), pid, tries=1, new_places=True, fine=True); lap("pictures of its own")
+    for sec in pack["chapters"] + pack["shorts"]: print("[rehearse]", sec["title_en"], "|", ", ".join(s["scene"] + (f" ({q['who']}, {q['feel']}, {q['how']})" if (q := (s.get("params") or {}).get("person")) else "") + (" (blow)" if (s.get("params") or {}).get("strike") else "") for s in sec["shots"]))
     videos = A.storyboard_all(pack, bundle, voice.say); lap("voice and storyboard"); prod = {"production_id": pid, "voice_spelling": A.SPELLING, "pack": pack, "videos": videos, "chunks": A.make_chunks(videos, A.LONG_CHUNK if long else A.CHUNK_FRAMES)}; A.atomic_write_json(bundle / "production.json", prod)
     seen = work / "seen.mp4"
     with urllib.request.urlopen(sys.argv[2], timeout=120) as r, seen.open("wb") as f: shutil.copyfileobj(r, f)
