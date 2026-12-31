@@ -5279,5 +5279,805 @@
       "59889f2c8e288c720dd04731166012780378433041d641ee41ac60b960d061e4",
       "9e708c600db20f30066806d006f083b0c394435c41fcc1bac2f04ec84cd84862"
     ]
+  },
+  {
+    "pid": "doc2-20261231-business-bil-170d9266",
+    "pack_id": "kodak-invented-its-own-end",
+    "title": "Kodak: The Company That Invented Its Own End",
+    "palette": "rose",
+    "ways": "pic_wall+pic_table",
+    "scenes": [
+      "archive",
+      "coins",
+      "hourglass",
+      "modern_city",
+      "workshop"
+    ],
+    "pictures": [
+      "Eastman Kodak HQ 1900",
+      "Bobbie Barwell’s KODAK No.3 Autographic Camera, exhibition shot (cropped)",
+      "Steve sasson",
+      "Kodak Photography (1911) (ADVERT 123)",
+      "Kodak Camera Center, Gatlinburg, Tenn, Highway 71",
+      "George Eastman filming Thomas Edison with a hand-held motion picture camera during the introduction of Kodacolor film at Eastman (f3baab2ae6624e3e8507e38e995ac8e5)",
+      "George Eastman showing Thomas Edison a hand-held motion picture camera during the introduction of Kodacolor film at Eastman's (d1245c7a985a4ee9b77c03142385b9ee)",
+      "No.3A Panoram Kodak",
+      "George Eastman founder of Eastman Kodak Company",
+      "Kodak battery",
+      "Kodak Brownie 127",
+      "KodakUltramax400GrainScan01",
+      "Kodak castle - sign by Rock of Cashel"
+    ],
+    "shots": [
+      [
+        {
+          "scene": "workshop",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "fine": {
+              "rain": 0,
+              "cinema": 1,
+              "matter": 1
+            },
+            "person": {
+              "who": "engineer",
+              "feel": "shock",
+              "was": "calm",
+              "how": "front"
+            }
+          },
+          "at": 0.0
+        },
+        {
+          "scene": "modern_city",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "fine": {
+              "rain": 0,
+              "cinema": 1,
+              "matter": 1
+            }
+          },
+          "at": 2.0
+        },
+        {
+          "scene": "workshop",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "fine": {
+              "rain": 0,
+              "cinema": 1,
+              "matter": 1
+            },
+            "person": {
+              "who": "engineer",
+              "feel": "shock",
+              "was": "calm",
+              "how": "side",
+              "left": 1
+            }
+          },
+          "at": 3.412
+        },
+        {
+          "scene": "pic_wall",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p17.jpg",
+            "credit": "Paul Nadar, public domain, Wikimedia Commons",
+            "tone": [
+              0.776,
+              0.353,
+              0.486
+            ],
+            "mood": "dust",
+            "more": [
+              "look/p05.jpg",
+              "look/p07.jpg",
+              "look/p01.jpg",
+              "look/p02.jpg"
+            ]
+          },
+          "at": 5.0
+        },
+        {
+          "scene": "workshop",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "fine": {
+              "rain": 0,
+              "cinema": 1,
+              "matter": 1
+            }
+          },
+          "at": 6.0
+        }
+      ],
+      [
+        {
+          "scene": "workshop",
+          "cam": 3,
+          "weight": 1.0,
+          "params": {
+            "fine": {
+              "rain": 0,
+              "cinema": 1,
+              "matter": 1
+            }
+          },
+          "at": 0.0
+        },
+        {
+          "scene": "pic_wall",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p04.jpg",
+            "credit": "Ashburton Art Gallery and Museum, public domain, Wikimedia Commons",
+            "tone": [
+              0.776,
+              0.353,
+              0.486
+            ],
+            "mood": "dust",
+            "more": [
+              "look/p07.jpg",
+              "look/p16.jpg",
+              "look/p17.jpg",
+              "look/p29.jpg"
+            ]
+          },
+          "at": 1.4
+        },
+        {
+          "scene": "workshop",
+          "cam": 4,
+          "weight": 1.0,
+          "params": {
+            "fine": {
+              "rain": 0,
+              "cinema": 1,
+              "matter": 1
+            },
+            "person": {
+              "who": "engineer",
+              "feel": "calm",
+              "was": "calm",
+              "how": "side"
+            }
+          },
+          "at": 2.0
+        },
+        {
+          "scene": "pic_wall",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p16.jpg",
+            "credit": "Unknown of the Eastman Kodak company, public domain, Wikimedia Commons",
+            "tone": [
+              0.776,
+              0.353,
+              0.486
+            ],
+            "mood": "dust",
+            "more": [
+              "look/p04.jpg",
+              "look/p07.jpg",
+              "look/p17.jpg",
+              "look/p29.jpg"
+            ]
+          },
+          "at": 3.0
+        },
+        {
+          "scene": "workshop",
+          "cam": 5,
+          "weight": 1.0,
+          "params": {
+            "fine": {
+              "rain": 0,
+              "cinema": 1,
+              "matter": 1
+            }
+          },
+          "at": 4.0
+        }
+      ],
+      [
+        {
+          "scene": "workshop",
+          "cam": 6,
+          "weight": 1.0,
+          "params": {
+            "fine": {
+              "rain": 0,
+              "cinema": 1,
+              "matter": 1
+            }
+          },
+          "at": 0.0
+        },
+        {
+          "scene": "timeline",
+          "cam": 0,
+          "weight": 1.3,
+          "params": {
+            "events": [
+              {
+                "when": "1888",
+                "label": "First Kodak camera"
+              },
+              {
+                "when": "1975",
+                "label": "Digital camera"
+              },
+              {
+                "when": "1988",
+                "label": "145,300 workers"
+              },
+              {
+                "when": "2012",
+                "label": "Bankruptcy"
+              }
+            ]
+          },
+          "at": 1.0
+        },
+        {
+          "scene": "pic_wall",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p18.jpg",
+            "credit": "Panamitsu, CC BY 4.0, Wikimedia Commons",
+            "tone": [
+              0.776,
+              0.353,
+              0.486
+            ],
+            "mood": "dust",
+            "more": [
+              "look/p02.jpg",
+              "look/p07.jpg",
+              "look/p10.jpg",
+              "look/p13.jpg"
+            ]
+          },
+          "at": 2.0
+        },
+        {
+          "scene": "coins",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "fine": {
+              "rain": 0,
+              "cinema": 1,
+              "matter": 1
+            }
+          },
+          "at": 3.0
+        },
+        {
+          "scene": "workshop",
+          "cam": 7,
+          "weight": 1.0,
+          "params": {
+            "fine": {
+              "rain": 0,
+              "cinema": 1,
+              "matter": 1
+            }
+          },
+          "at": 4.0
+        }
+      ],
+      [
+        {
+          "scene": "workshop",
+          "cam": 8,
+          "weight": 1.0,
+          "params": {
+            "fine": {
+              "rain": 0,
+              "cinema": 1,
+              "matter": 1
+            },
+            "person": {
+              "who": "engineer",
+              "feel": "resolve",
+              "was": "calm",
+              "how": "front",
+              "left": 1
+            }
+          },
+          "at": 0.0
+        },
+        {
+          "scene": "workshop",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "fine": {
+              "rain": 0,
+              "cinema": 1,
+              "matter": 1
+            }
+          },
+          "at": 1.0
+        },
+        {
+          "scene": "pic_wall",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p05.jpg",
+            "credit": "Aljawad, CC BY 3.0, Wikimedia Commons",
+            "tone": [
+              0.776,
+              0.353,
+              0.486
+            ],
+            "mood": "dust",
+            "more": [
+              "look/p29.jpg",
+              "look/p03.jpg",
+              "look/p04.jpg",
+              "look/p07.jpg"
+            ]
+          },
+          "at": 2.0
+        },
+        {
+          "scene": "workshop",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "fine": {
+              "rain": 0,
+              "cinema": 1,
+              "matter": 1
+            }
+          },
+          "at": 3.0
+        },
+        {
+          "scene": "pic_depth",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p28.jpg",
+            "credit": "多多123, CC BY 4.0, Wikimedia Commons",
+            "tone": [
+              0.776,
+              0.353,
+              0.486
+            ],
+            "mood": "dust"
+          },
+          "at": 4.0
+        }
+      ],
+      [
+        {
+          "scene": "modern_city",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "fine": {
+              "rain": 0,
+              "cinema": 1,
+              "matter": 1
+            }
+          },
+          "at": 0.0
+        },
+        {
+          "scene": "archive",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "fine": {
+              "rain": 0,
+              "cinema": 1,
+              "matter": 1
+            },
+            "person": {
+              "who": "engineer",
+              "feel": "worry",
+              "was": "calm",
+              "how": "front"
+            }
+          },
+          "at": 1.0
+        },
+        {
+          "scene": "modern_city",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "fine": {
+              "rain": 0,
+              "cinema": 1,
+              "matter": 1
+            }
+          },
+          "at": 2.0
+        },
+        {
+          "scene": "pic_table",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p29.jpg",
+            "credit": "Wiley.andrew.r, CC0, Wikimedia Commons",
+            "tone": [
+              0.776,
+              0.353,
+              0.486
+            ],
+            "mood": "dust",
+            "more": [
+              "look/p04.jpg",
+              "look/p07.jpg",
+              "look/p23.jpg",
+              "look/p24.jpg"
+            ]
+          },
+          "at": 3.0
+        },
+        {
+          "scene": "pic_wall",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p32.jpg",
+            "credit": "lesanimaux_, CC BY 2.0, Wikimedia Commons",
+            "tone": [
+              0.776,
+              0.353,
+              0.486
+            ],
+            "mood": "dust",
+            "more": [
+              "look/p04.jpg",
+              "look/p07.jpg",
+              "look/p23.jpg",
+              "look/p24.jpg"
+            ]
+          },
+          "at": 4.0
+        }
+      ],
+      [
+        {
+          "scene": "modern_city",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "sky": "dusk",
+            "fine": {
+              "rain": 0,
+              "cinema": 1,
+              "matter": 1
+            }
+          },
+          "at": 0.0
+        },
+        {
+          "scene": "pic_depth",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p07.jpg",
+            "credit": "Kodak, public domain, Wikimedia Commons",
+            "tone": [
+              0.776,
+              0.353,
+              0.486
+            ],
+            "mood": "dust"
+          },
+          "at": 1.0
+        },
+        {
+          "scene": "modern_city",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "sky": "dusk",
+            "fine": {
+              "rain": 0,
+              "cinema": 1,
+              "matter": 1
+            }
+          },
+          "at": 2.0
+        },
+        {
+          "scene": "bars",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "title": "Kodak workers",
+            "values": [
+              145300,
+              18800
+            ],
+            "labels": [
+              "1988",
+              "2010"
+            ],
+            "unit": "people"
+          },
+          "at": 3.0
+        },
+        {
+          "scene": "coins",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "crash": true,
+            "fine": {
+              "rain": 0,
+              "cinema": 1,
+              "matter": 1
+            }
+          },
+          "at": 5.0
+        }
+      ],
+      [
+        {
+          "scene": "hourglass",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "mirror": true,
+            "fine": {
+              "rain": 0,
+              "cinema": 1,
+              "matter": 1
+            }
+          },
+          "at": 0.0
+        },
+        {
+          "scene": "archive",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "fine": {
+              "rain": 0,
+              "cinema": 1,
+              "matter": 1
+            }
+          },
+          "at": 2.0
+        },
+        {
+          "scene": "hourglass",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "mirror": true,
+            "fine": {
+              "rain": 0,
+              "cinema": 1,
+              "matter": 1
+            }
+          },
+          "at": 3.0
+        },
+        {
+          "scene": "workshop",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "fine": {
+              "rain": 0,
+              "cinema": 1,
+              "matter": 1
+            }
+          },
+          "at": 4.0
+        },
+        {
+          "scene": "pic_table",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p01.jpg",
+            "credit": "Detroit Publishing Company, public domain, Wikimedia Commons",
+            "tone": [
+              0.776,
+              0.353,
+              0.486
+            ],
+            "mood": "dust",
+            "more": [
+              "look/p04.jpg",
+              "look/p05.jpg",
+              "look/p29.jpg",
+              "look/p02.jpg"
+            ]
+          },
+          "at": 5.0
+        }
+      ],
+      [
+        {
+          "scene": "workshop",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "fine": {
+              "rain": 0,
+              "cinema": 1,
+              "matter": 1
+            },
+            "person": {
+              "who": "engineer",
+              "feel": "shock",
+              "was": "calm",
+              "how": "front",
+              "left": 1
+            }
+          },
+          "at": 0.0
+        },
+        {
+          "scene": "modern_city",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "sky": "dawn",
+            "fine": {
+              "rain": 0,
+              "cinema": 1,
+              "matter": 1
+            }
+          },
+          "at": 1.444
+        },
+        {
+          "scene": "workshop",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "fine": {
+              "rain": 0,
+              "cinema": 1,
+              "matter": 1
+            }
+          },
+          "at": 2.529
+        },
+        {
+          "scene": "pic_depth",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p08.jpg",
+            "credit": "Boston Public Library, public domain, Wikimedia Commons",
+            "tone": [
+              0.776,
+              0.353,
+              0.486
+            ],
+            "mood": "dust"
+          },
+          "at": 4.0
+        },
+        {
+          "scene": "modern_city",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "sky": "dusk",
+            "fine": {
+              "rain": 0,
+              "cinema": 1,
+              "matter": 1
+            },
+            "person": {
+              "who": "engineer",
+              "feel": "worry",
+              "was": "calm",
+              "how": "behind"
+            }
+          },
+          "at": 6.0
+        }
+      ],
+      [
+        {
+          "scene": "pic_depth",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p10.jpg",
+            "credit": "public domain, Wikimedia Commons",
+            "tone": [
+              0.776,
+              0.353,
+              0.486
+            ],
+            "mood": "dust",
+            "hook": true
+          },
+          "at": 0.0
+        },
+        {
+          "scene": "modern_city",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "sky": "dawn",
+            "fine": {
+              "rain": 0,
+              "cinema": 1,
+              "matter": 1
+            }
+          },
+          "at": 1.0
+        },
+        {
+          "scene": "coins",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "fine": {
+              "rain": 0,
+              "cinema": 1,
+              "matter": 1
+            }
+          },
+          "at": 2.0
+        },
+        {
+          "scene": "modern_city",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "sky": "dawn",
+            "fine": {
+              "rain": 0,
+              "cinema": 1,
+              "matter": 1
+            }
+          },
+          "at": 4.0
+        },
+        {
+          "scene": "pic_wall",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p13.jpg",
+            "credit": "public domain, Wikimedia Commons",
+            "tone": [
+              0.776,
+              0.353,
+              0.486
+            ],
+            "mood": "dust",
+            "more": [
+              "look/p10.jpg",
+              "look/p14.jpg",
+              "look/p03.jpg",
+              "look/p09.jpg"
+            ]
+          },
+          "at": 6.462
+        }
+      ]
+    ]
   }
 ]
