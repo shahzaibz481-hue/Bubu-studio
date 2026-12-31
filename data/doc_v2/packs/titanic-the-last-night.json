@@ -2274,14 +2274,14 @@
    ],
    "lines": [
     {
-     "ur": "Titanic ڈوب رہا تھا، اور ایک جہاز مدد کو بھاگا۔",
-     "en": "The Titanic was sinking, and one ship raced to help.",
-     "hi": "टाइटैनिक डूब रहा था, और एक जहाज़ मदद को भागा।"
+     "ur": "Titanic ڈوب رہا ہے، اور جو captain مدد کر سکتا ہے، وہ سو رہا ہے!",
+     "en": "The Titanic is sinking, and the captain who can help is asleep!",
+     "hi": "टाइटैनिक डूब रहा है, और जो कैप्टन मदद कर सकता है, वो सो रहा है!"
     },
     {
-     "ur": "نام تھا Carpathia، اور captain Rostron سو رہا تھا۔",
-     "en": "She was the Carpathia, and Captain Rostron was asleep.",
-     "hi": "नाम था कार्पेथिया, और कैप्टन रोस्ट्रन सो रहा था।"
+     "ur": "نام تھا Rostron، اور اس کا جہاز تھا Carpathia۔",
+     "en": "His name was Rostron, and his ship was the Carpathia.",
+     "hi": "नाम था रोस्ट्रन, और उसका जहाज़ था कार्पेथिया।"
     },
     {
      "ur": "اسے جگایا گیا۔ اس نے پہلے جہاز موڑا، پھر پوچھا، خبر پکی ہے؟",

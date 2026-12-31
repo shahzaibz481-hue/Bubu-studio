@@ -99,10 +99,6 @@ class StoryTest(unittest.TestCase):
         self.assertEqual([T.tells_a_story({"title": t, "about": a}) for t, a in (("Alaska", "U.S. state"), ("Roman Empire", "27 BC–476/1453 AD state and civilization"), ("World War I", "Global conflict from 1914 to 1918"))], [0, 0, 0])
         self.assertGreater(T.tells_a_story({"title": "SS Edmund Fitzgerald", "about": "Great Lakes freighter sunk in Lake Superior"}), T.tells_a_story({"title": "Colosseum", "about": "Ancient amphitheatre"}))
 
-    def test_a_new_listener_reads_every_part_once(self):
-        class Ear:
-            def json(self, prompt, schema, **k): self.prompt = prompt; return {"lines": [{"line": 2, "why": "who is he?"}, {"line": 9, "why": "x"}]}
-        ear = Ear(); self.assertEqual(W.lost(ear, [{"en": "A ship left."}, {"en": "He was afraid."}], [{"en": "It was night."}]), {2: "who is he?"}); self.assertIn("It was night.", ear.prompt)
 
 
 class ComingYearsTest(unittest.TestCase):
@@ -165,9 +161,10 @@ class Subjects(Folder):
 
 
     def test_the_writer_reads_the_list_before_researching(self):
-        art = {"title": "Nazca Lines", "url": "https://en.wikipedia.org/wiki/N", "description": "", "coordinates": (1, 2), "sections": [("I", "x" * 9500)], "links": ["https://whc.unesco.org/x"]}; w = types.SimpleNamespace(json=lambda *a, **k: {"numbers": [2, 3]}); W.REFUSED.clear()
+        art = {"title": "Nazca Lines", "url": "https://en.wikipedia.org/wiki/N", "description": "", "coordinates": (1, 2), "sections": [("I", "x" * 9500)], "links": ["https://whc.unesco.org/x"]}; w = types.SimpleNamespace(json=lambda *a, **k: {"best": [2, 3], "unfit": [1]}); W.REFUSED.clear()
         with patch.object(W.R, "article", side_effect=lambda t: {**art, "title": t}), patch.object(W.R, "second_sources", side_effect=lambda a: [] if a["title"] == "Dull" else [{"title": "t", "url": "u", "text": ""}]): got = W.choose(w, "mystery-unsolved", [], lambda n: False, "", ("India", "Dull", "Nazca Lines"))
         self.assertEqual(([a["title"] for a, _ in got], W.REFUSED), (["Nazca Lines"], ["India", "Dull"])); W.REFUSED.clear()
+        now = datetime(2026, 12, 31); self.assertTrue(W.fresh_grief({"title": "Air India Flight 171", "description": "2025 aviation accident in India"}, now)); self.assertFalse(W.fresh_grief({"title": "Gimli Glider", "description": "1983 aviation accident"}, now)); self.assertFalse(W.fresh_grief({"title": "Artemis II", "description": "2026 lunar flight"}, now))
 
 
 class Numbers(unittest.TestCase):

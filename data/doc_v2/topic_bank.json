@@ -7,8 +7,7 @@
         "about": "Global conflict from 1914 to 1918",
         "kind": "Caliphates",
         "readers": 252687,
-        "languages": 230,
-        "refused": "2026-12-26"
+        "languages": 230
       },
       {
         "title": "Ottoman Empire",
@@ -22,8 +21,7 @@
         "about": "1861–1865 conflict in the United States",
         "kind": "Trade routes",
         "readers": 164983,
-        "languages": 154,
-        "refused": "2026-12-26"
+        "languages": 154
       },
       {
         "title": "Roman Empire",
@@ -44,8 +42,7 @@
         "about": "Microstate in Western Europe",
         "kind": "Ancient cities",
         "readers": 119650,
-        "languages": 266,
-        "refused": "2026-12-26"
+        "languages": 266
       },
       {
         "title": "Byzantine Empire",
@@ -66,16 +63,14 @@
         "about": "Marble mausoleum in Agra, India",
         "kind": "World Heritage Sites in India",
         "readers": 100932,
-        "languages": 176,
-        "refused": "2026-12-29"
+        "languages": 176
       },
       {
         "title": "French Revolution",
         "about": "1789–1799 sociopolitical change in France",
         "kind": "Trade routes",
         "readers": 100606,
-        "languages": 176,
-        "refused": "2026-12-26"
+        "languages": 176
       },
       {
         "title": "German Empire",
@@ -96,8 +91,7 @@
         "about": "Series of fortifications in northern China",
         "kind": "World Heritage Sites in China",
         "readers": 89280,
-        "languages": 176,
-        "refused": "2026-12-30"
+        "languages": 176
       },
       {
         "title": "Mongol Empire",
@@ -111,8 +105,7 @@
         "about": "Second planet from the Sun",
         "kind": "Bronze Age civilizations",
         "readers": 81169,
-        "languages": 257,
-        "refused": "2026-12-26"
+        "languages": 257
       },
       {
         "title": "Achaemenid Empire",
@@ -126,16 +119,14 @@
         "about": "Epic poem attributed to Homer",
         "kind": "Bronze Age civilizations",
         "readers": 77071,
-        "languages": 153,
-        "refused": "2026-12-26"
+        "languages": 153
       },
       {
         "title": "Machu Picchu",
         "about": "15th-century Inca citadel in Peru",
         "kind": "Archaeological sites in Peru",
         "readers": 77057,
-        "languages": 132,
-        "refused": "2026-12-30"
+        "languages": 132
       },
       {
         "title": "Troy",
@@ -149,8 +140,7 @@
         "about": "Ancient Roman amphitheater in Rome",
         "kind": "Ancient Roman buildings and structures",
         "readers": 74163,
-        "languages": 141,
-        "refused": "2026-12-30"
+        "languages": 141
       },
       {
         "title": "War of 1812",
@@ -178,24 +168,21 @@
         "about": "Largest pyramid in the Giza Necropolis, Egypt",
         "kind": "Archaeological sites in Egypt",
         "readers": 69593,
-        "languages": 122,
-        "refused": "2026-12-30"
+        "languages": 122
       },
       {
         "title": "Neuschwanstein Castle",
         "about": "Palace in Bavaria, Germany",
         "kind": "Castles in Germany",
         "readers": 65638,
-        "languages": 89,
-        "refused": "2026-12-30"
+        "languages": 89
       },
       {
         "title": "Epic of Gilgamesh",
         "about": "Epic poem from Mesopotamia",
         "kind": "Archaeological sites in Iraq",
         "readers": 64640,
-        "languages": 118,
-        "refused": "2026-12-28"
+        "languages": 118
       },
       {
         "title": "Ancient Egypt",
@@ -251,8 +238,7 @@
         "about": "1667 epic poem by John Milton",
         "kind": "Archaeological sites in Iraq",
         "readers": 55392,
-        "languages": 66,
-        "refused": "2026-12-28"
+        "languages": 66
       },
       {
         "title": "Seven Wonders of the Ancient World",
@@ -294,8 +280,7 @@
         "about": "Historical network of Eurasian trade routes",
         "kind": "World Heritage Sites in China",
         "readers": 51625,
-        "languages": 126,
-        "refused": "2026-12-30"
+        "languages": 126
       },
       {
         "title": "Phoenicia",
@@ -344,16 +329,14 @@
         "about": "Major river in northeast Africa",
         "kind": "Bronze Age civilizations",
         "readers": 44284,
-        "languages": 229,
-        "refused": "2026-12-28"
+        "languages": 229
       },
       {
         "title": "Mississippi River",
         "about": "Major river in the United States",
         "kind": "Trade routes",
         "readers": 44267,
-        "languages": 171,
-        "refused": "2026-12-28"
+        "languages": 171
       },
       {
         "title": "Manchukuo",
@@ -374,8 +357,7 @@
         "about": "Last book of the New Testament",
         "kind": "Archaeological sites in Turkey",
         "readers": 43416,
-        "languages": 104,
-        "refused": "2026-12-30"
+        "languages": 104
       },
       {
         "title": "Rosetta Stone",
@@ -396,8 +378,7 @@
         "about": "Single Territorial Collectivity within France",
         "kind": "World Heritage Sites in Italy",
         "readers": 40710,
-        "languages": 158,
-        "refused": "2026-12-30"
+        "languages": 158
       },
       {
         "title": "Ancient Carthage",
@@ -474,8 +455,7 @@
         "about": "Hostility, prejudice, or discrimination against Jews",
         "kind": "Trade routes",
         "readers": 36590,
-        "languages": 101,
-        "refused": "2026-12-30"
+        "languages": 101
       },
       {
         "title": "St. Peter's Basilica",
@@ -685,8 +665,7 @@
         "about": "Arm of the Indian Ocean between Asia and Africa",
         "kind": "Archaeological sites in Egypt",
         "readers": 23940,
-        "languages": 181,
-        "refused": "2026-12-29"
+        "languages": 181
       },
       {
         "title": "Mumtaz Mahal",
@@ -735,8 +714,7 @@
         "about": "Pseudoscientific alternative medicine originating from India",
         "kind": "Bronze Age civilizations",
         "readers": 21215,
-        "languages": 87,
-        "refused": "2026-12-29"
+        "languages": 87
       },
       {
         "title": "Rhodes",
@@ -771,16 +749,14 @@
         "about": "Minaret in the Mehrauli area of Delhi, India",
         "kind": "World Heritage Sites in India",
         "readers": 19866,
-        "languages": 71,
-        "refused": "2026-12-30"
+        "languages": 71
       },
       {
         "title": "Arjuna",
         "about": "Hero of the Indian epic Mahabharata",
         "kind": "Archaeological cultures of South Asia",
         "readers": 19832,
-        "languages": 76,
-        "refused": "2026-12-30"
+        "languages": 76
       },
       {
         "title": "Memphis, Egypt",
@@ -829,8 +805,7 @@
         "about": "Semi-legendary adviser of Chandragupta Maurya",
         "kind": "Archaeological cultures of South Asia",
         "readers": 17912,
-        "languages": 129,
-        "refused": "2026-12-29"
+        "languages": 129
       },
       {
         "title": "Mohenjo-daro",
@@ -858,32 +833,28 @@
         "about": "Buddhist cave monuments in Maharashtra, India",
         "kind": "World Heritage Sites in India",
         "readers": 17408,
-        "languages": 79,
-        "refused": "2026-12-28"
+        "languages": 79
       },
       {
         "title": "Red Fort",
         "about": "Historical Mughal fort in Delhi, India",
         "kind": "World Heritage Sites in India",
         "readers": 17339,
-        "languages": 74,
-        "refused": "2026-12-30"
+        "languages": 74
       },
       {
         "title": "Karna",
         "about": "Warrior in the epic Mahabharata",
         "kind": "Archaeological cultures of South Asia",
         "readers": 17208,
-        "languages": 40,
-        "refused": "2026-12-30"
+        "languages": 40
       },
       {
         "title": "Vyasa",
         "about": "Ancient Indian Sage",
         "kind": "Archaeological cultures of South Asia",
         "readers": 17075,
-        "languages": 69,
-        "refused": "2026-12-30"
+        "languages": 69
       },
       {
         "title": "Valley of the Kings",
@@ -897,8 +868,7 @@
         "about": "River in Asia",
         "kind": "Archaeological cultures of South Asia",
         "readers": 16068,
-        "languages": 154,
-        "refused": "2026-12-29"
+        "languages": 154
       },
       {
         "title": "Wheel",
@@ -968,8 +938,7 @@
         "about": "Ancient cave temples in Maharashtra, India",
         "kind": "World Heritage Sites in India",
         "readers": 13462,
-        "languages": 72,
-        "refused": "2026-12-28"
+        "languages": 72
       },
       {
         "title": "Liquor",
@@ -990,16 +959,14 @@
         "about": "Roman town destroyed by eruption of Mount Vesuvius",
         "kind": "World Heritage Sites in Italy",
         "readers": 12962,
-        "languages": 65,
-        "refused": "2026-12-28"
+        "languages": 65
       },
       {
         "title": "Western Ghats",
         "about": "Mountain range along the western coast of India",
         "kind": "World Heritage Sites in India",
         "readers": 12916,
-        "languages": 80,
-        "refused": "2026-12-30"
+        "languages": 80
       },
       {
         "title": "Taklamakan Desert",
@@ -1013,8 +980,7 @@
         "about": "Bengali mangrove forest",
         "kind": "World Heritage Sites in India",
         "readers": 12535,
-        "languages": 72,
-        "refused": "2026-12-30"
+        "languages": 72
       },
       {
         "title": "Mausoleum",
@@ -1042,8 +1008,7 @@
         "about": "Ancient South Asian historical period",
         "kind": "Archaeological cultures of South Asia",
         "readers": 11850,
-        "languages": 64,
-        "refused": "2026-12-30"
+        "languages": 64
       },
       {
         "title": "2004 Summer Olympics",
@@ -1253,8 +1218,7 @@
         "about": "Archaeological site in Punjab, Pakistan",
         "kind": "Archaeological sites in Pakistan",
         "readers": 8368,
-        "languages": 73,
-        "refused": "2026-12-29"
+        "languages": 73
       },
       {
         "title": "Sabbath",
@@ -1317,8 +1281,7 @@
         "about": "Collection of cave temples in Maharashtra, India",
         "kind": "World Heritage Sites in India",
         "readers": 7676,
-        "languages": 54,
-        "refused": "2026-12-29"
+        "languages": 54
       },
       {
         "title": "Armillary sphere",
@@ -1395,8 +1358,7 @@
         "about": "Caves near Dunhuang City, Gansu, China",
         "kind": "World Heritage Sites in China",
         "readers": 6876,
-        "languages": 64,
-        "refused": "2026-12-29"
+        "languages": 64
       },
       {
         "title": "Sardis",
@@ -7341,8 +7303,7 @@
         "readers": 38304,
         "languages": 57,
         "new": true,
-        "since": "",
-        "refused": "2026-12-27"
+        "since": ""
       },
       {
         "title": "All3Media",
@@ -7439,48 +7400,42 @@
         "about": "Video-sharing platform",
         "kind": "Video game companies of Japan",
         "readers": 1000195,
-        "languages": 213,
-        "refused": "2026-12-26"
+        "languages": 213
       },
       {
         "title": "Google",
         "about": "American multinational technology company",
         "kind": "Multinational companies headquartered in the United States",
         "readers": 582758,
-        "languages": 187,
-        "refused": "2026-12-27"
+        "languages": 187
       },
       {
         "title": "Berkshire Hathaway",
         "about": "American multinational conglomerate holding company",
         "kind": "Multinational companies headquartered in the United States",
         "readers": 416878,
-        "languages": 54,
-        "refused": "2026-12-26"
+        "languages": 54
       },
       {
         "title": "Amazon (company)",
         "about": "American multinational technology conglomerate",
         "kind": "Companies based in Seattle",
         "readers": 154142,
-        "languages": 116,
-        "refused": "2026-12-26"
+        "languages": 116
       },
       {
         "title": "Lockheed Martin F-35 Lightning II",
         "about": "American stealth multirole fighter aircraft",
         "kind": "Aircraft manufacturers of the United States",
         "readers": 151240,
-        "languages": 73,
-        "refused": "2026-12-27"
+        "languages": 73
       },
       {
         "title": "John D. Rockefeller",
         "about": "American business magnate (1839–1937)",
         "kind": "American industrialists",
         "readers": 146950,
-        "languages": 83,
-        "refused": "2026-12-26"
+        "languages": 83
       },
       {
         "title": "FTX",
@@ -7494,40 +7449,35 @@
         "about": "American industrialist (1892–1976)",
         "kind": "American industrialists",
         "readers": 140474,
-        "languages": 50,
-        "refused": "2026-12-27"
+        "languages": 50
       },
       {
         "title": "Muammar Gaddafi",
         "about": "Leader of Libya from 1969 to 2011",
         "kind": "Defunct airlines of the United States",
         "readers": 133968,
-        "languages": 145,
-        "refused": "2026-12-26"
+        "languages": 145
       },
       {
         "title": "Howard Hughes",
         "about": "American aviator, aerospace engineer and business magnate (1905–1976)",
         "kind": "Defunct airlines of the United States",
         "readers": 128185,
-        "languages": 69,
-        "refused": "2026-12-26"
+        "languages": 69
       },
       {
         "title": "Apple Inc.",
         "about": "American multinational technology company",
         "kind": "Multinational companies headquartered in the United States",
         "readers": 127756,
-        "languages": 157,
-        "refused": "2026-12-27"
+        "languages": 157
       },
       {
         "title": "The Walt Disney Company",
         "about": "American media and entertainment conglomerate",
         "kind": "Multinational companies headquartered in the United States",
         "readers": 108659,
-        "languages": 125,
-        "refused": "2026-12-27"
+        "languages": 125
       },
       {
         "title": "Enron",
@@ -7541,24 +7491,21 @@
         "about": "American astronaut and lunar explorer (1930–2012)",
         "kind": "Aircraft manufacturers of the United States",
         "readers": 100527,
-        "languages": 174,
-        "refused": "2026-12-26"
+        "languages": 174
       },
       {
         "title": "General Dynamics F-16 Fighting Falcon",
         "about": "American multi-role fighter aircraft",
         "kind": "Aircraft manufacturers of the United States",
         "readers": 99327,
-        "languages": 81,
-        "refused": "2026-12-27"
+        "languages": 81
       },
       {
         "title": "Microsoft",
         "about": "American multinational technology conglomerate",
         "kind": "Multinational companies headquartered in the United States",
         "readers": 94497,
-        "languages": 166,
-        "refused": "2026-12-27"
+        "languages": 166
       },
       {
         "title": "Walmart",
@@ -7572,8 +7519,7 @@
         "about": "Association football club in Turin, Italy",
         "kind": "Car manufacturers of Italy",
         "readers": 82717,
-        "languages": 120,
-        "refused": "2026-12-26"
+        "languages": 120
       },
       {
         "title": "Lockheed Martin F-22 Raptor",
@@ -7587,8 +7533,7 @@
         "about": "First crewed Moon landing (1969)",
         "kind": "Aircraft manufacturers of the United States",
         "readers": 80051,
-        "languages": 105,
-        "refused": "2026-12-26"
+        "languages": 105
       },
       {
         "title": "East India Company",
@@ -7602,8 +7547,7 @@
         "about": "American multinational fast-food chain",
         "kind": "Fast-food chains of the United States",
         "readers": 78893,
-        "languages": 124,
-        "refused": "2026-12-27"
+        "languages": 124
       },
       {
         "title": "Alphabet Inc.",
@@ -7624,16 +7568,14 @@
         "about": "American electric vehicle and clean energy company",
         "kind": "Multinational companies headquartered in the United States",
         "readers": 66832,
-        "languages": 106,
-        "refused": "2026-12-27"
+        "languages": 106
       },
       {
         "title": "Ford Motor Company",
         "about": "American multinational automobile manufacturer",
         "kind": "Multinational companies headquartered in the United States",
         "readers": 66494,
-        "languages": 114,
-        "refused": "2026-12-27"
+        "languages": 114
       },
       {
         "title": "Boeing 747",
@@ -7654,8 +7596,7 @@
         "about": "Currency",
         "kind": "Currencies of Asia",
         "readers": 63214,
-        "languages": 177,
-        "refused": "2026-12-26"
+        "languages": 177
       },
       {
         "title": "Oracle Corporation",
@@ -7669,8 +7610,7 @@
         "about": "American multinational technology company",
         "kind": "Multinational companies headquartered in the United States",
         "readers": 60441,
-        "languages": 102,
-        "refused": "2026-12-27"
+        "languages": 102
       },
       {
         "title": "Cornelius Vanderbilt",
@@ -7698,8 +7638,7 @@
         "about": "Japanese automotive manufacturer",
         "kind": "Multinational companies headquartered in Japan",
         "readers": 59161,
-        "languages": 142,
-        "refused": "2026-12-27"
+        "languages": 142
       },
       {
         "title": "Andrew Carnegie",
@@ -7713,24 +7652,21 @@
         "about": "Overseas department of France",
         "kind": "Trading companies",
         "readers": 58065,
-        "languages": 156,
-        "refused": "2026-12-26"
+        "languages": 156
       },
       {
         "title": "Euro",
         "about": "Currency of the European Union",
         "kind": "Currencies of Asia",
         "readers": 57747,
-        "languages": 216,
-        "refused": "2026-12-26"
+        "languages": 216
       },
       {
         "title": "BMW",
         "about": "German automotive manufacturer",
         "kind": "Multinational companies headquartered in Germany",
         "readers": 56840,
-        "languages": 109,
-        "refused": "2026-12-27"
+        "languages": 109
       },
       {
         "title": "Ted Turner",
@@ -7786,8 +7722,7 @@
         "about": "Japanese manga series by Masashi Kishimoto",
         "kind": "Video game companies of Japan",
         "readers": 52146,
-        "languages": 106,
-        "refused": "2026-12-26"
+        "languages": 106
       },
       {
         "title": "McDonnell Douglas F-4 Phantom II",
@@ -7913,8 +7848,7 @@
         "about": "Currency of the United Kingdom",
         "kind": "Currencies of Asia",
         "readers": 44543,
-        "languages": 118,
-        "refused": "2026-12-26"
+        "languages": 118
       },
       {
         "title": "Dutch East India Company",
@@ -8005,8 +7939,7 @@
         "about": "Intergovernmental forum of Southeast Asian nations",
         "kind": "Trading companies",
         "readers": 40048,
-        "languages": 157,
-        "refused": "2026-12-26"
+        "languages": 157
       },
       {
         "title": "Indian Super League",
@@ -9646,56 +9579,49 @@
         "about": "Global conflict from 1939 to 1945",
         "kind": "Volcanic islands",
         "readers": 530623,
-        "languages": 242,
-        "refused": "2026-12-27"
+        "languages": 242
       },
       {
         "title": "Instagram",
         "about": "Social media platform owned by Meta",
         "kind": "Peninsulas",
         "readers": 428744,
-        "languages": 156,
-        "refused": "2026-12-27"
+        "languages": 156
       },
       {
         "title": "Attack on Pearl Harbor",
         "about": "1941 Japanese attack on the US",
         "kind": "Volcanic islands",
         "readers": 216440,
-        "languages": 86,
-        "refused": "2026-12-27"
+        "languages": 86
       },
       {
         "title": "Mount Everest",
         "about": "Earth's highest mountain",
         "kind": "Eight-thousanders",
         "readers": 144279,
-        "languages": 216,
-        "refused": "2026-12-29"
+        "languages": 216
       },
       {
         "title": "Korean War",
         "about": "1950–1953 conflict on the Korean Peninsula",
         "kind": "Peninsulas",
         "readers": 141941,
-        "languages": 133,
-        "refused": "2026-12-27"
+        "languages": 133
       },
       {
         "title": "Normandy landings",
         "about": "World War II landing operation in Europe",
         "kind": "Straits",
         "readers": 124016,
-        "languages": 70,
-        "refused": "2026-12-27"
+        "languages": 70
       },
       {
         "title": "Florida",
         "about": "U.S. state",
         "kind": "Peninsulas",
         "readers": 123006,
-        "languages": 213,
-        "refused": "2026-12-27"
+        "languages": 213
       },
       {
         "title": "Alaska",
@@ -9709,16 +9635,14 @@
         "about": "Archipelago in the South Atlantic Ocean",
         "kind": "Extreme points of Earth",
         "readers": 94955,
-        "languages": 165,
-        "refused": "2026-12-27"
+        "languages": 165
       },
       {
         "title": "Easter Island",
         "about": "Island in the southeastern Pacific",
         "kind": "Volcanic islands",
         "readers": 88290,
-        "languages": 139,
-        "refused": "2026-12-29"
+        "languages": 139
       },
       {
         "title": "Detroit Lions",
@@ -9732,32 +9656,28 @@
         "about": "Digital archive by the Internet Archive",
         "kind": "Peninsulas",
         "readers": 84413,
-        "languages": 119,
-        "refused": "2026-12-27"
+        "languages": 119
       },
       {
         "title": "Jersey",
         "about": "Crown Dependency in the English Channel",
         "kind": "Straits",
         "readers": 82004,
-        "languages": 127,
-        "refused": "2026-12-27"
+        "languages": 127
       },
       {
         "title": "Canary Islands",
         "about": "Spanish archipelago off the coast of Northwest Africa",
         "kind": "Volcanic islands",
         "readers": 81055,
-        "languages": 170,
-        "refused": "2026-12-27"
+        "languages": 170
       },
       {
         "title": "Wikimedia Foundation",
         "about": "American charitable organization",
         "kind": "Peninsulas",
         "readers": 79956,
-        "languages": 185,
-        "refused": "2026-12-29"
+        "languages": 185
       },
       {
         "title": "Curaçao",
@@ -9785,16 +9705,14 @@
         "about": "Second highest mountain on Earth",
         "kind": "Eight-thousanders",
         "readers": 63672,
-        "languages": 106,
-        "refused": "2026-12-30"
+        "languages": 106
       },
       {
         "title": "Mariana Trench",
         "about": "Deepest oceanic trench on Earth",
         "kind": "Oceanic trenches",
         "readers": 62181,
-        "languages": 102,
-        "refused": "2026-12-29"
+        "languages": 102
       },
       {
         "title": "Battle of Iwo Jima",
@@ -9808,48 +9726,42 @@
         "about": "Largest ocean on Earth",
         "kind": "Extreme points of Earth",
         "readers": 57415,
-        "languages": 249,
-        "refused": "2026-12-29"
+        "languages": 249
       },
       {
         "title": "AMD",
         "about": "American multinational semiconductor company",
         "kind": "Exclusion zones",
         "readers": 52781,
-        "languages": 75,
-        "refused": "2026-12-31"
+        "languages": 75
       },
       {
         "title": "Lake Baikal",
         "about": "Freshwater rift lake in Russia",
         "kind": "Lakes of Russia",
         "readers": 51312,
-        "languages": 169,
-        "refused": "2026-12-30"
+        "languages": 169
       },
       {
         "title": "Mount Fuji",
         "about": "Volcano in Japan",
         "kind": "Active volcanoes",
         "readers": 49515,
-        "languages": 131,
-        "refused": "2026-12-27"
+        "languages": 131
       },
       {
         "title": "Carthage",
         "about": "Ancient city in Tunisia",
         "kind": "Deserts of Africa",
         "readers": 48450,
-        "languages": 107,
-        "refused": "2026-12-27"
+        "languages": 107
       },
       {
         "title": "North Pole",
         "about": "Northernmost point on Earth",
         "kind": "Extreme points of Earth",
         "readers": 48406,
-        "languages": 156,
-        "refused": "2026-12-31"
+        "languages": 156
       },
       {
         "title": "Mount St. Helens",
@@ -9863,8 +9775,7 @@
         "about": "Oceanic division",
         "kind": "Extreme points of Earth",
         "readers": 46926,
-        "languages": 251,
-        "refused": "2026-12-30"
+        "languages": 251
       },
       {
         "title": "Galápagos Islands",
@@ -9878,16 +9789,14 @@
         "about": "Shipping route across Central America",
         "kind": "Ship canals",
         "readers": 45202,
-        "languages": 154,
-        "refused": "2026-12-27"
+        "languages": 154
       },
       {
         "title": "Borneo",
         "about": "Island in Southeast Asia",
         "kind": "Oceanic trenches",
         "readers": 43375,
-        "languages": 132,
-        "refused": "2026-12-31"
+        "languages": 132
       },
       {
         "title": "Anchorage, Alaska",
@@ -9901,8 +9810,7 @@
         "about": "Lake in Eurasia",
         "kind": "Lakes of Russia",
         "readers": 43250,
-        "languages": 196,
-        "refused": "2026-12-30"
+        "languages": 196
       },
       {
         "title": "Amazon rainforest",
@@ -9923,16 +9831,14 @@
         "about": "Mountain range in Asia",
         "kind": "Mountains of Pakistan",
         "readers": 41976,
-        "languages": 192,
-        "refused": "2026-12-29"
+        "languages": 192
       },
       {
         "title": "Sakha Republic",
         "about": "Administrative division of eastern Russia",
         "kind": "Seas of the Arctic Ocean",
         "readers": 41755,
-        "languages": 135,
-        "refused": "2026-12-31"
+        "languages": 135
       },
       {
         "title": "Guangdong",
@@ -9946,8 +9852,7 @@
         "about": "Tectonic belt of earthquakes and volcanoes",
         "kind": "Extreme points of Earth",
         "readers": 40909,
-        "languages": 78,
-        "refused": "2026-12-29"
+        "languages": 78
       },
       {
         "title": "Christmas Eve",
@@ -10024,16 +9929,14 @@
         "about": "Tiger population on the Indian subcontinent",
         "kind": "Rainforests",
         "readers": 33593,
-        "languages": 89,
-        "refused": "2026-12-29"
+        "languages": 89
       },
       {
         "title": "Niagara Falls",
         "about": "Waterfalls between the United States and Canada",
         "kind": "Ship canals",
         "readers": 33447,
-        "languages": 122,
-        "refused": "2026-12-30"
+        "languages": 122
       },
       {
         "title": "British Hong Kong",
@@ -10054,8 +9957,7 @@
         "about": "Easternmost of Great Lakes in North America",
         "kind": "Ship canals",
         "readers": 32492,
-        "languages": 105,
-        "refused": "2026-12-30"
+        "languages": 105
       },
       {
         "title": "Grunge",
@@ -10153,16 +10055,14 @@
         "about": "Death of eight climbers",
         "kind": "Eight-thousanders",
         "readers": 30448,
-        "languages": 19,
-        "refused": "2026-12-29"
+        "languages": 19
       },
       {
         "title": "Cinnamon",
         "about": "Spice from Cinnamomum trees",
         "kind": "Islands of the Indian Ocean",
         "readers": 29993,
-        "languages": 115,
-        "refused": "2026-12-29"
+        "languages": 115
       },
       {
         "title": "Detroit Red Wings",
@@ -10183,8 +10083,7 @@
         "about": "Oceanic division",
         "kind": "Extreme points of Earth",
         "readers": 28954,
-        "languages": 236,
-        "refused": "2026-12-29"
+        "languages": 236
       },
       {
         "title": "Channel Islands",
@@ -10429,8 +10328,7 @@
         "about": "Rank in many uniformed organizations",
         "kind": "Islands of the Indian Ocean",
         "readers": 20068,
-        "languages": 63,
-        "refused": "2026-12-29"
+        "languages": 63
       },
       {
         "title": "Nanga Parbat",
@@ -10507,8 +10405,7 @@
         "about": "Abandoned settlement with intact features",
         "kind": "Ghost towns",
         "readers": 17311,
-        "languages": 55,
-        "refused": "2026-12-29"
+        "languages": 55
       },
       {
         "title": "Euphrates",
@@ -10592,8 +10489,7 @@
         "about": "Mountain range spanning the borders between Pakistan, India and China",
         "kind": "Mountains of Pakistan",
         "readers": 15659,
-        "languages": 95,
-        "refused": "2026-12-29"
+        "languages": 95
       },
       {
         "title": "Yellowstone Caldera",
@@ -10691,8 +10587,7 @@
         "about": "Natural pit or sinkhole that exposes groundwater underneath",
         "kind": "Caves of Mexico",
         "readers": 14596,
-        "languages": 42,
-        "refused": "2026-12-29"
+        "languages": 42
       },
       {
         "title": "Rainforest",
@@ -10727,8 +10622,7 @@
         "about": "Northeastern part of the Indian Ocean",
         "kind": "Islands of the Indian Ocean",
         "readers": 13846,
-        "languages": 126,
-        "refused": "2026-12-29"
+        "languages": 126
       },
       {
         "title": "Mekong",
@@ -10784,8 +10678,7 @@
         "about": "Part of the Indian campaign of Alexander the Great",
         "kind": "Mountains of Pakistan",
         "readers": 12873,
-        "languages": 48,
-        "refused": "2026-12-29"
+        "languages": 48
       },
       {
         "title": "Clipperton Island",
@@ -10820,8 +10713,7 @@
         "about": "Mountain range in Central Asia",
         "kind": "Mountains of Pakistan",
         "readers": 12483,
-        "languages": 88,
-        "refused": "2026-12-29"
+        "languages": 88
       },
       {
         "title": "South China Sea",
@@ -10870,8 +10762,7 @@
         "about": "Sea of the northern Indian Ocean",
         "kind": "Islands of the Indian Ocean",
         "readers": 11650,
-        "languages": 137,
-        "refused": "2026-12-29"
+        "languages": 137
       },
       {
         "title": "Jan Mayen",
@@ -10899,8 +10790,7 @@
         "about": "Antelope native to India and Nepal",
         "kind": "Deserts of Asia",
         "readers": 11280,
-        "languages": 71,
-        "refused": "2026-12-29"
+        "languages": 71
       },
       {
         "title": "Lake Champlain",
@@ -10921,8 +10811,7 @@
         "about": "National park in Kentucky, United States",
         "kind": "Limestone caves",
         "readers": 10949,
-        "languages": 52,
-        "refused": "2026-12-29"
+        "languages": 52
       },
       {
         "title": "Lake Vostok",
@@ -11041,8 +10930,7 @@
         "about": "Administrative subdivision of India from 1652 to 1950",
         "kind": "Coral reefs",
         "readers": 9061,
-        "languages": 32,
-        "refused": "2026-12-30"
+        "languages": 32
       },
       {
         "title": "Auckland Islands",
@@ -11280,8 +11168,7 @@
         "about": "Natural explosive eruption of hot water",
         "kind": "Hot springs",
         "readers": 6305,
-        "languages": 93,
-        "refused": "2026-12-29"
+        "languages": 93
       },
       {
         "title": "Ischia",
@@ -11309,8 +11196,7 @@
         "about": "National park in New Mexico, United States",
         "kind": "Limestone caves",
         "readers": 6093,
-        "languages": 48,
-        "refused": "2026-12-30"
+        "languages": 48
       },
       {
         "title": "Fort McMurray",

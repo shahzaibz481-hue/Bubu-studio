@@ -76,7 +76,7 @@ jobs:
           gh release view "$tag" >/dev/null 2>&1 || gh release create "$tag" --prerelease --latest=false --target documentary-studio-v2 --title "Writer tools" --notes "Unchanged copies of llama.cpp (MIT) and Google Gemma (its own licence), used only if their download pages stop working."
           python - <<'P'
           from documentary_v2 import llm
-          llm.HOME.mkdir(parents=True, exist_ok=True); llm._get(llm._program_url(), llm.HOME / "llama.tgz"); llm._get(llm.MODEL, llm.HOME / "model.gguf")
+          llm.HOME.mkdir(parents=True, exist_ok=True); llm._get(llm.PROGRAM, llm.HOME / "llama.tgz"); llm._get(llm.MODEL, llm.HOME / "model.gguf")
           P
           cd /tmp/docv2-llm; split -b 1900M -d -a 2 model.gguf model.gguf. ; rm model.gguf; ls -la
           for f in llama.tgz model.gguf.*; do gh release upload "$tag" "$f" --clobber --repo "$GITHUB_REPOSITORY"; done

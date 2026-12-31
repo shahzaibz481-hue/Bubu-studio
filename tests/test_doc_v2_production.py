@@ -4,6 +4,7 @@ from __future__ import annotations
 import copy
 import json
 import random
+import re
 import os
 import tempfile
 import unittest
@@ -11,7 +12,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from unittest.mock import patch
 
-from documentary_v2 import auto_producer as A, packs, parts as T, research as R, script_writer as W, storyboard as B
+from documentary_v2 import auto_producer as A, hindustani as H, letters as L, packs, parts as T, research as R, script_writer as W, storyboard as B
 from documentary_v2.episode_planner import plan_documentary_episodes
 from documentary_v2.weekly_planner import WeeklyPlanner
 
@@ -22,6 +23,10 @@ PACKS = packs.load_all(ROOT / "data/doc_v2/packs")
 def fake_voice(words_per_second):
     def say(text, wav, rate=0, pitch=0, voice=None, hi=""): n = len(text.split()); d = n / words_per_second / (1 + rate / 100); return {"duration": d, "engine": "test", "marks": [(.1 + i * d / n, .1 + (i + 1) * d / n) for i in range(n)]}
     return say
+
+
+def judged(schema): return "proof" in str(schema.get("properties", {}).get("line1"))
+def verdicts(prompt, bad="\0"): return {f"line{i}": {"proof": "", "adds": "nobody of that kind" if bad in x else "none", "right": bad not in x, "fixed": ""} for i, x in enumerate(prompt.split("LINES:\n")[1].split("\n"), 1)}
 
 
 class Scripts(unittest.TestCase):
@@ -184,77 +189,117 @@ class Autonomy(unittest.TestCase):
 
 class Writer(unittest.TestCase):
     """The writer is replaced by a scripted one, so these tests check the guards around it."""
-    def setUp(self): p = patch.object(W.spoken, "same_words", return_value=1.0); p.start(); self.addCleanup(p.stop); q = patch.object(W.spoken, "foreign", return_value=[]); q.start(); self.addCleanup(q.stop)      # the scripted lines carry a short stand-in for the Devanagari
     def test_facts_need_a_real_quote_and_the_same_figures(self):
         t = "The tower was completed in 1889 and stands 330 metres tall above the river."; self.assertTrue(R.quote_holds("It is 330 metres tall", "completed in 1889 and stands 330 metres tall", t)); self.assertFalse(R.quote_holds("It is 340 metres tall", "completed in 1889 and stands 330 metres tall", t)); self.assertFalse(R.quote_holds("It is old", "it is the oldest tower in the world", t))
 
-    def test_narration_with_unknown_numbers_or_wrong_script_is_refused(self):
-        good = {"ur": "یہ مینار 330 میٹر بلند ہے۔", "en": "It is 330 metres tall.", "hi": "यह मीनार ऊँची है।"}; self.assertEqual(W.line_faults([good], {"330"}), []); self.assertTrue(W.line_faults([{**good, "en": "It is 500 metres tall."}], {"330"})); self.assertTrue(W.line_faults([{**good, "ur": "This tower is very old"}], {"330"})); self.assertTrue(W.line_faults([{**good, "hi": "It"}], {"330"}))
+    def test_lines_with_anything_that_is_not_in_the_facts_are_refused(self):
+        source = "the tower in paris is 330 metres tall. eiffel built it"; bad = lambda en: W.line_faults({"en": en}, {"330"}, source)
+        for en in ("It is 330 metres tall.", "Eiffel built the tower in Paris.", 'He said: "I will build it."'): self.assertEqual(bad(en), "", en)
+        for en in ("It is 500 metres tall.", "Then a man called Robert climbed it.", "My goal was the top.", "And everything changed."): self.assertTrue(bad(en), en)
+
+    def test_what_is_said_has_the_figures_and_words_of_everyday_talk(self):
+        en = "It is 330 metres tall."; self.assertEqual(H.fault("ये 330 मीटर ऊँचा है।", en), "")
+        for text in ("ये 500 मीटर ऊँचा है।", "It is 330 metres tall.", "یہ 330 میٹر اونچا ہے۔", "ये तीन सौ तीस मीटर ऊँचा है।", "उसका जीवन 330 मीटर है।", "ये 330 मीटर ऊँचा mountain है।"): self.assertTrue(H.fault(text, en), text)
+        self.assertEqual(H.simple("यह विश्व का जहाज है किंतु वह गया."), "ये दुनिया का जहाज़ है लेकिन वो गया।")
+
+    def test_both_spellings_are_made_by_rule_and_say_the_same(self):
+        x = H.spell("1995 में उसने camera से 23 pictures लीं, 18th century में नहीं।", {"camera": "कैमरा", "pictures": "पिक्चर्स"})
+        self.assertEqual(x["hi"], "उन्नीस सौ पचानवे में उसने कैमरा से तेईस पिक्चर्स लीं, अठारहवीं सदी में नहीं।"); self.assertEqual(x["ur"].split()[:6], ["انیس", "سو", "پچانوے", "میں", "اس", "نے"]); self.assertIn("camera", x["ur"]); self.assertEqual(len(H.HINDI), 100)
+
+    def test_urdu_letters_agree_with_the_scripts_written_by_hand(self):
+        """Every script is spelt from what the other ones teach, never from itself."""
+        right = every = 0
+        for p in [p for p in packs.load_all(L.PACKS) if p.get("origin") == "curated"][:6]:
+            known = L.learn(leave=p["id"])
+            for h, u in (q for c in p["chapters"] for x in c["lines"] for q in L.pairs(x["ur"], x["hi"])):
+                if L.WORD.fullmatch(h) and re.search("[\u0600-\u06ff]", u): every += 1; right += L.urdu(h, known) == u
+        self.assertGreater(every, 500); self.assertGreater(right / every, .97)
 
     def test_digits_become_spoken_urdu(self):
         from documentary_v2.urdu_numbers import WORDS, spoken
         self.assertEqual(len(set(WORDS)), 100)
         for a, b in {"1995 میں": "انیس سو پچانوے میں", "2005 میں": "دو ہزار پانچ میں", "$1.65 billion میں": "ایک ارب پینسٹھ کروڑ ڈالر میں", "18,000 لوگ": "اٹھارہ ہزار لوگ", "90% لوگ": "نوے فیصد لوگ", "10-12 سال": "دس سے بارہ سال", "Apollo-11 نے": "Apollo گیارہ نے", "20ویں صدی": "بیسویں صدی", "۱۹۰۰ میں": "انیس سو میں", "3400000 لوگ": "چونتیس لاکھ لوگ", "0.5 meter": "صفر پوائنٹ پانچ meter", "319 million لوگ": "اکتیس کروڑ نوے لاکھ لوگ", "14th century میں": "چودہویں صدی میں", "14 February 2005": "چودہ فروری دو ہزار پانچ"}.items(): self.assertEqual(spoken(a), b)
-        self.assertTrue(W.line_faults([{"ur": "یہ 1995 میں بنا۔", "en": "It was built then.", "hi": "यह तब बना।"}], {"1994"}), "a wrong year in the Urdu is caught")
 
     def test_the_voice_gets_the_measured_spelling(self):
         from documentary_v2.pronounce import for_voice
         for a, b in {"ایک Company تھی۔": "ایک کم پنی تھی۔", "سولہ سو انیس میں": "سولہ سو اُن نِیس میں", "سترہ سو اسی میں": "سترہ سو assi میں", "راکھ اسی کلومیٹر اوپر": "راکھ assi کلومیٹر اوپر", "اسی جگہ": "اسی جگہ", "Google": "Google"}.items(): self.assertEqual(for_voice(a), b)
-
-    def test_a_refused_chapter_is_tried_again_with_more_facts(self):
-        facts = [{"id": i, "claim": f"Fact {i}"} for i in range(1, 12)]; seen = []
-        def lines(w, task, use, *a):
-            seen.append(len(use))
-            if len(seen) == 1: raise ValueError("no")
-            return ["ok"]
-        with patch.object(W, "write_lines", side_effect=lines): got, use = W.write_part(None, "t", facts[4:6], facts, 70, 82, (4, 7))
-        self.assertEqual((got, seen, len(use)), (["ok"], [2, 7], 7))
 
     def test_numbers_said_wrongly_or_twice_never_pass(self):
         from documentary_v2.urdu_numbers import differs
         for ur, en in (("اس کے ایک Point پانچ سو ہزار subscribers تھے", "It had 1.5 million subscribers"), ("یہ 2.07 ارب ہیں", "They are 2.7 billion"), ("یہ 2.7 million ہیں", "They are 2.7 billion"), ("یہ چھسی بلین کا تھا", "It cost 1.65 billion"), ("یہ 14 لاکھ ہیں", "They are 14")): self.assertTrue(differs(ur, en), ur)
         for ur, en in (("Google نے 1.65 ارب ڈالر دیے", "Google paid 1.65 billion dollars"), ("دو لوگ آئے", "Two people came"), ("سائنس دانوں نے نئے تجارب کیے", "Scientists did new experiments"), ("14 فروری 2005 کو", "On February 14, 2005")): self.assertEqual(differs(ur, en), "")
         said = [{"ur": "ا", "en": "Google bought YouTube for 1.65 billion dollars in 2006."}]; self.assertTrue(W.told({"ur": "ب", "en": "In 2006 Google purchased YouTube for 1.65 billion dollars."}, said)); self.assertFalse(W.told({"ur": "ج", "en": "Google opened a new office in 2006."}, said))
-        facts = [{"id": 1, "claim": "Google bought YouTube for 1.65 billion dollars in 2006.", "status": "established"}, {"id": 2, "claim": "The first video showed a man at a zoo.", "status": "established"}]; self.assertEqual([f["id"] for f in W.untold(facts, said)], [2])
+        self.assertTrue(W.retold({"en": "The new plane measured its fuel in kilograms, unlike every other plane."}, [{"en": "It was a new plane."}, {"en": "It measured fuel in kilograms, but every other plane used pounds, unlike it."}])); self.assertFalse(W.retold({"en": "Two boys on bicycles saw the plane coming down."}, [{"en": "It was a new plane."}]))
 
     def test_only_refused_lines_are_written_again_and_a_short_part_grows(self):
-        dice = random.Random(1); ur = lambda k: " ".join("".join(dice.choices("ابتجدرسلمنوہی", k=5)) for _ in range(k * 5)); first = {"ur": ur(2) + "۔ " + ur(2), "en": "The city stood beside a wide river.", "hi": "शहर"}; bad = {"ur": ur(4), "en": "It had 900 walls.", "hi": "दीवार"}; last = {"ur": ur(4), "en": "Nobody knows why people left.", "hi": "लोग"}; asked = []
+        line = lambda en: {"en": en, "quote": ""}; asked = []; first, bad, last = line("The city stood right beside a very wide and dangerous river."), line("It had 900 walls."), line("Nobody knows why the people left it in the end.")
         class Fake:
             def json(self, prompt, schema, **kw):
-                n = schema["properties"]["lines"]["minItems"]
-                if "ok" in schema["properties"]["lines"]["items"]["properties"]: return {"lines": [{"line": i + 1, "ok": True, "why": ""} for i in range(n)]}
-                asked.append(n); return {"lines": [first, bad, last] if len(asked) == 1 else [{"ur": ur(4), "en": "Traders arrived with copper and cloth."  if len(asked) == 2 else "Every house had its own well.", "hi": "घर"}] * n}
-        out = W.write_lines(Fake(), "t", [{"id": 1, "claim": "a", "quote": "a", "status": "established"}], 80, 90, (3, 5)); self.assertEqual([x["en"] for x in out], [first["en"], "Traders arrived with copper and cloth.", "Every house had its own well.", last["en"]]); self.assertEqual(asked, [3, 1, 0, 1], "write, repair one line, hear it as a new listener, add one line")
+                if judged(schema): return verdicts(prompt)
+                n = schema["properties"]["lines"]["minItems"]; asked.append(n); return {"lines": [{**line("Traders arrived there with copper and with cloth.") } if len(asked) == 1 else {**line("Every single house in it had its own deep well."), "after": 2}] * n}
+        out = W.mend(Fake(), [first, bad, last], "The city had wells.", [], "The City", 42); self.assertEqual([x["en"] for x in out], [first["en"], "Traders arrived there with copper and with cloth.", "Every single house in it had its own deep well.", last["en"]]); self.assertEqual(asked, [1, 1], "repair one line, add one line")
 
     def test_a_line_is_never_told_twice_even_when_the_writer_insists(self):
-        dice = random.Random(2); one = lambda en: {"ur": " ".join("".join(dice.choices("ابتجدرسلمنوہی", k=5)) + "۔" * (i == 9) for i in range(20)), "en": en, "hi": "शहर"}; lines = [one("The city stood beside a wide river."), one("Nobody knows why people left."), one("Traders arrived with copper and cloth.")]
+        lines = [{"en": x, "facts": []} for x in ("The city stood beside a wide river.", "Nobody knows why people left.", "Traders arrived with copper and cloth.")]
         class Stubborn:
-            def json(self, prompt, schema, **kw):
-                n = schema["properties"]["lines"]["minItems"]
-                if "ok" in schema["properties"]["lines"]["items"]["properties"]: return {"lines": [{"line": i + 1, "ok": True, "why": ""} for i in range(n)]}
-                return {"lines": (lines + [lines[0]] * n)[:max(n, 4)] if n >= 3 else [lines[0]] * n}
-        out = [x["en"] for x in W.write_lines(Stubborn(), "t", [{"id": 1, "claim": "a", "quote": "a", "status": "established"}], 80, 90, (4, 5))]; self.assertEqual(len(out), len(set(out)))
+            def json(self, prompt, schema, **kw): return verdicts(prompt) if judged(schema) else {"lines": [{**lines[0], "after": 1}] * schema["properties"]["lines"]["minItems"]}
+        out = [x["en"] for x in W.mend(Stubborn(), [*lines, lines[0]], "The city stood beside a wide river.", [], "The City", 80)]; self.assertEqual(out, [x["en"] for x in lines])
         self.assertTrue(W.answers_nothing({"en": "No, their goal was to grow."}, {"en": "It began in 2015."})); self.assertFalse(W.answers_nothing({"en": "No, it was not."}, {"en": "Was it over?"}))
 
+    def test_a_line_the_checker_refuses_never_reaches_the_film(self):
+        class Strict:
+            def json(self, prompt, schema, **kw):
+                if judged(schema): return verdicts(prompt, "explorer")
+                return {"lines": [{"en": "A lone explorer walked in again with a lamp.", "facts": []}] * schema["properties"]["lines"]["minItems"]}
+        out = W.mend(Strict(), [{"en": "The cave is wide and very deep.", "facts": []}, {"en": "A lone explorer walked in.", "facts": []}], "The cave is wide.", [], "The Cave", 10); self.assertEqual([x["en"] for x in out], ["The cave is wide and very deep."])
+
+    def test_the_checker_takes_an_invented_word_out_itself(self):
+        class Fake:
+            def json(self, prompt, schema, **kw):
+                self.asked = prompt; r = verdicts(prompt, "frozen"); r["line1"]["fixed"] = "The big plane touched down on the ground in Gimli."; return r if judged(schema) else self.fail()
+        w = Fake(); out = W.mend(w, [{"en": "The big plane touched down on the frozen ground in Gimli.", "quote": ""}], "The jet landed on a racetrack in Gimli and touched down hard.", [], "Gimli Glider", 9)
+        self.assertEqual([x["en"] for x in out], ["The big plane touched down on the ground in Gimli."]); self.assertIn("frozen", w.asked.split("not words of the source:")[1])
+
+    def test_no_first_line_gives_the_ending_away(self):
+        from documentary_v2 import everyday
+        self.assertIn("ending", everyday.weak_hook({"en": "Tape and cardboard saved three men in space!", "ur": ""})); self.assertEqual(everyday.weak_hook({"en": "A ship for two men, and three are inside. Will they come home?", "ur": ""}), "")
+        for p in packs.load_all(Path(__file__).resolve().parents[1] / "data" / "doc_v2" / "packs"):
+            if p["id"].startswith(("apollo", "krakatoa", "dutch")): continue          # already out
+            for part in [p["chapters"][0], *p["shorts"]]: self.assertEqual(everyday.weak_hook(part["lines"][0]), "", p["id"])
+
+    def test_only_lines_with_a_real_quote_become_facts(self):
+        parts = [{"text": "The jet glided for 17 minutes without engine power. About 60 people were on board.", "lines": [{"en": "The jet glided for 17 minutes.", "quote": "The jet glided for 17 minutes without engine power"}, {"en": "Nearly 60 people sat inside.", "quote": "About 60 people were on board"}, {"en": "It was the longest glide ever.", "quote": "the longest glide in history"}, {"en": "Now think.", "quote": ""}]}]
+        self.assertEqual([(f["claim"], f["status"]) for f in W.sourced(parts, [])], [("The jet glided for 17 minutes.", "established"), ("Nearly 60 people sat inside.", "estimate")]); self.assertEqual(parts[0]["sources"], ["wiki"]); self.assertNotIn("text", parts[0])
+        text = "One man left. " * 600; cut = W.pieces(text); self.assertTrue(all(x.endswith("left.") and len(x) <= W.SIZE * 1.4 for x in cut)); self.assertEqual(" ".join(cut), text.strip())
+
     def test_whole_pack_from_verified_facts(self):
-        line = lambda n: {"ur": " ".join("".join(random.Random(n * 90 + i).choices("ابتجدرسلمنوہی", k=5)) for i in range(16)), "en": "The " + " ".join("".join(random.Random(n * 50 + i).choices("abcdefghijklmnopqrstuvwxyz", k=7)) for i in range(6)) + ".", "hi": "यह शहर बहुत पुराना है।"}
+        dice = lambda n, k, s: "".join(random.Random(n * 50 + k).choices(s, k=7)); line = lambda n: {"en": "The " + " ".join(dice(n, i, "abcdefghijklmnopqrstuvwxyz") for i in range(13)) + ".", "quote": ""}
         class Fake:
             n = 0
             def __enter__(self): return self
             def __exit__(self, *a): pass
-            def json(self, prompt, schema, **kw):
-                k = set(schema["properties"])
-                if k == {"lines"} and "ur" in json.dumps(schema["properties"]["lines"]["items"]["properties"]): lo = schema["properties"]["lines"]["minItems"]; Fake.n += 10; return {"lines": [line(Fake.n + i) for i in range(6 if lo == 6 else 5)]}
-                if k == {"lines"}: return {"lines": [{"line": i + 1, "ok": True, "why": ""} for i in range(schema["properties"]["lines"]["minItems"])]}
-                if "chapters" in k: return {"title_en": "The Old City", "summary_en": "A city.", "keywords": ["a"] * 6, "chapters": [{"title_en": "Chapter", "facts": [i * 2 + 1, i * 2 + 2]} for i in range(7)]}
-                if k == {"shorts"}: return {"shorts": [{"title_en": f"Secret {i}", "facts": [1, 2]} for i in range(2)]}
+            def json(_, prompt, schema, **kw):
+                k = set(schema["properties"]); new = lambda m: [line(Fake.n + i) for i in range(m)]; Fake.n += 20
+                if judged(schema): return verdicts(prompt)
+                if k == {"order"}: return {"order": [1]}
+                if k == {"lines"} and "first sentences" in prompt: return {"lines": [{"en": "Many people built the walls beside the river.", "quote": ""}] * 6}
+                if "lead_who" in k: return {"lead_name": "", "lead_who": "none", "title_en": "The Old City", "summary_en": "A city.", "keywords": ["a"] * 6}
+                if "passage1" in k: return {x: {"kind": "tells events of the story as they happen", "grips": 5} for x in k}
+                if k == {"title_en", "lines"}: return {"title_en": "Chapter", "lines": [{**line(Fake.n + i), "quote": f"wall {Fake.n % 40 + i} was built"} for i in range(6)]}
+                if k == {"shorts"}: Fake.n += 400; return {"shorts": [{"title_en": f"Secret {c}", "lines": [line(Fake.n + 40 * c + i) for i in range(8)]} for c in range(2)]}
+                if k == {"title"}: return {"title": "पुराना शहर"}
+                if "line1" in k: self.assertEqual(schema["properties"]["line1"]["properties"]["en"], {"const": schema["properties"]["line1"]["properties"]["en"]["const"]}); return {x: {"en": "", "say": "ये " + " ".join(dice(Fake.n + i, j, "कगचजतदनपबमरलस") for j in range(13)) + "।"} for i, x in enumerate(schema["properties"])}
+                if k == {"lines"}: return {"lines": [line(Fake.n + i) for i in range(schema["properties"]["lines"]["minItems"])]}
                 if k == {"parts"}: return {"parts": [["archive", "excavation"]] * schema["properties"]["parts"]["minItems"]}
                 if k == {"events"}: return {"events": [{"year": str(1900 + i), "label": "Event", "bce": False, "fact": i} for i in (1, 2, 3)]}
                 return {"possible": True, "title": "Length", "unit": "m", "items": [{"label": "One", "value": 999, "fact": 1}, {"label": "Two", "value": 5, "fact": 2}]}
         art = {"title": "Old City", "url": "https://en.wikipedia.org/wiki/Old_City", "coordinates": (10.0, 20.0), "sections": [], "description": "", "links": []}; second = [{"title": "Old City", "url": "https://whc.unesco.org/en/list/1", "text": ""}]
-        facts = [{"id": i, "claim": f"Wall {i} was built in {1900 + i}", "quote": f"wall {i} was built in {1900 + i}", "sources": ["wiki"], "status": "established", "section": ""} for i in range(1, 31)]
-        with tempfile.TemporaryDirectory() as t, patch.object(W, "choose", return_value=[(art, second)]), patch.object(W, "collect_facts", return_value=facts), patch.object(W.knowledge, "look_up", return_value={"qid": "Q1", "facts": [], "bars": {"title": "Height", "values": [9.0, 7.0, 5.0], "labels": ["Old City", "B", "C"], "unit": "m"}}): p = W.write_new_pack(Path(t), {"category_slug": "history-civilizations"}, datetime(2026, 12, 25), None, Fake())
-        self.assertEqual([len(p["backlog"]), p["total_parts"], p["backlog"][0]["previous_part_id"]], [1, 2, p["episode_id"]]); self.assertEqual(len(p["facts"]) + len(p["backlog"][0]["material"]["facts"]), 30, "no verified fact is dropped"); shown = {s["scene"] for c in p["chapters"] for s in c["shots"]}; self.assertIn("map3d", shown); self.assertIn("timeline", shown); self.assertEqual([s["params"]["title"] for c in p["chapters"] for s in c["shots"] if s["scene"] == "bars"], ["Height"], "a chart with a figure that is not in the source is refused"); self.assertEqual(packs.validate(p), [])
+        facts = [{"id": i, "claim": f"Wall {i} was built in {1900 + i}", "quote": f"wall {i} was built in {1900 + i}", "sources": ["wiki"], "status": "established"} for i in range(1, 15)]; art["sections"] = [("Introduction", "The old city.")] + [(f"Part {k}", " ".join(f"Wall {i} was built by many people beside the river." for i in range(k * 20, k * 20 + 20))) for k in range(8)]
+        def proved(parts, second):
+            for p in parts: p.pop("text"); [x.pop("quote", None) for x in p["lines"]]; p["sources"] = ["wiki"]
+            return facts
+        with tempfile.TemporaryDirectory() as t, patch.object(W, "choose", return_value=[(art, second)]), patch.object(W, "sourced", side_effect=proved), patch.object(W.knowledge, "look_up", return_value={"qid": "Q1", "facts": [], "bars": {"title": "Height", "values": [9.0, 7.0, 5.0], "labels": ["Old City", "B", "C"], "unit": "m"}}): p = W.write_new_pack(Path(t), {"category_slug": "history-civilizations"}, datetime(2026, 12, 25), writer=Fake())
+        shown = {s["scene"] for c in p["chapters"] for s in c["shots"]}; self.assertIn("map3d", shown); self.assertIn("timeline", shown); self.assertEqual([s["params"]["title"] for c in p["chapters"] for s in c["shots"] if s["scene"] == "bars"], ["Height"], "a chart with a figure that is not in the source is refused"); self.assertEqual(packs.validate(p), []); self.assertEqual(p["title_hi"], "पुराना शहर", "the title and the cover open in Hindi")
 
 
 if __name__ == "__main__":

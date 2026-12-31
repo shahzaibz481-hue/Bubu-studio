@@ -2400,9 +2400,9 @@
    ],
    "lines": [
     {
-     "ur": "ان بچوں کو پانی کے نیچے سے نکالا گیا، اور وہ سو رہے تھے!",
-     "en": "These boys were brought out under water, and they were asleep!",
-     "hi": "इन बच्चों को पानी के नीचे से निकाला गया, और वो सो रहे थे!"
+     "ur": "بچوں کو غار کے پانی کے نیچے سے کھینچا جا رہا ہے، اور وہ سو رہے ہیں!",
+     "en": "Boys are being pulled through the water of a cave, and they are asleep!",
+     "hi": "बच्चों को ग़ार के पानी के नीचे से खींचा जा रहा है, और वो सो रहे हैं!"
     },
     {
      "ur": "Thailand کا cave، سال دو ہزار اٹھارہ۔ بارہ لڑکے اور ایک coach اندر پھنسے تھے۔",
@@ -2475,14 +2475,14 @@
    ],
    "lines": [
     {
-     "ur": "آخری بچہ نکلا، اور تھوڑی دیر بعد pump بند ہو گیا!",
-     "en": "The last boy came out, and soon afterwards the pump stopped!",
-     "hi": "आख़िरी बच्चा निकला, और थोड़ी देर बाद पंप बंद हो गया!"
+     "ur": "Pump بند ہو گیا، اور غار میں پانی چڑھنے لگا!",
+     "en": "The pump stopped, and the water in the cave began to rise!",
+     "hi": "पंप बंद हो गया, और ग़ार में पानी चढ़ने लगा!"
     },
     {
-     "ur": "دس جولائی دو ہزار اٹھارہ، Thailand کا Tham Luang cave۔",
-     "en": "10 July 2018, Tham Luang cave in Thailand.",
-     "hi": "दस जुलाई दो हज़ार अठारह, थाईलैंड का थाम लुआंग केव।"
+     "ur": "دس جولائی دو ہزار اٹھارہ، Thailand کا Tham Luang cave۔ آخری بچہ ابھی ابھی نکلا تھا۔",
+     "en": "10 July 2018, Tham Luang cave in Thailand. The last boy had just come out.",
+     "hi": "दस जुलाई दो हज़ार अठारह, थाईलैंड का थाम लुआंग केव। आख़िरी बच्चा अभी अभी निकला था।"
     },
     {
      "ur": "سو کے قریب لوگ ابھی اندر تھے، دروازے سے ڈیڑھ kilometre دور۔",
@@ -2490,9 +2490,9 @@
      "hi": "सौ के क़रीब लोग अभी अंदर थे, दरवाज़े से डेढ़ किलोमीटर दूर।"
     },
     {
-     "ur": "پانی چڑھنے لگا، ہر دس minute میں آدھا metre۔",
-     "en": "The water rose half a metre every ten minutes.",
-     "hi": "पानी चढ़ने लगा, हर दस मिनट में आधा मीटर।"
+     "ur": "ہر دس minute میں آدھا metre۔",
+     "en": "Half a metre every ten minutes.",
+     "hi": "हर दस मिनट में आधा मीटर।"
     },
     {
      "ur": "سب نے سامان وہیں چھوڑا اور بھاگے۔",

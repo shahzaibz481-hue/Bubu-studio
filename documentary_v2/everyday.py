@@ -15,9 +15,14 @@ def stiff(ur: str) -> str:
     m = STIFF_WORD.search(ur); return f"{m[1]} is a written word; say {STIFF[m[1]]}" if m else ""
 
 
+# Zaib, 31 December 2026: the hook starts inside the event and never tells that all went well ("tape and cardboard saved three men" did).
+ENDING_TOLD = re.compile(r"\b(saved|survived|rescued|alive|unhurt|came (back )?home|got home|reached home|got out)\b", re.I)
+
+
 def weak_hook(line: dict[str, str]) -> str:
     """The first sentence of a film or Short has to stop the thumb: the surprise first, the date later."""
     if WEAK_START.match(line["en"]): return "a weak beginning; open with the most surprising thing itself, the date and the place come later"
+    if "?" not in line["en"] and ENDING_TOLD.search(line["en"]): return "it gives the ending away; show the danger and leave open how it ends"
     if len(line["en"].split()) < 4: return "too short to create a clear story hook; use at least 4 plain words"          # the whole line: "He vanished. Nobody saw it." is a strong beginning
     first = re.split(r"[۔؟!]", line["ur"])[0].split()
     return "too long for a beginning; at most 16 words in the first sentence" if len(first) > 18 else ""
