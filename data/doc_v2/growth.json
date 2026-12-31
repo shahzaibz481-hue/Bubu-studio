@@ -1,37 +1,37 @@
 {
-  "checked_at": "2026-12-31T15:08:59.562706+00:00",
+  "checked_at": "2026-12-31T18:52:18.957095+00:00",
   "sources": {
     "YouTube Analytics": {
       "state": "ok",
-      "at": "2026-12-31T15:08:52.252270+00:00"
+      "at": "2026-12-31T18:52:11.120409+00:00"
     },
     "YouTube impressions": {
       "state": "unavailable",
       "reason": "YouTube needs one more permission from the owner for this (YouTube Analytics reports)",
-      "at": "2026-12-31T15:08:52.528463+00:00"
+      "at": "2026-12-31T18:52:11.452490+00:00"
     },
     "Facebook": {
       "state": "ok",
-      "at": "2026-12-31T15:08:59.159733+00:00"
+      "at": "2026-12-31T18:52:18.622275+00:00"
     },
     "Instagram": {
       "state": "unavailable",
       "reason": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio",
-      "at": "2026-12-31T15:08:59.560238+00:00"
+      "at": "2026-12-31T18:52:18.952977+00:00"
     },
     "TikTok": {
       "state": "ok",
-      "at": "2026-12-31T15:08:44.218108+00:00"
+      "at": "2026-12-31T18:52:02.227199+00:00"
     },
     "YouTube audience": {
       "state": "ok",
-      "at": "2026-12-31T15:09:00.324194+00:00"
+      "at": "2026-12-31T18:52:19.625194+00:00"
     }
   },
   "totals": {
     "youtube": {
-      "videos": 17,
-      "measured": 17,
+      "videos": 18,
+      "measured": 18,
       "views": 214,
       "likes": 6,
       "comments": 0,
@@ -49,10 +49,10 @@
       "ctr": null
     },
     "tiktok": {
-      "videos": 44,
-      "measured": 44,
-      "views": 1400,
-      "likes": 22,
+      "videos": 47,
+      "measured": 47,
+      "views": 1409,
+      "likes": 23,
       "comments": 0,
       "shares": 4,
       "watch_minutes": null,
@@ -87,21 +87,21 @@
       "ctr": null
     },
     "facebook": {
-      "videos": 12,
-      "measured": 12,
-      "views": 461,
+      "videos": 13,
+      "measured": 13,
+      "views": 574,
       "likes": 1,
-      "comments": 5,
+      "comments": 6,
       "shares": null,
-      "watch_minutes": 27.0,
+      "watch_minutes": 33.9,
       "impressions": null,
       "reach": null,
       "saves": null,
       "subs_gained": null,
       "subs_lost": null,
-      "avg_seconds": 3.93,
+      "avg_seconds": 3.89,
       "avg_percent": null,
-      "keep_3s": 29.23,
+      "keep_3s": 36.71,
       "keep_30s": null,
       "ctr": null
     }
@@ -110,7 +110,7 @@
     {
       "by": "studio",
       "text": "Reach is the first problem: most videos were hardly shown to anybody",
-      "proof": "31 of 37 videos older than two days have under 50 views. Before a video is shown, its quality cannot help it. The studio now takes subjects with a real event that many people already read about.",
+      "proof": "38 of 44 videos older than two days have under 50 views. Before a video is shown, its quality cannot help it. The studio now takes subjects with a real event that many people already read about.",
       "source": "growth.json"
     },
     {
@@ -128,7 +128,7 @@
     {
       "by": "studio",
       "text": "First sentence: \"scene\" works best on TikTok",
-      "proof": "10 views after two days for the usual video (17 videos).",
+      "proof": "8 views after two days for the usual video (20 videos).",
       "source": "growth_history.json"
     },
     {
@@ -168,6 +168,191 @@
   },
   "videos": [
     {
+      "key": "doc2-20261230-real-stories-b97c291d-short-01|tiktok",
+      "production_id": "doc2-20261230-real-stories-b97c291d-short-01",
+      "platform": "tiktok",
+      "video_id": "7725526666692365574",
+      "mode": "short",
+      "title": "Tape and Cardboard Saved Three Lives",
+      "url": "https://www.tiktok.com/@bubutoonss/video/7725526666692365574",
+      "published_at": "2026-12-31T22:49:06+05:00",
+      "age_hours": 1.0,
+      "duration_seconds": 40.25,
+      "topic": "Real Stories & Events",
+      "part": null,
+      "hook": "Tape and cardboard saved three men, and it happened in space!",
+      "hook_kind": "number",
+      "style": "",
+      "slot": "22:49",
+      "slot_reason": "every slot",
+      "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261230-real-stories-b97c291d/short-01.jpg",
+      "numbers": {
+        "views": 1,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "engagement": 0.0
+      },
+      "missing": {
+        "avg_seconds": "Not on TikTok's public pages"
+      },
+      "diagnosis": {
+        "code": "too_young",
+        "text": "Less than two days old: too early to judge.",
+        "fix": "Wait. Numbers of the first two days change a lot."
+      }
+    },
+    {
+      "key": "doc2-20261230-real-stories-b97c291d-part-06|tiktok",
+      "production_id": "doc2-20261230-real-stories-b97c291d-part-06",
+      "platform": "tiktok",
+      "video_id": "7725508639317888276",
+      "mode": "clip",
+      "title": "Apollo 13: The Explosion 330,000 km From Home | Part 6/6",
+      "url": "https://www.tiktok.com/@bubutoonss/video/7725508639317888276",
+      "published_at": "2026-12-31T21:39:09+05:00",
+      "age_hours": 2.2,
+      "duration_seconds": 34.08,
+      "topic": "Real Stories & Events",
+      "part": 6,
+      "hook": "Four minutes passed. No voice. Had they burned up?",
+      "hook_kind": "question",
+      "style": "",
+      "slot": "21:39",
+      "slot_reason": "every slot",
+      "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261230-real-stories-b97c291d/part-06.jpg",
+      "numbers": {
+        "views": 4,
+        "likes": 1,
+        "comments": 0,
+        "shares": 0,
+        "engagement": 25.0
+      },
+      "missing": {
+        "avg_seconds": "Not on TikTok's public pages"
+      },
+      "diagnosis": {
+        "code": "too_young",
+        "text": "Less than two days old: too early to judge.",
+        "fix": "Wait. Numbers of the first two days change a lot."
+      }
+    },
+    {
+      "key": "doc2-20261230-real-stories-b97c291d-short-02|facebook",
+      "production_id": "doc2-20261230-real-stories-b97c291d-short-02",
+      "platform": "facebook",
+      "video_id": "1875100530280952",
+      "mode": "short",
+      "title": "Six Minutes Without a Voice",
+      "url": "https://facebook.com/1875100530280952",
+      "published_at": "2026-12-31T21:23:00+05:00",
+      "age_hours": 2.4,
+      "duration_seconds": 37.0,
+      "topic": "Real Stories & Events",
+      "part": null,
+      "hook": "Four minutes of silence was normal. But six minutes went by, and still no voice!",
+      "hook_kind": "number",
+      "style": "",
+      "slot": "21:23",
+      "slot_reason": "test",
+      "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261230-real-stories-b97c291d/short-02.jpg",
+      "numbers": {
+        "likes": 0,
+        "comments": 1,
+        "views": 3,
+        "watch_minutes": 0.3,
+        "avg_seconds": 6.3,
+        "keep_3s": 100,
+        "engagement": 33.33
+      },
+      "missing": {
+        "reach": "The platform did not give it",
+        "shares": "The platform did not give it"
+      },
+      "diagnosis": {
+        "code": "too_young",
+        "text": "Less than two days old: too early to judge.",
+        "fix": "Wait. Numbers of the first two days change a lot."
+      }
+    },
+    {
+      "key": "doc2-20261230-real-stories-b97c291d-short-02|youtube",
+      "production_id": "doc2-20261230-real-stories-b97c291d-short-02",
+      "platform": "youtube",
+      "video_id": "vbrXeMAmSbM",
+      "mode": "short",
+      "title": "चार मिनट की ख़ामोशी आम बात थी। लेकिन छह मिनट हो गए, और कोई आवाज़ नहीं! | Apollo 13 | True Story",
+      "url": "https://www.youtube.com/watch?v=vbrXeMAmSbM",
+      "published_at": "2026-12-31T20:37:00+05:00",
+      "age_hours": 3.2,
+      "duration_seconds": 37.0,
+      "topic": "Real Stories & Events",
+      "part": null,
+      "hook": "Four minutes of silence was normal. But six minutes went by, and still no voice!",
+      "hook_kind": "number",
+      "style": "hindi",
+      "slot": "20:37",
+      "slot_reason": "test",
+      "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261230-real-stories-b97c291d/short-02.jpg",
+      "numbers": {
+        "views": 0,
+        "likes": 0,
+        "comments": 0
+      },
+      "missing": {
+        "impressions": "YouTube needs one more permission from the owner for this (YouTube Analytics reports)",
+        "ctr": "YouTube needs one more permission from the owner for this (YouTube Analytics reports)",
+        "avg_seconds": "YouTube gives this two to three days after posting",
+        "avg_percent": "YouTube gives this two to three days after posting",
+        "keep_3s": "YouTube gives this two to three days after posting",
+        "keep_30s": "YouTube gives this two to three days after posting",
+        "watch_minutes": "YouTube gives this two to three days after posting",
+        "shares": "YouTube gives this two to three days after posting",
+        "subs_gained": "YouTube gives this two to three days after posting",
+        "subs_lost": "YouTube gives this two to three days after posting"
+      },
+      "diagnosis": {
+        "code": "too_young",
+        "text": "Less than two days old: too early to judge.",
+        "fix": "Wait. Numbers of the first two days change a lot."
+      }
+    },
+    {
+      "key": "doc2-20261230-real-stories-b97c291d-part-05|tiktok",
+      "production_id": "doc2-20261230-real-stories-b97c291d-part-05",
+      "platform": "tiktok",
+      "video_id": "7725488734698884359",
+      "mode": "clip",
+      "title": "Apollo 13: The Explosion 330,000 km From Home | Part 5/6",
+      "url": "https://www.tiktok.com/@bubutoonss/video/7725488734698884359",
+      "published_at": "2026-12-31T20:21:54+05:00",
+      "age_hours": 3.5,
+      "duration_seconds": 24.88,
+      "topic": "Real Stories & Events",
+      "part": 5,
+      "hook": "Plastic bags, cardboard and tape.",
+      "hook_kind": "scene",
+      "style": "",
+      "slot": "20:21",
+      "slot_reason": "every slot",
+      "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261230-real-stories-b97c291d/part-05.jpg",
+      "numbers": {
+        "views": 1,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "engagement": 0.0
+      },
+      "missing": {
+        "avg_seconds": "Not on TikTok's public pages"
+      },
+      "diagnosis": {
+        "code": "too_young",
+        "text": "Less than two days old: too early to judge.",
+        "fix": "Wait. Numbers of the first two days change a lot."
+      }
+    },
+    {
       "key": "doc2-20261230-real-stories-b97c291d-short-01|youtube",
       "production_id": "doc2-20261230-real-stories-b97c291d-short-01",
       "platform": "youtube",
@@ -176,7 +361,7 @@
       "title": "तीन आदमियों की जान टेप और गत्ते ने बचाई, वो भी स्पेस में! | Apollo 13 | True Story",
       "url": "https://www.youtube.com/watch?v=TCprbaOM8kI",
       "published_at": "2026-12-31T19:36:00+05:00",
-      "age_hours": 0.5,
+      "age_hours": 4.2,
       "duration_seconds": 40.25,
       "topic": "Real Stories & Events",
       "part": null,
@@ -218,7 +403,7 @@
       "title": "Apollo 13: The Explosion 330,000 km From Home | Part 4/6",
       "url": "https://www.tiktok.com/@bubutoonss/video/7725473054016539924",
       "published_at": "2026-12-31T19:21:03+05:00",
-      "age_hours": 0.7,
+      "age_hours": 4.5,
       "duration_seconds": 37.08,
       "topic": "Real Stories & Events",
       "part": 4,
@@ -229,10 +414,11 @@
       "slot_reason": "every slot",
       "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261230-real-stories-b97c291d/part-04.jpg",
       "numbers": {
-        "views": 0,
+        "views": 2,
         "likes": 0,
         "comments": 0,
-        "shares": 0
+        "shares": 0,
+        "engagement": 0.0
       },
       "missing": {
         "avg_seconds": "Not on TikTok's public pages"
@@ -252,7 +438,7 @@
       "title": "Tape and Cardboard Saved Three Lives",
       "url": "https://facebook.com/1863754211442410",
       "published_at": "2026-12-31T19:11:00+05:00",
-      "age_hours": 0.9,
+      "age_hours": 4.6,
       "duration_seconds": 40.25,
       "topic": "Real Stories & Events",
       "part": null,
@@ -265,10 +451,10 @@
       "numbers": {
         "likes": 0,
         "comments": 0,
-        "views": 17,
-        "watch_minutes": 0.4,
-        "avg_seconds": 4.1,
-        "keep_3s": 100,
+        "views": 83,
+        "watch_minutes": 5.1,
+        "avg_seconds": 4.7,
+        "keep_3s": 95.8,
         "engagement": 0.0
       },
       "missing": {
@@ -290,7 +476,7 @@
       "title": "Apollo 13: The Explosion 330,000 km From Home | Part 3/6",
       "url": "https://www.tiktok.com/@bubutoonss/video/7725453726097345813",
       "published_at": "2026-12-31T18:06:03+05:00",
-      "age_hours": 2.0,
+      "age_hours": 5.7,
       "duration_seconds": 49.38,
       "topic": "Real Stories & Events",
       "part": 3,
@@ -325,7 +511,7 @@
       "title": "चाँद के रास्ते में धमाका! 3 लोग ज़िंदा कैसे लौटे? | Apollo 13 True Story | Urdu Hindi Documentary",
       "url": "https://www.youtube.com/watch?v=PIewkOIQaKc",
       "published_at": "2026-12-31T18:06:00+05:00",
-      "age_hours": 2.0,
+      "age_hours": 5.7,
       "duration_seconds": 215.38,
       "topic": "Real Stories & Events",
       "part": null,
@@ -367,7 +553,7 @@
       "title": "There Is a Giant Lake Under This Ice",
       "url": "https://facebook.com/1887487132677988",
       "published_at": "2026-12-31T17:30:00+05:00",
-      "age_hours": 2.6,
+      "age_hours": 6.3,
       "duration_seconds": 38.92,
       "topic": "Hidden World & Geography",
       "part": null,
@@ -380,9 +566,9 @@
       "numbers": {
         "likes": 0,
         "comments": 0,
-        "views": 14,
-        "watch_minutes": 1.1,
-        "avg_seconds": 6.7,
+        "views": 22,
+        "watch_minutes": 1.7,
+        "avg_seconds": 5.5,
         "keep_3s": 100,
         "engagement": 0.0
       },
@@ -405,7 +591,7 @@
       "title": "Apollo 13: The Explosion 330,000 km From Home | Part 3/6",
       "url": "https://www.instagram.com/reel/DhnMz_3i2Hb/",
       "published_at": "2026-12-31T17:12:00+05:00",
-      "age_hours": 2.9,
+      "age_hours": 6.6,
       "duration_seconds": 49.38,
       "topic": "Real Stories & Events",
       "part": 3,
@@ -440,7 +626,7 @@
       "title": "Apollo 13: The Explosion 330,000 km From Home | Part 2/6",
       "url": "https://www.tiktok.com/@bubutoonss/video/7725432607575461121",
       "published_at": "2026-12-31T16:44:06+05:00",
-      "age_hours": 3.4,
+      "age_hours": 7.1,
       "duration_seconds": 34.79,
       "topic": "Real Stories & Events",
       "part": 2,
@@ -475,7 +661,7 @@
       "title": "Apollo 13: The Explosion 330,000 km From Home | Part 2/6",
       "url": "https://www.instagram.com/reel/DhnEAa4yU92/",
       "published_at": "2026-12-31T15:56:00+05:00",
-      "age_hours": 4.2,
+      "age_hours": 7.9,
       "duration_seconds": 34.79,
       "topic": "Real Stories & Events",
       "part": 2,
@@ -510,7 +696,7 @@
       "title": "Apollo 13: The Explosion 330,000 km From Home | Part 1/6",
       "url": "https://www.tiktok.com/@bubutoonss/video/7725414282103426324",
       "published_at": "2026-12-31T15:32:59+05:00",
-      "age_hours": 4.5,
+      "age_hours": 8.3,
       "duration_seconds": 35.17,
       "topic": "Real Stories & Events",
       "part": 1,
@@ -545,7 +731,7 @@
       "title": "The Sound Heard 4,800 km Away",
       "url": "https://facebook.com/1903741977431925",
       "published_at": "2026-12-31T15:30:00+05:00",
-      "age_hours": 4.6,
+      "age_hours": 8.3,
       "duration_seconds": 37.17,
       "topic": "Hidden World & Geography",
       "part": null,
@@ -558,9 +744,9 @@
       "numbers": {
         "likes": 0,
         "comments": 0,
-        "views": 8,
-        "watch_minutes": 0.2,
-        "avg_seconds": 1.8,
+        "views": 10,
+        "watch_minutes": 0.3,
+        "avg_seconds": 1.6,
         "keep_3s": 100,
         "engagement": 0.0
       },
@@ -583,7 +769,7 @@
       "title": "Apollo 13: The Explosion 330,000 km From Home | Part 1/6",
       "url": "https://www.instagram.com/reel/Dhm9QP1oujQ/",
       "published_at": "2026-12-31T14:57:00+05:00",
-      "age_hours": 5.1,
+      "age_hours": 8.9,
       "duration_seconds": 35.17,
       "topic": "Real Stories & Events",
       "part": 1,
@@ -618,7 +804,7 @@
       "title": "D. B. Cooper: The Man Who Jumped and Vanished | Part 6/6",
       "url": "https://www.tiktok.com/@bubutoonss/video/7725390329360174343",
       "published_at": "2026-12-31T14:00:02+05:00",
-      "age_hours": 6.1,
+      "age_hours": 9.8,
       "duration_seconds": 35.88,
       "topic": "Mystery & Unsolved",
       "part": 6,
@@ -653,7 +839,7 @@
       "title": "Apollo 13: The Explosion 330,000 km From Home",
       "url": "https://facebook.com/3116348952068724",
       "published_at": "2026-12-31T12:07:00+05:00",
-      "age_hours": 8.0,
+      "age_hours": 11.7,
       "duration_seconds": 215.38,
       "topic": "Real Stories & Events",
       "part": null,
@@ -666,11 +852,11 @@
       "numbers": {
         "likes": 0,
         "comments": 1,
-        "views": 162,
-        "watch_minutes": 9.3,
-        "avg_seconds": 3.6,
-        "keep_3s": 9.1,
-        "engagement": 0.62
+        "views": 194,
+        "watch_minutes": 10.5,
+        "avg_seconds": 3.3,
+        "keep_3s": 7.7,
+        "engagement": 0.52
       },
       "missing": {
         "reach": "The platform did not give it",
@@ -691,7 +877,7 @@
       "title": "Mohenjo-daro: The City That Mastered Water",
       "url": "https://facebook.com/1217688010622180",
       "published_at": "2026-12-31T10:00:00+05:00",
-      "age_hours": 10.1,
+      "age_hours": 13.8,
       "duration_seconds": 221.04,
       "topic": "History & Civilizations",
       "part": null,
@@ -704,11 +890,11 @@
       "numbers": {
         "likes": 0,
         "comments": 1,
-        "views": 8,
+        "views": 9,
         "watch_minutes": 0.9,
-        "avg_seconds": 8.8,
+        "avg_seconds": 7.0,
         "keep_3s": 25.0,
-        "engagement": 12.5
+        "engagement": 11.11
       },
       "missing": {
         "reach": "The platform did not give it",
@@ -729,7 +915,7 @@
       "title": "D. B. Cooper: The Man Who Jumped and Vanished | Part 6/6",
       "url": "https://www.instagram.com/reel/DhmUZlmNn6V/",
       "published_at": "2026-12-31T09:00:00+05:00",
-      "age_hours": 11.1,
+      "age_hours": 14.8,
       "duration_seconds": 35.88,
       "topic": "Mystery & Unsolved",
       "part": 6,
@@ -764,7 +950,7 @@
       "title": "D. B. Cooper: The Man Who Jumped and Vanished | Part 5/6",
       "url": "https://www.instagram.com/reel/DhlU4iMBDNy/",
       "published_at": "2026-12-30T23:45:00+05:00",
-      "age_hours": 20.3,
+      "age_hours": 24.1,
       "duration_seconds": 35.0,
       "topic": "Mystery & Unsolved",
       "part": 5,
@@ -799,7 +985,7 @@
       "title": "D. B. Cooper: The Man Who Jumped and Vanished | Part 5/6",
       "url": "https://www.tiktok.com/@bubutoonss/video/7725166146764180754",
       "published_at": "2026-12-30T23:30:06+05:00",
-      "age_hours": 20.6,
+      "age_hours": 24.3,
       "duration_seconds": 35.0,
       "topic": "Mystery & Unsolved",
       "part": 5,
@@ -834,7 +1020,7 @@
       "title": "D. B. Cooper: The Man Who Jumped and Vanished | Part 4/6",
       "url": "https://www.instagram.com/reel/DhlJhV1hXmv/",
       "published_at": "2026-12-30T22:00:00+05:00",
-      "age_hours": 22.1,
+      "age_hours": 25.8,
       "duration_seconds": 33.75,
       "topic": "Mystery & Unsolved",
       "part": 4,
@@ -869,7 +1055,7 @@
       "title": "D. B. Cooper: The Man Who Jumped and Vanished | Part 3/6",
       "url": "https://www.tiktok.com/@bubutoonss/video/7725123647165222196",
       "published_at": "2026-12-30T20:45:11+05:00",
-      "age_hours": 23.3,
+      "age_hours": 27.1,
       "duration_seconds": 31.12,
       "topic": "Mystery & Unsolved",
       "part": 3,
@@ -904,7 +1090,7 @@
       "title": "D. B. Cooper: The Man Who Jumped and Vanished | Part 3/6",
       "url": "https://www.instagram.com/reel/Dhk7a1Mh8t-/",
       "published_at": "2026-12-30T20:00:00+05:00",
-      "age_hours": 24.1,
+      "age_hours": 27.8,
       "duration_seconds": 31.12,
       "topic": "Mystery & Unsolved",
       "part": 3,
@@ -939,7 +1125,7 @@
       "title": "D. B. Cooper: The Man Who Jumped and Vanished | Part 4/6",
       "url": "https://www.tiktok.com/@bubutoonss/video/7725110898557340949",
       "published_at": "2026-12-30T19:55:42+05:00",
-      "age_hours": 24.2,
+      "age_hours": 27.9,
       "duration_seconds": 33.75,
       "topic": "Mystery & Unsolved",
       "part": 4,
@@ -974,7 +1160,7 @@
       "title": "D. B. Cooper: The Man Who Jumped and Vanished",
       "url": "https://facebook.com/1158489077057295",
       "published_at": "2026-12-30T19:30:00+05:00",
-      "age_hours": 24.6,
+      "age_hours": 28.3,
       "duration_seconds": 228.96,
       "topic": "Mystery & Unsolved",
       "part": null,
@@ -987,11 +1173,11 @@
       "numbers": {
         "likes": 0,
         "comments": 1,
-        "views": 10,
+        "views": 11,
         "watch_minutes": 0.6,
-        "avg_seconds": 3.5,
+        "avg_seconds": 3.3,
         "keep_3s": 0,
-        "engagement": 10.0
+        "engagement": 9.09
       },
       "missing": {
         "reach": "The platform did not give it",
@@ -1012,7 +1198,7 @@
       "title": "D. B. Cooper: The Man Who Jumped and Vanished | Part 2/6",
       "url": "https://www.tiktok.com/@bubutoonss/video/7725100451959557397",
       "published_at": "2026-12-30T19:15:10+05:00",
-      "age_hours": 24.8,
+      "age_hours": 28.6,
       "duration_seconds": 51.46,
       "topic": "Mystery & Unsolved",
       "part": 2,
@@ -1047,7 +1233,7 @@
       "title": "एक आठ साल के बच्चे ने रेत हटाई, और नीचे चोरी के हज़ारों डॉलर निकले! | D. B. Cooper | True Story",
       "url": "https://www.youtube.com/watch?v=P31_02k4LPI",
       "published_at": "2026-12-30T18:45:00+05:00",
-      "age_hours": 25.3,
+      "age_hours": 29.1,
       "duration_seconds": 37.42,
       "topic": "Mystery & Unsolved",
       "part": null,
@@ -1090,7 +1276,7 @@
       "title": "D. B. Cooper: The Man Who Jumped and Vanished | Part 1/6",
       "url": "https://www.tiktok.com/@bubutoonss/video/7725081353779465479",
       "published_at": "2026-12-30T18:01:03+05:00",
-      "age_hours": 26.1,
+      "age_hours": 29.8,
       "duration_seconds": 41.75,
       "topic": "Mystery & Unsolved",
       "part": 1,
@@ -1125,7 +1311,7 @@
       "title": "D. B. Cooper: The Man Who Jumped and Vanished | Part 2/6",
       "url": "https://www.instagram.com/reel/Dhkts4-o0_E/",
       "published_at": "2026-12-30T18:00:00+05:00",
-      "age_hours": 26.1,
+      "age_hours": 29.8,
       "duration_seconds": 51.46,
       "topic": "Mystery & Unsolved",
       "part": 2,
@@ -1160,7 +1346,7 @@
       "title": "The Company That Could Declare War",
       "url": "https://facebook.com/3006394863087490",
       "published_at": "2026-12-30T17:30:00+05:00",
-      "age_hours": 26.6,
+      "age_hours": 30.3,
       "duration_seconds": 34.17,
       "topic": "Business & Billionaires",
       "part": null,
@@ -1198,7 +1384,7 @@
       "title": "वो दो लाख डॉलर ले कर उड़ते जहाज़ से कूदा, और हमेशा के लिए ग़ायब हो गया! | D. B. Cooper | True Story",
       "url": "https://www.youtube.com/watch?v=fE2PRBxAlMA",
       "published_at": "2026-12-30T17:00:00+05:00",
-      "age_hours": 27.1,
+      "age_hours": 30.8,
       "duration_seconds": 37.38,
       "topic": "Mystery & Unsolved",
       "part": null,
@@ -1241,7 +1427,7 @@
       "title": "An 8-Year-Old Found the Stolen Money",
       "url": "https://www.tiktok.com/@bubutoonss/video/7725061785773968641",
       "published_at": "2026-12-30T16:45:07+05:00",
-      "age_hours": 27.3,
+      "age_hours": 31.1,
       "duration_seconds": 37.42,
       "topic": "Mystery & Unsolved",
       "part": null,
@@ -1276,7 +1462,7 @@
       "title": "जहाज़ से कूदा और ग़ायब हो गया! कौन था वो आदमी? | D. B. Cooper True Story | Urdu Hindi Documentary",
       "url": "https://www.youtube.com/watch?v=m5WXcxXcbQ0",
       "published_at": "2026-12-30T16:00:00+05:00",
-      "age_hours": 28.1,
+      "age_hours": 31.8,
       "duration_seconds": 228.96,
       "topic": "Mystery & Unsolved",
       "part": null,
@@ -1319,7 +1505,7 @@
       "title": "D. B. Cooper: The Man Who Jumped and Vanished | Part 1/6",
       "url": "https://www.instagram.com/reel/Dhkf3DwBs-B/",
       "published_at": "2026-12-30T16:00:00+05:00",
-      "age_hours": 28.1,
+      "age_hours": 31.8,
       "duration_seconds": 41.75,
       "topic": "Mystery & Unsolved",
       "part": 1,
@@ -1354,7 +1540,7 @@
       "title": "He Jumped With $200,000 and Vanished",
       "url": "https://www.tiktok.com/@bubutoonss/video/7725042450317741364",
       "published_at": "2026-12-30T15:30:05+05:00",
-      "age_hours": 28.6,
+      "age_hours": 32.3,
       "duration_seconds": 37.38,
       "topic": "Mystery & Unsolved",
       "part": null,
@@ -1389,7 +1575,7 @@
       "title": "What Lay Under This 4,500-Year-Old Street?",
       "url": "https://facebook.com/1875102267062242",
       "published_at": "2026-12-30T15:30:00+05:00",
-      "age_hours": 28.6,
+      "age_hours": 32.3,
       "duration_seconds": 39.5,
       "topic": "History & Civilizations",
       "part": null,
@@ -1427,7 +1613,7 @@
       "title": "What Lay Under This 4,500-Year-Old Street?",
       "url": "https://www.tiktok.com/@bubutoonss/video/7725019480832757013",
       "published_at": "2026-12-30T14:00:57+05:00",
-      "age_hours": 30.1,
+      "age_hours": 33.8,
       "duration_seconds": 39.5,
       "topic": "History & Civilizations",
       "part": null,
@@ -1462,7 +1648,7 @@
       "title": "An 8-Year-Old Found the Stolen Money",
       "url": "https://www.instagram.com/reel/DhkSHX7P8PW/",
       "published_at": "2026-12-30T14:00:00+05:00",
-      "age_hours": 30.1,
+      "age_hours": 33.8,
       "duration_seconds": 37.42,
       "topic": "Mystery & Unsolved",
       "part": null,
@@ -1497,7 +1683,7 @@
       "title": "An 8-Year-Old Found the Stolen Money",
       "url": "https://facebook.com/41104671072512116",
       "published_at": "2026-12-30T12:30:00+05:00",
-      "age_hours": 31.6,
+      "age_hours": 35.3,
       "duration_seconds": 37.42,
       "topic": "Mystery & Unsolved",
       "part": null,
@@ -1535,7 +1721,7 @@
       "title": "He Jumped With $200,000 and Vanished",
       "url": "https://www.instagram.com/reel/DhkEV8hi4Hb/",
       "published_at": "2026-12-30T12:00:00+05:00",
-      "age_hours": 32.1,
+      "age_hours": 35.8,
       "duration_seconds": 37.38,
       "topic": "Mystery & Unsolved",
       "part": null,
@@ -1570,7 +1756,7 @@
       "title": "Lake Vostok: The Lake Buried Under 4 km of Ice",
       "url": "https://facebook.com/1884385682882576",
       "published_at": "2026-12-30T10:00:00+05:00",
-      "age_hours": 34.1,
+      "age_hours": 37.8,
       "duration_seconds": 223.92,
       "topic": "Hidden World & Geography",
       "part": null,
@@ -1608,7 +1794,7 @@
       "title": "Mohenjo-daro: The City That Mastered Water | Part 6/6",
       "url": "https://www.instagram.com/reel/DhjvmzjKhG_/",
       "published_at": "2026-12-30T09:00:00+05:00",
-      "age_hours": 35.1,
+      "age_hours": 38.8,
       "duration_seconds": 34.33,
       "topic": "History & Civilizations",
       "part": 6,
@@ -1643,7 +1829,7 @@
       "title": "He Jumped With $200,000 and Vanished",
       "url": "https://facebook.com/2405930703577332",
       "published_at": "2026-12-30T09:00:00+05:00",
-      "age_hours": 35.1,
+      "age_hours": 38.8,
       "duration_seconds": 37.38,
       "topic": "Mystery & Unsolved",
       "part": null,
@@ -1681,7 +1867,7 @@
       "title": "Mohenjo-daro: The City That Mastered Water | Part 6/6",
       "url": "https://www.tiktok.com/@bubutoonss/video/7724798920290782472",
       "published_at": "2026-12-29T23:45:04+05:00",
-      "age_hours": 44.3,
+      "age_hours": 48.1,
       "duration_seconds": 34.33,
       "topic": "History & Civilizations",
       "part": 6,
@@ -1702,9 +1888,9 @@
         "avg_seconds": "Not on TikTok's public pages"
       },
       "diagnosis": {
-        "code": "too_young",
-        "text": "Less than two days old: too early to judge.",
-        "fix": "Wait. Numbers of the first two days change a lot."
+        "code": "not_shown",
+        "text": "Only 5 views: the platform hardly showed it, so the film itself is not judged yet.",
+        "fix": "Reach comes first: subject, first second, posting time and the account itself."
       }
     },
     {
@@ -1716,7 +1902,7 @@
       "title": "Mohenjo-daro: The City That Mastered Water | Part 5/6",
       "url": "https://www.instagram.com/reel/DhiwFsCsxf0/",
       "published_at": "2026-12-29T23:45:00+05:00",
-      "age_hours": 44.3,
+      "age_hours": 48.1,
       "duration_seconds": 49.33,
       "topic": "History & Civilizations",
       "part": 5,
@@ -1737,9 +1923,9 @@
         "avg_seconds": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio"
       },
       "diagnosis": {
-        "code": "too_young",
-        "text": "Less than two days old: too early to judge.",
-        "fix": "Wait. Numbers of the first two days change a lot."
+        "code": "no_numbers",
+        "text": "The platform gives no views for this video.",
+        "fix": "Connect the account's statistics once."
       }
     },
     {
@@ -1751,7 +1937,7 @@
       "title": "Krakatoa: The Loudest Sound in History",
       "url": "https://facebook.com/1754349139694171",
       "published_at": "2026-12-29T23:16:50+05:00",
-      "age_hours": 44.8,
+      "age_hours": 48.5,
       "duration_seconds": 231.75,
       "topic": "Hidden World & Geography",
       "part": null,
@@ -1775,9 +1961,9 @@
         "shares": "The platform did not give it"
       },
       "diagnosis": {
-        "code": "too_young",
-        "text": "Less than two days old: too early to judge.",
-        "fix": "Wait. Numbers of the first two days change a lot."
+        "code": "not_shown",
+        "text": "Only 37 views: the platform hardly showed it, so the film itself is not judged yet.",
+        "fix": "Reach comes first: subject, first second, posting time and the account itself."
       }
     },
     {
@@ -1789,7 +1975,7 @@
       "title": "Mohenjo-daro: The City That Mastered Water | Part 5/6",
       "url": "https://www.tiktok.com/@bubutoonss/video/7724780334549585159",
       "published_at": "2026-12-29T22:32:57+05:00",
-      "age_hours": 45.5,
+      "age_hours": 49.3,
       "duration_seconds": 49.33,
       "topic": "History & Civilizations",
       "part": 5,
@@ -1810,9 +1996,9 @@
         "avg_seconds": "Not on TikTok's public pages"
       },
       "diagnosis": {
-        "code": "too_young",
-        "text": "Less than two days old: too early to judge.",
-        "fix": "Wait. Numbers of the first two days change a lot."
+        "code": "not_shown",
+        "text": "Only 5 views: the platform hardly showed it, so the film itself is not judged yet.",
+        "fix": "Reach comes first: subject, first second, posting time and the account itself."
       }
     },
     {
@@ -1824,7 +2010,7 @@
       "title": "Mohenjo-daro: The City That Mastered Water | Part 4/6",
       "url": "https://www.instagram.com/reel/DhilRxmhEWq/",
       "published_at": "2026-12-29T22:00:00+05:00",
-      "age_hours": 46.1,
+      "age_hours": 49.8,
       "duration_seconds": 49.96,
       "topic": "History & Civilizations",
       "part": 4,
@@ -1845,9 +2031,9 @@
         "avg_seconds": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio"
       },
       "diagnosis": {
-        "code": "too_young",
-        "text": "Less than two days old: too early to judge.",
-        "fix": "Wait. Numbers of the first two days change a lot."
+        "code": "no_numbers",
+        "text": "The platform gives no views for this video.",
+        "fix": "Connect the account's statistics once."
       }
     },
     {
@@ -1859,7 +2045,7 @@
       "title": "साढ़े चार हज़ार साल पहले किसी ने ये सीढ़ियाँ उतर कर पानी में क़दम रखा था। वो कौन था? | Mohenjo-daro",
       "url": "https://www.youtube.com/watch?v=nk9f8mm6LLc",
       "published_at": "2026-12-29T21:30:00+05:00",
-      "age_hours": 46.6,
+      "age_hours": 50.3,
       "duration_seconds": 41.79,
       "topic": "History & Civilizations",
       "part": null,
@@ -1888,9 +2074,9 @@
         "subs_lost": "YouTube gives this two to three days after posting"
       },
       "diagnosis": {
-        "code": "too_young",
-        "text": "Less than two days old: too early to judge.",
-        "fix": "Wait. Numbers of the first two days change a lot."
+        "code": "not_shown",
+        "text": "Only 11 views: the platform hardly showed it, so the film itself is not judged yet.",
+        "fix": "Reach comes first: subject, first second, posting time and the account itself."
       }
     },
     {
@@ -1902,7 +2088,7 @@
       "title": "Mohenjo-daro: The City That Mastered Water | Part 4/6",
       "url": "https://www.tiktok.com/@bubutoonss/video/7724760213294763285",
       "published_at": "2026-12-29T21:14:52+05:00",
-      "age_hours": 46.8,
+      "age_hours": 50.6,
       "duration_seconds": 49.96,
       "topic": "History & Civilizations",
       "part": 4,
@@ -1923,9 +2109,9 @@
         "avg_seconds": "Not on TikTok's public pages"
       },
       "diagnosis": {
-        "code": "too_young",
-        "text": "Less than two days old: too early to judge.",
-        "fix": "Wait. Numbers of the first two days change a lot."
+        "code": "not_shown",
+        "text": "Only 5 views: the platform hardly showed it, so the film itself is not judged yet.",
+        "fix": "Reach comes first: subject, first second, posting time and the account itself."
       }
     },
     {
@@ -1937,7 +2123,7 @@
       "title": "इस गली के नीचे साढ़े चार हज़ार साल पुराना एक राज़ है | Mohenjo-daro",
       "url": "https://www.youtube.com/watch?v=24E5nAM7y3Y",
       "published_at": "2026-12-29T20:30:00+05:00",
-      "age_hours": 47.6,
+      "age_hours": 51.3,
       "duration_seconds": 39.5,
       "topic": "History & Civilizations",
       "part": null,
@@ -1966,9 +2152,9 @@
         "subs_lost": "YouTube gives this two to three days after posting"
       },
       "diagnosis": {
-        "code": "too_young",
-        "text": "Less than two days old: too early to judge.",
-        "fix": "Wait. Numbers of the first two days change a lot."
+        "code": "not_shown",
+        "text": "Only 33 views: the platform hardly showed it, so the film itself is not judged yet.",
+        "fix": "Reach comes first: subject, first second, posting time and the account itself."
       }
     },
     {
@@ -1980,7 +2166,7 @@
       "title": "Mohenjo-daro: The City That Mastered Water | Part 3/6",
       "url": "https://www.tiktok.com/@bubutoonss/video/7724743141097475334",
       "published_at": "2026-12-29T20:08:37+05:00",
-      "age_hours": 47.9,
+      "age_hours": 51.7,
       "duration_seconds": 29.38,
       "topic": "History & Civilizations",
       "part": 3,
@@ -2001,9 +2187,9 @@
         "avg_seconds": "Not on TikTok's public pages"
       },
       "diagnosis": {
-        "code": "too_young",
-        "text": "Less than two days old: too early to judge.",
-        "fix": "Wait. Numbers of the first two days change a lot."
+        "code": "not_shown",
+        "text": "Only 3 views: the platform hardly showed it, so the film itself is not judged yet.",
+        "fix": "Reach comes first: subject, first second, posting time and the account itself."
       }
     },
     {
@@ -2015,7 +2201,7 @@
       "title": "Mohenjo-daro: The City That Mastered Water | Part 3/6",
       "url": "https://www.instagram.com/reel/DhiXLaFSJqX/",
       "published_at": "2026-12-29T20:00:00+05:00",
-      "age_hours": 48.1,
+      "age_hours": 51.8,
       "duration_seconds": 29.38,
       "topic": "History & Civilizations",
       "part": 3,
@@ -2050,7 +2236,7 @@
       "title": "Mohenjo-daro: The City That Mastered Water | Part 2/6",
       "url": "https://www.tiktok.com/@bubutoonss/video/7724721548505959688",
       "published_at": "2026-12-29T18:44:50+05:00",
-      "age_hours": 49.3,
+      "age_hours": 53.1,
       "duration_seconds": 25.0,
       "topic": "History & Civilizations",
       "part": 2,
@@ -2085,7 +2271,7 @@
       "title": "Mohenjo-daro: The City That Mastered Water | Part 2/6",
       "url": "https://www.instagram.com/reel/DhiJLlKifKT/",
       "published_at": "2026-12-29T18:00:00+05:00",
-      "age_hours": 50.1,
+      "age_hours": 53.8,
       "duration_seconds": 25.0,
       "topic": "History & Civilizations",
       "part": 2,
@@ -2120,7 +2306,7 @@
       "title": "Mohenjo-daro: The City That Mastered Water | Part 1/6",
       "url": "https://www.tiktok.com/@bubutoonss/video/7724702747575995669",
       "published_at": "2026-12-29T17:31:52+05:00",
-      "age_hours": 50.6,
+      "age_hours": 54.3,
       "duration_seconds": 33.04,
       "topic": "History & Civilizations",
       "part": 1,
@@ -2155,7 +2341,7 @@
       "title": "4,500 साल पुराना शहर ख़ाली क्यों हो गया? | Mohenjo-daro Urdu Hindi Documentary",
       "url": "https://www.youtube.com/watch?v=ayelCll51vI",
       "published_at": "2026-12-29T16:00:00+05:00",
-      "age_hours": 52.1,
+      "age_hours": 55.8,
       "duration_seconds": 221.04,
       "topic": "History & Civilizations",
       "part": null,
@@ -2198,7 +2384,7 @@
       "title": "Mohenjo-daro: The City That Mastered Water | Part 1/6",
       "url": "https://www.instagram.com/reel/Dhh7ffjB2ad/",
       "published_at": "2026-12-29T16:00:00+05:00",
-      "age_hours": 52.1,
+      "age_hours": 55.8,
       "duration_seconds": 33.04,
       "topic": "History & Civilizations",
       "part": 1,
@@ -2233,7 +2419,7 @@
       "title": "The 4,500-Year-Old Pool That Still Puzzles Experts",
       "url": "https://www.tiktok.com/@bubutoonss/video/7724671531066101013",
       "published_at": "2026-12-29T15:30:44+05:00",
-      "age_hours": 52.6,
+      "age_hours": 56.3,
       "duration_seconds": 41.79,
       "topic": "History & Civilizations",
       "part": null,
@@ -2268,7 +2454,7 @@
       "title": "The 4,500-Year-Old Pool That Still Puzzles Experts",
       "url": "https://www.instagram.com/reel/DhhtgDhCxY4/",
       "published_at": "2026-12-29T14:00:00+05:00",
-      "age_hours": 54.1,
+      "age_hours": 57.8,
       "duration_seconds": 41.79,
       "topic": "History & Civilizations",
       "part": null,
@@ -2303,7 +2489,7 @@
       "title": "What Lay Under This 4,500-Year-Old Street?",
       "url": "https://www.instagram.com/reel/DhhfuGtv6R0/",
       "published_at": "2026-12-29T12:00:00+05:00",
-      "age_hours": 56.1,
+      "age_hours": 59.8,
       "duration_seconds": 39.5,
       "topic": "History & Civilizations",
       "part": null,
@@ -2338,7 +2524,7 @@
       "title": "The Lake That Could Help Find Alien Life",
       "url": "https://www.tiktok.com/@bubutoonss/video/7724586471549668616",
       "published_at": "2026-12-29T10:00:40+05:00",
-      "age_hours": 58.1,
+      "age_hours": 61.8,
       "duration_seconds": 44.38,
       "topic": "Hidden World & Geography",
       "part": null,
@@ -2373,7 +2559,7 @@
       "title": "The Lake That Could Help Find Alien Life",
       "url": "https://www.instagram.com/reel/DhhK36aiHZp/",
       "published_at": "2026-12-29T09:00:00+05:00",
-      "age_hours": 59.1,
+      "age_hours": 62.8,
       "duration_seconds": 44.38,
       "topic": "Hidden World & Geography",
       "part": null,
@@ -2408,7 +2594,7 @@
       "title": "There Is a Giant Lake Under This Ice",
       "url": "https://www.tiktok.com/@bubutoonss/video/7724555569163554055",
       "published_at": "2026-12-29T08:00:45+05:00",
-      "age_hours": 60.1,
+      "age_hours": 63.8,
       "duration_seconds": 38.92,
       "topic": "Hidden World & Geography",
       "part": null,
@@ -2443,7 +2629,7 @@
       "title": "There Is a Giant Lake Under This Ice",
       "url": "https://www.instagram.com/reel/DhgLV4YPfV1/",
       "published_at": "2026-12-28T23:45:00+05:00",
-      "age_hours": 68.3,
+      "age_hours": 72.1,
       "duration_seconds": 38.92,
       "topic": "Hidden World & Geography",
       "part": null,
@@ -2478,7 +2664,7 @@
       "title": "Lake Vostok: The Lake Buried Under 4 km of Ice | Part 6/6",
       "url": "https://www.tiktok.com/@bubutoonss/video/7724424308679904533",
       "published_at": "2026-12-28T23:31:23+05:00",
-      "age_hours": 68.6,
+      "age_hours": 72.3,
       "duration_seconds": 35.5,
       "topic": "Hidden World & Geography",
       "part": 6,
@@ -2513,7 +2699,7 @@
       "title": "Lake Vostok: The Lake Buried Under 4 km of Ice | Part 6/6",
       "url": "https://www.instagram.com/reel/Dhf_7NLBFiw/",
       "published_at": "2026-12-28T22:00:00+05:00",
-      "age_hours": 70.1,
+      "age_hours": 73.8,
       "duration_seconds": 35.5,
       "topic": "Hidden World & Geography",
       "part": 6,
@@ -2548,7 +2734,7 @@
       "title": "Lake Vostok: The Lake Buried Under 4 km of Ice | Part 5/6",
       "url": "https://www.tiktok.com/@bubutoonss/video/7724393250798210310",
       "published_at": "2026-12-28T21:30:52+05:00",
-      "age_hours": 70.6,
+      "age_hours": 74.3,
       "duration_seconds": 35.92,
       "topic": "Hidden World & Geography",
       "part": 5,
@@ -2583,7 +2769,7 @@
       "title": "Looking for life on another world? | Lake Vostok #Shorts",
       "url": "https://www.youtube.com/watch?v=zq158r09M-8",
       "published_at": "2026-12-28T21:30:00+05:00",
-      "age_hours": 70.6,
+      "age_hours": 74.3,
       "duration_seconds": 44.38,
       "topic": "Hidden World & Geography",
       "part": null,
@@ -2649,7 +2835,7 @@
       "title": "There Is a Giant Lake Under This Ice",
       "url": "https://www.youtube.com/watch?v=TKkjILUug1w",
       "published_at": "2026-12-28T20:30:00+05:00",
-      "age_hours": 71.6,
+      "age_hours": 75.3,
       "duration_seconds": 38.92,
       "topic": "Hidden World & Geography",
       "part": null,
@@ -2715,7 +2901,7 @@
       "title": "4 किलोमीटर बर्फ़ के नीचे छुपी झील में क्या है? | Lake Vostok Urdu Hindi Documentary",
       "url": "https://www.youtube.com/watch?v=Iwa3b7HIT0A",
       "published_at": "2026-12-28T20:00:00+05:00",
-      "age_hours": 72.1,
+      "age_hours": 75.8,
       "duration_seconds": 223.92,
       "topic": "Hidden World & Geography",
       "part": null,
@@ -2759,7 +2945,7 @@
       "title": "Lake Vostok: The Lake Buried Under 4 km of Ice | Part 5/6",
       "url": "https://www.instagram.com/reel/DhfyWVaoVWv/",
       "published_at": "2026-12-28T20:00:00+05:00",
-      "age_hours": 72.1,
+      "age_hours": 75.8,
       "duration_seconds": 35.92,
       "topic": "Hidden World & Geography",
       "part": 5,
@@ -2794,7 +2980,7 @@
       "title": "Lake Vostok: The Lake Buried Under 4 km of Ice | Part 4/6",
       "url": "https://www.tiktok.com/@bubutoonss/video/7724362352589622549",
       "published_at": "2026-12-28T19:30:58+05:00",
-      "age_hours": 72.6,
+      "age_hours": 76.3,
       "duration_seconds": 42.75,
       "topic": "Hidden World & Geography",
       "part": 4,
@@ -2829,7 +3015,7 @@
       "title": "Lake Vostok: The Lake Buried Under 4 km of Ice | Part 4/6",
       "url": "https://www.instagram.com/reel/DhfkWVBusPK/",
       "published_at": "2026-12-28T18:00:00+05:00",
-      "age_hours": 74.1,
+      "age_hours": 77.8,
       "duration_seconds": 42.75,
       "topic": "Hidden World & Geography",
       "part": 4,
@@ -2864,7 +3050,7 @@
       "title": "Lake Vostok: The Lake Buried Under 4 km of Ice | Part 3/6",
       "url": "https://www.tiktok.com/@bubutoonss/video/7724331863036284168",
       "published_at": "2026-12-28T17:32:39+05:00",
-      "age_hours": 74.5,
+      "age_hours": 78.3,
       "duration_seconds": 36.83,
       "topic": "Hidden World & Geography",
       "part": 3,
@@ -2899,7 +3085,7 @@
       "title": "Lake Vostok: The Lake Buried Under 4 km of Ice | Part 3/6",
       "url": "https://www.instagram.com/reel/DhfW0hTo41j/",
       "published_at": "2026-12-28T16:00:00+05:00",
-      "age_hours": 76.1,
+      "age_hours": 79.8,
       "duration_seconds": 36.83,
       "topic": "Hidden World & Geography",
       "part": 3,
@@ -2934,7 +3120,7 @@
       "title": "Lake Vostok: The Lake Buried Under 4 km of Ice | Part 2/6",
       "url": "https://www.tiktok.com/@bubutoonss/video/7724300429605080326",
       "published_at": "2026-12-28T15:30:40+05:00",
-      "age_hours": 76.6,
+      "age_hours": 80.3,
       "duration_seconds": 35.71,
       "topic": "Hidden World & Geography",
       "part": 2,
@@ -2969,7 +3155,7 @@
       "title": "Lake Vostok: The Lake Buried Under 4 km of Ice | Part 2/6",
       "url": "https://www.instagram.com/reel/DhfIwfUhtY3/",
       "published_at": "2026-12-28T14:00:00+05:00",
-      "age_hours": 78.1,
+      "age_hours": 81.8,
       "duration_seconds": 35.71,
       "topic": "Hidden World & Geography",
       "part": 2,
@@ -3004,7 +3190,7 @@
       "title": "Lake Vostok: The Lake Buried Under 4 km of Ice | Part 1/6",
       "url": "https://www.tiktok.com/@bubutoonss/video/7724262345173716245",
       "published_at": "2026-12-28T13:02:53+05:00",
-      "age_hours": 79.0,
+      "age_hours": 82.8,
       "duration_seconds": 37.21,
       "topic": "Hidden World & Geography",
       "part": 1,
@@ -3039,7 +3225,7 @@
       "title": "Lake Vostok: The Lake Buried Under 4 km of Ice | Part 1/6",
       "url": "https://www.instagram.com/reel/Dhe68fIJvOD/",
       "published_at": "2026-12-28T12:00:00+05:00",
-      "age_hours": 80.1,
+      "age_hours": 83.8,
       "duration_seconds": 37.21,
       "topic": "Hidden World & Geography",
       "part": 1,
@@ -3074,7 +3260,7 @@
       "title": "Why the Whole World's Sky Turned Red",
       "url": "https://www.instagram.com/reel/DhdfuU0zXUA/",
       "published_at": "2026-12-27T22:45:00+05:00",
-      "age_hours": 93.3,
+      "age_hours": 97.1,
       "duration_seconds": 38.58,
       "topic": "Hidden World & Geography",
       "part": null,
@@ -3109,7 +3295,7 @@
       "title": "Why the Whole World's Sky Turned Red",
       "url": "https://www.tiktok.com/@bubutoonss/video/7724037850852789505",
       "published_at": "2026-12-27T22:31:44+05:00",
-      "age_hours": 93.6,
+      "age_hours": 97.3,
       "duration_seconds": 38.58,
       "topic": "Hidden World & Geography",
       "part": null,
@@ -3144,7 +3330,7 @@
       "title": "Why the Whole World's Sky Turned Red | Krakatoa #Shorts",
       "url": "https://www.youtube.com/watch?v=Ygw9B080h4M",
       "published_at": "2026-12-27T22:00:00+05:00",
-      "age_hours": 94.1,
+      "age_hours": 97.8,
       "duration_seconds": 38.58,
       "topic": "Hidden World & Geography",
       "part": null,
@@ -3188,7 +3374,7 @@
       "title": "The Sound Heard 4,800 km Away",
       "url": "https://www.instagram.com/reel/DhdVVc0tk9q/",
       "published_at": "2026-12-27T21:15:00+05:00",
-      "age_hours": 94.8,
+      "age_hours": 98.6,
       "duration_seconds": 37.17,
       "topic": "Hidden World & Geography",
       "part": null,
@@ -3223,7 +3409,7 @@
       "title": "The Sound Heard 4,800 km Away",
       "url": "https://www.tiktok.com/@bubutoonss/video/7724015466250833159",
       "published_at": "2026-12-27T21:04:52+05:00",
-      "age_hours": 95.0,
+      "age_hours": 98.7,
       "duration_seconds": 37.17,
       "topic": "Hidden World & Geography",
       "part": null,
@@ -3258,7 +3444,7 @@
       "title": "The Sound Heard 4,800 km Away | Krakatoa #Shorts",
       "url": "https://www.youtube.com/watch?v=DSoapj2DU5w",
       "published_at": "2026-12-27T20:30:00+05:00",
-      "age_hours": 95.6,
+      "age_hours": 99.3,
       "duration_seconds": 37.17,
       "topic": "Hidden World & Geography",
       "part": null,
@@ -3324,7 +3510,7 @@
       "title": "Krakatoa: The Loudest Sound in History | Part 6/6",
       "url": "https://www.instagram.com/reel/DhdLCDXxiZe/",
       "published_at": "2026-12-27T19:45:00+05:00",
-      "age_hours": 96.3,
+      "age_hours": 100.1,
       "duration_seconds": 37.62,
       "topic": "Hidden World & Geography",
       "part": 6,
@@ -3359,7 +3545,7 @@
       "title": "Krakatoa: The Loudest Sound in History | Part 6/6",
       "url": "https://www.tiktok.com/@bubutoonss/video/7723991296288771336",
       "published_at": "2026-12-27T19:31:05+05:00",
-      "age_hours": 96.6,
+      "age_hours": 100.3,
       "duration_seconds": 37.62,
       "topic": "Hidden World & Geography",
       "part": 6,
@@ -3394,7 +3580,7 @@
       "title": "Krakatoa: The Loudest Sound in History | Part 5/6",
       "url": "https://www.instagram.com/reel/DhdAux4ugBL/",
       "published_at": "2026-12-27T18:15:00+05:00",
-      "age_hours": 97.8,
+      "age_hours": 101.6,
       "duration_seconds": 40.75,
       "topic": "Hidden World & Geography",
       "part": 5,
@@ -3429,7 +3615,7 @@
       "title": "Krakatoa: The Loudest Sound in History | Part 5/6",
       "url": "https://www.tiktok.com/@bubutoonss/video/7723968716966317330",
       "published_at": "2026-12-27T18:03:27+05:00",
-      "age_hours": 98.0,
+      "age_hours": 101.8,
       "duration_seconds": 40.75,
       "topic": "Hidden World & Geography",
       "part": 5,
@@ -3464,7 +3650,7 @@
       "title": "इतिहास की सबसे तेज़ आवाज़ 4,800 किलोमीटर दूर तक सुनी गई! | Krakatoa Urdu Hindi Documentary",
       "url": "https://www.youtube.com/watch?v=_N7a6Svkri0",
       "published_at": "2026-12-27T18:00:00+05:00",
-      "age_hours": 98.1,
+      "age_hours": 101.8,
       "duration_seconds": 231.75,
       "topic": "Hidden World & Geography",
       "part": null,
@@ -3508,7 +3694,7 @@
       "title": "How the Stock Market Was Born",
       "url": "https://www.tiktok.com/@bubutoonss/video/7723956242913299732",
       "published_at": "2026-12-27T17:15:03+05:00",
-      "age_hours": 98.8,
+      "age_hours": 102.6,
       "duration_seconds": 34.58,
       "topic": "Business & Billionaires",
       "part": null,
@@ -3543,7 +3729,7 @@
       "title": "Krakatoa: The Loudest Sound in History | Part 4/6",
       "url": "https://www.instagram.com/reel/Dhc2bq0vHpY/",
       "published_at": "2026-12-27T16:45:00+05:00",
-      "age_hours": 99.3,
+      "age_hours": 103.1,
       "duration_seconds": 33.46,
       "topic": "Hidden World & Geography",
       "part": 4,
@@ -3578,7 +3764,7 @@
       "title": "Krakatoa: The Loudest Sound in History | Part 4/6",
       "url": "https://www.tiktok.com/@bubutoonss/video/7723944917852015893",
       "published_at": "2026-12-27T16:31:06+05:00",
-      "age_hours": 99.6,
+      "age_hours": 103.3,
       "duration_seconds": 33.46,
       "topic": "Hidden World & Geography",
       "part": 4,
@@ -3613,7 +3799,7 @@
       "title": "Krakatoa: The Loudest Sound in History | Part 3/6",
       "url": "https://www.instagram.com/reel/DhcsIkQMzSM/",
       "published_at": "2026-12-27T15:15:00+05:00",
-      "age_hours": 100.8,
+      "age_hours": 104.6,
       "duration_seconds": 39.92,
       "topic": "Hidden World & Geography",
       "part": 3,
@@ -3648,7 +3834,7 @@
       "title": "Krakatoa: The Loudest Sound in History | Part 3/6",
       "url": "https://www.tiktok.com/@bubutoonss/video/7723922084849650945",
       "published_at": "2026-12-27T15:02:30+05:00",
-      "age_hours": 101.0,
+      "age_hours": 104.8,
       "duration_seconds": 39.92,
       "topic": "Hidden World & Geography",
       "part": 3,
@@ -3659,18 +3845,18 @@
       "slot_reason": "",
       "thumbnail": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261226-hidden-world-f2467d59/part-03.jpg",
       "numbers": {
-        "views": 4,
+        "views": 5,
         "likes": 1,
         "comments": 0,
         "shares": 0,
-        "engagement": 25.0
+        "engagement": 20.0
       },
       "missing": {
         "avg_seconds": "Not on TikTok's public pages"
       },
       "diagnosis": {
         "code": "not_shown",
-        "text": "Only 4 views: the platform hardly showed it, so the film itself is not judged yet.",
+        "text": "Only 5 views: the platform hardly showed it, so the film itself is not judged yet.",
         "fix": "Reach comes first: subject, first second, posting time and the account itself."
       }
     },
@@ -3683,7 +3869,7 @@
       "title": "Krakatoa: The Loudest Sound in History | Part 2/6",
       "url": "https://www.instagram.com/reel/Dhch7I1hWxp/",
       "published_at": "2026-12-27T13:45:00+05:00",
-      "age_hours": 102.3,
+      "age_hours": 106.1,
       "duration_seconds": 38.46,
       "topic": "Hidden World & Geography",
       "part": 2,
@@ -3718,7 +3904,7 @@
       "title": "Krakatoa: The Loudest Sound in History | Part 2/6",
       "url": "https://www.tiktok.com/@bubutoonss/video/7723898278156225812",
       "published_at": "2026-12-27T13:30:07+05:00",
-      "age_hours": 102.6,
+      "age_hours": 106.3,
       "duration_seconds": 38.46,
       "topic": "Hidden World & Geography",
       "part": 2,
@@ -3753,7 +3939,7 @@
       "title": "Krakatoa: The Loudest Sound in History | Part 1/6",
       "url": "https://www.instagram.com/reel/DhcXiaXCgI7/",
       "published_at": "2026-12-27T12:15:00+05:00",
-      "age_hours": 103.8,
+      "age_hours": 107.6,
       "duration_seconds": 41.54,
       "topic": "Hidden World & Geography",
       "part": 1,
@@ -3788,7 +3974,7 @@
       "title": "Krakatoa: The Loudest Sound in History | Part 1/6",
       "url": "https://www.tiktok.com/@bubutoonss/video/7723875338643639570",
       "published_at": "2026-12-27T12:01:06+05:00",
-      "age_hours": 104.1,
+      "age_hours": 107.8,
       "duration_seconds": 41.54,
       "topic": "Hidden World & Geography",
       "part": 1,
@@ -3823,7 +4009,7 @@
       "title": "The Company That Could Declare War",
       "url": "https://www.tiktok.com/@bubutoonss/video/7723860761847549205",
       "published_at": "2026-12-27T11:04:32+05:00",
-      "age_hours": 105.0,
+      "age_hours": 108.8,
       "duration_seconds": 34.17,
       "topic": "Business & Billionaires",
       "part": null,
@@ -3858,7 +4044,7 @@
       "title": "How the Stock Market Was Born",
       "url": "https://www.instagram.com/reel/Dha61oEhwyD/",
       "published_at": "2026-12-26T22:45:00+05:00",
-      "age_hours": 117.3,
+      "age_hours": 121.1,
       "duration_seconds": 34.58,
       "topic": "Business & Billionaires",
       "part": null,
@@ -3893,7 +4079,7 @@
       "title": "How the Stock Market Was Born | Dutch East India Company #Shorts",
       "url": "https://www.youtube.com/watch?v=KaB3vkrvOgg",
       "published_at": "2026-12-26T22:00:00+05:00",
-      "age_hours": 118.1,
+      "age_hours": 121.8,
       "duration_seconds": 34.58,
       "topic": "Business & Billionaires",
       "part": null,
@@ -3937,7 +4123,7 @@
       "title": "The Company That Could Declare War",
       "url": "https://www.instagram.com/reel/DhawkeNRgJ_/",
       "published_at": "2026-12-26T21:15:00+05:00",
-      "age_hours": 118.8,
+      "age_hours": 122.6,
       "duration_seconds": 34.17,
       "topic": "Business & Billionaires",
       "part": null,
@@ -3972,7 +4158,7 @@
       "title": "The Company That Could Declare War | Dutch East India Company",
       "url": "https://www.youtube.com/watch?v=VIfhg12y6uI",
       "published_at": "2026-12-26T20:30:00+05:00",
-      "age_hours": 119.6,
+      "age_hours": 123.3,
       "duration_seconds": 34.17,
       "topic": "Business & Billionaires",
       "part": null,
@@ -4016,7 +4202,7 @@
       "title": "VOC: The Company With Its Own Army | Part 6/6",
       "url": "https://www.instagram.com/reel/DhamPa_yd9V/",
       "published_at": "2026-12-26T19:45:00+05:00",
-      "age_hours": 120.3,
+      "age_hours": 124.1,
       "duration_seconds": 31.96,
       "topic": "Business & Billionaires",
       "part": 6,
@@ -4051,7 +4237,7 @@
       "title": "VOC: The Company With Its Own Army | Part 6/6",
       "url": "https://www.tiktok.com/@bubutoonss/video/7723620214440611080",
       "published_at": "2026-12-26T19:31:05+05:00",
-      "age_hours": 120.6,
+      "age_hours": 124.3,
       "duration_seconds": 31.96,
       "topic": "Business & Billionaires",
       "part": 6,
@@ -4086,7 +4272,7 @@
       "title": "वो कंपनी जिसके पास अपनी फ़ौज थी! | Dutch East India Company Urdu Hindi Documentary",
       "url": "https://www.youtube.com/watch?v=sVqzNPgOsdU",
       "published_at": "2026-12-26T19:02:57+05:00",
-      "age_hours": 121.0,
+      "age_hours": 124.8,
       "duration_seconds": 191.04,
       "topic": "Business & Billionaires",
       "part": null,
@@ -4130,7 +4316,7 @@
       "title": "VOC: The Company With Its Own Army | Part 5/6",
       "url": "https://www.instagram.com/reel/Dhab-8quRhk/",
       "published_at": "2026-12-26T18:15:00+05:00",
-      "age_hours": 121.8,
+      "age_hours": 125.6,
       "duration_seconds": 29.25,
       "topic": "Business & Billionaires",
       "part": 5,
@@ -4165,7 +4351,7 @@
       "title": "VOC: The Company With Its Own Army | Part 5/6",
       "url": "https://www.tiktok.com/@bubutoonss/video/7723597661747694849",
       "published_at": "2026-12-26T18:03:34+05:00",
-      "age_hours": 122.0,
+      "age_hours": 125.8,
       "duration_seconds": 29.25,
       "topic": "Business & Billionaires",
       "part": 5,
@@ -4200,7 +4386,7 @@
       "title": "VOC: The Company With Its Own Army | Part 4/6",
       "url": "https://www.instagram.com/reel/DhaRotCv_HD/",
       "published_at": "2026-12-26T16:45:00+05:00",
-      "age_hours": 123.3,
+      "age_hours": 127.1,
       "duration_seconds": 31.29,
       "topic": "Business & Billionaires",
       "part": 4,
@@ -4235,7 +4421,7 @@
       "title": "VOC: The Company With Its Own Army | Part 4/6",
       "url": "https://www.tiktok.com/@bubutoonss/video/7723573735877315858",
       "published_at": "2026-12-26T16:30:44+05:00",
-      "age_hours": 123.6,
+      "age_hours": 127.3,
       "duration_seconds": 31.29,
       "topic": "Business & Billionaires",
       "part": 4,
@@ -4270,7 +4456,7 @@
       "title": "VOC: The Company With Its Own Army | Part 3/6",
       "url": "https://www.instagram.com/reel/DhaHVsLRml8/",
       "published_at": "2026-12-26T15:15:00+05:00",
-      "age_hours": 124.8,
+      "age_hours": 128.6,
       "duration_seconds": 31.62,
       "topic": "Business & Billionaires",
       "part": 3,
@@ -4305,7 +4491,7 @@
       "title": "VOC: The Company With Its Own Army | Part 3/6",
       "url": "https://www.tiktok.com/@bubutoonss/video/7723550955332996373",
       "published_at": "2026-12-26T15:02:20+05:00",
-      "age_hours": 125.1,
+      "age_hours": 128.8,
       "duration_seconds": 31.62,
       "topic": "Business & Billionaires",
       "part": 3,
@@ -4340,7 +4526,7 @@
       "title": "VOC: The Company With Its Own Army | Part 2/6",
       "url": "https://www.instagram.com/reel/DhZ9IqJCA-y/",
       "published_at": "2026-12-26T13:45:00+05:00",
-      "age_hours": 126.3,
+      "age_hours": 130.1,
       "duration_seconds": 33.71,
       "topic": "Business & Billionaires",
       "part": 2,
@@ -4375,7 +4561,7 @@
       "title": "VOC: The Company With Its Own Army | Part 2/6",
       "url": "https://www.tiktok.com/@bubutoonss/video/7723527272304512277",
       "published_at": "2026-12-26T13:30:26+05:00",
-      "age_hours": 126.6,
+      "age_hours": 130.3,
       "duration_seconds": 33.71,
       "topic": "Business & Billionaires",
       "part": 2,
@@ -4410,7 +4596,7 @@
       "title": "VOC: The Company With Its Own Army | Part 1/6",
       "url": "https://www.instagram.com/reel/DhZywzOhAl2/",
       "published_at": "2026-12-26T12:15:00+05:00",
-      "age_hours": 127.8,
+      "age_hours": 131.6,
       "duration_seconds": 33.21,
       "topic": "Business & Billionaires",
       "part": 1,
@@ -4445,7 +4631,7 @@
       "title": "VOC: The Company With Its Own Army | Part 1/6",
       "url": "https://www.tiktok.com/@bubutoonss/video/7723504379327761684",
       "published_at": "2026-12-26T12:01:35+05:00",
-      "age_hours": 128.1,
+      "age_hours": 131.8,
       "duration_seconds": 33.21,
       "topic": "Business & Billionaires",
       "part": 1,
@@ -4482,17 +4668,23 @@
           "enough": true
         },
         {
+          "name": "question",
+          "videos": 1,
+          "views": 11,
+          "enough": false
+        },
+        {
           "name": "number",
-          "videos": 4,
-          "views": 6.5,
+          "videos": 5,
+          "views": 7,
           "enough": true
         }
       ],
       "tiktok": [
         {
           "name": "scene",
-          "videos": 17,
-          "views": 10,
+          "videos": 20,
+          "views": 7.5,
           "enough": true
         },
         {
@@ -4503,8 +4695,8 @@
         },
         {
           "name": "number",
-          "videos": 8,
-          "views": 4.5,
+          "videos": 9,
+          "views": 5,
           "enough": true
         }
       ],
@@ -4533,16 +4725,16 @@
           "enough": true
         },
         {
+          "name": "History & Civilizations",
+          "videos": 3,
+          "views": 11,
+          "enough": true
+        },
+        {
           "name": "Business & Billionaires",
           "videos": 3,
           "views": 7,
           "enough": true
-        },
-        {
-          "name": "History & Civilizations",
-          "videos": 1,
-          "views": 6,
-          "enough": false
         }
       ],
       "tiktok": [
@@ -4560,8 +4752,8 @@
         },
         {
           "name": "History & Civilizations",
-          "videos": 3,
-          "views": 4,
+          "videos": 7,
+          "views": 5,
           "enough": true
         }
       ],
@@ -4585,14 +4777,14 @@
       "youtube": [
         {
           "name": "20:30",
-          "videos": 3,
-          "views": 24,
+          "videos": 4,
+          "views": 28.5,
           "enough": true
         },
         {
           "name": "21:30",
-          "videos": 1,
-          "views": 22,
+          "videos": 2,
+          "views": 16.5,
           "enough": false
         },
         {
@@ -4702,7 +4894,7 @@
       "youtube": [
         {
           "name": "short",
-          "videos": 6,
+          "videos": 8,
           "views": 20.0,
           "enough": true
         },
@@ -4716,8 +4908,8 @@
       "tiktok": [
         {
           "name": "clip",
-          "videos": 20,
-          "views": 9.0,
+          "videos": 24,
+          "views": 5.5,
           "enough": true
         },
         {
@@ -4765,8 +4957,8 @@
         },
         {
           "name": "hindi",
-          "videos": 4,
-          "views": 4.0,
+          "videos": 6,
+          "views": 6.5,
           "enough": true
         }
       ],
@@ -4780,7 +4972,7 @@
     "tiktok_retention": "TikTok gives watch time only to connected business tools."
   },
   "followers": {
-    "tiktok": 166,
+    "tiktok": 170,
     "facebook": 1020,
     "youtube": 37,
     "instagram": null
