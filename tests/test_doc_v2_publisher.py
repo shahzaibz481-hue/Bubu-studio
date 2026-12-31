@@ -92,6 +92,13 @@ class Posting(unittest.TestCase):
         for platform in ("youtube", "facebook"):
             t = sorted(datetime.fromisoformat(r["publish_at"]) for r in rows if r["platform"] == platform); self.assertEqual(len(set(t)), 42); self.assertGreaterEqual(min(b - a for a, b in zip(t, t[1:])), timedelta(minutes=60))
 
+    def test_a_day_of_eight_posts_stays_on_its_day_for_months(self):
+        for platform in ("tiktok", "instagram"):
+            for d in range(90):
+                now = datetime(2027, 1, 4, 13, 20, tzinfo=P.PKT) + timedelta(days=d); rows = []
+                for m in ["short"] * 2 + ["clip"] * 6: rows.append({"platform": platform, "mode": m, "status": "pending", "publish_at": P.next_slot(platform, rows, now, [], m)[0]})
+                t = [datetime.fromisoformat(r["publish_at"]) for r in rows]; self.assertEqual({x.date() for x in t}, {now.date()}); self.assertGreaterEqual(min(b - a for a, b in zip(t, t[1:])), timedelta(minutes=60))
+
     def test_every_day_has_its_own_times_inside_the_good_hours(self):
         day = datetime(2027, 1, 4, tzinfo=P.PKT)
         for p, slots in P.SLOTS.items():

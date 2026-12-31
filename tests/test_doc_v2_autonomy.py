@@ -27,7 +27,7 @@ class EverydayVoiceTest(unittest.TestCase):
     def test_stiff_words_and_weak_openings_are_refused(self):
         self.assertIn("شروع", everyday.stiff("اس کا آغاز ہوا۔")); self.assertEqual(everyday.stiff("یہ سب شروع ہوا۔"), "")
         for t in ("In 1883 a mountain exploded.", "It was evening. The sky turned blood red.", "27 August 1883. It is morning.", "This story begins in 1976.", "Stop, do you know how Apple grew?"[6:]): self.assertTrue(everyday.weak_hook({"en": t, "ur": "ایک"}), t)
-        self.assertEqual(everyday.weak_hook({"en": "People heard cannon fire. But there was no cannon.", "ur": "لوگوں نے توپ کی آواز سنی۔"}), "")
+        self.assertEqual(everyday.weak_hook({"en": "People heard cannon fire. But there was no cannon.", "ur": "لوگوں نے توپ کی آواز سنی۔"}), ""); self.assertEqual(everyday.weak_hook({"en": "He vanished. Nobody saw it.", "ur": "وہ غائب ہو گیا۔"}), ""); self.assertIn("too short", everyday.weak_hook({"en": "Imagine this.", "ur": "ذرا سوچیں۔"}))
 
     def test_a_chapter_is_spoken_in_one_breath(self):
         from documentary_v2 import storyboard as B, voice as V
