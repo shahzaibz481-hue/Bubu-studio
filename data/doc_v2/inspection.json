@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-31T08:23:17.258504+00:00",
-  "checks": 667,
-  "passed": 657,
+  "checked_at": "2026-12-31T11:05:03.731392+00:00",
+  "checks": 670,
+  "passed": 659,
   "areas": {
     "Scripts": [
-      172,
-      172
+      175,
+      175
     ],
     "Topics": [
       7,
@@ -40,7 +40,7 @@
       6
     ],
     "Engagement": [
-      3,
+      2,
       4
     ],
     "Market": [
@@ -73,7 +73,7 @@
     {
       "area": "Posting",
       "should": "tiktok: not more than 8 a day",
-      "found": "{'2026-12-27': 7, '2026-12-28': 6, '2026-12-29': 9, '2026-12-30': 8, '2026-12-31': 8, '2027-01-01': 1}"
+      "found": "{'2026-12-27': 5, '2026-12-28': 6, '2026-12-29': 9, '2026-12-30': 8, '2026-12-31': 8, '2027-01-01': 1}"
     },
     {
       "area": "Posting",
@@ -96,19 +96,24 @@
       "found": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio"
     },
     {
+      "area": "Engagement",
+      "should": "facebook: one reaction or more in fifty views",
+      "found": "5 on 290 views"
+    },
+    {
       "area": "Growth",
       "should": "tiktok: newer films are not seen less than older ones",
-      "found": "44 views a film instead of 67"
+      "found": "44 views a film instead of 68"
     },
     {
       "area": "Engagement",
       "should": "tiktok: one reaction or more in fifty views",
-      "found": "26 on 1386 views"
+      "found": "26 on 1393 views"
     },
     {
       "area": "Numbers",
       "should": "instagram: views of every posted film are known",
-      "found": "0 of 35"
+      "found": "0 of 40"
     },
     {
       "area": "Growth",
@@ -116,13 +121,8 @@
       "found": "not given"
     }
   ],
-  "rounds": 83,
+  "rounds": 84,
   "history": [
-    [
-      "2026-12-29T20:41:39.456242+00:00",
-      695,
-      704
-    ],
     [
       "2026-12-29T20:43:09.540094+00:00",
       704,
@@ -417,6 +417,11 @@
       "2026-12-31T08:23:17.258504+00:00",
       657,
       667
+    ],
+    [
+      "2026-12-31T11:05:03.731392+00:00",
+      659,
+      670
     ]
   ]
 }
