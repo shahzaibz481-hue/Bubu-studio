@@ -277,7 +277,7 @@ class Writer(unittest.TestCase):
                 if k == {"order"}: return {"order": [1]}
                 if k == {"lines"} and "first sentences" in prompt: return {"lines": [{"en": "Many people built the walls beside the river.", "quote": ""}] * 6}
                 if "lead_who" in k: return {"lead_name": "", "lead_who": "none", "title_en": "The Old City", "summary_en": "A city.", "keywords": ["a"] * 6}
-                if k == {"passages"}: return {"passages": [1, 2, 3, 4, 5, 6]}
+                if "passage1" in k: return {x: {"kind": "tells events of the story as they happen", "grips": 5} for x in k}
                 if k == {"title_en", "lines"}: return {"title_en": "Chapter", "lines": [{**line(Fake.n + i), "quote": f"wall {Fake.n % 40 + i} was built"} for i in range(6)]}
                 if k == {"shorts"}: Fake.n += 400; return {"shorts": [{"title_en": f"Secret {c}", "lines": [line(Fake.n + 40 * c + i) for i in range(8)]} for c in range(2)]}
                 if k == {"title"}: return {"title": "पुराना शहर"}

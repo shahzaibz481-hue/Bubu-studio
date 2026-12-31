@@ -84,13 +84,16 @@ def pieces(text: str, size: int = SIZE) -> list[str]:
     return out
 
 
+KINDS = {"tells events of the story as they happen": 6, "tells who the people are or how it began": 4, "tells what came after": 3, "explains a cause, a machine or a method": 1, "is not needed for the story": -9}
+
+
 def passages(w: Any, art: dict[str, Any]) -> list[str]:
     """The passages of the article that tell what happened, in the article's own order, which is nearly always the order of events."""
     every = [(h, x) for h, t in art["sections"] if h != "Introduction" for x in pieces(t) if len(x) > 500]
     if len(every) < PARTS: raise ValueError(f"only {len(every)} passages, too little for a film")
     if len(every) > PARTS:
-        got = w.json(f"A film of six chapters will tell the true story of {art['title']}. Below are the passages of an article, each with its first words. Choose the {PARTS} that together tell the story: how it began and who took part, what went wrong or was found, the worst or strangest moments, how it ended for the people, what came after. Always take the moment of the greatest danger or discovery. Leave out passages that explain a machine, a system or a method, theories, lists, legal matters, films and books about it.\n" + "\n".join(f"{i}. {h}: {x[:300]!r}" for i, (h, x) in enumerate(every, 1)), obj(passages=arr({"type": "integer"}, PARTS, PARTS)), temperature=0, max_tokens=120)["passages"]
-        keep = {i for i in got if 1 <= i <= len(every)}; keep |= set([i for i in range(1, len(every) + 1) if i not in keep][:max(0, PARTS - len(keep))]); every = [x for i, x in enumerate(every, 1) if i in keep]
+        got = w.json(f"A film will tell the true story of {art['title']}: {art['sections'][0][1][:600]}\n\nBelow are the passages of an article about it, each with its first words. kind: what the passage does. grips: 1 to 10, how much a listener would hold the breath at what happens in it; technical, legal and business details get 1 to 3.\n" + "\n".join(f"{i}. {h}: {x[:350]!r}" for i, (h, x) in enumerate(every, 1)), obj(**{f"passage{i}": obj(kind={"type": "string", "enum": list(KINDS)}, grips={"type": "integer"}) for i in range(1, len(every) + 1)}), temperature=0, max_tokens=60 * len(every) + 40)
+        worth = lambda i: KINDS[got[f"passage{i + 1}"]["kind"]] + max(1, min(10, got[f"passage{i + 1}"]["grips"])); rank = sorted(range(len(every)), key=lambda i: (-worth(i), i)); every = [every[i] for i in sorted(rank[:PARTS])]
     log("passages: " + "; ".join(h for h, _ in every)); return [x for _, x in every]
 
 
@@ -134,12 +137,25 @@ def new_words(line: str, text: str) -> list[str]:
     known = stems(text); return [m for m in dict.fromkeys(re.findall(r"[A-Za-z]{4,}", line)) if stems(m) - known]
 
 
+HARMLESS = set("a an the and or to of in on at by for with massive huge big giant small tiny suddenly sudden slowly quickly quietly silently silent quiet just only simply even still finally now then soon strange heavy long short deep high low old whole dead across through away became turned landed tried worker plane pilot man people part parts left took said used big great terrible fast".split())          # plain words that bring no fact with them
+
+
 def checked(w: Any, lines: list[dict[str, Any]], text: str) -> dict[int, tuple[str, str]]:
     """Second reading: for every line the model first copies the sentence that carries it, then says what the line adds to it, and takes that out.
     Asked only for a list of wrong lines, it either refused plain words or let "frozen ground" in July pass (trial of 31 December 2026). Returns the wrong lines: what is invented, and the line without it."""
     form = obj(**{f"line{i}": obj(proof=STR, adds=STR, right={"type": "boolean"}, fixed=STR) for i in range(1, len(lines) + 1)}); listed = "\n".join(f"{i}. {x['en']}" + (f"  [not words of the source: {', '.join(n)}]" if (n := new_words(x["en"], text)) else "") for i, x in enumerate(lines, 1))
     r = w.json(ground(text) + "Now you are a fact checker. For every line of the script: proof: copy the words of the source that it retells, at most 30, or write none. adds: whatever the line tells that the source does not: a reason or an aim, a feeling, a state of things or weather, a person, spoken words, an event, another order or another doer; write none if it only says the same in plainer words. right: false when the line adds something of that kind or tells it differently; true when it is the source in plainer or more general words (a metal rod for a dipstick, a distant city for a named one), a question, or a thought that claims nothing new. fixed: empty if right; otherwise the same line, a whole and natural sentence in plain words, changed as little as possible so that it tells only what the source says, without abbreviations, codes or long official names. Look above all at the words marked as not from the source.\n\nLINES:\n" + listed, form, temperature=0, max_tokens=200 * len(lines) + 100)
-    return {i: ((str(x["adds"]).strip() or "nothing in the source says it")[:160], re.sub(r" *\[not words.*", "", str(x["fixed"])).strip()) for i in range(1, len(lines) + 1) if not (x := r[f"line{i}"])["right"]}
+    out = {}
+    for i, line in enumerate(lines, 1):
+        x = r[f"line{i}"]; adds = str(x["adds"]).strip(); new = re.sub(r" *\[not words.*", "", str(x["fixed"])).strip(); words = re.findall(r"[a-z]+", adds.lower())
+        if x["right"] and (not new or new == line["en"].strip() or not new_words(line["en"], text)) or words and set(words) <= HARMLESS: continue
+        out[i] = ((adds if adds.lower() not in ("", "none") else "the source tells it differently")[:160], new)
+    return out
+
+
+def repaired(line: dict[str, Any], new: str, text: str, allowed: set[str], source: str) -> dict[str, Any] | None:
+    """The checker's own small repair, taken when it is a plain sentence that brings no new words."""
+    x = {**line, "en": new}; return x if len(new.split()) > 3 and new != line["en"] and set(new_words(new, text)) <= set(new_words(line["en"], text)) and not re.search(r"\b[A-Z]{3,}", new) and not line_faults(x, allowed, source) else None
 
 
 def told(line: dict[str, Any], before: list[dict[str, Any]]) -> bool:
@@ -173,7 +189,7 @@ def asks(line: dict[str, str]) -> bool:
 def count(lines: list[dict[str, Any]]) -> int: return sum(len(x["en"].split()) for x in lines)
 
 
-def mend(w: Any, lines: list[dict[str, Any]], text: str, before: list[dict[str, Any]], title: str, lo: int, start: bool = False, names: str = "") -> list[dict[str, Any]]:
+def mend(w: Any, lines: list[dict[str, Any]], text: str, before: list[dict[str, Any]], title: str, lo: int, start: bool = False, names: str = "", later: tuple[dict[str, Any], ...] = ()) -> list[dict[str, Any]]:
     """One chapter or Short, in English, until every line is sourced and says something new. Good lines stay, a line that stays wrong goes."""
     allowed, source, passed = R.numbers(text), f"{text} {title} {names}".lower(), set(); known = lambda i: before + lines[:i]; grown = 0
     for attempt in range(5):
@@ -181,6 +197,7 @@ def mend(w: Any, lines: list[dict[str, Any]], text: str, before: list[dict[str, 
         faults: dict[int, str] = {}
         for i, x in enumerate(lines, 1):
             if told(x, known(i - 1)) or retold(x, known(i - 1)): faults[i] = "already told"
+            elif later and told(x, list(later)): faults[i] = "a later chapter says it in the same words; say it shorter and in other words"
             elif answers_nothing(x, (known(i - 1) or [None])[-1]): faults[i] = "it answers a question that nobody asked"
             elif asks(x) and (asks((known(i - 1) or [{"en": ""}])[-1]) or sum(map(asks, known(i - 1))) > .15 * len(before + lines)): faults[i] = "too many questions; tell what happened"
             elif i == 1 and start and (hook := everyday.weak_hook({"en": x["en"], "ur": ""})): faults[i] = hook
@@ -191,8 +208,8 @@ def mend(w: Any, lines: list[dict[str, Any]], text: str, before: list[dict[str, 
             for k, i in enumerate(fresh, 1):
                 old = lines[i - 1]
                 if k in wrong and not plainly_there(old, text):
-                    why, new = wrong[k]; repaired = {**old, "en": new}          # the checker's own small repair is taken when it brings no new words
-                    if len(new.split()) > 3 and new != old["en"] and set(new_words(new, text)) <= set(new_words(old["en"], text)) and not re.search(r"\b[A-Z]{3,}", new) and not line_faults(repaired, allowed, source) and not told(repaired, known(i - 1)) and not (i == 1 and start and everyday.weak_hook({"en": new, "ur": ""})): log(f"repaired: {old['en']} -> {new}"); lines[i - 1] = repaired; passed.add(new)
+                    why, new = wrong[k]; better = repaired(old, new, text, allowed, source)
+                    if better and not told(better, [*known(i - 1), *later]) and not (i == 1 and start and everyday.weak_hook({"en": new, "ur": ""})): log(f"repaired: {old['en']} -> {new}"); lines[i - 1] = better; passed.add(new)
                     else: faults[i] = f"not in the source: {why}"
                 else: passed.add(old["en"])
         if faults: log("rewrite:", "; ".join(f"{lines[i - 1]['en']} ({y})" for i, y in faults.items())[:700])
@@ -220,12 +237,13 @@ def example() -> str:
 
 def hooks(w: Any, art: dict[str, Any], story: str, names: str) -> list[dict[str, Any]]:
     """First sentences for the film and its Shorts, best first. Asked for a whole opening at once, the model began with "A technician found a broken sensor"."""
-    got = w.json(ground(story) + f"Write 6 different first sentences for a video about {art['title']}, each about another thing, that make a stranger stop scrolling. Each tells one true thing of the source that sounds impossible, terrible or absurd, whole and clear for somebody who knows nothing: 7 to 14 plain words, a doer and a deed, no date, no name except a world-famous one, no technical word, no question." + (" " + opening()).rstrip() + " In the manner of: Survivors on a frozen mountain had to eat their dead friends. A man sold the Eiffel Tower, twice. quote: the exact words of the source, at most 20, that prove it.", obj(lines=arr(LINE, 6, 6)), temperature=.8, max_tokens=600)["lines"]
-    allowed, source = R.numbers(story), f"{story} {art['title']} {names}".lower(); good = [x for x in got if not everyday.weak_hook({"en": x["en"], "ur": ""}) and not line_faults(x, allowed, source) and not asks(x)]
-    wrong = checked(w, good, story) if good else {}; good = [x for i, x in enumerate(good, 1) if i not in wrong or plainly_there(x, story)]
+    got = w.json(ground(story) + f"Write 6 different first sentences for a video about {art['title']} that make a stranger stop scrolling. The first three tell the central event itself, the reason why the world still remembers this story, each in another way; the other three tell the strangest other things. Each tells one true thing of the source that sounds impossible, terrible or absurd, whole and clear for somebody who knows nothing: 7 to 14 plain words, a doer and a deed, no date, no name except a world-famous one, no technical word, no question." + (" " + opening()).rstrip() + " In the manner of: Survivors on a frozen mountain had to eat their dead friends. A man sold the Eiffel Tower, twice. quote: the exact words of the source, at most 20, that prove it.", obj(lines=arr(LINE, 6, 6)), temperature=.8, max_tokens=600)["lines"]
+    allowed, source = R.numbers(story), f"{story} {art['title']} {names}".lower(); heard = [x["en"] for x in got]; got = [{**x, "heart": k < 3} for k, x in enumerate(got)]; good = [x for x in got if not everyday.weak_hook({"en": x["en"], "ur": ""}) and not line_faults(x, allowed, source) and not asks(x)]
+    wrong = checked(w, good, story) if good else {}; good = [y for i, x in enumerate(good, 1) if (y := x if i not in wrong or plainly_there(x, story) else repaired(x, wrong[i][1], story, allowed, source)) and not everyday.weak_hook({"en": y["en"], "ur": ""})]
     if not good: raise ValueError("no first sentence that the source supports")
     order = w.json("Which of these first sentences makes most people stop scrolling, because it is the hardest to believe? Order all numbers, the strongest first.\n" + "\n".join(f"{i}. {x['en']}" for i, x in enumerate(good, 1)), obj(order=arr({"type": "integer"}, len(good), len(good))), temperature=0, max_tokens=60)["order"] if len(good) > 1 else [1]
-    best = [good[i - 1] for i in dict.fromkeys([*order, *range(1, len(good) + 1)]) if 1 <= i <= len(good)]; log("first sentences:", " | ".join(x["en"] for x in best)); return best
+    best = [good[i - 1] for i in dict.fromkeys([*order, *range(1, len(good) + 1)]) if 1 <= i <= len(good)]; best.sort(key=lambda x: not x["heart"]); best = [{"en": x["en"], "quote": x["quote"]} for x in best]          # what the film is about comes before its odd details
+    log("first sentences:", " | ".join(x["en"] for x in best), "; refused:", " | ".join(x for x in heard if x not in [b["en"] for b in best])); return best
 
 
 def write_story(w: Any, art: dict[str, Any], texts: list[str]) -> list[dict[str, Any]]:
@@ -239,7 +257,7 @@ def write_story(w: Any, art: dict[str, Any], texts: list[str]) -> list[dict[str,
         before += lines; chapters.append({"key": f"c{k}", "title_en": got["title_en"], "lines": lines, "text": text}); log(f"chapter {k}, {count(lines)} words:", " ".join(x["en"] for x in lines))
     story = intro + "\n" + " ".join(x["en"] for x in before); first_lines = hooks(w, art, story, names)
     got = w.json(ground(story) + f"This is the whole film about {art['title']}. Now write its opening, chapter 1 of 7: 6 or 7 lines, 75 to 85 words. The first line is: {first_lines[0]['en']} The second line is another true thing that makes it stranger. Then the moment of the greatest danger or surprise, seen from inside, but not how it ends. The last line but one hints at something odd that comes only at the end of the film. The last line takes us back to where it all began. quote: the exact words of the source, at most 20, that prove the line. title_en: 2 to 5 words.", obj(title_en=STR, lines=arr(LINE, 6, 7)), temperature=.7, max_tokens=1000)
-    first = mend(w, [first_lines[0], *(got["lines"] if not told(got["lines"][0], first_lines[:1]) else got["lines"][1:])], story, [], art["title"], 72, start=True, names=names); log(f"chapter 1, {count(first)} words:", " ".join(x["en"] for x in first))
+    first = mend(w, [first_lines[0], *(got["lines"] if not told(got["lines"][0], first_lines[:1]) else got["lines"][1:])], story, [], art["title"], 72, start=True, names=names, later=tuple(before)); log(f"chapter 1, {count(first)} words:", " ".join(x["en"] for x in first))
     if len(first) < 3: raise ValueError("no opening that the source supports")
     return [{"key": "c1", "title_en": got["title_en"], "lines": first, "text": story, "hooks": first_lines[1:]}, *chapters]
 
