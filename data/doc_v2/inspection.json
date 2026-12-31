@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-31T18:48:51.272196+00:00",
+  "checked_at": "2026-12-31T21:58:30.530950+00:00",
   "checks": 662,
   "passed": 651,
   "areas": {
@@ -98,17 +98,17 @@
     {
       "area": "Engagement",
       "should": "facebook: one reaction or more in fifty views",
-      "found": "6 on 461 views"
+      "found": "7 on 574 views"
     },
     {
       "area": "Growth",
       "should": "tiktok: newer films are not seen less than older ones",
-      "found": "41 views a film instead of 59"
+      "found": "35 views a film instead of 53"
     },
     {
       "area": "Engagement",
       "should": "tiktok: one reaction or more in fifty views",
-      "found": "26 on 1400 views"
+      "found": "27 on 1409 views"
     },
     {
       "area": "Numbers",
@@ -121,13 +121,8 @@
       "found": "not given"
     }
   ],
-  "rounds": 86,
+  "rounds": 87,
   "history": [
-    [
-      "2026-12-29T20:46:09.488599+00:00",
-      722,
-      731
-    ],
     [
       "2026-12-29T20:47:39.504091+00:00",
       731,
@@ -420,6 +415,11 @@
     ],
     [
       "2026-12-31T18:48:51.272196+00:00",
+      651,
+      662
+    ],
+    [
+      "2026-12-31T21:58:30.530950+00:00",
       651,
       662
     ]
