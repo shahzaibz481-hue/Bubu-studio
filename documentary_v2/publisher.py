@@ -51,7 +51,7 @@ def moment(platform: str, date: datetime, slot: str) -> datetime:
     """The minute of one posting time on one day. The owner, 30 December 2026: another time every day on every platform, but still the good hours.
     So the whole day of a platform moves by up to 20 minutes and every post by up to 9 more; the same day always gives the same answer, and no post lands on a round minute."""
     dice = lambda key, span: int.from_bytes(hashlib.sha256(f"{platform}|{date:%Y-%m-%d}|{key}".encode()).digest()[:4], "big") % (2 * span + 1) - span
-    m = int(slot[:2]) * 60 + int(slot[3:]) + dice("day", 20) + dice(slot, 9); return date + timedelta(minutes=m + (m % 5 == 0))
+    m = int(slot[:2]) * 60 + int(slot[3:]) + dice("day", 20) + dice(slot, 7); return date + timedelta(minutes=m + (m % 5 == 0))
 
 
 def load(path: Path, default: Any) -> Any:
