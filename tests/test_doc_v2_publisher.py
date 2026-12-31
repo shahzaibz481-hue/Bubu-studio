@@ -69,7 +69,7 @@ class Posting(unittest.TestCase):
                 pid = f"film-{d:02d}{n}"; self.m.submit_for_review(video(production_id=pid, **({} if mode == "main" else {"mode": "short", "duration_seconds": 40, "output_resolution": "1080x1920"}))); self.m.approve(pid, "owner")
             at = {r["key"]: r for r in P.plan(self.d, "owner", day + timedelta(days=d), WAY)}
         yt = [r for r in at.values() if r["platform"] == "youtube" and r["status"] == "pending"]; days = lambda mode: [datetime.fromisoformat(r["publish_at"]).date() for r in yt if r["mode"] == mode]
-        mains, shorts = days("main"), days("short"); self.assertEqual((len(mains), len(set(mains))), (6, 6)); self.assertEqual(len(shorts), 28); self.assertTrue(all(shorts.count(d) == 2 for d in set(shorts))); self.assertFalse([k for k, r in at.items() if r["status"] != "pending"])
+        mains, shorts = days("main"), days("short"); self.assertEqual((len(mains), len(set(mains))), (14, 14)); self.assertEqual(len(shorts), 28); self.assertTrue(all(shorts.count(d) == 2 for d in set(shorts))); self.assertFalse([k for k, r in at.items() if r["status"] != "pending"])
 
     def test_tiktok_videos_go_out_in_order_and_never_at_night(self):
         for n in range(1, 9): self.m.submit_for_review(video(production_id=f"f-part-{n:02d}", mode="clip", duration_seconds=40, output_resolution="1080x1920")); self.m.approve(f"f-part-{n:02d}", "owner")
