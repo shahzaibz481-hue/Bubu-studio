@@ -20,7 +20,7 @@ MORE = dict(zip("کھرب ارب کروڑ لاکھ ہزار سو ڈالر یور
 TO_HINDI = dict(zip(N.WORDS, HINDI)) | MORE
 LATIN = re.compile(r"[A-Za-zÀ-ÿ]+(?:'s)?")
 # Written Hindi that nobody says in Karachi or Lahore, with what they do say. Only pairs of one gender, so the sentence around them stays right.
-PLAIN = dict(x.split("=") for x in "संगीत=music किंतु=लेकिन परंतु=लेकिन किन्तु=लेकिन परन्तु=लेकिन यद्यपि=हालाँकि तथा=और एवं=और समय=वक़्त विश्व=दुनिया मृत्यु=मौत वैज्ञानिक=scientist वैज्ञानिकों=scientists पश्चात=बाद केवल=सिर्फ़ अत्यंत=बहुत अत्यधिक=बहुत विशाल=बहुत-बड़ा प्रथम=पहला अंतिम=आख़िरी आरंभ=शुरू प्रारंभ=शुरू प्राचीन=पुराना प्रयास=कोशिश वर्ष=साल वर्षों=सालों शीघ्र=जल्दी कारण=वजह संसार=दुनिया पृथ्वी=ज़मीन जल=पानी अधिक=ज़्यादा शब्द=लफ़्ज़ किताबें=किताबें चित्र=picture चित्रों=pictures यात्री=passenger यात्रियों=passengers दूरबीन=telescope विमान=जहाज़ द्वारा=के-हाथों सहायता=मदद संभव=मुमकिन असंभव=नामुमकिन कठिन=मुश्किल प्रसिद्ध=मशहूर आश्चर्य=हैरत शक्तिशाली=ताक़तवर शक्ति=ताक़त रक्त=ख़ून हृदय=दिल मार्ग=रास्ता निर्माण=तामीर देश=मुल्क देशों=मुल्कों रहस्य=राज़ रहस्यमयी=पुरअसरार ख़ोज=खोज स्थान=जगह सुरक्षित=महफ़ूज़ उपयोग=इस्तेमाल प्रयोग=इस्तेमाल".split())
+PLAIN = dict(x.split("=") for x in "संगीत=music दोषी=मुजरिम दुर्घटना=हादसा दुर्घटनाग्रस्त=तबाह विमानों=जहाज़ों किंतु=लेकिन परंतु=लेकिन किन्तु=लेकिन परन्तु=लेकिन यद्यपि=हालाँकि तथा=और एवं=और समय=वक़्त विश्व=दुनिया मृत्यु=मौत वैज्ञानिक=scientist वैज्ञानिकों=scientists पश्चात=बाद केवल=सिर्फ़ अत्यंत=बहुत अत्यधिक=बहुत विशाल=बहुत-बड़ा प्रथम=पहला अंतिम=आख़िरी आरंभ=शुरू प्रारंभ=शुरू प्राचीन=पुराना प्रयास=कोशिश वर्ष=साल वर्षों=सालों शीघ्र=जल्दी कारण=वजह संसार=दुनिया पृथ्वी=ज़मीन जल=पानी अधिक=ज़्यादा शब्द=लफ़्ज़ किताबें=किताबें चित्र=picture चित्रों=pictures यात्री=passenger यात्रियों=passengers दूरबीन=telescope विमान=जहाज़ द्वारा=के-हाथों सहायता=मदद संभव=मुमकिन असंभव=नामुमकिन कठिन=मुश्किल प्रसिद्ध=मशहूर आश्चर्य=हैरत शक्तिशाली=ताक़तवर शक्ति=ताक़त रक्त=ख़ून हृदय=दिल मार्ग=रास्ता निर्माण=तामीर देश=मुल्क देशों=मुल्कों रहस्य=राज़ रहस्यमयी=पुरअसरार ख़ोज=खोज स्थान=जगह सुरक्षित=महफ़ूज़ उपयोग=इस्तेमाल प्रयोग=इस्तेमाल".split())
 PLAIN = {k: v.replace("-", " ") for k, v in PLAIN.items() if k != v and k not in ("कारण", "प्राचीन", "जल")}
 WRITTEN = re.compile(r"(?<![\u0900-\u097f])(जीवन|इतिहासकार|प्राचीन|वातावरण|अनुसंधान|पर्वत|महाद्वीप|अस्तित्व|परिवर्तन|प्राप्त|उत्पन्न|स्थित|निरंतर|तत्पश्चात|उपलब्ध|अनुसार|घटना|सम्राट|साम्राज्य|नागरिक|भयानक|भयावह|प्रमाण|कल्पना|यात्रा|सैनिक|युद्ध|जहाँ तक|विफल|सफल|सफलता|निर्णय|आवश्यक|विचित्र|अद्भुत|प्रकृति|पर्यटक|विशेषज्ञ|नेतृत्व|अभियान)(?![\u0900-\u097f])")
 SAY = {"जीवन": "ज़िंदगी", "इतिहासकार": "historian", "वातावरण": "माहौल", "अनुसंधान": "research", "पर्वत": "पहाड़", "महाद्वीप": "continent", "घटना": "वाक़िया", "सम्राट": "बादशाह", "साम्राज्य": "सल्तनत", "यात्रा": "सफ़र", "सैनिक": "फ़ौजी", "युद्ध": "जंग", "सफल": "कामयाब", "सफलता": "कामयाबी", "विफल": "नाकाम", "निर्णय": "फ़ैसला", "आवश्यक": "ज़रूरी", "विशेषज्ञ": "expert", "अभियान": "mission", "प्रमाण": "सबूत", "पर्यटक": "tourist", "प्राचीन": "पुराना / पुराने", "भयानक": "ख़ौफ़नाक", "विचित्र": "अजीब", "अद्भुत": "कमाल का"}
@@ -58,16 +58,26 @@ def simple(text: str) -> str:
     text = letters.dotted(text); return re.sub(r"(?<![\u0900-\u097f])यह(?![\u0900-\u097f])", "ये", re.sub(r"(?<![\u0900-\u097f])वह(?![\u0900-\u097f])", "वो", text))
 
 
+SMALL = {w: i for i, w in enumerate("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split())} | {w: 10 * i for i, w in enumerate("twenty thirty forty fifty sixty seventy eighty ninety".split(), 2)}
+
+
+def spelt(en: str) -> set[str]:
+    """Numbers that the English line has in words: they may be said in digits."""
+    w = re.findall(r"[a-z]+", en.lower()); n = [SMALL.get(x) for x in w]; out = {i for i in n if i is not None}
+    out |= {a + b for a, b in zip(n, n[1:]) if a and b and a >= 20 and b < 10}; out |= {i * k for i, x in zip(n, w[1:]) for word, k in (("hundred", 100), ("thousand", 1000)) if i and x == word} | ({100} if "hundred" in w else set()) | ({1000} if "thousand" in w else set()) | ({2} if "couple" in w or "both" in w or "pair" in w else set())
+    return {str(i) for i in out}
+
+
 def fault(text: str, en: str) -> str:
     if not packs.HINDI.search(text) or packs.URDU.search(text): return "write it in Devanagari, English words in Latin letters"
-    found = lambda t: {n.replace(",", "") for n in re.findall(N.NUMBER, t)}
-    if found(text) != found(en): return f"the numbers must be {', '.join(sorted(found(en))) or 'none, in digits'}, as in the English line"
+    found = lambda t: {n.replace(",", "") for n in re.findall(rf"(?<![A-Za-z]){N.NUMBER}", t)}
+    if not found(en) <= found(text) or not found(text) <= found(en) | spelt(en): return f"the numbers must be {', '.join(sorted(found(en))) or 'none, in digits'}, as in the English line"
     for size in ("million", "billion", "trillion"):
         if bool(re.search(size, en, re.I)) != bool(re.search(size, text, re.I)): return f"keep the size word as in the English line ({size})"
     if m := WRITTEN.search(text): return f"{m[0]} is written Hindi" + (f"; say {SAY[m[0]]}" if m[0] in SAY else "; say it with an Urdu or English word")
     if home := [m for m in re.findall(r"(?<![A-Za-z] )\b[a-z]+\b(?! [A-Z])", text) if m in HOME]: return "say " + ", ".join(f"{HOME[m]}, not {m}" for m in home)
-    words = [x for x in text.split() if re.search(r"\w", x)]; latin = sum(bool(re.match(r"[A-Za-z]", x)) for x in words)
-    if latin > max(2, .45 * len(words)): return "too much English; only names and words everybody uses in talk"
+    words = [x for x in text.split() if re.search(r"\w", x)]; latin = sum(bool(re.match(r"[a-z]", x)) for x in words)          # names have capitals and may stay
+    if latin > max(2, .34 * len(words)): return "too much English; only names and words everybody uses in talk"
     if len(words) > 2.1 * len(en.split()) + 5: return "too long; say only what the English line says"
     return everyday.stiff(letters.urdu(text))
 
@@ -128,7 +138,7 @@ def speak(w: Any, parts: list[dict[str, Any]], title: str, subject: str) -> str:
         head = ""
     table = english_words(w, [t for ts in texts for t in ts])
     for p, ts in zip(parts, texts):
-        good = [(x, t) for x, t in zip(p["lines"], ts) if not (why := fault(t, x["en"])) or why.startswith(("too", "keep")) is False and "numbers" not in why and "Devanagari" not in why]
+        good = [(x, t) for x, t in zip(p["lines"], ts) if not (why := fault(t, x["en"])) or not why.startswith(("too long", "keep")) and "numbers" not in why and "Devanagari" not in why]
         p["lines"] = [{**spell(t, table), "en": x["en"].strip()} for x, t in good]
         print("[writer] said:", " ".join(x["ur"] for x in p["lines"]), flush=True)
     return head
