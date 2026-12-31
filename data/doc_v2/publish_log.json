@@ -6362,11 +6362,11 @@
     "platform": "instagram",
     "mode": "clip",
     "route": "vidiq",
-    "status": "scheduled",
+    "status": "published",
     "publish_at": "2026-12-31T14:57:00+05:00",
     "slot_reason": "every slot",
     "tries": 0,
-    "url": "",
+    "url": "https://www.instagram.com/reel/Dhm9QP1oujQ/",
     "error": "",
     "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261230-real-stories-b97c291d/part-01.mp4",
     "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261230-real-stories-b97c291d/part-01.jpg",
@@ -6377,7 +6377,7 @@
     "approved_at": "2026-12-31T04:31:15.443969+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-31T04:31:46.289955+00:00",
-    "updated_at": "2026-12-31T08:25:06.627504+00:00",
+    "updated_at": "2026-12-31T12:21:32.557507+00:00",
     "history": [
       {
         "at": "2026-12-31T08:21:56.549459+00:00",
@@ -6390,6 +6390,12 @@
         "status": "scheduled",
         "url": "",
         "error": ""
+      },
+      {
+        "at": "2026-12-31T12:21:32.557522+00:00",
+        "status": "published",
+        "url": "https://www.instagram.com/reel/Dhm9QP1oujQ/",
+        "error": ""
       }
     ],
     "post_id": "db6b2ce2-05c4-4ba4-9745-1e51c2798366"
@@ -6400,11 +6406,11 @@
     "platform": "tiktok",
     "mode": "clip",
     "route": "vidiq",
-    "status": "scheduled",
+    "status": "published",
     "publish_at": "2026-12-31T16:44:00+05:00",
     "slot_reason": "every slot",
     "tries": 0,
-    "url": "",
+    "url": "https://www.tiktok.com/@bubutoonss/video/7725432607575461121",
     "error": "",
     "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261230-real-stories-b97c291d/part-02.mp4",
     "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261230-real-stories-b97c291d/part-02.jpg",
@@ -6415,7 +6421,7 @@
     "approved_at": "2026-12-31T04:31:15.463303+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-31T04:31:46.290424+00:00",
-    "updated_at": "2026-12-31T08:25:06.700107+00:00",
+    "updated_at": "2026-12-31T12:21:32.599156+00:00",
     "history": [
       {
         "at": "2026-12-31T08:21:56.557015+00:00",
@@ -6428,6 +6434,12 @@
         "status": "scheduled",
         "url": "",
         "error": ""
+      },
+      {
+        "at": "2026-12-31T12:21:32.599169+00:00",
+        "status": "published",
+        "url": "https://www.tiktok.com/@bubutoonss/video/7725432607575461121",
+        "error": ""
       }
     ],
     "post_id": "e5610220-ab9b-4921-97f9-8bed236680da"
@@ -6438,11 +6450,11 @@
     "platform": "instagram",
     "mode": "clip",
     "route": "vidiq",
-    "status": "scheduled",
+    "status": "published",
     "publish_at": "2026-12-31T15:56:00+05:00",
     "slot_reason": "every slot",
     "tries": 0,
-    "url": "",
+    "url": "https://www.instagram.com/reel/DhnEAa4yU92/",
     "error": "",
     "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261230-real-stories-b97c291d/part-02.mp4",
     "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261230-real-stories-b97c291d/part-02.jpg",
@@ -6453,7 +6465,7 @@
     "approved_at": "2026-12-31T04:31:15.463303+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-31T04:31:46.290895+00:00",
-    "updated_at": "2026-12-31T08:25:06.637426+00:00",
+    "updated_at": "2026-12-31T12:21:32.567338+00:00",
     "history": [
       {
         "at": "2026-12-31T08:21:56.564523+00:00",
@@ -6465,6 +6477,12 @@
         "at": "2026-12-31T08:25:06.637446+00:00",
         "status": "scheduled",
         "url": "",
+        "error": ""
+      },
+      {
+        "at": "2026-12-31T12:21:32.567346+00:00",
+        "status": "published",
+        "url": "https://www.instagram.com/reel/DhnEAa4yU92/",
         "error": ""
       }
     ],
@@ -6514,11 +6532,11 @@
     "platform": "instagram",
     "mode": "clip",
     "route": "vidiq",
-    "status": "scheduled",
+    "status": "published",
     "publish_at": "2026-12-31T17:12:00+05:00",
     "slot_reason": "every slot",
     "tries": 0,
-    "url": "",
+    "url": "https://www.instagram.com/reel/DhnMz_3i2Hb/",
     "error": "",
     "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261230-real-stories-b97c291d/part-03.mp4",
     "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261230-real-stories-b97c291d/part-03.jpg",
@@ -6529,7 +6547,7 @@
     "approved_at": "2026-12-31T04:31:15.482906+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-31T04:31:46.291892+00:00",
-    "updated_at": "2026-12-31T08:25:06.645700+00:00",
+    "updated_at": "2026-12-31T12:21:32.574749+00:00",
     "history": [
       {
         "at": "2026-12-31T08:21:56.579611+00:00",
@@ -6541,6 +6559,12 @@
         "at": "2026-12-31T08:25:06.645718+00:00",
         "status": "scheduled",
         "url": "",
+        "error": ""
+      },
+      {
+        "at": "2026-12-31T12:21:32.574758+00:00",
+        "status": "published",
+        "url": "https://www.instagram.com/reel/DhnMz_3i2Hb/",
         "error": ""
       }
     ],
