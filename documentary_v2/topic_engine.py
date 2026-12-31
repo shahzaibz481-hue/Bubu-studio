@@ -76,13 +76,19 @@ def select_best_topic(candidates: list[TopicCandidate], history_path: Path) -> d
 
 
 def load_topic_history(path: Path) -> list[dict[str, Any]]:
+    """The films made so far. A damaged or lost list never counts as "nothing made yet": the same film could then be made again."""
     if not path.exists():
+        films = path.with_name("review_queue.json")
+        if films.exists() and '"production_id"' in films.read_text(encoding="utf-8"):
+            raise RuntimeError(f"{path} is missing although films exist; bring it back from the git history before a new film begins")
         return []
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
-        return data if isinstance(data, list) else []
-    except (json.JSONDecodeError, OSError):
-        return []
+    except json.JSONDecodeError as exc:
+        raise RuntimeError(f"{path} is damaged; bring it back from the git history before a new film begins") from exc
+    if not isinstance(data, list):
+        raise RuntimeError(f"{path} is not a list of films")
+    return data
 
 
 def record_topic_history(path: Path, entry: dict[str, Any]) -> None:

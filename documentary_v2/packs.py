@@ -120,14 +120,20 @@ def same_subject(a: str, b: str) -> bool:
     x, y = normalize_title(a), normalize_title(b); return bool(x and y) and (x == y or f" {x} " in f" {y} " or f" {y} " in f" {x} ")
 
 
+def articles(pack: dict[str, Any]) -> set[str]:
+    """The encyclopedia pages a script is built on: another name for the same event still leads to the same page."""
+    return {str(s.get("url", "")).split("#")[0].lower() for s in pack.get("sources", []) if "wikipedia.org/wiki/" in str(s.get("url", ""))}
+
+
 def duplicate_reason(pack: dict[str, Any], others: list[dict[str, Any]], history: list[dict[str, Any]], now: datetime | None = None) -> str | None:
     """No film is ever made twice, and a subject rests for months before a different film about it."""
-    t = normalize_title(pack["title_en"])
+    t = normalize_title(pack["title_en"]); by_id = {o["id"]: o for o in others}; pages = articles(pack)
     for h in history:
         if h.get("status") in {"failed_qc", "superseded"} or h.get("pack_id") == pack["id"]: continue
         if SequenceMatcher(None, t, normalize_title(str(h.get("topic", "")))).ratio() > .85: return f"title already produced: {h.get('topic')}"
         recent = resting(h, now); series = pack.get("series_topic_id") and pack.get("series_topic_id") == h.get("series_topic_id")
         if recent and not series and same_subject(pack.get("subject", ""), str(h.get("subject", ""))): return f"subject used less than {SUBJECT_REST_DAYS} days ago: {h.get('subject')}"
+        if recent and not series and h.get("pack_id") != pack.get("remake_of") and pages & articles(by_id.get(h.get("pack_id"), {})): return f"built on the same article as a film made less than {SUBJECT_REST_DAYS} days ago: {h.get('topic')}"
     mine = text_of(pack)
     for o in others:
         if o["id"] in (pack["id"], pack.get("remake_of")) or o.get("remake_of") == pack["id"]: continue      # the owner rejected the pictures, not the script

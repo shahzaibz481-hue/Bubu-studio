@@ -148,6 +148,17 @@ class Autonomy(unittest.TestCase):
     def test_a_subject_rests_for_months(self):
         p = PACKS[0]; h = [{"production_id": "doc2-20261226-x", "topic": "Something Different", "subject": p["subject"], "status": "produced"}]; self.assertIn("subject used", packs.duplicate_reason(p, [], h, datetime(2027, 4, 1))); self.assertIsNone(packs.duplicate_reason(p, [], h, datetime(2027, 8, 1)))
 
+    def test_a_lost_or_damaged_list_of_films_stops_the_choice(self):
+        from documentary_v2.topic_engine import load_topic_history as films
+        f = self.d / "topics.json"; f.unlink(missing_ok=True); (self.d / "review_queue.json").write_text("[]"); self.assertEqual(films(f), [])
+        (self.d / "review_queue.json").write_text('[{"production_id": "a"}]'); self.assertRaises(RuntimeError, films, f)
+        for broken in ('[{"pack_id": ', "{}"): f.write_text(broken); self.assertRaises(RuntimeError, films, f)
+
+    def test_one_event_under_two_names_is_one_film(self):
+        page = [{"id": "wiki", "url": "https://en.wikipedia.org/wiki/1883_eruption_of_Krakatoa"}]; old = {**PACKS[0], "id": "old", "title_en": "The Day the Sea Rose", "subject": "Sunda Strait", "sources": page, "chapters": [], "shorts": []}; new = {**PACKS[1], "id": "new", "sources": page}
+        h = [{"production_id": "doc2-20261226-x", "pack_id": "old", "topic": old["title_en"], "subject": old["subject"], "status": "produced"}]
+        self.assertIn("same article", packs.duplicate_reason(new, [old], h, datetime(2027, 1, 2))); self.assertIsNone(packs.duplicate_reason(new, [old], h, datetime(2027, 9, 1)))
+
     def test_a_script_is_never_used_twice(self):
         (self.d / "topics.json").write_text(json.dumps([{"pack_id": p["id"], "topic": p["title_en"], "status": "produced"} for p in PACKS])); self.assertIsNone(A.next_ready_pack(self.d, {"category_slug": "science-universe"}))
 
