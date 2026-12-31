@@ -6117,11 +6117,11 @@
     "platform": "tiktok",
     "mode": "clip",
     "route": "vidiq",
-    "status": "scheduled",
+    "status": "published",
     "publish_at": "2026-12-31T14:00:00+05:00",
     "slot_reason": "every slot",
     "tries": 0,
-    "url": "",
+    "url": "https://www.tiktok.com/@bubutoonss/video/7725390329360174343",
     "error": "",
     "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261229-mystery-unso-a46eef17/part-06.mp4",
     "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261229-mystery-unso-a46eef17/part-06.jpg",
@@ -6132,7 +6132,7 @@
     "approved_at": "2026-12-30T03:06:59.781052+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-30T03:07:32.070207+00:00",
-    "updated_at": "2026-12-30T06:24:36.801145+00:00",
+    "updated_at": "2026-12-31T11:05:52.184090+00:00",
     "history": [
       {
         "at": "2026-12-30T06:22:01.961898+00:00",
@@ -6144,6 +6144,12 @@
         "at": "2026-12-30T06:24:36.801157+00:00",
         "status": "scheduled",
         "url": "",
+        "error": ""
+      },
+      {
+        "at": "2026-12-31T11:05:52.184105+00:00",
+        "status": "published",
+        "url": "https://www.tiktok.com/@bubutoonss/video/7725390329360174343",
         "error": ""
       }
     ],
@@ -6312,11 +6318,11 @@
     "platform": "tiktok",
     "mode": "clip",
     "route": "vidiq",
-    "status": "scheduled",
+    "status": "published",
     "publish_at": "2026-12-31T15:33:00+05:00",
     "slot_reason": "every slot",
     "tries": 0,
-    "url": "",
+    "url": "https://www.tiktok.com/@bubutoonss/video/7725414282103426324",
     "error": "",
     "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261230-real-stories-b97c291d/part-01.mp4",
     "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261230-real-stories-b97c291d/part-01.jpg",
@@ -6327,7 +6333,7 @@
     "approved_at": "2026-12-31T04:31:15.443969+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-31T04:31:46.289484+00:00",
-    "updated_at": "2026-12-31T08:25:06.692410+00:00",
+    "updated_at": "2026-12-31T11:05:52.191805+00:00",
     "history": [
       {
         "at": "2026-12-31T08:21:56.541868+00:00",
@@ -6339,6 +6345,12 @@
         "at": "2026-12-31T08:25:06.692428+00:00",
         "status": "scheduled",
         "url": "",
+        "error": ""
+      },
+      {
+        "at": "2026-12-31T11:05:52.191815+00:00",
+        "status": "published",
+        "url": "https://www.tiktok.com/@bubutoonss/video/7725414282103426324",
         "error": ""
       }
     ],
