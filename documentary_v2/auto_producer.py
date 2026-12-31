@@ -44,7 +44,8 @@ STAGES = ("research", "script", "fact_check", "storyboard", "voice", "render", "
 CHUNK_FRAMES = 170          # at 80 seconds a frame under four hours; 260 once needed six, and a machine gets five and a third
 MAX_ATTEMPTS = 4
 LONG_CHUNK, MACHINES, LONG_ENDS = 130, 18, (12, 40)          # a late long film rests from 5:40 PM on weekdays, when the daily film needs the machines
-RESERVE_DAYS = 14      # scripts kept ready
+RESERVE_DAYS = 30      # scripts kept ready. Zaib, 31 December 2026: the films may never stop; a month gives time to repair the writer
+RETELL_DAYS = 90       # the owner's rule: a subject may return after three months, in another video
 
 
 # ------------------------------------------------------------------ small helpers
@@ -146,6 +147,17 @@ def next_ready_pack(data: Path, plan: dict[str, Any], long: bool = False) -> dic
     if plan.get("use_manual_topic"):
         wanted = plan["manual_topic"].strip().lower(); return next((p for p in ok if wanted == p.get("requested_topic", "").lower() or wanted in p["title_en"].lower() or wanted in p["subject"].lower()), None)
     stock = load(data / "picture_stock.json", {}); ok.sort(key=lambda p: (p["category_slug"] != plan["category_slug"], looks.thin(p["id"], stock), p.get("priority", 5))); return ok[0] if ok else None
+
+
+def told_long_ago(data: Path, now: datetime) -> dict[str, Any] | None:
+    """The last way out on a day without any script: the film made longest ago, at least three months, is drawn again with new places and pictures, so that the day is not empty."""
+    history = load_topic_history(data / "topics.json"); made: dict[str, datetime] = {}; planner = WeeklyPlanner(data / "weekly_schedule.json"); everything = {p["id"]: p for p in packs.load_all(data / "packs")}
+    for h in history:
+        if h.get("status") != "superseded" and (when := packs.made_on(h)): root = everything.get(h.get("pack_id"), {}).get("remake_of") or h.get("pack_id"); made[root] = max(when, made.get(root, when))
+    for old in sorted((k for k, when in made.items() if now.replace(tzinfo=None) - when >= timedelta(days=RETELL_DAYS)), key=made.get):
+        p = everything.get(old)
+        if p and not p.get("long") and not planner.is_avoided(p["title_en"]) and not packs.validate(p): return {**p, "id": f"{old}-again-{now:%Y%m%d}", "remake_of": old, "title_en": f"{p['title_en']}: Told Again", "priority": 5}
+    return None
 
 
 def second_try(row: dict[str, Any], now: datetime) -> bool:
@@ -314,7 +326,10 @@ def cmd_plan(a: argparse.Namespace) -> int:
         if pack is None and day.get("use_manual_topic"): print(f"[plan] the script about {day['manual_topic']} is not ready yet; it stays planned"); pack = next_ready_pack(DATA, {**day, "use_manual_topic": False})
         if pack is None:
             from documentary_v2 import script_writer
-            pack = script_writer.write_new_pack(DATA, day, now, consume_due_backlog_episode(DATA / "episode_backlog.json", DATA / "review_queue.json", now.strftime("%Y-%m-%d")))
+            try: pack = script_writer.write_new_pack(DATA, day, now, consume_due_backlog_episode(DATA / "episode_backlog.json", DATA / "review_queue.json", now.strftime("%Y-%m-%d")), until=time.time() + 200 * 60)
+            except (Exception, SystemExit) as exc:          # whatever goes wrong with the writer, the day gets its film
+                store_refused(); print(f"[plan] no new script today: {exc!r}"); pack = told_long_ago(DATA, now)
+                if pack is None: raise
     if not pack: raise SystemExit("No script available.")
     later = pack.pop("backlog", [])
     problems = packs.validate(pack)
@@ -358,7 +373,7 @@ def cmd_plan(a: argparse.Namespace) -> int:
 
 
 def cmd_write(a: argparse.Namespace) -> int:
-    """Keep a finished script for each of the next two weeks, so the nightly start never waits for writing.
+    """Keep a finished script for each day of the next month, so the nightly start never waits for writing.
 
     Writes one after another until the reserve is full or the time is up; an unfinished script goes on in the next run."""
     from documentary_v2.llm import OutOfTime

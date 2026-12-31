@@ -133,6 +133,17 @@ class Folder(unittest.TestCase):
     def bank(self, **by): self.put(T.BANK, {"updated": "2026-12-20T00:00:00+00:00", "topics": by})
 
 
+class NoDayWithoutAFilm(Folder):
+    def test_after_three_months_the_oldest_film_is_told_again(self):
+        good = [p for p in PACKS if not p.get("long") and not packs.validate(p)][:3]
+        for p in good: self.put(f"packs/{p['id']}.json", p)
+        self.put("weekly_schedule.json", {}); row = lambda p, d: {"production_id": f"doc2-{d}-x", "pack_id": p["id"], "status": "produced", "topic": p["title_en"], "subject": p["subject"]}
+        self.put("topics.json", [row(good[1], "20261225"), row(good[0], "20261224"), row(good[2], "20270320")])
+        self.assertIsNone(A.told_long_ago(self.d, datetime(2027, 1, 20))); p = A.told_long_ago(self.d, datetime(2027, 4, 1)); self.assertEqual((p["remake_of"], p["id"]), (good[0]["id"], good[0]["id"] + "-again-20270401")); self.assertEqual(packs.validate(p), [])
+        self.put(f"packs/{p['id']}.json", p); self.put("topics.json", [*self.get("topics.json"), row(p, "20270401")]); self.assertEqual(A.told_long_ago(self.d, datetime(2027, 4, 2))["remake_of"], good[1]["id"])
+        self.put("topics.json", [row(good[2], "20270320")]); self.assertIsNone(A.told_long_ago(self.d, datetime(2027, 4, 2)))
+
+
 class Subjects(Folder):
     def test_no_subject_comes_twice(self):
         self.bank(mystery=[topic("Mary Celeste"), topic("Voynich manuscript"), topic("Nazca Lines", refused="2026-12-01"), topic("Stonehenge")]); self.put("topics.json", [{"subject": "Mary Celeste", "status": "produced", "production_id": "doc2-20250101-x"}])
@@ -202,11 +213,11 @@ class Reserve(Folder):
             self.assertEqual(w.json("q", {}), {"a": 1}, "known answers cost no time")
             with self.assertRaises(llm.OutOfTime): w.json("another question", {})
 
-    def test_writes_until_two_weeks_are_ready(self):
+    def test_writes_until_a_month_is_ready(self):
         made = []
         def new(data, day, now, episode=None, until=None):
             if not made: made.append("dropped"); W.REFUSED.append("Bad Subject"); raise SystemExit("no facts")
-            made.append(day["category_slug"]); return {**PACKS[0], "id": f"p{len(made)}", "subject": f"Subject {'abcdefghijklmnopqrstuvwxyz'[len(made)] * 4}", "title_en": f"{'abcdefghijklmnopqrstuvwxyz'[len(made)] * 9} title", "category_slug": day["category_slug"]}
+            made.append(day["category_slug"]); return {**PACKS[0], "id": f"p{len(made)}", "subject": f"Subject {'abcdefghijklmnopqrstuvwxyz0123456789'[len(made)] * 4}", "title_en": f"{'abcdefghijklmnopqrstuvwxyz0123456789'[len(made)] * 9} title", "category_slug": day["category_slug"]}
         self.bank(x=[topic("Bad Subject")]); out = {}
         with patch.object(A, "DATA", self.d), patch.object(A, "with_state", lambda f, m: f()), patch.object(W, "write_new_pack", new), patch.object(packs, "similarity", return_value=0), patch.object(A, "output", lambda **k: out.update(k) or 0): A.cmd_write(types.SimpleNamespace(minutes=5))
         self.assertEqual((len(made) - 1, out["more"]), (A.RESERVE_DAYS + 1, "")); self.assertTrue(self.get(T.BANK)["topics"]["x"][0]["refused"])

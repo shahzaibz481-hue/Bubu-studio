@@ -1,6 +1,6 @@
 """Looks after the studio when nobody does: every three hours, without AI and without any paid service.
 
-Restarts what stopped, keeps two weeks of scripts written, moves old records to an archive, and opens one GitHub issue
+Restarts what stopped, keeps a month of scripts written, moves old records to an archive, and opens one GitHub issue
 (GitHub e-mails it to the owner) only for things a program cannot repair. It never approves and never posts.
 
     python -m documentary_v2.caretaker
@@ -48,6 +48,7 @@ def look(data: Path, now: datetime, busy: dict[str, int]) -> dict[str, Any]:
     ready = scripts_ready(data); topics = topic_bank.left(data)
     if (ready < P.RESERVE_DAYS or topic_bank.stale(data, now)) and not busy.get(WRITER): start.append((WRITER, {}))
     if on and ready == 0: tell.append("Koi script tayyar nahi hai. Studio likhne ki koshish kar raha hai, lekin aaj ki documentary late ho sakti hai.")
+    elif on and ready < 5: tell.append(f"Sirf {ready} scripts tayyar hain. Likhne wala code shayad ruk gaya hai: Claude ya GPT se kahen ke doc-v2-writer.yml dekhe. Films abhi chal rahi hain.")
     film = last_film(data)
     if on and film and now.replace(tzinfo=None) - film > timedelta(days=3): tell.append(f"{(now.replace(tzinfo=None) - film).days} din se koi nayi documentary poori nahi hui.")
     for r in rows:
