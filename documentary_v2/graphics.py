@@ -80,6 +80,15 @@ def best_moment(picture: Path, v: dict[str, Any], folder: Path, a: float, b: flo
     shot.unlink(missing_ok=True); return best[1]
 
 
+def person_side(v: dict[str, Any], t: float) -> str:
+    """On which side of the picture somebody stands at this moment: left, right or, without anybody, nothing."""
+    at = 0.0
+    for s in v["shots"]:
+        at += s["frames"] / v["fps"]
+        if t < at: p = (s.get("params") or {}).get("person"); return "" if not p else "left" if p.get("left") else "right"
+    return ""
+
+
 def striking(im: Image.Image) -> float:
     """Colourful, neither dark nor washed out, with strong light and shade."""
     px = np.asarray(im, np.float32); r, g, b = px[..., 0], px[..., 1], px[..., 2]; rg, yb = r - g, (r + g) / 2 - b; light = px.mean(-1)
@@ -144,13 +153,13 @@ def cover_under(pack: dict[str, Any]) -> str:
     return "" if not re.search(r"[\u0900-\u097f]", "".join(lines)) else roman.line(" ".join(lines).replace("*", "")).strip().upper()
 
 
-def make_cover(frame: Path, lines: list[str], tag: str, out: Path, under: str = "") -> Path:
+def make_cover(frame: Path, lines: list[str], tag: str, out: Path, under: str = "", person: str = "") -> Path:
     """The cover of a whole film (approved by the owner on 29 Dec 2026): one subject, a few big words beside it, the last ones on yellow, the name on red.
     The words stand where the picture has less to show, and never under YouTube's own time stamp at the bottom right.
-    `under` is the same sentence in other letters, small below the big words, for those who cannot read the first ones."""
+    `under` is the same sentence in other letters, small below the big words, for those who cannot read the first ones. `person`: the side on which somebody stands; the words keep to the other one (on Kodak's first cover they lay on the face)."""
     W, H = 1280, 720; im = Image.open(frame).convert("RGB"); k = max(W / im.width, H / im.height) * 1.06; im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
     x, y = (im.width - W) // 2, (im.height - H) // 2; im = im.crop((x, y, x + W, y + H)); px = np.asarray(im.convert("L").resize((64, 36)), np.float32); busy = np.abs(np.diff(px, axis=1)).mean(0)
-    left = busy[:31].mean() <= busy[32:].mean() * 1.3; im = ImageEnhance.Contrast(ImageEnhance.Color(im).enhance(1.4)).enhance(1.2)
+    left = person == "right" if person else busy[:31].mean() <= busy[32:].mean() * 1.3; im = ImageEnhance.Contrast(ImageEnhance.Color(im).enhance(1.4)).enhance(1.2)
     shade = Image.linear_gradient("L").rotate(-90 if left else 90, expand=True).resize((W, H)).point(lambda v: int(max(0, v - 95) * 1.0)); im.paste(Image.new("RGB", (W, H), (5, 7, 14)), mask=shade)
     d = ImageDraw.Draw(im); wide = max(d.textlength(t.strip("*"), font=font(170, display=True, text=t)) for t in lines); size = int(min(150 if under else 178, 170 * 700 / wide)); f = font(size, display=True, text=lines[0]); step = int(size * (1.0 if under else 1.08))
     top = (H - step * len(lines) - (92 if tag else 0) - (84 if under else 0)) // 2 - (0 if left or under else 34)

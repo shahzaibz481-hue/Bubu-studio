@@ -128,6 +128,16 @@ class Reach(unittest.TestCase):
         shots = [{"scene": "workshop", "frames": 72, "params": {}}, {"scene": "workshop", "frames": 72, "params": {"person": {"who": "engineer", "how": "front"}}}]
         with tempfile.TemporaryDirectory() as d, mock.patch.object(graphics.subprocess, "run"), mock.patch.object(graphics.Image, "open"), mock.patch.object(graphics, "striking", return_value=50.0): self.assertGreater(graphics.best_moment(Path("x"), {"shots": shots, "fps": 24}, Path(d), 0, 6, cover=True), 3)
 
+    def test_the_words_keep_off_the_person(self):
+        from PIL import Image
+        import numpy as np
+        v = {"fps": 24, "shots": [{"frames": 48, "params": {"person": {"who": "engineer", "left": 1}}}, {"frames": 48, "params": {"person": {"who": "engineer"}}}, {"frames": 48, "params": {}}]}
+        self.assertEqual([graphics.person_side(v, t) for t in (1, 3, 5)], ["left", "right", ""])
+        with tempfile.TemporaryDirectory() as t:
+            Image.new("RGB", (1280, 720), (60, 90, 140)).save(Path(t) / "a.png")
+            for side in ("left", "right"):
+                px = np.asarray(Image.open(graphics.make_cover(Path(t) / "a.png", ["4 KM", "*NEECHE"], "LAKE", Path(t) / "b.jpg", person=side)).convert("RGB"), int); yellow = np.argwhere((px[..., 0] > 200) & (px[..., 1] > 160) & (px[..., 2] < 90))[:, 1].mean(); self.assertEqual(yellow > 640, side == "left")
+
     def test_every_script_has_a_cover_that_can_be_read_on_a_phone(self):
         from PIL import Image
         packs = [json.loads(p.read_text(encoding="utf-8")) for p in Path("data/doc_v2/packs").glob("*.json")]
