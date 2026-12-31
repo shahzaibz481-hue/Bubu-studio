@@ -65,7 +65,8 @@ class Writer:
     def __enter__(self) -> "Writer":
         exe = _server_binary(); model = HOME / "model.gguf"
         if not (HOME / "model.ok").exists(): _get_tool(lambda: MODEL, model); (HOME / "model.ok").touch()
-        self.proc = subprocess.Popen([str(exe), "-m", str(model), "-c", "8192", "-np", "1", "--jinja", "--reasoning-budget", "0", "-t", str(os.cpu_count() or 4), "--port", "8080"], stdout=subprocess.DEVNULL, stderr=(HOME / "server.log").open("w"), env={**os.environ, "LD_LIBRARY_PATH": str(exe.parent)})
+        # Without --cache-ram the program keeps up to 8 GB of old questions; with the model that is more than GitHub's machine has, and the machine was lost.
+        self.proc = subprocess.Popen([str(exe), "-m", str(model), "-c", "8192", "-np", "1", "--jinja", "--reasoning-budget", "0", "--cache-ram", "1024", "-t", str(os.cpu_count() or 4), "--port", "8080"], stdout=subprocess.DEVNULL, stderr=(HOME / "server.log").open("w"), env={**os.environ, "LD_LIBRARY_PATH": str(exe.parent)})
         for _ in range(150):
             try: urllib.request.urlopen(URL + "/health", timeout=3); return self
             except OSError:

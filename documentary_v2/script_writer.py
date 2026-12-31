@@ -41,12 +41,18 @@ def log(*a: Any) -> None: print(f"[writer {time.strftime('%H:%M:%S')}]", *a, flu
 REFUSED: list[str] = []      # subjects of the topic bank that could not carry a film; the caller stores them
 
 
+def fresh_grief(art: dict[str, Any], now: datetime) -> bool:
+    """A deadly event of the last eight years is news and not yet a story: its facts still change, and its families watch."""
+    about = f"{art['title']} {art.get('description', '')}"; years = [int(y) for y in re.findall(r"\b20\d\d\b", about)]
+    return bool(years) and max(years) > now.year - 8 and bool(re.search(r"crash|accident|disaster|attack|shooting|bombing|\bwar\b|murder|killing|flood|earthquake|fire\b|sinking|stampede|collapse|flight \d", about, re.I))
+
+
 def choose(w: Any, slug: str, history: list[dict[str, Any]], avoided: Any, manual: str = "", bank: tuple[str, ...] = ()) -> list[tuple[dict[str, Any], list[dict[str, str]]]]:
     """Up to three researched subjects, best first. `bank` comes from Wikipedia's categories, already in order of real interest."""
     if manual: names = [manual]
     elif bank:      # Wikipedia's categories wander off now and then, so the model reads the list once before anything is researched
-        fit = set(w.json(f"Category of today's documentary: {WANTED.get(slug, slug)}. Which of these subjects belong to this category and give one concrete, visual, surprising true story that suits all ages? It must be one event, expedition, discovery, accident, building, animal or strange place that can be told as a story: something happened to somebody, it got worse or stranger, and it ended. Leave out broad topics, countries, states, regions, cities, empires, wars, whole companies without one dramatic turn, lists, people, fiction, religion and current politics.\n" + "\n".join(f"{i}. {n}" for i, n in enumerate(bank, 1)), obj(numbers=arr({"type": "integer"}, 0, len(bank))), temperature=0, max_tokens=300)["numbers"])
-        names = [n for i, n in enumerate(bank, 1) if i in fit]; REFUSED.extend(n for i, n in enumerate(bank, 1) if i not in fit); log(f"{len(names)} of {len(bank)} listed subjects fit: {', '.join(names)}")
+        got = w.json(f"Category of today's documentary: {WANTED.get(slug, slug)}.\n" + "\n".join(f"{i}. {n}" for i, n in enumerate(bank, 1)) + "\n\nbest: the numbers of the 5 subjects that make the best film for this category, the best first. A good one is a single event, expedition, discovery, accident, building, animal or strange place with a true story for all ages: something happened to somebody, it got worse or stranger, and it ended.\nunfit: the numbers of broad or general subjects (such as volcano or natural disaster), countries, states, regions, cities, empires, wars, whole companies without one dramatic turn, lists, people without one adventure, fiction, religion, current politics, and of tragedies whose court cases still go on.", obj(best=arr({"type": "integer"}, 1, 5), unfit=arr({"type": "integer"}, 0, len(bank))), temperature=0, max_tokens=300)
+        best = [i for i in dict.fromkeys(got["best"]) if 1 <= i <= len(bank)]; unfit = {i for i in got["unfit"]} - set(best); names = [bank[i - 1] for i in best]; names += [n for i, n in enumerate(bank, 1) if i not in unfit and n not in names]; REFUSED.extend(n for i, n in enumerate(bank, 1) if i in unfit); log(f"best of {len(bank)} listed subjects: {', '.join(names)}")
     else:
         past = [str(h.get("topic", "")) for h in history][-60:]
         names = w.json(f"List 14 different subjects for a documentary. Category: {WANTED.get(slug, slug)}. Each must be the exact title of a long English Wikipedia article about one specific place, object, event or mission, with a surprising story and clear visuals. No living people, no wars still going on, no general topics.\nAlready made, do not repeat: {'; '.join(past) or 'none'}", obj(titles=arr(STR, 14, 14)), temperature=.9, max_tokens=500)["titles"]
@@ -57,6 +63,7 @@ def choose(w: Any, slug: str, history: list[dict[str, Any]], avoided: Any, manua
         try: art = R.article(n)
         except (OSError, ValueError, KeyError): continue      # no answer now is not the subject's fault
         if not art or avoided(art["title"]): continue
+        if fresh_grief(art, datetime.now()): log(f"skipped {art['title']}: people still mourn, and courts still ask"); REFUSED.extend([n] if n in bank else []); continue
         size = sum(len(t) for _, t in art["sections"]); second: list[dict[str, str]] = []; cited = len({R.urlparse(u).netloc for u in art["links"] if R.trusted(u)})
         if any(packs.same_subject(art["title"], str(h.get("subject", ""))) for h in history if h.get("status") not in {"failed_qc", "superseded"} and packs.resting(h)): continue
         c = TopicCandidate(art["title"], slug, art["description"], [{"title": "Wikipedia", "url": art["url"]}, {"title": "Cited", "url": art["url"] + "#References"}], {"storytelling": min(100, 50 + size / 900), "verified_sources": min(100, cited * 14), "visual_potential": 90 if art["coordinates"] else 65})
@@ -253,7 +260,7 @@ def outline(w: Any, art: dict[str, Any], facts: list[dict[str, Any]], plan: dict
 
 def write_story(w: Any, art: dict[str, Any], facts: list[dict[str, Any]], plan: dict[str, Any], secret: dict[str, Any] | None, tail: str) -> list[dict[str, Any]]:
     """Chapter after chapter, each with its own facts, knowing what was told and what comes next."""
-    by = {f["id"]: f for f in facts}; plans = outline(w, art, facts, plan, secret); hold = f"Kept for chapter 7, never told before it: {secret['claim']}" if secret else ""; log("; ".join(f"{c['title_en']} {c['facts']}" for c in plans))
+    by = {f["id"]: f for f in facts}; plans = outline(w, art, facts, plan, secret); hold = f"Kept for chapter 7, never told before it: {secret['claim']}" if secret else ""; log("; ".join(f"{c['title_en']} {c['facts']}" for c in plans)); facts = [f for f in facts if any(f["id"] in c["facts"] for c in plans)]          # the rest is not needed any more, and a shorter list is read faster
     chapters: list[dict[str, Any]] = []; before: list[dict[str, Any]] = []; tone = f"The tone, from another film (its facts are not yours):\n{example()}\n\n"
     for k, c in enumerate(plans):
         own = [by[i] for i in c["facts"]] or facts[:4]; owed = max(0, 76 * k - count(before)); nxt = plans[k + 1] if k < 6 else None
