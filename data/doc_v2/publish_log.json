@@ -6228,7 +6228,7 @@
     "approved_at": "2026-12-31T04:31:15.380176+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-31T04:31:46.288485+00:00",
-    "updated_at": "2026-12-31T08:25:09.273108+00:00",
+    "updated_at": "2026-12-31T08:25:35.430544+00:00",
     "history": [
       {
         "at": "2026-12-31T08:21:56.532328+00:00",
@@ -6244,10 +6244,14 @@
       },
       {
         "at": "2026-12-31T08:25:09.273126+00:00"
+      },
+      {
+        "at": "2026-12-31T08:25:35.430563+00:00"
       }
     ],
     "post_id": "5ede3eff-09ec-421d-a171-243b4cf9240a",
-    "audience_checked": true
+    "audience_checked": true,
+    "finished": true
   },
   {
     "key": "doc2-20261230-real-stories-b97c291d|facebook",
