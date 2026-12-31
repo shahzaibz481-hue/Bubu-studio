@@ -102,6 +102,18 @@ def hindi_hook(said: str, name: str, room: int) -> str:
 EASY = ("Kya aap ko yeh pehle se pata tha?", "Is kahani ka kaun sa hissa sab se ajeeb laga?", "Aap yeh kis shehar se dekh rahe hain?")          # for films and parts whose narration asks the viewer nothing
 
 
+def _hashtags(limit: int, *items: str) -> str:
+    """Build a short, relevant hashtag set with case-insensitive duplicate removal."""
+    out: list[str] = []; seen: set[str] = set()
+    for item in items:
+        value = str(item or "").strip()
+        key = value.casefold()
+        if value.startswith("#") and 2 < len(value) <= 31 and key not in seen:
+            out.append(value); seen.add(key)
+        if len(out) >= max(0, limit): break
+    return " ".join(out)
+
+
 def build_platform_seo(topic_title: str, category_title: str, hook: str, summary: str, keywords: list[str], sources: list[dict[str, str]], historical_posts: list[dict[str, Any]] | None = None, *, chapters: list[tuple[float, str]] | None = None, mode: str = "main", part: tuple[int, int] = (0, 0), subject: str = "", searches: list[str] | None = None, native: tuple[str, ...] = (), title_hi: str = "", scene: str = "", question: str = "", after: str = "", opening: str = "", style: str = "search", limits: dict[str, dict[str, int]] | None = None, roman: str = "", asked: str = "", tiktok: str = "roman") -> dict[str, Any]:
     """English titles, descriptions, hashtags and tags written separately for each platform. The narration is Urdu, which
     Hindi speakers follow as well; `native` is the opening line in Urdu and Hindi script, for people who search in those letters. `scene` names what one part is about, so that no two parts read the same.
@@ -110,7 +122,7 @@ def build_platform_seo(topic_title: str, category_title: str, hook: str, summary
     hist = historical_posts or []; kw = [k.strip() for k in keywords if k.strip()][:12]; subject = subject or (kw[0] if kw else topic_title); found = searches or []; name = f"{topic_title} | Part {part[0]}/{part[1]}" if mode == "clip" else topic_title
     named = subject.lower() in topic_title.lower() or any(w in _words(topic_title) for w in _words(subject) if len(w) > 3 and w not in STOP)   # the subject must be in the title: that is what people search
     word = lambda k: "#" + "".join(w[:1].upper() + w[1:] for w in re.sub(r"[^A-Za-z0-9 ]", "", k).split())
-    tag = lambda n, *extra: " ".join(list(dict.fromkeys(t for t in [*extra, *(word(k) for k in [subject, *kw])] if 2 < len(t) <= 31))[:n])          # a keyword in Urdu letters leaves only the sign
+    tag = lambda n, *extra: _hashtags(n, *extra, *(word(k) for k in [subject, *kw]))          # a keyword in Urdu letters leaves only the sign
     src = "\n".join(f"- {s['title']}: {s['url']}" for s in sources if s.get("url")); named_at = [(t, n) for t, n in chapters or [] if n]; named_at = [(0.0, "Introduction"), *named_at] if named_at and named_at[0][0] >= 1 else named_at   # YouTube reads chapters only when the list begins at 0:00
     marks = "\n".join(f"{int(t // 60)}:{int(t % 60):02d} {n}" for t, n in named_at)
     follow = f"Follow so you do not miss Part {part[0] + 1}{': ' + after if after else ''}." if mode == "clip" and part[0] < part[1] else "Follow for a new documentary every day."; when = lambda p: recommend_dynamic_posting_time(p, hist); note = "Narration: Urdu. Subtitles: English."
@@ -197,7 +209,7 @@ def seo_checks(seo: dict[str, Any], subject: str, mode: str, limits: dict[str, d
     lim = limits or seo_learning.rules(); top = lim["youtube"]["title"]; y = seo["youtube" if mode == "main" else "youtube_shorts"]; first = "\n".join(y["description"].split("\n")[:2]).lower(); near = lambda text: any(w in _words(text) for w in _words(subject) if len(w) > 3 and w not in STOP) or subject.lower() in text.lower(); hashtags = lambda t: re.findall(r"#\w+", t); rows = [
         ("The subject is in the title", near(y["title"])), (f"The title fits ({top} characters)", 15 <= len(y["title"]) <= top), ("The subject is in the first two lines", subject.lower() in first),
         ("8 or more search tags, within 500 characters", len(y["tags"]) >= 8 and sum(len(t) + 3 for t in y["tags"]) <= 500), ("3 to 5 hashtags on YouTube", 3 <= len(hashtags(y["description"])) <= lim["youtube"]["hashtags"]),
-        ("No more hashtags than TikTok and Instagram allow", all(1 <= len(hashtags(seo[p]["caption"])) <= lim[p]["hashtags"] for p in ("tiktok", "instagram"))), ("The subject is in the first words on TikTok and Instagram", all(near(seo[p]["caption"].split("\n")[0]) for p in ("tiktok", "instagram"))), ("A question invites comments", all("?" in seo[p]["caption"] for p in ("tiktok", "instagram", "facebook")) and "?" in y["description"]), ("Sources are linked", "https://" in y["description"])]
+        ("No more hashtags than TikTok and Instagram allow", all(1 <= len(hashtags(seo[p]["caption"])) <= lim[p]["hashtags"] for p in ("tiktok", "instagram"))), ("No duplicate hashtags", all(len([h.casefold() for h in hashtags(t)]) == len(set(h.casefold() for h in hashtags(t))) for t in [y["description"], seo["tiktok"]["caption"], seo["instagram"]["caption"], seo["facebook"]["caption"]])), ("The subject is in the first words on TikTok and Instagram", all(near(seo[p]["caption"].split("\n")[0]) for p in ("tiktok", "instagram"))), ("A question invites comments", all("?" in seo[p]["caption"] for p in ("tiktok", "instagram", "facebook")) and "?" in y["description"]), ("Sources are linked", "https://" in y["description"])]
     if mode == "main": rows.append(("Chapters start at 0:00", "\n0:00 " in y["description"]))
     return [{"name": n, "passed": bool(ok)} for n, ok in rows]
 
