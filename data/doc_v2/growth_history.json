@@ -587,6 +587,9 @@
       },
       "24": {
         "views": 5
+      },
+      "48": {
+        "views": 5
       }
     },
     "doc2-20261227-hidden-world-e326a727-short-02|tiktok": {
@@ -707,6 +710,11 @@
     "doc2-20261229-mystery-unso-a46eef17-short-01|facebook": {
       "6": {
         "views": 33,
+        "likes": 0,
+        "comments": 0
+      },
+      "24": {
+        "views": 35,
         "likes": 0,
         "comments": 0
       }
@@ -935,11 +943,11 @@
       },
       "facebook": {
         "videos": 7,
-        "views": 242,
+        "views": 244,
         "likes": 1,
         "comments": 2,
         "shares": null,
-        "watch_minutes": 14.4,
+        "watch_minutes": 14.5,
         "followers": 1021
       }
     }
