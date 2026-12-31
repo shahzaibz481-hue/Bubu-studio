@@ -9816,7 +9816,8 @@
         "about": "American multinational semiconductor company",
         "kind": "Exclusion zones",
         "readers": 52781,
-        "languages": 75
+        "languages": 75,
+        "refused": "2026-12-31"
       },
       {
         "title": "Lake Baikal",
@@ -9847,7 +9848,8 @@
         "about": "Northernmost point on Earth",
         "kind": "Extreme points of Earth",
         "readers": 48406,
-        "languages": 156
+        "languages": 156,
+        "refused": "2026-12-31"
       },
       {
         "title": "Mount St. Helens",
@@ -9884,7 +9886,8 @@
         "about": "Island in Southeast Asia",
         "kind": "Oceanic trenches",
         "readers": 43375,
-        "languages": 132
+        "languages": 132,
+        "refused": "2026-12-31"
       },
       {
         "title": "Anchorage, Alaska",
@@ -9928,7 +9931,8 @@
         "about": "Administrative division of eastern Russia",
         "kind": "Seas of the Arctic Ocean",
         "readers": 41755,
-        "languages": 135
+        "languages": 135,
+        "refused": "2026-12-31"
       },
       {
         "title": "Guangdong",
