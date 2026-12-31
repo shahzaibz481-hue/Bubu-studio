@@ -1,6 +1,18 @@
 {
- "updated": "2026-12-31T07:07:00Z",
+ "updated": "2026-12-31T08:15:38Z",
  "videos": [
+  {
+   "id": "3116348952068724",
+   "title": "Apollo 13: The Explosion 330,000 km From Home",
+   "url": "https://www.facebook.com/reel/3116348952068724/",
+   "created": "2026-12-31T04:31:55+0000",
+   "published": true,
+   "scheduled": null,
+   "length": 215.375,
+   "likes": 0,
+   "comments": 0,
+   "views": 32
+  },
   {
    "id": "1158489077057295",
    "title": "D. B. Cooper: The Man Who Jumped and Vanished",
@@ -11,7 +23,7 @@
    "length": 228.958,
    "likes": 0,
    "comments": 1,
-   "views": 6
+   "views": 7
   },
   {
    "id": "41104671072512116",
@@ -47,7 +59,7 @@
    "length": 221.042,
    "likes": 0,
    "comments": 1,
-   "views": 3
+   "views": 4
   },
   {
    "id": "1875102267062242",
@@ -917,11 +929,6 @@
  "likes": 1021,
  "total_views": 104,
  "history": [
-  {
-   "t": "2026-12-16T03:00Z",
-   "followers": 1022,
-   "views": 0
-  },
   {
    "t": "2026-12-16T04:00Z",
    "followers": 1022,
@@ -2594,6 +2601,11 @@
   },
   {
    "t": "2026-12-31T07:00Z",
+   "followers": 1021,
+   "views": 104
+  },
+  {
+   "t": "2026-12-31T08:00Z",
    "followers": 1021,
    "views": 104
   }
