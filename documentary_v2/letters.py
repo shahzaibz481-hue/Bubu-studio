@@ -31,6 +31,7 @@ def plain(word: str) -> str: return unicodedata.normalize("NFD", word).replace("
 
 TWICE = re.compile(r"([क-ह]़?)्(?=\1)|क्(?=ख)|ग्(?=घ)|च्(?=छ)|ज्(?=झ)|ट्(?=ठ)|ड्(?=ढ)|त्(?=थ)|द्(?=ध)|प्(?=फ[^़])|ब्(?=भ)")          # a letter said twice is written once
 WHO = set("उस इस किस जिस उन इन जिन किन हम तुम मैं आप मुझ".split())
+NOT_DONE = set("चक्कर शक्कर नौकर शंकर टक्कर अकसर ठोकर जोकर लॉकर बंकर टैंकर हैकर".split())
 ENDS = ("ने", "को", "का", "की", "के", "से", "में", "पर")
 
 
@@ -104,5 +105,6 @@ def urdu(hi: str, known: dict[str, str] | None = None) -> str:
     def one(w: str) -> str:
         for e in ENDS:          # उसने is اس نے
             if w[:-len(e)] in WHO and w.endswith(e) and (head := known.get(w[:-len(e)])): return f"{head} {known.get(e) or by_sound(e)}"
+        if len(w) > 3 and w.endswith("कर") and w not in NOT_DONE: head = w[:-2]; return ("لے" if head == "ले" else "دے" if head == "दे" else known.get(head) or by_sound(head)) + " کر"      # पहनकर is پہن کر
         return known.get(w) or by_sound(w)
     return WORD.sub(lambda m: one(plain(m[0])), hi).translate(MARKS)

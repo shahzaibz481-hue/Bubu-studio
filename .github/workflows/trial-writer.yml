@@ -14,11 +14,9 @@ jobs:
           - { slug: real-stories-events, topic: "" }
           - { slug: science-universe, topic: "" }
           - { slug: business-billionaires, topic: "" }
-          - { slug: speak, topic: roopkund-lake-of-skeletons }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.11" }
       - run: pip install -q numpy==1.26.4
       - run: python tools_trial.py "${{ matrix.slug }}" "${{ matrix.topic }}"
-concurrency: { group: trial-writer, cancel-in-progress: true }

@@ -195,7 +195,7 @@ class Writer(unittest.TestCase):
 
     def test_what_is_said_has_the_figures_and_words_of_everyday_talk(self):
         en = "It is 330 metres tall."; self.assertEqual(H.fault("ये 330 मीटर ऊँचा है।", en), "")
-        for text in ("ये 500 मीटर ऊँचा है।", "It is 330 metres tall.", "یہ 330 میٹر اونچا ہے۔", "ये तीन सौ तीस मीटर ऊँचा है।", "उसका जीवन 330 मीटर है।"): self.assertTrue(H.fault(text, en), text)
+        for text in ("ये 500 मीटर ऊँचा है।", "It is 330 metres tall.", "یہ 330 میٹر اونچا ہے۔", "ये तीन सौ तीस मीटर ऊँचा है।", "उसका जीवन 330 मीटर है।", "ये 330 मीटर ऊँचा mountain है।"): self.assertTrue(H.fault(text, en), text)
         self.assertEqual(H.simple("यह विश्व का जहाज है किंतु वह गया."), "ये दुनिया का जहाज़ है लेकिन वो गया।")
 
     def test_both_spellings_are_made_by_rule_and_say_the_same(self):
@@ -256,14 +256,15 @@ class Writer(unittest.TestCase):
             n = 0
             def __enter__(self): return self
             def __exit__(self, *a): pass
-            def json(self, prompt, schema, **kw):
+            def json(_, prompt, schema, **kw):
                 k = set(schema["properties"]); new = lambda m: [line(Fake.n + i) for i in range(m)]; Fake.n += 20
                 if k == {"wrong"}: return {"wrong": []}
                 if "secret" in k: return {"lead": "the city", "lead_name": "", "lead_who": "none", "secret": 3, "title_en": "The Old City", "summary_en": "A city.", "keywords": ["a"] * 6}
                 if k == {"chapters"}: return {"chapters": [{"title_en": "Chapter", "facts": [2 * c + 1, 2 * c + 2, 1], "ends_on": "more"} for c in range(7)]}
                 if k == {"shorts"}: Fake.n += 400; return {"shorts": [{"title_en": f"Secret {c}", "lines": [line(Fake.n + 40 * c + i) for i in range(8)]} for c in range(2)]}
                 if k == {"title"}: return {"title": "पुराना शहर"}
-                if k == {"lines"}: return {"lines": ["ये " + " ".join(dice(Fake.n + i, j, "कगचजतदनपबमरलस") for j in range(13)) + "।" if schema["properties"]["lines"]["items"] == {"type": "string"} else line(Fake.n + i) for i in range(schema["properties"]["lines"]["minItems"])]}
+                if "line1" in k: self.assertEqual(schema["properties"]["line1"]["properties"]["en"], {"const": schema["properties"]["line1"]["properties"]["en"]["const"]}); return {x: {"en": "", "say": "ये " + " ".join(dice(Fake.n + i, j, "कगचजतदनपबमरलस") for j in range(13)) + "।"} for i, x in enumerate(schema["properties"])}
+                if k == {"lines"}: return {"lines": [line(Fake.n + i) for i in range(schema["properties"]["lines"]["minItems"])]}
                 if k == {"parts"}: return {"parts": [["archive", "excavation"]] * schema["properties"]["parts"]["minItems"]}
                 if k == {"events"}: return {"events": [{"year": str(1900 + i), "label": "Event", "bce": False, "fact": i} for i in (1, 2, 3)]}
                 return {"possible": True, "title": "Length", "unit": "m", "items": [{"label": "One", "value": 999, "fact": 1}, {"label": "Two", "value": 5, "fact": 2}]}

@@ -20,11 +20,13 @@ MORE = dict(zip("کھرب ارب کروڑ لاکھ ہزار سو ڈالر یور
 TO_HINDI = dict(zip(N.WORDS, HINDI)) | MORE
 LATIN = re.compile(r"[A-Za-zÀ-ÿ]+(?:'s)?")
 # Written Hindi that nobody says in Karachi or Lahore, with what they do say. Only pairs of one gender, so the sentence around them stays right.
-PLAIN = dict(x.split("=") for x in "किंतु=लेकिन परंतु=लेकिन किन्तु=लेकिन परन्तु=लेकिन यद्यपि=हालाँकि तथा=और एवं=और समय=वक़्त विश्व=दुनिया मृत्यु=मौत वैज्ञानिक=scientist वैज्ञानिकों=scientists पश्चात=बाद केवल=सिर्फ़ अत्यंत=बहुत अत्यधिक=बहुत विशाल=बहुत-बड़ा प्रथम=पहला अंतिम=आख़िरी आरंभ=शुरू प्रारंभ=शुरू प्राचीन=पुराना प्रयास=कोशिश वर्ष=साल वर्षों=सालों शीघ्र=जल्दी कारण=वजह संसार=दुनिया पृथ्वी=ज़मीन जल=पानी अधिक=ज़्यादा शब्द=लफ़्ज़ किताबें=किताबें चित्र=picture चित्रों=pictures यात्री=passenger यात्रियों=passengers दूरबीन=telescope विमान=जहाज़ द्वारा=के-हाथों सहायता=मदद संभव=मुमकिन असंभव=नामुमकिन कठिन=मुश्किल प्रसिद्ध=मशहूर आश्चर्य=हैरत शक्तिशाली=ताक़तवर शक्ति=ताक़त रक्त=ख़ून हृदय=दिल मार्ग=रास्ता निर्माण=तामीर देश=मुल्क देशों=मुल्कों रहस्य=राज़ रहस्यमयी=पुरअसरार ख़ोज=खोज स्थान=जगह सुरक्षित=महफ़ूज़ उपयोग=इस्तेमाल प्रयोग=इस्तेमाल".split())
+PLAIN = dict(x.split("=") for x in "संगीत=music किंतु=लेकिन परंतु=लेकिन किन्तु=लेकिन परन्तु=लेकिन यद्यपि=हालाँकि तथा=और एवं=और समय=वक़्त विश्व=दुनिया मृत्यु=मौत वैज्ञानिक=scientist वैज्ञानिकों=scientists पश्चात=बाद केवल=सिर्फ़ अत्यंत=बहुत अत्यधिक=बहुत विशाल=बहुत-बड़ा प्रथम=पहला अंतिम=आख़िरी आरंभ=शुरू प्रारंभ=शुरू प्राचीन=पुराना प्रयास=कोशिश वर्ष=साल वर्षों=सालों शीघ्र=जल्दी कारण=वजह संसार=दुनिया पृथ्वी=ज़मीन जल=पानी अधिक=ज़्यादा शब्द=लफ़्ज़ किताबें=किताबें चित्र=picture चित्रों=pictures यात्री=passenger यात्रियों=passengers दूरबीन=telescope विमान=जहाज़ द्वारा=के-हाथों सहायता=मदद संभव=मुमकिन असंभव=नामुमकिन कठिन=मुश्किल प्रसिद्ध=मशहूर आश्चर्य=हैरत शक्तिशाली=ताक़तवर शक्ति=ताक़त रक्त=ख़ून हृदय=दिल मार्ग=रास्ता निर्माण=तामीर देश=मुल्क देशों=मुल्कों रहस्य=राज़ रहस्यमयी=पुरअसरार ख़ोज=खोज स्थान=जगह सुरक्षित=महफ़ूज़ उपयोग=इस्तेमाल प्रयोग=इस्तेमाल".split())
 PLAIN = {k: v.replace("-", " ") for k, v in PLAIN.items() if k != v and k not in ("कारण", "प्राचीन", "जल")}
 WRITTEN = re.compile(r"(?<![\u0900-\u097f])(जीवन|इतिहासकार|प्राचीन|वातावरण|अनुसंधान|पर्वत|महाद्वीप|अस्तित्व|परिवर्तन|प्राप्त|उत्पन्न|स्थित|निरंतर|तत्पश्चात|उपलब्ध|अनुसार|घटना|सम्राट|साम्राज्य|नागरिक|भयानक|भयावह|प्रमाण|कल्पना|यात्रा|सैनिक|युद्ध|जहाँ तक|विफल|सफल|सफलता|निर्णय|आवश्यक|विचित्र|अद्भुत|प्रकृति|पर्यटक|विशेषज्ञ|नेतृत्व|अभियान)(?![\u0900-\u097f])")
 SAY = {"जीवन": "ज़िंदगी", "इतिहासकार": "historian", "वातावरण": "माहौल", "अनुसंधान": "research", "पर्वत": "पहाड़", "महाद्वीप": "continent", "घटना": "वाक़िया", "सम्राट": "बादशाह", "साम्राज्य": "सल्तनत", "यात्रा": "सफ़र", "सैनिक": "फ़ौजी", "युद्ध": "जंग", "सफल": "कामयाब", "सफलता": "कामयाबी", "विफल": "नाकाम", "निर्णय": "फ़ैसला", "आवश्यक": "ज़रूरी", "विशेषज्ञ": "expert", "अभियान": "mission", "प्रमाण": "सबूत", "पर्यटक": "tourist", "प्राचीन": "पुराना / पुराने", "भयानक": "ख़ौफ़नाक", "विचित्र": "अजीब", "अद्भुत": "कमाल का"}
-STYLE = ("You turn English narration into the Hindustani that an educated young person in Karachi or Lahore really speaks when telling friends a story. Write it in Devanagari; common English words that everybody uses in such talk (camera, company, team, experts, passengers, paper, record, temperature, ship names) and all names stay in English, in Latin letters. "
+# English words that people here do not use for these things, however English the talk is: the free model reaches for them too often.
+HOME = dict(x.split("=") for x in "bones=हड्डियाँ bone=हड्डी rings=अँगूठियाँ ring=अँगूठी shoes=जूते slippers=चप्पलें soldiers=फ़ौजी soldier=फ़ौजी iron=लोहा gold=सोना silver=चाँदी stone=पत्थर stones=पत्थर water=पानी fire=आग war=जंग king=बादशाह queen=मलिका mountain=पहाड़ mountains=पहाड़ river=दरिया sea=समंदर ocean=समंदर sky=आसमान night=रात morning=सुबह house=घर houses=घर village=गाँव wind=हवा rain=बारिश ice=बर्फ़ snow=बर्फ़ death=मौत life=ज़िंदगी story=कहानी world=दुनिया people=लोग man=आदमी men=आदमी woman=औरत women=औरतें child=बच्चा children=बच्चे boy=लड़का boys=लड़के girl=लड़की father=बाप mother=माँ brother=भाई friend=दोस्त friends=दोस्त hand=हाथ hands=हाथ eyes=आँखें face=चेहरा faces=चेहरे head=सर blood=ख़ून heart=दिल money=पैसे price=क़ीमत year=साल years=साल day=दिन days=दिन month=महीना months=महीने road=रास्ता wall=दीवार walls=दीवारें door=दरवाज़ा light=रोशनी dark=अँधेरा sound=आवाज़ voice=आवाज़ silence=ख़ामोशी fear=डर hope=उम्मीद secret=राज़ truth=सच question=सवाल answer=जवाब tree=पेड़ trees=पेड़ animal=जानवर animals=जानवर bird=परिंदा birds=परिंदे horse=घोड़ा horses=घोड़े sand=रेत salt=नमक food=खाना clothes=कपड़े leather=चमड़ा wood=लकड़ी spearheads=नेज़े sword=तलवार swords=तलवारें sun=सूरज moon=चाँद earth=ज़मीन ground=ज़मीन danger=ख़तरा dream=ख़्वाब empire=सल्तनत".split())
+STYLE = ("You turn English narration into the Hindustani that an educated young person in Karachi or Lahore really speaks when telling friends a story. Write it in Devanagari; common English words that everybody uses in such talk (camera, company, team, experts, passengers, paper, record, temperature, engine) and all names stay in English, in Latin letters. Things of nature, the body, the family, clothes, war and feelings are said in Urdu (हड्डियाँ, जूते, अँगूठी, फ़ौजी, लोहा, समंदर, अंग्रेज़), at most two or three English words in a line besides names. "
          "Do not translate word by word: say the same thing the natural way, with the order, the particles (ही, भी, तो, ना) and the short forms of speech. Correct gender, number and tense. Urdu words, never Sanskrit ones: दुनिया, वक़्त, ज़िंदगी, सफ़र, जंग, मुल्क, मशहूर, सिर्फ़, कोशिश, लेकिन. Write the dots (ज़ ख़ ग़ फ़ क़). Every number in digits exactly as in the English line, with the same size word (million, billion). Nothing added, nothing left out. End with । ? or !")
 
 
@@ -32,7 +34,7 @@ def _obj(**p: Any) -> dict[str, Any]: return {"type": "object", "properties": p,
 
 
 @functools.lru_cache(maxsize=1)
-def examples(many: int = 26) -> str:
+def examples(many: int = 14) -> str:
     """Lines written by hand, as the model has to give them."""
     out = []
     for f in sorted(letters.PACKS.glob("*.json")):
@@ -45,9 +47,9 @@ def examples(many: int = 26) -> str:
             text = x["hi"]
             for h, u in q:
                 if re.fullmatch(r"[A-Za-z]+", u): text = re.sub(rf"(?<![\u0900-\u097f]){re.escape(h)}(?![\u0900-\u097f])", u, text)
-            if re.search("[A-Za-z]", text): good.append(f"EN: {x['en']}\nSAY: {text}")
-        out += good[1:3]
-    return "\n".join(out[:many] + ["EN: In 1912 it cost 7.5 million dollars.\nSAY: 1912 में इसकी क़ीमत 7.5 million डॉलर थी।", "EN: It is 330 metres tall and weighs 10,000 tonnes.\nSAY: ये 330 मीटर ऊँचा है, और इसका वज़न 10,000 टन है।"])
+            if re.search("[A-Za-z]", text): good.append(f"{x['en']} = {text}")
+        out += good[1:2]
+    return "\n".join(out[:many] + ["In 1912 it cost 7.5 million dollars. = 1912 में इसकी क़ीमत 7.5 million डॉलर थी।", "It is 330 metres tall and weighs 10,000 tonnes. = ये 330 मीटर ऊँचा है, और इसका वज़न 10,000 टन है।"])
 
 
 def simple(text: str) -> str:
@@ -63,6 +65,7 @@ def fault(text: str, en: str) -> str:
     for size in ("million", "billion", "trillion"):
         if bool(re.search(size, en, re.I)) != bool(re.search(size, text, re.I)): return f"keep the size word as in the English line ({size})"
     if m := WRITTEN.search(text): return f"{m[0]} is written Hindi" + (f"; say {SAY[m[0]]}" if m[0] in SAY else "; say it with an Urdu or English word")
+    if home := [m for m in re.findall(r"(?<![A-Za-z] )\b[a-z]+\b(?! [A-Z])", text) if m in HOME]: return "say " + ", ".join(f"{HOME[m]}, not {m}" for m in home)
     words = [x for x in text.split() if re.search(r"\w", x)]; latin = sum(bool(re.match(r"[A-Za-z]", x)) for x in words)
     if latin > max(2, .45 * len(words)): return "too much English; only names and words everybody uses in talk"
     if len(words) > 2.1 * len(en.split()) + 5: return "too long; say only what the English line says"
@@ -96,17 +99,22 @@ def english_words(w: Any, texts: list[str]) -> dict[str, str]:
     return known
 
 
+def _form(lines: list[str]) -> dict[str, Any]:
+    """An answer in which the model has to repeat every English line before it says it: with a free list it copied the examples instead."""
+    return _obj(**{f"line{i}": _obj(en={"const": x}, say={"type": "string", "pattern": "^[^(){}_*A-Za-z]?[^(){}_*]{3,240}[।?!]$"}) for i, x in enumerate(lines, 1)})
+
+
 def say(w: Any, lines: list[dict[str, Any]], film: str) -> list[str]:
     """What the narrator says for each English line of one chapter."""
-    n = len(lines); ask = f"{STYLE}\n\n{examples()}\n\nThe film: {film}. Say these lines, one for one; they follow each other.\n" + "\n".join(f"{i}. {x['en']}" for i, x in enumerate(lines, 1)); shape = lambda k: _obj(lines={"type": "array", "items": {"type": "string"}, "minItems": k, "maxItems": k})
-    said = [simple(t) for t in w.json(ask, shape(n), temperature=.3, max_tokens=1400)["lines"]]
+    en = [x["en"].strip() for x in lines]; ask = f"{STYLE}\n\nHow other films were said (only to learn the manner, never to repeat):\n{examples()}\n\nNow the film '{film}'. This is one chapter of it, the lines follow each other:\n{' '.join(en)}\n\n"
+    got = w.json(ask + "Say every line of this chapter.", _form(en), temperature=.3, max_tokens=1900); said = [simple(got[f"line{i}"]["say"]) for i in range(1, len(en) + 1)]
     for attempt in range(3):
-        bad = {i: why for i, (t, x) in enumerate(zip(said, lines)) if (why := fault(t, x["en"]))}
+        bad = {i: why for i, (t, x) in enumerate(zip(said, en)) if (why := fault(t, x))}
         if not bad: break
         print("[writer] say again:", "; ".join(f"{said[i]} ({y})" for i, y in bad.items())[:500], flush=True)
-        got = w.json(ask + "\n\nSo far:\n" + "\n".join(f"{i}. {t}" for i, t in enumerate(said, 1)) + "\n\nSay only these again, better:\n" + "\n".join(f"line {i + 1}: {y}" for i, y in bad.items()), shape(len(bad)), temperature=.4 + .15 * attempt, max_tokens=900)["lines"]
-        for i, t in zip(bad, got):
-            if not fault(new := simple(t), lines[i]["en"]) or attempt < 2: said[i] = new
+        got = w.json(ask + "It was said so far:\n" + "\n".join(said) + "\n\nSay only these again, better:\n" + "\n".join(f"{en[i]} (wrong before: {y})" for i, y in bad.items()), _form([en[i] for i in bad]), temperature=.4 + .15 * attempt, max_tokens=1100)
+        for k, i in enumerate(bad, 1):
+            if not fault(new := simple(got[f"line{k}"]["say"]), en[i]) or attempt < 2: said[i] = new
     return said
 
 
