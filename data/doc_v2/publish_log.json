@@ -6164,7 +6164,7 @@
     "platform": "youtube",
     "mode": "main",
     "route": "vidiq",
-    "status": "pending",
+    "status": "posting",
     "publish_at": "2026-12-31T18:06:00+05:00",
     "slot_reason": "test",
     "tries": 0,
@@ -6198,7 +6198,15 @@
     "approved_at": "2026-12-31T04:31:15.380176+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-31T04:31:46.288485+00:00",
-    "updated_at": "2026-12-31T04:31:46.288489+00:00"
+    "updated_at": "2026-12-31T08:21:56.532310+00:00",
+    "history": [
+      {
+        "at": "2026-12-31T08:21:56.532328+00:00",
+        "status": "posting",
+        "url": "",
+        "error": ""
+      }
+    ]
   },
   {
     "key": "doc2-20261230-real-stories-b97c291d|facebook",
@@ -6241,7 +6249,7 @@
     "platform": "tiktok",
     "mode": "clip",
     "route": "vidiq",
-    "status": "pending",
+    "status": "posting",
     "publish_at": "2026-12-31T15:33:00+05:00",
     "slot_reason": "every slot",
     "tries": 0,
@@ -6256,7 +6264,15 @@
     "approved_at": "2026-12-31T04:31:15.443969+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-31T04:31:46.289484+00:00",
-    "updated_at": "2026-12-31T04:31:46.289486+00:00"
+    "updated_at": "2026-12-31T08:21:56.541855+00:00",
+    "history": [
+      {
+        "at": "2026-12-31T08:21:56.541868+00:00",
+        "status": "posting",
+        "url": "",
+        "error": ""
+      }
+    ]
   },
   {
     "key": "doc2-20261230-real-stories-b97c291d-part-01|instagram",
@@ -6264,7 +6280,7 @@
     "platform": "instagram",
     "mode": "clip",
     "route": "vidiq",
-    "status": "pending",
+    "status": "posting",
     "publish_at": "2026-12-31T14:57:00+05:00",
     "slot_reason": "every slot",
     "tries": 0,
@@ -6279,7 +6295,15 @@
     "approved_at": "2026-12-31T04:31:15.443969+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-31T04:31:46.289955+00:00",
-    "updated_at": "2026-12-31T04:31:46.289958+00:00"
+    "updated_at": "2026-12-31T08:21:56.549449+00:00",
+    "history": [
+      {
+        "at": "2026-12-31T08:21:56.549459+00:00",
+        "status": "posting",
+        "url": "",
+        "error": ""
+      }
+    ]
   },
   {
     "key": "doc2-20261230-real-stories-b97c291d-part-02|tiktok",
@@ -6287,7 +6311,7 @@
     "platform": "tiktok",
     "mode": "clip",
     "route": "vidiq",
-    "status": "pending",
+    "status": "posting",
     "publish_at": "2026-12-31T16:44:00+05:00",
     "slot_reason": "every slot",
     "tries": 0,
@@ -6302,7 +6326,15 @@
     "approved_at": "2026-12-31T04:31:15.463303+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-31T04:31:46.290424+00:00",
-    "updated_at": "2026-12-31T04:31:46.290426+00:00"
+    "updated_at": "2026-12-31T08:21:56.557003+00:00",
+    "history": [
+      {
+        "at": "2026-12-31T08:21:56.557015+00:00",
+        "status": "posting",
+        "url": "",
+        "error": ""
+      }
+    ]
   },
   {
     "key": "doc2-20261230-real-stories-b97c291d-part-02|instagram",
@@ -6310,7 +6342,7 @@
     "platform": "instagram",
     "mode": "clip",
     "route": "vidiq",
-    "status": "pending",
+    "status": "posting",
     "publish_at": "2026-12-31T15:56:00+05:00",
     "slot_reason": "every slot",
     "tries": 0,
@@ -6325,7 +6357,15 @@
     "approved_at": "2026-12-31T04:31:15.463303+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-31T04:31:46.290895+00:00",
-    "updated_at": "2026-12-31T04:31:46.290898+00:00"
+    "updated_at": "2026-12-31T08:21:56.564513+00:00",
+    "history": [
+      {
+        "at": "2026-12-31T08:21:56.564523+00:00",
+        "status": "posting",
+        "url": "",
+        "error": ""
+      }
+    ]
   },
   {
     "key": "doc2-20261230-real-stories-b97c291d-part-03|tiktok",
@@ -6333,7 +6373,7 @@
     "platform": "tiktok",
     "mode": "clip",
     "route": "vidiq",
-    "status": "pending",
+    "status": "posting",
     "publish_at": "2026-12-31T18:06:00+05:00",
     "slot_reason": "every slot",
     "tries": 0,
@@ -6348,7 +6388,15 @@
     "approved_at": "2026-12-31T04:31:15.482906+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-31T04:31:46.291398+00:00",
-    "updated_at": "2026-12-31T04:31:46.291400+00:00"
+    "updated_at": "2026-12-31T08:21:56.572001+00:00",
+    "history": [
+      {
+        "at": "2026-12-31T08:21:56.572013+00:00",
+        "status": "posting",
+        "url": "",
+        "error": ""
+      }
+    ]
   },
   {
     "key": "doc2-20261230-real-stories-b97c291d-part-03|instagram",
@@ -6356,7 +6404,7 @@
     "platform": "instagram",
     "mode": "clip",
     "route": "vidiq",
-    "status": "pending",
+    "status": "posting",
     "publish_at": "2026-12-31T17:12:00+05:00",
     "slot_reason": "every slot",
     "tries": 0,
@@ -6371,7 +6419,15 @@
     "approved_at": "2026-12-31T04:31:15.482906+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-31T04:31:46.291892+00:00",
-    "updated_at": "2026-12-31T04:31:46.291895+00:00"
+    "updated_at": "2026-12-31T08:21:56.579599+00:00",
+    "history": [
+      {
+        "at": "2026-12-31T08:21:56.579611+00:00",
+        "status": "posting",
+        "url": "",
+        "error": ""
+      }
+    ]
   },
   {
     "key": "doc2-20261230-real-stories-b97c291d-part-04|tiktok",
@@ -6379,7 +6435,7 @@
     "platform": "tiktok",
     "mode": "clip",
     "route": "vidiq",
-    "status": "pending",
+    "status": "posting",
     "publish_at": "2026-12-31T19:21:00+05:00",
     "slot_reason": "every slot",
     "tries": 0,
@@ -6394,7 +6450,15 @@
     "approved_at": "2026-12-31T04:31:15.502561+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-31T04:31:46.292365+00:00",
-    "updated_at": "2026-12-31T04:31:46.292367+00:00"
+    "updated_at": "2026-12-31T08:21:56.587268+00:00",
+    "history": [
+      {
+        "at": "2026-12-31T08:21:56.587280+00:00",
+        "status": "posting",
+        "url": "",
+        "error": ""
+      }
+    ]
   },
   {
     "key": "doc2-20261230-real-stories-b97c291d-part-04|instagram",
@@ -6402,7 +6466,7 @@
     "platform": "instagram",
     "mode": "clip",
     "route": "vidiq",
-    "status": "pending",
+    "status": "posting",
     "publish_at": "2026-12-31T18:36:00+05:00",
     "slot_reason": "every slot",
     "tries": 0,
@@ -6417,7 +6481,15 @@
     "approved_at": "2026-12-31T04:31:15.502561+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-31T04:31:46.292837+00:00",
-    "updated_at": "2026-12-31T04:31:46.292839+00:00"
+    "updated_at": "2026-12-31T08:21:56.594732+00:00",
+    "history": [
+      {
+        "at": "2026-12-31T08:21:56.594743+00:00",
+        "status": "posting",
+        "url": "",
+        "error": ""
+      }
+    ]
   },
   {
     "key": "doc2-20261230-real-stories-b97c291d-part-05|tiktok",
@@ -6425,7 +6497,7 @@
     "platform": "tiktok",
     "mode": "clip",
     "route": "vidiq",
-    "status": "pending",
+    "status": "posting",
     "publish_at": "2026-12-31T20:22:00+05:00",
     "slot_reason": "every slot",
     "tries": 0,
@@ -6440,7 +6512,15 @@
     "approved_at": "2026-12-31T04:31:15.521922+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-31T04:31:46.293311+00:00",
-    "updated_at": "2026-12-31T04:31:46.293313+00:00"
+    "updated_at": "2026-12-31T08:21:56.602558+00:00",
+    "history": [
+      {
+        "at": "2026-12-31T08:21:56.602568+00:00",
+        "status": "posting",
+        "url": "",
+        "error": ""
+      }
+    ]
   },
   {
     "key": "doc2-20261230-real-stories-b97c291d-part-05|instagram",
@@ -6448,7 +6528,7 @@
     "platform": "instagram",
     "mode": "clip",
     "route": "vidiq",
-    "status": "pending",
+    "status": "posting",
     "publish_at": "2026-12-31T19:42:00+05:00",
     "slot_reason": "every slot",
     "tries": 0,
@@ -6463,7 +6543,15 @@
     "approved_at": "2026-12-31T04:31:15.521922+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-31T04:31:46.293809+00:00",
-    "updated_at": "2026-12-31T04:31:46.293812+00:00"
+    "updated_at": "2026-12-31T08:21:56.610166+00:00",
+    "history": [
+      {
+        "at": "2026-12-31T08:21:56.610178+00:00",
+        "status": "posting",
+        "url": "",
+        "error": ""
+      }
+    ]
   },
   {
     "key": "doc2-20261230-real-stories-b97c291d-part-06|tiktok",
@@ -6471,7 +6559,7 @@
     "platform": "tiktok",
     "mode": "clip",
     "route": "vidiq",
-    "status": "pending",
+    "status": "posting",
     "publish_at": "2026-12-31T21:39:00+05:00",
     "slot_reason": "every slot",
     "tries": 0,
@@ -6486,7 +6574,15 @@
     "approved_at": "2026-12-31T04:31:15.543240+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-31T04:31:46.294299+00:00",
-    "updated_at": "2026-12-31T04:31:46.294302+00:00"
+    "updated_at": "2026-12-31T08:21:56.617748+00:00",
+    "history": [
+      {
+        "at": "2026-12-31T08:21:56.617758+00:00",
+        "status": "posting",
+        "url": "",
+        "error": ""
+      }
+    ]
   },
   {
     "key": "doc2-20261230-real-stories-b97c291d-part-06|instagram",
@@ -6494,7 +6590,7 @@
     "platform": "instagram",
     "mode": "clip",
     "route": "vidiq",
-    "status": "pending",
+    "status": "posting",
     "publish_at": "2026-12-31T20:56:00+05:00",
     "slot_reason": "every slot",
     "tries": 0,
@@ -6509,7 +6605,15 @@
     "approved_at": "2026-12-31T04:31:15.543240+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-31T04:31:46.294796+00:00",
-    "updated_at": "2026-12-31T04:31:46.294799+00:00"
+    "updated_at": "2026-12-31T08:21:56.625352+00:00",
+    "history": [
+      {
+        "at": "2026-12-31T08:21:56.625362+00:00",
+        "status": "posting",
+        "url": "",
+        "error": ""
+      }
+    ]
   },
   {
     "key": "doc2-20261230-real-stories-b97c291d-short-01|youtube",
@@ -6517,7 +6621,7 @@
     "platform": "youtube",
     "mode": "short",
     "route": "vidiq",
-    "status": "pending",
+    "status": "posting",
     "publish_at": "2026-12-31T19:36:00+05:00",
     "slot_reason": "test",
     "tries": 0,
@@ -6551,7 +6655,15 @@
     "approved_at": "2026-12-31T04:31:15.403826+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-31T04:31:46.295189+00:00",
-    "updated_at": "2026-12-31T04:31:46.295191+00:00"
+    "updated_at": "2026-12-31T08:21:56.632896+00:00",
+    "history": [
+      {
+        "at": "2026-12-31T08:21:56.632906+00:00",
+        "status": "posting",
+        "url": "",
+        "error": ""
+      }
+    ]
   },
   {
     "key": "doc2-20261230-real-stories-b97c291d-short-01|tiktok",
@@ -6559,7 +6671,7 @@
     "platform": "tiktok",
     "mode": "short",
     "route": "vidiq",
-    "status": "pending",
+    "status": "posting",
     "publish_at": "2026-12-31T22:49:00+05:00",
     "slot_reason": "every slot",
     "tries": 0,
@@ -6574,7 +6686,15 @@
     "approved_at": "2026-12-31T04:31:15.403826+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-31T04:31:46.295671+00:00",
-    "updated_at": "2026-12-31T04:31:46.295673+00:00"
+    "updated_at": "2026-12-31T08:21:56.640635+00:00",
+    "history": [
+      {
+        "at": "2026-12-31T08:21:56.640647+00:00",
+        "status": "posting",
+        "url": "",
+        "error": ""
+      }
+    ]
   },
   {
     "key": "doc2-20261230-real-stories-b97c291d-short-01|instagram",
@@ -6582,7 +6702,7 @@
     "platform": "instagram",
     "mode": "short",
     "route": "vidiq",
-    "status": "pending",
+    "status": "posting",
     "publish_at": "2026-12-31T22:14:00+05:00",
     "slot_reason": "every slot",
     "tries": 0,
@@ -6597,7 +6717,15 @@
     "approved_at": "2026-12-31T04:31:15.403826+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-31T04:31:46.296185+00:00",
-    "updated_at": "2026-12-31T04:31:46.296187+00:00"
+    "updated_at": "2026-12-31T08:21:56.648232+00:00",
+    "history": [
+      {
+        "at": "2026-12-31T08:21:56.648242+00:00",
+        "status": "posting",
+        "url": "",
+        "error": ""
+      }
+    ]
   },
   {
     "key": "doc2-20261230-real-stories-b97c291d-short-01|facebook",
@@ -6640,7 +6768,7 @@
     "platform": "youtube",
     "mode": "short",
     "route": "vidiq",
-    "status": "pending",
+    "status": "posting",
     "publish_at": "2026-12-31T20:37:00+05:00",
     "slot_reason": "test",
     "tries": 0,
@@ -6674,7 +6802,15 @@
     "approved_at": "2026-12-31T04:31:15.423628+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-31T04:31:46.296786+00:00",
-    "updated_at": "2026-12-31T04:31:46.296789+00:00"
+    "updated_at": "2026-12-31T08:21:56.655972+00:00",
+    "history": [
+      {
+        "at": "2026-12-31T08:21:56.655985+00:00",
+        "status": "posting",
+        "url": "",
+        "error": ""
+      }
+    ]
   },
   {
     "key": "doc2-20261230-real-stories-b97c291d-short-02|tiktok",
@@ -6682,7 +6818,7 @@
     "platform": "tiktok",
     "mode": "short",
     "route": "vidiq",
-    "status": "pending",
+    "status": "posting",
     "publish_at": "2027-01-01T14:21:00+05:00",
     "slot_reason": "every slot",
     "tries": 0,
@@ -6697,7 +6833,15 @@
     "approved_at": "2026-12-31T04:31:15.423628+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-31T04:31:46.297295+00:00",
-    "updated_at": "2026-12-31T04:31:46.297297+00:00"
+    "updated_at": "2026-12-31T08:21:56.663561+00:00",
+    "history": [
+      {
+        "at": "2026-12-31T08:21:56.663572+00:00",
+        "status": "posting",
+        "url": "",
+        "error": ""
+      }
+    ]
   },
   {
     "key": "doc2-20261230-real-stories-b97c291d-short-02|instagram",
@@ -6705,7 +6849,7 @@
     "platform": "instagram",
     "mode": "short",
     "route": "vidiq",
-    "status": "pending",
+    "status": "posting",
     "publish_at": "2027-01-01T14:38:00+05:00",
     "slot_reason": "every slot",
     "tries": 0,
@@ -6720,7 +6864,15 @@
     "approved_at": "2026-12-31T04:31:15.423628+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-31T04:31:46.297806+00:00",
-    "updated_at": "2026-12-31T04:31:46.297808+00:00"
+    "updated_at": "2026-12-31T08:21:56.671446+00:00",
+    "history": [
+      {
+        "at": "2026-12-31T08:21:56.671457+00:00",
+        "status": "posting",
+        "url": "",
+        "error": ""
+      }
+    ]
   },
   {
     "key": "doc2-20261230-real-stories-b97c291d-short-02|facebook",
