@@ -367,6 +367,12 @@
       },
       "48": {
         "views": 6
+      },
+      "72": {
+        "views": 6,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
       }
     },
     "doc2-20261227-hidden-world-e326a727-part-02|tiktok": {
@@ -727,6 +733,11 @@
         "views": 8,
         "likes": 0,
         "comments": 0
+      },
+      "24": {
+        "views": 9,
+        "likes": 0,
+        "comments": 0
       }
     },
     "doc2-20261229-mystery-unso-a46eef17|youtube": {
@@ -799,7 +810,8 @@
       "6": {
         "views": 1
       }
-    }
+    },
+    "doc2-20261230-real-stories-b97c291d|facebook": {}
   },
   "days": {
     "2026-12-28": {
@@ -919,7 +931,7 @@
     "2026-12-31": {
       "youtube": {
         "videos": 15,
-        "views": 211,
+        "views": 214,
         "likes": 6,
         "comments": 0,
         "shares": 0,
@@ -928,7 +940,7 @@
       },
       "tiktok": {
         "videos": 39,
-        "views": 1386,
+        "views": 1393,
         "likes": 22,
         "comments": 0,
         "shares": 4,
@@ -945,12 +957,12 @@
         "followers": null
       },
       "facebook": {
-        "videos": 8,
-        "views": 247,
+        "videos": 9,
+        "views": 288,
         "likes": 1,
         "comments": 4,
         "shares": null,
-        "watch_minutes": 14.6,
+        "watch_minutes": 16.6,
         "followers": 1021
       }
     }
