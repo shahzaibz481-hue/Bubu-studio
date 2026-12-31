@@ -1,15 +1,7 @@
 {
-  "checked_at": "2026-12-30T23:01:22.471403+00:00",
+  "checked_at": "2026-12-31T02:19:43.876416+00:00",
   "available": true,
   "days": [
-    {
-      "day": "2026-12-02",
-      "views": 8,
-      "estimatedMinutesWatched": 2,
-      "averageViewPercentage": 39.8,
-      "subscribersGained": 2,
-      "subscribersLost": 0
-    },
     {
       "day": "2026-12-03",
       "views": 2,
@@ -242,8 +234,8 @@
     },
     {
       "insightTrafficSourceType": "YT_CHANNEL",
-      "views": 105,
-      "estimatedMinutesWatched": 34
+      "views": 99,
+      "estimatedMinutesWatched": 32
     },
     {
       "insightTrafficSourceType": "YT_SEARCH",
@@ -257,8 +249,8 @@
     },
     {
       "insightTrafficSourceType": "EXT_URL",
-      "views": 11,
-      "estimatedMinutesWatched": 6
+      "views": 9,
+      "estimatedMinutesWatched": 5
     },
     {
       "insightTrafficSourceType": "PLAYLIST",
@@ -459,12 +451,6 @@
       "averageViewDuration": 15
     },
     {
-      "video": "scPYRaP5CL4",
-      "views": 12,
-      "averageViewPercentage": 22.02,
-      "averageViewDuration": 13
-    },
-    {
       "video": "KaB3vkrvOgg",
       "views": 11,
       "averageViewPercentage": 62.43,
@@ -487,6 +473,12 @@
       "views": 10,
       "averageViewPercentage": 78.07,
       "averageViewDuration": 22
+    },
+    {
+      "video": "scPYRaP5CL4",
+      "views": 10,
+      "averageViewPercentage": 12.18,
+      "averageViewDuration": 7
     },
     {
       "video": "FkiM60JmfwY",
@@ -531,18 +523,6 @@
       "averageViewDuration": 9
     },
     {
-      "video": "fk6RoqgfQak",
-      "views": 6,
-      "averageViewPercentage": 28.88,
-      "averageViewDuration": 10
-    },
-    {
-      "video": "CQIxmlLPRvI",
-      "views": 5,
-      "averageViewPercentage": 18.15,
-      "averageViewDuration": 11
-    },
-    {
       "video": "Kw0iAv2wdSE",
       "views": 5,
       "averageViewPercentage": 98.58,
@@ -585,10 +565,22 @@
       "averageViewDuration": 6
     },
     {
+      "video": "fk6RoqgfQak",
+      "views": 3,
+      "averageViewPercentage": 34.08,
+      "averageViewDuration": 12
+    },
+    {
       "video": "AFxBXAMt_Jw",
       "views": 2,
       "averageViewPercentage": 20.32,
       "averageViewDuration": 6
+    },
+    {
+      "video": "CQIxmlLPRvI",
+      "views": 2,
+      "averageViewPercentage": 6.69,
+      "averageViewDuration": 4
     },
     {
       "video": "2BHOBynCN_U",
