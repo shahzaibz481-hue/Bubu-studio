@@ -562,22 +562,23 @@
     "looked_at": "2026-12-31T09:27:23.979949+00:00"
   },
   "roopkund-lake-of-skeletons": {
-    "pictures": 16,
+    "pictures": 15,
     "seen": [
-      "Mysterious Skeleton Roopkund Lake Trek route-3",
-      "Mysterious Skeleton Roopkund Lake Trek route-8",
       "Mysterious Skeleton Roopkund Lake Trek route4",
-      "Mysterious Skeleton Roopkund Lake Trek route-7",
-      "Mysterious Skeleton Roopkund Lake Trek route-9",
-      "Mysterious Skeleton Roopkund Lake Trek route-5",
       "Mysterious Skeleton Roopkund Lake Trek route-11",
       "Mysterious Skeleton Roopkund Lake Trek route-6",
+      "Mysterious Skeleton Roopkund Lake Trek route-5",
+      "Mysterious Skeleton Roopkund Lake Trek route-7",
       "Mysterious Skeleton Roopkund Lake Trek route-10",
       "Mysterious Skeleton Roopkund Lake Trek route-1",
+      "Mysterious Skeleton Roopkund Lake Trek route-8",
+      "Mysterious Skeleton Roopkund Lake Trek route-3",
+      "Mysterious Skeleton Roopkund Lake Trek route-9",
       "Paper mache sculpture of a human skeleton in a red hat Wellcome L00442",
       "One Tree Island, Skeleton Lake, Muskoka (1311153908)"
     ],
-    "tries": 1,
-    "looked_at": "2026-12-31T09:30:41.076753+00:00"
+    "busy": 1,
+    "tries": 0,
+    "looked_at": "2026-12-31T09:30:50.573904+00:00"
   }
 }
