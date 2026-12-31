@@ -7180,7 +7180,7 @@
     "platform": "facebook",
     "mode": "short",
     "route": "api",
-    "status": "scheduled",
+    "status": "published",
     "publish_at": "2026-12-31T21:23:00+05:00",
     "slot_reason": "test",
     "tries": 1,
@@ -7195,7 +7195,7 @@
     "approved_at": "2026-12-31T04:31:15.423628+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-31T04:31:46.298046+00:00",
-    "updated_at": "2026-12-31T04:33:20.027321+00:00",
+    "updated_at": "2026-12-31T18:49:34.260391+00:00",
     "history": [
       {
         "at": "2026-12-31T04:33:09.097225+00:00",
@@ -7205,6 +7205,11 @@
         "at": "2026-12-31T04:33:20.027335+00:00",
         "status": "scheduled",
         "url": "https://facebook.com/1875100530280952",
+        "error": ""
+      },
+      {
+        "at": "2026-12-31T18:49:34.260409+00:00",
+        "status": "published",
         "error": ""
       }
     ]
