@@ -67,12 +67,12 @@ def even(text: str, f, width: int, d: ImageDraw.ImageDraw) -> list[str]:
 
 def best_moment(picture: Path, v: dict[str, Any], folder: Path, a: float, b: float, cover: bool = False) -> float:
     """The most striking 3D moment between two times: colour, contrast and detail are measured, not guessed. Maps and charts are not used.
-    On a cover one big subject counts, so a built scene goes before a photograph."""
+    On a cover one big subject counts, so a built scene goes before a photograph, and a face before both: nearly all of the 20 strongest covers of small Hindi and Urdu channels show a person (31 Dec 2026)."""
     from documentary_v2.packs import DATA_SCENES, OWN_SCENES
     at, times, lead = 0.0, [], v["shots"][0]["scene"]      # the opening scene was chosen because it fits the subject best
     for s in v["shots"]:
         end = at + s["frames"] / v["fps"]; lo, hi = max(at, a), min(end, b)
-        if s["scene"] not in DATA_SCENES and hi - lo > 1.2: times += [(lo + (hi - lo) * k, (1.35 if s["scene"] == lead else 1.0) * (.6 if cover and s["scene"] in OWN_SCENES else 1.0)) for k in (.35, .65)]
+        if s["scene"] not in DATA_SCENES and hi - lo > 1.2: times += [(lo + (hi - lo) * k, (1.35 if s["scene"] == lead else 1.0) * (.6 if cover and s["scene"] in OWN_SCENES else 1.6 if cover and (s.get("params") or {}).get("person", {}).get("how", "behind") != "behind" else 1.0)) for k in (.35, .65)]
         at = end
     best = (-1.0, a + (b - a) * .4); shot = folder / "try.png"
     for t, fit in times:
@@ -127,7 +127,10 @@ def make_thumbnail(frame: Path, title: str, out: Path, *, portrait: bool = False
 def cover_words(pack: dict[str, Any], title: str) -> tuple[list[str], str]:
     """Three short lines and the subject's name for the cover of a whole film. Written ones are in covers.json; every other script gets them from its title."""
     p = Path("data/doc_v2/covers.json"); ready = (json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}).get(pack.get("id", ""))
-    if ready: return list(ready["lines"]), ready["tag"]
+    look = Path("data/doc_v2/new_look.json"); hindi = look.exists() and json.loads(look.read_text(encoding="utf-8")).get("cover_hindi") is True
+    if ready: return list(ready["hi"] if hindi and ready.get("hi") else ready["lines"]), ready["tag"]
+    said = re.sub(r"[^\u0900-\u097f\w\s?,]", " ", re.split(r"[:|!।]", pack.get("title_hi") or "")[0]).split()
+    if hindi and 3 <= len(said) <= 7 and re.search(r"[\u0900-\u097f]", " ".join(said)): k = -(-len(said) // 3); rows = [" ".join(said[i:i + k]) for i in range(0, len(said), k)]; tag = str(pack.get("subject") or "").upper(); return rows[:-1] + ["*" + rows[-1]], tag if len(tag) <= 24 else ""
     head, _, small = poster_words(title).partition("\n"); words = head.split(":")[-1].split(); n = min(3, len(words)); lines: list[str] = []
     while words: k = -(-len(words) // n); lines.append(" ".join(words[:k]).upper()); words = words[k:]; n -= 1
     tag = (small or pack.get("subject") or title.split(":")[0]).upper(); lines[-1] = "*" + lines[-1]; return lines, tag if len(tag) <= 24 else ""
@@ -144,8 +147,9 @@ def make_cover(frame: Path, lines: list[str], tag: str, out: Path) -> Path:
     top = (H - step * len(lines) - (92 if tag else 0)) // 2 - (0 if left else 34)
     at = lambda w: 54 if left else W - 54 - w
     if tag: t = font(50, text=tag); w = d.textlength(tag, font=t) + 44; d.rounded_rectangle((at(w), top, at(w) + w, top + 72), 12, fill=(216, 28, 28)); d.text((at(w) + 22, top + 36), tag, font=t, fill="white", anchor="lm"); top += 92
+    deep = any("\u0900" <= ch <= "\u097f" for ch in "".join(lines))          # Hindi letters reach further down
     for i, line in enumerate(lines):
         text = line.strip("*"); w = d.textlength(text, font=f); mid = top + step * (i + .5)
-        if line.startswith("*"): d.rounded_rectangle((at(w + 40), mid - step * .47, at(w + 40) + w + 40, mid + step * .47), 16, fill=(255, 205, 20)); d.text((at(w + 40) + 20, mid), text, font=f, fill=(12, 12, 16), anchor="lm")
+        if line.startswith("*"): d.rounded_rectangle((at(w + 40), mid - step * .47, at(w + 40) + w + 40, mid + step * (.58 if deep else .47)), 16, fill=(255, 205, 20)); d.text((at(w + 40) + 20, mid), text, font=f, fill=(12, 12, 16), anchor="lm")
         else: d.text((at(w), mid), text, font=f, fill="white", anchor="lm", stroke_width=10, stroke_fill=(6, 8, 14))
     im.save(out, quality=92); return out

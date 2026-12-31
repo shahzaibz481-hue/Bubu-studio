@@ -5,6 +5,11 @@
    "JUNGLE MEIN",
    "KHOYA",
    "*SHEHAR"
+  ],
+  "hi": [
+   "जंगल में",
+   "खोया",
+   "*शहर"
   ]
  },
  "antikythera-computer-from-the-sea": {
@@ -13,6 +18,11 @@
    "2,000 SAAL",
    "PURANA",
    "*COMPUTER"
+  ],
+  "hi": [
+   "2,000 साल",
+   "पुराना",
+   "*कंप्यूटर"
   ]
  },
  "apollo-13-explosion-in-space": {
@@ -21,6 +31,11 @@
    "CHAAND KE",
    "RASTE MEIN",
    "*DHAMAKA"
+  ],
+  "hi": [
+   "चाँद के",
+   "रास्ते में",
+   "*धमाका"
   ]
  },
  "area-51-the-secret-base": {
@@ -29,6 +44,11 @@
    "ASAL MEIN",
    "KYA",
    "*CHHUPA THA?"
+  ],
+  "hi": [
+   "असल में",
+   "क्या",
+   "*छुपा था?"
   ]
  },
  "challenger-deep-bottom-of-the-sea": {
@@ -36,6 +56,11 @@
   "lines": [
    "SAMANDAR KE",
    "NEECHE",
+   "*11 KM"
+  ],
+  "hi": [
+   "समंदर के",
+   "नीचे",
    "*11 KM"
   ]
  },
@@ -45,6 +70,11 @@
    "JAHAZ SE",
    "KOODA, PHIR",
    "*GHAYAB"
+  ],
+  "hi": [
+   "जहाज़ से",
+   "कूदा, फिर",
+   "*ग़ायब"
   ]
  },
  "dutch-east-india-company-voc": {
@@ -53,6 +83,11 @@
    "COMPANY",
    "KI APNI",
    "*FAUJ"
+  ],
+  "hi": [
+   "कंपनी",
+   "की अपनी",
+   "*फ़ौज"
   ]
  },
  "flannan-isles-three-keepers": {
@@ -61,6 +96,11 @@
    "3 AADMI",
    "KAHAN",
    "*GAYE?"
+  ],
+  "hi": [
+   "3 आदमी",
+   "कहाँ",
+   "*गए?"
   ]
  },
  "franklin-two-ships-that-vanished": {
@@ -69,6 +109,24 @@
    "129 AADMI",
    "2 JAHAZ",
    "*GHAYAB"
+  ],
+  "hi": [
+   "129 आदमी",
+   "2 जहाज़",
+   "*ग़ायब"
+  ]
+ },
+ "khewra-salt-mine-secret": {
+  "tag": "KHEWRA",
+  "lines": [
+   "PAHAAR MEIN",
+   "NAMAK KA",
+   "*SHEHAR"
+  ],
+  "hi": [
+   "पहाड़ में",
+   "नमक का",
+   "*शहर"
   ]
  },
  "kodak-invented-its-own-end": {
@@ -77,14 +135,24 @@
    "APNI HI",
    "IJAAD NE",
    "*DUBO DIYA"
+  ],
+  "hi": [
+   "अपनी ही",
+   "ईजाद ने",
+   "*डुबो दिया"
   ]
  },
- "krakatoa-loudest-sound-4": {
-  "tag": "KRAKATOA 1883",
+ "koh-i-noor-boy-king": {
+  "tag": "KOH-I-NOOR",
   "lines": [
-   "SAB SE",
-   "OONCHI",
-   "*AWAAZ"
+   "10 SAAL KE",
+   "BACHE SE",
+   "*CHHEENA"
+  ],
+  "hi": [
+   "10 साल के",
+   "बच्चे से",
+   "*छीना गया"
   ]
  },
  "krakatoa-loudest-sound": {
@@ -93,6 +161,24 @@
    "SAB SE",
    "OONCHI",
    "*AWAAZ"
+  ],
+  "hi": [
+   "सब से",
+   "ऊँची",
+   "*आवाज़"
+  ]
+ },
+ "krakatoa-loudest-sound-4": {
+  "tag": "KRAKATOA 1883",
+  "lines": [
+   "SAB SE",
+   "OONCHI",
+   "*AWAAZ"
+  ],
+  "hi": [
+   "सब से",
+   "ऊँची",
+   "*आवाज़"
   ]
  },
  "lake-vostok-hidden-lake": {
@@ -101,6 +187,11 @@
    "4 KM",
    "BARAF KE",
    "*NEECHE"
+  ],
+  "hi": [
+   "4 KM",
+   "बर्फ़ के",
+   "*नीचे"
   ]
  },
  "mary-celeste-ghost-ship": {
@@ -109,6 +200,11 @@
    "JAHAZ MILA",
    "LOG KAHAN",
    "*GAYE?"
+  ],
+  "hi": [
+   "जहाज़ मिला",
+   "लोग कहाँ",
+   "*गए?"
   ]
  },
  "mohenjo-daro-water-city": {
@@ -117,6 +213,24 @@
    "PURA",
    "SHEHAR",
    "*KHALI?"
+  ],
+  "hi": [
+   "पूरा",
+   "शहर",
+   "*ख़ाली?"
+  ]
+ },
+ "roopkund-lake-of-skeletons": {
+  "tag": "ROOPKUND",
+  "lines": [
+   "JHEEL MEIN",
+   "300 LOGON KI",
+   "*HADDIYAN"
+  ],
+  "hi": [
+   "झील में",
+   "300 लोगों की",
+   "*हड्डियाँ"
   ]
  },
  "seeing-the-unseeable-black-holes": {
@@ -125,6 +239,11 @@
    "ANDEKHI",
    "CHEEZ KI",
    "*TASVEER"
+  ],
+  "hi": [
+   "अनदेखी",
+   "चीज़ की",
+   "*तस्वीर"
   ]
  },
  "shackleton-endurance-survival": {
@@ -133,6 +252,11 @@
    "28 AADMI",
    "BARAF MEIN",
    "*PHANSE"
+  ],
+  "hi": [
+   "28 आदमी",
+   "बर्फ़ में",
+   "*फँसे"
   ]
  },
  "son-doong-cave-with-a-jungle": {
@@ -141,6 +265,11 @@
    "GUFA KE",
    "ANDAR",
    "*JUNGLE"
+  ],
+  "hi": [
+   "गुफ़ा के",
+   "अंदर",
+   "*जंगल"
   ]
  },
  "terracotta-army-under-a-farm": {
@@ -149,6 +278,11 @@
    "KHET KE",
    "NEECHE",
    "*8,000 FAUJI"
+  ],
+  "hi": [
+   "खेत के",
+   "नीचे",
+   "*8,000 फ़ौजी"
   ]
  },
  "thai-cave-thirteen-lives": {
@@ -157,6 +291,11 @@
    "GUFA MEIN",
    "PHANSE",
    "*12 BACHCHE"
+  ],
+  "hi": [
+   "गुफ़ा में",
+   "फँसे",
+   "*12 बच्चे"
   ]
  },
  "the-day-the-dinosaurs-died": {
@@ -165,6 +304,11 @@
    "ZINDAGI KA",
    "AAKHRI",
    "*DIN"
+  ],
+  "hi": [
+   "ज़िंदगी का",
+   "आख़िरी",
+   "*दिन"
   ]
  },
  "the-man-who-stole-tea": {
@@ -173,6 +317,11 @@
    "CHEEN KA",
    "RAAZ KISNE",
    "*CHURAYA?"
+  ],
+  "hi": [
+   "चीन का",
+   "राज़ किसने",
+   "*चुराया?"
   ]
  },
  "titanic-the-last-night": {
@@ -181,6 +330,11 @@
    "WO",
    "AAKHRI",
    "*RAAT"
+  ],
+  "hi": [
+   "वो",
+   "आख़िरी",
+   "*रात"
   ]
  },
  "tulip-mania-five-houses": {
@@ -189,6 +343,11 @@
    "1 PHOOL",
    "KI QEEMAT",
    "*5 GHAR"
+  ],
+  "hi": [
+   "1 फूल",
+   "की क़ीमत",
+   "*5 घर"
   ]
  },
  "voyager-1-one-light-day-away": {
@@ -197,6 +356,11 @@
    "INSAAN KI",
    "SAB SE DOOR",
    "*CHEEZ"
+  ],
+  "hi": [
+   "इंसान की",
+   "सब से दूर",
+   "*चीज़"
   ]
  }
 }

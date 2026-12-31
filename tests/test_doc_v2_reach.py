@@ -116,6 +116,18 @@ class Reach(unittest.TestCase):
     def test_poster_words_are_short_or_the_whole_title(self):
         self.assertEqual(graphics.poster_words("Lake Vostok: The Lake Buried Under 4 km of Ice"), "4 KM UNDER ICE\nLake Vostok"); self.assertEqual(graphics.poster_words("The Bridge That Fell in a Storm at Night"), "The Bridge That Fell in a Storm at Night")
 
+    def test_a_cover_can_carry_hindi_letters_and_prefers_a_face(self):
+        import json, tempfile
+        from unittest import mock
+        words = json.loads(Path("data/doc_v2/covers.json").read_text()); self.assertTrue(all(x["hi"][-1].startswith("*") and len(x["hi"]) == len(x["lines"]) for x in words.values()))
+        self.assertEqual({p.stem for p in Path("data/doc_v2/packs").glob("*.json")} - set(words), set(), "every waiting script has cover words")
+        pack = {"id": "new-one", "subject": "Dalda", "title_hi": "डालडा कैसे हर घर पहुँचा?", "title_en": "Dalda: How It Won"}; real = Path.read_text
+        for on in (True, False):
+            with mock.patch.object(Path, "read_text", lambda s, *a, **k: json.dumps({"cover_hindi": on}) if s.name == "new_look.json" else real(s, *a, **k)):
+                got = [graphics.cover_words({"id": "kodak-invented-its-own-end"}, "x")[0], graphics.cover_words(pack, pack["title_en"])[0]]; self.assertEqual([any("\u0900" <= c <= "\u097f" for c in "".join(g)) for g in got], [on, on])
+        shots = [{"scene": "workshop", "frames": 72, "params": {}}, {"scene": "workshop", "frames": 72, "params": {"person": {"who": "engineer", "how": "front"}}}]
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(graphics.subprocess, "run"), mock.patch.object(graphics.Image, "open"), mock.patch.object(graphics, "striking", return_value=50.0): self.assertGreater(graphics.best_moment(Path("x"), {"shots": shots, "fps": 24}, Path(d), 0, 6, cover=True), 3)
+
     def test_every_script_has_a_cover_that_can_be_read_on_a_phone(self):
         from PIL import Image
         packs = [json.loads(p.read_text(encoding="utf-8")) for p in Path("data/doc_v2/packs").glob("*.json")]
