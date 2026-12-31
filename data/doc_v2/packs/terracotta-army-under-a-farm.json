@@ -138,6 +138,11 @@
      "ur": "آٹھ ہزار سپاہی۔ دو ہزار سال سے، اندھیرے میں، ایک order کے انتظار میں۔",
      "en": "Eight thousand soldiers. For two thousand years, in the dark, as if waiting for an order.",
      "hi": "आठ हज़ार सिपाही। दो हज़ार साल से, अँधेरे में, एक ऑर्डर के इंतज़ार में।"
+    },
+    {
+     "ur": "اور ان کے پیچھے ایک دروازہ ہے جسے آج تک کسی نے نہیں کھولا۔ ڈر صرف چار منٹ کا ہے۔",
+     "en": "And behind them is a door that nobody has opened to this day. The fear is of just four minutes.",
+     "hi": "और उनके पीछे एक दरवाज़ा है जिसे आज तक किसी ने नहीं खोला। डर सिर्फ़ चार मिनट का है।"
     }
    ],
    "shots": [
@@ -727,5 +732,31 @@
  "origin": "curated",
  "replaces": "",
  "subject": "Terracotta Army",
- "priority": 3
+ "priority": 3,
+ "cast": [
+  {
+   "name": "Yang",
+   "who": "villager"
+  },
+  {
+   "name": "Zhao",
+   "who": "commander"
+  },
+  {
+   "name": "reporter",
+   "who": ""
+  },
+  {
+   "name": "emperor",
+   "who": ""
+  },
+  {
+   "name": "Huang",
+   "who": ""
+  },
+  {
+   "name": "boy",
+   "who": ""
+  }
+ ]
 }

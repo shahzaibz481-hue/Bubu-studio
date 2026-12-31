@@ -878,4 +878,8 @@ def build(shot: dict[str, Any], frames: int, fps: int, width: int, height: int, 
     for o in bpy.data.objects:
         for k in o.constraints: k.target = st.cam
     if (shot.get("params") or {}).get("fine"): from documentary_v2 import finer; finer.apply(st)          # the finer picture: only where a film asks for it
+    if st.p.get("person") or st.p.get("strike"):
+        from documentary_v2 import drama
+        if st.p.get("strike"): drama.strike(st)
+        if st.p.get("person"): drama.person(st)          # last: the actor stands in the finished place
     return st

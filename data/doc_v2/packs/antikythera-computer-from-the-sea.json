@@ -136,6 +136,11 @@
      "ur": "اور جب وہ اوپر آیا، تو اس کے ہاتھ میں ایک اور ہاتھ تھا۔ bronze کا۔",
      "en": "And when he came up, in his hand was another arm. It was made of bronze.",
      "hi": "और जब वो ऊपर आया, तो उसके हाथ में एक और हाथ था। ब्रॉन्ज़ का।"
+    },
+    {
+     "ur": "لیکن اس جہاز کی سب سے بڑی چیز وہ نہیں تھی۔ وہ ایک گندا سا پتھر تھا، جس میں کچھ ایسا تھا جو وہاں ہونا ہی نہیں چاہیے تھا۔",
+     "en": "But that was not the greatest thing on that ship. It was a dirty lump, and in it was something that should not have been there at all.",
+     "hi": "लेकिन उस जहाज़ की सबसे बड़ी चीज़ वो नहीं थी। वो एक गंदा सा पत्थर था, जिसमें कुछ ऐसा था जो वहाँ होना ही नहीं चाहिए था।"
     }
    ],
    "shots": [
@@ -715,5 +720,23 @@
  "origin": "curated",
  "replaces": "",
  "subject": "Antikythera Mechanism",
- "priority": 3
+ "priority": 3,
+ "cast": [
+  {
+   "name": "Price",
+   "who": "commander"
+  },
+  {
+   "name": "Elias",
+   "who": ""
+  },
+  {
+   "name": "Stais",
+   "who": ""
+  },
+  {
+   "name": "captain",
+   "who": ""
+  }
+ ]
 }

@@ -137,6 +137,13 @@ class Actor:
         elif clear: shade = _node(T, "MixShader", {0: pic.outputs[1], 1: _node(T, "MixShader", {0: .05, 1: _node(T, "BsdfTransparent").outputs[0], 2: _node(T, "BsdfGlossy", {"Roughness": .02}).outputs[0]}).outputs[0], 2: shade}).outputs[0]
         T.links.new(shade, end.inputs[0]); return m
 
+    def skin(self, k: float) -> None:
+        """An actor made smaller: light goes less far into the skin, and pores are finer."""
+        for o in self.meshes.values():
+            for n in o.active_material.node_tree.nodes:
+                if n.type == "BSDF_PRINCIPLED": n.inputs["Subsurface Scale"].default_value *= k
+                elif n.type == "BUMP": n.inputs["Distance"].default_value *= k
+
     def move(self, t: float, u: float) -> None:
         d = self.play(t); m = self.body.moves; pose = d.get("pose", "standing01"); q = m.poses[pose] if isinstance(pose, str) else pose
         if (w := d.get("walk")) is not None: k = (w % 1) * (len(m.walk) - 1); i = int(k); a, b = m.walk[i].astype("f8"), m.walk[min(i + 1, len(m.walk) - 1)].astype("f8"); b = np.where((a * b).sum(-1, keepdims=True) < 0, -b, b); q = a + (b - a) * (k - i); q = q / np.linalg.norm(q, axis=-1, keepdims=True)

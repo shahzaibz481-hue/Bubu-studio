@@ -145,6 +145,11 @@
      "ur": "راستہ صرف ایک آدمی نے دیکھا تھا، اور وہ بھول چکا تھا۔",
      "en": "Only one man had seen the way, and he had forgotten it.",
      "hi": "रास्ता सिर्फ़ एक आदमी ने देखा था, और वो भूल चुका था।"
+    },
+    {
+     "ur": "اور غار کے آخر میں ایک دیوار تھی۔ اس کے پیچھے کیا تھا، یہ کوئی نہیں جانتا تھا۔",
+     "en": "And deep in the cave there was a wall. What lay behind it, nobody knew.",
+     "hi": "और ग़ार के आख़िर में एक दीवार थी। उसके पीछे क्या था, ये कोई नहीं जानता था।"
     }
    ],
    "shots": [
@@ -749,5 +754,11 @@
  "origin": "curated",
  "replaces": "",
  "subject": "Son Doong Cave",
- "priority": 3
+ "priority": 3,
+ "cast": [
+  {
+   "name": "Khanh",
+   "who": "villager"
+  }
+ ]
 }

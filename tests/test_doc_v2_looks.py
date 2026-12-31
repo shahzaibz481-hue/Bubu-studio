@@ -95,7 +95,7 @@ class LooksTest(unittest.TestCase):
 
     def test_every_place_exists_and_has_the_cameras_it_promises(self):
         import re
-        code = Path("documentary_v2/scenes_story.py").read_text() + Path("documentary_v2/scenes.py").read_text()
+        code = Path("documentary_v2/scenes_story.py").read_text() + Path("documentary_v2/scenes.py").read_text() + Path("documentary_v2/drama.py").read_text()
         for name in places.PLACES:
             scene = places.split(name)[0]; self.assertIn(scene, packs.SCENE_NAMES)
             if scene == "desert_drive": continue          # its four cameras ride along, see cinema.py

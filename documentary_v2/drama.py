@@ -197,4 +197,83 @@ def control_face(s: Any) -> None:
     film(s, [f + Vector((-.55, -1.25, .02)), f + Vector((-.22, -.88, .0))], [f + Vector((.08, 0, -.05)), f + Vector((.05, 0, -.02))], 44, 1.8, lambda: Vector(a.place("head")) + Vector((0, -.12, .05)), None, .006)
 
 
-SCENES = {"cabin": cabin, "blast": blast, "control_face": control_face}
+# ---------- a person in any place of a film
+STANDS = {"front": (24, 1.45, 1.16, 40), "side": (62, 1.30, 1.06, 42), "behind": (152, 1.50, 1.75, 34)}          # turned away from the lens by, first and last distance, lens
+
+
+def person(s: Any) -> None:
+    """Somebody stands in this place, close to the lens, and the place lies behind them out of focus. `params.person`: who, feel, was (the feeling before), how (front, side, behind), left.
+
+    Works in every scene: the free space in front of the scene's own camera is measured, and the actor and the lens are made as small as that space asks for."""
+    import bpy
+    p = s.p["person"]; how = p.get("how", "front"); off, near, far, lens = STANDS[how]; T = (s.frames - 1) / s.fps; s.update((s.frames - 1) // 2); eye = s.cam.matrix_world.translation.copy(); d = s.cam.matrix_world.to_3x3() @ Vector((0, 0, -1)); flat = Vector((d.x, d.y, 0)); flat = flat.normalized() if flat.length > .05 else Vector((0, 1, 0))
+    pitch = max(-.16, min(.14, math.atan2(d.z, Vector((d.x, d.y)).length))); d = flat * math.cos(pitch) + Vector((0, 0, math.sin(pitch))); right = d.cross(Vector((0, 0, 1))).normalized(); up = right.cross(d); g = bpy.context.evaluated_depsgraph_get(); w, h = (.36, .62) if s.portrait else (.62, .36); free = 1e9
+    for i in range(-3, 4):
+        for j in range(-3, 4):
+            ok, at, *_ = s.scene.ray_cast(g, eye, (d + right * (w * i / 3) + up * (h * j / 3)).normalized()); free = min(free, (at - eye).dot(d)) if ok else free
+    k = max(.02, min(1.0, free / 2.3)); side = (-1 if p.get("left") else 1) * (0 if s.portrait else .26 if how != "behind" else .32); turn = math.degrees(math.atan2(-flat.x, flat.y)) + off * (-1 if side > 0 else 1); feel, was = (actors.mix(actors.FEELS["calm"], actors.FEELS[p.get(n, "calm")], .62 if p.get(n) == "resolve" else .85) for n in ("feel", "was")); bright = .5 if s.sky_name and s.sky_name != "night" else .75; look = -1 if side > 0 else 1; cut = min(1.1, T * .35)
+    def play(t: float) -> dict:
+        q = smooth(min(1, max(0, (t - cut) / .8))); b = max(0, 1 - abs(t - cut) / .09); return {"pose": "standing01", "feel": actors.mix(was, feel, q), "gaze": (look * (14 - 10 * q), -5 + 6 * q), "blink": b if abs(t - cut) < .3 else None, "turn": {"neck01": (4 - 5 * q, 0, look * (3 - 6 * q)), "head": (7 - 9 * q, look * 2 * q, look * (6 - 14 * q)), "spine03": (1.5 * math.sin(t * .9), 0, look * 2 * q)}}
+    a = actors.Actor(s, p.get("who", "engineer"), (0, 0, 0), turn, play, k); a.skin(k); goal = eye + d * (1.3 * k); a.root.location = goal - Vector(a.place("head")); f = goal + up * (.05 * k) - d * (.08 * k); s.scene.camera = None
+    at = lambda x, y, z: f + right * (x * k) + up * (y * k) + d * (z * k)
+    for place, power, colour, size in ((at(-look * .9, .6, -1.0), 13, (1, .87, .70), .6), (at(look * 1.0, -.1, -.6), 9, (.45, .68, 1), .7), (at(look * .5, .8, 1.0), 30, (.72, .85, 1), .5)): area(s, place, f, power * bright * k * k, colour, size * k)
+    aim = lambda x: at(-side * x, -.07 if how != "behind" else -.18, 0); s.cam.name = "Place"; film(s, [at(-side, .02, -near), at(-side * .85, -.01, -far)], [aim(1), aim(.8)], lens, (2.0 if how != "behind" else 2.8) / k, lambda: Vector(a.place("head")) - d * (.11 * k), [(p["blow"], .8)] if p.get("blow") is not None else None, .005)
+
+
+FIRE = {"ocean_ship", "airplane", "rocket", "factory", "train", "castle", "modern_city"}          # places outside, where something can blow up
+
+
+def strike(s: Any) -> None:
+    """The picture is knocked at `params.strike.at` seconds; with `fire`, something bursts where the camera looks."""
+    import bpy
+    p = s.p["strike"]; at = p.get("at", .5); cam = s.cam; s.update((s.frames - 1) // 2); g = bpy.context.evaluated_depsgraph_get(); eye = cam.matrix_world.translation.copy(); d = cam.matrix_world.to_3x3() @ Vector((0, 0, -1)); right = d.cross(Vector((0, 0, 1))).normalized(); up = right.cross(d); ok, r, best = False, 0, 9
+    for i in range(-6, 7):          # what stands nearest to the middle of the picture, and stands out from what is behind it
+        for j in range(-4, 5):
+            hit_, at_, normal, _, thing, _ = s.scene.ray_cast(g, eye, (d + right * i * .06 + up * j * .06).normalized())
+            if hit_ and abs(normal.z) < .75 and (away := math.hypot(i, j) * .1) < best: ok, spot, r, best = True, at_, (at_ - eye).length, away
+    if p.get("fire") and ok: fireball(s, spot - d * (r * .04), at, r * .16); sparks(s, spot - d * (r * .04), at, 60, r * .35, None, tuple(-d))
+    def shake(t: float, u: float) -> None:
+        throw, roll = hit(t, [(at, p.get("force", .7))]); cam.location = cam.location + throw * r * .012 if r else cam.location
+        if cam.rotation_mode == "QUATERNION": q = cam.rotation_quaternion.copy(); q.rotate(_roll(q @ Vector((0, 0, -1)), roll * .06)); cam.rotation_quaternion = q
+    s.late.append(shake)
+
+
+# ---------- the bench where the first digital camera was put together
+def tv_picture() -> Any:
+    """A head and shoulders in 100 by 100 grey dots: hair and shoulders are there, the face is only static."""
+    import bpy
+    rng = np.random.default_rng(1975); y, x = np.mgrid[0:100, 0:100] / 99.0; g = .62 + .10 * x; body = ((x - .5) / .40) ** 2 + ((y - 1.02) / .34) ** 2 < 1; hair = ((x - .5) / .205) ** 2 + ((y - .40) / .27) ** 2 < 1; face = ((x - .5) / .135) ** 2 + ((y - .44) / .19) ** 2 < 1; g[body] = .20; g[hair] = .07; noise = rng.random((100, 100)); g[face] = noise[face]; g = np.clip(np.round((g + (noise - .5) * .10) * 15) / 15, 0, 1)
+    im = bpy.data.images.new("first_picture", 100, 100); a = np.ones((100, 100, 4), "f4"); a[..., :3] = g[::-1, :, None] * np.array((.80, .92, 1.0)); im.pixels.foreach_set(a.ravel()); im.pack(); return im
+
+
+def workshop(s: Any) -> None:
+    """A blue box with a lens, a cassette that turns while a picture is saved, and a television on which it appears line by line."""
+    import bpy
+    _studio(s, (.008, .008, .012)); wood, dark, steel, blue, board, brass, cream = s.mat("bench", (.30, .17, .09), rough=.45, vary=.3, scale=1.2, bump=.12), s.mat("black", (.025, .025, .03), rough=.45), s.mat("steel", (.62, .64, .66), rough=.28, metal=.9), s.mat("blue", (.05, .17, .42), rough=.38, vary=.12, scale=3), s.mat("board", (.04, .22, .10), rough=.5), s.mat("brass", (.75, .52, .16), rough=.35, metal=1), s.mat("cream", (.72, .67, .55), rough=.6); rng = s.rng
+    s.box((0, 0, -.06), (6.4, 2.6, .12), wood); s.box((0, 1.75, 1.5), (9, .1, 4), s.mat("wall", (.10, .115, .12), rough=.9, vary=.15)); s.box((0, 1.66, 1.55), (3.6, .05, 1.3), s.mat("peg", (.36, .25, .15), rough=.9))
+    for i in range(12): x = -1.6 + i * .29; h = rng.uniform(.28, .62); s.cyl((x, 1.58, 2.02), (x, 1.58, 2.02 - h), .016, steel, seg=8); s.cyl((x, 1.58, 2.02 - h), (x, 1.58, 1.86 - h), .034, s.mat(f"grip{i % 3}", ((.60, .08, .05), (.70, .45, .05), (.05, .05, .06))[i % 3], rough=.5), seg=10)
+    cam = s.empty((-.55, 0, 0)); cam.rotation_euler.z = -.16          # the camera
+    s.box((0, 0, .50), (.74, .56, .66), blue, parent=cam); [s.box((d * .39, e * .30, .46), (.035, .035, .92), steel, parent=cam) for d in (-1, 1) for e in (-1, 1)]; [s.box((0, e * .30, z), (.80, .035, .035), steel, parent=cam) for e in (-1, 1) for z in (.05, .90)]
+    s.cyl((-.10, -.28, .60), (-.10, -.44, .60), .135, dark, seg=36, parent=cam); s.cyl((-.10, -.44, .60), (-.10, -.50, .60), .150, steel, seg=36, parent=cam); s.cyl((-.10, -.47, .60), (-.10, -.512, .60), .118, dark, seg=36, parent=cam); o = s.ball((-.10, -.47, .60), .115, s.mat("glass", (.05, .02, .09), rough=.03, coat=True), 32, cam); o.scale.y = .45; s.box((.20, -.29, .72), (.17, .02, .10), cream, parent=cam); s.cyl((.20, -.29, .42), (.20, -.325, .42), .035, s.mat("press", (.65, .05, .04), rough=.35), seg=20, parent=cam)
+    s.box((.385, .02, .55), (.05, .40, .30), cream, parent=cam); s.box((.415, .02, .56), (.02, .30, .19), dark, parent=cam); reels = []          # the cassette on its side
+    for e in (-1, 1):
+        r = s.empty((.432, .02 + e * .072, .565)); r.parent = cam; r.rotation_euler.y = math.pi / 2; s.lathe([(.001, 0), (.047 if e < 0 else .031, 0), (.047 if e < 0 else .031, .012), (.001, .012)], s.mat("tape", (.10, .055, .035), rough=.35), (0, 0, 0), 28, r); [s.box((.017 * math.cos(q * TAU / 6), .017 * math.sin(q * TAU / 6), .016), (.010, .005, .012), cream, q * TAU / 6, r) for q in range(6)]; reels.append(r)
+    lamp = s.glow("saving", (1, .10, .04), 6); s.ball((.418, .17, .66), .012, lamp, 12, cam); s.on(lambda t, u: ([setattr(r.rotation_euler, "x", 0) or setattr(r, "rotation_mode", "ZYX") or setattr(r.rotation_euler, "z", -t * 2.4) for r in reels], setattr(lamp.node_tree.nodes["Emission"].inputs[1], "default_value", 9 if t % .8 < .5 else .4)))
+    for k in range(5): z = .30 + k * .10; s.box((.05, .34, z), (.60, .05, .07), board, parent=cam); [s.box((-.20 + q * .07, .37, z), (.045, .015, .03), dark, parent=cam) for q in range(8)]
+    for i in range(16): s.cyl((.12 + (i % 8) * .075, -.72 + (i // 8) * .09, .032), (.12 + (i % 8) * .075 + .001, -.66 + (i // 8) * .09, .032), .030, s.mat("cell", (.05, .05, .06), rough=.35), seg=12); s.cyl((.12 + (i % 8) * .075, -.745 + (i // 8) * .09, .032), (.12 + (i % 8) * .075, -.72 + (i // 8) * .09, .032), .030, brass, seg=12)
+    tv = s.empty((1.15, .35, 0)); tv.rotation_euler.z = -.24; s.box((0, 0, .52), (1.10, .70, .92), s.mat("cabinet", (.20, .10, .05), rough=.4, vary=.3), parent=tv); s.box((-.12, -.36, .54), (.80, .03, .74), dark, parent=tv)          # the television
+    m = bpy.data.materials.new("tv"); m.use_nodes = True; T = m.node_tree; T.nodes.clear(); i = T.nodes.new("ShaderNodeTexImage"); i.image, i.interpolation = tv_picture(), "Closest"; e = T.nodes.new("ShaderNodeEmission"); e.inputs[1].default_value = 1.5; T.links.new(i.outputs[0], e.inputs[0]); T.links.new(e.outputs[0], T.nodes.new("ShaderNodeOutputMaterial").inputs[0])
+    me = bpy.data.meshes.new("tube"); me.from_pydata([(-.36, 0, -.33), (.36, 0, -.33), (.36, 0, .33), (-.36, 0, .33)], [], [(0, 1, 2, 3)]); uv = me.uv_layers.new(name="uv"); uv.data.foreach_set("uv", [0, 0, 1, 0, 1, 1, 0, 1]); me.materials.append(m); o = s.link(bpy.data.objects.new("tube", me)); o.location, o.parent = (-.12, -.382, .54), tv
+    cover, line = s.box((0, 0, 0), (.722, .004, .66), s.mat("unlit", (.012, .016, .018), rough=.12), parent=tv), s.box((0, 0, 0), (.72, .005, .007), s.glow("scan", (.7, .95, 1), 5), parent=tv)
+    def appear(t: float, u: float) -> None:
+        k = min(1, max(0, (u - .06) / .60)) if int(s.shot.get("cam", 0)) % 9 == 2 else 1; h = .66 * (1 - k); cover.scale.z = max(.0005, 1 - k); cover.location = (-.12, -.386, .21 + h / 2); line.location = (-.12, -.388, .21 + h); line.hide_render = k >= 1 or k <= 0
+    s.on(appear); [s.cyl((.40, -.35, z), (.40, -.40, z), .045, steel, seg=20, parent=tv) for z in (.76, .60)]; [s.box((.40, -.36, .20 + q * .035), (.17, .02, .012), dark, parent=tv) for q in range(7)]; s.path([(-.17, .10, .30), (.15, .55, .03), (.55, .60, .03), (.80, .45, .20)], .012, dark)
+    for q in range(26): x, y = rng.choice((rng.uniform(-2.6, -1.25), rng.uniform(.05, .55))), rng.uniform(-.95, .5); (abs(x) < 1.2 and y > -.55) or s.box((x, y, .012), (rng.uniform(.02, .07), rng.uniform(.015, .05), .022), rng.choice((board, dark, steel, brass, cream)), rng.random() * 3)
+    s.box((-1.95, .75, .42), (.85, .5, .8), cream); s.cyl((-2.08, .49, .52), (-2.08, .47, .52), .235, dark, seg=36); wave = s.glow("wave", (.15, 1, .42), 5); w = [s.ball((0, 0, 0), .012, wave, 6) for _ in range(34)]; s.on(lambda t, u: [setattr(q, "location", (-2.27 + n * .0115, .462, .52 + .09 * math.sin(n * .42 + t * 7) * math.exp(-((n - 17) / 13) ** 2))) for n, q in enumerate(w)]); [s.cyl((-1.70, .50, z), (-1.70, .465, z), .035, dark, seg=16) for z in (.35, .50, .65)]
+    area(s, (-1.9, -1.7, 2.6), (-.4, 0, .4), 60, (1, .76, .48), .9); area(s, (2.6, -2.2, 1.8), (.3, 0, .4), 34, (.45, .66, 1), 1.4); area(s, (0, 1.2, 2.9), (0, 1.6, 1.4), 26, (1, .80, .55), 1.0); area(s, (-1.4, 1.2, 1.5), (-.5, 0, .7), 22, (.60, .80, 1), .6)
+    s.pick([([(-1.75, -2.35, 1.10), (-1.05, -1.85, .85)], [(-.35, 0, .52), (-.55, -.1, .56)], 34), ([(.95, -1.25, .95), (.42, -.78, .74)], [(-.12, .02, .54), (-.14, .05, .56)], 38), ([(.05, -2.05, .95), (.72, -1.25, .66)], [(.92, 0, .52), (.99, 0, .54)], 36),
+            ([(1.75, -1.75, .60), (1.35, -1.55, .42)], [(.36, -.55, .10), (.40, -.50, .16)], 40), ([(-2.55, -1.55, 1.05), (-2.25, -1.05, .82)], [(-1.55, .75, .62), (-1.75, .70, .56)], 36), ([(-1.30, -1.30, .72), (-.98, -1.12, .66)], [(-.62, -.40, .58), (-.64, -.42, .60)], 46),
+            ([(2.70, -2.10, 1.25), (1.85, -2.35, 1.05)], [(.30, .10, .50), (.20, .10, .52)], 32), ([(-.35, -1.30, 2.05), (.25, -1.20, 1.85)], [(-.10, -.15, .25), (.25, -.20, .20)], 32), ([(.30, -1.70, .22), (.05, -1.45, .34)], [(.45, .10, .52), (.20, .10, .50)], 34)])
+
+
+SCENES = {"cabin": cabin, "blast": blast, "control_face": control_face, "workshop": workshop}

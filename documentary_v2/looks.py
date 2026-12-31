@@ -18,7 +18,7 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import unquote
 
-from documentary_v2 import finer, imagery, packs, places, relief
+from documentary_v2 import casting, finer, imagery, packs, places, relief
 
 REST = 8                 # films before a ready-made scene may come back
 KEEP = 150               # films remembered
@@ -181,22 +181,23 @@ def dress(pack: dict[str, Any], bundle: Path, remembered: list[dict[str, Any]], 
         for j in [j for j, x in enumerate(row) if x is None and (c, j) not in given]:
             near_by = {row[k]["scene"] for k in (j - 1, j + 1) if 0 <= k < len(row) and row[k]}; names = sorted((n for _, n in places.fitting(texts[c], film) if new_places or places.split(n)[0] in places.OLD_LOOK), key=lambda n: (places.split(n)[0] in near_by, -places.hits(n, said[c, j]), uses.get(n, 0)))
             row[j] = next((x for avoid in (taken, mine) for n in names if (x := place(said[c, j], n, {}, avoid))), None)
-    shown = rooms = 0; last = ""; as_seen: set[tuple[str, str]] = set()
+    words_of: list[list[str]] = []; shown = rooms = 0; last = ""; as_seen: set[tuple[str, str]] = set()
     for c, (sec, row) in enumerate(zip(sections, plans)):
-        shots = []
+        shots = []; told_with: list[str] = []
         for j, x in enumerate(row):
             if x is None and (c, j) in given:
                 p, closer = given[c, j]; way = "pic_depth" if j == 0 or shown % 5 in (0, 3) or closer else ways[rooms % 2]; way = "pic_depth" if way == last and way != "pic_depth" else way; upright = c < len(out["chapters"]) and p.get("ratio", 1.5) < 1.15 and not closer; way = next((w for w in ways if w not in (last, "pic_tiles")), "pic_hall") if upright else way; file = p["detail"] if closer else p["file"];      # a wide shot of an upright picture would cut off heads: it is hung up or laid down whole
                 order = [way, *(w for w in ("pic_depth", *ways, "pic_hall", "pic_wall", "pic_table", "pic_tiles") if j or w != "pic_tiles")]; way = next((w for w in order if (w, file) not in as_seen), way); as_seen.add((way, file)); others = [q["file"] for q in sorted(pics, key=lambda q: -len(set(q["words"]) & imagery.stems(texts[c]))) if q is not p and not q.get("thing")][:4]
                 x = {"scene": way, "cam": (turns[1] + shown) % 3, "weight": 1.0, "params": {"file": f"look/{file}", "credit": p["credit"], "tone": [round(v, 3) for v in mid], "mood": mood, **({"hook": True} if j == 0 and (c == 0 or c >= len(out["chapters"])) else {}), **({"blast": True} if loud[c] and shown % 3 == 1 else {}), **({"more": [f"look/{o}" for o in others]} if way in ("pic_wall", "pic_table", "pic_hall") else {})}}; shown += 1; rooms += way != "pic_depth"
             if x is not None and fine and places.modelled(x) and x["scene"] not in packs.DATA_SCENES: x = {**x, "params": {**(x.get("params") or {}), "fine": (w := finer.told(x["scene"], said[c, j])), **({"sky": h} if x["scene"] in finer.OPEN and places.has_sky(places.name_of(x)) and (h := "night" if finer.DARK.search(texts[c]) else finer.hour(said[c, j])) else {})}}      # weather only while it is spoken of; night for a whole chapter that plays at night
-            if x is not None: shots.append({**x, "at": round(places.beats(sec["lines"], SHOTS["main"])[j][0], 3)}); last = x["scene"]
+            if x is not None: shots.append({**x, "at": round(places.beats(sec["lines"], SHOTS["main"])[j][0], 3)}); told_with.append(said[c, j]); last = x["scene"]
         while len(shots) < 3:            # too few pictures: the landscape from another side, then the scenes the script asked for
             extra = earth(c) if landed < 9 else None; asked = [s for s in sec["shots"] if s["scene"] not in packs.DATA_SCENES and not any(y["scene"] == s["scene"] and y.get("cam") == s.get("cam") for y in shots)]; asked.sort(key=lambda s: (s["scene"] in seen, s["scene"] in [y["scene"] for y in shots]))
             if extra and not any(y["scene"] == "terrain" for y in shots): shots.append(extra)
             elif asked: shots.append(asked[0] if asked[0] not in shots else {**asked[0], "cam": (asked[0].get("cam", 0) + 1) % 3})
             else: break
-        sec["shots"] = shots or sec["shots"]
+        sec["shots"] = shots or sec["shots"]; words_of.append(told_with)
+    if fine and casting.on() and (acted := casting.cast(pack, sections, words_of)): print(f"[look] {acted} shots with a person")
     out["look"] = {"palette": pal[0], "tint": list(pal[4]), "new_places": new_places, **({"fine": True} if fine else {})}; made = [s for sec in sections for s in sec["shots"]]; from_pics = {s["params"]["file"] for s in made if "file" in (s.get("params") or {})}
     shown_pics = [p for p in pics if {f"look/{p['file']}", f"look/{p['detail']}"} & from_pics]; out["pictures"] = [{k: p[k] for k in ("title", "credit", "page")} for p in shown_pics]
     return out, {"pid": pid, "pack_id": pack["id"], "title": pack["title_en"], "palette": pal[0], "ways": "+".join(ways), "scenes": sorted({s["scene"] for s in made} - packs.DATA_SCENES - packs.OWN_SCENES), "pictures": [p["title"] for p in shown_pics], "shots": [[{k: s[k] for k in ("scene", "cam", "weight", "params", "at") if k in s} for s in sec["shots"]] for sec in sections]}
