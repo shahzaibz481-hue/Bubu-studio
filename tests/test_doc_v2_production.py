@@ -260,6 +260,19 @@ class Writer(unittest.TestCase):
         w = Fake(); out = W.mend(w, [{"en": "The big plane touched down on the frozen ground in Gimli.", "quote": ""}], "The jet landed on a racetrack in Gimli and touched down hard.", [], "Gimli Glider", 9)
         self.assertEqual([x["en"] for x in out], ["The big plane touched down on the ground in Gimli."]); self.assertIn("frozen", w.asked.split("not words of the source:")[1])
 
+    def test_one_bad_line_never_costs_the_whole_story(self):
+        line = lambda *t: [{"en": x} for x in t]; c = [{"lines": line("Pilots landed a jet on a racetrack full of campers.", "Both engines had stopped over the frozen lakes.", "A child on a bicycle looked up.", "Nobody screamed.")}, {"lines": line("The racetrack was full of campers when pilots landed the jet.", "Both engines stopped over the lakes, frozen and wide.", "Quintal knew the old base well.", "The front wheel folded.", "The noise was terrible.")}]
+        W.tidy(c); self.assertEqual([x["en"] for x in c[0]["lines"]], ["Pilots landed a jet on a racetrack full of campers.", "A child on a bicycle looked up.", "Nobody screamed."]); self.assertEqual(len(c[1]["lines"]), 4)
+        self.assertTrue({"220", "28", "1500"} <= H.spelt("Two hundred and twenty knots, twenty-eight men, one thousand five hundred miles.")); self.assertEqual(H.fault("Captain ने जहाज़ को 220 knots की speed पर उड़ाया।", "The captain flew the jet at two hundred and twenty knots."), "")
+        self.assertTrue(H.fault("Captain Pearson ने dripstick से fuel tanks check करवाए।", "Captain Pearson had the fuel tanks measured with a dripstick."))
+
+    def test_no_first_line_gives_the_ending_away(self):
+        from documentary_v2 import everyday
+        self.assertIn("ending", everyday.weak_hook({"en": "Tape and cardboard saved three men in space!", "ur": ""})); self.assertEqual(everyday.weak_hook({"en": "A ship for two men, and three are inside. Will they come home?", "ur": ""}), "")
+        for p in packs.load_all(Path(__file__).resolve().parents[1] / "data" / "doc_v2" / "packs"):
+            if p["id"].startswith(("apollo", "krakatoa", "dutch")): continue          # already out
+            for part in [p["chapters"][0], *p["shorts"]]: self.assertEqual(everyday.weak_hook(part["lines"][0]), "", p["id"])
+
     def test_only_lines_with_a_real_quote_become_facts(self):
         parts = [{"text": "The jet glided for 17 minutes without engine power. About 60 people were on board.", "lines": [{"en": "The jet glided for 17 minutes.", "quote": "The jet glided for 17 minutes without engine power"}, {"en": "Nearly 60 people sat inside.", "quote": "About 60 people were on board"}, {"en": "It was the longest glide ever.", "quote": "the longest glide in history"}, {"en": "Now think.", "quote": ""}]}]
         self.assertEqual([(f["claim"], f["status"]) for f in W.sourced(parts, [])], [("The jet glided for 17 minutes.", "established"), ("Nearly 60 people sat inside.", "estimate")]); self.assertEqual(parts[0]["sources"], ["wiki"]); self.assertNotIn("text", parts[0])
