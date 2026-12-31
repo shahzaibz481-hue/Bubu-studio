@@ -130,10 +130,13 @@ def ground(facts: list[dict[str, Any]]) -> str:
     return f"{STYLE}\n\nFACTS, the only things that may be told:\n{show(facts)}\n\n"
 
 
+PICKY = re.compile(r"['\"](a )?(massive|huge|big|giant|small|tiny|suddenly|sudden|slowly|quickly|quietly|silently|silent|quiet|just|only|simply|even|still|finally|now|then|soon|strange|heavy|long|short|cold|dark|deep|high|low|new|old|empty|broken|simple)['\"]", re.I)          # an ordinary word is no invented fact, though the model calls it one
+
+
 def checked(w: Any, lines: list[dict[str, Any]], facts: list[dict[str, Any]]) -> dict[int, str]:
     """Second reading by the model as a strict fact checker; returns only the unsupported lines and what is wrong with them."""
-    r = w.json(ground(facts) + "Now you are a strict fact checker. List every script line that tells something the facts do not support: a person, a motive, a feeling, words somebody said, a cause, a size, a time or an event that is not there, or an exaggeration. These are fine: questions, reflections, comparisons and turns of speech that nobody would take for a report of an event, and simple conclusions from the facts. why: what is not in the facts, in at most 15 words. An empty list means that all is right.\nLINES:\n" + "\n".join(f"{i}. {x['en']}" for i, x in enumerate(lines, 1)), obj(wrong=arr(obj(line={"type": "integer"}, why=STR), 0, len(lines))), temperature=0, max_tokens=700)["wrong"]
-    return {x["line"]: str(x["why"]).strip()[:160] for x in r if 1 <= x["line"] <= len(lines)}
+    r = w.json(ground(facts) + "Now you are a strict fact checker. List every script line that tells something the facts do not support: a person, a motive, a feeling, words somebody said, a cause, a size, a time or an event that is not there, or an exaggeration. These are fine: questions, reflections, comparisons and turns of speech that nobody would take for a report of an event, ordinary adjectives and adverbs (big, suddenly, slowly), and simple conclusions from the facts. why: what is not in the facts, in at most 15 words. An empty list means that all is right.\nLINES:\n" + "\n".join(f"{i}. {x['en']}" for i, x in enumerate(lines, 1)), obj(wrong=arr(obj(line={"type": "integer"}, why=STR), 0, len(lines))), temperature=0, max_tokens=700)["wrong"]
+    return {x["line"]: str(x["why"]).strip()[:160] for x in r if 1 <= x["line"] <= len(lines) and not PICKY.search(str(x["why"]))}
 
 
 def told(line: dict[str, Any], before: list[dict[str, Any]]) -> bool:
@@ -181,13 +184,16 @@ def mend(w: Any, lines: list[dict[str, Any]], facts: list[dict[str, Any]], befor
         good = [x for i, x in enumerate(lines, 1) if i not in faults]; spare = [f for f in untold(own, before + good) if f["claim"] not in hold]
         if faults: log("rewrite:", "; ".join(f"{lines[i - 1]['en']} ({y})" for i, y in faults.items())[:700])
         if not faults or attempt == 3: lines = good; break
+        gone = [i for i in sorted(faults) if faults[i] == "already told"][len(spare):]          # nothing new is left to put there
+        if gone: lines = [x for i, x in enumerate(lines, 1) if i not in gone]; faults = {i - sum(g < i for g in gone): y for i, y in faults.items() if i not in gone}
+        if not faults: break
         bad = sorted(faults); numbered = "\n".join(f"{i}. {'(write this one)' if i in faults else x['en']}" for i, x in enumerate(lines, 1)); wish = iter(spare)
         got = w.json(ground(facts) + f"{hold}\nWhat the listener heard before: {' '.join(x['en'] for x in before[-4:]) or 'nothing'}\nThis part of '{title}':\n{numbered}\n\nWrite the missing lines, in this order, so that each one fits between its neighbours:\n" + "\n".join(f"line {i}: " + (f"tell that {f['claim']}" if (f := next(wish, None)) else "one short plain sentence that follows from the line before") + f". The old one was refused: {lines[i - 1]['en']} ({faults[i]})" for i in bad), obj(lines=arr(LINE, len(bad), len(bad))), temperature=.5 + .1 * attempt, max_tokens=900)["lines"]
         for i, x in zip(bad, got): lines[i - 1] = x
     spare = [f for f in untold(own, before + lines) if f["claim"] not in hold]
     while lo - count(lines) > 6 and spare:      # a verified fact is a true sentence already
         f = spare.pop(0); x = {"en": f["claim"].rstrip(".") + ".", "facts": [f["id"]]}
-        if not line_faults(x, allowed, source) and not told(x, before + lines): at = max(1 if start else 0, len(lines) - 1); lines.insert(min(at, len(lines)), x); log("a fact fills the gap:", x["en"])
+        if not line_faults(x, allowed, source) and not told(x, before + lines): at = len(lines) - 1; at -= at > 0 and asks(lines[at - 1]); lines.insert(min(len(lines), max(1 if start else 0, at)), x); log("a fact fills the gap:", x["en"])
     return lines
 
 

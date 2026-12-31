@@ -21,7 +21,11 @@ MODEL = "https://huggingface.co/unsloth/gemma-4-12B-it-qat-GGUF/resolve/main/gem
 HOME = Path(os.environ.get("DOCV2_LLM_HOME", "/tmp/docv2-llm"))
 URL = "http://127.0.0.1:8080"
 ANSWERS = HOME / "answers"
+PROGRAM = "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-writer-tools/llama.tgz"
 SPARE_COPY = "doc-v2-writer-tools"      # release with llama.tgz and model.gguf in parts of less than 2 GB
+
+
+SMALL = {"LLAMA_ARG_LOAD_MODE": "none", "LLAMA_ARG_MMAP": "0", "LLAMA_ARG_CACHE_RAM": "3072"}      # given as settings, not as options: a version that does not know one goes on without it
 
 
 class OutOfTime(Exception):
@@ -42,17 +46,11 @@ def _get_tool(find_url: Any, out: Path) -> None:
         for part in sorted(folder.glob(f"{out.name}*")): fh.write(part.read_bytes()); part.unlink()
 
 
-def _program_url() -> str:
-    q = urllib.request.Request("https://api.github.com/repos/ggml-org/llama.cpp/releases?per_page=8", headers={"Authorization": f"Bearer {os.environ['GH_TOKEN']}"} if os.environ.get("GH_TOKEN") else {})
-    with urllib.request.urlopen(q, timeout=60) as r: rel = json.load(r)
-    return next(a["browser_download_url"] for x in rel for a in x["assets"] if a["name"].endswith("bin-ubuntu-x64.tar.gz"))
-
-
 def _server_binary() -> Path:
     folder = HOME / "bin"; found = list(folder.rglob("llama-server"))
     if found: return found[0]
     if platform.machine() != "x86_64": raise RuntimeError("the local writer needs an x86-64 machine")
-    folder.mkdir(parents=True, exist_ok=True); _get_tool(_program_url, HOME / "llama.tgz")
+    folder.mkdir(parents=True, exist_ok=True); _get_tool(lambda: PROGRAM, HOME / "llama.tgz")          # the version that was tried with this studio; a newer one may have other options
     with tarfile.open(HOME / "llama.tgz") as t: t.extractall(folder, filter="data")
     return next(iter(folder.rglob("llama-server")))
 
@@ -65,8 +63,8 @@ class Writer:
     def __enter__(self) -> "Writer":
         exe = _server_binary(); model = HOME / "model.gguf"
         if not (HOME / "model.ok").exists(): _get_tool(lambda: MODEL, model); (HOME / "model.ok").touch()
-        # Without --cache-ram the program keeps up to 8 GB of old questions; with the model that is more than GitHub's machine has, and the machine was lost.
-        self.proc = subprocess.Popen([str(exe), "-m", str(model), "-c", "8192", "-np", "1", "--jinja", "--reasoning-budget", "0", "--cache-ram", "1024", "-t", str(os.cpu_count() or 4), "--port", "8080"], stdout=subprocess.DEVNULL, stderr=(HOME / "server.log").open("w"), env={**os.environ, "LD_LIBRARY_PATH": str(exe.parent)})
+        # Without `SMALL` the program holds the model twice and up to 8 GB of old questions: more than GitHub's machine has, and the machine was lost.
+        self.proc = subprocess.Popen([str(exe), "-m", str(model), "-c", "8192", "-np", "1", "--jinja", "--reasoning-budget", "0", "-t", str(os.cpu_count() or 4), "--port", "8080"], stdout=subprocess.DEVNULL, stderr=(HOME / "server.log").open("w"), env={**os.environ, "LD_LIBRARY_PATH": str(exe.parent), **SMALL})
         for _ in range(150):
             try: urllib.request.urlopen(URL + "/health", timeout=3); return self
             except OSError:
