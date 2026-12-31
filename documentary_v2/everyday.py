@@ -19,7 +19,7 @@ def weak_hook(line: dict[str, str]) -> str:
     """The first sentence of a film or Short has to stop the thumb: the surprise first, the date later."""
     if WEAK_START.match(line["en"]): return "a weak beginning; open with the most surprising thing itself, the date and the place come later"
     english = re.split(r"[.?!]", line["en"])[0].split()
-    if len(english) < 5: return "too short to create a clear story hook; use at least 5 plain words"
+    if len(english) < 4: return "too short to create a clear story hook; use at least 4 plain words"
     first = re.split(r"[۔؟!]", line["ur"])[0].split()
     return "too long for a beginning; at most 16 words in the first sentence" if len(first) > 18 else ""
 
