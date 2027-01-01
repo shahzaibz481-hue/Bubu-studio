@@ -582,16 +582,19 @@
     "looked_at": "2026-12-31T09:30:50.573904+00:00"
   },
   "gimli-glider-no-fuel": {
-    "pictures": 4,
+    "pictures": 7,
     "seen": [
       "Terminal building at Winnipeg James Armstrong Richardson International",
       "Montreal, Quebec skyline",
       "C-FNOG - Boeing 787-9 Dreamliner - Air Canada LHR 140423 (cropped)",
-      "PH-1274 Rolladen-Schneider LS-4b"
+      "PH-1274 Rolladen-Schneider LS-4b",
+      "Air Canada Boeing 767 Heathrow",
+      "Air Canada Boeing 767 C-GHPD",
+      "Air Canada Boeing 767 (5596408489)"
     ],
-    "busy": 5,
+    "busy": 1,
     "tries": 0,
-    "looked_at": "2027-01-01T13:37:54.850640+00:00"
+    "looked_at": "2027-01-01T17:52:08.729181+00:00"
   },
   "the-tragic-fate-of-scott-s-polar-expedition": {
     "pictures": 39,
