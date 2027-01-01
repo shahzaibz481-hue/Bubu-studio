@@ -1,0 +1,957 @@
+{
+  "id": "the-tragedy-of-the-mv-sewol-ferry",
+  "subject": "Sinking of MV Sewol",
+  "category_slug": "business-billionaires",
+  "title_en": "The Tragedy of the MV Sewol Ferry",
+  "summary_en": "The documentary explores the catastrophic sinking of the MV Sewol ferry and the systemic failures of the crew and government response. It highlights the harrowing final moments of the students and the enduring legacy of the yellow ribbon.",
+  "keywords": [
+    "Sinking of MV Sewol",
+    "MV Sewol ferry disaster",
+    "South Korea maritime tragedy",
+    "Sewol ferry investigation",
+    "yellow ribbon movement",
+    "South Korean maritime law",
+    "Sewol ferry victims"
+  ],
+  "sources": [
+    {
+      "id": "wiki",
+      "title": "Wikipedia: Sinking of MV Sewol",
+      "url": "https://en.wikipedia.org/wiki/Sinking_of_MV_Sewol"
+    },
+    {
+      "id": "src1",
+      "title": "bbc.com: South Korea Sewol ferry crew go on trial - BBC News",
+      "url": "https://www.bbc.com/news/world-asia-27774838"
+    },
+    {
+      "id": "wikidata",
+      "title": "Wikidata: Sinking of MV Sewol",
+      "url": "https://www.wikidata.org/wiki/Q16338015"
+    }
+  ],
+  "facts": [
+    {
+      "claim": "The ferry disaster became the second most important event in South Korean history.",
+      "quote": "the Sewol disaster was voted the second most important historical event in South Korea",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "It ranks only behind the Korean War.",
+      "quote": "behind only the Korean War",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Water flooded the passenger compartments while the intercom told everyone to stay put.",
+      "quote": "Water began flooding the passenger compartments as the crew repeated the command.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Captain Lee gave that order even as he prepared to leave the vessel.",
+      "quote": "Captain Lee instructed passengers to stay put even as he was leaving the ship.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The intercom system began to speak to the passengers.",
+      "quote": "The ferry's intercom system started ordering the passengers to stay put.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "He ordered the passengers to stay put because moving was dangerous.",
+      "quote": "ordering the passengers to stay put, alleging that moving was dangerous",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Water began flooding the passenger compartments as the crew repeated the command.",
+      "quote": "continued even when water began flooding passenger compartments",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "A student named Choi Duk-ha called the fire station to report the capsizing.",
+      "quote": "reported to the South Jeolla Province fire station that Sewol had begun to capsize",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The Coast Guard asked for the ship's location.",
+      "quote": "asked to give the latitude and longitude of the ship's location",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Most of the student passengers obeyed the announcements to stay put as the water came in.",
+      "quote": "Most of the student passengers obeyed the announcements.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Some passengers disobeyed the announcements, climbed to the top of the ship or jumped into the water.",
+      "quote": "Some passengers, who disobeyed the announcements, climbed to the top of the ship or jumped into the water",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Videos were recovered of passengers during the capsizing.",
+      "quote": "Videos recording passengers during the capsizing have been recovered.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Some videos showed passengers joking around and sending farewells.",
+      "quote": "some showed passengers joking around, putting on life jackets, and sending farewells.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "estimate"
+    },
+    {
+      "claim": "Passengers sent text messages and mobile messages during the capsizing.",
+      "quote": "Passengers made calls, sent text messages, or sent KakaoTalk mobile messages during the capsizing.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "An investigation found that all the reported messages from the trapped passengers were falsified.",
+      "quote": "all the reported survivors' messages made within that time were falsified.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "News stations began reporting that all students had been rescued.",
+      "quote": "Munhwa Broadcasting Corporation began reporting that all students had been rescued",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "A police officer in the Danwon Police Department confirmed this news.",
+      "quote": "The officers' belief was apparently confirmed by a police officer in the Danwon Police Department",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Initial reports stated that rescuers retrieved 368 people from the water.",
+      "quote": "rescuers retrieved 368 people from cold waters",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The South Korean government later corrected this statement, saying 295 passengers remained missing.",
+      "quote": "the South Korean government later corrected this statement, saying 295 passengers remained missing",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The Chosun Ilbo reported that 174 people had been rescued and four had died.",
+      "quote": "The Chosun Ilbo reported that 174 people had been rescued, four of them had died",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "South Korean law requires captains to stay on the ship during a disaster.",
+      "quote": "South Korean law explicitly requires captains to remain on the ship during a disaster.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Police arrested Lee for negligence of duty and violating maritime law.",
+      "quote": "Captain Lee Jun-seok was arrested on suspicion of negligence of duty, violation of maritime law",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "By late April, every crew member responsible for navigation was in detention.",
+      "quote": "By 26 April, twelve further arrests had been made with the whole crew responsible for navigation in detention.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "A representative of Cheonghaejin Marine apologized for the incident.",
+      "quote": "A representative of Cheonghaejin Marine apologized for the incident.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Then the chairman and CEO, Chon Young-Kee, resigned as prosecutors raided his office.",
+      "quote": "The chairman and CEO of the KR, Chon Young-Kee, resigned on 28 April, following raids on its offices by South Korean prosecutors.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The vice principal of Danwon High School, Kang Min-kyu, committed suicide by hanging himself.",
+      "quote": "the rescued vice principal of Danwon High School, Kang Min-kyu, 52, committed suicide by hanging himself.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "He wrote in a suicide note that surviving alone was too painful when 200 lives were unaccounted for.",
+      "quote": "\"Surviving alone is too painful when 200 lives are unaccounted for ... I take full responsibility.\"",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "He asked to be ashes scattered over the site so he could be a teacher in heaven.",
+      "quote": "request that his body be cremated and the ashes scattered over the site of the accident \"that I might be a teacher in heaven\"",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "An internet user posted a yellow ribbon to symbolize mourning for the sinking victims.",
+      "quote": "the yellow ribbon has been used to symbolize mourning for the sinking victims.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The South Korean government corrected its report on the number of people rescued.",
+      "quote": "The South Korean government later corrected this statement, saying 295 passengers remained missing.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "304 people died in Sinking of MV Sewol.",
+      "quote": "304 people died in Sinking of MV Sewol.",
+      "sources": [
+        "wikidata",
+        "wiki"
+      ],
+      "status": "established"
+    }
+  ],
+  "chapters": [
+    {
+      "key": "c1",
+      "title_en": "The Weight of the Ribbon",
+      "lines": [
+        {
+          "ur": "ferry کا حادثہ South Korean history کا دوسرا سبسے بڑا واقیا بن گیا۔",
+          "hi": "फेरी का हादसा साउथ कोरियन हिस्ट्री का दूसरा सबसे बड़ा वाक़या बन गया।",
+          "en": "The ferry disaster became the second most important event in South Korean history."
+        },
+        {
+          "ur": "یہ صرف Korean War کے بعد دوسرے ننبر پر آتی ہے۔",
+          "hi": "ये सिर्फ़ कोरियन वॉर के बाद दूसरे नंबर पर आती है।",
+          "en": "It ranks only behind the Korean War."
+        },
+        {
+          "ur": "intercom پر سبکو وہیں رکنے کو کہا جا رہا تھا، اور ادھر passengers کے کیبن میں پانی بھر گیا۔",
+          "hi": "इंटरकॉम पर सबको वहीं रुकने को कहा जा रहा था, और उधर पैसेंजर्स के केबिन में पानी भर गया।",
+          "en": "Water flooded the passenger compartments while the intercom told everyone to stay put."
+        },
+        {
+          "ur": "ایک captain بچوں کو ڈوبتے ہوئے جہاز کے اندر ہی رہنے کو کیوں کہے گا؟",
+          "hi": "एक कैप्टन बच्चों को डूबते हुए जहाज़ के अंदर ही रहने को क्यों कहेगा?",
+          "en": "Why would a captain tell children to remain inside a sinking ship?"
+        },
+        {
+          "ur": "Captain Lee نے وہ order تب دیا جب وہ خود جہاز سے نکلنے کی تییاری کر رہا تھا۔",
+          "hi": "कैप्टन ली ने वो ऑर्डर तब दिया जब वो ख़ुद जहाज़ से निकलने की तैयारी कर रहा था।",
+          "en": "Captain Lee gave that order even as he prepared to leave the vessel."
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "ocean_ship",
+          "cam": 0,
+          "weight": 1.2,
+          "params": {}
+        },
+        {
+          "scene": "modern_city",
+          "cam": 0,
+          "weight": 1.0999999999999999,
+          "params": {}
+        },
+        {
+          "scene": "archive",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c2",
+      "title_en": "The Bridge Orders",
+      "lines": [
+        {
+          "ur": "Park اور Cho bridge پر جہاز کے wheel کے پاس ساتھ-ساتھ کھڑے تھے۔",
+          "hi": "पार्क और चो ब्रिज पर जहाज़ के व्हील के पास साथ-साथ खड़े थे।",
+          "en": "Park and Cho stood side by side near the ship's wheel on the bridge."
+        },
+        {
+          "ur": "Captain Lee bridge پر نہیں تھا۔",
+          "hi": "कैप्टन ली ब्रिज पर नहीं था।",
+          "en": "Captain Lee was not on the bridge."
+        },
+        {
+          "ur": "جہاز اٹھارہ knots کی speed سے چل رہا تھا۔",
+          "hi": "जहाज़ अठारह नॉट्स की स्पीड से चल रहा था।",
+          "en": "The ship moved at eighteen knots."
+        },
+        {
+          "ur": "Cho نے course بدلنے کے لیے wheel گھمایا۔",
+          "hi": "चो ने कोर्स बदलने के लिए व्हील घुमाया।",
+          "en": "Cho turned the wheel to change the course."
+        },
+        {
+          "ur": "Park نے radar use کیا یہ check کرنے کے لیے کہ course بدل گیا ہے۔",
+          "hi": "पार्क ने रडार यूज़ किया ये चेक करने के लिए कि कोर्स बदल गया है।",
+          "en": "Park used the radar to check that the course was changed."
+        },
+        {
+          "ur": "جہاز دائیں طرف بہت زیادہ جھکنے لگا۔",
+          "hi": "जहाज़ दाईं तरफ़ बहुत ज़्यादा झुकने लगा।",
+          "en": "The ship began to lean heavily to the right."
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "map3d",
+          "cam": 0,
+          "weight": 1.5,
+          "params": {
+            "center": [
+              34.21805556,
+              125.95
+            ],
+            "span": 26,
+            "markers": [
+              {
+                "label": "Sinking of MV Sewol",
+                "lat": 34.21805556,
+                "lon": 125.95,
+                "main": true
+              }
+            ]
+          }
+        },
+        {
+          "scene": "factory",
+          "cam": 0,
+          "weight": 1.0999999999999999,
+          "params": {}
+        },
+        {
+          "scene": "globe",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c3",
+      "title_en": "The Orders to Stay",
+      "lines": [
+        {
+          "ur": "intercom system سے passengers کو آوازیں آنے لگیں۔",
+          "hi": "इंटरकॉम सिस्टम से पैसेंजर्स को आवाज़ें आने लगीं।",
+          "en": "The intercom system began to speak to the passengers."
+        },
+        {
+          "ur": "ferry کا intercom system passengers کو وہیں رکنے کا حکم دینے لگا۔",
+          "hi": "फेरी का इंटरकॉम सिस्टम पैसेंजर्स को वहीं रुकने का हुक्म देने लगा।",
+          "en": "The ferry's intercom system started ordering the passengers to stay put."
+        },
+        {
+          "ur": "اس نے passengers کو وہیں رکنے کو کہا کیونکہ ہلنا خطرناک تھا۔",
+          "hi": "उसने पैसेंजर्स को वहीं रुकने को कहा क्योंकि हिलना ख़तरनाक था।",
+          "en": "He ordered the passengers to stay put because moving was dangerous."
+        },
+        {
+          "ur": "جب crew بار-بار وہی بات دوہرا رہا تھا، تب passenger compartments میں پانی بھرنے لگا۔",
+          "hi": "जब क्रू बार-बार वही बात दोहरा रहा था, तब पैसेंजर कंपार्टमेंट्स में पानी भरने लगा।",
+          "en": "Water began flooding the passenger compartments as the crew repeated the command."
+        },
+        {
+          "ur": "Captain Lee نے passengers کو وہیں رکنے کا حکم دیا، تب بھی جب وہ جہاز چھوڑ رہا تھا۔",
+          "hi": "कैप्टन ली ने पैसेंजर्स को वहीं रुकने का हुक्म दिया, तब भी जब वो जहाज़ छोड़ रहा था।",
+          "en": "Captain Lee instructed passengers to stay put even as he was leaving the ship."
+        },
+        {
+          "ur": "Choi Duk-ha نام کے ایک student نے جہاز کے پلٹنے کی خبر دینے کے لیے آگ بجھانے والے station کو call کیا۔",
+          "hi": "चोई डुक-हा नाम के एक स्टूडेंट ने जहाज़ के पलटने की ख़बर देने के लिए आग बुझाने वाले स्टेशन को कॉल किया।",
+          "en": "A student named Choi Duk-ha called the fire station to report the capsizing."
+        },
+        {
+          "ur": "Coast Guard نے جہاز کی location پوچھی۔",
+          "hi": "कोस्ट गार्ड ने जहाज़ की लोकेशन पूछी।",
+          "en": "The Coast Guard asked for the ship's location."
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "ocean_ship",
+          "cam": 2,
+          "weight": 1.2,
+          "params": {}
+        },
+        {
+          "scene": "archive",
+          "cam": 1,
+          "weight": 1.0999999999999999,
+          "params": {}
+        },
+        {
+          "scene": "modern_city",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c4",
+      "title_en": "The Silent Messages",
+      "lines": [
+        {
+          "ur": "زیاداتر student passengers نے announcements مانیں اور پانی اندر آنے پر وہیں رک گئے۔",
+          "hi": "ज़्यादातर स्टूडेंट पैसेंजर्स ने अनाउंसमेंट्स मानीं और पानी अंदर आने पर वहीं रुक गए।",
+          "en": "Most of the student passengers obeyed the announcements to stay put as the water came in."
+        },
+        {
+          "ur": "کچھ passengers نے announcements نہیں مانیں، وہ جہاز کے اوپر چڑھ گئے یا پھر پانی میں کود گئے۔",
+          "hi": "कुछ पैसेंजर्स ने अनाउंसमेंट्स नहीं मानीं, वो जहाज़ के ऊपर चढ़ गए या फिर पानी में कूद गए।",
+          "en": "Some passengers disobeyed the announcements, climbed to the top of the ship or jumped into the water."
+        },
+        {
+          "ur": "جہاز کے پلٹنے کے دوران کے passengers کے videos مل گئے۔",
+          "hi": "जहाज़ के पलटने के दौरान के पैसेंजर्स के वीडियोज़ मिल गए।",
+          "en": "Videos were recovered of passengers during the capsizing."
+        },
+        {
+          "ur": "کچھ videos میں passengers مزاک کرتے اور ودائی کے message بھیجتے دکھ رہے ہیں۔",
+          "hi": "कुछ वीडियोज़ में पैसेंजर्स मज़ाक करते और विदाई के मैसेज भेजते दिख रहे हैं।",
+          "en": "Some videos showed passengers joking around and sending farewells."
+        },
+        {
+          "ur": "جہاز کے پلٹنے کے وقت passengers نے text اور mobile messages بھیجے۔",
+          "hi": "जहाज़ के पलटने के वक़्त पैसेंजर्स ने टेक्स्ट और मोबाइल मैसेजेस भेजे।",
+          "en": "Passengers sent text messages and mobile messages during the capsizing."
+        },
+        {
+          "ur": "لیکن جو لوگ ابھی بھی پھنسے ہوئے تھے، ان کے بھیجے ہوئے messages کا کیا ہوا؟",
+          "hi": "लेकिन जो लोग अभी भी फंसे हुए थे, उनके भेजे हुए मैसेजेस का क्या हुआ?",
+          "en": "What happened to the messages sent by those who were still trapped?"
+        },
+        {
+          "ur": "investigation میں پتا چلا کہ پھنسے ہوئے passengers کے سارے reported messages نکلی تھے۔",
+          "hi": "इन्वेस्टिगेशन में पता चला कि फंसे हुए पैसेंजर्स के सारे रिपोर्टेड मैसेजेस नकली थे।",
+          "en": "An investigation found that all the reported messages from the trapped passengers were falsified."
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "ocean_ship",
+          "cam": 3,
+          "weight": 1.2,
+          "params": {}
+        },
+        {
+          "scene": "bars",
+          "cam": 0,
+          "weight": 1.5,
+          "params": {
+            "title": "People Rescued",
+            "values": [
+              368,
+              174
+            ],
+            "labels": [
+              "Initial Report",
+              "Chosun Ilbo"
+            ],
+            "unit": ""
+          }
+        },
+        {
+          "scene": "factory",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c5",
+      "title_en": "The False Rescue",
+      "lines": [
+        {
+          "ur": "News stations پر خبر آنے لگی کہ سارے students کو بچا لیا گیا ہے۔",
+          "hi": "न्यूज़ स्टेशन्स पर ख़बर आने लगी कि सारे स्टूडेंट्स को बचा लिया गया है।",
+          "en": "News stations began reporting that all students had been rescued."
+        },
+        {
+          "ur": "Officers نے parents کو text messages بھیجے کہ بچے باہر آ گئے ہیں۔",
+          "hi": "ऑफिसर्स ने पैरेंट्स को टेक्स्ट मैसेजेस भेजे कि बच्चे बाहर आ गए हैं।",
+          "en": "Officers sent text messages to parents saying the children were out."
+        },
+        {
+          "ur": "Danwon Police Department کے ایک police officer نے اس خبر کی پشٹ کی۔",
+          "hi": "दानवोन पुलिस डिपार्टमेंट के एक पुलिस ऑफ़िसर ने इस ख़बर की पुष्टि की।",
+          "en": "A police officer in the Danwon Police Department confirmed this news."
+        },
+        {
+          "ur": "شراتی reports میں کہا گیا کہ rescuers نے پانی سے تین سو اڑسٹھ لوگوں کو باہر نکالا ہے۔",
+          "hi": "शुरुआती रिपोर्ट्स में कहा गया कि रेस्क्यूअर्स ने पानी से तीन सौ अड़सठ लोगों को बाहर निकाला है।",
+          "en": "Initial reports stated that rescuers retrieved 368 people from the water."
+        },
+        {
+          "ur": "بعد میں South Korean government نے اس بات کو صحیح کیا اور کہا کہ دو سو پچانوے passengers ابھی بھی غائب ہیں۔",
+          "hi": "बाद में साउथ कोरियन गवर्नमेंट ने इस बात को सही किया और कहा कि दो सौ पचानवे पैसेंजर्स अभी भी ग़ायब हैं।",
+          "en": "The South Korean government later corrected this statement, saying 295 passengers remained missing."
+        },
+        {
+          "ur": "Chosun Ilbo نے رپورٹ دی کہ ایک سو چوہتر لوگوں کو بچا لیا گیا اور چار کی موت ہو گئی۔",
+          "hi": "चोसुन इल्बो ने रिपोर्ट दी कि एक सौ चौहत्तर लोगों को बचा लिया गया और चार की मौत हो गई।",
+          "en": "The Chosun Ilbo reported that 174 people had been rescued and four had died."
+        },
+        {
+          "ur": "جیسے-جیسے اور لوگ مرے ہوئے ملے، مرنے والوں کا آنکڑا بڑھتا گیا۔",
+          "hi": "जैसे-जैसे और लोग मरे हुए मिले, मरने वालों का आंकड़ा बढ़ता गया।",
+          "en": "The death toll rose as more people were found dead."
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "modern_city",
+          "cam": 2,
+          "weight": 1.2,
+          "params": {}
+        },
+        {
+          "scene": "timeline",
+          "cam": 0,
+          "weight": 1.5,
+          "params": {
+            "events": [
+              {
+                "when": "2012",
+                "label": "Ship purchased by Chonghaejin"
+              },
+              {
+                "when": "2013",
+                "label": "Sewol began operations"
+              },
+              {
+                "when": "2014",
+                "label": "MV Sewol sank"
+              },
+              {
+                "when": "2022",
+                "label": "Cause remains undetermined"
+              }
+            ]
+          }
+        },
+        {
+          "scene": "archive",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c6",
+      "title_en": "The Captain's Choice",
+      "lines": [
+        {
+          "ur": "جب Sewol ferry ڈوبی، تو Captain Lee Jun-seok جہاز پر ہی تھا۔",
+          "hi": "जब सेवोल फेरी डूबी, तो कैप्टन ली जून-सोक जहाज़ पर ही था।",
+          "en": "Captain Lee Jun-seok was on the ferry Sewol when it sank."
+        },
+        {
+          "ur": "South Korean قانون کے مطابق، کسی بھی ہادسے کے دوران captain کو جہاز پر ہی رہنا پڑتا ہے۔",
+          "hi": "साउथ कोरियन क़ानून के मुताबिक़, किसी भी हादसे के दौरान कैप्टन को जहाज़ पर ही रहना पड़ता है।",
+          "en": "South Korean law requires captains to stay on the ship during a disaster."
+        },
+        {
+          "ur": "Police نے Lee کو duty میں لاپرواہی اور maritime law توڑنے کی وجہ سے arrest کر لیا۔",
+          "hi": "पुलिस ने ली को ड्यूटी में लापरवाही और मैरिटाइम लॉ तोड़ने की वजह से अरेस्ट कर लिया।",
+          "en": "Police arrested Lee for negligence of duty and violating maritime law."
+        },
+        {
+          "ur": "helmsman اور third mate کو بھی قتل کے لیے arrest کر لیا گیا۔",
+          "hi": "हेल्म्समैन और थर्ड मेट को भी क़त्ल के लिए अरेस्ट कर लिया गया।",
+          "en": "The helmsman and the third mate were also arrested for manslaughter."
+        },
+        {
+          "ur": "اپریل کے آخر تک، navigation کے لیے زمیدار ہر crew member detention میں تھا۔",
+          "hi": "अप्रैल के आख़िर तक, नेविगेशन के लिए ज़िम्मेदार हर क्रू मेंबर डिटेंशन में था।",
+          "en": "By late April, every crew member responsible for navigation was in detention."
+        },
+        {
+          "ur": "Captain Lee، First Mate Kang Won-sik، Second Mate Kim Young-ho، اور Chief Engineer Park Gi-ho پر murder کے charges لگائے گئے، جس میں موت کی سزا بھی ہو سکتی ہے۔",
+          "hi": "कैप्टन ली, फर्स्ट मेट कांग वॉन-सिक, सेकंड मेट किम यंग-हो, और चीफ इंजीनियर पार्क गी-हो पर मर्डर के चार्जिस लगाए गए, जिसमें मौत की सज़ा भी हो सकती है।",
+          "en": "Captain Lee, First Mate Kang Won-sik, Second Mate Kim Young-ho, and Chief Engineer Park Gi-ho were indicted on charges of murder which carry a potential death penalty."
+        }
+      ],
+      "sources": [
+        "wiki",
+        "wikidata"
+      ],
+      "shots": [
+        {
+          "scene": "factory",
+          "cam": 2,
+          "weight": 1.2,
+          "params": {}
+        },
+        {
+          "scene": "bars",
+          "cam": 0,
+          "weight": 1.5,
+          "params": {
+            "title": "Deaths",
+            "values": [
+              304,
+              230000,
+              12000
+            ],
+            "labels": [
+              "Sinking of MV Sewol",
+              "2010 Haiti earthquake",
+              "Great Smog of London"
+            ],
+            "unit": "",
+            "focus": 0,
+            "scale": "log"
+          }
+        },
+        {
+          "scene": "ocean_ship",
+          "cam": 5,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c7",
+      "title_en": "The Weight of Memory",
+      "lines": [
+        {
+          "ur": "Cheonghaejin Marine کے ایک representative نے اس ہادسے کے لیے مافی مانگی۔",
+          "hi": "च्योंगहेजिन मरीन के एक रिप्रेजेंटेटिव ने इस हादसे के लिए माफ़ी मांगी।",
+          "en": "A representative of Cheonghaejin Marine apologized for the incident."
+        },
+        {
+          "ur": "پھر جب prosecutors نے ان کے office پر چھاپا مارا، تو chairman اور CEO، Chon Young-Kee نے استیپھا دے دیا۔",
+          "hi": "फिर जब प्रोसिक्यूटर्स ने उनके ऑफिस पर छापा मारा, तो चेयरमैन और सीईओ, चोन यंग-की ने इस्तीफा दे दिया।",
+          "en": "Then the chairman and CEO, Chon Young-Kee, resigned as prosecutors raided his office."
+        },
+        {
+          "ur": "Danwon High School کے vice principal، Kang Min-kyu نے خود کو پھانسی دے کر جان دے دی۔",
+          "hi": "दानवोन हाई स्कूल के वाइस प्रिंसिपल, कांग मिन-क्यू ने ख़ुद को फांसी देकर जान दे दी।",
+          "en": "The vice principal of Danwon High School, Kang Min-kyu, committed suicide by hanging himself."
+        },
+        {
+          "ur": "انہوں نے suicide note میں لکھا کہ جب دو سو جانیں لاپتا ہیں، تو اکیلے زندہ رہنا بہت دردناک ہے۔",
+          "hi": "उन्होंने सुसाइड नोट में लिखा कि जब दो सौ जानें लापता हैं, तो अकेले ज़िंदा रहना बहुत दर्दनाक है।",
+          "en": "He wrote in a suicide note that surviving alone was too painful when 200 lives were unaccounted for."
+        },
+        {
+          "ur": "انہوں نے گزارش کی کہ ان کی راکھ اس جگہ پر بکھیر دی جائے تاکہ وہ جنت میں ایک teacher بن سکیں۔",
+          "hi": "उन्होंने गुज़ारिश की कि उनकी राख उस जगह पर बिखेर दी जाए ताकि वो जन्नत में एक टीचर बन सकें।",
+          "en": "He asked to be ashes scattered over the site so he could be a teacher in heaven."
+        },
+        {
+          "ur": "ایک internet user نے ڈوبنے والے لوگوں کے لیے شوک جتانے کے لیے ایک yellow ribbon پوسٹ کیا۔",
+          "hi": "एक इंटरनेट यूज़र ने डूबने वाले लोगों के लिए शोक जताने के लिए एक येलो रिबन पोस्ट किया।",
+          "en": "An internet user posted a yellow ribbon to symbolize mourning for the sinking victims."
+        },
+        {
+          "ur": "وہ yellow ribbon social media پر profile photo بن گیا۔",
+          "hi": "वो येलो रिबन सोशल मीडिया पर प्रोफाइल फ़ोटो बन गया।",
+          "en": "The yellow ribbon became a profile photo on social media."
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "archive",
+          "cam": 3,
+          "weight": 1.2,
+          "params": {}
+        },
+        {
+          "scene": "modern_city",
+          "cam": 4,
+          "weight": 1.0999999999999999,
+          "params": {}
+        },
+        {
+          "scene": "factory",
+          "cam": 3,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    }
+  ],
+  "shorts": [
+    {
+      "slug": "the-day-a-school-ship-sank",
+      "title_en": "The Day a School Ship Sank",
+      "lines": [
+        {
+          "ur": "Danwon High School کے سٹوڈینٹس ferry میں تھے۔",
+          "hi": "दानवोन हाई स्कूल के स्टूडेंट्स फेरी में थे।",
+          "en": "Students from Danwon High School were on the ferry."
+        },
+        {
+          "ur": "سولہ اپریل، دو ہزار چودہ کو MV Sewol ferry Jeju City کی طرف بڑھ رہی تھی۔",
+          "hi": "सोलह अप्रैल, दो हज़ार चौदह को एमवी सेवोल फेरी जेजू सिटी की तरफ़ बढ़ रही थी।",
+          "en": "The MV Sewol ferry moved toward Jeju City on April 16, 2014."
+        },
+        {
+          "ur": "جیسے ہی جہاز ایک طرف جھکنے لگا، پانی passengers کے compartments میں بھر گیا۔",
+          "hi": "जैसे ही जहाज़ एक तरफ़ झुकने लगा, पानी पैसेंजर्स के कंपार्टमेंट्स में भर गया।",
+          "en": "Water flooded the passenger compartments as the ship began to lean."
+        },
+        {
+          "ur": "Captain Lee Jun-seok نے سٹوڈینٹس کو وہیں رکنے کا order دیا۔",
+          "hi": "कैप्टन ली जून-सोक ने स्टूडेंट्स को वहीं रुकने का ऑर्डर दिया।",
+          "en": "Captain Lee Jun-seok ordered the students to stay put."
+        },
+        {
+          "ur": "اس نے یہ order تب دیا جب وہ جہاز سے نکلنے کی تییاری کر رہا تھا۔",
+          "hi": "उसने ये ऑर्डर तब दिया जब वो जहाज़ से निकलने की तैयारी कर रहा था।",
+          "en": "He gave this order while he prepared to leave the vessel."
+        },
+        {
+          "ur": "جیسے-جیسے پانی بڑھا، intercom system نے بار-بار وہی command دوہرائی۔",
+          "hi": "जैसे-जैसे पानी बढ़ा, इंटरकॉम सिस्टम ने बार-बार वही कमांड दोहराई।",
+          "en": "The intercom system repeated the command as the water rose."
+        },
+        {
+          "ur": "بعد میں government نے مانا کہ دو سو پچانوے passengers ابھی بھی missing ہیں۔",
+          "hi": "बाद में गवर्नमेंट ने माना कि दो सौ पचानवे पैसेंजर्स अभी भी मिसिंग हैं।",
+          "en": "The government later admitted that 295 passengers remained missing."
+        },
+        {
+          "ur": "intercom system passengers سے بات کرنے لگا۔",
+          "hi": "इंटरकॉम सिस्टम पैसेंजर्स से बात करने लगा।",
+          "en": "The intercom system began to speak to the passengers."
+        },
+        {
+          "ur": "ferry کا intercom system passengers کو وہیں رکنے کا order دینے لگا۔",
+          "hi": "फेरी का इंटरकॉम सिस्टम पैसेंजर्स को वहीं रुकने का ऑर्डर देने लगा।",
+          "en": "The ferry's intercom system started ordering the passengers to stay put."
+        },
+        {
+          "ur": "Captain بچوں کو پیچھے کیوں چھوڑ گیا؟",
+          "hi": "कैप्टन बच्चों को पीछे क्यों छोड़ गया?",
+          "en": "Why did the captain leave the children behind?"
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "ocean_ship",
+          "cam": 6,
+          "weight": 1.0,
+          "params": {}
+        },
+        {
+          "scene": "map3d",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "center": [
+              34.21805556,
+              125.95
+            ],
+            "span": 26,
+            "markers": [
+              {
+                "label": "Sinking of MV Sewol",
+                "lat": 34.21805556,
+                "lon": 125.95,
+                "main": true
+              }
+            ]
+          }
+        },
+        {
+          "scene": "ocean_ship",
+          "cam": 7,
+          "weight": 1.0,
+          "params": {}
+        },
+        {
+          "scene": "archive",
+          "cam": 4,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "slug": "the-pain-of-surviving-the-sewol",
+      "title_en": "The Pain of Surviving the Sewol",
+      "lines": [
+        {
+          "ur": "ایک school کے principal نے خدکشی کر لی کیونکہ اکیلے زندہ رہنا بہت زیادہ دردناک تھا۔",
+          "hi": "एक स्कूल के प्रिंसिपल ने ख़ुदकुशी कर ली क्योंकि अकेले ज़िंदा रहना बहुत ज़्यादा दर्दनाक था।",
+          "en": "A school principal killed himself because surviving alone was too painful."
+        },
+        {
+          "ur": "Kang Min-kyu نے لکھا کہ دو سو جانیں ابھی بھی لاپتا ہیں۔",
+          "hi": "कांग मिन-क्यू ने लिखा कि दो सौ जानें अभी भी लापता हैं।",
+          "en": "Kang Min-kyu wrote that 200 lives were still unaccounted for."
+        },
+        {
+          "ur": "اس نے گزارش کی کہ اس کی راکھ اس جگہ پر بکھیر دی جائے تاکہ وہ جنت میں ایک teacher بن سکے۔",
+          "hi": "उसने गुज़ारिश की कि उसकी राख उस जगह पर बिखेर दी जाए ताकि वो जन्नत में एक टीचर बन सके।",
+          "en": "He asked to be ashes scattered over the site so he could be a teacher in heaven."
+        },
+        {
+          "ur": "MV Sewol ferry سمندر میں پلٹ گئی تھی۔",
+          "hi": "एमवी सेवोल फेरी समंदर में पलट गई थी।",
+          "en": "The MV Sewol ferry had capsized in the ocean."
+        },
+        {
+          "ur": "Officers نے text messages بھیجے تھے کہ بچے باہر آ گئے ہیں۔",
+          "hi": "ऑफिसर्स ने टेक्स्ट मैसेजेस भेजे थे कि बच्चे बाहर आ गए हैं।",
+          "en": "Officers had sent text messages saying the children were out."
+        },
+        {
+          "ur": "ایک investigation میں پتا چلا کہ پھنسے ہوئے passengers کے سارے reported messages جھوٹھے تھے۔",
+          "hi": "एक इन्वेस्टिगेशन में पता चला कि फंसे हुए पैसेंजर्स के सारे रिपोर्टेड मैसेजेस झूठे थे।",
+          "en": "An investigation found that all the reported messages from the trapped passengers were falsified."
+        },
+        {
+          "ur": "social media پر ایک yellow ribbon شوک کی نشانی بن گیا۔",
+          "hi": "सोशल मीडिया पर एक येलो रिबन शोक की निशानी बन गया।",
+          "en": "A yellow ribbon became a symbol of mourning on social media."
+        },
+        {
+          "ur": "South Korean government نے بچائے گئے لوگوں کی تاداد پر اپنی report ٹھیک کر دی۔",
+          "hi": "साउथ कोरियन गवर्नमेंट ने बचाए गए लोगों की तादाद पर अपनी रिपोर्ट ठीक कर दी।",
+          "en": "The South Korean government corrected its report on the number of people rescued."
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "archive",
+          "cam": 5,
+          "weight": 1.0,
+          "params": {}
+        },
+        {
+          "scene": "ocean_ship",
+          "cam": 8,
+          "weight": 1.0,
+          "params": {}
+        },
+        {
+          "scene": "archive",
+          "cam": 6,
+          "weight": 1.0,
+          "params": {}
+        },
+        {
+          "scene": "globe",
+          "cam": 3,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    }
+  ],
+  "origin": "local_model",
+  "cast": [
+    {
+      "name": "Captain Lee",
+      "who": "commander"
+    }
+  ]
+}
