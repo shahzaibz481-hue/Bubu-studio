@@ -1,137 +1,137 @@
 {
-  "made_at": "2027-01-01T12:58:21+00:00",
-  "news": "b4498d981214",
-  "audio": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-team/meeting-5141686957.mp3",
-  "seconds": 66.17,
+  "made_at": "2027-01-01T20:56:04+00:00",
+  "news": "2aa1deaccb1c",
+  "audio": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-team/meeting-fb619770e8.mp3",
+  "seconds": 65.8,
   "lines": [
     {
       "who": "rocky",
-      "text": "Chalo bhai, meeting shuru! Boss aa gaye hain.",
+      "text": "Assalam o alaikum Boss! Team, sab aa gaye?",
       "start": 0.0,
-      "end": 3.73
+      "end": 3.75
     },
     {
       "who": "meenu",
       "text": "Main hun, lekin chai kahan hai?",
-      "start": 4.01,
-      "end": 6.07
+      "start": 4.03,
+      "end": 6.09
     },
     {
       "who": "sheru",
-      "text": "Meri machinein tayyar hain. Shaam 6 bajay film shuru karunga.",
-      "start": 6.35,
-      "end": 11.13
+      "text": "Khewra ki film ban rahi hai. 10 mein se 5 kaam ho gaye.",
+      "start": 6.37,
+      "end": 11.12
+    },
+    {
+      "who": "sheru",
+      "text": "Abhi 3D render chal raha hai.",
+      "start": 11.4,
+      "end": 13.14
     },
     {
       "who": "rangeela",
-      "text": "Log pehle mera thumbnail dekhte hain, phir film!",
-      "start": 11.41,
-      "end": 14.53
+      "text": "Aur thumbnail? Woh kis ne banaya? Main ne!",
+      "start": 13.42,
+      "end": 16.46
     },
     {
       "who": "sheru",
-      "text": "Is ko koi chup karwao!",
-      "start": 14.81,
-      "end": 16.09
-    },
-    {
-      "who": "meenu",
-      "text": "Aaj shaam ka topic: Khewra Salt Mine.",
-      "start": 16.37,
-      "end": 19.44
+      "text": "Haan haan, raat bhar jaga main, taareef teri!",
+      "start": 16.74,
+      "end": 19.23
     },
     {
       "who": "meenu",
       "text": "Mere paas 18 scripts tayyar hain.",
-      "start": 19.72,
-      "end": 22.05
+      "start": 19.51,
+      "end": 21.84
     },
     {
       "who": "rocky",
-      "text": "Pichle 24 ghante mein team ne 21 post pohancha di.",
-      "start": 22.33,
-      "end": 26.04
+      "text": "Pichle 24 ghante mein team ne 9 post pohancha di.",
+      "start": 22.12,
+      "end": 25.47
     },
     {
       "who": "dakiya",
-      "text": "Agli post shaam 6 bajay jayegi.",
-      "start": 26.32,
-      "end": 28.29
+      "text": "Agli post subah 10 bajay jayegi.",
+      "start": 25.75,
+      "end": 27.79
     },
     {
       "who": "professor",
-      "text": "YouTube par documentaries ke 262 views hain.",
-      "start": 28.57,
-      "end": 31.98
+      "text": "YouTube par documentaries ke 263 views hain.",
+      "start": 28.07,
+      "end": 31.62
     },
     {
       "who": "pintu",
       "text": "TikTok par documentaries ke 1,417 views hain.",
-      "start": 32.26,
-      "end": 35.93
+      "start": 31.9,
+      "end": 35.57
     },
     {
       "who": "professor",
       "text": "Boss, abhi kam hain. Main jhoot nahi bolunga.",
-      "start": 36.21,
-      "end": 40.42
+      "start": 35.85,
+      "end": 40.06
     },
     {
       "who": "rani",
       "text": "Professor, thora muskura bhi liya karo!",
-      "start": 40.7,
-      "end": 42.83
+      "start": 40.34,
+      "end": 42.47
     },
     {
       "who": "professor",
       "text": "Achi khabar: sab se aage hai \"VOC: The Company With Its Own Army\", 305 views.",
-      "start": 43.11,
-      "end": 49.74
+      "start": 42.75,
+      "end": 49.38
     },
     {
       "who": "rani",
       "text": "Kisi brand ki email aaye to mujhe de dena. Jawab main likhungi.",
-      "start": 50.02,
-      "end": 54.09
+      "start": 49.66,
+      "end": 53.73
     },
     {
       "who": "dakiya",
       "text": "Aur paise?",
-      "start": 54.37,
-      "end": 54.97
+      "start": 54.01,
+      "end": 54.61
     },
     {
       "who": "rani",
       "text": "Pehle views lao, phir paise!",
-      "start": 55.25,
-      "end": 57.14
+      "start": 54.89,
+      "end": 56.78
     },
     {
       "who": "rocky",
       "text": "Boss, aap ka koi kaam baqi nahi. Aap chai piyen.",
-      "start": 57.42,
-      "end": 61.66
+      "start": 57.06,
+      "end": 61.3
     },
     {
       "who": "rocky",
       "text": "Theek hai team, sab kaam par! Allah Hafiz Boss!",
-      "start": 61.94,
-      "end": 66.17
+      "start": 61.58,
+      "end": 65.8
     }
   ],
   "facts": {
-    "running": null,
-    "stage": null,
-    "steps_done": null,
-    "next_topic": "Khewra Salt Mine",
-    "next_is_today": true,
+    "running": "Khewra",
+    "stage": "render",
+    "steps_done": 5,
+    "next_topic": null,
+    "next_is_today": false,
     "scripts_ready": 18,
     "waiting": 0,
-    "posted_24h": 21,
-    "next_post": "2027-01-01T18:01:00+05:00",
-    "posts_coming": 20,
+    "posted_24h": 9,
+    "next_post": "2027-01-02T10:00:00+05:00",
+    "posts_coming": 6,
     "views": {
-      "youtube": 262,
+      "youtube": 263,
       "tiktok": 1417
     },
     "best": {
