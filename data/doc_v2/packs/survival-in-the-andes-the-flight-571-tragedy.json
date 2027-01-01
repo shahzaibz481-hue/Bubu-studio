@@ -1,0 +1,889 @@
+{
+  "id": "survival-in-the-andes-the-flight-571-tragedy",
+  "subject": "Uruguayan Air Force Flight 571",
+  "category_slug": "real-stories-events",
+  "title_en": "Survival in the Andes: The Flight 571 Tragedy",
+  "title_hi": "बर्फीले पहाड़ों में मौत का मंज़र! ज़िंदा कैसे बचे?",
+  "summary_en": "After a plane crashes into a remote glacier, a group of survivors must endure extreme cold and starvation in a snow-filled fuselage. The story follows their harrowing journey of survival, including the desperate measures taken to stay alive against impossible odds.",
+  "keywords": [
+    "Uruguayan Air Force Flight 571",
+    "Uruguayan Air Force Flight 571",
+    "Andes mountain plane crash",
+    "survival story",
+    "Farrell FH-227D crash",
+    "mountain survival",
+    "miracle in the Andes"
+  ],
+  "sources": [
+    {
+      "id": "wiki",
+      "title": "Wikipedia: Uruguayan Air Force Flight 571",
+      "url": "https://en.wikipedia.org/wiki/Uruguayan_Air_Force_Flight_571"
+    },
+    {
+      "id": "src1",
+      "title": "knowledge.wharton.upenn.edu: What the Andes Miracle Teaches about Adaptive Leadership - Knowledge at Wharton",
+      "url": "https://knowledge.wharton.upenn.edu/article/what-the-andes-miracle-teaches-about-adaptive-leadership/"
+    },
+    {
+      "id": "wikidata",
+      "title": "Wikidata: Uruguayan Air Force Flight 571",
+      "url": "https://www.wikidata.org/wiki/Q737967"
+    }
+  ],
+  "facts": [
+    {
+      "claim": "The survivors began to eat the meat of the dead.",
+      "quote": "Canessa cut the meat with a shard of broken windshield glass. He swallowed the first matchstick-sized lump of human flesh.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The tail cone was ripped from the fuselage.",
+      "quote": "the tail cone was ripped from the fuselage",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The fuselage slammed into a snow bank and the seats compressed the passengers.",
+      "quote": "the fuselage slammed into the snow bank",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The group felt their own bodies consuming themselves just to remain alive.",
+      "quote": "we had the sensation that our own bodies were consuming themselves just to remain alive",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Several others followed suit over the next few days, but a few still kept refusing to eat it.",
+      "quote": "Several others followed suit over the next few days, but a few still kept refusing to eat it.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "They tried to eat strips of leather torn from pieces of luggage.",
+      "quote": "We tried to eat strips of leather torn from pieces of luggage",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The chemicals the leather was treated with would do more harm than good.",
+      "quote": "the chemicals they'd been treated with would do us more harm than good",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Parrado protected his mother and sister's bodies from being eaten.",
+      "quote": "Parrado protected the bodies of his mother and sister so they would not be eaten.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "He dried the meat in the sun to make it easier to swallow.",
+      "quote": "They dried the meat from the bodies in the sun to make it easier to eat.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The survivors ate hearts, lungs, and even brains.",
+      "quote": "in the end, they also ate hearts, lungs, and even brains.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Some feared the act would lead to eternal damnation.",
+      "quote": "Some feared eating human flesh would lead to eternal damnation.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Eight people died as the snow and ice smothered them.",
+      "quote": "smothering eight people to death: Enrique Platero, Liliana Methol, Gustavo Nicolich, Daniel Maspons, Juan Menendez, Diego Storm, Carlos Roque and Marcelo Perez.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Parrado used a metal pole to poke a hole through the snow for air.",
+      "quote": "Parrado took a metal pole from the luggage racks and used it to pry open one of the cockpit windscreens and to poke a hole through the snow for fresh air.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "They were trapped with the bodies of the dead inside the snow-filled fuselage.",
+      "quote": "trapping the survivors together with the bodies of the deceased inside the snow-filled fuselage.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Parrado asked Canessa if it would be beautiful if they were not walking dead.",
+      "quote": "Roberto, can you imagine how beautiful this would be if we were not walking dead?",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Parrado threw a stone with a note tied to it.",
+      "quote": "\"Vengo de un avión que se estrelló en las montañas. Soy uruguayo.\"",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Sergio Catalán read the note and threw a loaf of bread.",
+      "quote": "\"Sergio Catalán, a Chilean arriero, read the note and made signs that he understood.\"",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Canessa cut the meat with a shard of broken windshield glass.",
+      "quote": "Canessa cut the meat with a shard of broken windshield glass.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "31 people died in Uruguayan Air Force Flight 571.",
+      "quote": "31 people died in Uruguayan Air Force Flight 571.",
+      "sources": [
+        "wikidata",
+        "wiki"
+      ],
+      "status": "established"
+    }
+  ],
+  "chapters": [
+    {
+      "key": "c1",
+      "title_en": "The Andes Tragedy",
+      "lines": [
+        {
+          "ur": "ایک plane پہاڑ سے ٹکرایا اور glacier پر نیچے کی طرف پھسلنے لگا۔",
+          "hi": "एक प्लेन पहाड़ से टकराया और ग्लेशियर पर नीचे की तरफ़ फिसलने लगा।",
+          "en": "A plane crashed into a mountain and slid down a glacier."
+        },
+        {
+          "ur": "fuselage تین سو پچاس kilometers per hour کی speed سے glacier پر پھسلتا ہوا برف اور برفیلے ڈھیر میں جا گرا۔",
+          "hi": "फ्यूज़लेज तीन सौ पचास किलोमीटर्स पर आवर की स्पीड से ग्लेशियर पर फिसलता हुआ बर्फ़ और बर्फ़ीले ढेर में जा गिरा।",
+          "en": "The fuselage slid down a glacier at 350 kilometers per hour into an ice and snow mound."
+        },
+        {
+          "ur": "اندر، seats کی وجہ سے پینتالیس لوگوں کی لاشیں دب گئیں۔",
+          "hi": "अंदर, सीट्स की वजह से पैंतालीस लोगों की लाशें दब गईं।",
+          "en": "Inside, seats compressed the bodies of forty-five people."
+        },
+        {
+          "ur": "ایک انسان اس جمی ہوئی قبر میں زندہ کیسے بچ سکتا ہے؟",
+          "hi": "एक इंसान इस जमी हुई क़ब्र में ज़िंदा कैसे बच सकता है?",
+          "en": "How does a person survive in a frozen tomb?"
+        },
+        {
+          "ur": "بچنے والے لوگوں نے مرے ہوئے لوگوں کا گوشت کھانا شروع کر دیا۔",
+          "hi": "बचने वाले लोगों ने मरे हुए लोगों का गोश्त खाना शुरू कर दिया।",
+          "en": "The survivors began to eat the meat of the dead."
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "mountains",
+          "cam": 0,
+          "weight": 1.2,
+          "params": {
+            "style": "polar"
+          }
+        },
+        {
+          "scene": "mountains",
+          "cam": 1,
+          "weight": 1.0999999999999999,
+          "params": {
+            "style": "volcano"
+          }
+        },
+        {
+          "scene": "globe",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c2",
+      "title_en": "The Flight to the Andes",
+      "lines": [
+        {
+          "ur": "ایک جہاز میں پینتالیس لوگ سوار تھے۔",
+          "hi": "एक जहाज़ में पैंतालीस लोग सवार थे।",
+          "en": "Forty-five people were aboard an aircraft."
+        },
+        {
+          "ur": "Fairchild FH دو سو ستائیس D، Montevideo سے Santiago کے لیے ایک chartered flight تھی۔",
+          "hi": "फेयरचाइल्ड एफएच दो सौ सत्ताईस डी, मोंटेवीडियो से सैंटियागो के लिए एक चार्टर्ड फ़्लाइट थी।",
+          "en": "The Fairchild FH-227D was a chartered flight from Montevideo to Santiago."
+        },
+        {
+          "ur": "passengers اور crew members جہاز میں تھے۔",
+          "hi": "पैसेंजर्स और क्रू मेंबर्स जहाज़ में थे।",
+          "en": "The passengers and crew members were on the aircraft."
+        },
+        {
+          "ur": "fuselage سے tail cone ٹوٹ کر الگ ہو گیا۔",
+          "hi": "फ्यूज़लेज से टेल कोन टूटकर अलग हो गया।",
+          "en": "The tail cone was ripped from the fuselage."
+        },
+        {
+          "ur": "Lt. Ramón Saúl Martínez اور Ovidio Ramírez، fuselage کے پچھلے حصے میں تھے۔",
+          "hi": "एलटी. रैमोन सौल मार्टिनेज़ और ओविडियो रैमिरेज़, फ्यूज़लेज के पिछले हिस्से में थे।",
+          "en": "Lt. Ramón Saúl Martínez and Ovidio Ramírez were in the rear section of the fuselage."
+        },
+        {
+          "ur": "fuselage برف کے ڈھیر سے جا ٹکرایا اور seats کے دبنے سے passengers دب گئے۔",
+          "hi": "फ्यूज़लेज बर्फ़ के ढेर से जा टकराया और सीट्स के दबने से पैसेंजर्स दब गए।",
+          "en": "The fuselage slammed into a snow bank and the seats compressed the passengers."
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "map3d",
+          "cam": 0,
+          "weight": 1.5,
+          "params": {
+            "center": [
+              -34.76486111,
+              -70.28516667
+            ],
+            "span": 26,
+            "markers": [
+              {
+                "label": "Uruguayan Air Force Flight 5",
+                "lat": -34.76486111,
+                "lon": -70.28516667,
+                "main": true
+              }
+            ]
+          }
+        },
+        {
+          "scene": "factory",
+          "cam": 0,
+          "weight": 1.0999999999999999,
+          "params": {}
+        },
+        {
+          "scene": "modern_city",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c3",
+      "title_en": "The Final Choice",
+      "lines": [
+        {
+          "ur": "بچنے والوں کو آٹھ chocolate bars، jam کے تین جار، اور mussels کا ایک tin ملا۔",
+          "hi": "बचने वालों को आठ चॉकलेट बार्स, जैम के तीन जार, और मसलज़ का एक टिन मिला।",
+          "en": "The survivors found eight chocolate bars, three jars of jam, and a tin of mussels."
+        },
+        {
+          "ur": "انہوں نے کھانا بانٹ کر کھایا، لیکن وہ صرف ایک ہفتے تک چلا۔",
+          "hi": "उन्होंने खाना बांट कर खाया, लेकिन वो सिर्फ़ एक हफ़्ते तक चला।",
+          "en": "They rationed the food, but it lasted only one week."
+        },
+        {
+          "ur": "Parrado نے تین دنوں میں صرف ایک chocolate-covered peanut کھایا۔",
+          "hi": "पाराडो ने तीन दिनों में सिर्फ़ एक चॉकलेट-कवर्ड पीनट खाया।",
+          "en": "Parrado ate a single chocolate-covered peanut over three days."
+        },
+        {
+          "ur": "کوئی پودے یا جانور نہ ہونے کی وجہ سے، انہوں نے جوتوں کا چمڑا اور رئی کھانا شروع کر دیا۔",
+          "hi": "कोई पौधे या जानवर न होने की वजह से, उन्होंने जूतों का चमड़ा और रुई खाना शुरू कर दिया।",
+          "en": "With no plants or animals, they ate cotton stuffing and leather from shoes."
+        },
+        {
+          "ur": "گرپ کو ایسا مہسوس ہو رہا تھا جیسے زندہ رہنے کے لیے ان کے اپنے جسم خود کو ہی کھا رہے ہیں۔",
+          "hi": "ग्रुप को ऐसा महसूस हो रहा था जैसे ज़िंदा रहने के लिए उनके अपने जिस्म ख़ुद को ही खा रहे हैं।",
+          "en": "The group felt their own bodies consuming themselves just to remain alive."
+        },
+        {
+          "ur": "Canessa نے ٹوٹے ہوئے windshield کے شیشے کے ٹکڑے سے گوشت کاٹا۔",
+          "hi": "कनेसा ने टूटे हुए विंडशील्ड के शीशे के टुकड़े से गोश्त काटा।",
+          "en": "Canessa cut the meat with a shard of broken windshield glass."
+        },
+        {
+          "ur": "اس نے انسانی گوشت کا پہلا چھوٹا سا ٹکڑا نگل لیا۔",
+          "hi": "उसने इंसानी गोश्त का पहला छोटा सा टुकड़ा निगल लिया।",
+          "en": "He swallowed the first matchstick-sized lump of human flesh."
+        },
+        {
+          "ur": "اگلے کچھ دنوں میں کئی اور لوگوں نے بھی یہی کیا، لیکن کچھ لوگ ابھی بھی اسے کھانے سے منع کر رہے تھے۔",
+          "hi": "अगले कुछ दिनों में कई और लोगों ने भी यही किया, लेकिन कुछ लोग अभी भी इसे खाने से मना कर रहे थे।",
+          "en": "Several others followed suit over the next few days, but a few still kept refusing to eat it."
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "mountains",
+          "cam": 3,
+          "weight": 1.2,
+          "params": {
+            "style": "polar"
+          }
+        },
+        {
+          "scene": "archive",
+          "cam": 0,
+          "weight": 1.0999999999999999,
+          "params": {}
+        },
+        {
+          "scene": "ocean_ship",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c4",
+      "title_en": "The Ultimate Sacrifice",
+      "lines": [
+        {
+          "ur": "جو لوگ زندہ بچے تھے، وہ fuselage میں چھوٹے-چھوٹے ٹکڑوں اور کھانے کی چیزوں کی تلاش میں چھانبین کر رہے تھے۔",
+          "hi": "जो लोग ज़िंदा बचे थे, वो फ्यूज़लेज में छोटे-छोटे टुकड़ों और खाने की चीज़ों की तलाश में छानबीन कर रहे थे।",
+          "en": "The survivors scoured the fuselage in search of crumbs and morsels."
+        },
+        {
+          "ur": "انہوں نے luggage کے ٹکڑوں سے پھاڑا ہوا چمڑا کھانے کی کوشش کی۔",
+          "hi": "उन्होंने लगेज के टुकड़ों से फाड़ा हुआ चमड़ा खाने की कोशिश की।",
+          "en": "They tried to eat strips of leather torn from pieces of luggage."
+        },
+        {
+          "ur": "چمڑے پر جو chemicals لگے تھے، وہ فایدے سے زیادہ نقصان پہنچانے والے تھے۔",
+          "hi": "चमड़े पर जो केमिकल्स लगे थे, वो फ़ायदे से ज़्यादा नुक़सान पहुंचाने वाले थे।",
+          "en": "The chemicals the leather was treated with would do more harm than good."
+        },
+        {
+          "ur": "Parrado نے اپنی ماں اور بہن کی لاشوں کو کھانے سے بچا کر رکھا۔",
+          "hi": "पाराडो ने अपनी मां और बहन की लाशों को खाने से बचा कर रखा।",
+          "en": "Parrado protected his mother and sister's bodies from being eaten."
+        },
+        {
+          "ur": "اس نے مانس کو دھوپ میں سکھایا تاکہ اسے نگلنا آسان ہو جائے۔",
+          "hi": "उसने मांस को धूप में सुखाया ताकि उसे निगलना आसान हो जाए।",
+          "en": "He dried the meat in the sun to make it easier to swallow."
+        },
+        {
+          "ur": "بچے ہوئے لوگوں نے دل، پھیپھڑے اور یہاں تک کہ دماگ بھی کھا لیے۔",
+          "hi": "बचे हुए लोगों ने दिल, फेफड़े और यहां तक कि दिमाग भी खा लिए।",
+          "en": "The survivors ate hearts, lungs, and even brains."
+        },
+        {
+          "ur": "کچھ لوگوں کو ڈر تھا کہ یہ کام انہیں ہمیشہ کے لیے نرک میں لے جائےگا۔",
+          "hi": "कुछ लोगों को डर था कि ये काम उन्हें हमेशा के लिए नर्क में ले जाएगा।",
+          "en": "Some feared the act would lead to eternal damnation."
+        }
+      ],
+      "sources": [
+        "wiki",
+        "wikidata"
+      ],
+      "shots": [
+        {
+          "scene": "mountains",
+          "cam": 4,
+          "weight": 1.2,
+          "params": {
+            "style": "polar"
+          }
+        },
+        {
+          "scene": "bars",
+          "cam": 0,
+          "weight": 1.5,
+          "params": {
+            "title": "Deaths",
+            "values": [
+              31,
+              229,
+              228,
+              179
+            ],
+            "labels": [
+              "Uruguayan Air Force Fl",
+              "Air India Flight 171",
+              "Air France Flight 447",
+              "Jeju Air Flight 2216"
+            ],
+            "unit": "",
+            "focus": 0
+          }
+        },
+        {
+          "scene": "mountains",
+          "cam": 5,
+          "weight": 1.0,
+          "params": {
+            "style": "volcano"
+          }
+        }
+      ]
+    },
+    {
+      "key": "c5",
+      "title_en": "The Avalanche",
+      "lines": [
+        {
+          "ur": "جب survivors سو رہے تھے، ایک avalanche نے fuselage سے ٹکرایا۔",
+          "hi": "जब सर्वाइवर्स सो रहे थे, एक एवलान्च ने फ्यूज़लेज से टकराया।",
+          "en": "While the survivors slept, an avalanche struck the fuselage."
+        },
+        {
+          "ur": "برف fuselage میں بھر گئی، جب تک کہ وہ چھت سے صرف ایک meter دور نہیں رہ گئی۔",
+          "hi": "बर्फ़ फ्यूज़लेज में भर गई, जब तक कि वो छत से सिर्फ़ एक मीटर दूर नहीं रह गई।",
+          "en": "The snow filled the fuselage until it was within one meter of the ceiling."
+        },
+        {
+          "ur": "برف اور برفیلے پانی نے انہیں دبا دیا، اور آٹھ لوگ مر گئے۔",
+          "hi": "बर्फ़ और बर्फ़ीले पानी ने उन्हें दबा दिया, और आठ लोग मर गए।",
+          "en": "Eight people died as the snow and ice smothered them."
+        },
+        {
+          "ur": "Parrado نے ہوا کے لیے برف میں ایک چھید کیا، لوہے کے ایک pole کی مدد سے۔",
+          "hi": "पाराडो ने हवा के लिए बर्फ़ में एक छेद किया, लोहे के एक ध्रुव की मदद से।",
+          "en": "Parrado used a metal pole to poke a hole through the snow for air."
+        },
+        {
+          "ur": "انہوں نے ایک tunnel کھودنے کی کوشش کی، لیکن blizzard کی وجہ سے انہیں واپس اندر آنا پڑا۔",
+          "hi": "उन्होंने एक टनल खोदने की कोशिश की, लेकिन ब्लिज़र्ड की वजह से उन्हें वापस अंदर आना पड़ा।",
+          "en": "They tried to dig a tunnel, but a blizzard forced them back inside."
+        },
+        {
+          "ur": "وہ برف سے بھرے fuselage کے اندر مرے ہوئے لوگوں کی لاشوں کے ساتھ پھنس گئے تھے۔",
+          "hi": "वो बर्फ़ से भरे फ्यूज़लेज के अंदर मरे हुए लोगों की लाशों के साथ फंस गए थे।",
+          "en": "They were trapped with the bodies of the dead inside the snow-filled fuselage."
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "mountains",
+          "cam": 6,
+          "weight": 1.2,
+          "params": {
+            "style": "polar"
+          }
+        },
+        {
+          "scene": "timeline",
+          "cam": 0,
+          "weight": 1.5,
+          "params": {
+            "events": [
+              {
+                "when": "1972",
+                "label": "Plane crashes in Andes"
+              },
+              {
+                "when": "1973",
+                "label": "Library founded for victims"
+              },
+              {
+                "when": "2006",
+                "label": "Memorial foundation established"
+              },
+              {
+                "when": "2023",
+                "label": "Society of the Snow"
+              }
+            ]
+          }
+        },
+        {
+          "scene": "archive",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c6",
+      "title_en": "The Walk to Death",
+      "lines": [
+        {
+          "ur": "تیسری صبح، Canessa camp site پر ہی رکا رہا، جبکہ Vizintín اور Parrado ایک کھڑی دیوار کے نیچے پہنچ گئے۔",
+          "hi": "तीसरी सुबह, कनेसा कैम्प साइट पर ही रुका रहा, जबकि विज़िंटिन और पाराडो एक खड़ी दीवार के नीचे पहुंच गए।",
+          "en": "On the third morning, Canessa stayed at the camp site while Vizintín and Parrado reached the base of a vertical wall."
+        },
+        {
+          "ur": "Parrado نے ایک ڈنڈی سے برف میں سیڑھیاں بنائیں، جب تک کہ وہ ridge تک نہیں پہنچ گیا۔",
+          "hi": "पाराडो ने एक डंडी से बर्फ़ में सीढ़ियां बनाईं, जब तक कि वो रिज तक नहीं पहुंच गया।",
+          "en": "Parrado used a stick to carve steps into the ice until he reached the ridge."
+        },
+        {
+          "ur": "اسے لگا تھا کہ اسے ہری وادیاں دکھیں گی، لیکن ہر طرف صرف برف سے ڈھکی ہوئی پہاڑیاں ہی نظر آئیں۔",
+          "hi": "उसे लगा था कि उसे हरी वादियां दिखेंगी, लेकिन हर तरफ़ सिर्फ़ बर्फ़ से ढकी हुई पहाड़ियां ही नज़र आईं।",
+          "en": "He expected to see green valleys, but saw only endless snow-capped peaks in every direction."
+        },
+        {
+          "ur": "نیچے اترنے کے بعد، تینوں نے plane کی tail میں ملی ایک bottle سے cognac پی۔",
+          "hi": "नीचे उतरने के बाद, तीनों ने प्लेन की टेल में मिली एक बॉटल से कॉग्नाक पी।",
+          "en": "After descending, the three men sipped cognac from a bottle found in the plane's tail."
+        },
+        {
+          "ur": "Parrado نے Canessa سے پوچھا کہ کیا یہ سب خوبصورت ہوتا اگر وہ زندہ ہوتے۔",
+          "hi": "पाराडो ने कनेसा से पूछा कि क्या ये सब ख़ूबसूरत होता अगर वो ज़िंदा होते।",
+          "en": "Parrado asked Canessa if it would be beautiful if they were not walking dead."
+        },
+        {
+          "ur": "Vizintín aircraft کی ایک seat کو sled کی طرح use کرتے ہوئے اکیلے base camp واپس آ گیا۔",
+          "hi": "विज़िंटिन एयरक्राफ्ट की एक सीट को स्लेड की तरह यूज़ करते हुए अकेले बेस कैम्प वापस आ गया।",
+          "en": "Vizintín returned to base camp alone using an aircraft seat as a makeshift sleigh."
+        },
+        {
+          "ur": "جب Parrado نے western horizon کے پاس دو چھوٹے پہاڑ دیکھے، تو اس نے امید چھوڑنے سے منع کر دیا۔",
+          "hi": "जब पाराडो ने वेस्टर्न होराइजन के पास दो छोटे पहाड़ देखे, तो उसने उम्मीद छोड़ने से मना कर दिया।",
+          "en": "Parrado refused to give up hope when he spotted two lower peaks near the western horizon."
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "mountains",
+          "cam": 7,
+          "weight": 1.2,
+          "params": {
+            "style": "polar"
+          }
+        },
+        {
+          "scene": "mountains",
+          "cam": 8,
+          "weight": 1.0999999999999999,
+          "params": {
+            "style": "volcano"
+          }
+        },
+        {
+          "scene": "modern_city",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c7",
+      "title_en": "The River and the Bread",
+      "lines": [
+        {
+          "ur": "Parrado اور Canessa سات اور دنوں تک Chile کی طرف نیچے کی طرف پیدل چلے۔",
+          "hi": "पाराडो और कनेसा सात और दिनों तक चिली की तरफ़ नीचे की तरफ़ पैदल चले।",
+          "en": "Parrado and Canessa hiked down for seven more days into Chile."
+        },
+        {
+          "ur": "انہیں ایک ندی ملی اور پھر وہ جگہ آئی جہاں برف ختم ہو رہی تھی۔",
+          "hi": "उन्हें एक नदी मिली और फिर वो जगह आई जहां बर्फ़ ख़त्म हो रही थी।",
+          "en": "They found a river and then the end of the snowline."
+        },
+        {
+          "ur": "انہوں نے soup کا ایک خالی can دیکھا اور پھر کچھ گاییں۔",
+          "hi": "उन्होंने सूप का एक ख़ाली कैन देखा और फिर कुछ गायें।",
+          "en": "They saw an empty soup can and then some cows."
+        },
+        {
+          "ur": "ندی کے اس پار سے گھوڑے پر سوار تین آدمی انہیں دیکھ رہے تھے۔",
+          "hi": "नदी के उस पार से घोड़े पर सवार तीन आदमी उन्हें देख रहे थे।",
+          "en": "Three men on horseback saw them from across the river."
+        },
+        {
+          "ur": "Parrado نے ایک پتھر پھینکا جس پر ایک note بندھا ہوا تھا۔",
+          "hi": "पाराडो ने एक पत्थर फेंका जिस पर एक नोट बंधा हुआ था।",
+          "en": "Parrado threw a stone with a note tied to it."
+        },
+        {
+          "ur": "Sergio Catalán نے وہ note پڑھا اور روٹی کا ایک ٹکڑا پھینکا۔",
+          "hi": "सेर्गियो कैटलन ने वो नोट पढ़ा और रोटी का एक टुकड़ा फेंका।",
+          "en": "Sergio Catalán read the note and threw a loaf of bread."
+        },
+        {
+          "ur": "جب تک وہ ایک cabin تک پہنچے، Canessa کا weight چوالیس kilograms تھا۔",
+          "hi": "जब तक वो एक कैबिन तक पहुंचे, कनेसा का वेट चवालीस किलोग्राम्स था।",
+          "en": "Canessa weighed 44 kilograms by the time they reached a cabin."
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "mountains",
+          "cam": 9,
+          "weight": 1.2,
+          "params": {
+            "style": "polar"
+          }
+        },
+        {
+          "scene": "ocean_ship",
+          "cam": 1,
+          "weight": 1.0999999999999999,
+          "params": {}
+        },
+        {
+          "scene": "globe",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    }
+  ],
+  "shorts": [
+    {
+      "slug": "the-frozen-tomb-of-the-andes",
+      "title_en": "The Frozen Tomb of the Andes",
+      "lines": [
+        {
+          "ur": "ایک جہاز میں پینتالیس لوگ سوار تھے۔",
+          "hi": "एक जहाज़ में पैंतालीस लोग सवार थे।",
+          "en": "Forty-five people were aboard an aircraft."
+        },
+        {
+          "ur": "Fairchild FH دو سو ستائیس D، Montevideo سے Santiago کی طرف اڑی۔",
+          "hi": "फेयरचाइल्ड एफएच दो सौ सत्ताईस डी, मोंटेवीडियो से सैंटियागो की तरफ़ उड़ी।",
+          "en": "The Fairchild FH-227D flew from Montevideo to Santiago."
+        },
+        {
+          "ur": "fuselage سے tail cone الگ ہو کر ٹوٹ گیا۔",
+          "hi": "फ्यूज़लेज से टेल कोन अलग होकर टूट गया।",
+          "en": "The tail cone was ripped from the fuselage."
+        },
+        {
+          "ur": "fuselage برف کے ڈھیر سے جا ٹکرایا۔",
+          "hi": "फ्यूज़लेज बर्फ़ के ढेर से जा टकराया।",
+          "en": "The fuselage slammed into a snow bank."
+        },
+        {
+          "ur": "اندر، seats نے passengers کے جسموں کو کچل دیا۔",
+          "hi": "अंदर, सीट्स ने पैसेंजर्स के जिस्मों को कुचल दिया।",
+          "en": "Inside, seats compressed the bodies of the passengers."
+        },
+        {
+          "ur": "بچنے والوں نے آٹھ chocolate bars اور jam کے تین jars بانٹ کر کھائے۔",
+          "hi": "बचने वालों ने आठ चॉकलेट बार्स और जैम के तीन जार्स बांटकर खाए।",
+          "en": "The survivors rationed eight chocolate bars and three jars of jam."
+        },
+        {
+          "ur": "بچنے والوں نے جوتوں کا چمڑا اور رئی بھی کھائی۔",
+          "hi": "बचने वालों ने जूतों का चमड़ा और रुई भी खाई।",
+          "en": "The survivors ate cotton stuffing and leather from shoes."
+        },
+        {
+          "ur": "بچنے والوں نے دل، پھیپھڑے اور دماگ بھی کھائے۔",
+          "hi": "बचने वालों ने दिल, फेफड़े और दिमाग भी खाए।",
+          "en": "The survivors ate hearts, lungs, and brains."
+        },
+        {
+          "ur": "Canessa نے ٹوٹے ہوئے windshield کے شیشے کے ٹکڑے سے گوشت کاٹا۔",
+          "hi": "कनेसा ने टूटे हुए विंडशील्ड के शीशे के टुकड़े से गोश्त काटा।",
+          "en": "Canessa cut the meat with a shard of broken windshield glass."
+        },
+        {
+          "ur": "passengers اور crew members جہاز کے اندر تھے۔",
+          "hi": "पैसेंजर्स और क्रू मेंबर्स जहाज़ के अंदर थे।",
+          "en": "The passengers and crew members were on the aircraft."
+        },
+        {
+          "ur": "ایک انسان اس جمی ہوئی قبر میں زندہ کیسے بچ سکتا ہے؟",
+          "hi": "एक इंसान इस जमी हुई क़ब्र में ज़िंदा कैसे बच सकता है?",
+          "en": "How does a person survive in a frozen tomb?"
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "mountains",
+          "cam": 10,
+          "weight": 1.0,
+          "params": {
+            "style": "polar"
+          }
+        },
+        {
+          "scene": "map3d",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "center": [
+              -34.76486111,
+              -70.28516667
+            ],
+            "span": 26,
+            "markers": [
+              {
+                "label": "Uruguayan Air Force Flight 5",
+                "lat": -34.76486111,
+                "lon": -70.28516667,
+                "main": true
+              }
+            ]
+          }
+        },
+        {
+          "scene": "mountains",
+          "cam": 11,
+          "weight": 1.0,
+          "params": {
+            "style": "polar"
+          }
+        },
+        {
+          "scene": "archive",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "slug": "survival-at-the-edge-of-humanity",
+      "title_en": "Survival at the Edge of Humanity",
+      "lines": [
+        {
+          "ur": "لوگوں نے جوتوں کا چمڑا اور رئی کا بھروا کھایا۔",
+          "hi": "लोगों ने जूतों का चमड़ा और रुई का भरवा खाया।",
+          "en": "People ate cotton stuffing and leather from shoes."
+        },
+        {
+          "ur": "چمڑے پر لگے chemicals سے فایدا کم اور نقصان زیادہ ہوا۔",
+          "hi": "चमड़े पर लगे केमिकल्स से फ़ायदा कम और नुक़सान ज़्यादा हुआ।",
+          "en": "The chemicals on the leather did more harm than good."
+        },
+        {
+          "ur": "Fairchild FH دو سو ستائیس D کے جو لوگ زندہ بچے، وہ ایک glacier میں پھنس گئے تھے۔",
+          "hi": "फेयरचाइल्ड एफएच दो सौ सत्ताईस डी के जो लोग ज़िंदा बचे, वो एक ग्लेशियर में फंस गए थे।",
+          "en": "The survivors of the Fairchild FH-227D were trapped in a glacier."
+        },
+        {
+          "ur": "ایک avalanche نے fuselage کو برف سے بھر دیا، جب تک کہ وہ چھت سے صرف ایک meter دور نہیں رہ گیا۔",
+          "hi": "एक एवलान्च ने फ्यूज़लेज को बर्फ़ से भर दिया, जब तक कि वो छत से सिर्फ़ एक मीटर दूर नहीं रह गया।",
+          "en": "An avalanche filled the fuselage with snow until it was within one meter of the ceiling."
+        },
+        {
+          "ur": "Parrado نے ہوا کے لیے ایک چھید کیا، لوہے کے ایک pole کی مدد سے۔",
+          "hi": "पाराडो ने हवा के लिए एक छेद किया, लोहे के एक ध्रुव की मदद से।",
+          "en": "Parrado used a metal pole to poke a hole for air."
+        },
+        {
+          "ur": "اس نے ridge تک پہنچنے کے لیے برف میں سیڑھیاں بنائیں۔",
+          "hi": "उसने रिज तक पहुंचने के लिए बर्फ़ में सीढ़ियां बनाईं।",
+          "en": "He carved steps into the ice to reach the ridge."
+        },
+        {
+          "ur": "گھوڑوں پر سوار تین لوگوں نے انہیں دیکھا اور bread کا ایک ٹکڑا پھینکا۔",
+          "hi": "घोड़ों पर सवार तीन लोगों ने उन्हें देखा और ब्रेड का एक टुकड़ा फेंका।",
+          "en": "Three men on horseback saw them and threw a loaf of bread."
+        },
+        {
+          "ur": "جب survivors سو رہے تھے، ایک avalanche نے fuselage کو ٹکر ماری۔",
+          "hi": "जब सर्वाइवर्स सो रहे थे, एक एवलान्च ने फ्यूज़लेज को टक्कर मारी।",
+          "en": "While the survivors slept, an avalanche struck the fuselage."
+        },
+        {
+          "ur": "جب تک Canessa cabin تک پہنچا، اس کا weight صرف چوالیس kilograms تھا۔",
+          "hi": "जब तक कनेसा कैबिन तक पहुंचा, उसका वेट सिर्फ़ चवालीस किलोग्राम्स था।",
+          "en": "Canessa weighed only 44 kilograms by the time he reached the cabin."
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "mountains",
+          "cam": 12,
+          "weight": 1.0,
+          "params": {
+            "style": "polar"
+          }
+        },
+        {
+          "scene": "mountains",
+          "cam": 13,
+          "weight": 1.0,
+          "params": {
+            "style": "volcano"
+          }
+        },
+        {
+          "scene": "mountains",
+          "cam": 14,
+          "weight": 1.0,
+          "params": {
+            "style": "polar"
+          }
+        },
+        {
+          "scene": "modern_city",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    }
+  ],
+  "origin": "local_model"
+}
