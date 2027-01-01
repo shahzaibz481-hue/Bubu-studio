@@ -1,0 +1,828 @@
+{
+  "id": "the-tragic-fate-of-scott-s-polar-expedition",
+  "subject": "Terra Nova Expedition",
+  "category_slug": "real-stories-events",
+  "title_en": "The Tragic Fate of Scott's Polar Expedition",
+  "summary_en": "The documentary chronicles Robert Falcon Scott's ill-fated journey to the South Pole, highlighting the logistical failures and harsh conditions that led to the deaths of his team. It explores the shift in public perception from viewing Scott as a tragic hero to a leader whose poor judgment caused the catastrophe.",
+  "keywords": [
+    "Terra Nova Expedition",
+    "Terra Nova Expedition",
+    "Robert Falcon Scott",
+    "South Pole history",
+    "Antarctic exploration",
+    "Scott vs Amundsen",
+    "polar expedition tragedy"
+  ],
+  "sources": [
+    {
+      "id": "wiki",
+      "title": "Wikipedia: Terra Nova Expedition",
+      "url": "https://en.wikipedia.org/wiki/Terra_Nova_Expedition"
+    },
+    {
+      "id": "src1",
+      "title": "bbc.com: Researchers praise Scott's South Pole scientific legacy - BBC News",
+      "url": "https://www.bbc.com/news/science-environment-16530953"
+    }
+  ],
+  "facts": [
+    {
+      "claim": "Five men died in the white waste after reaching the South Pole.",
+      "quote": "Scott's party of five died on the return journey from the pole",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Scott led a party up the Beardmore Glacier.",
+      "quote": "The party began the ascent of the Beardmore",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Scott still had not decided who would be in the final polar party.",
+      "quote": "There was still no hint from Scott as to who would be in the final polar party.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Scott told Atkinson to take the two dog-teams south for the return journey.",
+      "quote": "Scott reminded Atkinson 'to take the two dog-teams south'",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The remaining eight men continued south.",
+      "quote": "The remaining eight men continued south, in better conditions which enabled them to make up some of the time lost on the Barrier.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Scott had to recalculate weights and rations because the teams were built for four men.",
+      "quote": "The decision to take five men forward involved recalculations of weights and rations, since everything had been based on four-men teams.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The group included Scott, Wilson, Oates, Bowers, and Edgar Evans.",
+      "quote": "five men (Scott, Wilson, Oates, Bowers and Edgar Evans) would go forward",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "On 3 January 1912, Scott chose five men to go forward to the pole.",
+      "quote": "On 3 January 1912, at latitude 87° 32' S, Scott made his decision on the composition of the polar party: five men (Scott, Wilson, Oates, Bowers and Edgar Evans) would go forward",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "By 30 December, the men caught up to the timetable of Shackleton's 1908 trip.",
+      "quote": "By 30 December, they had \"caught up\" with Shackleton's 1908–1909 timetable.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "They knew they had been forestalled.",
+      "quote": "the party knew that they had been forestalled.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Scott and his men reached the Pole the next day.",
+      "quote": "They reached the Pole the next day, 17 January",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Scott called the place an awful place and a terrible reward.",
+      "quote": "\"Great God! This is an awful place and terrible enough for us to have laboured to it without the reward of priority.\"",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Amundsen had arrived there with four companions.",
+      "quote": "a note stating that Amundsen had arrived there with four companions on 14 December 1911.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Scott ordered a rest while Wilson added 30 pounds of fossils to the sledges.",
+      "quote": "30 pounds (14 kg) of fossil-bearing samples",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Evans fell and died near the bottom of the glacier.",
+      "quote": "Evans collapsed, and died on 17 February",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The group reached the meeting point, but the dog teams never appeared.",
+      "quote": "the non-appearance of the dog teams",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Oates walked out of the tent into the white waste, leaving only a few words.",
+      "quote": "\"I am just going outside and may be some time\"",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Oates' sacrifice increased the team's speed.",
+      "quote": "Oates' sacrifice increased the team's speed.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Outside the door of the tent it was a scene of whirling drift.",
+      "quote": "outside the door of the tent it remains a scene of whirling drift",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Cherry-Garrard returned from One Ton Depot without Scott's party.",
+      "quote": "When Cherry-Garrard returned from One Ton Depot without Scott's party, anxieties rose.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Atkinson wrote that he was morally certain the polar party had perished.",
+      "quote": "In my own mind I was morally certain that the [polar] party had perished",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The cross was inscribed with the five names of the dead and a quotation from Tennyson's Ulysses.",
+      "quote": "\"To strive, to seek, to find, and not to yield\"",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    }
+  ],
+  "chapters": [
+    {
+      "key": "c1",
+      "title_en": "The South Pole Grave",
+      "lines": [
+        {
+          "ur": "South Pole پہنچنے کے بعد، اس سفید ویرانے میں پانچ لوگ مر گئے۔",
+          "hi": "साउथ ध्रुव पहुंचने के बाद, उस सफ़ेद वीराने में पाँच लोग मर गए।",
+          "en": "Five men died in the white waste after reaching the South Pole."
+        },
+        {
+          "ur": "Norwegian team تیس-چار دن پہلے ہی South Pole پہنچ چکی تھی۔",
+          "hi": "नॉरवेजियन टीम तीस-चार दिन पहले ही साउथ ध्रुव पहुंच चुकी थी।",
+          "en": "The Norwegian team had reached the South Pole thirty-four days before."
+        },
+        {
+          "ur": "اب سوچو: برف سے بنے ریت جیسے راستے پر بھاری weight کو کھینچنا کیسے ممکن ہے؟",
+          "hi": "अब सोचो: बर्फ़ से बने रेत जैसे रास्ते पर भारी वेट को खींचना कैसे मुमकिन है?",
+          "en": "Now think: how do you pull a heavy weight through sand made of ice?"
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "mountains",
+          "cam": 0,
+          "weight": 1.2,
+          "params": {
+            "style": "polar"
+          }
+        },
+        {
+          "scene": "mountains",
+          "cam": 1,
+          "weight": 1.0999999999999999,
+          "params": {
+            "style": "volcano"
+          }
+        },
+        {
+          "scene": "ocean_ship",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c2",
+      "title_en": "The Polar Party",
+      "lines": [
+        {
+          "ur": "Scott نے ایک team کو Beardmore Glacier کی طرف لے جایا۔",
+          "hi": "स्कॉट ने एक टीम को बियर्डमोर ग्लेशियर की तरफ़ ले जाया।",
+          "en": "Scott led a party up the Beardmore Glacier."
+        },
+        {
+          "ur": "بیس دسمبر کو، وہ polar plateau پر پہنچے اور Upper Glacier Depot بنا دیا۔",
+          "hi": "बीस दिसंबर को, वो पोलर प्लेटो पर पहुंचे और अपर ग्लेशियर डिपोट बना दिया।",
+          "en": "On December 20, they reached the polar plateau and laid the Upper Glacier Depot."
+        },
+        {
+          "ur": "Scott نے ابھی تک یہ decide نہیں کیا تھا کہ final polar party میں کون ہوگا۔",
+          "hi": "स्कॉट ने अभी तक ये डिसाइड नहीं किया था कि फाइनल पोलर पार्टी में कौन होगा।",
+          "en": "Scott still had not decided who would be in the final polar party."
+        },
+        {
+          "ur": "بائیس دسمبر کو، Scott نے Atkinson، Cherry-Garrard، Wright، اور Keohane کو واپس بھیج دیا۔",
+          "hi": "बाईस दिसंबर को, स्कॉट ने अटकिन्सन, चेरी-गार्ड, राइट, और कियोहेन को वापस भेज दिया।",
+          "en": "On December 22, Scott sent Atkinson, Cherry-Garrard, Wright, and Keohane back."
+        },
+        {
+          "ur": "Scott نے Atkinson کو کہا کہ return journey کے لیے دو dog-teams کو south کی طرف لے جائے۔",
+          "hi": "स्कॉट ने अटकिन्सन को कहा कि रिटर्न जर्नी के लिए दो डॉग-टीम्स को साउथ की तरफ़ ले जाए।",
+          "en": "Scott told Atkinson to take the two dog-teams south for the return journey."
+        },
+        {
+          "ur": "باقی بچے آٹھ آدمی south کی طرف آگے بڑھتے رہے۔",
+          "hi": "बाक़ी बचे आठ आदमी साउथ की तरफ़ आगे बढ़ते रहे।",
+          "en": "The remaining eight men continued south."
+        },
+        {
+          "ur": "اس group میں Scott، Wilson، Oates، Bowers، اور Edgar Evans شامل تھے۔",
+          "hi": "इस ग्रुप में स्कॉट, विल्सन, ओट्स, बोवर्स, और एडगर इवान्स शामिल थे।",
+          "en": "The group included Scott, Wilson, Oates, Bowers, and Edgar Evans."
+        },
+        {
+          "ur": "تیس دسمبر تک، وہ لوگ Shackleton کے انیس سو آٹھ والے trip کے timetable کے مطابق چل رہے تھے۔",
+          "hi": "तीस दिसंबर तक, वो लोग शैकलटन के उन्नीस सौ आठ वाले ट्रिप के टाइमटेबल के मुताबिक़ चल रहे थे।",
+          "en": "By 30 December, the men caught up to the timetable of Shackleton's 1908 trip."
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "mountains",
+          "cam": 2,
+          "weight": 1.2,
+          "params": {
+            "style": "polar"
+          }
+        },
+        {
+          "scene": "mountains",
+          "cam": 3,
+          "weight": 1.0999999999999999,
+          "params": {}
+        },
+        {
+          "scene": "factory",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c3",
+      "title_en": "The Race for Priority",
+      "lines": [
+        {
+          "ur": "سات دن بعد، group نے برف میں ایک black flag دیکھا۔",
+          "hi": "सात दिन बाद, ग्रुप ने बर्फ़ में एक ब्लैक फ्लैग देखा।",
+          "en": "Seven days later, the group saw a black flag in the snow."
+        },
+        {
+          "ur": "انہیں پتا چل گیا کہ انہیں روک دیا گیا ہے۔",
+          "hi": "उन्हें पता चल गया कि उन्हें रोक दिया गया है।",
+          "en": "They knew they had been forestalled."
+        },
+        {
+          "ur": "Scott اور اس کے لوگوں نے اگلے دن Pole پر پہنچ کر دکھایا۔",
+          "hi": "स्कॉट और उसके लोगों ने अगले दिन ध्रुव पर पहुंच कर दिखाया।",
+          "en": "Scott and his men reached the Pole the next day."
+        },
+        {
+          "ur": "Scott نے اس جگہ کو ایک خوفناک جگہ اور ایک بہت برا reward کہا۔",
+          "hi": "स्कॉट ने इस जगह को एक ख़ौफ़नाक जगह और एक बहुत बुरा रिवॉर्ड कहा।",
+          "en": "Scott called the place an awful place and a terrible reward."
+        },
+        {
+          "ur": "Amundsen وہاں چار companions کے ساتھ پہنچ چکا تھا۔",
+          "hi": "अमुंडसेन वहां चार कम्पैनियन्स के साथ पहुंच चुका था।",
+          "en": "Amundsen had arrived there with four companions."
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "mountains",
+          "cam": 4,
+          "weight": 1.2,
+          "params": {
+            "style": "polar"
+          }
+        },
+        {
+          "scene": "globe",
+          "cam": 0,
+          "weight": 1.0999999999999999,
+          "params": {}
+        },
+        {
+          "scene": "modern_city",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c4",
+      "title_en": "The Long Descent",
+      "lines": [
+        {
+          "ur": "اپنا flag لگانے کے بعد، Scott اور اس کے لوگوں نے گھر کی طرف رخ کیا۔",
+          "hi": "अपना फ्लैग लगाने के बाद, स्कॉट और उसके लोगों ने घर की तरफ़ रुख़ किया।",
+          "en": "After planting their flag, Scott and his men turned homewards."
+        },
+        {
+          "ur": "وہ تین weeks تک چلتے رہے، لیکن Evans کو بہت زیادہ frostbite ہو گیا۔",
+          "hi": "वो तीन वीक्स तक चलते रहे, लेकिन इवान्स को बहुत ज़्यादा फ्रॉस्टबाइट हो गया।",
+          "en": "They marched for three weeks, but Evans suffered from severe frostbite."
+        },
+        {
+          "ur": "Scott نے آرام کا حکم دیا، اور اسی بیچ Wilson نے sledges میں تیس pounds fossils ڈال دیے۔",
+          "hi": "स्कॉट ने आराम का हुक्म दिया, और इसी बीच विल्सन ने स्लेजिस में तीस पाउंड्स फॉसिल्स डाल दिए।",
+          "en": "Scott ordered a rest while Wilson added 30 pounds of fossils to the sledges."
+        },
+        {
+          "ur": "Evans گر گیا اور glacier کے نیچے کے حصے کے پاس ہی مر گیا۔",
+          "hi": "इवान्स गिर गया और ग्लेशियर के नीचे के हिस्से के पास ही मर गया।",
+          "en": "Evans fell and died near the bottom of the glacier."
+        },
+        {
+          "ur": "Group meeting point تک تو پہنچ گیا، لیکن dog teams کبھی نظر نہیں آئیں۔",
+          "hi": "ग्रुप मीटिंग पॉइंट तक तो पहुंच गया, लेकिन डॉग टीम्स कभी नज़र नहीं आईं।",
+          "en": "The group reached the meeting point, but the dog teams never appeared."
+        },
+        {
+          "ur": "زمین پر برف کے crystals ایسے جمے تھے جیسے ریگستان کی ریت، جس سے sledges کو کھینچنا ناممکن ہو گیا۔",
+          "hi": "ज़मीन पर बर्फ़ के क्रिस्टल्स ऐसे जमे थे जैसे रेगिस्तान की रेत, जिससे स्लेजिस को खींचना नामुमकिन हो गया।",
+          "en": "Ice crystals coated the ground like desert sand, making the sledges impossible to pull."
+        },
+        {
+          "ur": "Oates tent سے باہر نکل کر اس سفید کھالیپن میں چلا گیا، اور پیچھے صرف کچھ الفاظ چھوڑ گیا۔",
+          "hi": "ओट्स टेंट से बाहर निकलकर उस सफ़ेद खालीपन में चला गया, और पीछे सिर्फ़ कुछ अल्फ़ाज़ छोड़ गया।",
+          "en": "Oates walked out of the tent into the white waste, leaving only a few words."
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "mountains",
+          "cam": 5,
+          "weight": 1.2,
+          "params": {
+            "style": "polar"
+          }
+        },
+        {
+          "scene": "mountains",
+          "cam": 6,
+          "weight": 1.0999999999999999,
+          "params": {
+            "style": "volcano"
+          }
+        },
+        {
+          "scene": "ocean_ship",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c5",
+      "title_en": "The Final Stand",
+      "lines": [
+        {
+          "ur": "Oates کی قربانی سے team کی speed بڑھ گئی۔",
+          "hi": "ओट्स की क़ुर्बानी से टीम की स्पीड बढ़ गई।",
+          "en": "Oates' sacrifice increased the team's speed."
+        },
+        {
+          "ur": "لیکن انہیں بچانے کے لیے یہ move بہت دیر سے ہوا۔",
+          "hi": "लेकिन उन्हें बचाने के लिए ये मूव बहुत देर से हुआ।",
+          "en": "But the move was too late to save them."
+        },
+        {
+          "ur": "Scott کے داہنے پیر کی انگلیاں جم رہی تھیں۔",
+          "hi": "स्कॉट के दाहिने पैर की उंगलियां जम रही थीं।",
+          "en": "Scott's right toes were becoming frostbitten."
+        },
+        {
+          "ur": "Scott، Wilson اور Bowers نے One Ton Depot سے گیارہ miles south میں ایک پوائنٹ تک پہنچنے کے لیے بہت جدوجہد کی۔",
+          "hi": "स्कॉट, विल्सन और बोवर्स ने वन टन डिपोट से ग्यारह माइल्स साउथ में एक पॉइंट तक पहुंचने के लिए बहुत जद्दोजहद की।",
+          "en": "Scott, Wilson and Bowers struggled on to a point 11 miles south of One Ton Depot."
+        },
+        {
+          "ur": "بیس مارچ کو ایک خوفناک برپھیلے طوفان نے انہیں روک دیا۔",
+          "hi": "बीस मार्च को एक ख़ौफ़नाक बर्फीले तूफ़ान ने उन्हें रोक दिया।",
+          "en": "They were halted on 20 March by a fierce blizzard."
+        },
+        {
+          "ur": "tent کے دروازے کے باہر ہر طرف برف کا گھیرا گھوم رہا تھا۔",
+          "hi": "टेंट के दरवाज़े के बाहर हर तरफ़ बर्फ़ का घेरा घूम रहा था।",
+          "en": "Outside the door of the tent it was a scene of whirling drift."
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "mountains",
+          "cam": 7,
+          "weight": 1.2,
+          "params": {
+            "style": "polar"
+          }
+        },
+        {
+          "scene": "timeline",
+          "cam": 0,
+          "weight": 1.5,
+          "params": {
+            "events": [
+              {
+                "when": "1910",
+                "label": "Terra Nova Departure"
+              },
+              {
+                "when": "1911",
+                "label": "Cape Crozier Journey"
+              },
+              {
+                "when": "1912",
+                "label": "Reached South Pole"
+              },
+              {
+                "when": "1913",
+                "label": "Specimens Retrieved"
+              }
+            ]
+          }
+        },
+        {
+          "scene": "factory",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c6",
+      "title_en": "The Final Hope",
+      "lines": [
+        {
+          "ur": "Atkinson نے Cape Evans پر senior naval officer کے طور پر command سمبھالی۔",
+          "hi": "अटकिन्सन ने केप इवान्स पर सीनियर नेवल ऑफ़िसर के तौर पर कमांड संभाली।",
+          "en": "Atkinson took command at Cape Evans as the senior naval officer."
+        },
+        {
+          "ur": "Cherry-Garrard، Scott کی party کے بنا، One Ton Depot سے واپس آ گیا۔",
+          "hi": "चेरी-गार्ड, स्कॉट की पार्टी के बिना, वन टन डिपोट से वापस आ गया।",
+          "en": "Cherry-Garrard returned from One Ton Depot without Scott's party."
+        },
+        {
+          "ur": "Atkinson نے polar party تک پہنچنے کی ایک اور کوشش کرنے کا فیصلہ کیا۔",
+          "hi": "अटकिन्सन ने पोलर पार्टी तक पहुंचने की एक और कोशिश करने का फ़ैसला किया।",
+          "en": "Atkinson decided to make another attempt to reach the polar party."
+        },
+        {
+          "ur": "Atkinson اور Keohane نے مارچ چھبیس کو provisions کے sledge کے ساتھ سفر شروع کیا۔",
+          "hi": "अटकिन्सन और कियोहेन ने मार्च छब्बीस को प्रोविजन्स के स्लेज के साथ सफ़र शुरू किया।",
+          "en": "Atkinson and Keohane set out on March 26 with a sledge of provisions."
+        },
+        {
+          "ur": "موسم بہت ٹھنڈا تھا۔",
+          "hi": "मौसम बहुत ठंडा था।",
+          "en": "The weather was cold."
+        },
+        {
+          "ur": "مارچ تیس تک، وہ Corner Camp پہنچ گئے اور رک گئے۔",
+          "hi": "मार्च तीस तक, वो कॉर्नर कैम्प पहुंच गए और रुक गए।",
+          "en": "By March 30, they reached Corner Camp and stopped."
+        },
+        {
+          "ur": "Atkinson نے لکھا کہ اسے پورا یقین تھا کہ polar party ختم ہو چکی ہے۔",
+          "hi": "अटकिन्सन ने लिखा कि उसे पूरा यक़ीन था कि पोलर पार्टी ख़त्म हो चुकी है।",
+          "en": "Atkinson wrote that he was morally certain the polar party had perished."
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "mountains",
+          "cam": 9,
+          "weight": 1.2,
+          "params": {}
+        },
+        {
+          "scene": "modern_city",
+          "cam": 1,
+          "weight": 1.0999999999999999,
+          "params": {}
+        },
+        {
+          "scene": "mountains",
+          "cam": 10,
+          "weight": 1.0,
+          "params": {
+            "style": "polar"
+          }
+        }
+      ]
+    },
+    {
+      "key": "c7",
+      "title_en": "The Weight of History",
+      "lines": [
+        {
+          "ur": "Captain Robert Falcon Scott geographic South Pole تک سب سے پہلے پہنچنا چاہتے تھے۔",
+          "hi": "कैप्टन रॉबर्ट फाल्कन स्कॉट जियोग्राफिक साउथ ध्रुव तक सबसे पहले पहुंचना चाहते थे।",
+          "en": "Captain Robert Falcon Scott wanted to reach the geographic South Pole first."
+        },
+        {
+          "ur": "اٹھارہ جنوری انیس سو تیرہ کو جب تک Terra Nova نہیں آ گیا، تب تک آخری ہفتوں کے لیے command Campbell نے سمبھالی۔",
+          "hi": "अठारह जनवरी उन्नीस सौ तेरह को जब तक टेरा नोवा नहीं आ गया, तब तक आख़िरी हफ़्तों के लिए कमांड कॅम्पबेल ने संभाली।",
+          "en": "Campbell assumed command for the final weeks until the Terra Nova arrived on 18 January 1913."
+        },
+        {
+          "ur": "Observation Hill کی ڈھلانوں پر لکڑی کا ایک بڑا cross کھڑا تھا۔",
+          "hi": "ऑब्जर्वेशन हिल की ढलानों पर लकड़ी का एक बड़ा क्रॉस खड़ा था।",
+          "en": "A large wooden cross stood on the slopes of Observation Hill."
+        },
+        {
+          "ur": "اس cross پر مرے ہوئے لوگوں کے پانچ نام اور Tennyson کے Ulysses کا ایک quotation لکھا ہوا تھا۔",
+          "hi": "उस क्रॉस पर मरे हुए लोगों के पाँच नाम और टेनिसन के यूलिसिस का एक कोटेशन लिखा हुआ था।",
+          "en": "The cross was inscribed with the five names of the dead and a quotation from Tennyson's Ulysses."
+        },
+        {
+          "ur": "دنیا Scott کو ایک ایسے tragic hero کی طرح دیکھتی تھی جس پر کوئی الزام نہیں لگایا جا سکتا تھا۔",
+          "hi": "दुनिया स्कॉट को एक ऐसे ट्रैजिक हीरो की तरह देखती थी जिस पर कोई इल्ज़ाम नहीं लगाया जा सकता था।",
+          "en": "The public saw Scott as a tragic hero who was beyond reproach."
+        },
+        {
+          "ur": "لیکن جب دنیا کی نظر بدل گئی، تو کیا ہوا؟",
+          "hi": "लेकिन जब दुनिया की नज़र बदल गई, तो क्या हुआ?",
+          "en": "What happened when the public perception changed?"
+        },
+        {
+          "ur": "انیس سو اناسی میں ایک کتاب آئی جس نے ان موتوں کے لیے Scott کی leadership اور غلط فیصلوں کو ذمہ دار ٹھہرایا۔",
+          "hi": "उन्नीस सौ उन्नासी में एक किताब आई जिसने इन मौतों के लिए स्कॉट की लीडरशिप और ग़लत फ़ैसलों को ज़िम्मेदार ठहराया।",
+          "en": "A book in 1979 blamed Scott's leadership and poor judgment for the deaths."
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "mountains",
+          "cam": 11,
+          "weight": 1.2,
+          "params": {}
+        },
+        {
+          "scene": "globe",
+          "cam": 1,
+          "weight": 1.0999999999999999,
+          "params": {}
+        },
+        {
+          "scene": "mountains",
+          "cam": 12,
+          "weight": 1.0,
+          "params": {
+            "style": "volcano"
+          }
+        }
+      ]
+    }
+  ],
+  "shorts": [
+    {
+      "slug": "the-tragic-hero-of-the-frozen-waste",
+      "title_en": "The Tragic Hero of the Frozen Waste",
+      "lines": [
+        {
+          "ur": "Observation Hill کی ڈھلانوں پر ایک بڑا سا لکڑی کا cross کھڑا تھا، جس پر مرے ہوئے لوگوں کے پانچ نام لکھے تھے۔",
+          "hi": "ऑब्जर्वेशन हिल की ढलानों पर एक बड़ा सा लकड़ी का क्रॉस खड़ा था, जिस पर मरे हुए लोगों के पाँच नाम लिखे थे।",
+          "en": "A large wooden cross stood on the slopes of Observation Hill inscribed with the five names of the dead."
+        },
+        {
+          "ur": "Robert Falcon Scott سب سے پہلے geographic South Pole تک پہنچنا چاہتا تھا۔",
+          "hi": "रॉबर्ट फाल्कन स्कॉट सबसे पहले जियोग्राफिक साउथ ध्रुव तक पहुंचना चाहता था।",
+          "en": "Robert Falcon Scott wanted to reach the geographic South Pole first."
+        },
+        {
+          "ur": "اس نے Beardmore Glacier کے پار مردوں کے ایک group کو lead کیا۔",
+          "hi": "उसने बियर्डमोर ग्लेशियर के पार मर्दों के एक ग्रुप को लेड किया।",
+          "en": "He led a party of men across the Beardmore Glacier."
+        },
+        {
+          "ur": "South Pole پہنچنے کے بعد اس سفید خالی جگہ میں پانچ لوگ مر گئے۔",
+          "hi": "साउथ ध्रुव पहुंचने के बाद उस सफ़ेद ख़ाली जगह में पाँच लोग मर गए।",
+          "en": "Five men died in the white waste after reaching the South Pole."
+        },
+        {
+          "ur": "Group نے برف میں ایک کالا flag دیکھا۔",
+          "hi": "ग्रुप ने बर्फ़ में एक काला फ्लैग देखा।",
+          "en": "The group saw a black flag in the snow."
+        },
+        {
+          "ur": "مردوں نے گھر کی طرف رخ کیا، لیکن dog teams کبھی نظر نہیں آئیں۔",
+          "hi": "मर्दों ने घर की तरफ़ रुख़ किया, लेकिन डॉग टीम्स कभी नज़र नहीं आईं।",
+          "en": "The men turned homewards but the dog teams never appeared."
+        },
+        {
+          "ur": "Campbell نے آخری ہفتوں کے لیے command سمبھالی، جب تک کہ اٹھارہ جنوری انیس سو تیرہ کو Terra Nova نہیں آ گیا۔",
+          "hi": "कॅम्पबेल ने आख़िरी हफ़्तों के लिए कमांड संभाली, जब तक कि अठारह जनवरी उन्नीस सौ तेरह को टेरा नोवा नहीं आ गया।",
+          "en": "Campbell assumed command for the final weeks until the Terra Nova arrived on 18 January 1913."
+        },
+        {
+          "ur": "انیس سو اناسی میں ایک کتاب میں Scott کی leadership اور غلط پھیسلے کو ان موتوں کے لیے ذمہ دار ٹھہرایا گیا۔",
+          "hi": "उन्नीस सौ उन्नासी में एक किताब में स्कॉट की लीडरशिप और ग़लत फैसले को इन मौतों के लिए ज़िम्मेदार ठहराया गया।",
+          "en": "A book in 1979 blamed Scott's leadership and poor judgment for the deaths."
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "mountains",
+          "cam": 13,
+          "weight": 1.0,
+          "params": {
+            "style": "polar"
+          }
+        },
+        {
+          "scene": "archive",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {}
+        },
+        {
+          "scene": "mountains",
+          "cam": 14,
+          "weight": 1.0,
+          "params": {
+            "style": "polar"
+          }
+        },
+        {
+          "scene": "ocean_ship",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "slug": "the-secret-failure-of-the-terra-nova",
+      "title_en": "The Secret Failure of the Terra Nova",
+      "lines": [
+        {
+          "ur": "انیس سو اناسی میں ایک کتاب میں Scott کی leadership اور غلط فیصلوں کو ان موتوں کا ذمہ دار ٹھہرایا گیا۔",
+          "hi": "उन्नीस सौ उन्नासी में एक किताब में स्कॉट की लीडरशिप और ग़लत फ़ैसलों को इन मौतों का ज़िम्मेदार ठहराया गया।",
+          "en": "A book in 1979 blamed Scott's leadership and poor judgment for the deaths."
+        },
+        {
+          "ur": "Scott کو ایک tragic hero کے طور پر دیکھنے کا نظریہ بدل گیا۔",
+          "hi": "स्कॉट को एक ट्रैजिक हीरो के तौर पर देखने का नज़रिया बदल गया।",
+          "en": "The public perception of Scott as a tragic hero changed."
+        },
+        {
+          "ur": "Robert Falcon Scott کو weights اور rations پھر سے calculate کرنے پڑے کیونکہ teams صرف چار لوگوں کے لیے بنی تھیں۔",
+          "hi": "रॉबर्ट फाल्कन स्कॉट को वेट्स और रेशन्स फिर से कैलकुलेट करने पड़े क्योंकि टीम्स सिर्फ़ चार लोगों के लिए बनी थीं।",
+          "en": "Robert Falcon Scott had to recalculate weights and rations because the teams were built for four men."
+        },
+        {
+          "ur": "لیکن اس نے تین جنوری کو پانچ لوگوں کو آگے بڑھنے پر مجبور کر دیا۔",
+          "hi": "लेकिन उसने तीन जनवरी को पाँच लोगों को आगे बढ़ने पर मजबूर कर दिया।",
+          "en": "But he forced five men to go forward on January 3rd."
+        },
+        {
+          "ur": "لوگ تب تک چلتے رہے جب تک کہ برف کے کرسٹلس کی وجہ سے sledges کو کھینچنا ناممکن نہیں ہو گیا۔",
+          "hi": "लोग तब तक चलते रहे जब तक कि बर्फ़ के क्रिस्टल्स की वजह से स्लेजिस को खींचना नामुमकिन नहीं हो गया।",
+          "en": "The men marched until the ice crystals made the sledges impossible to pull."
+        },
+        {
+          "ur": "Oates خالی جگہ میں نکل گیا اور group ایک blizzard کی وجہ سے رک گیا۔",
+          "hi": "ओट्स ख़ाली जगह में निकल गया और ग्रुप एक ब्लिज़र्ड की वजह से रुक गया।",
+          "en": "Oates walked into the waste and the group was halted by a blizzard."
+        },
+        {
+          "ur": "انیس سو تیرہ میں Terra Nova آیا اور Observation Hill کی ڈھلانوں پر ایک بڑا لکڑی کا cross کھڑا تھا۔",
+          "hi": "उन्नीस सौ तेरह में टेरा नोवा आया और ऑब्जर्वेशन हिल की ढलानों पर एक बड़ा लकड़ी का क्रॉस खड़ा था।",
+          "en": "The Terra Nova arrived in 1913 and a large wooden cross stood on the slopes of Observation Hill."
+        },
+        {
+          "ur": "اس cross پر مرے ہوئے لوگوں کے پانچ نام لکھے ہوئے تھے۔",
+          "hi": "उस क्रॉस पर मरे हुए लोगों के पाँच नाम लिखे हुए थे।",
+          "en": "The cross was inscribed with the five names of the dead."
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "archive",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {}
+        },
+        {
+          "scene": "mountains",
+          "cam": 15,
+          "weight": 1.0,
+          "params": {
+            "style": "polar"
+          }
+        },
+        {
+          "scene": "archive",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {}
+        },
+        {
+          "scene": "modern_city",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    }
+  ],
+  "origin": "local_model",
+  "cast": [
+    {
+      "name": "Scott",
+      "who": "commander"
+    }
+  ]
+}
