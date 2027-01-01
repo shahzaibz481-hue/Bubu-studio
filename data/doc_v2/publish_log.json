@@ -7559,11 +7559,11 @@
     "platform": "tiktok",
     "mode": "clip",
     "route": "vidiq",
-    "status": "scheduled",
+    "status": "published",
     "publish_at": "2027-01-01T18:01:00+05:00",
     "slot_reason": "every slot",
     "tries": 0,
-    "url": "",
+    "url": "https://www.tiktok.com/@bubutoonss/video/7725823915011869959",
     "error": "",
     "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261231-business-bil-170d9266/part-03.mp4",
     "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261231-business-bil-170d9266/part-03.jpg",
@@ -7574,7 +7574,7 @@
     "approved_at": "2027-01-01T03:14:56.940653+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2027-01-01T03:15:18.231449+00:00",
-    "updated_at": "2027-01-01T12:22:15.047556+00:00",
+    "updated_at": "2027-01-01T20:56:59.434417+00:00",
     "history": [
       {
         "at": "2027-01-01T08:21:45.686484+00:00",
@@ -7586,6 +7586,12 @@
         "at": "2027-01-01T12:22:15.047566+00:00",
         "status": "scheduled",
         "url": "",
+        "error": ""
+      },
+      {
+        "at": "2027-01-01T20:56:59.434432+00:00",
+        "status": "published",
+        "url": "https://www.tiktok.com/@bubutoonss/video/7725823915011869959",
         "error": ""
       }
     ],
@@ -7635,11 +7641,11 @@
     "platform": "tiktok",
     "mode": "clip",
     "route": "vidiq",
-    "status": "scheduled",
+    "status": "published",
     "publish_at": "2027-01-01T19:13:00+05:00",
     "slot_reason": "every slot",
     "tries": 0,
-    "url": "",
+    "url": "https://www.tiktok.com/@bubutoonss/video/7725842072846028052",
     "error": "",
     "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261231-business-bil-170d9266/part-04.mp4",
     "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261231-business-bil-170d9266/part-04.jpg",
@@ -7650,7 +7656,7 @@
     "approved_at": "2027-01-01T03:14:56.956962+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2027-01-01T03:15:18.232571+00:00",
-    "updated_at": "2027-01-01T12:25:56.063354+00:00",
+    "updated_at": "2027-01-01T20:56:59.443681+00:00",
     "history": [
       {
         "at": "2027-01-01T08:21:45.696262+00:00",
@@ -7662,6 +7668,12 @@
         "at": "2027-01-01T12:25:56.063378+00:00",
         "status": "scheduled",
         "url": "",
+        "error": ""
+      },
+      {
+        "at": "2027-01-01T20:56:59.443715+00:00",
+        "status": "published",
+        "url": "https://www.tiktok.com/@bubutoonss/video/7725842072846028052",
         "error": ""
       }
     ],
@@ -7711,11 +7723,11 @@
     "platform": "tiktok",
     "mode": "clip",
     "route": "vidiq",
-    "status": "scheduled",
+    "status": "published",
     "publish_at": "2027-01-01T20:26:00+05:00",
     "slot_reason": "every slot",
     "tries": 0,
-    "url": "",
+    "url": "https://www.tiktok.com/@bubutoonss/video/7725860887067626759",
     "error": "",
     "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261231-business-bil-170d9266/part-05.mp4",
     "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261231-business-bil-170d9266/part-05.jpg",
@@ -7726,7 +7738,7 @@
     "approved_at": "2027-01-01T03:14:56.973863+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2027-01-01T03:15:18.233680+00:00",
-    "updated_at": "2027-01-01T12:25:56.074440+00:00",
+    "updated_at": "2027-01-01T20:56:59.452049+00:00",
     "history": [
       {
         "at": "2027-01-01T08:21:45.706153+00:00",
@@ -7738,6 +7750,12 @@
         "at": "2027-01-01T12:25:56.074456+00:00",
         "status": "scheduled",
         "url": "",
+        "error": ""
+      },
+      {
+        "at": "2027-01-01T20:56:59.452058+00:00",
+        "status": "published",
+        "url": "https://www.tiktok.com/@bubutoonss/video/7725860887067626759",
         "error": ""
       }
     ],
@@ -7787,11 +7805,11 @@
     "platform": "tiktok",
     "mode": "clip",
     "route": "vidiq",
-    "status": "scheduled",
+    "status": "published",
     "publish_at": "2027-01-01T21:48:00+05:00",
     "slot_reason": "every slot",
     "tries": 0,
-    "url": "",
+    "url": "https://www.tiktok.com/@bubutoonss/video/7725882001831611669",
     "error": "",
     "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261231-business-bil-170d9266/part-06.mp4",
     "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261231-business-bil-170d9266/part-06.jpg",
@@ -7802,7 +7820,7 @@
     "approved_at": "2027-01-01T03:14:56.990687+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2027-01-01T03:15:18.234812+00:00",
-    "updated_at": "2027-01-01T12:22:15.053783+00:00",
+    "updated_at": "2027-01-01T20:56:59.460430+00:00",
     "history": [
       {
         "at": "2027-01-01T08:21:45.715917+00:00",
@@ -7814,6 +7832,12 @@
         "at": "2027-01-01T12:22:15.053793+00:00",
         "status": "scheduled",
         "url": "",
+        "error": ""
+      },
+      {
+        "at": "2027-01-01T20:56:59.460438+00:00",
+        "status": "published",
+        "url": "https://www.tiktok.com/@bubutoonss/video/7725882001831611669",
         "error": ""
       }
     ],
@@ -7941,11 +7965,11 @@
     "platform": "tiktok",
     "mode": "short",
     "route": "vidiq",
-    "status": "scheduled",
+    "status": "published",
     "publish_at": "2027-01-01T22:56:00+05:00",
     "slot_reason": "every slot",
     "tries": 0,
-    "url": "",
+    "url": "https://www.tiktok.com/@bubutoonss/video/7725899522987134228",
     "error": "",
     "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261231-business-bil-170d9266/short-01.mp4",
     "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261231-business-bil-170d9266/short-01.jpg",
@@ -7956,7 +7980,7 @@
     "approved_at": "2027-01-01T03:14:56.874154+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2027-01-01T03:15:18.236345+00:00",
-    "updated_at": "2027-01-01T12:22:15.060115+00:00",
+    "updated_at": "2027-01-01T20:56:59.468957+00:00",
     "history": [
       {
         "at": "2027-01-01T08:21:45.730597+00:00",
@@ -7968,6 +7992,12 @@
         "at": "2027-01-01T12:22:15.060126+00:00",
         "status": "scheduled",
         "url": "",
+        "error": ""
+      },
+      {
+        "at": "2027-01-01T20:56:59.468965+00:00",
+        "status": "published",
+        "url": "https://www.tiktok.com/@bubutoonss/video/7725899522987134228",
         "error": ""
       }
     ],
