@@ -1,0 +1,766 @@
+{
+  "id": "the-evolution-of-the-land-rover",
+  "subject": "Land Rover",
+  "category_slug": "business-billionaires",
+  "title_en": "The Evolution of the Land Rover",
+  "summary_en": "This documentary explores the history of Land Rover, from its humble beginnings as a farm vehicle to its diverse military and commercial applications. It highlights key innovations, including hybrid systems, armored variants, and the brand's transition into a global off-road icon.",
+  "keywords": [
+    "Land Rover",
+    "Land Rover history",
+    "military off-road vehicles",
+    "Perentie six-wheel drive",
+    "Range Rover evolution",
+    "British Leyland automotive",
+    "off-road engineering"
+  ],
+  "sources": [
+    {
+      "id": "wiki",
+      "title": "Wikipedia: Land Rover",
+      "url": "https://en.wikipedia.org/wiki/Land_Rover"
+    },
+    {
+      "id": "src1",
+      "title": "news.bbc.co.uk: BBC NEWS | Business | BMW, Ford seal Land Rover deal",
+      "url": "https://news.bbc.co.uk/2/hi/business/761794.stm"
+    }
+  ],
+  "facts": [
+    {
+      "claim": "Special forces painted approximately 100 vehicles pink for desert use.",
+      "quote": "Special forces painted approximately 100 vehicles pink for desert use.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "estimate"
+    },
+    {
+      "claim": "The Rover Company built a car model for off-road travel.",
+      "quote": "Originally, these vehicles were simply called the 'Land Rover' – an off-road capable car model of the Rover Company.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The Range Rover was introduced in 1970.",
+      "quote": "The Range Rover was introduced in 1970",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "British Leyland bought the company in 1978.",
+      "quote": "the company became a British Leyland subsidiary in 1978",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The prototype was built on a Jeep chassis and axles.",
+      "quote": "built on a Jeep chassis and axles",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The paint came from military surplus aircraft cockpit paint, so early vehicles were only light green.",
+      "quote": "dictated by military surplus supplies of aircraft cockpit paint",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The vehicles were designed to be serviced in the field.",
+      "quote": "designed to be field-serviced",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "They created a hybrid system to supply extra power over tough terrain.",
+      "quote": "supply extra power over tough terrain",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The British Government supported the project to develop this low carbon vehicle.",
+      "quote": "supported by the UK Government's Energy Saving Trust",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Engineers unveiled two new models at a show in London.",
+      "quote": "unveiled its new ERAD diesel–electric hybrid in a pair of Freelander 2 (LR2) prototypes",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "They unveiled a concept car in Detroit for it to go into production.",
+      "quote": "unveiled the LRX hybrid concept, for it to be going into production",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The electric drive system was not included in the Range Rover Evoque.",
+      "quote": "it did not include the ERAD system",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The British Army fitted the vehicles with blackout curtains and heavy-duty suspension.",
+      "quote": "Modifications may include military \"blackout\" lights, heavy-duty suspension",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The Royal Air Force Mountain Rescue Service painted their fleet blue with bright yellow tops.",
+      "quote": "RAFMRS Land Rovers had blue bodies and bright yellow tops",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "These vehicles had a 109-inch wheelbase and a turret from the Ferret armoured car.",
+      "quote": "109-inch (2,800 mm) wheelbase models with an armoured body and a turret from the Ferret",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "By 1990, more than 1,000 of these vehicles had been produced.",
+      "quote": "By 1990, there had been more than 1,000 produced.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The British Army first added protective panels to Series General Service vehicles.",
+      "quote": "They first added protective panels to Series General Service vehicles",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Some were re-mounted on new chassis and fitted with diesel engines and air-conditioning for Iraq.",
+      "quote": "re-mounted on new chassis from Otokar of Turkey and fitted with diesel engines and air-conditioning",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The Royal Ulster Constabulary police force in Northern Ireland received the first vehicles in 1965.",
+      "quote": "The Royal Ulster Constabulary police force in Northern Ireland received the first vehicles in 1965.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    }
+  ],
+  "chapters": [
+    {
+      "key": "c1",
+      "title_en": "The Iron Frame",
+      "lines": [
+        {
+          "ur": "Special forces نے desert میں use کے لیے تقریباً ایک سو vehicles کو pink رنگ دیا۔",
+          "hi": "स्पेशल फोर्सेस ने डेजर्ट में यूज़ के लिए लगभग एक सौ व्हीकल्स को पिंक रंग दिया।",
+          "en": "Special forces painted approximately 100 vehicles pink for desert use."
+        },
+        {
+          "ur": "پھر Australian Army نے Perentie نام کے ایک model میں چھ wheels جوڑ دیے۔",
+          "hi": "फिर ऑस्ट्रेलियन फ़ौज ने पेरेंटी नाम के एक मॉडल में छह व्हील्स जोड़ दिए।",
+          "en": "Then the Australian Army added six wheels to a model called the Perentie."
+        },
+        {
+          "ur": "اب سوچو: کسی car کو engine شروع کیے بنا چلنے کی ضرورت کیوں پڑے گی؟",
+          "hi": "अब सोचो: किसी कार को इंजन शुरू किए बिना चलने की ज़रूरत क्यों पड़ेगी?",
+          "en": "Now think: why would a car need to move off without starting its engine?"
+        },
+        {
+          "ur": "اس نئی machine نے wheels کو extra power دینے کے لیے ایک hybrid system use کیا۔",
+          "hi": "इस नई मशीन ने व्हील्स को एक्स्ट्रा ताक़त देने के लिए एक हाइब्रिड सिस्टम यूज़ किया।",
+          "en": "This new machine used a hybrid system to give the wheels extra power."
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "factory",
+          "cam": 0,
+          "weight": 1.2,
+          "params": {}
+        },
+        {
+          "scene": "modern_city",
+          "cam": 0,
+          "weight": 1.0999999999999999,
+          "params": {}
+        },
+        {
+          "scene": "archive",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c2",
+      "title_en": "The Off-Road Brand",
+      "lines": [
+        {
+          "ur": "Rover Company نے off-road سفر کے لیے ایک car model بنایا۔",
+          "hi": "रोवर कंपनी ने ऑफ-रोड सफ़र के लिए एक कार मॉडल बनाया।",
+          "en": "The Rover Company built a car model for off-road travel."
+        },
+        {
+          "ur": "یہ نام پوری company کے لیے ایک brand بن گیا۔",
+          "hi": "ये नाम पूरी कंपनी के लिए एक ब्रैंड बन गया।",
+          "en": "The name became a brand for the whole company."
+        },
+        {
+          "ur": "یہ نام ایک off-road capable car model کے لیے تھا۔",
+          "hi": "ये नाम एक ऑफ-रोड केपेबल कार मॉडल के लिए था।",
+          "en": "The name was for an off-road capable car model."
+        },
+        {
+          "ur": "انیس سو ستر میں Range Rover کو introduce کیا گیا۔",
+          "hi": "उन्नीस सौ सत्तर में रेंज रोवर को इंट्रोड्यूस किया गया।",
+          "en": "The Range Rover was introduced in 1970."
+        },
+        {
+          "ur": "انیس سو اٹھہتر میں British Leyland نے company کو خرید لیا۔",
+          "hi": "उन्नीस सौ अठहत्तर में ब्रिटिश लेलैंड ने कंपनी को ख़रीद लिया।",
+          "en": "British Leyland bought the company in 1978."
+        },
+        {
+          "ur": "انیس سو تراسی اور انیس سو چوراسی میں، long اور short wheelbase والے Land Rovers کو official نام ملے۔",
+          "hi": "उन्नीस सौ तिरासी और उन्नीस सौ चौरासी में, लॉन्ग और शॉर्ट व्हीलबेस वाले लैंड रोवर्स को ऑफिशियल नाम मिले।",
+          "en": "In 1983 and 1984, the long and short wheelbase Land Rovers got official names."
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "modern_city",
+          "cam": 1,
+          "weight": 1.2,
+          "params": {}
+        },
+        {
+          "scene": "factory",
+          "cam": 1,
+          "weight": 1.0999999999999999,
+          "params": {}
+        },
+        {
+          "scene": "globe",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c3",
+      "title_en": "The Farm Design",
+      "lines": [
+        {
+          "ur": "انیس سو سینتالیس میں، Maurice Wilks نے Anglesey میں اپنے farm پر ایک design پر کام شروع کیا۔",
+          "hi": "उन्नीस सौ सैंतालीस में, मॉरिस विल्क्स ने एंगल्सि में अपने फार्म पर एक डिज़ाइन पर काम शुरू किया।",
+          "en": "In 1947, Maurice Wilks began work on a design on his farm in Anglesey."
+        },
+        {
+          "ur": "وہ اپنے اس Spencer کے ساتھ کام کر رہا تھا، جو company چلاتا تھا۔",
+          "hi": "वो अपने भाई स्पेंसर के साथ काम कर रहा था, जो कंपनी चलाता था।",
+          "en": "He worked with his brother Spencer, who ran the company."
+        },
+        {
+          "ur": "اس design پر Jeep کا اثر تھا۔",
+          "hi": "इस डिज़ाइन पर जीप का असर था।",
+          "en": "The design was influenced by the Jeep."
+        },
+        {
+          "ur": "Prototype کو Jeep کے chassis اور axles پر بنایا گیا تھا۔",
+          "hi": "प्रोटोटाइप को जीप के चेसिस और एक्सल्स पर बनाया गया था।",
+          "en": "The prototype was built on a Jeep chassis and axles."
+        },
+        {
+          "ur": "Paint military surplus aircraft کے cockpit paint سے آیا تھا، اسلئے شروعاتی vehicles صرف light green تھے۔",
+          "hi": "पेंट मिलिट्री सरप्लस एयरक्राफ्ट के कॉकपिट पेंट से आया था, इसलिए शुरूआती व्हीकल्स सिर्फ़ लाइट ग्रीन थे।",
+          "en": "The paint came from military surplus aircraft cockpit paint, so early vehicles were only light green."
+        },
+        {
+          "ur": "Vehicles کو ایسے design کیا گیا تھا کہ ان کی service field میں ہی ہو سکے۔",
+          "hi": "व्हीकल्स को ऐसे डिज़ाइन किया गया था कि उनकी सर्विस फील्ड में ही हो सके।",
+          "en": "The vehicles were designed to be serviced in the field."
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "archive",
+          "cam": 1,
+          "weight": 1.2,
+          "params": {}
+        },
+        {
+          "scene": "factory",
+          "cam": 2,
+          "weight": 1.0999999999999999,
+          "params": {}
+        },
+        {
+          "scene": "modern_city",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c4",
+      "title_en": "The War Machines",
+      "lines": [
+        {
+          "ur": "UK Ministry of Defence نے فوج کے use کے لیے models بنائے۔",
+          "hi": "यूके मिनिस्ट्री ऑफ़ डिफेंस ने फ़ौज के यूज़ के लिए मॉडल्स बनाए।",
+          "en": "The UK Ministry of Defence developed models for military use."
+        },
+        {
+          "ur": "ایک تھا ایک سو ایک Forward Control، جسے Land Rover One Tonne FC کے نام سے بھی جانا جاتا ہے۔",
+          "hi": "एक था एक सौ एक फॉरवर्ड कंट्रोल, जिसे लैंड रोवर वन टन एफ सी के नाम से भी जाना जाता है।",
+          "en": "One was the 101 Forward Control, also known as the Land Rover One Tonne FC."
+        },
+        {
+          "ur": "Snatch Land Rover میں UK Armed Forces کے لیے ایک مضبوط armored body ہے۔",
+          "hi": "स्नैच लैंड रोवर में यूके आर्म्ड फोर्सेस के लिए एक मज़बूत आर्म्र्ड बॉडी है।",
+          "en": "The Snatch Land Rover has a composite armored body for the UK Armed Forces."
+        },
+        {
+          "ur": "ایک/دو ton Lightweight ایک ایسا military vehicle تھا جسے plane سے لے جایا جا سکتا تھا اور اس کا wheelbase چھوٹا تھا۔",
+          "hi": "एक/दो टन लाइटवेट एक ऐसा मिलिट्री व्हीकल था जिसे प्लेन से ले जाया जा सकता था और इसका व्हीलबेस छोटा था।",
+          "en": "The 1/2 ton Lightweight was an airportable military short-wheelbase vehicle."
+        },
+        {
+          "ur": "Australian Army نے چھ wheels والا Land Rover Perentie بنایا۔",
+          "hi": "ऑस्ट्रेलियन फ़ौज ने छह व्हील्स वाला लैंड रोवर पेरेंटी बनाया।",
+          "en": "The Australian Army developed a Land Rover Perentie with six wheels."
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "factory",
+          "cam": 3,
+          "weight": 1.2,
+          "params": {}
+        },
+        {
+          "scene": "bars",
+          "cam": 0,
+          "weight": 1.5,
+          "params": {
+            "title": "Vehicle Production",
+            "values": [
+              2,
+              1000
+            ],
+            "labels": [
+              "New models",
+              "Total produced"
+            ],
+            "unit": "",
+            "scale": "log"
+          }
+        },
+        {
+          "scene": "modern_city",
+          "cam": 3,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c5",
+      "title_en": "The Electric Shift",
+      "lines": [
+        {
+          "ur": "اس technology کی وجہ سے گاڑی engine چالو کیے بنا بھی چل سکتی ہے۔",
+          "hi": "इस टेक्नोलॉजी की वजह से गाड़ी इंजन चालू किए बिना भी चल सकती है।",
+          "en": "The technology allows the vehicle to move off without starting the engine."
+        },
+        {
+          "ur": "انہوں نے مشکل راستوں پر extra power دینے کے لیے ایک hybrid system بنایا۔",
+          "hi": "उन्होंने मुश्किल रास्तों पर एक्स्ट्रा ताक़त देने के लिए एक हाइब्रिड सिस्टम बनाया।",
+          "en": "They created a hybrid system to supply extra power over tough terrain."
+        },
+        {
+          "ur": "British Government نے اس low carbon گاڑی کو بنانے کے project کو support دیا۔",
+          "hi": "ब्रिटिश गवर्नमेंट ने इस लो कार्बन गाड़ी को बनाने के प्रोजेक्ट को सपोर्ट दिया।",
+          "en": "The British Government supported the project to develop this low carbon vehicle."
+        },
+        {
+          "ur": "Engineers نے London میں ایک show کے دوران دو نئے models دکھائے۔",
+          "hi": "इंजीनियर्स ने लंदन में एक शो के दौरान दो नए मॉडल्स दिखाए।",
+          "en": "Engineers unveiled two new models at a show in London."
+        },
+        {
+          "ur": "انہوں نے production میں لانے کے لیے Detroit میں ایک concept car بھی دکھائی۔",
+          "hi": "उन्होंने प्रोडक्शन में लाने के लिए डेट्रॉइट में एक कॉन्सेप्ट कार भी दिखाई।",
+          "en": "They unveiled a concept car in Detroit for it to go into production."
+        },
+        {
+          "ur": "Range Rover Evoque میں electric drive system شامل نہیں تھا۔",
+          "hi": "रेंज रोवर इवोक में इलेक्ट्रिक ड्राइव सिस्टम शामिल नहीं था।",
+          "en": "The electric drive system was not included in the Range Rover Evoque."
+        },
+        {
+          "ur": "لیکن انہوں نے research کے لیے صفر emissions والی گاڑی کیوں بنائی؟",
+          "hi": "लेकिन उन्होंने रिसर्च के लिए शून्य इमिशन्स वाली गाड़ी क्यों बनाई?",
+          "en": "Why did they build a car that produces zero emissions for research?"
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "modern_city",
+          "cam": 4,
+          "weight": 1.2,
+          "params": {}
+        },
+        {
+          "scene": "timeline",
+          "cam": 0,
+          "weight": 1.5,
+          "params": {
+            "events": [
+              {
+                "when": "1965",
+                "label": "First police vehicles"
+              },
+              {
+                "when": "1970",
+                "label": "Range Rover introduced"
+              },
+              {
+                "when": "1978",
+                "label": "British Leyland purchase"
+              },
+              {
+                "when": "1990",
+                "label": "Production milestone reached"
+              }
+            ]
+          }
+        },
+        {
+          "scene": "factory",
+          "cam": 4,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c6",
+      "title_en": "The Weapons of War",
+      "lines": [
+        {
+          "ur": "British Army نے گاڑیوں میں blackout curtains اور مضبوط suspension لگوائے۔",
+          "hi": "ब्रिटिश फ़ौज ने गाड़ियों में ब्लैकआउट कर्टन्स और मज़बूत सस्पेंशन लगवाए।",
+          "en": "The British Army fitted the vehicles with blackout curtains and heavy-duty suspension."
+        },
+        {
+          "ur": "انہوں نے ignition system کو کنٹرول کرنے کے لیے electronic systems بھی ڈالے۔",
+          "hi": "उन्होंने इग्निशन सिस्टम को कंट्रोल करने के लिए इलेक्ट्रॉनिक सिस्टम्स भी डाले।",
+          "en": "They added electronic systems to suppress the ignition system."
+        },
+        {
+          "ur": "ان گاڑیوں میں چوبیس volt electrics اور convoy lights تھیں۔",
+          "hi": "इन गाड़ियों में चौबीस वोल्ट इलेक्ट्रिक्स और कॉन्वॉय लाइट्स थीं।",
+          "en": "The vehicles had 24 volt electrics and convoy lights."
+        },
+        {
+          "ur": "ان گاڑیوں کو recoilless rifles اور machine guns کے لیے platform کی طرح use کیا گیا۔",
+          "hi": "इन गाड़ियों को रिकॉइलेस राइफल्स और मशीन गन्स के लिए प्लेटफॉर्म की तरह यूज़ किया गया।",
+          "en": "The vehicles were used as platforms for recoilless rifles and machine guns."
+        },
+        {
+          "ur": "Royal Air Force Mountain Rescue Service نے اپنی fleet کو نیلا paint کیا اور اوپر سے bright yellow رکھا۔",
+          "hi": "रॉयल एयर फ़ोर्स माउंटेन रेस्क्यू सर्विस ने अपनी फ़्लीट को नीला पेंट किया और ऊपर से ब्राइट येलो रखा।",
+          "en": "The Royal Air Force Mountain Rescue Service painted their fleet blue with bright yellow tops."
+        },
+        {
+          "ur": "Australian Army نے Land Rover Series دو کو بدل کر ایک ایسی گاڑی بنا دی جس میں M چالیس recoilless rifle لگی تھی۔",
+          "hi": "ऑस्ट्रेलियन फ़ौज ने लैंड रोवर सीरीज दो को बदल कर एक ऐसी गाड़ी बना दी जिसमें एम चालीस रिकॉइलेस राइफल लगी थी।",
+          "en": "The Australian Army adapted the Land Rover Series 2 into a vehicle fitted with an M40 recoilless rifle."
+        },
+        {
+          "ur": "Belfast کے Shorts Brothers نے Series اور Defender models کے مضبوط armored ورزنس بنائے۔",
+          "hi": "बेलफ़ास्ट के शॉर्ट्स ब्रदर्स ने सीरीज और डिफेंडर मॉडल्स के मज़बूत आर्म्र्ड वर्ज़न्स बनाए।",
+          "en": "Shorts Brothers of Belfast built armoured versions of the Series and Defender models."
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "factory",
+          "cam": 5,
+          "weight": 1.2,
+          "params": {}
+        },
+        {
+          "scene": "modern_city",
+          "cam": 5,
+          "weight": 1.0999999999999999,
+          "params": {}
+        },
+        {
+          "scene": "archive",
+          "cam": 3,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c7",
+      "title_en": "The Iron Shield",
+      "lines": [
+        {
+          "ur": "ان vehicles میں ایک سو نو-inch کا wheelbase تھا اور Ferret armoured car سے لیا گیا ایک turret تھا۔",
+          "hi": "इन व्हीकल्स में एक सौ नौ-इंच का व्हीलबेस था और फेरट आर्म्र्ड कार से लिया गया एक टरेट था।",
+          "en": "These vehicles had a 109-inch wheelbase and a turret from the Ferret armoured car."
+        },
+        {
+          "ur": "انیس سو نوے تک، ایسے ایک ہزار سے زیادہ vehicles produce ہو چکے تھے۔",
+          "hi": "उन्नीस सौ नब्बे तक, ऐसे एक हज़ार से ज़्यादा व्हीकल्स प्रोड्यूस हो चुके थे।",
+          "en": "By 1990, more than 1,000 of these vehicles had been produced."
+        },
+        {
+          "ur": "British Army نے سب سے پہلے Series General Service vehicles میں protective panels لگائے۔",
+          "hi": "ब्रिटिश फ़ौज ने सबसे पहले सीरीज जनरल सर्विस व्हीकल्स में प्रोटेक्टिव पैनल्स लगाए।",
+          "en": "The British Army first added protective panels to Series General Service vehicles."
+        },
+        {
+          "ur": "کچھ کو نئے chassis پر پھر سے لگایا گیا اور Iraq کے لیے diesel engines اور air-conditioning کے ساتھ پھٹ کیا گیا۔",
+          "hi": "कुछ को नए चेसिस पर फिर से लगाया गया और इराक के लिए डीज़ल इंजन और एयर-कंडीशनिंग के साथ फिट किया गया।",
+          "en": "Some were re-mounted on new chassis and fitted with diesel engines and air-conditioning for Iraq."
+        },
+        {
+          "ur": "اب یہ vehicle driver کو بچانے کے لیے ایک gunner اور heavy weapon ساتھ رکھتا ہے۔",
+          "hi": "अब ये व्हीकल ड्राइवर को बचाने के लिए एक गनर और हेवी वेपन साथ रखता है।",
+          "en": "The vehicle now carries a gunner and a heavy weapon to protect the driver."
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "archive",
+          "cam": 4,
+          "weight": 1.2,
+          "params": {}
+        },
+        {
+          "scene": "factory",
+          "cam": 6,
+          "weight": 1.0999999999999999,
+          "params": {}
+        },
+        {
+          "scene": "globe",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    }
+  ],
+  "shorts": [
+    {
+      "slug": "the-armored-police-cars-of-northern-ireland",
+      "title_en": "The Armored Police Cars of Northern Ireland",
+      "lines": [
+        {
+          "ur": "ان machines کی body مضبوط اور armored تھی۔",
+          "hi": "इन मशीन्स की बॉडी मज़बूत और आर्म्र्ड थी।",
+          "en": "These machines had a composite armored body."
+        },
+        {
+          "ur": "Belfast کے Shorts Brothers نے Land Rover کے یہ armored versions بنائے۔",
+          "hi": "बेलफ़ास्ट के शॉर्ट्स ब्रदर्स ने लैंड रोवर के ये आर्म्र्ड वर्जन्स बनाए।",
+          "en": "Shorts Brothers of Belfast built these armored versions of the Land Rover."
+        },
+        {
+          "ur": "انہوں نے Series model لیا اور Ferret armored car سے ایک turret لگا دیا۔",
+          "hi": "उन्होंने सीरीज मॉडल लिया और फेरट आर्म्र्ड कार से एक टरेट लगा दिया।",
+          "en": "They took the Series model and added a turret from the Ferret armored car."
+        },
+        {
+          "ur": "اس کا wheelbase ایک سو نو inches تھا۔",
+          "hi": "इसका व्हीलबेस एक सौ नौ इंचेस था।",
+          "en": "The wheelbase measured 109 inches."
+        },
+        {
+          "ur": "انیس سو نوے تک، ان vehicles میں سے ایک ہزار سے زیادہ produce ہو چکے تھے۔",
+          "hi": "उन्नीस सौ नब्बे तक, इन व्हीकल्स में से एक हज़ार से ज़्यादा प्रोड्यूस हो चुके थे।",
+          "en": "By 1990, more than one thousand of these vehicles had been produced."
+        },
+        {
+          "ur": "British Army نے سب سے پہلے Series General Service vehicles میں protective panels لگائے۔",
+          "hi": "ब्रिटिश फ़ौज ने सबसे पहले सीरीज जनरल सर्विस व्हीकल्स में प्रोटेक्टिव पैनल्स लगाए।",
+          "en": "The British Army first added protective panels to Series General Service vehicles."
+        },
+        {
+          "ur": "کچھ کو نئی chassis پر re-mount کیا گیا اور Iraq کے لیے diesel engines اور air-conditioning لگا دیے گئے۔",
+          "hi": "कुछ को नई चेसिस पर री-माउंट किया गया और इराक के लिए डीज़ल इंजन और एयर-कंडीशनिंग लगा दिए गए।",
+          "en": "Some were re-mounted on new chassis and fitted with diesel engines and air-conditioning for Iraq."
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "factory",
+          "cam": 7,
+          "weight": 1.0,
+          "params": {}
+        },
+        {
+          "scene": "archive",
+          "cam": 5,
+          "weight": 1.0,
+          "params": {}
+        },
+        {
+          "scene": "factory",
+          "cam": 8,
+          "weight": 1.0,
+          "params": {}
+        },
+        {
+          "scene": "modern_city",
+          "cam": 6,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "slug": "the-secret-evolution-of-the-off-road-machine",
+      "title_en": "The Secret Evolution of the Off-Road Machine",
+      "lines": [
+        {
+          "ur": "فوجی ایک vehicle کو machine guns اور recoilless rifles کے لیے ایک platform کی طرح use کرتے تھے۔",
+          "hi": "फ़ौजी एक व्हीकल को मशीन गन्स और रिकॉइलेस राइफल्स के लिए एक प्लेटफॉर्म की तरह यूज़ करते थे।",
+          "en": "Soldiers used a vehicle as a platform for machine guns and recoilless rifles."
+        },
+        {
+          "ur": "Australian Army نے Land Rover Series دو کو ایک ایسے vehicle میں بدل دیا جس میں M چالیس recoilless rifle لگی ہوئی تھی۔",
+          "hi": "ऑस्ट्रेलियन फ़ौज ने लैंड रोवर सीरीज दो को एक ऐसे व्हीकल में बदल दिया जिसमें एम चालीस रिकॉइलेस राइफल लगी हुई थी।",
+          "en": "The Australian Army adapted the Land Rover Series 2 into a vehicle fitted with an M40 recoilless rifle."
+        },
+        {
+          "ur": "Maurice Wilks نے Anglesey میں اپنے farm پر Land Rover design کرنا شروع کیا۔",
+          "hi": "मॉरिस विल्क्स ने एंगल्सि में अपने फार्म पर लैंड रोवर डिज़ाइन करना शुरू किया।",
+          "en": "Maurice Wilks began designing the Land Rover on his farm in Anglesey."
+        },
+        {
+          "ur": "اس کا prototype Jeep کے chassis اور axles پر بنایا گیا تھا۔",
+          "hi": "इसका प्रोटोटाइप जीप के चेसिस और एक्सल्स पर बनाया गया था।",
+          "en": "The prototype was built on a Jeep chassis and axles."
+        },
+        {
+          "ur": "پھر UK Ministry of Defence نے field میں use کے لیے models order کیے۔",
+          "hi": "फिर यूके मिनिस्ट्री ऑफ़ डिफेंस ने फील्ड में यूज़ के लिए मॉडल्स ऑर्डर किए।",
+          "en": "The UK Ministry of Defence then ordered models for use in the field."
+        },
+        {
+          "ur": "ان vehicles میں چوبیس volt electrics اور blackout curtains لگے ہوئے تھے۔",
+          "hi": "इन व्हीकल्स में चौबीस वोल्ट इलेक्ट्रिक्स और ब्लैकआउट कर्टन्स लगे हुए थे।",
+          "en": "The vehicles had 24 volt electrics and blackout curtains."
+        },
+        {
+          "ur": "British Army نے سب سے پہلے Series General Service vehicles میں protective panels لگائے۔",
+          "hi": "ब्रिटिश फ़ौज ने सबसे पहले सीरीज जनरल सर्विस व्हीकल्स में प्रोटेक्टिव पैनल्स लगाए।",
+          "en": "The British Army first added protective panels to Series General Service vehicles."
+        },
+        {
+          "ur": "Royal Air Force Mountain Rescue Service نے اپنی fleet کو blue رنگ میں paint کیا اور اوپر bright yellow رکھا۔",
+          "hi": "रॉयल एयर फ़ोर्स माउंटेन रेस्क्यू सर्विस ने अपनी फ़्लीट को ब्लू रंग में पेंट किया और ऊपर ब्राइट येलो रखा।",
+          "en": "The Royal Air Force Mountain Rescue Service painted their fleet blue with bright yellow tops."
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "archive",
+          "cam": 6,
+          "weight": 1.0,
+          "params": {}
+        },
+        {
+          "scene": "factory",
+          "cam": 9,
+          "weight": 1.0,
+          "params": {}
+        },
+        {
+          "scene": "archive",
+          "cam": 7,
+          "weight": 1.0,
+          "params": {}
+        },
+        {
+          "scene": "modern_city",
+          "cam": 7,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    }
+  ],
+  "origin": "local_model"
+}
