@@ -7430,8 +7430,8 @@
     "platform": "instagram",
     "mode": "clip",
     "route": "vidiq",
-    "status": "posting",
-    "publish_at": "2027-01-01T15:38:00+05:00",
+    "status": "scheduled",
+    "publish_at": "2027-01-01T18:03:00+05:00",
     "slot_reason": "every slot",
     "tries": 0,
     "url": "",
@@ -7445,15 +7445,22 @@
     "approved_at": "2027-01-01T03:14:56.908229+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2027-01-01T03:15:18.229822+00:00",
-    "updated_at": "2027-01-01T08:21:45.671545+00:00",
+    "updated_at": "2027-01-01T12:25:56.091747+00:00",
     "history": [
       {
         "at": "2027-01-01T08:21:45.671552+00:00",
         "status": "posting",
         "url": "",
         "error": ""
+      },
+      {
+        "at": "2027-01-01T12:25:56.091761+00:00",
+        "status": "scheduled",
+        "url": "",
+        "error": ""
       }
-    ]
+    ],
+    "post_id": "d0eaa385-36e9-4dfe-8179-56dacfed900d"
   },
   {
     "key": "doc2-20261231-business-bil-170d9266-part-02|tiktok",
@@ -7499,8 +7506,8 @@
     "platform": "instagram",
     "mode": "clip",
     "route": "vidiq",
-    "status": "posting",
-    "publish_at": "2027-01-01T16:56:00+05:00",
+    "status": "scheduled",
+    "publish_at": "2027-01-01T19:23:00+05:00",
     "slot_reason": "every slot",
     "tries": 0,
     "url": "",
@@ -7514,15 +7521,22 @@
     "approved_at": "2027-01-01T03:14:56.924276+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2027-01-01T03:15:18.230908+00:00",
-    "updated_at": "2027-01-01T08:21:45.681568+00:00",
+    "updated_at": "2027-01-01T12:25:56.099703+00:00",
     "history": [
       {
         "at": "2027-01-01T08:21:45.681575+00:00",
         "status": "posting",
         "url": "",
         "error": ""
+      },
+      {
+        "at": "2027-01-01T12:25:56.099716+00:00",
+        "status": "scheduled",
+        "url": "",
+        "error": ""
       }
-    ]
+    ],
+    "post_id": "4d701dd4-bd46-4b32-8219-8e1116accfb5"
   },
   {
     "key": "doc2-20261231-business-bil-170d9266-part-03|tiktok",
@@ -7568,8 +7582,8 @@
     "platform": "instagram",
     "mode": "clip",
     "route": "vidiq",
-    "status": "posting",
-    "publish_at": "2027-01-01T18:03:00+05:00",
+    "status": "scheduled",
+    "publish_at": "2027-01-01T20:33:00+05:00",
     "slot_reason": "every slot",
     "tries": 0,
     "url": "",
@@ -7583,15 +7597,22 @@
     "approved_at": "2027-01-01T03:14:56.940653+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2027-01-01T03:15:18.232001+00:00",
-    "updated_at": "2027-01-01T08:21:45.691424+00:00",
+    "updated_at": "2027-01-01T12:25:56.108638+00:00",
     "history": [
       {
         "at": "2027-01-01T08:21:45.691431+00:00",
         "status": "posting",
         "url": "",
         "error": ""
+      },
+      {
+        "at": "2027-01-01T12:25:56.108651+00:00",
+        "status": "scheduled",
+        "url": "",
+        "error": ""
       }
-    ]
+    ],
+    "post_id": "d2be666d-cf55-483b-b19c-5370629ccb44"
   },
   {
     "key": "doc2-20261231-business-bil-170d9266-part-04|tiktok",
@@ -7599,7 +7620,7 @@
     "platform": "tiktok",
     "mode": "clip",
     "route": "vidiq",
-    "status": "posting",
+    "status": "scheduled",
     "publish_at": "2027-01-01T19:13:00+05:00",
     "slot_reason": "every slot",
     "tries": 0,
@@ -7614,15 +7635,22 @@
     "approved_at": "2027-01-01T03:14:56.956962+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2027-01-01T03:15:18.232571+00:00",
-    "updated_at": "2027-01-01T08:21:45.696255+00:00",
+    "updated_at": "2027-01-01T12:25:56.063354+00:00",
     "history": [
       {
         "at": "2027-01-01T08:21:45.696262+00:00",
         "status": "posting",
         "url": "",
         "error": ""
+      },
+      {
+        "at": "2027-01-01T12:25:56.063378+00:00",
+        "status": "scheduled",
+        "url": "",
+        "error": ""
       }
-    ]
+    ],
+    "post_id": "3a11894f-f795-472a-8d7a-3c347669a68f"
   },
   {
     "key": "doc2-20261231-business-bil-170d9266-part-04|instagram",
@@ -7630,8 +7658,8 @@
     "platform": "instagram",
     "mode": "clip",
     "route": "vidiq",
-    "status": "posting",
-    "publish_at": "2027-01-01T19:23:00+05:00",
+    "status": "scheduled",
+    "publish_at": "2027-01-01T21:59:00+05:00",
     "slot_reason": "every slot",
     "tries": 0,
     "url": "",
@@ -7645,15 +7673,22 @@
     "approved_at": "2027-01-01T03:14:56.956962+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2027-01-01T03:15:18.233113+00:00",
-    "updated_at": "2027-01-01T08:21:45.701224+00:00",
+    "updated_at": "2027-01-01T12:25:56.116609+00:00",
     "history": [
       {
         "at": "2027-01-01T08:21:45.701231+00:00",
         "status": "posting",
         "url": "",
         "error": ""
+      },
+      {
+        "at": "2027-01-01T12:25:56.116621+00:00",
+        "status": "scheduled",
+        "url": "",
+        "error": ""
       }
-    ]
+    ],
+    "post_id": "34df1a9f-6050-405a-991b-bb452ab238b6"
   },
   {
     "key": "doc2-20261231-business-bil-170d9266-part-05|tiktok",
@@ -7661,7 +7696,7 @@
     "platform": "tiktok",
     "mode": "clip",
     "route": "vidiq",
-    "status": "posting",
+    "status": "scheduled",
     "publish_at": "2027-01-01T20:26:00+05:00",
     "slot_reason": "every slot",
     "tries": 0,
@@ -7676,15 +7711,22 @@
     "approved_at": "2027-01-01T03:14:56.973863+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2027-01-01T03:15:18.233680+00:00",
-    "updated_at": "2027-01-01T08:21:45.706146+00:00",
+    "updated_at": "2027-01-01T12:25:56.074440+00:00",
     "history": [
       {
         "at": "2027-01-01T08:21:45.706153+00:00",
         "status": "posting",
         "url": "",
         "error": ""
+      },
+      {
+        "at": "2027-01-01T12:25:56.074456+00:00",
+        "status": "scheduled",
+        "url": "",
+        "error": ""
       }
-    ]
+    ],
+    "post_id": "298adc42-021b-48e3-b2cc-1dc1970b9cb6"
   },
   {
     "key": "doc2-20261231-business-bil-170d9266-part-05|instagram",
@@ -7692,8 +7734,8 @@
     "platform": "instagram",
     "mode": "clip",
     "route": "vidiq",
-    "status": "posting",
-    "publish_at": "2027-01-01T20:33:00+05:00",
+    "status": "scheduled",
+    "publish_at": "2027-01-01T23:03:00+05:00",
     "slot_reason": "every slot",
     "tries": 0,
     "url": "",
@@ -7707,15 +7749,22 @@
     "approved_at": "2027-01-01T03:14:56.973863+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2027-01-01T03:15:18.234232+00:00",
-    "updated_at": "2027-01-01T08:21:45.711001+00:00",
+    "updated_at": "2027-01-01T12:25:56.124911+00:00",
     "history": [
       {
         "at": "2027-01-01T08:21:45.711008+00:00",
         "status": "posting",
         "url": "",
         "error": ""
+      },
+      {
+        "at": "2027-01-01T12:25:56.124924+00:00",
+        "status": "scheduled",
+        "url": "",
+        "error": ""
       }
-    ]
+    ],
+    "post_id": "e198eb53-e614-4103-b250-a7010a3c3f36"
   },
   {
     "key": "doc2-20261231-business-bil-170d9266-part-06|tiktok",
@@ -7761,8 +7810,8 @@
     "platform": "instagram",
     "mode": "clip",
     "route": "vidiq",
-    "status": "posting",
-    "publish_at": "2027-01-01T21:59:00+05:00",
+    "status": "scheduled",
+    "publish_at": "2027-01-02T14:37:00+05:00",
     "slot_reason": "every slot",
     "tries": 0,
     "url": "",
@@ -7776,15 +7825,22 @@
     "approved_at": "2027-01-01T03:14:56.990687+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2027-01-01T03:15:18.235366+00:00",
-    "updated_at": "2027-01-01T08:21:45.720801+00:00",
+    "updated_at": "2027-01-01T12:25:56.132661+00:00",
     "history": [
       {
         "at": "2027-01-01T08:21:45.720807+00:00",
         "status": "posting",
         "url": "",
         "error": ""
+      },
+      {
+        "at": "2027-01-01T12:25:56.132673+00:00",
+        "status": "scheduled",
+        "url": "",
+        "error": ""
       }
-    ]
+    ],
+    "post_id": "151649dd-d71d-4e60-b7f4-6ee8e1616cc4"
   },
   {
     "key": "doc2-20261231-business-bil-170d9266-short-01|youtube",
@@ -7903,8 +7959,8 @@
     "platform": "instagram",
     "mode": "short",
     "route": "vidiq",
-    "status": "posting",
-    "publish_at": "2027-01-01T23:03:00+05:00",
+    "status": "scheduled",
+    "publish_at": "2027-01-02T15:39:00+05:00",
     "slot_reason": "every slot",
     "tries": 0,
     "url": "",
@@ -7918,15 +7974,22 @@
     "approved_at": "2027-01-01T03:14:56.874154+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2027-01-01T03:15:18.236921+00:00",
-    "updated_at": "2027-01-01T08:21:45.735434+00:00",
+    "updated_at": "2027-01-01T12:25:56.140627+00:00",
     "history": [
       {
         "at": "2027-01-01T08:21:45.735441+00:00",
         "status": "posting",
         "url": "",
         "error": ""
+      },
+      {
+        "at": "2027-01-01T12:25:56.140639+00:00",
+        "status": "scheduled",
+        "url": "",
+        "error": ""
       }
-    ]
+    ],
+    "post_id": "f154b745-d8f7-4274-ad99-ab0a50cf1719"
   },
   {
     "key": "doc2-20261231-business-bil-170d9266-short-01|facebook",
@@ -8042,7 +8105,7 @@
     "platform": "tiktok",
     "mode": "short",
     "route": "vidiq",
-    "status": "posting",
+    "status": "scheduled",
     "publish_at": "2027-01-02T14:41:00+05:00",
     "slot_reason": "every slot",
     "tries": 0,
@@ -8057,15 +8120,22 @@
     "approved_at": "2027-01-01T03:14:56.891145+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2027-01-01T03:15:18.238210+00:00",
-    "updated_at": "2027-01-01T08:21:45.747965+00:00",
+    "updated_at": "2027-01-01T12:25:56.083749+00:00",
     "history": [
       {
         "at": "2027-01-01T08:21:45.747972+00:00",
         "status": "posting",
         "url": "",
         "error": ""
+      },
+      {
+        "at": "2027-01-01T12:25:56.083764+00:00",
+        "status": "scheduled",
+        "url": "",
+        "error": ""
       }
-    ]
+    ],
+    "post_id": "74aa9b2e-61bb-47f0-8eb2-5e79fe847d21"
   },
   {
     "key": "doc2-20261231-business-bil-170d9266-short-02|instagram",
@@ -8073,8 +8143,8 @@
     "platform": "instagram",
     "mode": "short",
     "route": "vidiq",
-    "status": "posting",
-    "publish_at": "2027-01-02T14:37:00+05:00",
+    "status": "scheduled",
+    "publish_at": "2027-01-02T17:06:00+05:00",
     "slot_reason": "every slot",
     "tries": 0,
     "url": "",
@@ -8088,15 +8158,22 @@
     "approved_at": "2027-01-01T03:14:56.891145+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2027-01-01T03:15:18.238823+00:00",
-    "updated_at": "2027-01-01T08:21:45.768939+00:00",
+    "updated_at": "2027-01-01T12:25:56.148781+00:00",
     "history": [
       {
         "at": "2027-01-01T08:21:45.768946+00:00",
         "status": "posting",
         "url": "",
         "error": ""
+      },
+      {
+        "at": "2027-01-01T12:25:56.148794+00:00",
+        "status": "scheduled",
+        "url": "",
+        "error": ""
       }
-    ]
+    ],
+    "post_id": "e1329ffd-4db7-4b4d-b46c-f894924fc84f"
   },
   {
     "key": "doc2-20261231-business-bil-170d9266-short-02|facebook",
