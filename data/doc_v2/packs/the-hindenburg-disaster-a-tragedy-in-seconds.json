@@ -1,0 +1,821 @@
+{
+  "id": "the-hindenburg-disaster-a-tragedy-in-seconds",
+  "subject": "Hindenburg disaster",
+  "category_slug": "real-stories-events",
+  "title_en": "The Hindenburg Disaster: A Tragedy in Seconds",
+  "title_hi": "आग की रफ़्तार और हिंडनबर्ग का खौफ़नाक अंत!",
+  "summary_en": "The documentary provides a harrowing, minute-by-minute account of the Hindenburg airship's catastrophic fire and destruction. It details the final maneuvers, the rapid spread of flames, and the desperate struggle for survival among the crew and passengers.",
+  "keywords": [
+    "Hindenburg disaster",
+    "Hindenburg disaster",
+    "airship fire",
+    "Max Pruss",
+    "hydrogen explosion",
+    "historical aviation tragedy",
+    "LZ 129 Hindenburg"
+  ],
+  "sources": [
+    {
+      "id": "wiki",
+      "title": "Wikipedia: Hindenburg disaster",
+      "url": "https://en.wikipedia.org/wiki/Hindenburg_disaster"
+    },
+    {
+      "id": "src1",
+      "title": "smithsonianmag.com: What Really Sparked the Hindenburg Disaster?",
+      "url": "https://www.smithsonianmag.com/science-nature/what-really-sparked-the-hindenburg-disaster-85867521/"
+    },
+    {
+      "id": "wikidata",
+      "title": "Wikidata: Hindenburg disaster",
+      "url": "https://www.wikidata.org/wiki/Q3182723"
+    }
+  ],
+  "facts": [
+    {
+      "claim": "Fire moved across the fabric skin at about forty-nine feet every second.",
+      "quote": "The fire moved across the fabric skin at about forty-nine feet every second.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "estimate"
+    },
+    {
+      "claim": "Because the airship was stern-heavy, Pruss ordered water ballast released in successive drops.",
+      "quote": "the airship was stern-heavy",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Yellow-red flames jumped forward of the top fin.",
+      "quote": "yellow-red flames first jump forward of the top fin",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Helmut Lau heard a muffled detonation from the lower fin.",
+      "quote": "testified to hearing a muffled detonation",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "He saw a bright reflection on the bulkhead vanish.",
+      "quote": "bright reflection on the front bulkhead of gas cell four, which, 'suddenly disappeared by the heat.'",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The ship dropped rapidly as the fire moved to the side.",
+      "quote": "fire spread more to the starboard side, and the ship dropped rapidly.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The bow lurched upward while the ship's back broke.",
+      "quote": "the bow lurched upward while the ship's back broke",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "A burst of flame killed nine of the twelve crew members.",
+      "quote": "a burst of flame came out of the nose, killing 9 of the 12 crew members",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Most of the passengers on the port side survived, while many on the starboard side were trapped.",
+      "quote": "all but a few of the passengers on the port side of the ship survived the fire",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Most of the victims were burned to death, while others died jumping from the airship at an excessive height.",
+      "quote": "The majority of the victims were burned to death, while others died jumping from the airship at an excessive height",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The bow hung in the air at roughly a 45-degree angle.",
+      "quote": "The bow hung in the air at roughly a 45-degree angle.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "estimate"
+    },
+    {
+      "claim": "Captain Max Pruss tried to re-enter the wreckage to find survivors.",
+      "quote": "Captain Max Pruss trying to re-enter the wreckage to look for survivors.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "First Officer Albert Sammt saw Pruss with a face badly burned.",
+      "quote": "First Officer Captain Albert Sammt found Captain Max Pruss trying to re-enter the wreckage to look for survivors. Pruss's face was badly burned",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The hydrogen burned out within ninety seconds.",
+      "quote": "The hydrogen in the Hindenburg burned out within about ninety seconds.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "estimate"
+    },
+    {
+      "claim": "Kurt Bauer and Alfred Grözinger stood near large triangular air vents.",
+      "quote": "Bauer and Grözinger happened to be standing near two large triangular air vents",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The airship hung in the air at 650 feet.",
+      "quote": "The airship was at an altitude of 650 feet.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "35 people died in Hindenburg disaster.",
+      "quote": "35 people died in Hindenburg disaster.",
+      "sources": [
+        "wikidata",
+        "wiki"
+      ],
+      "status": "established"
+    }
+  ],
+  "chapters": [
+    {
+      "key": "c1",
+      "title_en": "The Falling Giant",
+      "lines": [
+        {
+          "ur": "آگ fabric کی ستہ پر ہر second میں تقریباً انچاس feet کی speed سے پھیل رہی تھی۔",
+          "hi": "आग फैब्रिक की सतह पर हर सेकंड में लगभग उनचास फ़ीट की स्पीड से फैल रही थी।",
+          "en": "Fire moved across the fabric skin at about forty-nine feet every second."
+        },
+        {
+          "ur": "زمین پر کام کرنے والے لوگوں کی تعداد کم کرنے کے لیے، airship نے اونچائی پر اپنا mooring cable چھوڑ دیا۔",
+          "hi": "ज़मीन पर काम करने वाले लोगों की तादाद कम करने के लिए, एयरशिप ने ऊंचाई पर अपना मूरिंग केबल छोड़ दिया।",
+          "en": "The airship dropped its mooring cable at a high altitude to reduce the number of ground crewmen."
+        },
+        {
+          "ur": "جہاز چھ سو پچاس feet کی اونچائی پر ہوا میں لٹکا ہوا تھا۔",
+          "hi": "जहाज़ छह सौ पचास फ़ीट की ऊंचाई पर हवा में लटका हुआ था।",
+          "en": "The ship hung in the air at 650 feet."
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "ocean_ship",
+          "cam": 0,
+          "weight": 1.2,
+          "params": {}
+        },
+        {
+          "scene": "globe",
+          "cam": 0,
+          "weight": 1.0999999999999999,
+          "params": {}
+        },
+        {
+          "scene": "mountains",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "style": "volcano"
+          }
+        }
+      ]
+    },
+    {
+      "key": "c2",
+      "title_en": "The Final Approach",
+      "lines": [
+        {
+          "ur": "Airship چھ سو پچاس feet کی اونچائی پر تھا۔",
+          "hi": "एयरशिप छह सौ पचास फ़ीट की ऊंचाई पर था।",
+          "en": "The airship was at an altitude of 650 feet."
+        },
+        {
+          "ur": "Airship اونچائی پر ہی اپنے landing ropes اور mooring cable چھوڑ دیتا تھا۔",
+          "hi": "एयरशिप ऊंचाई पर ही अपने लैंडिंग रोप्स और मूरिंग केबल छोड़ देता था।",
+          "en": "The airship would drop its landing ropes and mooring cable at a high altitude."
+        },
+        {
+          "ur": "اس طرح کے landing maneuver سے زمین پر کام کرنے والے crew کے لوگوں کی تعداد کم ہو جاتی تھی۔",
+          "hi": "इस तरह के लैंडिंग मैन्यूवर से ज़मीन पर काम करने वाले क्रू के लोगों की तादाद कम हो जाती थी।",
+          "en": "This type of landing maneuver would reduce the number of ground crewmen."
+        },
+        {
+          "ur": "چونکہ crew تیار نہیں تھا، اسلئے جہاز نے ایک تیز موڑ لیا۔",
+          "hi": "चूंकि क्रू तैयार नहीं था, इसलिए जहाज़ ने एक तेज़ मोड़ लिया।",
+          "en": "Because the crew was not ready, the ship made a sharp turn."
+        },
+        {
+          "ur": "چونکہ airship پیچھے سے بھاری تھا، Pruss نے پانی کا ballast بار-بار چھوڑ دینے کا order دیا۔",
+          "hi": "चूंकि एयरशिप पीछे से भारी था, प्रस ने पानी का बैलस्ट बार-बार छोड़ देने का ऑर्डर दिया।",
+          "en": "Because the airship was stern-heavy, Pruss ordered water ballast released in successive drops."
+        },
+        {
+          "ur": "Airship کو balance کرنے کے لیے چھ لوگوں کو آگے کی طرف بھیجا گیا۔",
+          "hi": "एयरशिप को बैलेंस करने के लिए छह लोगों को आगे की तरफ़ भेजा गया।",
+          "en": "Six men were sent to the bow to trim the airship."
+        },
+        {
+          "ur": "پھر، fin کے پاس کپڑے پر ایک ہلکی نیلی آگ دکھائی دی۔",
+          "hi": "फिर, फिन के पास कपड़े पर एक हल्की नीली आग दिखाई दी।",
+          "en": "Then, a dim blue flame appeared on the fabric near the fin."
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "map3d",
+          "cam": 0,
+          "weight": 1.5,
+          "params": {
+            "center": [
+              40.03035,
+              -74.32575
+            ],
+            "span": 26,
+            "markers": [
+              {
+                "label": "Hindenburg disaster",
+                "lat": 40.03035,
+                "lon": -74.32575,
+                "main": true
+              }
+            ]
+          }
+        },
+        {
+          "scene": "modern_city",
+          "cam": 0,
+          "weight": 1.0999999999999999,
+          "params": {}
+        },
+        {
+          "scene": "mountains",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "style": "polar"
+          }
+        }
+      ]
+    },
+    {
+      "key": "c3",
+      "title_en": "The Fire Spreads",
+      "lines": [
+        {
+          "ur": "اوپر والے fin کے آگے سے پیلے-لال لپٹیں اچھلیں۔",
+          "hi": "ऊपर वाले फिन के आगे से पीले-लाल लपटें उछलीं।",
+          "en": "Yellow-red flames jumped forward of the top fin."
+        },
+        {
+          "ur": "Helmut Lau نے نیچے والے fin سے ایک دبی ہوئی دھماکے کی آواز سنی۔",
+          "hi": "हेल्मट लाउ ने नीचे वाले फिन से एक दबी हुई धमाके की आवाज़ सुनी।",
+          "en": "Helmut Lau heard a muffled detonation from the lower fin."
+        },
+        {
+          "ur": "port side پر موجود دوسرے witnesses نے دیکھا کہ آگ horizontal port fin کے ٹھیک آگے سے شروع ہوئی۔",
+          "hi": "पोर्ट साइड पर मौजूद दूसरे विटनेसेस ने देखा कि आग हॉरिजॉन्टल पोर्ट फिन के ठीक आगे से शुरू हुई।",
+          "en": "Other witnesses on the port side saw the fire start just ahead of the horizontal port fin."
+        },
+        {
+          "ur": "اس نے bulkhead پر ایک چمکتی ہوئی reflection کو غائب ہوتے دیکھا۔",
+          "hi": "उसने बल्कहेड पर एक चमकती हुई रिफ्लेक्शन को ग़ायब होते देखा।",
+          "en": "He saw a bright reflection on the bulkhead vanish."
+        },
+        {
+          "ur": "جیسے ہی آگ سائڈ کی طرف بڑھی، جہاز تیزی سے نیچے گرا۔",
+          "hi": "जैसे ही आग साइड की तरफ़ बढ़ी, जहाज़ तेज़ी से नीचे गिरा।",
+          "en": "The ship dropped rapidly as the fire moved to the side."
+        },
+        {
+          "ur": "structure کا پچھلا حصہ اندر کی طرف دھنس گیا اور دو tanks پھٹ کر باہر نکل آئے۔",
+          "hi": "स्ट्रक्चर का पिछला हिस्सा अंदर की तरफ़ धंस गया और दो टैंक फट कर बाहर निकल आए।",
+          "en": "The rear of the structure imploded and two tanks burst out."
+        },
+        {
+          "ur": "ship کا پچھلا حصہ ٹوٹ گیا اور bow اوپر کی طرف جھٹکے سے اٹھا۔",
+          "hi": "शिप का पिछला हिस्सा टूट गया और बो ऊपर की तरफ़ झटके से उठा।",
+          "en": "The bow lurched upward while the ship's back broke."
+        },
+        {
+          "ur": "آگ کے ایک جھٹکے نے بارہ crew members میں سے نو کو مار ڈالا۔",
+          "hi": "आग के एक झटके ने बारह क्रू मेंबर्स में से नौ को मार डाला।",
+          "en": "A burst of flame killed nine of the twelve crew members."
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "ocean_ship",
+          "cam": 2,
+          "weight": 1.2,
+          "params": {}
+        },
+        {
+          "scene": "factory",
+          "cam": 0,
+          "weight": 1.0999999999999999,
+          "params": {}
+        },
+        {
+          "scene": "archive",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c4",
+      "title_en": "The Seconds of Fire",
+      "lines": [
+        {
+          "ur": "airship میں آگ لگ گئی۔",
+          "hi": "एयरशिप में आग लग गई।",
+          "en": "The airship caught fire."
+        },
+        {
+          "ur": "آگ کی لپٹیں airship کے duralumin framework تک پہنچ گئیں۔",
+          "hi": "आग की लपटें एयरशिप के ड्यूराल्युमिन फ्रेमवर्क तक पहुंच गईं।",
+          "en": "The flames reached the duralumin framework of the airship."
+        },
+        {
+          "ur": "airship قریب سولہ seconds میں تباہ ہو گیا۔",
+          "hi": "एयरशिप क़रीब सोलह सेकंड्स में तबाह हो गया।",
+          "en": "The airship was destroyed in about sixteen seconds."
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "ocean_ship",
+          "cam": 3,
+          "weight": 1.2,
+          "params": {}
+        },
+        {
+          "scene": "bars",
+          "cam": 0,
+          "weight": 1.5,
+          "params": {
+            "title": "Casualties",
+            "values": [
+              9,
+              35
+            ],
+            "labels": [
+              "Crew killed",
+              "Hindenburg deaths"
+            ],
+            "unit": ""
+          }
+        },
+        {
+          "scene": "globe",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c5",
+      "title_en": "The Trapped Souls",
+      "lines": [
+        {
+          "ur": "جیسے ہی Hindenburg زمین سے ٹکرایا، وہ starboard side کی طرف جھک گیا۔",
+          "hi": "जैसे ही हिंडनबर्ग ज़मीन से टकराया, वो स्टारबोर्ड साइड की तरफ़ झुक गया।",
+          "en": "The Hindenburg rolled to the starboard side as it hit the ground."
+        },
+        {
+          "ur": "اس طرف کا upper hull ڈھا گیا اور windows کو بند کر دیا۔",
+          "hi": "उस तरफ़ का अपर हल ढह गया और विंडोज को बंद कर दिया।",
+          "en": "The upper hull on that side collapsed and blocked the windows."
+        },
+        {
+          "ur": "سیڑھیوں کا sliding door جام ہو گیا اور لوگ اندر ہی پھنس گئے۔",
+          "hi": "सीढ़ियों का स्लाइडिंग डोर जाम हो गया और लोग अंदर ही फंस गए।",
+          "en": "The sliding door to the stairs jammed shut and trapped the people inside."
+        },
+        {
+          "ur": "port side والے زیادہ تر passengers بچ گئے، لیکن starboard side والے بہت سے لوگ پھنس گئے۔",
+          "hi": "पोर्ट साइड वाले ज़्यादातर पैसेंजर्स बच गए, लेकिन स्टारबोर्ड साइड वाले बहुत से लोग फंस गए।",
+          "en": "Most of the passengers on the port side survived, while many on the starboard side were trapped."
+        },
+        {
+          "ur": "زیادہ تر لوگوں کی جلنے سے موت ہو گئی، جبکہ کچھ لوگ بہت زیادہ اونچائی سے airship سے کودتے ہوئے مارے گئے۔",
+          "hi": "ज़्यादातर लोगों की जलने से मौत हो गई, जबकि कुछ लोग बहुत ज़्यादा ऊंचाई से एयरशिप से कूदते हुए मारे गए।",
+          "en": "Most of the victims were burned to death, while others died jumping from the airship at an excessive height."
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "ocean_ship",
+          "cam": 4,
+          "weight": 1.2,
+          "params": {}
+        },
+        {
+          "scene": "timeline",
+          "cam": 0,
+          "weight": 1.5,
+          "params": {
+            "events": [
+              {
+                "when": "1928",
+                "label": "Graf Zeppelin launched"
+              },
+              {
+                "when": "1933",
+                "label": "USS Akron crashed"
+              },
+              {
+                "when": "1936",
+                "label": "Hindenburg maiden flight"
+              },
+              {
+                "when": "1937",
+                "label": "Hindenburg disaster occurred"
+              }
+            ]
+          }
+        },
+        {
+          "scene": "modern_city",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c6",
+      "title_en": "The Bow of Fire",
+      "lines": [
+        {
+          "ur": "آگے کا حصہ ہوا میں تقریباً پینتالیس-degree کے angle پر لٹکا ہوا تھا۔",
+          "hi": "आगे का हिस्सा हवा में लगभग पैंतालीस-डिग्री के एंगल पर लटका हुआ था।",
+          "en": "The bow hung in the air at roughly a 45-degree angle."
+        },
+        {
+          "ur": "آگ blowtorch کی طرح walkway سے آگے کی طرف نکل رہی تھی۔",
+          "hi": "आग ब्लोटॉर्च की तरह वॉकवे से आगे की तरफ़ निकल रही थी।",
+          "en": "Flames shot forward through the walkway like a blowtorch."
+        },
+        {
+          "ur": "چار crewmen بالکل آگے mooring shelf پر کھڑے تھے۔",
+          "hi": "चार क्रूमेन बिल्कुल आगे मूरिंग शेल्फ़ पर खड़े थे।",
+          "en": "Four crewmen stood on the mooring shelf at the very tip."
+        },
+        {
+          "ur": "Captain Max Pruss نے زندہ بچے لوگوں کو ڈھونڈنے کے لیے ملبے میں واپس گھسنے کی کوشش کی۔",
+          "hi": "कैप्टन मैक्स प्रस ने ज़िंदा बचे लोगों को ढूंढने के लिए मलबे में वापस घुसने की कोशिश की।",
+          "en": "Captain Max Pruss tried to re-enter the wreckage to find survivors."
+        },
+        {
+          "ur": "First Officer Albert Sammt نے Pruss کو دیکھا، جس کا چہرہ بری طرح جل چکا تھا۔",
+          "hi": "फर्स्ट ऑफ़िसर अल्बर्ट साम्ट ने प्रस को देखा, जिसका चेहरा बुरी तरह जल चुका था।",
+          "en": "First Officer Albert Sammt saw Pruss with a face badly burned."
+        }
+      ],
+      "sources": [
+        "wiki",
+        "wikidata"
+      ],
+      "shots": [
+        {
+          "scene": "ocean_ship",
+          "cam": 5,
+          "weight": 1.2,
+          "params": {}
+        },
+        {
+          "scene": "bars",
+          "cam": 0,
+          "weight": 1.5,
+          "params": {
+            "title": "Deaths",
+            "values": [
+              35,
+              230000,
+              229,
+              228
+            ],
+            "labels": [
+              "Hindenburg disaster",
+              "2010 Haiti earthquake",
+              "Air India Flight 171",
+              "Air France Flight 447"
+            ],
+            "unit": "",
+            "focus": 0,
+            "scale": "log"
+          }
+        },
+        {
+          "scene": "archive",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c7",
+      "title_en": "The Final Seconds",
+      "lines": [
+        {
+          "ur": "آگ bow کے بالکل آخری سرے پر تھی۔",
+          "hi": "आग बो के बिल्कुल आख़िरी सिरे पर थी।",
+          "en": "The fire was at the very tip of the bow."
+        },
+        {
+          "ur": "وہاں موجود چار میں سے تین لوگوں کو ملبے سے زندہ نکالا گیا۔",
+          "hi": "वहां मौजूद चार में से तीन लोगों को मलबे से ज़िंदा निकाला गया।",
+          "en": "Three of the four men there were pulled from the wreck alive."
+        },
+        {
+          "ur": "ان میں سے ایک، Erich Spehl، کچھ دیر بعد ہی infirmary میں مر گیا۔",
+          "hi": "उनमें से एक, एरिच स्पेल, कुछ देर बाद ही इन्फर्मरी में मर गया।",
+          "en": "One of them, Erich Spehl, died in the infirmary shortly after."
+        },
+        {
+          "ur": "باقی دو لوگ رات کے وقت ایک hospital میں مر گئے۔",
+          "hi": "बाक़ी दो लोग रात के वक़्त एक हॉस्पिटल में मर गए।",
+          "en": "The other two men died in a hospital during the night."
+        },
+        {
+          "ur": "hydrogen صرف نوے seconds کے اندر جل گیا۔",
+          "hi": "हाइड्रोजन सिर्फ़ नब्बे सेकंड्स के अंदर जल गया।",
+          "en": "The hydrogen burned out within ninety seconds."
+        },
+        {
+          "ur": "Kurt Bauer اور Alfred Grözinger بڑے triangular air vents کے پاس کھڑے تھے۔",
+          "hi": "कुर्ट बाउर और अल्फ्रेड ग्रोज़िंगर बड़े ट्रायंगुलर एयर वेंट्स के पास खड़े थे।",
+          "en": "Kurt Bauer and Alfred Grözinger stood near large triangular air vents."
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "ocean_ship",
+          "cam": 6,
+          "weight": 1.2,
+          "params": {}
+        },
+        {
+          "scene": "mountains",
+          "cam": 4,
+          "weight": 1.0999999999999999,
+          "params": {
+            "style": "polar"
+          }
+        },
+        {
+          "scene": "factory",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    }
+  ],
+  "shorts": [
+    {
+      "slug": "the-giant-airship-that-became-a-torch",
+      "title_en": "The Giant Airship That Became A Torch",
+      "lines": [
+        {
+          "ur": "hydrogen صرف نوے seconds میں جل گیا۔",
+          "hi": "हाइड्रोजन सिर्फ़ नब्बे सेकंड्स में जल गया।",
+          "en": "The hydrogen burned out within ninety seconds."
+        },
+        {
+          "ur": "اس سے پہلے، کپڑے کی ستہ پر ایک ہلکی نیلی آگ دکھائی دی۔",
+          "hi": "उससे पहले, कपड़े की सतह पर एक हल्की नीली आग दिखाई दी।",
+          "en": "Before that, a dim blue flame appeared on the fabric skin."
+        },
+        {
+          "ur": "آگ کپڑے پر ہر second میں انچاس feet کی speed سے آگے بڑھ رہی تھی۔",
+          "hi": "आग कपड़े पर हर सेकंड में उनचास फ़ीट की स्पीड से आगे बढ़ रही थी।",
+          "en": "The fire moved across the fabric at forty-nine feet every second."
+        },
+        {
+          "ur": "اوپر والے fin سے پیلی-لال لپٹیں آگے کی طرف اچھلیں۔",
+          "hi": "ऊपर वाले फिन से पीली-लाल लपटें आगे की तरफ़ उछलीं।",
+          "en": "Yellow-red flames jumped forward from the top fin."
+        },
+        {
+          "ur": "جیسے ہی آگ سائڈ کی طرف بڑھی، جہاز تیزی سے نیچے گرنے لگا۔",
+          "hi": "जैसे ही आग साइड की तरफ़ बढ़ी, जहाज़ तेज़ी से नीचे गिरने लगा।",
+          "en": "The ship dropped rapidly as the fire moved to the side."
+        },
+        {
+          "ur": "structure کا پچھلا حصہ اندر کی طرف دھنس گیا اور دو tanks پھٹ کر باہر نکل آئے۔",
+          "hi": "स्ट्रक्चर का पिछला हिस्सा अंदर की तरफ़ धंस गया और दो टैंक फट कर बाहर निकल आए।",
+          "en": "The rear of the structure imploded and two tanks burst out."
+        },
+        {
+          "ur": "airship تقریباً سولہ seconds میں تباہ ہو گیا۔",
+          "hi": "एयरशिप लगभग सोलह सेकंड्स में तबाह हो गया।",
+          "en": "The airship was destroyed in about sixteen seconds."
+        },
+        {
+          "ur": "Helmut Lau نے نیچے والے fin سے ایک دبی ہوئی دھماکے کی آواز سنی۔",
+          "hi": "हेल्मट लाउ ने नीचे वाले फिन से एक दबी हुई धमाके की आवाज़ सुनी।",
+          "en": "Helmut Lau heard a muffled detonation from the lower fin."
+        },
+        {
+          "ur": "port side پر موجود دوسرے witnesses نے دیکھا کہ آگ horizontal port fin کے ٹھیک آگے سے شروع ہوئی۔",
+          "hi": "पोर्ट साइड पर मौजूद दूसरे विटनेसेस ने देखा कि आग हॉरिजॉन्टल पोर्ट फिन के ठीक आगे से शुरू हुई।",
+          "en": "Other witnesses on the port side saw the fire start just ahead of the horizontal port fin."
+        },
+        {
+          "ur": "airship چھ سو پچاس feet کی اونچائی پر ہوا میں لٹکا ہوا تھا۔",
+          "hi": "एयरशिप छह सौ पचास फ़ीट की ऊंचाई पर हवा में लटका हुआ था।",
+          "en": "The airship hung in the air at 650 feet."
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "ocean_ship",
+          "cam": 7,
+          "weight": 1.0,
+          "params": {}
+        },
+        {
+          "scene": "map3d",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "center": [
+              40.03035,
+              -74.32575
+            ],
+            "span": 26,
+            "markers": [
+              {
+                "label": "Hindenburg disaster",
+                "lat": 40.03035,
+                "lon": -74.32575,
+                "main": true
+              }
+            ]
+          }
+        },
+        {
+          "scene": "ocean_ship",
+          "cam": 8,
+          "weight": 1.0,
+          "params": {}
+        },
+        {
+          "scene": "mountains",
+          "cam": 5,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "slug": "the-final-seconds-of-the-hindenburg",
+      "title_en": "The Final Seconds Of The Hindenburg",
+      "lines": [
+        {
+          "ur": "airship نے زمین پر کام کرنے والے لوگوں کو کم کرنے کے لیے اونچائی پر اپنا mooring cable چھوڑ دیا۔",
+          "hi": "एयरशिप ने ज़मीन पर काम करने वाले लोगों को कम करने के लिए ऊंचाई पर अपना मूरिंग केबल छोड़ दिया।",
+          "en": "The airship dropped its mooring cable at a high altitude to reduce the number of ground crewmen."
+        },
+        {
+          "ur": "airship ہوا میں چھ سو پچاس feet پر لٹکا ہوا تھا۔",
+          "hi": "एयरशिप हवा में छह सौ पचास फ़ीट पर लटका हुआ था।",
+          "en": "The airship hung at 650 feet in the air."
+        },
+        {
+          "ur": "کیونکہ crew تیار نہیں تھا، اسلئے جہاز نے ایک تیز موڑ لیا۔",
+          "hi": "क्योंकि क्रू तैयार नहीं था, इसलिए जहाज़ ने एक तेज़ मोड़ लिया।",
+          "en": "Because the crew was not ready, the ship made a sharp turn."
+        },
+        {
+          "ur": "جہاز کو balance کرنے کے لیے پانی کا ballast ایک کے بعد ایک گرتا گیا۔",
+          "hi": "जहाज़ को बैलेंस करने के लिए पानी का बैलस्ट एक के बाद एक गिरता गया।",
+          "en": "Water ballast was released in successive drops to trim the ship."
+        },
+        {
+          "ur": "پھر، نیچے کے fin سے ایک دبی ہوئی دھماکے کی آواز آئی۔",
+          "hi": "फिर, नीचे के फिन से एक दबी हुई धमाके की आवाज़ आई।",
+          "en": "Then, a muffled detonation came from the lower fin."
+        },
+        {
+          "ur": "airship اونچائی پر اپنی landing ropes اور mooring cable چھوڑ دیتا تھا۔",
+          "hi": "एयरशिप ऊंचाई पर अपनी लैंडिंग रोप्स और मूरिंग केबल छोड़ देता था।",
+          "en": "The airship would drop its landing ropes and mooring cable at a high altitude."
+        },
+        {
+          "ur": "airship کو balance کرنے کے لیے چھ لوگ bow پر بھیجے گئے۔",
+          "hi": "एयरशिप को बैलेंस करने के लिए छह लोग बो पर भेजे गए।",
+          "en": "Six men were sent to the bow to trim the airship."
+        },
+        {
+          "ur": "زمین سے ٹکراتے ہی Hindenburg starboard side کی طرف جھک گیا۔",
+          "hi": "ज़मीन से टकराते ही हिंडनबर्ग स्टारबोर्ड साइड की तरफ़ झुक गया।",
+          "en": "The Hindenburg rolled to the starboard side as it hit the ground."
+        },
+        {
+          "ur": "hull ڈھا گیا اور اندر کے لوگ اس میں پھنس گئے۔",
+          "hi": "हल ढह गया और अंदर के लोग उसमें फंस गए।",
+          "en": "The hull collapsed and trapped the people inside."
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "ocean_ship",
+          "cam": 9,
+          "weight": 1.0,
+          "params": {}
+        },
+        {
+          "scene": "modern_city",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {}
+        },
+        {
+          "scene": "ocean_ship",
+          "cam": 10,
+          "weight": 1.0,
+          "params": {}
+        },
+        {
+          "scene": "mountains",
+          "cam": 6,
+          "weight": 1.0,
+          "params": {
+            "style": "volcano"
+          }
+        }
+      ]
+    }
+  ],
+  "origin": "local_model",
+  "cast": [
+    {
+      "name": "Max Pruss",
+      "who": "commander"
+    }
+  ]
+}
