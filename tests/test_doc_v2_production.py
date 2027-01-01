@@ -266,6 +266,11 @@ class Writer(unittest.TestCase):
         self.assertTrue({"220", "28", "1500"} <= H.spelt("Two hundred and twenty knots, twenty-eight men, one thousand five hundred miles.")); self.assertEqual(H.fault("Captain ने जहाज़ को 220 knots की speed पर उड़ाया।", "The captain flew the jet at two hundred and twenty knots."), "")
         self.assertTrue(H.fault("Captain Pearson ने dripstick से fuel tanks check करवाए।", "Captain Pearson had the fuel tanks measured with a dripstick."))
 
+    def test_a_part_names_its_person_and_a_clock_time_is_said(self):
+        parts = [{"lines": [{"en": "A storm came."}]}, {"lines": [{"en": "He told them Hansen was gone."}, {"en": "Rob Hall sat alone on the ridge."}, {"en": "He called his wife."}]}]
+        W.tidy(parts); self.assertEqual([x["en"] for x in parts[1]["lines"]], ["Rob Hall sat alone on the ridge.", "He called his wife."])
+        self.assertEqual(H.spell(H.simple("15:00 बजे बर्फ़ गिरी"), {})["ur"], "دوپہر تین بجے برف گری"); self.assertNotIn("پر پر", H.spell(H.simple("1:30 पर"), {"minute": "मिनट"})["ur"])
+
     def test_a_short_story_grows_instead_of_being_thrown_away(self):
         line = lambda *t: [{"en": x} for x in t]; film = [{"lines": line("One jet glided.")}, {"lines": line("The engines stopped above the frozen lakes near Winnipeg.", "Is anybody afraid?", "Pearson remembered his old glider and pulled the nose up.", "Quintal counted the miles on a sheet of paper.")}]
         out = W.longer(line("The engines of a jet stopped above the lakes.", "Would you have stayed calm?"), film, 30); self.assertEqual([x["en"] for x in out], ["The engines of a jet stopped above the lakes.", "Pearson remembered his old glider and pulled the nose up.", "Quintal counted the miles on a sheet of paper.", "Would you have stayed calm?"])

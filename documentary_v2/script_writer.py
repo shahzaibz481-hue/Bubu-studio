@@ -63,7 +63,7 @@ def choose(w: Any, slug: str, history: list[dict[str, Any]], avoided: Any, manua
     """Up to three researched subjects, best first. `bank` comes from Wikipedia's categories, already in order of real interest."""
     if manual: names = [manual]
     elif bank:      # Wikipedia's categories wander off now and then, so the model reads the list once before anything is researched
-        got = w.json(f"Category of today's documentary: {WANTED.get(slug, slug)}.\n" + "\n".join(f"{i}. {n}" for i, n in enumerate(bank, 1)) + "\n\nbest: the numbers of the 5 subjects that make the best film for this category, the best first. A good one is a single event, expedition, discovery, accident, building, animal or strange place with a true story for all ages: something happened to somebody, it got worse or stranger, and it ended.\nunfit: the numbers of broad or general subjects (such as volcano or natural disaster), countries, states, regions, cities, empires, wars, whole companies without one dramatic turn, lists, people without one adventure, affairs that consist of numbers, laws, courts and accounts (such as a stock market crash or an accounting scandal), fiction, religion, current politics, and of tragedies whose court cases still go on.", obj(best=arr({"type": "integer"}, 1, 5), unfit=arr({"type": "integer"}, 0, len(bank))), temperature=0, max_tokens=300)
+        got = w.json(f"Category of today's documentary: {WANTED.get(slug, slug)}.\n" + "\n".join(f"{i}. {n}" for i, n in enumerate(bank, 1)) + "\n\nbest: the numbers of the 5 subjects that make the best film for this category, the best first. A good one is a single event, expedition, discovery, accident, building, animal or strange place with a true story for all ages: something happened to somebody, it got worse or stranger, and it ended.\nunfit: the numbers of broad or general subjects (such as volcano or natural disaster), countries, states, regions, cities, empires, wars, whole companies without one dramatic turn, lists, people without one adventure, affairs that consist of numbers, laws, courts and accounts (such as a stock market crash or an accounting scandal), fiction, kinds and models of cars, ships, planes, weapons and other products, sports results, religion, current politics, and of tragedies whose court cases still go on.", obj(best=arr({"type": "integer"}, 1, 5), unfit=arr({"type": "integer"}, 0, len(bank))), temperature=0, max_tokens=300)
         best = [i for i in dict.fromkeys(got["best"]) if 1 <= i <= len(bank)]; unfit = {i for i in got["unfit"]} - set(best); names = [bank[i - 1] for i in best]; names += [n for i, n in enumerate(bank, 1) if i not in unfit and n not in names]; REFUSED.extend(n for i, n in enumerate(bank, 1) if i in unfit); log(f"best of {len(bank)} listed subjects: {', '.join(names)}")
     else:
         past = [str(h.get("topic", "")) for h in history][-60:]
@@ -206,6 +206,9 @@ def asks(line: dict[str, str]) -> bool:
 def count(lines: list[dict[str, Any]]) -> int: return sum(len(x["en"].split()) for x in lines)
 
 
+NOBODY = re.compile(r"(?:(?:And|But|So|Then|Now|Later),? )?(?:He|She|His|Her|They|Their)\b", re.I)          # on 1 January 2027 a chapter said "he" for a dead climber, and a Short gave his death to another man who lives
+
+
 def mend(w: Any, lines: list[dict[str, Any]], text: str, before: list[dict[str, Any]], title: str, lo: int, start: bool = False, names: str = "", later: tuple[dict[str, Any], ...] = ()) -> list[dict[str, Any]]:
     """One chapter or Short, in English, until every line is sourced and says something new. Good lines stay, a line that stays wrong goes."""
     allowed, source, passed = R.numbers(text), f"{text} {title} {names}".lower(), set(); known = lambda i: before + lines[:i]; grown = 0
@@ -217,6 +220,7 @@ def mend(w: Any, lines: list[dict[str, Any]], text: str, before: list[dict[str, 
             elif later and (told(x, list(later)) if i > 1 else False): faults[i] = "a later chapter says it in the same words; say it shorter and in other words"
             elif answers_nothing(x, (known(i - 1) or [None])[-1]): faults[i] = "it answers a question that nobody asked"
             elif asks(x) and (asks((known(i - 1) or [{"en": ""}])[-1]) or sum(map(asks, known(i - 1))) > .15 * len(before + lines)): faults[i] = "too many questions; tell what happened"
+            elif i == 1 and NOBODY.match(x["en"]): faults[i] = "nobody knows yet who that is; begin with the name of the person from the source"
             elif i == 1 and start and (hook := everyday.weak_hook({"en": x["en"], "ur": ""})): faults[i] = hook
             elif x["en"] not in passed and (why := line_faults(x, allowed, source)): faults[i] = why
         fresh = [i for i, x in enumerate(lines, 1) if i not in faults and x["en"] not in passed]
@@ -390,6 +394,7 @@ def tidy(chapters: list[dict[str, Any]]) -> None:
         later = [x["en"] for o in chapters[k + 1:] for x in o["lines"]] if k == 0 else []; kept = []
         for i, x in enumerate(c["lines"]):
             hook = k == 0 and i == 0
+            if k and not kept and NOBODY.match(x["en"]) and len(c["lines"]) - i > 1: log("left out, nobody is named:", x["en"]); continue
             if not hook and (packs.VAGUE.search(x["en"]) or any(packs.retold(a, x["en"]) for a in told_so_far) or any(packs.retold(x["en"], b) for b in later)) and len(c["lines"]) - i + len(kept) > 3: log("left out:", x["en"]); continue
             kept.append(x); told_so_far.append(x["en"])
         c["lines"] = kept

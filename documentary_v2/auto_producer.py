@@ -146,7 +146,7 @@ def next_ready_pack(data: Path, plan: dict[str, Any], long: bool = False) -> dic
         ok.append(p)
     if plan.get("use_manual_topic"):
         wanted = plan["manual_topic"].strip().lower(); return next((p for p in ok if wanted == p.get("requested_topic", "").lower() or wanted in p["title_en"].lower() or wanted in p["subject"].lower()), None)
-    stock = load(data / "picture_stock.json", {}); ok.sort(key=lambda p: (p["category_slug"] != plan["category_slug"], looks.thin(p["id"], stock), p.get("priority", 5))); return ok[0] if ok else None
+    stock = load(data / "picture_stock.json", {}); ok.sort(key=lambda p: (p["category_slug"] != plan["category_slug"], looks.thin(p["id"], stock), p.get("origin") != "curated", p.get("priority", 5))); return ok[0] if ok else None
 
 
 def told_long_ago(data: Path, now: datetime) -> dict[str, Any] | None:
