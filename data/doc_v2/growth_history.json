@@ -518,6 +518,11 @@
         "views": 4,
         "likes": 0,
         "comments": 0
+      },
+      "48": {
+        "views": 126,
+        "likes": 0,
+        "comments": 0
       }
     },
     "doc2-20261227-hidden-world-e326a727-short-01|facebook": {
@@ -674,6 +679,12 @@
       },
       "48": {
         "views": 4
+      },
+      "72": {
+        "views": 4,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
       }
     },
     "doc2-20261228-history-civi-11dd5f5d|facebook": {
@@ -681,6 +692,11 @@
         "views": 0,
         "likes": 0,
         "comments": 0
+      },
+      "24": {
+        "views": 9,
+        "likes": 0,
+        "comments": 1
       }
     },
     "doc2-20261228-history-civi-11dd5f5d|youtube": {
@@ -834,6 +850,11 @@
         "views": 35,
         "likes": 0,
         "comments": 0
+      },
+      "48": {
+        "views": 35,
+        "likes": 0,
+        "comments": 0
       }
     },
     "doc2-20261229-mystery-unso-a46eef17-short-02|facebook": {
@@ -844,6 +865,11 @@
       },
       "24": {
         "views": 9,
+        "likes": 0,
+        "comments": 0
+      },
+      "48": {
+        "views": 11,
         "likes": 0,
         "comments": 0
       }
@@ -968,6 +994,11 @@
         "views": 162,
         "likes": 0,
         "comments": 1
+      },
+      "24": {
+        "views": 195,
+        "likes": 0,
+        "comments": 1
       }
     },
     "doc2-20261229-mystery-unso-a46eef17-part-06|tiktok": {
@@ -1030,7 +1061,8 @@
         "comments": 0
       }
     },
-    "doc2-20261230-real-stories-b97c291d-short-02|facebook": {}
+    "doc2-20261230-real-stories-b97c291d-short-02|facebook": {},
+    "doc2-20261231-business-bil-170d9266-short-02|facebook": {}
   },
   "days": {
     "2026-12-28": {
@@ -1188,7 +1220,7 @@
     "2027-01-01": {
       "youtube": {
         "videos": 18,
-        "views": 257,
+        "views": 261,
         "likes": 6,
         "comments": 0,
         "shares": 0,
@@ -1197,12 +1229,12 @@
       },
       "tiktok": {
         "videos": 47,
-        "views": 1412,
+        "views": 1414,
         "likes": 23,
         "comments": 0,
         "shares": 4,
         "watch_minutes": null,
-        "followers": 171
+        "followers": 170
       },
       "instagram": {
         "videos": 43,
@@ -1214,12 +1246,12 @@
         "followers": null
       },
       "facebook": {
-        "videos": 13,
-        "views": 634,
+        "videos": 15,
+        "views": 639,
         "likes": 1,
         "comments": 6,
         "shares": null,
-        "watch_minutes": 38.800000000000004,
+        "watch_minutes": 39.0,
         "followers": 1020
       }
     }
