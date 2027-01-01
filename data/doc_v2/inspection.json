@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-31T21:58:30.530950+00:00",
-  "checks": 662,
-  "passed": 651,
+  "checked_at": "2027-01-01T02:54:17.115192+00:00",
+  "checks": 670,
+  "passed": 658,
   "areas": {
     "Scripts": [
-      167,
-      167
+      174,
+      175
     ],
     "Topics": [
       7,
@@ -66,6 +66,11 @@
   },
   "found": [
     {
+      "area": "Scripts",
+      "should": "Gimli Glider: enough pictures of its own",
+      "found": "4 pictures"
+    },
+    {
       "area": "Posting",
       "should": "youtube: at least an hour between two posts",
       "found": "4 किलोमीटर बर्फ़ के नीचे छुपी झील में क्या है? | Lake Vostok Urdu Hindi Documentary and There Is a Giant Lake Under This Ice, 2026-12-28T20:00:00+05:00"
@@ -98,7 +103,7 @@
     {
       "area": "Engagement",
       "should": "facebook: one reaction or more in fifty views",
-      "found": "7 on 574 views"
+      "found": "7 on 614 views"
     },
     {
       "area": "Growth",
@@ -121,13 +126,8 @@
       "found": "not given"
     }
   ],
-  "rounds": 87,
+  "rounds": 88,
   "history": [
-    [
-      "2026-12-29T20:47:39.504091+00:00",
-      731,
-      740
-    ],
     [
       "2026-12-29T20:49:09.507461+00:00",
       740,
@@ -422,6 +422,11 @@
       "2026-12-31T21:58:30.530950+00:00",
       651,
       662
+    ],
+    [
+      "2027-01-01T02:54:17.115192+00:00",
+      658,
+      670
     ]
   ]
 }
