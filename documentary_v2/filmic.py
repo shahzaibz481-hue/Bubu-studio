@@ -114,6 +114,8 @@ def own_set(words: str, near: str, film: str, stock: dict[str, Any], used: dict[
     """A scene the tool puts together for these words (story_set.py), or None: a place of this film shows them already, or they name nothing."""
     from documentary_v2 import story_set
     exact = [n for n in stock if n in places.PLACES and n not in places.FILLER | places.COMMON and places.hits(n, words)]
+    clear = re.sub("|".join(places.PLACES[n][0] for n in exact), lambda m: " " * len(m.group(0)), words, flags=re.I) if exact else words; extra = story_set.named(clear, story_set.year_of(film)) if exact else ()          # forty camels carry the diamond: the camels are the picture, the diamond was seen before
+    if extra and out and any(places.split(n)[0] == out[-1]["scene"] or used.get((places.split(n)[0], 0), 0) for n in exact): exact = []; words = clear
     if exact and rich(pack) and any(places.view_of(places.split(n)[0], words) is not None and sum(used.get((places.split(n)[0], c), 0) for c in range(8)) < 3 * places.cameras(n) for n in exact): return None
     if any(sum(used.get((places.split(n)[0], c), 0) for c in range(8)) < 2 * places.cameras(n) for n in exact): return None
     new = story_set.told(words, near, film); stay = before and before["scene"] == "story_set"
@@ -122,12 +124,30 @@ def own_set(words: str, near: str, film: str, stock: dict[str, Any], used: dict[
         for x in reversed(out):
             if x["scene"] != "story_set" or x["params"]["things"] != (before["params"]["things"] if stay else None): break
             run += 1
-        if not stay or run >= 3: return None
+        if not stay or run >= (2 if before["params"]["things"][0].startswith("lib:") else 3): return None
         new = {k: v for k, v in before["params"].items() if k in ("land", "things", "act", "year")}
     main = new["things"][0]; seen = [x["cam"] for x in out if x["scene"] == "story_set" and x["params"]["things"][0] == main]
     if len(seen) >= (7 if main in story_set.GENERAL else 14): return None
     last = before["cam"] if stay else None; cam = min((c for c in range(5) if c != last), key=lambda c: (seen.count(c), c))
     return {"cam": cam, "params": new}
+
+
+def spare(words: str, spoken: list[str], film: str, out: list[dict[str, Any]], view: tuple[str, int], used: dict[Any, int], own: str) -> dict[str, Any] | None:
+    """The same view for the third time: rather something this sentence, the last ones or the whole film speak of, from a camera that did not show it yet. None when the story has nothing else.
+    `own`: the text of this video alone; nothing is shown from a sentence that is still to come."""
+    from documentary_v2 import story_set
+    if used.get(view, 0) < 2: return None
+    seen = collections.Counter((x["params"]["things"][0], x["cam"]) for x in out if x["scene"] == "story_set"); last = out[-1]["params"]["things"][0] if out and out[-1]["scene"] == "story_set" else ""; lines = re.split(r"(?<=[.!?])\s+", own); near = " ".join(spoken[-3:]); here = max([own.find(c) for c in re.split(r"(?<=[.!?])\s+", words) if c] or [0])
+    far = {x: here - own.find(x) if own.find(x) <= here else 99999 for x in lines}; often = collections.Counter(n for x in lines for n in story_set.named(x, story_set.year_of(film)))
+    for text in (words, near, *sorted(lines, key=far.get)):
+        new = story_set.told(text, near, film) if text.strip() else None
+        if not new or new["things"][0] in story_set.GENERAL or text in far and text != words and (far[text] > 420 and often[new["things"][0]] < 5): continue          # from further away only what the story keeps coming back to
+        main = new["things"][0]; cams = [c for c in range(5) if not seen[main, c]]
+        if not cams or sum(n for (t, _), n in seen.items() if t == main) >= 5: continue
+        if main == last and out[-1]["cam"] in cams and len(cams) == 1: continue
+        new.pop("act", None) if text != words else None
+        return {"cam": cams[0], "params": new}
+    return None
 
 
 ONLY_IF = {"river_city": r"\brivers?\b|\bcanals?\b", "under_ice": r"\bice\b|frozen|glacier|antarctic", "factory": r"\bfactor(?:y|ies)\b|\bplant\b|\bassembly", "gears": r"\bgears?\b|clock|mechanism|\bwheels?\b"}          # these places stand for themselves, not for anything that has a house, a hole or an engine
@@ -186,6 +206,10 @@ def direct(shots: list[dict[str, Any]], cues: list[dict[str, Any]], fps: int, pa
             if base == "spy_plane" and re.search(r"was falling|missile[^.]{0,30}\b(hit|struck|burst)|(hit|struck) by a missile", words, re.I): p["hit"] = 1; cam = 1
             if base == "secret_base" and cam == 4 and re.search(r"rose into|took off|takes off|into the air|first flew|flew for the first", words, re.I): p["lifts"] = 1
             if before and before["scene"] == base and free(before): p = {**p, **{k: v for k, v in before["params"].items() if k in ("sky", "fine")}}          # the same place keeps its hour and its weather from one camera to the next
+            other = spare(words, spoken, whole, out, (base, cam), used, " ".join(c["text"] for c in cues)) if base not in packs.DATA_SCENES else None
+            if other:
+                hour_ = finer.hour(words) or p.get("sky") or ("gold", "day")[len(out) // 6 % 2]; land = other["params"]["land"]
+                s = {**{k: v for k, v in s.items() if k != "of"}, "scene": "story_set", "cam": other["cam"], "params": {**other["params"], "sky": hour_, **({"fine": finer.told("castle" if land not in ("table", "room", "mine", "sea") else "pink_salt", words)} if fine else {})}}; out.append(s); before = s; spoken.append(words); continue
             s = {**{k: v for k, v in s.items() if k != "of"}, "scene": base, "cam": cam, "params": p}; used[base, cam] = used.get((base, cam), 0) + 1; here = name
             if base in places.MIRROR and used[base, cam] % 2 == 0 and (base, cam) not in ONE_SIDED: p["mirror"] = True          # the second time from the other side
         elif not s["scene"].startswith("pic_") and s["scene"] != "face": here = ""

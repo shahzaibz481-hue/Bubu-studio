@@ -23,6 +23,13 @@ PEOPLE = {
     "engineer": dict(skin="young_lightskinned_male_diffuse2", age=.18, region={"caucasian": 1}, muscle=.1, tall=.1, face={"head/head-oval": .5, "nose/nose-scale-depth-incr": .3, "chin/chin-width-decr": .25, "mouth/mouth-scale-horiz-decr": .15}, wear="male_casualsuit03", dye=(.74, .77, .80), shoes="shoes03", hair="short04", hue=(.30, .22, .16), brow="eyebrow010", eye="brown"),
     "villager": dict(skin="middleage_lightskinned_male_diffuse", tan=(.66, .50, .40), age=.35, region={"asian": .35, "caucasian": .65}, muscle=.15, tall=.0, face={"nose/nose-hump-incr": .45, "head/head-oval": .35, "chin/chin-width-decr": .15}, wear="male_casualsuit01", dye=(.62, .55, .42), shoes="shoes04", hair="short01", hue=(.10, .08, .07), brow="eyebrow012", eye="brown"),
 }
+PEOPLE.update({
+    "woman": dict(sex="female", skin="young_lightskinned_female_diffuse", age=.15, region={"caucasian": .7, "asian": .3}, muscle=.1, tall=.05, face={"head/head-oval": .4}, wear="female_casualsuit01", dye=(.70, .72, .78), shoes="shoes04", hair="ponytail01", hue=(.20, .13, .09), brow="eyebrow010", eye="brown"),
+    "lady": dict(sex="female", skin="middleage_lightskinned_female_diffuse", age=.35, region={"caucasian": 1}, muscle=.1, tall=.1, face={"head/head-oval": .3}, wear="female_elegantsuit01", dye=(.55, .20, .20), shoes="shoes01", hair="bob01", hue=(.45, .28, .16), brow="eyebrow011", eye="brown"),
+    "worker": dict(skin="middleage_lightskinned_male_diffuse2", age=.3, region={"caucasian": .7, "asian": .3}, muscle=.6, tall=.05, face={"chin/chin-width-incr": .5, "head/head-square": .4}, wear="male_worksuit01", dye=(.45, .50, .62), shoes="shoes04", hair="short02", hue=(.16, .11, .08), brow="eyebrow012", eye="brown"),
+    "gentleman": dict(skin="old_lightskinned_male_diffuse2", age=.45, region={"caucasian": 1}, muscle=.1, tall=.15, face={"head/head-rectangular": .3, "nose/nose-hump-incr": .3}, wear="male_elegantsuit01", dye=(.22, .23, .27), shoes="shoes03", hair="short03", hue=(.5, .48, .46), brow="eyebrow011", eye="grey"),
+    "sailor": dict(skin="young_darkskinned_male_diffuse", age=.15, region={"african": 1}, muscle=.4, tall=.1, face={"head/head-oval": .3}, wear="male_casualsuit04", dye=(.60, .62, .66), shoes="shoes04", hair="short04", hue=(.06, .05, .05), brow="eyebrow012", eye="brown"),
+})
 POSES = ["standing01", "standing02", "standing04", "sit01", "run01", "fly01"]
 
 
@@ -70,11 +77,11 @@ class Models:
         if k: v[self.t[f"targets/{name}.index"]] += self.t[f"targets/{name}.vector"] * 1e-3 * k
 
     def body(self, p: dict) -> np.ndarray:
-        v = self.base.copy(); ages = {"young": 1 - p["age"], "old": p["age"]}; m = p["muscle"]
+        v = self.base.copy(); ages = {"young": 1 - p["age"], "old": p["age"]}; m = p["muscle"]; sex = p.get("sex", "male")
         for age, a in ages.items():
-            for r, k in p["region"].items(): self.add(v, f"macrodetails/{r}-male-{age}", a * k)
+            for r, k in p["region"].items(): self.add(v, f"macrodetails/{r}-{sex}-{age}", a * k)
             for muscle, b in (("averagemuscle", 1 - m), ("maxmuscle", m)):
-                self.add(v, f"macrodetails/universal-male-{age}-{muscle}-averageweight", a * b); self.add(v, f"macrodetails/height/male-{age}-{muscle}-averageweight-maxheight", a * b * p["tall"]); self.add(v, f"macrodetails/proportions/male-{age}-{muscle}-averageweight-idealproportions", a * b * .5)
+                self.add(v, f"macrodetails/universal-{sex}-{age}-{muscle}-averageweight", a * b); self.add(v, f"macrodetails/height/{sex}-{age}-{muscle}-averageweight-maxheight", a * b * p["tall"]); self.add(v, f"macrodetails/proportions/{sex}-{age}-{muscle}-averageweight-idealproportions", a * b * .5)
         for n, k in p["face"].items(): self.add(v, n, k)
         return v
 
@@ -114,6 +121,7 @@ def main(argv: list[str]) -> int:
     looks = {f.stem: json.loads(f.read_text(encoding="utf-8"))["unit_poses"] for f in sorted((d / "expressions").glob("*.mhpose"))}
     np.savez_compressed(HERE / "moves.npz", bones=np.array(m.bones), parent=np.array(m.parent, "i2"), units=np.array(units), unit=unit.astype("f4"), poses=np.array(POSES), pose=pose, walk=walk, way=way, looks=np.array(json.dumps(looks)))
     for name, p in PEOPLE.items():
+        if argv[1:] and name not in argv[1:]: continue
         body = m.body(p); parts, tex = {}, {}; wear = {"wear": d / "clothes" / p["wear"], "shoes": d / "clothes" / p["shoes"], "hair": d / "hair" / p["hair"], "brow": d / "eyebrows" / p["brow"], "lash": d / "eyelashes" / "eyelashes02", "eyes": d / "eyes" / "high-poly", "teeth": d / "teeth" / "teeth_base", "tongue": d / "tongue" / "tongue01"}; gone = np.zeros(len(body), bool)
         for k, folder in wear.items():
             x = m.worn(folder, body); parts[k] = small(m, x["v"], x["w"], x["f"], x["uv"], x["fuv"])

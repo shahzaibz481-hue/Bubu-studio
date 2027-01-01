@@ -16,6 +16,18 @@ def thing(words: str, size: tuple[float, float, float], many: int = 1, moves: st
     return keep
 
 
+DYES = ((.30, .36, .48), (.62, .52, .38), (.52, .20, .18), (.30, .40, .32), (.78, .76, .70), (.24, .24, .28), (.66, .58, .30), (.42, .30, .24))
+
+
+def who(s: Any, parent: Any, i: int, at: tuple, turn: float = 0, pose: str = "", phase: float = 0, dye: tuple | None = None, pace: float = 0, men: bool = False) -> Any:
+    """A person with a face, hands and clothes (actors.py); `i` decides who it is. In old stories the clothes are darker."""
+    from documentary_v2 import actors
+    cast = tuple(x for x in actors.MEN if x != "gentleman") if men else actors.MEN if s.p.get("year", 2000) < 1850 else ("engineer", "woman", "villager", "gentleman", "lady", "worker", "sailor", "commander"); k = .7 if s.p.get("year", 2000) < 1940 else 1
+    f = actors.Figure(s, cast[i % len(cast)], at, turn, pace, phase, dye or tuple(c * k for c in DYES[(i * 5 + int(phase * 31)) % len(DYES)]), 1, pose)
+    if parent is not None: f.root.parent = parent
+    return f
+
+
 class Kit:
     """Short names for building one object under its own root."""
     def __init__(self, s: Any, root: Any, phase: float = 0.0, going: float = 0.0) -> None:
@@ -155,7 +167,7 @@ def boat(k: Kit) -> None:
         if i: f += [((i - 1) * 5 + j, (i - 1) * 5 + j + 1, i * 5 + j + 1, i * 5 + j) for j in range(4)]
     k.mesh(v, f + [(0, 1, 2, 3, 4), tuple((n - 1) * 5 + j for j in range(5))], k.wood, True); [k.box((0, y, .5), (1.6, .3, .06), k.dark) for y in (-1.5, 0, 1.5)]
     for e in (-1, 1): o = k.cyl((e * .9, .2, .85), (e * 2.7, .7, -.05), .035, k.wood)
-    for i, y in enumerate((-1.4, .1, 1.6)): p = k.s.person([(0, y, 0), (0, y - 1, 0)], ((.10, .13, .20), (.28, .16, .08), (.17, .17, .15))[i], .3 * i, still=True, size=.82); p.parent = k.root
+    for i, y in enumerate((-1.5, 0, 1.5)): who(k.s, k.root, i, (0, y, -.38), 0, "sit", .2 + .3 * i)
 
 
 @thing(r"submarines?\b", (5, 40, 7), 1, "sail", "sea", since=1890)
@@ -363,4 +375,5 @@ def chart(k: Kit) -> None:
 @thing(r"\btables?\b|\bmeeting|\bvot(e|es|ed|ing)\b|\bagreed\b|\bdiscuss|\bargu(ed|ment)|\bcontract\b|\bdecided\b|\bboard\b(?! (the|a) )", (3, 1.6, 1.3), 1, "", "room", since=1860, indoors=True)
 def meeting(k: Kit) -> None:
     k.box((0, 0, .74), (2.6, 1.1, .06), k.dark); [k.box((e * 1.1, q * .4, .36), (.09, .09, .72), k.dark) for e in (-1, 1) for q in (-1, 1)]; [k.box((x, y, .775), (.21, .29, .004), k.paper, r) for x, y, r in ((-.8, -.2, .2), (-.1, .22, -.3), (.7, -.15, .1))]
-    for i, (x, y, dx, dy) in enumerate(((-.85, .95, 0, -1), (.1, 1.0, 0, -1), (.95, .95, 0, -1), (-1.75, 0, 1, 0), (1.75, .1, -1, 0))): p = k.s.person([(x, y, 0), (x + dx, y + dy, 0)], ((.06, .07, .10), (.18, .14, .09), (.08, .10, .09), (.13, .04, .04), (.20, .20, .21))[i], .21 * i, still=True); p.parent = k.root
+    for i, (x, y, turn) in enumerate(((-.85, .95, 0), (.1, 1.0, 0), (.95, .95, 0), (-1.75, 0, 90), (1.75, .1, -90))):
+        a = math.radians(turn); who(k.s, k.root, i * 3 + int(k.phase * 9), (x, y, -.46), turn, "sit", .17 * i + .1); k.box((x - .05 * math.sin(a), y + .05 * math.cos(a), .42), (.46, .46, .05), k.wood, a); k.box((x - .27 * math.sin(a), y + .27 * math.cos(a), .78), (.46, .04, .70), k.wood, a); [k.box((x + e * .19, y + q * .19, .2), (.04, .04, .4), k.wood) for e in (-1, 1) for q in (-1, 1)]

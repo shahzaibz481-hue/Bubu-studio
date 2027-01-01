@@ -1,0 +1,9168 @@
+{
+"about": "3D models of Objaverse (huggingface.co/datasets/allenai/objaverse), each looked at by eye; licences: by = CC BY 4.0, cc0 = public domain. Sizes in metres.",
+"things": {
+"knife": {
+"path": "glbs/000-040/b56f12426f9d42b6bbbd35726ddd69a3.glb",
+"name": "Utility Knife",
+"by": "Veerle Zandstra",
+"free": "by",
+"place": "table",
+"size": 0.25,
+"box": [
+0.25,
+0.019,
+0.046
+]
+},
+"dagger": {
+"path": "glbs/000-131/7b72eaf0db0f4f9f88b34daf5378c4b3.glb",
+"name": "dagger",
+"by": "moomlxght",
+"free": "by",
+"place": "table",
+"size": 0.35,
+"box": [
+0.114,
+0.114,
+0.35
+]
+},
+"sword": {
+"path": "glbs/000-005/b2662f2666a844e8a1bd0e7c4a7672d8.glb",
+"name": "Chevalier Sword",
+"by": "rubenve",
+"free": "by",
+"place": "table",
+"size": 1.0,
+"box": [
+0.237,
+1.0,
+0.043
+]
+},
+"scissors": {
+"path": "glbs/000-158/2b1120c4b517409184413ed709c57a66.glb",
+"name": "Simple Scissors",
+"by": "PABSTon3DO",
+"free": "by",
+"place": "table",
+"size": 0.2,
+"box": [
+0.067,
+0.009,
+0.2
+]
+},
+"padlock": {
+"path": "glbs/000-042/808d6f532c5b4b28bccd4e7a21003176.glb",
+"name": "padlock",
+"by": "Wolf",
+"free": "by",
+"place": "table",
+"size": 0.1,
+"box": [
+0.059,
+0.039,
+0.1
+]
+},
+"lock": {
+"path": "glbs/000-016/13d7e4706f5243b984ef7424e737731d.glb",
+"name": "Simple Old Lock",
+"by": "Blender3D",
+"free": "by",
+"place": "table",
+"size": 0.1,
+"box": [
+0.035,
+0.066,
+0.1
+]
+},
+"ring": {
+"path": "glbs/000-122/106241c92afa4f769545877dd35bfce2.glb",
+"name": "Rusty Gold Ring.",
+"by": "Sam",
+"free": "by",
+"place": "table",
+"size": 0.03,
+"box": [
+0.026,
+0.008,
+0.03
+]
+},
+"necklace": {
+"path": "glbs/000-131/c257043bc3c44a77a381a924dbe43e5a.glb",
+"name": "SILVER NECKLACE",
+"by": "eeelabvisual",
+"free": "by",
+"place": "table",
+"size": 0.3,
+"box": [
+0.216,
+0.156,
+0.3
+]
+},
+"crown": {
+"path": "glbs/000-000/02dc97bdd42b4ebaac170ae0a75bb030.glb",
+"name": "Crown",
+"by": "Andy Marcinkowski",
+"free": "by",
+"place": "table",
+"size": 0.25,
+"box": [
+0.25,
+0.25,
+0.078
+]
+},
+"tiara": {
+"path": "glbs/000-000/019c5ddf853e4618a686feeb7c70cb3f.glb",
+"name": "Tiara",
+"by": "adityajaiswal9968",
+"free": "by",
+"place": "table",
+"size": 0.2,
+"box": [
+0.194,
+0.2,
+0.119
+]
+},
+"medal": {
+"path": "glbs/000-012/8d2b7074affb44dd84a82c1515980540.glb",
+"name": "medal",
+"by": "armtoucher",
+"free": "by",
+"place": "table",
+"size": 0.08,
+"box": [
+0.031,
+0.005,
+0.08
+]
+},
+"coin": {
+"path": "glbs/000-118/ea59329cf7204686b0b4a6badd70754d.glb",
+"name": "Roman Coins",
+"by": "denis_cliofas",
+"free": "by",
+"place": "table",
+"size": 0.03,
+"box": [
+0.03,
+0.026,
+0.005
+]
+},
+"pocket watch": {
+"path": "glbs/000-095/acb7d4569b52426a8f0cd9266814ae9c.glb",
+"name": "Pocket Watch",
+"by": "Smoggybeard",
+"free": "by",
+"place": "table",
+"size": 0.07,
+"box": [
+0.054,
+0.07,
+0.069
+]
+},
+"watch": {
+"path": "glbs/000-071/76347eb0081744ef9b46dafb8ebd3d96.glb",
+"name": "Invicta Watch",
+"by": "Víctor Hernández",
+"free": "by",
+"place": "table",
+"size": 0.06,
+"box": [
+0.015,
+0.06,
+0.005
+]
+},
+"compass": {
+"path": "glbs/000-100/c7448070b8c544608976f47b43a063ec.glb",
+"name": "Compass",
+"by": "Balen96",
+"free": "by",
+"place": "table",
+"size": 0.09,
+"box": [
+0.09,
+0.038,
+0.052
+]
+},
+"magnifying glass": {
+"path": "glbs/000-111/673789ee204a4dcb9881124d9284932e.glb",
+"name": "Magnifying glass",
+"by": "Ted Mebratu",
+"free": "by",
+"place": "table",
+"size": 0.25,
+"box": [
+0.25,
+0.086,
+0.03
+]
+},
+"microscope": {
+"path": "glbs/000-072/20f74d0ddc3b458ea4bc3bd05fb1cf43.glb",
+"name": "PBR Vintage Microscope",
+"by": "Christina Lauridsen",
+"free": "by",
+"place": "table",
+"size": 0.4,
+"box": [
+0.281,
+0.152,
+0.4
+]
+},
+"telescope": {
+"path": "glbs/000-000/7220b6283360440fbbf8ccff08e25a7f.glb",
+"name": "Telescope",
+"by": "Francesco Coldesina",
+"free": "by",
+"place": "table",
+"size": 0.8,
+"box": [
+0.298,
+0.465,
+0.8
+]
+},
+"binoculars": {
+"path": "glbs/000-127/e158ee130ac54392b4be7c09fb7557de.glb",
+"name": "Soviet binoculars",
+"by": "Artkalsin",
+"free": "by",
+"place": "table",
+"size": 0.2,
+"box": [
+0.168,
+0.066,
+0.2
+]
+},
+"sextant": {
+"path": "glbs/000-139/39a7bf5a9da94c2c9ca2d9a34d71435f.glb",
+"name": "Vintage Sextant",
+"by": "Happymiel4",
+"free": "by",
+"place": "table",
+"size": 0.25,
+"box": [
+0.25,
+0.248,
+0.101
+]
+},
+"astrolabe": {
+"path": "glbs/000-046/f6dac1748e964711ad4331767317d7b9.glb",
+"name": "Planispheric astrolabe",
+"by": "Virtual Museums of Małopolska",
+"free": "by",
+"place": "table",
+"size": 0.2,
+"box": [
+0.119,
+0.2,
+0.178
+]
+},
+"globe": {
+"path": "glbs/000-046/a30fc85dd7764b3bb45f509a38c0d000.glb",
+"name": "Antique Globe",
+"by": "thelowestanimal",
+"free": "by",
+"place": "table",
+"size": 0.4,
+"box": [
+0.302,
+0.306,
+0.4
+]
+},
+"hourglass": {
+"path": "glbs/000-115/59538eb3cf054896b3aa97249746a53c.glb",
+"name": "Hourglass",
+"by": "Natalie Crabtree",
+"free": "by",
+"place": "table",
+"size": 0.25,
+"box": [
+0.107,
+0.083,
+0.25
+]
+},
+"candle": {
+"path": "glbs/000-129/4058a3ed739e4f9f89f49323c7db4b4c.glb",
+"name": "Candles",
+"by": "rhcreations",
+"free": "by",
+"place": "table",
+"size": 0.2,
+"box": [
+0.2,
+0.044,
+0.059
+]
+},
+"candlestick": {
+"path": "glbs/000-096/7832b4eea44a4bd997d45409342d03f4.glb",
+"name": "Vintage Candlestick",
+"by": "Sebastian Kansik",
+"free": "by",
+"place": "table",
+"size": 0.3,
+"box": [
+0.3,
+0.3,
+0.194
+]
+},
+"lantern": {
+"path": "glbs/000-035/dd0a255416fa47ddb9e5c179d86ef437.glb",
+"name": "Candle Lantern",
+"by": "Laetitia Irata",
+"free": "by",
+"place": "table",
+"size": 0.35,
+"box": [
+0.191,
+0.191,
+0.35
+]
+},
+"oil lamp": {
+"path": "glbs/000-120/d3bf8831255e4ed9851a29216406307a.glb",
+"name": "Oil Lamp",
+"by": "Victoria",
+"free": "by",
+"place": "table",
+"size": 0.2,
+"box": [
+0.073,
+0.078,
+0.2
+]
+},
+"lamp": {
+"path": "glbs/000-140/813f5aeef3f3430d947f3879c6941719.glb",
+"name": "Simple Lamp 2.0",
+"by": "Blender3D",
+"free": "by",
+"place": "table",
+"size": 0.5,
+"box": [
+0.225,
+0.225,
+0.5
+]
+},
+"light bulb": {
+"path": "glbs/000-086/1730ab2ab65348e99aa1fa4f57efc0f8.glb",
+"name": "Light bulb",
+"by": "takeboncog",
+"free": "by",
+"place": "table",
+"size": 0.12,
+"box": [
+0.067,
+0.067,
+0.12
+]
+},
+"matchbox": {
+"path": "glbs/000-090/e741f591502a497084b8fce52966cb5c.glb",
+"name": "matchbox",
+"by": "simanovskydmitry",
+"free": "by",
+"place": "table",
+"size": 0.06,
+"box": [
+0.039,
+0.06,
+0.013
+]
+},
+"cigarette": {
+"path": "glbs/000-132/08ec2ff5d829436c955f4b5e8e0e47a7.glb",
+"name": "Cigarette",
+"by": "Soroush Shokouhi",
+"free": "by",
+"place": "table",
+"size": 0.08,
+"box": [
+0.011,
+0.08,
+0.011
+]
+},
+"cigar": {
+"path": "glbs/000-022/7be040a1c1ba4d0b9c7f9e8345e7649a.glb",
+"name": "Cigar",
+"by": "Phillip Stephens",
+"free": "by",
+"place": "table",
+"size": 0.14,
+"box": [
+0.14,
+0.039,
+0.039
+]
+},
+"ashtray": {
+"path": "glbs/000-148/d9fbdf700a094172adcaba24df70b777.glb",
+"name": "Ashtray",
+"by": "INAGREAT",
+"free": "by",
+"place": "table",
+"size": 0.15,
+"box": [
+0.15,
+0.15,
+0.031
+]
+},
+"pistol": {
+"path": "glbs/000-082/5f6ec54257de449cacc8c872660b40d3.glb",
+"name": "Pistol",
+"by": "DJMaesen",
+"free": "by",
+"place": "table",
+"size": 0.2,
+"box": [
+0.03,
+0.2,
+0.149
+]
+},
+"revolver": {
+"path": "glbs/000-038/9d105a6c04c8479b9e05493551071380.glb",
+"name": "Revolver  (FREE MODEL)",
+"by": "javadbayat",
+"free": "by",
+"place": "table",
+"size": 0.28,
+"box": [
+0.044,
+0.28,
+0.151
+]
+},
+"handgun": {
+"path": "glbs/000-139/e6bbbc20ec904168bf7beca6cb698b93.glb",
+"name": "Handgun",
+"by": "Alex_oberski",
+"free": "by",
+"place": "table",
+"size": 0.2,
+"box": [
+0.2,
+0.027,
+0.136
+]
+},
+"bullet": {
+"path": "glbs/000-022/77feda1b35c8475dbd83c14010915f7a.glb",
+"name": "Bullets",
+"by": "MarcosBritoJR",
+"free": "by",
+"place": "table",
+"size": 0.06,
+"box": [
+0.06,
+0.01,
+0.027
+],
+"also": [
+"cartridge"
+]
+},
+"cartridge": {
+"path": "glbs/000-047/5bbe41ff8c7942899a24a6c8b33590ba.glb",
+"name": "Assorted cartridges",
+"by": "Kai Xiang",
+"free": "by",
+"place": "table",
+"size": 0.06,
+"box": [
+0.005,
+0.06,
+0.029
+]
+},
+"grenade": {
+"path": "glbs/000-037/0d3ae94a74b747c7b725479acdd4fea2.glb",
+"name": "Grenade",
+"by": "DJMaesen",
+"free": "by",
+"place": "table",
+"size": 0.11,
+"box": [
+0.087,
+0.076,
+0.11
+]
+},
+"dynamite": {
+"path": "glbs/000-038/d4a150f62cfe4842a34f4fbdba439639.glb",
+"name": "Dynamite",
+"by": "juhe",
+"free": "by",
+"place": "table",
+"size": 0.25,
+"box": [
+0.235,
+0.25,
+0.094
+]
+},
+"time bomb": {
+"path": "glbs/000-109/57b98875c9e8445f9a042871ea8a930f.glb",
+"name": "Timebomb",
+"by": "hrjtz",
+"free": "by",
+"place": "table",
+"size": 0.35,
+"box": [
+0.35,
+0.117,
+0.125
+]
+},
+"gas mask": {
+"path": "glbs/000-006/736f869904054ecc8f6b11ffb5051106.glb",
+"name": "Gas Mask",
+"by": "Huargenn",
+"free": "by",
+"place": "table",
+"size": 0.28,
+"box": [
+0.261,
+0.28,
+0.195
+]
+},
+"mask": {
+"path": "glbs/000-103/992c57047cdf4412b970ad798d5ad0c9.glb",
+"name": "Tutankhamun Gold Mask",
+"by": "amirfiala1",
+"free": "by",
+"place": "table",
+"size": 0.25,
+"box": [
+0.179,
+0.187,
+0.25
+]
+},
+"helmet": {
+"path": "glbs/000-115/db56253857f24dd983c8eb8a5eba3ab9.glb",
+"name": "helmet",
+"by": "alexxx_xarchenko",
+"free": "by",
+"place": "table",
+"size": 0.3,
+"box": [
+0.3,
+0.264,
+0.212
+]
+},
+"skull": {
+"path": "glbs/000-112/1a9db900738d44298b0bc59f68123393.glb",
+"name": "Skull downloadable",
+"by": "martinjario",
+"free": "by",
+"place": "table",
+"size": 0.22,
+"box": [
+0.147,
+0.197,
+0.22
+],
+"also": [
+"human skull"
+]
+},
+"bone": {
+"path": "glbs/000-141/f321e32e0266438ebe301e359d0f9950.glb",
+"name": "Bone",
+"by": "Brad Short",
+"free": "by",
+"place": "table",
+"size": 0.3,
+"box": [
+0.3,
+0.092,
+0.203
+]
+},
+"fossil": {
+"path": "glbs/000-021/4690d103c9ac40dbab64cd4a096e135c.glb",
+"name": "Fossil - photogrammetry",
+"by": "scotdiver",
+"free": "by",
+"place": "table",
+"size": 0.3,
+"box": [
+0.3,
+0.217,
+0.274
+]
+},
+"ammonite": {
+"path": "glbs/000-154/b286cfb5d8aa44fe9c24201a27a2a9a5.glb",
+"name": "Ammonite",
+"by": "AnneKUL",
+"free": "by",
+"place": "table",
+"size": 0.2,
+"box": [
+0.2,
+0.085,
+0.169
+]
+},
+"dinosaur egg": {
+"path": "glbs/000-029/1803c0519e9143398cef07e31b0ceeff.glb",
+"name": "Dinosaur egg toy",
+"by": "Lycortas",
+"free": "by",
+"place": "table",
+"size": 0.25,
+"box": [
+0.202,
+0.182,
+0.25
+]
+},
+"trilobite": {
+"path": "glbs/000-122/7bac76d21fb2431f8af285922bb5bbc5.glb",
+"name": "Trilobite",
+"by": "Kate Tyler",
+"free": "by",
+"place": "table",
+"size": 0.12,
+"box": [
+0.107,
+0.12,
+0.1
+]
+},
+"egg": {
+"path": "glbs/000-000/04c322d857504a80983d4bf4f4b56ba9.glb",
+"name": "Egg",
+"by": "Seth Lamberton",
+"free": "by",
+"place": "table",
+"size": 0.07,
+"box": [
+0.054,
+0.054,
+0.07
+]
+},
+"feather": {
+"path": "glbs/000-000/90e9f8ae197b4cf5843f6a4b4494e375.glb",
+"name": "Feather",
+"by": "Lucy Greenhill",
+"free": "by",
+"place": "table",
+"size": 0.2,
+"box": [
+0.025,
+0.09,
+0.2
+]
+},
+"seashell": {
+"path": "glbs/000-104/c0a5a32803c2462b897e7a5ed051d604.glb",
+"name": "Seashell",
+"by": "Christian Gentry",
+"free": "by",
+"place": "table",
+"size": 0.12,
+"box": [
+0.12,
+0.106,
+0.041
+]
+},
+"pearl": {
+"path": "glbs/000-104/b2111f040d1540dba4421ec91ed87ef8.glb",
+"name": "Pearl",
+"by": "kmis",
+"free": "by",
+"place": "table",
+"size": 0.02,
+"box": [
+0.02,
+0.02,
+0.02
+]
+},
+"diamond": {
+"path": "glbs/000-059/7e7133490f7b4eca84f3224084b5630b.glb",
+"name": "RING DIAMOND",
+"by": "yonaracavalcante",
+"free": "by",
+"place": "table",
+"size": 0.03,
+"box": [
+0.012,
+0.028,
+0.03
+]
+},
+"gemstone": {
+"path": "glbs/000-150/e2Dy0ShZg16Cv9SgWvmaHc5x38l.glb",
+"name": "Gemstone",
+"by": "Siesta",
+"free": "by",
+"place": "table",
+"size": 0.04,
+"box": [
+0.04,
+0.038,
+0.04
+]
+},
+"crystal": {
+"path": "glbs/000-108/f1689f40fe5d4370ae7f0abab2e96d37.glb",
+"name": "Crystal",
+"by": "Susanne Lyle",
+"free": "by",
+"place": "table",
+"size": 0.2,
+"box": [
+0.087,
+0.089,
+0.2
+]
+},
+"gold nugget": {
+"path": "glbs/000-014/5ccc72d43f0e4dc5ad5ef8eeb93cf3b0.glb",
+"name": "Gold Nugget",
+"by": "Harri Snellman",
+"free": "by",
+"place": "table",
+"size": 0.08,
+"box": [
+0.069,
+0.08,
+0.057
+]
+},
+"gold bar": {
+"path": "glbs/000-123/377c8cbd9b4d40828782c58d9d86409e.glb",
+"name": "gold bar",
+"by": "sungats",
+"free": "by",
+"place": "table",
+"size": 0.25,
+"box": [
+0.25,
+0.096,
+0.045
+]
+},
+"ingot": {
+"path": "glbs/000-002/4b7084ba94a34d1ab82a5056f9e2d467.glb",
+"name": "Ingots",
+"by": "skyjimtw",
+"free": "by",
+"place": "table",
+"size": 0.25,
+"box": [
+0.25,
+0.159,
+0.089
+]
+},
+"treasure chest": {
+"path": "glbs/000-096/8bdf3dee4f344e36839c4c1c7e1dcd2b.glb",
+"name": "Treasure chest",
+"by": "JSlyin",
+"free": "by",
+"place": "table",
+"size": 0.6,
+"box": [
+0.4,
+0.6,
+0.438
+],
+"also": [
+"chest of gold"
+]
+},
+"jewelry box": {
+"path": "glbs/000-084/238109f4515d4ba6a9e67fb2ecd0b920.glb",
+"name": "Jewelry box",
+"by": "EduardoPerezRodrigo",
+"free": "by",
+"place": "table",
+"size": 0.25,
+"box": [
+0.188,
+0.25,
+0.22
+]
+},
+"piggy bank": {
+"path": "glbs/000-014/9531cdb48b8e4f728fb88eb24e17e027.glb",
+"name": "Piggy Bank",
+"by": "CG Asura",
+"free": "by",
+"place": "table",
+"size": 0.2,
+"box": [
+0.159,
+0.2,
+0.153
+]
+},
+"wallet": {
+"path": "glbs/000-103/4bc4176c10b94a9192521394045af9dc.glb",
+"name": "PG #2 : Wallet",
+"by": "PlumCantaloupe",
+"free": "by",
+"place": "table",
+"size": 0.12,
+"box": [
+0.116,
+0.106,
+0.12
+]
+},
+"purse": {
+"path": "glbs/000-032/794260e00fa44910b073f89fbcab2885.glb",
+"name": "purse",
+"by": "gunoghlu",
+"free": "by",
+"place": "table",
+"size": 0.2,
+"box": [
+0.186,
+0.08,
+0.2
+]
+},
+"dollar bill": {
+"path": "glbs/000-126/634e34ce3c0b4d75addce41c96e7b5ba.glb",
+"name": "Two-sided 100 dollar bill",
+"by": "anyaachan",
+"free": "by",
+"place": "table",
+"size": 0.15,
+"box": [
+0.15,
+0.148,
+0.014
+]
+},
+"cash register": {
+"path": "glbs/000-065/cfdc8b3756fa4bb4b7c26d8ac92fd1bc.glb",
+"name": "Old Cash Register_PBR",
+"by": "Li.Wenzhao",
+"free": "by",
+"place": "table",
+"size": 0.45,
+"box": [
+0.45,
+0.307,
+0.396
+]
+},
+"calculator": {
+"path": "glbs/000-099/c78f13f842714863800899014754392a.glb",
+"name": "Calculator",
+"by": "re1monsen",
+"free": "by",
+"place": "table",
+"size": 0.15,
+"box": [
+0.082,
+0.016,
+0.15
+]
+},
+"abacus": {
+"path": "glbs/000-059/ee04aa74fcd04b839d4b964a17fc1a20.glb",
+"name": "Abacus",
+"by": "hky111111",
+"free": "by",
+"place": "table",
+"size": 0.35,
+"box": [
+0.35,
+0.055,
+0.199
+]
+},
+"book": {
+"path": "glbs/000-089/84145cf4a3984ff59867f8abfe9138ad.glb",
+"name": "Old Book",
+"by": "Mike Rowley",
+"free": "by",
+"place": "table",
+"size": 0.25,
+"box": [
+0.25,
+0.172,
+0.051
+]
+},
+"bible": {
+"path": "glbs/000-040/7ec5c5b138bd4af38f9a9ecb741e5c86.glb",
+"name": "Bible",
+"by": "Michael",
+"free": "by",
+"place": "table",
+"size": 0.25,
+"box": [
+0.172,
+0.058,
+0.25
+]
+},
+"diary": {
+"path": "glbs/000-061/bf3a526353814776a9f7c0c0afd8afbc.glb",
+"name": "2019 Diary",
+"by": "parkminji2419",
+"free": "by",
+"place": "table",
+"size": 0.2,
+"box": [
+0.153,
+0.102,
+0.2
+]
+},
+"notebook": {
+"path": "glbs/000-122/2490aa1120cf4db5aeff0ea21bab77ed.glb",
+"name": "Libreta / notebook",
+"by": "GRSM",
+"free": "by",
+"place": "table",
+"size": 0.2,
+"box": [
+0.2,
+0.165,
+0.03
+]
+},
+"scroll": {
+"path": "glbs/000-054/7450e494eb654e9b937bb52724220e77.glb",
+"name": "Scroll",
+"by": "FlukierJupiter",
+"free": "by",
+"place": "table",
+"size": 0.35,
+"box": [
+0.35,
+0.058,
+0.058
+]
+},
+"envelope": {
+"path": "glbs/000-004/bb05f9a28e2b455da934a0b2ea2fc444.glb",
+"name": "Letter & Envelope Assets",
+"by": "WaajaaH",
+"free": "by",
+"place": "table",
+"size": 0.2,
+"box": [
+0.2,
+0.08,
+0.034
+]
+},
+"stamp": {
+"path": "glbs/000-090/06c22093e166487aaae99a5ef93f1367.glb",
+"name": "Stamp for certifying food as kosher",
+"by": "Virtual Museums of Małopolska",
+"free": "cc0",
+"place": "table",
+"size": 0.04,
+"box": [
+0.024,
+0.04,
+0.021
+]
+},
+"passport": {
+"path": "glbs/000-119/307dcbca47124ba8a2667edb34588a0d.glb",
+"name": "Arstotzka Passport",
+"by": "Zahar Kobyakov",
+"free": "by",
+"place": "table",
+"size": 0.13,
+"box": [
+0.104,
+0.13,
+0.006
+]
+},
+"map": {
+"path": "glbs/000-128/c8f056e093f74be99b2e83034099c40a.glb",
+"name": "Old Map 3D Model",
+"by": "Johana-PS",
+"free": "by",
+"place": "table",
+"size": 0.6,
+"box": [
+0.6,
+0.334,
+0.063
+]
+},
+"newspaper": {
+"path": "glbs/000-015/4fc14ea5129b4ea3b34a22844a6f1b3f.glb",
+"name": "Folded Newspaper",
+"by": "abdillaamy",
+"free": "by",
+"place": "table",
+"size": 0.4,
+"box": [
+0.281,
+0.4,
+0.036
+]
+},
+"pen": {
+"path": "glbs/000-146/1f9aed934b2f4ca59eb2f8bf6e4b8290.glb",
+"name": "Simple Pen 2.0",
+"by": "Blender3D",
+"free": "by",
+"place": "table",
+"size": 0.14,
+"box": [
+0.015,
+0.011,
+0.14
+]
+},
+"fountain pen": {
+"path": "glbs/000-101/3472b26905214ce1b611f3ed1ab32313.glb",
+"name": "TWSBI Fountain Pen",
+"by": "chemicalX",
+"free": "by",
+"place": "table",
+"size": 0.14,
+"box": [
+0.14,
+0.017,
+0.029
+]
+},
+"pencil": {
+"path": "glbs/000-070/9ca348200a42480ba8f85e8c795474d4.glb",
+"name": "Black Pencil",
+"by": "jeremytitus",
+"free": "by",
+"place": "table",
+"size": 0.18,
+"box": [
+0.05,
+0.18,
+0.179
+]
+},
+"inkwell": {
+"path": "glbs/000-097/849cf9fc6d0b454c8e8288a1b6ce7e30.glb",
+"name": "Inkwell",
+"by": "stevenharmongames",
+"free": "by",
+"place": "table",
+"size": 0.08,
+"box": [
+0.08,
+0.068,
+0.05
+]
+},
+"typewriter": {
+"path": "glbs/000-043/f8339a2f7ea849b8afbebb76a40e1759.glb",
+"name": "Typewriter",
+"by": "Francesco Coldesina",
+"free": "by",
+"place": "table",
+"size": 0.4,
+"box": [
+0.372,
+0.4,
+0.205
+]
+},
+"printer": {
+"path": "glbs/000-004/4f102660cf0e4639bfa292a4b258ac2f.glb",
+"name": "PRINTER",
+"by": "Azizah",
+"free": "by",
+"place": "table",
+"size": 0.5,
+"box": [
+0.5,
+0.182,
+0.486
+],
+"since": 1970
+},
+"telegraph": {
+"path": "glbs/000-050/985f973e876143e48d93f58b1988f0ce.glb",
+"name": "Mors Telegraph",
+"by": "carlcapu9",
+"free": "by",
+"place": "table",
+"size": 0.25,
+"box": [
+0.25,
+0.095,
+0.115
+]
+},
+"telephone": {
+"path": "glbs/000-001/7b9e48f7a223455aa9adf5115e4975c9.glb",
+"name": "Vintage telephone",
+"by": "danatomashevych",
+"free": "by",
+"place": "table",
+"size": 0.25,
+"box": [
+0.25,
+0.141,
+0.1
+]
+},
+"rotary phone": {
+"path": "glbs/000-139/7c6eb5c9c81d4e368c2af87001ca8de2.glb",
+"name": "Rotary Phone",
+"by": "vikashmurmoo",
+"free": "by",
+"place": "table",
+"size": 0.25,
+"box": [
+0.25,
+0.149,
+0.08
+]
+},
+"smartphone": {
+"path": "glbs/000-092/2a1c8666306e4116980daeb9406e7780.glb",
+"name": "Off-brand Android Smartphone",
+"by": "SabasGT",
+"free": "by",
+"place": "table",
+"size": 0.15,
+"box": [
+0.15,
+0.072,
+0.008
+]
+},
+"mobile phone": {
+"path": "glbs/000-127/9347b9038ed84c899e8d8f6c27790729.glb",
+"name": "Cellphone / Mobile Phone",
+"by": "jonzimanbright",
+"free": "by",
+"place": "table",
+"size": 0.15,
+"box": [
+0.078,
+0.15,
+0.013
+]
+},
+"walkie talkie": {
+"path": "glbs/000-083/5d57f97915a844f584157cb86a474eba.glb",
+"name": "Walkie Talkie",
+"by": "barism09",
+"free": "by",
+"place": "table",
+"size": 0.25,
+"box": [
+0.092,
+0.074,
+0.25
+]
+},
+"radio": {
+"path": "glbs/000-004/d7d924cb3d1f4b229e2aa62dcee77fd3.glb",
+"name": "Vintage Radio",
+"by": "Discover",
+"free": "by",
+"place": "table",
+"size": 0.4,
+"box": [
+0.4,
+0.327,
+0.203
+],
+"since": 1935
+},
+"microphone": {
+"path": "glbs/000-008/9c8483481a134ecf84d3864b45faca6a.glb",
+"name": "Microphone",
+"by": "spookyghostboo",
+"free": "by",
+"place": "table",
+"size": 0.25,
+"box": [
+0.08,
+0.08,
+0.25
+]
+},
+"headphones": {
+"path": "glbs/000-150/613bee00bd624ebe9592061d1b09520b.glb",
+"name": "Headphones free ;^)",
+"by": "Constantine",
+"free": "by",
+"place": "table",
+"size": 0.2,
+"box": [
+0.167,
+0.2,
+0.075
+]
+},
+"gramophone": {
+"path": "glbs/000-024/7df6aaf6bd624e9dbc606ed126d38c64.glb",
+"name": "Gramophone",
+"by": "iamgleb",
+"free": "by",
+"place": "table",
+"size": 0.6,
+"box": [
+0.469,
+0.453,
+0.6
+]
+},
+"record player": {
+"path": "glbs/000-007/43c333d026e14409863e3c5693c36fde.glb",
+"name": "Record Player",
+"by": "defnotdan",
+"free": "by",
+"place": "table",
+"size": 0.45,
+"box": [
+0.45,
+0.387,
+0.123
+]
+},
+"cassette": {
+"path": "glbs/000-084/23097478a32046e98b3804beaabe445f.glb",
+"name": "Cassette",
+"by": "Víctor Hernández",
+"free": "by",
+"place": "table",
+"size": 0.1,
+"box": [
+0.1,
+0.063,
+0.012
+]
+},
+"camera": {
+"path": "glbs/000-065/9de66868d0f240e985da00c9480bfc82.glb",
+"name": "Canon AT-1 Retro Camera",
+"by": "AleixoAlonso",
+"free": "by",
+"place": "table",
+"size": 0.15,
+"box": [
+0.15,
+0.123,
+0.094
+],
+"since": 1935
+},
+"film reel": {
+"path": "glbs/000-070/ed2f560e03394c61acac3f097db6e8a6.glb",
+"name": "Film Reel",
+"by": "fisherfx.pro",
+"free": "by",
+"place": "table",
+"size": 0.3,
+"box": [
+0.3,
+0.3,
+0.056
+]
+},
+"laptop": {
+"path": "glbs/000-008/dc3daa4c867a4582b6aaeeb484ca7bf4.glb",
+"name": "LAPTOP",
+"by": "VISIONNEW",
+"free": "by",
+"place": "table",
+"size": 0.35,
+"box": [
+0.35,
+0.275,
+0.224
+]
+},
+"keyboard": {
+"path": "glbs/000-066/66f5ca31bf154c82ae5284a32a362a4e.glb",
+"name": "Keyboard",
+"by": "oscarherry3d",
+"free": "by",
+"place": "table",
+"size": 0.45,
+"box": [
+0.45,
+0.145,
+0.017
+],
+"since": 1970
+},
+"computer mouse": {
+"path": "glbs/000-115/4a6e2b1cf5d54ed5b97da093ed1e74a4.glb",
+"name": "Computer mouse.",
+"by": "kubassa",
+"free": "by",
+"place": "table",
+"size": 0.1,
+"box": [
+0.1,
+0.056,
+0.032
+]
+},
+"floppy disk": {
+"path": "glbs/000-021/4a7138b7a3054d83ab47eedd89d9952e.glb",
+"name": "Floppy Disk 3.5\"",
+"by": "Kyan0s",
+"free": "by",
+"place": "table",
+"size": 0.09,
+"box": [
+0.09,
+0.06,
+0.072
+]
+},
+"hard drive": {
+"path": "glbs/000-051/944a72ac81de4904b3cede6f5f90de39.glb",
+"name": "External Hard Drive",
+"by": "Adamante",
+"free": "by",
+"place": "table",
+"size": 0.15,
+"box": [
+0.096,
+0.15,
+0.03
+]
+},
+"circuit board": {
+"path": "glbs/000-101/7d667eb9648d48bb9a91cd7d2ca456c8.glb",
+"name": "Circuit Board",
+"by": "Philip Osborne",
+"free": "by",
+"place": "table",
+"size": 0.2,
+"box": [
+0.2,
+0.12,
+0.187
+]
+},
+"battery": {
+"path": "glbs/000-121/07ad5f34a2c349a0bd1dc1bd46cb8424.glb",
+"name": "Battery",
+"by": "Helsingr",
+"free": "by",
+"place": "table",
+"size": 0.07,
+"box": [
+0.027,
+0.07,
+0.029
+],
+"since": 1950
+},
+"television": {
+"path": "glbs/000-081/86c2567eddd0460cb3127be05cc66450.glb",
+"name": "Old Television",
+"by": "Nathan Sioui",
+"free": "by",
+"place": "table",
+"size": 0.7,
+"box": [
+0.7,
+0.542,
+0.519
+],
+"since": 1945,
+"also": [
+"television set",
+"tv set"
+]
+},
+"clock": {
+"path": "glbs/000-128/26d52ce7c2d2461eb0625875bffbe0f0.glb",
+"name": "antique clock",
+"by": "Slav92",
+"free": "by",
+"place": "table",
+"size": 0.3,
+"box": [
+0.065,
+0.143,
+0.3
+]
+},
+"alarm clock": {
+"path": "glbs/000-066/f47db77d09fa4b9ca59927b02e2b33e9.glb",
+"name": "alarm clock",
+"by": "Ndeg0101",
+"free": "by",
+"place": "table",
+"size": 0.15,
+"box": [
+0.15,
+0.035,
+0.069
+]
+},
+"metronome": {
+"path": "glbs/000-132/5f76f9ecd6624681b148783fb76a4854.glb",
+"name": "Vintage Metronome",
+"by": "Weekless",
+"free": "by",
+"place": "table",
+"size": 0.22,
+"box": [
+0.127,
+0.122,
+0.22
+]
+},
+"bell": {
+"path": "glbs/000-030/18190985986841909d7743c9759427a9.glb",
+"name": "Old rusty bell",
+"by": "kenergy",
+"free": "by",
+"place": "table",
+"size": 0.2,
+"box": [
+0.159,
+0.2,
+0.199
+]
+},
+"whistle": {
+"path": "glbs/000-080/7c66f8384efe4a9cb8e2aefc76db103a.glb",
+"name": "Whistle",
+"by": "Virtual Museums of Małopolska",
+"free": "cc0",
+"place": "table",
+"size": 0.05,
+"box": [
+0.05,
+0.031,
+0.02
+]
+},
+"violin": {
+"path": "glbs/000-089/401df6b99a4142eeb6bb1c02ef09c18d.glb",
+"name": "Violin",
+"by": "Francesco Coldesina",
+"free": "by",
+"place": "table",
+"size": 0.6,
+"box": [
+0.6,
+0.289,
+0.08
+]
+},
+"guitar": {
+"path": "glbs/000-058/a44930f9c14544a6ae6967d5544417e8.glb",
+"name": "Guitar",
+"by": "Ivan Dnistrian",
+"free": "by",
+"place": "table",
+"size": 1.0,
+"box": [
+0.372,
+0.47,
+1.0
+]
+},
+"trumpet": {
+"path": "glbs/000-046/3f2d4f5b962340b2933012e1bc634d88.glb",
+"name": "Trumpet",
+"by": "Charlie Tinley",
+"free": "by",
+"place": "table",
+"size": 0.5,
+"box": [
+0.5,
+0.143,
+0.191
+]
+},
+"flute": {
+"path": "glbs/000-054/2a431c0cc98d45688eb7a05f606643df.glb",
+"name": "Flute",
+"by": "alfa001100",
+"free": "by",
+"place": "table",
+"size": 0.6,
+"box": [
+0.456,
+0.6,
+0.566
+]
+},
+"drum": {
+"path": "glbs/000-069/2254d3c911d74f9a9c5386e683c6ef85.glb",
+"name": "Drum",
+"by": "Microsoft",
+"free": "by",
+"place": "table",
+"size": 0.4,
+"box": [
+0.261,
+0.271,
+0.4
+]
+},
+"bottle": {
+"path": "glbs/000-153/3c2d8f2a6a4d4dd6a2583bae46083e12.glb",
+"name": "bottles",
+"by": "VRA",
+"free": "by",
+"place": "table",
+"size": 0.3,
+"box": [
+0.299,
+0.15,
+0.3
+]
+},
+"wine bottle": {
+"path": "glbs/000-018/fb8ba6812b6847f8b7f26dc319c07f93.glb",
+"name": "Wine Bottle",
+"by": "Even Haaland",
+"free": "by",
+"place": "table",
+"size": 0.3,
+"box": [
+0.107,
+0.107,
+0.3
+]
+},
+"beer bottle": {
+"path": "glbs/000-048/833ef9cea519454fb1d249154b830f04.glb",
+"name": "Beer Bottle",
+"by": "mrxa",
+"free": "by",
+"place": "table",
+"size": 0.25,
+"box": [
+0.067,
+0.067,
+0.25
+]
+},
+"whiskey bottle": {
+"path": "glbs/000-066/420f1fef265e49ab9b5e22f97d98cd01.glb",
+"name": "Whiskey Bottle",
+"by": "evansharp",
+"free": "by",
+"place": "table",
+"size": 0.28,
+"box": [
+0.068,
+0.161,
+0.28
+]
+},
+"wine glass": {
+"path": "glbs/000-091/be365d4a32184764abc4634c1280e6da.glb",
+"name": "Wine Glass",
+"by": "Simon T Griffiths",
+"free": "by",
+"place": "table",
+"size": 0.2,
+"box": [
+0.082,
+0.082,
+0.2
+]
+},
+"mug": {
+"path": "glbs/000-142/c8f89740f5cb441684b2820352540cf5.glb",
+"name": "Simple Old Mug",
+"by": "Blender3D",
+"free": "by",
+"place": "table",
+"size": 0.12,
+"box": [
+0.12,
+0.083,
+0.096
+]
+},
+"cup": {
+"path": "glbs/000-010/495409444947476aacfdd2a529102adc.glb",
+"name": "Old Metal Cup",
+"by": "al0sral0",
+"free": "by",
+"place": "table",
+"size": 0.1,
+"box": [
+0.081,
+0.1,
+0.065
+]
+},
+"teacup": {
+"path": "glbs/000-112/79ee0cd7828c4f5fb57f6e9c76b66cbb.glb",
+"name": "Teacup",
+"by": "tabitown",
+"free": "by",
+"place": "table",
+"size": 0.1,
+"box": [
+0.1,
+0.081,
+0.038
+]
+},
+"teapot": {
+"path": "glbs/000-056/9b087673052446299e6decda222a42da.glb",
+"name": "Old Soviet teapot",
+"by": "Amagitsune",
+"free": "by",
+"place": "table",
+"size": 0.25,
+"box": [
+0.206,
+0.147,
+0.25
+]
+},
+"kettle": {
+"path": "glbs/000-120/04342898e09c4b82a037b2830fd8ddd6.glb",
+"name": "Kettle",
+"by": "Warkarma",
+"free": "by",
+"place": "table",
+"size": 0.28,
+"box": [
+0.28,
+0.225,
+0.231
+]
+},
+"coffee": {
+"path": "glbs/000-124/963a9e5d288c42509886c5efd4fedd3c.glb",
+"name": "Coffee",
+"by": "Rosnandie Yikie",
+"free": "by",
+"place": "table",
+"size": 0.1,
+"box": [
+0.1,
+0.1,
+0.026
+]
+},
+"bowl": {
+"path": "glbs/000-055/6b8ba20399c5430d8655a0634bf702b6.glb",
+"name": "Wooden Bowl",
+"by": "MIKErowaveoven",
+"free": "by",
+"place": "table",
+"size": 0.2,
+"box": [
+0.2,
+0.199,
+0.057
+]
+},
+"spoon": {
+"path": "glbs/000-124/862ac9fcc4104b5fb828fd5b2c3136a7.glb",
+"name": "Wooden Spoon",
+"by": "Nathaniel.F",
+"free": "by",
+"place": "table",
+"size": 0.18,
+"box": [
+0.18,
+0.041,
+0.013
+]
+},
+"fork": {
+"path": "glbs/000-008/1332dcafbe5448a697b27a49797bb1bf.glb",
+"name": "Fork",
+"by": "Javier González",
+"free": "by",
+"place": "table",
+"size": 0.19,
+"box": [
+0.019,
+0.019,
+0.19
+]
+},
+"frying pan": {
+"path": "glbs/000-153/a976c9fadff94869919f4210b887586f.glb",
+"name": "Old frying pan",
+"by": "Irina.Tuchna",
+"free": "by",
+"place": "table",
+"size": 0.4,
+"box": [
+0.4,
+0.279,
+0.049
+]
+},
+"jar": {
+"path": "glbs/000-006/c8e4632c86fa4245b89a1bcb64fc9562.glb",
+"name": "Jar",
+"by": "Moons",
+"free": "by",
+"place": "table",
+"size": 0.2,
+"box": [
+0.158,
+0.162,
+0.2
+]
+},
+"vase": {
+"path": "glbs/000-090/7370199a9ce64332ad9f76a0e14273ca.glb",
+"name": "Large Vase",
+"by": "Gonçalo Miranda",
+"free": "by",
+"place": "table",
+"size": 0.35,
+"box": [
+0.181,
+0.181,
+0.35
+]
+},
+"amphora": {
+"path": "glbs/000-028/157985e394c440fe8a4e9d5df4abe9db.glb",
+"name": "Amphora",
+"by": "AgitoDi",
+"free": "by",
+"place": "table",
+"size": 0.7,
+"box": [
+0.454,
+0.458,
+0.7
+]
+},
+"pottery": {
+"path": "glbs/000-038/6473276c7fd74a11b7eae67ab58bd4ca.glb",
+"name": "Ancient greek pottery",
+"by": "Skodvirr",
+"free": "by",
+"place": "table",
+"size": 0.3,
+"box": [
+0.3,
+0.3,
+0.196
+]
+},
+"urn": {
+"path": "glbs/000-020/9c8058d9dc3b434097f57d062759f948.glb",
+"name": "antique urn",
+"by": "gatruelove",
+"free": "by",
+"place": "table",
+"size": 0.4,
+"box": [
+0.3,
+0.3,
+0.4
+]
+},
+"basket": {
+"path": "glbs/000-054/a0b900d9de78485bad2534a88e2c19c4.glb",
+"name": "Basket",
+"by": "Lauren Herda",
+"free": "by",
+"place": "table",
+"size": 0.4,
+"box": [
+0.371,
+0.371,
+0.4
+]
+},
+"bread": {
+"path": "glbs/000-007/4de702a2ce24459e87678bdcb6e4a946.glb",
+"name": "Буханка хлеба / Bread [Photogrammetry]",
+"by": "hoxsvl",
+"free": "by",
+"place": "table",
+"size": 0.3,
+"box": [
+0.3,
+0.134,
+0.186
+]
+},
+"loaf": {
+"path": "glbs/000-119/4bf97cf42b8a457c9aa775a20fa99b1e.glb",
+"name": "Bread Loaf",
+"by": "Drake",
+"free": "by",
+"place": "table",
+"size": 0.3,
+"box": [
+0.3,
+0.09,
+0.062
+]
+},
+"cheese": {
+"path": "glbs/000-107/ecda1dabea2b4c349a8aa76b6d1a083c.glb",
+"name": "Cheese",
+"by": "Igor",
+"free": "by",
+"place": "table",
+"size": 0.2,
+"box": [
+0.2,
+0.198,
+0.142
+]
+},
+"cake": {
+"path": "glbs/000-111/36190037aa2a47b6bd82bdf59840a1ec.glb",
+"name": "Cake",
+"by": "juliekglos",
+"free": "by",
+"place": "table",
+"size": 0.3,
+"box": [
+0.3,
+0.252,
+0.297
+]
+},
+"pizza": {
+"path": "glbs/000-082/23ddac5a352e488da455da7e6f3c3cb5.glb",
+"name": "Pizza",
+"by": "Jeremy E. Grayson",
+"free": "by",
+"place": "table",
+"size": 0.35,
+"box": [
+0.35,
+0.35,
+0.031
+]
+},
+"burger": {
+"path": "glbs/000-087/ae07b87675b24418b6763cd18cab83e2.glb",
+"name": "Burger",
+"by": "Ashlynn McManness",
+"free": "by",
+"place": "table",
+"size": 0.12,
+"box": [
+0.12,
+0.12,
+0.082
+]
+},
+"hamburger": {
+"path": "glbs/000-065/cab10f9eb7d6453db458046e3d1ce32b.glb",
+"name": "Hamburger",
+"by": "Rickerson",
+"free": "by",
+"place": "table",
+"size": 0.12,
+"box": [
+0.12,
+0.112,
+0.103
+]
+},
+"doughnut": {
+"path": "glbs/000-046/2de0b46b8fb449e4adaa6ee0ca00b5d6.glb",
+"name": "Doughnut",
+"by": "zimfox",
+"free": "by",
+"place": "table",
+"size": 0.1,
+"box": [
+0.1,
+0.098,
+0.043
+]
+},
+"ice cream": {
+"path": "glbs/000-139/8d283399dde7478f8aa977b48a427c36.glb",
+"name": "ICECREAM",
+"by": "gelmi.com.br",
+"free": "by",
+"place": "table",
+"size": 0.18,
+"box": [
+0.062,
+0.063,
+0.18
+]
+},
+"chocolate": {
+"path": "glbs/000-057/f4cae2e2144b4dd0ab5846e8265f974c.glb",
+"name": "Chocolates",
+"by": "¡Jacques",
+"free": "by",
+"place": "table",
+"size": 0.15,
+"box": [
+0.15,
+0.14,
+0.075
+]
+},
+"candy": {
+"path": "glbs/000-042/f63a19caad054232bada31bf9dda010b.glb",
+"name": "Thy Candy",
+"by": "art_em",
+"free": "by",
+"place": "table",
+"size": 0.05,
+"box": [
+0.05,
+0.018,
+0.015
+]
+},
+"apple": {
+"path": "glbs/000-019/50ffb91434ea4d978eaefe03220d36fe.glb",
+"name": "Apple",
+"by": "linfredriksson",
+"free": "by",
+"place": "table",
+"size": 0.08,
+"box": [
+0.08,
+0.077,
+0.08
+]
+},
+"banana": {
+"path": "glbs/000-092/e0c2951ac0ca47b8978b2a6eca426c3f.glb",
+"name": "Banana",
+"by": "ShekhirevaVictoria",
+"free": "by",
+"place": "table",
+"size": 0.2,
+"box": [
+0.2,
+0.122,
+0.196
+]
+},
+"orange": {
+"path": "glbs/000-071/1c85f15fa094415d854cb167784ed122.glb",
+"name": "orange",
+"by": "jmaybe21",
+"free": "by",
+"place": "table",
+"size": 0.08,
+"box": [
+0.08,
+0.022,
+0.026
+]
+},
+"lemon": {
+"path": "glbs/000-144/ed58014072a64680b0fe5ce4cac6234c.glb",
+"name": "Lemon",
+"by": "moonsoon",
+"free": "by",
+"place": "table",
+"size": 0.08,
+"box": [
+0.076,
+0.076,
+0.08
+]
+},
+"mango": {
+"path": "glbs/000-117/e5fd174d7a2e4ac894e3e69a4550d1e2.glb",
+"name": "Mango",
+"by": "Meerschaum Digital",
+"free": "by",
+"place": "table",
+"size": 0.12,
+"box": [
+0.12,
+0.09,
+0.071
+]
+},
+"pineapple": {
+"path": "glbs/000-041/fe9b39e004c34ed9b953ad2e91538b68.glb",
+"name": "Pineapple",
+"by": "Nevena Knežević",
+"free": "by",
+"place": "table",
+"size": 0.3,
+"box": [
+0.116,
+0.116,
+0.3
+]
+},
+"strawberry": {
+"path": "glbs/000-004/dd6a424807614544835c8cc4529d6f0d.glb",
+"name": "Strawberry",
+"by": "gelmi.com.br",
+"free": "by",
+"place": "table",
+"size": 0.04,
+"box": [
+0.024,
+0.031,
+0.04
+]
+},
+"grape": {
+"path": "glbs/000-001/bf09c469e83045f9b91667fdbb277e22.glb",
+"name": "Grape (Downloadable)",
+"by": "Taiga Yonemoto",
+"free": "by",
+"place": "table",
+"size": 0.2,
+"box": [
+0.12,
+0.111,
+0.2
+]
+},
+"watermelon": {
+"path": "glbs/000-037/30a614e79b2e4c9b8f2b50419cb47622.glb",
+"name": "Watermelon",
+"by": "BlueMesh",
+"free": "by",
+"place": "table",
+"size": 0.35,
+"box": [
+0.35,
+0.35,
+0.052
+]
+},
+"tomato": {
+"path": "glbs/000-107/a64e1ac7f8c44821bbc365f0581d95b2.glb",
+"name": "Tomato",
+"by": "rhcreations",
+"free": "by",
+"place": "table",
+"size": 0.07,
+"box": [
+0.066,
+0.066,
+0.07
+]
+},
+"potato": {
+"path": "glbs/000-130/0f4be86441694633b42c764a4574fd41.glb",
+"name": "Potato",
+"by": "Moshe Caine",
+"free": "by",
+"place": "table",
+"size": 0.1,
+"box": [
+0.1,
+0.08,
+0.093
+]
+},
+"onion": {
+"path": "glbs/000-056/1eb9bc82080f4d9a98ad696f26ab1576.glb",
+"name": "Onion",
+"by": "rhcreations",
+"free": "by",
+"place": "table",
+"size": 0.08,
+"box": [
+0.073,
+0.073,
+0.08
+]
+},
+"carrot": {
+"path": "glbs/000-076/a80f4c1f948f459db4dc3ef65e41b6d3.glb",
+"name": "Carrots",
+"by": "rhcreations",
+"free": "by",
+"place": "table",
+"size": 0.2,
+"box": [
+0.165,
+0.2,
+0.105
+]
+},
+"corn": {
+"path": "glbs/000-122/10187bc37c9e42ef8770b28452ee7cd3.glb",
+"name": "Corn! Corn! Corn!",
+"by": "Tiia Tuulia",
+"free": "by",
+"place": "table",
+"size": 0.2,
+"box": [
+0.129,
+0.131,
+0.2
+]
+},
+"chili pepper": {
+"path": "glbs/000-141/220d80c0d9a9402aabfe945982251ad6.glb",
+"name": "Red Chili Pepper",
+"by": "kabage",
+"free": "by",
+"place": "table",
+"size": 0.12,
+"box": [
+0.022,
+0.12,
+0.039
+]
+},
+"mushroom": {
+"path": "glbs/000-004/a73854935d294308827c9f575c52fe1c.glb",
+"name": "Mushroom (Boletus Edulis) - 3December",
+"by": "Šimon Ustal",
+"free": "by",
+"place": "table",
+"size": 0.12,
+"box": [
+0.088,
+0.088,
+0.12
+]
+},
+"coffee bean": {
+"path": "glbs/000-097/6f8acb0c5b2643a38a6ddaeed055c05e.glb",
+"name": "Coffee Bean",
+"by": "mikethornley",
+"free": "by",
+"place": "table",
+"size": 0.01,
+"box": [
+0.009,
+0.01,
+0.005
+]
+},
+"salt shaker": {
+"path": "glbs/000-000/05308bf4da874a63b040399dca39489b.glb",
+"name": "Salt Shaker",
+"by": "KatH10",
+"free": "by",
+"place": "table",
+"size": 0.1,
+"box": [
+0.055,
+0.055,
+0.1
+]
+},
+"fish": {
+"path": "glbs/000-077/c4328d6c1ae445198abc1a3d4c1e2570.glb",
+"name": "Fish",
+"by": "Yimit",
+"free": "by",
+"place": "table",
+"size": 0.3,
+"box": [
+0.3,
+0.035,
+0.158
+]
+},
+"lobster": {
+"path": "glbs/000-134/3ab14e5ce84141cda62c3405d8086157.glb",
+"name": "Lobster",
+"by": "Ant Gregory",
+"free": "by",
+"place": "table",
+"size": 0.4,
+"box": [
+0.146,
+0.4,
+0.084
+]
+},
+"crab": {
+"path": "glbs/000-125/ba482cf822e84d11950924b79ea8ed5b.glb",
+"name": "King Crab",
+"by": "Auckland Museum",
+"free": "by",
+"place": "table",
+"size": 0.25,
+"box": [
+0.111,
+0.25,
+0.053
+]
+},
+"beetle": {
+"path": "glbs/000-074/eed56295d62444e09430a006671cf25d.glb",
+"name": "Beetle",
+"by": "Protocept",
+"free": "by",
+"place": "table",
+"size": 0.05,
+"box": [
+0.05,
+0.024,
+0.021
+]
+},
+"butterfly": {
+"path": "glbs/000-144/9e17d5737d564d2e92338c80c8324b78.glb",
+"name": "Butterfly",
+"by": "Erina eka syaharani",
+"free": "by",
+"place": "table",
+"size": 0.1,
+"box": [
+0.072,
+0.1,
+0.08
+]
+},
+"bee": {
+"path": "glbs/000-051/d4683f98637745f1a989bb013215c8de.glb",
+"name": "Bee",
+"by": "Jakob Henerey",
+"free": "by",
+"place": "table",
+"size": 0.03,
+"box": [
+0.023,
+0.03,
+0.012
+]
+},
+"ant": {
+"path": "glbs/000-081/322850e9020f4178a52bcd586a3c3c22.glb",
+"name": "Ant",
+"by": "zung115",
+"free": "by",
+"place": "table",
+"size": 0.02,
+"box": [
+0.014,
+0.02,
+0.013
+]
+},
+"mosquito": {
+"path": "glbs/000-114/589fe44dda6a40659abf7f2518c8daf7.glb",
+"name": "Mosquito animated",
+"by": "sameka",
+"free": "by",
+"place": "table",
+"size": 0.02,
+"box": [
+0.015,
+0.02,
+0.014
+]
+},
+"spider": {
+"path": "glbs/000-153/af87017501fc44e39a33c220f2435100.glb",
+"name": "Animated Spider",
+"by": "Shadocks",
+"free": "by",
+"place": "table",
+"size": 0.08,
+"box": [
+0.069,
+0.08,
+0.054
+]
+},
+"scorpion": {
+"path": "glbs/000-145/4c0fd62d33ab4d2592ee0a1d985a480d.glb",
+"name": "Scorpion",
+"by": "anthonyvanoo",
+"free": "by",
+"place": "table",
+"size": 0.12,
+"box": [
+0.066,
+0.12,
+0.067
+]
+},
+"cockroach": {
+"path": "glbs/000-095/cead55b8aa8643d48d67240bad028592.glb",
+"name": "Cockroach",
+"by": "CK",
+"free": "by",
+"place": "table",
+"size": 0.05,
+"box": [
+0.031,
+0.05,
+0.037
+]
+},
+"centipede": {
+"path": "glbs/000-038/eb3962d829804743b1b48545a323b667.glb",
+"name": "Centipede",
+"by": "dartuchiwa",
+"free": "by",
+"place": "table",
+"size": 0.12,
+"box": [
+0.12,
+0.006,
+0.026
+]
+},
+"snail": {
+"path": "glbs/000-022/1e583d9814264ec4a674195de1b04497.glb",
+"name": "Snail",
+"by": "Kyboky",
+"free": "by",
+"place": "table",
+"size": 0.07,
+"box": [
+0.07,
+0.043,
+0.032
+]
+},
+"frog": {
+"path": "glbs/000-074/ebc42901b4d44ef284da6df23c401312.glb",
+"name": "Frog",
+"by": "Micow.Chiang",
+"free": "by",
+"place": "table",
+"size": 0.1,
+"box": [
+0.082,
+0.1,
+0.056
+]
+},
+"rat": {
+"path": "glbs/000-037/59776b2fef0d4782a4dcf7096fbcf205.glb",
+"name": "Rat",
+"by": "molayemvand",
+"free": "by",
+"place": "table",
+"size": 0.25,
+"box": [
+0.25,
+0.042,
+0.061
+]
+},
+"virus": {
+"path": "glbs/000-090/b42ea5c47e6b45dab2b2003e3acef49d.glb",
+"name": "Virus",
+"by": "sunix",
+"free": "by",
+"place": "table",
+"size": 0.2,
+"box": [
+0.2,
+0.198,
+0.195
+]
+},
+"pill": {
+"path": "glbs/000-025/04dc4c03025e4c5b860a5f9241e4917e.glb",
+"name": "Pills",
+"by": "kimlaughton",
+"free": "by",
+"place": "table",
+"size": 0.03,
+"box": [
+0.027,
+0.03,
+0.008
+]
+},
+"syringe": {
+"path": "glbs/000-000/7c0620856f0444cf8e9bbcd8670b6247.glb",
+"name": "WW2 Syringe",
+"by": "Tactical_Gamer",
+"free": "by",
+"place": "table",
+"size": 0.15,
+"box": [
+0.15,
+0.05,
+0.017
+]
+},
+"medicine bottle": {
+"path": "glbs/000-158/a22a8b868bac433fae2aea77666b37f0.glb",
+"name": "medicine bottle",
+"by": "trungphan2513",
+"free": "by",
+"place": "table",
+"size": 0.1,
+"box": [
+0.06,
+0.06,
+0.1
+]
+},
+"stethoscope": {
+"path": "glbs/000-069/ce1ba77195dd4746841e58346864c059.glb",
+"name": "Stethoscope",
+"by": "Phillip Stephens",
+"free": "by",
+"place": "table",
+"size": 0.35,
+"box": [
+0.313,
+0.35,
+0.04
+]
+},
+"flask": {
+"path": "glbs/000-128/bc5cd48d3ff24ce4b26a028c1c4c7350.glb",
+"name": "Flask",
+"by": "denis98",
+"free": "by",
+"place": "table",
+"size": 0.25,
+"box": [
+0.152,
+0.165,
+0.25
+]
+},
+"petri dish": {
+"path": "glbs/000-070/b16912c7ef4a4394a1b068b0db5340b1.glb",
+"name": "Petri Dish2",
+"by": "Lucy Greenhill",
+"free": "by",
+"place": "table",
+"size": 0.1,
+"box": [
+0.05,
+0.1,
+0.01
+]
+},
+"thermometer": {
+"path": "glbs/000-027/5ef4251b270c4997aca6931a094f9621.glb",
+"name": "Thermometer",
+"by": "Medical.Gallery Graphics",
+"free": "by",
+"place": "table",
+"size": 0.15,
+"box": [
+0.098,
+0.008,
+0.15
+]
+},
+"weighing scale": {
+"path": "glbs/000-003/8a63a0b8a2894d73b724bf52f7e4f331.glb",
+"name": "Weighing Scale",
+"by": "Shining Salt",
+"free": "by",
+"place": "table",
+"size": 0.4,
+"box": [
+0.4,
+0.127,
+0.308
+]
+},
+"hammer": {
+"path": "glbs/000-123/469a154da0844ca59db7a692171698ad.glb",
+"name": "Hammer (Free/Gameready)",
+"by": "Sebastian Webster",
+"free": "by",
+"place": "table",
+"size": 0.3,
+"box": [
+0.273,
+0.29,
+0.3
+]
+},
+"wrench": {
+"path": "glbs/000-122/0ac105eb165c40aba9dab37c0615bb17.glb",
+"name": "Wrench",
+"by": "roelant.steven",
+"free": "by",
+"place": "table",
+"size": 0.25,
+"box": [
+0.25,
+0.113,
+0.12
+]
+},
+"screwdriver": {
+"path": "glbs/000-087/daa1a4a4013b479097633f75a33bb543.glb",
+"name": "Free Screwdriver",
+"by": "Filip",
+"free": "by",
+"place": "table",
+"size": 0.22,
+"box": [
+0.025,
+0.025,
+0.22
+]
+},
+"pliers": {
+"path": "glbs/000-027/6ac0575a12d7494793fad7ae8ae8f6fe.glb",
+"name": "Pliers",
+"by": "Matthias Schmitz",
+"free": "by",
+"place": "table",
+"size": 0.2,
+"box": [
+0.125,
+0.028,
+0.2
+]
+},
+"axe": {
+"path": "glbs/000-099/ae71823d5dc8451c96c7ca0f56d83a07.glb",
+"name": "Axe",
+"by": "Taylor",
+"free": "by",
+"place": "table",
+"size": 0.6,
+"box": [
+0.6,
+0.02,
+0.13
+]
+},
+"pickaxe": {
+"path": "glbs/000-103/83e334fc83ed4bb19592154e60e529c5.glb",
+"name": "Pickaxe",
+"by": "Multipainkiller Studio",
+"free": "by",
+"place": "table",
+"size": 0.8,
+"box": [
+0.573,
+0.053,
+0.8
+]
+},
+"shovel": {
+"path": "glbs/000-041/ffa191ffe355485487b6231970c81ace.glb",
+"name": "Shovel",
+"by": "Oleksandr Pelypenko",
+"free": "by",
+"place": "table",
+"size": 1.0,
+"box": [
+0.261,
+0.172,
+1.0
+]
+},
+"drill": {
+"path": "glbs/000-108/38a1e60b8c3348da883608e3b3d85df8.glb",
+"name": "Drill",
+"by": "Tidvis",
+"free": "by",
+"place": "table",
+"size": 0.3,
+"box": [
+0.3,
+0.254,
+0.292
+]
+},
+"gear": {
+"path": "glbs/000-115/defc6569f42543f1ad5501de36d65ec8.glb",
+"name": "Simple Gear",
+"by": "Ali107_YT",
+"free": "by",
+"place": "table",
+"size": 0.2,
+"box": [
+0.199,
+0.2,
+0.056
+]
+},
+"rope": {
+"path": "glbs/000-108/6b90ae62da674207ab7558e1a82f0c18.glb",
+"name": "Rope",
+"by": "xenosmashgames",
+"free": "by",
+"place": "table",
+"size": 0.5,
+"box": [
+0.5,
+0.235,
+0.093
+]
+},
+"chain": {
+"path": "glbs/000-145/c71c47644fb044119ea5ffcf5e02e8ca.glb",
+"name": "Chain",
+"by": "Jorge Luis Carrera",
+"free": "by",
+"place": "table",
+"size": 0.5,
+"box": [
+0.061,
+0.061,
+0.5
+]
+},
+"hook": {
+"path": "glbs/000-146/6f36616001cf4037b104cca4967f5027.glb",
+"name": "Hook",
+"by": "lakeap1",
+"free": "by",
+"place": "table",
+"size": 0.2,
+"box": [
+0.023,
+0.088,
+0.2
+]
+},
+"sewing machine": {
+"path": "glbs/000-001/4f6c74f9f904439b8554078d1be14821.glb",
+"name": "Vintage sewing machine",
+"by": "Halil Kantarci",
+"free": "by",
+"place": "table",
+"size": 0.45,
+"box": [
+0.45,
+0.21,
+0.359
+]
+},
+"scissor": {
+"path": "glbs/000-081/aefb287ce6ea4ed6bc573ba327b7e4f3.glb",
+"name": "Scissor",
+"by": "Francesco Coldesina",
+"free": "by",
+"place": "table",
+"size": 0.2,
+"box": [
+0.075,
+0.2,
+0.01
+]
+},
+"comb": {
+"path": "glbs/000-048/eaf361f1bc4a4c6fb6bee8170b26b599.glb",
+"name": "Comb",
+"by": "Microsoft",
+"free": "by",
+"place": "table",
+"size": 0.15,
+"box": [
+0.15,
+0.005,
+0.037
+]
+},
+"mirror": {
+"path": "glbs/000-020/68a8a9f27f6f4fb3b9d568bbb5db1086.glb",
+"name": "Ornate Mirror",
+"by": "Arnold Konrad",
+"free": "by",
+"place": "table",
+"size": 0.3,
+"box": [
+0.205,
+0.017,
+0.3
+]
+},
+"razor": {
+"path": "glbs/000-139/c12310682cb846f48f43e5932efa7c42.glb",
+"name": "Razor",
+"by": "Filip",
+"free": "by",
+"place": "table",
+"size": 0.15,
+"box": [
+0.006,
+0.15,
+0.148
+]
+},
+"perfume": {
+"path": "glbs/000-070/a1f355ffea18473a99f04c3009ae48cb.glb",
+"name": "perfume",
+"by": "Mgabrov",
+"free": "by",
+"place": "table",
+"size": 0.1,
+"box": [
+0.072,
+0.036,
+0.1
+]
+},
+"lipstick": {
+"path": "glbs/000-104/db40146676ce4320968e532517d43f3c.glb",
+"name": "Lipstick",
+"by": "neeb17",
+"free": "by",
+"place": "table",
+"size": 0.08,
+"box": [
+0.08,
+0.035,
+0.013
+]
+},
+"toothbrush": {
+"path": "glbs/000-056/4393f707e4d84f0bbe7c5480c974dc1c.glb",
+"name": "toothbrush",
+"by": "jiuyue",
+"free": "by",
+"place": "table",
+"size": 0.18,
+"box": [
+0.016,
+0.018,
+0.18
+]
+},
+"soap": {
+"path": "glbs/000-013/b53852c259fd4a9898455bfe70d493bd.glb",
+"name": "Famous Beauty Soap",
+"by": "Connections XR",
+"free": "by",
+"place": "table",
+"size": 0.09,
+"box": [
+0.09,
+0.089,
+0.077
+]
+},
+"toy car": {
+"path": "glbs/000-079/cb444316e5cd4b9498c98804e6daaafc.glb",
+"name": "Toy car",
+"by": "asleshka",
+"free": "by",
+"place": "table",
+"size": 0.12,
+"box": [
+0.12,
+0.042,
+0.048
+]
+},
+"doll": {
+"path": "glbs/000-148/d21f7deeac37443ca312bddc0b186060.glb",
+"name": "Russian doll",
+"by": "alban",
+"free": "by",
+"place": "table",
+"size": 0.3,
+"box": [
+0.153,
+0.153,
+0.3
+]
+},
+"teddy bear": {
+"path": "glbs/000-028/459ce5b99da947438d3ea11d7c0d4225.glb",
+"name": "teddy_bear",
+"by": "colinethille",
+"free": "by",
+"place": "table",
+"size": 0.35,
+"box": [
+0.35,
+0.347,
+0.319
+]
+},
+"chess": {
+"path": "glbs/000-137/6471ad3881ad45dba7634f1442ed3efe.glb",
+"name": "Chess",
+"by": "xnicrox",
+"free": "by",
+"place": "table",
+"size": 0.4,
+"box": [
+0.4,
+0.4,
+0.088
+]
+},
+"chessboard": {
+"path": "glbs/000-112/549399c133c34223aea0c1c6cdc9aaf3.glb",
+"name": "Chessboard",
+"by": "NightChanger",
+"free": "by",
+"place": "table",
+"size": 0.45,
+"box": [
+0.45,
+0.45,
+0.136
+]
+},
+"dice": {
+"path": "glbs/000-106/478860bf1dc64c2dbaa65635ef42b9e5.glb",
+"name": "Dice",
+"by": "uncle_hog",
+"free": "by",
+"place": "table",
+"size": 0.02,
+"box": [
+0.02,
+0.02,
+0.02
+]
+},
+"playing card": {
+"path": "glbs/000-122/8137a484e0b640cf9f30e34be44bff55.glb",
+"name": "Playing Cards",
+"by": "Šimon Ustal",
+"free": "by",
+"place": "table",
+"size": 0.09,
+"box": [
+0.09,
+0.024,
+0.05
+]
+},
+"soccer ball": {
+"path": "glbs/000-041/46c91864ef384158b0078e20bdbfe3e9.glb",
+"name": "Soccer Ball",
+"by": "typhomnt",
+"free": "by",
+"place": "table",
+"size": 0.22,
+"box": [
+0.219,
+0.217,
+0.22
+]
+},
+"cricket bat": {
+"path": "glbs/000-024/4599045ad1604841999ed8b8c5d0f05f.glb",
+"name": "CRICKET BAT",
+"by": "20BME0486",
+"free": "by",
+"place": "table",
+"size": 0.9,
+"box": [
+0.133,
+0.9,
+0.08
+]
+},
+"baseball": {
+"path": "glbs/000-151/c821f8eec303421fbb9288ba3d299362.glb",
+"name": "Baseball",
+"by": "hcwiley",
+"free": "by",
+"place": "table",
+"size": 0.07,
+"box": [
+0.054,
+0.067,
+0.07
+]
+},
+"basketball": {
+"path": "glbs/000-078/f08dada8b253466daff7bfd6445c9e41.glb",
+"name": "Basketball",
+"by": "inter_net",
+"free": "by",
+"place": "table",
+"size": 0.24,
+"box": [
+0.24,
+0.171,
+0.24
+]
+},
+"tennis racket": {
+"path": "glbs/000-153/c314dcce06ba488ca624957f579b8196.glb",
+"name": "Tennis Racket",
+"by": "Yanez Designs",
+"free": "by",
+"place": "table",
+"size": 0.7,
+"box": [
+0.283,
+0.025,
+0.7
+]
+},
+"trophy": {
+"path": "glbs/000-081/6837514b47324792bcfd9b970f8a7853.glb",
+"name": "Trophy Cup 001",
+"by": "NgoHongMinhVN",
+"free": "by",
+"place": "table",
+"size": 0.4,
+"box": [
+0.241,
+0.163,
+0.4
+]
+},
+"shoe": {
+"path": "glbs/000-062/9fa225175a80485f9cef7b8b85d3a961.glb",
+"name": "Shoe",
+"by": "adityajaiswal9968",
+"free": "by",
+"place": "table",
+"size": 0.3,
+"box": [
+0.109,
+0.3,
+0.126
+]
+},
+"boot": {
+"path": "glbs/000-081/7b2edc8d8a4d404bbe6ec15ced8e71fb.glb",
+"name": "Boot!",
+"by": "ReferenceLibrary",
+"free": "by",
+"place": "table",
+"size": 0.35,
+"box": [
+0.305,
+0.35,
+0.343
+]
+},
+"sandal": {
+"path": "glbs/000-075/3660dbfe55fa4e2fbd731264ffe0a94c.glb",
+"name": "Egyptian Golden Sandals",
+"by": "Andres Piroso",
+"free": "by",
+"place": "table",
+"size": 0.28,
+"box": [
+0.271,
+0.28,
+0.074
+]
+},
+"hat": {
+"path": "glbs/000-125/aea2cbc8684c45cf885af4eb3b26ea9c.glb",
+"name": "Hat",
+"by": "Murat Can ÜNAL",
+"free": "by",
+"place": "table",
+"size": 0.3,
+"box": [
+0.24,
+0.3,
+0.086
+]
+},
+"top hat": {
+"path": "glbs/000-134/689cd0d635cf4906920dd3ba435d991e.glb",
+"name": "Top Hat",
+"by": "Borgen",
+"free": "by",
+"place": "table",
+"size": 0.3,
+"box": [
+0.248,
+0.3,
+0.169
+]
+},
+"turban": {
+"path": "glbs/000-054/53be5a403b7c4ae0b2acada53b4ae888.glb",
+"name": "turban",
+"by": "steve.12",
+"free": "by",
+"place": "table",
+"size": 0.3,
+"box": [
+0.3,
+0.273,
+0.142
+]
+},
+"glove": {
+"path": "glbs/000-099/df9306007427449693c303d1f85d9cf3.glb",
+"name": "Glove",
+"by": "VALIDOL",
+"free": "by",
+"place": "table",
+"size": 0.25,
+"box": [
+0.25,
+0.164,
+0.246
+]
+},
+"glasses": {
+"path": "glbs/000-056/007651a9450746a5b6c5a126d484cd52.glb",
+"name": "Glasses",
+"by": "Marius.Eder",
+"free": "by",
+"place": "table",
+"size": 0.15,
+"box": [
+0.15,
+0.142,
+0.051
+]
+},
+"sunglasses": {
+"path": "glbs/000-093/7b87a4420fae44a0875dcb4fd0ad6aa0.glb",
+"name": "Sunglasses",
+"by": "apetrova.hanna",
+"free": "by",
+"place": "table",
+"size": 0.15,
+"box": [
+0.121,
+0.15,
+0.057
+]
+},
+"eyeglasses": {
+"path": "glbs/000-021/8ec54755399a4eca8a1356812e68fe02.glb",
+"name": "EyeGlasses",
+"by": "thelegendofwolf",
+"free": "by",
+"place": "table",
+"size": 0.15,
+"box": [
+0.15,
+0.128,
+0.043
+]
+},
+"umbrella": {
+"path": "glbs/000-017/798ffbb44f334de79b6f7185d762cce0.glb",
+"name": "Umbrella",
+"by": "Individualist",
+"free": "by",
+"place": "table",
+"size": 0.9,
+"box": [
+0.9,
+0.67,
+0.608
+]
+},
+"suitcase": {
+"path": "glbs/000-080/998cccab49ed496586994d9f4774daa0.glb",
+"name": "Suitcases",
+"by": "Olli_one",
+"free": "by",
+"place": "table",
+"size": 0.7,
+"box": [
+0.7,
+0.552,
+0.612
+]
+},
+"briefcase": {
+"path": "glbs/000-020/2b576e4feafc42cb9064d0e8724dc54e.glb",
+"name": "Briefcase",
+"by": "Bryan",
+"free": "by",
+"place": "table",
+"size": 0.45,
+"box": [
+0.124,
+0.45,
+0.371
+]
+},
+"backpack": {
+"path": "glbs/000-056/6c8409a091524d36b3f41e68afbee928.glb",
+"name": "backpack02",
+"by": "rimonczd01",
+"free": "by",
+"place": "table",
+"size": 0.5,
+"box": [
+0.379,
+0.369,
+0.5
+]
+},
+"first aid kit": {
+"path": "glbs/000-152/5a8e5955aa1f4cab89bca44c279349a8.glb",
+"name": "first aid kit",
+"by": "sergeykuchmin",
+"free": "by",
+"place": "table",
+"size": 0.3,
+"box": [
+0.3,
+0.261,
+0.219
+]
+},
+"flag": {
+"path": "glbs/000-119/e2258433d1134e30aed8ad6b8a01bfe3.glb",
+"name": "Flag",
+"by": "Corbingames",
+"free": "by",
+"place": "table",
+"size": 0.4,
+"box": [
+0.202,
+0.243,
+0.4
+]
+},
+"handcuffs": {
+"path": "glbs/000-154/288593de67c74479a435d341a7d179b0.glb",
+"name": "Rusty Handcuffs",
+"by": "MOJackal",
+"free": "by",
+"place": "table",
+"size": 0.25,
+"box": [
+0.25,
+0.025,
+0.043
+]
+},
+"model ship": {
+"path": "glbs/000-064/8cd5365f26b84ce6af4a16941f4f2122.glb",
+"name": "Model Ship for an Interior scene",
+"by": "Tobias Rech",
+"free": "by",
+"place": "table",
+"size": 0.6,
+"box": [
+0.6,
+0.172,
+0.276
+]
+},
+"brain": {
+"path": "glbs/000-078/735ca31a3b22433281e6fa9606792faa.glb",
+"name": "Brain",
+"by": "maheshshinde777",
+"free": "by",
+"place": "table",
+"size": 0.17,
+"box": [
+0.114,
+0.166,
+0.17
+]
+},
+"human heart": {
+"path": "glbs/000-024/a294c26cb0e34c8f97d72e4dc4e9fdd5.glb",
+"name": "Human Heart",
+"by": "adorezooey",
+"free": "by",
+"place": "table",
+"size": 0.13,
+"box": [
+0.099,
+0.092,
+0.13
+]
+},
+"tooth": {
+"path": "glbs/000-080/e5ddce218ebc4d16b45b057a418c0c56.glb",
+"name": "Tooth",
+"by": "Paolo Alemani",
+"free": "by",
+"place": "table",
+"size": 0.03,
+"box": [
+0.02,
+0.02,
+0.03
+]
+},
+"rubik cube": {
+"path": "glbs/000-115/d1c62c19494443fdab762e3f791fe3f3.glb",
+"name": "Rubik-cube",
+"by": "Vigneshwar",
+"free": "by",
+"place": "table",
+"size": 0.06,
+"box": [
+0.06,
+0.06,
+0.06
+]
+},
+"drone": {
+"path": "glbs/000-128/cf3ed83c1b87486d90435f54c074e16e.glb",
+"name": "S9 Mini Drone",
+"by": "BlueMesh",
+"free": "by",
+"place": "table",
+"size": 0.4,
+"box": [
+0.4,
+0.4,
+0.089
+],
+"since": 1990
+},
+"robot": {
+"path": "glbs/000-062/f71780758a79469d9988793e3a4a0f74.glb",
+"name": "robot",
+"by": "ONEPUT",
+"free": "by",
+"place": "table",
+"size": 0.4,
+"box": [
+0.368,
+0.177,
+0.4
+]
+},
+"engine": {
+"path": "glbs/000-138/5700259eeb494b8f8a0b8f63486c59cc.glb",
+"name": "F6 Boxer Engine",
+"by": "Scuderia Morello",
+"free": "by",
+"place": "table",
+"size": 0.7,
+"box": [
+0.408,
+0.7,
+0.322
+],
+"since": 1930
+},
+"turbine": {
+"path": "glbs/000-065/e03a3c7ce147460e948f56573d1fdf87.glb",
+"name": "turbine-01",
+"by": "Karan.Dhindsa",
+"free": "by",
+"place": "table",
+"size": 0.8,
+"box": [
+0.8,
+0.317,
+0.314
+]
+},
+"meteorite": {
+"path": "glbs/000-092/72aede6b479c4ded86fa9553542278bf.glb",
+"name": "“Vaca Muerta” meteorite",
+"by": "Virtual Museums of Małopolska",
+"free": "cc0",
+"place": "table",
+"size": 0.2,
+"box": [
+0.158,
+0.2,
+0.168
+]
+},
+"stone tablet": {
+"path": "glbs/000-156/37dc0fd90fbd49f39041445414923af3.glb",
+"name": "Stone Tablet",
+"by": "Magda.K",
+"free": "by",
+"place": "table",
+"size": 0.4,
+"box": [
+0.4,
+0.176,
+0.379
+]
+},
+"rosetta stone": {
+"path": "glbs/000-082/444e074e68b640449fedec85d8509d47.glb",
+"name": "Rosetta Stone",
+"by": "light_heists",
+"free": "by",
+"place": "table",
+"size": 0.8,
+"box": [
+0.676,
+0.21,
+0.8
+]
+},
+"music box": {
+"path": "glbs/000-154/f76c3804b9df45e3a3e0d4b41f548583.glb",
+"name": "Music Box",
+"by": "HenryP-F",
+"free": "by",
+"place": "table",
+"size": 0.15,
+"box": [
+0.15,
+0.124,
+0.048
+]
+},
+"snow globe": {
+"path": "glbs/000-083/d72cedd656b24de293b56df8173f5ea6.glb",
+"name": "Snow globe",
+"by": "Elisabetta.Buono",
+"free": "by",
+"place": "table",
+"size": 0.12,
+"box": [
+0.096,
+0.096,
+0.12
+]
+},
+"dream catcher": {
+"path": "glbs/000-081/586b7c7c8a6a477fb0c0d10d6240c3a6.glb",
+"name": "DreamCatcher",
+"by": "jeremiahjordantaylor",
+"free": "by",
+"place": "table",
+"size": 0.3,
+"box": [
+0.13,
+0.034,
+0.3
+]
+},
+"toaster": {
+"path": "glbs/000-156/0dd620043178479db6752ab103b1e04e.glb",
+"name": "Toaster",
+"by": "Artem P",
+"free": "by",
+"place": "table",
+"size": 0.3,
+"box": [
+0.156,
+0.3,
+0.196
+]
+},
+"blender": {
+"path": "glbs/000-144/28a203c1ca3c41ca8a45ae79b0d8509e.glb",
+"name": "Blender",
+"by": "giga",
+"free": "by",
+"place": "table",
+"size": 0.4,
+"box": [
+0.237,
+0.19,
+0.4
+]
+},
+"coffee machine": {
+"path": "glbs/000-070/03a9521a07184167bb4dbc9c4cf8fbb1.glb",
+"name": "Coffee Machine",
+"by": "hakangztk",
+"free": "by",
+"place": "table",
+"size": 0.4,
+"box": [
+0.4,
+0.26,
+0.186
+]
+},
+"lighter": {
+"path": "glbs/000-036/69675a14aa894f2db5d6c032d1353cfc.glb",
+"name": "A lighter",
+"by": "afurokn",
+"free": "by",
+"place": "table",
+"size": 0.06,
+"box": [
+0.012,
+0.024,
+0.06
+]
+},
+"statue": {
+"path": "glbs/000-025/ecd586875a8845cebb74aa9ea11756ed.glb",
+"name": "Statue",
+"by": "DJMaesen",
+"free": "by",
+"place": "museum",
+"size": 2.2,
+"box": [
+0.851,
+1.269,
+2.2
+]
+},
+"sculpture": {
+"path": "glbs/000-036/e705883c8cd9496986b64f74083f720d.glb",
+"name": "Sculpture",
+"by": "3D Master",
+"free": "by",
+"place": "museum",
+"size": 1.6,
+"box": [
+0.624,
+1.014,
+1.6
+]
+},
+"bust": {
+"path": "glbs/000-089/4f183b3891b7413e852c058de6589be0.glb",
+"name": "Roman Bust",
+"by": "Viktor Pecsi",
+"free": "by",
+"place": "museum",
+"size": 0.8,
+"box": [
+0.435,
+0.384,
+0.8
+]
+},
+"buddha": {
+"path": "glbs/000-068/9f190aa0b82f420588ba690687a201c7.glb",
+"name": "Buddha",
+"by": "hullo",
+"free": "by",
+"place": "museum",
+"size": 1.8,
+"box": [
+1.005,
+1.06,
+1.8
+]
+},
+"sphinx": {
+"path": "glbs/000-061/346acf7d2fff4518b5149f5a027830a6.glb",
+"name": "Sphinx",
+"by": "Matt LeMoine",
+"free": "by",
+"place": "museum",
+"size": 3.0,
+"box": [
+1.419,
+3.0,
+1.245
+]
+},
+"sarcophagus": {
+"path": "glbs/000-089/72e6ec7290f24ceaa034f4bb79a0bf90.glb",
+"name": "sarcophagus",
+"by": "persnetto",
+"free": "by",
+"place": "museum",
+"size": 2.2,
+"box": [
+1.25,
+2.2,
+0.809
+]
+},
+"coffin": {
+"path": "glbs/000-090/506668927f434293b1c567a6ac8501fb.glb",
+"name": "Coffin",
+"by": "Mellodona",
+"free": "by",
+"place": "museum",
+"size": 2.1,
+"box": [
+2.1,
+1.989,
+1.385
+]
+},
+"skeleton": {
+"path": "glbs/000-149/4de7b96a351a4a35b1b6e5415277ff07.glb",
+"name": "Skeleton",
+"by": "Diego Luján García",
+"free": "by",
+"place": "museum",
+"size": 1.8,
+"box": [
+0.489,
+0.277,
+1.8
+]
+},
+"dinosaur skeleton": {
+"path": "glbs/000-022/cca5cf48215142db91f657053bd74057.glb",
+"name": "T-rex-skeleton-rigged-and-animated",
+"by": "felixjoshua10251025",
+"free": "by",
+"place": "museum",
+"size": 7.0,
+"box": [
+4.356,
+7.0,
+3.985
+]
+},
+"totem": {
+"path": "glbs/000-012/300c207d15814c849e6791f224046ff3.glb",
+"name": "Totem",
+"by": "themanyone",
+"free": "by",
+"place": "museum",
+"size": 3.0,
+"box": [
+2.695,
+0.657,
+3.0
+]
+},
+"armor": {
+"path": "glbs/000-027/dbcd31e6a64f4c4d9567af998e5e2451.glb",
+"name": "Medieval Armor",
+"by": "Mitro123",
+"free": "by",
+"place": "museum",
+"size": 1.8,
+"box": [
+1.414,
+0.368,
+1.8
+]
+},
+"suit of armor": {
+"path": "glbs/000-007/d6cc1b40412c4eb9bcf61e6accfbc89b.glb",
+"name": "Avacynian Knight Armor",
+"by": "shaundrodgers",
+"free": "by",
+"place": "museum",
+"size": 1.9,
+"box": [
+0.975,
+1.9,
+1.511
+]
+},
+"shield": {
+"path": "glbs/000-104/0da4c58c38bd4045b102de7d3c480e6b.glb",
+"name": "Metal Shield",
+"by": "MadMayMax",
+"free": "by",
+"place": "museum",
+"size": 0.9,
+"box": [
+0.653,
+0.067,
+0.9
+]
+},
+"spear": {
+"path": "glbs/000-002/6e48245075af4dd792a5449007407585.glb",
+"name": "Spear",
+"by": "DafVader",
+"free": "by",
+"place": "museum",
+"size": 2.0,
+"box": [
+2.0,
+0.049,
+1.19
+]
+},
+"bow": {
+"path": "glbs/000-065/e8c4201ef4c9473aa89a1d0b48cc6963.glb",
+"name": "Bow",
+"by": "Átila Becker",
+"free": "by",
+"place": "museum",
+"size": 1.6,
+"box": [
+1.6,
+0.063,
+1.6
+]
+},
+"crossbow": {
+"path": "glbs/000-135/29266724221344da8c37367f90959b81.glb",
+"name": "Crossbow",
+"by": "wolkoed",
+"free": "by",
+"place": "museum",
+"size": 0.9,
+"box": [
+0.9,
+0.621,
+0.104
+]
+},
+"musket": {
+"path": "glbs/000-038/48f60e8cc54f4e64961f2e3ebcac5432.glb",
+"name": "Old Musket",
+"by": "Lathander",
+"free": "by",
+"place": "museum",
+"size": 1.4,
+"box": [
+1.4,
+0.167,
+0.036
+]
+},
+"rifle": {
+"path": "glbs/000-015/c2c569b6250743c7bf66297413045313.glb",
+"name": "Rifle",
+"by": "Yudin Vadim",
+"free": "by",
+"place": "museum",
+"size": 1.1,
+"box": [
+0.094,
+1.1,
+0.258
+]
+},
+"machine gun": {
+"path": "glbs/000-132/ee1c36acc61749f787be7e4a694e3b1f.glb",
+"name": "HK MG4 machine gun",
+"by": "Ivan008",
+"free": "by",
+"place": "museum",
+"size": 1.2,
+"box": [
+1.2,
+0.327,
+0.532
+]
+},
+"cannon": {
+"path": "glbs/000-142/84d7315b51c9473cb3cfd1501a5e5e03.glb",
+"name": "Cannon",
+"by": "Lyskilde",
+"free": "by",
+"place": "museum",
+"size": 2.2,
+"box": [
+1.483,
+2.2,
+1.053
+],
+"turn": 90
+},
+"catapult": {
+"path": "glbs/000-087/e17567b2443d470ab96ace279eaeb04f.glb",
+"name": "Catapult",
+"by": "Bargas",
+"free": "by",
+"place": "museum",
+"size": 4.0,
+"box": [
+4.0,
+2.475,
+2.194
+]
+},
+"trebuchet": {
+"path": "glbs/000-142/b9b8a5a7b26440d8af6613c577db5919.glb",
+"name": "Trebuchet",
+"by": "Keegan Slater",
+"free": "by",
+"place": "museum",
+"size": 7.0,
+"box": [
+7.0,
+3.633,
+3.889
+]
+},
+"throne": {
+"path": "glbs/000-097/bfc6d2989bb0411d9572733d35c3e6d1.glb",
+"name": "Throne",
+"by": "Nils Folker",
+"free": "by",
+"place": "museum",
+"size": 1.7,
+"box": [
+0.794,
+0.554,
+1.7
+],
+"turn": -90
+},
+"altar": {
+"path": "glbs/000-124/29ebc65093eb4ca2ba1ef18ad007ef3b.glb",
+"name": "Altar",
+"by": "jeremy.diederich",
+"free": "by",
+"place": "museum",
+"size": 2.0,
+"box": [
+2.0,
+1.986,
+0.639
+]
+},
+"idol": {
+"path": "glbs/000-046/0b8c2498b7cd45d99f6760215922151b.glb",
+"name": "Honduran Statue (Mayan Statue)",
+"by": "NintendObi-Wan",
+"free": "by",
+"place": "museum",
+"size": 1.0,
+"box": [
+0.409,
+0.448,
+1.0
+]
+},
+"cross": {
+"path": "glbs/000-055/e37301ac3fb74bd3a7612f1490553cf9.glb",
+"name": "Anglo Saxon Cross",
+"by": "Mike Rowley",
+"free": "by",
+"place": "museum",
+"size": 2.0,
+"box": [
+0.991,
+0.249,
+2.0
+]
+},
+"painting": {
+"path": "glbs/000-000/00a57bbd1c894a7cb9e45ec396a8f660.glb",
+"name": "Bob Ross painting",
+"by": "alban",
+"free": "by",
+"place": "museum",
+"size": 1.2,
+"box": [
+0.788,
+0.614,
+1.2
+]
+},
+"chandelier": {
+"path": "glbs/000-084/ba90f173220944eea071e7839547ee4e.glb",
+"name": "Chandelier",
+"by": "Espen Lindahl",
+"free": "by",
+"place": "museum",
+"size": 1.4,
+"box": [
+1.354,
+1.354,
+1.4
+]
+},
+"grandfather clock": {
+"path": "glbs/000-132/cef39f1bd3df43578236f273f273a873.glb",
+"name": "Grandfather Clock",
+"by": "Lyskilde",
+"free": "by",
+"place": "museum",
+"size": 2.1,
+"box": [
+0.379,
+0.494,
+2.1
+]
+},
+"gong": {
+"path": "glbs/000-019/e34f55ac5b574d199dc33538c4dba77a.glb",
+"name": "gong",
+"by": "Cyclonecenter",
+"free": "by",
+"place": "museum",
+"size": 1.3,
+"box": [
+1.3,
+0.523,
+0.802
+]
+},
+"harp": {
+"path": "glbs/000-039/30eb1bb7c1ae48fa97a500fe4e8faf66.glb",
+"name": "Harp",
+"by": "AlfonsoToro",
+"free": "by",
+"place": "museum",
+"size": 1.8,
+"box": [
+0.548,
+1.027,
+1.8
+]
+},
+"piano": {
+"path": "glbs/000-130/fc9cc06615084298b4c0c0a02244f356.glb",
+"name": "Old Piano",
+"by": "adLucem",
+"free": "by",
+"place": "museum",
+"size": 1.8,
+"box": [
+1.8,
+0.642,
+1.413
+],
+"turn": -90
+},
+"grand piano": {
+"path": "glbs/000-070/371090c279ff4e77a59acdebc25b5892.glb",
+"name": "Grand Piano",
+"by": "farhad.Guli",
+"free": "by",
+"place": "museum",
+"size": 2.0,
+"box": [
+1.175,
+2.0,
+1.259
+]
+},
+"loom": {
+"path": "glbs/000-154/3e93fc2716d540a58e6a7726a687f433.glb",
+"name": "loom",
+"by": "jbryk",
+"free": "by",
+"place": "museum",
+"size": 1.8,
+"box": [
+1.477,
+1.477,
+1.8
+]
+},
+"printing press": {
+"path": "glbs/000-058/2f80891c2e494134822db52136f5450c.glb",
+"name": "Printing Press",
+"by": "Amethyst Costello",
+"free": "by",
+"place": "museum",
+"size": 2.0,
+"box": [
+1.354,
+0.887,
+2.0
+]
+},
+"spinning wheel": {
+"path": "glbs/000-015/930163c38e2549f882bf0196432fd0e8.glb",
+"name": "Spinning wheel",
+"by": "Viesturs Dille",
+"free": "by",
+"place": "museum",
+"size": 1.4,
+"box": [
+1.321,
+0.935,
+1.4
+]
+},
+"guillotine": {
+"path": "glbs/000-078/80a98bcd567f4a718f3e5b7cda0d4173.glb",
+"name": "Guillotine",
+"by": "cecil.brews",
+"free": "by",
+"place": "museum",
+"size": 3.5,
+"box": [
+1.044,
+2.12,
+3.5
+]
+},
+"barrel": {
+"path": "glbs/000-054/341eecd25e7f4914a6d321e71e5629af.glb",
+"name": "Barrel",
+"by": "Maria Stashko",
+"free": "by",
+"place": "museum",
+"size": 1.0,
+"box": [
+0.868,
+1.0,
+0.95
+],
+"many": 1
+},
+"kimono": {
+"path": "glbs/000-155/b430ef733f7b4052aff820ea7864c66d.glb",
+"name": "kimono",
+"by": "adityajaiswal9968",
+"free": "by",
+"place": "museum",
+"size": 1.5,
+"box": [
+0.855,
+0.72,
+1.5
+]
+},
+"dress": {
+"path": "glbs/000-146/6fcc25c69a754ab09ab08d75cce06279.glb",
+"name": "black dress",
+"by": "ZahraAmini",
+"free": "by",
+"place": "museum",
+"size": 1.5,
+"box": [
+0.749,
+0.608,
+1.5
+]
+},
+"uniform": {
+"path": "glbs/000-092/b8dc87c552624fe48f654361087253b2.glb",
+"name": "Army Uniform",
+"by": "rajibkc",
+"free": "by",
+"place": "museum",
+"size": 1.7,
+"box": [
+0.269,
+1.7,
+1.265
+]
+},
+"spacesuit": {
+"path": "glbs/000-125/aa11cc90c78b4d84a856a83bd98e4326.glb",
+"name": "Spacesuit",
+"by": "Robert Binzari",
+"free": "by",
+"place": "museum",
+"size": 1.9,
+"box": [
+1.824,
+0.772,
+1.9
+]
+},
+"diving suit": {
+"path": "glbs/000-157/ff8ecb3583684711981b02d83bc721bd.glb",
+"name": "Diving suit",
+"by": "Keith Ito",
+"free": "by",
+"place": "museum",
+"size": 1.9,
+"box": [
+0.736,
+0.298,
+1.9
+]
+},
+"diving helmet": {
+"path": "glbs/000-087/5073ee26106a467492e4943905c57ce2.glb",
+"name": "Diving helmet",
+"by": "Nadir Alishly",
+"free": "by",
+"place": "museum",
+"size": 0.5,
+"box": [
+0.485,
+0.494,
+0.5
+]
+},
+"jet engine": {
+"path": "glbs/000-081/f2f8be276263419fad12e90de6446e69.glb",
+"name": "jet engine",
+"by": "U-like",
+"free": "by",
+"place": "museum",
+"size": 3.0,
+"box": [
+1.5,
+3.0,
+1.499
+]
+},
+"steam engine": {
+"path": "glbs/000-089/dc1797a6d49e4629bf8ca668bd76e0d0.glb",
+"name": "Steam Engine",
+"by": "Robert Crosby",
+"free": "by",
+"place": "museum",
+"size": 4.0,
+"box": [
+2.86,
+2.374,
+4.0
+]
+},
+"nuclear reactor": {
+"path": "glbs/000-157/e93a8031d7e1486eae36f2074969f3cb.glb",
+"name": "PWR Nuclear Reactor",
+"by": "Breno_dAquino",
+"free": "by",
+"place": "museum",
+"size": 6.0,
+"box": [
+5.696,
+3.197,
+6.0
+]
+},
+"atomic bomb": {
+"path": "glbs/000-148/983f0611b6c54a329b09f3383d26d18a.glb",
+"name": "Nuclear Bomb",
+"by": "FWTeastwood",
+"free": "by",
+"place": "museum",
+"size": 3.0,
+"box": [
+0.985,
+3.0,
+1.007
+]
+},
+"missile": {
+"path": "glbs/000-119/37899978144a45d0bd03c3538957b145.glb",
+"name": "Missiles",
+"by": "Civorsky",
+"free": "by",
+"place": "museum",
+"size": 5.0,
+"box": [
+5.0,
+4.887,
+1.196
+]
+},
+"torpedo": {
+"path": "glbs/000-025/5bbcc47a67c14e4ebd58932943d9a686.glb",
+"name": "Torpedo",
+"by": "Lau.fey",
+"free": "by",
+"place": "museum",
+"size": 5.0,
+"box": [
+5.0,
+0.695,
+0.839
+]
+},
+"dna": {
+"path": "glbs/000-046/231332e1b5fe49859a3dea011803086a.glb",
+"name": "DNA",
+"by": "martina.fabricci",
+"free": "by",
+"place": "museum",
+"size": 2.0,
+"box": [
+2.0,
+0.378,
+0.377
+]
+},
+"atom": {
+"path": "glbs/000-109/b505bc59e6fb48569e4f032a0734f743.glb",
+"name": "Atom",
+"by": "Ron",
+"free": "by",
+"place": "museum",
+"size": 1.5,
+"box": [
+1.5,
+1.385,
+1.433
+]
+},
+"moai": {
+"path": "glbs/000-066/7099390468214c2dbcf283454e7b5c8a.glb",
+"name": "Moai",
+"by": "Museo Nacional de Historia Natural de Ch",
+"free": "by",
+"place": "museum",
+"size": 4.0,
+"box": [
+4.0,
+3.669,
+3.764
+]
+},
+"anchor": {
+"path": "glbs/000-024/5896ac54d63e4b84bd32e0b232619dfd.glb",
+"name": "Medieval Anchor (Free)",
+"by": "wolfgar74",
+"free": "by",
+"place": "museum",
+"size": 2.0,
+"box": [
+1.408,
+0.367,
+2.0
+]
+},
+"mammoth": {
+"path": "glbs/000-035/f257c99765e242038583aa6b34e01635.glb",
+"name": "Mammoth",
+"by": "Bernardo.Delgado",
+"free": "by",
+"place": "museum",
+"size": 4.0,
+"box": [
+1.116,
+4.0,
+2.405
+]
+},
+"safe": {
+"path": "glbs/000-019/351130ba257642009406f4597b98a2ce.glb",
+"name": "Safe",
+"by": "Thunder",
+"free": "by",
+"place": "museum",
+"size": 1.1,
+"box": [
+0.838,
+0.8,
+1.1
+]
+},
+"vault door": {
+"path": "glbs/000-141/2de2322bf07d496bbcc19d94400a469f.glb",
+"name": "Vault Door",
+"by": "ShakibSKb",
+"free": "by",
+"place": "museum",
+"size": 2.5,
+"box": [
+2.5,
+0.29,
+1.776
+]
+},
+"robot arm": {
+"path": "glbs/000-022/2370f3522d4446eaabd1a319d10b7e22.glb",
+"name": "Robot Arm",
+"by": "David06",
+"free": "by",
+"place": "museum",
+"size": 2.0,
+"box": [
+1.441,
+2.0,
+1.587
+]
+},
+"armchair": {
+"path": "glbs/000-145/81ae47aa25664054830ca39cb9fa071d.glb",
+"name": "old armchair",
+"by": "DarksProducer",
+"free": "by",
+"place": "room",
+"size": 1.0,
+"box": [
+0.718,
+0.679,
+1.0
+],
+"turn": 180
+},
+"sofa": {
+"path": "glbs/000-006/80edec2de8c04a4fb335a48b550a2336.glb",
+"name": "Sofa",
+"by": "Urpo",
+"free": "by",
+"place": "room",
+"size": 2.0,
+"box": [
+2.0,
+0.839,
+0.659
+]
+},
+"desk": {
+"path": "glbs/000-043/23fa151346304c8bb8c58f58a76e6407.glb",
+"name": "Old Simple Desk",
+"by": "Blender3D",
+"free": "by",
+"place": "room",
+"size": 1.6,
+"box": [
+0.956,
+1.6,
+1.094
+]
+},
+"bed": {
+"path": "glbs/000-132/403c4a48e5ea4a9fbbb9a096d90973af.glb",
+"name": "Bed",
+"by": "khanhnguyen1189",
+"free": "by",
+"place": "room",
+"size": 2.0,
+"box": [
+1.978,
+2.0,
+0.767
+]
+},
+"hospital bed": {
+"path": "glbs/000-011/cb48b7d987b64203b5181f31e7e79938.glb",
+"name": "Textured Hospital Bed",
+"by": "weibelart",
+"free": "by",
+"place": "room",
+"size": 2.1,
+"box": [
+0.922,
+2.1,
+0.988
+]
+},
+"wheelchair": {
+"path": "glbs/000-080/6af0d66a358f45469537e236348dd3d8.glb",
+"name": "Wheelchair 3.0",
+"by": "neverfollow81",
+"free": "by",
+"place": "room",
+"size": 1.1,
+"box": [
+0.699,
+1.1,
+1.022
+],
+"turn": -90
+},
+"cradle": {
+"path": "glbs/000-076/045b13a746ce49f1a38977af3012d479.glb",
+"name": "Cradle (2020)",
+"by": "Agecroft",
+"free": "by",
+"place": "room",
+"size": 1.0,
+"box": [
+0.619,
+1.0,
+0.857
+]
+},
+"bookshelf": {
+"path": "glbs/000-031/8df6adc634bd4004894a5e70565dc52a.glb",
+"name": "Bookshelf",
+"by": "Idmental",
+"free": "by",
+"place": "room",
+"size": 2.0,
+"box": [
+0.494,
+2.0,
+1.523
+]
+},
+"bookcase": {
+"path": "glbs/000-009/75aa9519195647d99cf1e2d4863dbe87.glb",
+"name": "Antique wooden bookcase - Game model",
+"by": "Lorenzo Drago",
+"free": "by",
+"place": "room",
+"size": 2.0,
+"box": [
+1.7,
+0.301,
+2.0
+]
+},
+"cabinet": {
+"path": "glbs/000-087/9e3c504d96324b6584c7dde5ac9959d1.glb",
+"name": "Cabinet",
+"by": "JesusFong-kee",
+"free": "by",
+"place": "room",
+"size": 1.6,
+"box": [
+1.097,
+0.741,
+1.6
+]
+},
+"wardrobe": {
+"path": "glbs/000-070/e48bb01993c7464ea09a02465c87d25d.glb",
+"name": "Wardrobe",
+"by": "rizky alamsyah",
+"free": "by",
+"place": "room",
+"size": 2.0,
+"box": [
+1.366,
+0.805,
+2.0
+]
+},
+"drawer": {
+"path": "glbs/000-129/140728cbfa3a42c19d2402aabc88ff26.glb",
+"name": "Wooden Drawers",
+"by": "Mattyew",
+"free": "by",
+"place": "room",
+"size": 1.0,
+"box": [
+1.0,
+0.588,
+0.628
+]
+},
+"fireplace": {
+"path": "glbs/000-047/c62cba4534ae49328d4a830c56d9c34c.glb",
+"name": "fireplace",
+"by": "korolevalidia",
+"free": "by",
+"place": "room",
+"size": 1.8,
+"box": [
+1.8,
+0.799,
+1.489
+],
+"turn": -90
+},
+"stove": {
+"path": "glbs/000-112/fe4339a62a544ec081d23f85e1a8c7f7.glb",
+"name": "Gas Stove",
+"by": "Zian",
+"free": "by",
+"place": "room",
+"size": 1.0,
+"box": [
+0.742,
+0.691,
+1.0
+],
+"since": 1930
+},
+"oven": {
+"path": "glbs/000-031/8cc35c739c834b27b72d4761578dca3e.glb",
+"name": "Gas Oven",
+"by": "Francesco Coldesina",
+"free": "by",
+"place": "room",
+"size": 0.9,
+"box": [
+0.662,
+0.844,
+0.9
+]
+},
+"fridge": {
+"path": "glbs/000-016/26216fb1c1f24c77a3685af9f31aa5fe.glb",
+"name": "FRIDGE",
+"by": "cristian borra",
+"free": "by",
+"place": "room",
+"size": 1.8,
+"box": [
+0.891,
+0.984,
+1.8
+],
+"since": 1930
+},
+"washing machine": {
+"path": "glbs/000-073/82c91049303f4664a56cc0eaffa8d662.glb",
+"name": "Washing Machine (new)",
+"by": "nikita.bulgakov",
+"free": "by",
+"place": "room",
+"size": 0.9,
+"box": [
+0.625,
+0.614,
+0.9
+]
+},
+"sink": {
+"path": "glbs/000-120/ce1a06f7cbe1425099a145f851fc5dee.glb",
+"name": "Sink",
+"by": "Shining Salt",
+"free": "by",
+"place": "room",
+"size": 0.8,
+"box": [
+0.8,
+0.587,
+0.678
+]
+},
+"toilet": {
+"path": "glbs/000-038/24d1b493899d407780140688abae19bc.glb",
+"name": "Toilet",
+"by": "Xill",
+"free": "by",
+"place": "room",
+"size": 0.8,
+"box": [
+0.453,
+0.632,
+0.8
+]
+},
+"bathtub": {
+"path": "glbs/000-069/3350f81025974c53808a2efd2b31d4fd.glb",
+"name": "Bathtub",
+"by": "3ddominator",
+"free": "by",
+"place": "room",
+"size": 1.7,
+"box": [
+1.7,
+0.816,
+0.652
+]
+},
+"door": {
+"path": "glbs/000-021/8726b6c219a54ed585e096f267c2a35e.glb",
+"name": "Wooden door",
+"by": "HASSAN",
+"free": "by",
+"place": "room",
+"size": 2.1,
+"box": [
+1.076,
+0.256,
+2.1
+]
+},
+"window": {
+"path": "glbs/000-018/b08907202ad54cc982cbc111da27f37c.glb",
+"name": "Gothic window",
+"by": "Paulina",
+"free": "by",
+"place": "room",
+"size": 1.5,
+"box": [
+0.257,
+1.002,
+1.5
+]
+},
+"staircase": {
+"path": "glbs/000-051/ae9c7a2098534f31b00b1ed9461a2f98.glb",
+"name": "Spiral Merdiven ( Spiral Staircase )",
+"by": "Sahra Studios",
+"free": "by",
+"place": "room",
+"size": 3.0,
+"box": [
+1.921,
+1.922,
+3.0
+]
+},
+"ladder": {
+"path": "glbs/000-093/adf229c426194740ab0ec9cdb00262b4.glb",
+"name": "Ladder",
+"by": "niver_mk",
+"free": "by",
+"place": "room",
+"size": 2.5,
+"box": [
+2.5,
+0.581,
+2.172
+]
+},
+"computer": {
+"path": "glbs/000-047/f844c0357d284fd8baa1435e9ff31bb2.glb",
+"name": "Retro computer",
+"by": "Urpo",
+"free": "by",
+"place": "room",
+"size": 0.6,
+"box": [
+0.6,
+0.397,
+0.464
+],
+"since": 1970
+},
+"server rack": {
+"path": "glbs/000-091/62f6779cb7e448b19aaf58544c3c7218.glb",
+"name": "Server Rack",
+"by": "Spellkaze",
+"free": "by",
+"place": "room",
+"size": 2.0,
+"box": [
+0.647,
+0.647,
+2.0
+]
+},
+"control panel": {
+"path": "glbs/000-107/3baed9ac58184563812f896612a45dc0.glb",
+"name": "CNC Control Panel",
+"by": "Vinny Passmore",
+"free": "by",
+"place": "room",
+"size": 2.0,
+"box": [
+2.0,
+1.525,
+0.235
+]
+},
+"vending machine": {
+"path": "glbs/000-118/4bfb493631f84f8a9adc00bb69831000.glb",
+"name": "Vending Machine",
+"by": "Emanuel Silva",
+"free": "by",
+"place": "room",
+"size": 1.9,
+"box": [
+0.953,
+0.981,
+1.9
+]
+},
+"arcade machine": {
+"path": "glbs/000-005/a914bf3651e3496ea708dc0782eca212.glb",
+"name": "arcade machine",
+"by": "Logotyp",
+"free": "by",
+"place": "room",
+"size": 1.8,
+"box": [
+0.899,
+0.896,
+1.8
+]
+},
+"jukebox": {
+"path": "glbs/000-123/561bc43969e34bbe8d289087a2d38974.glb",
+"name": "JUKEBOX",
+"by": "arunkumar2057",
+"free": "by",
+"place": "room",
+"size": 1.5,
+"box": [
+0.631,
+0.8,
+1.5
+]
+},
+"blackboard": {
+"path": "glbs/000-122/34e922aab07a47df9f6032a8ac700cfd.glb",
+"name": "Blackboard",
+"by": "barism09",
+"free": "by",
+"place": "room",
+"size": 2.0,
+"box": [
+2.0,
+0.066,
+0.57
+]
+},
+"whiteboard": {
+"path": "glbs/000-008/d0b05bd140734a799666f0a29e1fe1bb.glb",
+"name": "Whiteboard",
+"by": "tboiston",
+"free": "by",
+"place": "room",
+"size": 2.0,
+"box": [
+2.0,
+0.096,
+1.283
+]
+},
+"cage": {
+"path": "glbs/000-031/f12cc13dec7b4b7282a51afe432ae808.glb",
+"name": "Cage",
+"by": "Thunder",
+"free": "by",
+"place": "room",
+"size": 1.5,
+"box": [
+1.228,
+1.228,
+1.5
+]
+},
+"billiard table": {
+"path": "glbs/000-077/411bfab979fc435eb129eef157bdf671.glb",
+"name": "Billiard table",
+"by": "harrimyl",
+"free": "by",
+"place": "room",
+"size": 2.5,
+"box": [
+1.384,
+2.5,
+0.817
+]
+},
+"christmas tree": {
+"path": "glbs/000-055/7529dc05f04847b798f2ee89bc4dd5ca.glb",
+"name": "Christmas Tree 2",
+"by": "rhcreations",
+"free": "by",
+"place": "room",
+"size": 2.2,
+"box": [
+2.173,
+2.2,
+2.116
+]
+},
+"coffee table": {
+"path": "glbs/000-036/ad38ff95b713412080992a48eab50899.glb",
+"name": "Victorian Coffee Table",
+"by": "Jamie McFarlane",
+"free": "by",
+"place": "room",
+"size": 1.2,
+"box": [
+0.546,
+1.2,
+0.539
+]
+},
+"filing cabinet": {
+"path": "glbs/000-118/619484b78fbe449ea5c0cdb68e8f2bd6.glb",
+"name": "Rusty Filing Cabinet",
+"by": "Amiel Goco",
+"free": "by",
+"place": "room",
+"size": 1.4,
+"box": [
+0.403,
+0.78,
+1.4
+]
+},
+"locker": {
+"path": "glbs/000-129/989c78a337ee43c19c26dfe29a27b453.glb",
+"name": "Locker",
+"by": "mfb64",
+"free": "by",
+"place": "room",
+"size": 1.9,
+"box": [
+0.759,
+0.78,
+1.9
+]
+},
+"mri": {
+"path": "glbs/000-078/7878f152c2434026a7ebf84ce8bc791f.glb",
+"name": "MRI Machine",
+"by": "Phillip Stephens",
+"free": "by",
+"place": "room",
+"size": 2.5,
+"box": [
+2.078,
+2.5,
+1.346
+],
+"since": 1980
+},
+"treadmill": {
+"path": "glbs/000-085/1346f077ce5a473ea9715230244907f9.glb",
+"name": "Treadmill 3D Model",
+"by": "Javier Martín Hidalgo",
+"free": "by",
+"place": "room",
+"size": 1.8,
+"box": [
+0.774,
+1.8,
+1.152
+]
+},
+"anvil": {
+"path": "glbs/000-051/f6123f83e46345ccac727e35d91392ee.glb",
+"name": "Asset02 Medieval Anvil",
+"by": "Margot D.",
+"free": "by",
+"place": "room",
+"size": 0.7,
+"box": [
+0.544,
+0.456,
+0.7
+]
+},
+"furnace": {
+"path": "glbs/000-119/72a2e853534149a88b25e34ade69fe4d.glb",
+"name": "Furnace",
+"by": "Valsev",
+"free": "by",
+"place": "room",
+"size": 2.2,
+"box": [
+1.665,
+1.224,
+2.2
+]
+},
+"workbench": {
+"path": "glbs/000-109/0a656f820321440499546896e0ae29b2.glb",
+"name": "Workbench",
+"by": "KieranRowland",
+"free": "by",
+"place": "room",
+"size": 2.0,
+"box": [
+1.098,
+2.0,
+1.523
+]
+},
+"crate": {
+"path": "glbs/000-045/3a0038be8ff94941a01713507c52f089.glb",
+"name": "Wooden Crate Redux",
+"by": "Geoffrey Brooks II",
+"free": "by",
+"place": "room",
+"size": 1.0,
+"box": [
+1.0,
+0.609,
+0.507
+]
+},
+"projector": {
+"path": "glbs/000-099/151d8ee40b244a9b9666822ddeb08557.glb",
+"name": "Eumig Film Projector",
+"by": "AleixoAlonso",
+"free": "by",
+"place": "room",
+"size": 0.5,
+"box": [
+0.156,
+0.5,
+0.345
+]
+},
+"telephone booth": {
+"path": "glbs/000-156/8ab0dd710f0f4372bf53a2bd944a783f.glb",
+"name": "Telephone Booth",
+"by": "1Lqs",
+"free": "by",
+"place": "room",
+"size": 2.3,
+"box": [
+0.941,
+0.941,
+2.3
+],
+"also": [
+"phone box"
+]
+},
+"carpet": {
+"path": "glbs/000-079/434fcc9211e1434dbee7c5024c191c4c.glb",
+"name": "Carpet",
+"by": "Seismic_Creations",
+"free": "by",
+"place": "room",
+"size": 2.0,
+"box": [
+2.0,
+1.233,
+0.022
+]
+},
+"electric chair": {
+"path": "glbs/000-063/087ab4f533934b0ca75018c2d0682eed.glb",
+"name": "electric chair",
+"by": "Hipnoposer",
+"free": "by",
+"place": "room",
+"size": 1.5,
+"box": [
+0.746,
+0.898,
+1.5
+]
+},
+"bus": {
+"path": "glbs/000-103/51b66585d32142058500fc5001567d1d.glb",
+"name": "bus",
+"by": "The_Ping Pro",
+"free": "by",
+"place": "street",
+"size": 11.0,
+"box": [
+2.374,
+11.0,
+3.121
+],
+"turn": -90,
+"since": 1950,
+"moves": "drive"
+},
+"double decker bus": {
+"path": "glbs/000-065/b809e5698e3444a3b62bb58654caac75.glb",
+"name": "Low Detail London Bus",
+"by": "JohnnySix",
+"free": "by",
+"place": "street",
+"size": 10.0,
+"box": [
+5.074,
+10.0,
+7.515
+]
+},
+"taxi": {
+"path": "glbs/000-035/8ded9c1a90eb40f387e05b2b6cc6de62.glb",
+"name": "Taxi",
+"by": "businessyuen",
+"free": "by",
+"place": "street",
+"size": 4.6,
+"box": [
+2.178,
+4.6,
+2.186
+],
+"since": 1970,
+"moves": "drive",
+"many": 3
+},
+"police car": {
+"path": "glbs/000-100/9166b13b6ae341f4bfc093edb71d74f4.glb",
+"name": "Police car",
+"by": "Mateusz Woliński",
+"free": "by",
+"place": "street",
+"size": 5.0,
+"box": [
+1.958,
+5.0,
+2.243
+],
+"since": 1970,
+"moves": "drive",
+"also": [
+"police cruiser"
+]
+},
+"ambulance": {
+"path": "glbs/000-122/1061168f9ec345db81cffb81c17f3649.glb",
+"name": "Ambulance",
+"by": "RCC Design",
+"free": "by",
+"place": "street",
+"size": 6.0,
+"box": [
+6.0,
+5.967,
+1.555
+],
+"since": 1970,
+"moves": "drive"
+},
+"fire truck": {
+"path": "glbs/000-107/e0fadd42bd3b448eaa0eb660764c170a.glb",
+"name": "Fire Truck",
+"by": "codexito",
+"free": "by",
+"place": "street",
+"size": 9.0,
+"box": [
+2.996,
+9.0,
+2.52
+],
+"since": 1960,
+"moves": "drive"
+},
+"school bus": {
+"path": "glbs/000-128/05f6e7861e8e4e7d86ad0ca67d9673c0.glb",
+"name": "FREE SCHOOL BUS",
+"by": "bijuekuttappu",
+"free": "by",
+"place": "street",
+"size": 11.0,
+"box": [
+5.625,
+11.0,
+6.201
+],
+"moves": "drive"
+},
+"van": {
+"path": "glbs/000-056/b6d1bdd8df584d958b92f1828a33fd9e.glb",
+"name": "VW Van",
+"by": "Milton",
+"free": "by",
+"place": "street",
+"size": 5.0,
+"box": [
+1.875,
+5.0,
+2.319
+],
+"turn": -90,
+"since": 1950,
+"moves": "drive"
+},
+"race car": {
+"path": "glbs/000-012/09b4b84a869c4726bab6687513b422ca.glb",
+"name": "RaceCar RC-13",
+"by": "Dahie",
+"free": "by",
+"place": "street",
+"size": 4.5,
+"box": [
+1.903,
+4.5,
+1.089
+],
+"since": 1970,
+"moves": "drive"
+},
+"sports car": {
+"path": "glbs/000-118/c824fa919023466c8603b84905aae73e.glb",
+"name": "HCR2 Sports Car",
+"by": "oakar258",
+"free": "by",
+"place": "street",
+"size": 4.4,
+"box": [
+2.226,
+4.4,
+1.972
+],
+"since": 1950,
+"moves": "drive"
+},
+"vintage car": {
+"path": "glbs/000-054/104c6dcf9e3c43c1a28592ea7fd2a2c2.glb",
+"name": "Classic Vintage Car",
+"by": "dammne",
+"free": "by",
+"place": "street",
+"size": 4.2,
+"box": [
+2.129,
+4.2,
+1.355
+],
+"moves": "drive",
+"also": [
+"automobile"
+]
+},
+"old car": {
+"path": "glbs/000-064/6e14476ac3304001911b8f05354c5bd7.glb",
+"name": "Old Car",
+"by": "ashytrashbean",
+"free": "by",
+"place": "street",
+"size": 4.2,
+"box": [
+1.602,
+4.2,
+1.4
+],
+"turn": -90,
+"moves": "drive"
+},
+"motorcycle": {
+"path": "glbs/000-054/fab401e6e0a14c88a3f3bc994627e313.glb",
+"name": "Motorcycle",
+"by": "Jenna Ward",
+"free": "by",
+"place": "street",
+"size": 2.1,
+"box": [
+0.682,
+2.1,
+1.131
+],
+"since": 1940,
+"moves": "drive"
+},
+"bicycle": {
+"path": "glbs/000-120/197dd882a69846e0825e80566996cbba.glb",
+"name": "Bicycle",
+"by": "TheDrone",
+"free": "by",
+"place": "street",
+"size": 1.8,
+"box": [
+0.511,
+1.8,
+1.058
+],
+"turn": -90,
+"since": 1900
+},
+"scooter": {
+"path": "glbs/000-032/9479a6d3f1474971afde26b33fe96c55.glb",
+"name": "Tier scooter",
+"by": "Niilo Poutanen",
+"free": "by",
+"place": "street",
+"size": 1.8,
+"box": [
+1.752,
+0.674,
+1.8
+]
+},
+"rickshaw": {
+"path": "glbs/000-094/18557a4ff0684bf79364562ca1144946.glb",
+"name": "Vintage Rickshaw",
+"by": "raifultopu",
+"free": "by",
+"place": "street",
+"size": 2.8,
+"box": [
+2.8,
+0.913,
+1.37
+]
+},
+"tram": {
+"path": "glbs/000-081/016319b3d12c4d1aa6cb157909032200.glb",
+"name": "Classic Tram",
+"by": "pmm",
+"free": "by",
+"place": "street",
+"size": 14.0,
+"box": [
+12.703,
+14.0,
+12.517
+],
+"moves": "drive"
+},
+"train": {
+"path": "glbs/000-090/f5fa509073504c43b139e80ab62b6d11.glb",
+"name": "Train",
+"by": "andysedano",
+"free": "by",
+"place": "street",
+"size": 18.0,
+"box": [
+5.423,
+18.0,
+6.94
+],
+"turn": 90,
+"moves": "drive"
+},
+"locomotive": {
+"path": "glbs/000-132/f2a0065040f94e8ab1b55707be151442.glb",
+"name": "Locomotive",
+"by": "_SeF_",
+"free": "by",
+"place": "street",
+"size": 16.0,
+"box": [
+3.572,
+16.0,
+2.909
+],
+"moves": "drive"
+},
+"steam locomotive": {
+"path": "glbs/000-142/5827b185dbbe436ca4924c39b0aee342.glb",
+"name": "Steam Locomotive",
+"by": "Johnson Martin",
+"free": "by",
+"place": "street",
+"size": 16.0,
+"box": [
+6.119,
+16.0,
+4.0
+],
+"moves": "drive"
+},
+"steam train": {
+"path": "glbs/000-018/29910176fa8e42fba97fdc011fd840cc.glb",
+"name": "Steam Train",
+"by": "supamas",
+"free": "by",
+"place": "street",
+"size": 18.0,
+"box": [
+14.639,
+18.0,
+8.712
+],
+"turn": 90,
+"moves": "drive"
+},
+"subway": {
+"path": "glbs/000-153/a42fa0e9decb4756bc03095433919393.glb",
+"name": "subway train exterior",
+"by": "jameshughdalton",
+"free": "by",
+"place": "street",
+"size": 18.0,
+"box": [
+3.778,
+18.0,
+2.911
+],
+"turn": 90,
+"moves": "drive"
+},
+"carriage": {
+"path": "glbs/000-008/88051117075346b4bf8c4b1d90679f3c.glb",
+"name": "Carriage",
+"by": "alexxx_xarchenko",
+"free": "by",
+"place": "street",
+"size": 3.5,
+"box": [
+1.782,
+3.5,
+2.18
+]
+},
+"horse carriage": {
+"path": "glbs/000-035/71e1a37141074168a3ead925e1f1ef19.glb",
+"name": "Free model of the month - Horse Carriage",
+"by": "assetfactory",
+"free": "by",
+"place": "street",
+"size": 5.0,
+"box": [
+2.199,
+5.0,
+3.492
+],
+"turn": 90
+},
+"street light": {
+"path": "glbs/000-087/71853da424aa4b208e14f6cf430339ae.glb",
+"name": "Street lights",
+"by": "U-like",
+"free": "by",
+"place": "street",
+"size": 6.0,
+"box": [
+0.996,
+0.996,
+6.0
+],
+"since": 1900
+},
+"lamppost": {
+"path": "glbs/000-044/9a486de0f04b49b9aa1095675bc42b15.glb",
+"name": "Victorian lamppost",
+"by": "rebeccafuller",
+"free": "by",
+"place": "street",
+"size": 4.0,
+"box": [
+2.078,
+1.198,
+4.0
+]
+},
+"traffic light": {
+"path": "glbs/000-078/bad8aa4988474919be8f48920dde7e3d.glb",
+"name": "NYC 80's Traffic Light",
+"by": "evgenymur",
+"free": "by",
+"place": "street",
+"size": 4.0,
+"box": [
+1.459,
+1.67,
+4.0
+]
+},
+"fire hydrant": {
+"path": "glbs/000-112/d021f42ea8c44afe9c90655beaa36d89.glb",
+"name": "American fire hydrant",
+"by": "Fayruso",
+"free": "by",
+"place": "street",
+"size": 0.8,
+"box": [
+0.8,
+0.388,
+0.662
+]
+},
+"mailbox": {
+"path": "glbs/000-068/132c790ac74c42a0bb1a5fc7e3d43d7e.glb",
+"name": "Home US Mailbox",
+"by": "Glowbox 3D",
+"free": "by",
+"place": "street",
+"size": 1.3,
+"box": [
+0.267,
+0.544,
+1.3
+]
+},
+"phone booth": {
+"path": "glbs/000-081/94fca8c5ac9f4974bd4a02e8f571f493.glb",
+"name": "Phone Booth",
+"by": "Mountrise",
+"free": "by",
+"place": "street",
+"size": 2.4,
+"box": [
+0.998,
+1.035,
+2.4
+],
+"since": 1920
+},
+"bench": {
+"path": "glbs/000-036/dd5f87e5b8644111b8180515eed4c54e.glb",
+"name": "Wooden Bench",
+"by": "3DMish",
+"free": "by",
+"place": "street",
+"size": 1.8,
+"box": [
+1.8,
+1.098,
+1.145
+]
+},
+"fountain": {
+"path": "glbs/000-131/8580500134194ba5be3f6df7593049f2.glb",
+"name": "Fountain",
+"by": "yorre.detavernier",
+"free": "by",
+"place": "street",
+"size": 6.0,
+"box": [
+6.0,
+5.909,
+3.351
+]
+},
+"statue of liberty": {
+"path": "glbs/000-115/84094e8d5e724b5c882cf576ca12e44e.glb",
+"name": "Statue Of Liberty",
+"by": "Gravity Jack",
+"free": "by",
+"place": "street",
+"size": 40.0,
+"box": [
+10.425,
+13.2,
+40.0
+]
+},
+"clock tower": {
+"path": "glbs/000-059/aeb85300d0734071966c379d0c173527.glb",
+"name": "Clock Tower",
+"by": "Darknest",
+"free": "by",
+"place": "street",
+"size": 30.0,
+"box": [
+10.006,
+10.006,
+30.0
+]
+},
+"church": {
+"path": "glbs/000-039/455504ba96e4480c9c48d55a1944812d.glb",
+"name": "Church",
+"by": "shakiller",
+"free": "by",
+"place": "street",
+"size": 25.0,
+"box": [
+9.182,
+25.0,
+16.921
+]
+},
+"cathedral": {
+"path": "glbs/000-142/cbe2bbde869c4139912ce2cc35567d2c.glb",
+"name": "Notre Dame de Paris",
+"by": "copybrian",
+"free": "by",
+"place": "street",
+"size": 50.0,
+"box": [
+50.0,
+38.164,
+31.682
+]
+},
+"mosque": {
+"path": "glbs/000-100/7390d3f23f6844b59f80735601ce4958.glb",
+"name": "Mosque",
+"by": "anawai",
+"free": "by",
+"place": "street",
+"size": 35.0,
+"box": [
+26.529,
+21.035,
+35.0
+]
+},
+"temple": {
+"path": "glbs/000-128/0ffd9067916642779ae1c270d083d77f.glb",
+"name": "CHINESE TEMPLE",
+"by": "mervemacit",
+"free": "by",
+"place": "street",
+"size": 20.0,
+"box": [
+10.296,
+20.0,
+16.99
+]
+},
+"pagoda": {
+"path": "glbs/000-053/7be6145f685f47a3a61ee3f19298cadd.glb",
+"name": "japanese shrine - pagoda",
+"by": "LeviWalker1999",
+"free": "by",
+"place": "street",
+"size": 25.0,
+"box": [
+12.074,
+14.326,
+25.0
+]
+},
+"synagogue": {
+"path": "glbs/000-154/0465cd3e68c84fc1b16d41891627b797.glb",
+"name": "Sidra - Synagoga drewniana / Wooden synagogue",
+"by": "Grodzka Gate - NN Theatre Centre",
+"free": "by",
+"place": "street",
+"size": 20.0,
+"box": [
+20.0,
+18.543,
+13.724
+]
+},
+"skyscraper": {
+"path": "glbs/000-145/c04fafec4b034107a74035cf4f344d14.glb",
+"name": "Skyscraper",
+"by": "3DDomino",
+"free": "by",
+"place": "street",
+"size": 90.0,
+"box": [
+38.324,
+38.324,
+90.0
+],
+"since": 1950
+},
+"hotel": {
+"path": "glbs/000-128/55c789602a4a4cabb93dd87207bd233f.glb",
+"name": "Hotel",
+"by": "KattyLi",
+"free": "by",
+"place": "street",
+"size": 25.0,
+"box": [
+23.716,
+25.0,
+20.479
+]
+},
+"hospital": {
+"path": "glbs/000-077/8d8faa572e8047f99118b0958b5cd0fe.glb",
+"name": "Hospital Building",
+"by": "satish.u",
+"free": "by",
+"place": "street",
+"size": 30.0,
+"box": [
+16.135,
+17.014,
+30.0
+],
+"since": 1940
+},
+"school": {
+"path": "glbs/000-120/226f47e33bb2406086ad0e3c56a1269f.glb",
+"name": "Musik School",
+"by": "swjeta",
+"free": "by",
+"place": "street",
+"size": 25.0,
+"box": [
+25.0,
+20.948,
+4.301
+]
+},
+"factory": {
+"path": "glbs/000-066/770acf6b0da74af397f748d95141f8be.glb",
+"name": "industrial building",
+"by": "spicybamer",
+"free": "by",
+"place": "street",
+"size": 40.0,
+"box": [
+38.696,
+40.0,
+33.725
+]
+},
+"warehouse": {
+"path": "glbs/000-068/e6e105d35b3f486292c42ffa52f363c0.glb",
+"name": "Warehouses",
+"by": "99.Miles",
+"free": "by",
+"place": "street",
+"size": 30.0,
+"box": [
+30.0,
+13.078,
+5.22
+],
+"since": 1900
+},
+"restaurant": {
+"path": "glbs/000-131/3f53f654902547738264b5acc82d4c9c.glb",
+"name": "Restaurant v1",
+"by": "checomx",
+"free": "by",
+"place": "street",
+"size": 12.0,
+"box": [
+12.0,
+8.348,
+2.551
+]
+},
+"cafe": {
+"path": "glbs/000-079/413d28799647477f95684aedd9d4b67e.glb",
+"name": "cafe",
+"by": "13b_rew",
+"free": "by",
+"place": "street",
+"size": 8.0,
+"box": [
+8.0,
+5.12,
+4.661
+]
+},
+"cinema": {
+"path": "glbs/000-056/29f2043486564313a0013efa056ba2f3.glb",
+"name": "Small Cinema",
+"by": "berti_120",
+"free": "by",
+"place": "street",
+"size": 20.0,
+"box": [
+15.51,
+20.0,
+14.885
+],
+"also": [
+"movie theater"
+]
+},
+"stadium": {
+"path": "glbs/000-074/37c9bfbd9ee64b90bd67ab7f500317e1.glb",
+"name": "Camp Nou Stadium",
+"by": "farhad.Guli",
+"free": "by",
+"place": "street",
+"size": 120.0,
+"box": [
+117.064,
+120.0,
+24.738
+],
+"since": 1950
+},
+"courthouse": {
+"path": "glbs/000-072/93f728fe531d44628b66f94fb6f91cfc.glb",
+"name": "Orange County Historic Courthouse",
+"by": "ara",
+"free": "by",
+"place": "street",
+"size": 30.0,
+"box": [
+30.0,
+25.555,
+13.108
+]
+},
+"mansion": {
+"path": "glbs/000-066/c68044a625e9429f9ca6c11fc1756037.glb",
+"name": "Mansion 1",
+"by": "aitortilla01",
+"free": "by",
+"place": "street",
+"size": 25.0,
+"box": [
+25.0,
+22.075,
+5.016
+]
+},
+"apartment": {
+"path": "glbs/000-137/0774fde532ee4b479f5dcca139b31abb.glb",
+"name": "Midwestern Apartment 1",
+"by": "hamma085",
+"free": "by",
+"place": "street",
+"size": 25.0,
+"box": [
+9.019,
+25.0,
+6.675
+],
+"also": [
+"apartment block"
+]
+},
+"garage": {
+"path": "glbs/000-040/d665126c67ff4a8badec7864e2479d9f.glb",
+"name": "Old garage",
+"by": "Yury Misiyuk",
+"free": "by",
+"place": "street",
+"size": 7.0,
+"box": [
+4.435,
+7.0,
+2.721
+],
+"since": 1900
+},
+"market stall": {
+"path": "glbs/000-148/546b27cf4214470a98a8aa1eef4ca5ec.glb",
+"name": "market stall",
+"by": "Marie08",
+"free": "by",
+"place": "street",
+"size": 3.0,
+"box": [
+3.0,
+2.308,
+1.849
+]
+},
+"billboard": {
+"path": "glbs/000-134/81110f71e7d944c5a159bf354e977721.glb",
+"name": "Billboards",
+"by": "Genesis Gateway",
+"free": "by",
+"place": "street",
+"size": 8.0,
+"box": [
+7.384,
+5.256,
+8.0
+]
+},
+"crane": {
+"path": "glbs/000-054/6bf347756e374d17ab4cbf3fb33f6a10.glb",
+"name": "Medieval Wooden Crane",
+"by": "rautkrutant055",
+"free": "by",
+"place": "street",
+"size": 30.0,
+"box": [
+21.42,
+11.212,
+30.0
+]
+},
+"excavator": {
+"path": "glbs/000-103/f90a6a8a272e44febc69ade8d8d5bb8e.glb",
+"name": "Toy Excavator",
+"by": "BlackCube",
+"free": "by",
+"place": "street",
+"size": 9.0,
+"box": [
+4.122,
+9.0,
+5.423
+]
+},
+"bulldozer": {
+"path": "glbs/000-158/cf33c60bc4ca45d38801e987f7529a2a.glb",
+"name": "Bulldozer",
+"by": "Jakob Henerey",
+"free": "by",
+"place": "street",
+"size": 6.0,
+"box": [
+3.976,
+6.0,
+5.035
+]
+},
+"forklift": {
+"path": "glbs/000-138/e79f0768aec6431d8e6f3874e5acc5f2.glb",
+"name": "Forklift",
+"by": "alban",
+"free": "by",
+"place": "street",
+"size": 3.5,
+"box": [
+3.5,
+3.0,
+3.005
+],
+"turn": -90
+},
+"cement mixer": {
+"path": "glbs/000-111/6994b7287ecb4cd39b0917ec9fb49196.glb",
+"name": "Cement Mixer",
+"by": "Víctor Hernández",
+"free": "by",
+"place": "street",
+"size": 8.0,
+"box": [
+4.828,
+7.218,
+8.0
+]
+},
+"dump truck": {
+"path": "glbs/000-147/1e989a8ce0d54975a14bef386b29a1a7.glb",
+"name": "Ural 55571 Dump truck",
+"by": "Basic Hsu",
+"free": "by",
+"place": "street",
+"size": 8.0,
+"box": [
+2.902,
+8.0,
+3.136
+],
+"turn": 180,
+"moves": "drive"
+},
+"garbage truck": {
+"path": "glbs/000-030/5d505fdbcc594cb3b3f1b30be8240ad7.glb",
+"name": "Garbage Truck",
+"by": "Lung_ong",
+"free": "by",
+"place": "street",
+"size": 9.0,
+"box": [
+3.23,
+9.0,
+4.258
+],
+"turn": 90,
+"moves": "drive"
+},
+"tanker truck": {
+"path": "glbs/000-117/0bfeafdb2eb94612ad89ea2e794cf249.glb",
+"name": "Tanker Truck",
+"by": "ezbreneman",
+"free": "by",
+"place": "street",
+"size": 14.0,
+"box": [
+5.496,
+14.0,
+5.909
+],
+"moves": "drive"
+},
+"truck": {
+"path": "glbs/000-002/0e44906698d74142a58cd90addbba927.glb",
+"name": "RUSTY TRUCK",
+"by": "randombug",
+"free": "by",
+"place": "street",
+"size": 9.0,
+"box": [
+7.781,
+9.0,
+3.678
+],
+"turn": 90,
+"since": 1960,
+"moves": "drive"
+},
+"trailer": {
+"path": "glbs/000-065/b21a05025472417c8dc06e31c2481dfb.glb",
+"name": "Military Trailer",
+"by": "merlin_53",
+"free": "by",
+"place": "street",
+"size": 10.0,
+"box": [
+5.285,
+10.0,
+4.994
+]
+},
+"eiffel tower": {
+"path": "glbs/000-033/e0ac58f43707439f8ce630435c96031e.glb",
+"name": "EIFFEL TOWER",
+"by": "LOUIS",
+"free": "by",
+"place": "street",
+"size": 120.0,
+"box": [
+120.0,
+81.111,
+106.882
+]
+},
+"big ben": {
+"path": "glbs/000-027/c8c3917864624058831ca02ac229fb12.glb",
+"name": "Big Ben",
+"by": "focara",
+"free": "by",
+"place": "street",
+"size": 60.0,
+"box": [
+8.619,
+8.609,
+60.0
+]
+},
+"leaning tower": {
+"path": "glbs/000-073/f0456bc36bdc4bfd8890f0dfdaf86656.glb",
+"name": "Leaning tower of Pisa",
+"by": "Aglaiapoulida",
+"free": "by",
+"place": "street",
+"size": 45.0,
+"box": [
+30.333,
+30.333,
+45.0
+]
+},
+"shopping cart": {
+"path": "glbs/000-120/b96f896453b240ae804d0399f1faf027.glb",
+"name": "Shopping Cart",
+"by": "AdrianXY",
+"free": "by",
+"place": "street",
+"size": 1.0,
+"box": [
+0.618,
+1.0,
+0.968
+]
+},
+"trash can": {
+"path": "glbs/000-138/576e6bcadb764bb5ad91bf48d93a95a5.glb",
+"name": "Trash can",
+"by": "Holydust",
+"free": "by",
+"place": "street",
+"size": 1.0,
+"box": [
+0.582,
+0.609,
+1.0
+]
+},
+"dumpster": {
+"path": "glbs/000-094/f80a2a0af6924562be10be7354b7a72f.glb",
+"name": "Dumpster",
+"by": "jmarcos28",
+"free": "by",
+"place": "street",
+"size": 2.0,
+"box": [
+2.0,
+1.082,
+1.403
+]
+},
+"barricade": {
+"path": "glbs/000-014/2838fd388f7b484b8039a0ef977fc866.glb",
+"name": "Wooden Barricades",
+"by": "ANRUVAL_3D_MODELS",
+"free": "by",
+"place": "street",
+"size": 2.0,
+"box": [
+0.313,
+2.0,
+0.921
+]
+},
+"manhole": {
+"path": "glbs/000-158/a657396d68fa43f0ac7da12a6403d59f.glb",
+"name": "Manhole",
+"by": "Sirenko",
+"free": "by",
+"place": "street",
+"size": 1.0,
+"box": [
+1.0,
+1.0,
+0.075
+]
+},
+"cart": {
+"path": "glbs/000-101/88d21787a85b464c9592472d0b62051f.glb",
+"name": "Cart",
+"by": "Novojilov7",
+"free": "by",
+"place": "street",
+"size": 3.0,
+"box": [
+1.097,
+3.0,
+1.018
+],
+"turn": 90
+},
+"rubble": {
+"path": "glbs/000-064/13835c3280f343739e7021290fcb938e.glb",
+"name": "Beach Rock rubble",
+"by": "esayyad",
+"free": "by",
+"place": "street",
+"size": 5.0,
+"box": [
+5.0,
+3.634,
+2.379
+]
+},
+"ruins": {
+"path": "glbs/000-070/58abd139650e491c863e805db55cd2a4.glb",
+"name": "ruins",
+"by": "xammurapi88",
+"free": "by",
+"place": "street",
+"size": 15.0,
+"box": [
+15.0,
+14.735,
+13.32
+]
+},
+"horse": {
+"path": "glbs/000-082/29a679df4a014b55a9476b520b430895.glb",
+"name": "Horse",
+"by": "nikita",
+"free": "by",
+"place": "land",
+"size": 2.4,
+"box": [
+2.4,
+1.792,
+1.912
+]
+},
+"donkey": {
+"path": "glbs/000-016/7730e7c08e7043b787647ba37519d9b9.glb",
+"name": "Donkey 3D",
+"by": "Talha Riaz",
+"free": "by",
+"place": "land",
+"size": 1.8,
+"box": [
+0.5,
+1.8,
+1.343
+],
+"turn": -90,
+"many": 3,
+"also": [
+"mule"
+]
+},
+"camel": {
+"path": "glbs/000-038/44ef2ea4b50a49e395e5e3ebbdc99f98.glb",
+"name": "camel",
+"by": "omarme37",
+"free": "by",
+"place": "land",
+"size": 3.0,
+"box": [
+0.91,
+3.0,
+2.425
+],
+"turn": -90,
+"many": 5
+},
+"cow": {
+"path": "glbs/000-042/99d333e3b4e4470a8d7d38436489c001.glb",
+"name": "Cow",
+"by": "Josué Boisvert",
+"free": "by",
+"place": "land",
+"size": 2.4,
+"box": [
+0.598,
+2.4,
+1.157
+],
+"many": 5
+},
+"bull": {
+"path": "glbs/000-080/3c0ad02af35d490b8c4163b3bbab905e.glb",
+"name": "Charging Bull",
+"by": "gelmi.com.br",
+"free": "by",
+"place": "land",
+"size": 2.5,
+"box": [
+1.058,
+2.5,
+1.093
+]
+},
+"buffalo": {
+"path": "glbs/000-016/14d376df3070448ba82e423c2392057b.glb",
+"name": "Buffalo",
+"by": "hendrikReyneke",
+"free": "by",
+"place": "land",
+"size": 2.8,
+"box": [
+1.298,
+2.8,
+1.471
+],
+"many": 5
+},
+"bison": {
+"path": "glbs/000-058/3c1734c020cc47fa90166a15ce585430.glb",
+"name": "БИЗОН BISON",
+"by": "victory_mirosya",
+"free": "by",
+"place": "land",
+"size": 3.0,
+"box": [
+0.94,
+3.0,
+1.967
+],
+"turn": 90
+},
+"goat": {
+"path": "glbs/000-049/2624ac2ce2364930ba2d5f70eb7aa1ea.glb",
+"name": "Goat",
+"by": "hendrikReyneke",
+"free": "by",
+"place": "land",
+"size": 1.3,
+"box": [
+0.285,
+1.3,
+0.893
+],
+"many": 5
+},
+"sheep": {
+"path": "glbs/000-085/67abff7459f34afca11e3effab62c761.glb",
+"name": "Sheep",
+"by": "hendrikReyneke",
+"free": "by",
+"place": "land",
+"size": 1.3,
+"box": [
+0.411,
+1.3,
+0.826
+],
+"many": 7
+},
+"pig": {
+"path": "glbs/000-023/6d78fe9cec03483ba6d3e4ff30dc6265.glb",
+"name": "Pig",
+"by": "BojanBabic",
+"free": "by",
+"place": "land",
+"size": 1.4,
+"box": [
+1.4,
+1.243,
+1.156
+]
+},
+"boar": {
+"path": "glbs/000-068/fdd9a3b960994ee3938f3ae45c2bcb37.glb",
+"name": "Boar",
+"by": "Polynudj",
+"free": "by",
+"place": "land",
+"size": 1.5,
+"box": [
+0.51,
+1.5,
+0.871
+]
+},
+"deer": {
+"path": "glbs/000-000/01f33919650c421e91666908db8c421e.glb",
+"name": "Deer",
+"by": "aeonfitzgerald",
+"free": "by",
+"place": "land",
+"size": 2.0,
+"box": [
+0.877,
+1.71,
+2.0
+]
+},
+"moose": {
+"path": "glbs/000-039/f54b5a7b10a1485bb7ac658f4cec077d.glb",
+"name": "лось moose",
+"by": "victory_mirosya",
+"free": "by",
+"place": "land",
+"size": 2.8,
+"box": [
+1.734,
+2.8,
+2.208
+],
+"turn": 90
+},
+"reindeer": {
+"path": "glbs/000-124/bfd069b4e1994fbeac9cecac5d7e1f8b.glb",
+"name": "caribou",
+"by": "dinomaster",
+"free": "by",
+"place": "land",
+"size": 2.0,
+"box": [
+0.715,
+1.993,
+2.0
+]
+},
+"lion": {
+"path": "glbs/000-148/f94d39b60c5846148b63b523c8e85ed4.glb",
+"name": "Lion",
+"by": "daniel.jibi",
+"free": "by",
+"place": "land",
+"size": 2.3,
+"box": [
+2.3,
+2.082,
+1.49
+]
+},
+"tiger": {
+"path": "glbs/000-157/51ed5186afb04487ae6adb51f8ffd09b.glb",
+"name": "Tiger",
+"by": "Nyilonelycompany",
+"free": "by",
+"place": "land",
+"size": 2.5,
+"box": [
+2.22,
+2.494,
+2.5
+]
+},
+"leopard": {
+"path": "glbs/000-152/0aa47cb5f29647c3964480ec9216468a.glb",
+"name": "Leopard",
+"by": "hendrikReyneke",
+"free": "by",
+"place": "land",
+"size": 2.0,
+"box": [
+0.503,
+2.0,
+0.906
+]
+},
+"cheetah": {
+"path": "glbs/000-061/b36caff5df6148c191629c02e6fe36eb.glb",
+"name": "Cheetah",
+"by": "hendrikReyneke",
+"free": "by",
+"place": "land",
+"size": 1.9,
+"box": [
+0.444,
+1.9,
+1.047
+]
+},
+"jaguar": {
+"path": "glbs/000-005/91c61c329d2a4668816f81f08dfcd492.glb",
+"name": "jaguar",
+"by": "Ear.Rodriguez",
+"free": "by",
+"place": "land",
+"size": 1.9,
+"box": [
+1.807,
+1.9,
+1.9
+]
+},
+"bear": {
+"path": "glbs/000-148/95baabcbc8634f6dace4376767a6024e.glb",
+"name": "Grizzly Bear",
+"by": "freddy1231",
+"free": "by",
+"place": "land",
+"size": 2.2,
+"box": [
+1.164,
+2.2,
+1.878
+]
+},
+"polar bear": {
+"path": "glbs/000-017/8c12dafa63ab470a8c2196a66052a0df.glb",
+"name": "Polar Bear",
+"by": "AIUM2",
+"free": "by",
+"place": "land",
+"size": 2.5,
+"box": [
+0.813,
+2.5,
+1.279
+]
+},
+"panda": {
+"path": "glbs/000-059/388c3230515848cb9c07724f2230af43.glb",
+"name": "Panda",
+"by": "firoh",
+"free": "by",
+"place": "land",
+"size": 1.7,
+"box": [
+1.168,
+1.601,
+1.7
+]
+},
+"wolf": {
+"path": "glbs/000-068/9e7aceacef0f4486b605abdf1f62e4ac.glb",
+"name": "Wolf",
+"by": "Hiago Tadeu",
+"free": "by",
+"place": "land",
+"size": 1.6,
+"box": [
+0.418,
+1.6,
+0.699
+]
+},
+"fox": {
+"path": "glbs/000-119/215b317cabfa42c48fad08d8b9a8fb8d.glb",
+"name": "Fox",
+"by": "AIUM2",
+"free": "by",
+"place": "land",
+"size": 1.1,
+"box": [
+0.227,
+1.1,
+0.631
+]
+},
+"hyena": {
+"path": "glbs/000-111/f74b47c36a10443388905407958db591.glb",
+"name": "Hyena",
+"by": "hendrikReyneke",
+"free": "by",
+"place": "land",
+"size": 1.5,
+"box": [
+0.434,
+1.5,
+0.969
+]
+},
+"dog": {
+"path": "glbs/000-116/a89b49b3d9c647a8805d8d5287f47f48.glb",
+"name": "Dog",
+"by": "Yury Misiyuk",
+"free": "by",
+"place": "land",
+"size": 1.1,
+"box": [
+1.1,
+0.281,
+0.741
+]
+},
+"cat": {
+"path": "glbs/000-090/655edd88cfa74d2cafc13c7aa387d137.glb",
+"name": "Cat",
+"by": "zz062050x",
+"free": "by",
+"place": "land",
+"size": 0.6,
+"box": [
+0.6,
+0.596,
+0.57
+]
+},
+"elephant": {
+"path": "glbs/000-051/160345df6cc544f2be85750ec2549708.glb",
+"name": "Elephant",
+"by": "Sandeep Kakani",
+"free": "by",
+"place": "land",
+"size": 5.0,
+"box": [
+1.337,
+2.738,
+5.0
+],
+"turn": -90
+},
+"rhinoceros": {
+"path": "glbs/000-111/65e9105d24314887bf8dafb06d3401d0.glb",
+"name": "White Rhinoceros",
+"by": "SDPM Esare",
+"free": "by",
+"place": "land",
+"size": 3.5,
+"box": [
+3.5,
+1.673,
+1.725
+]
+},
+"rhino": {
+"path": "glbs/000-143/a915d9179fe6422b9d669a3a0d726b8e.glb",
+"name": "Rhino Animation Walk",
+"by": "GremorySaiyan",
+"free": "by",
+"place": "land",
+"size": 3.5,
+"box": [
+3.5,
+1.259,
+1.725
+]
+},
+"hippopotamus": {
+"path": "glbs/000-145/38296318f6234054bf849608ed7ca3b8.glb",
+"name": "Hippopotamus",
+"by": "AIUM2",
+"free": "by",
+"place": "land",
+"size": 3.5,
+"box": [
+1.498,
+3.5,
+1.863
+]
+},
+"hippo": {
+"path": "glbs/000-111/7ca2fba447c4498dac339f8119098358.glb",
+"name": "Hippos",
+"by": "thunders14",
+"free": "by",
+"place": "land",
+"size": 3.5,
+"box": [
+1.241,
+3.5,
+1.672
+]
+},
+"giraffe": {
+"path": "glbs/000-070/7c91bd719e594fcc930f3646db843265.glb",
+"name": "Giraffe",
+"by": "SDPM Esare",
+"free": "by",
+"place": "land",
+"size": 5.0,
+"box": [
+3.316,
+1.916,
+5.0
+],
+"many": 3
+},
+"zebra": {
+"path": "glbs/000-074/7b323d3fbea44d6092311dcd12016e18.glb",
+"name": "zebra",
+"by": "dinomaster",
+"free": "by",
+"place": "land",
+"size": 2.3,
+"box": [
+0.543,
+2.3,
+1.71
+],
+"many": 5
+},
+"gorilla": {
+"path": "glbs/000-106/ad28003205884841a028e80edb4089ef.glb",
+"name": "Free Gorilla",
+"by": "Filip",
+"free": "by",
+"place": "land",
+"size": 1.7,
+"box": [
+0.94,
+1.086,
+1.7
+]
+},
+"chimpanzee": {
+"path": "glbs/000-057/9fd4896dc1fd4ff69ce855ba3d47298f.glb",
+"name": "Chimp Rig",
+"by": "Bryan Teng",
+"free": "by",
+"place": "land",
+"size": 1.3,
+"box": [
+1.027,
+1.08,
+1.3
+]
+},
+"kangaroo": {
+"path": "glbs/000-083/b9c8518e06804043b4479eb3e73894f1.glb",
+"name": "Kangaroo animation",
+"by": "dinomaster",
+"free": "by",
+"place": "land",
+"size": 1.6,
+"box": [
+1.283,
+1.6,
+1.511
+]
+},
+"penguin": {
+"path": "glbs/000-136/b10454cd501d4d7187842f471de153b7.glb",
+"name": "Black-footed Penguin",
+"by": "Innovation Studio",
+"free": "by",
+"place": "land",
+"size": 0.9,
+"box": [
+0.604,
+0.9,
+0.867
+],
+"many": 12
+},
+"ostrich": {
+"path": "glbs/000-064/ab949cc33dfc4c06a7b79bbf8709ebe6.glb",
+"name": "Ostrich Less LP",
+"by": "juansalasheredia",
+"free": "by",
+"place": "land",
+"size": 2.2,
+"box": [
+1.076,
+0.433,
+2.2
+]
+},
+"chicken": {
+"path": "glbs/000-080/98830a78e8c54354a7fbe5ca8346fbf9.glb",
+"name": "Chicken",
+"by": "pooiloui2",
+"free": "by",
+"place": "land",
+"size": 0.5,
+"box": [
+0.5,
+0.311,
+0.461
+],
+"many": 6
+},
+"duck": {
+"path": "glbs/000-028/8e460c98b5364c55b5ac4260ece97114.glb",
+"name": "Mallard Duck - Male",
+"by": "EvieMarie",
+"free": "by",
+"place": "land",
+"size": 0.5,
+"box": [
+0.233,
+0.428,
+0.5
+]
+},
+"goose": {
+"path": "glbs/000-141/50f4ace96846465f85f2e9a9f5c84453.glb",
+"name": "Canada Goose",
+"by": "Innovation Studio",
+"free": "by",
+"place": "land",
+"size": 0.8,
+"box": [
+0.8,
+0.79,
+0.622
+],
+"many": 5
+},
+"peacock": {
+"path": "glbs/000-070/77ebfe2aa4084e239bebb760bc848363.glb",
+"name": "Peacock",
+"by": "César Vonc",
+"free": "by",
+"place": "land",
+"size": 1.5,
+"box": [
+0.549,
+1.5,
+0.675
+]
+},
+"snake": {
+"path": "glbs/000-066/ce642db7a44b4cbb9bbae22b977df0ae.glb",
+"name": "Snake Model",
+"by": "dercruz926",
+"free": "by",
+"place": "land",
+"size": 2.0,
+"box": [
+1.957,
+2.0,
+0.685
+]
+},
+"cobra": {
+"path": "glbs/000-139/b15833b5d1314dce8cdc297cb5dd6c0f.glb",
+"name": "Cobra",
+"by": "Miguelangelo Rosario",
+"free": "by",
+"place": "land",
+"size": 1.5,
+"box": [
+1.289,
+1.39,
+1.5
+]
+},
+"crocodile": {
+"path": "glbs/000-066/49c9823cddcd4d1fb2ecae8395a46bd0.glb",
+"name": "crocodile",
+"by": "victory_mirosya",
+"free": "by",
+"place": "land",
+"size": 4.0,
+"box": [
+4.0,
+0.684,
+0.527
+]
+},
+"alligator": {
+"path": "glbs/000-108/d80372b71bc74dd9af6a0865ccb9091f.glb",
+"name": "Alligator animation",
+"by": "dinomaster",
+"free": "by",
+"place": "land",
+"size": 3.5,
+"box": [
+2.522,
+3.5,
+2.56
+]
+},
+"komodo dragon": {
+"path": "glbs/000-092/fd320d76108d4cf2a87c863fae9454bd.glb",
+"name": "Komodo Dragon",
+"by": "SDPM Esare",
+"free": "by",
+"place": "land",
+"size": 2.5,
+"box": [
+2.5,
+1.979,
+0.741
+]
+},
+"turtle": {
+"path": "glbs/000-055/4e3fa4ffa1b94165b76c9fd50ac2c2d0.glb",
+"name": "Turtle- Free",
+"by": "animated3d.us",
+"free": "by",
+"place": "land",
+"size": 0.8,
+"box": [
+0.69,
+0.797,
+0.8
+]
+},
+"tortoise": {
+"path": "glbs/000-015/4342335b75384cd6b4c62551f393c2ce.glb",
+"name": "Tortoise",
+"by": "sproutdemo",
+"free": "by",
+"place": "land",
+"size": 1.0,
+"box": [
+0.674,
+1.0,
+0.453
+]
+},
+"tyrannosaurus": {
+"path": "glbs/000-100/a3384b114989470fb60f0500aeaae903.glb",
+"name": "Tyrannosaurus Rex",
+"by": "Arion Digital",
+"free": "by",
+"place": "land",
+"size": 12.0,
+"box": [
+2.853,
+12.0,
+3.874
+]
+},
+"dinosaur": {
+"path": "glbs/000-127/38e1ae4d19cb417eb78a034ee7786e06.glb",
+"name": "Dinosaur",
+"by": "MrTomas",
+"free": "by",
+"place": "land",
+"size": 10.0,
+"box": [
+2.865,
+10.0,
+5.497
+]
+},
+"triceratops": {
+"path": "glbs/000-080/ad266f58d2e04c5fb99ba5342c9a6f6d.glb",
+"name": "Triceratops",
+"by": "Erina eka syaharani",
+"free": "by",
+"place": "land",
+"size": 8.0,
+"box": [
+6.163,
+8.0,
+6.48
+]
+},
+"velociraptor": {
+"path": "glbs/000-012/fa5d59f0d0dc4993ace4e400945898d6.glb",
+"name": "Velociraptor",
+"by": "Affan3",
+"free": "by",
+"place": "land",
+"size": 2.0,
+"box": [
+2.0,
+0.692,
+1.288
+]
+},
+"stegosaurus": {
+"path": "glbs/000-116/b2545ed6031e49939b823b1c8435989e.glb",
+"name": "Stegosaurus",
+"by": "PAndras",
+"free": "by",
+"place": "land",
+"size": 8.0,
+"box": [
+1.743,
+8.0,
+3.483
+]
+},
+"brachiosaurus": {
+"path": "glbs/000-012/2523599f80c64a7aadd72e4c9d84a096.glb",
+"name": "brachiosaurus",
+"by": "dinomaster",
+"free": "by",
+"place": "land",
+"size": 20.0,
+"box": [
+2.336,
+20.0,
+8.138
+]
+},
+"pterodactyl": {
+"path": "glbs/000-113/e604ffda397e48deb8eaa50fdb5a14b7.glb",
+"name": "MOFOCKIN PTERODACTYL!",
+"by": "StrykerDoesAnimation",
+"free": "by",
+"place": "land",
+"size": 5.0,
+"box": [
+5.0,
+2.484,
+0.562
+]
+},
+"castle": {
+"path": "glbs/000-157/98bb6d8a0b2246cc9481b9f02ac655cc.glb",
+"name": "Medieval castle.",
+"by": "ben.ford137",
+"free": "by",
+"place": "land",
+"size": 50.0,
+"box": [
+50.0,
+34.359,
+21.502
+],
+"also": [
+"fortress"
+]
+},
+"palace": {
+"path": "glbs/000-141/cd06d1db14c44d298e77fff58414d2a0.glb",
+"name": "Reproduction of Metropolitan Palace",
+"by": "liubomyr_h",
+"free": "by",
+"place": "land",
+"size": 50.0,
+"box": [
+50.0,
+28.132,
+20.49
+]
+},
+"tower": {
+"path": "glbs/000-127/6c821f2aae3b4e8db5d94c6f48fb568b.glb",
+"name": "Medieval Tower",
+"by": "Den",
+"free": "by",
+"place": "land",
+"size": 25.0,
+"box": [
+7.962,
+7.974,
+25.0
+]
+},
+"watchtower": {
+"path": "glbs/000-053/17653d358b604168a404e66cd7062f03.glb",
+"name": "Wooden Watchtower",
+"by": "oconop23",
+"free": "by",
+"place": "land",
+"size": 10.0,
+"box": [
+3.963,
+3.95,
+10.0
+]
+},
+"lighthouse": {
+"path": "glbs/000-124/ba555eadaaa94ca4bdbae80135cf9c7e.glb",
+"name": "Lighthouse",
+"by": "r.m.kowalewski",
+"free": "by",
+"place": "land",
+"size": 30.0,
+"box": [
+7.925,
+10.214,
+30.0
+]
+},
+"windmill": {
+"path": "glbs/000-032/0727beb974be4cb7b9c7f9adf15a6d98.glb",
+"name": "Windmill",
+"by": "MaX3Dd",
+"free": "by",
+"place": "land",
+"size": 15.0,
+"box": [
+10.983,
+6.925,
+15.0
+],
+"turn": -90
+},
+"watermill": {
+"path": "glbs/000-011/7fd3ea51e863499eb63ed94356b35a91.glb",
+"name": "Watermill",
+"by": "Periklis",
+"free": "by",
+"place": "land",
+"size": 10.0,
+"box": [
+9.828,
+6.817,
+10.0
+]
+},
+"barn": {
+"path": "glbs/000-119/1d0b768a8e2449de990b3f69f94c5db6.glb",
+"name": "American Old Barn",
+"by": "andrewriddle",
+"free": "by",
+"place": "land",
+"size": 14.0,
+"box": [
+14.0,
+10.55,
+7.754
+]
+},
+"farmhouse": {
+"path": "glbs/000-079/ee792a21ec6744d9a5488118b1a88750.glb",
+"name": "Farm House",
+"by": "MaX3Dd",
+"free": "by",
+"place": "land",
+"size": 12.0,
+"box": [
+12.0,
+8.979,
+9.41
+]
+},
+"hut": {
+"path": "glbs/000-115/25dfc4a3f00a4ce8a624ec90b120489f.glb",
+"name": "Hut",
+"by": "phoeberoselogan",
+"free": "by",
+"place": "land",
+"size": 5.0,
+"box": [
+4.983,
+5.0,
+4.747
+]
+},
+"cottage": {
+"path": "glbs/000-058/af460ab494c64f2a89b5d1af0b6b1865.glb",
+"name": "Cottage",
+"by": "kaya1",
+"free": "by",
+"place": "land",
+"size": 9.0,
+"box": [
+9.0,
+2.733,
+4.483
+]
+},
+"log cabin": {
+"path": "glbs/000-136/459f2d5fa81f44d1a006962072e59187.glb",
+"name": "Log Cabin",
+"by": "Ciolan-T. Sebastian",
+"free": "by",
+"place": "land",
+"size": 8.0,
+"box": [
+7.974,
+8.0,
+6.321
+]
+},
+"igloo": {
+"path": "glbs/000-106/a4f07e22f8364317b3c83291395687d6.glb",
+"name": "Igloo",
+"by": "Andrew_Valkov",
+"free": "by",
+"place": "land",
+"size": 4.0,
+"box": [
+4.0,
+3.387,
+1.73
+]
+},
+"tent": {
+"path": "glbs/000-021/441936f01497461cb226624da9a168db.glb",
+"name": "Tent",
+"by": "Arkikon",
+"free": "by",
+"place": "land",
+"size": 4.0,
+"box": [
+3.98,
+4.0,
+3.388
+]
+},
+"teepee": {
+"path": "glbs/000-090/e0dc8d636d1843d5b0eea34f40c1cb26.glb",
+"name": "Teepee",
+"by": "adamkoszary",
+"free": "by",
+"place": "land",
+"size": 5.0,
+"box": [
+5.0,
+4.702,
+4.489
+]
+},
+"pyramid": {
+"path": "glbs/000-066/9d95addc6878458eae8f546de7a57eee.glb",
+"name": "Pyramid [FREE]",
+"by": "Robin Butler",
+"free": "by",
+"place": "land",
+"size": 60.0,
+"box": [
+60.0,
+60.0,
+31.748
+],
+"also": [
+"great pyramid"
+]
+},
+"ziggurat": {
+"path": "glbs/000-113/4fc274effa124494aa7c3ac835c78d69.glb",
+"name": "Chichen_Itza",
+"by": "BaderBlade",
+"free": "by",
+"place": "land",
+"size": 50.0,
+"box": [
+49.738,
+50.0,
+24.567
+],
+"also": [
+"mayan pyramid",
+"aztec pyramid",
+"maya pyramid"
+]
+},
+"stonehenge": {
+"path": "glbs/000-158/37cfc2bb99944703b5d57ea281030ca6.glb",
+"name": "Stonehenge",
+"by": "ruslans3d",
+"free": "by",
+"place": "land",
+"size": 30.0,
+"box": [
+30.0,
+28.669,
+6.197
+]
+},
+"obelisk": {
+"path": "glbs/000-058/28633b9f44c048aeb23b02b4c4e5caef.glb",
+"name": "Obelisk",
+"by": "alexknight",
+"free": "by",
+"place": "land",
+"size": 15.0,
+"box": [
+5.942,
+5.851,
+15.0
+]
+},
+"colosseum": {
+"path": "glbs/000-040/e749705838044be78ced42205f9f9dda.glb",
+"name": "Colosseum",
+"by": "Carlos.Maciel",
+"free": "by",
+"place": "land",
+"size": 90.0,
+"box": [
+75.206,
+90.0,
+27.499
+],
+"also": [
+"coliseum"
+]
+},
+"amphitheater": {
+"path": "glbs/000-138/c3d2ef72566343139fcf9d5d8cfad5dd.glb",
+"name": "Colosseum/Flavian Amphitheatre",
+"by": "juanardanaz",
+"free": "by",
+"place": "land",
+"size": 60.0,
+"box": [
+60.0,
+52.54,
+46.61
+]
+},
+"aqueduct": {
+"path": "glbs/000-121/50afdf6728bb4168a834e307bc30341d.glb",
+"name": "Aqueduct",
+"by": "martyn169",
+"free": "by",
+"place": "land",
+"size": 60.0,
+"box": [
+60.0,
+10.147,
+33.0
+]
+},
+"tomb": {
+"path": "glbs/000-144/52421454465c4268b0880f9980d2bd64.glb",
+"name": "Tomb 2",
+"by": "LucasPresoto",
+"free": "by",
+"place": "land",
+"size": 10.0,
+"box": [
+7.15,
+10.0,
+7.638
+]
+},
+"gravestone": {
+"path": "glbs/000-003/7e7c54f27f0e49528e31b43031605dc8.glb",
+"name": "Dundee Howff, Gravestone 1428",
+"by": "Daniel Muirhead",
+"free": "by",
+"place": "land",
+"size": 1.2,
+"box": [
+1.2,
+1.198,
+1.118
+]
+},
+"tombstone": {
+"path": "glbs/000-082/6e84b503018b4d348cd9a3c3d5296690.glb",
+"name": "The tombstone",
+"by": "SebastianSosnowski",
+"free": "by",
+"place": "land",
+"size": 1.2,
+"box": [
+0.707,
+1.2,
+0.153
+],
+"many": 9
+},
+"grave": {
+"path": "glbs/000-043/c9cbabdbf1d548c49309b0c6cc2f255c.glb",
+"name": "Graves",
+"by": "DivyeSh PanchAl",
+"free": "by",
+"place": "land",
+"size": 2.0,
+"box": [
+2.0,
+0.442,
+1.052
+],
+"many": 5,
+"also": [
+"gravestone"
+]
+},
+"mausoleum": {
+"path": "glbs/000-069/98525b0827fe48d1958663093e05e167.glb",
+"name": "Mausoleum (1)",
+"by": "bubbo2000",
+"free": "by",
+"place": "land",
+"size": 15.0,
+"box": [
+12.806,
+13.559,
+15.0
+]
+},
+"well": {
+"path": "glbs/000-106/7fa29793eff14a7587ee0af15446a675.glb",
+"name": "Old Well",
+"by": "Glowbox 3D",
+"free": "by",
+"place": "land",
+"size": 2.0,
+"box": [
+1.192,
+1.243,
+2.0
+]
+},
+"bridge": {
+"path": "glbs/000-136/545a57d9785443bca9b135da2e497bc0.glb",
+"name": "Bridge",
+"by": "Nikolayy",
+"free": "by",
+"place": "land",
+"size": 40.0,
+"box": [
+13.117,
+40.0,
+14.602
+]
+},
+"wooden bridge": {
+"path": "glbs/000-054/d12a7d7a11fa45d096216f550490ffe2.glb",
+"name": "Wooden bridge",
+"by": "Leiona Chung",
+"free": "by",
+"place": "land",
+"size": 15.0,
+"box": [
+5.66,
+15.0,
+4.555
+]
+},
+"suspension bridge": {
+"path": "glbs/000-147/003f92a284154e1cadeab8131d896eb6.glb",
+"name": "Suspension Bridge",
+"by": "coffeecat",
+"free": "by",
+"place": "land",
+"size": 90.0,
+"box": [
+43.937,
+90.0,
+33.74
+]
+},
+"gate": {
+"path": "glbs/000-001/a65aa0f95de340b29fdadd2c8420ad68.glb",
+"name": "Gate",
+"by": "Paulina",
+"free": "by",
+"place": "land",
+"size": 5.0,
+"box": [
+5.0,
+0.566,
+3.505
+]
+},
+"fence": {
+"path": "glbs/000-086/3a98eabc0aa9475db5fcf7fab235751b.glb",
+"name": "Old fence",
+"by": "Yury Misiyuk",
+"free": "by",
+"place": "land",
+"size": 4.0,
+"box": [
+4.0,
+0.82,
+1.246
+]
+},
+"tractor": {
+"path": "glbs/000-109/1b258bcc01bf4ed0935ef73e80442c30.glb",
+"name": "Tractor",
+"by": "selfie 3D scan",
+"free": "by",
+"place": "land",
+"size": 4.0,
+"box": [
+1.964,
+4.0,
+2.412
+],
+"since": 1950,
+"moves": "drive"
+},
+"plough": {
+"path": "glbs/000-094/149c71a0d0e44af1b6e8acc25bdc2ead.glb",
+"name": "Ancient plow (Langgal)",
+"by": "Habib Siddick",
+"free": "by",
+"place": "land",
+"size": 2.5,
+"box": [
+2.5,
+0.116,
+1.787
+]
+},
+"hay bale": {
+"path": "glbs/000-030/16f3d0337ad54e92b186d8a6e8494699.glb",
+"name": "Hay Bale",
+"by": "ThomasWhalley",
+"free": "by",
+"place": "land",
+"size": 1.5,
+"box": [
+0.917,
+1.5,
+0.897
+],
+"many": 6
+},
+"wagon": {
+"path": "glbs/000-066/b18a7d6210ca466f9dd9ceb8e1675a58.glb",
+"name": "Wagon",
+"by": "Emanuel",
+"free": "by",
+"place": "land",
+"size": 4.0,
+"box": [
+2.013,
+4.0,
+1.996
+]
+},
+"covered wagon": {
+"path": "glbs/000-018/7363fcdd2b644ab48d565bc7f1bf9972.glb",
+"name": "Covered Wagon",
+"by": "PT34",
+"free": "by",
+"place": "land",
+"size": 5.0,
+"box": [
+5.0,
+3.173,
+3.698
+]
+},
+"tank": {
+"path": "glbs/000-141/c49c38d0165b4afcb074e0df1498b7be.glb",
+"name": "Tank T34",
+"by": "Long Nguyễn",
+"free": "by",
+"place": "land",
+"size": 7.0,
+"box": [
+2.661,
+7.0,
+2.424
+],
+"since": 1930,
+"moves": "drive"
+},
+"jeep": {
+"path": "glbs/000-029/ae6528c1735848a99de368936413fb9b.glb",
+"name": "Jeep",
+"by": "rajibkc",
+"free": "by",
+"place": "land",
+"size": 4.0,
+"box": [
+1.788,
+4.0,
+2.256
+],
+"turn": -90,
+"since": 1940,
+"moves": "drive"
+},
+"military truck": {
+"path": "glbs/000-058/971fa000407d4d48a2c11301c8be8b72.glb",
+"name": "Military truck",
+"by": "Ashkelon",
+"free": "by",
+"place": "land",
+"size": 7.0,
+"box": [
+2.13,
+7.0,
+3.243
+],
+"moves": "drive"
+},
+"armored vehicle": {
+"path": "glbs/000-054/004c8509eb1e4aad8093eba9b4707e79.glb",
+"name": "BTR 80",
+"by": "Brout",
+"free": "by",
+"place": "land",
+"size": 6.0,
+"box": [
+2.306,
+6.0,
+1.843
+],
+"turn": -90,
+"since": 1950,
+"moves": "drive"
+},
+"artillery": {
+"path": "glbs/000-033/2967048d83614382a43e1e9817b89573.glb",
+"name": "Ha-to-artillery",
+"by": "Herdyn",
+"free": "by",
+"place": "land",
+"size": 6.0,
+"box": [
+6.0,
+1.979,
+3.471
+]
+},
+"howitzer": {
+"path": "glbs/000-080/d64e2fcdfd504cff805220b8da314ad5.glb",
+"name": "Aquarelle B-4 Howitzer",
+"by": "Jorma Rysky (Joona Venäläinen)",
+"free": "by",
+"place": "land",
+"size": 6.0,
+"box": [
+2.286,
+6.0,
+3.014
+],
+"turn": -90
+},
+"rocket launcher": {
+"path": "glbs/000-075/32177fca0bf54bf3a844b3ba61845c28.glb",
+"name": "Rocket Launcher",
+"by": "Ivan008",
+"free": "by",
+"place": "land",
+"size": 7.0,
+"box": [
+7.0,
+1.254,
+1.362
+]
+},
+"bunker": {
+"path": "glbs/000-057/f409a77deaaf4e3888d47f76ec48dbdd.glb",
+"name": "'Stekelvarken S3' Kazemat (Dutch WWII bunker)",
+"by": "Sjoerd van Riel",
+"free": "by",
+"place": "land",
+"size": 8.0,
+"box": [
+8.0,
+5.455,
+4.488
+]
+},
+"trench": {
+"path": "glbs/000-090/4d625a6de5634518a930cb202cf4d2ad.glb",
+"name": "Trench",
+"by": "filthycent",
+"free": "by",
+"place": "land",
+"size": 8.0,
+"box": [
+7.194,
+8.0,
+6.771
+]
+},
+"sandbag": {
+"path": "glbs/000-047/8560a93adc7d4c8781d45bac09ddf7b9.glb",
+"name": "Sandbag",
+"by": "capus.design",
+"free": "by",
+"place": "land",
+"size": 1.5,
+"box": [
+0.869,
+1.5,
+0.335
+]
+},
+"barbed wire": {
+"path": "glbs/000-127/c225c5e9ace0499690809858330ffbd0.glb",
+"name": "Barbed Wire V2",
+"by": "daftvid",
+"free": "by",
+"place": "land",
+"size": 3.0,
+"box": [
+3.0,
+1.94,
+1.754
+]
+},
+"land mine": {
+"path": "glbs/000-037/d7dbff9aae97468fa0804ed6b072ed94.glb",
+"name": "Land Mine PBR",
+"by": "Test Models",
+"free": "by",
+"place": "land",
+"size": 0.35,
+"box": [
+0.315,
+0.35,
+0.065
+]
+},
+"radar": {
+"path": "glbs/000-078/3e70d02e4d014412aec51abe5147ee98.glb",
+"name": "Radar 數媒1A_Chua Chee Xian_105051425",
+"by": "mysteriouspeter",
+"free": "by",
+"place": "land",
+"size": 8.0,
+"box": [
+4.689,
+5.006,
+8.0
+],
+"since": 1936
+},
+"satellite dish": {
+"path": "glbs/000-122/929f056abe02416da19d7b1aa805d235.glb",
+"name": "Rusty House Satellite Dish",
+"by": "TomasKiniulis",
+"free": "by",
+"place": "land",
+"size": 8.0,
+"box": [
+7.677,
+8.0,
+6.48
+]
+},
+"antenna": {
+"path": "glbs/000-125/5f0844c0fc704fbea51b34c05c61ee08.glb",
+"name": "Old antenna",
+"by": "Apokalips123",
+"free": "by",
+"place": "land",
+"size": 15.0,
+"box": [
+1.557,
+1.535,
+15.0
+]
+},
+"radio tower": {
+"path": "glbs/000-150/b179114c6b104b0a86fed9c88795b6eb.glb",
+"name": "Radio tower",
+"by": "Gunnar Correa",
+"free": "by",
+"place": "land",
+"size": 50.0,
+"box": [
+6.283,
+6.283,
+50.0
+]
+},
+"oil pump": {
+"path": "glbs/000-098/9a7cf8a3f2174c5581506527fa2b17d9.glb",
+"name": "Oil Pump",
+"by": "nermin",
+"free": "by",
+"place": "land",
+"size": 9.0,
+"box": [
+9.0,
+3.701,
+6.336
+]
+},
+"oil derrick": {
+"path": "glbs/000-015/a79270b557f64f8e99ad215511648398.glb",
+"name": "doobie derrick",
+"by": "anybodyenglish",
+"free": "by",
+"place": "land",
+"size": 25.0,
+"box": [
+25.0,
+7.888,
+11.656
+]
+},
+"power plant": {
+"path": "glbs/000-037/3290c577d278462d89b3c335c7cd1218.glb",
+"name": "Konshin's manufactory power plant",
+"by": "alresaarvi",
+"free": "by",
+"place": "land",
+"size": 60.0,
+"box": [
+44.809,
+60.0,
+49.334
+]
+},
+"wind turbine": {
+"path": "glbs/000-013/e0678e6615a74ed29c1376a591262159.glb",
+"name": "Animated Wind Turbine",
+"by": "Glowbox 3D",
+"free": "by",
+"place": "land",
+"size": 70.0,
+"box": [
+49.863,
+8.995,
+70.0
+],
+"many": 3
+},
+"solar panel": {
+"path": "glbs/000-060/0f5a6f5205a94b66a73b6fbef923f4a3.glb",
+"name": "SolarPanel",
+"by": "Joel From",
+"free": "by",
+"place": "land",
+"size": 3.0,
+"box": [
+3.0,
+1.309,
+2.565
+],
+"many": 9
+},
+"chimney": {
+"path": "glbs/000-051/04ec66aa997942aa911d2d4508c7dafe.glb",
+"name": "simple triple chimney",
+"by": "ribot02",
+"free": "by",
+"place": "land",
+"size": 30.0,
+"box": [
+3.577,
+13.331,
+30.0
+]
+},
+"water tower": {
+"path": "glbs/000-076/e5b70b26a4fc4c19a610497f6a925661.glb",
+"name": "Water Tower",
+"by": "an anonymous gothamite",
+"free": "by",
+"place": "land",
+"size": 25.0,
+"box": [
+8.755,
+8.755,
+25.0
+]
+},
+"silo": {
+"path": "glbs/000-044/ef3e7aa9a5254faaa2a612afe0cd92b3.glb",
+"name": "Silos",
+"by": "nermin",
+"free": "by",
+"place": "land",
+"size": 15.0,
+"box": [
+6.492,
+15.0,
+10.325
+]
+},
+"campfire": {
+"path": "glbs/000-050/fb573067b02f49e193e293b6112e7712.glb",
+"name": "Campfire",
+"by": "Tactical_Gamer",
+"free": "by",
+"place": "land",
+"size": 1.0,
+"box": [
+0.897,
+1.0,
+0.818
+]
+},
+"volcano": {
+"path": "glbs/000-124/ab2d85d86d034c33b9c3c464be93df69.glb",
+"name": "volcano",
+"by": "Whiskey Dog",
+"free": "by",
+"place": "land",
+"size": 300.0,
+"box": [
+176.71,
+152.967,
+300.0
+]
+},
+"tree": {
+"path": "glbs/000-039/c25e5fc2bfa54d24a165a8a207c0a6d7.glb",
+"name": "Tree",
+"by": "Epic_Tree_Store",
+"free": "by",
+"place": "land",
+"size": 10.0,
+"box": [
+7.742,
+9.718,
+10.0
+]
+},
+"palm tree": {
+"path": "glbs/000-146/b9922dd105ee4536b9ca983c26f58e66.glb",
+"name": "Palm Tree",
+"by": "Surya",
+"free": "by",
+"place": "land",
+"size": 10.0,
+"box": [
+8.403,
+8.319,
+10.0
+],
+"many": 5
+},
+"pine tree": {
+"path": "glbs/000-060/d45218a3fab349e5b1de040f29e7b6f9.glb",
+"name": "Pine Tree",
+"by": "evolveduk",
+"free": "by",
+"place": "land",
+"size": 14.0,
+"box": [
+5.75,
+5.707,
+14.0
+],
+"many": 8
+},
+"oak tree": {
+"path": "glbs/000-001/d841c3bcc5324daebee50f45619e05fc.glb",
+"name": "oak trees",
+"by": "DJMaesen",
+"free": "by",
+"place": "land",
+"size": 12.0,
+"box": [
+11.242,
+12.0,
+11.438
+],
+"many": 4
+},
+"dead tree": {
+"path": "glbs/000-088/8c680561463a4e909fd24b4cc8bc7e48.glb",
+"name": "Old Dead Tree",
+"by": "Harry_L",
+"free": "by",
+"place": "land",
+"size": 8.0,
+"box": [
+6.711,
+8.0,
+6.155
+]
+},
+"cactus": {
+"path": "glbs/000-124/290ead6382604fb6b623dd0dc3deb07c.glb",
+"name": "Cactus 2 (Downloadable)",
+"by": "rhcreations",
+"free": "by",
+"place": "land",
+"size": 3.0,
+"box": [
+3.0,
+2.739,
+2.363
+]
+},
+"bamboo": {
+"path": "glbs/000-118/a02bf0e3ffe44617ad49daf3cd94fe59.glb",
+"name": "bamboo",
+"by": "evolveduk",
+"free": "by",
+"place": "land",
+"size": 8.0,
+"box": [
+4.457,
+4.526,
+8.0
+]
+},
+"bush": {
+"path": "glbs/000-134/62618c3260b142cfb7ef499d75a8d21a.glb",
+"name": "Real Bush",
+"by": "Marbles studio",
+"free": "by",
+"place": "land",
+"size": 1.5,
+"box": [
+1.345,
+1.5,
+0.817
+]
+},
+"flower": {
+"path": "glbs/000-132/8792070e9ee942078c26ca44a670a902.glb",
+"name": "Flower 3d model",
+"by": "Animium 3d model",
+"free": "by",
+"place": "land",
+"size": 0.5,
+"box": [
+0.349,
+0.317,
+0.5
+],
+"many": 12
+},
+"tulip": {
+"path": "glbs/000-144/aec0943ae2184cd7aa43c04945952d70.glb",
+"name": "Tulip",
+"by": "3Dee",
+"free": "by",
+"place": "land",
+"size": 0.4,
+"box": [
+0.185,
+0.126,
+0.4
+],
+"many": 20
+},
+"rose": {
+"path": "glbs/000-034/4cc57c2bf76b43b49395e06f84b34538.glb",
+"name": "Rose",
+"by": "alban",
+"free": "by",
+"place": "land",
+"size": 0.4,
+"box": [
+0.29,
+0.345,
+0.4
+]
+},
+"sunflower": {
+"path": "glbs/000-011/569a71ccf4d94c1585c9573521fb998f.glb",
+"name": "Sunflower",
+"by": "Polygonal Miniatures",
+"free": "by",
+"place": "land",
+"size": 1.8,
+"box": [
+1.8,
+1.1,
+1.68
+],
+"many": 14
+},
+"rock": {
+"path": "glbs/000-072/b9220720cec942fd870fd9c8af9c1494.glb",
+"name": "Rocks 3D scan",
+"by": "GSXNet",
+"free": "by",
+"place": "land",
+"size": 3.0,
+"box": [
+2.944,
+3.0,
+0.797
+]
+},
+"boulder": {
+"path": "glbs/000-067/3e842f3b368d41baac8c6523e5df78d3.glb",
+"name": "Snowy Boulder",
+"by": "Arthemos",
+"free": "by",
+"place": "land",
+"size": 3.0,
+"box": [
+2.518,
+3.0,
+2.391
+]
+},
+"mine cart": {
+"path": "glbs/000-073/2beeab5f44704421bc10cd310db96860.glb",
+"name": "Mine Cart",
+"by": "Xillute | Dev",
+"free": "by",
+"place": "land",
+"size": 1.6,
+"box": [
+0.802,
+1.6,
+0.834
+]
+},
+"minecart": {
+"path": "glbs/000-123/42b83715a1be4459943649f7f8049731.glb",
+"name": "Minecart",
+"by": "James Cameron",
+"free": "by",
+"place": "land",
+"size": 1.6,
+"box": [
+0.903,
+1.6,
+1.015
+]
+},
+"railway": {
+"path": "glbs/000-138/b600a4300b814c19b83ae27fcd02778f.glb",
+"name": "Old railway",
+"by": "Vladislav Horiainov",
+"free": "by",
+"place": "land",
+"size": 10.0,
+"box": [
+8.714,
+10.0,
+0.209
+]
+},
+"sled": {
+"path": "glbs/000-001/0a1f4dac81604cfc9be40b1b237b4025.glb",
+"name": "Sled_study",
+"by": "itspiao",
+"free": "by",
+"place": "land",
+"size": 1.6,
+"box": [
+0.764,
+1.6,
+0.784
+],
+"turn": 90
+},
+"snowmobile": {
+"path": "glbs/000-129/b401b7ee6127461bb338ec1ab2c6e9c9.glb",
+"name": "HCR2 Snowmobile",
+"by": "oakar258",
+"free": "by",
+"place": "land",
+"size": 2.8,
+"box": [
+1.125,
+2.8,
+1.71
+],
+"moves": "drive"
+},
+"rocket": {
+"path": "glbs/000-146/394f7cf52d124bbd9db69f24d1ff2f08.glb",
+"name": "Falcon 9 - SpaceX",
+"by": "Stanley Creative",
+"free": "by",
+"place": "land",
+"size": 40.0,
+"box": [
+3.551,
+3.551,
+40.0
+],
+"since": 1957
+},
+"space shuttle": {
+"path": "glbs/000-119/ff4b00b7ebb24fdd98fb96b08f2c43c9.glb",
+"name": "Space Shuttle",
+"by": "Microsoft",
+"free": "by",
+"place": "space",
+"size": 37.0,
+"box": [
+23.026,
+37.0,
+13.579
+]
+},
+"mars rover": {
+"path": "glbs/000-071/44b41a637cc44db1aa9fbff0a1ed63fe.glb",
+"name": "Mars Rover",
+"by": "hartwelkisaka",
+"free": "by",
+"place": "land",
+"size": 3.0,
+"box": [
+2.083,
+3.0,
+1.66
+]
+},
+"lunar module": {
+"path": "glbs/000-047/c7d5ae92d0ca41dfb3bec26552c5d1cb.glb",
+"name": "Nasa lunar module",
+"by": "Vector-3DModels",
+"free": "by",
+"place": "land",
+"size": 7.0,
+"box": [
+7.0,
+3.123,
+2.436
+]
+},
+"great wall": {
+"path": "glbs/000-039/b35e311a493247598d6fa7d6ab4090a3.glb",
+"name": "Greatwall",
+"by": "caz27",
+"free": "by",
+"place": "land",
+"size": 40.0,
+"box": [
+40.0,
+31.116,
+15.253
+]
+},
+"well pump": {
+"path": "glbs/000-066/4903713ffbeb4a60b518817dccf45218.glb",
+"name": "Well-pump-variation",
+"by": "IUBuildingWorlds",
+"free": "by",
+"place": "land",
+"size": 1.5,
+"box": [
+1.065,
+1.5,
+1.063
+]
+},
+"gallows": {
+"path": "glbs/000-006/8abdd3b58b284fb98108bda9b61c4ae4.glb",
+"name": "gallows",
+"by": "Raid",
+"free": "by",
+"place": "land",
+"size": 4.0,
+"box": [
+2.693,
+2.936,
+4.0
+]
+},
+"ferris wheel": {
+"path": "glbs/000-121/22d13b14e0a4455db9e4fb37cda960cc.glb",
+"name": "Ferris Wheel",
+"by": "SkyeSladeUT",
+"free": "by",
+"place": "land",
+"size": 40.0,
+"box": [
+10.31,
+21.634,
+40.0
+]
+},
+"airplane": {
+"path": "glbs/000-007/742f06047a3d451e9c61951ef598c6ba.glb",
+"name": "Airplane - White and Red",
+"by": "Arion Digital",
+"free": "by",
+"place": "air",
+"size": 30.0,
+"box": [
+30.0,
+22.897,
+6.575
+],
+"since": 1950,
+"moves": "fly"
+},
+"aeroplane": {
+"path": "glbs/000-014/74eec0bc379745cbba36a299bc578735.glb",
+"name": "AeroPlane",
+"by": "NOva",
+"free": "by",
+"place": "air",
+"size": 30.0,
+"box": [
+30.0,
+23.624,
+15.896
+],
+"moves": "fly"
+},
+"passenger plane": {
+"path": "glbs/000-055/9ee5c4f627564b5b903822677954fdc2.glb",
+"name": "Boeing 747",
+"by": "jwatts721",
+"free": "by",
+"place": "air",
+"size": 38.0,
+"box": [
+35.112,
+38.0,
+10.802
+],
+"since": 1955,
+"moves": "fly"
+},
+"airliner": {
+"path": "glbs/000-036/344c04acc79847489adb10337d6492ce.glb",
+"name": "Twin Turboprop airliner",
+"by": "Beefle3D",
+"free": "by",
+"place": "air",
+"size": 38.0,
+"box": [
+38.0,
+33.602,
+8.077
+],
+"since": 1950,
+"moves": "fly",
+"also": [
+"passenger plane"
+]
+},
+"biplane": {
+"path": "glbs/000-057/c984f8fd6ab048ab9139e1dc6798621d.glb",
+"name": "Biplane",
+"by": "naticelliers",
+"free": "by",
+"place": "air",
+"size": 8.0,
+"box": [
+8.0,
+5.364,
+2.117
+],
+"moves": "fly"
+},
+"fighter jet": {
+"path": "glbs/000-120/cc553b2e80fc40e08e3584c1c09626fd.glb",
+"name": "Fighter Jet",
+"by": "AkaIntensity",
+"free": "by",
+"place": "air",
+"size": 16.0,
+"box": [
+16.0,
+15.869,
+5.371
+],
+"turn": -90,
+"moves": "fly"
+},
+"bomber": {
+"path": "glbs/000-118/12244128967f4d93b9cac52b275c3d51.glb",
+"name": "B-2 Spirit Bomber",
+"by": "Carlos.Maciel",
+"free": "by",
+"place": "air",
+"size": 30.0,
+"box": [
+30.0,
+12.35,
+2.052
+],
+"moves": "fly"
+},
+"seaplane": {
+"path": "glbs/000-122/5d2e691731b44df5bd8eba1c7a7695f1.glb",
+"name": "Seaplane",
+"by": "1to3fall5",
+"free": "by",
+"place": "air",
+"size": 12.0,
+"box": [
+9.858,
+12.0,
+4.151
+],
+"moves": "fly"
+},
+"glider": {
+"path": "glbs/000-047/54fe8d3e61c34c288044b5876cdf68c8.glb",
+"name": "Glider",
+"by": "gamedevsaari",
+"free": "by",
+"place": "air",
+"size": 12.0,
+"box": [
+12.0,
+5.24,
+4.034
+],
+"moves": "fly"
+},
+"helicopter": {
+"path": "glbs/000-152/91366449ce6842f784748a914e29d641.glb",
+"name": "Helicopter",
+"by": "irs1182",
+"free": "by",
+"place": "air",
+"size": 14.0,
+"box": [
+13.439,
+14.0,
+5.612
+],
+"turn": 90,
+"since": 1942,
+"moves": "fly"
+},
+"hot air balloon": {
+"path": "glbs/000-099/a0fe31afa2274bd78a13bbbf06f30aaa.glb",
+"name": "Hot Air Balloon",
+"by": "cddtreborn",
+"free": "by",
+"place": "air",
+"size": 20.0,
+"box": [
+11.22,
+11.208,
+20.0
+]
+},
+"zeppelin": {
+"path": "glbs/000-000/036fc5cfb9334f42b41454e7d9ae1f96.glb",
+"name": "Zeppelin Aircraft",
+"by": "Miguel Adão",
+"free": "by",
+"place": "air",
+"size": 120.0,
+"box": [
+21.762,
+120.0,
+22.219
+],
+"moves": "fly"
+},
+"parachute": {
+"path": "glbs/000-080/f5c4359a43a74095986199e10c973c2f.glb",
+"name": "Parachute",
+"by": "Nik Ladoukakis",
+"free": "by",
+"place": "air",
+"size": 7.0,
+"box": [
+6.6,
+6.332,
+7.0
+],
+"since": 1910
+},
+"eagle": {
+"path": "glbs/000-003/8fb150270adb45aa9653e857f3fa351b.glb",
+"name": "animated EAGLE",
+"by": "Asim3d",
+"free": "by",
+"place": "air",
+"size": 1.8,
+"box": [
+1.8,
+1.577,
+1.715
+],
+"moves": "fly"
+},
+"owl": {
+"path": "glbs/000-110/57528e7eb15048eb9c268929c955f86f.glb",
+"name": "Wooden Owl",
+"by": "Dundee Howff Conservation Group",
+"free": "by",
+"place": "air",
+"size": 0.6,
+"box": [
+0.449,
+0.435,
+0.6
+]
+},
+"seagull": {
+"path": "glbs/000-104/dd79fddb754f47caa3145e7d184e3e58.glb",
+"name": "Seagull",
+"by": "Bwinji Shamutete",
+"free": "by",
+"place": "air",
+"size": 1.1,
+"box": [
+0.459,
+1.076,
+1.1
+]
+},
+"pigeon": {
+"path": "glbs/000-031/aa103794b57044d5a969e6ce750cc89e.glb",
+"name": "Pigeon",
+"by": "tomkranis",
+"free": "by",
+"place": "air",
+"size": 0.5,
+"box": [
+0.208,
+0.5,
+0.419
+]
+},
+"parrot": {
+"path": "glbs/000-007/92e36afa506e492eabc12b6fd34c45c9.glb",
+"name": "Parrot",
+"by": "fakepad",
+"free": "by",
+"place": "air",
+"size": 0.6,
+"box": [
+0.52,
+0.517,
+0.6
+]
+},
+"bat": {
+"path": "glbs/000-108/f72642a034744cf5966f29a85eba4d05.glb",
+"name": "Bat Animation Fly",
+"by": "Zinaida.Kovrova",
+"free": "by",
+"place": "air",
+"size": 0.5,
+"box": [
+0.483,
+0.48,
+0.5
+]
+},
+"fighter plane": {
+"path": "glbs/000-049/cba04c7223a64720b42d01baaa6b80be.glb",
+"name": "old fighter plane",
+"by": "Christian Daly Design",
+"free": "by",
+"place": "air",
+"size": 10.0,
+"box": [
+10.0,
+8.825,
+2.579
+],
+"turn": 90,
+"moves": "fly"
+},
+"jet": {
+"path": "glbs/000-051/ba8c9ca82b204222834997996dfc1e1e.glb",
+"name": "Jet_fighter",
+"by": "Ameer Studio",
+"free": "by",
+"place": "air",
+"size": 16.0,
+"box": [
+11.202,
+16.0,
+4.733
+],
+"turn": 180,
+"moves": "fly"
+},
+"cruise ship": {
+"path": "glbs/000-105/c82a7e2bbf4c44e3ac1d1e7bac42e2b7.glb",
+"name": "Viking Cruise Ship",
+"by": "jfactory",
+"free": "by",
+"place": "sea",
+"size": 200.0,
+"box": [
+31.525,
+200.0,
+35.359
+],
+"sunk": 0.13,
+"moves": "sail",
+"also": [
+"ocean liner"
+]
+},
+"titanic": {
+"path": "glbs/000-136/fa41e6b093b84010a462ef190210d90b.glb",
+"name": "Titanic",
+"by": "farhad.Guli",
+"free": "by",
+"place": "sea",
+"size": 269.0,
+"box": [
+33.455,
+269.0,
+72.001
+],
+"turn": 90,
+"sunk": 0.235,
+"moves": "sail"
+},
+"cargo ship": {
+"path": "glbs/000-126/6362d3e9b11e4396aaafa854c3aa6f06.glb",
+"name": "Small Cargo Ship",
+"by": "Styx",
+"free": "by",
+"place": "sea",
+"size": 150.0,
+"box": [
+24.58,
+150.0,
+55.528
+],
+"turn": 90,
+"since": 1960,
+"sunk": 0.13,
+"moves": "sail"
+},
+"container ship": {
+"path": "glbs/000-054/4f7cf10593824061bfe2e36ffd823cde.glb",
+"name": "Container Ship",
+"by": "LavaWave",
+"free": "by",
+"place": "sea",
+"size": 180.0,
+"box": [
+26.516,
+180.0,
+33.689
+],
+"since": 1960,
+"sunk": 0.13,
+"moves": "sail"
+},
+"oil tanker": {
+"path": "glbs/000-072/b4aa7dcf31ca476dbc1ebcab94ca8cdc.glb",
+"name": "Oil Tanker",
+"by": "niallplatt",
+"free": "by",
+"place": "sea",
+"size": 200.0,
+"box": [
+64.17,
+200.0,
+62.173
+],
+"since": 1960,
+"sunk": 0.13,
+"moves": "sail"
+},
+"battleship": {
+"path": "glbs/000-031/30945034db6d4a4fa829805cf04dc6cf.glb",
+"name": "Episode 62 - Battleship",
+"by": "dartuchiwa",
+"free": "by",
+"place": "sea",
+"size": 180.0,
+"box": [
+23.792,
+180.0,
+45.242
+],
+"sunk": 0.13,
+"moves": "sail"
+},
+"destroyer": {
+"path": "glbs/000-146/bac183b9dbae45789c41d0ae4c2387b7.glb",
+"name": "Destroyer ship Arlington",
+"by": "Razhielth.Kaio",
+"free": "by",
+"place": "sea",
+"size": 120.0,
+"box": [
+15.39,
+120.0,
+26.947
+],
+"since": 1930,
+"sunk": 0.13,
+"moves": "sail"
+},
+"aircraft carrier": {
+"path": "glbs/000-147/b3bccf4ff20d44a78fa844e4989cb875.glb",
+"name": "Aircraft Carrier",
+"by": "Sengchor",
+"free": "by",
+"place": "sea",
+"size": 250.0,
+"box": [
+64.021,
+250.0,
+57.561
+],
+"sunk": 0.13,
+"moves": "sail"
+},
+"submarine": {
+"path": "glbs/000-106/8239a2b80ffc4cef84362bed12dc5cd9.glb",
+"name": "Submarine",
+"by": "DoobiDooba",
+"free": "by",
+"place": "sea",
+"size": 70.0,
+"box": [
+32.339,
+70.0,
+57.858
+],
+"turn": 90,
+"since": 1940,
+"sunk": 0.25,
+"moves": "sail"
+},
+"sailboat": {
+"path": "glbs/000-018/84f398b362bf47b495822f529d69a696.glb",
+"name": "Sailboat",
+"by": "Yevhenii_D",
+"free": "by",
+"place": "sea",
+"size": 10.0,
+"box": [
+2.722,
+10.0,
+7.006
+],
+"sunk": 0.03,
+"moves": "sail"
+},
+"sailing ship": {
+"path": "glbs/000-109/3974092f7ed7463c866ac044932f17fc.glb",
+"name": "Hiigaran Torpedo Frigate",
+"by": "MrHohenheim",
+"free": "by",
+"place": "sea",
+"size": 40.0,
+"box": [
+17.932,
+40.0,
+5.437
+]
+},
+"galleon": {
+"path": "glbs/000-159/35268caddd88449589d00fa0f739ab0c.glb",
+"name": "Galleon",
+"by": "Harry_L",
+"free": "by",
+"place": "sea",
+"size": 40.0,
+"box": [
+9.426,
+40.0,
+26.083
+],
+"sunk": 0.05,
+"moves": "sail"
+},
+"viking ship": {
+"path": "glbs/000-146/34400ae0b3f646ada6e95f524ff61456.glb",
+"name": "Oseberg Viking Ship",
+"by": "macadaneo",
+"free": "by",
+"place": "sea",
+"size": 23.0,
+"box": [
+7.425,
+23.0,
+12.183
+],
+"sunk": 0.05,
+"moves": "sail"
+},
+"yacht": {
+"path": "glbs/000-003/09a9fc4a0061464fba1bc3ba76848869.glb",
+"name": "Small Yacht",
+"by": "Miguelangelo Rosario",
+"free": "by",
+"place": "sea",
+"size": 25.0,
+"box": [
+5.765,
+25.0,
+6.644
+],
+"turn": 90,
+"sunk": 0.1,
+"moves": "sail"
+},
+"fishing boat": {
+"path": "glbs/000-036/649c006b72e748bf84e7cda011faaff2.glb",
+"name": "Fishing Boat",
+"by": "masterjack20",
+"free": "by",
+"place": "sea",
+"size": 12.0,
+"box": [
+12.0,
+3.208,
+5.496
+],
+"sunk": 0.08,
+"moves": "sail"
+},
+"rowboat": {
+"path": "glbs/000-137/88e88f51ba904b27a3a772657b29ac58.glb",
+"name": "Rowboat",
+"by": "Emiliano.Herrera.Galindo",
+"free": "by",
+"place": "sea",
+"size": 4.0,
+"box": [
+2.147,
+4.0,
+0.606
+],
+"sunk": 0.12,
+"moves": "sail"
+},
+"canoe": {
+"path": "glbs/000-085/7a3bae8253074931a05d45788dee5852.glb",
+"name": "Red Canoe",
+"by": "meeww",
+"free": "by",
+"place": "sea",
+"size": 5.0,
+"box": [
+3.034,
+5.0,
+1.12
+],
+"turn": -90,
+"sunk": 0.15,
+"moves": "sail"
+},
+"kayak": {
+"path": "glbs/000-055/8af477241e61413785ec8906f08bd2e9.glb",
+"name": "Day3_kayak",
+"by": "Muru",
+"free": "by",
+"place": "sea",
+"size": 4.0,
+"box": [
+1.796,
+4.0,
+0.826
+],
+"sunk": 0.15,
+"moves": "sail"
+},
+"raft": {
+"path": "glbs/000-067/775c11780ac6434aaf733f7b1971a0c6.glb",
+"name": "Raft",
+"by": "Francesco Coldesina",
+"free": "by",
+"place": "sea",
+"size": 4.0,
+"box": [
+1.913,
+4.0,
+0.6
+],
+"sunk": 0.15,
+"moves": "sail"
+},
+"motorboat": {
+"path": "glbs/000-054/b488d632a4804cd783e9ef009976bcd4.glb",
+"name": "Small Motorboat",
+"by": "Tijmen Matthys",
+"free": "by",
+"place": "sea",
+"size": 7.0,
+"box": [
+2.333,
+7.0,
+1.532
+],
+"turn": -90,
+"sunk": 0.15,
+"moves": "sail"
+},
+"speedboat": {
+"path": "glbs/000-076/ee69bea3e40849909d73f6a896e7382a.glb",
+"name": "Speedboat",
+"by": "3DDomino",
+"free": "by",
+"place": "sea",
+"size": 7.0,
+"box": [
+7.0,
+2.605,
+1.742
+]
+},
+"tugboat": {
+"path": "glbs/000-021/1bbadbe4ab0a4b2599cd3f450942e6fe.glb",
+"name": "Rastar 3200 tugboat",
+"by": "Brout",
+"free": "by",
+"place": "sea",
+"size": 20.0,
+"box": [
+8.213,
+20.0,
+14.016
+],
+"sunk": 0.13,
+"moves": "sail"
+},
+"ferry": {
+"path": "glbs/000-124/692f8369b39740cfab7feb962f1693c3.glb",
+"name": "Korean LCT Type Car Ferry",
+"by": "Sea Land Air",
+"free": "by",
+"place": "sea",
+"size": 60.0,
+"box": [
+10.427,
+60.0,
+11.159
+],
+"since": 1950,
+"sunk": 0.13,
+"moves": "sail"
+},
+"steamboat": {
+"path": "glbs/000-136/53b2d90e4c074819846be0a5f5e865e0.glb",
+"name": "Steamboat",
+"by": "jesus397",
+"free": "by",
+"place": "sea",
+"size": 40.0,
+"box": [
+7.46,
+40.0,
+16.273
+],
+"sunk": 0.13,
+"moves": "sail"
+},
+"shark": {
+"path": "glbs/000-047/849e2d7080fb422faa6568fa43af1ba7.glb",
+"name": "Shark",
+"by": "Erina eka syaharani",
+"free": "by",
+"place": "deep",
+"size": 4.0,
+"box": [
+3.123,
+4.0,
+3.2
+],
+"moves": "swim"
+},
+"great white shark": {
+"path": "glbs/000-110/f52c11961f6a41188bbbe524c0390f5e.glb",
+"name": "Great White Shark",
+"by": "pibraclab",
+"free": "by",
+"place": "deep",
+"size": 5.0,
+"box": [
+2.627,
+5.0,
+1.775
+],
+"moves": "swim"
+},
+"whale": {
+"path": "glbs/000-044/d24d19021c724c3a9134eebcb76b0e0f.glb",
+"name": "Blue Whale - Textured",
+"by": "Bohdan Lvov",
+"free": "by",
+"place": "deep",
+"size": 15.0,
+"box": [
+6.523,
+15.0,
+3.899
+],
+"moves": "swim"
+},
+"blue whale": {
+"path": "glbs/000-044/d24d19021c724c3a9134eebcb76b0e0f.glb",
+"name": "Blue Whale - Textured",
+"by": "Bohdan Lvov",
+"free": "by",
+"place": "deep",
+"size": 25.0,
+"box": [
+10.872,
+25.0,
+6.498
+],
+"moves": "swim"
+},
+"killer whale": {
+"path": "glbs/000-056/63b680d7e58f463a9868ed7bf163094a.glb",
+"name": "Killer Whale",
+"by": "Abner Wu",
+"free": "by",
+"place": "deep",
+"size": 7.0,
+"box": [
+3.748,
+7.0,
+3.386
+],
+"moves": "swim"
+},
+"orca": {
+"path": "glbs/000-142/a307a3fd998142068d3a8ed2bc7696b5.glb",
+"name": "Orca",
+"by": "ManySince910",
+"free": "by",
+"place": "deep",
+"size": 7.0,
+"box": [
+3.916,
+7.0,
+3.259
+],
+"moves": "swim"
+},
+"dolphin": {
+"path": "glbs/000-016/2ec20f15b08c4c2fb16e4df5d837b893.glb",
+"name": "Model 61A - Bottlenose Dolphin",
+"by": "DigitalLife3D",
+"free": "by",
+"place": "deep",
+"size": 2.5,
+"box": [
+1.749,
+2.5,
+1.84
+],
+"moves": "swim"
+},
+"octopus": {
+"path": "glbs/000-118/3e08df9bc33f462bafe1fb42110e8e88.glb",
+"name": "Octopus",
+"by": "AIUM2",
+"free": "by",
+"place": "deep",
+"size": 2.0,
+"box": [
+1.88,
+2.0,
+0.806
+],
+"moves": "swim"
+},
+"giant squid": {
+"path": "glbs/000-067/51b3061645964e51af6ba724fa5fcdc1.glb",
+"name": "Giant Squid",
+"by": "3XH6R",
+"free": "by",
+"place": "deep",
+"size": 8.0,
+"box": [
+4.758,
+8.0,
+7.462
+],
+"moves": "swim"
+},
+"squid": {
+"path": "glbs/000-140/1b271ec6e3d742ef8dc066636415fbb8.glb",
+"name": "Squid",
+"by": "Gatotron",
+"free": "by",
+"place": "deep",
+"size": 2.0,
+"box": [
+0.749,
+2.0,
+0.638
+]
+},
+"jellyfish": {
+"path": "glbs/000-003/d89af687535340609df38ef3325b285a.glb",
+"name": "Jellyfish_001",
+"by": "n-",
+"free": "by",
+"place": "deep",
+"size": 1.0,
+"box": [
+1.0,
+0.457,
+0.421
+],
+"moves": "swim"
+},
+"stingray": {
+"path": "glbs/000-006/a935de2bf87f4bc5a2594818cfb45c93.glb",
+"name": "Bullnose Eagle Ray - Myliobatis freminvillii",
+"by": "MTSUichthyology",
+"free": "by",
+"place": "deep",
+"size": 2.0,
+"box": [
+1.519,
+2.0,
+1.497
+],
+"turn": -90,
+"moves": "swim"
+},
+"manta ray": {
+"path": "glbs/000-006/17d7b1b8435c4f2391527934c8709616.glb",
+"name": "Manta",
+"by": "Tasuku_Minoura",
+"free": "by",
+"place": "deep",
+"size": 5.0,
+"box": [
+3.853,
+5.0,
+1.556
+],
+"moves": "swim"
+},
+"sea turtle": {
+"path": "glbs/000-045/bff537fb09b641c59b2ad123da0ca3dc.glb",
+"name": "Sea Turtle",
+"by": "grbavikrompir",
+"free": "by",
+"place": "deep",
+"size": 1.3,
+"box": [
+1.3,
+1.229,
+0.36
+],
+"moves": "swim"
+},
+"seahorse": {
+"path": "glbs/000-098/952f35a14f2e4fc0937325ecc09f8175.glb",
+"name": "Seahorse",
+"by": "Ian Christopher",
+"free": "by",
+"place": "deep",
+"size": 0.2,
+"box": [
+0.054,
+0.117,
+0.2
+],
+"moves": "swim"
+},
+"clownfish": {
+"path": "glbs/000-121/47ba2679d91a4f14b3fc0bf8e3805af5.glb",
+"name": "Clownfish",
+"by": "zixisun02",
+"free": "by",
+"place": "deep",
+"size": 0.15,
+"box": [
+0.043,
+0.15,
+0.075
+],
+"moves": "swim"
+},
+"anglerfish": {
+"path": "glbs/000-036/5e2f4b2d2e1a4613a008b6caaf40d50c.glb",
+"name": "Anglerfish",
+"by": "Abby_Holzworth1",
+"free": "by",
+"place": "deep",
+"size": 0.5,
+"box": [
+0.5,
+0.267,
+0.355
+]
+},
+"swordfish": {
+"path": "glbs/000-095/5c7b14e21fba4eefad77c84edccfc9d2.glb",
+"name": "Sailfish",
+"by": "Mateus Schwaab",
+"free": "by",
+"place": "deep",
+"size": 3.0,
+"box": [
+0.92,
+3.0,
+1.577
+],
+"moves": "swim"
+},
+"coral": {
+"path": "glbs/000-132/716e5d77c18148b5b92afec420f62bd8.glb",
+"name": "Coral",
+"by": "CaptainObvious",
+"free": "by",
+"place": "deep",
+"size": 1.5,
+"box": [
+1.346,
+1.5,
+1.033
+]
+},
+"starfish": {
+"path": "glbs/000-153/10d31cb05a1844bb89e83ec0827196d9.glb",
+"name": "Starfish",
+"by": "kodai100",
+"free": "by",
+"place": "deep",
+"size": 0.3,
+"box": [
+0.3,
+0.297,
+0.08
+]
+},
+"submersible": {
+"path": "glbs/000-013/55ed2cc102d241aa8a6d57c6fedfbbdd.glb",
+"name": "Spherical  Submersible",
+"by": "Lanzaman",
+"free": "by",
+"place": "deep",
+"size": 4.0,
+"box": [
+3.262,
+3.94,
+4.0
+],
+"moves": "swim"
+},
+"seal": {
+"path": "glbs/000-115/52751694a8df472cbb7f074c43ee5df5.glb",
+"name": "Seal Model",
+"by": "Världskulturmuseerna",
+"free": "cc0",
+"place": "deep",
+"size": 1.8,
+"box": [
+0.943,
+1.8,
+0.592
+],
+"turn": 90
+},
+"walrus": {
+"path": "glbs/000-099/e9e3875224864854b69c14c6efb0a4a4.glb",
+"name": "Walrus",
+"by": "Gatotron",
+"free": "by",
+"place": "deep",
+"size": 3.0,
+"box": [
+3.0,
+1.998,
+1.043
+],
+"turn": 90
+},
+"megalodon": {
+"path": "glbs/000-145/4aff4c3d72274dfc962176c6931533f5.glb",
+"name": "Megalodon",
+"by": "SDPM Esare",
+"free": "by",
+"place": "deep",
+"size": 15.0,
+"box": [
+15.0,
+13.554,
+4.722
+],
+"moves": "swim"
+},
+"plesiosaur": {
+"path": "glbs/000-004/d537cf3dbef04fb9a6683040ac81efbe.glb",
+"name": "Liopleurodon",
+"by": "The Insomniac",
+"free": "by",
+"place": "deep",
+"size": 8.0,
+"box": [
+8.0,
+7.395,
+1.343
+],
+"turn": 90,
+"moves": "swim"
+},
+"satellite": {
+"path": "glbs/000-101/f8bd72434281441db77e85ce830f89c1.glb",
+"name": "Satellite",
+"by": "Phobos",
+"free": "by",
+"place": "space",
+"size": 6.0,
+"box": [
+6.0,
+5.65,
+2.124
+]
+},
+"sputnik": {
+"path": "glbs/000-088/a9ae7f57c7cf4c0ca9119cf3b6ef4c2f.glb",
+"name": "Sputnik 1",
+"by": "uperesito",
+"free": "by",
+"place": "space",
+"size": 1.0,
+"box": [
+1.0,
+0.762,
+0.894
+]
+},
+"space station": {
+"path": "glbs/000-104/813f5b296e584c26bf386ca39de6c3d4.glb",
+"name": "ISS",
+"by": "uperesito",
+"free": "by",
+"place": "space",
+"size": 60.0,
+"box": [
+60.0,
+42.615,
+22.609
+],
+"also": [
+"international space station"
+]
+},
+"spacecraft": {
+"path": "glbs/000-104/bf46ddbfb76b42d2af57d20625b1b603.glb",
+"name": "Apollo 11 Command Module Exterior",
+"by": "The Smithsonian Institution",
+"free": "cc0",
+"place": "space",
+"size": 8.0,
+"box": [
+7.966,
+8.0,
+5.591
+],
+"also": [
+"command module",
+"space capsule"
+]
+},
+"hubble": {
+"path": "glbs/000-143/0f4349ded7e5413895f6def949c1a10e.glb",
+"name": "Hubble Space Telescope",
+"by": "Khaled Abdullah",
+"free": "by",
+"place": "space",
+"size": 13.0,
+"box": [
+13.0,
+9.008,
+10.416
+]
+},
+"asteroid": {
+"path": "glbs/000-044/80a70567fb2a42df836e6d70204e0b68.glb",
+"name": "asteroid",
+"by": "admone",
+"free": "by",
+"place": "space",
+"size": 40.0,
+"box": [
+37.741,
+40.0,
+38.227
+]
+},
+"earth": {
+"path": "glbs/000-094/8a3f6e66955e41d48762d75725d3ab52.glb",
+"name": "Earth",
+"by": "Alan Zimmerman",
+"free": "by",
+"place": "space",
+"size": 60.0,
+"box": [
+59.635,
+59.635,
+60.0
+]
+},
+"moon": {
+"path": "glbs/000-117/9916fcec59f04b07b3e8d7f077dc3ded.glb",
+"name": "The Moon",
+"by": "SebastianSosnowski",
+"free": "by",
+"place": "space",
+"size": 60.0,
+"box": [
+60.0,
+60.0,
+60.0
+]
+},
+"mars": {
+"path": "glbs/000-104/2b46962637ee4311af8f0d1d0709fbb2.glb",
+"name": "Mars",
+"by": "Mieke Roth",
+"free": "by",
+"place": "space",
+"size": 60.0,
+"box": [
+60.0,
+60.0,
+60.0
+]
+},
+"jupiter": {
+"path": "glbs/000-096/c5275eb96af245e4a8453837ac728a62.glb",
+"name": "jupiter",
+"by": "Mieke Roth",
+"free": "by",
+"place": "space",
+"size": 60.0,
+"box": [
+60.0,
+60.0,
+60.0
+]
+},
+"saturn": {
+"path": "glbs/000-080/8fb67d3defd74aaa880df3a08317e641.glb",
+"name": "Saturn",
+"by": "Akshat",
+"free": "by",
+"place": "space",
+"size": 60.0,
+"box": [
+58.393,
+60.0,
+30.537
+]
+},
+"venus": {
+"path": "glbs/000-059/d497ce25553447f3b7b679110c85cfa1.glb",
+"name": "Venus",
+"by": "Akshat",
+"free": "by",
+"place": "space",
+"size": 60.0,
+"box": [
+60.0,
+60.0,
+60.0
+]
+},
+"mercury": {
+"path": "glbs/000-066/0930a4f0405243f6a9f93a4da79c66b6.glb",
+"name": "Mercury",
+"by": "Mieke Roth",
+"free": "by",
+"place": "space",
+"size": 60.0,
+"box": [
+60.0,
+60.0,
+60.0
+]
+},
+"sun": {
+"path": "glbs/000-128/9ef1c68fbb944147bcfcc891d3912645.glb",
+"name": "Sun",
+"by": "SebastianSosnowski",
+"free": "by",
+"place": "space",
+"size": 60.0,
+"box": [
+60.0,
+60.0,
+59.996
+]
+},
+"space probe": {
+"path": "glbs/000-092/fbd518c1938e41389922b81bab23ec86.glb",
+"name": "Cassini–Huygens Space Probe",
+"by": "Danny.Gallegos",
+"free": "by",
+"place": "space",
+"size": 5.0,
+"box": [
+5.0,
+3.644,
+3.243
+]
+},
+"voyager": {
+"path": "glbs/000-144/6c7dfd2484c347029b36075b59312e4a.glb",
+"name": "Voyager 1",
+"by": "mslion",
+"free": "by",
+"place": "space",
+"size": 5.0,
+"box": [
+3.711,
+5.0,
+4.037
+]
+},
+"astronaut": {
+"path": "glbs/000-056/d5a16f7ec11c4b1d876059cbf6adbf56.glb",
+"name": "Astronaut",
+"by": "IvanPetrov",
+"free": "by",
+"place": "space",
+"size": 2.0,
+"box": [
+1.917,
+0.569,
+2.0
+]
+},
+"lunar lander": {
+"path": "glbs/000-043/91a29694386d461fa8bd3bc15732cada.glb",
+"name": "Lunar Lander",
+"by": "Alex Z",
+"free": "by",
+"place": "space",
+"size": 7.0,
+"box": [
+7.0,
+7.0,
+3.595
+]
+},
+"kiwi bird": {
+"path": "glbs/000-023/16d913f9f7164119bb0da629d6e9cbd3.glb",
+"name": "Chilean Kiwi",
+"by": "mjk",
+"free": "by",
+"place": "land",
+"size": 0.45,
+"box": [
+0.423,
+0.45,
+0.31
+]
+},
+"dodo": {
+"path": "glbs/000-070/a4d6ea606e794cf9b71ef2d06fde21fe.glb",
+"name": "Dodo Skeleton (High Poly Count)",
+"by": "Holden Williams",
+"free": "by",
+"place": "museum",
+"size": 1,
+"box": [
+0.31,
+1.0,
+0.793
+]
+},
+"sabertooth": {
+"path": "glbs/000-142/c80183f49fa9426a8dec7e7ddde5d74e.glb",
+"name": "Saber-tooth tiger",
+"by": "Nyilonelycompany",
+"free": "by",
+"place": "land",
+"size": 2,
+"box": [
+0.445,
+2.0,
+0.967
+],
+"also": [
+"sabre-toothed cat",
+"saber-toothed cat"
+]
+}
+}
+}

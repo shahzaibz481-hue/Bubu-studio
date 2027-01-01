@@ -19,6 +19,8 @@ def planned(name):
     with tempfile.TemporaryDirectory() as t:
         out, _ = looks.dress(pack, Path(t), [], f"doc-20270102-{name}", collect=lambda *a, **k: [], fine=True); return out, A.storyboard_all(out, Path(t), say)
 
+ROOT = Path(__file__).resolve().parent.parent
+
 
 class Filmic(unittest.TestCase):
     @classmethod
@@ -55,7 +57,7 @@ class Filmic(unittest.TestCase):
         from documentary_v2 import story_set
         war = "In November 1932 the army went to war with emus in the fields of Australia."; t = story_set.told("They put a machine gun on a truck, and the birds ran ahead.", war, war)
         self.assertEqual((t["land"], t["act"], t["year"]), ("field", "run", 1932)); self.assertEqual(t["things"][0], "emu"); self.assertIn("machine_gun", story_set.named("The machine gun jammed.", 1932)); self.assertIsNone(story_set.told("He thought about it.", war, war))
-        self.assertEqual(story_set.told("He had no money, and the telephone rang.", "", "In 1920 a man lived in Boston.")["things"], ["telephone"]); self.assertEqual(story_set.named("The soldiers took the telephone.", -500), ()); self.assertEqual(story_set.told("They hid in a small boat.", "", "1912")["land"], "sea")
+        self.assertEqual(story_set.told("He had no money, and the telephone rang.", "", "In 1920 a man lived in Boston.")["things"], ["lib:telephone"]); self.assertEqual(story_set.named("The soldiers took the telephone.", -500), ()); self.assertEqual(story_set.told("They hid in a small boat.", "", "1912")["land"], "sea")
         code = Path("documentary_v2/story_set.py").read_text(); self.assertTrue(all(x["size"][2] > 0 and x["words"] for x in story_set.store().values())); self.assertGreaterEqual(len(story_set.store()), 40); self.assertTrue(all(f'"{n}"' in code for n in story_set.GENERAL)); self.assertTrue(story_set.GENERAL <= set(story_set.store()))
 
     def test_no_car_of_today_in_an_old_story(self):
@@ -91,6 +93,45 @@ class Filmic(unittest.TestCase):
 
     def test_a_film_without_the_flag_keeps_the_older_look(self):
         self.assertEqual(render_shard.size_of({"width": 1920, "height": 1080, "shots": [{"frames": 10}], "fps": 24}, True), 75); self.assertEqual(render_shard.size_of({"width": 1920, "height": 1080, "shots": [{"frames": 10}], "fps": 24, "filmic": True}, True), 60)
+
+
+
+class Library(unittest.TestCase):
+    """The store of real models: what may be in it, when a word calls a model, and that every maker is named."""
+    def test_every_model_is_complete_and_free(self):
+        from documentary_v2 import library, story_set
+        rows = library.rows(); self.assertGreater(len(rows), 600)
+        for w, x in rows.items():
+            self.assertRegex(x["path"], r"^glbs/\d{3}-\d{3}/[0-9a-zA-Z]+\.glb$", w); self.assertIn(x["free"], ("by", "cc0"), w); self.assertIn(x["place"], library.LIFE, w); self.assertTrue(x["by"] and x["name"], w); self.assertEqual(len(x["box"]), 3, w); self.assertTrue(0 < max(x["box"]) < 2000 and min(x["box"]) >= 0, w)
+        self.assertTrue({"lib:" + w for w in rows} <= set(story_set.store()))
+
+    def test_a_word_with_two_meanings_needs_an_owner(self):
+        from documentary_v2 import library
+        got = lambda text: [n for _, n in library.named(text)]
+        for text in ("Then a huge wave rose from the sea.", "This man saw a pole in the ground.", "They became the first to cross the land.", "It is the size of a dog.", "He went in with three tanks of air.", "Boats would only ferry people across.", "These birds face machine guns like tanks.", "They reached Elephant Island."): self.assertEqual([n for n in got(text) if n != "lib:machine gun"], [], text)
+        self.assertEqual(got("Forty camels walked through the sand."), ["lib:camel"]); self.assertIn("lib:throne", got("Then a child was put on the throne.")); self.assertEqual(got("No camels came."), [])
+
+    def test_nothing_of_today_in_an_old_story(self):
+        from documentary_v2 import story_set
+        self.assertNotIn("lib:rocket", story_set.named("Then the ship fired a rocket.", 1912)); self.assertNotIn("lib:radio", story_set.named("He sat at the radio.", 1912)); self.assertIn("lib:rocket", story_set.named("A rocket lifted off.", 1977))
+
+    def test_makers_are_named_under_the_video(self):
+        from documentary_v2 import library
+        from documentary_v2.auto_producer import add_models
+        w = next(w for w, x in library.rows().items() if x["free"] == "by"); free = next(w for w, x in library.rows().items() if x["free"] == "cc0"); shot = lambda n: {"scene": "story_set", "params": {"things": ["lib:" + n]}}
+        seo = {"youtube": {"description": "Text"}, "tiktok": {"caption": "Text"}, "instagram": {"caption": "x" * 2140}}; add_models(seo, [shot(w), shot(w), shot(free)]); by = library.rows()[w]["by"]
+        self.assertEqual(seo["youtube"]["description"].count(by), 1); self.assertIn(by, seo["tiktok"]["caption"]); self.assertEqual(seo["instagram"]["caption"], "x" * 2140); self.assertNotIn(library.rows()[free]["by"], seo["youtube"]["description"])
+        plain = {"youtube": {"description": "Text"}}; add_models(plain, [{"scene": "cave", "params": {}}]); self.assertEqual(plain["youtube"]["description"], "Text")
+
+    def test_a_third_look_is_exchanged_for_something_already_told(self):
+        from documentary_v2 import filmic
+        own = "Forty camels walked through the sand. The box was on only one. Later a child was put on the throne."
+        new = filmic.spare("The box was on only one.", ["Forty camels walked through the sand."], own, [], ("diamond", 0), {("diamond", 0): 2}, own)
+        self.assertEqual(new["params"]["things"][0], "lib:camel"); self.assertIsNone(filmic.spare("The box was on only one.", [], own, [], ("diamond", 0), {("diamond", 0): 1}, own))
+
+    def test_the_people_of_the_sets_exist(self):
+        from documentary_v2 import actors
+        for n in {*actors.MEN, *actors.WOMEN}: self.assertTrue((ROOT / "documentary_v2" / "assets" / "cast" / f"{n}.npz").exists(), n)
 
 
 if __name__ == "__main__": unittest.main()

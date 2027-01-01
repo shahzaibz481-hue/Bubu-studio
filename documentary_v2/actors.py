@@ -13,7 +13,8 @@ from typing import Any
 import numpy as np
 
 CAST = Path(__file__).parent / "assets" / "cast"
-PEOPLE = ("commander", "engineer", "villager")
+PEOPLE = ("commander", "engineer", "villager")          # who can play somebody of the story
+MEN, WOMEN = (*PEOPLE, "worker", "gentleman", "sailor"), ("woman", "lady")          # who can stand, walk or sit in a place
 # how a feeling sits in a face, softer than the models' own expressions, which are made to be read on a small picture
 FEELS = {
     "calm": {"LeftUpperLidClosed": .10, "RightUpperLidClosed": .10},
@@ -105,7 +106,7 @@ class Actor:
 
     def __init__(self, s: Any, name: str, at=(0, 0, 0), turn: float = 0.0, play: Any = None, size: float = 1.0, detail: int = 1) -> None:
         import bpy
-        self.s, self.body, self.play = s, Body(name), play or (lambda t: {}); self.root = s.empty(at); self.root.rotation_euler.z = math.radians(turn); self.root.scale = (size,) * 3; self.meshes = {}; self.phase = (sum(map(ord, name)) % 17) / 5
+        self.s, self.body, self.play = s, Body(name), play or (lambda t: {}); self.root = s.empty(at); self.root.rotation_euler.z = math.radians(turn); self.root.scale = (size,) * 3; self.meshes = {}; isinstance(self, Figure) and [self.body.parts.pop(p, None) for p in ("teeth", "tongue", "lash")]; self.phase = (sum(map(ord, name)) % 17) / 5
         for p, x in self.body.parts.items():
             me = bpy.data.meshes.new(f"actor_{p}"); f = x["f"].astype("i4"); tri = f[:, 3] == f[:, 0]; me.from_pydata(x["v"].tolist(), [], [r[:3] if t else r for r, t in zip(f.tolist(), tri)]); uv = me.uv_layers.new(name="uv"); uv.data.foreach_set("uv", np.concatenate([c[:3] if t else c for c, t in zip(x["uv"].astype("f4"), tri)]).ravel())
             me.polygons.foreach_set("use_smooth", [True] * len(me.polygons)); me.materials.append(self.cloth(p)); o = s.link(bpy.data.objects.new(f"actor_{p}", me)); o.parent = self.root; self.meshes[p] = o
@@ -159,3 +160,24 @@ class Actor:
     def place(self, bone: str) -> tuple[float, float, float]:
         """Where a bone is now, in the room."""
         i = self.body.moves.at[bone]; a = self.root.rotation_euler.z; x, y, z = self.P[i] * self.root.scale[0]; l = self.root.location; return (l.x + x * math.cos(a) - y * math.sin(a), l.y + x * math.sin(a) + y * math.cos(a), l.z + z)
+
+
+SIT = {**{f"upperleg01.{e}": (-62, 0, 0) for e in "LR"}, **{f"lowerleg01.{e}": (82, 0, 0) for e in "LR"}, **{f"upperarm01.{e}": (14, 0, 0) for e in "LR"}, **{f"lowerarm01.{e}": (-22, 0, 0) for e in "LR"}}          # on a chair; the hips are .99 m above the root, so the root goes .5 m down
+
+
+class Figure(Actor):
+    """Somebody in a place, seen whole: walks, stands or sits, in clothes of any colour. Teeth and lashes are left out, nobody sees them from there."""
+
+    def __init__(self, s: Any, name: str, at=(0, 0, 0), turn: float = 0.0, pace: float = 0.0, phase: float = 0.0, dye: tuple | None = None, size: float = 1.0, pose: str = "", arms: dict | None = None) -> None:
+        self.dye = dye; away = (math.sin(math.radians(turn)), -math.cos(math.radians(turn))); start = at; sits = pose == "sit"; still = "standing01" if sits else pose or ("standing01", "standing02", "standing04")[int(phase * 89) % 3]
+
+        def play(t: float) -> dict:
+            if sits: return {"pose": still, "gaze": (9 * math.sin(t * .5 + phase * 9), 0), "turn": {**SIT, **(arms or {})}}
+            if not pace: return {"pose": still, "gaze": (9 * math.sin(t * .5 + phase * 9), 0), "turn": arms or {}}
+            self.root.location.x, self.root.location.y = start[0] + away[0] * pace * t, start[1] + away[1] * pace * t
+            return {"walk": pace * t / (1.45 * size) + phase, "turn": arms or {}}
+        super().__init__(s, name, at, turn, play, size, 0); self.phase = phase * 7
+
+    def cloth(self, part: str) -> Any:
+        if part == "wear" and self.dye: self.body.look = {**self.body.look, "dye": self.dye}
+        return super().cloth(part)

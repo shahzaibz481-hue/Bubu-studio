@@ -20,13 +20,15 @@ LANDS = (          # the first whose words are found in this moment, then in the
 ACTS = (("burn", r"\bon fire\b|\bburn(ed|t|ing|s)?\b|\bflames?\b|\bcaught fire\b|\bfire (broke|spread)"), ("explode", r"\bexplo(ded|des|sion)\b|\bblew up\b|\bblast\b|\bbomb (fell|went)"), ("shoot", r"\bfired\b|\bfiring\b|\bshots?\b|\bshooting\b|\bbullets?\b"), ("sink", r"\bsank\b|\bsinking\b|\bsinks?\b|went down|going down"), ("run", r"\bran\b|\brun(s|ning)?\b|\bescaped?\b|\bfled\b|\bchas(e|ed|ing)\b|\bcoming\b|\bcame\b|\brushed\b|\bspeed"))
 GENERAL = {"clock", "meeting", "telephone", "crates", "columns_building", "newspapers", "chart", "house", "crowd", "banknotes"}          # fit many stories: each at most seven views in a film
 OUTSIDE = {"sea": "ocean_ship", "snow": "mountains", "hills": "mountains", "desert": "mountains", "mine": "salt_mine"}          # which sound of a place belongs to this land
+OURS = {"emu", "rabbit", "soldier", "miner", "crowd", "meeting", "boat", "machine_gun", "drill_rig", "winch_tower", "lid", "banknotes", "gold_bars", "envelopes", "newspapers", "wheat", "dam", "prison_bars", "chart"}          # made for what they do (they run, fire, row, sit together); for everything else the real model of library.py is shown
+ALONE = {"table", "room", "museum", "deep", "space"}          # places of their own: nothing from elsewhere is put there
 ALIVE = {"run", "walk", "march", "swim"}
 
 
 @functools.lru_cache(maxsize=1)
 def store() -> dict[str, dict[str, Any]]:
-    from documentary_v2 import props
-    return props.THINGS
+    from documentary_v2 import library, props
+    return {**props.THINGS, **library.things()}
 
 
 @functools.lru_cache(maxsize=256)
@@ -42,10 +44,15 @@ def land_of(words: str) -> str: return next((n for n, rule in LANDS if re.search
 @functools.lru_cache(maxsize=4096)
 def named(words: str, year: int) -> tuple[str, ...]:
     """The things that these words name and that belong to these years, in the order they are spoken."""
-    found = []
-    for n, x in store().items():
+    from documentary_v2 import library
+    found, real = [], [(a, n) for a, n in library.named(words) if store()[n]["since"] <= year + 5]; own = [(n, x) for n, x in store().items() if not n.startswith("lib:")]
+    for n, x in own:
         m = re.search(x["words"], words, re.I)
-        if m and x["since"] <= year + 5 and year - 5 <= x["until"] and not re.search(r"\b(no|not a|without|never a)( \w+)? $", words[:m.start()], re.I): found.append((m.start(), n))
+        if not m or not (x["since"] <= year + 5 and year - 5 <= x["until"]): continue
+        twin = [f for f in real if m.start() <= f[0] < m.end() or words[f[0]:].lower().startswith(m[0].lower())]
+        if twin and n not in OURS: continue
+        real = [f for f in real if f not in twin]; found.append((m.start(), n))
+    found = [(a, n) for a, n in found + real if not re.search(r"\b(no|not a|without|never a)( \w+)? $", words[:a], re.I)]
     return tuple(n for _, n in sorted(found))
 
 
@@ -55,12 +62,14 @@ def told(words: str, chapter: str, film: str) -> dict[str, Any] | None:
     if not things: return None
     x = store(); main = next((n for n in things if x[n]["moves"] in ALIVE), things[0]); rest = [n for n in things if n != main]; kind = x[main]["where"]
     land = land_of(words) or land_of(chapter) or land_of(film) or "field"
-    if kind in ("table", "room"): land = kind; rest = [n for n in rest if x[n]["where"] == kind or kind == "room" and x[n]["indoors"] and x[n]["where"] != "table"]
+    if kind in ALONE: land = kind; rest = [n for n in rest if x[n]["where"] == kind]
     elif kind == "sea": land = "sea"; rest = [n for n in rest if x[n]["where"] == "sea"]
     else:
         land = "street" if kind == "street" else land if land != "sea" or kind == "air" else "field"; land = "hills" if land == "mine" and main not in ("miner", "crates", "bomb", "film_camera", "crowd") else land
-        rest = [n for n in rest if x[n]["where"] not in ("table", "room", "sea", "street", "air")]
-    act = next((a for a, rule in ACTS if re.search(rule, words, re.I)), ""); act = "" if act == "sink" and land != "sea" or act == "shoot" and main not in ("machine_gun", "soldier", "emu") and "machine_gun" not in rest else act
+        rest = [n for n in rest if x[n]["where"] not in {*ALONE, "sea", "street", "air"}]
+    if main == "lib:camel" and land != "snow": land = "desert"
+    if land == "street" and x[main]["moves"] in ALIVE and main.startswith("lib:") and not land_of(words): land = "field"          # an animal is not put into a town that only the film speaks of
+    act = next((a for a, rule in ACTS if re.search(rule, words, re.I)), ""); act = "" if act == "sink" and (land != "sea" or main == "boat" and not re.search(r"\bsank|sunk|overturn|capsiz", words, re.I)) or act == "shoot" and main not in ("machine_gun", "soldier", "emu") and "machine_gun" not in rest else act
     return {"land": land, "things": [main, *rest][:3], **({"act": act} if act else {}), "year": year}
 
 
@@ -114,14 +123,38 @@ def _put(s: Any, name: str, x: float, y: float, z: float, turn: float, i: int, p
     from documentary_v2 import props
     phase = s.rng.random(); root = s.empty((x, y, z)); root.rotation_euler.z = turn; kit = props.Kit(s, root, phase, pace); what = store()[name]["make"](kit)
     if what and what[0] == "person":
-        _, colour, extra = what; d = Vector3(math.sin(turn), -math.cos(turn)); walk = pace > 0; p = s.person([(x, y, z), (x + d[0] * 40, y + d[1] * 40, z)], colour, 0 if walk else phase, pace / 1.15 if walk else 1, .94 + .12 * phase, still=not walk)
-        if extra == "gun": s.cyl((.02, -.31, .80), (-.02, -.33, 1.80), .026, kit.dark, None, 8, p); s.lathe([(.19, 1.70), (.16, 1.80), (.07, 1.87), (.001, 1.88)], kit.olive, seg=18, parent=p)
-        if extra == "helmet": s.lathe([(.185, 1.71), (.155, 1.81), (.07, 1.88), (.001, 1.89)], s.mat("helmet", (.70, .50, .04), rough=.4), seg=18, parent=p); s.ball((.17, 0, 1.79), .035, s.glow("headlight", (1, .95, .82), 30), 10, p)
-        root = p
+        import math as m_
+        _, colour, extra = what; f = props.who(s, None, i, (x, y, z), m_.degrees(turn), "", phase, {"gun": (.46, .44, .26), "helmet": (.95, .42, .10)}.get(extra), pace, bool(extra)); root = f.root
+        if extra:          # a helmet sits on the head, a rifle hangs on the shoulder
+            hat = s.empty(); hat.parent = root; c = kit.olive if extra == "gun" else s.mat("helmet", (.80, .52, .03), rough=.35); s.lathe([(.150, -.01), (.142, .05), (.118, .115), (.07, .155), (.001, .168)], c, seg=22, parent=hat); s.lathe([(.172, -.015), (.150, .012)], c, seg=22, parent=hat)
+            if extra == "helmet": s.ball((0, -.145, .07), .032, s.glow("headlight", (1, .95, .82), 30), 10, hat)
+            else: gun = s.empty(); gun.parent = root; s.cyl((-.16, .13, .78), (-.19, .17, 1.72), .019, kit.dark, .012, 10, gun); s.cyl((-.155, .125, .72), (-.168, .14, 1.15), .036, kit.wood, .026, 10, gun)
+            def on_head(t: float, u: float, f: Any = f, hat: Any = hat) -> None: n = f.body.moves.at["head"]; hat.location = tuple(f.P[n] + f.R[n] @ __import__("numpy").array([0, -.012, .115]))
+            s.on(on_head); on_head(0, 0)
     return root
 
 
-def Vector3(a: float, b: float) -> tuple[float, float]: return a, b
+def alone(s: Any, things: list[str], land: str, cam: int, T: float) -> None:
+    """A hall with a lit pedestal, the deep sea or open space: the thing itself is looked at, and turns or drifts a little."""
+    from mathutils import Vector
+    from documentary_v2.film_scenes import shoot
+    from documentary_v2.scenes_story import _studio, area
+    x = store(); w, l, h = x[things[0]]["size"]; rng = s.rng; big = max(w, l, h); k = 2.4 / big; tall = 1.3 if s.portrait else 1; hold = s.empty(); hold.scale = (k,) * 3; w, l, h = w * k, l * k, h * k          # everything is looked at as if it were as large as a man
+    _put(s, things[0], 0, 0, 0, 0, 0, 0).parent = hold; up = 0.0
+    if land == "museum":
+        _studio(s, (.012, .012, .015)); up = .55; s.box((0, 0, -.05), (40, 40, .1), s.mat("hallfloor", (.060, .050, .045), rough=.28, vary=.25, scale=.6)); s.box((0, 7, 4), (40, .3, 9), s.mat("hallwall", (.10, .075, .065), rough=.9, vary=.2)); s.cyl((0, 0, 0), (0, 0, .5), max(.5, max(w, l) * .56), s.mat("plinth", (.30, .28, .26), rough=.6, vary=.15), None, 48); s.cyl((0, 0, .5), (0, 0, up), max(.54, max(w, l) * .59), s.mat("plinthtop", (.16, .13, .10), rough=.4), None, 48)
+        [s.cyl((e * (4.5 + 3 * q), 6, 0), (e * (4.5 + 3 * q), 6, 8), .38, s.mat("pillar", (.34, .30, .26), rough=.8, vary=.2), None, 24) for e in (-1, 1) for q in (0, 1)]; [area(s, (e * (4.5 + 3 * q), 5.2, .3), (e * (4.5 + 3 * q), 6, 6), 60, (1, .70, .42), .4) for e in (-1, 1) for q in (0, 1)]
+        area(s, (-2.2, -3.0, 4.6), (0, 0, up + h * .5), 420, (1, .88, .70), .9); area(s, (3.2, -1.0, 2.6), (0, 0, up + h * .5), 120, (.50, .66, 1), 1.4); area(s, (.6, 3.0, 4.0), (0, 0, up + h * .6), 260, (1, .78, .52), 1.0); hold.location.z = up
+    elif land == "deep":
+        s.sky("night", fog=.05); s.fog = (.004, .040, .066); s.mats.clear(); _studio(s, (.004, .034, .056)); still = x[things[0]]["moves"] != "swim"; sand = s.mat("seabed", (.22, .22, .17), vary=.35, scale=.7, bump=.6); s.grid(90, 90, 110, 110, sand, lambda a, b: -.25 + .35 * math.sin(a * .31 + math.sin(b * .27)) * math.cos(b * .23) + .05 * math.sin(a * 2.1 + b * 1.3)); up = -.1 if still else 1.3
+        hold.location.z = up; [setattr(s.ball((rng.uniform(-16, 16), rng.uniform(1.5, 22), -.2), rng.uniform(.2, 1.1), s.mat("reef", (.10, .12, .11), vary=.4, bump=.6), 10), "scale", (1.3, 1, .6)) for _ in range(34)]
+        for _ in range(70): a, b, c, ph = rng.uniform(-5, 5), rng.uniform(-4, 5), rng.uniform(0, 4), rng.random() * 6; o = s.ball((a, b, c), rng.uniform(.004, .014), s.glow("snowsea", (.55, .85, .95), 1.1), 5); s.on(lambda t, u, o=o, a=a, b=b, c=c, ph=ph: setattr(o, "location", (a + .12 * math.sin(t * .5 + ph), b, c - .05 * t)))
+        area(s, (-1.5, -1.5, 8), (0, 0, 1), 900, (.45, .86, 1), 3.5); area(s, (2.8, -3.5, 2.2), (0, 0, up + h * .5), 240, (.80, .96, 1), .9); area(s, (-3.5, 2.5, 2.5), (0, 0, up + h * .5), 160, (.20, .60, .85), 2)
+        if not still: s.on(lambda t, u: (setattr(hold, "location", (.10 * math.sin(t * .7), .0, up + .12 * math.sin(t * .9))), setattr(hold, "rotation_euler", (.03 * math.sin(t * .8), .04 * math.sin(t * .6), .6 + .10 * math.sin(t * .5)))))
+    else:
+        s.sky("space"); sun = area(s, (-9, -7, 5), (0, 0, 0), 5200, (1, .96, .90), 1.2); area(s, (6, 5, -2), (0, 0, 0), 420, (.30, .48, 1), 5); hold.location.z = -h / 2; up = -h / 2; s.on(lambda t, u: setattr(hold, "rotation_euler", (0, 0, .25 + .07 * t)))
+    mid = Vector((0, 0, up + h * .5)); d = max(1.5, w * .95, l * .8, h * 1.05) * (1.28 if land == "space" else 1) * tall; keys = {0: ((-1.0, -2.2, .35), (-.6, -2.0, .28)), 1: ((.55, -1.35, .02), (.28, -1.15, .06)), 2: ((-1.9, -.9, .18), (-1.65, -1.25, .22)), 3: ((.8, -1.6, 1.25), (.4, -1.6, 1.0)), 4: ((1.55, -1.45, .08), (1.15, -1.65, .16))}[cam]; eyes = [mid + Vector(q) * d for q in keys]; low = .18 if land == "museum" else .25 if land == "deep" else -99
+    shoot(s, [(a.x, a.y, max(low, a.z)) for a in eyes], [tuple(mid), tuple(mid)], 30, 4 if land != "space" else 0, (lambda: mid) if land != "space" else None, .003, far=900)
 
 
 def story_set(s: Any) -> None:
@@ -131,6 +164,7 @@ def story_set(s: Any) -> None:
     from documentary_v2.film_scenes import camera_ready, shoot
     from documentary_v2.scenes_story import _studio, area
     camera_ready(s); p = s.p; cam = int(s.shot.get("cam", 0)) % 5; T = (s.frames - 1) / s.fps; x = store(); things = [n for n in p.get("things", ["crates"]) if n in x] or ["crates"]; main = x[things[0]]; land = p.get("land", "field"); act = p.get("act", ""); w, l, h = main["size"]; rng = s.rng; tall = 1.35 if s.portrait else 1; sky = p.get("sky", "gold"); night = sky in ("night",)
+    if land in ("museum", "deep", "space"): alone(s, things, land, cam, T); return
     if land in ("table", "room"):
         dusk = p.get("year", 2000) < 1900; tone = (1, .66, .36) if dusk else (1, .80, .58); _studio(s, (.016, .017, .021)); wood = s.mat("table", (.17, .080, .036), rough=.42, vary=.35, scale=2, bump=.1)
         if land == "table":
@@ -161,7 +195,7 @@ def story_set(s: Any) -> None:
     start = -way * mov * .5
     for i, (a, b) in enumerate(spots):
         q = Vector((a, b, 0)) + start; jitter = 0 if many == 1 or gait == "march" else rng.uniform(-.25, .25); o = _put(s, things[0], q.x, q.y, at(q.x, q.y) + (11 if main["where"] == "air" else 0), turn + (jitter if pace else rng.uniform(-.5, .5) if many > 1 else 0), i, pace); roots.append(o)
-        if pace and main["make"].__name__ not in ("soldier", "miner", "crowd"):
+        if pace and things[0] not in ("soldier", "miner", "crowd"):
             bob = {"run": .07, "drive": .012, "sail": .10, "fly": .25, "swim": .5, "walk": .02}.get(gait, 0); ph = rng.random() * 6; base = o.location.copy(); ahead = Vector((math.sin(o.rotation_euler.z), -math.cos(o.rotation_euler.z), 0))
             def go(t: float, u: float, o: Any = o, base: Any = base, ahead: Any = ahead, bob: float = bob, ph: float = ph) -> None:
                 v = base + ahead * pace * t; lift = bob * (abs(math.sin(t * 6.5 + ph)) if gait == "run" else math.sin(t * (1.2 if gait in ("sail", "fly", "swim") else 9) + ph)); down = .35 * t ** 1.5 if act == "sink" and gait == "sail" else 0; o.location = (v.x, v.y, (at(v.x, v.y) if land != "sea" and gait != "fly" else base.z) + lift - down)
