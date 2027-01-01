@@ -7543,7 +7543,8 @@
         "about": "Defunct American energy company (1985–2007)",
         "kind": "Economic bubbles",
         "readers": 100543,
-        "languages": 41
+        "languages": 41,
+        "refused": "2027-01-01"
       },
       {
         "title": "Neil Armstrong",
@@ -7574,7 +7575,8 @@
         "about": "American multinational retail corporation",
         "kind": "Multinational companies headquartered in the United States",
         "readers": 91573,
-        "languages": 81
+        "languages": 81,
+        "refused": "2027-01-01"
       },
       {
         "title": "Juventus FC",
@@ -7589,7 +7591,8 @@
         "about": "American stealth air superiority fighter",
         "kind": "Aircraft manufacturers of the United States",
         "readers": 82265,
-        "languages": 80
+        "languages": 80,
+        "refused": "2027-01-01"
       },
       {
         "title": "Apollo 11",
@@ -7650,7 +7653,8 @@
         "about": "American wide-body four-engined jet long-range aircraft",
         "kind": "Aircraft manufacturers of the United States",
         "readers": 65213,
-        "languages": 86
+        "languages": 86,
+        "refused": "2027-01-01"
       },
       {
         "title": "Boeing B-52 Stratofortress",
@@ -7709,7 +7713,8 @@
         "about": "Japanese automotive manufacturer",
         "kind": "Multinational companies headquartered in Japan",
         "readers": 59161,
-        "languages": 142
+        "languages": 142,
+        "refused": "2027-01-01"
       },
       {
         "title": "Andrew Carnegie",
@@ -7930,7 +7935,8 @@
         "about": "Currency of the United Kingdom",
         "kind": "Currencies of Asia",
         "readers": 44543,
-        "languages": 118
+        "languages": 118,
+        "refused": "2027-01-01"
       },
       {
         "title": "Dutch East India Company",
@@ -8048,7 +8054,8 @@
         "about": "American aerospace and defense corporation",
         "kind": "Multinational companies headquartered in the United States",
         "readers": 39636,
-        "languages": 96
+        "languages": 96,
+        "refused": "2027-01-01"
       },
       {
         "title": "7-Eleven",
@@ -8062,7 +8069,8 @@
         "about": "German automobile brand",
         "kind": "Car manufacturers of Germany",
         "readers": 39263,
-        "languages": 117
+        "languages": 117,
+        "refused": "2027-01-01"
       },
       {
         "title": "McLaren",
@@ -8273,14 +8281,16 @@
         "about": "American telecommunications company (1928–2011)",
         "kind": "Stock exchanges in Asia",
         "readers": 33037,
-        "languages": 75
+        "languages": 75,
+        "refused": "2027-01-01"
       },
       {
         "title": "Nissan",
         "about": "Japanese automobile manufacturer",
         "kind": "Multinational companies headquartered in Japan",
         "readers": 32796,
-        "languages": 85
+        "languages": 85,
+        "refused": "2027-01-01"
       },
       {
         "title": "Enzo Ferrari",
@@ -8316,7 +8326,8 @@
         "about": "Chinese multinational technology company",
         "kind": "Multinational companies headquartered in China",
         "readers": 31347,
-        "languages": 80
+        "languages": 80,
+        "refused": "2027-01-01"
       },
       {
         "title": "Maybach",
@@ -8529,7 +8540,8 @@
         "about": "Chinese multinational technology company",
         "kind": "Multinational companies headquartered in China",
         "readers": 26447,
-        "languages": 92
+        "languages": 92,
+        "refused": "2027-01-01"
       },
       {
         "title": "Samsung Electronics",
@@ -9194,7 +9206,8 @@
         "about": "Indian multinational technology company",
         "kind": "Multinational companies headquartered in India",
         "readers": 16331,
-        "languages": 16
+        "languages": 16,
+        "refused": "2027-01-01"
       },
       {
         "title": "Cunard Line",
@@ -9633,7 +9646,8 @@
         "about": "Airport serving Hyderabad, Telangana, India",
         "kind": "Conglomerate companies of India",
         "readers": 12607,
-        "languages": 39
+        "languages": 39,
+        "refused": "2027-01-01"
       },
       {
         "title": "Eastern Air Lines",
