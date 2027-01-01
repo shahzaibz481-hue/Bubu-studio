@@ -91,7 +91,8 @@
         "about": "Series of fortifications in northern China",
         "kind": "World Heritage Sites in China",
         "readers": 89280,
-        "languages": 176
+        "languages": 176,
+        "refused": "2027-01-01"
       },
       {
         "title": "Mongol Empire",
@@ -105,7 +106,8 @@
         "about": "Second planet from the Sun",
         "kind": "Bronze Age civilizations",
         "readers": 81169,
-        "languages": 257
+        "languages": 257,
+        "refused": "2027-01-01"
       },
       {
         "title": "Achaemenid Empire",
@@ -126,7 +128,8 @@
         "about": "15th-century Inca citadel in Peru",
         "kind": "Archaeological sites in Peru",
         "readers": 77057,
-        "languages": 132
+        "languages": 132,
+        "refused": "2027-01-01"
       },
       {
         "title": "Troy",
@@ -238,7 +241,8 @@
         "about": "1667 epic poem by John Milton",
         "kind": "Archaeological sites in Iraq",
         "readers": 55392,
-        "languages": 66
+        "languages": 66,
+        "refused": "2027-01-01"
       },
       {
         "title": "Seven Wonders of the Ancient World",
@@ -665,7 +669,8 @@
         "about": "Arm of the Indian Ocean between Asia and Africa",
         "kind": "Archaeological sites in Egypt",
         "readers": 23940,
-        "languages": 181
+        "languages": 181,
+        "refused": "2027-01-01"
       },
       {
         "title": "Mumtaz Mahal",
@@ -714,7 +719,8 @@
         "about": "Pseudoscientific alternative medicine originating from India",
         "kind": "Bronze Age civilizations",
         "readers": 21215,
-        "languages": 87
+        "languages": 87,
+        "refused": "2027-01-01"
       },
       {
         "title": "Rhodes",
@@ -805,7 +811,8 @@
         "about": "Semi-legendary adviser of Chandragupta Maurya",
         "kind": "Archaeological cultures of South Asia",
         "readers": 17912,
-        "languages": 129
+        "languages": 129,
+        "refused": "2027-01-01"
       },
       {
         "title": "Mohenjo-daro",
@@ -868,7 +875,8 @@
         "about": "River in Asia",
         "kind": "Archaeological cultures of South Asia",
         "readers": 16068,
-        "languages": 154
+        "languages": 154,
+        "refused": "2027-01-01"
       },
       {
         "title": "Wheel",
@@ -959,7 +967,8 @@
         "about": "Roman town destroyed by eruption of Mount Vesuvius",
         "kind": "World Heritage Sites in Italy",
         "readers": 12962,
-        "languages": 65
+        "languages": 65,
+        "refused": "2027-01-01"
       },
       {
         "title": "Western Ghats",
@@ -1386,7 +1395,8 @@
         "about": "Neolithic archaeological site in Balochistan, Pakistan",
         "kind": "Archaeological sites in Pakistan",
         "readers": 6735,
-        "languages": 51
+        "languages": 51,
+        "refused": "2027-01-01"
       },
       {
         "title": "Sanssouci",
