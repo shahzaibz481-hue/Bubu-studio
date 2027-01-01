@@ -788,12 +788,25 @@
       "fact_check": {
         "status": "done",
         "at": "2027-01-01T16:52:35.431020+00:00"
+      },
+      "storyboard": {
+        "status": "done",
+        "at": "2027-01-01T17:16:50.663040+00:00"
+      },
+      "voice": {
+        "status": "done",
+        "at": "2027-01-01T17:16:50.665220+00:00"
+      },
+      "render": {
+        "status": "running",
+        "at": "2027-01-01T17:16:50.666855+00:00"
       }
     },
     "log": [],
     "title": "Khewra: The Sea Inside a Mountain",
     "pack_id": "khewra-salt-mine-secret",
     "category_slug": "hidden-world-geography",
-    "updated_at": "2027-01-01T16:52:35.431011+00:00"
+    "updated_at": "2027-01-01T17:16:50.666843+00:00",
+    "slices": 42
   }
 ]
