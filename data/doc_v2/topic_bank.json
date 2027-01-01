@@ -9625,7 +9625,8 @@
         "about": "1941 Japanese attack on the US",
         "kind": "Volcanic islands",
         "readers": 216440,
-        "languages": 86
+        "languages": 86,
+        "refused": "2027-01-01"
       },
       {
         "title": "Mount Everest",
@@ -9884,7 +9885,8 @@
         "about": "Tectonic belt of earthquakes and volcanoes",
         "kind": "Extreme points of Earth",
         "readers": 40909,
-        "languages": 78
+        "languages": 78,
+        "refused": "2027-01-01"
       },
       {
         "title": "Christmas Eve",
@@ -9961,7 +9963,8 @@
         "about": "Tiger population on the Indian subcontinent",
         "kind": "Rainforests",
         "readers": 33593,
-        "languages": 89
+        "languages": 89,
+        "refused": "2027-01-01"
       },
       {
         "title": "Niagara Falls",
@@ -10094,7 +10097,8 @@
         "about": "Spice from Cinnamomum trees",
         "kind": "Islands of the Indian Ocean",
         "readers": 29993,
-        "languages": 115
+        "languages": 115,
+        "refused": "2027-01-01"
       },
       {
         "title": "Detroit Red Wings",
@@ -10115,7 +10119,8 @@
         "about": "Oceanic division",
         "kind": "Extreme points of Earth",
         "readers": 28954,
-        "languages": 236
+        "languages": 236,
+        "refused": "2027-01-01"
       },
       {
         "title": "Channel Islands",
@@ -10521,7 +10526,8 @@
         "about": "Mountain range spanning the borders between Pakistan, India and China",
         "kind": "Mountains of Pakistan",
         "readers": 15659,
-        "languages": 95
+        "languages": 95,
+        "refused": "2027-01-01"
       },
       {
         "title": "Yellowstone Caldera",
@@ -10654,7 +10660,8 @@
         "about": "Northeastern part of the Indian Ocean",
         "kind": "Islands of the Indian Ocean",
         "readers": 13846,
-        "languages": 126
+        "languages": 126,
+        "refused": "2027-01-01"
       },
       {
         "title": "Mekong",
@@ -10822,7 +10829,8 @@
         "about": "Antelope native to India and Nepal",
         "kind": "Deserts of Asia",
         "readers": 11280,
-        "languages": 71
+        "languages": 71,
+        "refused": "2027-01-01"
       },
       {
         "title": "Lake Champlain",
@@ -11200,7 +11208,8 @@
         "about": "Natural explosive eruption of hot water",
         "kind": "Hot springs",
         "readers": 6305,
-        "languages": 93
+        "languages": 93,
+        "refused": "2027-01-01"
       },
       {
         "title": "Ischia",
