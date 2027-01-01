@@ -10,7 +10,7 @@ from typing import Any
 
 SHARE = .6            # of the shots of every video are modelled 3D, not a picture shown in 3D space
 RECENT = 3            # a place of the last three films comes back only when it fits far better than any other, and never from the same side
-MIRROR = {"spy_plane", "secret_base", "black_hole", "infall", "star_orbits", "spacetime", "merger", "radio_dishes", "coins", "laboratory", "hourglass", "mountains", "ocean_ship", "deep_sea", "diving_ball", "moon_ship", "mission_control", "tulip_field", "canal_town", "castle", "jungle_temple", "clay_army", "gears", "old_well", "river_city", "signs", "salt_mine", "lahore_fort", "bone_lake", "cave_jungle", "lighthouse", "ice_ship", "ice_camp", "lifeboat", "airplane", "spacecraft", "excavation", "desert_pyramid", "planet"}      # may also be seen from the other side
+MIRROR = {"story_set", "spy_plane", "secret_base", "black_hole", "infall", "star_orbits", "spacetime", "merger", "radio_dishes", "coins", "laboratory", "hourglass", "mountains", "ocean_ship", "deep_sea", "diving_ball", "moon_ship", "mission_control", "tulip_field", "canal_town", "castle", "jungle_temple", "clay_army", "gears", "old_well", "river_city", "signs", "salt_mine", "lahore_fort", "bone_lake", "cave_jungle", "lighthouse", "ice_ship", "ice_camp", "lifeboat", "airplane", "spacecraft", "excavation", "desert_pyramid", "planet"}      # may also be seen from the other side
 SKIES = ("day", "gold", "dusk", "dawn", "night")
 OLD = r"\bindus\b|mohenjo|harapp|mesopotam|sumer|babylon|pharaoh|bronze age|b\.?c\.?e?\b"
 

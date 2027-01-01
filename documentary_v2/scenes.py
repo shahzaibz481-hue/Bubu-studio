@@ -876,6 +876,9 @@ SCENES.update(salt.SCENES)
 from documentary_v2 import spy_planes  # noqa: E402  secret aircraft above the clouds, the base on the dry lake
 
 SCENES.update(spy_planes.SPY)
+from documentary_v2 import story_set  # noqa: E402  any place and things that a sentence names, put together by the tool itself
+
+SCENES.update(story_set.SCENES)
 
 
 def build(shot: dict[str, Any], frames: int, fps: int, width: int, height: int, cache: Path | None = None) -> Stage:

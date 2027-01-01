@@ -51,6 +51,19 @@ class Filmic(unittest.TestCase):
         pack = json.loads(Path("data/doc_v2/packs/area-51-the-secret-base.json").read_text(encoding="utf-8")); film = " ".join(x["en"] for c in pack["chapters"] for x in c["lines"]); found = [n for _, n in places.fitting("The pilot flew the U-2 over the desert base.", film)]
         self.assertTrue({"secret_base", "spy_plane:u2"} <= set(found)); self.assertFalse({"airplane", "night_village", "mountains"} & set(found)); self.assertNotIn("spy_plane:u2", [n for _, n in places.fitting("The pilot flew the plane.", "The pilot flew the plane over the mountains. The plane fell.")])
 
+    def test_the_tool_builds_what_a_sentence_names(self):
+        from documentary_v2 import story_set
+        war = "In November 1932 the army went to war with emus in the fields of Australia."; t = story_set.told("They put a machine gun on a truck, and the birds ran ahead.", war, war)
+        self.assertEqual((t["land"], t["act"], t["year"]), ("field", "run", 1932)); self.assertEqual(t["things"][0], "emu"); self.assertIn("machine_gun", story_set.named("The machine gun jammed.", 1932)); self.assertIsNone(story_set.told("He thought about it.", war, war))
+        self.assertEqual(story_set.told("He had no money, and the telephone rang.", "", "In 1920 a man lived in Boston.")["things"], ["telephone"]); self.assertEqual(story_set.named("The soldiers took the telephone.", -500), ()); self.assertEqual(story_set.told("They hid in a small boat.", "", "1912")["land"], "sea")
+        code = Path("documentary_v2/story_set.py").read_text(); self.assertTrue(all(x["size"][2] > 0 and x["words"] for x in story_set.store().values())); self.assertGreaterEqual(len(story_set.store()), 40); self.assertTrue(all(f'"{n}"' in code for n in story_set.GENERAL)); self.assertTrue(story_set.GENERAL <= set(story_set.store()))
+
+    def test_no_car_of_today_in_an_old_story(self):
+        lines = [{"en": "November 1932. Two machine guns, and an enemy army ahead."}, {"en": "It had wings, but it could not fly."}]; pack = {"chapters": [{"lines": lines, "shots": []}]}; cues = [{"start": 3 * i, "end": 3 * i + 3, "text": x["en"]} for i, x in enumerate(lines)]
+        shots = [{"scene": "desert_drive", "cam": i, "frames": 72, "params": {"fort": False}, "seed": i} for i in range(2)]; got = filmic.direct(shots, cues, 24, pack, " ".join(x["en"] for x in lines))
+        self.assertEqual([x["scene"] for x in got], ["story_set"] * 2); self.assertIn("machine_gun", got[0]["params"]["things"]); self.assertIn("river_city", filmic.unfit("The boat was lowered.", 1912)); self.assertNotIn("river_city", filmic.unfit("The boat crossed the river.", 1990)); pack["chapters"][0]["lines"] = [{"en": "In 2015 a jeep drove through the desert."}]
+        self.assertIn("desert_drive", [x["scene"] for x in filmic.direct(shots, cues[1:], 24, pack, "In 2015 a jeep drove through the desert.")])
+
     def test_paper_belongs_to_stories_with_paper(self):
         self.assertEqual(cutaways.page("A letter from his mother came."), "letter"); self.assertEqual(cutaways.page("He wrote it down."), "book"); self.assertEqual(cutaways.page("The letters of the alphabet"), ""); self.assertTrue(cutaways.long_ago("It was 326 BC.")); self.assertFalse(cutaways.long_ago("In 1920 and 1921."))
 

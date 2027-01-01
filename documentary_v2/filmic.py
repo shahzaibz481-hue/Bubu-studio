@@ -110,6 +110,43 @@ def enact(shots: list[dict[str, Any]], words: list[str], pack: dict[str, Any], f
 FLIGHT = [("above_clouds", 0), ("cockpit", 1), ("above_clouds", 1), ("cockpit", 3), ("above_clouds", 2), ("cockpit", 0)]
 
 
+def own_set(words: str, near: str, film: str, stock: dict[str, Any], used: dict[Any, int], out: list[dict[str, Any]], before: dict[str, Any] | None, pack: dict[str, Any]) -> dict[str, Any] | None:
+    """A scene the tool puts together for these words (story_set.py), or None: a place of this film shows them already, or they name nothing."""
+    from documentary_v2 import story_set
+    exact = [n for n in stock if n in places.PLACES and n not in places.FILLER | places.COMMON and places.hits(n, words)]
+    if exact and rich(pack) and any(places.view_of(places.split(n)[0], words) is not None and sum(used.get((places.split(n)[0], c), 0) for c in range(8)) < 3 * places.cameras(n) for n in exact): return None
+    if any(sum(used.get((places.split(n)[0], c), 0) for c in range(8)) < 2 * places.cameras(n) for n in exact): return None
+    new = story_set.told(words, near, film); stay = before and before["scene"] == "story_set"
+    if not new:          # nothing is named: two more looks at what is there, then the story moves on
+        run = 0
+        for x in reversed(out):
+            if x["scene"] != "story_set" or x["params"]["things"] != (before["params"]["things"] if stay else None): break
+            run += 1
+        if not stay or run >= 3: return None
+        new = {k: v for k, v in before["params"].items() if k in ("land", "things", "act", "year")}
+    main = new["things"][0]; seen = [x["cam"] for x in out if x["scene"] == "story_set" and x["params"]["things"][0] == main]
+    if len(seen) >= (3 if main in story_set.GENERAL else 14): return None
+    last = before["cam"] if stay else None; cam = min((c for c in range(5) if c != last), key=lambda c: (seen.count(c), c))
+    return {"cam": cam, "params": new}
+
+
+ONLY_IF = {"river_city": r"\brivers?\b|\bcanals?\b", "under_ice": r"\bice\b|frozen|glacier|antarctic", "factory": r"\bfactor(?:y|ies)\b|\bplant\b|\bassembly", "gears": r"\bgears?\b|clock|mechanism|\bwheels?\b"}          # these places stand for themselves, not for anything that has a house, a hole or an engine
+
+
+def unfit(film: str, year: int) -> set[str]:
+    """Places that do not belong to this story, whatever single word called them: things of today in an old one, a river town without a river."""
+    return {n for n, need in ONLY_IF.items() if not places.count(need, film)} | (places.OF_TODAY if year < 1950 else set())
+
+
+def bygone(words: str, spoken: list[str], film: str, out: list[dict[str, Any]]) -> dict[str, Any] | None:
+    """Instead of a place that does not belong here: what the sentence, the last ones or the film are about, from the camera seen least."""
+    from documentary_v2 import story_set
+    new = next((t for w in (words, " ".join(spoken[-4:]), film) if w.strip() and (t := story_set.told(w, words, film))), None)
+    if not new: return None
+    seen = [x["cam"] for x in out if x["scene"] == "story_set" and x["params"]["things"][0] == new["things"][0]]; last = out[-1]["cam"] if out and out[-1]["scene"] == "story_set" else None
+    return None if len(seen) >= 14 else {"cam": min((c for c in range(5) if c != last), key=lambda c: (seen.count(c), c)), "params": new}
+
+
 def direct(shots: list[dict[str, Any]], cues: list[dict[str, Any]], fps: int, pack: dict[str, Any], film: str) -> list[dict[str, Any]]:
     """The picture shows what is being said at that very moment: for every view the words spoken while it stands choose the place, among those of this
     film, and the camera that sees the named thing. Words that name nothing stay where the story is. Then neighbouring views become one action again."""
@@ -117,6 +154,8 @@ def direct(shots: list[dict[str, Any]], cues: list[dict[str, Any]], fps: int, pa
     weight = functools.lru_cache(None)(lambda w: 1.0 if len(re.findall(rf"\b{re.escape(w)}\b", film, re.I)) <= 3 else .6)          # a word that is in every sentence (salt, in a film about salt) says little about this one
     stock: dict[str, dict[str, Any]] = {}
     for s in [*(s for s in shots if free(s)), *(s for s in (pack.get("look") or {}).get("asked", []) if free({"params": {}, **s}))]: stock.setdefault(places.name_of(s), s)
+    from documentary_v2 import story_set
+    told = " ".join(x["en"] for c in [*pack["chapters"], *pack.get("shorts", [])] for x in c["lines"]); odd = unfit(told, story_set.year_of(told)); stock = {n: s for n, s in stock.items() if places.split(n)[0] not in odd}          # no car of today in a story of 1932
     fine = any((s.get("params") or {}).get("fine") is not None for s in shots); used: dict[tuple[str, int], int] = {}; out: list[dict[str, Any]] = []; at = 0; before: dict[str, Any] | None = None; here = ""; spoken: list[str] = []; whole = " ".join(x["en"] for c in [*pack["chapters"], *pack.get("shorts", [])] for x in c["lines"]); jet = cutaways.jet_story(whole); dark = bool(re.search(r"\bat night\b|midnight|night flight|in the dark", whole, re.I)); hour = "night" if dark else "gold"; plane = "u2"
 
     def in_flight(words: str, before: dict[str, Any] | None, turn: int) -> dict[str, Any] | None:
@@ -133,6 +172,9 @@ def direct(shots: list[dict[str, Any]], cues: list[dict[str, Any]], fps: int, pa
         a, b = at / fps, (at + s["frames"]) / fps; at += s["frames"]; words = " ".join(c["text"] for c in cues if min(b, c["end"]) - max(a, c["start"]) >= min(.45 * (b - a), .55 * (c["end"] - c["start"])))
         if jet and (s["scene"] in packs.FILM_SCENES or free(s)) and (new := in_flight(words, before, len(out))):
             s = {**{k: v for k, v in s.items() if k != "of"}, **new, "samples": 6}
+        elif (free(s) or s["scene"] in odd) and (new := own_set(words, " ".join([*spoken[-4:], words]), whole, stock, used, out, before, pack) or (s["scene"] in odd and not (s["scene"] in places.OF_TODAY and places.count(places.NOWADAYS + r"|\btoday\b", " ".join([*spoken[-3:], words]))) and bygone(words, spoken, whole, out))):          # the sentence names things that no place of this film shows: the tool builds them
+            hour_ = finer.hour(words) or ((before["params"] or {}).get("sky") if before and before["scene"] == "story_set" else "") or (s.get("params") or {}).get("sky") or ("gold", "day")[len(out) // 6 % 2]; land = new["params"]["land"]
+            p = {**new["params"], "sky": hour_, **({"fine": finer.told("castle" if land not in ("table", "room", "mine", "sea") else "pink_salt", words)} if fine else {})}; s = {**{k: v for k, v in s.items() if k != "of"}, "scene": "story_set", "cam": new["cam"], "params": p}; here = ""
         elif free(s):
             own = places.name_of(s); score = {n: sum(weight(w) for w in {m.group(0).lower() for m in re.finditer(places.PLACES[n][0], words, re.I)}) + 2 * (places.view_of(places.split(n)[0], words) is not None) + .5 * (n not in places.COMMON | places.FILLER) * (places.hits(n, words) > 0) if n in places.PLACES else min(1, places.hits(n, words)) for n in stock}; score = {n: v - .3 * sum(x["scene"] == places.split(n)[0] for x in out[-5:]) * (n in places.FILLER) for n, v in score.items()}; top = max(score.values(), default=0)
             name = own if not words.strip() else here if top < .6 and here in stock else own if top < .6 else here if score.get(here, 0) == top else own if score.get(own, 0) == top else max(score, key=lambda n: score[n]); t = s if name == own else stock[name]; base = t["scene"]; n = places.cameras(name) if base != "terrain" else 4
