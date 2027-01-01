@@ -121,7 +121,8 @@
         "about": "Epic poem attributed to Homer",
         "kind": "Bronze Age civilizations",
         "readers": 77071,
-        "languages": 153
+        "languages": 153,
+        "refused": "2027-01-01"
       },
       {
         "title": "Machu Picchu",
@@ -178,14 +179,16 @@
         "about": "Palace in Bavaria, Germany",
         "kind": "Castles in Germany",
         "readers": 65638,
-        "languages": 89
+        "languages": 89,
+        "refused": "2027-01-01"
       },
       {
         "title": "Epic of Gilgamesh",
         "about": "Epic poem from Mesopotamia",
         "kind": "Archaeological sites in Iraq",
         "readers": 64640,
-        "languages": 118
+        "languages": 118,
+        "refused": "2027-01-01"
       },
       {
         "title": "Ancient Egypt",
@@ -249,7 +252,8 @@
         "about": "Remarkable constructions of classical antiquity",
         "kind": "Seven Wonders of the Ancient World",
         "readers": 54969,
-        "languages": 112
+        "languages": 112,
+        "refused": "2027-01-01"
       },
       {
         "title": "Mexican–American War",
@@ -284,7 +288,8 @@
         "about": "Historical network of Eurasian trade routes",
         "kind": "World Heritage Sites in China",
         "readers": 51625,
-        "languages": 126
+        "languages": 126,
+        "refused": "2027-01-01"
       },
       {
         "title": "Phoenicia",
@@ -762,7 +767,8 @@
         "about": "Hero of the Indian epic Mahabharata",
         "kind": "Archaeological cultures of South Asia",
         "readers": 19832,
-        "languages": 76
+        "languages": 76,
+        "refused": "2027-01-01"
       },
       {
         "title": "Memphis, Egypt",
@@ -861,7 +867,8 @@
         "about": "Ancient Indian Sage",
         "kind": "Archaeological cultures of South Asia",
         "readers": 17075,
-        "languages": 69
+        "languages": 69,
+        "refused": "2027-01-01"
       },
       {
         "title": "Valley of the Kings",
@@ -1227,7 +1234,8 @@
         "about": "Archaeological site in Punjab, Pakistan",
         "kind": "Archaeological sites in Pakistan",
         "readers": 8368,
-        "languages": 73
+        "languages": 73,
+        "refused": "2027-01-01"
       },
       {
         "title": "Sabbath",
