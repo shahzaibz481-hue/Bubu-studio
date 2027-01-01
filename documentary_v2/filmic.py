@@ -185,7 +185,8 @@ def direct(shots: list[dict[str, Any]], cues: list[dict[str, Any]], fps: int, pa
     from documentary_v2 import finer
     weight = functools.lru_cache(None)(lambda w: 1.0 if len(re.findall(rf"\b{re.escape(w)}\b", film, re.I)) <= 3 else .6)          # a word that is in every sentence (salt, in a film about salt) says little about this one
     stock: dict[str, dict[str, Any]] = {}
-    for s in [*(s for s in shots if free(s)), *(s for s in (pack.get("look") or {}).get("asked", []) if free({"params": {}, **s}))]: stock.setdefault(places.name_of(s), s)
+    for s in [*(s for s in shots if free(s)), *(s for s in (pack.get("look") or {}).get("asked", []) if free({"params": {}, **s}))]:
+        if s["scene"] != "terrain" or (s.get("params") or {}).get("file"): stock.setdefault(places.name_of(s), s)          # a landscape only as it was fetched, with its heights
     from documentary_v2 import story_set
     told = " ".join(x["en"] for c in [*pack["chapters"], *pack.get("shorts", [])] for x in c["lines"]); odd = unfit(told, story_set.year_of(told)); stock = {n: s for n, s in stock.items() if places.split(n)[0] not in odd}          # no car of today in a story of 1932
     fine = any((s.get("params") or {}).get("fine") is not None for s in shots); used: dict[tuple[str, int], int] = {}; out: list[dict[str, Any]] = []; at = 0; before: dict[str, Any] | None = None; here = ""; spoken: list[str] = []; whole = " ".join(x["en"] for c in [*pack["chapters"], *pack.get("shorts", [])] for x in c["lines"]); jet = cutaways.jet_story(whole); dark = bool(re.search(r"\bat night\b|midnight|night flight|in the dark", whole, re.I)); hour = "night" if dark else "gold"; plane = "u2"

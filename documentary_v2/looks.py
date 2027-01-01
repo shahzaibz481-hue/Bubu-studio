@@ -198,6 +198,8 @@ def dress(pack: dict[str, Any], bundle: Path, remembered: list[dict[str, Any]], 
             elif asked: shots.append(asked[0] if asked[0] not in shots else {**asked[0], "cam": (asked[0].get("cam", 0) + 1) % 3})
             else: break
         sec["shots"] = shots or sec["shots"]; words_of.append(told_with)
+    bare = [(sec, i) for sec in sections for i, s in enumerate(sec["shots"]) if s["scene"] == "terrain" and not (s.get("params") or {}).get("file")]
+    for k, (sec, i) in enumerate(bare): s = sec["shots"][i]; sec["shots"][i] = {**s, "cam": (turns[0] + k) % 4, "params": {**lands[k % len(lands)], "sky": ("gold", "day", "dusk", pal[5])[k % 4], "rings": False, "accent": [min(1.0, q * 1.25) for q in mid], "label": "", **(s.get("params") or {})}} if lands else {**s, "scene": "mountains", "cam": k % 2}          # a landscape that a script only asks for cannot be drawn without its measured heights
     if fine and filmic.on() and (cuts := cutaways.cut_in(pack, sections, words_of)): print(f"[look] {cuts} shots of a flight, a page or an instrument")
     if fine and casting.on() and not (filmic.on() and cutaways.jet_story(film)) and (acted := casting.cast(pack, sections, words_of)): print(f"[look] {acted} shots with a person")
     out["look"] = {"palette": pal[0], "tint": list(pal[4]), "new_places": new_places, **({"fine": True} if fine else {}), **({"asked": [dict(x) for x in {s["scene"]: {k: s[k] for k in ("scene", "cam", "params") if k in s} for c in pack["chapters"] + pack["shorts"] for s in reversed(c["shots"])}.values()]} if filmic.on() else {})}; made = [s for sec in sections for s in sec["shots"]]; from_pics = {s["params"]["file"] for s in made if "file" in (s.get("params") or {})}

@@ -51,6 +51,13 @@ class LooksTest(unittest.TestCase):
         film = "In 1845 two ships left. In 1850 the officers waited in London. In 2014 the company found one."; names = lambda t: [n for _, n in places.fitting(t, film, ("modern_city",))]
         self.assertNotIn("modern_city", names("The officers waited in London.")); self.assertIn("modern_city", names("In 2014 the company found one."))
 
+    def test_no_landscape_without_its_heights(self):
+        for name in ("area-51-the-secret-base", "koh-i-noor-the-diamond-curse"):
+            if name not in PACKS: continue
+            for lands in (hills, mock.Mock(side_effect=OSError("no net"))):
+                with mock.patch("documentary_v2.relief.fetch", lands): film, _ = looks.dress(PACKS[name], Path(tempfile.mkdtemp()), [], "x", lambda *a, **k: [], fine=True)
+                self.assertEqual([s for c in film["chapters"] + film["shorts"] for s in c["shots"] if s["scene"] == "terrain" and not s["params"].get("file")], [], name)
+
     def dress(self, pack, past=(), n=24, pid="x"): return looks.dress(PACKS[pack], self.dir, list(past), pid, fake(n))
 
     def test_a_temple_and_a_cave_belong_to_their_own_story(self):
