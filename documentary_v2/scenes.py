@@ -873,6 +873,10 @@ from documentary_v2 import salt  # noqa: E402  horses at a salt rock, pink salt,
 
 SCENES.update(salt.SCENES)
 
+from documentary_v2 import spy_planes  # noqa: E402  secret aircraft above the clouds, the base on the dry lake
+
+SCENES.update(spy_planes.SPY)
+
 
 def build(shot: dict[str, Any], frames: int, fps: int, width: int, height: int, cache: Path | None = None) -> Stage:
     """Reset Blender, configure Cycles for free 4-core CPU runners and construct one shot."""

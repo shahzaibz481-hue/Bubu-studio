@@ -88,7 +88,7 @@ def free(s: dict[str, Any]) -> bool:
 
 
 WALL = {"salt_mine": (.34, .17, .13), "cave": (.15, .12, .09), "cave_jungle": (.10, .13, .09), "laboratory": (.15, .18, .19), "mission_control": (.08, .11, .14), "spacecraft": (.14, .15, .17)}          # what stands behind a face under this roof
-ONE_SIDED = {("salt_mine", 4)}          # the train stands only on one side
+ONE_SIDED = {("salt_mine", 4), ("secret_base", 0)}          # the train stands only on one side; a sign has to be read
 
 
 def same(s: dict[str, Any]) -> dict[str, Any]: return {k: v for k, v in (s.get("params") or {}).items() if k != "mirror"}
@@ -117,7 +117,7 @@ def direct(shots: list[dict[str, Any]], cues: list[dict[str, Any]], fps: int, pa
     weight = functools.lru_cache(None)(lambda w: 1.0 if len(re.findall(rf"\b{re.escape(w)}\b", film, re.I)) <= 3 else .6)          # a word that is in every sentence (salt, in a film about salt) says little about this one
     stock: dict[str, dict[str, Any]] = {}
     for s in [*(s for s in shots if free(s)), *(s for s in (pack.get("look") or {}).get("asked", []) if free({"params": {}, **s}))]: stock.setdefault(places.name_of(s), s)
-    fine = any((s.get("params") or {}).get("fine") is not None for s in shots); used: dict[tuple[str, int], int] = {}; out: list[dict[str, Any]] = []; at = 0; before: dict[str, Any] | None = None; here = ""; spoken: list[str] = []; whole = " ".join(x["en"] for c in [*pack["chapters"], *pack.get("shorts", [])] for x in c["lines"]); jet = cutaways.jet_story(whole); dark = bool(re.search(r"\bat night\b|midnight|night flight|in the dark", whole, re.I)); hour = "night" if dark else "gold"
+    fine = any((s.get("params") or {}).get("fine") is not None for s in shots); used: dict[tuple[str, int], int] = {}; out: list[dict[str, Any]] = []; at = 0; before: dict[str, Any] | None = None; here = ""; spoken: list[str] = []; whole = " ".join(x["en"] for c in [*pack["chapters"], *pack.get("shorts", [])] for x in c["lines"]); jet = cutaways.jet_story(whole); dark = bool(re.search(r"\bat night\b|midnight|night flight|in the dark", whole, re.I)); hour = "night" if dark else "gold"; plane = "u2"
 
     def in_flight(words: str, before: dict[str, Any] | None, turn: int) -> dict[str, Any] | None:
         """In the story of a flight the camera stays with the aeroplane while it flies: words about the crew lead into the cockpit, and a sentence that names nothing stays in the air."""
@@ -140,6 +140,9 @@ def direct(shots: list[dict[str, Any]], cues: list[dict[str, Any]], fps: int, pa
             cam = named if named is not None and named != last else min(good, key=lambda c: (used.get((base, c), 0), (c - s.get("cam", 0)) % n)); p = {k: v for k, v in (t.get("params") or {}).items() if k not in ("fine", "mirror")}
             if fine and base not in packs.DATA_SCENES: p["fine"] = (s.get("params") or {}).get("fine", {}) if name == own else finer.told(base, words)
             if name == own and (s.get("params") or {}).get("sky"): p["sky"] = s["params"]["sky"]
+            if base in ("secret_base", "spy_plane"): plane = places.craft(words, p.get("style", plane) if base == "spy_plane" else plane); p["style"] = plane          # the aircraft the story is with stands in its hangar too
+            if base == "spy_plane" and re.search(r"was falling|missile[^.]{0,30}\b(hit|struck|burst)|(hit|struck) by a missile", words, re.I): p["hit"] = 1; cam = 1
+            if base == "secret_base" and cam == 4 and re.search(r"rose into|took off|takes off|into the air|first flew|flew for the first", words, re.I): p["lifts"] = 1
             if before and before["scene"] == base and free(before): p = {**p, **{k: v for k, v in before["params"].items() if k in ("sky", "fine")}}          # the same place keeps its hour and its weather from one camera to the next
             s = {**{k: v for k, v in s.items() if k != "of"}, "scene": base, "cam": cam, "params": p}; used[base, cam] = used.get((base, cam), 0) + 1; here = name
             if base in places.MIRROR and used[base, cam] % 2 == 0 and (base, cam) not in ONE_SIDED: p["mirror"] = True          # the second time from the other side

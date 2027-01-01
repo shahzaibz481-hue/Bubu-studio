@@ -10,9 +10,12 @@ from typing import Any
 
 SHARE = .6            # of the shots of every video are modelled 3D, not a picture shown in 3D space
 RECENT = 3            # a place of the last three films comes back only when it fits far better than any other, and never from the same side
-MIRROR = {"black_hole", "infall", "star_orbits", "spacetime", "merger", "radio_dishes", "coins", "laboratory", "hourglass", "mountains", "ocean_ship", "deep_sea", "diving_ball", "moon_ship", "mission_control", "tulip_field", "canal_town", "castle", "jungle_temple", "clay_army", "gears", "old_well", "river_city", "signs", "salt_mine", "lahore_fort", "bone_lake", "cave_jungle", "lighthouse", "ice_ship", "ice_camp", "lifeboat", "airplane", "spacecraft", "excavation", "desert_pyramid", "planet"}      # may also be seen from the other side
+MIRROR = {"spy_plane", "secret_base", "black_hole", "infall", "star_orbits", "spacetime", "merger", "radio_dishes", "coins", "laboratory", "hourglass", "mountains", "ocean_ship", "deep_sea", "diving_ball", "moon_ship", "mission_control", "tulip_field", "canal_town", "castle", "jungle_temple", "clay_army", "gears", "old_well", "river_city", "signs", "salt_mine", "lahore_fort", "bone_lake", "cave_jungle", "lighthouse", "ice_ship", "ice_camp", "lifeboat", "airplane", "spacecraft", "excavation", "desert_pyramid", "planet"}      # may also be seen from the other side
 SKIES = ("day", "gold", "dusk", "dawn", "night")
 OLD = r"\bindus\b|mohenjo|harapp|mesopotam|sumer|babylon|pharaoh|bronze age|b\.?c\.?e?\b"
+
+SECRET = r"area 51|\bU-2\b"          # a story of the aircraft nobody was to know of
+FLOWN = r"\bplanes?\b|aircraft|\bpilots?\b|\bflew\b|\bfly(ing)?\b|\bflights?\b|in the sky|\bsky\b"
 
 # name: (words that call it, cameras, may change its sky, the film must also speak of, the film must not speak of)
 PLACES: dict[str, tuple[str, int, bool, str, str]] = {
@@ -35,27 +38,32 @@ PLACES: dict[str, tuple[str, int, bool, str, str]] = {
     "rocket": (r"rockets?|\blaunch(ed|es)?\b|lift-?off|blasted off", 3, True, r"nasa|\bspace|missile", ""),
     "spacecraft": (r"spacecraft|space probe|\bprobes?\b|voyager|satellites?|orbiter|space telescope", 3, False, r"\bspace|nasa|planet|satellite", ""),
     "train": (r"\btrains?\b|railways?|railroad|locomotives?|\bstation\b", 3, True, r"railway|railroad|locomotive|\btrains?\b", r"\bsalt mine"),
-    "airplane": (r"air(craft|liners?|planes?)|\bplanes?\b|\bpilots?\b|\bflights?\b|\bflew\b|cockpit|runways?|\blanded\b", 3, True, r"air(craft|liner|plane)|\bflight\b|\bpilot", r"spacecraft"),
+    "secret_base": (r"\bsign\b|guards?\b|\bbases?\b|\bdesert\b|\bsand\b|\blake\b|\brunway|hangar|nevada|groom|area 51|\bsecrets?\b|\bhidden\b|\bhide\b|workers?|engineers?|cameras?\b|\bbuil[dt]\b|lockheed|\bCIA\b|\bland(ed|ing)\b|on the ground|\btruck\b|aliens?|this place", 5, True, SECRET, ""),
+    "spy_plane:u2": (r"\bU-2\b|powers\b|levier|seventy thousand|thin to breathe|wings?\b|missiles?|oxygen|parachute|" + FLOWN, 5, True, SECRET, ""),
+    "spy_plane:a12": (r"\bA-12s?\b|SR-71|titanium|speed|\bfast(er)?\b|burning hot|collins|drone|D-21|" + FLOWN, 5, True, r"\bA-12\b|SR-71", ""),
+    "spy_plane:f117": (r"F-117|triangle|\bradar\b|invisible|diamond|tacit|bird of prey|flat pieces|stealth|" + FLOWN, 5, True, r"\bF-117\b", ""),
+    "spy_plane:mig": (r"\bMiG\b|MiG-\d+|iraqi|soviet fighters?|enemy's|rehearsal|" + FLOWN, 5, True, r"\bMiG\b", ""),
+    "airplane": (r"air(craft|liners?|planes?)|\bplanes?\b|\bpilots?\b|\bflights?\b|\bflew\b|cockpit|runways?|\blanded\b", 3, True, r"air(craft|liner|plane)|\bflight\b|\bpilot", r"spacecraft|" + SECRET),
     "workshop": (r"\bcameras?\b|cassette|\bbox\b|his bosses|the bosses|\bbuil[dt]\b|batter(y|ies)|presses the button|\bTV\b|\blens\b|used parts|saved?\b|saving|\bface\b|\bpicture\b|\bidea\b", 9, False, r"first digital camera", ""),
     "salt_mine": (r"\bsalt\b|\bmines?\b|tunnels?|storeys?|\bbridge\b|mosque|\btrain\b|miners?|\broom\b|inside", 7, False, r"\bsalt mine", ""),
     "salt_horses": (r"\bhorses?\b|lick(ed|ing)|\bstones?\b|alexander|soldiers?|\barmy\b", 4, True, r"horses?[^.]{0,60}(lick|salt)|lick[^.]{0,40}(stone|salt|rock)", ""),
     "pink_salt": (r"packet|\bpink\b|lamps?|\bfood\b|tableware|\bdish(es)?\b|kitchen|markets?|\btast(e|ing)\b|your home", 4, False, r"\b(pink|rock|table) salt\b", ""),
     "drying_sea": (r"(was once|ancient|old|dried|that) (a )?sea\b|dried (up|the)|salt was left|million years|evaporat|\bsalt flats?\b|older than", 3, True, r"(sea|ocean|lake)[^.]{0,60}(dried|drying|evaporat)|dried[^.]{0,40}(water|sea|lake)|salt (flats?|desert)|dead sea", ""),
     "lahore_fort": (r"camels?|lahore|\bkings?\b|mughals?|throne|kingdom|punjab|\barmy\b|emperor|palace|\bsikhs?\b|delhi", 3, True, r"lahore", ""),
-    "diamond": (r"diamonds?|koh-i-noor|\bstone\b|jewel\w*|sparkl\w*|carats?|\bgems?\b|\bcut\b", 3, False, r"diamond", ""),
+    "diamond": (r"diamonds?|koh-i-noor|\bstone\b|jewel\w*|sparkl\w*|carats?|\bgems?\b|\bcut\b", 3, False, r"diamond", SECRET),
     "bone_lake": (r"\blake\b|\bbones?\b|skeletons?|skulls?|\bice melt|\bhail\w*|balls of ice", 3, True, r"\blake\b.{0,3000}(human bones|skeletons)|(human bones|skeletons).{0,3000}\blake\b", ""),
     "laboratory": (r"laborator|\blabs?\b|scientists?|bacteria|\bdna\b|\bsamples?\b|microb|virus|chemi(st|cal)|\btest(s|ed)\b|experiment|researchers?", 3, False, "", ""),
     "jungle_temple": (r"jungle|rain ?forest|\bmayan?\b|aztec|temples?|pyramid|angkor|\btowers\b|\bmoat\b|\broots\b", 3, True, r"\bmayan?\b|aztec|temples?\b|pyramid", r"egypt"),
     "clay_army": (r"soldiers?|\barmy\b|\bclay\b|\bfaces?\b|chariots?|horses?|\bpaint(ed)?\b|weapons?|guard", 3, True, r"terra-?cotta|clay soldiers?", ""),
     "gears": (r"\bgears?\b|\bwheels?\b|clockwork|\bclocks?\b|\bmachines?\b|mechanism|\bteeth\b", 3, False, r"\bgears?\b|clockwork|mechanism|\bclocks?\b.{0,3000}\bwheels?\b|\bwheels?\b.{0,3000}\bclocks?\b", r"\bcars?\b|railway|locomotive"),
     "castle": (r"castles?|fortress|\bkings?\b|knights?|siege|\btowers?\b|\bqueen\b|\barmy\b", 3, True, r"castle|fortress|medieval|knight", OLD + r"|terra-?cotta"),
-    "night_village": (r"\bvillages?\b|villagers?|\bnights?\b|\btown\b|\bhomes?\b|disappear", 3, False, r"\bvillage|villagers", OLD + r"|jungle|desert"),
+    "night_village": (r"\bvillages?\b|villagers?|\bnights?\b|\btown\b|\bhomes?\b|disappear", 3, False, r"\bvillage|villagers", OLD + r"|jungle|desert|" + SECRET),
     "hourglass": (r"years later|centur(y|ies)|decades|\btime\b|waited|forgotten|years ago|for years", 3, False, "", ""),
     "ocean_ship": (r"\bships?\b|sailed|sailing|voyages?|harbour|\bfleet\b|\bstorms?\b|atlantic|\bat sea\b", 3, True, r"\bships?\b|sailing|sailed", r"spacecraft|pack ice|in space|apollo"),
     "mountains:polar": (r"antarctica?|arctic|\bice\b|glaciers?|\bsnow\b|south pole|mountains?|\bicy\b", 3, True, r"antarc|arctic|polar|glacier", ""),
     "mountains:volcano": (r"volcano\w*|erupt\w*|lava|\bash\b|crater", 3, True, r"volcan|erupt", ""),
-    "mountains": (r"mountains?|himalaya\w*|\bpeaks?\b|summit|climb\w*|\bvalley\b|\bforests?\b", 3, True, r"mountain|himalaya|\bsummit|\bforests?\b", r"volcan|antarc|arctic|himalayan? border|diamond|\bsalt mine"),
-    "modern_city": (r"\boffices?\b|\bcompany\b|skyscrapers?|new york|headquarters|wall street|investors?|\btoday\b|founders?|\bbanks\b|\bbankers?\b", 3, True, r"(19|20)\d\d", r"tulip|terra-?cotta|angkor|" + OLD),
+    "mountains": (r"mountains?|himalaya\w*|\bpeaks?\b|summit|climb\w*|\bvalley\b|\bforests?\b", 3, True, r"mountain|himalaya|\bsummit|\bforests?\b", r"volcan|antarc|arctic|himalayan? border|diamond|\bsalt mine|" + SECRET),
+    "modern_city": (r"\boffices?\b|\bcompany\b|skyscrapers?|new york|headquarters|wall street|investors?|\btoday\b|founders?|\bbanks\b|\bbankers?\b", 3, True, r"(19|20)\d\d", r"tulip|terra-?cotta|angkor|" + SECRET + "|" + OLD),
     "factory": (r"factor(y|ies)|machinery|assembly line|production|industr\w+|\bengines?\b|workers?", 2, False, r"factor(y|ies)|machinery|industr", r"tulip|terra-?cotta|angkor|" + OLD),
     "archive": (r"letters?|\blog\b|last entry|documents?|\breports?\b|newspapers?|investigat\w+|\bcourt\b|\bwrote\b|diar(y|ies)|\bbooks?\b|\brecords?\b|\bwritten\b|scholars?|historians?|\bread\b", 2, False, "", ""),
     "excavation": (r"archaeolog\w+|excavat\w+|\bdug\b|\bburied\b|\bruins?\b|unearth\w*|diggers?|\bdiscover\w+|\bsite\b|heritage", 3, True, r"archaeolog|excavat|unearth", ""),
@@ -117,7 +125,15 @@ def fitting(section: str, film: str, asked: tuple[str, ...] = ()) -> list[tuple[
     return sorted(out, key=lambda x: (-x[0], x[1]))
 
 
-VIEWS = {"salt_mine": ((r"mosque", 3), (r"\btrain\b", 4), (r"\bbridge\b|\bpond\b", 5), (r"\bwall\b|thick|holding|holds|\bhall\b|\broof\b", 6)), "pink_salt": ((r"packet|whose name|himalaya", 0), (r"lamps?|vases?", 2), (r"food|dish|tableware|tast|kitchen", 1)), "salt_horses": ((r"lick", 0), (r"\barmy\b|camp|tired", 2))}          # the camera that shows the very thing that is named
+VIEWS = {"secret_base": ((r"\bsign\b|come any further|may be shot|trespass", 0), (r"hangar|engineers?|lockheed|kelly|\bbuil[dt]\b|workers?|arrived|locked", 2), (r"cameras?\b|guards?\b|hidden|\bhide\b|watch", 3), (r"lake bed|race|along the ground|\bland(ed|ing)\b|rose into|feet sank|float", 4), (r"runway|\bbase\b|groom|map|nevada", 1)), "spy_plane": ((r"from below|looked like fire|far above|so high|overhead|passing", 3), (r"powers|pilot|levier|collins|oxygen|astronaut", 4)), "salt_mine": ((r"mosque", 3), (r"\btrain\b", 4), (r"\bbridge\b|\bpond\b", 5), (r"\bwall\b|thick|holding|holds|\bhall\b|\broof\b", 6)), "pink_salt": ((r"packet|whose name|himalaya", 0), (r"lamps?|vases?", 2), (r"food|dish|tableware|tast|kitchen", 1)), "salt_horses": ((r"lick", 0), (r"\barmy\b|camp|tired", 2))}          # the camera that shows the very thing that is named
+
+
+CRAFT = (("f117", r"F-117|triangle|tacit|bird of prey|flat pieces|invisible"), ("mig", r"\bMiG\b|soviet fighter"), ("a12", r"\bA-12s?\b|SR-71|titanium|collins|D-21"), ("u2", r"\bU-2\b|powers\b|levier"))
+
+
+def craft(words: str, now: str = "u2") -> str:
+    """Which secret aircraft is meant: the one named here, else the one the story was with."""
+    return next((c for c, rule in CRAFT if re.search(rule, words, re.I)), now)
 
 
 def view_of(name: str, words: str) -> int | None: return next((cam for rule, cam in VIEWS.get(name, ()) if re.search(rule, words, re.I)), None)

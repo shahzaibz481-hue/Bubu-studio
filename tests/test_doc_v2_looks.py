@@ -102,10 +102,10 @@ class LooksTest(unittest.TestCase):
 
     def test_every_place_exists_and_has_the_cameras_it_promises(self):
         import re
-        code = Path("documentary_v2/scenes_story.py").read_text() + Path("documentary_v2/scenes.py").read_text() + Path("documentary_v2/drama.py").read_text() + Path("documentary_v2/homeland.py").read_text() + Path("documentary_v2/salt.py").read_text()
+        code = Path("documentary_v2/scenes_story.py").read_text() + Path("documentary_v2/scenes.py").read_text() + Path("documentary_v2/drama.py").read_text() + Path("documentary_v2/homeland.py").read_text() + Path("documentary_v2/salt.py").read_text() + Path("documentary_v2/spy_planes.py").read_text()
         for name in places.PLACES:
             scene = places.split(name)[0]; self.assertIn(scene, packs.SCENE_NAMES)
-            if scene == "desert_drive": continue          # its four cameras ride along, see cinema.py
+            if scene in ("desert_drive", "spy_plane", "secret_base"): continue          # its cameras ride along, see cinema.py; those of the secret aircraft: cam % 5 in spy_planes.py
             body = code[code.index(f"def {scene}("):]; body = body[:body.find("\ndef ", 5)]; self.assertGreaterEqual(len(re.findall(r"\], \d+\)", body[body.rindex("s.pick("):])), places.cameras(name), name)
 
     def test_the_strongest_pictures_are_the_first_ones_of_each_video(self):

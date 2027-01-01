@@ -45,6 +45,12 @@ class Filmic(unittest.TestCase):
         self.assertTrue(any(s["scene"] == "cockpit" and s["cam"] == 2 for s, text, _ in rows if "no such page" in text)); self.assertTrue(any(s["scene"] == "cockpit" and s["params"].get("black") for s, _, _ in rows)); self.assertFalse(any((s["params"] or {}).get("person") for s, _, _ in rows), "the crew sits in the cockpit, not on a mountain")
         self.assertIsNone(cutaways.flight("The plane hit the runway.", "day", 0)); self.assertFalse(cutaways.jet_story("A Boeing bomber of the world war. The Boeing fell.")); self.assertFalse(cutaways.jet_story("The Lockheed Electra, an airliner with propellers, an airliner."))
 
+    def test_a_secret_aircraft_is_that_aircraft(self):
+        from documentary_v2 import places
+        self.assertEqual([places.craft(x, "u2") for x in ("The A-12 was made of titanium", "an Iraqi MiG-21", "then came the F-117", "it landed")], ["a12", "mig", "f117", "u2"])
+        pack = json.loads(Path("data/doc_v2/packs/area-51-the-secret-base.json").read_text(encoding="utf-8")); film = " ".join(x["en"] for c in pack["chapters"] for x in c["lines"]); found = [n for _, n in places.fitting("The pilot flew the U-2 over the desert base.", film)]
+        self.assertTrue({"secret_base", "spy_plane:u2"} <= set(found)); self.assertFalse({"airplane", "night_village", "mountains"} & set(found)); self.assertNotIn("spy_plane:u2", [n for _, n in places.fitting("The pilot flew the plane.", "The pilot flew the plane over the mountains. The plane fell.")])
+
     def test_paper_belongs_to_stories_with_paper(self):
         self.assertEqual(cutaways.page("A letter from his mother came."), "letter"); self.assertEqual(cutaways.page("He wrote it down."), "book"); self.assertEqual(cutaways.page("The letters of the alphabet"), ""); self.assertTrue(cutaways.long_ago("It was 326 BC.")); self.assertFalse(cutaways.long_ago("In 1920 and 1921."))
 
