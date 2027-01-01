@@ -592,7 +592,8 @@
       "Air Canada Boeing 767 C-GHPD",
       "Air Canada Boeing 767 (5596408489)"
     ],
-    "tries": 1,
-    "looked_at": "2027-01-01T05:21:45.729905+00:00"
+    "busy": 2,
+    "tries": 0,
+    "looked_at": "2027-01-01T05:28:31.500581+00:00"
   }
 }
