@@ -23,6 +23,7 @@ def who(s: Any, parent: Any, i: int, at: tuple, turn: float = 0, pose: str = "",
     """A person with a face, hands and clothes (actors.py); `i` decides who it is. In old stories the clothes are darker."""
     from documentary_v2 import actors
     cast = tuple(x for x in actors.MEN if x != "gentleman") if men else actors.MEN if s.p.get("year", 2000) < 1850 else ("engineer", "woman", "villager", "gentleman", "lady", "worker", "sailor", "commander"); k = .7 if s.p.get("year", 2000) < 1940 else 1
+    if s.p.get("year", 2000) < 1950: cast = tuple(x for x in cast if x not in ("sailor", "woman", "villager"))          # they wear T-shirts
     f = actors.Figure(s, cast[i % len(cast)], at, turn, pace, phase, dye or tuple(c * k for c in DYES[(i * 5 + int(phase * 31)) % len(DYES)]), 1, pose)
     if parent is not None: f.root.parent = parent
     return f
