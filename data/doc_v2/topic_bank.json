@@ -7469,14 +7469,16 @@
         "about": "Leader of Libya from 1969 to 2011",
         "kind": "Defunct airlines of the United States",
         "readers": 133968,
-        "languages": 145
+        "languages": 145,
+        "refused": "2027-01-01"
       },
       {
         "title": "Howard Hughes",
         "about": "American aviator, aerospace engineer and business magnate (1905–1976)",
         "kind": "Defunct airlines of the United States",
         "readers": 128185,
-        "languages": 69
+        "languages": 69,
+        "refused": "2027-01-01"
       },
       {
         "title": "Apple Inc.",
@@ -7491,7 +7493,8 @@
         "about": "American media and entertainment conglomerate",
         "kind": "Multinational companies headquartered in the United States",
         "readers": 108659,
-        "languages": 125
+        "languages": 125,
+        "refused": "2027-01-01"
       },
       {
         "title": "Enron",
@@ -7519,7 +7522,8 @@
         "about": "American multinational technology conglomerate",
         "kind": "Multinational companies headquartered in the United States",
         "readers": 94497,
-        "languages": 166
+        "languages": 166,
+        "refused": "2027-01-01"
       },
       {
         "title": "Walmart",
@@ -7740,7 +7744,8 @@
         "about": "Japanese manga series by Masashi Kishimoto",
         "kind": "Video game companies of Japan",
         "readers": 52146,
-        "languages": 106
+        "languages": 106,
+        "refused": "2027-01-01"
       },
       {
         "title": "McDonnell Douglas F-4 Phantom II",
@@ -7803,7 +7808,8 @@
         "about": "South Korean multinational conglomerate",
         "kind": "Multinational companies headquartered in South Korea",
         "readers": 48451,
-        "languages": 122
+        "languages": 122,
+        "refused": "2027-01-01"
       },
       {
         "title": "EBay",
@@ -7967,7 +7973,8 @@
         "about": "Indian association football league",
         "kind": "Conglomerate companies of India",
         "readers": 39932,
-        "languages": 42
+        "languages": 42,
+        "refused": "2027-01-01"
       },
       {
         "title": "Red Bull Racing",
@@ -8223,7 +8230,8 @@
         "about": "Indian multinational conglomerate",
         "kind": "Multinational companies headquartered in India",
         "readers": 32192,
-        "languages": 19
+        "languages": 19,
+        "refused": "2027-01-01"
       },
       {
         "title": "Douglas DC-3",
@@ -8682,7 +8690,8 @@
         "about": "2014 ferry sinking disaster in South Korea",
         "kind": "Corporate scandals",
         "readers": 22701,
-        "languages": 38
+        "languages": 38,
+        "refused": "2027-01-01"
       },
       {
         "title": "ExxonMobil",
@@ -9034,7 +9043,8 @@
         "about": "Global stock market crash",
         "kind": "Stock market crashes",
         "readers": 17130,
-        "languages": 36
+        "languages": 36,
+        "refused": "2027-01-01"
       },
       {
         "title": "Dizzy Gillespie",
@@ -9181,7 +9191,8 @@
         "about": "Indian multinational technology company",
         "kind": "Multinational companies headquartered in India",
         "readers": 15985,
-        "languages": 31
+        "languages": 31,
+        "refused": "2027-01-01"
       },
       {
         "title": "Patek Philippe",
