@@ -39590,7 +39590,7 @@
       "machine_minutes": 1936
     },
     "video_path": "data/doc_v2/runs/doc2-20270101-hidden-world-7f87cbda/main.mp4",
-    "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20270101-hidden-world-7f87cbda/main.mp4",
+    "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20270101-hidden-world-7f87cbda/main_v2.mp4",
     "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20270101-hidden-world-7f87cbda/main.jpg",
     "subtitle_urls": {
       "en_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20270101-hidden-world-7f87cbda/main_subtitles_en.vtt",
@@ -40179,14 +40179,23 @@
     "episode_id": null,
     "part_number": null,
     "total_parts": null,
-    "tall_video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20270101-hidden-world-7f87cbda/facebook.mp4",
+    "tall_video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20270101-hidden-world-7f87cbda/facebook_v2.mp4",
     "is_test_only": false,
     "status": "ready_for_review",
     "locked": false,
     "publishing_enabled": false,
     "publishing_triggered": false,
     "submitted_at": "2027-01-01T22:03:14.887006+00:00",
-    "decision_history": []
+    "decision_history": [
+      {
+        "production_id": "doc2-20270101-hidden-world-7f87cbda",
+        "action": "corrected",
+        "reviewer": "studio",
+        "notes": "The horses and the salt bridge are now shown while they are spoken of. Please approve this version.",
+        "timestamp": "2027-01-01T23:38:46.074547+00:00"
+      }
+    ],
+    "voice_version": 2
   },
   {
     "production_id": "doc2-20270101-hidden-world-7f87cbda-part-01",
@@ -40729,7 +40738,7 @@
       "machine_minutes": 1936
     },
     "video_path": "data/doc_v2/runs/doc2-20270101-hidden-world-7f87cbda/part-02.mp4",
-    "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20270101-hidden-world-7f87cbda/part-02.mp4",
+    "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20270101-hidden-world-7f87cbda/part-02_v2.mp4",
     "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20270101-hidden-world-7f87cbda/part-02.jpg",
     "subtitle_urls": {
       "en_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20270101-hidden-world-7f87cbda/part-02_subtitles_en.vtt",
@@ -41218,7 +41227,16 @@
     "publishing_enabled": false,
     "publishing_triggered": false,
     "submitted_at": "2027-01-01T22:03:14.954154+00:00",
-    "decision_history": []
+    "decision_history": [
+      {
+        "production_id": "doc2-20270101-hidden-world-7f87cbda-part-02",
+        "action": "corrected",
+        "reviewer": "studio",
+        "notes": "The horses and the salt bridge are now shown while they are spoken of. Please approve this version.",
+        "timestamp": "2027-01-01T23:38:46.074580+00:00"
+      }
+    ],
+    "voice_version": 2
   },
   {
     "production_id": "doc2-20270101-hidden-world-7f87cbda-part-03",
@@ -41761,7 +41779,7 @@
       "machine_minutes": 1936
     },
     "video_path": "data/doc_v2/runs/doc2-20270101-hidden-world-7f87cbda/part-04.mp4",
-    "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20270101-hidden-world-7f87cbda/part-04.mp4",
+    "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20270101-hidden-world-7f87cbda/part-04_v2.mp4",
     "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20270101-hidden-world-7f87cbda/part-04.jpg",
     "subtitle_urls": {
       "en_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20270101-hidden-world-7f87cbda/part-04_subtitles_en.vtt",
@@ -42250,7 +42268,16 @@
     "publishing_enabled": false,
     "publishing_triggered": false,
     "submitted_at": "2027-01-01T22:03:15.020868+00:00",
-    "decision_history": []
+    "decision_history": [
+      {
+        "production_id": "doc2-20270101-hidden-world-7f87cbda-part-04",
+        "action": "corrected",
+        "reviewer": "studio",
+        "notes": "The horses and the salt bridge are now shown while they are spoken of. Please approve this version.",
+        "timestamp": "2027-01-01T23:38:46.074590+00:00"
+      }
+    ],
+    "voice_version": 2
   },
   {
     "production_id": "doc2-20270101-hidden-world-7f87cbda-part-05",
@@ -42277,7 +42304,7 @@
       "machine_minutes": 1936
     },
     "video_path": "data/doc_v2/runs/doc2-20270101-hidden-world-7f87cbda/part-05.mp4",
-    "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20270101-hidden-world-7f87cbda/part-05.mp4",
+    "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20270101-hidden-world-7f87cbda/part-05_v2.mp4",
     "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20270101-hidden-world-7f87cbda/part-05.jpg",
     "subtitle_urls": {
       "en_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20270101-hidden-world-7f87cbda/part-05_subtitles_en.vtt",
@@ -42766,7 +42793,16 @@
     "publishing_enabled": false,
     "publishing_triggered": false,
     "submitted_at": "2027-01-01T22:03:15.069296+00:00",
-    "decision_history": []
+    "decision_history": [
+      {
+        "production_id": "doc2-20270101-hidden-world-7f87cbda-part-05",
+        "action": "corrected",
+        "reviewer": "studio",
+        "notes": "The horses and the salt bridge are now shown while they are spoken of. Please approve this version.",
+        "timestamp": "2027-01-01T23:38:46.074594+00:00"
+      }
+    ],
+    "voice_version": 2
   },
   {
     "production_id": "doc2-20270101-hidden-world-7f87cbda-part-06",
