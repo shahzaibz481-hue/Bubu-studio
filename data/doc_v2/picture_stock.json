@@ -705,5 +705,14 @@
     ],
     "tries": 2,
     "looked_at": "2027-01-01T18:01:07.746606+00:00"
+  },
+  "kola-deepest-hole-on-earth": {
+    "pictures": 1,
+    "seen": [
+      "Museum of the History of the Mirozdanie - geological section of the Ko"
+    ],
+    "busy": 4,
+    "tries": 0,
+    "looked_at": "2027-01-01T18:05:51.241388+00:00"
   }
 }
