@@ -73,10 +73,17 @@ def view(name: str, seen: list[tuple[int, bool]], last: int | None = None) -> di
     n = min(((c, m) for m in (False, True) for c in range(5) if c != last), key=lambda v: (seen.count(v), v[1], v[0])); return {"cam": n[0], "mirror": n[1]}
 
 
+BELOW = ((r"\btrain\b|\btrucks?\b|\bwagons?\b|\btons\b", "lib:minecart"), (r"working inside|\bdug\b|\bways were\b|narrow", "miner"), (r"people (?:go|went|come|came) (?:in|inside|down|into)|\bvisitors\b|tourists?", "crowd"))          # what stands for these words in a story that plays inside a mountain
+NOT_BELOW = {"lib:train", "lib:steam train", "lib:mosque", "lib:bridge", "lib:wooden bridge", "lib:suspension bridge", "car", "truck", "house"}          # too large for a tunnel: the mine's own views show them
+
+
 def told(words: str, chapter: str, film: str) -> dict[str, Any] | None:
     """What to build for these words, or None when they name nothing that the store has."""
     year = year_of(film); things = named(words, year)
     if "lid" in things and len(re.findall(r"\bcaves?\b", film, re.I)) >= 4: things = tuple(n for n in things if n != "lid")          # the hole of a cave has no iron lid
+    if len(re.findall(r"\bmines?\b|\bminers\b", film, re.I)) >= 4:          # the story plays inside a mine
+        if under := next((n for rule, n in BELOW if re.search(rule, words, re.I)), ""): return {"land": "mine", "things": [under], **({"act": "run"} if under == "lib:minecart" and re.search(r"\btrain\b", words, re.I) else {}), **({"rock": "salt"} if len(re.findall(r"\bsalt\b", film, re.I)) >= 4 else {}), "year": year}
+        things = tuple(n for n in things if n not in NOT_BELOW)
     if steam(film) and re.search(r"\bships?\b|on board|\baboard\b", words, re.I) and not any(store()[n]["where"] == "sea" for n in things): things = (*things, "lib:titanic" if year < 1950 else "lib:cargo ship")
     if not things: return None
     x = store(); main = next((n for n in things if x[n]["moves"] in ALIVE), things[0]); rest = [n for n in things if n != main]; kind = x[main]["where"]
@@ -97,7 +104,7 @@ def need_land(s: Any, land: str) -> Any:
     import numpy as np
     from documentary_v2 import airliner as air
     p = s.p; rng = s.rng; old = p.get("year", 2000) < 1940; seed = int(s.shot.get("seed", 0)) % 9
-    look = {"desert": (.42, .27, .15), "field": (.19, .20, .075), "snow": (.80, .84, .90), "hills": (.24, .19, .14), "forest": (.085, .095, .045), "street": (.15, .145, .14), "mine": (.10, .085, .075)}[land]
+    look = {"desert": (.42, .27, .15), "field": (.19, .20, .075), "snow": (.80, .84, .90), "hills": (.24, .19, .14), "forest": (.085, .095, .045), "street": (.15, .145, .14), "mine": (.52, .30, .25) if s.p.get("rock") == "salt" else (.13, .11, .095)}[land]
     rise = {"desert": 26, "field": 9, "snow": 55, "hills": 150, "forest": 18, "street": 0, "mine": 0}[land]
     if land == "street":
         s.box((0, 0, -.1), (400, 400, .2), s.mat("road", look, rough=.7, vary=.3, scale=.5, bump=.2)); [s.box((e * 13, 20, .07), (6, 260, .14), s.mat("pave", (.30, .28, .26), rough=.9, vary=.2)) for e in (-1, 1)]
@@ -116,7 +123,7 @@ def need_land(s: Any, land: str) -> Any:
                 a = math.pi * (j / (q - 1) * 1.3 - .15); r = 4.3 + .9 * air.fbm(np.array([i * .35]), np.array([j * .45 + seed]), 7, 3)[0]; V.append((r * 1.35 * math.cos(a), -14 + i * 1.6, max(-.2, 1.2 + r * .92 * math.sin(a))))
                 if i and j: F.append(((i - 1) * q + j - 1, (i - 1) * q + j, i * q + j, i * q + j - 1))
         s.mesh("tunnel", V, F, rock, smooth=True); s.box((0, 20, -.1), (16, 80, .2), rock); wood = s.mat("minewood", (.16, .09, .05), rough=.9, vary=.3); from documentary_v2.scenes_story import lamp
-        for y in (-4, 3, 10, 18, 27): [s.cyl((e * 4.3, y, 0), (e * 4.0, y, 4.1), .15, wood) for e in (-1, 1)]; s.cyl((-4.3, y, 4.15), (4.3, y, 4.15), .16, wood); s.ball((1.5, y, 3.85), .09, s.glow("minelamp", (1, .72, .38), 30), 12); lamp(s, (1.5, y, 3.6), 130, (1, .70, .40), .3)
+        for y in (-4, 3, 10, 18, 27): [s.cyl((e * 4.3, y, 0), (e * 4.0, y, 4.1), .15, wood) for e in (-1, 1)]; s.cyl((-4.3, y, 4.15), (4.3, y, 4.15), .16, wood); s.ball((1.5, y, 3.85), .09, s.glow("minelamp", (1, .72, .38), 30), 12); lamp(s, (1.5, y, 3.6), 240, (1, .74, .48), .3)
         return lambda x, y: 0.0
 
     def high(x: Any, y: Any) -> Any:
@@ -179,7 +186,7 @@ def alone(s: Any, things: list[str], land: str, cam: int, T: float) -> None:
 def story_set(s: Any) -> None:
     """`land`, `things` (the first is the one the sentence is about), `act` (run, burn, explode, shoot, sink), `year`. `cam` 0: the whole place; 1: close, low; 2: beside it; 3: from above; 4: past the second thing."""
     from mathutils import Vector
-    from documentary_v2 import drama
+    from documentary_v2 import air, drama
     from documentary_v2.film_scenes import camera_ready, shoot
     from documentary_v2.scenes_story import _studio, area
     camera_ready(s); p = s.p; cam = int(s.shot.get("cam", 0)) % 5; T = (s.frames - 1) / s.fps; x = store(); things = [n for n in p.get("things", ["crates"]) if n in x] or ["crates"]; main = x[things[0]]; land = p.get("land", "field"); act = p.get("act", ""); w, l, h = main["size"]; rng = s.rng; tall = 1.35 if s.portrait else 1; flip = -1 if p.get("mirror") else 1; sky = p.get("sky", "gold"); night = sky in ("night",)
@@ -202,7 +209,7 @@ def story_set(s: Any) -> None:
         shoot(s, [(max(-4.6, min(4.6, a * flip)), b * tall, c) for a, b, c in keys], [(0, 0, h * .55), (0, 0, h * .55)], 21 if s.portrait else 19, 4, lambda: Vector((0, 0, h * .6)), .003, far=80); return
     s.sky(sky if sky in ("dawn", "day", "gold", "dusk", "night") else "gold")
     if land == "sea": wide = max(900, 9 * l); s.water(wide, wide, (0, 200 if l < 60 else 0, 0), amp=.22, n=150 if l < 60 else 260, wl=1.3 if l < 60 else 4); at = lambda a, b: .0
-    elif land == "mine": _studio(s, (.010, .009, .009)); at = need_land(s, "mine")
+    elif land == "mine": _studio(s, (.0015, .0012, .0012)); at = need_land(s, "mine")
     else: at = need_land(s, land)
     gait = main["moves"]; fast = act == "run" or gait in ("fly", "swim"); pace = {"run": 7.0, "walk": 1.1, "march": 1.35, "drive": 9.0, "sail": 1.6, "fly": 9.0, "swim": 2.6}.get(gait, 0) * (1 if gait != "run" or fast or things[0] == "emu" else 0)
     if main.get("pace") and gait == "walk": pace = main["pace"] * (3.4 if fast and main["pace"] >= .6 else 1)          # an animal of the store walks at its own speed
@@ -221,13 +228,15 @@ def story_set(s: Any) -> None:
                 v = base + ahead * pace * t; lift = bob * (abs(math.sin(t * 6.5 + ph)) if gait == "run" else math.sin(t * (1.2 if gait in ("sail", "fly", "swim") else 9) + ph)); down = .35 * t ** 1.5 if act == "sink" and gait == "sail" else 0; o.location = (v.x, v.y, (at(v.x, v.y) if land != "sea" and gait != "fly" else base.z) + lift - down)
                 if gait == "sail": o.rotation_euler.x = .035 * math.sin(t * 1.1 + ph) - (.05 * t if act == "sink" else 0); o.rotation_euler.y = .05 * math.sin(t * .9 + ph)
             s.on(go)
+    fine = isinstance(p.get("fine"), dict) and p["fine"].get("cinema")
+    if fine and gait in ("walk", "run", "march", "drive") and not p["fine"].get("wet") and (land == "desert" or fast and land in ("field", "hills", "snow")): air.kicked(s, roots, land, pace, (w, l), rng)
     size = max(w, l * .8, h * 1.25) * (1 if many == 1 else min(3.2, 1 + .32 * math.sqrt(many)))
     for i, name in enumerate(things[1:]):
         o = x[name]; big = max(o["size"][:2]); side = (-1, 1)[i % 2]; n = min(5, o["many"]); reach = size * .55 + big * .6 + 1.0; behind = reach * (.9 if o["size"][2] > h else -.15)
         for j in range(n): a, b = side * reach + (j % 3 - 1) * (o["size"][0] + .7), behind + (j // 3) * (o["size"][1] + .8); a = max(-3, min(3, a)) if land == "mine" else a; _put(s, name, a, b, at(a, b), side * .35 if o["size"][2] < 6 else 0, j, 0)
     g = at(0, 0); mid = Vector((0, 0, g + h * .5 + (11 if main["where"] == "air" else 0)))
     if act in ("burn", "explode") and land != "mine":
-        spot = Vector((w * .1, -l * .1, g + h * (.85 if h < 8 else .2))); drama.fireball(s, spot, T * .22 if act == "explode" else -.5, min(7, max(1.0, size * (.55 if act == "explode" else .42)))); act == "explode" and drama.sparks(s, spot, T * .22, 46, 12, way=(0, -.3, 1))
+        spot = Vector((w * .1, -l * .1, g + h * (.85 if h < 8 else .2))); drama.fireball(s, spot, T * .22 if act == "explode" else -.5, min(7, max(1.0, size * (.55 if act == "explode" else .42)))); fine and air.embers(s, spot, min(5, size * .5), rng); act == "explode" and drama.sparks(s, spot, T * .22, 46, 12, way=(0, -.3, 1))
     if land == "mine": area(s, (-2.5, -6, 3.2), (0, 0, 1), 260, (1, .78, .55), 1.2)
     elif night: area(s, (-size * 2, -size * 2, size * 2), tuple(mid), 120 * size ** 2, (.50, .66, 1), size); area(s, (size * 1.5, -size, size), tuple(mid), 50 * size ** 2, (1, .74, .46), size * .4)
     else: area(s, (size * 1.2, -size * 2.2, size * 1.4), tuple(mid), 26 * size ** 2, (1, .88, .74), size)

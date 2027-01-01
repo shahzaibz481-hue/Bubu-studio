@@ -93,6 +93,7 @@ def clouds(s: Any, cover: float = 0.0) -> None:
     from documentary_v2.scenes import SKIES
     name = s.sky_name
     if name not in ("dawn", "day", "gold", "dusk", "night") or not s.scene.world: return
+    if not any(x.type == "BACKGROUND" and x.inputs[0].links for x in s.scene.world.node_tree.nodes): return          # a tunnel or a room: no sky is drawn here
     sun_c, _, el, az, zen, hor, *_ = SKIES[name]; el, az = math.radians(el), math.radians(az); to = (math.cos(el) * math.cos(az), math.cos(el) * math.sin(az), math.sin(el)); T = s.scene.world.node_tree
     bg = next(x for x in T.nodes if x.type == "BACKGROUND"); ramp = bg.inputs[0].links[0].from_socket if name == "night" else next(x for x in T.nodes if x.type == "VALTORGB").outputs[0];          # at night the stars stay behind the clouds
     at = _node(T, "VectorMath", {0: _node(T, "TexCoord").outputs["Generated"]}, operation="NORMALIZE").outputs[0]; sep = _node(T, "SeparateXYZ", {0: at}); z = sep.outputs[2]

@@ -49,6 +49,8 @@ def told(scene: str, words: str) -> dict[str, float]:
 def weather(scene: str, words: str) -> dict[str, float]:
     said = lambda p: any(not re.search(NOT + "$", words[:m.start()], re.I) for m in p.finditer(words)); out: dict[str, float] = {"stones": 0} if scene in SEA else {}
     if scene in OPEN and said(RAIN): out |= {"rain": .9, "fog": .005} | ({} if scene in SEA else {"wet": .55})
+    from documentary_v2.air import SNOWS
+    if scene in OPEN and said(SNOWS): out["snowfall"] = 1
     if scene in AIRY and said(FOG): out["fog"] = .012
     if scene == "mountains" and said(CLOUDS): out["fog"] = max(out.get("fog", 0), .010)
     if scene in {"mountains", "castle", "night_village"} and said(TREES): out["trees"] = 1
@@ -263,6 +265,7 @@ def apply(s: Any) -> None:
     if k["rain"]: rain(s, k["rain"], rng)
     s.scene.view_settings.exposure += .30 if k["rain"] else .75 if k["trees"] and s.p.get("sky") == "night" else 0 if s.p.get("sky") in ("day", "gold") else .10
     if k.get("cinema"): from documentary_v2 import cinema; cinema.clouds(s, 1.0 if k["rain"] else 0.0); cinema.smoke(s); cinema.blown(s, k["dust"], rng) if k.get("dust") else None
+    if k.get("cinema"): from documentary_v2 import air as filled; filled.apply(s, rng, k.get("snowfall", 0))
     if k["fog"]: air(s, k["fog"] / (4 if s.shot["scene"] in WIDE else 1)); s.scene.cycles.volume_bounces = 0
 
 

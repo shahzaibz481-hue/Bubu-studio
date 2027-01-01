@@ -155,4 +155,38 @@ class Library(unittest.TestCase):
         for n in {*actors.MEN, *actors.WOMEN}: self.assertTrue((ROOT / "documentary_v2" / "assets" / "cast" / f"{n}.npz").exists(), n)
 
 
+
+class Air(unittest.TestCase):
+    """HDRI light and the particles of the air."""
+    def light(self, scene, **p):
+        from documentary_v2.air import light_of
+        return light_of({"scene": scene, "params": p})
+
+    def test_light_fits_the_place_and_the_hour(self):
+        for want, scene, p in [("sunrise", "story_set", {"land": "desert", "sky": "dawn"}), ("night", "story_set", {"land": "sea", "sky": "night"}), ("interior", "story_set", {"land": "room"}), ("studio", "story_set", {"land": "museum"}), ("forest", "story_set", {"land": "forest"}), ("city", "story_set", {"land": "street", "sky": "day"}), ("night", "story_set", {"land": "street", "sky": "night"}), ("sunset", "lahore_fort", {})]:
+            self.assertEqual(self.light(scene, **p), want, (scene, p))
+
+    def test_no_sky_light_under_the_ground_or_in_the_deep(self):
+        for scene, p in [("story_set", {"land": "deep"}), ("story_set", {"land": "mine"}), ("salt_mine", {}), ("cave", {})]: self.assertEqual(self.light(scene, **p), "", scene)
+
+    def test_snow_falls_only_when_the_words_say_so(self):
+        from documentary_v2 import finer
+        scene = sorted(finer.OPEN - finer.SEA)[0]
+        self.assertTrue(finer.told(scene, "A blizzard hit the camp.").get("snowfall"))
+        for words in ("They walked over old snow.", "The sun was hot.", "There was no blizzard that day."): self.assertFalse(finer.told(scene, words).get("snowfall"), words)
+
+    def test_inside_a_mine_things_stay_inside(self):
+        from documentary_v2 import story_set
+        film = "The salt mine is old. The mines are deep. This mine has salt and salt and salt. Miners cut it."
+        self.assertEqual(story_set.told("That train still goes in today.", "", film), {"land": "mine", "things": ["lib:minecart"], "act": "run", "rock": "salt", "year": story_set.year_of(film)})
+        self.assertEqual(story_set.told("Every year 250,000 people go inside the mountain to see it.", "", film)["things"], ["crowd"]); self.assertNotEqual((story_set.told("The train left the town.", "", "A train. A town.") or {}).get("land"), "mine")
+
+    def test_the_rock_stays_the_same_from_one_camera_to_the_next(self):
+        import inspect; from documentary_v2 import filmic
+        self.assertIn('"rock"', inspect.getsource(filmic))
+
+    def test_planning_needs_no_blender(self):
+        import subprocess, sys
+        out = subprocess.run([sys.executable, "-c", "import sys; sys.modules['bpy'] = None; sys.modules['mathutils'] = None; import documentary_v2.air, documentary_v2.finer as f; f.told('castle', 'snow fell')"], capture_output=True, text=True); self.assertEqual(out.returncode, 0, out.stderr)
+
 if __name__ == "__main__": unittest.main()

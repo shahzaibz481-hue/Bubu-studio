@@ -126,7 +126,7 @@ def own_set(words: str, near: str, film: str, stock: dict[str, Any], used: dict[
             if x["scene"] != "story_set" or x["params"]["things"] != (before["params"]["things"] if stay else None): break
             run += 1
         if not stay or run >= (2 if before["params"]["things"][0].startswith("lib:") else 3): return None
-        new = {k: v for k, v in before["params"].items() if k in ("land", "things", "act", "year")}
+        new = {k: v for k, v in before["params"].items() if k in ("land", "things", "act", "year", "rock")}
     main = new["things"][0]; seen = looks_at(main, out)
     if len(seen) >= (7 if main in story_set.GENERAL else 20): return None
     return turned(new, story_set.view(main, seen, before["cam"] if stay else None))
@@ -211,7 +211,8 @@ def direct(shots: list[dict[str, Any]], cues: list[dict[str, Any]], fps: int, pa
             own = places.name_of(s); score = {n: sum(weight(w) for w in {m.group(0).lower() for m in re.finditer(places.PLACES[n][0], words, re.I)}) + 2 * (places.view_of(places.split(n)[0], words) is not None) + .5 * (n not in places.COMMON | places.FILLER) * (places.hits(n, words) > 0) if n in places.PLACES else min(1, places.hits(n, words)) for n in stock}; score = {n: v - .3 * sum(x["scene"] == places.split(n)[0] for x in out[-5:]) * (n in places.FILLER) for n, v in score.items()}; top = max(score.values(), default=0)
             name = own if not words.strip() else here if top < .6 and here in stock else own if top < .6 else here if score.get(here, 0) == top else own if score.get(own, 0) == top else max(score, key=lambda n: score[n]); t = s if name == own else stock[name]; base = t["scene"]; n = places.cameras(name) if base != "terrain" else 4
             named = places.view_of(base, words); last = before.get("cam") if before and before["scene"] == base else None; good = [c for c in range(n) if c != last and (base, c) not in casting.CLOSE] or [t.get("cam", 0) % n]
-            cam = named if named is not None and named != last else min(good, key=lambda c: (used.get((base, c), 0), (c - s.get("cam", 0)) % n)); p = {k: v for k, v in (t.get("params") or {}).items() if k not in ("fine", "mirror")}
+            kept = {c for rule, c in places.VIEWS.get(base, ()) if re.search(rule, whole, re.I)}          # the view of the bridge waits for the words about the bridge
+            cam = named if named is not None and named != last else min(good, key=lambda c: (used.get((base, c), 0) + (c in kept), (c - s.get("cam", 0)) % n)); p = {k: v for k, v in (t.get("params") or {}).items() if k not in ("fine", "mirror")}
             if fine and base not in packs.DATA_SCENES: p["fine"] = (s.get("params") or {}).get("fine", {}) if name == own else finer.told(base, words)
             if name == own and (s.get("params") or {}).get("sky"): p["sky"] = s["params"]["sky"]
             if base in ("secret_base", "spy_plane"): plane = places.craft(words, p.get("style", plane) if base == "spy_plane" else plane); p["style"] = plane          # the aircraft the story is with stands in its hangar too
