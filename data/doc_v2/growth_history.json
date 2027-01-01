@@ -402,6 +402,11 @@
         "views": 7,
         "likes": 0,
         "comments": 0
+      },
+      "6": {
+        "views": 1,
+        "likes": 0,
+        "comments": 0
       }
     },
     "doc2-20261225-business-bil-65565d7f-short-01|facebook": {
@@ -714,6 +719,13 @@
         "views": 6,
         "likes": 0,
         "comments": 0
+      },
+      "72": {
+        "views": 6,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "avg_percent": 39.29
       }
     },
     "doc2-20261228-history-civi-11dd5f5d-short-02|tiktok": {
@@ -725,6 +737,12 @@
       },
       "48": {
         "views": 10
+      },
+      "72": {
+        "views": 10,
+        "likes": 1,
+        "comments": 0,
+        "shares": 0
       }
     },
     "doc2-20261228-history-civi-11dd5f5d-short-01|youtube": {
@@ -751,6 +769,11 @@
         "comments": 0
       },
       "24": {
+        "views": 31,
+        "likes": 0,
+        "comments": 0
+      },
+      "48": {
         "views": 31,
         "likes": 0,
         "comments": 0
@@ -884,6 +907,11 @@
         "views": 2,
         "likes": 2,
         "comments": 0
+      },
+      "48": {
+        "views": 3,
+        "likes": 2,
+        "comments": 0
       }
     },
     "doc2-20261228-history-civi-11dd5f5d-short-01|tiktok": {
@@ -894,6 +922,9 @@
         "shares": 0
       },
       "24": {
+        "views": 2
+      },
+      "48": {
         "views": 2
       }
     },
@@ -907,6 +938,11 @@
         "views": 8,
         "likes": 0,
         "comments": 0
+      },
+      "48": {
+        "views": 9,
+        "likes": 0,
+        "comments": 0
       }
     },
     "doc2-20261229-mystery-unso-a46eef17-short-01|tiktok": {
@@ -915,6 +951,9 @@
       },
       "24": {
         "views": 2
+      },
+      "48": {
+        "views": 2
       }
     },
     "doc2-20261229-mystery-unso-a46eef17-short-02|tiktok": {
@@ -922,6 +961,9 @@
         "views": 1
       },
       "24": {
+        "views": 1
+      },
+      "48": {
         "views": 1
       }
     },
@@ -1004,15 +1046,24 @@
     "doc2-20261229-mystery-unso-a46eef17-part-06|tiktok": {
       "6": {
         "views": 2
+      },
+      "24": {
+        "views": 2
       }
     },
     "doc2-20261230-real-stories-b97c291d-part-01|tiktok": {
       "6": {
         "views": 1
+      },
+      "24": {
+        "views": 1
       }
     },
     "doc2-20261230-real-stories-b97c291d-part-02|tiktok": {
       "6": {
+        "views": 1
+      },
+      "24": {
         "views": 1
       }
     },
@@ -1062,7 +1113,11 @@
       }
     },
     "doc2-20261230-real-stories-b97c291d-short-02|facebook": {},
-    "doc2-20261231-business-bil-170d9266-short-02|facebook": {}
+    "doc2-20261231-business-bil-170d9266-short-02|facebook": {},
+    "doc2-20261230-real-stories-b97c291d-short-02|tiktok": {},
+    "doc2-20261231-business-bil-170d9266-part-01|tiktok": {},
+    "doc2-20261231-business-bil-170d9266-part-02|tiktok": {},
+    "doc2-20261231-business-bil-170d9266-short-02|youtube": {}
   },
   "days": {
     "2026-12-28": {
@@ -1219,8 +1274,8 @@
     },
     "2027-01-01": {
       "youtube": {
-        "videos": 18,
-        "views": 261,
+        "videos": 19,
+        "views": 263,
         "likes": 6,
         "comments": 0,
         "shares": 0,
@@ -1228,8 +1283,8 @@
         "followers": 37
       },
       "tiktok": {
-        "videos": 47,
-        "views": 1414,
+        "videos": 50,
+        "views": 1417,
         "likes": 23,
         "comments": 0,
         "shares": 4,
@@ -1237,7 +1292,7 @@
         "followers": 170
       },
       "instagram": {
-        "videos": 43,
+        "videos": 48,
         "views": null,
         "likes": null,
         "comments": null,
@@ -1246,12 +1301,12 @@
         "followers": null
       },
       "facebook": {
-        "videos": 15,
-        "views": 639,
+        "videos": 16,
+        "views": 650,
         "likes": 1,
-        "comments": 6,
+        "comments": 7,
         "shares": null,
-        "watch_minutes": 39.0,
+        "watch_minutes": 39.9,
         "followers": 1020
       }
     }
