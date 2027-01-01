@@ -18,7 +18,7 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import unquote
 
-from documentary_v2 import casting, finer, imagery, packs, places, relief
+from documentary_v2 import casting, cutaways, filmic, finer, imagery, packs, places, relief
 
 REST = 8                 # films before a ready-made scene may come back
 KEEP = 150               # films remembered
@@ -138,11 +138,11 @@ def dress(pack: dict[str, Any], bundle: Path, remembered: list[dict[str, Any]], 
         for mirror in ((False, True) if base in places.MIRROR else (False,)):
             for sky in skies[:3]:
                 for i in range(n):
-                    cam = (seed_params.get("cam", turns[1]) + i) % n; key = (base, cam, f"{sky}{'~' * mirror}")
+                    cam = ((seed_params.get("cam", turns[1]) if (named := places.view_of(base, now)) is None else named) + i) % n; key = (base, cam, f"{sky}{'~' * mirror}")
                     if key not in avoid: taken.add(key); mine.add(key); in_video.add(key); lately.append(key); uses[name] = uses.get(name, 0) + 1; return {"scene": base, "cam": cam, "weight": 1.0, "params": {**seed_params.get("params", {}), **style, **places.extras(base, now, film), **({"sky": sky} if sky else {}), **({"mirror": True} if mirror else {})}}
         return None
     for c, sec in enumerate(sections):
-        main = c < len(out["chapters"]); in_video = in_video if main and c else set(); n = SHOTS["main" if main else "short"]; goal = n if not pics else -(-n * 3 // 5)
+        main = c < len(out["chapters"]); in_video = in_video if main and c else set(); n = SHOTS["main" if main else "short"]; goal = n if not pics else max(-(-n * 3 // 5), n - 1) if fine and filmic.on() and len(pack["chapters"]) < 12 and filmic.rich(pack) else -(-n * 3 // 5)
         data = [s for s in sec["shots"] if s["scene"] in packs.DATA_SCENES and (k := s["scene"] + json.dumps(s.get("params"), sort_keys=True)[:80]) not in counted and not counted.update({k: 1})] if main else [s for s in sec["shots"] if s["scene"] in packs.DATA_SCENES][:1]
         asked = {places.name_of(s): s for s in reversed(sec["shots"]) if s["scene"] not in packs.DATA_SCENES}; own = list(data); here: dict[str, int] = {}
         parts = places.beats(sec["lines"], n); n = len(parts); row: list[dict[str, Any] | None] = [None] * n; spoken = [t for _, t in parts]; said.update({(c, j): t for j, t in enumerate(spoken)})
@@ -198,8 +198,9 @@ def dress(pack: dict[str, Any], bundle: Path, remembered: list[dict[str, Any]], 
             elif asked: shots.append(asked[0] if asked[0] not in shots else {**asked[0], "cam": (asked[0].get("cam", 0) + 1) % 3})
             else: break
         sec["shots"] = shots or sec["shots"]; words_of.append(told_with)
-    if fine and casting.on() and (acted := casting.cast(pack, sections, words_of)): print(f"[look] {acted} shots with a person")
-    out["look"] = {"palette": pal[0], "tint": list(pal[4]), "new_places": new_places, **({"fine": True} if fine else {})}; made = [s for sec in sections for s in sec["shots"]]; from_pics = {s["params"]["file"] for s in made if "file" in (s.get("params") or {})}
+    if fine and filmic.on() and (cuts := cutaways.cut_in(pack, sections, words_of)): print(f"[look] {cuts} shots of a flight, a page or an instrument")
+    if fine and casting.on() and not (filmic.on() and cutaways.jet_story(film)) and (acted := casting.cast(pack, sections, words_of)): print(f"[look] {acted} shots with a person")
+    out["look"] = {"palette": pal[0], "tint": list(pal[4]), "new_places": new_places, **({"fine": True} if fine else {}), **({"asked": [dict(x) for x in {s["scene"]: {k: s[k] for k in ("scene", "cam", "params") if k in s} for c in pack["chapters"] + pack["shorts"] for s in reversed(c["shots"])}.values()]} if filmic.on() else {})}; made = [s for sec in sections for s in sec["shots"]]; from_pics = {s["params"]["file"] for s in made if "file" in (s.get("params") or {})}
     shown_pics = [p for p in pics if {f"look/{p['file']}", f"look/{p['detail']}"} & from_pics]; out["pictures"] = [{k: p[k] for k in ("title", "credit", "page")} for p in shown_pics]
     return out, {"pid": pid, "pack_id": pack["id"], "title": pack["title_en"], "palette": pal[0], "ways": "+".join(ways), "scenes": sorted({s["scene"] for s in made} - packs.DATA_SCENES - packs.OWN_SCENES), "pictures": [p["title"] for p in shown_pics], "shots": [[{k: s[k] for k in ("scene", "cam", "weight", "params", "at") if k in s} for s in sec["shots"]] for sec in sections]}
 

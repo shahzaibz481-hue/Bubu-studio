@@ -363,5 +363,65 @@
    "*चीज़"
   ]
  },
- "gimli-glider-no-fuel": {"tag": "GIMLI", "lines": ["DONO ENGINE", "*BAND"], "hi": ["दोनों इंजन", "*बंद"]}
+ "gimli-glider-no-fuel": {
+  "tag": "GIMLI",
+  "lines": [
+   "DONO ENGINE",
+   "*BAND"
+  ],
+  "hi": [
+   "दोनों इंजन",
+   "*बंद"
+  ]
+ },
+ "charles-ponzi-money-machine": {
+  "tag": "CHARLES PONZI",
+  "lines": [
+   "ROZ KE",
+   "*10 LAKH DOLLAR"
+  ],
+  "hi": [
+   "रोज़ के",
+   "*10 लाख डॉलर"
+  ]
+ },
+ "chile-miners-69-days-underground": {
+  "tag": "CHILE MINERS",
+  "lines": [
+   "69 DIN",
+   "ZAMEEN KE",
+   "*NEECHE"
+  ],
+  "hi": [
+   "69 दिन",
+   "ज़मीन के",
+   "*नीचे"
+  ]
+ },
+ "great-emu-war-australia": {
+  "tag": "THE EMU WAR",
+  "lines": [
+   "FAUJ KI",
+   "PARINDON SE",
+   "*JUNG"
+  ],
+  "hi": [
+   "फ़ौज की",
+   "परिंदों से",
+   "*जंग"
+  ]
+ },
+ "kola-deepest-hole-on-earth": {
+  "tag": "KOLA BOREHOLE",
+  "lines": [
+   "DUNIYA KA",
+   "SAB SE GEHRA",
+   "*SURAKH"
+  ],
+  "hi": [
+   "दुनिया का",
+   "सब से गहरा",
+   "*सुराख़"
+  ]
+ }
 }

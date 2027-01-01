@@ -866,6 +866,12 @@ from documentary_v2 import drama  # noqa: E402  acted moments
 SCENES.update(drama.SCENES)
 from documentary_v2 import homeland  # noqa: E402  places for stories from home
 SCENES.update(homeland.SCENES)
+from documentary_v2 import film_scenes  # noqa: E402  an airliner, its flight deck, a hand on paper, a face
+
+SCENES.update(film_scenes.FILM)
+from documentary_v2 import salt  # noqa: E402  horses at a salt rock, pink salt, a sea that dries up
+
+SCENES.update(salt.SCENES)
 
 
 def build(shot: dict[str, Any], frames: int, fps: int, width: int, height: int, cache: Path | None = None) -> Stage:

@@ -13,7 +13,7 @@ from typing import Any
 
 ACTORS = ("engineer", "commander", "villager")
 MOST = {"main": 2, "short": 2}          # shots with a person in one chapter or Short of five
-STAGE = {"laboratory", "workshop", "factory", "modern_city", "archive", "excavation", "mountains", "cave", "cave_jungle", "night_village", "ship_deck", "ocean_ship", "ice_camp", "ice_ship", "lighthouse", "mission_control", "train", "airplane", "rocket", "auction_room", "desert_drive", "radio_dishes", "tulip_field", "canal_town", "castle", "jungle_temple", "clay_army", "desert_pyramid", "gears"}          # places in which a person can stand; not under water, in space or on a chart
+STAGE = {"salt_mine", "laboratory", "workshop", "factory", "modern_city", "archive", "excavation", "mountains", "cave", "cave_jungle", "night_village", "ship_deck", "ocean_ship", "ice_camp", "ice_ship", "lighthouse", "mission_control", "train", "airplane", "rocket", "auction_room", "desert_drive", "radio_dishes", "tulip_field", "canal_town", "castle", "jungle_temple", "clay_army", "desert_pyramid", "gears"}          # places in which a person can stand; not under water, in space or on a chart
 CLOSE = {("workshop", 3), ("workshop", 5), ("workshop", 7)}          # views of small things: no room for a person
 OUTSIDE = {"ocean_ship", "airplane", "rocket", "factory", "train", "castle"}
 FEELING = (("relief", r"found (it|that|them|him)[^.]{0,30}at last|\bmedal\b|came home|\bsaved\b|\balive\b|\brescued?\b|survived"),
@@ -34,7 +34,8 @@ def on() -> bool:
 
 def of_our_time(pack: dict[str, Any]) -> bool:
     """Shirts and trousers: the people of the story lived after 1900. The years of the chapters that name them decide."""
-    names = [c["name"] for c in pack.get("cast", []) if c.get("who") in ACTORS]; years = []
+    shown = [c for c in pack.get("cast", []) if c.get("who") in ACTORS]; names = [c["name"] for c in shown]; years = []
+    if shown and all(c.get("today") for c in shown): return True          # miners and visitors of our own days, in a story that is also about old times
     for sec in pack["chapters"]:
         text = " ".join(x["en"] for x in sec["lines"])
         if any(re.search(rf"\b{re.escape(n)}\b", text) for n in names): years += [int(y) for y in re.findall(r"\b(1[0-9]\d\d|20\d\d)\b", text)]

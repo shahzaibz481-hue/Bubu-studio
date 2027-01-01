@@ -13,6 +13,8 @@
   "music_only_what": "One narrator and the background music, no whoosh sounds and no second voice (owner, 2026-12-30 10:30 UTC); the surroundings stay, softly and only where a scene has them (owner, 11:01 UTC; sound_mix.air).",
   "narrator": "brian",
   "narrator_what": "brian or asad (voice.NARRATORS). Two clips and a card went to the owner on 2026-12-30 at 10:34 UTC.",
+  "filmic": true,
+  "filmic_what": "Natural colours, real camera cuts, close-ups, key words in yellow, director's questions beside the technical checks (filmic.py). The owner approved the 15 second sample for all coming videos on 2027-01-01 at 16:02 UTC.",
   "cover_hindi": true,
   "cover_hindi_what": "Covers in Hindi letters with the same words small in Roman Urdu below, the name in English (owner, 2026-12-31 06:58 UTC)."
 }

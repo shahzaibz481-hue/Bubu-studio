@@ -1,0 +1,77 @@
+"""The film look of 1 January 2027: pictures follow the words, real cuts, natural colours, yellow key words, the director's questions."""
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+from PIL import Image
+
+from documentary_v2 import auto_producer as A, casting, cutaways, filmic, foley, looks, packs, parts, places, render_shard, storyboard
+from documentary_v2.qc_gate import run_qc_gate
+
+
+def say(ur, wav, hi="", rate=0, **_):
+    n = len(ur.split()); d = n * .36 / (1 + rate / 100); return {"duration": d, "marks": [(i * d / n, (i + .85) * d / n) for i in range(n)], "engine": "test", "said": ur}
+
+
+def planned(name):
+    pack = json.loads(Path(f"data/doc_v2/packs/{name}.json").read_text(encoding="utf-8"))
+    with tempfile.TemporaryDirectory() as t:
+        out, _ = looks.dress(pack, Path(t), [], f"doc-20270102-{name}", collect=lambda *a, **k: [], fine=True); return out, A.storyboard_all(out, Path(t), say)
+
+
+class Filmic(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls): cls.salt, cls.khewra = planned("khewra-salt-mine-secret"); cls.jet, cls.gimli = planned("gimli-glider-no-fuel")
+
+    def said(self, v):
+        at = 0
+        for s in v["shots"]: a, b = at / v["fps"], (at + s["frames"]) / v["fps"]; at += s["frames"]; yield s, " ".join(c["text"] for c in v["cues"] if min(b, c["end"]) - max(a, c["start"]) > min(.4 * (b - a), .5 * (c["end"] - c["start"]))), b - a
+
+    def test_not_one_frame_is_lost_and_no_view_stays_long(self):
+        for v in self.khewra + self.gimli:
+            self.assertTrue(v["filmic"]); self.assertEqual(sum(s["frames"] for s in v["shots"]), v["frames"]); self.assertEqual(len({s["id"] for s in v["shots"]}), len(v["shots"]))
+            self.assertLess(v["duration"] / len(v["shots"]), 5); self.assertTrue(all(s["frames"] >= 1.2 * v["fps"] for s in v["shots"]))
+            for s in v["shots"]:
+                if s.get("of"): self.assertLessEqual(s["of"][0] + s["frames"], s["of"][1])
+
+    def test_the_picture_shows_what_is_said(self):
+        main = self.khewra[0]; rows = list(self.said(main)); shown = lambda word: [s["scene"] for s, text, _ in rows if word in text.lower()]
+        self.assertIn("salt_horses", shown("licking")); self.assertIn("pink_salt", shown("packet")); self.assertIn("lahore_fort", shown("mughals")); self.assertIn("drying_sea", shown("dried"))
+        self.assertTrue(any(s["scene"] == "salt_mine" and s["cam"] == 3 for s, text, _ in rows if "mosque" in text.lower()))
+
+    def test_a_flight_is_seen_from_its_cockpit_and_engines(self):
+        main = self.gimli[0]; rows = list(self.said(main)); self.assertEqual(main["shots"][0]["scene"], "above_clouds"); self.assertTrue(main["shots"][0]["params"]["stop"])
+        self.assertTrue(any(s["scene"] == "cockpit" and s["cam"] == 2 for s, text, _ in rows if "no such page" in text)); self.assertTrue(any(s["scene"] == "cockpit" and s["params"].get("black") for s, _, _ in rows)); self.assertFalse(any((s["params"] or {}).get("person") for s, _, _ in rows), "the crew sits in the cockpit, not on a mountain")
+        self.assertIsNone(cutaways.flight("The plane hit the runway.", "day", 0)); self.assertFalse(cutaways.jet_story("A Boeing bomber of the world war. The Boeing fell.")); self.assertFalse(cutaways.jet_story("The Lockheed Electra, an airliner with propellers, an airliner."))
+
+    def test_paper_belongs_to_stories_with_paper(self):
+        self.assertEqual(cutaways.page("A letter from his mother came."), "letter"); self.assertEqual(cutaways.page("He wrote it down."), "book"); self.assertEqual(cutaways.page("The letters of the alphabet"), ""); self.assertTrue(cutaways.long_ago("It was 326 BC.")); self.assertFalse(cutaways.long_ago("In 1920 and 1921."))
+
+    def test_people_of_today_may_stand_in_an_old_story(self):
+        self.assertTrue(casting.of_our_time(self.salt)); self.assertEqual(casting.follow(self.salt, ["He drove one tunnel. Warth was his name."]), [""]); who = [s for v in self.khewra for s in v["shots"] if (s["params"] or {}).get("person")]; self.assertTrue(who)
+
+    def test_key_words(self):
+        mark = lambda t: " ".join(t.split()[slice(*filmic.stress(t))])
+        self.assertEqual(mark("Inside there are forty kilometres of tunnels"), "forty kilometres"); self.assertEqual(mark("and nobody on board knew"), "nobody"); self.assertEqual(mark("This was it"), ""); self.assertEqual(mark("Then the soldiers saw something odd."), "soldiers")
+
+    def test_subtitles_in_the_new_letters(self):
+        with tempfile.TemporaryDirectory() as t: text = storyboard.write_ass(self.khewra[0], "Khewra", "Sources: x", Path(t) / "a.ass", close=True).read_text()
+        self.assertEqual(text.count("Style: Cap,"), 1); self.assertIn("Style: Cap,Inter Display SemiBold", text); self.assertIn(r"{\c&H005CCEFF&}Nineteen{", text); self.assertTrue(Path("documentary_v2/assets/InterDisplay-SemiBold.otf").is_file())
+
+    def test_colours_stay_natural(self):
+        skin = Image.new("RGB", (64, 64), (196, 150, 124)); r, g, b = render_shard.grade(skin, 1, filmic.FACE_COLOUR, natural=True).getpixel((32, 32)); self.assertLess(abs(r - 196) + abs(g - 150) + abs(b - 124), 12)
+        self.assertTrue(filmic.natural((1080, 1920)).endswith(",")); self.assertIn("saturation=1.0", parts.look(Path("a"), "f", natural=True)); self.assertIn("saturation=1.45", parts.look(Path("a"), "f"))
+
+    def test_sounds_only_where_the_picture_makes_them(self):
+        self.assertEqual(foley.doings(self.khewra[0]["shots"], 24), []); made = {x[1] for x in foley.doings(self.gimli[0]["shots"], 24)}; self.assertTrue({"rundown", "bong", "engine"} <= made); x = foley.track(4.0, [{"scene": "reading", "frames": 96, "params": {"kind": "book"}}], 24); self.assertEqual(x.shape, (4 * 48000, 2)); self.assertGreater(abs(x).max(), 0)
+
+    def test_the_directors_questions_never_hold_a_film_back(self):
+        notes = filmic.creative(self.khewra[0], self.salt); self.assertEqual([n for n, _, _ in notes], ["director_hook", "director_cutting", "director_no_repeats", "director_no_filler", "director_people", "director_chapters_pull"]); self.assertTrue(notes[0][1])
+        q = run_qc_gate(Path("none.mp4"), None, {}, [], {}, "x", advice=[("director_hook", False, "weak")]); mine = [c for c in q["checks"] if c["name"] == "director_hook"]; self.assertEqual(mine[0]["severity"], "warning"); self.assertEqual(q["blocking_failure_count"], sum(not c["passed"] and c["severity"] == "error" for c in q["checks"]))
+
+    def test_a_film_without_the_flag_keeps_the_older_look(self):
+        self.assertEqual(render_shard.size_of({"width": 1920, "height": 1080, "shots": [{"frames": 10}], "fps": 24}, True), 75); self.assertEqual(render_shard.size_of({"width": 1920, "height": 1080, "shots": [{"frames": 10}], "fps": 24, "filmic": True}, True), 60)
+
+
+if __name__ == "__main__": unittest.main()

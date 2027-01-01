@@ -40,7 +40,7 @@ def probe_media(mp4_path: Path) -> dict[str, Any]:
 
 def run_qc_gate(mp4_path: Path, thumbnail_path: Path | None, subtitles: dict[str, Path],
     sources: list[dict[str, str]], seo_metadata: dict[str, Any], native_resolution: str,
-    output_resolution: str = "1920x1080", *, measured: list[tuple[str, bool | None, str]] | None = None,
+    output_resolution: str = "1920x1080", *, measured: list[tuple[str, bool | None, str]] | None = None, advice: list[tuple[str, bool, str]] | None = None,
     is_main_production: bool = True, is_sample: bool = False, is_clip: bool = False, is_long: bool = False, voice_narrated: bool = True, music_present: bool = True,
     translation_status: dict[str, str] | None = None, category_title: str = "",
     production_id: str = "", existing_production_ids: set[str] | None = None,
@@ -117,6 +117,7 @@ def run_qc_gate(mp4_path: Path, thumbnail_path: Path | None, subtitles: dict[str
     # Results measured from the finished file. None = the tool was unavailable: reported, not passed.
     for name, ok, detail in measured or []:
         checks.append(QCCheck(name, bool(ok), detail, "error" if ok is not None else "warning"))
+    for name, ok, detail in advice or []: checks.append(QCCheck(name, bool(ok), detail, "warning"))          # the director's questions, kept apart from the technical checks
     failures = [c for c in checks if not c.passed and c.severity == "error"]
     return {"qc_passed": not failures, "native_resolution": native_resolution,
         "output_resolution": output_resolution, "duration_seconds": round(duration, 2),

@@ -9,7 +9,7 @@ from typing import Any
 import numpy as np
 
 SR = 48000
-AMBIENCE = {"salt_mine": "water", "lahore_fort": "wind", "bone_lake": "wind", "terrain": "wind", "drain": "water", "great_bath": "water", "ocean_ship": "sea", "mountains": "wind", "excavation": "wind", "desert_pyramid": "wind", "ancient_city": "wind", "radio_dishes": "night", "modern_city": "hum", "factory": "hum",
+AMBIENCE = {"salt_mine": "water", "salt_horses": "wind", "drying_sea": "wind", "lahore_fort": "wind", "bone_lake": "wind", "terrain": "wind", "drain": "water", "great_bath": "water", "ocean_ship": "sea", "mountains": "wind", "excavation": "wind", "desert_pyramid": "wind", "ancient_city": "wind", "radio_dishes": "night", "modern_city": "hum", "factory": "hum",
     "lighthouse": "sea", "ship_deck": "sea", "lifeboat": "sea", "ice_ship": "wind", "ice_camp": "wind", "castle": "wind", "clay_army": "wind", "desert_drive": "wind", "tulip_field": "wind", "canal_town": "water", "river_city": "water", "cave": "water",
     "deep_sea": "deep", "under_ice": "deep", "diving_ball": "deep", "cave_jungle": "night", "jungle_temple": "night", "night_village": "night", "airplane": "hum", "train": "hum", "rocket": "hum", "mission_control": "hum"}      # space, maps, charts and photographs have no sound of their own
 AIR = -25.0      # the surroundings against the narrator, in dB: heard, never in the way (the music lies at -17 while he speaks)

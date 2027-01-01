@@ -17,10 +17,10 @@ ENGLISH = ASSETS / "Poppins-Bold.ttf"
 ARABIC = re.compile(r"[\u0600-\u06ff\u0750-\u077f\ufb50-\ufeff]")
 
 
-def font(size: int, *, display: bool = False, text: str = "") -> ImageFont.FreeTypeFont:
+def font(size: int, *, display: bool = False, text: str = "", face: str = "") -> ImageFont.FreeTypeFont:
     if not features.check("raqm"):
         raise RuntimeError("Pillow without raqm cannot shape Urdu text correctly.")
-    if text and not ARABIC.search(text): return ImageFont.truetype(str(ENGLISH), round(size * .8), layout_engine=ImageFont.Layout.RAQM)   # Poppins is drawn larger than Noto Naskh
+    if text and not ARABIC.search(text): return ImageFont.truetype(str(ASSETS / face if face else ENGLISH), round(size * .8), layout_engine=ImageFont.Layout.RAQM)   # Poppins is drawn larger than Noto Naskh
     return ImageFont.truetype(str(NASTALIQ if display else NASKH), size, layout_engine=ImageFont.Layout.RAQM)
 
 
@@ -111,12 +111,18 @@ def poster_words(title: str, below: str = "") -> str:
     return f"{short.upper()}\n{below or name}".strip() if short else f"{title}\n{below}".strip()
 
 
+def _rich(much: float) -> float:
+    """How strongly a cover's colours are pushed. The film look keeps natural colours, so its covers get a third of it."""
+    from . import filmic
+    return 1 + (much - 1) * (.33 if filmic.on() else 1)
+
+
 def make_thumbnail(frame: Path, title: str, out: Path, *, portrait: bool = False) -> Path:
     """Poster from a genuine rendered frame, a little closer and richer in colour, with a title that can be read on a phone."""
     W, H = (1080, 1920) if portrait else (1280, 720)
     im = Image.open(frame).convert("RGB"); k = max(W / im.width, H / im.height) * 1.12
     im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS); x, y = (im.width - W) // 2, (im.height - H) // 2
-    im = ImageEnhance.Contrast(ImageEnhance.Color(im.crop((x, y, x + W, y + H))).enhance(1.45)).enhance(1.18)
+    im = ImageEnhance.Contrast(ImageEnhance.Color(im.crop((x, y, x + W, y + H))).enhance(_rich(1.45))).enhance(_rich(1.18))
     shade = Image.linear_gradient("L").resize((W, H)).point(lambda v: int(max(0, v - 70) * 1.25)); im.paste(Image.new("RGB", (W, H), (4, 8, 16)), mask=shade)
     d = ImageDraw.Draw(im); size = 150 if portrait else 140
     if "\n" in title: size = 210 if portrait else 200; title, _, small = title.partition("\n")
@@ -159,7 +165,7 @@ def make_cover(frame: Path, lines: list[str], tag: str, out: Path, under: str = 
     `under` is the same sentence in other letters, small below the big words, for those who cannot read the first ones. `person`: the side on which somebody stands; the words keep to the other one (on Kodak's first cover they lay on the face)."""
     W, H = 1280, 720; im = Image.open(frame).convert("RGB"); k = max(W / im.width, H / im.height) * 1.06; im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
     x, y = (im.width - W) // 2, (im.height - H) // 2; im = im.crop((x, y, x + W, y + H)); px = np.asarray(im.convert("L").resize((64, 36)), np.float32); busy = np.abs(np.diff(px, axis=1)).mean(0)
-    left = person == "right" if person else busy[:31].mean() <= busy[32:].mean() * 1.3; im = ImageEnhance.Contrast(ImageEnhance.Color(im).enhance(1.4)).enhance(1.2)
+    left = person == "right" if person else busy[:31].mean() <= busy[32:].mean() * 1.3; im = ImageEnhance.Contrast(ImageEnhance.Color(im).enhance(_rich(1.4))).enhance(_rich(1.2))
     shade = Image.linear_gradient("L").rotate(-90 if left else 90, expand=True).resize((W, H)).point(lambda v: int(max(0, v - 95) * 1.0)); im.paste(Image.new("RGB", (W, H), (5, 7, 14)), mask=shade)
     d = ImageDraw.Draw(im); wide = max(d.textlength(t.strip("*"), font=font(170, display=True, text=t)) for t in lines); size = int(min(150 if under else 178, 170 * 700 / wide)); f = font(size, display=True, text=lines[0]); step = int(size * (1.0 if under else 1.08))
     top = (H - step * len(lines) - (92 if tag else 0) - (84 if under else 0)) // 2 - (0 if left or under else 34)

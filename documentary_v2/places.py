@@ -23,7 +23,7 @@ PLACES: dict[str, tuple[str, int, bool, str, str]] = {
     "under_ice": (r"\bdrill|under (the|this|that) ice|beneath (the|this|that) ice|ice core|borehole|kilomet\w+ of ice|metres of ice", 3, False, r"\bdrill|ice core|borehole", ""),
     "deep_sea": (r"submarine|sea ?bed|sea floor|ocean floor|\bwreck|deep sea|underwater|\bsank\b|divers?\b|sunk|\bdepths?\b", 3, False, r"\bsea\b|ocean|\bship", r"antarctic lake"),
     "lighthouse": (r"light ?house|\bkeepers?\b", 3, True, r"light ?house", ""),
-    "cave": (r"\bcaves?\b|cavern|underground|\btunnels?\b|\bmines?\b", 3, False, r"\bcaves?\b|cavern|\btunnels?\b|\bmines?\b", ""),
+    "cave": (r"\bcaves?\b|cavern|underground|\btunnels?\b|\bmines?\b", 3, False, r"\bcaves?\b|cavern|\btunnels?\b|\bmines?\b", r"\bsalt mine"),
     "cave_jungle": (r"jungle|\btrees?\b|forest|clouds?\b|sunlight|\bsun\b|\broof\b", 3, False, r"\bcaves?\b.{0,3000}(jungle|forest|trees)|(jungle|forest|trees).{0,3000}\bcaves?\b", r"\bspace|temple"),
     "tulip_field": (r"tulips?|\bbulbs?\b|flowers?|windmills?|\bfields?\b", 3, True, r"tulip|dutch|holland|netherlands|windmill", ""),
     "canal_town": (r"amsterdam|dutch|holland|haarlem|merchants?|\bcanals?\b|\bhouses?\b|\btown\b|\bstreets?\b|\bcity\b", 3, True, r"amsterdam|dutch|holland|haarlem|netherlands|venice|bruges", OLD),
@@ -35,9 +35,12 @@ PLACES: dict[str, tuple[str, int, bool, str, str]] = {
     "rocket": (r"rockets?|\blaunch(ed|es)?\b|lift-?off|blasted off", 3, True, r"nasa|\bspace|missile", ""),
     "spacecraft": (r"spacecraft|space probe|\bprobes?\b|voyager|satellites?|orbiter|space telescope", 3, False, r"\bspace|nasa|planet|satellite", ""),
     "train": (r"\btrains?\b|railways?|railroad|locomotives?|\bstation\b", 3, True, r"railway|railroad|locomotive|\btrains?\b", r"\bsalt mine"),
-    "airplane": (r"air(craft|liners?|planes?)|\bplanes?\b|\bpilots?\b|\bflights?\b|\bflew\b|cockpit", 3, True, r"air(craft|liner|plane)|\bflight\b|\bpilot", r"spacecraft"),
+    "airplane": (r"air(craft|liners?|planes?)|\bplanes?\b|\bpilots?\b|\bflights?\b|\bflew\b|cockpit|runways?|\blanded\b", 3, True, r"air(craft|liner|plane)|\bflight\b|\bpilot", r"spacecraft"),
     "workshop": (r"\bcameras?\b|cassette|\bbox\b|his bosses|the bosses|\bbuil[dt]\b|batter(y|ies)|presses the button|\bTV\b|\blens\b|used parts|saved?\b|saving|\bface\b|\bpicture\b|\bidea\b", 9, False, r"first digital camera", ""),
-    "salt_mine": (r"\bsalt\b|\bmines?\b|tunnels?|storeys?|\bbridge\b|mosque|\btrain\b|miners?|\broom\b|inside", 3, False, r"\bsalt mine", ""),
+    "salt_mine": (r"\bsalt\b|\bmines?\b|tunnels?|storeys?|\bbridge\b|mosque|\btrain\b|miners?|\broom\b|inside", 7, False, r"\bsalt mine", ""),
+    "salt_horses": (r"\bhorses?\b|lick(ed|ing)|\bstones?\b|alexander|soldiers?|\barmy\b", 4, True, r"horses?[^.]{0,60}(lick|salt)|lick[^.]{0,40}(stone|salt|rock)", ""),
+    "pink_salt": (r"packet|\bpink\b|lamps?|\bfood\b|tableware|\bdish(es)?\b|kitchen|markets?|\btast(e|ing)\b|your home", 4, False, r"\b(pink|rock|table) salt\b", ""),
+    "drying_sea": (r"(was once|ancient|old|dried|that) (a )?sea\b|dried (up|the)|salt was left|million years|evaporat|\bsalt flats?\b|older than", 3, True, r"(sea|ocean|lake)[^.]{0,60}(dried|drying|evaporat)|dried[^.]{0,40}(water|sea|lake)|salt (flats?|desert)|dead sea", ""),
     "lahore_fort": (r"camels?|lahore|\bkings?\b|mughals?|throne|kingdom|punjab|\barmy\b|emperor|palace|\bsikhs?\b|delhi", 3, True, r"lahore", ""),
     "diamond": (r"diamonds?|koh-i-noor|\bstone\b|jewel\w*|sparkl\w*|carats?|\bgems?\b|\bcut\b", 3, False, r"diamond", ""),
     "bone_lake": (r"\blake\b|\bbones?\b|skeletons?|skulls?|\bice melt|\bhail\w*|balls of ice", 3, True, r"\blake\b.{0,3000}(human bones|skeletons)|(human bones|skeletons).{0,3000}\blake\b", ""),
@@ -112,6 +115,12 @@ def fitting(section: str, film: str, asked: tuple[str, ...] = ()) -> list[tuple[
         if points > 0: out.append((round(points, 2), name))
     if not re.search(PLACES["laboratory"][0] + r"|\bscien|\binvent|\bengineer|chemi|physic|electr", section, re.I): out = rest if len(rest := [x for x in out if x[1] != "laboratory"]) > 1 else out      # only while science is spoken of (owner's wish, 29 December), unless nothing else fits
     return sorted(out, key=lambda x: (-x[0], x[1]))
+
+
+VIEWS = {"salt_mine": ((r"mosque", 3), (r"\btrain\b", 4), (r"\bbridge\b|\bpond\b", 5), (r"\bwall\b|thick|holding|holds|\bhall\b|\broof\b", 6)), "pink_salt": ((r"packet|whose name|himalaya", 0), (r"lamps?|vases?", 2), (r"food|dish|tableware|tast|kitchen", 1)), "salt_horses": ((r"lick", 0), (r"\barmy\b|camp|tired", 2))}          # the camera that shows the very thing that is named
+
+
+def view_of(name: str, words: str) -> int | None: return next((cam for rule, cam in VIEWS.get(name, ()) if re.search(rule, words, re.I)), None)
 
 
 def extras(name: str, section: str, film: str = "") -> dict[str, Any]:

@@ -227,10 +227,10 @@ def download(tag: str, pattern: str, folder: Path) -> None:
 
 # ------------------------------------------------------------------ stage 1-5: plan
 def storyboard_all(pack: dict[str, Any], folder: Path, say: Callable[..., dict[str, Any]]) -> list[dict[str, Any]]:
-    from documentary_v2 import storyboard as B
+    from documentary_v2 import filmic, storyboard as B
     jobs = [("main", "main", pack["chapters"], pack["title_en"])] + [(f"short-{i:02d}", "short", [s], s["title_en"]) for i, s in enumerate(pack["shorts"], 1)]; out = []
     for k, (vid, mode, sections, title) in enumerate(jobs):
-        plan = B.layout(sections, mode, B.narrate(sections, mode, folder / "audio" / vid, say, long=mode == "main" and pack.get("long") is True), seed=11 + 100 * k); plan.update(id=vid, title=title, tint=(pack.get("look") or {}).get("tint")); out.append(plan); print(f"[plan] {vid}: {plan['duration']:.1f}s, {plan['frames']} frames, {len(plan['shots'])} shots, pace {plan['speech_rate']:+d}%", flush=True)
+        plan = B.layout(sections, mode, B.narrate(sections, mode, folder / "audio" / vid, say, long=mode == "main" and pack.get("long") is True), seed=11 + 100 * k); film = filmic.on(DATA) and bool((pack.get("look") or {}).get("fine")); film and plan.update(filmic=True, shots=filmic.direct(filmic.cover(plan["shots"], plan["lines"], plan["fps"], mode == "short"), plan["cues"], plan["fps"], pack, " ".join(x["en"] for x in plan["lines"]))); plan.update(id=vid, title=title, tint=(pack.get("look") or {}).get("tint")); out.append(plan); print(f"[plan] {vid}: {plan['duration']:.1f}s, {plan['frames']} frames, {len(plan['shots'])} shots, pace {plan['speech_rate']:+d}%", flush=True)
     return out
 
 
@@ -535,18 +535,19 @@ def cmd_render(a: argparse.Namespace) -> int:
 # ------------------------------------------------------------------ stage 7-10: assemble, check, host, queue
 def soundtrack(pack: dict[str, Any], v: dict[str, Any], work: Path, out: Path) -> list[float]:
     """Write voice.wav and mix.wav for the whole video. Returns the start time of every shot."""
-    from documentary_v2 import composer, sound_mix
+    from documentary_v2 import composer, foley, sound_mix
     audio = work / "bundle" / "audio" / v["id"]; sound_mix.voice_track([(x["start"], audio / x["wav"]) for x in v["lines"]], v["duration"], out / "voice.wav"); at, cuts, amb = 0, [], []
     for s in v["shots"]: cuts.append(at / v["fps"]); amb.append((at / v["fps"], (at + s["frames"]) / v["fps"], "rain" if ((s.get("params") or {}).get("fine") or {}).get("rain") else s["scene"])); at += s["frames"]
     short = v["mode"] == "short"; played = composer.play(v["duration"], pack["category_slug"], v["chapter_starts"][1:], f"{pack['id']}:{v['id']}", short, out)
     alone = load(DATA / "new_look.json", {}).get("music_only") is True      # the owner, 30 December 2026: one voice, the background music, and softly the sound of the place where a scene has one; no whooshes
-    sound_mix.write_wav(out / "effects.wav", sound_mix.score(v["duration"], pack["category_slug"], [] if alone else cuts[1:], [] if alone else v["chapter_starts"][1:], [] if alone else amb, 2.0 if short else 1.0, notes=played is None)); sound_mix.mix(out / "voice.wav", out / "effects.wav", out / "mix.wav", played, sound_mix.air(v["duration"], amb) if alone else None)
+    sound_mix.write_wav(out / "effects.wav", sound_mix.score(v["duration"], pack["category_slug"], [] if alone else cuts[1:], [] if alone else v["chapter_starts"][1:], [] if alone else amb, 2.0 if short else 1.0, notes=played is None)); sound_mix.mix(out / "voice.wav", out / "effects.wav", out / "mix.wav", played, (sound_mix.air(v["duration"], amb) + (foley.track(v["duration"], v["shots"], v["fps"]) if v.get("filmic") else 0)) if alone else None)
     return cuts
 
 
 def assemble(prod: dict[str, Any], v: dict[str, Any], work: Path, out: Path) -> dict[str, Any]:
     """Join slices, mix sound, burn captions, make the poster. Returns paths and render evidence."""
-    from documentary_v2 import graphics, pace, parts as parts_module, storyboard
+    from documentary_v2 import filmic, graphics, pace, parts as parts_module, storyboard
+    film = bool(v.get("filmic"))
     out.mkdir(parents=True, exist_ok=True); parts = [c for c in prod["chunks"] if c["video"] == v["id"]]; names = [slice_name(prod.get("production_id", ""), c["id"]) for c in parts]; meta = [load(work / f"{n}.json", {}) for n in names]
     if [m.get("shard") for m in meta] != list(range(len(parts))) or sum(m["end"] - m["start"] for m in meta) != v["frames"]: raise RuntimeError(f"{v['id']}: rendered slices are incomplete")
     pack = prod["pack"]; (out / "list.txt").write_text("".join("file '{}'\n".format((work / f"{n}.mp4").resolve()) for n in names)); picture = out / "picture.mp4"
@@ -554,10 +555,10 @@ def assemble(prod: dict[str, Any], v: dict[str, Any], work: Path, out: Path) -> 
     cuts = soundtrack(pack, v, work, out)
     sec = pack["shorts"][int(v["id"][-2:]) - 1] if v["mode"] == "short" else None; used = [s for s in pack["sources"] if sec is None or s["id"] in sec["sources"]]
     credit = "Sources: " + ", ".join(dict.fromkeys(s["title"].split(":")[0] for s in used[:3])); close = parts_module.close_up(); storyboard.write_ass(v, v["title"], credit, out / "captions.ass", close=close); subs = storyboard.write_subtitles(v, out); video = out / f"{v['id']}.mp4"; rate = f"{min(6000, int((268 if pack.get('long') and v['mode'] == 'main' else 92) * 8192 / v['duration'] - 200))}k"   # always below the 100 MB limit
-    moves = pace.moves(v["shots"], [x["start"] for x in v["lines"]], v["fps"], 0, v["frames"], (v["width"], v["height"]), parts_module.quick_open(), parts_module.lively_open()) if v["mode"] == "short" else ""
-    fonts = str(graphics.ASSETS).replace(":", r"\:"); subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(picture), "-i", str(out / "mix.wav"), "-vf", f"{pace.vivid((v['width'], v['height']), v['fps'])}{pace.depth((v['width'], v['height']), v['fps'])}{pace.bright_start(v['shots'], v['fps'], 0, v['frames'])}{moves}{pace.rush(v['shots'], 0, v['frames'], (v['width'], v['height']))}ass={out / 'captions.ass'}:fontsdir={fonts}", "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-maxrate", rate, "-bufsize", "8M", "-pix_fmt", "yuv420p", "-r", str(v["fps"]), "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-t", f"{v['duration']:.3f}", "-movflags", "+faststart", str(video)], check=True)
+    moves = pace.moves(v["shots"], [x["start"] for x in v["lines"]], v["fps"], 0, v["frames"], (v["width"], v["height"]), parts_module.quick_open(), parts_module.lively_open()) if v["mode"] == "short" and not film else ""; size = (v["width"], v["height"]); colours = filmic.natural(size) if film else pace.vivid(size, v["fps"]) + pace.depth(size, v["fps"]); rush = "" if film else pace.rush(v["shots"], 0, v["frames"], size)
+    fonts = str(graphics.ASSETS).replace(":", r"\:"); subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(picture), "-i", str(out / "mix.wav"), "-vf", f"{colours}{pace.bright_start(v['shots'], v['fps'], 0, v['frames'])}{moves}{rush}ass={out / 'captions.ass'}:fontsdir={fonts}", "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-maxrate", rate, "-bufsize", "8M", "-pix_fmt", "yuv420p", "-r", str(v["fps"]), "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-t", f"{v['duration']:.3f}", "-movflags", "+faststart", str(video)], check=True)
     whole = v["mode"] == "main"; when = graphics.best_moment(picture, v, out, 0, v["duration"], cover=True)
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{when:.2f}", "-i", str(picture), "-vf", pace.vivid((v["width"], v["height"]), v["fps"])[:-1], "-frames:v", "1", str(out / "still.png")], check=True); thumb = graphics.make_cover(out / "still.png", *graphics.cover_words(pack, v["title"]), out / f"{v['id']}.jpg", under=graphics.cover_under(pack), person=graphics.person_side(v, when)) if whole else graphics.make_thumbnail(out / "still.png", graphics.poster_words(v["title"]) if close else v["title"], out / f"{v['id']}.jpg", portrait=v["mode"] == "short")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{when:.2f}", "-i", str(picture), "-vf", (filmic.natural(size) if film else pace.vivid(size, v["fps"]))[:-1], "-frames:v", "1", str(out / "still.png")], check=True); thumb = graphics.make_cover(out / "still.png", *graphics.cover_words(pack, v["title"]), out / f"{v['id']}.jpg", under=graphics.cover_under(pack), person=graphics.person_side(v, when)) if whole else graphics.make_thumbnail(out / "still.png", graphics.poster_words(v["title"]) if close else v["title"], out / f"{v['id']}.jpg", portrait=v["mode"] == "short")
     return {"video": video, "thumb": thumb, "subs": subs, "voice": out / "voice.wav", "render": meta, "sources": used, "section": sec, "picture": picture, "mix": out / "mix.wav", "credit": credit}
 
 
@@ -572,7 +573,11 @@ def check(prod: dict[str, Any], v: dict[str, Any], r: dict[str, Any], seo: dict[
     if v["mode"] != "clip":     # the parts are cut from the documentary, which is checked here
         r["marks"] = looks.frames_of(r["picture"]); share, which = looks.likeness(r["marks"], looks.load(DATA / "looks.json"), prod["production_id"]); measured.append(("own_pictures", share <= looks.LIMIT, f"{share:.0%} of the pictures look like an earlier film" + (f" ({which})" if which else "")))
     if shots and prod["pack"].get("look", {}).get("new_places", True): built = places.share(shots); least = .45 if clip else .5; measured.append(("modelled_3d", built >= least, f"{built:.0%} of the running time is modelled 3D, the rest photographs of the subject shown in 3D space"))      # a slideshow does not pass
-    return run_qc_gate(r["video"], r["thumb"], r["subs"], r["sources"], seo, S.RESOLUTION[v["mode"]], S.RESOLUTION[v["mode"]], measured=measured, is_main_production=v["mode"] in ("main", "sample"), is_sample=v["mode"] == "sample", is_clip=clip, is_long=main and prod["pack"].get("long") is True, voice_narrated=sync[0], music_present=a["lufs"] > -40, translation_status={k: "ok" if all(x.get(k) for x in v["lines"]) else "incomplete" for k in ("ur", "en", "hi")}, category_title=category, production_id=prod["production_id"], render_engine="blender_3d" if len(real) == len(r["render"]) else "unverified", data_graphics_present=bool(shown), cinematic_3d_verified=len(real) == len(r["render"]), blender_chapters_rendered=max(1, len(shots)) if len(real) == len(r["render"]) else 0, total_chapters=max(1, len(shots)))
+    if v.get("filmic") and not clip:
+        from documentary_v2 import filmic
+        notes = filmic.creative(v, prod["pack"])
+    else: notes = []
+    return run_qc_gate(r["video"], r["thumb"], r["subs"], r["sources"], seo, S.RESOLUTION[v["mode"]], S.RESOLUTION[v["mode"]], measured=measured, advice=notes, is_main_production=v["mode"] in ("main", "sample"), is_sample=v["mode"] == "sample", is_clip=clip, is_long=main and prod["pack"].get("long") is True, voice_narrated=sync[0], music_present=a["lufs"] > -40, translation_status={k: "ok" if all(x.get(k) for x in v["lines"]) else "incomplete" for k in ("ur", "en", "hi")}, category_title=category, production_id=prod["production_id"], render_engine="blender_3d" if len(real) == len(r["render"]) else "unverified", data_graphics_present=bool(shown), cinematic_3d_verified=len(real) == len(r["render"]), blender_chapters_rendered=max(1, len(shots)) if len(real) == len(r["render"]) else 0, total_chapters=max(1, len(shots)))
 
 
 def verify_url(url: str, size: int) -> None:
