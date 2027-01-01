@@ -657,6 +657,12 @@
       },
       "48": {
         "views": 5
+      },
+      "72": {
+        "views": 5,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
       }
     },
     "doc2-20261227-hidden-world-e326a727-short-02|tiktok": {
@@ -1213,7 +1219,7 @@
         "likes": 1,
         "comments": 6,
         "shares": null,
-        "watch_minutes": 38.7,
+        "watch_minutes": 38.800000000000004,
         "followers": 1020
       }
     }
