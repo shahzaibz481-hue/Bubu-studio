@@ -1,0 +1,823 @@
+{
+  "id": "the-1996-mount-everest-tragedy",
+  "subject": "1996 Mount Everest disaster",
+  "category_slug": "hidden-world-geography",
+  "title_en": "The 1996 Mount Everest Tragedy",
+  "title_hi": "माउंट एवरेस्ट की वो खौफनाक दास्तान जिसे दुनिया भूल गई!",
+  "summary_en": "This documentary explores the deadliest climbing season on Everest, detailing the commercialization of the mountain and the tragic loss of life. It follows the harrowing struggle of climbers caught in a blizzard and the moral dilemmas faced by guides and clients.",
+  "keywords": [
+    "1996 Mount Everest disaster",
+    "1996 Mount Everest disaster",
+    "Everest climbing tragedy",
+    "commercialization of Everest",
+    "mountain climbing documentary",
+    "Anatoli Boukreev",
+    "high altitude survival"
+  ],
+  "sources": [
+    {
+      "id": "wiki",
+      "title": "Wikipedia: 1996 Mount Everest disaster",
+      "url": "https://en.wikipedia.org/wiki/1996_Mount_Everest_disaster"
+    },
+    {
+      "id": "src1",
+      "title": "nationalgeographic.com: Explorers’ Last Words and Technology: From Robert Falcon Scott to Rob Hall | National Geographic",
+      "url": "https://www.nationalgeographic.com/adventure/article/explorers-last-words-and-technology-from-robert-falcon-scott-to-rob-hall"
+    }
+  ],
+  "facts": [
+    {
+      "claim": "Twelve people died in a single season trying to reach the summit.",
+      "quote": "Over that season, 12 people died trying to reach the summit.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "If they ran out of air, the bodies and minds would quickly deteriorate.",
+      "quote": "the body and mind quickly deteriorate due to lack of oxygen",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "They waited for one hour while the guides installed the ropes.",
+      "quote": "forced to wait an hour while the guides installed the ropes",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Thirty-three climbers were attempting the summit on the same day.",
+      "quote": "some 33 climbers were attempting the summit on the same day",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Hutchison, Kasischke, and Taske turned back because they feared their oxygen would run out.",
+      "quote": "feared they would run out of supplementary oxygen due to the delays",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Anatoli Boukreev descended from the summit to reach Camp IV.",
+      "quote": "Boukreev's reasons for descending ahead of his clients are disputed.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "He left his client Martin Adams behind on the mountain slope.",
+      "quote": "Initially, Boukreev said he was going down with client Martin Adams, but later descended faster and left Adams behind.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The weather turned into a blizzard on the southwest face of Everest.",
+      "quote": "The worsening weather began causing difficulties for the descending team members.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Snow buried the fixed ropes and erased the trail back to Camp IV.",
+      "quote": "The blizzard on the southwest face of Everest was reducing visibility, burying the fixed ropes, and obliterating the trail",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Fischer and Lopsang Jangbu Sherpa could not descend below the Balcony.",
+      "quote": "Fischer, helped by Lopsang Jangbu Sherpa, was unable to descend below the Balcony",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Two groups of climbers wandered into the storm until they could not walk.",
+      "quote": "The climbers were exhausted and considered a rescue effort suicidal.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Near midnight, the blizzard cleared just enough for the group to see Camp IV.",
+      "quote": "Near midnight, the blizzard cleared sufficiently for the group still on the mountain to see Camp IV",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "They gave Boukreev the approximate locations of the still-stranded climbers above.",
+      "quote": "They gave Boukreev the approximate locations of the still-stranded climbers above.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Madsen and Fox remained on the mountain with the group to shout for the rescuers.",
+      "quote": "Madsen and Fox had remained on the mountain with the group in order to shout for the rescuers.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Boukreev left the camp three times and spent most of the night attempting to find the stranded climbers.",
+      "quote": "Boukreev, alone, left the camp three times and spent most of the night attempting to find the stranded climbers.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Ice choked his oxygen mask, so he could not breathe the oxygen.",
+      "quote": "Hall was not breathing bottled oxygen because his regulator was too choked with ice.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Frostbite froze his hands, making it difficult to traverse the fixed ropes.",
+      "quote": "his frostbitten hands and feet were making it difficult to traverse the fixed ropes.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "He asked them to call his pregnant wife, Jan Arnold, on the satellite phone.",
+      "quote": "asking them to call his pregnant wife, Jan Arnold, on the satellite phone.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Then he froze to death in his sleep.",
+      "quote": "Shortly thereafter, he froze to death in his sleep.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Clear thought is impossible at 29,000 feet.",
+      "quote": "lucid thought is all but impossible at 29,000 feet.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Three percent of climbers who go above the base camp will die.",
+      "quote": "fatality rate in 1996 and previous years of three percent",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    }
+  ],
+  "chapters": [
+    {
+      "key": "c1",
+      "title_en": "The Death Zone",
+      "lines": [
+        {
+          "ur": "صرف ایک season میں، summit تک پہنچنے کی کوشش میں بارہ لوگ مارے گئے۔",
+          "hi": "सिर्फ़ एक सीजन में, समिट तक पहुंचने की कोशिश में बारह लोग मारे गए।",
+          "en": "Twelve people died in a single season trying to reach the summit."
+        },
+        {
+          "ur": "لیکن انیس سو چھیانوے کا disaster Everest کا سب سے خطرناک season بن گیا، جب تک کہ دو ہزار پندرہ میں ایک بڑا earthquake نہیں آیا۔",
+          "hi": "लेकिन उन्नीस सौ छियानवे का डिजास्टर एवरेस्ट का सबसे ख़तरनाक सीजन बन गया, जब तक कि दो हज़ार पंद्रह में एक बड़ा अर्थक्वेक नहीं आया।",
+          "en": "But the 1996 disaster became the deadliest season on Everest until a massive earthquake struck in 2015."
+        },
+        {
+          "ur": "Survivors نے Everest کے commercialisation کے بارے میں لکھا اور یہ بھی کہ اس disaster کے لیے ذمہ دار کون تھا۔",
+          "hi": "सर्वाइवर्स ने एवरेस्ट के कमर्शियलाइजेशन के बारे में लिखा और ये भी कि इस डिजास्टर के लिए ज़िम्मेदार कौन था।",
+          "en": "The survivors wrote about the commercialisation of Everest and who was at fault for the disaster."
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "mountains",
+          "cam": 0,
+          "weight": 1.2,
+          "params": {
+            "style": "volcano"
+          }
+        },
+        {
+          "scene": "mountains",
+          "cam": 1,
+          "weight": 1.0999999999999999,
+          "params": {
+            "style": "polar"
+          }
+        },
+        {
+          "scene": "archive",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c2",
+      "title_en": "The Death Zone Plan",
+      "lines": [
+        {
+          "ur": "Hall اور Fischer نے plan بنایا تھا کہ وہ اپنے clients کو Everest کے اوپر پہنچا دیں۔",
+          "hi": "हॉल और फिशर ने प्लान बनाया था कि वो अपने क्लाइंट्स को एवरेस्ट के ऊपर पहुंचा दें।",
+          "en": "Hall and Fischer planned to put their clients on top of Everest."
+        },
+        {
+          "ur": "تینتیس لوگ high camp سے summit کی طرف چڑھنے کے لیے نکل گئے۔",
+          "hi": "तैंतीस लोग हाई कैंप से समिट की तरफ़ चढ़ने के लिए निकल गए।",
+          "en": "Thirty-three people left the high camp to climb toward the summit."
+        },
+        {
+          "ur": "ان میں سے بیس لوگ guides اور وہ clients تھے جنہیں extra oxygen کی ضرورت تھی۔",
+          "hi": "उनमें से बीस लोग गाइड्स और वो क्लाइंट्स थे जिन्हें एक्स्ट्रा ऑक्सीजन की ज़रूरत थी।",
+          "en": "Twenty of them were guides and clients who needed extra oxygen."
+        },
+        {
+          "ur": "ہر climber کے پاس thin air میں سانس لینے کے لیے دو oxygen tanks تھے۔",
+          "hi": "हर क्लाइंबर के पास थिन एयर में सांस लेने के लिए दो ऑक्सीजन टैंक थे।",
+          "en": "Each climber carried two oxygen tanks to breathe in the thin air."
+        },
+        {
+          "ur": "وہ پہلی bottle کو high South Summit پر چھوڑ دینگے۔",
+          "hi": "वो पहली बॉटल को हाई साउथ समिट पर छोड़ देंगे।",
+          "en": "They would discard the first bottle at the high South Summit."
+        },
+        {
+          "ur": "Sherpas نے ان کے لیے وہاں اور bottles چھوڑ دی تھیں تاکہ وہ نیچے آتے وقت use کر سکیں۔",
+          "hi": "शेरपस ने उनके लिए वहां और बॉटल्स छोड़ दी थीं ताकि वो नीचे आते वक़्त यूज़ कर सकें।",
+          "en": "Sherpas left more bottles there for them to use on the way down."
+        },
+        {
+          "ur": "اگر ان کی air ختم ہو جاتی، تو ان کے جسم اور دماغ بہت جلدی خراب ہونے لگتے۔",
+          "hi": "अगर उनकी एयर ख़त्म हो जाती, तो उनके जिस्म और दिमाग बहुत जल्दी ख़राब होने लगते।",
+          "en": "If they ran out of air, the bodies and minds would quickly deteriorate."
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "mountains",
+          "cam": 2,
+          "weight": 1.2,
+          "params": {
+            "style": "polar"
+          }
+        },
+        {
+          "scene": "mountains",
+          "cam": 3,
+          "weight": 1.0999999999999999,
+          "params": {
+            "style": "volcano"
+          }
+        },
+        {
+          "scene": "globe",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c3",
+      "title_en": "The Bottleneck at the Hillary Step",
+      "lines": [
+        {
+          "ur": "Climbers Balcony تک تو پہنچ گئے، لیکن انہیں پتا چلا کہ fixed ropes ابھی تک لگائے نہیں گئے تھے۔",
+          "hi": "क्लाइंबर्स बैलकनी तक तो पहुंच गए, लेकिन उन्हें पता चला कि फिक्स्ड रोप्स अभी तक लगाए नहीं गए थे।",
+          "en": "The climbers reached the Balcony but found the fixed ropes were not yet set."
+        },
+        {
+          "ur": "Guides جب تک ropes لگا رہے تھے، وہ لوگ ایک hour انتظار کرتے رہے۔",
+          "hi": "गाइड्स जब तक रोप्स लगा रहे थे, वो लोग एक आवर इंतज़ार करते रहे।",
+          "en": "They waited for one hour while the guides installed the ropes."
+        },
+        {
+          "ur": "اسی دن تینتیس climbers summit کی کوشش کر رہے تھے۔",
+          "hi": "उसी दिन तैंतीस क्लाइंबर्स समिट की कोशिश कर रहे थे।",
+          "en": "Thirty-three climbers were attempting the summit on the same day."
+        },
+        {
+          "ur": "Hutchison، Kasischke، اور Taske واپس مڑ گئے کیونکہ انہیں ڈر تھا کہ ان کی oxygen ختم ہو جائےگی۔",
+          "hi": "हचिसन, कासिश्के, और टास्के वापस मुड़ गए क्योंकि उन्हें डर था कि उनकी ऑक्सीजन ख़त्म हो जाएगी।",
+          "en": "Hutchison, Kasischke, and Taske turned back because they feared their oxygen would run out."
+        },
+        {
+          "ur": "Anatoli Boukreev سب سے پہلے summit پر پہنچے، وہ اپنے پھیپھڑوں میں کوئی extra oxygen لیے بنا پہنچے۔",
+          "hi": "अनातोली बुकरीव सबसे पहले समिट पर पहुंचे, वो अपने फेफड़ों में कोई एक्स्ट्रा ऑक्सीजन लिए बिना पहुंचे।",
+          "en": "Anatoli Boukreev reached the summit first without any extra oxygen in his lungs."
+        },
+        {
+          "ur": "پندرہ:صفر بجے برف گرنے لگی اور روشنی کم ہونے لگی۔",
+          "hi": "पंद्रह:शून्य बजे बर्फ़ गिरने लगी और रोशनी कम होने लगी।",
+          "en": "At 15:00, snow started to fall and the light was diminishing."
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "mountains",
+          "cam": 4,
+          "weight": 1.2,
+          "params": {
+            "style": "volcano"
+          }
+        },
+        {
+          "scene": "mountains",
+          "cam": 5,
+          "weight": 1.0999999999999999,
+          "params": {
+            "style": "polar"
+          }
+        },
+        {
+          "scene": "ocean_ship",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c4",
+      "title_en": "The Whiteout Begins",
+      "lines": [
+        {
+          "ur": "Anatoli Boukreev summit سے نیچے اترا تاکہ Camp IV تک پہنچ سکے۔",
+          "hi": "अनातोली बुकरीव समिट से नीचे उतरा ताकि कैंप आई वी तक पहुंच सके।",
+          "en": "Anatoli Boukreev descended from the summit to reach Camp IV."
+        },
+        {
+          "ur": "اس نے اپنے client Martin Adams کو پہاڑ کی ڈھلوان پر پیچھے چھوڑ دیا۔",
+          "hi": "उसने अपने क्लाइंट मार्टिन एडम्स को पहाड़ की ढलान पर पीछे छोड़ दिया।",
+          "en": "He left his client Martin Adams behind on the mountain slope."
+        },
+        {
+          "ur": "Everest کے southwest face پر موسم ایک دم سے برفیلے طوفان میں بدل گیا۔",
+          "hi": "एवरेस्ट के साउथवेस्ट फेस पर मौसम एकदम से बर्फ़ीले तूफ़ान में बदल गया।",
+          "en": "The weather turned into a blizzard on the southwest face of Everest."
+        },
+        {
+          "ur": "برف نے fixed ropes کو دبا دیا اور Camp IV واپس جانے والا راستہ مٹا دیا۔",
+          "hi": "बर्फ़ ने फिक्स्ड रोप्स को दबा दिया और कैंप आई वी वापस जाने वाला रास्ता मिटा दिया।",
+          "en": "Snow buried the fixed ropes and erased the trail back to Camp IV."
+        },
+        {
+          "ur": "Fischer اور Lopsang Jangbu Sherpa Balcony سے نیچے نہیں اتر پائے۔",
+          "hi": "फिशर और लोपसांग जांगबू शेरपा बैलकनी से नीचे नहीं उतर पाए।",
+          "en": "Fischer and Lopsang Jangbu Sherpa could not descend below the Balcony."
+        },
+        {
+          "ur": "Climbers کے دو groups طوفان میں بھٹکتے رہے جب تک کہ وہ چل ہی نہیں پائے۔",
+          "hi": "क्लाइंबर्स के दो ग्रुप्स तूफ़ान में भटकते रहे जब तक कि वो चल ही नहीं पाए।",
+          "en": "Two groups of climbers wandered into the storm until they could not walk."
+        },
+        {
+          "ur": "Hall نے South Col سے radio پر مدد کے لیے آواز دی۔",
+          "hi": "हॉल ने साउथ कोल से रेडियो पर मदद के लिए आवाज़ दी।",
+          "en": "Hall radioed for help from the South Col."
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "mountains",
+          "cam": 6,
+          "weight": 1.2,
+          "params": {
+            "style": "polar"
+          }
+        },
+        {
+          "scene": "bars",
+          "cam": 0,
+          "weight": 1.5,
+          "params": {
+            "title": "Climber Statistics",
+            "values": [
+              12,
+              33
+            ],
+            "labels": [
+              "Deaths",
+              "Attempting Climbers"
+            ],
+            "unit": ""
+          }
+        },
+        {
+          "scene": "desert_pyramid",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c5",
+      "title_en": "The Midnight Rescue",
+      "lines": [
+        {
+          "ur": "آدھی رات کے قریب، blizzard تھوڑا سا صاف ہوا تاکہ group Camp IV دیکھ سکے۔",
+          "hi": "आधी रात के क़रीब, ब्लिज़र्ड थोड़ा सा साफ़ हुआ ताकि ग्रुप कैंप आई वी देख सके।",
+          "en": "Near midnight, the blizzard cleared just enough for the group to see Camp IV."
+        },
+        {
+          "ur": "Beidleman، Groom، Schoening، اور Gammelgaard مدد ڈھونڈنے کے لیے نکلے اور چار سو meters دور Camp IV پہنچ گئے۔",
+          "hi": "बीडलमैन, ग्रूम, शोनिंग, और गैमेलगार्ड मदद ढूंढने के लिए निकले और चार सौ मीटर्स दूर कैंप आई वी पहुंच गए।",
+          "en": "Beidleman, Groom, Schoening, and Gammelgaard set off to find help and reached Camp IV, some 400 meters distant."
+        },
+        {
+          "ur": "انہوں نے Boukreev کو اوپر پھنسے ہوئے climbers کی اندازنی locations بتائیں۔",
+          "hi": "उन्होंने बुकरीव को ऊपर फंसे हुए क्लाइंबर्स की अंदाज़नी लोकेशन्स बताईं।",
+          "en": "They gave Boukreev the approximate locations of the still-stranded climbers above."
+        },
+        {
+          "ur": "Madsen اور Fox rescuers کے لیے چلانے کے لیے group کے ساتھ پہاڑ پر ہی رک گئے۔",
+          "hi": "मैडसन और फॉक्स रेस्क्यूअर्स के लिए चिल्लाने के लिए ग्रुप के साथ पहाड़ पर ही रुक गए।",
+          "en": "Madsen and Fox remained on the mountain with the group to shout for the rescuers."
+        },
+        {
+          "ur": "سارے climbers اتنے تھک چکے تھے کہ وہ دوبارہ کوشش نہیں کر سکتے تھے، لیکن Beck Weathers دور چلا گیا اور storm میں غائب ہو گیا۔",
+          "hi": "सारे क्लाइंबर्स इतने थक चुके थे कि वो दोबारा कोशिश नहीं कर सकते थे, लेकिन बेक वेदर्स दूर चला गया और स्टॉर्म में ग़ायब हो गया।",
+          "en": "All of the climbers were too exhausted to make another attempt, but Beck Weathers had walked away and disappeared into the storm."
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "mountains",
+          "cam": 8,
+          "weight": 1.2,
+          "params": {
+            "style": "volcano"
+          }
+        },
+        {
+          "scene": "timeline",
+          "cam": 0,
+          "weight": 1.5,
+          "params": {
+            "events": [
+              {
+                "when": "1996",
+                "label": "Everest disaster occurs"
+              },
+              {
+                "when": "1997",
+                "label": "Into Thin Air published"
+              },
+              {
+                "when": "1998",
+                "label": "Everest IMAX film"
+              },
+              {
+                "when": "2025",
+                "label": "Himalayan Database update"
+              }
+            ]
+          }
+        },
+        {
+          "scene": "excavation",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c6",
+      "title_en": "The Final Radio",
+      "lines": [
+        {
+          "ur": "اس نے انہیں بتایا کہ Hansen جا چکا ہے اور Harris لاپتہ ہے۔",
+          "hi": "उसने उन्हें बताया कि हेंसन जा चुका है और हैरिस लापता है।",
+          "en": "He told them Hansen was gone and Harris was missing."
+        },
+        {
+          "ur": "برف کی وجہ سے اس کا oxygen mask جام ہو گیا، تو وہ oxygen لے ہی نہیں پا رہا تھا۔",
+          "hi": "बर्फ़ की वजह से उसका ऑक्सीजन मास्क जाम हो गया, तो वो ऑक्सीजन ले ही नहीं पा रहा था।",
+          "en": "Ice choked his oxygen mask, so he could not breathe the oxygen."
+        },
+        {
+          "ur": "ہاتھوں میں frostbite کی وجہ سے وہ جم گئے تھے، اسلئے fixed ropes پر چلنا مشکل ہو رہا تھا۔",
+          "hi": "हाथों में फ्रॉस्टबाइट की वजह से वो जम गए थे, इसलिए फिक्स्ड रोप्स पर चलना मुश्किल हो रहा था।",
+          "en": "Frostbite froze his hands, making it difficult to traverse the fixed ropes."
+        },
+        {
+          "ur": "اس نے ان سے کہا کہ satellite phone پر اس کی pregnant بیوی، Jan Arnold، کو call کر دیں۔",
+          "hi": "उसने उनसे कहा कि सैटेलाइट फ़ोन पर उसकी प्रेग्नेंट बीवी, जैन आर्नोल्ड, को कॉल कर दें।",
+          "en": "He asked them to call his pregnant wife, Jan Arnold, on the satellite phone."
+        },
+        {
+          "ur": "اس نے اپنے بچے کے لیے ایک نام چنا اور اسے آرام سے سونے کو کہا۔",
+          "hi": "उसने अपने बच्चे के लिए एक नाम चुना और उसे आराम से सोने को कहा।",
+          "en": "He chose a name for their child and told her to sleep well."
+        },
+        {
+          "ur": "پھر وہ سوتے-سوتے ہی جم کر مر گیا۔",
+          "hi": "फिर वो सोते-सोते ही जम कर मर गया।",
+          "en": "Then he froze to death in his sleep."
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "mountains",
+          "cam": 10,
+          "weight": 1.2,
+          "params": {
+            "style": "polar"
+          }
+        },
+        {
+          "scene": "mountains",
+          "cam": 11,
+          "weight": 1.0999999999999999,
+          "params": {
+            "style": "volcano"
+          }
+        },
+        {
+          "scene": "archive",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c7",
+      "title_en": "The Thin Air",
+      "lines": [
+        {
+          "ur": "Hall اور Fischer دوپہر دو:صفر بجے summit پر نہیں تھے۔",
+          "hi": "हॉल और फिशर दोपहर दो:शून्य बजे समिट पर नहीं थे।",
+          "en": "Hall and Fischer were not at the summit at 2:00 p.m."
+        },
+        {
+          "ur": "پہاڑ کی اتنی اونچائی پر کسی کو واپس موڑنا بہت مشکل ہوتا ہے۔",
+          "hi": "पहाड़ की इतनी ऊंचाई पर किसी को वापस मोड़ना बहुत मुश्किल होता है।",
+          "en": "It is very difficult to turn someone around high on the mountain."
+        },
+        {
+          "ur": "اگر کسی client کو لگے کہ summit پاس ہے اور وہ وہاں پہنچنے کے لیے ضدی ہوں، تو وہ آپ کے منہ پر ہنسیں گے اور آگے بڑھتے رہینگے۔",
+          "hi": "अगर किसी क्लाइंट को लगे कि समिट पास है और वो वहां पहुंचने के लिए ज़िद्दी हों, तो वो आपके मुंह पर हंसेंगे और आगे बढ़ते रहेंगे।",
+          "en": "If a client sees that the summit is close and they are dead-set on getting there, they will laugh in your face and keep going."
+        },
+        {
+          "ur": "انتیس ہزار feet پر صاف سوچنا ناممکن ہے۔",
+          "hi": "उनतीस हज़ार फ़ीट पर साफ़ सोचना नामुमकिन है।",
+          "en": "Clear thought is impossible at 29,000 feet."
+        },
+        {
+          "ur": "base camp سے اوپر جانے والے تین percent climbers مر جاتے ہیں۔",
+          "hi": "बेस कैंप से ऊपर जाने वाले तीन परसेंट क्लाइंबर्स मर जाते हैं।",
+          "en": "Three percent of climbers who go above the base camp will die."
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "mountains",
+          "cam": 12,
+          "weight": 1.2,
+          "params": {
+            "style": "volcano"
+          }
+        },
+        {
+          "scene": "mountains",
+          "cam": 13,
+          "weight": 1.0999999999999999,
+          "params": {
+            "style": "polar"
+          }
+        },
+        {
+          "scene": "globe",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    }
+  ],
+  "shorts": [
+    {
+      "slug": "the-deadly-price-of-reaching-the-summit",
+      "title_en": "The Deadly Price of Reaching the Summit",
+      "lines": [
+        {
+          "ur": "اسی دن تینتیس climbers نے Mount Everest کی چوٹی پر پہنچنے کی کوشش کی۔",
+          "hi": "उसी दिन तैंतीस क्लाइंबर्स ने माउंट एवरेस्ट की चोटी पर पहुंचने की कोशिश की।",
+          "en": "Thirty-three climbers attempted to reach the summit of Mount Everest on the same day."
+        },
+        {
+          "ur": "تینتیس climbers ایک line میں چوٹی کی طرف بڑھے۔",
+          "hi": "तैंतीस क्लाइंबर्स एक लाइन में चोटी की तरफ़ बढ़े।",
+          "en": "Thirty-three climbers moved toward the peak in a line."
+        },
+        {
+          "ur": "Hall اور Fischer نے group کو high South Summit کی طرف lead کیا۔",
+          "hi": "हॉल और फिशर ने ग्रुप को हाई साउथ समिट की तरफ़ लेड किया।",
+          "en": "Hall and Fischer led the group toward the high South Summit."
+        },
+        {
+          "ur": "ہر climber نے کم oxygen والی ہوا میں سانس لینے کے لیے دو oxygen tanks ساتھ رکھے۔",
+          "hi": "हर क्लाइंबर ने कम ऑक्सीजन वाली हवा में सांस लेने के लिए दो ऑक्सीजन टैंक साथ रखे।",
+          "en": "Each climber carried two oxygen tanks to breathe in the thin air."
+        },
+        {
+          "ur": "Guides جب ropes لگا رہے تھے، تب وہ Balcony پر ایک hour انتظار کرتے رہے۔",
+          "hi": "गाइड्स जब रोप्स लगा रहे थे, तब वो बैलकनी पर एक आवर इंतज़ार करते रहे।",
+          "en": "They waited one hour at the Balcony while the guides set ropes."
+        },
+        {
+          "ur": "پھر برف گرنے لگی اور روشنی کم ہونے لگی۔",
+          "hi": "फिर बर्फ़ गिरने लगी और रोशनी कम होने लगी।",
+          "en": "Then snow began to fall and the light started to fade."
+        },
+        {
+          "ur": "blizzard نے ropes کو دبا دیا اور camp واپس جانے کا راستہ مٹا دیا۔",
+          "hi": "ब्लिज़र्ड ने रोप्स को दबा दिया और कैंप वापस जाने का रास्ता मिटा दिया।",
+          "en": "The blizzard buried the ropes and erased the trail back to camp."
+        },
+        {
+          "ur": "Hutchison، Kasischke، اور Taske واپس مڑ گئے کیونکہ انہیں ڈر تھا کہ ان کی oxygen ختم ہو جائےگی۔",
+          "hi": "हचिसन, कासिश्के, और टास्के वापस मुड़ गए क्योंकि उन्हें डर था कि उनकी ऑक्सीजन ख़त्म हो जाएगी।",
+          "en": "Hutchison, Kasischke, and Taske turned back because they feared their oxygen would run out."
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "mountains",
+          "cam": 14,
+          "weight": 1.0,
+          "params": {
+            "style": "polar"
+          }
+        },
+        {
+          "scene": "mountains",
+          "cam": 15,
+          "weight": 1.0,
+          "params": {
+            "style": "volcano"
+          }
+        },
+        {
+          "scene": "mountains",
+          "cam": 16,
+          "weight": 1.0,
+          "params": {
+            "style": "polar"
+          }
+        },
+        {
+          "scene": "ocean_ship",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "slug": "the-last-words-of-a-frozen-climber",
+      "title_en": "The Last Words of a Frozen Climber",
+      "lines": [
+        {
+          "ur": "Everest پر ایک خوفناک برپھیلا طوفان آیا اور climbers پھنس گئے، اور survivors نے اس حادثے کے بارے میں لکھا۔",
+          "hi": "एवरेस्ट पर एक ख़ौफ़नाक बर्फीला तूफ़ान आया और क्लाइंबर्स फंस गए, और सर्वाइवर्स ने इस हादसे के बारे में लिखा।",
+          "en": "A blizzard trapped climbers on Everest and the survivors wrote about the disaster."
+        },
+        {
+          "ur": "برف نے fixed ropes کو ڈھنک دیا اور Camp IV واپس جانے والا راستہ مٹا دیا۔",
+          "hi": "बर्फ़ ने फिक्स्ड रोप्स को ढंक दिया और कैंप आई वी वापस जाने वाला रास्ता मिटा दिया।",
+          "en": "Snow buried the fixed ropes and erased the trail back to Camp IV."
+        },
+        {
+          "ur": "Beck Weathers oxygen نہیں لے پا رہا تھا کیونکہ برف کی وجہ سے اس کا mask جام ہو گیا تھا۔",
+          "hi": "बेक वेदर्स ऑक्सीजन नहीं ले पा रहा था क्योंकि बर्फ़ की वजह से उसका मास्क जाम हो गया था।",
+          "en": "Beck Weathers could not breathe the oxygen because ice choked his mask."
+        },
+        {
+          "ur": "ٹھنڈ کی وجہ سے اس کے ہاتھ جم گئے تھے، جس سے fixed ropes پر چلنا مشکل ہو گیا۔",
+          "hi": "ठंड की वजह से उसके हाथ जम गए थे, जिससे फिक्स्ड रोप्स पर चलना मुश्किल हो गया।",
+          "en": "Frostbite froze his hands, making it difficult to traverse the fixed ropes."
+        },
+        {
+          "ur": "اس نے اپنی pregnant پتنی کو call کرنے کے لیے satellite phone نکالا۔",
+          "hi": "उसने अपनी प्रेग्नेंट पत्नी को कॉल करने के लिए सैटेलाइट फ़ोन निकाला।",
+          "en": "He pulled out a satellite phone to call his pregnant wife."
+        },
+        {
+          "ur": "اس نے اسے اچھی طرح سونے کو کہا اور اپنے بچے کے لیے ایک نام چنا۔",
+          "hi": "उसने उसे अच्छी तरह सोने को कहा और अपने बच्चे के लिए एक नाम चुना।",
+          "en": "He told her to sleep well and chose a name for their child."
+        },
+        {
+          "ur": "پھر وہ سوتے-سوتے ہی ٹھنڈ سے مر گیا۔",
+          "hi": "फिर वो सोते-सोते ही ठंड से मर गया।",
+          "en": "Then he froze to death in his sleep."
+        },
+        {
+          "ur": "Anatoli Boukreev summit سے نیچے اترا تاکہ Camp IV تک پہنچ سکے۔",
+          "hi": "अनातोली बुकरीव समिट से नीचे उतरा ताकि कैंप आई वी तक पहुंच सके।",
+          "en": "Anatoli Boukreev descended from the summit to reach Camp IV."
+        },
+        {
+          "ur": "کیا انسان کا دماغ انتیس ہزار feet کی اونچائی پر صاف رہ سکتا ہے؟",
+          "hi": "क्या इंसान का दिमाग उनतीस हज़ार फ़ीट की ऊंचाई पर साफ़ रह सकता है?",
+          "en": "Can a human mind stay clear at 29,000 feet?"
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "mountains",
+          "cam": 17,
+          "weight": 1.0,
+          "params": {
+            "style": "volcano"
+          }
+        },
+        {
+          "scene": "mountains",
+          "cam": 18,
+          "weight": 1.0,
+          "params": {
+            "style": "polar"
+          }
+        },
+        {
+          "scene": "mountains",
+          "cam": 19,
+          "weight": 1.0,
+          "params": {
+            "style": "volcano"
+          }
+        },
+        {
+          "scene": "excavation",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    }
+  ],
+  "origin": "local_model"
+}
