@@ -18,7 +18,7 @@ LANDS = (          # the first whose words are found in this moment, then in the
     ("field", r"\bfields?\b|\bfarm\w*|\bwheat\b|\bgrass\b|\bvillage\b|\bland\b|\briver\b|countryside"),
 )
 ACTS = (("burn", r"\bon fire\b|\bburn(ed|t|ing|s)?\b|\bflames?\b|\bcaught fire\b|\bfire (broke|spread)"), ("explode", r"\bexplo(ded|des|sion)\b|\bblew up\b|\bblast\b|\bbomb (fell|went)"), ("shoot", r"\bfired\b|\bfiring\b|\bshots?\b|\bshooting\b|\bbullets?\b"), ("sink", r"\bsank\b|\bsinking\b|\bsinks?\b|went down|going down"), ("run", r"\bran\b|\brun(s|ning)?\b|\bescaped?\b|\bfled\b|\bchas(e|ed|ing)\b|\bcoming\b|\bcame\b|\brushed\b|\bspeed"))
-GENERAL = {"clock", "meeting", "telephone", "crates", "columns_building", "newspapers", "chart", "house", "crowd", "banknotes"}          # fit many stories: each at most three times in a film
+GENERAL = {"clock", "meeting", "telephone", "crates", "columns_building", "newspapers", "chart", "house", "crowd", "banknotes"}          # fit many stories: each at most seven views in a film
 OUTSIDE = {"sea": "ocean_ship", "snow": "mountains", "hills": "mountains", "desert": "mountains", "mine": "salt_mine"}          # which sound of a place belongs to this land
 ALIVE = {"run", "walk", "march", "swim"}
 
@@ -60,7 +60,7 @@ def told(words: str, chapter: str, film: str) -> dict[str, Any] | None:
     else:
         land = "street" if kind == "street" else land if land != "sea" or kind == "air" else "field"; land = "hills" if land == "mine" and main not in ("miner", "crates", "bomb", "film_camera", "crowd") else land
         rest = [n for n in rest if x[n]["where"] not in ("table", "room", "sea", "street", "air")]
-    act = next((a for a, rule in ACTS if re.search(rule, words, re.I)), ""); act = "" if act == "shoot" and main not in ("machine_gun", "soldier", "emu") and "machine_gun" not in rest else act
+    act = next((a for a, rule in ACTS if re.search(rule, words, re.I)), ""); act = "" if act == "sink" and land != "sea" or act == "shoot" and main not in ("machine_gun", "soldier", "emu") and "machine_gun" not in rest else act
     return {"land": land, "things": [main, *rest][:3], **({"act": act} if act else {}), "year": year}
 
 

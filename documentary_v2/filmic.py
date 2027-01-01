@@ -125,7 +125,7 @@ def own_set(words: str, near: str, film: str, stock: dict[str, Any], used: dict[
         if not stay or run >= 3: return None
         new = {k: v for k, v in before["params"].items() if k in ("land", "things", "act", "year")}
     main = new["things"][0]; seen = [x["cam"] for x in out if x["scene"] == "story_set" and x["params"]["things"][0] == main]
-    if len(seen) >= (3 if main in story_set.GENERAL else 14): return None
+    if len(seen) >= (7 if main in story_set.GENERAL else 14): return None
     last = before["cam"] if stay else None; cam = min((c for c in range(5) if c != last), key=lambda c: (seen.count(c), c))
     return {"cam": cam, "params": new}
 

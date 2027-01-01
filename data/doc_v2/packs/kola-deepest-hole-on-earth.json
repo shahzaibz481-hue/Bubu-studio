@@ -1,0 +1,770 @@
+{
+ "id": "kola-deepest-hole-on-earth",
+ "priority": 2,
+ "category_slug": "science-universe",
+ "title_en": "The Deepest Hole on Earth Is Under a Rusty Lid",
+ "title_hi": "दुनिया का सबसे गहरा सुराख़: नीचे क्या मिला?",
+ "subject": "Kola Superdeep Borehole",
+ "summary_en": "For more than twenty years Soviet scientists drilled straight down into the Earth, deeper than the ocean's deepest point. The rock was not what the books had said, and the heat stopped them at twelve kilometres.",
+ "keywords": [
+  "Kola Superdeep Borehole",
+  "deepest hole on earth",
+  "Soviet science",
+  "Earth crust",
+  "drilling record",
+  "science documentary"
+ ],
+ "origin": "curated",
+ "cast": [],
+ "sources": [
+  {
+   "id": "wiki",
+   "title": "Wikipedia: Kola Superdeep Borehole",
+   "url": "https://en.wikipedia.org/wiki/Kola_Superdeep_Borehole"
+  },
+  {
+   "id": "sciam",
+   "title": "Scientific American: How Deep Is the Deepest Hole in the World?",
+   "url": "https://www.scientificamerican.com/article/how-deep-is-the-deepest-hole-in-the-world/"
+  }
+ ],
+ "facts": [
+  {
+   "claim": "It is the deepest borehole on Earth, 12,262 metres, reached in 1989.",
+   "quote": "attaining a maximum true vertical depth of 12,262 metres (40,230 ft) in 1989",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "Drilling began on 24 May 1970.",
+   "quote": "Drilling at Kola SG-3 began on 24 May 1970",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "It broke the world depth record of 9,583 metres on 6 June 1979.",
+   "quote": "On 6 June 1979, Kola SG-3 broke the world depth record",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "Five kilometres of the drill string twisted off in 1984.",
+   "quote": "section of the drill string twisted off and was left in the hole",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "The expected basalt was never found.",
+   "quote": "the expected basaltic layers at 7 kilometres (4.3 mi) down were never found",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "Microscopic plankton fossils were found six kilometres down.",
+   "quote": "Microscopic plankton fossils were found 6 kilometres",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "Drilling stopped because of 180 degrees of heat.",
+   "quote": "higher-than-expected temperatures of 180 °C (356 °F) in 1992",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "The hole passed about a third of the crust there.",
+   "quote": "about a third of the way through the Baltic Shield of the continental crust",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  }
+ ],
+ "chapters": [
+  {
+   "key": "the-lid",
+   "title_en": "The Lid",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "Russia کے ایک ٹھنڈے کونے میں لوہے کا ایک چھوٹا سا ڈھکن پڑا ہے۔",
+     "hi": "रशिया के एक ठंडे कोने में लोहे का एक छोटा सा ढक्कन पड़ा है।",
+     "en": "In a cold corner of Russia lies a small iron lid."
+    },
+    {
+     "ur": "چوڑائی ایک کھانے کی plate جتنی۔",
+     "hi": "चौड़ाई एक खाने की प्लेट जितनी।",
+     "en": "It is about as wide as a dinner plate."
+    },
+    {
+     "ur": "اس کے نیچے دنیا کا سب سے گہرا سراخ ہے: بارہ ہزار دو سو باسٹھ metre۔",
+     "hi": "इसके नीचे दुनिया का सबसे गहरा सुराख़ है: बारह हज़ार दो सौ बासठ मीटर।",
+     "en": "Under it is the deepest hole on Earth: 12,262 metres."
+    },
+    {
+     "ur": "Everest کو اس میں اتار دیں، تو چوٹی کے اوپر تین kilometre پھر بھی بچ جائیں۔",
+     "hi": "एवरेस्ट को इसमें उतार दें, तो चोटी के ऊपर तीन किलोमीटर फिर भी बच जाएँ।",
+     "en": "Lower Everest into it, and there would still be three kilometres above the top."
+    },
+    {
+     "ur": "انسان نے اسے بیس سال سے زیادہ کھودا۔",
+     "hi": "इंसान ने इसे बीस साल से ज़्यादा खोदा।",
+     "en": "People drilled it for more than twenty years."
+    },
+    {
+     "ur": "پھر ایک دن کام روک دیا گیا، اور سب گھر چلے گئے۔",
+     "hi": "फिर एक दिन काम रोक दिया गया, और सब घर चले गए।",
+     "en": "Then one day the work stopped, and everyone went home."
+    },
+    {
+     "ur": "نیچے ایسا کیا ملا کہ آگے جانا ممکن نہ رہا؟",
+     "hi": "नीचे ऐसा क्या मिला कि आगे जाना मुमकिन न रहा?",
+     "en": "What was down there, that made it impossible to go on?"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "mountains",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "excavation",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "signs",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "the-race-down",
+   "title_en": "The Race Down",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "انیس سو ساٹھ کے بعد America اور Soviet Union چاند کی race میں تھے۔",
+     "hi": "उन्नीस सौ साठ के बाद अमेरिका और सोवियत यूनियन चाँद की रेस में थे।",
+     "en": "In the 1960s America and the Soviet Union were racing to the Moon."
+    },
+    {
+     "ur": "مگر ایک race نیچے کی طرف بھی چل رہی تھی۔",
+     "hi": "मगर एक रेस नीचे की तरफ़ भी चल रही थी।",
+     "en": "But there was also a race going down."
+    },
+    {
+     "ur": "America نے سمندر کے نیچے سراخ شروع کیا۔ پیسے ختم ہوئے، اور انیس سو چھیاسٹھ میں کام بند۔",
+     "hi": "अमेरिका ने समंदर के नीचे सुराख़ शुरू किया। पैसे ख़त्म हुए, और उन्नीस सौ छियासठ में काम बंद।",
+     "en": "America began a hole under the sea. The money was cut, and in 1966 it ended."
+    },
+    {
+     "ur": "Soviet scientists نے Kola کو چنا، Norway کی سرحد کے پاس۔",
+     "hi": "सोवियत साइंटिस्टों ने कोला को चुना, नॉर्वे की सरहद के पास।",
+     "en": "Soviet scientists chose Kola, close to the border with Norway."
+    },
+    {
+     "ur": "چوبیس مئی انیس سو ستر کو drill نے پہلی بار زمین کو چھوا۔",
+     "hi": "चौबीस मई उन्नीस सौ सत्तर को ड्रिल ने पहली बार ज़मीन को छुआ।",
+     "en": "On May 24, 1970 the drill touched the ground for the first time."
+    },
+    {
+     "ur": "ان کا dream تھا پندرہ kilometre۔",
+     "hi": "उनका ड्रीम था पंद्रह किलोमीटर।",
+     "en": "Their dream was fifteen kilometres."
+    },
+    {
+     "ur": "اتنی گہرائی میں پتھر کیسا ہوتا ہے، یہ کسی نے نہیں دیکھا تھا۔",
+     "hi": "इतनी गहराई में पत्थर कैसा होता है, ये किसी ने नहीं देखा था।",
+     "en": "Nobody had ever seen what rock is like at such a depth."
+    }
+   ],
+   "shots": [
+    {
+     "scene": "rocket",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "globe",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "map3d",
+     "cam": 0,
+     "weight": 1.4,
+     "params": {
+      "center": [
+       62.6,
+       34.1
+      ],
+      "span": 23,
+      "markers": [
+       {
+        "label": "Kola borehole",
+        "lat": 69.4,
+        "lon": 30.6,
+        "main": true
+       },
+       {
+        "label": "Moscow",
+        "lat": 55.75,
+        "lon": 37.62
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "key": "the-record",
+   "title_en": "The Record",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "ہر metre پچھلے metre سے سخت تھا۔",
+     "hi": "हर मीटर पिछले मीटर से सख़्त था।",
+     "en": "Every metre took patience."
+    },
+    {
+     "ur": "Drill کا منہ گھس جاتا، تو kilometres لمبا پورا pipe باہر نکالنا پڑتا۔",
+     "hi": "ड्रिल का मुँह घिस जाता, तो किलोमीटर लंबा पूरा पाइप बाहर निकालना पड़ता।",
+     "en": "To change the drill, the whole long pipe had to come up."
+    },
+    {
+     "ur": "چھ جون انیس سو اناسی کو Kola دنیا کا سب سے گہرا سراخ بن گیا۔",
+     "hi": "छह जून उन्नीस सौ उन्नासी को कोला दुनिया का सबसे गहरा सुराख़ बन गया।",
+     "en": "On June 6, 1979 Kola became the deepest hole in the world."
+    },
+    {
+     "ur": "پرانا record America کے پاس تھا: نو ہزار پانچ سو تراسی metre۔",
+     "hi": "पुराना रिकॉर्ड अमेरिका के पास था: नौ हज़ार पाँच सौ तिरासी मीटर।",
+     "en": "The old record was American: 9,583 metres."
+    },
+    {
+     "ur": "Drill رکی نہیں۔ دس kilometre، گیارہ kilometre۔",
+     "hi": "ड्रिल रुकी नहीं। दस किलोमीटर, ग्यारह किलोमीटर।",
+     "en": "The drill did not stop. Ten kilometres, eleven kilometres."
+    },
+    {
+     "ur": "انیس سو تراسی میں وہ بارہ kilometre سے نیچے چلی گئی۔",
+     "hi": "उन्नीस सौ तिरासी में वो बारह किलोमीटर से नीचे चली गई।",
+     "en": "In 1983 it passed twelve kilometres."
+    },
+    {
+     "ur": "پھر مہمان آنے لگے، اور کام ایک سال کے لیے رک گیا۔ شاید یہی غلطی تھی۔",
+     "hi": "फिर मेहमान आने लगे, और काम एक साल के लिए रुक गया। शायद यही ग़लती थी।",
+     "en": "Then visitors came, and work stood still for about a year. That may have been the mistake."
+    }
+   ],
+   "shots": [
+    {
+     "scene": "excavation",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "bars",
+     "cam": 0,
+     "weight": 1.4,
+     "params": {
+      "title": "Depth in metres",
+      "values": [
+       9583,
+       11662,
+       12262
+      ],
+      "labels": [
+       "Oklahoma",
+       "Kola 1982",
+       "Kola 1989"
+      ],
+      "unit": ""
+     }
+    },
+    {
+     "scene": "factory",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "the-wrong-rock",
+   "title_en": "The Wrong Rock",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "کتابوں میں لکھا تھا کہ سات kilometre نیچے پتھر بدل جاتا ہے۔",
+     "hi": "किताबों में लिखा था कि सात किलोमीटर नीचे पत्थर बदल जाता है।",
+     "en": "The books said that seven kilometres down the rock changes."
+    },
+    {
+     "ur": "Granite ختم، اور کالا basalt شروع۔",
+     "hi": "ग्रैनाइट ख़त्म, और काला बेसाल्ट शुरू।",
+     "en": "The granite ends, and black basalt begins."
+    },
+    {
+     "ur": "Drill سات kilometre پر پہنچی، اور granite ہی ملا۔",
+     "hi": "ड्रिल सात किलोमीटर पर पहुँची, और ग्रैनाइट ही मिला।",
+     "en": "The drill reached seven kilometres, and found granite."
+    },
+    {
+     "ur": "آٹھ پر بھی granite۔ دس پر بھی granite۔",
+     "hi": "आठ पर भी ग्रैनाइट। दस पर भी ग्रैनाइट।",
+     "en": "At eight, granite. At ten, granite."
+    },
+    {
+     "ur": "Basalt کبھی آیا ہی نہیں۔ کتاب غلط تھی۔",
+     "hi": "बेसाल्ट कभी आया ही नहीं। किताब ग़लत थी।",
+     "en": "The basalt never came. The prediction was wrong."
+    },
+    {
+     "ur": "پھر ایک اور حیرانی: اتنے نیچے پانی ملا، جو پتھر میں قید تھا۔",
+     "hi": "फिर एक और हैरानी: इतने नीचे पानी मिला, जो पत्थर में क़ैद था।",
+     "en": "Then another surprise: water, trapped deep inside the rock."
+    },
+    {
+     "ur": "اور سب سے عجیب چیز تو scientists کو microscope میں نظر آئی۔",
+     "hi": "और सबसे अजीब चीज़ तो साइंटिस्टों को माइक्रोस्कोप में नज़र आई।",
+     "en": "And the strangest thing of all appeared under a microscope."
+    }
+   ],
+   "shots": [
+    {
+     "scene": "laboratory",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "cave",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "archive",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "life-in-the-stone",
+   "title_en": "Life in the Stone",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "زمین کے چھ kilometre نیچے سے ایک پتھر اوپر آیا۔",
+     "hi": "ज़मीन के छह किलोमीटर नीचे से एक पत्थर ऊपर आया।",
+     "en": "A stone came up from six kilometres below the ground."
+    },
+    {
+     "ur": "اس کے اندر چھوٹے-چھوٹے جانداروں کے نشان تھے۔",
+     "hi": "उसके अंदर छोटे-छोटे जानदारों के निशान थे।",
+     "en": "Inside it were the traces of tiny living things."
+    },
+    {
+     "ur": "Plankton، جو کبھی کسی سمندر میں تیرتے تھے۔",
+     "hi": "प्लैंकटन, जो कभी किसी समंदर में तैरते थे।",
+     "en": "Plankton, which had once floated in a sea."
+    },
+    {
+     "ur": "وہ بال سے بھی باریک تھے، مگر اتنے دباو میں بھی بچے ہوئے تھے۔",
+     "hi": "वो बाल से भी बारीक थे, मगर इतने दबाव में भी बचे हुए थे।",
+     "en": "They could be seen only with a microscope, and they had lasted under all that weight."
+    },
+    {
+     "ur": "کیچڑ جو سراخ سے باہر آتا تھا، وہ ابلتا ہوا لگتا تھا۔",
+     "hi": "कीचड़ जो सुराख़ से बाहर आता था, वो उबलता हुआ लगता था।",
+     "en": "The mud flowing out of the hole seemed to boil."
+    },
+    {
+     "ur": "وہ گرمی سے نہیں، گیس سے تھا: hydrogen۔",
+     "hi": "वो गर्मी से नहीं, गैस से था: हाइड्रोजन।",
+     "en": "It was not heat. It was a gas: hydrogen."
+    },
+    {
+     "ur": "یعنی نیچے کی دنیا خاموش اور مردہ نہیں تھی۔",
+     "hi": "यानी नीचे की दुनिया ख़ामोश और मुर्दा नहीं थी।",
+     "en": "The world below was not as still as people had thought."
+    }
+   ],
+   "shots": [
+    {
+     "scene": "laboratory",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "deep_sea",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "laboratory",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "the-break",
+   "title_en": "The Break",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "ستائیس ستمبر انیس سو چوراسی کو drill پھر سے چلائی گئی۔",
+     "hi": "सत्ताईस सितंबर उन्नीस सौ चौरासी को ड्रिल फिर से चलाई गई।",
+     "en": "On September 27, 1984 the drill was running again."
+    },
+    {
+     "ur": "بارہ ہزار چھیاسٹھ metre پر ایک جھٹکا لگا۔",
+     "hi": "बारह हज़ार छियासठ मीटर पर एक झटका लगा।",
+     "en": "At 12,066 metres came a jolt."
+    },
+    {
+     "ur": "پانچ kilometre لمبا pipe ٹوٹ کر سراخ کے اندر ہی رہ گیا۔",
+     "hi": "पाँच किलोमीटर लंबा पाइप टूटकर सुराख़ के अंदर ही रह गया।",
+     "en": "Five kilometres of pipe twisted off, and stayed in the hole."
+    },
+    {
+     "ur": "اسے نکالنا ممکن نہیں تھا۔ سات kilometre سے نیا راستہ بنانا پڑا۔",
+     "hi": "उसे निकालना मुमकिन नहीं था। सात किलोमीटर से नया रास्ता बनाना पड़ा।",
+     "en": "They had to start a new hole again from seven kilometres."
+    },
+    {
+     "ur": "پانچ سال بعد وہ واپس وہیں پہنچے، اور آگے نکل گئے: بارہ ہزار دو سو باسٹھ metre۔",
+     "hi": "पाँच साल बाद वो वापस वहीं पहुँचे, और आगे निकल गए: बारह हज़ार दो सौ बासठ मीटर।",
+     "en": "Five years later they were back, and went further: 12,262 metres."
+    },
+    {
+     "ur": "اب اصلی دشمن سامنے آیا: گرمی۔",
+     "hi": "अब असली दुश्मन सामने आया: गर्मी।",
+     "en": "Now the real enemy appeared: heat."
+    },
+    {
+     "ur": "وہاں ایک سو اسی degree تھا، سوچ سے کہیں زیادہ۔",
+     "hi": "वहाँ एक सौ अस्सी डिग्री था, सोच से कहीं ज़्यादा।",
+     "en": "It was 180 degrees there, far more than expected."
+    }
+   ],
+   "shots": [
+    {
+     "scene": "excavation",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "factory",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "spacecraft",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "one-third",
+   "title_en": "One Third",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "انیس سو بانوے میں گرمی نے drill روک دی۔ Soviet Union نہیں رہا، اور پھر پیسے بھی نہیں۔",
+     "hi": "उन्नीस सौ बानवे में गर्मी ने ड्रिल रोक दी। सोवियत यूनियन नहीं रहा, और फिर पैसे भी नहीं।",
+     "en": "In 1992 the heat stopped the drill. The Soviet Union was gone, and soon so was the money."
+    },
+    {
+     "ur": "Scientists چلے گئے، اور دو ہزار آٹھ میں building خالی چھوڑ دی گئی۔",
+     "hi": "साइंटिस्टों चले गए, और दो हज़ार आठ में बिल्डिंग ख़ाली छोड़ दी गई।",
+     "en": "The scientists left, and in 2008 the site was abandoned."
+    },
+    {
+     "ur": "اب ذرا سوچو کہ وہ پہنچے کہاں تک تھے۔",
+     "hi": "अब ज़रा सोचो कि वो पहुँचे कहाँ तक थे।",
+     "en": "Now think how far they really got."
+    },
+    {
+     "ur": "وہاں زمین کا چھلکا پینتیس kilometre موٹا ہے۔",
+     "hi": "वहाँ ज़मीन का छिलका पैंतीस किलोमीटर मोटा है।",
+     "en": "The Earth's crust there is about thirty-five kilometres thick."
+    },
+    {
+     "ur": "بیس سال میں وہ اس کا صرف ایک تہائی پار کر سکے۔",
+     "hi": "बीस साल में वो उसका सिर्फ़ एक तिहाई पार कर सके।",
+     "en": "In all those years they passed only about a third of it."
+    },
+    {
+     "ur": "انسان چاند پر چل چکا ہے، مگر اپنے پیروں کے نیچے تیرہ kilometre نہیں جا سکا۔",
+     "hi": "इंसान चाँद पर चल चुका है, मगर अपने पैरों के नीचे तेरह किलोमीटर नहीं जा सका।",
+     "en": "People have walked on the Moon, but never got thirteen kilometres under their own feet."
+    },
+    {
+     "ur": "بتاؤ: پیسہ آپ کے پاس ہو تو آپ اوپر جاتے، یا نیچے؟",
+     "hi": "बताओ: पैसा आपके पास हो तो आप ऊपर जाते, या नीचे?",
+     "en": "Tell us: if the money were yours, would you go up, or down?"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "planet",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "timeline",
+     "cam": 0,
+     "weight": 1.4,
+     "params": {
+      "events": [
+       {
+        "when": "1970",
+        "label": "Drilling starts"
+       },
+       {
+        "when": "1979",
+        "label": "World record"
+       },
+       {
+        "when": "1989",
+        "label": "12262 m"
+       },
+       {
+        "when": "2008",
+        "label": "Site left"
+       }
+      ]
+     }
+    },
+    {
+     "scene": "mountains",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  }
+ ],
+ "shorts": [
+  {
+   "slug": "kola-wrong-rock",
+   "title_en": "They Drilled 7 Km Down. The Books Were Wrong",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "Drill سات kilometre نیچے پہنچی، اور کتاب غلط نکلی۔",
+     "hi": "ड्रिल सात किलोमीटर नीचे पहुँची, और किताब ग़लत निकली।",
+     "en": "The drill reached seven kilometres, and the book was wrong."
+    },
+    {
+     "ur": "کتاب کہتی تھی: یہاں granite ختم، اور basalt شروع۔",
+     "hi": "किताब कहती थी: यहाँ ग्रैनाइट ख़त्म, और बेसाल्ट शुरू।",
+     "en": "The book said: here granite ends, and basalt begins."
+    },
+    {
+     "ur": "Russia کے Kola میں scientists نے یہ خود دیکھنا چاہا۔",
+     "hi": "रशिया के कोला में साइंटिस्टों ने ये ख़ुद देखना चाहा।",
+     "en": "At Kola in Russia scientists wanted to see for themselves."
+    },
+    {
+     "ur": "وہ انیس سو ستر سے سیدھا نیچے سراخ کر رہے تھے۔",
+     "hi": "वो उन्नीस सौ सत्तर से सीधा नीचे सुराख़ कर रहे थे।",
+     "en": "Since 1970 they had been drilling straight down."
+    },
+    {
+     "ur": "سات پر granite ملا۔ دس پر بھی granite۔",
+     "hi": "सात पर ग्रैनाइट मिला। दस पर भी ग्रैनाइट।",
+     "en": "At seven they found granite. At ten, granite again."
+    },
+    {
+     "ur": "پھر پتھر میں قید پانی ملا۔",
+     "hi": "फिर पत्थर में क़ैद पानी मिला।",
+     "en": "Then they found water trapped in the rock."
+    },
+    {
+     "ur": "پھر چھ kilometre نیچے کے پتھر میں چھوٹے-چھوٹے جانداروں کے نشان۔",
+     "hi": "फिर छह किलोमीटर नीचे के पत्थर में छोटे-छोटे जानदारों के निशान।",
+     "en": "And in rock from six kilometres down, traces of tiny life."
+    },
+    {
+     "ur": "سراخ سے نکلتا کیچڑ ابل رہا تھا، مگر وجہ گرمی نہیں تھی۔",
+     "hi": "सुराख़ से निकलता कीचड़ उबल रहा था, मगर वजह गर्मी नहीं थी।",
+     "en": "The mud from the hole was boiling, but not from heat."
+    },
+    {
+     "ur": "پھر بارہ kilometre پر ایک ایسی دیوار آئی جسے کوئی drill پار نہ کر سکی۔",
+     "hi": "फिर बारह किलोमीटर पर एक ऐसी दीवार आई जिसे कोई ड्रिल पार न कर सकी।",
+     "en": "Then, at twelve kilometres, came a wall no drill could pass."
+    },
+    {
+     "ur": "وہ کیا تھی؟ پوری کہانی ہماری film میں ہے۔",
+     "hi": "वो क्या थी? पूरी कहानी हमारी फ़िल्म में है।",
+     "en": "What was it? The whole story is in our film."
+    }
+   ],
+   "shots": [
+    {
+     "scene": "excavation",
+     "cam": 3,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "laboratory",
+     "cam": 3,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "cave",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "laboratory",
+     "cam": 4,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "slug": "kola-everest-in-a-hole",
+   "title_en": "Everest Would Disappear in This Hole",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "اس سراخ میں Everest ڈال دو، تو وہ غائب ہو جائےگا۔",
+     "hi": "इस सुराख़ में एवरेस्ट डाल दो, तो वो ग़ायब हो जाएगा।",
+     "en": "Put Everest into this hole, and it would disappear."
+    },
+    {
+     "ur": "گہرائی بارہ ہزار دو سو باسٹھ metre، اور چوڑائی ایک plate جتنی۔",
+     "hi": "गहराई बारह हज़ार दो सौ बासठ मीटर, और चौड़ाई एक प्लेट जितनी।",
+     "en": "It is 12,262 metres deep, and as wide as a plate."
+    },
+    {
+     "ur": "یہ Russia کے Kola میں ہے، ایک پرانے لوہے کے ڈھکن کے نیچے۔",
+     "hi": "ये रशिया के कोला में है, एक पुराने लोहे के ढक्कन के नीचे।",
+     "en": "It is at Kola in Russia, under an old iron lid."
+    },
+    {
+     "ur": "Soviet scientists نے اسے انیس سو ستر میں شروع کیا تھا۔",
+     "hi": "सोवियत साइंटिस्टों ने इसे उन्नीस सौ सत्तर में शुरू किया था।",
+     "en": "Soviet scientists began it in 1970."
+    },
+    {
+     "ur": "ان کا dream پندرہ kilometre کا تھا۔",
+     "hi": "उनका ड्रीम पंद्रह किलोमीटर का था।",
+     "en": "Their dream was fifteen kilometres."
+    },
+    {
+     "ur": "ایک بار پانچ kilometre لمبا pipe ٹوٹ کر اندر ہی رہ گیا۔",
+     "hi": "एक बार पाँच किलोमीटर लंबा पाइप टूटकर अंदर ही रह गया।",
+     "en": "Once, five kilometres of pipe broke off and stayed inside."
+    },
+    {
+     "ur": "انہوں نے نیا راستہ بنایا، اور پھر نیچے گئے۔",
+     "hi": "उन्होंने नया रास्ता बनाया, और फिर नीचे गए।",
+     "en": "They made a new path, and went down again."
+    },
+    {
+     "ur": "آخر میں گرمی ایک سو اسی degree ہو گئی، اور کام روکنا پڑا۔",
+     "hi": "आख़िर में गर्मी एक सौ अस्सी डिग्री हो गई, और काम रोकना पड़ा।",
+     "en": "In the end it was 180 degrees, and the work had to stop."
+    },
+    {
+     "ur": "زمین کے چھلکے کا دو تہائی حصہ اب بھی باقی تھا۔",
+     "hi": "ज़मीन के छिलके का दो तिहाई हिस्सा अब भी बाक़ी था।",
+     "en": "Two thirds of the Earth's crust still lay below."
+    },
+    {
+     "ur": "آپ کے خیال سے اس سے نیچے کیا ہوگا؟",
+     "hi": "आपके ख़याल से उस से नीचे क्या होगा?",
+     "en": "What do you think lies further down?"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "mountains",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "signs",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "excavation",
+     "cam": 4,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "planet",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,789 @@
+{
+ "id": "great-emu-war-australia",
+ "priority": 2,
+ "category_slug": "history-civilizations",
+ "title_en": "The Army That Went to War With Birds",
+ "title_hi": "जब फ़ौज ने परिंदों से जंग लड़ी",
+ "subject": "Emu War",
+ "summary_en": "In 1932 Australia sent soldiers with machine guns against 20,000 emus. They had 10,000 bullets and a film camera. This is the true story of the Emu War, and of who was still standing at the end.",
+ "keywords": [
+  "Emu War",
+  "Great Emu War",
+  "Australia 1932",
+  "Major Meredith",
+  "strange wars in history",
+  "funny history",
+  "history documentary"
+ ],
+ "origin": "curated",
+ "cast": [
+  {
+   "name": "Meredith",
+   "who": "commander"
+  }
+ ],
+ "sources": [
+  {
+   "id": "wiki",
+   "title": "Wikipedia: Emu War",
+   "url": "https://en.wikipedia.org/wiki/Emu_War"
+  },
+  {
+   "id": "sciam",
+   "title": "Scientific American: The Great Emu War",
+   "url": "https://www.scientificamerican.com/blog/running-ponies/the-great-emu-war-in-which-some-large-flightless-birds-unwittingly-foiled-the-australian-army/"
+  }
+ ],
+ "facts": [
+  {
+   "claim": "In late 1932 the Australian Army was sent against emus in Western Australia.",
+   "quote": "nuisance wildlife management operation undertaken by the Australian Army in late 1932",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "About 20,000 emus had reached the farms.",
+   "quote": "the arrival of approximately 20,000 emus",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "Two Lewis guns and 10,000 rounds were taken.",
+   "quote": "armed with two Lewis guns and 10,000 rounds of ammunition",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "On 4 November the gun jammed after 12 birds.",
+   "quote": "The gun jammed after only 12 birds were killed",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "The truck could not gain on the birds and no shots were fired.",
+   "quote": "the truck was unable to gain on the birds",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "By 8 November 2,500 rounds had been fired.",
+   "quote": "2,500 rounds of ammunition had been fired",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "Each group seemed to have its own leader.",
+   "quote": "each pack seems to have its own leader now",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "Meredith claimed 986 kills with 9,860 rounds.",
+   "quote": "he claimed 986 confirmed kills with 9,860 rounds",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "Farmers asked again in 1934, 1943 and 1948 and were refused.",
+   "quote": "once again requested military assistance in 1934, 1943, and 1948, but were turned down by the government",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  }
+ ],
+ "chapters": [
+  {
+   "key": "the-enemy",
+   "title_en": "The Enemy",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "دو machine guns، دس ہزار گولیاں، اور سامنے دشمن کی پوری فوج۔ نومبر انیس سو بتیس۔",
+     "hi": "दो मशीन गन्स, दस हज़ार गोलियाँ, और सामने दुश्मन की पूरी फ़ौज। नवंबर उन्नीस सौ बत्तीस।",
+     "en": "Two machine guns, 10,000 bullets, and an enemy army ahead. November 1932."
+    },
+    {
+     "ur": "دشمن چھ feet لمبا تھا، اور بہت تیز بھاگتا تھا۔",
+     "hi": "दुश्मन छह फ़ीट लंबा था, और बहुत तेज़ भागता था।",
+     "en": "The enemy stood six feet tall, and ran very fast."
+    },
+    {
+     "ur": "اس کے پاس کوئی ہتھیار نہیں تھا۔",
+     "hi": "उसके पास कोई हथियार नहीं था।",
+     "en": "It carried no weapons."
+    },
+    {
+     "ur": "اس کے پاس پر تھے، مگر وہ اڑ نہیں سکتا تھا۔",
+     "hi": "उसके पास पर थे, मगर वो उड़ नहीं सकता था।",
+     "en": "It had wings, but it could not fly."
+    },
+    {
+     "ur": "یہ ایک پرندہ تھا: emu۔",
+     "hi": "ये एक परिंदा था: ईमू।",
+     "en": "It was a bird: the emu."
+    },
+    {
+     "ur": "Australia نے سچ میں اپنی فوج پرندوں کے سامنے کھڑی کر دی تھی۔",
+     "hi": "ऑस्ट्रेलिया ने सच में अपनी फ़ौज परिंदों के सामने खड़ी कर दी थी।",
+     "en": "Australia really had sent its army against birds."
+    },
+    {
+     "ur": "مگر ایک ملک یہاں تک پہنچا کیسے؟ اور جنگ جیتا کون؟",
+     "hi": "मगर एक मुल्क यहाँ तक पहुँचा कैसे? और जंग जीता कौन?",
+     "en": "But how does a country get here? And who won?"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "desert_drive",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "mountains",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "archive",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "twenty-thousand",
+   "title_en": "Twenty Thousand",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "پہلی بڑی جنگ کے بعد بہت سے فوجی گھر لوٹے تھے۔",
+     "hi": "पहली बड़ी जंग के बाद बहुत से फ़ौजी घर लौटे थे।",
+     "en": "After the First World War many soldiers had come home."
+    },
+    {
+     "ur": "حکومت نے انہیں زمین دی اور کہا: گیہوں اگاؤ۔",
+     "hi": "सरकार ने उन्हें ज़मीन दी और कहा: गेहूँ उगाओ।",
+     "en": "The government gave them land and said: grow wheat."
+    },
+    {
+     "ur": "پھر دنیا میں مندی آئی، اور گیہوں کے دام گر گئے۔",
+     "hi": "फिर दुनिया में मंदी आई, और गेहूँ के दाम गिर गए।",
+     "en": "Then hard times came, and the price of wheat fell."
+    },
+    {
+     "ur": "Farmers کے پاس پہلے ہی کچھ نہیں بچا تھا۔",
+     "hi": "फ़ार्मर्स के पास पहले ही कुछ नहीं बचा था।",
+     "en": "The farmers had almost nothing left."
+    },
+    {
+     "ur": "اور تبھی بیس ہزار emus ان کے کھیتوں کی طرف چل پڑے۔",
+     "hi": "और तभी बीस हज़ार ईमू उनके खेतों की तरफ़ चल पड़े।",
+     "en": "And now 20,000 emus came walking towards their fields."
+    },
+    {
+     "ur": "وہ fence توڑتے، گیہوں کھاتے، اور پیچھے راستہ کھلا چھوڑ جاتے۔",
+     "hi": "वो फ़ेंस तोड़ते, गेहूँ खाते, और पीछे रास्ता खुला छोड़ जाते।",
+     "en": "They broke the fences, ate the wheat, and left the way open behind them."
+    },
+    {
+     "ur": "اسی راستے سے خرگوش بھی اندر آ جاتے تھے۔",
+     "hi": "उसी रास्ते से ख़रगोश भी अंदर आ जाते थे।",
+     "en": "And through those gaps came the rabbits."
+    }
+   ],
+   "shots": [
+    {
+     "scene": "desert_drive",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "map3d",
+     "cam": 0,
+     "weight": 1.4,
+     "params": {
+      "center": [
+       -31.5,
+       117.0
+      ],
+      "span": 14,
+      "markers": [
+       {
+        "label": "Campion",
+        "lat": -31.1,
+        "lon": 118.2,
+        "main": true
+       },
+       {
+        "label": "Perth",
+        "lat": -31.95,
+        "lon": 115.86
+       }
+      ]
+     }
+    },
+    {
+     "scene": "mountains",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "the-request",
+   "title_en": "The Request",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "Farmers پرانے فوجی تھے۔ انہیں ایک ہی چیز پر بھروسا تھا: machine gun۔",
+     "hi": "फ़ार्मर्स पुराने फ़ौजी थे। उन्हें एक ही चीज़ पर भरोसा था: मशीन गन।",
+     "en": "The farmers were old soldiers. They trusted one thing: the machine gun."
+    },
+    {
+     "ur": "وہ سیدھے Defence Minister کے پاس پہنچ گئے۔",
+     "hi": "वो सीधे डिफ़ेंस मिनिस्टर के पास पहुँच गए।",
+     "en": "They went straight to the Minister of Defence."
+    },
+    {
+     "ur": "Minister George Pearce نے فوراً ہاں کر دی۔",
+     "hi": "मिनिस्टर जॉर्ज पियर्स ने फ़ौरन हाँ कर दी।",
+     "en": "The minister, George Pearce, said yes at once."
+    },
+    {
+     "ur": "ان کا خیال تھا کہ فوجیوں کی اچھی practice ہو جائےگی۔",
+     "hi": "उनका ख़याल था कि फ़ौजियों की अच्छी प्रैक्टिस हो जाएगी।",
+     "en": "He thought it would be good target practice."
+    },
+    {
+     "ur": "ساتھ میں ایک camera والا بھی بھیجا گیا، تاکہ جیت کی film بنے۔",
+     "hi": "साथ में एक कैमरा वाला भी भेजा गया, ताकि जीत की फ़िल्म बने।",
+     "en": "A cameraman was sent along too, to film it all."
+    },
+    {
+     "ur": "فوج سے یہ بھی کہا گیا کہ ایک سو emus کی کھال لانا، ٹوپیوں کے لیے۔",
+     "hi": "फ़ौज से ये भी कहा गया कि एक सौ ईमू की खाल लाना, टोपियों के लिए।",
+     "en": "The soldiers were told to bring back a hundred skins, for feathers on hats."
+    },
+    {
+     "ur": "Major Meredith اپنی team لے کر نکلے۔ Team میں تھے کل دو آدمی۔",
+     "hi": "मेजर मेरेडिथ अपनी टीम लेकर निकले। टीम में थे कुल दो आदमी।",
+     "en": "Major Meredith set out with his team. The team was two men."
+    }
+   ],
+   "shots": [
+    {
+     "scene": "archive",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "desert_drive",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "archive",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "first-blood",
+   "title_en": "First Blood",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "دو نومبر کو سامنے پچاس emus نظر آئے۔",
+     "hi": "दो नवंबर को सामने पचास ईमू नज़र आए।",
+     "en": "On November 2 they saw fifty emus ahead."
+    },
+    {
+     "ur": "گولیاں چلیں، اور پرندے چھوٹے-چھوٹے groups میں بنٹ گئے۔",
+     "hi": "गोलियाँ चलीं, और परिंदे छोटे-छोटे ग्रुप्स में बंट गए।",
+     "en": "The guns fired, and the birds broke into small groups."
+    },
+    {
+     "ur": "اب نشانہ کس پر لگائیں؟ ہر group الگ طرف بھاگ رہا تھا۔",
+     "hi": "अब निशाना किस पर लगाएँ? हर ग्रुप अलग तरफ़ भाग रहा था।",
+     "en": "Which one do you aim at? Every group ran a different way."
+    },
+    {
+     "ur": "دو دن بعد Meredith ایک dam کے پاس چھپ کر بیٹھ گئے۔",
+     "hi": "दो दिन बाद मेरेडिथ एक डैम के पास छुपकर बैठ गए।",
+     "en": "Two days later Meredith hid near a dam."
+    },
+    {
+     "ur": "اس بار ایک ہزار سے زیادہ emus سیدھے ان کی طرف آ رہے تھے۔",
+     "hi": "इस बार एक हज़ार से ज़्यादा ईमू सीधे उनकी तरफ़ आ रहे थे।",
+     "en": "This time more than a thousand emus were coming straight at them."
+    },
+    {
+     "ur": "فوجیوں نے انتظار کیا، بالکل قریب آنے تک۔",
+     "hi": "फ़ौजियों ने इंतज़ार किया, बिल्कुल क़रीब आने तक।",
+     "en": "The soldiers waited until they were very close."
+    },
+    {
+     "ur": "بارہ پرندے گرے، اور machine gun جام ہو گئی۔",
+     "hi": "बारह परिंदे गिरे, और मशीन गन जाम हो गई।",
+     "en": "Twelve birds fell, and the machine gun jammed."
+    }
+   ],
+   "shots": [
+    {
+     "scene": "desert_drive",
+     "cam": 3,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "mountains",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "desert_drive",
+     "cam": 4,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "the-leaders",
+   "title_en": "The Leaders",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "اب فوجیوں نے ایک عجیب بات دیکھی۔",
+     "hi": "अब फ़ौजियों ने एक अजीब बात देखी।",
+     "en": "Now the soldiers noticed something odd."
+    },
+    {
+     "ur": "ہر group کا ایک بڑا، کالے پروں والا leader تھا۔",
+     "hi": "हर ग्रुप का एक बड़ा, काले परों वाला लीडर था।",
+     "en": "Each group had a leader, a big bird with black feathers."
+    },
+    {
+     "ur": "باقی گیہوں کھاتے، اور وہ پہرہ دیتا۔",
+     "hi": "बाक़ी गेहूँ खाते, और वो पहरा देता।",
+     "en": "The others ate the wheat, and he kept watch."
+    },
+    {
+     "ur": "فوجی قریب آتے، تو وہ آواز دیتا، اور سب غائب۔",
+     "hi": "फ़ौजी क़रीब आते, तो वो आवाज़ देता, और सब ग़ायब।",
+     "en": "When soldiers came near he gave a warning, and they were gone."
+    },
+    {
+     "ur": "Meredith نے machine gun ایک truck پر لگا دی۔",
+     "hi": "मेरेडिथ ने मशीन गन एक ट्रक पर लगा दी।",
+     "en": "Meredith put a machine gun on a truck."
+    },
+    {
+     "ur": "مگر truck emus سے پیچھے رہ گیا، اور جھٹکے اتنے تھے کہ ایک گولی بھی نہیں چلی۔",
+     "hi": "मगर ट्रक ईमू से पीछे रह गया, और झटके इतने थे कि एक गोली भी नहीं चली।",
+     "en": "But the truck could not catch them, and the ride was so rough that not one shot was fired."
+    },
+    {
+     "ur": "چھ دن میں دو ہزار پانچ سو گولیاں خرچ ہو چکی تھیں۔",
+     "hi": "छह दिन में दो हज़ार पाँच सौ गोलियाँ ख़र्च हो चुकी थीं।",
+     "en": "In six days 2,500 bullets were gone."
+    }
+   ],
+   "shots": [
+    {
+     "scene": "desert_drive",
+     "cam": 5,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "mountains",
+     "cam": 3,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "archive",
+     "cam": 3,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "the-retreat",
+   "title_en": "The Retreat",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "گرے ہوئے پرندے کتنے تھے؟ کسی نے پچاس کہا، کسی نے پانچ سو۔",
+     "hi": "गिरे हुए परिंदे कितने थे? किसी ने पचास कहा, किसी ने पाँच सौ।",
+     "en": "How many birds had fallen? Some said fifty, some said five hundred."
+    },
+    {
+     "ur": "اخباروں نے مذاق اڑایا، اور parliament میں سوال اٹھ گئے۔",
+     "hi": "अख़बारों ने मज़ाक़ उड़ाया, और पार्लियामेंट में सवाल उठ गए।",
+     "en": "The newspapers laughed, and questions were asked in parliament."
+    },
+    {
+     "ur": "Report میں لکھا گیا: ہمارا کوئی آدمی زخمی نہیں ہوا، بس عزت۔",
+     "hi": "रिपोर्ट में लिखा गया: हमारा कोई आदमी ज़ख़्मी नहीं हुआ, बस इज़्ज़त।",
+     "en": "The report said: no casualties on our side, except for our dignity."
+    },
+    {
+     "ur": "Minister نے فوج واپس بلا لی۔",
+     "hi": "मिनिस्टर ने फ़ौज वापस बुला ली।",
+     "en": "The minister called the soldiers back."
+    },
+    {
+     "ur": "Meredith نے کہا: یہ پرندے machine gun کے سامنے tank کی طرح کھڑے رہتے ہیں۔",
+     "hi": "मेरेडिथ ने कहा: ये परिंदे मशीन गन के सामने टैंक की तरह खड़े रहते हैं।",
+     "en": "Meredith said that these birds face machine guns like tanks."
+    },
+    {
+     "ur": "کچھ دن بعد farmers پھر رونے لگے، اور فوج دوبارہ بھیجی گئی۔",
+     "hi": "कुछ दिन बाद फ़ार्मर्स फिर रोने लगे, और फ़ौज दोबारा भेजी गई।",
+     "en": "Days later the farmers asked again, and the army went back."
+    },
+    {
+     "ur": "اس بار Meredith نے لکھا: نو سو چھیاسی پرندے، نو ہزار آٹھ سو ساٹھ گولیاں۔ یعنی ایک پرندے پر پوری دس۔",
+     "hi": "इस बार मेरेडिथ ने लिखा: नौ सौ छियासी परिंदे, नौ हज़ार आठ सौ साठ गोलियाँ। यानी एक परिंदे पर पूरी दस।",
+     "en": "This time Meredith wrote: 986 birds, 9,860 bullets. Exactly ten for each bird."
+    }
+   ],
+   "shots": [
+    {
+     "scene": "archive",
+     "cam": 4,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "bars",
+     "cam": 0,
+     "weight": 1.4,
+     "params": {
+      "title": "The count in December 1932",
+      "values": [
+       9860,
+       986
+      ],
+      "labels": [
+       "Bullets fired",
+       "Birds hit"
+      ],
+      "unit": ""
+     }
+    },
+    {
+     "scene": "desert_drive",
+     "cam": 6,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "who-won",
+   "title_en": "Who Won",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "Historians اس حساب پر آج بھی یقین نہیں کرتے۔",
+     "hi": "हिस्टोरियंस इस हिसाब पर आज भी यक़ीन नहीं करते।",
+     "en": "Historians still doubt that sum."
+    },
+    {
+     "ur": "اور emus؟ وہ بیس ہزار آئے تھے۔ بہت کم کا فرق پڑا۔",
+     "hi": "और ईमू? वो बीस हज़ार आए थे। बहुत कम का फ़र्क़ पड़ा।",
+     "en": "And the emus? Twenty thousand had come. It made little difference."
+    },
+    {
+     "ur": "دسمبر میں فوج گھر چلی گئی، اور پرندے وہیں رہے۔",
+     "hi": "दिसंबर में फ़ौज घर चली गई, और परिंदे वहीं रहे।",
+     "en": "In December the army went home, and the birds stayed."
+    },
+    {
+     "ur": "Farmers نے انیس سو چونتیس میں پھر فوج مانگی، پھر انیس سو تینتالیس میں، پھر انیس سو اڑتالیس میں۔",
+     "hi": "फ़ार्मर्स ने उन्नीस सौ चौंतीस में फिर फ़ौज मांगी, फिर उन्नीस सौ तैंतालीस में, फिर उन्नीस सौ अड़तालीस में।",
+     "en": "The farmers asked for the army again in 1934, in 1943 and in 1948."
+    },
+    {
+     "ur": "حکومت نے ہر بار ایک ہی جواب دیا: نہیں۔",
+     "hi": "सरकार ने हर बार एक ही जवाब दिया: नहीं।",
+     "en": "Each time the government gave the same reply: no."
+    },
+    {
+     "ur": "آخر میں کام ایک سیدھی سی چیز نے کیا: مضبوط fence۔",
+     "hi": "आख़िर में काम एक सीधी सी चीज़ ने किया: मज़बूत फ़ेंस।",
+     "en": "In the end a simpler thing was used: a strong fence."
+    },
+    {
+     "ur": "بتاؤ: آپ minister ہوتے تو machine gun بھیجتے، یا پہلے دن ہی fence لگواتے؟",
+     "hi": "बताओ: आप मिनिस्टर होते तो मशीन गन भेजते, या पहले दिन ही फ़ेंस लगवाते?",
+     "en": "Tell us: as minister, would you have sent a machine gun, or built the fence on day one?"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "desert_drive",
+     "cam": 7,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "timeline",
+     "cam": 0,
+     "weight": 1.4,
+     "params": {
+      "events": [
+       {
+        "when": "1932",
+        "label": "The war"
+       },
+       {
+        "when": "1934",
+        "label": "Farmers ask again"
+       },
+       {
+        "when": "1948",
+        "label": "And again"
+       }
+      ]
+     }
+    },
+    {
+     "scene": "mountains",
+     "cam": 4,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  }
+ ],
+ "shorts": [
+  {
+   "slug": "emu-war-truck",
+   "title_en": "They Put a Machine Gun on a Truck to Chase Birds",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "Machine gun truck پر لگائی گئی، اور سامنے پرندے بھاگ رہے تھے۔",
+     "hi": "मशीन गन ट्रक पर लगाई गई, और सामने परिंदे भाग रहे थे।",
+     "en": "The machine gun was fixed to a truck, and birds were running ahead."
+    },
+    {
+     "ur": "یہ کوئی مذاق نہیں۔ یہ انیس سو بتیس کا Australia ہے۔",
+     "hi": "ये कोई मज़ाक़ नहीं। ये उन्नीस सौ बत्तीस का ऑस्ट्रेलिया है।",
+     "en": "This is no joke. This is Australia in 1932."
+    },
+    {
+     "ur": "بیس ہزار emus farmers کا گیہوں کھا رہے تھے۔",
+     "hi": "बीस हज़ार ईमू फ़ार्मर्स का गेहूँ खा रहे थे।",
+     "en": "Twenty thousand emus were eating the farmers' wheat."
+    },
+    {
+     "ur": "تو حکومت نے فوج بھیج دی، دس ہزار گولیوں کے ساتھ۔",
+     "hi": "तो सरकार ने फ़ौज भेज दी, दस हज़ार गोलियों के साथ।",
+     "en": "So the government sent the army, with 10,000 bullets."
+    },
+    {
+     "ur": "پہلے دن پرندے چھوٹے groups میں بنٹ کر بھاگ گئے۔",
+     "hi": "पहले दिन परिंदे छोटे ग्रुप्स में बंटकर भाग गए।",
+     "en": "On the first day the birds split into small groups and ran."
+    },
+    {
+     "ur": "دوسری بار بارہ گرے، اور gun جام ہو گئی۔",
+     "hi": "दूसरी बार बारह गिरे, और गन जाम हो गई।",
+     "en": "The second time twelve fell, and the gun jammed."
+    },
+    {
+     "ur": "پھر Major Meredith کو truck کا idea آیا۔",
+     "hi": "फिर मेजर मेरेडिथ को ट्रक का विचार आया।",
+     "en": "Then Major Meredith thought of the truck."
+    },
+    {
+     "ur": "Truck نے پورا زور لگایا۔ Emus آگے نکل گئے۔",
+     "hi": "ट्रक ने पूरा ज़ोर लगाया। ईमू आगे निकल गए।",
+     "en": "The truck gave all it had. The emus pulled ahead."
+    },
+    {
+     "ur": "جھٹکے اتنے تھے کہ نشانہ لگانے والا ایک گولی بھی نہیں چلا سکا۔",
+     "hi": "झटके इतने थे कि निशाना लगाने वाला एक गोली भी नहीं चला सका।",
+     "en": "The ride was so rough that the gunner could not fire a single shot."
+    },
+    {
+     "ur": "پھر فوج نے کیا کیا؟ پوری کہانی ہماری film میں ہے۔",
+     "hi": "फिर फ़ौज ने क्या किया? पूरी कहानी हमारी फ़िल्म में है।",
+     "en": "What did the army do then? The whole story is in our film."
+    }
+   ],
+   "shots": [
+    {
+     "scene": "desert_drive",
+     "cam": 8,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "mountains",
+     "cam": 5,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "desert_drive",
+     "cam": 9,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "archive",
+     "cam": 5,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "slug": "emu-war-ten-bullets",
+   "title_en": "Ten Bullets for One Bird",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "ایک پرندہ، اور اس پر پوری دس گولیاں۔",
+     "hi": "एक परिंदा, और उस पर पूरी दस गोलियाँ।",
+     "en": "One bird, and ten whole bullets for it."
+    },
+    {
+     "ur": "یہ حساب Australia کی فوج کے ایک Major نے خود لکھا تھا۔",
+     "hi": "ये हिसाब ऑस्ट्रेलिया की फ़ौज के एक मेजर ने ख़ुद लिखा था।",
+     "en": "A Major of the Australian army wrote that sum himself."
+    },
+    {
+     "ur": "سال انیس سو بتیس، اور دشمن تھا emu، چھ feet لمبا پرندہ۔",
+     "hi": "साल उन्नीस सौ बत्तीस, और दुश्मन था ईमू, छह फ़ीट लंबा परिंदा।",
+     "en": "The year was 1932, and the enemy was the emu, a bird six feet tall."
+    },
+    {
+     "ur": "Major نے دیکھا کہ ہر group میں ایک leader پہرہ دیتا ہے۔",
+     "hi": "मेजर ने देखा कि हर ग्रुप में एक लीडर पहरा देता है।",
+     "en": "The soldiers saw that each group had a leader on guard."
+    },
+    {
+     "ur": "فوجی دور سے نظر آتے، اور وہ سب کو بھگا دیتا۔",
+     "hi": "फ़ौजी दूर से नज़र आते, और वो सबको भगा देता।",
+     "en": "He saw the soldiers coming, and sent the others running."
+    },
+    {
+     "ur": "چھ دن میں دو ہزار پانچ سو گولیاں گئیں، اور اخبار ہنسنے لگے۔",
+     "hi": "छह दिन में दो हज़ार पाँच सौ गोलियाँ गईं, और अख़बार हंसने लगे।",
+     "en": "In six days 2,500 bullets went, and the newspapers began to laugh."
+    },
+    {
+     "ur": "فوج واپس بلائی گئی، پھر دوبارہ بھیجی گئی۔",
+     "hi": "फ़ौज वापस बुलाई गई, फिर दोबारा भेजी गई।",
+     "en": "The army was called back, then sent out again."
+    },
+    {
+     "ur": "آخر میں report آئی: نو ہزار آٹھ سو ساٹھ گولیاں، نو سو چھیاسی پرندے۔",
+     "hi": "आख़िर में रिपोर्ट आई: नौ हज़ार आठ सौ साठ गोलियाँ, नौ सौ छियासी परिंदे।",
+     "en": "In the end came the report: 9,860 bullets, 986 birds."
+    },
+    {
+     "ur": "حساب اتنا صاف ہے کہ historians کو اس پر شک ہے۔",
+     "hi": "हिसाब इतना साफ़ है कि हिस्टोरियंस को उस पर शक है।",
+     "en": "The sum is so neat that historians doubt it."
+    },
+    {
+     "ur": "آپ کے خیال سے Major نے سچ لکھا تھا؟",
+     "hi": "आपके ख़याल से मेजर ने सच लिखा था?",
+     "en": "What do you think: did the Major write the truth?"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "archive",
+     "cam": 6,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "desert_drive",
+     "cam": 10,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "bars",
+     "cam": 1,
+     "weight": 1.4,
+     "params": {
+      "title": "December 1932",
+      "values": [
+       9860,
+       986
+      ],
+      "labels": [
+       "Bullets",
+       "Birds"
+      ],
+      "unit": ""
+     }
+    },
+    {
+     "scene": "mountains",
+     "cam": 6,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  }
+ ]
+}

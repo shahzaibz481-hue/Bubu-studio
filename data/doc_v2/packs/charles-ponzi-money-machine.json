@@ -1,0 +1,880 @@
+{
+ "id": "charles-ponzi-money-machine",
+ "priority": 2,
+ "category_slug": "business-billionaires",
+ "title_en": "The Man Who Took a Million Dollars a Day",
+ "title_hi": "हर दिन 10 लाख डॉलर! मगर पैसा किसका था?",
+ "subject": "Charles Ponzi",
+ "summary_en": "In the summer of 1920 half of Boston stood in line to give Charles Ponzi money. He promised fifty percent in 45 days, and he really paid. Then a newspaper counted the coupons.",
+ "keywords": [
+  "Charles Ponzi",
+  "Ponzi scheme",
+  "Boston 1920",
+  "biggest scams",
+  "money fraud history",
+  "postal coupon",
+  "business documentary"
+ ],
+ "origin": "curated",
+ "cast": [
+  {
+   "name": "Ponzi",
+   "who": "commander"
+  }
+ ],
+ "sources": [
+  {
+   "id": "wiki",
+   "title": "Wikipedia: Charles Ponzi",
+   "url": "https://en.wikipedia.org/wiki/Charles_Ponzi"
+  },
+  {
+   "id": "smithsonian",
+   "title": "Smithsonian Magazine: In Ponzi We Trust",
+   "url": "https://www.smithsonianmag.com/history/in-ponzi-we-trust-64016168/"
+  }
+ ],
+ "facts": [
+  {
+   "claim": "Ponzi landed in Boston in 1903 with $2.50 in his pocket.",
+   "quote": "Ponzi had $2.50 in his pocket",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "The Montreal bank paid interest from money deposited in newly opened accounts.",
+   "quote": "by using money deposited in newly opened accounts",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "In the first month 18 people invested $1,800.",
+   "quote": "18 people invested in his company with a total of $1,800",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "By June 1920 people had invested $2.5 million.",
+   "quote": "By June 1920, people had invested $2.5 million in Ponzi's scheme",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "Nearly 75% of Boston's police force had invested.",
+   "quote": "nearly 75% of Boston's police force had invested in the scheme",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "160 million coupons were needed, about 27,000 existed.",
+   "quote": "160 million postal reply coupons would have to be in circulation. However, only about 27,000 actually were",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "He paid out $2 million in three days to a crowd.",
+   "quote": "Ponzi paid out $2 million in three days to a wild crowd outside his office",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "The audit showed at least $7 million of debt.",
+   "quote": "revealed Ponzi was at least $7 million in debt",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "Investors received less than 30 cents to the dollar.",
+   "quote": "receiving less than 30 cents to the dollar",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "Five other banks fell in addition to Hanover Trust.",
+   "quote": "The news brought down five other banks in addition to Hanover Trust",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  }
+ ],
+ "chapters": [
+  {
+   "key": "the-crowd",
+   "title_en": "The Crowd",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "ہزاروں لوگ Boston کی ایک گلی میں line میں کھڑے تھے، جولائی انیس سو بیس میں۔",
+     "hi": "हज़ारों लोग बोस्टन की एक गली में लाइन में खड़े थे, जुलाई उन्नीस सौ बीस में।",
+     "en": "Thousands of people stood in line on a street in Boston, in July 1920."
+    },
+    {
+     "ur": "سب کے ہاتھ میں پیسے تھے، اور سب ایک ہی آدمی کو دینا چاہتے تھے۔",
+     "hi": "सबके हाथ में पैसे थे, और सब एक ही आदमी को देना चाहते थे।",
+     "en": "All of them held money, and all wanted to give it to one man."
+    },
+    {
+     "ur": "اس کا نام Charles Ponzi تھا۔",
+     "hi": "उसका नाम चार्ल्स पोंज़ी था।",
+     "en": "His name was Charles Ponzi."
+    },
+    {
+     "ur": "وہ کہتا تھا: پیسے دو، اور پینتالیس دن میں آدھا profit اوپر سے لو۔",
+     "hi": "वो कहता था: पैसे दो, और पैंतालीस दिन में आधा मुनाफ़ा ऊपर से लो।",
+     "en": "He said: give me your money, and in 45 days take half as much again on top."
+    },
+    {
+     "ur": "Bank پورے سال میں صرف پانچ percent دیتا تھا۔",
+     "hi": "बैंक पूरे साल में सिर्फ़ पाँच परसेंट देता था।",
+     "en": "A bank paid only five percent in a whole year."
+    },
+    {
+     "ur": "اور حیرانی یہ کہ وہ سچ میں پیسے لوٹا رہا تھا۔",
+     "hi": "और हैरानी ये कि वो सच में पैसे लौटा रहा था।",
+     "en": "And the strange part: he really was paying people."
+    },
+    {
+     "ur": "سوال بس ایک تھا: یہ پیسہ آ کہاں سے رہا تھا؟",
+     "hi": "सवाल बस एक था: ये पैसा आ कहाँ से रहा था?",
+     "en": "There was only one question: where was this money coming from?"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "story_set",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {
+      "land": "street",
+      "things": [
+       "crowd"
+      ],
+      "year": 1920
+     }
+    },
+    {
+     "scene": "coins",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "story_set",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {
+      "land": "table",
+      "things": [
+       "newspapers"
+      ],
+      "year": 1920
+     }
+    }
+   ]
+  },
+  {
+   "key": "two-dollars",
+   "title_en": "Two Dollars",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "سترہ سال پہلے یہی آدمی Italy سے America آیا تھا۔",
+     "hi": "सत्रह साल पहले यही आदमी इटली से अमेरिका आया था।",
+     "en": "Seventeen years earlier this man had come from Italy to America."
+    },
+    {
+     "ur": "جیب میں صرف ڈھائی dollar تھے۔ باقی سب وہ جہاز پر جوئے میں ہار چکا تھا۔",
+     "hi": "जेब में सिर्फ़ ढाई डॉलर थे। बाक़ी सब वो जहाज़ पर जुए में हार चुका था।",
+     "en": "In his pocket were two and a half dollars. The rest he had gambled away on the ship."
+    },
+    {
+     "ur": "اس نے برتن دھوئے، اور restaurant کے فرش پر سویا۔",
+     "hi": "उसने बर्तन धोए, और रेस्टोरेंट के फ़र्श पर सोया।",
+     "en": "He washed dishes, and slept on the restaurant floor."
+    },
+    {
+     "ur": "پھر Canada میں اسے ایک چھوٹے bank میں نوکری ملی۔",
+     "hi": "फिर कनाडा में उसे एक छोटे बैंक में नौकरी मिली।",
+     "en": "Then, in Canada, he got a job in a small bank."
+    },
+    {
+     "ur": "وہ bank لوگوں کو double profit دیتا تھا، اور ہر ہفتے بڑا ہو رہا تھا۔",
+     "hi": "वो बैंक लोगों को डबल मुनाफ़ा देता था, और हर हफ़्ते बड़ा हो रहा था।",
+     "en": "That bank paid double the usual interest, and it grew and grew."
+    },
+    {
+     "ur": "Ponzi نے اندر جا کر دیکھا کہ اصل میں ہو کیا رہا ہے۔",
+     "hi": "पोंज़ी ने अंदर जाकर देखा कि असल में हो क्या रहा है।",
+     "en": "Ponzi looked inside, and saw how it was done."
+    },
+    {
+     "ur": "پرانے لوگوں کو profit نئے لوگوں کے پیسوں سے دیا جا رہا تھا۔",
+     "hi": "पुराने लोगों को मुनाफ़ा नए लोगों के पैसों से दिया जा रहा था।",
+     "en": "Old customers were being paid with the money of new ones."
+    }
+   ],
+   "shots": [
+    {
+     "scene": "ocean_ship",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "story_set",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {
+      "land": "street",
+      "things": [
+       "house"
+      ],
+      "year": 1920
+     }
+    },
+    {
+     "scene": "map3d",
+     "cam": 0,
+     "weight": 1.4,
+     "params": {
+      "center": [
+       44.1,
+       -44.2
+      ],
+      "span": 145,
+      "markers": [
+       {
+        "label": "Boston",
+        "lat": 42.36,
+        "lon": -71.06,
+        "main": true
+       },
+       {
+        "label": "Lugo",
+        "lat": 44.42,
+        "lon": 11.91
+       },
+       {
+        "label": "Montreal",
+        "lat": 45.5,
+        "lon": -73.57
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "key": "the-coupon",
+   "title_en": "The Coupon",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "وہ bank ڈوب گیا۔ Ponzi نے ایک fake cheque لکھا، اور تین سال jail میں رہا۔",
+     "hi": "वो बैंक डूब गया। पोंज़ी ने एक फ़ेक चेक लिखा, और तीन साल जेल में रहा।",
+     "en": "That bank failed. Ponzi forged a cheque, and spent three years in prison."
+    },
+    {
+     "ur": "ماں کو اس نے letter میں لکھا کہ اسے jail میں اچھی نوکری مل گئی ہے۔",
+     "hi": "माँ को उसने लेटर में लिखा कि उसे जेल में अच्छी नौकरी मिल गई है।",
+     "en": "He wrote to his mother that he had found a good job at a prison."
+    },
+    {
+     "ur": "پھر انیس سو انیس میں، Boston میں، اس کی table پر Spain سے ایک letter آیا۔",
+     "hi": "फिर उन्नीस सौ उन्नीस में, बोस्टन में, उसकी टेबल पर स्पेन से एक लेटर आया।",
+     "en": "Then, in 1919, a letter from Spain arrived on his desk in Boston."
+    },
+    {
+     "ur": "اندر ڈاک کا ایک چھوٹا سا coupon تھا۔",
+     "hi": "अंदर डाक का एक छोटा सा कूपन था।",
+     "en": "Inside was a small postal coupon."
+    },
+    {
+     "ur": "ایسا coupon Italy میں سستا ملتا تھا، اور America میں اس کے بدلے مہنگے stamps۔",
+     "hi": "ऐसा कूपन इटली में सस्ता मिलता था, और अमेरिका में उसके बदले महँगे स्टैम्प्स।",
+     "en": "In Italy such a coupon was cheap, and in America it bought stamps worth more."
+    },
+    {
+     "ur": "سستا لو، مہنگا بیچو۔ paper پر یہ idea بالکل قانونی تھا۔",
+     "hi": "सस्ता लो, महँगा बेचो। पेपर पर ये विचार बिल्कुल क़ानूनी था।",
+     "en": "Buy cheap, sell dear. On paper the idea was perfectly legal."
+    },
+    {
+     "ur": "Bank نے اسے loan نہیں دیا۔ تو وہ عام لوگوں کے پاس گیا۔",
+     "hi": "बैंक ने उसे लोन नहीं दिया। तो वो आम लोगों के पास गया।",
+     "en": "The bank refused him a loan. So he went to ordinary people."
+    }
+   ],
+   "shots": [
+    {
+     "scene": "story_set",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {
+      "land": "table",
+      "things": [
+       "envelopes"
+      ],
+      "year": 1920
+     }
+    },
+    {
+     "scene": "coins",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "story_set",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {
+      "land": "street",
+      "things": [
+       "columns_building"
+      ],
+      "year": 1920
+     }
+    }
+   ]
+  },
+  {
+   "key": "the-first-eighteen",
+   "title_en": "The First Eighteen",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "جنوری انیس سو بیس میں صرف اٹھارہ لوگ آئے، اٹھارہ سو dollar لے کر۔",
+     "hi": "जनवरी उन्नीस सौ बीस में सिर्फ़ अठारह लोग आए, अठारह सौ डॉलर लेकर।",
+     "en": "In January 1920 only eighteen people came, with 1,800 dollars."
+    },
+    {
+     "ur": "ایک مہینے بعد انہیں پورا پیسہ ملا، profit کے ساتھ۔",
+     "hi": "एक महीने बाद उन्हें पूरा पैसा मिला, मुनाफ़ा के साथ।",
+     "en": "A month later they were paid in full, with their profit."
+    },
+    {
+     "ur": "انہوں نے اس کو بتایا، پڑوسی کو بتایا، دفتر میں بتایا۔",
+     "hi": "उन्होंने भाई को बताया, पड़ोसी को बताया, दफ़्तर में बताया।",
+     "en": "They told a brother, a neighbour, the people at work."
+    },
+    {
+     "ur": "جون تک پچیس لاکھ dollar آ چکے تھے۔",
+     "hi": "जून तक पच्चीस लाख डॉलर आ चुके थे।",
+     "en": "By June, two and a half million dollars had come in."
+    },
+    {
+     "ur": "لوگ گھر گروی رکھ کر آ رہے تھے۔",
+     "hi": "लोग घर गिरवी रखकर आ रहे थे।",
+     "en": "People were mortgaging their homes."
+    },
+    {
+     "ur": "Boston کے police والے بھی، ہر چار میں سے تین۔",
+     "hi": "बोस्टन के पुलिस वाले भी, हर चार में से तीन।",
+     "en": "So were the city's policemen, nearly three out of four."
+    },
+    {
+     "ur": "Ponzi نے بڑا گھر لیا، مہنگی car لی، اور ماں کو first class میں بلایا۔",
+     "hi": "पोंज़ी ने बड़ा घर लिया, महँगी कार ली, और माँ को फर्स्ट क्लास में बुलाया।",
+     "en": "Ponzi bought a mansion and a fine car, and brought his mother over in first class."
+    }
+   ],
+   "shots": [
+    {
+     "scene": "coins",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "bars",
+     "cam": 0,
+     "weight": 1.4,
+     "params": {
+      "title": "People's money in 1920 (dollars)",
+      "values": [
+       1800,
+       25000,
+       2500000
+      ],
+      "labels": [
+       "January",
+       "March",
+       "June"
+      ],
+      "unit": ""
+     }
+    },
+    {
+     "scene": "story_set",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {
+      "land": "street",
+      "things": [
+       "car"
+      ],
+      "year": 1920
+     }
+    }
+   ]
+  },
+  {
+   "key": "the-count",
+   "title_en": "The Count",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "مگر ایک اخبار کو یقین نہیں تھا: Boston Post۔",
+     "hi": "मगर एक अख़बार को यक़ीन नहीं था: बोस्टन पोस्ट।",
+     "en": "But one newspaper was not convinced: the Boston Post."
+    },
+    {
+     "ur": "اس نے پیسوں کے ایک ماہر سے کہا: ذرا حساب لگاؤ۔",
+     "hi": "उसने पैसों के एक माहिर से कहा: ज़रा हिसाब लगाओ।",
+     "en": "It asked a money expert to do the sum."
+    },
+    {
+     "ur": "اس نے پہلی بات یہ دیکھی کہ Ponzi اپنا پیسہ خود یہاں نہیں لگاتا۔",
+     "hi": "उसने पहली बात ये देखी कि पोंज़ी अपना पैसा ख़ुद यहाँ नहीं लगाता।",
+     "en": "The first thing he saw: Ponzi did not put his own money into it."
+    },
+    {
+     "ur": "پھر اس نے coupons گنے۔",
+     "hi": "फिर उसने कूपन गिने।",
+     "en": "Then he counted the coupons."
+    },
+    {
+     "ur": "اتنے profit کے لیے سولہ کروڑ coupons چاہیے تھے۔",
+     "hi": "इतने मुनाफ़ा के लिए सोलह करोड़ कूपन चाहिए थे।",
+     "en": "For profits like these, 160 million coupons were needed."
+    },
+    {
+     "ur": "پوری دنیا میں تھے صرف ستائیس ہزار۔",
+     "hi": "पूरी दुनिया में थे सिर्फ़ सत्ताईस हज़ार।",
+     "en": "In the whole world there were about 27,000."
+    },
+    {
+     "ur": "یعنی coupon کا کام کبھی ہوا ہی نہیں تھا۔",
+     "hi": "यानी कूपन का काम कभी हुआ ही नहीं था।",
+     "en": "The coupon business, in other words, hardly existed."
+    }
+   ],
+   "shots": [
+    {
+     "scene": "story_set",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {
+      "land": "table",
+      "things": [
+       "newspapers"
+      ],
+      "year": 1920
+     }
+    },
+    {
+     "scene": "coins",
+     "cam": 3,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "story_set",
+     "cam": 3,
+     "weight": 1.0,
+     "params": {
+      "land": "table",
+      "things": [
+       "envelopes"
+      ],
+      "year": 1920
+     }
+    }
+   ]
+  },
+  {
+   "key": "coffee-and-doughnuts",
+   "title_en": "Coffee and Doughnuts",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "خبر چھپی، اور وہی بھیڑ اب پیسے واپس مانگنے آ گئی۔",
+     "hi": "ख़बर छपी, और वही भीड़ अब पैसे वापस माँगने आ गई।",
+     "en": "The story was printed, and the same crowd came back for its money."
+    },
+    {
+     "ur": "Ponzi باہر نکلا، مسکرایا، اور سب کو coffee اور doughnuts دیے۔",
+     "hi": "पोंज़ी बाहर निकला, मुस्कुराया, और सबको कॉफ़ी और डोनट्स दिए।",
+     "en": "Ponzi stepped out, smiled, and handed round coffee and doughnuts."
+    },
+    {
+     "ur": "تین دن میں اس نے بیس لاکھ dollar لوٹا دیے۔",
+     "hi": "तीन दिन में उसने बीस लाख डॉलर लौटा दिए।",
+     "en": "In three days he paid back two million dollars."
+    },
+    {
+     "ur": "بہت سے لوگ شرمندہ ہو کر گھر چلے گئے، اور پیسے وہیں چھوڑ گئے۔",
+     "hi": "बहुत से लोग शर्मिंदा होकर घर चले गए, और पैसे वहीं छोड़ गए।",
+     "en": "Many changed their minds and left their money with him."
+    },
+    {
+     "ur": "مگر اس کا اپنا publicity والا آدمی اندر کے paper دیکھ چکا تھا۔",
+     "hi": "मगर उसका अपना पब्लिसिटी वाला आदमी अंदर के पेपर देख चुका था।",
+     "en": "But his own publicity man had seen the papers inside."
+    },
+    {
+     "ur": "وہ اسی اخبار کے پاس گیا، اور لکھا: یہ آدمی کنگال ہے۔",
+     "hi": "वो उसी अख़बार के पास गया, और लिखा: ये आदमी कंगाल है।",
+     "en": "He went to that same newspaper and wrote: this man is broke."
+    },
+    {
+     "ur": "پھر حکومت کا حساب آیا: ستر لاکھ dollar کا قرض۔",
+     "hi": "फिर सरकार का हिसाब आया: सत्तर लाख डॉलर का क़र्ज़।",
+     "en": "Then came the official count: seven million dollars in debt."
+    }
+   ],
+   "shots": [
+    {
+     "scene": "story_set",
+     "cam": 3,
+     "weight": 1.0,
+     "params": {
+      "land": "street",
+      "things": [
+       "crowd"
+      ],
+      "year": 1920
+     }
+    },
+    {
+     "scene": "coins",
+     "cam": 4,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "story_set",
+     "cam": 4,
+     "weight": 1.0,
+     "params": {
+      "land": "table",
+      "things": [
+       "newspapers"
+      ],
+      "year": 1920
+     }
+    }
+   ]
+  },
+  {
+   "key": "the-name",
+   "title_en": "The Name",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "اگست انیس سو بیس میں Ponzi نے خود کو police کے حوالے کر دیا۔",
+     "hi": "अगस्त उन्नीस सौ बीस में पोंज़ी ने ख़ुद को पुलिस के हवाले कर दिया।",
+     "en": "In August 1920 Ponzi gave himself up."
+    },
+    {
+     "ur": "اس کے ساتھ چھ banks بھی ڈوب گئے۔",
+     "hi": "उसके साथ छह बैंक भी डूब गए।",
+     "en": "Six banks went down with him."
+    },
+    {
+     "ur": "لوگوں کو ایک dollar کے بدلے تیس cent بھی نہیں ملے۔",
+     "hi": "लोगों को एक डॉलर के बदले तीस सेंट भी नहीं मिले।",
+     "en": "People got back less than thirty cents for each dollar."
+    },
+    {
+     "ur": "عجیب بات یہ ہے کہ یہ idea اس کا تھا ہی نہیں۔",
+     "hi": "अजीब बात ये है कि ये विचार उसका था ही नहीं।",
+     "en": "The odd thing is that the idea was not even his."
+    },
+    {
+     "ur": "اس نے تو بس وہی کیا جو Canada والے bank میں دیکھا تھا۔",
+     "hi": "उसने तो बस वही किया जो कनाडा वाले बैंक में देखा था।",
+     "en": "He had only done what he saw in that bank in Canada."
+    },
+    {
+     "ur": "پھر بھی آج دنیا بھر میں ایسے ہر دھوکھے کو Ponzi scheme کہتے ہیں۔",
+     "hi": "फिर भी आज दुनिया भर में ऐसे हर धोखे को पोंज़ी स्कीम कहते हैं।",
+     "en": "Yet today, all over the world, a fraud like this is called a Ponzi scheme."
+    },
+    {
+     "ur": "بتاؤ: اگر آپ کا دوست double پیسے لے کر آتا، تو آپ رکتے یا line میں لگ جاتے؟",
+     "hi": "बताओ: अगर आपका दोस्त डबल पैसे लेकर आता, तो आप रुकते या लाइन में लग जाते?",
+     "en": "Tell us: if your friend came home with double his money, would you wait, or join the line?"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "archive",
+     "cam": 5,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "timeline",
+     "cam": 0,
+     "weight": 1.4,
+     "params": {
+      "events": [
+       {
+        "when": "1903",
+        "label": "Lands in Boston"
+       },
+       {
+        "when": "1920",
+        "label": "The scheme falls"
+       },
+       {
+        "when": "2008",
+        "label": "Madoff"
+       }
+      ]
+     }
+    },
+    {
+     "scene": "story_set",
+     "cam": 3,
+     "weight": 1.0,
+     "params": {
+      "land": "street",
+      "things": [
+       "columns_building"
+      ],
+      "year": 1920
+     }
+    }
+   ]
+  }
+ ],
+ "shorts": [
+  {
+   "slug": "ponzi-coupon-count",
+   "title_en": "He Needed 160 Million Coupons. There Were 27,000",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "سولہ کروڑ coupons چاہیے تھے، اور پوری دنیا میں تھے ستائیس ہزار۔",
+     "hi": "सोलह करोड़ कूपन चाहिए थे, और पूरी दुनिया में थे सत्ताईस हज़ार।",
+     "en": "He needed 160 million coupons, and the whole world had 27,000."
+    },
+    {
+     "ur": "یہ حساب انیس سو بیس میں ایک اخبار نے لگایا تھا۔",
+     "hi": "ये हिसाब उन्नीस सौ बीस में एक अख़बार ने लगाया था।",
+     "en": "A newspaper did this sum in 1920."
+    },
+    {
+     "ur": "آدمی کا نام تھا Charles Ponzi۔",
+     "hi": "आदमी का नाम था चार्ल्स पोंज़ी।",
+     "en": "The man's name was Charles Ponzi."
+    },
+    {
+     "ur": "وہ کہتا تھا: میں ڈاک کے coupons سستے لے کر مہنگے بیچتا ہوں۔",
+     "hi": "वो कहता था: मैं डाक के कूपन सस्ते लेकर महँगे बेचता हूँ।",
+     "en": "He said: I buy postal coupons cheap and sell them dear."
+    },
+    {
+     "ur": "اسلئے پینتالیس دن میں آپ کے پیسے پر پچاس percent profit۔",
+     "hi": "इसलिए पैंतालीस दिन में आपके पैसे पर पचास परसेंट मुनाफ़ा।",
+     "en": "So you get fifty percent on your money in 45 days."
+    },
+    {
+     "ur": "اور لوگوں کو سچ میں پیسے مل رہے تھے۔",
+     "hi": "और लोगों को सच में पैसे मिल रहे थे।",
+     "en": "And people really were being paid."
+    },
+    {
+     "ur": "ہر دن ہزاروں لوگ line میں لگتے تھے، police والے بھی۔",
+     "hi": "हर दिन हज़ारों लोग लाइन में लगते थे, पुलिस वाले भी।",
+     "en": "Thousands stood in line every day, policemen too."
+    },
+    {
+     "ur": "مگر coupons تو تھے ہی نہیں۔ پھر profit کہاں سے آ رہا تھا؟",
+     "hi": "मगर कूपन तो थे ही नहीं। फिर मुनाफ़ा कहाँ से आ रहा था?",
+     "en": "But there were no coupons. So where did the profit come from?"
+    },
+    {
+     "ur": "جواب line میں ہی کھڑا تھا۔",
+     "hi": "जवाब लाइन में ही खड़ा था।",
+     "en": "The answer was standing in that same line."
+    },
+    {
+     "ur": "پرانے لوگوں کو پیسہ نئے لوگوں کی جیب سے مل رہا تھا۔",
+     "hi": "पुराने लोगों को पैसा नए लोगों की जेब से मिल रहा था।",
+     "en": "The old ones were paid from the pockets of the new ones."
+    },
+    {
+     "ur": "پھر ایک دن نئے لوگ آنے بند ہو گئے۔ پوری کہانی ہماری film میں ہے۔",
+     "hi": "फिर एक दिन नए लोग आने बंद हो गए। पूरी कहानी हमारी फ़िल्म में है।",
+     "en": "Then one day new people stopped coming. The whole story is in our film."
+    }
+   ],
+   "shots": [
+    {
+     "scene": "coins",
+     "cam": 5,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "archive",
+     "cam": 6,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "bars",
+     "cam": 1,
+     "weight": 1.4,
+     "params": {
+      "title": "Coupons",
+      "values": [
+       160000000,
+       27000
+      ],
+      "labels": [
+       "Needed",
+       "In the world"
+      ],
+      "unit": ""
+     }
+    },
+    {
+     "scene": "modern_city",
+     "cam": 5,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "slug": "ponzi-two-dollars",
+   "title_en": "He Landed With $2.50 and a Big Hope",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "جیب میں ڈھائی dollar، اور آنکھوں میں دس لاکھ کے dream۔",
+     "hi": "जेब में ढाई डॉलर, और आँखों में दस लाख के ड्रीम।",
+     "en": "Two and a half dollars in his pocket, and dreams of a million."
+    },
+    {
+     "ur": "انیس سو تین میں Charles Ponzi جہاز سے Boston اترا۔",
+     "hi": "उन्नीस सौ तीन में चार्ल्स पोंज़ी जहाज़ से बोस्टन उतरा।",
+     "en": "In 1903 Charles Ponzi stepped off a ship in Boston."
+    },
+    {
+     "ur": "باقی پیسے وہ راستے میں جوئے میں ہار چکا تھا۔",
+     "hi": "बाक़ी पैसे वो रास्ते में जुए में हार चुका था।",
+     "en": "The rest of his money he had lost gambling on the way."
+    },
+    {
+     "ur": "اس نے برتن دھوئے، فرش پر سویا، اور دو بار jail گیا۔",
+     "hi": "उसने बर्तन धोए, फ़र्श पर सोया, और दो बार जेल गया।",
+     "en": "He washed dishes, slept on a floor, and went to prison twice."
+    },
+    {
+     "ur": "سولہ سال تک ہر کام میں ناکامی۔",
+     "hi": "सोलह साल तक हर काम में नाकामी।",
+     "en": "For sixteen years, every plan failed."
+    },
+    {
+     "ur": "پھر ایک دن اسے ڈاک کا ایک چھوٹا سا coupon ملا۔",
+     "hi": "फिर एक दिन उसे डाक का एक छोटा सा कूपन मिला।",
+     "en": "Then one day he was sent a small postal coupon."
+    },
+    {
+     "ur": "اسی coupon سے اس نے ایک کہانی بنائی، اور لوگوں نے یقین کر لیا۔",
+     "hi": "उसी कूपन से उसने एक कहानी बनाई, और लोगों ने यक़ीन कर लिया।",
+     "en": "Out of that coupon he made a story, and people believed it."
+    },
+    {
+     "ur": "اگلے سال اس کے پاس ہر دن لاکھوں dollar آ رہے تھے۔",
+     "hi": "अगले साल उसके पास हर दिन लाखों डॉलर आ रहे थे।",
+     "en": "The next year, hundreds of thousands of dollars came in every day."
+    },
+    {
+     "ur": "بڑا گھر، مہنگی car، اور باہر لوگوں کی لمبی line۔",
+     "hi": "बड़ा घर, महँगी कार, और बाहर लोगों की लंबी लाइन।",
+     "en": "A mansion, a fine car, and a long line of people outside."
+    },
+    {
+     "ur": "صرف ایک مسئلہ تھا: اس کہانی میں اصلی business تھا ہی نہیں۔",
+     "hi": "सिर्फ़ एक मसला था: इस कहानी में असली कारोबार था ही नहीं।",
+     "en": "There was just one problem: behind the story there was no real business."
+    },
+    {
+     "ur": "آپ اس line میں ہوتے تو کون سا سوال پوچھتے؟",
+     "hi": "आप उस लाइन में होते तो कौन सा सवाल पूछते?",
+     "en": "If you had stood in that line, what would you have asked?"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "ocean_ship",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "modern_city",
+     "cam": 6,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "coins",
+     "cam": 6,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "archive",
+     "cam": 7,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,788 @@
+{
+ "id": "chile-miners-69-days-underground",
+ "priority": 2,
+ "category_slug": "real-stories-events",
+ "title_en": "33 Men, 700 Metres Down, 69 Days",
+ "title_hi": "33 आदमी, 700 मीटर नीचे, और 69 दिन",
+ "subject": "2010 Copiapó mining accident",
+ "summary_en": "On 5 August 2010 a mine in Chile fell in and shut 33 men 700 metres under the desert. For 17 days nobody knew if they were alive. Then a drill came up with a piece of paper tied to it.",
+ "keywords": [
+  "Chile miners rescue",
+  "Copiapo mining accident",
+  "San Jose mine",
+  "33 miners",
+  "Luis Urzua",
+  "Fenix capsule",
+  "true rescue story"
+ ],
+ "origin": "curated",
+ "cast": [
+  {
+   "name": "Urzúa",
+   "who": ""
+  }
+ ],
+ "sources": [
+  {
+   "id": "wiki",
+   "title": "Wikipedia: 2010 Copiap%C3%B3 mining accident",
+   "url": "https://en.wikipedia.org/wiki/2010_Copiap%C3%B3_mining_accident"
+  },
+  {
+   "id": "smithsonian",
+   "title": "Smithsonian Magazine: The Capsule That Saved the Chilean Miners",
+   "url": "https://www.smithsonianmag.com/innovation/the-capsule-that-saved-the-chilean-miners-5620851/"
+  }
+ ],
+ "facts": [
+  {
+   "claim": "33 men were trapped 700 metres underground and rescued 69 days later.",
+   "quote": "Thirty-three men were trapped 700 meters (2,300 ft) underground",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "The safety ladder required by code was missing.",
+   "quote": "the ladders required by safety codes were missing",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "Emergency supplies meant for two or three days lasted two weeks.",
+   "quote": "intended to last only two or three days",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "The eighth borehole broke through at 688 metres on 22 August.",
+   "quote": "On 22 August, the eighth borehole broke through at a depth of 688 meters",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "The note said that all 33 were well in the refuge.",
+   "quote": "We are well in the Refuge – the 33",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "Decisions were made by majority vote.",
+   "quote": "Everything was voted on; we were 33 men, so 16 plus one was a majority",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "Plan B reached the miners first, on 9 October 2010.",
+   "quote": "Plan B's Schramm T130XD was the first to reach the trapped miners",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "The Fénix 2 capsule was 54 centimetres in diameter.",
+   "quote": "a device 54 centimeters (21 in) in diameter",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "Urzúa was the last miner to come up.",
+   "quote": "Urzúa was the last to ascend",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "No charges were filed after three years of investigation.",
+   "quote": "concluded in August 2013 after three years, with no charges filed",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  }
+ ],
+ "chapters": [
+  {
+   "key": "the-drill",
+   "title_en": "The Drill",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "سترہ دن تک لوگ ایک پہاڑ میں سراخ کرتے رہے، اور نیچے سے کوئی جواب نہیں آیا۔",
+     "hi": "सत्रह दिन तक लोग एक पहाड़ में सुराख़ करते रहे, और नीचे से कोई जवाब नहीं आया।",
+     "en": "For seventeen days people drilled into a mountain, and nothing answered from below."
+    },
+    {
+     "ur": "سات بار drill ان تک نہیں پہنچی۔",
+     "hi": "सात बार ड्रिल उन तक नहीं पहुँची।",
+     "en": "Seven times the drill did not find them."
+    },
+    {
+     "ur": "آٹھویں بار وہ چھ سو اٹھاسی metre نیچے ایک خالی جگہ میں نکلی۔",
+     "hi": "आठवीं बार वो छह सौ अट्ठासी मीटर नीचे एक ख़ाली जगह में निकली।",
+     "en": "The eighth time, 688 metres down, it broke into an open space."
+    },
+    {
+     "ur": "اوپر والوں نے کان لگایا۔ لوہے پر کوئی ٹھک-ٹھک کر رہا تھا۔",
+     "hi": "ऊपर वालों ने कान लगाया। लोहे पर कोई ठक-ठक कर रहा था।",
+     "en": "The people above listened. Someone was tapping on the steel."
+    },
+    {
+     "ur": "Drill واپس اوپر کھینچی گئی۔",
+     "hi": "ड्रिल वापस ऊपर खींची गई।",
+     "en": "They pulled the drill back up."
+    },
+    {
+     "ur": "اس کے سرے پر tape سے ایک paper بندھا ہوا تھا۔",
+     "hi": "उसके सिरे पर टेप से एक पेपर बंधा हुआ था।",
+     "en": "Taped to its tip was a piece of paper."
+    },
+    {
+     "ur": "اس پر کیا لکھا تھا؟ اور تینتیس لوگ وہاں نیچے سترہ دن رہے کیسے؟",
+     "hi": "उस पर क्या लिखा था? और तैंतीस लोग वहाँ नीचे सत्रह दिन रहे कैसे?",
+     "en": "What did it say? And how had thirty-three men lasted seventeen days down there?"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "excavation",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "cave",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "excavation",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "the-collapse",
+   "title_en": "The Collapse",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "پانچ اگست دو ہزار دس، Chile کا ریگستان۔ دوپہر کے دو بجے۔",
+     "hi": "पाँच अगस्त दो हज़ार दस, चिली का रेगिस्तान। दोपहर के दो बजे।",
+     "en": "August 5, 2010, a desert in Chile. Two in the afternoon."
+    },
+    {
+     "ur": "San José کی mine میں چونتیس لوگ کام کر رہے تھے۔",
+     "hi": "सान होज़े की माइन में चौंतीस लोग काम कर रहे थे।",
+     "en": "Thirty-four men were at work in the San José mine."
+    },
+    {
+     "ur": "اچانک پہاڑ اندر سے ٹوٹنے لگا۔",
+     "hi": "अचानक पहाड़ अंदर से टूटने लगा।",
+     "en": "Suddenly the mountain began to break from the inside."
+    },
+    {
+     "ur": "ایک driver اپنا truck لے کر باہر نکل گیا۔ باقی تینتیس اندر رہ گئے۔",
+     "hi": "एक ड्राइवर अपना ट्रक लेकर बाहर निकल गया। बाक़ी तैंतीस अंदर रह गए।",
+     "en": "One truck driver got out. The other thirty-three were shut in."
+    },
+    {
+     "ur": "دھول اتنی تھی کہ چھ گھنٹے تک کسی کو کچھ نظر نہیں آیا۔",
+     "hi": "धूल इतनी थी कि छह घंटे तक किसी को कुछ नज़र नहीं आया।",
+     "en": "The dust was so thick that for six hours nobody could see."
+    },
+    {
+     "ur": "پھر وہ ہوا والے راستے کی طرف بھاگے۔ وہاں ایک سیڑھی ہونی چاہیے تھی۔",
+     "hi": "फिर वो हवा वाले रास्ते की तरफ़ भागे। वहाँ एक सीढ़ी होनी चाहिए थी।",
+     "en": "Then they ran to the air shaft. There should have been a ladder."
+    },
+    {
+     "ur": "سیڑھی کبھی لگائی ہی نہیں گئی تھی۔",
+     "hi": "सीढ़ी कभी लगाई ही नहीं गई थी।",
+     "en": "The ladder was missing."
+    }
+   ],
+   "shots": [
+    {
+     "scene": "cave",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "desert_drive",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "map3d",
+     "cam": 0,
+     "weight": 1.4,
+     "params": {
+      "center": [
+       -30.3,
+       -70.6
+      ],
+      "span": 14,
+      "markers": [
+       {
+        "label": "San José mine",
+        "lat": -27.16,
+        "lon": -70.5,
+        "main": true
+       },
+       {
+        "label": "Santiago",
+        "lat": -33.45,
+        "lon": -70.66
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "key": "food-for-two-days",
+   "title_en": "Food for Two Days",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "Shift کے بڑے تھے Luis Urzúa۔ انہوں نے سب کو ایک کمرے میں جمع کیا۔",
+     "hi": "शिफ़्ट के बड़े थे लुइस उर्सुआ। उन्होंने सबको एक कमरे में जमा किया।",
+     "en": "The head of the shift was Luis Urzúa. He gathered everyone in one room."
+    },
+    {
+     "ur": "کمرہ پچاس square metre کا تھا، اور اس میں کھانا صرف دو-تین دن کا۔",
+     "hi": "कमरा पचास स्क्वेयर मीटर का था, और उसमें खाना सिर्फ़ दो-तीन दिन का।",
+     "en": "The room was fifty square metres, with food for two or three days."
+    },
+    {
+     "ur": "Urzúa نے کھانا گنا، اور بہت چھوٹے حصے بنائے۔",
+     "hi": "उर्सुआ ने खाना गिना, और बहुत छोटे हिस्से बनाए।",
+     "en": "Urzúa counted the food, and cut it into very small shares."
+    },
+    {
+     "ur": "ہر فیصلہ vote سے ہوتا تھا۔ تینتیس لوگ، تو سترہ vote چاہیے۔",
+     "hi": "हर फ़ैसला वोट से होता था। तैंतीस लोग, तो सत्रह वोट चाहिए।",
+     "en": "Everything was put to a vote. Thirty-three men, so seventeen votes."
+    },
+    {
+     "ur": "کسی ایک کا دل ٹوٹتا، تو باقی اسے سنبھال لیتے۔",
+     "hi": "किसी एक का दिल टूटता, तो बाक़ी उसे संभाल लेते।",
+     "en": "When one man lost heart, the others held him up."
+    },
+    {
+     "ur": "دو دن کا کھانا دو ہفتے چلا۔",
+     "hi": "दो दिन का खाना दो हफ़्ते चला।",
+     "en": "Food for two days lasted two weeks."
+    },
+    {
+     "ur": "پھر وہ بھی ختم ہو گیا۔ اور تب انہیں drill کی آواز سنائی دی۔",
+     "hi": "फिर वो भी ख़त्म हो गया। और तब उन्हें ड्रिल की आवाज़ सुनाई दी।",
+     "en": "Then that ran out as well. And now they could hear a drill."
+    }
+   ],
+   "shots": [
+    {
+     "scene": "cave",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "hourglass",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "cave",
+     "cam": 3,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "the-note",
+   "title_en": "The Note",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "Drill قریب آتی تھی، اور پھر دور چلی جاتی تھی۔",
+     "hi": "ड्रिल क़रीब आती थी, और फिर दूर चली जाती थी।",
+     "en": "The sound of drilling came near, and went away again."
+    },
+    {
+     "ur": "اوپر والوں کے پاس mine کے پرانے map تھے، اور وہ غلط نکلے۔",
+     "hi": "ऊपर वालों के पास माइन के पुराने मैप थे, और वो ग़लत निकले।",
+     "en": "The rescuers had old maps of the mine, and the maps were wrong."
+    },
+    {
+     "ur": "نیچے لوگوں نے letter لکھ کر تیار رکھے ہوئے تھے۔",
+     "hi": "नीचे लोगों ने लेटर लिखकर तैयार रखे हुए थे।",
+     "en": "Below, the men had their letters written and ready."
+    },
+    {
+     "ur": "بائیس اگست کو drill چھت توڑ کر ان کے سامنے آ گئی۔",
+     "hi": "बाईस अगस्त को ड्रिल छत तोड़कर उनके सामने आ गई।",
+     "en": "On August 22 the drill came through, right in front of them."
+    },
+    {
+     "ur": "انہوں نے اس پر paper باندھا، اور لوہے کو زور سے بجایا۔",
+     "hi": "उन्होंने उस पर पेपर बांधा, और लोहे को ज़ोर से बजाया।",
+     "en": "They tied a paper to it, and banged on the steel."
+    },
+    {
+     "ur": "اوپر وہ paper کھولا گیا: ہم ٹھیک ہیں، تینتیس کے تینتیس۔",
+     "hi": "ऊपर वो पेपर खोला गया: हम ठीक हैं, तैंतीस के तैंतीस।",
+     "en": "Up above they opened it: we are well, all thirty-three."
+    },
+    {
+     "ur": "یہ لفظ پورے Chile میں پھیل گئے۔ مگر وہ اب بھی سات سو metre نیچے تھے۔",
+     "hi": "ये लफ़्ज़ पूरे चिली में फैल गए। मगर वो अब भी सात सौ मीटर नीचे थे।",
+     "en": "The words went all over Chile. But the men were still 700 metres down."
+    }
+   ],
+   "shots": [
+    {
+     "scene": "cave",
+     "cam": 4,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "archive",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "modern_city",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "three-machines",
+   "title_en": "Three Machines",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "سراخ صرف اتنا چوڑا تھا جتنا ایک ہاتھ۔",
+     "hi": "सुराख़ सिर्फ़ इतना चौड़ा था जितना एक हाथ।",
+     "en": "The hole was no wider than a hand."
+    },
+    {
+     "ur": "اسی سے کھانا، دوا اور گھر کے letter نیچے جاتے تھے۔",
+     "hi": "उसी से खाना, दवा और घर के लेटर नीचे जाते थे।",
+     "en": "Through it went food, medicine and letters from home."
+    },
+    {
+     "ur": "انسان کو نکالنے کے لیے بہت بڑا راستہ چاہیے تھا۔",
+     "hi": "इंसान को निकालने के लिए बहुत बड़ा रास्ता चाहिए था।",
+     "en": "To bring out a man, they needed a far bigger one."
+    },
+    {
+     "ur": "تین machines ایک ساتھ لگائی گئیں: Plan A، Plan B اور Plan C۔",
+     "hi": "तीन मशीनें एक साथ लगाई गईं: प्लान ए, प्लान बी और प्लान सी।",
+     "en": "Three machines went to work at once: Plan A, Plan B and Plan C."
+    },
+    {
+     "ur": "ان سے کہا گیا کہ شاید Christmas تک انتظار کرنا پڑے۔",
+     "hi": "उनसे कहा गया कि शायद क्रिसमस तक इंतज़ार करना पड़े।",
+     "en": "The men were told it could take until Christmas."
+    },
+    {
+     "ur": "NASA کے doctors آئے، کیونکہ یہ حال انترکش میں رہنے جیسا تھا۔",
+     "hi": "नासा के डॉक्टर्स आए, क्योंकि ये हाल अंतरिक्ष में रहने जैसा था।",
+     "en": "Experts came from NASA, because this was like living in space."
+    },
+    {
+     "ur": "نو اکتوبر کی صبح Plan B سب سے پہلے پہنچ گیا۔",
+     "hi": "नौ अक्टूबर की सुबह प्लान बी सबसे पहले पहुँच गया।",
+     "en": "On the morning of October 9, Plan B got there first."
+    }
+   ],
+   "shots": [
+    {
+     "scene": "excavation",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "bars",
+     "cam": 0,
+     "weight": 1.4,
+     "params": {
+      "title": "How deep each drill got (metres)",
+      "values": [
+       598,
+       638,
+       372
+      ],
+      "labels": [
+       "Plan A",
+       "Plan B",
+       "Plan C"
+      ],
+      "unit": ""
+     }
+    },
+    {
+     "scene": "factory",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "the-capsule",
+   "title_en": "The Capsule",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "اب لوہے کا ایک capsule آیا، جس کا نام تھا Fénix۔",
+     "hi": "अब लोहे का एक कैप्सूल आया, जिसका नाम था फ़ीनिक्स।",
+     "en": "Now came a steel capsule called Fénix."
+    },
+    {
+     "ur": "وہ صرف چون centimetre چوڑا تھا۔ ایک آدمی، سیدھا کھڑا ہوا۔",
+     "hi": "वो सिर्फ़ चौवन सेंटीमीटर चौड़ा था। एक आदमी, सीधा खड़ा हुआ।",
+     "en": "It was only 54 centimetres wide. One man, standing straight."
+    },
+    {
+     "ur": "اگر capsule اٹک جائے تو نیچے سے کھلتا تھا، تاکہ آدمی واپس اتر سکے۔",
+     "hi": "अगर कैप्सूल अटक जाए तो नीचे से खुलता था, ताकि आदमी वापस उतर सके।",
+     "en": "If it got stuck, its floor could open and let him back down."
+    },
+    {
+     "ur": "پہلے ایک بچانے والا خود نیچے گیا: Manuel González۔",
+     "hi": "पहले एक बचाने वाला ख़ुद नीचे गया: मैनुएल गोंज़ालेज़।",
+     "en": "First a rescuer went down himself: Manuel González."
+    },
+    {
+     "ur": "اٹھارہ minute کا راستہ، اندھیرے میں، ایک ٹوٹے ہوئے پہاڑ کے اندر۔",
+     "hi": "अठारह मिनट का रास्ता, अंधेरे में, एक टूटे हुए पहाड़ के अंदर।",
+     "en": "Eighteen minutes, in the dark, through a broken mountain."
+    },
+    {
+     "ur": "اوپر سب خاموش کھڑے تھے۔ دنیا بھر میں لاکھوں لوگ screen کے سامنے تھے۔",
+     "hi": "ऊपर सब ख़ामोश खड़े थे। दुनिया भर में लाखों लोग स्क्रीन के सामने थे।",
+     "en": "Above, families waited. Millions around the world watched their screens."
+    },
+    {
+     "ur": "پھر رسی واپس اوپر آنے لگی، اور اس بار وہ خالی نہیں تھی۔",
+     "hi": "फिर रस्सी वापस ऊपर आने लगी, और इस बार वो ख़ाली नहीं थी।",
+     "en": "Then the cable began to climb, and this time it was not empty."
+    }
+   ],
+   "shots": [
+    {
+     "scene": "spacecraft",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "cave",
+     "cam": 5,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "excavation",
+     "cam": 3,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "the-last-man",
+   "title_en": "The Last Man",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "ایک-ایک کرکے capsule اوپر آتا رہا۔",
+     "hi": "एक-एक करके कैप्सूल ऊपर आता रहा।",
+     "en": "One by one the capsule brought them up."
+    },
+    {
+     "ur": "ہر بار دروازہ کھلتا، اور ایک گھر والے دوڑ پڑتے۔",
+     "hi": "हर बार दरवाज़ा खुलता, और एक घर वाले दौड़ पड़ते।",
+     "en": "Each time the door opened, one more family had its man back."
+    },
+    {
+     "ur": "انہتر دن بعد سب سے آخر میں Luis Urzúa باہر آئے۔",
+     "hi": "उनहत्तर दिन बाद सबसे आख़िर में लुइस उर्सुआ बाहर आए।",
+     "en": "After sixty-nine days the last to come out was Luis Urzúa."
+    },
+    {
+     "ur": "انہوں نے president سے کہا: میں یہ shift آپ کے حوالے کرتا ہوں، جیسا وعدہ تھا۔",
+     "hi": "उन्होंने प्रेज़िडेंट से कहा: मैं ये शिफ़्ट आपके हवाले करता हूँ, जैसा वादा था।",
+     "en": "He told the president: I have delivered to you this shift of workers, as we agreed."
+    },
+    {
+     "ur": "تینتیس گئے تھے، تینتیس واپس آئے۔",
+     "hi": "तैंतीस गए थे, तैंतीस वापस आए।",
+     "en": "Thirty-three had gone down, and thirty-three came back."
+    },
+    {
+     "ur": "مگر mine کے مالکوں پر کبھی کوئی case نہیں چلا، اور کئی لوگوں کو پھر کام نہیں ملا۔",
+     "hi": "मगर माइन के मालिकों पर कभी कोई केस नहीं चला, और कई लोगों को फिर काम नहीं मिला।",
+     "en": "But no charges were ever filed over the mine, and many of the men could not find work again."
+    },
+    {
+     "ur": "بتاؤ: کھانا دو دن کا ہو اور لوگ تینتیس، تو آپ اسے کیسے بانٹتے؟",
+     "hi": "बताओ: खाना दो दिन का हो और लोग तैंतीस, तो आप उसे कैसे बांटते?",
+     "en": "Tell us: with food for two days and thirty-three men, how would you have shared it?"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "excavation",
+     "cam": 4,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "timeline",
+     "cam": 0,
+     "weight": 1.4,
+     "params": {
+      "events": [
+       {
+        "when": "5 Aug",
+        "label": "The collapse"
+       },
+       {
+        "when": "22 Aug",
+        "label": "The note"
+       },
+       {
+        "when": "13 Oct",
+        "label": "All out"
+       }
+      ]
+     }
+    },
+    {
+     "scene": "cave",
+     "cam": 6,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  }
+ ],
+ "shorts": [
+  {
+   "slug": "chile-note-on-the-drill",
+   "title_en": "The Note That Came Up With the Drill",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "Drill اوپر آئی، اور اس کے سرے پر ایک paper بندھا ہوا تھا۔",
+     "hi": "ड्रिल ऊपर आई, और उसके सिरे पर एक पेपर बंधा हुआ था।",
+     "en": "The drill came up, and a piece of paper was tied to its tip."
+    },
+    {
+     "ur": "سترہ دن سے تینتیس لوگ زمین کے سات سو metre نیچے لاپتہ تھے۔",
+     "hi": "सत्रह दिन से तैंतीस लोग ज़मीन के सात सौ मीटर नीचे लापता थे।",
+     "en": "For seventeen days thirty-three men had been missing 700 metres underground."
+    },
+    {
+     "ur": "اوپر والے سراخ پر سراخ کر رہے تھے، اور ہر بار جگہ غلط نکلتی تھی۔",
+     "hi": "ऊपर वाले सुराख़ पर सुराख़ कर रहे थे, और हर बार जगह ग़लत निकलती थी।",
+     "en": "Above, they drilled hole after hole, and each one missed."
+    },
+    {
+     "ur": "Mine کے map پرانے تھے، اور پتھر بہت سخت۔",
+     "hi": "माइन के मैप पुराने थे, और पत्थर बहुत सख़्त।",
+     "en": "The maps were old, and the rock was hard."
+    },
+    {
+     "ur": "نیچے لوگ ہر روز اس آواز کو سن رہے تھے۔",
+     "hi": "नीचे लोग हर रोज़ उस आवाज़ को सुन रहे थे।",
+     "en": "Below, the men heard that sound day after day."
+    },
+    {
+     "ur": "کھانا صرف دو دن کا تھا۔",
+     "hi": "खाना सिर्फ़ दो दिन का था।",
+     "en": "They had food for only two days."
+    },
+    {
+     "ur": "انہوں نے letter لکھ کر تیار رکھ لیے۔",
+     "hi": "उन्होंने लेटर लिखकर तैयार रख लिए।",
+     "en": "They wrote their notes and kept them ready."
+    },
+    {
+     "ur": "آٹھویں سراخ میں drill سیدھی ان کے پاس پہنچ گئی۔",
+     "hi": "आठवें सुराख़ में ड्रिल सीधी उनके पास पहुँच गई।",
+     "en": "With the eighth hole, the drill came straight to them."
+    },
+    {
+     "ur": "کسی نے اس پر tape سے paper لگایا، اور لوہے کو زور سے بجایا۔",
+     "hi": "किसी ने उस पर टेप से पेपर लगाया, और लोहे को ज़ोर से बजाया।",
+     "en": "Somebody taped a paper to it, and banged on the steel."
+    },
+    {
+     "ur": "اس paper پر کیا لکھا تھا؟ پوری کہانی ہماری film میں ہے۔",
+     "hi": "उस पेपर पर क्या लिखा था? पूरी कहानी हमारी फ़िल्म में है।",
+     "en": "What did the paper say? The whole story is in our film."
+    }
+   ],
+   "shots": [
+    {
+     "scene": "excavation",
+     "cam": 5,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "cave",
+     "cam": 7,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "archive",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "excavation",
+     "cam": 6,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "slug": "chile-food-for-two-days",
+   "title_en": "Food for Two Days, Thirty-Three Men",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "کھانا دو دن کا، لوگ تینتیس، اور دروازہ ایک ٹوٹا ہوا پہاڑ۔",
+     "hi": "खाना दो दिन का, लोग तैंतीस, और दरवाज़ा एक टूटा हुआ पहाड़।",
+     "en": "Food for two days, thirty-three men, and a broken mountain for a door."
+    },
+    {
+     "ur": "اگست دو ہزار دس، Chile کی ایک mine۔ راستہ بند ہو چکا تھا۔",
+     "hi": "अगस्त दो हज़ार दस, चिली की एक माइन। रास्ता बंद हो चुका था।",
+     "en": "August 2010, a mine in Chile. The way out was gone."
+    },
+    {
+     "ur": "Shift کے بڑے Luis Urzúa نے سب سے پہلے کھانا گنا۔",
+     "hi": "शिफ़्ट के बड़े लुइस उर्सुआ ने सबसे पहले खाना गिना।",
+     "en": "Luis Urzúa, the head of the shift, began by counting the food."
+    },
+    {
+     "ur": "پھر انہوں نے ایک عجیب rule بنایا: ہر فیصلہ vote سے ہوگا۔",
+     "hi": "फिर उन्होंने एक अजीब रूल बनाया: हर फ़ैसला वोट से होगा।",
+     "en": "Then came a rule: everything would be voted on."
+    },
+    {
+     "ur": "تینتیس لوگ، تو جس کے پاس سترہ vote، اس کی بات مانی جائےگی۔",
+     "hi": "तैंतीस लोग, तो जिसके पास सत्रह वोट, उसकी बात मानी जाएगी।",
+     "en": "Thirty-three men, so whoever has seventeen votes, decides."
+    },
+    {
+     "ur": "ہر حصہ بہت چھوٹا تھا، مگر سب کا ایک جیسا۔",
+     "hi": "हर हिस्सा बहुत छोटा था, मगर सबका एक जैसा।",
+     "en": "They made the small supplies last by careful sharing."
+    },
+    {
+     "ur": "ایک ہفتہ گزرا، پھر دوسرا۔",
+     "hi": "एक हफ़्ता गुज़रा, फिर दूसरा।",
+     "en": "One week went by, then another."
+    },
+    {
+     "ur": "ہر آدمی کا weight آٹھ kilo کم ہو چکا تھا۔",
+     "hi": "हर आदमी का वेट आठ किलो कम हो चुका था।",
+     "en": "Each man had lost about eight kilos."
+    },
+    {
+     "ur": "اور جب کھانا ختم ہوا، تبھی اوپر سے ایک آواز قریب آنے لگی۔",
+     "hi": "और जब खाना ख़त्म हुआ, तभी ऊपर से एक आवाज़ क़रीब आने लगी।",
+     "en": "And just as the food ran out, a sound began to come closer from above."
+    },
+    {
+     "ur": "آپ اس کمرے میں ہوتے تو vote کس بات پر کرواتے؟",
+     "hi": "आप उस कमरे में होते तो वोट किस बात पर करवाते?",
+     "en": "If you had been in that room, what would you have put to the vote?"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "cave",
+     "cam": 8,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "hourglass",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "cave",
+     "cam": 9,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "spacecraft",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  }
+ ]
+}
