@@ -812,7 +812,7 @@
   {
     "production_id": "doc2-20270101-hidden-world-7f87cbda",
     "started_at": "2027-01-01T18:37:54.580158+00:00",
-    "status": "running",
+    "status": "completed",
     "attempts": 1,
     "stages": {
       "research": {
@@ -836,31 +836,31 @@
         "at": "2027-01-01T18:49:05.912423+00:00"
       },
       "render": {
-        "status": "running",
-        "at": "2027-01-01T22:03:15.166595+00:00"
+        "status": "done",
+        "at": "2027-01-01T22:08:12.237399+00:00"
       },
       "assembly": {
         "status": "done",
-        "at": "2027-01-01T22:03:15.167520+00:00"
+        "at": "2027-01-01T22:08:12.238591+00:00"
       },
       "hosting": {
         "status": "done",
-        "at": "2027-01-01T22:03:15.168527+00:00"
+        "at": "2027-01-01T22:08:12.239865+00:00"
       },
       "quality_check": {
         "status": "done",
-        "at": "2027-01-01T22:03:15.169540+00:00"
+        "at": "2027-01-01T22:08:12.241099+00:00"
       },
       "review": {
         "status": "done",
-        "at": "2027-01-01T22:03:15.177814+00:00"
+        "at": "2027-01-01T22:08:12.250572+00:00"
       }
     },
     "log": [],
     "title": "Khewra: The Sea Inside a Mountain",
     "pack_id": "khewra-salt-mine-secret",
     "category_slug": "hidden-world-geography",
-    "updated_at": "2027-01-01T22:03:15.177806+00:00",
+    "updated_at": "2027-01-01T22:08:12.250564+00:00",
     "slices": 42
   }
 ]
