@@ -1267,7 +1267,13 @@
         "views": 1
       }
     },
-    "doc2-20261231-business-bil-170d9266|youtube": {},
+    "doc2-20261231-business-bil-170d9266|youtube": {
+      "6": {
+        "views": 0,
+        "likes": 0,
+        "comments": 0
+      }
+    },
     "doc2-20261231-business-bil-170d9266|facebook": {
       "6": {
         "views": 16,
@@ -1275,11 +1281,31 @@
         "comments": 0
       }
     },
-    "doc2-20261231-business-bil-170d9266-part-05|tiktok": {},
-    "doc2-20261231-business-bil-170d9266-part-06|tiktok": {},
-    "doc2-20261231-business-bil-170d9266-short-01|youtube": {},
+    "doc2-20261231-business-bil-170d9266-part-05|tiktok": {
+      "6": {
+        "views": 1
+      }
+    },
+    "doc2-20261231-business-bil-170d9266-part-06|tiktok": {
+      "6": {
+        "views": 1
+      }
+    },
+    "doc2-20261231-business-bil-170d9266-short-01|youtube": {
+      "6": {
+        "views": 7,
+        "likes": 0,
+        "comments": 0
+      }
+    },
     "doc2-20261231-business-bil-170d9266-short-01|tiktok": {},
-    "doc2-20261231-business-bil-170d9266-short-01|facebook": {}
+    "doc2-20261231-business-bil-170d9266-short-01|facebook": {
+      "6": {
+        "views": 47,
+        "likes": 0,
+        "comments": 0
+      }
+    }
   },
   "days": {
     "2026-12-28": {
@@ -1475,7 +1501,7 @@
     "2027-01-02": {
       "youtube": {
         "videos": 21,
-        "views": 280,
+        "views": 281,
         "likes": 6,
         "comments": 0,
         "shares": 2,
@@ -1502,11 +1528,11 @@
       },
       "facebook": {
         "videos": 19,
-        "views": 707,
+        "views": 714,
         "likes": 1,
         "comments": 7,
         "shares": null,
-        "watch_minutes": 44.7,
+        "watch_minutes": 45.4,
         "followers": 1020
       }
     }
