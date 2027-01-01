@@ -1,6 +1,6 @@
 {
  "pid": "doc2-20270101-hidden-world-7f87cbda",
- "step": "build",
+ "step": "apply",
  "instead": [
   {
    "at": 50,
@@ -27,5 +27,5 @@
  "now": 1,
  "version": 2,
  "why": "The horses and the salt bridge are now shown while they are spoken of.",
- "request": 4
+ "request": 5
 }
