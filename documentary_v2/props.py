@@ -222,7 +222,7 @@ def lid(k: Kit) -> None:
     k.cyl((0, 0, 0), (0, 0, .16), .62, k.rust, None, 36); k.cyl((0, 0, .16), (0, 0, .24), .50, k.rust, .47, 36); [k.ball((.55 * math.cos(i * TAU / 12), .55 * math.sin(i * TAU / 12), .18), .045, k.steel, .7) for i in range(12)]; [k.cyl((e * .14, 0, .22), (e * .14, 0, .33), .018, k.steel) for e in (-1, 1)]; k.cyl((-.14, 0, .33), (.14, 0, .33), .018, k.steel)
 
 
-@thing(r"\bsafe\b(?! to| and|ly)|\bvaults?\b", (1.1, 1, 1.5), 1, "", "room", since=1800, indoors=True)
+@thing(r"\b(?:an?|the|his|her|their|iron|steel|bank|locked) safes?\b(?! place| way| distance| side| return| landing| haven| hands| and)|\bvaults?\b", (1.1, 1, 1.5), 1, "", "room", since=1800, indoors=True)
 def safe(k: Kit) -> None:
     c = k.m("safe", (.055, .075, .07), .4, metal=.4); k.box((0, .1, .75), (1.1, .9, 1.5), c); k.box((0, -.38, .75), (.95, .08, 1.35), c); k.cyl((-.1, -.42, .85), (-.1, -.50, .85), .12, k.brass, None, 28); [k.cyl((.2, -.44, .85), (.2 + .16 * math.cos(a), -.50, .85 + .16 * math.sin(a)), .016, k.brass) for a in (i * TAU / 5 for i in range(5))]; [k.ball((e * .36, -.43, z), .03, k.brass) for e in (-1, 1) for z in (.2, 1.3)]
 
@@ -342,7 +342,7 @@ def mast(k: Kit) -> None:
     k.cyl((0, 0, 28), (0, 0, 31), .05, k.steel); k.ball((0, 0, 31), .22, k.s.glow("top", (1, .1, .05), 30))
 
 
-@thing(r"\bcross(es)?\b(?=[^.]*(grave|buried|church))|\bgraves?\b|\bcemetery|\bfunerals?\b|\bburied\b(?=[^.]*(he|she|they|body|bodies))|\bcoffins?\b", (1, 2, 1.3), 12, "", "land", since=1500)
+@thing(r"\bcross(es)?\b(?=[^.]*(grave|buried|church))|\bgraves?\b|\bcemetery|\bfunerals?\b|\bburied\b(?=[^.]*\b(he|she|they|him|her|them|body|bodies)\b)|\bcoffins?\b", (1, 2, 1.3), 12, "", "land", since=1500)
 def grave(k: Kit) -> None: k.box((0, 0, .55), (.75, .14, 1.1), k.stone, .05 * math.sin(k.phase * 40)); k.cyl((0, -.07, 1.1), (0, .07, 1.1), .375, k.stone, None, 28); k.box((0, -1.0, .06), (.85, 1.8, .14), k.m("earth", (.13, .08, .05), 1, vary=.3))
 
 
@@ -361,7 +361,7 @@ def crates(k: Kit) -> None:
     for x, y in ((.95, .1), (1.25, .75)): k.s.lathe([(.24, 0), (.31, .25), (.33, .45), (.31, .65), (.24, .9)], k.wood, (x, y, 0), 24, k.root); [k.cyl((x, y, z), (x, y, z + .05), .325, k.steel, None, 28) for z in (.22, .62)]
 
 
-@thing(r"\bbeds?\b|\bhospitals?\b|\bdoctors?\b|\bsick\b|\bill(ness)?\b|\bpatients?\b|\bdisease\b", (1, 2.1, 1.1), 3, "", "room", indoors=True)
+@thing(r"(?<!lake )(?<!sea )(?<!river )(?<!flower )(?<!salt )\bbeds?\b|\bhospitals?\b|\bdoctors?\b|\bsick\b|\bill(ness)?\b|\bpatients?\b|\bdisease\b", (1, 2.1, 1.1), 3, "", "room", indoors=True)
 def bed(k: Kit) -> None: k.box((0, 0, .48), (.92, 2.0, .18), k.white); k.box((0, .25, .59), (.96, 1.45, .06), k.m("blanket", (.16, .24, .32), 1, vary=.2)); k.box((0, -.75, .62), (.6, .36, .12), k.white); [(k.cyl((e * .45, y, 0), (e * .45, y, 1.05 if y < 0 else .85), .022, k.steel)) for e in (-1, 1) for y in (-1.02, 1.02)]; [k.cyl((-.45, y, z), (.45, y, z), .018, k.steel) for y, z in ((-1.02, 1.05), (1.02, .85), (-1.02, .8))]
 
 

@@ -310,6 +310,8 @@ class Stage:
         """Choose one camera preset: (positions, look targets, lens)."""
         k, l, lens = options[int(self.shot.get("cam", 0)) % len(options)]
         if self.p.get("mirror"): k, l = [[(-x, y, z) for x, y, z in q] for q in (k, l)]
+        if self.p.get("near"):          # the same place from nearer and a little round the side: another picture of it
+            c, n = math.cos(.30), math.sin(.30); ends = [l[min(len(l) - 1, round(i * (len(l) - 1) / max(1, len(k) - 1)))] for i in range(len(k))]; k = [(b[0] + .60 * ((a[0] - b[0]) * c - (a[1] - b[1]) * n), b[1] + .60 * ((a[0] - b[0]) * n + (a[1] - b[1]) * c), b[2] + .60 * (a[2] - b[2])) for a, b in zip(k, ends)]; lens *= 1.12
         self.camera(k, l, lens)
 
     # ---------- reusable props

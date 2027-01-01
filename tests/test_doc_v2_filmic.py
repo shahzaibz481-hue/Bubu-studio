@@ -129,6 +129,27 @@ class Library(unittest.TestCase):
         new = filmic.spare("The box was on only one.", ["Forty camels walked through the sand."], own, [], ("diamond", 0), {("diamond", 0): 2}, own)
         self.assertEqual(new["params"]["things"][0], "lib:camel"); self.assertIsNone(filmic.spare("The box was on only one.", [], own, [], ("diamond", 0), {("diamond", 0): 1}, own))
 
+    def test_animals_walk_without_sliding_apart(self):
+        """Every animal of the store knows how it moves, and its body stays whole while the legs go."""
+        import numpy as np
+        from documentary_v2 import gait, library, story_set
+        kinds = {w: x["gait"] for w, x in library.rows().items() if x.get("gait")}; self.assertGreater(len(kinds), 70); self.assertTrue(set(kinds.values()) <= {"walk", "hop", "crawl", "swim", "whale", "flap", "glide", "pulse", "idle"})
+        self.assertTrue(all(story_set.store()["lib:" + w]["pace"] for w, k in kinds.items() if k == "walk" and library.rows()[w].get("moves") == "walk"))
+        box = lambda x, y, z, a, b, c: np.array([(x + i * a / 6, y + j * b / 6, z + k * c / 6) for i in range(-3, 4) for j in range(-3, 4) for k in range(-3, 4)]); horse = np.concatenate([box(0, 0, 1.2, .5, 1.6, .5), *[box(e * .2, f * .7, .5, .12, .14, 1.0) for e in (-1, 1) for f in (-1, 1)]])
+        b = gait.Body(horse); feet = horse[:, 2] < .1; moved = [b.walk(t / 10, 1.4, 0, False) for t in range(12)]
+        self.assertTrue(all(np.isfinite(v).all() and abs(v - horse).max() < .7 for v in moved)); self.assertGreater(max(abs(v - horse)[feet].max() for v in moved), .15); self.assertLess(max(abs(v - horse)[horse[:, 2] > 1.1].max() for v in moved), .12); self.assertTrue(np.allclose(b.idle(0, 0)[feet], horse[feet], atol=.02))
+
+    def test_no_sails_in_the_age_of_steamers(self):
+        from documentary_v2 import filmic, story_set
+        late = "In 1912 the ship left Southampton. The captain was on board."; old = "In 1872 the ship left New York. The captain was on board."
+        self.assertTrue({"ocean_ship", "ship_deck"} <= filmic.unfit(late, 1912)); self.assertFalse({"ocean_ship", "ship_deck"} & filmic.unfit(old, 1872)); self.assertEqual(story_set.told("The ship was sinking.", "", late)["things"], ["lib:titanic"]); self.assertFalse(story_set.steam("In 1915 the schooner lay in the ice."))
+
+    def test_the_second_look_comes_from_the_other_side(self):
+        from documentary_v2 import story_set
+        seen = []
+        for _ in range(10): v = story_set.view("lib:camel", seen, seen[-1][0] if seen else None); seen.append((v["cam"], v["mirror"]))
+        self.assertEqual(len(set(seen)), 10); self.assertTrue(all(a[0] != b[0] for a, b in zip(seen, seen[1:])))
+
     def test_the_people_of_the_sets_exist(self):
         from documentary_v2 import actors
         for n in {*actors.MEN, *actors.WOMEN}: self.assertTrue((ROOT / "documentary_v2" / "assets" / "cast" / f"{n}.npz").exists(), n)

@@ -27,7 +27,7 @@ bear bat fly duck goose turkey kite eagle fox wolf dog cat horse goat pig crow j
 VERBS = set("saw rose ring cross well spring ferry fly drill iron plate bow watch spear seal".split())          # the word must follow its article at once: "a wave rose" is no flower
 PROPER = re.compile(r"titanic|voyager|sputnik|hubble|stonehenge|colosseum|eiffel|big ben|liberty|buddha|sphinx|rosetta|zeppelin|viking|jupiter|saturn|venus|mars|mercury|earth|moon|sun|moai|great|bible|christmas|rubik", re.I)          # these are written with a capital; any other capital inside a sentence is somebody's name
 # not the thing itself: what something is only compared with, and a few fixed phrases
-NOT_BEFORE = re.compile(r"(?:\bas \w+ as(?: an?| the)?|\bsize of(?: an?| the)?|\blike(?: an?| the)?|\bcalled(?: the| an?)?|\bnames?d?(?: of)?(?: the| an?)?|\bno|\bwithout(?: an?| any)?|\bwere no|\bwas no|\bwild|\bwater|\bfuel|\bair|\boxygen|\bsilk) $", re.I)
+NOT_BEFORE = re.compile(r"(?:\bas \w+ as(?: an?| the)?|\bsize of(?: an?| the)?|\blike(?: an?| the)?|\bcalled(?: the| an?)?|\bnames?d?(?: of)?(?: the| an?)?|\bno|\bwithout(?: an?| any)?|\bwere no|\bwas no|\bwild|\bwater|\bfuel|\bair|\boxygen|\bsilk|\bloaf of|\bloaves of|\blake|\bsea|\briver|\bcaught(?: the)?) $", re.I)
 NOT_AFTER = re.compile(r"^(?:[- ]sized|'s eye|s? of (?:air|water|oxygen|fuel|gas|oil|the|his|her)\b|s? (?:team|practice|pitch(?:es)?|fields?|island|skins?|bay|river|street|on the map|appeared|fire\b|and supplies))", re.I)
 OWNER = r"(?:an?|his|her|their|its|our|this|that|these|those|one|two|three|four|five|six|seven|eight|nine|ten|dozens? of|hundreds? of|thousands? of|old|small|little|big|huge|giant|tiny|wooden|iron|steel|golden|gold|silver|stone|broken|empty|first|last|\d[\d,.]*)"
 LIFE = {"street": "street", "land": "", "table": "table", "room": "room", "museum": "museum", "sea": "sea", "air": "air", "deep": "deep", "space": "space"}
@@ -53,6 +53,11 @@ def table() -> list[tuple[str, Any]]:
     return [(w, rule) for w, v, rule in sorted(out, key=lambda r: -len(r[1]))]
 
 
+def a_name(words: str, a: int, b: int) -> bool:
+    """A capital inside a sentence: Elephant Island has no elephants."""
+    return words[a].isupper() and not words[a:b].isupper() and a > 0 and words[:a].rstrip()[-1:] not in ".!?:\"" or bool(re.match(r" (?:Island|Bay|River|Street|Lake|Park|Mountain|Hill|Creek|Point|Rock|Valley)s?\b", words[b:b + 12]))
+
+
 @functools.lru_cache(4096)
 def named(words: str) -> tuple[tuple[int, str], ...]:
     """(place in the sentence, name) of the things that these words name; what lies inside a longer name does not count."""
@@ -62,7 +67,7 @@ def named(words: str) -> tuple[tuple[int, str], ...]:
         if not m: continue
         a, b = m.span("it")
         if any(a < d and c < b for c, d in taken): continue
-        if NOT_BEFORE.search(words[max(0, a - 24):a]) or NOT_AFTER.search(words[b:b + 24]) or words[a].isupper() and a and words[:a].rstrip()[-1:] not in ".!?:\"" and not PROPER.search(m["it"]): continue
+        if NOT_BEFORE.search(words[max(0, a - 24):a]) or NOT_AFTER.search(words[b:b + 24]) or a_name(words, a, b) and not PROPER.search(m["it"]): continue
         taken.append((a, b)); found.append((a, "lib:" + w))
     return tuple(sorted(found))
 
@@ -70,7 +75,7 @@ def named(words: str) -> tuple[tuple[int, str], ...]:
 @functools.lru_cache(1)
 def things() -> dict[str, dict[str, Any]]:
     """The models as things of story_set.py."""
-    return {"lib:" + w: {"make": functools.partial(put, w), "words": w, "size": tuple(x["box"]), "many": x.get("many", 1), "moves": x.get("moves", ""), "where": LIFE[x["place"]], "since": x.get("since", 0), "until": 9999, "indoors": x["place"] in ("room", "table", "museum")} for w, x in rows().items()}
+    return {"lib:" + w: {"make": functools.partial(put, w), "words": w, "size": tuple(x["box"]), "many": x.get("many", 1), "moves": x.get("moves", ""), "pace": x.get("pace"), "where": LIFE[x["place"]], "since": x.get("since", 0), "until": 9999, "indoors": x["place"] in ("room", "table", "museum")} for w, x in rows().items()}
 
 
 def fetch(path: str) -> Path | None:
@@ -95,7 +100,7 @@ def put(word: str, kit: Any) -> Any:
     if file is None: return instead(word, kit)
     try: bpy.ops.import_scene.gltf(filepath=str(file))
     except Exception as e: print(f"[library] {word}: {e!r}", flush=True); return instead(word, kit)
-    new = [o for o in bpy.data.objects if o not in before]; new = [o for o in new if o.type not in ("LIGHT", "CAMERA") or bpy.data.objects.remove(o)]
+    new = [o for o in bpy.data.objects if o not in before]; new = [o for o in new if o.type not in ("LIGHT", "CAMERA") and not (o.type == "MESH" and o.name.startswith("Icosphere") and not o.material_slots and len(o.data.vertices) in (12, 42, 162)) or bpy.data.objects.remove(o)]          # a bare ball is only the importer's sign for a bone
     for o in new: o.animation_data_clear() if not x.get("plays") else None
     bpy.context.view_layer.update(); g = bpy.context.evaluated_depsgraph_get(); pts = []
     for o in new:
@@ -105,7 +110,10 @@ def put(word: str, kit: Any) -> Any:
     base.matrix_local = Matrix.Rotation(math.radians(x.get("turn", 0)), 4, "Z") @ Matrix.Scale(k, 4) @ Matrix.Translation(-Vector(((lo.x + hi.x) / 2, (lo.y + hi.y) / 2, lo.z + d.z * x.get("sunk", 0))))
     for o in new:
         if o.parent is None: o.parent = base
-    for m in {s.material for o in new if o.type == "MESH" for s in o.material_slots if s.material}: calm(m, x["place"] in ("land", "street", "deep") and x.get("moves") not in ("drive", "sail", "fly"))
+    for m in {s.material for o in new if o.type == "MESH" for s in o.material_slots if s.material}: calm(m, x["place"] in ("land", "street", "deep", "sea") and x.get("moves") not in ("drive", "fly"))
+    if x.get("gait"):
+        from documentary_v2 import gait
+        gait.enliven(kit.s, kit.root, new, x["gait"], kit.going, kit.phase, x.get("legs", 4))
     return None
 
 

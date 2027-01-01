@@ -88,10 +88,11 @@ def free(s: dict[str, Any]) -> bool:
 
 
 WALL = {"salt_mine": (.34, .17, .13), "cave": (.15, .12, .09), "cave_jungle": (.10, .13, .09), "laboratory": (.15, .18, .19), "mission_control": (.08, .11, .14), "spacecraft": (.14, .15, .17)}          # what stands behind a face under this roof
+NEARER = {*((b, c) for b in ("ocean_ship", "deep_sea", "ship_deck") for c in range(3)), ("lahore_fort", 0), ("lahore_fort", 2)}          # cameras that may also come nearer (looked at one by one); from the third time on
 ONE_SIDED = {("salt_mine", 4), ("secret_base", 0)}          # the train stands only on one side; a sign has to be read
 
 
-def same(s: dict[str, Any]) -> dict[str, Any]: return {k: v for k, v in (s.get("params") or {}).items() if k != "mirror"}
+def same(s: dict[str, Any]) -> dict[str, Any]: return {k: v for k, v in (s.get("params") or {}).items() if k not in ("mirror", "near")}
 
 
 def enact(shots: list[dict[str, Any]], words: list[str], pack: dict[str, Any], fps: int) -> None:
@@ -126,28 +127,32 @@ def own_set(words: str, near: str, film: str, stock: dict[str, Any], used: dict[
             run += 1
         if not stay or run >= (2 if before["params"]["things"][0].startswith("lib:") else 3): return None
         new = {k: v for k, v in before["params"].items() if k in ("land", "things", "act", "year")}
-    main = new["things"][0]; seen = [x["cam"] for x in out if x["scene"] == "story_set" and x["params"]["things"][0] == main]
-    if len(seen) >= (7 if main in story_set.GENERAL else 14): return None
-    last = before["cam"] if stay else None; cam = min((c for c in range(5) if c != last), key=lambda c: (seen.count(c), c))
-    return {"cam": cam, "params": new}
+    main = new["things"][0]; seen = looks_at(main, out)
+    if len(seen) >= (7 if main in story_set.GENERAL else 20): return None
+    return turned(new, story_set.view(main, seen, before["cam"] if stay else None))
 
 
 def spare(words: str, spoken: list[str], film: str, out: list[dict[str, Any]], view: tuple[str, int], used: dict[Any, int], own: str) -> dict[str, Any] | None:
     """The same view for the third time: rather something this sentence, the last ones or the whole film speak of, from a camera that did not show it yet. None when the story has nothing else.
     `own`: the text of this video alone; nothing is shown from a sentence that is still to come."""
     from documentary_v2 import story_set
-    if used.get(view, 0) < 2: return None
-    seen = collections.Counter((x["params"]["things"][0], x["cam"]) for x in out if x["scene"] == "story_set"); last = out[-1]["params"]["things"][0] if out and out[-1]["scene"] == "story_set" else ""; lines = re.split(r"(?<=[.!?])\s+", own); near = " ".join(spoken[-3:]); here = max([own.find(c) for c in re.split(r"(?<=[.!?])\s+", words) if c] or [0])
+    if used.get(view, 0) < 2 and not (view[0] in places.FILLER and sum(n for v, n in used.items() if v[0] in places.FILLER) >= 2): return None          # an hourglass or an archive twice in a film, no more
+    last = out[-1]["params"]["things"][0] if out and out[-1]["scene"] == "story_set" else ""; lines = re.split(r"(?<=[.!?])\s+", own); near = " ".join(spoken[-3:]); here = max([own.find(c) for c in re.split(r"(?<=[.!?])\s+", words) if c] or [0])
     far = {x: here - own.find(x) if own.find(x) <= here else 99999 for x in lines}; often = collections.Counter(n for x in lines for n in story_set.named(x, story_set.year_of(film)))
     for text in (words, near, *sorted(lines, key=far.get)):
         new = story_set.told(text, near, film) if text.strip() else None
         if not new or new["things"][0] in story_set.GENERAL or text in far and text != words and (far[text] > 420 and often[new["things"][0]] < 5): continue          # from further away only what the story keeps coming back to
-        main = new["things"][0]; cams = [c for c in range(5) if not seen[main, c]]
-        if not cams or sum(n for (t, _), n in seen.items() if t == main) >= 5: continue
-        if main == last and out[-1]["cam"] in cams and len(cams) == 1: continue
+        main = new["things"][0]; seen = looks_at(main, out); v = story_set.view(main, seen, out[-1]["cam"] if main == last else None)
+        if seen.count((v["cam"], v["mirror"])) >= (2 if often[main] >= 5 else 1): continue
         new.pop("act", None) if text != words else None
-        return {"cam": cams[0], "params": new}
+        return turned(new, v)
     return None
+
+
+def looks_at(name: str, out: list[dict[str, Any]]) -> list[tuple[int, bool]]: return [(x["cam"], bool(x["params"].get("mirror"))) for x in out if x["scene"] == "story_set" and x["params"]["things"][0] == name]
+
+
+def turned(params: dict[str, Any], view: dict[str, Any]) -> dict[str, Any]: return {"cam": view["cam"], "params": {**params, **({"mirror": True} if view["mirror"] else {})}}
 
 
 ONLY_IF = {"river_city": r"\brivers?\b|\bcanals?\b", "under_ice": r"\bice\b|frozen|glacier|antarctic", "factory": r"\bfactor(?:y|ies)\b|\bplant\b|\bassembly", "gears": r"\bgears?\b|clock|mechanism|\bwheels?\b"}          # these places stand for themselves, not for anything that has a house, a hole or an engine
@@ -155,16 +160,23 @@ ONLY_IF = {"river_city": r"\brivers?\b|\bcanals?\b", "under_ice": r"\bice\b|froz
 
 def unfit(film: str, year: int) -> set[str]:
     """Places that do not belong to this story, whatever single word called them: things of today in an old one, a river town without a river."""
-    return {n for n, need in ONLY_IF.items() if not places.count(need, film)} | (places.OF_TODAY if year < 1950 else set())
+    from documentary_v2 import story_set
+    return {n for n, need in ONLY_IF.items() if not places.count(need, film)} | (places.OF_TODAY if year < 1950 else set()) | ({"ocean_ship", "ship_deck"} if story_set.steam(film) else set())          # no wooden ship with sails in the age of steamers
 
 
 def bygone(words: str, spoken: list[str], film: str, out: list[dict[str, Any]]) -> dict[str, Any] | None:
     """Instead of a place that does not belong here: what the sentence, the last ones or the film are about, from the camera seen least."""
     from documentary_v2 import story_set
-    new = next((t for w in (words, " ".join(spoken[-4:]), film) if w.strip() and (t := story_set.told(w, words, film))), None)
-    if not new: return None
-    seen = [x["cam"] for x in out if x["scene"] == "story_set" and x["params"]["things"][0] == new["things"][0]]; last = out[-1]["cam"] if out and out[-1]["scene"] == "story_set" else None
-    return None if len(seen) >= 14 else {"cam": min((c for c in range(5) if c != last), key=lambda c: (seen.count(c), c)), "params": new}
+    lines = [(x, (story_set.told(x, "", film) or {}).get("things", [""])[0]) for x in re.split(r"(?<=[.!?])\s+", film) if x]; often = collections.Counter(n for _, n in lines if n and n not in story_set.GENERAL); main = [next(x for x, m in lines if m == n) for n, k in often.most_common(6) if k >= 3]          # what the whole story is about, the most important first
+    last = out[-1]["cam"] if out and out[-1]["scene"] == "story_set" else None; best = None
+    for i, w in enumerate((words, " ".join(spoken[-4:]), *main)):
+        new = story_set.told(w, words, film) if w.strip() else None
+        if not new: continue
+        if i: new.pop("act", None)
+        seen = looks_at(new["things"][0], out); v = story_set.view(new["things"][0], seen, last); n = seen.count((v["cam"], v["mirror"]))
+        if best is None or n < best[0]: best = (n, turned(new, v))
+        if not n: break
+    return best[1] if best else None
 
 
 def direct(shots: list[dict[str, Any]], cues: list[dict[str, Any]], fps: int, pack: dict[str, Any], film: str) -> list[dict[str, Any]]:
@@ -211,7 +223,8 @@ def direct(shots: list[dict[str, Any]], cues: list[dict[str, Any]], fps: int, pa
                 hour_ = finer.hour(words) or p.get("sky") or ("gold", "day")[len(out) // 6 % 2]; land = other["params"]["land"]
                 s = {**{k: v for k, v in s.items() if k != "of"}, "scene": "story_set", "cam": other["cam"], "params": {**other["params"], "sky": hour_, **({"fine": finer.told("castle" if land not in ("table", "room", "mine", "sea") else "pink_salt", words)} if fine else {})}}; out.append(s); before = s; spoken.append(words); continue
             s = {**{k: v for k, v in s.items() if k != "of"}, "scene": base, "cam": cam, "params": p}; used[base, cam] = used.get((base, cam), 0) + 1; here = name
-            if base in places.MIRROR and used[base, cam] % 2 == 0 and (base, cam) not in ONE_SIDED: p["mirror"] = True          # the second time from the other side
+            if base in places.MIRROR and used[base, cam] % 2 == 0 and (base, cam) not in ONE_SIDED: p["mirror"] = True
+            if (base, cam) in NEARER and (used[base, cam] - 1) // 2 % 2: p["near"] = 1          # the second time from the other side
         elif not s["scene"].startswith("pic_") and s["scene"] != "face": here = ""
         out.append(s); before = s; spoken.append(words)
     enact(out, spoken, pack, fps); i = 0
