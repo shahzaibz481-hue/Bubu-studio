@@ -770,5 +770,30 @@
     "category_slug": "business-billionaires",
     "updated_at": "2026-12-31T19:36:03.090729+00:00",
     "slices": 43
+  },
+  {
+    "production_id": "doc2-20270101-hidden-world-34d55d26",
+    "started_at": "2027-01-01T16:52:35.426897+00:00",
+    "status": "running",
+    "attempts": 1,
+    "stages": {
+      "research": {
+        "status": "done",
+        "at": "2027-01-01T16:52:35.426922+00:00"
+      },
+      "script": {
+        "status": "done",
+        "at": "2027-01-01T16:52:35.429336+00:00"
+      },
+      "fact_check": {
+        "status": "done",
+        "at": "2027-01-01T16:52:35.431020+00:00"
+      }
+    },
+    "log": [],
+    "title": "Khewra: The Sea Inside a Mountain",
+    "pack_id": "khewra-salt-mine-secret",
+    "category_slug": "hidden-world-geography",
+    "updated_at": "2027-01-01T16:52:35.431011+00:00"
   }
 ]
