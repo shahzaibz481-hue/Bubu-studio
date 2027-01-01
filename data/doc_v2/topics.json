@@ -465,5 +465,26 @@
         "url": "https://en.wikipedia.org/wiki/Steven_Sasson"
       }
     ]
+  },
+  {
+    "production_id": "doc2-20270101-hidden-world-34d55d26",
+    "pack_id": "khewra-salt-mine-secret",
+    "topic": "Khewra: The Sea Inside a Mountain",
+    "category_slug": "hidden-world-geography",
+    "subject": "Khewra Salt Mine",
+    "series_topic_id": null,
+    "status": "in_production",
+    "sources": [
+      {
+        "id": "wiki",
+        "title": "Wikipedia: Khewra Salt Mine",
+        "url": "https://en.wikipedia.org/wiki/Khewra_Salt_Mine"
+      },
+      {
+        "id": "unesco",
+        "title": "UNESCO: The Salt Range and Khewra Salt Mine",
+        "url": "https://whc.unesco.org/en/tentativelists/6118/"
+      }
+    ]
   }
 ]
