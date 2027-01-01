@@ -273,7 +273,7 @@ class Writer(unittest.TestCase):
         class Years:
             def json(self, prompt, schema, **k): asked.append(prompt); return {"events": [{"year": y, "label": f"Year {y}", "bce": False, "fact": 1000 + i} for i, y in enumerate(("1901", "1911", "1921"))]}
         art = {"title": "X", "coordinates": None, "sections": [("A", "The bank opened its first office in 1901. The bank moved to the river in 1911. The bank burned to the ground in 1921.")]}; self.assertEqual([e["when"] for e in W.data_shots(art, Years(), [])["timeline"]["events"]], ["1901", "1911", "1921"])
-        self.assertEqual(L.urdu("मिलेंगे"), "ملیں گے")
+        self.assertEqual(L.urdu("मिलेंगे"), "ملیں گے"); self.assertEqual(L.urdu("हवाई जहाज़"), "ہوائی جہاز")
 
     def test_no_first_line_gives_the_ending_away(self):
         from documentary_v2 import everyday

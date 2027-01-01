@@ -39,8 +39,10 @@ REFUSED: list[str] = []      # subjects of the topic bank that could not carry a
 
 
 def fresh_grief(art: dict[str, Any], now: datetime) -> bool:
-    """A deadly event of the last eight years is news and not yet a story: its facts still change, and its families watch."""
+    """A deadly event of the last eight years, or an unsolved loss or crime of the last thirty, is not yet a story: its facts still change, and its families watch."""
     about = f"{art['title']} {art.get('description', '')}"; years = [int(y) for y in re.findall(r"\b20\d\d\b", about)]
+    first = " ".join(x for _, x in art.get("sections", [])[:1])[:900]
+    if years and max(years) > now.year - 30 and re.search(r"disappear|went missing|murder|killing|massacre|shooting|bombing|hijack|abduct|terror", f"{about} {first}", re.I): return True          # families still search, and living people are suspected
     return bool(years) and max(years) > now.year - 8 and bool(re.search(r"crash|accident|disaster|attack|shooting|bombing|\bwar\b|murder|killing|flood|earthquake|fire\b|sinking|stampede|collapse|flight \d", about, re.I))
 
 
