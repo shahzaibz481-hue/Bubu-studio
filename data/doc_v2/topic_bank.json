@@ -5567,7 +5567,8 @@
         "about": "1972 aviation accident in the Andes mountains of Argentina",
         "kind": "Aviation accidents and incidents caused by pilot error",
         "readers": 116533,
-        "languages": 37
+        "languages": 37,
+        "refused": "2027-01-01"
       },
       {
         "title": "COVID-19 pandemic",
@@ -5908,7 +5909,8 @@
         "about": "1666 conflagration in England",
         "kind": "Urban fires",
         "readers": 25874,
-        "languages": 71
+        "languages": 71,
+        "refused": "2027-01-01"
       },
       {
         "title": "RMS Empress of Ireland",
@@ -6330,7 +6332,8 @@
         "about": "Molten rock expelled by a volcano during an eruption",
         "kind": "Volcanic eruptions",
         "readers": 11706,
-        "languages": 102
+        "languages": 102,
+        "refused": "2027-01-01"
       },
       {
         "title": "Northwest Airlines Flight 255",
