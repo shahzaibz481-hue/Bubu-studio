@@ -51,10 +51,14 @@ CRUEL = re.compile(r"cannibal|anthropophag|human (flesh|meat)|(ate|eat|eating) (
 TRADE = re.compile(r"compan|business|\bbank|money|market|found(ed|er)|factory|brand|invest|product|\bsold\b|\bsales?\b|fraud|price|trade|illion|merchant|patent|industr", re.I)
 
 
+ACCUSED = re.compile(r"espionage|\bspying\b|backdoors?\b|state security|intelligence agenc|re-education|uyghur|forced labou?r|sanctions?\b|mass surveillance|national security|trade war", re.I)      # a quarrel between states about a living company: only accusations, and no story
+
+
 def not_for_us(art: dict[str, Any], slug: str) -> str:
     """A subject that a list names but that is no film for everybody, or none for this day."""
     first = f"{art['title']} {art.get('description', '')} " + " ".join(x for _, x in art["sections"][:1])[:4000]
     if m := CRUEL.search(first): return f"not for all ages ({m[0]})"
+    if slug == "business-billionaires" and len({m.lower() for m in ACCUSED.findall(first)}) >= 2: return "politics between states, and accusations against a living company"
     if slug == "business-billionaires" and len(TRADE.findall(first)) < 3: return "no story of business"
     return ""
 
