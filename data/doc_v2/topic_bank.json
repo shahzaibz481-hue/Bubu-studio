@@ -7539,7 +7539,8 @@
         "about": "American astronaut and lunar explorer (1930–2012)",
         "kind": "Aircraft manufacturers of the United States",
         "readers": 100527,
-        "languages": 174
+        "languages": 174,
+        "refused": "2027-01-01"
       },
       {
         "title": "General Dynamics F-16 Fighting Falcon",
@@ -7603,7 +7604,8 @@
         "about": "American international technology conglomerate",
         "kind": "Conglomerate companies of the United States",
         "readers": 73649,
-        "languages": 71
+        "languages": 71,
+        "refused": "2027-01-01"
       },
       {
         "title": "Boeing 777",
@@ -7617,14 +7619,16 @@
         "about": "American electric vehicle and clean energy company",
         "kind": "Multinational companies headquartered in the United States",
         "readers": 66832,
-        "languages": 106
+        "languages": 106,
+        "refused": "2027-01-01"
       },
       {
         "title": "Ford Motor Company",
         "about": "American multinational automobile manufacturer",
         "kind": "Multinational companies headquartered in the United States",
         "readers": 66494,
-        "languages": 114
+        "languages": 114,
+        "refused": "2027-01-01"
       },
       {
         "title": "Boeing 747",
@@ -7832,7 +7836,8 @@
         "about": "Swiss multinational food and drink company",
         "kind": "Multinational companies headquartered in Switzerland",
         "readers": 48499,
-        "languages": 90
+        "languages": 90,
+        "refused": "2027-01-01"
       },
       {
         "title": "Samsung",
@@ -7875,7 +7880,8 @@
         "about": "German luxury automotive brand",
         "kind": "Multinational companies headquartered in Germany",
         "readers": 45108,
-        "languages": 114
+        "languages": 114,
+        "refused": "2027-01-01"
       },
       {
         "title": "Pan Am",
@@ -8047,7 +8053,8 @@
         "about": "Japanese automotive manufacturer",
         "kind": "Multinational companies headquartered in Japan",
         "readers": 38941,
-        "languages": 98
+        "languages": 98,
+        "refused": "2027-01-01"
       },
       {
         "title": "Lamborghini",
@@ -8089,7 +8096,8 @@
         "about": "German multinational clothing and apparel corporation",
         "kind": "Multinational companies headquartered in Germany",
         "readers": 38288,
-        "languages": 100
+        "languages": 100,
+        "refused": "2027-01-01"
       },
       {
         "title": "Goldman Sachs",
@@ -8211,7 +8219,8 @@
         "about": "Indian combat aircraft",
         "kind": "Conglomerate companies of India",
         "readers": 33483,
-        "languages": 40
+        "languages": 40,
+        "refused": "2027-01-01"
       },
       {
         "title": "Comcast",
@@ -9258,7 +9267,8 @@
         "about": "Indian multinational telecommunications company",
         "kind": "Multinational companies headquartered in India",
         "readers": 15441,
-        "languages": 26
+        "languages": 26,
+        "refused": "2027-01-01"
       },
       {
         "title": "Mitsubishi Motors",
@@ -9301,7 +9311,8 @@
         "about": "Indian private sector bank",
         "kind": "Multinational companies headquartered in India",
         "readers": 14838,
-        "languages": 33
+        "languages": 33,
+        "refused": "2027-01-01"
       },
       {
         "title": "Xerox",
